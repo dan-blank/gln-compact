@@ -15,12 +15,6 @@ theorem chart_eq_coordinate_or_inv (M : GaussModel b F) (w : M.SpecialFibrePlace
   · exact Or.inl rfl
   · exact Or.inr rfl
 
-theorem mem_of_val {L : Type} [Field L] [Algebra κ L] {P : HPlace κ L} {x : L} {c : κ} (h : Val P x c) :
-    x ∈ P.1 := by
-  have h1 : x - algebraMap κ L c ∈ P.1 := (P.1.valuation_le_one_iff _).1 (le_of_lt h)
-  have h2 := add_mem h1 (P.2.1 c)
-  rwa [sub_add_cancel] at h2
-
 theorem mem_place_of_val₆ {P : HPlace Ω F} {x : F} {c : Ω} (h : Val P x c) : x ∈ P.1 := by
   have h1 : x - algebraMap Ω F c ∈ P.1 := (P.1.valuation_le_one_iff _).1 (le_of_lt h)
   have h2 := add_mem h1 (P.2.1 c)

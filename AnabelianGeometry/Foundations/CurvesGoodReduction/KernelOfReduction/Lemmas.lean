@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.CurvesGoodReduction.KernelOfReduction.RegularReduction
+import AnabelianGeometry.Foundations.CurvesGoodReduction.KernelOfReduction.LocalEstimate
+import AnabelianGeometry.Foundations.CurvesGoodReduction.CurveStatements.BasicProperties
 import AnabelianGeometry.Foundations.CurvesGoodReduction.KernelOfReduction.ValuationEstimates
 
 namespace PadicSections

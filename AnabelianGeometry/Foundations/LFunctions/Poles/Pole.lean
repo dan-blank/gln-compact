@@ -26,8 +26,6 @@ def LratX : Prop :=
 
 def Pole : Prop := LratX → TwistedTraceFormula₂
 
-theorem poles_lemma1 (hX : LratX) (hP : Pole) : TwistedTraceFormula₂ := hP hX
-
 end FunctionFieldLFunctionRoots
 end G
 end PadicSections

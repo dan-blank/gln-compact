@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.ResiduePairingSpecialization.SecondClause
+import AnabelianGeometry.Foundations.Curves.ResiduePairingSpecialization.FinitePoles
 import AnabelianGeometry.Foundations.Curves.DivisorReduction.DivisorValuation
 import AnabelianGeometry.Foundations.Assembly.ThetaFunctions.Products
 

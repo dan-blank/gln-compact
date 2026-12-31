@@ -1,10 +1,10 @@
 import Mathlib
-import AnabelianGeometry.Foundations.PadicHodgeTheory.RamifiedWittVectors.StrictRing
+import AnabelianGeometry.Foundations.PadicHodgeTheory.RamifiedWittVectors.Statements
 import AnabelianGeometry.Foundations.PadicHodgeTheory.RamifiedWittVectors.WittVectorsComplete
 noncomputable section
 open Classical
 namespace PadicSections.G.TiltIntegersPerfect
-open PadicSections.G.SectionDatumSenTheory PadicSections.G.HilbertFormsHodgeTate PadicSections.G.LocalFieldIntegersDefinitions PadicSections.G.StrictRing
+open PadicSections.G.SectionDatumSenTheory PadicSections.G.HilbertFormsHodgeTate PadicSections.G.LocalFieldIntegersDefinitions
 
 theorem valuationSubring_charP₂ {l : ℕ} {B : Type} [Field B] [CharP B l] (O : ValuationSubring B) : CharP O l := by
   refine ⟨fun n => ?_⟩
@@ -33,18 +33,4 @@ theorem valuationSubring_perfectRing {l : ℕ} [hl : Fact l.Prime] {B : Type} [F
   show (b ^ l : B) = a
   exact hb'
 
-theorem wf_of : WittVectorIsStrictRing := by
-  intro l _ B _ _ O sh θ₀ hT
-  have := valuationSubring_charP₂ (l := l) O
-  have := valuationSubring_perfectRing O sh hT.mem hT.perf
-  refine ⟨WittVector.constantCoeff, WittVector.teichmuller l, ⟨?_, hT.th.2, PadicSections.G.WittVectorAdicCompleteness.wittVector_constantCoeff_eq_zero_iff,
-    PadicSections.G.WittVectorAdicCompleteness.witt_eq_zero_of_p_mul_eq_zero, PadicSections.G.WittVectorAdicCompleteness.wittVector_eq_zero_of_forall_pow_dvd, PadicSections.G.WittVectorAdicCompleteness.witt_exists_adic_sum, ?_⟩⟩
-  · intro b
-    refine ⟨?_, hT.th.1 b⟩
-    exact WittVector.teichmuller_coeff_zero l b
-  · intro g
-    refine ⟨WittVector.map g, fun a => ?_, fun b => ?_⟩
-    · show (WittVector.map g a).coeff 0 = g (a.coeff 0)
-      rw [WittVector.map_coeff]
-    · exact WittVector.map_teichmuller (p := l) g b
 end PadicSections.G.TiltIntegersPerfect

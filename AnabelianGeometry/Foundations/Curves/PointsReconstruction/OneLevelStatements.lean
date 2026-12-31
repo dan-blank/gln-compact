@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.PointsReconstruction.SupportBijection
+import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.DivisorClasses.DegreeZeroClasses
 
 namespace PadicSections
 namespace G
@@ -20,20 +20,6 @@ def AdditiveGroupProposition : Prop :=
 def InfinitelyManyPlaces : Prop :=
   ∀ (k F : Type) [Field k] [IsAlgClosed k] [Field F] [Algebra k F], IsFunField k F →
     Infinite (HPlace k F)
-
-def KummerExtensionDivisorDivisibility : Prop :=
-  ∀ (k F F₁ : Type) [Field k] [IsAlgClosed k] [Field F] [Algebra k F] [Field F₁]
-    [Algebra k F₁] [Algebra F F₁] [IsScalarTower k F F₁] (l : ℕ), l.Prime → (l : k) ≠ 0 →
-    IsFunField k F → ∀ (h : F) (y : F₁), h ≠ 0 → (¬ ∃ z : F, h = z ^ l) →
-    y ^ l = algebraMap F F₁ h → IntermediateField.adjoin F {y} = ⊤ →
-    ∀ (f : F) (D Dh : HDiv k F), f ≠ 0 → IsDivOf k F f D → IsDivOf k F h Dh →
-      (algebraMap F F₁ f ∈ AUl k F₁ l ↔ (DivisorReductionMod k F l D).support ⊆ (DivisorReductionMod k F l Dh).support)
-
-def DivisorModIsoOfKummerRelation : Prop :=
-  ∀ (k F k' F' : Type) [Field k] [IsAlgClosed k] [Field F] [Algebra k F] [Field k']
-    [IsAlgClosed k'] [Field F'] [Algebra k' F'] (l : ℕ) [Fact l.Prime], (l : k) ≠ 0 →
-    (l : k') ≠ 0 → IsFunField k F → IsFunField k' F' → ∀ R : F → F' → Prop, KummerRelation l R →
-      ConditionAtPrimeL (k := k) (k' := k') l R → DegreeZeroDivisorModIso (k := k) (k' := k') l R
 
 end G
 end PadicSections

@@ -75,20 +75,6 @@ def GG (l : ℕ) (π : E →* HE.GK K) (F : Subgroup E) (S : Fin n → HPlace (H
   mul_mem' := fun ⟨_, h₁⟩ ⟨_, h₂⟩ => ⟨_, thOK_mul_trans h₁ h₂⟩
   inv_mem' := fun ⟨_, h⟩ => ⟨_, thOK_inv_symm h⟩
 
-theorem mem_conjugation_subgroup_iff {e : E} : e ∈ GG l π F S al ↔ ∃ th, IsCompatibleTowerAutomorphism l π F S al e th := Iff.rfl
-
-theorem le_conjugationGroup (hF : F ≤ π.ker) : F ≤ GG l π F S al := by
-  intro f hf
-  refine ⟨(al.symm ⟨f, hf⟩).toRingEquiv, fun x => ⟨x, by simp⟩, fun x => ⟨x, ?_⟩, fun x => ?_, ?_⟩
-  · rw [AlgEquiv.toRingEquiv_symm]; simp
-  · have h1 : π f = 1 := hF hf
-    simp [h1]
-  · intro σ σ' h
-    have hs : σ' = al.symm ⟨f, hf⟩ * σ * (al.symm ⟨f, hf⟩)⁻¹ := AlgEquiv.ext fun x => by
-      rw [h x]; simp [AlgEquiv.aut_inv, AlgEquiv.toRingEquiv_symm]
-    rw [hs, map_mul, map_mul, map_inv, ContinuousMulEquiv.apply_symm_apply]
-    simp
-
 end TowerLiftSubgroup
 end G
 end PadicSections

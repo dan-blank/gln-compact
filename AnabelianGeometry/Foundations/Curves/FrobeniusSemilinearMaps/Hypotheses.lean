@@ -78,12 +78,6 @@ structure FrobeniusSemilinearHypotheses (p : ℕ) [Fact p.Prime] (k0 Kt : Type) 
   hyp : KummerMonomialHypotheses om C K1 Fs Si n (w ^ n) (w' ^ n)
   add : KummerReductionSourceData.IsAdditiveModMaximalIdeal om
 
-def QuotientMembershipStatement : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (k0 Kt : Type) [Field k0] [Finite k0] [CharP k0 p] [Field Kt]
-    [Algebra k0 Kt] (y : Kt) (C K1 : IntermediateField (RationalBaseField₂ k0 y) Kt) (n : ℕ) (w w' : Kt)
-    (Si Fs : Finset k0) (ga : ℤ) (om : KummerReductionSourceData.TeichmullerMapData k0 p),
-    FrobeniusSemilinearHypotheses p k0 Kt y C K1 n w w' Si Fs ga om → ∃ de : Kt ≃ₐ[RationalBaseField₂ k0 y] Kt, w' / de w ∈ K1
-
 end InverseFrobeniusLinearOrders
 end G
 end PadicSections

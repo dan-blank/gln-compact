@@ -7,32 +7,6 @@ namespace Z
 
 open Polynomial
 
-theorem finiteDimensional_isGalois_of_kummer {E F F' : Type} [Field E] [Field F] [Field F'] [Algebra E F] [Algebra F F']
-    (hE : IsAlgClosed E) (hE0 : CharZero E) (N : ℕ) (hN : 0 < N) (y : F') (f : F) (hf : f ≠ 0)
-    (hy : y ^ N = algebraMap F F' f) (hgen : Algebra.adjoin F {y} = ⊤)
-    (hdeg : Module.finrank F F' = N) :
-    ∃ _ : FiniteDimensional F F', IsGalois F F' := by
-  have hFD : FiniteDimensional F F' := Module.finite_of_finrank_pos (hdeg ▸ hN)
-  refine ⟨hFD, ?_⟩
-  have : NeZero (N : E) := ⟨by exact_mod_cast hN.ne'⟩
-  obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot E N
-  have hζF : IsPrimitiveRoot (algebraMap E F ζ) N := hζ.map_of_injective (algebraMap E F).injective
-  have hK : (primitiveRoots (Module.finrank F F') F).Nonempty :=
-    ⟨_, (mem_primitiveRoots (hdeg ▸ hN)).2 (hdeg ▸ hζF)⟩
-  have hα : IntermediateField.adjoin F {y} = ⊤ := by
-    rw [eq_top_iff]
-    intro x _
-    have hx : x ∈ Algebra.adjoin F ({y} : Set F') := hgen ▸ Algebra.mem_top
-    exact IntermediateField.algebra_adjoin_le_adjoin F ({y} : Set F') hx
-  have hy' : y ^ Module.finrank F F' = algebraMap F F' f := by rw [hdeg]; exact hy
-  have := isSplittingField_X_pow_sub_C_of_root_adjoin_eq_top hK hy' hα
-  have hNF : ((Module.finrank F F' : ℕ) : F) ≠ 0 := by
-    rw [hdeg]
-    have : ((N : ℕ) : F) = algebraMap E F (N : E) := by simp
-    rw [this]
-    exact (map_ne_zero (algebraMap E F)).2 (NeZero.ne (N : E))
-  exact IsGalois.of_separable_splitting_field (separable_X_pow_sub_C f hNF hf)
-
 theorem exists_const_one_le_valuation_add {L k ι : Type} [Field L] [Field k] [Algebra k L] [Infinite k] [Fintype ι]
     (W : ValuationSubring L) (hW : ∀ c : k, algebraMap k L c ∈ W) (r : ι → L) :
     ∃ c : k, ∀ i, 1 ≤ W.valuation (r i + algebraMap k L c) := by

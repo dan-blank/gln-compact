@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FieldTheory.LinearDisjointness.TwoFields
+import AnabelianGeometry.Foundations.FieldTheory.LinearDisjointness.FreeImpliesDisjoint
+import AnabelianGeometry.Foundations.FieldTheory.LinearDisjointness.IndependentFamilies
 import AnabelianGeometry.Foundations.Curves.GenericValues.Main
 
 noncomputable section
@@ -38,16 +39,6 @@ end
 
 section
 variable {K Ω : Type} [Field K] [Field Ω] [Algebra K Ω] (C : Cv K Ω)
-
-theorem functionField_mono {L L' : IntermediateField K Ω} (h : L ≤ L') : C.FunctionSubfieldOver L ≤ C.FunctionSubfieldOver L' :=
-  Subfield.closure_mono (Set.union_subset_union_right _ (Set.image_mono h))
-
-theorem value_mem_pointField {L : IntermediateField K Ω} {V : C.CurvePlace₂} {u : C.F} (hu : u ∈ C.FunctionSubfieldOver L)
-    (hV : u ∈ V.1) : C.vl V u ∈ C.ptF L V :=
-  IntermediateField.subset_adjoin _ _ (Or.inr ⟨u, hu, hV, rfl⟩)
-
-theorem le_pointField₂ (L : IntermediateField K Ω) (V : C.CurvePlace₂) : L ≤ C.ptF L V :=
-  fun _ hx => IntermediateField.subset_adjoin _ _ (Or.inl hx)
 
 theorem exists_nonconstant (h : C.IsCurveModel) : ∃ u ∈ C.F₀, u ∉ Set.range (algebraMap Ω C.F) := by
   by_contra hc

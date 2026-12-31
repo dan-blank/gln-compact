@@ -37,12 +37,6 @@ theorem limit_riemannRochSpace_eq_ultraproduct {g : ℤ} (hU : ∀ i, hasBounded
   · exact finrank_riemannRochSpace_limit_divisor hS hA hne _ hu hfin P n (∑ j, (n j).natAbs)
       (fun i f hf => hD i r (fun j => P j i) n f hf) d hd
 
-theorem a4_leaf {g : ℤ} (hU : ∀ i, hasBoundedDegreeUniformizers (k i) (L i) g)
-    (hD : ∀ i, riemannRochElementDegreeBound (k i) (L i)) :
-    Std (k := k) (L := L) g → ∀ S : IntermediateField (UP U k) (UP U L),
-      (S : Set (UP U L)) = BoundedDegreeClasses (k := k) U → ∀ pl, A3 S pl → A4 S pl :=
-  fun hs S hS pl hA => limit_riemannRochSpace_eq_ultraproduct hU hD hs S hS pl hA
-
 end UltralimitFunctionField
 end G
 end PadicSections

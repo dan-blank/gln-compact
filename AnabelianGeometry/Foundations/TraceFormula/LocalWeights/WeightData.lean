@@ -1,4 +1,3 @@
-import AnabelianGeometry.Foundations.Statements.BaseChange.Part01
 import AnabelianGeometry.Foundations.TraceFormula.LocalWeights.LevelCharacter
 noncomputable section
 open Classical Matrix

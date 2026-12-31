@@ -47,14 +47,5 @@ def LocalTraceOfLaurentExpansion : Prop := CurveBasicProperties.{0} → LaurentE
 
 def TraceResidueOfLaurentExpansion : Prop := CurveBasicProperties.{0} → LaurentExpansionExists → ExpansionOfDerivative → ResidueSumEqTraceValue
 
-def ResidueSumOfTraceToLine : Prop :=
-  CurveBasicProperties.{0} → LaurentExpansionExists → ExpansionOfDerivative → SeparatingFunctionVanishingExists → TraceRegularAtZero → ResidueSumEqTraceValue → ResidueSumZeroFiniteClosure
-
-theorem residueMapExists_and_residueSum (hB : CurveBasicProperties.{0}) (hRR : RiemannRochAlgClosed.{0}) (sE : LaurentExpansionOfBaseFacts) (sR : ResidueMapOfLaurentExpansion)
-    (sX : LineCoordinateOfRiemannRoch) (sL : LocalTraceOfLaurentExpansion) (sT : TraceResidueOfLaurentExpansion) (sS : ResidueSumOfTraceToLine) :
-    ResidueMapExists₂ ∧ ResidueSumZeroFiniteClosure := by
-  obtain ⟨hE, hD⟩ := sE hB
-  exact ⟨sR hE hD, sS hB hE hD (sX hB hRR) (sL hB hE hD) (sT hB hE hD)⟩
-
 end V
 end PadicSections

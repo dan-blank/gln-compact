@@ -55,30 +55,6 @@ def GeO (l : ℕ) (K : Type) [Field K] (S : Set (ValuationSubring K)) (X : Set (
     ∃ a : Fin n → Option (HE.Cl K), IsPuncturedLineAction₂ l ev pr c ρ a ∧ (∀ i : Fin n, 3 ≤ i.1 → ∃ x ∈ X, a i = some x) ∧
       ∀ a' : Fin n → Option (HE.Cl K), IsPuncturedLineAction₂ l ev pr c ρ a' → a' = a
 
-def OuterGeometricOverRationals : Prop := GeO 2 ℚ S₂ {-1, 2, 2⁻¹}
-
-def OuterGeometricOverNumberField : Prop := ∀ (K : Type) [Field K] [NumberField K] (S : Set (ValuationSubring K)), S.Finite →
-  ContainsPlacesOverPrime 2 S → SmallPrimeHypotheses S ⊤ → GeO 2 K S {-1, 2, 2⁻¹}
-
-def OuterGeometricImaginaryQuadratic : Prop := ∀ (K : Type) [Field K] [NumberField K] (d : ℕ) (δ : K), Squarefree d → d % 8 ≠ 7 →
-  δ ^ 2 = -(d : K) → IntermediateField.adjoin ℚ {δ} = ⊤ → GeO 2 K (PlacesOverTwo K) Set.univ
-
-def OuterGeometricQuadraticTower : Prop := ∀ (K : Type) [Field K] [NumberField K] (d a b : ℤ) (δ η : K), δ ^ 2 = (d : K) →
-  IntermediateField.adjoin ℚ {η} = ⊤ →
-    (D2 d ∨ D3 d) ∧ η = δ ∨ D4 d a b ∧ η ^ 2 = (a : K) + (b : K) * δ → GeO 2 K (PlacesOverTwo K) {-1, 2, 2⁻¹}
-
-def OuterGeometricAllBases : Prop := OuterGeometricOverRationals ∧ OuterGeometricOverNumberField ∧ OuterGeometricImaginaryQuadratic ∧ OuterGeometricQuadraticTower
-
-def PuncturedLineOuterModel : Prop :=
-  ∀ (l n : ℕ), l.Prime → 3 ≤ n → ∀ (K : Type) [Field K] [NumberField K] (S : Set (ValuationSubring K))
-    (a : Fin n → Option (HE.Cl K)), ContainsPlacesOverPrime l S → PtNorm a → Fixed a →
-    (∀ u : ValuationSubring (HE.Cl K), Off S u → Function.Injective (abar u a)) →
-  ∃ (F A O : Type) (_ : Group F) (_ : TopologicalSpace F) (_ : IsTopologicalGroup F) (_ : CompactSpace F) (_ : T2Space F) (_ : TotallyDisconnectedSpace F)
-    (_ : Group A) (_ : TopologicalSpace A) (_ : IsTopologicalGroup A) (_ : CompactSpace A) (_ : T2Space A) (_ : TotallyDisconnectedSpace A)
-    (_ : Group O) (_ : TopologicalSpace O) (_ : IsTopologicalGroup O) (_ : CompactSpace O) (_ : T2Space O) (_ : TotallyDisconnectedSpace O)
-    (ev : A →* MulAut F) (pr : A →* O) (c : Fin n → F) (ρ : HE.GK K →* O),
-    IsCenterlessOuterQuotient ev pr ∧ (∀ φ : MulAut F, Continuous φ → φ ∈ ev.range) ∧ IsUnramifiedLineFrobeniusAction l ev pr c S ρ ∧ IsPuncturedLineAction₂ l ev pr c ρ a
-
 end PuncturedLineOuterAction
 end G
 end PadicSections

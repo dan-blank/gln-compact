@@ -112,8 +112,4 @@ theorem prr (r3 : R3) (or : RankinSelbergZerosPolesLocation) [Finite ka] (hK : B
   simp only [j0, zpow_zero, mul_one] at e
   rwa [mul_comm, ← mul_assoc, ← e, mul_inv_cancel_comm]
 end RayClassCharacters
-theorem prR_of : CuspFormHypothesesConjunction → PrR := by
-  rintro ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, r3, or, -⟩ ka K _ _ _ _ pi M hK hp hM
-  obtain ⟨d, h⟩ := RayClassCharacters.prr r3 or hK hp hM ∅
-  exact ⟨d, fun y D a b => by obtain ⟨V, -, e⟩ := h y D a b; exact ⟨V, e⟩⟩
 end PadicSections.G.FunctionFieldLanglands.Cv

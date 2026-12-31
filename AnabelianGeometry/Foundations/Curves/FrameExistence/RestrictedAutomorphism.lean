@@ -27,10 +27,6 @@ def kAut {k X : Type} [Field k] [Field X] [Algebra k X] (Z : IntermediateField k
     conv_lhs => rw [← hk c]
     exact σ.symm_apply_apply _)⟩
 
-theorem kAut_apply {k X : Type} [Field k] [Field X] [Algebra k X] (Z : IntermediateField k X) (σ : X ≃+* X)
-    (hk : ∀ c : k, σ (algebraMap k X c) = algebraMap k X c) (h1 : ∀ x ∈ Z, σ x ∈ Z)
-    (h2 : ∀ x ∈ Z, σ.symm x ∈ Z) (x : Z) : ((kAut Z σ hk h1 h2).σ x : X) = σ x := rfl
-
 theorem zKg (hPh : TowerPairSecondStep) (hZ : PadicSections.G.SubfieldStatements.ZKw) : PadicSections.G.LevelJacobianStatements.ZKg := by
   intro p l _ _ K _ _ k _ _ _ hl hK 𝒯 h𝒯 Ω _ _ _ _ hU1 hU2 N hN hNn M T₀ Φ dd η i ζ ι₀ Ψ a1 a2 a3 a4 a5
     MX T₁ Φ₁ dd₁ η₁ i₁ m1 m2 m3 φ hφi hφ

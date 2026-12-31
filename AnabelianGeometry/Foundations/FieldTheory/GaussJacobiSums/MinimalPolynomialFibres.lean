@@ -32,24 +32,6 @@ theorem splits_of_dvd (P : MonicIrreducible F) (hd : P.1.natDegree ∣ Module.fi
 theorem minpoly_eq_of_root (P : MonicIrreducible F) {x : F'} (hx : aeval x P.1 = 0) : minpoly F x = P.1 :=
   (minpoly.eq_of_irreducible_of_monic P.2.2 hx P.2.1).symm
 
-theorem fiber_card (P : MonicIrreducible F) (hd : P.1.natDegree ∣ Module.finrank F F') :
-    (univ.filter (fun x : F' => minpolyMonicIrreducible x = P)).card = P.1.natDegree := by
-  classical
-  have hsep : P.1.Separable := PerfectField.separable_of_irreducible P.2.2
-  have h := card_rootSet_eq_natDegree (K := F') hsep (splits_of_dvd P hd)
-  simp_rw [rootSet_def, Finset.coe_sort_coe, Fintype.card_coe] at h
-  rw [← h]
-  congr 1
-  ext x
-  simp only [mem_filter, mem_univ, true_and, Multiset.mem_toFinset]
-  rw [mem_aroots]
-  constructor
-  · intro hx
-    rw [← hx]
-    exact ⟨(minpolyMonicIrreducible x).2.1.ne_zero, minpoly.aeval F x⟩
-  · rintro ⟨_, hx⟩
-    exact Subtype.ext (minpoly_eq_of_root P hx)
-
 theorem image_eq : ((univ.image (minpolyMonicIrreducible (F := F) (F' := F')) : Finset (MonicIrreducible F)) : Set (MonicIrreducible F)) =
     {P : MonicIrreducible F | P.1.natDegree ∣ Module.finrank F F'} := by
   classical

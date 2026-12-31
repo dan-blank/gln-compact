@@ -57,12 +57,6 @@ def TowerExhaustedByLevels : Prop :=
       ∃ y' : twT c.k c.L c.A l (labelledPlaces c.S (AppendedPlaces c.P z N')), (y' : c.A) = (y : c.A) ∧
         y' ∈ UltralimitFunctionField.FrattiniLayerField c.k c.L c.A l N' (labelledPlaces c.S (AppendedPlaces c.P z N'))
 
-def LimitIsomorphismExists : Prop :=
-  ∀ (c c' : Curve p l m b n s Q) (z : ℕ → HPlace c.k c.L) (z' : ℕ → HPlace c'.k c'.L),
-    NewSeq c z → Covers c z → NewSeq c' z' → Covers c' z' →
-    (∀ N, Same (addedPointsDatum c z N N) (addedPointsDatum c' z' N N)) →
-    ∃ al : fullTowerGaloisGroup c.k c.L c.A l ≃ₜ* fullTowerGaloisGroup c'.k c'.L c'.A l, Cmp c c' z z' al
-
 def sequenceLabelPlace (c : Curve p l m b n s Q) (z : ℕ → HPlace c.k c.L) (N i : ℕ) : Option (HPlace c.k c.L) :=
   labAt c.S (AppendedPlaces c.P z N) i
 

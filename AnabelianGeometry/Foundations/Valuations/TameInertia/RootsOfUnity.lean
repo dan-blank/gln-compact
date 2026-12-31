@@ -54,10 +54,6 @@ theorem apply_mem_constants (σ : HE.GK K) {x : HE.Cl K} (hx : x ∈ HE.kSet (K 
   obtain ⟨n, hn, h⟩ := hx
   exact ⟨n, hn, by rw [← map_pow, h]⟩
 
-theorem inertia_fixes_constant {σ : HE.GK K} {w : ValuationSubring (HE.Cl K)} (hσ : HE.InertAt σ w) {x : HE.Cl K}
-    (hx : x ∈ HE.kSet (K := K) p) : σ x = x :=
-  constants_residue_injective w (apply_mem_constants σ hx) hx (hσ.2 x (mem_valuationSubring_of_mem_constants w hx))
-
 theorem pow_mem_constants {x : HE.Cl K} (hx : x ∈ HE.kSet (K := K) p) (a : ℕ) : x ^ p ^ a ∈ HE.kSet (K := K) p := by
   obtain ⟨n, hn, h⟩ := hx
   exact ⟨n, hn, by rw [← pow_mul, mul_comm, pow_mul, h]⟩
@@ -65,19 +61,6 @@ theorem pow_mem_constants {x : HE.Cl K} (hx : x ∈ HE.kSet (K := K) p) (a : ℕ
 theorem frobenius_apply_constant {g : HE.GK K} {w : ValuationSubring (HE.Cl K)} {a : ℕ} (hg : HE.Fr p g w a) {x : HE.Cl K}
     (hx : x ∈ HE.kSet (K := K) p) : g x = x ^ p ^ a :=
   constants_residue_injective w (apply_mem_constants g hx) (pow_mem_constants hx a) (hg.2.2 x (mem_valuationSubring_of_mem_constants w hx))
-
-theorem rootOfUnity_mem_constants₂ {ζ : HE.Cl K} {m : ℕ} (hm : ¬ p ∣ m) (hζ : ζ ^ m = 1) : ζ ∈ HE.kSet (K := K) p := by
-  have hm0 : m ≠ 0 := by rintro rfl; exact hm (dvd_zero p)
-  have hcop : Nat.Coprime p m := (Nat.Prime.coprime_iff_not_dvd (Fact.out)).2 hm
-  have hmod := Nat.ModEq.pow_totient hcop
-  refine ⟨Nat.totient m, Nat.totient_pos.2 (Nat.pos_of_ne_zero hm0), ?_⟩
-  rw [← Nat.mod_add_div (p ^ Nat.totient m) m, pow_add, pow_mul, hζ, one_pow, mul_one, hmod]
-  rcases Nat.lt_or_ge 1 m with h | h
-  · rw [Nat.mod_eq_of_lt h, pow_one]
-  · have : m = 1 := by omega
-    subst this
-    simp only [pow_one] at hζ
-    simp [hζ]
 
 end G
 end PadicSections

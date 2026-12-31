@@ -18,10 +18,6 @@ theorem cartier_iterate_add (Δ : CoordinateDerivation₂ C) (p : ℕ) (hadd : �
   | succ e ih => intro h h'; rw [Function.iterate_succ_apply', Function.iterate_succ_apply',
       Function.iterate_succ_apply', ih, hadd]
 
-theorem cartier_zero (Δ : CoordinateDerivation₂ C) (p : ℕ) (hadd : ∀ h h' : C.F, Δ.CartierOperator p (h + h') = Δ.CartierOperator p h + Δ.CartierOperator p h') :
-    Δ.CartierOperator p 0 = 0 := by
-  have := hadd 0 0; simp at this; exact this
-
 def cartierIterateAddHom (Δ : CoordinateDerivation₂ C) (p : ℕ) (hadd : ∀ h h' : C.F, Δ.CartierOperator p (h + h') = Δ.CartierOperator p h + Δ.CartierOperator p h') (e : ℕ) :
     C.F →+ C.F :=
   AddMonoidHom.mk' ((Δ.CartierOperator p)^[e]) (cartier_iterate_add Δ p hadd e)

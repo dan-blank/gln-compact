@@ -12,9 +12,6 @@ theorem divisorEval_eq (ψ : HPlace Ω L → A) (D : HDiv Ω L) : divisorEval ψ
   unfold divisorEval divisorReadingHom₂
   rw [Finsupp.liftAddHom_apply]
   rfl
-theorem divisorEval_add (ψ : HPlace Ω L → A) (D₁ D₂ : HDiv Ω L) :
-    divisorEval ψ (D₁ + D₂) = divisorEval ψ D₁ + divisorEval ψ D₂ := by
-  simp only [divisorEval_eq, map_add]
 theorem divisorEval_sub (ψ : HPlace Ω L → A) (D₁ D₂ : HDiv Ω L) :
     divisorEval ψ (D₁ - D₂) = divisorEval ψ D₁ - divisorEval ψ D₂ := by
   simp only [divisorEval_eq, map_sub]
@@ -31,9 +28,6 @@ theorem divisorEval_mod (H : AddSubgroup A) (ψ₁ ψ₂ : HPlace Ω L → A) (D
   unfold divisorEval Finsupp.sum
   rw [← Finset.sum_sub_distrib]
   exact AddSubgroup.sum_mem _ fun Q hQ => by rw [← smul_sub]; exact AddSubgroup.zsmul_mem _ (h Q hQ) _
-theorem divisorEval_congr (ψ₁ ψ₂ : HPlace Ω L → A) (D : HDiv Ω L) (h : ∀ Q ∈ D.support, ψ₁ Q = ψ₂ Q) :
-    divisorEval ψ₁ D = divisorEval ψ₂ D := by
-  unfold divisorEval; exact Finsupp.sum_congr fun Q hQ => by rw [h Q hQ]
 end PXsV5
 section DivisorReadingHom
 variable {Ω F E : Type} [Field Ω] [Field F] [Field E] [Algebra Ω F] [Algebra Ω E] {A : Type} [AddCommGroup A]

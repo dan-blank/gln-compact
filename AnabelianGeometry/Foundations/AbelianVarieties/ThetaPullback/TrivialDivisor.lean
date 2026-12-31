@@ -14,10 +14,6 @@ theorem automorphyCharacter_map_add {K Ω : Type} [Field K] [Field Ω] [Algebra 
   unfold ThetaVarietyData.χv
   rw [map_add, toMul_add, Units.val_mul]
 
-theorem theta_add_lattice₂ {K Ω : Type} [Field K] [Field Ω] [Algebra K Ω] (T : ThetaVarietyData K Ω)
-    (o1 : ∀ X (y : T.Λ), T.ϑ (X + y) = T.c y * T.χv y X * T.ϑ X)
-    (l : T.Λ) (X : T.M) : T.ϑ (X + l) = T.c l * T.χv l X * T.ϑ X := o1 X l
-
 theorem thetaPullback_zero_of_const (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k]
     [Algebra k Ω] [Algebra K Ω] [IsScalarTower K k Ω] (hp : p.Prime) (hU : IsUniversalDomain p K k Ω)
     (C : Cv K Ω) (hC : C.IsCurveModel) (T : ThetaVarietyData K Ω) (π : C.CurvePlace₂ → ZarhinThetaJacobians.ThetaQuotientGroup T) (a : T.M) (u : T.M → Ω)

@@ -16,12 +16,6 @@ def kummerKerAtLevel {K : Type} [Field K] (p l : ℕ) (D : HE.Datum K) (m : ℕ)
 theorem kummerKerAtLevel_iff {K : Type} [Field K] (p l : ℕ) (D : HE.Datum K) (m : ℕ) (x : D.Om)
     (g : HE.GK K) : HE.InKummerKernel p l D m x g ↔ ∀ b, 1 ≤ b → kummerKerAtLevel p l D m x g b := Iff.rfl
 
-def DatumFieldHasCharP : Prop :=
-  ∀ (p l : ℕ), p.Prime → l.Prime → p ≠ l →
-  ∀ (ka K : Type) [Field ka] [Finite ka] [CharP ka p] [Field K] [Algebra ka K],
-    B.IsFunField ka K → ∀ D : HE.Datum K, HE.DensityEvaluationRootConditions p l D → ∀ io ch, HE.EmbeddingWithCharacters p l D io ch →
-    CharP D.Om p
-
 def KummerKerIffCharacterPow : Prop :=
   ∀ (p l : ℕ), p.Prime → l.Prime → p ≠ l →
   ∀ (ka K : Type) [Field ka] [Finite ka] [CharP ka p] [Field K] [Algebra ka K],

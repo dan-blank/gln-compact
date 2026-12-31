@@ -26,23 +26,6 @@ def degreeHomFamily {G : Type} [Group G] [TopologicalSpace G] (deg : G → Profi
   | 0 => 1
   | (k + 1) => degreeModHom deg hd k.succPNat
 
-theorem degreeHom_of_constantDegree_exists_unique (hF : ConstantDegreeExists) (hU : ConstantDegreeUnique) : C3DegHom := by
-  intro p _ E _ _
-  obtain ⟨deg, hdeg, hMt⟩ := hF p E
-  refine ⟨degreeHomFamily deg hMt, ?_, ?_⟩
-  · intro n
-    cases n with
-    | zero => simp [degreeHomFamily]
-    | succ k =>
-      have : ((degreeHomFamily deg hMt (k + 1)).ker : Set (GK E)) = {g | (deg g).1 k.succPNat = 0} := by
-        ext g; simp only [SetLike.mem_coe, MonoidHom.mem_ker, Set.mem_setOf_eq]; rfl
-      rw [this]; exact (hMt k.succPNat).2
-  · intro g a ha n
-    have hab : a = deg g := hU p E g a (deg g) ha (hdeg g)
-    subst hab
-    obtain ⟨k, rfl⟩ : ∃ k : ℕ, n = k.succPNat := ⟨n.natPred, (PNat.succPNat_natPred n).symm⟩
-    rfl
-
 instance absoluteGalois_t2Space (E : Type) [Field E] : T2Space (GK E) := inferInstance
 instance totallyDisconnectedSpace_GK (E : Type) [Field E] : TotallyDisconnectedSpace (GK E) := inferInstance
 

@@ -51,55 +51,8 @@ theorem linearDisjoint_adjoin_simple_of_isIntegral (hA : ∀ a : A, IsIntegral K
   simp [pb, PowerBasis.coe_basis, IntermediateField.adjoin.powerBasis_gen]
 
 
-theorem linearDisjoint_algebraicClosure [CharZero K] (hA : ∀ a : A, IsIntegral K a → a ∈ Set.range (algebraMap K A)) :
-    (algebraicClosure K Ω).LinearDisjoint A := by
-  rw [IntermediateField.linearDisjoint_iff]
-  apply Submodule.LinearDisjoint.of_linearDisjoint_fg_left
-  intro M' hM' hfg
-  obtain ⟨S, rfl⟩ := hfg
-  have hSi : ∀ x ∈ (S : Set Ω), IsIntegral K x := fun x hx =>
-    (mem_algebraicClosure_iff' (F := K)).1 (hM' (Submodule.subset_span hx))
-  let E := IntermediateField.adjoin K (S : Set Ω)
-  have : FiniteDimensional K E := IntermediateField.finiteDimensional_adjoin hSi
-  obtain ⟨β, hβ⟩ := Field.exists_primitive_element K E
-  have hβi : IsIntegral K (E.val β) := (IsIntegral.of_finite K β).map E.val
-  have hle : Submodule.span K (S : Set Ω) ≤
-      (IntermediateField.adjoin K {E.val β}).toSubalgebra.toSubmodule := by
-    rw [Submodule.span_le]
-    intro s hs
-    have hsE : s ∈ E := IntermediateField.subset_adjoin K _ hs
-    have h1 : (⟨s, hsE⟩ : E) ∈ IntermediateField.adjoin K {β} := by rw [hβ]; trivial
-    have h2 : E.val ⟨s, hsE⟩ ∈ (IntermediateField.adjoin K {β}).map E.val :=
-      ⟨_, h1, rfl⟩
-    rw [IntermediateField.adjoin_map, Set.image_singleton] at h2
-    exact h2
-  have hd := linearDisjoint_adjoin_simple_of_isIntegral A hA hβi
-  rw [IntermediateField.linearDisjoint_iff] at hd
-  exact Submodule.LinearDisjoint.of_le_left_of_flat hd hle
-
 end
 
-
-theorem constExtTensorIsDomain_holds : ConstExtTensorIsDomain := by
-  intro K F _ _ _ _ hK
-  let Ω := FunFieldAlgClosure F
-  let f := IsScalarTower.toAlgHom K F Ω
-  let A : IntermediateField K Ω := f.fieldRange
-  have hA : ∀ a : A, IsIntegral K a → a ∈ Set.range (algebraMap K A) := by
-    rintro ⟨a, x, rfl⟩ ha
-    have hx : IsIntegral K x := by
-      have h1 : IsIntegral K (f x) := by
-        have := ha.map A.val
-        simpa using this
-      exact (isIntegral_algHom_iff f f.toRingHom.injective).1 h1
-    obtain ⟨c, hc⟩ := hK.2.2 x hx.isAlgebraic
-    refine ⟨c, Subtype.ext ?_⟩
-    change algebraMap K Ω c = f x
-    rw [← hc, AlgHom.commutes]
-  have hd := linearDisjoint_algebraicClosure A hA
-  have hd2 : (algebraicClosure K Ω).val.fieldRange.LinearDisjoint f.fieldRange := by
-    rw [IntermediateField.fieldRange_val]; exact hd
-  exact IntermediateField.LinearDisjoint.isDomain' hd2
 
 end V
 end PadicSections

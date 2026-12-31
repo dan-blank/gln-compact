@@ -1,5 +1,7 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.GenusOne.CofinitePlaces
+import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroTame.Statement
+import AnabelianGeometry.Foundations.FundamentalGroups.FrobeniusUniqueness.FrobeniusDensity
+import AnabelianGeometry.Foundations.FundamentalGroups.OpenSubgroupField.Density
 
 noncomputable section
 

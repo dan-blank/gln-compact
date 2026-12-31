@@ -1,6 +1,7 @@
 import Mathlib
 import AnabelianGeometry.Foundations.AbelianVarieties.CartierThetaSections.RootRationality
-import AnabelianGeometry.Foundations.AbelianVarieties.CartierThetaSections.GenericValues
+import AnabelianGeometry.Foundations.Curves.GaloisOrbits.GenericPointInfiniteOrbit
+import AnabelianGeometry.Foundations.AbelianVarieties.CartierThetaSections.ThetaRatioRational
 import AnabelianGeometry.Foundations.Curves.DivisorReduction.DivisorValuation
 import AnabelianGeometry.Foundations.Curves.ThetaQuasiPeriodicity.ConstantRatio
 import AnabelianGeometry.Foundations.Curves.GeneralPoints.AvoidanceLemmas
@@ -77,30 +78,6 @@ theorem rational_divisors_mono {K Ω : Type} [Field K] [Field Ω] [Algebra K Ω]
   refine ⟨?_, FL_le_FL_of_le₂ C hle hx.2⟩
   rw [← h]; exact hx.1
 
-theorem rational_place_of_mem_support (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k]
-    [Algebra k Ω] [Algebra K Ω] [IsScalarTower K k Ω] (hp : p.Prime) (hU : IsUniversalDomain p K k Ω)
-    (C : Cv K Ω) (hC : C.IsCurveModel) (h : ℕ) (T : ThetaVarietyData K Ω) (hT : T.IsThetaVariety p k h) (π : C.CurvePlace₂ → ZarhinThetaJacobians.ThetaQuotientGroup T)
-    {L : IntermediateField K Ω} (hL : IsAlgClosedFiniteTrdeg L) {a : T.M} {D : C.Dv} {e : T.M → C.F}
-    {c : C.CurvePlace₂ → T.M → Ωˣ} (he : Kvc C T π a D e c) (heL : ∀ b, T.IsFixedOverSubfield L b → e b ∈ C.FunctionSubfieldOver L)
-    {V : C.CurvePlace₂} (hV : D V ≠ 0) : C.IsRationalPointOver L V := by
-  have : IsAlgClosed L := hL.1
-  have hk0L : k0 K k Ω ≤ L := baseFixedField_le_of_closed hU L hL
-  obtain ⟨y, hy⟩ := QuotientAddGroup.mk_surjective (π V)
-  obtain ⟨b, hbk, hb⟩ := hT.o11 {y, y + a} {1} (by
-    intro z hz
-    rw [Finset.mem_singleton] at hz
-    subst hz
-    exact fun hd => hp.not_dvd_one (by exact_mod_cast hd))
-  have nb : T.ϑ (y + b) ≠ 0 := by simpa using hb y (by simp) 1 (by simp)
-  have nab : T.ϑ (y + a + b) ≠ 0 := by simpa using hb (y + a) (by simp) 1 (by simp)
-  have fb : T.IsFixedOverSubfield L b := fixed_of_fixed_baseField hk0L hbk
-  by_cases hg : C.IsGenericPointOver L V
-  · exact absurd (divisor_apply_eq_zero_of_theta_ne_zero p K k Ω hp hU C hC T π hg he hy.symm nb nab (heL b fb)) hV
-  refine (placeDivisorSecondStatement_holds p K k Ω hp hU C hC L V).2 (fun f hf hfV => ?_)
-  refine PadicSections.G.GreedyPointAvoidance.mem_of_alg L _ ?_
-  exact ((genericValuesStatement_holds p K k Ω hp hU C hC L).2 V).2.2.1 hg _
-    (placeValue_mem_ptF C L V f (Subfield.subset_closure (Or.inl hf)) hfV)
-
 theorem mem_addSubgroup_of_support_rational {K Ω : Type} [Field K] [Field Ω] [Algebra K Ω] (C : Cv K Ω)
     (L : IntermediateField K Ω) (G : AddSubgroup C.Dv) (hG : ∀ V : C.CurvePlace₂, C.IsRationalPointOver L V → C.pnt V ∈ G)
     {D : C.Dv} (hD : ∀ V ∈ D.support, C.IsRationalPointOver L V) : D ∈ G := by
@@ -111,26 +88,5 @@ theorem mem_addSubgroup_of_support_rational {K Ω : Type} [Field K] [Field Ω] [
     unfold Cv.pnt; rw [Finsupp.smul_single, smul_eq_mul, mul_one]
   rw [this]
   exact AddSubgroup.zsmul_mem _ (hG V (hD V hV)) _
-
-theorem qa_le_of_fx (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k]
-    [Algebra k Ω] [Algebra K Ω] [IsScalarTower K k Ω] (hp : p.Prime) (hU : IsUniversalDomain p K k Ω)
-    (h : ℕ) (T : ThetaVarietyData K Ω) (hT : T.IsThetaVariety p k h) {L : IntermediateField K Ω} (hL : IsAlgClosedFiniteTrdeg L) {a : T.M}
-    (fa : T.IsFixedOverSubfield L a) : SectionRatioField₂ (k0 K k Ω) T a ≤ L := by
-  have hk0L : k0 K k Ω ≤ L := baseFixedField_le_of_closed hU L hL
-  have hk0 : IsAlgClosedFiniteTrdeg (k0 K k Ω) := (Products₂.c0 p K k Ω hp hU).1
-  have hflL : T.fl a ≤ L :=
-    PadicSections.G.FixedIntegerCombinations.pointField_le_of_isRationalPoint T L ((Products₂.c0 p K k Ω hp hU).2.1 L hL).2 hT.o5f fa
-  refine IntermediateField.adjoin_le_iff.2 ?_
-  rintro x (hx | ⟨n, A, f, f', hn, hA, hf, hf', hne, rfl⟩)
-  · exact hk0L hx
-  obtain ⟨B, hB, hBs, hBa⟩ :=
-    (Products₂.s0a p K k Ω hp hU h T hT (k0 K k Ω) hk0).2.2.2 n A {a} hn hA
-  have hd : T.ThetaTranslateProduct B a ≠ 0 := hBa a (by simp)
-  have r1 := ((hf B hB hBs).1 a hd).1
-  have r2 := ((hf' B hB hBs).1 a hd).1
-  have hsup : k0 K k Ω ⊔ T.fl a ≤ L := sup_le hk0L hflL
-  have e : f a / f' a = (f a / T.ThetaTranslateProduct B a) / (f' a / T.ThetaTranslateProduct B a) := by field_simp
-  rw [e]
-  exact L.div_mem (hsup r1) (hsup r2)
 
 end PadicSections.G.Mv

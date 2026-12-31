@@ -33,22 +33,6 @@ theorem neg_pow_prime_pow (a : HE.Cl K) (n : ℕ) : (-a) ^ p ^ n = -(a ^ p ^ n) 
   have := map_neg (iterateFrobenius (HE.Cl K) p n) a
   simpa [iterateFrobenius_def] using this
 
-theorem exists_pow_pow_mul_sub_eq_mul {R : Subring (HE.Cl K)} {u b b' : HE.Cl K} (hu : u ∈ R) (hb' : b' ∈ R) {j : ℕ}
-    (h : b ^ p ^ j - b = u * b') : ∀ i, 1 ≤ i → ∃ c ∈ R, b ^ p ^ (j * i) - b = u * c := by
-  intro i hi
-  induction i, hi using Nat.le_induction with
-  | base => exact ⟨b', hb', by simpa using h⟩
-  | succ i hi ih =>
-    obtain ⟨c, hcR, hc'⟩ := ih
-    refine ⟨b' + u ^ (p ^ j - 1) * c ^ p ^ j, R.add_mem hb' (R.mul_mem (R.pow_mem hu _) (R.pow_mem hcR _)), ?_⟩
-    have hbi : b ^ p ^ (j * i) = b + u * c := by rw [← hc']; ring
-    have e1 : b ^ p ^ (j * (i + 1)) = (b ^ p ^ (j * i)) ^ p ^ j := by
-      rw [← pow_mul, ← pow_add, mul_add, mul_one]
-    have hp1 : 1 ≤ p ^ j := Nat.one_le_pow _ _ hp.out.pos
-    have e2 : u ^ p ^ j = u * u ^ (p ^ j - 1) := by rw [← pow_succ']; congr 1; omega
-    rw [e1, hbi, add_pow_char_pow, mul_pow, e2]
-    linear_combination h
-
 theorem exists_frobenius_pow_sub_eq_uniformizer_mul (F : Subfield (HE.Cl K)) (w : ValuationSubring (HE.Cl K)) {u : HE.Cl K}
     (hu : IsUniformiserOfSubfield F w u) (hres : ∀ x ∈ w, ∃ c ∈ HE.kSet (K := K) p, w.valuation (x - c) < 1)
     {b : HE.Cl K} (hb : b ∈ IntegralConstantSubring p F w) :

@@ -79,9 +79,6 @@ def comp (W : ValuationSubring K) (j : IsLocalRing.ResidueField W →+* F) (y : 
       rw [res_zero W hxi (by rw [inv_inv]; exact hx), map_zero]
       exact y.zero_mem
 
-theorem mem_comp (W : ValuationSubring K) (j : IsLocalRing.ResidueField W →+* F) (y : ValuationSubring F)
-    (x : K) : x ∈ comp W j y ↔ ∃ h : x ∈ W, j (IsLocalRing.residue W ⟨x, h⟩) ∈ y := Iff.rfl
-
 end CompositeValuationSubring₂
 end G
 end PadicSections

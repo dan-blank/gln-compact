@@ -86,9 +86,6 @@ def levelConstantsCharP {K : Type} [Field K] (l : ℕ) (D : Datum K) (hc : (p : 
       obtain ⟨n, hn, h⟩ := ha.2
       exact ⟨n, hn, by rw [inv_pow, h]⟩⟩ }
 
-theorem mem_levelConstantsCharP {K : Type} [Field K] (l : ℕ) (D : Datum K) (hc : (p : D.Om) = 0) (m b : ℕ)
-    (z : D.Om) : z ∈ levelConstantsCharP l D hc m b ↔ z ∈ LevelConstants p l D m b := Iff.rfl
-
 end PartnerConstantSubfield
 end G
 end PadicSections

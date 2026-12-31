@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.PadicAnalysis.StrassmannWronskianStatements
+import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.LimitSections.UnramifiedLimit
 
 open Filter Topology
 
@@ -208,30 +208,6 @@ theorem strassmann_finite_zeros (a : ℕ → K) (ha : Tendsto (fun n => ‖a n�
   exact finite_zeros N a ha hall hr
 
 end StrassmannTheorem
-
-theorem strassmannFiniteZeros_holds : StrassmannFiniteZeros := by
-  intro q _ a ha hne
-  exact StrassmannTheorem.strassmann_finite_zeros a ha hne
-
-theorem padicSeriesEqOfNatValues_holds : PadicSeriesEqOfNatValues := by
-  intro q _ a b ha hb h
-  by_contra hab
-  have hne : ∃ n, (a - b) n ≠ 0 := by
-    by_contra h'
-    push Not at h'
-    exact hab (funext fun n => sub_eq_zero.1 (h' n))
-  have hc : Tendsto (fun n => ‖(a - b) n‖) atTop (𝓝 0) := by
-    have := ha.add hb
-    rw [zero_add] at this
-    exact squeeze_zero (fun _ => norm_nonneg _) (fun n => norm_sub_le _ _) this
-  have hfin := StrassmannTheorem.strassmann_finite_zeros (a - b) hc hne
-  refine (Set.infinite_of_injective_forall_mem (f := fun s : ℕ => (s : ℂ_[q]))
-    Nat.cast_injective (fun s => ?_)) hfin
-  have hs : ‖(s : ℂ_[q])‖ ≤ 1 := IsUltrametricDist.norm_natCast_le_one ℂ_[q] s
-  refine ⟨hs, ?_⟩
-  have h1 := (StrassmannTheorem.summable_mul_pow ha hs).hasSum.sub (StrassmannTheorem.summable_mul_pow hb hs).hasSum
-  rw [h s, sub_self] at h1
-  simpa [Pi.sub_apply, sub_mul] using h1
 
 end B
 end PadicSections

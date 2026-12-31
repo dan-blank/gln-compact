@@ -2,7 +2,7 @@ import Mathlib
 import ForMathlib.Compatibility.MemLp
 import AnabelianGeometry.Foundations.FundamentalGroups.OpenSubgroupField.NonNormalStatements
 import AnabelianGeometry.Foundations.FundamentalGroups.OpenSubgroupField.FixedField
-import AnabelianGeometry.Foundations.Curves.ConstantExtension.PlacesAbove
+import AnabelianGeometry.Foundations.Assembly.KummerReduction.Statements
 
 noncomputable section
 
@@ -50,11 +50,6 @@ theorem closureIdentificationOverFixedField_holds : OpenSubgroupUniqueness.Closu
   have : Algebra.IsAlgebraic (OpenSubgroupUniqueness.SeparableFixedFieldOfSubgroup H) (HE.Cl K) := Algebra.IsAlgebraic.tower_top (K := K) _
   have : IsAlgClosure (OpenSubgroupUniqueness.SeparableFixedFieldOfSubgroup H) (HE.Cl K) := ⟨inferInstance, inferInstance⟩
   exact ⟨IsAlgClosure.equiv (OpenSubgroupUniqueness.SeparableFixedFieldOfSubgroup H) (AlgebraicClosure (OpenSubgroupUniqueness.SeparableFixedFieldOfSubgroup H)) (HE.Cl K)⟩
-
-theorem finitelyManyPlacesAbove_holds : OpenSubgroupUniqueness.FinitelyManyPlacesAbove := by
-  intro K _ H hfd v
-  have := hfd
-  exact ValuationExtensionAbove.finite_valuationSubrings_above (K' := K) (OpenSubgroupUniqueness.SeparableFixedFieldOfSubgroup H) v
 
 end G
 end PadicSections
@@ -200,15 +195,6 @@ theorem galoisGroupFixedFieldEmbedding_holds : OpenSubgroupUniqueness.GaloisGrou
       rw [jm_apply₃]
       simp only [AlgEquiv.trans_apply, AlgEquiv.apply_symm_apply]
       rfl
-
-end G
-end PadicSections
-
-namespace PadicSections
-namespace G
-
-theorem closure_identification_statements : OpenSubgroupUniqueness.ClosureIdentificationOverFixedField ∧ OpenSubgroupUniqueness.GaloisGroupFixedFieldEmbedding ∧ OpenSubgroupUniqueness.ValuationPullbackCompatibility ∧ OpenSubgroupUniqueness.FinitelyManyPlacesAbove :=
-  ⟨closureIdentificationOverFixedField_holds, galoisGroupFixedFieldEmbedding_holds, valuationPullbackCompatibility_holds, finitelyManyPlacesAbove_holds⟩
 
 end G
 end PadicSections

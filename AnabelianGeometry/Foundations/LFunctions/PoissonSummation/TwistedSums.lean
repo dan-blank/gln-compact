@@ -70,33 +70,6 @@ theorem character_constantIdele_eq_one {Rm : Type} [CommMonoid Rm] {f : B.HDiv k
   · exact hP.1.2.2.1 _ ⟨a, fun _ => rfl⟩
   · exact map_one ch
 
-theorem divisorQuotientUnitChar_uniformizerScaledFamily {Rm : Type} [CommGroup Rm] {pi : B.HPlace ka K → Kˣ} (hpi : ∀ V, B.IsUnif V (pi V : K))
-    (hd : ∀ a : K, a ≠ 0 → ∃ D : B.HDiv ka K, B.IsDivOf ka K a D) {f : B.HDiv ka K} (hf0 : f ≠ 0)
-    {ch : Ide ka K →* Rmˣ} (hP : PrD f ch) (E : B.HDiv ka K) {a : K} (ha : B.InL E a)
-    (hx : IsUnit (reduceModDivisor f (uniformizerScaledFamily pi E a))) :
-    divisorQuotientUnitChar hP.1.1 (fun V => ⟨_, hpi V⟩) ch hP.1.2.2.2 hx.unit = (ch (piE pi (chosenDivisor (ka := ka) a)))⁻¹ := by
-  have hu : ∀ V : B.HPlace ka K, ∃ t : K, B.IsUnif V t := fun V => ⟨_, hpi V⟩
-  obtain ⟨ha0, hex⟩ := (isUnit_reduce_uniformizerScaledFamily_iff hpi hd hP.1.1 hf0 E ha).1 hx
-  set a' : Kˣ := Units.mk0 a ha0
-  have hdiv : B.IsDivOf ka K (a' : K) (chosenDivisor (ka := ka) a) := isDivOf_chosenDivisor hd ha0
-  set x := unitPartIdele pi a' (chosenDivisor (ka := ka) a) with hxdef
-  have hxU : x ∈ UnitIdelesOneModDivisor (0 : B.HDiv ka K) := by
-    refine mem_UD_iff.2 ⟨fun v => valuation_unitPartIdele hpi hdiv hu v, fun v => ?_⟩
-    rw [Finsupp.zero_apply]
-    exact og_zero_of_mem (sub_mem ((v.1.valuation_le_one_iff _).1
-      (le_of_eq (valuation_unitPartIdele hpi hdiv hu v))) v.1.one_mem)
-  have he : hx.unit = unitIdeleReduction f ⟨x, hxU⟩ := by
-    ext1
-    rw [IsUnit.unit_spec, unitIdeleReduction_val₂]
-    refine reduceModDivisor_congr fun V hV => ?_
-    simp only [ideleComponentFamily, hxdef, unitPartIdele_apply hdiv hu, uniformizerScaledFamily, hex V hV, Units.val_mul, a',
-      Units.val_mk0, Units.val_zpow_eq_zpow_val, zpow_neg, inv_inv]
-  rw [he, divisorQuotientUnitChar_U]
-  have h1 : ch (piE pi (chosenDivisor (ka := ka) a)) = (ch x)⁻¹ := by
-    rw [hxdef]; unfold unitPartIdele
-    rw [map_mul, character_constantIdele_eq_one hP, one_mul, map_inv, inv_inv]
-  rw [h1, inv_inv]
-
 end FunctionFieldLFunctionRoots₂
 end G
 end PadicSections

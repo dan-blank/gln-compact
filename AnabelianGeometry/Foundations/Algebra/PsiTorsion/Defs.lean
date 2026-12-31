@@ -31,27 +31,6 @@ def IsIntegralLiftChoice (La : Finset X.A) (S : X.A) : Prop :=
     S ^ m * (((X.h i)⁻¹ : X.Aˣ) : X.A) ^ (X.q ^ (X.κ - 1)) ∈ R0 X La) ∧
   IsUnit S ∧ ∀ a : X.A, ∃ m : ℕ, (X.Dt.y * X.EvalAtCoordinate X.D0) ^ m * a ∈ R0 X La
 
-def IntegralLiftChoiceExists : Prop :=
-  ∀ X : FrobeniusLevelData, X.IsFrobeniusLevelData → ∀ n0 x0, X.Good n0 x0 → ∃ (La : Finset X.A) (S : X.A), IsIntegralLiftChoice X La S
-
-def TorOf : Prop :=
-  ∀ X : FrobeniusLevelData, X.IsFrobeniusLevelData → ∀ n0 x0, X.Good n0 x0 → ∀ (La : Finset X.A) (S : X.A), IsIntegralLiftChoice X La S →
-    ∀ D : Polynomial X.Wk, X.NzP D → ∀ et ∈ X.NN n0 x0, ∃ j : ℕ, S ^ j * et ∈ ThetaIterateSpan X n0 x0 D La
-
-def NilOf : Prop :=
-  ∀ X : FrobeniusLevelData, X.IsFrobeniusLevelData → ∀ n0 x0, X.Good n0 x0 → ∀ (La : Finset X.A) (S : X.A), IsIntegralLiftChoice X La S →
-    ∀ D : Polynomial X.Wk, X.NzP D → ∀ a : X.A, (∃ j : ℕ, S ^ j * a ∈ ThetaIterateSpan X n0 x0 D La) →
-      ∃ N : ℕ, (X.ThetaOperator₂ n0 x0 (x0 X.ist))^[N] a ∈ ThetaIterateSpan X n0 x0 D La
-
-theorem glue (h1 : IntegralLiftChoiceExists) (h2 : TorOf) (h3 : NilOf) : FrobeniusLevelData.FiniteThetaAbsorption := by
-  intro X hX n0 x0 hG
-  obtain ⟨La, S, hC⟩ := h1 X hX n0 x0 hG
-  refine ⟨La, fun D hD et het => ?_⟩
-  obtain ⟨N, hN⟩ := h3 X hX n0 x0 hG La S hC D hD et (h2 X hX n0 x0 hG La S hC D hD et het)
-  have hfix : X.ThetaOperator₂ n0 x0 (x0 X.ist) et = et := het.1
-  rw [Function.iterate_fixed hfix] at hN
-  exact hN
-
 end NilpotenceDefinitions
 end Hzk
 end G

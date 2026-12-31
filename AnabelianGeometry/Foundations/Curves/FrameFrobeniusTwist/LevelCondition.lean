@@ -27,18 +27,6 @@ theorem pm_symm_apply_pm (e : F ≃+* F') (σ : k ≃+* k) (he : ∀ c, e (algeb
     change y ∈ ((V.1.comap e.symm.symm.symm.toRingHom).comap e.symm.symm.toRingHom) ↔ y ∈ V.1
     simp [ValuationSubring.mem_comap]
 
-theorem pm_apply_pm_symm (e : F ≃+* F') (σ : k ≃+* k) (he : ∀ c, e (algebraMap k F c) = algebraMap k F' (σ c))
-    (x : PadicSections.B.Pic k F') : pm e σ he (pm e.symm σ.symm (he_symm e σ he) x) = x := by
-  induction x using QuotientAddGroup.induction_on with
-  | H D =>
-    rw [picardMap_mk, picardMap_mk]
-    congr 1
-    ext V
-    rw [divisorMap_apply, divisorMap_apply]
-    congr 1
-    apply Subtype.ext
-    ext y
-    simp [hq]
 end
 
 theorem chi_triv {K k : Type} [Field K] [Field k] [Algebra K k] (𝒯 : T2 K k) (l : ℕ) (N : Subgroup 𝒯.Pg)

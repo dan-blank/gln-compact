@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.AbelianVarieties.TorsionZeroCount.ProductSlices
+import AnabelianGeometry.Foundations.AbelianVarieties.ThetaProduct.FirstSliceRegular
+import AnabelianGeometry.Foundations.Statements.CurvesAndJacobians.Part07
 
 noncomputable section
 

@@ -17,15 +17,6 @@ def PlaceRestrictsToPlace : Prop :=
     ∀ (ka : Type) [Field ka] [Finite ka] [Algebra ka K] (c : ka),
       algebraMap ka K c ∈ x.1.comap (algebraMap K L')
 
-def LiftsTransitiveOnValuationRings : Prop :=
-  ∀ (p : ℕ) (K : Type) [Field K] (L' : IntermediateField K (HE.Cl K)) (hLL : LL p K ≤ L')
-    (Γ : Type) [Group Γ] (lift : Γ → HE.GK K) (U : Subgroup (HE.GK K)),
-    (∀ u ∈ U, ∀ a ∈ L', u a = a) → (∀ σ ∈ HE.barPart p ⊤, ∃ γ, (lift γ)⁻¹ * σ ∈ U) →
-    ∀ x x' : ValuationSubring L',
-      x.comap (IntermediateField.inclusion hLL).toRingHom =
-        x'.comap (IntermediateField.inclusion hLL).toRingHom →
-      ∃ γ : Γ, ∀ a b : L', lift γ (a : HE.Cl K) = b → (a ∈ x ↔ b ∈ x')
-
 end FunctionFieldLFunctionRoots
 end G
 end PadicSections

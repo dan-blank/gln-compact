@@ -8,10 +8,6 @@ namespace V
 
 open B
 
-def PlaceResidueFieldFiniteDim : Prop :=
-  ∀ (K FK : Type) [Field K] [Field FK] [Algebra K FK], IsFunField K FK → ∀ V : HPlace K FK,
-    FiniteDimensional K (V.ring ⧸ (V.max).comap V.ring.subtype)
-
 section Step
 variable {K FK : Type} [Field K] [Field FK] [Algebra K FK]
 
@@ -102,33 +98,6 @@ theorem finrank_riemannRochSpace_add_single_le₃ {g : ℤ} (hg : IsGenus K FK g
     nlinarith
 
 end Bound
-
-theorem riemannRochDimAddEffectiveLe_of_residueFinite (hB : UniformizersAndDivisorsExist) (hR : PlaceResidueFieldFiniteDim) : RiemannRochDimAddEffectiveLe := by
-  classical
-  intro K FK _ _ _ hFF g hg D E hE
-  obtain ⟨hu, -⟩ := hB K FK hFF
-  induction E using Finsupp.induction generalizing D with
-  | zero =>
-    rw [add_zero, show HDiv.deg (0 : HDiv K FK) = 0 from map_zero (degHom K FK), add_zero]
-  | single_add a b f haf hb ih =>
-    have hfa : f a = 0 := Finsupp.notMem_support_iff.1 haf
-    have hEa := hE a
-    simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_same, hfa, add_zero,
-      Finsupp.coe_zero, Pi.zero_apply] at hEa
-    have hf0 : 0 ≤ f := by
-      intro V
-      have := hE V
-      by_cases hV : V = a
-      · subst hV; simp [hfa]
-      · simpa [Finsupp.single_apply, Ne.symm hV] using this
-    obtain ⟨t, ht⟩ := hu a
-    have h1 := finrank_riemannRochSpace_add_single_le₃ hg ht (hR K FK hFF a) (D + f) b.toNat
-    rw [Int.toNat_of_nonneg hEa] at h1
-    have h2 := ih D hf0
-    have e : D + (Finsupp.single a b + f) = (D + f) + Finsupp.single a b := by abel
-    rw [e, divisor_deg_add₁₉, divisor_deg_single₁₁]
-    push_cast at h1 ⊢
-    linarith
 
 end V
 end PadicSections

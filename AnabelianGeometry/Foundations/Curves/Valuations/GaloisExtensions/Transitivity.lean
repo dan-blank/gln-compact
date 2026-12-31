@@ -43,9 +43,6 @@ theorem mem_smul (W : ValuationSubring L) (σ : L ≃ₐ[K] L) (b : L)
   smul_one σ := Subtype.ext (map_one σ)
   smul_mul σ a b := Subtype.ext (map_mul σ (a : L) b)
 
-theorem act_coe (W : ValuationSubring L) (σ : L ≃ₐ[K] L) (b : integralClosure (A0 K L W) L) :
-    ((letI := act K L W; σ • b : integralClosure (A0 K L W) L) : L) = σ b := rfl
-
 end S3ValT
 end K
 end PadicSections

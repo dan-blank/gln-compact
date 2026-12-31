@@ -49,12 +49,6 @@ instance cornerMonoid_monoid [hG : Fact (IsMinimalIdempotentFamily ph Sl e)] : M
   one_mul a := CornerMonoid.ext (funext fun κ => minimalIdempotent_mul_eq_of_corner hG.out a.val a.und κ)
   mul_one a := CornerMonoid.ext (funext fun κ => mul_minimalIdempotent_eq_of_corner hG.out a.val a.und κ)
 
-theorem cornerMonoid_mul_val [Fact (IsMinimalIdempotentFamily ph Sl e)] (a b : CornerMonoid ph Sl e) (κ : ℕ) :
-    (a * b).val κ = a.val κ * b.val κ := rfl
-
-theorem cornerMonoid_one_val [Fact (IsMinimalIdempotentFamily ph Sl e)] (κ : ℕ) :
-    (1 : CornerMonoid ph Sl e).val κ = e κ := rfl
-
 end
 
 end Hzk

@@ -29,20 +29,4 @@ theorem FinitelyGeneratedDefinitionField.fg {K k : Type} [Field K] [Field k] [Al
   rw [Algebra.smul_def]
   exact Subfield.mul_mem _ (hK _) (hb i)
 
-open PadicSections.G.ThetaVarieties in
-theorem FinitelyGeneratedDefinitionField.fmK (hFmE : FmE) {p : ℕ} (hp : p.Prime) {K k Ω : Type} [Field K] [Field k] [Field Ω]
-    [Algebra K k] [Algebra k Ω] [Algebra K Ω] [IsScalarTower K k Ω]
-    (hs : ∃ s : Finset K, Subfield.closure (s : Set K) = ⊤) (hU : IsUniversalDomain p K k Ω) (hU' : IsUniversalDomain p k k Ω)
-    (K₁ : IntermediateField K k) [FiniteDimensional K K₁] {Fk : Type} [Field Fk] [Algebra k Fk]
-    (M : CurveModelData k Ω Fk) (F₀ : Subfield Fk) (hok : M.ok) (hKf : ZarhinThetaJacobians.Kf (k := k) K₁ F₀) :
-    ∃ (L : Subfield k) (F₁ : Subfield M.C.F), SL p L ∧ IsSeparableOverFinitelyGenerated L ∧ IsFormOver₂ M.C L F₁ := by
-  have : IsScalarTower K₁ k Ω := inferInstance
-  have : Algebra.IsAlgebraic K k := hU.2.1.isAlgebraic
-  have : CharP K p := hU.1
-  have hU₁ : IsUniversalDomain p K₁ k Ω :=
-    ⟨charP_of_injective_algebraMap (algebraMap K K₁).injective p,
-      { isAlgClosed := hU.2.1.isAlgClosed, isAlgebraic := Algebra.IsAlgebraic.tower_top (K := K) (L := K₁) (A := k) },
-      hU.2.2.1, hU.2.2.2⟩
-  exact hFmE p K₁ k Ω hp (FinitelyGeneratedDefinitionField.fg hs K₁) hU₁ hU' Fk M F₀ hok hKf
-
 end PadicSections.G.Mv

@@ -1,7 +1,5 @@
-import AnabelianGeometry.Foundations.HeckeAlgebras.HeckeRelations.Statement
 import AnabelianGeometry.Foundations.AutomorphicForms.WhittakerSums.IdeleRepresentative
 import AnabelianGeometry.Foundations.HeckeAlgebras.HeckeRelations.Eigenvalues
-import AnabelianGeometry.Foundations.HeckeAlgebras.HeckeRelations.Characters
 import AnabelianGeometry.Foundations.Curves.FunctionFieldPlaces.Main
 import AnabelianGeometry.Foundations.AutomorphicForms.WhittakerSums.LowDegree
 import AnabelianGeometry.Foundations.LFunctions.HeckeFunctionalEquation.RiemannRochSpaces
@@ -167,31 +165,6 @@ theorem relIndex_repartitionAddSubgroup_sub (hB : FunctionFieldBasicProperties k
     omega
 
 end
-
-theorem repartitionQuotientCard_holds : RepartitionQuotientCard := by
-  intro ka K _ _ _ _ hK hU D E R hE hR1 hR2
-  have hB := base_holds ka K hK
-  rw [← relIndex_repartitionAddSubgroup_sub hB _ E hE rfl D, AddSubgroup.relIndex, AddSubgroup.index_eq_card, ← Nat.card_eq_finsetCard]
-  refine Nat.card_congr (Equiv.ofBijective (fun r : R =>
-    (QuotientAddGroup.mk (⟨r.1, (Submodule.mem_toAddSubgroup _).2 (hR1 r.1 r.2)⟩ : repartitionAddSubgroup D) :
-      repartitionAddSubgroup D ⧸ (repartitionAddSubgroup (D - E)).addSubgroupOf (repartitionAddSubgroup D))) ⟨fun r1 r2 h => ?_, fun q => ?_⟩)
-  · rw [QuotientAddGroup.eq, AddSubgroup.mem_addSubgroupOf] at h
-    have h' : -r1.1 + r2.1 ∈ PadicSections.K.RrA (D - E) := (Submodule.mem_toAddSubgroup _).1 h
-    refine Subtype.ext ((hR2 r1.1 (hR1 r1.1 r1.2)).unique ⟨r1.2, by rw [sub_self]; exact zero_mem _⟩ ⟨r2.2, ?_⟩)
-    have : r1.1 - r2.1 = -(-r1.1 + r2.1) := by abel
-    rw [this]; exact neg_mem h'
-  · induction q using QuotientAddGroup.induction_on with
-    | H η =>
-      obtain ⟨r, hr, hdiff⟩ := (hR2 η.1 ((Submodule.mem_toAddSubgroup _).1 η.2)).exists
-      refine ⟨⟨r, hr⟩, ?_⟩
-      show (QuotientAddGroup.mk _ : repartitionAddSubgroup D ⧸ (repartitionAddSubgroup (D - E)).addSubgroupOf (repartitionAddSubgroup D)) = QuotientAddGroup.mk η
-      rw [QuotientAddGroup.eq, AddSubgroup.mem_addSubgroupOf]
-      refine (Submodule.mem_toAddSubgroup _).2 ?_
-      have : ((-(⟨r, (Submodule.mem_toAddSubgroup _).2 (hR1 r hr)⟩ : repartitionAddSubgroup D) + η : repartitionAddSubgroup D) : B.HPlace ka K → K) = η.1 - r := by
-        simp [neg_add_eq_sub]
-      rw [this]; exact hdiff
-
-theorem whittakerDataHeckeProperty_holds : WhittakerDataHeckeProperty := heckeIdentityReduction_holds heckeEigenvalueRelations_holds repartitionQuotientCard_holds repartitionCharacterSum_holds
 
 end FunctionFieldLFunctionRoots₂
 end G

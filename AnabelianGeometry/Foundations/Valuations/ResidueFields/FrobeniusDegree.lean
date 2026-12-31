@@ -37,44 +37,6 @@ theorem exists_frobenius_degree_of_frobAt {C : Type} [Field C] (p : ℕ) (hp : p
   have := hg.2 a ha
   rwa [hn] at this
 
-theorem degree_dvd_frobenius_degree {K : Type} [Field K] (p : ℕ) (hp : p.Prime) (g : HE.GK K)
-    (u : ValuationSubring (HE.Cl K)) (D d : ℕ) (hFr : HE.Fr p g u D) (hd : HE.DegIs p u d) : d ∣ D := by
-  have hc : Nat.card (IsLocalRing.ResidueField (HE.below u)) ≠ 0 := by
-    rw [hd]; exact pow_ne_zero _ hp.ne_zero
-  have : Finite (IsLocalRing.ResidueField (HE.below u)) := Nat.finite_of_card_ne_zero hc
-  letI := Fintype.ofFinite (IsLocalRing.ResidueField (HE.below u))
-  have key : ∀ a : HE.below u,
-      (IsLocalRing.residue _ a) ^ (p ^ D) = IsLocalRing.residue (HE.below u) a := by
-    intro a
-    rw [← map_pow, ← sub_eq_zero, ← map_sub, IsLocalRing.residue_eq_zero_iff,
-      ValuationSubring.valuation_lt_one_iff]
-    have e : (((a ^ (p ^ D) - a : HE.below u)) : K) = (a : K) ^ (p ^ D) - a := by push_cast; ring
-    rw [e]
-    unfold HE.below
-    rw [comap_valuation_lt_one_iff₁₇, map_sub, map_pow]
-    have ha : algebraMap K (HE.Cl K) a ∈ u := a.2
-    have h := hFr.2.2 _ ha
-    rw [AlgEquiv.commutes] at h
-    rwa [Valuation.map_sub_swap]
-  have hu : ∀ x : (IsLocalRing.ResidueField (HE.below u))ˣ, x ^ (p ^ D - 1) = 1 := by
-    intro x
-    obtain ⟨a, ha⟩ := IsLocalRing.residue_surjective (x : IsLocalRing.ResidueField (HE.below u))
-    have h1 : (x : IsLocalRing.ResidueField (HE.below u)) ^ (p ^ D) = x := by rw [← ha]; exact key a
-    have hpos : 1 ≤ p ^ D := Nat.one_le_pow _ _ hp.pos
-    apply Units.ext
-    have h2 : (x : IsLocalRing.ResidueField (HE.below u)) ^ (p ^ D - 1) * x = 1 * x := by
-      rw [← pow_succ, Nat.sub_add_cancel hpos, one_mul, h1]
-    simpa using mul_right_cancel₀ x.ne_zero h2
-  have hdv := (FiniteField.forall_pow_eq_one_iff (IsLocalRing.ResidueField (HE.below u)) (p ^ D - 1)).1 hu
-  rw [← Nat.card_eq_fintype_card, hd] at hdv
-  have hg := Nat.pow_sub_one_gcd_pow_sub_one p d D
-  rw [Nat.gcd_eq_left hdv] at hg
-  have h1 : 1 ≤ p ^ d := Nat.one_le_pow _ _ hp.pos
-  have h2 : 1 ≤ p ^ Nat.gcd d D := Nat.one_le_pow _ _ hp.pos
-  have h3 : p ^ d = p ^ Nat.gcd d D := by omega
-  have h4 := Nat.pow_right_injective hp.two_le h3
-  exact Nat.gcd_eq_left_iff_dvd.1 h4.symm
-
 end PuncturedLineFrobeniusOrbits
 end G
 end PadicSections

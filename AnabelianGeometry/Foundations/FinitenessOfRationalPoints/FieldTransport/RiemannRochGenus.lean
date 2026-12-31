@@ -66,15 +66,6 @@ def lequiv (D : HDiv K F) : LSp D ≃+ LSp (D.mapDomain (pmap eK eF h)) where
   right_inv y := Subtype.ext (eF.apply_symm_apply (y : F'))
   map_add' x y := Subtype.ext (map_add eF (x : F) (y : F))
 
-include eK eF h in
-theorem genus_transfer (hg : GenusGeTwo K F) : GenusGeTwo K' F' := by
-  obtain ⟨D, hfin, hD⟩ := hg
-  have hc : ∀ (r : K) (m : LSp D), lequiv eK eF h D (r • m) = eK r • lequiv eK eF h D m :=
-    fun r m => Subtype.ext (ringEquiv_map_smul_of_algebraMap_comm eK eF h r (m : F))
-  refine ⟨D.mapDomain (pmap eK eF h), finite_semi eK (lequiv eK eF h D) hc, ?_⟩
-  rw [deg_map eK eF h, ← finrank_semi eK (lequiv eK eF h D) hc]
-  exact hD
-
 end UnivC
 end B
 end PadicSections

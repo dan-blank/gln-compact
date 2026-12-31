@@ -12,9 +12,6 @@ variable {l : ℕ} [Fact l.Prime] {Ω κ F : Type} [Field Ω] [Field κ] [Field 
 theorem val1 {y : F} {V : ValuationSubring F} (h : LiesOverGaussPoint₂ b y V) : V.valuation y = 1 := by
   simpa using h.2 0 b.O.zero_mem
 
-theorem mem_of {y : F} {V : ValuationSubring F} (h : LiesOverGaussPoint₂ b y V) : y ∈ V :=
-  (V.valuation_le_one_iff _).1 (val1 h).le
-
 theorem pert {y z : F} {V : ValuationSubring F} (h : LiesOverGaussPoint₂ b y V) (hz : V.valuation (z - y) < 1) : LiesOverGaussPoint₂ b z V := by
   refine ⟨h.1, fun c hc => ?_⟩
   have e : z - algebraMap Ω F c = (y - algebraMap Ω F c) + (z - y) := by ring
@@ -45,18 +42,6 @@ theorem gaussValuation_unit_mul {y : F} {V : ValuationSubring F} (h : LiesOverGa
   exact vunit h.1 hν ha hb
 
 theorem norm_le_one_iff {c : Ω} : ‖b.j c‖ ≤ 1 ↔ c ∈ b.O := (b.ok.2.2.1 c).symm
-
-theorem veq {V : ValuationSubring F} (h1 : ∀ c, algebraMap Ω F c ∈ V ↔ c ∈ b.O) {x x' : Ω} (hx' : x' ≠ 0)
-    (he : ‖b.j x‖ = ‖b.j x'‖) : V.valuation (algebraMap Ω F x) = V.valuation (algebraMap Ω F x') := by
-  have hj : b.j x' ≠ 0 := (_root_.map_ne_zero _).2 hx'
-  have hn : ‖b.j x'‖ ≠ 0 := norm_ne_zero_iff.2 hj
-  have hx : x ≠ 0 := by
-    rintro rfl; rw [map_zero, norm_zero] at he; exact hn he.symm
-  have hq : ‖b.j (x / x')‖ = 1 := by rw [map_div₀, norm_div, he, div_self hn]
-  have hq' : ‖b.j (x / x')⁻¹‖ = 1 := by rw [map_inv₀, norm_inv, hq, inv_one]
-  have hu := vunit h1 (div_ne_zero hx hx') (norm_le_one_iff.1 hq.le) (norm_le_one_iff.1 hq'.le)
-  have e : x = (x / x') * x' := by field_simp
-  rw [e, map_mul, map_mul, hu, one_mul]
 
 theorem vlt {V : ValuationSubring F} (h1 : ∀ c, algebraMap Ω F c ∈ V ↔ c ∈ b.O) {x x' : Ω} (hx' : x' ≠ 0)
     (hl : ‖b.j x‖ < ‖b.j x'‖) : V.valuation (algebraMap Ω F x) < V.valuation (algebraMap Ω F x') := by

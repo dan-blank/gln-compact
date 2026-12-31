@@ -154,34 +154,5 @@ theorem series_clearedChordNumerator_eq_shift (U : TiltedModelCover X Y) (j : Fi
   rw [PowerSeries.coeff_mk, PowerSeries.coeff_mk, coeff_chordNumerator_eq_add, tilt_series_coeff_eq_rd U hx' hkx h1x,
     tilt_series_coeff_eq_rd U hy' hky h1y]
 
-def ClearedChordDenominator (U : TiltedModelCover X Y) (j : Fin (r + 1)) (n : ℕ) (x : F) (x₀ : B) : U.L (X.w j).1 :=
-  algebraMap _ _ (M.red (X.w j).1 (X.ta j ^ (2 * n) * x)) + (-x₀) • algebraMap _ _ (M.red (X.w j).1 (X.ta j ^ (2 * n)))
-
-theorem clearedChordDenominator_mem_discRegularSpan (U : TiltedModelCover X Y) (j : Fin (r + 1)) (n : ℕ) {x : F} (x₀ : B)
-    (hx : X.ta j ^ (2 * n) * x ∈ DiscRegularFunctions X j) : ClearedChordDenominator U j n x x₀ ∈ DiscRegularSpan X B U.L j := by
-  unfold ClearedChordDenominator DiscRegularSpan
-  exact Submodule.add_mem _ (Submodule.subset_span ⟨_, hx, rfl⟩)
-    (Submodule.smul_mem _ _ (Submodule.subset_span ⟨_, ta_pow_mem_discRegularFunctions j (2 * n), rfl⟩))
-
-theorem LtL_U2M_C2_eulerFactorGeometricSeries (U : TiltedModelCover X Y) (j : Fin (r + 1)) (n : ℕ) {x : F} (x₀ : B)
-    {s : U.L (X.w j).1 → PowerSeries B} (hs : IsDiscSeriesMap₂ U j s) (hx : X.ta j ^ (2 * n) * x ∈ DiscRegularFunctions X j) :
-    s (ClearedChordDenominator U j n x x₀) = PowerSeries.mk fun k : ℕ => U.rd (S.C.co (X.ex x) j ((k : ℤ) - 2 * n)) +
-      (-x₀) * (if (k : ℤ) - 2 * n = 0 then 1 else 0) := by
-  obtain ⟨hser, -, hring, hsmul, -⟩ := hs
-  have mx : algebraMap _ (U.L (X.w j).1) (M.red (X.w j).1 (X.ta j ^ (2 * n) * x)) ∈ DiscRegularSpan X B U.L j :=
-    Submodule.subset_span ⟨_, hx, rfl⟩
-  have mp : algebraMap _ (U.L (X.w j).1) (M.red (X.w j).1 (X.ta j ^ (2 * n))) ∈ DiscRegularSpan X B U.L j :=
-    Submodule.subset_span ⟨_, ta_pow_mem_discRegularFunctions j (2 * n), rfl⟩
-  unfold ClearedChordDenominator
-  rw [(hring _ mx _ (Submodule.smul_mem _ _ mp)).2.1, hsmul _ _ mp, hser _ hx, hser _ (ta_pow_mem_discRegularFunctions j (2 * n))]
-  ext k
-  simp only [DiscPowerSeries, map_add, PowerSeries.coeff_mk, PowerSeries.coeff_smul, smul_eq_mul]
-  rw [coeff_expansion_ta_pow_mul, coeff_ex_ta_pow]
-  push_cast
-  split_ifs with h1 h2 h2
-  · rw [rd_one₂]
-  · exact absurd (by omega) h2
-  · exact absurd (by omega) h1
-  · rw [rd_zero₂]
 end U2MC2
 end PadicSections.G.LocalCurveModels

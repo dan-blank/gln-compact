@@ -146,36 +146,6 @@ def CurveWithFormSecondStatement : Prop :=
     D.deg = (C.g : ℤ) - 1 → (∀ V ∈ D.support ∪ Φ.D₀.support, C.IsRationalPointOver L V ∧ Φ.t V ∈ C.FunctionSubfieldOver L) →
     Φ.t C.inf ∈ C.FunctionSubfieldOver L → d D ∈ L
 
-def J1 : Prop :=
-  ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
-    [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModel →
-  ∀ (Φ : C.Frm) (d : C.Dv → Ω), Cv.IsThetaDeterminant Φ d →
-    ∃ (β : C.Dv →+ C.Dv →+ ZMod 2) (ε : ℤˣ),
-      (∀ X Y : C.Dv, X ∈ B.DegreeZeroDivisors Ω C.F → Y ∈ B.DegreeZeroDivisors Ω C.F → Disjoint X.support Y.support →
-        β Y X = β X Y) ∧
-      ∀ (f : C.F) (Df : C.Dv), f ≠ 0 → B.IsDivOf Ω C.F f Df → ∃ a : Ω, a ≠ 0 ∧
-        ∀ D : C.Dv, D.deg = (C.g : ℤ) - 1 →
-          d (D - Df) = a * (∏ V ∈ D.support, C.lead Φ V Df f ^ D V) ^ (ε : ℤ) *
-            (-1 : Ω) ^ (β Df D).val * d D
-
-def CurveWithFormThirdStatement : Prop :=
-  ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
-    [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModel →
-  ∀ (Φ : C.Frm) (d : C.Dv → Ω), Cv.IsThetaDeterminant Φ d →
-    ∀ (D' : C.Dv) (f : Module.Basis (Fin C.g) Ω (B.LSp D')), D'.deg = 2 * (C.g : ℤ) - 1 →
-      ∃ a : Ω, a ≠ 0 ∧ ∀ P : Fin C.g → C.CurvePlace₂, (∀ i i', i < i' → Φ.lt (P i) (P i')) →
-        (∀ j, P j ∉ D'.support) →
-        d (D' - ∑ j, Finsupp.single (P j) 1) =
-          a * (∏ j, (-1 : Ω) ^ (∑ W ∈ D'.support with Φ.lt W (P j), D' W)) *
-            (Matrix.of fun j a' => C.vl (P j) (f a' : C.F)).det
-
-def J3 : Prop :=
-  ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
-    [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModelWithThetaCharacteristic →
-  ∀ (Φ : C.Frm) (d : C.Dv → Ω), Cv.IsThetaDeterminant Φ d →
-    ∃ Q : ↥(B.DegreeZeroDivisors Ω C.F) → Ωˣ, IsQuadraticUnitsFunction Q ∧ ∀ X : ↥(B.DegreeZeroDivisors Ω C.F),
-      d (C.κ - (X : C.Dv)) = Q X * d (C.κ + (X : C.Dv))
-
 def Mv : Prop :=
   ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
     [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModel →
@@ -196,12 +166,6 @@ def RationalSpanStatement : Prop :=
     (∀ (V : C.CurvePlace₂) (t f : C.F) (j : ℤ), C.IsRationalPointOver L V → t ∈ C.FunctionSubfieldOver L → B.IsUnif V t → f ∈ C.FunctionSubfieldOver L →
       C.cf V t j f ∈ L) ∧
     (D ∈ B.DegreeZeroDivisors Ω C.F → C.fl D ≤ L)
-
-def CurveWithFormFourthStatement : Prop :=
-  ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
-    [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModel →
-  ∀ (L : IntermediateField K Ω) (X : C.Dv), IsSepClosed L → X ∈ B.DegreeZeroDivisors Ω C.F → C.fl X ≤ L →
-    ∃ y ∈ B.Prin Ω C.F, ∀ V ∈ (X + y).support, C.IsRationalPointOver L V
 
 def CurveWithFormFifthStatement : Prop :=
   ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]

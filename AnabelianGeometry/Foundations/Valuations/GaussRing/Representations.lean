@@ -22,11 +22,6 @@ def Rep (x : RatFunc F) (f g : Polynomial u) : Prop := phi u g ≠ 0 ∧ x * iA 
 theorem gaussRing_iA_injective : Function.Injective (iA u) :=
   (RatFunc.algebraMap_injective F).comp (Polynomial.map_injective _ Subtype.val_injective)
 
-theorem ne_zero_of_phi {g : Polynomial u} (h : phi u g ≠ 0) : iA u g ≠ 0 := by
-  intro h0
-  apply h
-  rw [show g = 0 from gaussRing_iA_injective u (by rw [h0, map_zero]), map_zero]
-
 theorem cross {x : RatFunc F} {f g f' g' : Polynomial u} (h : Rep u x f g) (h' : Rep u x f' g') :
     f * g' = f' * g := by
   apply gaussRing_iA_injective u

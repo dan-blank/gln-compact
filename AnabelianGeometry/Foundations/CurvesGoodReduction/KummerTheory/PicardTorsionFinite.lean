@@ -1,8 +1,13 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Curves.Curves.HyperellipticPicardDivisibility.TorsionInjection
-import AnabelianGeometry.Foundations.CurvesGoodReduction.KummerTheory.Main
-import AnabelianGeometry.Foundations.CurvesGoodReduction.KummerTheory.PairingDuality
-import AnabelianGeometry.Foundations.CurvesGoodReduction.KummerTheory.SurjectivityStatements
+import AnabelianGeometry.Foundations.CurvesGoodReduction.KummerTheory.PlacesCharZero
+import AnabelianGeometry.Foundations.Curves.FundamentalGroups.KummerTheory.KummerGenerator
+import AnabelianGeometry.Foundations.Curves.FundamentalGroups.KummerTheory.OrderOfPower
+import AnabelianGeometry.Foundations.Curves.FundamentalGroups.MaximalProPExtension.Unramified
+import AnabelianGeometry.Foundations.Curves.Valuations.GaloisExtensions.Transitivity
+import AnabelianGeometry.Foundations.Curves.FundamentalGroups.KummerTheory.KummerCharacter
+import AnabelianGeometry.Foundations.CurvesGoodReduction.Tower.Defs
+import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.ArithmeticStage.CoverAndWildPlace
 
 noncomputable section
 
@@ -75,16 +80,6 @@ theorem PiDFin_tors [CharZero K] [IsAlgClosed K] (hF : B.IsFunField K F) (n : â„
   exact PadicSections.K.picZero_nTorsion_finite_of_finite_ratFunc n hn
 
 end
-
-theorem piDSurj_fin : PicPrimePowTorsionFinite := by
-  intro p hp k _ _ FY _ _ hF n
-  have : CharZero (AlgebraicClosure k) := charZero_algebraicClosure_numberField
-  have h := PiDFin_tors hF (p ^ n) (Nat.one_le_iff_ne_zero.mpr (pow_pos hp.out.pos n).ne')
-  exact h.to_subtype
-
-theorem kummerPicTorsionFinite_holds : KummerPicTorsionFinite := by
-  intro p hp k _ _ FYk FY _ _ _ _ _ _ hF n
-  exact piDSurj_fin p k FY hF n
 
 end V
 end PadicSections

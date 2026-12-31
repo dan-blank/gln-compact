@@ -1,5 +1,4 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.JetDeterminant.DegreeZeroStatement
 import AnabelianGeometry.Foundations.Curves.DivisorPullback.SinglePole
 import AnabelianGeometry.Foundations.Curves.DivisorPullback.DegreeTower
 import AnabelianGeometry.Foundations.Curves.DivisorPullback.Explicit
@@ -49,14 +48,6 @@ theorem single_deg [IsAlgClosed k] (hF : IsFunField k F) (hK : IsFunField k K₁
   exact (mul_left_cancel₀ hm e2).symm
 
 end VDegMain
-
-theorem vPullDeg : DivisorPullbackDegreeZero := by
-  intro k F _ _ _ p l n hS K₁ _ _ hK z D D' hP hD0
-  obtain ⟨hk, -, -, -, -, hF, -⟩ := hS
-  have hdegF : ∀ W : HPlace k F, W.deg = 1 := (PadicSections.V.CBaseT_base k F hF).2.2.2.2.2.1
-  rw [PullbackAdditiveUnique.uniq hF hK z D D' _ hP (PullbackExistsPrincipal.pull_spec hF hK z D),
-    VDegPull.deg_pull hF hK z (VDegTow.idx z) hdegF (fun V => VDegMain.single_deg hF hK z V) D,
-    hD0, mul_zero]
 
 end G
 end PadicSections

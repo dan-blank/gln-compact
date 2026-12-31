@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.SectionResidues.Defs
+import AnabelianGeometry.Foundations.FundamentalGroups.OuterActionFactoring.Lifts
 
 noncomputable section
 

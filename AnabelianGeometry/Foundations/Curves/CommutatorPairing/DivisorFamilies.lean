@@ -49,10 +49,6 @@ theorem omega_inv (h : (F' ≃ₐ[F] F') → F') (σ τ : F' ≃ₐ[F] F') :
   simp only [omega, Pi.inv_apply, map_inv₀]
   field_simp
 
-theorem commutatorMultiplicative_holds : CommutatorMultiplicative := by
-  intro k F F' _ _ _ _ _ _ _ _ _ _ _ _ M M' h h' hM hM'
-  exact ⟨fam_mul hM hM', omega_mul h h'⟩
-
 theorem fam_sum {ι : Type} (s : Finset ι) (M : ι → HDiv k F') (h : ι → (F' ≃ₐ[F] F') → F')
     (hM : ∀ i ∈ s, IsFam (M i) (h i)) :
     IsFam (∑ i ∈ s, M i) (∏ i ∈ s, h i) ∧

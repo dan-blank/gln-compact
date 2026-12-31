@@ -24,9 +24,6 @@ theorem Gk_pow_of_Gk {k : FinitePadicSubfield l} {σ : Au l} (h : IsIsometryFixi
   | zero => simpa using isIsometryFixing_one k
   | succ n ih => rw [pow_succ]; exact isIsometryFixing_mul ih h
 
-theorem isIsometryFixing_of_le {k K : FinitePadicSubfield l} (h : k.1 ≤ K.1) {σ : Au l} (hσ : IsIsometryFixingField K σ) : IsIsometryFixingField k σ :=
-  ⟨hσ.1, fun a ha => hσ.2 a (h ha)⟩
-
 theorem pow_fix {σ : Au l} {x : ℂ_[l]} (h : σ x = x) (n : ℕ) : (σ ^ n) x = x := by
   induction n with
   | zero => rfl
@@ -81,44 +78,6 @@ theorem decomp (hC : IsCyclicPrimeDegreeExtension₂ k K η τ) {σ : Au l} (hσ
   refine (hC.2.2.2.2 _ hg).1 ?_
   rw [eta_mul hC (isIsometryFixing_inv (Gk_pow_of_Gk hτ _)) hσ, eta_inv hC (Gk_pow_of_Gk hτ _), eta_pow hC, ZMod.natCast_zmod_val]
   ring
-
-theorem apply_mem_cyclicExtension (hAx : AxLemma₄) (hC : IsCyclicPrimeDegreeExtension₂ k K η τ) {σ : Au l} (hσ : IsIsometryFixingField k σ) {x : ℂ_[l]} (hx : x ∈ K.1) :
-    σ x ∈ K.1 := by
-  apply fixIn hAx K
-  intro ρ hρ
-  have hρk : IsIsometryFixingField k ρ := isIsometryFixing_of_le hC.2.1 hρ
-  have hc : IsIsometryFixingField k (σ⁻¹ * ρ * σ) := isIsometryFixing_mul (isIsometryFixing_mul (isIsometryFixing_inv hσ) hρk) hσ
-  have h0 : η (σ⁻¹ * ρ * σ) = 0 := by
-    rw [eta_mul hC (isIsometryFixing_mul (isIsometryFixing_inv hσ) hρk) hσ, eta_mul hC (isIsometryFixing_inv hσ) hρk, eta_inv hC hσ,
-      (hC.2.2.2.2 ρ hρk).2 hρ]
-    ring
-  have hK : σ.symm (ρ (σ x)) = x := ((hC.2.2.2.2 _ hc).1 h0).2 x hx
-  calc ρ (σ x) = σ (σ.symm (ρ (σ x))) := (σ.apply_symm_apply _).symm
-    _ = σ x := by rw [hK]
-
-theorem mem_base_of_generator_fixed (hAx : AxLemma₄) (hC : IsCyclicPrimeDegreeExtension₂ k K η τ) {x : ℂ_[l]} (hx : x ∈ K.1) (h : τ x = x) : x ∈ k.1 := by
-  apply fixIn hAx k
-  intro σ hσ
-  have hK : ((τ ^ (η σ).val)⁻¹ * σ) x = x := (decomp hC hσ).2 x hx
-  have e : σ = τ ^ (η σ).val * ((τ ^ (η σ).val)⁻¹ * σ) := (mul_inv_cancel_left _ _).symm
-  rw [e]
-  show (τ ^ (η σ).val) (((τ ^ (η σ).val)⁻¹ * σ) x) = x
-  rw [hK, pow_fix h]
-
-theorem pow_prime_apply_eq_of_mem (hC : IsCyclicPrimeDegreeExtension₂ k K η τ) {x : ℂ_[l]} (hx : x ∈ K.1) : (τ ^ l) x = x := by
-  have hg := Gk_pow_of_Gk hC.2.2.1 l
-  have h0 : η (τ ^ l) = 0 := by rw [eta_pow hC]; exact ZMod.natCast_self l
-  exact ((hC.2.2.2.2 _ hg).1 h0).2 x hx
-
-theorem pow_ne (hC : IsCyclicPrimeDegreeExtension₂ k K η τ) {i : ℕ} (h0 : 0 < i) (hi : i < l) : ∃ x ∈ K.1, (τ ^ i) x ≠ x := by
-  by_contra hne
-  push Not at hne
-  have hg := Gk_pow_of_Gk hC.2.2.1 i
-  have hK : IsIsometryFixingField K (τ ^ i) := ⟨hg.1, fun a ha => hne a ha⟩
-  have h1 := (hC.2.2.2.2 _ hg).2 hK
-  rw [eta_pow hC] at h1
-  have := Nat.le_of_dvd h0 ((CharP.cast_eq_zero_iff (ZMod l) l i).1 h1)
-  omega
 
 end E
 

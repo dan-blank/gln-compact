@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.SectionCount.FieldStatement
+import AnabelianGeometry.Foundations.Statements.GenericTower.FrobeniusPush
+import AnabelianGeometry.Foundations.Statements.GenericTower.Basic
 
 noncomputable section
 
@@ -78,25 +79,5 @@ theorem exists_valuationSubring_comap_eq₈ {L T : Type} [Field L] [Field T] (f 
 
 
 end G
-
-theorem cntPt_holds : PadicSections.G.rootsOfUnityAndPlacesExist := by
-  intro k L A _ _ _ _ _ l h
-  obtain ⟨hk, -, -, -, -, hp, hl, -⟩ := h
-  refine ⟨G.exists_twRoots l hp hl, ?_⟩
-  intro x
-  obtain ⟨O, hO⟩ := G.exists_valuationSubring_comap_eq₈
-    (algebraMap L (G.twT k L A l (insert x (∅ : Set (B.HPlace k L))))) x.1
-  have hne : O ≠ ⊤ := by
-    rintro rfl
-    apply x.2.2
-    rw [← hO]
-    ext b
-    simp [ValuationSubring.mem_comap]
-  have hkO : ∀ c : k, algebraMap L (G.twT k L A l (insert x (∅ : Set (B.HPlace k L))))
-      (algebraMap k L c) ∈ O := by
-    intro c
-    rw [← ValuationSubring.mem_comap, hO]
-    exact x.2.1 c
-  exact ⟨⟨O, hne, hkO⟩, hO⟩
 
 end PadicSections

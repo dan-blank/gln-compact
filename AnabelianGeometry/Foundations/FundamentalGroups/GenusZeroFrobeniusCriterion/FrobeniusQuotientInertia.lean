@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.CanonicalInertiaGenerators.Statements
+import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroFrobeniusCriterion.IfStatement
 
 noncomputable section
 
@@ -39,6 +39,5 @@ theorem inert (K : Type) [Field K] (u : ValuationSubring (HE.Cl K)) (g g' : HE.G
 
 end FrobeniusQuotientInertia
 
-theorem frobeniusQuotientInertia_holds : Fr0InL := FrobeniusQuotientInertia.inert
 end G
 end PadicSections

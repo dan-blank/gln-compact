@@ -49,11 +49,4 @@ theorem fK_le_Q_of_le (h0 : W 0 = 1) (hm : ∀ i j, W i * W j ∈ A L W) (F₀ :
   rintro _ ⟨c, hc, rfl⟩
   exact ⟨algebraMap k Fk c, A_const h0 hc, 1, A_one h0, one_ne_zero, by simp⟩
 
-theorem mem_descentField_of_mem_generatedRing (F₀ : Subfield Fk) (hW : ∀ j, W j ∈ fK L F₀) {f : Fk} (hf : f ∈ A L W) :
-    f ∈ fK L F₀ := by
-  obtain ⟨M, c, hc, rfl⟩ := hf
-  refine sum_mem fun l _ => ?_
-  rw [Algebra.smul_def]
-  exact mul_mem (Subfield.subset_closure (Or.inl ⟨c l, hc l, rfl⟩)) (hW l)
-
 end PadicSections.G.FractionField₂

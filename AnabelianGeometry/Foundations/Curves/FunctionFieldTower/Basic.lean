@@ -15,12 +15,6 @@ variable (k : Type) {F : Type} [Field k] [Field F] [Algebra k F]
 
 def tDiv : HDiv k F →+ ValuationDivisor₂ F := Finsupp.mapDomain.addMonoidHom (fun W : HPlace k F => W.1)
 
-def tPl (V : ValuationSubring F) (hk : ∀ c : k, algebraMap k F c ∈ V) (hV : V ≠ ⊤) :
-    HPlace k F := ⟨V, hk, hV⟩
-
-theorem tDiv_injective : Function.Injective (tDiv k (F := F)) :=
-  Finsupp.mapDomain_injective (fun _ _ h => Subtype.ext h)
-
 structure AlgClosedFunctionFieldProperties : Prop where
   deg_one : ∀ W : HPlace k F, W.deg = 1
   ord : ∀ (W : HPlace k F) (f : F) (m : ℤ), f ≠ 0 →
@@ -66,36 +60,6 @@ structure TLeaves : Prop where
   kk : ConstantFieldProperties₂
   fn : TFunLeaf
   res : TResLeaf
-
-theorem tIsConst_towerFieldConstants (hT : TLeaves) {ka K : Type} [Field ka] [Finite ka] [Field K]
-    [Algebra ka K] {l : ℕ} (H : Subgroup (Gal ka K l)) : TIsConst H (towerFieldConstants (FixedFieldInfDelta H)) := by
-  intro x
-  rw [← hT.const ka K l H x]
-  exact ⟨fun ⟨c, hc⟩ => hc ▸ c.2, fun h => ⟨⟨x, h⟩, rfl⟩⟩
-
-section Tower
-variable (hT : TLeaves) {ka K : Type} [Field ka] [Finite ka] [Field K] [Algebra ka K] {l : ℕ}
-  (hK : IsFunField ka K) (H : Subgroup (Gal ka K l)) (hH : IsOpenSub H)
-  (k : Type) [Field k] [Algebra k (FixedFieldInfDelta H)] (hk : TIsConst H k)
-
-def placeUnderValuationSubring (V : ValuationSubring (M ka K l)) (hV : V ≠ ⊤) : HPlace k (FixedFieldInfDelta H) :=
-  tPl k (restrictValuationSubring (FixedFieldInfDelta H) V) ((hT.kk ka K l H k hk).2.2.2 _)
-    (fun h => hV (((hT.res ka K l hK H hH).1 V).1 h))
-
-theorem placeUnderValuationSubring_mem (V : ValuationSubring (M ka K l)) (hV : V ≠ ⊤) (x : FixedFieldInfDelta H) :
-    (x : M ka K l) ∈ V ↔ x ∈ (placeUnderValuationSubring hT hK H hH k hk V hV).1 := Iff.rfl
-
-theorem placeUnderValuationSubring_surj (W : HPlace k (FixedFieldInfDelta H)) :
-    ∃ (V : ValuationSubring (M ka K l)) (hV : V ≠ ⊤), placeUnderValuationSubring hT hK H hH k hk V hV = W := by
-  obtain ⟨V, hV⟩ := (hT.res ka K l hK H hH).2 W.1
-  have hVt : V ≠ ⊤ := fun h => W.2.2 (hV ▸ ((hT.res ka K l hK H hH).1 V).2 h)
-  exact ⟨V, hVt, Subtype.ext hV⟩
-
-include hT hK hH hk in
-theorem tGen_fix : AlgClosedFunctionFieldProperties k (F := FixedFieldInfDelta H) :=
-  hT.gen _ _ (hT.kk ka K l H k hk).1 (hT.fn ka K l hK H hH k hk) (hT.kk ka K l H k hk).2.2.2
-
-end Tower
 
 end G
 end PadicSections

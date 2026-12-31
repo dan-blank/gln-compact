@@ -76,12 +76,6 @@ def TowerExcludedSetHypothesis : Prop := ForallGlobalFunctionField fun p _ _ _ K
 def PLift : Prop := ForallGlobalFunctionField fun p _ _ _ K _ _ => ∀ (X : Cv K) (a : ℕ), X.IsAdmissibleCurve p a →
   ∃ g : X.G, ∀ c ∈ HE.kSet (K := K) p, g.1 c = c ^ p ^ a
 
-def PCount : Prop := ForallGlobalFunctionField fun p l _ _ K _ _ => ∀ (X : Cv K) (a : ℕ), X.IsAdmissibleCurve p a → ∀ (h : Stab p l X) dg g₀, AreDegreesAndFrobeniusElements p X a dg g₀ →
-  ∀ (g : X.G) (n : ℕ) (v : X.I), 1 ≤ n → (∀ c ∈ HE.kSet (K := K) p, g.1 c = c ^ p ^ (a * n)) →
-    {V : HPlace (kF (K := K) p) (CompositumWithConstants₂ p X.F) | CurveTraceFormula.phFix (rs p l X h g) V ∧ ∃ w : ValuationSubring (HE.Cl K),
-      w.comap (algebraMap (CompositumWithConstants₂ p X.F) (HE.Cl K)) = V.1 ∧ w.comap (algebraMap X.F (HE.Cl K)) = v.1}.ncard =
-      if dg v ∣ n then dg v else 0
-
 end ConstantCompositumTower
 end G
 end PadicSections

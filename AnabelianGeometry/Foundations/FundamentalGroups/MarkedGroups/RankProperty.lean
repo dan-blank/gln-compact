@@ -5,18 +5,6 @@ namespace PadicSections
 namespace G
 namespace MarkedGroupRankProperty
 
-def rkG (l : ℕ) (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {r : ℕ} (c : Fin r → G) : Prop :=
-  CgLift l G ∧
-    (∃ m : ℕ, 0 < m ∧ ∀ H : Subgroup G, IsOpen (H : Set G) →
-      CgD l H ((if r = 0 then 2 else 1) + H.index * m)) ∧
-    (∀ i : Fin r, c i ≠ 1) ∧
-    ∀ (i j : Fin r) (w : G),
-      (∃ z ∈ (Subgroup.zpowers (c i)).topologicalClosure,
-        w * z * w⁻¹ ≠ 1 ∧ w * z * w⁻¹ ∈ (Subgroup.zpowers (c j)).topologicalClosure) →
-      i = j ∧ w ∈ (Subgroup.zpowers (c i)).topologicalClosure
-
-theorem rankCharacterProperty_iff_markedGroupRank {l : ℕ} (D : SdDatum l) : characterLiftRankFormula D ↔ rkG l (DatumQuotientGroup D) (quotientPlaceGenerators D) := Iff.rfl
-
 variable {G G' : Type} [Group G] [Group G'] [TopologicalSpace G] [TopologicalSpace G']
 
 theorem ker_open_comp {P P' M : Type} [Group P] [Group P'] [Group M] [TopologicalSpace P]
@@ -25,10 +13,6 @@ theorem ker_open_comp {P P' M : Type} [Group P] [Group P'] [Group M] [Topologica
   have : ((φ.comp f).ker : Set P) = f ⁻¹' (φ.ker : Set P') := by
     ext x; simp
   rw [this]; exact h.preimage hf
-
-theorem mem_map_iff (e : G ≃ₜ* G') (H : Subgroup G) (x : G) :
-    e x ∈ H.map e.toMulEquiv.toMonoidHom ↔ x ∈ H := by
-  rw [Subgroup.mem_map_equiv]; simp
 
 theorem open_map (e : G ≃ₜ* G') (H : Subgroup G) (hH : IsOpen (H : Set G)) :
     IsOpen ((H.map e.toMulEquiv.toMonoidHom : Subgroup G') : Set G') := by

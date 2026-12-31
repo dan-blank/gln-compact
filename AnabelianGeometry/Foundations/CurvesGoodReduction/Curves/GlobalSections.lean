@@ -152,43 +152,5 @@ theorem holomorphic_forms_dim_of_base_facts : HolomorphicFormsDimOfBasic.{0} := 
   rw [← e.finrank_eq]
   exact_mod_cast hdimK
 
-theorem no_regular_vector_field_of_base_facts : NoVectorFieldOfBaseFacts.{0} := by
-  intro hBase hRRK k F _ _ _ _ hF g hg hg2 δ hδ
-  obtain ⟨-, -, -, hL0, -, -, hΩ⟩ := hBase k F hF
-  obtain ⟨hfd, hdim⟩ := holomorphic_forms_dim_of_base_facts hBase hRRK k F hF g hg
-  let φ : KaehlerDifferential k F →ₗ[F] F := δ.liftKaehlerDifferential
-  have hφ : ∀ f : F, φ (KaehlerDifferential.D k F f) = δ f := fun f =>
-    Derivation.liftKaehlerDifferential_comp_D δ f
-  let ψ : O.BoundedPoleForms k F 0 →ₗ[k] F := (φ.restrictScalars k).comp (O.BoundedPoleForms k F 0).subtype
-  have hreg : (O.BoundedPoleForms k F 0).map (φ.restrictScalars k) ≤ LSp (0 : HDiv k F) := by
-    rw [O.BoundedPoleForms, Submodule.map_span_le]
-    intro η hη
-    apply Submodule.subset_span
-    intro V t ht
-    obtain ⟨h, hη', hv⟩ := hη V t ht
-    rw [Finsupp.coe_zero, Pi.zero_apply, neg_zero, zpow_zero] at hv ⊢
-    have ht1 : t ∈ V.1 := (V.1.valuation_le_one_iff t).mp ht.1.le
-    have hδt : V.1.valuation (δ t) ≤ 1 := (V.1.valuation_le_one_iff _).mpr (hδ V t ht1)
-    rw [hη', LinearMap.restrictScalars_apply, map_smul, smul_eq_mul, hφ, map_mul]
-    exact mul_le_one' hv hδt
-  have hrange : LinearMap.range ψ ≤ LSp (0 : HDiv k F) := by
-    rintro _ ⟨η, rfl⟩
-    exact hreg ⟨η.1, η.2, rfl⟩
-  have : FiniteDimensional k (LSp (0 : HDiv k F)) := (hg.1 0).1
-  have hr1 : Module.finrank k (LinearMap.range ψ) ≤ 1 := by
-    rw [← hL0]; exact Submodule.finrank_mono hrange
-  have hrn := LinearMap.finrank_range_add_finrank_ker ψ
-  have hk : LinearMap.ker ψ ≠ ⊥ := by
-    intro h
-    rw [h, finrank_bot] at hrn
-    omega
-  obtain ⟨η, hηk, hη0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hk
-  have hη0' : (η : KaehlerDifferential k F) ≠ 0 := fun h => hη0 (Subtype.ext h)
-  have hφη : φ η = 0 := hηk
-  have hsp := (finrank_eq_one_iff_of_nonzero' (η : KaehlerDifferential k F) hη0').mp hΩ
-  ext f
-  obtain ⟨c, hc⟩ := hsp (KaehlerDifferential.D k F f)
-  rw [← hφ, ← hc, map_smul, hφη, smul_zero, Derivation.zero_apply]
-
 end V
 end PadicSections

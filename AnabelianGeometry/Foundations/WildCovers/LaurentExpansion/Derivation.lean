@@ -128,15 +128,5 @@ noncomputable def LaurentDerivation : Derivation K (LaurentSeries K) (LaurentSer
     change LaurentDerivativeFun (x * y) = x • LaurentDerivativeFun y + y • LaurentDerivativeFun x
     rw [laurentDerivativeFun_mul, smul_eq_mul, smul_eq_mul]
 
-theorem laurentDerivation_apply (x : LaurentSeries K) : LaurentDerivation x = LaurentDerivativeFun x := rfl
-
-theorem laurentDerivativeFun_reg {s : LaurentSeries K} (hs : ∀ n : ℤ, n < 0 → s.coeff n = 0) :
-    ∀ n : ℤ, n < 0 → (LaurentDerivativeFun s).coeff n = 0 := by
-  intro n hn
-  rw [laurentDerivativeFun_coeff]
-  rcases lt_or_eq_of_le (show n + 1 ≤ 0 by omega) with h | h
-  · rw [hs _ h, mul_zero]
-  · rw [h]; simp
-
 end Y
 end PadicSections

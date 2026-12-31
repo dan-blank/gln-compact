@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.MovingPoints.Openness
+import AnabelianGeometry.Foundations.Curves.MovingPoints.Admissibility
 import AnabelianGeometry.Foundations.Curves.CartierInjectivity.CoefficientOrder
 import AnabelianGeometry.Foundations.Curves.ExactFormsMovingPoints.MovingDivisor
 import AnabelianGeometry.Foundations.WildCovers.FunctionFields.PlacesAndForms
@@ -85,23 +85,12 @@ theorem OOpPar_fin [IsAlgClosed k] (hF : IsFunField k F)
 
 end
 
-def LocalFormsCharZero : Prop := ∀ (k F : Type) [Field k] [IsAlgClosed k] [CharP k 0]
-  [Field F] [Algebra k F], IsFunField k F → DerivIntegralOfIntegralOn k F ∧ DUniformizerNeZeroOn k F
-
 theorem OOpPar_charP : ∀ (p : ℕ) (k F : Type) [Field k] [IsAlgClosed k] [CharP k p]
     [Field F] [Algebra k F], p.Prime → IsFunField k F → ∀ t : F, dd (k := k) t ≠ 0 →
     {Q : HPlace k F | ¬ ∃ c : k, IsUnif Q (t - algebraMap k F c)}.Finite := by
   intro p k F _ _ _ _ _ hp hF t hdt
   exact OOpPar_fin hF (PadicSections.Y.derivIntegralOfIntegral_holds p k F hp hF)
     (PadicSections.Y.uniformizer_differential_ne_zero_universe_zero p k F hp hF) t hdt
-
-theorem cofiniteShiftIsParameter_of (h0 : LocalFormsCharZero) : CofiniteShiftIsParameter := by
-  intro k F _ _ _ _ hF t hdt
-  rcases CharP.char_is_prime_or_zero k (ringChar k) with hp | hp
-  · exact OOpPar_charP (ringChar k) k F hp hF t hdt
-  · have : CharP k 0 := hp ▸ ringChar.charP k
-    obtain ⟨hDI, hDt⟩ := h0 k F hF
-    exact OOpPar_fin hF hDI hDt t hdt
 
 end G
 end PadicSections

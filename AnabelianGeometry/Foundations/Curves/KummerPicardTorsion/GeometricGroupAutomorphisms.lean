@@ -14,9 +14,6 @@ def RestrictScalarsAut (L : Subfield (Cl K)) (hK : ∀ a : K, algebraMap K (Cl K
     (σ : Cl K ≃ₐ[L] Cl K) : GK K :=
   AlgEquiv.ofRingEquiv (f := σ.toRingEquiv) (fun a => σ.commutes ⟨_, hK a⟩)
 
-theorem restrictScalarsAut_apply₃ (L : Subfield (Cl K)) (hK : ∀ a : K, algebraMap K (Cl K) a ∈ L)
-    (σ : Cl K ≃ₐ[L] Cl K) (x : Cl K) : RestrictScalarsAut L hK σ x = σ x := rfl
-
 theorem restrictScalarsAut_mul (L : Subfield (Cl K)) (hK : ∀ a : K, algebraMap K (Cl K) a ∈ L)
     (σ τ : Cl K ≃ₐ[L] Cl K) :
     RestrictScalarsAut L hK (σ * τ) = RestrictScalarsAut L hK σ * RestrictScalarsAut L hK τ := by

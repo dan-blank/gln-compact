@@ -83,22 +83,6 @@ theorem word (hq : q ≠ 0) (h1 : (X ^ q - 1 : R[X]) ^ P = (X - 1) ^ (q * P))
     simp [xr]
     ring
 
-theorem word_pow (hq : q ≠ 0) (h1 : (X ^ q - 1 : R[X]) ^ P = (X - 1) ^ (q * P))
-    (hc : (X ^ q - C c : R[X]) ^ P = (X - C c) ^ (q * P))
-    (hT : ∀ d Y, T d Y = contract q (BranchPolynomialPow c P (ev d) * Y)) (u : List Sg) (m : ℕ) (Y : R[X]) :
-    ((u.foldl (fun B d => T d * B) 1) ^ m) Y = contract (q ^ (u.length * m))
-      (BranchPolynomialPow c P (fun w => xr q ev u w * ∑ j ∈ Finset.range m, (q ^ u.length) ^ j) * Y) := by
-  induction m generalizing Y with
-  | zero => simp [BranchPolynomialPow, fp, contract_one']
-  | succ m ih =>
-    rw [pow_succ, Module.End.mul_apply, ih, word hq h1 hc hT, mul_contract hq c h1 hc,
-      contract_contract (pow_ne_zero _ hq) (pow_ne_zero _ hq), ← mul_assoc, ← Hp_add, ← pow_add,
-      show u.length * (m + 1) = u.length + u.length * m by ring]
-    congr 3
-    funext w
-    simp only [Pi.add_apply, Finset.sum_range_succ', pow_succ, ← Finset.sum_mul]
-    ring
-
 end WordOperatorPolynomial
 end Hzk
 end G

@@ -89,12 +89,6 @@ theorem map_riemannRochSpace_eq_push (γ : C.F ≃ₐ[Ω] C.F) (D : C.Dv) :
     rw [mem_riemannRochSpace_iff_push γ D, AlgEquiv.apply_symm_apply]
     exact hx
 
-theorem ell_push_aut (γ : C.F ≃ₐ[Ω] C.F) (D : C.Dv) :
-    C.ℓ (B.HDiv.push (ka γ) D) = C.ℓ D := by
-  unfold Cv.ℓ
-  rw [← map_riemannRochSpace_eq_push γ D]
-  exact LinearEquiv.finrank_map_eq γ.toLinearEquiv (B.LSp D)
-
 theorem deg_push_aut (γ : C.F ≃ₐ[Ω] C.F) (D : C.Dv) :
     (B.HDiv.push (ka γ) D).deg = D.deg :=
   B.HDiv.deg_push B.placeDegreeAutInvariant_holds _ D

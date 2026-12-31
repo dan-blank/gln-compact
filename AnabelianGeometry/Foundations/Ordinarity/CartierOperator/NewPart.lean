@@ -50,9 +50,5 @@ theorem cartierNewFormsOfIndexPart_holds (q : ℕ) : CartierNewFormsOfIndexPart.
   have := Nat.le_of_dvd hj0 (Int.natCast_dvd_natCast.1 hd)
   omega
 
-theorem formPullbackInjPrimeOfCoprime_holds (q : ℕ) : FormPullbackInjPrimeOfCoprime.{u} q := by
-  intro hG k F E _ _ _ _ _ _ _ _ _ hq hF hE l hl hne hdeg
-  exact hG k F E hq hF hE l hl.pos ((Nat.coprime_primes hl hq).2 hne) hdeg
-
 end Z
 end PadicSections

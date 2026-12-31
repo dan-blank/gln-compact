@@ -50,14 +50,5 @@ def inv {F : Fam} {U : Ultrafilter ℕ} {s t : ℕ → MarkedFamilyMember F} (Θ
 
 end LimitIsoSymmetry
 
-theorem LimitIsoSymmetry.limitIsoSymmetricOverConstants_holds : LimitIsomorphismProperties.LimitIsoSymmetricWithConstantMap := by
-  intro F _ U _ s t Θ
-  exact ⟨LimitIsoSymmetry.inv Θ, rfl⟩
-
-theorem LimitIsoSymmetry.symm_holds : LimitIsomorphismProperties.LimitIsoSymmetric := by
-  intro F hF U hU s t ⟨Θ⟩
-  obtain ⟨Θ', _⟩ := LimitIsoSymmetry.limitIsoSymmetricOverConstants_holds F hF U hU s t Θ
-  exact ⟨Θ'⟩
-
 end G
 end PadicSections

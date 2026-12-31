@@ -40,11 +40,6 @@ theorem heightOnePrimeOfPlaceAbove_valuationSubring (Q : HPlace K F) (hQ : LNorm
   change (Q.1.valuation (s : F))⁻¹ ≤ 1
   rw [hs3, inv_one]
 
-theorem heightOnePrimeOfPlaceAbove_isEquiv (Q : HPlace K F) (hQ : LNormA_res (F' := F') Q = P) :
-    ((heightOnePrimeOfPlaceAbove P Q hQ).valuation F).IsEquiv Q.1.valuation :=
-  (Valuation.isEquiv_iff_valuationSubring _ _).2 (by
-    rw [heightOnePrimeOfPlaceAbove_valuationSubring, ValuationSubring.valuationSubring_valuation])
-
 theorem algebraMap_eq_integralClosure_place (a : F') (ha : a ∈ P.1) :
     algebraMap F' F a = algebraMap (integralClosure P.1 F) F
       (algebraMap P.1 (integralClosure P.1 F) ⟨a, ha⟩) := by
@@ -126,37 +121,6 @@ theorem inertiaDeg_place_eq_one [IsAlgClosed K] (hF : IsFunField K F)
   rw [heightOnePrimeOfPlaceAbove_Q P v] at hmem
   exact hmem
 
-
-theorem order_place_above (Q : HPlace K F) (hQ : LNormA_res (F' := F') Q = P) {tQ : F} (ht : IsUnif Q tQ)
-    (r : integralClosure P.1 F) (hr : r ≠ 0) :
-    Q.1.valuation (algebraMap (integralClosure P.1 F) F r) =
-      Q.1.valuation tQ ^ LNormC_c (heightOnePrimeOfPlaceAbove P Q hQ) r := by
-  have e := heightOnePrimeOfPlaceAbove_isEquiv P Q hQ
-  have hvr : (heightOnePrimeOfPlaceAbove P Q hQ).valuation F (algebraMap (integralClosure P.1 F) F r) =
-      WithZero.exp (-(LNormC_c (heightOnePrimeOfPlaceAbove P Q hQ) r : ℤ)) := by
-    rw [HeightOneSpectrum.valuation_of_algebraMap, HeightOneSpectrum.intValuation_if_neg _ hr]
-    rfl
-  have ht0 : tQ ≠ 0 := fun h => Voc_unif_ne_zero Q ht (by rw [h, map_zero])
-  have hvt : (heightOnePrimeOfPlaceAbove P Q hQ).valuation F tQ = WithZero.exp (-1) := by
-    obtain ⟨π, hπ⟩ := (heightOnePrimeOfPlaceAbove P Q hQ).valuation_exists_uniformizer F
-    have h1 : (heightOnePrimeOfPlaceAbove P Q hQ).valuation F tQ < 1 := (Valuation.isEquiv_iff_val_lt_one.1 e).2 ht.1
-    have hπ1 : (heightOnePrimeOfPlaceAbove P Q hQ).valuation F π < 1 := by
-      rw [hπ, ← WithZero.exp_zero, WithZero.exp_lt_exp]; norm_num
-    have h2 : Q.1.valuation π ≤ Q.1.valuation tQ := ht.2 _ ((Valuation.isEquiv_iff_val_lt_one.1 e).1 hπ1)
-    have h3 : (heightOnePrimeOfPlaceAbove P Q hQ).valuation F π ≤ (heightOnePrimeOfPlaceAbove P Q hQ).valuation F tQ := (e π tQ).2 h2
-    have hne : (heightOnePrimeOfPlaceAbove P Q hQ).valuation F tQ ≠ 0 := (Valuation.ne_zero_iff _).2 ht0
-    rw [← WithZero.exp_log hne] at h1 h3 ⊢
-    rw [hπ, WithZero.exp_le_exp] at h3
-    rw [← WithZero.exp_zero, WithZero.exp_lt_exp] at h1
-    congr 1
-    omega
-  have key : (heightOnePrimeOfPlaceAbove P Q hQ).valuation F (algebraMap (integralClosure P.1 F) F r) =
-      (heightOnePrimeOfPlaceAbove P Q hQ).valuation F (tQ ^ LNormC_c (heightOnePrimeOfPlaceAbove P Q hQ) r) := by
-    rw [hvr, map_pow, hvt, ← WithZero.exp_nsmul]
-    congr 1
-    simp
-  rw [← map_pow]
-  exact le_antisymm ((e _ _).1 key.le) ((e _ _).1 key.ge)
 
 theorem Rne_bot : IsLocalRing.maximalIdeal P.1 ≠ ⊥ := IsDiscreteValuationRing.not_a_field _
 

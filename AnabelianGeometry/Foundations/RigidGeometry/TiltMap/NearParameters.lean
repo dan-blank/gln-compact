@@ -94,18 +94,5 @@ theorem eq_class_point_parameter (hG1 : G1) (hW : IsWeierstrassGapData D a) (hS 
   rw [tc_gamma_cl_pt₂ C hG1 hW hS h2 ha ha1 hGa hw]
   exact ⟨hw, rfl⟩
 
-theorem near_points_iff_near_parameters (hG1 : G1) (hW : IsWeierstrassGapData D a) (hS : IsAlgClosed S) (h2 : ‖(2 : S)‖ = 1) (ha : ‖C.ι a‖ = 1)
-    (ha1 : ‖C.ι a - 1‖ = 1) (hGa : ReadsClassesAsPointsNearZero C (C.ι a) γ) {δ : ℝ} (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1) {P P' : Pt (C.ι a)}
-    (hP : P ∈ NearOriginSubgroup (C.ι a) 1) (hP' : P' ∈ NearOriginSubgroup (C.ι a) 1) :
-    P - P' ∈ NearOriginSubgroup (C.ι a) δ ↔ ‖tc P - tc P'‖ ≤ δ := by
-  have hP1 : P ∈ γ '' (C.toCe.G 1 : Set _) := by rw [hGa.2.2.1 1 zero_le_one]; exact hP
-  have hP1' : P' ∈ γ '' (C.toCe.G 1 : Set _) := by rw [hGa.2.2.1 1 zero_le_one]; exact hP'
-  obtain ⟨g, hg, rfl⟩ := hP1
-  obtain ⟨g', hg', rfl⟩ := hP1'
-  rw [← classToPoint_sub C hGa hg hg', classToPoint_mem_nearOriginSubgroup_iff C hGa hδ0 hδ (sub_mem hg hg')]
-  obtain ⟨hw, e⟩ := eq_class_point_parameter C hG1 hW hS h2 ha ha1 hGa hg
-  obtain ⟨hw', e'⟩ := eq_class_point_parameter C hG1 hW hS h2 ha ha1 hGa hg'
-  conv_lhs => rw [e, e']
-  exact discPoint_class_sub_mem_iff_norm_sub_le C hW.1 hδ0 hw hw'
 end U0Ga2
 end PadicSections.G.LocalCurveModels

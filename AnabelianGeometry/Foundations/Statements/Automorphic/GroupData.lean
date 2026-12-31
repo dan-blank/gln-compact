@@ -49,9 +49,6 @@ def IsModuleOfSystem₂ {F : Type} [Field F] [NumberField F] {V : HilbertQuasimo
 def IsSystemExponentAndCentre {F : Type} [Field F] [NumberField F] (V : HilbertQuasimodularForms.T F → ℤ) (x ε : Ideal (𝓞 F) → Qb) (𝔭 : FinitePrime₆ F) (κ ω : Fˣ →* ℂˣ) : Prop := ∃ (N : ℕ) (X : Type)
   (_ : NormedAddCommGroup X) (_ : InnerProductSpace ℂ X) (A : Au F V X) (x₀ : X), IsModuleOfSystem₂ N x ε A x₀ ∧ A.HasLocalExponent x₀ 𝔭 κ ω
 def IsSmoothCharacterAtPrime {F : Type} [Field F] [NumberField F] (𝔭 : FinitePrime₆ F) (κ : Fˣ →* ℂˣ) : Prop := ∃ n : ℤ, ∀ y : Fˣ, n ≤ od 𝔭 (y - 1) → κ y = 1
-def IsLocalNormComposite {F F' : Type} [Field F] [Field F'] [NumberField F] [NumberField F'] [Algebra F F'] (𝔭' : FinitePrime₆ F') (κ : Fˣ →* ℂˣ) (κ' : F'ˣ →* ℂˣ) : Prop :=
-  IsSmoothCharacterAtPrime 𝔭' κ' ∧ ∃ n : ℤ, ∀ y : F'ˣ, (∀ 𝔮 : FinitePrime₆ F', 𝔮 ≠ 𝔭' → 𝔮.asIdeal.under (𝓞 F) = 𝔭'.asIdeal.under (𝓞 F) → n ≤ od 𝔮 (y - 1)) →
-    κ' y = κ (Units.map (Algebra.norm F) y)
 def G1 : Prop := ∀ (F : Type) [Field F] [NumberField F] V N x ε a, IsTotallyReal F → HilbertFormsHodgeTate.MultivariableSenOperator V → IsRaySeriesForm (F := F) V N x ε a →
   ∃ (N' : ℕ) (X : Type) (_ : NormedAddCommGroup X) (_ : InnerProductSpace ℂ X) (A : Au F V X) (x₀ : X), N ∣ N' ∧ IsModuleOfSystem₂ N' x ε A x₀
 def G2 : Prop := ∀ (F : Type) [Field F] [NumberField F] (V : HilbertQuasimodularForms.T F → ℤ) (N : ℕ) (x ε : Ideal (𝓞 F) → Qb) (X : Type) [NormedAddCommGroup X]
@@ -62,11 +59,6 @@ def G2 : Prop := ∀ (F : Type) [Field F] [NumberField F] (V : HilbertQuasimodul
 def G3 : Prop := ∀ (F : Type) [Field F] [NumberField F] (V : HilbertQuasimodularForms.T F → ℤ) (N : ℕ) (x ε : Ideal (𝓞 F) → Qb) (X : Type) [NormedAddCommGroup X]
   [InnerProductSpace ℂ X] (A : Au F V X) (x₀ : X), IsModuleOfSystem₂ N x ε A x₀ → ∀ x' (M : ℕ) 𝔭 κ ω, M ≠ 0 → (∀ 𝔫, IsCoprime 𝔫 (Ideal.span {(M : 𝓞 F)}) → x' 𝔫 = x 𝔫) →
   IsSystemExponentAndCentre V x' ε 𝔭 κ ω → A.HasLocalExponent x₀ 𝔭 κ ω
-def G5 : Prop := ∀ (W W' : Subgroup (HE.GK ℚ)) [NumberField (Fx W)] [NumberField (Fx W')] (i : 𝓞 (Fx W) →+* 𝓞 (Fx W')), IsCyclicStep₂ W W' i →
-  ∀ [Algebra (Fx W) (Fx W')], (∀ c : Fx W, (algebraMap _ (Fx W') c : HE.Cl ℚ) = c) → ∀ V (N' : ℕ) x ε x' ε' a' (𝔭 : FinitePrime₆ (Fx W)) (𝔭' : FinitePrime₆ (Fx W')) κ ω,
-  IsRaySeriesForm (fun τ => V (τ.comp (algebraMap _ _))) N' x' ε' a' → IsBaseChangeOfHeckeRoots i N' x x' → (∀ 𝔫, ε' 𝔫 = ε (Ideal.relNorm (𝓞 (Fx W)) 𝔫)) →
-  𝔭'.asIdeal.comap i = 𝔭.asIdeal → IsSystemExponentAndCentre V x ε 𝔭 κ ω →
-  ∃ κ' ω', IsLocalNormComposite 𝔭' κ κ' ∧ IsLocalNormComposite 𝔭' ω ω' ∧ IsSystemExponentAndCentre (fun τ => V (τ.comp (algebraMap _ _))) x' ε' 𝔭' κ' ω'
 def R0 : Prop := ∀ (l : ℕ) [Fact l.Prime] (j : Qb →+* ℂ_[l]) (F : Type) [Field F] [NumberField F] V N x ε a (Ω : IntermediateField ℚ Qb), l ≠ 2 →
   IsTotallyReal F → HilbertFormsHodgeTate.MultivariableSenOperator V → IsRaySeriesForm (F := F) V N x ε a → FiniteDimensional ℚ Ω → (∀ ν, a ν ∈ Ω) → (∀ 𝔫, ‖j (x 𝔫)‖ ≤ 1) →
   (∀ 𝔭 : FinitePrime₆ F, (l : 𝓞 F) ∈ 𝔭.asIdeal → ∃ κ ω, IsSystemExponentAndCentre V x ε 𝔭 κ ω ∧ ∀ i > 0, (∀ y, ((κ y : ℂ) ^ 2 / ω y / (‖(κ y : ℂ)‖ ^ 2 : ℝ)) ^ i = 1) →

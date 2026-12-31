@@ -44,12 +44,6 @@ def Red (l g : ℕ) (ex : Prop) (Y : Cu (HE.Cl K) n) (mA : HE.GK K → Y.L ≃+*
     ∀ g₁, HE.Fr p g₁ (Β.up v) (Β.dg v) → ∀ (x : Y.L) (h : algebraMap Y.L _ x ∈ W) (y : X'.L), r ⟨_, h⟩ = algebraMap _ _ y →
       ∃ (h' : algebraMap Y.L _ (mA g₁ x) ∈ W) (y' : X'.L), r ⟨_, h'⟩ = algebraMap _ _ y' ∧
         ph v (algebraMap _ _ (θ y)) = algebraMap _ _ (θ y')
-def ExistsReducingCurve (l g : ℕ) : Prop := ∃ (Y : Cu (HE.Cl K) n) (mA : _), IsHyperbolicCurveData _ Y.L Y.A g Y.S ∧ CurveWithGaloisAction.IsCompatibleGaloisAction Y.S mA ∧ Red Β X ph l g False Y mA
-def IsPrimeWithSmallestOtherPrime (p l : ℕ) : Prop := p.Prime ∧ ((p ≠ 2 ∧ l = 2) ∨ (p = 2 ∧ l = 3))
-def CurveReconstructionFromReductions : Prop := ∀ p l g n : ℕ, IsPrimeWithSmallestOtherPrime p l → 2 * g + 3 ≤ n →
-  ∀ (ka K : Type) [Field ka] [Finite ka] [CharP ka p] [Field K] [Algebra ka K], IsFunField ka K →
-  ∀ (Β : BadPlacesBaseData p K) (X : _ → Cu _ n) (ph : _), Β.IsValidBase l → Loc Β X ph g → A0 Β X ph l → Mod Β X ph l → ExistsReducingCurve Β X ph l g
-
 end
 end LabelledCurveModuli
 end G

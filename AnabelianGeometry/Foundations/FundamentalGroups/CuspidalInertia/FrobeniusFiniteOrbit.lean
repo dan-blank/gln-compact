@@ -1,6 +1,11 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.CuspidalInertia.Corollary
-import AnabelianGeometry.Foundations.FundamentalGroups.BackAndForth.RanksAtLimit
+import AnabelianGeometry.Foundations.FundamentalGroups.CuspidalInertia.FrobeniusPower
+import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.OneSidedCuspStatements
+import AnabelianGeometry.Foundations.FundamentalGroups.BackAndForth.OpenSubgroups
+import AnabelianGeometry.Foundations.FundamentalGroups.BackAndForth.GenusTorsionTransport
+import AnabelianGeometry.Foundations.FundamentalGroups.TowerGaloisGroup.Monotone
+import AnabelianGeometry.Foundations.Curves.MovingPoints.PlacesBelow
+import AnabelianGeometry.Foundations.Curves.ReductionLifting.PlaceBelow
 import AnabelianGeometry.Foundations.FundamentalGroups.TowerGaloisGroup.Main
 
 noncomputable section
@@ -52,18 +57,6 @@ theorem finite_orbit_of_finite_orbit_algebraMap (hAlg : Algebra.IsAlgebraic L A)
   · rw [← hqΦ, Finset.mem_coe, Multiset.mem_toFinset, Polynomial.mem_roots hq0,
       Polynomial.IsRoot, ← ringEquiv_pow_apply_eq_iterate₄]
     exact hroot
-
-theorem exists_pow_apply_eq_of_finite_orbit (hAlg : Algebra.IsAlgebraic L A) (ph : twT k L A l S ≃+* twT k L A l S)
-    (h5 : ∀ x : L, {y | ∃ m : ℕ, (⇑ph)^[m] (algebraMap L _ x) = y}.Finite)
-    (y : twT k L A l S) : ∃ m : ℕ, 1 ≤ m ∧ (ph ^ m) y = y := by
-  obtain ⟨a, b, hab, he⟩ := Set.Finite.exists_lt_map_eq_of_forall_mem
-    (t := {z | ∃ m : ℕ, (⇑ph)^[m] y = z}) (f := fun m : ℕ => (⇑ph)^[m] y)
-    (fun m => ⟨m, rfl⟩) (finite_orbit_of_finite_orbit_algebraMap hAlg ph h5 y)
-  refine ⟨b - a, by omega, ?_⟩
-  rw [ringEquiv_pow_apply_eq_iterate₄]
-  apply ph.injective.iterate a
-  rw [← Function.iterate_add_apply, Nat.add_sub_cancel' hab.le]
-  exact he.symm
 
 end G
 end PadicSections

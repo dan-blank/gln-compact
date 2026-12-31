@@ -1,5 +1,5 @@
 import AnabelianGeometry.Foundations.Statements.ProductFormula.CoefficientRings
-import AnabelianGeometry.Foundations.LocalFields.CyclotomicIntegers.DiscreteValuationRing
+import AnabelianGeometry.Foundations.LocalFields.CyclotomicIntegers.Uniformizer
 noncomputable section
 open Classical Polynomial
 namespace PadicSections.G

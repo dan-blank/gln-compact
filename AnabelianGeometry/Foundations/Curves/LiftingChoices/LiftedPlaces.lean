@@ -37,14 +37,6 @@ theorem mem_place_iff_div_nonneg (hunif : ∀ V : HPlace k F, ∃ t : F, IsUnif 
   conv_lhs => rw [← zpow_zero (V.1.valuation π)]
   exact zpow_le_zpow_iff_right_of_lt_one₀ h1.1 h1.2
 
-theorem valuation_lt_one_iff_div_pos (hunif : ∀ V : HPlace k F, ∃ t : F, IsUnif V t) {f : F}
-    {Df : HDiv k F} (hf : IsDivOf k F f Df) (V : HPlace k F) : V.1.valuation f < 1 ↔ 0 < Df V := by
-  obtain ⟨π, hπ⟩ := hunif V
-  have h1 := PadicSections.G.V.valuation_pos_and_lt_one_of_isUnif hπ
-  rw [hf V π hπ]
-  conv_lhs => rw [← zpow_zero (V.1.valuation π)]
-  exact zpow_lt_zpow_iff_right_of_lt_one₀ h1.1 h1.2
-
 theorem transcendental_of_not_mem_place (hF : IsFunField k F) {f : F} (V : HPlace k F) (hV : f ∉ V.1) :
     Transcendental k f := by
   intro halg

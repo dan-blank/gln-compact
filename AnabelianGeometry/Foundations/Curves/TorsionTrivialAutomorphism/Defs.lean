@@ -14,9 +14,6 @@ def e2OverK {k F : Type} [Field k] [Field F] [Algebra k F] (s : ConstantPreservi
 def e2PicTriv {k F : Type} [Field k] [Field F] [Algebra k F] (l : ℕ) (s : ConstantPreservingAut₃ k F) : Prop :=
   ∀ (c : ℕ) (x : Pic0Tors k F (l ^ c)), Pic0Tors.push placeDegreeAutInvariant_holds s (l ^ c) x = x
 
-def kAutPow {k F : Type} [Field k] [Field F] [Algebra k F] (s : ConstantPreservingAut₃ k F) (n : ℕ) : F ≃+* F :=
-  s.σ ^ n
-
 def e2PowK {k F : Type} [Field k] [Field F] [Algebra k F] (s : ConstantPreservingAut₃ k F) : ℕ → ConstantPreservingAut₃ k F
   | 0 => ⟨RingEquiv.refl F, fun c => ⟨c, rfl⟩, fun c => ⟨c, rfl⟩⟩
   | n + 1 => ⟨(e2PowK s n).σ.trans s.σ, fun c => by

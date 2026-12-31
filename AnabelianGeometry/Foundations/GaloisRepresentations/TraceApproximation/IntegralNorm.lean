@@ -39,23 +39,6 @@ theorem norm_le_one_of_root_monic_padicInt {l : ℕ} [Fact l.Prime] (f : Polynom
   have h2 : ‖z‖ ^ (n - 1) < ‖z‖ ^ n := pow_lt_pow_right₀ hlt (by omega)
   linarith
 
-theorem norm_algHom_le_pow_of_inPowMulIntegralClosure {l : ℕ} [Fact l.Prime] {E : Type} [Field E] [Algebra ℚ_[l] E]
-    (j : E →ₐ[ℚ_[l]] EllAdicAlgClosure l) {m : ℕ} {x : E} (h : InPowMulIntegralClosure l m x) : ‖j x‖ ≤ ‖(l : EllAdicAlgClosure l)‖ ^ m := by
-  obtain ⟨f, hf, hx⟩ := h
-  have hz : (f.map ((algebraMap ℚ_[l] (EllAdicAlgClosure l)).comp PadicInt.Coe.ringHom)).eval
-      (j (x / (l : E) ^ m)) = 0 := by
-    have := congrArg j.toRingHom hx
-    rw [Polynomial.eval_map, Polynomial.hom_eval₂, map_zero] at this
-    rw [Polynomial.eval_map]
-    convert this using 2
-    · ext c
-      simp
-  have h1 := norm_le_one_of_root_monic_padicInt f hf _ hz
-  have hl : (l : EllAdicAlgClosure l) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : l.Prime).ne_zero
-  rw [map_div₀, map_pow, map_natCast, norm_div, norm_pow] at h1
-  have hpos : 0 < ‖(l : EllAdicAlgClosure l)‖ ^ m := by positivity
-  rwa [div_le_one hpos] at h1
-
 end FunctionFieldLFunctionRoots
 end G
 end PadicSections

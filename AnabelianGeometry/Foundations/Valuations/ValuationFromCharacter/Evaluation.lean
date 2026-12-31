@@ -52,8 +52,6 @@ noncomputable def eA {u : D.Om} (hu : u ∈ D.GG) : RatFunc D.k0 →+* D.A :=
   PadicSections.G.RatFuncEvalRingHom.ratFuncEvalRingHom₂ ((D.k.subtype).comp D.io) (D.g u) (D.eval_image_ne_zero_of_mem_generic hu)
 
 theorem eO_eq_ratFuncEvalAt {u : D.Om} (hu : u ∈ D.GG) (h : RatFunc D.k0) : D.eO hu h = D.ratFuncEvalAt h u := rfl
-theorem eA_eq_evA {u : D.Om} (hu : u ∈ D.GG) (h : RatFunc D.k0) : D.eA hu h = D.evA h (D.g u) := rfl
-
 @[simp] theorem eO_ratFunc_C {u : D.Om} (hu : u ∈ D.GG) (c : D.k0) : D.eO hu (RatFunc.C c) = c := by
   simp [eO, PadicSections.G.RatFuncEvalRingHom.ratFuncEvalRingHom_apply]
 @[simp] theorem targetEval_C {u : D.Om} (hu : u ∈ D.GG) (c : D.k0) : D.eA hu (RatFunc.C c) = (D.io c : D.A) := by

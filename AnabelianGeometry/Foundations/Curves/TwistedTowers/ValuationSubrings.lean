@@ -34,11 +34,6 @@ theorem veq (A : ValuationSubring F) (x y : F') :
       A.valuation (e.symm x) = A.valuation (e.symm y) := by
   rw [le_antisymm_iff, le_antisymm_iff, vle, vle]
 
-theorem comap_valuation_le_one_iff₂ (A : ValuationSubring F) (x : F') :
-    (A.comap e.symm.toRingHom).valuation x ≤ 1 ↔ A.valuation (e.symm x) ≤ 1 := by
-  have h := vle e A x 1
-  rwa [map_one, map_one, map_one] at h
-
 theorem comap_valuation_lt_one_iff₁₄ (A : ValuationSubring F) (x : F') :
     (A.comap e.symm.toRingHom).valuation x < 1 ↔ A.valuation (e.symm x) < 1 := by
   have h := vlt e A x 1

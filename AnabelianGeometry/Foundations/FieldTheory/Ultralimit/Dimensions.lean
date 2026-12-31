@@ -3,7 +3,6 @@ import AnabelianGeometry.Foundations.FieldTheory.Ultralimit.EventualGenusHypothe
 import AnabelianGeometry.Foundations.Curves.UltraproductRiemannRoch.Main
 import AnabelianGeometry.Foundations.Curves.FunctionDegree.BoundedUniformizer
 import AnabelianGeometry.Foundations.FieldTheory.Ultralimit.Part02
-import AnabelianGeometry.Foundations.FieldTheory.Ultralimit.EventualGenusStatement
 
 noncomputable section
 
@@ -79,37 +78,6 @@ theorem finrank (hS : (S : Set (UP U L)) = BoundedDegreeClasses (k := k) U) (hA 
       Submodule.smul_mem _ _ (Submodule.subset_span ⟨j, rfl⟩)
   rw [Module.finrank_eq_card_basis (Module.Basis.mk hli hsp), Fintype.card_fin]
 
-
-theorem a4 {g : ℤ} : AeA4 (k := k) (L := L) U g := by
-  intro hs S hS pl hA
-  let good : ℕ → Prop := fun i => B.IsGenus (k i) (L i) g
-  have hu : ∀ i, ∀ q : B.HPlace (k i) (L i), ∃ t, B.IsUnif q t ∧
-      (good i → functionDegree₂ (k i) (L i) t ≤ (2 * g + 1).toNat) := by
-    intro i q
-    by_cases hi : good i
-    · obtain ⟨t, ht, hd⟩ := (hasBoundedDegreeUniformizers_of_isGenus (hs.1 i).1 (hs.1 i).2 hi).2 q
-      exact ⟨t, ht, fun _ => by omega⟩
-    · obtain ⟨n, hn⟩ := LimitPlacesAE.genus_at hs i
-      obtain ⟨t, ht, -⟩ := (hasBoundedDegreeUniformizers_of_isGenus (hs.1 i).1 (hs.1 i).2 hn).2 q
-      exact ⟨t, ht, fun h => absurd h hi⟩
-  have hne : ∀ i, Nonempty (B.HPlace (k i) (L i)) := fun i => by
-    obtain ⟨n, hn⟩ := LimitPlacesAE.genus_at hs i
-    exact (hasBoundedDegreeUniformizers_of_isGenus (hs.1 i).1 (hs.1 i).2 hn).1
-  have hfin : ∀ i, ∀ D : B.HDiv (k i) (L i), FiniteDimensional (k i) (B.LSp D) := fun i D => by
-    obtain ⟨n, hn⟩ := LimitPlacesAE.genus_at hs i
-    exact (hn.1 D).1
-  have hD : ∀ i, riemannRochElementDegreeBound (k i) (L i) := fun i => by
-    obtain ⟨n, hn⟩ := LimitPlacesAE.genus_at hs i
-    exact riemannRochElementDegreeBound_of_isGenus (hs.1 i).1 (hs.1 i).2 hn
-  have hg : ∀ᶠ i in (U : Filter ℕ), good i := hs.2
-  intro r P n
-  refine ⟨fun x => ⟨fun hx => ?_, ?_⟩, fun d hd => ?_⟩
-  · obtain ⟨h, hh⟩ := ultraproduct_exists_mk_eq (U := U) (x : UP U L)
-    exact ⟨h, hh, (mem hS hA good hg hne _ hu P n x hh).1 hx⟩
-  · rintro ⟨f, hf, hae⟩
-    exact (mem hS hA good hg hne _ hu P n x hf).2 hae
-  · exact finrank hS hA good hg hne _ hu hfin P n (∑ j, (n j).natAbs)
-      (fun i f hf => hD i r (fun j => P j i) n f hf) d hd
 
 end LimitRiemannRochSpaceAE
 end UltralimitFunctionField

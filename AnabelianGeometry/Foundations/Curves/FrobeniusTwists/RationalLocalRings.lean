@@ -75,9 +75,6 @@ theorem locSet_neg {u : K} {a : k} {x : K} (hx : x ∈ locSet u a) : -x ∈ locS
 theorem locSet_const (u : K) (a c : k) : algebraMap k K c ∈ locSet u a :=
   ⟨C c, 1, by simp, by simp⟩
 
-theorem locSet_self (u : K) (a : k) : u ∈ locSet u a :=
-  ⟨X, 1, by simp, by simp⟩
-
 theorem locSet_or_inv {u : K} (hu : Transcendental k u) (a : k)
     (hgen : ∀ f : K, ∃ g h : k[X], f = aeval u g / aeval u h) (f : K) :
     f ∈ locSet u a ∨ f⁻¹ ∈ locSet u a := by
@@ -122,10 +119,6 @@ def place {u : K} (hu : Transcendental k u) (a : k)
     (hgen : ∀ f : K, ∃ g h : k[X], f = aeval u g / aeval u h) : B.HPlace k K :=
   ⟨loc hu a hgen, fun c => locSet_const u a c, fun htop => inv_not_mem hu a (by
     change _ ∈ loc hu a hgen; rw [htop]; exact ValuationSubring.mem_top _)⟩
-
-theorem mem_place {u : K} (hu : Transcendental k u) (a : k)
-    (hgen : ∀ f : K, ∃ g h : k[X], f = aeval u g / aeval u h) (f : K) :
-    f ∈ (place hu a hgen).1 ↔ f ∈ locSet u a := Iff.rfl
 
 theorem sub_algebraMap_mem_maximalIdeal_place {u : K} (hu : Transcendental k u) (a : k)
     (hgen : ∀ f : K, ∃ g h : k[X], f = aeval u g / aeval u h) :

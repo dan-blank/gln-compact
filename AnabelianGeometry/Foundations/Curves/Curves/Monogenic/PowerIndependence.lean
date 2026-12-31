@@ -21,14 +21,6 @@ theorem regular_of_isRatFuncRegularAtZero {x a : F} (ha : IsRatFuncRegularAtZero
   rw [map_mul, hu, one_mul] at this
   rw [this]; exact hp
 
-theorem isRatFuncRegularAtZero_add {x a b : F} (ha : IsRatFuncRegularAtZero (k := k) x a) (hb : IsRatFuncRegularAtZero (k := k) x b) :
-    IsRatFuncRegularAtZero (k := k) x (a + b) := by
-  obtain ⟨p, q, hq, h⟩ := ha
-  obtain ⟨p', q', hq', h'⟩ := hb
-  refine ⟨p * q' + p' * q, q * q', by simp [hq, hq'], ?_⟩
-  simp only [map_mul, map_add]
-  rw [← h, ← h']; ring
-
 theorem isRatFuncRegularAtZero_mul {x a b : F} (ha : IsRatFuncRegularAtZero (k := k) x a) (hb : IsRatFuncRegularAtZero (k := k) x b) :
     IsRatFuncRegularAtZero (k := k) x (a * b) := by
   obtain ⟨p, q, hq, h⟩ := ha
@@ -40,14 +32,6 @@ theorem isRatFuncRegularAtZero_mul {x a b : F} (ha : IsRatFuncRegularAtZero (k :
 theorem isRatFuncRegularAtZero_polynomial (x : F) (p : Polynomial k) :
     IsRatFuncRegularAtZero (k := k) x (Polynomial.aeval x p) :=
   ⟨p, 1, by simp, by simp⟩
-
-theorem isRatFuncRegularAtZero_neg {x a : F} (ha : IsRatFuncRegularAtZero (k := k) x a) : IsRatFuncRegularAtZero (k := k) x (-a) := by
-  obtain ⟨p, q, hq, h⟩ := ha
-  exact ⟨-p, q, hq, by rw [map_neg, ← h]; ring⟩
-
-theorem isRatFuncRegularAtZero_sub {x a b : F} (ha : IsRatFuncRegularAtZero (k := k) x a) (hb : IsRatFuncRegularAtZero (k := k) x b) :
-    IsRatFuncRegularAtZero (k := k) x (a - b) := by
-  rw [sub_eq_add_neg]; exact isRatFuncRegularAtZero_add ha (isRatFuncRegularAtZero_neg hb)
 
 theorem isRatFuncRegularAtZero_zero (x : F) : IsRatFuncRegularAtZero (k := k) x 0 := ⟨0, 1, by simp, by simp⟩
 
@@ -73,15 +57,6 @@ theorem isRatFuncRegularAtZero_sub_value_div {x a : F} (hx : x ≠ 0) (ha : IsRa
       algebraMap k F (p.eval 0) * Polynomial.aeval x q := by rw [← hNx', hNx, mul_comm]
   rw [← h] at this
   linear_combination (-1 : F) * this
-
-theorem place_valuation_sum_le_one (V : HPlace k F) {ι : Type} (s : Finset ι) (f : ι → F)
-    (hf : ∀ j ∈ s, V.1.valuation (f j) ≤ 1) : V.1.valuation (∑ j ∈ s, f j) ≤ 1 := by
-  rw [V.1.valuation_le_one_iff]
-  exact V.1.sum_mem fun j hj => (V.1.valuation_le_one_iff _).1 (hf j hj)
-
-theorem place_valuation_mul_le_one (V : HPlace k F) {a b : F} (ha : V.1.valuation a ≤ 1)
-    (hb : V.1.valuation b ≤ 1) : V.1.valuation (a * b) ≤ 1 := by
-  rw [map_mul]; exact mul_le_one' ha hb
 
 theorem sum_order_le_natDegree_of_valuation_aeval_le (x θ : F) (Z : Finset (HPlace k F)) (t : HPlace k F → F)
     (ht : ∀ V ∈ Z, IsUnif V (t V)) (c : HPlace k F → k)

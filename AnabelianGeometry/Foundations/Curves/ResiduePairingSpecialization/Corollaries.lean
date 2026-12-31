@@ -22,7 +22,4 @@ theorem pairingAdjointAdditive_of_pairsToZero (hDe : DerivationStatementTwo) (hC
     PairingAdjointAdditive :=
   pairingAdjointAdditive_of_rationalDivisorPairsToZero hDe hCa hLeR hP pairingIndependentAdmissible_holds hd2
 
-theorem pairingAdjoint_cartier_compatible_of_specialization (hCa : CartierOperatorStatement) (hP : SrP) : CartierCompatibilityAdeles := pairingAdjoint_cartier_compatible hCa hP
-
-
 end PadicSections.G.Mv

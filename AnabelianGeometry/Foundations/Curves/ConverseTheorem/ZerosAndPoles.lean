@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.FrobeniusDifferenceZeros.ZeroBound
+import AnabelianGeometry.Foundations.Curves.FrobeniusDifferenceZeros.Divisors
+import AnabelianGeometry.Foundations.Curves.SClassGroup.Finite
 
 noncomputable section
 
@@ -130,34 +131,9 @@ theorem count (hF : IsFunField ka K) {w : K} (hw : w ≠ 0) {A : HDiv ka K} (hA0
     have h5 := deg_nonpos_of_isDivOf hF hw hD
     omega
 
-theorem inL_mono {A B : HDiv ka K} (h : A ≤ B) {x : K} (hx : InL A x) : InL B x := by
-  intro V t ht
-  have h0 : 0 < V.1.valuation t := lt_of_le_of_ne zero_le (Voc_unif_ne_zero V ht).symm
-  refine (hx V t ht).trans ?_
-  rw [zpow_le_zpow_iff_right_of_lt_one₀ h0 ht.1]
-  have := Finsupp.le_def.1 h V
-  omega
-
-theorem inL_mul {A B : HDiv ka K} {x y : K} (hx : InL A x) (hy : InL B y) : InL (A + B) (x * y) := by
-  intro V t ht
-  have h0 : 0 < V.1.valuation t := lt_of_le_of_ne zero_le (Voc_unif_ne_zero V ht).symm
-  rw [map_mul, Finsupp.add_apply, neg_add, zpow_add₀ h0.ne']
-  exact mul_le_mul' (hx V t ht) (hy V t ht)
-
 theorem inL_add {A : HDiv ka K} {x y : K} (hx : InL A x) (hy : InL A y) : InL A (x + y) := by
   intro V t ht
   exact (Valuation.map_add _ _ _).trans (max_le (hx V t ht) (hy V t ht))
-
-theorem inL_one : InL (0 : HDiv ka K) 1 := by
-  intro V t ht
-  simp
-
-theorem inL_pow {A : HDiv ka K} {x : K} (hx : InL A x) (n : ℕ) : InL (n • A) (x ^ n) := by
-  induction n with
-  | zero => simpa using (inL_one (ka := ka) (K := K))
-  | succ n ih =>
-    rw [pow_succ, succ_nsmul]
-    exact inL_mul ih hx
 
 theorem inL_sum {ι : Type} (s : Finset ι) {A : HDiv ka K} (f : ι → K) (h : ∀ i ∈ s, InL A (f i)) :
     InL A (∑ i ∈ s, f i) := by
@@ -169,42 +145,6 @@ theorem inL_sum {ι : Type} (s : Finset ι) {A : HDiv ka K} (f : ι → K) (h : 
   | insert a s ha ih =>
     rw [Finset.sum_insert ha]
     exact inL_add (h a (Finset.mem_insert_self a s)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
-
-theorem inL_prod {ι : Type} (s : Finset ι) (A : ι → HDiv ka K) (f : ι → K) (h : ∀ i ∈ s, InL (A i) (f i)) :
-    InL (∑ i ∈ s, A i) (∏ i ∈ s, f i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using (inL_one (ka := ka) (K := K))
-  | insert a s ha ih =>
-    rw [Finset.sum_insert ha, Finset.prod_insert ha]
-    exact inL_mul (h a (Finset.mem_insert_self a s)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
-
-theorem inL_mvPolynomial_eval {R : Type} [CommSemiring R] (φ : R →+* K)
-    (hφ : ∀ (c : R) (V : HPlace ka K), V.1.valuation (φ c) ≤ 1) {r : ℕ} (w : Fin r → K)
-    (A : Fin r → HDiv ka K) (hA0 : ∀ i, 0 ≤ A i) (hA : ∀ i, InL (A i) (w i))
-    (P : MvPolynomial (Fin r) R) :
-    InL (P.totalDegree • ∑ i, A i) (MvPolynomial.eval₂ φ w P) := by
-  classical
-  rw [MvPolynomial.eval₂_eq']
-  refine inL_sum _ _ (fun m hm => ?_)
-  have hc : InL (0 : HDiv ka K) (φ (P.coeff m)) := by
-    intro V t ht
-    simpa using hφ (P.coeff m) V
-  have hmon : InL (∑ i, m i • A i) (∏ i, w i ^ m i) :=
-    inL_prod _ _ _ fun i _ => inL_pow (hA i) (m i)
-  have := inL_mul hc hmon
-  rw [zero_add] at this
-  refine inL_mono ?_ this
-  rw [Finset.smul_sum]
-  refine Finset.sum_le_sum fun i _ => ?_
-  have hmi : m i ≤ P.totalDegree := by
-    have h1 : m i ≤ m.sum fun _ e => e := by
-      by_cases hi : m i = 0
-      · rw [hi]; exact Nat.zero_le _
-      · exact Finset.single_le_sum (f := fun j => m j) (fun j _ => Nat.zero_le _)
-          (Finsupp.mem_support_iff.2 hi)
-    exact h1.trans (MvPolynomial.le_totalDegree hm)
-  exact nsmul_le_nsmul_left (hA0 i) hmi
 
 end CapCntZ
 end G

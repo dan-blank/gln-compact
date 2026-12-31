@@ -33,14 +33,6 @@ theorem expand (hX : X.IsFrobeniusLevelData) (n : ℕ) (w : X.Wk) :
     conv_lhs => rw [this]
     ring
 
-theorem W_finite (hX : X.IsFrobeniusLevelData) : Finite X.Wk := by
-  have := PAdicIdealPowers.finite_residue_field hX
-  refine Finite.of_surjective (fun c : Fin X.κ → X.k => ∑ i : Fin X.κ,
-      Function.surjInv IsLocalRing.residue_surjective (c i) * X.pk ^ (i : ℕ)) (fun w => ?_)
-  obtain ⟨c, w', hw⟩ := expand hX X.κ w
-  refine ⟨c, ?_⟩
-  rw [hw, PAdicIdealPowers.pk_pow_kappa_eq_zero hX, zero_mul, add_zero]
-
 end WittQuotientFinite
 end Hzk
 end G

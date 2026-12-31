@@ -203,7 +203,5 @@ theorem main : ConjugationGeneratorCondition := by
 
 end ConjugationGenerators
 
-theorem conjugationGeneratorCondition_holds : ConjugationGeneratorCondition := ConjugationGenerators.main
-
 end B
 end PadicSections

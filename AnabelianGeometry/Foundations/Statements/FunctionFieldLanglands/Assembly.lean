@@ -24,15 +24,4 @@ theorem productFormulaForAll_of (h : UniformProductFormulaForAll) : ProductFormu
   obtain ⟨a, Y, Y', hY, hW⟩ := hm Rr σ a1 a2 a3 a4
   exact ⟨a, Y, Y', hY, fun W hc => ⟨m₀ W, hW W hc⟩⟩
 def FunctionalEquationFrameImplication : Prop := OmC → CurveSystemFacts → CuspFormHypothesesConjunction → LocalAlgebraFacts → CharacterFacts → UniformProductFormulaForAll → GaloisSupercuspidalForAll true → FiniteSpacesSmallRoots → GodementJacquetCoefficient → FunctionalEquationFrameExists
-theorem join2 (ke : ExponentialSumFacts) (ks : CurveSystemFacts) (kf : CuspFormHypothesesConjunction) (kl : LocalAlgebraFacts) (kc : CharacterFacts) (pr : VirtualProductForAll) (bg : TestCharactersExist) (rs : RankinSelbergForAll) (o2 : HOrth2) (cl : CuspidalClosureForAll) (cs : CSup) (cp : CuspidalPointCountForAll) (cn : SupercuspidalPointCountForAll) (bc : BaseChangeForAll) (pf : UniformProductFormulaForAll)
-    (d2 : DworkTheory.D2) (d3 : DworkTheory.D3) (d4 : DworkTheory.D4) (ky : Key) (oc : OmC) (br : ProductFormulaTraceTheory.B1) (di : ProductFormulaTraceTheory.FieldOfCoverExists) (im : InducedMatrixStatement) (rk : RationalPointSumClosure) (pw : CharpolyFactorPow) (rc : LocalSystemEquidistribution.RealC)
-    (a : J4w) (b : J4z) (c : J4m) (d : J4s) (e : J4a) (f : J4t) (g : J6a) (h : ConverseTheoremTwists) (i : J6c) (j : FunctionalEquationFrameImplication) (k : J6e) (l : J9a) (m : J9b) (n : J9c)
-    (o : J7) (p : J8a) (q : J8b) (r : J8c) (s : J8d) : URv ∧ LanglandsCorrespondenceForAll := by
-  have sp := a oc ke ks pr rs o2 cl cp
-  have ap := e oc ks kf kl kc rs (productFormulaForAll_of pf)
-  have gt := f ap (d ke ks bg bc cl (c oc ke ks pr rs o2 cl cn sp))
-  obtain ⟨w1, w2, w3, w4, w5, w6, w7⟩ := g kf kl
-  have cv := k oc kc cs (j oc ks kf kl kc pf gt w5 w6) (h kf kl w2 w4 w5 w6 w7) (i kf w1 w2 w3)
-  have on := l oc ke ks o2 cl sp cv
-  exact ⟨s ke ks di im pw (p ks rk (m oc ke ks pr rs o2 cl cp sp (b ke ks) on) bg) (q ke ks (o d2 d3 d4) ky) (r ke ks br im), n oc ke ks rc rs o2 cl sp on ap⟩
 end PadicSections.G.FunctionFieldLanglands

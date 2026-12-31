@@ -1,5 +1,4 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.Correspondences.GenericPointStatement
 import AnabelianGeometry.Foundations.Curves.Correspondences.RigidRepresentativeStatement
 import AnabelianGeometry.Foundations.FieldTheory.UniversalDomain.Main
 import AnabelianGeometry.Foundations.Curves.ThetaSpecialization.LinearCombinationMap

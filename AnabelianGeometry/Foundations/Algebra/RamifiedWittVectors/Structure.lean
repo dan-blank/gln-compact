@@ -106,11 +106,3 @@ theorem main (hE : Eis p E) : (∀ x, pw p E k * x = 0 → x = 0) ∧
 end
 
 end PadicSections.G.RamifiedWittVectors.WittTeichmullerReduction
-
-namespace PadicSections.G.RamifiedWittVectors
-
-theorem W1_holds : W1 := by
-  intro p _ E k _ _ _ hE
-  exact WittTeichmullerReduction.main p E k hE
-
-end PadicSections.G.RamifiedWittVectors

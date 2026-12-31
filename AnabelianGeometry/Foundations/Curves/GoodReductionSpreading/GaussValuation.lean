@@ -2,7 +2,7 @@ import Mathlib
 import AnabelianGeometry.Foundations.Curves.GoodReductionSpreading.SinglePoleFunctions
 import AnabelianGeometry.Foundations.Curves.GoodReductionSpreading.IdealGenerators
 import AnabelianGeometry.Foundations.Curves.GoodReduction.EqualCharacteristic
-import AnabelianGeometry.Foundations.Valuations.GaussValuation.UniqueExtension
+import AnabelianGeometry.Foundations.Valuations.GaussValuation.PolynomialValue
 
 noncomputable section
 

@@ -1,7 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.CurvesGoodReduction.Curves.Defs
 import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.FormsResiduesStatements
-import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.RationalFunctionSubfield
 import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.ComparisonOfDefinitions
 import AnabelianGeometry.Foundations.Ordinarity.OrdinaryCover.FormsCartierOperator
 import AnabelianGeometry.Foundations.Curves.Curves.WeilDifferentials.RiemannRochForm

@@ -1,12 +1,13 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.ConverseTheorem.Statement
+import AnabelianGeometry.Foundations.Curves.ConverseTheorem.Defs
+import AnabelianGeometry.Foundations.GaloisRepresentations.ArtinSystems.LiftStatement
 
 noncomputable section
 
 namespace PadicSections
 namespace G
 
-open B HR SecGH ConstantCurveSections SecGh RepresentationTraceConjugacy ProfiniteSystemConjugacy GeometricGaloisSubgroup Cap Polynomial
+open B HR ConstantCurveSections RepresentationTraceConjugacy ProfiniteSystemConjugacy GeometricGaloisSubgroup Cap Polynomial
 
 namespace CapConvA
 
@@ -82,13 +83,6 @@ namespace CapConvA
 
 variable {K : Type} [Field K] {p : ℕ}
 
-theorem kF_mem_map_galois (g : HE.GK K) {z : HE.Cl K} (hz : z ∈ kF (K := K) p) : g z ∈ kF (K := K) p := by
-  have hle : kF (K := K) p ≤ (kF (K := K) p).comap (g : HE.Cl K →+* HE.Cl K) :=
-    Subfield.closure_le.2 (fun x hx => Subfield.subset_closure (by
-      obtain ⟨n, hn, h⟩ := hx
-      exact ⟨n, hn, by rw [← map_pow, h]⟩))
-  exact hle hz
-
 theorem const_range [hp : Fact p.Prime] [CharP (HE.Cl K) p] {F : Type} [Field F]
     (j : kF (K := K) p →+* F) {n : ℕ} (hn : 1 ≤ n) (t : F) (ht : t ^ (p ^ n) = t) :
     ∃ c, j c = t := by
@@ -146,48 +140,6 @@ theorem aut_preserves_functionField [Fact p.Prime] [CharP (HE.Cl K) p]
   have : y ∈ S := hle (hgen ▸ Subfield.mem_top y)
   obtain ⟨y', hy'⟩ := this
   exact ⟨y', hy'.symm⟩
-
-theorem liftsOnConstants_inv_mul {e e' : TowerAutomorphismGroup L0 T} {g : HE.GK K} (he : LiftsOnConstants (K := K) (p := p) e g)
-    (he' : LiftsOnConstants (K := K) (p := p) e' g) : e⁻¹ * e' ∈ ConstantFixingSubgroup₂ (K := K) (p := p) L0 T := by
-  intro c
-  have hc : g (c : HE.Cl K) ∈ kF (K := K) p := kF_mem_map_galois g c.2
-  have h1 := he c ⟨_, hc⟩ rfl
-  have h2 := he' c ⟨_, hc⟩ rfl
-  show e.symm (e' _) = _
-  rw [h2, ← h1, AlgEquiv.symm_apply_apply]
-
-theorem lf_mul_right {e f : TowerAutomorphismGroup L0 T} {g : HE.GK K} (he : LiftsOnConstants (K := K) (p := p) e g)
-    (hf : f ∈ ConstantFixingSubgroup₂ (K := K) (p := p) L0 T) : LiftsOnConstants (K := K) (p := p) (e * f) g := by
-  intro c c' hc
-  show e (f _) = _
-  rw [hf c, he c c' hc]
-
-theorem lf_mul_left {e f : TowerAutomorphismGroup L0 T} {g : HE.GK K} (he : LiftsOnConstants (K := K) (p := p) e g)
-    (hf : f ∈ ConstantFixingSubgroup₂ (K := K) (p := p) L0 T) : LiftsOnConstants (K := K) (p := p) (f * e) g := by
-  intro c c' hc
-  show f (e _) = _
-  rw [he c c' hc, hf c']
-
-end CapConvA
-
-namespace CapConvA
-
-variable {K : Type} [Field K] {p : ℕ} {L A : Type} [Field L] [Field A] [Algebra (kF (K := K) p) L]
-  [Algebra L A] {L0 : Type} [Field L0] [Algebra L0 L] [Algebra L0 A] [IsScalarTower L0 L A]
-  {T : IntermediateField L A}
-
-theorem eqv_of {PL : Set (ValuationSubring (HE.Cl K))}
-    {x : ValuationSubring (HE.Cl K) → HPlace (kF (K := K) p) L} (hD : IsDensePlaceSet p PL) (pi : L →+* HE.Cl K)
-    (ha : ∀ (e : TowerAutomorphismGroup L0 T) (g : HE.GK K), LiftsOnConstants (K := K) (p := p) e g → ∀ y y' : L,
-      e (algebraMap L T y) = algebraMap L T y' → pi y' = g (pi y))
-    (hb : ∀ u ∈ PL, ∀ y : L, y ∈ (x u).1 ↔ pi y ∈ u) :
-    Eqv (K := K) (p := p) (L0 := L0) (T := T) PL x := by
-  intro u hu e g hL y y' hy
-  have hgu : HE.act g u ∈ PL := hD.2.1 g u hu
-  rw [hb u hu, hb _ hgu, ha e g hL y y' hy]
-  show _ ↔ g (pi y) ∈ u.comap (g.symm : HE.Cl K →+* HE.Cl K)
-  rw [ValuationSubring.mem_comap]
-  simp
 
 end CapConvA
 

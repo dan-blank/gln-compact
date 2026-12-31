@@ -6,11 +6,6 @@ noncomputable section
 namespace PadicSections
 namespace G
 
-def ExistsFrobeniusAtValuationRing : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (F : Type) [Field F] [Finite F] [CharP F p] (C : Type) [Field C]
-    [Algebra (RatFunc F) C], FiniteDimensional (RatFunc F) C →
-  ∀ u : ValuationSubring (HE.Cl C), u ≠ ⊤ → ∃ Fr : HE.GK C, HE.FrobAt Fr u
-
 theorem mul_apply_mem_valuationSubring_iff {K : Type} [Field K] {u : ValuationSubring (HE.Cl K)}
     {a b : HE.GK K} (ha : ∀ x, a x ∈ u ↔ x ∈ u) (hb : ∀ x, b x ∈ u ↔ x ∈ u) :
     ∀ x, (a * b) x ∈ u ↔ x ∈ u := by

@@ -51,13 +51,6 @@ theorem fieldIso_hk :
   rw [ratFuncEquivFixedField_C]
   rfl
 
-omit [IsAlgClosed k] in
-theorem coverOfLine_isScalarTower :
-    letI := layerAmbientAlgebra (lineCoverFixingSubgroup l b z)
-    IsScalarTower (RatFunc k) (towerLayerField (lineCoverFixingSubgroup l b z)) (AlgebraicClosure (RatFunc k)) := by
-  letI := layerAmbientAlgebra (lineCoverFixingSubgroup l b z)
-  exact IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-
 set_option synthInstance.maxHeartbeats 200000 in
 omit [IsAlgClosed k] in
 theorem coverOfLine_isAlgClosure :

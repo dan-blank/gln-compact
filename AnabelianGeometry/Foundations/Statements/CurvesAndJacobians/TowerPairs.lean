@@ -120,12 +120,6 @@ def T2.IsKummerRelated {K k : Type} [Field K] [Field k] [Algebra K k] (𝒯 : T2
     (x' : B.Pic k (fx k 𝒯.ρ' N)) (x : B.Pic k (fx k 𝒯.ρ N)) : Prop :=
   ∃ χ : N →* kˣ, IsKummerClass₂ l 𝒯.ρ' N χ x' ∧ IsKummerClass₂ l 𝒯.ρ N χ x
 
-def TowerPairProperty : Prop :=
-  ∀ (p l : ℕ) [Fact p.Prime] [Fact l.Prime] (K : Type) [Field K] [CharP K p] (k : Type) [Field k]
-    [Algebra K k] [IsAlgClosure K k], l ≠ p → (∃ s : Finset K, Subfield.closure (s : Set K) = ⊤) → ∀ 𝒯 : T2 K k, 𝒯.IsValidTowerPair l →
-  ∃ (e : ℕ) (ψ : 𝒯.T' →+* 𝒯.T), (∀ c : k, ψ (algebraMap k 𝒯.T' c) = algebraMap k 𝒯.T c ^ p ^ e) ∧
-    ∀ (g : 𝒯.Pg) (y : 𝒯.T'), 𝒯.ρ g (ψ y) = ψ (𝒯.ρ' g y)
-
 def TowerLevelProperty : Prop :=
   ∀ (p l : ℕ) [Fact p.Prime] [Fact l.Prime] (K : Type) [Field K] [CharP K p] (k : Type) [Field k]
     [Algebra K k] [IsAlgClosure K k], l ≠ p → (∃ s : Finset K, Subfield.closure (s : Set K) = ⊤) → ∀ 𝒯 : T2 K k, 𝒯.IsValidTowerPair l →

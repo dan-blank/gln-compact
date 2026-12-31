@@ -77,9 +77,6 @@ theorem isEvenPowerSeries_mul {f g : R⟦X⟧} (hf : IsEvenPowerSeries f) (hg : 
     rw [hg _ this, mul_zero]
   · rw [hf _ h, zero_mul]
 
-theorem isEvenPowerSeries_add {f g : R⟦X⟧} (hf : IsEvenPowerSeries f) (hg : IsEvenPowerSeries g) : IsEvenPowerSeries (f + g) :=
-  fun n hn => by rw [map_add, hf n hn, hg n hn, add_zero]
-
 theorem isEvenPowerSeries_sub {f g : R⟦X⟧} (hf : IsEvenPowerSeries f) (hg : IsEvenPowerSeries g) : IsEvenPowerSeries (f - g) :=
   fun n hn => by rw [map_sub, hf n hn, hg n hn, sub_zero]
 

@@ -34,17 +34,6 @@ theorem isTorsionMatrix_add {ι : (n → ℚ_[l]) →+ ThetaQuotientGroup T} {ι
   intro x
   rw [AddMonoidHom.add_apply, hu x, hw x, Matrix.add_mulVec, map_add]
 
-theorem isTorsionMatrix_zsmul {ι : (n → ℚ_[l]) →+ ThetaQuotientGroup T} {ι' : (n' → ℚ_[l]) →+ ThetaQuotientGroup T'} {u : ThetaQuotientGroup T →+ ThetaQuotientGroup T'}
-    {a : Matrix n' n ℚ_[l]} (hu : Mx ι ι' u a) (m : ℤ) : Mx ι ι' (m • u) ((m : ℚ_[l]) • a) := by
-  intro x
-  rw [AddMonoidHom.smul_apply, hu x, Matrix.smul_mulVec, Int.cast_smul_eq_zsmul, map_zsmul]
-
-theorem isTorsionMatrix_nsmul {ι : (n → ℚ_[l]) →+ ThetaQuotientGroup T} {ι' : (n' → ℚ_[l]) →+ ThetaQuotientGroup T'} {u : ThetaQuotientGroup T →+ ThetaQuotientGroup T'}
-    {a : Matrix n' n ℚ_[l]} (hu : Mx ι ι' u a) (m : ℕ) : Mx ι ι' (m • u) ((m : ℚ_[l]) • a) := by
-  have := isTorsionMatrix_zsmul hu (m : ℤ)
-  rw [natCast_zsmul] at this
-  simpa using this
-
 theorem isTorsionMatrix_neg {ι : (n → ℚ_[l]) →+ ThetaQuotientGroup T} {ι' : (n' → ℚ_[l]) →+ ThetaQuotientGroup T'} {u : ThetaQuotientGroup T →+ ThetaQuotientGroup T'}
     {a : Matrix n' n ℚ_[l]} (hu : Mx ι ι' u a) : Mx ι ι' (-u) (-a) := by
   intro x

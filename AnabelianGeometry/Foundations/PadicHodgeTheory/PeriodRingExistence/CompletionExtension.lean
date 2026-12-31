@@ -38,9 +38,6 @@ theorem norm_eq_near (hu : ∀ x y : R0, ‖x + y‖ ≤ max ‖x‖ ‖y‖) {y
 theorem cont_of_le (G : R0 →+* R0) (hG : ∀ y, ‖G y‖ ≤ ‖y‖) : Continuous G :=
   AddMonoidHomClass.continuous_of_bound G 1 (fun y => by rw [one_mul]; exact hG y)
 
-theorem cont_of_le' {S : Type} [NormedCommRing S] (G : R0 →+* S) (hG : ∀ y, ‖G y‖ ≤ ‖y‖) : Continuous G :=
-  AddMonoidHomClass.continuous_of_bound G 1 (fun y => by rw [one_mul]; exact hG y)
-
 theorem map_coe' (G : R0 →+* R0) (hG : Continuous G) (x : R0) :
     Completion.mapRingHom G hG (x : Completion R0) = (G x : Completion R0) := by
   rw [Completion.mapRingHom_apply]

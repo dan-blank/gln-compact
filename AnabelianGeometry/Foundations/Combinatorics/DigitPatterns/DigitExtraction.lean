@@ -6,11 +6,6 @@ namespace DigitExtraction
 
 open Finset
 
-theorem mod_two (a n : ℕ) (h : a < 2 * n) : a % n = if a < n then a else a - n := by
-  split_ifs with h1
-  · exact Nat.mod_eq_of_lt h1
-  · rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt (by omega)]
-
 theorem sum_le (q : ℕ) (hq : 1 ≤ q) (e : ℕ → ℕ) (he : ∀ i, e i < q) (n : ℕ) :
     ∑ i ∈ range n, e i * q ^ i ≤ q ^ n - 1 := by
   induction n with

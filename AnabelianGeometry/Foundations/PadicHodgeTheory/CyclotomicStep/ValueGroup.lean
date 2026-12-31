@@ -12,9 +12,6 @@ theorem T3a_root {l : ℕ} [Fact l.Prime] (M : ℕ) (z : ℂ_[l]) (hz : z ^ l ^ 
 def isometricAlgHom {l : ℕ} [Fact l.Prime] (σ : Au l) (h : Iso σ) : ℂ_[l] →ₐ[ℚ_[l]] ℂ_[l] :=
   { σ.toRingHom with commutes' := fun a => G0_A_fixQ σ h a }
 
-theorem isometricAlgHom_apply {l : ℕ} [Fact l.Prime] (σ : Au l) (h : Iso σ) (x : ℂ_[l]) :
-    isometricAlgHom σ h x = σ x := rfl
-
 theorem T3a_stab {l : ℕ} [Fact l.Prime] (σ : Au l) (h : Iso σ) (M : ℕ) (a : ℂ_[l])
     (ha : a ∈ PadicCyclotomicLayer l M) : σ a ∈ PadicCyclotomicLayer l M := by
   have h1 : (PadicCyclotomicLayer l M).map (isometricAlgHom σ h) ≤ PadicCyclotomicLayer l M := by

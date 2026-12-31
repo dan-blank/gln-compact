@@ -32,13 +32,6 @@ theorem eulerFactorProdValuationRing_dlog (PP : ValuationSubring Qb) (E : UnitsG
   rw [inv_inv, dlog_inv_oneSubCMulXPowUnit _ hf] at h
   rw [h, smul_neg, neg_smul, neg_neg]
 
-theorem eulerFactorProdValuationRing_add (PP : ValuationSubring Qb) (E1 E2 : UnitsGroupRing₂) (f : ℕ) :
-    eulerFactorProdValuationRing PP (E1 + E2) f = eulerFactorProdValuationRing PP E1 f * eulerFactorProdValuationRing PP E2 f := by
-  classical
-  unfold eulerFactorProdValuationRing
-  rw [MonoidAlgebra.coeff_add, Finsupp.prod_add_index' (fun _ => by simp)
-    (fun _ m1 m2 => by rw [neg_add, zpow_add])]
-
 theorem eulKf_add {K : Type} [CommRing K] (E1 E2 : MonoidAlgebra ℤ Kˣ) (f : ℕ) :
     eulKf (E1 + E2) f = eulKf E1 f * eulKf E2 f := by
   classical

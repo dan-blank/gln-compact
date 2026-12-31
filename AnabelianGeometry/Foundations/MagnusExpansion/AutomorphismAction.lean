@@ -1,5 +1,6 @@
 import AnabelianGeometry.Foundations.MagnusExpansion.SurfaceMagnusMap
-import AnabelianGeometry.Foundations.MagnusExpansion.FiltrationSeparated
+import AnabelianGeometry.Foundations.MagnusExpansion.FiltrationMembership
+import AnabelianGeometry.Foundations.MagnusExpansion.PGroupUnipotent
 
 namespace PadicSections
 namespace MagnusFiltration

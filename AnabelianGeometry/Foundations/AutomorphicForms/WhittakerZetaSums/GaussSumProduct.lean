@@ -1,6 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.AutomorphicForms.WhittakerZetaSums.ExpansionStatement
-import AnabelianGeometry.Foundations.AutomorphicForms.WhittakerZetaSums.Recurrence
+import AnabelianGeometry.Foundations.AutomorphicForms.WhittakerZetaSums.PointwiseRecurrence
 
 noncomputable section
 
@@ -96,38 +96,6 @@ theorem addChar_map_finset_sum_padicAlgCl {ι : Type} (ψ : AddChar ka (PadicAlg
   induction s using Finset.induction_on with
   | empty => simp
   | @insert i s hi ih => rw [Finset.sum_insert hi, AddChar.map_add_eq_mul, ih, Finset.prod_insert hi]
-
-theorem gaussSum_eq_prod_localSums : GaussSumLocalProduct := by
-  intro l _ ka K _ _ _ d hok ch f
-  obtain ⟨-, -, -, hka, -, -, -, -, -, -, -, -, -, hB⟩ := hok
-  have hres := hB.2.2.2.2.2.2.1
-  have hfin : ∀ v : B.HPlace ka K, Finite (PlaceResidueField ka K v) := fun v =>
-    Nat.finite_of_card_ne_zero (by rw [(hres v).2]; exact pow_ne_zero _ Nat.card_pos.ne')
-  letI : ∀ v : B.HPlace ka K, Fintype (PlaceResidueField ka K v)ˣ := fun v =>
-    haveI := hfin v; Fintype.ofFinite _
-  unfold HeckeGaussSum₂
-  rw [finsum_eq_sum_of_fintype]
-  have hterm : ∀ u : (∀ w : f, (PlaceResidueField ka K w.1)ˣ),
-      (ch (piE d.pi (-d.K0 - fD f) * residueLiftIdele f u) : PadicAlgCl l) *
-          d.ψ (d.om (onF f (piE d.pi (-d.K0 - fD f) * residueLiftIdele f u))) =
-        (ch (piE d.pi (-d.K0 - fD f)) : PadicAlgCl l) *
-          ∏ w : f, ((ch (localUnitIdeleOfResidue w.1 (u w)) : PadicAlgCl l) *
-            d.ψ (weilDifferentialLocalForm d.om d.pi d.K0 w.1 (resLift w.1 (u w : PlaceResidueField ka K w.1)))) := by
-    intro u
-    rw [mul_residueLiftIdele_eq_sum_update, map_sum, addChar_map_finset_sum_padicAlgCl, map_mul, Units.val_mul, residueLiftIdele_eq_prod, map_prod,
-      Units.coe_prod, Finset.prod_mul_distrib]
-    simp only [weilDifferentialLocalForm]
-    ring
-  rw [Finset.sum_congr rfl (fun u _ => hterm u), ← Finset.mul_sum]
-  congr 1
-  rw [← Finset.prod_coe_sort f]
-  have hS : ∀ w : f, localGaussSumAtPlace d ch w.1 = ∑ r : (PlaceResidueField ka K w.1)ˣ, ((ch (localUnitIdeleOfResidue w.1 r) : PadicAlgCl l) *
-      d.ψ (weilDifferentialLocalForm d.om d.pi d.K0 w.1 (resLift w.1 (r : PlaceResidueField ka K w.1)))) := fun w =>
-    finsum_eq_sum_of_fintype _
-  rw [Finset.prod_congr rfl (fun w _ => hS w)]
-  exact (Fintype.prod_sum (κ := fun w : f => (PlaceResidueField ka K w.1)ˣ) (fun w r =>
-    (ch (localUnitIdeleOfResidue w.1 r) : PadicAlgCl l) *
-      d.ψ (weilDifferentialLocalForm d.om d.pi d.K0 w.1 (resLift w.1 (r : PlaceResidueField ka K w.1))))).symm
 
 end FunctionFieldLFunctionRoots
 end G

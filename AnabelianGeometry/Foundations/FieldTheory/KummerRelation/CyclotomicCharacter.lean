@@ -117,42 +117,5 @@ theorem CyclotomicCharacterLemmas.card_eq (ka : Type) [Field ka] [Finite ka] :
   obtain ⟨k, hp, hk⟩ := FiniteField.card ka (ringChar ka)
   exact ⟨hp, k, k.pos, by rw [Nat.card_eq_fintype_card, hk]⟩
 
-theorem CyclotomicCharacterLemmas.char_eq (ka₁ ka₂ : Type) [Field ka₁] [Finite ka₁] [Field ka₂] [Finite ka₂]
-    (h : Nat.card ka₁ = Nat.card ka₂) : ringChar ka₁ = ringChar ka₂ := by
-  obtain ⟨hp₁, k₁, hk₁, e₁⟩ := CyclotomicCharacterLemmas.card_eq ka₁
-  obtain ⟨hp₂, k₂, hk₂, e₂⟩ := CyclotomicCharacterLemmas.card_eq ka₂
-  have a := hp₁.pow_minFac (by omega : k₁ ≠ 0)
-  have b := hp₂.pow_minFac (by omega : k₂ ≠ 0)
-  rw [← a, ← b, ← e₁, ← e₂, h]
-
-theorem CyclotomicCharacterLemmas.fix_z {ka K : Type} [Field ka] [Finite ka] [Field K] {l : ℕ} (n : ℕ) (hn : 1 ≤ n)
-    (p : ℕ) (hp' : p = ringChar ka) (z₀ : M ka K l) (hz : IsPrimitiveRoot z₀ (ordCompl[p] n)) :
-    z₀ ^ (Nat.card ka ^ Nat.totient (ordCompl[p] n)) = z₀ := by
-  obtain ⟨hp, k, _, hk⟩ := CyclotomicCharacterLemmas.card_eq ka
-  rw [← hp'] at hp hk
-  have hco : (Nat.card ka).Coprime (ordCompl[p] n) := by
-    rw [hk]
-    exact Nat.Coprime.pow_left k (Nat.coprime_ordCompl hp (by omega))
-  have := Nat.ModEq.pow_totient hco
-  conv_rhs => rw [← pow_one z₀]
-  exact (CyclotomicCharacterLemmas.monoid_primitiveRoot_pow_eq_iff_modEq hz (Nat.ordCompl_pos _ (by omega)) _ _).2 this
-
-theorem cyclotomicCharacterPreserved_of_parts (hP : ConstantActionIsFrobeniusPower) (hF : TowerFrobeniusLiftExists) (hO : OpenOverDeltaContainsConstantLevel) (hN : ConstantLevelSubgroupOpen)
-    (hR : TowerRootsOfUnityCyclic) (hG : MaxProLIsGalois) : CyclotomicCharacterPreserved := by
-  intro l ka₁ ka₂ K₁ K₂ _ _ _ _ _ _ _ _ al hH n hn g e
-  have hq : Nat.card ka₁ = Nat.card ka₂ := hH.2.2.2.1
-  have hc : ringChar ka₁ = ringChar ka₂ := CyclotomicCharacterLemmas.char_eq ka₁ ka₂ hq
-  obtain ⟨z₂, hz₂, hg₂⟩ := hR l ka₂ K₂ n hn
-  obtain ⟨z₁, hz₁, hg₁⟩ := hR l ka₁ K₁ n hn
-  rw [hc] at hz₁
-  have hn0 : 0 < ordCompl[ringChar ka₂] n := Nat.ordCompl_pos _ (by omega)
-  have hm : 1 ≤ Nat.totient (ordCompl[ringChar ka₂] n) := Nat.totient_pos.2 hn0
-  obtain ⟨j, h2, h1⟩ := CyclotomicCharacterLemmas.core hP hF hO hN al hH (hG l ka₂ K₂) _ hm g
-  have f2 := CyclotomicCharacterLemmas.fix_z n hn _ rfl z₂ hz₂
-  have f1 := CyclotomicCharacterLemmas.fix_z n hn _ hc.symm z₁ hz₁
-  rw [hq] at f1
-  rw [CyclotomicCharacterLemmas.side g z₂ _ n hz₂ hg₂ (Nat.ordCompl_dvd n _) hn0 _ e (h2 z₂ f2),
-    CyclotomicCharacterLemmas.side (al g) z₁ _ n hz₁ hg₁ (Nat.ordCompl_dvd n _) hn0 _ e (h1 z₁ f1)]
-
 end G
 end PadicSections

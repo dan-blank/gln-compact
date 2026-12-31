@@ -1,5 +1,8 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.TowerKummerTheory.Reduction
+import AnabelianGeometry.Foundations.FundamentalGroups.TowerPlaces.Statement
+import AnabelianGeometry.Foundations.FundamentalGroups.TowerKummerTheory.PicardTorsionCount
+import AnabelianGeometry.Foundations.FundamentalGroups.TowerKummerTheory.RootsOfUnity
+import AnabelianGeometry.Foundations.FundamentalGroups.TowerKummerTheory.LayerLemmas
 
 noncomputable section
 

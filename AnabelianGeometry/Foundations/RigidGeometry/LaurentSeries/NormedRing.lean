@@ -52,9 +52,6 @@ instance L0B_instMul : Mul (R1 S) := ⟨BoundedLaurentMul⟩
 instance L0B_instOne : One (R1 S) := ⟨BoundedLaurentOne S⟩
 
 theorem boundedLaurent_mul_coeff (x y : R1 S) (n : ℤ) : (x * y).1 n = cv x.1 y.1 n := rfl
-omit [IsUltrametricDist S] in
-theorem boundedLaurent_one_coeff (n : ℤ) : (1 : R1 S).1 n = e1 S n := rfl
-
 variable [CompleteSpace S]
 
 theorem boundedLaurent_mul_assoc (x y z : R1 S) : x * y * z = x * (y * z) := boundedLaurent_ext fun n => by

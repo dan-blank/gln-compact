@@ -88,30 +88,5 @@ theorem separableFixedField_galois [IsAlgClosed A] [Algebra.IsAlgebraic L A]
     rw [minpoly.algEquiv_eq]
     exact hx.2
 
-theorem index_fixingSubgroup_eq_finrank [IsAlgClosed A] [Algebra.IsAlgebraic L A]
-    (E : IntermediateField L A) [FiniteDimensional L E] [IsGalois L E] :
-    E.fixingSubgroup.index = Module.finrank L E := by
-  have : IsAlgClosure L A := ⟨inferInstance, inferInstance⟩
-  let r := AlgEquiv.restrictNormalHom (F := L) (K₁ := A) E
-  have hcomm : ∀ (g : A ≃ₐ[L] A) (y : E), ((r g y : E) : A) = g (y : A) := fun g y =>
-    AlgEquiv.restrictNormal_commutes g E y
-  have hker : E.fixingSubgroup = r.ker := by
-    ext g
-    rw [IntermediateField.mem_fixingSubgroup_iff, MonoidHom.mem_ker]
-    constructor
-    · intro h
-      apply AlgEquiv.ext
-      intro y
-      apply Subtype.ext
-      rw [hcomm, h _ y.2]
-      rfl
-    · intro h x hx
-      have := hcomm g ⟨x, hx⟩
-      rw [h] at this
-      exact this.symm
-  have hs : Function.Surjective r := AlgEquiv.restrictNormalHom_surjective (F := L) (K₁ := E) A
-  rw [hker, Subgroup.index_ker, MonoidHom.range_eq_top.2 hs, Subgroup.card_top,
-    IsGalois.card_aut_eq_finrank]
-
 end G
 end PadicSections

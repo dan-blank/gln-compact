@@ -15,8 +15,6 @@ def deckEquivTowerPairKer : MarkedLineGaloisGroup l a ≃ₜ* (towerPairProj l a
     m.toEquiv.toHomeomorphOfContinuousOpen (continuous_deckToTowerPairKer l a) (isOpenMap_deckToTowerPairKer l a)
   { m with continuous_toFun := continuous_deckToTowerPairKer l a, continuous_invFun := h.continuous_invFun }
 
-theorem deckEquivTowerPairKer_apply (σ : MarkedLineGaloisGroup l a) : deckEquivTowerPairKer l a σ = deckToTowerPairKer l a σ := rfl
-
 end HR
 end G
 end PadicSections

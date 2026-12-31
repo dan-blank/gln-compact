@@ -1,7 +1,6 @@
 import AnabelianGeometry.Foundations.FundamentalGroups.InvariantCharacters.BoundedKernel
 import AnabelianGeometry.Foundations.TraceFormula.FiniteLevels.FreeProLGroup
 import AnabelianGeometry.Foundations.TraceFormula.FiniteLevels.ConjugationAutomorphism
-import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Eigenvalues
 import AnabelianGeometry.Foundations.FundamentalGroups.TowerGaloisGroup.Profinite
 noncomputable section
 open Classical Multiplicative

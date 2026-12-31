@@ -32,18 +32,6 @@ theorem commutator_lowerCentralSeries_le {G : Type} [Group G] (j i : ℕ) :
       rw [e, Subgroup.lowerCentralSeries_succ _ (i + j + 1)]
       exact Subgroup.commutator_mono (ih i) le_rfl
 
-theorem lowerCentralSeries_le_comap {H G : Type} [Group H] [Group G] (f : H →* G) (k : ℕ) :
-    (⊤ : Subgroup H).lowerCentralSeries k ≤
-      ((⊤ : Subgroup G).lowerCentralSeries k).comap f := by
-  induction k with
-  | zero => intro a _; exact Subgroup.mem_top _
-  | succ k ih =>
-    rw [Subgroup.lowerCentralSeries_succ, Subgroup.commutator_le]
-    intro a ha b _
-    show f ⁅a, b⁆ ∈ (⊤ : Subgroup G).lowerCentralSeries (k + 1)
-    rw [map_commutatorElement, Subgroup.lowerCentralSeries_succ]
-    exact Subgroup.commutator_mem_commutator (ih ha) (Subgroup.mem_top _)
-
 def relativeCentralizer {G : Type} [Group G] (A M : Subgroup G) [A.Normal] [M.Normal] :
     Subgroup G where
   carrier := {x | ∀ a ∈ A, ⁅x, a⁆ ∈ M}
@@ -57,9 +45,6 @@ def relativeCentralizer {G : Type} [Group G] (A M : Subgroup G) [A.Normal] [M.No
     rw [commutatorElement_inv_left]
     have h : ⁅a, x⁆ ∈ M := by rw [← commutatorElement_inv]; exact M.inv_mem (hx a ha)
     simpa using Subgroup.Normal.conj_mem inferInstance _ h x⁻¹
-
-theorem mem_relativeCentralizer_iff {G : Type} [Group G] (A M : Subgroup G) [A.Normal] [M.Normal]
-    (x : G) : x ∈ relativeCentralizer A M ↔ ∀ a ∈ A, ⁅x, a⁆ ∈ M := Iff.rfl
 
 instance relativeCentralizer_normal {G : Type} [Group G] (A M : Subgroup G) [A.Normal]
     [M.Normal] : (relativeCentralizer A M).Normal where

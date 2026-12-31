@@ -66,9 +66,4 @@ def DivisorsDefinedOver (hRb : Rb) {p : ℕ} {K k Ω : Type} [Field K] [Field k]
     have := isDivisorDefinedOver_sub hRb hp hU C hC L (isDivisorDefinedOver_zero C hC L) hD
     simpa using this
 
-theorem mem_divisorsDefinedOver (hRb : Rb) {p : ℕ} {K k Ω : Type} [Field K] [Field k] [Field Ω] [Algebra K k]
-    [Algebra k Ω] [Algebra K Ω] [IsScalarTower K k Ω] (hp : p.Prime) (hU : IsUniversalDomain p K k Ω)
-    (C : Cv K Ω) (hC : C.IsCurveModel) (L : IntermediateField K Ω) (D : C.Dv) :
-    D ∈ DivisorsDefinedOver hRb hp hU C hC L ↔ IsDivisorDefinedOver C L D := Iff.rfl
-
 end PadicSections.G.ThetaVarieties

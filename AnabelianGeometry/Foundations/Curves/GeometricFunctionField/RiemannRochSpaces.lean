@@ -1,5 +1,5 @@
 import AnabelianGeometry.Foundations.Statements.UnitRootCharacters.GeometricCurve
-import AnabelianGeometry.Foundations.Curves.GeometricFunctionField.LinearIndependence
+import AnabelianGeometry.Foundations.Curves.ConstantFieldExtension.Irreducibility
 
 noncomputable section
 open scoped Classical
@@ -9,42 +9,6 @@ namespace G
 namespace FunctionFieldLFunctionRoots₂
 
 open FunctionFieldLFunctionRoots
-
-def GeometricCurveProperties : Prop := ForAllGeometricCurves fun ka K k L _ _ _ _ _ _ _ _ c g pi => B.IsGenus k L g ∧ (∀ x, B.IsUnif x (algebraMap K L (pi (c.bl x) : K))) ∧ (∀ v, {x | c.bl x = v}.ncard = v.deg) ∧
-  (∀ x y, c.bl x = c.bl y ↔ ∃ n : ℕ, c.fr^[n] x = y) ∧ ∀ (D : B.HDiv ka K) (D' : B.HDiv k L), (∀ x, D' x = D (c.bl x)) →
-    B.LSp D' = Submodule.span k (algebraMap K L '' (B.LSp D : Set K))
-
-def UniformizerStaysUniformizer : Prop := ForAllGeometricCurves fun _ K _ L _ _ _ _ _ _ _ _ c _ pi => ∀ x, B.IsUnif x (algebraMap K L (pi (c.bl x) : K))
-def FibreCardEqDegree : Prop := ForAllGeometricCurves fun _ _ _ _ _ _ _ _ _ _ _ _ c _ _ => ∀ v, {x | c.bl x = v}.ncard = v.deg
-def FibreIsFrobeniusOrbit : Prop := ForAllGeometricCurves fun _ _ _ _ _ _ _ _ _ _ _ _ c _ _ => ∀ x y, c.bl x = c.bl y → ∃ n : ℕ, c.fr^[n] x = y
-def SectionsDescendToBase : Prop := ForAllGeometricCurves fun ka K k L _ _ _ _ _ _ _ _ c _ _ => ∀ (D : B.HDiv ka K) (D' : B.HDiv k L), (∀ x, D' x = D (c.bl x)) →
-    B.LSp D' ≤ Submodule.span k (algebraMap K L '' (B.LSp D : Set K))
-
-theorem pow_mem_valuationSubring_iff_of_ne_zero {E : Type} [Field E] (W : ValuationSubring E) {n : ℕ} (hn : n ≠ 0) (a : E) :
-    a ^ n ∈ W ↔ a ∈ W := by
-  rw [← W.valuation_le_one_iff, ← W.valuation_le_one_iff, map_pow]
-  exact pow_le_one_iff_of_nonneg zero_le hn
-
-theorem geometricCurve_below_frobenius {ka K k L : Type} [Field ka] [Finite ka] [Field K] [Algebra ka K] [Field k] [Field L]
-    [Algebra ka k] [Algebra k L] [Algebra K L] (c : GeometricCurveData ka K k L) {g : ℤ} {K0 : B.HDiv ka K}
-    {om : (B.HPlace ka K → K) →ₗ[ka] ka} (hOK : c.IsGeometricCurve g K0 om) (x : B.HPlace k L) : c.bl (c.fr x) = c.bl x := by
-  have hφ := hOK.2.2.2.1
-  have hx := hOK.2.2.2.2.1
-  apply Subtype.ext
-  rw [(hx (c.fr x)).2.1, (hx x).1, (hx x).2.1]
-  ext f
-  simp only [ValuationSubring.mem_comap]
-  change c.φ (algebraMap K L f) ∈ x.1 ↔ _
-  rw [hφ f]
-  exact pow_mem_valuationSubring_iff_of_ne_zero x.1 Nat.card_pos.ne' _
-
-theorem below_iterate_frobenius {ka K k L : Type} [Field ka] [Finite ka] [Field K] [Algebra ka K] [Field k] [Field L]
-    [Algebra ka k] [Algebra k L] [Algebra K L] (c : GeometricCurveData ka K k L) {g : ℤ} {K0 : B.HDiv ka K}
-    {om : (B.HPlace ka K → K) →ₗ[ka] ka} (hOK : c.IsGeometricCurve g K0 om) (x : B.HPlace k L) (n : ℕ) :
-    c.bl (c.fr^[n] x) = c.bl x := by
-  induction n with
-  | zero => rfl
-  | succ n ih => rw [Function.iterate_succ_apply', geometricCurve_below_frobenius c hOK, ih]
 
 theorem valuation_le_iff_div_mem₄ {E : Type} [Field E] (W : ValuationSubring E) {a b : E} (hb : b ≠ 0) :
     W.valuation a ≤ W.valuation b ↔ a / b ∈ W := by
@@ -87,16 +51,6 @@ theorem span_image_riemannRochSpace_le {ka K k L : Type} [Field ka] [Field K] [A
       rw [Algebra.smul_def, Algebra.smul_def, map_mul, hc]
     rw [this]
     exact Submodule.smul_mem _ _ ha
-
-theorem geometricCurveProperties_of_fibre_of_sections (hu : UniformizerStaysUniformizer) (hf : FibreCardEqDegree) (ho : FibreIsFrobeniusOrbit) (hl : SectionsDescendToBase) : GeometricCurveProperties := by
-  intro ka K k L _ _ _ _ _ _ _ _ _ _ _ c g K0 om pi hK hW hpi hOK
-  have hbl : ∀ x, (c.bl x).1 = x.1.comap (algebraMap K L) := fun x => (hOK.2.2.2.2.1 x).2.1
-  have hU := hu ka K k L c g K0 om pi hK hW hpi hOK
-  refine ⟨hOK.2.2.2.2.2.2.1.1, hU, hf ka K k L c g K0 om pi hK hW hpi hOK,
-    fun x y => ⟨ho ka K k L c g K0 om pi hK hW hpi hOK x y, ?_⟩, fun D D' hD =>
-      le_antisymm (hl ka K k L c g K0 om pi hK hW hpi hOK D D' hD) (span_image_riemannRochSpace_le hOK.2.1 c.bl hbl pi hpi hU D D' hD)⟩
-  rintro ⟨n, rfl⟩
-  exact (below_iterate_frobenius c hOK x n).symm
 
 end FunctionFieldLFunctionRoots₂
 end G

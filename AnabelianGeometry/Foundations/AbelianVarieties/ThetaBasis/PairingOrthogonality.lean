@@ -88,11 +88,6 @@ theorem pairing_ee_eq_of_sub_mem_lattice_left {n : ℕ} (hE : E2 T n) {A A' D : 
   have e : A = A' + (A - A') := by abel
   rw [e, (hE.1 A' (A - A') D hA' (mem_torsion_of_mem_lattice₂ h) hD).1, (hE.2.1 D (A - A') hD h).2, mul_one]
 
-theorem pairing_ee_eq_of_sub_mem_lattice_right {n : ℕ} (hE : E2 T n) {A A' D : T.M} (hA : A ∈ T.TorsionPreimageSubgroup n) (hA' : A' ∈ T.TorsionPreimageSubgroup n)
-    (hD : D ∈ T.TorsionPreimageSubgroup n) (h : A - A' ∈ T.Λ) : T.ee n D A = T.ee n D A' := by
-  have e : A = A' + (A - A') := by abel
-  rw [e, (hE.1 A' (A - A') D hA' (mem_torsion_of_mem_lattice₂ h) hD).2, (hE.2.1 D (A - A') hD h).1, mul_one]
-
 theorem orth {m : ℕ} (hE : E2 T m) [Fintype (T.TorsionQuotient m)] {b : T.TorsionQuotient m → T.M}
     (hb : ∀ x, ∃ hb : b x ∈ T.TorsionPreimageSubgroup m, (QuotientAddGroup.mk (⟨b x, hb⟩ : T.TorsionPreimageSubgroup m) : T.TorsionQuotient m) = x)
     {D : T.M} (hD : D ∈ T.TorsionPreimageSubgroup m) :

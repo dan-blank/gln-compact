@@ -17,10 +17,6 @@ def C3DegEq : Prop := ∀ (p l : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP
   (e1 : D.Om → HE.RatFuncZModClosure p) (t : D.Om) (m b : ℕ) (g : HE.GK K) (x : HE.RatFuncZModGaloisGroup p),
   (g, x) ∈ HE.PartnerPairLimitSetOfLevel p l D e1 t m b → ∀ a, HE.CDegIs p g a → HE.CDegIs p x a
 
-def C3DegHom : Prop := ∀ (p : ℕ) [Fact p.Prime] (E : Type) [Field E] [CharP E p],
-  ∃ dg : ∀ n : ℕ, HE.GK E →* Multiplicative (ZMod n), (∀ n, IsOpen ((dg n).ker : Set (HE.GK E))) ∧
-    ∀ (g : HE.GK E) (a : ProfiniteInteger), HE.CDegIs p g a → ∀ n : ℕ+, Multiplicative.toAdd (dg n g) = a.1 n
-
 def C3Bridge : Prop := ∀ (p l : ℕ) [Fact p.Prime], l.Prime → p ≠ l →
   ∀ (ka K : Type) [Field ka] [Finite ka] [CharP ka p] [Field K] [Algebra ka K],
     B.IsFunField ka K → ∀ D : HE.Datum K, HE.DensityEvaluationRootConditions p l D → ∀ io ch, HE.EmbeddingWithCharacters p l D io ch →

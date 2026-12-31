@@ -60,8 +60,6 @@ def mkRep (a : Q ≃* Q) (τ : Representation R Q V) (s : V ≃ₗ[R] V) (h : Se
     simp only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, MulAut.conj_apply, zpowersHom_apply]
     exact conj_pow τ s h _ q))
 
-lemma unitOf_val (s : V ≃ₗ[R] V) : ((unitOf s : (V →ₗ[R] V)ˣ) : V →ₗ[R] V) = s := rfl
-
 lemma mkRep_inl (τ : Representation R Q V) (s : V ≃ₗ[R] V) (h : Semi a τ s) (q : Q) :
     mkRep a τ s h (SemidirectProduct.inl q) = τ q := by
   simp [mkRep, mkU]; rfl

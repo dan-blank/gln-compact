@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.MultiplicityOne.TowerStatements
+import AnabelianGeometry.Foundations.FundamentalGroups.MultiplicityOneTower.LevelsAndTraceFunctions
 import AnabelianGeometry.Foundations.FundamentalGroups.TowerFrobenius.PeriodicOrbits
 import AnabelianGeometry.Foundations.FieldTheory.CountableModels.ZerosAndPoles
 import AnabelianGeometry.Foundations.Curves.LimitField.PlaceRestriction

@@ -28,20 +28,6 @@ theorem mul_mem {a b : ℕ} {x z : A0 R Y} (hx : x ∈ PoleOrderFiltrationStep R
     x * z ∈ PoleOrderFiltrationStep R Y (a + b) :=
   mul_le a b (Submodule.mul_mem_mul hx hz)
 
-theorem ex_mem (x : A0 R Y) : ∃ c, x ∈ PoleOrderFiltrationStep R Y c := by
-  obtain ⟨⟨P, ⟨_, n, rfl⟩⟩, h⟩ := IsLocalization.surj
-    (Submonoid.powers (X * ∏ a ∈ Y, (X - C a) : R[X])) x
-  simp only at h
-  refine ⟨n + P.natDegree, DenominatorFiltration.mem_FN_of_mul_pow_eq_algebraMap _ (P * (X * ∏ a ∈ Y, (X - C a)) ^ P.natDegree) ?_ x ?_⟩
-  · refine natDegree_mul_le.trans ?_
-    have := (natDegree_pow_le (p := (X * ∏ a ∈ Y, (X - C a) : R[X])) (n := P.natDegree)).trans
-      (Nat.mul_le_mul_left P.natDegree (DenominatorFiltration.natDeg_E (Y := Y)))
-    have h2 : P.natDegree + P.natDegree * (Y.card + 1) ≤ (n + P.natDegree) * (Y.card + 2) := by
-      nlinarith
-    omega
-  · rw [pow_add, ← mul_assoc, ← map_pow, h]
-    simp only [map_mul, map_pow]
-
 theorem y_pow_mem (i : ℕ) : yA R Y ^ i ∈ PoleOrderFiltrationStep R Y i := by
   refine DenominatorFiltration.mem_FN_of_mul_pow_eq_algebraMap i (X ^ i * (X * ∏ a ∈ Y, (X - C a)) ^ i) ?_ _ ?_
   · refine natDegree_mul_le.trans ?_

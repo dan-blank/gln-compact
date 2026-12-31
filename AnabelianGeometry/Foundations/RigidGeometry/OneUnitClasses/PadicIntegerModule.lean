@@ -191,9 +191,6 @@ variable (C : Ce K) {l : ℕ} [hl : Fact l.Prime]
   zero_smul x := padicIntSmulCompatibleSeq_eq C h1 h2 hll (ρ := 1 / 2) (by norm_num) (by norm_num)
     (isPadicMultipleModulo_zero_scalar C h1 hll (by norm_num) x)
 
-theorem compatibleSeqPadicIntModule_smul (h1 : N1) (h2 : N2) (hll : ‖(l : K)‖ < 1) (c : ℤ_[l]) (x : C.Z l) :
-    (CompatibleSeqPadicIntModule C h1 h2 hll).toSMul.smul c x = PadicIntSmulCompatibleSeq C h1 h2 hll c x := rfl
-
 theorem padicIntSmulCompatibleSeq_mem_filtration (h1 : N1) (h2 : N2) (hll : ‖(l : K)‖ < 1) (c : ℤ_[l]) (x : C.Z l) (n : ℕ) (ρ : ℝ)
     (hx : C.at x n ∈ C.G ρ) : C.at (PadicIntSmulCompatibleSeq C h1 h2 hll c x) n ∈ C.G ρ := by
   have pos : ∀ δ, 0 < δ → C.at x n ∈ C.G δ → C.at (PadicIntSmulCompatibleSeq C h1 h2 hll c x) n ∈ C.G δ := by

@@ -74,31 +74,11 @@ def FourierExpansionInjectiveAt {F : Type} [Field F] [NumberField F] (Ω : Subfi
         (∀ z ∈ UpperHalfPlaneProduct F, ev (fun ν => ((cv A B ν : Ω) : ℂ)) z = ev (fun ν => (A ν : ℂ)) z * ev (fun ν => (B ν : ℂ)) z) ∧
         ∀ τ : T F, BoundedQuasimodularSeries Ω abv N (W + Pi.single τ 2) (fun ν => emb Ω hΩ τ ν * A ν)
 
-def Q1 : Prop := ∀ (F : Type) [Field F] [NumberField F] (Ω : Subfield ℂ) (abv : AbsoluteValue Ω ℝ)
-    (hΩ : ∀ (τ : T F) (x : F), ((τ x : ℝ) : ℂ) ∈ Ω), Dat F Ω abv → ∀ N : ℕ, N ≠ 0 → FourierExpansionInjectiveAt Ω abv hΩ N
-
 def QuasimodularDimensionBoundAt {F : Type} [Field F] [NumberField F] (Ω : Subfield ℂ) (abv : AbsoluteValue Ω ℝ)
     (hΩ : ∀ (τ : T F) (x : F), ((τ x : ℝ) : ℂ) ∈ Ω) (N : ℕ) : Prop :=
   ∃ C : ℝ, ∀ w : ℕ, 1 ≤ w → ∀ (n : ℕ) (A : Fin n → 𝓞 F → Ω),
     (∀ i, BoundedQuasimodularSeries Ω abv N (fun _ => (w : ℤ)) (A i)) → LinearIndependent Ω A →
       (n : ℝ) ≤ C * (w : ℝ) ^ (2 * Module.finrank ℚ F)
-
-def ModularFunctionDimensionBound : Prop := ∀ (F : Type) [Field F] [NumberField F] (Ω : Subfield ℂ) (abv : AbsoluteValue Ω ℝ)
-    (hΩ : ∀ (τ : T F) (x : F), ((τ x : ℝ) : ℂ) ∈ Ω), Dat F Ω abv → ∀ N : ℕ, N ≠ 0 → QuasimodularDimensionBoundAt Ω abv hΩ N
-
-def IntegralSeriesOddCoeffAt {F : Type} [Field F] [NumberField F] (Ω : Subfield ℂ) (abv : AbsoluteValue Ω ℝ)
-    (hΩ : ∀ (τ : T F) (x : F), ((τ x : ℝ) : ℂ) ∈ Ω) (N : ℕ) : Prop :=
-  ∃ (M w₀ d₀ c : ℕ), M ≠ 0 ∧ ∀ d j : ℕ, d₀ ≤ d →
-    ∃ (n : ℕ) (A : Fin n → 𝓞 F → ℤ) (ν : Fin n ↪ 𝓞 F),
-      (d : ℝ) ^ ((2 * Module.finrank ℚ F : ℕ) - 1 / 4 : ℝ) ≤ (n : ℝ) ∧
-        ∀ i, BoundedQuasimodularSeries Ω abv M (fun _ => ((w₀ + 2 * d + 2 * j : ℕ) : ℤ)) (fun μ => ((A i μ : ℤ) : Ω)) ∧
-          Tr (ν i) ≤ ((c * d ^ 2 : ℕ) : ℤ) ∧ Odd (A i (ν i)) ∧
-          ∀ μ : 𝓞 F, (A i μ ≠ 0 → (8 : 𝓞 F) ∣ μ) ∧
-            |A i μ| ≤ ((c : ℤ) * ((d : ℤ) + |Tr μ|)) ^ (c * (d + j)) ∧
-            (μ ≠ ν i → Tr μ ≤ 2 * Tr (ν i) → Even (A i μ))
-
-def QuasimodularSeriesLemma : Prop := ∀ (F : Type) [Field F] [NumberField F] (Ω : Subfield ℂ) (abv : AbsoluteValue Ω ℝ)
-    (hΩ : ∀ (τ : T F) (x : F), ((τ x : ℝ) : ℂ) ∈ Ω), Dat F Ω abv → ∀ N : ℕ, N ≠ 0 → IntegralSeriesOddCoeffAt Ω abv hΩ N
 
 def MaximalCoeffSmallTraceAt {F : Type} [Field F] [NumberField F] (Ω : Subfield ℂ) (abv : AbsoluteValue Ω ℝ)
     (hΩ : ∀ (τ : T F) (x : F), ((τ x : ℝ) : ℂ) ∈ Ω) (N : ℕ) : Prop :=

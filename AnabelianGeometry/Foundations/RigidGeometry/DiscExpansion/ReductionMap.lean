@@ -66,7 +66,5 @@ theorem reduction_one₅ : rd 1 = 1 := by
   have := h1 1
   simpa using this
 
-theorem reduction_eq_zero_of_norm_lt_one {c : b.O} (h : ‖b.j c‖ < 1) : rd (b.j c) = 0 := by
-  rw [h1, (r_eq_zero_iff b c).2 h, map_zero]
 end UnitCoefficientShift
 end PadicSections.G.LocalCurveModels

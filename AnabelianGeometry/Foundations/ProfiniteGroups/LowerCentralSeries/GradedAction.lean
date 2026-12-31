@@ -159,11 +159,6 @@ theorem apply_mul_pow_inv_mem_lowerCentral_succ {ι : Type} {x : ι → G} (hG :
 
 end HelpE0
 
-theorem powerMapOnLowerCentralGraded_holds : PowerMapOnLowerCentralGraded := by
-  intro G _ _ _ _ ι x i0 hG
-  exact ⟨fun be Q g hbe j hj y hy => apply_mul_pow_inv_mem_lowerCentral_succ hG be Q g hbe j hj y hy,
-    apply_mul_inv_mem_lowerCentral_succ_of_base_eq_one G ι x i0 hG⟩
-
 end NrLE
 end G
 end PadicSections

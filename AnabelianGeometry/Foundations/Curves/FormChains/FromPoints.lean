@@ -114,11 +114,4 @@ theorem ga (hJp : RationalSpanStatement) (hGv : GenericValuesStatement) (hPv : P
       exact hV₀
     exact (hJp p k k Ω hp hU C hC (k0 k k Ω) _ hsupp).1
 
-theorem gens (hDn : CurveFormAuxiliaryA) (hJp : RationalSpanStatement) (hPv : PlaceDivisorSecondStatement) (hCf : CurveWithFormSecondClause) (hGv : GenericValuesStatement) : PadicSections.G.RationalPointsOfForm.Gens :=
-  PadicSections.G.GeneratorsFromValues.gens_of (ga hJp hGv hPv) PadicSections.G.EvaluationBasis.gb (PadicSections.G.RiemannRochSpaceRational.gc_of hDn hJp hPv hCf)
-
-theorem ue_of_rationalPointsOfForm (hP : PadicSections.G.RationalPointsOfForm.Pts) (hDn : CurveFormAuxiliaryA) (hJp : RationalSpanStatement) (hPv : PlaceDivisorSecondStatement) (hCf : CurveWithFormSecondClause)
-    (hGv : GenericValuesStatement) : CurveFormAuxiliaryB :=
-  PadicSections.G.RationalPointsOfForm.ue_of_pts_gens hP (gens hDn hJp hPv hCf hGv)
-
 end PadicSections.G.GeneratorsFromPoints

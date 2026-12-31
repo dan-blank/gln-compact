@@ -43,20 +43,6 @@ def G2 : Prop := ∀ (W : Subgroup (HE.GK ℚ)) [NumberField (Fx W)] (j : Qb →
 def EqOfAlmostAllPrimesEq {F ι : Type} [Field F] (y : ι → Ideal (𝓞 F) → Qb) : Prop :=
   ∀ i i', {𝔭 : Ideal (𝓞 F) | 𝔭.IsMaximal ∧ y i 𝔭 ≠ y i' 𝔭}.Finite → y i = y i'
 
-def ManyCuspFormsNearEisenstein : Prop := ∀ (W : Subgroup (HE.GK ℚ)) [NumberField (Fx W)] (j : Qb →+* PadicAlgCl l) (St : Finset (Ideal (𝓞 (Fx W)))),
-  TwoAdicTraceWeights.IsOpenContainingConjugations W → PrimeExponentGaloisCohomology.AreMaximalAwayFromPrime l W St → Even (Module.finrank ℚ (Fx W)) → Even #St →
-  ∃ (h C M : ℕ) (𝒜 : Finset (Ideal (𝓞 (Fx W)))) (y : (k : HilbertQuasimodularForms.T (Fx W) → ℕ) → Fin (h * dm k) → Ideal (𝓞 (Fx W)) → Qb), h ≠ 0 ∧ M ≠ 0 ∧ RealQuadraticModularity.IsNarrowClassRepresentatives W 𝒜 ∧
-    ∀ k, k ≠ 0 → (∀ i, SatisfiesHeckeRecursion l St (y k i) ∧ HasBoundedForms W M 𝒜 k (y k i) ∧ (∀ k' i', k' ≠ 0 → y k' i' = y k i → k' = k) ∧
-        ∀ d : ℕ, (∀ τ, k τ ≤ d) → (∀ s : Qb ≃+* Qb, ∃ k' i', k' ≠ 0 ∧ (∀ τ, k' τ ≤ d) ∧ ⇑s ∘ y k i = y k' i') ∧
-          ∀ 𝔫, IsIntegral ℤ ((Ideal.absNorm 𝔫 : Qb) ^ d * y k i 𝔫)) ∧
-      (EqOfAlmostAllPrimesEq (y k) → dm k ≤ C * #((univ.filter fun i => ∀ 𝔭, IsGoodPrimeAway l St 𝔭 →
-        ‖j (y k i 𝔭 - 1 - (Ideal.absNorm 𝔭 : Qb))‖ ^ h ≤ ‖(l : PadicAlgCl l)‖).image (y k)))
-
-def GoodPrimesMainImplication : Prop := G2 l → PrimeExponentGaloisCohomology.N1 l
-def N2 : Prop := G2 2 → RealQuadraticModularity.N1
-def GoodPrimesOfCuspFormsNearEisenstein : Prop := ManyCuspFormsNearEisenstein l → GoodPrimesMainImplication l
-def PrimeTwoOfCuspFormsNearEisenstein : Prop := ManyCuspFormsNearEisenstein 2 → N2
-
 end CompatibleSystemConstruction
 end G
 end PadicSections

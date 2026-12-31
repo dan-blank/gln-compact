@@ -18,17 +18,6 @@ theorem zpow_val_nsmul {k : Type} [Field k] {n : ℕ} {ζ : k} (hζ : IsPrimitiv
   | zero => simp
   | succ m ih => rw [succ_nsmul, zpow_val_add hζ, ih, pow_succ]
 
-theorem zpow_val_neg {k : Type} [Field k] {n : ℕ} {ζ : k} (hζ : IsPrimitiveRoot ζ n) [NeZero n]
-    (a : ZMod n) : ζ ^ (-a).val = (ζ ^ a.val)⁻¹ := by
-  have h0 : ζ ≠ 0 := hζ.ne_zero (NeZero.ne n)
-  have h := zpow_val_add hζ (-a) a
-  rw [neg_add_cancel, ZMod.val_zero, pow_zero] at h
-  exact eq_inv_of_mul_eq_one_left h.symm
-
-theorem zpow_val_sub {k : Type} [Field k] {n : ℕ} {ζ : k} (hζ : IsPrimitiveRoot ζ n) [NeZero n]
-    (a b : ZMod n) : ζ ^ (a - b).val = ζ ^ a.val / ζ ^ b.val := by
-  rw [sub_eq_add_neg, zpow_val_add hζ, zpow_val_neg hζ, div_eq_mul_inv]
-
 theorem exists_prim {k : Type} [Field k] [IsAlgClosed k] (n : ℕ) (hn : 0 < n) (hnk : (n : k) ≠ 0) :
     ∃ ζ : k, IsPrimitiveRoot ζ n := by
   have : NeZero (n : k) := ⟨hnk⟩

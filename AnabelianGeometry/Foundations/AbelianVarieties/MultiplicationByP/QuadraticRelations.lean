@@ -10,13 +10,6 @@ namespace PadicSections.G.Mv
 section
 variable (n N : ℕ)
 
-theorem key_integer_vector_zero_eq_or (m : ℤ) (t : Fin n ⊕ (Fin N ⊕ Fin 3)) :
-    KeyIntegerVector n N m t 0 = m ∨ KeyIntegerVector n N m t 0 = 1 ∨ KeyIntegerVector n N m t 0 = -1 := by
-  rcases t with i | j | t
-  · left; simp [KeyIntegerVector]
-  · right; left; simp [KeyIntegerVector]
-  · fin_cases t <;> simp [KeyIntegerVector]
-
 theorem sum_coeff_mul_exponentVector_zero (m P : ℤ) (hN : (N : ℤ) = m ^ 2 * n) (hP : 2 * P = m * n * (m - 1)) :
     ∑ t, BlockCoefficientFunction n N P t * KeyIntegerVector n N m t 0 = 0 := by
   simp [Fintype.sum_sum_type, Fin.sum_univ_three, KeyIntegerVector, BlockCoefficientFunction]

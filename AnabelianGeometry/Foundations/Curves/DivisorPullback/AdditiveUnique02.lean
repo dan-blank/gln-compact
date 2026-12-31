@@ -40,15 +40,6 @@ theorem uniq [IsAlgClosed k] (hF : IsFunField k F) (hK : IsFunField k K₁) (z :
 
 end PullbackAdditiveUnique
 
-theorem vPullAdd : DivisorPullbackAdditive₃ := by
-  intro k F _ _ _ p l n hS K₁ _ _ hK z D E D' E' hD hE
-  exact PullbackAdditiveUnique.add z D E D' E' hD hE
-
-theorem vPullUniq : DivisorPullbackUnique₃ := by
-  intro k F _ _ _ p l n hS K₁ _ _ hK z D D₁ D₂ h₁ h₂
-  obtain ⟨hk, -, -, -, -, hF, -⟩ := hS
-  exact PullbackAdditiveUnique.uniq hF hK z D D₁ D₂ h₁ h₂
-
 end G
 end PadicSections
 

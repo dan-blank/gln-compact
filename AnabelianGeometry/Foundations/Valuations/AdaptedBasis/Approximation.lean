@@ -1,4 +1,4 @@
-import AnabelianGeometry.Foundations.Adeles.LevelNorm.SeparatingElement
+import AnabelianGeometry.Foundations.Adeles.LevelNorm.WeakApproximation
 
 noncomputable section
 open scoped Classical

@@ -1,6 +1,5 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Curves.ResiduePairingSpecialization.FiniteTranscendenceDegree
-import AnabelianGeometry.Foundations.Curves.ResiduePairingSpecialization.SecondClause
 
 noncomputable section
 

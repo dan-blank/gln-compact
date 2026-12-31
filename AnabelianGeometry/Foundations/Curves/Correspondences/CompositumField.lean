@@ -19,10 +19,7 @@ def qm : F' →ₐ[Ω] CompositumField₃ F e where
   map_zero' := Subtype.ext (map_zero e)
   map_add' x y := Subtype.ext (map_add e x y)
   commutes' c := Subtype.ext (e.commutes c)
-variable (F) in
-theorem coe_qm (z : F') : ((qm F e z : CompositumField₃ F e) : K) = e z := rfl
 def pm : F →ₐ[Ω] CompositumField₃ F e := IsScalarTower.toAlgHom Ω F (CompositumField₃ F e)
-theorem coe_pm_eq_algebraMap (x : F) : ((pm e x : CompositumField₃ F e) : K) = algebraMap F K x := rfl
 theorem ext_q {X : Type} [Field X] [Algebra F X] (φ₁ φ₂ : CompositumField₃ F e →ₐ[F] X) (h : ∀ z, φ₁ (qm F e z) = φ₂ (qm F e z)) : φ₁ = φ₂ := by
   apply IntermediateField.adjoin_algHom_ext
   rintro _ ⟨z, rfl⟩

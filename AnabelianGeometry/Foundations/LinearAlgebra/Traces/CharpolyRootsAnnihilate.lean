@@ -81,48 +81,6 @@ theorem mat_trace_pow {e : ℕ} (B : Matrix (Fin e) (Fin e) K) (m : ℕ) :
     LinearMap.toMatrix'_toLin'] at h1
   exact h1
 
-theorem roots_pow_sub {e : ℕ} (B : Matrix (Fin e) (Fin e) K) {m : ℕ} (hm : 0 < m) (ν : K)
-    (hν : ν ∈ (B ^ m).charpoly.roots) : ∃ μ ∈ B.charpoly.roots, ν = μ ^ m := by
-  rcases Nat.eq_zero_or_pos e with he | he
-  · subst he
-    rw [Matrix.charpoly_isEmpty] at hν
-    simp at hν
-  haveI : Nonempty (Fin e) := ⟨⟨0, he⟩⟩
-  rw [mem_roots (Matrix.charpoly_monic _).ne_zero, ← Matrix.mem_spectrum_iff_isRoot_charpoly,
-    spectrum.map_pow_of_pos B hm] at hν
-  obtain ⟨μ, hμ, rfl⟩ := hν
-  refine ⟨μ, ?_, rfl⟩
-  rw [mem_roots (Matrix.charpoly_monic _).ne_zero, ← Matrix.mem_spectrum_iff_isRoot_charpoly]
-  exact hμ
-
-theorem pow_mem_roots {e : ℕ} (B : Matrix (Fin e) (Fin e) K) {m : ℕ} (hm : 0 < m) (μ : K)
-    (hμ : μ ∈ B.charpoly.roots) : μ ^ m ∈ (B ^ m).charpoly.roots := by
-  rw [mem_roots (Matrix.charpoly_monic _).ne_zero, ← Matrix.mem_spectrum_iff_isRoot_charpoly] at hμ ⊢
-  rw [spectrum.map_pow_of_pos B hm]
-  exact ⟨μ, hμ, rfl⟩
-
-theorem aeval_pow_eq_zero {e : ℕ} (C : Matrix (Fin e) (Fin e) K) (F : K[X]) (hF : F ≠ 0)
-    (h : ∀ ν ∈ C.charpoly.roots, F.IsRoot ν) : aeval C (F ^ e) = 0 := by
-  classical
-  have hd : C.charpoly ∣ F ^ e := by
-    apply (IsAlgClosed.splits C.charpoly).dvd_of_roots_le_roots (Matrix.charpoly_monic _).ne_zero
-    rw [Multiset.le_iff_count]
-    intro ν
-    by_cases hν : ν ∈ C.charpoly.roots
-    · have h1 : C.charpoly.roots.count ν ≤ e := by
-        calc C.charpoly.roots.count ν ≤ Multiset.card C.charpoly.roots := Multiset.count_le_card _ _
-          _ ≤ C.charpoly.natDegree := card_roots' _
-          _ = e := by rw [Matrix.charpoly_natDegree_eq_dim, Fintype.card_fin]
-      have h2 : 1 ≤ F.roots.count ν := by
-        rw [Nat.one_le_iff_ne_zero, Ne, Multiset.count_eq_zero, not_not, mem_roots hF]
-        exact h ν hν
-      rw [roots_pow, Multiset.count_nsmul]
-      nlinarith
-    · rw [Multiset.count_eq_zero.mpr hν]
-      exact Nat.zero_le _
-  obtain ⟨q, hq⟩ := hd
-  rw [hq, map_mul, Matrix.aeval_self_charpoly, zero_mul]
-
 end TracePowersEigenvalues
 end G
 end PadicSections

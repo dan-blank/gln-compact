@@ -58,21 +58,5 @@ def evHom (hc : ∀ c, algebraMap F' L (algebraMap k F' c) = algebraMap K L (alg
   map_add' x y := ev_eq R hv (by
     rw [CompositePlace.val_iff, map_add, map_add]; exact CompositePlace.val_add R.1 (ev_spec R hv x) (ev_spec R hv y))
   commutes' c := ev_eq R hv (by rw [hc]; exact CompositePlace.val_const R _)
-theorem evHom_apply (hc : ∀ c, algebraMap F' L (algebraMap k F' c) = algebraMap K L (algebraMap k K c)) (R : HPlace K L)
-    (hv : ∀ z : F', ∃ a, Val R (algebraMap F' L z) a) (z : F') : evHom hc R hv z = ev R hv z := rfl
-theorem move_cm (hc : ∀ c, algebraMap F' L (algebraMap k F' c) = algebraMap K L (algebraMap k K c)) (R : HPlace K L)
-    (hv : ∀ z : F', ∃ a, Val R (algebraMap F' L z) a) (U : ValuationSubring K) (P : HPlace k F') :
-    IsCompositePlace U R P ↔ ∀ z, z ∈ P.1 ↔ evHom hc R hv z ∈ U := by
-  constructor
-  · intro h z
-    rw [h z]
-    constructor
-    · rintro ⟨a, haU, ha⟩; rw [evHom_apply, ev_eq R hv ha]; exact haU
-    · intro hz; exact ⟨_, hz, ev_spec R hv z⟩
-  · intro h z
-    rw [h z]
-    constructor
-    · intro hz; exact ⟨_, hz, ev_spec R hv z⟩
-    · rintro ⟨a, haU, ha⟩; rw [evHom_apply, ev_eq R hv ha]; exact haU
 end EvaluationHomComap
 end PadicSections.G.LocalCurveModels

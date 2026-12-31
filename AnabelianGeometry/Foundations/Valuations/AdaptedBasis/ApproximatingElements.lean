@@ -1,4 +1,4 @@
-import AnabelianGeometry.Foundations.Valuations.AdaptedBasis.ReducedCoordinates
+import AnabelianGeometry.Foundations.Valuations.AdaptedBasis.LinearIndependence
 import AnabelianGeometry.Foundations.Valuations.TraceAtPlace.DiscreteValuationRings
 
 noncomputable section

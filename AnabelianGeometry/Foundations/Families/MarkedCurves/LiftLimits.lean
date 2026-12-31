@@ -1,7 +1,8 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Families.MarkedCurves.LiftGroup
 import AnabelianGeometry.Foundations.Valuations.DecompositionGroup.KrullConvergence
-import AnabelianGeometry.Foundations.Valuations.DecompositionGroup.AutomorphismLimit
+import AnabelianGeometry.Foundations.Statements.MarkedCurves.DefinableFunctions
+import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroMaximalIdeal.Statement
 
 noncomputable section
 

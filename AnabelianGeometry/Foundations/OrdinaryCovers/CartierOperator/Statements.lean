@@ -176,25 +176,6 @@ def CartierCommPullback (q : ℕ) : Prop :=
       (CE : KaehlerDifferential k E →+ KaehlerDifferential k E), IsCartier q CF → IsCartier q CE →
       ∀ ω : KaehlerDifferential k F, CE (pull E ω) = pull E (CF ω)
 
-def CyclicCoverFormsIndepPrime (q : ℕ) : Prop :=
-  ∀ (k F E : Type u) [Field k] [IsAlgClosed k] [CharP k q] [Field F] [Algebra k F] [Field E]
-    [Algebra k E] [Algebra F E] [IsScalarTower k F E], q.Prime → IsFunField k F → IsFunField k E →
-    ∀ l : ℕ, l.Prime → l ≠ q → ∀ c : CycCov (k := k) (F := F) l E,
-      ∀ θ : ℕ → KaehlerDifferential k F,
-        ∑ i ∈ Finset.range l, c.y ^ i • pull E (θ i) = 0 → ∀ i, i < l → θ i = 0
-
-def NewFormDecomposition (q : ℕ) : Prop :=
-  ∀ (k F E : Type u) [Field k] [IsAlgClosed k] [CharP k q] [Field F] [Algebra k F] [Field E]
-    [Algebra k E] [Algebra F E] [IsScalarTower k F E], q.Prime → IsFunField k F → IsFunField k E →
-    ∀ l : ℕ, ∀ c : CycCov (k := k) (F := F) l E, ∀ ω ∈ c.new,
-      ∃ η : ℕ → KaehlerDifferential k F, (∀ j : ℕ, FormIn ((j : ℤ) • c.D) (η j)) ∧
-        ω = ∑ j ∈ Finset.Ioo 0 l, c.y ^ j • pull E (η j)
-
-def CartierIndexExists (q : ℕ) : Prop :=
-  q.Prime → ∀ l : ℕ, l.Prime → l ≠ q →
-    (∀ j : ℕ, 0 < j → j < l → ∃ j' e : ℕ, 0 < j' ∧ j' < l ∧ q * j' = j + e * l) ∧
-    ∀ j₁ j₂ e₁ e₂ j' : ℕ, j₁ < l → j₂ < l → q * j' = j₁ + e₁ * l → q * j' = j₂ + e₂ * l → j₁ = j₂
-
 def FrobeniusFixedPrimeField₂ (q : ℕ) : Prop :=
   ∀ (k : Type u) [Field k] [CharP k q], q.Prime → ∀ c : k, c ^ q = c → ∃ n : ℕ, n < q ∧ c = (n : k)
 

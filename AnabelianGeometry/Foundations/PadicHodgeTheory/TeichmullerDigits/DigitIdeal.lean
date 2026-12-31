@@ -64,7 +64,5 @@ def SmallDigitIdeal (hB : D.IsTeichmullerThetaPair te θ) (N : ℕ) : Ideal D.A 
     rw [one_mul] at this
     exact this
 
-theorem mem_smallDigitIdeal_iff (hB : D.IsTeichmullerThetaPair te θ) (N : ℕ) (x : D.A) :
-    x ∈ SmallDigitIdeal D te hB N ↔ ∀ j, WeightedDigitNorm D te j x ≤ ‖(ϖ : ℂ_[l])‖ ^ N := Iff.rfl
 end P1LoD
 end PadicSections.G.LocalCurveModels

@@ -57,16 +57,9 @@ theorem linearIndependentTriple_add_left {a b : A} (h : LinearIndependentTriple 
   refine ⟨h1, h2, ?_⟩
   rw [h2, zero_add] at h3; exact h3
 
-theorem linearIndependentTriple_neg {a b : A} (h : LinearIndependentTriple k 1 a b) : LinearIndependentTriple k 1 a (-b) := by
-  intro α β γ e
-  obtain ⟨h1, h2, h3⟩ := h α β (-γ) (by push_cast; linear_combination e)
-  exact ⟨h1, h2, neg_eq_zero.mp h3⟩
-
 theorem notMem_right_of_linearIndependentTriple {a b : A} (h : LinearIndependentTriple k 1 a b) : b ∉ k := by
   intro hb
   have := h (-⟨b, hb⟩) 0 1 (by push_cast; ring)
   exact one_ne_zero this.2.2
-
-theorem notMem_left_of_linearIndependentTriple {a b : A} (h : LinearIndependentTriple k 1 a b) : a ∉ k := notMem_right_of_linearIndependentTriple k (linearIndependentTriple_swap k h)
 
 end PadicSections.G.P3L

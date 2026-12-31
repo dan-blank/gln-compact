@@ -34,11 +34,6 @@ theorem memMulLocalizationUnder_mul_left {x b : F} (hb : b ∈ B) (hx : MemMulLo
   obtain ⟨s, hs, hsv, a, ha, h⟩ := hx
   exact ⟨s, hs, hsv, b * a, B.mul_mem hb ha, by linear_combination b * h⟩
 
-theorem memMulLocalizationUnder_sub {x y : F} (hx : MemMulLocalizationUnder V B u x) (hy : MemMulLocalizationUnder V B u y) :
-    MemMulLocalizationUnder V B u (x - y) := by
-  have := memMulLocalizationUnder_add hx (memMulLocalizationUnder_mul_left (B.neg_mem B.one_mem) hy)
-  rwa [neg_one_mul, ← sub_eq_add_neg] at this
-
 theorem memMulLocalizationUnder_sum (s : Finset ℕ) (f : ℕ → F) (h : ∀ i ∈ s, MemMulLocalizationUnder V B u (f i)) :
     MemMulLocalizationUnder V B u (∑ i ∈ s, f i) := by
   classical

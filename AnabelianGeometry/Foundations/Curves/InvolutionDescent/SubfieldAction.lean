@@ -40,9 +40,6 @@ def restrictActionHom (𝒯 : T2 K k) (hT1 : ∀ (g : 𝒯.Pg) (c : k), 𝒯.ρ 
   map_one' := by ext w; change 𝒯.ρ 1 (w : 𝒯.T) = w; rw [map_one]; rfl
   map_mul' g h := by ext w; change 𝒯.ρ ((g : 𝒯.Pg) * h) (w : 𝒯.T) = 𝒯.ρ g (𝒯.ρ h w); rw [map_mul]; rfl
 
-theorem restrictActionHom_apply (𝒯 : T2 K k) hT1 (W : IntermediateField k 𝒯.T) hW (g : 𝒯.d.ker) (w : W) :
-    ((restrictActionHom 𝒯 hT1 W hW g w : W) : 𝒯.T) = 𝒯.ρ g w := rfl
-
 theorem finite_range (𝒯 : T2 K k) hT1 (W : IntermediateField k 𝒯.T) hW (N : Subgroup 𝒯.Pg) [N.Normal]
     (hidx : N.relIndex 𝒯.d.ker ≠ 0)
     (hNW : ∀ g ∈ N, ∀ w ∈ W, 𝒯.ρ g w = w) : Finite (restrictActionHom 𝒯 hT1 W hW).range := by
@@ -129,6 +126,3 @@ theorem sum_eq {M : Type} [AddCommMonoid M] (𝒯 : T2 K k) hT1 (E Z : Intermedi
 end RestrictedSubfieldAction
 
 end PadicSections.G.Mv
-
-
-

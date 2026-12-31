@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.PointsFromCrossedMaps.LevelStatement
+import AnabelianGeometry.Foundations.FundamentalGroups.PointsFromCrossedMaps.PointsStatement
 import AnabelianGeometry.Foundations.Curves.WeilBound.Main
 import AnabelianGeometry.Foundations.LFunctions.GeometricTower.PlaceFibres
 import AnabelianGeometry.Foundations.LFunctions.GeometricTower.PlaceStabilisers

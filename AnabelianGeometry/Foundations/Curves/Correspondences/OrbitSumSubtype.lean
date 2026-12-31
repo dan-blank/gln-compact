@@ -1,5 +1,4 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.Correspondences.OrbitSum
 noncomputable section
 namespace PadicSections.G.LocalCurveModels
 namespace OrbitSums

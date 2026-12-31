@@ -48,13 +48,6 @@ def S2 : Prop :=
       LinearMap.toMatrix (b' κ) (b κ) (cornerMap Md κ (e κ) (g κ) (e' κ)) =
         R.map (Ideal.Quotient.mk (Ideal.span {p ^ κ}))
 
-def CornerTraceEqMatrixTrace : Prop :=
-  ∀ (W : Type) [CommRing W] (p : W) (Sg : Type) (Md : Model W p Sg), Md.IsNonemptyWordModel →
-    ∀ κ, 1 ≤ κ → IsLocalRing (PowerQuotientRing W p κ) → ∀ (e g : Md.L κ →ₗ[PowerQuotientRing W p κ] Md.L κ), e * e = e →
-    ∀ (rh : ℕ) (b : Module.Basis (Fin rh) (PowerQuotientRing W p κ) (LinearMap.range e)),
-      LinearMap.trace (PowerQuotientRing W p κ) (Md.L κ) (e * g * e) =
-        (LinearMap.toMatrix b b (cornerMap Md κ e g e)).trace
-
 def S3 : Prop :=
   ∀ (W : Type) [CommRing W] (p : W) (Sg : Type) (Md : Model W p Sg), Md.IsNonemptyWordModel →
     (∀ κ, 1 ≤ κ → Finite (PowerQuotientRing W p κ)) → ∀ (u : List Sg), u ≠ [] → ∀ κ, 1 ≤ κ →

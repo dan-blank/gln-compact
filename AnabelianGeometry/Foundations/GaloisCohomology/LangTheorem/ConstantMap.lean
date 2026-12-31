@@ -34,12 +34,6 @@ theorem constantMap_pow (hp : p.Prime) {x : HE.Cl C} (hx : x ∈ HE.kSet (K := C
   | 0 => by rw [pow_zero, pow_zero]; exact constantMap_one hb hr hp
   | n + 1 => by rw [pow_succ, (hr _ (pow_mem_constants₂ hx n) x hx).2, constantMap_pow hp hx n, pow_succ]
 
-theorem constMap_div (hp : p.Prime) {x y : HE.Cl C} (hx : x ∈ HE.kSet (K := C) p) (hy : y ∈ HE.kSet (K := C) p)
-    (hy0 : y ≠ 0) : j (x / y) = j x / j y := by
-  have h := (hr _ (div_mem_constants hx hy) y hy).2
-  rw [div_mul_cancel₀ _ hy0] at h
-  rw [eq_div_iff (constantMap_ne_aux hb hr hp hy hy0), h]
-
 end JMap
 
 theorem compat [Fact p.Prime] {l : ℕ} {K' : Type} [Field K'] [CharP K' p]

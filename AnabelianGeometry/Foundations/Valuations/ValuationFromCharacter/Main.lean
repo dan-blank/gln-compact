@@ -45,9 +45,6 @@ theorem p3_val (H : D.Hyp) {t : D.Om} (ht : t ∈ D.GG) (u : D.Om) :
 def valuationSubringOfGeneric (H : D.Hyp) {t : D.Om} (ht : t ∈ D.GG) : ValuationSubring D.Om :=
   { D.ratFuncShiftSubring H ht with mem_or_inv_mem' := fun x => D.p3_val H ht x }
 
-theorem mem_valuationSubringOfGeneric_iff (H : D.Hyp) {t : D.Om} (ht : t ∈ D.GG) {x : D.Om} :
-    x ∈ D.valuationSubringOfGeneric H ht ↔ x ∈ D.ratFuncShiftCarrier ht := Iff.rfl
-
 noncomputable def valuationSubringRingHom (H : D.Hyp) {t : D.Om} (ht : t ∈ D.GG) : D.valuationSubringOfGeneric H ht →+* D.A where
   toFun x := D.carrierMapOfGeneric ht x.1
   map_one' := by simpa using (D.eval_mem_ratFuncShiftCarrier H ht 1).2

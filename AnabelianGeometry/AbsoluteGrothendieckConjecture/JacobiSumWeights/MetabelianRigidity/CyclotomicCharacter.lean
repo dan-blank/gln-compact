@@ -65,46 +65,6 @@ theorem exists_cyclotomicCharRestrict_eq_one_add_p_pow (H0 : Subgroup (padicIner
   simp only [cyclotomicCharRestrict, MonoidHom.coe_comp, Function.comp_apply, Subgroup.coe_subtype, map_pow,
     Units.val_pow_eq_pow_val, hσ]
 
-theorem cyclotomic_infinite_image_finiteIndex : cyclotomicInfiniteImage p := by
-  intro H0 hH0
-  obtain ⟨d, τ, hd, hτ⟩ := exists_cyclotomicCharRestrict_eq_one_add_p_pow H0 hH0
-  have hp := (Fact.out : p.Prime).pos
-  refine ⟨?_, ?_⟩
-  · intro K hK
-    have he : K.index ≠ 0 := hK.index_ne_zero
-    have hmem : ∀ j : ℕ, τ ^ ((K.index).factorial * (j + 1)) ∈ K := fun j =>
-      Subgroup.pow_mem_of_index_ne_zero_of_dvd he τ
-        (fun m hm hle => (Nat.dvd_factorial hm hle).mul_right _)
-    have hval : ∀ j : ℕ, (((cyclotomicCharRestrict p H0 (τ ^ ((K.index).factorial * (j + 1))) : ℤ_[p]ˣ) : ℤ_[p]))
-        = (1 + (p : ℤ_[p])) ^ (d * ((K.index).factorial * (j + 1))) := by
-      intro j
-      rw [map_pow, Units.val_pow_eq_pow_val, hτ, ← pow_mul]
-    refine Set.infinite_of_injective_forall_mem
-      (f := fun j : ℕ => cyclotomicCharRestrict p H0 (τ ^ ((K.index).factorial * (j + 1)))) ?_
-      (fun j => ⟨_, hmem j, rfl⟩)
-    intro a b hab
-    have h1 := congrArg (fun u : ℤ_[p]ˣ => (u : ℤ_[p])) hab
-    simp only at h1
-    rw [hval, hval] at h1
-    have h2 := one_add_p_pow_injective h1
-    have hf := Nat.factorial_pos K.index
-    have h3 : (K.index).factorial * (a + 1) = (K.index).factorial * (b + 1) :=
-      Nat.eq_of_mul_eq_mul_left hd h2
-    have h4 := Nat.eq_of_mul_eq_mul_left hf h3
-    omega
-  · refine ⟨⟨τ, ?_, ?_⟩, fun _ _ => Subgroup.mem_top _, ⟨1, one_pos, fun s => ⟨s, Subgroup.mem_top _, by simp⟩⟩⟩
-    · rw [hτ]
-      have h := sub_dvd_pow_sub_pow (1 + (p : ℤ_[p])) 1 d
-      rw [add_sub_cancel_left, one_pow] at h
-      have := (PadicInt.norm_lt_one_iff_dvd _).2 h
-      rw [show ((((1 + (p : ℤ_[p])) ^ d : ℤ_[p]) : ℚ_[p]) - 1) = (((1 + (p : ℤ_[p])) ^ d - 1 : ℤ_[p]) : ℚ_[p]) by
-        push_cast; ring]
-      rwa [PadicInt.padic_norm_e_of_padicInt]
-    · intro n hn h
-      have h1 := congrArg (fun u : ℤ_[p]ˣ => (u : ℤ_[p])) h
-      simp only [Units.val_pow_eq_pow_val, hτ, Units.val_one, ← pow_mul] at h1
-      exact one_add_p_pow_ne_one (d * n) (Nat.mul_pos hd hn) h1
-
 end
 
 end AbsoluteGrothendieck.JacobiSumWeightsMetabelianRigidity.B

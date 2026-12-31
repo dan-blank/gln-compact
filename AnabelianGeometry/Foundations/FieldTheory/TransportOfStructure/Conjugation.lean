@@ -19,10 +19,6 @@ theorem conjByFieldIso_pow_app (g : GaloisClosureAutGroup E A) (n : ℕ) (a : A)
     (ConjByFieldIso φ g ^ n) (φ a) = φ ((g ^ n) a) := by
   rw [← map_pow, conjByFieldIso_app]
 
-theorem conjByFieldIso_zpow_app (g : GaloisClosureAutGroup E A) (n : ℤ) (a : A) :
-    (ConjByFieldIso φ g ^ n) (φ a) = φ ((g ^ n) a) := by
-  rw [← map_zpow, conjByFieldIso_app]
-
 theorem conjByFieldIso_surj (g' : GaloisClosureAutGroup E A') : ∃ g, ConjByFieldIso φ g = g' := (ConjByFieldIso φ).surjective g'
 
 def ValuationSubringImageUnderIso (W : ValuationSubring A) : ValuationSubring A' := W.comap (φ.symm : A' →+* A)
@@ -63,11 +59,6 @@ theorem valuationSubringImageUnderIso_le (W : ValuationSubring A) (x y : A) :
     show (ValuationSubringImageUnderIso φ W).valuation (φ a) ≤ 1 ↔ a ∈ W
     rw [ValuationSubring.valuation_le_one_iff, valuationSubringImageUnderIso_mem]
   exact h x y
-
-theorem valuationSubringImageUnderIso_eq (W : ValuationSubring A) (x y : A) :
-    (ValuationSubringImageUnderIso φ W).valuation (φ x) = (ValuationSubringImageUnderIso φ W).valuation (φ y) ↔
-      W.valuation x = W.valuation y := by
-  rw [le_antisymm_iff, le_antisymm_iff, valuationSubringImageUnderIso_le, valuationSubringImageUnderIso_le]
 
 theorem valuationSubringImageUnderIso_lt (W : ValuationSubring A) (x y : A) :
     (ValuationSubringImageUnderIso φ W).valuation (φ x) < (ValuationSubringImageUnderIso φ W).valuation (φ y) ↔

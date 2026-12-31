@@ -57,33 +57,6 @@ def act (τ : Γ → (Om ≃+* Om)) (s₀ : Γ →* (S3M Om F E p ≃+* S3M Om F
     rw [conjAut_apply, map_mul]
     rfl
 
-theorem act_by (τ : Γ → (Om ≃+* Om)) (s₀ : Γ →* (S3M Om F E p ≃+* S3M Om F E p))
-    (h : ∀ γ, S3Lifts C p (τ γ) (s₀ γ)) : S3ActBy s₀ (act τ s₀ h) := fun _ _ _ => rfl
-
-def liftCocycle₂ (τ : Γ → (Om ≃+* Om)) (s₀ s : Γ →* (S3M Om F E p ≃+* S3M Om F E p))
-    (h₀ : ∀ γ, S3Lifts C p (τ γ) (s₀ γ)) (h : ∀ γ, S3Lifts C p (τ γ) (s γ)) (γ : Γ) :
-    MaximalProPGaloisGroup Om F E p :=
-  AlgEquiv.ofRingEquiv (f := (s₀ γ).symm.trans (s γ)) (fun a => by
-    obtain ⟨b, hb⟩ := keep (lifts_symm (h₀ γ)) a
-    change s γ ((s₀ γ).symm (algebraMap F (S3M Om F E p) a)) = _
-    rw [hb, agree (h γ) (h₀ γ), ← hb, RingEquiv.apply_symm_apply])
-
-theorem isSectionCocycle_of_lifts (τ : Γ → (Om ≃+* Om)) (s₀ s : Γ →* (S3M Om F E p ≃+* S3M Om F E p))
-    (h₀ : ∀ γ, S3Lifts C p (τ γ) (s₀ γ)) (h : ∀ γ, S3Lifts C p (τ γ) (s γ)) :
-    IsSectionCocycle s₀ s (liftCocycle₂ τ s₀ s h₀ h) := fun _ _ => rfl
-
-theorem isCocycle_of_two_lifts (τ : Γ → (Om ≃+* Om)) (s₀ s : Γ →* (S3M Om F E p ≃+* S3M Om F E p))
-    (h₀ : ∀ γ, S3Lifts C p (τ γ) (s₀ γ)) (h : ∀ γ, S3Lifts C p (τ γ) (s γ))
-    (α : Γ →* MulAut (MaximalProPGaloisGroup Om F E p)) (hα : S3ActBy s₀ α) :
-    IsCocycle α (liftCocycle₂ τ s₀ s h₀ h) := by
-  intro γ δ
-  refine AlgEquiv.ext fun a => ?_
-  rw [AlgEquiv.mul_apply, hα]
-  change s (γ * δ) ((s₀ (γ * δ)).symm a) =
-    s γ ((s₀ γ).symm (s₀ γ (s δ ((s₀ δ).symm ((s₀ γ).symm a)))))
-  rw [RingEquiv.symm_apply_apply, map_mul, map_mul]
-  rfl
-
 end LiftConjugationCocycle
 end K
 end PadicSections

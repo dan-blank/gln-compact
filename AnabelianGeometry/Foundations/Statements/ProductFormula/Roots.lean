@@ -9,8 +9,6 @@ def F0 : Prop := ∀ (l r : ℕ) [Fact l.Prime], 1 ≤ r → (∀ A : Multiset (
     ∀ c : PadicAlgClosure₃ l, pp (B.map (c / ·)) = expand _ r (pp (A.map (c ^ r / ·)))
 def F1 : Prop := ∀ (l p : ℕ) [Fact l.Prime] (ka K : Type) [Field ka] [Field K] [Algebra ka K], IsFunctionFieldCharPrimeToEll l p ka K → ∀ (H : Subgroup (GK K)) (Z : ValuationSubringSet K) d (f : MatrixValuedFunction (GK K) (PadicAlgClosure₃ l) d), IsOpenGaloisSubgroup₂ H → IsEllAdicRepUnramifiedOff H Z f → ∃ F ∈ H, ∃ r, 1 ≤ r ∧ (∀ x ∈ kSet (K := K) p, F x = x ^ p ^ r) ∧ Nat.card {x // x ∈ kSet (K := K) p ∧ ∀ g ∈ H, g x = x} = p ^ r ∧ (∀ s ≠ ⊤, r ∣ dg p H s) ∧
   (∀ b ∈ (du f F).charpoly.roots, ‖b‖ = 1) ∧ ∀ [Module.Finite (PadicAlgClosure₃ l) (GeometricCocycles₂ p H Z f)] T, TT p H Z f F T → ∀ b ∈ T.charpoly.roots, ‖b‖ = 1
-def F5 : Prop := ∀ (l p : ℕ) [Fact l.Prime] (ka K : Type) [Field ka] [Field K] [Algebra ka K], IsFunctionFieldCharPrimeToEll l p ka K → ∀ (H H₁ : Subgroup (GK K)) (Z : ValuationSubringSet K) d (f : MatrixValuedFunction (GK K) (PadicAlgClosure₃ l) d) F n, IsUnramifiedNormalTower p H H₁ Z f F n → ∀ z ∈ GeometricCocycles₂ p H₁ Z f, ∃ z' ∈ GeometricCocycles₂ p H Z f, ∃ v, ∀ g ∈ GeometricGaloisSubgroup₇ p H₁,
-  z' g = ∑ᶠ γ : GeometricGaloisSubgroup₇ p H ⧸ (GeometricGaloisSubgroup₇ p H₁).subgroupOf (GeometricGaloisSubgroup₇ p H), (du f γ.out.1).mulVec (z (γ.out.1⁻¹ * g * γ.out.1)) + ((du f g).mulVec v - v)
 def F6 : Prop := ∀ (l p : ℕ) [Fact l.Prime] (ka K : Type) [Field ka] [Field K] [Algebra ka K], IsFunctionFieldCharPrimeToEll l p ka K → ∀ (H : Subgroup (GK K)) (s : ClosureValuationSubring K), IsOpenGaloisSubgroup₂ H → s ≠ ⊤ → ∃ t : GK K → PadicAlgClosure₃ l, ∀ φ : GK K → PadicAlgClosure₃ l, ContinuousOn φ (H ⊓ InertiaGroupAt s : Subgroup _) →
   (∀ g ∈ H ⊓ InertiaGroupAt s, ∀ h ∈ H ⊓ InertiaGroupAt s, φ (g * h) = φ g + φ h) → (∃ c, ∀ g ∈ H ⊓ InertiaGroupAt s, φ g = c * t g) ∧ ∀ g ∈ H, ∀ n, Fr p g s n → ∀ i ∈ H ⊓ InertiaGroupAt s, φ (g * i * g⁻¹) = (p : PadicAlgClosure₃ l) ^ n * φ i
 def F4 : Prop := ∀ (l p : ℕ) [Fact l.Prime] (ka K : Type) [Field ka] [Field K] [Algebra ka K], IsFunctionFieldCharPrimeToEll l p ka K → ∀ (H : Subgroup (GK K)) (Z : ValuationSubringSet K) d (f : MatrixValuedFunction (GK K) (PadicAlgClosure₃ l) d), IsOpenGaloisSubgroup₂ H → IsEllAdicRepUnramifiedOff H Z f → ∀ (R : ValuationSubringSet K) (n : ℕ) (s : Fin n → ClosureValuationSubring K), Z.Finite → R ⊆ Z → (∃ V ∈ Z \ R, V ≠ ⊤) → (∀ i, s i ≠ ⊤ ∧ below (s i) ∈ R ∧ ∀ j, ∀ g ∈ GeometricGaloisSubgroup₇ p H, act g (s i) = s j → i = j) →
@@ -19,8 +17,6 @@ def F3 : Prop := ∀ (l p : ℕ) [Fact l.Prime] (ka K : Type) [Field ka] [Field 
   Nat.card {x // x ∈ kSet (K := K) p ∧ ∀ g ∈ H, g x = x} = p ^ r → (∀ s ≠ ⊤, r ∣ dg p H s ∧ IsInertiaInvariantRoots p H f s (Y s)) → R ⊆ Z → (∃ V ∈ Z \ R, V ≠ ⊤) →
   TT p H Z f F T → (∀ v, (∀ g ∈ barPart p H, Matrix.vecMul v (f g) = v) → v = 0) →
   lc p H R Y * expand _ r (pp ((du f F).charpoly.roots.map ((p : PadicAlgClosure₃ l) ^ r * ·))) ∣ expand _ r (pp (T.charpoly.roots.map ((p : PadicAlgClosure₃ l) ^ r * ·)))
-def CocycleTraceImplication : Prop := E1 → RepresentationOffPlacesProperty → CuspInertiaGeneratorsBasis → F1 → F5 → F6 → F4
-def CocycleRootsImplication : Prop := E1 → F4 → F6 → F3
 def TraceFormulaOfCocycleTrace : Prop := TM → D3 → F0 → F1 → F3 → LFunctionRationality
 section
 variable {l : ℕ} [Fact l.Prime] (p : ℕ) {K : Type} [Field K] (H N : Subgroup (GK K)) (y : GK K → PadicAlgClosure₃ l)

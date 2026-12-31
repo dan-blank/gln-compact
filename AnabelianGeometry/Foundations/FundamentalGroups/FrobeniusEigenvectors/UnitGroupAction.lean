@@ -38,13 +38,6 @@ theorem powMulInvAutUnits_apply (s : ConstantPreservingAut₃ k F) (q : ℕ) (g 
 def twistImageSupPowers (s : ConstantPreservingAut₃ k F) (q : ℕ) (S' : Set (HPlace k F)) (n : ℕ) : Subgroup Fˣ :=
   (unitsDivisibleOff S' n).map (powMulInvAutUnits s q) ⊔ (powMonoidHom n : Fˣ →* Fˣ).range
 
-theorem pow_mem_unitsDivisibleOff [IsAlgClosed k] (hF : IsFunField k F) (S' : Set (HPlace k F)) (n : ℕ)
-    (w : Fˣ) : w ^ n ∈ unitsDivisibleOff S' n := by
-  obtain ⟨D, hD⟩ := PadicSections.K.exists_isDivOf_of_ne_zero₃ hF w.ne_zero
-  refine ⟨n • D, ?_, fun V _ => ?_⟩
-  · rw [Units.val_pow_eq_pow_val]; exact CutNOPushA_pow hD n
-  · rw [Finsupp.smul_apply, nsmul_eq_mul]; exact dvd_mul_right _ _
-
 theorem autUnitsMap_mem_unitsDivisibleOff (s : ConstantPreservingAut₃ k F) (S' : Set (HPlace k F))
     (hS' : ∀ V, HPlace.push s V ∈ S' ↔ V ∈ S') (n : ℕ) {f : Fˣ}
     (hf : f ∈ unitsDivisibleOff S' n) : autUnitsMap s f ∈ unitsDivisibleOff S' n := by

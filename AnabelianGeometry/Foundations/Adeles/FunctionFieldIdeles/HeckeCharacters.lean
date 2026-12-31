@@ -121,36 +121,6 @@ def Eul : Prop :=
           PowerSeries.mk fun m => if m = 0 then 0 else
             ∑ᶠ (x : X) (_ : dg x ∣ m), (dg x : R) * ((A x).map fun a => a ^ (m / dg x)).sum
 
-def IsHeckeMultiplicative {R : Type} [CommRing R] (la : B.HDiv ka K → R) : Prop :=
-  la 0 = 1 ∧ (∀ E E' : B.HDiv ka K, Disjoint E.support E'.support → la (E + E') = la E * la E') ∧
-    ∀ (x : B.HPlace ka K) (n : ℕ), la (Finsupp.single x ((n : ℤ) + 2)) =
-      la (Finsupp.single x 1) * la (Finsupp.single x ((n : ℤ) + 1)) -
-        ((Nat.card ka ^ x.deg : ℕ) : R) * la (Finsupp.single x (n : ℤ))
-
-def HeckeTwistFunctionalEquation {l : ℕ} [Fact l.Prime] (g : ℤ) (K0 : B.HDiv ka K) (om : (B.HPlace ka K → K) →ₗ[ka] ka)
-    (ψ : AddChar ka (PadicAlgCl l)) (pi : B.HPlace ka K → Kˣ) (x0 : B.HPlace ka K)
-    (la : B.HDiv ka K → PadicAlgCl l) : Prop :=
-  ∀ (M : Finset (B.HPlace ka K)) (ch : Ide ka K →* (PadicAlgCl l)ˣ), x0 ∉ M → IsHecke M ch →
-    TrivAt x0 ch → ∀ j : ℤ,
-      HeckeGaussSum₂ ψ om pi K0 ch (HeckeConductorPlaces M ch) * (Nat.card ka : PadicAlgCl l) ^ (-j) *
-                      cf pi la ch (HeckeConductorPlaces M ch) j =
-        HeckeGaussSum₂ ψ om pi K0 ch⁻¹ (HeckeConductorPlaces M ch) *
-                        (Nat.card ka : PadicAlgCl l) ^ (-(2 * (2 * g - 2 + (fD (HeckeConductorPlaces M ch)).deg) - j)) *
-          cf pi la ch⁻¹ (HeckeConductorPlaces M ch) (2 * (2 * g - 2 + (fD (HeckeConductorPlaces M ch)).deg) - j)
-
-def OrdinaryAtAlmostAllPlaces : Prop :=
-  ∀ (l p : ℕ) [Fact l.Prime], p.Prime → l ≠ p → ∀ v : Valuation (PadicAlgCl l) NNReal,
-    v (p : PadicAlgCl l) < 1 →
-  ∀ (ka K : Type) [Field ka] [Finite ka] [CharP ka p] [Field K] [Algebra ka K], B.IsFunField ka K →
-  ∀ (g : ℤ) (K0 : B.HDiv ka K) (om : (B.HPlace ka K → K) →ₗ[ka] ka), WeilDifferentialData ka K g K0 om →
-  ∀ ψ : AddChar ka (PadicAlgCl l), ψ ≠ 1 →
-  ∀ pi : B.HPlace ka K → Kˣ, (∀ V, B.IsUnif V (pi V : K)) →
-  ∀ x0 : B.HPlace ka K, x0.deg = 1 → ∀ la : B.HDiv ka K → PadicAlgCl l, IsHeckeMultiplicative la →
-    HeckeTwistFunctionalEquation g K0 om ψ pi x0 la →
-    (v (la (Finsupp.single x0 1)) = 1 →
-      {x : B.HPlace ka K | v (la (Finsupp.single x 1)) ≠ 1}.Finite) ∧
-    ∃ x : B.HPlace ka K, v (la (Finsupp.single x 1)) ≠ 1
-
 end FunctionFieldLFunctionRoots
 end G
 end PadicSections

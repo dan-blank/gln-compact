@@ -51,11 +51,6 @@ theorem model_dg_nsmul (N : ℕ) (E : HDiv Ω F) (i : Fin M.n) : M.dg (N • E) 
   | zero => simp [GaussModel.dg]
   | succ n ih => rw [succ_nsmul, model_dg_add, ih]; push_cast; ring
 
-theorem model_dg_single (Q : HPlace Ω F) (m : ℤ) (i : Fin M.n) :
-    M.dg (Finsupp.single Q m) i = if ∃ W, M.PlaceReducesTo₂ Q ⟨i, W⟩ then m else 0 := by
-  unfold GaussModel.dg
-  exact Finsupp.sum_single_index (by simp)
-
 theorem model_dg_push (s : ConstantPreservingAut₃ Ω F) (D : HDiv Ω F) (i j : Fin M.n)
     (hP : ∀ P, (∃ W, M.PlaceReducesTo₂ (HPlace.push s P) ⟨j, W⟩) ↔ (∃ W, M.PlaceReducesTo₂ P ⟨i, W⟩)) :
     M.dg (HDiv.push s D) j = M.dg D i := by

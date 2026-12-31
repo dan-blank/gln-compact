@@ -16,9 +16,6 @@ open B HR AffineCurveCorrespondences ConstantCompositumTower TowerPlaceCountRedu
 theorem br2_of_parts (h1 : TowerStable) (h4 : TowerRestrictionKernel₃) (h3 : PlacesOverExcludedFinite) (h9 : TowerCountAtEveryPlace) : GeometricFunctionFieldTowerExists :=
   br2_of h1 CompositumFunctionField.pFun h3 h4 TowerRestrictionSurjective.pSurj TowerFrobenius.pFrob (CompositumHyperbolicity.pHyp_of h3) TowerAutomorphismLift.pLift h9 towerComparisonWithTopology_holds
 
-theorem br_of_pStab_of_pKer_of_finite_of_pSc (h1 : TowerStable) (h4 : TowerRestrictionKernel₃) (h3 : PlacesOverExcludedFinite) (h9 : TowerCountAtEveryPlace) : Br :=
-  towerComparisonOfRefined_holds (br2_of_parts h1 h4 h3 h9)
-
 end TowerComparisonFromParts
 end G
 end PadicSections

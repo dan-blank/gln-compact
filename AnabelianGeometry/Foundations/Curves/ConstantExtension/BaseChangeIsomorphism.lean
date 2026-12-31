@@ -136,11 +136,6 @@ theorem constantExtensionEquivBaseChange_const (hK : IsFunField k K) (h : IsCons
   show _ = BaseChangeToConstantExtension hK h _
   rw [baseChangeToConstantExtension_const, RingEquiv.symm_apply_apply]
 
-theorem isGenus_of_isConstantBaseChange (hK : IsFunField k K) (h : IsConstantBaseChange k K Q F ι s) {g : ℤ}
-    (hg : IsGenus k K g) : IsGenus (AlgebraicClosure k) F g :=
-  isGenus_of_ringEquiv (ConstantsEquivAlgebraicClosure k K) (ConstantExtensionEquivBaseChange hK h) (constantExtensionEquivBaseChange_const hK h)
-    (isGenus_constantExtension_closure hK hg)
-
 end
 
 end ConstantBaseChange

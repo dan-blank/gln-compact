@@ -109,8 +109,4 @@ theorem HS_of (hS3 : X.S3) (hSq : GaussModelSubfieldStatementA) (hTo : X.Bounded
   have := add_mem hcl2 hq0
   rwa [sub_add_cancel] at this
 
-theorem HS_holds_of (hS3 : X.S3) (hSq : GaussModelSubfieldStatementA) (hTo : X.BoundedDegreeModelStatementB) (hOnA : X.OnA) (hOnB : X.OnB) (hM1 : M1)
-    (hM2 : M2) (hM7 : M7) (hM8 : M8) (hM9 : M9) (hCn : ModelConstantsStatement) : HS :=
-  HS_of hS3 hSq hTo hOnA hOnB hM1 hM2 hM7 hM8 hM9 hCn
-
 end PadicSections.G.LocalCurveModels

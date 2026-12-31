@@ -23,10 +23,6 @@ theorem reductionOfUnits_and_principal_of_riemannRoch (hR : RiemannRochAlgClosed
   reductionOfUnits_and_principal_of_singlePole (singlePoleUnitReduction_of_bound_of_exists hR singlePoleReductionBound_holds (exactPoleOrderExists_of_singlePoleBound finrank_reductionSpan_eq hR singlePoleReductionBound_holds))
     unitSplitting_holds
 
-theorem unitDivisorReduction_of_riemannRoch (hR : RiemannRochAlgClosed.{0}) : Api_RedUnit5G.{0} := (reductionOfUnits_and_principal_of_riemannRoch hR).1
-
-theorem reductionKeepsPrincipal_of_riemannRoch₂ (hR : RiemannRochAlgClosed.{0}) : ReductionKeepsPrincipal.{0} := (reductionOfUnits_and_principal_of_riemannRoch hR).2
-
 end K
 end G
 end PadicSections

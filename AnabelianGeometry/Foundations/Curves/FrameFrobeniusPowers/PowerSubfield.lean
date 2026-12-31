@@ -32,10 +32,4 @@ theorem frobeniusPowerField_le (𝒯 : T2 K k) (p : ℕ) [Fact p.Prime] [CharP k
     (Z : IntermediateField k 𝒯.T) : FrobeniusPowerField 𝒯 p i Z ≤ Z := by
   rintro _ ⟨a, ha, rfl⟩; exact pow_mem ha _
 
-def frobeniusPowerFrameOfModel {𝒯 : T2 K k} {Ω : Type} [Field Ω] [Algebra k Ω] {l : ℕ} [Fact l.Prime] {N : Subgroup 𝒯.Pg}
-    (p : ℕ) [Fact p.Prime] [CharP k p] [PerfectRing k p] (i : ℕ) (𝓕 : Fr 𝒯 Ω l N)
-    (Zm' : CurveModelData k Ω (FrobeniusPowerField 𝒯 p i 𝓕.Z)) (π₂ : Zm'.C.CurvePlace₂ → ZarhinThetaJacobians.ThetaQuotientGroup 𝓕.T) : Fr 𝒯 Ω l N :=
-  ⟨𝓕.M, 𝓕.T₀, 𝓕.Φ, 𝓕.dd, 𝓕.η, 𝓕.i, 𝓕.r, 𝓕.T, 𝓕.ι, 𝓕.pr, 𝓕.ζ, 𝓕.ι₀, 𝓕.Ψ, 𝓕.c, p ^ i * 𝓕.n,
-    FrobeniusPowerField 𝒯 p i 𝓕.Z, Zm', π₂⟩
-
 end PadicSections.G.FrobeniusPowerFrame

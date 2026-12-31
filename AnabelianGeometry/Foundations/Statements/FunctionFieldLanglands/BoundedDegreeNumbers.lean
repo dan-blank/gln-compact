@@ -7,8 +7,6 @@ def HOne1 := All fun l _ ka K _ _ _ C _ S _ sq => ∀ W : Sys C l S, W.Simple �
   Cusp W.d sq (insert v.1 S) (W.sat ka) ∧ ∃ S' : ValuationSubringSet K, S'.Finite ∧ ∀ (io : PadicAlgCl l →+* ℂ) (V : P ka K), V.1 ∉ S' → ∀ a ∈ W.sat ka V, ‖io a‖ = 1
 def FrobeniusStableSystemExtends := All fun l _ _ _ _ _ _ C _ S _ _ => ∀ (T T' : Sys C l S) (b : ℕ), T.Simple → T'.c = T.c → T.GeoEq T' → (∀ n, 1 ≤ n → ∀ z ∈ RationalChartPoints C S n, T'.ev n z = T.ev n (th C b z)) →
   ∃ T₀ : Sys C l S, T₀.Simple ∧ T.GeoEq T₀ ∧ T₀.c = Nat.gcd b T.c
-def FinExt : Prop := ∀ (p : ℕ) [Fact p.Prime] (D : ℕ), ∃ E : IntermediateField ℚ_[p] (PadicAlgCl p), FiniteDimensional ℚ_[p] E ∧ ∀ x : PadicAlgCl p, (minpoly ℚ_[p] x).natDegree ≤ D → x ∈ E
-def AlgebraicOfNormOneEmbeddings : Prop := ∀ (l : ℕ) [Fact l.Prime] (j : HR.Qb →+* PadicAlgCl l) (x : PadicAlgCl l), (∀ io : PadicAlgCl l →+* ℂ, ‖io x‖ = 1) → x ∈ j.range
 def ConverseTheoremImplication : Prop := OmC → ExponentialSumFacts → CurveSystemFacts → HOrth2 → CuspidalClosureForAll → SpanForAll → ConverseTheoremForAll → HOne1
 def IsomorphismImplication : Prop := OmC → ExponentialSumFacts → CurveSystemFacts → VirtualProductForAll → RankinSelbergForAll → HOrth2 → CuspidalClosureForAll → CuspidalPointCountForAll → SpanForAll → ZeroConditionForAll → HOne1 → IsotypicSumOnSquare
 def BoundedDegreeExtensionImplication : Prop := FrobeniusStableSystemExtends → J9a

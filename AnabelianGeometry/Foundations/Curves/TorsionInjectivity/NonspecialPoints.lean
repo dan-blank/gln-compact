@@ -29,8 +29,6 @@ import AnabelianGeometry.Foundations.Curves.ReductionOfUnits.SinglePole
 import AnabelianGeometry.Foundations.Curves.ReductionOfUnits.Splitting
 import AnabelianGeometry.Foundations.Curves.ReductionOfUnits.PoleBound
 import AnabelianGeometry.Foundations.Curves.ReductionOfUnits.Main
-import AnabelianGeometry.Foundations.Curves.KernelOfReduction.Statements
-import AnabelianGeometry.Foundations.Curves.KernelOfReduction.LinearEstimateStatement
 import AnabelianGeometry.Foundations.Curves.KernelOfReduction.RankOneStatements
 import AnabelianGeometry.Foundations.Curves.TorsionInjectivity.Statements
 import AnabelianGeometry.Foundations.Curves.TorsionInjectivity.InfinitelyManyReductions

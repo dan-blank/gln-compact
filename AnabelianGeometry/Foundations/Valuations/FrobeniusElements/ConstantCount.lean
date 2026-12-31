@@ -35,37 +35,6 @@ theorem card_fixed_pow_prime_pow {K : Type} [Field K] (p : ℕ) [Fact p.Prime] [
     simp [f, hf0, sub_eq_zero]
   rw [he, hc, hdeg]
 
-theorem card_constants_intermediateField {K : Type} [Field K] (p : ℕ) [Fact p.Prime] [CharP K p]
-    (F : IntermediateField K (HE.Cl K)) (a : ℕ) (ha : 1 ≤ a)
-    (hc : ∀ c ∈ HE.kSet (K := K) p, c ∈ F ↔ c ^ p ^ a = c) (v : ValuationSubring F)
-    [Finite (IsLocalRing.ResidueField v)] :
-    ∃ k : ℕ, Nat.card (IsLocalRing.ResidueField v) = p ^ (a * k) := by
-  haveI : CharP F p := charP_of_injective_algebraMap (algebraMap K F).injective p
-  have hp1 : 1 < p := (Fact.out : p.Prime).one_lt
-  have hq : 1 < p ^ a := Nat.one_lt_pow (by omega) hp1
-  let C : Subfield F := RingHom.eqLocusField (iterateFrobenius F p a) (RingHom.id F)
-  have hmemC : ∀ x : F, x ∈ C ↔ x ^ p ^ a = x := fun x => by
-    show iterateFrobenius F p a x = x ↔ _
-    rw [iterateFrobenius_def]
-  have eC : C ≃ {x : HE.Cl K // x ^ p ^ a = x} :=
-    { toFun := fun c => ⟨((c : F) : HE.Cl K), by
-        have h := (hmemC c).1 c.2
-        have h2 := congrArg (fun y : F => (y : HE.Cl K)) h
-        simpa using h2⟩
-      invFun := fun x => ⟨⟨x.1, (hc x.1 ⟨a, ha, x.2⟩).2 x.2⟩, by
-        rw [hmemC]; apply Subtype.ext; simpa using x.2⟩
-      left_inv := fun c => rfl
-      right_inv := fun x => rfl }
-  have hCc : Nat.card C = p ^ a := by rw [Nat.card_congr eC, card_fixed_pow_prime_pow p a ha]
-  haveI : Finite C := Nat.finite_of_card_ne_zero (by rw [hCc]; positivity)
-  let ι : C →+* IsLocalRing.ResidueField v :=
-    (IsLocalRing.residue v).comp ((C.subtype : C →+* F).codRestrict v
-      (fun c => mem_valuationSubring_of_pow_eq_self v _ (p ^ a) hq ((hmemC c).1 c.2)))
-  letI : Algebra C (IsLocalRing.ResidueField v) := ι.toAlgebra
-  haveI : Module.Finite C (IsLocalRing.ResidueField v) := Module.Finite.of_finite
-  refine ⟨Module.finrank C (IsLocalRing.ResidueField v), ?_⟩
-  rw [Module.natCard_eq_pow_finrank (K := C), hCc, ← pow_mul]
-
 end AffineCurveCorrespondences
 end G
 end PadicSections

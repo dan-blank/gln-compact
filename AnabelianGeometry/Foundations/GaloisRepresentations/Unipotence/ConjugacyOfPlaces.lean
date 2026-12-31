@@ -1,6 +1,7 @@
 import Mathlib
-import AnabelianGeometry.Foundations.GaloisRepresentations.Unipotence.Main
-import AnabelianGeometry.Foundations.GaloisRepresentations.Unipotence.UnipotentMatrix
+import AnabelianGeometry.Foundations.GaloisRepresentations.Unipotence.Defs
+import AnabelianGeometry.Foundations.GaloisRepresentations.Unipotence.InertiaFrobenius
+import AnabelianGeometry.Foundations.LFunctions.RootDuality.CommonExponent
 import AnabelianGeometry.Foundations.FundamentalGroups.AdditiveRelation.InfiniteConstants
 import AnabelianGeometry.Foundations.ClassFieldTheory.TameDescent.DegreeCharacter
 import AnabelianGeometry.Foundations.LFunctions.PlacesAbove.ResidueDegree
@@ -21,9 +22,6 @@ theorem residueFieldCardOverPlace_holds : ResidueFieldCardOverPlace := by
   have hpp : p.Prime := CharP.char_is_prime ka p
   rw [FunctionFieldLFunctionRoots.qw, ResidueCardinalityDegree.card_res_congr hw]
   exact FunctionFieldLFunctionRoots.card_residueField_eq_card_pow_deg hpp hK x
-
-theorem unipotentInertiaLevel_of_tame (hT : TameInertiaRelation) : UnipotentInertiaLevel :=
-  unipotentInertiaLevel_of placesOverConjugate_holds residueFieldCardOverPlace_holds hT unipotentOfConjPow_holds
 
 end PuncturedLineFrobeniusOrbits
 end G

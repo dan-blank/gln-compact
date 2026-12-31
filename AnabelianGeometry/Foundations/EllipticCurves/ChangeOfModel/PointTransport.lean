@@ -27,9 +27,6 @@ def AdicSystemMap {l : ℕ} {A B : Type} [AddCommGroup A] [AddCommGroup B] (ψ :
   map_zero' := by ext n; simp
   map_add' x y := by ext n; simp
 
-theorem adicSystemMap_at {l : ℕ} {A B : Type} [AddCommGroup A] [AddCommGroup B] (ψ : A →+ B) (z : CompatibleDivisionSequences l A) (n : ℕ) :
-    (AdicSystemMap ψ z).1 n = ψ (z.1 n) := rfl
-
 section CHEt
 variable {l : ℕ} [Fact l.Prime] {k k' : FinitePadicSubfield l} {ρ ρ' : ℝ} {f f' : ℕ} {R R' : Type} [NormedCommRing R] [NormedCommRing R']
   {P : HeightTwoPeriodRing k ρ f R} {P' : HeightTwoPeriodRing k' ρ' f' R'} {Ω κ : Type} [Field Ω] [Field κ] {b : ConstantFieldWithResidueMap l Ω κ} {a : κ} {ε : ℤˣ}

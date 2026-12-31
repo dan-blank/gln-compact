@@ -1,6 +1,5 @@
 import AnabelianGeometry.Foundations.GaloisCohomology.LatticeCocycles.LinearIndependence
 import AnabelianGeometry.Foundations.GaloisCohomology.LatticeCocycles.LatticeCocyclePullback
-import AnabelianGeometry.Foundations.GaloisCohomology.LatticeCocycles.SurjectivityStatement
 
 noncomputable section
 

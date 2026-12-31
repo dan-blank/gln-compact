@@ -1,5 +1,8 @@
 import Mathlib
-import AnabelianGeometry.Foundations.LFunctions.OrdinaryCharacters.WittCoefficients
+import AnabelianGeometry.Foundations.LFunctions.OrdinaryCharacters.KummerWords
+import AnabelianGeometry.Foundations.Curves.DivisorFiniteness.PlacesOfGivenDegree
+import AnabelianGeometry.Foundations.LFunctions.EulerProducts.CompleteHomogeneousSums
+import AnabelianGeometry.Foundations.LFunctions.EffectiveDivisorSums.Shift
 import AnabelianGeometry.Foundations.Curves.DivisorOfNorm.ResidueFieldCard
 
 noncomputable section
@@ -67,35 +70,6 @@ theorem em_dvd [Finite k] (v : HPlace k F) (hd : 1 ≤ v.deg) (m : ℕ)
   apply φ.injective
   rw [map_pow]
   exact h.2 y
-
-theorem em_eq [Finite k] (v : HPlace k F) (hd : 1 ≤ v.deg) (m : ℕ) (hm : v.deg ∣ m) :
-    ResidueFieldEmbeddings₂ v m = Set.range (fun φ : IsLocalRing.ResidueField v.1 →ₐ[k] AlgebraicClosure k =>
-      (φ : IsLocalRing.ResidueField v.1 →+* AlgebraicClosure k)) := by
-  ext φ
-  constructor
-  · rintro ⟨h1, -⟩
-    exact ⟨{ φ with commutes' := fun a => by rw [← resid_alg]; exact h1 a }, rfl⟩
-  · rintro ⟨ψ, rfl⟩
-    refine ⟨fun a => by rw [resid_alg]; exact ψ.commutes a, fun y => ?_⟩
-    rw [← map_pow]
-    congr 1
-    exact (frob_iff v hd m).2 hm y
-
-theorem em_finite_card [Finite k] (v : HPlace k F) (hd : 1 ≤ v.deg) (m : ℕ) :
-    (ResidueFieldEmbeddings₂ v m).Finite ∧ (ResidueFieldEmbeddings₂ v m).ncard = if v.deg ∣ m then v.deg else 0 := by
-  by_cases hm : v.deg ∣ m
-  · rw [if_pos hm, em_eq v hd m hm]
-    have := fin_dim v hd
-    have hinj : Function.Injective (fun φ : IsLocalRing.ResidueField v.1 →ₐ[k] AlgebraicClosure k =>
-        (φ : IsLocalRing.ResidueField v.1 →+* AlgebraicClosure k)) :=
-      fun a b hab => AlgHom.ext fun y => RingHom.congr_fun hab y
-    refine ⟨Set.finite_range _, ?_⟩
-    rw [Set.ncard_range_of_injective hinj, ← finrank_eq,
-      ← AlgHom.card k (IsLocalRing.ResidueField v.1) (AlgebraicClosure k), Fintype.card_eq_nat_card]
-  · rw [if_neg hm]
-    have : ResidueFieldEmbeddings₂ v m = ∅ := Set.eq_empty_of_forall_notMem fun φ h => hm (em_dvd v hd m h)
-    rw [this]
-    exact ⟨Set.finite_empty, Set.ncard_empty _⟩
 
 theorem geom_split (Q d M : ℕ) :
     ∑ i ∈ Finset.range (d * M), Q ^ i =

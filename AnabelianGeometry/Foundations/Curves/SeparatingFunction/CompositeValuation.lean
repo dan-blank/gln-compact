@@ -1,5 +1,4 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.SeparatingFunction.Defs
 import AnabelianGeometry.Foundations.Curves.SeparatingFunction.Lemmas
 
 noncomputable section
@@ -64,12 +63,6 @@ def comp (W : ValuationSubring L) (R₀ : ValuationSubring (IsLocalRing.ResidueF
       have : IsLocalRing.residue W ⟨f⁻¹, hfi⟩ = 0 := by
         rw [IsLocalRing.residue_eq_zero_iff, W.valuation_lt_one_iff]; exact hlt
       rw [this]; exact R₀.zero_mem
-
-theorem comp_le (W : ValuationSubring L) (R₀ : ValuationSubring (IsLocalRing.ResidueField W)) :
-    comp W R₀ ≤ W := fun _ ⟨h, _⟩ => h
-
-theorem mem_comp {W : ValuationSubring L} {R₀ : ValuationSubring (IsLocalRing.ResidueField W)}
-    {f : L} : f ∈ comp W R₀ ↔ ∃ h : f ∈ W, IsLocalRing.residue W ⟨f, h⟩ ∈ R₀ := Iff.rfl
 
 end GrdNineDComp
 

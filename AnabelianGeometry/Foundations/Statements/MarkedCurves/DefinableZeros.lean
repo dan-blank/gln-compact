@@ -22,16 +22,6 @@ def frobeniusPointObject {F : Fam} {A : FrobeniusPointData} (io : A.I → F.I) (
   inj := fun _ _ hab => h ((pt x.1).injective (Subtype.ext hab))
   off := fun a c => (pt x.1 (x.2.2 a)).2 c
 
-open Classical in
-def PlaceFunctionDefinability : Prop :=
-  ∀ (F : Fam), GeneralFamilyTypeFiniteness.PrimeCharFamilyHypotheses F → ∀ (A : FrobeniusPointData), A.HasPeriodicPoints → ∀ (PP : ValuationSubring Qb) (r₁ : ℕ)
-    (RR : (r : ℕ) → Subring (PointTupleWithDegree A r → UnitsGroupRing₂)), ACalc2 PP A r₁ RR → PP.valuation (F.p : Qb) < 1 →
-  ∀ (io : A.I → F.I), Function.Surjective io → ∀ pt : ∀ i, A.Pt i ≃ NonCuspidalPlaces F (io i), (∀ i, (A.Dg i).Nonempty) →
-  ∀ j₀ : ℕ, (∀ r j, j₀ ≤ j → ∀ y (hy : y ∈ AXs A r), ∃ e ∈ RR r, ∀ x (hx : x ∈ AXs A r),
-      uMap PP (e x) = if LabelledGroupData.Same (objectDatum F j (frobeniusPointObject io pt x hx.2.1)) (objectDatum F j (frobeniusPointObject io pt y hy.2.1)) then 1 else 0) →
-  ∀ r, r₁ ≤ r → ∀ ta ∈ definableFunctionRing F r, ∃ e ∈ RR r, ∀ x (hx : x ∈ AXs A r),
-    uMap PP (e x) = if ta (frobeniusPointObject io pt x hx.2.1) = 0 then 1 else 0
-
 end HR
 end G
 end PadicSections

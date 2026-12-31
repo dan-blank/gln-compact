@@ -23,8 +23,6 @@ def DiscVanishingIdeal : Ideal (RationalSeriesSubring₂ S) where
     refine (S.C.mu c.1 x.1 j n).unique ?_
     simp only [hx', mul_zero]; exact hasSum_zero
 
-theorem mem_discVanishingIdeal (x : RationalSeriesSubring₂ S) : x ∈ DiscVanishingIdeal S j ↔ ∀ n, S.C.co x.1 j n = 0 := Iff.rfl
-
 theorem isMaximal_discVanishingIdeal : (DiscVanishingIdeal S j).IsMaximal := by
   rw [Ideal.isMaximal_iff]
   refine ⟨fun h => ?_, fun J x hIJ hx hxJ => ?_⟩

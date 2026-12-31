@@ -19,17 +19,6 @@ instance towZ : IsScalarTower ℤ_[l] ℚ_[l] E := IsScalarTower.of_algebraMap_e
 
 variable {l E}
 
-theorem mem_integers_iff_isIntegral_padicInt (x : E) : HR.IsIntegralOverPadicInt l x ↔ IsIntegral ℤ_[l] x := by
-  constructor
-  · rintro ⟨f, hf, h0⟩
-    refine ⟨f, hf, ?_⟩
-    rw [eval_map] at h0
-    exact h0
-  · rintro ⟨f, hf, h0⟩
-    refine ⟨f, hf, ?_⟩
-    rw [eval_map]
-    exact h0
-
 theorem norm_le_of_int {x : E} (hx : IsIntegral ℤ_[l] x) : spectralNorm ℚ_[l] E x ≤ 1 := by
   have hm := minpoly.isIntegrallyClosed_eq_field_fractions' ℚ_[l] hx
   unfold spectralNorm
@@ -153,14 +142,6 @@ theorem isDiscreteValuationRing_integerRing : IsDiscreteValuationRing OO := by
   have : (0 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).pos
   have := inv_pos.2 this
   linarith
-
-theorem padicIntegerRingExists_holds : GeometricTowerFields.PadicIntegerRingExists := by
-  intro l _ E _ _ _
-  letI := padicIntAlgebra₃ l E
-  refine ⟨integralClosure ℤ_[l] E, inferInstance, inferInstance, isDiscreteValuationRing_integerRing, inferInstance, integerRing_finite_padicInt,
-    (integralClosure ℤ_[l] E).val.toRingHom, Subtype.val_injective, ?_⟩
-  intro x hx
-  exact ⟨⟨x, (mem_integers_iff_isIntegral_padicInt x).1 hx⟩, rfl⟩
 
 end CoefficientRingDVR
 end G

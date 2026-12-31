@@ -1,10 +1,12 @@
-import AnabelianGeometry.Foundations.Adeles.RayClassFiniteness.RationalPlaceQuotient
+import AnabelianGeometry.Foundations.Curves.WeilDifferentials.MovingDivisorStatement
+import AnabelianGeometry.Foundations.Curves.DivisorFiniteness.PlacesOfGivenDegree
+import AnabelianGeometry.Foundations.Adeles.RayClassFiniteness.IdeleQuotient
 import AnabelianGeometry.Foundations.Adeles.RayClassFiniteness.UnitIdeles
 import AnabelianGeometry.Foundations.LFunctions.GaussSums.CongruenceSubgroups
 noncomputable section
 open scoped Classical
 namespace PadicSections.G.FunctionFieldLanglands.B2
-open FunctionFieldLFunctionRoots FunctionFieldLFunctionRoots.IdeleDivisorFiniteness FunctionFieldLFunctionRoots₂
+open FunctionFieldLFunctionRoots FunctionFieldLFunctionRoots₂
 variable {ka K : Type} [Field ka] [Field K] [Algebra ka K]
 
 def RaySubgroup (pi : B.HPlace ka K → Kˣ) (x0 : B.HPlace ka K) (N : B.HDiv ka K) : Subgroup (Ide ka K) :=

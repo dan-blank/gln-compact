@@ -12,11 +12,12 @@ import AnabelianGeometry.Foundations.Curves.Curves.HyperellipticReduction.Reduct
 import AnabelianGeometry.Foundations.Curves.Curves.HyperellipticReduction.EffectiveDivisorUnique
 import AnabelianGeometry.Foundations.Curves.Curves.HyperellipticReduction.Smoothness
 import AnabelianGeometry.Foundations.Curves.Curves.HyperellipticReduction.ResidueFieldAlgebraicallyClosed
-import AnabelianGeometry.Foundations.HyperellipticJacobian.GaussValuation.Main
 import AnabelianGeometry.Foundations.HyperellipticJacobian.KernelPoints.Existence
 import AnabelianGeometry.Foundations.HyperellipticJacobian.ReductionKernel.TorsionFree
 import AnabelianGeometry.Foundations.HyperellipticJacobian.ReductionKernel.CoordinateBound
-import AnabelianGeometry.Foundations.Curves.Curves.HyperellipticPicardDivisibility.TorsionAtAlgebraicPoints
+import AnabelianGeometry.Foundations.Curves.Curves.HyperellipticPicardDivisibility.TorsionStatement
+import AnabelianGeometry.Foundations.Curves.Curves.HyperellipticPicardDivisibility.GoodReductionModel
+import AnabelianGeometry.Foundations.Curves.Curves.HyperellipticOctic.FunctionFieldData
 import AnabelianGeometry.Foundations.Curves.Curves.HyperellipticPicardDivisibility.ExtensionOfPlaces
 
 noncomputable section
@@ -36,8 +37,6 @@ theorem divisor_reduction_of_local_inequality (hLoc : ReducedOrderSumInequality.
 theorem red (hLoc : ReducedOrderSumInequality.{u}) : ClassReductionExists.{u} := classReductionExists_of_place_reduction (divisor_reduction_of_local_inequality hLoc) placeReductionExists_holds placeReductionUnique₂_holds hyperellipticDivisorExistsUnique_holds
 theorem inj (hLZ : PadicSections.J.S1LinZ.{u}) : ReductionInjectiveOnTorsion.{u} := PadicSections.J.reductionKernel_torsionFree_of_placeUnique PadicSections.J.S1Exist_holds hLZ curvePointPlaceUnique_holds curvePointHasPlace_holds goodReductionSmooth_holds
 theorem n1 (hLZ : PadicSections.J.S1LinZ.{u}) : ClassNormLeDiscDifferences.{u} := PadicSections.J.classNormLeDiscDifferences_of_linear PadicSections.J.S1Exist_holds hLZ
-theorem torsion_at_algebraic_points (hLoc : ReducedOrderSumInequality.{u}) (hLZ : PadicSections.J.S1LinZ.{u}) : TorsionAtAlgebraicPoints.{u} := torsionAtAlgebraicPoints_of (red hLoc) (inj hLZ)
-
 end S1DoneA
 end K
 end PadicSections

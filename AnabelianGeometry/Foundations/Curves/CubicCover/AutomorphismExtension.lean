@@ -25,11 +25,6 @@ theorem cubicCoverLift_mk (τ : RatFunc k ≃+* RatFunc k) (hτ : τ (fx k) = fx
   rw [cubicCoverLift, AdjoinRoot.lift_mk, ← AdjoinRoot.aeval_eq, aeval_def, eval₂_map,
     AdjoinRoot.algebraMap_eq]
 
-theorem cubicCoverLift_of (τ : RatFunc k ≃+* RatFunc k) (hτ : τ (fx k) = fx k) (r : RatFunc k) :
-    cubicCoverLift τ hτ (AdjoinRoot.of (CubicCoverPolynomial k) r) = AdjoinRoot.of (CubicCoverPolynomial k) (τ r) := by
-  rw [cubicCoverLift, AdjoinRoot.lift_of]
-  rfl
-
 theorem symm_apply_branchFunction (τ : RatFunc k ≃+* RatFunc k) (hτ : τ (fx k) = fx k) : τ.symm (fx k) = fx k := by
   rw [RingEquiv.symm_apply_eq, hτ]
 
@@ -49,14 +44,6 @@ def eT (τ : RatFunc k ≃+* RatFunc k) (hτ : τ (fx k) = fx k) : Lc k ≃+* Lc
       have := cubicCoverLift_symm_apply_lift τ.symm (symm_apply_branchFunction τ hτ) x
       simpa using this)
     (RingHom.ext fun x => cubicCoverLift_symm_apply_lift τ hτ x)
-
-theorem eT_mk (τ : RatFunc k ≃+* RatFunc k) (hτ : τ (fx k) = fx k) (q : Polynomial (RatFunc k)) :
-    eT τ hτ (AdjoinRoot.mk (CubicCoverPolynomial k) q) = AdjoinRoot.mk (CubicCoverPolynomial k) (q.map τ.toRingHom) :=
-  cubicCoverLift_mk τ hτ q
-
-theorem eT_of (τ : RatFunc k ≃+* RatFunc k) (hτ : τ (fx k) = fx k) (r : RatFunc k) :
-    eT τ hτ (AdjoinRoot.of (CubicCoverPolynomial k) r) = AdjoinRoot.of (CubicCoverPolynomial k) (τ r) :=
-  cubicCoverLift_of τ hτ r
 
 end ExG1CurveC
 end G

@@ -9,13 +9,6 @@ open PadicSections.B
 
 variable (k F : Type u) [Field k] [Field F] [Algebra k F]
 
-def HasSpecialDivisorGenusSubOne (g : ℤ) (r : ℕ) : Prop :=
-  ∃ c0 : HDiv k F, c0.deg = g - 1 ∧ r < Module.finrank k (LSp c0)
-
-def Unram (E : Type u) [Field E] [Algebra k E] [Algebra F E] [IsScalarTower k F E] : Prop :=
-  ∀ (W : HPlace k E) (V : HPlace k F), V.1 = W.1.comap (algebraMap F E) →
-    ∀ t : F, IsUnif V t → IsUnif W (algebraMap F E t)
-
 variable {k F}
 
 def CartierInjectiveOnMultiples (q l : ℕ) (M : HDiv k F) : Prop :=
@@ -23,34 +16,7 @@ def CartierInjectiveOnMultiples (q l : ℕ) (M : HDiv k F) : Prop :=
     ∀ j : ℤ, ¬ (l : ℤ) ∣ j → ∀ D : HDiv k F, D - j • M ∈ Prin k F →
       ∀ ω ∈ BoundedPoleForms k F ((q : ℤ) • D), C ω = 0 → ω = 0
 
-def MultiplesNotDegreeTwoDifference (l : ℕ) (M : HDiv k F) : Prop :=
-  ∀ j : ℤ, ¬ (l : ℤ) ∣ j → ∀ P₁ P₂ Q₁ Q₂ : HPlace k F,
-    j • M - (Finsupp.single P₁ 1 + Finsupp.single P₂ 1 - Finsupp.single Q₁ 1 -
-      Finsupp.single Q₂ 1) ∉ Prin k F
-
-def OrdIII (q l : ℕ) (f : F) : Prop :=
-  ∀ e : ℕ, 1 ≤ e → e ≤ 3 → ∀ φ : F →ₐ[k] F,
-    Module.finrank φ.fieldRange F = q ^ e → (∀ x : F, ∃ n : ℕ, x ^ (q ^ n) ∈ φ.fieldRange) →
-      ¬ ∃ h : F, φ f = f * h ^ l
-
 variable (q : ℕ)
-
-def OrdinaryFirstCover : Prop :=
-  ∀ (k F : Type u) [Field k] [IsAlgClosed k] [CharP k q] [Field F] [Algebra k F],
-    q.Prime → IsFunField k F → ∀ g : ℤ, IsGenus k F g → 2 ≤ g → ∀ r : ℕ,
-    ∃ (N s : ℕ) (A : Fin s → HDiv k F) (f : Fin s → F), 0 < N ∧ N.Coprime q ∧
-      (∀ j, (A j).deg = 0 ∧ f j ≠ 0 ∧ IsDivOf k F (f j) (N • A j)) ∧
-      ∀ (E : Type u) [Field E] [Algebra k E] [Algebra F E] [IsScalarTower k F E],
-        IsFunField k E → FiniteDimensional F E → Unram k F E →
-        (∀ j, ∃ z : E, z ^ N = algebraMap F E (f j)) →
-        ∀ gE : ℤ, IsGenus k E gE → HasSpecialDivisorGenusSubOne k E gE r
-
-def OrdinaryPrimeOrderClass : Prop :=
-  ∀ (k F : Type u) [Field k] [IsAlgClosed k] [CharP k q] [Field F] [Algebra k F],
-    q.Prime → IsFunField k F → ∀ g : ℤ, IsGenus k F g → 2 ≤ g → HasSpecialDivisorGenusSubOne k F g 2 →
-    ∃ L₀ : ℕ, ∀ l : ℕ, l.Prime → L₀ < l → ∃ (M : HDiv k F) (f : F),
-      M.deg = 0 ∧ f ≠ 0 ∧ IsDivOf k F f (l • M) ∧ M ∉ Prin k F ∧
-      CartierInjectiveOnMultiples (k := k) q l M ∧ MultiplesNotDegreeTwoDifference (k := k) l M ∧ OrdIII (k := k) q l f
 
 def CartierOperatorExists₂ : Prop :=
   ∀ (k F : Type u) [Field k] [IsAlgClosed k] [CharP k q] [Field F] [Algebra k F],

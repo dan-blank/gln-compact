@@ -15,13 +15,7 @@ def GrdGauss (O : ValuationSubring k₁) (z : L) (W : ValuationSubring L) : Prop
     ∀ P : Polynomial k₁, (∀ i, P.coeff i ∈ O) → (∃ i, O.valuation (P.coeff i) = 1) →
       W.valuation (Polynomial.aeval z P) = 1
 
-def gaussIntegralFunctions (O : ValuationSubring k₁) (z : L) : Set L := {x | ∀ W, GrdGauss O z W → x ∈ W}
-
 def adjoinIntegralClosure (z : L) : Set L := {x | IsIntegral (Algebra.adjoin k₁ {z}) x}
-
-def gaussIntegralClosure (O : ValuationSubring k₁) (z : L) : Set L := adjoinIntegralClosure (k₁ := k₁) z ∩ gaussIntegralFunctions O z
-
-def gaussIntegralClosureInv (O : ValuationSubring k₁) (z : L) : Set L := adjoinIntegralClosure (k₁ := k₁) z⁻¹ ∩ gaussIntegralFunctions O z
 
 def GrdSet (p : ℕ) (z : L) : Prop :=
   IsAlgClosed k₁ ∧ p.Prime ∧ CharP k₁ p ∧
@@ -44,15 +38,5 @@ def GrdData : Prop :=
 
 def GrdAt (i : ι) (x : HPlace (IsLocalRing.ResidueField O) (Fb i)) (b : L) (c : O) : Prop :=
   ∃ h : b ∈ Wv i, x.1.valuation (res i ⟨b, h⟩ - algebraMap _ (Fb i) (IsLocalRing.residue O c)) < 1
-
-abbrev GrdPt := Σ i : ι, HPlace (IsLocalRing.ResidueField O) (Fb i)
-
-def GrdFin (P : GrdPt O Fb) : Prop := ∃ c, GrdAt O Wv Fb res P.1 P.2 z c
-
-def GrdSame (P Q : GrdPt O Fb) : Prop :=
-  (GrdFin O z Wv Fb res P ∧ GrdFin O z Wv Fb res Q ∧
-      ∀ b ∈ gaussIntegralClosure O z, ∃ c, GrdAt O Wv Fb res P.1 P.2 b c ∧ GrdAt O Wv Fb res Q.1 Q.2 b c) ∨
-    (¬ GrdFin O z Wv Fb res P ∧ ¬ GrdFin O z Wv Fb res Q ∧
-      ∀ b ∈ gaussIntegralClosureInv O z, ∃ c, GrdAt O Wv Fb res P.1 P.2 b c ∧ GrdAt O Wv Fb res Q.1 Q.2 b c)
 
 end Data

@@ -27,9 +27,6 @@ theorem chix_nsmul_left {y : T.M} (hy : y ∈ T.Λ) (n : ℕ) (X : T.M) :
   | succ n ih =>
     rw [succ_nsmul, bicharacter_add_left (T.Λ.nsmul_mem hy n) hy, ih, pow_succ]
 
-theorem tr_zero (n : ℕ) (A : T.M) : T.Tr n A (0 : T.M → Ω) = 0 := by
-  funext X; simp [ThetaVarietyData.Tr]
-
 end
 
 theorem tr_add_sec (hS0c : S0c) {p : ℕ} {K k Ω : Type} [Field K] [Field k] [Field Ω] [Algebra K k]

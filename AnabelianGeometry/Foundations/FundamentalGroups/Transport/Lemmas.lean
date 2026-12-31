@@ -18,37 +18,9 @@ def tT (hk : Compat thK thL) (hL : Compat thL th) (l : ℕ) {S : Set (HPlace k L
   (ifPreE thL.symm th.symm (compat_symm hL) (twT k L A l S)).symm.trans
     (IntermediateField.equivOfEq (unramifiedTower_transport_eq hk hL l hS)).toRingEquiv
 
-theorem tT_val (hk : Compat thK thL) (hL : Compat thL th) (l : ℕ) {S : Set (HPlace k L)}
-    {S' : Set (HPlace k' L')} (hS : PlaceSetsCorrespond thL S S') (y : twT k L A l S) :
-    ((tT hk hL l hS y : twT k' L' A' l S') : A') = th (y : A) := rfl
-
 theorem compat_tT (hk : Compat thK thL) (hL : Compat thL th) (l : ℕ) {S : Set (HPlace k L)}
     {S' : Set (HPlace k' L')} (hS : PlaceSetsCorrespond thL S S') : Compat thL (tT hk hL l hS) :=
   fun x => Subtype.ext (hL x)
-
-def deC (hk : Compat thK thL) (hL : Compat thL th) (l : ℕ) {S : Set (HPlace k L)}
-    {S' : Set (HPlace k' L')} (hS : PlaceSetsCorrespond thL S S') : towerGaloisGroup₂ k L A l S ≃* towerGaloisGroup₂ k' L' A' l S' :=
-  conjAutMulEquiv thL (tT hk hL l hS) (compat_tT hk hL l hS)
-
-theorem coe_towerConjugation_apply (hk : Compat thK thL) (hL : Compat thL th) (l : ℕ) {S : Set (HPlace k L)}
-    {S' : Set (HPlace k' L')} (hS : PlaceSetsCorrespond thL S S') (g : towerGaloisGroup₂ k L A l S) (y : twT k L A l S) :
-    ((deC hk hL l hS g (tT hk hL l hS y) : twT k' L' A' l S') : A') = th ((g y : twT k L A l S) : A) := by
-  rw [deC, conjAutMulEquiv_apply, RingEquiv.symm_apply_apply]; rfl
-
-theorem coe_towerConjugation_of_eq (hk : Compat thK thL) (hL : Compat thL th) (l : ℕ) {S : Set (HPlace k L)}
-    {S' : Set (HPlace k' L')} (hS : PlaceSetsCorrespond thL S S') (g : towerGaloisGroup₂ k L A l S)
-    (y : twT k L A l S) (y' : twT k' L' A' l S') (hy : (y' : A') = th (y : A)) :
-    ((deC hk hL l hS g y' : twT k' L' A' l S') : A') = th ((g y : twT k L A l S) : A) := by
-  have : y' = tT hk hL l hS y := Subtype.ext hy
-  rw [this, coe_towerConjugation_apply]
-
-theorem continuous_towerConjugation (hk : Compat thK thL) (hL : Compat thL th) (l : ℕ) {S : Set (HPlace k L)}
-    {S' : Set (HPlace k' L')} (hS : PlaceSetsCorrespond thL S S') : Continuous (deC hk hL l hS) :=
-  continuous_conjAutMulEquiv _ _ _
-
-theorem continuous_towerConjugation_symm (hk : Compat thK thL) (hL : Compat thL th) (l : ℕ) {S : Set (HPlace k L)}
-    {S' : Set (HPlace k' L')} (hS : PlaceSetsCorrespond thL S S') : Continuous (deC hk hL l hS).symm :=
-  continuous_conjAutMulEquiv_symm _ _ _
 
 section
 variable {l : ℕ} {S : Set (HPlace k L)} {S' : Set (HPlace k' L')}
@@ -62,12 +34,6 @@ theorem exists_related_towerPlace_right (hk : Compat thK thL) (W : towerPlace k 
     valuationSubringMap_spec tE W.1⟩
   have h1 := (valuationSubringMap_spec tE W.1 _).1 (W.2.2 (thK.symm c'))
   rwa [hc, hk, RingEquiv.apply_symm_apply] at h1
-
-include hc in
-theorem exists_related_towerPlace_left (hk : Compat thK thL) (W' : towerPlace k' L' A' l S') : ∃ W, PlR tE W W' := by
-  have hW : ∀ x, x ∈ valuationSubringMap tE.symm W'.1 ↔ tE x ∈ W'.1 := fun x => Iff.rfl
-  refine ⟨⟨valuationSubringMap tE.symm W'.1, fun h => W'.2.1 ((valuationSubring_eq_top_iff_of_mem_iff tE hW).1 h), fun c => ?_⟩, hW⟩
-  rw [hW, hc, hk]; exact W'.2.2 _
 
 theorem stab_map {W : towerPlace k L A l S} {W' : towerPlace k' L' A' l S'} (hR : PlR tE W W') :
     (twStab W).map (conjAutMulEquiv thL tE hc).toMonoidHom = twStab W' := by

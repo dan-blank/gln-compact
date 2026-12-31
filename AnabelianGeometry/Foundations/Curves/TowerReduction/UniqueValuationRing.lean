@@ -1,6 +1,7 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Curves.GoodReduction.AlmostEverywhere
-import AnabelianGeometry.Foundations.FundamentalGroups.TowerReduction.GaussRingUniqueExtension
+import AnabelianGeometry.Foundations.FundamentalGroups.TowerReduction.UnadjustedReductionSteps
+import AnabelianGeometry.Foundations.Assembly.GoodReduction.KummerTowerDown
 import AnabelianGeometry.Foundations.FundamentalGroups.TowerReduction.DirectedLayers
 import AnabelianGeometry.Foundations.FundamentalGroups.TowerReduction.InertiaAndParameters
 

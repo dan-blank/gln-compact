@@ -46,17 +46,6 @@ def absDegE (n : ℕ) : IntermediateField ka Om where
 theorem absDegE_mem {n : ℕ} {x : Om} : x ∈ absDegE ka Om n ↔ x ^ (Nat.card ka ^ n) = x :=
   Iff.rfl
 
-theorem absDegE_le {m n : ℕ} (h : m ∣ n) : absDegE ka Om m ≤ absDegE ka Om n := by
-  intro x hx
-  rw [absDegE_mem] at *
-  obtain ⟨k, rfl⟩ := h
-  have := Fintype.ofFinite ka
-  rw [← absDegFin_pow_eq] at *
-  rw [pow_mul]
-  induction k with
-  | zero => simp
-  | succ k ih => rw [pow_succ, AlgHom.mul_apply, hx, ih]
-
 end G
 end PadicSections
 

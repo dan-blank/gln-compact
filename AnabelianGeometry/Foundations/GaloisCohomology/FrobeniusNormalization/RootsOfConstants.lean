@@ -54,14 +54,6 @@ theorem constantAutPair_inv [Fact p.Prime] [CharP (Cl K) p] {si si' : Cl K → C
   rw [mul_inv_cancel₀ hx0, h.2.2.2.1] at e
   exact eq_inv_of_mul_eq_one_right e.symm
 
-theorem autK_map_zpow [Fact p.Prime] [CharP (Cl K) p] {si si' : Cl K → Cl K} (h : IsInverseConstantAutPair p si si')
-    {x : Cl K} (hx : x ∈ kSet (K := K) p) (hx0 : x ≠ 0) (n : ℤ) : si (x ^ n) = si x ^ n := by
-  rcases n with n | n
-  · simp only [Int.ofNat_eq_natCast, zpow_natCast]
-    exact TwistFrobeniusPower.autK_map_pow h hx n
-  · rw [zpow_negSucc, zpow_negSucc, constantAutPair_inv h (pow_of_mem_kSet p hx _) (pow_ne_zero _ hx0),
-      TwistFrobeniusPower.autK_map_pow h hx]
-
 theorem constantAutPair_inj [Fact p.Prime] {si si' : Cl K → Cl K} (h : IsInverseConstantAutPair p si si') {x y : Cl K}
     (hx : x ∈ kSet (K := K) p) (hy : y ∈ kSet (K := K) p) (e : si x = si y) : x = y := by
   rw [← (h.2.2.1 x hx).2, ← (h.2.2.1 y hy).2, e]

@@ -1,4 +1,4 @@
-import AnabelianGeometry.Foundations.LocalFields.LAdicLogarithm.Statement
+import Mathlib
 
 noncomputable section
 
@@ -52,30 +52,6 @@ section Gen
 variable {K : Type*} [NormedField K]
 
 def sq (l : ℕ) (x : K) (n : ℕ) : K := (x ^ (l ^ n) - 1) / (l : K) ^ n
-
-theorem sq_zero (l : ℕ) (x : K) : sq l x 0 = x - 1 := by simp [sq]
-
-theorem sq_mul (l : ℕ) (hl : (l : K) ≠ 0) (x y : K) (n : ℕ) :
-    sq l (x * y) n = sq l x n + sq l y n + sq l x n * (sq l y n * (l : K) ^ n) := by
-  have h : (l : K) ^ n ≠ 0 := pow_ne_zero _ hl
-  simp only [sq, mul_pow]
-  field_simp
-  ring
-
-theorem sq_add_tendsto (l : ℕ) (hl : (l : K) ≠ 0) (hl1 : ‖(l : K)‖ < 1) (x y L M : K)
-    (hx : Tendsto (sq l x) atTop (𝓝 L)) (hy : Tendsto (sq l y) atTop (𝓝 M)) :
-    Tendsto (sq l (x * y)) atTop (𝓝 (L + M)) := by
-  have h0 : Tendsto (fun n : ℕ => (l : K) ^ n) atTop (𝓝 0) :=
-    tendsto_pow_atTop_nhds_zero_of_norm_lt_one hl1
-  have := (hx.add hy).add (hx.mul (hy.mul h0))
-  simp only [mul_zero, add_zero] at this
-  refine this.congr' (Eventually.of_forall fun n => ?_)
-  exact (sq_mul l hl x y n).symm
-
-theorem sq_shift (l : ℕ) (x : K) (N m : ℕ) :
-    sq l x (m + N) = sq l (x ^ (l ^ N)) m / (l : K) ^ N := by
-  simp only [sq]
-  rw [← pow_mul, ← pow_add, add_comm N m, pow_add (l : K), div_div]
 
 end Gen
 

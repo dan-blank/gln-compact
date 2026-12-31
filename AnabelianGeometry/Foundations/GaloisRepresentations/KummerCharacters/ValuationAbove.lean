@@ -1,4 +1,8 @@
-import AnabelianGeometry.Foundations.GaloisRepresentations.KummerCharacters.RootsOfUnity
+import AnabelianGeometry.Foundations.FundamentalGroups.FixedRootCount.OpenSubgroupFiniteIndex
+import AnabelianGeometry.Foundations.Statements.Places.Basic
+import AnabelianGeometry.Foundations.ClassFieldTheory.ArtinSchreierCharacter.GaloisCharacter
+import AnabelianGeometry.Foundations.ClassFieldTheory.TameDescent.DegreeCharacter
+import AnabelianGeometry.Foundations.FundamentalGroups.HondaTateConverse.OrderAndResidue
 
 noncomputable section
 open scoped Classical

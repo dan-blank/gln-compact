@@ -28,11 +28,6 @@ def SystemKernel₂ {Rg L : Type} [CommRing Rg] [Field L] (φ : Rg →+* L) {I :
 def KernelTransporter {Rg L : Type} [CommRing Rg] [Field L] (φ : Rg →+* L) {IA IN IN' IA' IC : Type} [Fintype IA] [Fintype IN] [Fintype IN'] [Fintype IA']
     (Em : Set (IA → Rg)) (E' : Set (IN' → Rg)) (μ : IA → IN' → IC → Rg) (μ' : IN → IA' → IC → Rg) (s : IN → L) : Set (IA → L) :=
   {x | x ∈ SystemKernel₂ φ Em ∧ ∀ s' ∈ SystemKernel₂ φ E', ∃ x' : IA' → L, ∀ c, ∑ a, ∑ b, φ (μ a b c) * x a * s' b = ∑ a, ∑ b, φ (μ' a b c) * s a * x' b}
-def FirstSubringComap {l : ℕ} [Fact l.Prime] {k : FinitePadicSubfield l} {ρ : ℝ} {f r : ℕ} {R : Type} [NormedCommRing R] {P : HeightTwoPeriodRing k ρ f R} (S : Sv P r) : Subring (RationalSeriesSubring₂ S) :=
-  S.C.A.comap (RationalSeriesSubring₂ S).subtype
-def SecondSubringComap {l : ℕ} [Fact l.Prime] {k : FinitePadicSubfield l} {ρ : ℝ} {f r : ℕ} {R : Type} [NormedCommRing R] {P : HeightTwoPeriodRing k ρ f R} (S : Sv P r) : Subring (RationalSeriesSubring₂ S) :=
-  S.C.B.comap (RationalSeriesSubring₂ S).subtype
-
 def SyP_1 : Prop := ∀ (l f r : ℕ) [Fact l.Prime] (k : FinitePadicSubfield l) (ρ : ℝ) (R Ω κ : Type) [NormedCommRing R] [Field Ω] [Field κ] (P : HeightTwoPeriodRing k ρ f R) (b : ConstantFieldWithResidueMap l Ω κ)
     (S : Sv P r) (F : Type) [Field F] [Algebra Ω F] (M : GaussModel b F) (τ : Au l → ConstantPreservingAut₃ Ω F) (X : ModelInDiscsAtInfinity M τ S.C) (j : Fin (r + 1)),
   ∃ (Ph : Type) (_ : Field Ph) (π : RationalSeriesSubring₂ S →+* Ph), (∀ x, π x = 0 ↔ ∀ n, S.C.co x.1 j n = 0) ∧ (∀ x : RationalSeriesSubring₂ S, x.1 ∈ S.C.A → π x = 0 → x = 0) ∧
@@ -95,24 +90,6 @@ def PivotRowsOnDisc : Prop := ∀ (Ph L T : Type) [Field Ph] [Field L] (R1 : Typ
     ∀ t ∉ Z, (fun i => ev t (s₂ i)) ≠ 0 ∧ (fun i => ev t (s₂ i)) ∈ SystemKernel₂ (ev t) E2 ∧ (∀ i q, ev t (cd2 i q) ≠ 0) ∧
       (Submodule.span L (Set.range fun i q => ev t (cn2 i q) / ev t (cd2 i q)) : Set (IA → L)) = KernelTransporter (ev t) Em2 E2' μ2 μ2' (fun i => ev t (s₂ i))
 
-def KernelLineCoordinates : Prop := ∀ (l f r : ℕ) [Fact l.Prime] (k : FinitePadicSubfield l) (ρ : ℝ) (R Ω κ : Type) [NormedCommRing R] [Field Ω] [Field κ] (P : HeightTwoPeriodRing k ρ f R) (b : ConstantFieldWithResidueMap l Ω κ)
-    (S : Sv P r) (F : Type) [Field F] [Algebra Ω F] (M : GaussModel b F) (τ : Au l → ConstantPreservingAut₃ Ω F) (X : ModelInDiscsAtInfinity M τ S.C) (r' : ℕ) (S' : Sv P r') (F' : Type) [Field F'] [Algebra Ω F'] (M' : GaussModel b F') (τ' : Au l → ConstantPreservingAut₃ Ω F') (X' : ModelInDiscsAtInfinity M' τ' S'.C) (W : DoubleSeries S S') (d d' : ℕ) (t₁ : Fin (d + 1) → W.K) (t₂ : Fin (d' + 1) → W.K) u₁ u₂ ν, IsJoinedLineData W t₁ t₂ u₁ u₂ ν →
-  ∀ (j : Fin (r + 1)) (Ph : Type) [Field Ph] (π : RationalSeriesSubring₂ S →+* Ph), (∀ x, π x = 0 ↔ ∀ n, S.C.co x.1 j n = 0) →
-  ∀ (n n' m q q' : ℕ) (o : ℤ) (E1 E2 E1' E2' : Set (PoleGeneratorIndex S'.D q → RationalSeriesSubring₂ S)) (Em : Set (PoleGeneratorIndex S'.D m → RationalSeriesSubring₂ S))
-    (μ : PoleGeneratorIndex S'.D m → PoleGeneratorIndex S'.D q → PoleGeneratorIndex S'.D q' → RationalSeriesSubring₂ S) (μ' : PoleGeneratorIndex S'.D q → PoleGeneratorIndex S'.D q' → PoleGeneratorIndex S'.D q' → RationalSeriesSubring₂ S),
-  (∀ v : PoleGeneratorIndex S'.D q → RationalSeriesSubring₂ S, (∀ e ∈ E1, ∑ p, e p * v p = 0) ↔
-    IsTwistedSectionAtLevel W.C t₁ u₁ n (SeriesGeneratorCombination X' W q fun p => (v p).1) ∧ ∀ i < o, W.C.co (SeriesGeneratorCombination X' W q (fun p => (v p).1) * u₁) 0 i = 0) →
-  (∀ v : PoleGeneratorIndex S'.D q → RationalSeriesSubring₂ S, (∀ e ∈ E2, ∑ p, e p * v p = 0) ↔
-    IsTwistedSectionAtLevel W.C t₂ u₂ n (SeriesGeneratorCombination X' W q fun p => (v p).1) ∧ ∀ i < o, W.C.co (SeriesGeneratorCombination X' W q (fun p => (v p).1) * u₂) 0 i = 0) →
-  (∀ v : PoleGeneratorIndex S'.D q → RationalSeriesSubring₂ S, (∀ e ∈ E1', ∑ p, e p * v p = 0) ↔ IsTwistedSectionAtLevel W.C t₁ u₁ n' (SeriesGeneratorCombination X' W q fun p => (v p).1)) →
-  (∀ v : PoleGeneratorIndex S'.D q → RationalSeriesSubring₂ S, (∀ e ∈ E2', ∑ p, e p * v p = 0) ↔ IsTwistedSectionAtLevel W.C t₂ u₂ n' (SeriesGeneratorCombination X' W q fun p => (v p).1)) →
-  (∀ e ∈ E1 ∪ E1', ∀ p, (e p).1 ∈ S.C.A) → (∀ e ∈ E2 ∪ E2', ∀ p, (e p).1 ∈ S.C.B) →
-  (∀ v : PoleGeneratorIndex S'.D m → RationalSeriesSubring₂ S, (∀ e ∈ Em, ∑ p, e p * v p = 0) ↔ IsTwistedSectionAtLevel (d := 0) W.C 1 1 m (SeriesGeneratorCombination X' W m fun p => (v p).1)) →
-  (∀ a b, W.ψ (X'.ex (PoleGenerator X' m a)) * W.ψ (X'.ex (PoleGenerator X' q b)) = SeriesGeneratorCombination X' W q' fun c => (μ a b c).1) →
-  (∀ a b, W.ψ (X'.ex (PoleGenerator X' q a)) * W.ψ (X'.ex (PoleGenerator X' q' b)) = SeriesGeneratorCombination X' W q' fun c => (μ' a b c).1) →
-  ∀ s₁ : PoleGeneratorIndex S'.D q → RationalSeriesSubring₂ S, (fun p => π (s₁ p)) ≠ 0 → SystemKernel₂ π E1 = {w | ∃ a : Ph, w = a • fun p => π (s₁ p)} →
-  ∃ y : PoleGeneratorIndex S'.D q → Ph, y ≠ 0 ∧ SystemKernel₂ π E2 = {w | ∃ a : Ph, w = a • y} ∧
-    KernelTransporter π Em E1' μ μ' (fun p => π (s₁ p)) = KernelTransporter π Em E2' μ μ' y
 def GluedEntriesValues : Prop := ∀ (l f r : ℕ) [Fact l.Prime] (k : FinitePadicSubfield l) (ρ : ℝ) (R Ω κ : Type) [NormedCommRing R] [Field Ω] [Field κ] (P : HeightTwoPeriodRing k ρ f R) (b : ConstantFieldWithResidueMap l Ω κ)
     (S : Sv P r) (F : Type) [Field F] [Algebra Ω F] (M : GaussModel b F) (τ : Au l → ConstantPreservingAut₃ Ω F) (X : ModelInDiscsAtInfinity M τ S.C) (x0 x1 x2 x3 : S.K), x0 ∈ RationalOffDiscSubring S → x0 ≠ 0 → x1 ∈ RationalOffDiscSubring S → x2 ∈ RationalOnDiscSubring S → x3 ∈ RationalOnDiscSubring S → IsUnit x2 →
   x1 * x2 = x0 * x3 → ∃ (c : F) (Z : Set Ω), X.ex c * x2 = x3 ∧ Z.Finite ∧ ∀ j z, z ∉ Z → ‖b.j z‖ < 1 →

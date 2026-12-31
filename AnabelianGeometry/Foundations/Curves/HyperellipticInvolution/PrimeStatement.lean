@@ -41,9 +41,6 @@ def HyperellipticInvolutionExistsPrime : Prop :=
   ∃ ω : F ≃ₐ[k] F, (∀ σ : F ≃ₐ[k] F, σ.trans ω = ω.trans σ) ∧
     ∀ x ∈ AddCommGroup.primaryComponent (B.Pic k F) l, B.Pic.push (kaA ω) x = -x
 
-theorem involutionExistsPrime_of_involutionExists (h : NonHyperellipticDiagonalPair.HyperellipticInvolutionExists) : HyperellipticInvolutionExistsPrime := fun l _ k F _ _ _ hk hF g hg h2 D hD hL =>
-  h l k F hk hF g hg h2 D hD hL
-
 end HyperellipticInvolutionPush
 
 end PadicSections.G.Mv

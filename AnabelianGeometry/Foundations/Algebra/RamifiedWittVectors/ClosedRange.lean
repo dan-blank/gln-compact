@@ -39,17 +39,6 @@ theorem coeff_add_mul_pow [CharP S p] (r t : WittVector p S) (m i : ℕ) (hi : i
 
 variable [CharP R p] [PerfectRing R p] [CharP S p] [PerfectRing S p]
 
-theorem p_sat (f : R →+* S) (y : WittVector p S)
-    (h : y * (p : WittVector p S) ∈ Set.range (WittVector.map f)) :
-    y ∈ Set.range (WittVector.map f) := by
-  rw [range_iff] at h ⊢
-  intro n
-  obtain ⟨a, ha⟩ := h (n + 1)
-  rw [WittVector.mul_charP_coeff_succ] at ha
-  obtain ⟨b, hb⟩ := surjective_frobenius R p a
-  refine ⟨b, injective_frobenius S p ?_⟩
-  rw [frobenius_def, frobenius_def, ← map_pow, ← frobenius_def, hb, ha]
-
 omit [CharP R p] [PerfectRing R p] [PerfectRing S p] in
 theorem closed (f : R →+* S) (y : WittVector p S)
     (h : ∀ m : ℕ, ∃ r, (p : WittVector p S) ^ m ∣ y - WittVector.map f r) :

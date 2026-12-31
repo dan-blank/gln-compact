@@ -74,13 +74,6 @@ def PlaceDivisorFifthStatement : Prop :=
     ∀ X ∈ B.DegreeZeroDivisors Ω C.F, (C.fl X ≤ L ↔ ∃ y ∈ B.Prin Ω C.F, X + y ∈ G) ∧
       (C.fl X ≤ L → ∀ E : C.Dv, 0 ≤ E → E - C.nInf (C.rX X) - X ∈ B.Prin Ω C.F → E ∈ G)
 
-def SubspaceFieldOfDefinition : Prop :=
-  ∀ (K Ω : Type) [Field K] [Field Ω] [Algebra K Ω] (n : ℕ) (U : Submodule Ω (Fin n → Ω)),
-    ∃ S : Finset Ω,
-      (∀ L : IntermediateField K Ω,
-        U = Submodule.span Ω {x | x ∈ U ∧ ∀ i, x i ∈ L} ↔ (S : Set Ω) ⊆ (L : Set Ω)) ∧
-      ∀ σ : Ω ≃ₐ[K] Ω, (∀ x ∈ U, (fun i => σ (x i)) ∈ U) → ∀ a ∈ S, σ a = a
-
 def GenericValuesStatement : Prop :=
   ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
     [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModel →
@@ -294,16 +287,5 @@ def PlaceDivisorFunctionFieldClause : Prop :=
     CharP k p → B.IsFunField k Fk →
     B.IsGenus k Fk g → ∃ κ₀ : B.HDiv k Fk, κ₀.deg = (g : ℤ) - 1 ∧
       Module.finrank k (B.LSp (2 • κ₀)) = g
-
-def Mem : Prop :=
-  ∀ p : ℕ, p.Prime → ∃ (K k Ω : Type) (_ : Field K) (_ : Field k) (_ : Field Ω) (_ : Algebra K k)
-    (_ : Algebra k Ω) (_ : Algebra K Ω) (_ : IsScalarTower K k Ω), IsUniversalDomain p K k Ω ∧
-    ∃ T : ThetaVarietyData K Ω, T.IsThetaVariety p k 1
-
-def G1x : Prop :=
-  ∀ p : ℕ, p.Prime → ∃ (k Fk : Type) (_ : Field k) (_ : Field Fk) (_ : Algebra k Fk),
-    IsAlgClosed k ∧ CharP k p ∧ B.IsFunField k Fk ∧ B.IsGenus k Fk 1
-
-def MemOf : Prop := FunctionFieldBaseExtension → Jac → G1x → Mem
 
 end PadicSections.G.ThetaVarieties

@@ -40,13 +40,6 @@ theorem valuation_eq_uniformizer_zpow_functionDivisor (hF : B.IsFunField κ F) (
     (ht : B.IsUnif x t) : x.1.valuation G = x.1.valuation t ^ dvF κ G x :=
   isDivOf_functionDivisor_of_ne_zero hF hG x t ht
 
-theorem principalDivisor_apply_eq_of_valuation_eq (hF : B.IsFunField κ F) (x : B.HPlace κ F) {G g : F} (hG : G ≠ 0) (hg : g ≠ 0)
-    (h : x.1.valuation G = x.1.valuation g) : dvF κ G x = dvF κ g x := by
-  obtain ⟨t, ht⟩ := exists_isUnif_of_isFunField₃ hF x
-  have h1 := valuation_unif_pos_and_lt_one x ht
-  rw [valuation_eq_uniformizer_zpow_functionDivisor hF x hG ht, valuation_eq_uniformizer_zpow_functionDivisor hF x hg ht] at h
-  exact zpow_right_injective₀ h1.1 (ne_of_lt h1.2) h
-
 theorem functionDivisor_nonneg_iff_mem (hF : B.IsFunField κ F) (x : B.HPlace κ F) {G : F} (hG : G ≠ 0) :
     0 ≤ dvF κ G x ↔ G ∈ x.1 := by
   obtain ⟨t, ht⟩ := exists_isUnif_of_isFunField₃ hF x

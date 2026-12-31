@@ -1,7 +1,7 @@
 import Mathlib
 import ForMathlib.Compatibility.MemLp
 import AnabelianGeometry.Foundations.Valuations.GaussRing.ResidueRational
-import AnabelianGeometry.Foundations.FundamentalGroups.TowerReduction.OrbitSum
+import AnabelianGeometry.Foundations.Valuations.GaussRing.OfSpecialisationDatum
 import AnabelianGeometry.Foundations.FieldTheory.ConjugationContinuity.TowerGalois
 
 noncomputable section
@@ -53,12 +53,6 @@ theorem j_apply_jinv (P : Pre l a u) (ho : ∀ y : MarkedLineTower l (abar u a),
 theorem jinv_eq_of_j_eq (P : Pre l a u) (ho : ∀ y : MarkedLineTower l (abar u a), ∃ m, P.j m = y) {y : MarkedLineTower l (abar u a)}
     {m : IsLocalRing.ResidueField P.w} (h : P.j m = y) : residueEmbeddingPreimage P ho y = m :=
   P.j.injective ((j_apply_jinv P ho y).trans h.symm)
-
-theorem lift_w (P : Pre l a u) (ho : ∀ y : MarkedLineTower l (abar u a), ∃ m, P.j m = y) (y : MarkedLineTower l (abar u a)) :
-    ∃ x : P.w, P.j (IsLocalRing.residue P.w x) = y := by
-  obtain ⟨m, hm⟩ := ho y
-  obtain ⟨x, rfl⟩ := IsLocalRing.residue_surjective m
-  exact ⟨x, hm⟩
 
 def g (P : Pre l a u) (hk : Keep l P) (ho : ∀ y : MarkedLineTower l (abar u a), ∃ m, P.j m = y) (σ : MarkedLineGaloisGroup l a)
     (y : MarkedLineTower l (abar u a)) : AlgebraicClosure (RatFunc (ClosureResidueField u)) := P.j (sb P hk σ (residueEmbeddingPreimage P ho y))
@@ -143,106 +137,9 @@ def r (P : Pre l a u) (hk : Keep l P) (ho : ∀ y : MarkedLineTower l (abar u a)
     rw [AlgEquiv.mul_apply, coe_rA_apply, coe_rA_apply, g_eq P hk ho _ (j_apply_jinv P ho y), residueAction_mul,
       g_eq P hk ho σ (m := sb P hk τ (residueEmbeddingPreimage P ho y)) (by rw [coe_rA_apply, g])]
 
-theorem r_comp (P : Pre l a u) (hk : Keep l P) (ho : ∀ y : MarkedLineTower l (abar u a), ∃ m, P.j m = y) :
-    Comp l P hk (r P hk ho) := by
-  intro σ x hx y hy
-  show g P hk ho σ y = _
-  rw [g_eq P hk ho σ hy.symm, sb_apply_residue]; rfl
-
-set_option maxHeartbeats 800000 in
-theorem r_cont (P : Pre l a u) (hk : Keep l P) (ho : ∀ y : MarkedLineTower l (abar u a), ∃ m, P.j m = y) :
-    Continuous (r P hk ho) := by
-  apply continuous_of_continuousAt_one
-  rw [ContinuousAt, map_one]
-  intro s hs
-  obtain ⟨E, hE, hEs⟩ := (krullTopology_mem_nhds_one_iff _ _ s).1 hs
-  let b := Module.finBasis (RatFunc (ClosureResidueField u)) E
-  choose x hx using fun i => lift_w P ho ((b i : E) : MarkedLineTower l (abar u a))
-  let E' := IntermediateField.adjoin (RatFunc (HE.Cl K)) (Set.range fun i => ((x i : P.w) : MarkedLineTower l a))
-  have hE' : FiniteDimensional (RatFunc (HE.Cl K)) E' :=
-    IntermediateField.finiteDimensional_adjoin (fun z _ => Algebra.IsIntegral.isIntegral z)
-  refine Filter.mem_map.2 ((krullTopology_mem_nhds_one_iff _ _ _).2 ⟨E', hE', fun σ hσ => hEs ?_⟩)
-  have hσ' := (IntermediateField.mem_fixingSubgroup_iff E' σ).1 hσ
-  have hfix : ∀ i, r P hk ho σ ((b i : E) : MarkedLineTower l (abar u a)) = ((b i : E) : MarkedLineTower l (abar u a)) := by
-    intro i
-    apply Subtype.ext
-    show g P hk ho σ _ = _
-    rw [g_eq P hk ho σ (hx i), sb_apply_residue, ← hx i]
-    congr 2
-    exact Subtype.ext (hσ' _ (IntermediateField.subset_adjoin _ _ ⟨i, rfl⟩))
-  show r P hk ho σ ∈ E.fixingSubgroup
-  rw [IntermediateField.mem_fixingSubgroup_iff]
-  intro e he
-  have he' : e = ∑ i, (b.repr ⟨e, he⟩ i) • ((b i : E) : MarkedLineTower l (abar u a)) := by
-    have := congrArg E.val (b.sum_repr ⟨e, he⟩)
-    rw [map_sum] at this
-    simp only [map_smul] at this
-    exact this.symm
-  rw [he', map_sum]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [map_smul, hfix]
-
-theorem r_surj (P : Pre l a u) (hk : Keep l P) (ho : ∀ y : MarkedLineTower l (abar u a), ∃ m, P.j m = y)
-    {p : ℕ} (hp : p.Prime) (hpl : p ≠ l) (hl : l.Prime) (hc : CharP (ClosureResidueField u) p) :
-    Function.Surjective (r P hk ho) := by
-  have : T2Space (MarkedLineGaloisGroup l (abar u a)) := krullTopology_t2
-  have hcl : IsClosed (Set.range (r P hk ho)) := (isCompact_range (r_cont P hk ho)).isClosed
-  let H : ClosedSubgroup (MarkedLineGaloisGroup l (abar u a)) :=
-    { toSubgroup := (r P hk ho).range, isClosed' := by
-        show IsClosed ((r P hk ho).range : Set (MarkedLineGaloisGroup l (abar u a)))
-        rw [MonoidHom.coe_range]; exact hcl }
-  have hfix : IntermediateField.fixedField (H : Subgroup (MarkedLineGaloisGroup l (abar u a))) = ⊥ := by
-    rw [eq_bot_iff]
-    intro y hy
-    rw [IntermediateField.mem_fixedField_iff] at hy
-    obtain ⟨x, hx⟩ := lift_w P ho y
-    obtain ⟨N, e, σs, hdvd, -, hsum⟩ := orbitSumFixedPrimePowerCard_holds (HE.Cl K) (RatFunc (HE.Cl K))
-      (AlgebraicClosure (RatFunc (HE.Cl K))) l (ptS a) (x : MarkedLineTower l a) ⊤ (by rw [Subgroup.coe_top]; exact isOpen_univ)
-    have hs_mem : (∑ i, σs i (x : MarkedLineTower l a)) ∈ P.w := sum_mem (fun i _ => (hk _ _).2 x.2)
-    have hs_bot : (∑ i, σs i (x : MarkedLineTower l a)) ∈ (⊥ : IntermediateField (RatFunc (HE.Cl K)) (MarkedLineTower l a)) := by
-      rw [← InfiniteGalois.fixedField_fixingSubgroup ⊥, IntermediateField.fixingSubgroup_bot,
-        IntermediateField.mem_fixedField_iff]
-      intro τ _; exact hsum τ (Subgroup.mem_top τ)
-    obtain ⟨f, hf⟩ := IntermediateField.mem_bot.1 hs_bot
-    have hfO : f ∈ P.Ot := (mem_w_iff P f).1 (hf ▸ hs_mem)
-    obtain ⟨gq, hgq⟩ := exists_ratFunc_eq_j_residue P f hfO
-    have hw : (⟨algebraMap _ (MarkedLineTower l a) f, (mem_w_iff P f).2 hfO⟩ : P.w) = ∑ i, restrictToValuationRing P hk (σs i) x := by
-      apply Subtype.ext
-      rw [show ((∑ i, restrictToValuationRing P hk (σs i) x : P.w) : MarkedLineTower l a) = P.w.subtype (∑ i, restrictToValuationRing P hk (σs i) x) from rfl,
-        map_sum]
-      exact hf
-    have hi : ∀ i, P.j (IsLocalRing.residue P.w (restrictToValuationRing P hk (σs i) x)) = y := by
-      intro i
-      rw [← sb_apply_residue, ← g_eq P hk ho (σs i) hx]
-      exact congrArg Subtype.val (hy (r P hk ho (σs i)) ⟨σs i, rfl⟩)
-    rw [hw, map_sum, map_sum] at hgq
-    simp only [hi, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hgq
-    have hN0 : (N : AlgebraicClosure (RatFunc (ClosureResidueField u))) ≠ 0 := by
-      intro h0
-      obtain ⟨c, hc'⟩ := hdvd
-      have h1 : (((l ^ e : ℕ) : ClosureResidueField u)) = 0 := by
-        apply ((algebraMap (RatFunc (ClosureResidueField u)) (AlgebraicClosure (RatFunc (ClosureResidueField u)))).comp
-          (algebraMap (ClosureResidueField u) (RatFunc (ClosureResidueField u)))).injective
-        rw [map_natCast, map_zero, hc', Nat.cast_mul, h0, zero_mul]
-      have h2 : p ∣ l ^ e := (CharP.cast_eq_zero_iff (ClosureResidueField u) p _).1 h1
-      exact hpl ((Nat.prime_dvd_prime_iff_eq hp hl).1 (hp.dvd_of_dvd_pow h2))
-    refine IntermediateField.mem_bot.2 ⟨gq / N, Subtype.ext ?_⟩
-    show algebraMap (RatFunc (ClosureResidueField u)) (AlgebraicClosure (RatFunc (ClosureResidueField u))) (gq / N) = _
-    rw [map_div₀, map_natCast, ← hgq, mul_div_cancel_left₀ _ hN0]
-  have h := InfiniteGalois.fixingSubgroup_fixedField H
-  rw [hfix, IntermediateField.fixingSubgroup_bot] at h
-  intro τ
-  have hτ : τ ∈ (H : Subgroup (MarkedLineGaloisGroup l (abar u a))) := h ▸ Subgroup.mem_top τ
-  exact hτ
-
 end GaloisReductionSurjection
 
 open GaloisReductionSurjection
-
-theorem reductionContinuousSurjective_holds : ReductionContinuousSurjective := by
-  intro K _ p l n a u hl _ _ hu P hk ho
-  obtain ⟨_, hp, hpl, hc, -, -⟩ := hu
-  exact ⟨r P hk ho, r_cont P hk ho, r_surj P hk ho hp hpl hl hc, r_comp P hk ho⟩
 
 end G
 end PadicSections

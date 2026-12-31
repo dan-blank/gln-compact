@@ -34,20 +34,6 @@ def D6.LatticeApproximationDensity : Prop :=
 
 def D6.All : Prop := D.IsAdmissibleLatticeData ∧ D.Y2 ∧ D.G1 ∧ D.G2 ∧ D.LatticeHeightComparison ∧ D.LatticeApproximationDensity
 
-def D6.Out {E : Type} [Field E] [Algebra O E] (v : AddValuation E (WithTop ℚ)) (ρ : ℚ) (d : W → E)
-    (FF : D.H →ₗ[O] E) (C' : ℕ) : Prop :=
-  (∀ (s : D.H) (n : ℤ), s.1 ∈ D.B n → ValuationGeHeightMulRadius v ρ (n - C') (FF s)) ∧
-  (∀ (n : ℕ) γ (s : D.H), n ≤ D.dp γ + D.C → s.1 = D.g n γ → ValuationGeHeightMulRadius v ρ (8 / 5 * n - C') (FF s - d γ)) ∧
-  (∀ s : D.H, ∀ s' ∈ D.H', s.1 = D.x * s' → FF s = 0) ∧
-  ∀ (t : List (D.H × D.H)) (n : ℤ), mu (t.map fun s => (s.1.1, s.2.1)) ∈ D.B n →
-    ValuationGeHeightMulRadius v ρ (n - C') (t.map fun s => FF s.1 * FF s.2).sum
-
-def Loc6 : Prop := ∀ (O R W E : Type) [CommRing O] [CommRing R] [Algebra O R] [Field E] [Algebra O E]
-  (D : D6 O R W) (v : AddValuation E (WithTop ℚ)) (ρ : ℚ) (d : W → E) (C₂ : ℕ),
-  (∀ y : ℕ → E, (∀ n : ℚ, ∀ᶠ i in Filter.atTop, (n : WithTop ℚ) ≤ v (y (i + 1) - y i)) →
-    ∃ z, ∀ n : ℚ, ∀ᶠ i in Filter.atTop, (n : WithTop ℚ) ≤ v (y i - z)) →
-  D.All → D.ValuationValueCondition v ρ d C₂ → ∃ FF C', D.Out v ρ d FF C'
-
 end Loc
 end G
 end PadicSections

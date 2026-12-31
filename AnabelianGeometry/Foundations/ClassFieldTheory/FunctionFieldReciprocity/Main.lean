@@ -1,6 +1,0 @@
-import AnabelianGeometry.Foundations.ClassFieldTheory.FunctionFieldReciprocity.Conditional
-import AnabelianGeometry.Foundations.FieldTheory.Derivations.Integrality
-namespace PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory
-theorem ra_holds₂ : HeckeUnramifiedImpliesGaloisUnramified := ra_of_di fieldOfCoverExists_holds
-theorem reciprocity_holds : Rec := reciprocity_of_fieldOfCoverExists fieldOfCoverExists_holds
-end PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory

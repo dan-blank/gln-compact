@@ -65,9 +65,6 @@ def der {Ω : Type} [Field Ω] [Algebra Ω F] (hc : ∀ c : Ω, ∃ b : F, algeb
         rw [D_mul, hb, D_pow, mul_zero, add_zero] }
     (fun a b => by rw [LinearMap.coe_mk, AddHom.coe_mk, D_mul, smul_eq_mul, smul_eq_mul])
 
-theorem der_apply {Ω : Type} [Field Ω] [Algebra Ω F] (hc : ∀ c : Ω, ∃ b : F, algebraMap Ω F c = b ^ p)
-    (f : F) : der hPb hc f = D hPb f := rfl
-
 theorem der_tau {Ω : Type} [Field Ω] [Algebra Ω F] (hc : ∀ c : Ω, ∃ b : F, algebraMap Ω F c = b ^ p) :
     der hPb hc τ = 1 := D_tau hPb
 

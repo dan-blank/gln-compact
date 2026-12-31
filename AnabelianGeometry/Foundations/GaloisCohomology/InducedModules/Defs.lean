@@ -31,36 +31,5 @@ noncomputable def inducedFiberSum {G : Type} [Group G] {N'' N : Subgroup G} (_h 
     [AddCommGroup B] (φ : InducedCosetFunctions G N'' B) : InducedCosetFunctions G N B :=
   fun y => ∑ᶠ z : G ⧸ N'', if (QuotientGroup.mk (Quotient.out z) : G ⧸ N) = y then φ z else 0
 
-def shapiroMap {G : Type} [Group G] (N : Subgroup G) {B : Type} [AddCommGroup B]
-    (f : G → InducedCosetFunctions G N B) (g : G) : B :=
-  f g (QuotientGroup.mk 1)
-
-def ShapiroInjective : Prop :=
-  ∀ (G : Type) [Group G] (N : Subgroup G) [N.Normal] (B : Type) [AddCommGroup B]
-    (f : G → InducedCosetFunctions G N B),
-    IsCrossedHomThrough (MonoidHom.id G) f → (IsPrincipalCrossedHom (MonoidHom.id G) f ↔ ∀ h ∈ N, shapiroMap N f h = 0)
-
-def ShapiroSurjective : Prop :=
-  ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] (N : Subgroup G) [N.Normal]
-    [N.FiniteIndex] (B : Type) [AddCommGroup B] [TopologicalSpace B] [DiscreteTopology B]
-    (χ : N →* Multiplicative B),
-    ∃ f : G → InducedCosetFunctions G N B, IsCrossedHomThrough (MonoidHom.id G) f ∧
-      (∀ h : N, shapiroMap N f h = Multiplicative.toAdd (χ h)) ∧
-      (IsOpen (N : Set G) → Continuous (fun h : N => Multiplicative.toAdd (χ h)) → Continuous f)
-
-def ShapiroPrincipalAtIff : Prop :=
-  ∀ (G : Type) [Group G] (N : Subgroup G) [N.Normal] [N.FiniteIndex] (B : Type) [AddCommGroup B]
-    (f : G → InducedCosetFunctions G N B), IsCrossedHomThrough (MonoidHom.id G) f → ∀ x : G,
-    (IsPrincipalCrossedHomAt (MonoidHom.id G) f x ↔
-      ∀ (w : G) (k : ℤ), w * x ^ k * w⁻¹ ∈ N → shapiroMap N f (w * x ^ k * w⁻¹) = 0)
-
-def ShapiroFiberSumTransfer : Prop :=
-  ∀ (G : Type) [Group G] (N'' N : Subgroup G) [N''.Normal] [N.Normal] (hN : N'' ≤ N)
-    [(N''.subgroupOf N).FiniteIndex] (B : Type) [AddCommGroup B] (f : G → InducedCosetFunctions G N'' B),
-    IsCrossedHomThrough (MonoidHom.id G) f → ∀ χ : N''.subgroupOf N →* Multiplicative B,
-    (∀ k : N''.subgroupOf N, shapiroMap N'' f ((k : N) : G) = Multiplicative.toAdd (χ k)) →
-    ∀ h : N, shapiroMap N (fun g => inducedFiberSum hN (f g)) (h : G) =
-      Multiplicative.toAdd (MonoidHom.transfer χ h)
-
 end G
 end PadicSections

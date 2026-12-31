@@ -69,9 +69,6 @@ def algEquivFixedIntermediateField {L A : Type} [Field L] [Field A] [Algebra L A
     simp only [Set.mem_ofPred_eq] at *
     rw [map_inv₀, ha]
 
-theorem algEquivFixedIntermediateField_mem {L A : Type} [Field L] [Field A] [Algebra L A] (ρ : A ≃ₐ[L] A) (x : A) :
-    x ∈ algEquivFixedIntermediateField ρ ↔ ρ x = x := Iff.rfl
-
 end G
 end PadicSections
 

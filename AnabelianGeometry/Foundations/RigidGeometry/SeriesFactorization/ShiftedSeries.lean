@@ -55,25 +55,11 @@ end K1
 section K1b
 variable {r : ℕ} {S K : Type} [NormedField S] [NormedCommRing K] (L : Lr r S K)
 
-theorem shiftedDiscSeries_add (x y : K) (j : Fin (r + 1)) (M : ℕ) :
-    ShiftedDiscSeries L (x + y) j M = ShiftedDiscSeries L x j M + ShiftedDiscSeries L y j M := by
-  ext n; simp [ShiftedDiscSeries, map_add]
-
-theorem shiftedDiscSeries_sub (x y : K) (j : Fin (r + 1)) (M : ℕ) :
-    ShiftedDiscSeries L (x - y) j M = ShiftedDiscSeries L x j M - ShiftedDiscSeries L y j M := by
-  ext n; simp [ShiftedDiscSeries, map_sub]
-
-theorem laurent_coeff_const (s : S) (j : Fin (r + 1)) (i : ℤ) : L.co (L.c s) j i = if i = 0 then s else 0 := L.cs s j i
-
 theorem coeff_const_mul_shifted (s : S) (x : K) (j : Fin (r + 1)) (n : ℤ) : L.co (L.c s * x) j n = s * L.co x j n := by
   refine (L.mu (L.c s) x j n).unique ?_
   convert hasSum_single (f := fun i => L.co (L.c s) j i * L.co x j (n - i)) (0 : ℤ)
     (fun i hi => by rw [L.cs, if_neg hi, zero_mul]) using 1
   rw [L.cs, if_pos rfl, sub_zero]
-
-theorem shiftedSeries_const_mul (s : S) (x : K) (j : Fin (r + 1)) (M : ℕ) :
-    ShiftedDiscSeries L (L.c s * x) j M = PowerSeries.C s * ShiftedDiscSeries L x j M := by
-  ext n; simp [ShiftedDiscSeries, coeff_const_mul_shifted, PowerSeries.coeff_C_mul]
 
 theorem shiftedDiscSeries_const (s : S) (j : Fin (r + 1)) : ShiftedDiscSeries L (L.c s) j 0 = PowerSeries.C s := by
   ext n; simp only [ShiftedDiscSeries, PowerSeries.coeff_mk, L.cs, PowerSeries.coeff_C]

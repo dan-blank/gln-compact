@@ -42,21 +42,6 @@ theorem isAlgClosed : IsAlgClosed (HR.kF (K := K) p) := by
   rw [map_zero, ← hy, Polynomial.eval_map]
   exact (Polynomial.eval₂_at_apply (p := P) (HR.kF (K := K) p).subtype ⟨y, hmem⟩).symm
 
-theorem constantField_isAlgebraicOverFiniteField : PadicSections.V.IsAlgebraicOverFiniteField (HR.kF (K := K) p) := by
-  intro x
-  obtain ⟨n, hn, hx⟩ := (mem_constantField p).1 x.2
-  have hlt : 1 < p ^ n := Nat.one_lt_pow (by omega) (Fact.out : p.Prime).one_lt
-  refine ⟨Polynomial.X ^ (p ^ n) - Polynomial.X, ?_, ?_⟩
-  · apply Polynomial.monic_X_pow_sub
-    rw [Polynomial.degree_X]; exact_mod_cast hlt
-  · have hx' : x ^ (p ^ n) = x := Subtype.ext (by simpa using hx)
-    simp [hx']
-
-theorem l_ne {l : ℕ} (hl : l.Prime) (hlp : l ≠ p) : (l : HR.kF (K := K) p) ≠ 0 := by
-  intro h
-  rw [CharP.cast_eq_zero_iff _ p] at h
-  exact hlp ((Nat.prime_dvd_prime_iff_eq (Fact.out : p.Prime) hl).1 h).symm
-
 end ConstantFieldCharP
 end G
 end PadicSections

@@ -28,12 +28,6 @@ def Tr (nb : X → Finset X) (sc : X → X) (x : ℂ) : Prop :=
 
 end
 
-def InvariantAveragingProjection₂ : Prop := ∀ (G V : Type) [Group G] [AddCommGroup V] [Module ℂ V] (ρ : Representation ℂ G V)
-  (B : Subgroup G), ∃ (U : Submodule ℂ V) (π : V →ₗ[ℂ] V),
-    (∀ v, v ∈ U ↔ {w : V | ∃ b ∈ B, w = ρ b v}.Finite) ∧ ∀ v ∈ U,
-      (∀ b ∈ B, ρ b (π v) = π v) ∧ ((∀ b ∈ B, ρ b v = v) → π v = v) ∧
-      ∀ a ∈ Subgroup.normalizer (B : Set G), π (ρ a v) = ρ a (π v)
-
 def A4 : Prop := ∀ (G X V : Type) [Group G] [MulAction G X] [AddCommGroup V] [Module ℂ V]
   (ρ : Representation ℂ G V) (f : X → V) (nb : X → Finset X) (sc : X → X) (x : ℂ),
   Tr ρ f nb sc x → ∀ L : X, ∀ L' ∈ nb L, ∀ a : G, a • L = L → a • L' = L' →
@@ -46,9 +40,6 @@ def A6 : Prop := ∀ (G X V : Type) [Group G] [MulAction G X] [AddCommGroup V] [
     ∀ y : V, (∀ n, ∀ a ∈ TranslateFixingStabilizer ρ f (c n), ρ a y = y) → y = 0) →
   ∀ (g g' : G) (L : X), ∀ A ∈ nb L, ∀ B ∈ nb L, fg ρ f g L = fg ρ f g' L →
     fg ρ f g A = fg ρ f g' A → fg ρ f g B = fg ρ f g' B
-
-def AveragingFirstImplication : Prop := InvariantAveragingProjection₂ → A4
-def AveragingSecondImplication : Prop := InvariantAveragingProjection₂ → A4 → A6
 
 end LatticeNeighbourCongruence
 end G

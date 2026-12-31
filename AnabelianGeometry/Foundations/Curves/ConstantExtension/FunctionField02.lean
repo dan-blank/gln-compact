@@ -9,19 +9,6 @@ open B HR AffineCurveCorrespondences PuncturedLineSections Sa Classical
 
 noncomputable section
 
-theorem exists_isSeparable_pow_char_pow₂ {K : Type} [Field K] (p : ℕ) [Fact p.Prime] [CharP K p] (X : Cv K)
-    (r : HE.Cl K) : ∃ j : ℕ, IsSeparable X.F (r ^ p ^ j) := by
-  have hp : p.Prime := Fact.out
-  haveI : Algebra.IsAlgebraic X.F (HE.Cl K) :=
-    ⟨fun a => (Algebra.IsAlgebraic.isAlgebraic (R := K) a).tower_top X.F⟩
-  haveI : CharP (separableClosure X.F (HE.Cl K)) p :=
-    charP_of_injective_algebraMap (algebraMap K (separableClosure X.F (HE.Cl K))).injective p
-  haveI : ExpChar (separableClosure X.F (HE.Cl K)) p := ExpChar.prime hp
-  obtain ⟨j, y, hy⟩ := IsPurelyInseparable.pow_mem (separableClosure X.F (HE.Cl K)) p r
-  refine ⟨j, ?_⟩
-  have := mem_separableClosure_iff.1 y.2
-  rwa [show (y : HE.Cl K) = r ^ p ^ j from hy] at this
-
 theorem apply_algebraMap_eq_on_adjoin_simple {K : Type} [Field K] (p : ℕ) (X : Cv K) (s : HE.Cl K)
     (σ : HE.Cl K ≃ₐ[AdjoinOverConstants p X ∅] HE.Cl K) (hs : σ s = s)
     (x : IntermediateField.adjoin (AdjoinOverConstants p X ∅) ({s} : Set (HE.Cl K))) :

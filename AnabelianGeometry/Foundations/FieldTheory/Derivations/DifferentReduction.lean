@@ -67,5 +67,4 @@ theorem df_of_e1_of_di_of_dd (h1 : E1) (hI : FieldOfCoverExists) (hD : DD) : Dif
       omega
     · rw [v2, map_mul, map_pow]
       exact (mul_le_of_le_one_right' (hi _ hu v.le)).trans_lt (pow_lt_pow_right_of_lt_one₀ h0 hτ.2.1 (Nat.lt_succ_self m))
-theorem differentImplication_holds : PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory.DifferentImplication := fun a b c => ⟨df_of_e1_of_di_of_dd a b c, ArtinSchreierExistence₃.has c⟩
 end PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory

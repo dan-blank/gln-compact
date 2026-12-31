@@ -28,26 +28,6 @@ def IsLayerKummerCharacter {k L A : Type} [Field k] [Field L] [Algebra k L] [Fie
     (g : towerGaloisGroup₂ k L A l S) y =
       algebraMap L _ (algebraMap k L (z c)) ^ (Multiplicative.toAdd (ch g)).val * y
 
-def TowerKummerTheoryAllProducts : Prop :=
-  ∀ (k L A : Type) [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A] (l : ℕ)
-    (S : Set (HPlace k L)), twBase k L A l → ∀ z : ℕ → k, twRoots k l z →
-    ∀ H : Subgroup (towerGaloisGroup₂ k L A l S), IsOpen (H : Set (towerGaloisGroup₂ k L A l S)) → ∀ c : ℕ,
-      letI := layerConstantAlgebra H
-      (∀ f ∈ twUSet k (towerLayerField H) (layerPlaces₂ H) (l ^ c), ∃ y : twT k L A l S,
-        y ^ (l ^ c) = ((f : towerLayerField H) : twT k L A l S)) ∧
-      (∀ ch : H →* Multiplicative (ZMod (l ^ c)), IsOpen (ch.ker : Set H) →
-        ∃ f ∈ twUSet k (towerLayerField H) (layerPlaces₂ H) (l ^ c), IsLayerKummerCharacter z c H f ch) ∧
-      (∀ f ∈ twUSet k (towerLayerField H) (layerPlaces₂ H) (l ^ c),
-        (IsLayerKummerCharacter z c H f 1 ↔ f ∈ twPow (towerLayerField H) (l ^ c))) ∧
-      (∀ f ∈ twUSet k (towerLayerField H) (layerPlaces₂ H) (l ^ c), ∃ ch : H →* Multiplicative (ZMod (l ^ c)),
-        IsOpen (ch.ker : Set H) ∧ IsLayerKummerCharacter z c H f ch) ∧
-      (∀ f g : towerLayerField H, ∀ ch ch', IsLayerKummerCharacter z c H f ch → IsLayerKummerCharacter z c H g ch' →
-        IsLayerKummerCharacter z c H (f * g) (ch * ch')) ∧
-      ∀ f ∈ twUSet k (towerLayerField H) (layerPlaces₂ H) (l ^ c), ∀ ch, IsLayerKummerCharacter z c H f ch →
-        ∀ (W : towerPlace k L A l S) (si : towerGaloisGroup₂ k L A l S), twCan z W si →
-        ∀ V : HPlace k (towerLayerField H), W.1.comap (algebraMap (towerLayerField H) (twT k L A l S)) = V.1 →
-          sdEval H ch (placeElement₂ H si 1) = ((PadicSections.K.HyperellipticPrincipalDivisors.ordAt ((f : towerLayerField H)) V : ℤ) : ZMod (l ^ c))
-
 def LayerTowerEqTower : Prop :=
   ∀ (k L A : Type) [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A] (l : ℕ)
     (S : Set (HPlace k L)), twBase k L A l →
@@ -79,15 +59,6 @@ def CanonicalGeneratorConj : Prop :=
     (S : Set (HPlace k L)), twBase k L A l → ∀ z : ℕ → k, twRoots k l z →
     ∀ (W W' : towerPlace k L A l S) (g si : towerGaloisGroup₂ k L A l S), (∀ a, a ∈ W'.1 ↔ g.symm a ∈ W.1) →
       twCan z W si → twCan z W' (g * si * g⁻¹)
-
-def GenusTwoLeAscends : Prop :=
-  ∀ (k L A : Type) [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A] (l : ℕ)
-    (S : Set (HPlace k L)), twTowHyp k L A l S →
-    ∀ H H' : Subgroup (towerGaloisGroup₂ k L A l S), IsOpen (H : Set (towerGaloisGroup₂ k L A l S)) → H' ≤ H →
-      IsOpen (H' : Set (towerGaloisGroup₂ k L A l S)) →
-      letI := layerConstantAlgebra H
-      letI := layerConstantAlgebra H'
-      GenusGeTwo k (towerLayerField H) → GenusGeTwo k (towerLayerField H')
 
 end G
 end PadicSections

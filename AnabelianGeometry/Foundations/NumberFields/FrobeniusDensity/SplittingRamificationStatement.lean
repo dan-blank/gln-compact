@@ -23,11 +23,5 @@ def Nf0Spl : Prop :=
     (∀ w : ValuationSubring (HE.Cl K), w ≠ ⊤ → HE.below w ∉ T → ∀ g ∈ H0,
       Nf0Spl.FrobRel H0 g w → g ∈ H1) → H0 ≤ H1
 
-def Nf0Ram : Prop :=
-  ∀ (K : Type) [Field K] [NumberField K] (N : Subgroup (HE.GK K)),
-    IsOpen (N : Set (HE.GK K)) → N.Normal →
-    ∃ T : Set (ValuationSubring K), T.Finite ∧
-      ∀ w : ValuationSubring (HE.Cl K), w ≠ ⊤ → HE.below w ∉ T → ∀ g, HE.InertAt g w → g ∈ N
-
 end G
 end PadicSections

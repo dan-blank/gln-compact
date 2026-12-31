@@ -56,12 +56,6 @@ def reducedPlace (hF : B.IsFunField κ F) (hL : B.IsFunField k L) (htr : Algebra
     rw [hcomp, ConstantResidueValue.placeValue_algebraMap₅]
     exact ⟨x.2.1 _, hk c⟩, reducedPlace_ne_top hF hL htr hcomp w hw hk x⟩
 
-theorem reducedPlace_mem (hF : B.IsFunField κ F) (hL : B.IsFunField k L) (htr : Algebra.trdeg k κ = 1)
-    (hcomp : ∀ a, algebraMap L F (algebraMap k L a) = algebraMap κ F (algebraMap k κ a))
-    (w : ValuationSubring κ) (hw : w ≠ ⊤) (hk : ∀ c : k, algebraMap k κ c ∈ w) (x : B.HPlace κ F)
-    (f : L) : f ∈ (reducedPlace hF hL htr hcomp w hw hk x).1 ↔
-      algebraMap L F f ∈ x.1 ∧ vl x (algebraMap L F f) ∈ w := Iff.rfl
-
 end
 
 end FunctionFieldLFunctionRoots₂

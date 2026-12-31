@@ -39,17 +39,6 @@ theorem valuation_sub_algebraMap_pos (Q : HPlace k F) {t : F} (ht : Transcendent
   rw [h]
   exact isAlgebraic_algebraMap a
 
-theorem aeval_div_mem_iff_rootMultiplicity_le (Q : HPlace k F) {t : F} (ht : Transcendental k t) {a : k}
-    (ha : Q.1.valuation (t - algebraMap k F a) < 1) (r s : k[X]) (hs : s ≠ 0) :
-    aeval t r / aeval t s ∈ Q.1 ↔ (r = 0 ∨ rootMultiplicity a s ≤ rootMultiplicity a r) := by
-  by_cases hr : r = 0
-  · subst hr; simp
-  have h0 := valuation_sub_algebraMap_pos Q ht (a := a)
-  have hsv : 0 < Q.1.valuation (t - algebraMap k F a) ^ rootMultiplicity a s := pow_pos h0 _
-  rw [← Q.1.valuation_le_one_iff, valuation_aeval_div_eq_pow_rootMultiplicity Q ha r s hr hs, div_le_iff₀ hsv, one_mul,
-    pow_le_pow_iff_right_of_lt_one₀ h0 ha]
-  simp [hr]
-
 theorem valuation_le_valuation_sub_of_mem_adjoin (Q : HPlace k F) {t : F} (ht : Transcendental k t) {a : k}
     (ha : Q.1.valuation (t - algebraMap k F a) < 1) (y : F)
     (hy : y ∈ IntermediateField.adjoin k ({t} : Set F)) (hy1 : Q.1.valuation y < 1) :

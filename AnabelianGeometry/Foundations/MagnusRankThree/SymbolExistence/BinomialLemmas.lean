@@ -52,46 +52,11 @@ theorem pow_zero_of {A : Type} [CommRing A] {p N : ℕ} (hN : (p : A) ^ N = 0) (
     (p : A) ^ k = 0 := by
   rw [← Nat.add_sub_cancel' hk, pow_add, hN, zero_mul]
 
-theorem pow_lin {A : Type} [CommRing A] {p : ℕ} (hp : p.Prime) (hp3 : 3 ≤ p) {w m N : ℕ}
-    (hw : 1 ≤ w) (hwm : w ≤ m) (hN : (p : A) ^ N = 0) (hN1 : N ≤ m + w) (hN2 : N ≤ 2 * m)
-    (Y : A) (q : ℕ) :
-    (1 + (p : A) ^ w * Y) ^ (p ^ (m - w) * q) = 1 + (q : A) * (p : A) ^ m * Y := by
-  obtain ⟨Z, hZ⟩ := exists_one_add_pow_mul_pow_prime_pow_eq hp hp3 hw Y (m - w)
-  have e : (1 + (p : A) ^ w * Y) ^ (p ^ (m - w)) = 1 + (p : A) ^ m * Y := by
-    rw [hZ, show w + (m - w) = m by omega, show 2 * w + (m - w) = m + w by omega,
-      pow_zero_of hN (m + w) hN1]
-    ring
-  rw [pow_mul, e]
-  have h2 : (p : A) ^ m * (p : A) ^ m = 0 := by rw [← pow_add]; exact pow_zero_of hN _ (by omega)
-  induction q with
-  | zero => simp
-  | succ q ih =>
-    rw [pow_succ, ih]
-    push_cast
-    linear_combination ((q : A) * Y ^ 2) * h2
-
 theorem pow_one_eq {A : Type} [CommRing A] {p : ℕ} (hp : p.Prime) (hp3 : 3 ≤ p) {w N : ℕ}
     (hw : 1 ≤ w) (hN : (p : A) ^ N = 0) (Y : A) : (1 + (p : A) ^ w * Y) ^ (p ^ N) = 1 := by
   obtain ⟨Z, hZ⟩ := exists_one_add_pow_mul_pow_prime_pow_eq hp hp3 hw Y N
   rw [hZ, pow_zero_of hN (w + N) (by omega), pow_zero_of hN (2 * w + N) (by omega)]
   ring
-
-theorem prod_lin {A : Type} [CommRing A] {ι : Type} (s : Finset ι) (c : A) (hc : c * c = 0)
-    (y : ι → A) : ∏ i ∈ s, (1 + c * y i) = 1 + c * ∑ i ∈ s, y i := by
-  classical
-  refine Finset.induction_on s (by simp) ?_
-  intro i s hi ih
-  rw [Finset.prod_insert hi, Finset.sum_insert hi, ih]
-  linear_combination (y i * ∑ j ∈ s, y j) * hc
-
-theorem pow_sq0 {A : Type} [CommRing A] (e : A) (he : e * e = 0) (k : ℕ) :
-    (1 + e) ^ k = 1 + (k : A) * e := by
-  induction k with
-  | zero => simp
-  | succ k ih =>
-    rw [pow_succ, ih]
-    push_cast
-    linear_combination (k : A) * he
 
 end SquareZeroPowers
 end MagnusRankThree

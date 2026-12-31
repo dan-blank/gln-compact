@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.AbelianVarieties.LogarithmicDifferentialPTorsion.ClosedFieldReduction
+import AnabelianGeometry.Foundations.AbelianVarieties.ThetaValues.Statement
 
 noncomputable section
 

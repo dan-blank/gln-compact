@@ -76,9 +76,6 @@ theorem iff_div {a ζ : T} (hζ : W.valuation ζ = 1) :
   have : a / ζ - 1 = (a - ζ) / ζ := by field_simp
   rw [this, map_div₀, hζ, div_one]
 
-theorem valuation_lt_one_of_le₂ {x y : T} (h : W.valuation x ≤ W.valuation y) (hy : W.valuation y < 1) :
-    W.valuation x < 1 := lt_of_le_of_lt h hy
-
 end
 
 end G

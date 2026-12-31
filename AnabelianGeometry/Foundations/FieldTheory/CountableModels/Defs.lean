@@ -11,17 +11,6 @@ namespace CountableModels
 
 open B FrattiniFrame LabelledGroupData UltralimitFunctionField LevelPointProjections
 
-def MarkedPlacesAuxiliaryStatement : Prop :=
-  ∀ (K L : Type) [Field K] [Field L] [Algebra K L], IsAlgClosed K → IsFunField K L →
-    ∀ (T : Set (HPlace K L)), T.Finite → ∀ (Y : Set K), Y.Countable →
-    ∃ cl : Finset (HPlace K L) → Set (HPlace K L), (∀ s, (cl s).Countable) ∧
-      ∀ z : ℕ → HPlace K L, Function.Injective z → (∀ N, z N ∉ T) →
-        (open Classical in ∀ N, cl ((Finset.range N).image z) ⊆ T ∪ Set.range z) →
-        ∃ (k1 F1 : Type) (_ : Field k1) (_ : Field F1) (_ : Algebra k1 K) (_ : Algebra k1 F1)
-          (_ : Algebra F1 L) (_ : Algebra k1 L) (_ : IsScalarTower k1 K L) (_ : IsScalarTower k1 F1 L),
-          IsModel k1 K F1 L ∧ Countable k1 ∧ Y ⊆ Set.range (algebraMap k1 K) ∧
-            ∀ V : HPlace K L, ¬ Off (F1 := F1) V ↔ V ∈ T ∪ Set.range z
-
 structure Mod (K L A : Type) [Field K] [Field L] [Algebra K L] [Field A] [Algebra L A] where
   k1 : Type
   L1 : Type

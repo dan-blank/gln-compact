@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.AbelianVarieties.CubicThetaCoordinates.PointFieldFixed
+import AnabelianGeometry.Foundations.AbelianVarieties.CubicThetaCoordinates.FixedField
 import AnabelianGeometry.Foundations.AbelianVarieties.GeneratingCurves.FiniteGeneration
 import AnabelianGeometry.Foundations.Curves.AutomorphismAction.Values
 

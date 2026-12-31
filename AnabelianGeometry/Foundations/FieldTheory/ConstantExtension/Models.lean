@@ -77,17 +77,6 @@ def C4 : Prop :=
       c = QuotientAddGroup.mk (D.mapDomain (galoisActPlace σ hσ))}.Finite →
     ∃ D1 : HDiv k1 F1, D - D1.mapDomain e ∈ Prin KK F
 
-def C6 : Prop :=
-  ∀ (k1' KK' F1' F' : Type) [Field k1'] [Field KK'] [Field F1'] [Field F']
-    [Algebra k1' KK'] [Algebra k1' F1'] [Algebra KK' F'] [Algebra F1' F'] [Algebra k1' F']
-    [IsScalarTower k1' KK' F'] [IsScalarTower k1' F1' F'],
-    IsModel k1 KK F1 F → IsModel k1' KK' F1' F' → Countable k1 → Countable k1' →
-    Uncountable KK → Cardinal.mk KK = Cardinal.mk KK' →
-    ∀ th1 : F1 ≃+* F1',
-      Set.range (fun c : k1 => th1 (algebraMap k1 F1 c)) = Set.range (algebraMap k1' F1') →
-      ∃ th : F ≃+* F', (∀ a : F1, th (algebraMap F1 F a) = algebraMap F1' F' (th1 a)) ∧
-        Set.range (fun c : KK => th (algebraMap KK F c)) = Set.range (algebraMap KK' F')
-
 end UltralimitFunctionField
 end G
 end PadicSections

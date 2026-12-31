@@ -1,5 +1,7 @@
 import Mathlib
-import AnabelianGeometry.Foundations.AbelianVarieties.TorsionZeroCount.FunctionFieldExtension
+import AnabelianGeometry.Foundations.Curves.FrobeniusTwists.FiniteExtension
+import AnabelianGeometry.Foundations.FundamentalGroups.Specialization.FunctionFieldFinite
+import AnabelianGeometry.Foundations.AbelianVarieties.TorsionZeroCount.Separability
 
 noncomputable section
 
@@ -30,21 +32,6 @@ theorem alg_of_mem (E₁ : IntermediateField k Ω) (hE₁ : B.IsFunField k E₁)
     ext a; rfl
   have := IsAlgebraic.ringHom_of_comp_eq e (f : E₁ →+* Ω) (halg.isAlgebraic ⟨c, hc⟩) e.injective he
   exact this
-
-theorem alg_of_int (E₁ : IntermediateField k Ω) (hE₁ : B.IsFunField k E₁) {τ : Ω} (hτE₁ : τ ∈ E₁)
-    (hτ : Transcendental k τ) {a : Ω} (ha : IsIntegral E₁ a) : IsAlgebraic (adjoin k {τ}) a := by
-  have hle : adjoin k {τ} ≤ E₁ := (adjoin_simple_le_iff).2 hτE₁
-  let E₂ := extendScalars hle
-  haveI : Algebra.IsAlgebraic (adjoin k {τ}) E₂ := by
-    refine ⟨fun c => ?_⟩
-    have h1 := alg_of_mem E₁ hE₁ hτE₁ hτ c.2
-    exact (isAlgebraic_algebraMap_iff (algebraMap E₂ Ω).injective).1 h1
-  have h2 : IsAlgebraic E₂ a := by
-    let e0 : E₁ ≃+* E₂ := RingEquiv.refl _
-    have he0 : (algebraMap E₂ Ω).comp (e0 : E₁ →+* E₂) = (RingHom.id Ω).comp (algebraMap E₁ Ω) := by
-      ext; rfl
-    exact IsAlgebraic.ringHom_of_comp_eq e0 (RingHom.id Ω) ha.isAlgebraic e0.injective he0
-  exact h2.restrictScalars (adjoin k {τ})
 
 end AlgebraicOfIntegral
 

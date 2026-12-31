@@ -178,10 +178,6 @@ theorem torus_power_add (π : Kˣ) (x y : Fin a → ℤ) : Lo.pw π (x + y) = Lo
   ext1
   simp [Lo.pw, Matrix.diagonal_mul_diagonal, zpow_add₀]
 
-theorem torusPow_zero (π : Kˣ) : Lo.pw π (0 : Fin a → ℤ) = 1 := by
-  ext1
-  simp [Lo.pw]
-
 theorem upperLeftEmbedding_torus_power (b : ℕ) (π : Kˣ) (x : Fin a → ℤ) : UpperLeftEmbedding b (Lo.pw π x) = Lo.pw π (Fin.append x 0) := by
   ext i j
   rw [upperLeftEmbedding_apply]

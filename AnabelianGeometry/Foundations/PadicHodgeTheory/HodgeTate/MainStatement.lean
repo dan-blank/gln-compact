@@ -106,7 +106,6 @@ def HilbertGaloisRepExists : Prop := ∀ (l : ℕ) [Fact l.Prime] (j : Qc →+* 
             ∃ y ≠ 0, D.IsPeriodRow (fun σ => η σ • ρ (ProLSectionsOverRationals.rs ι σ)) ((c * j la ^ i) • 1) y
 section H
 variable {l : ℕ} [Fact l.Prime]
-def jc (j : Qc →+* PadicAlgCl l) : Qc →+* ℂ_[l] := (algebraMap (PadicAlgCl l) ℂ_[l]).comp j
 def ct {F : Type} [Field F] (N : ℕ) (a : 𝓞 F → Qc) : 𝓞 F → Qc := fun ν => if (N : 𝓞 F) ∣ ν - 1 then a ν else 0
 def HasPartialWeightOneForm (j : Qc →+* ℂ_[l]) (ι : HE.Cl ℚ →+* ℂ_[l]) (W : Subgroup AbsoluteGaloisGroupRat₄) (r : AbsoluteGaloisGroupRat₄ → M2 l) : Prop :=
   ∃ (_ : NumberField (Fx W)) (V : HilbertQuasimodularForms.T (Fx W) → ℤ) (τ₀ : HilbertQuasimodularForms.T (Fx W)) (N M : ℕ) (a : 𝓞 (Fx W) → Qc) (k : FinitePadicSubfield l)
@@ -116,21 +115,5 @@ def HasPartialWeightOneForm (j : Qc →+* ℂ_[l]) (ι : HE.Cl ℚ →+* ℂ_[l]
 def IsStronglyIrreducible₂ (r : AbsoluteGaloisGroupRat₄ → M2 l) : Prop := ∀ W : Subgroup AbsoluteGaloisGroupRat₄, IsOpen (W : Set AbsoluteGaloisGroupRat₄) → HasNoInvariantLine W r
 def IsProjectivelyTrivial (U : Au l → M2 l) : Prop := ∃ B : M2 l, IsUnit B ∧ HoldsOnOpenSubgroup₂ fun σ => ∃ c : ℂ_[l], U σ * B.map σ = c • B
 end H
-def NodeRepresentationStatement : Prop := ∀ (l : ℕ) [Fact l.Prime] (E : PruferCharEmbedding l) (ι : HE.Cl ℚ →+* ℂ_[l]) e (X : F4 E e) U, ProLSectionsOverRationals.IsOddPrimeMatrixDatum ι X U → ∀ S s x, ProLSectionsOverRationals.IsUnramifiedWithFrobeniusPoints S s → ¬ Wall x →
-  sm x < 1 ∨ 2 < sm x → ∃ W r j, CyclicCoverCharacterSums.LiftsProjectiveActionAtNode U s x W r ∧ PadicProModularity.IsEisensteinTraceRep l W S r ∧ ∀ W' ≤ W, ∀ [NumberField (Fx W')], TwoAdicTraceWeights.IsOpenContainingConjugations W' →
-    ∃ (V : HilbertQuasimodularForms.T (Fx W') → ℤ) (τ₀ : _) (N₀ : ℕ), MultivariableSenOperator V ∧ V τ₀ = 1 ∧ InducesRealEmbedding (jc j) ι W' τ₀ ∧ N₀ ≠ 0 ∧
-      ∀ N ≠ 0, N₀ ∣ N → ∀ y, PadicProModularity.IsNormMultiplicativeIdealSystem W' N y → PadicProModularity.IdealSystemTraceCondition l W W' r N y → ∃ a, PadicProModularity.IsSupportedCoefficientFamily l j W' N y V ⊤ 1 a
-def RayClassSubgroupExists : Prop := ∀ (W : Subgroup AbsoluteGaloisGroupRat₄) [NumberField (Fx W)] (N : ℕ), TwoAdicTraceWeights.IsOpenContainingConjugations W → N ≠ 0 → ∃ (W₁ : Subgroup AbsoluteGaloisGroupRat₄) (b : ℕ), W₁ ≤ W ∧
-  IsOpen (W₁ : Set AbsoluteGaloisGroupRat₄) ∧ ∀ p > b, ∀ g ∈ W₁, ∀ u ≠ ⊤, p.Prime → HE.Fr p g u 1 →
-    ∃ π : 𝓞 (Fx W), IsPositiveDegreeOnePrimeOneMod N π ∧ nm π = p ∧ u.valuation ((π : Fx W) : HE.Cl ℚ) < 1
-def CGm : Prop := ∀ (l : ℕ) [Fact l.Prime] (j : Qc →+* PadicAlgCl l) (W : Subgroup AbsoluteGaloisGroupRat₄) [NumberField (Fx W)] (N : ℕ) x V a, l ≠ 2 →
-  TwoAdicTraceWeights.IsOpenContainingConjugations W → MultivariableSenOperator V → N ≠ 0 → 4 * l ∣ N → PadicProModularity.IsNormMultiplicativeIdealSystem W N x → PadicProModularity.IsSupportedCoefficientFamily l j W N x V ⊤ 1 a → (∀ π, Prime π → PadicProModularity.IsPositiveOneModInIdeal ⊤ N π → a π ≠ 0) →
-  PadicProModularity.IsModularCoefficientSeries V 0 (fun ν => (a ν : ℂ)) → ∃ N' M : ℕ, N' ≠ 0 ∧ N ∣ N' ∧ M ≠ 0 ∧ IsHilbertModularFormCoeffs (HilbertQuasimodularForms.Γ (Fx W) M) V (ct N' a)
-def LeopoldtRealCyclotomic : Prop := ∀ (l m : ℕ) [Fact l.Prime] (W : Subgroup AbsoluteGaloisGroupRat₄) (f : W →* Multiplicative ℤ_[l]), l ≠ 2 →
-  (∀ g, g ∈ W ↔ (l : ℤ_[l]) ^ (m + 1) ∣ PrimeExponentGaloisCohomology.cyc l g ^ 2 - 1) → Continuous f → ∀ g : W, PrimeExponentGaloisCohomology.cyc l g.1 = 1 → f g = 1
-def PartialWeightOneProjectivelyTrivial : Prop := ∀ (l : ℕ) [Fact l.Prime] (j : Qc →+* ℂ_[l]) ι W r, HasPartialWeightOneForm j ι W r → (IsStronglyIrreducible₂ r → IsProjectivelyTrivial fun σ => r (ProLSectionsOverRationals.rs ι σ)) ∧
-  ∀ W₂ ≤ W, ∀ ψ : AbsoluteGaloisGroupRat₄ → Fin 2 → ℂ_[l], IsOpenSubgroupMatrixRep W₂ (fun g => diagonal (ψ g)) → (∀ g ∈ W₂, (r g).trace = ψ g 0 + ψ g 1) →
-    HasPureHodgeTateWeight (fun σ => !![ψ (ProLSectionsOverRationals.rs ι σ) 0 / ψ (ProLSectionsOverRationals.rs ι σ) 1]) 0
-def HodgeTateMainReduction : Prop := SolubleBaseChangeStatement → HilbertGaloisRepExists → PartialWeightOneProjectivelyTrivial
 def HodgeTateMainImplication : Prop := SolubleBaseChangeStatement → HilbertGaloisRepExists → (∀ (l : ℕ) [Fact l.Prime], l ≠ 2 → PrimeExponentGaloisCohomology.PI l ∧ PadicProModularity.FiniteSystemStatement l) → ProLSectionsOverRationals.H1
 end PadicSections.G.HilbertFormsHodgeTate

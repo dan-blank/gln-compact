@@ -20,8 +20,6 @@ def prim (p : ℕ) (G : Type*) [AddCommGroup G] : AddSubgroup G where
     rintro x ⟨n, hn⟩
     exact ⟨n, by rw [smul_neg, hn, neg_zero]⟩
 
-theorem mem_prim (p : ℕ) (x : G) : x ∈ prim p G ↔ ∃ n : ℕ, p ^ n • x = 0 := Iff.rfl
-
 theorem card_prim (p : ℕ) (hp : p.Prime) [Finite G] :
     Nat.card (prim p G) = p ^ (Nat.card G).factorization p := by
   have := Fact.mk hp

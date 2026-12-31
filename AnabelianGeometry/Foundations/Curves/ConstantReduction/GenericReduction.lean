@@ -158,8 +158,6 @@ theorem placesSeparatedByFunction_holds : placesSeparatedByFunction := by
 
 theorem genericConstantReduction_holds : GenericConstantReduction := gen_of_placeReductionInjectiveOnFinite (placeReductionInjectiveOnFinite_of_separated placesSeparatedByFunction_holds)
 
-theorem genericReductionImplication_holds : GenericityOfReduction := fun _ => genericConstantReduction_holds
-
 end FunctionFieldLFunctionRoots₂
 end G
 end PadicSections

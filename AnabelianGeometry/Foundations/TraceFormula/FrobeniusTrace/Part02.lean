@@ -48,20 +48,6 @@ theorem hasFrobeniusOfDegreeOff_act (hB : IsFunctionFieldCharPrimeToEll l p ka K
   refine ⟨⟨of_act g hs, _, m, fr_conj p g h⟩, ?_⟩
   rw [localTrace_eq_trace_inv hB hR (of_act g hs) m (fr_conj p g h), localTrace_eq_trace_inv hB hR hs ha h, show (g * a * g⁻¹)⁻¹ = g * (a⁻¹ * g⁻¹) by group,
     hR.1.2 _ hg _ (H.mul_mem j i), trace_mul_comm, ← hR.1.2 _ (H.mul_mem j i) _ hg, inv_mul_cancel_right]
-theorem kf_fr (hB : IsFunctionFieldCharPrimeToEll l p ka K) (hT : IsUnramifiedNormalTower p H H₁ Z f F n) (hs : s ≠ ⊤) (h : Kf p H₁ F s g) : g * F ∈ H ∧ Fr p (g * F) s n :=
-  ⟨H.mul_mem (hT.2.1 h.1.1) hT.2.2.2.2.2.2.1, (fr_iff hB hs hT.2.2.2.2.2.2.2.1).2 ⟨h.2, actsAsFrobeniusPow_geometric_mul h.1 hT.2.2.2.2.2.2.2.2⟩⟩
-theorem fs_eq (hB : IsFunctionFieldCharPrimeToEll l p ka K) (hT : IsUnramifiedNormalTower p H H₁ Z f F n) :
-    fs p H₁ Z f F = ∑ᶠ (o : PlaceOrbitQuotient (GeometricGaloisSubgroup₇ p H₁)) (_ : IsPlaceOff Z o.out ∧ ∃ g, Kf p H₁ F o.out g), tv p H f n o.out :=
-  finsum_congr fun o => finsum_congr fun h =>
-    have k := kf_fr hB hT h.1.1 (epsilon_spec h.2)
-    (localTrace_eq_trace_inv hB hT.2.2.2.2.2.1 h.1 k.1 k.2).symm
-theorem isPlaceOff_fixed_iff_hasFrobeniusOfDegreeOff (hB : IsFunctionFieldCharPrimeToEll l p ka K) (hT : IsUnramifiedNormalTower p H H Z f F n) : (IsPlaceOff Z s ∧ ∃ g, Kf p H F s g) ↔ HasFrobeniusOfDegreeOff p H Z n s := by
-  refine and_congr_right fun hs => ⟨fun ⟨g, h⟩ => ⟨_, kf_fr hB hT hs.1 h⟩, fun ⟨a, ha, h⟩ => ?_⟩
-  rw [fr_iff hB hs.1 h.1] at h
-  exact ⟨a * F⁻¹, ge_div h.2 hT.2.2.2.2.2.2.2.2 (H.mul_mem ha (H.inv_mem hT.2.2.2.2.2.2.1)), by rw [inv_mul_cancel_right, h.1]⟩
-theorem fs_self (hB : IsFunctionFieldCharPrimeToEll l p ka K) (hT : IsUnramifiedNormalTower p H H Z f F n) :
-    fs p H Z f F = ∑ᶠ (o : PlaceOrbitQuotient (GeometricGaloisSubgroup₇ p H)) (_ : HasFrobeniusOfDegreeOff p H Z n o.out), tv p H f n o.out := by
-  rw [fs_eq hB hT]; simp only [isPlaceOff_fixed_iff_hasFrobeniusOfDegreeOff hB hT]
 theorem mk_out_mk_act_out {A B : Subgroup (GK K)} (h : A ≤ B) (hg : g ∈ B) (o : PlaceOrbitQuotient B) : mk B (mk A (act g o.out)).out = o := by
   obtain ⟨b, hb, e⟩ := (mk_eq (s := act g o.out) (mk A _)).1 rfl
   exact (mk_eq' o).2 ⟨b * g, B.mul_mem (h hb) hg, by rw [act_mul, e]⟩

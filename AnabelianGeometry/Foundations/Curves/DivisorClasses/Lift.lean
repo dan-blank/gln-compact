@@ -44,18 +44,4 @@ theorem DivisorClassLift.lift (hPc : GaloisActionFirstClause) (hDvP : ThetaVarie
   rw [h2]
   exact (Prin Ω C.F).neg_mem ((hJ.2.2.2.2.1 y).1 hy)
 
-theorem DivisorClassLift.b3 : B3 := by
-  intro p k Ω _ _ _ hp hUm Fk _ _ M hM T Φ d η iJ hJ hOK X m hX0 hXm hnd
-  obtain ⟨-, hC, hLk⟩ := hM
-  obtain ⟨-, -, -, hL4, hL5, -, -⟩ := hLk
-  have he : Function.Injective M.e := fun v w h => Subtype.ext
-    (((hL4 v (M.e v)).1 rfl).symm.trans (by rw [h]; exact (hL4 w (M.e w)).1 rfl))
-  set Y := iJ.symm ⟨X, hX0⟩ with hYdef
-  have hY : (iJ Y : M.C.Dv) = X := by rw [hYdef, AddEquiv.apply_symm_apply]
-  have hYm : m • Y ∈ T.Λ := by
-    rw [hJ.2.2.2.2.1, map_nsmul, AddSubgroup.coe_nsmul, hY]; exact hXm
-  obtain ⟨D, hD⟩ := DivisorClassLift.lift JacobianConstruction.pc Products₂.dv hp hUm M.C hC M.e hL5 he T Φ d η iJ hJ
-    M.C.g hOK Y m hnd hYm
-  exact ⟨D, by rw [← hY]; exact hD⟩
-
 end PadicSections.G.Mv

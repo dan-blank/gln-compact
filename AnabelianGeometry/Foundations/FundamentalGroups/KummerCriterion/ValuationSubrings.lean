@@ -4,14 +4,6 @@ namespace PadicSections
 namespace G
 namespace UltralimitFunctionField
 
-theorem valuation_eq_iff_mul_inv_mem {E : Type} [Field E] (W : ValuationSubring E) {a b : E} (ha : a ≠ 0) (hb : b ≠ 0) :
-    W.valuation a = W.valuation b ↔ a * b⁻¹ ∈ W ∧ b * a⁻¹ ∈ W := by
-  rw [← W.valuation_le_one_iff, ← W.valuation_le_one_iff, map_mul, map_mul, map_inv₀, map_inv₀]
-  have ha' : W.valuation a ≠ 0 := (Valuation.ne_zero_iff _).2 ha
-  have hb' : W.valuation b ≠ 0 := (Valuation.ne_zero_iff _).2 hb
-  rw [mul_inv_le_iff₀ (zero_lt_iff.2 hb'), one_mul, mul_inv_le_iff₀ (zero_lt_iff.2 ha'), one_mul]
-  exact ⟨fun h => ⟨h.le, h.ge⟩, fun h => le_antisymm h.1 h.2⟩
-
 theorem valuationSubring_comap_ne_top_of_isAlgebraic₅ {F E : Type} [Field F] [Field E] [Algebra F E] [Algebra.IsAlgebraic F E]
     (W : ValuationSubring E) (hW : W ≠ ⊤) : W.comap (algebraMap F E) ≠ ⊤ := by
   intro htop

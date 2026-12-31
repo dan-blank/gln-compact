@@ -27,11 +27,6 @@ def IsCoordinateDifference (C : KCurve Om F f) (g : ℕ) (A B : PadicSections.B.
     ((IsLocalRing.residue O w ≠ 0 ∧ d = (u : Om) - u') ∨
       (IsLocalRing.residue O w = 0 ∧ d = (w : Om) - w')))
 
-def S1Gauss1 (C : KCurve Om F f) (h : F) : Prop :=
-  ∃ p q r : O[X], (∃ i, IsUnit (r.coeff i)) ∧ (∃ i, IsUnit (p.coeff i) ∨ IsUnit (q.coeff i)) ∧
-    h * aeval C.x (r.map (algebraMap O Om)) =
-      aeval C.x (p.map (algebraMap O Om)) + aeval C.x (q.map (algebraMap O Om)) * C.y
-
 def IsGenericBasePoints (C : KCurve Om F f) (g : ℕ) (R : Fin g → PadicSections.B.HPlace Om F) : Prop :=
   g = 1 ∨ ∃ a b : Fin g → O, (∀ i, C.IsFirstChartPoint (R i) (a i) (b i)) ∧
     (∀ i, IsLocalRing.residue O (b i) ≠ 0) ∧ Function.Injective (fun i => IsLocalRing.residue O (a i))
@@ -43,20 +38,6 @@ def S1NormLe (C : KCurve Om F f) (g : ℕ) (R : Fin g → PadicSections.B.HPlace
       ∀ i, IsCoordinateDifference O C g (P i) (R i) (e i) ∧ O.valuation (e i) ≤ r
 
 end Voc
-
-section PP
-
-variable {k : Type u} [Field k] {Fb : Type u} [Field Fb] [Algebra k Fb] {fb : k[X]}
-
-def HasPrincipalPartAt (Cb : KCurve k Fb fb) (g : ℕ) (W : PadicSections.B.HPlace k Fb) (h : Fb) (c : k) : Prop :=
-  (∃ α β : k, Cb.IsFirstChartPoint W α β ∧
-    ((β ≠ 0 ∧ h - algebraMap k Fb c * (Cb.x - algebraMap k Fb α)⁻¹ ∈ W.1) ∨
-      (β = 0 ∧ h - algebraMap k Fb c * Cb.y⁻¹ ∈ W.1))) ∨
-  (∃ w : k, Cb.IsSecondChartPoint g W 0 w ∧
-    ((w ≠ 0 ∧ h - algebraMap k Fb c * Cb.x ∈ W.1) ∨
-      (w = 0 ∧ h - algebraMap k Fb c * (Cb.y / Cb.x ^ (g + 1))⁻¹ ∈ W.1)))
-
-end PP
 
 end K
 end PadicSections

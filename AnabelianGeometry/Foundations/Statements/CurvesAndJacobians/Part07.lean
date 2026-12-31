@@ -36,20 +36,9 @@ def T8J : Prop :=
     [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModelWithThetaCharacteristic →
   ∀ T : ThetaVarietyData K Ω, C.IsJacobianOf (k0 K k Ω) T → T.IsThetaVariety p k C.g → T8 T p C.g (k0 K k Ω)
 
-def T8P : Prop :=
-  ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
-    [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ (h h' : ℕ) (T T' : ThetaVarietyData K Ω), T.IsThetaVariety p k h → T'.IsThetaVariety p k h' →
-  T8 T p h (k0 K k Ω) → T8 T' p h' (k0 K k Ω) → T8 (T.prod T') p (h + h') (k0 K k Ω)
-
 def CzJ : Prop :=
   ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
     [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModelWithThetaCharacteristic →
   ∀ T : ThetaVarietyData K Ω, C.IsJacobianOf (k0 K k Ω) T → T.IsThetaVariety p k C.g → TorsionZeroCountBound T p C.g (k0 K k Ω)
-
-def CzP : Prop :=
-  ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
-    [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ (h h' : ℕ) (T T' : ThetaVarietyData K Ω), T.IsThetaVariety p k h → T'.IsThetaVariety p k h' →
-  TorsionZeroCountBound T p h (k0 K k Ω) → TorsionZeroCountBound T' p h' (k0 K k Ω) → TorsionZeroCountBound (T.prod T') p (h + h') (k0 K k Ω)
-
 
 end PadicSections.G.Mv

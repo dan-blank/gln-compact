@@ -6,13 +6,6 @@ noncomputable section
 namespace PadicSections
 namespace G
 
-def CharacterHasKummerGenerator : Prop :=
-  ∀ (p : ℕ) (E : Type) [Field E] (ψ : HE.GK E → HE.Cl E),
-    (∀ g h, IsTrivialOnConstants p g → IsTrivialOnConstants p h → ψ (g * h) = ψ g * ψ h) →
-    (∀ g, IsTrivialOnConstants p g → ψ g ≠ 0) →
-    (∃ N : Subgroup (HE.GK E), IsOpen (N : Set (HE.GK E)) ∧ ∀ g ∈ N, ψ g = 1) →
-    ∃ v : HE.Cl E, v ≠ 0 ∧ ∀ g, IsTrivialOnConstants p g → g v = ψ g * v
-
 def DecompositionPreservesValuation : Prop :=
   ∀ (E : Type) [Field E] (s : ValuationSubring (HE.Cl E)) (g : HE.GK E),
     (∀ a, g a ∈ s ↔ a ∈ s) → ∀ a, s.valuation (g a) = s.valuation a

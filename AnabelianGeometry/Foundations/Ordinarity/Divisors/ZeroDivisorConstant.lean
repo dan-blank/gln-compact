@@ -16,9 +16,5 @@ theorem exists_eq_algebraMap_of_isDivOf_zero₃ (hB : PadicSections.V.CurveBasic
   have hL : InL (0 : HDiv k F) f := PadicSections.V.InL_of_le hD (by simp)
   exact PadicSections.V.const_of_finrank le_rfl h1 (PadicSections.V.mem_of_InL hL)
 
-theorem constant_of_divisor_eq_zero_of_curveFacts (hB : PadicSections.V.CurveBasicProperties.{u}) (q : ℕ) : UnitFunctionIsConstant.{u} q := by
-  intro k F _ _ _ _ _ _ _ hF _ _ _ _ _ f _ hD
-  exact exists_eq_algebraMap_of_isDivOf_zero₃ hB k F hF f hD
-
 end O
 end PadicSections

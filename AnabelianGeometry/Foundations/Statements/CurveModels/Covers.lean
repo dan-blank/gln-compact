@@ -175,9 +175,6 @@ def CoverLatticeStatement : Prop := ∀ (l f r : ℕ) [Fact l.Prime] (k : Finite
     j (w (s (s x))) - 2 • gE.1 (j (w (s x))) + gE.1 (gE.1 (j (w x))) = 0) →
   ∃ c : ℕ, ∀ x (m : ℕ), p ^ m • x = 0 → p ^ c • Polynomial.aeval ((Pic.push ζ).toIntLinearMap : Module.End ℤ _) e
     (((((Pic.push (τ γ)).toIntLinearMap : Module.End ℤ _) - 1) ^ 2 : Module.End ℤ (Pic Ω F)) x) ∈ ArtinSchreierPicard.FrobeniusEigenRelationSubgroup b.j J
-def BU : Prop := ∀ (F L : Type) [Field F] [CharZero F] [AddCommGroup L] [Module F L] [FiniteDimensional F L] (T : Fin 4 → (Module.End F L)ˣ) (m n : F),
-  Module.finrank F L ≤ 4 → T 0 * T 1 = -(T 1 * T 0) → (T 0 ^ 2).1 = m • 1 → (T 1 ^ 2).1 = n • 1 → (∀ i < 2, ∀ j ≥ 2, Commute (T i) (T j)) →
-  ((T 2 * T 3 * (T 2)⁻¹ * (T 3)⁻¹).1 - 1) ^ 2 ≠ 0 → Module.finrank F L = 4 ∧ Algebra.adjoin F (Set.range fun i => (T i).1) = ⊤
 def DimensionCount₃ : Prop := ∀ (l d : ℕ) [Fact l.Prime] (E V W : Type) [AddCommGroup E] [AddCommGroup V] [AddCommGroup W] [Module ℚ_[l] E] [Module ℚ_[l] V] [Module ℚ_[l] W]
     (p : Polynomial ℤ) (a : Module.End ℚ_[l] V) (a' : Module.End ℚ_[l] W) (g : Fin 4 → (Module.End ℚ_[l] E)ˣ) (s : Fin 4 → (Module.End ℚ_[l] V)ˣ) (s' : Fin 4 → Module.End ℚ_[l] W)
     (L : AddSubgroup (V →ₗ[ℚ_[l]] E)) (T : Fin 4 → (Module.End ℚ_[l] (V →ₗ[ℚ_[l]] E))ˣ) (m n : ℤ), Irreducible (p.map (Int.castRingHom ℚ_[l])) → Polynomial.aeval a p = 0 →

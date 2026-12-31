@@ -1,5 +1,7 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.Alignment.Statement
+import AnabelianGeometry.Foundations.Curves.PlaceCount.ResidueDegrees
+import AnabelianGeometry.Foundations.TraceFormula.CurveTraceFormula.ConstantField
+import AnabelianGeometry.Foundations.Statements.PuncturedLine.Points
 import AnabelianGeometry.Foundations.FundamentalGroups.PointsFromCrossedMaps.FixedElementsStatement
 
 noncomputable section
@@ -9,11 +11,6 @@ namespace G
 namespace PuncturedLineFrobeniusOrbits
 
 open Classical
-
-def degreeBelowDvdDegreeAbove : Prop :=
-  ∀ (p : ℕ), p.Prime → ∀ (K K1 : Type) [Field K] [Field K1] [Algebra K K1] (ι : HE.Cl K1 ≃ₐ[K] HE.Cl K)
-    (u1 : ValuationSubring (HE.Cl K1)) (d d' : ℕ), HE.DegIs p u1 d →
-    HE.DegIs p (u1.comap ι.toRingEquiv.symm.toRingHom) d' → d' ∣ d
 
 def boundedFibersConstantExtension : Prop :=
   ∀ (p : ℕ), p.Prime → ∀ (ka1 K1 : Type) [Field ka1] [Finite ka1] [CharP ka1 p] [Field K1] [Algebra ka1 K1],

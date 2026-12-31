@@ -29,10 +29,6 @@ def lft (σ : Ω ≃ₐ[K] Ω) (h : ∀ c ∈ k0 K k Ω, σ c = c) : Ω ≃ₐ[k
 theorem restrictScalarsAutHom_lift (σ : Ω ≃ₐ[K] Ω) (h : ∀ c ∈ k0 K k Ω, σ c = c) : restrictScalarsAutHom K k Ω (lft σ h) = σ := by
   ext x; rfl
 
-theorem liftAut_apply (σ : Ω ≃ₐ[K] Ω) (h : ∀ c ∈ k0 K k Ω, σ c = c) (x : Ω) : lft σ h x = σ x := rfl
-
-theorem restrictScalarsAutHom_apply (σ : Ω ≃ₐ[k] Ω) (x : Ω) : restrictScalarsAutHom K k Ω σ x = σ x := rfl
-
 theorem baseChange_smul_eq_restrictScalarsAutHom_smul (T : ThetaVarietyData K Ω) (σ : Ω ≃ₐ[k] Ω) (X : T.M) :
     @HSMul.hSMul _ (ThetaDataBaseChange.thetaDataAlgebraicBaseChange k T).M (ThetaDataBaseChange.thetaDataAlgebraicBaseChange k T).M _ σ X = restrictScalarsAutHom K k Ω σ • X := rfl
 
@@ -41,9 +37,6 @@ def ofK (L : IntermediateField K Ω) (h : k0 K k Ω ≤ L) : IntermediateField k
 
 theorem intermediateField_of_base_restrictScalars (L : IntermediateField K Ω) (h : k0 K k Ω ≤ L) : (ofK (k := k) L h).restrictScalars K = L := by
   ext x; rfl
-
-theorem mem_ofK (L : IntermediateField K Ω) (h : k0 K k Ω ≤ L) (x : Ω) : x ∈ ofK (k := k) L h ↔ x ∈ L :=
-  Iff.rfl
 
 theorem base_field_le_restrictScalars (L : IntermediateField k Ω) : k0 K k Ω ≤ L.restrictScalars K := by
   intro x hx

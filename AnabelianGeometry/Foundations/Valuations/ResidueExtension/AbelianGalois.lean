@@ -1,5 +1,12 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Valuations.AbelianLayerFibre.FibreIndex
+import AnabelianGeometry.Foundations.Valuations.TowerPlaces.ValuationExtension
+import AnabelianGeometry.Foundations.Valuations.Conjugacy.Transitivity
+import AnabelianGeometry.Foundations.FieldTheory.CountableModels.ExtensionModel
+import AnabelianGeometry.Foundations.Curves.ConstantExtension.PlaceExtension
+import AnabelianGeometry.Foundations.Curves.ConstantExtension.LinearDisjointness
+import AnabelianGeometry.Foundations.FundamentalGroups.TowerBaseChange.ConstantExtensionField
+import AnabelianGeometry.Foundations.FundamentalGroups.TowerBaseChange.Reduction
+import AnabelianGeometry.Foundations.FundamentalGroups.TowerBaseChange.RestrictionMap
 
 noncomputable section
 
@@ -90,25 +97,6 @@ theorem galois [IsGalois L T] {N N0 : IntermediateField L T} (hle : N ≤ N0)
     have := (IntermediateField.mem_fixedField_iff _ _).1 hx (res hle hst ⟨σ, hσ⟩) (Subgroup.mem_top _)
     exact congrArg Subtype.val this
   exact ⟨⟨x, hxT⟩, Subtype.ext rfl⟩
-
-theorem comm [IsGalois L T] {N : IntermediateField L T} {H0 : Subgroup (T ≃ₐ[L] T)}
-    (hcl : IsClosed (H0 : Set (T ≃ₐ[L] T)))
-    (hcomm : ∀ a ∈ N.fixingSubgroup, ∀ b ∈ N.fixingSubgroup, a * b * a⁻¹ * b⁻¹ ∈ H0)
-    (hle : N ≤ IntermediateField.fixedField H0)
-    (hst : ∀ σ ∈ N.fixingSubgroup, ∀ y ∈ IntermediateField.fixedField H0,
-      σ y ∈ IntermediateField.fixedField H0) :
-    letI := alg hle
-    ∀ τ₁ τ₂ : IntermediateField.fixedField H0 ≃ₐ[N] IntermediateField.fixedField H0,
-      τ₁ * τ₂ = τ₂ * τ₁ := by
-  letI := alg hle
-  intro τ₁ τ₂
-  obtain ⟨σ₁, rfl⟩ := res_surj hle hst τ₁
-  obtain ⟨σ₂, rfl⟩ := res_surj hle hst τ₂
-  rw [← map_mul, ← map_mul, MonoidHom.eq_iff, res_ker hcl hle hst, Subgroup.mem_subgroupOf]
-  have h := hcomm _ (inv_mem σ₁.2) _ (inv_mem σ₂.2)
-  convert h using 1
-  push_cast
-  group
 
 theorem pow [IsGalois L T] {N : IntermediateField L T} {H0 : Subgroup (T ≃ₐ[L] T)} {l : ℕ}
     (hcl : IsClosed (H0 : Set (T ≃ₐ[L] T)))

@@ -2,7 +2,6 @@ import Mathlib
 import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.ArithmeticStage.CoverAndWildPlace
 import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.ArithmeticStage.PrimitiveModuleWeilPairing
 import AnabelianGeometry.Foundations.WildCovers.Frame.Defs
-import AnabelianGeometry.Foundations.WildCovers.Frame.DiscParameters
 import AnabelianGeometry.Foundations.FunctionFields.KummerCover.AlgebraicClosureStatements
 
 noncomputable section
@@ -59,43 +58,8 @@ def KummerCoverData.FixDim (p q m gZ : ℕ) [Fact p.Prime] (Y : KummerCoverData)
         Module.finrank (PadicAlgCl p)
           (LinearMap.ker (Matrix.toLin' (PadicAlgClMatrix Dt) ^ (q ^ m') - 1)) = (2 * gZ - 2) * q ^ m' + 2
 
-def KummerCoverData.IsCompatibleWithWildCurveFrame {q : ℕ} [Fact q.Prime] (m : ℕ) (C : PadicSections.Y.WildCurveFrame q) (fm : C.FZ) (Y : KummerCoverData) :
-    Prop :=
-  ∃ (e : AlgebraicClosure Y.k ≃+* C.E) (jZ : C.FZ →+* Y.FY) (r : AbsGaloisGroup Y.k → C.Γ),
-    (∀ c : C.E, jZ (algebraMap C.E C.FZ c) = algebraMap (AlgebraicClosure Y.k) Y.FY (e.symm c)) ∧
-    (∀ a : Y.FZk, ∃ b : C.FZ, jZ b = algebraMap Y.FYk Y.FY (algebraMap Y.FZk Y.FYk a)) ∧
-    (∃ c : Y.k, c ≠ 0 ∧ algebraMap Y.FYk Y.FY (algebraMap Y.FZk Y.FYk Y.fk0) =
-      algebraMap (AlgebraicClosure Y.k) Y.FY (algebraMap Y.k (AlgebraicClosure Y.k) c) * jZ fm) ∧
-    (letI : Algebra C.FZ Y.FY := jZ.toAlgebra
-     IntermediateField.adjoin C.FZ {algebraMap Y.FYk Y.FY Y.yk} = ⊤ ∧
-       Module.finrank C.FZ Y.FY = q ^ m) ∧
-    (∀ (γ : AbsGaloisGroup Y.k) (z : AlgebraicClosure Y.k), e (γ z) = C.sE (r γ) (e z)) ∧
-    (∀ (γ : AbsGaloisGroup Y.k) (a : C.FZ), (Y.act γ).σ (jZ a) = jZ ((C.act (r γ)).σ a)) ∧
-    (∀ a : C.FZ, Y.δ.σ (jZ a) = jZ a) ∧
-    (∀ (i : ℕ) (a : Y.FZk) (b : C.FZ), jZ b = algebraMap Y.FYk Y.FY (algebraMap Y.FZk Y.FYk a) →
-      (a ∈ (Y.xs i).1 ↔ b ∈ (C.xs i).1)) ∧
-    ∀ γ' : C.Γ, (C.act γ').σ fm = fm → (∀ z : C.E, z ^ (q ^ m) = 1 → C.sE γ' z = z) →
-      ∃ γ : AbsGaloisGroup Y.k, C.sE (r γ) = C.sE γ'
-
 def KummerCoverData.Good (p q m gZ : ℕ) [Fact p.Prime] (Y : KummerCoverData) : Prop :=
   Y.Glob p q m ∧ Y.FixDim p q m gZ
-
-def KummerCoverOfChevalleyWeil : Prop :=
-  ChevalleyWeilKummer →
-  ∀ (q : ℕ) [Fact q.Prime] (C : PadicSections.Y.WildCurveFrame q), C.IsAdmissibleFrame₂ → C.HasDiscParameters →
-  ∀ (p : ℕ) [Fact p.Prime], 5 ≤ p → q ≠ p → ∀ (m : ℕ), 1 ≤ m → ∀ fm : C.FZ, fm ≠ 0 →
-    (∃ S : Finset C.E, ∀ γ : C.Γ, (∀ c ∈ S, C.sE γ c = c) → (C.act γ).σ fm = fm) →
-    (∀ b : C.FZ, b ^ q ≠ fm) → OrderDivisibleEverywhere (K := C.E) (q ^ m) fm →
-    (∃ (Op : ValuationSubring C.E) (Fbp : Type) (_ : Field Fbp)
-      (_ : Algebra (IsLocalRing.ResidueField Op) Fbp) (Gp : V.GoodRed C.E Op C.FZ Fbp),
-      Op.valuation (p : C.E) < 1 ∧ Gp.NoDefect ∧
-      ∃ S : Finset C.E, ∀ γ : C.Γ, (∀ c ∈ S, C.sE γ c = c) →
-        (∀ c : C.E, c ∈ Op ↔ C.sE γ c ∈ Op) → ∀ f : C.FZ, f ∈ Gp.A ↔ (C.act γ).σ f ∈ Gp.A) →
-    ∃ Y : KummerCoverData, Y.Good p q m C.G.genus.toNat ∧ Y.IsCompatibleWithWildCurveFrame m C fm
-
-theorem KummerCoverData.cutY0 {p q m gZ : ℕ} [Fact p.Prime] {Y : KummerCoverData} (h : Y.Good p q m gZ) :
-    NumberFieldCoverData p Y.k Y.FYk Y.FY Y.act Y.δ q m Y.pts :=
-  h.1.1
 
 end H
 end PadicSections

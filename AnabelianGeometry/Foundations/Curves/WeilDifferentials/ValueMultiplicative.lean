@@ -1,4 +1,4 @@
-import AnabelianGeometry.Foundations.Curves.WeilDifferentials.RegularLocalPart
+import AnabelianGeometry.Foundations.Curves.WeilDifferentials.FibreSum
 
 noncomputable section
 open scoped Classical
@@ -41,14 +41,6 @@ theorem vl_mul_of_isFunField (hF : B.IsFunField k L) (x : B.HPlace k L) (f g : L
     exact lt_of_le_of_lt (mul_le_of_le_one_left zero_le ((x.1.valuation_le_one_iff _).2 hf)) h2
   · rw [map_mul]
     exact lt_of_le_of_lt (mul_le_of_le_one_left zero_le ((x.1.valuation_le_one_iff _).2 (x.2.1 _))) h1
-
-theorem vl_pow₂ (hF : B.IsFunField k L) (x : B.HPlace k L) (f : L) (hf : f ∈ x.1) (n : ℕ) :
-    vl x (f ^ n) = vl x f ^ n := by
-  induction n with
-  | zero =>
-    rw [pow_zero, pow_zero]
-    exact vl_eq_of_isFunField_of_valuation_lt_one hF x 1 1 (by simp)
-  | succ n ih => rw [pow_succ, vl_mul_of_isFunField hF x _ _ (x.1.pow_mem hf n) hf, ih, pow_succ]
 
 end
 

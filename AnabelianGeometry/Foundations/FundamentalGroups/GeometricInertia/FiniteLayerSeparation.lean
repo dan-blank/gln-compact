@@ -1,20 +1,15 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.GeometricInertia.TrivialResidueAction
+import AnabelianGeometry.Foundations.Statements.ProLReconstruction.HyperbolicCurves
+import AnabelianGeometry.Foundations.Curves.OpenSubgroupField.DivisorDegree
+import AnabelianGeometry.Foundations.Valuations.KummerRamification.OrderViaUniformizer
+import AnabelianGeometry.Foundations.Curves.ConstantField.Main
+import AnabelianGeometry.Foundations.Curves.FunctionFieldTower.PlaceRestriction
+import AnabelianGeometry.Foundations.FieldTheory.KummerRelation.Galois
 
 noncomputable section
 namespace PadicSections
 namespace G
 open B
-
-theorem glGeoA6_sep {ka K : Type} [Field ka] [Finite ka] [Field K] [Algebra ka K] {l : ℕ}
-    (W W' : ValuationSubring (M ka K l)) (hne : W ≠ W') :
-    ∃ H : Subgroup (Gal ka K l), IsOpenSub H ∧ restrictValuationSubring (FixedFieldInfDelta H) W ≠ restrictValuationSubring (FixedFieldInfDelta H) W' := by
-  by_contra h
-  push Not at h
-  apply hne
-  ext a
-  obtain ⟨H, hH, ha⟩ := glGeoA5_layer (ka := ka) (K := K) (l := l) a
-  exact SetLike.ext_iff.1 (h H hH) ⟨a, ha⟩
 
 theorem glGeoA6_pow_eq_one {Γ : Type*} [LinearOrderedCommGroupWithZero Γ] {x : Γ} {n : ℕ}
     (hn : n ≠ 0) (h : x ^ n = 1) : x = 1 := by

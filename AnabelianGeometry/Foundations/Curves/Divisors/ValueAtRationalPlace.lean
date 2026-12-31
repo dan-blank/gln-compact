@@ -38,22 +38,6 @@ theorem vl_eq_of_valuation_sub_lt_one (x : B.HPlace k L) (f : L) (a : k) (ha : x
   rw [h1] at this
   exact lt_irrefl _ this
 
-theorem placeValue_mul₆ (x : B.HPlace k L) (f g : L) (a b : k) (ha : x.1.valuation (f - algebraMap k L a) < 1)
-    (hb : x.1.valuation (g - algebraMap k L b) < 1) : vl x (f * g) = vl x f * vl x g := by
-  rw [vl_eq_of_valuation_sub_lt_one x f a ha, vl_eq_of_valuation_sub_lt_one x g b hb]
-  apply vl_eq_of_valuation_sub_lt_one
-  have e : f * g - algebraMap k L (a * b) =
-      (f - algebraMap k L a) * (g - algebraMap k L b) + algebraMap k L a * (g - algebraMap k L b) +
-        algebraMap k L b * (f - algebraMap k L a) := by rw [map_mul]; ring
-  rw [e]
-  have hca : ∀ c : k, x.1.valuation (algebraMap k L c) ≤ 1 := fun c =>
-    (x.1.valuation_le_one_iff _).2 (x.2.1 c)
-  refine lt_of_le_of_lt (x.1.valuation.map_add _ _) (max_lt (lt_of_le_of_lt (x.1.valuation.map_add _ _)
-    (max_lt ?_ ?_)) ?_)
-  · rw [map_mul]; exact mul_lt_one_of_nonneg_of_lt_one_left zero_le ha hb.le
-  · rw [map_mul]; exact lt_of_le_of_lt (mul_le_of_le_one_left' (hca a)) hb
-  · rw [map_mul]; exact lt_of_le_of_lt (mul_le_of_le_one_left' (hca b)) ha
-
 theorem exists_valuation_sub_lt_one_of_deg_one (x : B.HPlace k L) (hx : x.deg = 1) (f : L) (hf : f ∈ x.1) :
     ∃ a : k, x.1.valuation (f - algebraMap k L a) < 1 := by
   unfold B.HPlace.deg at hx

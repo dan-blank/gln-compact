@@ -21,16 +21,6 @@ theorem mem_O (hφ : ∀ c, φ c ∈ O) {x : T} (hx : IsCongruentToIntegralConst
   rw [e]
   exact (Valuation.map_add _ _ _).trans (max_le hc.le ((O.valuation_le_one_iff _).2 (hφ c)))
 
-theorem wu_of_congruentToMaximalConstant {x : T} (hx : congruentToMaximalConstant O φ u x) : IsCongruentToIntegralConstant O φ u x := by
-  obtain ⟨c, h1, h2⟩ := hx
-  exact ⟨c, h1.le, h2⟩
-
-theorem wu_of_constant (c : k) (hc : u.valuation c ≤ 1) : IsCongruentToIntegralConstant O φ u (φ c) :=
-  ⟨c, hc, by simp⟩
-
-theorem congruentToMaximalConstant_const (c : k) (hc : u.valuation c < 1) : congruentToMaximalConstant O φ u (φ c) :=
-  ⟨c, hc, by simp⟩
-
 theorem wu_closed_add {x y : T} (hx : IsCongruentToIntegralConstant O φ u x) (hy : IsCongruentToIntegralConstant O φ u y) : IsCongruentToIntegralConstant O φ u (x + y) := by
   obtain ⟨c, hc, hxc⟩ := hx
   obtain ⟨d, hd, hyd⟩ := hy
@@ -106,12 +96,6 @@ theorem const_eq (hφ : ∀ c : k, c ≠ 0 → O.valuation (φ c) = 1) {c c' : k
   have := hφ (c - c') (sub_ne_zero.2 hne)
   rw [map_sub] at this
   exact absurd h (by rw [this]; exact lt_irrefl 1)
-
-theorem not_congruentToMaximalConstant_one (hφ : ∀ c : k, c ≠ 0 → O.valuation (φ c) = 1) : ¬ congruentToMaximalConstant O φ u 1 := by
-  rintro ⟨c, hc, h⟩
-  have e := const_eq hφ (c := 1) (c' := c) (by rw [map_one]; exact h)
-  rw [← e, Valuation.map_one] at hc
-  exact lt_irrefl 1 hc
 
 theorem congruentToMaximalConstant_of_pow (hφO : ∀ c, φ c ∈ O) (hφ : ∀ c : k, c ≠ 0 → O.valuation (φ c) = 1) {x : T}
     (hx : IsCongruentToIntegralConstant O φ u x) {d : ℕ} (_hd : 1 ≤ d) (hxd : congruentToMaximalConstant O φ u (x ^ d)) : congruentToMaximalConstant O φ u x := by

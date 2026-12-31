@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.DivisorPair.Reduction
+import AnabelianGeometry.Foundations.Statements.CurvesAndJacobians.CurveAutomorphisms
 import AnabelianGeometry.Foundations.Curves.ThetaQuasiPeriodicity.PrincipalDegree
 import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.DivisorClasses.GaloisAction
 import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.DivisorClasses.AutomorphismsPreserveDegree
@@ -39,44 +39,6 @@ theorem fl_add_principal_le_iff (hRa : PlaceDivisorFifthStatement) {p : ℕ} (hp
     exact ((hG _ hDy).1).mpr ⟨-y + z, add_mem (neg_mem hy) hz, by
       rwa [show D + y + (-y + z) = D + z by abel]⟩
 
-theorem groupRingDivisor_add {C : Cv K Ω} {G : Type} [Group G] [Fintype G]
-    (ρ : G →* (C.F ≃ₐ[Ω] C.F)) (ε : G → ℤ) (X Y : C.Dv) :
-    eX ρ ε (X + Y) = eX ρ ε X + eX ρ ε Y := by
-  simp [eX, map_add, smul_add, Finset.sum_add_distrib]
-
-theorem eX_mem_principal {C : Cv K Ω} {G : Type} [Group G] [Fintype G]
-    (ρ : G →* (C.F ≃ₐ[Ω] C.F)) (ε : G → ℤ) {y : C.Dv} (hy : y ∈ B.Prin Ω C.F) :
-    eX ρ ε y ∈ B.Prin Ω C.F :=
-  AddSubgroup.sum_mem _ fun g _ => AddSubgroup.zsmul_mem _ (B.push_mem_Prin _ hy) _
-
 end
-
-theorem exists_correspondenceClass_representative (hRa : PlaceDivisorFifthStatement) : CorrespondenceClassRepresentative := by
-  intro p K k Ω _ _ _ _ _ _ _ hp hU C hC Δ C' hC' Δ' P hP hM hJ G _ _ ρ ρ' ε hG hρ hρ' hOd X hX
-  obtain ⟨⟨hX0, hfl, hnk, he⟩, hgal⟩ := hX
-  obtain ⟨GG, hGm, -, hGf⟩ := hRa p K k Ω hp hU C hC (C'.ptF (k0 K k Ω) P)
-  obtain ⟨y, hy, hm⟩ := ((hGf X hX0).1).mp hfl
-  have hy0 := mem_degreeZero_of_mem_principal hU hC hy
-  have hX'0 : X + y ∈ B.DegreeZeroDivisors Ω C.F := add_mem hX0 hy0
-  refine ⟨X + y, ⟨⟨hX'0, ?_, ?_, ?_⟩, ?_⟩, (hGm _).mp hm, hX'0⟩
-  · exact (fl_add_principal_le_iff hRa hp hU hC _ hX0 hy).mpr hfl
-  · exact fun h => hnk ((fl_add_principal_le_iff hRa hp hU hC _ hX0 hy).mp h)
-  · rw [groupRingDivisor_add]
-    have : eX ρ ε X + eX ρ ε y - Fintype.card G • (X + y) =
-        (eX ρ ε X - Fintype.card G • X) + (eX ρ ε y - Fintype.card G • y) := by
-      rw [smul_add]; abel
-    rw [this]
-    exact add_mem he (sub_mem (eX_mem_principal ρ ε hy) (AddSubgroup.nsmul_mem _ hy _))
-  · intro g σ hσ hPσ
-    have h1 := hgal g σ hσ hPσ
-    have hD0 : C.gs σ X - B.HDiv.push (ka (ρ g)) X ∈ B.DegreeZeroDivisors Ω C.F :=
-      sub_mem (push_div0 _ hX0) (push_div0 _ hX0)
-    have hy' : C.gs σ y - B.HDiv.push (ka (ρ g)) y ∈ B.Prin Ω C.F :=
-      sub_mem (B.push_mem_Prin _ hy) (B.push_mem_Prin _ hy)
-    have : C.gs σ (X + y) - B.HDiv.push (ka (ρ g)) (X + y) =
-        (C.gs σ X - B.HDiv.push (ka (ρ g)) X) + (C.gs σ y - B.HDiv.push (ka (ρ g)) y) := by
-      simp only [Cv.gs, map_add]; abel
-    rw [this]
-    exact (fl_add_principal_le_iff hRa hp hU hC _ hD0 hy').mpr h1
 
 end PadicSections.G.Mv

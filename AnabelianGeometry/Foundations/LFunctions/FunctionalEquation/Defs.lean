@@ -18,10 +18,6 @@ def IsFrobeniusOverPlace (x : B.HPlace ka K) (g : HE.GK K) : Prop :=
 
 def frX (x : B.HPlace ka K) : HE.GK K := Classical.epsilon (IsFrobeniusOverPlace x)
 
-def IsUnramifiedClassFunction {R : Type} (y : HE.GK K → R) : Prop :=
-  (∀ g h, y (h * g * h⁻¹) = y g) ∧
-    ∀ g i, (∃ w : ValuationSubring (HE.Cl K), w ≠ ⊤ ∧ HE.InertAt i w) → y (g * i) = y g
-
 def tS {R : Type} [CommRing R] (pi : B.HPlace ka K → Kˣ) (S : Finset (B.HPlace ka K))
     (y : HE.GK K → R) (ch : Ide ka K →* Rˣ) (m : ℕ) : R :=
   ∑ᶠ (x : B.HPlace ka K) (_ : x ∉ S ∧ x.deg ∣ m),

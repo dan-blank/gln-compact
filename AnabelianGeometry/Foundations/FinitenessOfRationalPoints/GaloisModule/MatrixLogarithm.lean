@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.GaloisModule.MatrixLogarithmFrobeniusStatements
+import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.ArithmeticStage.PrimitiveModuleWeilPairing
 
 open Polynomial Filter Topology
 
@@ -59,45 +59,7 @@ theorem step {p : ℕ} [Fact p.Prime] {S : Type*} [Ring S] [Algebra ℤ_[p] S] (
   rw [e1, e2] at this
   rw [← this]; abel
 
-noncomputable def onePlusPrimePowRemainder (p : ℕ) [Fact p.Prime] {ι : Type*} [Fintype ι] [DecidableEq ι]
-    (M : Matrix ι ι ℤ_[p]) : ℕ → Matrix ι ι ℤ_[p]
-  | 0 => M
-  | n + 1 => onePlusPrimePowRemainder p M n + (p : ℤ_[p]) ^ n • Classical.choose (step (p := p) (n + 1) (onePlusPrimePowRemainder p M n))
-
-theorem one_add_smul_pow_eq_onePlusPrimePowRemainder (p : ℕ) [Fact p.Prime] {ι : Type*} [Fintype ι] [DecidableEq ι]
-    (M : Matrix ι ι ℤ_[p]) (n : ℕ) :
-    (1 + (p : ℤ_[p]) • M) ^ (p ^ n) = 1 + (p : ℤ_[p]) ^ (n + 1) • onePlusPrimePowRemainder p M n := by
-  induction n with
-  | zero => simp [onePlusPrimePowRemainder]
-  | succ n ih =>
-    have hZ := Classical.choose_spec (step (p := p) (n + 1) (onePlusPrimePowRemainder p M n))
-    rw [onePlusPrimePowRemainder]
-    generalize Classical.choose (step (p := p) (n + 1) (onePlusPrimePowRemainder p M n)) = Z at hZ ⊢
-    rw [pow_succ, pow_mul, ih, hZ, smul_add, smul_smul, ← pow_add,
-      show 2 * (n + 1) = n + 1 + 1 + n by ring, add_assoc]
-
 end PLog
-
-theorem padicMatrixLogarithm_holds : PadicMatrixLogarithm := by
-  intro p _ ι _ _ M
-  have hstep : ∀ i j k, (p : ℤ_[p]) ^ (k + 1) ∣
-      ((p : ℤ_[p]) • PLog.onePlusPrimePowRemainder p M (k + 1)) i j - ((p : ℤ_[p]) • PLog.onePlusPrimePowRemainder p M k) i j := by
-    intro i j k
-    refine ⟨(Classical.choose (PLog.step (p := p) (k + 1) (PLog.onePlusPrimePowRemainder p M k))) i j, ?_⟩
-    rw [PLog.onePlusPrimePowRemainder]
-    simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
-    ring
-  choose A hA using fun i j => PLog.lim_exists (fun k => ((p : ℤ_[p]) • PLog.onePlusPrimePowRemainder p M k) i j)
-    (hstep i j)
-  refine ⟨Matrix.of A, fun n _ => ?_⟩
-  choose D hD using fun i j => hA i j n
-  refine ⟨-((p : ℤ_[p]) • Matrix.of D), ?_⟩
-  rw [PLog.one_add_smul_pow_eq_onePlusPrimePowRemainder]
-  ext i j
-  have h := hD i j
-  simp only [Matrix.smul_apply, smul_eq_mul] at h
-  simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.neg_apply, Matrix.of_apply, smul_eq_mul]
-  linear_combination (-(p : ℤ_[p]) ^ n) * h
 
 end B
 end PadicSections

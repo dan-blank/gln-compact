@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.AbelianVarieties.SumOfTwoCurves.Reduction
+import AnabelianGeometry.Foundations.Statements.CurvesAndJacobians.BicanonicalFunctionals
 
 noncomputable section
 

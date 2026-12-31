@@ -83,12 +83,6 @@ theorem isClosed_oneUnitMovingSubgroup (hA : Algebra.IsAlgebraic L A) (W : tower
 
 abbrev cst (ze : k) (m : ℤ) : twT k L A l S := algebraMap L (twT k L A l S) (algebraMap k L ze) ^ m
 
-theorem cst_pow (ze : k) (m : ℤ) (j : ℕ) : (cst (l := l) (S := S) (A := A) ze m) ^ j = cst ze (m * j) := by
-  unfold cst; rw [← zpow_natCast, ← zpow_mul]
-
-theorem cst_one (ze : k) : cst (l := l) (S := S) (A := A) ze 1 = algebraMap L _ (algebraMap k L ze) := by
-  unfold cst; rw [zpow_one]
-
 variable (hA : Algebra.IsAlgebraic L A) {b : ℕ} {ze : k} (hze : IsPrimitiveRoot ze (l ^ b))
   (hl : 0 < l) {W : towerPlace k L A l S} {cw : towerGaloisGroup₂ k L A l S} (hcw : IsCanonicalGeneratorAtLevel l b ze W cw)
   (hst : twStab W = zc cw)

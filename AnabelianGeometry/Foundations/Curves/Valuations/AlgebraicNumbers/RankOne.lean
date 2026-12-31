@@ -19,8 +19,5 @@ theorem closureValuationRankOne_holds : V.AlgClosureValuationOverPrimeRankOne :=
     (IsFractionRing.isAlgebraic_iff ℤ ℚ (AlgebraicClosure L)).2 (Algebra.IsAlgebraic.isAlgebraic z)
   exact (V.rankOne_and_residueField_isAlgClosed O halg hp hvp).2.2.2.2
 
-theorem VTowBaseRk_base (hCh : V.PartsDef38) : V.FixedDiscBaseExists₂ :=
-  V.TowBase_base hCh closureValuationRankOne_holds
-
 end K
 end PadicSections

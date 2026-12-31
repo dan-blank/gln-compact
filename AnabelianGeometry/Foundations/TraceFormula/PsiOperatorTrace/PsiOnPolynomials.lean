@@ -10,15 +10,6 @@ namespace PsiOnPolynomials
 
 open Polynomial
 
-theorem psi_sigma_mul {A : Type} [CommRing A] {q : ℕ} [NeZero q] (D : PsiSemilinearData.Dat A q) (c a : A) :
-    PsiSemilinearData.psi D (D.si c * a) = c * PsiSemilinearData.psi D a := by
-  unfold PsiSemilinearData.psi
-  have h : D.si c * a = (Equiv.ofBijective _ D.dec)
-      (fun i => c * (Equiv.ofBijective _ D.dec).symm a i) := by
-    conv_lhs => rw [← (Equiv.ofBijective _ D.dec).apply_symm_apply a]
-    simp only [Equiv.ofBijective_apply, Finset.mul_sum, map_mul, mul_assoc]
-  rw [h, Equiv.symm_apply_apply]
-
 theorem si_algebraMap_eq_algebraMap_expand {R : Type} [CommRing R] {Y : Finset R} {q : ℕ} (D : PsiSemilinearData.Dat (StableImageTrace.A0 R Y) q)
     (hsi : D.si (StableImageTrace.yA R Y) = StableImageTrace.yA R Y ^ q)
     (hC : ∀ r : R, D.si (algebraMap R[X] (StableImageTrace.A0 R Y) (C r)) = algebraMap R[X] (StableImageTrace.A0 R Y) (C r))

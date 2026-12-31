@@ -36,9 +36,6 @@ def sdGen (D : SdDatum l) : Option (Fin D.r) → D.E
 
 def quotientPlaceGenerators (D : SdDatum l) : Fin D.r → DatumQuotientGroup D := fun i => (D.c i : DatumQuotientGroup D)
 
-def sdRank {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] (H : Subgroup G) : ℕ :=
-  sInf {m | ∃ s : Finset H, s.card = m ∧ (Subgroup.closure (s : Set H)).topologicalClosure = ⊤}
-
 def placeElement₂ {G : Type} [Group G] (H : Subgroup G) (ga w : G) : G :=
   w * ga ^ sInf {e : ℕ | 1 ≤ e ∧ w * ga ^ e * w⁻¹ ∈ H} * w⁻¹
 

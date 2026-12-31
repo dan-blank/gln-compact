@@ -5,7 +5,6 @@ import AnabelianGeometry.Foundations.FieldTheory.FrobeniusElements.ResiduePowers
 import AnabelianGeometry.Foundations.Valuations.DecompositionGroups.ConstantsUnramified
 import AnabelianGeometry.Foundations.Valuations.TameInertia.FrobeniusExponent
 import AnabelianGeometry.Foundations.Valuations.TameInertia.RootOfUniformiser
-import AnabelianGeometry.Foundations.Valuations.TameInertia.InertiaSubgroup
 import AnabelianGeometry.Foundations.Valuations.PointCount.CardinalityTransfer
 import AnabelianGeometry.Foundations.Valuations.ValuationSubrings.ExtensionAlongEmbedding
 

@@ -68,10 +68,6 @@ def aut (b : C.ι → NoncommPadicPowerSeries p C.ι) : C.End' p := subst (fun c
 def AA (p : ℕ) [Fact p.Prime] : Set (C.End' p) :=
   {α | ∃ b : C.ι → NoncommPadicPowerSeries p C.ι, (∀ c, b c ∈ F p C.ι) ∧ α = C.aut b ∧ α (C.xoo p) = C.xoo p}
 
-def AAj (p : ℕ) [Fact p.Prime] (j : ℕ) : Set (C.End' p) :=
-  {α | ∃ b : C.ι → NoncommPadicPowerSeries p C.ι, (∀ c, b c ∈ F p C.ι) ∧ α = C.aut b ∧ α (C.xoo p) = C.xoo p ∧
-    ∀ c, ∃ z ∈ F p C.ι, mul z (gen c) = mul (gen c) z ∧ mul (inv z) (b c) ∈ gam p C.ι j}
-
 variable {G : Type} [Group G]
 
 def Marked (chi : G →* ℤ_[p]ˣ) (H : Subgroup G) (ρ : G → C.End' p) : Prop :=
@@ -85,12 +81,6 @@ end S6Cusps
 
 
 variable {p : ℕ} [Fact p.Prime] {G : Type} [Group G]
-
-def S6ChiInf (chi : G →* ℤ_[p]ˣ) : Prop :=
-  ∀ H : Subgroup G, H.FiniteIndex → (chi '' (H : Set G)).Infinite
-
-def S6Close (C : S6Cusps) (H : Subgroup G) (ρ ρ0 : G → C.End' p) : Prop :=
-  ∀ si ∈ H, ∃ β ∈ C.AAj p 2, ∀ g ∈ F p C.ι, ρ si g = β (ρ0 si g)
 
 namespace NoncommPadicPowerSeries
 

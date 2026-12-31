@@ -53,9 +53,6 @@ def chainInfValuationSubring (c : Set (Set L)) (hS : ∀ s ∈ c, ∃ O : Valuat
 theorem mem_chainInfValuationSubring (c : Set (Set L)) (hS : ∀ s ∈ c, ∃ O : ValuationSubring L, (O : Set L) = s)
     (hc : IsChain (· ⊆ ·) c) (x : L) : x ∈ chainInfValuationSubring c hS hc ↔ ∀ s ∈ c, x ∈ s := Set.mem_sInter
 
-theorem coe_chainInfValuationSubring (c : Set (Set L)) (hS : ∀ s ∈ c, ∃ O : ValuationSubring L, (O : Set L) = s)
-    (hc : IsChain (· ⊆ ·) c) : ((chainInfValuationSubring c hS hc : ValuationSubring L) : Set L) = ⋂₀ c := rfl
-
 theorem res_inv (O : ValuationSubring L) {x : L} (hx : x ∈ O)
     (h0 : IsLocalRing.residue O ⟨x, hx⟩ ≠ 0) :
     ∃ h : x⁻¹ ∈ O, IsLocalRing.residue O ⟨x⁻¹, h⟩ = (IsLocalRing.residue O ⟨x, hx⟩)⁻¹ := by

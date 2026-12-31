@@ -11,22 +11,6 @@ namespace S3Base
 
 variable {Om F E : Type} [Field Om] [Field F] [Field E] [Algebra Om F] [Algebra F E]
 
-theorem isGalois_of (h0 : CharZero F) (hE : IsAlgClosed E) (halg : Algebra.IsAlgebraic F E) :
-    IsGalois F E := by
-  have : IsAlgClosure F E := ⟨hE, halg⟩
-  exact IsAlgClosure.isGalois F E
-
-theorem hypGalois {p g : ℕ} {f : Om[X]} {C : KCurve Om F f} (h : SmoothCurveCharZeroSetting E p g C) :
-    IsGalois F E := by
-  have := h.char0
-  have h0 : CharZero F := charZero_of_injective_algebraMap (algebraMap Om F).injective
-  exact isGalois_of h0 h.closedE h.alg
-
-theorem hypNormal {p g : ℕ} {f : Om[X]} {C : KCurve Om F f} (h : SmoothCurveCharZeroSetting E p g C) :
-    Normal F E := by
-  have := hypGalois h
-  infer_instance
-
 variable (p : ℕ)
 
 theorem fixing [IsGalois F E] :

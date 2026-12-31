@@ -8,10 +8,6 @@ namespace G
 
 open PadicSections.B
 
-def CohomologyFiniteDimensional : Prop :=
-  ∀ (k F : Type) [Field k] [IsAlgClosed k] [Field F] [Algebra k F], IsFunField k F →
-    ∀ C : Set (HPlace k F), C.Finite → ∀ D : HDiv k F, FiniteDimensional k (DualCohomologyQuotient k C D)
-
 def FrobeniusOperatorLinear : Prop :=
   ∀ (k F : Type) [Field k] [IsAlgClosed k] [Field F] [Algebra k F] (p a : ℕ) (s : ConstantPreservingAut₃ k F)
     (C : Set (HPlace k F)), DualTraceFormulaSetting k F p a s C → ∀ H : F,
@@ -32,23 +28,6 @@ def InducedDetTrivial : Prop :=
       ∀ [FiniteDimensional k (DualCohomologyQuotient k C D)] (A : DualCohomologyQuotient k C D →ₗ[k] DualCohomologyQuotient k C D),
         (∀ f : F, A (Submodule.Quotient.mk f) = Submodule.Quotient.mk (grdFr s (p ^ a) H f)) →
         PowerSeries.trunc (M + 1) ((LinearMap.charpoly A).reverse : PowerSeries k) = 1
-
-theorem detTrivial_of_inducedDetTrivial (hFD : CohomologyFiniteDimensional) (hL : FrobeniusOperatorLinear)
-    (hK : FrobeniusOperatorPreservesLevel) (hC : InducedDetTrivial) : DeterminantTrivialOfNoFixedPlace := by
-  intro k F _ _ _ _ p a s C hS S D H hA hD M hM
-  have : FiniteDimensional k (DualCohomologyQuotient k C D) := hFD k F hS.2.2.2.1 C hS.2.2.2.2.2.2.1 D
-  obtain ⟨hadd, hsmul⟩ := hL k F p a s C hS H
-  let L : F →ₗ[k] F :=
-    { toFun := grdFr s (p ^ a) H
-      map_add' := hadd
-      map_smul' := hsmul }
-  have hle : riemannRochAddLocalSubmodule k C (-D) ≤ (riemannRochAddLocalSubmodule k C (-D)).comap L := fun f hf => hK k F p a s C hS S D H hA f hf
-  have hex : FiniteDimensional k (DualCohomologyQuotient k C D) ∧ ∃ A : DualCohomologyQuotient k C D →ₗ[k] DualCohomologyQuotient k C D,
-      ∀ f : F, A (Submodule.Quotient.mk f) = Submodule.Quotient.mk (grdFr s (p ^ a) H f) :=
-    ⟨inferInstance, Submodule.mapQ _ _ L hle, fun f => by simp [L]⟩
-  unfold grdDet2
-  rw [dif_pos hex]
-  exact hC k F p a s C hS S D H hA hD M hM _ hex.2.choose_spec
 
 end G
 end PadicSections

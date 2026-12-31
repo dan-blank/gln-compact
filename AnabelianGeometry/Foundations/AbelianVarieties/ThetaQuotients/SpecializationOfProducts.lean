@@ -90,7 +90,4 @@ theorem to_prod (s : Sp Ω) {ι : Type} (ν : ι →₀ ℤ) (a b : ι → Ω)
     s.SpecializesTo₂ (ν.prod fun v n => a v ^ n) (ν.prod fun v n => b v ^ n) :=
   to_fprod s _ _ _ fun v hv => to_zpow s (h v hv).1 _ (h v hv).2
 
-theorem to_self (s : Sp Ω) (L : IntermediateField K Ω) (hs : s.IsSpecializationOver L) {a : Ω} (ha : a ∈ L) :
-    s.SpecializesTo₂ a a := hs a ha
-
 end PadicSections.G.FixedIntegerCombinations

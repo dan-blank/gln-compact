@@ -47,10 +47,6 @@ def below [IsAlgClosed K] (hL : IsFunField K L) (e : M →ₐ[K] L)
   ⟨Q.1.comap e.toRingHom, fun c => by rw [ValuationSubring.mem_comap]; simpa using Q.2.1 c,
     comap_ne_top hL e hx Q⟩
 
-theorem below_val [IsAlgClosed K] (hL : IsFunField K L) (e : M →ₐ[K] L)
-    {x : M} (hx : ∀ c, x ≠ algebraMap K M c) (Q : HPlace K L) :
-    (below hL e hx Q).1 = Q.1.comap e.toRingHom := rfl
-
 end A
 
 section P2

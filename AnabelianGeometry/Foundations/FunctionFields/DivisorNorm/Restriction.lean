@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FunctionFields.DivisorNorm.Statement
+import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.DivisorClasses.GaloisAction
 
 namespace PadicSections
 namespace H
@@ -41,10 +41,6 @@ theorem LNormA_res_eq [Algebra.IsIntegral F' F] (Q : HPlace K F) (P : HPlace K F
 noncomputable def DivisorRestrictionPushforward [Algebra.IsIntegral F' F] : HDiv K F →+ HDiv K F' :=
   Finsupp.mapDomain.addMonoidHom LNormA_res
 
-theorem divisorRestrictionPushforward_single [Algebra.IsIntegral F' F] (Q : HPlace K F) (n : ℤ) :
-    DivisorRestrictionPushforward (F' := F') (Finsupp.single Q n) = Finsupp.single (LNormA_res (F' := F') Q) n := by
-  simp [DivisorRestrictionPushforward, Finsupp.mapDomain_single]
-
 end
 
 
@@ -52,29 +48,6 @@ section
 
 variable {K F' F : Type} [Field K] [Field F'] [Field F] [Algebra K F'] [Algebra K F]
   [Algebra F' F] [IsScalarTower K F' F] [Algebra.IsIntegral F' F]
-
-theorem LNormA_res_push (s : ConstantPreservingAut₃ K F) (s' : ConstantPreservingAut₃ K F')
-    (hs : ∀ a : F', s.σ (algebraMap F' F a) = algebraMap F' F (s'.σ a)) (Q : HPlace K F) :
-    LNormA_res (F' := F') (HPlace.push s Q) = HPlace.push s' (LNormA_res Q) := by
-  apply Subtype.ext
-  refine ValuationSubring.ext _ _ fun a => ?_
-  have e : s.σ.symm (algebraMap F' F a) = algebraMap F' F (s'.σ.symm a) := by
-    apply s.σ.injective
-    rw [RingEquiv.apply_symm_apply, hs, RingEquiv.apply_symm_apply]
-  change a ∈ (LNormA_res (HPlace.push s Q)).1 ↔ a ∈ (LNormA_res Q).1.comap s'.σ.symm.toRingHom
-  rw [LNormA_mem_res, ValuationSubring.mem_comap, LNormA_mem_res]
-  change s.σ.symm.toRingHom (algebraMap F' F a) ∈ Q.1 ↔ _
-  change s.σ.symm (algebraMap F' F a) ∈ Q.1 ↔ _
-  rw [e]; rfl
-
-theorem divisorRestrictionPushforward_push (s : ConstantPreservingAut₃ K F) (s' : ConstantPreservingAut₃ K F')
-    (hs : ∀ a : F', s.σ (algebraMap F' F a) = algebraMap F' F (s'.σ a)) (D : HDiv K F) :
-    DivisorRestrictionPushforward (F' := F') (HDiv.push s D) = HDiv.push s' (DivisorRestrictionPushforward D) := by
-  simp only [DivisorRestrictionPushforward, HDiv.push, Finsupp.mapDomain.addMonoidHom_apply]
-  rw [← Finsupp.mapDomain_comp, ← Finsupp.mapDomain_comp]
-  congr 1
-  funext Q
-  exact LNormA_res_push s s' hs Q
 
 theorem LNormA_exists_above (P : HPlace K F') : ∃ Q : HPlace K F, LNormA_res Q = P := by
   obtain ⟨B, hB, hloc⟩ := IsLocalRing.exists_factor_valuationRing

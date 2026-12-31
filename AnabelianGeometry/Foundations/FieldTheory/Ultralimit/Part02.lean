@@ -3,7 +3,6 @@ import AnabelianGeometry.Foundations.FieldTheory.Ultralimit.EventualGenusHypothe
 import AnabelianGeometry.Foundations.Curves.UltraproductRiemannRoch.Main
 import AnabelianGeometry.Foundations.Curves.FunctionDegree.BoundedUniformizer
 import AnabelianGeometry.Foundations.FieldTheory.Ultralimit.Places
-import AnabelianGeometry.Foundations.FieldTheory.Ultralimit.EventualGenusStatement
 
 noncomputable section
 

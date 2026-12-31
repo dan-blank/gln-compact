@@ -20,7 +20,6 @@ theorem chart (hc : HCh) {C : CoordinateChart K} {S S₁ : ValuationSubringSet K
 def mv {C : CoordinateChart K} {S : ValuationSubringSet K} (R : Sys C l S) (m : ℕ) (t : Fin m → K) (S₁ : ValuationSubringSet K)
     (h : ∀ s : ValuationSubring (Cl K), s ≠ ⊤ → below s ∉ S₁ → ∀ g : ConstantExtensionFixingSubgroup C R.c, InertAt (g : GK K) s → R.ρ g = 1) : Sys ⟨C.p, C.f, m, t⟩ l S₁ :=
   ⟨R.c, R.d, R.hc, R.ρ, R.cont, R.fin, h⟩
-theorem mv_sat {C : CoordinateChart K} {S : ValuationSubringSet K} (R : Sys C l S) (m t S₁ h) : (mv R m t S₁ h).sat ka = R.sat ka := rfl
 theorem ev_of (kf : CuspFormHypothesesConjunction) (kl : LocalAlgebraFacts) [Finite ka] {gen K0 om} {ψ : AddChar ka (PadicAlgCl l)} {pi : P ka K → Kˣ} (h : FunctionFieldLFunctionRoots.FunctionalEquationEnv gen K0 om ψ pi) : HeckeEigenvalueFrame gen K0 om ψ pi :=
   ⟨kf, kl, ⟨‹_›, h.1, inferInstance, inferInstance, h.2.1, h.2.2.1⟩, h.2.2.2⟩
 theorem order_ge_iff_uniformizer_zpow_dvd {V : P ka K} {π : Kˣ} (h : B.IsUnif V (π : K)) {x : K} {n : ℤ} : FunctionFieldLFunctionRoots₂.Og V x n ↔ Lo.IsDivisibleByUniformizerPow V.1 π x n :=

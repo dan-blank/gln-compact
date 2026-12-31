@@ -50,26 +50,6 @@ theorem jointLevelMonoid_ext {κ : ℕ} (x y : JointLevelMonoid Md Mu Mt Mv G PP
     (h5 : JointGroupCharacterComponent x = JointGroupCharacterComponent y) (h6 : JointPointCharacterComponent x = JointPointCharacterComponent y) : x = y :=
   Prod.ext h1 (Prod.ext h2 (Prod.ext h3 (Prod.ext h4 (Prod.ext h5 h6))))
 
-section
-variable {κ : ℕ} (x y : JointLevelMonoid Md Mu Mt Mv G PP κ)
-theorem jointFirstComponent_mul : JointFirstComponent (x * y) = JointFirstComponent x * JointFirstComponent y := rfl
-theorem jointSecondComponent_mul : JointSecondComponent (x * y) = JointSecondComponent x * JointSecondComponent y := rfl
-theorem jointThirdComponent_mul : JointThirdComponent (x * y) = JointThirdComponent x * JointThirdComponent y := rfl
-theorem jointTargetComponent_mul : JointTargetComponent (x * y) = JointTargetComponent x * JointTargetComponent y := rfl
-theorem jointGroupCharacterComponent_mul : JointGroupCharacterComponent (x * y) = JointGroupCharacterComponent x * JointGroupCharacterComponent y := rfl
-theorem jointPointCharacterComponent_mul : JointPointCharacterComponent (x * y) = JointPointCharacterComponent x * JointPointCharacterComponent y := rfl
-end
-
-theorem jointLevelMonoid_fin (hd : Md.IsNonemptyWordModel) (hu : Mu.IsNonemptyWordModel) (ht : Mt.IsNonemptyWordModel) (hv : Mv.IsNonemptyWordModel) [Finite G] [Finite PP]
-    [NeZero (qq X - 1)] (κ : ℕ) [Finite (Wkk X om κ)] [Finite (PowerQuotientRing W0 (p : W0) κ)] :
-    Finite (JointLevelMonoid Md Mu Mt Mv G PP κ) := by
-  have := finite_model_lattice_end Md hd κ
-  have := finite_model_lattice_end Mu hu κ
-  have := finite_model_lattice_end Mt ht κ
-  have := finite_model_lattice_end Mv hv κ
-  unfold JointLevelMonoid
-  infer_instance
-
 theorem chw_mem_rootsOfUnity {Gg : Type} (ch : Gg → LetterTuple X → (WittRingOfSource X om)ˣ) (g : Gg) (u : List (LetterTuple X))
     (h : ∀ d, ch g d ^ (qq X - 1) = 1) : wordCharacterProduct ch g u ∈ rootsOfUnity (qq X - 1) (WittRingOfSource X om) := by
   rw [mem_rootsOfUnity]
@@ -108,59 +88,6 @@ theorem jointLevelWordImage_append (κ : ℕ) (u v : List (LetterTuple X)) :
     exact Subtype.ext (chw_append_eq_mul_rev ch g u v)
   · funext P
     exact Subtype.ext (chw_append_eq_mul_rev la P u v)
-
-def ToJointFamily (g : ∀ κ, JointLevelMonoid Md Mu Mt Mv G PP κ) : JointEndomorphismFamily X om Md Mu Mt Mv G PP where
-  Bd κ := JointFirstComponent (g κ)
-  Bu κ := JointSecondComponent (g κ)
-  Bt κ := JointThirdComponent (g κ)
-  TargetEndomorphism j κ := JointTargetComponent (g κ) j
-  cg x := (JointGroupCharacterComponent (g 0) x : (WittRingOfSource X om)ˣ)
-  cp P := (JointPointCharacterComponent (g 0) P : (WittRingOfSource X om)ˣ)
-
-theorem toJointFamily_mul (g g' : ∀ κ, JointLevelMonoid Md Mu Mt Mv G PP κ) :
-    ToJointFamily (fun κ => g κ * g' κ) = (ToJointFamily g).mul (ToJointFamily g') := rfl
-
-theorem jointLevelMonoid_isInJointWordClosure (Sl : Set (LetterTuple X)) (g : ∀ κ, JointLevelMonoid Md Mu Mt Mv G PP κ)
-    (hg : FFa (JointLevelWordImage hd hu ht hv ch la hch hla) Sl g) : IsInJointWordClosure ch la Sl (ToJointFamily g) := by
-  intro κ₀
-  obtain ⟨u, hu0, hS, hE⟩ := hg κ₀
-  refine ⟨u, hu0, hS, fun x => ?_, fun P => ?_, fun κ hκ => ⟨fun y => ?_, fun y => ?_, fun y => ?_,
-    fun j' y => ?_⟩⟩
-  · show ((JointGroupCharacterComponent (g 0) x : _) : (WittRingOfSource X om)ˣ) = wordCharacterProduct ch x u
-    rw [hE 0 (Nat.zero_le _)]; rfl
-  · show ((JointPointCharacterComponent (g 0) P : _) : (WittRingOfSource X om)ˣ) = wordCharacterProduct la P u
-    rw [hE 0 (Nat.zero_le _)]; rfl
-  · show ((JointFirstComponent (g κ) y : Md.L κ) : Md.A κ) = _
-    rw [hE κ hκ]; rfl
-  · show ((JointSecondComponent (g κ) y : Mu.L κ) : Mu.A κ) = _
-    rw [hE κ hκ]; rfl
-  · show ((JointThirdComponent (g κ) y : Mt.L κ) : Mt.A κ) = _
-    rw [hE κ hκ]; rfl
-  · show ((JointTargetComponent (g κ) j' y : Mv.L κ) : Mv.A κ) = _
-    rw [hE κ hκ]; rfl
-
-theorem exists_toJointFamily_eq_of_isInJointWordClosure (Sl : Set (LetterTuple X)) (B : JointEndomorphismFamily X om Md Mu Mt Mv G PP) (hB : IsInJointWordClosure ch la Sl B) :
-    ∃ g, FFa (JointLevelWordImage hd hu ht hv ch la hch hla) Sl g ∧ ToJointFamily g = B := by
-  obtain ⟨u0, -, -, hc0, hp0, -⟩ := hB 0
-  have mc : ∀ x, B.cg x ∈ rootsOfUnity (qq X - 1) (WittRingOfSource X om) := fun x => by
-    rw [hc0 x]; exact chw_mem_rootsOfUnity ch x u0 (hch x)
-  have mp : ∀ P, B.cp P ∈ rootsOfUnity (qq X - 1) (WittRingOfSource X om) := fun P => by
-    rw [hp0 P]; exact chw_mem_rootsOfUnity la P u0 (hla P)
-  refine ⟨fun κ => JointLevelMonoidMk (B.Bd κ) (B.Bu κ) (B.Bt κ) (fun j => B.TargetEndomorphism j κ) (fun x => ⟨B.cg x, mc x⟩)
-    (fun P => ⟨B.cp P, mp P⟩), ?_, rfl⟩
-  intro κ₀
-  obtain ⟨u, hu0, hS, hc, hp, hL⟩ := hB κ₀
-  refine ⟨u, hu0, hS, fun κ hκ => ?_⟩
-  apply jointLevelMonoid_ext
-  · exact LinearMap.ext fun y => Subtype.ext ((hL κ hκ).1 y)
-  · exact LinearMap.ext fun y => Subtype.ext ((hL κ hκ).2.1 y)
-  · exact LinearMap.ext fun y => Subtype.ext ((hL κ hκ).2.2.1 y)
-  · funext j'
-    exact LinearMap.ext fun y => Subtype.ext ((hL κ hκ).2.2.2 j' y)
-  · funext x
-    exact Subtype.ext (hc x)
-  · funext P
-    exact Subtype.ext (hp P)
 
 end
 

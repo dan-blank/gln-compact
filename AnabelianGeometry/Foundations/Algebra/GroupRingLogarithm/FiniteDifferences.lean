@@ -67,25 +67,3 @@ theorem alt {ι : Type} [DecidableEq ι] (g : ι → Γ) (l : List ι) (hl : l.N
       Nat.add_sub_add_right, Nat.succ_sub h2, pow_succ, List.map_cons, List.prod_cons]
     noncomm_ring
 end PadicSections.G.FiniteDifferences
-namespace PadicSections.G
-open PadicSections.G.FunctionFieldLanglands.GroupRingUnramifiedFrobenius PadicSections.G.IteratedDifferences PadicSections.G.FiniteDifferences
-theorem co_holds₂ : PadicSections.G.FunctionFieldLanglands.GroupRingUnramifiedFrobenius.ColouringsInRing := by
-  intro O T Γ _ _ _ _ m k g
-  obtain ⟨L, hL, e⟩ : ∃ L : List Γ, L.length = k ∧ (List.finRange (k + 1)).map g = g 0 :: L :=
-    ⟨((List.finRange k).map Fin.succ).map g, by simp, by rw [List.finRange_succ, List.map_cons]⟩
-  refine ⟨w m (g 0) L, fun i => by have := w_mem (O := O) m (g 0) L i; rwa [hL] at this, fun hk => ?_, fun hk => ?_, fun N => ?_⟩
-  · cases L with
-    | nil => exact absurd hL.symm hk
-    | cons a L => exact w_zero _ _ _ _
-  · rw [List.length_eq_zero_iff.1 (hL.trans hk)]; simp [w, D]
-  · have h := alt (T := T) g _ (List.nodup_finRange (k + 1)) fun h => (m h : T) ^ N
-    rw [List.toFinset_finRange, Finset.powerset_univ, List.length_finRange, e] at h
-    intro z
-    have hz : z = D (g 0 :: L) fun h => (m h : T) ^ N := by
-      rw [← h]; simp only [z, Units.val_pow_eq_pow_val]
-    have h1 := z_mem (O := O) m (g 0 :: L) N
-    have h2 := main (O := O) m (g 0) L N
-    rw [List.length_cons, J_succ] at h1
-    rw [hL] at h1 h2
-    exact hz ▸ ⟨h1, h2⟩
-end PadicSections.G

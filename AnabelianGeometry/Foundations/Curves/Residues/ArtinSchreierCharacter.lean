@@ -2,7 +2,8 @@ import AnabelianGeometry.Foundations.Statements.ProductFormula.CoefficientRings
 import AnabelianGeometry.Foundations.Curves.Residues.ExactDifferentialDivisor
 import AnabelianGeometry.Foundations.ClassFieldTheory.ArtinSchreierCharacter.Reciprocity
 import AnabelianGeometry.Foundations.ClassFieldTheory.ArtinSchreierCharacter.TraceInTower
-import AnabelianGeometry.Foundations.ClassFieldTheory.FunctionFieldCharacters.Part01
+import AnabelianGeometry.Foundations.ClassFieldTheory.TameDescent.DegreeCharacter
+import AnabelianGeometry.Foundations.FundamentalGroups.HondaTateConverse.OrderAndResidue
 
 noncomputable section
 open scoped Classical

@@ -42,21 +42,6 @@ theorem valuation_algebraMap_lt_one_of_comap_eq₅ (w : ValuationSubring κ) (u 
   have := one_lt_inv_iff₀.2 ⟨zero_lt_iff.2 hv, hx⟩
   exact absurd a2 (not_le.2 this)
 
-theorem valuation_algebraMap_eq_one_of_comap_eq₃ (w : ValuationSubring κ) (u : ValuationSubring F)
-    (hu : u.comap (algebraMap κ F) = w) (x : κ) (hx : w.valuation x = 1) :
-    u.valuation (algebraMap κ F x) = 1 := by
-  have hx0 : x ≠ 0 := by
-    rintro rfl
-    rw [map_zero] at hx
-    exact zero_ne_one hx
-  have hxw : x ∈ w := (w.valuation_le_one_iff _).1 hx.le
-  have hxi : x⁻¹ ∈ w := by
-    rw [← w.valuation_le_one_iff, map_inv₀, hx, inv_one]
-  have h1 : algebraMap κ F x ∈ u := by rw [← hu] at hxw; exact hxw
-  have h2 : (algebraMap κ F x)⁻¹ ∈ u := by
-    rw [← map_inv₀]; rw [← hu] at hxi; exact hxi
-  exact valuation_eq_one_of_mem_of_inv_mem₂₀ u _ (by simpa using hx0) h1 h2
-
 theorem rd_algebraMap_eq_of_valuation_sub_lt_one (w : ValuationSubring κ) (u : ValuationSubring F) (rd : u →+* L)
     (hu : u.comap (algebraMap κ F) = w) (hloc : IsLocalHom rd)
     (hL : ∀ f : L, ∃ h : algebraMap L F f ∈ u, rd ⟨_, h⟩ = f)

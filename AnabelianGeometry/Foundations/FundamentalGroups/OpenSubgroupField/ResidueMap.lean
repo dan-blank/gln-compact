@@ -1,8 +1,7 @@
 import Mathlib
 import AnabelianGeometry.Foundations.FundamentalGroups.OpenSubgroupField.NonNormalStatements
-import AnabelianGeometry.Foundations.FundamentalGroups.OpenSubgroupField.FrobeniusLift
 import AnabelianGeometry.Foundations.FundamentalGroups.OuterActionFactoring.FixedFieldFixing
-import AnabelianGeometry.Foundations.FundamentalGroups.TowerInstance.ValuationStabiliser
+import AnabelianGeometry.Foundations.Statements.MarkedCurves.FamilyCalculus
 
 noncomputable section
 
@@ -15,24 +14,6 @@ open IntermediateField
 theorem val_stab {L : Type} [Field L] (u : ValuationSubring L) (σ : L ≃+* L)
     (hσ : ∀ a, σ a ∈ u ↔ a ∈ u) (y : L) : u.valuation (σ y) < 1 ↔ u.valuation y < 1 := by
   rw [valuation_lt_one_iff_eq_zero_or_inv_not_mem₇, valuation_lt_one_iff_eq_zero_or_inv_not_mem₇, ← map_inv₀, hσ, map_eq_zero_iff σ σ.injective]
-
-theorem inert_of_same {K : Type} [Field K] (u : ValuationSubring (HE.Cl K)) (h g : HE.GK K) (N : ℕ)
-    (hh : (∀ a, h a ∈ u ↔ a ∈ u) ∧ ∀ a ∈ u, u.valuation (h a - a ^ N) < 1)
-    (hg : (∀ a, g a ∈ u ↔ a ∈ u) ∧ ∀ a ∈ u, u.valuation (g a - a ^ N) < 1) :
-    HE.InertAt (h⁻¹ * g) u := by
-  have hinv : ∀ b, h (h⁻¹ b) = b := fun b => by
-    rw [← AlgEquiv.mul_apply, mul_inv_cancel]; rfl
-  have hmem : ∀ a, (h⁻¹ * g) a ∈ u ↔ a ∈ u := by
-    intro a
-    rw [AlgEquiv.mul_apply, ← hh.1, hinv, hg.1]
-  refine ⟨hmem, fun a ha => ?_⟩
-  rw [← val_stab u h.toRingEquiv hh.1]
-  change u.valuation (h ((h⁻¹ * g) a - a)) < 1
-  rw [map_sub, AlgEquiv.mul_apply, hinv]
-  have : g a - h a = (g a - a ^ N) - (h a - a ^ N) := by ring
-  rw [this]
-  exact Valuation.map_sub_lt _ (hg.2 a ha) (hh.2 a ha)
-
 
 def resHom {K : Type} [Field K] (M : IntermediateField K (HE.Cl K)) (u : ValuationSubring (HE.Cl K)) :
     HE.below u →+* u.comap (algebraMap M (HE.Cl K)) where

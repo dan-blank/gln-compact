@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.GaloisCohomology.LatticeCocycles.SurjectivityStatement
+import AnabelianGeometry.Foundations.GaloisCohomology.LatticeCocycles.StableLatticeStatement
 import AnabelianGeometry.Foundations.GaloisCohomology.FreeProLCocycles.AdicModules
 
 set_option linter.unusedSectionVars false

@@ -73,27 +73,7 @@ def IsDensePlaceSet (p : ℕ) (PL : Set (ValuationSubring (HE.Cl K))) : Prop :=
     (S : Set (ValuationSubring K)), S.Finite →
     ∃ u ∈ PL, HE.below u ∉ S ∧ ∃ (ph : HE.GK K) (n : ℕ), HE.DegIs p u n ∧ HE.Fr p ph u n ∧ g⁻¹ * ph ∈ N
 
-theorem den_iff_isDensePlaceSet (p : ℕ) (D : HE.Datum K) : HE.Den p D ↔ IsDensePlaceSet p D.PL := Iff.rfl
-
 end Law
-
-def Law0Core : Prop :=
-  ∀ (p l n : ℕ), p.Prime → l.Prime → p ≠ l → 3 ≤ n →
-  ∀ (ka K : Type) [Field ka] [Finite ka] [CharP ka p] [Field K] [Algebra ka K], B.IsFunField ka K →
-  ∀ (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
-    [TotallyDisconnectedSpace E] (π : E →* HE.GK K), Continuous π → Function.Surjective π →
-  ∀ (c : Fin n → π.ker) (S : Set (ValuationSubring K)), S.Finite → InertiaInnerOutside π S →
-  ∀ PL : Set (ValuationSubring (HE.Cl K)), (∀ u ∈ PL, HE.below u ∉ S) → IsDensePlaceSet p PL →
-  (∀ u ∈ PL, ∃ d : ℕ, HE.DegIs p u d ∧ ∃ a : Fin n → Option (kF (K := K) p), PtNorm a ∧
-    (∀ i, Option.map (fun x => x ^ (p ^ d)) (a i) = a i) ∧
-    ∃ al : MarkedLineGaloisGroup l a ≃ₜ* π.ker, Mark π.ker c l a al ∧
-    ∃ ph : MarkedLineTower l a ≃+* MarkedLineTower l a, FixesLineCoordinate l a ph ∧ ActsAsPowOnConstants l a (p ^ d) ph ∧
-    ∃ e : E, HE.Fr p (π e) u d ∧ Rel π.ker l a ph al e) →
-  ∃ a : Fin n → Option (HE.Cl K), PtNorm a ∧ (∀ (g : HE.GK K) i, Option.map (⇑g) (a i) = a i) ∧
-    ∃ al : MarkedLineGaloisGroup l a ≃ₜ* π.ker, Mark π.ker c l a al ∧
-      ∀ (g : HE.GK K) (gh : MarkedLineTower l a ≃+* MarkedLineTower l a), FixesLineCoordinate l a gh →
-        (∀ x : HE.Cl K, gh (cM l a x) = cM l a (g x)) →
-        ∃ e : E, π e = g ∧ Rel π.ker l a gh al e
 
 end HR
 end G

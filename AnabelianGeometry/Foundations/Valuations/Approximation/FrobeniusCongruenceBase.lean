@@ -8,12 +8,6 @@ noncomputable section
 namespace PadicSections
 namespace G
 
-theorem pow_prime_pow_mul_eq_self₅ {R : Type} [Monoid R] (p : ℕ) {y : R} {a : ℕ} (h : y ^ (p ^ a) = y) (t : ℕ) :
-    y ^ (p ^ (a * t)) = y := by
-  induction t with
-  | zero => simp
-  | succ t ih => rw [mul_add, mul_one, pow_add, pow_mul, ih, h]
-
 theorem valuation_sub_lt_one_iff_residue_eq {F : Type} [Field F] (W : ValuationSubring F) {y z : F} (hy : y ∈ W)
     (hz : z ∈ W) :
     W.valuation (y - z) < 1 ↔ IsLocalRing.residue W ⟨y, hy⟩ = IsLocalRing.residue W ⟨z, hz⟩ := by

@@ -45,16 +45,6 @@ theorem proj_right (E1 E2 : IntermediateField L0 Ω) (hF : Fr E1 E2) {n : ℕ} (
   rw [map_zero, map_sum] at this
   simpa [Ψ] using this
 
-theorem proj_left (E1 E2 : IntermediateField L0 Ω) (hF : Fr E1 E2) {n : ℕ} (a b : Fin n → Ω)
-    (ha : ∀ i, a i ∈ E1) (hb : ∀ i, b i ∈ E2) (hab : ∑ i, a i * b i = 0) (ν : E1 →ₗ[L0] Ω) :
-    ∑ i, ν ⟨a i, ha i⟩ * b i = 0 := by
-  have hz := zero_of E1 E2 hF a b ha hb hab
-  let Ψ : E1 ⊗[L0] E2 →ₗ[L0] Ω :=
-    TensorProduct.lift (((LinearMap.mul L0 Ω).comp ν).compl₂ (E2.val.toLinearMap))
-  have := congrArg Ψ hz
-  rw [map_zero, map_sum] at this
-  simpa [Ψ] using this
-
 theorem li (E1 E2 : IntermediateField L0 Ω) (hF : Fr E1 E2) {n : ℕ} (a b : Fin n → Ω)
     (ha : ∀ i, a i ∈ E1) (hb : ∀ i, b i ∈ E2) (hli : LinearIndependent L0 b)
     (hab : ∑ i, a i * b i = 0) : ∀ i, a i = 0 := by

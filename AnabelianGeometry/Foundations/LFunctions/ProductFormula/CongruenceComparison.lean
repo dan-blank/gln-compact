@@ -57,8 +57,6 @@ theorem divisorCondition (hB : IsFunctionFieldCharPrimeToEll l p ka K) {W : Matr
   · exact Finset.prod_congr rfl fun x _ => Finsupp.prod_single_index (by simp)
 theorem reduction_scalar_twist (R : Type) [CommRing R] [Algebra (PadicAlgClosureIntegers₅ l) R] (c : GK K → PadicAlgClosureIntegers₅ l) (f : MatrixValuedFunction (GK K) (PadicAlgClosureIntegers₅ l) d) : rd R (sc c f) = sc (up R c) (rd R f) := by
   funext g; ext i j; simp [rd, sc, up]
-theorem reduction_rank_one (R : Type) [CommRing R] [Algebra (PadicAlgClosureIntegers₅ l) R] (c : GK K → PadicAlgClosureIntegers₅ l) : rd R (o1 c) = o1 (up R c) := by
-  funext g; ext i j; simp [rd, o1, up]
 theorem inertiaOff_antitone {Z Z' : ValuationSubringSet K} (h : Z ⊆ Z') : InertiaOff₂ Z' ⊆ InertiaOff₂ Z := fun _ ⟨s, a, b⟩ => ⟨s, ⟨a.1, fun e => a.2 (h e)⟩, b⟩
 theorem cmp (h2 : E2) (hB : IsFunctionFieldCharPrimeToEll l p ka K) {f : MatrixValuedFunction (GK K) (PadicAlgClosureIntegers₅ l) d} {W : MatrixValuedFunction (GK K) (PadicAlgClosureIntegers₅ l) d'} (hf : IsMultiplicativeOn₄ ⊤ f) (hW : IsMultiplicativeOn₄ ⊤ W) (hI : ∀ g ∈ InertiaOff₂ S, f g = 1 ∧ W g = 1)
     {c c' : ClosureValuationSubring K → ℤ} (h : {o : PlaceOrbitQuotient (⊤ : Subgroup (GK K)) | c o.out ≠ 0}.Finite) (h' : {o : PlaceOrbitQuotient (⊤ : Subgroup (GK K)) | c' o.out ≠ 0}.Finite) {j : ℕ}

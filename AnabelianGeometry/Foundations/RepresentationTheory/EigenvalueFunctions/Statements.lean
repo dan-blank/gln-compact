@@ -13,10 +13,6 @@ open Classical in
 def ofMultisetUnits {F : Type} [Field F] (m : Multiset F) : MonoidAlgebra ℤ Fˣ :=
   (m.map fun a => if h : a = 0 then 0 else MonoidAlgebra.of ℤ Fˣ (Units.mk0 a h)).sum
 
-def endEigenvalues {F V : Type} [Field F] [AddCommGroup V] [Module F V] [Module.Finite F V]
-    (f : V →ₗ[F] V) : MonoidAlgebra ℤ Fˣ :=
-  ofMultisetUnits (LinearMap.charpoly f).roots
-
 def matrixEigenvalues {F n : Type} [Field F] [Fintype n] [DecidableEq n] (A : Matrix n n F) :
     MonoidAlgebra ℤ Fˣ :=
   ofMultisetUnits A.charpoly.roots

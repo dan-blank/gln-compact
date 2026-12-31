@@ -11,12 +11,6 @@ variable {F Ω : Type} [Field F] [Field Ω] [Algebra F Ω]
 def SpanPower {r : ℕ} (y : Fin (r + 1) → Ω) (m : ℕ) : Submodule F Ω :=
   Submodule.span F (Set.range y) ^ m
 
-theorem one_le_W1 {r : ℕ} (y : Fin (r + 1) → Ω) (hy0 : y 0 = 1) :
-    (1 : Submodule F Ω) ≤ Submodule.span F (Set.range y) := by
-  rw [Submodule.one_eq_span, Submodule.span_le]
-  rintro _ ⟨⟩
-  exact Submodule.subset_span ⟨0, hy0⟩
-
 theorem wp_mul_pre {r : ℕ} (y : Fin (r + 1) → Ω) {a b : ℕ} {u v : Ω} (hu : u ∈ SpanPower (F := F) y a)
     (hv : v ∈ SpanPower (F := F) y b) : u * v ∈ SpanPower (F := F) y (a + b) := by
   unfold SpanPower at *

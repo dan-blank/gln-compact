@@ -38,9 +38,6 @@ def val {G : Subring (Ω × L)} (hG : Fn G) : dom G →+* L where
   map_add' a b := vf_eq_of_mem_graph hG (a + b) (by
     have := G.add_mem (mk_vf_mem_graph G a) (mk_vf_mem_graph G b); simpa using this)
 
-theorem val_spec {G : Subring (Ω × L)} (hG : Fn G) (a : dom G) : ((a : Ω), val hG a) ∈ G :=
-  mk_vf_mem_graph G a
-
 theorem val_eq {G : Subring (Ω × L)} (hG : Fn G) (a : dom G) {b : L} (h : ((a : Ω), b) ∈ G) :
     val hG a = b := vf_eq_of_mem_graph hG a h
 

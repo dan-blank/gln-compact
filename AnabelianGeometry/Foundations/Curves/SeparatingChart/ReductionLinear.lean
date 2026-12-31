@@ -53,8 +53,6 @@ theorem chart_mem_integralOverChart (u : F) : u ∈ IntegralOverChart b u := by
 
 theorem add_mem_integralOverChart {u x y : F} (hx : x ∈ IntegralOverChart b u) (hy : y ∈ IntegralOverChart b u) : x + y ∈ IntegralOverChart b u := IsIntegral.add hx hy
 theorem mul_mem_integralOverChart {u x y : F} (hx : x ∈ IntegralOverChart b u) (hy : y ∈ IntegralOverChart b u) : x * y ∈ IntegralOverChart b u := IsIntegral.mul hx hy
-theorem pow_mem_It {u x : F} (hx : x ∈ IntegralOverChart b u) (n : ℕ) : x ^ n ∈ IntegralOverChart b u := IsIntegral.pow hx n
-
 theorem sum_up_mul_mem_It {u : F} {ι : Type} (T : Finset ι) (c : ι → b.O) (e : ι → F) (he : ∀ j ∈ T, e j ∈ IntegralOverChart b u) :
     ∑ j ∈ T, ArtinSchreierPicard.up b.O (c j) * e j ∈ IntegralOverChart b u := by
   induction T using Finset.induction_on with

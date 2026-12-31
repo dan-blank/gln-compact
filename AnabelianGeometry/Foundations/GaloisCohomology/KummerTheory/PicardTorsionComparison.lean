@@ -90,11 +90,6 @@ def σOf {y : Cl K} {Φ : (GK K → Cl K) → B.PicardZero (ClosureConstantField
     (s : GK K) (hs : ∀ x : Cl K, s x ∈ ConstantsAndKummerRootField p y ↔ x ∈ ConstantsAndKummerRootField p y) : B.ConstantPreservingAut₃ (ClosureConstantField (K := K) p) (ConstantsAndKummerRootField p y) :=
   Classical.choose (hΦ.eqv s hs)
 
-theorem σOf_val {y : Cl K} {Φ : (GK K → Cl K) → B.PicardZero (ClosureConstantField (K := K) p) (ConstantsAndKummerRootField p y)}
-    (hΦ : KummerTorsionEquivalence l y Φ) (s : GK K) (hs : ∀ x : Cl K, s x ∈ ConstantsAndKummerRootField p y ↔ x ∈ ConstantsAndKummerRootField p y) (x : ConstantsAndKummerRootField p y) :
-    (((σOf hΦ s hs).σ x : ConstantsAndKummerRootField p y) : Cl K) = s x :=
-  (Classical.choose_spec (hΦ.eqv s hs)).1 x
-
 theorem σOf_eqv {y : Cl K} {Φ : (GK K → Cl K) → B.PicardZero (ClosureConstantField (K := K) p) (ConstantsAndKummerRootField p y)}
     (hΦ : KummerTorsionEquivalence l y Φ) (s : GK K) (hs : ∀ x : Cl K, s x ∈ ConstantsAndKummerRootField p y ↔ x ∈ ConstantsAndKummerRootField p y) (χ : GK K → Cl K)
     (hχ : IsUnramifiedGeometricCharacter l (ConstantsAndKummerRootField p y) χ) :

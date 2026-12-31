@@ -13,14 +13,6 @@ section
 
 variable {k F E : Type} [Field k] [Field F] [Field E] [Algebra k F] [Algebra k E]
 
-theorem placePush_algEquiv_mul (g h : E ≃ₐ[k] E) (W : B.HPlace k E) :
-    B.HPlace.push (kaA (g * h)) W = B.HPlace.push (kaA g) (B.HPlace.push (kaA h) W) := by
-  apply Subtype.ext
-  ext x
-  simp only [B.HPlace.push, kaA, ValuationSubring.mem_comap]
-  change (g * h).symm x ∈ W.1 ↔ h.symm (g.symm x) ∈ W.1
-  rfl
-
 theorem divisor_push_aut_mul (g h : E ≃ₐ[k] E) (X : B.HDiv k E) :
     B.HDiv.push (kaA (g * h)) X = B.HDiv.push (kaA g) (B.HDiv.push (kaA h) X) := by
   simp only [B.HDiv.push, Finsupp.mapDomain.addMonoidHom_apply]

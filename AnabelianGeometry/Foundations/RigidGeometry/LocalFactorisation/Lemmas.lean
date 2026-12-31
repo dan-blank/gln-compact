@@ -28,9 +28,4 @@ theorem valuation_le_one_of_val {B L : Type} [Field B] [Field L] [Algebra B L] (
   rw [e]
   exact (Valuation.map_add _ _ _).trans (max_le hv'.le hc)
 
-theorem sum_mul_ite_eq_cast_sum_filter {ι : Type} [Fintype ι] (P : ι → Prop) (e : ι → ℕ) :
-    ∑ s, (e s : ℤ) * (if P s then 1 else 0) = ((∑ s ∈ Finset.univ.filter P, e s : ℕ) : ℤ) := by
-  push_cast
-  rw [Finset.sum_filter]
-  exact Finset.sum_congr rfl fun s _ => by split_ifs <;> simp
 end PadicSections.G.LocalCurveModels

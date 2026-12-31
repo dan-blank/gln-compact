@@ -53,43 +53,4 @@ theorem morphismAlongMultiple_holds : MorphismAlongMultiple := by
     rw [this]
     exact T.Λ.neg_mem hrl
 
-theorem divisionPointsFinite_holds : DivisionPointsFinite := by
-  intro p K k Ω _ _ _ _ _ _ _ hp hU h T hT m hm z
-  obtain ⟨L, hL, -⟩ := hT.o5h 0
-  have hJ : Finite (T.TorsionQuotient m) := DivisionPointConjugates.finite_torsionQuotient hT hm L hL
-  by_cases hne : {x : ZarhinThetaJacobians.ThetaQuotientGroup T | m • x = z}.Nonempty
-  · obtain ⟨x₀, hx₀⟩ := hne
-    have hmem : ∀ x : {x : ZarhinThetaJacobians.ThetaQuotientGroup T | m • x = z},
-        Quotient.out x.1 - Quotient.out x₀ ∈ T.TorsionPreimageSubgroup m := by
-      intro x
-      show m • (Quotient.out x.1 - Quotient.out x₀) ∈ T.Λ
-      have hx := x.2
-      simp only [Set.mem_ofPred_eq] at hx hx₀
-      rw [← QuotientAddGroup.eq_zero_iff]
-      rw [QuotientAddGroup.mk_nsmul, QuotientAddGroup.mk_sub]
-      have e1 : (QuotientAddGroup.mk (Quotient.out x.1) : ZarhinThetaJacobians.ThetaQuotientGroup T) = x.1 := Quotient.out_eq' _
-      have e2 : (QuotientAddGroup.mk (Quotient.out x₀) : ZarhinThetaJacobians.ThetaQuotientGroup T) = x₀ := Quotient.out_eq' _
-      rw [e1, e2, smul_sub, hx, hx₀, sub_self]
-    let f : {x : ZarhinThetaJacobians.ThetaQuotientGroup T | m • x = z} → T.TorsionQuotient m := fun x =>
-      QuotientAddGroup.mk (⟨Quotient.out x.1 - Quotient.out x₀, hmem x⟩ : T.TorsionPreimageSubgroup m)
-    have hf : Function.Injective f := by
-      intro x x' hxx
-      have := QuotientAddGroup.eq.1 hxx
-      rw [AddSubgroup.mem_addSubgroupOf] at this
-      simp only [AddSubgroup.coe_add, AddSubgroup.coe_neg] at this
-      have h2 : Quotient.out x'.1 - Quotient.out x.1 ∈ T.Λ := by
-        have e : -(Quotient.out x.1 - Quotient.out x₀) + (Quotient.out x'.1 - Quotient.out x₀) =
-            Quotient.out x'.1 - Quotient.out x.1 := by abel
-        rw [← e]; exact this
-      apply Subtype.ext
-      have h3 : (QuotientAddGroup.mk (Quotient.out x'.1) : ZarhinThetaJacobians.ThetaQuotientGroup T) = QuotientAddGroup.mk (Quotient.out x.1) :=
-        QuotientAddGroup.eq_iff_sub_mem.2 h2
-      rw [QuotientAddGroup.out_eq', QuotientAddGroup.out_eq'] at h3
-      exact h3.symm
-    have : Finite {x : ZarhinThetaJacobians.ThetaQuotientGroup T | m • x = z} := Finite.of_injective f hf
-    exact Set.toFinite _
-  · rw [Set.not_nonempty_iff_eq_empty] at hne
-    rw [hne]
-    exact Set.finite_empty
-
 end PadicSections.G.Mv

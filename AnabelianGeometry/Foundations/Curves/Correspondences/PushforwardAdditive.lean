@@ -28,10 +28,6 @@ theorem eq_of_Pu_of_Pu (a : F →ₐ[k] E) (hcomap : ∀ W : HPlace k E, ∃ V :
   rw [e1] at e2
   exact zpow_right_injective₀ (val_pos_of_unif W hu) (ne_of_lt hu.1) e2
 
-theorem isDivisorPullback_zero (a : F →ₐ[k] E) : IsDivisorPullback₂ a 0 0 := by
-  intro W V t u _ _ _
-  simp
-
 theorem isDivisorPullback_add (a : F →ₐ[k] E) {D₁ D₂ : HDiv k F} {D₁' D₂' : HDiv k E} (h₁ : IsDivisorPullback₂ a D₁ D₁')
     (h₂ : IsDivisorPullback₂ a D₂ D₂') : IsDivisorPullback₂ a (D₁ + D₂) (D₁' + D₂') := by
   intro W V t u hV ht hu
@@ -44,9 +40,6 @@ theorem isDivisorPullback_add (a : F →ₐ[k] E) {D₁ D₂ : HDiv k F} {D₁' 
 theorem eq_of_Ph_of_Ph (b : F' →ₐ[k] E) {D' : HDiv k E} {D₁ D₂ : HDiv k F'} (h₁ : IsDivisorPushforward b D' D₁)
     (h₂ : IsDivisorPushforward b D' D₂) : D₁ = D₂ := by
   ext V; rw [h₁ V, h₂ V]
-
-theorem isDivisorPushforward_zero (b : F' →ₐ[k] E) : IsDivisorPushforward b 0 0 := by
-  intro V; simp
 
 theorem isDivisorPushforward_add (b : F' →ₐ[k] E) {D₁ D₂ : HDiv k E} {D₁' D₂' : HDiv k F'} (h₁ : IsDivisorPushforward b D₁ D₁')
     (h₂ : IsDivisorPushforward b D₂ D₂') : IsDivisorPushforward b (D₁ + D₂) (D₁' + D₂') := by

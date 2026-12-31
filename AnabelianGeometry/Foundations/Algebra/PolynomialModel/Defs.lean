@@ -54,23 +54,6 @@ def TargetPolynomialModel (X : Src K) (om : TeichmullerMapData X.k p) : Truncate
   L κ := Polynomial.degreeLT (BaseWittLevelRing X om κ) (3 * qq X ^ (κ - 1) + 1)
   ps κ := psiLevelDescent X om κ
 
-def BaseWittRingLocal : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] (X : Src K), SrcAx p X →
-  ∀ om : TeichmullerMapData X.k p, IsAdditiveModMaximalIdeal om → WRing X om (W0 X om)
-
-def TgtAx2 : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] (X : Src K), SrcAx p X →
-  ∀ om : TeichmullerMapData X.k p, IsAdditiveModMaximalIdeal om → (TargetPolynomialModel X om).IsNonemptyWordModel
-
-def TgtTr : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] (X : Src K), SrcAx p X →
-  ∀ om : TeichmullerMapData X.k p, IsAdditiveModMaximalIdeal om → TrV X om (W0 X om) (TargetPolynomialModel X om)
-
-def TgtFacts : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] (X : Src K), SrcAx p X →
-  ∀ om : TeichmullerMapData X.k p, IsAdditiveModMaximalIdeal om → TgtV (TargetPolynomialModel X om)
-
-theorem tgtEx_of (hW : BaseWittRingLocal) (hA : TgtAx2) (hT : TgtTr) (hF : TgtFacts) : TgtEx := by
-  intro p _ K _ X hX om hom
-  exact ⟨W0 X om, TargetPolynomialModel X om, hW p K X hX om hom, hA p K X hX om hom, hT p K X hX om hom,
-    hF p K X hX om hom⟩
-
 end Hzk
 end G
 end PadicSections

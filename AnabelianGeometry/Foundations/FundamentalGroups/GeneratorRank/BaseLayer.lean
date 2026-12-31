@@ -25,9 +25,6 @@ theorem bijective_algebraMap_towerLayerField_top (S : Set (HPlace k L)) :
 def topLayerEquiv (S : Set (HPlace k L)) : L ≃+* towerLayerField (⊤ : Subgroup (towerGaloisGroup₂ k L A l S)) :=
   RingEquiv.ofBijective _ (bijective_algebraMap_towerLayerField_top S)
 
-theorem topLayerEquiv_apply (S : Set (HPlace k L)) (x : L) :
-    topLayerEquiv (A := A) (l := l) S x = algebraMap L _ x := rfl
-
 theorem topLayer_genus_and_places (S : Set (HPlace k L)) (hk : IsAlgClosed k) (hF : IsFunField k L)
     (hS : S.Finite) :
     letI := layerConstantAlgebra (⊤ : Subgroup (towerGaloisGroup₂ k L A l S))

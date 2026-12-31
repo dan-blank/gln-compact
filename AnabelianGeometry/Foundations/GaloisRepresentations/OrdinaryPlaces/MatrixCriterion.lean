@@ -1,7 +1,7 @@
 import AnabelianGeometry.Foundations.Valuations.Places.Main
 import AnabelianGeometry.Foundations.Valuations.DecompositionGroups.ConstantsUnramified
 import AnabelianGeometry.Foundations.FundamentalGroups.LevelTransport.FunctionField
-import AnabelianGeometry.Foundations.GaloisRepresentations.OrdinaryPlaces.Main
+import AnabelianGeometry.Foundations.GaloisRepresentations.OrdinaryPlaces.Reduction
 import AnabelianGeometry.Foundations.Algebra.RamifiedWittVectors.Structure
 import AnabelianGeometry.Foundations.Algebra.RamifiedWittVectors.FixedElements
 
@@ -59,8 +59,6 @@ theorem pc_holds₂ : PlacesBasicProperties := by
     rw [← hact, act_inv_act₂]
   · obtain ⟨F, _, _, _, _, hF⟩ := finiteExtensionIsFunctionField_holds p ka K hK X.F hfd
     exact finite_geometric_orbits_over_place X F hF w hu.1 hu.2.1 hu.2.2.1 hconj
-
-theorem ow_holds : OrdinaryCriterionOnMatrix := placesReductionOne_holds RamifiedWittVectors.W1_holds (RamifiedWittVectors.wittDigitFirstReduction_holds RamifiedWittVectors.W1_holds) pc_holds₂
 
 end FermatCoverSystems
 end G

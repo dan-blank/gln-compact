@@ -58,13 +58,5 @@ def DenseGenerationOfCharacterCount (l : ℕ) : Prop :=
     [TotallyDisconnectedSpace G] (d : ℕ), l.Prime → CgProL l G → CgD l (⊤ : Subgroup G) d →
     ∃ x : Fin d → G, Dense ((Subgroup.closure (Set.range x) : Subgroup G) : Set G)
 
-def AutPrimePowerOrderOnFiniteQuotients (l : ℕ) : Prop :=
-  ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
-    [TotallyDisconnectedSpace G], l.Prime → CgProL l G → ∀ σ : G ≃* G, Continuous σ →
-    (∀ χ : CgChar l (⊤ : Subgroup G), ∀ g : G,
-      χ.1 ⟨σ g, Subgroup.mem_top _⟩ = χ.1 ⟨g, Subgroup.mem_top _⟩) →
-    ∀ N : Subgroup G, N.Normal → IsOpen (N : Set G) → N ≤ N.comap σ.toMonoidHom →
-      ∃ a : ℕ, ∀ g : G, (σ^[l ^ a] g)⁻¹ * g ∈ N
-
 end G
 end PadicSections

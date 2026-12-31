@@ -34,26 +34,5 @@ end
 
 end LatticeNeighbourCongruence
 
-namespace RealQuadraticModularity
-
-open Classical Finset NumberField
-
-def HasGamma0CuspidalTuple (W W' : Subgroup (HE.GK ℚ)) [NumberField (Fx W')] (r : W →* GL (Fin 2) ℤ_[2]) : Prop :=
-  ∃ (N M : ℕ) (x : Ideal (𝓞 (Fx W')) → Qb), IsGamma1CuspidalTuple W' N x ∧ IsRationalFrobeniusTrace W W' r N x ∧ M ≠ 0 ∧
-    LatticeNeighbourCongruence.HasGamma0LevelOnLatticePairs (fun 𝔫 => ((x 𝔫 : Qb) : ℂ)) M ∧ LatticeNeighbourCongruence.HeckeNeighbourSumRelation (fun 𝔫 => ((x 𝔫 : Qb) : ℂ)) M
-
-def N2g : Prop := ∀ (W : Subgroup (HE.GK ℚ)) (S : Set (ValuationSubring ℚ)) (r : W →* GL (Fin 2) ℤ_[2]),
-  NP W S r → ∀ (W' : Subgroup (HE.GK ℚ)) [NumberField (Fx W')], RealQuadraticChain W W' → 2 ≤ Module.finrank ℚ (Fx W') →
-    HasGamma0CuspidalTuple W W' r → ArisesFromEllipticCurve W r
-
-def Gamma0CuspidalTupleExists : Prop := ∀ (W : Subgroup (HE.GK ℚ)) (S : Set (ValuationSubring ℚ)) (r : W →* GL (Fin 2) ℤ_[2]),
-  NP W S r → ∃ (W' : Subgroup (HE.GK ℚ)) (_ : NumberField (Fx W')), RealQuadraticChain W W' ∧
-    2 ≤ Module.finrank ℚ (Fx W') ∧ HasGamma0CuspidalTuple W W' r
-
-def CuspidalTupleHasGamma0Level : Prop := ∀ (W : Subgroup (HE.GK ℚ)) [NumberField (Fx W)] (N : ℕ) (x : Ideal (𝓞 (Fx W)) → Qb),
-  TwoAdicTraceWeights.IsOpenContainingConjugations W → 2 ≤ Module.finrank ℚ (Fx W) → IsGamma1CuspidalTuple W N x → ∃ M : ℕ, M ≠ 0 ∧
-    LatticeNeighbourCongruence.HasGamma0LevelOnLatticePairs (fun 𝔫 => ((x 𝔫 : Qb) : ℂ)) M ∧ LatticeNeighbourCongruence.HeckeNeighbourSumRelation (fun 𝔫 => ((x 𝔫 : Qb) : ℂ)) M
-
-end RealQuadraticModularity
 end G
 end PadicSections

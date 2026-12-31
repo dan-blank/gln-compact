@@ -68,11 +68,4 @@ theorem mapDomain_apply_eq_add_sum_fibre {α : Type} (rp : α → α) (Z : α �
       exact Finsupp.notMem_support_iff.1 (fun h => hx ⟨h, rfl⟩)
     rw [this, zero_add]
 
-theorem ite_prod {α Ω : Type} [Field Ω] (Z : α →₀ ℤ) (P : α → Prop) (g : α → Ω) :
-    ∏ W ∈ Z.support, (if P W then g W else 1) ^ Z W = ∏ W ∈ Z.support.filter P, g W ^ Z W := by
-  rw [Finset.prod_filter]
-  apply Finset.prod_congr rfl
-  intro W _
-  split_ifs <;> simp
-
 end PadicSections.G.ThetaVarieties

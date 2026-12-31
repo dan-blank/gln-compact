@@ -83,31 +83,6 @@ def rd (hT : Transcendental k y) (hπ1 : ∀ a, π (tk om q a) = a)
 variable (hT : Transcendental k y) (hπ1 : ∀ a, π (tk om q a) = a)
   (hF : (Fb.map (aeval y).toRingHom).eval th = 0)
 
-theorem rd_yk_eq : rd om q π κ y Fs th Fb hT hπ1 hF (yk om q (κ + 1) Fs Fb) = y := by
-  unfold rd yk
-  rw [AdjoinRoot.lift_of, RingHom.comp_apply, baseReduction_algebraMap]
-  unfold rX
-  rw [coe_eval₂RingHom, eval₂_X, AdjoinSimple.algebraMap_gen]
-
-theorem rd_thk_eq : rd om q π κ y Fs th Fb hT hπ1 hF (levelAdjoinedRoot om q (κ + 1) Fs Fb) = th := by
-  unfold rd levelAdjoinedRoot
-  rw [AdjoinRoot.lift_root]
-
-theorem rd_algebraMap_eq_piK (c : WittLevelRing om q (κ + 1)) :
-    rd om q π κ y Fs th Fb hT hπ1 hF (algebraMap (WittLevelRing om q (κ + 1)) _ c) =
-      algebraMap k K (piK om q π κ c) := by
-  unfold rd
-  rw [AdjoinRoot.algebraMap_eq', RingHom.comp_apply, AdjoinRoot.lift_of, RingHom.comp_apply,
-    IsScalarTower.algebraMap_apply (WittLevelRing om q (κ + 1)) (WittLevelRing om q (κ + 1))[X] (A0k om q (κ + 1) Fs),
-    baseReduction_algebraMap, show algebraMap (WittLevelRing om q (κ + 1)) (WittLevelRing om q (κ + 1))[X] c = C c from rfl]
-  unfold rX
-  rw [coe_eval₂RingHom, eval₂_C, RingHom.comp_apply, ← IsScalarTower.algebraMap_apply]
-
-theorem rd_algebraMap_tk_eq (a : k) :
-    rd om q π κ y Fs th Fb hT hπ1 hF
-      (algebraMap (WittLevelRing om q (κ + 1)) _ (Ideal.Quotient.mk _ (tk om q a))) = algebraMap k K a := by
-  rw [rd_algebraMap_eq_piK, wittResidueMap_mk, hπ1]
-
 end TruncatedWittResidueMap
 end G
 end PadicSections

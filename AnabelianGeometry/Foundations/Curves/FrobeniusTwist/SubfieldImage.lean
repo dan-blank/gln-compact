@@ -15,9 +15,6 @@ def eqv {A B : Type} [Field A] [Field B] (f : A →+* B) (S : Subfield A) : S �
       obtain ⟨x, hx, rfl⟩ := Subfield.mem_map.1 hy
       exact ⟨⟨x, hx⟩, rfl⟩⟩
 
-theorem eqv_apply {A B : Type} [Field A] [Field B] (f : A →+* B) (S : Subfield A) (x : S) :
-    ((eqv f S x : S.map f) : B) = f x := rfl
-
 theorem sepClosed_of_equiv {A B : Type} [Field A] [Field B] (e : A ≃+* B) [IsSepClosed A] :
     IsSepClosed B := by
   refine IsSepClosed.of_exists_root B fun q _ hirr hsep => ?_

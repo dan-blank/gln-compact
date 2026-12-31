@@ -10,10 +10,6 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res
 
 variable {k F : Type} [Field k] [Field F] [Algebra k F]
 
-theorem place_types_eq : B.HPlace k F = Place k F := rfl
-
-theorem divisor_types_eq : B.HDiv k F = AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch.Dv k F := rfl
-
 variable (k F) in
 def HasDiscreteRationalPlaces : Prop :=
   (∀ V : B.HPlace k F, ∃ t, B.IsUnif V t) ∧ (∀ f : F, f ≠ 0 → ∃ D, B.IsDivOf k F f D) ∧
@@ -27,10 +23,6 @@ theorem hasDiscreteRationalPlaces_of_isAlgClosed (hB : PadicSections.V.CurveBasi
 private theorem uniformizer_valuation_pos₂ (V : B.HPlace k F) {t : F} (ht : B.IsUnif V t) :
     0 < V.1.valuation t :=
   zero_lt_iff.2 (B.Voc_unif_ne_zero V ht)
-
-private theorem uniformizer_valuation_unique (V : B.HPlace k F) {t t' : F} (ht : B.IsUnif V t)
-    (ht' : B.IsUnif V t') : V.1.valuation t = V.1.valuation t' :=
-  le_antisymm (ht'.2 t ht.1) (ht.2 t' ht'.1)
 
 private theorem isUnif_toPlace (V : B.HPlace k F) {t : F} (ht : B.IsUnif V t) :
     IsUnif (V : Place k F) t := by
@@ -60,16 +52,6 @@ theorem deg_eq_deg_of_rationalPlaces (hd : HasDiscreteRationalPlaces k F) (D : B
   refine Finsupp.sum_congr fun V _ => ?_
   rw [hd.2.2 V]
   simp
-
-theorem isDivOf_iff_eq_ord (hd : HasDiscreteRationalPlaces k F) {f : F} (hf : f ≠ 0) (D : B.HDiv k F) :
-    B.IsDivOf k F f D ↔ ∀ V : B.HPlace k F, D V = AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch.ord V f := by
-  obtain ⟨D0, hD0⟩ := hd.2.1 f hf
-  constructor
-  · intro hD V
-    exact (ord_eq_of_isDivOf hd hD V).symm
-  · intro hD V t ht
-    rw [hD V, ord_eq_of_isDivOf hd hD0 V]
-    exact hD0 V t ht
 
 theorem riemannRochSpace_mem_comparison (hd : HasDiscreteRationalPlaces k F) (D : B.HDiv k F) (f : F) :
     B.InL D f ↔ f ∈ AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch.LL D := by

@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.TowerBaseChange.Statement
+import AnabelianGeometry.Foundations.Statements.MarkedCurves.AllGenera
+import AnabelianGeometry.Foundations.Curves.PicardTorsion.Statement
 import AnabelianGeometry.Foundations.ProfiniteGroups.ProLGroups.RankBijectivityStatement
 
 noncomputable section
@@ -129,29 +130,6 @@ structure Steps : Prop where
   homeo : StepHomeo
   aut : StepAut
   keep : StepKeep
-
-theorem towerBaseChange_of_steps (h : Steps) (hM : ProEllSurjectionBijectiveOfRanks) : TowerBaseChangeClosedFields := by
-  intro p l n g hp hl hlp hpic ka Lb Ab A' _ _ _ _ _ _ _ hch hka hA' Sb hcur
-  have hH : Hyp p l n g ka Lb Ab A' Sb := ⟨hp, hl, hlp, hpic, hch, hka, hA', hcur⟩
-  obtain ⟨L', A'', _, _, _, _, S', jL, hC⟩ := h.cons p l n g ka Lb Ab A' Sb hH
-  obtain ⟨j, hj⟩ := h.j p l n g ka Lb Ab A' Sb hH L' A'' S' jL hC
-  obtain ⟨r, hrc, hrs, hrj, hst⟩ := h.res p l n g ka Lb Ab A' Sb hH L' A'' S' jL hC j hj
-  have hrk := h.rank p l n g ka Lb Ab A' Sb hH L' A'' S' jL hC j hj r hrc hrs hrj
-  obtain ⟨hP1, hP2⟩ := h.proLStep p l n g ka Lb Ab A' Sb hH L' A'' S' jL hC
-  have hbij := hM l _ _ hl hP1 hP2 r hrc hrs hrk
-  obtain ⟨res, hres⟩ := h.homeo l n ka Lb Ab A' L' A'' Sb S' hcur.2.2.2.2.2 hC.1.2.2.2.2.2 r hrc hbij
-  have hrr : res.toMulEquiv.toMonoidHom = r := MonoidHom.ext hres
-  refine ⟨L', A'', inferInstance, inferInstance, inferInstance, inferInstance, S', hC.1, jL,
-    hC.2.1, hC.2.2.1, hC.2.2.2.1, j, hj, res, ?_, ?_, ?_⟩
-  · intro σ a
-    rw [hres]
-    exact hrj σ a
-  · intro i W' hW'
-    obtain ⟨W, hW, he⟩ := hst i W' hW'
-    exact ⟨W, hW, hrr ▸ he⟩
-  · intro θ γ h1 h2 h3
-    obtain ⟨θ', ha, hx, hu⟩ := h.aut p l n g ka Lb Ab A' Sb hH L' A'' S' jL hC θ γ h1 h2 h3
-    exact ⟨θ', ha, hx, hu, h.keep p l n g ka Lb Ab A' Sb hH L' A'' S' jL hC j hj θ γ h1 h2 h3 θ' ha hx⟩
 
 end GenBCGlue
 end PadicSections.G

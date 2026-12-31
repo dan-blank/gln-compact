@@ -66,43 +66,6 @@ theorem orbit_fin {K L : Type} [Field K] [Field L] {mA : HE.GK K → L ≃+* L}
   rintro y ⟨m, rfl⟩
   exact ⟨QuotientGroup.mk (g₁ ^ m), by rw [iter_eq hm]; exact QuotientGroup.quotient_liftOn_mk _ _ _⟩
 
-section Conj
-
-variable {K : Type} [Field K] {L A : Type} [Field L] [Field A] [Algebra (HE.Cl K) L] [Algebra L A]
-  (l : ℕ) {n : ℕ} (S : Fin n → HPlace (HE.Cl K) L)
-
-theorem conj_of (σL : L ≃+* L)
-    (gh : twT (HE.Cl K) L A l (Set.range S) ≃+* twT (HE.Cl K) L A l (Set.range S))
-    (hgh : ∀ y : L, gh (algebraMap L _ y) = algebraMap L _ (σL y))
-    (σ : towerGaloisGroup₂ (HE.Cl K) L A l (Set.range S)) : ∃ σ' : towerGaloisGroup₂ (HE.Cl K) L A l (Set.range S), twIsConj gh σ σ' := by
-  have h1 : ∀ y : L, gh.symm (algebraMap L _ y) = algebraMap L _ (σL.symm y) := by
-    intro y
-    rw [RingEquiv.symm_apply_eq, hgh, RingEquiv.apply_symm_apply]
-  refine ⟨AlgEquiv.ofRingEquiv (f := gh.symm.trans (σ.toRingEquiv.trans gh)) (fun y => ?_), fun x => rfl⟩
-  simp only [RingEquiv.trans_apply, h1, AlgEquiv.coe_ringEquiv, AlgEquiv.commutes, hgh,
-    RingEquiv.apply_symm_apply]
-
-variable {mA : HE.GK K → L ≃+* L} (hm : ∀ g₁ g₂ x, mA (g₁ * g₂) x = mA g₁ (mA g₂ x))
-
-theorem jx_conjugation (e : TowerExtensionGroup (A := A) l S hm) (σ σ' : towerGaloisGroup₂ (HE.Cl K) L A l (Set.range S))
-    (h : twIsConj e.1.2 σ σ') :
-    ((jx (A := A) l S hm σ' : (galoisProjection (A := A) l S hm).ker) : TowerExtensionGroup (A := A) l S hm) =
-      e * (jx (A := A) l S hm σ : TowerExtensionGroup (A := A) l S hm) * e⁻¹ := by
-  apply Subtype.ext
-  apply Prod.ext
-  · show (1 : HE.GK K) = e.1.1 * 1 * e.1.1⁻¹
-    simp
-  · apply RingEquiv.ext
-    intro x
-    exact h x
-
-theorem galoisProjection_ker_auxiliary (x : (galoisProjection (A := A) l S hm).ker) : ∃ σ, jx (A := A) l S hm σ = x := by
-  have hx1 : x.1.1.1 = 1 := MonoidHom.mem_ker.mp x.2
-  refine ⟨AlgEquiv.ofRingEquiv (f := x.1.1.2) (fun y => by rw [x.1.2 y, hx1, CurveWithGaloisAction.action_one_apply_of_mul₃ hm]), ?_⟩
-  exact Subtype.ext (Subtype.ext (Prod.ext hx1.symm (RingEquiv.ext fun _ => rfl)))
-
-end Conj
-
 end PlaceFrobeniusOrbits
 end G
 end PadicSections

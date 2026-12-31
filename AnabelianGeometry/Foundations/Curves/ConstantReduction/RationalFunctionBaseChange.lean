@@ -163,8 +163,5 @@ theorem img_eq (z : F') : algebraMap F' L z = ∑ i, iota hc t (b.repr z i) • 
   rw [basisBaseChange_apply, Algebra.smul_def, Algebra.smul_def, map_mul]; rfl
 theorem repr_up (z : F') (i : ι) : (bup hc hE t ht b).repr (algebraMap F' L z) i = iota hc t (b.repr z i) := by
   rw [img_eq hc hE t ht b z, Module.Basis.repr_sum_self]
-theorem leftMulMatrix_bup_algebraMap (g : F') : Algebra.leftMulMatrix (bup hc hE t ht b) (algebraMap F' L g) = (Algebra.leftMulMatrix b g).map (iota hc t) := by
-  ext i j
-  rw [Algebra.leftMulMatrix_eq_repr_mul, Matrix.map_apply, Algebra.leftMulMatrix_eq_repr_mul, basisBaseChange_apply, ← map_mul, repr_up]
 end BasisBaseChange
 end PadicSections.G.LocalCurveModels

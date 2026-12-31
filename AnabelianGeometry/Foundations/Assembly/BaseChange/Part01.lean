@@ -1,5 +1,4 @@
 import AnabelianGeometry.Foundations.Statements.BaseChange.IndependenceOfExtension
-import AnabelianGeometry.Foundations.Statements.BaseChange.Part01
 import AnabelianGeometry.Foundations.Statements.BaseChange.Closure
 import AnabelianGeometry.Foundations.Statements.BaseChange.Part02
 import AnabelianGeometry.Foundations.HeckeAlgebras.HeckeKernels.KernelTrace
@@ -61,9 +60,4 @@ theorem baseChangeImplications_two_holds : LocalMatchingImplications := fun l e 
     fun f m q s => orbitalIntegral_third_lemma_of_premises e b n constantExtensionRegularElements_holds (lu_of_nrm_e0_br_nc l e b n) (la_of_e0_br_nc_re_of_fl_fq e b n constantExtensionRegularElements_holds o f m q s) (orbitalIntegral_regular_lemma_of_premises e b n constantExtensionRegularElements_holds)⟩
 theorem baseChangeImplications_three_holds : TraceComparisonImplications :=
   ⟨fun g v p e b n o f => classSumVolumeFactorization_of_premises e b n v p (divisor_pullback_of_constantExtension e) o (classSumOverCentralizer_of_premises e b n g f) (geometricSide_lemma_one e b n constantExtensionRegularElements_holds (matrixToTensorAlgebra_of_premises e b n) o) (geometricSide_lemma_two e b n), twistedTraceComparison_of_premises⟩
-theorem baseChangeImplications_nine_holds : DescentImplications :=
-  ⟨hilbertNinetyModulo_of_norm, twistedInvariantModuleDescent_of_localNorm, fun e b n r => ⟨twistedConjugacy_of_hilbertNinety e b n r, orbitalIntegralFiniteness_of_premises e b n r, orbitalIntegral_unit_lemma_of_unitDescent e b n r, orbitalIntegral_first_lemma_of_premises e b n r,
-    la_of_e0_br_nc_re_of_fl_fq e b n r, orbitalIntegral_regular_lemma_of_premises e b n r, orbitalIntegral_third_lemma_of_premises e b n r⟩, linearFormExtension_of_premises, extensionCoordinates_of_hermiteNormalForm, moduleIndexDegree_of_constantExtension, polynomialFamilies_of_premises⟩
-theorem geometricSideImplications_holds : GeometricSideImplications := fun e b n =>
-  ⟨classSumOverCentralizer_of_premises e b n, geometricSide_lemma_two e b n, matrixToTensorAlgebra_of_premises e b n, geometricSide_lemma_one e b n, classSumVolumeFactorization_of_premises e b n, latticeCounting_lemma_of_premises e b n, latticeSum_of_moebius_inversion e b n, latticeDecomposition_of_premises e b n, orbitalIntegral_lattice_comparison_of_premises e b n⟩
 end PadicSections.G.FunctionFieldLanglands.ConstantExtensionBaseChange

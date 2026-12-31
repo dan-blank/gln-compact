@@ -64,12 +64,6 @@ def DpE : Prop :=
   ∀ (Ω : Type) [Field Ω] [Algebra K Ω] [Algebra k Ω] [IsScalarTower K k Ω], IsUniversalDomain p K k Ω → IsUniversalDomain p k k Ω →
   ∀ J' : Finset 𝒯.T', ∃ N : Subgroup 𝒯.Pg, 𝒯.IsTowerPairLevel N ∧ N ≤ Sab 𝒯.d 𝒯.ρ' (J' : Set 𝒯.T') ∧ 𝒯.IsAdmissibleNormalLevel p l Ω N
 
-def Star : Prop :=
-  ∀ (p l : ℕ) [Fact p.Prime] [Fact l.Prime] (K : Type) [Field K] [CharP K p] (k : Type) [Field k]
-    [Algebra K k] [IsAlgClosure K k], l ≠ p → (∃ s : Finset K, Subfield.closure (s : Set K) = ⊤) → ∀ 𝒯 : T2 K k, 𝒯.IsValidTowerPair l →
-  ∀ (Ω : Type) [Field Ω] [Algebra K Ω] [Algebra k Ω] [IsScalarTower K k Ω], IsUniversalDomain p K k Ω → IsUniversalDomain p k k Ω →
-  ∀ N : Subgroup 𝒯.Pg, 𝒯.IsTowerPairLevel N → 𝒯.IsAdmissibleNormalLevel p l Ω N → 𝒯.HasLevelFieldEmbedding p l N
-
 def TwT : Prop :=
   ∀ (p l : ℕ) [Fact p.Prime] [Fact l.Prime] (K : Type) [Field K] [CharP K p] (k : Type) [Field k]
     [Algebra K k] [IsAlgClosure K k], l ≠ p → (∃ s : Finset K, Subfield.closure (s : Set K) = ⊤) → ∀ 𝒯 : T2 K k, 𝒯.IsValidTowerPair l →
@@ -169,14 +163,6 @@ def LevelFrameSecondProperty : Prop :=
   ∀ (N : Subgroup 𝒯.Pg), 𝒯.IsTowerPairLevel N → ∀ 𝓕 : Fr 𝒯 Ω l N, 𝓕.IsValidLevelFrame p → ∀ i : ℕ,
     ∃ 𝓕' : Fr 𝒯 Ω l N, 𝓕'.M = 𝓕.M ∧ 𝓕'.IsValidLevelFrame p ∧
       ∃ j : 𝓕'.Zm.C.F →ₐ[Ω] 𝓕.Zm.C.F, IsFrobeniusTwistMap k p i 𝓕'.Zm.C 𝓕.Zm.C j
-
-def EquivariantJacobianMapProperty : Prop :=
-  ∀ (p l : ℕ) [Fact p.Prime] [Fact l.Prime] (K : Type) [Field K] [CharP K p] (k : Type) [Field k]
-    [Algebra K k] [IsAlgClosure K k], l ≠ p → (∃ s : Finset K, Subfield.closure (s : Set K) = ⊤) → ∀ 𝒯 : T2 K k, 𝒯.IsValidTowerPair l →
-  ∀ (Ω : Type) [Field Ω] [Algebra K Ω] [Algebra k Ω] [IsScalarTower K k Ω], IsUniversalDomain p K k Ω → IsUniversalDomain p k k Ω →
-  ∀ N : Subgroup 𝒯.Pg, 𝒯.IsTowerPairLevel N → ∀ 𝓕 : Fr 𝒯 Ω l N, 𝓕.IsValidLevelFrame p →
-    ∀ τ : Finset (Fin (2 * 𝓕.M.C.g) → ℤ_[l]), 0 ∉ τ →
-      EigenfunctionDivisorCondition p l 𝓕.M.C 𝓕.Zm.C 𝓕.T₀ 𝓕.T 𝓕.i 𝓕.ι 𝓕.ι₀ 𝓕.c 𝓕.n 𝓕.π' τ
 
 def MoU : Prop :=
   ∀ (p : ℕ) (k F E : Type) [Field k] [Field F] [Field E] [Algebra k F] [Algebra k E] [Algebra F E]

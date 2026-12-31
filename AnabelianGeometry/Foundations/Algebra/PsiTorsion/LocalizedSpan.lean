@@ -11,8 +11,6 @@ open FrobeniusLevelData Polynomial NilpotenceDefinitions PsiThetaBasic ThetaIter
 
 variable {X : FrobeniusLevelData} {La : Finset X.A} {S : X.A}
 
-theorem R0_neg {a : X.A} (ha : a ∈ R0 X La) : -a ∈ R0 X La := neg_mem ha
-
 def LocalizedAwaySubring (hC : IsIntegralLiftChoice X La S) : Subring X.A where
   carrier := {a | ∃ i : ℕ, S ^ i * a ∈ R0 X La}
   mul_mem' := by
@@ -34,25 +32,7 @@ def LocalizedAwaySubring (hC : IsIntegralLiftChoice X La S) : Subring X.A where
 variable (hC : IsIntegralLiftChoice X La S)
 include hC
 
-theorem mem_localizedSpan_iff {a : X.A} : a ∈ LocalizedAwaySubring hC ↔ ∃ i : ℕ, S ^ i * a ∈ R0 X La := Iff.rfl
-
 theorem R0_le {a : X.A} (ha : a ∈ R0 X La) : a ∈ LocalizedAwaySubring hC := ⟨0, by rwa [pow_zero, one_mul]⟩
-
-theorem S_inv_mem {v : X.A} (hv : S * v = 1) : v ∈ LocalizedAwaySubring hC :=
-  ⟨1, by rw [pow_one, hv]; exact one_mem hC⟩
-
-theorem y_inv_mem {v : X.A} (hv : X.Dt.y * v = 1) : v ∈ LocalizedAwaySubring hC := by
-  obtain ⟨-, -, -, -, -, -, ⟨m, z, hz, hm⟩, -⟩ := hC
-  exact ⟨m, by rw [hm, mul_comm X.Dt.y, mul_assoc, hv, mul_one]; exact hz⟩
-
-theorem H_mem (i : Fin X.t) : X.H i ∈ LocalizedAwaySubring hC := by
-  obtain ⟨-, -, -, -, -, -, -, h, -⟩ := hC
-  obtain ⟨m, hm, -⟩ := h i; exact ⟨m, hm⟩
-
-theorem units_inv_pow_mem_localizedSpan (i : Fin X.t) :
-    (((X.h i)⁻¹ : X.Aˣ) : X.A) ^ (X.q ^ (X.κ - 1)) ∈ LocalizedAwaySubring hC := by
-  obtain ⟨-, -, -, -, -, -, -, h, -⟩ := hC
-  obtain ⟨m, -, hm⟩ := h i; exact ⟨m, hm⟩
 
 theorem aeval_R0 (P : Polynomial X.Wk) : aeval X.Dt.y P ∈ R0 X La := by
   induction P using Polynomial.induction_on' with
@@ -62,20 +42,6 @@ theorem aeval_R0 (P : Polynomial X.Wk) : aeval X.Dt.y P ∈ R0 X La := by
     exact Submodule.smul_mem _ c (pow_mem' hC (y_mem hC) n)
 
 theorem aeval_mem (P : Polynomial X.Wk) : aeval X.Dt.y P ∈ LocalizedAwaySubring hC := R0_le hC (aeval_R0 hC P)
-
-theorem Dy_mem_RR (P : Polynomial X.Wk) : X.EvalAtCoordinate P ∈ LocalizedAwaySubring hC := by
-  rw [Dy_eq_aeval]; exact aeval_mem hC P
-
-theorem E_mem (a : X.A) : ∃ m : ℕ, (X.Dt.y * X.EvalAtCoordinate X.D0) ^ m * a ∈ LocalizedAwaySubring hC := by
-  obtain ⟨m, hm⟩ := ThetaImageClearingDenominators.exists_pow_mul_mem_of_clearing_denominators hC a; exact ⟨m, R0_le hC hm⟩
-
-theorem D0_mem (hX : X.IsFrobeniusLevelData) (a : X.A) : ∃ m : ℕ, X.EvalAtCoordinate X.D0 ^ m * a ∈ LocalizedAwaySubring hC := by
-  obtain ⟨m, hm⟩ := E_mem hC a
-  obtain ⟨v, hv⟩ := (PsiIterateDenominator.y_unit hX).exists_right_inv
-  refine ⟨m, ?_⟩
-  have e : X.EvalAtCoordinate X.D0 ^ m * a = v ^ m * ((X.Dt.y * X.EvalAtCoordinate X.D0) ^ m * a) := by
-    rw [mul_pow, ← mul_assoc, ← mul_assoc, ← mul_pow, mul_comm v, hv, one_pow, one_mul]
-  rw [e]; exact (LocalizedAwaySubring hC).mul_mem ((LocalizedAwaySubring hC).pow_mem (y_inv_mem hC hv) m) hm
 
 end LocalizedSubring
 end Hzk

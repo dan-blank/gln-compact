@@ -94,10 +94,6 @@ def ratFuncEquivGeneratedSubfield (ι : k →+* M) (th : k1 ≃+* k) (z : M) (hz
   (twistedRatFuncEvalHom ι th z hz).rangeRestrictFieldEquiv.trans
     (RingEquiv.subfieldCongr ((twistedRatFuncEvalHom_range ι th z hz).trans hs.symm))
 
-theorem ratFuncEquivGeneratedSubfield_apply (ι : k →+* M) (th : k1 ≃+* k) (z : M) (hz : isTranscendentalVia ι z) (s : Subfield M)
-    (hs : s = Subfield.closure (Set.range ι ∪ {z})) (f : RatFunc k1) :
-    (ratFuncEquivGeneratedSubfield ι th z hz s hs f : M) = twistedRatFuncEvalHom ι th z hz f := rfl
-
 end PuncturedLineFrobeniusOrbits
 end G
 end PadicSections

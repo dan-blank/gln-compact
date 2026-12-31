@@ -56,9 +56,6 @@ def stE (hk : ∃ c : ℕ, (l : k) ^ c = 0) (hDc : IsUniversalCocycle l U x Dc) 
   map_add' a b := by apply Subtype.ext; funext g; simp
   map_smul' c a := by apply Subtype.ext; funext g; simp
 
-lemma precompUniversalCocycle_apply (hk : ∃ c : ℕ, (l : k) ^ c = 0) (hDc : IsUniversalCocycle l U x Dc) (φ : HS) (g : D) :
-    (stE (hs := hs) (hΦ := hΦ) hk hDc φ).1 g = φ.1 (Dc g) := rfl
-
 end SemidirectIntRepresentation
 end G
 end PadicSections

@@ -12,24 +12,6 @@ namespace H
 
 open PadicSections.B
 
-theorem unitValueNeZero_holds : UnitValueNeZero := by
-  intro K F _ _ _ W a hW ha
-  have haW : a ∈ W.1 := (W.1.valuation_le_one_iff a).1 ha.le
-  have h1 : (Submodule.Quotient.mk (⟨1, W.1.one_mem⟩ : W.ring) :
-      W.ring ⧸ (W.max).comap W.ring.subtype) ≠ 0 := by
-    rw [Ne, Submodule.Quotient.mk_eq_zero, Submodule.mem_comap]
-    show ¬ W.1.valuation 1 < 1
-    simp
-  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' _ h1).mp hW
-    (Submodule.Quotient.mk (⟨a, haW⟩ : W.ring))
-  rw [← Submodule.Quotient.mk_smul, Submodule.Quotient.eq, Submodule.mem_comap] at hc
-  have hc' : W.1.valuation (c • (1 : F) - a) < 1 := hc
-  rw [Algebra.smul_def, mul_one, ← Valuation.map_neg, neg_sub] at hc'
-  refine ⟨c, ?_, hc'⟩
-  rintro rfl
-  rw [map_zero, sub_zero, ha] at hc'
-  exact lt_irrefl _ hc'
-
 private theorem finite_zeros_of_isFunField {K F : Type} [Field K] [Field F] [Algebra K F]
     (hF : IsFunField K F) {f : F} (hf0 : f ≠ 0) :
     {V : HPlace K F | V.1.valuation f < 1}.Finite := by

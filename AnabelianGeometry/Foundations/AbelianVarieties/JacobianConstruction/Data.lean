@@ -82,8 +82,6 @@ theorem eq_of_underlyingDivisor_eq (D : Dat C) {X Y : (mkT D).M} (h : vv D X = v
 
 theorem underlyingDivisor_add (D : Dat C) (X Y : (mkT D).M) : vv D (X + Y) = vv D X + vv D Y := rfl
 theorem underlyingDivisor_neg (D : Dat C) (X : (mkT D).M) : vv D (-X) = - vv D X := rfl
-theorem vv_map_sub (D : Dat C) (X Y : (mkT D).M) : vv D (X - Y) = vv D X - vv D Y := rfl
-theorem underlyingDivisor_zero (D : Dat C) : vv D (0 : (mkT D).M) = 0 := rfl
 theorem vv_map_nsmul (D : Dat C) (n : ℕ) (X : (mkT D).M) : vv D (n • X) = n • vv D X :=
   AddSubgroup.coe_nsmul _ _ _
 theorem vv_map_zsmul (D : Dat C) (n : ℤ) (X : (mkT D).M) : vv D (n • X) = n • vv D X :=
@@ -94,8 +92,6 @@ theorem smul_val (D : Dat C) (σ : Ω ≃ₐ[K] Ω) (X : (mkT D).M) :
 
 theorem red_val (D : Dat C) (s : Sp Ω) (X : (mkT D).M) :
     vv D ((mkT D).red s X) = Finsupp.mapDomain (D.rp s) (vv D X) := rfl
-
-theorem mem_Λ (D : Dat C) (X : (mkT D).M) : X ∈ (mkT D).Λ ↔ vv D X ∈ B.Prin Ω C.F := Iff.rfl
 
 theorem ϑ_eq (D : Dat C) (X : (mkT D).M) :
     (mkT D).ϑ X = ((Additive.toMul (D.η X) : Ωˣ) : Ω) * D.d (C.κ + vv D X) := rfl

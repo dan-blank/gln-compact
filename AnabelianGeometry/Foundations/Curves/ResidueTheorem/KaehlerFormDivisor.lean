@@ -22,10 +22,6 @@ theorem valuation_uniformizer_zpow_le_iff₂ {C : Cv K Ω} {V : C.CurvePlace₂}
     V.1.valuation t ^ m ≤ V.1.valuation t ^ n ↔ n ≤ m :=
   zpow_le_zpow_iff_right_of_lt_one₀ (zero_lt_iff.2 (B.Voc_unif_ne_zero V ht)) ht.1
 
-theorem valuation_uniformizer_eq₂ {C : Cv K Ω} {V : C.CurvePlace₂} {t t' : C.F} (ht : B.IsUnif V t)
-    (ht' : B.IsUnif V t') : V.1.valuation t = V.1.valuation t' :=
-  le_antisymm (ht'.2 t ht.1) (ht.2 t' ht'.1)
-
 theorem valuation_kaehlerForm_value {C : Cv K Ω} (hC : C.IsCurveModel) (Δ : CoordinateDerivation₂ C) (Kc : C.Dv)
     (ω : KaehlerDifferential Ω C.F) (hF : ∀ E : C.Dv, PadicSections.O.FormIn E ω ↔ -Kc ≤ E)
     (V : C.CurvePlace₂) (τ : C.F) (hτ : B.IsUnif V τ) :

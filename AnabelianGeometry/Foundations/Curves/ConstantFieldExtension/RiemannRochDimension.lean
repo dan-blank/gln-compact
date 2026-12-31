@@ -1,7 +1,6 @@
 import AnabelianGeometry.Foundations.Curves.ConstantFieldExtension.GenusStatements
 import AnabelianGeometry.Foundations.Curves.ConstantFieldExtension.SplittingOfPlaces
 import AnabelianGeometry.Foundations.Curves.GeometricFunctionField.RiemannRochSpaces
-import AnabelianGeometry.Foundations.WildCovers.BasePoints.Main
 
 noncomputable section
 open scoped Classical

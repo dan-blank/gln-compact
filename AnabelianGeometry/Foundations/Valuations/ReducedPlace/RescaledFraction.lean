@@ -72,19 +72,6 @@ open B GenusZeroSpecialisation HR SpecialisationDatum TowerPlacesOverLinePoints 
 
 variable {K : Type} [Field K] {l n : ℕ} {a : Fin n → Option (HE.Cl K)} {u : ValuationSubring (HE.Cl K)}
 
-theorem w_lt_of (D : Dat l a u) (x : MarkedLineTower l a) (hx : x ∈ D.w) (h : D.j (IsLocalRing.residue D.w ⟨x, hx⟩) = 0) :
-    D.w.valuation x < 1 := by
-  have h0 : IsLocalRing.residue D.w ⟨x, hx⟩ = 0 := by
-    by_contra hne
-    rw [← ne_eq, IsLocalRing.residue_ne_zero_iff_isUnit] at hne
-    obtain ⟨v, hv⟩ := hne
-    have : D.j (IsLocalRing.residue D.w ((v : D.w) * ((v⁻¹ : D.wˣ) : D.w))) = 1 := by
-      rw [Units.mul_inv, map_one, map_one]
-    rw [map_mul, map_mul, hv, h, zero_mul] at this
-    exact zero_ne_one this
-  rw [IsLocalRing.residue_eq_zero_iff, ValuationSubring.valuation_lt_one_iff] at h0
-  exact h0
-
 theorem j_zero_of (D : Dat l a u) (x : MarkedLineTower l a) (hx : x ∈ D.w) (h : D.w.valuation x < 1) :
     D.j (IsLocalRing.residue D.w ⟨x, hx⟩) = 0 := by
   have : IsLocalRing.residue D.w ⟨x, hx⟩ = 0 := by

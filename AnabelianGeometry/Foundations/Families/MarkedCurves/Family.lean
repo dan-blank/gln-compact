@@ -23,15 +23,8 @@ def trF (hL : DecompositionActsOnCurve) (hy : AllGeneraHypotheses p l n g π c P
     ∀ h : HE.GK K, HE.act h r.1 = r.1 → (dat hy r).L ≃+* (dat hy r).L :=
   (hL p l n g ka K E π c S₀ PL hy r.1 r.2 (dat hy r)).choose
 
-theorem isDecompositionActionOnCurve_chosenAction (hL : DecompositionActsOnCurve) (hy : AllGeneraHypotheses p l n g π c PL ka S₀) (r : PL) :
-    IsDecompositionActionOnCurve (dat hy r) (trF hL hy r) :=
-  (hL p l n g ka K E π c S₀ PL hy r.1 r.2 (dat hy r)).choose_spec
-
 def trT (hL : DecompositionActsOnCurve) (hy : AllGeneraHypotheses p l n g π c PL ka S₀) (r : PL) (h : HE.GK K) : (dat hy r).L ≃+* (dat hy r).L :=
   if hh : HE.act h r.1 = r.1 then trF hL hy r h hh else RingEquiv.refl _
-
-theorem extendedAction_eq_of_act_eq (hL : DecompositionActsOnCurve) (hy : AllGeneraHypotheses p l n g π c PL ka S₀) (r : PL) (h : HE.GK K)
-    (hh : HE.act h r.1 = r.1) : trT hL hy r h = trF hL hy r h hh := dif_pos hh
 
 abbrev sg (hy : AllGeneraHypotheses p l n g π c PL ka S₀) (s : ValuationSubring (HE.Cl K)) : kF (K := K) p ≃+* kF (K := K) p :=
   kAct p (gs hy s)⁻¹

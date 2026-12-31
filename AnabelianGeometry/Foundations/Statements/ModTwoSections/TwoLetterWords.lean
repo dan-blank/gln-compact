@@ -63,14 +63,6 @@ structure IsSymbolFiltration (x : Bool → F) (S : ℕ → Subgroup F) (σ : ℕ
 
 end
 
-def TwoGeneratorFiltrationProposition : Prop := ∀ (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] (x : Bool → F)
-  (S : ℕ → Subgroup F) (σ : ℕ → F → A), IsSymbolFiltration x S σ →
-  ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] (I : Set G) (J : Type) (n φ : J → G)
-    (α : G →* MulAut F) (u : G → Bool → Z2) (ε : G → F) (f : J → F), ModTwoCharacterCriterion I n φ → (∀ b, IsSmoothCharacterTrivialOn I (u · b)) →
-    IsIndependentCharacterPair u → (∀ g, Continuous (α g) ∧ IsInnerModThirdFiltration S x σ (α g) (u g)) → Continuous ε →
-    (∀ g h, ε (g * h) = ε g * α g (ε h)) → (∀ i ∈ I, ε i = 1) →
-    (∀ j, u (n j) = l1 (σ 1 (f j)) ∧ ε (n j) = f j ^ 2 ∧ ε (φ j) = (f j)⁻¹ * α (φ j) (f j)) → ∀ g, ε g = 1
-
 section
 variable {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F]
 
@@ -91,9 +83,6 @@ def IsWordCoeffFiltration {F : Type} [Group F] (μ : F → TwoLetterWord → ℤ
   ∀ m f, (f ∈ S m ↔ ∀ w, w ≠ [] → 2 ^ (m - w.length) ∣ μ f w) ∧ ∀ w, (w = [] ∨ m < w.length → σ m f w = 0) ∧
     ∀ c : ℤ_[2], w ≠ [] → w.length ≤ m → μ f w = 2 ^ (m - w.length) * c → σ m f w = PadicInt.toZMod c
 
-def M0 : Prop := ∀ (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] (x : Bool → F),
-  IsPresented 2 F x ∅ → ∃ μ, IsMagnusExpansion x μ
-
 def ForMagnusExpansions (X : ∀ (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F], (Bool → F) →
     (F → TwoLetterWord → ℤ_[2]) → Prop) : Prop :=
   ∀ (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] (x : Bool → F) (μ : F → TwoLetterWord → ℤ_[2]),
@@ -102,23 +91,6 @@ def ForMagnusExpansions (X : ∀ (F : Type) [Group F] [TopologicalSpace F] [IsTo
 def M1 : Prop := ForMagnusExpansions fun _F _ _ _ _x μ => ∀ f u v, μ f u * μ f v = ((inf u v).map (μ f)).sum
 
 def M2 : Prop := ForMagnusExpansions fun _F _ _ _ _x μ => ∃ S σ, IsWordCoeffFiltration μ S σ
-
-def M3 : Prop := ForMagnusExpansions fun _F _ _ _ x μ => ∀ S σ, IsWordCoeffFiltration μ S σ → FiltrationOpenNormal x S σ ∧ FiltrationSymbolAdditive x S σ ∧ FiltrationSquareLaw x S σ
-
-def M4 : Prop := ForMagnusExpansions fun _F _ _ _ x μ => ∀ S σ, IsWordCoeffFiltration μ S σ → FiltrationAutAction x S σ
-
-def M5 : Prop := ForMagnusExpansions fun _F _ _ _ x μ => ∀ S σ, IsWordCoeffFiltration μ S σ → FiltrationLieSymbol x S σ
-
-def F0 : Prop := ∀ (F : Type) [Group F] [TopologicalSpace F] (x : Bool → F),
-  IsPresented 2 F x ∅ → ∃ S σ, IsSymbolFiltration x S σ
-
-def MagnusFirstImplication : Prop := M3 → M4
-
-def TwoLetterWordReduction : Prop := M1 → M5
-
-def MagnusSecondImplication : Prop := M0 → M2 → M3 → M4 → M5 → F0
-
-def CoOf : Prop := W1 → W2 → TwoGeneratorFiltrationProposition
 
 end ModTwoSections
 end G

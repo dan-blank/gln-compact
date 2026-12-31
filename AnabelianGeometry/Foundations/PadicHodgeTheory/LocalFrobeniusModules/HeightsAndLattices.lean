@@ -40,14 +40,6 @@ def D6.IsAdmissibleLatticeData : Prop := IsUnit (algebraMap O R D.p) ∧ Antiton
   (∀ k (N : ℤ), D.HasSupportDepthGe n k → (k.sum fun γ c => c • D.g n γ) ∈ D.B N ⊔ D.H'.map (LinearMap.mul O R D.x) →
     D.Z (min N (2 * n) - D.l n) k)
 
-def D6.ValuationValueCondition {E : Type} [Field E] [Algebra O E] (v : AddValuation E (WithTop ℚ)) (ρ : ℚ) (d : W → E)
-    (C₂ : ℕ) : Prop :=
-  0 < ρ ∧ v (algebraMap O E D.p) = ρ ∧ (∀ c, 0 ≤ v (algebraMap O E c)) ∧ ∀ n : ℕ,
-  (∀ γ, n ≤ D.dp γ + D.C → ValuationGeHeightMulRadius v ρ (11 / 12 * n - lg C₂ n) (d γ)) ∧
-  ∀ k (N : ℚ), D.HasSupportDepthGe n k → D.Z N k →
-    ValuationGeHeightMulRadius v ρ (11 / 12 * min N (11 / 6 * n) - lg C₂ n) (k.sum fun γ c => c • d γ) ∧
-    ValuationGeHeightMulRadius v ρ (5 / 6 * min N (11 / 4 * n) - lg C₂ n) (k.sum fun γ c => c • d γ ^ 2)
-
 end Loc
 end G
 end PadicSections

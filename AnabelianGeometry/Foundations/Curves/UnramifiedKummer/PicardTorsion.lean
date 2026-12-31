@@ -57,25 +57,6 @@ theorem nsmul_inj {l : ℕ} (hl : 0 < l) {D D' : HDiv K F} (h : l • D = l • 
   simp only [Finsupp.smul_apply, nsmul_eq_mul] at this
   exact mul_left_cancel₀ (by exact_mod_cast hl.ne') this
 
-theorem isDivOf_pow {f : F} {D : HDiv K F} (hD : IsDivOf K F f D) (l : ℕ) :
-    IsDivOf K F (f ^ l) (l • D) := by
-  intro V t ht
-  rw [map_pow, hD V t ht, Finsupp.smul_apply, nsmul_eq_mul, ← zpow_natCast, ← zpow_mul,
-    mul_comm]
-
-
-theorem const_of_div_zero (hr : Module.finrank K (LSp (0 : HDiv K F)) = 1) {h : F}
-    (hh : IsDivOf K F h 0) : ∃ c : K, h = algebraMap K F c := by
-  have hin : ∀ x : F, IsDivOf K F x 0 → x ∈ LSp (0 : HDiv K F) := fun x hx =>
-    Submodule.subset_span (fun V t ht => by rw [hx V t ht]; simp)
-  have h1 : (⟨1, hin 1 (fun V t _ => by simp)⟩ : LSp (0 : HDiv K F)) ≠ 0 := by
-    intro h0; exact one_ne_zero (congrArg Subtype.val h0)
-  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' _ h1).1 hr ⟨h, hin h hh⟩
-  refine ⟨c, ?_⟩
-  have := congrArg Subtype.val hc
-  simp only [SetLike.val_smul] at this
-  rw [← this, Algebra.smul_def, mul_one]
-
 variable (K F) in
 def dv {l : ℕ} (f : uS K F l) : HDiv K F := Classical.choose f.2
 
@@ -144,93 +125,6 @@ def psi : uS K F l →* Multiplicative (Pic0Tors K F l) :=
 
 end Hom
 
-
-section Ker
-
-variable (hu : ∀ V : HPlace K F, ∃ t : F, IsUnif V t) (hdeg : ∀ D ∈ Prin K F, D.deg = 0)
-  (hdv : ∀ f : F, f ≠ 0 → ∃ D : HDiv K F, IsDivOf K F f D)
-  (hr : Module.finrank K (LSp (0 : HDiv K F)) = 1) (hK : IsAlgClosed K)
-  {l : ℕ} (hl : 0 < l)
-
-include hu hdeg hdv hr hK in
-theorem psi_ker : (psi hu hdeg hl).ker = (twPow F l).subgroupOf (uS K F l) := by
-  ext f
-  rw [MonoidHom.mem_ker, Subgroup.mem_subgroupOf]
-  constructor
-  · intro h
-    have h1 : (QuotientAddGroup.mk (⟨dq K F f, dq_mem_div0 hdeg hl f⟩ : DegreeZeroDivisors K F) : PicardZero K F) = 0 :=
-      congrArg Subtype.val (congrArg Multiplicative.toAdd h)
-    rw [QuotientAddGroup.eq_zero_iff, AddSubgroup.mem_addSubgroupOf] at h1
-    obtain ⟨g, hg0, hg⟩ := h1
-    have hq : IsDivOf K F (((f : Fˣ) : F) * (g ^ l)⁻¹) 0 := by
-      have := isDivOf_mul (isDivOf_smul_dq f) (isDivOf_pow hg l)
-      intro V t ht
-      have h2 := this V t ht
-      rw [map_mul, map_inv₀, map_pow]
-      have h3 := isDivOf_pow hg l V t ht
-      rw [map_pow] at h3
-      rw [(isDivOf_smul_dq f) V t ht, h3, Finsupp.zero_apply, zpow_zero]
-      exact mul_inv_cancel₀ (zpow_ne_zero _ (Voc_unif_ne_zero V ht))
-    obtain ⟨c, hc⟩ := const_of_div_zero hr hq
-    have hc0 : c ≠ 0 := by
-      rintro rfl
-      rw [map_zero] at hc
-      exact mul_ne_zero (f : Fˣ).ne_zero (inv_ne_zero (pow_ne_zero l hg0)) hc
-    obtain ⟨d, hd⟩ := IsAlgClosed.exists_pow_nat_eq c hl
-    have hd0 : d ≠ 0 := by rintro rfl; rw [zero_pow hl.ne'] at hd; exact hc0 hd.symm
-    have hgd : g * algebraMap K F d ≠ 0 := mul_ne_zero hg0 ((map_ne_zero _).2 hd0)
-    refine ⟨Units.mk0 _ hgd, Units.ext ?_⟩
-    simp only [powMonoidHom_apply, Units.val_pow_eq_pow_val, Units.val_mk0]
-    rw [mul_pow, ← map_pow, hd, ← hc]
-    field_simp
-  · rintro ⟨u, hu'⟩
-    apply Multiplicative.toAdd.injective
-    apply Subtype.ext
-    show (QuotientAddGroup.mk (⟨dq K F f, dq_mem_div0 hdeg hl f⟩ : DegreeZeroDivisors K F) : PicardZero K F) = 0
-    rw [QuotientAddGroup.eq_zero_iff, AddSubgroup.mem_addSubgroupOf]
-    obtain ⟨D, hD⟩ := hdv _ u.ne_zero
-    refine ⟨_, u.ne_zero, ?_⟩
-    have hfu : ((f : Fˣ) : F) = (u : F) ^ l := by
-      rw [← hu']; simp [powMonoidHom_apply]
-    have hDu : dq K F f = D := by
-      apply nsmul_inj hl
-      apply div_uniq hu (isDivOf_smul_dq f)
-      rw [hfu]; exact isDivOf_pow hD l
-    show IsDivOf K F (u : F) (dq K F f)
-    rw [hDu]; exact hD
-
-include hu hdeg in
-theorem psi_surj : Function.Surjective (psi hu hdeg hl) := by
-  intro x
-  obtain ⟨y, hy⟩ := QuotientAddGroup.mk_surjective (Multiplicative.toAdd x).1
-  have ht := (Multiplicative.toAdd x).2
-  have ht' : l • (QuotientAddGroup.mk y : PicardZero K F) = 0 := by rw [hy]; exact ht
-  rw [← QuotientAddGroup.mk_nsmul, QuotientAddGroup.eq_zero_iff,
-    AddSubgroup.mem_addSubgroupOf] at ht'
-  obtain ⟨f, hf0, hf⟩ := ht'
-  have hmem : Units.mk0 f hf0 ∈ uS K F l :=
-    ⟨_, hf, fun V => by
-      simp only [AddSubgroup.coe_nsmul, Finsupp.smul_apply, nsmul_eq_mul]
-      exact dvd_mul_right _ _⟩
-  refine ⟨⟨_, hmem⟩, ?_⟩
-  apply Multiplicative.toAdd.injective
-  apply Subtype.ext
-  show (QuotientAddGroup.mk (⟨dq K F ⟨_, hmem⟩, dq_mem_div0 hdeg hl _⟩ : DegreeZeroDivisors K F) : PicardZero K F) = _
-  rw [← hy]
-  congr 1
-  apply Subtype.ext
-  apply nsmul_inj hl
-  apply div_uniq hu (isDivOf_smul_dq ⟨_, hmem⟩)
-  simpa using hf
-
-include hu hdeg hdv hr hK hl in
-theorem pic_card : Nat.card (Pic0Tors K F l) =
-    Nat.card (uS K F l ⧸ (twPow F l).subgroupOf (uS K F l)) := by
-  have e := (QuotientGroup.quotientMulEquivOfEq (psi_ker hu hdeg hdv hr hK hl)).symm.trans
-    (QuotientGroup.quotientKerEquivOfSurjective _ (psi_surj hu hdeg hl))
-  exact (Nat.card_congr (e.toEquiv.trans Multiplicative.toAdd)).symm
-
-end Ker
 
 end PicardTorsionCardinality
 end G

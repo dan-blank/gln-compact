@@ -42,18 +42,6 @@ theorem laurentCoeff_one_uniformizer_inv (hp : p.Prime) (hU : IsUniversalDomain 
   rw [this]
   simp [a0]
 
-theorem key_exists_residue_mul_ne_zero (hp : p.Prime) (hU : IsUniversalDomain p K k Ω) {C : Cv K Ω} (hC : C.IsCurveModel) (Δ : CoordinateDerivation₂ C)
-    (V : C.CurvePlace₂) (a : C.F) (ha : a ≠ 0) : ∃ x : C.F, Δ.rs V (x * a) ≠ 0 := by
-  have ht := isUnif_chosen_uniformizer hC.1 V
-  have ht0 := uniformizer_ne_zero₄ ht
-  have hd := derivation_uniformizer_ne_zero₂ Δ ht
-  refine ⟨Δ.dr (un C V) / (a * un C V), ?_⟩
-  unfold CoordinateDerivation₂.rs
-  have : Δ.dr (un C V) / (a * un C V) * a / Δ.dr (un C V) = (un C V)⁻¹ := by
-    field_simp
-  rw [this, laurentCoeff_one_uniformizer_inv hp hU hC V _ ht]
-  exact one_ne_zero
-
 end
 
 end PadicSections.G.Mv

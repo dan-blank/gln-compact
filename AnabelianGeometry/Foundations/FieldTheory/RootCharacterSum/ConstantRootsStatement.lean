@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FieldTheory.RootCharacterSum.ReductionStatements
+import AnabelianGeometry.Foundations.FieldTheory.RootCharacterSum.Defs
 
 noncomputable section
 

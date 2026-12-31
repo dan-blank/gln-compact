@@ -38,8 +38,5 @@ theorem co_mul_fin {x : K} (y : K) (j : Fin (r + 1)) (s : Finset ℤ) (hs : ∀ 
   haveI : T2Space S := inferInstance
   exact h1.unique h2
 
-theorem exists_bound_of_laurentCoeff_eq (f : LaurentCoefficientFamily r S) (x : K) (h : L.co x = f) : ∃ M : ℝ, ∀ j i, ‖f j i‖ ≤ M :=
-  ⟨‖x‖, fun j i => h ▸ norm_laurentCoeff_le₂ L x j i⟩
-
 end O6SbA
 end PadicSections.G.LocalCurveModels

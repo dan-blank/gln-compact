@@ -31,7 +31,6 @@ import AnabelianGeometry.Foundations.Curves.ReductionOfUnits.SinglePole
 import AnabelianGeometry.Foundations.Curves.ReductionOfUnits.Splitting
 import AnabelianGeometry.Foundations.Curves.ReductionOfUnits.PoleBound
 import AnabelianGeometry.Foundations.Curves.ReductionOfUnits.Main
-import AnabelianGeometry.Foundations.Curves.KernelOfReduction.Ultrametric
 import AnabelianGeometry.Foundations.Curves.KernelOfReduction.LinearEstimateMain
 import AnabelianGeometry.Foundations.Curves.KernelOfReduction.DiscStatements
 import AnabelianGeometry.Foundations.Curves.KernelOfReduction.LinearEstimate
@@ -44,30 +43,13 @@ import AnabelianGeometry.Foundations.Curves.KernelOfReduction.DiscProductValuati
 import AnabelianGeometry.Foundations.Curves.KernelOfReduction.DiscLemmas
 import AnabelianGeometry.Foundations.Curves.KernelOfReduction.Semicontinuity
 import AnabelianGeometry.Foundations.Curves.KernelOfReduction.Normalisation
-import AnabelianGeometry.Foundations.Curves.KernelOfReduction.Statements
-import AnabelianGeometry.Foundations.Curves.KernelOfReduction.LinearEstimateStatement
 import AnabelianGeometry.Foundations.Curves.KernelOfReduction.RankOneStatements
-import AnabelianGeometry.Foundations.Curves.KernelOfReduction.UltrametricStatements
-import AnabelianGeometry.Foundations.Curves.GoodReduction.FixedDivisibleClassesFinite
-import AnabelianGeometry.Foundations.Curves.GoodReduction.FixedClassesStatements
-import AnabelianGeometry.Foundations.CurvesGoodReduction.ResidueAction.ReductionOfPlaces
 import AnabelianGeometry.Foundations.CurvesGoodReduction.ResidueAction.EmbeddingValuationRing
 import AnabelianGeometry.Foundations.CurvesGoodReduction.Parts.Part01
-import AnabelianGeometry.Foundations.Curves.ReductionOfForms.BoundedDerivation
-import AnabelianGeometry.Foundations.Curves.ReductionOfForms.WellDefined
-import AnabelianGeometry.Foundations.Curves.ReductionOfForms.DerivativeCommutes
-import AnabelianGeometry.Foundations.Curves.ReductionOfForms.InducedDerivation
 import AnabelianGeometry.Foundations.Curves.KummerCoverReduction.Statements
 import AnabelianGeometry.Foundations.Curves.LiftingForms.Statements
-import AnabelianGeometry.Foundations.Curves.LiftingForms.DiscUniformizers
-import AnabelianGeometry.Foundations.Curves.LiftingForms.Fibre
-import AnabelianGeometry.Foundations.Curves.LiftingForms.FormSpan
-import AnabelianGeometry.Foundations.Curves.LiftingForms.FiniteDimension
-import AnabelianGeometry.Foundations.Curves.LiftingForms.ReductionInto
 import AnabelianGeometry.Foundations.Curves.LiftingForms.LiftToDiscRing
 import AnabelianGeometry.Foundations.Curves.LiftingForms.LiftingDivisor
-import AnabelianGeometry.Foundations.Curves.LiftingForms.FromDerivative
-import AnabelianGeometry.Foundations.Curves.LiftingForms.Surjectivity
 import AnabelianGeometry.Foundations.Curves.LiftingForms.RegularOffSupport
 import AnabelianGeometry.Foundations.Curves.LiftingForms.PlacesSurjective
 import AnabelianGeometry.Foundations.Curves.TorsionInjectivity.Statements
@@ -81,8 +63,6 @@ import AnabelianGeometry.Foundations.Curves.TorsionInjectivity.Main
 import AnabelianGeometry.Foundations.Curves.TorsionInjectivity.NonspecialPoints
 import AnabelianGeometry.Foundations.Curves.TorsionInjectivity.DiscParameter
 import AnabelianGeometry.Foundations.Curves.LiftingForms.LiftRegularFunction
-import AnabelianGeometry.Foundations.Curves.ReductionOfForms.Main
-import AnabelianGeometry.Foundations.Curves.LiftingForms.Main
 import AnabelianGeometry.Foundations.Curves.KummerCoverReduction.Main
 import AnabelianGeometry.Foundations.Curves.KummerCoverReduction.GaussRing
 import AnabelianGeometry.Foundations.Curves.KummerCoverReduction.Irreducibility
@@ -113,10 +93,6 @@ theorem kummerCoverReduction_holds : Api_Kummer5G.{0} :=
     (principal_degree_zero_of_riemannRoch CBaseT_base K.riemannRoch_algClosed)
   kummerCover_goodReduction_of_genus_irreducible_places kummerGaussRing_holds valuationEqTransfer_holds fieldMapAsAlgebra_holds finiteExtIsFunctionField_holds simpleSubfieldDegreeTower_holds K.transcendentalMapPreserved_holds
     (unramifiedKummerCoverGenus_of_hurwitzCyclicCover (hurwitz_cyclic_cover_of_riemannRoch CBaseT_base K.riemannRoch_algClosed)) hIrr (kummerCoverPlaceReduction_of_gaussRing_of_irreducible kummerGaussRing_holds hIrr)
-
-theorem formReductionWellDefined_holds : FormReductionWellDefined.{0} := formReductionWellDefined_holds₂
-
-theorem differentialFormsReduction_of_riemannRoch (hK : RiemannRochCanonical₂.{0}) : DifferentialFormsReduction.{0} := differentialFormsReduction_of_riemannRoch₂ hK
 
 end Z
 end G

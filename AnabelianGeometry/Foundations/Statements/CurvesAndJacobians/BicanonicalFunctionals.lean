@@ -86,16 +86,6 @@ def R4 (p : ℕ) {C : Cv K Ω} (Δ : CoordinateDerivation₂ C) (T : ThetaVariet
 
 end W2
 
-def BicanonicalAuxiliaryA : Prop :=
-  ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
-    [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ (h : ℕ) (T : ThetaVarietyData K Ω), T.IsThetaVariety p k h →
-    T8 T p h (k0 K k Ω) → TorsionZeroCountBound T p h (k0 K k Ω) →
-  ∀ C : Cv K Ω, C.IsCurveModelWithThetaCharacteristic → IsNonHyperellipticGenusGeThree C → ∀ (Δ : CoordinateDerivation₂ C) (π : C.CurvePlace₂ → ZarhinThetaJacobians.ThetaQuotientGroup T), Mor k C T π →
-    SumMapGenericallyInjective C C (k0 K k Ω) T π (-π) → Find C T π (-π) →
-  ∀ ks : C.F → Ω, IsNonzeroBicanonicalFunctional k Δ ks → ∃ E₀ : ℕ, ∀ E ≥ E₀, ∀ (a : T.M) (D : C.Dv), T.Gen h (k0 K k Ω) a →
-    HasThetaPullbackDatum C T π a D → ∀ t ∈ StableTensorDifferentials p Δ Δ (p ^ E • D, -(p ^ E • D)),
-      (∀ e ≤ E, ks (LinearMap.mul' Ω C.F ((C2 p Δ Δ)^[e] t)) = 0) → t = 0
-
 def BicanonicalAuxiliaryB : Prop :=
   ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
     [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ (h : ℕ) (T : ThetaVarietyData K Ω), T.IsThetaVariety p k h →
@@ -173,13 +163,6 @@ def InfiniteFibreProperty : Prop :=
           (u₂ : ValuationSubring C₂.F) (rd₂ : u₂ →+* C₂.F) (rp₂ : C₂.CurvePlace₂ → C₂.CurvePlace₂),
           C₁.IsCurveReductionAlong (k0 K k Ω) s u rd rp ∧ C₂.IsCurveReductionAlong (k0 K k Ω) s u₂ rd₂ rp₂ ∧ rp W₁ = V.1 ∧ rp₂ W₂ = V.2
 
-def SumOfTwoCurvesProperty : Prop :=
-  ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
-    [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ (h : ℕ) (T : ThetaVarietyData K Ω), T.IsThetaVariety p k h →
-  ∀ C : Cv K Ω, C.IsCurveModel → ∀ (Δ : CoordinateDerivation₂ C) (π : C.CurvePlace₂ → ZarhinThetaJacobians.ThetaQuotientGroup T), Mor k C T π →
-    I1 k C T π → NonzeroMultipleCondition C T π → R4 k p Δ T π →
-    SumMapGenericallyInjective C C (k0 K k Ω) T π (-π) ∧ Find C T π (-π)
-
 def NHz : Prop :=
   ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
     [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ (h : ℕ) (T : ThetaVarietyData K Ω), T.IsThetaVariety p k h →
@@ -203,17 +186,5 @@ def E6 : Prop :=
   ∀ C C' : Cv K Ω, C.IsCurveModel → C'.IsCurveModel → ∀ (π : C.CurvePlace₂ → ZarhinThetaJacobians.ThetaQuotientGroup T) (π' : C'.CurvePlace₂ → ZarhinThetaJacobians.ThetaQuotientGroup T),
     Mor k C T π → Mor k C' T π' → I1 k C T π → I1 k C' T π' → SumMapGenericallyInjective C C (k0 K k Ω) T π (-π) →
     2 ≤ C.g → ¬ (SumMapGenericallyInjective C' C (k0 K k Ω) T π' π ∧ HasFiniteMultipleSumFibres C' C T π' π) → AgreeUpToSignAndTranslation k T π π'
-
-def E7 : Prop :=
-  ∀ (p : ℕ) (k Ω : Type) [Field k] [Field Ω] [Algebra k Ω], p.Prime → IsUniversalDomain p k k Ω → ∀ (h : ℕ) (T : ThetaVarietyData k Ω), T.IsThetaVariety p k h →
-  ∀ C C' : Cv k Ω, C.IsCurveModel → C'.IsCurveModel → ∀ (π : C.CurvePlace₂ → ZarhinThetaJacobians.ThetaQuotientGroup T) (π' : C'.CurvePlace₂ → ZarhinThetaJacobians.ThetaQuotientGroup T),
-    Mor k C T π → Mor k C' T π' → I1 k C T π → AgreeUpToSignAndTranslation k T π π' →
-  ∃ (e : ℕ) (ε : ℤˣ) (ψ : C.FunctionSubfieldOver (k0 k k Ω) →+* C'.FunctionSubfieldOver (k0 k k Ω)),
-    (∀ c ∈ k0 k k Ω, ∀ hc : algebraMap Ω C.F c ∈ C.FunctionSubfieldOver (k0 k k Ω),
-      (ψ ⟨_, hc⟩ : C'.F) = algebraMap Ω C'.F (c ^ p ^ e)) ∧
-    ∀ (l j m : ℕ) (a : T.M) (D : C.Dv) (D' D'' : C'.Dv) (f : C.FunctionSubfieldOver (k0 k k Ω)), ¬ p ∣ l →
-      l ^ j • a ∈ T.Λ → HasThetaPullbackDatum C T π a D → HasThetaPullbackDatum C' T π' a D' → f ≠ 0 →
-      B.IsDivOf Ω C.F (f : C.F) (l ^ m • D) → B.IsDivOf Ω C'.F (ψ f : C'.F) (l ^ m • D'') →
-      D'' - (ε : ℤ) • p ^ e • D' ∈ B.Prin Ω C'.F
 
 end PadicSections.G.Mv

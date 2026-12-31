@@ -68,12 +68,6 @@ def Lr (i : SectionDatumSenTheory.Qb →+* Ω) (τ : Au l → ConstantPreserving
     (r : W →* GL (Fin 2) (PadicAlgCl l)) (A : PicardTorsionPairMatrix T) : Prop := T.mt a * A = θ • A ∧
   ∀ σ, IsIsometryFixingField k σ → rs (j.comp i) σ ∈ W ∧ T.m (τ σ) * A = A * rc r (rs (j.comp i) σ)
 end D
-def SupercuspidalFormOnJacobian : Prop := ∀ (l : ℕ) [Fact l.Prime] (W : Subgroup AbsoluteGaloisGroupRat₃) S (r : W →* GL (Fin 2) (PadicAlgCl l)) (θ : ℂ_[l]), l ≠ 2 → Gd W S r θ → IsPotentiallyModular W r →
-  ∀ (Ω F : Type) [Field Ω] [Field F] [Algebra Ω F] (j : Ω →+* ℂ_[l]) (i : SectionDatumSenTheory.Qb →+* Ω) (k : FinitePadicSubfield l) τ (T : PicardTorsionBasis l Ω F) a A,
-    Lo j k τ T a θ → Lr j k i τ T a θ r A → A ≠ 0 →
-  ∃ (X : Type) (_ : Field X) (_ : Algebra Ω X) (J : Finset X) (T' : PicardTorsionBasis l Ω X) (a' : Pic Ω X →+ Pic Ω X) (N d : ℕ) (B : Fin d → PicardTorsionPairMatrix T'),
-    IsFunField Ω X ∧ IntermediateField.adjoin Ω (J : Set X) = ⊤ ∧ Cor a' ∧ N ≠ 0 ∧ ColumnsSpanEigenspace T' a' (N * θ) B ∧ B ≠ 0 ∧
-    ∀ g h, h ∈ W → IsAutOverGaloisElement i g h → ∃ s, OnK s g ∧ Fx J s ∧ T'.m s * T'.mt a' = T'.mt a' * T'.m s ∧ ∀ n, T'.m s * B n = B n * rc r h
 def LocalMapsFromCorrespondences : Prop := ∀ (l : ℕ) [Fact l.Prime] (Ω F X : Type) [Field Ω] [Field F] [Field X] [Algebra Ω F] [Algebra Ω X] (j : Ω →+* ℂ_[l]) (k : FinitePadicSubfield l)
     τ τ' (T : PicardTorsionBasis l Ω F) (T' : PicardTorsionBasis l Ω X) a a' (θ : ℂ_[l]) (N d : ℕ) (A : PicardTorsionPairMatrix T) (B : Fin d → PicardTorsionPairMatrix T') (ρ : Au l → M2 l), l ≠ 2 →
   Lo j k τ T a θ → IsTwistedFamilyMember k τ a θ → T.mt a * A = θ • A → Ac j k τ' → Cor a' → N ≠ 0 → ColumnsSpanEigenspace T' a' (N * θ) B →
@@ -83,6 +77,4 @@ def LocalMapsFromCorrespondences : Prop := ∀ (l : ℕ) [Fact l.Prime] (Ω F X 
 def ModularLocalMapConsequence : Prop := ∀ (l : ℕ) [Fact l.Prime] (W : Subgroup AbsoluteGaloisGroupRat₃) S (r : W →* GL (Fin 2) (PadicAlgCl l)) (θ : ℂ_[l]), l ≠ 2 → Gd W S r θ → IsPotentiallyModular W r →
   ∀ (Ω F : Type) [Field Ω] [Field F] [Algebra Ω F] (j : Ω →+* ℂ_[l]) (i : SectionDatumSenTheory.Qb →+* Ω) (k : FinitePadicSubfield l) τ (T : PicardTorsionBasis l Ω F) a A,
     Lo j k τ T a θ → IsTwistedFamilyMember k τ a θ → Lr j k i τ T a θ r A → ∃ J : Finset F, ∀ g h s, h ∈ W → IsAutOverGaloisElement i g h → OnK s g → Fx J s → T.m s * A = A * rc r h
-def GLo : Prop := SupercuspidalFormOnJacobian → LocalMapsFromCorrespondences → ModularLocalMapConsequence
-def ArtinSchreierPicardImplication : Prop := (∀ (l : ℕ) [Fact l.Prime], l ≠ 2 → PrimeExponentGaloisCohomology.M2 l) → ModularLocalMapConsequence → OddPrimeMatrixDatumProposition
 end PadicSections.G.ArtinSchreierPicard

@@ -15,10 +15,6 @@ def Tr : Prop := ∀ (R : Type) [CommRing R] (M q n h : ℕ) (F : ℕ → MvPoly
   ∑ z ∈ Fintype.piFinset (fun _ : Fin M => μ), ∏ i ∈ Finset.range n, MvPolynomial.eval (fun a => z a ^ q ^ i) (F i) =
     ((q ^ n - 1 : ℕ) : R) ^ M * (((List.range n).map fun i => (Matrix.of fun u w : Fin M → Fin h =>
       if ∀ a, (u a : ℕ) ≤ q * w a then (F i).coeff (Finsupp.equivFunOnFinite.symm fun a => q * w a - u a) else 0)).prod).trace
-def Split : Prop := ∀ (R : Type) [CommRing R] (π : R) [IsAdicComplete (Ideal.span {π}) R] (si : R ≃+* R) (m m' : ℕ) (A : Matrix (Fin m) (Fin m) R) (B : Matrix (Fin m) (Fin m') R)
-  (C : Matrix (Fin m') (Fin m) R) (D : Matrix (Fin m') (Fin m') R), si π = π → IsUnit A → ∀ s : Fin m' → ℕ, (∀ i, 1 ≤ s i) → (∀ i j, π ∣ B i j) →
-  ∃ (P : GL (Fin m ⊕ Fin m') R) (A' : Matrix (Fin m) (Fin m) R) (B' : Matrix (Fin m) (Fin m') R) (D' : Matrix (Fin m') (Fin m') R), IsUnit A' ∧ (∀ i j, π ∣ D' i j - D i j) ∧
-    fromBlocks A B (diagonal (fun i => π ^ s i) * C) (diagonal (fun i => π ^ s i) * D) * P.val.map si = P.val * fromBlocks A' B' 0 (diagonal (fun i => π ^ s i) * D')
 def Lang : Prop := ∀ (p f m : ℕ) (R : Type) [CommRing R] [IsDomain R] [CharP R p], p.Prime → 1 ≤ f → (∀ P : Polynomial R, P.Monic → P.Splits) →
   (∀ u : GL (Fin m) R, ∃ x : GL (Fin m) R, x.val = u.val * x.val.map (· ^ p ^ f)) ∧ ∀ a : R, ∃ y, y ^ p ^ f - y = a
 def GroupRingSeriesDetEqOne : Prop := ∀ (Om : Type) [Field Om] [CharZero Om] [IsAlgClosed Om] (O : Subring Om) (G : Type) [Group G] [Finite G] (D : ℕ) (u : ℕ → Matrix (Fin D) (Fin D) (MonoidAlgebra O G)), u 0 = 1 →

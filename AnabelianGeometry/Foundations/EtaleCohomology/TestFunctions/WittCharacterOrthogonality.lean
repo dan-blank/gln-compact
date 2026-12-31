@@ -10,9 +10,6 @@ theorem sub_mem {x y : WittVector p R} : x - y ∈ J p R ↔ ∀ i < 2, x.coeff 
 theorem map_mem (f : R →+* S) {x : WittVector p R} (h : x ∈ J p R) : map f x ∈ J p S := by
   rw [mem_ker_truncate] at h ⊢
   intro i hi; rw [map_coeff, h i hi, map_zero]
-theorem of_map_mem (f : R →+* S) (hf : Function.Injective f) {x : WittVector p R} (h : map f x ∈ J p S) : x ∈ J p R := by
-  rw [mem_ker_truncate] at h ⊢
-  intro i hi; exact hf (by rw [← map_coeff, h i hi, map_zero])
 def Y (p : ℕ) [Fact p.Prime] (a b : R) : WittVector p R := teichmuller p a + verschiebung (teichmuller p b)
 theorem map_Y (f : R →+* S) (a b : R) : map f (Y p a b) = Y p (f a) (f b) := by simp [Y]
 def cc (p : ℕ) [Fact p.Prime] (a f : R) : R := (teichmuller p (a ^ p) - teichmuller p a - teichmuller p f).coeff 1

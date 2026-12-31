@@ -4,15 +4,6 @@ noncomputable section
 open Polynomial IntermediateField
 namespace PadicSections.G.LocalCurveModels
 namespace DeterminantScalingNorm
-theorem det_scale {E A ι : Type} [Field E] [CommRing A] [Fintype ι] [DecidableEq ι] (ev : A[X] →+* E) {m : ℕ} (N : Fin m → Matrix ι ι E)
-    (P : Fin m → Matrix ι ι A[X]) (s : Fin m → A) (e : E) (hN : ∀ q i j, N q i j * e = ev (P q i j)) :
-    (∑ q, ev (C (s q)) • N q).det * e ^ Fintype.card ι = ev (∑ q, C (s q) • P q).det := by
-  rw [RingHom.map_det, mul_comm, ← Matrix.det_smul]
-  congr 1
-  ext i j
-  simp only [Matrix.smul_apply, Matrix.sum_apply, RingHom.mapMatrix_apply, Matrix.map_apply, map_sum, smul_eq_mul, map_mul, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun q _ => ?_
-  rw [← hN]; ring
 theorem den {k F' : Type} [Field k] [Field F'] [Algebra k F'] (t : F') (ht : Transcendental k t) (S : Finset F') (hS : ∀ x ∈ S, x ∈ k⟮t⟯) :
     ∃ h : k[X], h ≠ 0 ∧ ∀ x ∈ S, ∃ p : k[X], x * aeval t h = aeval t p := by
   classical

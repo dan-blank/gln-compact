@@ -34,9 +34,6 @@ def GaloisActionAddHom {p h : ℕ} {T : ThetaVarietyData K Ω} (hT : T.IsThetaVa
     ZarhinThetaJacobians.ThetaQuotientGroup T →+ ZarhinThetaJacobians.ThetaQuotientGroup T :=
   AddMonoidHom.mk' (act T σ) (act_add₂ hT σ)
 
-theorem galoisActionAddHom_apply {p h : ℕ} {T : ThetaVarietyData K Ω} (hT : T.IsThetaVariety p k h) (σ : Ω ≃ₐ[K] Ω)
-    (a : ZarhinThetaJacobians.ThetaQuotientGroup T) : GaloisActionAddHom hT σ a = act T σ a := rfl
-
 theorem act_act_inv₄ {p h : ℕ} {T : ThetaVarietyData K Ω} (hT : T.IsThetaVariety p k h) (σ : Ω ≃ₐ[K] Ω)
     (a : ZarhinThetaJacobians.ThetaQuotientGroup T) : act T σ (act T σ⁻¹ a) = a := by
   obtain ⟨X, rfl⟩ := QuotientAddGroup.mk_surjective a

@@ -1,7 +1,7 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Curves.FunctionsOfBoundedDegree.DegreeTwoFunctions
 import AnabelianGeometry.Foundations.Curves.FunctionsOfBoundedDegree.Main
-import AnabelianGeometry.Foundations.FundamentalGroups.MultiplicityOne.NoCuspsDescent
+import AnabelianGeometry.Foundations.FundamentalGroups.MultiplicityOneTower.TraceFormulaWeight
 
 noncomputable section
 
@@ -143,10 +143,6 @@ theorem main (hk : IsAlgClosed k) (hch : (ringChar k).Prime) (hF : IsFunField k 
   exact Set.mem_biUnion (himg P Q ⟨f, hZ, hN⟩) ⟨ZeroPoleDistinct.ne_of_zero_pole hZ, rfl⟩
 
 end HighGenusFunctionPairsProof
-
-theorem highGenusFunctionPairs_holds : HighGenusFunctionPairs := by
-  intro k L _ _ _ hk hch _ hF g hg hg2 N
-  exact HighGenusFunctionPairsProof.main hk hch hF g hg hg2 N
 
 end G
 end PadicSections

@@ -112,11 +112,6 @@ def quotientRepresentation {O : Type} [CommRing O] {G : Type} [Group G] {X : Typ
   map_one' := by ext y; simp
   map_mul' g h := by ext y; simp [Module.End.mul_apply]
 
-theorem quotientRepresentation_mk {O : Type} [CommRing O] {G : Type} [Group G] {X : Type} [AddCommGroup X]
-    [Module O X] (ρ' : Representation O G X) (P : Submodule O X) (hP : ∀ g, P ≤ P.comap (ρ' g))
-    (g : G) (y : X) :
-    quotientRepresentation ρ' P hP g (Submodule.Quotient.mk y) = Submodule.Quotient.mk (ρ' g y) := rfl
-
 section
 variable {k L A : Type} [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A] {l : ℕ}
   {S : Set (HPlace k L)} {O : Type} [CommRing O] {R : Type} [AddCommGroup R] [Module O R]

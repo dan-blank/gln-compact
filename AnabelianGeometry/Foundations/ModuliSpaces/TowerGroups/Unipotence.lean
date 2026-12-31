@@ -1,8 +1,6 @@
 import AnabelianGeometry.Foundations.ModuliSpaces.LabelledCurves.RigidRange
 import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Basic
 import AnabelianGeometry.Foundations.ProfiniteGroups.FrattiniSeries.Basic
-import AnabelianGeometry.Foundations.Curves.GoodReduction.GroupHypothesis
-import AnabelianGeometry.Foundations.FundamentalGroups.Specialization.InertiaCondition
 import AnabelianGeometry.Foundations.FundamentalGroups.Specialization.GoodReductionData
 import AnabelianGeometry.Foundations.Statements.MarkedCurves.AllGenera
 import AnabelianGeometry.Foundations.CurvesGoodReduction.CurveStatements.TorsionAutomorphisms
@@ -35,15 +33,6 @@ def E0 : Prop := H2 fun _ l _ _ k _ _ _ X _ _ _ φ _ => (∃ ψ : X.T l ≃+* X.
 def E1 : Prop := H2 fun _ l _ _ _ _ _ _ X X' _ _ φ φ' => OuterActionsMatch l X X' φ φ' → Eqv l X X' φ φ'
 def E2 : Prop := H2 fun p l _ _ k k' _ _ X X' z z' φ φ' => ∀ d, 1 ≤ d → (∀ a (c : k), c ^ l ^ a = 1 → z c = c ^ p ^ d) →
   (∀ a (c : k'), c ^ l ^ a = 1 → z' c = c ^ p ^ d) → Eqv l X X' φ φ' → ∃ M, 1 ≤ M ∧ OuterActionsMatch l X X' (φ ^ M) (φ' ^ M)
-def E3 : Prop := H2 fun p l g _ k k' _ _ X X' z _ φ φ' => PadicSections.V.IsAlgebraicOverFiniteField k' → ∀ d, 1 ≤ d → X'.IsFrobeniusOfExponent₂ (p ^ d) φ' →
-  (∀ a (c : k), c ^ l ^ a = 1 → z c = c ^ p ^ d) → (∀ x : X.L, {y | ∃ m : ℕ, (⇑φ)^[m] (algebraMap X.L X.A x) = y}.Finite) →
-  OuterActionsMatch l X X' φ φ' → HasCurveCyclicQuotientCounts k X.L X.A l g X.S ∧ ∀ O : ValuationSubring k, (∀ c, z c ∈ O ↔ c ∈ O) → InO k X.L X.A l X.S O
-def E4 : Prop := H2 fun p l _ _ k k' _ _ X X' _ _ φ φ' => PadicSections.V.IsAlgebraicOverFiniteField k → PadicSections.V.IsAlgebraicOverFiniteField k' → ∀ d, 1 ≤ d → X.IsFrobeniusOfExponent₂ (p ^ d) φ →
-  X'.IsFrobeniusOfExponent₂ (p ^ d) φ' → Eqv l X X' φ φ' → ∃ (s : k ≃+* k') (θ : X.L ≃+* X'.L), IsLabelledHomOver X X' s θ
-def E5 : Prop := H2 fun _ l _ n k _ _ _ X _ _ _ _ _ => ∃ τ₁ : TestDatum l n, τ₁.b = 0 ∧ τ₁.r = 0 ∧ ∀ τ : TestDatum l n, τ.b = 0 → τ.r = 0 →
-  ∃ a, ∀ (z : k ≃+* k) φ, X.FixesLabelledPlacesOver φ z → cnt X τ₁ 1 φ = cnt X τ₁ 1 1 → cnt X τ 1 (φ ^ l ^ a) = cnt X τ 1 1
-
-
 end
 end LabelledCurveModuli
 end G

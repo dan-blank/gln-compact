@@ -9,7 +9,6 @@ open ArtinSchreierPicard (Val IsPrincipalDivisorOf)
 variable {k K F' L : Type} [Field k] [Field K] [Field F'] [Field L] [Algebra k K] [Algebra k F'] [Algebra K L] [Algebra F' L]
 def psi (U : ValuationSubring K) (hU : ∀ c : k, algebraMap k K c ∈ U) : k →+* U :=
   (algebraMap k K).codRestrict U.toSubring hU
-theorem psi_val (U : ValuationSubring K) (hU : ∀ c : k, algebraMap k K c ∈ U) (c : k) : ((psi U hU c : U) : K) = algebraMap k K c := rfl
 theorem lift_poly (U : ValuationSubring K) (hU : ∀ c : k, algebraMap k K c ∈ U)
     (hres : ∀ a ∈ U, ∃ c : k, U.valuation (a - algebraMap k K c) < 1) {m d : ℕ} (a : Fin m → K) (v : Fin m → k)
     (hav : ∀ q, U.valuation (a q - algebraMap k K (v q)) < 1) (B : Fin m → Matrix (Fin d) (Fin d) k[X]) :

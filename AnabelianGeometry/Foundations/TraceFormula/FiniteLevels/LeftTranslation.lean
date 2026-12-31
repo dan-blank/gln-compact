@@ -33,8 +33,6 @@ def trA (a : Q ≃* Q) : (Q → R) ≃ₗ[R] (Q → R) :=
 
 @[simp] lemma automorphismTransport_apply (a : Q ≃* Q) (f : Q → R) (c : Q) : trA a f c = f (a.symm c) := rfl
 
-def eP [DecidableEq Q] [DecidableEq ι] (c : Q × ι) : Q × ι → R := Pi.single c 1
-
 def epsP [Fintype ι] (xb : ι → Q) : (Q × ι → R) →ₗ[R] (Q → R) where
   toFun p r := ∑ i, (p (r * (xb i)⁻¹, i) - p (r, i))
   map_add' p p' := by ext r; simp [Finset.sum_add_distrib]; abel

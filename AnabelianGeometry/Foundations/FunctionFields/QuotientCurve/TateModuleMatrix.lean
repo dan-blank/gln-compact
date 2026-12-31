@@ -12,10 +12,6 @@ open PadicSections.B PadicSections.V Matrix
 variable {K F1 F2 : Type} [Field K] [Field F1] [Field F2] [Algebra K F1] [Algebra K F2]
   {p : ℕ} [Fact p.Prime] {ι1 ι2 : Type} [Fintype ι1] [DecidableEq ι1]
 
-def mat (φ1 : TateMod K F1 p ≃+ (ι1 → ℤ_[p])) (φ2 : TateMod K F2 p ≃+ (ι2 → ℤ_[p]))
-    (A : TateMod K F1 p →+ TateMod K F2 p) : Matrix ι2 ι1 ℤ_[p] :=
-  fun i j => φ2 (A (φ1.symm (Pi.single j 1))) i
-
 theorem lin (φ1 : TateMod K F1 p ≃+ (ι1 → ℤ_[p])) (hφ1 : IsTateBasis p φ1)
     (φ2 : TateMod K F2 p ≃+ (ι2 → ℤ_[p])) (hφ2 : IsTateBasis p φ2)
     (A : TateMod K F1 p →+ TateMod K F2 p) (hA : ∀ x n, x.1 n = 0 → (A x).1 n = 0) (a : ℤ_[p])
@@ -40,20 +36,6 @@ theorem lin (φ1 : TateMod K F1 p ≃+ (ι1 → ℤ_[p])) (hφ1 : IsTateBasis p 
   rw [split, map_add φ1.symm, map_add A, map_add φ2, map_nsmul φ1.symm, map_nsmul A, map_nsmul φ2,
     Pi.add_apply, map_add, lev _ hw i, zero_add, Pi.smul_apply, Pi.smul_apply, smul_eq_mul,
     nsmul_eq_mul, map_mul, map_mul, hc]
-
-theorem mat_spec (φ1 : TateMod K F1 p ≃+ (ι1 → ℤ_[p])) (hφ1 : IsTateBasis p φ1)
-    (φ2 : TateMod K F2 p ≃+ (ι2 → ℤ_[p])) (hφ2 : IsTateBasis p φ2)
-    (A : TateMod K F1 p →+ TateMod K F2 p) (hA : ∀ x n, x.1 n = 0 → (A x).1 n = 0)
-    (x : TateMod K F1 p) : φ2 (A x) = mat φ1 φ2 A *ᵥ φ1 x := by
-  have hx : φ1 x = ∑ j, (φ1 x j) • (Pi.single j 1 : ι1 → ℤ_[p]) := by
-    funext k
-    simp [Finset.sum_apply, Pi.single_apply]
-  conv_lhs => rw [← φ1.symm_apply_apply x, hx]
-  rw [map_sum φ1.symm, map_sum A, map_sum φ2]
-  funext i
-  simp only [Finset.sum_apply, lin φ1 hφ1 φ2 hφ2 A hA, Pi.smul_apply, smul_eq_mul,
-    Matrix.mulVec, dotProduct, mat]
-  exact Finset.sum_congr rfl fun j _ => mul_comm _ _
 
 end YFixQuotC3
 end H

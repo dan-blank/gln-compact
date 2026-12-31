@@ -1,6 +1,13 @@
 import AnabelianGeometry.Foundations.ClassFieldTheory.WittVectors.Part03
 import ForMathlib.Compatibility.MemLp
-import AnabelianGeometry.Foundations.ClassFieldTheory.NormReciprocity.ProductOverZeros
+import AnabelianGeometry.Foundations.ClassFieldTheory.NormReciprocity.RelativeResidueNorm
+import AnabelianGeometry.Foundations.ClassFieldTheory.NormReciprocity.DeterminantMap
+import AnabelianGeometry.Foundations.Curves.NormDeterminant.BasisIndependence
+import AnabelianGeometry.Foundations.Curves.NormDeterminant.ReducedBlockProduct
+import AnabelianGeometry.Foundations.Valuations.AdaptedBasis.Main
+import AnabelianGeometry.Foundations.Valuations.AdaptedBasis.Discreteness
+import AnabelianGeometry.Foundations.Curves.ZeroDivisorDegree.Main
+import AnabelianGeometry.Foundations.Valuations.TraceAtPlace.ResidueFieldTower
 import AnabelianGeometry.Foundations.Curves.NormDeterminant.PositiveOrder
 noncomputable section
 open Classical Polynomial

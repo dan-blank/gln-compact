@@ -7,8 +7,6 @@ open PadicSections.B PadicSections.G.ArtinSchreierPicard PadicSections.G.LocalCu
 
 variable {Ω F : Type} [Field Ω] [Field F] [Algebra Ω F]
 
-theorem keep_c (s : ConstantPreservingAut₃ Ω F) (c : Ω) : ∃ c', s.σ (algebraMap Ω F c) = algebraMap Ω F c' := s.keep c
-
 theorem fix_c {ζ : ConstantPreservingAut₃ Ω F} (h : OnK ζ 1) (s : ConstantPreservingAut₃ Ω F) (c : Ω) :
     ζ.σ (s.σ (algebraMap Ω F c)) = s.σ (algebraMap Ω F c) := by
   obtain ⟨c', hc⟩ := s.keep c

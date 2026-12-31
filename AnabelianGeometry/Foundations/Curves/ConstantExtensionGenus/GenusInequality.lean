@@ -97,17 +97,6 @@ theorem finrank_LSp_conormDivisor_le (hP : ConstExtPlacesCard) (hPl : ConstExtPl
   have := hli.fintype_card_le_finrank
   omega
 
-theorem constExtGenusGe_of_places (hPl : ConstExtPlaceOverUnramified) (hP : ConstExtPlacesCard) : ConstExtGenusGe := by
-  intro ka K _ _ _ _ g g' hK hg hg'
-  obtain ⟨D, hD⟩ := hg.2
-  have hfD := (hg.1 D).1
-  obtain ⟨hfE, hE⟩ := hg'.1 (ConormDivisor ka K hP hK D)
-  have hr := finrank_LSp_conormDivisor_le hP hPl hK D
-  rw [deg_conormDivisor] at hE
-  have h2 : (Module.finrank (closureConstantSubfield ka K) (LSp (ConormDivisor ka K hP hK D)) : ℤ) ≤
-      (Module.finrank ka (LSp D) : ℤ) := by exact_mod_cast hr
-  omega
-
 end
 
 end G

@@ -27,11 +27,6 @@ theorem natDegree_artinSchreier_poly {K : Type} [Field K] (p : ℕ) (hp : p.Prim
     (X ^ p - X - C w : K[X]).natDegree = p := by
   rw [natDegree_sub_C, FiniteField.X_pow_card_sub_X_natDegree_eq K hp.one_lt]
 
-theorem mul_geom_sum_succ_add_one (N m : ℕ) : N * ∑ i ∈ Finset.range m, (N + 1) ^ i + 1 = (N + 1) ^ m := by
-  induction m with
-  | zero => simp
-  | succ k ih => rw [Finset.sum_range_succ, pow_succ, ← ih]; ring
-
 theorem pow_prime_pow_eq_add_sum_of_artinSchreier {K : Type} [CommRing K] (p : ℕ) [Fact p.Prime] [CharP K p] (y w : K)
     (hy : y ^ p = y + w) (k : ℕ) :
     y ^ (p ^ k) = y + ∑ j ∈ Finset.range k, w ^ (p ^ j) := by

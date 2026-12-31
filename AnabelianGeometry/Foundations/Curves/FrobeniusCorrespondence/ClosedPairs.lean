@@ -18,11 +18,6 @@ theorem partnerPairLimitSet_eq_iInter_closure (e1 : D.Om → RatFuncZModClosure 
     PartnerPairLimitSet p D e1 t H k0 = ⋂ (S : Set (ValuationSubring K)) (_ : S.Finite),
       closure (partnerGeneratingSet p D e1 t H k0 S) := rfl
 
-theorem isClosed_partnerPairLimitSet (e1 : D.Om → RatFuncZModClosure p) (t : D.Om) (H : Subgroup (GK K)) (k0 : Set D.Om) :
-    IsClosed (PartnerPairLimitSet p D e1 t H k0) := by
-  rw [partnerPairLimitSet_eq_iInter_closure]
-  exact isClosed_iInter fun S => isClosed_iInter fun _ => isClosed_closure
-
 theorem partnerGeneratingSet_anti (e1 : D.Om → RatFuncZModClosure p) (t : D.Om) (H : Subgroup (GK K)) (k0 : Set D.Om)
     {S S' : Set (ValuationSubring K)} (h : S ⊆ S') :
     partnerGeneratingSet p D e1 t H k0 S' ⊆ partnerGeneratingSet p D e1 t H k0 S := by

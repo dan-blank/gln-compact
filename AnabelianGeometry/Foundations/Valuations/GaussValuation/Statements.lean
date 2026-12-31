@@ -22,11 +22,6 @@ def C2 : Prop := ∀ (Ω E Fb : Type) [Field Ω] [Field E] [Algebra Ω E] (u : V
     ∃ V' : ValuationSubring E, V' < G.A ∧ (∀ c, algebraMap Ω E c ∈ V' ↔ c ∈ u) ∧ x ∈ V' ∧
       ∀ y, IsIntegralOverPolynomialRing Ω x y → y ∈ G.A → (V'.valuation y < 1 ↔ V.valuation y < 1)
 
-def C3 : Prop := ∀ (Ω E Fb : Type) [Field Ω] [Field E] [Algebra Ω E] (u : ValuationSubring Ω) [Field Fb]
-    [Algebra (ResidueField u) Fb] (G : GoodRed Ω u E Fb) (x : E), ClosedRk1 Ω u → G.NoDefectBy x → GaussU G x →
-  ∀ V₁ V₂ : ValuationSubring E, V₁ < G.A → V₂ < G.A → (∀ c ∈ u, algebraMap Ω E c ∈ V₁) → (∀ c ∈ u, algebraMap Ω E c ∈ V₂) →
-    x ∈ V₁ → x ∈ V₂ → (∀ y, IsIntegralOverPolynomialRing Ω x y → y ∈ G.A → (V₁.valuation y < 1 ↔ V₂.valuation y < 1)) → V₁ = V₂
-
 section
 variable {K L M : Type} [Field K] [Field L] [Field M] [Algebra (HE.Cl K) L] [Algebra L M]
 def Lev (l : ℕ) (Z E : IntermediateField L M) : Prop :=
@@ -41,12 +36,5 @@ def C0 : Prop := ForallFunctionFieldTowers fun K L M _ _ _ _ _ l F₀ x => ∀ Z
   (∃ s₀ : GaloisActionOnField K M, IsSmoothActionFixing F₀ ⊤ s₀ ∧ ∀ g, ∀ y ∈ Z, s₀ g y ∈ Z) → ∃ S₁ : Set (ValuationSubring K),
   S₁.Finite ∧ ∀ u : ValuationSubring (HE.Cl K), u ≠ ⊤ → HE.below u ∉ S₁ →
     ClosedRk1 (HE.Cl K) u ∧ ∀ E : IntermediateField L M, Lev l Z E → LocGood u E x
-
-def C4 : Prop := ForallFunctionFieldTowers fun K L M _ _ _ _ _ l F₀ x => ∀ Z : IntermediateField L M, IsFiniteGaloisLayer Z → ∀ u : ValuationSubring (HE.Cl K),
-  u ≠ ⊤ → ClosedRk1 (HE.Cl K) u → (∀ E : IntermediateField L M, Lev l Z E → LocGood u E x) →
-  ∀ s : GaloisActionOnField K M, IsSmoothActionFixing F₀ ⊤ s → (∀ g, ∀ y ∈ Z, s g y ∈ Z) → ∀ V : ValuationSubring M, (∀ c, ct L M c ∈ V ↔ c ∈ u) →
-    (algebraMap L M x ∈ V → ∃ c : HE.Cl K, V.valuation (algebraMap L M x - ct L M c) < 1) →
-    (∀ g, (∀ c, g.1 c ∈ u ↔ c ∈ u) → ∀ y, s g y ∈ V ↔ y ∈ V) →
-    ∃ V', IsStrictlyInsideGaussProlongation x u V' ∧ ∀ g, (∀ c, g.1 c ∈ u ↔ c ∈ u) → StabilisesValuationOnSubfield (PrimePowerTowerOver l Z) (s g) V'
 
 end PadicSections.G.GaussPlaceIntegrality

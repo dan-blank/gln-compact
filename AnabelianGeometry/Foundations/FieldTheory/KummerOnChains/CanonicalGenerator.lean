@@ -1,6 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.FieldTheory.KummerOnChains.PolynomialValuation
-import AnabelianGeometry.Foundations.FieldTheory.KummerOnChains.OrderDivisibilityStatement
+import AnabelianGeometry.Foundations.FundamentalGroups.ChainFixers.KummerCharacters
 import AnabelianGeometry.Foundations.FundamentalGroups.LayerRestriction.Surjectivity
 import AnabelianGeometry.Foundations.FundamentalGroups.LayerRestriction.Basic
 import AnabelianGeometry.Foundations.FundamentalGroups.TowerLayers.Main

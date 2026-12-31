@@ -1,4 +1,4 @@
-import AnabelianGeometry.Foundations.Adeles.LevelNorm.MultiplicationRank
+import AnabelianGeometry.Foundations.Adeles.LevelNorm.NormResidueDefs
 
 namespace PadicSections
 namespace G

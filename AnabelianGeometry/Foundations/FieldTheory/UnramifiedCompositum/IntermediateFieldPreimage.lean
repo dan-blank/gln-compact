@@ -39,10 +39,6 @@ def pull {K L K' L' : Type*} [Field K] [Field L] [Field K'] [Field L'] [Algebra 
     IntermediateField K L :=
   { S.toSubfield.comap f with algebraMap_mem' := h }
 
-theorem mem_pull {K L K' L' : Type*} [Field K] [Field L] [Field K'] [Field L'] [Algebra K L]
-    [Algebra K' L'] (f : L →+* L') (S : IntermediateField K' L') (h : ∀ k : K, f (algebraMap K L k) ∈ S)
-    (x : L) : x ∈ pull f S h ↔ f x ∈ S := Iff.rfl
-
 end IntermediateFieldPreimage
 end G
 end PadicSections

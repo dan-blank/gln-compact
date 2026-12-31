@@ -55,36 +55,6 @@ theorem ne_zero_of_isUnif₁₃ (V : PadicSections.B.HPlace K F) {t : F} (ht : P
   rw [Valuation.zero_iff] at h4
   exact inv_ne_zero hz0 h4
 
-theorem at_firstChart_of_at_secondChart {f : K[X]} (C : KCurve K F f) (g : ℕ) (V : PadicSections.B.HPlace K F) {u w : K}
-    (hu : u ≠ 0) (h : C.IsSecondChartPoint g V u w) : C.IsFirstChartPoint V u⁻¹ (w * u⁻¹ ^ (g + 1)) := by
-  obtain ⟨h1, h2⟩ := h
-  have hx0 := PlaceChartPoint.x_ne C
-  have hu' : algebraMap K F u ≠ 0 := (_root_.map_ne_zero _).2 hu
-  have hs : V.1.valuation C.x⁻¹ = 1 := by
-    rw [← PlaceChartPoint.cval V u hu]
-    exact Valuation.map_eq_of_sub_lt _ (by rw [PlaceChartPoint.cval V u hu]; exact h1)
-  have hx : V.1.valuation C.x = 1 := by
-    have : V.1.valuation C.x * V.1.valuation C.x⁻¹ = 1 := by
-      rw [← map_mul, mul_inv_cancel₀ hx0, map_one]
-    rwa [hs, mul_one] at this
-  have ex : C.x - algebraMap K F u⁻¹ = (algebraMap K F u - C.x⁻¹) * C.x * algebraMap K F u⁻¹ := by
-    rw [map_inv₀]; field_simp
-  have hA : V.1.valuation (C.x - algebraMap K F u⁻¹) < 1 := by
-    rw [ex]
-    have : V.1.valuation (algebraMap K F u - C.x⁻¹) < 1 := by
-      rw [Valuation.map_sub_swap]; exact h1
-    exact PlaceChartPoint.mul_lt V (PlaceChartPoint.mul_lt V this hx.le) (PlaceChartPoint.cle V _)
-  refine ⟨hA, ?_⟩
-  have ey : C.y - algebraMap K F (w * u⁻¹ ^ (g + 1)) =
-      (C.y / C.x ^ (g + 1) - algebraMap K F w) * C.x ^ (g + 1) + algebraMap K F w *
-        (aeval C.x (X ^ (g + 1) : K[X]) - algebraMap K F ((X ^ (g + 1) : K[X]).eval u⁻¹)) := by
-    simp only [map_mul, map_pow, map_inv₀, aeval_X, eval_X_pow]
-    field_simp; ring
-  rw [ey]
-  refine lt_of_le_of_lt (V.1.valuation.map_add _ _) (max_lt ?_ ?_)
-  · exact PlaceChartPoint.mul_lt V h2 (by rw [map_pow, hx, one_pow])
-  · rw [mul_comm]; exact PlaceChartPoint.mul_lt V (PlaceChartPoint.aeval_sub V hA _) (PlaceChartPoint.cle V w)
-
 end K
 end PadicSections
 

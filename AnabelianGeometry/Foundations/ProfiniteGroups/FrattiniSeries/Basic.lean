@@ -128,10 +128,6 @@ def frame (IsoL : (ℕ → MarkedFamilyMember F) → (ℕ → MarkedFamilyMember
   U := U
   m := F.m
 
-theorem frame_extSz (IsoL : (ℕ → MarkedFamilyMember F) → (ℕ → MarkedFamilyMember F) → Prop) (U : Ultrafilter ℕ) :
-    ∀ o x, (frame F IsoL U).Ext o x → (frame F IsoL U).sz x = (frame F IsoL U).sz o + 1 :=
-  fun _ _ ⟨_, hs, _⟩ => hs
-
 end FrattiniFrame
 end G
 end PadicSections

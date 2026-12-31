@@ -19,10 +19,6 @@ def ConstantLevelSubgroup (ka K : Type) [Finite ka] [Field K] (l m : ℕ) : Subg
     rw [AlgEquiv.symm_apply_eq]
     exact (hg x hx).symm
 
-def ConstantsMemTower : Prop :=
-  ∀ (l : ℕ) (ka K : Type) [Field ka] [Finite ka] [Field K] [Algebra ka K],
-    ∀ x : AlgebraicClosure K, x ∈ constSet ka (AlgebraicClosure K) → x ∈ M ka K l
-
 def ConstantActionIsFrobeniusPower : Prop :=
   ∀ (l : ℕ) (ka K : Type) [Field ka] [Finite ka] [Field K] [Algebra ka K],
     ∀ m : ℕ, 1 ≤ m → ∀ g : Gal ka K l, ∃ j : ℕ,
@@ -40,11 +36,6 @@ def OpenOverDeltaContainsConstantLevel : Prop :=
   ∀ (l : ℕ) (ka K : Type) [Field ka] [Finite ka] [Field K] [Algebra ka K],
     IsGalois K (M ka K l) → ∀ U : Subgroup (Gal ka K l), IsOpen (U : Set (Gal ka K l)) →
       Delta ka K l ≤ U → ∃ m : ℕ, 1 ≤ m ∧ ConstantLevelSubgroup ka K l m ≤ U
-
-def TowerRootsOfUnityCyclic : Prop :=
-  ∀ (l : ℕ) (ka K : Type) [Field ka] [Finite ka] [Field K] [Algebra ka K],
-    ∀ n : ℕ, 1 ≤ n → ∃ z₀ : M ka K l, IsPrimitiveRoot z₀ (ordCompl[ringChar ka] n) ∧
-      ∀ z : M ka K l, z ^ n = 1 → ∃ i : ℕ, z = z₀ ^ i
 
 end G
 end PadicSections

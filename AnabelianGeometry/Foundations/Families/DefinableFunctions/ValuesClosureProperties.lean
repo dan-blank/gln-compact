@@ -77,13 +77,6 @@ def WitnessPlacesFrobeniusBijection (Gla : ℕ → ℕ → Subgroup (HE.GK K)) :
         (plH C PL Gla m b w y).1.comap (C.tr (w.g ^ (d' / w.d)) w.s w.s (w.hpow _)).symm.toRingHom) ∧
     ∀ j, 1 ≤ j → HE.Fr p (w.g ^ j) w.s (w.d * j)
 
-def DefinableClosureAndFrobenius : Prop := ∀ (p l n : ℕ) (K : Type) [Field K] (E : Type) [Group E] [TopologicalSpace E]
-  [IsTopologicalGroup E] (π : E →* HE.GK K) (c : Fin n → π.ker) (C : CurveFamilyAnyGenus p l n K π)
-  (PL : Set (ValuationSubring (HE.Cl K))) (Gla : ℕ → ℕ → Subgroup (HE.GK K))
-  (ze : ℕ → ValuationSubring (HE.Cl K) → kF (K := K) p) (m b : ℕ),
-  Continuous π → GeneralFamilyTypeFiniteness.PrimeCharFamilyHypotheses (TypeFamilyOnPlaces C PL ze m b) → IsCurveFamily p l n π c PL C Gla ze →
-    X5 C PL ze m b ∧ MemberFrobeniusRelations C PL ze m b Gla ∧ WitnessPlacesFrobeniusBijection C PL m b Gla
-
 end HR
 end G
 end PadicSections

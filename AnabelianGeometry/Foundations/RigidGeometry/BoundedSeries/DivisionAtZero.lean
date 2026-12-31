@@ -11,16 +11,10 @@ include hz
 
 def ev (z : B) (f : PowerSeries B) : B := ∑' n, PowerSeries.coeff n f * z ^ n
 
-theorem summable_coeff_mul_pow₃ {f : PowerSeries B} (hf : Bd f) : Summable fun n => PowerSeries.coeff n f * z ^ n := by
-  obtain ⟨C, hC⟩ := hf; exact summable_mul_pow_of_bounded hC hz
-
 theorem summable_norm_coeff_mul_pow₅ {f : PowerSeries B} (hf : Bd f) : Summable fun n => ‖PowerSeries.coeff n f * z ^ n‖ := by
   obtain ⟨C, hC⟩ := hf
   refine Summable.of_nonneg_of_le (fun n => norm_nonneg _) (fun n => ?_) ((summable_geometric_of_lt_one (norm_nonneg _) hz).mul_left C)
   rw [norm_mul, norm_pow]; exact mul_le_mul_of_nonneg_right (hC n) (pow_nonneg (norm_nonneg _) _)
-
-theorem ev_add {f g : PowerSeries B} (hf : Bd f) (hg : Bd g) : ev z (f + g) = ev z f + ev z g := by
-  simp only [ev, map_add, add_mul]; exact (summable_coeff_mul_pow₃ hz hf).tsum_add (summable_coeff_mul_pow₃ hz hg)
 
 theorem ev_mul {f g : PowerSeries B} (hf : Bd f) (hg : Bd g) : ev z (f * g) = ev z f * ev z g := by
   simp only [ev]

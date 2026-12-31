@@ -28,13 +28,5 @@ theorem br2_of (h1 : TowerStable) (h2 : PFun) (h3 : PlacesOverExcludedFinite) (h
 
 end TowerPlaceCountReduction
 
-namespace AffineCurveCorrespondences
-
-theorem towerComparisonOfRefined_holds : TowerComparisonOfRefined := by
-  intro h p l _ _ hpl ka K _ _ _ _ _ hK X hX hS
-  obtain ⟨L, i1, i2, i3, S, rs, hC, -, -⟩ := h p l hpl ka K hK X hX hS
-  exact ⟨L, i1, i2, i3, S, rs, hC⟩
-
-end AffineCurveCorrespondences
 end G
 end PadicSections

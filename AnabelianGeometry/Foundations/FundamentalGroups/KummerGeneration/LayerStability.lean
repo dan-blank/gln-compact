@@ -36,10 +36,6 @@ theorem frattini_succ_le_towerGaloisGroup (j : ℕ) :
   · exact Subgroup.mul_mem _ (Subgroup.mul_mem _ (Subgroup.mul_mem _ ha hc) (Subgroup.inv_mem _ ha))
       (Subgroup.inv_mem _ hc)
 
-theorem fix_scal (σ : towerGaloisGroup₂ K F E l S) (z : F) (k : ℕ) (w : twT K F E l S) :
-    σ (algebraMap F _ z ^ k * w) = algebraMap F _ z ^ k * σ w := by
-  rw [map_mul, map_pow, AlgEquiv.commutes]
-
 theorem root_scal {z : F} (hζ : IsPrimitiveRoot (algebraMap F (twT K F E l S) z) l) (hl : 0 < l)
     (σ : towerGaloisGroup₂ K F E l S) (y : twT K F E l S) (h : σ (y ^ l) = y ^ l) :
     ∃ k : ℕ, σ y = algebraMap F _ z ^ k * y := by

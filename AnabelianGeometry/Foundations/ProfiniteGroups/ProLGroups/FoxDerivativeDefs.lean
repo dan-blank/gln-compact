@@ -9,29 +9,6 @@ namespace FoxDerivativeDenseFamily
 
 open MonoidAlgebra GroupAlgebraDifferences
 
-theorem sub_top {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {d : ℕ}
-    {x : Fin d → G} (hd : Dense ((Subgroup.closure (Set.range x) : Subgroup G) : Set G))
-    (S K : Subgroup G) (hK : IsOpen (K : Set G)) (hKS : K ≤ S) (hx : ∀ i, x i ∈ S) :
-    ∀ y, y ∈ S := by
-  have hSo : IsOpen (S : Set G) := Subgroup.isOpen_mono hKS hK
-  have hSc : IsClosed (S : Set G) := S.isClosed_of_isOpen hSo
-  have hcl : Subgroup.closure (Set.range x) ≤ S :=
-    (Subgroup.closure_le S).2 (by rintro _ ⟨i, rfl⟩; exact hx i)
-  have h1 : Dense (S : Set G) := hd.mono (SetLike.coe_subset_coe.2 hcl)
-  have h2 : (S : Set G) = Set.univ := by rw [← hSc.closure_eq]; exact h1.closure_eq
-  intro y
-  have : y ∈ (S : Set G) := h2 ▸ Set.mem_univ y
-  exact this
-
-theorem hom_eq {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {M : Type}
-    [Group M] {d : ℕ} {x : Fin d → G}
-    (hd : Dense ((Subgroup.closure (Set.range x) : Subgroup G) : Set G)) (f g : G →* M)
-    (K : Subgroup G) (hK : IsOpen (K : Set G)) (hf : K ≤ f.ker) (hg : K ≤ g.ker)
-    (h : ∀ i, f (x i) = g (x i)) : ∀ y, f y = g y := fun y =>
-  sub_top hd (f.eqLocus g) K hK (fun z hz => by
-    show f z = g z
-    rw [MonoidHom.mem_ker.1 (hf hz), MonoidHom.mem_ker.1 (hg hz)]) h y
-
 variable {l : ℕ} {Q : Type} [Group Q] {d : ℕ}
 
 abbrev Vec (l : ℕ) (Q : Type) [Group Q] (d : ℕ) :=
@@ -69,9 +46,6 @@ def act : Q →* MulAut (Vec l Q d) where
     change of (ZMod l) Q (p * q) * Multiplicative.toAdd v k =
       of (ZMod l) Q p * (of (ZMod l) Q q * Multiplicative.toAdd v k)
     rw [map_mul, mul_assoc]
-
-theorem act_apply (q : Q) (v : Vec l Q d) (k : Fin d) :
-    Multiplicative.toAdd (act q v) k = of (ZMod l) Q q * Multiplicative.toAdd v k := rfl
 
 end FoxDerivativeDenseFamily
 end G

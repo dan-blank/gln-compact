@@ -1,4 +1,72 @@
-import AnabelianGeometry.Foundations.ModuliSpaces.FrobeniusMatching.AddedMarkedPlaces
+import AnabelianGeometry.Foundations.FundamentalGroups.LevelZeroFiniteness.FromOrderBound
+import AnabelianGeometry.Foundations.FundamentalGroups.LevelZeroFiniteness.GeneratorBound
+import AnabelianGeometry.Foundations.Curves.PicardTorsion.CountableClosedFields
+import AnabelianGeometry.Foundations.FundamentalGroups.FrattiniOpenness.KummerInduction
+import AnabelianGeometry.Foundations.FundamentalGroups.KummerGeneration.Main
+import AnabelianGeometry.Foundations.Curves.PicardTorsion.AllClosedFields
+import AnabelianGeometry.Foundations.Families.BackAndForthArgument.Main
+import AnabelianGeometry.Foundations.FundamentalGroups.StabiliserMatching.Ranks
+import AnabelianGeometry.Foundations.FieldTheory.CountableModels.PlaceTransport
+import AnabelianGeometry.Foundations.FundamentalGroups.StabiliserMatching.OneSide
+import AnabelianGeometry.Foundations.ProfiniteGroups.FrattiniSeries.AbstractSeries
+import AnabelianGeometry.Foundations.FundamentalGroups.InverseLimit.SmallKernels
+import AnabelianGeometry.Foundations.FundamentalGroups.InverseLimit.OpenFrattini
+import AnabelianGeometry.Foundations.FieldTheory.CountableModels.GaloisRestriction
+import AnabelianGeometry.Foundations.FieldTheory.CountableModels.Existence
+import AnabelianGeometry.Foundations.Families.BackAndForthGluing.LimitSide
+import AnabelianGeometry.Foundations.FundamentalGroups.BackAndForth.TrivialValuationRing
+import AnabelianGeometry.Foundations.FieldTheory.KummerRelation.PrimePowerComposita
+import AnabelianGeometry.Foundations.Curves.PrimeDegreeFunction.MobiusTransformation
+import AnabelianGeometry.Foundations.Curves.LinearSystems.PencilLocalOrders
+import AnabelianGeometry.Foundations.Curves.MovingDivisors.LargeReducedDivisor
+import AnabelianGeometry.Foundations.FunctionFields.Genus.DivisorExistence
+import AnabelianGeometry.Foundations.Curves.GenericPoint.RiemannRochSpaces
+import AnabelianGeometry.Foundations.Curves.GenericPoint.Evaluation
+import AnabelianGeometry.Foundations.Curves.GenericPoint.Ring
+import AnabelianGeometry.Foundations.Curves.DivisorPullback.Degree02
+import AnabelianGeometry.Foundations.Curves.MovingPoints.LocalParameter
+import AnabelianGeometry.Foundations.Algebra.WiebeTheorem.Main
+import AnabelianGeometry.Foundations.Curves.SeriesEvaluation.InductionStep
+import AnabelianGeometry.Foundations.Curves.FrobeniusExpansions.EntryCoefficients
+import AnabelianGeometry.Foundations.Curves.RegularDifferentials.GlobalRegularity
+import AnabelianGeometry.Foundations.Curves.JetsAtPlace.PBasisDifferentials
+import AnabelianGeometry.Foundations.Algebra.ReducedMonomials.Dimension
+import AnabelianGeometry.Foundations.Curves.Curves.ReductionOfPlaces.CommonPoleBound
+import AnabelianGeometry.Foundations.Curves.MovingDivisor.Place
+import AnabelianGeometry.Foundations.Algebra.Elimination.TranscendenceDegree
+import AnabelianGeometry.Foundations.Curves.FunctionFieldTower.PicardTorsionCard
+import AnabelianGeometry.Foundations.FundamentalGroups.GeometricTower.CompatibleLayerMaps
+import AnabelianGeometry.Foundations.FundamentalGroups.KummerCovers.PlacesBelow
+import AnabelianGeometry.Foundations.Curves.KummerCoverFibres.MatchingOrders
+import AnabelianGeometry.Foundations.Curves.FieldMap.Multiplicative
+import AnabelianGeometry.Foundations.FundamentalGroups.CharacteristicTwo.OrdinaryGenus
+import AnabelianGeometry.Foundations.FundamentalGroups.GeometricInertia.FiniteLayerSeparation
+import AnabelianGeometry.Foundations.WildCovers.FunctionFields.DiscretePlaces
+import AnabelianGeometry.Foundations.FundamentalGroups.TowerReduction.AdjustmentLemmas
+import AnabelianGeometry.Foundations.Valuations.KummerRamification.StabilizerMovesRoot
+import AnabelianGeometry.Foundations.FundamentalGroups.SectionResidues.ProperTrace
+import AnabelianGeometry.Foundations.Families.UltraproductLimits.LargeSetStatements
+import AnabelianGeometry.Foundations.Families.UltraproductLimits.Symmetry
+import AnabelianGeometry.Foundations.Families.UltraproductLimits.IsomorphismExtension
+import AnabelianGeometry.Foundations.FundamentalGroups.Transport.CanonicalGenerators
+import AnabelianGeometry.Foundations.FundamentalGroups.Transport.Restriction
+import AnabelianGeometry.Foundations.FundamentalGroups.LevelZeroFiniteness.FrattiniIndexBound
+import AnabelianGeometry.Foundations.ModuliSpaces.LimitsOfCurves.UltraproductAutomorphism
+import AnabelianGeometry.Foundations.ModuliSpaces.LimitsOfCurves.LimitOfPoles
+import AnabelianGeometry.Foundations.FundamentalGroups.KummerCriterion.LimitPlaces
+import AnabelianGeometry.Foundations.FieldTheory.Ultralimit.Dimensions
+import AnabelianGeometry.Foundations.FieldTheory.Ultralimit.PlacesSurjective
+import AnabelianGeometry.Foundations.FundamentalGroups.CanonicalGenerators.UniformizerTransfer
+import AnabelianGeometry.Foundations.FundamentalGroups.CanonicalGenerators.ConjugacyClass
+import AnabelianGeometry.Foundations.FieldTheory.GaloisGerms.Statement
+import AnabelianGeometry.Foundations.Curves.FunctionFieldTransport.RiemannRochGenus
+import AnabelianGeometry.Foundations.FundamentalGroups.LayerRanks.GenusMonotone
+import AnabelianGeometry.Foundations.FundamentalGroups.LayerRanks.PicardTorsionCount
+import AnabelianGeometry.Foundations.FundamentalGroups.LayerRanks.Lemmas
+import AnabelianGeometry.Foundations.Curves.SClassGroup.PrincipalDivisorDegree
+import AnabelianGeometry.Foundations.FundamentalGroups.LayerGerms.LayerExtension
+import AnabelianGeometry.Foundations.ModuliSpaces.DefinableFamilies.UniformizerRoots
+import AnabelianGeometry.Foundations.ModuliSpaces.FrobeniusMatching.PlaceAbove
 
 namespace PadicSections
 namespace G
@@ -47,126 +115,6 @@ theorem levelQuotientKernelLe_cpt {L A : Type} [Field L] [Field A] [Algebra L A]
     intro x hx
     exact hσ x (hle x hx)
   exact ⟨by simpa [Set.range_eq_univ.mpr hsurj] using isCompact_univ.image hcont⟩
-
-theorem frattiniSeries_le_map_of_surjective {G D : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    [CompactSpace G] [Group D] [TopologicalSpace D] [IsTopologicalGroup D] [T2Space D]
-    (l : ℕ) (rs : G →* D) (hc : Continuous rs) (hs : Function.Surjective rs) :
-    ∀ i, FrattiniFrame.frattiniSeries₂ D l i ≤ (FrattiniFrame.frattiniSeries₂ G l i).map rs
-  | 0 => by
-    rw [FrattiniFrame.frattiniSeries₂, FrattiniFrame.frattiniSeries₂, Subgroup.map_top_of_surjective rs hs]
-  | i + 1 => by
-    have ih := frattiniSeries_le_map_of_surjective l rs hc hs i
-    have hmem : ∀ a ∈ FrattiniFrame.frattiniSeries₂ G l i, ∀ c ∈ FrattiniFrame.frattiniSeries₂ G l i,
-        a ^ l ∈ FrattiniFrame.frattiniSeries₂ G l (i + 1) ∧ a * c * a⁻¹ * c⁻¹ ∈ FrattiniFrame.frattiniSeries₂ G l (i + 1) := by
-      intro a ha c hc'
-      rw [FrattiniFrame.frattiniSeries₂]
-      constructor
-      · exact Subgroup.le_topologicalClosure _ (Subgroup.subset_normalClosure (Or.inl ⟨a, ha, rfl⟩))
-      · exact Subgroup.le_topologicalClosure _
-          (Subgroup.subset_normalClosure (Or.inr ⟨a, ha, c, hc', rfl⟩))
-    have hcl : IsClosed (((FrattiniFrame.frattiniSeries₂ G l (i + 1)).map rs : Subgroup D) : Set D) := by
-      rw [Subgroup.coe_map]
-      have h1 : IsClosed ((FrattiniFrame.frattiniSeries₂ G l (i + 1) : Subgroup G) : Set G) := by
-        rw [FrattiniFrame.frattiniSeries₂]; exact Subgroup.isClosed_topologicalClosure _
-      exact (h1.isCompact.image hc).isClosed
-    have hN : ((FrattiniFrame.frattiniSeries₂ G l (i + 1)).map rs).Normal :=
-      (FrattiniFrame.frattiniSeries_normal G l (i + 1)).map rs hs
-    conv_lhs => rw [FrattiniFrame.frattiniSeries₂]
-    apply Subgroup.topologicalClosure_minimal _ _ hcl
-    apply Subgroup.normalClosure_le_normal
-    rintro x (⟨y, hy, rfl⟩ | ⟨a, ha, c, hc', rfl⟩)
-    · obtain ⟨y', hy', rfl⟩ := ih hy
-      exact ⟨y' ^ l, (hmem y' hy' y' hy').1, map_pow rs y' l⟩
-    · obtain ⟨a', ha', rfl⟩ := ih ha
-      obtain ⟨c', hc'', rfl⟩ := ih hc'
-      exact ⟨a' * c' * a'⁻¹ * c'⁻¹, (hmem a' ha' c' hc'').2, by simp [map_mul, map_inv]⟩
-
-theorem levelQuotientKernelLe_idx {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    [CompactSpace G] (l : ℕ) (hl : l.Prime) (N : Subgroup G) [N.Normal] (ho : IsOpen (N : Set G))
-    (j : ℕ) (hj : FrattiniFrame.frattiniSeries₂ G l j ≤ N) : ∃ a, N.index = l ^ a := by
-  have key : ∀ m i, i + m = j → ∀ g ∈ FrattiniFrame.frattiniSeries₂ G l i, ∃ k, g ^ (l ^ k) ∈ N := by
-    intro m
-    induction m with
-    | zero => intro i hi g hg; subst hi; exact ⟨0, by simpa using hj hg⟩
-    | succ m ihm =>
-      intro i hi g hg
-      have hg' : g ^ l ∈ FrattiniFrame.frattiniSeries₂ G l (i + 1) := by
-        rw [FrattiniFrame.frattiniSeries₂]
-        exact Subgroup.le_topologicalClosure _ (Subgroup.subset_normalClosure (Or.inl ⟨g, hg, rfl⟩))
-      obtain ⟨k, hk⟩ := ihm (i + 1) (by omega) _ hg'
-      exact ⟨k + 1, by rw [pow_succ', pow_mul]; exact hk⟩
-  haveI : Fact l.Prime := ⟨hl⟩
-  haveI : Finite (G ⧸ N) := Subgroup.quotient_finite_of_isOpen N ho
-  have hp : IsPGroup l (G ⧸ N) := by
-    intro q
-    induction q using QuotientGroup.induction_on with
-    | H g =>
-      obtain ⟨k, hk⟩ := key j 0 (by omega) g (by rw [FrattiniFrame.frattiniSeries₂]; trivial)
-      exact ⟨k, by rw [← QuotientGroup.mk_pow, QuotientGroup.eq_one_iff]; exact hk⟩
-  obtain ⟨a, ha⟩ := IsPGroup.iff_card.1 hp
-  exact ⟨a, ha⟩
-
-theorem levelQuotientKernelLe_gen {L A : Type} [Field L] [Field A] [Algebra L A] [IsAlgClosed A]
-    [Algebra.IsAlgebraic L A] {D : Type} [Group D] [TopologicalSpace D] [IsTopologicalGroup D]
-    [T2Space D] (l : ℕ) (hl : l.Prime) (I : Set (A ≃ₐ[L] A)) (rs : (A ≃ₐ[L] A) →* D)
-    (hc : Continuous rs) (hs : Function.Surjective rs)
-    (hE : ∀ N : Subgroup (A ≃ₐ[L] A), N.Normal → IsOpen (N : Set (A ≃ₐ[L] A)) →
-      (∃ a, N.index = l ^ a) → I ⊆ N → rs.ker ≤ N) (j : ℕ) :
-    (FrattiniFrame.frattiniSeries₂ D l j).comap rs ≤
-      (Subgroup.normalClosure I ⊔ FrattiniFrame.frattiniSeries₂ (A ≃ₐ[L] A) l j).topologicalClosure := by
-  intro g hg
-  haveI : CompactSpace (A ≃ₐ[L] A) := levelQuotientKernelLe_cpt
-  rw [Subgroup.mem_comap] at hg
-  obtain ⟨h, hh, hhg⟩ := frattiniSeries_le_map_of_surjective l rs hc hs j hg
-  let Nj' : Subgroup (A ≃ₐ[L] A) :=
-    (Subgroup.normalClosure I ⊔ FrattiniFrame.frattiniSeries₂ (A ≃ₐ[L] A) l j).topologicalClosure
-  have hNc : IsClosed (Nj' : Set (A ≃ₐ[L] A)) := Subgroup.isClosed_topologicalClosure _
-  have hNn : Nj'.Normal := by
-    haveI : (Subgroup.normalClosure I ⊔ FrattiniFrame.frattiniSeries₂ (A ≃ₐ[L] A) l j).Normal :=
-      Subgroup.sup_normal _ _
-    exact Subgroup.is_normal_topologicalClosure _
-  have hfj : FrattiniFrame.frattiniSeries₂ (A ≃ₐ[L] A) l j ≤ Nj' :=
-    le_trans le_sup_right (Subgroup.le_topologicalClosure _)
-  have hI : I ⊆ Nj' := fun σ hσ =>
-    Subgroup.le_topologicalClosure _ (Subgroup.mem_sup_left (Subgroup.subset_normalClosure hσ))
-  by_contra hgN
-  let U : Set (A ≃ₐ[L] A) := {x | g * x ∉ Nj'}
-  have hUo : IsOpen U := hNc.isOpen_compl.preimage (continuous_const_mul g)
-  have hU1 : (1 : A ≃ₐ[L] A) ∈ U := by
-    show g * 1 ∉ Nj'
-    rw [mul_one]; exact hgN
-  obtain ⟨E, hEf, hEU⟩ := (krullTopology_mem_nhds_one_iff L A U).1 (hUo.mem_nhds hU1)
-  have hWo : IsOpen (E.fixingSubgroup : Set (A ≃ₐ[L] A)) := IntermediateField.fixingSubgroup_isOpen E
-  have hWc : IsClopen (E.fixingSubgroup : Set (A ≃ₐ[L] A)) :=
-    ⟨Subgroup.isClosed_of_isOpen _ hWo, hWo⟩
-  obtain ⟨M, hM⟩ := IsTopologicalGroup.exist_openNormalSubgroup_sub_clopen_nhds_of_one hWc
-    (E.fixingSubgroup.one_mem)
-  let N : Subgroup (A ≃ₐ[L] A) := Nj' ⊔ M.toSubgroup
-  haveI : N.Normal := Subgroup.sup_normal _ _
-  have hNo : IsOpen (N : Set (A ≃ₐ[L] A)) := Subgroup.isOpen_mono le_sup_right M.isOpen'
-  have hidx := levelQuotientKernelLe_idx l hl N hNo j (le_trans hfj le_sup_left)
-  have hker : rs.ker ≤ N := hE N inferInstance hNo hidx (fun x hx => Subgroup.mem_sup_left (hI hx))
-  have hgN' : g ∈ N := by
-    have h1 : h⁻¹ * g ∈ rs.ker := by
-      rw [MonoidHom.mem_ker, map_mul, map_inv, hhg, inv_mul_cancel]
-    have h2 : h ∈ N := Subgroup.mem_sup_left (hfj hh)
-    have h3 := N.mul_mem h2 (hker h1)
-    rwa [mul_inv_cancel_left] at h3
-  haveI hMn : M.toSubgroup.Normal := M.isNormal'
-  obtain ⟨y, hy, z, hz, hyz⟩ := Subgroup.mem_sup_of_normal_right.1 hgN'
-  have hzU : z⁻¹ ∈ U := hEU (hM (M.inv_mem hz))
-  apply hzU
-  have h4 : g * z⁻¹ = y := by rw [← hyz, mul_inv_cancel_right]
-  show g * z⁻¹ ∈ Nj'
-  rw [h4]; exact hy
-
-theorem levelQuotientKernelLe_holds : LevelQuotientKernelLe := by
-  intro k _ n l X hl _ _ rs hc hs hE j
-  haveI : Algebra.IsIntegral X.L (twT k X.L X.A l (Set.range X.S)) := inferInstance
-  haveI : T2Space (X.TowerGroup₂ l) := krullTopology_t2
-  exact levelQuotientKernelLe_gen l hl (⋃ V ∉ Set.range X.S, X.Can 1 1 V) rs hc hs
-    (fun N hN hNo hidx hI => (hE N hN hNo hidx).2 fun V hV =>
-      (Set.subset_iUnion₂ (s := fun V (_ : V ∉ Set.range X.S) => X.Can 1 1 V) V hV).trans hI) j
 
 end
 end FrobeniusMatchingMonomialMatrix

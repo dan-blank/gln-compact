@@ -61,43 +61,4 @@ end GeometricTowerConstants
 end G
 end PadicSections
 
-namespace PadicSections
-namespace G
-namespace GeometricTowerConstants
-
-open B
-
-theorem funTr {K Ω : Type} [Field K] [Field Ω] [Algebra K Ω] (k₁ k₂ : Subfield Ω)
-    (L₁ L₂ : IntermediateField K Ω) (hk : k₁ = k₂) (hL : L₁ = L₂)
-    (i₁ : Algebra k₁ L₁) (i₂ : Algebra k₂ L₂)
-    (h₁ : ∀ x : k₁, ((@algebraMap k₁ L₁ _ _ i₁ x : L₁) : Ω) = x)
-    (h₂ : ∀ x : k₂, ((@algebraMap k₂ L₂ _ _ i₂ x : L₂) : Ω) = x) :
-    @IsFunField k₂ L₂ _ _ i₂ → @IsFunField k₁ L₁ _ _ i₁ := by
-  subst hk hL
-  have : i₁ = i₂ := Algebra.algebra_ext _ _ (fun x => Subtype.ext ((h₁ x).trans (h₂ x).symm))
-  subst this
-  exact id
-
-theorem geometricTower_constants_holds : GeometricTowerFields.ConstP := by
-  intro l p _ hp hlp E _ _ _ _ _ ka K _ _ _ _ _ hK n R _ _ _ S _ _ _ _
-  have hk := constantsClosure_eq p ka K hp
-  have hL := constantExtension_eq p ka K hp
-  have hcA : CharP (AlgebraicClosure K) p :=
-    charP_of_injective_algebraMap (algebraMap ka (AlgebraicClosure K)).injective p
-  have hl : l.Prime := Fact.out
-  refine ⟨?_, ?_, ?_, inferInstance, Algebra.IsAlgebraic.tower_top (K := K) (GeometricTowerFields.LL p K), ?_⟩
-  · rw [hk]; exact isAlgClosed_closureConstantSubfield ka K
-  · rw [hk]; exact closureConstantSubfield_isAlgebraicOverFiniteField ka K
-  · letI := constantExtensionAlgebra ka K
-    exact funTr _ _ _ _ hk hL _ (constantExtensionAlgebra ka K) (fun _ => rfl) (fun _ => rfl) (constantExtension_isFunField ka K hK)
-  · intro h
-    have h1 : (l : AlgebraicClosure K) = 0 := by
-      rw [← map_natCast (GeometricTowerFields.kk p K).subtype l, h, map_zero]
-    have h2 := (CharP.cast_eq_zero_iff (AlgebraicClosure K) p l).1 h1
-    exact hlp ((Nat.prime_dvd_prime_iff_eq hp hl).1 h2).symm
-
-end GeometricTowerConstants
-end G
-end PadicSections
-
 end

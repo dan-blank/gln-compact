@@ -1,6 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Curves.DivisorFiniteness.EffectiveDivisorsAndClasses
-import AnabelianGeometry.Foundations.LFunctions.CharacterSums.NormOfUnitValue
+import AnabelianGeometry.Foundations.LFunctions.CharacterSums.HeckeCharacter
 
 noncomputable section
 
@@ -24,11 +24,6 @@ theorem deg_pos {ka K : Type} [Field ka] [Finite ka] [Field K] [Algebra ka K] (h
       · simp [Ne.symm hv]
     · simp [B.HDiv.deg, h0]
   · exact finite_effectiveDivisors_deg_eq hK 0
-
-theorem card_res {ka K : Type} [Field ka] [Finite ka] [Field K] [Algebra ka K] (hK : B.IsFunField ka K)
-    (x : B.HPlace ka K) : Nat.card (IsLocalRing.ResidueField x.1) = Nat.card ka ^ x.deg := by
-  letI : Fintype ka := Fintype.ofFinite ka
-  rw [(PuncturedLineFrobeniusOrbits.card_residueField_eq_pow_deg x (by have := deg_pos hK x; omega)).2, Nat.card_eq_fintype_card]
 
 end PlaceDegreeResidueCard
 end G

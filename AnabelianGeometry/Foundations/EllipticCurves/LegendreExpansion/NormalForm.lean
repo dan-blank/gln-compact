@@ -37,13 +37,7 @@ theorem isOddLaurent_even_mul_odd {f g : LaurentSeries R} (hf : IsEvenLaurentSer
   · rw [hg _ (hn.sub h), mul_zero]
   · rw [hf _ h, zero_mul]
 
-theorem isOddLaurent_odd_mul_even {f g : LaurentSeries R} (hf : IsOddLaurentSeries f) (hg : IsEvenLaurentSeries g) : IsOddLaurentSeries (f * g) := by
-  rw [mul_comm]; exact isOddLaurent_even_mul_odd hg hf
-
 theorem isEvenLaurent_add {f g : LaurentSeries R} (hf : IsEvenLaurentSeries f) (hg : IsEvenLaurentSeries g) : IsEvenLaurentSeries (f + g) :=
-  fun n hn => by rw [HahnSeries.coeff_add, hf n hn, hg n hn, add_zero]
-
-theorem isOddLaurent_add {f g : LaurentSeries R} (hf : IsOddLaurentSeries f) (hg : IsOddLaurentSeries g) : IsOddLaurentSeries (f + g) :=
   fun n hn => by rw [HahnSeries.coeff_add, hf n hn, hg n hn, add_zero]
 
 theorem isEvenLaurent_algebraMap (r : R) : IsEvenLaurentSeries (algebraMap R (LaurentSeries R) r) := fun n hn => by
@@ -80,13 +74,6 @@ theorem legendreY_sq_eq_aeval_cubic : LegendreYSeries c ^ 2 = Polynomial.aeval (
 
 theorem legendreX_mem_coordinateRing : LegendreXSeries c ∈ LegendreCoordinateRing c := Algebra.subset_adjoin (by simp)
 theorem legendreY_mem_coordinateRing : LegendreYSeries c ∈ LegendreCoordinateRing c := Algebra.subset_adjoin (by simp)
-
-theorem aeval_legendreX_mem_coordinateRing (P : Polynomial R) : Polynomial.aeval (LegendreXSeries c) P ∈ LegendreCoordinateRing c := by
-  induction P using Polynomial.induction_on' with
-  | add p q hp hq => rw [map_add]; exact add_mem hp hq
-  | monomial n a =>
-    rw [Polynomial.aeval_monomial]
-    exact mul_mem (Subalgebra.algebraMap_mem _ _) (pow_mem (legendreX_mem_coordinateRing c) n)
 
 theorem exists_normalForm_of_mem_coordinateRing {g : LaurentSeries R} (hg : g ∈ LegendreCoordinateRing c) :
     ∃ P Q : Polynomial R, g = Polynomial.aeval (LegendreXSeries c) P + Polynomial.aeval (LegendreXSeries c) Q * LegendreYSeries c := by

@@ -161,7 +161,5 @@ theorem CPMove_gen : MovingLemmaOfRiemannRoch.{u} := by
     rw [Finsupp.sub_apply, Finsupp.single_apply, if_neg (Ne.symm hVV), sub_zero] at hlt'
     exact absurd h1 (not_le.2 hlt')
 
-theorem CPMove_main : MovingLemmaOfRiemannRoch.{0} := CPMove_gen
-
 end V
 end PadicSections

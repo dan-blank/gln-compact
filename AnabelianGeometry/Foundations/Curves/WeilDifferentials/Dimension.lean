@@ -24,10 +24,6 @@ theorem finrank_riemannRochSpace_add_single_le₂ (D : HDiv k F) (V : HPlace k F
   rw [weilDifferentialsOfDivisor_eq_annihilator, weilDifferentialsOfDivisor_eq_annihilator, riemannRochSpace_eq_comap_diagonal, riemannRochSpace_eq_comap_diagonal, hA]
   exact finrank_comap_sup_span_le (RepartitionInclusion k F) (DiagonalRepartitionMap k F) V.deg (RrA D) e hfd
 
-theorem weilDifferentialDimStep_holds : WeilDifferentialDimStep k F := by
-  rintro D V ⟨t, ht⟩ hV hfd
-  exact finrank_weilDifferential_add_place D V t ht hV (finrank_riemannRochSpace_add_single_le₂ D V t ht hV hfd).1
-
 theorem smul_mem_repartitionSpace_sub {D E : HDiv k F} {f : F} (hE : IsDivOf k F f E)
     {a : HPlace k F → F} (ha : a ∈ RrA D) : f • a ∈ RrA (D - E) := by
   intro V t ht

@@ -37,17 +37,6 @@ theorem descend {K : Type} [Field K] {L : Type} [Field L] [Algebra (HE.Cl K) L] 
   have h2 := Nat.find_min' hex ⟨d, hdt, hdf, rfl⟩
   omega
 
-theorem fixedSeparatingElement_holds : TowerReductionStatements.FixedSeparatingElement := by
-  intro p n g hp hn ka K _ _ _ _ _ hK L A _ _ _ _ S hC mA hA
-  have : Fact p.Prime := ⟨hp⟩
-  have : CharP K p := charP_of_injective_algebraMap (algebraMap ka K).injective p
-  have : CharP (HE.Cl K) p := charP_of_injective_algebraMap (algebraMap K (HE.Cl K)).injective p
-  have : CharP L p := charP_of_injective_algebraMap (algebraMap (HE.Cl K) L).injective p
-  have : CompactSpace (HE.GK K) := absoluteGaloisCompact_holds K
-  have hL : B.IsFunField (HE.Cl K) L := hC.1
-  obtain ⟨x0, hx0, -⟩ := exists_separating_transcendental₂ hL
-  exact descend p hL mA (FiniteOrbitFixedElement.exists_fixed mA hA.1 hA.2.2.1 hL.2.2 x0 hx0)
-
 end FixedSeparatingElement₂
 end G
 end PadicSections

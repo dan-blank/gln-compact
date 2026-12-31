@@ -49,27 +49,6 @@ theorem ad_eq {h : HE.GK K} {hh : HE.act h u = u} {ψ : TT D ≃+* TT D} (hψ : 
   rw [RingEquiv.apply_symm_apply] at this
   rw [this]; rfl
 
-theorem transfer {h : HE.GK K} {hh hh' : HE.act h u = u} {ψ₀ ψ : TT D ≃+* TT D} {e₀ : E}
-    (h₀ : LOk D tr h hh ψ₀) (hP : LiesOverAndIntertwines D h ψ₀ e₀) (h1 : LOk D tr h hh' ψ) : ∃ e', LiesOverAndIntertwines D h ψ e' := by
-  let σ : towerGaloisGroup₂ (kF (K := K) p) D.L D.A l (Set.range D.S) :=
-    AlgEquiv.ofRingEquiv (f := ψ.trans ψ₀.symm) (fun x => by
-      show ψ₀.symm (ψ (algebraMap D.L (TT D) x)) = algebraMap D.L (TT D) x
-      rw [h1, symm_alg h₀, RingEquiv.symm_apply_apply])
-  have hσx : ∀ x, ψ₀ (σ x) = ψ x := fun x => by
-    show ψ₀ (ψ₀.symm (ψ x)) = ψ x
-    exact ψ₀.apply_symm_apply _
-  refine ⟨e₀ * (D.al σ : E), ?_, ?_⟩
-  · rw [map_mul, hP.1, (D.al σ).2, mul_one]
-  · intro τ τ' hτ
-    have h2 : ∀ x, τ' (ψ₀ x) = ψ₀ ((σ * τ * σ⁻¹) x) := by
-      intro x
-      have hx : x = σ (σ⁻¹ x) := (AlgEquiv.apply_symm_apply σ x).symm
-      conv_lhs => rw [hx, hσx, hτ]
-      rw [← hσx]; rfl
-    rw [hP.2 _ _ h2, map_mul, map_mul, map_inv]
-    simp only [Subgroup.coe_mul, Subgroup.coe_inv]
-    group
-
 theorem tr_congr {h h' : HE.GK K} (e : h = h') (hh : HE.act h u = u) (hh' : HE.act h' u = u) (x : D.L) :
     tr h hh x = tr h' hh' x := by
   subst e; rfl

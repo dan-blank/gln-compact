@@ -53,12 +53,6 @@ theorem differential_mem_of_mem_ring [IsAlgClosed k] (hF : IsFunField k F) {V : 
   · rw [h]; simp
   · rw [(hφ.2.2 f).1 (mem_ring.1 hf) (n + 1) h, mul_zero]
 
-theorem formIn_of {ω : KaehlerDifferential k F} (h : ∀ V : HPlace k F, ω ∈ RegularFormsAtPlace₂ V) :
-    FormIn (0 : HDiv k F) ω := by
-  intro V t ht
-  obtain ⟨h', e, v⟩ := h V t ht
-  exact ⟨h', e, by simpa using v⟩
-
 end DifferentialsRegularAtPlace
 end G
 end PadicSections

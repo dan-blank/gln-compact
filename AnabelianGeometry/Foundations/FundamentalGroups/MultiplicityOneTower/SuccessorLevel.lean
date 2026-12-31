@@ -66,8 +66,6 @@ theorem coe_kernel_equiv_apply (x : (X.full e0).D.E) : ((J.groupEquivNextLevelKe
 
 theorem π₁_cont : Continuous J.π₁ := J.ι.continuous.comp J.pc
 
-theorem π₁_surj : Function.Surjective J.π₁ := J.ι.surjective.comp J.ps
-
 def c₁ : Fin (n + 1) → J.π₁.ker :=
   Fin.snoc (α := fun _ => J.π₁.ker)
     (fun i => J.groupEquivNextLevelKernel ((X.full e0).D.c (Fin.cast ((X.hr e0).trans J.hn).symm i))) (J.groupEquivNextLevelKernel (X.full e0).D.de)

@@ -108,5 +108,4 @@ theorem f4 (h1 : E1) (hL : RepresentationOffPlacesProperty) (hC : CuspInertiaGen
   refine ⟨_, (ψ ⟨z, z1⟩).2, fun i v hv => ?_⟩
   rw [hψ, mulVec_transpose, ← dotProduct_mulVec, z2 i _ fun g hg hi => ?_, mulVec_transpose, ← dotProduct_mulVec, mulVec_mulVec, Units.inv_mul, one_mulVec]
   rw [mulVec_mulVec, Units.inv_mul_cancel_right, ← mulVec_mulVec, hv g hg hi]
-theorem _root_.PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory.f4Of_holds : CocycleTraceImplication := fun a b c _ _ _ => f4 a b c
 end PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory.FrobeniusOnCocyclesPart04

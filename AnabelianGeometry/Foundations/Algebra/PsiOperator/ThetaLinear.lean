@@ -44,12 +44,6 @@ theorem frobenius_iterate_eq_pow_pow (n : ℕ) (a : X.A) (h : X.Dt.si a = a ^ X.
   | zero => simp
   | succ n ih => rw [Function.iterate_succ_apply', ih, map_pow, h, ← pow_mul, pow_succ, mul_comm]
 
-theorem frobenius_iterate_map_mul (n : ℕ) (a b : X.A) : X.Dt.si^[n] (a * b) = X.Dt.si^[n] a * X.Dt.si^[n] b := by
-  induction n with
-  | zero => rfl
-  | succ n ih => rw [Function.iterate_succ_apply', ih, map_mul,
-      Function.iterate_succ_apply', Function.iterate_succ_apply']
-
 theorem Th_def (n0 : ℕ) (x0 : Fin X.t → ℕ) (i : ℕ) (a : X.A) :
     X.ThetaOperator₂ n0 x0 i a = ψ^[n0] ((∏ j, X.H j ^ (Function.update x0 X.ist i) j) * a) := rfl
 
@@ -75,31 +69,6 @@ def ThL (hX : X.IsFrobeniusLevelData) (n0 : ℕ) (x0 : Fin X.t → ℕ) (i : ℕ
   toFun := X.ThetaOperator₂ n0 x0 i
   map_add' := Th_add n0 x0 i
   map_smul' c a := Th_smul hX n0 x0 i a c
-
-theorem Th_y (hX : X.IsFrobeniusLevelData) (n0 : ℕ) (x0 : Fin X.t → ℕ) (i : ℕ) (a : X.A) :
-    X.ThetaOperator₂ n0 x0 i (X.Dt.y ^ (X.q ^ n0) * a) = X.Dt.y * X.ThetaOperator₂ n0 x0 i a := by
-  rw [← frobenius_iterate_eq_pow_pow n0 _ (PAdicIdealPowers.si_y_eq_y_pow_q hX), theta_frobenius_iterate_mul]
-
-theorem Th_sharp (hX : X.IsFrobeniusLevelData) (n0 : ℕ) (x0 : Fin X.t → ℕ) (i : ℕ) (a b : X.A) :
-    X.ThetaOperator₂ n0 x0 i ((b ^ (X.q ^ (X.κ - 1))) ^ (X.q ^ n0) * a) =
-      b ^ (X.q ^ (X.κ - 1)) * X.ThetaOperator₂ n0 x0 i a := by
-  rw [← frobenius_iterate_eq_pow_pow n0 _ (PAdicIdealPowers.si_pow_q_pow_pred_eq_pow_q hX b), theta_frobenius_iterate_mul]
-
-theorem prod_update (x0 : Fin X.t → ℕ) (i : ℕ) :
-    (∏ j, X.H j ^ (Function.update x0 X.ist i) j) =
-      (∏ j, X.H j ^ (Function.update x0 X.ist 0) j) * X.H X.ist ^ i := by
-  have e : ∀ j, X.H j ^ (Function.update x0 X.ist i) j =
-      X.H j ^ (Function.update x0 X.ist 0) j * (if j = X.ist then X.H X.ist ^ i else 1) := by
-    intro j
-    by_cases hj : j = X.ist
-    · subst hj; simp
-    · simp [hj]
-  rw [Finset.prod_congr rfl (fun j _ => e j), Finset.prod_mul_distrib, Finset.prod_ite_eq']
-  simp
-
-theorem Th_i (n0 : ℕ) (x0 : Fin X.t → ℕ) (i : ℕ) (a : X.A) :
-    X.ThetaOperator₂ n0 x0 i a = X.ThetaOperator₂ n0 x0 0 (X.H X.ist ^ i * a) := by
-  simp only [Th_def]; rw [prod_update x0 i, mul_assoc]
 
 end PsiThetaBasic
 end Hzk

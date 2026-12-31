@@ -6,7 +6,7 @@ noncomputable section
 namespace PadicSections
 namespace G
 
-open B HR SecGH ConstantCurveSections SecGh RepresentationTraceConjugacy ProfiniteSystemConjugacy GeometricGaloisSubgroup Cap Polynomial
+open B HR ConstantCurveSections RepresentationTraceConjugacy ProfiniteSystemConjugacy GeometricGaloisSubgroup Cap Polynomial
 
 namespace CapConvB
 
@@ -81,43 +81,6 @@ def om : HE.GK K →* TowerAutomorphismGroup L0 T where
       rw [Classical.choose_spec (exists_galoisToTowerHom pi hgen ha hlift g),
         Classical.choose_spec (exists_galoisToTowerHom pi hgen ha hlift g')]
       rfl)
-
-theorem galoisToTowerHom_spec (g : HE.GK K) (t : T) : pe pi (om pi hgen ha hlift g t) = g (pe pi t) :=
-  Classical.choose_spec (exists_galoisToTowerHom pi hgen ha hlift g) t
-
-theorem lf_om (g : HE.GK K) : LiftsOnConstants (K := K) (p := p) (om pi hgen ha hlift g) g := by
-  intro c c' hc
-  obtain ⟨e, he⟩ := hlift g
-  apply (pe pi).injective
-  rw [galoisToTowerHom_spec]
-  have h1 := ha e g he (algebraMap (kF (K := K) p) L c) (algebraMap (kF (K := K) p) L c')
-    (he c c' hc)
-  simp only [constantsToIntermediateField, RingHom.comp_apply, pe_algebraMap]
-  exact h1.symm
-
-theorem continuous_om₄ : Continuous (om pi hgen ha hlift) := by
-  apply continuous_of_continuousAt_one
-  intro U hU
-  rw [map_one] at hU
-  obtain ⟨E0, hE0, hsub⟩ := (krullTopology_mem_nhds_one_iff L0 T U).1 hU
-  let b := Module.finBasis L0 E0
-  have hmem : (⋂ i, (MulAction.stabilizer (HE.GK K) (pe pi (b i : T)) : Set (HE.GK K))) ∈
-      nhds (1 : HE.GK K) :=
-    Filter.iInter_mem.2 fun i => (stabilizer_isOpen_of_isIntegral (K := K) (pe pi (b i : T))).mem_nhds
-      (Subgroup.one_mem _)
-  refine Filter.mem_map.2 (Filter.mem_of_superset hmem (fun g hg => ?_))
-  show om pi hgen ha hlift g ∈ U
-  apply hsub
-  have hgi : ∀ i, om pi hgen ha hlift g (b i : T) = b i := fun i => by
-    apply (pe pi).injective
-    rw [galoisToTowerHom_spec]
-    have := Set.mem_iInter.1 hg i
-    exact this
-  have hlin : ((om pi hgen ha hlift g).toLinearMap.comp E0.val.toLinearMap) = E0.val.toLinearMap :=
-    b.ext fun i => hgi i
-  rw [SetLike.mem_coe, IntermediateField.mem_fixingSubgroup_iff]
-  intro z hz
-  exact LinearMap.congr_fun hlin ⟨z, hz⟩
 
 end Om
 

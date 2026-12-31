@@ -54,20 +54,11 @@ theorem b_add_right (x y z : R) : b d x (y + z) = b d x y + b d x z := by
 theorem b_neg_left (x y : R) : b d (-x) y = - b d x y := by
   have := map_neg (bh hP y) x; simpa [bh] using this
 
-theorem b_neg_right (x y : R) : b d x (-y) = - b d x y := by
-  rw [b_comm hP, b_neg_left hP, b_comm hP]
-
 theorem b_sub_left (x y z : R) : b d (x - y) z = b d x z - b d y z := by
   rw [sub_eq_add_neg, b_add_left hP, b_neg_left hP]; ring
 
-theorem b_sub_right (x y z : R) : b d x (y - z) = b d x y - b d x z := by
-  rw [sub_eq_add_neg, b_add_right hP, b_neg_right hP]; ring
-
 theorem b_self (x : R) : b d x x = 2 * d x := by
   have := hP x x; rw [sub_self, d_zero hP] at this; unfold b; linarith
-
-theorem b_zero_left (y : R) : b d 0 y = 0 := by
-  have := b_add_left hP 0 0 y; simp at this; linarith
 
 theorem polarForm_intCast_mul_right (n : ℤ) (x y : R) : b d x ((n : R) * y) = n * b d x y := by
   rw [← zsmul_eq_mul, b_zsmul_right hP]

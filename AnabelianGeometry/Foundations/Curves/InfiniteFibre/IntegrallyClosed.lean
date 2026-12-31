@@ -57,11 +57,6 @@ theorem ClosedFieldValuationLemmas.poles (hU : IsUniversalDomain p K k Ω) {C : 
   rw [h0, zpow_zero] at this
   exact (W.1.valuation_le_one_iff f).mp this.le
 
-theorem ClosedFieldValuationLemmas.to_eq {s : Sp Ω} {a b b' : Ω} (h : s.SpecializesTo₂ a b) (h' : s.SpecializesTo₂ a b') : b = b' := by
-  obtain ⟨h1, e1⟩ := h
-  obtain ⟨h2, e2⟩ := h'
-  rw [← e1, ← e2]
-
 theorem ClosedFieldValuationLemmas.unit_false {s : Sp Ω} {a a' b' : Ω} (h : s.SpecializesTo₂ a 0) (h' : s.SpecializesTo₂ a' b')
     (e : a * a' = 1) : False := by
   obtain ⟨h1, e1⟩ := h

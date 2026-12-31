@@ -1,6 +1,5 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Curves.Correspondences.ConjugatePlaces
-import AnabelianGeometry.Foundations.Curves.Correspondences.OrbitSum
 noncomputable section
 open Classical
 namespace PadicSections.G.LocalCurveModels

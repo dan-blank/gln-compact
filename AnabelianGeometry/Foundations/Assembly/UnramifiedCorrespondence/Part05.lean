@@ -8,9 +8,6 @@ import AnabelianGeometry.Foundations.FundamentalGroups.CurvesAndFunctionFields.O
 namespace PadicSections.G.FunctionFieldLanglands
 open PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution (higherDimensionalFacts_holds equidistributionPlaceCorrespondence_holds cutE_holds)
 theorem ks_holds₂ : CurveSystemFacts := ks_of_asmH higherDimensionalFacts_holds mergeForAll_and_chebotarev_holds
-theorem xRed_holds : SumOfTwistedInductions := ks_holds₂.2.2.2.2.1
-theorem xMin_holds : SimpleSystemTraceIndependence := ks_holds₂.2.2.2.2.2.1
-theorem hOrth_holds : OrthogonalityOnCurve := ks_holds₂.2.2.2.2.2.2.1
 theorem hProd_holds : VirtualProductForAll := product_of_higherDimensionalFacts higherDimensionalFacts_holds ks_holds₂ equidistributionPlaceCorrespondence_holds cutE_holds
 theorem hBig_of : ProductFormulaTraceTheory.DualityForAllSystems → TestCharactersExist := bigImage_of_higherDimensionalFacts higherDimensionalFacts_holds ks_holds₂
 end PadicSections.G.FunctionFieldLanglands

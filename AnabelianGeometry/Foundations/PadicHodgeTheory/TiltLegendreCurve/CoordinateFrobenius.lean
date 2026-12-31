@@ -70,8 +70,6 @@ variable {l f : ℕ} [Fact l.Prime] {k : FinitePadicSubfield l} {ρ : ℝ} {R Ω
     [Field Ω] [Field κ] [NormedField B] [Algebra κ B] {P : HeightTwoPeriodRing k ρ f R} {b : ConstantFieldWithResidueMap l Ω κ} {a : κ} {ε : ℤˣ}
     {E : El P b a ε}
 
-theorem cover_component_zsmul (x : E.toSv.Z) (n : ℕ) (c : ℤ) : E.C.toCe.at (c • x) n = c • E.C.toCe.at x n := rfl
-
 theorem local_parameter_smul_eq_pow_sq (hch : CharP κ l) (hS : IsSupersingularParameter l ε a) (p : Pt (algebraMap κ B a)) (hl2 : l ≠ 2) :
     tc (((ε : ℤ) * l) • p) = tc p ^ l ^ 2 := by
   have hq0 : l ^ 2 ≠ 0 := (pow_pos (Fact.out : l.Prime).pos 2).ne'

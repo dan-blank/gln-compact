@@ -1,4 +1,3 @@
-import AnabelianGeometry.Foundations.Statements.BaseChange.Part01
 import AnabelianGeometry.Foundations.HeckeAlgebras.HeckeKernels.NewtonIdentity
 import AnabelianGeometry.Foundations.TraceFormula.HeckeRelations.ConstantTermHecke
 import AnabelianGeometry.Foundations.TraceFormula.ModuleCounting.KernelSum

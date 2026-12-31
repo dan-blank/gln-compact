@@ -2,7 +2,10 @@ import Mathlib
 import AnabelianGeometry.Foundations.Curves.CharTwoPointCount.FiberCount
 import AnabelianGeometry.Foundations.Curves.CharTwoPointCount.AdditiveCharacter
 import AnabelianGeometry.Foundations.Curves.CharTwoPointCount.CubeRootSum
-import AnabelianGeometry.Foundations.Curves.CharTwoPointCount.Reduction
+import AnabelianGeometry.Foundations.Curves.CharTwoPointCount.Sums
+import AnabelianGeometry.Foundations.FieldTheory.CharacterSums.Recurrence
+import AnabelianGeometry.Foundations.FieldTheory.CharacterSums.EulerProduct
+import AnabelianGeometry.Foundations.LFunctions.EffectiveDivisorSums.Shift
 
 noncomputable section
 
@@ -18,16 +21,6 @@ lemma sum_multiplicative_zmod_two {R : Type} [AddCommMonoid R] (g : ZMod 2 → R
   exact Fin.sum_univ_two g
 
 variable {F : Type} [Field F] [Fintype F] [CharP F 2]
-
-open Classical in
-lemma wt_sum (χ : F → AlgebraicClosure ℚ) (c : AlgebraicClosure ℚ) :
-    ∑ h : ShiftScaleGroup 2 F, KloostermanWeight χ h * c = 0 := by
-  rw [Fintype.sum_prod_type]
-  unfold KloostermanWeight
-  rw [sum_multiplicative_zmod_two (fun b => ∑ y : Fˣ, (-1) ^ b.val * χ ((y⁻¹ : Fˣ) : F) * c)]
-  simp only [ZMod.val_zero, pow_zero, one_mul]
-  rw [show (1 : ZMod 2).val = 1 from rfl, pow_one, ← Finset.sum_add_distrib]
-  simp
 
 lemma nm_zero (m : ℕ) (hm : 1 ≤ m) : FrobeniusOrbitNorm F m 0 = 0 := by
   unfold FrobeniusOrbitNorm
@@ -102,34 +95,6 @@ lemma inner (hq : Fintype.card F = 64) {ψ χ : F → AlgebraicClosure ℚ} (hψ
     simp [show (1 : ZMod 2).val = 1 from rfl, h11]
 
 end KloostermanFixedPointSum
-
-theorem kloostermanFixedPointFormula_holds : KloostermanFixedPointFormula := by
-  classical
-  intro F _ _ _ hq ψ χ hψ hχ a₀ _ m hm
-  have hN : ∀ h : ShiftScaleGroup 2 F, (KloostermanFixedPointCount a₀ m h : AlgebraicClosure ℚ) =
-      42 * ∑ u ∈ FrobeniusPowFixedRoots F m, (if u ≠ 0 ∧
-        FrobeniusOrbitNorm F m u ^ 3 = algebraMap F _ ((h.2⁻¹ : Fˣ) : F) ^ 3 ∧
-        algebraMap F _ (AdditiveCharTraceCharTwo.tr (PreimageInBaseField (FrobeniusOrbitTrace F m (u + algebraMap F _ (a₀ ^ 21) * u⁻¹)))) +
-          ((Multiplicative.toAdd h.1).val : AlgebraicClosure F) = 0 then (1 : AlgebraicClosure ℚ) else 0) := by
-    intro h
-    rw [KloostermanFixedPerElement.per hq a₀ m hm h, KloostermanFixedPerElement.U, Finset.card_filter]
-    push_cast
-    rfl
-  simp_rw [mul_sub, Finset.sum_sub_distrib, KloostermanFixedPointSum.wt_sum, hN]
-  simp_rw [Finset.mul_sum]
-  rw [Finset.sum_comm]
-  have hI : ∀ u ∈ FrobeniusPowFixedRoots F m, ∑ h : ShiftScaleGroup 2 F, KloostermanWeight χ h * (42 * (if u ≠ 0 ∧
-        FrobeniusOrbitNorm F m u ^ 3 = algebraMap F _ ((h.2⁻¹ : Fˣ) : F) ^ 3 ∧
-        algebraMap F _ (AdditiveCharTraceCharTwo.tr (PreimageInBaseField (FrobeniusOrbitTrace F m (u + algebraMap F _ (a₀ ^ 21) * u⁻¹)))) +
-          ((Multiplicative.toAdd h.1).val : AlgebraicClosure F) = 0 then (1 : AlgebraicClosure ℚ) else 0)) =
-      42 * (3 * (ψ (PreimageInBaseField (FrobeniusOrbitTrace F m (u + algebraMap F _ (a₀ ^ 21) * u⁻¹))) *
-        χ (PreimageInBaseField (FrobeniusOrbitNorm F m u)))) := by
-    intro u hu
-    rw [← KloostermanFixedPointSum.inner hq hψ hχ a₀ m hm u ((QuadraticFixedPointSum.mem_fix m hm u).mp hu), Finset.mul_sum]
-    refine Finset.sum_congr rfl (fun h _ => by ring)
-  rw [Finset.sum_congr rfl hI, ← Finset.mul_sum, ← Finset.mul_sum, KloostermanSumExtension, hq]
-  push_cast
-  ring
 
 end G
 end PadicSections

@@ -54,11 +54,6 @@ theorem gaussModel_red_pow₂ (i : Fin M.n) (a : F) (ha : a ∈ M.V i) (n : ℕ)
 theorem valuation_lt_one_of_red_eq_zero₂ (i : Fin M.n) (a : F) (ha : a ∈ M.V i) (h0 : M.red i a = 0) : (M.V i).valuation a < 1 :=
   lt_of_le_of_ne ((ValuationSubring.valuation_le_one_iff _ _).2 ha) fun h => red_ne_zero_of_valuation_eq_one₂ M i a h h0
 
-theorem red_zero_eq_zero (i : Fin M.n) : M.red i 0 = 0 := by
-  unfold GaussModel.red
-  rw [dif_pos (zero_mem _), ← map_zero (M.R i)]
-  rfl
-
 theorem exists_valuation_pow_div_sub_one_lt_one (hb : IsAlgClosed Ω ∧ IsAlgClosed κ) (i : Fin M.n) (p : ℕ) (hp : p.Prime) (f f0 : F) (c c0 : Ω)
     (G G0 : HDiv κ (M.Fb i)) (g : M.Fb i)
     (hD : IsPrincipalDivisorOf (M.red i (algebraMap Ω F c * f)) (p • G)) (hD0 : IsPrincipalDivisorOf (M.red i (algebraMap Ω F c0 * f0)) (p • G0))

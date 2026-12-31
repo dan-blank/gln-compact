@@ -32,10 +32,4 @@ def FrobeniusCoeffRegularGeneric : Prop :=
     ∀ P, C.IsIndependentGenericPoints (k0 K k Ω) P → ∀ f ∈ B.LSp (p • C.PlaceSumDivisor₂ Q), ∀ (i : Fin C.g) (j : Fin p),
       FrobeniusBasisCoeff p (τ i) f j ∈ (P i).1
 
-def FrobeniusCoeffMatrixInvertible : Prop :=
-  ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
-    [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModel → ∀ Q, IsNonspecialPointFamily C (k0 K k Ω) Q → ∀ τ, IsLocalParameterFamily C (k0 K k Ω) Q τ →
-    ∀ P, C.IsIndependentGenericPoints (k0 K k Ω) P → ∀ l, IsRiemannRochSpanningFamily C (k0 K k Ω) p Q l →
-      (FrobeniusCoeffMatrix p τ P l).det ≠ 0
-
 end PadicSections.G

@@ -18,8 +18,6 @@ theorem smul_quaternion_combination_apply {G : Type} [AddCommGroup G] (c : Fin 4
     e • (c 0 • 1 + c 1 • I + c 2 • J + c 3 • (I * J)) p = (e * c 0) • p + (e * c 1) • I p + (e * c 2) • J p + (e * c 3) • I (J p) := by
   show e • (c 0 • p + c 1 • I p + c 2 • J p + c 3 • I (J p)) = _
   simp only [smul_add, mul_smul]
-theorem zsmul_nsmul_end_apply {G : Type} [AddCommGroup G] (c : ℤ) (m : ℕ) (δ : AddMonoid.End G) (p : G) :
-    (c • (m • δ)) p = c • (m • δ p) := rfl
 set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in

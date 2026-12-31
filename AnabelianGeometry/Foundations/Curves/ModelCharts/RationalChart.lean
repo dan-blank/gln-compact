@@ -11,12 +11,6 @@ theorem gk_of_field_le {k k' : FinitePadicSubfield l} (hk : k.1 ≤ k'.1) {σ : 
   ⟨h.1, fun c hc => h.2 c (hk hc)⟩
 theorem sr_of_field_le {M : GaussModel b F} {k k' : FinitePadicSubfield l} {τ : Au l → ConstantPreservingAut₃ Ω F} (hk : k.1 ≤ k'.1) (h : M.ActsWithinComponentClasses k τ) : M.ActsWithinComponentClasses k' τ :=
   fun σ hσ Q => h σ (gk_of_field_le hk hσ) Q
-theorem bl_of_field_le {M : GaussModel b F} {k k' : FinitePadicSubfield l} {τ : Au l → ConstantPreservingAut₃ Ω F} {a : κ} {n : Fin M.n → ℕ}
-    {u u' : ∀ i, Fin (n i) → PtL a (M.Fb i)} {N : ℕ} (hk : k.1 ≤ k'.1) (h : IsRationalDualBasisFamily M k τ a u u' N) : IsRationalDualBasisFamily M k' τ a u u' N := by
-  intro i
-  refine ⟨(h i).1, fun s => ?_⟩
-  obtain ⟨x, h0, h1, h2, h3⟩ := (h i).2 s
-  exact ⟨x, h0, h1, fun σ hσ => h2 σ (gk_of_field_le hk hσ), h3⟩
 theorem sr_of_range_V_subset (h8 : M8) {M M' : GaussModel b F} {k : FinitePadicSubfield l} {τ : Au l → ConstantPreservingAut₃ Ω F} (hV : Set.range M.V ⊆ Set.range M'.V)
     (h : M.ActsWithinComponentClasses k τ) : M'.ActsWithinComponentClasses k τ :=
   fun σ hσ Q => (h8 l Ω κ F b M M' hV).2 (h σ hσ Q)

@@ -68,15 +68,5 @@ theorem LyndonWordBrackets.inj (H : LyndonWordBrackets.Leaves) {R : Type} [CommR
   have hl0 := H.indep R X l (fun w hw => (hl hw).1) h0
   simp [hl0]
 
-theorem LyndonWordBrackets.noTors (H : LyndonWordBrackets.Leaves) {R : Type} [CommRing R] {X : Type} [LinearOrder X]
-    {L : Type} [LieRing L] [LieAlgebra R L] (f : X → L) (φ : L →ₗ⁅R⁆ FreeAlgebra R X)
-    (hφ : ∀ x, φ (f x) = FreeAlgebra.ι R x) (j : ℕ) (a : L) (ha : a ∈ LyndonWordBrackets.D R f j) (r : R)
-    (hr : r ∈ nonZeroDivisors R) (h : r • a = 0) : a = 0 := by
-  apply LyndonWordBrackets.inj H f φ hφ j a ha
-  apply H.tors R X r hr
-  have e := φ.map_smul r a
-  rw [h, map_zero] at e
-  exact e.symm
-
 end G
 end PadicSections

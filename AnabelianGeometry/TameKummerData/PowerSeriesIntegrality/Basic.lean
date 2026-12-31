@@ -29,8 +29,6 @@ theorem d_integ_iff_map {F : PadicBivariateSeries p} :
 theorem d_integ_map (G : MvPowerSeries (Fin 2) ℤ_[p]) : Integ p (map (padicIntInclusion (p := p)) G) :=
   d_integ_iff_map.2 ⟨G, rfl⟩
 
-theorem d_integ_one : Integ p 1 := by
-  simpa using d_integ_map (p := p) 1
 theorem d_integ_add {F G : PadicBivariateSeries p} (hF : Integ p F) (hG : Integ p G) : Integ p (F + G) := by
   obtain ⟨A, rfl⟩ := d_integ_iff_map.1 hF
   obtain ⟨B, rfl⟩ := d_integ_iff_map.1 hG
@@ -44,9 +42,6 @@ theorem d_integ_mul {F G : PadicBivariateSeries p} (hF : Integ p F) (hG : Integ 
   obtain ⟨A, rfl⟩ := d_integ_iff_map.1 hF
   obtain ⟨B, rfl⟩ := d_integ_iff_map.1 hG
   rw [← map_mul]; exact d_integ_map _
-theorem d_integ_pow {F : PadicBivariateSeries p} (hF : Integ p F) (n : ℕ) : Integ p (F ^ n) := by
-  obtain ⟨A, rfl⟩ := d_integ_iff_map.1 hF
-  rw [← map_pow]; exact d_integ_map _
 theorem d_integ_X (i : Fin 2) : Integ p (X i : PadicBivariateSeries p) := by
   have := d_integ_map (p := p) (X i)
   rwa [map_X] at this

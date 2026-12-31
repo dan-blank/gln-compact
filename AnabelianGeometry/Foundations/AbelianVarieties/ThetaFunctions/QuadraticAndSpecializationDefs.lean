@@ -44,17 +44,6 @@ def RingHomExtendsToSpecialization : Prop :=
   ∀ (Ω : Type) [Field Ω] (R : Subring Ω) (L' : Subfield Ω) (τ : R →+* Ω), IsAlgClosed L' →
     (∀ a, τ a ∈ L') → ∃ s : Sp Ω, (∀ a : R, s.SpecializesTo₂ a (τ a)) ∧ ∀ a b, s.SpecializesTo₂ a b → b ∈ L'
 
-def MatrixSubalgebraTraceFormStatement : Prop :=
-  ∀ (F : Type) [Field F] [CharZero F] (n : Type) [Fintype n] [DecidableEq n]
-    (E : Subalgebra ℚ (Matrix n n F)) (Ψ ε u : Matrix n n F), FiniteDimensional ℚ E →
-  IsUnit Ψ.det → Ψ.transpose = -Ψ →
-  (∀ a ∈ E, Ψ⁻¹ * a.transpose * Ψ ∈ E ∧ (Ψ⁻¹ * a.transpose * Ψ * a = 0 → a = 0)) →
-  ε ∈ E → ε * ε = ε → (1 - ε) * u * ε = u →
-  (∃ 𝒜 : Set (Matrix n n F),
-    𝒜 ⊆ (Submodule.span F (E : Set (Matrix n n F)) : Set (Matrix n n F)) ∧
-    (⨆ a ∈ 𝒜, LinearMap.range a.mulVecLin) = LinearMap.range (ε + u).mulVecLin) →
-  u ∈ Submodule.span F (E : Set (Matrix n n F))
-
 def K2 {r : ℕ} (ν : (Fin r → ℤ) →₀ ℤ) : Prop :=
   ∀ q : MvPolynomial (Fin r) ℤ, q.totalDegree ≤ 2 → (ν.sum fun v n => n * MvPolynomial.eval v q) = 0
 

@@ -122,11 +122,6 @@ theorem colengthOne_bijOn_submodules (hg : IsAdelicFamily g) {V} (h1 : V.deg = 1
   rw [Set.mem_ofPred_eq, hh]
   exact ⟨h4, by simpa only [zpow_one] using hr⟩
 
-theorem finite_isColengthOne_cosets {V} (h1 : V.deg = 1) (hV : ¬ liesOverSet X T V) : {c : G X k ⧸ Kx k V | IsColengthOne V c.out}.Finite := by
-  have := H.fin
-  have hg : IsAdelicFamily (1 : ExtendedMatrixFamily X k) := B2.ad_of_forall_mem_Kx fun _ => one_mem _
-  exact (colengthOne_bijOn_submodules H hg h1 hV).finite_iff_finite.2 ((finite_submodules_of_index H hg Nat.card_pos.ne').subset fun M h => ⟨h.1, h.2.1⟩)
-
 theorem hk_one_eq_cn_singleton {s V} {φ : ExtendedMatrixFamily X k → Om} {f : AffineRingSubmodule X T k → Om} {M} (h1 : V.deg = 1) (hV : ¬ liesOverSet X T V) (h : ∀ g M, IsModuleOfFamily X T s g M → φ g = f M)
     (hM : IsModuleOfFamily X T s g M) : hk V 1 φ g = cn X T [V] M f := by
   obtain ⟨a, b, rfl⟩ := mo_iff_ad_and_eq_familyModule.1 hM

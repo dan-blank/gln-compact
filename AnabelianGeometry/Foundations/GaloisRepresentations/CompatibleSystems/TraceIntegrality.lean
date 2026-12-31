@@ -13,8 +13,6 @@ namespace CompatibleSystemConstruction
 open Classical NumberField Finset Polynomial
 open RealQuadraticModularity (Qb)
 
-def sy {K : Type} [CommRing K] (n : ℕ) (A : Matrix (Fin 2) (Fin 2) K) : Matrix (Fin (n + 1)) (Fin (n + 1)) K :=
-  fun i j => ((C (A 0 0) + C (A 0 1) * X) ^ (n - i.1) * (C (A 1 0) + C (A 1 1) * X) ^ i.1).coeff j.1
 def cb (k : ℕ) : ℤ[X] := (Chebyshev.S ℤ k + Chebyshev.S ℤ ((k : ℤ) - 1)).comp (X - 2)
 
 section
@@ -55,40 +53,13 @@ def IsEigenvalueFamily₂ (k : HilbertQuasimodularForms.T F → ℕ) (y : Fin (h
   ∀ 𝔫, ∑ i, ((y i 𝔫 : Qb) : ℂ) = ∑ s, ∑ γ ∈ B 𝔫 s s, ((ch k γ.1 : ℝ) : ℂ)
 end
 
-def SphereStatement : Prop := ∀ (F : Type) [Field F] [NumberField F] (V : Type) (P : Set (FinitePrime₆ F)) (d : V → V → Ideal (𝓞 F)) (x : V) (𝔫 : Ideal (𝓞 F)),
-  Tr P d → 𝔫 ≠ ⊥ → {y | ∃ 𝔢, d x y * 𝔢 ^ 2 = 𝔫}.encard ≤ (∑ᶠ 𝔢 ∈ {𝔢 : Ideal (𝓞 F) | 𝔢 ∣ 𝔫}, Ideal.absNorm 𝔢 : ℕ)
-def X0 : Prop := ForAllQuaternionActions fun F _ _ a b l St V _ d => ∃ (h : ℕ) (B : Ideal (𝓞 F) → Fin h → Fin h → Finset (IntegralParamQuaternionAlgebra a b)ˣ) (x : Fin h → V), ListsSphereCarriers l St B d x
 def ForAllQuaternionUnitArrays (X : ∀ (F : Type) [Field F] [NumberField F] (a b : 𝓞 F) (l : ℕ) (St : Finset (Ideal (𝓞 F))) (h : ℕ), (Ideal (𝓞 F) → Fin h → Fin h → Finset (IntegralParamQuaternionAlgebra a b)ˣ) → Prop) : Prop :=
   ForAllQuaternionActions fun F _ _ a b l St V _ d => ∀ (h : ℕ) (B : Ideal (𝓞 F) → Fin h → Fin h → Finset (IntegralParamQuaternionAlgebra a b)ˣ) (x : Fin h → V), ListsSphereCarriers l St B d x → X F a b l St h B
 def X1 : Prop := ForAllQuaternionUnitArrays fun F _ _ a b l St h B => B1 l St B
 def X2 : Prop := ForAllQuaternionUnitArrays fun F _ _ a b l St h B => B2 l St B
-def X3 : Prop := ForAllQuaternionUnitArrays fun F _ _ a b l St h B => B3 B
-def SymmetricPowerMatrixProperties₂ : Prop := ∀ (K : Type) [Field K] [CharZero K] (n : ℕ) (A A' : Matrix (Fin 2) (Fin 2) K), sy n (A * A') = sy n A * sy n A' ∧
-  (∀ c : K, sy n (c • (1 : Matrix (Fin 2) (Fin 2) K)) = c ^ n • 1) ∧
-  (∀ i j, (n.choose i.1 : K) * sy n A i j = (n.choose j.1 : K) * sy n A.transpose j i) ∧
-  (A.det ≠ 0 → (sy (2 * n) A).trace = A.det ^ n * aeval (A.trace ^ 2 / A.det) (cb n))
-def ChebyshevTypePolynomialBound : Prop := ∀ k : ℕ, (cb k).natDegree ≤ k ∧ aeval (4 : ℝ) (cb k) = 2 * k + 1 ∧ ∀ u : ℝ, 0 ≤ u → u ≤ 4 →
-  |aeval u (cb k)| ≤ 2 * k + 1 ∧ aeval u (cb k) ^ 2 * (1 - u / 4) ≤ 1
-def CommutingMatricesStatement : Prop := ∀ (ι κ : Type) [Fintype ι] [DecidableEq ι] (T : κ → Matrix ι ι Qb) (w : ι → ℕ), (∀ i, w i ≠ 0) → (∀ s t, Commute (T s) (T t)) →
-  (∀ s i j, (w i : ℂ) * ((T s i j : Qb) : ℂ) = (w j : ℂ) * star ((T s j i : Qb) : ℂ)) →
-  ∃ (P : Matrix ι ι Qb) (D : κ → ι → Qb), IsUnit P ∧ ∀ s, T s * P = P * Matrix.diagonal (D s) ∧ ∀ i, ((D s i : Qb) : ℂ).im = 0
-def CharacterHarmonicStatement : Prop := ∀ (F : Type) [Field F] [NumberField F] (a b : 𝓞 F) (k : HilbertQuasimodularForms.T F → ℕ), IsTotallyDefinite a b → k ≠ 0 → (fun γ : IntegralParamQuaternionAlgebra a b => ((ch k γ : ℝ) : ℂ) * pk k (nr γ)) ∈ HarmonicPolynomials a b k
 def E1 (l : ℕ) [Fact l.Prime] : Prop := ∀ (F : Type) [Field F] [NumberField F] (a b : 𝓞 F) (j : Qb →+* PadicAlgCl l) (St : Finset (Ideal (𝓞 F))) (h : ℕ) (B : Ideal (𝓞 F) → Fin h → Fin h → Finset (IntegralParamQuaternionAlgebra a b)ˣ) (k : HilbertQuasimodularForms.T F → ℕ),
   IsTotallyDefinite a b → B1 l St B → ∃ y, IsEigenvalueFamily₂ l St B k y ∧ dm k ≤ #{i | ∀ 𝔭, IsGoodPrimeAway l St 𝔭 →
     ‖j (y i 𝔭 - 1 - (Ideal.absNorm 𝔭 : Qb))‖ ^ h ≤ ‖(l : PadicAlgCl l)‖}
-def E2 : Prop := ∀ (F : Type) [Field F] [NumberField F] (a b : 𝓞 F) (l : ℕ) (St : Finset (Ideal (𝓞 F))) (h : ℕ) (B : Ideal (𝓞 F) → Fin h → Fin h → Finset (IntegralParamQuaternionAlgebra a b)ˣ) (y : (k : HilbertQuasimodularForms.T F → ℕ) → Fin (h * dm k) → Ideal (𝓞 F) → Qb),
-  l.Prime → IsTotallyDefinite a b → B2 l St B → (∀ k, IsEigenvalueFamily₂ l St B k (y k)) → ∀ k i (d : ℕ), k ≠ 0 → (∀ τ, k τ ≤ d) →
-    (∀ s : Qb ≃+* Qb, ∃ k' i', k' ≠ 0 ∧ (∀ τ, k' τ ≤ d) ∧ ⇑s ∘ y k i = y k' i') ∧ ∀ 𝔫, IsIntegral ℤ ((Ideal.absNorm 𝔫 : Qb) ^ d * y k i 𝔫)
-
-def RnOf : Prop := UnitActionAtSplitPrimes → DivisionPrimeBound → SphereStatement → GivenNormCountBound
-def TraceIntegralityOfOrbitsSpheres : Prop := FinitelyManyOrbits → SphereStatement → X0
-def TraceIntegralityOfDiscriminant : Prop := Fr → X1
-def TraceIntegralitySecondImplication : Prop := DivisionPrimeBound → Fr → X2
-def TraceIntegralityThirdImplication : Prop := DivisionPrimeBound → Fr → X3
-def HcOf : Prop := SymmetricPowerMatrixProperties₂ → CharacterHarmonicStatement
-def EigenvalueFirstImplication (l : ℕ) [Fact l.Prime] : Prop := PrimeExponentGaloisCohomology.CommutingMatricesModPrime l → PrimeExponentGaloisCohomology.PadicMatrixUnitLemma l → SymmetricPowerMatrixProperties₂ → ChebyshevTypePolynomialBound → CommutingMatricesStatement → E1 l
-def EigenvalueSecondImplication : Prop := ChebyshevTypePolynomialBound → E2
-
 end CompatibleSystemConstruction
 end G
 end PadicSections

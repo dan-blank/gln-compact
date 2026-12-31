@@ -62,25 +62,6 @@ theorem update_zero_add_place (v : B.HPlace ka K) (x y : K) :
   · subst h; simp
   · simp [Function.update_of_ne h]
 
-theorem om_update_eq_zero_of_mem_maximalIdeal (d : AD l ka K) (hok : d.IsAdmissibleWhittakerData) (v : B.HPlace ka K) (z : K)
-    (hz : v.1.valuation z < 1) :
-    d.om (Function.update 0 v ((d.pi v : K) ^ (-(d.K0 v) - 1) * z)) = 0 := by
-  obtain ⟨-, -, -, -, -, -, hW, -, hpi, -⟩ := hok
-  obtain ⟨-, -, -, -, -, hkill, -, -⟩ := hW
-  apply (hkill d.K0).2 le_rfl
-  intro w t ht
-  by_cases hw : w = v
-  · subst hw
-    simp only [Function.update_self]
-    rw [map_mul, map_zpow₀, PadicSections.K.RiemannRochSubspace₂.unif_val_eq w (hpi w) ht]
-    have hz' : w.1.valuation z ≤ w.1.valuation t := ht.2 z hz
-    have hne := B.Voc_unif_ne_zero w ht
-    calc w.1.valuation t ^ (-(d.K0 w) - 1) * w.1.valuation z
-        ≤ w.1.valuation t ^ (-(d.K0 w) - 1) * w.1.valuation t := mul_le_mul' le_rfl hz'
-      _ = w.1.valuation t ^ (-(d.K0 w)) := by
-        rw [← zpow_add_one₀ hne]; congr 1; ring
-  · simp [Function.update_of_ne hw]
-
 theorem locF_add₂ (om : (B.HPlace ka K → K) →ₗ[ka] ka) (pi : B.HPlace ka K → Kˣ)
     (K0 : B.HDiv ka K) (v : B.HPlace ka K) (x y : K) :
     weilDifferentialLocalForm om pi K0 v (x + y) = weilDifferentialLocalForm om pi K0 v x + weilDifferentialLocalForm om pi K0 v y := by

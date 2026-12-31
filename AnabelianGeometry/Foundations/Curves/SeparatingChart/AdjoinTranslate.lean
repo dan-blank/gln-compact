@@ -162,15 +162,6 @@ theorem place_val_const_mul (V : HPlace k L) {f : L} {c : k} (h : ArtinSchreierP
         mul_le_mul_of_nonneg_right ((V.1.valuation_le_one_iff _).2 (V.2.1 e)) zero_le
     _ < 1 := by rw [one_mul]; exact h
 
-theorem place_val_const (V : HPlace k L) (c : k) : ArtinSchreierPicard.Val V (algebraMap k L c) c := by
-  show V.1.valuation _ < 1
-  simp
-
-theorem mem_of_place_val (V : HPlace k L) {f : L} {c : k} (h : ArtinSchreierPicard.Val V f c) : f ∈ V.1 := by
-  have : f = (f - algebraMap k L c) + algebraMap k L c := by ring
-  rw [this]
-  exact add_mem ((V.1.valuation_le_one_iff _).1 (le_of_lt h)) (V.2.1 c)
-
 end V
 
 theorem exists_add_linear_combination_ne_zero {K ι : Type} [Field K] [Infinite K] (T : Finset ι) (δ : ι → K) (e : ι → ι → K)

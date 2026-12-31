@@ -74,15 +74,6 @@ theorem inv_mem_places_over_disc (X : ModelInDiscsAtInfinity M τ S.C) (j : Fin 
     exact ev_ne_zero_of_norm_const_coeff_eq_one (X.ex a) j hz hco1 hs he.symm
   exact (ValuationSubring.valuation_le_one_iff _ _).1 (by rw [map_inv₀, hv1, inv_one])
 
-theorem norm_coeff_le_of_red_eq_zero (hAx : AxLemma₄) (X : ModelInDiscsAtInfinity M τ S.C) (i₀ : Fin M.n) {g : F} (hgV : g ∈ M.V i₀) (hred : M.red i₀ g = 0)
-    (hσ : ∀ σ, IsIsometryFixingField k σ → (τ σ).σ g = g) : ∀ j, (X.w j).1 = i₀ → ∀ n, ‖S.C.co (X.ex g) j n‖ ≤ ρ := by
-  obtain ⟨γ, -, hγ1, hγ⟩ := exists_uniform_coeff_bound_lt_one X i₀ g hgV hred
-  intro j hj n
-  refine norm_le_rho_of_norm_lt_one P _ (mem_field_of_galois_fixed hAx k _ fun σ hσk => ?_) (lt_of_le_of_lt (hγ j hj n) hγ1)
-  have h1 := (X.xp.2.2 g).2.2.1 σ hσk j n
-  rw [hσ σ hσk] at h1
-  exact h1.symm
-
 theorem unit_add_of_norm_lt_one (hN1 : N1) {K : Type} [NormedCommRing K] (C : Ce K) {u w d : K} {ρ' : ℝ} (hρ : ρ' < 1) (hw : w ∈ C.B)
     (huw : u * w = 1) (hnw : ‖w‖ ≤ 1) (hd : d ∈ C.B) (hnd : ‖d‖ ≤ ρ') : Un C.B (u + d) := by
   have h1 := C.um.2.2.1

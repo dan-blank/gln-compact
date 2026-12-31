@@ -13,12 +13,6 @@ variable (p : ℕ) [Fact p.Prime] (E : Polynomial ℤ) (k : Type) [CommRing k]
 def bas (hE : E.Monic) : Module.Basis (Fin E.natDegree) (WittVector p k) (RamifiedWittVector p E k) :=
   Algebra.TensorProduct.basis (WittVector p k) (AdjoinRoot.powerBasis' hE).basis
 
-theorem bas_apply (hE : E.Monic) (i : Fin E.natDegree) : bas p E k hE i = pw p E k ^ (i : ℕ) := by
-  unfold bas
-  erw [Algebra.TensorProduct.basis_apply]
-  erw [PowerBasis.coe_basis]
-  rw [AdjoinRoot.powerBasis'_gen, pw, Algebra.TensorProduct.tmul_pow, one_pow]
-
 theorem natCast_eq : (p : RamifiedWittVector p E k) = algebraMap (WittVector p k) (RamifiedWittVector p E k) (p : WittVector p k) :=
   (map_natCast _ _).symm
 

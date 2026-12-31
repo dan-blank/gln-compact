@@ -76,15 +76,6 @@ def BoundedPoleFormsMulUnconditional (q : ℕ) : Prop :=
 def CartierCommPullbackImplication (q : ℕ) : Prop :=
   OCaInPlace.{u} q → FrobeniusUniformizerPowersSpan.{u} q → FormsSpannedByDUniformizer.{u} q → CartierTopCoeffFormula.{u} q → CartierCommPullback.{u} q
 
-def CyclicCoverFormsIndepPrimeImplication (q : ℕ) : Prop :=
-  OCaInPlace.{u} q → FormPullbackInjPrimeDeg.{u} q → FormsSpannedByDUniformizer.{u} q → DUniformizerNeZero.{u} q → CyclicCoverFormsIndepPrime.{u} q
-
-def CartierIndexExistsUnconditional (q : ℕ) : Prop :=
-  CartierIndexExists q
-
-def NewFormDecompositionUnconditional (q : ℕ) : Prop :=
-  NewFormDecomposition.{u} q
-
 def CartierExistsImplication (q : ℕ) : Prop :=
   OCaInPlace.{u} q → CartierExistsOfUniformizer.{u} q → CartierOperatorExists₂.{u} q
 
@@ -99,9 +90,6 @@ def DlogHolomorphicImplication (q : ℕ) : Prop :=
 
 def DlogIndependentImplication (q : ℕ) : Prop :=
   OCaInPlace.{u} q → CartierExistsOfUniformizer.{u} q → CartierFixesDlog.{u} q → FrobeniusFixedPrimeField₂.{u} q → DlogProdZPow.{u} q → QthPowerOfDEqZero.{u} q → DivisorOfQthRoot.{u} q → DivisorProdZPow.{u} q → DlogIndependent.{u} q
-
-def CartierNewFormsImplication (q : ℕ) : Prop :=
-  OCaInPlace.{u} q → CartierExistsOfUniformizer.{u} q → CartierMapsBoundedPoles.{u} q → CartierCommPullback.{u} q → CyclicCoverFormsIndepPrime.{u} q → CartierIndexExists q → BoundedPoleFormsMul.{u} q → NewFormDecomposition.{u} q → BoundedPoleFormsSpanEq.{u} q → CartierInjectiveOnNewForms.{u} q
 
 end Z
 end PadicSections

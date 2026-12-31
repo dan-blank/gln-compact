@@ -35,13 +35,5 @@ def IndependentModIrreducibleCount : Prop :=
       (∀ q : J → E[X], ∑ j, PolynomialToFunField (q j) * b j = 0 → ∀ j, p ∣ q j) →
         Fintype.card J ≤ Module.finrank (RatFunc E) FE
 
-def VariableZerosSumBound : Prop :=
-  ∀ (E FE : Type) [Field E] [Field FE] [Algebra E FE] [Algebra (RatFunc E) FE]
-    [IsScalarTower E (RatFunc E) FE] [FiniteDimensional (RatFunc E) FE]
-    (S : Finset (HPlace E FE)) (m : HPlace E FE → ℕ),
-      (∀ V ∈ S, ∀ t : FE, IsUnif V t →
-        V.1.valuation (algebraMap (RatFunc E) FE RatFunc.X) ≤ V.1.valuation t ^ m V) →
-      ∑ V ∈ S, m V * V.deg ≤ Module.finrank (RatFunc E) FE
-
 end H
 end PadicSections

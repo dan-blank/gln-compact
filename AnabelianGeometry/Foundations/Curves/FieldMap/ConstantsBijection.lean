@@ -73,20 +73,6 @@ theorem eq_one_of_valueRatioMap_eq_one {a : k} (ha : ValueRatioMap be P Q a = 1)
   rw [ev] at this
   exact mul_right_cancel₀ e (by rw [this, one_mul])
 
-theorem valueRatioMap_injective : Function.Injective (ValueRatioMap be P Q) := by
-  intro a c h
-  by_cases hc : c = 0
-  · subst hc
-    by_contra ha
-    exact valueRatioMap_ne_zero hF hF' exists_place_above₆ hprin hPQ ha (h.trans (valueRatioMap_zero hF hF' exists_place_above₆ hprin hPQ))
-  have h1 : ValueRatioMap be P Q (a * c⁻¹) = 1 := by
-    rw [valueRatioMap_mul hF hF' exists_place_above₆ hprin hPQ, h, ← valueRatioMap_mul hF hF' exists_place_above₆ hprin hPQ, mul_inv_cancel₀ hc,
-      valueRatioMap_one hF hF' exists_place_above₆ hprin hPQ]
-  have h2 := eq_one_of_valueRatioMap_eq_one hF hF' exists_place_above₆ hprin hPQ h1
-  field_simp at h2
-  exact h2
-
-
 theorem valueRatioMap_surjective : Function.Surjective (ValueRatioMap be P Q) := by
   intro b
   by_cases hb : b = 0

@@ -40,20 +40,6 @@ theorem charpoly_eq_charpoly_restrict_mul_charpoly_mapQ {k V : Type} [Field k] [
   rw [← LinearMap.charpoly_toMatrix e b, h, Matrix.charpoly_fromBlocks_zero₂₁,
     LinearMap.charpoly_toMatrix, LinearMap.charpoly_toMatrix]
 
-theorem exists_matrix_rep_charpoly_eq {k G M : Type} [Field k] [Group G] [AddCommGroup M] [Module k M]
-    [FiniteDimensional k M] (ρ : G →* Module.End k M) :
-    ∃ U' : G →* Matrix.GeneralLinearGroup (Fin (finrank k M)) k,
-      ∀ g, ((U' g).1 : Matrix (Fin (finrank k M)) (Fin (finrank k M)) k).charpoly = (ρ g).charpoly := by
-  classical
-  let b := Module.finBasis k M
-  let f : G →* Matrix (Fin (finrank k M)) (Fin (finrank k M)) k :=
-    { toFun := fun g => LinearMap.toMatrix b b (ρ g)
-      map_one' := by simp [LinearMap.toMatrix_one]
-      map_mul' := by intro x y; simp [LinearMap.toMatrix_mul] }
-  refine ⟨f.toHomUnits, fun g => ?_⟩
-  rw [MonoidHom.coe_toHomUnits]
-  exact LinearMap.charpoly_toMatrix (ρ g) b
-
 end GreenBrauerCharacters
 end G
 end PadicSections

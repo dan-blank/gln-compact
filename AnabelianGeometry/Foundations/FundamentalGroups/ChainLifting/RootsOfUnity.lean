@@ -28,12 +28,6 @@ theorem natNe (hlu : (l : ClosureResidueField u) ≠ 0) : (l : HE.Cl K) ≠ 0 :=
   have := congrArg (IsLocalRing.residue u) h2
   simpa using this
 
-theorem resPow (c : HE.Cl K) (h : c ∈ u) (m : ℕ) (h' : c ^ m ∈ u) :
-    res u (c ^ m) h' = res u c h ^ m := by
-  unfold res
-  rw [← map_pow]
-  rfl
-
 theorem prim (hl : l.Prime) (hlu : (l : ClosureResidueField u) ≠ 0) :
     ∃ ω : HE.Cl K, ∃ h : ω ∈ u, IsPrimitiveRoot ω l ∧ IsPrimitiveRoot (res u ω h) l := by
   have : NeZero (l : HE.Cl K) := ⟨natNe u hlu⟩
@@ -66,36 +60,6 @@ theorem prim (hl : l.Prime) (hlu : (l : ClosureResidueField u) ≠ 0) :
   rcases (Nat.dvd_prime hl).mp hd with h | h
   · exact absurd (orderOf_eq_one_iff.mp h) hne
   · exact h
-
-theorem liftRk (hl : l.Prime) (hlu : (l : ClosureResidueField u) ≠ 0) (ζ : ClosureResidueField u) (hζ : ζ ^ l = 1) :
-    ∃ ξ : HE.Cl K, ∃ h : ξ ∈ u, ξ ^ l = 1 ∧ res u ξ h = ζ := by
-  have : NeZero l := ⟨hl.ne_zero⟩
-  obtain ⟨ω, hm, hω, hωb⟩ := prim u hl hlu
-  obtain ⟨i, -, hi⟩ := hωb.eq_pow_of_pow_eq_one hζ
-  refine ⟨ω ^ i, u.pow_mem hm i, ?_, ?_⟩
-  · rw [← pow_mul, mul_comm, pow_mul, hω.pow_eq_one, one_pow]
-  · rw [resPow u ω hm i, hi]
-
-theorem eqOne (hl : l.Prime) (hlu : (l : ClosureResidueField u) ≠ 0) (ξ : HE.Cl K) (h : ξ ∈ u) (hξ : ξ ^ l = 1)
-    (h1 : res u ξ h = 1) : ξ = 1 := by
-  have : NeZero l := ⟨hl.ne_zero⟩
-  obtain ⟨ω, hm, hω, hωb⟩ := prim u hl hlu
-  obtain ⟨i, hil, hi⟩ := hω.eq_pow_of_pow_eq_one hξ
-  subst hi
-  rw [resPow u ω hm i] at h1
-  have hd : l ∣ i := (hωb.pow_eq_one_iff_dvd i).mp h1
-  rw [Nat.eq_zero_of_dvd_of_lt hd hil, pow_zero]
-
-theorem liftE (hl : l.Prime) (hlu : (l : ClosureResidueField u) ≠ 0) {E : Type} [Field E] [Algebra (ClosureResidueField u) E]
-    (ζ : E) (hζ : ζ ^ l = 1) :
-    ∃ ξ : HE.Cl K, ∃ h : ξ ∈ u, ξ ^ l = 1 ∧ algebraMap (ClosureResidueField u) E (res u ξ h) = ζ := by
-  have : NeZero l := ⟨hl.ne_zero⟩
-  obtain ⟨ω, hm, hω, hωb⟩ := prim u hl hlu
-  have hE := hωb.map_of_injective (algebraMap (ClosureResidueField u) E).injective
-  obtain ⟨i, -, hi⟩ := hE.eq_pow_of_pow_eq_one hζ
-  refine ⟨ω ^ i, u.pow_mem hm i, ?_, ?_⟩
-  · rw [← pow_mul, mul_comm, pow_mul, hω.pow_eq_one, one_pow]
-  · rw [resPow u ω hm i, map_pow, hi]
 
 end RootLiftingAlongResidue
 end G

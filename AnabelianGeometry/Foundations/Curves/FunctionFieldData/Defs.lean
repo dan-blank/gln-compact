@@ -80,43 +80,7 @@ def Good (n0 : ℕ) (x0 : Fin X.t → ℕ) : Prop :=
     ∀ u : X.K, v.valuation (X.hpow x0 ^ (X.q - 1) / u ^ (X.q ^ n0 - 1)) ≠ 1) ∧
   x0 X.ist < X.q ^ n0 - 1
 
-def LevelThetaFixedPoints (n0 : ℕ) (x0 : Fin X.t → ℕ) : Set X.A := {et | X.ThetaOperator₂ n0 x0 (x0 X.ist) et = et}
-
-def NN (n0 : ℕ) (x0 : Fin X.t → ℕ) : Set X.A :=
-  X.LevelThetaFixedPoints n0 x0 ∩ (Submodule.span X.Wk {z | ∃ et ∈ X.LevelThetaFixedPoints n0 x0, ∃ u u' : List (Fin X.t → ℕ),
-    (∀ d ∈ u, ∀ j, d j < X.q) ∧ u.Perm u' ∧
-    z = PsiSemilinearData.PsiWordAction X.Dt X.H u et - PsiSemilinearData.PsiWordAction X.Dt X.H u' et} : Set X.A)
-
-def galoisSumAction {n : ℕ} (i : X.DeP → Fin n → X.Wk) (a : X.A) : Fin n → X.A :=
-  fun c => ∑ᶠ de : X.DeP, X.act de a * algebraMap X.Wk X.A (i de c)
-
-def NzP (D : Polynomial X.Wk) : Prop := ∃ j, IsUnit (D.coeff j)
-
 def EvalAtCoordinate (D : Polynomial X.Wk) : X.A := (D.map (algebraMap X.Wk X.A)).eval X.Dt.y
-
-def LevelSubmoduleStatement : Prop :=
-  ∀ X : FrobeniusLevelData, X.IsFrobeniusLevelData → ∀ n0 x0, X.Good n0 x0 → ∀ n : ℕ, 1 ≤ n →
-  ∀ E' : Submodule X.Wk (Fin n → X.A), (∀ m ∈ E', ∀ c, m c ∈ X.LevelThetaFixedPoints n0 x0) →
-    (∀ l : List ℕ, (∀ i ∈ l, i < X.q ^ n0) → ∀ m ∈ E',
-      (fun c => X.ThetaOperator₂ n0 x0 (x0 X.ist) (l.foldr (fun i a => X.ThetaOperator₂ n0 x0 i a) (m c))) ∈ E') →
-  ∃ Is : Set (X.DeP → Fin n → X.Wk),
-    (∀ i ∈ Is, ∀ et ∈ X.NN n0 x0, X.galoisSumAction i et ∈ E') ∧
-    ∀ m ∈ E', ∃ D : Polynomial X.Wk, X.NzP D ∧
-      (fun c => X.EvalAtCoordinate D * m c) ∈ AddSubmonoid.closure {z | ∃ i ∈ Is, ∃ a, z = X.galoisSumAction i a}
-
-def StableSubmoduleGeneration : Prop :=
-  ∀ X : FrobeniusLevelData, X.IsFrobeniusLevelData → ∀ n0 x0, X.Good n0 x0 → ∀ n : ℕ, 1 ≤ n →
-  ∀ M : Submodule X.Wk (Fin n → X.A), (∀ m ∈ M, (fun c => X.Dt.y * m c) ∈ M) →
-    (∀ m ∈ M, (fun c => X.ThetaOperator₂ n0 x0 0 (m c)) ∈ M) →
-    ∀ m ∈ M, ∃ D : Polynomial X.Wk, X.NzP D ∧
-      (fun c => X.EvalAtCoordinate D * m c) ∈ AddSubmonoid.closure {z | ∃ i : X.DeP → Fin n → X.Wk,
-        (∀ a, ∃ D' : Polynomial X.Wk, X.NzP D' ∧ (fun c => X.EvalAtCoordinate D' * X.galoisSumAction i a c) ∈ M) ∧
-        ∃ a, z = X.galoisSumAction i a}
-
-def FiniteThetaAbsorption : Prop :=
-  ∀ X : FrobeniusLevelData, X.IsFrobeniusLevelData → ∀ n0 x0, X.Good n0 x0 → ∃ La : Finset X.A, ∀ D : Polynomial X.Wk, X.NzP D →
-    X.NN n0 x0 ⊆ (Submodule.span X.Wk {z | ∃ (N j : ℕ) (l : X.A), l ∈ La ∧
-      z = (X.ThetaOperator₂ n0 x0 0)^[N] (X.EvalAtCoordinate D * X.Dt.y ^ j * l)} : Set X.A)
 
 end FrobeniusLevelData
 end Hzk

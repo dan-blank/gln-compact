@@ -27,20 +27,6 @@ theorem cardinalMk_padicAlgCl (q : ℕ) [Fact q.Prime] : #(PadicAlgCl q) = 𝔠 
   · exact (continuum_le_cardinal_of_nontriviallyNormedField ℚ_[q]).trans
       (Cardinal.mk_le_of_injective (algebraMap ℚ_[q] (PadicAlgCl q)).injective)
 
-theorem V0_holds : V0 := by
-  intro l p _ hp
-  have : Fact p.Prime := ⟨hp⟩
-  have hc : #(EllAdicAlgClosure l) = #(PadicAlgCl p) := by
-    rw [show EllAdicAlgClosure l = PadicAlgCl l from rfl, cardinalMk_padicAlgCl, cardinalMk_padicAlgCl]
-  have hK : ℵ₀ < #(EllAdicAlgClosure l) := by
-    rw [show EllAdicAlgClosure l = PadicAlgCl l from rfl, cardinalMk_padicAlgCl]; exact Cardinal.aleph0_lt_continuum
-  obtain ⟨e⟩ := IsAlgClosed.ringEquiv_of_equiv_of_charZero hK (Cardinal.eq.1 hc)
-  refine ⟨(Valued.v : Valuation (PadicAlgCl p) NNReal).comap e.toRingHom, ?_⟩
-  rw [Valuation.comap_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, map_natCast,
-    PadicAlgCl.valuation_p]
-  rw [one_div]
-  exact inv_lt_one_of_one_lt₀ (by exact_mod_cast hp.one_lt)
-
 end FunctionFieldLFunctionRoots
 end G
 end PadicSections

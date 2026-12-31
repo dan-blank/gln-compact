@@ -46,10 +46,6 @@ theorem cpt_add {x y : (n : ℕ) → ZMod n} (hx : Cpt x) (hy : Cpt y) : Cpt (fu
   intro a b hb hab
   rw [ZMod.cast_add hab, hx a b hb hab, hy a b hb hab]
 
-theorem cpt_natCast (d : ℕ) : Cpt (fun n => (d : ZMod n)) := by
-  intro a b _ hab
-  exact ZMod.cast_natCast hab d
-
 theorem cpt_neg_natCast (d : ℕ) : Cpt (fun n => -(d : ZMod n)) := by
   intro a b _ hab
   exact cast_neg_natCast hab d
@@ -65,27 +61,11 @@ theorem shift_mem (hq : 1 ≤ q) {x : (n : ℕ) → ZMod n} (hx : Cpt x)
   unfold PowModPowSubOne at this
   rw [this]; unfold PowModPowSubOne; ring
 
-theorem pow_mul_mem_Sp (hq : 1 ≤ q) (d : ℕ)
-    {f : ι → (n : ℕ) → ZMod (q ^ n - 1)} (hf : f ∈ SparseExponentFamilies q ι) :
-    (fun w n => (q : ZMod (q ^ n - 1)) ^ d * f w n) ∈ SparseExponentFamilies q ι := by
-  have := shift_mem hq (cpt_natCast d) hf
-  refine congr_mem (fun n _ w => ?_) this
-  simp only [QP_natCast_eq_pow hq]
-
 theorem mul_int_mem (k : ℤ) {f : ι → (n : ℕ) → ZMod (q ^ n - 1)} (hf : f ∈ SparseExponentFamilies q ι) :
     (fun w n => (k : ZMod (q ^ n - 1)) * f w n) ∈ SparseExponentFamilies q ι := by
   have := AddSubgroup.zsmul_mem _ hf k
   refine congr_mem (fun n _ w => ?_) this
   simp [zsmul_eq_mul]
-
-theorem single_mem {r : ℕ} (i0 : Fin r) {g : Fin 3 → (n : ℕ) → ZMod (q ^ n - 1)}
-    (hg : g ∈ SparseExponentFamilies q (Fin 3)) :
-    (fun (x : Fin r × Fin 3) n => if x.1 = i0 then g x.2 n else 0) ∈ SparseExponentFamilies q (Fin r × Fin 3) := by
-  obtain ⟨M, c, mu, hm, e⟩ := hg
-  refine ⟨M, fun m x => if x.1 = i0 then c m x.2 else 0, mu, hm, fun n hn x => ?_⟩
-  by_cases h : x.1 = i0
-  · simp only [h, if_true, e n hn x.2]
-  · simp [h]
 
 end SparseExponentFamily
 end G

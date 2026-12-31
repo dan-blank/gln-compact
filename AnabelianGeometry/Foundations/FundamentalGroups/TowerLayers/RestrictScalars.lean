@@ -13,10 +13,6 @@ def restrictScalarsIntermediateField (E : IntermediateField K A)
     (hLK : ∀ y : L, algebraMap K A (algebraMap L K y) = algebraMap L A y) : IntermediateField L A :=
   E.toSubfield.toIntermediateField (fun c => by rw [← hLK]; exact E.algebraMap_mem _)
 
-theorem restrictScalarsIntermediateField_mem (E : IntermediateField K A)
-    (hLK : ∀ y : L, algebraMap K A (algebraMap L K y) = algebraMap L A y) (x : A) :
-    x ∈ restrictScalarsIntermediateField E hLK ↔ x ∈ E := Iff.rfl
-
 theorem finite_separable_restrictScalarsField (E : IntermediateField K A) [FiniteDimensional K E] [Algebra.IsSeparable K E]
     (hLK : ∀ y : L, algebraMap K A (algebraMap L K y) = algebraMap L A y)
     (F : IntermediateField L A) [FiniteDimensional L F] [Algebra.IsSeparable L F]

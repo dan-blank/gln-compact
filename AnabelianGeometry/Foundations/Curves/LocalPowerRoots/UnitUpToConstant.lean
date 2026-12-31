@@ -11,11 +11,6 @@ open ArtinSchreierPicard (Val)
 section
 variable {k L : Type} [Field k] [Field L] [Algebra k L]
 
-theorem mem_place_of_val_one {W : HPlace k L} {a : L} (h : Val W a 1) : a ∈ W.1 := by
-  have h1 : a - 1 ∈ W.1 := (W.1.valuation_le_one_iff _).1 (by
-    have := h.le; simpa [PadicSections.V.IsValueAtPlace] using this)
-  simpa using W.1.add_mem _ _ h1 (W.1.one_mem)
-
 theorem valuation_eq_one_of_val_one {W : HPlace k L} {a : L} (h : Val W a 1) : W.1.valuation a = 1 := by
   have h1 : W.1.valuation (a - 1) < 1 := by simpa [PadicSections.V.IsValueAtPlace] using h
   have : a = 1 + (a - 1) := by ring
@@ -168,17 +163,6 @@ theorem eq_of_val_algebraMap {W : HPlace k L} {c e : k} (h : Val W (algebraMap k
   have h1 : W.1.valuation (algebraMap k L c - algebraMap k L e) < 1 := h
   rw [← map_sub, PadicSections.G.LocalCurveModels.valuation_algebraMap_eq_one_of_const_mem W.1 W.2.1 (sub_ne_zero.2 hne)] at h1
   exact lt_irrefl _ h1
-
-theorem val_place_unique₂ {W : HPlace k L} {a : L} {e e' : k} (h : Val W a e) (h' : Val W a e') :
-    e = e' := by
-  by_contra hne
-  have h1 : W.1.valuation (a - algebraMap k L e) < 1 := h
-  have h2 : W.1.valuation (a - algebraMap k L e') < 1 := h'
-  have : algebraMap k L (e' - e) = (a - algebraMap k L e) - (a - algebraMap k L e') := by
-    rw [map_sub]; ring
-  have h3 := lt_of_le_of_lt (Valuation.map_sub _ _ _) (max_lt h1 h2)
-  rw [← this, PadicSections.G.LocalCurveModels.valuation_algebraMap_eq_one_of_const_mem W.1 W.2.1 (sub_ne_zero.2 (Ne.symm hne))] at h3
-  exact lt_irrefl _ h3
 
 end
 

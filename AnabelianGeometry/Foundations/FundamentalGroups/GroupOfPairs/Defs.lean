@@ -1,6 +1,7 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Assembly.Sections.ExistenceByBaseChange
-import AnabelianGeometry.Foundations.FundamentalGroups.VirtualCurves.TowerUniqueness
+import AnabelianGeometry.Foundations.FundamentalGroups.FrobeniusUniqueness.FrobeniusDensity
+import AnabelianGeometry.Foundations.FundamentalGroups.OpenSubgroupField.Density
+import AnabelianGeometry.Foundations.Statements.Sections.GenusZero
 import AnabelianGeometry.Foundations.Families.CurveModels.PositiveGenusReduction
 
 noncomputable section
@@ -44,24 +45,6 @@ instance towerPairGroup_topologicalSpace : TopologicalSpace (TowerAutPairGroup l
 def towerPairProj : TowerAutPairGroup l a →* HE.GK K := (MonoidHom.fst _ _).comp (TowerAutPairSubgroup l a).subtype
 
 variable {l a}
-
-def towerPairSection (s : HE.GK K → (MarkedLineTower l a ≃+* MarkedLineTower l a)) (hm : ∀ g₁ g₂ x, s (g₁ * g₂) x = s g₁ (s g₂ x))
-    (hF : ∀ g, FixesLineCoordinate l a (s g)) (hc : ∀ g (x : HE.Cl K), s g (cM l a x) = cM l a (g x)) :
-    HE.GK K →* TowerAutPairGroup l a where
-  toFun g := ⟨(g, s g), hF g, hc g⟩
-  map_one' := by
-    apply Subtype.ext
-    refine Prod.ext rfl (RingEquiv.ext fun x => ?_)
-    have h := hm 1 1 x
-    rw [mul_one] at h
-    exact (s 1).injective h.symm
-  map_mul' g₁ g₂ := by
-    apply Subtype.ext
-    exact Prod.ext rfl (RingEquiv.ext fun x => hm g₁ g₂ x)
-
-theorem towerPairSection_pi (s : HE.GK K → (MarkedLineTower l a ≃+* MarkedLineTower l a)) (hm : ∀ g₁ g₂ x, s (g₁ * g₂) x = s g₁ (s g₂ x))
-    (hF : ∀ g, FixesLineCoordinate l a (s g)) (hc : ∀ g (x : HE.Cl K), s g (cM l a x) = cM l a (g x)) (g : HE.GK K) :
-    towerPairProj l a (towerPairSection s hm hF hc g) = g := rfl
 
 end E0
 

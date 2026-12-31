@@ -38,23 +38,6 @@ theorem uniq (hLD : PlaceDivisorFirstStatement) (p : ℕ) (K k Ω : Type) [Field
     neg_smul, Finset.sum_neg_distrib] at h1
   exact eq_of_add_neg_eq_zero h1 |>.trans rfl
 
-theorem coef_mem (hLD : PlaceDivisorFirstStatement) (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k]
-    [Algebra k Ω] [Algebra K Ω] [IsScalarTower K k Ω] (hp : p.Prime) (hU : IsUniversalDomain p K k Ω) (C : Cv K Ω)
-    (hC : C.IsCurveModel) (L : IntermediateField K Ω) {n : ℕ} (h : Fin n → C.F) (hli : LinearIndependent Ω h)
-    (hh : ∀ q, h q ∈ C.FunctionSubfieldOver L) (η : Fin n → Ω) (x : C.F) (hx : x ∈ C.FunctionSubfieldOver L) (he : ∑ q, η q • h q = x) :
-    ∀ q, η q ∈ L := by
-  obtain ⟨π, hπ⟩ := proj L
-  have h1 := uniq hLD p K k Ω hp hU C hC L π η h ![1] ![x] hh (fun i => by fin_cases i; simpa using hx)
-    (by simpa using he)
-  simp only [Fin.sum_univ_one, Matrix.cons_val_zero, hπ, IntermediateField.coe_one, one_smul] at h1
-  rw [← he] at h1
-  have h2 : ∑ q, (((π (η q) : L) : Ω) - η q) • h q = 0 := by
-    simp only [sub_smul, Finset.sum_sub_distrib]; rw [h1, sub_self]
-  intro q
-  have := Fintype.linearIndependent_iff.1 hli _ h2 q
-  have e : η q = ((π (η q) : L) : Ω) := (sub_eq_zero.1 this).symm
-  rw [e]; exact (π (η q)).2
-
 end ProjectionCoefficientMembership
 
 end PadicSections.G.Mv

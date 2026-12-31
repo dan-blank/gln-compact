@@ -66,15 +66,6 @@ structure IntegralClosureTable (L FL : Type u) [Field L] [Field FL] [Algebra L F
   full : ∀ f : FL, IsIntegral (Algebra.adjoin L ({x} : Set FL)) f →
     f ∈ Submodule.span L (Set.range fun a : ℕ × Fin (m + 1) => x ^ a.1 * om a.2)
 
-def IntegralClosureTableExists : Prop :=
-  ∀ (L : Type u) [Field L] [NumberField L] (FL : Type u) [Field FL] [Algebra L FL],
-    IsFunField L FL → (∃ V : HPlace L FL, V.deg = 1) → Nonempty (IntegralClosureTable L FL)
-
-def NormalityCertificateExists : Prop :=
-  ∀ (L : Type u) [Field L] [NumberField L] (FL : Type u) [Field FL] [Algebra L FL],
-    IsFunField L FL → ∀ t : IntegralClosureTable L FL, ∃ C : NormalityCertificate L t.m,
-      CertificatePolyIdentities t.c C ∧ CertificateElementIdentities (algebraMap L FL) t.x t.om C
-
 def TableMonomialsSpan : Prop :=
   ∀ (R : Type*) [CommRing R] (m : ℕ) (c : Fin (m + 1) → Fin (m + 1) → Fin (m + 1) → Polynomial R),
     Submodule.span R (Set.range (MulTableMonomial R m c)) = ⊤

@@ -32,9 +32,5 @@ theorem classLifting_of_pointLifting (hPt : PrincipalReductionPointLifting) : Pr
     rw [this]
     exact (Prin _ Fb).zero_mem
 
-theorem equalChar_lifting_of_point_lifting (hDisc : Api_Disc5G.{0}) (hRU : Api_RedUnit5G.{0})
-    (hPt : PrincipalReductionPointLifting) : DivisibleDivisorFunctionLifting :=
-  equalChar_lifting_of_class_lifting hDisc hRU (classLifting_of_pointLifting hPt)
-
 end G
 end PadicSections

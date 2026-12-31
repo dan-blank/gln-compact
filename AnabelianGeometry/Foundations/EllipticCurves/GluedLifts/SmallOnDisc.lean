@@ -16,17 +16,6 @@ theorem co_eq {x y : K} (h : ∀ j n, L.co x j n = L.co y j n) : x = y := by
     rw [map_sub, Pi.sub_apply, Pi.sub_apply, h j n, sub_self, norm_zero]
   exact sub_eq_zero.1 (norm_le_zero_iff.1 h0)
 
-theorem co_mul {x y a c : K} {j : Fin (r + 1)} (hx : L.co x j = L.co a j) (hy : L.co y j = L.co c j) (n : ℤ) :
-    L.co (x * y) j n = L.co (a * c) j n := by
-  have h1 := L.mu x y j n
-  have h2 := L.mu a c j n
-  rw [hx, hy] at h1
-  exact h1.unique h2
-
-theorem co_of {f : LaurentCoefficientFamily r S} (hf : ∃ x, L.co x = f) : L.co (L.of f) = f := by
-  unfold Lr.of
-  exact Classical.epsilon_spec (p := fun x => L.co x = f) hf
-
 end L
 
 section Sm
@@ -65,9 +54,6 @@ theorem smallOnDisc_const {j : Fin (r + 1)} {s : S} {δ : ℝ} (hδ : 0 ≤ δ) 
   rw [L.cs]; split_ifs
   · exact hs
   · rw [norm_zero]; exact hδ
-
-theorem smallOnDisc_of_coeff_eq {j : Fin (r + 1)} {z z' : K} {δ : ℝ} (h : IsSmallOnDisc₂ L j z δ) (he : L.co z j = L.co z' j) : IsSmallOnDisc₂ L j z' δ := fun n => by
-  rw [← he]; exact h n
 
 end Sm
 

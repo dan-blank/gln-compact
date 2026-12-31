@@ -27,9 +27,6 @@ def FrobeniusRootField₄ (Ls : IntermediateField K Ω) (q : ℕ) (hq : q ≠ 0)
   inv_mem' x hx := by
     simp only [Set.mem_ofPred_eq, inv_pow] at *; exact inv_mem hx
 
-theorem mem_Lq {Ls : IntermediateField K Ω} {q : ℕ} {hq : q ≠ 0} {hadd} {a : Ω} :
-    a ∈ FrobeniusRootField₄ Ls q hq hadd ↔ a ^ q ∈ Ls := Iff.rfl
-
 end
 
 theorem s12 : JacobianConstructionTwelfthClause := by

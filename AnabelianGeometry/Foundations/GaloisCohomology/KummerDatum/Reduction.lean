@@ -18,11 +18,6 @@ def IsTwistedKummerValue {K : Type} [Field K] (p l : ℕ) (D : HE.Datum K) (io :
             (HE.mapCoefficients₂ D (si' ∘ io) P).eval y / (HE.mapCoefficients₂ D (si' ∘ io) Q).eval y →
           ch m' b (P.eval t / Q.eval t) g ^ C = si (g w / w) ^ C
 
-theorem isTwistedKummerValue_iff {K : Type} [Field K] (p l : ℕ) (D : HE.Datum K) (io : D.Om → HE.Cl K)
-    (ch : ℕ → ℕ → D.Om → HE.GK K → HE.Cl K) (t : D.Om) :
-    HE.GOut p l D io ch t ↔ ∃ (y : HE.Cl K) (si si' : HE.Cl K → HE.Cl K),
-      y ∉ HE.kSet (K := K) p ∧ HE.IsInverseConstantAutPair p si si' ∧ IsTwistedKummerValue p l D io ch t y si si' := Iff.rfl
-
 def DifferByFrobeniusPowerOnRootsOfUnity {K : Type} [Field K] (p l : ℕ) (si si₀ : HE.Cl K → HE.Cl K) : Prop :=
   ∃ k : ℕ, (∀ x : HE.Cl K, (∃ j : ℕ, x ^ (l ^ j) = 1) → si x = si₀ (x ^ (p ^ k))) ∨
     (∀ x : HE.Cl K, (∃ j : ℕ, x ^ (l ^ j) = 1) → si₀ x = si (x ^ (p ^ k)))

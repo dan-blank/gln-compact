@@ -115,16 +115,4 @@ theorem extendByLimits_eq {S : Set ℂ_[l]} {f : ℂ_[l] → ℂ_[l]} (A : ℝ) 
     (h : isLimitAlong S f x r) : extendByLimits S f x = r :=
   isLimitAlong_uniq hx (extendByLimits_spec A hA hf hx) h
 
-theorem isLimitAlong_pt {S : Set ℂ_[l]} {f : ℂ_[l] → ℂ_[l]} (A : ℝ) (hA : 0 ≤ A)
-    (hf : ∀ u ∈ S, ∀ v ∈ S, ‖f u - f v‖ ≤ A * ‖u - v‖) {x : ℂ_[l]} (hxS : x ∈ S) :
-    isLimitAlong S f x (f x) := by
-  intro ε hε
-  refine ⟨ε / (A + 1), by positivity, fun s hs hxs => ?_⟩
-  calc ‖f x - f s‖ ≤ A * ‖x - s‖ := hf _ hxS _ hs
-    _ ≤ A * (ε / (A + 1)) := mul_le_mul_of_nonneg_left hxs.le hA
-    _ < ε := by
-        rw [show A * (ε / (A + 1)) = ε * (A / (A + 1)) by ring]
-        have : A / (A + 1) < 1 := by rw [div_lt_one (by linarith)]; linarith
-        nlinarith
-
 end PadicSections.G.SectionDatumSenTheory

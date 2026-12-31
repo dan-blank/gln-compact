@@ -38,18 +38,6 @@ def KummerKernelLayerCyclicCover : Prop :=
       haveI := isScalarTower_fixedLayer_inclusion h1
       IsFunField k (towerLayerField H₁) ∧ Nonempty (PadicSections.K.ClPerf_Cov k (towerLayerField H) (towerLayerField H₁) l f0)
 
-def KummerTransferEqNormCharacter : Prop :=
-  ∀ (k L A : Type) [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A] (l : ℕ)
-    (S : Set (HPlace k L)), twTowHyp k L A l S → ∀ z : ℕ → k, twRoots k l z →
-    ∀ H : Subgroup (towerGaloisGroup₂ k L A l S), IsOpen (H : Set (towerGaloisGroup₂ k L A l S)) →
-    ∀ (H₁ : Subgroup (towerGaloisGroup₂ k L A l S)) (h1 : H₁ ≤ H), (H₁.subgroupOf H).Normal →
-    ∀ hfi : (H₁.subgroupOf H).FiniteIndex,
-      letI := fixedLayerInclusionAlgebra h1
-      ∀ (h : towerLayerField H₁), (∃ y : twT k L A l S, y ^ l = (h : twT k L A l S)) →
-      ∀ χ : H₁ →* Multiplicative (ZMod l), isKummerCharacterOf z H₁ h χ →
-      ∀ n : towerLayerField H, algebraMap (towerLayerField H) (towerLayerField H₁) n = PadicSections.K.ConjugateProduct (towerLayerField H) h →
-        isKummerCharacterOf z H n (letI := hfi; UnramifiedCharacterTransfer.cor h1 χ)
-
 def CyclicCoverNormDivisorPairing : Prop :=
   ∀ (k F F' : Type) [Field k] [IsAlgClosed k] [Field F] [Field F'] [Algebra k F] [Algebra k F']
     [Algebra F F'] [IsScalarTower k F F'] (l : ℕ) (f0 : F) (D0 : DegreeZeroDivisors k F)

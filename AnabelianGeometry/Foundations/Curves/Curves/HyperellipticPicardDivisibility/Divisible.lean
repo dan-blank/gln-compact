@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.Curves.HyperellipticPicardDivisibility.ContinuumStatements
+import AnabelianGeometry.Foundations.Curves.Curves.Hyperelliptic.Defs
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ResiduesAndForms.Foundations.Residues.Values
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.FunctionFieldTheorems
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProPCurveGroup.DivisorClasses.Main
@@ -123,52 +123,6 @@ theorem divisible_of_divisible_prime {A : Type} [AddCommGroup A] (hp : ∀ p : �
     obtain ⟨y, hy⟩ := iha ha x
     obtain ⟨z, hz⟩ := ihb hb y
     exact ⟨z, by rw [← smul_smul, hz, hy]⟩
-
-theorem finiteDimensional_ratFunc_hyperelliptic {K F : Type} [Field K] [Field F] [Algebra K F] [Algebra (RatFunc K) F]
-    [IsScalarTower K (RatFunc K) F] {f : K[X]} (C : PadicSections.K.KCurve K F f)
-    (hψ : ∀ q : K[X], algebraMap (RatFunc K) F (algebraMap K[X] (RatFunc K) q) =
-      Polynomial.aeval C.x q) : FiniteDimensional (RatFunc K) F := by
-  have hy : IsIntegral (RatFunc K) C.y := by
-    refine IsIntegral.of_pow two_pos ?_
-    rw [C.eq, ← hψ f]
-    exact isIntegral_algebraMap
-  have hx : C.x = algebraMap (RatFunc K) F RatFunc.X := by
-    rw [← RatFunc.algebraMap_X, hψ, Polynomial.aeval_X]
-  let L : IntermediateField (RatFunc K) F := IntermediateField.adjoin (RatFunc K) ({C.y} : Set F)
-  have hxL : C.x ∈ L := by rw [hx]; exact L.algebraMap_mem RatFunc.X
-  have hyL : C.y ∈ L := IntermediateField.mem_adjoin_simple_self (RatFunc K) C.y
-  have htop : L = ⊤ := by
-    rw [eq_top_iff]
-    intro z _
-    have hle : IntermediateField.adjoin K ({C.x, C.y} : Set F) ≤ L.restrictScalars K := by
-      rw [IntermediateField.adjoin_le_iff]
-      intro w hw
-      rcases hw with hw | hw
-      · rw [hw]; exact (IntermediateField.mem_restrictScalars K).2 hxL
-      · rw [Set.mem_singleton_iff.1 hw]; exact (IntermediateField.mem_restrictScalars K).2 hyL
-    have hz : z ∈ IntermediateField.adjoin K ({C.x, C.y} : Set F) := by
-      rw [C.gen]; exact IntermediateField.mem_top
-    exact (IntermediateField.mem_restrictScalars K).1 (hle hz)
-  have hfd := IntermediateField.adjoin.finiteDimensional hy
-  have htf : FiniteDimensional (RatFunc K) (⊤ : IntermediateField (RatFunc K) F) := htop ▸ hfd
-  exact IntermediateField.topEquiv.toLinearEquiv.finiteDimensional
-
-theorem hyperellipticPicZeroDivisible_clean : PadicSections.K.HyperellipticPicZeroDivisible := by
-  intro K F _ _ _ _ _ f g C _ _ _ n hn
-  have hinj : Function.Injective (Polynomial.aeval C.x : K[X] →ₐ[K] F) :=
-    transcendental_iff_injective.mp C.tr
-  have hnz := nonZeroDivisors_le_comap_nonZeroDivisors_of_injective _ hinj
-  obtain ⟨ψ, hψ0⟩ : ∃ ψ : RatFunc K →ₐ[K] F, ∀ q : K[X],
-      ψ (algebraMap K[X] (RatFunc K) q) = Polynomial.aeval C.x q := by
-    refine ⟨RatFunc.liftAlgHom (Polynomial.aeval C.x) hnz, fun q => ?_⟩
-    have h1 := RatFunc.liftAlgHom_apply_div (Polynomial.aeval C.x) hnz q 1
-    rwa [map_one, div_one, map_one, div_one] at h1
-  letI : Algebra (RatFunc K) F := ψ.toRingHom.toAlgebra
-  have hT : IsScalarTower K (RatFunc K) F :=
-    IsScalarTower.of_algebraMap_eq (R := K) (S := RatFunc K) (A := F)
-      fun c => (ψ.commutes c).symm
-  have hfd : FiniteDimensional (RatFunc K) F := finiteDimensional_ratFunc_hyperelliptic C hψ0
-  exact divisible_of_divisible_prime (fun p hp a => exists_prime_smul_eq_pic0 p hp a) n hn
 
 end K
 end PadicSections

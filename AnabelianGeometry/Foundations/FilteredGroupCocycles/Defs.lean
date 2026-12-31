@@ -83,8 +83,6 @@ variable {p : ℕ} {L : Type u} [AddCommGroup L] [Module (ZMod p) L] {Λ : LinDa
 
 def d (s : Shadow Λ G) (g : G) (f : L) : L := s.A g f + Λ.ad (s.u g) f
 
-def Test (s : Shadow Λ G) (g : G) : Prop := s.u g ≠ 0 ∧ s.a g ≠ 0
-
 def Acts (s : Shadow Λ G) {F : Type v'} [Group F] {w : ℕ} (Φ : Filt Λ F w)
     (α : G →* MulAut F) (v : ℕ) : Prop :=
   ∀ g m, ∀ f ∈ Φ.S m, dev α g f ∈ Φ.S (m + v) ∧ Φ.σ (m + v) (dev α g f) = s.d g (Φ.σ m f)
@@ -108,29 +106,5 @@ structure Fine {p : ℕ} {L : Type u} [AddCommGroup L] [Module (ZMod p) L] {Λ :
   fine : ∀ g, ∃ n : ℕ, (n : ZMod p) = s.a g ∧
     dev α g (e g) * (e g ^ (n * p ^ v))⁻¹ ∈ Φ.S (2 * v + r - 1) ∧
     Φ.σ (2 * v + r - 1) (dev α g (e g) * (e g ^ (n * p ^ v))⁻¹) = b g • D (s.u g)
-
-def AddModSq (p : ℕ) (c : FreeAlgebra ℤ Bool) : Prop :=
-  ∀ (R : Type) [Ring R], ((p : R) ^ 2 = 0) → ∀ s t : Bool → R, (∀ i j, Commute (s i) (t j)) →
-    FreeAlgebra.lift ℤ (s + t) c = FreeAlgebra.lift ℤ s c + FreeAlgebra.lift ℤ t c
-
-structure WordData (p : ℕ) (A : Type u) [Ring A] [Algebra (ZMod p) A] (X : Type) where
-  l : X → A
-  N : Set (List X)
-  B : Module.Basis N (ZMod p) A
-  B_apply : ∀ m : N, B m = (m.1.map l).prod
-  x : Bool → X
-  x_inj : Function.Injective x
-  nil_mem : [] ∈ N
-  cons_mem : ∀ i, ∀ m ∈ N, x i :: m ∈ N
-  concat_mem : ∀ i, ∀ m ∈ N, m ++ [x i] ∈ N
-  pr : ℕ → A →ₗ[ZMod p] A
-  proj_basis₂ : ∀ n (m : N), pr n (B m) = if m.1.length = n then B m else 0
-  Lie : Submodule (ZMod p) A
-  proj_mem₂ : ∀ n, ∀ f ∈ Lie, pr n f ∈ Lie
-  wordProjZeroOfMemLie : ∀ f ∈ Lie, pr 0 f = 0
-  x_mem : ∀ i, l (x i) ∈ Lie
-  lift : ∀ n, ∀ f ∈ Lie, pr n f = f →
-    (∃ c : FreeAlgebra ℤ Bool, f = FreeAlgebra.lift ℤ (fun i => l (x i)) c) →
-    ∃ c : FreeAlgebra ℤ Bool, AddModSq p c ∧ f = FreeAlgebra.lift ℤ (fun i => l (x i)) c
 
 end PadicSections

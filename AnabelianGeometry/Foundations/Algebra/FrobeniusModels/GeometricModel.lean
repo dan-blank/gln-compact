@@ -55,10 +55,6 @@ def Geo.toModel (G : Geo W p ι q) : Model W p (ι → Fin q) where
   L := fun κ => G.F κ (G.N κ)
   ps := G.Ps
 
-def GeoAx : Prop :=
-  ∀ (W : Type) [CommRing W] (p : W) (ι : Type) [Fintype ι] (q : ℕ) [NeZero q] (G : Geo W p ι q),
-    2 ≤ q → (∀ κ, IsArtinianRing (PowerQuotientRing W p κ)) → G.IsGeometricModel → G.toModel.IsNonemptyWordModel
-
 end HzMdG
 end G
 end PadicSections

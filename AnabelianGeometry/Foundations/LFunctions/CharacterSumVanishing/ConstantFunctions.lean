@@ -55,12 +55,6 @@ theorem isval_mul {W : HPlace kb F} {f g : F} {a b : kb} (ha : IsValueAtPlace W 
   · rw [map_mul]
     exact lt_of_le_of_lt (mul_le_of_le_one_left' hcA) hb
 
-theorem isValue_neg {W : HPlace kb F} {f : F} {a : kb} (ha : IsValueAtPlace W f a) :
-    IsValueAtPlace W (-f) (-a) := by
-  unfold IsValueAtPlace at *
-  have e : -f - algebraMap kb F (-a) = -(f - algebraMap kb F a) := by rw [map_neg]; ring
-  rw [e, Valuation.map_neg]; exact ha
-
 theorem isValue_sum {ι : Type*} (s : Finset ι) {W : HPlace kb F} (f : ι → F) (a : ι → kb)
     (h : ∀ i ∈ s, IsValueAtPlace W (f i) (a i)) : IsValueAtPlace W (∑ i ∈ s, f i) (∑ i ∈ s, a i) := by
   classical

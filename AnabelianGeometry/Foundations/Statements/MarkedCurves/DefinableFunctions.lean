@@ -47,15 +47,6 @@ def dfFn (F : Fam) (r : ℕ) : Set ((o : MarkedFamilyMember F) → F.L o.i) :=
 variable {p l n : ℕ} {K : Type} [Field K] {E : Type} [Group E] [TopologicalSpace E]
   [IsTopologicalGroup E] {π : E →* HE.GK K}
 
-def memberObject (F : MarkedFamilyData p l n π) (lv b : ℕ) (u : {u // Mem F u}) : MarkedFamilyMember (GenusZeroFamily F lv b) :=
-  ⟨u, 0, Fin.elim0, fun a => Fin.elim0 a, fun a => Fin.elim0 a⟩
-
-def resMem (F : MarkedFamilyData p l n π) (lv b : ℕ) : (MarkedFamilyMember (GenusZeroFamily F lv b) → (GenusZeroFamily F lv b).k) →+* ({u // Mem F u} → HE.Cl K) :=
-  RingHom.pi fun u => (kF (K := K) p).subtype.comp (Pi.evalRingHom (fun _ => (GenusZeroFamily F lv b).k) (memberObject F lv b u))
-
-def DFm (F : MarkedFamilyData p l n π) (m : ℕ) : Subring ({u // Mem F u} → HE.Cl K) :=
-  (definableFunctionRing (GenusZeroFamily F (m + 2) 1) 0).map (resMem F (m + 2) 1)
-
 end HR
 end G
 end PadicSections

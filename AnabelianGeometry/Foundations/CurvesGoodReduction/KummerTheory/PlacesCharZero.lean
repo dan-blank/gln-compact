@@ -1,5 +1,4 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.DivisorClasses.UniformizerExistence
 import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.DivisorClasses.PlacesDegreeOne
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.FunctionFields.Divisors
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.FunctionFields.PrincipalDivisors
@@ -88,12 +87,6 @@ end Cv
 
 variable {k F : Type} [Field k] [CharZero k] [Field F] [Algebra k F]
 
-theorem exists_isUnif_of_isFunField₅ (h : B.IsFunField k F) (V : B.HPlace k F) : ∃ t : F, B.IsUnif V t := by
-  let _ := RatFuncAlgebra₂ k F h
-  have _ := finiteDimensional_ratFuncAlgebra k F h
-  have _ := isScalarTower_ratFuncAlgebra k F h
-  exact B.Bridge_unif k F V
-
 theorem place_deg_eq_one_of_isAlgClosed₅ [IsAlgClosed k] (h : B.IsFunField k F) (V : B.HPlace k F) : V.deg = 1 := by
   let _ := RatFuncAlgebra₂ k F h
   have _ := finiteDimensional_ratFuncAlgebra k F h
@@ -109,32 +102,6 @@ theorem exists_isDivOf_of_isAlgClosed [IsAlgClosed k] (h : B.IsFunField k F) (f 
   refine ⟨Finsupp.ofSupportFinite (fun V : B.HPlace k F => AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch.ord V f) hfin, ?_⟩
   intro V t ht
   exact AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch.ord_spec V ((B.Bridge_isUnif_iff V t).1 ht) hf
-
-theorem mem_range_algebraMap_of_inL_zero [IsAlgClosed k] (h : B.IsFunField k F) (q : F) (hq : B.InL (0 : B.HDiv k F) q) :
-    q ∈ Set.range (algebraMap k F) := by
-  let _ := RatFuncAlgebra₂ k F h
-  have _ := finiteDimensional_ratFuncAlgebra k F h
-  have _ := isScalarTower_ratFuncAlgebra k F h
-  have hmem : ∀ V : B.HPlace k F, q ∈ V.1 := by
-    intro V
-    obtain ⟨t, ht⟩ := exists_isUnif_of_isFunField₅ h V
-    have := hq V t ht
-    rw [Finsupp.zero_apply, neg_zero, zpow_zero] at this
-    exact (V.1.valuation_le_one_iff q).1 this
-  by_cases ha : IsAlgebraic k q
-  · obtain ⟨c, hc⟩ := AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch.const_of_algebraic ha
-    exact ⟨c, hc.symm⟩
-  · exfalso
-    have ht : Transcendental k q := ha
-    obtain ⟨h1, h2⟩ := AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch.poleDivisorDegree_holds₂ (k := k) (F := F) q ht
-    have h0 : (∑ᶠ V : AbsoluteGrothendieck.ResiduesAndForms.C.Res.Place k F, max 0 (-AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch.ord V q)) = 0 := by
-      apply finsum_eq_zero_of_forall_eq_zero
-      intro V
-      have := (AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch.mem_iff_ord V q).1 (hmem V)
-      omega
-    rw [h0] at h2
-    have hpos := Module.finrank_pos (R := IntermediateField.adjoin k {q}) (M := F)
-    omega
 
 end V
 end PadicSections

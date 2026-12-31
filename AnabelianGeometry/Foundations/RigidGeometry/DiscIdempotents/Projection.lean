@@ -18,8 +18,6 @@ def RationalDiscIdempotent (j : Fin (r + 1)) : RationalSeriesSubring₂ S :=
       · simpa [h'] using (CoeffFieldSubring k).zero_mem
     · simpa [h] using (CoeffFieldSubring k).zero_mem⟩
 
-theorem coe_rationalDiscIdempotent (j : Fin (r + 1)) : (RationalDiscIdempotent S j).1 = DiscIdempotent S.C.toLr j := rfl
-
 theorem rationalDiscIdempotent_mul_self (j : Fin (r + 1)) : RationalDiscIdempotent S j * RationalDiscIdempotent S j = RationalDiscIdempotent S j :=
   Subtype.ext (discIdempotent_mul_self S.C.toLr j)
 
@@ -47,9 +45,6 @@ theorem proj_rationalDiscIdempotent : π (RationalDiscIdempotent S j) = 1 := by
     · subst h'; simp
     · simp [h']
   rwa [map_sub, map_one, sub_eq_zero] at h
-
-theorem proj_eq_iff_rationalDiscIdempotent_mul_eq (x y : RationalSeriesSubring₂ S) : π x = π y ↔ RationalDiscIdempotent S j * x = RationalDiscIdempotent S j * y := by
-  rw [← sub_eq_zero, ← map_sub, proj_eq_zero_iff_rationalDiscIdempotent_mul hπ, mul_sub, sub_eq_zero]
 
 end P
 end PadicSections.G.LocalCurveModels.Q

@@ -16,12 +16,8 @@ def AlgHomEqualizerField (φ ψ : ℂ_[l] →ₐ[ℚ_[l]] ℂ_[l]) : Intermediat
       have hx' : φ x = ψ x := hx
       rw [map_inv₀, map_inv₀, hx'] }
 
-theorem mem_algHomEqualizerField_iff {φ ψ : ℂ_[l] →ₐ[ℚ_[l]] ℂ_[l]} {x : ℂ_[l]} : x ∈ AlgHomEqualizerField φ ψ ↔ φ x = ψ x := Iff.rfl
-
 def IsometryAlgHom (hG0 : PadicSections.G.SectionDatumSenTheory.G0) (τ' : Au l) (hτ : Iso τ') : ℂ_[l] →ₐ[ℚ_[l]] ℂ_[l] :=
   { τ'.toRingHom with commutes' := fun a => ((hG0 l).2.2.1 τ' hτ).1 a }
-
-theorem isometryAlgHom_apply (hG0 : PadicSections.G.SectionDatumSenTheory.G0) (τ' : Au l) (hτ : Iso τ') (x : ℂ_[l]) : IsometryAlgHom hG0 τ' hτ x = τ' x := rfl
 
 theorem Gk_pow₂ {k : FinitePadicSubfield l} {Φ : Au l} (h : IsIsometryFixingField k Φ) (i : ℕ) : IsIsometryFixingField k (Φ ^ i) := by
   induction i with

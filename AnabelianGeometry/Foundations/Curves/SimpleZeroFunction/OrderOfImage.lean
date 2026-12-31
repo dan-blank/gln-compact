@@ -27,16 +27,6 @@ theorem push_comp {s u w : ConstantPreservingAut₃ Ω F} (hs : ∀ f, s.σ f = 
     apply s.σ.injective; rw [RingEquiv.apply_symm_apply, hs]; simp
   rw [this]
 
-theorem push_id {s : ConstantPreservingAut₃ Ω F} (hs : ∀ f, s.σ f = f) (V : HPlace Ω F) : HPlace.push s V = V := by
-  apply Subtype.ext; ext x
-  rw [mem_push]
-  have : s.σ.symm x = x := by apply s.σ.injective; rw [RingEquiv.apply_symm_apply, hs]
-  rw [this]
-
-theorem unif_val {V : HPlace Ω F} {t t' : F} (ht : IsUnif V t) (ht' : IsUnif V t') :
-    V.1.valuation t = V.1.valuation t' :=
-  le_antisymm (ht'.2 t ht.1) (ht.2 t' ht'.1)
-
 theorem stab {Q : HPlace Ω F} {f0 : F} {E0 : HDiv Ω F} (hu : ∀ V : HPlace Ω F, ∃ t, IsUnif V t)
     (hf : IsPrincipalDivisorOf f0 E0) (hQ : E0 Q < 0) (hV : ∀ V, V ≠ Q → 0 ≤ E0 V) (s : ConstantPreservingAut₃ Ω F) (hs : s.σ f0 = f0) :
     HPlace.push s Q = Q := by

@@ -85,10 +85,6 @@ def ordersOnPowerQuotient (hB : PadicSections.V.CurveBasicProperties.{0}) [IsAlg
   MonoidHom.toAdditiveLeft (QuotientGroup.lift (PowersInDivisibleUnits Sf n) (rU (hB k F hF).2.1 Sf n)
     (fun f hf => rU_eq_one_of_mem_Pw hB hF Sf n f hf))
 
-theorem rQ_mk_apply_eq_dv (hB : PadicSections.V.CurveBasicProperties.{0}) [IsAlgClosed k] (hF : IsFunField k F)
-    (Sf : Finset (HPlace k F)) (n : ℕ) (f : UnitsDivisorDivisibleOff Sf n) (V : Sf) :
-    ordersOnPowerQuotient hB hF Sf n (Additive.ofMul (f : UnitsDivisorDivisibleOff Sf n ⧸ PowersInDivisibleUnits Sf n)) V = ((dv Sf n f V : ℤ) : ZMod n) := rfl
-
 end SUnitsModPowers
 end G
 end PadicSections

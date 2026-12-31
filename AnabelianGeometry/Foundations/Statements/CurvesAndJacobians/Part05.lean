@@ -41,14 +41,6 @@ def Ktd : Prop :=
     ∃ (e'' : T.M → C.F) (c'' : C.CurvePlace₂ → T.M → Ωˣ), Kvc C T (π + π') a (D + D') e'' c'' ∧
       ∀ (V : C.CurvePlace₂) (y y' : T.M), π V = ZarhinThetaJacobians.cl T y → π' V = ZarhinThetaJacobians.cl T y' → c'' V (y + y') = c V y * c' V y'
 
-def Kte : Prop :=
-  ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
-    [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModel →
-  ∀ (h : ℕ) (T : ThetaVarietyData K Ω), T.IsThetaVariety p k h → ∀ π : C.CurvePlace₂ → ZarhinThetaJacobians.ThetaQuotientGroup T, Mor k C T π →
-  ∀ (a : T.M) (D : C.Dv) (e e₁ : T.M → C.F) (c c₁ : C.CurvePlace₂ → T.M → Ωˣ),
-    Kvc C T π a D e c → Kvc C T π a D e₁ c₁ →
-    ∃ κ : Ωˣ, ∀ (V : C.CurvePlace₂) (y : T.M), π V = ZarhinThetaJacobians.cl T y → c₁ V y = κ * c V y
-
 def Ktf : Prop :=
   ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
     [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModel →

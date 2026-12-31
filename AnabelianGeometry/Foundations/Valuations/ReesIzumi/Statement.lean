@@ -6,20 +6,6 @@ noncomputable section
 
 namespace PadicSections
 namespace G
-namespace MarkedProTwoPresentation
-
-open IsLocalRing
-
-def N5 : Prop := ∀ (R : Type) [CommRing R] [IsNoetherianRing R] [IsLocalRing R] [IsDomain R],
-  IsAdicComplete (maximalIdeal R) R → ∃ A B : ℕ, ∀ (f g : R) (a b : ℕ),
-    f * g ∈ maximalIdeal R ^ (A * (a + b) + B) → f ∈ maximalIdeal R ^ a ∨ g ∈ maximalIdeal R ^ b
-
-end MarkedProTwoPresentation
-end G
-end PadicSections
-
-namespace PadicSections
-namespace G
 namespace CharactersAndValuations
 
 open Classical Finset

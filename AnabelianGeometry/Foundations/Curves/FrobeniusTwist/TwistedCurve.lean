@@ -47,9 +47,6 @@ theorem mem_F₀ (y : (tw C τ).F) : y ∈ (tw C τ).F₀ ↔ (eT C τ).symm y �
   · intro h
     exact ⟨_, h, by simp⟩
 
-theorem lift_apply (σ : Ω ≃ₐ[k] Ω) (y : (tw C τ).F) :
-    ((tw C τ).lift σ).σ y = eT C τ ((C.lift σ).σ ((eT C τ).symm y)) := rfl
-
 theorem mem_twist_functionsOver_iff (L : IntermediateField k Ω) (hL : ∀ a, a ∈ L ↔ τ a ∈ L) (y : (tw C τ).F) :
     y ∈ (tw C τ).FunctionSubfieldOver L ↔ (eT C τ).symm y ∈ C.FunctionSubfieldOver L := by
   have hset : ((tw C τ).F₀ : Set (tw C τ).F) ∪ algebraMap Ω (tw C τ).F '' (L : Set Ω) =

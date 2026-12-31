@@ -9,18 +9,6 @@ namespace ConstantPowerLemmas
 
 variable {p : ℕ} [Fact p.Prime] {C : Type} [Field C]
 
-theorem kMul {x y : HE.Cl C} (hx : x ∈ HE.kSet (K := C) p) (hy : y ∈ HE.kSet (K := C) p) :
-    x * y ∈ HE.kSet (K := C) p := by
-  obtain ⟨n, hn, hxn⟩ := hx
-  obtain ⟨m, hm, hym⟩ := hy
-  have it : ∀ {z : HE.Cl C} {n : ℕ}, z ^ (p ^ n) = z → ∀ k : ℕ, z ^ (p ^ (n * k)) = z := by
-    intro z n h k
-    induction k with
-    | zero => simp
-    | succ k ih => rw [Nat.mul_succ, pow_add, pow_mul, ih, h]
-  refine ⟨n * m, Nat.one_le_iff_ne_zero.mpr (Nat.mul_ne_zero (by omega) (by omega)), ?_⟩
-  rw [mul_pow, it hxn m, Nat.mul_comm, it hym n]
-
 theorem kPow {x : HE.Cl C} (hx : x ∈ HE.kSet (K := C) p) (i : ℕ) : x ^ i ∈ HE.kSet (K := C) p := by
   obtain ⟨n, hn, hxn⟩ := hx
   exact ⟨n, hn, by rw [← pow_mul, Nat.mul_comm, pow_mul, hxn]⟩

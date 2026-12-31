@@ -2,7 +2,7 @@ import Mathlib
 import AnabelianGeometry.Foundations.Valuations.Specialization.MaximalIdeals
 import AnabelianGeometry.Foundations.ModuliSpaces.DefinableFamilies.OpenSubgroupFixedField
 import AnabelianGeometry.Foundations.FundamentalGroups.ProSigmaRigidity.UnramifiedStabilisers
-import AnabelianGeometry.Foundations.FundamentalGroups.ProSigmaRigidity.GoingDown
+import AnabelianGeometry.Foundations.FundamentalGroups.ProSigmaRigidity.FixedFieldLemmas
 noncomputable section
 open Classical PadicSections.B IntermediateField
 namespace PadicSections.G.FunctionFieldLanglands.SpecializationFixedPoints
@@ -23,20 +23,6 @@ theorem cont {H : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] (�
   simp only [AddSubmonoidClass.coe_finsetSum, SetLike.val_smul] at this
   rw [← this, map_sum]
   simp [hh]
-theorem inertia_fixes_tower (l : ℕ) (S : Set (HPlace k L)) (σ : A ≃ₐ[L] A) (O : ValuationSubring A)
-    (hk : ∀ c : k, algebraMap L A (algebraMap k L c) ∈ O) (hnot : ¬ twOverSet k L S A O)
-    (hσ : ∀ a, σ a ∈ O ↔ a ∈ O) (hres : ∀ a ∈ O, O.valuation (σ a - a) < 1) : ∀ x ∈ twT k L A l S, σ x = x := by
-  by_cases hO : O = ⊤
-  · intro x _
-    have := hres x (hO ▸ trivial)
-    rw [SpecializationValuationComparison.lt_iff] at this
-    exact sub_eq_zero.1 (this.resolve_right fun h => h (hO ▸ trivial))
-  have : twT k L A l S ≤ fixedField (Subgroup.zpowers σ) := by
-    refine iSup_le fun E => ?_
-    haveI := E.2.2.1
-    rw [IntermediateField.le_iff_le, Subgroup.zpowers_le, IntermediateField.mem_fixingSubgroup_iff]
-    exact ProSigmaTower.apply_eq_of_twUnramOff_normal S σ O hO hk hnot hσ hres E.1 E.2.2.2.2
-  exact fun x hx => (mem_fixedField_iff _ _).1 (this hx) σ (Subgroup.mem_zpowers σ)
 theorem t0 [IsAlgClosed k] (hF : IsFunField k L) (l : ℕ) [Fact l.Prime] (S : Set (HPlace k L)) (U : Subgroup (A ≃ₐ[L] A)) [U.Normal]
     (hU : IsOpen (U : Set (A ≃ₐ[L] A))) (hl : ∀ g, ∃ a, g ^ l ^ a ∈ U)
     (hi : ∀ (σ : A ≃ₐ[L] A) (O : ValuationSubring A), (∀ c : k, algebraMap L A (algebraMap k L c) ∈ O) → ¬ twOverSet k L S A O →

@@ -32,9 +32,6 @@ def GradedConjugationHom (de : E) (k : ℕ) : E ⧸ LfJ de →* AddMonoid.End (L
 instance quotientDistribMulAction (de : E) (k : ℕ) : DistribMulAction (E ⧸ LfJ de) (LfM de k) :=
   DistribMulAction.compHom (LfM de k) (GradedConjugationHom de k)
 
-theorem quotient_mk_smul_eq_smul (de : E) (k : ℕ) (g : E) (m : LfM de k) :
-    (QuotientGroup.mk g : E ⧸ LfJ de) • m = g • m := rfl
-
 end
 
 end G

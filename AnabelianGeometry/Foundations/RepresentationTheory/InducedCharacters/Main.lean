@@ -18,9 +18,6 @@ theorem inducedClassFunction_sub {G : Type} [Group G] [Finite G] (H : Subgroup G
   refine Finset.sum_congr rfl fun x _ => ?_
   split_ifs <;> simp
 
-theorem sub_add_eq_neg_add_add_of_eq (A B C D : ℂ) (h : A = B) : A - C + D = -C + D + B := by
-  rw [h]; ring
-
 theorem exists_rep_trace_eq_induced_add_const {G : Type} [Group G] [Finite G] (H : Subgroup G) {a : ℕ}
     (ρ : H →* Matrix.GeneralLinearGroup (Fin a) ℂ) :
     ∃ (c m : ℕ) (R : G →* Matrix.GeneralLinearGroup (Fin m) ℂ), ∀ g,

@@ -32,13 +32,8 @@ def IsResidueMapAt (V : HPlace k F) (r : Ω[F⁄k] →ₗ[k] k) : Prop :=
   ∃ (t : F) (φ : F →ₐ[k] LaurentSeries k), IsLaurentExpansionAt V t φ ∧
     ∀ f h : F, r (f • KaehlerDifferential.D k F h) = LaurentResidueMulDeriv (φ f) (φ h)
 
-def IsRegularDerivation (δ : Derivation k F F) : Prop :=
-  ∀ (V : HPlace k F) (f : F), f ∈ V.1 → δ f ∈ V.1
-
 def ActsOnConstantsBy (s : ConstantPreservingAut₃ k F) (τ : k ≃+* k) : Prop :=
   ∀ c : k, s.σ (algebraMap k F c) = algebraMap k F (τ c)
-
-def FixesDivisor (s : ConstantPreservingAut₃ k F) (D : HDiv k F) : Prop := HDiv.push s D = D
 
 end One
 

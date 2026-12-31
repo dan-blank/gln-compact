@@ -1,5 +1,4 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.OpenSubgroup.RestrictionStatement
 import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.KummerLayer
 import AnabelianGeometry.Foundations.FundamentalGroups.TowerPlaces.LayerFunctionField
 import AnabelianGeometry.Foundations.FundamentalGroups.TowerReduction.TowerMonotone

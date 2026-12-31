@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.Curves.MultiplicationTable.SpreadingOut
+import AnabelianGeometry.Foundations.Curves.Curves.MultiplicationTable.BaseChange
 import AnabelianGeometry.Foundations.Curves.Curves.MultiplicationTable.Domain
 import AnabelianGeometry.Foundations.Curves.Curves.MultiplicationTable.FractionField
 import AnabelianGeometry.Foundations.Curves.Curves.MultiplicationTable.RegularRepresentation

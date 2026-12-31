@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.LocalFields.CyclotomicIntegers.Statement
+import AnabelianGeometry.Foundations.RepresentationTheory.EigenvalueFunctions.Defs
 
 noncomputable section
 

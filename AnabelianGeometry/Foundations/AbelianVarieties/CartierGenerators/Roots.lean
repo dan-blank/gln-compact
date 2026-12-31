@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.AbelianVarieties.CartierGenerators.Part02
+import AnabelianGeometry.Foundations.AbelianVarieties.CartierGenerators.Part01
 import AnabelianGeometry.Foundations.Curves.CartierOperator.Main
 import AnabelianGeometry.Foundations.FieldTheory.LinearDisjointness.Main03
 import AnabelianGeometry.Foundations.Curves.DerivationProperties.Main

@@ -42,13 +42,6 @@ def rh [Normal F1 M1] : (M ≃ₐ[F] M) →* (M1 ≃ₐ[F1] M1) :=
         AlgEquiv.restrictNormal_commutes]
       rfl }
 
-theorem galois_apply_eq_map_restriction_rh [Normal F1 M1] (g : M ≃ₐ[F] M) (y : M1) :
-    ((g ⟨j y, hjM y y.2⟩ : M) : A) = j ((rh j M1 M hjM g y : M1) : A1) := by
-  let _ := alg j M1 M hjM
-  let _ := tower j M1 M hjM
-  have h := AlgEquiv.restrictNormal_commutes (g.restrictScalars F1) M1 y
-  exact (congrArg Subtype.val h).symm
-
 end ConstantExtensionRestriction
 end G
 end PadicSections

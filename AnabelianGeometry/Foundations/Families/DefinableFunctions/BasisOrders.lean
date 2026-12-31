@@ -72,60 +72,6 @@ theorem valAt_exists {V : HPlace K F} (hd : V.deg = 1) (y : F) : ∃ a : K, ValA
     exact ⟨c, fun _ => hc, fun h => absurd hy h⟩
   · exact ⟨0, fun h => absurd h hy, fun _ => rfl⟩
 
-theorem definableFunctions_lemma1 (hK : IsAlgClosed K) (hF : IsFunField K F) {g : ℤ} (hg : IsGenus K F g)
-    {Y : F} (hY : Y ≠ 0) {E : HDiv K F} (hE : IsDivOf K F Y E) (V : HPlace K F) :
-    -(E V) ≤ functionDegree₂ K F Y := by
-  classical
-  by_cases h : 0 ≤ E V
-  · have := Nat.cast_nonneg (α := ℤ) (functionDegree₂ K F Y); omega
-  · have hle : ∀ W, (Finsupp.single V (-(E V)) : HDiv K F) W ≤ poleDiv E W := by
-      intro W
-      rw [Finsupp.single_apply]
-      split_ifs with hW
-      · subst hW; simp [poleDiv, Finsupp.mapRange_apply]
-      · simp [poleDiv, Finsupp.mapRange_apply]
-    have hdeg := divisor_deg_mono hle
-    have := hK
-    obtain ⟨-, -, -, -, -, hd1, -⟩ := PadicSections.V.CBaseT_base K F hF
-    rw [divisor_deg_single₇, hd1 V] at hdeg
-    have h1 : 1 ≤ (poleDiv E).deg := by push_cast at hdeg; omega
-    have := fdeg_eq_deg_poleDivisor K F g hK hF hg Y (poleDiv E) hY ⟨E, hE, rfl⟩ h1
-    show -(E V) ≤ (Module.finrank _ F : ℤ)
-    push_cast at hdeg; omega
-
-theorem ordIs_abs_le (hK : IsAlgClosed K) (hF : IsFunField K F) {g : ℤ} (hg : IsGenus K F g)
-    {V : HPlace K F} {Y : F} {e : ℤ} (h : OrdIs V Y e) :
-    -(functionDegree₂ K F Y : ℤ) ≤ e ∧ e ≤ functionDegree₂ K F Y := by
-  have hY := ordIs_ne_zero h
-  have := hK
-  obtain ⟨-, hu, hdiv, -, -, -, -⟩ := PadicSections.V.CBaseT_base K F hF
-  obtain ⟨E, hE⟩ := hdiv Y hY
-  have he : E V = e := ordIs_unique (ordIs_of_div (hu V) hE) h
-  have hE' : IsDivOf K F Y⁻¹ (-E) := fun W t ht => by
-    rw [map_inv₀, hE W t ht, Finsupp.neg_apply, zpow_neg]
-  have h1 := definableFunctions_lemma1 hK hF hg hY hE V
-  have h2 := definableFunctions_lemma1 hK hF hg (inv_ne_zero hY) hE' V
-  rw [fdeg_inv, Finsupp.neg_apply, neg_neg] at h2
-  omega
-
-theorem clear_step {V : HPlace K F} {x w : F} {e : ℤ} (hx : OrdIs V x e) (hw : OrdIs V w e)
-    {a : K} (ha : ValAt V (x * w⁻¹) a) {e' : ℤ} (h' : OrdIs V (x + algebraMap K F (-a) * w) e') :
-    e < e' := by
-  obtain ⟨t, ht, hwt⟩ := ordIs_unif hw
-  rw [ordIs_iff ht] at hx h'
-  have hw0 : w ≠ 0 := ordIs_ne_zero ((ordIs_iff ht _ _).2 hwt)
-  have hq : V.1.valuation (x * w⁻¹) = 1 := by
-    rw [map_mul, map_inv₀, hx, hwt, mul_inv_cancel₀ (zpow_ne_zero _ (B.Voc_unif_ne_zero V ht))]
-  have hmem : x * w⁻¹ ∈ V.1 := (V.1.valuation_le_one_iff _).1 hq.le
-  have hlt := ha.1 hmem
-  have heq : x + algebraMap K F (-a) * w = (x * w⁻¹ - algebraMap K F a) * w := by
-    rw [map_neg]; field_simp; ring
-  rw [heq, map_mul, hwt] at h'
-  have : V.1.valuation t ^ e' < V.1.valuation t ^ e := by
-    rw [← h']
-    exact mul_lt_of_lt_one_left (zero_lt_iff.2 (zpow_ne_zero _ (B.Voc_unif_ne_zero V ht))) hlt
-  exact (zpow_lt_iff ht).1 this
-
 theorem val_sum_min {V : HPlace K F} {t : F} (ht : IsUnif V t) {M : ℕ} (w : Fin M → F) (d : Fin M → ℤ)
     (hd : Function.Injective d) (hw : ∀ j, V.1.valuation (w j) = V.1.valuation t ^ d j)
     (c : Fin M → K) (j₀ : Fin M) (hj₀ : c j₀ ≠ 0) (hmin : ∀ j, c j ≠ 0 → d j₀ ≤ d j) :

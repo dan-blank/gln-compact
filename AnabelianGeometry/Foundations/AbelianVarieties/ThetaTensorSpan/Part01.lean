@@ -1,6 +1,8 @@
 import Mathlib
-import AnabelianGeometry.Foundations.AbelianVarieties.ThetaTensorSpan.SpanFromBasis
-import AnabelianGeometry.Foundations.Curves.CartierOnProduct.TensorEvaluation
+import AnabelianGeometry.Foundations.AbelianVarieties.ThetaTensorSpan.ChangeOfData
+import AnabelianGeometry.Foundations.AbelianVarieties.KummerPairing.RationalNormalization
+import AnabelianGeometry.Foundations.AbelianVarieties.CartierThetaSections.PrincipalGenerator
+import AnabelianGeometry.Foundations.Curves.CartierOnProduct.PowerExpansion
 
 noncomputable section
 
@@ -81,23 +83,6 @@ theorem val {p : ℕ} {K k Ω : Type} [Field K] [Field k] [Field Ω] [Algebra K 
     · rw [hr0]; exact zero_mem _
     · exact (P.1.valuation_le_one_iff _).1 (valuation_eq_one_at_genericPoint hP (FL_le_of_le hk hr) hr0).le
   rw [coeff_zero_eq_placeValue hU hp hC (mul_mem hrV m1), value_mul_of_regular p K k Ω hp hU C hC P hrV m1, v1]
-
-end ThetaTensorSpanPart01
-
-namespace ThetaTensorSpanPart01
-
-theorem theta_section_evaluation_holds : ThetaSectionEvaluation.EvK := by
-  intro p K k Ω _ _ _ _ _ _ _ hp hU h T hT C₁ C₂ S hS L hL hG2 a D e₁ e₂ c₁ c₂ hGen hFa hK1 hK2 he
-    b b' r r' hb hb' hr hr' hf1 hf2 y₁ y₂ hy1 hy2
-  obtain ⟨hM1, hM2, -⟩ := hS
-  have hLL : L ≤ C₂.ptF L S.P₂ := fun x hx => IntermediateField.subset_adjoin K _ (Or.inl hx)
-  have hk := baseField_le_of_closed hU hL
-  have hn1 : T.ϑ (y₁ + b) ≠ 0 := hf1 S.P₁ y₁ (not_rational_of_generic (hk.trans hLL) hG2.2) hy1.symm
-  have hn2 : T.ϑ (y₂ + b') ≠ 0 := hf2 S.P₂ y₂ (not_rational_of_generic hk hG2.1) hy2.symm
-  rw [ev_tmul_eq_cf_mul_cf p K k Ω hp hU C₁ C₂ hM1 hM2 S,
-    val hp hU hT hM1 hL hLL hG2.2 hK1 (fun x hx => (he x hx).1) hy1.symm hn1 hr,
-    val hp hU hT hM2 hL le_rfl hG2.1 hK2 (fun x hx => (he x hx).2) hy2.symm hn2 hr']
-  ring
 
 end ThetaTensorSpanPart01
 

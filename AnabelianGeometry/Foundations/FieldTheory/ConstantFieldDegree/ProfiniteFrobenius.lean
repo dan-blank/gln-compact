@@ -119,8 +119,6 @@ def sig (a : ProfiniteInteger) : kF (L := L) p →+* kF (L := L) p where
     simp only [Subfield.coe_add]
     rw [profiniteFrobeniusPow_eq_pow p a N hxyN, profiniteFrobeniusPow_eq_pow p a N hxN, profiniteFrobeniusPow_eq_pow p a N hyN, add_pow_char_pow]
 
-theorem sig_apply (a : ProfiniteInteger) (x : kF (L := L) p) : (sig p a x : L) = profiniteFrobeniusPow p a (x : L) := rfl
-
 end ProfiniteFrobeniusOnConstants
 end G
 end PadicSections

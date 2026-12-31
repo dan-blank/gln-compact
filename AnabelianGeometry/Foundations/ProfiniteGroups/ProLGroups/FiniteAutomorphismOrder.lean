@@ -67,40 +67,5 @@ theorem CharacterFixingAutomorphisms.card_S {l : ℕ} [Fact l.Prime] {Q : Type} 
   refine ⟨m * Nat.card Q, ?_⟩
   rw [Nat.card_congr (CharacterFixingAutomorphisms.eqv l Q), Nat.card_fun, hm, pow_mul]
 
-theorem CharacterFixingAutomorphisms.pgroup {l : ℕ} [Fact l.Prime] {Q : Type} [Group Q] [Finite Q]
-    (hQ : IsPGroup l Q) : IsPGroup l (CharacterFixingAutomorphisms.A l Q) := by
-  have hfin : Finite (MulAut Q) :=
-    Finite.of_injective (fun e : MulAut Q => (e : Q → Q)) DFunLike.coe_injective
-  rw [IsPGroup.iff_orderOf]
-  intro g
-  have hn : orderOf g ≠ 0 := (orderOf_pos g).ne'
-  refine ⟨_, Nat.eq_prime_pow_of_unique_prime_dvd hn fun {q} hq hqd => ?_⟩
-  by_contra hql
-  have : Fact q.Prime := ⟨hq⟩
-  set τ := g ^ (orderOf g / q) with hτ
-  have hoτ : orderOf τ = q := orderOf_pow_orderOf_div hn hqd
-  have hP : IsPGroup q (Subgroup.zpowers τ) :=
-    IsPGroup.of_card (n := 1) (by rw [Nat.card_zpowers, hoτ, pow_one])
-  obtain ⟨N, hN⟩ := CharacterFixingAutomorphisms.card_S (l := l) hQ
-  have hnd : ¬ q ∣ Nat.card (CharacterFixingAutomorphisms.S l Q) := by
-    rw [hN]
-    intro h
-    exact hql ((Nat.prime_dvd_prime_iff_eq hq (Fact.out)).mp (hq.dvd_of_dvd_pow h))
-  obtain ⟨y, hy⟩ := hP.nonempty_fixed_point_of_prime_not_dvd_card _ hnd
-  have hfix : ∀ x, ((τ : MulAut Q)) (y.1 x) = y.1 x := by
-    intro x
-    have := congrArg (fun z : CharacterFixingAutomorphisms.S l Q => z.1 x)
-      (hy ⟨τ, Subgroup.mem_zpowers τ⟩)
-    exact this
-  have hτ1 : τ = 1 := by
-    apply Subtype.ext
-    have : ((τ : MulAut Q) : Q →* Q) = MonoidHom.id Q :=
-      MonoidHom.eq_of_eqOn_dense (CharacterFixingAutomorphisms.gen hQ y) (by
-        rintro _ ⟨x, rfl⟩; exact hfix x)
-    ext x
-    exact DFunLike.congr_fun this x
-  rw [hτ1, orderOf_one] at hoτ
-  exact hq.one_lt.ne hoτ
-
 end G
 end PadicSections

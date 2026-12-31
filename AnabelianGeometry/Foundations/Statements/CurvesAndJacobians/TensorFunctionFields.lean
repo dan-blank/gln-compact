@@ -71,12 +71,6 @@ def DichotomyFirstCase (p : ℕ) (Δ₁ : CoordinateDerivation₂ C₁) (Δ₂ :
     (U : T.M → C₁.Dv × C₂.Dv → Submodule Ω (TensorFunctionField C₁ C₂)) (a : T.M) (D : C₁.Dv × C₂.Dv) : Prop :=
   ∃ e : ℕ, ∀ t ∈ U (p ^ e • a) (p ^ e • D), (C2 p Δ₁ Δ₂)^[e] t = 0
 
-def SubspaceFamilyDichotomy (p h : ℕ) (L0 : IntermediateField K Ω) (Δ₁ : CoordinateDerivation₂ C₁) (Δ₂ : CoordinateDerivation₂ C₂) (T : ThetaVarietyData K Ω)
-    (π₁ : C₁.CurvePlace₂ → ZarhinThetaJacobians.ThetaQuotientGroup T) (π₂ : C₂.CurvePlace₂ → ZarhinThetaJacobians.ThetaQuotientGroup T) (U : T.M → C₁.Dv × C₂.Dv → Submodule Ω (TensorFunctionField C₁ C₂)) :
-    Prop :=
-  ∀ (a : T.M) (D : C₁.Dv × C₂.Dv), T.Gen h L0 a → K2 T π₁ π₂ a D →
-    DichotomyFirstCase p Δ₁ Δ₂ T U a D ∨ StableTensorDifferentials p Δ₁ Δ₂ D ⊆ U a D
-
 def SectionRatioField₂ (L0 : IntermediateField K Ω) (T : ThetaVarietyData K Ω) (a : T.M) : IntermediateField K Ω :=
   IntermediateField.adjoin K ((L0 : Set Ω) ∪ {x | ∃ (n : ℕ) (A : T.M) (f f' : T.M → Ω), 2 ≤ n ∧
     T.IsFixedOverSubfield L0 A ∧ f ∈ T.Sec L0 n A ∧ f' ∈ T.Sec L0 n A ∧ f' a ≠ 0 ∧ x = f a / f' a})

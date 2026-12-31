@@ -26,15 +26,6 @@ omit [Algebra E FE] [IsScalarTower E (RatFunc E) FE] in
 theorem polynomialToFunField_injective : Function.Injective (PolynomialToFunField (E := E) (FE := FE)) :=
   (algebraMap (RatFunc E) FE).injective.comp (RatFunc.algebraMap_injective E)
 
-omit [Algebra (RatFunc E) FE] [IsScalarTower E (RatFunc E) FE] in
-theorem place_valuation_const_eq_one₁₂ (V : HPlace E FE) {c : E} (hc : c ≠ 0) :
-    V.1.valuation (algebraMap E FE c) = 1 := by
-  have h1 := (V.1.valuation_le_one_iff _).2 (V.2.1 c)
-  have h2 := (V.1.valuation_le_one_iff _).2 (V.2.1 c⁻¹)
-  rw [map_inv₀, map_inv₀] at h2
-  have h0 : V.1.valuation (algebraMap E FE c) ≠ 0 := by simpa using hc
-  exact le_antisymm h1 ((inv_le_one₀ (zero_lt_iff.2 h0)).1 h2)
-
 theorem valuation_polynomial_le_one (V : HPlace E FE)
     (hX : V.1.valuation (algebraMap (RatFunc E) FE RatFunc.X) ≤ 1) (f : E[X]) :
     V.1.valuation (PolynomialToFunField f) ≤ 1 := by

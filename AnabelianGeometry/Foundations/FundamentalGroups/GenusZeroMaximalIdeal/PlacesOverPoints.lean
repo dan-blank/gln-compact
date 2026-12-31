@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroMaximalIdeal.LimitIsomorphisms
+import AnabelianGeometry.Foundations.Curves.UltraproductPlaces.Membership
+import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroMaximalIdeal.GaloisAction
 import AnabelianGeometry.Foundations.Curves.ProjectiveLinePlaces.FinitePlaceOverPoint
 import AnabelianGeometry.Foundations.Curves.ProjectiveLinePlaces.CoefficientTransport
 import AnabelianGeometry.Foundations.FundamentalGroups.Transport.Towers
@@ -38,26 +39,6 @@ theorem uniq_pt (x : Option k) (V V' : HPlace k (RatFunc k)) (h : OverPt x V) (h
   cases x with
   | none => exact uniq_none V V' h h'
   | some c => exact PlaceOverPointUniqueness.uniq_some c V V' h h'
-
-theorem range_placeOverPoint {n : ℕ} {a : Fin n → Option k} (hP : ∀ c, ∃ V : HPlace k (RatFunc k), OverPt (a c) V) :
-    Set.range (fun c => placeOverPoint (a c) (hP c)) = ptS a := by
-  ext V
-  constructor
-  · rintro ⟨c, rfl⟩
-    exact ⟨c, PointPlaceInjectivity.placeOverPoint_over _ _⟩
-  · rintro ⟨i, hi⟩
-    exact ⟨i, uniq_pt _ _ _ (PointPlaceInjectivity.placeOverPoint_over _ _) hi⟩
-
-theorem tPl_placeOverPoint (θ : k ≃+* k) (x : Option k) (hx : ∃ V : HPlace k (RatFunc k), OverPt x V)
-    (hy : ∃ V : HPlace k (RatFunc k), OverPt (x.map θ) V) :
-    RatFuncPlaceTransport.tPl θ (placeOverPoint x hx) = placeOverPoint (x.map θ) hy :=
-  uniq_pt _ _ _ (RatFuncPlaceTransport.tPl_over θ (PointPlaceInjectivity.placeOverPoint_over x hx)) (PointPlaceInjectivity.placeOverPoint_over _ hy)
-
-theorem plC_tPl (θ : k ≃+* k) (V : HPlace k (RatFunc k)) :
-    PlacesCorrespond (RatFuncPlaceTransport.tT θ) V (RatFuncPlaceTransport.tPl θ V) := fun x => by
-  change x ∈ V.1 ↔ (RatFuncPlaceTransport.tT θ) x ∈ V.1.comap (RatFuncPlaceTransport.tT θ).symm.toRingHom
-  rw [ValuationSubring.mem_comap]
-  simp
 
 end Pt
 

@@ -82,26 +82,6 @@ theorem ord_unif (hL : IsFunField ka L) (V : HPlace ka L) {t : L} (ht : IsUnif V
     ord V t = 1 :=
   ord_eq_of hL V (fun h => Voc_unif_ne_zero V ht (by rw [h, map_zero])) ht (zpow_one _).symm
 
-theorem ord_add (hL : IsFunField ka L) (V : HPlace ka L) {x y : L} (hx : x ≠ 0) (hy : y ≠ 0)
-    (hxy : x + y ≠ 0) : min (ord V x) (ord V y) ≤ ord V (x + y) := by
-  obtain ⟨t, ht⟩ := exU hL V
-  rw [← le_iff hL V hxy ht]
-  refine (V.1.valuation.map_add x y).trans (max_le ?_ ?_)
-  · rw [le_iff hL V hx ht]; exact min_le_left _ _
-  · rw [le_iff hL V hy ht]; exact min_le_right _ _
-
-theorem inL_iff_eq_zero_or_ord_ge (hL : IsFunField ka L) (D : HDiv ka L) (x : L) :
-    InL D x ↔ x = 0 ∨ ∀ V, -(D V) ≤ ord V x := by
-  by_cases hx : x = 0
-  · subst hx; simp only [true_or, iff_true]; intro V t _; simp
-  simp only [hx, false_or]
-  constructor
-  · intro h V
-    obtain ⟨t, ht⟩ := exU hL V
-    exact (le_iff hL V hx ht _).1 (h V t ht)
-  · intro h V t ht
-    exact (le_iff hL V hx ht _).2 (h V)
-
 end ValuationOrderLemmas
 end G
 end PadicSections

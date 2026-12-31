@@ -81,10 +81,5 @@ theorem legendrePointMap_add₂ (φ : K →+* L) {a : K} {a' : L} (h : φ a = a'
     rw [← hW, map_slope, map_addX, map_addY]
     exact ⟨rfl, rfl⟩
 
-def LegendrePointHom (φ : K →+* L) {a : K} {a' : L} (h : φ a = a') : Pt a →+ Pt a' where
-  toFun := LegendrePointMap φ h
-  map_zero' := rfl
-  map_add' := legendrePointMap_add₂ φ h
-
 end U5Ua2
 end PadicSections.G.LocalCurveModels

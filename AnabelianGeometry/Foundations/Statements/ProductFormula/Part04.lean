@@ -11,6 +11,5 @@ def HFm := All fun l _ ka K _ _ _ C _ S _ _ => ∀ (M : Finset (P ka K)) (pi : P
     ∀ z ∈ M, ∀ x : FunctionFieldLFunctionRoots.Ide ka K, (∀ V, V ≠ z → FunctionFieldLFunctionRoots.ideleComponentFamily x V = 1) → FunctionFieldLFunctionRoots₂.Og z (FunctionFieldLFunctionRoots.ideleComponentFamily x z - 1) m → (ch' x : PadicAlgClosure₃ l) = ψ (om (Pi.single z (FunctionFieldLFunctionRoots.ideleComponentFamily x z - 1)))
 def CharacterFormulaImplication : Prop := Rec → A0 → G5 → HFm
 def BrauerInductionImplication : Prop := B1 → Monomiality → E1 → E2 → CoefficientRingFirstCondition ∧ CoefficientRingSecondCondition ∧ CoefficientRingThirdCondition
-def DualityOfReciprocalRoots : Prop := B1 → Monomiality → E1 → E2 → FieldOfCoverExists → Rec → FunctionFieldLFunctionRoots₂.HeckeReciprocalRoots → D1
 def DualityImplication : Prop := E1 → LFunctionRationality → LFunctionDuality → D2 → DualityForAllSystems
 end PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory

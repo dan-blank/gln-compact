@@ -99,15 +99,6 @@ theorem eval_prod (q s : ℕ) (w : kF p) :
   rw [Polynomial.eval₂_sub, Polynomial.eval₂_C, Polynomial.eval₂_X]
   simp
 
-theorem eval_frobeniusOrbitPolynomial_cX_ne_zero (q s : ℕ) (w₁ : Option (kF p)) : (FrobeniusOrbitPolynomial p q s w₁).eval₂ (kF p).subtype (cX p) ≠ 0 := by
-  cases w₁ with
-  | none => simp [FrobeniusOrbitPolynomial]
-  | some w =>
-    simp only [FrobeniusOrbitPolynomial, Option.elim_some]
-    rw [eval_prod, Finset.prod_ne_zero_iff]
-    intro j _
-    exact sub_ne_zero.mpr (cX_ne_of_mem_kF p ((kF p).pow_mem w.2 _)).symm
-
 theorem Ph_mul_eval_frobeniusOrbitPolynomial (q s : ℕ) (w₀ : kF p) (w₁ : Option (kF p)) :
     FrobeniusConjugateProduct q s (w₀ : RatFuncZModClosure p) (w₁.map Subtype.val) (cX p) * (FrobeniusOrbitPolynomial p q s w₁).eval₂ (kF p).subtype (cX p) =
       (PP p q s w₀).eval₂ (kF p).subtype (cX p) := by

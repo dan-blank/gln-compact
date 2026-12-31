@@ -18,8 +18,6 @@ def IsTwistedMatching (σ : E ≃+* E) (r : ℕ) (K' Ω' Ω : Set (StandardQuate
   ∀ u ∈ Ω', IsRegularQuaternion (nm σ r u.1) → ∃ γ ∈ Ω, ∃ x : (StandardQuaternionAlgebra a b)ˣ, x.1 * nm σ r u.1 = γ.1 * x.1
 def NormalBasisLattice (σ : E ≃+* E) (r : ℕ) (θ N : E) (O : Subring E) : Set E :=
   {x | ∃ c : ℕ → E, (∀ i, c i ∈ O ∧ σ (c i) = c i) ∧ x = N * ∑ i ∈ Finset.range r, c i * (σ ^ i : E ≃+* E) θ}
-def IwahoriUnits (O : Subring E) (m : E) (ε : StandardQuaternionAlgebra a b) : Set (StandardQuaternionAlgebra a b)ˣ := {x | x ∈ IntegralQuaternionUnits O ∧ ∃ y, HasQuaternionCoordinatesIn O y ∧ star ε * x.1 * ε = m • y}
-def QuaternionDoubleCoset (K : Set (StandardQuaternionAlgebra a b)ˣ) (t : StandardQuaternionAlgebra a b) : Set (StandardQuaternionAlgebra a b)ˣ := {x | ∃ u ∈ K, ∃ u' ∈ K, x.1 = u.1 * t * u'.1}
 def fx (σ : E ≃+* E) (K : Set (StandardQuaternionAlgebra a b)ˣ) : Set (StandardQuaternionAlgebra a b)ˣ := {x | x ∈ K ∧ mp σ x.1 = x.1}
 end Q
 def Lo (p r : ℕ) [Fact p.Prime] {E : Type} [CommRing E] [Algebra ℚ_[p] E] (σ : E ≃+* E) (a b θ : E) (O : Subring E) : Prop :=
@@ -28,15 +26,10 @@ def Lo (p r : ℕ) [Fact p.Prime] {E : Type} [CommRing E] [Algebra ℚ_[p] E] (�
   IsUnit (Matrix.of fun i j : Fin r => (σ ^ (i.1 + j.1) : E ≃+* E) θ).det
 def Gd (p r : ℕ) {E : Type} [CommRing E] (σ : E ≃+* E) (a b θ : E) (O : Subring E) : Prop :=
   (∃ c ∈ O, 2 * a * b * c = 1) ∧ NormalBasisLattice σ r θ 1 O = O ∧ ∀ x ∈ O, (∃ y ∈ O, x ^ 2 = p * y) → ∃ y ∈ O, x = p * y
-def M0 : Prop := ∀ (p r : ℕ) [Fact p.Prime] (E : Type) [CommRing E] [Algebra ℚ_[p] E] (σ : E ≃+* E) (a b θ : E) (O : Subring E), Lo p r σ a b θ O → ∀ γ δ δ' : (StandardQuaternionAlgebra a b)ˣ, mp σ γ.1 = γ.1 → IsRegularQuaternion γ.1 →
-  nm σ r δ.1 = γ.1 → nm σ r δ'.1 = γ.1 → ∃ y : (StandardQuaternionAlgebra a b)ˣ, y * γ = γ * y ∧ δ.1 * mp σ y.1 = y.1 * δ'.1
 def M1 : Prop := ∀ (p r : ℕ) [Fact p.Prime] (E : Type) [CommRing E] [Algebra ℚ_[p] E] (σ : E ≃+* E) (a b θ : E) (O : Subring E), Lo p r σ a b θ O → ∃ n₀ : ℕ, ∀ n ≥ n₀, ∃ K : Subgroup (StandardQuaternionAlgebra a b)ˣ,
   (∀ x, x ∈ K ↔ HasQuaternionCoordinatesIn (NormalBasisLattice σ r θ (p ^ n) O) (x.1 - 1)) ∧ IsTwistedMatching σ r K K (fx σ (K : Set (StandardQuaternionAlgebra a b)ˣ))
 def M2 : Prop := ∀ (p r : ℕ) [Fact p.Prime] (E : Type) [CommRing E] [Algebra ℚ_[p] E] (σ : E ≃+* E) (a b θ : E) (O : Subring E), Lo p r σ a b θ O → Gd p r σ a b θ O →
   IsTwistedMatching σ r (IntegralQuaternionUnits O : Set (StandardQuaternionAlgebra a b)ˣ) (IntegralQuaternionUnits O) (fx σ (IntegralQuaternionUnits O)) ∧ ∃ ε : StandardQuaternionAlgebra a b, HasQuaternionCoordinatesIn O ε ∧ mp σ ε = ε ∧ ε * ε = ε ∧ ε + star ε = 1
-def M3 : Prop := ∀ (p r : ℕ) [Fact p.Prime] (E : Type) [CommRing E] [Algebra ℚ_[p] E] (σ : E ≃+* E) (a b θ : E) (O : Subring E), Lo p r σ a b θ O → Gd p r σ a b θ O → ∀ (ε : StandardQuaternionAlgebra a b) (x y : Eˣ), HasQuaternionCoordinatesIn O ε → mp σ ε = ε → ε * ε = ε → ε + star ε = 1 →
-  (∃ c ∈ O, (x : E) = p * c * y) → IsTwistedMatching σ r (IwahoriUnits O p ε) (QuaternionDoubleCoset (IwahoriUnits O p ε) ((x : E) • ε + (y : E) • star ε))
-    (QuaternionDoubleCoset (fx σ (IwahoriUnits O p ε)) (nm σ r ((x : E) • ε + (y : E) • star ε)))
 open RealQuadraticModularity (Fx)
 open CompatibleSystemConstruction (IntegralParamQuaternionAlgebra HarmonicPolynomials pk nr ch dm IsTotallyDefinite)
 instance instFactPrimeValNat_anabelianGeometry (p : Nat.Primes) : Fact p.1.Prime := ⟨p.2⟩
@@ -65,14 +58,4 @@ def IsCyclicStep₂ (W W' : Subgroup (HE.GK ℚ)) [NumberField (Fx W)] [NumberFi
 def IsBaseChangeOfHeckeRoots {F F' R : Type} [Field F] [Field F'] [NumberField F] [NumberField F'] [CommRing R] (i : 𝓞 F →+* 𝓞 F') (N' : ℕ)
     (y : Ideal (𝓞 F) → R) (y' : Ideal (𝓞 F') → R) : Prop := ∀ 𝔭' : Ideal (𝓞 F'), 𝔭'.IsMaximal → (N' : 𝓞 F') ∉ 𝔭' → ∃ (α β : R) (f : ℕ),
   α + β = y (𝔭'.comap i) ∧ α * β = Ideal.absNorm (𝔭'.comap i) ∧ Ideal.absNorm 𝔭' = Ideal.absNorm (𝔭'.comap i) ^ f ∧ y' 𝔭' = α ^ f + β ^ f
-def QuaternionCyclicBaseChange : Prop := ∀ (W W' : Subgroup (HE.GK ℚ)) [NumberField (Fx W)] [NumberField (Fx W')] (i : 𝓞 (Fx W) →+* 𝓞 (Fx W')), IsCyclicStep₂ W W' i →
-  ∀ (a b : 𝓞 (Fx W)) (N : ℕ), IsTotallyDefinite a b → N ≠ 0 → 2 * a * b ∣ (N : 𝓞 (Fx W)) → ∃ N' : ℕ, N' ≠ 0 ∧ N ∣ N' ∧ ∀ k y k', IsQuaternionFormSystem W a b N k y →
-    (∀ τ' τ, (∀ c : 𝓞 (Fx W), τ' (i c : Fx W') = τ (c : Fx W)) → k' τ' = k τ) → ∃ y', IsQuaternionFormSystem W' (i a) (i b) N' k' y' ∧ IsBaseChangeOfHeckeRoots i N' y y'
-def QuaternionEmbedding : Prop := ∀ (F : Type) [Field F] [NumberField F] (a b : 𝓞 F) (t n : F) (x : FiniteAdelicQuaternionUnits a b), IsTotallyDefinite a b → HilbertQuasimodularForms.IsTotallyPositiveElement (n - t ^ 2) →
-  x.1.re = algebraMap F _ t → (x.1 * star x.1).re = algebraMap F _ n → ∃ γ : IntegralParamQuaternionAlgebra a b, γ.re = t ∧ nr γ = n
-def HasseNormPrinciple₂ : Prop := ∀ (L L' : Type) [Field L] [Field L'] [NumberField L] [NumberField L'] [Algebra L L'] [IsGalois L L'] (c : L) (z : FiniteAdeles₁₀ L'),
-  (Module.finrank L L').Prime → IsTotallyComplex L → c ≠ 0 →
-  ∏ σ : L' ≃ₐ[L] L', LinearMap.rTensor _ σ.toAddEquiv.toIntLinearEquiv.toLinearMap z = algebraMap L' _ (algebraMap L L' c) → ∃ d : L', Algebra.norm L d = c
-def QuaternionThetaSeries : Prop := ∀ (W : Subgroup (HE.GK ℚ)) [NumberField (Fx W)] (a b : 𝓞 (Fx W)) (N : ℕ) (𝒜 : Finset (Ideal (𝓞 (Fx W)))), TwoAdicTraceWeights.IsOpenContainingConjugations W →
-  2 ≤ Module.finrank ℚ (Fx W) → IsTotallyDefinite a b → N ≠ 0 → 2 * a * b ∣ (N : 𝓞 (Fx W)) → ⊥ ∉ 𝒜 → ∃ M ≠ 0, ∀ k y, IsQuaternionFormSystem W a b N k y → CompatibleSystemConstruction.HasBoundedForms W M 𝒜 k y
 end PadicSections.G.QuaternionEmbeddingHasseTheta

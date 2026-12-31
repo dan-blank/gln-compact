@@ -15,21 +15,6 @@ theorem sub_algebraMap_mem_adjoin (t : F) (a : k) :
     t - algebraMap k F a ∈ IntermediateField.adjoin k ({t} : Set F) :=
   sub_mem (IntermediateField.mem_adjoin_simple_self k t) (IntermediateField.algebraMap_mem _ a)
 
-theorem restrict_place_eq_of_valuation_sub_lt_one {t : F} [Algebra.IsIntegral (IntermediateField.adjoin k ({t} : Set F)) F]
-    (ht : Transcendental k t) {a : k} (Q Q' : HPlace k F)
-    (hQ : Q.1.valuation (t - algebraMap k F a) < 1) (hQ' : Q'.1.valuation (t - algebraMap k F a) < 1) :
-    LNormA_res (F' := IntermediateField.adjoin k ({t} : Set F)) Q =
-      LNormA_res (F' := IntermediateField.adjoin k ({t} : Set F)) Q' := by
-  apply LNormA_res_eq
-  intro y
-  rw [LNormA_mem_res]
-  change (y : F) ∈ Q'.1 ↔ (y : F) ∈ Q.1
-  obtain ⟨r, s, hrs⟩ := (IntermediateField.mem_adjoin_simple_iff k (y : F)).1 y.2
-  rw [hrs]
-  by_cases hs : s = 0
-  · subst hs; simp
-  rw [aeval_div_mem_iff_rootMultiplicity_le Q' ht hQ' r s hs, aeval_div_mem_iff_rootMultiplicity_le Q ht hQ r s hs]
-
 theorem valuation_sub_lt_one_of_restrict_place_eq {t : F} [Algebra.IsIntegral (IntermediateField.adjoin k ({t} : Set F)) F]
     (ht : Transcendental k t) {a : k} (Q Q' : HPlace k F)
     (hQ' : Q'.1.valuation (t - algebraMap k F a) < 1)

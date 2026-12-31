@@ -11,8 +11,10 @@ import AnabelianGeometry.Foundations.Assembly.CuspFormsGLn.Part10
 import AnabelianGeometry.Foundations.Assembly.CuspFormsGLn.Part04
 import AnabelianGeometry.Foundations.Assembly.UnramifiedCorrespondence.Main
 import AnabelianGeometry.Foundations.GaloisRepresentations.FiniteDeterminantTwist.Main
-import AnabelianGeometry.Foundations.GaloisRepresentations.FunctionFieldEulerCharacteristic.Tame
-import AnabelianGeometry.Foundations.LFunctions.LocalGammaFactor.Main
+import AnabelianGeometry.Foundations.GaloisRepresentations.FunctionFieldEulerCharacteristic.Defs
+import AnabelianGeometry.Foundations.LFunctions.FrobeniusSums.Induction
+import AnabelianGeometry.Foundations.LFunctions.FrobeniusSums.RemovingEulerFactors
+import AnabelianGeometry.Foundations.LFunctions.LocalGammaFactor.InvertedRoots
 import AnabelianGeometry.Foundations.Valuations.FundamentalIdentity.Main02
 import AnabelianGeometry.Foundations.LFunctions.InducedEulerProduct.Main
 import AnabelianGeometry.Foundations.FieldTheory.Derivations.Integrality
@@ -65,19 +67,14 @@ import AnabelianGeometry.Foundations.EtaleCohomology.TraceMeans.Main
 import AnabelianGeometry.Foundations.EtaleCohomology.ArtinSchreierTwist.Main
 import AnabelianGeometry.Foundations.GaloisRepresentations.Weights.Part02
 import AnabelianGeometry.Foundations.GaloisRepresentations.Weights.Part01
-import AnabelianGeometry.Foundations.GaloisRepresentations.Purity.RiemannHypothesis
-import AnabelianGeometry.Foundations.GaloisRepresentations.Purity.Part07
-import AnabelianGeometry.Foundations.GaloisRepresentations.Purity.Part08
-import AnabelianGeometry.Foundations.GaloisRepresentations.Purity.Part06
-import AnabelianGeometry.Foundations.GaloisRepresentations.FunctionField.Part03
-import AnabelianGeometry.Foundations.GaloisRepresentations.FunctionFieldBaseChange.Main
-import AnabelianGeometry.Foundations.GaloisRepresentations.Purity.Part02
+import AnabelianGeometry.Foundations.GaloisRepresentations.Purity.SymmetricPowerTraces
+import AnabelianGeometry.Foundations.TraceFormula.Regulators.BasisModuloIdeal
+import AnabelianGeometry.Foundations.LinearAlgebra.ExteriorPowerEigenvalues.SubsetProducts
+import AnabelianGeometry.Foundations.GaloisRepresentations.FunctionFieldBaseChange.ConjugateElement
 import AnabelianGeometry.Foundations.GaloisRepresentations.Purity.GenericPurity
-import AnabelianGeometry.Foundations.GaloisRepresentations.Purity.Part03
-import AnabelianGeometry.Foundations.GaloisRepresentations.Purity.Part04
-import AnabelianGeometry.Foundations.LFunctions.FunctionFieldPoleBound.Main
-import AnabelianGeometry.Foundations.GaloisRepresentations.Purity.Part05
-import AnabelianGeometry.Foundations.GaloisRepresentations.FunctionField.Part02
+import AnabelianGeometry.Foundations.LFunctions.FunctionFieldPoleBound.LocalTerm
+import AnabelianGeometry.Foundations.LFunctions.FunctionFieldPoleBound.Poles
+import AnabelianGeometry.Foundations.GaloisRepresentations.FunctionField.TwistOrder
 namespace PadicSections.G.PurityGeneralLinear
 theorem purityMain_wd : PadicSections.G.FunctionFieldLFunctionRoots.WeilDifferentialExists :=
   PadicSections.G.FunctionFieldLFunctionRoots.weilDifferentialExists_holds PadicSections.G.FunctionFieldLFunctionRoots.base_holds
@@ -91,8 +88,6 @@ theorem purity_auxiliary_third : PadicSections.G.FunctionFieldLanglands.HAv :=
   PadicSections.G.FunctionFieldLanglands.hAv_holds
 theorem purityMain_ue1 : PadicSections.G.FunctionFieldLanglands.E1 :=
   PadicSections.G.FunctionFieldLanglands.e1_holds
-theorem purity_auxiliary_fourth : PadicSections.G.FunctionFieldLanglands.InducedMatrixStatement :=
-  PadicSections.G.FunctionFieldLanglands.inducedMatrices_holds
 theorem purityMain_kf : PadicSections.G.FunctionFieldLanglands.CuspFormHypothesesConjunction :=
   PadicSections.G.FunctionFieldLanglands.B2.U2H_KF
 theorem gu_holds₂ : PadicSections.G.FunctionFieldLanglands.B2.CuspidalEigensystemTwoPlaces :=
@@ -101,14 +96,8 @@ theorem hLang_holds₂ : PadicSections.G.FunctionFieldLanglands.LanglandsCorresp
   PadicSections.G.FunctionFieldLanglands.UnramifiedCorrespondenceAssembly.hLang_holds
 theorem purityMain_k0 : PadicSections.G.PurityGeneralLinear.K0 :=
   PadicSections.G.PurityGeneralLinear.finiteDeterminantTwist_holds
-theorem ec_holds₂ : PadicSections.G.PurityGeneralLinear.TameEulerCharacteristicDegree :=
-  PadicSections.G.PurityGeneralLinear.tame_representation_euler_number
-theorem gaussSumGammaFactorIdentity_holds : PadicSections.G.PurityGeneralLinear.GaussSumGammaFactorIdentity :=
-  PadicSections.G.PurityGeneralLinear.localGammaFactor_holds
 theorem purity_fundamentalIdentity : PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory.E1 :=
   PadicSections.G.fundamentalIdentity_holds
-theorem purity_inducedEulerProduct : PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory.E2 :=
-  PadicSections.G.inducedEulerProduct_holds
 theorem di_holds₃ : PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory.FieldOfCoverExists :=
   PadicSections.G.fieldOfCoverExists_holds
 theorem purityMain_df : PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory.DifferentInCovers :=
@@ -148,10 +137,6 @@ theorem purityMain_pts : PadicSections.G.FunctionFieldLanglands.LocalSystemEquid
   PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution.pts_holds
 theorem purityMain_lin : PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution.Lin :=
   PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution.lin_holds
-theorem purityMain_fib : PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution.Fib :=
-  PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution.fib_holds
-theorem purityMain_cen : PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution.Cen :=
-  PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution.cen_holds
 theorem purityMain_spr : PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution.GoodReductionAtUnitConstants :=
   PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution.goodReductionSpreading_holds
 theorem purity_auxiliary_fifth : PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution.ZFg :=
@@ -170,16 +155,12 @@ theorem purityMain_art : PadicSections.G.FunctionFieldLanglands.LocalSystemEquid
   asmH_holds₂.2.2.1
 theorem purity_auxiliary_eighth : PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution.Rst :=
   asmH_holds₂.2.2.2.1
-theorem rankOne_statement_holds : PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution.WeightZeroRankOne :=
-  asmH_holds₂.2.2.2.2.1
 theorem purityMain_mean : PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution.Mean :=
   asmH_holds₂.2.2.2.2.2.2.1
 theorem purityMain_nrm : PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution.Nrm :=
   asmH_holds₂.2.2.2.2.2.2.2.2.2.1
 theorem UlxHd_rpush : PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution.RPush :=
   asmH_holds₂.2.2.2.2.2.2.2.2.2.2.1
-theorem purityMain_det : PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution.Det :=
-  PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution.det_of rankOne_statement_holds
 theorem purityMain_u0 : PadicSections.G.PurityGeneralLinear.U0 :=
   PadicSections.G.PurityGeneralLinear.galois_rep_unique_of_chebotarev chebotarev_statement_holds
 theorem purityMain_u1 : PadicSections.G.PurityGeneralLinear.U1 :=
@@ -212,30 +193,4 @@ theorem pureRootsAfterFieldExtension_holds : PadicSections.G.PurityGeneralLinear
   PadicSections.G.PurityGeneralLinear.weights_of_artinSchreierTwist purityMain_LC purityMain_u0 purityMain_pts dg_holds₃ ck_holds₂ purity_artinSchreierTwist_two purity_artinSchreierTwist_three purity_artinSchreierTwist_four purity_artinSchreierTwist_five
 theorem purityMain_W2 : PadicSections.G.PurityGeneralLinear.W2 :=
   PadicSections.G.PurityGeneralLinear.weil_weight_bound_on_curves_implication purityMain_ue1 purityMain_LC purityMain_k0 wg_holds₂ wy_holds₂ ws_holds₂ pureRootsAfterFieldExtension_holds
-theorem rh_holds₂ : PadicSections.G.PurityGeneralLinear.RiemannHypothesisForCuspFormPairs :=
-  PadicSections.G.PurityGeneralLinear.riemann_hypothesis_of_weight_bounds purityMain_LC purityMain_k0 purityMain_W2 ws_holds₂
-theorem purityMain_z1 : PadicSections.G.PurityGeneralLinear.Z1 :=
-  PadicSections.G.PurityGeneralLinear.purity_central_lemma purityMain_cen
-theorem purityMain_z2 : PadicSections.G.PurityGeneralLinear.Z2 :=
-  PadicSections.G.PurityGeneralLinear.purity_lemma_of_finiteDeterminantTwist purityMain_kf purityMain_LC purityMain_k0
-theorem pw_holds₂ : PadicSections.G.PurityGeneralLinear.ExistsPowerRepresentations :=
-  PadicSections.G.PurityGeneralLinear.purity_lemma_two_holds
-theorem ft_holds₂ : PadicSections.G.PurityGeneralLinear.FT :=
-  PadicSections.G.PurityGeneralLinear.functionFieldGaloisRep_of_purity purityMain_LC purityMain_k0 purityMain_z1 purityMain_z2 pw_holds₂
-theorem fb_holds₄ : PadicSections.G.PurityGeneralLinear.BaseChangeAndInduction₃ :=
-  PadicSections.G.PurityGeneralLinear.functionFieldBaseChange_of_fundamentalIdentity purity_fundamentalIdentity di_holds₃ purity_auxiliary_fourth purityMain_LC purityMain_k0 purityMain_z1 purityMain_z2
-theorem purityMain_p1 : PadicSections.G.PurityGeneralLinear.P1 :=
-  PadicSections.G.PurityGeneralLinear.purity_on_curves_of_langlands_correspondence purityMain_LC dg_holds₃ purity_auxiliary_eighth purityMain_pts
-theorem purityMain_p2 : PadicSections.G.PurityGeneralLinear.P2 :=
-  PadicSections.G.PurityGeneralLinear.generic_purity_of_curve_purity purityMain_pts purity_auxiliary_eighth purityMain_lin purityMain_fib push1_and_res_holds.2 push1_and_res_holds.1 rankOne_statement_holds purityMain_nrm purityMain_det purityMain_p1
-theorem purityMain_p3 : PadicSections.G.PurityGeneralLinear.P3 :=
-  PadicSections.G.PurityGeneralLinear.exists_curve_through_point
-theorem pd_holds₂ : PadicSections.G.PurityGeneralLinear.IrreducibleSystemPureWeightZero :=
-  PadicSections.G.PurityGeneralLinear.purity_in_all_dimensions_of_curve_purity purityMain_pts purityMain_pull purityMain_lin purityMain_nrm purityMain_p1 purityMain_p2 purityMain_p3
-theorem bb_holds₂ : PadicSections.G.PurityGeneralLinear.BB :=
-  PadicSections.G.PurityGeneralLinear.functionFieldPoleBound_of_traceFormula tf_holds₃ purity_fundamentalIdentity purity_inducedEulerProduct di_holds₃ purity_auxiliary_fourth purityMain_k0 wg_holds₂ ec_holds₂
-theorem pk_holds₃ : PadicSections.G.PurityGeneralLinear.BoundedSeparatedVectorsPacking :=
-  PadicSections.G.PurityGeneralLinear.purity_lemma_one_holds
-theorem purityMain_FN : PadicSections.G.PurityGeneralLinear.FiniteClassesTameOverCover :=
-  PadicSections.G.PurityGeneralLinear.functionalEquation_of_langlands_of_weights purityMain_wd purityMain_kf purityMain_LC purityMain_k0 purityMain_W2 bb_holds₂ pk_holds₃
 end PadicSections.G.PurityGeneralLinear

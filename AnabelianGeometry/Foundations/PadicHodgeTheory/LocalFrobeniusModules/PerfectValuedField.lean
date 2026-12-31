@@ -46,9 +46,6 @@ def IsClosedAddSubgroup (S : Set (WittFractionField p P)) : Prop := 0 ∈ S ∧ 
   ∀ x, (∀ n : ℤ, ∃ y ∈ S, x - y ∈ WittDigitsVanishBelow p n) → x ∈ S
 
 
-def PEx : Prop := ∀ (p : ℕ) [Fact p.Prime] (κ : Type) [Field κ] [Finite κ] [CharP κ p],
-  ∃ (P : Type) (_ : Field P) (_ : CharP P p) (_ : PerfectRing P p) (ι : P →+* HahnSeries ℚ κ), IsCompletedPerfection p ι
-
 def D1 : Prop := ∀ (p : ℕ) [Fact p.Prime] (κ P : Type) [Field κ] [CharP κ p] [PerfectRing κ p]
   [Field P] [CharP P p] [PerfectRing P p] (ι : P →+* HahnSeries ℚ κ), IsCompletedPerfection p ι →
   ((∀ x : WittFractionField p P, (∀ a, Dgt p x a ↔ a = dg p x) ∧ ∀ r, dg p ((p : WittFractionField p P) * x) (r + 1) = dg p x r ∧
@@ -72,12 +69,6 @@ def D3 : Prop := ∀ (p : ℕ) [Fact p.Prime] (κ P : Type) [Field κ] [CharP κ
       fb p x ∈ GG p ι θ r₀ (k - 1) ∧ (dg p x r₀ ≠ 0 → x⁻¹ ∈ GG p ι θ (-r₀) k)) ∧
     ∀ (f : ℕ) (N : ℤ) (y : WittFractionField p P), 1 ≤ f → y ∈ WittDigitsVanishBelow p r₀ →
       (∃ x ∈ GG p ι θ r₀ k, (⇑(fb p))^[f] y - y - x ∈ WittDigitsVanishBelow p N) → ∃ x ∈ GG p ι θ r₀ k, y - x ∈ WittDigitsVanishBelow p N)
-
-def D4 : Prop := ∀ (p : ℕ) [Fact p.Prime] (κ P : Type) [Field κ] [CharP κ p] [PerfectRing κ p]
-  [Field P] [CharP P p] [PerfectRing P p] (ι : P →+* HahnSeries ℚ κ), IsCompletedPerfection p ι →
-  ∀ (f : ℕ) (ρ : ℚ), 1 ≤ f → 0 < ρ → ∃ c : ℤ, ∀ b : WittFractionField p P, IsUnitWithoutZerosBeyondRadius p ι ρ b → ∃ u, IsUnitWithoutZerosBeyondRadius p ι ρ u ∧
-    dg p u 0 = 1 ∧ b * (⇑(fb p))^[f] u / (u * tm p (dg p b 0)) ∈ RadiusValuationAtLeast p ι 0 (-1) ∧
-    ∀ (θ : ℕ) (k : ℤ), 1 ≤ θ → b ∈ GG p ι θ 0 k → u ∈ GG p ι (θ + 1) 0 (k + c)
 
 end Loc
 end G

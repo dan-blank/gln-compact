@@ -46,13 +46,6 @@ def Rc2Red : Prop :=
         rootCharacterSum l D b e1 P₀ Bp om e x =
           ∑ᶠ y ∈ HE.EvaluatedRootsInFiniteField p D i u (specializeCoeffsAt t P₀) (n * e), ((om (z y) : ℂˣ) : ℂ)
 
-def Rc2Split : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] (D : HE.Datum K), HE.EvAx p D →
-  ∀ (k : ℕ) (Pf : Fin k → Polynomial D.Om) (P : Polynomial D.Om), (∏ j, Pf j) = P → P.Separable →
-  ∀ i, (∀ j n, (Pf j).coeff n ∈ D.R i) →
-  HE.AA D fun u => ∀ N', 1 ≤ N' → ∀ f : HE.Cl K → ℂ,
-    ∑ j, ∑ᶠ y ∈ HE.EvaluatedRootsInFiniteField p D i u (Pf j) N', f y = ∑ᶠ y ∈ HE.EvaluatedRootsInFiniteField p D i u P N', f y
-
 end G
 end PadicSections
 

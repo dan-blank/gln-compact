@@ -15,10 +15,4 @@ def OrderOfNormAtPoint : Prop := ∀ (l : ℕ) [Fact l.Prime] (Ω κ F : Type) [
   algebraMap Ω⟮u⟯ F (Algebra.norm Ω⟮u⟯ f) * Polynomial.aeval u q = (u - algebraMap Ω F z) ^ m * Polynomial.aeval u p →
   m = E.sum fun Q n => if Val Q u z then n else 0
 
-def NormReducesToResidueNorms : Prop := ∀ (l : ℕ) [Fact l.Prime] (Ω κ F : Type) [Field Ω] [Field κ] [Field F] [Algebra Ω F] (b : ConstantFieldWithResidueMap l Ω κ) (M : GaussModel b F)
-  (u : F), (u = M.t ∨ u = M.t⁻¹) → ∀ a ∈ IntegralOverChart b u, ∃ g : Polynomial b.O,
-  algebraMap Ω⟮u⟯ F (Algebra.norm Ω⟮u⟯ a) = g.eval₂ (ArtinSchreierPicard.up b.O) u ∧ ∃ gi : Fin M.n → Polynomial κ,
-    (∀ i, algebraMap κ⟮M.red i u⟯ (M.Fb i) (Algebra.norm κ⟮M.red i u⟯ (M.red i a)) = Polynomial.aeval (M.red i u) (gi i)) ∧
-    g.map b.r = ∏ i, gi i
-
 end PadicSections.G.LocalCurveModels

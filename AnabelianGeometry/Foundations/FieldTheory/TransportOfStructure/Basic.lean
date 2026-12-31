@@ -81,19 +81,6 @@ theorem powerRelation_conjByFieldIso_iff (r : ℕ) [Fact r.Prime] (x y : GaloisC
     rw [hs, conjByFieldIso_pow_app] at h2
     rw [hc, conjByFieldIso_pow_app, h N b (φ.injective h1) (φ.injective h2)]
 
-theorem isPadicPow_conjByFieldIso_iff (r : ℕ) [Fact r.Prime] (τ x : GaloisClosureAutGroup E A) (b : ℤ_[r]) :
-    IsPadicPow E A' r (ConjByFieldIso φ τ) (ConjByFieldIso φ x) b ↔ IsPadicPow E A r τ x b := by
-  unfold IsPadicPow
-  constructor
-  · intro h N a ha
-    have := h N (φ a) (by rw [conjByFieldIso_pow_app, ha])
-    rw [conjByFieldIso_app, conjByFieldIso_pow_app] at this
-    exact φ.injective this
-  · intro h N a' ha
-    obtain ⟨a, rfl⟩ := φ.surjective a'
-    rw [conjByFieldIso_pow_app] at ha
-    rw [conjByFieldIso_app, conjByFieldIso_pow_app, h N a (φ.injective ha)]
-
 end GaloisPropertyTransport
 
 end G

@@ -143,5 +143,4 @@ theorem U7_of (hM1 : M1) (hM2 : M2) (hM3 : M3) (hAx : AxLemma₄) (hN1 : N1) (hL
     calc (p1.2 - S.C.c (b.j cy)) * w * (p1.1 - S.C.c (b.j cx)) = (p1.2 - S.C.c (b.j cy)) * ((p1.1 - S.C.c (b.j cx)) * w) := by ring
       _ = p1.2 - S.C.c (b.j cy) := by rw [hw1, mul_one]
 
-theorem U7_holds (hM1 : M1) (hM2 : M2) (hM3 : M3) (hAx : AxLemma₄) (hN1 : N1) (hL1 : L1) : U7 := U7_of hM1 hM2 hM3 hAx hN1 hL1
 end PadicSections.G.LocalCurveModels

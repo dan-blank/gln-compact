@@ -4,9 +4,6 @@ open Classical
 namespace PadicSections.G.FunctionFieldLanglands.B2
 variable {ka K : Type} [Field ka] [Field K] [Algebra ka K] {k : ℕ}
 
-theorem congruent_one_mul {V : P ka K} {n : ℤ} {x y : GL (Fin k) K} (hx : Cong V n x) (hy : Cong V n y) : Cong V n (x * y) := by
-  simpa using cong_inv_mul (cong_inv₂ hx) hy
-
 theorem local_global_hecke_holds : LevelOffBadSetForLocalGroups := by
   intro ka K Om _ _ _ _ gen K0 om ψ k fr pi S N H hpi hN hH
   have := fr.1

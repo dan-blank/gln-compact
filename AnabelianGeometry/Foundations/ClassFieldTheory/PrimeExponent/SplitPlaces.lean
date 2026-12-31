@@ -90,8 +90,6 @@ def IsLocalInvariantSystem (W : Subgroup (HE.GK ℚ)) [NumberField (Fx W)] (c : 
     finrank (ZMod l) (H1 l W c S true) + 1 =
       #S + finrank ℚ (Fx W) + finrank (ZMod l) (H1 l W c S false ⊓ VanishingOnDecompositionGroups l W S : Submodule (ZMod l) (W → ZMod l))
 
-def N3 : Prop := l ≠ 2 → ∀ (W : Subgroup (HE.GK ℚ)) [NumberField (Fx W)] (c : W), Q2 l W c → ∃ iv, IsLocalInvariantSystem l W c iv
-
 end PrimeExponentGaloisCohomology
 end G
 end PadicSections

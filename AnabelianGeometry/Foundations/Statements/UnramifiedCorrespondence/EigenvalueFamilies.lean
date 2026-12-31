@@ -30,10 +30,4 @@ def QuotientForAll : Prop := ∀ (ka K : Type) [Field ka] [Field K] [Algebra ka 
   IsAdmissibleCurveCoordinates C ka S → 1 ≤ e → IsEigenvalueFamily C S r b A → Cof C S e A → Quo C S j e A
 def DescentForAll : Prop := ∀ (ka K : Type) [Field ka] [Field K] [Algebra ka K] (C : CoordinateChart K) [Fact C.p.Prime] (S : ValuationSubringSet K) (PP : ValuationSubring HR.Qb) r b e₀ A (t : HR.Qbˣ),
   IsAdmissibleCurveCoordinates C ka S → PP.valuation (C.p : HR.Qb) < 1 → IsEigenvalueFamily C S r b A → (∀ j e, e.Prime → e₀ ≤ e → Quo C S j e A) → Out C S PP fun n z => (A n z).map ((t : HR.Qb) ^ n * ·)
-def LCof : Prop := IsotypicSumOnSquare → TestCharactersExist → HCof
-def LKey : Prop := LocalSystemEquidistribution.Cen → SymmetricFunctionAlgebra.Div → Key
-def QuotientImplication : Prop := WeakChebotarevFunctionField → HDw → Key → QuotientForAll
-def BrauerDescentImplication : Prop := WeakChebotarevFunctionField → GreenBrauerCharacters.BrauerInductionNilpotent → DescentForAll
-def UnramifiedReductionImplication : Prop := HCh → HCof → QuotientForAll → DescentForAll → URv
-def LDw : Prop := DworkTheory.ArtinHasseSplitting → DworkTheory.Tr → SymmetricFunctionAlgebra.Slope → DworkTheory.Split → DworkTheory.Lang → HDw
 end PadicSections.G.FunctionFieldLanglands

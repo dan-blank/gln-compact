@@ -40,10 +40,6 @@ theorem co_coords_unique {L : Type} [Field L] {a x y x' y' : L} {P : Pt a} (h : 
   obtain ⟨h2, e⟩ := h'
   simpa using e
 
-theorem ne_zero_of_co {L : Type} [Field L] {a x y : L} {P : Pt a} (h : HasAffineCoordinates₂ P x y) : P ≠ 0 := by
-  obtain ⟨h1, rfl⟩ := h
-  exact WeierstrassCurve.Affine.Point.some_ne_zero h1
-
 theorem exists_co_of_ne_zero {L : Type} [Field L] {a : L} {P : Pt a} (h : P ≠ 0) : ∃ x y, HasAffineCoordinates₂ P x y := by
   cases P with
   | zero => exact absurd rfl h

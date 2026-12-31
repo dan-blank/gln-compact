@@ -1,4 +1,4 @@
-import AnabelianGeometry.Foundations.ClassFieldTheory.UnramifiedCharacterLifting.Statements
+import AnabelianGeometry.Foundations.ClassFieldTheory.UnramifiedCharacterBound.Statements
 
 namespace PadicSections
 namespace G
@@ -25,22 +25,6 @@ theorem exists_isPrimitiveRoot_prime_pow_of_functionFieldSetting (hS : IsFiniteF
   have : IsAlgClosed A := hS.2.2.2.2.isAlgClosed
   have : NeZero ((r ^ c : ℕ) : A) := ⟨natCast_prime_pow_ne_zero_of_functionFieldSetting hS hr hrp c⟩
   exact HasEnoughRootsOfUnity.exists_primitiveRoot A (r ^ c)
-
-theorem exists_pow_eq_of_functionFieldSetting (hS : IsFiniteFunctionFieldSetting p ka E A) (n : ℕ) (hn : n ≠ 0) (g : A) :
-    ∃ α : A, α ^ n = g := by
-  have : IsAlgClosed A := hS.2.2.2.2.isAlgClosed
-  exact IsAlgClosed.exists_pow_nat_eq g (Nat.pos_of_ne_zero hn)
-
-theorem isFrobeniusPeriodicConstant_of_root_of_unity (hS : IsFiniteFunctionFieldSetting p ka E A) {r : ℕ} (hr : r.Prime) (hrp : r ≠ p)
-    (c : ℕ) (z : A) (hz : z ^ (r ^ c) = 1) : IsFrobeniusPeriodicConstant p A z := by
-  have hcop : Nat.Coprime p (r ^ c) :=
-    Nat.Coprime.pow_right _ ((Nat.coprime_primes hS.1 hr).mpr hrp.symm)
-  refine ⟨Nat.totient (r ^ c), Nat.totient_pos.mpr (pow_pos hr.pos c), ?_⟩
-  have hm : p ^ Nat.totient (r ^ c) % (r ^ c) = 1 % (r ^ c) := Nat.ModEq.pow_totient hcop
-  have key : ∀ m : ℕ, z ^ m = z ^ (m % (r ^ c)) := by
-    intro m
-    conv_lhs => rw [← Nat.div_add_mod m (r ^ c), pow_add, pow_mul, hz, one_pow, one_mul]
-  rw [key, hm, ← key, pow_one]
 
 theorem valuation_eq_one_of_pow_eq_one₆ {W : ValuationSubring A} (a : A) (ha : a ≠ 0) (m : ℕ) (hm : 1 ≤ m)
     (h : W.valuation a ^ m = 1) : W.valuation a = 1 := by

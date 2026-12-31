@@ -90,13 +90,6 @@ theorem cj_valuation_lt_one_iff (σ : F' ≃ₐ[F] F') (W : ValuationSubring F')
     (cj σ W).valuation y < 1 ↔ W.valuation (σ.symm y) < 1 := by
   rw [lt_one_iff, lt_one_iff, mem_cj_iff_symm_mem, map_inv₀, map_eq_zero_iff _ σ.symm.injective]
 
-theorem conjugate_valuation_eq_one_iff (σ : F' ≃ₐ[F] F') (W : ValuationSubring F') (y : F') :
-    (cj σ W).valuation y = 1 ↔ W.valuation (σ.symm y) = 1 := by
-  have h1 : (cj σ W).valuation y ≤ 1 ↔ W.valuation (σ.symm y) ≤ 1 := by
-    rw [ValuationSubring.valuation_le_one_iff, ValuationSubring.valuation_le_one_iff, mem_cj_iff_symm_mem]
-  rw [le_antisymm_iff, le_antisymm_iff, h1, ← not_lt (a := (cj σ W).valuation y),
-    ← not_lt (a := W.valuation (σ.symm y)), cj_valuation_lt_one_iff]
-
 theorem smul_cen (σ : F' ≃ₐ[F] F') (W : ValuationSubring F') (hW : W.comap (algebraMap F F') = V) :
     σ • cen V W hW = cen V (cj σ W) (comap_conjugate_valuationSubring V σ W hW) := by
   ext b

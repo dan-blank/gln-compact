@@ -6,11 +6,6 @@ namespace G
 
 variable {E : Type} [Field E]
 
-theorem closureAutGroup_eq_absoluteGaloisGroup : GaloisClosureAutGroup E (HE.Cl E) = HE.GK E := rfl
-
-theorem valuationSubringImage_eq_act (g : HE.GK E) (W : ValuationSubring (HE.Cl E)) :
-    ValuationSubringImage g W = HE.act g W := rfl
-
 theorem fixesValuationSubring_closure_iff (g : HE.GK E) (W : ValuationSubring (HE.Cl E)) :
     FixesValuationSubring g W ↔ ∀ a, g a ∈ W ↔ a ∈ W := fixesValuationSubring_iff
 

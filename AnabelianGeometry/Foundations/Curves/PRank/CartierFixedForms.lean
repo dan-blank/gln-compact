@@ -9,14 +9,6 @@ open PadicSections.B PadicSections.O
 
 variable (k F : Type) [Field k] [Field F] [Algebra k F]
 
-def holo : Submodule k (KaehlerDifferential k F) := BoundedPoleForms k F 0
-
-def cFix (C : KaehlerDifferential k F →+ KaehlerDifferential k F)
-    (W : Submodule k (KaehlerDifferential k F)) : Set (KaehlerDifferential k F) :=
-  {ω | ω ∈ W ∧ C ω = ω}
-
-def picTors (n : ℕ) : Set (PicardZero k F) := {x | n • x = 0}
-
 variable {k F}
 
 def rhZ (l : ℕ) (i : ℤ) : ℤ := (2 * i + l) / (2 * l)
@@ -43,17 +35,6 @@ structure KummerCyclicCover (l : ℕ) (E : Type) [Field E] [Algebra k E] [Algebr
   pow : y ^ l = algebraMap F E f
   gen : Algebra.adjoin F {y} = ⊤
   deg : Module.finrank F E = l
-
-def KummerCyclicCover.newForms {l : ℕ} {E : Type} [Field E] [Algebra k E] [Algebra F E]
-    [IsScalarTower k F E] (c : KummerCyclicCover (k := k) (F := F) l E) :
-    Submodule k (KaehlerDifferential k E) :=
-  Submodule.span k {ω | ∃ j : ℕ, 0 < j ∧ j < l ∧ ∃ η : KaehlerDifferential k F,
-    ω = c.y ^ j • pull E η}
-
-def KummerCyclicCover.newHolo {l : ℕ} {E : Type} [Field E] [Algebra k E] [Algebra F E]
-    [IsScalarTower k F E] (c : KummerCyclicCover (k := k) (F := F) l E) :
-    Submodule k (KaehlerDifferential k E) :=
-  holo k E ⊓ c.newForms
 
 end
 

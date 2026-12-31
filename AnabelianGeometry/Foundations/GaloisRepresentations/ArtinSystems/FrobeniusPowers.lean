@@ -1,7 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.GaloisRepresentations.ArtinSystems.GeometricSubgroup
 import AnabelianGeometry.Foundations.GaloisRepresentations.ArtinSystems.LevelLimitUniqueness
-import AnabelianGeometry.Foundations.FieldTheory.GaloisHomomorphism.Statement
 
 namespace PadicSections.G.GeometricGaloisSubgroup
 
@@ -33,32 +32,11 @@ def GeometricSubgroupProfinite : Prop :=
     IsClosed ((GeometricGaloisSubgroup₅ L p : Subgroup (GK L)) : Set (GK L)) ∧ commutator (GK L) ≤ GeometricGaloisSubgroup₅ L p ∧
       CompactSpace (GK L) ∧ TotallyDisconnectedSpace (GK L)
 
-def ConstantQuotientMapContinuousHom : Prop :=
-  ∀ (p : ℕ), p.Prime →
-  ∀ (ka K : Type) [Field ka] [Finite ka] [CharP ka p] [Field K] [Algebra ka K],
-    B.IsFunField ka K →
-  ∀ (kb L : Type) [Field kb] [Finite kb] [CharP kb p] [Field L] [Algebra kb L],
-    B.IsFunField kb L →
-  ∀ j : Cl L → Cl K, ConstIso p j → ∀ c : GK K → GK L,
-    (∀ g, ∀ x ∈ kSet (K := L) p, j (c g x) = g (j x)) →
-    ∃ d : GK K →* GK L ⧸ GeometricGaloisSubgroup₅ L p, Continuous d ∧ (∀ g, QuotientGroup.mk' (GeometricGaloisSubgroup₅ L p) (c g) = d g) ∧
-      (∀ g, d g = 1 ↔ g ∈ GeometricGaloisSubgroup₅ K p) ∧ IsOpen (Set.range d) ∧
-      (∀ g, c g ∈ PositiveFrobeniusOnConstants L p ↔ g ∈ PositiveFrobeniusOnConstants K p)
-
 def GaloisDensityAndGeneration : Prop :=
   ∀ (p : ℕ), p.Prime →
   ∀ (ka K : Type) [Field ka] [Finite ka] [CharP ka p] [Field K] [Algebra ka K],
     B.IsFunField ka K →
     Dense (PositiveFrobeniusOnConstants K p) ∧ ∃ g0 : GK K,
       (Subgroup.closure (insert g0 ((GeometricGaloisSubgroup₅ K p : Subgroup (GK K)) : Set (GK K)))).topologicalClosure = ⊤
-
-def GaloisGroupRegularity : Prop :=
-  ∀ (p : ℕ), p.Prime →
-  ∀ (kb L : Type) [Field kb] [Finite kb] [CharP kb p] [Field L] [Algebra kb L],
-    B.IsFunField kb L → Reg (GeometricGaloisSubgroup₅ L p) (PositiveFrobeniusOnConstants L p)
-
-def FieldRigidityOfGroupRigidity : Prop :=
-  StableSystemConjugateToHom → HomH.OpenGaloisHomFromFieldHom → GeometricSubgroupProfinite → ConstantQuotientMapContinuousHom → GaloisDensityAndGeneration → GaloisGroupRegularity →
-    GaloisMapFunctionFieldRigidity
 
 end PadicSections.G

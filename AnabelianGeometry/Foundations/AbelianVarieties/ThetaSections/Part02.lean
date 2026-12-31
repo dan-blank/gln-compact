@@ -147,9 +147,6 @@ theorem fixed_neg_intermediateField {L : IntermediateField K Ω} {X : T.M} (hX :
 
 theorem fixed_zero_intermediateField (L : IntermediateField K Ω) : T.IsFixedOverSubfield L (0 : T.M) := fun σ _ => smul_zero σ
 
-theorem fixed_zsmul_intermediateField {L : IntermediateField K Ω} {X : T.M} (hX : T.IsFixedOverSubfield L X) (n : ℤ) :
-    T.IsFixedOverSubfield L (n • X) := fun σ hσ => by rw [smul_comm, hX σ hσ]
-
 end ThetaVarietyData
 
 end PadicSections.G.ThetaVarieties

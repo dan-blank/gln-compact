@@ -34,18 +34,6 @@ theorem divisor_push_autOne (D : HDiv k F) : HDiv.push (ConstantPreservingAutPow
   have : HPlace.push (ConstantPreservingAutPowers.one (k := k) (F := F)) = id := funext ConstantPreservingAutPowers.push_one
   rw [this, Finsupp.mapDomain_id]
 
-theorem divisor_push_autPow (s : ConstantPreservingAut₃ k F) (n : ℕ) (D : HDiv k F) :
-    HDiv.push (ConstantPreservingAutPowers.pow s n) D = (HDiv.push s)^[n] D := by
-  induction n generalizing D with
-  | zero => exact divisor_push_autOne D
-  | succ n ih =>
-    change HDiv.push (ConstantPreservingAutPowers.mul s (ConstantPreservingAutPowers.pow s n)) D = _
-    rw [divisor_push_autMul, ih, Function.iterate_succ_apply']
-
-theorem divisor_push_single_eq_single_push (s : ConstantPreservingAut₃ k F) (V : HPlace k F) (n : ℤ) :
-    HDiv.push s (Finsupp.single V n) = Finsupp.single (HPlace.push s V) n := by
-  simp [HDiv.push, Finsupp.mapDomain.addMonoidHom_apply, Finsupp.mapDomain_single]
-
 theorem pic0ClassOfDegZero_eq_of_eq {D D' : HDiv k F} (h : D = D') (hD : D.deg = 0) (hD' : D'.deg = 0) :
     Pic0ClassOfDegZero D hD = Pic0ClassOfDegZero D' hD' := by
   subst h; rfl
@@ -53,23 +41,6 @@ theorem pic0ClassOfDegZero_eq_of_eq {D D' : HDiv k F} (h : D = D') (hD : D.deg =
 theorem pic0_push_pic0ClassOfDegZero (s : ConstantPreservingAut₃ k F) (D : HDiv k F) (hD : D.deg = 0) :
     PicardZero.push placeDegreeAutInvariant_holds s (Pic0ClassOfDegZero D hD) =
       Pic0ClassOfDegZero (HDiv.push s D) (by rw [HDiv.deg_push placeDegreeAutInvariant_holds]; exact hD) := rfl
-
-theorem pic0ClassOfDegZero_add (D D' : HDiv k F) (hD : D.deg = 0) (hD' : D'.deg = 0)
-    (h : (D + D').deg = 0) : Pic0ClassOfDegZero (D + D') h = Pic0ClassOfDegZero D hD + Pic0ClassOfDegZero D' hD' := rfl
-
-theorem pic0ClassOfDegZero_sub (D D' : HDiv k F) (hD : D.deg = 0) (hD' : D'.deg = 0)
-    (h : (D - D').deg = 0) : Pic0ClassOfDegZero (D - D') h = Pic0ClassOfDegZero D hD - Pic0ClassOfDegZero D' hD' := rfl
-
-theorem pic0ClassOfDegZero_eq_zero_iff (D : HDiv k F) (hD : D.deg = 0) : Pic0ClassOfDegZero D hD = 0 ↔ D ∈ Prin k F := by
-  unfold Pic0ClassOfDegZero
-  rw [QuotientAddGroup.eq_zero_iff, AddSubgroup.mem_addSubgroupOf]
-
-theorem pic0ClassOfDegZero_eq_iff_sub_mem_prin (D D' : HDiv k F) (hD : D.deg = 0) (hD' : D'.deg = 0) :
-    Pic0ClassOfDegZero D hD = Pic0ClassOfDegZero D' hD' ↔ D - D' ∈ Prin k F := by
-  have hs : (D - D').deg = 0 := by
-    change degHom k F (D - D') = 0
-    rw [map_sub]; change D.deg - D'.deg = 0; rw [hD, hD', sub_zero]
-  rw [← pic0ClassOfDegZero_eq_zero_iff _ hs, pic0ClassOfDegZero_sub D D' hD hD' hs, sub_eq_zero]
 
 theorem exists_pic0ClassOfDegZero_eq (x : PicardZero k F) : ∃ (D : HDiv k F) (hD : D.deg = 0), Pic0ClassOfDegZero D hD = x := by
   obtain ⟨⟨D, hD⟩, rfl⟩ := QuotientAddGroup.mk_surjective x
@@ -95,10 +66,6 @@ theorem pic0_push_autPow (s : ConstantPreservingAut₃ k F) (n : ℕ) (x : Picar
   | succ n ih =>
     change PicardZero.push placeDegreeAutInvariant_holds (ConstantPreservingAutPowers.mul s (ConstantPreservingAutPowers.pow s n)) x = _
     rw [pic0_push_autMul, ih, Function.iterate_succ_apply']
-
-theorem piP_pow {q : ℕ} (m : FrobeniusModel q k F) (b : ℕ) (hb : 0 < b) (x : PicardZero k F) :
-    (m.pow b hb).piP x = (m.piP)^[b] x :=
-  pic0_push_autPow m.pi b x
 
 end
 

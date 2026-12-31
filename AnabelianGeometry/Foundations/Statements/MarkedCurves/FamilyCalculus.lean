@@ -114,23 +114,10 @@ def A7G (PP : ValuationSubring Qb) (C : CurveFamilyAnyGenus p l n K π) (PL : Se
           uMap PP (e x) = uMap PP (MonoidAlgebra.single (om ^ i) 1)) ∧
       ((¬ ∃ f : C.L x.1.s, f ≠ 0 ∧ IsDivOf (kF (K := K) p) (C.L x.1.s) f (muDiv p l n x μ)) → uMap PP (e x) = 0)
 
-def A7Z (C : CurveFamilyAnyGenus p l n K π) (PL : Set (ValuationSubring (HE.Cl K)))
-    (Gla : ℕ → ℕ → Subgroup (HE.GK K)) (ze : ℕ → ValuationSubring (HE.Cl K) → kF (K := K) p)
-    (m b : ℕ) (RR : (r : ℕ) → Subring (PointTupleWithDegree (CurveFamilyPointData C PL Gla m b) r → UnitsGroupRing₂)) : Prop :=
-  C.g = 0 → ∀ r (μ : Fin n ⊕ Fin r → ℤ) (x₀ x₁ : Fin n ⊕ Fin r), μ x₀ = 0 → μ x₁ = 0 → ∑ i, μ i = 0 →
-    ∀ om : Qbˣ, IsPrimitiveRoot om (l ^ b) → ∃ e ∈ RR r, ∀ x ∈ AXs (CurveFamilyPointData C PL Gla m b) r,
-      ∀ f c₀ c₁, DivVal p l n x μ x₀ x₁ f c₀ c₁ →
-        ∀ i : ℕ, (c₀ / c₁) ^ ((p ^ x.2.1 - 1) / l ^ b) = ze b x.1.s ^ i → e x = MonoidAlgebra.single (om ^ i) 1
-
 def FamilyCalculus [Fact l.Prime] (PP : ValuationSubring Qb) (C : CurveFamilyAnyGenus p l n K π) (PL : Set (ValuationSubring (HE.Cl K)))
     (Gla : ℕ → ℕ → Subgroup (HE.GK K)) (ze : ℕ → ValuationSubring (HE.Cl K) → kF (K := K) p)
     (sm : (m b : ℕ) → ℕ → (r : ℕ) → PointTupleWithDegree (CurveFamilyPointData C PL Gla m b) r → PointTupleWithDegree (CurveFamilyPointData C PL Gla m b) r → Prop) (r₁ : ℕ) : Prop :=
   ∀ m b, 1 ≤ m → 1 ≤ b → ∃ RR, BaseFamilyCalculus p l n PP C PL Gla sm r₁ m b RR ∧ A7G p l n PP C PL Gla ze m b RR
-
-def FamilyCalculusWithZeros [Fact l.Prime] (PP : ValuationSubring Qb) (C : CurveFamilyAnyGenus p l n K π) (PL : Set (ValuationSubring (HE.Cl K)))
-    (Gla : ℕ → ℕ → Subgroup (HE.GK K)) (ze : ℕ → ValuationSubring (HE.Cl K) → kF (K := K) p)
-    (sm : (m b : ℕ) → ℕ → (r : ℕ) → PointTupleWithDegree (CurveFamilyPointData C PL Gla m b) r → PointTupleWithDegree (CurveFamilyPointData C PL Gla m b) r → Prop) (r₁ : ℕ) : Prop :=
-  ∀ m b, 1 ≤ m → 1 ≤ b → ∃ RR, BaseFamilyCalculus p l n PP C PL Gla sm r₁ m b RR ∧ A7Z p l n C PL Gla ze m b RR
 
 end CalcGP
 

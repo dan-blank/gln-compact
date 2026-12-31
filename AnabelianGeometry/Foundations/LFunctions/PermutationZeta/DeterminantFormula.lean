@@ -1,8 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.LFunctions.PermutationZeta.Statements
 import AnabelianGeometry.Foundations.CurvesGoodReduction.Curves.PlacesDegreeOne
-import AnabelianGeometry.Foundations.Algebra.LambdaOperations.NewtonIdentity
-import AnabelianGeometry.Foundations.Algebra.LambdaOperations.ElementarySymmetric
 
 namespace PadicSections
 namespace G
@@ -66,49 +64,6 @@ theorem zetaEqWeightZeta_holds : ZetaEqWeightZeta := by
       by_contra h
       exact Finsupp.mem_support_iff.1 hP (hE.2 P h)
     simp [hw, hS]
-
-namespace TopLambdaCoeffProduct
-
-theorem laI_card_sum_single_eq_single_prod (A : Multiset Qbˣ) :
-    groupRingLambdaCoeff (Multiset.card A) ((A.map fun a => MonoidAlgebra.single a (1 : ℤ)).sum) =
-      MonoidAlgebra.single A.prod (1 : ℤ) := by
-  have h1 : (A.map fun a => MonoidAlgebra.single a (1 : ℤ)).sum =
-      ∑ i : Fin A.toList.length, MonoidAlgebra.single (A.toList[i.1]) (1 : ℤ) := by
-    conv_lhs => rw [← Multiset.coe_toList A]
-    rw [Multiset.map_coe, Multiset.sum_coe]
-    exact (Fin.sum_univ_fun_getElem _ _).symm
-  have h2 : A.prod = ∏ i : Fin A.toList.length, A.toList[i.1] := by
-    conv_lhs => rw [← Multiset.coe_toList A]
-    rw [Multiset.prod_coe, Fin.prod_univ_getElem]
-  have h3 : Multiset.card A = (Finset.univ : Finset (Fin A.toList.length)).card := by simp
-  rw [h1, h2, h3]
-  have := LambdaOperationSums.groupRingLambdaCoeff_sum_single (Finset.univ : Finset (Fin A.toList.length)) (fun i => A.toList[i.1])
-    (Finset.univ : Finset (Fin A.toList.length)).card
-  rw [Finset.powersetCard_self, Finset.sum_singleton] at this
-  exact this
-
-end TopLambdaCoeffProduct
-
-theorem multisetProductDeterminant_holds : MultisetProductDeterminant := by
-  intro X UU hUU A A' rh m α hm hA he he'
-  have h1 : (fun x => MonoidAlgebra.single (A x).prod (1 : ℤ)) ∈ UU := by
-    have := hUU _ he rh
-    convert this using 1
-    funext x
-    rw [← (hA x).1, TopLambdaCoeffProduct.laI_card_sum_single_eq_single_prod]
-  have h1' : (fun x => MonoidAlgebra.single (A' x).prod (1 : ℤ)) ∈ UU := by
-    have := hUU _ he' rh
-    convert this using 1
-    funext x
-    rw [← (hA x).2.1, TopLambdaCoeffProduct.laI_card_sum_single_eq_single_prod]
-  have h2 : (fun x => MonoidAlgebra.single ((A' x).prod)⁻¹ (1 : ℤ)) ∈ UU := by
-    have := (lambdaClosedAdamsClosed_holds X UU hUU).2 m (fun x => (A' x).prod) (fun _ => True) hm
-      (fun x => (hA x).2.2.1) (by simpa using h1')
-    simpa using this
-  have h3 := UU.mul_mem h1 h2
-  convert h3 using 1
-  funext x
-  rw [Pi.mul_apply, MonoidAlgebra.single_mul_single, one_mul, (hA x).2.2.2, mul_inv_cancel_right]
 
 end G
 end PadicSections

@@ -1,6 +1,5 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Algebra.FrobeniusModels.Construction
-import AnabelianGeometry.Foundations.Algebra.TruncatedWittLifts.SimpleRootUniqueness
 import AnabelianGeometry.Foundations.FormalGeometry.WittLiftAxioms.FrobeniusLiftPower
 
 noncomputable section

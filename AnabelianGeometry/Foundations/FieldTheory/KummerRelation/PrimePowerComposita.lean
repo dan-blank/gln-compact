@@ -37,24 +37,5 @@ theorem exists_finrank_sup_eq_prime_pow {B L : Type} [Field B] [Field L] [Algebr
   have : Module.Free B B' := Module.Free.of_divisionRing _ _
   rw [← Module.finrank_mul_finrank B B' C, ← eB.toLinearEquiv.finrank_eq, h1, hd, pow_add]
 
-theorem mem_proL_iff_exists_galois_prime_pow {ka K : Type} [Finite ka] [Field K] {l : ℕ} (hl : l.Prime)
-    {f : AlgebraicClosure K} (hf : f ∈ proL ka K l) :
-    ∃ E : IntermediateField (ConstantFieldCompositum₃ ka K) (AlgebraicClosure K), FiniteDimensional (ConstantFieldCompositum₃ ka K) E ∧
-      IsGalois (ConstantFieldCompositum₃ ka K) E ∧ (∃ a : ℕ, Module.finrank (ConstantFieldCompositum₃ ka K) E = l ^ a) ∧ f ∈ E := by
-  let ι := {E : IntermediateField (ConstantFieldCompositum₃ ka K) (AlgebraicClosure K) //
-    FiniteDimensional (ConstantFieldCompositum₃ ka K) E ∧ IsGalois (ConstantFieldCompositum₃ ka K) E ∧
-      ∃ a : ℕ, Module.finrank (ConstantFieldCompositum₃ ka K) E = l ^ a}
-  have hne : Nonempty ι := ⟨⟨⊥, inferInstance, inferInstance, 0, by simp⟩⟩
-  have hdir : Directed (· ≤ ·) (fun E : ι => E.1) := by
-    rintro ⟨E1, f1, g1, a, ha⟩ ⟨E2, f2, g2, b, hb⟩
-    obtain ⟨c, hc⟩ := exists_finrank_sup_eq_prime_pow hl E1 E2 ha hb
-    have : IsGalois (ConstantFieldCompositum₃ ka K) ↥(E1 ⊔ E2) := isGalois_iff.2 ⟨inferInstance, inferInstance⟩
-    exact ⟨⟨E1 ⊔ E2, inferInstance, this, c, hc⟩, le_sup_left, le_sup_right⟩
-  have h := hf
-  unfold proL at h
-  rw [← SetLike.mem_coe, IntermediateField.coe_iSup_of_directed hdir] at h
-  obtain ⟨E, hE⟩ := Set.mem_iUnion.1 h
-  exact ⟨E.1, E.2.1, E.2.2.1, E.2.2.2, hE⟩
-
 end G
 end PadicSections

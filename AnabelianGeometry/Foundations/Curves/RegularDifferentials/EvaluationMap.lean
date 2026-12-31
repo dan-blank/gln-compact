@@ -1,6 +1,5 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Curves.RegularDifferentials.EvaluationKernel
-import AnabelianGeometry.Foundations.Curves.RegularDifferentials.DualBasisDescent
 
 noncomputable section
 

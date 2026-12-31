@@ -12,14 +12,6 @@ namespace FunctionFieldLFunctionRoots
 
 variable {l : ℕ} [Fact l.Prime] {ka K : Type} [Field ka] [Field K] [Algebra ka K]
 
-theorem isHecke_inv {R : Type} [CommGroup R] {M : Finset (B.HPlace ka K)}
-    {ch : Ide ka K →* Rˣ} (hch : IsHecke M ch) : IsHecke M ch⁻¹ := by
-  obtain ⟨⟨n, hn, hpow⟩, hc, hu⟩ := hch
-  refine ⟨⟨n, hn, fun x => ?_⟩, fun x hx => ?_, fun x hx hM => ?_⟩
-  · rw [MonoidHom.inv_apply, inv_pow, hpow, inv_one]
-  · rw [MonoidHom.inv_apply, hc x hx, inv_one]
-  · rw [MonoidHom.inv_apply, hu x hx hM, inv_one]
-
 theorem isLocU_eq {R : Type} [CommMonoid R] {M : Finset (B.HPlace ka K)}
     {ch : Ide ka K →* Rˣ} (hch : IsHecke M ch) (v : B.HPlace ka K) (X : Ide ka K)
     (hX : IsLocU v X) :
@@ -80,15 +72,6 @@ theorem compAddMonoidHom_residueAdditiveForm_ne_one {g : ℤ} {K0 : B.HDiv ka K}
     field_simp
     rfl
   exact AddChar.ne_one_iff.2 ⟨r, by simp only [AddChar.compAddMonoidHom_apply, hLr]; exact ht0⟩
-
-theorem localResidueGaussSum_ne_zero {g : ℤ} {K0 : B.HDiv ka K} {om : (B.HPlace ka K → K) →ₗ[ka] ka}
-    (hW : WeilDifferentialData ka K g K0 om) {pi : B.HPlace ka K → Kˣ} (hpi : ∀ V, B.IsUnif V (pi V : K))
-    {ψ : AddChar ka (PadicAlgCl l)} (hψ : ψ ≠ 1) {M : Finset (B.HPlace ka K)}
-    {ch : Ide ka K →* (PadicAlgCl l)ˣ} (hch : IsHecke M ch) (v : B.HPlace ka K)
-    (hv : v ∈ HeckeConductorPlaces M ch) [Fintype (PlaceResidueField ka K v)] : localResidueGaussSum ψ om pi K0 ch v ≠ 0 := by
-  rw [localResidueGaussSum_eq_gaussSum hW hpi ψ hch v]
-  exact gaussSum_ne_zero_of_nontrivial (Nat.cast_ne_zero.2 Fintype.card_ne_zero)
-    (ofUnitHom_heckeLocalUnitChar_ne_one hch v hv) (AddChar.IsPrimitive.of_ne_one (compAddMonoidHom_residueAdditiveForm_ne_one hW hpi hψ v))
 
 end FunctionFieldLFunctionRoots
 end G

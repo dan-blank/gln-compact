@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.EllipticCurves.ChangeOfModel.CommonLift
+import AnabelianGeometry.Foundations.EllipticCurves.ChangeOfModel.LiftTransport
+import AnabelianGeometry.Foundations.RigidGeometry.TiltMap.TranslateLifts
 import AnabelianGeometry.Foundations.EllipticCurves.ChangeOfModel.PointTransport
 import AnabelianGeometry.Foundations.Curves.SpecialFibreConductor.OrderBound
 import AnabelianGeometry.Foundations.PadicHodgeTheory.Tilt.PowerMapFixedElements

@@ -19,14 +19,4 @@ def ReductionLiftBoundedPole : Prop := ∀ (l : ℕ) [Fact l.Prime] (Ω κ F : T
 def GenusLeNumberOfGaps : Prop := ∀ (l : ℕ) [Fact l.Prime] (Ω κ F : Type) [Field Ω] [Field κ] [Field F] [Algebra Ω F] (b : ConstantFieldWithResidueMap l Ω κ) (M : GaussModel b F) (k : FinitePadicSubfield l) τ,
   (∀ w : M.SpecialFibrePlace, M.red w.1 M.t ∉ w.2.1 → M.Gd w) → ∀ r (X : DiscExpansionDatum M k τ r), (PivotSet X)ᶜ.Finite →
     ∀ g, IsRiemannRochGenus Ω F g → g ≤ (PivotSet X)ᶜ.ncard
-def PolarFunctionsAtPivots : Prop := ∀ (l : ℕ) [Fact l.Prime] (Ω κ F : Type) [Field Ω] [Field κ] [Field F] [Algebra Ω F] (b : ConstantFieldWithResidueMap l Ω κ) (M : GaussModel b F) (k : FinitePadicSubfield l) τ,
-  (∀ w : M.SpecialFibrePlace, M.red w.1 M.t ∉ w.2.1 → M.Gd w) → ∀ r (X : DiscExpansionDatum M k τ r), (PivotSet X)ᶜ.Finite →
-    (∀ a, IsRegularOffDiscs X a → X.e a 0 0 = 0 → ∀ ε : ℝ, 0 ≤ ε → (∀ p ∈ PivotSet X, ‖po (X.e a) p‖ ≤ ε) → ∀ j n, ‖X.e a j n‖ ≤ ε) →
-    (∀ g, IsRiemannRochGenus Ω F g → g ≤ (PivotSet X)ᶜ.ncard) →
-    ∀ p ∈ PivotSet X, ∃ f, IsRegularOffDiscs X f ∧ HasFinitePolarPart X f ∧ (∀ j i, X.e f j i ∈ IntegerSubring₃ k) ∧ (∀ j i, ‖X.e f j i‖ ≤ 1) ∧
-      po (X.e f) p = 1 ∧ ∀ p' ∈ PivotSet X, PolarIndexOrder p < PolarIndexOrder p' → po (X.e f) p' = 0
-theorem pivotLift_isAwayFromConstantTerms (hMP : PivotMaximumPrinciple) (hF : FinitelyManyGaps) (hC : GenusLeNumberOfGaps) (hE : PolarFunctionsAtPivots) : PivotLift := by
-  intro l _ Ω κ F _ _ _ _ b M k τ hG r X p hp
-  exact hE l Ω κ F b M k τ hG r X (hF l Ω κ F b M k τ hG r X) (hMP l Ω κ F b M k τ hG r X)
-    (hC l Ω κ F b M k τ hG r X (hF l Ω κ F b M k τ hG r X)) p hp
 end PadicSections.G.LocalCurveModels

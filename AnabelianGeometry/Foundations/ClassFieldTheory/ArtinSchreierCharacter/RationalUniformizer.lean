@@ -1,4 +1,4 @@
-import AnabelianGeometry.Foundations.ClassFieldTheory.ArtinSchreierCharacter.SumOfTraces
+import AnabelianGeometry.Foundations.ClassFieldTheory.ArtinSchreierCharacter.SumOfTracesLemmas
 import AnabelianGeometry.Foundations.Valuations.TraceAtPlace.Integrality
 
 noncomputable section
@@ -84,9 +84,6 @@ theorem rationalPlaceUniformizer_holds : RationalPlaceUniformizer := by
   have hP1m : aeval a P1 ∈ x.1 := (x.1.valuation_le_one_iff _).1 (le_of_eq hvP1)
   rw [heq]
   exact x.1.mul_mem _ _ (x.1.pow_mem hux _) (x.1.mul_mem _ _ hP1m hinv)
-
-theorem artinSchreierReciprocity_of_traceValueAtRationalPlace (hTv : TraceValueAtRationalPlace) : ArtinSchreierReciprocity :=
-  artinSchreierReciprocity_of_trace_of_uniformizer traceIntegralAtPlace_holds hTv rationalPlaceUniformizer_holds
 
 end FunctionFieldLFunctionRoots₂
 end G

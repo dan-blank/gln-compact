@@ -46,10 +46,6 @@ theorem co_mul_nn {x y : K} (j : Fin (r + 1)) (hx : ∀ i, i < 0 → L.co x j i 
   rw [this, Finset.sum_map]
   rfl
 
-theorem co_mul_fin_r (x : K) {y : K} (j : Fin (r + 1)) (s : Finset ℤ) (n : ℤ) (hs : ∀ i ∉ s, L.co y j i = 0) :
-    L.co (x * y) j n = ∑ i ∈ s, L.co y j i * L.co x j (n - i) := by
-  rw [mul_comm, co_mul_fin L x j s hs n]
-
 def LaurentParameter : K := L.of (fun _ => Pi.single (1 : ℤ) (1 : S))
 def LaurentParameterInv : K := L.of (fun _ => Pi.single (-1 : ℤ) (1 : S))
 

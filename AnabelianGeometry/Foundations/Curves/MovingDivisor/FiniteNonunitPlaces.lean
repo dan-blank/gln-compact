@@ -1,6 +1,9 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Curves.FunctionFibres.Divisors
-import AnabelianGeometry.Foundations.Curves.PrimeSpecialization.ValuesAtPlace
+import AnabelianGeometry.Foundations.Curves.DivisorPullback.Defs
+import AnabelianGeometry.Foundations.Curves.KummerPlaces.ConstantResidues
+import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.PoleDegree
+import AnabelianGeometry.Foundations.Curves.Curves.ReductionOfPlaces.MinimalDivisorIsPoleDivisor
 
 noncomputable section
 
@@ -27,13 +30,6 @@ theorem finite_places_valuation_ne_one₃ [IsAlgClosed k] (hK : IsFunField k K) 
 theorem finite_places_valuation_lt_one [IsAlgClosed k] (hK : IsFunField k K) {f : K} (hf : f ≠ 0) :
     {P : HPlace k K | P.1.valuation f < 1}.Finite :=
   (finite_places_valuation_ne_one₃ hK hf).subset fun _ hP => ne_of_lt hP
-
-theorem finite_places_not_valuation_le_one [IsAlgClosed k] (hK : IsFunField k K) (f : K) :
-    {P : HPlace k K | ¬ P.1.valuation f ≤ 1}.Finite := by
-  by_cases hf : f = 0
-  · subst hf
-    exact Set.finite_empty.subset fun P hP => hP (by simp)
-  · exact (finite_places_valuation_ne_one₃ hK hf).subset fun _ hP h1 => hP (le_of_eq h1)
 
 end G
 end PadicSections

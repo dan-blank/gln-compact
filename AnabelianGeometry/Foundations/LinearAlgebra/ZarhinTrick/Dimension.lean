@@ -11,10 +11,6 @@ variable {F : Type} [Field F] [CharZero F] {n : Type} [Fintype n] [DecidableEq n
 def inc (U : Submodule F (n → F)) : (Fin 4 → U) →ₗ[F] (Fin 4 → n → F) :=
   LinearMap.pi (fun i => U.subtype ∘ₗ LinearMap.proj i)
 
-omit [CharZero F] [Fintype n] [DecidableEq n] in
-theorem inc_apply (U : Submodule F (n → F)) (p : Fin 4 → U) (i : Fin 4) :
-    inc U p i = (p i : n → F) := rfl
-
 def th (Ψ : Matrix n n F) (I : Matrix (Fin 4) (Fin 4) F) (W : Submodule F (n → F)) :
     ((Fin 4 → W) × (Fin 4 → Ψ.toBilin'.orthogonal W)) →ₗ[F]
       ((Fin 4 → n → F) × (Fin 4 → n → F)) :=

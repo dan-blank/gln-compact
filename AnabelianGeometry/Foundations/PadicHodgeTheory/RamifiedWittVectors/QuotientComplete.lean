@@ -16,11 +16,6 @@ variable (l : ℕ) [hl : Fact l.Prime] {W M O L : Type} [CommRing W] [CommRing M
 
 variable [Module.Free ℤ_[l] M] [Module.Finite ℤ_[l] M]
 
-omit [Module.Free ℤ_[l] M] [Module.Finite ℤ_[l] M] in
-theorem lA : ((l : W ⊗[ℤ_[l]] M) : W ⊗[ℤ_[l]] M) = (l : W ⊗[ℤ_[l]] M) := rfl
-
-theorem mk_l : mkA l te0 ζ zb n nu (l : W ⊗[ℤ_[l]] M) = (l : AA l te0 ζ zb n nu) := map_natCast _ _
-
 include hz hζ hn hnu in
 theorem ramifiedWitt_eq_zero_of_prime_mul_eq_zero (hnz0 : ∀ a : W, (l : W) * a = 0 → a = 0) (a : AA l te0 ζ zb n nu)
     (h : (l : AA l te0 ζ zb n nu) * a = 0) : a = 0 := by

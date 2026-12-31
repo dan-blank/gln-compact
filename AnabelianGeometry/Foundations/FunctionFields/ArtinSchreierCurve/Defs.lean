@@ -26,19 +26,5 @@ def ArtinSchreierGenusFormula : Prop :=
   ∀ (q : ℕ) [Fact q.Prime] (k : Type) [Field k] [IsAlgClosed k] [CharP k q] [IsDomain (ArtinSchreierRing q k)],
     q ≠ 2 → IsGenus k (ArtinSchreierFunctionField q k) (((q : ℤ) - 1) / 2)
 
-def ArtinSchreierAutomorphismsExist : Prop :=
-  ∀ (q : ℕ) [Fact q.Prime] (k : Type) [Field k] [IsAlgClosed k] [CharP k q] [IsDomain (ArtinSchreierRing q k)]
-    (a c r : k), q ≠ 2 → a ^ q = a → c ^ q = c → c ≠ 0 → r ^ 2 = c →
-    ∃ σ : ConstantPreservingAut₃ k (ArtinSchreierFunctionField q k), (∀ b : k, σ.σ (algebraMap k _ b) = algebraMap k _ b) ∧
-      σ.σ (ArtinSchreierRoot q k) = algebraMap k _ c * ArtinSchreierRoot q k + algebraMap k _ a ∧
-      σ.σ (ArtinSchreierBaseCoord q k) = algebraMap k _ r * ArtinSchreierBaseCoord q k
-
-def ArtinSchreierTateNoInvariants : Prop :=
-  ∀ (q p : ℕ) [Fact q.Prime] [Fact p.Prime] (k : Type) [Field k] [IsAlgClosed k] [CharP k q]
-    [IsDomain (ArtinSchreierRing q k)] (σ : ConstantPreservingAut₃ k (ArtinSchreierFunctionField q k)), q ≠ 2 → p ≠ q →
-    (∀ b : k, σ.σ (algebraMap k _ b) = algebraMap k _ b) →
-    σ.σ (ArtinSchreierRoot q k) = ArtinSchreierRoot q k + 1 → σ.σ (ArtinSchreierBaseCoord q k) = ArtinSchreierBaseCoord q k →
-    ∀ x : TateMod k (ArtinSchreierFunctionField q k) p, TateMod.push p σ x = x → x = 0
-
 end H
 end PadicSections

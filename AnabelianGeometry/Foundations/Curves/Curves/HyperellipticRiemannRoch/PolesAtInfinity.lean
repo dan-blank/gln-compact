@@ -37,14 +37,6 @@ theorem fin_int {f : K[X]} (C : KCurve K F f) (V : PadicSections.B.HPlace K F) {
     (h : C.IsFirstChartPoint V a b) : V.1.valuation C.x ≤ 1 ∧ V.1.valuation C.y ≤ 1 :=
   ⟨le_one_of_near V h.1, le_one_of_near V h.2⟩
 
-theorem inf_one_lt {f : K[X]} (C : KCurve K F f) (g : ℕ) (V : PadicSections.B.HPlace K F) {w : K}
-    (h : C.IsSecondChartPoint g V 0 w) : 1 < V.1.valuation C.x := by
-  have h1 : V.1.valuation C.x⁻¹ < 1 := by simpa using h.1
-  have hx0 : V.1.valuation C.x ≠ 0 := by
-    rw [Ne, Valuation.zero_iff]; exact x_ne_zero C
-  rw [map_inv₀] at h1
-  exact (inv_lt_one₀ (zero_lt_iff.2 hx0)).1 h1
-
 theorem inf_y {f : K[X]} (C : KCurve K F f) (g : ℕ) (V : PadicSections.B.HPlace K F) {w : K}
     (h : C.IsSecondChartPoint g V 0 w) : V.1.valuation C.y ≤ V.1.valuation C.x ^ (g + 1) := by
   have hu : V.1.valuation (C.y / C.x ^ (g + 1)) ≤ 1 := le_one_of_near V h.2

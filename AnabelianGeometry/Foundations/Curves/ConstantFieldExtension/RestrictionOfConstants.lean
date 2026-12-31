@@ -15,8 +15,6 @@ variable {ka ka' K' : Type} [Field ka] [Field ka'] [Field K'] [Algebra ka ka'] [
 def placeRestrictConstants (y : B.HPlace ka' K') : B.HPlace ka K' :=
   ⟨y.1, fun c => by rw [IsScalarTower.algebraMap_apply ka ka' K']; exact y.2.1 _, y.2.2⟩
 
-theorem placeRestrictConstants_val (y : B.HPlace ka' K') : (placeRestrictConstants (ka := ka) y).1 = y.1 := rfl
-
 theorem placeRestrictConstants_inj : Function.Injective (placeRestrictConstants (ka := ka) (ka' := ka') (K' := K')) := by
   intro y z h
   exact Subtype.ext (congrArg (fun w : B.HPlace ka K' => w.1) h)

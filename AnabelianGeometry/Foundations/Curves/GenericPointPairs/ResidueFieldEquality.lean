@@ -1,6 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Curves.GenericPointPairs.ResidueFieldPBasis
-import AnabelianGeometry.Foundations.Curves.GenericPointPairs.FixedElementsPurelyInseparable
+import AnabelianGeometry.Foundations.Curves.GenericPointPairs.FixedResidueField
 import AnabelianGeometry.Foundations.Curves.NoInvolution.RadicialEquality
 import AnabelianGeometry.Foundations.Curves.NoInvolution.CorrespondingPointField
 import AnabelianGeometry.Foundations.AbelianVarieties.CubicThetaCoordinates.PurelyInseparableBound

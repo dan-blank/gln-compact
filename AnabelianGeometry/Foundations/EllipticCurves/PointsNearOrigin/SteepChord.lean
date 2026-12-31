@@ -17,8 +17,6 @@ def ClosedUnitBallSubring₄ (S : Type) [NormedField S] [IsUltrametricDist S] : 
 section G1Q
 variable {S : Type} [NormedField S] [IsUltrametricDist S]
 
-theorem mem_closedUnitBallSubring₂ {z : S} : z ∈ ClosedUnitBallSubring₄ S ↔ ‖z‖ ≤ 1 := Iff.rfl
-
 theorem norm_y_le_one_of_norm_x_le_one {la : S} {p : Pt la} {x y : S} (hla : ‖la‖ = 1) (hp : HasAffineCoordinates₂ p x y) (hx : ‖x‖ ≤ 1) : ‖y‖ ≤ 1 := by
   have e := legendre_equation_of_coords hp
   have hxO : x ∈ ClosedUnitBallSubring₄ S := hx

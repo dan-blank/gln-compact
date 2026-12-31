@@ -90,10 +90,6 @@ theorem main {p : ℕ} [Fact p.Prime] {k : Type} [Field k] [Finite k] (om : Teic
   exact RestrictedTraceBaseChange.tr_base (iR om q (2 * n) κ) (TeichmullerLiftedPoints om q κ Fs) (TeichmullerLiftedPoints om (q ^ (2 * n)) κ Fs) hcard
     (i0 om q (2 * n) κ Fs) hiC hiE hiy N φ φ' hc hφ
 
-theorem base_holds : PadicSections.G.GeoOfTrT.Base := by
-  intro p _ k _ _ _ om _ q _ hq n κ f Fs _ hκ hqf _ _ D0 h0C h0si h0y D2 h2C h2si h2y a N φ hφdef hφ
-  exact main om q hq n κ f Fs hκ hqf D0 h0C h0si h0y D2 h2C h2si h2y a N φ hφdef hφ
-
 end BaseChangeMain
 end G
 end PadicSections

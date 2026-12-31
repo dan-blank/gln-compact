@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.FundamentalGroups.MaximalProPExtension.Statements
+import AnabelianGeometry.Foundations.Curves.FundamentalGroups.MaximalProPExtension.Defs
 
 noncomputable section
 
@@ -25,11 +25,6 @@ theorem ext_exists {F K : Type} [Field F] [Field K] [Algebra F K] (V : Valuation
   exact hav (hb' ▸ b.2)
 
 end PlaceExtensionExistence
-
-theorem existsPlaceAbove_holds : ExistsPlaceAbove := by
-  intro p g Om F E _ _ _ _ _ f C _ V
-  obtain ⟨W, hW⟩ := PlaceExtensionExistence.ext_exists (K := S3M Om F E p) V.1
-  exact ⟨W, hW⟩
 
 end K
 end PadicSections

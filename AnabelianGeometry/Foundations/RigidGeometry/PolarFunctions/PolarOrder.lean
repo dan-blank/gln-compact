@@ -26,8 +26,6 @@ theorem pol_one : Pol L (1 : K) 0 := by
   intro j n hn
   rw [UnitCoefficientShift.co_one, if_neg (by omega)]
 
-theorem pol_mono {x : K} {a c : ℕ} (hx : Pol L x a) (h : a ≤ c) : Pol L x c := fun j n hn => hx j n (by omega)
-
 theorem pol_pow {x : K} {a : ℕ} (hx : Pol L x a) (n : ℕ) : Pol L (x ^ n) (n * a) := by
   induction n with
   | zero => simpa using pol_one L

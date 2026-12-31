@@ -9,9 +9,6 @@ variable (p H N Z y n) in
 def sz : PadicAlgClosure₃ l := ∑ᶠ (o : PlaceOrbitQuotient H) (_ : IsPlaceOff Z o.out ∧ dg p H o.out ∣ n), dg p H o.out * mn H N y o.out ((fr p H o.out)⁻¹ ^ (n / dg p H o.out))
 theorem sz_cg (hf : ∀ s ≠ ⊤, fr p H s ∈ H) (h : ∀ x ∈ H, y x = y' x) : sz p H N n y Z = sz p H N n y' Z :=
   finsum_congr fun _ => finsum_congr fun ho => by rw [mn_congr₂ (H.pow_mem (H.inv_mem (hf _ ho.1.1)) _) h]
-theorem frobeniusSum_off_eq_of_inertia_invariant [N.FiniteIndex] (E : LocalFrobeniusFacts p K) (hH : IsOpenGaloisSubgroup₂ H) (h : ∀ g ∈ H, ∀ x ∈ H, x ∈ InertiaOff₂ Z → y (g * x) = y g) : sz p H N n y Z = sn p H Z y n :=
-  finsum_congr fun _ => finsum_congr fun ho => by
-    rw [inertiaMean_eq_of_invariant fun x hx => h _ (H.pow_mem (H.inv_mem (E H hH _ ho.1.1).1) _) x hx.1 ⟨_, ho.1, ((E H hH _ ho.1.1).2.2.2.1 x).1 hx.2⟩]
 variable (p N n) in
 def wz (Z : ValuationSubringSet K) (z : GK K → PadicAlgClosure₃ l) (s : ClosureValuationSubring K) : PadicAlgClosure₃ l := if IsPlaceOff Z s then dg p N s * ss p N n s z else 0
 theorem wz_act_eq_wz_conj [N.Normal] (h : ∀ g, ∀ b ∈ N, z (g * b) = z g) : wz p N n Z z (act a s) = wz p N n Z (fun g => z (a * g * a⁻¹)) s :=

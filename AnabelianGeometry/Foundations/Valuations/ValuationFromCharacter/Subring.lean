@@ -90,14 +90,4 @@ def ratFuncShiftSubring (H : D.Hyp) {t : D.Om} (ht : t ∈ D.GG) : Subring D.Om 
   mul_mem' ha hb := (D.p3_mul H ht ha hb).1
   neg_mem' ha := (D.neg_mem_ratFuncShiftCarrier H ht ha).1
 
-noncomputable def subringRingHomOfGeneric (H : D.Hyp) {t : D.Om} (ht : t ∈ D.GG) : D.ratFuncShiftSubring H ht →+* D.A where
-  toFun x := D.carrierMapOfGeneric ht x.1
-  map_one' := by simpa using (D.eval_mem_ratFuncShiftCarrier H ht 1).2
-  map_zero' := by simpa using (D.eval_mem_ratFuncShiftCarrier H ht 0).2
-  map_add' a b := (D.p3_add H ht a.2 b.2).2
-  map_mul' a b := (D.p3_mul H ht a.2 b.2).2
-
-theorem subringRingHomOfGeneric_apply (H : D.Hyp) {t : D.Om} (ht : t ∈ D.GG) (x : D.ratFuncShiftSubring H ht) :
-    D.subringRingHomOfGeneric H ht x = D.carrierMapOfGeneric ht x.1 := rfl
-
 end PadicSections.G.FreeP3Datum

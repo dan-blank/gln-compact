@@ -44,10 +44,6 @@ theorem reduction_smul_eq_residueOrZero_smul (G : GoodRed E O F Fb) {c : E} (hc 
   rw [Algebra.smul_def, reduction_mul_of_mem G ((G.int_iff c).2 hc) hf, Defs_red_mem G ((G.int_iff c).2 hc),
     G.res_const c hc, residueOrZero_of_mem₂ hc, Algebra.smul_def]
 
-theorem goodRed_sum_mem (G : GoodRed E O F Fb) {ι : Type*} (s : Finset ι) (f : ι → F)
-    (h : ∀ i ∈ s, f i ∈ G.A) : (∑ i ∈ s, f i) ∈ G.A :=
-  sum_mem h
-
 theorem reduction_sum_of_mem (G : GoodRed E O F Fb) {ι : Type*} (s : Finset ι) (f : ι → F)
     (h : ∀ i ∈ s, f i ∈ G.A) : G.red (∑ i ∈ s, f i) = ∑ i ∈ s, G.red (f i) := by
   classical

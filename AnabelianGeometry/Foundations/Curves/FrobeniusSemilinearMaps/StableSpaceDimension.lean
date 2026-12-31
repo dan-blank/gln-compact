@@ -11,10 +11,6 @@ namespace InverseFrobeniusLinearOrders
 
 variable {k0 Kt : Type} [Field k0] [Field Kt] [Algebra k0 Kt] {y : Kt}
 
-theorem mem_C_y (C : IntermediateField (RationalBaseField₂ k0 y) Kt) : y ∈ C := by
-  have := C.algebraMap_mem (⟨y, IntermediateField.mem_adjoin_simple_self k0 y⟩ : RationalBaseField₂ k0 y)
-  simpa using this
-
 variable {p : ℕ} [Fact p.Prime] [NeZero p] [Finite k0] [CharP k0 p]
   {C K1 : IntermediateField (RationalBaseField₂ k0 y) Kt} {n : ℕ} {w w' : Kt} {Si Fs : Finset k0} {ga : ℤ}
   {om : KummerReductionSourceData.TeichmullerMapData k0 p} {D : PsiSemilinearData.Dat Kt (Nat.card k0)} {Dp : PsiSemilinearData.Dat Kt p} {de dv : B.HDiv k0 C}

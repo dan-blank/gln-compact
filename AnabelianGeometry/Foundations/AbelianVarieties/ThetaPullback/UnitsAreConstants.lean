@@ -33,15 +33,6 @@ theorem eq_of_infinite_valuation_sub_lt_one (hu : ∀ V : C.CurvePlace₂, B.IsU
   rw [Finset.mem_coe, Finsupp.mem_support_iff]
   omega
 
-theorem exists_eq_algebraMap_of_valuation_eq_one₂ (hF : B.IsFunField Ω C.F)
-    {G : C.F} (h : ∀ V : C.CurvePlace₂, V.1.valuation G = 1) : ∃ κ : Ω, G = algebraMap Ω C.F κ := by
-  have hd : B.IsDivOf Ω C.F G 0 := by
-    intro V t ht
-    rw [Finsupp.coe_zero, Pi.zero_apply, zpow_zero]
-    exact h V
-  obtain ⟨κ, hκ⟩ := PadicSections.B.CutNOPushK_const hF hd
-  exact ⟨κ, hκ.symm⟩
-
 end G
 
 end PadicSections.G.Mv

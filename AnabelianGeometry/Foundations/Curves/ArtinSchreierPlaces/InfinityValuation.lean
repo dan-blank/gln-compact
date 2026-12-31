@@ -44,32 +44,6 @@ theorem place_valuation_aeval_eq_pow_natDegree (V : B.HPlace k Y) (z : Y) (hz : 
           mul_le_of_le_one_left' ((V.1.valuation_le_one_iff _).2 (V.2.1 _))
       _ < V.1.valuation z ^ g.natDegree := pow_lt_pow_right₀ hz hil
 
-theorem artinSchreier_valuation_at_infinity (p : ℕ) (hp : 2 ≤ p) (f : k[X]) (hf : 0 < f.natDegree)
-    (z y : Y) (hrel : y ^ p - y = aeval z f) (V : B.HPlace k Y) (hzV : z ∉ V.1) :
-    1 < V.1.valuation z ∧ 1 < V.1.valuation y ∧
-      V.1.valuation y ^ p = V.1.valuation z ^ f.natDegree := by
-  have hz : 1 < V.1.valuation z := by
-    rw [← not_le, V.1.valuation_le_one_iff]; exact hzV
-  have hf0 : f ≠ 0 := by rintro rfl; simp at hf
-  have hfz := place_valuation_aeval_eq_pow_natDegree V z hz f hf0
-  have hzd : 1 < V.1.valuation z ^ f.natDegree := one_lt_pow₀ hz (by omega)
-  have hy : 1 < V.1.valuation y := by
-    by_contra hle
-    rw [not_lt] at hle
-    have : V.1.valuation (y ^ p - y) ≤ 1 := by
-      refine le_trans (Valuation.map_sub _ _ _) (max_le ?_ hle)
-      rw [map_pow]; exact pow_le_one' hle p
-    rw [hrel, hfz] at this
-    exact absurd this (not_le.mpr hzd)
-  refine ⟨hz, hy, ?_⟩
-  have hlt : V.1.valuation y < V.1.valuation (y ^ p) := by
-    rw [map_pow]
-    calc V.1.valuation y = V.1.valuation y ^ 1 := (pow_one _).symm
-      _ < V.1.valuation y ^ p := pow_lt_pow_right₀ hy (by omega)
-  have := Valuation.map_sub_eq_of_lt_left V.1.valuation hlt
-  rw [hrel, hfz, map_pow] at this
-  exact this.symm
-
 end
 
 end G

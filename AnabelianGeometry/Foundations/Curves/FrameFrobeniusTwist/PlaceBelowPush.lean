@@ -30,11 +30,6 @@ def twistedActionRestriction (𝒯 : T2 K k) (p : ℕ) [Fact p.Prime] [CharP k p
   map_add' x y := Subtype.ext (map_add (𝒯.ρ g) x.1 y.1)
   commutes' c := Subtype.ext (hk (frobenius k p c))
 
-theorem twistedActionRestriction_val (𝒯 : T2 K k) (p : ℕ) [Fact p.Prime] [CharP k p] (Z : IntermediateField k 𝒯.T)
-    (g : 𝒯.Pg) (hm : ∀ z ∈ Z, 𝒯.ρ g z ∈ Z)
-    (hk : ∀ c : k, 𝒯.ρ g (algebraMap k 𝒯.T c) = algebraMap k 𝒯.T c) (z : subfieldInTwist 𝒯 p Z) :
-    ((twistedActionRestriction 𝒯 p Z g hm hk z).1 : 𝒯.T) = 𝒯.ρ g (z.1 : 𝒯.T) := rfl
-
 theorem aZ_comp_resO_eq_resZ_comp_aZ (𝒯 : T2 K k) (p : ℕ) [Fact p.Prime] [CharP k p] (Z : IntermediateField k 𝒯.T)
     (g : 𝒯.Pg) (hm : ∀ z ∈ Z, 𝒯.ρ g z ∈ Z)
     (hk : ∀ c : k, 𝒯.ρ g (algebraMap k 𝒯.T c) = algebraMap k 𝒯.T c) :

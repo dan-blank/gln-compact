@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.AbelianVarieties.ThetaTensorBasis.SectionRatios
+import AnabelianGeometry.Foundations.AbelianVarieties.ThetaTensorBasis.Part01
+import AnabelianGeometry.Foundations.Statements.CurvesAndJacobians.Part11
 
 noncomputable section
 

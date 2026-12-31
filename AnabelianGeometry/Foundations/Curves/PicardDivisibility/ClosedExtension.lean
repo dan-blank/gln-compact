@@ -1,6 +1,5 @@
 import AnabelianGeometry.Foundations.Curves.BaseChange.SubfieldFunctionField
 import AnabelianGeometry.Foundations.FieldTheory.TranscendenceDegree.Chain
-import AnabelianGeometry.Foundations.Curves.PicardDivisibility.OnePoint
 
 noncomputable section
 open scoped Classical

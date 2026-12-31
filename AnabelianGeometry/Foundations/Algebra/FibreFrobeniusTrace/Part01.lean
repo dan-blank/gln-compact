@@ -57,10 +57,6 @@ theorem mem_frobeniusPowerFixedSubring (F : ℕ) (x : AlgebraicClosure k) : x �
   rw [RingHom.mem_eqLocus, iterateFrobenius_def]
   rfl
 
-omit [CharP k p] in
-theorem reduction_teichmuller_eq_psi (om : TeichmullerMapData k p) (Q : ℕ) (hadd : IsAdditiveModMaximalIdeal om) (x : AlgebraicClosure k)
-    (h : om.om x ∈ TeichmullerWittSubring k om Q) : rho om Q ⟨om.om x, h⟩ = psi om hadd x := rfl
-
 theorem rho_mem (om : TeichmullerMapData k p) (hadd : IsAdditiveModMaximalIdeal om) (Q F : ℕ) (hQ : Q = p ^ F)
     (w : TeichmullerWittSubring k om Q) : rho om Q w ∈ (FrobeniusPowerFixedSubring (p := p) (k := k) F).map (psi om hadd) := by
   obtain ⟨y, hy⟩ := w

@@ -57,10 +57,6 @@ theorem absGaloisInertiaSubgroup_closure {s : ValuationSubring (Cl K)} {y z : GK
     (hz : z ∈ closure (Subgroup.zpowers y : Set (GK K))) : InertAt z s :=
   closure_zpowers_subset_of_isClosed (absGaloisInertiaSubgroup s) (absGaloisInertiaSubgroup_closed s) (y := y) hy hz
 
-theorem absGaloisInertiaSubgroup_zpow {s : ValuationSubring (Cl K)} {y : GK K} (hy : InertAt y s) (j : ℤ) :
-    InertAt (y ^ j) s :=
-  (absGaloisInertiaSubgroup s).zpow_mem (show y ∈ absGaloisInertiaSubgroup s from hy) j
-
 theorem absGaloisInertiaSubgroup_pow {s : ValuationSubring (Cl K)} {y : GK K} (hy : InertAt y s) (j : ℕ) :
     InertAt (y ^ j) s :=
   (absGaloisInertiaSubgroup s).pow_mem (show y ∈ absGaloisInertiaSubgroup s from hy) j

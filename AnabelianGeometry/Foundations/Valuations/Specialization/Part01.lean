@@ -64,8 +64,6 @@ def dn {F L M : Type} [Field F] [Field L] [Field M] [Algebra F M] [Algebra L M] 
   toFun g := AlgEquiv.ofRingEquiv (f := g.1.toRingEquiv) (hH g g.2)
   map_one' := rfl
   map_mul' _ _ := rfl
-theorem dn_apply {F L M : Type} [Field F] [Field L] [Field M] [Algebra F M] [Algebra L M] (H : Subgroup (M ≃ₐ[F] M))
-    (hH : ∀ g ∈ H, ∀ t, g (algebraMap L M t) = algebraMap L M t) (g : H) (y : M) : dn H hH g y = g.1 y := rfl
 def fx {F M ι : Type} [Field F] [Field M] [Algebra F M] (v : ι → M) : Subgroup (M ≃ₐ[F] M) where
   carrier := {g | ∀ i, g (v i) = v i}
   one_mem' _ := rfl

@@ -46,14 +46,5 @@ def ActsBy (p : ℕ) [Fact p.Prime] {ι : Type} [Fintype ι] (φ : TateMod K F p
     (s : ConstantPreservingAut₃ K F) (M : Matrix ι ι ℤ_[p]) : Prop :=
   ∀ x, φ (TateMod.push p s x) = M.mulVec (φ x)
 
-def IsTateRep (p : ℕ) [Fact p.Prime] {ι : Type} [Fintype ι] [DecidableEq ι] (Γ : Type) [Group Γ]
-    (act : Γ → ConstantPreservingAut₃ K F) (ρ : Γ →* Matrix ι ι ℤ_[p]) (δ : ConstantPreservingAut₃ K F) (Dt : Matrix ι ι ℤ_[p])
-    (χ : Γ →* ℤ_[p]ˣ) : Prop :=
-  ∃ φ : TateMod K F p ≃+ (ι → ℤ_[p]), IsTateBasis p φ ∧ (∀ γ, ActsBy p φ (act γ) (ρ γ)) ∧
-    ActsBy p φ δ Dt ∧ (∀ γ (f : F), (act γ).σ (δ.σ f) = δ.σ ((act γ).σ f)) ∧
-    ∀ (γ : Γ) (n : ℕ) (z : K), z ^ (p ^ n) = 1 → ∃ e : ℕ,
-      ((e : ℤ_[p]) - (χ γ : ℤ_[p])) ∈ Ideal.span {(p : ℤ_[p]) ^ n} ∧
-      (act γ).σ (algebraMap K F z) = algebraMap K F (z ^ e)
-
 end B
 end PadicSections

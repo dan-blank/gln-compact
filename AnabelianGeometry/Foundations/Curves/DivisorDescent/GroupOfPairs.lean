@@ -114,9 +114,6 @@ def lift {M : HDiv k F'} {h : (F' ≃ₐ[F] F') → F'} (hh : IsFam M h) (σ : F
     DivisorPairGroup k F M :=
   ⟨⟨Units.mk0 (h σ) (hh σ).1, σ⟩, (hh σ).2⟩
 
-theorem lift_left {M : HDiv k F'} {h : (F' ≃ₐ[F] F') → F'} (hh : IsFam M h) (σ : F' ≃ₐ[F] F') :
-    (((lift F hh σ).1.left : F'ˣ) : F') = h σ := rfl
-
 theorem piE_lift {M : HDiv k F'} {h : (F' ≃ₐ[F] F') → F'} (hh : IsFam M h) (σ : F' ≃ₐ[F] F') :
     piE F M (lift F hh σ) = σ := rfl
 

@@ -30,13 +30,6 @@ def HomEqOfValuesAmongHoms : Prop :=
     r.Prime → n < r → ∀ (ka : Fin n → (P →* Multiplicative A)) (κ : P →* Multiplicative A),
       (∀ y, ∃ i, κ y = ka i y) → ∃ i, κ = ka i
 
-def FreeT4 : Prop :=
-  ∀ (r : ℕ) (G : Type) [Group G] (R : Subgroup G) [Finite R] (t x : G), r.Prime →
-    (∃ k : ℕ, Nat.card R = r ^ k) → 0 < orderOf t → Nat.Coprime (orderOf t) r →
-    (∀ g ∈ R, t * g * t⁻¹ ∈ R) →
-    (∀ g ∈ R, ∃ h ∈ R, t * (x * g) * t⁻¹ = x * h) →
-    ∃ g ∈ R, t * (x * g) = (x * g) * t
-
 def FreeRat : Prop :=
   ∀ (p C : ℕ) (n₁ n₂ : ℤ) (a j : ℕ → ℕ), p.Prime → 0 < C → n₁ ≠ 0 → n₂ ≠ 0 →
     (∀ b, 0 < a b) → (∀ b, a b ∣ a (b + 1)) → (∀ M : ℕ, ∃ b, M < a b) →

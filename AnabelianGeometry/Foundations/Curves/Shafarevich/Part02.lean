@@ -81,15 +81,4 @@ theorem exists_goodRed_labelledCurveModuli {E : Type} [Field E] [IsAlgClosed E] 
     rw [hredx, e]
     exact frac_gen _
 
-theorem isomorphicReductionsFiniteSet_holds : PadicSections.G.ShafarevichCurves.IsomorphicReductionsFiniteSet := by
-  classical
-  intro K _ _ L _ _ T D
-  refine ⟨D.Z ∪ D.Z.image (fun z => z⁻¹), fun u _ hZ => ?_⟩
-  have hΛ : UnitsClosureSubring D.Z ≤ u.toSubring := by
-    refine Subring.closure_le.2 ?_
-    rintro y (hy | ⟨z, hz, rfl⟩)
-    · exact hZ y (Finset.mem_union_left _ hy)
-    · exact hZ _ (Finset.mem_union_right _ (Finset.mem_image_of_mem _ hz))
-  exact exists_goodRed_labelledCurveModuli D u hΛ
-
 end PadicSections.G.GoodReductionExistence

@@ -1,8 +1,110 @@
-import AnabelianGeometry.Foundations.FieldTheory.GaloisHomomorphism.Statement
 import AnabelianGeometry.Foundations.Assembly.WeakChebotarevDischarged.Main
 import AnabelianGeometry.Foundations.Curves.Chebotarev.Main
-import AnabelianGeometry.Foundations.Families.ArtinSchreier.AllPrimes
-import AnabelianGeometry.Foundations.Assembly.KummerReduction.Main
+import AnabelianGeometry.Foundations.Valuations.FundamentalIdentity.Main
+import AnabelianGeometry.Foundations.Valuations.InertiaLifting.Main
+import AnabelianGeometry.Foundations.Valuations.FunctionFieldRamification.DecompositionGroupOrder
+import AnabelianGeometry.Foundations.Valuations.FunctionFieldRamification.DegreeOnePlace
+import AnabelianGeometry.Foundations.Valuations.FunctionFieldRamification.IndexPrimeToP
+import AnabelianGeometry.Foundations.Curves.ProjectiveLine.LinearPrimes
+import AnabelianGeometry.Foundations.FundamentalGroups.TameAffineLine.Constants
+import AnabelianGeometry.Foundations.Curves.KummerHurwitz.PositiveCharacteristic
+import AnabelianGeometry.Foundations.FundamentalGroups.TameAffineLine.RationalPlaces
+import AnabelianGeometry.Foundations.FundamentalGroups.TameAffineLine.OrderMultiplicative
+import AnabelianGeometry.Foundations.TraceFormula.PicardTorsion.Main
+import AnabelianGeometry.Foundations.Curves.DoubleCovers.Equivariance
+import AnabelianGeometry.Foundations.Curves.CharTwoPointCount.FixedPointSum
+import AnabelianGeometry.Foundations.FieldTheory.CharacterSums.MinpolyPartition
+import AnabelianGeometry.Foundations.Curves.CharTwoFixedPlaces.Count
+import AnabelianGeometry.Foundations.Curves.CharTwoFixedPlaces.MonicModel
+import AnabelianGeometry.Foundations.Curves.CharTwoFixedPlaces.PlaceAtInfinityUnique
+import AnabelianGeometry.Foundations.Families.ArtinSchreierCharTwo.GaloisAction
+import AnabelianGeometry.Foundations.GaloisRepresentations.IsotypicPart.LatticePrincipalIdealRing
+import AnabelianGeometry.Foundations.FieldTheory.CharacterSums.RootOfUnityLiftUnique
+import AnabelianGeometry.Foundations.Curves.ArtinSchreierPlaces.FixedPlaceCount
+import AnabelianGeometry.Foundations.FieldTheory.FrobeniusFixedPointCount.InnerSum
+import AnabelianGeometry.Foundations.FieldTheory.CharacterSums.RootCount
+import AnabelianGeometry.Foundations.FieldTheory.CharacterSums.MonicSums
+import AnabelianGeometry.Foundations.Curves.ArtinSchreierCurve.FamilyPolynomial
+import AnabelianGeometry.Foundations.Algebra.TruncatedWittLifts.Torsion
+import AnabelianGeometry.Foundations.Algebra.TruncatedWittLifts.ResidueMap
+import AnabelianGeometry.Foundations.Curves.AffinePoints.DedekindDomain
+import AnabelianGeometry.Foundations.Curves.AffinePoints.Localisation
+import AnabelianGeometry.Foundations.Curves.AffinePoints.KernelMaximal
+import AnabelianGeometry.Foundations.Algebra.FibreFrobeniusTrace.TeichmuellerValue
+import AnabelianGeometry.Foundations.RigidGeometry.DworkTraceBaseChange.Main
+import AnabelianGeometry.Foundations.FormalGeometry.WittLiftFunctoriality.IntegralElements
+import AnabelianGeometry.Foundations.Algebra.Hensel.NilpotentIdeal
+import AnabelianGeometry.Foundations.FormalGeometry.LiftedGaloisAction.LiftedEndomorphism
+import AnabelianGeometry.Foundations.RigidGeometry.DworkTrace.BlockTrace
+import AnabelianGeometry.Foundations.LocalFields.TeichmullerRing.ClosedUnitBall
+import AnabelianGeometry.Foundations.FormalGeometry.WittLiftFunctoriality.GaloisAction
+import AnabelianGeometry.Foundations.Valuations.Extensions.UnitsInExtension
+import AnabelianGeometry.Foundations.FormalGeometry.FilteredWittModules.StablePart
+import AnabelianGeometry.Foundations.FormalGeometry.FilteredWittModules.WordOperators
+import AnabelianGeometry.Foundations.LocalFields.TeichmullerRoots.DistinctResidues
+import AnabelianGeometry.Foundations.TraceFormula.PsiOperatorTrace.PsiOnPolynomials
+import AnabelianGeometry.Foundations.Algebra.PsiOperator.GeneratorBound
+import AnabelianGeometry.Foundations.Algebra.WittLift.PowerSpan
+import AnabelianGeometry.Foundations.Algebra.TruncatedWittLifts.FiltrationMap
+import AnabelianGeometry.Foundations.FormalGeometry.WittLiftAxioms.TransitionOnLifts
+import AnabelianGeometry.Foundations.LocalFields.WittRing.Basis
+import AnabelianGeometry.Foundations.LocalFields.Teichmuller.Lift
+import AnabelianGeometry.Foundations.Curves.PointSplitting.ValuationRingLocalization
+import AnabelianGeometry.Foundations.FieldTheory.GaloisModel.Statement
+import AnabelianGeometry.Foundations.Valuations.PsiAtPlaces.FrobeniusDecomposition
+import AnabelianGeometry.Foundations.Valuations.PsiAtPlaces.CeilingMapStatements
+import AnabelianGeometry.Foundations.Curves.IntegralClosureLift.LiftIntegral
+import AnabelianGeometry.Foundations.Valuations.UnipotenceAtPlaces.Main
+import AnabelianGeometry.Foundations.Algebra.SaturatedModules.LocalizationAtPrime
+import AnabelianGeometry.Foundations.FieldTheory.FunctionFieldBasics.FiniteZerosPoles
+import AnabelianGeometry.Foundations.Valuations.PlacesAbove.Finiteness
+import AnabelianGeometry.Foundations.Curves.GaloisSymmetry.NonconstantHasPlace
+import AnabelianGeometry.Foundations.RepresentationTheory.CornerMonoid.Defs
+import AnabelianGeometry.Foundations.PadicGroups.Logarithm.PowerRoots
+import AnabelianGeometry.Foundations.PadicGroups.Logarithm.LatticeConjugation
+import AnabelianGeometry.Foundations.RepresentationTheory.FiniteLevel.CongruenceApproximation
+import AnabelianGeometry.Foundations.Families.IdempotentTower.AdicLift
+import AnabelianGeometry.Foundations.RepresentationTheory.CornerMonoid.Hypotheses
+import AnabelianGeometry.Foundations.Algebra.WordCompression.WordImage
+import AnabelianGeometry.Foundations.Statements.DigitWordLemma.GenerationData
+import AnabelianGeometry.Foundations.TraceFormula.PolynomialModel.NormEstimate
+import AnabelianGeometry.Foundations.Combinatorics.CutWords.CutProductWord
+import AnabelianGeometry.Foundations.LinearAlgebra.WordOperators.RankOneCoefficient
+import AnabelianGeometry.Foundations.LinearAlgebra.WordOperators.LevelReduction
+import AnabelianGeometry.Foundations.Combinatorics.CutWords.PatternPositions
+import AnabelianGeometry.Foundations.Lattices.MinimalRank.WittMatrices
+import AnabelianGeometry.Foundations.LinearAlgebra.WordOperators.TraceSwap
+import AnabelianGeometry.Foundations.Families.IdempotentTower.RestrictedOperator
+import AnabelianGeometry.Foundations.Lattices.IdempotentConjugation.PrimitiveVector
+import AnabelianGeometry.Foundations.LinearAlgebra.CharacteristicPolynomial.ConstantRankPowers
+import AnabelianGeometry.Foundations.Lattices.MinimalRank.LineScalar
+import AnabelianGeometry.Foundations.LinearAlgebra.MatrixRoots.TracePowerRoots
+import AnabelianGeometry.Foundations.Lattices.WordOperators.WordDecomposition
+import AnabelianGeometry.Foundations.LFunctions.ReciprocalRoots.Main
+import AnabelianGeometry.Foundations.Combinatorics.DigitPatterns.Positions
+import AnabelianGeometry.Foundations.Combinatorics.DigitUnionBound.ExceptionalFraction
+import AnabelianGeometry.Foundations.Combinatorics.DigitBoxes.ConditionalEquidistribution
+import AnabelianGeometry.Foundations.Combinatorics.DigitSums.LetterPairs
+import AnabelianGeometry.Foundations.GaloisCohomology.KummerTheory.Transport
+import AnabelianGeometry.Foundations.TraceFormula.KummerCoverTrace.Main
+import AnabelianGeometry.Foundations.Curves.ConstantExtension.Lemmas
+import AnabelianGeometry.Foundations.Curves.ConstantExtension.BaseChangeIsomorphism
+import AnabelianGeometry.Foundations.LFunctions.LPolynomialDegree.NormFixedByFrobenius
+import AnabelianGeometry.Foundations.GaloisCohomology.KummerTheory.ConstantsEmbedding
+import AnabelianGeometry.Foundations.FundamentalGroups.FourPuncturedLine.InertiaFixes
+import AnabelianGeometry.Foundations.FundamentalGroups.FourPuncturedLine.GaloisSubfield
+import AnabelianGeometry.Foundations.FieldTheory.CompatibleExponents.PrimePowerMinusOne
+import AnabelianGeometry.Foundations.Curves.ConstantExtension.Existence
+import AnabelianGeometry.Foundations.LFunctions.CharacterSumVanishing.OrbitSum
+import AnabelianGeometry.Foundations.LFunctions.CharacterSumVanishing.PlacesAbove
+import AnabelianGeometry.Foundations.LFunctions.CharacterSumVanishing.DivisorBijection
+import AnabelianGeometry.Foundations.FieldTheory.KummerIndependence.FixingSubgroupIndex
+import AnabelianGeometry.Foundations.FieldTheory.KummerIndependence.StableSubfield
+import AnabelianGeometry.Foundations.Curves.SClassGroup.Finite
+import AnabelianGeometry.Foundations.GaloisCohomology.UnramifiedKummerTheory.FixedElementsInseparable
+import AnabelianGeometry.Foundations.Curves.FunctionFieldTower.PlaceRestriction
+import AnabelianGeometry.Foundations.Algebra.SparseExponentFamilies.Main
+import AnabelianGeometry.Foundations.FieldTheory.FunctionFieldBasics.GeneratorOverPowers
 
 noncomputable section
 
@@ -33,14 +135,6 @@ def GaloisHomDatumExists : Prop :=
   ∀ si : GK K →* GK L, Continuous si →
   ∀ j : Cl L → Cl K, ConstIso p j → (∀ g, ∀ c ∈ kSet (K := L) p, j (si g c) = g (j c)) →
     ∃ D : Datum K, DensityEvaluationRootConditions p l D ∧ (HasStableValuationRing D → PlH si) ∧ (DegreeCondition p l D → DegH p l si)
-
-theorem galoisHomDichotomy_of_datum (hD : GaloisHomDatumExists) (hN : LocalFieldExtensionStatement) : GaloisHomDichotomy := by
-  intro p l hp hl hpl ka K _ _ _ _ _ hK L _ _ hL si hsi j hj hjs
-  obtain ⟨D, hR, hPl, hDeg⟩ := hD p l hp hl hpl ka K hK L hL si hsi j hj hjs
-  rcases PadicSections.e0 FunctionFieldChebotarev.weak_chebotarev_holds hN PadicSections.unramifiedRankTwoRepExists_holds PadicSections.h0_holds p l hp hl hpl ka K hK D hR with h | h
-  · exact Or.inl (hPl h)
-  · exact Or.inr (hDeg h)
-
 
 def FgFun : Prop :=
   ∀ (k F : Type) [Field k] [Field F] [Algebra k F], B.IsFunField k F →
@@ -92,34 +186,6 @@ def BirationalSectionPlaceCase : Prop :=
   ∀ (L : Type) [Field L] [Algebra K L] (ι : Cl K →+* Cl L) (si : GK K →* GK L), IsBirationalSectionSetting ι si →
     PlH si → SectionFixesValuationRing p ι si
 
-theorem fg_of_finite (k : Type) [Field k] [Finite k] :
-    ∃ s : Finset k, Subfield.closure (s : Set k) = ⊤ :=
-  ⟨(Set.finite_univ (α := k)).toFinset, by simp⟩
-
-theorem hom_of (hD : GaloisHomDichotomy) (hF : FgFun) (hP : GaloisHomPlaceCase) (hG : HomNoDeg) : OpenGaloisHomFromFieldHom := by
-  intro p hp ka K _ _ _ _ _ hK kb L _ _ _ _ _ hL si hsi hop j hj hjs
-  have : CharP L p := charP_of_injective_algebraMap (algebraMap kb L).injective p
-  have hS : HomSet p si := ⟨hsi, hop, j, hj, hjs⟩
-  obtain ⟨l, hle, hl⟩ := Nat.exists_infinite_primes (p + 1)
-  have hlp : l ≠ p := by omega
-  have hfg : ∃ s : Finset L, Subfield.closure (s : Set L) = ⊤ := hF kb L hL (fg_of_finite kb)
-  rcases hD p l hp hl hlp.symm ka K hK L hfg si hsi j hj hjs with h | h
-  · exact hP p hp ka K hK kb L hL si hS h
-  · exact absurd h (hG p hp ka K hK kb L hL si hS l hl hlp)
-
-theorem birationalSection_of_dichotomy (hD : GaloisHomDichotomy) (hF : FgFun) (hJ : BirationalSectionConstantsMatch) (hP : BirationalSectionPlaceCase) (hG : BirationalSectionNotDeg) : BirationalSectionConjectureFunctionField := by
-  intro p hp ka K _ _ _ _ _ hK L _ _ hL hsep ι hι si hsi hsec
-  have hS : IsBirationalSectionSetting ι si := ⟨hL, hsep, hι, hsi, hsec⟩
-  have : CharP K p := charP_of_injective_algebraMap (algebraMap ka K).injective p
-  have : CharP L p := charP_of_injective_algebraMap (algebraMap K L).injective p
-  obtain ⟨j, hj, hjs⟩ := hJ p hp ka K hK L ι si hS
-  obtain ⟨l, hle, hl⟩ := Nat.exists_infinite_primes (p + 1)
-  have hlp : l ≠ p := by omega
-  have hfg : ∃ s : Finset L, Subfield.closure (s : Set L) = ⊤ := hF K L hL (hF ka K hK (fg_of_finite ka))
-  rcases hD p l hp hl hlp.symm ka K hK L hfg si hsi j hj hjs with h | h
-  · exact hP p hp ka K hK L ι si hS h
-  · exact absurd h (hG p hp ka K hK L ι si hS l hl hlp)
-
 structure Leaves : Prop where
   dat : GaloisHomDatumExists
   fg : FgFun
@@ -128,10 +194,6 @@ structure Leaves : Prop where
   sectionConstantsMatch : BirationalSectionConstantsMatch
   sectionPlaceCase : BirationalSectionPlaceCase
   sectionNotDeg : BirationalSectionNotDeg
-
-theorem cut_of (h : Leaves) (hN : LocalFieldExtensionStatement) : GaloisHomDichotomy ∧ OpenGaloisHomFromFieldHom ∧ BirationalSectionConjectureFunctionField :=
-  ⟨galoisHomDichotomy_of_datum h.dat hN, hom_of (galoisHomDichotomy_of_datum h.dat hN) h.fg h.galoisHomPlaceCase₂ h.homNoDeg,
-    birationalSection_of_dichotomy (galoisHomDichotomy_of_datum h.dat hN) h.fg h.sectionConstantsMatch h.sectionPlaceCase h.sectionNotDeg⟩
 
 end HomH
 end G

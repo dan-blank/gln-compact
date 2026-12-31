@@ -14,28 +14,6 @@ variable {l : ℕ} (D : SdDatum l) (N : Subgroup (DatumQuotientGroup D)) [N.Norm
 def val {n : ℕ} (ψ : N →* Multiplicative (ZMod n)) (x : Option (Fin D.r) × D.E) : ZMod n :=
   sdEval N ψ (placeElement₂ N (QuotientGroup.mk' (sdJ D) (sdGen D x.1)) (QuotientGroup.mk' (sdJ D) x.2))
 
-theorem val_class {n : ℕ} (ψ : N →* Multiplicative (ZMod n)) {x y : Option (Fin D.r) × D.E}
-    (h : definesSamePlace (sdGen D) (N.comap (QuotientGroup.mk' (sdJ D))) x y) : val D N ψ y = val D N ψ x := by
-  have := DatumCharacterDescent.t2Space_datumQuotientGroup D
-  obtain ⟨h1, a, ha, z, hz, e⟩ := h
-  unfold val
-  rw [e, ← h1, map_mul, map_mul]
-  have hz' := ClosedProcyclicSubgroups.map_mem (QuotientGroup.mk' (sdJ D)) QuotientGroup.continuous_mk _ z hz
-  rw [NormalSubgroupPlaces.placeElement_mul_eq_conj N _ _ _ _ ha hz', NormalSubgroupPlaces.eval_conj N ψ _ _ ha]
-
-omit [N.Normal] in
-theorem val_none {n : ℕ} (ψ : N →* Multiplicative (ZMod n)) (w : D.E) :
-    val D N ψ (none, w) = 0 := by
-  unfold val
-  have h1 : QuotientGroup.mk' (sdJ D) (sdGen D none) = 1 := quotient_mk_generator_eq_one D
-  rw [h1]
-  unfold placeElement₂
-  rw [one_pow, mul_one, mul_inv_cancel]
-  unfold sdEval
-  rw [dif_pos N.one_mem]
-  have : (⟨1, N.one_mem⟩ : N) = 1 := rfl
-  rw [this, map_one, toAdd_one]
-
 omit [N.Normal] in
 theorem eval_down {n : ℕ} (ψ : N →* Multiplicative (ZMod n))
     (ch : N.comap (QuotientGroup.mk' (sdJ D)) →* Multiplicative (ZMod n))
@@ -46,23 +24,6 @@ theorem eval_down {n : ℕ} (ψ : N →* Multiplicative (ZMod n))
   · rw [dif_pos hX, dif_pos (show QuotientGroup.mk' (sdJ D) X ∈ N from hX), ← hψ]
     rfl
   · rw [dif_neg hX, dif_neg (show QuotientGroup.mk' (sdJ D) X ∉ N from hX)]
-
-theorem res_sum (hRes : sdRes D) (hN : IsOpen (N : Set (DatumQuotientGroup D))) (c : ℕ)
-    (ψ : N →* Multiplicative (ZMod (l ^ c))) (hψ : IsOpen (ψ.ker : Set N)) :
-    ∑ x ∈ PlaceRepresentativeSystem D N hN, val D N ψ x = 0 := by
-  let ch := ψ.comp (DatumCharacterDescent.fNP D N)
-  have hko : IsOpen (ch.ker : Set (N.comap (QuotientGroup.mk' (sdJ D)))) := by
-    have : (ch.ker : Set (N.comap (QuotientGroup.mk' (sdJ D)))) =
-        (DatumCharacterDescent.fNP D N) ⁻¹' (ψ.ker : Set N) := by
-      ext x; simp [ch, MonoidHom.mem_ker]
-    rw [this]; exact hψ.preimage (DatumCharacterDescent.continuous_preimageProjection D N)
-  have hres := (hRes c _ (isOpen_preimage_subgroup D N hN) (PlaceRepresentativeSystem D N hN) (sdReps_placeRepresentatives D N hN)).1 ch hko
-  rw [← hres]
-  apply Finset.sum_congr rfl
-  intro x _
-  unfold val
-  rw [← NormalSubgroupPlaces.map_placeElement_comap (QuotientGroup.mk' (sdJ D)) N]
-  exact eval_down D N ψ ch (fun _ => rfl) _
 
 theorem exists_character_val_eq_of_sum_eq_zero (hRes : sdRes D) (hN : IsOpen (N : Set (DatumQuotientGroup D))) (c : ℕ)
     (F : Option (Fin D.r) × D.E → ZMod (l ^ c))

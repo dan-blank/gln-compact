@@ -38,25 +38,6 @@ theorem mat_basis (hc : C.HasLaurentCoefficients) (Φ : C.Frm) {B' : C.Dv} {n : 
   conv_lhs => rw [← f.sum_repr (f' j)]
   rw [laurentCoeff_sum_smul₃ hc Φ f (rows i)]
 
-theorem coeffMatrix_det_mul_eq_of_two_bases (hc : C.HasLaurentCoefficients) (Φ : C.Frm) {D E : C.Dv} {n n' : ℕ}
-    (f : Module.Basis (Fin n) Ω (B.LSp (2 • E))) (e : Fin n ≃ C.I D (2 • E))
-    (e₀ : Fin n ≃ C.I Φ.D₀ (2 • E))
-    (f' : Module.Basis (Fin n') Ω (B.LSp (2 • E))) (e' : Fin n' ≃ C.I D (2 • E))
-    (e₀' : Fin n' ≃ C.I Φ.D₀ (2 • E))
-    (me : Φ.Mono (fun i => (e i).1)) (me₀ : Φ.Mono (fun i => (e₀ i).1))
-    (me' : Φ.Mono (fun i => (e' i).1)) (me₀' : Φ.Mono (fun i => (e₀' i).1)) :
-    (Φ.mat (fun i => (e' i).1) fun j => (f' j : C.F)).det *
-        (Φ.mat (fun i => (e₀ i).1) fun j => (f j : C.F)).det =
-      (Φ.mat (fun i => (e i).1) fun j => (f j : C.F)).det *
-        (Φ.mat (fun i => (e₀' i).1) fun j => (f' j : C.F)).det := by
-  have hn : n' = n := by
-    have := Nat.card_congr (e'.trans e.symm)
-    simpa using this
-  subst hn
-  rw [monotone_enumeration_rows_eq Φ e' e me' me, monotone_enumeration_rows_eq Φ e₀' e₀ me₀' me₀,
-    mat_basis hc Φ f f', mat_basis hc Φ f f', Matrix.det_mul, Matrix.det_mul]
-  ring
-
 end Cv
 
 end PadicSections.G.ThetaVarieties

@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.AbelianVarieties.ThetaRestriction.FirstClause
+import AnabelianGeometry.Foundations.AbelianVarieties.ThetaRestriction.DivisorSum
+import AnabelianGeometry.Foundations.Curves.CoefficientDeterminant.DivisorIndependence
 
 noncomputable section
 

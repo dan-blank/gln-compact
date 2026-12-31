@@ -20,8 +20,6 @@ def lf (σ : Ω ≃ₐ[K] Ω) (h : ∀ c ∈ K', σ c = c) : Ω ≃ₐ[K'] Ω :=
 theorem restrictScalarsAut_lift (σ : Ω ≃ₐ[K] Ω) (h : ∀ c ∈ K', σ c = c) : rsK K' (lf σ h) = σ := by
   ext x; rfl
 
-theorem restrictScalarsAut_apply₂ (τ : Ω ≃ₐ[K'] Ω) (x : Ω) : rsK K' τ x = τ x := rfl
-
 theorem le_res (L : IntermediateField K' Ω) : K' ≤ L.restrictScalars K := by
   intro c hc
   exact L.algebraMap_mem ⟨c, hc⟩

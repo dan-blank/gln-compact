@@ -1,4 +1,31 @@
-import AnabelianGeometry.Foundations.Curves.Curves.PicardTorsion.QuotientStatement
+import AnabelianGeometry.Foundations.CurvesGoodReduction.WeilPairing.PerfectnessCharZeroFiniteField
+import AnabelianGeometry.Foundations.Curves.Curves.WeilPairing.Main
+import AnabelianGeometry.Foundations.Curves.Curves.WeilPairingPerfect.Main
+import AnabelianGeometry.Foundations.FunctionFields.QuotientCurve.TateBasis
+import AnabelianGeometry.Foundations.CurvesGoodReduction.Curves.TorsionStructure
+import AnabelianGeometry.Foundations.Curves.Curves.TorsionClasses.PicardTorsion
+import AnabelianGeometry.Foundations.FunctionFields.QuotientCurve.TateModuleMatrix
+import AnabelianGeometry.Foundations.FunctionFields.QuotientCurve.PicardMaps
+import AnabelianGeometry.Foundations.Ordinarity.Torsion.DegreeZeroClassesTorsion
+import AnabelianGeometry.Foundations.Ordinarity.NonHyperelliptic.Uniformizer
+import AnabelianGeometry.Foundations.Ordinarity.Divisors.ZeroDivisorConstant
+import AnabelianGeometry.Foundations.Ordinarity.Divisors.Nullstellensatz
+import AnabelianGeometry.Foundations.OrdinaryCovers.CartierOperator.Main
+import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.PoleDegree
+import AnabelianGeometry.Foundations.Ordinarity.Frobenius.AlgebraicOverPrimeField
+import AnabelianGeometry.Foundations.Ordinarity.Existence.FiniteFibres
+import AnabelianGeometry.Foundations.Ordinarity.Existence.AutomorphismPowers
+import AnabelianGeometry.Foundations.Ordinarity.RationalClasses.Finiteness
+import AnabelianGeometry.Foundations.Curves.Curves.HyperellipticRiemannRoch.DimensionDrop
+import AnabelianGeometry.Foundations.Ordinarity.NonHyperelliptic.RiemannRochBound
+import AnabelianGeometry.Foundations.CurvesGoodReduction.TowerKummer.RiemannRochSpaceGrowth
+import AnabelianGeometry.Foundations.Ordinarity.TraceLemmas.Linearity
+import AnabelianGeometry.Foundations.Ordinarity.TraceLemmas.FrobeniusOnForms
+import AnabelianGeometry.Foundations.Ordinarity.TraceLemmas.Restriction
+import AnabelianGeometry.Foundations.Ordinarity.TraceLemmas.TraceVanishing
+import AnabelianGeometry.Foundations.Ordinarity.TraceLemmas.TraceFirstPower
+import AnabelianGeometry.Foundations.Ordinarity.TraceLemmas.TraceStability
+import AnabelianGeometry.Foundations.Ordinarity.TraceLemmas.NonPrincipalVanishing
 import AnabelianGeometry.Foundations.Curves.Curves.PicardTorsionFiniteField.Main
 import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.Main02
 
@@ -6,12 +33,6 @@ namespace PadicSections
 namespace K
 
 theorem ClTorDivP_main : PadicSections.V.Pic0DivisibleCharZeroOrAlgOverFinite := picDivisible_of_divisible_finiteFieldClosure picZero_divisible_finiteField_closure
-
-theorem ClOrdOne_main (q : ℕ) : PadicSections.O.OrdinaryCoverSingleForm.{0} q :=
-  ClOrdOne_of picZero_divisible_finiteField_closure q PadicSections.V.riemannRochCanonicalFiniteClosure_holds PadicSections.V.holomorphicForms_dim_finiteClosure
-
-theorem ClOrdOneB (q : ℕ) (_hR : PadicSections.V.RiemannRochCanonicalFiniteClosure) (_hH : PadicSections.V.HolomorphicFormsDimFiniteClosure₂) : PadicSections.O.OrdinaryCoverSingleForm.{0} q :=
-  ClOrdOne_main q
 
 end K
 end PadicSections

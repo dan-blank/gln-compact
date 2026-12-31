@@ -28,135 +28,11 @@ theorem ext_open {Q : Type} [Group Q] {d : ℕ} {x : Fin d → E}
   ext g
   exact closure_minimal hcs hcl (hd g)
 
-theorem continuous_monoidHom_ext_of_dense_generators {H : Type} [Group H] [TopologicalSpace H] [T2Space H] {d : ℕ}
-    {x : Fin d → E} (hd : Dense ((Subgroup.closure (Set.range x) : Subgroup E) : Set E))
-    (φ₁ φ₂ : E →* H) (h₁ : Continuous φ₁) (h₂ : Continuous φ₂)
-    (h : ∀ i, φ₁ (x i) = φ₂ (x i)) : φ₁ = φ₂ := by
-  have hcl : IsClosed ((MonoidHom.eqLocus φ₁ φ₂ : Subgroup E) : Set E) := isClosed_eq h₁ h₂
-  have hcs : Subgroup.closure (Set.range x) ≤ MonoidHom.eqLocus φ₁ φ₂ := by
-    rw [Subgroup.closure_le]
-    rintro _ ⟨i, rfl⟩
-    exact h i
-  ext g
-  exact closure_minimal hcs hcl (hd g)
-
 end
 
 end G
 end PadicSections
 
-
-namespace PadicSections
-namespace G
-
-section
-variable {E : Type} [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
-
-theorem exists_continuous_hom_of_cgFreeOn {l : ℕ} (hl : l.Prime) {d : ℕ} {x : Fin d → E} (hx : CgFreeOn l x)
-    {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
-    [TotallyDisconnectedSpace G] (hG : CgProL l G) (y : Fin d → G) :
-    ∃ ψ : E →* G, Continuous ψ ∧ ∀ i, ψ (x i) = y i := by
-  classical
-  have hfin : ∀ U : OpenNormalSubgroup G,
-      Finite (G ⧸ (U : Subgroup G)) ∧ IsPGroup l (G ⧸ (U : Subgroup G)) := by
-    intro U
-    obtain ⟨a, ha⟩ := hG (U : Subgroup G) U.isNormal' U.isOpen'
-    have hc : Nat.card (G ⧸ (U : Subgroup G)) = l ^ a := by
-      rw [← Subgroup.index_eq_card]; exact ha
-    refine ⟨Nat.finite_of_card_ne_zero ?_, IsPGroup.of_card hc⟩
-    rw [hc]; exact pow_ne_zero _ hl.ne_zero
-  have hφ : ∀ U : OpenNormalSubgroup G, ∃ φ : E →* G ⧸ (U : Subgroup G),
-      IsOpen (φ.ker : Set E) ∧ ∀ i, φ (x i) = (y i : G ⧸ (U : Subgroup G)) := by
-    intro U
-    have := (hfin U).1
-    exact hx.2 _ (hfin U).2 _
-  choose φ hφo hφx using hφ
-  have hcomp : ∀ U V : OpenNormalSubgroup G, ∀ h : (U : Subgroup G) ≤ V,
-      (QuotientGroup.map _ _ (MonoidHom.id G) h).comp (φ U) = φ V := by
-    intro U V h
-    apply ext_open hx.1
-    · refine Subgroup.isOpen_mono ?_ (hφo U)
-      intro g hg
-      rw [MonoidHom.mem_ker] at hg ⊢
-      rw [MonoidHom.comp_apply, hg, map_one]
-    · exact hφo V
-    · intro i
-      rw [MonoidHom.comp_apply, hφx, hφx]
-      rfl
-  let S : E → OpenNormalSubgroup G → Set G := fun g U =>
-    {z : G | (z : G ⧸ (U : Subgroup G)) = φ U g}
-  have hSne : ∀ g U, (S g U).Nonempty := by
-    intro g U
-    obtain ⟨z, hz⟩ := QuotientGroup.mk_surjective (φ U g)
-    exact ⟨z, hz⟩
-  have hScl : ∀ g U, IsClosed (S g U) := by
-    intro g U
-    obtain ⟨z₀, hz₀⟩ := hSne g U
-    have hS : S g U = (fun z => z⁻¹ * z₀) ⁻¹' ((U : Subgroup G) : Set G) := by
-      ext z
-      show (z : G ⧸ (U : Subgroup G)) = φ U g ↔ z⁻¹ * z₀ ∈ (U : Subgroup G)
-      rw [← hz₀, QuotientGroup.eq]
-    rw [hS]
-    exact (Subgroup.isClosed_of_isOpen _ U.isOpen').preimage (continuous_inv.mul continuous_const)
-  have hSmono : ∀ g (U V : OpenNormalSubgroup G), (U : Subgroup G) ≤ V → S g U ⊆ S g V := by
-    intro g U V h z hz
-    show (z : G ⧸ (V : Subgroup G)) = φ V g
-    rw [← hcomp U V h, MonoidHom.comp_apply]
-    have hz' : (z : G ⧸ (U : Subgroup G)) = φ U g := hz
-    rw [← hz']
-    rfl
-  have hex : ∀ g, (⋂ U, S g U).Nonempty := by
-    intro g
-    have : Nonempty (OpenNormalSubgroup G) :=
-      ⟨(ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one isOpen_univ (Set.mem_univ (1 : G))).choose⟩
-    apply IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed
-    · intro U V
-      exact ⟨U ⊓ V, hSmono g _ _ inf_le_left, hSmono g _ _ inf_le_right⟩
-    · exact hSne g
-    · exact fun U => (hScl g U).isCompact
-    · exact hScl g
-  have huniq : ∀ g z z', (∀ U, z ∈ S g U) → (∀ U, z' ∈ S g U) → z = z' := by
-    intro g z z' hz hz'
-    by_contra hne
-    have ht : z⁻¹ * z' ≠ 1 := by
-      intro h; apply hne; rw [inv_mul_eq_one] at h; exact h
-    obtain ⟨U, hU⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one
-      (isOpen_compl_singleton (x := z⁻¹ * z')) (Ne.symm ht)
-    have h1 : (z : G ⧸ (U : Subgroup G)) = z' := (hz U).trans (hz' U).symm
-    rw [QuotientGroup.eq] at h1
-    exact hU h1 rfl
-  let ψf : E → G := fun g => (hex g).some
-  have hψ : ∀ g U, ψf g ∈ S g U := fun g => Set.mem_iInter.mp (hex g).some_mem
-  have hmul : ∀ g h, ψf (g * h) = ψf g * ψf h := by
-    intro g h
-    apply huniq (g * h) _ _ (hψ (g * h))
-    intro U
-    show ((ψf g * ψf h : G) : G ⧸ (U : Subgroup G)) = φ U (g * h)
-    rw [QuotientGroup.mk_mul, map_mul]
-    exact congrArg₂ (· * ·) (hψ g U) (hψ h U)
-  let ψ : E →* G := MonoidHom.mk' ψf hmul
-  refine ⟨ψ, ?_, ?_⟩
-  · apply continuous_of_continuousAt_one ψ
-    rw [continuousAt_def, map_one]
-    intro A hA
-    obtain ⟨W, hWA, hWo, hW1⟩ := mem_nhds_iff.mp hA
-    obtain ⟨U, hU⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one hWo hW1
-    refine Filter.mem_of_superset ((hφo U).mem_nhds (one_mem _)) ?_
-    intro g hg
-    have hg' : φ U g = 1 := hg
-    have h2 : ((ψf g : G) : G ⧸ (U : Subgroup G)) = 1 := (hψ g U).trans hg'
-    rw [QuotientGroup.eq_one_iff] at h2
-    exact hWA (hU h2)
-  · intro i
-    symm
-    apply huniq (x i) _ _ _ (hψ (x i))
-    intro U
-    exact (hφx U i).symm
-
-end
-
-end G
-end PadicSections
 
 namespace PadicSections
 namespace G
@@ -299,29 +175,6 @@ theorem exists_family_separating_cgChar (hl : l.Prime) (d : ℕ) (hd : CgD l (�
     rw [h i, mul_inv_cancel]
   rw [hb, Subgroup.mem_bot, mul_inv_eq_one] at hab
   exact Subtype.ext (congrArg Subtype.val hab)
-
-end
-
-section
-variable {l : ℕ}
-
-theorem exists_cgFreeOn_of_sdFrC (hl : l.Prime) (D : SdDatum l) (hfr : freeRankFormulaByCharacters D) :
-    ∃ d, ∃ x : Fin d → D.E, CgFreeOn l x := by
-  obtain ⟨d, hd1, hd, hH⟩ := hfr
-  obtain ⟨x, hx⟩ := exists_family_separating_cgChar hl d hd
-  exact ⟨d, x, freeOfSchreierCount_holds l D.E d hl D.proL hd1 hd hH x hx⟩
-
-theorem exists_continuous_lift_comp_eq (hl : l.Prime) (D : SdDatum l) (hfr : freeRankFormulaByCharacters D)
-    {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
-    [TotallyDisconnectedSpace G] (hG : CgProL l G)
-    {H : Type} [Group H] [TopologicalSpace H] [T2Space H] (π : G →* H)
-    (hs : Function.Surjective π) (hπ : Continuous π) (f : D.E →* H) (hf : Continuous f) :
-    ∃ F : D.E →* G, Continuous F ∧ π.comp F = f := by
-  obtain ⟨d, x, hx⟩ := exists_cgFreeOn_of_sdFrC hl D hfr
-  choose y hy using fun i => hs (f (x i))
-  obtain ⟨ψ, hψc, hψx⟩ := exists_continuous_hom_of_cgFreeOn hl hx hG y
-  refine ⟨ψ, hψc, continuous_monoidHom_ext_of_dense_generators hx.1 _ _ (hπ.comp hψc) hf (fun i => ?_)⟩
-  rw [MonoidHom.comp_apply, hψx, hy]
 
 end
 

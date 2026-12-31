@@ -98,30 +98,5 @@ def IsAdmissibleCharData (A : IdeleCharacterData F Om Pl R) : Prop := IsWeaklyAd
 noncomputable def commonCharKernel (A : IdeleCharacterData F Om Pl R) : Subgroup (DivisorUnitIdele Pl R) :=
   degreeZeroIdeles (F := F) (R := R) ⊓ ⨅ ch ∈ A.CC, ch.ker
 
-def HasConstantTranslates (A : IdeleCharacterData F Om Pl R) (u : DivisorUnitIdele Pl R) : Prop :=
-  u ∈ commonCharKernel A ∧ ∀ c : F,
-    {y | ((u.2 y : R y) + algebraMap F (R y) c) ≠ 0}.Finite ∨
-    ∃ w ∈ commonCharKernel A, {y | ((u.2 y : R y) + algebraMap F (R y) c) ≠ (w.2 y : R y)}.Finite
-
-def HasRealizingFunctionField (A : IdeleCharacterData F Om Pl R) : Prop :=
-  ∃ (K : Type) (_ : Field K) (_ : Algebra F K) (pl : Pl ≃ B.HPlace F K)
-    (io : Kˣ →* DivisorUnitIdele Pl R) (rs : ∀ y, (pl y).1 →+* R y),
-    B.IsFunField F K ∧ B.IsGenus F K (A.g : ℤ) ∧ Function.Injective io ∧
-    io.range ≤ commonCharKernel A ∧ (∀ u ∈ commonCharKernel A, u ^ A.ka ∈ io.range) ∧
-    (∀ (u : Kˣ) (y : Pl) (t : K), B.IsUnif (pl y) t →
-      (pl y).1.valuation (u : K) = (pl y).1.valuation t ^ (Multiplicative.toAdd (io u).1 y)) ∧
-    (∀ y, Function.Surjective (rs y)) ∧
-    (∀ y (a : (pl y).1), rs y a = 0 ↔ (pl y).1.valuation (a : K) < 1) ∧
-    (∀ y (c : F), rs y ⟨algebraMap F K c, (pl y).2.1 c⟩ = algebraMap F (R y) c) ∧
-    (∀ (u : Kˣ) (y : Pl) (h : (u : K) ∈ (pl y).1), Multiplicative.toAdd (io u).1 y = 0 →
-      rs y ⟨u, h⟩ = ((io u).2 y : R y)) ∧
-    (∀ u, u ∈ io.range ↔ HasConstantTranslates A u) ∧
-    (∀ u ∈ commonCharKernel A, {y | u.2 y ≠ 1}.Finite → u = 1)
-
-def FunctionFieldFromCharData : Prop :=
-  ∀ (F Om Pl : Type) (R : Pl → Type) [Field F] [Fintype F] [Field Om] [IsAlgClosed Om]
-    [CharZero Om] [∀ y, Field (R y)] [∀ y, Fintype (R y)] [∀ y, Algebra F (R y)]
-    (A : IdeleCharacterData F Om Pl R), IsAdmissibleCharData A → HasRealizingFunctionField A
-
 end G
 end PadicSections

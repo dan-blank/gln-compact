@@ -128,5 +128,4 @@ def IsotypicSumOnSquare : Prop := ∀ (l : ℕ) [Fact l.Prime] (ka K : Type) [Fi
     S ⊆ S' ∧ S'.Finite ∧ IsSimplePureDistinctList R ∧ (R 0).c = 1 ∧ IsFiniteSumOfTermsOnPoints C S' 1 2 h ∧ ∀ n, n₀ ≤ n → ∀ x ∈ RationalChartPoints C S' n, ∀ y ∈ RationalChartPoints C S' n,
       j (h n ![x, y]) = W.tr n x * (R 0).tr n y + ∑ i : Fin N, u i n x * (R i.succ).tr n y
 def HCh : Prop := ∀ (ka K : Type) [Field ka] [Finite ka] [Field K] [Algebra ka K] (S : ValuationSubringSet K), B.IsFunField ka K → S.Finite → (∃ V ∈ S, V ≠ ⊤) → ∃ C : CoordinateChart K, IsAdmissibleCurveCoordinates C ka S
-def IsotypicSumImplication : Prop := IsotypicSumOnSquare → TestCharactersExist → HDw → URv
 end PadicSections.G.FunctionFieldLanglands

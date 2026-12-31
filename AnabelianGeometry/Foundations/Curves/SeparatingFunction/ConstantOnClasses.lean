@@ -1,5 +1,4 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.SeparatingFunction.Defs
 import AnabelianGeometry.Foundations.Curves.SeparatingFunction.Lemmas
 
 noncomputable section
@@ -119,28 +118,6 @@ theorem pt {ι : Type} {Wv : ι → ValuationSubring L} {Fb : ι → Type} [∀ 
     exact hx
 
 end GrdNineDOne
-
-open GrdNineDOne in
-theorem grdNineDOne_holds : ValueConstantOnClass := by
-  intro k₁ L _ _ _ O z ι Wv Fb _ _ res hD P Q hPQ y β β' hβ hβ' hyβ hyβ' hB hB'
-  have fin : ∀ {β₀ : k₁} (hβ₀ : β₀ ∈ O), y ≠ algebraMap k₁ L β₀ → ∀ c : O,
-      GrdAt O Wv Fb res P.1 P.2 (y - algebraMap k₁ L β₀)⁻¹ c →
-      GrdAt O Wv Fb res Q.1 Q.2 (y - algebraMap k₁ L β₀)⁻¹ c → GrdOneVal O Wv Fb res P Q y := by
-    intro β₀ hβ₀ hy₀ c h1 h2
-    have p1 := pt hD P.1 P.2 hβ₀ hy₀ c h1
-    have p2 := pt hD Q.1 Q.2 hβ₀ hy₀ c h2
-    by_cases hc0 : IsLocalRing.residue O c = 0
-    · exact Or.inr ⟨p1.2 hc0, p2.2 hc0⟩
-    · have hu : IsUnit c := by
-        by_contra hn
-        exact hc0 ((IsLocalRing.residue_eq_zero_iff c).2 hn)
-      obtain ⟨U, hU⟩ := hu
-      exact Or.inl ⟨_, p1.1 hc0 U hU, p2.1 hc0 U hU⟩
-  rcases hPQ with ⟨-, -, h⟩ | ⟨-, -, h⟩
-  · obtain ⟨c, h1, h2⟩ := h _ hB
-    exact fin hβ hyβ c h1 h2
-  · obtain ⟨c, h1, h2⟩ := h _ hB'
-    exact fin hβ' hyβ' c h1 h2
 
 end G
 end PadicSections

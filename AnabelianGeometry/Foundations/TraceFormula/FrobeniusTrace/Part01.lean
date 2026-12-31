@@ -70,5 +70,4 @@ theorem frobeniusTrace_one_holds : T1 := by
   have hl := b4 H a2 a7
   refine lefschetzFormula_of_geometric_eq b3 (frobeniusTrace_core_of_three_places hB b1 a5 ⟨⟨r1.1, fun a ha b hb => r1.2 a (hl ha) b (hl hb)⟩, r2.mono hl, ⟨E, r3, fun g hg => r3' g (hl hg)⟩,
     fun g hg => r4 g (hl hg)⟩ b2 a8 a9 (fun g hg i j => (hP g (hl hg) i j).1) (fun g hg i j => (hP g (hl hg.1) i j).2 (ge_le (b3 ▸ hg))) (b3 ▸ h3))
-theorem frobeniusTrace_one_implication_holds : FrobeniusTraceOfCurveTraceFormula := fun _ _ => frobeniusTrace_one_holds
 end PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory

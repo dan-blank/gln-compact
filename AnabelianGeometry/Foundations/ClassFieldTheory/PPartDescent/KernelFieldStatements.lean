@@ -34,26 +34,6 @@ def PullbackCharacterOrderDvd : Prop :=
 
 variable {ka K : Type} [Field ka] [Field K] [Algebra ka K]
 
-theorem trivAt_of_isHecke_empty_commGroup (hB : ∀ a : K, a ≠ 0 → ∃ D : B.HDiv ka K, B.IsDivOf ka K a D)
-    (pi : B.HPlace ka K → Kˣ) (hpi : ∀ V, B.IsUnif V (pi V : K)) {R : Type} [CommGroup R]
-    {ch : Ide ka K →* Rˣ} (hH : IsHecke ∅ ch) (x0 : B.HPlace ka K)
-    (h1 : ch (piE pi (Finsupp.single x0 1)) = 1) : TrivAt x0 ch := by
-  intro x hx
-  obtain ⟨D, hD⟩ := hB _ ((x : B.HPlace ka K → Kˣ) x0).ne_zero
-  have hy : ch (x * (piE pi (Finsupp.single x0 (D x0)))⁻¹) = 1 := by
-    refine hH.2.2 _ (fun v => ?_) (fun v hv => absurd hv (Finset.notMem_empty v))
-    by_cases hv : v = x0
-    · subst hv
-      simp only [Subgroup.coe_mul, Subgroup.coe_inv, Pi.mul_apply, Pi.inv_apply, piE,
-        Finsupp.single_eq_same, Units.val_mul, Units.val_inv_eq_inv_val, Units.val_zpow_eq_zpow_val,
-        map_mul, map_inv₀, map_zpow₀]
-      rw [hD v _ (hpi v)]
-      exact mul_inv_cancel₀ (zpow_ne_zero _ (B.Voc_unif_ne_zero v (hpi v)))
-    · simp [piE, Finsupp.single_apply, Ne.symm hv, hx v hv]
-  have e : x = (x * (piE pi (Finsupp.single x0 (D x0)))⁻¹) * piE pi (Finsupp.single x0 (D x0)) := by
-    group
-  rw [e, map_mul, hy, one_mul, piE_single_eq_zpow, map_zpow, h1, one_zpow]
-
 end FunctionFieldLFunctionRoots
 end G
 end PadicSections

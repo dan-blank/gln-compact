@@ -21,12 +21,6 @@ def CompositeAutomorphism (s t : ConstantPreservingAut₃ Ω F) : ConstantPreser
     obtain ⟨c2, h2⟩ := t.keep_symm c1
     exact ⟨c2, by rw [RingEquiv.symm_trans_apply, h1, h2]⟩
 
-theorem compositeAutomorphism_apply (s t : ConstantPreservingAut₃ Ω F) (a : F) : (CompositeAutomorphism s t).σ a = s.σ (t.σ a) := rfl
-
-theorem place_push_comp₂ (s t : ConstantPreservingAut₃ Ω F) (V : HPlace Ω F) :
-    HPlace.push (CompositeAutomorphism s t) V = HPlace.push s (HPlace.push t V) := by
-  apply Subtype.ext; ext x; exact Iff.rfl
-
 theorem pic_push_comp (s t : ConstantPreservingAut₃ Ω F) (x : Pic Ω F) :
     Pic.push (CompositeAutomorphism s t) x = Pic.push s (Pic.push t x) := by
   induction x using QuotientAddGroup.induction_on with
@@ -38,17 +32,6 @@ theorem pic_push_comp (s t : ConstantPreservingAut₃ Ω F) (x : Pic Ω F) :
     simp only [Finsupp.mapDomain.addMonoidHom_apply]
     rw [← Finsupp.mapDomain_comp]
     rfl
-
-theorem pic_push_push_inv (s : ConstantPreservingAut₃ Ω F) (x : Pic Ω F) : Pic.push s (Pic.push s.inv x) = x := by
-  induction x using QuotientAddGroup.induction_on with
-  | H D =>
-    change (QuotientAddGroup.mk (HDiv.push s (HDiv.push s.inv D)) : Pic Ω F) = QuotientAddGroup.mk D
-    congr 1
-    unfold HDiv.push
-    simp only [Finsupp.mapDomain.addMonoidHom_apply]
-    rw [← Finsupp.mapDomain_comp]
-    have : (HPlace.push s ∘ HPlace.push s.inv) = id := funext fun V => HPlace.push_inv s V
-    rw [this, Finsupp.mapDomain_id]
 
 theorem OnK_comp (s t : ConstantPreservingAut₃ Ω F) (g1 g2 : Ω ≃+* Ω) (h1 : OnK s g1) (h2 : OnK t g2) :
     OnK (CompositeAutomorphism s t) (g2.trans g1) := fun c => by

@@ -12,14 +12,6 @@ abbrev ModPWordComb (p : ℕ) (E : Type) := List E →₀ ZMod p
 
 def listWeight {E : Type} (wt : E → ℕ) (l : List E) : ℕ := (l.map wt).sum
 
-def WordWeightFiltration {E : Type} (p : ℕ) (wt : E → ℕ) (n : ℕ) : AddSubgroup (IntWordComb E) where
-  carrier := {f | ∀ l, (p : ℤ) ^ (n - listWeight wt l) ∣ f l}
-  zero_mem' := fun l => by simp
-  add_mem' := fun {a b} ha hb l => by
-    rw [Finsupp.add_apply]; exact dvd_add (ha l) (hb l)
-  neg_mem' := fun {a} ha l => by
-    rw [Finsupp.neg_apply]; exact (dvd_neg).2 (ha l)
-
 def M3Homog {E : Type} {R : Type} [Zero R] (d : ℕ) (f : List E →₀ R) : Prop :=
   ∀ l ∈ f.support, l.length = d
 
@@ -37,11 +29,6 @@ noncomputable def letterSpanElement {E : Type} {R : Type} [Semiring R] (x : Fin 
 noncomputable def wordBracket {E : Type} {R : Type} [Ring R] (x : Fin 3 → E) (u : Fin 3 → R)
     (f : List E →₀ R) : List E →₀ R :=
   ∑ k, u k • (f.mapDomain (fun l => x k :: l) - f.mapDomain (fun l => l ++ [x k]))
-
-def LetterMatrixImage {E : Type} (x : Fin 3 → E) (A : Matrix E E ℤ) (u : Fin 3 → ℤ) : E → ℤ :=
-  fun e => ∑ k, u k * A e (x k)
-
-def M3Prim (p : ℕ) (u : Fin 3 → ℤ) : Prop := ∃ k, ¬ (p : ℤ) ∣ u k
 
 structure WordLinearData (p : ℕ) (w₁ : ℕ) where
   E : Type
@@ -70,74 +57,6 @@ structure WordLinearData (p : ℕ) (w₁ : ℕ) where
     (3 ≤ d → θ = 0)
 
 attribute [instance] WordLinearData.fin WordLinearData.dec
-
-structure M3Filt {p w₁ : ℕ} (Λ : WordLinearData p w₁) (r : ℕ) (F : Type) [Group F] where
-  S : ℕ → Subgroup F
-  anti : Antitone S
-  top : S w₁ = ⊤
-  comm : ∀ m, ⁅(⊤ : Subgroup F), S m⁆ ≤ S (m + r)
-  sg : ℕ → F → IntWordComb Λ.E
-  symbol_mem_P : ∀ m, w₁ ≤ m → ∀ f ∈ S m, sg m f ∈ Λ.P
-  auxElement_mem : ∀ m, w₁ ≤ m → ∀ f ∈ S m, sg m f ∈ WordWeightFiltration p Λ.wt m
-  symbolMul₂ : ∀ m, w₁ ≤ m → ∀ f ∈ S m, ∀ f' ∈ S m,
-    sg m (f * f') - (sg m f + sg m f') ∈ WordWeightFiltration p Λ.wt (m + r)
-  auxiliary_compat : ∀ m m', w₁ ≤ m → m ≤ m' → m' ≤ m + r → ∀ f ∈ S m,
-    (sg m f ∈ WordWeightFiltration p Λ.wt m' ↔ f ∈ S m')
-  succ_relation : ∀ m, w₁ ≤ m → ∀ f ∈ S (m + 1), sg m f - sg (m + 1) f ∈ WordWeightFiltration p Λ.wt (m + r)
-  pow : ∀ u : Fin 3 → ℤ, ∀ m, w₁ ≤ m → ∀ μ : ℤ, (p : ℤ) ^ (m - w₁) ∣ μ →
-    ∃ f ∈ S m, sg m f - μ • letterSpanElement Λ.x u ∈ WordWeightFiltration p Λ.wt (m + r)
-
-def RankThreeSurfaceWords : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime], 5 ≤ p → ∀ (g : ℕ), 4 ≤ g →
-  ∀ (F : Type) [Group F] [TopologicalSpace F] (x : Fin g × Bool → F),
-    IsPresented p F x {surfaceWord g} →
-  ∀ (ab : F → (Fin g × Bool → ℤ_[p])), Continuous ab →
-    (∀ a b, ab (a * b) = ab a + ab b) → (∀ i, ab (x i) = Pi.single i 1) →
-  ∀ (e : Fin 3 → (Fin g × Bool → ℤ_[p])),
-    LinearIndependent (ZMod p) (fun k i => PadicInt.toZMod (e k i)) →
-  ∀ (w r : ℕ), r + 1 ≤ w →
-  ∃ (Λ : WordLinearData p w) (Φ : M3Filt Λ r F)
-    (κ : (Fin g × Bool → ℤ_[p]) ≃ₗ[ℤ_[p]] (Λ.E → ℤ_[p])) (gen : Λ.E → F)
-    (mulN : IntWordComb Λ.E →+ IntWordComb Λ.E →+ IntWordComb Λ.E) (der : Matrix Λ.E Λ.E ℤ → IntWordComb Λ.E →+ IntWordComb Λ.E),
-    (∀ a, Λ.wt a = w) ∧
-    (∀ m, (Φ.S m).Normal ∧ IsOpen (Φ.S m : Set F) ∧ IsClosed (Φ.S m : Set F) ∧
-      ∀ φ : MulAut F, Continuous φ → ∀ f ∈ Φ.S m, φ f ∈ Φ.S m) ∧
-    (⨅ m, Φ.S m) = ⊥ ∧
-    (∀ m m', w ≤ m → w ≤ m' → ⁅Φ.S m, Φ.S m'⁆ ≤ Φ.S (m + m')) ∧
-    (∀ k, κ (e k) = Pi.single (Λ.x k) 1) ∧
-    (∀ a, κ (ab (gen a)) = Pi.single a 1) ∧
-    (∀ a, Φ.sg w (gen a) = Finsupp.single [a] 1) ∧
-    (∀ m, w ≤ m → ∀ f ∈ Φ.S m, ∀ a, ∃ z : ℤ_[p],
-      ((Φ.sg m f [a] : ℤ) : ℤ_[p]) - κ (ab f) a = (p : ℤ_[p]) ^ (m - w + r) * z) ∧
-    (∀ m m', ∀ f ∈ WordWeightFiltration p Λ.wt m, ∀ f' ∈ WordWeightFiltration p Λ.wt m', mulN f f' ∈ WordWeightFiltration p Λ.wt (m + m')) ∧
-    (∀ (k : Fin 3) a,
-      mulN (Finsupp.single [Λ.x k] 1) (Finsupp.single [a] 1) = Finsupp.single [Λ.x k, a] 1 ∧
-      mulN (Finsupp.single [a] 1) (Finsupp.single [Λ.x k] 1) = Finsupp.single [a, Λ.x k] 1) ∧
-    (∀ m m', w ≤ m → w ≤ m' → ∀ f ∈ Φ.S m, ∀ f' ∈ Φ.S m',
-      Φ.sg (m + m') (f * f' * f⁻¹ * f'⁻¹) -
-        (mulN (Φ.sg m f) (Φ.sg m' f') - mulN (Φ.sg m' f') (Φ.sg m f)) ∈
-        WordWeightFiltration p Λ.wt (m + m' + r)) ∧
-    (∀ M a, der M (Finsupp.single [a] 1) = ∑ b, Finsupp.single [b] (M b a)) ∧
-    (∀ M n, ∀ f ∈ WordWeightFiltration p Λ.wt n, der M f ∈ WordWeightFiltration p Λ.wt n) ∧
-    (∀ M d f, M3Homog d f → M3Homog d (der M f)) ∧
-    (∀ M M' f, der (M + M') f = der M f + der M' f) ∧
-    (∀ (c : ℤ) M f, der (c • M) f = c • der M f) ∧
-    (∀ φ : MulAut F, Continuous φ → ∀ v, (∀ a, (gen a)⁻¹ * φ (gen a) ∈ Φ.S (w + v)) →
-      ∀ m, w ≤ m → ∀ f ∈ Φ.S m, f⁻¹ * φ f ∈ Φ.S (m + v)) ∧
-    (∀ φ : MulAut F, Continuous φ → ∀ (v j : ℕ) (u : Fin 3 → ℤ) (M : Matrix Λ.E Λ.E ℤ),
-      r ≤ v → v ≤ w + j →
-      (∀ a, (gen a)⁻¹ * φ (gen a) ∈ Φ.S (w + v) ∧
-        Φ.sg (w + v) ((gen a)⁻¹ * φ (gen a)) -
-          ((p : ℤ) ^ v • der M (Finsupp.single [a] 1) +
-            (p : ℤ) ^ j • wordBracket Λ.x u (Finsupp.single [a] 1)) ∈ WordWeightFiltration p Λ.wt (w + v + r)) →
-      ∀ m, w ≤ m → ∀ f ∈ Φ.S m, f⁻¹ * φ f ∈ Φ.S (m + v) ∧
-        Φ.sg (m + v) (f⁻¹ * φ f) -
-          ((p : ℤ) ^ v • der M (Φ.sg m f) + (p : ℤ) ^ j • wordBracket Λ.x u (Φ.sg m f)) ∈
-          WordWeightFiltration p Λ.wt (m + v + r)) ∧
-    (∀ φ : MulAut F, Continuous φ → (∀ m, w ≤ m → ∀ f ∈ Φ.S m, f⁻¹ * φ f ∈ Φ.S (m + 1)) →
-      ∀ n a, (gen a)⁻¹ * (φ ^ p ^ n) (gen a) ∈ Φ.S (w + n) ∧
-        Φ.sg (w + n) ((gen a)⁻¹ * (φ ^ p ^ n) (gen a)) -
-          wordLengthPart 1 (Φ.sg (w + n) ((gen a)⁻¹ * (φ ^ p ^ n) (gen a))) ∈ WordWeightFiltration p Λ.wt (w + n + r))
 
 end MagnusFiltration
 end PadicSections

@@ -49,13 +49,6 @@ theorem zpow_neg_one_mul_pow {M : Type} [Group M] (p E : ℕ) (x : M) :
     x ^ ((-1 : ℤ) * (p : ℤ) ^ E) = (x ^ (p ^ E))⁻¹ := by
   rw [neg_one_mul, zpow_neg, ← Nat.cast_pow, zpow_natCast]
 
-theorem zpow_one_mul_natCast_pow_field {F : Type} [Field F] (p E : ℕ) (x : F) : x ^ ((1 : ℤ) * (p : ℤ) ^ E) = x ^ (p ^ E) := by
-  rw [one_mul, ← Nat.cast_pow, zpow_natCast]
-
-theorem zpow_neg_one_mul_natCast_pow_field {F : Type} [Field F] (p E : ℕ) (x : F) :
-    x ^ ((-1 : ℤ) * (p : ℤ) ^ E) = (x ^ (p ^ E))⁻¹ := by
-  rw [neg_one_mul, zpow_neg, ← Nat.cast_pow, zpow_natCast]
-
 end LinearPullback
 
 end PadicSections.G.Mv

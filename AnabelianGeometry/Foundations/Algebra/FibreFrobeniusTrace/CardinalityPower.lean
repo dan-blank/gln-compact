@@ -1,11 +1,11 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Algebra.FibreFrobeniusTrace.IteratedEndomorphism
-import AnabelianGeometry.Foundations.Algebra.FibreFrobeniusTrace.TraceMatrix
-import AnabelianGeometry.Foundations.Algebra.WittLift.PolynomialDegree
+import AnabelianGeometry.Foundations.Algebra.FibreFrobeniusTrace.Specialisation
 import AnabelianGeometry.Foundations.Algebra.FiniteGeneration.FiniteGeneratingSet
-import AnabelianGeometry.Foundations.Algebra.DerivativeUnit.Main
-import AnabelianGeometry.Foundations.Algebra.WittLift.Congruence
-import AnabelianGeometry.Foundations.TraceFormula.FibreTrace.FixedPointTrace
+import AnabelianGeometry.Foundations.Algebra.WittLift.Monic
+import AnabelianGeometry.Foundations.Algebra.DerivativeUnit.LinearIndependence
+import AnabelianGeometry.Foundations.TraceFormula.FibreTrace.Idempotents
+import AnabelianGeometry.Foundations.Algebra.FrobeniusModels.PowerCongruence
 
 noncomputable section
 
@@ -13,7 +13,7 @@ namespace PadicSections
 namespace G
 namespace AlgebraMapIterate
 
-open Polynomial KummerReductionSourceData TruncatedWittModel StableImageTrace WittFunctionFieldModel GeoOfTrD GeoOfTrT FibPtsFib FibPtsFib2 TeichmuellerIterate
+open Polynomial KummerReductionSourceData TruncatedWittModel StableImageTrace WittFunctionFieldModel GeoOfTrD GeoOfTrT FibPtsFib TeichmuellerIterate
 
 variable {p : ℕ} [Fact p.Prime] {k : Type} [Field k] (om : TeichmullerMapData k p) (q κ : ℕ) (Fs : Finset k)
   (Fb : Polynomial (Polynomial k))

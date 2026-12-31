@@ -13,10 +13,5 @@ def D3 : Prop := ∀ (l p : ℕ) [Fact l.Prime] (ka K : Type) [Field ka] [Field 
 def RankOneImplicationOfDerivations : Prop := DD → RankOneProductFormulaImplication
 def CharacterFormulaOfDerivations : Prop := DD → CharacterFormulaImplication
 def RamificationOfDerivations : Prop := DD → RamificationImplication
-def DualityOfHeckeLFunctionRoots : Prop := FunctionFieldLFunctionRoots.HeckeLFunctionRoots → FunctionFieldLFunctionRoots.ArtEnv → DualityOfReciprocalRoots
-def DualClassImplicationOfDuality : Prop := D3 → DualClassImplication
 def DualityImplicationReduction : Prop := B2.ChartPointsAndPlaces → D3 → DualityImplication
-def ProductFormulaImplicationOfDuality : Prop := D3 → UniformProductFormulaImplication
-def DifferentImplication : Prop := E1 → FieldOfCoverExists → DD → DifferentInCovers ∧ ArtinSchreierExistence
-def RayClassCharacterImplication : Prop := FunctionFieldLFunctionRoots.WeilDifferentialExists → FunctionFieldLFunctionRoots₂.RayClassCharLiftsToIdeles → DD → A0
 end PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory

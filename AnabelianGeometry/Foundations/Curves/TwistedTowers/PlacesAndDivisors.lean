@@ -49,12 +49,6 @@ theorem unif_iff (V : HPlace k F) (t : F) : IsUnif V t ↔ IsUnif (hq e σ he V)
     have := h2 (e a) (by rw [comap_valuation_lt_one_iff₁₄]; simpa using ha)
     rw [vle] at this; simpa using this
 
-theorem unif_iff' (W : HPlace k F') (s : F') :
-    IsUnif W s ↔ IsUnif ((hq e σ he).symm W) (e.symm s) := by
-  have := unif_iff e σ he ((hq e σ he).symm W) (e.symm s)
-  simp only [Equiv.apply_symm_apply, RingEquiv.apply_symm_apply] at this
-  exact this.symm
-
 def dm (D : HDiv k F) : HDiv k F' := Finsupp.equivMapDomain (hq e σ he) D
 
 theorem divisorMap_apply (D : HDiv k F) (W : HPlace k F') : dm e σ he D W = D ((hq e σ he).symm W) := rfl

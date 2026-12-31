@@ -7,34 +7,6 @@ namespace PadicSections
 namespace Z
 open PadicSections.B PadicSections.O
 
-theorem cartierIndexExistsUnconditional_holds (q : ℕ) : CartierIndexExistsUnconditional q := by
-  intro hq l hl hlq
-  have : Fact l.Prime := ⟨hl⟩
-  refine ⟨fun j hj0 hjl => ?_, fun j₁ j₂ e₁ e₂ j' h₁ h₂ e1 e2 => ?_⟩
-  · have hqz : (q : ZMod l) ≠ 0 := by
-      rw [Ne, ZMod.natCast_eq_zero_iff]
-      intro hd
-      exact hlq ((Nat.prime_dvd_prime_iff_eq hl hq).1 hd)
-    have hcast : ((q * ((j : ZMod l) / q).val : ℕ) : ZMod l) = j := by
-      push_cast
-      rw [ZMod.natCast_zmod_val, mul_div_cancel₀ _ hqz]
-    have hmod : (q * ((j : ZMod l) / q).val) % l = j := by
-      rw [(ZMod.natCast_eq_natCast_iff' _ _ l).1 hcast, Nat.mod_eq_of_lt hjl]
-    have hlt : ((j : ZMod l) / q).val < l := ZMod.val_lt _
-    generalize ((j : ZMod l) / q).val = j' at hmod hlt ⊢
-    refine ⟨j', (q * j') / l, ?_, ?_, ?_⟩
-    · rcases Nat.eq_zero_or_pos j' with h0 | h0
-      · rw [h0, mul_zero, Nat.zero_mod] at hmod
-        omega
-      · exact h0
-    · exact hlt
-    · have h3 := Nat.div_add_mod (q * j') l
-      rw [hmod] at h3
-      linarith [mul_comm l ((q * j') / l)]
-  · have a1 : (q * j') % l = j₁ := by rw [e1, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt h₁]
-    have a2 : (q * j') % l = j₂ := by rw [e2, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt h₂]
-    rw [← a1, ← a2]
-
 theorem frobeniusFixedPrimeFieldUnconditional_holds (q : ℕ) : FrobeniusFixedPrimeFieldUnconditional.{u} q := by
   intro k _ _ hq c hc
   classical

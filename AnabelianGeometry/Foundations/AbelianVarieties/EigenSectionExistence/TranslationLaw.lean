@@ -35,13 +35,6 @@ variable {k : Type} [Field k] [Algebra K k] [Algebra k Ω] [IsScalarTower K k Ω
 variable {p h : ℕ} {T : ThetaVarietyData K Ω} (hT : T.IsThetaVariety p k h)
 include hT
 
-theorem χx_symm {y y' : T.M} (hy : y ∈ T.Λ) (hy' : y' ∈ T.Λ) : T.χx y y' = T.χx y' y := by
-  rw [χx_mem T hy, χx_mem T hy']
-  simp only [chU]
-  have := (hT.o2 ⟨y, hy⟩ ⟨y', hy'⟩).1
-  simp only at this
-  rw [this]
-
 theorem thetaMultiplier_sq {y : T.M} (hy : y ∈ T.Λ) : T.cx y ^ 2 = T.χx y y := by
   rw [thetaMultiplier_of_mem_lattice T hy, χx_mem T hy, ← Units.val_pow_eq_pow_val, c_sq hT]
 
@@ -65,22 +58,6 @@ theorem Tw_comm (T : ThetaVarietyData K Ω) (ν : ℕ) {A B : T.M} (hA : ν • 
   simp only [Tw_apply]
   rw [χx_add_right T hB, χx_add_right T hA, hee, add_right_comm X A B, div_div, div_div]
   ring_nf
-
-section
-variable {k : Type} [Field k] [Algebra K k] [Algebra k Ω] [IsScalarTower K k Ω]
-variable {p h : ℕ} {T : ThetaVarietyData K Ω} (hT : T.IsThetaVariety p k h)
-include hT
-
-theorem satisfiesTranslationLaw_normalisedTranslation (ν : ℕ) {w : T.M} (hw : ν • w ∈ T.Λ) (qw : Ω) {f : T.M → Ω} (hf : SatisfiesTranslationLaw T ν f) :
-    SatisfiesTranslationLaw T ν (NormalisedTranslation T ν w qw f) := by
-  intro X y hy
-  simp only [Tw_apply]
-  rw [add_right_comm, hf (X + w) y hy, χx_add_right T hw, smul_add, χx_add_right T hy,
-    χx_symm hT hy hw]
-  have h1 := χx_ne T (ν • w) y
-  field_simp
-
-end
 
 def kp (χ : Ω) : ℕ → Ω
   | 0 => 1

@@ -41,11 +41,6 @@ theorem isIntegralMultiplePow_add {m : ℕ} {A B : Matrix (Fin 2) (Fin 2) E}
     IsIntegralMultiplePow l E m (A + B) := fun i j => by
   rw [Matrix.add_apply, add_div]; exact (hA i j).add (hB i j)
 
-theorem isIntegralMultiplePow_sub {m : ℕ} {A B : Matrix (Fin 2) (Fin 2) E}
-    (hA : IsIntegralMultiplePow l E m A) (hB : IsIntegralMultiplePow l E m B) :
-    IsIntegralMultiplePow l E m (A - B) := fun i j => by
-  rw [Matrix.sub_apply, sub_div]; exact (hA i j).sub (hB i j)
-
 theorem isIntegralMultiplePow_mul {m n : ℕ} {A B : Matrix (Fin 2) (Fin 2) E}
     (hA : IsIntegralMultiplePow l E m A) (hB : IsIntegralMultiplePow l E n B) :
     IsIntegralMultiplePow l E (m + n) (A * B) := fun i j => by

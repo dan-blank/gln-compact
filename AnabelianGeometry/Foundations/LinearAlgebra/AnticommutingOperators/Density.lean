@@ -73,46 +73,4 @@ theorem dense (A : Subalgebra F (Module.End F L)) [Nontrivial L]
 
 end AnticommutingDensity
 
-theorem anticommutingDensity_holds : BU := by
-  intro F L _ _ _ _ _ T m n hL hanti h0 h1 hcomm hC
-  have hnt : Nontrivial L := by
-    by_contra hs
-    rw [not_nontrivial_iff_subsingleton] at hs
-    apply hC; ext x; exact Subsingleton.elim _ _
-  have ha : (T 0).1 * (T 0).1 = m • 1 := by rw [← h0, Units.val_pow_eq_pow_val, pow_two]
-  have hb : (T 1).1 * (T 1).1 = n • 1 := by rw [← h1, Units.val_pow_eq_pow_val, pow_two]
-  have hab : (T 0).1 * (T 1).1 = -((T 1).1 * (T 0).1) := by
-    have := congrArg Units.val hanti
-    simpa using this
-  have hc : ∀ i j : Fin 4, i < 2 → 2 ≤ j → (T i).1 * (T j).1 = (T j).1 * (T i).1 :=
-    fun i j hi hj => (Commute.units_val (hcomm i hi j hj)).eq
-  have hm : m ≠ 0 := by
-    intro hm0
-    have e : ((T 0) ^ 2).1 = 0 := by rw [h0, hm0, zero_smul]
-    have hu := ((T 0) ^ 2).isUnit
-    rw [e] at hu
-    exact zero_ne_one (isUnit_zero_iff.mp hu)
-  have hn : n ≠ 0 := by
-    intro hn0
-    have e : ((T 1) ^ 2).1 = 0 := by rw [h1, hn0, zero_smul]
-    have hu := ((T 1) ^ 2).isUnit
-    rw [e] at hu
-    exact zero_ne_one (isUnit_zero_iff.mp hu)
-  have h2 : (2 : F) ≠ 0 := two_ne_zero
-  have hua := hc 0 2 (by decide) (by decide)
-  have hub := hc 1 2 (by decide) (by decide)
-  have hva := hc 0 3 (by decide) (by decide)
-  have hvb := hc 1 3 (by decide) (by decide)
-  obtain ⟨h4, hsim⟩ := AnticommutingSimpleDimensionFour.four_simple h2 (T 0).1 (T 1).1 (T 2) (T 3) m n hm hn ha hb hab
-    hua hub hva hvb hL hC
-  refine ⟨h4, ?_⟩
-  have mem : ∀ i, (T i).1 ∈ Algebra.adjoin F (Set.range fun i => (T i).1) :=
-    fun i => Algebra.subset_adjoin ⟨i, rfl⟩
-  apply AnticommutingDensity.dense
-  · intro N hN
-    exact hsim N (hN _ (mem 0)) (hN _ (mem 1)) (hN _ (mem 2)) (hN _ (mem 3))
-  · intro η hη
-    exact AnticommutingCommutant.commutant (T 0).1 (T 1).1 (T 2) (T 3) m n hm hn ha hb hab hua hub hva hvb h4 hsim
-      hC η (hη _ (mem 0)) (hη _ (mem 1)) (hη _ (mem 2)) (hη _ (mem 3))
-
 end PadicSections.G.LocalCurveModels

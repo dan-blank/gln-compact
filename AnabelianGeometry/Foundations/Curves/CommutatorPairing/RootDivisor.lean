@@ -16,13 +16,6 @@ section One
 variable {k F E : Type} [Field k] [Field F] [Field E] [Algebra k F] [Algebra k E]
   [Algebra F E] [IsScalarTower k F E]
 
-theorem placePush_mul (σ τ : E ≃ₐ[F] E) (V : HPlace k E) :
-    HPlace.push (ConstantPreservingAut₄ (σ * τ)) V = HPlace.push (ConstantPreservingAut₄ σ) (HPlace.push (ConstantPreservingAut₄ τ) V) := by
-  apply Subtype.ext
-  ext x
-  simp only [HPlace.push, ConstantPreservingAut₄, ValuationSubring.mem_comap]
-  rfl
-
 theorem placePush_one (V : HPlace k E) : HPlace.push (ConstantPreservingAut₄ (1 : E ≃ₐ[F] E)) V = V := by
   apply Subtype.ext
   ext x

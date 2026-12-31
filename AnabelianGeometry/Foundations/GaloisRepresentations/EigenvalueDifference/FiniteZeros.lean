@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.PointSplitting.FiniteValuationRings
+import AnabelianGeometry.Foundations.Curves.PointSplitting.ValuationRingLocalization
 import AnabelianGeometry.Foundations.Valuations.PlacesAbove.Statement
 
 noncomputable section
@@ -26,23 +26,6 @@ theorem aeval_mem {ka F : Type} [Field ka] [Finite ka] [Field F] [Algebra ka F]
   | monomial n c _ =>
     rw [map_mul, map_pow, aeval_C, aeval_X]
     exact v.mul_mem _ _ (const_mem v c) (v.pow_mem hu _)
-
-theorem fin_zero {ka F : Type} [Field ka] [Finite ka] [Field F] [Algebra ka F]
-    (u : F) (hu : Transcendental ka u)
-    (hfr : ∀ y : F, ∃ r s : ka[X], y = aeval u r / aeval u s) (P : ka[X]) (hP : P ≠ 0) :
-    {v : ValuationSubring F | u ∈ v ∧ v.valuation (aeval u P) < 1}.Finite := by
-  let f : ka[X] →+* F := (aeval u : ka[X] →ₐ[ka] F).toRingHom
-  have hf : Function.Injective f := (transcendental_iff_injective).1 hu
-  have hfrac : ∀ x : F, ∃ b c : ka[X], c ≠ 0 ∧ x = f b / f c := by
-    intro x
-    obtain ⟨r, s, hrs⟩ := hfr x
-    by_cases hs : s = 0
-    · refine ⟨0, 1, one_ne_zero, ?_⟩
-      rw [hrs, hs]; simp
-    · exact ⟨r, s, hs, hrs⟩
-  refine (Hzk.finite_valuationSubring_valuation_lt_one f hf hfrac P hP).subset ?_
-  rintro v ⟨hu, hv⟩
-  exact ⟨fun o => aeval_mem v u hu o, hv⟩
 
 end PolynomialEvaluationMembership
 end G

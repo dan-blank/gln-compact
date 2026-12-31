@@ -56,38 +56,3 @@ theorem isIntegral_of_forall_mem_valuationSubring_over {F L : Type} [Field F] [F
     · exact h hz
   · intro hz
     exact hAV ⟨z, hz⟩
-
-theorem traceIntegralAtPlace_holds : TraceIntegralAtPlace := by
-  intro ka K _ _ _ _ _hK a _ha f x hf
-  let F' := IntermediateField.adjoin ka ({a} : Set K)
-  let A : ValuationSubring F' := x.1.comap (algebraMap F' K)
-  let _ : Algebra A K := ((algebraMap F' K).comp (algebraMap A F')).toAlgebra
-  have hint : IsIntegral A f := by
-    refine isIntegral_of_forall_mem_valuationSubring_over A f (fun V hV => ?_)
-    by_cases hVt : V = ⊤
-    · rw [hVt]; exact ValuationSubring.mem_top f
-    have hka : ∀ c : ka, algebraMap ka K c ∈ V := by
-      intro c
-      have h1 : algebraMap ka F' c ∈ A := by
-        show algebraMap F' K (algebraMap ka F' c) ∈ x.1
-        rw [← IsScalarTower.algebraMap_apply]; exact x.2.1 c
-      rw [← hV] at h1
-      have h2 : algebraMap F' K (algebraMap ka F' c) ∈ V := h1
-      rwa [← IsScalarTower.algebraMap_apply] at h2
-    let x' : B.HPlace ka K := ⟨V, hka, hVt⟩
-    refine hf x' (fun z hz => ?_)
-    have h3 : (⟨z, hz⟩ : F') ∈ A ↔ (⟨z, hz⟩ : F') ∈ V.comap (algebraMap F' K) := by rw [hV]
-    exact h3
-  by_cases hfin : FiniteDimensional F' K
-  · have _ : IsScalarTower A F' K := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    have h1 : IsIntegral A (Algebra.trace F' K f) := Algebra.isIntegral_trace hint
-    obtain ⟨y, hy⟩ := IsIntegrallyClosed.isIntegral_iff.mp h1
-    have h2 : (Algebra.trace F' K f) ∈ A := by rw [← hy]; exact y.2
-    exact h2
-  · have h0 : Algebra.trace F' K f = 0 := by
-      rw [Algebra.trace_eq_zero_of_not_exists_basis]
-      · rfl
-      · rintro ⟨s, ⟨b⟩⟩
-        exact hfin (Module.Finite.of_basis b)
-    show ((Algebra.trace F' K f : F') : K) ∈ x.1
-    rw [h0]; exact x.1.zero_mem

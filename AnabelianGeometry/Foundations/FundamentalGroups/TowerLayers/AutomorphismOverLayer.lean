@@ -13,9 +13,6 @@ def algEquivOverOfFixed (ψ : A ≃ₐ[L] A) (hψ : ∀ x : K, ψ (algebraMap K 
     A ≃ₐ[K] A :=
   AlgEquiv.ofRingEquiv (f := ψ.toRingEquiv) hψ
 
-theorem algEquivOverOfFixed_apply (ψ : A ≃ₐ[L] A) (hψ : ∀ x : K, ψ (algebraMap K A x) = algebraMap K A x)
-    (x : A) : algEquivOverOfFixed ψ hψ x = ψ x := rfl
-
 theorem algEquivOverOfFixed_pow (ψ : A ≃ₐ[L] A) (hψ : ∀ x : K, ψ (algebraMap K A x) = algebraMap K A x) :
     ∀ (n : ℕ) (x : A), (algEquivOverOfFixed ψ hψ ^ n) x = (ψ ^ n) x := by
   intro n

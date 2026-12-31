@@ -14,14 +14,6 @@ open B V K UnramifiedGaloisCover
 variable {k F F' : Type} [Field k] [Field F] [Field F'] [Algebra k F] [Algebra k F']
   [Algebra F F'] [IsScalarTower k F F']
 
-theorem place_push_mul (σ τ : F' ≃ₐ[F] F') (V : HPlace k F') :
-    HPlace.push (ConstantPreservingAut₄ (k := k) (σ * τ)) V =
-      HPlace.push (ConstantPreservingAut₄ (k := k) σ) (HPlace.push (ConstantPreservingAut₄ (k := k) τ) V) := by
-  apply Subtype.ext
-  ext x
-  simp [HPlace.push, ConstantPreservingAut₄, ValuationSubring.mem_comap]
-  rfl
-
 theorem place_push_one (V : HPlace k F') :
     HPlace.push (ConstantPreservingAut₄ (k := k) (1 : F' ≃ₐ[F] F')) V = V := by
   apply Subtype.ext

@@ -42,35 +42,12 @@ theorem discreteLogRootOfUnity_pow {ze : Cl K} (hze : IsPrimitiveRoot ze l) (a :
   have := hze.pow_inj (Classical.choose_spec h).1 (ZMod.val_lt a) (Classical.choose_spec h).2
   rw [this, ZMod.natCast_zmod_val]
 
-theorem discreteLogRootOfUnity_mul {ze z1 z2 : Cl K} (hze : IsPrimitiveRoot ze l) (h1 : z1 ^ l = 1)
-    (h2 : z2 ^ l = 1) : (discreteLogRootOfUnity ze (z1 * z2) : ZMod l) = discreteLogRootOfUnity ze z1 + discreteLogRootOfUnity ze z2 := by
-  conv_lhs => rw [← pow_discreteLogRootOfUnity hze h1, ← pow_discreteLogRootOfUnity hze h2, ← pow_val_add hze.pow_eq_one]
-  exact discreteLogRootOfUnity_pow hze _
-
-theorem discreteLogRootOfUnity_one {ze : Cl K} (hze : IsPrimitiveRoot ze l) : (discreteLogRootOfUnity ze 1 : ZMod l) = 0 := by
-  have := discreteLogRootOfUnity_pow hze (0 : ZMod l)
-  rwa [ZMod.val_zero, pow_zero] at this
-
 def chK (ze : Cl K) (ka : GK K → ZMod l) : GK K → Cl K := fun g => ze ^ (ka g).val
 
 variable {p : ℕ}
 
 def characterDiscreteLog (p : ℕ) (y ze : Cl K) (χ : GK K → Cl K) : GK K → ZMod l := fun g =>
   if g ∈ GeometricGroupOfSubfield (ConstantsAndKummerRootField p y) then discreteLogRootOfUnity ze (χ g) else 0
-
-theorem chK_characterDiscreteLog {y ze : Cl K} (hze : IsPrimitiveRoot ze l) (χ : GK K → Cl K)
-    (hχ : ∀ g ∈ GeometricGroupOfSubfield (ConstantsAndKummerRootField p y), χ g ^ l = 1) (g : GK K) (hg : g ∈ GeometricGroupOfSubfield (ConstantsAndKummerRootField p y)) :
-    chK ze (characterDiscreteLog (l := l) p y ze χ) g = χ g := by
-  unfold chK characterDiscreteLog; rw [if_pos hg]; exact pow_discreteLogRootOfUnity hze (hχ g hg)
-
-theorem characterDiscreteLog_chK {y ze : Cl K} (hze : IsPrimitiveRoot ze l) (ka : GK K → ZMod l)
-    (hoff : ∀ g, g ∉ GeometricGroupOfSubfield (ConstantsAndKummerRootField p y) → ka g = 0) : characterDiscreteLog p y ze (chK ze ka) = ka := by
-  funext g
-  unfold characterDiscreteLog
-  split_ifs with hg
-  · exact discreteLogRootOfUnity_pow hze _
-  · exact (hoff g hg).symm
-
 
 section HH
 variable {kk : Type} [Field kk] [Fact p.Prime] [CharP (Cl K) p]
@@ -94,36 +71,6 @@ theorem isUnramifiedGeometricCharacter_chK (om : TeichmullerMapData kk p) {Q : �
       ZMod.val_zero, pow_zero]
   · unfold chK
     rw [hin w hw (fun h => h) g hi, ZMod.val_zero, pow_zero]
-
-theorem characterDiscreteLog_mem (om : TeichmullerMapData kk p) {Q : ℕ} (io : Subring.closure (SUnitExceptionalSet.TeichmullerImageOfFiniteField om Q) →+* ZMod l)
-    (ep : Cl K → AlgebraicClosure kk) (y ze : Cl K) (hze : IsPrimitiveRoot ze l)
-    (χ : GK K → Cl K) (hχ : IsUnramifiedGeometricCharacter l (ConstantsAndKummerRootField p y) χ)
-    (heq : ∀ g h : GK K, (∀ x ∈ kSet (K := K) p, g x = x) → h ∈ GeometricGroupOfSubfield (ConstantsAndKummerRootField p y) →
-      characterDiscreteLog p y ze χ (g * h * g⁻¹) * chi om io ep y g = characterDiscreteLog p y ze χ h) :
-    characterDiscreteLog p y ze χ ∈ ContinuousModLCharacterSet om io ep y ∅ := by
-  obtain ⟨hmul, hpow, ⟨N, hN, hN1⟩, hin⟩ := hχ
-  refine ⟨fun g hg => ?_, fun h1 h2 hh1 hh2 => ?_, ?_, fun w hw _ h hi => ?_,
-    fun g h hg hh => heq g h hg ((fixes_iff_mem_geometricGroupOfSubfield y h).1 hh)⟩
-  · unfold characterDiscreteLog; rw [if_neg (fun h => hg ((fixes_iff_mem_geometricGroupOfSubfield y g).2 h))]
-  · have g1 := (fixes_iff_mem_geometricGroupOfSubfield y h1).1 hh1
-    have g2 := (fixes_iff_mem_geometricGroupOfSubfield y h2).1 hh2
-    have g12 : h1 * h2 ∈ GeometricGroupOfSubfield (ConstantsAndKummerRootField p y) := fun x hx => by
-      rw [AlgEquiv.mul_apply, g2 x hx, g1 x hx]
-    unfold characterDiscreteLog
-    rw [if_pos g12, if_pos g1, if_pos g2, hmul h1 g1 h2 g2,
-      discreteLogRootOfUnity_mul hze (hpow h1 g1) (hpow h2 g2)]
-  · obtain ⟨E, hEf, hEN⟩ := (krullTopology_mem_nhds_one_iff K (Cl K) N).1
-      (hN.mem_nhds N.one_mem)
-    refine ⟨E, hEf, fun h hh => ?_⟩
-    have hhN : h ∈ N := hEN ((IntermediateField.mem_fixingSubgroup_iff E h).2 hh)
-    unfold characterDiscreteLog
-    split_ifs with hg
-    · rw [hN1 h hhN hg, discreteLogRootOfUnity_one hze]
-    · rfl
-  · unfold characterDiscreteLog
-    split_ifs with hg
-    · rw [hin w hw h hg hi, discreteLogRootOfUnity_one hze]
-    · rfl
 
 end HH
 

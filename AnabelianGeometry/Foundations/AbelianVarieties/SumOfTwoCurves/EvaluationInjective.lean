@@ -19,10 +19,6 @@ def FunctionAlgebraEvaluation.rationalFunctionsAlgebra (C : Cv K Ω) (L : Interm
   (RingHom.codRestrict ((algebraMap Ω C.F).comp (algebraMap L Ω)) (C.FunctionSubfieldOver L)
     (fun c => Subfield.subset_closure (Or.inr ⟨c, c.2, rfl⟩))).toAlgebra
 
-theorem FunctionAlgebraEvaluation.coe_algebraMap_functionsOver_apply (C : Cv K Ω) (L : IntermediateField K Ω) (c : L) :
-    ((@algebraMap L (C.FunctionSubfieldOver L) _ _ (FunctionAlgebraEvaluation.rationalFunctionsAlgebra C L) c : C.FunctionSubfieldOver L) : C.F) =
-      algebraMap Ω C.F c := rfl
-
 def FunctionAlgebraEvaluation.ev (C : Cv K Ω) (hF : B.IsFunField Ω C.F) (hΩ : IsAlgClosed Ω)
     (L : IntermediateField K Ω) (z : C.CurvePlace₂) (hz : ∀ f ∈ C.FunctionSubfieldOver L, f ∈ z.1) : C.FunctionSubfieldOver L →+* Ω where
   toFun f := C.vl z f

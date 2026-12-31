@@ -54,25 +54,6 @@ def DecompositionActsOnCurve : Prop := ∀ (p l n g : ℕ) (ka K : Type) [Field 
     (PL : Set (ValuationSubring (HE.Cl K))), AllGeneraHypotheses p l n g π c PL ka S₀ →
     ∀ u ∈ PL, ∀ D : Dat p l n g π c u, ∃ tr, IsDecompositionActionOnCurve D tr
 
-def TowerAutomorphismLift₂ : Prop := ∀ (p l n g : ℕ) (ka K : Type) [Field ka] [Finite ka] [CharP ka p] [Field K] [Algebra ka K]
-    (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
-    [TotallyDisconnectedSpace E] (π : E →* HE.GK K) (c : Fin n → π.ker) (S₀ : Set (ValuationSubring K))
-    (PL : Set (ValuationSubring (HE.Cl K))), AllGeneraHypotheses p l n g π c PL ka S₀ →
-    ∀ u ∈ PL, ∀ (D : Dat p l n g π c u) tr, IsDecompositionActionOnCurve D tr →
-    ∀ h (hh : HE.act h u = u) (gh : twT (kF (K := K) p) D.L D.A l (Set.range D.S) ≃+*
-        twT (kF (K := K) p) D.L D.A l (Set.range D.S)),
-      (∀ x : D.L, gh (algebraMap _ _ x) = algebraMap _ _ (tr h hh x)) →
-      ∃ e : E, π e = h ∧ ∀ τ τ' : towerGaloisGroup₂ (kF (K := K) p) D.L D.A l (Set.range D.S),
-        (∀ x, τ' (gh x) = gh (τ x)) → ((D.al τ' : π.ker) : E) = e * (D.al τ : E) * e⁻¹
-
-def CuspClassesInvariant : Prop := ∀ (p l n g : ℕ) (ka K : Type) [Field ka] [Finite ka] [CharP ka p] [Field K] [Algebra ka K]
-    (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
-    [TotallyDisconnectedSpace E] (π : E →* HE.GK K) (c : Fin n → π.ker) (S₀ : Set (ValuationSubring K))
-    (PL : Set (ValuationSubring (HE.Cl K))), AllGeneraHypotheses p l n g π c PL ka S₀ →
-    ∀ (e : E) (i : Fin n), ∃ f ∈ π.ker,
-      MulAut.conj e • ((Subgroup.zpowers (c i)).topologicalClosure.map π.ker.subtype) =
-        MulAut.conj f • ((Subgroup.zpowers (c i)).topologicalClosure.map π.ker.subtype)
-
 end FrobeniusDatumAction
 end G
 end PadicSections

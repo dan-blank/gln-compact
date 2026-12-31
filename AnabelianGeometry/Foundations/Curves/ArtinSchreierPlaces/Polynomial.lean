@@ -10,8 +10,6 @@ open Polynomial
 def BivariateAeval {k Y : Type} [Field k] [Field Y] [Algebra k Y] (z y : Y) : k[X][X] →+* Y :=
   Polynomial.eval₂RingHom (Polynomial.aeval z).toRingHom y
 
-def ArtinSchreierBivariatePoly {k : Type} [Field k] (p : ℕ) (f : k[X]) : k[X][X] := X ^ p - X - C f
-
 section
 variable {k Y : Type} [Field k] [Field Y] [Algebra k Y]
 
@@ -27,23 +25,6 @@ theorem bivariateAeval_C (z y : Y) (g : k[X]) : BivariateAeval z y (C g) = aeval
 theorem bivariateAeval_CC (z y : Y) (c : k) :
     BivariateAeval z y (C (C c)) = algebraMap k Y c := by
   simp [BivariateAeval]
-
-theorem artinSchreierBivariatePoly_monic (p : ℕ) (hp : 2 ≤ p) (f : k[X]) : (ArtinSchreierBivariatePoly p f).Monic := by
-  unfold ArtinSchreierBivariatePoly
-  rw [sub_sub]
-  apply Polynomial.monic_X_pow_sub
-  rw [degree_X_add_C]
-  exact_mod_cast (by omega : 1 < p)
-
-theorem artinSchreierBivariatePoly_natDegree (p : ℕ) (hp : 2 ≤ p) (f : k[X]) :
-    (ArtinSchreierBivariatePoly p f).natDegree = p := by
-  unfold ArtinSchreierBivariatePoly
-  rw [sub_sub, natDegree_sub_eq_left_of_natDegree_lt] <;> rw [natDegree_X_pow]
-  rw [natDegree_X_add_C]; omega
-
-theorem bivariateAeval_P (p : ℕ) (f : k[X]) (z y : Y) (h : y ^ p - y = aeval z f) :
-    BivariateAeval z y (ArtinSchreierBivariatePoly p f) = 0 := by
-  simp [ArtinSchreierBivariatePoly, BivariateAeval, h]
 
 theorem mem_adjoin_pair_iff_exists_bivariateAeval (z y : Y) (x : Y) :
     x ∈ Algebra.adjoin k ({z, y} : Set Y) ↔ ∃ Q : k[X][X], BivariateAeval z y Q = x := by

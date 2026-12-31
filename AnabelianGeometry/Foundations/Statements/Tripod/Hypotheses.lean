@@ -34,17 +34,6 @@ def OutM (F : IntermediateField K (HE.Cl K)) (S : Set (ValuationSubring F)) {s :
           (∀ i u v t, IsOverconvergentRational p E a₁ ι y Y C (β i u v t)) ∧ ∀ w, Off p y Y w → Gd F₁ S₁ w ∧ ∀ i, HasTracesAndDeterminantsAt p E a₁ ι F₁
             (!![1, 0; 0, 0] + A.π • Matrix.of fun u v => ∑ t, β i u v t * m t) w (fun g => em (tr i g)) fun g => em (dt i g))
 
-def AB2M : Prop := ∀ (p l : ℕ) [Fact p.Prime] [Fact l.Prime], p ≠ l → ∀ (ka K : Type) [Field ka] [Finite ka] [Field K] [CharP K p] [Algebra ka K],
-  IsFunField ka K → ∀ (F : IntermediateField K (HE.Cl K)) (S : Set (ValuationSubring F)), FiniteDimensional K F → S.Finite →
-  ∀ (L : Type) [Field L] [Algebra ℚ_[l] L] [FiniteDimensional ℚ_[l] L] [TopologicalSpace L] [IsModuleTopology ℚ_[l] L] (j : L →ₐ[ℚ_[l]] EllAdicAlgClosure l)
-    (s : ℕ) (W : Fin s → (F.fixingSubgroup →* Matrix.GeneralLinearGroup (Fin 2) L)), (∀ i, Sys p l j F S (W i)) →
-  ∀ (𝒪 : ValuationSubring (EllAdicAlgClosure l)) (r₀ : 𝒪 →+* kF (K := K) p), IsLocalHom r₀ → ∀ T : Finset (EllAdicAlgClosure l), (∀ x ∈ T, IsAlgebraic ℚ x) →
-  ∃ (E : Polynomial ℤ) (a : ℕ) (Fd : Subfield (EllAdicAlgClosure l)) (em : EllAdicAlgClosure l → RamifiedWittVector p E (kF (K := K) p)), (∀ x ∈ T, x ∈ Fd) ∧
-    OutM p l E a F S (fun i g => j (W i g).val.trace) (fun i g => j (W i g).val.det) 𝒪 r₀ Fd em
-
-def TripodMainOfHypotheses : Prop := AB2M → TripodMainTheorem
-
-
 end AffineCurveCorrespondences
 end G
 end PadicSections

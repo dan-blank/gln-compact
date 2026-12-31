@@ -68,5 +68,4 @@ theorem nilpotentMonomial_algClosed_holds : PadicSections.G.FunctionFieldLanglan
     · simp only [q, map_mul, f1, id, Module.End.mul_eq_comp]
       rw [LinearMap.range_comp_of_range_eq_top, LinearMap.range_comp]
       exact LinearMap.range_eq_top.2 ((Module.End.isUnit_iff _).1 ((Group.isUnit _).map ρ)).2
-theorem nilpotentMonomial_algClosed_implication_holds : PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory.ImprimitivityImplication := fun _ => nilpotentMonomial_algClosed_holds
 end PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory

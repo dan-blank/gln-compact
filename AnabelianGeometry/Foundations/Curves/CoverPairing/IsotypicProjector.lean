@@ -26,17 +26,6 @@ theorem isCharacterEigenvector_isotypicProjector {Cm : Cv k Ω} {G : Type} [Comm
   intro g
   rw [isotypicProjector_apply, map_smul, CharacterProjectionEigenfunction.isCharacterEigenvector_sum ρ ψ x g, smul_comm]
 
-theorem pj_eq_self_of_eg {Cm : Cv k Ω} {G : Type} [CommGroup G] [Fintype G] (ρ : G →* (Cm.F ≃ₐ[Ω] Cm.F))
-    (ψ : G →* Ωˣ) (hG : ((Fintype.card G : ℕ) : Ω) ≠ 0) (x : Cm.F) (hx : IsCharacterEigenvector ρ ψ x) : CharacterIsotypicProjector ρ ψ x = x := by
-  rw [isotypicProjector_apply]
-  have : ∑ g : G, (((ψ g)⁻¹ : Ωˣ) : Ω) • ρ g x = (Fintype.card G : Ω) • x := by
-    have h1 : ∀ g, (((ψ g)⁻¹ : Ωˣ) : Ω) * ((ψ g : Ωˣ) : Ω) = 1 := fun g => by
-      rw [← Units.val_mul, inv_mul_cancel, Units.val_one]
-    have hx' : ∀ g, ρ g x = ((ψ g : Ωˣ) : Ω) • x := hx
-    simp_rw [hx', smul_smul, h1, one_smul]
-    rw [Finset.sum_const, Finset.card_univ, ← Nat.cast_smul_eq_nsmul Ω]
-  rw [this, smul_smul, inv_mul_cancel₀ hG, one_smul]
-
 theorem isotypicProjector_mem {Cm : Cv k Ω} {G : Type} [CommGroup G] [Fintype G] (ρ : G →* (Cm.F ≃ₐ[Ω] Cm.F))
     (ψ : G →* Ωˣ) (S : Submodule Ω Cm.F) (hS : ∀ g, ∀ x ∈ S, ρ g x ∈ S) (x : Cm.F) (hx : x ∈ S) :
     CharacterIsotypicProjector ρ ψ x ∈ S := by

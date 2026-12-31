@@ -29,13 +29,6 @@ def FormDivisorExistsFiniteClosure : Prop := ∀ (k F : Type) [Field k] [IsAlgCl
   IsAlgebraicOverFiniteField k → IsFunField k F → ∀ ω : KaehlerDifferential k F, ω ≠ 0 →
     ∃ K : HDiv k F, ∀ E : HDiv k F, O.FormIn E ω ↔ -K ≤ E
 
-def FormDivisorOfResidueMaps₂ : Prop := CurveBasicProperties.{0} → ResidueMapExists₂ → FormDivisorExistsFiniteClosure
-
-def RiemannRochCanonicalOfResidues : Prop :=
-  CurveBasicProperties.{0} → RiemannRochAlgClosed.{0} → ResidueMapExists₂ → FormDivisorExistsFiniteClosure → ResidueSumZeroFiniteClosure → RiemannRochCanonicalFiniteClosure
-
-def HolomorphicFormsDimOfRiemannRoch : Prop := CurveBasicProperties.{0} → RiemannRochCanonicalFiniteClosure → HolomorphicFormsDimFiniteClosure₂
-
 def HurwitzCyclicCoverOfRiemannRoch : Prop := CurveBasicProperties.{0} → RiemannRochAlgClosed.{0} → HurwitzCyclicCover
 
 theorem residueTheorem_of_residueSum (hE : ResidueMapExists₂) (hS : ResidueSumZeroFiniteClosure) : ResidueTheoremFiniteClosure := by
@@ -44,13 +37,6 @@ theorem residueTheorem_of_residueSum (hE : ResidueMapExists₂) (hS : ResidueSum
 
 def CurveTheoremsFiniteClosure : Prop :=
   RiemannRochCanonicalFiniteClosure ∧ HolomorphicFormsDimFiniteClosure₂ ∧ ResidueMapExists₂ ∧ FormDivisorExistsFiniteClosure ∧ ResidueSumZeroFiniteClosure ∧ ResidueTheoremFiniteClosure ∧ HurwitzCyclicCover
-
-theorem curveTheorems_of_residueSum (hB : CurveBasicProperties.{0}) (hRR : RiemannRochAlgClosed.{0}) (hS : ResidueSumZeroFiniteClosure) (sE : ResidueMapExistsOfBaseFacts)
-    (sF : FormDivisorOfResidueMaps₂) (sK : RiemannRochCanonicalOfResidues) (sH : HolomorphicFormsDimOfRiemannRoch) (sU : HurwitzCyclicCoverOfRiemannRoch) : CurveTheoremsFiniteClosure := by
-  have hE := sE hB
-  have hF := sF hB hE
-  have hK := sK hB hRR hE hF hS
-  exact ⟨hK, sH hB hK, hE, hF, hS, residueTheorem_of_residueSum hE hS, sU hB hRR⟩
 
 end V
 end PadicSections

@@ -35,11 +35,6 @@ noncomputable def wordBracket₂ {E : Type} {R : Type} [Ring R] (x : Fin 3 → E
     (f : List E →₀ R) : List E →₀ R :=
   ∑ k, u k • (f.mapDomain (fun l => x k :: l) - f.mapDomain (fun l => l ++ [x k]))
 
-def LetterImage {E : Type} (x : Fin 3 → E) (A : Matrix E E ℤ) (u : Fin 3 → ℤ) : E → ℤ :=
-  fun e => ∑ k, u k * A e (x k)
-
-def Prim (p : ℕ) (u : Fin 3 → ℤ) : Prop := ∃ k, ¬ (p : ℤ) ∣ u k
-
 structure WeightedWordData (p : ℕ) (w₁ : ℕ) where
   E : Type
   fin : Fintype E
@@ -108,18 +103,6 @@ structure PencilAction {p w₁ r : ℕ} {Λ : WeightedWordData p w₁} {F : Type
     (∀ k, (p : ℤ) ^ r ∣ u g k - u₀ k) ∧ ∀ e e', (p : ℤ) ^ r ∣ ∑ k, (a g k - a₀ k) * δ.A k e e'
   act : ∀ g m, w₁ ≤ m → ∀ f ∈ Φ.S m, dev α g f ∈ Φ.S (m + v) ∧
     Φ.sg (m + v) (dev α g f) - δ.D v j (u g) (a g) (Φ.sg m f) ∈ Fil p Λ.wt (m + v + r)
-
-structure CConst {p w₁ r : ℕ} {Λ : WeightedWordData p w₁} (δ : WordDerivationPair Λ r) (i i₁ : ℕ) : Prop where
-  A0 : ∀ u : Fin 3 → ℤ, Prim p u → ∃ e, ¬ (p : ℤ) ^ (i + 1) ∣ LetterImage Λ.x (δ.A 0) u e
-  A1 : ∀ e e', (p : ℤ) ^ (i + 1) ∣ δ.A 1 e e'
-  wedge : ∀ k : Fin 3, ∃ e e', ¬ (p : ℤ) ^ (i₁ + 1) ∣
-    (LetterImage Λ.x (δ.A 0) (Pi.single k 1) e * LetterImage Λ.x (δ.A 1) (Pi.single k 1) e' -
-      LetterImage Λ.x (δ.A 0) (Pi.single k 1) e' * LetterImage Λ.x (δ.A 1) (Pi.single k 1) e)
-
-def PencilAction.Test {p w₁ r : ℕ} {Λ : WeightedWordData p w₁} {F : Type} [Group F] {Φ : WordSymbolFiltration Λ r F}
-    {δ : WordDerivationPair Λ r} {v j : ℕ} {G : Type} [Group G] {α : G →* MulAut F}
-    (s : PencilAction Φ δ v j G α) (g : G) : Prop :=
-  Prim p (s.u g) ∧ ¬ (p : ℤ) ∣ s.a g 0
 
 end B
 end PadicSections

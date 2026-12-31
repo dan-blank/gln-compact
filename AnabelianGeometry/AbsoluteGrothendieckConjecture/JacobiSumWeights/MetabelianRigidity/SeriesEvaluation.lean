@@ -91,31 +91,6 @@ theorem twoVarSeriesSum_X (t : Fin 2 → ℂ_[p]) (i : Fin 2) : twoVarSeriesSum 
   · intro k hk
     simp [twoVarSeriesTerm, coeff_X, hk]
 
-theorem twoVarSeriesSum_pow {t : Fin 2 → ℂ_[p]} (ht : ∀ i, ‖t i‖ < 1) {F : TameKummerData.PadicBivariateSeries p}
-    (hF : TameKummerData.Integ p F) (n : ℕ) : twoVarSeriesSum t (F ^ n) = twoVarSeriesSum t F ^ n := by
-  induction n with
-  | zero => rw [pow_zero, pow_zero, twoVarSeriesSum_one]
-  | succ n ih => rw [pow_succ, twoVarSeriesSum_mul ht (TameKummerData.d_integ_pow hF n) hF, ih, pow_succ]
-
-theorem integ_two_var_coordinate_series (i : Fin 2) : TameKummerData.Integ p (TameKummerData.B4T p i) :=
-  TameKummerData.d_integ_add TameKummerData.d_integ_one (TameKummerData.d_integ_X i)
-
-theorem twoVarSeriesSum_T {t : Fin 2 → ℂ_[p]} (ht : ∀ i, ‖t i‖ < 1) (i : Fin 2) :
-    twoVarSeriesSum t (TameKummerData.B4T p i) = 1 + t i := by
-  rw [TameKummerData.B4T, twoVarSeriesSum_add ht TameKummerData.d_integ_one (TameKummerData.d_integ_X i), twoVarSeriesSum_one, twoVarSeriesSum_X]
-
-theorem twoVarSeriesSum_J {t : Fin 2 → ℂ_[p]} (ht : ∀ i, ‖t i‖ < 1) {m : ℕ}
-    (hξ : ∀ i, (1 + t i) ^ (p ^ m) = 1) {S : TameKummerData.PadicBivariateSeries p} (hS : TameKummerData.InJ p m S) :
-    twoVarSeriesSum t S = 0 := by
-  obtain ⟨a, b, ha, hb, rfl⟩ := hS
-  have hT : ∀ i, TameKummerData.Integ p (TameKummerData.B4T p i ^ (p ^ m) - 1) := fun i =>
-    TameKummerData.d_integ_sub (TameKummerData.d_integ_pow (integ_two_var_coordinate_series i) _) TameKummerData.d_integ_one
-  have hz : ∀ i, twoVarSeriesSum t (TameKummerData.B4T p i ^ (p ^ m) - 1) = 0 := fun i => by
-    rw [twoVarSeriesSum_sub ht (TameKummerData.d_integ_pow (integ_two_var_coordinate_series i) _) TameKummerData.d_integ_one,
-      twoVarSeriesSum_pow ht (integ_two_var_coordinate_series i), twoVarSeriesSum_T ht, hξ, twoVarSeriesSum_one, sub_self]
-  rw [twoVarSeriesSum_add ht (TameKummerData.d_integ_mul ha (hT 0)) (TameKummerData.d_integ_mul hb (hT 1)),
-    twoVarSeriesSum_mul ht ha (hT 0), twoVarSeriesSum_mul ht hb (hT 1), hz, hz, mul_zero, mul_zero, add_zero]
-
 theorem norm_sub_one_lt_one_of_pow_prime_pow_eq_one₄ {ξ : ℂ_[p]} {n : ℕ} (h : ξ ^ (p ^ n) = 1) : ‖ξ - 1‖ < 1 := by
   have hp := (Fact.out : p.Prime)
   have hN : 0 < p ^ n := pow_pos hp.pos n
@@ -167,17 +142,6 @@ theorem norm_rankOneBaseCp_iota_le_one₂ (a : ℤ_[p]) : ‖(rankOneBaseCp p).�
   rw [rankOneBaseCp_iota_eq_algebraMap, norm_algebraMap']
   exact PadicInt.norm_le_one a
 
-theorem integ_mapSeriesToPadic (r : padicIntPowerSeriesTwo p) : TameKummerData.Integ p (TameKummerData.mapSeriesToPadic r) := fun k => by
-  rw [TameKummerData.mapSeriesToPadic, coeff_map]
-  exact PadicInt.norm_le_one _
-
-theorem shiftedEval_eq_twoVarSeriesSum (ξ : Fin 2 → ℂ_[p]) (r : padicIntPowerSeriesTwo p) :
-    shiftedEval p ξ r = twoVarSeriesSum (fun i => ξ i - 1) (TameKummerData.mapSeriesToPadic r) := by
-  unfold shiftedEval twoVarSeriesSum
-  refine tsum_congr fun k => ?_
-  simp only [twoVarSeriesTerm, twoVarMonomialValue, TameKummerData.mapSeriesToPadic, coeff_map, rankOneBaseCp_iota_eq_algebraMap]
-  ring
-
 theorem shiftedEval_C (ξ : Fin 2 → ℂ_[p]) (a : ℤ_[p]) :
     shiftedEval p ξ (MvPowerSeries.C a : padicIntPowerSeriesTwo p) = (rankOneBaseCp p).ι a := by
   unfold shiftedEval
@@ -202,34 +166,6 @@ theorem shiftedEval_zero (ξ : Fin 2 → ℂ_[p]) : shiftedEval p ξ (0 : padicI
   simp [shiftedEval]
 
 variable {ξ : Fin 2 → ℂ_[p]}
-
-def shiftedEvalRingHom (hξ : ∀ i, ‖ξ i - 1‖ < 1) : padicIntPowerSeriesTwo p →+* ℂ_[p] where
-  toFun := shiftedEval p ξ
-  map_one' := by rw [shiftedEval_eq_twoVarSeriesSum, map_one, twoVarSeriesSum_one]
-  map_mul' r s := by
-    rw [shiftedEval_eq_twoVarSeriesSum, shiftedEval_eq_twoVarSeriesSum, shiftedEval_eq_twoVarSeriesSum, map_mul,
-      twoVarSeriesSum_mul hξ (integ_mapSeriesToPadic r) (integ_mapSeriesToPadic s)]
-  map_zero' := by rw [shiftedEval_eq_twoVarSeriesSum, map_zero, twoVarSeriesSum_zero]
-  map_add' r s := by
-    rw [shiftedEval_eq_twoVarSeriesSum, shiftedEval_eq_twoVarSeriesSum, shiftedEval_eq_twoVarSeriesSum, map_add,
-      twoVarSeriesSum_add hξ (integ_mapSeriesToPadic r) (integ_mapSeriesToPadic s)]
-
-theorem shiftedEvalRingHom_coe (hξ : ∀ i, ‖ξ i - 1‖ < 1) : ⇑(shiftedEvalRingHom hξ) = shiftedEval p ξ := rfl
-
-theorem shiftedEvalRingHom_apply (hξ : ∀ i, ‖ξ i - 1‖ < 1) (r : padicIntPowerSeriesTwo p) :
-    shiftedEvalRingHom hξ r = shiftedEval p ξ r := rfl
-
-theorem shiftedEval_add (hξ : ∀ i, ‖ξ i - 1‖ < 1) (r s : padicIntPowerSeriesTwo p) :
-    shiftedEval p ξ (r + s) = shiftedEval p ξ r + shiftedEval p ξ s :=
-  map_add (shiftedEvalRingHom hξ) r s
-
-theorem shiftedEval_mul (hξ : ∀ i, ‖ξ i - 1‖ < 1) (r s : padicIntPowerSeriesTwo p) :
-    shiftedEval p ξ (r * s) = shiftedEval p ξ r * shiftedEval p ξ s :=
-  map_mul (shiftedEvalRingHom hξ) r s
-
-theorem shiftedEval_sub (hξ : ∀ i, ‖ξ i - 1‖ < 1) (r s : padicIntPowerSeriesTwo p) :
-    shiftedEval p ξ (r - s) = shiftedEval p ξ r - shiftedEval p ξ s :=
-  map_sub (shiftedEvalRingHom hξ) r s
 
 theorem continuous_shiftedEval (hξ : ∀ i, ‖ξ i - 1‖ < 1) {β : Type*} [TopologicalSpace β]
     (f : β → padicIntPowerSeriesTwo p) (hf : ∀ k, Continuous fun b => coeff k (f b)) :

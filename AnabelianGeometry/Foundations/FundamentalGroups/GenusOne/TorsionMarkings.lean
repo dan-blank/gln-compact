@@ -44,18 +44,6 @@ def IsLayerPlaceUnder {S : Set (HPlace k L)} (lam : towerGaloisGroup₂ k L A l 
     (W : towerPlace k L A l S) (V : HPlace k (kernelFixedField₂ lam)) : Prop :=
   V.1 = W.1.comap (IntermediateField.val (IntermediateField.fixedField lam.ker)).toRingHom
 
-def IsLayerTriple (S : Fin n → HPlace k L) (lam : towerGaloisGroup₂ k L A l (Set.range S) →* Multiplicative (Fin 2 → ZMod M))
-    (W Ws : towerPlace k L A l (Set.range S)) (T : Tri k (kernelFixedField₂ lam) (Fin 2 → ZMod M)) : Prop :=
-  Continuous lam ∧ Function.Surjective lam ∧
-  (∀ W' : towerPlace k L A l (Set.range S), twOverSet k L (Set.range S) _ W'.1 → twStab W' ≤ lam.ker) ∧
-  IsFreeGenusOneAction l (lb0 M) (lb1 M) (lb2 M) T ∧
-  (∀ (σ : towerGaloisGroup₂ k L A l (Set.range S)) (x : kernelFixedField₂ lam),
-    ((T.tr (lam σ) x : kernelFixedField₂ lam) : twT k L A l (Set.range S)) = σ x) ∧
-  (∃ h : 0 < n, twOverSet k L {S ⟨0, h⟩} _ W.1) ∧ IsLayerPlaceUnder lam W T.O ∧
-  (n = 2 → (∃ h : 1 < n, twOverSet k L {S ⟨1, h⟩} _ Ws.1) ∧ IsLayerPlaceUnder lam Ws T.Q) ∧
-  (n = 1 → l ≠ 2 → T.Q = T.O) ∧
-  (n = 1 → l = 2 → CarriesPlace₂ (T.tr (Multiplicative.ofAdd (lb0 M))) T.O T.Q)
-
 def HasTameValue {S : Set (HPlace k L)} (W : towerPlace k L A l S) (ga : towerGaloisGroup₂ k L A l S) (ze : ℕ → k) : Prop :=
   twRoots k l ze ∧ twCan ze W ga
 

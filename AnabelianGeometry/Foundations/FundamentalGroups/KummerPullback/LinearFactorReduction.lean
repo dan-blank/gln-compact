@@ -22,19 +22,5 @@ def KummerPowerMatchLinear : Prop :=
     IsGaloisHomToRatFuncDatum p l K' th a → (∀ n : ℕ+, a.1 n = 1) →
     ∀ c ∈ HE.kSet (K := RatFunc (ZMod p)) p, HasKummerPowerMatchAt p th c
 
-def KummerMatchRootExtraction : Prop :=
-  WeakChebotarevFunctionField → LocalFieldExtensionStatement → UnramifiedRankTwoRepExists → FiniteFieldElementStatement →
-  ∀ (p l : ℕ) [Fact p.Prime], l.Prime → p ≠ l →
-  ∀ (F K' : Type) [Field F] [Finite F] [CharP F p] [Field K'] [Algebra F K'],
-    B.IsFunField F K' → ∀ (th : HE.GK K' →* HE.GK (RatFunc (ZMod p))) (a : ProfiniteInteger),
-    IsGaloisHomToRatFuncDatum p l K' th a → (∀ n : ℕ+, a.1 n = 1) →
-    ∀ c ∈ HE.kSet (K := RatFunc (ZMod p)) p, HasKummerPowerMatchAt p th c →
-      ∃ j b, IsKummerMatchAt p th j b c
-
-theorem kummerMatchAtEachConstant_of_rootExtraction (h1 : KummerPowerMatchLinear) (h2 : KummerMatchRootExtraction) : KummerMatchAtEachConstant := by
-  intro hC hN hH h0 p l _ hl hpl F K' _ _ _ _ _ hK th a hin ha c hc
-  exact h2 hC hN hH h0 p l hl hpl F K' hK th a hin ha c hc
-    (h1 hC hN hH h0 p l hl hpl F K' hK th a hin ha c hc)
-
 end G
 end PadicSections

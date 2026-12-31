@@ -9,14 +9,6 @@ namespace HR
 
 open B FrattiniFrame
 
-def AdmittedWitnessExists : Prop := ∀ (p l n g : ℕ) (ka K : Type) [Field ka] [Finite ka] [CharP ka p] [Field K] [Algebra ka K]
-    (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
-    [TotallyDisconnectedSpace E] (π : E →* HE.GK K) (c : Fin n → π.ker) (S₀ : Set (ValuationSubring K))
-    (PL : Set (ValuationSubring (HE.Cl K))), AllGeneraHypotheses p l n g π c PL ka S₀ →
-  ∀ (C : CurveFamilyAnyGenus p l n K π) (Gla : ℕ → ℕ → Subgroup (HE.GK K))
-    (ze : ℕ → ValuationSubring (HE.Cl K) → kF (K := K) p), C.g = g → IsCurveFamily p l n π c PL C Gla ze →
-  ∀ m b, 1 ≤ m → 1 ≤ b → ∀ s ∈ PL, ∃ w : FrobeniusWitness C PL Gla m b, w.s = s
-
 def AdmissibleFunctionsRingFixedSum : Prop := ∀ (A : FrobeniusPointData) (n : ℕ) (PP : ValuationSubring Qb) (r₁ : ℕ)
   (RR : (r : ℕ) → Subring (PointTupleWithDegree A r → UnitsGroupRing₂)), A.HasPeriodicPoints → ACalc2 PP A r₁ RR →
   (∀ e : PointWithPlaces A n 0 0 → UnitsGroupRing₂, e ∈ AdmissibleFunctionsWithPlaces A n RR 0 0 ↔ ∃ e' ∈ RR 0, ∀ t : PointWithPlaces A n 0 0, t.1 ∈ AXs A 0 → e t = e' t.1) ∧
@@ -47,22 +39,6 @@ def X4 (PP : ValuationSubring Qb) (RR : (r : ℕ) → Subring (PointTupleWithDeg
         uMap PP (e t) = uMap PP (MonoidAlgebra.single (om ^ i) 1)) ∧
     ((¬ ∃ f : C.L t.1.1.s, f ≠ 0 ∧ IsDivOf (kF (K := K) p) (C.L t.1.1.s) f (muDivX C PL Gla m b t μ)) →
       uMap PP (e t) = 0)
-
-def LabelledPlaceSumAtLevel : Prop := ∀ (p l n : ℕ) [Fact l.Prime] (K : Type) [Field K] (E : Type) [Group E] [TopologicalSpace E]
-  [IsTopologicalGroup E] (π : E →* HE.GK K) (C : CurveFamilyAnyGenus p l n K π) (PL : Set (ValuationSubring (HE.Cl K)))
-  (Gla : ℕ → ℕ → Subgroup (HE.GK K)) (ze : ℕ → ValuationSubring (HE.Cl K) → kF (K := K) p) (m b : ℕ)
-  (PP : ValuationSubring Qb) (RR : (r : ℕ) → Subring (PointTupleWithDegree (CurveFamilyPointData C PL Gla m b) r → UnitsGroupRing₂)),
-  GeneralFamilyTypeFiniteness.PrimeCharFamilyHypotheses (TypeFamilyOnPlaces C PL ze m b) → (∀ s ∈ PL, Function.Injective (C.S s)) →
-  ∀ r₁, BaseFamilyCalculus p l n PP C PL Gla (smG C PL Gla ze) r₁ m b RR → A7G p l n PP C PL Gla ze m b RR →
-    X4 C PL Gla ze m b PP RR
-
-def DefinableOfWitnessOverEachPlace : Prop := ∀ (p l n : ℕ) [Fact l.Prime] (K : Type) [Field K] (E : Type) [Group E] [TopologicalSpace E]
-  [IsTopologicalGroup E] (π : E →* HE.GK K) (C : CurveFamilyAnyGenus p l n K π) (PL : Set (ValuationSubring (HE.Cl K)))
-  (Gla : ℕ → ℕ → Subgroup (HE.GK K)) (ze : ℕ → ValuationSubring (HE.Cl K) → kF (K := K) p) (m b : ℕ)
-  (PP : ValuationSubring Qb) (RR : (r : ℕ) → Subring (PointTupleWithDegree (CurveFamilyPointData C PL Gla m b) r → UnitsGroupRing₂)),
-  PP.valuation (p : Qb) < 1 → GeneralFamilyTypeFiniteness.PrimeCharFamilyHypotheses (TypeFamilyOnPlaces C PL ze m b) → PlaceFunctionDefinability →
-  (∀ s ∈ PL, ∃ w : FrobeniusWitness C PL Gla m b, w.s = s) →
-  BaseFamilyCalculus p l n PP C PL Gla (smG C PL Gla ze) 0 m b RR → DefinableZeroSetsInRing C PL Gla ze m b PP RR
 
 end HR
 end G

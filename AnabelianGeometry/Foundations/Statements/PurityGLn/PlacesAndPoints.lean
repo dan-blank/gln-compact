@@ -27,6 +27,4 @@ def F5 := ForAllTraceFunctionData fun ka kb _ _ _ l _ io q F => ∃ T : Finset k
 def F4 : Prop := ∀ (ka kb : Type) [Field ka] [Field kb] [Algebra ka kb] (l : ℕ) [Fact l.Prime] (A : Type) [CommRing A] [IsDomain A] [Algebra ka A] (a : A) (d N : ℕ) (R : Fin N → LadicGaloisSystem l A) (c ga : Fin N → LadicAlgebraicClosure₂ l) (io : LadicAlgebraicClosure₂ l →+* ℂ) (C ρ : ℝ), Base ka kb l → Nice ka A a → Algebra.trdeg ka A = d →
   (∀ i, (R i).IsNormalizedPureSystem ka kb a) → 0 ≤ ρ → (∀ n, 1 ≤ n → ∑ᶠ z ∈ RationalPointsOfBasicOpen ka kb a n, ‖io (∑ i, c i * ga i ^ n * (R i).tr n z)‖ ^ 2 ≤ C * (ρ ^ 2 * (Nat.card ka : ℝ) ^ d) ^ n) →
   ∀ n, 1 ≤ n → ∀ z ∈ RationalPointsOfBasicOpen ka kb a n, ∑ i with ρ < ‖io (ga i)‖, c i * ga i ^ n * (R i).tr n z = 0
-def Of2f : Prop := (Pts → PlacesAndPointsDictionary) ∧ (Pts → Pull → Lin → Nrm → TeichmullerTraceCharacters → RPush → F2) ∧ (Pts → F3) ∧ (Pts → Lin → Mean → F4) ∧ (Pts → Rst → LocalSystemEquidistribution.Lat → PlacesAndPointsDictionary → U0 → K0 → ProductFormulaTraceTheory.LFunctionRationality → LFunctionRootPoleBounds → CompleteLFunctionSymmetry → F5) ∧
-  (LC → U0 → Pts → PlacesAndPointsDictionary → NonemptyPlaceSetProperty → F2 → F3 → F4 → F5 → PureRootsAfterFieldExtension)
 end PadicSections.G.PurityGeneralLinear

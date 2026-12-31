@@ -1,4 +1,4 @@
-import AnabelianGeometry.Foundations.MagnusExpansion.RankThreeNormalFormStatements
+import AnabelianGeometry.Foundations.MagnusExpansion.RankThreeDefs
 import AnabelianGeometry.Foundations.MagnusExpansion.WordCoefficients
 
 namespace PadicSections

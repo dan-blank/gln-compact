@@ -60,56 +60,6 @@ theorem norm_rd_le_one_and_eq_one (U : TiltedModelCover X Y) {c : ℂ_[l]} (hc :
     exact norm_eq_one_of_close_to_unit hd' h
 
 open Polynomial in
-theorem isIntegral_red_adjoin (i : Fin M.n) {c : F} (hcV : c ∈ M.V i) {a : F}
-    (ha : IsIntegral (Subring.closure (insert c (algebraMap Ω F '' (b.O : Set Ω)))) a) (haV : a ∈ M.V i) :
-    IsIntegral (Algebra.adjoin κ {M.red i c}) (M.red i a) := by
-  let S : Subring F :=
-    { carrier := {z | z ∈ M.V i ∧ M.red i z ∈ Algebra.adjoin κ {M.red i c}}
-      mul_mem' := fun {x y} hx hy => ⟨(M.V i).mul_mem _ _ hx.1 hy.1,
-        by rw [gaussModel_red_mul₃ M i hx.1 hy.1]; exact Subalgebra.mul_mem _ hx.2 hy.2⟩
-      one_mem' := ⟨(M.V i).one_mem, by
-        rw [reduction_eq_residueMap M i (M.V i).one_mem]; rw [show (⟨1, _⟩ : M.V i) = 1 from rfl, map_one]
-        exact Subalgebra.one_mem _⟩
-      add_mem' := fun {x y} hx hy => ⟨(M.V i).add_mem _ _ hx.1 hy.1,
-        by rw [gaussModel_red_add₂ M i hx.1 hy.1]; exact Subalgebra.add_mem _ hx.2 hy.2⟩
-      zero_mem' := ⟨(M.V i).zero_mem, by rw [red_zero_eq_zero₂]; exact Subalgebra.zero_mem _⟩
-      neg_mem' := fun {x} hx => ⟨(M.V i).neg_mem _ hx.1, by
-        have h1 := gaussModel_red_add₂ M i hx.1 ((M.V i).neg_mem _ hx.1)
-        rw [add_neg_cancel, red_zero_eq_zero₂] at h1
-        rw [eq_neg_of_add_eq_zero_right h1.symm]; exact Subalgebra.neg_mem _ hx.2⟩ }
-  have hTS : Subring.closure (insert c (algebraMap Ω F '' (b.O : Set Ω))) ≤ S := by
-    refine Subring.closure_le.2 ?_
-    rintro z (rfl | ⟨c', hc', rfl⟩)
-    · exact ⟨hcV, Algebra.self_mem_adjoin_singleton κ _⟩
-    · refine ⟨(algebraMap_mem_valuationRing_iff M i).2 hc', ?_⟩
-      rw [reduction_eq_residueMap M i ((algebraMap_mem_valuationRing_iff M i).2 hc'), (M.rd i).2.2.2 ⟨c', hc'⟩]
-      exact Subalgebra.algebraMap_mem _ _
-  obtain ⟨p, hpm, hpa⟩ := ha
-  have hl : p.map (algebraMap _ F) ∈ Polynomial.lifts (M.V i).subtype := by
-    refine (Polynomial.lifts_iff_coeff_lifts _).2 fun n => ?_
-    rw [coeff_map]
-    exact ⟨⟨_, (hTS (p.coeff n).2).1⟩, rfl⟩
-  obtain ⟨p₁, hp₁, -, hp₁m⟩ := Polynomial.lifts_and_natDegree_eq_and_monic hl (hpm.map _)
-  have h0 : p₁.eval ⟨a, haV⟩ = 0 := by
-    apply Subtype.ext
-    have : ((M.V i).subtype (p₁.eval ⟨a, haV⟩)) = (p₁.map (M.V i).subtype).eval a := by
-      rw [eval_map, ← eval₂_hom]; rfl
-    rw [show ((p₁.eval ⟨a, haV⟩ : M.V i) : F) = (M.V i).subtype (p₁.eval ⟨a, haV⟩) from rfl, this, hp₁,
-      eval_map]
-    exact hpa
-  rw [reduction_eq_residueMap M i haV]
-  refine isIntegral_of_monic_coeff_mem_range₂ (p := p₁.map (M.R i)) (hp₁m.map _) (fun n => ?_) ?_
-  · rw [coeff_map]
-    have hmem : ((p₁.coeff n : M.V i) : F) ∈ S := by
-      have : ((p₁.coeff n : M.V i) : F) = (p.map (algebraMap _ F)).coeff n := by
-        rw [← hp₁, coeff_map]; rfl
-      rw [this, coeff_map]; exact hTS (p.coeff n).2
-    have h2 := hmem.2
-    rw [reduction_eq_residueMap M i hmem.1] at h2
-    exact ⟨⟨_, h2⟩, rfl⟩
-  · rw [eval_map, eval₂_hom, h0, map_zero]
-
-open Polynomial in
 theorem red_mem_valuationSubring_of_isIntegral (i : Fin M.n) (W : ValuationSubring (M.Fb i)) (hWk : ∀ c : κ, algebraMap κ (M.Fb i) c ∈ W)
     {c : F} (hcV : c ∈ M.V i) (hcW : M.red i c ∈ W) {a : F}
     (ha : IsIntegral (Subring.closure (insert c (algebraMap Ω F '' (b.O : Set Ω)))) a) (haV : a ∈ M.V i) :

@@ -132,6 +132,4 @@ theorem rayClassGroup_closed : ExistsAuxiliaryCommGroup := by
   · refine (Nat.mul_le_mul_right _ (key i hi (hd.mul_left 2))).trans (le_of_eq ?_)
     rw [← Subgroup.index_ker, Subgroup.card_mul_index]
 
-theorem ray_class_group_holds : T3 → ExistsAuxiliaryCommGroup := fun _ => rayClassGroup_closed
-
 end PadicSections.G.FunctionFieldLanglands.B2

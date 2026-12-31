@@ -6,9 +6,6 @@ namespace PadicSections.G.RationalClosureTransport
 
 variable {Ω₁ Ω₂ : Type} [Field Ω₁] [Field Ω₂] [Algebra ℚ Ω₁] [Algebra ℚ Ω₂]
 
-theorem ac_apply (e : Ω₂ ≃ₐ[ℚ] Ω₁) (σ : Ω₂ ≃ₐ[ℚ] Ω₂) (x : Ω₁) :
-    AlgEquiv.autCongr e σ x = e (σ (e.symm x)) := rfl
-
 theorem ac_mem (e : Ω₂ ≃ₐ[ℚ] Ω₁) (K : IntermediateField ℚ Ω₂) (σ : K.fixingSubgroup) :
     AlgEquiv.autCongr e σ.1 ∈ (K.map (e : Ω₂ →ₐ[ℚ] Ω₁)).fixingSubgroup := by
   rintro ⟨y, z, hz, rfl⟩

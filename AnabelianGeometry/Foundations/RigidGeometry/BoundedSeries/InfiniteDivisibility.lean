@@ -43,14 +43,6 @@ theorem coeff_lin_pow_le (z : B) (hz : ‖z‖ ≤ 1) (g : PowerSeries B) (C : �
         _ = C * ‖z‖ ^ (n - d + 1) := by ring
         _ ≤ C * ‖z‖ ^ (n + 1 - d) := mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one hz0 hz (by omega)) hC0
 
-theorem Bd_add {f g : PowerSeries B} (hf : Bd f) (hg : Bd g) : Bd (f + g) := by
-  obtain ⟨C1, h1⟩ := hf; obtain ⟨C2, h2⟩ := hg
-  exact ⟨C1 + C2, fun n => by rw [map_add]; exact norm_add_le_of_le (h1 n) (h2 n)⟩
-
-theorem Bd_smul (c : B) {f : PowerSeries B} (hf : Bd f) : Bd (c • f) := by
-  obtain ⟨C1, h1⟩ := hf
-  exact ⟨‖c‖ * C1, fun n => by rw [PowerSeries.coeff_smul, smul_eq_mul, norm_mul]; exact mul_le_mul_of_nonneg_left (h1 n) (norm_nonneg _)⟩
-
 theorem Bd_mul {f g : PowerSeries B} (hf : Bd f) (hg : Bd g) : Bd (f * g) := by
   obtain ⟨C1, h1⟩ := hf; obtain ⟨C2, h2⟩ := hg
   have hC1 : 0 ≤ C1 := le_trans (norm_nonneg _) (h1 0)

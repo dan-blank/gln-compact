@@ -35,14 +35,6 @@ theorem comap_ne_top (hal : Algebra.IsAlgebraic L N) (V : ValuationSubring N) (h
     exact this
   · rw [Polynomial.eval_map, ← Polynomial.aeval_def, map_mul, hpx, zero_mul]
 
-def rest (hal : Algebra.IsAlgebraic L N) (P : HPlace K N) : HPlace K L :=
-  ⟨P.1.comap (algebraMap L N), fun c => by
-      rw [ValuationSubring.mem_comap, ← IsScalarTower.algebraMap_apply]; exact P.2.1 c,
-    comap_ne_top hal P.1 P.2.2⟩
-
-theorem rest_val (hal : Algebra.IsAlgebraic L N) (P : HPlace K N) :
-    (rest hal P).1 = P.1.comap (algebraMap L N) := rfl
-
 omit [Field N] [Algebra K N] [Algebra L N] [IsScalarTower K L N] in
 theorem exists_zero (W : HPlace K L) : ∃ t : L, t ≠ 0 ∧ W.1.valuation t < 1 := by
   have : ∃ y : L, y ∉ W.1 := by
@@ -54,17 +46,6 @@ theorem exists_zero (W : HPlace K L) : ∃ t : L, t ≠ 0 ∧ W.1.valuation t < 
   refine ⟨y⁻¹, inv_ne_zero hy0, ?_⟩
   rw [lt_one_iff (inv_ne_zero hy0), inv_inv]
   exact hy
-
-omit [Algebra K L] [Algebra K N] [IsScalarTower K L N] in
-theorem over_zero (W : ValuationSubring L) (t : L) (ht : t ≠ 0) (htW : W.valuation t < 1)
-    (V : ValuationSubring N) (hV : V.comap (algebraMap L N) = W) : V.valuation (algebraMap L N t) < 1 := by
-  have ht' : algebraMap L N t ≠ 0 := (map_ne_zero _).2 ht
-  rw [lt_one_iff ht', ← map_inv₀]
-  rw [lt_one_iff ht] at htW
-  intro h
-  apply htW
-  rw [← hV]
-  exact h
 
 end PlacesAlgebraicExtension
 end MarkedCurveModel

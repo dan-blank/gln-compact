@@ -32,21 +32,6 @@ def Tm.Gen (t : Tm g d T) (k : Type) [Field k] : Prop :=
 def Tm.Sym (t : Tm g d T) (sg : ZMod d → ℤˣ) : Prop := ∃ ι : T → T, ∀ τ, ι (ι τ) = τ ∧ t.pl (ι τ) = ((t.pl τ).1, 1 - (t.pl τ).2.2, 1 - (t.pl τ).2.1) ∧
   t.p (ι τ) = t.q τ ∧ t.v (ι τ) = ((sg (t.pl τ).2.1 * sg (t.pl τ).2.2 : ℤˣ) : ℤ) • t.v τ
 end
-def SkewTermExists : Prop := ∀ (g d : ℕ), 42 ≤ g → d + 2 = 2 * g → ∀ sg : ZMod d → ℤˣ, (∀ i, sg (1 - i) = -sg i) → ∃ (n : ℕ) (t : Tm g d (Fin n)), t.Sym sg ∧ ∀ (k : Type) [Field k], t.Gen k
-def WordAlgebraCenterTrivialStatement : Prop := ∀ (k : Type) [Field k] (g : ℕ) (A : Type) [Ring A] [Algebra k A] (W : WordBasisPresentation k g A), 3 ≤ g → Subalgebra.center k A = ⊥ ∧ ∃ hd, IsGradedWithDegreeOperator W.dg hd
-def WordAlgebraCyclicMatrixStatement : Prop := ∀ (k : Type) [Field k] (g : ℕ) (A : Type) [Ring A] [Algebra k A] (W : WordBasisPresentation k g A) (d n : ℕ) [NeZero d] (f : Matrix (ZMod d) (ZMod d) A →ₗ[k] Matrix (ZMod d) (ZMod d) A), IsDerivationOfDegree (W.dm d) n f →
-  ∃ (D : A →ₗ[k] A) (Y : Matrix (ZMod d) (ZMod d) A), IsDerivationOfDegree W.dg n D ∧ Y ∈ W.dm d n ∧ ∀ Z, f Z = Z.map D + (Y * Z - Z * Y)
-def AuxiliaryStatementTwentyThree : Prop := ∀ (k : Type) [Field k] (g : ℕ) (A : Type) [Ring A] [Algebra k A] (W : WordBasisPresentation k g A), 4 ≤ g → ∀ y : Fin 3 → Fin g × Bool, Function.Injective y → (∀ i, 2 ≤ (y i).1.val) → ∀ (n : ℕ) (D : A →ₗ[k] A), IsDerivationOfDegree W.dg n D →
-  (∀ j, j ∉ Set.range y → ∀ u : Fin 4 → k, IsBasisOrAlternatingTriple u → ∀ v, v = ∑ b, FourLetterFamily k y j u b • W.x b → ∃ z ∈ W.dg n, ∃ z' ∈ W.dg n, D v = z * v + v * z') →
-  (n = 0 → ∃ c : k, ∀ b, D (W.x b) = c • W.x b) ∧ (1 ≤ n → ∃ z ∈ W.dg n, D = adjointLinearMap₃ k z)
-def SkewTermPropertyFirst : Prop := ∀ (k : Type) [Field k] (g : ℕ) (A : Type) [Ring A] [Algebra k A] (W : WordBasisPresentation k g A) (d n m : ℕ) [NeZero d] (t : Tm g d (Fin m)) (D : Fin 4 → A →ₗ[k] A) (Y : Fin 4 → Matrix (ZMod d) (ZMod d) A), (∀ a, IsDerivationOfDegree W.dg n (D a) ∧ Y a ∈ W.dm d n) →
-  ∑ a, ((t.X W.x a).map (D a) + (Y a * t.X W.x a - t.X W.x a * Y a)) ∈ Algebra.adjoin k (Set.range (t.X W.x)) → ∀ τ (i : Fin g), i.val < 2 → (∀ e, (t.v τ (i, e) : k) = 0) →
-  ∀ v, v = ∑ b, t.v τ b • W.x b → ∃ z ∈ W.dg n, ∃ z' ∈ W.dg n, D (t.pl τ).1 v = z * v + v * z'
-def SkewTermPropertySecond : Prop := ∀ (k : Type) [Field k] (g : ℕ) (A : Type) [Ring A] [Algebra k A] (W : WordBasisPresentation k g A) (d m : ℕ) [NeZero d] (t : Tm g d (Fin m)), t.Gen k → Function.Injective (FreeAlgebra.lift k (t.X W.x)) ∧ ∀ (n : ℕ) (Y : Fin 4 → Matrix (ZMod d) (ZMod d) A),
-  (∀ a, Y a ∈ W.dm d n) → ∑ a, (Y a * t.X W.x a - t.X W.x a * Y a) ∈ Algebra.adjoin k (Set.range (t.X W.x)) → ∀ a, Y a ∈ Algebra.adjoin k (Set.range (t.X W.x))
-def SkewTermMainProperty : Prop := ∀ (k : Type) [Field k] (g : ℕ) (A : Type) [Ring A] [Algebra k A] (W : WordBasisPresentation k g A) (d m : ℕ) [NeZero d] (t : Tm g d (Fin m)), 4 ≤ g → t.Gen k → DetectsDerivations (W.dm d) 3 (t.X W.x) ∧ ∃ hd, IsGradedWithDegreeOperator (W.dm d) hd
-def BdOf : Prop := FourIndependentRowsLemma → WordAlgebraCenterTrivialStatement → AuxiliaryStatementTwentyThree
-def SkewTermMainReduction : Prop := WordAlgebraCenterTrivialStatement → WordAlgebraCyclicMatrixStatement → AuxiliaryStatementTwentyThree → SkewTermPropertyFirst → SkewTermPropertySecond → SkewTermMainProperty
 end OuterAction₂
 end G
 end PadicSections

@@ -4,10 +4,6 @@ import AnabelianGeometry.Foundations.AbelianVarieties.ThetaDivisorClass.Degree
 
 namespace PadicSections.G.Mv
 
-theorem thetaPullbackDegreeClause_holds : ThetaPullbackDegreeClause := thetaPullbackDegreeClause_of_familyExists thetaDivisorFamilyExists_holds
-
 theorem thetaPullback_class_holds : Ktb := thetaPullback_class_of_familyExists thetaDivisorFamilyExists_holds
-
-theorem thetaPullback_exists_of_rationalReplacement (hR : ThetaDivisorRationalReplacement) : Kta := thetaDivisor_exists_of_family_of_replacement thetaDivisorFamilyExists_holds hR
 
 end PadicSections.G.Mv

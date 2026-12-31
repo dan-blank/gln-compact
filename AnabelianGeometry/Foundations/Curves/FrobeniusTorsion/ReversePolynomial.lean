@@ -9,9 +9,6 @@ theorem prod_X_sub_C_complexRoots (P : ℤ[X]) (hP : P.Monic) :
     ((complexRoots P).map fun a => X - C a).prod = P.map (Int.castRingHom ℂ) :=
   prod_multiset_X_sub_C_of_monic_of_roots_card_eq (hP.map _) IsAlgClosed.card_roots_eq_natDegree
 
-theorem card_complexRoots_eq_natDegree (P : ℤ[X]) (hP : P.Monic) : (complexRoots P).card = P.natDegree := by
-  rw [complexRoots, IsAlgClosed.card_roots_eq_natDegree, hP.natDegree_map]
-
 theorem complexRoots_map_conj (P : ℤ[X]) (hP : P.Monic) : (complexRoots P).map (starRingEnd ℂ) = complexRoots P := by
   have h := (hP.map (Int.castRingHom ℂ)).roots_map_of_card_eq_natDegree (starRingEnd ℂ)
     IsAlgClosed.card_roots_eq_natDegree

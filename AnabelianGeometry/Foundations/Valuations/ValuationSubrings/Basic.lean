@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Statements.Sections.GaussContraction
+import AnabelianGeometry.Foundations.FundamentalGroups.Sections.PointsAtGoodReduction
 
 noncomputable section
 
@@ -38,23 +38,7 @@ theorem eq_one_iff {F : Type} [Field F] (V : ValuationSubring F) (x : F) :
     have h0 : V.valuation x ≠ 0 := by simpa using hx
     exact le_antisymm h1 ((inv_le_one₀ (zero_lt_iff.mpr h0)).mp h2)
 
-theorem comap_eq_one {F T : Type} [Field F] [Field T] (f : F →+* T) (V : ValuationSubring T) (x : F) :
-    (V.comap f).valuation x = 1 ↔ V.valuation (f x) = 1 := by
-  rw [eq_one_iff, eq_one_iff, ValuationSubring.mem_comap, ValuationSubring.mem_comap, map_inv₀,
-    ne_eq, ne_eq, map_eq_zero]
-
 variable {K : Type} [Field K] {L : Type} [Field L] [Algebra (HE.Cl K) L]
-
-theorem gaussL_transfer {O : Type} [Field O] (Wt : ValuationSubring O) (g₁ g₂ : L →+* O)
-    (u : ValuationSubring (HE.Cl K)) (t : L)
-    (hc : ∀ c : HE.Cl K, g₂ (algebraMap _ L c) = g₁ (algebraMap _ L c)) (ht : g₂ t = g₁ t)
-    (h : GaussL u t (Wt.comap g₁)) : GaussL u t (Wt.comap g₂) := by
-  have hc' : g₂.comp (algebraMap (HE.Cl K) L) = g₁.comp (algebraMap (HE.Cl K) L) :=
-    RingHom.ext hc
-  refine ⟨fun c => ?_, fun f hf hf1 => ?_⟩
-  · rw [ValuationSubring.mem_comap, hc c, ← ValuationSubring.mem_comap]; exact h.1 c
-  · rw [comap_eq_one, Polynomial.hom_eval₂, hc', ht, ← Polynomial.hom_eval₂, ← comap_eq_one]
-    exact h.2 f hf hf1
 
 end ValuationSubringComap
 end G

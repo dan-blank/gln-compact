@@ -27,15 +27,6 @@ def IsSectionOfNegOneTwoHalf (s : (⊤ : Subgroup (HE.GK ℚ)) →* TripodPairGr
 def S2 : Prop := ∀ s : (⊤ : Subgroup (HE.GK ℚ)) →* TripodPairGroup ℚ 2,
   IsSectionInertiaCommuting 2 ⊤ S₂ s → SectionTowerPointCondition (LiesOverResiduePoint 2) s ∨ SectionTowerPointCondition (IsOverResiduePoint 2) s → IsSectionOfNegOneTwoHalf s
 
-def S2M : Prop :=
-  (∀ x ∈ ({-1, 2, 2⁻¹} : Set (HE.Cl ℚ)), ∃ (s : (⊤ : Subgroup (HE.GK ℚ)) →* TripodPairGroup ℚ 2) (V : ValuationSubring (TM ℚ 2)),
-    IsSectionInertiaCommuting 2 ⊤ S₂ s ∧ LiesOverResiduePoint 2 ⊤ V x ∧ ∀ g, PreservesValuationSubring (s g) V) ∧
-  ∀ s : (⊤ : Subgroup (HE.GK ℚ)) →* TripodPairGroup ℚ 2, (∀ g, Tpi ℚ 2 (s g) = (g : HE.GK ℚ)) → IsSectionOfNegOneTwoHalf s →
-    SectionTowerPointCondition (LiesOverResiduePoint 2) s
-
-def S2R : Prop := ∀ s : (⊤ : Subgroup (HE.GK ℚ)) →* TripodPairGroup ℚ 2,
-  (∀ g, Tpi ℚ 2 (s g) = (g : HE.GK ℚ)) → IsSectionOfNegOneTwoHalf s → KeepsResiduePointAtDegreeOne 2 ⊤ S₂ s
-
 end TwoAdicTowerPoints
 end G
 end PadicSections

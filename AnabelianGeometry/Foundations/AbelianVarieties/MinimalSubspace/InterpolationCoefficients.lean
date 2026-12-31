@@ -8,25 +8,6 @@ namespace PadicSections.G.InterpolationCoefficients
 
 variable {K Ω V : Type} [Field K] [Field Ω] [Algebra K Ω]
 
-theorem interp {d : ℕ} (φ : Fin d → V → Ω) (α : Fin d → V)
-    (hdet : (Matrix.of fun i j => φ i (α j)).det ≠ 0) (G : V → Ω)
-    (hG : G ∈ Submodule.span Ω (Set.range φ)) (a : V) :
-    G a = ∑ j, ((Matrix.of fun i j => φ i (α j))⁻¹ *ᵥ fun i => φ i a) j * G (α j) := by
-  obtain ⟨g, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun Ω).1 hG
-  set M : Matrix (Fin d) (Fin d) Ω := Matrix.of fun i j => φ i (α j) with hM
-  have hu : IsUnit M.det := isUnit_iff_ne_zero.2 hdet
-  have hGα : (fun j => (∑ i, g i • φ i) (α j)) = g ᵥ* M := by
-    funext j
-    simp [Matrix.vecMul, dotProduct, Finset.sum_apply, hM]
-  have hGa : (∑ i, g i • φ i) a = g ⬝ᵥ (fun i => φ i a) := by
-    simp [dotProduct, Finset.sum_apply]
-  have key : ∑ j, (M⁻¹ *ᵥ fun i => φ i a) j * (∑ i, g i • φ i) (α j) =
-      (fun j => (∑ i, g i • φ i) (α j)) ⬝ᵥ (M⁻¹ *ᵥ fun i => φ i a) := by
-    simp only [dotProduct]
-    exact Finset.sum_congr rfl fun j _ => mul_comm _ _
-  rw [key, hGα, Matrix.dotProduct_mulVec, Matrix.vecMul_vecMul, Matrix.mul_nonsing_inv M hu,
-    Matrix.vecMul_one, hGa]
-
 theorem coeff_mem (L : IntermediateField K Ω) {d : ℕ} (φ : Fin d → V → Ω) (α : Fin d → V)
     (hdet : (Matrix.of fun i j => φ i (α j)).det ≠ 0) (hα : ∀ i j, φ i (α j) ∈ L) (a : V)
     (ha : ∀ i, φ i a ∈ L) (j : Fin d) :

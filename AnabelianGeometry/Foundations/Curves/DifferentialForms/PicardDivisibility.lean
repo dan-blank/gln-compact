@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.DifferentialForms.Statements
+import AnabelianGeometry.Foundations.Curves.OddCharacteristic.ExactFormsDefs
+import AnabelianGeometry.Foundations.CurvesGoodReduction.CurveStatements.RiemannRochResidueMaps
 import AnabelianGeometry.Foundations.Curves.Curves.PicardTorsionFiniteField.Main
 
 noncomputable section
@@ -38,17 +39,6 @@ theorem picZero_divisible (k F : Type) [Field k] [IsAlgClosed k] [Field F] [Alge
       obtain ⟨w, hw⟩ := ih M hMlt hMpos z
       refine ⟨w, ?_⟩
       rw [hM, mul_comm, mul_nsmul, hw, hz]
-
-theorem degreeZeroDivisorsDivisible_holds : DegreeZeroDivisorsDivisible := by
-  intro k F _ _ _ _ hk hF N hN D hD
-  have hD0 : D ∈ DegreeZeroDivisors k F := hD
-  obtain ⟨y, hy⟩ := picZero_divisible k F hk hF N hN (QuotientAddGroup.mk ⟨D, hD0⟩)
-  obtain ⟨⟨D', hD'⟩, rfl⟩ := QuotientAddGroup.mk_surjective y
-  refine ⟨D', hD', ?_⟩
-  rw [← QuotientAddGroup.mk_nsmul, QuotientAddGroup.eq, AddSubgroup.mem_addSubgroupOf] at hy
-  have h2 := (Prin k F).neg_mem hy
-  convert h2 using 1
-  simp [sub_eq_add_neg, add_comm]
 
 end G
 end PadicSections

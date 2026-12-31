@@ -9,33 +9,6 @@ namespace PadicSections.G.Mv
 
 open PadicSections.G.ThetaVarieties
 
-theorem exists_mul_eq_of_mem_adjoin_subring {K Ω : Type} [Field K] [Field Ω] [Algebra K Ω] (R : Subring Ω)
-    (hK : ∀ c : K, algebraMap K Ω c ∈ R) {φ : Ω}
-    (hφ : φ ∈ IntermediateField.adjoin K (R : Set Ω)) :
-    ∃ r ∈ R, ∃ r' ∈ R, r' ≠ 0 ∧ φ * r' = r := by
-  let S : IntermediateField K Ω :=
-    { carrier := {a | ∃ r ∈ R, ∃ r' ∈ R, r' ≠ 0 ∧ a * r' = r}
-      mul_mem' := by
-        rintro a b ⟨r1, h1, r1', h1', n1, e1⟩ ⟨r2, h2, r2', h2', n2, e2⟩
-        exact ⟨r1 * r2, R.mul_mem h1 h2, r1' * r2', R.mul_mem h1' h2', mul_ne_zero n1 n2,
-          by rw [← e1, ← e2]; ring⟩
-      add_mem' := by
-        rintro a b ⟨r1, h1, r1', h1', n1, e1⟩ ⟨r2, h2, r2', h2', n2, e2⟩
-        exact ⟨r1 * r2' + r2 * r1', R.add_mem (R.mul_mem h1 h2') (R.mul_mem h2 h1'), r1' * r2',
-          R.mul_mem h1' h2', mul_ne_zero n1 n2, by rw [← e1, ← e2]; ring⟩
-      algebraMap_mem' := fun c => ⟨_, hK c, 1, R.one_mem, one_ne_zero, mul_one _⟩
-      inv_mem' := by
-        rintro a ⟨r, h, r', h', n, e⟩
-        by_cases ha : a = 0
-        · exact ⟨0, R.zero_mem, 1, R.one_mem, one_ne_zero, by simp [ha]⟩
-        · have hr : r ≠ 0 := by rw [← e]; exact mul_ne_zero ha n
-          exact ⟨r', h', r, h, hr, by rw [← e]; field_simp⟩ }
-  have hle : IntermediateField.adjoin K (R : Set Ω) ≤ S := by
-    rw [IntermediateField.adjoin_le_iff]
-    intro y hy
-    exact ⟨y, hy, 1, R.one_mem, one_ne_zero, mul_one y⟩
-  exact hle hφ
-
 theorem exists_pow_prime_pow_mem_of_fixed (hC0 : C0) {p : ℕ} {K k Ω : Type} [Field K] [Field k] [Field Ω] [Algebra K k]
     [Algebra k Ω] [Algebra K Ω] [IsScalarTower K k Ω] (hp : p.Prime) (hU : IsUniversalDomain p K k Ω)
     (F E : IntermediateField K Ω) (hF : Algebra.trdeg K F < Cardinal.aleph0) (t : Finset Ω)

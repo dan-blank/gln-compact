@@ -28,27 +28,11 @@ theorem asCst_holds : EverywhereIntegralIsConstant := by
   have := congrArg Subtype.val hc
   simpa [Algebra.smul_def] using this
 
-theorem zpow_ne {Γ : Type} [LinearOrderedCommGroupWithZero Γ] {γ : Γ} (hγ : γ < 1) {k : ℤ}
-    (hk : k ≠ 0) : γ ^ k ≠ 1 := by
-  rcases lt_or_gt_of_ne hk with hk | hk
-  · obtain ⟨m, hm⟩ := Int.exists_eq_neg_ofNat (le_of_lt hk)
-    have hm0 : m ≠ 0 := by rintro rfl; simp at hm; omega
-    rw [hm, zpow_neg, zpow_natCast, Ne, inv_eq_one]
-    exact ne_of_lt (pow_lt_one₀ zero_le hγ hm0)
-  · lift k to ℕ using le_of_lt hk
-    rw [zpow_natCast]
-    exact ne_of_lt (pow_lt_one₀ zero_le hγ (by omega))
-
 theorem zpow_lt {Γ : Type} [LinearOrderedCommGroupWithZero Γ] {γ : Γ} (hγ : γ < 1) {k : ℤ}
     (hk : 0 < k) : γ ^ k < 1 := by
   lift k to ℕ using le_of_lt hk
   rw [zpow_natCast]
   exact pow_lt_one₀ zero_le hγ (by omega)
-
-theorem order_eq_zero_of_valuation_eq_one {V : B.HPlace ka K} {t f : K} (ht : B.IsUnif V t) {k : ℤ}
-    (hf : V.1.valuation f = V.1.valuation t ^ k) (h1 : V.1.valuation f = 1) : k = 0 := by
-  by_contra hk
-  exact zpow_ne ht.1 hk (hf ▸ h1)
 
 theorem valuation_eq_one_of_valuation_sub_one_lt_one {V : B.HPlace ka K} {z : K} (hz : V.1.valuation (z - 1) < 1) :
     V.1.valuation z = 1 := by
@@ -61,17 +45,6 @@ theorem valuation_lt_one_iff_inv_not_mem₁₀ (V : ValuationSubring K) {z : K} 
   constructor
   · intro h; exact ⟨(Valuation.pos_iff _).2 hz, h⟩
   · intro h; exact h.2
-
-theorem trA_mul (a f : K) (z : K) (hz : z ∈ IntermediateField.adjoin ka ({a} : Set K)) :
-    traceToAdjoinSimple (ka := ka) a (z * f) = z * traceToAdjoinSimple (ka := ka) a f := by
-  unfold traceToAdjoinSimple
-  have : z * f = (⟨z, hz⟩ : IntermediateField.adjoin ka ({a} : Set K)) • f := by
-    rw [Algebra.smul_def]; rfl
-  rw [this, LinearMap.map_smul, smul_eq_mul, IntermediateField.coe_mul]
-
-theorem trA_mem (a f : K) :
-    traceToAdjoinSimple (ka := ka) a f ∈ IntermediateField.adjoin ka ({a} : Set K) := by
-  unfold traceToAdjoinSimple; exact SetLike.coe_mem _
 
 end FunctionFieldLFunctionRoots₂
 end G

@@ -114,8 +114,6 @@ theorem nk : SpanTransferConstruction.ExistsNonRationalPlace := by
   rw [sub_eq_zero] at this
   exact hω (this ▸ hc)
 
-theorem move_holds (hZ : ThetaZeroPlacesFinite) : SpanReferenceTransfer.Move := SpanTransferConstruction.move_of hZ nk
-
 end SpanTransferProof
 
 end PadicSections.G.Mv

@@ -49,19 +49,6 @@ theorem isUnif_restrictPlace_generator (hx0 : x ≠ 0) (Q0 : HPlace K F) (hQ0 : 
   have ha' : Q0.1.valuation (a : F) < 1 := (Valuation.isEquiv_iff_val_lt_one.1 e).1 ha
   exact (e _ _).2 (ratFunc_valuation_le_at_zero hx0 a.2 Q0 hQ0 ha')
 
-theorem restrictPlace_exists_const_residue (hx0 : x ≠ 0) (Q0 : HPlace K F) (hQ0 : Q0.1.valuation x < 1)
-    (a : IntermediateField.adjoin K ({x} : Set F))
-    (ha : a ∈ (PadicSections.H.LNormA_res (F' := IntermediateField.adjoin K ({x} : Set F)) Q0).1) :
-    ∃ c : K, (PadicSections.H.LNormA_res (F' := IntermediateField.adjoin K ({x} : Set F)) Q0).1.valuation
-      (a - algebraMap K _ c) < 1 := by
-  have e := valuation_isEquiv_comap_of_eq_comap (PadicSections.H.LNormA_res (F' := IntermediateField.adjoin K ({x} : Set F)) Q0).1 Q0.1 rfl
-  have ha' : Q0.1.valuation (a : F) ≤ 1 :=
-    (Q0.1.valuation_le_one_iff _).2 ((PadicSections.H.LNormA_mem_res (F' := IntermediateField.adjoin K ({x} : Set F)) Q0 a).1 ha)
-  obtain ⟨c, hc⟩ := ratFunc_exists_const_residue_at_zero hx0 a.2 Q0 hQ0 ha'
-  refine ⟨c, (Valuation.isEquiv_iff_val_lt_one.1 e).2 ?_⟩
-  rw [Valuation.comap_apply, map_sub, ← IsScalarTower.algebraMap_apply]
-  exact hc
-
 end
 end Y
 end PadicSections

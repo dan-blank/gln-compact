@@ -30,12 +30,6 @@ theorem unwrap_smul (a : K) (x : FrV K p) : un (a • x) = a ^ p * un x := by
 
 theorem unwrap_injective : Function.Injective (un (K := K) (p := p)) := fun _ _ h => h
 
-theorem unwrap_sum {ι : Type} (s : Finset ι) (f : ι → FrV K p) : un (∑ i ∈ s, f i) = ∑ i ∈ s, un (f i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp [unwrap_zero]
-  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, unwrap_add, ih]
-
 def lin (e : Fin p → K) : (Fin p → K) →ₗ[K] FrV K p where
   toFun a := mk p (∑ i, a i ^ p * e i)
   map_add' a b := by

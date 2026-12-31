@@ -186,37 +186,3 @@ theorem mem_iff (D : Dat l a u) (c : RatFunc (HE.Cl K)) :
 end SpecialisationGaussRingMembership
 end G
 end PadicSections
-
-namespace PadicSections
-namespace G
-namespace SpecialisationGaussRingMembership
-
-open SpecialisationDatum GenusZeroSpecialisation HR ReductionCompatibility₂
-
-variable {K : Type} [Field K] {l n : ℕ} {a : Fin n → Option (HE.Cl K)} {u : ValuationSubring (HE.Cl K)}
-
-theorem jOt (D : Dat l a u) (c : RatFunc (HE.Cl K)) (h : algebraMap (RatFunc (HE.Cl K)) (MarkedLineTower l a) c ∈ D.w) :
-    ∃ r : RatFunc (ClosureResidueField u), D.j (IsLocalRing.residue D.w ⟨_, h⟩) =
-      algebraMap (RatFunc (ClosureResidueField u)) (AlgebraicClosure (RatFunc (ClosureResidueField u))) r := by
-  obtain ⟨F, G, hG, hcF⟩ := (mem_iff D c).1 (mem_gaussRing_of_algebraMap_mem_datum D c h)
-  obtain ⟨-, hG0, -⟩ := prim_unit D G hG
-  have hy := phi_unit D G hG
-  have hprod : (⟨_, h⟩ : D.w) * phi D G = phi D F := by
-    apply Subtype.ext
-    rw [D.w.coe_mul, phi_coe, phi_coe, ← map_mul, hcF, div_mul_cancel₀ _ hG0]
-  have hj := congrArg (fun z => D.j (IsLocalRing.residue D.w z)) hprod
-  simp only [map_mul, j_phi] at hj
-  have hne : algebraMap (RatFunc (ClosureResidueField u)) (AlgebraicClosure (RatFunc (ClosureResidueField u)))
-      (algebraMap (Polynomial (ClosureResidueField u)) (RatFunc (ClosureResidueField u)) (G.map (IsLocalRing.residue u))) ≠ 0 := by
-    rw [← j_phi]
-    intro h0
-    rw [map_eq_zero_iff _ D.j.injective] at h0
-    exact (IsLocalRing.residue_ne_zero_iff_isUnit _).2 hy h0
-  refine ⟨algebraMap (Polynomial (ClosureResidueField u)) (RatFunc (ClosureResidueField u)) (F.map (IsLocalRing.residue u)) /
-    algebraMap (Polynomial (ClosureResidueField u)) (RatFunc (ClosureResidueField u)) (G.map (IsLocalRing.residue u)), ?_⟩
-  rw [map_div₀, eq_div_iff hne]
-  exact hj
-
-end SpecialisationGaussRingMembership
-end G
-end PadicSections

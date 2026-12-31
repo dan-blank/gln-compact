@@ -1,4 +1,4 @@
-import AnabelianGeometry.Foundations.Statements.DigitWordLemma.Decomposition
+import AnabelianGeometry.Foundations.Statements.DigitWordLemma.WordCharacter
 
 noncomputable section
 
@@ -23,14 +23,6 @@ structure JointEndomorphismFamily where
 
 variable {X om Md Mu Mt Mv G PP}
 
-def IsInJointWordClosure (ch : G → LetterTuple X → (WittRingOfSource X om)ˣ) (la : PP → LetterTuple X → (WittRingOfSource X om)ˣ) (Sl : Set (LetterTuple X))
-    (B : JointEndomorphismFamily X om Md Mu Mt Mv G PP) : Prop :=
-  ∀ κ₀, ∃ u : List (LetterTuple X), u ≠ [] ∧ (∀ d ∈ u, d ∈ Sl) ∧ (∀ g, B.cg g = wordCharacterProduct ch g u) ∧
-    (∀ P, B.cp P = wordCharacterProduct la P u) ∧ ∀ κ ≤ κ₀,
-    (∀ x : Md.L κ, (B.Bd κ x : Md.A κ) = Md.ModelWordOperator κ u x) ∧ (∀ x : Mu.L κ, (B.Bu κ x : Mu.A κ) = Mu.ModelWordOperator κ u x) ∧
-    (∀ x : Mt.L κ, (B.Bt κ x : Mt.A κ) = Mt.ModelWordOperator κ u x) ∧
-    ∀ j' (x : Mv.L κ), (B.TargetEndomorphism j' κ x : Mv.A κ) = Mv.ModelWordOperator κ (u.map (prj X j')) x
-
 def JointEndomorphismFamily.mul (B B' : JointEndomorphismFamily X om Md Mu Mt Mv G PP) : JointEndomorphismFamily X om Md Mu Mt Mv G PP where
   Bd κ := B.Bd κ * B'.Bd κ
   Bu κ := B.Bu κ * B'.Bu κ
@@ -38,8 +30,6 @@ def JointEndomorphismFamily.mul (B B' : JointEndomorphismFamily X om Md Mu Mt Mv
   TargetEndomorphism j κ := B.TargetEndomorphism j κ * B'.TargetEndomorphism j κ
   cg g := B.cg g * B'.cg g
   cp P := B.cp P * B'.cp P
-
-def JointEndomorphismFamily.Under (e B : JointEndomorphismFamily X om Md Mu Mt Mv G PP) : Prop := (e.mul B).mul e = B
 
 end
 

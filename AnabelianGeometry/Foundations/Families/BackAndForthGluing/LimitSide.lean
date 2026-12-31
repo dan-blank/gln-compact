@@ -1,6 +1,5 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Families.BackAndForthGluing.AddedPoints
-import AnabelianGeometry.Foundations.Families.BackAndForthGluing.ModelEmbedding
 import AnabelianGeometry.Foundations.Families.BackAndForthGluing.PlacesOverModel
 import AnabelianGeometry.Foundations.Assembly.FiniteClasses.Family
 import AnabelianGeometry.Foundations.FieldTheory.Ultralimit.Closed
@@ -11,7 +10,7 @@ namespace PadicSections
 namespace G
 namespace BackAndForthLimit
 
-open B FrattiniFrame LabelledGroupData UltralimitFunctionField LevelPointProjections CountableModels FamilyLimitIsomorphism GeneralFamilyTypeFiniteness CurveSequenceStatements PointSequenceExtension ModelClosureEmbedding PlacesOverModel
+open B FrattiniFrame LabelledGroupData UltralimitFunctionField LevelPointProjections CountableModels FamilyLimitIsomorphism GeneralFamilyTypeFiniteness CurveSequenceStatements PointSequenceExtension PlacesOverModel
 
 theorem side (hM1 : ConstantExtensionModels.ConstantExtensionRestrictionIso) (hM2 : CountableModels.AuxiliaryStatementFifteen) (F : Fam) (hF : PrimeCharFamilyHypotheses F)
     (U : Ultrafilter ℕ) (n : ℕ) (s : ℕ → MarkedFamilyMember F) (hs : ∀ i, (s i).s = n)

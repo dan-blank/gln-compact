@@ -72,33 +72,5 @@ def res (hj : ∀ x, j (algebraMap F E x) = algebraMap F' E' (jF x)) [Normal F E
     rw [map_rfun_eq, map_rfun_eq, map_rfun_eq]
     rfl
 
-theorem res_spec (hj : ∀ x, j (algebraMap F E x) = algebraMap F' E' (jF x)) [Normal F E]
-    (σ : E' ≃ₐ[F'] E') (a : E) : j (res hj σ a) = σ (j a) :=
-  map_rfun_eq hj σ a
-
-open scoped Topology in
-theorem res_cont (hj : ∀ x, j (algebraMap F E x) = algebraMap F' E' (jF x)) [Normal F E]
-    [Algebra.IsIntegral F' E'] : Continuous (res hj) := by
-  apply continuous_of_continuousAt_one
-  intro s hs
-  rw [map_one] at hs
-  obtain ⟨K0, hK0, hsub⟩ := (krullTopology_mem_nhds_one_iff F E s).1 hs
-  let B := Module.finBasis F K0
-  let U : Set (E' ≃ₐ[F'] E') :=
-    ⋂ i, (MulAction.stabilizer (E' ≃ₐ[F'] E') (j (B i : E)) : Set (E' ≃ₐ[F'] E'))
-  have hU : IsOpen U := isOpen_iInter_of_finite fun i => stabilizer_isOpen_of_isIntegral _
-  have h1 : (1 : E' ≃ₐ[F'] E') ∈ U := Set.mem_iInter.2 fun i => Subgroup.one_mem _
-  refine Filter.mem_map.2 (Filter.mem_of_superset (hU.mem_nhds h1) fun σ hσ => hsub ?_)
-  rw [SetLike.mem_coe, IntermediateField.mem_fixingSubgroup_iff]
-  have hb : ∀ i, res hj σ (B i : E) = B i := fun i => by
-    have := Set.mem_iInter.1 hσ i
-    rw [SetLike.mem_coe, MulAction.mem_stabilizer_iff, AlgEquiv.smul_def] at this
-    apply j.injective
-    rw [res_spec, this]
-  have hext : (((res hj σ : E ≃ₐ[F] E) : E →ₐ[F] E).comp K0.val).toLinearMap =
-      K0.val.toLinearMap := B.ext fun i => hb i
-  intro x hx
-  exact congrArg (fun f : K0 →ₗ[F] E => f ⟨x, hx⟩) hext
-
 end GenBCResMap
 end PadicSections.G

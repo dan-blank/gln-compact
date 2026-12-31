@@ -21,12 +21,6 @@ theorem chi_ne (y X : T.M) : T.χx y X ≠ 0 := by
   · exact Units.ne_zero _
   · exact one_ne_zero
 
-theorem cx_ne_zero (y : T.M) : T.cx y ≠ 0 := by
-  unfold ThetaVarietyData.cx
-  split_ifs with hy
-  · exact Units.ne_zero _
-  · exact one_ne_zero
-
 theorem theta_shift {p : ℕ} {k : Type} [Field k] [Algebra K k] [Algebra k Ω] [IsScalarTower K k Ω]
     {h : ℕ} (hT : T.IsThetaVariety p k h) (Y y : T.M) (hy : y ∈ T.Λ) :
     T.ϑ (Y + y) = T.cx y * T.χx y Y * T.ϑ Y := by

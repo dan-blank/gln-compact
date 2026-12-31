@@ -37,16 +37,6 @@ theorem sq (h2 : Module.finrank C Y = 2) (τ : Y ≃ₐ[C] Y) (hτ : τ ≠ 1) :
   · exact h
   · exact absurd (mul_eq_left.1 h) hτ
 
-theorem fixed_mem (h2 : Module.finrank C Y = 2) (τ : Y ≃ₐ[C] Y) (hτ : τ ≠ 1) (y : Y)
-    (hy : τ y = y) : ∃ c : C, algebraMap C Y c = y := by
-  have := fd h2
-  have := galois h2 τ hτ
-  have hfix : ∀ σ : Y ≃ₐ[C] Y, σ y = y := fun σ => by
-    rcases eq_or h2 τ hτ σ with rfl | rfl
-    · rfl
-    · exact hy
-  exact IntermediateField.mem_bot.1 ((IsGalois.mem_bot_iff_fixed y).2 hfix)
-
 end QuadraticCoverGalois
 end G
 end PadicSections

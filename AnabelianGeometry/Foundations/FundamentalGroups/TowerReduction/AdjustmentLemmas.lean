@@ -23,13 +23,6 @@ theorem valuation_comap_ringHom_lt_one_iff {E E' : Type} [Field E] [Field E'] (f
     refine ⟨hx, fun y hy hxy => hne (f y) hy ?_⟩
     rw [← map_mul, hxy, map_one]
 
-theorem exists_ne_zero_eval_eq_zero_of_isIntegral {L T M : Type} [Field L] [Field T] [Field M] [Algebra L T]
-    (g : L →+* M) (io : T →+* M) (hio : ∀ a, io (algebraMap L T a) = g a) (y : T)
-    (hy : IsIntegral L y) : ∃ p : Polynomial L, p ≠ 0 ∧ p.eval₂ g (io y) = 0 := by
-  refine ⟨minpoly L y, minpoly.ne_zero hy, ?_⟩
-  have : g = io.comp (algebraMap L T) := by ext a; simp [hio]
-  rw [this, ← Polynomial.hom_eval₂, ← Polynomial.aeval_def, minpoly.aeval, map_zero]
-
 theorem valuationSubring_comap_ne_top_of_isAlgebraic {F M : Type} [Field F] [Field M] [Algebra F M] (halg : Algebra.IsAlgebraic F M)
     (W : ValuationSubring M) (hW : W ≠ ⊤) : W.comap (algebraMap F M) ≠ ⊤ := by
   intro h

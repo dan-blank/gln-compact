@@ -45,26 +45,6 @@ theorem sqLift_mk (p g w n : ℕ) {R : Type} [Ring R] (y : SL g → R) h1 h2
     (P : FreeAlgebra ℤ (SL g)) : sqLift p g w n y h1 h2 (SurfaceWordRing.mk p g w n P) = FreeAlgebra.lift ℤ y P := by
   unfold sqLift SurfaceWordRing.mk; rw [RingQuot.lift_mkRingHom_apply]; rfl
 
-theorem sqLift_X (p g w n : ℕ) {R : Type} [Ring R] (y : SL g → R) h1 h2 (i : SL g) :
-    sqLift p g w n y h1 h2 (SurfaceWordRing.mk p g w n (FreeAlgebra.ι ℤ i)) = y i := by
-  rw [sqLift_mk, FreeAlgebra.lift_ι_apply]
-
-theorem surfaceRelations_units_sub_one {R : Type} [Ring R] (g n : ℕ) (u : SL g → Rˣ)
-    (hu : FreeGroup.lift u (surfaceWord g) = 1) (hn : ∀ i, ((u i : R) - 1) ^ n = 0) :
-    SatisfiesSurfaceRelator g n (fun i => (u i : R) - 1) := by
-  have hinv : ∀ i, truncatedInvOneAdd n ((u i : R) - 1) = ((u i)⁻¹ : Rˣ) := fun i =>
-    Units.eq_inv_of_mul_eq_one_left (by
-      have := truncatedInvOneAdd_mul n ((u i : R) - 1) (hn i)
-      rwa [add_sub_cancel] at this)
-  have h := congrArg (Units.coeHom R) hu
-  rw [map_one] at h
-  unfold surfaceWord at h
-  rw [map_list_prod, List.map_ofFn, map_list_prod, List.map_ofFn] at h
-  unfold SatisfiesSurfaceRelator
-  refine Eq.trans ?_ h
-  congr 1; congr 1; funext i
-  simp [hinv]
-
 theorem mk_truncatedSurfaceRelator (p g w n : ℕ) : SurfaceWordRing.mk p g w n (truncatedSurfaceRelator g n) = 1 := by
   rw [← map_one (SurfaceWordRing.mk p g w n)]
   exact RingQuot.mkRingHom_rel (Or.inr ⟨rfl, rfl⟩)

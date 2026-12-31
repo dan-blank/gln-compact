@@ -74,13 +74,6 @@ theorem val_mul {V : HPlace k F} {f g : F} {a b : k} (ha : HValAt V f a) (hb : H
   · rw [map_mul]; exact lt_of_le_of_lt (mul_le_of_le_one_left' hf) hb
   · rw [map_mul]; exact lt_of_le_of_lt (mul_le_of_le_one_left' (TwistSeriesSums.vc V b)) ha
 
-theorem val_sub {V : HPlace k F} {f g : F} {a b : k} (ha : HValAt V f a) (hb : HValAt V g b) :
-    HValAt V (f - g) (a - b) := by
-  unfold HValAt at *
-  have e : f - g - algebraMap k F (a - b) = (f - algebraMap k F a) - (g - algebraMap k F b) := by
-    rw [map_sub]; ring
-  rw [e]; exact lt_of_le_of_lt (V.1.valuation.map_sub _ _) (max_lt ha hb)
-
 theorem val_sum {ι : Type} (s : Finset ι) {V : HPlace k F} (f : ι → F) (a : ι → k)
     (h : ∀ i ∈ s, HValAt V (f i) (a i)) : HValAt V (∑ i ∈ s, f i) (∑ i ∈ s, a i) := by
   classical

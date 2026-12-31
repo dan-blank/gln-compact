@@ -111,18 +111,5 @@ theorem partialEval_mul_of_coeff_mem_B (hL1 : L1) {x y : W.K} (hx : ∀ j n, W.C
   rw [Function.comp_apply, discEvalAddHom_apply, co_partialEval W _ j hz, co_partialEval W _ j hz]
   exact ((hL1 r ℂ_[l] S.K S.C.toLr).2.2.1 _ _ j z ((S.C.ft _).2.1.1 (hx j' i)) ((S.C.ft _).2.1.1 (hy j' (n - i))) hz).2
 
-def DiscPointEvalRingHom (hL1 : L1) (j : Fin (r + 1)) {z : ℂ_[l]} (hz : ‖z‖ < 1) : CoeffSubringSeries W.C S.C.B S.C.um.2.2.2 →+* S'.K where
-  toFun x := PT_ev W x.1 j z
-  map_one' := partialEval_one W j hz
-  map_mul' x y := partialEval_mul_of_coeff_mem_B W hL1 x.2 y.2 j hz
-  map_zero' := by
-    have := partialEval_add W 0 0 j hz
-    simp only [add_zero] at this
-    change PT_ev W 0 j z = 0
-    exact (add_eq_left.mp this.symm)
-  map_add' x y := partialEval_add W x.1 y.1 j hz
-
-theorem discPointEvalRingHom_apply (hL1 : L1) (j : Fin (r + 1)) {z : ℂ_[l]} (hz : ‖z‖ < 1) (x : CoeffSubringSeries W.C S.C.B S.C.um.2.2.2) :
-    DiscPointEvalRingHom W hL1 j hz x = PT_ev W x.1 j z := rfl
 end D
 end PadicSections.G.LocalCurveModels

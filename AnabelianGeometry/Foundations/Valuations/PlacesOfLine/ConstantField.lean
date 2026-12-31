@@ -14,8 +14,6 @@ variable {K : Type} [Field K] (p l : ℕ) [Fact p.Prime] (D : Datum K) [CharP D.
 
 abbrev kO : Subfield D.Om := FrobeniusPeriodicSubfield.sub (F := D.Om) p
 
-theorem mem_kO_iff_mem_algebraicConstants {x : D.Om} : x ∈ kO p D ↔ x ∈ algebraicConstants p D := Iff.rfl
-
 omit [CharP D.Om p] in
 theorem e1_zero {e1 : D.Om → RatFuncZModClosure p} (he : IsConstantFieldEmbedding p D e1) : e1 0 = 0 := by
   have h0 : (0 : D.Om) ∈ algebraicConstants p D := ⟨1, le_rfl, by simp [(Fact.out : p.Prime).ne_zero]⟩

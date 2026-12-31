@@ -1,5 +1,8 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.CartierProductFamily.PurelyInseparableField
+import AnabelianGeometry.Foundations.AbelianVarieties.CartierThetaSections.PrincipalGenerator
+import AnabelianGeometry.Foundations.FieldTheory.PBasisExpansion.Reduction
+import AnabelianGeometry.Foundations.Statements.CurvesAndJacobians.Part11
+import AnabelianGeometry.Foundations.Curves.CartierProductFamily.Stabilization
 import AnabelianGeometry.Foundations.AbelianVarieties.CubicThetaCoordinates.FixedField
 import AnabelianGeometry.Foundations.Curves.AutomorphismAction.PushforwardDimension
 import AnabelianGeometry.Foundations.AbelianVarieties.JacobianConstruction.Part04

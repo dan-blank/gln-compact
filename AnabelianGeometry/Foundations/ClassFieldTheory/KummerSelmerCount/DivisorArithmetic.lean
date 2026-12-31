@@ -24,13 +24,6 @@ theorem isDivOf_pow₈ {f : K} {D : B.HDiv ka K} (hf : B.IsDivOf ka K f D) (n : 
   | zero => simpa using (isDivOf_one_zero₂ (ka := ka) (K := K))
   | succ n ih => rw [pow_succ, succ_nsmul]; exact isDivOf_mul₉ ih hf
 
-theorem isDivOf_zpow₄ {f : K} {D : B.HDiv ka K} (hf : B.IsDivOf ka K f D) (m : ℤ) :
-    B.IsDivOf ka K (f ^ m) (m • D) := by
-  rcases Int.eq_nat_or_neg m with ⟨k, rfl | rfl⟩
-  · simpa using isDivOf_pow₈ hf k
-  · rw [zpow_neg, zpow_natCast, neg_smul, natCast_zsmul]
-    exact isDivOf_inv₁₀ (isDivOf_pow₈ hf k)
-
 theorem valuation_algebraMap_const_eq_one₁₁ (V : B.HPlace ka K) {c : ka} (hc : c ≠ 0) :
     V.1.valuation (algebraMap ka K c) = 1 := by
   have h1 : V.1.valuation (algebraMap ka K c) ≤ 1 := (V.1.valuation_le_one_iff _).2 (V.2.1 c)

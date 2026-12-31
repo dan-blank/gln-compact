@@ -68,27 +68,6 @@ theorem poleEx_mul (hF : IsFunField k F) {c : HPlace k F} {i j : ℕ} {f h : F}
   · rw [Finsupp.add_apply, h1.1, h2.1]; push_cast; ring
   · rw [Finsupp.add_apply]; exact add_nonneg (h1.2 V hV) (h2.2 V hV)
 
-theorem exists_poleEx (hF : IsFunField k F) {c : HPlace k F} {n : ℤ} {f : F}
-    (hf : f ∈ LSp (PlaceMultipleDivisor₄ c n)) (h0 : f ≠ 0) (hreg : f ∉ LSp (PlaceMultipleDivisor₄ c (-1))) :
-    ∃ j : ℕ, (j : ℤ) ≤ n ∧ HR.PoleEx c j f := by
-  obtain ⟨-, -, hdiv, -⟩ := PadicSections.V.CBaseT_base k F hF
-  obtain ⟨E, hE⟩ := hdiv f h0
-  have hm := (mem_iff_div hF hE).1 hf
-  simp only [smul_single_apply] at hm
-  have hc := hm c
-  rw [if_pos rfl] at hc
-  have hV : ∀ V, V ≠ c → 0 ≤ E V := fun V hV => by
-    have := hm V; rwa [if_neg (Ne.symm hV), neg_zero] at this
-  have hneg : E c ≤ 0 := by
-    by_contra hpos
-    apply hreg
-    refine (mem_iff_div hF hE).2 fun V => ?_
-    simp only [smul_single_apply]
-    by_cases hcV : c = V
-    · subst hcV; rw [if_pos rfl]; omega
-    · rw [if_neg hcV, neg_zero]; exact hV V (Ne.symm hcV)
-  refine ⟨(-E c).toNat, by omega, (poleEx_iff hF hE).2 ⟨by omega, hV⟩⟩
-
 theorem val_const (V : HPlace k F) {a : k} (ha : a ≠ 0) : V.1.valuation (algebraMap k F a) = 1 := by
   have h1 : V.1.valuation (algebraMap k F a) ≤ 1 := (V.1.valuation_le_one_iff _).2 (V.2.1 a)
   have h2 : V.1.valuation (algebraMap k F a⁻¹) ≤ 1 := (V.1.valuation_le_one_iff _).2 (V.2.1 a⁻¹)

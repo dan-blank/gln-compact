@@ -10,18 +10,6 @@ namespace ConstantExtensionModels
 
 open B FrattiniFrame LabelledGroupData UltralimitFunctionField LevelPointProjections CountableModels
 
-def ConstantExtensionLayersCorrespond : Prop :=
-  ∀ (K L A : Type) [Field K] [Field L] [Algebra K L] [Field A] [Algebra L A] (p l : ℕ),
-    CountableModelHypotheses K L A p l → ∀ (Md : Mod K L A),
-    (∀ E1 : IntermediateField Md.L1 Md.A1, FiniteDimensional Md.L1 E1 →
-      FiniteDimensional L (IntermediateField.adjoin L (Md.jA '' (E1 : Set Md.A1))) ∧
-      Module.finrank L (IntermediateField.adjoin L (Md.jA '' (E1 : Set Md.A1))) =
-        Module.finrank Md.L1 E1) ∧
-    ∀ (T : Set (HPlace Md.k1 Md.L1)) (T' : Set (HPlace K L)), T.Finite → T' = Md.e '' T → ∀ j,
-      ((fun y : twT K L A l T' => (y : A)) '' (FrattiniLayerField K L A l j T' : Set (twT K L A l T'))) =
-        (IntermediateField.adjoin L (Md.jA '' ((fun y : twT Md.k1 Md.L1 Md.A1 l T => (y : Md.A1)) ''
-          (FrattiniLayerField Md.k1 Md.L1 Md.A1 l j T : Set (twT Md.k1 Md.L1 Md.A1 l T)))) : Set A)
-
 def ConstantExtensionRestrictionIso : Prop :=
   ∀ (K L A : Type) [Field K] [Field L] [Algebra K L] [Field A] [Algebra L A] (p l : ℕ),
     CountableModelHypotheses K L A p l → ∀ (Md : Mod K L A) (T : Set (HPlace Md.k1 Md.L1))

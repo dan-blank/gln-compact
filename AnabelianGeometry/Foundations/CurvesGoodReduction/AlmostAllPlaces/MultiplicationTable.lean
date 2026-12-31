@@ -69,14 +69,6 @@ structure DegreeOnePlaceMulTable (L FL : Type u) [Field L] [Field FL] [Algebra L
     f * MulTableEval ((algebraMap L FL).comp (UnitsClosureSubring Z).subtype) x om q =
       MulTableEval ((algebraMap L FL).comp (UnitsClosureSubring Z).subtype) x om p
 
-def MulTableExists : Prop :=
-  ∀ (L : Type u) [Field L] [NumberField L] (FL : Type u) [Field FL] [Algebra L FL],
-    IsFunField L FL → (∃ V : HPlace L FL, V.deg = 1) → ∀ T : Finset FL, (0 : FL) ∉ T →
-      Nonempty (DegreeOnePlaceMulTable L FL T)
-
-def MemAlmostAllValuationRings : Prop :=
-  ∀ (L : Type u) [Field L] [NumberField L] (z : L), {O : ValuationSubring L | z ∉ O}.Finite
-
 def ResidueFieldIsAlgClosed₂ : Prop :=
   ∀ (E : Type u) [Field E] [IsAlgClosed E] (O : ValuationSubring E),
     IsAlgClosed (IsLocalRing.ResidueField O)
@@ -126,21 +118,6 @@ def GaussValuationUniqueExtension : Prop :=
     (x : F), G.NoDefectBy x → ∀ B : ValuationSubring F, (∀ e : E, algebraMap E F e ∈ B ↔ e ∈ O) →
     (∀ p : Polynomial O, (∃ i, IsUnit (p.coeff i)) →
       B.valuation (p.eval₂ ((algebraMap E F).comp (algebraMap O E)) x) = 1) → B = G.A
-
-def GaussValuationOfTranscendentalRed : Prop :=
-  ∀ (L : Type u) [Field L] (FL : Type u) [Field FL] [Algebra L FL] (E : Type u) [Field E]
-    [Algebra L E] (F : Type u) [Field F] [Algebra E F] [Algebra FL F],
-    (∀ e : L, algebraMap FL F (algebraMap L FL e) = algebraMap E F (algebraMap L E e)) →
-    ∀ (O : ValuationSubring E) (Fb : Type u) [Field Fb] [Algebra (IsLocalRing.ResidueField O) Fb]
-      (G : GoodRed E O F Fb) (x : FL), algebraMap FL F x ∈ G.A →
-    Transcendental (IsLocalRing.ResidueField O) (G.red (algebraMap FL F x)) →
-    (∀ e : O, ∃ p : Polynomial (O.comap (algebraMap L E)), p.Monic ∧
-      O.valuation (p.eval₂ ((algebraMap L E).comp (algebraMap (O.comap (algebraMap L E)) L))
-        (e : E)) < 1) →
-    ∀ B : ValuationSubring F, (∀ e : E, algebraMap E F e ∈ B ↔ e ∈ O) →
-      (∀ f : FL, algebraMap FL F f ∈ B ↔ algebraMap FL F f ∈ G.A) →
-      ∀ p : Polynomial O, (∃ i, IsUnit (p.coeff i)) →
-        B.valuation (p.eval₂ ((algebraMap E F).comp (algebraMap O E)) (algebraMap FL F x)) = 1
 
 end V
 end PadicSections

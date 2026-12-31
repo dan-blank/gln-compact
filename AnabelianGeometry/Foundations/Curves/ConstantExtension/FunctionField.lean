@@ -103,30 +103,4 @@ end
 end G
 end PadicSections
 
-namespace PadicSections
-namespace G
-
-open B
-
-theorem global_towHyp (hG : ConstExtGenusGe) (hP : ConstExtPlacesCard) (p l : ℕ) (ka K : Type) [Field ka]
-    [Finite ka] [Field K] [Algebra ka K] (S : Finset (HPlace ka K)) (g : ℤ) (hp : p.Prime)
-    (hl : l.Prime) (hlp : l ≠ p) (hc : CharP ka p) (hK : IsFunField ka K) (hg : IsGenus ka K g)
-    (hS : 0 < 2 * g - 2 + hcDegS S) :
-    letI := constantExtensionAlgebra ka K
-    twTowHyp (closureConstantSubfield ka K) (ConstantFieldCompositum₃ ka K) (AlgebraicClosure K) l (constantExtensionPlacesOver ka K S) := by
-  letI := constantExtensionAlgebra ka K
-  have hcA : CharP (AlgebraicClosure K) p :=
-    charP_of_injective_algebraMap (algebraMap ka (AlgebraicClosure K)).injective p
-  have hl0 : (l : closureConstantSubfield ka K) ≠ 0 := by
-    intro h
-    have h1 : (l : AlgebraicClosure K) = 0 := by
-      rw [← map_natCast (closureConstantSubfield ka K).subtype l, h, map_zero]
-    have h2 := (CharP.cast_eq_zero_iff (AlgebraicClosure K) p l).1 h1
-    exact hlp ((Nat.prime_dvd_prime_iff_eq hp hl).1 h2).symm
-  exact ⟨isAlgClosed_closureConstantSubfield ka K, closureConstantSubfield_isAlgebraicOverFiniteField ka K, constantExtension_isFunField ka K hK, inferInstance,
-    Algebra.IsAlgebraic.tower_top (K := K) (ConstantFieldCompositum₃ ka K), hl, hl0, global_hypS hG hP ka K S g hK hg hS⟩
-
-end G
-end PadicSections
-
 end

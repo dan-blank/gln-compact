@@ -41,29 +41,5 @@ theorem trace_eq_trace_restrict_add_trace_mapQ (T : V →ₗ[K] V) (W : Submodul
     _ = _ := by rw [LinearMap.trace_comp_comm' r (T ∘ₗ W.subtype),
           LinearMap.trace_comp_comm' W.mkQ (T ∘ₗ s), h1, h2]
 
-theorem trace_eq_trace_restrict_of_chain (T : V →ₗ[K] V) (S : Submodule K V) (hS : ∀ x ∈ S, T x ∈ S)
-    (W : ℕ → Submodule K V) (n : ℕ) (h0 : W 0 = ⊤) (hn : W n = S)
-    (hl : ∀ i < n, ∀ x ∈ W i, T x ∈ W (i + 1)) :
-    LinearMap.trace K V T = LinearMap.trace K S (T.restrict hS) := by
-  rw [trace_eq_trace_restrict_add_trace_mapQ T S hS]
-  have hpow : ∀ i ≤ n, ∀ x : V, (T ^ i) x ∈ W i := by
-    intro i
-    induction i with
-    | zero => intro _ x; simp [h0]
-    | succ i ih =>
-      intro hi x
-      rw [pow_succ', Module.End.mul_apply]
-      exact hl i (by omega) _ (ih (by omega) x)
-  have hnil : IsNilpotent (S.mapQ S T hS) := by
-    refine ⟨n, ?_⟩
-    rw [← Submodule.mapQ_pow]
-    apply Submodule.linearMap_qext
-    ext x
-    simp only [LinearMap.comp_apply, Submodule.mkQ_apply, Submodule.mapQ_apply,
-      LinearMap.zero_comp, LinearMap.zero_apply]
-    rw [Submodule.Quotient.mk_eq_zero, ← hn]
-    exact hpow n le_rfl x
-  rw [(LinearMap.isNilpotent_trace_of_isNilpotent hnil).eq_zero, add_zero]
-
 end G
 end PadicSections

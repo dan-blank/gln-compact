@@ -29,14 +29,6 @@ theorem null_eq (e : ∀ i, R i ≃+* R i) :
 def upMap (e : ∀ i, R i ≃+* R i) : UltralimitFunctionField.UP U R ≃+* UltralimitFunctionField.UP U R :=
   Ideal.quotientEquiv _ _ (RingEquiv.piCongrRight e) (null_eq e)
 
-theorem upMap_mk (e : ∀ i, R i ≃+* R i) (f : ∀ i, R i) :
-    upMap (U := U) e (UltralimitFunctionField.mk U f) = UltralimitFunctionField.mk U fun i => e i (f i) := rfl
-
-theorem upMap_symm_mk (e : ∀ i, R i ≃+* R i) (f : ∀ i, R i) :
-    (upMap (U := U) e).symm (UltralimitFunctionField.mk U f) = UltralimitFunctionField.mk U fun i => (e i).symm (f i) := by
-  rw [RingEquiv.symm_apply_eq, upMap_mk]
-  congr 1; funext i; exact ((e i).apply_symm_apply (f i)).symm
-
 end
 end UltraproductAutomorphism
 end LabelledCurveModuli

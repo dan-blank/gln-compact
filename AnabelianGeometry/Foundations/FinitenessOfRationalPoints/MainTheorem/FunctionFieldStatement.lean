@@ -64,19 +64,6 @@ def IsFunField : Prop :=
     (∃ x : F, Transcendental K x ∧ Algebra.IsAlgebraic (IntermediateField.adjoin K {x}) F) ∧
     ∀ a : F, IsAlgebraic K a → a ∈ Set.range (algebraMap K F)
 
-theorem genusGeTwo_iff {g : ℤ} (hg : IsGenus K F g) : GenusGeTwo K F ↔ 2 ≤ g := by
-  constructor
-  · rintro ⟨D, -, hD⟩
-    have := (hg.1 D).2
-    omega
-  · intro h2
-    obtain ⟨D, hD⟩ := hg.2
-    exact ⟨D, (hg.1 D).1, by omega⟩
-
 end B
-
-def FunctionFieldFinitelyManyPoints : Prop :=
-  ∀ (K F : Type u) [Field K] [NumberField K] [Field F] [Algebra K F], B.IsFunField K F →
-    B.GenusGeTwo K F → {V : B.HPlace K F | V.deg = 1}.Finite
 
 end PadicSections

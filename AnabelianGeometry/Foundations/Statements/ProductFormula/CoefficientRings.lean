@@ -108,13 +108,8 @@ def GeometricCocycles₂ {l : ℕ} [Fact l.Prime] (p : ℕ) {K : Type} [Field K]
 def TM : Prop := ∀ (l p : ℕ) [Fact l.Prime] (ka K : Type) [Field ka] [Field K] [Algebra ka K], IsFunctionFieldCharPrimeToEll l p ka K → ∀ (H : Subgroup (GK K)) Z d (f : MatrixValuedFunction (GK K) (PadicAlgClosure₃ l) d), IsOpenGaloisSubgroup₂ H → Z.Finite → (∃ V ∈ Z, V ≠ ⊤) → IsEllAdicRepUnramifiedOff H Z f → Module.Finite (PadicAlgClosure₃ l) (GeometricCocycles₂ p H Z f) ∧
   ∀ F ∈ H, ∀ n r : ℕ, 1 ≤ n → (∀ x ∈ kSet (K := K) p, F x = x ^ p ^ n) → Nat.card {x // x ∈ kSet (K := K) p ∧ ∀ g ∈ H, g x = x} = p ^ r → ∃ T : GeometricCocycles₂ p H Z f →ₗ[PadicAlgClosure₃ l] GeometricCocycles₂ p H Z f,
     (∀ z g, (T z).1 g = (du f F).mulVec (z.1 (F⁻¹ * g * F))) ∧ sn p H Z (fun g => (f g).trace) n = r * (p : PadicAlgClosure₃ l) ^ n * ((du f F).trace - LinearMap.trace _ _ T)
-def RecOf : Prop := FunctionFieldLFunctionRoots.GaloisCharacterReciprocity → FunctionFieldLFunctionRoots₂.RayClassCharLiftsToIdeles → PrimePowerCharacterReciprocity → Rec
 def BrauerMonomialityImplication : Prop := GreenBrauerCharacters.BrauerInductionNilpotent → Monomiality → B1
-def RankOneTwistImplication : Prop := Rec → FunctionFieldLFunctionRoots₂.HeckeReciprocalRoots → E1 → E2 → FieldOfCoverExists → TameCoverNormBound → DifferentInCovers → RamificationBound₃ → A0 → G5 → R1
-def CurveTraceFormulaImplication₂ : Prop := CurveTraceFormula.Stmt → E1 → FieldOfCoverExists → RepresentationOffPlacesProperty → TM
 def TraceFormulaImplication : Prop := E1 → RepresentationOffPlacesProperty → TM → CuspInertiaGeneratorsBasis → LFunctionRationality
 def UniversalTopTermImplication : Prop := TM → GeometricProEllGroup → E1 → E2 → DworkTheory.GroupRingSeriesDetEqOne → UniversalTopTermExists
 def DeterminantCongruenceImplication : Prop := GeometricProEllGroup → UniversalTopTermExists → UnramifiedRingWithRootsOfUnity → E1 → E2 → GroupRingUnramifiedFrobenius.GroupRingUnitsOnProduct → CoefficientRingFourthCondition
-def DualClassImplication : Prop := E1 → RepresentationOffPlacesProperty → D1 → D2 → LFunctionDuality
-def ProductFormulaImplication : Prop := E1 → E2 → RepresentationOffPlacesProperty → PrimePowerCharacterReciprocity → ArtinSchreierExistence → LFunctionRationality → LFunctionDuality → R1 → CoefficientRingFirstCondition → CoefficientRingSecondCondition → CoefficientRingThirdCondition → CoefficientRingFourthCondition → ProductFormulaForAll
 end PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory

@@ -72,12 +72,6 @@ theorem genus : IsGenus k (Lc k) ((1 : ℕ) : ℤ) := by
   subst h1
   exact hg
 
-theorem ncard_over : {W : HPlace k (Lc k) | twOverS k (RatFunc k) (S3 k) (Lc k) W.1}.ncard = 3 := by
-  have h := (hur k h3).2.2
-  rw [filt_card, S3_card] at h
-  push_cast at h
-  omega
-
 end ExG1CurveB
 end G
 end PadicSections

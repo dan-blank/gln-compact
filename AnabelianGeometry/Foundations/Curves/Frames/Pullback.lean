@@ -42,10 +42,6 @@ theorem isQuadraticUnitsFunction_comp_monoidHom {M : Type} [AddCommGroup M] {Q :
   simp only [← map_mul]
   rw [hQ x a b c]
 
-theorem map_frameSign (Φ : C.Frm) (Z : C.Dv) (V : C.CurvePlace₂) (σ : Ω ≃+* Ω) : σ (Cv.sg Φ Z V) = Cv.sg Φ Z V := by
-  unfold Cv.sg
-  rw [map_zpow₀, map_neg, map_one]
-
 end FramePullback₂
 
 end PadicSections.G.ThetaVarieties

@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.AbelianVarieties.FamilyOfTwoForms.ScalingStatement
+import AnabelianGeometry.Foundations.Statements.CurvesAndJacobians.BicanonicalFunctionals
+import AnabelianGeometry.Foundations.Statements.CurvesAndJacobians.Part09
 
 namespace PadicSections.G.Mv
 
@@ -77,25 +78,5 @@ theorem IntegerMultipleMorphism.morphism_zsmul {p h : ℕ} {T : ThetaVarietyData
     exact (hT.o8 s hs).1 _ (T.Λ.neg_mem hrel)
 
 end Z
-
-theorem IntegerMultipleMorphism.st5_of_ss_of_famU (hSS : CurveJacobianStatementD) (hF : IntegerMultipleMorphismFamily.ExistsScaledTwoFormFamily) : BicanonicalAuxiliaryD := by
-  intro p K k Ω _ _ _ _ _ _ _ hp hU h T hT h8 hCz C hC hNH Δ π hM hO hFi C' hC' hNH' Δ' π' hM' hO' hFi'
-    ks ks' hk hk' hOr hPr ⟨hOn, hFnt⟩
-  obtain ⟨m, hm, U, hFam, a, D, hG, hK, hNl, hSt⟩ :=
-    hF p K k Ω hp hU h T hT h8 hCz C hC hNH Δ π hM hO hFi C' hC' hNH' Δ' π' hM' hO' hFi' ks ks' hk hk' hOr hPr
-  have hOnm : SumMapGenericallyInjective C' C (k0 K k Ω) T (fun V => m • π' V) (fun V => m • π V) := by
-    intro n hn P₁ V₁ P₂ V₂ hG2 he
-    refine hOn (n * m) (mul_ne_zero hn hm) P₁ V₁ P₂ V₂ hG2 ?_
-    simpa only [← smul_add, mul_smul] using he
-  have hFm : HasFiniteMultipleSumFibres C' C T (fun V => m • π' V) (fun V => m • π V) := by
-    intro n hn x
-    have := hFnt (n * m) (mul_ne_zero hn hm) x
-    simpa only [← smul_add, mul_smul] using this
-  have hD := hSS p K k Ω hp hU h T hT h8 hCz C' C hC'.1 hC.1 Δ' Δ _ _
-    (IntegerMultipleMorphism.morphism_zsmul hT m hM') (IntegerMultipleMorphism.morphism_zsmul hT m hM) U hOnm hFm hFam
-  rcases hD a D hG hK with h1 | h1
-  · exact hNl h1
-  · exact hSt h1
-
 
 end PadicSections.G.Mv

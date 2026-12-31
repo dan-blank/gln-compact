@@ -108,19 +108,9 @@ end
 def PI : Prop := ∀ (W : Subgroup (HE.GK ℚ)) (S : Set (ValuationSubring ℚ)) (r : W →* GL (Fin 2) (PadicAlgCl 2)),
   IsEisensteinTraceRep 2 W S r → ∃ (W' : Subgroup (HE.GK ℚ)) (_ : NumberField (Fx W')), RealQuadraticChain W W' ∧ IsProModularOver 2 W W' r
 
-def TwoAdicRepProperty : Prop := ∀ (j : Qb →+* PadicAlgCl 2) (W : Subgroup (HE.GK ℚ)) (S : Set (ValuationSubring ℚ))
-  (r : W →* GL (Fin 2) (PadicAlgCl 2)) (w c : ℕ), IsEisensteinTraceRep 2 W S r → HasIntegralTraceBounds 2 j W S r w (fun q => (q : ℝ) ^ c) →
-  ∃ (W' : Subgroup (HE.GK ℚ)) (_ : NumberField (Fx W')), RealQuadraticChain W W' ∧ 2 ≤ Module.finrank ℚ (Fx W') ∧ IsModularOfWeight₂ 2 j W W' r w
-
 def M2 : Prop := ∀ (j : Qb →+* PadicAlgCl 2) (W : Subgroup (HE.GK ℚ)) (S : Set (ValuationSubring ℚ))
   (r : W →* GL (Fin 2) (PadicAlgCl 2)), IsEisensteinTraceRep 2 W S r → HasIntegralTraceBounds 2 j W S r 1 (fun q => 2 * Real.sqrt q) →
   ∃ (W' : Subgroup (HE.GK ℚ)) (_ : NumberField (Fx W')), RealQuadraticChain W W' ∧ 2 ≤ Module.finrank ℚ (Fx W') ∧ HasAssociatedEigensystem 2 j W W' r
-
-def IntegralTwoAdicRepProperty : Prop := ∀ (j : Qb →+* PadicAlgCl 2) (W : Subgroup (HE.GK ℚ)) (S : Set (ValuationSubring ℚ))
-  (r : W →* GL (Fin 2) ℤ_[2]), NP W S r →
-  let r' : W →* GL (Fin 2) (PadicAlgCl 2) := (Matrix.GeneralLinearGroup.map
-    ((algebraMap ℚ_[2] (PadicAlgCl 2)).comp PadicInt.Coe.ringHom)).comp r
-  ∃ S' : Set (ValuationSubring ℚ), IsEisensteinTraceRep 2 W S' r' ∧ HasIntegralTraceBounds 2 j W S' r' 1 (fun q => 2 * Real.sqrt q)
 
 end PadicProModularity
 end G

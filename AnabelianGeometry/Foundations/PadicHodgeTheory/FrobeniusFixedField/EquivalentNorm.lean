@@ -15,8 +15,6 @@ instance instN (R : Type) [CommRing R] (ν : RingNorm R) : NormedCommRing (Syn R
 
 def toS {R : Type} [CommRing R] (ν : RingNorm R) : R ≃+* Syn R ν := RingEquiv.refl R
 
-theorem norm_toS {R : Type} [CommRing R] (ν : RingNorm R) (x : R) : ‖toS ν x‖ = ν x := rfl
-
 variable {R : Type} [NormedCommRing R]
 
 theorem cont (ν : RingNorm R) (c : ℝ) (hc : 0 < c) (h1 : ∀ y, c * ‖y‖ ≤ ν y) (h2 : ∀ y, ν y ≤ ‖y‖) :

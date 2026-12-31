@@ -40,7 +40,6 @@ def tw (R : Sys C l S) {n : ℕ} (hn : 1 ≤ n) (hd : R.c ∣ n) (χ : Chr C l S
   unr s hs hb g hg := Units.ext (by
     show χ.θ g • (R.ρ _).val = 1
     rw [χ.unr s hs hb g hg, R.unr s hs hb _ hg]; simp)
-theorem tw_val (R : Sys C l S) {n : ℕ} (hn : 1 ≤ n) (hd : R.c ∣ n) (χ : Chr C l S n) (g : ConstantExtensionFixingSubgroup C n) : ((tw R hn hd χ).ρ g).val = χ.θ g • (R.ρ ⟨g, gc_le hd g.2⟩).val := rfl
 theorem Chr.ne {n : ℕ} (χ : Chr C l S n) (g) : χ.θ g ≠ 0 := (χ.θ.toHomUnits g).ne_zero
 theorem roots_smul {E : Type} [Field E] [IsAlgClosed E] [CharZero E] {d : ℕ} (M : GL (Fin d) E) {c : E} (hc : c ≠ 0) : (c • M.val).charpoly.roots = M.val.charpoly.roots.map (c * ·) := by
   refine (localSystem_roots_holds E _ _ (zero_notMem (N := c⁻¹ • M⁻¹.val) (by simp [smul_smul, hc])) (by simpa [hc] using zero_notMem M.mul_inv)).2 1 fun n hn => ?_

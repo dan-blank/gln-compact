@@ -81,24 +81,4 @@ def FoxMatrixLiftData.W (D : FoxMatrixLiftData l g G G₀) (t : Tor l (T0 l g)) 
 def FoxMatrixLiftData.B (D : FoxMatrixLiftData l g G G₀) (t b c : Tor l (T0 l g)) := Representation.linHom ((D.W b).tprod (D.W c)) ((D.W t).tprod (D.W (b * c)))
 def FoxMatrixLiftData.HasFoxDeterminantValue (D : FoxMatrixLiftData l g G G₀) (γ : G) (y : T0 l g) : Prop := ∀ t, (D.a γ t).det = D.v γ t * t.1 y
 def FoxMatrixLiftData.K1 (D : FoxMatrixLiftData l g G G₀) : Prop := ∃ γ ∈ D.FoxRepresentationKernel, ¬ D.HasFoxDeterminantValue γ 0
-def FoxMatrixLiftData.StableSubmoduleDichotomy (D : FoxMatrixLiftData l g G G₀) (t : Tor l (T0 l g)) : Prop := t ≠ 1 ∧ ∀ N : Submodule (Kb l) (J g → Kb l), ct t ∈ N →
-  (∀ γ ∈ D.FoxRepresentationKernel, ∀ m ∈ N, D.a γ t *ᵥ m ∈ N) → N ≤ DotProductKernel t ∨ N = ⊤
-def RootOfUnityValueProperty : Prop := ∀ (l : ℕ) [Fact l.Prime] (g : ℕ), 3 ≤ g → ∀ (G G₀ : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
-    [Group G₀] [TopologicalSpace G₀] [IsTopologicalGroup G₀] [T2Space G₀] (D : FoxMatrixLiftData l g G G₀), D.X → ∀ γ ∈ D.FoxRepresentationKernel, ∃ y, D.HasFoxDeterminantValue γ y
-def FunctionalEquationAuxiliary : Prop := ∀ (l : ℕ) [Fact l.Prime] (g : ℕ), 3 ≤ g → ∀ (G G₀ : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
-    [Group G₀] [TopologicalSpace G₀] [IsTopologicalGroup G₀] [T2Space G₀] (D : FoxMatrixLiftData l g G G₀), D.K1 → ∃ f ∈ BoundedTorsionFunctionAlgebra l (T0 l g), f ≠ 0 ∧ ∀ t, f t ≠ 0 → D.StableSubmoduleDichotomy t
-def CosetProjectionsInjectiveOrZero : Prop := ∀ (l : ℕ) [Fact l.Prime] (g : ℕ), 3 ≤ g → ∀ (G G₀ : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
-    [Group G₀] [TopologicalSpace G₀] [IsTopologicalGroup G₀] [T2Space G₀] (D : FoxMatrixLiftData l g G G₀), D.X → D.K1 → ∀ (ι : Type) [Fintype ι] [DecidableEq ι] H r (φ : Fin 3 → (T0 l g →+ (ι → ℤ_[l]))) (ψ : Fin 3 → Tor l (T0 l g)),
-  (∀ i, IsStableCosetProjection D H r (φ i) (ψ i)) → Function.Injective (φ 0) → (∀ χ ∈ [φ 1, φ 2, φ 1 + φ 2], Function.Injective χ ∨ χ = 0) →
-  ∃ f ∈ BoundedTorsionFunctionAlgebra l (ι → ℤ_[l]), f ≠ 0 ∧ ∀ s, f s ≠ 0 → Good (D.B (pb (φ 0) (ψ 0) s) (pb (φ 1) (ψ 1) s) (pb (φ 2) (ψ 2) s))
-def AuxiliaryStatementTwentyThree : Prop := ∀ (l : ℕ) [Fact l.Prime] (g : ℕ), 3 ≤ g → ∀ (G G₀ : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
-    [Group G₀] [TopologicalSpace G₀] [IsTopologicalGroup G₀] [T2Space G₀] (D : FoxMatrixLiftData l g G G₀), D.X → D.K1 → ∀ n : ℕ, ∃ t : Tor l (T0 l g), t ^ l ^ n ≠ 1 ∧ D.StableSubmoduleDichotomy t ∧ ∀ b c : ℕ, Good (D.B t (t ^ b) (t ^ c))
-def FunctionalEquationSecondStep : Prop := ∀ (l : ℕ) [Fact l.Prime] (g : ℕ), 3 ≤ g → ∀ (G G₀ : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
-    [Group G₀] [TopologicalSpace G₀] [IsTopologicalGroup G₀] [T2Space G₀] (D : FoxMatrixLiftData l g G G₀), (∀ t ≠ 1, ∃ m, m ∉ Submodule.span (Kb l) {ct t} ∧ ∀ γ ∈ D.FoxRepresentationKernel, D.a γ t *ᵥ m - m ∈ Submodule.span (Kb l) {ct t}) →
-  ∀ t (γ : D.FoxRepresentationKernel), D.W t γ = 1
-def FunctionalEquationFifthReduction : Prop := StableLineOverOriginProperty → AuxiliaryStatementTwenty → RootOfUnityValueProperty → AugmentationIdealRepresentationProperty → ReplicaNilpotenceCriterion → SemilinearMatrixActionProperty → CosetProjectionsInjectiveOrZero
-def FunctionalEquationAuxOfStableLine : Prop := StableLineOverOriginProperty → InvariantQuotientProperty → AugmentationIdealRepresentationProperty → FunctionalEquationAuxiliary
-def BdOf : Prop := LatticeBoundedFunctionFourthProperty → LatticeBoundedFunctionThirdProperty → FunctionalEquationAuxiliary → CosetProjectionsInjectiveOrZero → AuxiliaryStatementTwentyThree
-def FunctionalEquationSecondStepReduction : Prop := StableLineOverOriginProperty → InvariantQuotientProperty → FunctionalEquationSecondStep
-
 end PadicSections.G.Kal

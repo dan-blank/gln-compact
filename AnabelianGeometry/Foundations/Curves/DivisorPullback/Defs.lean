@@ -28,9 +28,6 @@ def IsDivisorPullback (z : F →ₐ[k] K₁) (D : HDiv k F) (D' : HDiv k K₁) :
       P.1.valuation (z t) ^ (D V) = P.1.valuation T ^ (D' P)) ∧
     ((∀ V : HPlace k F, ¬ VBelow z P V) → D' P = 0)
 
-def VValAt (P : HPlace k K₁) (c : K₁) (a : k) : Prop :=
-  P.1.valuation (c - algebraMap k K₁ a) < 1
-
 end G
 end PadicSections
 

@@ -28,19 +28,4 @@ theorem basis_in {Ω F : Type} [Field Ω] [AddCommGroup F] [Module Ω F] (W : Su
 
 end BasisFromSpanningSet
 
-def ExistsBasePointFreeFamily : Prop :=
-  ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
-    [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModelWithThetaCharacteristic →
-  ∀ T : ThetaVarietyData K Ω, C.IsJacobianOf (k0 K k Ω) T → T.IsThetaVariety p k C.g → ∀ a : T.M, T.Gen C.g (k0 K k Ω) a →
-  ∀ (l : Ω →ₗ[↥(k0 K k Ω ⊔ T.fl (p • a))] ↥(k0 K k Ω ⊔ T.fl (p • a))) (N : ℕ) (Bt : Fin N → Fin p → T.M) (X₀ : T.M) (r : Fin N → Ω),
-    T8d T p (k0 K k Ω) a Bt X₀ r → (∀ i, l (r i) = 0) →
-  ∀ (Φ : C.Frm) (d : C.Dv → Ω) (e : ↥(B.DegreeZeroDivisors Ω C.F) →+ Additive Ωˣ) (i : T.M ≃+ ↥(B.DegreeZeroDivisors Ω C.F)),
-    C.IsJacobianData (k0 K k Ω) T Φ d e i →
-  ∀ (L : IntermediateField K Ω), IsAlgClosedFiniteTrdeg L → (k0 K k Ω ⊔ T.fl (p • a)) ≤ L → (k0 K k Ω ⊔ IntermediateField.adjoin K {x : Ω | ∃ c ∈ T.fl a, x = c ^ p}) ≤ L →
-    (∀ x ∈ L, IsAlgebraic ↥(k0 K k Ω ⊔ T.fl (p • a)) x) → ∀ P : Fin C.g → C.CurvePlace₂, C.IsIndependentGenericPoints L P → ∀ Δ : CoordinateDerivation₂ C,
-    ∀ (ao : T.M) (γ : C.F) (Y : C.Dv), ao - a ∈ T.Λ ∧ γ ≠ 0 ∧ B.IsDivOf Ω C.F γ (p • (i ao : C.Dv) - Y) ∧ Y ∈ RationallySpannedDivisors C (k0 K k Ω ⊔ T.fl (p • a)) ∧ γ ∈ C.FunctionSubfieldOver L →
-    ∃ (M : ℤ) (m : ℕ) (s : Fin m → C.F),
-      (∀ ν, s ν ∈ B.LSp (C.nInf (p * M) + Y) ∧ s ν ∈ C.FunctionSubfieldOver (k0 K k Ω ⊔ T.fl (p • a))) ∧
-      ∀ V : C.CurvePlace₂, ∃ ν, s ν ∉ B.LSp (C.nInf (p * M) + Y - C.pnt V)
-
 end PadicSections.G.Mv

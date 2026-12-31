@@ -117,14 +117,6 @@ def GaloisActionSecondClause : Prop :=
     [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModelWithThetaCharacteristic →
   ∀ (Φ : C.Frm) (d : C.Dv → Ω), C.IsRationalFrame (k0 K k Ω) Φ → Cv.IsThetaDeterminant Φ d → ∃ η, C.EvC d η
 
-def JsE : Prop :=
-  ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
-    [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModel →
-  ∀ (L : IntermediateField K Ω) (E : C.Dv) (N : ℕ), IsSepClosed L →
-    2 * (C.g : ℤ) + 1 ≤ (C.nInf N - E).deg →
-    B.LSp (C.nInf N - E) = Submodule.span Ω ((B.LSp (C.nInf N - E) : Set C.F) ∩ C.FunctionSubfieldOver L) →
-    ∃ y ∈ B.Prin Ω C.F, ∀ V ∈ (E + y).support, C.IsRationalPointOver L V
-
 def J7a : Prop :=
   ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
     [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModelWithThetaCharacteristic →

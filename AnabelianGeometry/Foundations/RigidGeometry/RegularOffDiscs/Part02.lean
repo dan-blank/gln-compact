@@ -115,13 +115,4 @@ def DatumOfEchelon (X : DiscExpansionDatum M k τ r) (Γ : Finset (PolarIndex r)
 
 end D1KrG
 
-theorem existsGapPolarDatum_isAwayFromConstantTerms (hE : EchelonDatumExists) (hM : ExpansionMultiplicative) (hR : ResidueSumVanishes) (hS : EchelonSpanning) (hA : AlgebraicityOfEchelonSum) : ExistsGapPolarDatum := by
-  intro l _ Ω κ F _ _ _ _ b M k τ _ hG
-  refine ⟨k, fun k' _ r X => ?_⟩
-  obtain ⟨Γ, fn, h⟩ := hE l Ω κ F b M k' τ hG r X
-  exact ⟨DatumOfEchelon X Γ fn h (fun p p' => hM l Ω κ F b M k' τ hG r X _ _ (h.2.2.2.2.2.2 p) (h.2.2.2.2.2.2 p'))
-    (fun p p' => hR l Ω κ F b M k' τ hG r X _ _ (h.1 p) (h.1 p') (h.2.2.2.2.2.2 p) (h.2.2.2.2.2.2 p'))
-    (hS l Ω κ F b M k' τ hG r X Γ fn h), fn, fun p => rfl,
-    fun a => ⟨hA l Ω κ F b M k' τ hG r X Γ fn h a, hS l Ω κ F b M k' τ hG r X Γ fn h a⟩⟩
-
 end PadicSections.G.LocalCurveModels

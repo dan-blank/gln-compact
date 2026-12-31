@@ -64,26 +64,7 @@ private theorem le_w (w : ValuationSubring K) (hw : w ≠ ⊤) :
   rw [← w.valuation_le_one_iff, map_mul, map_inv₀, e1, inv_one, mul_one, w.valuation_le_one_iff]
   exact int_mem w a
 
-private theorem fin_at (v : HeightOneSpectrum (𝓞 K)) :
-    Finite (IsLocalRing.ResidueField (HeightOneSpectrum.valuationSubringAtPrime K v)) := by
-  have : v.asIdeal.IsMaximal := v.isMaximal
-  show Finite (_ ⧸ IsLocalRing.maximalIdeal _)
-  exact Finite.of_equiv _ (IsLocalization.AtPrime.equivQuotMaximalIdeal v.asIdeal
-    (HeightOneSpectrum.valuationSubringAtPrime K v)).toEquiv
-
-theorem fin_res (w : ValuationSubring K) (hw : w ≠ ⊤) : Finite (IsLocalRing.ResidueField w) := by
-  have h := ValuationSubring.eq_of_le_of_ne_top (hle := le_w w hw) (hTop := hw)
-  rw [← h]
-  exact fin_at _
-
 end ValuationSubringLocalisation
-
-theorem nrm_holds₄ : Nf0Nrm := by
-  intro K _ _ u hu
-  have hb : HE.below u ≠ ⊤ := comap_algebraMap_ne_top₂ hu
-  have := ValuationSubringLocalisation.fin_res (HE.below u) hb
-  show 2 ≤ Nat.card (IsLocalRing.ResidueField (HE.below u))
-  exact Finite.one_lt_card
 
 end G
 end PadicSections

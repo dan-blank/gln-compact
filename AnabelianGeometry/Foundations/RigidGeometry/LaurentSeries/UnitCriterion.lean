@@ -43,8 +43,6 @@ def CoeffSubringLaurentRing : Lr r T (CoeffSubringSeries C T hT) where
     change C.co (C.c s) j i = ((if i = 0 then s else 0 : T) : S)
     rw [C.cs]; split_ifs <;> rfl
 
-theorem coe_co_coeffSubringLaurentRing (x : CoeffSubringSeries C T hT) (j : Fin (r + 1)) (n : ℤ) : ((CoeffSubringLaurentRing C T hT).co x j n : S) = C.co x.1 j n := rfl
-
 theorem exists_inv_mem_coeffSubringSeries {z : K} (hz : z ∈ CoeffSubringSeries C T hT) (N : Fin (r + 1) → ℤ) (ρ' : ℝ) (hρ0 : 0 ≤ ρ') (hρ1 : ρ' < 1)
     (h0 : ∀ j, ∃ v ∈ T, C.co z j (N j) * v = 1 ∧ ‖v‖ ≤ 1) (h1 : ∀ j i, ‖C.co z j i‖ ≤ 1)
     (h2 : ∀ j i, i < N j → ‖C.co z j i‖ ≤ ρ') : ∃ y ∈ CoeffSubringSeries C T hT, z * y = 1 ∧ ‖y‖ ≤ 1 := by

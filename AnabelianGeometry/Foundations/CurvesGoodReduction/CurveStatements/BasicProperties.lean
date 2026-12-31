@@ -1,5 +1,7 @@
 import Mathlib
-import AnabelianGeometry.Foundations.CurvesGoodReduction.CurveStatements.Implications
+import AnabelianGeometry.Foundations.CurvesGoodReduction.CurveStatements.ClassicalTheorems
+import AnabelianGeometry.Foundations.CurvesGoodReduction.CurveStatements.DivisorClasses
+import AnabelianGeometry.Foundations.CurvesGoodReduction.WeilPairing.Statements
 
 universe u
 
@@ -18,14 +20,10 @@ def PrincipalDegreeZeroOfBaseFacts : Prop := CurveBasicProperties.{u} → Rieman
 
 def HolomorphicFormsDimOfBasic : Prop := CurveBasicProperties.{u} → RiemannRochCanonical₂.{u} → HolomorphicFormsDimEqGenus.{u}
 
-def NoVectorFieldOfBaseFacts : Prop := CurveBasicProperties.{u} → RiemannRochCanonical₂.{u} → NoRegularVectorField.{u}
-
 def MovingLemmaOfRiemannRoch : Prop := CurveBasicProperties.{u} → RiemannRochAlgClosed.{u} → DivisorMovingLemma₂.{u}
 
 def WeilPairingExistsOfReciprocity : Prop :=
   CurveBasicProperties.{u} → WeilReciprocity₂.{u} → DivisorMovingLemma₂.{u} → PrincipalDivisorDegreeZero₄.{u} → WeilPairingExists₂.{u}
-
-def WeilPairingGaloisOfReciprocity : Prop := CurveBasicProperties.{u} → WeilReciprocity₂.{u} → DivisorMovingLemma₂.{u} → WeilPairingGaloisFormula.{u}
 
 def WeilPairingLevelOfReciprocity : Prop := CurveBasicProperties.{u} → WeilReciprocity₂.{u} → DivisorMovingLemma₂.{u} → WeilPairingLevelCompat.{u}
 

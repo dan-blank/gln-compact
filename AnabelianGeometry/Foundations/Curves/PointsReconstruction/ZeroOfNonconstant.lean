@@ -22,14 +22,5 @@ theorem AInfH1_lt {F : Type} [Field F] (V : ValuationSubring F) {y : F} (hy : y�
   by_contra h
   exact hy (inv_le_one_of_one_le₀ (not_lt.1 h))
 
-theorem AInfH1_const {k F : Type} [Field k] [Field F] [Algebra k F] (V : ValuationSubring F)
-    (hV : ∀ c : k, algebraMap k F c ∈ V) {c : k} (hc : c ≠ 0) :
-    V.valuation (algebraMap k F c) = 1 := by
-  have h1 := (V.valuation_le_one_iff _).2 (hV c)
-  have h2 := (V.valuation_le_one_iff _).2 (hV c⁻¹)
-  rw [map_inv₀, map_inv₀] at h2
-  have hne : V.valuation (algebraMap k F c) ≠ 0 := by simp [hc]
-  exact le_antisymm h1 ((inv_le_one₀ (pos_iff_ne_zero.2 hne)).1 h2)
-
 end G
 end PadicSections

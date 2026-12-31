@@ -38,8 +38,4 @@ noncomputable def PadicBivariateLog (F : PadicBivariateSeries p) : PadicBivariat
 noncomputable def LL (F : PadicBivariateSeries p) : PadicBivariateSeries p :=
   C (p : ℚ_[p])⁻¹ * PadicBivariateLog p (F ^ p * (phi p F)⁻¹)
 
-def InJ (m : ℕ) (S : PadicBivariateSeries p) : Prop :=
-  ∃ a b : PadicBivariateSeries p, Integ p a ∧ Integ p b ∧
-    S = a * (B4T p 0 ^ (p ^ m) - 1) + b * (B4T p 1 ^ (p ^ m) - 1)
-
 end TameKummerData

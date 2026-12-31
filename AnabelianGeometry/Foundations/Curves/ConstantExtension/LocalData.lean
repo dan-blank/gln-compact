@@ -98,22 +98,6 @@ theorem exists_normal_form_at_place (hL : PlaceResidueGeneratorData k v t θ P) 
 
 
 include h1 in
-theorem exists_valuation_eq_valuation_map₂ (hL : PlaceResidueGeneratorData k v t θ P) (hV : V.1.comap ι = v)
-    (hgen : Algebra.adjoin (AlgebraicClosure k) (Set.range ι) = ⊤)
-    (harch : ∀ x : F, x ≠ 0 → ∃ N : ℕ, ¬ V.1.valuation x ≤ V.1.valuation (ι t) ^ N)
-    (r : AlgebraicClosure k) (hr : V.1.valuation (ι θ - algebraMap (AlgebraicClosure k) F r) < 1)
-    (f : F) (hf : f ≠ 0) : ∃ b : K, V.1.valuation f = V.1.valuation (ι b) := by
-  obtain ⟨M, j, m, u, -, hu1, e⟩ := exists_normal_form_at_place k ι h1 v t θ P V hL hV hgen harch r hr f hf
-  have hε := valuation_aeval_lagrangeRootFactor_eq_one k ι v θ V hV hL.hθv P hL.hPs r hr
-  have ht0 : V.1.valuation (ι t) ≠ 0 := by
-    rw [Ne, map_eq_zero, map_eq_zero]; exact hL.ht0
-  have e2 := congrArg V.1.valuation e
-  simp only [map_mul, map_pow, hε, one_pow, one_mul, hu1, mul_one] at e2
-  refine ⟨t ^ j / t ^ M, ?_⟩
-  rw [map_div₀, map_pow, map_pow, map_div₀, map_pow, map_pow, ← e2, mul_div_cancel_left₀ _
-    (pow_ne_zero _ ht0)]
-
-include h1 in
 theorem place_le_of_valuation_sub_lt_one (hL : PlaceResidueGeneratorData k v t θ P) (W : B.HPlace (AlgebraicClosure k) F)
     (hV : V.1.comap ι = v) (hW : W.1.comap ι = v)
     (hgen : Algebra.adjoin (AlgebraicClosure k) (Set.range ι) = ⊤)

@@ -29,23 +29,6 @@ def towerDatumHypotheses (S : Set (HPlace k L)) (x : HPlace k L) (z : ℕ → k)
     (∀ i, ∃ V ∈ S, (Wc i).1.comap (algebraMap L _) = V.1) ∧
     ∀ V ∈ S, ∃! i, (Wc i).1.comap (algebraMap L _) = V.1
 
-def frobeniusPushAt : Prop :=
-  ∀ (S : Set (HPlace k L)) (x : HPlace k L) (z : ℕ → k) (W : towerPlace k L A l (insert x S)) (r : ℕ)
-    (Wc : Fin r → towerPlace k L A l (insert x S)), towerDatumHypotheses S x z W Wc →
-    ∀ (D : SdDatum l) (e : D.E ≃ₜ* towerGaloisGroup₂ k L A l (insert x S)) (hr : D.r = r)
-      (eb : DatumQuotientGroup D ≃ₜ* towerGaloisGroup₂ k L A l S), isTowerDatum z W Wc D e hr eb →
-    ∀ (Q : ℕ) (php : twT k L A l (insert x S) ≃+* twT k L A l (insert x S)), twFrob Q php →
-      Q % l = 1 → W.1.comap php.toRingHom = W.1 →
-    ∀ phD : DatumQuotientGroup D ≃ₜ* DatumQuotientGroup D,
-      (∀ g g' : D.E, twIsConj php (e g) (e g') → phD (g : DatumQuotientGroup D) = (g' : DatumQuotientGroup D)) →
-      ∃ rho : DatumQuotientGroup D → ℕ → (D.E ≃ₜ* D.E), sdPush D phD Q rho ∧
-        ∀ g g' : D.E, twIsConj php (e g) (e g') → rho 1 1 g = g'
-
-def frobeniusPush : Prop :=
-  ∀ (k L A : Type) [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A] (l : ℕ),
-    frobeniusPushAt (k := k) (L := L) (A := A) (l := l)
-
-
 end G
 end PadicSections
 

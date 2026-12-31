@@ -52,14 +52,6 @@ theorem map_mem_compositum (g : HE.GK K) (hgX : g ∈ X.G) (hk : ∀ c ∈ HE.kS
     · exact Subfield.subset_closure (Or.inr (hk y hy))
   exact h hx
 
-theorem pres (g : HE.GK K) (hgX : g ∈ X.G) (n : ℕ) (hg : ∀ c ∈ HE.kSet (K := K) p, g c = c ^ p ^ n) :
-    ∀ x ∈ CompositumWithConstants₂ p X.F, g x ∈ CompositumWithConstants₂ p X.F ∧ g⁻¹ x ∈ CompositumWithConstants₂ p X.F := by
-  intro x hx
-  refine ⟨map_mem_compositum X g hgX (fun c hc => by rw [hg c hc]; exact kSet_pow hc n) x hx,
-    map_mem_compositum X g⁻¹ (X.G.inv_mem hgX) (fun c hc => kSet_of_map g ?_) x hx⟩
-  change g (g.symm c) ∈ _
-  rw [AlgEquiv.apply_symm_apply]; exact hc
-
 def finiteOrbitSubfield₃ (g : HE.GK K) : Subfield (HE.Cl K) where
   carrier := {x | {y | ∃ m : ℕ, (g ^ m) x = y}.Finite}
   zero_mem' := (Set.finite_singleton 0).subset (by rintro y ⟨m, rfl⟩; simp)

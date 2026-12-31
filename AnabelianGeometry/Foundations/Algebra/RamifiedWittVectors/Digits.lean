@@ -37,32 +37,6 @@ def W2 : Prop := ForallCharPRingAndPolynomial fun p _ E k _ _ => ∀ (k₀ : Typ
   ∀ T : Set (k →+* k), (∀ c, (∀ s ∈ T, s c = c) → c ∈ f.range) → ∀ x, (∀ s ∈ T, wm p E s x = x) → x ∈ (wm p E f).range
 def W3 : Prop := ForallCharPRingAndPolynomial fun p _ E k _ _ => ∀ a : ℕ, 1 ≤ a → (∀ b : kˣ, ∃ c : kˣ, c ^ (p ^ a - 1) * b = 1) → (∀ c : k, ∃ x : k, x ^ p ^ a - x = c) →
   ∀ b : (RamifiedWittVector p E k)ˣ, ∃ α : (RamifiedWittVector p E k)ˣ, fr p E k a α * b = α
-def WittFrameOverPerfectField : Prop := ∀ (p : ℕ) [Fact p.Prime] (E : Polynomial ℤ) (Ω : Type) [Field Ω] [CharP Ω p] [PerfectRing Ω p] (F : Subfield Ω) (y : Ω) (a : ℕ),
-  Eis p E → IsPBasis₂ p F y → 1 ≤ a → (∃ A ι, IsWittFrame p E F y a A ι) ∧ (∀ c : Ω, c ∈ F ↔ ∃ x ∈ TeichmullerGeneratedSubring p E F y, pw p E Ω ∣ x - tc p E c) ∧
-    (∀ x, pw p E Ω * x ∈ TeichmullerGeneratedSubring p E F y → x ∈ TeichmullerGeneratedSubring p E F y) ∧ ∀ c ∈ F, ∀ n : ℕ, 1 ≤ n → c ^ p ^ n = c → tc p E c ∈ TeichmullerGeneratedSubring p E F y
-def ForallWittFrame (P : ∀ (p : ℕ) [Fact p.Prime] (E : Polynomial ℤ) (Ω : Type) [Field Ω] [CharP Ω p] (_ : Subfield Ω) (_ : Ω) (_ : ℕ) (A : FrobeniusPsiRing)
-    (_ : A.Γ →+* RamifiedWittVector p E Ω), Prop) : Prop := ∀ (p : ℕ) [Fact p.Prime] (E : Polynomial ℤ) (Ω : Type) [Field Ω] [CharP Ω p] [PerfectRing Ω p]
-  (F : Subfield Ω) (y : Ω) (a : ℕ) A ι, Eis p E → IsPBasis₂ p F y → IsWittFrame p E F y a A ι → P p E Ω F y a A ι
-def WittFrameIntegralLift : Prop := ForallWittFrame fun p _ E Ω _ _ F y _ A ι => ∀ w t₀, IsIntegralPBasis p F y w → IsUniformiserOfSubfield F w t₀ → (∀ c ∈ F, c ∈ w → ∃ x ∈ DigitsInValuationSubring p E ι w, pw p E Ω ∣ ι x - tc p E c) ∧
-  ∀ t ∈ DigitsInValuationSubring p E ι w, pw p E Ω ∣ ι t - tc p E t₀ → IsLocalSubringWithParameter A (DigitsInValuationSubring p E ι w) t
-def WittFrameAtRationalPlace : Prop := ForallWittFrame fun p _ E Ω _ _ F y a A ι => ∀ (w : ValuationSubring Ω) (y₀ : Ω) (t : A.Γ), IsIntegralPBasis p F y w → IsUniformiserOfSubfield F w (y - y₀) → y₀ ^ p ^ a = y₀ →
-  ι t = tc p E y - tc p E y₀ → (∀ x ∈ F, x ∈ w → ∃ c ∈ F, c ^ p ^ a = c ∧ w.valuation (x - c) < 1) →
-  (∀ x : ℕ → F, (∀ n, w.valuation ((x (n + 1) : Ω) - x n) ≤ w.valuation (y - y₀) ^ n) →
-    ∃ z ∈ F, ∀ n, w.valuation (z - x n) ≤ w.valuation (y - y₀) ^ n) → Lc A (DigitsInValuationSubring p E ι w) t
-def WittFrameFieldChange : Prop := ForallWittFrame fun p _ E Ω _ _ F y a A ι => ∀ (Ω' : Type) [Field Ω'] [CharP Ω' p] [PerfectRing Ω' p] (F' : Subfield Ω') (y' : Ω') (a' m : ℕ) A' ι'
-  (j : Ω →+* Ω'), IsPBasis₂ p F' y' → IsWittFrame p E F' y' a' A' ι' → F.map j ≤ F' → ¬ p ∣ m → j y = y' ^ m → ∃ h : A.Γ →+* A'.Γ,
-    (∀ x, ι' (h x) = wm p E j (ι x)) ∧ (a' = a → ∀ x, h (A.ψ x) = A'.ψ (h x)) ∧ (m = 1 → ∀ d d', IsFrobeniusCompatibleDerivation A d → IsFrobeniusCompatibleDerivation A' d' → ∀ x, h (d x) = d' (h x))
-def WittFramePurelyInseparableSubfield : Prop := ForallWittFrame fun p _ E Ω _ _ F _ a A ι => ∀ (F₁ : Subfield Ω) (x : RamifiedWittVector p E F₁) (u : A.Γˣ), (∀ c ∈ F₁, ∃ n : ℕ, c ^ p ^ n ∈ F) →
-  (∀ c : Ω, c ^ p ∈ F₁ → c ∈ F₁) → F ≤ F₁ → fr p E Ω a (wm p E F₁.subtype x) = ι u * wm p E F₁.subtype x → wm p E F₁.subtype x ∈ ι.range
-def WittFrameFrobeniusLift : Prop := ForallWittFrame fun p _ E Ω _ _ _ _ _ A ι => ∃ σ : A.Γ →+* A.Γ, (∀ x, ι (σ x) = fr p E Ω 1 (ι x)) ∧
-  ∀ d, IsFrobeniusCompatibleDerivation A d → ∀ x, d (σ x) = (p : A.Γ) * A.y ^ (p - 1) * σ (d x)
-def WittDigitNormalFormExists : Prop := ∀ A : FrobeniusPsiRing, A.IsAdmissibleFrobeniusRing → ∀ Φ P b c B, IsTriangularForm A Φ P b c B → ∃ P' B', IsNormalTriangularForm A Φ P' b c B'
-def WittDigitFirstReduction : Prop := W1 → W2
-def WittDigitSecondReduction : Prop := W1 → W3
-def WittDigitThirdReduction : Prop := W1 → WittFrameOverPerfectField
-def WittFramePropertiesReduction : Prop := W1 → W2 → WittFrameOverPerfectField → D1 → WittFrameIntegralLift ∧ WittFrameAtRationalPlace ∧ WittFrameFieldChange ∧ WittFramePurelyInseparableSubfield ∧ WittFrameFrobeniusLift
-
-
 end
 
 end PadicSections.G.RamifiedWittVectors

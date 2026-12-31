@@ -39,30 +39,5 @@ section
 variable {Q R : Type} [Group Q] [Fintype Q] [DecidableEq Q] [CommRing R]
 theorem sm (f : Q → R) (h : f 1 = 0) : ∑ x : {x : Q // x ≠ 1}, f x = ∑ x, f x := by
   rw [Fintype.sum_eq_add_sum_subtype_ne f 1, h, zero_add]
-variable (Q R) in
-def au : Q →* Matrix {x : Q // x ≠ 1} {x : Q // x ≠ 1} R where
-  toFun g := Matrix.of fun y x => (if y.1 = g * x.1 then 1 else 0) - if y.1 = g then 1 else 0
-  map_one' := by ext y x; simp [Matrix.one_apply, y.2, Subtype.ext_iff]
-  map_mul' h g := by
-    ext z x
-    simp only [Matrix.mul_apply, Matrix.of_apply]
-    rw [sm (fun y => ((if z.1 = h * y then 1 else 0) - if z.1 = h then (1 : R) else 0) * ((if y = g * x.1 then 1 else 0) - if y = g then 1 else 0)) (by simp)]
-    simp [mul_sub, mul_assoc]
-theorem trace_augmentation (g : Q) : (au Q R g).trace = (if g = 1 then (Fintype.card Q : R) else 0) - 1 := by
-  refine (sm (fun y => (if y = g * y then (1 : R) else 0) - if y = g then 1 else 0) (by simp)).trans ?_
-  by_cases h : g = 1 <;> simp [h]
 end
-theorem aug {K : Type} [Field K] (l : ℕ) [Fact l.Prime] (N : Subgroup (GK K)) [N.Normal] [N.FiniteIndex] (ho : IsOpen (N : Set (GK K))) :
-    ∃ (d : ℕ) (W : Gal K l d), (∀ g ∈ N, W.ρ g = 1) ∧ ∀ g, (W.ρ g).val.trace = (if g ∈ N then (N.index : LadicAlgebraicClosure₂ l) else 0) - 1 := by
-  have := Fintype.ofFinite (GK K ⧸ N)
-  have := QuotientGroup.discreteTopology ho
-  let e := Fintype.equivFin {x : GK K ⧸ N // x ≠ 1}
-  let M := (Matrix.reindexAlgEquiv (LadicAlgebraicClosure₂ l) (LadicAlgebraicClosure₂ l) e).toMonoidHom.comp (au (GK K ⧸ N) (LadicAlgebraicClosure₂ l))
-  refine ⟨_, ⟨M.toHomUnits.comp (QuotientGroup.mk' N), (continuous_of_discreteTopology (f := M)).comp QuotientGroup.continuous_mk, ⊥, inferInstance, fun g i j => ?_⟩,
-    fun g hg => ?_, fun g => ?_⟩
-  · exact sub_mem (ite_mem.2 ⟨fun _ => one_mem _, fun _ => zero_mem _⟩) (ite_mem.2 ⟨fun _ => one_mem _, fun _ => zero_mem _⟩)
-  · exact (congrArg M.toHomUnits ((QuotientGroup.eq_one_iff g).2 hg)).trans (map_one _)
-  · refine (e.symm.sum_comp fun a => au (GK K ⧸ N) (LadicAlgebraicClosure₂ l) g a a).trans ((trace_augmentation _).trans ?_)
-    rw [Subgroup.index_eq_card, Nat.card_eq_fintype_card]
-    simp only [QuotientGroup.eq_one_iff]
 end PadicSections.G.PurityGeneralLinear.AugmentationRepresentation

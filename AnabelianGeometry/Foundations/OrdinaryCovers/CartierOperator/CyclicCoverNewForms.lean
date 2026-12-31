@@ -84,8 +84,5 @@ def RegularDlogOfCartierFixedImplication (q : ℕ) : Prop :=
 def CartierNewFormsOfIndexPart (q : ℕ) : Prop :=
   CartierKeepsNewFormPart.{u} q → CartierInjectiveOnNewForms.{u} q
 
-def FormPullbackInjPrimeOfCoprime (q : ℕ) : Prop :=
-  FormPullbackInjCoprimeDeg.{u} q → FormPullbackInjPrimeDeg.{u} q
-
 end Z
 end PadicSections

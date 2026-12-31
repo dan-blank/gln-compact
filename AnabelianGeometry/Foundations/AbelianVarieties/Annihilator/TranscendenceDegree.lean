@@ -24,14 +24,6 @@ theorem red_trivialSpecialisation₂ {p h : ℕ} {T : ThetaVarietyData K Ω} (hT
 theorem self_mem {p h : ℕ} {T : ThetaVarietyData K Ω} (hT : T.IsThetaVariety p k h) (x : T.M) : cl T x ∈ Lc k T x :=
   ⟨trivialSpecialisation₂, ov_trivialSpecialisation _, by rw [red_trivialSpecialisation₂ hT]⟩
 
-theorem Lc_nsmul (T : ThetaVarietyData K Ω) (m : ℕ) (z : T.M) : Lc k T (m • z) = (fun y => m • y) '' Lc k T z := by
-  ext y
-  constructor
-  · rintro ⟨s, hs, rfl⟩
-    exact ⟨cl T (T.red s z), ⟨s, hs, rfl⟩, by rw [map_nsmul]; rfl⟩
-  · rintro ⟨_, ⟨s, hs, rfl⟩, rfl⟩
-    exact ⟨s, hs, by rw [map_nsmul]; rfl⟩
-
 theorem Lc_add {p h : ℕ} {T : ThetaVarietyData K Ω} (hU : IsUniversalDomain p K k Ω) (hT : T.IsThetaVariety p k h) {t : T.M}
     (ht : T.IsFixedOverSubfield (k0 K k Ω) t) (z : T.M) : Lc k T (z + t) = (fun y => y + cl T t) '' Lc k T z := by
   have hred : ∀ s : Sp Ω, s.IsSpecializationOver (k0 K k Ω) → T.red s t = t := fun s hs =>

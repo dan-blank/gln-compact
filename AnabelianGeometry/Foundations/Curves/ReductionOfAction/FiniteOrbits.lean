@@ -2,9 +2,7 @@ import Mathlib
 import AnabelianGeometry.Foundations.Curves.GoodReduction.Statements
 import AnabelianGeometry.Foundations.Curves.ReductionOfAction.Part02
 import AnabelianGeometry.Foundations.Curves.ReductionOfAction.ConjugateStabilizers
-import AnabelianGeometry.Foundations.Curves.ReductionOfAction.ResidueCharacteristic
 import AnabelianGeometry.Foundations.Curves.ReductionOfAction.ConjugationCompatibility
-import AnabelianGeometry.Foundations.Curves.ReductionOfAction.ActionOnConstants
 
 noncomputable section
 
@@ -22,15 +20,6 @@ variable {p l n : ℕ} {K L A L' A' : Type} [Field K] [Field L] [Field A] [Algeb
   (hr : Function.Surjective r) (hk : ∀ a : W, r a = 0 ↔ W.valuation (a : twT (HE.Cl K) L A l (Set.range S)) < 1)
   (gh : twT (HE.Cl K) L A l (Set.range S) ≃+* twT (HE.Cl K) L A l (Set.range S))
   (hW : W.comap gh.toRingHom = W) (σL : L ≃+* L)
-
-theorem overRange_iff {k L' T : Type} [Field k] [Field L'] [Algebra k L'] [Field T] [Algebra L' T]
-    (S' : Fin n → HPlace k L') (X : ValuationSubring T) :
-    twOverSet k L' (Set.range S') T X ↔ ∃ i, twOverSet k L' {S' i} T X := by
-  constructor
-  · rintro ⟨V, ⟨i, rfl⟩, h⟩; exact ⟨i, S' i, rfl, h⟩
-  · rintro ⟨i, V, hV, h⟩
-    rw [Set.mem_singleton_iff] at hV; subst hV
-    exact ⟨S' i, ⟨i, rfl⟩, h⟩
 
 variable (hgh : ∀ y : L, gh (algebraMap L _ y) = algebraMap L _ (σL y))
   (hon : ∀ (x : L) (h : algebraMap L _ x ∈ W), ∃ y : L', r ⟨_, h⟩ = algebraMap L' _ y)

@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.FundamentalGroups.MaximalProPExtension.SectionStatements
+import AnabelianGeometry.Foundations.Curves.FundamentalGroups.MaximalProPExtension.Defs
+import AnabelianGeometry.Foundations.FilteredGroupCocycles.Defs
 
 noncomputable section
 

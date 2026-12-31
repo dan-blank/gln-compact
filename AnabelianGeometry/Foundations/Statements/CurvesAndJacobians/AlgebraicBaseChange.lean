@@ -150,19 +150,6 @@ def Pair0 : Prop :=
       ∀ (X'' : C.Dv) (B : Δ₁.FormsWithBoundedPoles 0 →ₗ[Ω] Δ.FormsWithBoundedPoles 0), X'' - X' ∈ PadicSections.B.Prin Ω C.F → IsPointFieldDegreeZeroDivisor k C P₁ X'' →
         IsBackwardDifferentialMap k p Δ Δ₁ P₁ X'' B → B ≠ 0
 
-def AlgebraicBaseChangeStatement : Prop :=
-  ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
-    [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModel → ∀ Δ : CoordinateDerivation₂ C,
-  ∀ C' : Cv K Ω, C'.IsCurveModel → ∀ Δ' : CoordinateDerivation₂ C', ∀ P : C'.CurvePlace₂, C'.IsGenericPointOver (k0 K k Ω) P →
-  ∀ (T : ThetaVarietyData K Ω) (Φ : C.Frm) (d : C.Dv → Ω) (η : ↥(B.DegreeZeroDivisors Ω C.F) →+ Additive Ωˣ)
-    (i : T.M ≃+ ↥(B.DegreeZeroDivisors Ω C.F)), C.IsJacobianData (k0 K k Ω) T Φ d η i →
-  T.IsThetaVariety p k C.g →
-  ∀ (π : C'.CurvePlace₂ → ZarhinThetaJacobians.ThetaQuotientGroup T) (X : C.Dv) (hX : IsPointFieldDegreeZeroDivisor k C P X) (A : Δ.FormsWithBoundedPoles 0 →ₗ[Ω] Δ'.FormsWithBoundedPoles 0) (a : T.M)
-    (f : C.F) (D : C'.Dv) (f' : C'.F),
-    Mor k C' T π → π P = ZarhinThetaJacobians.cl T (i.symm ⟨X, hX.2⟩) → IsForwardDifferentialMap k Δ Δ' P X A →
-    B.IsDivOf Ω C.F f (p • (i a : C.Dv)) → HasThetaPullbackDatum C' T π a D → B.IsDivOf Ω C'.F f' (p • D) →
-    ∀ h : Δ.FormsWithBoundedPoles 0, (h : C.F) = Δ.dl f → ((A h : Δ'.FormsWithBoundedPoles 0) : C'.F) = Δ'.dl f'
-
 def AlgebraicBaseChangeAuxiliaryA : Prop :=
   ∀ (p : ℕ) (k Ω : Type) [Field k] [Field Ω] [Algebra k Ω], p.Prime → IsUniversalDomain p k k Ω → ∀ C : Cv k Ω, C.IsCurveModel → ∀ Δ : CoordinateDerivation₂ C,
   ∀ C' : Cv k Ω, C'.IsCurveModel → ∀ P : C'.CurvePlace₂, C'.IsGenericPointOver (k0 k k Ω) P →
@@ -173,20 +160,6 @@ def AlgebraicBaseChangeAuxiliaryA : Prop :=
   ∀ (π : C'.CurvePlace₂ → ZarhinThetaJacobians.ThetaQuotientGroup T) (X : C.Dv) (hX : X ∈ B.DegreeZeroDivisors Ω C.F),
     Mor k C' T π → π P = ZarhinThetaJacobians.cl T (i.symm ⟨X, hX⟩) → IsPointFieldDivisorDatum k C P ρ ε X →
     ∃ (a : T.M) (e : ℕ) (D : C'.Dv), p ^ e • a ∈ T.Λ ∧ HasThetaPullbackDatum C' T π a D ∧ D ∉ B.Prin Ω C'.F
-
-def CurveAutomorphismBaseChange : Prop :=
-  ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
-    [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModel → C.IsCurveModelWithThetaCharacteristic →
-  ∀ (T : ThetaVarietyData K Ω) (Φ : C.Frm) (d : C.Dv → Ω) (η : ↥(B.DegreeZeroDivisors Ω C.F) →+ Additive Ωˣ)
-    (i : T.M ≃+ ↥(B.DegreeZeroDivisors Ω C.F)), C.IsJacobianData (k0 K k Ω) T Φ d η i →
-  T.IsThetaVariety p k C.g →
-  ∀ γ ∈ RationalAutomorphisms k C, ∀ (γM γM' : T.M → T.M) (uJ uJ' : ZarhinThetaJacobians.ThetaQuotientGroup T →+ ZarhinThetaJacobians.ThetaQuotientGroup T),
-    (∀ X, (i (γM X) : C.Dv) = B.HDiv.push (ka γ) (i X : C.Dv)) →
-    (∀ X, (i (γM' X) : C.Dv) = B.HDiv.push (ka γ⁻¹) (i X : C.Dv)) →
-    (∀ X, uJ (ZarhinThetaJacobians.cl T X) = ZarhinThetaJacobians.cl T (γM X)) → (∀ X, uJ' (ZarhinThetaJacobians.cl T X) = ZarhinThetaJacobians.cl T (γM' X)) →
-    ZarhinThetaJacobians.IsHeightPairingAdjoint k uJ uJ' ∧ (∀ (n : ℕ) (A A' : T.M), A ∈ T.TorsionPreimageSubgroup n → A' ∈ T.TorsionPreimageSubgroup n → T.ee n (γM A) (γM A') = T.ee n A A') ∧
-    ∀ (C₁ : Cv K Ω) (π : C₁.CurvePlace₂ → ZarhinThetaJacobians.ThetaQuotientGroup T) (a : T.M) (D : C₁.Dv),
-      HasThetaPullbackDatum C₁ T π a D → HasThetaPullbackDatum C₁ T (uJ ∘ π) (γM a) D
 
 def AlgebraicBaseChangeAuxiliaryB : Prop :=
   ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]

@@ -1,4 +1,3 @@
-import AnabelianGeometry.Foundations.Statements.BaseChange.Part01
 import AnabelianGeometry.Foundations.AutomorphicForms.Twists.Main
 import AnabelianGeometry.Foundations.Adeles.ReductionTheory.TriangularSystem
 import AnabelianGeometry.Foundations.AutomorphicForms.ThetaSeries.RowVectorAction

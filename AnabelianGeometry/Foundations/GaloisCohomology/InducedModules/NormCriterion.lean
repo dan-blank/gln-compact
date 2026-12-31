@@ -104,47 +104,6 @@ theorem crit [Finite (G ⧸ N)] (c : G) (φ : InducedCosetFunctions G N B) :
       rw [eq_neg_iff_add_eq_zero, add_comm]
       exact hsum
 
-theorem aug [Fintype (G ⧸ N)] (x : InducedCosetFunctions G N B) :
-    x ∈ AddSubgroup.closure {x : InducedCosetFunctions G N B | ∃ g : G, ∃ m, x = g • m - m} ↔
-      ∑ y, ev y x = 0 := by
-  classical
-  constructor
-  · intro hx
-    induction hx using AddSubgroup.closure_induction with
-    | mem x hx =>
-      obtain ⟨g, m, rfl⟩ := hx
-      simp only [map_sub, ev_smul]
-      rw [Finset.sum_sub_distrib, sub_eq_zero]
-      exact Equiv.sum_comp (MulAction.toPerm g⁻¹) (fun y => ev y m)
-    | zero => simp only [map_zero, Finset.sum_const_zero]
-    | add x y _ _ hx hy => simp only [map_add, Finset.sum_add_distrib, hx, hy, add_zero]
-    | neg x _ hx => simp only [map_neg, Finset.sum_neg_distrib, hx, neg_zero]
-  · intro hs
-    let δ : G ⧸ N → B → InducedCosetFunctions G N B := fun y b => mkI (Pi.single y b)
-    have hδe : ∀ (y : G ⧸ N) (b : B) (z : G ⧸ N), ev z (δ y b) = (Pi.single y b : G ⧸ N → B) z :=
-      fun _ _ _ => rfl
-    have hδ : ∀ (g : G) (b : B), g • δ 1 b = δ (g : G ⧸ N) b := by
-      intro g b; apply ext_ev; intro z
-      rw [ev_smul, hδe, hδe, smul_quotient_eq_mul₂, QuotientGroup.mk_inv]
-      by_cases hz : z = (g : G ⧸ N)
-      · subst hz; rw [inv_mul_cancel]; simp
-      · rw [Pi.single_eq_of_ne hz, Pi.single_eq_of_ne]
-        intro h; apply hz; exact (inv_mul_eq_one.1 h).symm
-    have hx : x = ∑ y, ((Quotient.out y : G) • δ 1 (ev y x) - δ 1 (ev y x)) := by
-      apply ext_ev; intro z
-      rw [map_sum]
-      simp only [map_sub, hδ, QuotientGroup.out_eq', hδe]
-      rw [Finset.sum_sub_distrib]
-      have h1 : ∑ y, (Pi.single y (ev y x) : G ⧸ N → B) z = ev z x := by
-        rw [Finset.sum_pi_single]; simp
-      have h2 : ∑ y, (Pi.single (1 : G ⧸ N) (ev y x) : G ⧸ N → B) z = 0 := by
-        by_cases hz : z = 1
-        · subst hz; simp only [Pi.single_eq_same]; exact hs
-        · simp only [Pi.single_eq_of_ne hz, Finset.sum_const_zero]
-      exact ((congrArg₂ (· - ·) h1 h2).trans (sub_zero _)).symm
-    rw [hx]
-    exact AddSubgroup.sum_mem _ fun y _ => AddSubgroup.subset_closure ⟨_, _, rfl⟩
-
 end InducedModuleAugmentationCriterion
 end G
 end PadicSections

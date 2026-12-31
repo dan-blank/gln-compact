@@ -60,11 +60,4 @@ theorem baseChange_statement_of_premise : FunctionFieldLFunctionRoots.WeilDiffer
     fun g r e f b h p n => kernelAsModuleSum_of_premises e w f b h (spectralTwoLegs_of_premises e b h) n (adelesAndModules_of_constantExtension e)
       (kernelSum_of_colengthOne e b h (spectralTwoLegs_of_premises e b h) p (adelesAndModules_of_constantExtension e) (moduleHeckeComparison_of_adelesAndModules e (adelesAndModules_of_constantExtension e))) (moduleCountFormula_of_riemannRochDualLattice e g r (adelesAndModules_of_constantExtension e)),
     fun h k e f p a r => polynomialFamilies_of_premises e f p k (linearFormExtension_of_premises k e p) (extensionCoordinates_of_hermiteNormalForm h e a (linearFormExtension_of_premises k e p)) (moduleIndexDegree_of_constantExtension e f) r, changeOfValueField_of_premises⟩
-theorem baseChange_conclusion_holds : PadicSections.G.FunctionFieldLanglands.B2.HeckeRelationImplications :=
-  ⟨hecke_properties_of_premises, heckeConstantTermRelation_of_premises, heckeWeightedSumRelation_of_premises, riemannRochDualLattice_of_riemannRoch, howe_intertwining_of_premises, orthogonality_of_rankinSelberg_of_premises, exists_weightData_of_premises⟩
-theorem sumClosureImplications_holds : SumClosureImplications :=
-  ⟨finiteFieldCriterion_of_premises, rationalPointSumClosure_of_premise, fun a b c => ⟨restrictionOfSystems_of_reciprocity a b c, spectralSide_lemma_of_reciprocity a b c⟩, base_change_of_components⟩
-theorem normCharacterImplications_of_twist : B2.CuspFormTwistsAndAdjoints → NormCharacterImplications := fun t =>
-  ⟨localWeight_of_artinHasse, localWeightCharacterOfNorm_of_premises, localWeightNilpotent_of_characterOfNorm, spectralSupport_first_of_premises, fun i => ⟨spectralSupport_second_of_howe i, eigenformTypeRealization_of_howe i, selfTwistCoprimeDegree_of_premises t i⟩, cuspidalTypes_of_premises,
-    fun e => ⟨adelesAndModules_of_constantExtension e, moduleHeckeComparison_of_adelesAndModules e, kernelSum_of_colengthOne e, moduleCountFormula_of_riemannRochDualLattice e, kernelAsModuleSum_of_premises e⟩⟩
 end PadicSections.G.FunctionFieldLanglands.ConstantExtensionBaseChange

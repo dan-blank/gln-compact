@@ -19,15 +19,6 @@ theorem dvd (Y : Cv K) (a : ℕ) (hY : Y.IsAdmissibleCurve p a) {g : HE.GK K} (h
     {w : ValuationSubring (HE.Cl K)} {n : ℕ} (h : HE.Fr p g w n) : a ∣ n :=
   FrobeniusDegreeAndResidue.deg_dvd p Y a hY hg h
 
-theorem Dg_of_Fb {Y : Cv K} {w : ValuationSubring (HE.Cl K)} {g : Y.G} {n : ℕ} (h : IsFrobeniusAtGoodPlace p Y w g n) : HasFrobeniusDegree₃ p g.1 n :=
-  dg p h.2
-
-theorem dvd_of_Fb {Y : Cv K} {a : ℕ} (hY : Y.IsAdmissibleCurve p a) {w : ValuationSubring (HE.Cl K)} {g : Y.G} {n : ℕ}
-    (h : IsFrobeniusAtGoodPlace p Y w g n) : a ∣ n :=
-  dvd p Y a hY g.2 h.2
-
-theorem one_le_of_Fb {Y : Cv K} {w : ValuationSubring (HE.Cl K)} {g : Y.G} {n : ℕ} (h : IsFrobeniusAtGoodPlace p Y w g n) : 1 ≤ n := h.2.1
-
 theorem inert {g g' : HE.GK K} {w : ValuationSubring (HE.Cl K)} {n : ℕ} (hg : HE.Fr p g w n) (hg' : HE.Fr p g' w n) :
     HE.InertAt (g⁻¹ * g') w := by
   haveI := FrobeniusDegreeAndResidue.charP_closure (K := K) p
@@ -50,14 +41,6 @@ theorem inert {g g' : HE.GK K} {w : ValuationSubring (HE.Cl K)} {n : ℕ} (hg : 
   rw [Valuation.map_pow] at h3
   by_contra hc
   exact absurd h3 (not_lt.2 (one_le_pow₀ (not_lt.1 hc)))
-
-theorem inert_nn {Y : Cv K} {g g' : HE.GK K} (hg0 : g ∈ Y.G) (hg0' : g' ∈ Y.G) {w : ValuationSubring (HE.Cl K)} {n : ℕ}
-    (hw : Gd Y.F Y.S w) (hg : HE.Fr p g w n) (hg' : HE.Fr p g' w n) : g⁻¹ * g' ∈ GeometricProLKernelSet p l Y :=
-  fun _ _ _ _ hI _ => hI w hw _ (Y.G.mul_mem (Y.G.inv_mem hg0) hg0') (inert p hg hg')
-
-theorem frobenius_unique_mod_inertia {Y : Cv K} {w : ValuationSubring (HE.Cl K)} {g g' : Y.G} {n : ℕ} (hg : IsFrobeniusAtGoodPlace p Y w g n) (hg' : IsFrobeniusAtGoodPlace p Y w g' n) :
-    g.1⁻¹ * g'.1 ∈ GeometricProLKernelSet p l Y :=
-  inert_nn p l g.2 g'.2 hg.1 hg.2 hg'.2
 
 end FrobeniusDegreeLemmas
 end G

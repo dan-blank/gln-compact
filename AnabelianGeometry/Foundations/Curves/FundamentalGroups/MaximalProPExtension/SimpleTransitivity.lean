@@ -1,5 +1,4 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.FundamentalGroups.MaximalProPExtension.Statements
 import AnabelianGeometry.Foundations.Curves.FundamentalGroups.MaximalProPExtension.NormalSubgroup
 import AnabelianGeometry.Foundations.Curves.FundamentalGroups.MaximalProPExtension.FixedField
 import AnabelianGeometry.Foundations.Curves.Valuations.GaloisExtensions.Statements
@@ -133,24 +132,7 @@ theorem ram [IsGalois F E] (hI : DecompositionFieldValueGroup) {V : B.HPlace Om 
   rw [← val_eq_iff W WE hWE, ← IsScalarTower.algebraMap_apply]
   exact hb
 
-theorem isGalois_algebraicClosure_functionField {g : ℕ} {f : Om[X]} {C : KCurve Om F f} (h : SmoothCurveCharZeroSetting E p g C) : IsGalois F E := by
-  haveI : CharZero Om := h.char0
-  haveI : CharZero F := charZero_of_injective_algebraMap (algebraMap Om F).injective
-  haveI : IsAlgClosure F E := ⟨h.closedE, h.alg⟩
-  exact IsAlgClosure.isGalois F E
-
 end PlacesSimplyTransitive
-
-theorem simplyTransitiveOnPlacesAbove_of (hT : ValuationSubringsConjugate₂) : SimplyTransitiveOnPlacesAbove := by
-  intro p g Om F E _ _ _ _ _ f C h V W₁ h₁ W₂ h₂
-  have : IsGalois F E := S3Base.hypGalois h
-  have : IsGalois F (S3M Om F E p) := S3Base.galois p
-  exact PlacesSimplyTransitive.tr hT h₁ h₂
-
-theorem proPCoverUnramified_of (hI : DecompositionFieldValueGroup) : ProPCoverUnramified := by
-  intro p g Om F E _ _ _ _ _ f C h V W hW a
-  have := PlacesSimplyTransitive.isGalois_algebraicClosure_functionField h
-  exact PlacesSimplyTransitive.ram hI hW a
 
 end K
 end PadicSections

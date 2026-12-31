@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.AbelianVarieties.LogarithmicDifferentialPTorsion.MultiplicationByPInseparable
+import AnabelianGeometry.Foundations.Statements.CurvesAndJacobians.Part13
 
 noncomputable section
 

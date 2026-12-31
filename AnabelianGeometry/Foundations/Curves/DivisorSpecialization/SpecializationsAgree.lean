@@ -20,25 +20,6 @@ def SpecializationsAgreeOnPointField : Prop :=
     s₂.IsSpecializationOver (k0 K k Ω) → C'.IsCurveReductionAlong (k0 K k Ω) s₂ u₂' rd₂' rp₂' → rp₂' P = C'.inf →
     ∀ a ∈ C'.ptF (k0 K k Ω) P, ∀ b, s₁.SpecializesTo₂ a b ↔ s₂.SpecializesTo₂ a b
 
-def SpecializationsMoveDivisorsAlike : Prop :=
-  ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
-    [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModel →
-  ∀ E : IntermediateField K Ω, k0 K k Ω ≤ E →
-  ∀ X : C.Dv, X ∈ RationallySpannedDivisors C E → X ∈ PadicSections.B.DegreeZeroDivisors Ω C.F →
-  ∀ (s₁ : Sp Ω) (u₁ : ValuationSubring C.F) (rd₁ : u₁ →+* C.F) (rp₁ : C.CurvePlace₂ → C.CurvePlace₂)
-    (s₂ : Sp Ω) (u₂ : ValuationSubring C.F) (rd₂ : u₂ →+* C.F) (rp₂ : C.CurvePlace₂ → C.CurvePlace₂),
-    s₁.IsSpecializationOver (k0 K k Ω) → C.IsCurveReductionAlong (k0 K k Ω) s₁ u₁ rd₁ rp₁ →
-    s₂.IsSpecializationOver (k0 K k Ω) → C.IsCurveReductionAlong (k0 K k Ω) s₂ u₂ rd₂ rp₂ →
-    (∀ a ∈ E, ∀ b, s₁.SpecializesTo₂ a b ↔ s₂.SpecializesTo₂ a b) →
-    Finsupp.mapDomain rp₁ X - Finsupp.mapDomain rp₂ X ∈ PadicSections.B.Prin Ω C.F
-
-theorem reductionsAgreeOnDivisors_of_specializations (hto : SpecializationsAgreeOnPointField) (hmd : SpecializationsMoveDivisorsAlike) : ReductionsAgreeOnDivisors := by
-  intro p K k Ω _ _ _ _ _ _ _ hp hU C hC C' hC' P hP X hXG hX0 s₁ u₁ rd₁ rp₁ u₁' rd₁' rp₁'
-    s₂ u₂ rd₂ rp₂ u₂' rd₂' rp₂' hO₁ hR₁ hR₁' hP₁ hO₂ hR₂ hR₂' hP₂
-  exact hmd p K k Ω hp hU C hC _ (PointFieldComparison.le_pointField₃ C' _ P) X hXG hX0 s₁ u₁ rd₁ rp₁ s₂ u₂ rd₂ rp₂
-    hO₁ hR₁ hO₂ hR₂
-    (hto p K k Ω hp hU C' hC' P hP s₁ u₁' rd₁' rp₁' s₂ u₂' rd₂' rp₂' hO₁ hR₁' hP₁ hO₂ hR₂' hP₂)
-
 theorem specializationsAgreeOnPointField_of (hJ8L : J8L) : SpecializationsAgreeOnPointField := by
   intro p K k Ω _ _ _ _ _ _ _ hp hU C' hC' P hP s₁ u₁' rd₁' rp₁' s₂ u₂' rd₂' rp₂' hO₁ hR₁ hP₁
     hO₂ hR₂ hP₂ a ha b

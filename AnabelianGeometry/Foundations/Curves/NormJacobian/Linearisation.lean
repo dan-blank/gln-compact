@@ -16,13 +16,6 @@ def LineSubstPolynomial (Th : Polynomial (MvPolynomial (Fin s) k)) (u : Fin s �
 def LineSubstFirstOrderCoeff (Th : Polynomial (MvPolynomial (Fin s) k)) (u : Fin s → k) : k[X] :=
   FirstOrderCoeff (LineSubstPolynomial Th u)
 
-theorem eval_aeval_line_subst (u : Fin s → k) (ε : k) (q : MvPolynomial (Fin s) k) :
-    (MvPolynomial.aeval (fun r => C (u r) * X) q).eval ε = MvPolynomial.eval (fun r => u r * ε) q := by
-  induction q using MvPolynomial.induction_on with
-  | C a => simp
-  | add p q hp hq => simp [hp, hq]
-  | mul_X p y hp => simp [hp]
-
 theorem lineSubstPolynomial_map_evalRingHom (Th : Polynomial (MvPolynomial (Fin s) k)) (u : Fin s → k) (ε : k) :
     (LineSubstPolynomial Th u).map (evalRingHom ε) = Th.map (MvPolynomial.eval (fun r => u r * ε)) := by
   unfold LineSubstPolynomial

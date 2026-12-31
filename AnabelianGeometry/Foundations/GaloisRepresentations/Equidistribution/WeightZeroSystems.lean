@@ -129,11 +129,6 @@ def Lar : Prop := ∀ (r : ℕ) [Fact r.Prime] (G : Type) [Group G] [Topological
   ∀ (U : Subgroup G) (F : MvPolynomial ((i : Fin N) × Fin (d i) × Fin (d i)) (PadicAlgCl r)), IsOpen (U : Set G) →
     (∀ g ∈ U, MvPolynomial.eval (fun x => ρ x.1 g x.2.1 x.2.2) F = 0) → ∀ s : (i : Fin N) → Matrix (Fin (d i)) (Fin (d i)) (PadicAlgCl r), (∀ i, (s i).det = 1) →
       MvPolynomial.eval (fun x => s x.1 x.2.1 x.2.2) F = 0
-def HStr : Prop := ∀ (ka kb σ : Type) [Field ka] [Field kb] [Algebra ka kb] [Finite σ] (l : ℕ) [Fact l.Prime] (h : ℕ → (σ → kb) → PadicAlgCl l) (io : PadicAlgCl l →+* ℂ) (C₀ : ℝ) (j : ℕ),
-  Base ka kb l → IsGenericallySystemCombination ka ⊥ h → (∀ n, 1 ≤ n → ∑ᶠ (z : σ → kb) (_ : ∀ i, z i ^ Nat.card ka ^ n = z i), ‖io (h n z)‖ ^ 2 ≤ C₀) →
-  ∃ (C de : ℝ) (a : ℂ →₀ ℤ), 0 < de ∧ (∀ x ∈ a.support, ‖x‖ = 1) ∧ ∀ n, 1 ≤ n → ∃ Z : Finset (σ → kb), (Z.card : ℝ) ≤ C * ((Nat.card ka : ℝ) ^ n) ^ j ∧
-    (∀ z ∈ Z, ∀ i, z i ^ Nat.card ka ^ n = z i) ∧ (∀ z ∉ Z, (∀ i, z i ^ Nat.card ka ^ n = z i) → ‖io (h n z)‖ ^ 2 ≤ C / ((Nat.card ka : ℝ) ^ n) ^ (j + 1)) ∧
-    ‖((∑ z ∈ Z, ‖io (h n z)‖ ^ 2 : ℝ) : ℂ) - a.sum fun x b => (b : ℂ) * x ^ n‖ ≤ C * ((Nat.card ka : ℝ) ^ n) ^ (-de)
 end PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution
 namespace PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution
 open HE PadicSections.B PadicSections.V IsLocalRing
@@ -158,8 +153,6 @@ def HeightOnePrimesLocallyPrincipal : Prop := ∀ (k A : Type) [Field k] [IsAlgC
 def BranchLocusPurity : Prop := ∀ (ka kb : Type) [Field ka] [Field kb] [Algebra ka kb] (l : ℕ) [Fact l.Prime] (A : Type) [CommRing A] [IsDomain A] [Algebra ka A] (a : A) (R : LadicGaloisSystem l A), Base ka kb l → Nice ka A a →
   (∀ (O : ValuationSubring (FractionFieldClosure A)) (g : FractionFieldGaloisGroup A), IsClosedEquicharRankOneValuedField (FractionFieldClosure A) O → (∀ x : A, algebraMap A (FractionFieldClosure A) x ∈ O) → O.valuation (algebraMap A (FractionFieldClosure A) a) = 1 → InertAt g O → R.ρ g = 1) →
   ∃ a', a ∣ a' ∧ Nice ka A a' ∧ R.Unr kb ka a'
-def Lat : Prop := ∀ (l : ℕ) [Fact l.Prime] (A : Type) [CommRing A] [IsDomain A] (R : LadicGaloisSystem l A), ∃ (E : IntermediateField ℚ_[l] (PadicAlgCl l)) (P : GL (Fin R.d) (PadicAlgCl l)),
-  FiniteDimensional ℚ_[l] E ∧ ∀ g i j, (P * R.ρ g * P⁻¹).val i j ∈ E ∧ ‖(P * R.ρ g * P⁻¹).val i j‖ ≤ 1
 end PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution
 namespace PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution
 open HE Matrix
@@ -241,11 +234,6 @@ namespace PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution
 open HE
 def one (l : ℕ) [Fact l.Prime] (A : Type) [CommRing A] [IsDomain A] : LadicGaloisSystem l A :=
   ⟨1, 1, fun _ _ => continuous_const, ⊥, inferInstance, fun _ i j => by rw [Subsingleton.elim i j]; simp⟩
-def Mem : Prop := ∀ (ka kb : Type) [Field ka] [Field kb] [Algebra ka kb] (l d : ℕ) [Fact l.Prime], Base ka kb l →
-  Nice ka (MvPolynomial (Fin d) ka) 1 ∧ (one l (MvPolynomial (Fin d) ka)).IsNormalizedPureSystem ka kb 1 ∧ (one l (MvPolynomial (Fin d) ka)).IsGeometricallySimple ∧ (∃ g : FractionFieldGaloisGroup (MvPolynomial (Fin d) ka), Deg ka g 1) ∧
-  (∃ e : FractionFieldClosure (MvPolynomial (Fin d) ka) →+* FractionFieldClosure (Polynomial (MvPolynomial (Fin d) ka)), PushforwardHypotheses ka kb 1 (one l _) e) ∧
-  (∃ R : LadicGaloisSystem l (Polynomial ka), R.IsNormalizedPureSystem ka kb 1 ∧ ∃ g, Geo g ∧ R.ρ g ≠ 1) ∧ IsGenericallySystemCombination ka ⊥ fun (_ : ℕ) (_ : Fin d → kb) => (1 : PadicAlgCl l)
-def Mem0 : Prop := haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩; Base (ZMod 2) (AlgebraicClosure (ZMod 2)) 3
 end PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution
 namespace PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution
 open HE
@@ -257,10 +245,4 @@ def Res : Prop := ∀ (ka kb : Type) [Field ka] [Field kb] [Algebra ka kb] (l : 
     (∀ n, 1 ≤ n → Set.BijOn (fun z : D →ₐ[ka] kb => z.comp f) (RationalPointsOfBasicOpen ka kb 1 n) {z ∈ RationalPointsOfBasicOpen ka kb b n | ∀ x, u x = 0 → z (algebraMap A B x) = 0}) ∧
     (∃ T : LadicGaloisSystem l D, ∃ h : T.d = R.d, ∀ g, (T.ρ g).val = (R.ρ (φ g)).val.submatrix (Fin.cast h) (Fin.cast h)) ∧ R.ρ '' (φ '' {g | Geo g}) = R.ρ '' ImageFixingElements e ∧
     ∀ n (z : D →ₐ[ka] kb) g, Frb z n g → Frb (z.comp f) n (φ g)
-def Gap : Prop := ∀ (ka kb : Type) [Field ka] [Field kb] [Algebra ka kb] (l : ℕ) [Fact l.Prime] (A : Type) [CommRing A] [IsDomain A] [Algebra ka A] (a : A) (P : LadicGaloisSystem l A) (io : PadicAlgCl l →+* ℂ), Base ka kb l → Nice ka A a → Algebra.trdeg ka A = 1 → P.Unr kb ka a → P.Pure kb ka a io 0 →
-  ∀ (c : ℕ) (B₁ B₂ : Multiset (PadicAlgCl l)), 1 ≤ c → (∃ g : FractionFieldGaloisGroup A, Deg ka g c) → (∀ g : FractionFieldGaloisGroup A, ∀ n, Deg ka g n → c ∣ n) → B₂.card = Module.finrank (PadicAlgCl l) (P.cofix {g | Geo g}) →
-    (∀ x ∈ B₂, ‖io x‖ = (Nat.card ka : ℝ) ^ c) → (∀ n, 1 ≤ n → ∑ᶠ z ∈ RationalPointsOfBasicOpen ka kb a (c * n), P.tr (c * n) z = c * ((B₂.map (· ^ n)).sum - (B₁.map (· ^ n)).sum)) →
-    ∀ x ∈ B₁, ‖io x‖ < (Nat.card ka : ℝ) ^ c
-def ChebotarevOnCurve₂ : Prop := ∀ (ka kb : Type) [Field ka] [Field kb] [Algebra ka kb] (l : ℕ) [Fact l.Prime] (A : Type) [CommRing A] [IsDomain A] [Algebra ka A] (a : A) (U : Subgroup (FractionFieldGaloisGroup A)), Base ka kb l → Nice ka A a → Algebra.trdeg ka A = 1 → IsOpen (U : Set (FractionFieldGaloisGroup A)) →
-  ∃ n₀, ∀ n g, n₀ ≤ n → Deg ka g n → ∃ z ∈ RationalPointsOfBasicOpen ka kb a n, ∃ g', Frb z n g' ∧ g⁻¹ * g' ∈ U
 end PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution

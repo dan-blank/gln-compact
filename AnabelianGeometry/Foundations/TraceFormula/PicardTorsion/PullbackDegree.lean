@@ -88,10 +88,6 @@ theorem push_pull (c : UnramifiedGaloisCover₂ k F F') (D : HDiv k F) :
       ← Nat.card_eq_fintype_card,
       IsGalois.card_aut_eq_finrank]
 
-theorem pushPull : PushPullbackDivisor := by
-  intro k F F' _ _ _ _ _ _ _ _ _ _ c D
-  exact push_pull c D
-
 theorem deg_push [IsAlgClosed k] (hF : IsFunField k F) (hF' : IsFunField k F') (c : UnramifiedGaloisCover₂ k F F')
     (E : HDiv k F') : HDiv.deg (c.push E) = HDiv.deg E := by
   unfold HDiv.deg UnramifiedGaloisCover₂.push

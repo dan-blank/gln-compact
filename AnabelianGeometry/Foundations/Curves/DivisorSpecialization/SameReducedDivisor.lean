@@ -1,6 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Curves.DivisorSpecialization.ReducedBasisSpans
-import AnabelianGeometry.Foundations.Curves.DivisorSpecialization.Main
+import AnabelianGeometry.Foundations.Curves.DivisorSpecialization.Part01
 import AnabelianGeometry.Foundations.Curves.RationalPlaces.Values
 
 noncomputable section

@@ -13,8 +13,4 @@ def PivotSet (X : DiscExpansionDatum M k τ r) : Set (PolarIndex r) := {p | ∃ 
 end D1ESp
 def FinitelyManyGaps : Prop := ∀ (l : ℕ) [Fact l.Prime] (Ω κ F : Type) [Field Ω] [Field κ] [Field F] [Algebra Ω F] (b : ConstantFieldWithResidueMap l Ω κ) (M : GaussModel b F) (k : FinitePadicSubfield l) τ,
   (∀ w : M.SpecialFibrePlace, M.red w.1 M.t ∉ w.2.1 → M.Gd w) → ∀ r (X : DiscExpansionDatum M k τ r), (PivotSet X)ᶜ.Finite
-def PivotLift : Prop := ∀ (l : ℕ) [Fact l.Prime] (Ω κ F : Type) [Field Ω] [Field κ] [Field F] [Algebra Ω F] (b : ConstantFieldWithResidueMap l Ω κ) (M : GaussModel b F) (k : FinitePadicSubfield l) τ,
-  (∀ w : M.SpecialFibrePlace, M.red w.1 M.t ∉ w.2.1 → M.Gd w) → ∀ r (X : DiscExpansionDatum M k τ r), ∀ p ∈ PivotSet X, ∃ g, IsRegularOffDiscs X g ∧ HasFinitePolarPart X g ∧
-    (∀ j i, X.e g j i ∈ IntegerSubring₃ k) ∧ (∀ j i, ‖X.e g j i‖ ≤ 1) ∧ po (X.e g) p = 1 ∧
-    ∀ p' ∈ PivotSet X, PolarIndexOrder p < PolarIndexOrder p' → po (X.e g) p' = 0
 end PadicSections.G.LocalCurveModels

@@ -10,10 +10,6 @@ namespace G
 
 open Polynomial
 
-theorem charpoly_newton_identities_holds : MatrixNewtonIdentities := by
-  intro R _ n A k hk
-  exact CharpolyNewtonIdentities.newton_identity_charpoly_coeff_trace_pow R n A k hk
-
 theorem charpoly_map_eq_of_trace_pow_eq (l c n N : ℕ) (hl : l.Prime) (hc : 1 ≤ c)
     (hN : N = l ^ (c + padicValNat l n.factorial)) (hdv : l ^ c ∣ N)
     (A : Matrix (Fin n) (Fin n) (ZMod N)) (P : ℤ[X]) (t : ℕ → ℤ) (hPm : P.Monic)

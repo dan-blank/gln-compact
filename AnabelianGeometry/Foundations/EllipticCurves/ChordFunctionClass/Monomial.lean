@@ -65,8 +65,6 @@ theorem hasNoPolarPart_iff_polar_eq_zero {x : K} : HasNoPolarPart L x ↔ po (L.
     simp only [po, Pi.zero_apply] at this
     rwa [show -((((-n - 1).toNat : ℕ) : ℤ) + 1) = n by omega] at this
 
-theorem singleDisc_coeff_const (s : S) (i : ℤ) : L.co (L.c s) 0 i = if i = 0 then s else 0 := L.cs s 0 i
-
 theorem singleDisc_norm_const (s : S) : ‖L.c s‖ = ‖s‖ := by
   apply le_antisymm
   · exact (L.nr _ ‖s‖ (norm_nonneg _)).2 fun j i => by

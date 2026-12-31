@@ -52,10 +52,6 @@ theorem hasOrderGeOn_sub {S : Set (HPlace k F)} {G : HDiv k F} {f g : F} (hf : H
     (hg : HasOrderGeOn S G g) : HasOrderGeOn S G (f - g) := fun V t hV ht =>
   (Valuation.map_sub _ f g).trans (max_le (hf V t hV ht) (hg V t hV ht))
 
-theorem hasOrderGeOn_add {S : Set (HPlace k F)} {G : HDiv k F} {f g : F} (hf : HasOrderGeOn S G f)
-    (hg : HasOrderGeOn S G g) : HasOrderGeOn S G (f + g) := fun V t hV ht =>
-  (Valuation.map_add _ f g).trans (max_le (hf V t hV ht) (hg V t hV ht))
-
 theorem mem_riemannRochAddLocalSubmodule_iff_compl_left {C : Set (HPlace k F)} {E : HDiv k F} {f : F} :
     f ∈ riemannRochAddLocalSubmodule k C E ↔ ∃ a b, HasOrderGeOn Cᶜ E a ∧ HasOrderGeOn C E b ∧ a + b = f := by
   unfold riemannRochAddLocalSubmodule

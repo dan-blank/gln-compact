@@ -86,17 +86,6 @@ theorem gen_mem {m : ℕ} {c : A0k om q κ Fs} (hc : c ∈ PoleOrderFiltrationSt
     (hl : l < Fb.natDegree) : AdjoinRoot.of _ c * levelAdjoinedRoot om q κ Fs Fb ^ l ∈ LevelAlgebraFiltration om q κ Fs Fb m :=
   Submodule.subset_span ⟨c, hc, l, Set.mem_Iio.mpr hl, rfl⟩
 
-theorem exists_mul_mem_filtration_add₂ (hm : Fb.Monic) (u : LevelAdjoinRootRing om q κ Fs Fb) : ∃ c, ∀ M, ∀ g ∈ PoleOrderFiltrationStep (WittLevelRing om q κ) (TeichmullerLiftedPoints om q κ Fs) M,
-    AdjoinRoot.of _ g * u ∈ LevelAlgebraFiltration om q κ Fs Fb (M + c) := by
-  obtain ⟨v, rfl⟩ := rep om q κ Fs Fb hm u
-  choose cf hcf using fun l => PsiFa.ex_mem (v l)
-  refine ⟨∑ l ∈ Finset.range Fb.natDegree, cf l, fun M g hg => ?_⟩
-  rw [Finset.mul_sum]
-  refine Submodule.sum_mem _ fun l hl => ?_
-  rw [← mul_assoc, ← map_mul]
-  refine gen_mem om q κ Fs Fb (DenominatorFiltration.mono ?_ (PsiFa.mul_mem hg (hcf l))) (Finset.mem_range.mp hl)
-  exact Nat.add_le_add_left (Finset.single_le_sum (fun _ _ => Nat.zero_le _) hl) M
-
 end PsiFb
 end G
 end PadicSections

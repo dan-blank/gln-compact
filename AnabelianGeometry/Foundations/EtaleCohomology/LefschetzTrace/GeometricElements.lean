@@ -34,9 +34,6 @@ def towerElementOfGeometric (h : GeometricFunctionFieldClauses p l X L S rs) (g 
     towerGaloisGroup₂ (kF (K := K) p) L (HE.Cl K) l S :=
   AlgEquiv.ofRingEquiv (f := rs g) (geometricPart_fixes_base_of_clauses h g hg)
 
-theorem towerElementOfGeometric_apply (h : GeometricFunctionFieldClauses p l X L S rs) (g : X.G) (hg : g.1 ∈ HE.barPart (K := K) p X.G) (t) :
-    towerElementOfGeometric h g hg t = rs g t := rfl
-
 end Tw
 
 section Mat

@@ -40,6 +40,4 @@ def U2 := ForAllFunctionFieldsAndRanks fun ka K _ _ _ l _ sq r => ∀ (S : Finse
   ∃ c : Fam ka K r →₀ LadicAlgebraicClosure₂ l, (∀ h ∈ c.support, B2.IsSupportedOnPlaces₂ S h) ∧ ∀ g, IsAdelicFamily g → φ' g = c.sum fun h x => x * φ (g * h)
 def U3 := ForAllFunctionFieldsAndRanks fun ka K _ _ _ l _ sq r => ∀ (S : ValuationSubringSet K) (A : Sat ka K (LadicAlgebraicClosure₂ l)), Cusp r sq S A → ∃ E : IntermediateField ℚ (LadicAlgebraicClosure₂ l), FiniteDimensional ℚ E ∧ ∀ V : P ka K, V.1 ∉ S →
   (∀ j, (A V).esymm j ∈ E) ∧ ∀ x ∈ A V, IsIntegral ℤ (sq ^ ((r - 1) * V.deg) * x) ∧ IsIntegral ℤ (sq ^ ((r - 1) * V.deg) / x)
-def ExistsRepresentationInEachRank := ForAllFunctionFieldsAndRanks fun ka K _ _ _ l _ _ r => 1 ≤ r → ∃ σ : Gal K l r, σ.IsIrreducibleFiniteOrderDet ka
-def GaloisSideImplications : Prop := (WeakChebotarevFunctionField → U0) ∧ (HCh → HAv → LanglandsCorrespondenceForAll → U0 → U1) ∧ (FunctionFieldLFunctionRoots.WeilDifferentialExists → CuspFormHypothesesConjunction → U2 ∧ U3) ∧ (FunctionFieldLFunctionRoots.WeilDifferentialExists → OmC → CuspFormHypothesesConjunction → B2.CuspidalEigensystemTwoPlaces → U0 → U1 → U2 → U3 → LC)
 end PadicSections.G.PurityGeneralLinear

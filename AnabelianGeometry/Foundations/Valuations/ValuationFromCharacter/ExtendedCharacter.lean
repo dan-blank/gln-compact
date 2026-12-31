@@ -55,11 +55,6 @@ theorem inv_mem_ratFuncShiftCarrier (H : D.Hyp) {t : D.Om} (ht : t ∈ D.GG) {r 
   · obtain ⟨g1, -⟩ := D.p3_inv1 H ht hr hk
     exact (D.mem_ratFuncShiftCarrier_of_generic H ht (D.p3_inv H g1).1).1
 
-theorem p3_unit (H : D.Hyp) {t : D.Om} (ht : t ∈ D.GG) (x : D.ratFuncShiftSubring H ht)
-    (h0 : D.subringRingHomOfGeneric H ht x ≠ 0) : IsUnit x := by
-  obtain ⟨hx0, hxi⟩ := D.inv_mem_ratFuncShiftCarrier H ht x.2 h0
-  exact isUnit_iff_exists_inv.mpr ⟨⟨_, hxi⟩, Subtype.ext (mul_inv_cancel₀ hx0)⟩
-
 noncomputable def sourceCharExtendOne (x : D.Om) : Multiplicative D.DD := by
   classical
   exact if hx : x = 0 then 1 else D.ka (Units.mk0 x hx)

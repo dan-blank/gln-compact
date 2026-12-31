@@ -105,9 +105,6 @@ def GaloisToKAut (ι : K →+* L1) (σ : L1 ≃ₐ[ConstantFieldCompositum (kk :
       rw [IsScalarTower.algebraMap_apply (AlgebraicClosure kk) (ConstantFieldCompositum (kk := kk) ι) L1,
         σ.symm.commutes]⟩⟩
 
-theorem galoisToKAut_apply (ι : K →+* L1) (σ : L1 ≃ₐ[ConstantFieldCompositum (kk := kk) ι] L1) (z : L1) :
-    (GaloisToKAut ι σ).σ z = σ z := rfl
-
 theorem galoisToKAut_geo (ι : K →+* L1) (σ : L1 ≃ₐ[ConstantFieldCompositum (kk := kk) ι] L1) :
     LFunctionModPrime.IsGeometricAut ι (GaloisToKAut ι σ) := by
   refine ⟨fun x => ?_, fun a => ?_⟩
@@ -155,13 +152,6 @@ theorem galoisToKAut_ofGeo (ι : K →+* L1)
     (hι : ∀ a : kk, ι (algebraMap kk K a) = algebraMap _ L1 (algebraMap kk (AlgebraicClosure kk) a))
     (g : ConstantPreservingAut₃ (AlgebraicClosure kk) L1) (hg : LFunctionModPrime.IsGeometricAut ι g) :
     GaloisToKAut ι (GeometricAutToGalois ι hι g hg) = g :=
-  PadicSections.V.functionFieldAut_ext₂ (by ext z; rfl)
-
-theorem galoisToKAut_mul (ι : K →+* L1) (σ τ : L1 ≃ₐ[ConstantFieldCompositum (kk := kk) ι] L1) (z : L1) :
-    (GaloisToKAut ι (σ * τ)).σ z = (GaloisToKAut ι σ).σ ((GaloisToKAut ι τ).σ z) := rfl
-
-theorem galoisToKAut_inv (ι : K →+* L1) (σ : L1 ≃ₐ[ConstantFieldCompositum (kk := kk) ι] L1) :
-    GaloisToKAut ι σ⁻¹ = (GaloisToKAut ι σ).inv :=
   PadicSections.V.functionFieldAut_ext₂ (by ext z; rfl)
 
 theorem chL_mul_eq_and_pow_eq_one (ι : K →+* L1) (y : L1) (b : K) (hb : b ≠ 0) (d : ℕ) (hd : 1 ≤ d)

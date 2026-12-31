@@ -18,15 +18,6 @@ theorem transcendental_sub_algebraMap₂ {t : F} (ht : Transcendental Ω t) (c :
     h.isIntegral.add isIntegral_algebraMap
   simpa using this.isAlgebraic
 
-theorem transcendental_affine {t : F} (ht : Transcendental Ω t) {c : Ω} (hc : c ≠ 0) (d : Ω) :
-    Transcendental Ω (algebraMap Ω F c * (t - algebraMap Ω F d)) := by
-  intro h; apply transcendental_sub_algebraMap₂ ht d
-  have : IsIntegral Ω (algebraMap Ω F c⁻¹ * (algebraMap Ω F c * (t - algebraMap Ω F d))) :=
-    isIntegral_algebraMap.mul h.isIntegral
-  have hc' : algebraMap Ω F c ≠ 0 := (_root_.map_ne_zero _).2 hc
-  rw [map_inv₀, ← mul_assoc, inv_mul_cancel₀ hc', one_mul] at this
-  exact this.isAlgebraic
-
 theorem adjoin_simple_sub_algebraMap_eq (t : F) (d : Ω) : Ω⟮t - algebraMap Ω F d⟯ = Ω⟮t⟯ := by
   have := adjoin_simple_affine_eq (K := Ω) t (c := 1) d one_ne_zero
   simpa using this

@@ -22,40 +22,11 @@ theorem isGenus_unique₁₃ {g1 g2 : ℤ} (h1 : IsGenus k F g1) (h2 : IsGenus k
   have b := (h1.1 D2).2
   omega
 
-theorem eq_of_isDivOf_of_isDivOf₂ (hU : ∀ V : HPlace k F, ∃ t : F, IsUnif V t) {f : F} {D D' : HDiv k F}
-    (hD : IsDivOf k F f D) (hD' : IsDivOf k F f D') : D = D' := by
-  ext V
-  obtain ⟨t, ht⟩ := hU V
-  have h := hD V t ht
-  rw [hD' V t ht] at h
-  exact ((valuation_uniformizer_zpow_inj V ht _ _).1 h).symm
-
-theorem nonneg_add_of_isDivOf_of_inL (hU : ∀ V : HPlace k F, ∃ t : F, IsUnif V t) {f : F} {D Df : HDiv k F}
-    (hf : IsDivOf k F f Df) (hL : InL D f) (V : HPlace k F) : 0 ≤ Df V + D V := by
-  obtain ⟨t, ht⟩ := hU V
-  have h1 := hL V t ht
-  rw [hf V t ht] at h1
-  have := (valuation_uniformizer_zpow_le_iff V ht _ _).1 h1
-  omega
-
-theorem one_le_of_isDivOf_of_valuation_lt_one {f : F} {Df : HDiv k F} (hf : IsDivOf k F f Df) {V : HPlace k F} {t : F}
-    (ht : IsUnif V t) (h : V.1.valuation f < 1) : 1 ≤ Df V := by
-  rw [hf V t ht] at h
-  by_contra hc
-  have h2 : V.1.valuation t ^ (0 : ℤ) ≤ V.1.valuation t ^ (Df V) :=
-    (valuation_uniformizer_zpow_le_iff V ht _ _).2 (by omega)
-  rw [zpow_zero] at h2
-  exact absurd h (not_lt.2 h2)
-
 theorem nonneg_of_isDivOf_of_mem {f : F} {Df : HDiv k F} (hf : IsDivOf k F f Df) {V : HPlace k F} {t : F}
     (ht : IsUnif V t) (h : f ∈ V.1) : 0 ≤ Df V := by
   have h1 := (V.1.valuation_le_one_iff f).2 h
   rw [hf V t ht, ← zpow_zero (V.1.valuation t)] at h1
   exact (valuation_uniformizer_zpow_le_iff V ht _ _).1 h1
-
-theorem valuation_eq_one_of_divisor_eq_zero {f : F} {Df : HDiv k F} (hf : IsDivOf k F f Df) {V : HPlace k F} {t : F}
-    (ht : IsUnif V t) (h : Df V = 0) : V.1.valuation f = 1 := by
-  rw [hf V t ht, h, zpow_zero]
 
 end Gen
 

@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Combinatorics.DigitPatterns.ReadingStatement
+import AnabelianGeometry.Foundations.Combinatorics.DigitPatterns.Defs
 
 noncomputable section
 
@@ -19,14 +19,6 @@ abbrev FreeDigitWord (q i : ℕ) : Type := Fin i.factorial → ↥(backgroundLet
 def pv (n : ℕ) (arcs : List (ℕ × List (Fin 3 → ℕ))) (y : ℕ) : Option (Fin 3 → ℕ) :=
   (arcs.find? fun a => decide ((y % n + n - a.1 % n) % n < a.2.length)).map
     fun a => a.2.getD ((y % n + n - a.1 % n) % n) (fun _ => 0)
-
-def blkOf (X : Src K) (wj : Fin X.J → List (Idx X.J X.t → ℕ)) (f1 f2 : List (Fin 3 → ℕ)) (N : ℕ) :
-    List (Fin 3 → ℕ) :=
-  f1 ++ (List.finRange X.J).flatMap (fun j => (List.replicate N ((wj j).map (prj j))).flatten) ++ f2
-
-def offOf (X : Src K) (wj : Fin X.J → List (Idx X.J X.t → ℕ)) (f1 : List (Fin 3 → ℕ)) (N : ℕ)
-    (j : Fin X.J) : ℕ :=
-  f1.length + N * ∑ j' : Fin X.J, if j' < j then (wj j').length else 0
 
 def arcsOf (X : Src K) (wep : List (Idx X.J X.t → ℕ)) (blk : List (Fin 3 → ℕ)) (n ta : ℕ) :
     List (ℕ × List (Fin 3 → ℕ)) :=
@@ -55,16 +47,6 @@ def PositionsAdmissible (X : Src K) (L B n ta : ℕ) : Prop :=
     Disjoint (arc n (ta + (X.la j' n).val + n - (X.la j1 n).val) B)
       (arc n (ta + (X.la j' n).val + n - (X.la j2 n).val) B))
 
-def et (X : Src K) (len : ℕ) : ℝ :=
-  ((((3 * qq X) ^ (X.J - 1) * qq X ^ X.t : ℕ) : ℝ)⁻¹) ^ len
-
-def CopyOccurs (X : Src K) (wj : Fin X.J → List (Idx X.J X.t → ℕ)) (off : Fin X.J → ℕ) (n ta : ℕ)
-    (d : ℕ → Fin 3 → ℕ) (j : Fin X.J) (c : ℕ) : Prop :=
-  ∀ x (hx : x < (wj j).length),
-    let pos := ta + (X.la j n).val + off j + c * (wj j).length + x
-    (∀ r : Fin X.t, uL X n d pos (Sum.inr r) = (wj j).get ⟨x, hx⟩ (Sum.inr r)) ∧
-    ∀ j', j' ≠ j → d ((pos + n - (X.la j' n).val) % n) = prj j' ((wj j).get ⟨x, hx⟩)
-
 end DigitBackgroundSet
 end G
 end PadicSections
@@ -90,40 +72,6 @@ def Rot : Prop :=
 def dP {q i : ℕ} (P : Finset ℕ) (g : ℕ → Fin 3 → ℕ) (h : FreeDigitWord q i) : ℕ → Fin 3 → ℕ := fun y =>
   if y % i.factorial ∈ P then g (y % i.factorial)
   else (h ⟨y % i.factorial, Nat.mod_lt _ (Nat.factorial_pos i)⟩).1
-
-def Four : Prop :=
-  ∀ (p : ℕ) (X : Src K), SrcAx p X → 2 < qq X → Ind X →
-  ∀ (b : ℕ) (k : Fin X.t → ℤ), k ≠ 0 → ∀ ε : ℝ, 0 < ε → ∃ i0 : ℕ, ∀ i, i0 ≤ i →
-    ∀ (P : Finset ℕ), P.card ≤ b → ∀ (g : ℕ → Fin 3 → ℕ) (ta : ℕ),
-      ‖((Fintype.card (FreeDigitWord (qq X) i) : ℂ))⁻¹ * ∑ h : FreeDigitWord (qq X) i,
-        Complex.exp (2 * Real.pi * Complex.I * ((∑ r : Fin X.t, (k r : ℝ) *
-          ((qq X : ℝ) ^ ta * ((xa X i.factorial (aOf X i.factorial (dP P g h)) (Sum.inr r)).val : ℝ) /
-            ((qq X : ℝ) ^ i.factorial - 1)) : ℝ) : ℂ))‖ ≤ ε
-
-def DigitPatternEstimates : Prop :=
-  ∀ (p : ℕ) (X : Src K), SrcAx p X → 2 < qq X → Far X → Ind X →
-  ∀ (wep : List (Idx X.J X.t → ℕ)) (wj : Fin X.J → List (Idx X.J X.t → ℕ)) (f1 f2 : List (Fin 3 → ℕ)),
-    wep ≠ [] → (∀ j, wj j ≠ []) →
-    (∀ l ∈ wep, ∀ idx, l idx < qq X) → (∀ j, ∀ l ∈ wj j, ∀ idx, l idx < qq X) →
-    (∀ l ∈ f1, ∀ w, l w < qq X) → (∀ l ∈ f2, ∀ w, l w < qq X) →
-    (∀ j, ∀ l ∈ wj j, ∀ j', j' ≠ j → InBackground (qq X) (prj j' l)) →
-  ∀ N : ℕ, 1 ≤ N → ∀ ε : ℝ, 0 < ε → ∃ i0 : ℕ, ∀ i, i0 ≤ i → ∀ ta : ℕ,
-    PositionsAdmissible X wep.length (blkOf X wj f1 f2 N).length i.factorial ta →
-    ((qq X : ℝ) ^ (X.t * wep.length))⁻¹ - ε ≤
-      frac (q := qq X) (i := i) (fun h => ∀ x (hx : x < wep.length), ∀ r : Fin X.t,
-        uL X i.factorial (dW X wep (blkOf X wj f1 f2 N) i ta h) x (Sum.inr r) =
-          wep.get ⟨x, hx⟩ (Sum.inr r)) ∧
-    ∀ j : Fin X.J, frac (q := qq X) (i := i) (fun h => ¬ ∃ c < N,
-        CopyOccurs X wj (offOf X wj f1 N) i.factorial ta (dW X wep (blkOf X wj f1 f2 N) i ta h) j c) ≤
-      (1 - et X (wj j).length) ^ N + ε
-
-def Box : Prop := Four (K := K) → DigitPatternEstimates (K := K)
-
-def Un : Prop := Pos (K := K) → Rot (K := K) → DigitPatternEstimates (K := K) → D6b (K := K)
-
-theorem d6b_of_cut (hP : Pos (K := K)) (hR : Rot (K := K)) (hF : Four (K := K)) (hB : Box (K := K))
-    (hU : Un (K := K)) : D6b (K := K) :=
-  hU hP hR (hB hF)
 
 end DigitBackgroundSet
 end G

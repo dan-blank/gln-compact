@@ -1,6 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.AbelianVarieties.MultiplicationByP.Reduction
-import AnabelianGeometry.Foundations.AbelianVarieties.MultiplicationByP.ThetaQuotientRegular
+import AnabelianGeometry.Foundations.AbelianVarieties.MultiplicationByP.Cofactors
 
 noncomputable section
 

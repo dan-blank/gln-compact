@@ -26,40 +26,6 @@ theorem inert_conj (g i : HE.GK K) (w : ValuationSubring (HE.Cl K)) (h : HE.Iner
     rw [e]
     simpa [AlgEquiv.mul_apply, AlgEquiv.aut_inv] using this
 
-theorem act_ne_top (g : HE.GK K) (w : ValuationSubring (HE.Cl K)) (hw : w ≠ ⊤) :
-    HE.act g w ≠ ⊤ := by
-  intro h
-  apply hw
-  ext a
-  simp only [ValuationSubring.mem_top, iff_true]
-  have : g a ∈ HE.act g w := by rw [h]; exact ValuationSubring.mem_top _
-  change g.symm (g a) ∈ w at this
-  simpa using this
-
-theorem core_inert (H : Subgroup (HE.GK K))
-    (hI : ∀ w : ValuationSubring (HE.Cl K), w ≠ ⊤ → ∀ i, HE.InertAt i w → i ∈ H) :
-    ∀ w : ValuationSubring (HE.Cl K), w ≠ ⊤ → ∀ i, HE.InertAt i w → i ∈ H.normalCore := by
-  intro w hw i hi b
-  exact hI _ (act_ne_top b w hw) _ (inert_conj b i w hi)
-
-theorem core_open (H : Subgroup (HE.GK K)) (hO : IsOpen (H : Set (HE.GK K))) :
-    IsOpen (H.normalCore : Set (HE.GK K)) := by
-  have : H.FiniteIndex := finiteIndex_of_isOpen_algEquiv H hO
-  exact Subgroup.isOpen_of_isClosed_of_finiteIndex _
-    (H.normalCore_isClosed (Subgroup.isClosed_of_isOpen H hO))
-
-theorem val_le_one_of_pow {F : Type} [Field F] (s : ValuationSubring F) (c : F) (n : ℕ)
-    (hn : 2 ≤ n) (hc : c ^ n = c) : c ∈ s := by
-  rw [← ValuationSubring.valuation_le_one_iff]
-  by_contra h
-  rw [not_le] at h
-  have h2 : s.valuation c ^ n = s.valuation c := by rw [← map_pow, hc]
-  have h3 : s.valuation c < s.valuation c ^ n := by
-    calc s.valuation c = s.valuation c ^ 1 := (pow_one _).symm
-      _ < s.valuation c ^ n := pow_lt_pow_right₀ h (by omega)
-  rw [h2] at h3
-  exact lt_irrefl _ h3
-
 end InertiaConjugationOpen
 end G
 end PadicSections

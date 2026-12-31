@@ -14,26 +14,6 @@ namespace LaurentCoefficientDivision
 
 variable {K Ω : Type} [Field K] [Field Ω] [Algebra K Ω] {C : Cv K Ω}
 
-theorem sum_sup (Φ : C.Frm) (Z : C.Dv) (S : Finset C.CurvePlace₂) (hS : Z.support ⊆ S) (V : C.CurvePlace₂) :
-    ∑ W ∈ Z.support with Φ.lt W V, Z W = ∑ W ∈ S with Φ.lt W V, Z W := by
-  apply Finset.sum_subset (Finset.filter_subset_filter _ hS)
-  intro W hW hW'
-  simp only [Finset.mem_filter, Finsupp.mem_support_iff] at hW hW'
-  by_contra h
-  exact hW' ⟨h, hW.2⟩
-
-theorem leading_coefficient_add (Φ : C.Frm) (X Y : C.Dv) (V : C.CurvePlace₂) : Cv.sg Φ (X + Y) V = Cv.sg Φ X V * Cv.sg Φ Y V := by
-  unfold Cv.sg
-  rw [sum_sup Φ (X + Y) (X.support ∪ Y.support) Finsupp.support_add V,
-    sum_sup Φ X (X.support ∪ Y.support) Finset.subset_union_left V,
-    sum_sup Φ Y (X.support ∪ Y.support) Finset.subset_union_right V]
-  rw [← zpow_add₀ (neg_ne_zero.2 one_ne_zero), ← Finset.sum_add_distrib]
-  simp only [Finsupp.add_apply]
-
-theorem leading_coefficient_ne_zero (Φ : C.Frm) (X : C.Dv) (V : C.CurvePlace₂) : Cv.sg Φ X V ≠ 0 := by
-  unfold Cv.sg
-  exact zpow_ne_zero _ (neg_ne_zero.2 one_ne_zero)
-
 theorem exact (hc : C.HasLaurentCoefficients) {V : C.CurvePlace₂} {t : C.F} (ht : B.IsUnif V t) {n : ℤ} {f : C.F}
     (hf : V.1.valuation f ≤ V.1.valuation t ^ (-n)) (h0 : C.cf V t n f ≠ 0) :
     V.1.valuation f = V.1.valuation t ^ (-n) := by

@@ -18,7 +18,6 @@ def LatticeCosetCharacter (y₀ : AdelicMatrixFamily ka K k) (D : Fin k → Fin 
 theorem bi_comm (y x : AdelicMatrixFamily ka K k) : bi om ψ y x = bi om ψ x y := by simp only [bi, trace_mul_comm (y _)]
 theorem bi_add (y y' x : AdelicMatrixFamily ka K k) : bi om ψ (y + y') x = bi om ψ y x * bi om ψ y' x := by
   rw [bi, bi, bi, ← ψ.map_add_eq_mul, ← map_add]; congr 2; funext V; simp [add_mul]
-theorem bi_ne (y x : AdelicMatrixFamily ka K k) : bi om ψ y x ≠ 0 := (ψ.val_isUnit _).ne_zero
 section
 variable {O : ValuationSubring K} {π : Kˣ}
 theorem dv_iff_valuation_le_zpow₃ {x : K} {n : ℤ} : Lo.IsDivisibleByUniformizerPow O π x n ↔ O.valuation x ≤ O.valuation π ^ n := by

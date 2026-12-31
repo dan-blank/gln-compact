@@ -50,21 +50,6 @@ theorem pullback_of_isDivOf_cover {C₀ Cm : Cv k Ω} (j : C₀.F →ₐ[Ω] Cm.
   have hg' : g = x * t ^ m := by rw [hx, mul_assoc, inv_mul_cancel₀ (zpow_ne_zero _ ht0), mul_one]
   rw [hg', map_mul, map_zpow₀, map_mul, hjx, one_mul, map_zpow₀]
 
-theorem pullback_of_nsmul_pullback_cover {C₀ Cm : Cv k Ω} (j : C₀.F →ₐ[Ω] Cm.F) {G : Type} [Group G]
-    (ρ : G →* (Cm.F ≃ₐ[Ω] Cm.F)) (hCov : Cov C₀ Cm j ρ) (m : ℕ) (hm : m ≠ 0) {X : C₀.Dv}
-    {Y : Cm.Dv} (h : ZarhinThetaJacobians.IsDivisorPullback₂ j (m • X) (m • Y)) : ZarhinThetaJacobians.IsDivisorPullback₂ j X Y := by
-  intro W V t u hWV ht hu
-  have := h W V t u hWV ht hu
-  have hjt : B.IsUnif W (j t) := hCov.2.1 W t (by rw [und_eq_of_comap_eq j hWV]; exact ht)
-  have hvu : W.1.valuation (j t) = W.1.valuation u := valuation_eq_of_isUnif₁₁ hjt hu
-  rw [hvu] at this ⊢
-  have hb0 : 0 < W.1.valuation u := zero_lt_iff.mpr (B.Voc_unif_ne_zero W hu)
-  have hb1 : W.1.valuation u ≠ 1 := hu.1.ne
-  have e := zpow_right_injective₀ hb0 hb1 this
-  simp only [Finsupp.smul_apply, nsmul_eq_mul] at e
-  have e' : X V = Y W := mul_left_cancel₀ (by exact_mod_cast hm) e
-  rw [e']
-
 end A
 
 end PadicSections.G.Mv

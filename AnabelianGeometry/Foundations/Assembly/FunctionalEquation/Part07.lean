@@ -1,12 +1,21 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Assembly.FunctionalEquation.Part05
-import AnabelianGeometry.Foundations.LFunctions.LefschetzRationality.FixedPlaceSum
-import AnabelianGeometry.Foundations.LFunctions.LefschetzRationality.WeightedTrace
-import AnabelianGeometry.Foundations.Curves.FixedPlaceCount.Main
-import AnabelianGeometry.Foundations.GaloisRepresentations.GeometricTower.Main
+import AnabelianGeometry.Foundations.Assembly.FunctionalEquation.Part04
+import AnabelianGeometry.Foundations.LFunctions.GaussSums.InverseProduct
+import AnabelianGeometry.Foundations.ClassFieldTheory.ExistenceTheorem.WithArtinSchreierCount
+import AnabelianGeometry.Foundations.ClassFieldTheory.LargeConstantExtension.Main
+import AnabelianGeometry.Foundations.Valuations.ResidueNorm.Part04
+import AnabelianGeometry.Foundations.LFunctions.GeometricTower.IntegerRing
+import AnabelianGeometry.Foundations.GaloisRepresentations.GeometricTower.FrobeniusLift
+import AnabelianGeometry.Foundations.LFunctions.GeometricTower.InertiaLifting
+import AnabelianGeometry.Foundations.LFunctions.GeometricTower.PlacesOver
+import AnabelianGeometry.Foundations.TraceFormula.CurveTraceFormula.Main
+import AnabelianGeometry.Foundations.LinearAlgebra.MatrixRoots.TracePowerRoots
+import AnabelianGeometry.Foundations.LFunctions.GeometricTower.TraceStatements
+import AnabelianGeometry.Foundations.Curves.FixedPlaceCount.PlaceBelow
+import AnabelianGeometry.Foundations.Curves.FixedPlaceCount.OrbitCounting
+import AnabelianGeometry.Foundations.LFunctions.GeometricTower.PlaceStabilisers
 import AnabelianGeometry.Foundations.ClassFieldTheory.Reciprocity.Main
-import AnabelianGeometry.Foundations.LFunctions.PlacesAbove.DoubleCosets
-import AnabelianGeometry.Foundations.LFunctions.MackeyFormula.FrobeniusPowers
+import AnabelianGeometry.Foundations.Families.FrobeniusTraces.FrobeniusPowers
 import AnabelianGeometry.Foundations.ClassFieldTheory.KummerCharacters.SelmerEmbedding
 import AnabelianGeometry.Foundations.ClassFieldTheory.HeckeCharacterBound.UpperBound
 import AnabelianGeometry.Foundations.ClassFieldTheory.KummerSelmerCount.LowerBound
@@ -17,16 +26,9 @@ namespace PadicSections
 namespace G
 namespace FunctionFieldLFunctionRoots
 
-theorem lFunction_rationality : LratX :=
-  twistedLRational_of_setup_count existsTowerSetup_holds (fixedPlaceTraceCount_of weightedTraceAtFixedPlace_holds fixedPlacePairCount_holds)
-
 theorem tameCharacterCount_holds : TameCharacterCount :=
   tameCharacterCount_of2 (artinReciprocityCharacters_of_reciprocity (bId_of base_holds) reciprocity_holds₂) cFInjL_holds base_holds functionFieldDivisorFiniteness_holds
     (heckeCharacterCountUpperBound_of base_holds functionFieldDivisorFiniteness_holds) selmerGroupCardLowerBound_holds
-
-theorem functionalEquationOfRepresentation_of_heckePullback (hSourceGaloisDataForLargePrimes : HeckeCharacterPullback) (h1 : ArtinSchreierClassesFiniteTorsion) (h2 : OrderPHeckeCountBoundSep) (hR : UnramifiedClassesInSepConstExt) : FunctionalEquationOfRepresentation :=
-  functionalEquationOfRepresentation_of_counts_of_mackey (fixedPlaceTraceCount_of weightedTraceAtFixedPlace_holds fixedPlacePairCount_holds) reciprocity_holds₂ hSourceGaloisDataForLargePrimes
-    (mackeyFormulaAtFrobeniusPowers_of places_over_eq_doubleCosets) tameCharacterCount_holds h1 h2 hR
 
 end FunctionFieldLFunctionRoots
 end G

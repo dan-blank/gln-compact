@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.RigidGeometry.LocalDivisibility.Statement
+import AnabelianGeometry.Foundations.RigidGeometry.DiscExpansion.LocalLemma
 noncomputable section
 open Classical Filter
 namespace PadicSections.G.LocalCurveModels
@@ -16,7 +16,4 @@ def DiscParameterDivision : Prop := ∀ (l f r : ℕ) [Fact l.Prime] (k : Finite
     S' * (h - algebraMap B (L (X.w j).1) (∑' n : ℕ, PowerSeries.coeff n (s h) * z ^ n)) =
       (algebraMap (M.Fb (X.w j).1) (L (X.w j).1) (M.red (X.w j).1 (X.ta j)) - algebraMap B (L (X.w j).1) z) * a'
 
-theorem span_parameter_division_of (h : DiscParameterDivision) : SpanParameterDivision := by
-  intro l f r _ k ρ R Ω κ F B _ _ _ _ _ _ _ P b a ε E Y M τ S X L _ _ _ hX rd h1 Q _ j s hA z hz
-  exact h l f r k ρ R Ω κ F B P b a ε E Y M τ S X L hX rd h1 Q j s hA z hz
 end PadicSections.G.LocalCurveModels

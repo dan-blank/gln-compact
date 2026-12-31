@@ -24,20 +24,4 @@ theorem commute_of_isInSaturation {K W : Type} [Field K] [CharZero K] [AddCommGr
   have := (smul_eq_zero.1 h2).resolve_left (by exact_mod_cast hm)
   exact sub_eq_zero.1 this
 
-theorem comp_equivariant_of_smul_eq_sum {K V W : Type} [Field K] [CharZero K] [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
-    {ι : Type} [Fintype ι] (j : V →ₗ[K] W) (gV : Module.End K V) (gW : Module.End K W) (A : ι → W →ₗ[K] V)
-    (Bs : ι → V →ₗ[K] W) (N : ℕ) (hN : N ≠ 0) (hsum : N • j = ∑ s, j ∘ₗ A s ∘ₗ Bs s)
-    (hB : ∀ s, Bs s ∘ₗ gV = gW ∘ₗ Bs s) (hc : ∀ s, gW ∘ₗ (j ∘ₗ A s) = (j ∘ₗ A s) ∘ₗ gW) : j ∘ₗ gV = gW ∘ₗ j := by
-  have h : (N : K) • (j ∘ₗ gV - gW ∘ₗ j) = 0 := by
-    rw [smul_sub, Nat.cast_smul_eq_nsmul, Nat.cast_smul_eq_nsmul, ← LinearMap.smul_comp, ← LinearMap.comp_smul, hsum]
-    rw [sub_eq_zero]
-    apply LinearMap.ext
-    intro z
-    simp only [LinearMap.comp_apply, LinearMap.sum_apply, map_sum]
-    refine Finset.sum_congr rfl fun s _ => ?_
-    have e1 := congrArg (fun G => G z) (hB s)
-    have e2 := congrArg (fun G => G (Bs s z)) (hc s)
-    simp only [LinearMap.comp_apply] at e1 e2
-    rw [e1, e2]
-  exact sub_eq_zero.1 ((smul_eq_zero.1 h).resolve_left (by exact_mod_cast hN))
 end PadicSections.G.LocalCurveModels

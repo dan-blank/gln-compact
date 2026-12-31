@@ -1,4 +1,4 @@
-import AnabelianGeometry.Foundations.Valuations.TameGenerator.NontrivialOnBase
+import AnabelianGeometry.Foundations.Valuations.TameGenerator.InertiaStatements
 import AnabelianGeometry.Foundations.Valuations.TameInertia.GeneratorStatements
 
 namespace PadicSections

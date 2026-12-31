@@ -21,10 +21,6 @@ theorem polarCombination_add (x y : S.K) : PolarCombination S ζ p c (x + y) = P
   rw [e, map_add, map_add, ← mul_add]
   rfl
 
-theorem polarCombination_zero : PolarCombination S ζ p c 0 = 0 := by
-  unfold PolarCombination
-  simp [po]
-
 def PolarCombinationHom : S.K →+ ℂ_[l] := AddMonoidHom.mk' (PolarCombination S ζ p c) (polarCombination_add S ζ p c)
 
 theorem polarCombinationHom_apply (x : S.K) : PolarCombinationHom S ζ p c x = PolarCombination S ζ p c x := rfl

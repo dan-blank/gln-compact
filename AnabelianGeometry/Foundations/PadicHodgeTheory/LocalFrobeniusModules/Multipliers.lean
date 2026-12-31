@@ -47,13 +47,6 @@ def T0 : Prop := ∀ (p : ℕ) [Fact p.Prime] (κ P : Type) [Field κ] [CharP κ
   (∀ ρ > ρ₀, ∀ u : WittFractionField p P, IsPrimitiveDegreeOne p ι ρ u → ∀ s : R.B, ∃ (x : P) (z : WittFractionField p P),
     z ∈ WittDigitsVanishBelow p 1 ∩ RadiusValuationAtLeast p ι 0 0 ∧ R.j u ∣ s - R.j (tm p x * (1 + z)) ∧ R.v ρ s ≤ vv ι x))
 
-def TEx : Prop := ∀ (p : ℕ) [Fact p.Prime] (κ P : Type) [Field κ] [CharP κ p] [PerfectRing κ p]
-  [Field P] [CharP P p] [PerfectRing P p] (ι : P →+* HahnSeries ℚ κ), IsCompletedPerfection p ι →
-  (∀ (ρ₀ : ℚ) (f : ℕ) (R : ValuedFrobeniusRingDatum p P), 1 ≤ f → R.IsNormCompletion p ι ρ₀ →
-  ((∀ ρ > ρ₀, ∀ u : WittFractionField p P, IsPrimitiveDegreeOne p ι ρ u →
-      ∃ U : UntiltData p R, U.IsUntilt p ι ρ₀ ∧ U.ρ = ρ ∧ U.θ (R.j u) = 0) ∧
-    ∀ U : UntiltData p R, U.IsUntilt p ι ρ₀ → ∃ u : WittFractionField p P, IsPrimitiveDegreeOne p ι U.ρ u ∧ ∀ s, U.θ s = 0 ↔ R.j u ∣ s))
-
 def T1 : Prop := ∀ (p : ℕ) [Fact p.Prime] (κ P : Type) [Field κ] [CharP κ p] [PerfectRing κ p]
   [Field P] [CharP P p] [PerfectRing P p] (ι : P →+* HahnSeries ℚ κ), IsCompletedPerfection p ι →
   (∀ (ρ₀ : ℚ) (f : ℕ) (R : ValuedFrobeniusRingDatum p P), 1 ≤ f → R.IsNormCompletion p ι ρ₀ →
@@ -72,23 +65,6 @@ def T3 : Prop := ∀ (p : ℕ) [Fact p.Prime] (κ P : Type) [Field κ] [CharP κ
   (∀ (ρ₀ : ℚ) (f : ℕ) (R : ValuedFrobeniusRingDatum p P), 1 ≤ f → R.IsNormCompletion p ι ρ₀ →
   (∀ (U : UntiltData p R) (d : ℕ) (C : ℚ) (b : WittFractionField p P), U.IsUntilt p ι ρ₀ → 2 ≤ d → Bd p ι ρ₀ C b →
     ∀ y : U.F, ∃ s ∈ TwistedFrobeniusEigenvectors p f R d b, U.θ s = y ∧ R.v U.ρ s = U.w y))
-
-def T6 : Prop := ∀ (p : ℕ) [Fact p.Prime] (κ P : Type) [Field κ] [CharP κ p] [PerfectRing κ p]
-  [Field P] [CharP P p] [PerfectRing P p] (ι : P →+* HahnSeries ℚ κ), IsCompletedPerfection p ι →
-  (∀ (ρ₀ : ℚ) (f : ℕ) (R : ValuedFrobeniusRingDatum p P), 1 ≤ f → R.IsNormCompletion p ι ρ₀ →
-  (∀ (U : UntiltData p R) (b : WittFractionField p P) (a : R.B), IsEigenvectorInThetaKernel p ι ρ₀ f R U b a →
-    (∀ k : WittFractionField p P, IsBoundaryClass p ι ρ₀ f R U b a 0 k ↔ ∃ r ∈ B0 p ι ρ₀, k = r - (⇑(fb p).symm)^[f] r) ∧
-    ∃ c : ℚ, ∀ (n : ℤ) (y : U.F), (((n : ℚ) * U.ρ + c : ℚ) : WithTop ℚ) ≤ U.w y →
-      ∃ k ∈ WittDigitsVanishBelow p n, IsBoundaryClass p ι ρ₀ f R U b a y k))
-
-def T7 : Prop := ∀ (p : ℕ) [Fact p.Prime] (κ P : Type) [Field κ] [CharP κ p] [PerfectRing κ p]
-  [Field P] [CharP P p] [PerfectRing P p] (ι : P →+* HahnSeries ℚ κ), IsCompletedPerfection p ι →
-  (∀ (ρ₀ : ℚ) (f : ℕ) (R : ValuedFrobeniusRingDatum p P), 1 ≤ f → R.IsNormCompletion p ι ρ₀ →
-  (∀ (U : UntiltData p R) (C : ℚ) (b : WittFractionField p P) (a : R.B), IsEigenvectorInThetaKernel p ι ρ₀ f R U b a → Bd p ι ρ₀ C b →
-    ∃ y₀ : U.F, U.w y₀ = R.v U.ρ a ∧ ∃ c : ℚ → ℚ, ∀ (η : ℚ) (x : P), 0 < η → 3 * η ≤ U.ρ →
-      ((η - U.ρ : ℚ) : WithTop ℚ) ≤ vv ι x → vv ι x ≤ (η : WithTop ℚ) →
-      ∃ s : R.B, IsBoundaryLift p f R b a (tm p x) s ∧ (∀ ρ > ρ₀, (c ρ : WithTop ℚ) ≤ R.v ρ s) ∧
-        U.w (y₀ * U.sh x) + (η : WithTop ℚ) ≤ U.w (U.θ s - y₀ * U.sh x)))
 
 def T8 : Prop := ∀ (p : ℕ) [Fact p.Prime] (κ P : Type) [Field κ] [CharP κ p] [PerfectRing κ p]
   [Field P] [CharP P p] [PerfectRing P p] (ι : P →+* HahnSeries ℚ κ), IsCompletedPerfection p ι →
@@ -109,18 +85,6 @@ def T4 : Prop := ∀ (p : ℕ) [Fact p.Prime] (κ P : Type) [Field κ] [CharP κ
   (∀ (U : UntiltData p R) (U' : UntiltData p R') (io : U.F →+* U'.F), U.IsUntilt p ι ρ₀ → U'.IsUntilt p ι' ρ₀' →
     (∀ y : U.F, (0 : WithTop ℚ) < U.w y → (0 : WithTop ℚ) < U'.w (io y)) →
     ∃ g : P →+* P', ScalesValuation ι ι' (U'.ρ / U.ρ) g ∧ ∀ x : P, io (U.sh x) = U'.sh (g x)))
-
-def BMap : Prop := ∀ (p : ℕ) [Fact p.Prime] (κ P : Type) [Field κ] [CharP κ p] [PerfectRing κ p]
-  [Field P] [CharP P p] [PerfectRing P p] (ι : P →+* HahnSeries ℚ κ), IsCompletedPerfection p ι →
-  ∀ (κ' P' : Type) [Field κ'] [CharP κ' p] [PerfectRing κ' p]
-  [Field P'] [CharP P' p] [PerfectRing P' p] (ι' : P' →+* HahnSeries ℚ κ'), IsCompletedPerfection p ι' →
-  (∀ (ρ₀ : ℚ) (f : ℕ) (R : ValuedFrobeniusRingDatum p P), 1 ≤ f → R.IsNormCompletion p ι ρ₀ →
-  ∀ (ρ₀' : ℚ) (R' : ValuedFrobeniusRingDatum p P'), R'.IsNormCompletion p ι' ρ₀' →
-  (∀ (e : ℚ) (g : P →+* P'), ScalesValuation ι ι' e g →
-    ∃ W : WittFractionField p P →+* WittFractionField p P', (∀ (x : WittFractionField p P) (r : ℤ), dg p (W x) r = g (dg p x r)) ∧
-      (e * ρ₀ ≤ ρ₀' → ∃ G : R.B →+* R'.B, (∀ x ∈ B0 p ι ρ₀, G (R.j x) = R'.j (W x)) ∧
-        (∀ s, G (R.ψ s) = R'.ψ (G s)) ∧ ∀ (ρ : ℚ) (s : R.B) (c : ℚ), ρ₀' < e * ρ →
-          ((c : WithTop ℚ) ≤ R.v ρ s ↔ ((e * c : ℚ) : WithTop ℚ) ≤ R'.v (e * ρ) (G s)))))
 
 end Loc
 end G

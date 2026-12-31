@@ -123,20 +123,6 @@ instance cornerGroup_group [hG : Fact (IsMinimalIdempotentFamily ph Sl e)] : Gro
   inv_mul_cancel a := CornerGroup.ext (CornerMonoid.ext (funext fun κ =>
     (cornerInverse_spec hG.out _ a.ff a.val.und κ).2.1))
 
-theorem cornerGroup_mul_val [Fact (IsMinimalIdempotentFamily ph Sl e)] (a b : CornerGroup ph Sl e) :
-    (a * b).val = a.val * b.val := rfl
-
-theorem cornerGroup_one_val [Fact (IsMinimalIdempotentFamily ph Sl e)] :
-    (1 : CornerGroup ph Sl e).val = 1 := rfl
-
-theorem cornerGroup_inv_val [Fact (IsMinimalIdempotentFamily ph Sl e)] (a : CornerGroup ph Sl e) (κ : ℕ) :
-    (a⁻¹).val.val κ = CornerInverse e κ (a.val.val κ) := rfl
-
-def CornerGroupInclusion [Fact (IsMinimalIdempotentFamily ph Sl e)] : CornerGroup ph Sl e →* CornerMonoid ph Sl e where
-  toFun a := a.val
-  map_one' := rfl
-  map_mul' _ _ := rfl
-
 end
 
 end Hzk

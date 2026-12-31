@@ -46,11 +46,6 @@ theorem value_eq_of_valuation_lt_one (V : C.CurvePlace₂) {f : C.F} {a : Ω} (h
   have := const_lt V hd
   exact (sub_eq_zero.1 this).symm
 
-theorem valuation_sub_value_lt_one₂ (V : C.CurvePlace₂) {f : C.F} (h : ∃ a : Ω, V.1.valuation (f - algebraMap Ω C.F a) < 1) :
-    V.1.valuation (f - algebraMap Ω C.F (C.vl V f)) < 1 := by
-  obtain ⟨a, ha⟩ := h
-  rw [value_eq_of_valuation_lt_one V ha]; exact ha
-
 theorem value_algebraMap_eq (V : C.CurvePlace₂) (a : Ω) : C.vl V (algebraMap Ω C.F a) = a :=
   value_eq_of_valuation_lt_one V (by rw [sub_self, map_zero]; exact zero_lt_one)
 

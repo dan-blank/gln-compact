@@ -55,32 +55,5 @@ theorem infiniteOpenConjugates_of_faithful {G : Type} [Group G] [TopologicalSpac
   obtain ⟨n, hn, hne⟩ := hfa g (fun h => hgW (hNW h))
   exact hne (hcomm n (hWC (hNW hn))).symm
 
-theorem eq_one_of_fixed_of_eigen {l : ℕ} {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    [CompactSpace G] [TotallyDisconnectedSpace G] (hl : l.Prime) (hP : CgProL l G) {d : ℕ}
-    (hd : CgD l (⊤ : Subgroup G) d) (hA : NotMemFrattiniOfNotMem l) (hS : OpenSubgroupsSeparateOne) (hSt : StableOpenNormalSubgroup l)
-    (σ : G ≃* G) (hσ : Continuous σ) (hE : CgEigF l σ) : ∀ g : G, σ g = g → g = 1 := by
-  intro g hfix
-  by_contra hg
-  obtain ⟨W, hW, -, hgW⟩ := hS G g hg ⊤ isOpen_univ
-  obtain ⟨N, hNn, hNo, hNW, hN1, hN2⟩ := hSt G d hl hP hd σ hσ W hW
-  have hgN : g ∉ N := fun h => hgW (hNW h)
-  obtain ⟨χ, hχ⟩ := hA G hl hP N hNn hNo g hgN
-  have hfix' : σ.symm g = g := by
-    conv_lhs => rw [← hfix]
-    simp
-  have hHo : IsOpen ((N ⊔ Subgroup.zpowers g : Subgroup G) : Set G) :=
-    Subgroup.isOpen_mono le_sup_left hNo
-  have h1 : N ⊔ Subgroup.zpowers g ≤ (N ⊔ Subgroup.zpowers g).comap σ.toMonoidHom := by
-    refine sup_le (fun x hx => Subgroup.mem_sup_left (hN1 hx)) ?_
-    rw [Subgroup.zpowers_le]
-    show σ g ∈ N ⊔ Subgroup.zpowers g
-    rw [hfix]; exact Subgroup.mem_sup_right (Subgroup.mem_zpowers g)
-  have h2 : N ⊔ Subgroup.zpowers g ≤ (N ⊔ Subgroup.zpowers g).comap σ.symm.toMonoidHom := by
-    refine sup_le (fun x hx => Subgroup.mem_sup_left (hN2 hx)) ?_
-    rw [Subgroup.zpowers_le]
-    show σ.symm g ∈ N ⊔ Subgroup.zpowers g
-    rw [hfix']; exact Subgroup.mem_sup_right (Subgroup.mem_zpowers g)
-  exact hχ (hE _ hHo h1 h2 ⟨g, Subgroup.mem_sup_right (Subgroup.mem_zpowers g)⟩ hfix χ)
-
 end G
 end PadicSections

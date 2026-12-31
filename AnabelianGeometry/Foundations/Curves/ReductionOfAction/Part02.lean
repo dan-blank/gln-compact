@@ -70,10 +70,6 @@ theorem phb_apply (hk : ∀ a : W, r a = 0 ↔ W.valuation (a : T) < 1) (gh : T 
     phb r hr hk gh hW (r a) = r (ghW W gh hW a) :=
   residueLift_apply r hr _ (ker_keep r hk _) a
 
-theorem phb_symm_apply (hk : ∀ a : W, r a = 0 ↔ W.valuation (a : T) < 1) (gh : T ≃+* T) (hW : W.comap gh.toRingHom = W) (a : W) :
-    (phb r hr hk gh hW).symm (r a) = r ((ghW W gh hW).symm a) :=
-  residueLift_apply r hr _ (ker_keep r hk _) a
-
 end ReducedAutomorphismAction
 end G
 end PadicSections

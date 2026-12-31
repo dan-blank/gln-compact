@@ -83,24 +83,6 @@ instance cornerGroupTotallyDisconnectedSpace : TotallyDisconnectedSpace (CornerG
 
 end
 
-section
-variable {Sg : Type} {M : ℕ → Type} [∀ κ, Monoid (M κ)] [∀ κ, Finite (M κ)]
-  {ph : ∀ κ, List Sg → M κ} {Sl : Set Sg} {e : ∀ κ, M κ}
-
-theorem cornerGroup_exists_subseq_eventually_eq (hG : IsMinimalIdempotentFamily ph Sl e) (s : ℕ → CornerGroup ph Sl e) :
-    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ h : CornerGroup ph Sl e,
-      ∀ κ, ∀ᶠ n in atTop, (s (φ n)).val.val κ = h.val.val κ := by
-  obtain ⟨φ, hφ, g, hg, hev⟩ := (FinitePowFactorialPeriod.idempotent_periodic_powers Sg M ph hG.1 Sl).2.2.1 (fun n => (s n).val.val)
-    (fun n => (s n).ff)
-  have hund : ∀ κ, e κ * g κ * e κ = g κ := by
-    intro κ
-    obtain ⟨n, hn⟩ := (hev κ).exists
-    rw [← hn]
-    exact (s (φ n)).val.und κ
-  exact ⟨φ, hφ, ⟨⟨g, wordClosure_mono ph (Set.subset_univ _) g hg, hund⟩, hg⟩, hev⟩
-
-end
-
 end Hzk
 end G
 end PadicSections

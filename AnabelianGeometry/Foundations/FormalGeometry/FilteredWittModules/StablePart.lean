@@ -35,13 +35,6 @@ theorem mem_stabOn_iff (T : Module.End R A) (L : Submodule R A) (h : ∀ x ∈ L
     refine ⟨w.1, w.2, ?_⟩
     rw [← pow_val T L h]; exact congrArg Subtype.val hw
 
-theorem stabOn_le (T : Module.End R A) (L : Submodule R A) : StabOn T L ≤ L := by
-  intro x hx
-  unfold StabOn at hx
-  rw [Submodule.mem_iInf] at hx
-  obtain ⟨z, hz, rfl⟩ := hx 0
-  simpa using hz
-
 theorem indep (T : Module.End R A) (L1 L2 : Submodule R A) (n : ℕ) (h12 : L1 ≤ L2)
     (h21 : L2.map (T ^ n) ≤ L1) : StabOn T L1 = StabOn T L2 := by
   apply le_antisymm
@@ -92,58 +85,6 @@ theorem image {R' A' : Type} [CommRing R'] [AddCommGroup A'] [Module R' A']
     obtain ⟨w, hw, rfl⟩ := hy' n
     obtain ⟨z, hz, rfl⟩ := hon w hw
     exact ⟨(T' ^ n) z, hn ⟨z, hz, rfl⟩, hcp n z⟩
-
-theorem swapOn (f g : Module.End R A) (M N : Submodule R A) [IsArtinian R M] [IsNoetherian R M]
-    [IsArtinian R N] [IsNoetherian R N] (hf : ∀ x ∈ M, f x ∈ N) (hg : ∀ x ∈ N, g x ∈ M) :
-    (∀ x ∈ StabOn (g * f) M, f x ∈ StabOn (f * g) N) ∧
-    (∀ y ∈ StabOn (f * g) N, ∃ x ∈ StabOn (g * f) M, f x = y) ∧
-    (∀ x ∈ StabOn (g * f) M, f x = 0 → x = 0) := by
-  have hgf : ∀ x ∈ M, (g * f) x ∈ M := fun x hx => hg _ (hf x hx)
-  have hfg : ∀ x ∈ N, (f * g) x ∈ N := fun x hx => hf _ (hg x hx)
-  have e1 : (g.restrict hg) ∘ₗ (f.restrict hf) = (g * f).restrict hgf := LinearMap.ext fun x => rfl
-  have e2 : (f.restrict hf) ∘ₗ (g.restrict hg) = (f * g).restrict hfg := LinearMap.ext fun x => rfl
-  have B := StableImageCommutation.swap_holds R M N (f.restrict hf) (g.restrict hg)
-  rw [e1, e2] at B
-  refine ⟨?_, ?_, ?_⟩
-  · intro x hx
-    obtain ⟨hxM, hs⟩ := (mem_stabOn_iff _ _ hgf x).mp hx
-    have := B.1 hs
-    exact (mem_stabOn_iff _ _ hfg _).mpr ⟨hf x hxM, this⟩
-  · intro y hy
-    obtain ⟨hyN, hs⟩ := (mem_stabOn_iff _ _ hfg y).mp hy
-    obtain ⟨x, hx, hxy⟩ := B.2.2 hs
-    refine ⟨x.1, (mem_stabOn_iff _ _ hgf _).mpr ⟨x.2, hx⟩, ?_⟩
-    exact congrArg Subtype.val hxy
-  · intro x hx h0
-    obtain ⟨hxM, hs⟩ := (mem_stabOn_iff _ _ hgf x).mp hx
-    have h0m : (⟨0, M.zero_mem⟩ : M) ∈ StableImageTrace.stab ((g * f).restrict hgf) := Submodule.zero_mem _
-    have := B.2.1 hs h0m (Subtype.ext (by simpa using h0))
-    exact congrArg Subtype.val this
-
-theorem kern (T : Module.End R A) (L : Submodule R A) [IsArtinian R L] [IsNoetherian R L]
-    (h : ∀ x ∈ L, T x ∈ L) (c : R) (x b : A) (hx : x ∈ StabOn T L) (hb : b ∈ L) (hxb : x = c • b) :
-    ∃ s ∈ StabOn T L, x = c • s := by
-  obtain ⟨hxL, hs⟩ := (mem_stabOn_iff T L h x).mp hx
-  have hc := LinearMap.isCompl_iSup_ker_pow_iInf_range_pow (T.restrict h)
-  have hmem : (⟨b, hb⟩ : L) ∈ (⨆ n, LinearMap.ker ((T.restrict h) ^ n)) ⊔
-      ⨅ n, LinearMap.range ((T.restrict h) ^ n) := by rw [hc.sup_eq_top]; trivial
-  obtain ⟨k, hk, t, ht, hkt⟩ := Submodule.mem_sup.mp hmem
-  have hck : c • k = (⟨x, hxL⟩ : L) - c • t := by
-    apply Subtype.ext
-    have := congrArg Subtype.val hkt
-    simp only [Submodule.coe_add] at this
-    simp only [Submodule.coe_sub, Submodule.coe_smul, hxb, ← this, smul_add]
-    abel
-  have h1 : c • k ∈ StableImageTrace.stab (T.restrict h) := by
-    rw [hck]; exact Submodule.sub_mem _ hs (Submodule.smul_mem _ c ht)
-  have h2 : c • k ∈ ⨆ n, LinearMap.ker ((T.restrict h) ^ n) := Submodule.smul_mem _ c hk
-  have h0 : c • k = 0 := (Submodule.disjoint_def.mp hc.disjoint) _ h2 h1
-  refine ⟨t.1, (mem_stabOn_iff T L h _).mpr ⟨t.2, ht⟩, ?_⟩
-  have := congrArg Subtype.val hkt
-  simp only [Submodule.coe_add] at this
-  rw [hxb, ← this, smul_add]
-  have h0' : c • (k : A) = 0 := by simpa using congrArg Subtype.val h0
-  rw [h0', zero_add]
 
 end StablePart₂
 end G

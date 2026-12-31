@@ -7,8 +7,6 @@ namespace PadicSections.G.HilbertFormsHodgeTate
 open PadicSections.G.SectionDatumSenTheory
 section D
 variable {F : Type} [Field F] [NumberField F] {l : ℕ} [Fact l.Prime]
-def dt (τ : HilbertQuasimodularForms.T F) (A : 𝓞 F → Qc) : 𝓞 F → Qc := fun ν => pw (Pi.single τ 1) ν * A ν
-def tz (x₀ : 𝓞 F) (n : ℕ) (z : HilbertQuasimodularForms.T F → ℂ) : ℂ := ∑' x : 𝓞 F, HilbertQuasimodularForms.eF (((x₀ + n * x : 𝓞 F) : F) ^ 2) z
 def IsPrimeToLIndexCoordinates (l : ℕ) {d : ℕ} (β : Fin d → F) (φ : 𝓞 F →+ (Fin d → ℤ)) (μ : Fin d → 𝓞 F) : Prop := d = Module.finrank ℚ F ∧
   (∀ i, HilbertQuasimodularForms.IsTotallyPositiveElement (β i) ∧ HilbertQuasimodularForms.Pos (μ i) ∧ ∀ ν, (φ ν i : ℚ) = Algebra.trace ℚ F (β i * ν)) ∧ ¬ (l : ℤ) ∣ (of fun i i' => φ (μ i') i).det
 def se {K : Type} [Zero K] {d : ℕ} (φ : 𝓞 F →+ (Fin d → ℤ)) (A : 𝓞 F → K) : MvPowerSeries (Fin d) K :=
@@ -41,13 +39,6 @@ end D
 def BoundedFormsFiltration {F : Type} [Field F] [NumberField F] {l : ℕ} [Fact l.Prime] (j : Qc →+* ℂ_[l]) (k : FinitePadicSubfield l) (Ω : IntermediateField ℚ Qc)
     {K 𝓔 : Type} [Field K] [Field 𝓔] [Algebra K 𝓔] (i : K →+* ℂ_[l]) (s : (𝓞 F → K) → 𝓔) (Θ : 𝓞 F → K) (M t : ℕ) (κ : HilbertQuasimodularForms.T F → ℤ) (n : ℕ) :
     Submodule K 𝓔 := Submodule.span K {x | ∃ A, i ∘ A ∈ BoundedFormsSpan j k Ω M (fun τ => κ τ + 2 * t * n) ∧ x = s A / s Θ ^ n}
-def WeightPowerStatement : Prop := ∀ (l : ℕ) [Fact l.Prime] (F : Type) [Field F] [NumberField F] (j : Qc →+* ℂ_[l]) (κ : HilbertQuasimodularForms.T F → ℤ) (ν : 𝓞 F), l ≠ 2 → IsTotallyReal F →
-  (pw κ ν : ℂ) = ∏ τ : HilbertQuasimodularForms.T F, ((τ (ν : F) : ℝ) : ℂ) ^ κ τ ∧ (0 ≤ κ → ‖j (pw κ ν)‖ ≤ 1) ∧ (HilbertQuasimodularForms.Pos ν → pw 1 ν = nm ν) ∧
-  ((l : 𝓞 F) ∣ ν - 1 → ‖j (pw κ ν) - 1‖ ≤ (l : ℝ)⁻¹ ∧ ∀ s, s = rt j κ ν ↔ s ^ 2 = j (pw (κ - 2) ν) ∧ ‖s - 1‖ < 1) ∧
-  ∀ Ω : IntermediateField ℚ Qc, FiniteDimensional ℚ Ω → ∃ Ω' ≥ Ω, ∃ k, IsCoefficientField j k Ω' F
-def HilbertFormsPairStatement : Prop := ∀ (F : Type) [Field F] [NumberField F], IsTotallyReal F → 2 ≤ Module.finrank ℚ F → ∀ Δ κ κ' (A B : 𝓞 F → Qc), IsHilbertModularFormCoeffs Δ κ A → IsHilbertModularFormCoeffs Δ κ' B →
-  (κ = κ' → ∀ c : Qc, IsHilbertModularFormCoeffs Δ κ (c • A + B)) ∧ IsHilbertModularFormCoeffs Δ (κ + κ') (HilbertQuasimodularForms.cv A B) ∧
-  ∀ τ, IsHilbertModularFormCoeffs Δ (κ + κ' + Pi.single τ 2) (κ' τ • HilbertQuasimodularForms.cv (dt τ A) B - κ τ • HilbertQuasimodularForms.cv A (dt τ B))
 def LevelSubgroupInclusion : Prop := ∀ (F : Type) [Field F] [NumberField F], IsTotallyReal F → 2 ≤ Module.finrank ℚ F → ∀ M n : ℕ, G1 F (M * n) ≤ G1 F M ∧ HilbertQuasimodularForms.Γ F (M * (discr F).natAbs) ≤ G1 F M ∧
   (∀ κ A, IsHilbertModularFormCoeffs (HilbertQuasimodularForms.Γ F M) κ A → IsHilbertModularFormCoeffs (G1 F (M * (discr F).natAbs)) κ A) ∧ ∀ κ A (μ : 𝓞 F), IsHilbertModularFormCoeffs (G1 F M) κ A → HilbertQuasimodularForms.Pos μ →
     (μ ∣ (n : 𝓞 F) → IsHilbertModularFormCoeffs (G1 F (M * n)) κ (HeckeVOperator μ A)) ∧ (μ ∣ (M : 𝓞 F) ^ n → IsHilbertModularFormCoeffs (G1 F M) κ (HeckeUOperator μ A))
@@ -56,8 +47,6 @@ def BoundedFormsStatement : Prop := ∀ (l : ℕ) [Fact l.Prime] (F : Type) [Fie
     l ≠ 2 → IsTotallyReal F → 2 ≤ Module.finrank ℚ F → IsCoefficientField j k Ω F → ∀ M ≠ 0, ∃ C : ℕ, ∀ (w : ℕ) (κ : HilbertQuasimodularForms.T F → ℤ), (∀ τ, 0 ≤ κ τ ∧ κ τ ≤ w) →
   ∃ (n : ℕ) (A : Fin n → 𝓞 F → Qc), n ≤ C * (w + 1) ^ Module.finrank ℚ F ∧ (∀ a, IsHilbertModularFormCoeffs (G1 F M) κ (A a) ∧ IsBoundedCoeffsOver j Ω (A a)) ∧
     LinearIndependent ℂ_[l] (fun a => j ∘ A a) ∧ ∀ B, IsHilbertModularFormCoeffs (G1 F M) κ B → IsBoundedCoeffsOver j Ω B → ∃ c : Fin n → Ω, B = ∑ a, (c a : Qc) • A a
-def CongruenceLevelExists : Prop := ∀ (F : Type) [Field F] [NumberField F], IsTotallyReal F → 2 ≤ Module.finrank ℚ F → ∀ n ≠ 0, ∃ M ≠ 0, ∀ γ ∈ HilbertQuasimodularForms.Γ F M, ∀ z ∈ HilbertQuasimodularForms.UpperHalfPlaneProduct F, ∃ c : ℂ,
-  c ^ 8 = HilbertQuasimodularForms.AutomorphyFactorProduct γ z (fun _ => 4) ∧ ∀ x₀, tz x₀ n (HilbertQuasimodularForms.moebiusActionAtEmbeddings γ z) = c * tz x₀ n z
 def TotallyRealLevelStatement : Prop := ∀ (F : Type) [Field F] [NumberField F], IsTotallyReal F → 2 ≤ Module.finrank ℚ F → ∀ (s n : ℕ) (m : Fin s → ℕ) (C : Set (Fin s → 𝓞 F)), n ≠ 0 → (∀ i, m i ≠ 0) →
   (∀ X ∈ C, ∀ Y, X + n • Y ∈ C) → ∃ M ≠ 0, IsHilbertModularFormCoeffs (HilbertQuasimodularForms.Γ F M) (fun _ => 4 * s) fun ν =>
     ({X : Fin 8 → Fin s → 𝓞 F | (∀ a, X a ∈ C) ∧ ∑ a, ∑ i, m i * X a i ^ 2 = ν}.ncard : Qc)
@@ -68,10 +57,6 @@ def TotallyRealFormExists : Prop := ∀ (F : Type) [Field F] [NumberField F], Is
 def C0 : Prop := ∀ (F : Type) [Field F] [NumberField F], IsTotallyReal F → 2 ≤ Module.finrank ℚ F → ∀ l : ℕ, l.Prime → (∃ d β φ μ, IsPrimeToLIndexCoordinates (F := F) (d := d) l β φ μ) ∧ ∀ d β φ μ, IsPrimeToLIndexCoordinates (F := F) (d := d) l β φ μ →
   Function.Injective φ ∧ (∀ ν, HilbertQuasimodularForms.Pos ν → 0 ≤ φ ν) ∧ (∀ n ν, φ ν = l • n → (l : 𝓞 F) ∣ ν) ∧
   ∀ (K : Type) [CommRing K] (A B : 𝓞 F → K), IsSupportedOnPositiveOrZero A → IsSupportedOnPositiveOrZero B → IsSupportedOnPositiveOrZero (HilbertQuasimodularForms.cv A B) ∧ se φ (HilbertQuasimodularForms.cv A B) = se φ A * se φ B
-def DerivationFieldLemmaJ : Prop := ∀ (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K] [ProperSpace K] [CharZero K] (𝓔 : Type) [NormedField 𝓔] [NormedAlgebra K 𝓔]
-    (d Q : ℕ) (ϖ : K) (V : 𝓔 →ₐ[K] 𝓔) (U : 𝓔 →ₗ[K] 𝓔) (δ : Fin d → Derivation K 𝓔 𝓔), HodgeTateEtaleChartDefinitions.IsFrobeniusDerivationField Q ϖ V U δ → ∀ s (f : Fin d → MvPowerSeries (Fin d) K)
-    (n : Fin d → Fin d →₀ ℕ) (θ : 𝓔), HodgeTateEtaleChartDefinitions.IsBoundedSeriesEmbedding Q V U δ s → ‖θ - 1‖ < 1 → ‖(of fun i i' => (n i' i : K)).det‖ = 1 →
-  (∀ i, f i (n i) = 1 ∧ ∀ n', ‖f i n'‖ ≤ 1 ∧ (n' ≠ n i → f i n' ≠ 0 → (n i).degree < n'.degree)) → HodgeTateEtaleChartDefinitions.HasUnitJacobian δ fun i => s (f i) / θ
 def X1 : Prop := ∀ (l : ℕ) [Fact l.Prime] (F : Type) [Field F] [NumberField F] (j : Qc →+* ℂ_[l]) (k : FinitePadicSubfield l) (Ω : IntermediateField ℚ Qc),
     l ≠ 2 → IsTotallyReal F → 2 ≤ Module.finrank ℚ F → IsCoefficientField j k Ω F → ∀ (K : Type) [NontriviallyNormedField K] (𝓔 : Type) [NormedField 𝓔] [NormedAlgebra K 𝓔]
     (d e : ℕ) (ϖ : K) V U δ s (i : K →+* ℂ_[l]) (β : Fin d → F) φ μ (M t : ℕ) Θ, HodgeTateEtaleChartDefinitions.IsFrobeniusDerivationField (d := d) (𝓔 := 𝓔) (l ^ e) ϖ V U δ → HodgeTateEtaleChartDefinitions.IsBoundedSeriesEmbedding (l ^ e) V U δ s →
@@ -97,9 +82,4 @@ def Z1 : Prop := ∀ (l : ℕ) [Fact l.Prime] (F : Type) [Field F] [NumberField 
     l ≠ 2 → IsTotallyReal F → 2 ≤ Module.finrank ℚ F → IsCoefficientField j k Ω F → ∀ V (M M' N : ℕ) (A a : 𝓞 F → Qc) ω, MultivariableSenOperator V → B0 j V M A a → M' ≠ 0 → M ∣ M' → M' ∣ N →
   IsLimitOfFiniteSlopeForms j k Ω M' V A → Pp l ω → 1 < ‖j (pw (V - 2) ω)‖ → (∀ m : ℕ, 1 ≤ m → HeckeSemisimplicity j M' N (fun τ => V τ + 2 * m) ω) →
   ∃ (m : ℕ → ℕ) (R : ℕ), (∀ n, 0 < m n ∧ l ^ n ∣ m n) ∧ Nonempty (EigensystemLimitData k (IsPositiveDegreeOnePrimeOneMod N) (okF j M' N V ω m) (fun π => j (a π) / rt j V π) R)
-def IdempotentLiftingStatement : Prop := ∀ (l R : ℕ) [Fact l.Prime] (k : FinitePadicSubfield l) (T : ℕ → Matrix (Fin R) (Fin R) ℂ_[l]) T₀ (x : ℂ_[l]), (∀ n, HasEntriesInSubfield k (T n)) → x ∈ k.1 →
-  Tendsto T atTop (nhds T₀) → ∃ (e : ℕ → Matrix (Fin R) (Fin R) ℂ_[l]) (e₀ : _), Tendsto e atTop (nhds e₀) ∧ IsNilpotent ((T₀ - x • 1) * e₀) ∧
-    (∀ v, T₀ *ᵥ v = x • v → e₀ *ᵥ v = v) ∧ ∀ n, e n * e n = e n ∧ HasEntriesInSubfield k (e n) ∧ e n ∈ Algebra.adjoin ℂ_[l] {T n}
-def Cut : Prop := ∀ (l : ℕ) [Fact l.Prime] (k : FinitePadicSubfield l) (P : Type) (Q : P → Prop) ok x R, EigensystemLimitData k Q ok x R →
-  ∃ (n₀ R' : ℕ) (Z : EigensystemLimitData k Q (fun n => ok (n + n₀)) x R'), ∀ p, Q p → IsNilpotent (Z.T₀ p - x p • 1)
 end PadicSections.G.HilbertFormsHodgeTate

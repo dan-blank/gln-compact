@@ -31,22 +31,5 @@ structure PshData {A P : Type} [Group A] [TopologicalSpace A] [Group P] (F : Psh
 
 attribute [instance] PshData.instM
 
-theorem pshConjugate (hL : FiltrationConjugatorLimit) (hS : FiltrationStepCorrection) (hI : CocycleInflationRestriction)
-    {A P : Type} [Group A] [TopologicalSpace A] [IsTopologicalGroup A] [Group P]
-    (F : PshFilt A) (hc : PshConv F) (N : Subgroup P) (ph : P) (R : Set (P →* A))
-    (rho rho' : P →* A) (D : PshData F N ph R rho') (hr : rho ∈ R)
-    (h1 : ∀ x, rho' x * (rho x)⁻¹ ∈ F.K 1) :
-    ∃ ka ∈ F.K 1, ∀ x, pshConj ka rho x = rho' x := by
-  classical
-  refine hL A P F hc {f | ∃ r ∈ R, ⇑r = f} rho rho' ⟨rho, hr, rfl⟩ ?_ ?_ h1
-  · rintro f ⟨r, hr', rfl⟩ ka hka
-    exact ⟨(MulAut.conj ka).toMonoidHom.comp r, D.stab r hr' ka hka, rfl⟩
-  · rintro j hj f ⟨r, hr', rfl⟩ hd
-    exact hS A P (D.M j) F j (D.nu j) (D.nu_surj j hj) (D.nu_ker j hj) r rho' (D.act r j)
-      (D.norm r hr' j) (D.act_nu r hr' j) hd (D.adm r j) (D.adm_d r hr' j hj hd)
-      (fun c ha hcc => hI P (D.M j) N D.normal ph D.gen (D.act r j) (D.act_one r hr' j)
-        (D.act_mul r hr' j) (D.inv0 r hr' j hj) (D.adm r j) (D.adm_sub r hr' j)
-        (D.res r hr' j hj) c ha hcc)
-
 end G
 end PadicSections

@@ -23,12 +23,6 @@ def baseResidueEquivConstants (A : ValuationSubring F) (hA : ∀ c, algebraMap k
   (RingEquiv.ofBijective ((IsLocalRing.residue A).comp (constantsToBaseRing A hA))
     (residue_comp_bijective_of_valuation_sub_lt_one A (constantsToBaseRing A hA) hres)).symm
 
-theorem baseResidueEquivConstants_j (A : ValuationSubring F) (hA : ∀ c, algebraMap ka F c ∈ A)
-    (hres : ∀ y ∈ A, ∃ c : ka, A.valuation (y - algebraMap ka F c) < 1) (c : ka) :
-    baseResidueEquivConstants A hA hres (IsLocalRing.residue A (constantsToBaseRing A hA c)) = c :=
-  (RingEquiv.ofBijective ((IsLocalRing.residue A).comp (constantsToBaseRing A hA))
-    (residue_comp_bijective_of_valuation_sub_lt_one A (constantsToBaseRing A hA) hres)).symm_apply_apply c
-
 theorem constantsToBaseRing_eq (A : ValuationSubring F) (hA : ∀ c, algebraMap ka F c ∈ A)
     (hres : ∀ y ∈ A, ∃ c : ka, A.valuation (y - algebraMap ka F c) < 1) (r : IsLocalRing.ResidueField A) :
     IsLocalRing.residue A (constantsToBaseRing A hA (baseResidueEquivConstants A hA hres r)) = r :=

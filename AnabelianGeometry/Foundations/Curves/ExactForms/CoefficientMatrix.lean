@@ -69,18 +69,6 @@ def ExistsValueSpecialization : Prop :=
     [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModel → ∀ Q, IsNonspecialPointFamily C (k0 K k Ω) Q → ∀ τ, IsLocalParameterFamily C (k0 K k Ω) Q τ →
     ∀ P, C.IsIndependentGenericPoints (k0 K k Ω) P → ∃ sp, SpecializesValues C (k0 K k Ω) p Q P sp
 
-def ParameterMemRadical : Prop :=
-  ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
-    [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModel → ∀ Q, IsNonspecialPointFamily C (k0 K k Ω) Q → ∀ τ, IsLocalParameterFamily C (k0 K k Ω) Q τ →
-    ∀ P, C.IsIndependentGenericPoints (k0 K k Ω) P → ∀ l, IsRiemannRochSpanningFamily C (k0 K k Ω) p Q l → ∀ σ T,
-      IsNonzeroMinorRowSplit (FullCoeffValueMatrix p τ Q l) σ T → ∀ z : Fin p, (z : ℕ) = 0 →
-      ∃ s ∈ GenericValueRing C (k0 K k Ω) p Q P,
-        (∀ sp, SpecializesValues C (k0 K k Ω) p Q P sp → ∃ c ≠ 0, sp.SpecializesTo₂ s c) ∧
-        ∃ (M : ℕ) (b : Matrix (Fin C.g) (Fin C.g) Ω), 1 ≤ M ∧
-          (∀ r t, b r t ∈ GenericValueRing C (k0 K k Ω) p Q P) ∧
-          ∀ i, s * LocalParameterValues τ P i ^ M =
-            (Matrix.mulVec b (Matrix.mulVec (AnnihilatingRowsColumnBlock (FullCoeffValueMatrix p τ P l) σ T z) (LocalParameterValues τ P))) i
-
 def TruncatedTaylorExpansion : Prop :=
   ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
     [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModel → ∀ Q, IsNonspecialPointFamily C (k0 K k Ω) Q → ∀ τ, IsLocalParameterFamily C (k0 K k Ω) Q τ →

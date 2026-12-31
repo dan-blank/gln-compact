@@ -10,28 +10,6 @@ open Polynomial
 
 variable {L A : Type} [Field L] [Field A] [Algebra L A]
 
-theorem isClosed_setOf_algEquiv_apply₂ [Algebra.IsAlgebraic L A] (a : A) (P : A → Prop) :
-    IsClosed {σ : A ≃ₐ[L] A | P (σ a)} := by
-  have hopen : ∀ Q : A → Prop, IsOpen {σ : A ≃ₐ[L] A | Q (σ a)} := by
-    intro Q
-    rw [isOpen_iff_forall_mem_open]
-    intro σ0 hσ0
-    refine ⟨(fun σ => σ0⁻¹ * σ) ⁻¹' (MulAction.stabilizer (A ≃ₐ[L] A) a : Set (A ≃ₐ[L] A)),
-      ?_, ?_, ?_⟩
-    · intro σ hσ
-      have h1 : (σ0⁻¹ * σ) • a = a := hσ
-      have h2 : σ0.symm (σ a) = a := h1
-      have h3 : σ a = σ0 a := (AlgEquiv.symm_apply_eq σ0).1 h2
-      change Q (σ a)
-      rw [h3]; exact hσ0
-    · exact (stabilizer_isOpen_of_isIntegral a).preimage (continuous_const.mul continuous_id)
-    · change (σ0⁻¹ * σ0) ∈ MulAction.stabilizer (A ≃ₐ[L] A) a
-      rw [inv_mul_cancel]; exact one_mem _
-  have := hopen (fun w => ¬ P w)
-  rw [← isOpen_compl_iff]
-  convert this using 1
-  ext σ; simp
-
 theorem valuation_aut_lt_one_iff (O : ValuationSubring A) (σ : A ≃ₐ[L] A)
     (hσ : ∀ x, σ x ∈ O ↔ x ∈ O) (x : A) :
     O.valuation (σ x) < 1 ↔ O.valuation x < 1 := by

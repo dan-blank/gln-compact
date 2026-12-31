@@ -159,11 +159,6 @@ end
 section
 variable {k L : Type} [Field k] [Field L] [Algebra k L] [IsAlgClosed k]
 
-theorem exists_valuation_eq_unif_zpow (hF : IsFunField k L) (W : HPlace k L) (n : ℤ) :
-    ∃ u : L, ∃ π, IsUnif W π ∧ W.1.valuation u = W.1.valuation π ^ n := by
-  obtain ⟨π, hπ⟩ := ZeroSetFiniteness.unif_ex hF W
-  exact ⟨π ^ n, π, hπ, map_zpow₀ _ _ _⟩
-
 theorem hdiv_eq_zero_of_nonneg_of_deg_eq_zero (hd : ∀ V : HPlace k L, V.deg = 1) {D : HDiv k L} (h0 : 0 ≤ D) (h : D.deg = 0) : D = 0 := by
   have hs : HDiv.deg D = ∑ V ∈ D.support, D V := by
     unfold HDiv.deg Finsupp.sum

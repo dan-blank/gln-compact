@@ -43,10 +43,6 @@ def ProROfOpenNormal : Prop :=
   ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
     (r : ℕ) (z : G), IsProRElement r z → ∀ N : Subgroup G, IsOpen (N : Set G) → ∃ k : ℕ, z ^ (r ^ k) ∈ N
 
-def TotallyDisconnectedGroupT2 : Prop :=
-  ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    [TotallyDisconnectedSpace G], T2Space G
-
 def InertiaFixesConstants : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP K p] (g : HE.GK K)
     (s : ValuationSubring (HE.Cl K)), HE.InertAt g s → ∀ c ∈ HE.kSet (K := K) p, g c = c

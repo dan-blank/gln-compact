@@ -33,10 +33,6 @@ def toHom {U : Subgroup (towerGaloisGroup₂ k L A l S)} (hU : IsOpen (U : Set (
       show Multiplicative.toAdd (ch u') = 0
       rw [h1]; rfl⟩
 
-theorem toHom_apply {U : Subgroup (towerGaloisGroup₂ k L A l S)} (hU : IsOpen (U : Set (towerGaloisGroup₂ k L A l S))) {n : ℕ}
-    (ch : U →* Multiplicative (ZMod n)) (hch : IsOpen (ch.ker : Set U)) (u : U) :
-    (toHom hU ch hch).1 u = Multiplicative.toAdd (ch u) := rfl
-
 theorem memU {U : Subgroup (towerGaloisGroup₂ k L A l S)} {Sf : Finset (HPlace k (towerLayerField U))}
     (hSf : (Sf : Set (HPlace k (towerLayerField U))) = layerPlaces₂ U) {n : ℕ} (f : UnitsDivisorDivisibleOff Sf n) :
     (f : (towerLayerField U)ˣ) ∈ twUSet k (towerLayerField U) (layerPlaces₂ U) n := by

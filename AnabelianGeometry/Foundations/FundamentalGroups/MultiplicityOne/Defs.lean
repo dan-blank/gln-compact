@@ -32,44 +32,11 @@ def FrobeniusMarkingWitness (π : E →* G) (c : Fin n → π.ker) (C : Cv l) (S
 def PreservesCuspGroups (π : E →* G) (π' : E' →* G) (c : Fin n → π.ker) (c' : Fin n → π'.ker) (be : π.ker ≃ₜ* π'.ker) : Prop :=
   ∀ i, ∃ f : π'.ker, (GenusZeroNumberField.KernelMarkedClosure π.ker c i).map be.toMulEquiv.toMonoidHom = MulAut.conj f • GenusZeroNumberField.KernelMarkedClosure π'.ker c' i
 
-def MatchesOuterAction (π : E →* G) (π' : E' →* G) (be : π.ker ≃ₜ* π'.ker) (g : G) : Prop :=
-  ∀ e, π e = g → ∃ e', π' e' = g ∧ Nf0SL2.IntertwinesConjugation₂ π π' be e e'
-
 def ActsInnerModFrattini (l m : ℕ) (π : E →* G) (g : G) : Prop :=
   ∃ e, π e = g ∧ ∀ x : π.ker, x⁻¹ * MulAut.conjNormal e x ∈ FrattiniFrame.frattiniSeries₂ π.ker l m
 
-def Rig (C : Cv l) (lab : Fin n → HPlace C.k C.L) : Prop :=
-  ∀ a : C.L ≃ₐ[C.k] C.L, (∀ i x, a x ∈ (lab i).1 ↔ x ∈ (lab i).1) → a = 1
-
 end MultiplicityOne₂
 open MultiplicityOne₂
-
-def MultiplicityOneOuterAction : Prop :=
-  ∀ (l n : ℕ), l.Prime → 1 ≤ n → ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
-    [T2Space G] [TotallyDisconnectedSpace G]
-    (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
-    [TotallyDisconnectedSpace E] (E' : Type) [Group E'] [TopologicalSpace E'] [IsTopologicalGroup E']
-    [CompactSpace E'] [T2Space E'] [TotallyDisconnectedSpace E'] (π : E →* G) (π' : E' →* G),
-    Continuous π → Function.Surjective π → Continuous π' → Function.Surjective π' →
-  ∀ (c : Fin n → π.ker) (c' : Fin n → π'.ker) (U : Set G), Dense {h | ∃ g ∈ U, ∃ j : ℕ, 1 ≤ j ∧ h = g ^ j} →
-    (∀ g ∈ U, (∃ (C : Cv l) (S : Set (B.HPlace C.k C.L)) (lab : Fin n → B.HPlace C.k C.L) (Q : ℕ) (al : _) (ph : _) (e : E),
-      π e = g ∧ FrobeniusMarkingWitness π c C S lab Q al ph e) ∧ ∃ be, PreservesCuspGroups π π' c c' be ∧ MatchesOuterAction π π' be g) →
-  ∃ ga : π.ker ≃ₜ* π'.ker, PreservesCuspGroups π π' c c' ga ∧ (∀ g, ActsInnerModFrattini l 3 π g → MatchesOuterAction π π' ga g) ∧
-    ∀ g ∈ U, (∃ (C : Cv l) (S : Set (B.HPlace C.k C.L)) (lab : Fin n → B.HPlace C.k C.L) (Q : ℕ) (al : _) (ph : _) (e : E),
-      π e = g ∧ FrobeniusMarkingWitness π c C S lab Q al ph e ∧ Rig C lab) → MatchesOuterAction π π' ga g
-
-def MultiplicityOneNumberField : Prop :=
-  ∀ (l n : ℕ), l.Prime → 1 ≤ n → ∀ (K : Type) [Field K] [NumberField K]
-    (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
-    [TotallyDisconnectedSpace E] (E' : Type) [Group E'] [TopologicalSpace E'] [IsTopologicalGroup E']
-    [CompactSpace E'] [T2Space E'] [TotallyDisconnectedSpace E'] (π : E →* HE.GK K) (π' : E' →* HE.GK K),
-    Continuous π → Function.Surjective π → Continuous π' → Function.Surjective π' →
-  ∀ (c : Fin n → π.ker) (c' : Fin n → π'.ker) (S₀ : Set (ValuationSubring K)), S₀.Finite → HR.InertiaInnerOutside π S₀ →
-    HR.InertiaInnerOutside π' S₀ → ∀ rg : Prop, (∀ u : ValuationSubring (HE.Cl K), u ≠ ⊤ → HE.below u ∉ S₀ → (GenusZeroNumberField.nrm u).Prime →
-      ∃ g, HE.FrobAt g u ∧ (∃ (C : Cv l) (S : Set (B.HPlace C.k C.L)) (lab : Fin n → B.HPlace C.k C.L) (Q : ℕ) (al : _) (ph : _)
-        (e : E), π e = g ∧ FrobeniusMarkingWitness π c C S lab Q al ph e ∧ (rg → Rig C lab)) ∧ ∃ be, PreservesCuspGroups π π' c c' be ∧ MatchesOuterAction π π' be g) →
-  ∃ ga : π.ker ≃ₜ* π'.ker, PreservesCuspGroups π π' c c' ga ∧ (∀ g, ActsInnerModFrattini l 3 π g → MatchesOuterAction π π' ga g) ∧
-    (rg → ∃ Ps : E ≃ₜ* E', (∀ e, π' (Ps e) = π e) ∧ ∀ x : π.ker, (Ps x : E') = ga x)
 
 end G
 end PadicSections

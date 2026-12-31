@@ -10,11 +10,6 @@ namespace PadicSections.G.LocalCurveModels
 open PadicSections.B PadicSections.G.SectionDatumSenTheory
 open ArtinSchreierPicard (Val IsPrincipalDivisorOf Ac OnK PicardTorsionBasis)
 
-theorem tsum_coeff_mul_zero_pow {B : Type} [NormedField B] (p : PowerSeries B) :
-    ∑' n : ℕ, PowerSeries.coeff n p * (0 : B) ^ n = PowerSeries.coeff 0 p := by
-  rw [tsum_eq_single 0 (fun n hn => by simp [zero_pow hn])]
-  simp
-
 theorem tsum_coeff_X_mul_pow {B : Type} [NormedField B] (z : B) :
     ∑' n : ℕ, PowerSeries.coeff n (PowerSeries.X : PowerSeries B) * z ^ n = z := by
   rw [tsum_eq_single 1 (fun n hn => by simp [PowerSeries.coeff_X, hn])]

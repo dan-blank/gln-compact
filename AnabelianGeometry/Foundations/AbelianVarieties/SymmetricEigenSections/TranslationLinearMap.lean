@@ -18,8 +18,6 @@ def trL (n : ℕ) (B : T.M) : (T.M → Ω) →ₗ[L] (T.M → Ω) where
     simp only [ThetaVarietyData.Tr, Pi.smul_apply, RingHom.id_apply]
     exact smul_div_assoc _ _ _
 
-theorem translationLinearMap_apply (n : ℕ) (B : T.M) (f : T.M → Ω) : trL L n B f = T.Tr n B f := rfl
-
 theorem scal_mem [IsAlgClosed L] (U : Submodule L (T.M → Ω)) [FiniteDimensional L U]
     (hU : U ≠ ⊥) (c : Ω) (hc : ∀ v ∈ U, c • v ∈ U) : c ∈ L := by
   let φ : U →ₗ[L] U :=

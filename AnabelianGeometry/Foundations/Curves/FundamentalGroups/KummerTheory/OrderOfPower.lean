@@ -47,13 +47,6 @@ theorem dvd_ord (n : ℕ) (hn : n ≠ 0) (h : F) (w : M) (hwn : w ^ n = algebraM
   rw [zpow_right_inj₀ (zero_lt_iff.2 ht0) ht1] at h1
   exact ⟨Db V, by rw [h1, mul_comm]⟩
 
-theorem div_of_dvd (n : ℕ) (h : F) (D0 : B.HDiv Om F) (hD0 : B.IsDivOf Om F h D0)
-    (hd : ∀ (V : B.HPlace Om F) (t : F), B.IsUnif V t → (n : ℤ) ∣ D0 V) :
-    ∃ D : B.HDiv Om F, B.IsDivOf Om F h (n • D) := by
-  refine ⟨Finsupp.mapRange (fun z : ℤ => z / (n : ℤ)) (by simp) D0, fun V t ht => ?_⟩
-  rw [hD0 V t ht, Finsupp.smul_apply, Finsupp.mapRange_apply, nsmul_eq_mul,
-    Int.mul_ediv_cancel' (hd V t ht)]
-
 end OrderOfKummerPower
 end K
 end PadicSections

@@ -1,6 +1,5 @@
 import Mathlib
 import AnabelianGeometry.Foundations.ClassFieldTheory.TameConductor.RationalPlace
-import AnabelianGeometry.Foundations.ClassFieldTheory.TameConductor.RamifiedAtConductor
 
 noncomputable section
 
@@ -30,14 +29,6 @@ theorem tameConductorDescent_of_noRationalPlace (hN : TameConductorNoRationalPla
     exact character_eq_one_on_inertia_of_rational_place hp hlp hK pi hpi xi M' ch hch hG x hloc x0 hx0 hd w hw i hi
   · push Not at hr
     exact hN l p hp hlp ka K hK pi hpi xi hopen hord M' ch hch hG hr x hx hloc w hw i hi
-
-theorem etRamT_holds : EtRamT := tame_character_ramified_at_conductor tameClassFieldCharacter_bId reciprocity_holds₂
-
-theorem primeToPCharacterConductor_of_noRationalPlace (hN : TameConductorNoRationalPlace) : PrimeToPCharacterConductor :=
-  primeToPCharacterConductor_of_descent tameClassFieldCharacter_bId reciprocity_holds₂ (tameConductorDescent_of_noRationalPlace hN)
-
-theorem tameCharacterConductor_of_noRationalPlace (hN : TameConductorNoRationalPlace) : TameCharacterConductor :=
-  tameCharacterConductor_of_descent tameClassFieldCharacter_bId reciprocity_holds₂ (tameConductorDescent_of_noRationalPlace hN)
 
 end PuncturedLineFrobeniusOrbits
 end G

@@ -32,9 +32,6 @@ theorem generatedSubalgebraPresentation_surj : Function.Surjective (GeneratedSub
 
 def PresentationPreimage (a : GeneratedSubalgebra k b) : MvPolynomial (Fin q) k := Function.surjInv (generatedSubalgebraPresentation_surj k b) a
 
-theorem generatedSubalgebraPresentation_pre (a : GeneratedSubalgebra k b) : GeneratedSubalgebraPresentation k b (PresentationPreimage k b a) = a :=
-  Function.surjInv_eq (generatedSubalgebraPresentation_surj k b) a
-
 variable {N m : ℕ}
 
 def CopyEmbedding (j : Fin N) : MvPolynomial (Fin q) k →ₐ[k] CopiesPolynomialRing k b N m :=

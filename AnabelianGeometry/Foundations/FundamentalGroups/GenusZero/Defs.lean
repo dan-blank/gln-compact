@@ -1,7 +1,12 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Statements.MarkedCurves.GenusZero
 import AnabelianGeometry.Foundations.ProfiniteGroups.FrattiniSeries.Basic
-import AnabelianGeometry.Foundations.FundamentalGroups.GroupOfPairs.Existence
+import AnabelianGeometry.Foundations.TraceFormula.CurveTraceFormula.ConstantField
+import AnabelianGeometry.Foundations.FundamentalGroups.GroupOfPairs.KernelIsomorphism
+import AnabelianGeometry.Foundations.FundamentalGroups.TowerMatching.ConjugateStabilizers
+import AnabelianGeometry.Foundations.FundamentalGroups.KummerCharacters.RootsInTower
+import AnabelianGeometry.Foundations.Curves.SmallPoints.Existence
+import AnabelianGeometry.Foundations.Curves.ProjectiveLinePlaces.ThreePointRigidity
 
 noncomputable section
 
@@ -45,48 +50,14 @@ end GenusZeroSpecialisation
 
 open GenusZeroSpecialisation HR
 
-def GoodPlaceSpecialization : Prop :=
-  ∀ (K : Type) [Field K] (p l n : ℕ) (a : Fin n → Option (HE.Cl K)) (u : ValuationSubring (HE.Cl K)),
-    l.Prime → 3 ≤ n → PtNorm a → Good p l u a →
-    ∃ sp : MarkedLineGaloisGroup l a ≃ₜ* MarkedLineGaloisGroup l (abar u a),
-      (∀ (i : Fin n) (W : towerPlace (HE.Cl K) (RatFunc (HE.Cl K)) (AlgebraicClosure (RatFunc (HE.Cl K))) l (ptS a)),
-        Over l a (a i) W →
-        ∃ Wb : towerPlace (ClosureResidueField u) (RatFunc (ClosureResidueField u)) (AlgebraicClosure (RatFunc (ClosureResidueField u))) l (ptS (abar u a)),
-          Over l (abar u a) (abar u a i) Wb ∧
-          (twStab W).map sp.toMulEquiv.toMonoidHom = twStab Wb ∧
-          ∀ (b : ℕ) (ze : HE.Cl K) (hz : ze ∈ u) (si : MarkedLineGaloisGroup l a), ze ^ (l ^ b) = 1 →
-            FrattiniFrame.IsCanonicalGeneratorAtLevel l b ze W si ↔ FrattiniFrame.IsCanonicalGeneratorAtLevel l b (res u ze hz) Wb (sp si)) ∧
-      ∀ e : TowerAutPairGroup l a, HE.act (towerPairProj l a e) u = u →
-        ∃ ph : MarkedLineTower l (abar u a) ≃+* MarkedLineTower l (abar u a), FixesLineCoordinate l (abar u a) ph ∧
-          (∀ (c : HE.Cl K) (hc : c ∈ u) (hgc : towerPairProj l a e c ∈ u),
-            ph (cM l (abar u a) (res u c hc)) = cM l (abar u a) (res u _ hgc)) ∧
-          ∀ f f' : MarkedLineGaloisGroup l a, twIsConj e.1.2 f f' → twIsConj ph (sp f) (sp f')
-
 namespace GenusZeroSpecialisation
 
 variable {K : Type} [Field K]
-
-def ExtensionInertiaGroup (l : ℕ) {n : ℕ} (a : Fin n → Option (HE.Cl K))
-    (W : towerPlace (HE.Cl K) (RatFunc (HE.Cl K)) (AlgebraicClosure (RatFunc (HE.Cl K))) l (ptS a)) :
-    Set (TowerAutPairGroup l a) :=
-  {e | towerPairProj l a e = 1 ∧ ∀ x, e.1.2 x ∈ W.1 ↔ x ∈ W.1}
 
 def Fixed {n : ℕ} (a : Fin n → Option (HE.Cl K)) : Prop :=
   ∀ (g : HE.GK K) (i : Fin n), Option.map (⇑g) (a i) = a i
 
 end GenusZeroSpecialisation
-
-def GenusZeroProLWeakGrothendieckConjecture : Prop :=
-  ∀ (l n : ℕ), l.Prime → 3 ≤ n → ∀ (K : Type) [Field K] [NumberField K]
-    (a a' : Fin n → Option (HE.Cl K)), PtNorm a → PtNorm a' → GenusZeroSpecialisation.Fixed a → GenusZeroSpecialisation.Fixed a' →
-    ∀ Ps : TowerAutPairGroup l a ≃* TowerAutPairGroup l a', Continuous Ps → Continuous Ps.symm →
-    (∀ e, towerPairProj l a' (Ps e) = towerPairProj l a e) →
-    (∀ (i : Fin n) (W : towerPlace (HE.Cl K) (RatFunc (HE.Cl K)) (AlgebraicClosure (RatFunc (HE.Cl K))) l (ptS a)),
-      GenusZeroSpecialisation.Over l a (a i) W →
-      ∃ (W' : towerPlace (HE.Cl K) (RatFunc (HE.Cl K)) (AlgebraicClosure (RatFunc (HE.Cl K))) l (ptS a'))
-        (f : TowerAutPairGroup l a'), GenusZeroSpecialisation.Over l a' (a' i) W' ∧ towerPairProj l a' f = 1 ∧
-        Ps '' GenusZeroSpecialisation.ExtensionInertiaGroup l a W = (fun x => f * x * f⁻¹) '' GenusZeroSpecialisation.ExtensionInertiaGroup l a' W') →
-    a = a'
 
 end G
 end PadicSections

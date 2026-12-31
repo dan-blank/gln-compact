@@ -34,27 +34,9 @@ theorem QP_neg_mul_pow_eq_one {q n : ℕ} (hq : 1 ≤ q) (hn : 1 ≤ n) (m : ℕ
     PowModPowSubOne q n (-(m : ZMod n)) * (q : ZMod (q ^ n - 1)) ^ m = 1 := by
   rw [← QP_natCast_eq_pow hq, ← QP_add_eq_mul hq hn, neg_add_cancel, QP_zero_eq_one₂]
 
-theorem dvd_levels {q a b : ℕ} (hab : a ∣ b) : q ^ a - 1 ∣ q ^ b - 1 := by
-  obtain ⟨c, rfl⟩ := hab
-  simpa only [one_pow, pow_mul] using Nat.sub_dvd_pow_sub_pow (q ^ a) 1 c
-
-theorem cast_natCast_pow {q a b : ℕ} (hab : a ∣ b) (k : ℕ) :
-    (ZMod.cast ((q : ZMod (q ^ b - 1)) ^ k) : ZMod (q ^ a - 1)) = (q : ZMod (q ^ a - 1)) ^ k := by
-  rw [ZMod.cast_pow (dvd_levels hab), ZMod.cast_natCast (dvd_levels hab)]
-
-theorem cast_QP_of_dvd {q a b : ℕ} (hq : 1 ≤ q) (hb : 1 ≤ b) (hab : a ∣ b) (x : ZMod b) :
-    (ZMod.cast (PowModPowSubOne q b x) : ZMod (q ^ a - 1)) = PowModPowSubOne q a (ZMod.cast x) := by
-  have : NeZero b := ⟨by omega⟩
-  unfold PowModPowSubOne
-  rw [cast_natCast_pow hab, ZMod.cast_eq_val x, ZMod.val_natCast, ← pow_mod hq]
-
 theorem cast_neg_natCast {a b : ℕ} (hab : a ∣ b) (m : ℕ) :
     (ZMod.cast (-(m : ZMod b)) : ZMod a) = -(m : ZMod a) := by
   rw [ZMod.cast_neg hab, ZMod.cast_natCast hab]
-
-theorem cast_mul_levels {q a b : ℕ} (hab : a ∣ b) (x y : ZMod (q ^ b - 1)) :
-    (ZMod.cast (x * y) : ZMod (q ^ a - 1)) = ZMod.cast x * ZMod.cast y := by
-  exact ZMod.cast_mul (dvd_levels hab) x y
 
 end LevelCasts
 end G

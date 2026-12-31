@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.FrobeniusDifferenceZeros.Reduction
+import AnabelianGeometry.Foundations.FundamentalGroups.OpenSubgroupField.NonNormalStatements
 import AnabelianGeometry.Foundations.Curves.SClassGroup.PlacesBoundedDegree
 import AnabelianGeometry.Foundations.Curves.SClassGroup.RiemannRochZeroDivisor
 import AnabelianGeometry.Foundations.Curves.SClassGroup.RiemannRochUpperBound

@@ -122,17 +122,4 @@ theorem orb_fin (hAx : AxLemma₄) (hU : U0) (l : ℕ) [Fact l.Prime] (R : ℕ) 
     rw [hzx]
     exact add_mem (mul_mem (inv_mem (hkk' huk)) hx') (hkk' hyk)
 
-theorem Kf_of (hAx : AxLemma₄) (hU : U0) : Kf := by
-  intro l _ k R
-  obtain ⟨k', hk, h⟩ := orb_fin hAx hU l R k
-  refine ⟨k', hk, fun P z hP hdeg hcoef hz => h z P.roots.toFinset
-    ((Multiset.toFinset_card_le _).trans ((Polynomial.card_roots' P).trans hdeg)) ?_⟩
-  intro σ hσ
-  rw [Multiset.mem_toFinset, Polynomial.mem_roots hP, Polynomial.IsRoot.def]
-  have : σ (P.eval z) = P.eval (σ z) := by
-    rw [Polynomial.eval_eq_sum_range, Polynomial.eval_eq_sum_range, map_sum]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [map_mul, map_pow, hσ.2 _ (hcoef i)]
-  rw [← this, hz, map_zero]
-
 end PadicSections.G.FiniteGaloisOrbit

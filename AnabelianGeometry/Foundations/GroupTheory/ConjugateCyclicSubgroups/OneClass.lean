@@ -6,29 +6,6 @@ noncomputable section
 namespace PadicSections
 namespace G
 
-theorem isConj_of_induced_characters (hF : FourierConjugateOfInducedCharacters) (hL : ConjugateOfFiniteQuotients)
-    {P : Type} [Group P] [TopologicalSpace P] [IsTopologicalGroup P] [CompactSpace P]
-    [T2Space P] [TotallyDisconnectedSpace P] (x y : P)
-    (h : ∀ (N : Subgroup P) [N.Normal], IsOpen (N : Set P) →
-      ∀ ψ : Subgroup.zpowers (QuotientGroup.mk x : P ⧸ N) →* ℂˣ,
-        inducedCharacterFromCyclic (QuotientGroup.mk x : P ⧸ N) ψ (QuotientGroup.mk x) =
-          inducedCharacterFromCyclic (QuotientGroup.mk x : P ⧸ N) ψ (QuotientGroup.mk y)) :
-    IsConj x y := by
-  refine hL P x y (fun N _ hN => ?_)
-  have := Subgroup.quotient_finite_of_isOpen N hN
-  exact hF _ _ _ (h N hN)
-
-theorem zpowers_conj_of_marks (hM : ZpowersConjugateOfMarks)
-    {P : Type} [Group P] [TopologicalSpace P] [IsTopologicalGroup P] [CompactSpace P] (x y : P)
-    (N : Subgroup P) [N.Normal] (hN : IsOpen (N : Set P))
-    (h : ∀ H : Subgroup (P ⧸ N),
-      Nat.card (MulAction.fixedBy ((P ⧸ N) ⧸ H) (QuotientGroup.mk x : P ⧸ N)) =
-        Nat.card (MulAction.fixedBy ((P ⧸ N) ⧸ H) (QuotientGroup.mk y : P ⧸ N))) :
-    ∃ g : P ⧸ N, Subgroup.zpowers (g * (QuotientGroup.mk x) * g⁻¹) =
-      Subgroup.zpowers (QuotientGroup.mk y : P ⧸ N) := by
-  have := Subgroup.quotient_finite_of_isOpen N hN
-  exact hM _ _ _ h
-
 structure ConjugacyRelationDatum (G₁ G₂ : Type) [Group G₁] [Group G₂] where
   CC : Set (G₁ × G₂)
   pt₁ : ℕ → G₁ → G₁

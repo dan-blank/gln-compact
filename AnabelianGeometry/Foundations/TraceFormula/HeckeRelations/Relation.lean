@@ -1,4 +1,5 @@
-import AnabelianGeometry.Foundations.Statements.BaseChange.Part01
+import AnabelianGeometry.Foundations.Statements.BaseChange.SumsInFreeVariables
+import AnabelianGeometry.Foundations.Statements.CuspFormsGLn.HoweMean
 namespace PadicSections.G.FunctionFieldLanglands.ConstantExtensionBaseChange
 theorem heckeRelation_of_constantTerm_of_weightedSum : LegRelationFirstReduction → LegRelationSecondReduction → CuspidalLegRelation := by
   intro a b ka K Om _ _ _ _ gen K0 om ψ k F sq N hs hN

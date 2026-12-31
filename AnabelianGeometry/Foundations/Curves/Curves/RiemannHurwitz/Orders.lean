@@ -86,11 +86,6 @@ theorem placeOrder_eq_zero_of_mem_of_inv_mem {x : F} (hx : x ≠ 0) (V : HPlace 
   rw [← zpow_neg_one, placeOrder_zpow hU hD hx] at b
   omega
 
-theorem placeOrder_algebraMap_const {c : k} (hc : c ≠ 0) (V : HPlace k F) : PlaceOrder₂ V (algebraMap k F c) = 0 := by
-  have hc' : algebraMap k F c ≠ 0 := (map_ne_zero _).2 hc
-  refine placeOrder_eq_zero_of_mem_of_inv_mem hU hD hc' V (V.2.1 c) ?_
-  rw [← map_inv₀]; exact V.2.1 _
-
 end
 
 section

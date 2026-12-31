@@ -2,7 +2,6 @@ import Mathlib
 import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.DivisorClasses.DegreeZeroClasses
 import AnabelianGeometry.Foundations.Ordinarity.OrdinaryCover.FormsCartierOperator
 import AnabelianGeometry.Foundations.CurvesGoodReduction.Curves.Defs
-import AnabelianGeometry.Foundations.WildCovers.FormalResidue.Statements
 import AnabelianGeometry.Foundations.WildCovers.NonTorsion.GeometricStages
 import AnabelianGeometry.Foundations.WildCovers.LaurentExpansion.DiscreteValues
 import AnabelianGeometry.Foundations.WildCovers.LaurentExpansion.AlgebraHom

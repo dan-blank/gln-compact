@@ -10,17 +10,6 @@ namespace ValuationExtension
 
 open B V
 
-theorem comap_val_eq {K F : Type} [Field K] [Field F] (ι : K →+* F) (W : ValuationSubring F)
-    (x y : K) : (W.comap ι).valuation x = (W.comap ι).valuation y ↔
-      W.valuation (ι x) = W.valuation (ι y) := by
-  have e : ((W.comap ι).valuation).IsEquiv (W.valuation.comap ι) := by
-    rw [Valuation.isEquiv_iff_val_le_one]
-    intro z
-    rw [ValuationSubring.valuation_le_one_iff, Valuation.comap_apply,
-      ValuationSubring.valuation_le_one_iff]
-    exact ValuationSubring.mem_comap
-  exact e.eq_iff
-
 theorem const_mem {k F : Type} [Field k] [Finite k] [Field F] [Algebra (AlgebraicClosure k) F]
     (W : ValuationSubring F) (c : AlgebraicClosure k) :
     algebraMap (AlgebraicClosure k) F c ∈ W := by

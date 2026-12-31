@@ -50,8 +50,6 @@ def RationalSeriesSubring (S : Sv P r) : Subring S.K := CoeffSubringSeries S.C (
 
 theorem isClosed_rationalSeriesSubring (S : Sv P r) : IsClosed (RationalSeriesSubring S : Set S.K) := isClosed_coeffSubringSeries _ _ _
 
-theorem mem_rationalSeriesSubring_iff (S : Sv P r) {s : S.K} : s ∈ RationalSeriesSubring S ↔ ∀ j n, S.C.co s j n ∈ k.1 := Iff.rfl
-
 theorem const_mem_rationalSeriesSubring (S : Sv P r) {c : ℂ_[l]} (hc : c ∈ k.1) : S.C.c c ∈ RationalSeriesSubring S := fun j n => by
   show S.C.co (S.C.c c) j n ∈ k.1
   rw [S.C.cs]; split_ifs

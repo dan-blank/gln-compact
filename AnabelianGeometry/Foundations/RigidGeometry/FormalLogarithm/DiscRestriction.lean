@@ -146,9 +146,5 @@ theorem chordFormalLogarithmCoeff_eq_sum (T : Tm E S S') (j : Fin (r + 1)) (N : 
     refine Finset.sum_congr rfl fun m _ => ?_
     rw [mul_pow, ← map_pow, ← map_pow, PowerSeries.coeff_mul_C, PowerSeries.coeff_map]
 
-theorem coeff_chordQuotientSeries_pow_eq_zero (T : Tm E S S') (j : Fin (r + 1)) {N m : ℕ} (h : N ≤ m) :
-    PowerSeries.coeff N (ChordQuotientSeries T j ^ (m + 1)) = 0 := by
-  have hX : PowerSeries.X ∣ ChordQuotientSeries T j := PowerSeries.X_dvd_iff.mpr (isUnitBounded_chordQuotientSeries T j).2
-  exact (PowerSeries.X_pow_dvd_iff.mp (pow_dvd_pow_of_dvd hX (m + 1))) N (by omega)
 end
 end PadicSections.G.LocalCurveModels

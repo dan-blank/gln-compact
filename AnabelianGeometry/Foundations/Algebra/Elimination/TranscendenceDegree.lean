@@ -97,7 +97,5 @@ theorem main : E1Trdeg := by
 
 end TranscendenceDegreeBound
 
-theorem e1Trdeg_holds : E1Trdeg := TranscendenceDegreeBound.main
-
 end G
 end PadicSections

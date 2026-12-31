@@ -45,10 +45,6 @@ def fixingSubgroupContinuousEquiv (K : IntermediateField F E) [FiniteDimensional
       (Continuous.homeoOfEquivCompactToT2 (f := K.fixingSubgroupEquiv.toEquiv)
         (continuous_fixingSubgroupEquiv₂ K)).symm.continuous }
 
-theorem fixingSubgroupContinuousEquiv_apply (K : IntermediateField F E) [FiniteDimensional F K] [Algebra.IsIntegral F E]
-    [CompactSpace (E ≃ₐ[F] E)] (g : K.fixingSubgroup) (x : E) :
-    fixingSubgroupContinuousEquiv K g x = (g : E ≃ₐ[F] E) x := rfl
-
 end PuncturedLineFrobeniusOrbits
 end G
 end PadicSections

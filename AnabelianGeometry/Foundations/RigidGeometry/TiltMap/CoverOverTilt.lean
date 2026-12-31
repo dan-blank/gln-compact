@@ -10,21 +10,10 @@ section U0Bw
 variable {O S K : Type} [NormedCommRing O] [NormedField S] [NormedCommRing K] {D : PolarGapData 0 O} (C : PolarGapLaurentChart D S K)
   {a : O} {a' : S} {γ : C.toCe.Q → Pt a'}
 
-theorem parameter_class_point_eq (hG1 : G1) (hW : IsWeierstrassGapData D a) (hS : IsAlgClosed S) (h2 : ‖(2 : S)‖ = 1) (ha : ‖C.ι a‖ = 1)
-    (ha1 : ‖C.ι a - 1‖ = 1) (e : C.ι a = a') (hGa : ReadsClassesAsPointsNearZero C a' γ) {w : S} (hw : ‖w‖ < 1) :
-    tc (γ (C.toCe.cl (C.pt 0 w))) = w := by
-  subst e; exact tc_gamma_cl_pt₂ C hG1 hW hS h2 ha ha1 hGa hw
-
 theorem eq_class_point_parameter_over_tilt (hG1 : G1) (hW : IsWeierstrassGapData D a) (hS : IsAlgClosed S) (h2 : ‖(2 : S)‖ = 1) (ha : ‖C.ι a‖ = 1)
     (ha1 : ‖C.ι a - 1‖ = 1) (e : C.ι a = a') (hGa : ReadsClassesAsPointsNearZero C a' γ) {g : C.toCe.Q} (hg : g ∈ C.toCe.G 1) :
     ‖tc (γ g)‖ < 1 ∧ g = C.toCe.cl (C.pt 0 (tc (γ g))) := by
   subst e; exact eq_class_point_parameter C hG1 hW hS h2 ha ha1 hGa hg
-
-theorem sub_mem_nearOriginSubgroup_iff_parameter (hG1 : G1) (hW : IsWeierstrassGapData D a) (hS : IsAlgClosed S) (h2 : ‖(2 : S)‖ = 1) (ha : ‖C.ι a‖ = 1)
-    (ha1 : ‖C.ι a - 1‖ = 1) (e : C.ι a = a') (hGa : ReadsClassesAsPointsNearZero C a' γ) {δ : ℝ} (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1)
-    {P P' : Pt a'} (hP : P ∈ NearOriginSubgroup a' 1) (hP' : P' ∈ NearOriginSubgroup a' 1) :
-    P - P' ∈ NearOriginSubgroup a' δ ↔ ‖tc P - tc P'‖ ≤ δ := by
-  subst e; exact near_points_iff_near_parameters C hG1 hW hS h2 ha ha1 hGa hδ0 hδ hP hP'
 
 theorem sub_mem_nearOriginSubgroup_iff_coords (hG1 : G1) (hW : IsWeierstrassGapData D a) (hS : IsAlgClosed S) (h2 : ‖(2 : S)‖ = 1) (ha : ‖C.ι a‖ = 1)
     (ha1 : ‖C.ι a - 1‖ = 1) (e : C.ι a = a') : (∃ γ : C.toCe.Q → Pt a', ReadsClassesAsPointsNearZero C a' γ) ∧

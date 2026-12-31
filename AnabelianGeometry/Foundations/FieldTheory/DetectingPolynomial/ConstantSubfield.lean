@@ -68,9 +68,6 @@ def levelConstantEmbedding (e1 : D.Om → HE.RatFuncZModClosure p) (he1 : HE.IsC
   map_zero' := constantsEmbedding_zero D e1 he1
   map_add' x y := (he1.2.2.2 x x.2.2 y y.2.2).1
 
-theorem levelConstantEmbedding_apply (e1 : D.Om → HE.RatFuncZModClosure p) (he1 : HE.IsConstantFieldEmbedding p D e1) (m b : ℕ)
-    (x : levelConstantField D l m b) : levelConstantEmbedding D l e1 he1 m b x = e1 x := rfl
-
 theorem levelConstantEmbedding_inj (e1 : D.Om → HE.RatFuncZModClosure p) (he1 : HE.IsConstantFieldEmbedding p D e1) (m b : ℕ) :
     Function.Injective (levelConstantEmbedding D l e1 he1 m b) := fun x y h =>
   Subtype.ext (he1.1 x.2.2 y.2.2 h)

@@ -28,32 +28,5 @@ end ChainInvariant
 
 open ChainInvariant MoebiusChainField GenusZeroSpecialisation HR
 
-def PlacesOverPointsByValue : Prop :=
-  ∀ (k : Type) [Field k] (l n : ℕ) (a : Fin n → Option k), IsAlgClosed k → l.Prime → (l : k) ≠ 0 →
-    3 ≤ n → PtNorm a →
-    ∀ ht : algebraMap (RatFunc k) (AlgebraicClosure (RatFunc k)) RatFunc.X ∈ (MarkedLineTower l a : IntermediateField _ _),
-      PlacesOverPointsIffValueMem l a _ ht (Set.range a)
-
-def ChainStepPointsFinite : Prop :=
-  ∀ (k : Type) [Field k] (l : ℕ) (S : Set (Option k)) (al be : Option k), IsAlgClosed k → l.Prime →
-    (l : k) ≠ 0 → S.Finite → none ∈ S → 3 ≤ S.ncard → al ∈ S → be ∈ S → al ≠ be →
-    (ovr l al be S).Finite ∧ none ∈ ovr l al be S ∧ 3 ≤ (ovr l al be S).ncard
-
-def ChainStepRationalCoordinate : Prop :=
-  ∀ (k : Type) [Field k] (l : ℕ) (y z : AlgebraicClosure (RatFunc k)) (al be : Option k),
-    IsAlgClosed k → GeneratesRationalCoordinate y → al ≠ be → z ^ l = moebiusCoordinate al be y → GeneratesRationalCoordinate z
-
-def ChainStepMemTower : Prop :=
-  ∀ (k : Type) [Field k] (l n : ℕ) (a : Fin n → Option k), IsAlgClosed k → l.Prime → (l : k) ≠ 0 →
-    3 ≤ n → PtNorm a → ∀ (y : AlgebraicClosure (RatFunc k)) (S : Set (Option k)), Inv l a y S →
-    ∀ (al be : Option k), al ∈ S → be ∈ S → al ≠ be → ∀ z, z ^ l = moebiusCoordinate al be y →
-      z ∈ (MarkedLineTower l a : IntermediateField _ _)
-
-def ChainStepPlaces : Prop :=
-  ∀ (k : Type) [Field k] (l n : ℕ) (a : Fin n → Option k), IsAlgClosed k → l.Prime → (l : k) ≠ 0 →
-    3 ≤ n → PtNorm a → ∀ (y : AlgebraicClosure (RatFunc k)) (S : Set (Option k)), Inv l a y S →
-    ∀ (al be : Option k), al ∈ S → be ∈ S → al ≠ be → ∀ z, z ^ l = moebiusCoordinate al be y →
-      ∀ hz : z ∈ (MarkedLineTower l a : IntermediateField _ _), PlacesOverPointsIffValueMem l a z hz (ovr l al be S)
-
 end G
 end PadicSections

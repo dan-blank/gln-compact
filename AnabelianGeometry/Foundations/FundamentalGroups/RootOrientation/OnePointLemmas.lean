@@ -1,9 +1,20 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.RootOrientation.OnePointDatum
+import AnabelianGeometry.Foundations.ProfiniteGroups.CentralLifting.DatumAxioms
+import AnabelianGeometry.Foundations.FundamentalGroups.Transport.Automorphisms
+import AnabelianGeometry.Foundations.FundamentalGroups.TowerInstance.Constants
+import AnabelianGeometry.Foundations.Families.CurveModels.ProperCaseReduction
+import AnabelianGeometry.Foundations.Families.DecompositionAction.Existence
+import AnabelianGeometry.Foundations.Families.MarkedCurves.LiftExists
+import AnabelianGeometry.Foundations.FundamentalGroups.Markings.FrobeniusCuspClasses
+import AnabelianGeometry.Foundations.Families.MarkedCurves.Family
 import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Main
-import AnabelianGeometry.Foundations.FundamentalGroups.CanonicalGenerators.FirstCusp
+import AnabelianGeometry.Foundations.FundamentalGroups.CanonicalGenerators.CyclotomicAction
+import AnabelianGeometry.Foundations.FundamentalGroups.CanonicalGenerators.UniqueRoot
 import AnabelianGeometry.Foundations.FundamentalGroups.TowerReduction.TowerMonotone
-import AnabelianGeometry.Foundations.GaloisCohomology.CrossedHomomorphisms.InfiniteTorsionFree
+import AnabelianGeometry.Foundations.GaloisCohomology.InducedModules.Main
+import AnabelianGeometry.Foundations.GaloisCohomology.GradedLimit.InducedFactoring
+import AnabelianGeometry.Foundations.GaloisCohomology.CrossedHomomorphisms.FiniteLevel
+import AnabelianGeometry.Foundations.GaloisCohomology.InverseLimit.ContinuousProjections
 
 noncomputable section
 
@@ -29,21 +40,7 @@ theorem dat (S : Set (HPlace k L)) (x : HPlace k L) (hT : twTowHyp k L A l S) (h
     Fin.elim0 (fun i => i.elim0) (fun V hV => absurd hV (hS V))
   exact ⟨D, e, eb, hr, ⟨h1, h2, h3, h4⟩, fun g y y' hy => hres g y y' hy, hc, hst⟩
 
-theorem res_unique {S₀ S₁ : Set (HPlace k L)} (hle : twT k L A l S₀ ≤ twT k L A l S₁)
-    {si : towerGaloisGroup₂ k L A l S₁} {ta ta' : towerGaloisGroup₂ k L A l S₀} (h : IsRes l si ta) (h' : IsRes l si ta') : ta = ta' := by
-  apply AlgEquiv.ext
-  intro y
-  apply Subtype.ext
-  rw [h y ⟨(y : A), hle y.2⟩ rfl, h' y ⟨(y : A), hle y.2⟩ rfl]
-
 end gen
-
-theorem map_topologicalClosure_continuousMulEquiv {G H : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Group H] [TopologicalSpace H]
-    [IsTopologicalGroup H] (e : G ≃ₜ* H) (K : Subgroup G) :
-    K.topologicalClosure.map e.toMulEquiv.toMonoidHom = (K.map e.toMulEquiv.toMonoidHom).topologicalClosure := by
-  apply SetLike.coe_injective
-  rw [Subgroup.coe_map, Subgroup.topologicalClosure_coe, Subgroup.topologicalClosure_coe, Subgroup.coe_map]
-  exact e.toHomeomorph.image_closure (K : Set G)
 
 end OnePointDatumRestriction
 end G

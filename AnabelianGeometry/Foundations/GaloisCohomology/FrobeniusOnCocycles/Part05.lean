@@ -10,10 +10,4 @@ theorem co (hT : IsUnramifiedNormalTower p H H₁ Z f F n) [Fintype (GeometricCo
   obtain ⟨C, hC⟩ := cor hT
   refine ⟨_, (C ⟨z, hz⟩).2, fun g hg => (hC _ ⟨g, ge_mono hT.2.1 hg⟩).trans (Finset.sum_congr rfl fun q _ => ?_)⟩
   rw [sm1 hT _ hg.1]; rfl
-theorem _root_.PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory.f5_holds₂ : F5 := by
-  intro l p _ ka K _ _ _ hB H H₁ Z d f F n hT z hz
-  have := geometricSubgroup_quotient_finite hT
-  have := Fintype.ofFinite (GeometricCosets p H H₁)
-  obtain ⟨z', a, b⟩ := co hT hz
-  exact ⟨z', a, 0, fun g hg => by rw [b g hg, finsum_eq_sum_of_fintype, mulVec_zero, sub_zero, add_zero]⟩
 end PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory.FrobeniusOnCocyclesPart05

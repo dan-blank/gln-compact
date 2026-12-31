@@ -23,12 +23,6 @@ def fNP : N.comap (QuotientGroup.mk' (sdJ D)) →* N :=
   ((QuotientGroup.mk' (sdJ D)).comp (N.comap (QuotientGroup.mk' (sdJ D))).subtype).codRestrict N
     (fun x => x.2)
 
-theorem continuous_preimageProjection : Continuous (fNP D N) :=
-  Continuous.subtype_mk (QuotientGroup.continuous_mk.comp continuous_subtype_val) _
-
-theorem coe_preimageProjection_apply (x : N.comap (QuotientGroup.mk' (sdJ D))) :
-    ((fNP D N x : N) : DatumQuotientGroup D) = QuotientGroup.mk' (sdJ D) (x : D.E) := rfl
-
 theorem descend (hN : IsOpen (N : Set (DatumQuotientGroup D))) {M : Type} [CommGroup M]
     (ch : N.comap (QuotientGroup.mk' (sdJ D)) →* M)
     (hJ : ∀ x : N.comap (QuotientGroup.mk' (sdJ D)), (x : D.E) ∈ sdJ D → ch x = 1)

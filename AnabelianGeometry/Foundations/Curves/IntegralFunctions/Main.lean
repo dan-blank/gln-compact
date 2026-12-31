@@ -132,5 +132,4 @@ theorem U6_of (h0 : M0) (h3 : M3) (h2 : E2) (hx : M3x) : U6 := by
     have hv' : Val W (X' i ^ l ^ (2 * m)) e := by rw [← (hxr i).2]; exact hv
     exact ht ⟨i, W⟩ (Or.inr (Or.inr ⟨e, he, hv'⟩)) hWt
 
-theorem U6_holds (h0 : M0) (h3 : M3) (h2 : E2) (hx : M3x) : U6 := U6_of h0 h3 h2 hx
 end PadicSections.G.LocalCurveModels

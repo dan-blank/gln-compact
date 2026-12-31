@@ -253,35 +253,6 @@ def KummerElementValuation : Prop :=
           O.valuation (ev g * b ^ (l ^ c)) ^ (ringChar k ^ m) =
             O.valuation (algebraMap K Om t) ^ ((ringChar k ^ m : ℕ) * iV s Q P0 P1 V + (l ^ c : ℕ) * a)
 
-def ConstantsStatement : Prop :=
-  ∀ (k K : Type) [Field k] [IsAlgClosed k] [Field K] [Algebra k K], IsFunField k K →
-    ∀ (Q : ℕ) (s : ConstantPreservingAut₃ k K), IsFrobeniusSemilinearFiniteOrbits Q s →
-    ∀ (Om : Type) [Field Om] [Algebra K Om] [IsAlgClosure K Om] [Algebra k Om]
-      [IsScalarTower k K Om] (F : Type) [Field F] [Algebra Om F] [Algebra K F]
-      (act : (Om ≃ₐ[K] Om) → ConstantPreservingAut₃ Om F) (eta xP : HPlace Om F) (cP : HPlace k K → HPlace Om F),
-      SetDat k K Om F s Q act eta xP cP →
-    IsFunField Om F ∧ Function.Injective cP ∧
-      (∀ σ P, HPlace.push (act σ) (cP P) = cP P) ∧
-      (∀ σ, HPlace.push (act σ) eta = eta ∧ HPlace.push (act σ) xP = xP) ∧
-      eta ≠ xP ∧ (∀ P, eta ≠ cP P ∧ xP ≠ cP P) ∧
-      (∀ (f : K) (D : HDiv k K), f ≠ 0 → IsDivOf k K f D →
-        IsDivOf Om F (algebraMap K F f) (conDiv cP D)) ∧
-      (∀ (f : K) (D : HDiv k K) (z : k), IsValueOnDivisor f D z →
-        IsValueOnDivisor (algebraMap K F f) (conDiv cP D) (algebraMap K Om (algebraMap k K z))) ∧
-      (∀ D : HDiv k K, conDiv cP D ∈ Prin Om F → D ∈ Prin k K) ∧
-      ∀ n : ℕ, 1 ≤ n → (n : k) ≠ 0 →
-        (∀ y : PicardZero Om F, n • y = 0 → ∃ (D : DegreeZeroDivisors k K) (D' : DegreeZeroDivisors Om F),
-          (D' : HDiv Om F) = conDiv cP (D : HDiv k K) ∧ (QuotientAddGroup.mk D' : PicardZero Om F) = y) ∧
-        ∀ y : PicardZero Om F, ∃ w : PicardZero Om F, n • w = y
-
-def TranslationDataOfWeilPairing : Prop :=
-  PairingPerfectCharZeroOrAlgOverFinite → DivisorExistence → ConstantsStatement → AdditiveTranslationCocycle → WeilPairingKummerIdentity → HilbertNinetyTrivialization → KummerElementValuation → WeilPairingTranslationData
-
-theorem traceFormulaModPrimePower_of_hypotheses (hEnd : TraceFormulaFromWeilPairing) (hSG : TranslationDataOfWeilPairing) (h0 : UnramifiedCoverNorm.KummerPairing) (hE : DivisorExistence)
-    (hC : ConstantsStatement) (h3 : WeilPairingTraceIdentity) (h4a : AdditiveTranslationCocycle) (h4b : WeilPairingKummerIdentity) (h4c : HilbertNinetyTrivialization) (h5 : KummerElementValuation)
-    (hP : WeilPairingExists₂.{0}) (hPf : PairingPerfectCharZeroOrAlgOverFinite) (hDP : DegreePullback) : FrobeniusTraceFormula.TraceFormulaModPrimePower :=
-  hEnd h0 h3 (hSG hPf hE hC h4a h4b h4c h5) hP hDP
-
 end FrobeniusTraceConstantExtension
 end G
 end PadicSections

@@ -57,26 +57,6 @@ theorem trace_latticeActionEquiv (hj : Function.Injective j) (h0 : X.G) :
 
 end Tr
 
-theorem isCocycleConjugation_pow {K : Type} [Field K] {p l : ℕ} [Fact l.Prime] {X : Cv K} {m : Type} [Fintype m] [DecidableEq m]
-    {W : X.G →* Matrix.GeneralLinearGroup m (EllAdicAlgClosure l)} {g₀ : X.G} {T : GeometricCocycles p l X W →ₗ[EllAdicAlgClosure l] GeometricCocycles p l X W}
-    (hT : IsCocycleConjugation p l X W g₀ T) (n : ℕ) : IsCocycleConjugation p l X W (g₀ ^ n) (T ^ n) := by
-  have conj : ∀ (g h : X.G), h.1 ∈ HE.barPart (K := K) p X.G → (g⁻¹ * h * g).1 ∈ HE.barPart (K := K) p X.G := by
-    intro g h hh
-    refine ⟨(g⁻¹ * h * g).2, fun x hx => ?_⟩
-    have hgx : g.1 x ∈ HE.kSet (K := K) p := by
-      obtain ⟨N, hN, e⟩ := hx; exact ⟨N, hN, by rw [← map_pow, e]⟩
-    change g.1.symm (h.1 (g.1 x)) = x
-    rw [hh.2 _ hgx]; exact g.1.symm_apply_apply x
-  induction n with
-  | zero =>
-    intro z h _
-    simp only [pow_zero, Module.End.one_apply, map_one, Units.val_one, Matrix.one_mulVec, inv_one, one_mul, mul_one]
-  | succ n ih =>
-    intro z h hh
-    rw [pow_succ' T, Module.End.mul_apply, hT _ h hh, ih _ _ (conj g₀ h hh)]
-    rw [pow_succ' g₀, show (g₀ ^ n)⁻¹ * (g₀⁻¹ * h * g₀) * g₀ ^ n = (g₀ * g₀ ^ n)⁻¹ * h * (g₀ * g₀ ^ n) by group,
-      map_mul, Units.val_mul, ← Matrix.mulVec_mulVec]
-
 end AffineCurveCorrespondences
 end G
 end PadicSections

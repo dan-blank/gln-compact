@@ -31,26 +31,5 @@ theorem exists_valuationSubring_comap_eq₁₅ {F F' : Type} [Field F] [Field F'
   · intro x hx
     exact hle (Subring.mem_map.2 ⟨x, hx, rfl⟩)
 
-theorem valuation_lt_one_iff_eq_zero_or_inv_notMem₂₂ {K : Type} [Field K] (A : ValuationSubring K) (x : K) :
-    A.valuation x < 1 ↔ x = 0 ∨ x⁻¹ ∉ A := by
-  by_cases hx : x = 0
-  · simp [hx]
-  · have h0 : A.valuation x ≠ 0 := by simpa using hx
-    simp only [hx, false_or]
-    rw [← A.valuation_le_one_iff, map_inv₀, not_le, one_lt_inv_iff₀]
-    exact ⟨fun h => ⟨zero_lt_iff.2 h0, h⟩, fun h => h.2⟩
-
-theorem comap_ringHom_valuation_le_one_iff {F F' : Type} [Field F] [Field F'] (j : F →+* F')
-    (B : ValuationSubring F') (x : F) :
-    (B.comap j).valuation x ≤ 1 ↔ B.valuation (j x) ≤ 1 := by
-  rw [ValuationSubring.valuation_le_one_iff, ValuationSubring.valuation_le_one_iff]
-  rfl
-
-theorem comap_ringHom_valuation_lt_one_iff {F F' : Type} [Field F] [Field F'] (j : F →+* F')
-    (B : ValuationSubring F') (x : F) :
-    (B.comap j).valuation x < 1 ↔ B.valuation (j x) < 1 := by
-  rw [valuation_lt_one_iff_eq_zero_or_inv_notMem₂₂, valuation_lt_one_iff_eq_zero_or_inv_notMem₂₂, map_eq_zero, ← map_inv₀]
-  rfl
-
 end H
 end PadicSections

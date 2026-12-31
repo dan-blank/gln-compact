@@ -59,15 +59,6 @@ theorem tensorDerivation_mem (D : Derivation k F M) (O : Submodule k F) (R : Sub
     (hD : ∀ f ∈ O, D f ∈ R) {a : S ⊗[k] F} (ha : a ∈ Tsub O) : dl D a ∈ Tsub R :=
   mem_Tsub.2 fun l => by rw [tensorEval_tensorDerivation]; exact hD _ (mem_Tsub.1 ha l)
 
-theorem ev_alg (e : S →ₐ[k] k) (s : S) (f : F) (z : S ⊗[k] M) :
-    ev e.toLinearMap (act (s ⊗ₜ[k] f) z) = e s • f • ev e.toLinearMap z := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp
-  | add x y hx hy => rw [map_add, map_add, hx, hy, map_add, smul_add, smul_add]
-  | tmul s' m =>
-    rw [act_tmul_tmul, ev_tmul, ev_tmul, AlgHom.toLinearMap_apply, AlgHom.toLinearMap_apply,
-      map_mul, mul_smul, smul_comm (e s') f m]
-
 end RegularFormTensorAction
 end G
 end PadicSections

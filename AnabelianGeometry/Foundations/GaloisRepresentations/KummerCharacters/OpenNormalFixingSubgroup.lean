@@ -36,21 +36,5 @@ theorem normal_fixingSubgroup_union_rootsOfUnity (E : IntermediateField K (Cl K)
       rw [← smul_pow', hy, smul_one]
   rw [mul_smul, mul_smul, hg _ hm, smul_inv_smul]
 
-theorem isOpen_fixingSubgroup_union_rootsOfUnity (E : IntermediateField K (Cl K)) [FiniteDimensional K E] (l b : ℕ)
-    (hl : 0 < l) :
-    IsOpen ((fixingSubgroup (GK K) ((E : Set (Cl K)) ∪ {x | x ^ (l ^ b) = 1})) : Set (GK K)) := by
-  have := finiteDimensional_adjRoots (K := K) l b hl
-  apply Subgroup.isOpen_mono (H₁ := E.fixingSubgroup ⊓ (adjRoots (K := K) l b).fixingSubgroup)
-  · intro g hg
-    have h1 : g ∈ E.fixingSubgroup := hg.1
-    have h2 : g ∈ (adjRoots (K := K) l b).fixingSubgroup := hg.2
-    rw [IntermediateField.fixingSubgroup, mem_fixingSubgroup_iff] at h1 h2
-    rw [mem_fixingSubgroup_iff]
-    rintro y (hy | hy)
-    · exact h1 y hy
-    · exact h2 y (IntermediateField.subset_adjoin K _ hy)
-  · rw [Subgroup.coe_inf]
-    exact (E.fixingSubgroup_isOpen).inter (adjRoots (K := K) l b).fixingSubgroup_isOpen
-
 end G
 end PadicSections

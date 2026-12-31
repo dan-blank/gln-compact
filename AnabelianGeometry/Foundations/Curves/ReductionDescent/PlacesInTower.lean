@@ -89,11 +89,5 @@ def ReductionDatumCongrSet {E : Type} [Field E] {O : ValuationSubring E} {F : Ty
   fin := h ▸ R.fin
   inj := h ▸ R.inj
 
-theorem reductionDatumCongrSet_redSet {E : Type} [Field E] {O : ValuationSubring E} {F : Type}
-    [Field F] [Algebra E F] {Fb : Type} [Field Fb] [Algebra (IsLocalRing.ResidueField O) Fb]
-    {S T : Set (HPlace E F)} (R : GoodReductionWithPlaces E O F Fb S) (h : S = T) :
-    (ReductionDatumCongrSet R h).redSet = R.redSet := by
-  subst h; rfl
-
 end G
 end PadicSections

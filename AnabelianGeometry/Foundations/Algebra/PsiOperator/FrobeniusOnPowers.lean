@@ -28,9 +28,6 @@ theorem prime (hX : X.IsFrobeniusLevelData) : X.p.Prime := hX.2.2.2.2.2.1
 theorem si_algebraMap_Wk (hX : X.IsFrobeniusLevelData) (c : X.Wk) : X.Dt.si (algebraMap X.Wk X.A c) = algebraMap X.Wk X.A c := by
   obtain ⟨-, -, -, -, -, -, -, -, h, -⟩ := hX; exact h c
 
-theorem si_y_eq_y_pow_q (hX : X.IsFrobeniusLevelData) : X.Dt.si X.Dt.y = X.Dt.y ^ X.q := by
-  obtain ⟨-, -, -, -, -, -, -, -, -, h, -⟩ := hX; exact h
-
 theorem si_sub_pow_q_mem_pA (hX : X.IsFrobeniusLevelData) (a : X.A) : X.Dt.si a - a ^ X.q ∈ X.pA := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, h, -⟩ := hX; exact h a
 

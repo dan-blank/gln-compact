@@ -106,5 +106,4 @@ theorem f3 (h1 : E1) (h4 : F4) : F3 := by
     show (p : PadicAlgClosure₃ l) ^ (r * j) • (U ^ j) (Pi.single i v) i = 0
     obtain ⟨x, x1, x2⟩ := of' _ _ _ hT' tt i
     rw [← hs (Pi.single i v), ← hU', x2 _ (by rw [hs, Pi.single_eq_of_ne fun q => c (x1 q)]), smul_zero]
-theorem _root_.PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory.f3Of_holds : CocycleRootsImplication := fun a b _ => f3 a b
 end PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory.FrobeniusOnCocyclesPart03

@@ -45,9 +45,6 @@ def kF : Subfield (HE.Cl (RatFunc (ZMod p))) where
     rintro x ⟨a, ha, hxa⟩
     exact ⟨a, ha, by rw [inv_pow, hxa]⟩
 
-theorem mem_kF {x : HE.Cl (RatFunc (ZMod p))} : x ∈ kF p ↔ x ∈ HE.kSet (K := RatFunc (ZMod p)) p :=
-  Iff.rfl
-
 theorem poly_mem (S : Subfield (HE.Cl (RatFunc (ZMod p))))
     (hk : ∀ x ∈ HE.kSet (K := RatFunc (ZMod p)) p, x ∈ S) (hz : HE.ratFuncVariableInClosure (F := ZMod p) ∈ S)
     (P : (ZMod p)[X]) :

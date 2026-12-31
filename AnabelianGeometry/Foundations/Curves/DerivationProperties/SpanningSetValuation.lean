@@ -34,17 +34,6 @@ theorem span_fin (C : Cv K Ω) (hM : C.IsCurveModel) (N : ℕ) :
     intro z hz
     exact Finset.mem_biUnion.2 ⟨⟨y, hyt⟩, Finset.mem_attach _ _, hz⟩
 
-theorem v_const {F : Type} [Field F] [Algebra Ω F] (V : B.HPlace Ω F) {c : Ω} (hc : c ≠ 0) :
-    V.1.valuation (algebraMap Ω F c) = 1 := by
-  have h1 := (V.1.valuation_le_one_iff _).2 (V.2.1 c)
-  have h2 := (V.1.valuation_le_one_iff _).2 (V.2.1 c⁻¹)
-  have h3 : V.1.valuation (algebraMap Ω F c) * V.1.valuation (algebraMap Ω F c⁻¹) = 1 := by
-    rw [← map_mul, ← map_mul, mul_inv_cancel₀ hc, map_one, map_one]
-  refine le_antisymm h1 ?_
-  calc (1 : _) = V.1.valuation (algebraMap Ω F c) * V.1.valuation (algebraMap Ω F c⁻¹) := h3.symm
-    _ ≤ V.1.valuation (algebraMap Ω F c) * 1 := by gcongr
-    _ = _ := mul_one _
-
 theorem der_sum {F : Type} [Field F] [Algebra Ω F] (dr : Derivation Ω F F) (τ : F) (s : Finset F)
     (c : F → Ω) : dr (∑ b ∈ s, c b • b) / dr τ = ∑ b ∈ s, algebraMap Ω F (c b) * (dr b / dr τ) := by
   rw [map_sum, Finset.sum_div]

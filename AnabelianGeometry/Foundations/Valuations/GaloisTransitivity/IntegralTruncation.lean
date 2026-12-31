@@ -9,15 +9,6 @@ open Polynomial
 
 variable {R L : Type} [CommRing R] [Field L] [Algebra R L]
 
-theorem coeff_iterate_divX₃ (p : L[X]) (m j : ℕ) :
-    ((divX)^[m] p).coeff j = p.coeff (j + m) := by
-  induction m generalizing j with
-  | zero => simp
-  | succ m ih =>
-    rw [Function.iterate_succ_apply', coeff_divX, ih]
-    congr 1
-    omega
-
 theorem coeff_iterate_divX_subalgebra (S : Subalgebra R L) (p : S[X]) (m j : ℕ) :
     ((divX)^[m] p).coeff j = p.coeff (j + m) := by
   induction m generalizing j with

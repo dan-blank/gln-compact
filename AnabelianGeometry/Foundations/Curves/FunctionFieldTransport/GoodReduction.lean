@@ -77,9 +77,6 @@ theorem apply_mem_goodReductionMapAlgEquiv_iff (G : GoodRed E O F Fb) (e : F ≃
   show e.toRingEquiv.symm.toRingHom (e x) ∈ G.A ↔ _
   simp
 
-theorem mem_goodReductionMapAlgEquiv_iff (G : GoodRed E O F Fb) (e : F ≃ₐ[E] F') (y : F') :
-    y ∈ (GoodReductionMapAlgEquiv G e).A ↔ e.symm y ∈ G.A := Iff.rfl
-
 theorem goodReductionMapAlgEquiv_red (G : GoodRed E O F Fb) (e : F ≃ₐ[E] F') (x : F) :
     (GoodReductionMapAlgEquiv G e).red (e x) = G.red x := by
   by_cases hx : x ∈ G.A

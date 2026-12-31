@@ -36,14 +36,6 @@ def weilDifferentialLocalForm (om : (B.HPlace ka K → K) →ₗ[ka] ka) (pi : B
     (v : B.HPlace ka K) (y : K) : ka :=
   om (Function.update 0 v ((pi v : K) ^ (-(K0 v) - 1) * y))
 
-def RepartitionDuality : Prop :=
-  ∀ (ka K : Type) [Field ka] [Finite ka] [Field K] [Algebra ka K], B.IsFunField ka K →
-  ∀ (g : ℤ) (K0 : B.HDiv ka K) (om : (B.HPlace ka K → K) →ₗ[ka] ka), WeilDifferentialData ka K g K0 om →
-    (∀ (D : B.HDiv ka K) (φ : Module.Dual ka (B.LSp (K0 - D))),
-      ∃ ξ ∈ PadicSections.K.RepartitionSpace ka K, ∀ a : B.LSp (K0 - D), om ((a : K) • ξ) = φ a) ∧
-    ∀ (pi : B.HPlace ka K → Kˣ), (∀ V, B.IsUnif V (pi V : K)) → ∀ V : B.HPlace ka K,
-      ∃ y ∈ V.1, weilDifferentialLocalForm om pi K0 V y ≠ 0
-
 end FunctionFieldLFunctionRoots
 end G
 end PadicSections

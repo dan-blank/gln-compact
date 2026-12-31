@@ -51,10 +51,6 @@ def vOf (y : L) : ValuationSubring (RatFunc k) where
       exact ⟨r.num, r.denom, hd, (RatFunc.num_div_denom r).symm⟩
 
 variable {k} in
-theorem mem_vOf {y : L} {r : RatFunc k} : r ∈ vOf k y ↔ ∃ a b : k[X], aeval y b ≠ 0 ∧ r = ι a / ι b :=
-  Iff.rfl
-
-variable {k} in
 theorem wd {y : L} {a b a' b' : k[X]} (hb : aeval y b ≠ 0) (hb' : aeval y b' ≠ 0)
     (h : ι a / ι b = ι a' / ι b') : aeval y a / aeval y b = aeval y a' / aeval y b' := by
   rw [div_eq_div_iff (iota_ne y hb) (iota_ne y hb'), ← map_mul, ← map_mul] at h
@@ -71,10 +67,6 @@ theorem th_eq {y : L} (r : vOf k y) {a b : k[X]} (hb : aeval y b ≠ 0) (h : (r 
   have hs := Classical.choose_spec (Classical.choose_spec r.2)
   unfold th
   exact wd hs.1 hb (hs.2.symm.trans h)
-
-variable {k} in
-theorem th_pol {y : L} (a : k[X]) (h : ι a ∈ vOf k y) : th k y ⟨ι a, h⟩ = aeval y a := by
-  rw [th_eq ⟨ι a, h⟩ (a := a) (b := 1) (by simp) (by simp), map_one, div_one]
 
 def thR (y : L) : vOf k y →+* L where
   toFun := th k y

@@ -27,6 +27,4 @@ theorem substitution_on_terms_of (hN4 : N4) : O6f := by
 
 theorem substitution_on_terms : O6f := substitution_on_terms_of (compatibleSeqPadicLinearity_holds oneUnitNormalForm_holds compatibleSystemsLimit_holds)
 
-theorem substitution_on_classes : O6e := substitution_on_classes_of (compatibleSeqPadicLinearity_holds oneUnitNormalForm_holds compatibleSystemsLimit_holds)
-
 end PadicSections.G.LocalCurveModels

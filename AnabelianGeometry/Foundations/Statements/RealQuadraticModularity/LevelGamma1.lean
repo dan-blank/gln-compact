@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Statements.RealQuadraticModularity.WeightTwo
+import AnabelianGeometry.Foundations.AutomorphicForms.HilbertModularity.PeriodicTwist
 import AnabelianGeometry.Foundations.AutomorphicForms.ModularFunctions.PoissonSummation
 
 noncomputable section
@@ -22,17 +22,6 @@ def IsGamma1CuspidalTuple (W' : Subgroup (HE.GK ℚ)) [NumberField (Fx W')] (N :
       DifferentiableOn ℂ h (HilbertQuasimodularForms.UpperHalfPlaneProduct (Fx W')) ∧ (∃ B : ℝ, ∀ z ∈ HilbertQuasimodularForms.UpperHalfPlaneProduct (Fx W'), HilbertQuasimodularForms.ph (fun _ => 2) h z ≤ B) ∧
       ∀ γ, G1 W' 𝔱 M γ → ∀ z ∈ HilbertQuasimodularForms.UpperHalfPlaneProduct (Fx W'),
         h (HilbertQuasimodularForms.mobiusMatrixAction γ z) = (∏ τ : HilbertQuasimodularForms.T (Fx W'), HilbertQuasimodularForms.jM γ z τ ^ 2 / ((τ γ.det : ℝ) : ℂ)) * h z
-
-def HasGamma1CuspidalTraces (W W' : Subgroup (HE.GK ℚ)) [NumberField (Fx W')] (r : W →* GL (Fin 2) ℤ_[2]) : Prop :=
-  ∃ (N : ℕ) (x : Ideal (𝓞 (Fx W')) → Qb), IsGamma1CuspidalTuple W' N x ∧ IsRationalFrobeniusTrace W W' r N x
-
-def N2c : Prop := ∀ (W : Subgroup (HE.GK ℚ)) (S : Set (ValuationSubring ℚ)) (r : W →* GL (Fin 2) ℤ_[2]),
-  NP W S r → ∀ (W' : Subgroup (HE.GK ℚ)) [NumberField (Fx W')], RealQuadraticChain W W' → 2 ≤ Module.finrank ℚ (Fx W') →
-    HasGamma1CuspidalTraces W W' r → ArisesFromEllipticCurve W r
-
-def TwoAdicRepSubgroupExists : Prop := ∀ (W : Subgroup (HE.GK ℚ)) (S : Set (ValuationSubring ℚ)) (r : W →* GL (Fin 2) ℤ_[2]),
-  NP W S r → ∃ (W' : Subgroup (HE.GK ℚ)) (_ : NumberField (Fx W')), RealQuadraticChain W W' ∧
-    2 ≤ Module.finrank ℚ (Fx W') ∧ HasGamma1CuspidalTraces W W' r
 
 end RealQuadraticModularity
 end G

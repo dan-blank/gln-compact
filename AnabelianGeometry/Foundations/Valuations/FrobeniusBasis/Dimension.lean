@@ -28,12 +28,6 @@ theorem fd (Dq : PsiSemilinearData.Dat K p) (hsi : ∀ x, Dq.si x = x ^ p) :
   refine ⟨Module.Finite.equiv e, ?_⟩
   rw [← e.finrank_eq, Module.finrank_fin_fun]
 
-theorem bij_of_inj (Dq : PsiSemilinearData.Dat K p) (hsi : ∀ x, Dq.si x = x ^ p) (f : (Fin p → K) →ₗ[K] FrV K p)
-    (hf : Function.Injective f) : Function.Bijective f := by
-  obtain ⟨h1, h2⟩ := fd Dq hsi
-  exact ⟨hf, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
-    (by rw [h2, Module.finrank_fin_fun])).1 hf⟩
-
 theorem bij_of_inj' (Dq : PsiSemilinearData.Dat K p) (hsi : ∀ x, Dq.si x = x ^ p) (f : FrV K p →ₗ[K] (Fin p → K))
     (hf : Function.Injective f) : Function.Bijective f := by
   obtain ⟨h1, h2⟩ := fd Dq hsi

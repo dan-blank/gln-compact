@@ -29,10 +29,6 @@ theorem CRdSixC2SecResVal_comap_ne_top {F M : Type} [Field F] [Field M] [Algebra
   have := (Valuation.valuationSubring.integers (v := W.valuation)).isIntegral_iff_v_le_one.1 hint2
   exact (W.valuation_le_one_iff m).1 this
 
-theorem CRdSixC2SecResVal_isAlg {F AA : Type} [Field F] [Field AA] [Algebra F AA]
-    [Algebra.IsAlgebraic F AA] (M : IntermediateField F AA) : Algebra.IsAlgebraic F M := by
-  infer_instance
-
 end G
 end PadicSections
 

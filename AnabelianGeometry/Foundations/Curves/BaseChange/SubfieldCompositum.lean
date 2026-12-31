@@ -21,8 +21,6 @@ theorem coe_algebraMap_constantCompositum (f : L) : ((algebraMap L (constantComp
 theorem constantCompositum_coe_algebraMap_constants (a : k') : ((algebraMap k' (constantCompositumSubfield (L := L) (F := F) k') a : constantCompositumSubfield (L := L) (F := F) k') : F) =
     algebraMap κ F (a : κ) := rfl
 
-theorem constantCompositum_algF (z : constantCompositumSubfield (L := L) (F := F) k') : algebraMap (constantCompositumSubfield (L := L) (F := F) k') F z = (z : F) := rfl
-
 theorem constantCompositum_closure_eq_top_ambient (hF : IsConstantCompositum k L κ F) :
     Subfield.closure (Set.range (algebraMap (constantCompositumSubfield (L := L) (F := F) k') F) ∪ Set.range (algebraMap κ F)) = ⊤ := by
   rw [eq_top_iff, ← hF.2.2.2]

@@ -74,62 +74,6 @@ theorem rel (ψ ψ' : G →* Multiplicative ℤ_[l]) (hψ : ∀ m, IsOpen ((char
   rw [map_mul, map_mul, val_coset ψ m i hi.1, val_coset ψ' m i hi.2]
   ring
 
-theorem unit_of_gen (ψ : G →* Multiplicative ℤ_[l]) (hψ : ∀ m, IsOpen ((characterModPow ψ m).ker : Set G))
-    {si σ : G} (hu : IsUnit (Multiplicative.toAdd (ψ si)))
-    (hsi : si ∈ (Subgroup.zpowers σ).topologicalClosure) :
-    IsUnit (Multiplicative.toAdd (ψ σ)) := by
-  obtain ⟨k, hk⟩ := coset (hψ 1) hsi
-  have hv := val_coset ψ 1 k hk
-  have hu1 : IsUnit (PadicInt.toZModPow 1 (Multiplicative.toAdd (ψ si))) := hu.map _
-  rw [hv] at hu1
-  have hs1 : IsUnit (PadicInt.toZModPow 1 (Multiplicative.toAdd (ψ σ))) := isUnit_of_mul_isUnit_right hu1
-  by_contra hnu
-  have hmem : Multiplicative.toAdd (ψ σ) ∈ IsLocalRing.maximalIdeal ℤ_[l] := hnu
-  rw [PadicInt.maximalIdeal_eq_span_p, ← pow_one (l : ℤ_[l]), ← PadicInt.ker_toZModPow,
-    RingHom.mem_ker] at hmem
-  rw [hmem] at hs1
-  have : Nontrivial (ZMod (l ^ 1)) := ZMod.nontrivial_iff.2 (by
-    rw [pow_one]; exact (Fact.out : l.Prime).one_lt.ne')
-  exact not_isUnit_zero hs1
-
-theorem gen_of_unit (ψ : G →* Multiplicative ℤ_[l]) (hψ : ∀ m, IsOpen ((characterModPow ψ m).ker : Set G))
-    {si : G} (hu : IsUnit (Multiplicative.toAdd (ψ si)))
-    (hbasis : ∀ U : Set G, IsOpen U → (1 : G) ∈ U → ∃ N : Subgroup G, N.Normal ∧
-      IsOpen (N : Set G) ∧ (N : Set G) ⊆ U ∧ ∃ a : ℕ, si ^ (l ^ a) ∈ N)
-    {σ : G} (hσ : σ ∈ (Subgroup.zpowers si).topologicalClosure)
-    (hσu : IsUnit (Multiplicative.toAdd (ψ σ))) :
-    si ∈ (Subgroup.zpowers σ).topologicalClosure := by
-  rw [← SetLike.mem_coe, Subgroup.topologicalClosure_coe, mem_closure_iff]
-  intro U hU hsiU
-  obtain ⟨N, hNn, hNo, hNU, a, ha⟩ := hbasis {x | si * x ∈ U}
-    (hU.preimage (continuous_const.mul continuous_id)) (by simpa using hsiU)
-  obtain ⟨b, hb⟩ := coset (N := N ⊓ (characterModPow ψ a).ker) (by rw [Subgroup.coe_inf]; exact hNo.inter (hψ a)) hσ
-  have hv := val_coset ψ a b hb.2
-  have hua : IsUnit (PadicInt.toZModPow a (Multiplicative.toAdd (ψ σ))) := hσu.map _
-  rw [hv] at hua
-  have hbu : IsUnit (b : ZMod (l ^ a)) := isUnit_of_mul_isUnit_left hua
-  obtain ⟨w, hw⟩ := hbu
-  set k : ℕ := ((w⁻¹ : (ZMod (l ^ a))ˣ) : ZMod (l ^ a)).val with hk
-  have hbk : ((b * k : ℤ) : ZMod (l ^ a)) = 1 := by
-    push_cast
-    rw [hk, ZMod.natCast_zmod_val, ← hw, Units.mul_inv]
-  have hbk' : ((1 : ℤ) : ZMod (l ^ a)) = ((b * k : ℤ) : ZMod (l ^ a)) := by rw [hbk]; simp
-  rw [ZMod.intCast_eq_intCast_iff_dvd_sub] at hbk'
-  obtain ⟨q, hq⟩ := hbk'
-  refine ⟨σ ^ k, ?_, Subgroup.npow_mem_zpowers σ k⟩
-  have hNσ : (QuotientGroup.mk (si ^ b) : G ⧸ N) = QuotientGroup.mk σ :=
-    QuotientGroup.eq.2 hb.1
-  have hNs : (QuotientGroup.mk (si ^ (l ^ a)) : G ⧸ N) = 1 :=
-    (QuotientGroup.eq_one_iff _).2 ha
-  have key : (QuotientGroup.mk (σ ^ k) : G ⧸ N) = QuotientGroup.mk si := by
-    have e1 : b * (k : ℤ) = 1 + ((l ^ a : ℕ) : ℤ) * q := by rw [← hq]; ring
-    rw [QuotientGroup.mk_pow, ← hNσ, ← QuotientGroup.mk_pow, ← zpow_natCast, ← zpow_mul, e1,
-      zpow_add, zpow_one, zpow_mul, QuotientGroup.mk_mul, QuotientGroup.mk_zpow,
-      zpow_natCast, hNs, one_zpow, mul_one]
-  have hin : si⁻¹ * σ ^ k ∈ N := QuotientGroup.eq.1 key.symm
-  have := hNU hin
-  simpa using this
-
 end ProcyclicPadicCharacters
 end G
 end PadicSections

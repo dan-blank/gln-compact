@@ -10,13 +10,6 @@ namespace FunctionFieldLFunctionRoots
 
 variable {ka K : Type} [Field ka] [Field K] [Algebra ka K]
 
-theorem uId_empty (u : ∀ w : (∅ : Finset (B.HPlace ka K)), (PlaceResidueField ka K w.1)ˣ) :
-    residueLiftIdele (∅ : Finset (B.HPlace ka K)) u = 1 := by
-  apply Subtype.ext; funext w
-  apply Units.ext
-  rw [uId_val, dif_neg (Finset.notMem_empty w)]
-  rfl
-
 def hkZ (pi : B.HPlace ka K → Kˣ) (E : B.HDiv ka K) (f : Finset (B.HPlace ka K)) (b : K) :
     ∀ w : f, (PlaceResidueField ka K w.1)ˣ :=
   fun w => residueUnit₂ w.1 (b * (pi w.1 : K) ^ (E w.1))

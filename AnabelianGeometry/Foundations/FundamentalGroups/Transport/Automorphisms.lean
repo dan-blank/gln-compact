@@ -107,48 +107,6 @@ theorem continuous_conjAutMulEquiv_symm (tF : F ≃+* F') (tE : E ≃+* E') (hc 
     Continuous (conjAutMulEquiv tF tE hc).symm := by
   rw [coe_conjAutMulEquiv_symm]; exact continuous_conjAutMulEquiv _ _ _
 
-theorem frattiniSeries_map_of_homeomorphic_equiv {G G' : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Group G']
-    [TopologicalSpace G'] [IsTopologicalGroup G'] (e : G ≃* G') (he : Continuous e)
-    (he' : Continuous e.symm) (l : ℕ) :
-    ∀ j, (FrattiniFrame.frattiniSeries₂ G l j).map e.toMonoidHom = FrattiniFrame.frattiniSeries₂ G' l j
-  | 0 => by
-    simp only [FrattiniFrame.frattiniSeries₂]
-    exact Subgroup.map_top_of_surjective _ e.surjective
-  | j + 1 => by
-    have ih := frattiniSeries_map_of_homeomorphic_equiv e he he' l j
-    let h : G ≃ₜ G' := ⟨e.toEquiv, he, he'⟩
-    simp only [FrattiniFrame.frattiniSeries₂]
-    apply SetLike.coe_injective
-    rw [Subgroup.coe_map, Subgroup.topologicalClosure_coe, Subgroup.topologicalClosure_coe]
-    change h '' _ = _
-    rw [h.image_closure]
-    congr 1
-    change ((Subgroup.normalClosure _).map e.toMonoidHom : Set G') = _
-    rw [Subgroup.map_normalClosure _ _ e.surjective]
-    congr 2
-    rw [Set.image_union]
-    congr 1
-    · ext x
-      constructor
-      · rintro ⟨_, ⟨y, hy, rfl⟩, rfl⟩
-        refine ⟨e y, ?_, by simp⟩
-        rw [← ih]; exact ⟨y, hy, rfl⟩
-      · rintro ⟨y, hy, rfl⟩
-        rw [← ih] at hy
-        obtain ⟨z, hz, rfl⟩ := hy
-        exact ⟨z ^ l, ⟨z, hz, rfl⟩, by simp⟩
-    · ext x
-      constructor
-      · rintro ⟨_, ⟨a, ha, c, hc, rfl⟩, rfl⟩
-        refine ⟨e a, ?_, e c, ?_, by simp⟩
-        · rw [← ih]; exact ⟨a, ha, rfl⟩
-        · rw [← ih]; exact ⟨c, hc, rfl⟩
-      · rintro ⟨a, ha, c, hc, rfl⟩
-        rw [← ih] at ha hc
-        obtain ⟨a, ha, rfl⟩ := ha
-        obtain ⟨c, hc, rfl⟩ := hc
-        exact ⟨a * c * a⁻¹ * c⁻¹, ⟨a, ha, c, hc, rfl⟩, by simp⟩
-
 end CompatibleAutomorphismTransport
 end G
 end PadicSections

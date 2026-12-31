@@ -100,8 +100,6 @@ def zk (K : Subgroup E) [K.Normal] (z : E) : Subgroup E where
     rw [e1]
     exact Subgroup.Normal.conj_mem inferInstance _ (K.inv_mem ha) _
 
-theorem mem_zpowersExtension_iff (K : Subgroup E) [K.Normal] (z x : E) : x ∈ zk K z ↔ ∃ k : ℤ, (z ^ k)⁻¹ * x ∈ K := Iff.rfl
-
 theorem le_zpowersExtension (K : Subgroup E) [K.Normal] (z : E) : K ≤ zk K z := fun x hx => ⟨0, by simpa using hx⟩
 
 theorem isClosed_zk_of_pow_mem (K : Subgroup E) [K.Normal] (hK : IsClosed (K : Set E)) (z : E) (l : ℕ) (hl : 0 < l)
@@ -127,10 +125,3 @@ theorem isClosed_zk_of_pow_mem (K : Subgroup E) [K.Normal] (hK : IsClosed (K : S
   rw [hs]
   exact (Finset.range l).finite_toSet.isClosed_biUnion
     (fun k _ => hK.preimage (continuous_const.mul continuous_id))
-
-theorem closure_zpowers_le_zpowersExtension (K : Subgroup E) [K.Normal] (hK : IsClosed (K : Set E)) (z : E) (l : ℕ) (hl : 0 < l)
-    (hz : z ^ l ∈ K) : (Subgroup.zpowers z).topologicalClosure ≤ zk K z := by
-  apply Subgroup.topologicalClosure_minimal _ _ (isClosed_zk_of_pow_mem K hK z l hl hz)
-  intro x hx
-  obtain ⟨k, rfl⟩ := Subgroup.mem_zpowers_iff.1 hx
-  exact ⟨k, by simp [K.one_mem]⟩

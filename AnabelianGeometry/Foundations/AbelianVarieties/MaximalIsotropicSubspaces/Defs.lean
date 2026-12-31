@@ -95,8 +95,4 @@ def torsionLevelSubgroup {l : ℕ} [Fact l.Prime] {T : ThetaVarietyData K Ω} {n
     rintro a ⟨ha, x, hx, hxa⟩
     exact ⟨(T.TorsionPreimageSubgroup _).neg_mem ha, -x, W.neg_mem hx, by rw [map_neg, hxa]; rfl⟩
 
-theorem mem_torsionLevelSubgroup_iff {l : ℕ} [Fact l.Prime] {T : ThetaVarietyData K Ω} {n : Type} [Fintype n]
-    (ι : (n → ℚ_[l]) →+ ThetaQuotientGroup T) (W : Submodule ℚ_[l] (n → ℚ_[l])) (m : ℕ) (A : T.M) :
-    A ∈ torsionLevelSubgroup ι W m ↔ A ∈ T.TorsionPreimageSubgroup (l ^ (2 * m)) ∧ ∃ x ∈ W, ι x = cl T A := Iff.rfl
-
 end PadicSections.G.ZarhinThetaJacobians

@@ -1,6 +1,6 @@
 import AnabelianGeometry.Foundations.Statements.ProductFormula.Invariants
 import AnabelianGeometry.Foundations.LFunctions.BrauerInduction.LocalFrobenius
-import AnabelianGeometry.Foundations.Valuations.DecompositionGroup.InertiaCriterion
+import AnabelianGeometry.Foundations.Valuations.DecompositionGroup.FiniteResidueField
 import AnabelianGeometry.Foundations.Valuations.FrobeniusExistence.Main
 import AnabelianGeometry.Foundations.LFunctions.GroupRingDeterminant.ConstantFieldCardinality
 noncomputable section
@@ -15,8 +15,6 @@ theorem ks (g : GK K) {x : Cl K} (h : x ∈ kSet (K := K) p) : g x ∈ kSet (K :
   obtain ⟨n, hn, hx⟩ := h
   exact ⟨n, hn, by rw [← map_pow, hx]⟩
 theorem ge_le : GeometricGaloisSubgroup₇ p H ≤ H := inf_le_left
-theorem ge_mono (h : H₁ ≤ H) : GeometricGaloisSubgroup₇ p H₁ ≤ GeometricGaloisSubgroup₇ p H := inf_le_inf_right _ h
-theorem ge_of (hg : g ∈ GeometricGaloisSubgroup₇ p H) (h : g ∈ H₁) : g ∈ GeometricGaloisSubgroup₇ p H₁ := ⟨h, hg.2⟩
 theorem conj_mem_geometricSubgroup (hg : g ∈ GeometricGaloisSubgroup₇ p H) (h : a * g * a⁻¹ ∈ H₁) : a * g * a⁻¹ ∈ GeometricGaloisSubgroup₇ p H₁ :=
   mem_ge.2 ⟨h, fun x hx => by
     rw [AlgEquiv.mul_apply, AlgEquiv.mul_apply, (mem_ge.1 hg).2 _ (ks _ hx), ← AlgEquiv.mul_apply, mul_inv_cancel, AlgEquiv.one_apply]⟩
@@ -75,64 +73,4 @@ theorem ge_in (hB : IsFunctionFieldCharPrimeToEll l p ka K) (hs : s ≠ ⊤) (h 
   mem_ge.2 ⟨hg, by simpa [ActsOnConstantsAsFrobeniusPow] using ((in_iff hB hs).1 h).2⟩
 theorem mem_inertiaOff_of_act_eq (hB : IsFunctionFieldCharPrimeToEll l p ka K) (hs : IsPlaceOff Z s) (hg : g ∈ GeometricGaloisSubgroup₇ p H) (h : act g s = s) : g ∈ InertiaOff₂ Z :=
   ⟨s, hs, (in_iff hB hs.1).2 ⟨h, actsAsFrobeniusPow_zero_of_geometric hg⟩⟩
-theorem mem_geometricCocycles_iff {z : GK K → Fin d → PadicAlgClosure₃ l} : z ∈ GeometricCocycles₂ p H Z f ↔ ContinuousOn z (GeometricGaloisSubgroup₇ p H) ∧ (∀ g ∉ GeometricGaloisSubgroup₇ p H, z g = 0) ∧ (∀ g ∈ InertiaOff₂ Z, z g = 0) ∧
-    ∀ g ∈ GeometricGaloisSubgroup₇ p H, ∀ h ∈ GeometricGaloisSubgroup₇ p H, z (g * h) = z g + (du f g).mulVec (z h) := by
-  have e : barPart p H = (GeometricGaloisSubgroup₇ p H : Set (GK K)) := Set.ext fun _ => mem_ge.symm
-  unfold GeometricCocycles₂; rw [e]
-  refine ⟨fun h => ?_, fun h => Submodule.subset_span h⟩
-  induction h using Submodule.span_induction with
-  | mem x h => exact h
-  | zero => exact ⟨continuousOn_const, fun _ _ => rfl, fun _ _ => rfl, by simp⟩
-  | add x y _ _ h k => exact ⟨h.1.add k.1, fun g e => by simp [h.2.1 g e, k.2.1 g e], fun g e => by simp [h.2.2.1 g e, k.2.2.1 g e],
-      fun g e a e' => by simp only [Pi.add_apply, h.2.2.2 g e a e', k.2.2.2 g e a e', mulVec_add]; abel⟩
-  | smul c x _ h => exact ⟨h.1.const_smul c, fun g e => by simp [h.2.1 g e], fun g e => by simp [h.2.2.1 g e],
-      fun g e a e' => by simp only [Pi.smul_apply, h.2.2.2 g e a e', mulVec_smul, smul_add]⟩
-theorem dualRep_one (h : IsMultiplicativeOn₄ H f) : du f 1 = 1 := by simp [du, h.1]
-theorem dualRep_mul (h : IsMultiplicativeOn₄ H f) (hg : g ∈ H) (ha : a ∈ H) : du f (g * a) = du f g * du f a := by
-  unfold du; rw [_root_.mul_inv_rev, h.2 _ (H.inv_mem ha) _ (H.inv_mem hg), transpose_mul]
-theorem dualRep_mulVec_mulVec (h : IsMultiplicativeOn₄ H f) (hg : g ∈ H) (ha : a ∈ H) (v) : du f g *ᵥ du f a *ᵥ v = du f (g * a) *ᵥ v := by
-  rw [mulVec_mulVec, dualRep_mul h hg ha]
-theorem inv_mem_inertiaOff (h : g ∈ InertiaOff₂ Z) : g⁻¹ ∈ InertiaOff₂ Z := by
-  obtain ⟨s, hs, h⟩ := h
-  have k := act_iff.1 (act_i (act_iff.2 h.1))
-  refine ⟨s, hs, k, fun x hx => ?_⟩
-  have := h.2 _ ((k x).2 hx)
-  rwa [← AlgEquiv.mul_apply, mul_inv_cancel, AlgEquiv.one_apply, Valuation.map_sub_swap] at this
-theorem dualRep_eq_one_of_mem_inertiaOff (h : IsEllAdicRepUnramifiedOff H Z f) (hg : g ∈ H) (hi : g ∈ InertiaOff₂ Z) : du f g = 1 := by
-  unfold du; rw [h.2.2.2 _ (H.inv_mem hg) (inv_mem_inertiaOff hi), transpose_one]
-theorem continuousOn_dualRep (h : IsEllAdicRepUnramifiedOff H Z f) : ContinuousOn (du f) H :=
-  (continuous_id.matrix_transpose).comp_continuousOn (h.2.1.comp continuous_inv.continuousOn fun _ hg => H.inv_mem hg)
-theorem ex_tt (hT : IsUnramifiedNormalTower p H H₁ Z f F n) : ∃ T, TT p H₁ Z f F T := by
-  obtain ⟨-, h2, h3, -, -, hR, hF, -⟩ := hT
-  have c1 : ∀ g ∈ GeometricGaloisSubgroup₇ p H₁, F⁻¹ * g * F ∈ GeometricGaloisSubgroup₇ p H₁ := fun g hg => by
-    simpa using conj_mem_geometricSubgroup (a := F⁻¹) hg (h3 _ (H.inv_mem hF) _ hg.1)
-  let t : (GK K → Fin d → PadicAlgClosure₃ l) →ₗ[PadicAlgClosure₃ l] (GK K → Fin d → PadicAlgClosure₃ l) :=
-    LinearMap.pi fun g => (du f F).mulVecLin ∘ₗ LinearMap.proj (F⁻¹ * g * F)
-  refine ⟨t.restrict fun z hz => ?_, fun _ _ => rfl⟩
-  obtain ⟨z1, z2, z3, z4⟩ := mem_geometricCocycles_iff.1 hz
-  refine mem_geometricCocycles_iff.2 ⟨?_, fun g hg => ?_, fun g hg => ?_, fun g hg h hh => ?_⟩
-  · exact (continuous_const.matrix_mulVec continuous_id).comp_continuousOn (z1.comp (by fun_prop) c1)
-  · show du f F *ᵥ z _ = 0
-    rw [z2, mulVec_zero]
-    exact fun e => hg (by simpa [mul_assoc] using conj_mem_geometricSubgroup (a := F) e (h3 _ hF _ e.1))
-  · show du f F *ᵥ z _ = 0
-    rw [z3, mulVec_zero]
-    simpa using ConstantFieldCardinality.inertiaOff_conj_mem Z g hg F⁻¹
-  · show du f F *ᵥ z _ = du f F *ᵥ z _ + du f g *ᵥ du f F *ᵥ z _
-    rw [show F⁻¹ * (g * h) * F = F⁻¹ * g * F * (F⁻¹ * h * F) by group, z4 _ (c1 g hg) _ (c1 h hh), mulVec_add,
-      dualRep_mulVec_mulVec hR.1 hF (h2 (c1 g hg).1), dualRep_mulVec_mulVec hR.1 (h2 hg.1) hF]
-    congr 3; group
-theorem isUnramifiedNormalTower_geometric_mul (hT : IsUnramifiedNormalTower p H H₁ Z f F n) (hg : g ∈ GeometricGaloisSubgroup₇ p H) : IsUnramifiedNormalTower p H H₁ Z f (g * F) n := by
-  obtain ⟨h1, h2, h3, h4, h5, hR, hF, h6, h7⟩ := hT
-  exact ⟨h1, h2, h3, h4, h5, hR, H.mul_mem hg.1 hF, h6, actsAsFrobeniusPow_geometric_mul hg h7⟩
-theorem isUnramifiedNormalTower_self (hT : IsUnramifiedNormalTower p H H₁ Z f F n) : IsUnramifiedNormalTower p H H Z f F n := by
-  obtain ⟨h1, h2, h3, h4, h⟩ := hT
-  exact ⟨Subgroup.isOpen_mono h2 h1, le_rfl, fun g hg h hh => H.mul_mem (H.mul_mem hg hh) (H.inv_mem hg), fun _ h => h.1, h⟩
-theorem normal_geometricSubgroup_subgroupOf (hT : IsUnramifiedNormalTower p H H₁ Z f F n) : ((GeometricGaloisSubgroup₇ p H₁).subgroupOf (GeometricGaloisSubgroup₇ p H)).Normal :=
-  ⟨fun a ha g => conj_mem_geometricSubgroup a.2 (hT.2.2.1 _ g.2.1 _ ha.1)⟩
-theorem finite_geometricSubgroup_quotient (hT : IsUnramifiedNormalTower p H H₁ Z f F n) : Finite (GeometricGaloisSubgroup₇ p H ⧸ (GeometricGaloisSubgroup₇ p H₁).subgroupOf (GeometricGaloisSubgroup₇ p H)) := by
-  have := fi hT.1
-  have e : (GeometricGaloisSubgroup₇ p H₁).subgroupOf (GeometricGaloisSubgroup₇ p H) = H₁.subgroupOf (GeometricGaloisSubgroup₇ p H) := by
-    ext x; exact ⟨fun h => h.1, fun h => ge_of x.2 h⟩
-  rw [e]; infer_instance
 end PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory.GeometricIndexFinite

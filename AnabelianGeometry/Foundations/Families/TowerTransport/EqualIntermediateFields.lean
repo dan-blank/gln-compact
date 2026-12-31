@@ -27,18 +27,6 @@ theorem fieldCast_algebraMap {T1 T2 : IntermediateField L A} (h : T1 = T2) (x : 
 def dc {T1 T2 : IntermediateField L A} (h : T1 = T2) : (T1 ≃ₐ[L] T1) ≃ₜ* (T2 ≃ₐ[L] T2) := by
   subst h; exact ContinuousMulEquiv.refl _
 
-theorem galoisCast_apply_fieldCast {T1 T2 : IntermediateField L A} (h : T1 = T2) (τ : T1 ≃ₐ[L] T1) (x : T1) :
-    dc h τ (tc h x) = tc h (τ x) := by
-  subst h; rfl
-
-theorem galoisCast_apply_eq_conj {T1 T2 : IntermediateField L A} (h : T1 = T2) (τ : T1 ≃ₐ[L] T1) (y : T2) :
-    dc h τ y = tc h (τ ((tc h).symm y)) := by
-  subst h; rfl
-
-theorem galoisCast_symm_apply {T1 T2 : IntermediateField L A} (h : T1 = T2) (τ : T2 ≃ₐ[L] T2) (x : T1) :
-    (dc h).symm τ x = (tc h).symm (τ (tc h x)) := by
-  subst h; rfl
-
 end EqualIntermediateFieldCast
 end G
 end PadicSections

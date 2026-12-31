@@ -30,22 +30,8 @@ theorem pack (pk : BoundedSeparatedVectorsPacking) {I X : Type} [Fintype X] (v :
   · have := d i j k
     simp [e] at this
     linarith
-theorem reps {I Y : Type} (f : I → Y) (h : (Set.range f).Finite) : ∃ (n : ℕ) (τ : Fin n → I), ∀ i, ∃ j, f i = f (τ j) := by
-  obtain ⟨n, ⟨e⟩⟩ := @Finite.exists_equiv_fin _ h.to_subtype
-  exact ⟨n, fun j => (e.symm j).2.choose, fun i => ⟨e ⟨_, i, rfl⟩, by rw [(e.symm _).2.choose_spec, e.symm_apply_apply]⟩⟩
-theorem nonempty_ringHom_padicAlgClosure_complex (l : ℕ) [Fact l.Prime] : Nonempty (ProductFormulaTraceTheory.PadicAlgClosure₃ l →+* ℂ) := by
-  have : Algebra.IsAlgebraic ℚ HR.Qb := AlgebraicClosure.isAlgebraic ℚ
-  obtain ⟨e, -⟩ := padic_complex_isomorphism_holds l (IsAlgClosed.lift (R := ℚ) (S := HR.Qb)).toRingHom (IsAlgClosed.lift (R := ℚ) (S := HR.Qb)).toRingHom
-  exact ⟨e.toRingHom⟩
 variable {l p d f : ℕ} [Fact l.Prime] {ka K : Type} [Field ka] [Field K] [Algebra ka K] {σ τ : Gal K l d} {S : Finset (P ka K)}
   {A A' : Sat ka K (ProductFormulaTraceTheory.PadicAlgClosure₃ l)} {io : ProductFormulaTraceTheory.PadicAlgClosure₃ l →+* ℂ}
-theorem ip (V : P ka K) (h : ∀ a ∈ A' V, ‖io a‖ = 1) (n : ℕ) : io (psm (A.mul A'.inv V) n) = io (psm (A V) n) * star (io (psm (A' V) n)) := by
-  have e : psm (A.mul A'.inv V) n = psm (A V) n * psm (A'.inv V) n := by
-    simp only [psm, Sat.mul, Multiset.map_bind, Multiset.sum_bind, Multiset.map_map, Function.comp_def, mul_pow, Multiset.sum_map_mul_left, Multiset.sum_map_mul_right]
-  rw [e, map_mul]; congr 1
-  refine Eq.trans ?_ (map_psm ((starRingEnd ℂ).comp io) _ _).symm
-  rw [map_psm, Sat.inv, Multiset.map_map]
-  exact congrArg (psm · n) (Multiset.map_congr rfl fun a ha => (map_inv₀ io a).trans (Complex.inv_eq_conj (h a ha)))
 theorem ord (hB : IsFunctionFieldCharPrimeToEll l p ka K) {V : P ka K} {M : ℕ} (h : σ.HasFrobeniusRootsAt V (A V)) (h' : τ.HasFrobeniusRootsAt V (A' V)) (e : ∀ g, (σ.ρ g).val.det ^ M = 1) (e' : ∀ g, (τ.ρ g).val.det ^ M = 1)
     {c} (t : A V = A'.tw c V) : c ^ (V.deg * d * M) = 1 := by
   have := congrArg (fun a => a.prod ^ M) t

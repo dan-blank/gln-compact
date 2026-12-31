@@ -46,18 +46,6 @@ theorem divisorDeg_single [IsAlgClosed κ] (hF : IsFunField κ F) (Q : HPlace κ
   unfold HDiv.deg
   rw [Finsupp.sum_single_index (by simp), hdeg]; simp
 
-theorem isDivOf_mul₆ {f g : F} {D E : HDiv κ F} (hf : IsDivOf κ F f D) (hg : IsDivOf κ F g E) :
-    IsDivOf κ F (f * g) (D + E) := fun V t ht => by
-  rw [map_mul, hf V t ht, hg V t ht, Finsupp.add_apply, zpow_add₀ (Voc_unif_ne_zero V ht)]
-
-theorem isDivOf_inv₆ {f : F} {D : HDiv κ F} (hf : IsDivOf κ F f D) : IsDivOf κ F f⁻¹ (-D) := fun V t ht => by
-  rw [map_inv₀, hf V t ht, Finsupp.neg_apply, zpow_neg]
-
-theorem isDivOf_pow₅ {f : F} {D : HDiv κ F} (hf : IsDivOf κ F f D) (n : ℕ) : IsDivOf κ F (f ^ n) (n • D) := by
-  induction n with
-  | zero => intro V t ht; simp
-  | succ n ih => rw [pow_succ, succ_nsmul]; exact isDivOf_mul₆ ih hf
-
 theorem exists_eq_algebraMap_of_isDivOf_zero₂ [IsAlgClosed κ] (hF : IsFunField κ F) {f : F} (hf : IsDivOf κ F f 0) :
     ∃ c : κ, f = algebraMap κ F c := by
   have hB := PadicSections.V.CBaseT_base κ F hF

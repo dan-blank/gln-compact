@@ -40,12 +40,6 @@ def partner (al : Gal ka₂ K₂ l ≃ₜ* Gal ka₁ K₁ l) (H : Subgroup (Gal 
 
 end Partner
 
-def conjSub (g : Gal ka K l) (H : Subgroup (Gal ka K l)) : Subgroup (Gal ka K l) :=
-  H.map (MulAut.conj g).toMonoidHom
-
-def stabIn (H : Subgroup (Gal ka K l)) (r : M ka K l) : Subgroup (Gal ka K l) :=
-  H ⊓ MulAction.stabilizer (Gal ka K l) r
-
 end G
 end PadicSections
 

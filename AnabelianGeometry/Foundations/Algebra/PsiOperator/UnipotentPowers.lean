@@ -24,18 +24,6 @@ theorem one_add_pow {Q : Type} [CommRing Q] (p : ℕ) (ε : Q) (a : ℕ) (he : �
   rw [h4, one_pow, Ideal.mem_bot, sub_eq_zero] at h3
   exact h3
 
-theorem one_add_pow_mem {Q : Type} [CommRing Q] (p : ℕ) (ε : Q) (I J : Ideal Q) (b c : ℕ)
-    (he : ε ^ b ∈ I) (hp : (p : Q) ∈ I) (hIJ : I ^ c ≤ J) :
-    ∃ N0, ∀ N, N0 ≤ N → (1 + ε) ^ (p ^ N) - 1 ∈ J := by
-  refine ⟨2 * (b * c + c), fun N hN => ?_⟩
-  rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, map_pow, map_add, map_one, sub_eq_zero]
-  apply one_add_pow p _ (b * c + c)
-  · rw [← map_pow, Ideal.Quotient.eq_zero_iff_mem, pow_add, pow_mul]
-    exact Ideal.mul_mem_right _ _ (hIJ (Ideal.pow_mem_pow he c))
-  · rw [← map_natCast (Ideal.Quotient.mk J), ← map_pow, Ideal.Quotient.eq_zero_iff_mem, pow_add]
-    exact Ideal.mul_mem_left _ _ (hIJ (Ideal.pow_mem_pow hp c))
-  · omega
-
 end OneAddPowMem
 end Hzk
 end G

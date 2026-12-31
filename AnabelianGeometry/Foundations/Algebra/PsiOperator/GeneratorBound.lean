@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Algebra.FrobeniusContraction.Main
+import AnabelianGeometry.Foundations.Algebra.FrobeniusModels.PowerCongruence
+import AnabelianGeometry.Foundations.Algebra.FrobeniusContraction.PolynomialDegree
 import AnabelianGeometry.Foundations.Algebra.PsiOperator.MultiplicationBound
 import AnabelianGeometry.Foundations.Algebra.PsiOperator.BaseCompatibility
 

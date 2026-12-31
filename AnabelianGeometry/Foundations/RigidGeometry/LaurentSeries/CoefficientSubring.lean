@@ -118,10 +118,6 @@ def CoeffSubringSplitting (hι : ∀ o, C.ι o ∈ T) : Ce (CoeffSubringSeries C
       ⟨fun h => ⟨Subtype.ext (h5.1 h).1, (h5.1 h).2⟩, fun h => h5.2 ⟨congrArg Subtype.val h.1, h.2⟩⟩,
       Subtype.ext h6, Subtype.ext h7, Subtype.ext h8, fun y hy => Subtype.ext (h9 y.1 hy)⟩
 
-theorem mem_coeffSubringSplitting_A (hι : ∀ o, C.ι o ∈ T) (x : CoeffSubringSeries C T hT) : x ∈ (CoeffSubringSplitting C T hT hι).A ↔ x.1 ∈ C.A := Iff.rfl
-theorem mem_coeffSubringSplitting_B (hι : ∀ o, C.ι o ∈ T) (x : CoeffSubringSeries C T hT) : x ∈ (CoeffSubringSplitting C T hT hι).B ↔ x.1 ∈ C.B := Iff.rfl
-theorem coe_coeffSubringSplitting_a (hι : ∀ o, C.ι o ∈ T) (x : CoeffSubringSeries C T hT) : ((CoeffSubringSplitting C T hT hι).a x).1 = C.a x.1 := rfl
-theorem coe_coeffSubringSplitting_b (hι : ∀ o, C.ι o ∈ T) (x : CoeffSubringSeries C T hT) : ((CoeffSubringSplitting C T hT hι).b x).1 = C.b x.1 := rfl
 theorem coe_coeffSubringSplitting_h (hι : ∀ o, C.ι o ∈ T) (x : CoeffSubringSeries C T hT) : ((CoeffSubringSplitting C T hT hι).h x).1 = C.h x.1 := rfl
 end KT
 end PadicSections.G.LocalCurveModels

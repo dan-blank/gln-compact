@@ -142,4 +142,3 @@ theorem core {G ι : Type} [Group G] [Fintype G] [Fintype ι] [DecidableEq ι] (
   norm_num [Nat.factorial] at h1
   linarith
 end PadicSections.G.FunctionFieldLanglands.LogSumLowerBound
-theorem PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution.noFin_holds : PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution.NoFin := fun _ _ _ _ ρ => PadicSections.G.FunctionFieldLanglands.LogSumLowerBound.core ((Units.coeHom _).comp ρ)

@@ -51,37 +51,4 @@ theorem rp_place_push_comm (hJ8 : J8) {p : ℕ} (hp : p.Prime) (hU : IsUniversal
 
 end B
 
-theorem jacobianMapOverBase_of (hJ8 : J8) : JacobianMapOverBase := by
-  intro p K k Ω _ _ _ _ _ _ _ hp hU C h0 hMd T Φ d η i hJ hOK γ hγ γM h1 uJ h2
-  intro X X' e
-  rw [h2] at e
-  have m : -γM X + X' ∈ T.Λ := QuotientAddGroup.eq.mp e
-  refine ⟨fun σ hσ => ?_, fun s hs => ?_⟩
-  · rw [h2]
-    have c1 : γM (σ • X) = σ • γM X := by
-      apply i.injective
-      apply Subtype.ext
-      rw [h1, hJ.2.2.2.2.2.1 σ X, hJ.2.2.2.2.2.1 σ (γM X), h1, gs_divisor_push_comm h0 σ hσ hγ]
-    rw [c1]
-    apply QuotientAddGroup.eq.mpr
-    have : -(σ • γM X) + σ • X' = σ • (-γM X + X') := by rw [smul_add, smul_neg]
-    rw [this]
-    exact (hOK.o4 σ).1 _ m
-  · rw [h2]
-    obtain ⟨u, rd, rp, hR, hred⟩ := hJ.2.2.2.2.2.2.2 s hs
-    have c1 : γM (T.red s X) = T.red s (γM X) := by
-      apply i.injective
-      apply Subtype.ext
-      rw [h1, hred, hred, h1]
-      simp only [B.HDiv.push, Finsupp.mapDomain.addMonoidHom_apply]
-      rw [← Finsupp.mapDomain_comp, ← Finsupp.mapDomain_comp]
-      congr 1
-      funext x
-      exact (rp_place_push_comm hJ8 hp hU h0 hγ hs hR x).symm
-    rw [c1]
-    apply QuotientAddGroup.eq.mpr
-    have : -(T.red s (γM X)) + T.red s X' = T.red s (-γM X + X') := by rw [map_add, map_neg]
-    rw [this]
-    exact (hOK.o8 s hs).1 _ m
-
 end PadicSections.G.Mv

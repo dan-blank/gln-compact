@@ -43,9 +43,6 @@ def differentialLinearForm {X : Type} (om : (X → K) →ₗ[ka] ka) (ξ : X →
   map_add' a b := by rw [add_smul, map_add]
   map_smul' c a := by rw [smul_assoc, map_smul, RingHom.id_apply]
 
-theorem differentialLinearForm_apply {X : Type} (om : (X → K) →ₗ[ka] ka) (ξ : X → K) (a : K) :
-    differentialLinearForm om ξ a = om (a • ξ) := rfl
-
 end FunctionFieldLFunctionRoots
 end G
 end PadicSections

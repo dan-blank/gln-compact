@@ -35,19 +35,6 @@ theorem conjugateCosetSet_eq_of_dvd {c : G} {N : ℕ} {u v : ℤ} (h : (N : ℤ)
   obtain ⟨k, hk⟩ := h
   exact kset_eq_of_zpow_sub_mem_zc (by rw [hk]; exact zpow_N_mem c N k)
 
-theorem character_apply_of_mem_kset {N : ℕ} (ch : G →* Multiplicative (ZMod N)) (hch : IsClosed (ch.ker : Set G))
-    {c : G} {v : ℤ} {g : G} (hg : g ∈ conjugateCosetSet c N v) :
-    Multiplicative.toAdd (ch g) = (v : ZMod N) * Multiplicative.toAdd (ch c) := by
-  obtain ⟨f, z, hz, rfl⟩ := hg
-  have hz1 : z ∈ ch.ker := by
-    refine zc_le_of_isClosed_of_mem hch ?_ hz
-    rw [MonoidHom.mem_ker, map_pow]
-    obtain ⟨a, ha⟩ : ∃ a : ZMod N, ch c = Multiplicative.ofAdd a := ⟨_, (ofAdd_toAdd _).symm⟩
-    rw [ha, ← ofAdd_nsmul, nsmul_eq_mul, ZMod.natCast_self, zero_mul, ofAdd_zero]
-  rw [MonoidHom.mem_ker] at hz1
-  simp only [map_mul, map_inv, map_zpow, hz1, mul_one, toAdd_mul, toAdd_inv, toAdd_zpow, zsmul_eq_mul]
-  ring
-
 theorem orbit_eq {N : ℕ} (hN : 0 < N) {c g f₀ : G} (hg : g ∈ zc c) (hc : c ∈ zc g) :
     ∃ v : ℕ, v < N ∧ {x | ∃ f : G, ∃ z ∈ zc ((f₀ * g * f₀⁻¹) ^ N), x = f * ((f₀ * g * f₀⁻¹) * z) * f⁻¹} =
       conjugateCosetSet c N v := by

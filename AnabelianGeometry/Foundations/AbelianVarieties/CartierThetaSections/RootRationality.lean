@@ -154,13 +154,4 @@ theorem cartier_mem_functionsOver_of_closed (hDe2 : DerivationStatementTwo) (p :
   | zero => simpa using hf
   | succ r ih => rw [Function.iterate_succ_apply']; exact hdr _ ih
 
-theorem cartierPreservesRationalPart_of_de2 (hDe2 : DerivationStatementTwo) : CartierPreservesRationalPart := by
-  intro p K k Ω _ _ _ _ _ _ _ hp hU C₁ C₂ hC₁ hC₂ Δ₁ Δ₂ L hL t ht
-  obtain ⟨n, x, x', hxx, rfl⟩ := exists_sum_tmul_of_mem_rationalTensorSubgroup C₁ C₂ L ht
-  rw [map_sum]
-  refine sum_mem fun i _ => ?_
-  rw [cartierTensor_tmul (tensorDifferentialAuxiliaryA_of_cartierOperator (cartierOperatorStatement_of_derivation hDe2)) hp hU C₁ C₂ hC₁ hC₂ Δ₁ Δ₂]
-  exact AddSubgroup.subset_closure ⟨_, cartier_mem_functionsOver_of_closed hDe2 p K k Ω hp hU C₁ hC₁ Δ₁ hL (hxx i).1, _,
-    cartier_mem_functionsOver_of_closed hDe2 p K k Ω hp hU C₂ hC₂ Δ₂ hL (hxx i).2, rfl⟩
-
 end PadicSections.G.Mv

@@ -159,14 +159,6 @@ theorem bij (c : k) (Q : ℕ) (hQ : 1 < Q)
       rw [resid_mem hX, residueMapAtPoint_res, th_eq _ (a := X) (b := 1) (by simp) (by rw [map_one, div_one, iota_X])]
       simp
 
-theorem pts_val {c : k} {Q : ℕ} {x : Σ v : ValuationSubring (RatFunc k),
-      IsLocalRing.ResidueField v →+* AlgebraicClosure k}
-    (hx : x ∈ Pts (K := RatFunc k) k (FourPuncturePlaces k c) Q) (g : k[X]) :
-    x.2 (resid x.1 (ι g)) = aeval (x.2 (resid x.1 RatFunc.X)) g := by
-  obtain ⟨hk, hz, hφk, hres, -⟩ := pts_facts hx
-  rw [hres, resid_mem (pol_mem x.1 hk hz g)]
-  exact pol_val x.1 hk hz x.2 hφk g
-
 end RationalPointsBijection
 end Hzk
 end G

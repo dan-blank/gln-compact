@@ -43,13 +43,6 @@ theorem towerPlace_stabilizer_eq_map_conj {W W' : towerPlace k L A l S} (g : tow
     rw [e1]
     exact hτ (g.symm a)
 
-theorem towerPlace_comap_eq_of_conj {W W' : towerPlace k L A l S} (g : towerGaloisGroup₂ k L A l S)
-    (h : ∀ a, a ∈ W'.1 ↔ g.symm a ∈ W.1) :
-    W'.1.comap (algebraMap L _) = W.1.comap (algebraMap L _) := by
-  ext x
-  show algebraMap L _ x ∈ W'.1 ↔ algebraMap L _ x ∈ W.1
-  rw [h, AlgEquiv.commutes]
-
 theorem map_conj_map_eq_conj_smul {E : Type} [Group E] [TopologicalSpace E] {F : Subgroup E} (al : towerGaloisGroup₂ k L A l S ≃ₜ* F)
     (g : towerGaloisGroup₂ k L A l S) (I : Subgroup (towerGaloisGroup₂ k L A l S)) :
     (I.map (MulAut.conj g).toMonoidHom).map al.toMulEquiv.toMonoidHom =

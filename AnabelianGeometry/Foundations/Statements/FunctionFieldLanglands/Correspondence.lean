@@ -107,16 +107,8 @@ def SpanForAll := All fun l _ ka _ _ _ _ C _ S _ sq => Span l ka C S sq
 def GaloisSupercuspidalForAll (b : Bool) := All fun l _ ka _ _ _ _ C _ S _ sq => GalSc l ka C S sq b
 def ProductFormulaForAll := All fun l _ ka _ _ _ _ C _ S _ sq => ProductFormulaForTwist l ka C S sq
 def ConverseTheoremForAll := All fun l _ ka _ _ _ _ C _ S _ sq => Conv l ka C S sq
-def L4w : Prop := VirtualProductForAll → OrthogonalityOnCurve → RankinSelbergForAll → CuspidalPointCountForAll → SpanForAll
-def L4s : Prop := VirtualProductForAll → OrthogonalityOnCurve → TestCharactersExist → RankinSelbergForAll → SupercuspidalPointCountForAll → BaseChangeForAll → SpanForAll → GaloisSupercuspidalForAll false
-def L4a : Prop := RankinSelbergForAll → ProductFormulaForAll → GaloisSupercuspidalForAll false → GaloisSupercuspidalForAll true
-def L6 : Prop := RankinSelbergForAll → ProductFormulaForAll → GaloisSupercuspidalForAll true → ConverseTheoremForAll
-def IsotypicSumOfConverseTheorem : Prop := VirtualProductForAll → OrthogonalityOnCurve → RankinSelbergForAll → CuspidalPointCountForAll → SpanForAll → ConverseTheoremForAll → IsotypicSumOnSquare
 def LanglandsCorrespondenceForAll := All fun l _ ka K _ _ _ C _ S _ sq => (∀ k (A : Sat ka K (PadicAlgCl l)), Cusp k sq S A → ∃ R : Sys C l S, R.c = 1 ∧ R.d = k ∧ R.Pure ∧ (Set.range fun g => Matrix.GeneralLinearGroup.det (R.ρ g)).Finite ∧
     Submodule.span (PadicAlgCl l) (Set.range fun g => (R.ρ g).val) = ⊤ ∧ ∀ V : P ka K, V.1 ∉ S → R.sat ka V = A V) ∧
   ∀ R : Sys C l S, R.c = 1 → 1 ≤ R.d → Submodule.span (PadicAlgCl l) (Set.range fun g => (R.ρ g).val) = ⊤ →
     (Set.range fun g => Matrix.GeneralLinearGroup.det (R.ρ g)).Finite → Cusp R.d sq S (R.sat ka)
-theorem conclusion_of_baseChange_of_productFormula (h1 : VirtualProductForAll) (h2 : OrthogonalityOnCurve) (h3 : TestCharactersExist) (h7 : HDw) (r : RankinSelbergForAll) (cp : CuspidalPointCountForAll) (cs : SupercuspidalPointCountForAll) (bc : BaseChangeForAll) (pf : ProductFormulaForAll)
-    (a : L4w) (b : L4s) (c : L4a) (d : L6) (e : IsotypicSumOfConverseTheorem) (f : IsotypicSumImplication) : URv :=
-  f (e h1 h2 r cp (a h1 h2 r cp) (d r pf (c r pf (b h1 h2 h3 r cs bc (a h1 h2 r cp))))) h3 h7
 end PadicSections.G.FunctionFieldLanglands

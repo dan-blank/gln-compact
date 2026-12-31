@@ -9,16 +9,6 @@ open PadicSections.B PadicSections.G.SectionDatumSenTheory
 namespace ModelPlaceValues
 variable {l : ℕ} [Fact l.Prime] {Ω κ : Type} [Field Ω] [Field κ]
 theorem charZero (b : ConstantFieldWithResidueMap l Ω κ) : CharZero Ω := RingHom.charZero b.j
-theorem algClosed (b : ConstantFieldWithResidueMap l Ω κ) : IsAlgClosed Ω := by
-  have hmem : ∀ w : Ω, b.j w ∈ algebraicClosure ℚ_[l] ℂ_[l] :=
-    fun w => mem_algebraicClosure_iff.2 ((b.ok.2.2.2 (b.j w)).1 ⟨w, rfl⟩)
-  let φ : Ω →+* algebraicClosure ℚ_[l] ℂ_[l] := b.j.codRestrict _ hmem
-  have hb : Function.Bijective φ := by
-    refine ⟨fun x y h => b.j.injective (congrArg Subtype.val h), fun z => ?_⟩
-    obtain ⟨w, hw⟩ := (b.ok.2.2.2 z.1).2 (mem_algebraicClosure_iff.1 z.2)
-    exact ⟨w, Subtype.ext hw⟩
-  have : IsAlgClosed (algebraicClosure ℚ_[l] ℂ_[l]) := IsAlgClosure.isAlgClosed ℚ_[l]
-  exact IsAlgClosed.of_ringEquiv _ _ (RingEquiv.ofBijective φ hb).symm
 theorem vlt {L : Type} [Field L] (V : ValuationSubring L) (z : L) : V.valuation z < 1 ↔ z = 0 ∨ (z ∈ V ∧ z⁻¹ ∉ V) := by
   constructor
   · intro h

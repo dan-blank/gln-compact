@@ -38,6 +38,4 @@ def P0 : Prop := ∀ (W : Subgroup (HE.GK ℚ)) [NumberField (Fx W)] (j : Qb →
   PrimeExponentGaloisCohomology.AreMaximalAwayFromPrime l W St → 2 ≤ Module.finrank ℚ (Fx W) → 4 * l ∣ N → N ≠ 0 → (∀ 𝔮 ∈ St, (N : 𝓞 (Fx W)) ∈ 𝔮) → NearEisensteinFamily l W j St h y →
   (∀ k i, k ≠ 0 → HasGaloisRepresentation₂ l W j St (y k i)) → EigensystemConclusionWithClause l W j St N fun d x => ∃ k i, k ≠ 0 ∧ (∀ τ, k τ ≤ d) ∧
     x = fun 𝔫 => if IsCoprime 𝔫 (Ideal.span {(N : 𝓞 (Fx W))}) then y k i 𝔫 else 0
-def NarrowClassReductionImplication : Prop := HilbertQuasimodularForms.F0 → CompatibleSystemConstruction.X0 → CompatibleSystemConstruction.X1 → CompatibleSystemConstruction.X2 → CompatibleSystemConstruction.X3 → CompatibleSystemConstruction.CharacterHarmonicStatement → CompatibleSystemConstruction.E1 l → CompatibleSystemConstruction.E2 → CompatibleSystemConstruction.ThetaSeriesModular → CompatibleSystemConstruction.ThetaSeriesBounded → CompatibleSystemConstruction.EntriesAreThetaSums → CompatibleSystemConstruction.SystemDeterminesWeight → CompatibleSystemConstruction.PeterssonProductExists → CompatibleSystemConstruction.EigensystemOrthogonality → CompatibleSystemConstruction.L4 → CompatibleSystemConstruction.L5 →
-  CompatibleSystemConstruction.L2 → CompatibleSystemConstruction.L7 → NearEisensteinOnVertices l
 end PadicSections.G.NarrowClassReduction

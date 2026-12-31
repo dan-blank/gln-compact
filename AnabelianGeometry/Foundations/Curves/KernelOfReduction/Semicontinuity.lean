@@ -1,6 +1,4 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.KernelOfReduction.Statements
-import AnabelianGeometry.Foundations.Curves.KernelOfReduction.LinearEstimateStatement
 import AnabelianGeometry.Foundations.Curves.KernelOfReduction.RankOneStatements
 import AnabelianGeometry.Foundations.Curves.KernelOfReduction.ClassRepresentation
 import AnabelianGeometry.Foundations.Curves.ReductionOfPlaces.LiftRiemannRochSpace

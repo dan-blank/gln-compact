@@ -53,30 +53,4 @@ theorem free [IsLocalRing R] [Module.Free R V] [Module.Finite R V] (ρ : Represe
   have : Module.Finite R (U i) := Module.Finite.of_surjective ((U i).projectionOnto _ h3) fun v => ⟨v, by simp⟩
   have : Module.Free R (U i) := Module.free_of_flat_of_isLocalRing
   exact ⟨_, ⟨Module.finBasis R (U i)⟩⟩
-theorem m0 : M1 → M0 := by
-  intro h l _ G _ _ V _ _ _ ρ hG
-  obtain ⟨n, H, χ, e, m, -, h⟩ := h l G hG
-  obtain ⟨h1, h2⟩ := h (PadicAlgClosure₃ l) V ρ _ (inv_mul_cancel₀ (pow_ne_zero m (Nat.cast_ne_zero.2 Nat.card_pos.ne')))
-  obtain ⟨U, h1, h2⟩ : ∃ U, Im ρ H U ∧ ∀ i, ∀ g ∈ H i, ∀ v ∈ U i, ∃ c : PadicAlgClosure₃ l, ρ g v = c • v := by
-    refine ⟨_, h1, ?_⟩
-    rintro i g hg _ ⟨v, rfl⟩
-    exact ⟨_, congrArg (· v) (h2 i g hg)⟩
-  choose d b using free ρ h1
-  replace b := fun i => (b i).some
-  obtain ⟨B, hB⟩ := bas ρ h1 b (fun _ x => x.out) fun _ x => x.out_eq'
-  obtain ⟨k, ⟨ε⟩⟩ := Finite.exists_equiv_fin ((i : Fin n) × Fin (d i))
-  replace ε := ε.symm
-  refine ⟨k, fun j => H (ε j).1, fun j => Submodule.span _ {(b _ (ε j).2 : V)}, ⟨fun j g hg => ?_, ?_⟩, fun j => finrank_span_singleton ?_⟩
-  · rw [Submodule.map_span, Set.image_singleton, Submodule.span_singleton_le_iff_mem]
-    obtain ⟨c, hc⟩ := h2 _ g hg _ (b _ (ε j).2).2
-    rw [hc]
-    exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _)
-  · have h3 : DirectSum.IsInternal fun x => Submodule.span (PadicAlgClosure₃ l) {B x} :=
-      (DirectSum.isInternal_submodule_iff_iSupIndep_and_iSup_eq_top _).2 ⟨B.linearIndependent.iSupIndep_span_singleton,
-        by rw [← Submodule.span_range_eq_iSup, B.span_eq]⟩
-    let E : ((t : (i : Fin n) × Fin (d i)) × (G ⧸ H t.1)) ≃ ((x : (i : Fin n) × (G ⧸ H i)) × Fin (d x.1)) :=
-      ⟨fun t => ⟨⟨t.1.1, t.2⟩, t.1.2⟩, fun t => ⟨⟨t.1.1, t.2⟩, t.1.2⟩, fun _ => rfl, fun _ => rfl⟩
-    refine reidx h3 _ ((Equiv.sigmaCongrLeft (β := fun t : (i : Fin n) × Fin (d i) => G ⧸ H t.1) ε).trans E).bijective fun t => ?_
-    rw [Submodule.map_span, Set.image_singleton, hB]; rfl
-  · exact fun h0 => (b _).ne_zero _ (Subtype.ext h0)
 end PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory.Reindexing

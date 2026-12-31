@@ -10,9 +10,6 @@ abbrev padicAlgClToCompletion (l : ℕ) [Fact l.Prime] : PadicAlgCl l →ₐ[ℚ
 theorem padicAlgClToCompletion_apply {l : ℕ} [Fact l.Prime] (y : PadicAlgCl l) :
     padicAlgClToCompletion l y = algebraMap (PadicAlgCl l) ℂ_[l] y := rfl
 
-theorem padicAlgClToCompletion_inj (l : ℕ) [Fact l.Prime] : Function.Injective (padicAlgClToCompletion l) :=
-  (algebraMap (PadicAlgCl l) ℂ_[l]).injective
-
 theorem G0_C_range {l : ℕ} [Fact l.Prime] (x : ℂ_[l]) (hx : IsIntegral ℚ_[l] x) :
     ∃ y : PadicAlgCl l, algebraMap (PadicAlgCl l) ℂ_[l] y = x := by
   have hi : IsIntegral (PadicAlgCl l) x := hx.tower_top
@@ -27,14 +24,6 @@ theorem G0_C_range {l : ℕ} [Fact l.Prime] (x : ℂ_[l]) (hx : IsIntegral ℚ_[
 theorem padicAlgCl_norm_eq_spectralValue {l : ℕ} [Fact l.Prime] (y : PadicAlgCl l) :
     ‖y‖ = spectralValue (minpoly ℚ_[l] y) := by
   rw [← PadicAlgCl.spectralNorm_eq]; rfl
-
-theorem G0_C_norm {l : ℕ} [Fact l.Prime] (x : ℂ_[l]) (hx : IsIntegral ℚ_[l] x) :
-    ‖x‖ = spectralValue (minpoly ℚ_[l] x) := by
-  obtain ⟨y, rfl⟩ := G0_C_range x hx
-  have e1 := minpoly.algHom_eq (padicAlgClToCompletion l) (padicAlgClToCompletion_inj l) y
-  rw [padicAlgClToCompletion_apply] at e1
-  rw [e1, ← padicAlgCl_norm_eq_spectralValue]
-  exact PadicComplex.norm_extends l y
 
 theorem padicAlgCl_norm_algHom {l : ℕ} [Fact l.Prime] (ψ : PadicAlgCl l →ₐ[ℚ_[l]] PadicAlgCl l)
     (y : PadicAlgCl l) : ‖ψ y‖ = ‖y‖ := by

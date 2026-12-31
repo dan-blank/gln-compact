@@ -9,10 +9,6 @@ namespace LevelZeroConjugationFacts
 
 open HE
 
-def DatumFieldCharP : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP K p] (D : HE.Datum K),
-    HE.Den p D → HE.EvAx p D → ((p : D.Om) = 0)
-
 def AlgebraicConstantsFinite : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (L : Type) [Field L] [CharP L p] (s : Finset L),
     {x | x ∈ Subfield.closure (s : Set L) ∧ ∃ n : ℕ, 1 ≤ n ∧ x ^ (p ^ n) = x}.Finite

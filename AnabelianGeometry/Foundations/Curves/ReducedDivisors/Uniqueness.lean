@@ -19,10 +19,6 @@ theorem shift_eq (x : HPlace k N) (E : HDiv k N) :
   unfold MarkedCurveModel.divisorShiftAt
   rw [Finsupp.smul_single, smul_eq_mul, mul_one]
 
-theorem deg_single_one {x : HPlace k N} (hx : x.deg = 1) (m : ℤ) :
-    HDiv.deg (Finsupp.single x m) = m := by
-  rw [RiemannRochInterpolation.deg_single, hx]; simp
-
 theorem isDivOf_one : IsDivOf k N (1 : N) 0 := fun V t _ => by simp
 
 variable [IsAlgClosed k]

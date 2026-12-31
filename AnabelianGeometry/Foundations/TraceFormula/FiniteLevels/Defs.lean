@@ -77,22 +77,6 @@ def ContinuousOneCocycles {k M : Type} [CommRing k] [AddCommGroup M] [Module k M
     simp only [Pi.smul_apply, map_smul]
     rw [h1, smul_add]
 
-def Coc {k M : Type} [CommRing k] [AddCommGroup M] [Module k M] (ρ : Representation k D M) :
-    Submodule k (D → M) where
-  carrier := {z | ∀ g h, z (g * h) = z g + ρ g (z h)}
-  add_mem' := by
-    intro a b ha hb g h
-    have h1 := ha g h
-    have h2 := hb g h
-    simp only [Pi.add_apply, map_add]
-    rw [h1, h2]; abel
-  zero_mem' := by intro g h; simp
-  smul_mem' := by
-    intro c a ha g h
-    have h1 := ha g h
-    simp only [Pi.smul_apply, map_smul]
-    rw [h1, smul_add]
-
 end FiniteLevelTraceDefs
 end G
 end PadicSections

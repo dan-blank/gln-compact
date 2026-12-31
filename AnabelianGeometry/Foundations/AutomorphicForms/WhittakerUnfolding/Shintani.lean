@@ -58,12 +58,6 @@ theorem dl_ng_eq_dl {k : ℕ} (a : Fin (k + 1) → ℤ) : dl (ng a) = dl a := by
   refine Fintype.sum_equiv Fin.revPerm _ _ fun i => ?_
   have : ((i.rev : ℕ) : ℤ) = k - (i : ℕ) := by have := i.2; rw [Fin.val_rev]; omega
   simp only [Fin.revPerm_apply, this]; ring
-theorem modulus_exponent_one (k : ℕ) : dl (1 : Fin (k + 1) → ℤ) = 0 := by
-  have h := modulus_exponent_add (1 : Fin (k + 1) → ℤ) (ng 1)
-  have e : (1 : Fin (k + 1) → ℤ) + ng 1 = 0 := by funext i; simp [ng]
-  rw [dl_ng_eq_dl, e] at h
-  have : dl (0 : Fin (k + 1) → ℤ) = 0 := by simp [dl]
-  omega
 theorem dl_snoc_zero {k : ℕ} (a : Fin (k + 1) → ℤ) : dl (Fin.snoc a 0 : Fin (k + 2) → ℤ) = dl a + ∑ i, a i := by
   unfold dl
   rw [Fin.sum_univ_castSucc, ← Finset.sum_add_distrib]

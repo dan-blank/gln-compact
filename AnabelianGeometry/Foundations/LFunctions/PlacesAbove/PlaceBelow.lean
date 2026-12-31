@@ -1,6 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.LFunctions.MackeyFormula.Statement
-import AnabelianGeometry.Foundations.FundamentalGroups.TowerPlaces.IntegralComap
+import AnabelianGeometry.Foundations.LFunctions.ArtinInduction.Defs
 
 noncomputable section
 
@@ -25,25 +24,7 @@ theorem mem_of_pow {F : Type} [Field F] (V : ValuationSubring F) (z : F) (n : �
       exact eq_inv_of_mul_eq_one_right h2
     rw [this]; exact V.pow_mem h n
 
-theorem fin_mem {ka F : Type} [Field ka] [Finite ka] [Field F] (f : ka →+* F)
-    (V : ValuationSubring F) (c : ka) : f c ∈ V := by
-  have : Fintype ka := Fintype.ofFinite ka
-  have hq : 2 ≤ Fintype.card ka := Fintype.one_lt_card
-  apply mem_of_pow V _ (Fintype.card ka - 2)
-  rw [← map_pow, Nat.sub_add_cancel hq, FiniteField.pow_card]
-
 end ValuationRingFiniteMembership
 
-namespace FunctionFieldLFunctionRoots
-
-theorem existsPlaceBelow_holds : ExistsPlaceBelow := by
-  intro l p _ _ _ ka K _ _ _ _ _ _ N _ _ _ _ _ C _ η ka' _ _ r _ _ j y
-  refine ⟨⟨y.1.comap (algebraMap K (OpenSubgroupUniqueness.SeparableFixedFieldOfSubgroup (preimageSubgroupGalois N C))), fun c => ?_, ?_⟩, rfl⟩
-  · show algebraMap K (OpenSubgroupUniqueness.SeparableFixedFieldOfSubgroup (preimageSubgroupGalois N C)) (algebraMap ka K c) ∈ y.1
-    exact ValuationRingFiniteMembership.fin_mem ((algebraMap K (OpenSubgroupUniqueness.SeparableFixedFieldOfSubgroup (preimageSubgroupGalois N C))).comp (algebraMap ka K)) y.1 c
-  · refine ptUpInt_ne_top (L := K) (algebraMap K (OpenSubgroupUniqueness.SeparableFixedFieldOfSubgroup (preimageSubgroupGalois N C))) (fun c => rfl) (fun z => ?_) y.1 y.2.2
-    exact (IntermediateField.isIntegral_iff).2 (Algebra.IsIntegral.isIntegral (z : HE.Cl K))
-
-end FunctionFieldLFunctionRoots
 end G
 end PadicSections

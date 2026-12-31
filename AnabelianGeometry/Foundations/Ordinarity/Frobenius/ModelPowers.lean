@@ -85,9 +85,6 @@ def pow (n : ℕ) (hn : 0 < n) : FrobeniusModel q k F where
   P0 := m.P0
   P0_rat := ConstantPreservingAutPowers.push_pow_fix m.pi m.P0 m.P0_rat n
 
-theorem pow_pi_apply (n : ℕ) (hn : 0 < n) (x : F) : (m.pow n hn).pi.σ x = (ConstantPreservingAutPowers.pow m.pi n).σ x :=
-  rfl
-
 end FrobeniusModel
 
 end

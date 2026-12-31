@@ -1,6 +1,5 @@
-import AnabelianGeometry.Foundations.LFunctions.ReciprocalRoots.Statement
-import AnabelianGeometry.Foundations.LFunctions.ReciprocalRoots.NewtonRecursion
-import AnabelianGeometry.Foundations.LFunctions.ReciprocalRoots.Factorization
+import AnabelianGeometry.Foundations.Assembly.KummerReduction.Algebraicity
+import AnabelianGeometry.Foundations.Valuations.NewtonBounds.Defs
 
 noncomputable section
 
@@ -65,33 +64,5 @@ theorem integral {p : ℕ} [Fact p.Prime] {r : ℕ} (α : Fin r → PadicAlgCl p
 
 end IntegralRootsUniqueness
 
-namespace WittIntegralReciprocalRoots
-
-open Polynomial
-
-theorem rootsLeaf_holds : RootsLeaf := by
-  intro p _ r L sq hd h0 hc hrec
-  obtain ⟨α, hα⟩ := RootProductExistence.exists_prod r L hd h0
-  refine ⟨α, fun i => IntegralRootsUniqueness.integral α L hα h0 hc i, ?_, ?_, ?_⟩
-  · intro m hm
-    have hnew : ∀ N : ℕ, 1 ≤ N → (N : PadicAlgCl p) * L.coeff N =
-        ∑ k ∈ Finset.Icc 1 N, (-(∑ j, α j ^ k)) * L.coeff (N - k) := by
-      intro N hN
-      rw [hα]
-      exact EsymmNewtonRecursion.newton_rec α N hN
-    have h := IntegralRootsUniqueness.uniq (fun N => L.coeff N) h0 sq _ hrec hnew m hm
-    unfold NewtonIdentityPowerSums.ps
-    rw [h, neg_neg]
-  · intro al hal hev
-    rw [hα, eval_prod, Finset.prod_eq_zero_iff] at hev
-    obtain ⟨i, _, hi⟩ := hev
-    refine ⟨i, ?_⟩
-    rw [eval_sub, eval_one, eval_mul, eval_C, eval_X, sub_eq_zero] at hi
-    exact (mul_inv_eq_one₀ hal).mp hi.symm
-  · intro i hi
-    rw [hα, eval_prod]
-    exact Finset.prod_eq_zero (Finset.mem_univ i) (by simp [mul_inv_cancel₀ hi])
-
-end WittIntegralReciprocalRoots
 end G
 end PadicSections

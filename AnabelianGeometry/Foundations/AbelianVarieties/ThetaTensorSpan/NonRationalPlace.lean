@@ -82,21 +82,4 @@ theorem one {p : ℕ} {K k Ω : Type} [Field K] [Field k] [Field Ω] [Algebra K 
 
 end SpanTransferConstruction
 
-namespace SpanTransferConstruction
-
-theorem phi_of (hZ : ThetaZeroPlacesFinite) (hNK : ExistsNonRationalPlace) : SpanTransferFunction.Phi := by
-  intro p K k Ω _ _ _ _ _ _ _ hp hU h T hT C₁ C₂ hM1 hM2 Δ₁ Δ₂ π₁ π₂ hMo1 hMo2 U hG L hL a hGen hFa
-    D D' e₁ e₁' e₂ e₂' c₁ c₁' c₂ c₂' hk hk'
-  obtain ⟨φ₁, h10, h1L, h1d, h1e⟩ := one hp hU hZ hT hM1 hMo1 hL hk.1 hk'.1
-    (fun b hb => (hk.2.2 b hb).1) (fun b hb => (hk'.2.2 b hb).1) (hNK p K k Ω hp hU C₁ hM1)
-  obtain ⟨φ₂, h20, h2L, h2d, h2e⟩ := one hp hU hZ hT hM2 hMo2 hL hk.2.1 hk'.2.1
-    (fun b hb => (hk.2.2 b hb).2) (fun b hb => (hk'.2.2 b hb).2) (hNK p K k Ω hp hU C₂ hM2)
-  exact ⟨φ₁, φ₂, (D'.1 - D.1, D'.2 - D.2), h10, h20, h1L, h2L, h1d, h2d,
-    Prod.ext (by simp) (by simp), h1e, h2e⟩
-
-theorem move_of (hZ : ThetaZeroPlacesFinite) (hNK : ExistsNonRationalPlace) : SpanReferenceTransfer.Move :=
-  SpanTransferFunction.move_of (phi_of hZ hNK)
-
-end SpanTransferConstruction
-
 end PadicSections.G.Mv

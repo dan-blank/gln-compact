@@ -12,17 +12,6 @@ open Polynomial StableImageTrace
 
 variable {R : Type} [CommRing R] {Y : Finset R} {q : ℕ} [NeZero q]
 
-omit [NeZero q] in
-theorem si_algebraMap_eq_comp_X_pow (D : PsiSemilinearData.Dat (A0 R Y) q) (h1 : D.si (yA R Y) = yA R Y ^ q)
-    (h2 : ∀ r : R, D.si (algebraMap R[X] (A0 R Y) (C r)) = algebraMap R[X] (A0 R Y) (C r))
-    (P : R[X]) : D.si (algebraMap R[X] (A0 R Y) P) = algebraMap R[X] (A0 R Y) (P.comp (X ^ q)) := by
-  have : D.si.comp (algebraMap R[X] (A0 R Y)) =
-      (algebraMap R[X] (A0 R Y)).comp (Polynomial.compRingHom (X ^ q)) := by
-    apply Polynomial.ringHom_ext
-    · intro a; simp [h2]
-    · simp [h1]
-  exact congrArg (fun g : R[X] →+* A0 R Y => g P) this
-
 theorem psi_mono (D : PsiSemilinearData.Dat (A0 R Y) q) (c : A0 R Y) (i : ℕ) (hi : i < q) :
     PsiSemilinearData.psi D (D.si c * D.y ^ i) = if i = 0 then c else 0 := by
   unfold PsiSemilinearData.psi

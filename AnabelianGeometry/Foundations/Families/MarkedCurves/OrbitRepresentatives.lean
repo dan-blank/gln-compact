@@ -85,9 +85,6 @@ theorem act_orbitRepresentative_eq (hy : AllGeneraHypotheses p l n g π c PL ka 
 def es (hy : AllGeneraHypotheses p l n g π c PL ka S₀) (s : ValuationSubring (HE.Cl K)) : E :=
   (surj hy (gs hy s)).choose
 
-theorem proj_es_eq_gs (hy : AllGeneraHypotheses p l n g π c PL ka S₀) (s : ValuationSubring (HE.Cl K)) :
-    π (es hy s) = gs hy s := (surj hy (gs hy s)).choose_spec
-
 theorem hmem (hy : AllGeneraHypotheses p l n g π c PL ka S₀) {g₁ : HE.GK K} {s s' : ValuationSubring (HE.Cl K)}
     (hs : s ∈ PL) (h : HE.act g₁ s = s') :
     HE.act ((gs hy s')⁻¹ * g₁ * gs hy s) (rep hy s).1 = (rep hy s).1 := by
@@ -108,17 +105,6 @@ def dat (hy : AllGeneraHypotheses p l n g π c PL ka S₀) (r : PL) : Dat p l n 
 
 def curveCastEquiv (hy : AllGeneraHypotheses p l n g π c PL ka S₀) {r r' : PL} (e : r = r') : (dat hy r).L ≃+* (dat hy r').L := by
   subst e; exact RingEquiv.refl _
-
-theorem curveCastEquiv_self (hy : AllGeneraHypotheses p l n g π c PL ka S₀) {r : PL} (e : r = r) (x : (dat hy r).L) :
-    curveCastEquiv hy e x = x := rfl
-
-theorem curveCastEquiv_algebraMap (hy : AllGeneraHypotheses p l n g π c PL ka S₀) {r r' : PL} (e : r = r') (z : kF (K := K) p) :
-    curveCastEquiv hy e (algebraMap _ _ z) = algebraMap _ _ z := by
-  subst e; rfl
-
-theorem curveCastEquiv_curveCastEquiv (hy : AllGeneraHypotheses p l n g π c PL ka S₀) {r r' r'' : PL} (e : r = r') (e' : r' = r'')
-    (e'' : r = r'') (x : (dat hy r).L) : curveCastEquiv hy e' (curveCastEquiv hy e x) = curveCastEquiv hy e'' x := by
-  subst e; subst e'; rfl
 
 end OrbitRepresentativeChoice
 end G

@@ -27,17 +27,6 @@ theorem secondChart_equation (C : PadicSections.K.KCurve K F f) (g : ℕ) (hf : 
   rw [show (g + 1) * 2 = 2 * g + 2 by ring]
   field_simp
 
-theorem secondChart_coord_ne_zero_of_at (C : PadicSections.K.KCurve K F f) (g : ℕ) (V : PadicSections.B.HPlace K F) {a b u w : K}
-    (h1 : C.IsFirstChartPoint V a b) (h2 : C.IsSecondChartPoint g V u w) : u ≠ 0 := by
-  rintro rfl
-  have hx := curve_x_ne_zero₂ C
-  have hle := PadicSections.K.PlaceChartPoint.le_of_lt_sub V h1.1
-  have hlt : V.1.valuation C.x⁻¹ < 1 := by simpa using h2.1
-  have : V.1.valuation (C.x * C.x⁻¹) < 1 := by
-    rw [mul_comm]; exact PadicSections.K.PlaceChartPoint.mul_lt V hlt hle
-  rw [mul_inv_cancel₀ hx, map_one] at this
-  exact lt_irrefl _ this
-
 theorem at_of_secondChart_of_ne_zero (C : PadicSections.K.KCurve K F f) (g : ℕ) (V : PadicSections.B.HPlace K F) {u w : K}
     (h2 : C.IsSecondChartPoint g V u w) (hu : u ≠ 0) : C.IsFirstChartPoint V u⁻¹ (w * u⁻¹ ^ (g + 1)) := by
   have hx := curve_x_ne_zero₂ C

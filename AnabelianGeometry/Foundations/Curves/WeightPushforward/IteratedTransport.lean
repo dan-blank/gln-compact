@@ -53,25 +53,6 @@ end Gen
 variable {p l n : ℕ} {K : Type} [Field K] {E0 : Type} [Group E0] [TopologicalSpace E0]
   {π : E0 →* HE.GK K} {C : CurveFamilyAnyGenus p l n K π}
 
-theorem placesOver_pow {s : ValuationSubring (HE.Cl K)} {r : ℕ} {P : Fin r → HPlace (kF (K := K) p) (C.L s)}
-    (th1 : C.L s ≃+* C.L s) (ph : puncturedTowerField (l := l) C s P ≃+* puncturedTowerField (l := l) C s P)
-    (h1 : vcOverTh C s P th1 ph) (j : ℕ) (y : C.L s) :
-    ((ph : RingAut (puncturedTowerField (l := l) C s P)) ^ j) (algebraMap (C.L s) _ y) =
-      algebraMap (C.L s) _ ((⇑th1)^[j] y) := by
-  induction j generalizing y with
-  | zero => rfl
-  | succ j ih =>
-    rw [pow_succ', RingAut.mul_apply, ih, Function.iterate_succ_apply']
-    exact h1 _
-
-theorem th_eq_iter {s : ValuationSubring (HE.Cl K)} {r : ℕ} {P : Fin r → HPlace (kF (K := K) p) (C.L s)}
-    (th1 th : C.L s ≃+* C.L s) (ph : puncturedTowerField (l := l) C s P ≃+* puncturedTowerField (l := l) C s P)
-    (h1 : vcOverTh C s P th1 ph) (j : ℕ)
-    (hj : vcOverTh C s P th ((ph : RingAut (puncturedTowerField (l := l) C s P)) ^ j)) (y : C.L s) :
-    th y = (⇑th1)^[j] y := by
-  apply (algebraMap (C.L s) (puncturedTowerField (l := l) C s P)).injective
-  rw [← hj y, placesOver_pow th1 ph h1 j y]
-
 end CcGEightM
 end G
 end PadicSections

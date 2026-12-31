@@ -16,11 +16,6 @@ theorem zpow_le_zpow_of_le_one {Γ : Type*} [LinearOrderedCommGroupWithZero Γ] 
   calc a ^ m * a ^ k ≤ a ^ m * 1 := mul_le_mul' le_rfl (pow_le_one' ha k)
     _ = a ^ m := mul_one _
 
-def IsLaurentExpansion (t f : F) (a : ℤ → Ω) : Prop :=
-  ∃ M : ℤ, (∀ i, M < i → a i = 0) ∧ ∀ N : ℕ,
-    V.1.valuation (f - ∑ i ∈ Finset.Icc (-(N : ℤ)) M, algebraMap Ω F (a i) * t ^ (-i)) ≤
-      V.1.valuation t ^ ((N : ℤ) + 1)
-
 noncomputable def st (t g : F) (k : ℤ) : Ω := by
   classical
   exact if h : ∃ c : Ω, V.1.valuation (g - algebraMap Ω F c * t ^ k) ≤ V.1.valuation t ^ (k + 1)

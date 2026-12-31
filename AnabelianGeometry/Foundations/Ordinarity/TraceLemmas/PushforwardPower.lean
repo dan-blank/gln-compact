@@ -14,9 +14,5 @@ theorem place_push_pow_eq_iterate {k F : Type u} [Field k] [Field F] [Algebra k 
     change HPlace.push (ConstantPreservingAutPowers.mul s (ConstantPreservingAutPowers.pow s n)) V = _
     rw [ConstantPreservingAutPowers.push_mul, ih, Function.iterate_succ_apply']
 
-theorem placeActionPow_holds (q : ℕ) : PlaceActionPow.{u} q := by
-  intro k F _ _ _ _ _ _ _ _ _ _ _ _ m i hi V
-  exact place_push_pow_eq_iterate m.pi V i
-
 end O
 end PadicSections

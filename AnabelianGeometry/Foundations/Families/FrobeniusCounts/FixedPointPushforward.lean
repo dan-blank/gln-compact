@@ -22,17 +22,6 @@ theorem constructible_trace_comp (hp : Pts) (hPu : Pull) (hL : Lin) (hN : Nrm) (
   rw [List.map_map]
   refine Eq.trans ?_ (l2 n hn z hz)
   simp only [LadicGaloisSystem.tr, r2 n hn z hz.1 hz.2]
-theorem constructible_one (hp : Pts) (hL : Lin) (hN : Nrm) (hb : Base ka kb l) {A : Type} [CommRing A] [IsDomain A] [Algebra ka A] {a} (h : Nice ka A a) :
-    IsCombinationOfNormalizedSystems ⊥ a fun _ (_ : A →ₐ[ka] kb) => (1 : PadicAlgCl l) := by
-  have u : (one l A).Unr kb ka a := fun _ _ _ _ => rfl
-  have r : ∀ g, ((one l A).ρ g).val.charpoly.roots = {1} := fun g => by
-    show (1 : Matrix (Fin 1) (Fin 1) (PadicAlgCl l)).charpoly.roots = _
-    rw [Matrix.charpoly_one, Fintype.card_fin, pow_one]; exact Polynomial.roots_X_sub_C 1
-  obtain ⟨-, L, l1, l2⟩ := cb hp hb h hN hL u fun io => (pure_iff hp hb h u io).2 fun n hn z hz g hg x hx => by
-    rw [r, Multiset.mem_singleton] at hx; simp [hx]
-  refine ⟨h, L, l1, fun n hn z hz => Eq.trans ?_ (l2 n hn z hz)⟩
-  obtain ⟨g, hg⟩ := exists_Frb_of_mem_PQ hp hb h hz
-  simp only [LadicGaloisSystem.tr, ev_eq hp hb h u hz.1 hg, r, Multiset.sum_singleton]
 theorem blk (hR : RPush) (hb : Base ka kb l) [Finite σ] [Finite τ] {Λ} (h : ℕ → (σ ⊕ τ → kb) → PadicAlgCl l)
     (H : ∀ (ρ : Type) [Finite ρ] (e : σ ⊕ τ → ρ), IsGenericallySystemCombination ka Λ fun n (z : ρ → kb) => h n (z ∘ e)) :
     IsGenericallySystemCombination ka Λ fun n (z : σ → kb) => ∑ᶠ (t : τ → kb) (_ : (fun i => t i ^ Nat.card ka ^ n) = t), h n (Sum.elim z t) := by

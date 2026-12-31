@@ -50,10 +50,6 @@ theorem polar_laurentCoeff_eq_zero_of_mem (f : C.F) (hf : f ∈ V.1) (j : ℤ) (
 def TaylorTruncation (M : ℕ) (f : C.F) : C.F :=
   ∑ n ∈ Finset.range (M + 1), algebraMap Ω C.F (C.cf V t (-(n : ℤ)) f) * t ^ n
 
-omit hc ht in
-theorem taylorTruncation_def (M : ℕ) (f : C.F) : TaylorTruncation (C := C) (V := V) (t := t) M f =
-    ∑ n ∈ Finset.range (M + 1), algebraMap Ω C.F (C.cf V t (-(n : ℤ)) f) * t ^ n := rfl
-
 theorem laurentCoeff_taylorTruncation (M : ℕ) (f : C.F) (hf : f ∈ V.1) (j : ℤ) (hj : -(M : ℤ) ≤ j) :
     C.cf V t j (TaylorTruncation (V := V) (t := t) M f) = C.cf V t j f := by
   rw [TaylorTruncation]

@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.PadicHodgeTheory.FrobeniusKernel.PointSums
+import AnabelianGeometry.Foundations.PadicHodgeTheory.FrobeniusOnClasses.Main
 noncomputable section
 open Classical Filter
 namespace PadicSections.G.LocalCurveModels

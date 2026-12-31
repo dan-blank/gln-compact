@@ -122,19 +122,6 @@ def CurveAutomorphismStatement : Prop :=
     p • Y' - X ∈ B.Prin Ω C.F → eX ρ ε Y' - Fintype.card G • Y' ∈ B.Prin Ω C.F →
     ∀ a ∈ C.fl Y', a ^ p ∈ E₁
 
-def Pair : Prop :=
-  ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
-    [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModel → ∀ Δ : CoordinateDerivation₂ C,
-  ∀ C' : Cv K Ω, C'.IsCurveModel → ∀ Δ' : CoordinateDerivation₂ C', ∀ P : C'.CurvePlace₂, C'.IsGenericPointOver (k0 K k Ω) P →
-  C.IsCurveModelWithThetaCharacteristic → Jac →
-  ∀ (G : Type) [Group G] [Fintype G] (ρ : G →* (C.F ≃ₐ[Ω] C.F)) (ρ' : G →* (C'.F ≃ₐ[Ω] C'.F))
-    (ε : G → ℤ), ¬ p ∣ Fintype.card G → (∀ g, ρ g ∈ RationalAutomorphisms k C) → (∀ g, ρ' g ∈ RationalAutomorphisms k C') →
-    IsAdmissibleClassFunction p Δ ρ ε →
-  ∀ X : C.Dv, Cor k C P ρ ρ' ε X →
-    ∃ (X' : C.Dv) (A : Δ.FormsWithBoundedPoles 0 →ₗ[Ω] Δ'.FormsWithBoundedPoles 0) (B : Δ'.FormsWithBoundedPoles 0 →ₗ[Ω] Δ.FormsWithBoundedPoles 0),
-      Cor k C P ρ ρ' ε X' ∧ IsPointFieldDegreeZeroDivisor k C P X' ∧ IsForwardDifferentialMap k Δ Δ' P X' A ∧ IsBackwardDifferentialMap k p Δ Δ' P X' B ∧
-        (A ≠ 0 ∨ B ≠ 0)
-
 def PP : Prop :=
   ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
     [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModel → ∀ Δ : CoordinateDerivation₂ C,

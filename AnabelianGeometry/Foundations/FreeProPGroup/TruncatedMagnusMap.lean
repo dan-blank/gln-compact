@@ -14,25 +14,6 @@ noncomputable def LemD.gen (R : Type) [CommRing R] {X : Type} (N : ℕ) (x : X) 
     LemD.Trunc R X N :=
   RingQuot.mkAlgHom R (LemD.Rel R X N) (FreeAlgebra.ι R x)
 
-theorem LemD.isUnit_one_add_gen (R : Type) [CommRing R] {X : Type} (N : ℕ) (x : X) :
-    IsUnit (1 + LemD.gen R N x) := by
-  refine IsNilpotent.isUnit_one_add ⟨N, ?_⟩
-  unfold LemD.gen
-  rw [← map_pow, ← map_zero (RingQuot.mkAlgHom R (LemD.Rel R X N))]
-  apply RingQuot.mkAlgHom_rel
-  refine ⟨List.replicate N x, by simp, ?_, rfl⟩
-  simp [List.map_replicate, List.prod_replicate]
-
-noncomputable def LemD.magnusAuxiliaryRingMap (R : Type) [CommRing R] (X : Type) (N : ℕ) :
-    FreeGroup X →* (LemD.Trunc R X N)ˣ :=
-  FreeGroup.lift fun x => (LemD.isUnit_one_add_gen R N x).unit
-
-def LemD.InD (R : Type) [CommRing R] {X : Type} (n : ℕ) (w : FreeGroup X) : Prop :=
-  ((LemD.magnusAuxiliaryRingMap R X n w : (LemD.Trunc R X n)ˣ) : LemD.Trunc R X n) = 1
-
-def LemD.kill {X : Type} [DecidableEq X] (x₁ : X) : FreeGroup X →* FreeGroup X :=
-  FreeGroup.lift fun x => if x = x₁ then 1 else FreeGroup.of x
-
 def LemD.ab (p : ℕ) {X : Type} [DecidableEq X] : FreeGroup X →* Multiplicative (X → ZMod p) :=
   FreeGroup.lift fun x => Multiplicative.ofAdd (Pi.single x 1)
 
@@ -54,14 +35,6 @@ def LemD.H (p : ℕ) {X : Type} [DecidableEq X] (x₁ : X) : Subgroup (FreeGroup
 def LemD.Free : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (X : Type) [DecidableEq X] (x₁ : X),
     Function.Injective (LemD.psi p x₁) ∧ (LemD.psi p x₁).range = LemD.H p x₁
-
-def LemD.Stmt : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (X : Type) [Fintype X] [DecidableEq X] (x₁ : X) (w : FreeGroup X)
-    (n : ℕ), w ≠ 1 → LemD.ab p w = 1 → LemD.InD (ZMod p) n w → ¬ LemD.InD (ZMod p) (n + 1) w →
-    (LemD.magnusAuxiliaryRingMap (ZMod p) X (n + 1) w : LemD.Trunc (ZMod p) X (n + 1)) ≠
-      LemD.magnusAuxiliaryRingMap (ZMod p) X (n + 1) (LemD.kill x₁ w) →
-    w ∈ LemD.H p x₁ ∧ (∃ v, LemD.psi p x₁ v = w) ∧
-      ∀ v, LemD.psi p x₁ v = w → ¬ LemD.InD (ZMod p) n v
 
 end U
 end PadicSections

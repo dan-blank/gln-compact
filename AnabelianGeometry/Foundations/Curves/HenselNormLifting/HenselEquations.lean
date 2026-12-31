@@ -1,5 +1,4 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.HenselNormLifting.CountStatementEqualDegree
 import AnabelianGeometry.Foundations.Curves.HenselNormLifting.HasseDerivatives
 import AnabelianGeometry.Foundations.Valuations.MultivariateHensel.Main
 

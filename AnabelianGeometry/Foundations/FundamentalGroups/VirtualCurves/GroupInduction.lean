@@ -63,15 +63,6 @@ def vcOver (V : VirtualCurveGroupData l) (e0 d : V.DD) (alp : (V.full d).D.E ≃
       (generatorClosedSubgroup (V.full d).D (some (Fin.cast (V.hr d).symm i))).map alp.toMulEquiv.toMonoidHom =
         (generatorClosedSubgroup (V.full e0).D (some (Fin.cast (V.hr e0).symm i))).map (MulAut.conj w).toMonoidHom
 
-def vcAgree (V : VirtualCurveGroupData l) (e0 : V.DD) (j : ℕ) : Prop :=
-  ∀ d : V.DD, ∃ alp : (V.full d).D.E ≃ₜ* (V.full e0).D.E, vcOver V e0 d alp ∧
-    (∃ z ∈ generatorClosedSubgroup (V.full e0).D none,
-      (Subgroup.zpowers z).topologicalClosure = generatorClosedSubgroup (V.full e0).D none ∧
-      alp (V.full d).D.de * z⁻¹ ∈ closedCommutatorFiltration (V.full e0).D 2) ∧
-    ∀ g : DatumQuotientGroup (V.full d).D, ∃ w ∈ sdJ (V.full e0).D, ∀ x : (V.full d).D.E,
-      alp ((V.full d).rho g 0 x) *
-        (w * (V.full e0).rho (markingTransitionEquiv V e0 d g) 0 (alp x) * w⁻¹)⁻¹ ∈ closedCommutatorFiltration (V.full e0).D (j + 1)
-
 def vcGOut (V : VirtualCurveGroupData l) (e0 : V.DD) : Prop :=
   ∃ (E' : Type) (_ : Group E') (_ : TopologicalSpace E') (_ : IsTopologicalGroup E')
     (_ : CompactSpace E') (_ : TotallyDisconnectedSpace E') (π' π'' : E' →* V.E)
@@ -91,25 +82,6 @@ def vcGOut (V : VirtualCurveGroupData l) (e0 : V.DD) : Prop :=
       (generatorClosedSubgroup (V.full d).D none).map alp.toMulEquiv.toMonoidHom = generatorClosedSubgroup (V.full e0).D none ∧
       ∃ e' : E', π' e' = V.dE d ∧ π'' e' = V.dE d ∧ ∀ x : (V.full e0).D.E,
         (iF (alp ((V.full d).rho 1 1 (alp.symm x))) : E') = e' * (iF x : E') * e'⁻¹
-
-structure VcLeaves (V : VirtualCurveGroupData l) (e0 : V.DD) : Prop where
-  base : l.Prime → 1 ≤ V.n → vcAgree V e0 1
-  step : l.Prime → 1 ≤ V.n → ∀ j, 1 ≤ j → vcAgree V e0 j → vcAgree V e0 (j + 1)
-  out : l.Prime → 1 ≤ V.n → (∀ j, 1 ≤ j → vcAgree V e0 j) → vcGOut V e0
-
-theorem vcAgree_all {V : VirtualCurveGroupData l} {e0 : V.DD} (L : VcLeaves V e0) (hl : l.Prime) (hn : 1 ≤ V.n) :
-    ∀ j, 1 ≤ j → vcAgree V e0 j := by
-  intro j hj
-  induction j with
-  | zero => omega
-  | succ k ih =>
-    rcases Nat.eq_zero_or_pos k with h0 | hpos
-    · subst h0; exact L.base hl hn
-    · exact L.step hl hn k hpos (ih hpos)
-
-theorem virtualCurve_group_induction {V : VirtualCurveGroupData l} {e0 : V.DD} (L : VcLeaves V e0) (hl : l.Prime) (hn : 1 ≤ V.n) :
-    vcGOut V e0 :=
-  L.out hl hn (vcAgree_all L hl hn)
 
 end G
 end PadicSections

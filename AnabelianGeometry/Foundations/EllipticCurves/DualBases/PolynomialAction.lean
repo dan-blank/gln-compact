@@ -56,8 +56,6 @@ theorem mu_add₃ (U : TiltedModelCover X Y) (z w : S.Z) (n : ℕ) : U.mu (z + w
 def muAddMonoidHom (U : TiltedModelCover X Y) (n : ℕ) : S.Z →+ (∀ i, Pic B (U.L i)) :=
   AddMonoidHom.mk' (fun z => U.mu z n) (fun z w => mu_add₃ U z w n)
 
-theorem muAddMonoidHom_apply (U : TiltedModelCover X Y) (n : ℕ) (z : S.Z) : muAddMonoidHom U n z = U.mu z n := rfl
-
 theorem mu_aeval_eq_aeval_push (U : TiltedModelCover X Y) (i : Fin M.n) (s : ConstantPreservingAut₃ B (U.L i))
     (hπ : ∀ w n, U.mu (S.V.π w) n i = Pic.push s (U.mu w n i)) (c : Polynomial ℤ) (w : S.Z) (n : ℕ) :
     U.mu (Polynomial.aeval (S.V.π.toLinearMap.toAddMonoidHom.toIntLinearMap : Module.End ℤ S.Z) c w) n i =

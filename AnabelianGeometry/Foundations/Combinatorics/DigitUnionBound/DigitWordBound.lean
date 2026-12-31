@@ -39,22 +39,6 @@ variable (hL : wep.length ≤ i.factorial) (hB : blk.length ≤ i.factorial)
       (arc i.factorial ta blk.length))
 include hL hB hjj hjb
 
-theorem digitWord_wep_eq_prj (j : Fin X.J) (x : ℕ) (hx : x < wep.length) :
-    dW X wep blk i ta h ((i.factorial - (X.la j i.factorial).val + x) % i.factorial) =
-      prj j (wep.get ⟨x, hx⟩) :=
-  digitWord_of_prescribedValue_some X wep blk i ta h _ _ (prescribedValue_arcsOf_wep X wep blk _ ta (Nat.factorial_pos i) hL hB hjj hjb j x hx)
-
-theorem digitWord_block_eq (x : ℕ) (hx : x < blk.length) :
-    dW X wep blk i ta h ((ta + x) % i.factorial) = blk.get ⟨x, hx⟩ :=
-  digitWord_of_prescribedValue_some X wep blk i ta h _ _ (prescribedValue_arcsOf_block X wep blk _ ta (Nat.factorial_pos i) hL hB hjj hjb x hx)
-
-omit hL hB hjj hjb in
-theorem digitWord_inBackground (y : ℕ) (hy : y < i.factorial)
-    (h1 : ∀ j, y ∉ arc i.factorial (i.factorial - (X.la j i.factorial).val) wep.length)
-    (h2 : y ∉ arc i.factorial ta blk.length) : InBackground (qq X) (dW X wep blk i ta h y) := by
-  rw [digitWord_of_prescribedValue_none X wep blk i ta h y (prescribedValue_eq_none_of_notMem_arc X wep blk _ ta (Nat.factorial_pos i) y hy h1 h2)]
-  exact bgF_inBackground (h _).2
-
 end
 
 theorem digitWord_lt_base (X : Src K) (wep : List (Idx X.J X.t → ℕ)) (blk : List (Fin 3 → ℕ)) (i ta : ℕ)

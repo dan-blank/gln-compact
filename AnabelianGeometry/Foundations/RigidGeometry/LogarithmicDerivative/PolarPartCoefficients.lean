@@ -33,9 +33,6 @@ theorem b_projection_mem_B (C : PolarGapLaurentChart D S K) (x : K) : C.b x ∈ 
 theorem a_projection_mem_A (C : PolarGapLaurentChart D S K) (x : K) : C.a x ∈ C.A :=
   ((C.sp (C.a x)).2.2.2.1).mpr ((C.sp x).2.2.2.2.2.1)
 
-theorem polar_coeff_add {f g : LaurentCoefficientFamily r S} (p : PolarIndex r) : po (f + g) p = po f p + po g p := rfl
-theorem polar_coeff_sub {f g : LaurentCoefficientFamily r S} (p : PolarIndex r) : po (f - g) p = po f p - po g p := rfl
-
 theorem polar_coeff_h_mem_subring (C : PolarGapLaurentChart D S K) (T : Subring S) (hT : IsClosed (T : Set S)) (hι : ∀ c, C.ι c ∈ T)
     (x : K) (hx : ∀ j i, C.co x j i ∈ T) (γ : PolarIndex r) : po (C.co (C.h x)) γ ∈ T := by
   have hΓ := (((C.ft (C.h x)).2.2.2).mp (h_projection_idem C x)).2

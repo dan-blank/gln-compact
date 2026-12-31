@@ -20,15 +20,6 @@ theorem coordsIn_some_iff {a : K} {S : Set L} {x y : L} (h : (LegendreAffineCurv
 theorem coordsIn_zero {a : K} {S : Set L} : HasCoordsIn₂ S (0 : PtL a L) := by
   rintro x y ⟨h, e⟩; exact absurd e.symm (Point.some_ne_zero h)
 
-theorem coordsIn_neg {a : K} (S : IntermediateField K L) (P : PtL a L) (hP : HasCoordsIn₂ (S : Set L) P) : HasCoordsIn₂ (S : Set L) (-P) := by
-  by_cases h0 : P = 0
-  · subst h0; rw [neg_zero]; exact coordsIn_zero
-  obtain ⟨x, y, h, rfl⟩ := PadicSections.G.LegendreReduction.ex_some P h0
-  rw [Point.neg_some, coordsIn_some_iff]
-  obtain ⟨hx, hy⟩ := (coordsIn_some_iff h).mp hP
-  rw [PadicSections.G.LegendreNegation.negY_eq]
-  exact ⟨hx, neg_mem hy⟩
-
 theorem coordsIn_add {a : K} (S : IntermediateField K L) (P1 P2 : PtL a L) (h1 : HasCoordsIn₂ (S : Set L) P1)
     (h2 : HasCoordsIn₂ (S : Set L) P2) : HasCoordsIn₂ (S : Set L) (P1 + P2) := by
   by_cases e1 : P1 = 0

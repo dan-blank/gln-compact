@@ -59,54 +59,6 @@ variable (p : ℕ) [Fact p.Prime]
 
 local notation "res" => IsLocalRing.residue (OO p)
 
-theorem eq_of_pow_eq_one_of_residue_eq {N : ℕ} (hN : (N : TeichmullerResidueField p) ≠ 0) {a b : OO p} (ha : a ^ N = 1) (hb : b ^ N = 1)
-    (h : res a = res b) : a = b := by
-  have hN0 : N ≠ 0 := by rintro rfl; exact hN Nat.cast_zero
-  by_contra hne
-  set η := b * a ^ (N - 1) with hη
-  have haa : a ^ (N - 1) * a = 1 := by rw [pow_sub_one_mul hN0, ha]
-  have hηN : η ^ N = 1 := by
-    rw [hη, mul_pow, ← pow_mul, mul_comm (N - 1) N, pow_mul, ha, one_pow, hb, one_mul]
-  have hη1 : η ≠ 1 := by
-    intro h1
-    apply hne
-    calc a = a * (b * a ^ (N - 1)) := by rw [← hη, h1, mul_one]
-      _ = b * (a ^ (N - 1) * a) := by ring
-      _ = b := by rw [haa, mul_one]
-  have hs : (∑ i ∈ Finset.range N, η ^ i) = 0 := by
-    have := geom_sum_mul η N
-    rw [hηN, sub_self] at this
-    exact (mul_eq_zero.1 this).resolve_right (sub_ne_zero.2 hη1)
-  have hr : res η = 1 := by
-    rw [hη, map_mul, map_pow, ← h, ← map_pow, ← map_mul, mul_comm, haa, map_one]
-  have := congrArg res hs
-  rw [map_sum, map_zero] at this
-  simp only [map_pow, hr, one_pow, Finset.sum_const, Finset.card_range, nsmul_eq_mul,
-    mul_one] at this
-  exact hN this
-
-theorem existsO {N : ℕ} (hN : (N : TeichmullerResidueField p) ≠ 0) (y : TeichmullerResidueField p) (hy : y ^ N = 1) :
-    ∃ a : OO p, a ^ N = 1 ∧ res a = y := by
-  have hN0 : N ≠ 0 := by rintro rfl; exact hN Nat.cast_zero
-  have : NeZero N := ⟨hN0⟩
-  obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot (PadicAlgCl p) N
-  have hnorm : ‖ζ‖ ≤ 1 := by
-    have h1 : ‖ζ‖ ^ N = 1 := by rw [← norm_pow, hζ.pow_eq_one, norm_one]
-    rw [(pow_eq_one_iff_of_nonneg (norm_nonneg _) hN0).1 h1]
-  set ζO : OO p := ⟨ζ, (mem_padicIntegers_iff_norm_le_one₇ p ζ).2 hnorm⟩
-  have hζO : IsPrimitiveRoot ζO N :=
-    IsPrimitiveRoot.of_map_of_injective (f := algebraMap (OO p) (PadicAlgCl p)) hζ
-      (FaithfulSMul.algebraMap_injective _ _)
-  have hr : IsPrimitiveRoot (res ζO) N := by
-    refine IsPrimitiveRoot.mk_of_lt _ (Nat.pos_of_ne_zero hN0)
-      (by rw [← map_pow, hζO.pow_eq_one, map_one]) fun l hl0 hlN hl => ?_
-    apply hζO.pow_ne_one_of_pos_of_lt hl0.ne' hlN
-    refine eq_of_pow_eq_one_of_residue_eq p hN (by rw [← pow_mul, mul_comm, pow_mul, hζO.pow_eq_one, one_pow]) (one_pow N) ?_
-    rw [map_pow, hl, map_one]
-  obtain ⟨i, -, hi⟩ := hr.eq_pow_of_pow_eq_one hy
-  exact ⟨ζO ^ i, by rw [← pow_mul, mul_comm, pow_mul, hζO.pow_eq_one, one_pow],
-    by rw [map_pow, hi]⟩
-
 end OmExR
 end G
 end PadicSections

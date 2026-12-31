@@ -68,16 +68,5 @@ theorem discr_tableRatFuncBasis_eq_eval_tableDiscriminant {L FL : Type u} [Field
     tableRatFuncBasis_apply, trace_mul_eq_sum_tablePolyInAdjoinX]
   simp only [map_sum, map_mul, tablePolyInAdjoinX_coe, coe_eval₂RingHom]
 
-theorem tableDiscriminant_ne_zero₂ {L FL : Type u} [Field L] [CharZero L] [Field FL] [Algebra L FL]
-    (t : IntegralClosureTable L FL) : TableDiscriminant t.c ≠ 0 := by
-  intro h
-  have : FiniteDimensional (IntermediateField.adjoin L {t.x}) FL :=
-    Module.Finite.of_basis (TableRatFuncBasis t)
-  have : CharZero (IntermediateField.adjoin L {t.x}) :=
-    charZero_of_injective_algebraMap (algebraMap L (IntermediateField.adjoin L {t.x})).injective
-  apply Algebra.discr_not_zero_of_basis (IntermediateField.adjoin L {t.x}) (TableRatFuncBasis t)
-  apply (algebraMap (IntermediateField.adjoin L {t.x}) FL).injective
-  rw [map_zero, discr_tableRatFuncBasis_eq_eval_tableDiscriminant t, h, eval₂_zero]
-
 end V
 end PadicSections

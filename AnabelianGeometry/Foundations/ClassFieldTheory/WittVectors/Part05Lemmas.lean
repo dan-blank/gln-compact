@@ -1,6 +1,9 @@
 import AnabelianGeometry.Foundations.Statements.ProductFormula.Part08
 import ForMathlib.Compatibility.MemLp
-import AnabelianGeometry.Foundations.Curves.NormDeterminant.ConstantCoefficients
+import AnabelianGeometry.Foundations.Curves.ZeroDivisorDegree.Main
+import AnabelianGeometry.Foundations.Curves.NormDeterminant.LowDegreeIntegrality
+import AnabelianGeometry.Foundations.Curves.NormDeterminant.PositiveOrder
+import AnabelianGeometry.Foundations.Curves.FunctionFieldTower.PlaceRestriction
 noncomputable section
 open Classical Polynomial
 namespace PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory

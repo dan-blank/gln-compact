@@ -31,18 +31,6 @@ theorem valuation_algebraMap_lt_one_iff₂ {P : ValuationSubring F} {Q : Valuati
   have : a⁻¹ ∈ P ↔ algebraMap F F' a⁻¹ ∈ Q := by rw [← hQ]; rfl
   rw [this]
 
-theorem valuation_algebraMap_eq_of_valuation_eq {P : ValuationSubring F} {Q : ValuationSubring F'}
-    (hQ : Q.comap (algebraMap F F') = P) {a b : F} (hb : b ≠ 0)
-    (h : P.valuation a = P.valuation b) :
-    Q.valuation (algebraMap F F' a) = Q.valuation (algebraMap F F' b) := by
-  have hv : P.valuation b ≠ 0 := (Valuation.ne_zero_iff _).2 hb
-  have h1 : P.valuation (a / b) = 1 := by rw [map_div₀, h, div_self hv]
-  have h2 := valuation_algebraMap_eq_one_of_comap_eq hQ h1
-  have hQb : Q.valuation (algebraMap F F' b) ≠ 0 :=
-    (Valuation.ne_zero_iff _).2 ((_root_.map_ne_zero _).2 hb)
-  rw [map_div₀, map_div₀] at h2
-  exact (div_eq_one_iff_eq hQb).1 h2
-
 theorem exists_eq_aeval_of_adjoin_eq_top {θ : F'} (hθ : IsIntegral F θ)
     (htop : IntermediateField.adjoin F ({θ} : Set F') = ⊤) :
     ∀ x : F', ∃ q : F[X], x = aeval θ q := by

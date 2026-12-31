@@ -54,8 +54,6 @@ theorem pairListValue_mul (l m : List (A × T)) :
     simp only [PairListMul, List.flatMap_cons, pairListValue_append, pairListValue_cons] at ih ⊢
     rw [pairListValue_smul, ih]; ring
 
-theorem pairListValue_one : PairListValue iA iT [(1, 1)] = 1 := by simp
-
 theorem pairListValue_map (si : A →+* A) (h : T →+* T) (l : List (A × T)) :
     PairListValue iA iT (l.map fun p => (si p.1, h p.2)) = PairListValue (iA.comp si) (iT.comp h) l := by
   simp [PairListValue, Function.comp_def]

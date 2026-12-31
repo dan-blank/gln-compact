@@ -32,20 +32,6 @@ def snocObject {F : Fam} (o : MarkedFamilyMember F) (x : HPlace F.k (F.L o.i)) (
     · simp only [Fin.snoc_last]; exact hx.2 c
     · intro a; simp only [Fin.snoc_castSucc]; exact o.off a c
 
-def UltralimitUncountable : Prop :=
-  ∀ (F : Fam), PrimeCharFamilyHypotheses F → ∀ (U : Ultrafilter ℕ), (U : Filter ℕ) ≤ Filter.cofinite →
-    ∀ (ix : ℕ → F.I) (D : GeneralUltralimitData F U ix) (X : ∀ i, Set (HPlace F.k (F.L (ix i)))),
-      (∀ i, ((i + 1 : ℕ) : ℕ∞) ≤ (X i).encard) →
-      ¬ (D.pl '' {x | ∀ i, x i ∈ X i}).Countable
-
-def NewPointsIsomorphicLimits : Prop :=
-  ∀ (F : Fam), PrimeCharFamilyHypotheses F → ∀ (U : Ultrafilter ℕ), (U : Filter ℕ) ≤ Filter.cofinite →
-    ∀ (n : ℕ) (o : ℕ → MarkedFamilyMember F), (∀ i, (o i).s = n) → ∀ D : GeneralUltralimitData F U (fun i => (o i).i),
-    ∃ C : Set (HPlace (UP U (kS F)) D.Sf), C.Countable ∧
-      ∀ (x y : ∀ i, HPlace F.k (F.L (o i).i)) (hx : ∀ i, New (o i) (x i)) (hy : ∀ i, New (o i) (y i)),
-        D.pl x ∉ C → D.pl y ∉ C →
-        GeneralUltralimitsIsomorphic F U (fun i => snocObject (o i) (x i) (hx i)) (fun i => snocObject (o i) (y i) (hy i))
-
 end NewPointExtension
 end G
 end PadicSections

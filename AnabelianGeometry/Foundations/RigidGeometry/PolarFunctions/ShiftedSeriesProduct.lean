@@ -15,11 +15,6 @@ theorem pi_single_place_difference_apply {B : Type} [Field B] {n : ℕ} {Lt : Fi
     simp only [Pi.single_eq_same, Finsupp.coe_sub, Pi.sub_apply, Finsupp.single_apply, dite_true]
   · rw [dif_neg h, Pi.single_eq_of_ne' h]; rfl
 
-theorem cast_eq_iff {B : Type} [Field B] {n : ℕ} {Lt : Fin n → Type} [∀ i, Field (Lt i)] [∀ i, Algebra B (Lt i)] {a c d : Fin n}
-    (h1 : a = c) (h2 : d = c) (x : HPlace B (Lt a)) (y : HPlace B (Lt d)) :
-    ((h1 ▸ x : HPlace B (Lt c)) = h2 ▸ y) ↔ ((h1.trans h2.symm) ▸ x : HPlace B (Lt d)) = y := by
-  subst h1; subst h2; rfl
-
 theorem lin_eq {B : Type} [NormedField B] (z : B) : BoundedSeriesCancellation.lin z = PowerSeries.X - PowerSeries.C z := by
   simp [BoundedSeriesCancellation.lin, PowerSeries.algebraMap_eq]
 

@@ -18,9 +18,6 @@ def CoefficientwiseClassMap : C.toCe.Q →+ C.toCe.Q :=
     · exact Or.inl (coefficientwiseRingHom_mem_A φ q C hc hn hι h)
     · exact Or.inr (coefficientwiseRingHom_mem_B φ q C hc hn h))
 
-omit hq hι in
-theorem isUnit_coefficientwiseRingHom {u : K} (hu : IsUnit u) : IsUnit (CoefficientwiseRingHom φ q C hc hn u) := hu.map _
-
 theorem coefficientwiseClassMap_cl {u : K} (hu : IsUnit u) :
     CoefficientwiseClassMap φ q C hc hn hq hι (C.toCe.cl u) = C.toCe.cl (CoefficientwiseRingHom φ q C hc hn u) := by
   unfold Ce.cl

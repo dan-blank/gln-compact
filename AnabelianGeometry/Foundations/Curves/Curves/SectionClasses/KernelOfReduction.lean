@@ -58,25 +58,6 @@ theorem S4Nrm4_inf {g : ℕ} (hd : fO.natDegree ≤ 2 * g + 2)
 
 variable {Fb : Type u} [Field Fb] [Algebra (IsLocalRing.ResidueField O) Fb]
 
-theorem S4Nrm4_red [IsAlgClosed Om] (hEx : CurvePointHasPlace.{u}) {g : ℕ}
-    (C : KCurve Om F (fO.map (algebraMap O Om)))
-    (Cb : KCurve (IsLocalRing.ResidueField O) Fb (fO.map (IsLocalRing.residue O)))
-    (red : B.Pic Om F →+ B.Pic (IsLocalRing.ResidueField O) Fb) (hG : HasHyperellipticGoodReduction O fO g)
-    (hR : KIsRed C Cb g red) (P R : B.HPlace Om F) (e : Om) (h : IsCoordinateDifference O C g P R e) :
-    red (DivisorClass₂ (Finsupp.single P 1)) = red (DivisorClass₂ (Finsupp.single R 1)) := by
-  have := isAlgClosed_residueField_valuationSubring₇ O
-  have hS := reduced_curve_smooth hG
-  have hE := hEx _ Fb _ g Cb hS
-  rcases h with ⟨a, b, a', b', hP, hQ, hra, hrb, -⟩ | ⟨u, w, u', w', hP, hQ, hu, hu', hw, -⟩
-  · have hon := congrArg (IsLocalRing.residue O) (S4Nrm4_on C P a b hP)
-    rw [map_pow, ← eval₂_at_apply, ← eval_map] at hon
-    obtain ⟨W, hW⟩ := hE.1 _ _ hon
-    rw [hR P W (Or.inl ⟨a, b, hP, hW⟩), hR R W (Or.inl ⟨a', b', hQ, by rwa [← hra, ← hrb]⟩)]
-  · have hon := S4Nrm4_inf hG.2.2.1 C P u w hP hu
-    obtain ⟨W, hW⟩ := hE.2 _ hon
-    rw [hR P W (Or.inr ⟨u, w, hP, by rwa [hu]⟩),
-      hR R W (Or.inr ⟨u', w', hQ, by rwa [hu', ← hw]⟩)]
-
 end K
 end PadicSections
 

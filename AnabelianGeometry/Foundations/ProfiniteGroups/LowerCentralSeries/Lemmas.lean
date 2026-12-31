@@ -172,10 +172,6 @@ theorem conjugatorFamily_unique {ι : Type} {x : ι → G} {i0 : ι} [T2Space G]
     · exact hm m hm'
   exact inv_mul_eq_one.mp hz1
 
-theorem existsConjugatorAtDepth_of_inner {ι : Type} {x : ι → G} {i0 : ι} {j : ℕ} {de : G ≃ₜ* G} {g : G}
-    (hg : ∀ y, de y = g * y * g⁻¹) : ExistsConjugatorAtDepth x i0 j de :=
-  ⟨fun _ => g, fun i => hg (x i), fun i => by rw [mul_inv_cancel]; exact (ClosedLowerCentralTerm G j).one_mem⟩
-
 theorem conjugatorFamily_trans {ι : Type} {x : ι → G} {i0 : ι} {j : ℕ} {de de' : G ≃ₜ* G} {f f' : ι → G}
     (h : ConjugatorsAgreeModCentralTerm x i0 j de f) (h' : ConjugatorsAgreeModCentralTerm x i0 j de' f') :
     ConjugatorsAgreeModCentralTerm x i0 j (de'.trans de) (fun i => de (f' i) * f i) := by
@@ -189,20 +185,6 @@ theorem conjugatorFamily_trans {ι : Type} {x : ι → G} {i0 : ι} {j : ℕ} {d
     convert this using 1
     show _ = de (f' i * (f' i0)⁻¹) * (de (f' i0) * (f i * (f i0)⁻¹) * (de (f' i0))⁻¹)
     rw [map_mul, map_inv]; group
-
-theorem conjugatorFamily_symm {ι : Type} {x : ι → G} {i0 : ι} {j : ℕ} {de : G ≃ₜ* G} {f : ι → G}
-    (h : ConjugatorsAgreeModCentralTerm x i0 j de f) : ConjugatorsAgreeModCentralTerm x i0 j de.symm (fun i => de.symm (f i)⁻¹) := by
-  refine ⟨fun i => ?_, fun i => ?_⟩
-  · apply de.injective
-    rw [ContinuousMulEquiv.apply_symm_apply, map_mul, map_mul, map_inv,
-      ContinuousMulEquiv.apply_symm_apply, h.1 i]; group
-  · have ha : ((f i0)⁻¹ * (f i * (f i0)⁻¹) * f i0)⁻¹ ∈ ClosedLowerCentralTerm G j := by
-      have := (closedLowerCentralSeries_normal (G := G) j).conj_mem _ (h.2 i) (f i0)⁻¹
-      rw [inv_inv] at this; exact (ClosedLowerCentralTerm G j).inv_mem this
-    have := map_mem_closedLowerCentralSeries de.symm.toMulEquiv.toMonoidHom (continuous_toMonoidHom_continuousMulEquiv de.symm) j ha
-    convert this using 1
-    show _ = de.symm (((f i0)⁻¹ * (f i * (f i0)⁻¹) * f i0)⁻¹)
-    rw [← map_inv, ← map_mul]; congr 1; group
 
 theorem conjugatorClass_mul_mem_lowerCentral_succ {ι : Type} {x : ι → G} {i0 : ι} (hG : Gen x) {j : ℕ} (hj : 1 ≤ j)
     {de de' : G ≃ₜ* G} {f f' : ι → G} (h : ConjugatorsAgreeModCentralTerm x i0 j de f) (h' : ConjugatorsAgreeModCentralTerm x i0 j de' f') (i : ι) :
@@ -219,70 +201,7 @@ theorem conjugatorClass_mul_mem_lowerCentral_succ {ι : Type} {x : ι → G} {i0
   convert hw using 1
   group
 
-theorem existsConjugatorAtDepth_two_iff {ι : Type} {x : ι → G} {i0 : ι} [T2Space G] (hCe : Ce x) {de : G ≃ₜ* G}
-    {f : ι → G} (h : ConjugatorsAgreeModCentralTerm x i0 1 de f) :
-    ExistsConjugatorAtDepth x i0 2 de ↔ ∃ w : G, ∀ m, ∃ y ∈ ClosedLowerCentralTerm G 2, ∃ z ∈ ZpowersClosure x m, f m = w * y * z := by
-  constructor
-  · rintro ⟨f', h'⟩
-    refine ⟨f' i0, fun m => ⟨(f' i0)⁻¹ * f' m, ?_, ((f m)⁻¹ * f' m)⁻¹,
-      (ZpowersClosure x m).inv_mem (hCe m (inv_mul_mem_centralizer_of_conj_eq ((h.1 m).symm.trans (h'.1 m)))), by group⟩⟩
-    have := (closedLowerCentralSeries_normal (G := G) 2).conj_mem _ (h'.2 m) (f' i0)⁻¹
-    convert this using 1; group
-  · rintro ⟨w, hw⟩
-    choose y hy z hz hf using hw
-    refine ⟨fun m => w * y m, fun m => ?_, fun m => ?_⟩
-    · rw [h.1 m, hf m]
-      have hc := commute_of_mem_zpowersClosure (hz m)
-      calc w * y m * z m * x m * (w * y m * z m)⁻¹
-          = w * y m * (z m * x m) * (z m)⁻¹ * (w * y m)⁻¹ := by group
-        _ = w * y m * (x m * z m) * (z m)⁻¹ * (w * y m)⁻¹ := by rw [hc]
-        _ = w * y m * x m * (w * y m)⁻¹ := by group
-    · have := (closedLowerCentralSeries_normal (G := G) 2).conj_mem _
-        ((ClosedLowerCentralTerm G 2).mul_mem (hy m) ((ClosedLowerCentralTerm G 2).inv_mem (hy i0))) w
-      convert this using 1; group
-
 end Help
-
-theorem conjugatorClassMultiplicative_holds : ConjugatorClassMultiplicative := by
-  intro G _ _ _ _ ι x i0 hG hCe hAb hne
-  refine ⟨fun j hj de f f' h h' => conjugatorFamily_unique hCe hAb hne hj h h',
-    fun j _ de g hg => existsConjugatorAtDepth_of_inner hg,
-    fun j _ de de' ⟨f, h⟩ ⟨f', h'⟩ => ⟨_, conjugatorFamily_trans h h'⟩,
-    fun j _ de ⟨f, h⟩ => ⟨_, conjugatorFamily_symm h⟩,
-    fun j hj de de' f f' h h' => ⟨conjugatorFamily_trans h h', fun i => conjugatorClass_mul_mem_lowerCentral_succ hG (by omega) h h' i⟩,
-    fun j hj de f h => ⟨fun ⟨f', h'⟩ => ?_, fun hf => ⟨f, h.1, hf⟩⟩,
-    fun de f h => existsConjugatorAtDepth_two_iff hCe h⟩
-  have := conjugatorFamily_unique hCe hAb hne hj h ⟨h'.1, fun i => closedLowerCentralSeries_antitone (by omega) (h'.2 i)⟩
-  subst this; exact h'.2
-
-theorem filtrationIntersectionInner_holds : FiltrationIntersectionInner := by
-  intro G _ _ _ _ ι x i0 hG hCe hAb hSep hne de hO
-  obtain ⟨f, hf⟩ := hO 2 le_rfl
-  have hall : ∀ i j, f i * (f i0)⁻¹ ∈ ClosedLowerCentralTerm G j := by
-    intro i j
-    rcases Nat.lt_or_ge j 2 with hj | hj
-    · exact closedLowerCentralSeries_antitone (show j ≤ 1 by omega) (mem_closedLowerCentralSeries_one _)
-    · obtain ⟨f', hf'⟩ := hO j hj
-      have := conjugatorFamily_unique hCe hAb hne le_rfl hf ⟨hf'.1, fun i => closedLowerCentralSeries_antitone hj (hf'.2 i)⟩
-      subst this; exact hf'.2 i
-  have hfe : ∀ i, f i = f i0 := fun i => mul_inv_eq_one.mp (hSep _ (hall i))
-  refine ⟨f i0, fun y => ?_⟩
-  have hcl : IsClosed ((⊥ : Subgroup G) : Set G) := by
-    rw [Subgroup.coe_bot]; exact isClosed_singleton
-  have := mul_inv_mem_of_agree_on_generators hG (⊥ : Subgroup G) hcl de.toMulEquiv.toMonoidHom
-    (MulAut.conj (f i0)).toMonoidHom (continuous_toMonoidHom_continuousMulEquiv de) (continuous_mulAut_conj_toMonoidHom₃ _) (fun i => by
-      show de (x i) * (f i0 * x i * (f i0)⁻¹)⁻¹ ∈ (⊥ : Subgroup G)
-      rw [hf.1 i, hfe i, mul_inv_cancel]; exact Subgroup.one_mem _) y
-  rw [Subgroup.mem_bot, mul_inv_eq_one] at this
-  exact this
-
-theorem apply_mul_inv_mem_lowerCentral_succ_of_base_eq_one : ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] (ι : Type)
-    (x : ι → G) (i0 : ι), Gen x →
-    ∀ j, 1 ≤ j → ∀ (de : G ≃ₜ* G) (f : ι → G), ConjugatorsAgreeModCentralTerm x i0 j de f → f i0 = 1 →
-      ∀ y : G, de y * y⁻¹ ∈ ClosedLowerCentralTerm G (j + 1) := by
-  intro G _ _ _ ι x i0 hG j hj de f h h1 y
-  have := congr_conj_base_conjugator_mod_lowerCentral_succ hG hj h y
-  rw [h1] at this; simpa using this
 
 end NrLE
 end G

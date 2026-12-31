@@ -18,11 +18,6 @@ theorem ultrametric_norm_sub_le_max₁₅ (a b : 𝕂) : ‖a - b‖ ≤ max ‖
 
 theorem norm_natCast_le_one_nonarch (n : ℕ) : ‖(n : 𝕂)‖ ≤ 1 := IsUltrametricDist.norm_natCast_le_one 𝕂 n
 
-theorem norm_p_lt : ‖(p : 𝕂)‖ < 1 := by
-  have h : (p : 𝕂) = algebraMap ℚ_[p] 𝕂 (p : ℚ_[p]) := (map_natCast _ _).symm
-  rw [h, norm_algebraMap']
-  exact Padic.norm_p_lt_one
-
 theorem norm_p_pos : 0 < ‖(p : 𝕂)‖ := by
   rw [norm_pos_iff]; exact_mod_cast (Fact.out : p.Prime).ne_zero
 
@@ -75,33 +70,6 @@ theorem norm_add_pow_prime_pow_sub_le {x y : 𝕂} (hx : ‖x‖ ≤ 1) (hy : �
         calc ‖(p : 𝕂)‖ * ‖y ^ p ^ r‖ ≤ ‖(p : 𝕂)‖ * 1 := mul_le_mul_of_nonneg_left hb (norm_nonneg _)
           _ = _ := mul_one _)
 
-theorem pow_p_step {a b : 𝕂} (ha : ‖a‖ ≤ 1) (hb : ‖b‖ ≤ 1) {j : ℕ} (hj : 1 ≤ j)
-    (h : ‖a - b‖ ≤ ‖(p : 𝕂)‖ ^ j) : ‖a ^ p - b ^ p‖ ≤ ‖(p : 𝕂)‖ ^ (j + 1) := by
-  have hp2 : 2 ≤ p := (Fact.out : p.Prime).two_le
-  set d := a - b with hd
-  have hdn : ‖d‖ ≤ 1 := (ultrametric_norm_sub_le_max₁₅ a b).trans (max_le ha hb)
-  have hba : b + d = a := by rw [hd]; ring
-  have e : a ^ p - b ^ p = ((b + d) ^ p - b ^ p - d ^ p) + d ^ p := by rw [hba]; ring
-  rw [e]
-  have hp1 : ‖(p : 𝕂)‖ ≤ 1 := le_of_lt norm_p_lt
-  refine (ultrametric_norm_add_le_max₄ _ _).trans (max_le ?_ ?_)
-  · refine (add_pow_p' hb hdn).trans ?_
-    rw [pow_succ']
-    exact mul_le_mul_of_nonneg_left h (norm_nonneg _)
-  · rw [norm_pow]
-    calc ‖d‖ ^ p ≤ (‖(p : 𝕂)‖ ^ j) ^ p := pow_le_pow_left₀ (norm_nonneg _) h p
-      _ = ‖(p : 𝕂)‖ ^ (j * p) := (pow_mul _ _ _).symm
-      _ ≤ _ := pow_le_pow_of_le_one (norm_nonneg _) hp1 (by nlinarith)
-
-theorem norm_pow_prime_pow_sub_le₅ {a b : 𝕂} (ha : ‖a‖ ≤ 1) (hb : ‖b‖ ≤ 1) {j : ℕ} (hj : 1 ≤ j)
-    (h : ‖a - b‖ ≤ ‖(p : 𝕂)‖ ^ j) (r : ℕ) : ‖a ^ (p ^ r) - b ^ (p ^ r)‖ ≤ ‖(p : 𝕂)‖ ^ (j + r) := by
-  induction r with
-  | zero => simpa using h
-  | succ r ih =>
-    rw [pow_succ, pow_mul, pow_mul, ← add_assoc]
-    exact pow_p_step (by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) ha)
-      (by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) hb) (by omega) ih
-
 theorem upgrade {α β : 𝕂} (hα : ‖α‖ ≤ 1) (hβ : ‖β‖ ≤ 1) {r : ℕ} (hr : 1 ≤ r)
     (hαQ : α ^ (p ^ r) = α) (hβQ : ‖β ^ (p ^ r) - β‖ ≤ ‖(p : 𝕂)‖) (hlt : ‖β - α‖ < 1) :
     ‖β - α‖ ≤ ‖(p : 𝕂)‖ := by
@@ -125,18 +93,6 @@ theorem upgrade {α β : 𝕂} (hα : ‖α‖ ≤ 1) (hβ : ‖β‖ ≤ 1) {r 
   rcases le_max_iff.mp this with h | h
   · linarith
   · linarith
-
-theorem mul_congr {a a' b b' : 𝕂} (ha : ‖a‖ ≤ 1) (hb' : ‖b'‖ ≤ 1) {ε : ℝ}
-    (h1 : ‖a - b‖ ≤ ε) (h2 : ‖a' - b'‖ ≤ ε) : ‖a * a' - b * b'‖ ≤ ε := by
-  have e : a * a' - b * b' = a * (a' - b') + (a - b) * b' := by ring
-  rw [e]
-  refine (ultrametric_norm_add_le_max₄ _ _).trans (max_le ?_ ?_)
-  · rw [norm_mul]
-    calc ‖a‖ * ‖a' - b'‖ ≤ 1 * ε := mul_le_mul ha h2 (norm_nonneg _) zero_le_one
-      _ = ε := one_mul _
-  · rw [norm_mul]
-    calc ‖a - b‖ * ‖b'‖ ≤ ε * 1 := mul_le_mul h1 hb' (norm_nonneg _) ((norm_nonneg _).trans h1)
-      _ = ε := mul_one _
 
 end PadicNormCongruence
 end Hzk

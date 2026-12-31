@@ -1,5 +1,5 @@
-import AnabelianGeometry.Foundations.MagnusExpansion.RankTwoFiltrationStatements
-import AnabelianGeometry.Foundations.MagnusExpansion.TruncatedRingFinite
+import AnabelianGeometry.Foundations.MagnusExpansion.RankTwoAdaptedLetters
+import AnabelianGeometry.Foundations.MagnusExpansion.TruncationKernel
 
 namespace PadicSections
 namespace MagnusFiltration
@@ -95,22 +95,9 @@ theorem eq_zero {p g w n j : ℕ} [Fact p.Prime] (h : n ≤ j) {x : SurfaceWordR
     (trunc_thm p (SL g) _ n P 0).2 (by rw [sub_zero]; exact J_anti _ _ h P hP)
   rw [← tau_mk, h0, map_zero, map_zero]
 
-theorem finite (p : ℕ) [Fact p.Prime] (g w n : ℕ) (hw : 1 ≤ w) : Finite (SurfaceWordRing p g w n) := by
-  have := ExistFin.finite p (fun _ : SL g => w) (fun _ => hw) n
-  refine Finite.of_surjective (tau p g w n) ?_
-  intro y
-  obtain ⟨P, rfl⟩ := RingQuot.mkRingHom_surjective (SurfaceTruncRel p g w n) y
-  exact ⟨_, tau_mk p g w n P⟩
-
 theorem truncatedInvOneAdd_mul {A : Type} [Ring A] (n : ℕ) (a : A) (h : a ^ n = 0) :
     (1 + a) * truncatedInvOneAdd n a = 1 := by
   have := mul_neg_geom_sum (-a) n
-  rw [sub_neg_eq_add, neg_pow, h, mul_zero, sub_zero] at this
-  exact this
-
-theorem mul_truncatedInvOneAdd {A : Type} [Ring A] (n : ℕ) (a : A) (h : a ^ n = 0) :
-    truncatedInvOneAdd n a * (1 + a) = 1 := by
-  have := geom_sum_mul_neg (-a) n
   rw [sub_neg_eq_add, neg_pow, h, mul_zero, sub_zero] at this
   exact this
 

@@ -36,16 +36,5 @@ def DualTraceFormula : Prop :=
       (∀ f : F, A (Submodule.Quotient.mk f) = Submodule.Quotient.mk (H * (s.σ.symm f) ^ (p ^ a))) →
       ((LinearMap.charpoly A).reverse : PowerSeries k) = grdZeta s S H
 
-def DualFrobeniusSurjectivity : Prop :=
-  ∀ g e : ℕ, ∃ q0 : ℕ, ∀ (k F : Type) [Field k] [IsAlgClosed k] [Field F] [Algebra k F]
-    (p a : ℕ), p.Prime → CharP k p → PadicSections.V.IsAlgebraicOverFiniteField k → IsFunField k F → IsGenus k F g →
-    q0 ≤ p ^ a → ∀ C : Set (HPlace k F), C.Finite → C.Nonempty →
-    ∀ D S : HDiv k F, (∀ V, S V = 0 ∨ S V = 1) → S ≠ 0 → (∀ V, S V = 0 → D V = 0) →
-      (2 * (g : ℤ) - 2 < (p : ℤ) * D.deg) → 0 < D.deg → D.deg ≤ e → S.deg ≤ e →
-      ∀ T : DualCohomologyQuotient k C D →+ DualCohomologyQuotient k C D,
-        (∀ (c : k) (ξ : DualCohomologyQuotient k C D), T (c • ξ) = (c ^ (p ^ a)) • T ξ) →
-        ∃ h ∈ LSp (((p ^ a - 1 : ℕ) : ℤ) • D - S), ∀ f : F,
-          T (Submodule.Quotient.mk f) = Submodule.Quotient.mk (h * f ^ (p ^ a))
-
 end G
 end PadicSections

@@ -32,8 +32,6 @@ def gaussResidueFun₂ (x : GaussValuationRing u) : RatFunc (IsLocalRing.Residue
 theorem gaussResidueFun_eq_val_of_rep {x : GaussValuationRing u} {f g : Polynomial u} (h : Rep u x f g) : gaussResidueFun₂ u x = val u f g :=
   val_eq u (Classical.choose_spec (Classical.choose_spec ((mem_gaussValuationRing_iff_exists_rep u).1 x.2))) h
 
-theorem mem_of_rep {x : RatFunc F} {f g : Polynomial u} (h : Rep u x f g) : x ∈ GaussValuationRing u := ⟨f, g, h⟩
-
 def rho : GaussValuationRing u →+* RatFunc (IsLocalRing.ResidueField u) where
   toFun := gaussResidueFun₂ u
   map_one' := by
@@ -53,9 +51,6 @@ def rho : GaussValuationRing u →+* RatFunc (IsLocalRing.ResidueField u) where
     unfold val
     rw [div_add_div _ _ (A_ne u h.1) (A_ne u h'.1)]
     simp only [map_add, map_mul]; ring
-
-theorem rho_rep {x : GaussValuationRing u} {f g : Polynomial u} (h : Rep u x f g) : rho u x = val u f g :=
-  gaussResidueFun_eq_val_of_rep u h
 
 end GaussRingResidueMap
 end G

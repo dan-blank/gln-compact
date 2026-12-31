@@ -1,7 +1,8 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Curves.AdeleCorrespondence.PairingIndependence
 import AnabelianGeometry.Foundations.AbelianVarieties.ThetaPullback.UniformizerPowerCoefficients
-import AnabelianGeometry.Foundations.Curves.DiagonalCentre.RationalPoints
+import AnabelianGeometry.Foundations.Curves.DiagonalCentre.LeadingTerms
+import AnabelianGeometry.Foundations.AbelianVarieties.ThetaRestriction.Supports
 import AnabelianGeometry.Foundations.Curves.ConverseTheorem.ZerosAndPoles
 
 noncomputable section

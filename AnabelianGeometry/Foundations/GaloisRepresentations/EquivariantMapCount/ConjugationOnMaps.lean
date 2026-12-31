@@ -18,10 +18,6 @@ def HomConjugationUnit {l : ℕ} [Fact l.Prime] {V W : Type} [AddCommGroup V] [A
 theorem homConjugationUnit_mul {l : ℕ} [Fact l.Prime] {V W : Type} [AddCommGroup V] [AddCommGroup W] [Module ℚ_[l] V] [Module ℚ_[l] W]
     (w w' : (Module.End ℚ_[l] W)ˣ) (u u' : (Module.End ℚ_[l] V)ˣ) : HomConjugationUnit w u * HomConjugationUnit w' u' = HomConjugationUnit (w * w') (u' * u) := by
   ext j v; rfl
-theorem homConjugationUnit_inv {l : ℕ} [Fact l.Prime] {V W : Type} [AddCommGroup V] [AddCommGroup W] [Module ℚ_[l] V] [Module ℚ_[l] W]
-    (w : (Module.End ℚ_[l] W)ˣ) (u : (Module.End ℚ_[l] V)ˣ) : (HomConjugationUnit w u)⁻¹ = HomConjugationUnit w⁻¹ u⁻¹ := by
-  ext j v; rfl
-
 section DaAlg
 variable {l : ℕ} [Fact l.Prime] {V W : Type} [AddCommGroup V] [AddCommGroup W] [Module ℚ_[l] V] [Module ℚ_[l] W]
 def FourConjugations (I₀ I₁ w₂ w₃ : (Module.End ℚ_[l] W)ˣ) (u₂ u₃ : (Module.End ℚ_[l] V)ˣ) (i : Fin 4) : (Module.End ℚ_[l] (V →ₗ[ℚ_[l]] W))ˣ :=

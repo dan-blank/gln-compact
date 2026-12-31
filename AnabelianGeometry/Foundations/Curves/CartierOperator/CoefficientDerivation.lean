@@ -24,11 +24,6 @@ theorem coeffDerivation₂_natCast (k : ℕ) : CoeffDerivation₂ D (k : R[X]) =
   rw [coeff_coeffDerivation₂, ← C_eq_natCast, coeff_C]
   split_ifs <;> simp
 
-theorem coeffDerivation₂_X : CoeffDerivation₂ D (X : R[X]) = 0 := by
-  ext n
-  rw [coeff_coeffDerivation₂, coeff_X]
-  split_ifs <;> simp
-
 theorem derivative_coeffDerivation (f : R[X]) :
     derivative (CoeffDerivation₂ D f) = CoeffDerivation₂ D (derivative f) := by
   ext n

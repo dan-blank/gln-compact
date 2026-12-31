@@ -53,7 +53,5 @@ def InverseGaussModel (M : GaussModel b F) : GaussModel b F :=
            ff := ⟨M.ff.1, fun h => M.ff.2.1 (by simpa using h.inv), M.ff.2.2.1,
              fun U => liesOverGaussPoint_inv_iff.trans (M.ff.2.2.2 U)⟩ }
 
-theorem inverseGaussModel_t (M : GaussModel b F) : (InverseGaussModel M).t = M.t⁻¹ := rfl
-
 end
 end PadicSections.G.LocalCurveModels

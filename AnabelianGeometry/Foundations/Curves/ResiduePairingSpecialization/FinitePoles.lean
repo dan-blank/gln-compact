@@ -12,18 +12,6 @@ namespace PadicSections.G.Mv
 
 open PadicSections.G.ThetaVarieties
 
-def AdmissibilitySpreads : Prop :=
-  ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
-    [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModel →
-  ∀ (E : IntermediateField K Ω), k0 K k Ω ≤ E → ∀ Y : C.Dv, Y ∈ RationallySpannedDivisors C E →
-  ∀ T : Finset C.CurvePlace₂, (∀ V ∈ T, C.IsRationalPointOver (k0 K k Ω) V) →
-  ∀ (s₀ : Sp Ω) (u₀ : ValuationSubring C.F) (rd₀ : u₀ →+* C.F) (rp₀ : C.CurvePlace₂ → C.CurvePlace₂),
-    s₀.IsSpecializationOver (k0 K k Ω) → C.IsCurveReductionAlong (k0 K k Ω) s₀ u₀ rd₀ rp₀ → (∀ x ∈ Y.support, rp₀ x ∉ T) →
-  ∃ S : Finset Ω, (∀ a ∈ S, a ∈ E ∧ a ∈ s₀.w) ∧
-    ∀ (s : Sp Ω) (u : ValuationSubring C.F) (rd : u →+* C.F) (rp : C.CurvePlace₂ → C.CurvePlace₂),
-      s.IsSpecializationOver (k0 K k Ω) → C.IsCurveReductionAlong (k0 K k Ω) s u rd rp → (∀ a ∈ S, a ∈ s.w) →
-      ∀ x ∈ Y.support, rp x ∉ T
-
 def PrincipalDivisorsRational : Prop :=
   ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
     [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModel →

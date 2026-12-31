@@ -26,9 +26,6 @@ def subfieldInTwist (𝒯 : T2 K k) (p : ℕ) [Fact p.Prime] [CharP k p] (Z : In
     change (algebraMap k 𝒯.T) (frobenius k p c) ∈ Z
     exact Z.algebraMap_mem _
 
-theorem mem_twistedSubfield (𝒯 : T2 K k) (p : ℕ) [Fact p.Prime] [CharP k p] (Z : IntermediateField k 𝒯.T)
-    (x : 𝒯.T) : x ∈ subfieldInTwist 𝒯 p Z ↔ x ∈ Z := Iff.rfl
-
 def eZ (𝒯 : T2 K k) (p : ℕ) [Fact p.Prime] [CharP k p] (Z : IntermediateField k 𝒯.T) :
     Z ≃+* subfieldInTwist 𝒯 p Z where
   toFun z := ⟨z.1, z.2⟩

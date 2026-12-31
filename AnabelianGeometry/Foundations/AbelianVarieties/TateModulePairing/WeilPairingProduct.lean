@@ -15,9 +15,6 @@ open PadicSections.G.ThetaVarieties PadicSections.G.ZarhinThetaJacobians Matrix
 
 variable {K Ω : Type} [Field K] [Field Ω] [Algebra K Ω] (T T' : ThetaVarietyData K Ω)
 
-theorem fst_cl (A : (T.prod T').M) : jFst T T' (cl (T.prod T') A) = cl T A.1 := rfl
-theorem snd_cl (A : (T.prod T').M) : jSnd T T' (cl (T.prod T') A) = cl T' A.2 := rfl
-
 theorem fst_inl (a : ThetaQuotientGroup T) : jFst T T' (jInl T T' a) = a := by
   induction a using QuotientAddGroup.induction_on with | H X => rfl
 theorem fst_inr (b : ThetaQuotientGroup T') : jFst T T' (jInr T T' b) = 0 := by

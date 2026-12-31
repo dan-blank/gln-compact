@@ -102,16 +102,6 @@ theorem pull_spec [IsAlgClosed k] (hF : IsFunField k F) (hK : IsFunField k K₁)
 
 end PullbackExistsPrincipal
 
-theorem vPullEx : DivisorPullbackExists₂ := by
-  intro k F _ _ _ p l n hS K₁ _ _ hK z D
-  obtain ⟨hk, -, -, -, -, hF, -⟩ := hS
-  exact ⟨PullbackExistsPrincipal.pull hF hK z D, PullbackExistsPrincipal.pull_spec hF hK z D⟩
-
-theorem divisorPullbackPrincipal_holds : DivisorPullbackPrincipal₂ := by
-  intro k F _ _ _ p l n hS K₁ _ _ hK z f D D' hf hD hP
-  obtain ⟨hk, -, -, -, -, hF, -⟩ := hS
-  exact PullbackExistsPrincipal.isDivOf_pullback_principal hF hK z f D D' hD hP
-
 end G
 end PadicSections
 

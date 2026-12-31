@@ -21,9 +21,6 @@ theorem act_one (s : ValuationSubring (HE.Cl K)) : HE.act (1 : HE.GK K) s = s :=
 theorem act_inv (g : HE.GK K) (s : ValuationSubring (HE.Cl K)) : HE.act g⁻¹ (HE.act g s) = s := by
   rw [← act_mul, inv_mul_cancel, act_one]
 
-theorem act_inv' (g : HE.GK K) (s : ValuationSubring (HE.Cl K)) : HE.act g (HE.act g⁻¹ s) = s := by
-  rw [← act_mul, mul_inv_cancel, act_one]
-
 theorem mem_act (g : HE.GK K) (s : ValuationSubring (HE.Cl K)) (a : HE.Cl K) :
     a ∈ HE.act g s ↔ g.symm a ∈ s := Iff.rfl
 

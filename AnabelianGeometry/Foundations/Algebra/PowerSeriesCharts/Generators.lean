@@ -84,20 +84,6 @@ def IR : Prop := ForallMarkedProTwoPresentation fun O _ _ _ a d s y _ Φ _ _ x _
       GeneratorMatrixConditions (fun i => algebraMap O O' (χ i)) N (fun i => (ρ (x i) : M2 (R0 O a d s)).map ξ) →
       (∀ j, (ρ (r j) : M2 (R0 O a d s)).map ξ = 1) → P ≤ RingHom.ker ξ
 
-def MarkingAndUniversalMatrices : Prop :=
-  (∀ (a d s : ℕ) (Φ : Type) [Group Φ] [TopologicalSpace Φ] (x : MarkedGeneratorIndex a d s → Φ),
-    IsPresented 2 Φ x ∅ →
-      (∃ (e : Φ → MarkedGeneratorIndex a d s → Z2) (q : Φ → MarkedGeneratorIndex a d s → MarkedGeneratorIndex a d s → Z2), IsModTwoMarking x e q) ∧
-      ∀ (O : Type) [CommRing O] [IsDomain O] [IsDiscreteValuationRing O], IsCompleteUnramifiedTwoAdicDVR O →
-        ∃ ρ : Φ →* GL (Fin 2) (R0 O a d s), Un ρ ∧
-          ∀ i, (ρ (x i) : M2 (R0 O a d s)) = 1 + Matrix.of fun j l => MvPowerSeries.X (i, j, l)) ∧
-  ∀ (k : Type) [Field k] (ν : ℕ) (Φ : Type) [Group Φ] [TopologicalSpace Φ]
-    (x : MarkedGeneratorIndex 0 (2 * ν) 0 → Φ) (e : Φ → MarkedGeneratorIndex 0 (2 * ν) 0 → Z2) (q : Φ → MarkedGeneratorIndex 0 (2 * ν) 0 → MarkedGeneratorIndex 0 (2 * ν) 0 → Z2),
-    IsPresented 2 Φ x ∅ → IsModTwoMarking x e q →
-      LR k e q (fun _ : Fin 1 => (List.ofFn fun i : Fin ν =>
-          ⁅x (ci ⟨i, by omega⟩), x (ci ⟨ν + i, by omega⟩)⁆).prod)
-        {i : Fin (2 * ν) | (i : ℕ) < ν} ν
-
 end MarkedProTwoPresentation
 end G
 end PadicSections

@@ -55,9 +55,6 @@ def eF (k : ℕ) : degreeLT R (PoleFiltrationDimension Y k + 1) ≃ₗ[R] PoleOr
   (Submodule.equivMapOfInjective (Phi Y k) (phi_inj Y k) _).trans
     (LinearEquiv.ofEq _ _ (fn_eq Y k).symm)
 
-theorem coe_poleFiltrationEquiv_apply (k : ℕ) (g : degreeLT R (PoleFiltrationDimension Y k + 1)) :
-    ((eF Y k g : PoleOrderFiltrationStep R Y k) : A0 R Y) = Phi Y k g := rfl
-
 instance fn_free (k : ℕ) : Module.Free R (PoleOrderFiltrationStep R Y k) :=
   Module.Free.of_equiv ((degreeLTEquiv R (PoleFiltrationDimension Y k + 1)).symm.trans (eF Y k))
 

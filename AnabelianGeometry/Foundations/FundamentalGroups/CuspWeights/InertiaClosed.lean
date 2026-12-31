@@ -1,4 +1,6 @@
-import AnabelianGeometry.Foundations.FundamentalGroups.CuspWeights.WeightTwo
+import AnabelianGeometry.Foundations.FundamentalGroups.Correspondences.CentralSeriesStep
+import AnabelianGeometry.Foundations.Statements.GraphsOfMaps.Basic
+import AnabelianGeometry.Foundations.FundamentalGroups.LevelZeroDatum.AutomorphismGroupCompact
 
 namespace PadicSections
 namespace G

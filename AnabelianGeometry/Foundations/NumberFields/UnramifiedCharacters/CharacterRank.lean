@@ -63,10 +63,6 @@ def Bd : Prop := ∀ (W : Subgroup (HE.GK ℚ)) (S : Finset AlgebraicClosurePlac
   LocallyTrivialCharacterVanishes W S → IsLocallyConstantTwoCocycle W κ → IsTwoCochainOn W S κ → (∀ v ∈ S, iv W v (rs W v κ) = 0) →
   ∃ θ : W → Z2, IsLocallyConstant θ ∧ FactorsThroughUnramifiedOff W S θ ∧ κ = dd θ
 
-def CharacterRankReduction : Prop := N3 → UnramifiedTowerFamily.Q1 → HermiteFrobeniusOpenSubgroup → SymmetricFormModTwoProperty → K0
-
-def BdOf : Prop := N3 → Bd
-
 end CharactersAndValuations
 end G
 end PadicSections

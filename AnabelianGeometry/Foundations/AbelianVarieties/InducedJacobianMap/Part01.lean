@@ -60,15 +60,6 @@ theorem gp_place_push_comm {C : Cv K Ω} (h0 : C.IsCurveModel) (σ : Ω ≃ₐ[K
   change γ.symm ((C.lift σ).σ.symm x) ∈ V.1 ↔ (C.lift σ).σ.symm (γ.symm x) ∈ V.1
   rw [lift_symm_comm_aut_symm h0 σ hσ hγ]
 
-theorem gs_divisor_push_comm {C : Cv K Ω} (h0 : C.IsCurveModel) (σ : Ω ≃ₐ[K] Ω) (hσ : ∀ c ∈ k0 K k Ω, σ c = c)
-    {γ : C.F ≃ₐ[Ω] C.F} (hγ : γ ∈ RationalAutomorphisms k C) (D : C.Dv) :
-    C.gs σ (B.HDiv.push (ka γ) D) = B.HDiv.push (ka γ) (C.gs σ D) := by
-  simp only [Cv.gs, B.HDiv.push, Finsupp.mapDomain.addMonoidHom_apply]
-  rw [← Finsupp.mapDomain_comp, ← Finsupp.mapDomain_comp]
-  congr 1
-  funext V
-  exact gp_place_push_comm h0 σ hσ hγ V
-
 end A
 
 end PadicSections.G.Mv

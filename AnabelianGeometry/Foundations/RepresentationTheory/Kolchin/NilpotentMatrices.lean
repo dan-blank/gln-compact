@@ -59,17 +59,6 @@ theorem line (N : Matrix (Fin 2) (Fin 2) E) (v w : Fin 2 → E) (hN : N ≠ 0) (
       have : N i 1 * (v 0 * w 1 - v 1 * w 0) = 0 := by linear_combination -w 0 * a + v 0 * b
       simpa [hD] using this
 
-theorem ker_ne (N : Matrix (Fin 2) (Fin 2) E) (hN : N ≠ 0) (hNN : N * N = 0) :
-    ∃ v : Fin 2 → E, v ≠ 0 ∧ N *ᵥ v = 0 := by
-  obtain ⟨i, j, hij⟩ : ∃ i j, N i j ≠ 0 := by
-    by_contra h; push Not at h; exact hN (Matrix.ext h)
-  refine ⟨N *ᵥ Pi.single j 1, ?_, ?_⟩
-  · intro h
-    have := congrFun h i
-    simp at this
-    exact hij this
-  · rw [Matrix.mulVec_mulVec, hNN, Matrix.zero_mulVec]
-
 end KolchinRankTwoLinear
 end G
 end PadicSections

@@ -10,52 +10,6 @@ namespace OverwriteAveraging
 
 open Finset
 
-def overwriteOn {α β : Type} [DecidableEq α] (R : Finset α) (h : α → β) (σ : {a // a ∈ R} → β) : α → β :=
-  fun a => if ha : a ∈ R then σ ⟨a, ha⟩ else h a
-
-theorem avg {α β : Type} [Fintype α] [DecidableEq α] [Fintype β] (R : Finset α) (F : (α → β) → ℝ) :
-    ∑ σ : {a // a ∈ R} → β, ∑ h : α → β, F (overwriteOn R h σ) =
-      (Fintype.card ({a // a ∈ R} → β) : ℝ) * ∑ h : α → β, F h := by
-  set e := Equiv.piEquivPiSubtypeProd (fun a => a ∈ R) (fun _ => β)
-  have hu : ∀ h σ, overwriteOn R h σ = e.symm (σ, (e h).2) := by
-    intro h σ; funext a
-    simp only [overwriteOn, e, Equiv.piEquivPiSubtypeProd_symm_apply, Equiv.piEquivPiSubtypeProd_apply]
-  have hs : ∀ G : (α → β) → ℝ, ∑ h : α → β, G h =
-      ∑ s : {a // a ∈ R} → β, ∑ u : {a // ¬ a ∈ R} → β, G (e.symm (s, u)) := by
-    intro G
-    rw [← Fintype.sum_prod_type']
-    exact Fintype.sum_equiv e _ _ (fun h => by simp)
-  simp_rw [hu]
-  have h2 : ∀ σ : {a // a ∈ R} → β, ∑ h : α → β, F (e.symm (σ, (e h).2)) =
-      (Fintype.card ({a // a ∈ R} → β) : ℝ) * ∑ u : {a // ¬ a ∈ R} → β, F (e.symm (σ, u)) := by
-    intro σ
-    rw [hs (fun h => F (e.symm (σ, (e h).2)))]
-    simp only [Equiv.apply_symm_apply]
-    rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-  simp_rw [h2]
-  rw [← Finset.mul_sum, hs F]
-
-end OverwriteAveraging
-end G
-end PadicSections
-
-namespace PadicSections
-namespace G
-namespace OverwriteAveraging
-
-open Finset
-
-theorem prod_sum_ite (N : ℕ) {γ : Type} [Fintype γ] [DecidableEq γ] (τ0 : γ) (a : ℝ) :
-    ∑ σ : Fin N → γ, ∏ c, (if σ c = τ0 then 1 - a else 1) = ((Fintype.card γ : ℝ) - a) ^ N := by
-  rw [← Fintype.prod_sum (fun (_ : Fin N) (τ : γ) => if τ = τ0 then 1 - a else 1)]
-  rw [Finset.prod_const, card_univ, Fintype.card_fin]
-  congr 1
-  have : ∀ τ : γ, (if τ = τ0 then 1 - a else 1) = 1 - (if τ = τ0 then a else 0) := by
-    intro τ; split_ifs <;> ring
-  simp_rw [this]
-  rw [Finset.sum_sub_distrib, Finset.sum_ite_eq']
-  simp
-
 def finExtendByZero₂ {N : ℕ} (τ : Fin N → ℕ) : ℕ → ℕ := fun x => if h : x < N then τ ⟨x, h⟩ else 0
 
 theorem finExtendByZero_lt {N Q : ℕ} (τ : Fin N → ℕ) (hτ : ∀ c, τ c < Q) (hQ : 1 ≤ Q) (x : ℕ) : finExtendByZero₂ τ x < Q := by

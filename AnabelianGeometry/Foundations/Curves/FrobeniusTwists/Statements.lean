@@ -54,14 +54,6 @@ def ExistsGaloisClosureFrobenius : Prop := ∀ (p : ℕ) (k L : Type) [Field k] 
       (c g' : ℕ) (φ : ConstantPreservingAut₃ k M), 1 ≤ c ∧ Frob p k M g' (d * (b * c)) φ ∧
       ∀ x : L, φ.σ (algebraMap L M x) = algebraMap L M ((⇑s.σ)^[b * c] x)
 
-def GaloisFixedPlaceCount : Prop := ∀ (k K0 M : Type) [Field k] [Field K0] [Field M] [Algebra k K0]
-  [Algebra K0 M] [Algebra k M] [IsScalarTower k K0 M] [FiniteDimensional K0 M] [IsGalois K0 M]
-  (φ : ConstantPreservingAut₃ k M) (ψ : ConstantPreservingAut₃ k K0), (∀ x : K0, φ.σ (algebraMap K0 M x) = algebraMap K0 M (ψ.σ x)) →
-    ∀ j : ℕ, 1 ≤ j → (PlacesFixedByIterate ψ j).Finite →
-      (∀ γ : M ≃ₐ[K0] M, (PlacesFixedByIterate (constantAutComp₂ (ofAlg (k := k) γ) (constantAutPow φ j)) 1).Finite) ∧
-      ∑ γ : M ≃ₐ[K0] M, (PlacesFixedByIterate (constantAutComp₂ (ofAlg (k := k) γ) (constantAutPow φ j)) 1).ncard =
-        Fintype.card (M ≃ₐ[K0] M) * (PlacesFixedByIterate ψ j).ncard
-
 def RatFuncFixedPlaceCount : Prop := ∀ (p : ℕ) (k K0 : Type) [Field k] [Field K0] [Algebra k K0] (e : ℕ)
   (t : K0) (ψ : ConstantPreservingAut₃ k K0), p.Prime → IsAlgClosed k → CharP k p → 1 ≤ e → Transcendental k t →
     IntermediateField.adjoin k {t} = ⊤ → ψ.σ t = t →

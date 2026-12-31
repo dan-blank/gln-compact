@@ -40,11 +40,6 @@ def KummerCoverHurwitz : Prop :=
     ∀ (g : ℤ) (s : Finset (HPlace k F)), IsGenus k F g → (∀ P, P ∈ s ↔ ¬ (l : ℤ) ∣ D P) →
       ∃ g' : ℤ, IsGenus k F' g' ∧ 2 * g' = l * (2 * g - 2) + 2 + (l - 1) * (s.card : ℤ)
 
-def FinitePlacesOverPlace : Prop :=
-  ∀ (k F F' : Type) [Field k] [Field F] [Field F'] [Algebra k F] [Algebra k F'] [Algebra F F']
-    [IsScalarTower k F F'], FiniteDimensional F F' → ∀ P : HPlace k F,
-      {P' : HPlace k F' | P'.1.comap (algebraMap F F') = P.1}.Finite
-
 def KummerReductionRestricts : Prop :=
   ∀ (E : Type) [Field E] (O : ValuationSubring E) (F : Type) [Field F] [Algebra E F]
     (Fb : Type) [Field Fb] [Algebra (IsLocalRing.ResidueField O) Fb]

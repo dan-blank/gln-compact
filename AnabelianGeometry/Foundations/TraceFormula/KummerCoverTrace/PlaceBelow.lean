@@ -47,10 +47,6 @@ def PlaceBelowCompositum (ι : K →+* L1) (hfd : FiniteDimensional (ConstantFie
     rw [ValuationSubring.mem_comap, ← IsScalarTower.algebraMap_apply]; exact W.2.1 c,
     placeBelowKummerCover_ne_top ι hfd W⟩
 
-theorem placeBelowCompositum_mem (ι : K →+* L1) (hfd : FiniteDimensional (ConstantFieldCompositum (kk := kk) ι) L1)
-    (W : HPlace (AlgebraicClosure kk) L1) (x : ConstantFieldCompositum (kk := kk) ι) :
-    x ∈ (PlaceBelowCompositum ι hfd W).1 ↔ (x : L1) ∈ W.1 := Iff.rfl
-
 theorem placeBelowKummerCover_up (ι : K →+* L1) (hfd : FiniteDimensional (ConstantFieldCompositum (kk := kk) ι) L1)
     (V : HPlace (AlgebraicClosure kk) (ConstantFieldCompositum (kk := kk) ι)) :
     ∃ W : HPlace (AlgebraicClosure kk) L1, PlaceBelowCompositum ι hfd W = V := by

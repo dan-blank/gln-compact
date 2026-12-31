@@ -53,11 +53,6 @@ theorem extEquiv_alg (σ : L ≃+* L) (y : L) :
     extEquiv σ (algebraMap L (AlgebraicClosure L) y) = algebraMap L (AlgebraicClosure L) (σ y) :=
   extHom_alg (σ : L →+* L) y
 
-theorem extEquiv_symm_alg (σ : L ≃+* L) (y : L) :
-    (extEquiv σ).symm (algebraMap L (AlgebraicClosure L) y) =
-      algebraMap L (AlgebraicClosure L) (σ.symm y) := by
-  rw [RingEquiv.symm_apply_eq, extEquiv_alg, RingEquiv.apply_symm_apply]
-
 end AlgebraicClosureAutExtension
 end G
 end PadicSections

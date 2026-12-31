@@ -54,9 +54,6 @@ noncomputable def levelPolynomialToRationalField :
     Polynomial (levelConstantField D l m b) →+* levelRationalField D l e1 m b :=
   (levelPolynomialEval D l e1 he1 m b).codRestrict _ (levelPolynomialEval_mem_levelRationalField D l e1 he1 m b)
 
-theorem levelPolynomialToRationalField_coe (f : Polynomial (levelConstantField D l m b)) :
-    (levelPolynomialToRationalField D l e1 he1 m b f : HE.RatFuncZModClosure p) = levelPolynomialEval D l e1 he1 m b f := rfl
-
 theorem polynomial_mem_closure_range_levelPolynomialEval (q : Polynomial (ZMod p)) :
     algebraMap (Polynomial (ZMod p)) (HE.RatFuncZModClosure p) q ∈
       Subfield.closure (Set.range (levelPolynomialEval D l e1 he1 m b)) := by

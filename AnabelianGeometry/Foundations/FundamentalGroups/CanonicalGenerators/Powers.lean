@@ -51,21 +51,6 @@ theorem const_fix (σ : towerGaloisGroup₂ k L A l S) (c : k) (m : ℤ) :
       algebraMap L (twT k L A l S) (algebraMap k L c) ^ m := by
   rw [map_zpow₀, AlgEquiv.commutes]
 
-theorem canonicalGenerator_pow_one_add_pow_mul {z : ℕ → k} (hz : twRoots k l z) (hl : l ≠ 0) {W : towerPlace k L A l S}
-    {c : towerGaloisGroup₂ k L A l S} (hc : twCan z W c) (b β : ℕ) : IsCanonicalGeneratorAtLevel l b (z b) W (c ^ (1 + l ^ b * β)) := by
-  refine ⟨Subgroup.pow_mem _ hc.1 _, fun V hV t ht m y hy hv => ?_⟩
-  have hz0 : z b ≠ 0 := (hz b).1.ne_zero (pow_ne_zero _ hl)
-  have h := hc.2 V hV t ht b m y hy hv
-  have h2 := valuation_pow_smul_div_sub_pow_lt_one W c hc.1 hy (const_unit W hz0 m) (const_fix c (z b) m) h (1 + l ^ b * β)
-  have hp : (algebraMap L (twT k L A l S) (algebraMap k L (z b)) ^ m) ^ (1 + l ^ b * β) =
-      algebraMap L (twT k L A l S) (algebraMap k L (z b)) ^ m := by
-    rw [← zpow_natCast, ← zpow_mul, ← map_zpow₀, ← map_zpow₀, ← map_zpow₀, ← map_zpow₀]
-    congr 2
-    have h1 : z b ^ (l ^ b) = 1 := (hz b).1.pow_eq_one
-    rw [show m * ((1 + l ^ b * β : ℕ) : ℤ) = m + ((l ^ b : ℕ) : ℤ) * (m * β) by push_cast; ring,
-      zpow_add₀ hz0, zpow_mul, zpow_natCast, h1, one_zpow, mul_one]
-  rwa [hp] at h2
-
 end StabilizerPowerConstants
 end G
 end PadicSections

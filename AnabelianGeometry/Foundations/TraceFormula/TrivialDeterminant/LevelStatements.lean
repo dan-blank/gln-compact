@@ -37,12 +37,6 @@ def FrobeniusRaisesLevel : Prop :=
       ∀ f ∈ riemannRochAddLocalSubmodule k C (-(D + (j : ℤ) • S)),
         grdFr s (p ^ a) H f ∈ riemannRochAddLocalSubmodule k C (-(D + ((p ^ a * j + 1 : ℕ) : ℤ) • S))
 
-def RegularOffLowersLevelBounded : Prop :=
-  ∀ (k F : Type) [Field k] [IsAlgClosed k] [Field F] [Algebra k F], IsFunField k F →
-    ∀ (C : Set (HPlace k F)) (S D : HDiv k F), (∀ V, S V = 0 ∨ S V = 1) →
-    ∀ r ∈ regularOffSubalgebra S, ∃ m : ℕ, ∀ j : ℕ, ∀ f ∈ riemannRochAddLocalSubmodule k C (-(D + ((j + m : ℕ) : ℤ) • S)),
-      r * f ∈ riemannRochAddLocalSubmodule k C (-(D + (j : ℤ) • S))
-
 def FrobeniusPreservesRegularOff : Prop :=
   ∀ (k F : Type) [Field k] [IsAlgClosed k] [Field F] [Algebra k F] (p a : ℕ) (s : ConstantPreservingAut₃ k F)
     (C : Set (HPlace k F)), DualTraceFormulaSetting k F p a s C →

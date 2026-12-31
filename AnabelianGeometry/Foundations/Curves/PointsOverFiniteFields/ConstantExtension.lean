@@ -44,16 +44,6 @@ def incl (y th : HE.Cl K) (kQ k0 : Subfield (HE.Cl K)) (h : kQ ≤ k0) :
   map_zero' := Subtype.ext (by simp)
   map_add' _ _ := Subtype.ext (by simp)
 
-def PointsOverPlaceCount : Prop :=
-  ∀ (y th : HE.Cl K) (kQ k0 : Subfield (HE.Cl K)) [Finite kQ] [Finite k0] (h : kQ ≤ k0),
-    B.IsFunField kQ (ModelFunctionField (K := K) kQ y th) → B.IsFunField k0 (ModelFunctionField (K := K) k0 y th) →
-  ∀ j : ℕ, Nat.card k0 = Nat.card kQ ^ j → ∀ i : ℕ, 1 ≤ i →
-    (∀ x ∈ KummerReductionSourceData.Pts (K := ModelFunctionField (K := K) k0 y th) k0 ∅ (Nat.card k0 ^ i),
-      x.1.comap (incl y th kQ k0 h) ≠ ⊤) ∧
-    ∀ v : B.HPlace kQ (ModelFunctionField (K := K) kQ y th),
-      {x | x ∈ KummerReductionSourceData.Pts (K := ModelFunctionField (K := K) k0 y th) k0 ∅ (Nat.card k0 ^ i) ∧
-        x.1.comap (incl y th kQ k0 h) = v.1}.ncard = if v.deg ∣ j * i then v.deg else 0
-
 end ConstantExtensionInclusion
 end G
 end PadicSections

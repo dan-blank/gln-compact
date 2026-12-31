@@ -42,6 +42,4 @@ theorem du_of_e1_of_d1_of_d2 (hE : ProductFormulaTraceTheory.E1) (h1 : ProductFo
     exact (key hb.1.ne_zero hS e3 (r2 i).1 b1 b2 (fun s hs => ⟨x1 s hs, x2 s hs⟩) _ fun s hs k hk => w2 s k hs hk _ (r i) _ _
       (r3 i) (fun g hg => by rw [r1]; exact (a2 i).2.2 g hg) (x1 s hs) (x2 s hs)).1 b3 n hn
 
-theorem dualClassImplicationOfDuality_holds : PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory.DualClassImplicationOfDuality := fun _ hE _ h1 h2 => du_of_e1_of_d1_of_d2 hE h1 h2
-
 end PadicSections.G

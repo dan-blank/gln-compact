@@ -65,10 +65,6 @@ def NoPole : Prop := ∀ (a : ℕ → ℝ) (β : Multiset ℂ) (I : PowerSeries 
 def Lat (φ : (Fin k → K) ≃+ (Fin k → K)) := {L : Submodule O (Fin k → K) // L.FG ∧ Submodule.span K (L : Set (Fin k → K)) = ⊤ ∧ ∀ x ∈ L, φ x ∈ L}
 def mu (φ : (Fin k → K) ≃+ (Fin k → K)) (L' L : Lat O φ) : ℤ := if L'.1 ≤ L.1 ∧ ∀ x ∈ L.1, φ x ∈ L'.1 ∧ (π : K) • x ∈ L'.1 then
   (-1) ^ (Module.length O (L.1 ⧸ L'.1.submoduleOf L.1)).toNat * (Nat.card (κ O) : ℤ) ^ (Module.length O (L.1 ⧸ L'.1.submoduleOf L.1)).toNat.choose 2 else 0
-def Mob := All fun K _ O π _ _ _ k => ∀ (si : K ≃+* K) (φ : (Fin (k + 1) → K) ≃+ (Fin (k + 1) → K)), (∀ x, si x ∈ O ↔ x ∈ O) → (∀ c x, φ (c • x) = si c • φ x) →
-  (∀ L : Lat O φ, ∃ N, ∀ x ∈ L.1, (π : K)⁻¹ • φ^[N] x ∈ L.1) →
-  (∀ L : Lat O φ, {L' | mu O π φ L' L ≠ 0}.Finite ∧ {L' | mu O π φ L L' ≠ 0}.Finite ∧ ∑ᶠ L', mu O π φ L' L = 0 ∧ ∑ᶠ L', mu O π φ L L' = 0) ∧
-  ∀ L' M : Lat O φ, L'.1 ≤ M.1 → ∑ᶠ (L : Lat O φ) (_ : L.1 ≤ M.1), mu O π φ L' L = if L' = M then 1 else 0
 def Nrm : Prop := ∀ (F F' R : Type) [Field F] [Field F'] [Finite F'] [Algebra F F'] [Ring R] [Algebra F R] [Module.Finite F R] (s : F' ≃ₐ[F] F'), Subgroup.zpowers s = ⊤ →
   let th := Algebra.TensorProduct.map (s : F' →ₐ[F] F') (AlgHom.id F R); let N := fun x => ((List.range (Module.finrank F F')).map fun i => th^[i] x).prod
   ((∀ x y : R, Commute x y) → (∀ g : Rˣ, ∃ e, N e = 1 ⊗ₜ (g : R)) ∧ ∀ e, N e = 1 → ∃ u, IsUnit u ∧ e * th u = u) ∧

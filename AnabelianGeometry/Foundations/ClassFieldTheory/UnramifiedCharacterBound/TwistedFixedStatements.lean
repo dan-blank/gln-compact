@@ -26,8 +26,6 @@ def TwistedFixedPicardTorsionBound : Prop :=
           Nat.card {D : B.PicardZero (ClosureConstantField (K := K) p) L //
             (r ^ c) • D = 0 ∧ B.PicardZero.push B.placeDegreeAutInvariant_holds.{0} σ D = D} ≤ C
 
-def TwistedFixedCharsOfPicard : Prop := KummerPicardCorrespondence → TwistedFixedPicardTorsionBound → TwistedFixedCharsBounded
-
 end G
 end PadicSections
 

@@ -39,13 +39,6 @@ theorem principal_divisor_eq_zero_of_nonneg (hb : FunctionFieldBasicProperties k
     rw [Finsupp.neg_apply]; have := h x; omega)
   exact neg_eq_zero.1 this
 
-theorem mem_valuationRing_of_mem_LSp_single (hb : FunctionFieldBasicProperties ka K) (a₀ x : B.HPlace ka K) (hx : x ≠ a₀) (s : ℤ) (f : K)
-    (hf : f ∈ B.LSp (Finsupp.single a₀ s)) : f ∈ x.1 := by
-  obtain ⟨t, ht⟩ := hb.1 x
-  have h1 := mem_LSp_iff_inL₂.1 hf x t ht
-  rw [Finsupp.single_apply, if_neg (Ne.symm hx), neg_zero, zpow_zero] at h1
-  exact (ValuationSubring.valuation_le_one_iff _ _).1 h1
-
 end
 
 end FunctionFieldLFunctionRoots₂

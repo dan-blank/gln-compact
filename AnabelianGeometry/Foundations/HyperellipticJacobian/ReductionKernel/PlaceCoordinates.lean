@@ -19,16 +19,6 @@ theorem const_eq_zero_of_valuation_lt_one₃ (V : PadicSections.B.HPlace K F) {c
   rw [PadicSections.K.PlaceChartPoint.cval V c hc] at h
   exact lt_irrefl _ h
 
-theorem const_unique_of_valuation_sub_lt_one₂ (V : PadicSections.B.HPlace K F) {z : F} {a a' : K}
-    (h : V.1.valuation (z - algebraMap K F a) < 1) (h' : V.1.valuation (z - algebraMap K F a') < 1) :
-    a = a' := by
-  have e : algebraMap K F (a' - a) = (z - algebraMap K F a) - (z - algebraMap K F a') := by
-    rw [map_sub]; ring
-  have h2 : V.1.valuation (algebraMap K F (a' - a)) < 1 := by
-    rw [e]
-    exact lt_of_le_of_lt (Valuation.map_sub _ _ _) (max_lt h h')
-  exact (sub_eq_zero.1 (const_eq_zero_of_valuation_lt_one₃ V h2)).symm
-
 theorem sq_eq_eval_of_valuation_sub_lt_one (V : PadicSections.B.HPlace K F) {X0 Y0 : F} {G : K[X]} (heq : Y0 ^ 2 = aeval X0 G)
     {a b : K} (ha : V.1.valuation (X0 - algebraMap K F a) < 1)
     (hb : V.1.valuation (Y0 - algebraMap K F b) < 1) : b ^ 2 = G.eval a := by

@@ -23,12 +23,6 @@ theorem valuation_uniformizer_zpow_injective (V : B.HPlace ka K) (t : K) (ht : B
   have h0 : 0 < V.1.valuation t := zero_lt_iff.2 (B.Voc_unif_ne_zero V ht)
   exact (zpow_right_strictAnti₀ h0 ht.1).injective h
 
-theorem isDivisorOfMulIdele_unique (hB : FunctionFieldBasicProperties ka K) (x : Ide ka K) (a : K) (D D' : B.HDiv ka K)
-    (h : isDivisorOfMulIdele x a D) (h' : isDivisorOfMulIdele x a D') : D = D' := by
-  ext V
-  obtain ⟨t, ht⟩ := hB.1 V
-  exact valuation_uniformizer_zpow_injective V t ht _ _ ((h V t ht).symm.trans (h' V t ht))
-
 theorem exists_isDivisorOfMulIdele (hB : FunctionFieldBasicProperties ka K) (x : Ide ka K) (a : K) (ha : a ≠ 0) :
     ∃ D, isDivisorOfMulIdele x a D := by
   obtain ⟨Da, hDa⟩ := hB.2.2.2.2.1 a ha

@@ -68,9 +68,6 @@ def StableSubspaceRestriction₂ {n : ℕ} (V : Submodule ℚ_[l] (Fin n → ℚ
     (hA : ∀ o, ∀ v ∈ V, A o v ∈ V) : Option (Au l) → Module.End ℚ_[l] V :=
   fun o => (A o).restrict (hA o)
 
-theorem stableSubspaceRestriction_apply {n : ℕ} (V : Submodule ℚ_[l] (Fin n → ℚ_[l])) (A : Option (Au l) → Module.End ℚ_[l] (Fin n → ℚ_[l]))
-    (hA : ∀ o, ∀ v ∈ V, A o v ∈ V) (o : Option (Au l)) (v : V) : (StableSubspaceRestriction₂ V A hA o v).1 = A o v := rfl
-
 theorem galoisAndEndomorphismAction_mem_liftableThetaPart (hTM : ArtinSchreierPicard.TM) (hyp252 : SemilinearAutPreservesPicSubgroup) {k : FinitePadicSubfield l} {a : κ} (T : PicardTorsionBasis l Ω F) (M : GaussModel b F) (k₀ : FinitePadicSubfield l)
     (τ : Au l → ConstantPreservingAut₃ Ω F) (φ : Pic Ω F →+ Pic Ω F) (θ : ℂ_[l]) (ζ ζ' : ConstantPreservingAut₃ Ω F) (hG : GoodChartCondition M k₀ k τ a)
     (hS : IsSourceData T M k₀ k τ φ θ ζ ζ') : ∀ o, ∀ v ∈ LiftableThetaPart T M φ θ, GaloisAndEndomorphismAction T k₀ τ φ o v ∈ LiftableThetaPart T M φ θ := by

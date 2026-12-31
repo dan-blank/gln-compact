@@ -16,10 +16,6 @@ theorem comap_lt_one {K L : Type} [Field K] [Field L] (A : ValuationSubring L) (
     (x : K) : (A.comap f).valuation x < 1 ↔ A.valuation (f x) < 1 := by
   rw [lt_one_iff, lt_one_iff, ValuationSubring.mem_comap, map_inv₀, map_eq_zero]
 
-theorem comap_one_lt {K L : Type} [Field K] [Field L] (A : ValuationSubring L) (f : K →+* L)
-    (x : K) : 1 < (A.comap f).valuation x ↔ 1 < A.valuation (f x) := by
-  rw [one_lt_iff, one_lt_iff, ValuationSubring.mem_comap]
-
 theorem comap_ne_top {K L : Type} [Field K] [Field L] (A : ValuationSubring L) (f : K ≃+* L)
     (h : A ≠ ⊤) : A.comap (f : K →+* L) ≠ ⊤ := by
   intro h'

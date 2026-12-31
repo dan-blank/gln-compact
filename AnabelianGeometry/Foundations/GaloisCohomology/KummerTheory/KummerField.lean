@@ -36,13 +36,6 @@ theorem kSet_map {p : ℕ} (g : Cl K ≃+* Cl K) (x : Cl K) :
   · rintro ⟨n, hn, h⟩
     exact ⟨n, hn, by rw [← map_pow, h]⟩
 
-theorem card_pow (p : ℕ) [Fact p.Prime] (kk : Type) [Field kk] [Finite kk] [CharP kk p] (n : ℕ)
-    (hn : 1 ≤ n) : ∃ m : ℕ, 1 ≤ m ∧ Nat.card kk ^ n = p ^ m := by
-  letI := Fintype.ofFinite kk
-  obtain ⟨r, hp, hr⟩ := FiniteField.card kk p
-  refine ⟨(r : ℕ) * n, Nat.one_le_iff_ne_zero.2 (Nat.mul_ne_zero r.ne_zero (by omega)), ?_⟩
-  rw [Nat.card_eq_fintype_card, hr, pow_mul]
-
 theorem root_mem {p Q : ℕ} (m : ℕ) (hm : 1 ≤ m) (hQ : Q = p ^ m) (hp : 1 ≤ p) {x : Cl K}
     (hx : x ^ (Q - 1) = 1) : x ^ Q = x ∧ x ∈ kSet (K := K) p := by
   have hQ1 : 1 ≤ Q := hQ ▸ Nat.one_le_pow _ _ hp

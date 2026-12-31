@@ -41,8 +41,6 @@ def geometricSeriesProd (A : Multiset R) : PowerSeries R := (A.map geometricPowe
 
 def geometricLogDerivSum (A : Multiset R) : PowerSeries R := (A.map fun a => C a * X * geometricPowerSeries a).sum
 
-theorem geometricSeriesProd_coeff (A : Multiset R) (k : ℕ) : coeff k (geometricSeriesProd A) = hC A k := rfl
-
 theorem logDeriv_multiset_geometricSeries_prod (A : Multiset R) : X * derivative (R := R) (geometricSeriesProd A) = geometricSeriesProd A * geometricLogDerivSum A := by
   induction A using Multiset.induction_on with
   | empty => simp [geometricSeriesProd, geometricLogDerivSum]

@@ -25,17 +25,6 @@ def B3 : Prop :=
   ∀ (X : M.C.Dv) (m : ℕ), X ∈ B.DegreeZeroDivisors Ω M.C.F → m • X ∈ B.Prin Ω M.C.F → ¬ p ∣ m →
     ∃ D : B.HDiv k Fk, X - M.md D ∈ B.Prin Ω M.C.F
 
-def B4 : Prop :=
-  ∀ (p l : ℕ) [Fact l.Prime] (k Ω : Type) [Field k] [Field Ω] [Algebra k Ω], p.Prime → IsUniversalDomain p k k Ω →
-  ∀ (Fk : Type) [Field Fk] [Algebra k Fk] (M : CurveModelData k Ω Fk), M.ok →
-  ∀ (T : ThetaVarietyData k Ω) (Φ : M.C.Frm) (d : M.C.Dv → Ω) (η : ↥(B.DegreeZeroDivisors Ω M.C.F) →+ Additive Ωˣ)
-    (iJ : T.M ≃+ ↥(B.DegreeZeroDivisors Ω M.C.F)), M.C.IsJacobianData (k0 k k Ω) T Φ d η iJ →
-  ∀ (ζ : ℕ → Ω) {n : Type} [Fintype n] (ι : (n → ℚ_[l]) →+ ZarhinThetaJacobians.ThetaQuotientGroup T) (Ψ : Matrix n n ℤ_[l]),
-    ZarhinThetaJacobians.IsTorsionBasisWithWeilPairing l T ζ ι Ψ →
-  ∀ (X : T.M) (D : B.HDiv k Fk), (iJ X : M.C.Dv) = M.md D →
-    ((∃ w, ι w = ZarhinThetaJacobians.cl T X) ↔ ∃ j : ℕ, l ^ j • D ∈ B.Prin k Fk)
-
-
 def B3' : Prop :=
   ∀ (p : ℕ) (k Ω : Type) [Field k] [Field Ω] [Algebra k Ω], p.Prime → IsUniversalDomain p k k Ω →
   ∀ (Fk : Type) [Field Fk] [Algebra k Fk] (M : CurveModelData k Ω Fk), M.ok →

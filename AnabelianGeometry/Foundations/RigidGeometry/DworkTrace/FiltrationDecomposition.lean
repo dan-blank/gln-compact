@@ -16,41 +16,6 @@ variable {p : ℕ} [Fact p.Prime] {k : Type} [Field k] (om : TeichmullerMapData 
     algebraMap (WittLevelRing om q κ)[X] (A0 (WittLevelRing om q κ) (TeichmullerLiftedPoints om q κ Fs)) (C r))
   (hy : D0.si (yA (WittLevelRing om q κ) (TeichmullerLiftedPoints om q κ Fs)) = yA (WittLevelRing om q κ) (TeichmullerLiftedPoints om q κ Fs) ^ q)
 
-omit [NeZero q] in
-include hc hy in
-theorem si_eq_of_root_congr_pow (hpk : (p : LevelAdjoinRootRing om q κ Fs Fb) ^ κ = 0)
-    (hu : IsUnit (aeval (AdjoinRoot.root (LevelPolynomialLift om q κ Fs Fb)) (derivative (LevelPolynomialLift om q κ Fs Fb))))
-    (si' : LevelAdjoinRootRing om q κ Fs Fb →+* LevelAdjoinRootRing om q κ Fs Fb)
-    (hs1 : ∀ a, si' (AdjoinRoot.of _ a) = AdjoinRoot.of (LevelPolynomialLift om q κ Fs Fb) (D0.si a))
-    (hs2 : ∃ b, si' (AdjoinRoot.root _) - AdjoinRoot.root (LevelPolynomialLift om q κ Fs Fb) ^ q = p * b) :
-    (LevelFrobeniusLiftData om hf κ).si = si' := by
-  have hc' : si'.comp (AdjoinRoot.of _) = (AdjoinRoot.of (LevelPolynomialLift om q κ Fs Fb)).comp D0.si :=
-    RingHom.ext hs1
-  have hcomp := BlkA2.si_comp_adjoinRoot_of om hf κ D0 hc hy
-  apply AdjoinRoot.ringHom_ext
-  · rw [hcomp, hc']
-  · have e1 : (LevelPolynomialLift om q κ Fs Fb).eval₂ ((AdjoinRoot.of _).comp D0.si) (si' (AdjoinRoot.root _)) = 0 := by
-      rw [← hc', ← Polynomial.hom_eval₂, AdjoinRoot.eval₂_root, map_zero]
-    have e2 : (LevelPolynomialLift om q κ Fs Fb).eval₂ ((AdjoinRoot.of _).comp D0.si)
-        ((LevelFrobeniusLiftData om hf κ).si (AdjoinRoot.root _)) = 0 := by
-      rw [← hcomp, ← Polynomial.hom_eval₂, AdjoinRoot.eval₂_root, map_zero]
-    have hu' : IsUnit ((derivative (LevelPolynomialLift om q κ Fs Fb)).eval₂ ((AdjoinRoot.of _).comp D0.si)
-        (si' (AdjoinRoot.root _))) := by
-      rw [← hc', ← Polynomial.hom_eval₂]
-      exact hu.map si'
-    have hn : IsNilpotent ((LevelFrobeniusLiftData om hf κ).si (AdjoinRoot.root _) - si' (AdjoinRoot.root (LevelPolynomialLift om q κ Fs Fb))) := by
-      obtain ⟨b1, hb1⟩ := (Classical.choose_spec (hf.1 κ)).1.2.2
-      obtain ⟨b2, hb2⟩ := hs2
-      have e : (LevelFrobeniusLiftData om hf κ).si (AdjoinRoot.root _) - si' (AdjoinRoot.root (LevelPolynomialLift om q κ Fs Fb)) =
-          (p : LevelAdjoinRootRing om q κ Fs Fb) * (b1 - b2) := by
-        change si' (levelAdjoinedRoot om q κ Fs Fb) - levelAdjoinedRoot om q κ Fs Fb ^ q = _ at hb2
-        change (Classical.choose (hf.1 κ)) (levelAdjoinedRoot om q κ Fs Fb) - si' (levelAdjoinedRoot om q κ Fs Fb) = _
-        rw [mul_sub, ← hb1, ← hb2]
-        ring
-      rw [e]
-      exact Commute.isNilpotent_mul_right (Commute.all _ _) ⟨κ, hpk⟩
-    exact (ReductionUniqueRoot.uniq_root _ _ _ _ e1 e2 hu' hn).symm
-
 include hc hy in
 theorem iter_of (hD : D0.y = yA (WittLevelRing om q κ) (TeichmullerLiftedPoints om q κ Fs)) (n : ℕ) (a : A0k om q κ Fs) :
     (PsiSemilinearData.psi (LevelFrobeniusLiftData om hf κ))^[n] (AdjoinRoot.of _ a) =

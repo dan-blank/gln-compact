@@ -20,8 +20,6 @@ def upMap : UP U F →+* UP U A :=
     filter_upwards [hf] with i hi
     rw [hi, map_zero])
 
-theorem upMap_mk (w : ∀ i, F i) : upMap io (mk U w) = mk U (fun i => io i (w i)) := rfl
-
 theorem card_eq (X : Type) [Field X] [Algebra (UP U k) X] (Jx : X →+* UP U A)
     (Sfam : IntermediateField (UP U k) (UP U F)) (hS : (Sfam : Set (UP U F)) = BoundedDegreeClasses (k := k) (L := F) U)
     (hR : Set.range Jx = {x | ∃ w : ∀ i, F i, (∃ N : ℕ, ∀ᶠ i in (U : Filter ℕ),

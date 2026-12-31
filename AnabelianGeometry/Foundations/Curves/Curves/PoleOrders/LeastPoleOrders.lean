@@ -65,10 +65,6 @@ theorem hasPoleOrderAwayRegular_pow {f : FL} {k : ℕ} (hf : C.HasPoleOrderAwayR
 theorem hasPoleOrderAwayRegular_monomial (a : ℕ × Fin (C.m + 1)) : C.HasPoleOrderAwayRegular (C.e a) (a.1 * (C.m + 1) + C.d a.2) :=
   C.hasPoleOrderAwayRegular_mul (C.hasPoleOrderAwayRegular_pow C.hasPoleOrderAwayRegular_x a.1) (C.hasPoleOrderAwayRegular_om a.2)
 
-theorem hasPoleOrderAwayRegular_unique {f : FL} {k l : ℕ} (hk : C.HasPoleOrderAwayRegular f k) (hl : C.HasPoleOrderAwayRegular f l) : k = l := by
-  have := zpow_inj_of_ne_zero_of_lt_one₂ C.t0 C.t1 (hk.2.2.symm.trans hl.2.2)
-  omega
-
 theorem e_inj {a b : ℕ × Fin (C.m + 1)}
     (h : a.1 * (C.m + 1) + C.d a.2 = b.1 * (C.m + 1) + C.d b.2) : a = b := by
   have h2 : a.2 = b.2 := by

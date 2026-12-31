@@ -67,9 +67,6 @@ def PlaceSequenceValuationSubring (hS : (S : Set (UP U L)) = BoundedDegreeClasse
       filter_upwards [h1] with i a
       exact ((P i).1.mem_or_inv_mem (f i)).resolve_left a
 
-theorem mem_limitValuationSubring (hS : (S : Set (UP U L)) = BoundedDegreeClasses (k := k) U) (P : ∀ i, B.HPlace (k i) (L i)) (x : S) :
-    x ∈ PlaceSequenceValuationSubring hS P ↔ (x : UP U L) ∈ limitPlaceSet (U := U) P := Iff.rfl
-
 theorem mem_limitValuationSubring_iff (hS : (S : Set (UP U L)) = BoundedDegreeClasses (k := k) U) (P : ∀ i, B.HPlace (k i) (L i))
     (x : S) {f : ∀ i, L i} (hf : mk U f = (x : UP U L)) :
     x ∈ PlaceSequenceValuationSubring hS P ↔ ∀ᶠ i in (U : Filter ℕ), f i ∈ (P i).1 := mem_limitPlaceSet_iff hS P x hf

@@ -1,8 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.KernelOfReduction.Statements
 import AnabelianGeometry.Foundations.Curves.GoodReduction.EqualCharacteristicStatements
 import AnabelianGeometry.Foundations.CurvesGoodReduction.WeilPairing.Statements
-import AnabelianGeometry.Foundations.Curves.KernelOfReduction.LinearEstimateStatement
 
 namespace PadicSections
 namespace G
@@ -55,14 +53,6 @@ def ReductionKernelLinearEstAlgClosed : Prop := ∀ (E : Type) [Field E] (O : Va
         (∑ a, n a • ∑ i, (Finsupp.single (Q a i) (1 : ℤ) - Finsupp.single (P0 i) 1) +
           ∑ j, n' j • (Finsupp.single (A j) (1 : ℤ) - Finsupp.single (B j) 1)) ∈ Prin E F →
         ∀ i, O.valuation (∑ a, (n a : E) * x a i) ≤ O.valuation rh ^ 2
-
-theorem rep_ofG (h : ReductionKernelRepresentation) : ReductionKernelRepAlgClosed := by
-  intro E _ O F _ _ Fb _ _ hE hR hc
-  exact h E O F Fb hE hR (Or.inr hc)
-
-theorem lin_ofG (h : ReductionKernelLinearEstimateNear) : ReductionKernelLinearEstAlgClosed := by
-  intro E _ O F _ _ Fb _ _ hE hR hc
-  exact h E O F Fb hE hR (Or.inr hc)
 
 end V
 end G

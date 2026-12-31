@@ -37,16 +37,7 @@ theorem closedLowerCentralSeries_le_J (de : E) : ∀ k, ClosedLowerCentralSeries
   | 0 => le_rfl
   | k + 1 => (closedLowerCentralSeries_succ_le de k).trans (closedLowerCentralSeries_le_J de k)
 
-def LowerCentralReductionSucc (de : E) (k : ℕ) : E ⧸ ClosedLowerCentralSeries de (k + 1) →* E ⧸ ClosedLowerCentralSeries de k :=
-  QuotientGroup.map _ _ (MonoidHom.id E) (fun _ hx => closedLowerCentralSeries_succ_le de k hx)
-
-def LowerCentralReduction (de : E) (k : ℕ) : E ⧸ ClosedLowerCentralSeries de k →* E ⧸ LfJ de :=
-  QuotientGroup.map _ _ (MonoidHom.id E) (fun _ hx => closedLowerCentralSeries_le_J de k hx)
-
 end
-
-def LfZ {G : Type} [Group G] [TopologicalSpace G] (x : G) : Set G :=
-  closure (Subgroup.zpowers x : Set G)
 
 end G
 end PadicSections

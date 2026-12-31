@@ -73,12 +73,6 @@ def GeometricSpanCongr (p : ℕ) (N : Subgroup (GaloisClosureAutGroup E A)) (x :
   right_inv h' := Subtype.ext ((ConjByFieldIso φ).apply_symm_apply (h' : GaloisClosureAutGroup E A'))
   map_mul' h k := Subtype.ext (map_mul (ConjByFieldIso φ) (h : GaloisClosureAutGroup E A) k)
 
-theorem geometricSpanCongr_coe (p : ℕ) (N : Subgroup (GaloisClosureAutGroup E A)) (x : GaloisClosureAutGroup E A)
-    (h : GeometricSpanWith p N x) : (GeometricSpanCongr φ p N x h : GaloisClosureAutGroup E A') = ConjByFieldIso φ (h : GaloisClosureAutGroup E A) := rfl
-
-theorem geometricSpanCongr_x (p : ℕ) (N : Subgroup (GaloisClosureAutGroup E A)) (x : GaloisClosureAutGroup E A) :
-    GeometricSpanCongr φ p N x ⟨x, geometricSpanWith_mem p N x⟩ = ⟨ConjByFieldIso φ x, geometricSpanWith_mem p _ _⟩ := rfl
-
 end OpenSubgroupTransport
 
 end G

@@ -61,10 +61,6 @@ structure IsMultiplicativeDivisorMap (be : HPlace k L ≃ HPlace k' L') (th : L 
   val : ∀ (V : HPlace k L) (h : L) (c : k), V.1.valuation (h - algebraMap k L c) < 1 →
     (be V).1.valuation (th h - algebraMap k' L' (si c)) < 1
 
-def RingIsoInducesPlaceMap (be : HPlace k L ≃ HPlace k' L') : Prop :=
-  ∃ th : L ≃+* L', (∀ (V : HPlace k L) (f : L), f ∈ V.1 ↔ th f ∈ (be V).1) ∧
-    ∀ (h : L) (E : HDiv k L), h ≠ 0 → IsDivOf k L h E → IsDivOf k' L' (th h) (DivisorPushforward be E)
-
 structure FieldMapInputs (l : ℕ) (k L k' L' : Type) [Field k] [Field L] [Algebra k L] [Field k'] [Field L']
     [Algebra k' L'] : Prop where
   cover : ∀ be : HPlace k L ≃ HPlace k' L', FieldMapData l be → ∀ (h : L) (E : HDiv k L), IsNonconstantFunction k h →
@@ -90,17 +86,6 @@ theorem IsMultiplicativeDivisorMap.map_add {be : HPlace k L ≃ HPlace k' L'} {t
     have e2 : th a = th b * th (a / b) := by
       rw [← hm.map_mul]; congr 1; field_simp
     rw [e, hm.map_mul, h1, e2]; ring
-
-theorem ringIsoInducesPlaceMap_of_fieldMapInputs {l : ℕ} (Lv : FieldMapInputs l k L k' L') (be : HPlace k L ≃ HPlace k' L') (I : FieldMapData l be) :
-    RingIsoInducesPlaceMap be := by
-  have hf := Lv.fibAll be I fun h E h1 h2 h3 h4 h' h5 => Lv.cover be I h E h1 h2 h3 h4 h' h5 (I.cov h E h1 h2 h3 h4 h' h5)
-  obtain ⟨th, si, hm⟩ := Lv.mul be I hf
-  have hadd := hm.map_add (Lv.add_one be th si I hf hm)
-  let e : L ≃+* L' :=
-    { Equiv.ofBijective th hm.bij with
-      map_mul' := hm.map_mul
-      map_add' := hadd }
-  exact ⟨e, Lv.place be e I hm.div, hm.div⟩
 
 end G
 end PadicSections

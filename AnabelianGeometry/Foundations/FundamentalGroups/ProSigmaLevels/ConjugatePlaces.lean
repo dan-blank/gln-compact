@@ -1,6 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Valuations.ValuationSubrings.TraceOnFixedField
-import AnabelianGeometry.Foundations.FundamentalGroups.ProSigmaLevels.FixedFieldTower
+import AnabelianGeometry.Foundations.FundamentalGroups.ProSigmaLevels.IntermediateConstants
 
 noncomputable section
 
@@ -44,20 +44,6 @@ theorem stab_sigmaPlaceMap (σ τ : sigmaGaloisGroup k L A Si S0) (W : sigmaTowe
     change σ.symm (τ (σ (σ.symm a))) ∈ W.1 ↔ σ.symm a ∈ W.1 at this
     rw [AlgEquiv.apply_symm_apply] at this
     exact this
-
-theorem stab_of_mv (t : sigmaGaloisGroup k L A Si S0) (W : sigmaTowerPlace k L A Si S0) (h : mv t W.1 = W.1) : t ∈ sigmaPlaceStabilizer W := by
-  intro a
-  have := congrArg (fun V : ValuationSubring _ => t a ∈ V) h
-  simp only [eq_iff_iff] at this
-  rw [mem_mv, AlgEquiv.symm_apply_apply] at this
-  exact this.symm
-
-theorem mv_of_stab (t : sigmaGaloisGroup k L A Si S0) (W : sigmaTowerPlace k L A Si S0) (h : t ∈ sigmaPlaceStabilizer W) : mv t W.1 = W.1 := by
-  ext a
-  rw [mem_mv]
-  have := h (t.symm a)
-  rw [AlgEquiv.apply_symm_apply] at this
-  exact this.symm
 
 variable {E : Type} [Group E] [TopologicalSpace E] {F : Subgroup E}
 

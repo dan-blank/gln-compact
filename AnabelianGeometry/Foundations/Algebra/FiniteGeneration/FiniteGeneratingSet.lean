@@ -71,42 +71,6 @@ theorem exists_sum_teichmullerFixedPointSet_eq (om : TeichmullerMapData k p) (q 
   obtain ⟨f, -, hf⟩ := h
   exact ⟨f, by rw [← hf]; rfl⟩
 
-theorem finite_teichmullerRing_truncation (om : TeichmullerMapData k p) (q : ℕ) (hq : 2 ≤ q) (κ : ℕ) :
-    Finite (TruncatedWittModel.PowerQuotientRing (TeichmullerWittSubring k om q) (p : TeichmullerWittSubring k om q) κ) := by
-  set Uf := (teichmullerFixedPointSet_finite om q hq).toFinset with hUf
-  have hmem : ∀ a ∈ Uf, a ∈ TeichmullerWittSubring k om q := fun a ha =>
-    mem_ring_of_mem_teichmullerFixedPointSet om q a ((teichmullerFixedPointSet_finite om q hq).mem_toFinset.mp ha)
-  let e : (Uf → Fin (p ^ κ)) → TeichmullerWittSubring k om q := fun g =>
-    ⟨∑ a : Uf, ((g a : ℕ) : PadicAlgCl p) * (a : PadicAlgCl p),
-      Subring.sum_mem _ fun a _ => Subring.mul_mem _ (natCast_mem _ _) (hmem a a.2)⟩
-  refine Finite.of_surjective (fun g => Ideal.Quotient.mk _ (e g)) ?_
-  intro z
-  obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective z
-  obtain ⟨f, hf⟩ := exists_sum_teichmullerFixedPointSet_eq om q hq x x.2
-  have hy : ∀ a, ∃ y : ℤ_[p], f a - (PadicInt.appr (f a) κ : ℤ_[p]) = (p : ℤ_[p]) ^ κ * y := by
-    intro a
-    exact Ideal.mem_span_singleton'.mp (PadicInt.appr_spec κ (f a)) |>.imp fun y hy => by
-      rw [← hy, mul_comm]
-  choose y hy using hy
-  refine ⟨fun a => ⟨PadicInt.appr (f a) κ, PadicInt.appr_lt _ _⟩, ?_⟩
-  rw [eq_comm, Ideal.Quotient.eq, Ideal.mem_span_singleton]
-  refine ⟨⟨∑ a ∈ Uf, padicIntToAlgCl₂ (y a) * a, Subring.sum_mem _ fun a ha =>
-    Subring.mul_mem _ (Subring.subset_closure (Or.inl ⟨y a, Set.mem_univ _, rfl⟩)) (hmem a ha)⟩, ?_⟩
-  apply Subtype.ext
-  simp only [e, AddSubgroupClass.coe_sub, MulMemClass.coe_mul, SubmonoidClass.coe_pow, Subring.coe_natCast]
-  rw [← hf, Finset.sum_coe_sort Uf (fun a => ((PadicInt.appr (f a) κ : ℕ) : PadicAlgCl p) * a),
-    ← Finset.sum_sub_distrib, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun a _ => ?_
-  have h3 := congrArg padicIntToAlgCl₂ (hy a)
-  rw [map_sub, map_mul, map_pow, map_natCast, map_natCast] at h3
-  rw [← sub_mul, h3, mul_assoc]
-
-theorem wkart_holds : PadicSections.G.ModelConstruction.WittQuotientArtinian := by
-  intro p _ k _ _ _ om q hq
-  have h2 : 2 ≤ q := by
-    rw [hq]; exact Finite.one_lt_card
-  exact ⟨h2, fun κ => haveI := finite_teichmullerRing_truncation om q h2 κ; isArtinian_of_finite⟩
-
 end TeichmullerFiniteGenerators
 end G
 end PadicSections

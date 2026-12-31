@@ -49,33 +49,6 @@ theorem below_act (g : GK K) (u : ValuationSubring (Cl K)) : below (act g u) = b
   show g.symm (algebraMap K (Cl K) a) ∈ u ↔ algebraMap K (Cl K) a ∈ u
   rw [AlgEquiv.commutes]
 
-theorem act_ne_top (g : GK K) (u : ValuationSubring (Cl K)) (hu : u ≠ ⊤) : act g u ≠ ⊤ := by
-  intro h
-  apply hu
-  rw [eq_top_iff]
-  intro a _
-  have : g a ∈ act g u := by rw [h]; exact ValuationSubring.mem_top _
-  rw [mem_act] at this
-  simpa using this
-
-theorem act_eq_iff (g : GK K) (u : ValuationSubring (Cl K)) :
-    act g u = u ↔ ∀ a, g a ∈ u ↔ a ∈ u := by
-  constructor
-  · intro h a
-    calc g a ∈ u ↔ g a ∈ act g u := by rw [h]
-      _ ↔ a ∈ u := by rw [mem_act, AlgEquiv.symm_apply_apply]
-  · intro h
-    ext a
-    rw [mem_act, ← h, AlgEquiv.apply_symm_apply]
-
-theorem kSet_map {p : ℕ} {F : Type} [Field F] (f : Cl K →+* F) {c : Cl K} (hc : c ∈ kSet (K := K) p) :
-    ∃ n, 1 ≤ n ∧ f c ^ (p ^ n) = f c := by
-  obtain ⟨n, hn, h⟩ := hc
-  exact ⟨n, hn, by rw [← map_pow, h]⟩
-
-theorem kSet_g {p : ℕ} (g : GK K) {c : Cl K} (hc : c ∈ kSet (K := K) p) : g c ∈ kSet (K := K) p :=
-  kSet_map (g : Cl K →+* Cl K) hc
-
 end FiniteConstantFieldAction
 end G
 end PadicSections

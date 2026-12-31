@@ -17,9 +17,6 @@ theorem charP_of_natCast_eq_zero_datum (hp0 : (p : D.Om) = 0) : CharP D.Om p :=
 def levelConstantsSubfield₂ (m b : ℕ) (hp0 : (p : D.Om) = 0) : Subfield D.Om :=
   LevelCompositumField l D m b ⊓ @LevelConstantsFiniteness.constantsSubfield K _ p hp D (charP_of_natCast_eq_zero_datum D hp0)
 
-theorem mem_levelConstantSubfield_iff (m b : ℕ) (hp0 : (p : D.Om) = 0) (c : D.Om) :
-    c ∈ levelConstantsSubfield₂ l D m b hp0 ↔ c ∈ LevelConstants p l D m b := Iff.rfl
-
 variable {l D}
 
 def ek (e1 : D.Om → RatFuncZModClosure p) (he1 : IsConstantFieldEmbedding p D e1) (m b : ℕ) (hp0 : (p : D.Om) = 0) :
@@ -35,8 +32,6 @@ def ek (e1 : D.Om → RatFuncZModClosure p) (he1 : IsConstantFieldEmbedding p D 
   map_add' x y := (he1.2.2.2 _ x.2.2 _ y.2.2).1
 
 variable (e1 : D.Om → RatFuncZModClosure p) (he1 : IsConstantFieldEmbedding p D e1) (m b : ℕ) (hp0 : (p : D.Om) = 0)
-
-theorem constantsEmbedding_apply₂ (c : levelConstantsSubfield₂ l D m b hp0) : ek e1 he1 m b hp0 c = e1 c := rfl
 
 theorem levelConstantsEmbedding_mem_kSet (c : levelConstantsSubfield₂ l D m b hp0) : ek e1 he1 m b hp0 c ∈ kSet (K := RatFunc (ZMod p)) p :=
   he1.2.1 c.2.2

@@ -2,7 +2,6 @@ import AnabelianGeometry.Foundations.Curves.ConstantFieldExtension.GenusStatemen
 import AnabelianGeometry.Foundations.Curves.WeilDifferentials.Dimension
 import AnabelianGeometry.Foundations.Curves.DifferentialForms.SimplePole
 import AnabelianGeometry.Foundations.Valuations.ResidueFieldFinite.Main
-import AnabelianGeometry.Foundations.WildCovers.BasePoints.Main
 
 noncomputable section
 open scoped Classical

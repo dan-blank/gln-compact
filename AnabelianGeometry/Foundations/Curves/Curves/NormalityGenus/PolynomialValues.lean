@@ -21,17 +21,6 @@ theorem valuationSubring_valuation_const_le_one (hK : ∀ a : K, algebraMap K F 
     V.valuation (algebraMap K F a) ≤ 1 :=
   (V.valuation_le_one_iff _).2 (hK a)
 
-theorem v_poly_le (hK : ∀ a : K, algebraMap K F a ∈ V) (x : F)
-    (hs : 1 ≤ V.valuation x) (p : Polynomial K) :
-    V.valuation (p.eval₂ (algebraMap K F) x) ≤ V.valuation x ^ p.natDegree := by
-  rw [← Polynomial.aeval_def, Polynomial.aeval_eq_sum_range]
-  refine Valuation.map_sum_le _ fun n hn => ?_
-  rw [Algebra.smul_def, map_mul, map_pow]
-  calc V.valuation (algebraMap K F (p.coeff n)) * V.valuation x ^ n ≤ 1 * V.valuation x ^ p.natDegree :=
-        mul_le_mul' (valuationSubring_valuation_const_le_one V hK _)
-          (pow_le_pow_right₀ hs (Nat.lt_succ_iff.1 (Finset.mem_range.1 hn)))
-    _ = _ := one_mul _
-
 theorem v_poly_eq (hK : ∀ a : K, algebraMap K F a ∈ V) (x : F)
     (hs : 1 < V.valuation x) {p : Polynomial K} (hp : p ≠ 0) :
     V.valuation (p.eval₂ (algebraMap K F) x) = V.valuation x ^ p.natDegree := by

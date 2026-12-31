@@ -1,4 +1,6 @@
-import AnabelianGeometry.Foundations.Curves.HurwitzFormula.Main
+import AnabelianGeometry.Foundations.Curves.HurwitzInequality.Main
+import AnabelianGeometry.Foundations.Curves.FrobeniusTwists.FiniteExtension
+import AnabelianGeometry.Foundations.TraceFormula.Regulators.GeometricSubgroup
 
 noncomputable section
 open scoped Classical

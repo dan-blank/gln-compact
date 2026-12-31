@@ -12,29 +12,6 @@ open B FrattiniFrame CompatibleAutomorphismTransport ValuationSubringImage₂ To
 
 section
 
-variable {k L A k' L' A' : Type} [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A]
-  [Field k'] [Field L'] [Algebra k' L'] [Field A'] [Algebra L' A'] {l b : ℕ}
-  {S : Set (HPlace k L)} {S' : Set (HPlace k' L')}
-
-theorem canonicalGenerator_transport₂ {thK : k ≃+* k'} {thL : L ≃+* L'} (hk : Compat thK thL)
-    (tE : twT k L A l S ≃+* twT k' L' A' l S') (hc : Compat thL tE) {V : HPlace k L}
-    {V' : HPlace k' L'} (hV : ∀ x, x ∈ V.1 ↔ thL x ∈ V'.1) {W : towerPlace k L A l S}
-    (hW : W.1.comap (algebraMap L _) = V.1) {ζ : k} {σ : towerGaloisGroup₂ k L A l S} (h : IsCanonicalGeneratorAtLevel l b ζ W σ) :
-    ∃ W' : towerPlace k' L' A' l S', W'.1.comap (algebraMap L' _) = V'.1 ∧
-      (∀ x, x ∈ W.1 ↔ tE x ∈ W'.1) ∧
-      ∀ σ' : towerGaloisGroup₂ k' L' A' l S', (∀ x, σ' (tE x) = tE (σ x)) → IsCanonicalGeneratorAtLevel l b (thK ζ) W' σ' := by
-  obtain ⟨W', hR⟩ := exists_related_towerPlace_right tE hc hk W
-  refine ⟨W', (comap_iff tE hc hR hV).1 hW, hR, fun σ' hσ' => ?_⟩
-  have e : σ' = conjAutMulEquiv thL tE hc σ := by
-    ext y
-    rw [conjAutMulEquiv_apply, ← hσ', RingEquiv.apply_symm_apply]
-  rw [e]
-  exact CanonicalGeneratorTransport₃.isCanonicalGeneratorAtLevel_conjAutMulEquiv hk tE hc hR ζ σ h
-
-end
-
-section
-
 variable {k L A : Type} [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A] {l : ℕ}
   {S : Set (HPlace k L)}
 

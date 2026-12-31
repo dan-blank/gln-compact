@@ -19,13 +19,6 @@ theorem oneUnit_norm_le_one (C : Ce K) {u : K} (hu : U1 u) : ‖u‖ ≤ 1 := by
   have hu' : ‖u - 1‖ < 1 := hu
   exact (norm_le_max_norm_sub u 1).trans (max_le hu'.le C.um.2.2.1)
 
-theorem norm_pow_le_one_of_norm_le_one₅ (C : Ce K) {u : K} (hu : ‖u‖ ≤ 1) (k : ℕ) : ‖u ^ k‖ ≤ 1 := by
-  induction k with
-  | zero => simpa using C.um.2.2.1
-  | succ k ih =>
-    rw [pow_succ]
-    exact (norm_mul_le _ _).trans (by nlinarith [norm_nonneg (u ^ k), norm_nonneg u])
-
 theorem norm_mul_sub_one_le_max₂ (C : Ce K) {u v : K} (hu : U1 u) (hv : U1 v) : ‖u * v - 1‖ ≤ max ‖u - 1‖ ‖v - 1‖ := by
   have : IsUltrametricDist K := C.um.1
   have hv' : ‖v - 1‖ < 1 := hv
@@ -65,14 +58,5 @@ theorem oneUnit_and_class_sub_mem_of_near (hN1 : N1) (C : Ce K) {v w : K} (hv : 
   · rw [hw, hcl, add_sub_cancel_left]
     exact class_mem_of_norm_sub_one_le C he1 (by rw [add_sub_cancel_left]; exact he)
 
-theorem class_pow_of_oneUnit (hN1 : N1) (C : Ce K) {u : K} (hu : U1 u) (k : ℕ) : C.cl (u ^ k) = k • C.cl u := by
-  have hU := (isUnit_and_exists_inv_of_oneUnit hN1 C hu).1
-  induction k with
-  | zero =>
-    simp only [pow_zero, zero_smul]
-    have h1 : U1 (1 : K) := by show ‖(1 : K) - 1‖ < 1; simp
-    exact class_eq_zero_of_mem_A_or_B hN1 C h1 (Or.inl C.A.one_mem)
-  | succ k ih =>
-    rw [pow_succ, ((hN1 K C).2.1 _ _ (hU.pow k) hU).1, ih, succ_nsmul]
 end
 end PadicSections.G.LocalCurveModels

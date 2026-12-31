@@ -32,16 +32,6 @@ theorem sum_shift (χ : G → R) (hχ : ∀ a b, χ (a + b) = χ a * χ b) (s : 
   refine Finset.sum_congr rfl fun y _ => ?_
   rw [hχ, mul_comm]
 
-theorem sum_zero (χ : G → R) (hχ : ∀ a b, χ (a + b) = χ a * χ b) (s : Finset G)
-    (hs : ∀ a ∈ s, ∀ b ∈ s, a + b ∈ s) {h₀ : G} (h₀s : h₀ ∈ s) (hne : χ h₀ ≠ 1) :
-    ∑ y ∈ s, χ y = 0 := by
-  have e := sum_shift χ hχ s h₀
-  rw [image_add s hs h₀s] at e
-  have : (1 - χ h₀) * ∑ y ∈ s, χ y = 0 := by rw [sub_mul, one_mul, ← e, sub_self]
-  rcases mul_eq_zero.1 this with h | h
-  · exact absurd (sub_eq_zero.1 h).symm hne
-  · exact h
-
 end TorsionCharacterSum
 
 end PadicSections.G

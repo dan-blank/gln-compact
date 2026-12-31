@@ -1,5 +1,7 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.MovingPoint.IntermediateStatements
+import AnabelianGeometry.Foundations.Curves.OddCharacteristic.ExactFormsDefs
+import AnabelianGeometry.Foundations.Curves.DivisorPullback.Defs
+import AnabelianGeometry.Foundations.CurvesGoodReduction.CurveStatements.TorsionAutomorphisms
 import AnabelianGeometry.Foundations.FunctionFields.QuotientCurve.PlaceRestriction
 import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.PoleDegree
 
@@ -54,20 +56,6 @@ def placeBelowAlongEmbedding [IsAlgClosed k] (hF : IsFunField k F) (hK : IsFunFi
     (P : HPlace k K₁) : HPlace k F :=
   ⟨VBs z P, mem z P, ne_top hF hK z P⟩
 
-theorem VPt_eq_single_zP [IsAlgClosed k] (hF : IsFunField k F) (hK : IsFunField k K₁) (z : F →ₐ[k] K₁)
-    (P : HPlace k K₁) : VPt z P = Finsupp.single (placeBelowAlongEmbedding hF hK z P) 1 := by
-  unfold VPt
-  rw [dif_pos ⟨mem z P, ne_top hF hK z P⟩]
-  rfl
-
-theorem zP_surjective [IsAlgClosed k] (hF : IsFunField k F) (hK : IsFunField k K₁) (z : F →ₐ[k] K₁) :
-    Function.Surjective (placeBelowAlongEmbedding hF hK z) := by
-  intro V
-  let _ := z.toRingHom.toAlgebra
-  have : IsScalarTower k F K₁ := IsScalarTower.of_algebraMap_eq (fun c => (z.commutes c).symm)
-  obtain ⟨Q, hQ⟩ := PadicSections.H.YFixQuotA.exists_above (K := k) (FY := K₁) V
-  exact ⟨Q, Subtype.ext hQ⟩
-
 theorem finite_preimage_zP_singleton [IsAlgClosed k] (hF : IsFunField k F) (hK : IsFunField k K₁) (z : F →ₐ[k] K₁)
     (V : HPlace k F) : (placeBelowAlongEmbedding hF hK z ⁻¹' {V}).Finite := by
   obtain ⟨t, ht⟩ := PadicSections.K.exists_isUnif_of_isFunField₄ hF V
@@ -101,12 +89,6 @@ theorem finite_preimage_zP_singleton [IsAlgClosed k] (hF : IsFunField k F) (hK :
   rw [← P.1.valuation_le_one_iff, map_inv₀, hv, inv_one]
 
 end VBelowMap
-
-theorem vBelowMap : PlaceBelowMapExists₂ := by
-  intro k F _ _ _ p l n hS K₁ _ _ hK z
-  obtain ⟨hk, -, -, -, -, hF, -⟩ := hS
-  exact ⟨VBelowMap.placeBelowAlongEmbedding hF hK z, fun P => rfl, VBelowMap.VPt_eq_single_zP hF hK z, VBelowMap.zP_surjective hF hK z,
-    VBelowMap.finite_preimage_zP_singleton hF hK z⟩
 
 end G
 end PadicSections

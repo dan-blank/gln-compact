@@ -54,29 +54,6 @@ def pl (h : ∀ c : kk p K, ((algebraMap (kk p K) L' c : L') : HE.Cl K) = c)
     rw [ValuationSubring.mem_comap, restrictAut_inv₂ L' hD γ a] at this
     exact this)⟩
 
-theorem mem_place_restrictedAut_aux (h : ∀ c : kk p K, ((algebraMap (kk p K) L' c : L') : HE.Cl K) = c)
-    (hD : Dat (p := p) L' Γ lift) (γ : Γ) (x : HPlace (kk p K) L') (a : L') :
-    a ∈ (pl L' h hD γ x).1 ↔ restrictAutToStableSubfield L' (lift γ⁻¹) (hD.1 _) a ∈ x.1 := Iff.rfl
-
-def geometricPlaceAction₂ (h : ∀ c : kk p K, ((algebraMap (kk p K) L' c : L') : HE.Cl K) = c)
-    (hD : Dat (p := p) L' Γ lift) : MulAction Γ (HPlace (kk p K) L') where
-  smul := pl L' h hD
-  one_smul x := by
-    apply Subtype.ext; ext a
-    show a ∈ (pl L' h hD 1 x).1 ↔ _
-    rw [mem_place_restrictedAut_aux]
-    have : restrictAutToStableSubfield L' (lift 1⁻¹) (hD.1 _) a = a := by
-      apply Subtype.ext; rw [coe_restrictAut_apply, inv_one, hD.2.2.1 _ a.2]
-    rw [this]
-  mul_smul γ δ x := by
-    apply Subtype.ext; ext a
-    show a ∈ (pl L' h hD (γ * δ) x).1 ↔ a ∈ (pl L' h hD γ (pl L' h hD δ x)).1
-    rw [mem_place_restrictedAut_aux, mem_place_restrictedAut_aux, mem_place_restrictedAut_aux]
-    have : restrictAutToStableSubfield L' (lift (γ * δ)⁻¹) (hD.1 _) a =
-        restrictAutToStableSubfield L' (lift δ⁻¹) (hD.1 _) (restrictAutToStableSubfield L' (lift γ⁻¹) (hD.1 _) a) := by
-      apply Subtype.ext; rw [coe_restrictAut_apply, coe_restrictAut_apply, coe_restrictAut_apply, mul_inv_rev, hD.2.1 _ _ _ a.2]
-    rw [this]
-
 end GeometricPlaceAction
 end G
 end PadicSections

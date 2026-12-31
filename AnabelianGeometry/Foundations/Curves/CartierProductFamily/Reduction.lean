@@ -45,11 +45,4 @@ def Q : Prop :=
         AddSubgroup.closure {t | ∃ f ∈ C₁.FunctionSubfieldOver (SectionRatioField₂ (k0 K k Ω) T a), ∃ f' ∈ C₂.FunctionSubfieldOver (SectionRatioField₂ (k0 K k Ω) T a),
           t = f ⊗ₜ[Ω] f'})
 
-theorem glue (hF : F) (hM : M) (hQ : Q) : TensorDifferentialAuxiliaryC := by
-  intro p K k Ω _ _ _ _ _ _ _ hp hUm h T hT h8 hz C₁ C₂ h1 h2 Δ₁ Δ₂ π₁ π₂ hm1 hm2 U hU hN
-  obtain ⟨c₀, hc₀⟩ := hM p K k Ω hp hUm h T hT h8 hz C₁ C₂ h1 h2 Δ₁ Δ₂ π₁ π₂ hm1 hm2 U hU hN
-  obtain ⟨c₁, hc₁⟩ := hQ p K k Ω hp hUm h T hT h8 hz C₁ C₂ h1 h2 Δ₁ Δ₂ π₁ π₂ hm1 hm2 U hU
-  refine ⟨max c₀ c₁, hF p K k Ω hp hUm h T hT h8 hz C₁ C₂ h1 h2 Δ₁ Δ₂ π₁ π₂ hm1 hm2 U hU _,
-    fun a ha => ⟨fun D hD => hc₀ _ (le_max_left _ _) a ha D hD, hc₁ _ (le_max_right _ _) a ha⟩⟩
-
 end PadicSections.G.CartierProductFamilyReduction

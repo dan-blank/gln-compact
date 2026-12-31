@@ -40,14 +40,6 @@ theorem adjoin_singleton_inv_eq {ka K : Type} [Field ka] [Field K] [Algebra ka K
     have := inv_mem (IntermediateField.mem_adjoin_simple_self ka a⁻¹)
     rwa [inv_inv] at this
 
-theorem algebraMap_coeff_det_leftMulMatrix_eq {ka K : Type} [Field ka] [Field K] [Algebra ka K] (E E' : IntermediateField ka K) (h : E = E')
-    {ι ι' : Type} [Fintype ι] [Fintype ι'] [DecidableEq ι] [DecidableEq ι'] {m : ℕ}
-    (b : Module.Basis ι E K) (b' : Module.Basis ι' E' K) (e : Fin m → K) (α : Fin m →₀ ℕ) :
-    algebraMap E K ((oneAddGenericMatrix (fun i => Algebra.leftMulMatrix b (e i))).det.coeff α) =
-      algebraMap E' K ((oneAddGenericMatrix (fun i => Algebra.leftMulMatrix b' (e i))).det.coeff α) := by
-  subst h
-  rw [det_oneAddGenericMatrix_basis_indep b b' e]
-
 section
 variable {ka K : Type} [Field ka] [Field K] [Algebra ka K]
 
@@ -71,19 +63,6 @@ theorem valuation_eq_one_of_og_sub_one (V : B.HPlace ka K) (t : K) (ht : B.IsUni
   refine ⟨h2, ?_⟩
   have := Valuation.map_one_add_of_lt _ h2
   rwa [add_sub_cancel] at this
-
-theorem order_inv_sub_one_of_order_sub_one (V : B.HPlace ka K) (a : K) (μ : ℕ) (hμ : 1 ≤ μ) (hex : ∃ t, B.IsUnif V t)
-    (hog : Og V (a - 1) μ) : Og V (a⁻¹ - 1) μ := by
-  obtain ⟨t0, ht0⟩ := hex
-  obtain ⟨-, hva⟩ := valuation_eq_one_of_og_sub_one V t0 ht0 a μ hμ hog
-  have ha0 : a ≠ 0 := by
-    rintro rfl
-    rw [map_zero] at hva
-    exact zero_ne_one hva
-  intro t ht
-  have e1 : a⁻¹ - 1 = -(a - 1) * a⁻¹ := by field_simp; ring
-  rw [e1, map_mul, Valuation.map_neg, map_inv₀, hva, inv_one, mul_one]
-  exact hog t ht
 
 end
 

@@ -40,17 +40,4 @@ def CoefficientGradedSubalgebra (U : ℕ → Submodule F Ω) (h1 : (1 : Submodul
       exact Submodule.mem_one.2 ⟨c, rfl⟩
     · simp
 
-theorem mem_gradedSubalgebra_iff (U : ℕ → Submodule F Ω) (h1 : (1 : Submodule F Ω) ≤ U 0)
-    (hmul : ∀ a b, U a * U b ≤ U (a + b)) (Q : E1[X]) :
-    Q ∈ CoefficientGradedSubalgebra E1 U h1 hmul ↔ ∀ m, ((Q.coeff m : E1) : Ω) ∈ U m := Iff.rfl
-
-theorem monomial_mem_gradedSubalgebra (U : ℕ → Submodule F Ω) (h1 : (1 : Submodule F Ω) ≤ U 0)
-    (hmul : ∀ a b, U a * U b ≤ U (a + b)) (n : ℕ) (v : E1) (hv : (v : Ω) ∈ U n) :
-    monomial n v ∈ CoefficientGradedSubalgebra E1 U h1 hmul := by
-  intro m
-  rw [coeff_monomial]
-  split_ifs with hm
-  · subst hm; exact hv
-  · simp
-
 end PadicSections.G.GradedPolynomialSubring

@@ -8,8 +8,6 @@ def Cen : Prop := ∀ (r : ℕ) [Fact r.Prime] (G : Type) [Group G] [Topological
   (∃ E : IntermediateField ℚ_[r] (PadicAlgCl r), FiniteDimensional ℚ_[r] E ∧ ∀ i g a b, (ρ i g).val a b ∈ E) →
   (∀ i, Submodule.span (PadicAlgCl r) (Set.range fun g => (ρ i g).val) = ⊤) →
   ∃ n, 1 ≤ n ∧ ∃ g ∈ G₀, ∀ i, ρ i (F ^ n * g) ∈ Subgroup.center (GL (Fin (d i)) (PadicAlgCl r))
-def NoFin : Prop := ∀ (G : Type) [Group G] [Fintype G] (d : ℕ) (ρ : G →* GL (Fin d) ℂ),
-  ¬ ∀ k ≤ 12, ∑ g, ‖(ρ g).val.trace‖ ^ (2 * k) = (Fintype.card G : ℝ) * k.factorial
 def Lan : Prop := ∀ B : Multiset ℂ, (∀ n, 1 ≤ n → ((B.map (· ^ n)).sum).re ≤ 0) → ∀ b ∈ B, b = 0
 end PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution
 namespace PadicSections.G.FunctionFieldLanglands

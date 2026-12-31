@@ -39,31 +39,6 @@ theorem un {E F A : Type} [Field E] [Field F] [Algebra E F] [Field A] [Algebra F
     (h₁ M hfd hgal hdeg hunr hle) (h₂ M hfd hgal hdeg hunr hle) f
     (hsM _ (Finset.mem_singleton_self _))
 
-theorem tower_reduction_place_lies_over {E F A : Type} [Field E] [Field F] [Algebra E F] [Field A] [Algebra F A]
-    [Algebra E A] [IsScalarTower E F A] {l : ℕ} {S0 : Set (HPlace E F)}
-    {O : ValuationSubring E} {Fb : Type} [Field Fb] [Algebra (IsLocalRing.ResidueField O) Fb]
-    {Tb : Type} [Field Tb] [Algebra Fb Tb] (halgT : Algebra.IsAlgebraic Fb Tb)
-    (hAc : IsAlgClosed A) (halgA : Algebra.IsAlgebraic F A)
-    (hE : IsClosedEquicharRankOneValuedField E O) (hl : l.Prime) (hl0 : (l : IsLocalRing.ResidueField O) ≠ 0)
-    (R : GoodReductionWithPlaces E O F Fb S0)
-    (B : ValuationSubring (twT E F A l S0))
-    (hBc : B.comap (algebraMap F (twT E F A l S0)) = R.Gr.A)
-    (r : B →+* Tb) (hrs : Function.Surjective r)
-    (hrk : ∀ b : B, r b = 0 ↔ B.valuation (b : twT E F A l S0) < 1)
-    (hrF : ∀ (x : F) (h : algebraMap F (twT E F A l S0) x ∈ B),
-      r ⟨_, h⟩ = algebraMap Fb Tb (R.Gr.red x))
-    (W : ValuationSubring (twT E F A l S0)) (hW : W ≠ ⊤)
-    (hc : ∀ c : E, algebraMap F _ (algebraMap E F c) ∈ W) (V : ValuationSubring Tb)
-    (g : Good (κ := IsLocalRing.ResidueField O) (Fb := Fb) V) (h : Red B r W V)
-    (P : HPlace E F) (hP : P.1 = W.comap (algebraMap F _))
-    (Q : HPlace (IsLocalRing.ResidueField O) Fb) (hQ : Q.1 = V.comap (algebraMap Fb Tb)) :
-    R.Gr.RedAt P Q := by
-  obtain ⟨M, hfd, hgal, hdeg, hunr, hle, -⟩ :=
-    lay halgT hAc halgA hE hl hl0 R B hBc r hrs hrk hrF ∅ (by simp)
-  have := hfd; have := hgal
-  exact ((layer halgT hE hl hl0 R B hBc r hrk hrF M hdeg hunr hle).1 W hW hc).2.2 V g
-    (h M hfd hgal hdeg hunr hle) P hP Q hQ
-
 theorem inj {E F A : Type} [Field E] [Field F] [Algebra E F] [Field A] [Algebra F A]
     [Algebra E A] [IsScalarTower E F A] {l : ℕ} {S0 : Set (HPlace E F)}
     {O : ValuationSubring E} {Fb : Type} [Field Fb] [Algebra (IsLocalRing.ResidueField O) Fb]

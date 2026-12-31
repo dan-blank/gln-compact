@@ -1,7 +1,12 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.TowerGenus.HurwitzStep
-import AnabelianGeometry.Foundations.FundamentalGroups.TowerGenus.Eigenvector
-import AnabelianGeometry.Foundations.FundamentalGroups.TowerGenus.PrimeIndexInduction
+import AnabelianGeometry.Foundations.FundamentalGroups.TowerPlaces.LayerFunctionField
+import AnabelianGeometry.Foundations.Curves.KummerHurwitz.Main
+import AnabelianGeometry.Foundations.FundamentalGroups.TowerGenus.GaloisGenerator
+import AnabelianGeometry.Foundations.FieldTheory.KummerLayers.LayerFunctionField
+import AnabelianGeometry.Foundations.FundamentalGroups.GeneratorRank.KummerStep
+import AnabelianGeometry.Foundations.FieldTheory.KummerLayers.Resolvent
+import AnabelianGeometry.Foundations.FundamentalGroups.TowerKummerTheory.RootsOfUnity
+import AnabelianGeometry.Foundations.FundamentalGroups.GeneratorRank.FinitePGroupStep
 import AnabelianGeometry.Foundations.FundamentalGroups.TowerGaloisGroup.Main
 
 noncomputable section
@@ -107,23 +112,6 @@ theorem step {S : Set (HPlace k L)} (hS : twTowHyp k L A l S)
   rcases eq_or_lt_of_le hg0 with h0 | h1
   · rw [← h0]; exact hgE0
   · nlinarith
-
-theorem genus_le {S : Set (HPlace k L)} (hS : twTowHyp k L A l S)
-    (H : Subgroup (towerGaloisGroup₂ k L A l S)) (hH : IsOpen (H : Set (towerGaloisGroup₂ k L A l S)))
-    (H' : Subgroup (towerGaloisGroup₂ k L A l S)) (hH' : IsOpen (H' : Set (towerGaloisGroup₂ k L A l S))) (hle : H' ≤ H)
-    (a b : ℤ) (ha : letI := layerConstantAlgebra H; IsGenus k (towerLayerField H) a)
-    (hb : letI := layerConstantAlgebra H'; IsGenus k (towerLayerField H') b) : a ≤ b := by
-  have hB : twBase k L A l := ⟨hS.1, hS.2.2.1, hS.2.2.2.1, hS.2.2.2.2.1, hS.2.2.2.2.2.1,
-    hS.2.2.2.2.2.2.1⟩
-  obtain ⟨-, hC, -, hP⟩ := galois_towerGroup_isProL k L A l S hB
-  have hl : l.Prime := hS.2.2.2.2.2.1
-  refine ptTwGenusUpA_ind hl hP H
-    (fun K => ∀ c : ℤ, (letI := layerConstantAlgebra K; IsGenus k (towerLayerField K) c) → a ≤ c)
-    (fun c hc => by letI := layerConstantAlgebra H; exact le_of_eq (PadicSections.Z.isGenus_unique₁₆ ha hc))
-    (fun R K hR hK hKR _ hnor hidx hPR c hc => ?_) H' hH' hle b hb
-  obtain ⟨y, hy, hfix, hyl, hne⟩ := ptTwGenusUpD_y hS R K hK hR hKR hnor hidx
-  obtain ⟨-, gR, hgR, -⟩ := ptFun_holds k L A l S hS R hR
-  exact (hPR gR hgR).trans (step hS R K hR hK hKR y hy hfix hyl hne gR c hgR hc)
 
 end GenusMonotoneInTower
 end G

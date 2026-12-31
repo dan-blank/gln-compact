@@ -82,13 +82,6 @@ theorem divisor_red_scaled_eq (M : GaussModel b F) (i : Fin M.n) {f : F} {c c' :
   exact PadicSections.G.LocalCurveModels.DivisorConstantReduction.div_uniq (M.rd i).1 h2 h'.2
 
 
-theorem or_unique (M : GaussModel b F) {f : F} {s s' : M.SpecialFibrePlace → ℤ} (h : M.IsResidueOrder f s) (h' : M.IsResidueOrder f s') : s = s' := by
-  funext w
-  obtain ⟨i, W⟩ := w
-  obtain ⟨c, E, hE, hs⟩ := h i
-  obtain ⟨c', E', hE', hs'⟩ := h' i
-  rw [hs, hs', divisor_red_scaled_eq M i hE hE']
-
 theorem or_exists (M : GaussModel b F) {f : F} (hf : f ≠ 0) : ∃ s, M.IsResidueOrder f s := by
   have : IsAlgClosed κ := b.ok.1.2.1
   have key : ∀ i, ∃ (c : Ω) (E : HDiv κ (M.Fb i)), IsPrincipalDivisorOf (M.red i (algebraMap Ω F c * f)) E := by

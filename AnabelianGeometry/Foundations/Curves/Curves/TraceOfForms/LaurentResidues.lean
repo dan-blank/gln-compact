@@ -202,13 +202,6 @@ theorem inv_sub_const_mem_of_approx (hE : IsLaurentExpansionAt V t φ) {θ : F} 
     rw [Valuation.map_add_eq_of_lt_left _ (by rw [hv, h1]; exact hvt1), h1]
   rw [← V.1.valuation_le_one_iff, map_inv₀, h2, inv_one]
 
-theorem mem_place_of_approx_const_add_uniformizer (hE : IsLaurentExpansionAt V t φ) {θ : F} {c : k} {M : ℕ} (hM : 2 ≤ M)
-    (hθ : V.1.valuation (θ - algebraMap k F c - t) ≤ V.1.valuation t ^ M) : θ ∈ V.1 := by
-  have hv := valuation_sub_const_eq_uniformizer hE hM hθ
-  have h1 : θ - algebraMap k F c ∈ V.1 := by
-    rw [← V.1.valuation_le_one_iff, hv]; exact hE.1.1.le
-  simpa using V.1.add_mem _ _ h1 (V.2.1 c)
-
 end
 
 end V

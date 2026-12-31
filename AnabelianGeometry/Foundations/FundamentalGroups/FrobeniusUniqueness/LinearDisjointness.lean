@@ -1,7 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.FundamentalGroups.TowerBaseChange.CompositumAutomorphism
-import AnabelianGeometry.Foundations.FieldTheory.LinearDisjointness.TranscendenceDegreeOne
-import AnabelianGeometry.Foundations.FieldTheory.LinearDisjointness.Main
+import ForMathlib.Compatibility.MemLp
 import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.MainTheorem.FunctionFieldStatement
 
 noncomputable section
@@ -121,25 +120,6 @@ theorem iso2 {ka A1 A2 Lb L1 L2 : Type} [Field ka] [Field A1] [Field A2] [Field 
   have e2 : σ.comp τ = RingHom.id L2 :=
     GenBCStepAutA.uniq j2 htop2 _ _ (fun a => by simp [hσa, hτa]) (fun a => by simp [hσj, hτj])
   exact ⟨RingEquiv.ofRingHom σ τ e2 e1, hσa, hσj⟩
-
-theorem linearIndependent_of_closed_constants {k' KK L₁ Sf : Type} [Field k'] [Field KK] [Field L₁] [Field Sf] [Algebra k' L₁]
-    [Algebra KK Sf] [IsAlgClosed k'] (io : k' →+* KK) (jL : L₁ →+* Sf)
-    (hc : ∀ c : k', jL (algebraMap k' L₁ c) = algebraMap KK Sf (io c)) (hL : B.IsFunField k' L₁)
-    (t : L₁) (ht : Transcendental KK (jL t)) :
-    ∀ (m : ℕ) (v : Fin m → L₁), LinearIndependent k' v → LinearIndependent KK (fun i => jL (v i)) := by
-  let _ : Algebra k' KK := io.toAlgebra
-  have hc' : ∀ c : k', jL (algebraMap k' L₁ c) = algebraMap KK Sf (algebraMap k' KK c) := hc
-  have htk : Transcendental k' t := by
-    rintro ⟨p, hp0, hpt⟩
-    apply ht
-    refine ⟨p.map (algebraMap k' KK), (Polynomial.map_ne_zero_iff io.injective).2 hp0, ?_⟩
-    rw [Polynomial.aeval_def, Polynomial.eval₂_map]
-    have e : (algebraMap KK Sf).comp (algebraMap k' KK) = jL.comp (algebraMap k' L₁) := by
-      ext c; exact (hc' c).symm
-    rw [e, ← Polynomial.hom_eval₂, ← Polynomial.aeval_def, hpt, map_zero]
-  obtain ⟨-, ⟨x, -, hxalg⟩, -⟩ := hL
-  have halg := TranscendenceDegreeOne₂.alg_of_fun x t hxalg htk
-  exact LinearDisjointOverAlgClosed.lin_disj jL hc' t ht halg
 
 end LinearDisjointnessClosedField
 end G

@@ -9,17 +9,6 @@ namespace PadicSections.G.Mv
 
 open PadicSections.G.ThetaVarieties
 
-def U1P : Prop :=
-  ∀ (p : ℕ) (k Ω : Type) [Field k] [Field Ω] [Algebra k Ω], p.Prime → IsUniversalDomain p k k Ω →
-    ∀ L : Subfield k, SL p L → IsSeparableOverFinitelyGenerated L →
-    ∃ (r : ℕ) (x : Fin r → k) (Dd : Fin r → Ω → Ω), (∀ i, x i ∈ L) ∧ (∀ i, DerOn (iO L) (Dd i)) ∧
-      (∀ i j, Dd i (algebraMap k Ω (x j)) = if i = j then 1 else 0) ∧
-      (∀ i, ∀ c ∈ iO (Lpw p 1 L), Dd i c = 0) ∧
-      (∀ E : Ω → Ω, DerOn (iO L) E → (∀ j, E (algebraMap k Ω (x j)) = 0) →
-        (∀ c ∈ iO (Lpw p 1 L), E c = 0) → ∀ c ∈ iO L, E c = 0) ∧
-      (∀ c ∈ L, ∃ a : (Fin r → Fin p) → k, (∀ α, a α ∈ Lpw p 1 L) ∧
-        c = ∑ α, a α * ∏ i, x i ^ (α i : ℕ))
-
 def U1L : Prop :=
   ∀ (p : ℕ) (k Ω : Type) [Field k] [Field Ω] [Algebra k Ω], p.Prime → IsUniversalDomain p k k Ω → ∀ C : Cv k Ω,
     C.IsCurveModel → 2 ≤ C.g → ∀ (L : Subfield k) (F₁ : Subfield C.F), SL p L → IsFormOver₂ C L F₁ →
@@ -33,18 +22,6 @@ def U1U : Prop :=
     C.IsCurveModel → 2 ≤ C.g → ∀ (L : Subfield k) (F₁ : Subfield C.F), SL p L → IsFormOver₂ C L F₁ →
     ∀ δ : C.F → C.F, DerOn F₁ δ → (∀ b ∈ iO L, δ (algebraMap Ω C.F b) = 0) →
     (∀ V : C.CurvePlace₂, ∀ f ∈ F₁, f ∈ V.1 → δ f ∈ V.1) → ∀ f ∈ F₁, δ f = 0
-
-def U1T : Prop :=
-  ∀ (p : ℕ) (k Ω : Type) [Field k] [Field Ω] [Algebra k Ω], p.Prime → IsUniversalDomain p k k Ω → ∀ C : Cv k Ω,
-    C.IsCurveModel → ∀ (L : Subfield k) (F₁ : Subfield C.F), SL p L → IsFormOver₂ C L F₁ →
-    ∀ (r : ℕ) (x : Fin r → k) (δ : Fin r → C.F → C.F), (∀ i, x i ∈ L) →
-    (∀ c ∈ L, ∃ a : (Fin r → Fin p) → k, (∀ α, a α ∈ Lpw p 1 L) ∧
-        c = ∑ α, a α * ∏ i, x i ^ (α i : ℕ)) →
-    (∀ i, DerOn F₁ (δ i)) → (∀ i j, δ i (algebraMap k C.F (x j)) = if i = j then 1 else 0) →
-    (∀ i, ∀ c ∈ Lpw p 1 L, δ i (algebraMap k C.F c) = 0) →
-    (∀ i j, ∀ f ∈ F₁, δ i (δ j f) = δ j (δ i f)) → (∀ i, ∀ f ∈ F₁, (δ i)^[p] f = 0) →
-    (∀ i, ∀ V : C.CurvePlace₂, ∀ f ∈ F₁, f ∈ V.1 → δ i f ∈ V.1) →
-    ∃ F' ≤ F₁, IsFormOver₂ C (Lpw p 1 L) F'
 
 def DerivationPthIterate : Prop :=
   ∀ (R : Type) [Field R] (p : ℕ), p.Prime → CharP R p → ∀ (S : Subfield R) (δ : R → R),

@@ -1,6 +1,7 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Families.MarkedCurves.LiftLimits
-import AnabelianGeometry.Foundations.Valuations.DecompositionGroup.FrobeniusInertiaGenerate
+import AnabelianGeometry.Foundations.Valuations.DecompositionGroup.ResidueFieldImage
+import AnabelianGeometry.Foundations.Valuations.DecompositionGroup.FiniteResidueField
 
 noncomputable section
 
@@ -81,51 +82,6 @@ theorem closed [CompactSpace E] [T2Space E] (htr : IsDecompositionActionOnCurve 
     simp only [Fh, dif_pos hh]
     exact ((spec h hh).choose_spec.2.2 τ _ (ad_apply _ τ)).symm
   exact tendsto_nhds_unique hL hR
-
-theorem act_of_keep {h : HE.GK K} (hk : ∀ a, h a ∈ u ↔ a ∈ u) : HE.act h u = u := by
-  ext a
-  rw [mem_act]
-  have := hk (h.symm a)
-  rw [AlgEquiv.apply_symm_apply] at this
-  exact this.symm
-
-theorem mem_fr (htr : IsDecompositionActionOnCurve D tr) : π D.e ∈ LiftableDecompositionSubgroup htr := by
-  have hh : HE.act (π D.e) u = u := act_of_keep D.hFr.2.1
-  refine ⟨hh, D.ph, htr.2.2.2.2.2.1 _ hh D.hFr, D.e, rfl, fun τ τ' hτ => D.hR τ τ' (fun x => ?_)⟩
-  have := hτ (D.ph.symm x)
-  rwa [RingEquiv.apply_symm_apply] at this
-
-theorem mem_inert (htr : IsDecompositionActionOnCurve D tr) {S₀ : Set (ValuationSubring K)} (hI : InertiaInnerOutside π S₀) (hu : u ≠ ⊤)
-    (hb : HE.below u ∉ S₀) (hs : Function.Surjective π) {h : HE.GK K} (hin : HE.InertAt h u) :
-    h ∈ LiftableDecompositionSubgroup htr := by
-  have hh : HE.act h u = u := act_of_keep hin.1
-  obtain ⟨e₁, he₁⟩ := hs h
-  obtain ⟨f, hf, hfx⟩ := hI u hu hb e₁ (he₁ ▸ hin)
-  refine ⟨hh, RingEquiv.refl _, fun x => ?_, f⁻¹ * e₁, ?_, fun τ τ' hτ => ?_⟩
-  · rw [htr.2.2.1 h hh hin x]; rfl
-  · rw [map_mul, map_inv, MonoidHom.mem_ker.1 hf, inv_one, one_mul, he₁]
-  · have : τ' = τ := AlgEquiv.ext fun x => hτ x
-    subst this
-    have := hfx _ (D.al τ').2
-    rw [show (f⁻¹ * e₁) * (D.al τ' : E) * (f⁻¹ * e₁)⁻¹ = f⁻¹ * (e₁ * (D.al τ' : E) * e₁⁻¹) * f by group,
-      this]
-    group
-
-theorem towerAutomorphismLift_holds : FrobeniusDatumAction.TowerAutomorphismLift₂ := by
-  intro p l n g ka K _ _ _ _ _ E _ _ _ _ _ _ π c S₀ PL hy u hu D tr htr h hh gh hgh
-  obtain ⟨hp, -, -, hK, hπ, hs, -, hI, hPL, hD, -⟩ := hy
-  have hu0 : u ≠ ⊤ := fun e => hD.1 (e ▸ hu)
-  have hgen : insert (π D.e) {i | HE.InertAt i u} ⊆ (DecompositionLiftGroup.LiftableDecompositionSubgroup htr : Set (HE.GK K)) := by
-    intro i hi
-    rcases hi with rfl | hi
-    · exact DecompositionLiftClosed.mem_fr htr
-    · exact DecompositionLiftClosed.mem_inert htr hI hu0 (hPL u hu) hs hi
-  have hle := (Subgroup.closure_le _).2 hgen
-  have hcl := DecompositionLiftClosed.closed htr hπ
-  have hgG : h ∈ DecompositionLiftGroup.LiftableDecompositionSubgroup htr :=
-    hcl.closure_subset (closure_mono hle (FamCut.decomposition_le_closure_frobenius_inertia p ka K hp hK u D.d (π D.e) hu0 D.hD D.hFr h hh))
-  obtain ⟨hh', ψ₀, hok₀, e₀, hP₀⟩ := hgG
-  exact DecompositionLiftGroup.transfer hok₀ hP₀ (show DecompositionLiftGroup.LOk D tr h hh gh from hgh)
 
 end DecompositionLiftClosed
 end G

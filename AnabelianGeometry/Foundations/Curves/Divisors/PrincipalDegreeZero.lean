@@ -37,20 +37,6 @@ theorem finrank_shift (f : L) (hf : f ≠ 0) (P : B.HDiv k L) (hP : B.IsDivOf k 
   · ext g; simp [mul_inv_cancel_left₀ hf]
   · ext g; simp [inv_mul_cancel_left₀ hf]
 
-theorem deg_eq_zero_of_isDivOf {g : ℤ} {K0 : B.HDiv k L} {om : (B.HPlace k L → L) →ₗ[k] k} (hW : WeilDifferentialData k L g K0 om)
-    (f : L) (hf : f ≠ 0) (P : B.HDiv k L) (hP : B.IsDivOf k L f P) : P.deg = 0 := by
-  have h0 := hW.2.2.2.2.2.2.2 0
-  have h1 := hW.2.2.2.2.2.2.2 P
-  have e1 := finrank_shift f hf P hP 0
-  have e2 := finrank_shift f hf P hP (K0 - P)
-  rw [zero_add] at e1
-  rw [sub_add_cancel] at e2
-  rw [e1, ← e2] at h1
-  rw [sub_zero] at h0
-  have hd0 : (0 : B.HDiv k L).deg = 0 := by simp [B.HDiv.deg]
-  rw [hd0] at h0
-  linarith
-
 end DivisorShiftDimension
 end G
 end PadicSections

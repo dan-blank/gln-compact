@@ -3,7 +3,9 @@ import AnabelianGeometry.Foundations.Curves.KummerHurwitz.CanonicalDegree
 import AnabelianGeometry.Foundations.Curves.CartierOperator.LocalDifferentials
 import AnabelianGeometry.Foundations.Curves.CartierOperator.KernelAndOrders
 import AnabelianGeometry.Foundations.Curves.CartierInjectivity.CoefficientOrder
-import AnabelianGeometry.Foundations.Curves.CartierOperator.ComponentRegularity
+import AnabelianGeometry.Foundations.WildCovers.Chart.UnitConditionGeometric
+import AnabelianGeometry.Foundations.WildCovers.FunctionFields.PlacesAndForms
+import AnabelianGeometry.Foundations.FunctionFields.KummerCover.UniformizerValue
 
 namespace PadicSections
 namespace G

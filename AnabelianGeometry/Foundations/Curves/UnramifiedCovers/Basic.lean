@@ -45,21 +45,11 @@ def UnramifiedGaloisCover₂.pull (c : UnramifiedGaloisCover₂ k F F') (D : HDi
 theorem UnramifiedGaloisCover₂.pull_apply (c : UnramifiedGaloisCover₂ k F F') (D : HDiv k F) (P' : HPlace k F') :
     c.pull D P' = D (c.res P') := rfl
 
-def UnramifiedGaloisCover₂.pullHom (c : UnramifiedGaloisCover₂ k F F') : HDiv k F →+ HDiv k F' where
-  toFun := c.pull
-  map_zero' := by ext P'; simp [UnramifiedGaloisCover₂.pull_apply]
-  map_add' D E := by ext P'; simp [UnramifiedGaloisCover₂.pull_apply]
-
 def DegreePullback : Prop :=
   ∀ (k F F' : Type) [Field k] [IsAlgClosed k] [Field F] [Field F'] [Algebra k F] [Algebra k F']
     [Algebra F F'] [IsScalarTower k F F'], IsFunField k F → IsFunField k F' →
     ∀ (c : UnramifiedGaloisCover₂ k F F') (D : HDiv k F),
       HDiv.deg (c.pull D) = (Module.finrank F F' : ℤ) * HDiv.deg D
-
-def PushPullbackDivisor : Prop :=
-  ∀ (k F F' : Type) [Field k] [IsAlgClosed k] [Field F] [Field F'] [Algebra k F] [Algebra k F']
-    [Algebra F F'] [IsScalarTower k F F'], IsFunField k F → IsFunField k F' →
-    ∀ (c : UnramifiedGaloisCover₂ k F F') (D : HDiv k F), c.push (c.pull D) = Module.finrank F F' • D
 
 def InvariantDivisorIsPullback : Prop :=
   ∀ (k F F' : Type) [Field k] [IsAlgClosed k] [Field F] [Field F'] [Algebra k F] [Algebra k F']
@@ -92,27 +82,6 @@ def IsFam (M : HDiv k F') (h : (F' ≃ₐ[F] F') → F') : Prop :=
 
 def omega (h : (F' ≃ₐ[F] F') → F') (σ τ : F' ≃ₐ[F] F') : F' :=
   h σ * σ (h τ) / (h τ * τ (h σ))
-
-def CommutatorIsConstant : Prop :=
-  ∀ (k F F' : Type) [Field k] [IsAlgClosed k] [Field F] [Field F'] [Algebra k F] [Algebra k F']
-    [Algebra F F'] [IsScalarTower k F F'], IsFunField k F → IsFunField k F' → UnramifiedGaloisCover₂ k F F' →
-    (∀ σ τ : F' ≃ₐ[F] F', σ * τ = τ * σ) →
-    ∀ (M : HDiv k F') (h : (F' ≃ₐ[F] F') → F'), IsFam M h →
-      ∀ σ τ, ∃ a : k, omega h σ τ = algebraMap k F' a
-
-def CommutatorDependsOnClass : Prop :=
-  ∀ (k F F' : Type) [Field k] [IsAlgClosed k] [Field F] [Field F'] [Algebra k F] [Algebra k F']
-    [Algebra F F'] [IsScalarTower k F F'], IsFunField k F → IsFunField k F' → UnramifiedGaloisCover₂ k F F' →
-    (∀ σ τ : F' ≃ₐ[F] F', σ * τ = τ * σ) →
-    ∀ (M M' : HDiv k F') (h h' : (F' ≃ₐ[F] F') → F'), IsFam M h → IsFam M' h' →
-      M' - M ∈ Prin k F' → omega h = omega h'
-
-def CommutatorMultiplicative : Prop :=
-  ∀ (k F F' : Type) [Field k] [IsAlgClosed k] [Field F] [Field F'] [Algebra k F] [Algebra k F']
-    [Algebra F F'] [IsScalarTower k F F'], IsFunField k F → IsFunField k F' → UnramifiedGaloisCover₂ k F F' →
-    (∀ σ τ : F' ≃ₐ[F] F', σ * τ = τ * σ) →
-    ∀ (M M' : HDiv k F') (h h' : (F' ≃ₐ[F] F') → F'), IsFam M h → IsFam M' h' →
-      IsFam (M + M') (h * h') ∧ ∀ σ τ, omega (h * h') σ τ = omega h σ τ * omega h' σ τ
 
 def FirstAuxiliaryTheorem : Prop :=
   ∀ (k F F' : Type) [Field k] [IsAlgClosed k] [Field F] [Field F'] [Algebra k F] [Algebra k F']

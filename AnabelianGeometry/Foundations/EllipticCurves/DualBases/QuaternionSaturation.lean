@@ -19,11 +19,6 @@ theorem isInSaturation_neg {H : Type} [AddCommGroup H] {L : AddSubgroup H} {x : 
   obtain ⟨N1, h1, m1⟩ := hx
   exact ⟨N1, h1, by rw [smul_neg]; exact neg_mem m1⟩
 
-theorem linearMap_finset_sum_comp {K V W Z : Type} [CommRing K] [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
-    [AddCommGroup Z] [Module K Z] {ι : Type} (s : Finset ι) (T : ι → W →ₗ[K] Z) (G : V →ₗ[K] W) :
-    (∑ b ∈ s, T b) ∘ₗ G = ∑ b ∈ s, T b ∘ₗ G := by
-  apply LinearMap.ext; intro z; simp [LinearMap.sum_apply]
-
 section U4B
 variable {l : ℕ} [Fact l.Prime] {k : FinitePadicSubfield l} {ρ : ℝ} {f : ℕ} {R : Type} [NormedCommRing R] {P : HeightTwoPeriodRing k ρ f R} {r : ℕ}
   {Ω κ F : Type} [Field Ω] [Field κ] [Field F] [Algebra Ω F] {b : ConstantFieldWithResidueMap l Ω κ} {M : GaussModel b F} {τ : Au l → ConstantPreservingAut₃ Ω F}

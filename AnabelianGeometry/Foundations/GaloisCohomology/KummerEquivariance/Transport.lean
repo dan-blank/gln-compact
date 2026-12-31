@@ -46,10 +46,6 @@ def kummerCompatible (d : KummerDatumOverConstants p l D io) (φ : Multiplicativ
     (y' : HE.Cl K) = RatFunc.eval (d.k.subtype.comp ((si : d.k →+* d.k).comp d.io')) y h →
     φ (d.ka x) = d.br y'
 
-theorem kummerCompatible_iff (d : KummerDatumOverConstants p l D io) (φ : Multiplicative d.DD →* Multiplicative d.DD)
-    (u : D.Om) (y : HE.Cl K) (si : d.k ≃+* d.k) :
-    (d.toFree (φ.comp d.ka)).HasTwistedCharacterValue u y si ↔ kummerCompatible d φ u y si := Iff.rfl
-
 theorem notMem_k0_of_kummerCompatible (d : KummerDatumOverConstants p l D io) (φ : Multiplicative d.DD →* Multiplicative d.DD)
     (u : D.Om) (y : HE.Cl K) (si : d.k ≃+* d.k)
     (hG : kummerCompatible d φ u y si) (a : d.k0) (hv : u + a ≠ 0) : u ∉ d.k0 := by

@@ -84,6 +84,4 @@ theorem fix : PadicSections.G.ConstantModelReduction.Fix := by
   rw [this]
   exact C.F₀.div_mem ha₁F hb₁F
 
-theorem partB : PadicSections.G.ConstantModelReduction.PartB := PadicSections.G.ConstantModelOfFixedField.partB_of_fix fix
-
 end PadicSections.G.LiftFixedField

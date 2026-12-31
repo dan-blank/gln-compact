@@ -41,9 +41,6 @@ theorem Nf_kpow_eq_Nf_mul (s : ConstantPreservingAut₃ k M) (n j : ℕ) : Place
   ext V
   simp only [PlacesFixedByIterate, Set.mem_setOf_eq, push_constantAutPow, ← Function.iterate_mul]
 
-theorem nf_one (s : ConstantPreservingAut₃ k M) : PlacesFixedByIterate s 1 = {V | HPlace.push s V = V} := by
-  ext V; simp [PlacesFixedByIterate]
-
 end Ops
 
 def restr {k M : Type} [Field k] [Field M] [Algebra k M] (φ : ConstantPreservingAut₃ k M)
@@ -61,10 +58,6 @@ def restr {k M : Type} [Field k] [Field M] [Algebra k M] (φ : ConstantPreservin
   keep_symm := fun c => by
     obtain ⟨c', h⟩ := φ.keep_symm c
     exact ⟨c', Subtype.ext (by simpa using h)⟩
-
-theorem restr_apply {k M : Type} [Field k] [Field M] [Algebra k M] (φ : ConstantPreservingAut₃ k M)
-    (K0 : IntermediateField k M) (h1 : ∀ x ∈ K0, φ.σ x ∈ K0) (h2 : ∀ x ∈ K0, φ.σ.symm x ∈ K0)
-    (x : K0) : ((restr φ K0 h1 h2).σ x : M) = φ.σ x := rfl
 
 def GaloisFixedPlaceCountOfFinite : Prop := ∀ (k K0 M : Type) [Field k] [Field K0] [Field M] [Algebra k K0]
   [Algebra K0 M] [Algebra k M] [IsScalarTower k K0 M] [FiniteDimensional K0 M] [IsGalois K0 M]

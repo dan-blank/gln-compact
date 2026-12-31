@@ -39,19 +39,6 @@ def WeilPairingExists₂ : Prop := ∀ (k F : Type u) [Field k] [IsAlgClosed k] 
   IsFunField k F → ∀ N : ℕ, 1 ≤ N → (N : k) ≠ 0 →
     ∃ e : PicardZero k F → PicardZero k F → k, IsWeilPairingOfLevel N e ∧ WeilPairingProperties₂ N e
 
-def WeilPairingGaloisFormula : Prop := ∀ (k F : Type u) [Field k] [IsAlgClosed k] [Field F] [Algebra k F],
-  IsFunField k F → ∀ N : ℕ, 1 ≤ N → (N : k) ≠ 0 → ∀ e : PicardZero k F → PicardZero k F → k,
-    IsWeilPairingOfLevel N e → ∀ (hd : PlaceDegreeAutInvariant.{u}) (s : ConstantPreservingAut₃ k F) (τ : k ≃+* k), ActsOnConstantsBy s τ →
-    ∀ (D E B : DegreeZeroDivisors k F) (f : F), f ≠ 0 → IsDivOf k F f (N • (D : HDiv k F)) →
-      HDiv.push s (D : HDiv k F) = D → s.σ f = f → HDiv.push s (E : HDiv k F) = E →
-      Disjoint (D : HDiv k F).support (E : HDiv k F).support → N • DegreeZeroClass B = DegreeZeroClass E →
-      ∃ β : k, β ≠ 0 ∧ (∀ z : k, IsValueOnDivisor f E z → β ^ N = z) ∧
-        e (DegreeZeroClass D) (PicardZero.push hd s (DegreeZeroClass B) - DegreeZeroClass B) = τ β / β
-
-def WeilPairingPerfect₂ : Prop := ∀ (k F : Type u) [Field k] [IsAlgClosed k] [Field F] [Algebra k F],
-  IsFunField k F → ∀ N : ℕ, 1 ≤ N → (N : k) ≠ 0 → ∀ e : PicardZero k F → PicardZero k F → k,
-    IsWeilPairingOfLevel N e → ∀ x : PicardZero k F, N • x = 0 → x ≠ 0 → ∃ y : PicardZero k F, N • y = 0 ∧ e x y ≠ 1
-
 def WeilPairingLevelCompat : Prop := ∀ (k F : Type u) [Field k] [IsAlgClosed k] [Field F] [Algebra k F],
   IsFunField k F → ∀ N N₁ : ℕ, 1 ≤ N → 1 ≤ N₁ → ((N * N₁ : ℕ) : k) ≠ 0 →
     ∀ e e₁ : PicardZero k F → PicardZero k F → k, IsWeilPairingOfLevel N e → IsWeilPairingOfLevel (N * N₁) e₁ →

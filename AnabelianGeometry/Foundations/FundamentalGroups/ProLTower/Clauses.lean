@@ -47,8 +47,6 @@ def GeometricFunctionFieldTowerExists : Prop := ForallGlobalFunctionField fun p 
     (S : Set (HPlace (kF (K := K) p) L)) (rs : X.G →* RingAut (twT (kF (K := K) p) L (HE.Cl K) l S)),
     GeometricFunctionFieldClauses p l X L S rs ∧ TowerPlacesClause p l X L S rs ∧ TowerTopologyClause p l X L S rs
 
-def TowerComparisonOfRefined : Prop := GeometricFunctionFieldTowerExists → Br
-
 end AffineCurveCorrespondences
 end G
 end PadicSections

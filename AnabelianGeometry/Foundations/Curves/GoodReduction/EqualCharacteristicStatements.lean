@@ -89,28 +89,6 @@ def Api_Kummer5G : Prop :=
         (W' : HPlace (IsLocalRing.ResidueField O) Fb'), V.deg = 1 →
         V'.1.comap (algebraMap F F') = V.1 → G.RedAt V W → G'.RedAt V' W' → W'.1.comap ι = W.1
 
-def DifferentialFormsReduction : Prop :=
-  ∀ (E : Type u) [Field E] (O : ValuationSubring E) (F : Type u) [Field F] [Algebra E F]
-    (Fb : Type u) [Field Fb] [Algebra (IsLocalRing.ResidueField O) Fb],
-    ClosedRk1G E O →
-    PerfectField (IsLocalRing.ResidueField O) → ∀ (G : GoodRed E O F Fb) (_ : G.NoDefect) (h : G.DegreeOnePlaceReductionUnique)
-    (D : HDiv E F), (∀ V ∈ D.support, V.deg = 1) →
-    (∀ ω ∈ PadicSections.O.BoundedPoleForms E F D, ∀ ωb, G.FormRedTo ω ωb →
-      ωb ∈ PadicSections.O.BoundedPoleForms (IsLocalRing.ResidueField O) Fb (G.redDiv2 h D)) ∧
-    (Module.finrank E (PadicSections.O.BoundedPoleForms E F D) =
-        Module.finrank (IsLocalRing.ResidueField O) (PadicSections.O.BoundedPoleForms (IsLocalRing.ResidueField O) Fb
-          (G.redDiv2 h D)) →
-      ∀ ωb ∈ PadicSections.O.BoundedPoleForms (IsLocalRing.ResidueField O) Fb (G.redDiv2 h D),
-        ∃ ω ∈ PadicSections.O.BoundedPoleForms E F D, G.FormRedTo ω ωb)
-
-def FormReductionWellDefined : Prop :=
-  ∀ (E : Type u) [Field E] (O : ValuationSubring E) (F : Type u) [Field F] [Algebra E F]
-    (Fb : Type u) [Field Fb] [Algebra (IsLocalRing.ResidueField O) Fb],
-    ClosedRk1G E O →
-    PerfectField (IsLocalRing.ResidueField O) → ∀ (G : GoodRed E O F Fb) (_ : G.NoDefect)
-    (ω : KaehlerDifferential E F) (ωb ωb' : KaehlerDifferential (IsLocalRing.ResidueField O) Fb),
-    G.FormRedTo ω ωb → G.FormRedTo ω ωb' → ωb = ωb'
-
 end G
 end PadicSections
 

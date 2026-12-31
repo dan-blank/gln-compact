@@ -38,22 +38,6 @@ theorem isGenus_of_ringEquiv₂ {K F K' F' : Type} [Field K] [Field F] [Algebra 
 variable {k L X Y : Type} [Field k] [Field L] [Algebra k L] [Field X] [Field Y] [Algebra L X]
   [Algebra L Y]
 
-theorem isGenus_iff_of_algEquiv (e : X ≃ₐ[L] Y) (g : ℤ) :
-    @IsGenus k X _ _ (RingHom.toAlgebra ((algebraMap L X).comp (algebraMap k L))) g ↔
-      @IsGenus k Y _ _ (RingHom.toAlgebra ((algebraMap L Y).comp (algebraMap k L))) g := by
-  letI := RingHom.toAlgebra ((algebraMap L X).comp (algebraMap k L))
-  letI := RingHom.toAlgebra ((algebraMap L Y).comp (algebraMap k L))
-  exact ⟨isGenus_of_ringEquiv₂ (RingEquiv.refl k) e.toRingEquiv (fun c => e.commutes (algebraMap k L c)),
-    isGenus_of_ringEquiv₂ (RingEquiv.refl k) e.symm.toRingEquiv
-      (fun c => e.symm.commutes (algebraMap k L c))⟩
-
-theorem card_pic0Tors_eq_of_algEquiv (e : X ≃ₐ[L] Y) (n : ℕ) :
-    Nat.card (@Pic0Tors k X _ _ (RingHom.toAlgebra ((algebraMap L X).comp (algebraMap k L))) n) =
-      Nat.card (@Pic0Tors k Y _ _ (RingHom.toAlgebra ((algebraMap L Y).comp (algebraMap k L))) n) := by
-  letI := RingHom.toAlgebra ((algebraMap L X).comp (algebraMap k L))
-  letI := RingHom.toAlgebra ((algebraMap L Y).comp (algebraMap k L))
-  exact card_pic0Tors_eq_of_ringEquiv (RingEquiv.refl k) e.toRingEquiv (fun c => e.commutes (algebraMap k L c)) n
-
 end G
 end PadicSections
 

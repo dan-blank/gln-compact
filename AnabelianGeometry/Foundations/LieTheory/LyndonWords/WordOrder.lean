@@ -22,8 +22,6 @@ theorem lt_of_len {a b : List X} (h : a < b) (hl : b.length < a.length) (x y : L
     a ++ x < b ++ y :=
   app_lt h (fun hp => absurd hp.length_le (by omega)) x y
 
-theorem ne_nil {w : List X} (h : LyndonWordBrackets.IsLyndon w) : w ≠ [] := h.1
-
 theorem app_lt_right {l m : List X} (hm : LyndonWordBrackets.IsLyndon m) (hl : l ≠ []) (h : l < m) :
     l ++ m < m := by
   by_cases hp : l <+: m

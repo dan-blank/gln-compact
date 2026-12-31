@@ -24,10 +24,6 @@ theorem isDivOf_pow_nsmul₄ {f : F} {D : HDiv k F} (hf : IsDivOf k F f D) :
       rw [pow_succ, succ_nsmul]
       exact isDivOf_mul_add₆ (isDivOf_pow_nsmul₄ hf n) hf
 
-theorem isDivOf_one_zero₄ : IsDivOf k F (1 : F) 0 := by
-  intro V t ht
-  simp
-
 theorem divisor_eq_of_nsmul_eq {n : ℕ} (hn : 1 ≤ n) {D D' : HDiv k F} (h : n • D = n • D') :
     D = D' := by
   ext V

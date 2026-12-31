@@ -17,14 +17,6 @@ theorem torsion_exists_pow_smul_eq_zero_of_mem_primaryComponent {G : Type} [AddC
     (h : y ∈ AddCommGroup.primaryComponent G l) : ∃ m : ℕ, l ^ m • y = 0 := by
   exact h
 
-def primaryComponentMap {G H : Type} [AddCommGroup G] [AddCommGroup H] (l : ℕ) [Fact l.Prime] (f : G →+ H) :
-    AddCommGroup.primaryComponent G l →+ AddCommGroup.primaryComponent H l where
-  toFun x := ⟨f x, by
-    obtain ⟨m, hm⟩ := torsion_exists_pow_smul_eq_zero_of_mem_primaryComponent l (x : G) x.2
-    exact mem_primaryComponent_of_pow_smul_eq_zero l (f x) m (by rw [← map_nsmul, hm, map_zero])⟩
-  map_zero' := by ext; simp
-  map_add' x y := by ext; simp
-
 theorem exists_mul_pow_smul_eq_self_of_prime_ne (p l : ℕ) (hp : p.Prime) (hl : l.Prime) (hlp : l ≠ p) (N n : ℕ) :
     ∃ q : ℤ, ∀ (G : Type) [AddCommGroup G] (y : G), l ^ n • y = 0 → (q * (p : ℤ) ^ N) • y = y := by
   have hc : Nat.Coprime (p ^ N) (l ^ n) :=

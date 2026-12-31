@@ -10,8 +10,6 @@ open HE LFunctionModPrime KummerReductionSourceData
 
 variable {K : Type} [Field K] {p : ℕ} {kk : Type} [Field kk]
 
-theorem mem_kO_iff_mem_kSet (x : Cl K) : x ∈ kO (Cl K) p ↔ x ∈ kSet (K := K) p := Iff.rfl
-
 theorem memO (hp : p.Prime) [CharP (Cl K) p] (x : ClosureConstantField (K := K) p) :
     (x : Cl K) ∈ kO (Cl K) p := by
   have h := (mem_closureConstantField_iff hp (x : Cl K)).1 x.2
@@ -182,30 +180,6 @@ theorem chi_inv_mul (om : TeichmullerMapData kk p) {Q l : ℕ} (io : Subring.clo
     conv_lhs => rw [← h1 x hx]
     rw [← AlgEquiv.mul_apply, inv_mul_cancel, AlgEquiv.one_apply]
   rw [← chi_mul om io hE m hm hQm hQ hb hy g⁻¹ g h1', inv_mul_cancel, chi_one om io hE (y_ne hQ hb hy)]
-
-theorem chi_conj (om : TeichmullerMapData kk p) {Q l : ℕ} (io : Subring.closure (SUnitExceptionalSet.TeichmullerImageOfFiniteField om Q) →+* ZMod l)
-    {ep : Cl K → AlgebraicClosure kk}
-    (m : ℕ) (hm : 1 ≤ m) (hQm : Q = p ^ m) (hQ : 2 ≤ Q) {b : K} (hb : b ≠ 0)
-    {y : Cl K} (hy : y ^ (Q - 1) = algebraMap K (Cl K) b) (ga g : GK K)
-    (hga : ∀ x ∈ kSet (K := K) p, ga x = x ^ Q)
-    (h1 : ∀ x ∈ kSet (K := K) p, g x = x) :
-    chi om io ep y (ga * g * ga⁻¹) = chi om io ep y g := by
-  unfold chi
-  congr 3
-  have hy0 := y_ne hQ hb hy
-  obtain ⟨hr, -⟩ := ratio_mem m hm hQm hQ hb hy ga⁻¹
-  obtain ⟨hc, hcQ⟩ := ratio_mem m hm hQm hQ hb hy g
-  set ρ := ga⁻¹ y / y with hρ
-  set c := g y / y with hcd
-  have e1 : ga⁻¹ y = ρ * y := by rw [hρ]; field_simp
-  have e2 : g y = c * y := by rw [hcd]; field_simp
-  have e3 : ga ρ * ga y = y := by
-    rw [← map_mul, ← e1, ← AlgEquiv.mul_apply, mul_inv_cancel, AlgEquiv.one_apply]
-  have e4 : (ga * g * ga⁻¹) y = c * y := by
-    rw [AlgEquiv.mul_apply, AlgEquiv.mul_apply, e1, map_mul, h1 ρ hr, e2, map_mul, map_mul,
-      hga c hc, hcQ]
-    linear_combination c * e3
-  rw [e4]; field_simp
 
 end Chi
 

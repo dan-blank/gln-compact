@@ -16,11 +16,5 @@ theorem tower_isGalois₂ (S : Set (HPlace k L)) : IsGalois L (twT k L A l S) :=
     fun E => E.2.2.1.to_isSeparable
   exact isGalois_iff.2 ⟨inferInstance, inferInstance⟩
 
-theorem finiteDimensional_towerLayerField_of_isOpen {S : Set (HPlace k L)} (H : Subgroup (towerGaloisGroup₂ k L A l S))
-    (hH : IsOpen (H : Set (towerGaloisGroup₂ k L A l S))) : FiniteDimensional L (towerLayerField H) := by
-  have := tower_isGalois₂ (k := k) (A := A) (l := l) S
-  refine (InfiniteGalois.isOpen_iff_finite (IntermediateField.fixedField H)).1 ?_
-  exact Subgroup.isOpen_mono ((IntermediateField.le_iff_le H _).1 le_rfl) hH
-
 end G
 end PadicSections

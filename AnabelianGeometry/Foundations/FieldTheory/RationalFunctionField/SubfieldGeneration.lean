@@ -34,19 +34,6 @@ theorem exch {Kb Ω : Type} [Field Kb] [Field Ω] [Algebra Kb Ω] (xh y : Ω) (h
   rw [hr] at h4
   exact h4 hyx
 
-theorem ratFunc_mem_subfield_of_C_X_mem {Kb : Type} [Field Kb] (S : Subfield (RatFunc Kb)) (hC : ∀ c, RatFunc.C c ∈ S)
-    (hX : (RatFunc.X : RatFunc Kb) ∈ S) (x : RatFunc Kb) : x ∈ S := by
-  have hp : ∀ p : Kb[X], algebraMap Kb[X] (RatFunc Kb) p ∈ S := by
-    intro p
-    induction p using Polynomial.induction_on with
-    | C c => rw [RatFunc.algebraMap_C]; exact hC c
-    | add p q hp hq => rw [map_add]; exact S.add_mem hp hq
-    | monomial n c h =>
-      rw [pow_succ, ← mul_assoc, map_mul, RatFunc.algebraMap_X]
-      exact S.mul_mem h hX
-  obtain ⟨p, q, -, rfl⟩ := IsFractionRing.div_surjective (A := Kb[X]) x
-  exact S.div_mem (hp p) (hp q)
-
 end TranscendenceExchange
 end G
 end PadicSections

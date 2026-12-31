@@ -31,8 +31,6 @@ theorem mem_of_fixed (hAx : PadicSections.G.SectionDatumSenTheory.AxLemma₄) (k
     nlinarith [abs_nonneg c]
   linarith
 
-theorem isIsometryFixingField_one (k : FinitePadicSubfield l) : IsIsometryFixingField k (1 : Au l) := ⟨fun _ => rfl, fun _ _ => rfl⟩
-
 theorem isIsometryFixingField_mul (k : FinitePadicSubfield l) {σ τ : Au l} (hσ : IsIsometryFixingField k σ) (hτ : IsIsometryFixingField k τ) : IsIsometryFixingField k (σ * τ) :=
   ⟨fun z => by show ‖σ (τ z)‖ = ‖z‖; rw [hσ.1, hτ.1], fun a ha => by show σ (τ a) = a; rw [hτ.2 a ha, hσ.2 a ha]⟩
 
@@ -44,9 +42,6 @@ def P (k : FinitePadicSubfield l) (z : ℂ_[l]) : ℂ_[l][X] := ∏ t ∈ T k z,
 
 theorem mem_T (k : FinitePadicSubfield l) (z : ℂ_[l]) (h : (orb k z).Finite) (w : ℂ_[l]) : w ∈ T k z ↔ w ∈ orb k z := by
   simp [T, h]
-
-theorem self_mem (k : FinitePadicSubfield l) (z : ℂ_[l]) (h : (orb k z).Finite) : z ∈ T k z :=
-  (mem_T k z h z).mpr ⟨1, isIsometryFixingField_one k, rfl⟩
 
 theorem image_eq (k : FinitePadicSubfield l) (z : ℂ_[l]) (h : (orb k z).Finite) (σ : Au l) (hσ : IsIsometryFixingField k σ) :
     (T k z).image σ = T k z := by

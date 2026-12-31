@@ -57,10 +57,6 @@ def resω {T : Type} [Field T] [Algebra k T] (Z F : IntermediateField k T) (ω :
     simp only [this, AlgEquiv.commutes]
     rfl
 
-theorem resω_coe {T : Type} [Field T] [Algebra k T] (Z F : IntermediateField k T) (ω : Z ≃ₐ[k] Z) hf hb
-    (z : ↥(Z ⊓ F)) : ((resω Z F ω hf hb z : ↥(Z ⊓ F)) : T) = ((ω ⟨z, (inf_le_left : Z ⊓ F ≤ Z) z.2⟩ : Z) : T) := rfl
-
 end LevelInvolutionRestriction
 
 end PadicSections.G.Mv
-

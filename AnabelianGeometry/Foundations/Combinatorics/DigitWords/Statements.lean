@@ -6,16 +6,6 @@ namespace PadicSections
 namespace G
 namespace Hzk
 
-def digitWordIntValue {I : Type} (q : ℕ) (w : List (I → ℕ)) (i : I) : ℤ :=
-  ∑ pos : Fin w.length, ((w.get pos) i : ℤ) * (q : ℤ) ^ (pos : ℕ)
-
-def K4 : Prop :=
-  ∀ (I : Type) [Fintype I] (q : ℕ), 2 ≤ q → ∀ Sl : Finset (I → ℕ), (∀ d ∈ Sl, ∀ i, d i < q) →
-    Submodule.span ℚ {v : I → ℚ | ∃ d ∈ Sl, ∃ d' ∈ Sl, v = fun i => ((d i : ℚ) - d' i)} = ⊤ →
-    ∀ (s : ℕ) (l : Fin s → I → ℤ), (∀ r, l r ≠ 0) →
-    ∃ w' : List (I → ℕ), (∀ d ∈ w', d ∈ Sl) ∧ ∀ w : List (I → ℕ), (∀ d ∈ w, d ∈ Sl) → w'.IsInfix w →
-      ∀ r, ¬ ((q : ℤ) ^ w.length - 1 ∣ ∑ i, l r i * digitWordIntValue q w i)
-
 section K8
 variable {W G E : Type} [CommRing W] [Group G] [Fintype G] [AddCommGroup E] [Module W E]
 

@@ -39,17 +39,4 @@ theorem cl_norm_rat {l : ℕ} [Fact l.Prime] (x : ℂ_[l]) (hx : x ≠ 0) :
   obtain ⟨q, hq⟩ := algCl_norm_rat y hy0
   exact ⟨q, by rw [← heq, PadicComplex.norm_extends, hq]⟩
 
-theorem rpow_irr {l : ℕ} [Fact l.Prime] (α a c : ℚ) (k : ℤ) (hk : k ≠ 0) :
-    (l : ℝ) ^ (a : ℝ) * ((l : ℝ) ^ ((α : ℝ) - √2)) ^ (k : ℝ) ≠ (l : ℝ) ^ (c : ℝ) := by
-  intro h
-  have hl1 : (1 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).one_lt
-  have hl : (0 : ℝ) < l := by linarith
-  rw [← Real.rpow_mul hl.le, ← Real.rpow_add hl] at h
-  have he : (a : ℝ) + ((α : ℝ) - √2) * k = c := le_antisymm
-    ((Real.rpow_le_rpow_left_iff hl1).mp h.le) ((Real.rpow_le_rpow_left_iff hl1).mp h.ge)
-  have hk' : (k : ℝ) ≠ 0 := by exact_mod_cast hk
-  have : √2 = ((a + α * k - c) / k : ℚ) := by
-    push_cast; field_simp; linarith
-  exact irrational_sqrt_two ⟨_, this.symm⟩
-
 end PadicSections.G.PadicComplexNormValues

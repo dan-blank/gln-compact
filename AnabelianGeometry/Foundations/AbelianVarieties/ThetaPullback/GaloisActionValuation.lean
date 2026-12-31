@@ -34,22 +34,6 @@ theorem galoisDivisor_apply (hC : C.IsCurveModel) (σ : Ω ≃ₐ[K] Ω) (D : C.
   rw [Finsupp.mapDomain.addMonoidHom_apply]
   exact Finsupp.mapDomain_apply_of_injective (galoisPlace_injective₂ C hC σ) D V
 
-theorem cf_gp_lift (hC : C.IsCurveModel) (hCf : CurveWithFormSecondClause) (p : ℕ) (k : Type) [Field k] [Algebra K k] [Algebra k Ω]
-    [IsScalarTower K k Ω] (hp : p.Prime) (hU : IsUniversalDomain p K k Ω) (σ : Ω ≃ₐ[K] Ω) {V : C.CurvePlace₂} {t : C.F}
-    (ht : B.IsUnif V t) (j : ℤ) (f : C.F) :
-    C.cf (C.gp σ V) ((C.lift σ).σ t) j ((C.lift σ).σ f) = σ (C.cf V t j f) := by
-  have ht' : B.IsUnif (C.gp σ V) ((C.lift σ).σ t) := DivisorPushAutomorphism.unif_push (C.lift σ) ht
-  obtain ⟨a, ha, -⟩ := (hCf p K k Ω hp hU C hC V t ht).1 f
-  rw [ExpansionUnderAutomorphism.laurentCoeff_eq_of_isExp₂ C ((hCf p K k Ω hp hU C hC _ _ ht').1 _) (ExpansionUnderAutomorphism.isExp_push C hC σ ha) j,
-    ExpansionUnderAutomorphism.laurentCoeff_eq_of_isExp₂ C ((hCf p K k Ω hp hU C hC V t ht).1 f) ha j]
-
-theorem valuation_galoisPlace_le_iff (σ : Ω ≃ₐ[K] Ω) (V : C.CurvePlace₂) (f g : C.F) (hg : g ≠ 0) :
-    (C.gp σ V).1.valuation ((C.lift σ).σ f) ≤ (C.gp σ V).1.valuation ((C.lift σ).σ g) ↔
-      V.1.valuation f ≤ V.1.valuation g := by
-  have h := ValuationComparison₂.le_iff (C.lift σ).σ.symm.toRingHom (C.gp σ V).1 V.1 rfl ((C.lift σ).σ f)
-    ((C.lift σ).σ g) ((map_ne_zero _).2 hg)
-  simpa using h
-
 end GaloisActionOnPlaces₃
 
 end PadicSections.G.Mv

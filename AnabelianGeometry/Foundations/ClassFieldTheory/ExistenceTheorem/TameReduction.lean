@@ -40,13 +40,6 @@ def TameCharacterCount : Prop :=
   ∀ (M : Finset (B.HPlace ka K)) (n : ℕ), HasEnoughConstants (ka := ka) p M n →
     (HeckeCharacterSet l M n).Finite ∧ Nat.card (HeckeCharacterSet l M n) ≤ Nat.card (GaloisCharacterSet l M n)
 
-def UnramifiedPCharacterCount : Prop :=
-  ∀ (l p : ℕ) [Fact l.Prime], p.Prime → l ≠ p →
-  ∀ (ka K : Type) [Field ka] [Finite ka] [CharP ka p] [Field K] [Algebra ka K], B.IsFunField ka K →
-  ∀ k : ℕ, (HeckeCharacterSet l (∅ : Finset (B.HPlace ka K)) (p ^ k)).Finite ∧
-    Nat.card (HeckeCharacterSet l (∅ : Finset (B.HPlace ka K)) (p ^ k)) ≤
-      Nat.card (GaloisCharacterSet l (∅ : Finset (B.HPlace ka K)) (p ^ k))
-
 def TameExistenceDescent : Prop :=
   ∀ (l p : ℕ) [Fact l.Prime], p.Prime → l ≠ p →
   (∀ (ka' K' : Type) [Field ka'] [Finite ka'] [CharP ka' p] [Field K'] [Algebra ka' K'],
@@ -96,17 +89,6 @@ theorem tameClassFieldExistence_of_count_descent (hR : ArtinReciprocityCharacter
         hfin hcard ch' hch')
     ka K hK pi hpi M x0 n hx0 hdeg hn hpn ch ⟨hH, hord⟩ hT
   exact ⟨et, hG, n, hn, hpn, het.2.2⟩
-
-theorem unramifiedPClassFieldExistence_of_count (hR : ArtinReciprocityCharacters) (hI : ChebotarevGaloisCharacterUnique) (hP : UnramifiedPCharacterCount) : UnramifiedPClassFieldExistence := by
-  intro l p _ hp hlp ka K _ _ _ _ _ hK pi hpi x0 ch hdeg hH hT ⟨k, hk⟩
-  obtain ⟨hfin, hcard⟩ := hP l p hp hlp ka K hK k
-  obtain ⟨et, -, hG⟩ := exists_galoisCharacter_galOf_of_heckeCharacter hR hI l p hp hlp ka K hK pi hpi ∅ (p ^ k)
-    (pow_pos hp.pos k) (Or.inr rfl) hfin hcard ch ⟨hH, hk⟩
-  exact ⟨et, hG⟩
-
-theorem heckeCharacterHasGaloisCharacter_of_tame_unramified_count (hR : ArtinReciprocityCharacters) (hI : ChebotarevGaloisCharacterUnique) (hB : TameCharacterCount) (hD : TameExistenceDescent)
-    (hP : UnramifiedPCharacterCount) : HeckeCharacterHasGaloisCharacter :=
-  heckeCharacterHasGaloisCharacter_of_tame_unramified (tameClassFieldExistence_of_count_descent hR hI hB hD) (unramifiedPClassFieldExistence_of_count hR hI hP)
 
 end FunctionFieldLFunctionRoots
 end G

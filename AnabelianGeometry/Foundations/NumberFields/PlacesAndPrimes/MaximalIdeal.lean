@@ -1,5 +1,8 @@
 import Mathlib
-import AnabelianGeometry.Foundations.AutomorphicForms.WeightTwo.IntegralCoefficients
+import AnabelianGeometry.Foundations.AutomorphicForms.ProModularity.MatrixProducts
+import AnabelianGeometry.Foundations.NumberFields.UnramifiedCharacters.InertPlace
+import AnabelianGeometry.Foundations.AutomorphicForms.ModularFunctions.FourierExpansions
+import AnabelianGeometry.Foundations.AutomorphicForms.WeightTwo.WeightPolynomials
 
 noncomputable section
 

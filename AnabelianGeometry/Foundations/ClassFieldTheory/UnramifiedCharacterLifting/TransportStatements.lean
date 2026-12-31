@@ -1,4 +1,4 @@
-import AnabelianGeometry.Foundations.ClassFieldTheory.UnramifiedCharacterLifting.Statements
+import AnabelianGeometry.Foundations.ClassFieldTheory.UnramifiedCharacterBound.Statements
 import AnabelianGeometry.Foundations.Curves.KummerPicardTorsion.Statement
 import AnabelianGeometry.Foundations.FieldTheory.FunctionFieldGaloisGroup.ComparisonOfDefinitions
 

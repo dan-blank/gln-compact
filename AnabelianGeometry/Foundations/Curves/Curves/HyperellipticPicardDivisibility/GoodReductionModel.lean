@@ -36,16 +36,8 @@ theorem f0_map : (f0 hf).map (algebraMap _ Om) = f := (ex0 hf).choose_spec
 
 def integralPolynomial : O[X] := (f0 hf).map (ι O h1)
 
-theorem integralModelPoly_map_algebraMap : (integralPolynomial O h1 hf).map (algebraMap O Om) = f := by
-  rw [integralPolynomial, Polynomial.map_map]
-  exact f0_map hf
-
 theorem integralModelPoly_map_residue : (integralPolynomial O h1 hf).map (IsLocalRing.residue O) = (f0 hf).map (e O h1 h2).toRingHom := by
   rw [integralPolynomial, Polynomial.map_map, res_comp_ι O h1 h2]
-
-theorem integralModelPoly_map_residue_map : ((integralPolynomial O h1 hf).map (IsLocalRing.residue O)).map (j O h1 h2) = f := by
-  rw [integralModelPoly_map_residue O h1 h2, Polynomial.map_map, j_comp_res_e]
-  exact f0_map hf
 
 theorem deg_f0 : (f0 hf).natDegree = f.natDegree := by
   conv_rhs => rw [← f0_map hf]

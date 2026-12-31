@@ -27,11 +27,6 @@ def DegreeOneDivisorOfCounts : Prop :=
     (∃ x : X, ∃ m : ℕ, 1 ≤ m ∧ (τ ^ m) x = x) → PowerClassCountsInvariantDegree X τ Q g h →
     ∃ D : X →₀ ℤ, AbsoluteGrothendieck.ClassGroupPTorsion.Inv τ D ∧ AbsoluteGrothendieck.ClassGroupPTorsion.dg D = 1
 
-def InvariantDegreeOneDivisor : Prop :=
-  ∀ (ka E E₁ : Type) [Field ka] [Finite ka] [Field E] [Algebra ka E] [Field E₁] [Algebra E E₁],
-    B.IsFunField ka E → FiniteDimensional E E₁ → IsGalois E E₁ → ∀ σ : E₁ ≃ₐ[E] E₁,
-    ∀ T : ConstantExtensionTwist ka E E₁ σ, ∃ D : B.HPlace T.k T.L →₀ ℤ, AbsoluteGrothendieck.ClassGroupPTorsion.Inv (K.PlacePermOfAut T.ps) D ∧ AbsoluteGrothendieck.ClassGroupPTorsion.dg D = 1
-
 theorem hCls_of_invariant_degree_one_divisor {X : Type} {τ : Equiv.Perm X} {Q g : ℕ} {h : ℕ → ℕ} (hw : PowerClassCountsInvariantDegree X τ Q g h)
     {D : X →₀ ℤ} (hD : AbsoluteGrothendieck.ClassGroupPTorsion.Inv τ D) (hd : AbsoluteGrothendieck.ClassGroupPTorsion.dg D = 1) : PowerClassCounts X τ Q g h := by
   intro r hr
@@ -45,12 +40,6 @@ theorem constantTwistClassCounts_of_periodicPlace (hw : TwistClassCountsInvarian
   have hQ : 2 ≤ Nat.card ka ^ T.a :=
     le_trans (Finite.one_lt_card (α := ka)) (Nat.le_self_pow (by have := T.a_pos; omega) _)
   obtain ⟨D, hD, hd⟩ := hs _ _ _ g h hQ (h4 ka E E₁ hF hfd hG σ T).1 (hp ka E E₁ hF hfd hG σ T) hc
-  exact ⟨g, h, hCls_of_invariant_degree_one_divisor hc hD hd⟩
-
-theorem constantTwistClassCounts_of_degreeOne (hw : TwistClassCountsInvariantDegree) (hd1 : InvariantDegreeOneDivisor) : ConstantTwistClassCounts := by
-  intro ka E E₁ _ _ _ _ _ _ hF hfd hG σ T
-  obtain ⟨g, h, hc⟩ := hw ka E E₁ hF hfd hG σ T
-  obtain ⟨D, hD, hd⟩ := hd1 ka E E₁ hF hfd hG σ T
   exact ⟨g, h, hCls_of_invariant_degree_one_divisor hc hD hd⟩
 
 end FunctionFieldChebotarev

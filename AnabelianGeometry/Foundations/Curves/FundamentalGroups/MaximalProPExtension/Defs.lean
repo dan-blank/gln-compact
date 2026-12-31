@@ -59,31 +59,6 @@ def S3Lifts {f : Om[X]} (C : KCurve Om F f) (p : ℕ) (τ : Om ≃+* Om)
     s (algebraMap F (S3M Om F E p) C.x) = algebraMap F (S3M Om F E p) C.x ∧
     s (algebraMap F (S3M Om F E p) C.y) = algebraMap F (S3M Om F E p) C.y
 
-def S3Fixes {p : ℕ} (s : S3M Om F E p ≃+* S3M Om F E p) (W : ValuationSubring (S3M Om F E p)) :
-    Prop :=
-  ∀ a, s a ∈ W ↔ a ∈ W
-
-def IsSectionThroughPlace {f : Om[X]} (C : KCurve Om F f) (p : ℕ) (L : Type) [Field L] [Algebra L Om]
-    (s : (Om ≃ₐ[L] Om) →* (S3M Om F E p ≃+* S3M Om F E p)) (W : ValuationSubring (S3M Om F E p)) :
-    Prop :=
-  ∀ γ, S3Lifts C p γ.toRingEquiv (s γ) ∧ S3Fixes (s γ) W
-
-def S3ActBy {p : ℕ} {Γ : Type} [Group Γ] (s₀ : Γ →* (S3M Om F E p ≃+* S3M Om F E p))
-    (α : Γ →* MulAut (MaximalProPGaloisGroup Om F E p)) : Prop :=
-  ∀ γ φ a, (α γ φ) a = s₀ γ (φ ((s₀ γ).symm a))
-
-def IsSectionCocycle {p : ℕ} {Γ : Type} [Group Γ] (s₀ s : Γ →* (S3M Om F E p ≃+* S3M Om F E p))
-    (c : Γ → MaximalProPGaloisGroup Om F E p) : Prop :=
-  ∀ γ a, (c γ) a = s γ ((s₀ γ).symm a)
-
-structure SmoothCurveCharZeroSetting (E : Type) [Field E] [Algebra F E] (p g : ℕ) {f : Om[X]} (C : KCurve Om F f) : Prop where
-  prime : p.Prime
-  closed : IsAlgClosed Om
-  char0 : CharZero Om
-  smooth : KSmooth f g
-  closedE : IsAlgClosed E
-  alg : Algebra.IsAlgebraic F E
-
 end K
 end PadicSections
 

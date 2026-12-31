@@ -60,20 +60,6 @@ def B3 : Prop := ∀ (l : ℕ) [Fact l.Prime] (B : Type) [Field B] (O : Valuatio
   (∀ ε > (0 : ℝ), HoldsOnOpenSubgroup₂ fun σ => ‖θ (u σ) - 1‖ ≤ ε) ∧ ∃ m > 0, ∃ b ≠ (0 : ℂ_[l]), ∀ σ, IsIsometryFixingField k σ → θ (u σ) ^ m * σ b = chi σ * b
 def B4 : Prop := ∀ (l : ℕ) [Fact l.Prime] (B : Type) [Field B] (O : ValuationSubring B) (sh : B →*₀ ℂ_[l]) (k : FinitePadicSubfield l) (ϖ : k.1) (q : ℕ) (R : Type)
     [NormedCommRing R] (D : BmaxPeriodRing O sh k ϖ q R) te θ, D.IsTeichmullerThetaPair te θ → ∃ X u, D.PeriodLimitHypotheses θ X u
-def CocycleSequenceStatement : Prop := ∀ (l : ℕ) [Fact l.Prime] (n : Type) [Fintype n] [DecidableEq n] (k : FinitePadicSubfield l) (U : Au l → Matrix n n ℂ_[l]) (y : ℕ → n → ℂ_[l]) (K : ℝ),
-  (∀ ε > (0 : ℝ), HoldsOnOpenSubgroup₂ fun σ => EntriesNormLe₁₆ (U σ - 1) ε) → (∀ i, ‖y i‖ ≤ K) →
-  (∀ ε > (0 : ℝ), ∃ N, ∀ i ≥ N, ∀ σ, IsIsometryFixingField k σ → ‖σ ∘ (y i - y N) - (y i - y N) ᵥ* U σ‖ ≤ ε) → ∃ φ : ℕ → ℕ, StrictMono φ ∧ CauchySeq (y ∘ φ)
-def PeriodRingSharpMapStatement : Prop := ∀ (l : ℕ) [Fact l.Prime] (B : Type) [Field B] (O : ValuationSubring B) (sh : B →*₀ ℂ_[l]) (k : FinitePadicSubfield l) (ϖ : k.1) (q : ℕ) (R : Type)
-    [NormedCommRing R] (D : BmaxPeriodRing O sh k ϖ q R) θ X u (n : Type) [Fintype n] [DecidableEq n] (U : Au l → Matrix n n ℂ_[l])
-    (y : ℕ → n → R) (s : ℕ), D.PeriodLimitHypotheses θ X u → IsRationalFamilyNearIdentity k U → (∀ i, ‖y i‖ ≤ 1) →
-  (∀ ε > (0 : ℝ), ∀ᶠ i in atTop, ∀ σ, IsIsometryFixingField k σ → ‖D.ac σ ∘ y i - y i ᵥ* (U σ).map D.cl‖ ≤ ε) →
-  ∃ (φ : ℕ → ℕ) (w : ℕ → n → R), StrictMono φ ∧ CauchySeq fun i => y (φ i) - X ^ s • w i
-def PeriodRingFirstStatement : Prop := ∀ (l : ℕ) [Fact l.Prime] (B : Type) [Field B] (O : ValuationSubring B) (sh : B →*₀ ℂ_[l]) (k : FinitePadicSubfield l) (ϖ : k.1) (q : ℕ) (R : Type)
-    [NormedCommRing R] (D : BmaxPeriodRing O sh k ϖ q R) θ X u (n : Type) [Fintype n] [DecidableEq n] (w : Matrix n n ℂ_[l]),
-  D.PeriodLimitHypotheses θ X u → IsUnit w → HasEntriesInSubfield k w → ∃ (s : ℕ) (K : ℝ), ∀ y z : n → R, ‖y‖ ≤ K * max ‖D.Φ ∘ y - y ᵥ* w.map D.cl‖ ‖y - X ^ s • z‖
-def PeriodRingSecondStatement : Prop := ∀ (l : ℕ) [Fact l.Prime] (B : Type) [Field B] (O : ValuationSubring B) (sh : B →*₀ ℂ_[l]) (k : FinitePadicSubfield l) (ϖ : k.1) (q : ℕ) (R : Type)
-    [NormedCommRing R] (D : BmaxPeriodRing O sh k ϖ q R) (I n : Type) [Fintype I] [Fintype n] (y : I → n → R), D.RowsLinearIndependent y →
-  ∃ w : Matrix I I k.1, ∀ c : I → k.1, ‖∑ i, D.al (c i) • ∑ i', D.al (w i i') • y i'‖ = ‖fun i => (c i : ℂ_[l])‖
 def L1 : Prop := ∀ (l : ℕ) [Fact l.Prime] (B : Type) [Field B] (O : ValuationSubring B) (sh : B →*₀ ℂ_[l]) (k : FinitePadicSubfield l) (ϖ : k.1) (q : ℕ) (R : Type)
     [NormedCommRing R] (D : BmaxPeriodRing O sh k ϖ q R) θ X u (I n : Type) [Fintype I] [Fintype n] [DecidableEq n]
     (U : ℕ → Au l → Matrix n n ℂ_[l]) U₀ (w : ℕ → Matrix n n ℂ_[l]) w₀, D.PeriodLimitHypotheses θ X u → IsRationalFamilyNearIdentity k U₀ → IsUnit w₀ → HasEntriesInSubfield k w₀ → Cv (IsIsometryFixingField k) U U₀ →

@@ -34,17 +34,6 @@ theorem con2_holds : ConstantPlacesFixed := by
   · intro h
     exact comap_ne_place_of_valuation_sub_lt_one xP ξ hxPW P (by rw [h]; exact hcP P)
 
-theorem con_holds_of_div (hDiv : Pic0DivisiblePrimeToChar.{0}) : ConstantsStatement := by
-  intro k K _ _ _ _ hK Q s hT Om _ _ _ _ _ F _ _ _ act eta xP cP hSD
-  have hB := hSD.1
-  have : IsAlgClosed Om := hB.2.2.1
-  obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10⟩ :=
-    con2_holds k K hK Q s hT Om F act eta xP cP hSD
-  refine ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, fun n hn hn0 => ⟨h10 n hn hn0, ?_⟩⟩
-  have hn1 : (n : Om) ≠ 0 := by
-    rw [← map_natCast (algebraMap k Om)]; exact (map_ne_zero _).2 hn0
-  exact hDiv Om F h1 n hn hn1
-
 end FrobeniusTraceConstantExtension
 end G
 end PadicSections

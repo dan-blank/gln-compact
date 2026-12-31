@@ -22,12 +22,6 @@ theorem open_of_fin {F T : Type} [Field F] [Field T] [Algebra F T] [IsGalois F T
   rw [show (IntermediateField.fixedField H).fixingSubgroup = H from e] at ho
   exact ho
 
-theorem isOpen_frattiniSeries_towerGaloisGroup {K F E : Type} [Field K] [Field F] [Algebra K F] [Field E] [Algebra F E] (l : ℕ)
-    (S : Set (HPlace K F)) (hG : IsGalois F (twT K F E l S))
-    (hfin : ∀ j, FiniteDimensional F (UltralimitFunctionField.FrattiniLayerField K F E l j S)) (j : ℕ) :
-    IsOpen (FrattiniFrame.frattiniSeries₂ (towerGaloisGroup₂ K F E l S) l j : Set (towerGaloisGroup₂ K F E l S)) :=
-  open_of_fin _ (isClosed_frattiniSeries _ l j) (hfin j)
-
 end FrattiniClosedOpen
 end G
 end PadicSections

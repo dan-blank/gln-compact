@@ -44,9 +44,6 @@ def FrobeniusFixedField (N : ℕ) : IntermediateField ka (AlgebraicClosure K) wh
     simp only [Set.mem_ofPred_eq] at *
     rw [inv_pow, hx]
 
-theorem mem_frobeniusFixedField_iff (N : ℕ) (x : AlgebraicClosure K) :
-    x ∈ FrobeniusFixedField ka K N ↔ x ^ (Nat.card ka ^ N) = x := Iff.rfl
-
 theorem finite_frobeniusFixedField (N : ℕ) (hN : 1 ≤ N) : Finite (FrobeniusFixedField ka K N) := by
   classical
   have hp : (Polynomial.X ^ (Nat.card ka ^ N) - Polynomial.X : Polynomial (AlgebraicClosure K)) ≠ 0 :=

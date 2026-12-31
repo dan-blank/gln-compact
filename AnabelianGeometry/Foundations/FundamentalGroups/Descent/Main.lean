@@ -1,20 +1,19 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.Descent.Points
+import AnabelianGeometry.Foundations.FundamentalGroups.Descent.MarkedPlaces
+import AnabelianGeometry.Foundations.FundamentalGroups.Descent.RestrictionTransitivity
 import AnabelianGeometry.Foundations.FundamentalGroups.Descent.Levels
 import AnabelianGeometry.Foundations.FundamentalGroups.Restriction.Existence
-import AnabelianGeometry.Foundations.FundamentalGroups.Restriction.Kernel
+import AnabelianGeometry.Foundations.Curves.ReductionLifting.UnramifiedTransitive
+import AnabelianGeometry.Foundations.Curves.UnramifiedExtensions.Main
 import AnabelianGeometry.Foundations.FundamentalGroups.Restriction.Stabilisers
 import AnabelianGeometry.Foundations.FundamentalGroups.Restriction.CanonicalGenerators
-import AnabelianGeometry.Foundations.FundamentalGroups.Restriction.Rank
+import AnabelianGeometry.Foundations.FundamentalGroups.BackAndForth.PicardTorsion
+import AnabelianGeometry.Foundations.FundamentalGroups.TowerReduction.TowerMonotone
 import AnabelianGeometry.Foundations.FundamentalGroups.Restriction.Uniqueness
 
 namespace PadicSections
 namespace G
 namespace ProjectionTheorems
-
-theorem dnPt_holds : LevelPointProjections.PointRestrictionIsProjection :=
-  PointMapSquares.dnPt_of RestrictionExistence₂.resEx_holds RestrictionKernelProof.resKer_holds RestrictionStabilizerProof.stab_holds
-    CanonicalGeneratorLifting.canLift_holds RestrictionRankProof.rk_holds RestrictionUniqueProof.resUniq_holds RestrictionUniqueProof.resTrans_holds
 
 theorem dnLev_holds : LevelPointProjections.LevelMapIsProjection := LevelMapProjection.dnLev_holds
 

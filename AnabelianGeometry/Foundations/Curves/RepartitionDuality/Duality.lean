@@ -55,10 +55,6 @@ theorem exists_weilDifferentialLocalForm_ne_zero {g : ℤ} {K0 : HDiv ka K} {om 
   have := Finsupp.le_def.1 hle V
   simp at this
 
-theorem repartitionDuality_holds : FunctionFieldLFunctionRoots.RepartitionDuality := by
-  intro ka K _ _ _ _ hF g K0 om hW
-  exact ⟨fun D φ => DualityPairing.surj hF hW D φ, fun pi hpi V => exists_weilDifferentialLocalForm_ne_zero hW pi hpi V⟩
-
 end LocalFunctionalDuality
 end G
 end PadicSections

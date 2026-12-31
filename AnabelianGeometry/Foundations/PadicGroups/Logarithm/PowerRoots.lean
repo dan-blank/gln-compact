@@ -42,18 +42,6 @@ theorem roots (Ga : Subgroup AAˣ) (hc : IsCompact ((fun g : AAˣ => (g : AA)) '
   choose t ht ht1 htp using ha
   exact limit Ga hc h t ht ht1 (fun n => mono (by omega) (htp n))
 
-omit [Module.Free ℤ_[p] AA] [Module.Finite ℤ_[p] AA] [TopologicalSpace AA] [IsModuleTopology ℤ_[p] AA] in
-theorem roots_iter (Ga : Subgroup AAˣ) {m₀ : ℕ}
-    (hr : ∀ m, m₀ ≤ m → ∀ h ∈ Ga, IsDivisibleByPrimePow p (m + 1) ((h : AA) - 1) →
-      ∃ g ∈ Ga, IsDivisibleByPrimePow p m ((g : AA) - 1) ∧ g ^ p = h) :
-    ∀ j, ∀ h ∈ Ga, IsDivisibleByPrimePow p (m₀ + j) ((h : AA) - 1) →
-      ∃ r ∈ Ga, IsDivisibleByPrimePow p m₀ ((r : AA) - 1) ∧ r ^ (p ^ j) = h
-  | 0 => fun h hh h1 => ⟨h, hh, by simpa using h1, by simp⟩
-  | j + 1 => fun h hh h1 => by
-    obtain ⟨g, hg, hg1, hgp⟩ := hr (m₀ + j) (by omega) h hh (by rw [← add_assoc] at h1; exact h1)
-    obtain ⟨r, hr', hr1, hrp⟩ := roots_iter Ga hr j g hg hg1
-    exact ⟨r, hr', hr1, by rw [pow_succ, pow_mul, hrp, hgp]⟩
-
 end PadicRootLimit
 end Hzk
 end G

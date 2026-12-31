@@ -12,6 +12,5 @@ def B3 := All fun l _ ka K _ _ _ C _ S _ sq => ∀ (X : Ce ka K) (ta : Sys C l S
   let S' : ValuationSubringSet X.L := {V | V.comap (algebraMap K X.L) ∈ S}; ∃ χ : Sat X.kb X.L (PadicAlgCl l), Cusp 1 (sq ^ X.n) S' χ ∧ ∀ (A : Sat ka K (PadicAlgCl l)) (A' : Sat X.kb X.L (PadicAlgCl l)), IsSatakeBaseChange₂ X T A A' → ∀ n, 1 ≤ n →
     ∑ᶠ z ∈ RationalChartPoints C S (X.n * n), A.av C (X.n * n) z * ta.tr (X.n * n) z = (A'.mul χ.inv).sn S' n ∧
     ∀ z ∈ RationalChartPoints C S (X.n * n), ∃ V : P X.kb X.L, V.1 ∉ S' ∧ V.deg ∣ n ∧ A.av C (X.n * n) z * ta.tr (X.n * n) z = psm ((A'.mul χ.inv) V) (n / V.deg)
-def SumClosureImplications : Prop := (FreeVariableSumClosure → CurveCutOutByPolynomials) ∧ (CurveCutOutByPolynomials → RationalPointSumClosure) ∧ (E0 → PointsAreDegreeOnePlaces → Rec → B2 ∧ B3) ∧ (RankinSelbergForAll → PointsAreDegreeOnePlaces → B1 → B2 → B3 → BaseChangeForAll)
 end ConstantExtensionBaseChange
 end PadicSections.G.FunctionFieldLanglands

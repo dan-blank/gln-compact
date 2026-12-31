@@ -80,8 +80,6 @@ def cSub : Subfield Om where
     rintro x ⟨a, ha, hx⟩
     exact ⟨a, ha, by rw [inv_pow, hx]⟩
 
-theorem mem_cSub (x : Om) : x ∈ cSub ka Om ↔ x ∈ constSet ka Om := Iff.rfl
-
 end ConstantElementsSubfield
 end G
 end PadicSections

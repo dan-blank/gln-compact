@@ -15,11 +15,6 @@ theorem trivial_lPart_zpow {E : Type} [Field E] (l : ℕ) {z : E} (hz : COneLPar
   refine ⟨k, hk, ?_⟩
   rw [div_one, ← zpow_natCast, ← zpow_mul, mul_comm, zpow_mul, zpow_natCast, hzk, one_zpow]
 
-theorem trivial_lPart_pow {E : Type} [Field E] (l : ℕ) {z : E} (hz : COneLPart l z 1) (j : ℕ) :
-    COneLPart l (z ^ j) 1 := by
-  have := trivial_lPart_zpow l hz (j : ℤ)
-  rwa [zpow_natCast] at this
-
 theorem trivial_lPart_of_pow_mul_coprime {E : Type} [Field E] (l : ℕ) {z : E} (B k : ℕ) (hk : Nat.Coprime k l)
     (hz : COneLPart l (z ^ (B * k)) 1) : COneLPart l (z ^ B) 1 := by
   obtain ⟨k', hk', h⟩ := hz

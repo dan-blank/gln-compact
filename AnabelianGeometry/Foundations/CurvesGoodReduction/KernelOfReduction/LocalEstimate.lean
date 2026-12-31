@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.CurvesGoodReduction.KernelOfReduction.RankOneStatements
+import AnabelianGeometry.Foundations.CurvesGoodReduction.GoodReduction.RankOneStatements
 
 namespace PadicSections
 namespace V

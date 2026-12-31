@@ -40,8 +40,6 @@ def PthRootRingEquiv : A ≃+* B := RingEquiv.ofBijective (thR p J hJ) (pthRootM
 
 theorem Th_apply (x : A) : PthRootRingEquiv p J hJ x = th p J hJ x := rfl
 
-theorem Th_pow (x : A) : PthRootRingEquiv p J hJ x ^ p = J x := th_pow p J hJ x
-
 theorem Th_alg [CharP Ω p] [PerfectRing Ω p] (ω : Ω) :
     PthRootRingEquiv p J hJ (algebraMap Ω A ω) = algebraMap Ω B ((frobeniusEquiv Ω p).symm ω) := by
   rw [Th_apply]

@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FormalGeometry.WittLiftTrace.Statements
+import AnabelianGeometry.Foundations.Assembly.FrobeniusModels.ModelExistence
 
 noncomputable section
 
@@ -19,12 +19,6 @@ theorem tw_append {W : Type} [CommRing W] {p : W} {Sg : Type} (X : Model W p Sg)
     (u v : List Sg) : X.ModelWordOperator κ (u ++ v) = X.ModelWordOperator κ v * X.ModelWordOperator κ u := by
   unfold Model.ModelWordOperator
   rw [List.foldl_append, foldl_mul]
-
-theorem wordPow_holds : PadicSections.G.GeoOfTrS.WordPow := by
-  intro W _ p Sg X κ u m
-  induction m with
-  | zero => simp [Model.ModelWordOperator]
-  | succ m ih => rw [List.replicate_succ', List.flatten_append, List.flatten_singleton, tw_append, ← ih, pow_succ']
 
 end GeoOfTrWp
 end G

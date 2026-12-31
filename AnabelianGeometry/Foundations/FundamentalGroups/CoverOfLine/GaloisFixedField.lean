@@ -21,8 +21,6 @@ abbrev lineCoverField (l : ℕ) {n : ℕ} (b : Fin n → Option k) (z : MarkedLi
 def towerConstantsHom (l : ℕ) {n : ℕ} (b : Fin n → Option k) : k →+* MarkedLineTower l b :=
   (algebraMap (RatFunc k) (MarkedLineTower l b)).comp (algebraMap k (RatFunc k))
 
-theorem towerConstantsHom_apply (l : ℕ) {n : ℕ} (b : Fin n → Option k) (c : k) : towerConstantsHom l b c = cM l b c := rfl
-
 theorem towerConstantsHom_range (l : ℕ) {n : ℕ} (b : Fin n → Option k) :
     Set.range (towerConstantsHom l b) = Set.range (cM l b) := rfl
 

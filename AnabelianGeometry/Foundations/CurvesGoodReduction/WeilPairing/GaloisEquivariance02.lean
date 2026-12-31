@@ -62,34 +62,5 @@ theorem weilPairing_matrix_galois_equivariant (φ : TateMod K F p ≃+ (ι → �
 
 end D2
 
-section D3
-
-variable {p : ℕ} [Fact p.Prime] {g : ℕ}
-
-theorem weilPairing_matrix_equivariant_padicAlgCl (A Bz : Matrix (Fin g × Bool) (Fin g × Bool) ℤ_[p]) (c : ℤ_[p])
-    (h : Aᵀ * Bz * A = c • Bz) (v y : Fin g × Bool → PadicAlgCl p) :
-    (PadicAlgClMatrix A *ᵥ v) ⬝ᵥ (Bz.map L9_toΩ *ᵥ (PadicAlgClMatrix A *ᵥ y)) =
-      L9_toΩ c * (v ⬝ᵥ (Bz.map L9_toΩ *ᵥ y)) := by
-  have hs : (c • Bz).map L9_toΩ = L9_toΩ c • Bz.map L9_toΩ := by
-    ext i j
-    simp [map_mul]
-  rw [weil_mulVec_dotProduct_mulVec_mulVec, PadicAlgClMatrix, ← Matrix.transpose_map, ← Matrix.map_mul, ← Matrix.map_mul, h, hs,
-    Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul]
-
-theorem weil_pairingMatrix_nondegenerate_of_isUnit_det (Bz : Matrix (Fin g × Bool) (Fin g × Bool) ℤ_[p]) (hB : IsUnit Bz.det)
-    (v : Fin g × Bool → PadicAlgCl p) (hv : v ≠ 0) : ∃ y, v ⬝ᵥ (Bz.map L9_toΩ *ᵥ y) ≠ 0 := by
-  by_contra hcon
-  push Not at hcon
-  have h0 : v ᵥ* Bz.map L9_toΩ = 0 := funext fun j => by
-    have h1 := hcon (Pi.single j 1)
-    rw [Matrix.dotProduct_mulVec, dotProduct_single, mul_one] at h1
-    exact h1
-  have hdet : (Bz.map L9_toΩ).det ≠ 0 := by
-    rw [← RingHom.mapMatrix_apply, ← RingHom.map_det]
-    exact (hB.map L9_toΩ).ne_zero
-  exact hdet (Matrix.exists_vecMul_eq_zero_iff.1 ⟨v, hv, h0⟩)
-
-end D3
-
 end V
 end PadicSections

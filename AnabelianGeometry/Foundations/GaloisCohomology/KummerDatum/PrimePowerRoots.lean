@@ -45,17 +45,8 @@ theorem guard_eq (l : ℕ) {v : HE.Cl K} (hv0 : v ≠ 0) (j : ℕ) (hv : v ^ (l 
     (hw : ((w : (HE.Cl K)ˣ) : HE.Cl K) = v) : KummerCharacterFamilies.guard l v = w := by
   apply Subtype.ext; apply Units.ext; rw [guard_val l hv0 j hv, hw]
 
-theorem guard_mul (l : ℕ) {a c : HE.Cl K} (ha0 : a ≠ 0) (i : ℕ) (ha : a ^ (l ^ i) = 1)
-    (hc0 : c ≠ 0) (j : ℕ) (hc : c ^ (l ^ j) = 1) : KummerCharacterFamilies.guard l (a * c) = KummerCharacterFamilies.guard l a * KummerCharacterFamilies.guard l c := by
-  have hac : (a * c) ^ (l ^ (i + j)) = 1 := by
-    rw [mul_pow, pow_add, pow_mul, ha, one_pow, mul_comm (l ^ i), pow_mul, hc, one_pow, one_mul]
-  refine guard_eq l (mul_ne_zero ha0 hc0) (i + j) hac _ ?_
-  simp [guard_val l ha0 i ha, guard_val l hc0 j hc]
-
 theorem guard_one (l : ℕ) : KummerCharacterFamilies.guard (K := K) l 1 = 1 :=
   guard_eq l one_ne_zero 0 (by simp) 1 (by simp)
-
-theorem lr_ne (l : ℕ) (w : LR K l) : ((w : (HE.Cl K)ˣ) : HE.Cl K) ≠ 0 := (w : (HE.Cl K)ˣ).ne_zero
 
 theorem lr_pow (l : ℕ) (w : LR K l) : ∃ j : ℕ, ((w : (HE.Cl K)ˣ) : HE.Cl K) ^ (l ^ j) = 1 := by
   obtain ⟨j, hj⟩ := w.2

@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.ClassFieldTheory.ExistenceTheorem.PPartReduction
+import AnabelianGeometry.Foundations.ClassFieldTheory.ExistenceTheorem.FromReciprocity
 
 noncomputable section
 
@@ -48,10 +48,6 @@ theorem unramifiedPClassFieldExistence_of_artinSchreierModConst (hR : ArtinRecip
         hf hc ch' hch')
     ka K hK pi hpi x0 k hdeg ch ⟨hH, hk⟩ hT
   exact ⟨et, hG⟩
-
-theorem heckeCharacterHasGaloisCharacter_of_artinSchreierModConst (hId : BId) (hRD : GaloisCharacterReciprocity) (hB : TameCharacterCount) (hD : TameExistenceDescent) (hBP : ArtinSchreierCountModConst)
-    (hDP : PPartExistenceDescentModConst) : HeckeCharacterHasGaloisCharacter :=
-  heckeCharacterHasGaloisCharacter_of_tame_unramified (cFTame_holds_of hId hRD hB hD) (unramifiedPClassFieldExistence_of_artinSchreierModConst (artinReciprocityCharacters_of_reciprocity hId hRD) cFInjL_holds hBP hDP)
 
 end FunctionFieldLFunctionRoots
 end G

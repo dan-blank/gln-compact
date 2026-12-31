@@ -34,16 +34,4 @@ def GenericClassRepresentative : Prop :=
     ∀ a : T.M, T.Gen C.g (k0 K k Ω) a → ∀ Q, IsNonspecialPointFamily C (k0 K k Ω) Q →
     ∃ P, C.IsIndependentGenericPoints (k0 K k Ω) P ∧ (i a : C.Dv) - (C.PlaceSumDivisor₂ Q - C.PlaceSumDivisor₂ P) ∈ B.Prin Ω C.F
 
-def NoExactFormGenericPoints : Prop :=
-  ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
-    [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModel → ∀ Δ : CoordinateDerivation₂ C,
-  ∀ Q, IsNonspecialPointFamily C (k0 K k Ω) Q → ∀ P, C.IsIndependentGenericPoints (k0 K k Ω) P → HasNoExactForm Δ p (C.PlaceSumDivisor₂ Q - C.PlaceSumDivisor₂ P)
-
-theorem noExactFormGenericClass_of_genericPoints₂ (hB : ExistsNonspecialPointFamily) (hSh : NoExactFormClassInvariant) (hRep : GenericClassRepresentative)
-    (hRay : NoExactFormGenericPoints) : NoExactFormGenericClass := by
-  intro p K k Ω _ _ _ _ _ _ _ hp hUm C hC Δ T Φ d η i hJd hOK a hGen
-  obtain ⟨Q, hQ⟩ := hB p K k Ω hp hUm C hC
-  obtain ⟨P, hP, hpr⟩ := hRep p K k Ω hp hUm C hC T Φ d η i hJd hOK a hGen Q hQ
-  exact hSh p K k Ω hp hUm C hC Δ _ _ hpr (hRay p K k Ω hp hUm C hC Δ Q hQ P hP)
-
 end PadicSections.G

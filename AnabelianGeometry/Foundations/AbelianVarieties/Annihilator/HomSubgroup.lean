@@ -37,10 +37,6 @@ theorem representing_matrix_add {l : ℕ} [Fact l.Prime] {T : ThetaVarietyData K
   intro x
   rw [AddMonoidHom.add_apply, hA x, hB x, Matrix.add_mulVec, map_add]
 
-theorem representing_matrix_zero {l : ℕ} [Fact l.Prime] {T : ThetaVarietyData K Ω} {n : Type} [Fintype n] (ι₀ : (n → ℚ_[l]) →+ ThetaQuotientGroup T) :
-    Mx ι₀ ι₀ (0 : ThetaQuotientGroup T →+ ThetaQuotientGroup T) 0 := by
-  intro x; simp
-
 theorem anE (hRk : PadicSections.G.ZarhinThetaJacobians.HomFinitelyGeneratedIntegral) (hMx1 : TorsionMapsHaveIntegralMatrices) : PadicSections.G.RationalTateSpace.IntegralMatrixCombination := by
   intro p K k Ω _ _ _ _ _ _ _ hp hU h T hT l _ ζ n _ ι₀ Ψ hl hZt hTl r E z hGc β hβ hβint
   have hR := hRk p K k Ω hp hU h h T T hT hT l ζ n n ι₀ ι₀ Ψ Ψ r E z hl hGc hTl hTl

@@ -137,12 +137,6 @@ theorem card_top (w : ValuationSubring (HE.Cl K)) :
   rw [← card_comap_equiv e]
   exact (congrArg (fun v : ValuationSubring K => Nat.card (IsLocalRing.ResidueField v)) hb).symm
 
-theorem frobAt_of_rel (g : HE.GK K) (w : ValuationSubring (HE.Cl K))
-    (h : Nf0Spl.FrobRel ⊤ g w) : HE.FrobAt g w := by
-  refine ⟨h.1, fun a ha => ?_⟩
-  have := h.2 a ha
-  rwa [card_top] at this
-
 end FrobeniusConjugation₂
 end G
 end PadicSections

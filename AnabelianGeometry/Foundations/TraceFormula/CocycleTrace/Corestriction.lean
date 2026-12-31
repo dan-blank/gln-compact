@@ -1,6 +1,6 @@
 import AnabelianGeometry.Foundations.Statements.ProductFormula.Invariants
 import AnabelianGeometry.Foundations.LFunctions.BrauerInduction.LocalFrobenius
-import AnabelianGeometry.Foundations.Valuations.DecompositionGroup.InertiaCriterion
+import AnabelianGeometry.Foundations.Valuations.DecompositionGroup.FiniteResidueField
 import AnabelianGeometry.Foundations.Valuations.FrobeniusExistence.Main
 import AnabelianGeometry.Foundations.ModuliSpaces.TowerGroups.ConstantField
 import AnabelianGeometry.Foundations.Valuations.FrobeniusElements.ConstantCount

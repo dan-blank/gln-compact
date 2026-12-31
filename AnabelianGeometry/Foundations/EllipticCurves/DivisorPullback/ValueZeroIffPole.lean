@@ -54,11 +54,6 @@ theorem ord_pos_of_val (Q : HPlace K L) {x : L} (hx : x ≠ 0) (h : Val Q x 0) :
   have : Q.1.valuation x < 1 := by simpa [PadicSections.V.IsValueAtPlace] using h
   exact (ValuationOrderLemmas.lt_one_iff hF Q hx).1 this
 
-theorem val_of_ord_pos (Q : HPlace K L) {x : L} (hx : x ≠ 0) (h : 0 < ord Q x) : Val Q x 0 := by
-  show Q.1.valuation (x - algebraMap K L 0) < 1
-  rw [map_zero, sub_zero]
-  exact (ValuationOrderLemmas.lt_one_iff hF Q hx).2 h
-
 end LtL_E3_A
 end PadicSections.G.LocalCurveModels
 

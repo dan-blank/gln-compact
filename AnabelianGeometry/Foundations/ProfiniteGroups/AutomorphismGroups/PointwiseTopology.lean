@@ -82,62 +82,6 @@ theorem isTopologicalGroup_ringAutPairTopology [IsTopologicalGroup G] : @IsTopol
         (fun y => (continuous_ringAutPair_eval s y).comp continuous_fst) ((continuous_ringAutPair_eval s z).comp continuous_snd)
   · exact continuous_into_ringAutPairTopology s (fun p : s => p⁻¹) (continuous_ringAutPair_fst s).inv fun z => ringAutPair_continuous_symm_apply s z
 
-omit [TopologicalSpace G] in
-theorem ringAutPairEmbedding_injective : Function.Injective (ringAutPairEmbedding s) := by
-  intro a b h
-  have h1 : (ringAutPairEmbedding s a).1 = (ringAutPairEmbedding s b).1 := by rw [h]
-  have h2 : (ringAutPairEmbedding s a).2 = (ringAutPairEmbedding s b).2 := by rw [h]
-  exact Subtype.ext (Prod.ext h1 (RingEquiv.ext fun z => congrFun h2 z))
-
-theorem isEmbedding_ringAutPairEmbedding :
-    @Topology.IsEmbedding s (G × (M → M)) (ringAutPairTopology s)
-      (@instTopologicalSpaceProd _ _ _ (@Pi.topologicalSpace M (fun _ => M) (fun _ => ⊥)))
-      (ringAutPairEmbedding s) := by
-  let := ringAutPairTopology s
-  let : TopologicalSpace M := ⊥
-  exact ⟨⟨rfl⟩, ringAutPairEmbedding_injective s⟩
-
-theorem ringAutPair_t2Space [T2Space G] : @T2Space s (ringAutPairTopology s) := by
-  let := ringAutPairTopology s
-  let : TopologicalSpace M := ⊥
-  have : DiscreteTopology M := ⟨rfl⟩
-  exact (isEmbedding_ringAutPairEmbedding s).t2Space
-
-theorem totallyDisconnected_ringAutPairTopology [TotallyDisconnectedSpace G] : @TotallyDisconnectedSpace s (ringAutPairTopology s) := by
-  let := ringAutPairTopology s
-  let : TopologicalSpace M := ⊥
-  have : DiscreteTopology M := ⟨rfl⟩
-  exact (isEmbedding_ringAutPairEmbedding s).isTotallyDisconnected_range.1
-    (isTotallyDisconnected_of_totallyDisconnectedSpace _)
-
-def ringAutPairInvEmbedding (e : s) : G × (M → M) × (M → M) :=
-  (e.1.1, fun z => e.1.2 z, fun z => e.1.2.symm z)
-
-theorem compactSpace_ringAutPairTopology [CompactSpace G] (t : M → Set M) (ht : ∀ z, (t z).Finite)
-    (hs : ∀ e : s, ∀ z, e.1.2 z ∈ t z ∧ e.1.2.symm z ∈ t z)
-    (hcl : @IsClosed _ (@instTopologicalSpaceProd _ _ _ (@instTopologicalSpaceProd _ _
-      (@Pi.topologicalSpace M (fun _ => M) (fun _ => ⊥)) (@Pi.topologicalSpace M (fun _ => M) (fun _ => ⊥))))
-      (Set.range (ringAutPairInvEmbedding s))) :
-    @CompactSpace s (ringAutPairTopology s) := by
-  let := ringAutPairTopology s
-  let : TopologicalSpace M := ⊥
-  have : DiscreteTopology M := ⟨rfl⟩
-  have hc3 : Continuous (ringAutPairInvEmbedding s) :=
-    (continuous_ringAutPair_fst s).prodMk ((continuous_pi fun z => continuous_ringAutPair_eval s z).prodMk
-      (continuous_pi fun z => ringAutPair_continuous_symm_apply s z))
-  have hpc : Continuous (fun p : G × (M → M) × (M → M) => (p.1, p.2.1)) :=
-    continuous_fst.prodMk (continuous_fst.comp continuous_snd)
-  have hE : Topology.IsEmbedding (ringAutPairInvEmbedding s) :=
-    Topology.IsEmbedding.of_comp hc3 hpc (isEmbedding_ringAutPairEmbedding s)
-  have hK : IsCompact ((Set.univ : Set G) ×ˢ (Set.pi Set.univ t ×ˢ Set.pi Set.univ t)) :=
-    isCompact_univ.prod ((isCompact_univ_pi fun z => (ht z).isCompact).prod
-      (isCompact_univ_pi fun z => (ht z).isCompact))
-  have hR : IsCompact (Set.range (ringAutPairInvEmbedding s)) := hK.of_isClosed_subset hcl (by
-    rintro _ ⟨e, rfl⟩
-    exact ⟨Set.mem_univ _, fun z _ => (hs e z).1, fun z _ => (hs e z).2⟩)
-  rw [← Set.image_univ, ← hE.isInducing.isCompact_iff] at hR
-  exact isCompact_univ_iff.1 hR
-
 end
 
 end G

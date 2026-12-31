@@ -24,12 +24,6 @@ def Eff (s : MonoidAlgebra ℤ Mg) : Prop := ∀ a, 0 ≤ s.coeff a
 
 def rank (s : MonoidAlgebra ℤ Mg) : ℤ := Finsupp.sum s.coeff (fun _ m => m)
 
-def Stmt : Prop :=
-  ∀ (Mg : Type) [CommMonoid Mg],
-    (∀ (s : MonoidAlgebra ℤ Mg) (k : ℕ), Eff s → rank s < k → lam k s = 0) ∧
-    (∀ (e : MonoidAlgebra ℤ Mg), Eff e → e ≠ 0 → ∀ k : ℕ,
-      Eff ((-1) ^ k * lam k (-e)) ∧ (-1) ^ k * lam k (-e) ≠ 0)
-
 end
 
 end LambdaSeriesRank

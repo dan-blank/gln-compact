@@ -39,9 +39,6 @@ noncomputable def coordinateFunctional₂ (U : Submodule Ω M) (hU : U ≤ Submo
     Dual Ω U :=
   (Finsupp.lapply i) ∘ₗ hb.repr ∘ₗ Submodule.inclusion hU
 
-theorem crd_apply_eq_repr (U : Submodule Ω M) (hU : U ≤ Submodule.span Ω (Set.range b)) (i : ι) (u : U) :
-    coordinateFunctional₂ hb U hU i u = hb.repr ⟨u, hU u.2⟩ i := rfl
-
 theorem eq_zero_of_crd_eq_zero (U : Submodule Ω M) (hU : U ≤ Submodule.span Ω (Set.range b)) (u : U)
     (h : ∀ i, coordinateFunctional₂ hb U hU i u = 0) : u = 0 := by
   have h0 : hb.repr ⟨u, hU u.2⟩ = 0 := Finsupp.ext h

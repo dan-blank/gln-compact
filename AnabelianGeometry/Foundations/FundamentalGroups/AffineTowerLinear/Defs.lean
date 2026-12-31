@@ -48,10 +48,6 @@ def LetterOperator {n : ℕ} (DV : PsiSemilinearData.Dat (RatFunc k0) (Nat.card 
     (d : Letter₂ n (Nat.card k0)) (f : RatFunc k0) : RatFunc k0 :=
   PsiSemilinearData.T DV (io k0 a b) (toN d) f
 
-def TVw {n : ℕ} (DV : PsiSemilinearData.Dat (RatFunc k0) (Nat.card k0)) (a : Fin n → k0) (b : Fin n → Option k0)
-    (u : List (Letter₂ n (Nat.card k0))) (f : RatFunc k0) : RatFunc k0 :=
-  PsiSemilinearData.PsiWordAction DV (io k0 a b) (u.map toN) f
-
 def toE {V : Type} [AddCommGroup V] [Module k0 V] (g : V ≃ₗ[k0] V) : Module.End k0 V := g.toLinearMap
 
 def SAx (V : Type) [AddCommGroup V] [Module k0 V] (S : Subgroup (V ≃ₗ[k0] V)) : Prop :=
@@ -62,10 +58,6 @@ def SAx (V : Type) [AddCommGroup V] [Module k0 V] (S : Subgroup (V ≃ₗ[k0] V)
   ∃ P : Subgroup (V ≃ₗ[k0] V), P ≤ S ∧ IsPGroup (ringChar k0) P ∧
     ringChar k0 ^ ((Module.finrank k0 V + 1) * Module.finrank k0 V ^ 3) < Nat.card P
 
-def wordProductAut {n q : ℕ} {V : Type} [AddCommGroup V] [Module k0 V] (tv : Letter₂ n q → (V ≃ₗ[k0] V))
-    (u : List (Letter₂ n q)) : V ≃ₗ[k0] V :=
-  u.foldl (fun A d => tv d * A) 1
-
 def GoodT {n : ℕ} (DV : PsiSemilinearData.Dat (RatFunc k0) (Nat.card k0)) (a : Fin n → k0) (b : Fin n → Option k0)
     (tv : Letter₂ n (Nat.card k0) → (TargetSpan b ≃ₗ[k0] TargetSpan b)) (S : Subgroup (TargetSpan b ≃ₗ[k0] TargetSpan b)) : Prop :=
   (∀ d (f : TargetSpan b), (tv d f : RatFunc k0) = LetterOperator DV a b d f) ∧ tv 0 = 1 ∧ SAx (TargetSpan b) S ∧
@@ -75,11 +67,6 @@ def GoodT {n : ℕ} (DV : PsiSemilinearData.Dat (RatFunc k0) (Nat.card k0)) (a :
 def Good {n : ℕ} (a : Fin n → k0) (b : Fin n → Option k0) : Prop :=
   Pts a b ∧ ∀ DV : PsiSemilinearData.Dat (RatFunc k0) (Nat.card k0), IsRatFuncFrobeniusDecomposition DV →
     ∃ tv S, GoodT DV a b tv S
-
-def xv {n q : ℕ} (u : List (Letter₂ n q)) : Fin n → ℕ := PsiSemilinearData.xw q (u.map toN)
-
-def Inner {n q : ℕ} (w : List (Letter₂ n q)) : Prop :=
-  ∀ j, 0 < xv w j ∧ xv w j < q ^ w.length - 1
 
 end Target
 

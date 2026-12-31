@@ -1,6 +1,5 @@
 import Mathlib
 import AnabelianGeometry.Foundations.FundamentalGroups.OpenSubgroupField.NonNormalStatements
-import AnabelianGeometry.Foundations.FieldTheory.GaloisTheory.OpenSubgroupFixedFields
 import AnabelianGeometry.Foundations.FundamentalGroups.OuterActionFactoring.FixedFieldFixing
 import AnabelianGeometry.Foundations.FieldTheory.KummerTower.SeparableFixedField
 import AnabelianGeometry.Foundations.FundamentalGroups.LevelTransport.FunctionField
@@ -55,11 +54,6 @@ theorem fixedField_open_subgroup_isFunctionField : OpenSubgroupUniqueness.OpenSu
   intro p ka K _ _ _ _ _ hK H hO
   have hp : p.Prime := CharP.char_is_prime ka p
   exact ⟨finiteDimensional_fixedField_of_isOpen₃ H hO, isSeparable_fixedField_subgroup H, fixingSubgroup_fixedField_of_isOpen₂ H hO, exists_finite_isFunField_of_isOpen p hp ka K hK H hO⟩
-
-theorem fixedField_open_normal_isFunctionField : OpenSubgroupUniqueness.HyperbolicSectionFirstStatement := by
-  intro p ka K _ _ _ _ _ hK H hO hN
-  obtain ⟨h1, h2, h3, h4⟩ := fixedField_open_subgroup_isFunctionField p ka K hK H hO
-  exact ⟨h1, (OpenNormalFixedField.fixSep H hO hN).2.1, h3, h4⟩
 
 end OpenSubgroupFixedField₄
 end G

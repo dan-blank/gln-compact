@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.InertiaMatching.KummerReduction
+import AnabelianGeometry.Foundations.FundamentalGroups.GeometricInertia.FiniteLayerSeparation
+import AnabelianGeometry.Foundations.FundamentalGroups.GeometricReconstruction.Statement
 import AnabelianGeometry.Foundations.FieldTheory.KummerLayers.LayerFunctionField
 import AnabelianGeometry.Foundations.Valuations.InertiaIndex.FiniteGaloisLayersKummer
 import AnabelianGeometry.Foundations.FundamentalGroups.TowerGaloisGroup.GaloisOverBase

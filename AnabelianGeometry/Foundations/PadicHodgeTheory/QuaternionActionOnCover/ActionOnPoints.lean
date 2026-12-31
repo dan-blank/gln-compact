@@ -13,9 +13,6 @@ omit h2 h0 h1 in
 theorem legendre_map_eq_self : (LegendreAffineCurve t).map T = LegendreAffineCurve t := by
   simp only [LegendreAffineCurve]; ext <;> simp [ht]
 
-theorem legendrePointMap_some {x y : B} (h : (LegendreAffineCurve t).Nonsingular x y) :
-    ∃ h', LegendrePointMap₂ T ht h2 h0 h1 (Point.some x y h) = Point.some (T x) (T y) h' := ⟨_, rfl⟩
-
 theorem legendrePointMap_coordinates {p : Pt t} {x y : B} (h : HasAffineCoordinates₂ p x y) : HasAffineCoordinates₂ (LegendrePointMap₂ T ht h2 h0 h1 p) (T x) (T y) := by
   obtain ⟨h', rfl⟩ := h
   exact ⟨_, rfl⟩

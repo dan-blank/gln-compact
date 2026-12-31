@@ -42,8 +42,4 @@ theorem isQuadraticUnitsFunction_addMonoidHom (f : M →+ Additive Ωˣ) : IsQua
   intro u w
   simp [map_add, toMul_add]
 
-theorem isQuadraticUnitsFunction_const (u : Ωˣ) : IsQuadraticUnitsFunction fun _ : M => u := by
-  intro x a b c
-  rfl
-
 end PadicSections.G.ThetaVarieties

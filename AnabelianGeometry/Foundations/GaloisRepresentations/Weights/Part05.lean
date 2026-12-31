@@ -1,5 +1,7 @@
 import AnabelianGeometry.Foundations.Statements.PurityGLn.PureRoots
-import AnabelianGeometry.Foundations.GaloisRepresentations.Purity.Part08
+import AnabelianGeometry.Foundations.GaloisRepresentations.FunctionFieldBaseChange.CommonElement
+import AnabelianGeometry.Foundations.GaloisRepresentations.Purity.Part01
+import AnabelianGeometry.Foundations.LFunctions.RankinSelberg.HoweDegreeTwist
 import AnabelianGeometry.Foundations.GaloisRepresentations.Weights.Part06
 noncomputable section
 open Classical Polynomial

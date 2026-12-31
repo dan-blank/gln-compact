@@ -64,27 +64,6 @@ theorem bad_card (X : Src K) (hq : 2 < qq X) (hR : Rot (K := K)) (wep : List (Id
           omega
       _ = _ := by simp; ring
 
-theorem union_frac {q i : ℕ} {ι : Type} [Fintype ι] (E G B : FreeDigitWord q i → Prop) (NC : ι → FreeDigitWord q i → Prop)
-    (h : ∀ x, E x → G x ∨ (∃ j, NC j x) ∨ B x) :
-    frac E ≤ frac G + ∑ j, frac (NC j) + frac B := by
-  unfold frac
-  rw [← Finset.sum_div, ← add_div, ← add_div]
-  gcongr
-  have hsub : univ.filter E ⊆ univ.filter G ∪ (univ : Finset ι).biUnion (fun j => univ.filter (NC j)) ∪
-      univ.filter B := by
-    intro x hx
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hx
-    rcases h x hx with h1 | ⟨j, h1⟩ | h1
-    · simp [h1]
-    · apply Finset.mem_union_left; apply Finset.mem_union_right
-      exact Finset.mem_biUnion.mpr ⟨j, Finset.mem_univ _, by simpa using h1⟩
-    · simp [h1]
-  have := le_trans (Finset.card_le_card hsub) (le_trans (Finset.card_union_le _ _)
-    (Nat.add_le_add_right (le_trans (Finset.card_union_le _ _)
-      (Nat.add_le_add_left Finset.card_biUnion_le _)) _))
-  exact_mod_cast this
-
 end ExceptionalSetUnion
 end G
 end PadicSections
-

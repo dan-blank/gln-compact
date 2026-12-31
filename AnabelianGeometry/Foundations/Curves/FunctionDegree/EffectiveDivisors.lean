@@ -33,8 +33,6 @@ theorem zpow_le_zpow_iff_ge_of_lt_one {Γ : Type*} [LinearOrderedCommGroupWithZe
     one_mul] at h3
   exact absurd h1 (not_lt.2 h3)
 
-theorem valuation_uniformizer_lt_one₃ {V : HPlace K F} {t : F} (ht : IsUnif V t) : V.1.valuation t < 1 := ht.1
-
 theorem inRiemannRoch_mono_divisor {Y Z : HDiv K F} (hYZ : ∀ V, Y V ≤ Z V) {h : F} (hh : InL Y h) :
     InL Z h := fun V t ht =>
   (hh V t ht).trans (zpow_le_zpow_of_lt_one_of_ge (Voc_unif_ne_zero V ht) ht.1 (by linarith [hYZ V]))
@@ -58,11 +56,6 @@ theorem inL_poles {f : F} {D : HDiv K F} (h : PolesAre f D) : InL D f := by
 theorem deg_nonneg_of_effective₄ {D : HDiv K F} (hD : ∀ V, 0 ≤ D V) : 0 ≤ D.deg := by
   unfold HDiv.deg
   exact Finsupp.sum_nonneg fun V _ => mul_nonneg (hD V) (Int.natCast_nonneg _)
-
-theorem divisor_deg_mono₂ {Y Z : HDiv K F} (hYZ : ∀ V, Y V ≤ Z V) : Y.deg ≤ Z.deg := by
-  have h := deg_nonneg_of_effective₄ (D := Z - Y) (fun V => by simp [hYZ V])
-  rw [V.CPMove_deg_sub] at h
-  linarith
 
 theorem divisor_deg_zsmul₇ (n : ℤ) (D : HDiv K F) : (n • D).deg = n * D.deg := by
   have h : degHom K F (n • D) = n • degHom K F D := map_zsmul (degHom K F) n D

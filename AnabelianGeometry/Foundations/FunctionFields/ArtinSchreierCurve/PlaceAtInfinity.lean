@@ -47,12 +47,6 @@ theorem algebraMap_artinSchreierRing_eq_sum_monomials (hq : 2 ≤ q) (r : ArtinS
   obtain ⟨i, j⟩ := x
   rw [algebraMap_artinSchreierMonomialBasis]
 
-theorem artinSchreierRing_mem_of_baseCoord_mem (hq : 2 ≤ q) (V : HPlace k (ArtinSchreierFunctionField q k)) (hV : ArtinSchreierBaseCoord q k ∈ V.1)
-    (r : ArtinSchreierRing q k) : algebraMap (ArtinSchreierRing q k) (ArtinSchreierFunctionField q k) r ∈ V.1 := by
-  rw [algebraMap_artinSchreierRing_eq_sum_monomials hq r]
-  refine sum_mem fun x _ => mul_mem (V.2.1 _) (mul_mem (pow_mem hV _) ?_)
-  exact pow_mem (artinSchreierRoot_mem_of_baseCoord_mem hq V hV) _
-
 theorem artinSchreier_valuations_of_baseCoord_notMem (hq : 2 ≤ q) (V : HPlace k (ArtinSchreierFunctionField q k)) (hV : ArtinSchreierBaseCoord q k ∉ V.1) :
     1 < V.1.valuation (ArtinSchreierBaseCoord q k) ∧ 1 < V.1.valuation (ArtinSchreierRoot q k) ∧
       V.1.valuation (ArtinSchreierRoot q k) ^ q = V.1.valuation (ArtinSchreierBaseCoord q k) ^ 2 := by

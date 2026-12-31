@@ -12,9 +12,6 @@ def groupFrattiniSeries (G : Type) [Group G] (l : ℕ) : ℕ → Subgroup G
   | j + 1 => Subgroup.normalClosure ({x | ∃ y ∈ groupFrattiniSeries G l j, x = y ^ l} ∪
       {x | ∃ a ∈ groupFrattiniSeries G l j, ∃ c ∈ groupFrattiniSeries G l j, x = a * c * a⁻¹ * c⁻¹})
 
-def stabilizerNormalClosure {Q : Type} [Group Q] (D : Dat Q) (i : ℕ) : Subgroup D.Gp :=
-  Subgroup.normalClosure (⋃ H ∈ D.stab i, (H : Set D.Gp))
-
 variable {Q : Type} [Group Q]
 
 structure Down (D₁ D₀ : Dat Q) (π : D₁.Gp →* D₀.Gp) (K : Subgroup D₁.Gp) (Old : Set ℕ) : Prop where
@@ -37,10 +34,6 @@ def IsoDescendsAlongProjections : Prop :=
 def FrattiniSeriesMapEquiv : Prop :=
   ∀ (G G' : Type) [Group G] [Group G'] (e : G ≃* G') (l j : ℕ),
     (groupFrattiniSeries G l j).map e.toMonoidHom = groupFrattiniSeries G' l j
-
-def StabilizerNormalClosureMap : Prop :=
-  ∀ (Q : Type) [Group Q] (D D' : Dat Q), ∀ e ∈ IsoSet D D', ∀ i,
-    (stabilizerNormalClosure D i).map e.toMonoidHom = stabilizerNormalClosure D' i
 
 end DatumProjection
 end G

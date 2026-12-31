@@ -122,17 +122,6 @@ theorem Lop_raise (p w m : ℕ) (a : SL (g + 1)) {c : FreeAlgebra ℤ (SL (g + 1
   · subst ha; rw [lop_ay_eq_letterOperator]; exact letterOperator_raises_weight g n p w m hc
   · rw [Lop_ne g n ha]; simpa using hasCoeffWeightGe_mul_of_filt (Filt_iota a) hc
 
-theorem phi_freeAlgebraWord_raise (p w : ℕ) (e : List (SL (g + 1))) : ∀ (m : ℕ) (c : FreeAlgebra ℤ (SL (g + 1))),
-    HasCoeffWeightGe p w m c → HasCoeffWeightGe p w (m + w * e.length) (phi g n (freeAlgebraWord e) c) := by
-  induction e with
-  | nil => intro m c hc; simpa [freeAlgebraWord_nil] using hc
-  | cons a e ih =>
-    intro m c hc
-    rw [freeAlgebraWord_cons₂, map_mul, Module.End.mul_apply, phi_iota]
-    have := Lop_raise g n p w _ a (ih m c hc)
-    refine hasCoeffWeightGe_mono this ?_
-    simp only [List.length_cons, Nat.mul_add, mul_one]; omega
-
 end FirstLetterOperator
 end MagnusFiltration
 end PadicSections

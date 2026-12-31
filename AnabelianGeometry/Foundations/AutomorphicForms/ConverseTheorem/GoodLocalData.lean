@@ -89,9 +89,4 @@ theorem good (T : Finset (P ka K)) (g : Fam ka K (k + 2)) (x : P ka K) (hg : IsA
     · subst b; simp [gx]
     · simp [gx, b, mul_assoc]
 end GoodLocalData
-theorem primitiveVectorColengthOne_holds : PrimitiveVectorColengthOne := by
-  intro ka K Om _ _ _ _ F k _ _ T g x z hg hx _ h
-  refine GoodLocalData.good F T g x hg hx fun V hV i j => ?_
-  convert mul_mem ((h V hV).1 j) ((h V hV).2 i) using 1
-  field_simp
 end PadicSections.G.FunctionFieldLanglands.Cv

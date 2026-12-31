@@ -12,12 +12,6 @@ private theorem iterate_mem_subfield {Om : Type} [Field Om] (S : Subfield Om) (�
   | zero => intro x hx; exact hx
   | succ n ih => intro x hx; rw [Function.iterate_succ_apply']; exact hS _ (ih x hx)
 
-private theorem iterate_eq_self_of_map_eq {Om : Type} [Field Om] (σ : Om →+* Om) (ζ : Om) (hζ : σ ζ = ζ)
-    (n : ℕ) : σ^[n] ζ = ζ := by
-  induction n with
-  | zero => rfl
-  | succ n ih => rw [Function.iterate_succ_apply', ih, hζ]
-
 private def lagrangeResolventSum {Om : Type} [Field Om] (σ : Om →+* Om) (l : ℕ) (ζ a : Om) (k : ℕ) : Om :=
   ∑ i ∈ Finset.range l, ζ ^ (k * i) * σ^[i] a
 

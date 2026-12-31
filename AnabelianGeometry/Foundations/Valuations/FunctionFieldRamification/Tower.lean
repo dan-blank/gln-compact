@@ -100,14 +100,6 @@ theorem push_valuation_lt_one_iff (τ : E ≃ₐ[F] E) (W : HPlace k E) (a : E) 
     (HPlace.push (ConstantPreservingAut₄ τ) W).1.valuation a < 1 ↔ W.1.valuation (τ.symm a) < 1 :=
   UnramifiedSubcover.comap_val_lt_one _ W.1 a
 
-theorem isUnif_push_apply₂ (τ : E ≃ₐ[F] E) (W : HPlace k E) {t : E} (ht : IsUnif W t) :
-    IsUnif (HPlace.push (ConstantPreservingAut₄ τ) W) (τ t) := by
-  refine ⟨?_, fun a ha => ?_⟩
-  · rw [push_valuation_lt_one_iff, AlgEquiv.symm_apply_apply]; exact ht.1
-  · rw [push_valuation_le_iff, AlgEquiv.symm_apply_apply]
-    rw [push_valuation_lt_one_iff] at ha
-    exact ht.2 _ ha
-
 theorem push_unif' (τ : E ≃ₐ[F] E) (W : HPlace k E) {t : E}
     (ht : IsUnif (HPlace.push (ConstantPreservingAut₄ τ) W) t) : IsUnif W (τ.symm t) := by
   refine ⟨?_, fun a ha => ?_⟩

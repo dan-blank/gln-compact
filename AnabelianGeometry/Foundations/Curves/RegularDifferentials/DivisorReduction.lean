@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.RegularDifferentials.InterpolatingFunctions
+import AnabelianGeometry.Foundations.Curves.RegularDifferentials.RiemannRochEvaluation
 import AnabelianGeometry.Foundations.Assembly.ThetaFunctions.Jacobian
 import AnabelianGeometry.Foundations.AbelianVarieties.ThetaPullback.RatioReduction
 import AnabelianGeometry.Foundations.Curves.DiagonalVanishingOrder.DivisionByDifference

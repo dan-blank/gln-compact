@@ -35,10 +35,6 @@ theorem summable_const_coeff_mul_pow [IsUltrametricDist K] [CompleteSpace K] {t 
     Summable fun n => C.c (PowerSeries.coeff n f) * t ^ n :=
   NonarchimedeanAddGroup.summable_of_tendsto_cofinite_zero (by rw [Nat.cofinite_eq_atTop]; exact tendsto_const_coeff_mul_pow_zero C ht hf)
 
-theorem norm_powerSeriesEvalAt_le [IsUltrametricDist K] {t : K} (ht : ‖t‖ ≤ 1) (f : PowerSeries ℂ_[l]) {B : ℝ} (hB0 : 0 ≤ B)
-    (hB : ∀ n, ‖PowerSeries.coeff n f‖ ≤ B) : ‖PowerSeriesEvalAt C t f‖ ≤ B :=
-  IsUltrametricDist.norm_tsum_le_of_forall_le_of_nonneg hB0 (fun n => (norm_const_coeff_mul_pow_le C ht f n).trans (hB n))
-
 theorem exists_norm_bound_of_tendsto_zero {a : ℕ → K} (ha : Tendsto a atTop (nhds 0)) : ∃ A : ℝ, 0 ≤ A ∧ ∀ n, ‖a n‖ ≤ A := by
   obtain ⟨N, hN⟩ := Metric.tendsto_atTop.1 ha 1 one_pos
   refine ⟨1 + ∑ n ∈ Finset.range N, ‖a n‖, by positivity, fun n => ?_⟩

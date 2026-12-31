@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.WeightPushforward.Statement
+import AnabelianGeometry.Foundations.FundamentalGroups.TowerInstance.GroupForms
 
 noncomputable section
 
@@ -26,11 +26,6 @@ def FrobeniusStabilizesPlaceOverFixed : Prop :=
   ∀ r x al ph e, T.Wt r x al ph e → ∀ th, isFrobeniusTransport C (Gla 1 1) x.1 x.2.1 th → vcOverTh C x.1 x.2.2 th ph →
     ∃ ga : HPlace (kF (K := K) p) (C.L x.1) → puncturedTowerGaloisGroup (l := l) C x.1 x.2.2,
       ∀ y ∈ ccFix x th, familyCompKeepsPlaceOver x.1 x.2.2 ph (ga y) y
-
-def InducedWeightEffectiveBounded : Prop :=
-  ∀ (Hs' U : Subgroup (T.E 1)), U ≤ Hs' → (U.subgroupOf Hs').FiniteIndex → ∃ B : ℕ,
-    ∀ h, (∀ y, 0 ≤ (uMap PP (VirtualEigenvalueFunctions₂.IndF (ccDat T 1) Hs' U (fun _ => 1) h)).coeff y) ∧
-      ((uMap PP (VirtualEigenvalueFunctions₂.IndF (ccDat T 1) Hs' U (fun _ => 1) h)).coeff.sum fun _ m => m) ≤ (B : ℤ)
 
 end CcGEightD
 end G

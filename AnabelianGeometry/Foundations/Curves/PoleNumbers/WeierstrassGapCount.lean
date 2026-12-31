@@ -20,18 +20,6 @@ theorem riemannRoch_at_place (hF : IsFunField k F) {g : ℕ} (hg : IsGenus k F (
   rw [Dj_eq_single]
   exact h hn
 
-theorem poleNum (hF : IsFunField k F) {g : ℕ} (hg : IsGenus k F (g : ℤ)) (c : HPlace k F) (j : ℕ)
-    (hj : 2 * g ≤ j) : ∃ f : F, HR.PoleEx c j f := by
-  by_contra hno
-  push Not at hno
-  have hle : LSp (PlaceMultipleDivisor₄ c (j : ℤ)) ≤ LSp (PlaceMultipleDivisor₄ c ((j : ℤ) - 1)) := fun f hf => by
-    by_contra h; exact hno f ⟨hf, h⟩
-  have h1 := riemannRoch_at_place hF hg c (j : ℤ) (by omega)
-  have h2 := riemannRoch_at_place hF hg c ((j : ℤ) - 1) (by omega)
-  have hfd : FiniteDimensional k (LSp (PlaceMultipleDivisor₄ c ((j : ℤ) - 1))) := (hg.1 _).1
-  have := Submodule.finrank_mono hle
-  omega
-
 theorem finrank_count (hF : IsFunField k F) {g : ℕ} (hg : IsGenus k F (g : ℤ)) (c : HPlace k F) :
     ∀ n : ℕ, Module.finrank k (LSp (PlaceMultipleDivisor₄ c (n : ℤ))) =
       ((Finset.range (n + 1)).filter (fun j => ∃ f : F, HR.PoleEx c j f)).card := by

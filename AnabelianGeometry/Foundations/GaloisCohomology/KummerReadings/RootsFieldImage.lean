@@ -40,19 +40,6 @@ theorem map_pow_card_eq_of_mem_rootsField [CharP D.Om p] (hl : l.Prime) (hpl : p
   rw [h2]
   exact congrArg Subtype.val h1
 
-theorem exists_mem_rootsField_of_pow_card_eq [CharP D.Om p] (hl : l.Prime) (hpl : p ≠ l) (e1 : D.Om → RatFuncZModClosure p)
-    (hE : IsConstantFieldEmbedding p D e1) (b : ℕ) (c : RatFuncZModClosure p) (hc : c ^ Qb l D b = c) :
-    ∃ z ∈ rootsField D.Om l b, e1 z = c := by
-  classical
-  obtain ⟨T, hT, hTz⟩ := exists_finset_image_rootsField p l D hl hpl e1 hE b
-  have hq : 1 < Qb l D b := by
-    rw [card_rootsField_eq_pow p l D hl hpl b]
-    exact Nat.one_lt_pow (abOf p l D b).ne_zero hp.out.one_lt
-  have := mem_of_card_eq_of_pow_eq_self (Qb l D b) hq T hT (fun c' hc' => by
-    obtain ⟨z, hz, rfl⟩ := hTz c' hc'
-    exact map_pow_card_eq_of_mem_rootsField p l D hl hpl e1 hE b z hz) c hc
-  exact hTz c this
-
 theorem degree_residue_eq_zero_of_mem_level [CharP D.Om p] (hl : l.Prime) (hpl : p ≠ l) (e1 : D.Om → RatFuncZModClosure p)
     (hE : IsConstantFieldEmbedding p D e1) {b b' : ℕ} (m : ℕ) (hbb : b ≤ b') (x : RatFuncZModGaloisGroup p)
     (hx : x ∈ LevelConstantsFixingSubgroup p l D e1 m b') (a : ProfiniteInteger) (ha : CDegIs p x a) : a.1 (abOf p l D b) = 0 := by

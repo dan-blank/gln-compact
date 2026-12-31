@@ -23,10 +23,6 @@ theorem piE_neg (pi : B.HPlace ka K → Kˣ) (E : B.HDiv ka K) :
     piE pi (-E) = (piE pi E)⁻¹ := by
   rw [eq_inv_iff_mul_eq_one, ← piE_map_add, neg_add_cancel, piE_map_zero]
 
-theorem piE_sub (pi : B.HPlace ka K → Kˣ) (E E' : B.HDiv ka K) :
-    piE pi (E - E') = piE pi E * (piE pi E')⁻¹ := by
-  rw [sub_eq_add_neg, piE_map_add, piE_neg]
-
 theorem piE_apply₃ (pi : B.HPlace ka K → Kˣ) (E : B.HDiv ka K) (v : B.HPlace ka K) :
     ((piE pi E : Ide ka K) : B.HPlace ka K → Kˣ) v = pi v ^ E v := rfl
 
@@ -71,20 +67,6 @@ theorem valuation_unitPartIdele {pi : B.HPlace ka K → Kˣ} (hpi : ∀ V, B.IsU
   simp only [Units.val_mul, Units.val_inv_eq_inv_val, Units.val_zpow_eq_zpow_val, map_mul,
     map_inv₀, map_zpow₀, hE v _ (hpi v)]
   exact mul_inv_cancel₀ (zpow_ne_zero _ (B.Voc_unif_ne_zero v (hpi v)))
-
-theorem hecke_piE_eq_inv_unitPartIdele {R : Type} [CommGroup R] {M : Finset (B.HPlace ka K)}
-    {ch : Ide ka K →* Rˣ} (hch : IsHecke M ch) (pi : B.HPlace ka K → Kˣ) (a : Kˣ)
-    (E : B.HDiv ka K) : ch (piE pi E) = (ch (unitPartIdele pi a E))⁻¹ := by
-  unfold unitPartIdele
-  rw [map_mul, hecke_constantIdele_eq_one hch, one_mul, map_inv, inv_inv]
-
-theorem hecke_piE_div_inv_eq_residues {R : Type} [CommGroup R] {M : Finset (B.HPlace ka K)}
-    {ch : Ide ka K →* Rˣ} (hch : IsHecke M ch) {pi : B.HPlace ka K → Kˣ}
-    (hpi : ∀ V, B.IsUnif V (pi V : K)) (hu : ∀ V : B.HPlace ka K, ∃ t : K, B.IsUnif V t)
-    {a : Kˣ} {E : B.HDiv ka K} (hE : B.IsDivOf ka K (a : K) E) :
-    (ch (piE pi E))⁻¹ = ch (residueLiftIdele (HeckeConductorPlaces M ch) (ideleResidues (HeckeConductorPlaces M ch) (unitPartIdele pi a E))) := by
-  rw [hecke_piE_eq_inv_unitPartIdele hch pi a E, inv_inv]
-  exact hecke_unitIdele_eq_residueLiftIdele hch _ (valuation_unitPartIdele hpi hE hu)
 
 end FunctionFieldLFunctionRoots
 end G

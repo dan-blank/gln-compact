@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.FiniteSupport.TowerEmbeddingStatements
+import AnabelianGeometry.Foundations.FundamentalGroups.FiniteSupport.SheafStatement
 
 noncomputable section
 
@@ -10,13 +10,6 @@ namespace FiniteSupportSections
 def ValuationSubringExtends : Prop :=
   ∀ (M L : Type) [Field M] [Field L] (f : M →+* L) (W : ValuationSubring M),
     ∃ w : ValuationSubring L, W = w.comap f
-
-def ValuationSubringsOfClosureConjugate : Prop :=
-  ∀ (K : Type) [Field K] (E : IntermediateField K (AlgebraicClosure K))
-    (w' w'' : ValuationSubring (AlgebraicClosure K)),
-    w'.comap E.val.toRingHom = w''.comap E.val.toRingHom →
-    ∃ τ : AlgebraicClosure K ≃+* AlgebraicClosure K,
-      (∀ x : E, τ (x : AlgebraicClosure K) = x) ∧ ∀ a, τ a ∈ w' ↔ a ∈ w''
 
 theorem facInDExt_holds : ValuationSubringExtends := by
   intro M L _ _ f W
@@ -38,12 +31,6 @@ theorem facInDExt_holds : ValuationSubringExtends := by
     field_simp at h1
     exact h1
   exact hxW (this ▸ y.2)
-
-theorem facInD_of (hC : ValuationSubringsOfClosureConjugate) : TowerPlaceLiftsToClosure := by
-  intro l k' _ _ W
-  refine ⟨facInDExt_holds _ _ _ W.1, ?_⟩
-  intro w' w'' h' h''
-  exact hC _ _ w' w'' (h'.symm.trans h'')
 
 end FiniteSupportSections
 end G

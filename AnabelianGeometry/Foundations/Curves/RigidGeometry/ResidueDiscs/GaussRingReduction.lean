@@ -32,27 +32,6 @@ theorem red_mul (G : GoodRed E O F Fb) {a b : F} (ha : a ∈ G.A) (hb : b ∈ G.
   rw [Defs_red_mem G ha, Defs_red_mem G hb, Defs_red_mem G (G.A.mul_mem _ _ ha hb), ← map_mul]
   rfl
 
-theorem red_sum (G : GoodRed E O F Fb) {ι : Type} (s : Finset ι) (f : ι → F)
-    (hf : ∀ i ∈ s, f i ∈ G.A) :
-    (∑ i ∈ s, f i) ∈ G.A ∧ G.red (∑ i ∈ s, f i) = ∑ i ∈ s, G.red (f i) := by
-  classical
-  revert hf
-  refine Finset.induction_on s ?_ ?_
-  · intro _
-    simp only [Finset.sum_empty]
-    exact ⟨G.A.zero_mem, red_zero G⟩
-  · intro a s ha ih hf
-    rw [Finset.sum_insert ha, Finset.sum_insert ha]
-    have h1 := hf a (Finset.mem_insert_self a s)
-    obtain ⟨h2, h3⟩ := ih (fun i hi => hf i (Finset.mem_insert_of_mem hi))
-    exact ⟨G.A.add_mem _ _ h1 h2, by rw [red_add G h1 h2, h3]⟩
-
-theorem red_const (G : GoodRed E O F Fb) (c : E) (hc : c ∈ O) :
-    G.red (algebraMap E F c) =
-      algebraMap (IsLocalRing.ResidueField O) Fb (IsLocalRing.residue O ⟨c, hc⟩) := by
-  rw [Defs_red_mem G ((G.int_iff c).2 hc)]
-  exact G.res_const c hc
-
 theorem red_eq_zero_iff (G : GoodRed E O F Fb) {a : F} (ha : a ∈ G.A) :
     G.red a = 0 ↔ G.A.valuation a < 1 := by
   rw [Defs_red_mem G ha]

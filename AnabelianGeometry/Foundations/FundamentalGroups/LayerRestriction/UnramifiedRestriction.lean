@@ -57,42 +57,6 @@ theorem normal_layerTower : Normal (towerLayerField H) (twT k (towerLayerField H
 
 attribute [local instance] normal_unramifiedTower₂ normal_layerTower
 
-def restrictToUnramifiedTower (hL : layerTowerEq H) : H →* towerGaloisGroup₂ k (towerLayerField H) A l ∅ :=
-  (AlgEquiv.restrictNormalHom (twT k (towerLayerField H) A l ∅)).comp (layerTowerAction H hL)
-
-theorem restrictToUnramifiedTower_apply (hL : layerTowerEq H) (g : H) :
-    restrictToUnramifiedTower H hL g = (layerTowerAction H hL g).restrictNormal (twT k (towerLayerField H) A l ∅) := rfl
-
-theorem restrictToUnramifiedTower_coe (hL : layerTowerEq H) (g : H) (y : A) (h₁ : y ∈ twT k (towerLayerField H) A l ∅)
-    (h₂ : y ∈ twT k L A l S) :
-    ((restrictToUnramifiedTower H hL g ⟨y, h₁⟩ : twT k (towerLayerField H) A l ∅) : A) =
-      (((g : towerGaloisGroup₂ k L A l S) ⟨y, h₂⟩ : twT k L A l S) : A) := by
-  rw [← coe_unramifiedTower_to_layerTower H (restrictToUnramifiedTower H hL g ⟨y, h₁⟩), restrictToUnramifiedTower_apply,
-    AlgEquiv.restrictNormal_commutes, layerTowerAction_coe]
-  congr 2
-
-theorem restrictToUnramifiedTower_surj (hL : layerTowerEq H) (hH : IsOpen (H : Set (towerGaloisGroup₂ k L A l S))) :
-    Function.Surjective (restrictToUnramifiedTower H hL) :=
-  (AlgEquiv.restrictNormalHom_surjective (twT k (towerLayerField H) A l (layerPlaces₂ H))).comp
-    (layerTowerAction_surjective H hL hH)
-
-theorem restrictToUnramifiedTower_one (hL : layerTowerEq H) (g : H) :
-    restrictToUnramifiedTower H hL g = 1 ↔ ∀ (y : twT k (towerLayerField H) A l ∅) (y' : twT k (towerLayerField H) A l (layerPlaces₂ H)),
-      (y' : A) = (y : A) → ((layerTowerAction H hL g y' : twT k (towerLayerField H) A l (layerPlaces₂ H)) : A) = (y' : A) := by
-  constructor
-  · intro h y y' hy
-    have h1 := congrArg (fun σ : towerGaloisGroup₂ k (towerLayerField H) A l ∅ => ((σ y : twT k (towerLayerField H) A l ∅) : A)) h
-    simp only [AlgEquiv.one_apply] at h1
-    have hy' : y' = algebraMap (twT k (towerLayerField H) A l ∅) (twT k (towerLayerField H) A l (layerPlaces₂ H)) y :=
-      Subtype.ext (by rw [coe_unramifiedTower_to_layerTower, hy])
-    rw [hy', ← AlgEquiv.restrictNormal_commutes, ← restrictToUnramifiedTower_apply, coe_unramifiedTower_to_layerTower, coe_unramifiedTower_to_layerTower]
-    exact h1
-  · intro h
-    refine AlgEquiv.ext fun y => Subtype.ext ?_
-    rw [AlgEquiv.one_apply, ← coe_unramifiedTower_to_layerTower H (restrictToUnramifiedTower H hL g y), restrictToUnramifiedTower_apply,
-      AlgEquiv.restrictNormal_commutes]
-    exact (h y _ (coe_unramifiedTower_to_layerTower H y)).trans (coe_unramifiedTower_to_layerTower H y)
-
 end G
 end PadicSections
 

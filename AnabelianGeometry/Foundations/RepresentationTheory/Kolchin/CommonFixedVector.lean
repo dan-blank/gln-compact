@@ -1,4 +1,3 @@
-import AnabelianGeometry.Foundations.RepresentationTheory.Kolchin.Statement
 import AnabelianGeometry.Foundations.RepresentationTheory.Kolchin.NilpotentMatrices
 
 namespace PadicSections
@@ -53,20 +52,6 @@ theorem fix (h g : Matrix (Fin 2) (Fin 2) E) (hh : h.det = 1) (th : Matrix.trace
     · exact absurd h0 hv
   have : g = (g - 1) + 1 := by abel
   rw [this, Matrix.add_mulVec, ← hw, hw0, Matrix.one_mulVec, zero_add]
-
-theorem setup (H : Subgroup (Matrix.SpecialLinearGroup (Fin 2) E))
-    (hH : ∀ h ∈ H, Matrix.trace (h : Matrix (Fin 2) (Fin 2) E) = 2)
-    (h : Matrix.SpecialLinearGroup (Fin 2) E) (hmem : h ∈ H)
-    (hne : (h : Matrix (Fin 2) (Fin 2) E) ≠ 1) :
-    ∃ v : Fin 2 → E, v ≠ 0 ∧ ((h : Matrix (Fin 2) (Fin 2) E) - 1) *ᵥ v = 0 ∧
-      ∀ g ∈ H, (g : Matrix (Fin 2) (Fin 2) E) *ᵥ v = v := by
-  have hN : (h : Matrix (Fin 2) (Fin 2) E) - 1 ≠ 0 := sub_ne_zero.mpr hne
-  obtain ⟨v, hv, hNv⟩ := KolchinRankTwoLinear.ker_ne _ hN (nil _ (Matrix.SpecialLinearGroup.det_coe h) (hH h hmem))
-  refine ⟨v, hv, hNv, fun g hgm => ?_⟩
-  have tgh := hH (g * h) (H.mul_mem hgm hmem)
-  rw [Matrix.SpecialLinearGroup.coe_mul] at tgh
-  exact fix _ _ (Matrix.SpecialLinearGroup.det_coe h) (hH h hmem)
-    (Matrix.SpecialLinearGroup.det_coe g) (hH g hgm) tgh hN v hv hNv
 
 end KolchinRankTwoFixed
 end G

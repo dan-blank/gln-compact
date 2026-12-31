@@ -8,37 +8,6 @@ namespace ZetaOrbitEulerFactor
 open PowerSeries HR
 open Classical
 
-noncomputable def nA {K : Type} [Field K] (A : Multiset Kˣ) : K →₀ ℤ :=
-  Finsupp.mapRange (fun n : ℕ => (n : ℤ)) (by simp) (Multiset.toFinsupp (A.map (fun a : Kˣ => (a : K))))
-
-theorem nA_multiset_cons {K : Type} [Field K] (a : Kˣ) (s : Multiset Kˣ) :
-    nA (a ::ₘ s) = Finsupp.single (a : K) 1 + nA s := by
-  unfold nA
-  rw [Multiset.map_cons, ← Multiset.singleton_add, Multiset.toFinsupp_add,
-    Finsupp.mapRange_add (fun x y => by push_cast; ring), Multiset.toFinsupp_singleton,
-    Finsupp.mapRange_single]
-  simp
-
-theorem euler_nA_eq_inv_prod_oneSubU {K : Type} [Field K] (A : Multiset Kˣ) :
-    EulerProductSignedSet.euler (nA A) = ((A.map (fun a : Kˣ => EulerProductSignedSet.oneSubU (a : K))).prod)⁻¹ := by
-  induction A using Multiset.induction_on with
-  | empty => simp [nA, EulerProductSignedSet.euler]
-  | cons a s ih =>
-    rw [nA_multiset_cons, EulerProductSignedSet.euler, Finsupp.prod_add_index' (fun _ => by simp)
-      (fun _ m1 m2 => by rw [neg_add, zpow_add]), Finsupp.prod_single_index (by simp),
-      ← EulerProductSignedSet.euler, ih, Multiset.map_cons, Multiset.prod_cons, mul_inv, zpow_neg, zpow_one]
-
-theorem euler_nA_mul_prod_eq_one {K : Type} [Field K] (A : Multiset Kˣ) :
-    ((EulerProductSignedSet.euler (nA A) : (PowerSeries K)ˣ) : PowerSeries K) *
-      (A.map (fun a : Kˣ => (1 - C (a : K) * X : PowerSeries K))).prod = 1 := by
-  rw [euler_nA_eq_inv_prod_oneSubU]
-  have h : (A.map (fun a : Kˣ => (1 - C (a : K) * X : PowerSeries K))).prod =
-      (((A.map (fun a : Kˣ => EulerProductSignedSet.oneSubU (a : K))).prod : (PowerSeries K)ˣ) : PowerSeries K) := by
-    rw [← Units.coeHom_apply, map_multiset_prod, Multiset.map_map]
-    rfl
-  rw [h, Units.inv_mul]
-
-
 theorem zeta_orbit (hZA : WeightZetaRules) {K Z : Type} [Field K] (ph : Equiv.Perm Z)
     (hfin : ∀ j : ℕ, 1 ≤ j → (Function.fixedPoints ⇑(ph ^ j)).Finite) (w : Z → K) (y : Z)
     (hf : 0 < Function.minimalPeriod ph y) (hw : ∀ x, (¬ ∃ i : ℕ, (ph ^ i) y = x) → w x = 0) :

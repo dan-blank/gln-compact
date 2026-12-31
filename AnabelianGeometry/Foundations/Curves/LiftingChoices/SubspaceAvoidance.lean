@@ -11,10 +11,6 @@ open PadicSections.B PadicSections.V
 
 variable {k F : Type} [Field k] [Field F] [Algebra k F]
 
-theorem valuation_eq_of_isUnif₈ {V : HPlace k F} {t t' : F} (ht : IsUnif V t) (ht' : IsUnif V t') :
-    V.1.valuation t = V.1.valuation t' :=
-  le_antisymm (ht'.2 t ht.1) (ht.2 t' ht'.1)
-
 theorem mem_riemannRochSpace_iff_add_nonneg (hunif : ∀ V : HPlace k F, ∃ t : F, IsUnif V t) {f : F}
     {X Y : HDiv k F} (hY : IsDivOf k F f Y) : f ∈ LSp X ↔ ∀ V, 0 ≤ X V + Y V := by
   rw [mem_riemannRochSpace_iff_inL₃]

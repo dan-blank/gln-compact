@@ -12,7 +12,6 @@ import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.DivisorOfForm
 import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.CanonicalClass
 import AnabelianGeometry.Foundations.CurvesGoodReduction.Curves.GlobalSections
 import AnabelianGeometry.Foundations.Curves.Curves.RiemannHurwitz.CyclicCoverGenus
-import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.Forms
 
 namespace PadicSections
 namespace V
@@ -23,10 +22,6 @@ theorem forms_and_residues_facts : FormsResiduesFactsAlgClosed ∧ CurveTheorems
 
 theorem riemannRoch_form_divisor : RiemannRochCanonical₂.{0} := forms_and_residues_facts.1.1
 
-theorem holomorphicForms_dim_eq_genus_algClosed : HolomorphicFormsDimEqGenus.{0} := forms_and_residues_facts.1.2.1
-
-theorem residueTheorem_algClosed : ResidueTheoremAlgClosed₂.{0} := forms_and_residues_facts.1.2.2.1
-
 theorem exists_residue_maps : ResidueMapExists₂ := forms_and_residues_facts.1.2.2.2.1
 
 theorem sum_residues_eq_zero : ResidueTheoremSum := forms_and_residues_facts.1.2.2.2.2.1
@@ -35,17 +30,7 @@ theorem exists_form_divisor : NonzeroFormHasDivisor := forms_and_residues_facts.
 
 theorem hurwitz_cyclic_cover : HurwitzCyclicCover := forms_and_residues_facts.1.2.2.2.2.2.2
 
-theorem riemannRochCanonicalFiniteClosure_holds : RiemannRochCanonicalFiniteClosure := forms_and_residues_facts.2.1
-
 theorem holomorphicForms_dim_finiteClosure : HolomorphicFormsDimFiniteClosure₂ := forms_and_residues_facts.2.2.1
-
-theorem sum_residues_eq_zero_algebraic_finite : ResidueSumZeroFiniteClosure := forms_and_residues_facts.2.2.2.2.2.1
-
-theorem riemannRoch_form_divisor_algebraic_finite_of_base : RiemannRochCanonicalFiniteClosureOfBase := fun _ _ => riemannRochCanonicalFiniteClosure_holds
-
-theorem residueMapExistsOfBaseFacts_holds : ResidueMapExistsOfBaseFacts := fun _ => exists_residue_maps
-
-theorem riemannRochForFormsAlgClosed_holds : Y.RiemannRochSerreDualityFormsAlgClosed.{0} := holomorphic_forms_of_riemannRoch CBaseT_base riemannRoch_form_divisor
 
 end V
 end PadicSections

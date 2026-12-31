@@ -30,15 +30,5 @@ def SemilinearStableRank : Prop := ∀ (k : Type) [Field k] (σ : RingAut k)
       (∀ v, Al v = T^[s] (ph v)) →
       (LinearMap.toMatrix b b Al).charpolyRev.natDegree = stableRank k T)
 
-def powTwistedMatrixProd {k : Type} [CommRing k] {w : ℕ} (m : Matrix (Fin w) (Fin w) k) (q : ℕ) :
-    Matrix (Fin w) (Fin w) k :=
-  ((List.range w).map (fun i => m.map (· ^ q ^ i))).prod
-
-def TwistedRankSemicontinuity : Prop := ∀ (k : Type) [Field k] (p : ℕ) [Fact p.Prime] [CharP k p] (al w : ℕ)
-  (N : Matrix (Fin w) (Fin w) (Polynomial k)) (t0 : k),
-  Set.Finite {t : k | (powTwistedMatrixProd (N.map (Polynomial.eval t)) (p ^ al)).rank < (powTwistedMatrixProd (N.map (Polynomial.eval t0)) (p ^ al)).rank} ∧
-  ∀ (M De : Matrix (Fin w) (Fin w) k), IsUnit De →
-    (powTwistedMatrixProd (De⁻¹ * M * De.map (· ^ p ^ al)) (p ^ al)).rank = (powTwistedMatrixProd M (p ^ al)).rank
-
 end G
 end PadicSections

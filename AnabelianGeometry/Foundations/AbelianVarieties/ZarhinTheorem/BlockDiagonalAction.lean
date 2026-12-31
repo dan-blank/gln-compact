@@ -30,10 +30,6 @@ theorem jSnd_jInr (b : ThetaQuotientGroup T') : jSnd T T' (jInr T T' b) = b := b
   induction b using QuotientAddGroup.induction_on with
   | H x => rfl
 
-theorem jFst_cl (A : T.M × T'.M) : jFst T T' (cl (T.prod T') A) = cl T A.1 := rfl
-
-theorem jSnd_cl (A : T.M × T'.M) : jSnd T T' (cl (T.prod T') A) = cl T' A.2 := rfl
-
 theorem cl_prod_eq_jInl_add_jInr (A : T.M × T'.M) :
     cl (T.prod T') A = jInl T T' (cl T A.1) + jInr T T' (cl T' A.2) := by
   have hA : (A : (T.prod T').M) = ((A.1, 0) : (T.prod T').M) + ((0, A.2) : (T.prod T').M) :=
@@ -43,11 +39,6 @@ theorem cl_prod_eq_jInl_add_jInr (A : T.M × T'.M) :
     _ = cl (T.prod T') ((A.1, 0) : (T.prod T').M) + cl (T.prod T') ((0, A.2) : (T.prod T').M) :=
         QuotientAddGroup.mk_add _ _ _
     _ = _ := rfl
-
-theorem eq_jInl_jFst_add_jInr_jSnd (y : ThetaQuotientGroup (T.prod T')) :
-    y = jInl T T' (jFst T T' y) + jInr T T' (jSnd T T' y) := by
-  induction y using QuotientAddGroup.induction_on with
-  | H A => exact cl_prod_eq_jInl_add_jInr T T' A
 
 variable {T T'} {l : ℕ} [Fact l.Prime] {n n' : Type} (ι : (n → ℚ_[l]) →+ ThetaQuotientGroup T)
   (ι' : (n' → ℚ_[l]) →+ ThetaQuotientGroup T')
@@ -61,11 +52,6 @@ theorem jSnd_prod_param (x : n ⊕ n' → ℚ_[l]) :
     jSnd T T' (tlP ι ι' x) = ι' (fun i => x (Sum.inr i)) := by
   show jSnd T T' (jInl T T' _ + jInr T T' _) = _
   rw [map_add, jSnd_jInl, jSnd_jInr, zero_add]
-
-theorem tlP_congr (x y : n ⊕ n' → ℚ_[l]) (h1 : ι (fun i => x (Sum.inl i)) = ι (fun i => y (Sum.inl i)))
-    (h2 : ι' (fun i => x (Sum.inr i)) = ι' (fun i => y (Sum.inr i))) : tlP ι ι' x = tlP ι ι' y := by
-  show jInl T T' _ + jInr T T' _ = jInl T T' _ + jInr T T' _
-  rw [h1, h2]
 
 variable [Fintype n] [Fintype n']
 

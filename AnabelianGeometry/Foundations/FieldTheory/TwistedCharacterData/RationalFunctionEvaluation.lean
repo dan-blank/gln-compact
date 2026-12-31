@@ -42,10 +42,6 @@ theorem lift_C (f : K →+* L) (x : L) (hx : ∀ p : K[X], p ≠ 0 → p.eval₂
     (a : K) : lift f x hx (RatFunc.C a) = f a := by
   rw [← eval_eq_lift, RatFunc.eval_C]
 
-theorem lift_X (f : K →+* L) (x : L) (hx : ∀ p : K[X], p ≠ 0 → p.eval₂ f x ≠ 0) :
-    lift f x hx RatFunc.X = x := by
-  rw [← eval_eq_lift, RatFunc.eval_X]
-
 theorem eval_not_mem (E : Subfield L) (s : K →+* E)
     {x : L} (hx : ∀ P : E[X], P.eval₂ E.subtype x = 0 → P = 0) (h : RatFunc K)
     (hh : ∀ c : K, h ≠ RatFunc.C c) : RatFunc.eval (E.subtype.comp s) x h ∉ E := by

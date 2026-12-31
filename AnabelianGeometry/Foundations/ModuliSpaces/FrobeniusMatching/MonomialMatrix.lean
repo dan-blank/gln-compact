@@ -23,22 +23,12 @@ def D3 : Prop := ∀ (p a c : ℕ) [Fact p.Prime] (κ N : Type) [Field κ] [IsAl
   (A : Matrix N N (WittVector p κ)), 1 ≤ a → ∃ (r n₀ : ℕ) (x : Matrix (Fin r) N (WittVector p κ)) (ρ Λ : Matrix N (Fin r) (WittVector p κ)),
     let σ := WittVector.map (p := p) (iterateFrobenius κ p a); let π := WittVector.truncate (p := p) (R := κ) c
     (x.map σ * A).map π = x.map π ∧ (x * ρ).map π = 1 ∧ (tw σ A n₀).map π = (Λ * x).map π
-def D4 : Prop := ∀ (p l b c : ℕ) [Fact p.Prime], l.Prime → p ≠ l → ∀ (ka K : Type) [Field ka] [Finite ka] [CharP ka p] [Field K] [Algebra ka K]
-  [CharP (kF (K := K) p) p], IsFunField ka K → ∀ (N : Type) [Fintype N] [DecidableEq N] (A : Matrix N N (WittVector p (HE.Cl K))),
-  (∀ g ∈ RootsOfUnityFixingSubgroup₂ K l b, ∀ i j e, g ((A i j).coeff e) = (A i j).coeff e) →
-  ∃ (r : ℕ) (U : RootsOfUnityFixingSubgroup₂ K l b →* Matrix.GeneralLinearGroup (Fin r) (TruncatedWittVector p c (kF (K := K) p))) (S : Set (ValuationSubring K)),
-    IsOpen (U.ker : Set (RootsOfUnityFixingSubgroup₂ K l b)) ∧ S.Finite ∧ ∀ u, HE.below u ∉ S → ∀ (g : RootsOfUnityFixingSubgroup₂ K l b) n, HE.Fr p g u (ab p l b * n) →
-    ∀ A' : Matrix N N (WittVector p (kF (K := K) p)), (∀ i j, ∀ e < c, u.valuation ((A i j).coeff e - (A' i j).coeff e) < 1) →
-      ∃ (x : Matrix (Fin r) N (TruncatedWittVector p c (kF (K := K) p))) (Λ : Matrix N (Fin r) (TruncatedWittVector p c (kF (K := K) p))), x * Λ = (U g).val ∧
-        (tw (WittVector.map (iterateFrobenius _ p (ab p l b))) A' n).map (WittVector.truncate c) = Λ * x
 def Res {p : ℕ} {K : Type} [Field K] (Β : BadPlacesBaseData p K) {ι : Type} (y : ValuationSubring K → ι → kF (K := K) p) : Prop :=
   ∃ (yY : ι → HE.Cl K) (S : Set (ValuationSubring K)), (∀ (g : HE.GK K) i, g (yY i) = yY i) ∧ S.Finite ∧
     ∀ v ∉ S, ∀ i, (Β.up v).valuation (yY i - y v i) < 1
 def D5 : Prop := ForAllBaseData fun p l _ _ Β ι y => Res Β y → ∀ b e M G, e ∣ p ^ ab p l b - 1 → Aff Β y l b e M ∅ (G * ∏ i : Fin M, (MvPolynomial.X i : MvPolynomial (Fin M) (MvPolynomial (Option ι) ℤ)))
 def D6 : Prop := ForAllBaseData fun p l _ _ Β ι y => ∀ b e, e ∣ p ^ ab p l b - 1 → (∀ M G, Aff Β y l b e M ∅ (G * ∏ i : Fin M, (MvPolynomial.X i : MvPolynomial (Fin M) (MvPolynomial (Option ι) ℤ)))) →
   ∀ M Ps G, Aff Β y l b e M Ps G
-def ExponentDividesImpliesAffineCondition : Prop := ForAllBaseData fun p l _ _ Β _ y => Res Β y → ∀ b e M Ps G, e ∣ p ^ ab p l b - 1 → Aff Β y l b e M Ps G
-
 end
 end FrobeniusMatchingMonomialMatrix
 end G

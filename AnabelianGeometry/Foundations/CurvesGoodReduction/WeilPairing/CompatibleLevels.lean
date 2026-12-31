@@ -25,24 +25,6 @@ theorem weilPairing_succ_pow_eq_on_tateMod [IsAlgClosed K] (hL : WeilPairingLeve
   rw [hL K F hF (p ^ n) p (pow_pos hp.out.pos n) hp.out.pos hc (e n) (e (n + 1)) (hI n) hI'
     (x.1 n) (y.1 (n + 1)) (weil_torsion_tateMod_pow_nsmul_level_eq_zero x n) hy, (y.2 n).2]
 
-omit hp [Fintype ι] [DecidableEq ι] in
-theorem weil_exists_tateMod_lift_of_prime_torsion (hdiv : ∀ z : PicardZero K F, ∃ y : PicardZero K F, p • y = z) (y : PicardZero K F)
-    (hy : p • y = 0) : ∃ t : TateMod K F p, t.1 1 = y := by
-  let u : ℕ → PicardZero K F := fun n => Nat.rec y (fun _ z => Classical.choose (hdiv z)) n
-  have hu : ∀ n, p • u (n + 1) = u n := fun n => Classical.choose_spec (hdiv (u n))
-  let s : ℕ → PicardZero K F := fun n => Nat.rec (0 : PicardZero K F) (fun m _ => u m) n
-  have hs : ∀ n, p • s (n + 1) = s n := by
-    intro n
-    cases n with
-    | zero => exact hy
-    | succ n => exact hu n
-  have ht : ∀ n, (p ^ n) • s n = 0 := by
-    intro n
-    induction n with
-    | zero => rfl
-    | succ n ih => rw [pow_succ', mul_nsmul, hs n, ih]
-  exact ⟨⟨s, fun n => ⟨ht n, hs n⟩⟩, rfl⟩
-
 theorem isUnit_det_weilPairing_matrix (φ : TateMod K F p ≃+ (ι → ℤ_[p])) (hφ : IsTateBasis p φ)
     (e₁ : PicardZero K F → PicardZero K F → K) (ζ₁ : K) (hζ₁ : IsPrimitiveRoot ζ₁ (p ^ 1))
     (Bz : Matrix ι ι ℤ_[p])

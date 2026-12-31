@@ -1,5 +1,8 @@
 import Mathlib
-import AnabelianGeometry.Foundations.CurvesGoodReduction.TowerKummer.FixedDivisibleClasses
+import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.DivisorClasses.TorsionWeilPairing
+import AnabelianGeometry.Foundations.CurvesGoodReduction.GoodReduction.RankOneStatements
+import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.ArithmeticStage.CoverAndWildPlace
+import AnabelianGeometry.Foundations.CurvesGoodReduction.Tower.Defs
 import AnabelianGeometry.Foundations.Curves.Curves.HyperellipticReduction.ResidueFieldOfClosedField
 
 noncomputable section
@@ -184,22 +187,6 @@ theorem rankOne_and_residueField_isAlgClosed [IsAlgClosed Ω] [CharZero Ω] (hal
     exact Ideal.pow_mem_pow hr a
 
 end Rk
-
-theorem isAlgebraic_int_algebraicClosure_numberField (L : Type) [Field L] [NumberField L] (z : AlgebraicClosure L) :
-    IsAlgebraic ℤ z := by
-  have : CharZero (AlgebraicClosure L) :=
-    charZero_of_injective_algebraMap (algebraMap L (AlgebraicClosure L)).injective
-  have : IsScalarTower ℚ L (AlgebraicClosure L) := IsScalarTower.of_algebraMap_eq fun q => by
-    simp
-  have : Algebra.IsAlgebraic ℚ (AlgebraicClosure L) := Algebra.IsAlgebraic.trans ℚ L _
-  exact (IsFractionRing.isAlgebraic_iff ℤ ℚ (AlgebraicClosure L)).2
-    (Algebra.IsAlgebraic.isAlgebraic z)
-
-theorem valuationRankOneResidueAlgClosed_holds : ValuationRankOneResidueAlgClosed := by
-  intro L FL F E _ _ _ _ _ _ _ _ _ _ p hp _ _ O _ _ _ _ hvp _ _ _ _
-  have : CharZero (AlgebraicClosure L) :=
-    charZero_of_injective_algebraMap (algebraMap L (AlgebraicClosure L)).injective
-  exact rankOne_and_residueField_isAlgClosed O (isAlgebraic_int_algebraicClosure_numberField L) hp hvp
 
 end V
 end PadicSections

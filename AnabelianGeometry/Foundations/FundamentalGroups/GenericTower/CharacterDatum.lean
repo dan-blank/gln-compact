@@ -29,16 +29,6 @@ def TwDatumC : Prop :=
           (Subgroup.normalClosure (twStab W : Set (towerGaloisGroup₂ k L A l (insert x S)))).topologicalClosure) ∧
         freeRankFormulaByCharacters D ∧ sdRes D ∧ sdNm D ∧ characterLiftRankFormula D
 
-def TwEigC : Prop :=
-  ∀ (k L A : Type) [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A] (l : ℕ)
-    (S : Set (HPlace k L)), twTowHyp k L A l S →
-    ∀ (Q : ℕ) (ph : twT k L A l S ≃+* twT k L A l S), twFrob Q ph →
-    ∀ (ga : towerGaloisGroup₂ k L A l S) (s : ℕ), 1 ≤ s →
-    ∀ σ : towerGaloisGroup₂ k L A l S ≃* towerGaloisGroup₂ k L A l S,
-      (∀ g, twIsConj (ph ^ s) g (ga⁻¹ * σ g * ga)) → CgEigF l σ
-
-def TwBlockOneC : Prop := TwDatumC ∧ TwEigC ∧ ExistsNormalLayerGenusTwoLe
-
 end G
 end PadicSections
 

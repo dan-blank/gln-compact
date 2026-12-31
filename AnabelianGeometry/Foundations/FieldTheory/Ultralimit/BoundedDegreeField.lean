@@ -53,21 +53,6 @@ def PartA (g : ℤ) : Prop :=
     (pl : (∀ i, B.HPlace (k i) (L i)) → B.HPlace (UP U k) S),
     (S : Set (UP U L)) = BoundedDegreeClasses (k := k) U ∧ A2 S g ∧ A3 S pl ∧ A4 S pl
 
-structure LeavesA (g : ℤ) : Prop where
-  a1 : Std (k := k) (L := L) g → A1 (k := k) (L := L) U
-  a2 : Std (k := k) (L := L) g → ∀ S : IntermediateField (UP U k) (UP U L),
-    (S : Set (UP U L)) = BoundedDegreeClasses (k := k) U → A2 S g
-  a3 : Std (k := k) (L := L) g → ∀ S : IntermediateField (UP U k) (UP U L),
-    (S : Set (UP U L)) = BoundedDegreeClasses (k := k) U → ∃ pl, A3 S pl
-  a4 : Std (k := k) (L := L) g → ∀ S : IntermediateField (UP U k) (UP U L),
-    (S : Set (UP U L)) = BoundedDegreeClasses (k := k) U → ∀ pl, A3 S pl → A4 S pl
-
-theorem partA_of_leaves {g : ℤ} (h : LeavesA (k := k) (L := L) U g) : PartA (k := k) (L := L) U g := by
-  intro hs
-  obtain ⟨S, hS⟩ := h.a1 hs
-  obtain ⟨pl, hpl⟩ := h.a3 hs S hS
-  exact ⟨S, pl, hS, h.a2 hs S hS, hpl, h.a4 hs S hS pl hpl⟩
-
 end UltralimitFunctionField
 end G
 end PadicSections

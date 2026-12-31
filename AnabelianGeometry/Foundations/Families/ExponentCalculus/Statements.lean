@@ -51,38 +51,6 @@ abbrev brB (X : ExponentCalculusContext p l n π) {N : ℕ}
     PointWithPlaces (CurveFamilyPointData X.C X.PL X.Gla X.m X.b) n 0 N → UnitsGroupRing₂ :=
   teichmullerBracket X.C X.PL X.Gla X.m X.b X.PP X.io X.te X.q' be
 
-def BracketPowerInRing (X : ExponentCalculusContext p l n π) (i : ℕ) : Prop :=
-  ∀ N, ∀ be ∈ DXf X.C X.PL X.ze X.m X.b (X.r₀ + N),
-    brB X (fun s x => be s x ^ i) ∈ SupportedFixedPointFunctions X.C X.PL X.Gla X.m X.b X.PP X.RR X.r₀ X.AF N
-
-def TeichmullerBracketExponent : Prop := ∀ (p l n : ℕ) (K : Type) [Field K] (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
-  (π : E →* HE.GK K) (X : ExponentCalculusContext p l n π),
-  ExponentCalculusHypotheses X → G3 X.C X.PL X.ze X.m X.b X.r₀ X.AF → BracketPowerInRing X X.A'
-
-def PrimeAdicExponentSumConclusion (X : ExponentCalculusContext p l n π) (r : ℕ) : Prop :=
-  ∀ N, ∀ be ∈ DXf X.C X.PL X.ze X.m X.b (X.r₀ + N),
-    (fun t => ∑ i ∈ Finset.range (r ^ padicValNat r X.q'),
-      brB X (fun s x => be s x ^ ((i + 1) * X.q' / r ^ padicValNat r X.q')) t) ∈
-      SupportedFixedPointFunctions X.C X.PL X.Gla X.m X.b X.PP X.RR X.r₀ X.AF N
-
-def TeichmullerBracketPrimePartSum : Prop := ∀ (p l n : ℕ) (K : Type) [Field K] (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
-  (π : E →* HE.GK K) (X : ExponentCalculusContext p l n π),
-  ExponentCalculusHypotheses X → G4 X.C X.PL X.ze X.m X.b X.r₀ X.AF X.c → ∀ r, r.Prime → r ∣ X.A' → PrimeAdicExponentSumConclusion X r
-
-def TeichmullerBracketPowerSumMem (X : ExponentCalculusContext p l n π) : Prop :=
-  ∀ N, ∀ be ∈ DXf X.C X.PL X.ze X.m X.b (X.r₀ + N),
-    (fun t => ∑ k ∈ KKs (l := l) X.b X.q', brB X (fun s x => be s x ^ k) t) ∈
-      SupportedFixedPointFunctions X.C X.PL X.Gla X.m X.b X.PP X.RR X.r₀ X.AF N
-
-def TeichmullerBracketPowerSum : Prop := ∀ (p l n : ℕ) (K : Type) [Field K] (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
-  (π : E →* HE.GK K) (X : ExponentCalculusContext p l n π),
-  ExponentCalculusHypotheses X → BracketPowerInRing X X.A' → (∀ r, r.Prime → r ∣ X.A' → PrimeAdicExponentSumConclusion X r) → TeichmullerBracketPowerSumMem X
-
-def ExponentCalculusConclusion : Prop := ∀ (p l n : ℕ) (K : Type) [Field K] (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
-  (π : E →* HE.GK K) (X : ExponentCalculusContext p l n π),
-  ExponentCalculusHypotheses X → G5 X.C X.PL X.Gla X.ze X.m X.b X.r₀ X.AF X.c X.q' → TeichmullerBracketPowerSumMem X →
-    BeX X.C X.PL X.Gla X.ze X.m X.b X.PP X.RR X.r₀ X.AF X.io X.te X.q'
-
 end HR
 end G
 end PadicSections

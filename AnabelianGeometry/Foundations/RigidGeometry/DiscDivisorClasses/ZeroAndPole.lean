@@ -16,8 +16,6 @@ def TwoPointFunctionExists : Prop := ∀ (l : ℕ) [Fact l.Prime] (Ω κ F : Typ
 namespace DiscDivisorSpan
 variable {l : ℕ} [Fact l.Prime] {Ω κ F : Type} [Field Ω] [Field κ] [Field F] [Algebra Ω F] {b : ConstantFieldWithResidueMap l Ω κ}
   {M : GaussModel b F} {k : FinitePadicSubfield l} {τ : Au l → ConstantPreservingAut₃ Ω F} {r : ℕ}
-private def sup (a c : FinitePadicSubfield l) : FinitePadicSubfield l :=
-  ⟨a.1 ⊔ c.1, by have := a.2; have := c.2; infer_instance⟩
 theorem disc_divisor_class_mem_span (hM2 : M2) (X : DiscExpansionDatum M k τ r) (Q : Fin (r + 1) → Ω → HPlace Ω F) (hQ : IsDiscPlaceParametrization X Q) (E : HDiv Ω F)
     (hs : ∀ R ∈ E.support, ∃ j, M.PlaceReducesTo₂ R (X.w j))
     (hd : ∀ j, (E.sum fun R n => if M.PlaceReducesTo₂ R (X.w j) then n else 0) = 0) :

@@ -1,5 +1,13 @@
 import Mathlib
-import AnabelianGeometry.Foundations.AbelianVarieties.LogarithmicDifferentialPTorsion.IndependentForms
+import AnabelianGeometry.Foundations.AbelianVarieties.ThetaNetRationality.AlgebraicDescent
+import AnabelianGeometry.Foundations.AbelianVarieties.LogarithmicDifferentialPTorsion.ThetaCrossRatio
+import AnabelianGeometry.Foundations.Assembly.ThetaFunctions.Products
+import AnabelianGeometry.Foundations.Curves.ConstantField.Main
+import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.PrincipalDegreeZero
+import AnabelianGeometry.Foundations.Curves.Curves.PicardTorsionFiniteField.DivisibilityFinitenessCount
+import AnabelianGeometry.Foundations.FieldTheory.KummerRelation.Galois
+import AnabelianGeometry.Foundations.Curves.OddCharacteristic.ExactFormsDefs
+import AnabelianGeometry.Foundations.Curves.LinearEquivalence.TowerHypotheses
 import AnabelianGeometry.Foundations.Curves.Divisors.ValueAtRationalPlace
 import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.PoleDegree
 

@@ -1,5 +1,6 @@
 import AnabelianGeometry.Foundations.Curves.Curves.Hyperelliptic.Defs
-import AnabelianGeometry.Foundations.FunctionFields.FinitenessOfPoints.PrimeNineteenGeometric
+import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.LimitSections.UnramifiedLimit
+import AnabelianGeometry.Foundations.FunctionFields.FinitenessOfPoints.LimitPointCount
 
 noncomputable section
 
@@ -21,32 +22,6 @@ structure OcticCurveData where
 attribute [instance] OcticCurveData.fld OcticCurveData.alg
 
 def OcticCurveData.D (T : OcticCurveData) : JacobianGaloisData (B.Pic TOm T.F) := ⟨T.C.kap, T.act⟩
-
-def OcticCurveDataNonempty : Prop := Nonempty OcticCurveData
-
-def OcticClassMapEquivariant : Prop := ∀ T : OcticCurveData, TEquiv T.D
-
-def OcticTorsionFixed : Prop := ∀ T : OcticCurveData, TorsionFixedOverNumberField T.D
-
-def OcticTorsionScalars : Prop := ∀ T : OcticCurveData, HasGaloisScalarOnPrimaryTorsion T.D
-
-def OcticAbelMultiples : Prop := ∀ T : OcticCurveData, AbelFunctionOfMultipleClass T.D
-
-def OcticFundamentalGroupData : Prop := ∀ T : OcticCurveData, TPiGeo 19 T.D
-
-def OcticReductionAtNineteen : Prop := ∀ T : OcticCurveData, ResidueTorsionUniformBound T.D
-
-def OcticLimitsAlgebraicTorsion : Prop := ∀ T : OcticCurveData, LimitPointIsAlgebraicTorsion T.D
-
-theorem existsJacobianDataLimitReduction_of (hX : OcticCurveDataNonempty) (hE : OcticClassMapEquivariant) (hF : OcticTorsionFixed) (hS : OcticTorsionScalars) (hA : OcticAbelMultiples)
-    (hL : OcticLimitsAlgebraicTorsion) (hR : OcticReductionAtNineteen) : ExistsJacobianDataLimitReduction := by
-  obtain ⟨T⟩ := hX
-  exact ⟨B.Pic TOm T.F, inferInstance, T.D, hE T, hF T, hS T, hA T, hL T, hR T⟩
-
-theorem tJacGeo_of (hX : OcticCurveDataNonempty) (hE : OcticClassMapEquivariant) (hF : OcticTorsionFixed) (hS : OcticTorsionScalars) (hA : OcticAbelMultiples)
-    (hP : OcticFundamentalGroupData) (hR : OcticReductionAtNineteen) : TJacGeo := by
-  obtain ⟨T⟩ := hX
-  exact ⟨B.Pic TOm T.F, inferInstance, T.D, hE T, hF T, hS T, hA T, hP T, hR T⟩
 
 end K
 end PadicSections

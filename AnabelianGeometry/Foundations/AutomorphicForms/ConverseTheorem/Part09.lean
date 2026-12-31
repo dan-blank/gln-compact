@@ -12,12 +12,6 @@ def NormalisedIntegralInDegree (d : ℤ) (f : Fam ka K k → Om) : Om := nm (cG 
 theorem cut_congr {f f' : Fam ka K k → Om} (e : ∀ g, IsAdelicFamily g → f g = f' g) (d : ℤ) : cut d f = cut d f' := funext fun g => by
   unfold cut; split_ifs with h; exacts [e g h.1, rfl]
 theorem normalisedIntegralInDegree_congr {f f' : Fam ka K k → Om} (e : ∀ g, IsAdelicFamily g → f g = f' g) (d : ℤ) : NormalisedIntegralInDegree d f = NormalisedIntegralInDegree d f' := by rw [NormalisedIntegralInDegree, cut_congr e, NormalisedIntegralInDegree]
-theorem cG_mem {γ : Fam ka K k} (h : γ ∈ cG ka (⊤ : Subgroup (GL (Fin k) K))) : ∃ a, γ = cst a := by
-  induction h using Subgroup.closure_induction with
-  | mem x hx => obtain ⟨a, -, rfl⟩ := hx; exact ⟨a, rfl⟩
-  | one => exact ⟨1, rfl⟩
-  | mul x y _ _ hx hy => obtain ⟨a, rfl⟩ := hx; obtain ⟨b, rfl⟩ := hy; exact ⟨a * b, rfl⟩
-  | inv x _ hx => obtain ⟨a, rfl⟩ := hx; exact ⟨a⁻¹, rfl⟩
 theorem automorphic_mul_level_add (E : WhittakerTranslateFrame gen K0 om ψ pi sq) {N N'} {f f' : Fam ka K k → Om} (h : IsLeftRightInvariantOfLevel ⊤ N f) (h' : IsLeftRightInvariantOfLevel ⊤ N' f') : IsLeftRightInvariantOfLevel ⊤ (N + N') (f * f') :=
   ⟨add_nonneg h.1 h'.1, fun g hg γ hγ u hu => by
     rw [Pi.mul_apply, Pi.mul_apply, h.2 g hg γ hγ u fun V => cong_mono (E.un V) (le_add_of_nonneg_right h'.1 V) (hu V),
@@ -47,12 +41,6 @@ theorem isDeg_iff_degree_eq {g : Fam ka K k} (hg : IsAdelicFamily g) {d : ℤ} :
   have h := ((E.p.g0 ka K Om gen K0 om ψ k E.fr).1 g g hg hg).2.1
   have h1 : IsDeg g (dg g) := epsilon_spec h.exists
   exact ⟨fun e => h.unique h1 e, fun e => e ▸ h1⟩
-
-theorem exists_level_automorphic_translate {N} {f : Fam ka K k → Om} (h : IsLeftRightInvariantOfLevel ⊤ N f) {y} (hy : IsAdelicFamily y) : ∃ N', IsLeftRightInvariantOfLevel ⊤ N' fun g => f (g * y) := by
-  obtain ⟨N', n1, -, n3⟩ := (((E.p.g0 ka K Om gen K0 om ψ k E.fr).2.2 N h.1).2.2.1 y hy).2
-  refine ⟨N', h.1.trans n1, fun g hg γ hγ u hu => ?_⟩
-  beta_reduce
-  rw [← h.2 _ (ad_mul hg hy) γ hγ _ (n3 u hu)]; congr 1; group
 
 include kt
 theorem hasFiniteMassInDegree_mul {N N'} {f φ : Fam ka K k → Om} (h' : IsLeftRightInvariantOfLevel ⊤ N' f) (h : IsCuspFormWithoutCentralCharacter N φ) (d : ℤ) : HasFiniteMassInDegree d (f * φ) := by

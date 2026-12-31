@@ -24,16 +24,6 @@ def Div : Prop := ∀ (K : Type) [Field K] [CharZero K] [IsAlgClosed K] (Z : Sub
   (∀ x ∈ De.coeff.support, IsUnit (De.coeff x) ∧ ∀ y ∈ De.coeff.support, IsOfFinOrder (x / y) → x = y) →
   (∃ d, 1 ≤ d ∧ ∀ a, ∃ m : Kˣ →₀ K, ∀ j : ℕ, (de.coeff.sum fun x c => (c : K) * (x : K) ^ (a + d * j)) =
     (De.coeff.sum fun x c => (c : K) * (x : K) ^ (a + d * j)) * m.sum fun x c => c * (x : K) ^ j) → De ∣ de
-def FreeProLCompatibleFamily : Prop := ∀ (l : ℕ) [Fact l.Prime] (O : Subalgebra ℤ_[l] (PadicAlgCl l)) (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
-  [TotallyDisconnectedSpace G] (dg : G →* Multiplicative ℤ_[l]) (r : ℕ) (x : Fin r → dg.ker) (u : (N : OpenNormalSubgroup G) → MonoidAlgebra O (G ⧸ N.toSubgroup)),
-  Module.Finite ℤ_[l] O → IsIntegrallyClosed O → Continuous dg → Function.Surjective dg → (∀ N : OpenNormalSubgroup G, IsPGroup l (G ⧸ N.toSubgroup)) →
-  (∀ (P : Type) [Group P] [Finite P], IsPGroup l P → ∀ y : Fin r → P, ∃! f : dg.ker →* P, IsOpen (f.ker : Set dg.ker) ∧ ∀ i, f (x i) = y i) →
-  (∀ g, ∀ h ∈ dg.ker, Commute g h → h = 1 ∨ g ∈ dg.ker) →
-  (∀ χ : G →* Multiplicative ℤ_[l], Continuous χ → dg.ker ≤ χ.ker) →
-  (∀ N N' (h : N.toSubgroup ≤ N'.toSubgroup), MonoidAlgebra.mapDomainRingHom O (QuotientGroup.map _ _ (MonoidHom.id G) h) (u N) = u N') →
-  (∀ N, ((u N).coeff.sum fun _ c => c) = 1 ∧ ∀ g ∈ (u N).coeff.support, g ∈ dg.ker.map (QuotientGroup.mk' N.toSubgroup)) →
-  (∀ N d (τ : G ⧸ N.toSubgroup →* GL (Fin d) (PadicAlgCl l)), ((u N).coeff.sum fun g c => (c : PadicAlgCl l) • (τ g).val).det = 1) →
-  ∀ N (R : Type) [CommRing R] [Algebra O R] [Finite R] d (ρ : G ⧸ N.toSubgroup →* GL (Fin d) R), IsNilpotent (l : R) → ((u N).coeff.sum fun g c => c • (ρ g).val).det = 1
 def Slope : Prop := ∀ (O : Type) [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [IsAdicComplete (IsLocalRing.maximalIdeal O) O] (si : O ≃+* O) (π : O)
   (Φ : ℕ → ℕ → O) (b : ℕ), Irreducible π → si π = π → (∀ c, ∃ h, ∀ u, h ≤ u → ∀ w, π ^ c ∣ Φ u w ∧ π ^ c ∣ Φ w u) →
   ∃ e, 1 ≤ e ∧ ∀ (O' : Type) [CommRing O'] [IsDomain O'] [IsDiscreteValuationRing O'] [IsAdicComplete (IsLocalRing.maximalIdeal O') O'] [Algebra O O'] (si' : O' ≃+* O') (π' : O'),

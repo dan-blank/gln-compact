@@ -79,8 +79,6 @@ theorem std_two (w : List X) (hw : 2 ≤ w.length) :
     · exact fuel f _ _ _ (by simp; omega) le_rfl
     · exact fuel f _ _ _ (by simp; omega) le_rfl
 
-theorem std_one (x : X) : LyndonWordBrackets.std f [x] = f x := rfl
-
 end LyndonStandardFactorisation
 
 end G

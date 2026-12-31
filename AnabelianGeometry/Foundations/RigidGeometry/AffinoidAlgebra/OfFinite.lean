@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.RigidGeometry.AffinoidAlgebra.OfFiniteAndQuotient
+import AnabelianGeometry.Foundations.RigidGeometry.Weierstrass.Charpoly
+import AnabelianGeometry.Foundations.RigidGeometry.AffinoidAlgebra.Nonvanishing
 import AnabelianGeometry.Foundations.RigidGeometry.AffinoidAlgebra.Quotients
 noncomputable section
 open Classical Filter

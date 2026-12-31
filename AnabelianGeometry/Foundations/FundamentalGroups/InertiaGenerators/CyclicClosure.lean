@@ -81,9 +81,6 @@ theorem pow_mem_cyclicClosure_pow {g c : G} (N : ℕ) (h : g ∈ zc c) : g ^ N �
 theorem cyclicClosure_pow_le {g c : G} (N : ℕ) (h : g ∈ zc c) : zc (g ^ N) ≤ zc (c ^ N) :=
   zc_le_of_isClosed_of_mem (isClosed_zc _) (pow_mem_cyclicClosure_pow N h)
 
-theorem cyclicClosure_eq_of_mem {g c : G} (h1 : g ∈ zc c) (h2 : c ∈ zc g) : zc g = zc c :=
-  le_antisymm (zc_le_of_isClosed_of_mem (isClosed_zc _) h1) (zc_le_of_isClosed_of_mem (isClosed_zc _) h2)
-
 theorem cyclicClosure_pow_eq_of_mem {g c : G} (N : ℕ) (h1 : g ∈ zc c) (h2 : c ∈ zc g) : zc (g ^ N) = zc (c ^ N) :=
   le_antisymm (cyclicClosure_pow_le N h1) (cyclicClosure_pow_le N h2)
 

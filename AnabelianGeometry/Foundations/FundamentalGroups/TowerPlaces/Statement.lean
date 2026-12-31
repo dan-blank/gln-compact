@@ -1,8 +1,11 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Statements.GenericTower.Basic
 import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.DatumAxioms
-import AnabelianGeometry.Foundations.Statements.PRank.TorsionClassNumbers
-import AnabelianGeometry.Foundations.Curves.PRank.FiniteFieldModel
+import AnabelianGeometry.Foundations.Curves.Curves.PicardTorsionFiniteField.Statement
+import AnabelianGeometry.Foundations.Curves.Curves.FiniteFieldCounts.CanonicalDegreeCount
+import AnabelianGeometry.Foundations.Curves.Curves.PicardTorsionFiniteField.EffectiveInvariantDivisors
+import AnabelianGeometry.Foundations.Curves.Curves.PicardTorsionFiniteField.PicardIsomorphism
+import AnabelianGeometry.Foundations.Curves.Curves.PicardTorsionFiniteField.GeometricInstance
 
 noncomputable section
 

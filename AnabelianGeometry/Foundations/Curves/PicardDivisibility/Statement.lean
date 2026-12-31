@@ -29,8 +29,6 @@ def PicardDivisibilityPointCriterion : Prop := ForAllConstantFieldExtensions fun
 
 def DivisorClassLevelImplication : Prop := ReductionLevelClassProperty → PicardDivisibilityPointCriterion
 def PicardDivisibilityImplication : Prop := FunctionFieldBaseChange₂ → ConstantReductionExists₂ → GenericConstantReduction → PicardDivisibilityPointCriterion → PDv
-def BaseChangeImpliesFrobeniusBaseChange : Prop := FunctionFieldBaseChange₂ → FEx
-
 end FunctionFieldLFunctionRoots₂
 end G
 end PadicSections

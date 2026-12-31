@@ -42,14 +42,6 @@ theorem divisor_const_eq_zero {c : K} (hc : c ≠ 0) {E : PadicSections.B.HDiv K
     exact absurd (this.trans_lt ht.1) (lt_irrefl _)
   rw [Finsupp.coe_zero, Pi.zero_apply]; omega
 
-theorem valuation_sub_const_le_zpow_neg (V : PadicSections.B.HPlace K F) {t h : F} (ht : PadicSections.B.IsUnif V t) {n : ℤ} (hn : 0 ≤ n)
-    (hh : V.1.valuation h ≤ V.1.valuation t ^ (-n)) (c : K) :
-    V.1.valuation (h - algebraMap K F c) ≤ V.1.valuation t ^ (-n) := by
-  have h1 : (1 : V.1.ValueGroup) ≤ V.1.valuation t ^ (-n) := by
-    rw [← zpow_zero (V.1.valuation t)]
-    exact (zpow_le_zpow_iff_right_of_lt_one₀ (uniformizer_valuation_pos V ht) ht.1).2 (by omega)
-  exact (V.1.valuation.map_sub _ _).trans (max_le hh ((PlaceChartPoint.cle V c).trans h1))
-
 end K
 end PadicSections
 

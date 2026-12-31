@@ -36,9 +36,6 @@ theorem exists_character_separating_places (hRes : sdRes D) (N : Subgroup (Datum
     simp only [n1, n3, if_false, sub_zero]
   · rw [Finset.sum_sub_distrib, ind_sum, ind_sum, sub_self]
 
-theorem gen_eq (i : Fin D.r) :
-    quotientPlaceGenerators D i = QuotientGroup.mk' (sdJ D) (sdGen D (some i)) := rfl
-
 open Classical in
 theorem clause3 (hl : l.Prime) (hRes : sdRes D) {m : ℕ} (hm : 0 < m)
     (hrk : ∀ H : Subgroup (DatumQuotientGroup D), IsOpen (H : Set (DatumQuotientGroup D)) → CgD l H (1 + H.index * m))

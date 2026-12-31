@@ -1,7 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.FundamentalGroups.UnramifiedTowers.PlacesOffS
 import AnabelianGeometry.Foundations.Curves.TowerPoints.ArithmeticAtTwo
-import AnabelianGeometry.Foundations.NumberFields.JacobiSums.Separation
 
 noncomputable section
 
@@ -38,17 +37,6 @@ def RootFamilyExponentRelation {K : Type} [Field K] {M : Type} [Field M] (κ : H
     (σ : W →* RingAut M) (n : ℕ) (f : HE.Cl K → M) (g : W) (R : ℕ) : Prop :=
   ∃ r : HE.Cl K → ℕ, (∀ ζ : HE.Cl K, ζ ^ 2 ^ n = -1 → σ g (f ζ) = κ (g.1 ζ) ^ r ζ * f (g.1 ζ)) ∧
     R = ∑ᶠ ζ ∈ {ζ : HE.Cl K | ζ ^ 2 ^ n = -1}, r ζ
-
-def CyclotomicUnitValuationFacts : Prop := ForallOpenSubgroupPlaceData fun K _ _ S _ =>
-  ((∀ (u : ValuationSubring (HE.Cl K)) (ζ : HE.Cl K) (n : ℕ),
-      u.valuation 2 = 1 → ζ ^ 2 ^ n = 1 → ζ ≠ 1 → u.valuation (1 - ζ) = 1) ∧
-    ∀ (M : Type) [Field M] (κ : HE.Cl K →+* M) (u : ValuationSubring (HE.Cl K)) (V : ValuationSubring M),
-      (∀ a : HE.Cl K, κ a ∈ V ↔ a ∈ u) →
-        (∀ a : HE.Cl K, V.valuation (κ a) < 1 ↔ u.valuation a < 1) ∧
-          ∀ (y : M) (m : ℕ), 1 ≤ m → ∀ a ∈ u, V.valuation (y ^ m - κ a) < 1 →
-            ∃ γ ∈ u, γ ^ m = a ∧ V.valuation (y - κ γ) < 1) ∧
-  ∀ u : ValuationSubring (HE.Cl K), (Off S u → u.valuation 2 = 1) ∧
-    ∀ (p : ℕ) (g : HE.GK K), p.Prime → u ≠ ⊤ → HE.Fr p g u 1 → u.valuation (p : HE.Cl K) < 1
 
 def IsContinuousAdditiveCharacterOffS {K : Type} [Field K] (S : Set (ValuationSubring K)) (W : Subgroup (HE.GK K)) {n : ℕ}
     (D : W → ZMod n) : Prop :=
@@ -90,31 +78,6 @@ def V3 : Prop := ForallFieldsWithAction fun _ _ _ S W M _ κ σ T => SmallPrimeH
 def V4 : Prop := ForallFieldsWithAction fun K _ _ S W M _ κ σ T => ∀ (n : ℕ) (θ : M), IsFixedRootOfQuotient κ σ (2 ^ n) (-1) T θ →
   ∃ (f : HE.Cl K → M) (D : W → ZMod (2 ^ (n + 1))), IsCyclotomicRootFamily κ n θ f ∧ IsContinuousAdditiveCharacterOffS S W D ∧
     ∀ g, ∃ R : ℕ, RootFamilyExponentRelation κ σ n f g R ∧ D g = (R : ZMod (2 ^ (n + 1)))
-
-def V5 : Prop := ForallFieldsWithAction fun K _ _ S W M _ κ σ _ => ∀ (n m k : ℕ) (θ : M) (f : HE.Cl K → M) (g : W)
-  (R : ℕ) (u : ValuationSubring (HE.Cl K)) (V : ValuationSubring M) (ξ : HE.Cl K),
-    IsCyclotomicRootFamily κ n θ f → RootFamilyExponentRelation κ σ n f g R → Off S u → Kx κ σ u V g θ ξ → g.1 ξ = ξ → ξ ^ 2 ^ m = 1 →
-    m ≤ n → m + k = n + 1 →
-    2 ^ k ∣ R ∧ ∀ (c m' : ℕ) (δ : HE.Cl K), c = 1 ∨ c = 2 → c ≤ m → m = m' + 1 →
-      ξ ^ 2 ^ m' = -1 → δ ^ 2 ^ c = 2 → g.1 δ = -δ → ¬ 2 ^ (k + c) ∣ R
-
-def V6 : Prop := ForallFieldsWithAction fun _ _ _ S W M _ κ σ T => SmallPrimeHypotheses S W → ∀ (n : ℕ) (θ : M), 2 ≤ n →
-  IsFixedRootOfQuotient κ σ (2 ^ n) (-1) T θ → ∃ θ' : M, IsFixedRootOfQuotient κ σ (2 ^ (n + 1)) (-1) T θ'
-
-def V7 : Prop := ForallFieldsWithAction fun K _ _ S W M _ κ σ T => SmallPrimeHypotheses S W → ∀ θ : M, IsFixedRootOfQuotient κ σ 4 (-1) T θ →
-  ∀ (p : ℕ) (g : W) (u : ValuationSubring (HE.Cl K)) (V : ValuationSubring M) (γ : HE.Cl K),
-    p.Prime → p % 4 = 1 → Off S u → HE.Fr p g.1 u 1 → Kx κ σ u V g T γ → u.valuation γ = 1 →
-      u.valuation (γ + 1) < 1
-
-def TowerActionFirstImplication : Prop := CyclotomicUnitValuationFacts → N2
-def TowerActionSecondImplication : Prop := N2 → N1
-def TowerActionThirdImplication : Prop := CyclotomicUnitValuationFacts → V0
-def TowerActionFourthImplication : Prop := CyclotomicUnitValuationFacts → V1
-def TowerActionFifthImplication : Prop := CyclotomicUnitValuationFacts → N2 → V0 → V1 → V3
-def TowerActionSixthImplication : Prop := CyclotomicUnitValuationFacts → V4
-def TowerActionSeventhImplication : Prop := CyclotomicUnitValuationFacts → V5
-def TowerActionEighthImplication : Prop := CyclotomicUnitValuationFacts → N1 → N2 → V0 → V1 → V4 → V5 → V6
-def TowerActionSeparationImplication : Prop := CyclotomicUnitValuationFacts → BrumerPadicLogarithms.PrimeFieldSqrtSequenceStartsAtOne → N1 → V1 → V4 → V5 → V6 → V7
 
 end UnramifiedTowerFamily
 end G

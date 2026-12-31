@@ -36,22 +36,6 @@ theorem ap_near {f g : ℕ → ℂ} (hg : g ∈ UnitPowerSpanModSmall) {C r : �
   rw [Real.norm_of_nonneg (by positivity)]; exact h n hn
 theorem ap_congr {f g : ℕ → ℂ} (hg : g ∈ UnitPowerSpanModSmall) (h : ∀ n, 1 ≤ n → f n = g n) : f ∈ UnitPowerSpanModSmall :=
   ap_near hg (C := 0) (r := 1 / 2) (by norm_num) (by norm_num) fun n hn => by simp [h n hn]
-theorem ap_out {f} (hf : f ∈ UnitPowerSpanModSmall) {q : ℝ} (hq : 1 < q) : ∃ (C de : ℝ) (a : ℂ →₀ ℤ), 0 < de ∧ (∀ x ∈ a.support, ‖x‖ = 1) ∧
-    ∀ n, ‖f n - a.sum fun x b => (b : ℂ) * x ^ n‖ ≤ C * (q ^ n) ^ (-de) := by
-  obtain ⟨u, hu, v, ⟨r, r0, r1, hv⟩, rfl⟩ := Submodule.mem_sup.1 hf
-  obtain ⟨a, ha, rfl⟩ := (Finsupp.mem_span_image_iff_linearCombination _).1 hu
-  obtain ⟨C, -, hC⟩ := bound_of_isBigO_nat_atTop hv
-  refine ⟨C, -Real.logb q r, a, neg_pos.2 (Real.logb_neg hq r0 r1), fun x hx => ha hx, fun n => ?_⟩
-  have := hC (x := n) (by positivity)
-  rw [neg_neg, ← Real.rpow_pow_comm (by positivity), Real.rpow_logb (by positivity) hq.ne' r0]
-  rw [Real.norm_of_nonneg (by positivity)] at this
-  simpa [Finsupp.linearCombination_apply, Finsupp.sum] using this
-theorem ap_in {f : ℕ → ℂ} {q C de : ℝ} {a : ℂ →₀ ℤ} (hq : 1 < q) (h0 : 0 < de) (h1 : ∀ x ∈ a.support, ‖x‖ = 1)
-    (h : ∀ n, 1 ≤ n → ‖f n - a.sum fun x b => (b : ℂ) * x ^ n‖ ≤ C * (q ^ n) ^ (-de)) : f ∈ UnitPowerSpanModSmall := by
-  refine ap_near (sum_mem fun x hx => UnitPowerSpanModSmall.smul_mem (a x) (ap_pow (h1 x hx).le)) (C := C) (r := q ^ (-de)) (by positivity)
-    (Real.rpow_lt_one_of_one_lt_of_neg hq (neg_neg_of_pos h0)) fun n hn => ?_
-  rw [Real.rpow_pow_comm (by positivity)]
-  simpa [Finsupp.sum] using h n hn
 theorem ap_ps (B : Multiset ℂ) (h : ∀ x ∈ B, ‖x‖ = 1) : (fun n => psm B n) ∈ UnitPowerSpanModSmall := by
   induction B using Multiset.induction_on with
   | empty => exact ap_congr (zero_mem _) (by simp [psm])
@@ -104,24 +88,4 @@ theorem one {X : LadicGaloisSystem l A} (u : X.Unr kb ka a) (p : X.Pure kb ka a 
     exact h1.trans (mul_le_mul_of_nonneg_right (le_abs_self C) (by positivity))
   · have : RationalPointsOfBasicOpen ka kb a n = ∅ := Set.eq_empty_of_forall_notMem fun z hz => e ((c1 n hn).2 ((exists_Frb_of_mem_PQ hp hb h hz).imp fun g hg => deg_of hp hb h hz.1 hg))
     rw [this]; simp; positivity
-omit hM hd in
-theorem pair (ho : ∀ X : LadicGaloisSystem l A, X.Unr kb ka a → X.Pure kb ka a io 0 →
-    (fun n => (((Nat.card ka : ℂ) ^ n) ^ d)⁻¹ * ∑ᶠ z ∈ RationalPointsOfBasicOpen ka kb a n, io (X.tr n z)) ∈ UnitPowerSpanModSmall) {X Y : LadicGaloisSystem l A} (x1 : X.Unr kb ka a) (x2 : X.Pure kb ka a io 0) (y1 : Y.Unr kb ka a) (y2 : Y.Pure kb ka a io 0) :
-    (fun n => (((Nat.card ka : ℂ) ^ n) ^ d)⁻¹ * ∑ᶠ z ∈ RationalPointsOfBasicOpen ka kb a n, io (X.tr n z) * starRingEnd ℂ (io (Y.tr n z))) ∈ UnitPowerSpanModSmall := by
-  have u : (tensorSystem X (dual Y)).Unr kb ka a := fun z hz g hg => M_one.2 (by
-    rw [M_ten_eq_kr, M_one.1 (x1 z hz g hg), Ker.dual g (M_one.1 (y1 z hz g hg))]; exact finKronecker_one₄)
-  have ev : ∀ n, ∀ z ∈ RationalPointsOfBasicOpen ka kb a n, (tensorSystem X (dual Y)).ev n z = mm (X.ev n z) ((Y.ev n z).map (·⁻¹)) := fun n z hz => by
-    obtain ⟨g, hg⟩ := exists_Frb_of_mem_PQ hp hb h hz
-    rw [ev_eq hp hb h u hz.1 hg, ev_eq hp hb h x1 hz.1 hg, ev_eq hp hb h y1 hz.1 hg]
-    exact (eigenvalues_tensorSystem _ _ _).trans (by rw [system_eigenvalues_dual, system_eigenvalues_inv Y]; rfl)
-  simp only [LadicGaloisSystem.Pure, zero_mul, Real.rpow_zero, pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero] at x2 y2
-  refine ap_congr (ho _ u ((VariableExtension.pure_iff hp hb h u io).2 fun n hn z hz g hg x hx => ?_)) fun n hn => ?_
-  · rw [← ev_eq hp hb h u hz hg, ev n z ⟨hz, rat hg⟩, mem_pairwiseMul] at hx
-    obtain ⟨x, hx, _, hy0, rfl⟩ := hx
-    obtain ⟨y, hy, rfl⟩ := Multiset.mem_map.1 hy0
-    simp [x2 n hn z hz x hx, y2 n hn z hz y hy]
-  · congr 1
-    refine finsum_mem_congr rfl fun z hz => ?_
-    rw [LadicGaloisSystem.tr, LadicGaloisSystem.tr, LadicGaloisSystem.tr, ev n z hz, ← (TraceOrthogonality.cj io _ (y2 n hn z hz.1)).1, ← map_mul]
-    simpa [ps] using congrArg io (powerSum_pairwiseMul _ _ 1).symm
 end PadicSections.G.PairingAsymptotics

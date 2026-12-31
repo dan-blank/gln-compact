@@ -55,40 +55,6 @@ theorem val_eq (x : HPlace κ F) {f : F} {c : κ} (h : HasValueAtPlace x f c) : 
   rw [val, dif_pos he]
   exact uniq x he.choose_spec h
 
-theorem val_spec (x : HPlace κ F) (hdeg : x.deg = 1) {f : F} (hf : f ∈ x.1) :
-    HasValueAtPlace x f (val x f) := by
-  obtain ⟨c, hc⟩ := exists_val x hdeg hf
-  rw [val_eq x hc]; exact hc
-
-def placeValueLinearMap (x : HPlace κ F) (hdeg : x.deg = 1) : x.ring →ₗ[κ] κ where
-  toFun f := val x f
-  map_add' f g := by
-    refine val_eq x ?_
-    have e : ((f + g : x.ring) : F) - algebraMap κ F (val x f + val x g) =
-        ((f : F) - algebraMap κ F (val x f)) + ((g : F) - algebraMap κ F (val x g)) := by
-      rw [map_add]; push_cast; ring
-    unfold HasValueAtPlace
-    rw [e]
-    exact lt_of_le_of_lt (Valuation.map_add _ _ _)
-      (max_lt (val_spec x hdeg f.2) (val_spec x hdeg g.2))
-  map_smul' c f := by
-    refine val_eq x ?_
-    have e : ((c • f : x.ring) : F) - algebraMap κ F (c • val x f) =
-        algebraMap κ F c * ((f : F) - algebraMap κ F (val x f)) := by
-      rw [smul_eq_mul, map_mul]
-      have : ((c • f : x.ring) : F) = c • (f : F) := rfl
-      rw [this, Algebra.smul_def]; ring
-    show x.1.valuation (((c • f : x.ring) : F) - algebraMap κ F (c • val x f)) < 1
-    rw [e, map_mul]
-    calc x.1.valuation (algebraMap κ F c) * x.1.valuation ((f : F) - algebraMap κ F (val x f))
-        ≤ 1 * x.1.valuation ((f : F) - algebraMap κ F (val x f)) :=
-          mul_le_mul' ((x.1.valuation_le_one_iff _).2 (x.2.1 c)) le_rfl
-      _ = _ := one_mul _
-      _ < 1 := val_spec x hdeg f.2
-
-theorem placeValueLinearMap_apply (x : HPlace κ F) (hdeg : x.deg = 1) (f : x.ring) : placeValueLinearMap x hdeg f = val x f :=
-  rfl
-
 end GrdNineBUpVal
 
 end G

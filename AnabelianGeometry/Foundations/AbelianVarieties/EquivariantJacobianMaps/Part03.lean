@@ -81,12 +81,4 @@ theorem equivariantJacobianMap_push_auxiliary (hAu0 : CurveAutomorphismPropertie
 
 end U
 
-theorem transposeCurveMapEquivariant_of_thetaPullback (hAu0 : CurveAutomorphismProperties) (hDe : DerivationStatement) (hKth : Kth) (hInducedJacobianMapProperty : InducedJacobianMapProperty) (hSw0 : JacobianGaloisAuxiliaryD) (hKtd : Ktd)
-    (hKtb : Ktb) (hKtf : Ktf) (hneg : ThetaPullbackAlongNeg) : TransposeCurveMapEquivariant := by
-  intro p k Ω _ _ _ hp hU C C' hC hC' T Φ d η i hJ hT G G' _ _ _ ρ ρ' φ hAu hAu' ε hε T' Φ' d' η' i' hJ' hT'
-    v hVq hNd π n hSq
-  exact ⟨divisorClass_eqv hAu0 hDe hKth hInducedJacobianMapProperty hSw0 hKtd hKtb hneg hp hU hC hC' hJ hT ρ ρ' φ hAu hAu' ε hJ' v hVq
-      π n hSq,
-    equivariantJacobianMap_auxiliary hAu0 hDe hInducedJacobianMapProperty hSw0 hKtd hKtb hKtf hneg hp hU hC hC' hJ hT ρ ρ' φ hAu ε hε hJ' v hVq π n hSq⟩
-
 end PadicSections.G.Mv

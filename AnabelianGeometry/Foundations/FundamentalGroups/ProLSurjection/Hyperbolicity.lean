@@ -1,6 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Statements.MarkedCurves.GenusZero
-import AnabelianGeometry.Foundations.Curves.ProjectiveLine.Main
+import AnabelianGeometry.Foundations.Curves.ProjectiveLine.LinearPrimes
 import AnabelianGeometry.Foundations.Curves.RigidGeometry.ResidueDiscs.GaussRingReduction
 
 noncomputable section
@@ -74,42 +74,6 @@ theorem pointToPlace_inj : Function.Injective (pointToPlace (k := k)) := by
       rw [dvd_iff_isRoot] at hd
       simp [sub_eq_zero] at hd
       rw [hd]
-
-theorem pointToPlace_mem_cusps {n : ℕ} (a : Fin n → Option k) (i : Fin n) :
-    pl (pointToPlace (a i)) ∈ ptS a :=
-  ⟨i, (overPt_iff_eq_pointToPlace (a i) _).2 rfl⟩
-
-theorem finite_cuspPlaces {n : ℕ} (a : Fin n → Option k) : (ptS a).Finite := by
-  refine (Set.finite_range (fun i => pl (pointToPlace (a i)))).subset ?_
-  rintro V ⟨i, hi⟩
-  obtain ⟨o, rfl⟩ := pl_surjective₃ V
-  exact ⟨i, by rw [(overPt_iff_eq_pointToPlace (a i) o).1 hi]⟩
-
-theorem towerHypothesis_cuspPlaces_of_ptNorm {n : ℕ} (hn : 3 ≤ n) (a : Fin n → Option k) (ha : PtNorm a) :
-    twHypS (ptS a) := by
-  have hfin := finite_cuspPlaces a
-  refine ⟨hfin, fun g hg => ?_⟩
-  have hg0 : g = 0 := K.GaussRingReduction₂.genus_unique hg RatFuncGenusZero.isGenus
-  let i0 : Fin n := ⟨0, by omega⟩
-  let i1 : Fin n := ⟨1, by omega⟩
-  let i2 : Fin n := ⟨2, by omega⟩
-  have hne : ∀ i j : Fin n, i ≠ j → pl (pointToPlace (a i)) ≠ pl (pointToPlace (a j)) := by
-    intro i j hij h
-    exact hij (ha.1 (pointToPlace_inj (projectiveLinePlace_inj h)))
-  have h3 : ({pl (pointToPlace (a i0)), pl (pointToPlace (a i1)), pl (pointToPlace (a i2))} :
-      Set (HPlace k (RatFunc k))).ncard = 3 :=
-    Set.ncard_eq_three.mpr ⟨_, _, _, hne i0 i1 (by simp [i0, i1, Fin.ext_iff]),
-      hne i0 i2 (by simp [i0, i2, Fin.ext_iff]), hne i1 i2 (by simp [i1, i2, Fin.ext_iff]), rfl⟩
-  have hsub : ({pl (pointToPlace (a i0)), pl (pointToPlace (a i1)), pl (pointToPlace (a i2))} :
-      Set (HPlace k (RatFunc k))) ⊆ ptS a := by
-    intro V hV
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hV
-    rcases hV with rfl | rfl | rfl <;> exact pointToPlace_mem_cusps a _
-  have hle := Set.ncard_le_ncard hsub hfin
-  rw [h3] at hle
-  rw [hg0]
-  have : (3 : ℤ) ≤ ((ptS a).ncard : ℤ) := by exact_mod_cast hle
-  omega
 
 end HR
 end G

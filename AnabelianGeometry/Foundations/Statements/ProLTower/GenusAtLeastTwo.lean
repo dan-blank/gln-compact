@@ -19,10 +19,6 @@ def Opc (p : ℕ) [Fact p.Prime] (K : Type) [Field K] (Z : Set (G0 p)) (C : Subg
   IsOpen {g : HE.GK K | ∃ g', (g, g') ∈ C} ∧
   (∀ q ∈ C, ∀ m n : ℕ, 1 ≤ m → (∀ c : HE.Cl K, c ^ p ^ m = c → q.1 c = c ^ p ^ n) → ∀ c : Ω0 p, c ^ p ^ m = c → q.2 c = c ^ p ^ n) ∧
   ∀ g', ((1 : HE.GK K), g') ∈ C ↔ g' ∈ Z
-def GenusAtLeastTwoStatement : Prop := ∀ (p l : ℕ) [Fact p.Prime] [Fact l.Prime], l ≠ p → ∀ (ka K : Type) [Field ka] [Finite ka] [Field K] [CharP K p] [Algebra ka K], IsFunField ka K →
-  ∀ (E : IntermediateField (K0 p) (Ω0 p)) (C : Subgroup (HE.GK K × G0 p)), FiniteDimensional (K0 p) E → G3l p l E → Opc p K (GeometricProLKernelSet p l (⟨E, ∅⟩ : Cv (K0 p))) C →
-  (∀ q ∈ C, q.2 ∈ E.fixingSubgroup) → MarkedLineTower₂.Opb p K (GeometricProLKernelSet p l (⟨E, ∅⟩ : Cv (K0 p))) C ∨ ∀ q ∈ C, PuncturedLineSections.Geo p q.1 → q.2 ∈ GeometricProLKernelSet p l (⟨E, ∅⟩ : Cv (K0 p))
-
 end ProLTower
 end G
 end PadicSections

@@ -121,13 +121,4 @@ theorem testFunctionsExplicitTrace_holds : TestFunctionsExplicitTrace := by
     obtain ⟨δ, d1, d2, d3⟩ := cluster h hl hi (by simp only [hy', map_sum, map_mul, hI _ (hg _), AlgEquiv.commutes]) hm
     exact ⟨δ, d2, d3, (hN hγ).1 δ d1, fun i => (hN hγ).2 i δ d1⟩
 
-theorem equidistributionTestFunctions_holds : EquidistributionTestFunctions := by
-  intro l _ ka K _ _ _ C _ S j N b R h hl
-  obtain ⟨S', D, u, v, a₀, ta, tv, -, h3⟩ := testFunctionsExplicitTrace_holds l ka K C S j N b R h hl
-  exact ⟨S', D, u, v, a₀, ta, tv, h3⟩
-
-theorem wildTestFunctionsExist_holds : WildTestFunctionsExist := by
-  intro l _ ka K _ _ _ C _ S j N b R h hl
-  obtain ⟨S', D, u, v, a₀, ta, tv, h1, h2, -, h3⟩ := equidistributionTestFunctions_holds l ka K C S j N b R h hl
-  exact ⟨S', D, u, v, a₀, ta, tv, h1, h2, h3⟩
 end PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution

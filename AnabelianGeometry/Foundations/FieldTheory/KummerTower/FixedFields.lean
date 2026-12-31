@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FieldTheory.KummerTower.Descent
+import AnabelianGeometry.Foundations.Statements.GenericTower.FrobeniusPush
+import AnabelianGeometry.Foundations.Statements.GenericTower.Basic
 
 noncomputable section
 
@@ -7,14 +8,6 @@ namespace PadicSections
 namespace G
 
 open B
-
-def kummerDescentLocalStep : Prop :=
-  ∀ (k L A : Type) [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A] (l : ℕ),
-    twTowHyp k L A l (∅ : Set (HPlace k L)) → ∀ z : ℕ → k, twRoots k l z →
-    ∀ cz : HPlace k L → (A ≃ₐ[L] A), isTameInertiaGenerator (l := l) z cz →
-    ∀ F : IntermediateField L A, FiniteDimensional L F → IsGalois L F →
-      (∃ a : ℕ, Module.finrank L F = l ^ a) → (∀ V, ∀ x ∈ F, cz V x = x) →
-      twUnramOff k L A (∅ : Set (HPlace k L)) F
 
 theorem mem_of_isSeparable_of_fixed_by_fixingSubgroup {L A : Type} [Field L] [Field A] [Algebra L A] [IsAlgClosed A]
     [Algebra.IsAlgebraic L A] (K : IntermediateField L A) {x : A} (hs : IsSeparable L x)

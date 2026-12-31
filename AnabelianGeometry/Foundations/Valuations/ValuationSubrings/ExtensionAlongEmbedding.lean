@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Valuations.ValuationSubrings.CoefficientsFromRoots
+import AnabelianGeometry.Foundations.Valuations.ValuationSubrings.Basic
 
 noncomputable section
 

@@ -43,10 +43,6 @@ def unitIdeleQuotientEquiv {f : B.HDiv ka K} (hf : 0 ≤ f) (hu : ∀ V : B.HPla
   (QuotientGroup.quotientMulEquivOfEq (ker_unitIdeleReduction hf hu).symm).trans
     (QuotientGroup.quotientKerEquivOfSurjective _ (unitIdeleReduction_surjective hf))
 
-theorem unitIdeleQuotientEquiv_mk {f : B.HDiv ka K} (hf : 0 ≤ f) (hu : ∀ V : B.HPlace ka K, ∃ t : K, B.IsUnif V t)
-    (x : UnitIdelesOneModDivisor (0 : B.HDiv ka K)) : unitIdeleQuotientEquiv hf hu (x : UnitIdelesOneModDivisor (0 : B.HDiv ka K) ⧸ (UnitIdelesOneModDivisor f).subgroupOf (UnitIdelesOneModDivisor 0)) = unitIdeleReduction f x :=
-  rfl
-
 def unitIdeleQuotientChar {R : Type} [CommGroup R] {f : B.HDiv ka K} (ch : Ide ka K →* R) (hch : ∀ x ∈ UnitIdelesOneModDivisor f, ch x = 1) :
     (UnitIdelesOneModDivisor (0 : B.HDiv ka K) ⧸ (UnitIdelesOneModDivisor f).subgroupOf (UnitIdelesOneModDivisor 0)) →* R :=
   QuotientGroup.lift _ (ch.comp (UnitIdelesOneModDivisor 0).subtype) (fun x hx => by

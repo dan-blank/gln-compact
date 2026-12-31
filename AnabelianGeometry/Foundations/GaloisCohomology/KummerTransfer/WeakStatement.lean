@@ -1,5 +1,7 @@
 import Mathlib
-import AnabelianGeometry.Foundations.GaloisCohomology.KummerTransfer.FromTransfer
+import AnabelianGeometry.Foundations.GaloisCohomology.KummerTransfer.ProfinitePowers
+import AnabelianGeometry.Foundations.GaloisCohomology.KummerTransfer.IdempotentDegree
+import AnabelianGeometry.Foundations.GaloisCohomology.KummerTransfer.FrobeniusDegree
 
 namespace PadicSections
 namespace G

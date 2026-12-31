@@ -28,12 +28,6 @@ theorem finite_unitIdeles_quot_of_baseP [Finite ka] (hB : FunctionFieldBasicProp
     Finite (UnitIdelesOneModDivisor (0 : B.HDiv ka K) ⧸ (UnitIdelesOneModDivisor f).subgroupOf (UnitIdelesOneModDivisor 0)) :=
   finite_unitIdeles_quot_of_finite_residue hf hB.1 (res_of_base hB)
 
-theorem of_okZ {l : ℕ} [Fact l.Prime] {d : AD l ka K} {Z : Finset (B.HPlace ka K)}
-    {t : B.HPlace ka K → EllAdicAlgClosure l} (hok : OkZ d Z t) {f : B.HDiv ka K} (hf : 0 ≤ f) :
-    Finite (UnitIdelesOneModDivisor (0 : B.HDiv ka K) ⧸ (UnitIdelesOneModDivisor f).subgroupOf (UnitIdelesOneModDivisor 0)) := by
-  have : Finite ka := hok.2.2.2.1
-  exact finite_unitIdeles_quot_of_baseP (base_holds ka K hok.2.2.2.2.2.1.1) hf
-
 end FunctionFieldLFunctionRoots₂
 end G
 end PadicSections

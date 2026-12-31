@@ -51,9 +51,6 @@ def res (hint : ∀ x : FY, IsIntegral F' x) (Q : HPlace K FY) : HPlace K F' :=
     rw [ValuationSubring.mem_comap, ← IsScalarTower.algebraMap_apply]; exact Q.2.1 c,
     comap_ne_top hint Q⟩
 
-theorem res_val (hint : ∀ x : FY, IsIntegral F' x) (Q : HPlace K FY) :
-    (res hint Q).1 = Q.1.comap (algebraMap F' FY) := rfl
-
 theorem exists_above (P : HPlace K F') :
     ∃ Q : HPlace K FY, Q.1.comap (algebraMap F' FY) = P.1 := by
   obtain ⟨A, hA, hloc⟩ :=

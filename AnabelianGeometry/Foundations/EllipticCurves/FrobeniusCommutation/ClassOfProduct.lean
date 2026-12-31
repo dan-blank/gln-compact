@@ -47,21 +47,6 @@ theorem coeff_pt_eq (L : Lr r S K) (j j' : Fin (r + 1)) (z : S) (i : ℤ) :
   rw [map_sub, Pi.sub_apply, Pi.sub_apply, laurent_coeff_of L _ (exists_laurent_coeff_eq_single L j z), laurent_coeff_one₃]
 end E
 
-theorem hasPowerCoefficients_discPoint {l r : ℕ} [Fact l.Prime] {O K : Type} [NormedCommRing O] [NormedCommRing K] {D : PolarGapData r O}
-    (C : PolarGapLaurentChart D ℂ_[l] K) {q : ℕ} (hq : Odd q) (j : Fin (r + 1)) (w : ℂ_[l]) : HasPowerCoefficients C q 0 (C.pt j w) (C.pt j (w ^ q)) := by
-  intro j' i
-  have hq0 : q ≠ 0 := by rintro rfl; simp at hq
-  rw [coeff_pt_eq, coeff_pt_eq]
-  by_cases hj : j' = j
-  · subst hj
-    simp only [Pi.single_eq_same]
-    by_cases hi1 : i = -1
-    · subst hi1; simp [hq.neg_pow]
-    · rw [Pi.single_eq_of_ne hi1, Pi.single_eq_of_ne hi1]
-      split_ifs <;> simp [zero_pow hq0]
-  · rw [Pi.single_eq_of_ne hj, Pi.single_eq_of_ne hj]
-    split_ifs <;> simp [zero_pow hq0]
-
 theorem hasPowerCoefficients_one {l r : ℕ} [Fact l.Prime] {O K : Type} [NormedCommRing O] [NormedCommRing K] {D : PolarGapData r O}
     (C : PolarGapLaurentChart D ℂ_[l] K) {q : ℕ} (hq : q ≠ 0) {δ : ℝ} (hδ : 0 ≤ δ) : HasPowerCoefficients C q δ 1 1 := by
   intro j i

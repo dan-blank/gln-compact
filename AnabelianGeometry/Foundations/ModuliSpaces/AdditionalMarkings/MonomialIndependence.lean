@@ -1,4 +1,6 @@
-import AnabelianGeometry.Foundations.ModuliSpaces.AdditionalMarkings.DegreeUnderExtension
+import AnabelianGeometry.Foundations.Curves.PicardTorsion.PicardMap
+import AnabelianGeometry.Foundations.ModuliSpaces.AdditionalMarkings.Part01
+import AnabelianGeometry.Foundations.ModuliSpaces.AdditionalMarkings.ConstructibleSets
 import ForMathlib.Compatibility.MemLp
 
 namespace PadicSections
@@ -34,24 +36,6 @@ theorem transcendental_of_linearIndependent_pow_fin {K F : Type} [Field K] [Fiel
   by_cases hm : m < p.natDegree + 1
   · exact hl ⟨m, hm⟩
   · exact Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)
-
-theorem linearIndependent_pow_mul_pow {K F : Type} [Field K] [Field F] [Algebra K F] {x z : F} (hx : Transcendental K x) {e : ℕ}
-    (he : (minpoly (IntermediateField.adjoin K {x}) z).natDegree = e) (N : ℕ) :
-    LinearIndependent K (fun q : Fin N × Fin e => x ^ (q.1 : ℕ) * z ^ (q.2 : ℕ)) := by
-  subst he
-  let x0 : IntermediateField.adjoin K {x} := ⟨x, IntermediateField.subset_adjoin K {x} (Set.mem_singleton x)⟩
-  have hb : LinearIndependent K (fun m : Fin N => x0 ^ (m : ℕ)) := by
-    apply LinearIndependent.of_comp (IntermediateField.val (IntermediateField.adjoin K {x})).toLinearMap
-    have hf : (⇑(IntermediateField.val (IntermediateField.adjoin K {x})).toLinearMap ∘ fun m : Fin N => x0 ^ (m : ℕ)) =
-        fun m : Fin N => x ^ (m : ℕ) := by
-      ext m
-      simp [x0]
-    rw [hf]
-    exact linearIndependent_pow_fin_of_transcendental₂ hx N
-  have hc := linearIndependent_pow (K := IntermediateField.adjoin K {x}) z
-  have := linearIndependent_smul hb hc
-  convert this using 1
-  skip
 
 end
 end AdditionalMarkingTuples

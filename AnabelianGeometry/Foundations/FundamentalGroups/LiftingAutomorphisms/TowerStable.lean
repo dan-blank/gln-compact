@@ -15,10 +15,6 @@ def intermediateFieldImage (τ : A ≃+* A) (s : L ≃+* L) (hτ : ∀ x, τ (al
   { E.toSubfield.map τ.toRingHom with
     algebraMap_mem' := fun x => ⟨algebraMap L A (s.symm x), E.algebraMap_mem _, by simp [hτ]⟩ }
 
-theorem mem_intermediateFieldImage (τ : A ≃+* A) (s : L ≃+* L)
-    (hτ : ∀ x, τ (algebraMap L A x) = algebraMap L A (s x)) (E : IntermediateField L A) (y : A) :
-    y ∈ intermediateFieldImage τ s hτ E ↔ ∃ x ∈ E, τ x = y := Iff.rfl
-
 def intermediateFieldImageEquiv (τ : A ≃+* A) (s : L ≃+* L)
     (hτ : ∀ x, τ (algebraMap L A x) = algebraMap L A (s x)) (E : IntermediateField L A) :
     E ≃+* intermediateFieldImage τ s hτ E where

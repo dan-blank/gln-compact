@@ -76,7 +76,6 @@ def cmp : ValuationSubring F where
     · right
       have h := inv_max hx
       exact ⟨(Q.1.valuation_le_one_iff _).1 (le_of_lt h), 0, zero_mem _, val_zero_of_lt h⟩
-theorem mem_cmp {x : F} : x ∈ cmp hF O Q ↔ x ∈ Q.1 ∧ ∃ e ∈ O, Val Q x e := Iff.rfl
 theorem cmp_unit {x : F} {e : Ω} (hxe : Val Q x e) (he0 : e ≠ 0) (hu : e⁻¹ ∈ O) : x⁻¹ ∈ cmp hF O Q := by
   have hv : Q.1.valuation x = 1 := val_one hxe he0
   have hxi : x⁻¹ ∈ Q.1 := (Q.1.valuation_le_one_iff _).1 (by rw [map_inv₀, hv, inv_one])

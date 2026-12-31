@@ -1,6 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Curves.FunctionFieldTower.Basic
-import AnabelianGeometry.Foundations.Curves.ConstantField.ConstantsComparison
+import AnabelianGeometry.Foundations.Curves.PointsReconstruction.ConstantFieldLevel
 import AnabelianGeometry.Foundations.Curves.ConstantField.FrobeniusFixedSubfield
 
 noncomputable section

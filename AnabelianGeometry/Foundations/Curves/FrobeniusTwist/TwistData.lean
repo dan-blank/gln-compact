@@ -47,14 +47,6 @@ theorem twist_symm_algebraMap_eq_pow (H : FrobeniusTwistData₄ p i C C₁ Θ j)
   rw [e, RingEquiv.symm_apply_apply]
 
 set_option linter.unusedSectionVars false in
-theorem twistSymm_algebraMap_base (H : FrobeniusTwistData₄ p i C C₁ Θ j) (c : k) :
-    Θ.symm (algebraMap k C₁.F c) = algebraMap k C.F (c ^ p ^ i) := by
-  rw [RingEquiv.symm_apply_eq, th_k H]
-  congr 1
-  have e : c ^ p ^ i = iterateFrobeniusEquiv _ p i c := by rw [iterateFrobeniusEquiv_apply, iterateFrobenius_def]
-  rw [e, RingEquiv.symm_apply_apply]
-
-set_option linter.unusedSectionVars false in
 theorem mem_rationalFunctionField_iff_twist_symm_mem (H : FrobeniusTwistData₄ p i C C₁ Θ j) (y : C₁.F) :
     y ∈ C₁.FunctionSubfieldOver (k0 k k Ω) ↔ Θ.symm y ∈ C.FunctionSubfieldOver (k0 k k Ω) := by
   have := cF₁ (p := p) (C₁ := C₁)

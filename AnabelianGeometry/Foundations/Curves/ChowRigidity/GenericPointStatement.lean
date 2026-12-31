@@ -24,13 +24,6 @@ def FunctionsOverAdjoinRoot : Prop :=
     algebraMap Ω C.F b ∉ C.FunctionSubfieldOver E ∧ ∀ f ∈ C.FunctionSubfieldOver (E ⊔ IntermediateField.adjoin K {b}),
       ∃ g : (C.FunctionSubfieldOver E)[X], aeval (algebraMap Ω C.F b) g = f
 
-def AdjoinRootDerivationRegular : Prop :=
-  ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
-    [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModel → ∀ Δ : CoordinateDerivation₂ C,
-  ∀ (E : IntermediateField K Ω) (b : Ω), b ^ p ∈ E → b ∉ E →
-    Δ.IsPolarPartOfDerivation (E ⊔ IntermediateField.adjoin K {b}) (AdjoinRootDerivation (C.FunctionSubfieldOver E) (algebraMap Ω C.F b))
-      (Finsupp.single C.inf 0)
-
 def RegularLiftDerivationValue : Prop :=
   ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
     [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModel → ∀ Δ : CoordinateDerivation₂ C,

@@ -36,16 +36,6 @@ theorem up (hb : twBase k L A l) (hsub : S₀ ⊆ S₁) (h : twT k L A l S₀ �
     have := isCanonicalGeneratorAtLevel_of_canonical hc₁ b
     rwa [hzb] at this
 
-theorem canLift_holds : CanonicalGeneratorsLift := by
-  intro k L A _ _ _ _ _ l b S₀ S₁ x ze hR _ _ hS hze f hf W₁ W₀ hA
-  have hb : twBase k L A l := hR
-  have hsub : S₀ ⊆ S₁ := by rw [hS]; exact Set.subset_insert x S₀
-  have h := (towerMonotoneRestrictionOnto_holds k L A l S₀ S₁ hb hsub).1
-  have hst : ∀ si y, inc h (f si y) = si (inc h y) := fun si y =>
-    Subtype.ext ((inc_val h _).trans (hf si y (inc h y) (inc_val h y)))
-  exact ⟨fun si hsi => down h W₁ W₀ hA si (f si) (hst si) hsi,
-    fun ta hta => up hb hsub h f hst W₁ W₀ hA hze ta hta⟩
-
 end CanonicalGeneratorLifting
 end G
 end PadicSections

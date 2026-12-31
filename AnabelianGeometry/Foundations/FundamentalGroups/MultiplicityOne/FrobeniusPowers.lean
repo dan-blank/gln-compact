@@ -1,5 +1,4 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.MultiplicityOne.TowerStatements
 import AnabelianGeometry.Foundations.FundamentalGroups.MultiplicityOne.PeriodicPlaces
 import AnabelianGeometry.Foundations.TraceFormula.FiniteLevels.ConjugationAutomorphism
 
@@ -12,27 +11,6 @@ open B FrattiniFrame MultiplicityOne₂ TowerPeriodicPlaces
 
 variable {k L A : Type} [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A] {l : ℕ}
   {S : Set (HPlace k L)}
-
-theorem mem_conj {F : Type} [Group F] (f : F) (K : Subgroup F) (y : F) :
-    y ∈ MulAut.conj f • K ↔ f⁻¹ * y * f ∈ K := by
-  rw [Subgroup.mem_pointwise_smul_iff_inv_smul_mem, ← map_inv, MulAut.smul_def, MulAut.conj_apply,
-    inv_inv]
-
-theorem phFix_pow {Q : ℕ} {ph : twT k L A l S ≃+* twT k L A l S} (hph : twFrob Q ph)
-    {y : HPlace k L} (hy : CurveTraceFormula.phFix ph y) (s : ℕ) :
-    CurveTraceFormula.phFix ((ph : RingAut (twT k L A l S)) ^ s) y := by
-  set θ := th ph hph.2.1 hph.2.2.1
-  have h1 : ∀ a, a ∈ y.1 ↔ θ a ∈ y.1 := fun a => hy a (θ a) (th_spec ph _ _ a)
-  have hs : ∀ (s : ℕ) (a : L), a ∈ y.1 ↔ (⇑θ)^[s] a ∈ y.1 := by
-    intro s
-    induction s with
-    | zero => intro a; rfl
-    | succ s ih => intro a; rw [Function.iterate_succ_apply, ← ih]; exact h1 a
-  intro a b hab
-  rw [tower_ringEquiv_pow_apply, th_iter ph hph.2.1 hph.2.2.1] at hab
-  have hb := (algebraMap L (twT k L A l S)).injective hab
-  subst hb
-  exact hs s a
 
 theorem frob_pow {Q : ℕ} {ph : twT k L A l S ≃+* twT k L A l S} (hph : twFrob Q ph) (s : ℕ)
     (hs : 1 ≤ s) : twFrob (Q ^ s) ((ph : RingAut (twT k L A l S)) ^ s) := by

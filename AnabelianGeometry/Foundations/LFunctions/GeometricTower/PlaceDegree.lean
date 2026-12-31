@@ -57,22 +57,6 @@ theorem one_le_residueDegree_below {ka K : Type} [Field ka] [Finite ka] [Field K
   unfold EigenvalueRatioUnit.placeDegreeLog
   exact Nat.log_pos hq hle
 
-theorem tau_eq_of_below {K E : Type} [Field K] [Field E] [TopologicalSpace E]
-    (W : HE.GK K →* Matrix.GeneralLinearGroup (Fin 2) E) (hW : HE.Unram W)
-    (w w' : ValuationSubring (HE.Cl K)) (hw : w ≠ ⊤) (hb : HE.below w' = HE.below w)
-    (g g' : HE.GK K) (hg : HE.FrobAt g w) (hg' : HE.FrobAt g' w') :
-    HE.tau W g' = HE.tau W g := by
-  obtain ⟨σ, hσ⟩ := InfinitelyManyPlacesLemmas.conj w w' hb.symm
-  have hfa : HE.FrobAt (σ⁻¹ * g' * σ) w := frobAt_conj_of_frobAt_act σ g' w (by rw [hσ]; exact hg')
-  have hin := inertAt_mul_inv_of_valuation_sub_pow_lt_one hfa.1 hg.1 _ hfa.2 hg.2
-  have h1 : W ((σ⁻¹ * g' * σ) * g⁻¹) = 1 := hW.2 w hw _ hin
-  have h2 : W g = W (σ⁻¹ * g' * σ) := by
-    rw [map_mul W _ g⁻¹, map_inv, mul_inv_eq_one] at h1
-    exact h1.symm
-  unfold HE.tau
-  rw [h2, map_mul, map_mul, map_inv]
-  exact (TwoByTwoEigenvalues.tau_conj (W σ) (W g')).symm
-
 end PlaceBelowFiniteField
 end G
 end PadicSections

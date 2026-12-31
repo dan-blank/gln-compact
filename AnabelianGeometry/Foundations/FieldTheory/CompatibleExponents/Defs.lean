@@ -70,8 +70,6 @@ namespace FrobeniusIteratePowers
 
 variable {L : Type} [Field L]
 
-def Per (q : ℕ) : Set L := {x | ∃ M, 1 ≤ M ∧ x ^ (q ^ M) = x}
-
 open Classical in
 def phi (q : ℕ) (la : (n : ℕ) → ZMod n) (x : L) : L :=
   if h : ∃ M, 1 ≤ M ∧ x ^ (q ^ M) = x then x ^ (q ^ (Nat.find h - (la (Nat.find h)).val)) else x
@@ -98,51 +96,6 @@ theorem phi_pow (hc : Compat la) {u : L} {m : ℕ} (hm : 1 ≤ m) (hu : u ^ (q ^
   have : NeZero m := ⟨by omega⟩
   have hv : (la m).val < m := ZMod.val_lt _
   rw [phi_eq hc hm (per_pow hu _), ← pow_mul, ← pow_add, Nat.add_sub_cancel' hv.le, hu]
-
-theorem phi_inv (hc : Compat la) {x : L} {M : ℕ} (hM : 1 ≤ M) (hx : x ^ (q ^ M) = x) :
-    phi q la x ^ (q ^ (la M).val) = x := by
-  have : NeZero M := ⟨by omega⟩
-  have hv : (la M).val < M := ZMod.val_lt _
-  rw [phi_eq hc hM hx, ← pow_mul, ← pow_add, Nat.sub_add_cancel hv.le, hx]
-
-theorem per_common {x y : L} {Mx My : ℕ} (hx : x ^ (q ^ Mx) = x) (hy : y ^ (q ^ My) = y) :
-    x ^ (q ^ (Mx * My)) = x ∧ y ^ (q ^ (Mx * My)) = y :=
-  ⟨pow_iter q x Mx hx My, by rw [mul_comm]; exact pow_iter q y My hy Mx⟩
-
-theorem phi_mul (hc : Compat la) {x y : L} (hx : x ∈ Per (L := L) q) (hy : y ∈ Per (L := L) q) :
-    phi q la (x * y) = phi q la x * phi q la y := by
-  obtain ⟨Mx, hMx, hx⟩ := hx
-  obtain ⟨My, hMy, hy⟩ := hy
-  obtain ⟨h1, h2⟩ := per_common hx hy
-  have hM : 1 ≤ Mx * My := Nat.one_le_iff_ne_zero.mpr (Nat.mul_ne_zero (by omega) (by omega))
-  have h3 : (x * y) ^ (q ^ (Mx * My)) = x * y := by rw [mul_pow, h1, h2]
-  rw [phi_eq hc hM h1, phi_eq hc hM h2, phi_eq hc hM h3, mul_pow]
-
-theorem phi_add (hc : Compat la) (p f : ℕ) [Fact p.Prime] [CharP L p] (hq : q = p ^ f)
-    {x y : L} (hx : x ∈ Per (L := L) q) (hy : y ∈ Per (L := L) q) :
-    phi q la (x + y) = phi q la x + phi q la y := by
-  obtain ⟨Mx, hMx, hx⟩ := hx
-  obtain ⟨My, hMy, hy⟩ := hy
-  obtain ⟨h1, h2⟩ := per_common hx hy
-  have hM : 1 ≤ Mx * My := Nat.one_le_iff_ne_zero.mpr (Nat.mul_ne_zero (by omega) (by omega))
-  have hfr : ∀ e : ℕ, (x + y) ^ (q ^ e) = x ^ (q ^ e) + y ^ (q ^ e) := by
-    intro e; rw [hq, ← pow_mul]; exact add_pow_char_pow (R := L) x y p (f * e)
-  have h3 : (x + y) ^ (q ^ (Mx * My)) = x + y := by rw [hfr, h1, h2]
-  rw [phi_eq hc hM h1, phi_eq hc hM h2, phi_eq hc hM h3, hfr]
-
-theorem phi_one (hc : Compat la) : phi q la (1 : L) = 1 := by
-  rw [phi_eq (M := 1) hc le_rfl (one_pow _), one_pow]
-
-theorem phi_bijOn (hc : Compat la) : Set.BijOn (phi q la) (Per (L := L) q) (Per (L := L) q) := by
-  refine ⟨?_, ?_, ?_⟩
-  · rintro x ⟨M, hM, hx⟩
-    exact ⟨M, hM, by rw [phi_eq hc hM hx]; exact per_pow hx _⟩
-  · rintro x ⟨Mx, hMx, hx⟩ y ⟨My, hMy, hy⟩ hxy
-    obtain ⟨h1, h2⟩ := per_common hx hy
-    have hM : 1 ≤ Mx * My := Nat.one_le_iff_ne_zero.mpr (Nat.mul_ne_zero (by omega) (by omega))
-    rw [← phi_inv hc hM h1, ← phi_inv hc hM h2, hxy]
-  · rintro z ⟨M, hM, hz⟩
-    exact ⟨z ^ (q ^ (la M).val), ⟨M, hM, per_pow hz _⟩, phi_pow hc hM hz⟩
 
 end FrobeniusIteratePowers
 end G

@@ -1,6 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.FieldTheory.FieldMapGluing.ConstantRatio
-import AnabelianGeometry.Foundations.FieldTheory.FieldMapGluing.DirectedGluing
+import AnabelianGeometry.Foundations.Statements.ProLReconstruction.CharTwo
 
 namespace PadicSections
 namespace G
@@ -36,32 +36,6 @@ theorem CompatibleLayerMapData.compat {al : (F₂ ≃ₐ[A₂] F₂) ≃* (F₁ 
   have e := endSame_eq D.kc ((D.th j).comp (Subfield.inclusion hij)) (D.th i) (D.nc i)
     (fun h => D.same i j hij h)
   exact RingHom.congr_fun e h
-
-theorem CompatibleLayerMapData.layerMap_equivariant {al : (F₂ ≃ₐ[A₂] F₂) ≃* (F₁ ≃ₐ[A₁] F₁)} (D : CompatibleLayerMapData al)
-    (g : F₂ ≃ₐ[A₂] F₂) (i : D.ι) (x : D.L i) :
-    al g (D.th i x) = D.th i ⟨g x, D.stab g i x x.2⟩ := by
-  have hne : ∃ h₀, ((D.th i).comp (D.res g i)) h₀ ∉ D.kc := by
-    obtain ⟨h₀, hh⟩ := D.nc i
-    refine ⟨⟨g⁻¹ h₀, D.stab g⁻¹ i h₀ h₀.2⟩, ?_⟩
-    have : (D.res g i) ⟨g⁻¹ h₀, D.stab g⁻¹ i h₀ h₀.2⟩ = h₀ := by
-      apply Subtype.ext
-      show g (g⁻¹ (h₀ : F₂)) = h₀
-      rw [← AlgEquiv.mul_apply, mul_inv_cancel, AlgEquiv.one_apply]
-    rw [RingHom.comp_apply, this]; exact hh
-  have e := endSame_eq D.kc ((al g : F₁ ≃ₐ[A₁] F₁).toRingEquiv.toRingHom.comp
-    (D.th i)) ((D.th i).comp (D.res g i)) hne (fun h => D.geo g i h)
-  exact RingHom.congr_fun e x
-
-theorem exists_equivariant_ringEquiv_of_compatibleLayerMapData {al : (F₂ ≃ₐ[A₂] F₂) ≃* (F₁ ≃ₐ[A₁] F₁)} (D : CompatibleLayerMapData al) :
-    ∃ t : F₂ ≃+* F₁, ∀ (g : F₂ ≃ₐ[A₂] F₂) (x : F₂), al g (t x) = t (g x) := by
-  obtain ⟨t, ht⟩ := glueLeaf _ _ D.ι D.L D.th D.dir D.cover D.surj D.compat
-  refine ⟨t, fun g x => ?_⟩
-  obtain ⟨i, hi⟩ := D.cover x
-  have h1 := ht i ⟨x, hi⟩
-  have h2 := ht i ⟨g x, D.stab g i x hi⟩
-  simp only at h1 h2
-  rw [h1, h2]
-  exact D.layerMap_equivariant g i ⟨x, hi⟩
 
 end
 end G

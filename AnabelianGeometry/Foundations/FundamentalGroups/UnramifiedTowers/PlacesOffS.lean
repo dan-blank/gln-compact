@@ -52,16 +52,6 @@ def ForallOpenSubgroupPlaceData (X : ∀ (K : Type) [Field K] [NumberField K], S
   ∀ (K : Type) [Field K] [NumberField K] (S : Set (ValuationSubring K)) (W : Subgroup (HE.GK K)),
     S.Finite → ContainsPlacesOverPrime 2 S → IsOpen (W : Set (HE.GK K)) → X K S W
 
-def SmallPrimeHypothesesImplication : Prop := ForallOpenSubgroupPlaceData fun _ _ _ S W => SmallPrimeHypotheses S W → R3 S W
-
-def SmallPrimeImplicationFullGroup : Prop := ∀ (K : Type) [Field K] [NumberField K] (S : Set (ValuationSubring K)),
-  S.Finite → ContainsPlacesOverPrime 2 S → FrobeniusSignCondition S ⊤ 3 (-2) → FrobeniusSignCondition S ⊤ 5 (-1) → (∀ a b : K, a ^ 2 + b ^ 2 ≠ -1) →
-    R3 S ⊤
-
-def SectionsExistAtHarmonicPoints : Prop := ForallOpenSubgroupPlaceData fun K _ _ S W => ∀ x ∈ ({-1, 2, 2⁻¹} : Set (HE.Cl K)),
-  ∃ (s : W →* TripodPairGroup K 2) (V : ValuationSubring (TM K 2)),
-    IsSectionInertiaCommuting 2 W S s ∧ PtS S W s ∧ LiesOverResiduePoint 2 ⊤ V x ∧ ∀ g, PreservesValuationSubring (s g) V
-
 def One {K : Type} [Field K] (S : Set (ValuationSubring K)) (W W' : Subgroup (HE.GK K)) (δ : HE.Cl K)
     (u₀ : ValuationSubring (HE.Cl K)) : Prop :=
   δ ≠ 0 ∧ (∀ g ∈ W, g (δ ^ 2) = δ ^ 2) ∧ (∀ g, g ∈ W' ↔ g ∈ W ∧ g δ = δ) ∧ Off S u₀ ∧
@@ -72,11 +62,6 @@ def One {K : Type} [Field K] (S : Set (ValuationSubring K)) (W W' : Subgroup (HE
 def FixesElementAndPlace {K : Type} [Field K] (δ : HE.Cl K) (u₀ : ValuationSubring (HE.Cl K)) (τ : HE.GK K) : Prop :=
   τ δ = δ ∧ HE.act τ u₀ = u₀ ∨ τ δ = -δ ∧ τ * τ = 1
 
-def LocalSubgroupStatement : Prop := ForallOpenSubgroupPlaceData fun K _ _ S W => ∀ (W' : Subgroup (HE.GK K)) (δ : HE.Cl K)
-  (u₀ : ValuationSubring (HE.Cl K)) (ε : HE.Cl K) (p : ℕ) (e : ℤ), One S W W' δ u₀ →
-    (∀ g ∈ W, IsDegreeOneFrobeniusOffS₂ S p g → g δ = δ) → ε ^ 2 = (e : HE.Cl K) → (∃ τ ∈ W, FixesElementAndPlace δ u₀ τ ∧ τ ε ≠ ε) →
-    FrobeniusSignCondition S W p e → FrobeniusSignCondition S W' p e
-
 def IsUnitSquareModThreeAndFive (d : ℤ) : Prop := d % 3 = 1 ∧ (d % 5 = 1 ∨ d % 5 = 4)
 
 def D2 (d : ℤ) : Prop :=
@@ -85,31 +70,10 @@ def D2 (d : ℤ) : Prop :=
 def D3 (d : ℤ) : Prop :=
   IsUnitSquareModThreeAndFive d ∧ d ^ 8 % 17 = 1 ∧ ∃ q : ℕ, q.Prime ∧ (q % 8 = 3 ∨ q % 8 = 5) ∧ (d = -q ∨ d = -2 * q)
 
-def D4 (d a b : ℤ) : Prop :=
-  D2 d ∧ (∃ q : ℕ, q.Prime ∧ ¬ (q : ℤ) ∣ 2 * a ∧ a ^ 2 - d * b ^ 2 = -q) ∧
-    ∀ r : ℤ, 15 ∣ r ^ 2 - d → IsUnitSquareModThreeAndFive (a + b * r)
-
 def M1 : Prop := SmallPrimeHypotheses S₂ ⊤
 
 def M2 : Prop := ∀ (d : ℤ) (δ : HE.Cl ℚ) (W : Subgroup (HE.GK ℚ)), D2 d → δ ^ 2 = (d : HE.Cl ℚ) →
   (∀ g, g ∈ W ↔ g δ = δ) → SmallPrimeHypotheses S₂ W
-
-def M3 : Prop := ∀ (d : ℤ) (δ : HE.Cl ℚ) (W : Subgroup (HE.GK ℚ)), D3 d → δ ^ 2 = (d : HE.Cl ℚ) →
-  (∀ g, g ∈ W ↔ g δ = δ) → SmallPrimeHypotheses S₂ W
-
-def M4 : Prop := ∀ (d a b : ℤ) (δ η : HE.Cl ℚ) (W : Subgroup (HE.GK ℚ)), D4 d a b →
-  δ ^ 2 = (d : HE.Cl ℚ) → η ^ 2 = (a : HE.Cl ℚ) + (b : HE.Cl ℚ) * δ → (∀ g, g ∈ W ↔ g η = η) →
-    SmallPrimeHypotheses S₂ W
-
-def QuadraticParametersInfinite : Prop := D2 31 ∧ D2 (-71) ∧ D3 (-26) ∧ D4 31 25 6 ∧ {d | D2 d ∧ 0 < d}.Infinite ∧
-  {d | D2 d ∧ d < 0}.Infinite
-
-def RationalAndQuadraticFieldCases : Prop := R3 S₂ ⊤ ∧
-  (∀ (d : ℤ) (δ : HE.Cl ℚ) (W : Subgroup (HE.GK ℚ)), D2 d ∨ D3 d → δ ^ 2 = (d : HE.Cl ℚ) →
-    (∀ g, g ∈ W ↔ g δ = δ) → R3 S₂ W) ∧
-  ∀ (d a b : ℤ) (δ η : HE.Cl ℚ) (W : Subgroup (HE.GK ℚ)), D4 d a b →
-    δ ^ 2 = (d : HE.Cl ℚ) → η ^ 2 = (a : HE.Cl ℚ) + (b : HE.Cl ℚ) * δ → (∀ g, g ∈ W ↔ g η = η) →
-      R3 S₂ W
 
 end UnramifiedTowerFamily
 end G

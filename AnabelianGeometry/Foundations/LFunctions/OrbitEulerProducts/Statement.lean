@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.RepresentationTheory.EigenvalueFunctions.EulerProductPart02
+import AnabelianGeometry.Foundations.Statements.MarkedCurves.GroupRingFunctions
 import AnabelianGeometry.Foundations.LFunctions.EulerProducts.Defs
 
 noncomputable section

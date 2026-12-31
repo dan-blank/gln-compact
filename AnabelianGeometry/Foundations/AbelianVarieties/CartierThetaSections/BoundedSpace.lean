@@ -22,14 +22,6 @@ def Bd : Prop :=
       ∃ N : Submodule (k0 K k Ω) (S.X → Ω), S.IsAdmissibleFunctionSubspace h (k0 K k Ω) U 1 N ∧ Module.Finite (k0 K k Ω) N ∧
         Module.finrank (k0 K k Ω) N ≤ Module.finrank Ω (U a D) * (S.m ^ 2 + c) ^ h
 
-theorem sa_of_bd (hB : Bd) : TensorSubspaceSecondProperty := by
-  intro p K k Ω _ _ _ _ _ _ _ hp hU h T hT C₁ C₂ h1 h2 Δ₁ Δ₂ π₁ π₂ hM1 hM2 U hG
-  obtain ⟨c, hc⟩ := hB p K k Ω hp hU h T hT C₁ C₂ h1 h2 Δ₁ Δ₂ π₁ π₂ hM1 hM2 U hG
-  refine ⟨c, fun S e1 e2 e3 e4 hS hm a D ha hK => ?_⟩
-  obtain ⟨N, hN, hf, hb⟩ := hc S e1 e2 e3 e4 hS hm a D ha hK
-  have hle : S.NN h (k0 K k Ω) U 1 ≤ N := sInf_le hN
-  exact (Submodule.finrank_mono hle).trans hb
-
 end BoundedSpace₂
 
 end PadicSections.G.Mv

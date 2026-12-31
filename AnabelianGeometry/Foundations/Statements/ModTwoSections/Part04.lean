@@ -1,10 +1,7 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Statements.ModTwoSections.Part02
 import AnabelianGeometry.Foundations.Statements.ModTwoSections.TwoLetterWords
-import AnabelianGeometry.Foundations.FundamentalGroups.TripodGroup.CuspGenerators
-import AnabelianGeometry.Foundations.Statements.PointsAtInertPlaces.FinitelyManySections
 import AnabelianGeometry.Foundations.GaloisRepresentations.OuterAction.DescentToRationals
-import AnabelianGeometry.Foundations.Statements.Sections.PointedIsomorphism
 
 noncomputable section
 
@@ -43,20 +40,6 @@ def ModTwoSectionPairCondition {K : Type} [Field K] {W : Subgroup (HE.GK K)} (s 
 def T3 : Prop := ForNumberFieldSections fun _K _ _ S W W₀ _ι₀ s =>
   KeepsResiduePointAtDegreeOne 2 W S s → ∀ s₁, ModTwoSectionPairCondition s s₁ → IsSectionInertiaCommuting 2 W S s₁ ∧ KeepsResiduePointAtDegreeOne 2 W S s₁ ∧ (SectionExtends S W₀ s₁ → SectionExtends S W₀ s)
 
-def SubgroupSectionAuxiliary : Prop := ∀ (K : Type) [Field K] [NumberField K] (S : Set (ValuationSubring K)), S.Finite → ContainsPlacesOverPrime 2 S →
-  ∀ W : Subgroup (HE.GK K), IsOpen (W : Set (HE.GK K)) → ∀ ss : ℕ → (W →* TripodPairGroup K 2), (∀ i, IsSectionInertiaCommuting 2 W S (ss i)) →
-    (∀ i, KeepsResiduePointAtDegreeOne 2 W S (ss i)) → ∃ i j, i ≠ j ∧ IsConjugateSectionByKernel (ss i) (ss j)
-
-def ModTwoSubgroupSectionStatement : Prop := ∀ (K : Type) [Field K] [NumberField K] (S : Set (ValuationSubring K)) (W : Subgroup (HE.GK K))
-  (s : W →* TripodPairGroup K 2), S.Finite → ContainsPlacesOverPrime 2 S → IsOpen (W : Set (HE.GK K)) → IsSectionInertiaCommuting 2 W S s →
-  ∀ (H : Subgroup (HE.GK K)) (X : Set (HE.Cl K)), IsOpen (H : Set (HE.GK K)) → H ≤ W → X.Finite →
-    (∀ (p : ℕ) (g : W) (u : ValuationSubring (HE.Cl K)), p.Prime → Off S u → g.1 ∈ H → HE.Fr p g.1 u 1 →
-      ∃ x ∈ X, ∃ V : ValuationSubring (TM K 2), LiesOverResiduePoint 2 u V x ∧ PreservesValuationSubring (s g) V) → SectionFixesPointValuation s
-
-def OddPlacePointProperty : Prop := ∀ (p : ℕ) (e : TripodPairGroup ℚ 2) (u : ValuationSubring (HE.Cl ℚ)) (V : ValuationSubring (TM ℚ 2))
-  (x : HE.Cl ℚ), p.Prime → IsOddPlace u → HE.Fr p (Tpi ℚ 2 e) u 1 → LiesOverResiduePoint 2 u V x → PreservesValuationSubring (e * e) V →
-    ∃ (V' : ValuationSubring (TM ℚ 2)) (x' : HE.Cl ℚ), LiesOverResiduePoint 2 u V' x' ∧ PreservesValuationSubring e V'
-
 def gp (i : HE.Cl ℚ) (k : Fin 12) : HE.Cl ℚ := ((pl.getD k (0, 0)).1 : HE.Cl ℚ) + ((pl.getD k (0, 0)).2 : HE.Cl ℚ) * i
 
 def X1 : Prop := HoldsOverGaussianField fun i W₀ => ∀ (δ : HE.Cl ℚ) (W : Subgroup (HE.GK ℚ)),
@@ -79,26 +62,6 @@ def X2φ (k : Fin 12) : Multiplicative (Fin 13 → Z2) :=
 def X2 : Prop :=
   letI : TopologicalSpace (Multiplicative (Fin 13 → Z2)) := ⊥
   ModTwoCharacterCriterion (∅ : Set (Multiplicative (Fin 13 → Z2))) X2n X2φ
-
-def ModTwoTwistFirstImplication : Prop := C1 → P0 → P1 → T0
-
-def ModTwoTwistSecondImplication : Prop := F0 → TripodGeneratorsExist → TripodKernelFreeProL → CuspPlaceStabilisers → T1
-
-def ModTwoTwistThirdImplication : Prop := T0 → T2
-
-def SquareRootSectionPropertyOfParts : Prop := TwoGeneratorFiltrationProposition → T0 → T1 → T2 → SquareRootSectionProperty
-
-def ModTwoTwistFourthImplication : Prop := StepResiduePointsAllPrimes → StepDescentConclusionAllPrimes → StepFinitenessAllPrimes → T0 → T2 → T3
-
-def ModTwoSectionMainImplication : Prop := StepEmbeddingExistsAllPrimes → StepResiduePointsAllPrimes → ResiduePointUniqueAllPrimes → SubgroupSectionAuxiliary → ModTwoSubgroupSectionStatement → T3 → SquareRootSectionProperty → DK
-
-def ModTwoSpecialisationImplication : Prop := TowerIsoOfFixedPlaces → ExistsSpecialisationIsomorphism → PointLiftsConjugate → T0 → OddPlacePointProperty
-
-def ModTwoSectionConclusionReduction : Prop := Q1 → GaussianSectionsFixTowerPoint → OddPlacePointProperty → DK → ModTwoSectionConclusion
-
-def ModTwoSectionFinalImplication₂ : Prop := Q1 → TwoPowerCocycleStatement → X1
-
-def ModTwoSectionFinalImplication : Prop := Q1 → X1 → X2 → ModTwoSectionConclusion → QuadraticExtensionSectionProposition
 
 end ModTwoSections
 end G

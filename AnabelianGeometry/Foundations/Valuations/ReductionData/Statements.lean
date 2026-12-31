@@ -1,20 +1,10 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Valuations.GaussValuation.ReductionStatements
+import AnabelianGeometry.Foundations.Valuations.GaussValuation.ReductionDefs
 
 noncomputable section
 
 namespace PadicSections
 namespace G
-
-def GaussExtensionsIncomparable : Prop :=
-  ∀ (k₁ L : Type) [Field k₁] [Field L] [Algebra k₁ L] (p : ℕ) (O : ValuationSubring k₁) (z : L),
-    GrdSet (k₁ := k₁) p z → ∀ W W' : ValuationSubring L, GrdGauss O z W → GrdGauss O z W' →
-      W ≤ W' → W = W'
-
-def ValuationRingsChineseRemainder : Prop :=
-  ∀ (L : Type) [Field L] (ι : Type) [Fintype ι] [DecidableEq ι] (W : ι → ValuationSubring L),
-    (∀ i j, W i ≤ W j → i = j) → ∀ (i : ι) (y : L), y ∈ W i →
-      ∃ b : L, (∀ j, b ∈ W j) ∧ (W i).valuation (b - y) < 1 ∧ ∀ j, j ≠ i → (W j).valuation b < 1
 
 def GaussFundamentalInequality : Prop :=
   ∀ (k₁ L : Type) [Field k₁] [Field L] [Algebra k₁ L] (p : ℕ) (O : ValuationSubring k₁) (z : L),

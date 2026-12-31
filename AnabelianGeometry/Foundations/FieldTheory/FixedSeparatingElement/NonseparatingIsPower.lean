@@ -10,11 +10,6 @@ namespace RootSubfieldMembership
 
 open Polynomial IntermediateField
 
-theorem mem_adjoin_of_mem_adjoin_union {k L : Type} [Field k] [Field L] [Algebra k L] (N : IntermediateField k L) (S : Set L)
-    (y : L) (hy : y ∈ IntermediateField.adjoin k ((N : Set L) ∪ S)) : y ∈ IntermediateField.adjoin N S := by
-  rw [← restrictScalars_adjoin] at hy
-  exact hy
-
 theorem mem_of_mem_adjoin_of_le_of_subset {k L : Type} [Field k] [Field L] [Algebra k L] (N : IntermediateField k L) (S : Set L)
     (M : IntermediateField k L) (h1 : N ≤ M) (h2 : S ⊆ M) (y : L) (hy : y ∈ IntermediateField.adjoin N S) :
     y ∈ M := by

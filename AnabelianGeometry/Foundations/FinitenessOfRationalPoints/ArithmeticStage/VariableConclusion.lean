@@ -1,6 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.ArithmeticStage.Statement
-import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.PadicAnalysis.StrassmannWronskianStatements
+import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.MainTheorem.FunctionFieldStatement
+import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.LimitSections.UnramifiedLimit
 
 
 open Matrix
@@ -27,10 +27,6 @@ def ArithShape (Kc : ∀ (p : ℕ) [Fact p.Prime] (g : ℕ) (Fg : Type) [Group F
       (∀ σ ∈ InertiaElementsOver₂ k {q | q ∉ S}, c₀ σ = 1 ∧ α' σ = 1) →
       Kc p g Fg x k α'
 
-theorem arithStage_of_shape
-    (h : ArithShape fun p _ g Fg _ _ x k _ α' => PureGroupHypothesis p g Fg x (AbsGaloisGroup k) α') : ArithStage :=
-  h
-
 theorem ArithShape.mono
     {Kc₁ Kc₂ : ∀ (p : ℕ) [Fact p.Prime] (g : ℕ) (Fg : Type) [Group Fg] [TopologicalSpace Fg],
       (Fin g × Bool → Fg) → ∀ (k : Type) [Field k], (AbsGaloisGroup k →* MulAut Fg) → Prop}
@@ -43,25 +39,6 @@ theorem ArithShape.mono
   exact ⟨p, inferInstance, hp, g, hg4, k, inferInstance, inferInstance, S, hS, Fg, inferInstance,
     inferInstance, inferInstance, x, hx, α, hα, Y, pt, hpt, c, hc, hU, hC, hSp, hK,
     fun c₀ α' φ h1 h2 h3 h4 h5 => hm p g Fg x k α' (hL c₀ α' φ h1 h2 h3 h4 h5)⟩
-
-def LimitActionModuleData (p : ℕ) [Fact p.Prime] (g : ℕ) (Fg : Type) [Group Fg] [TopologicalSpace Fg]
-    (x : Fin g × Bool → Fg) (k : Type) [Field k] (α' : AbsGaloisGroup k →* MulAut Fg) : Prop :=
-  ∃ (ab : Fg → (Fin g × Bool → ℤ_[p]))
-    (ρ : AbsGaloisGroup k →* Matrix (Fin g × Bool) (Fin g × Bool) ℤ_[p]),
-    Continuous ab ∧ (∀ a b, ab (a * b) = ab a + ab b) ∧ (∀ i, ab (x i) = Pi.single i 1) ∧
-    (∀ γ f, ab (α' γ f) = ρ γ *ᵥ ab f) ∧
-  ∃ Wl : Submodule ℤ_[p] (Fin g × Bool → ℤ_[p]), (∀ u ∈ Wl, IsInnerAtSecondStep α' ab u) ∧
-    (∃ u : Fin 3 → (Fin g × Bool → ℤ_[p]), (∀ k, u k ∈ Wl) ∧ LinearIndependent ℤ_[p] u) ∧
-  ∃ (h : Fin 2 → AbsGaloisGroup k) (A : Fin 2 → Matrix (Fin g × Bool) (Fin g × Bool) ℤ_[p]),
-    (∀ k, IsFirstOrderLogarithm ρ (h k) (A k)) ∧
-    (∃ c : ℤ_[p], c ≠ 0 ∧ ∀ u ∈ Wl, A 0 *ᵥ u = c • u) ∧
-    (∃ u ∈ Wl, LinearIndependent ℤ_[p] ![A 0 *ᵥ u, A 1 *ᵥ u])
-
-theorem arithStage_of_limitActionModuleData (h84 : InnerModuleRankThreePencil) (h : ArithShape LimitActionModuleData) : ArithStage := by
-  apply arithStage_of_shape
-  refine ArithShape.mono (fun p _ g Fg _ _ x k _ α' hK => ?_) h
-  obtain ⟨ab, ρ, h1, h2, h3, h4, Wl, h5, h6, hh, A, h7, h8, h9⟩ := hK
-  exact h84 p g Fg x (AbsGaloisGroup k) α' ab ρ h1 h2 h3 h4 Wl h5 h6 hh A h7 h8 h9
 
 end B
 end PadicSections

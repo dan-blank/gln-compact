@@ -42,14 +42,6 @@ theorem tilt_charP (D : HilbertFormsHodgeTate.BmaxPeriodRing O sh k ϖ q R) : Ch
     simpa using this
   exact (CharP.charP_iff_prime_eq_zero (Fact.out : l.Prime)).2 h
 
-theorem norm_sharp_neg₄ (x : B) : ‖sh (-x)‖ = ‖sh x‖ := by
-  have h1 : ‖sh (-1)‖ = 1 := by
-    have h2 : ‖sh (-1)‖ ^ 2 = 1 := by
-      rw [← norm_pow, ← map_pow]; simp
-    have h3 : 0 ≤ ‖sh (-1)‖ := norm_nonneg _
-    nlinarith [sq_nonneg (‖sh (-1)‖ - 1), sq_nonneg (‖sh (-1)‖ + 1)]
-  rw [neg_eq_neg_one_mul, map_mul, norm_mul, h1, one_mul]
-
 theorem norm_sharp_add_le_max_of_mem (D : HilbertFormsHodgeTate.BmaxPeriodRing O sh k ϖ q R) (x y : B) (hx : x ∈ O) (hy : y ∈ O) :
     ‖sh (x + y)‖ ≤ max ‖sh x‖ ‖sh y‖ := by
   obtain ⟨θ₀, hT⟩ := D.uf.2.1

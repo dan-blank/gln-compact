@@ -70,13 +70,8 @@ def HasScalarSign (A : PruferGroup l →+ PruferGroup l) (ep : ℤ) : Prop := �
   (ep = -1 → 0 ≤ p) ∧ (ep = 1 → p < 0)
 def Good (A B : PruferGroup l →+ PruferGroup l) (ep : ℤ) : Prop :=
   (A ≠ 0 ∧ B ≠ 0 ∧ A ≠ B) ∨ (B = 0 ∧ HasScalarSign A ep) ∨ (A = 0 ∧ HasScalarSign B ep)
-def NoV (φ : Au l → PruferNode l 2 → ℂ_[l]) : Prop := ∀ (V : PruferNode l 2 → ℂ_[l]) (K : ℝ), IsOrderOneVanishingOnSimplex E V →
-  (∀ σ, IsIsometryFixingField k σ → ∀ x, ‖φ σ x * σ (V x) - V x‖ ≤ K) → ∀ x, ‖V x‖ ≤ K
 def NoB (φ : Au l → PruferNode l 2 → ℂ_[l]) : Prop := ∀ (V : PruferNode l 2 → ℂ_[l]) (K : ℝ), HasGrowthOrder E 0 V →
   (∀ σ, IsIsometryFixingField k σ → ∀ x, ‖φ σ x * σ (V x) - V x‖ ≤ K) → (∃ x, ‖V x‖ ≤ K) → ∀ x, ‖V x‖ ≤ K
-def HasL (φ : Au l → PruferNode l 2 → ℂ_[l]) : Prop := ∀ (c : Au l → PruferNode l 2 → ℂ_[l]) (V : PruferNode l 2 → ℂ_[l]) (K : ℝ),
-  IsOrderOneVanishingOnSimplex E V → (∀ σ, IsIsometryFixingField k σ → Bd E K (c σ) ∧ ∀ x, 1 < sm x → φ σ x * σ (V x) - V x = c σ x) →
-  ∃ Y, Bd E K Y ∧ ∀ σ, IsIsometryFixingField k σ → ∀ x, φ σ x * σ (Y x) - Y x = c σ x
 def w3 (x : PruferNode l 2) : PruferNode l 3 := ![x 0, x 1, 0]
 def Wall (x : PruferNode l 3) : Prop := x 0 = 0 ∨ x 1 = 0 ∨ x 2 = 0 ∨ x 0 + x 1 + x 2 = 0
 abbrev Fam (l r : ℕ) [Fact l.Prime] := Au l → PruferNode l r → Matrix (Fin 2) (Fin 2) ℂ_[l]
@@ -94,16 +89,6 @@ def Rel (U U' : Fam l 3) : Prop := ∀ σ, IsIsometryFixingField k σ → (∀ x
   (∀ x, (U' σ x).det = (U σ x).det) ∧
   ∃ g, IsIwasawaFunction₂ E g ∧ ∀ x, U' σ x 1 0 - U σ x 1 0 = S E (x 2) ^ 2 * g x
 end J
-def RankTwoModuleWallTheorem : Prop := ∀ (l : ℕ) [Fact l.Prime] (E : PruferCharEmbedding l) (k : FinitePadicSubfield l) (U : Fam l 3) (A B : PruferGroup l →+ PruferGroup l),
-  RankTwoModuleDatum E k U A B → H0 U → (A = B → A = 0) → ∀ x, x 2 = 0 → sm x < 1 → HasPureHodgeTateWeight (fun σ => U σ x) 0
-def TowerFamilyPairTheorem : Prop := ∀ (l : ℕ) [Fact l.Prime] (E : PruferCharEmbedding l) (k : FinitePadicSubfield l) (U U' : Fam l 3) (A B : PruferGroup l →+ PruferGroup l),
-  RankTwoModuleDatum E k U A B → RankTwoModuleDatum E k U' A B → H0 U → H0 U' → (A = B → A = 0) → Rel E k U U' →
-  ∃ X : PruferNode l 3 → Matrix (Fin 2) (Fin 2) ℂ_[l], (∀ i j, IsIwasawaFunction₂ E fun x => X x i j) ∧ (∀ x, (X x).det = 1) ∧
-    (∀ x, Wall x → X x = 1) ∧ ∀ σ, IsIsometryFixingField k σ → ∀ x, X x * U σ x = U' σ x * (X x).map σ
-def PruferNodeCharacterProperty : Prop := ∀ (l : ℕ) [Fact l.Prime] (E : PruferCharEmbedding l) (k : FinitePadicSubfield l) (ψ : Au l → PruferNode l 2 → ℂ_[l]) (A B : PruferGroup l →+ PruferGroup l),
-  JD E k ψ A B → ∀ (s c j : ℤ) (p : ℕ), s ^ 2 = 1 → c ^ 2 = 1 → p = 0 ∨ (p = 1 ∧ s = -1 ∧ j = 0) →
-    Good A B (-(s * c)) → NoV E k (LL E ψ s c j p)
-def CyclotomicPowerNoEigenfunction : Prop := ∀ (l : ℕ) [Fact l.Prime] (E : PruferCharEmbedding l) (k : FinitePadicSubfield l) (j : ℤ), NoV E k fun σ _ => chi σ ^ j
 def S3 : Prop := ∀ (l : ℕ) [Fact l.Prime] (E : PruferCharEmbedding l) (k : FinitePadicSubfield l) (ψ : Au l → PruferNode l 2 → ℂ_[l]) (A B : PruferGroup l →+ PruferGroup l),
   JD E k ψ A B → ∀ (s c j : ℤ) (p : ℕ), s ^ 3 = s → c ^ 2 = 1 → p = 0 ∨ (p = 1 ∧ s = -1) → NoB E k (LL E ψ s c j p)
 def Ser : Prop := ∀ (l r : ℕ) [Fact l.Prime] (E : PruferCharEmbedding l) (K : ℝ) (V : PruferNode l r → ℂ_[l]),
@@ -111,30 +96,6 @@ def Ser : Prop := ∀ (l r : ℕ) [Fact l.Prime] (E : PruferCharEmbedding l) (K 
   (IsIwasawaFunction₂ E V ↔ ∃ a : (Fin r → ℕ) → ℤ_[l], ∀ x, HasSum (fun d => zc (a d) * ∏ j, S E (x j) ^ d j) (V x))
 def Un : Prop := ∀ (l r : ℕ) [Fact l.Prime] (E : PruferCharEmbedding l) (K ζ : ℝ) (V : PruferNode l r → ℂ_[l]) (x₀ : PruferNode l r), 0 < ζ →
   HasGrowthOrder E 0 V → (∀ u, sm u < ζ → ‖V (x₀ + u)‖ ≤ K) → Bd E K V
-def OrderOneExtensionEstimate : Prop := ∀ (l : ℕ) [Fact l.Prime] (E : PruferCharEmbedding l) (V : PruferNode l 2 → ℂ_[l]) (K η : ℝ) (θ : PruferGroup l) (a b : ℕ), IsOrderOneVanishingOnSimplex E V →
-  (∀ x, ‖V x‖ ≤ K) → θ ≠ 0 → l ^ a • θ = 0 → a ≤ b → η < ∑ i ∈ Finset.Icc a b, ((l : ℝ) ^ i)⁻¹ →
-  ∃ β, Bd E K β ∧ ∀ u : PruferNode l 2, sm u < ((l : ℝ) ^ b)⁻¹ → ‖V (![θ, -θ] + u) - β (![θ, -θ] + u)‖ ≤ K * (l : ℝ) ^ (-η)
-def LemS : Prop := ∀ (l : ℕ) [Fact l.Prime] (E : PruferCharEmbedding l) (f : PruferNode l 3 → ℂ_[l]), HasGrowthOrder E 1 f →
-  (∀ x, x 2 ≠ 0 → sm x < 1 ∨ 2 ≤ sm x → f x = 0) → HasGrowthOrder E 1 fun x : PruferNode l 2 => if sm x < 1 then f (w3 x) else 0
-def OrderOfTruncation : Prop := ∀ (l : ℕ) [Fact l.Prime] (E : PruferCharEmbedding l) (β : PruferNode l 2 → ℂ_[l]), HasGrowthOrder E 0 β →
-  (HasGrowthOrder E 1 fun x => if sm x < 1 then β x else 0) ∧ (β 0 = 0 → IsOrderOneVanishingOnSimplex E fun x => if 1 < sm x then β x else 0)
-def NodeFunctionRingRules : Prop := ∀ (l r : ℕ) [Fact l.Prime] (E : PruferCharEmbedding l),
-  (∀ m K K' (V W : PruferNode l r → ℂ_[l]), Lam E m K V → Lam E m K' W → Lam E m (max K K') (V - W) ∧ Lam E m (K * K') (V * W)) ∧
-  (∀ V W : PruferNode l r → ℂ_[l], IsIwasawaFunction₂ E V → IsIwasawaFunction₂ E W → IsIwasawaFunction₂ E (V - W) ∧ IsIwasawaFunction₂ E (V * W) ∧ Bd E 1 V) ∧
-  (∀ (r' : ℕ) (a : Fin r → Fin r' → ℤ) (V : PruferNode l r → ℂ_[l]),
-    (∀ m K, Lam E m K V → Lam E m K fun x : PruferNode l r' => V fun i => ∑ j, a i j • x j) ∧
-    (IsIwasawaFunction₂ E V → IsIwasawaFunction₂ E fun x : PruferNode l r' => V fun i => ∑ j, a i j • x j)) ∧
-  (∀ (k : FinitePadicSubfield l) σ (V : PruferNode l r → ℂ_[l]), IsIsometryFixingField k σ →
-    (∀ m K, Lam E m K V → Lam E m K fun x => σ (V x)) ∧ (IsIwasawaFunction₂ E V → IsIwasawaFunction₂ E fun x => σ (V x)) ∧
-    ∀ j, IsIwasawaFunction₂ E fun x : PruferNode l r => dq E σ (x j)) ∧
-  (∀ (V : ℕ → PruferNode l r → ℂ_[l]) W, Filter.Tendsto V Filter.atTop (nhds W) →
-    (∀ m K, (∀ i, Lam E m K (V i)) → Lam E m K W) ∧ ((∀ i, IsIwasawaFunction₂ E (V i)) → IsIwasawaFunction₂ E W)) ∧
-  ∀ V : PruferNode l r → ℂ_[l], Bd E 1 V → ‖V 0‖ = 1 → (∀ x, ‖V x‖ = 1) ∧ Bd E 1 V⁻¹ ∧ (IsIwasawaFunction₂ E V → IsIwasawaFunction₂ E V⁻¹)
-def DivisionByWallFunction : Prop := ∀ (l r : ℕ) [Fact l.Prime] (E : PruferCharEmbedding l) (j : Fin r),
-  (∀ K (V : PruferNode l r → ℂ_[l]), Bd E K V → (∀ x, x j = 0 → V x = 0) →
-    ∃ g, Bd E K g ∧ (IsIwasawaFunction₂ E V → IsIwasawaFunction₂ E g) ∧ ∀ x, V x = S E (x j) * g x) ∧
-  ∀ (x₀ : PruferNode l r) (ε : ℝ), 0 < ε → ∃ (m : ℕ) (δ : ℝ), 0 < δ ∧ ∀ g, Bd E 1 g →
-    (∀ x, l ^ m • x = 0 → ‖S E (x j) * g x‖ ≤ δ) → ‖g x₀‖ ≤ ε
 def AxV : Prop := ∀ (l : ℕ) [Fact l.Prime] (k : FinitePadicSubfield l) (ρ : ℝ), ρ < 1 → ∃ e : ℕ, 0 < e ∧ ∀ y : ℂ_[l], y ≠ 0 →
   (∀ σ, IsIsometryFixingField k σ → ‖σ y - y‖ ≤ ρ * ‖y‖) → ∃ z : ℤ, ‖y‖ = (l : ℝ) ^ ((z : ℝ) / e)
 end PadicSections.G.SectionDatumSenTheory

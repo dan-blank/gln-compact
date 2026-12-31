@@ -24,8 +24,6 @@ def eL : (N8 n → F) →ₗ[F] (Fin 4 → n → F) × (Fin 4 → n → F) where
   map_smul' c x := by
     ext i r <;> simp [eF, Matrix.mulVec_smul]
 
-theorem blockLinearMap_apply (x : N8 n → F) : (eL : (N8 n → F) →ₗ[F] _) x = eF x := rfl
-
 def eInv (z : (Fin 4 → n → F) × (Fin 4 → n → F)) : N8 n → F :=
   ∑ i : Fin 4, ((inc (q i).1 (q i).2 false : Matrix (N8 n) n F) *ᵥ z.1 i +
     (inc (q i).1 (q i).2 true : Matrix (N8 n) n F) *ᵥ z.2 i)
@@ -52,18 +50,5 @@ def BlockProjectionDifference (c : Fin 4 → F) : Matrix n (N8 n) F :=
 theorem blockProjectionDifference_mulVec (c : Fin 4 → F) (y : N8 n → F) :
     (BlockProjectionDifference c : Matrix n (N8 n) F) *ᵥ y = (eF y).1 0 - ∑ a : Fin 4, c a • (eF y).2 a := by
   simp only [BlockProjectionDifference, Matrix.sub_mulVec, Matrix.sum_mulVec, Matrix.smul_mulVec, eF]
-
-theorem range_sup (M : Matrix n (N8 n) F) :
-    (⨆ b : Bool × Bool × Bool, LinearMap.range (M * (inc b.1 b.2.1 b.2.2 : Matrix (N8 n) n F)).mulVecLin) =
-      LinearMap.range M.mulVecLin := by
-  apply le_antisymm
-  · exact iSup_le fun b => by rw [Matrix.mulVecLin_mul]; exact LinearMap.range_comp_le_range _ _
-  · rintro _ ⟨x, rfl⟩
-    rw [Matrix.mulVecLin_apply, ← split8 x]
-    simp only [Matrix.mulVec_sum]
-    refine Submodule.sum_mem _ fun b3 _ => Submodule.sum_mem _ fun b2 _ => Submodule.sum_mem _ fun b1 _ => ?_
-    refine Submodule.mem_iSup_of_mem (b1, b2, b3) ⟨(pr b1 b2 b3 : Matrix n (N8 n) F) *ᵥ x, ?_⟩
-    rw [Matrix.mulVecLin_apply]
-    exact (Matrix.mulVec_mulVec _ _ _).symm
 
 end PadicSections.G.ZarhinTrickSubspace

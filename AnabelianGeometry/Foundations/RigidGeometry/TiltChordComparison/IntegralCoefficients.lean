@@ -52,9 +52,6 @@ theorem tiltSeries_mul {x y : K} (hx : HasIntegralCoefficients C x) (hy : HasInt
     toIntegerSubring_of_mem (Subring.mul_mem _ (hx j i) (hy j (n - i)))]
   rfl
 
-theorem hasIntegralCoefficients_add {x y : K} (hx : HasIntegralCoefficients C x) (hy : HasIntegralCoefficients C y) : HasIntegralCoefficients C (x + y) :=
-  fun j n => by rw [map_add, Pi.add_apply, Pi.add_apply]; exact Subring.add_mem _ (hx j n) (hy j n)
-
 theorem hasIntegralCoefficients_sub {x y : K} (hx : HasIntegralCoefficients C x) (hy : HasIntegralCoefficients C y) : HasIntegralCoefficients C (x - y) :=
   fun j n => by rw [map_sub, Pi.sub_apply, Pi.sub_apply]; exact Subring.sub_mem _ (hx j n) (hy j n)
 

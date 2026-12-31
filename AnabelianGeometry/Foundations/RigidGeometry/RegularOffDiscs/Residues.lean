@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.RigidGeometry.RegularOffDiscs.ResidueInUniformizer
+import AnabelianGeometry.Foundations.RigidGeometry.RegularOffDiscs.ResidueReduction
 import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.Main02
 import AnabelianGeometry.Foundations.Curves.Curves.Residues.Existence
 import AnabelianGeometry.Foundations.Curves.Curves.Residues.LaurentExpansion

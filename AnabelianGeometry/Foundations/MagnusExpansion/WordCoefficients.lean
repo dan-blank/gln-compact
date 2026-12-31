@@ -122,8 +122,6 @@ theorem Filt_mul {L L' : ℕ} {d c : FreeAlgebra ℤ X} (hd : Filt L d) (hc : Fi
     rw [h, List.length_append] at hv; omega
   · simp
 
-theorem hasCoeffWeightGe_zero_level (p w : ℕ) (c : FreeAlgebra ℤ X) : HasCoeffWeightGe p w 0 c := fun e => by simp
-
 theorem hasCoeffWeightGe_mono {p w m m' : ℕ} {c : FreeAlgebra ℤ X} (h : HasCoeffWeightGe p w m c) (hm : m' ≤ m) :
     HasCoeffWeightGe p w m' c := fun e => (pow_dvd_pow _ (by omega)).trans (h e)
 
@@ -136,12 +134,6 @@ theorem hasCoeffWeightGe_smul {p w m : ℕ} (r : ℤ) {c : FreeAlgebra ℤ X} (h
 theorem hasCoeffWeightGe_sum {p w m : ℕ} {ι : Type} (s : Finset ι) (f : ι → FreeAlgebra ℤ X)
     (h : ∀ i ∈ s, HasCoeffWeightGe p w m (f i)) : HasCoeffWeightGe p w m (∑ i ∈ s, f i) := fun e => by
   rw [wordCoeff_sum₃]; exact Finset.dvd_sum fun i hi => h i hi e
-
-theorem hasCoeffWeightGe_pow_smul {p w m : ℕ} (k : ℕ) {c : FreeAlgebra ℤ X} (hc : HasCoeffWeightGe p w m c) :
-    HasCoeffWeightGe p w (m + k) (((p : ℤ) ^ k) • c) := fun e => by
-  rw [wordCoeff_smul₄]
-  refine (pow_dvd_pow _ (show m + k - w * e.length ≤ k + (m - w * e.length) by omega)).trans ?_
-  rw [pow_add]; exact mul_dvd_mul_left _ (hc e)
 
 theorem hasCoeffWeightGe_smul_of_filt {p w j L : ℕ} {r : ℤ} (hr : (p : ℤ) ^ j ∣ r) {d : FreeAlgebra ℤ X}
     (hd : Filt L d) : HasCoeffWeightGe p w (j + w * L) (r • d) := fun v => by
@@ -167,29 +159,6 @@ theorem hasCoeffWeightGe_mul_of_filt {p w m L : ℕ} {d c : FreeAlgebra ℤ X} (
     have : w * L ≤ w * a.toList.length := Nat.mul_le_mul_left _ h1
     rw [h, List.length_append, Nat.mul_add]; omega
   · simp
-
-theorem wordCoeff_one₂ (v : List X) : wordCoeff (1 : FreeAlgebra ℤ X) v = if v = [] then 1 else 0 := by
-  rw [← freeAlgebraWord_nil, wordCoeff_freeAlgebraWord]
-
-theorem wordCoeff_iota_mul_nil (a : X) (c : FreeAlgebra ℤ X) :
-    wordCoeff (FreeAlgebra.ι ℤ a * c) [] = 0 := by
-  conv_lhs => rw [decomp c]
-  rw [Finset.mul_sum, wordCoeff_sum₃]
-  refine Finset.sum_eq_zero fun m _ => ?_
-  rw [mul_smul_comm, ← freeAlgebraWord_cons₂, wordCoeff_smul₄, wordCoeff_freeAlgebraWord]; simp
-
-theorem wordCoeff_iota_mul_cons (a b : X) (c : FreeAlgebra ℤ X) (v : List X) :
-    wordCoeff (FreeAlgebra.ι ℤ a * c) (b :: v) = if b = a then wordCoeff c v else 0 := by
-  conv_lhs => rw [decomp c]
-  conv_rhs => rw [decomp c]
-  rw [Finset.mul_sum, wordCoeff_sum₃]
-  split_ifs with h
-  · subst h
-    rw [wordCoeff_sum₃]
-    refine Finset.sum_congr rfl fun m _ => ?_
-    rw [mul_smul_comm, ← freeAlgebraWord_cons₂, wordCoeff_smul₄, wordCoeff_smul₄, wordCoeff_freeAlgebraWord, wordCoeff_freeAlgebraWord]; simp
-  · refine Finset.sum_eq_zero fun m _ => ?_
-    rw [mul_smul_comm, ← freeAlgebraWord_cons₂, wordCoeff_smul₄, wordCoeff_freeAlgebraWord]; simp [h]
 
 end WordCoefficientFiltration
 end MagnusFiltration

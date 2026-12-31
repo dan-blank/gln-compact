@@ -1,5 +1,9 @@
 import Mathlib
-import AnabelianGeometry.Foundations.LFunctions.GeometricTower.RationalityReduction
+import AnabelianGeometry.Foundations.Statements.MarkedCurves.UnitRootPart
+import AnabelianGeometry.Foundations.TraceFormula.CurveTraceFormula.Statement
+import AnabelianGeometry.Foundations.GaloisRepresentations.EigenvalueRatio.Main
+import AnabelianGeometry.Foundations.GaloisRepresentations.EigenvalueRatio.LFunctionRationality
+import AnabelianGeometry.Foundations.LFunctions.EulerProducts.Residue
 
 noncomputable section
 
@@ -11,24 +15,6 @@ open B CurveTraceFormula
 
 variable {k L A : Type} [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A] {l : ℕ}
   {S : Set (HPlace k L)}
-
-theorem powConj_exists {Q : ℕ} {ph : RingAut (twT k L A l S)} (h : twFrob Q ph)
-    (g : towerGaloisGroup₂ k L A l S) : ∃ g', twIsConj ph g g' := by
-  obtain ⟨-, -, h3, -⟩ := h
-  refine ⟨AlgEquiv.ofRingEquiv (f := (ph.symm.trans g.toRingEquiv).trans ph) ?_, fun x => rfl⟩
-  intro a
-  obtain ⟨b, hb⟩ := h3 a
-  simp only [RingEquiv.trans_apply]
-  rw [hb]
-  erw [g.commutes b]
-  rw [← hb]
-  exact ph.apply_symm_apply _
-
-theorem powConj_step {ph : RingAut (twT k L A l S)} (j : ℕ) {g h g' : towerGaloisGroup₂ k L A l S}
-    (hgh : twIsConj ph g h) (hg : twIsConj (ph ^ (j + 1)) g g') : twIsConj (ph ^ j) h g' := by
-  intro x
-  rw [hg x, hgh]
-  rfl
 
 theorem powCoe (ph : RingAut (twT k L A l S)) (j : ℕ) : ⇑(ph ^ j) = (⇑ph)^[j] := by
   induction j with
@@ -78,42 +64,6 @@ theorem powFrob {Q : ℕ} {ph : RingAut (twT k L A l S)} (h : twFrob Q ph) (j : 
     | succ j ih =>
       rw [ih W, h6 (W.comap (ph ^ j).toRingHom), ValuationSubring.comap_comap]
       rfl
-
-theorem frobeniusPowersCompatible_holds : FrobeniusPowersCompatible := by
-  intro k L A _ _ _ _ _ l S O _ n Q ph ρ Φ hF hc j hj
-  refine ⟨powFrob hF j hj, ?_, ?_⟩
-  · clear hj
-    induction j with
-    | zero =>
-      intro g g' hg v
-      have : g' = g := AlgEquiv.ext fun x => (hg x).trans rfl
-      subst this
-      rfl
-    | succ j ih =>
-      intro g g' hg v
-      obtain ⟨h, hh⟩ := powConj_exists hF g
-      rw [pow_succ]
-      show (Φ ^ j) (Φ (ρ g v)) = ρ g' ((Φ ^ j) (Φ v))
-      rw [hc g h hh, ih h g' (powConj_step j hh hg)]
-  · intro T hT
-    clear hj
-    induction j with
-    | zero =>
-      intro z g g' hg
-      have : g' = g := AlgEquiv.ext fun x => (hg x).trans rfl
-      subst this
-      ext v
-      rfl
-    | succ j ih =>
-      intro z g g' hg
-      obtain ⟨h, hh⟩ := powConj_exists hF g
-      rw [pow_succ]
-      show ((T ^ j) (T z)).1 g' = _
-      rw [ih (T z) h g' (powConj_step j hh hg), hT z g h hh]
-      ext v
-      rfl
-
-theorem lFunctionRational_of_semidirect_of_eigenvalues (hBr : GeometricTowerSemidirectMap) (hLA : CocycleOperatorEigenvalues) : EigenvalueRatioUnit.LFunctionRationalOfTraceFormula := lFunctionRationalOfTraceFormula_of_powers hBr hLA frobeniusPowersCompatible_holds
 
 end FrobeniusPowerCocycle
 end G

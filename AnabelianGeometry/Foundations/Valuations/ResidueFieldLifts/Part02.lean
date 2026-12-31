@@ -9,9 +9,6 @@ section
 variable {l : ℕ} [Fact l.Prime] {Ω κ F : Type} [Field Ω] [Field κ] [Field F] [Algebra Ω F]
   {b : ConstantFieldWithResidueMap l Ω κ} (M : GaussModel b F) (i : Fin M.n)
 
-theorem valuation_algebraMap_integer_le_one (c : b.O) : (M.V i).valuation (algebraMap Ω F c) ≤ 1 :=
-  ((M.V i).valuation_le_one_iff _).2 ((algebraMap_mem_valuationRing_iff M i).2 c.2)
-
 theorem reduction_mul_aeval_eq_aeval {a : F} (ha : a ∈ M.V i) {P Q : Polynomial b.O}
     (h : a * (PolynomialEvalValuationRing M i Q : F) = PolynomialEvalValuationRing M i P) :
     M.red i a * aeval (M.red i M.t) (Q.map b.r) = aeval (M.red i M.t) (P.map b.r) := by
@@ -69,14 +66,6 @@ theorem valuation_prime_lt_one₂ (hc : CharP κ l) : (M.V i).valuation ((l : �
   have h := (residueMap_eq_zero_iff₃ M i (ConstToValuationRing M i (l : b.O))).1 (by
     rw [residueMap_const, map_natCast, CharP.cast_eq_zero, map_zero])
   simpa [constToValuationRing_coe] using h
-
-theorem valuation_le_of_mem_span_prime {c : b.O} (h : c ∈ Ideal.span {(l : b.O)}) :
-    (M.V i).valuation (algebraMap Ω F c) ≤ (M.V i).valuation ((l : ℕ) : F) := by
-  obtain ⟨o, rfl⟩ := Ideal.mem_span_singleton'.1 h
-  have : algebraMap Ω F ((o * (l : b.O) : b.O) : Ω) = algebraMap Ω F o * ((l : ℕ) : F) := by
-    simp
-  rw [this, map_mul]
-  exact mul_le_of_le_one_left' (valuation_algebraMap_integer_le_one M i o)
 
 end
 end PadicSections.G.LocalCurveModels

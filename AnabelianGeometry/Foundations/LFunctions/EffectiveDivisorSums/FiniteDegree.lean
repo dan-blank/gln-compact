@@ -1,4 +1,4 @@
-import AnabelianGeometry.Foundations.LFunctions.EffectiveDivisorSums.NewtonStatement
+import Mathlib
 
 noncomputable section
 

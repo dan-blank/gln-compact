@@ -1,5 +1,4 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Families.CurveModels.ProperCaseStatement
 import AnabelianGeometry.Foundations.Families.CurveModels.PositiveGenusReduction
 
 noncomputable section
@@ -47,33 +46,6 @@ def PrimitiveCompatibleInvariantProperCase {p l : ℕ} {K : Type} [Field K] {E :
         (twStab W).map alp.toMulEquiv.toMonoidHom = twStab W' →
         ∀ sp, FrattiniFrame.IsCanonicalGeneratorAtLevel l b (ze b s) W sp ↔ FrattiniFrame.IsCanonicalGeneratorAtLevel l b (ze b s') W' (alp sp)
 
-def CurveFamilyProperCase : Prop := ∀ (p l g : ℕ) (ka K : Type) [Field ka] [Finite ka] [CharP ka p] [Field K] [Algebra ka K]
-    (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
-    [TotallyDisconnectedSpace E] (π : E →* HE.GK K) (c : Fin 0 → π.ker) (S₀ : Set (ValuationSubring K))
-    (PL : Set (ValuationSubring (HE.Cl K))), AllGeneraHypotheses p l 0 g π c PL ka S₀ →
-    ∃ (C : CurveFamilyAnyGenus p l 0 K π) (Gla : ℕ → ℕ → Subgroup (HE.GK K))
-      (ze : ℕ → ValuationSubring (HE.Cl K) → kF (K := K) p), C.g = g ∧ IsCurveFamily p l 0 π c PL C Gla ze ∧ PrimitiveCompatibleInvariantProperCase C PL ze
-
-def ExponentCalculusProperCase : Prop := WeilSchmidtFrobenius → ∀ (p l g : ℕ) (ka K : Type) [Field ka] [Finite ka] [CharP ka p] [Field K] [Algebra ka K]
-    (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
-    [TotallyDisconnectedSpace E] (π : E →* HE.GK K) (c : Fin 0 → π.ker) (S₀ : Set (ValuationSubring K))
-    (PL : Set (ValuationSubring (HE.Cl K))), AllGeneraHypotheses p l 0 g π c PL ka S₀ →
-    ∀ (C : CurveFamilyAnyGenus p l 0 K π) (Gla : ℕ → ℕ → Subgroup (HE.GK K))
-      (ze : ℕ → ValuationSubring (HE.Cl K) → kF (K := K) p), C.g = g → IsCurveFamily p l 0 π c PL C Gla ze → PrimitiveCompatibleInvariantProperCase C PL ze →
-    ∀ (_ : Fact l.Prime) (PP : ValuationSubring Qb), PP.valuation (p : Qb) < 1 →
-      FamilyCalculus p l 0 PP C PL Gla ze (smG C PL Gla ze) 1
-
-def ProperCaseDatumExists : Prop := UnitRootPart → GreenBrauerCharacters.Green → ∀ (p l g : ℕ) (ka K : Type) [Field ka] [Finite ka] [CharP ka p] [Field K] [Algebra ka K]
-    (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
-    [TotallyDisconnectedSpace E] (π : E →* HE.GK K) (c : Fin 0 → π.ker) (S₀ : Set (ValuationSubring K))
-    (PL : Set (ValuationSubring (HE.Cl K))), AllGeneraHypotheses p l 0 g π c PL ka S₀ →
-    ∀ (C : CurveFamilyAnyGenus p l 0 K π) (Gla : ℕ → ℕ → Subgroup (HE.GK K))
-      (ze : ℕ → ValuationSubring (HE.Cl K) → kF (K := K) p), C.g = g → IsCurveFamily p l 0 π c PL C Gla ze → PrimitiveCompatibleInvariantProperCase C PL ze →
-    (∀ (_ : Fact l.Prime) (PP : ValuationSubring Qb), PP.valuation (p : Qb) < 1 →
-      FamilyCalculus p l 0 PP C PL Gla ze (smG C PL Gla ze) 1) →
-    ∃ m₀, ∀ m₂, m₀ ≤ m₂ → ∃ D : HE.Datum K, HE.OmAx l D ∧ HE.EvAx p D ∧ IsLinkedDatumAllGenera p l 0 g π c PL D ∧
-      IsShiftedDatumProperCase PL m₂ C Gla ze D
-
 def R0 : Prop := UnitRootPart → GreenBrauerCharacters.Green → ∀ (p l g : ℕ) (ka K : Type) [Field ka] [Finite ka] [CharP ka p] [Field K] [Algebra ka K]
     (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
     [TotallyDisconnectedSpace E] (π : E →* HE.GK K) (c : Fin 0 → π.ker) (S₀ : Set (ValuationSubring K))
@@ -84,23 +56,6 @@ def R0 : Prop := UnitRootPart → GreenBrauerCharacters.Green → ∀ (p l g : �
       FamilyCalculus p l 0 PP C PL Gla ze (smG C PL Gla ze) 1) →
     ∃ m₁, ∀ m₂, m₁ ≤ m₂ → ∀ D : HE.Datum K, HE.OmAx l D → HE.EvAx p D → IsShiftedDatumProperCase PL m₂ C Gla ze D →
       AllElementsConstant p D ∨ (HE.FirstRootCondition p l D ∧ HE.Rii p l D)
-
-theorem curveModelExistenceProperCase_of (hW : WeilSchmidtFrobenius) (hU : UnitRootPart) (hG : GreenBrauerCharacters.Green) (hF : CurveFamilyProperCase) (hC : ExponentCalculusProperCase) (hO : ProperCaseDatumExists) (hR : R0) :
-    CurveModelExistenceProperCase := by
-  intro p l g ka K _ _ _ _ _ E _ _ _ _ _ _ π c S₀ PL hy
-  obtain ⟨C, Gla, ze, hCg, hok, hz⟩ := hF p l g ka K E π c S₀ PL hy
-  have hc := hC hW p l g ka K E π c S₀ PL hy C Gla ze hCg hok hz
-  obtain ⟨m₀, hm₀⟩ := hO hU hG p l g ka K E π c S₀ PL hy C Gla ze hCg hok hz hc
-  obtain ⟨m₁, hm₁⟩ := hR hU hG p l g ka K E π c S₀ PL hy C Gla ze hCg hok hz hc
-  obtain ⟨D, hO', hE, hL, hT⟩ := hm₀ (max m₀ m₁) (le_max_left _ _)
-  have hDP : D.PL = PL := by
-    obtain ⟨I, ⟨hR', -⟩, -, e, hP, -⟩ := hT
-    rw [hP, hR']
-  exact ⟨D, hDP, hO', hE, hL, hm₁ (max m₀ m₁) (le_max_right _ _) D hO' hE hT⟩
-
-theorem lawG0_of (hW : WeilSchmidtFrobenius) (hU : UnitRootPart) (hG : GreenBrauerCharacters.Green) (hN : LocalFieldExtensionStatement) (hH : UnramifiedRankTwoRepExists) (h0 : FiniteFieldElementStatement)
-    (hF : CurveFamilyProperCase) (hC : ExponentCalculusProperCase) (hO : ProperCaseDatumExists) (hR : R0) (hA : AlgebraicCaseAllGenera) (h3 : AlgebraicOfDegreeCondition) (h4 : F4G) : LawG0Core :=
-  lawG0Core_of_curveModelExistenceProperCase hN hH h0 (curveModelExistenceProperCase_of hW hU hG hF hC hO hR) hA h3 h4
 
 end HR
 end G

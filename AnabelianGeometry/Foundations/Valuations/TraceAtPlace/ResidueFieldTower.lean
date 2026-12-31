@@ -67,23 +67,4 @@ theorem residueDegreeOver_eq_deg (A : ValuationSubring F') (hA : ∀ c, algebraM
   haveI := isScalarTower_constants_residueField A hA x hx
   rw [residueDegreeOver, B.HPlace.deg, (PlaceQuotientEquivResidue x).finrank_eq, finrank_eq_finrank_of_algebraMap_surjective (constants_residueField_surjective A hA hres)]
 
-theorem tvKey (A : ValuationSubring F') (hA : ∀ c, algebraMap ka F' c ∈ A)
-    (hres : ∀ y ∈ A, ∃ c' : ka, A.valuation (y - algebraMap ka F' c') < 1)
-    (x x0 : B.HPlace ka K) (hx : x.1.comap (algebraMap F' K) = A)
-    (hx0 : x0.1.comap (algebraMap F' K) = A) [Finite (IsLocalRing.ResidueField x.1)]
-    (f : K) (hf : f ∈ x.1) :
-    residueFieldMapOver₂ A x0.1 hx0 (residueTraceOver A x.1 f) =
-      @algebraMap ka _ _ _ (PlaceResidueAlgebra x0) (residueTraceAtPlace x f) := by
-  letI := constantsResidueAlgebra A hA
-  letI := (residueFieldMapOver₂ A x.1 hx).toAlgebra
-  letI := PlaceResidueAlgebra x
-  haveI := isScalarTower_constants_residueField A hA x hx
-  rw [residueTraceOver, dif_pos hx, residueTraceAtPlace, dif_pos hf, residueOrZero_of_mem x.1 hf]
-  rw [← algebraMap_trace_eq_trace_of_surjective (k := ka) (constants_residueField_surjective A hA hres)]
-  letI := (residueFieldMapOver₂ A x0.1 hx0).toAlgebra
-  letI := PlaceResidueAlgebra x0
-  haveI := isScalarTower_constants_residueField A hA x0 hx0
-  exact (IsScalarTower.algebraMap_apply ka (IsLocalRing.ResidueField A)
-    (IsLocalRing.ResidueField x0.1) _).symm
-
 end

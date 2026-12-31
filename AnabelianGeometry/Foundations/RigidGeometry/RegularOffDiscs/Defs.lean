@@ -15,18 +15,7 @@ def IsEchelonDatum (X : DiscExpansionDatum M k τ r) (Γ : Finset (PolarIndex r)
   (∀ p' ∉ Γ, ∀ p ∉ Γ, po (X.e (fn p)) p' = if p' = p then 1 else 0) ∧
   (∀ p j i, X.e (fn p) j i ∈ IntegerSubring₃ k) ∧ (∀ p j i, ‖X.e (fn p) j i‖ ≤ 1) ∧ ∀ p, HasFinitePolarPart X (fn p)
 end EchelonData
-def EchelonDatumExists : Prop := ∀ (l : ℕ) [Fact l.Prime] (Ω κ F : Type) [Field Ω] [Field κ] [Field F] [Algebra Ω F] (b : ConstantFieldWithResidueMap l Ω κ) (M : GaussModel b F) (k : FinitePadicSubfield l) τ,
-  (∀ w : M.SpecialFibrePlace, M.red w.1 M.t ∉ w.2.1 → M.Gd w) → ∀ r (X : DiscExpansionDatum M k τ r), ∃ Γ fn, IsEchelonDatum X Γ fn
 def ExpansionMultiplicative : Prop := ∀ (l : ℕ) [Fact l.Prime] (Ω κ F : Type) [Field Ω] [Field κ] [Field F] [Algebra Ω F] (b : ConstantFieldWithResidueMap l Ω κ) (M : GaussModel b F) (k : FinitePadicSubfield l) τ,
   (∀ w : M.SpecialFibrePlace, M.red w.1 M.t ∉ w.2.1 → M.Gd w) → ∀ r (X : DiscExpansionDatum M k τ r) a a', HasFinitePolarPart X a → HasFinitePolarPart X a' →
     ∀ j n, X.e (a * a') j n = ∑ᶠ i : ℤ, X.e a j i * X.e a' j (n - i)
-def ResidueSumVanishes : Prop := ∀ (l : ℕ) [Fact l.Prime] (Ω κ F : Type) [Field Ω] [Field κ] [Field F] [Algebra Ω F] (b : ConstantFieldWithResidueMap l Ω κ) (M : GaussModel b F) (k : FinitePadicSubfield l) τ,
-  (∀ w : M.SpecialFibrePlace, M.red w.1 M.t ∉ w.2.1 → M.Gd w) → ∀ r (X : DiscExpansionDatum M k τ r) a a', IsRegularOffDiscs X a → IsRegularOffDiscs X a' → HasFinitePolarPart X a → HasFinitePolarPart X a' →
-    ∑ j, ∑ᶠ i : ℤ, (i : ℂ_[l]) * (X.e a j (-i) * X.e a' j i) = 0
-def EchelonSpanning : Prop := ∀ (l : ℕ) [Fact l.Prime] (Ω κ F : Type) [Field Ω] [Field κ] [Field F] [Algebra Ω F] (b : ConstantFieldWithResidueMap l Ω κ) (M : GaussModel b F) (k : FinitePadicSubfield l) τ,
-  (∀ w : M.SpecialFibrePlace, M.red w.1 M.t ∉ w.2.1 → M.Gd w) → ∀ r (X : DiscExpansionDatum M k τ r) Γ fn, IsEchelonDatum X Γ fn → ∀ a, IsRegularOffDiscs X a →
-    ∀ j n, HasSum (fun p => po (X.e a) p * X.e (fn p) j n) (X.e a j n - if n = 0 then X.e a 0 0 else 0)
-def AlgebraicityOfEchelonSum : Prop := ∀ (l : ℕ) [Fact l.Prime] (Ω κ F : Type) [Field Ω] [Field κ] [Field F] [Algebra Ω F] (b : ConstantFieldWithResidueMap l Ω κ) (M : GaussModel b F) (k : FinitePadicSubfield l) τ,
-  (∀ w : M.SpecialFibrePlace, M.red w.1 M.t ∉ w.2.1 → M.Gd w) → ∀ r (X : DiscExpansionDatum M k τ r) Γ fn, IsEchelonDatum X Γ fn → ∀ a,
-    (∀ j n, HasSum (fun p => po (X.e a) p * X.e (fn p) j n) (X.e a j n - if n = 0 then X.e a 0 0 else 0)) → IsRegularOffDiscs X a
 end PadicSections.G.LocalCurveModels

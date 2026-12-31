@@ -44,10 +44,6 @@ theorem coeff_expansion_discParameter_zpow (X : ModelInDiscsAtInfinity M τ C) (
     rw [laurent_coeff_parameter_inv_mul C.toLr j hi, ih]
     exact if_congr ⟨fun h => by omega, fun h => by omega⟩ rfl rfl
 
-theorem coeff_expansion_algebraMap (X : ModelInDiscsAtInfinity M τ C) (z : Ω) (j : Fin (r + 1)) (n : ℤ) :
-    C.co (X.ex (algebraMap Ω F z)) j n = if n = 0 then b.j z else 0 := by
-  rw [X.xp.1 z]; exact C.cs _ j n
-
 theorem coeff_expansion_factor_eq_pointFactor (X : ModelInDiscsAtInfinity M τ C) (j : Fin (r + 1)) (z : Ω) :
     C.co (X.ex ((X.ta j - algebraMap Ω F z) * (X.ta j)⁻¹)) j = C.co (C.pt j (b.j z)) j := by
   funext n

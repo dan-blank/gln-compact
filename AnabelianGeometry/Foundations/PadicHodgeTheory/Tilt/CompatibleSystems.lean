@@ -40,16 +40,6 @@ theorem eq_of_seq {x y : PreTilt (ball C) l} (h : ∀ n, seq x n = seq y n) : x 
   change PreTilt.coeff n _ = PreTilt.coeff n _
   rw [coeff_ofSeq, coeff_ofSeq, h]
 
-theorem sh_eq_zero {a : TiltField₂ C l} : sh a = 0 ↔ a = 0 := by
-  refine ⟨fun h => ?_, fun h => by rw [h, map_zero]⟩
-  obtain ⟨f, g, hg, rfl⟩ := ex_div a
-  rw [sh_div hg, div_eq_zero_iff] at h
-  rcases h with h | h
-  · by_cases hf : f = 0
-    · rw [hf]; simp
-    · exact absurd h (ut'_ne_zero hf)
-  · exact absurd h (ut'_ne_zero hg)
-
 theorem pow_inj (n : ℕ) {x y : TiltField₂ C l} (h : x ^ l ^ n = y ^ l ^ n) : x = y := by
   induction n generalizing x y with
   | zero => simpa using h

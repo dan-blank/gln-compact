@@ -18,16 +18,6 @@ theorem satisfiesMulTable_map {R R' S : Type*} [CommRing R] [CommRing R'] [CommR
   rw [h.2 i j]
   simp only [Polynomial.eval₂_map]
 
-theorem satisfiesMulTable_comp {R S S' : Type*} [CommRing R] [CommRing S] [CommRing S'] (φ : R →+* S)
-    (h : S →+* S') {m : ℕ} {c : Fin (m + 1) → Fin (m + 1) → Fin (m + 1) → Polynomial R} {x : S}
-    {om : Fin (m + 1) → S} (hr : SatisfiesMulTable φ c x om) :
-    SatisfiesMulTable (h.comp φ) c (h x) (fun i => h (om i)) := by
-  refine ⟨by dsimp only; rw [hr.1, map_one], fun i j => ?_⟩
-  dsimp only
-  rw [← map_mul, hr.2 i j, map_sum]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  rw [map_mul, Polynomial.hom_eval₂]
-
 theorem map_mulTableEval {R S S' : Type*} [CommRing R] [CommRing S] [CommRing S'] (φ : R →+* S)
     (h : S →+* S') {m : ℕ} (x : S) (om : Fin (m + 1) → S) (p : ℕ × Fin (m + 1) →₀ R) :
     h (MulTableEval φ x om p) = MulTableEval (h.comp φ) (h x) (fun i => h (om i)) p := by
@@ -62,46 +52,6 @@ theorem mulTableDegreeCondition_map {R S : Type*} [CommRing R] [CommRing S] [Non
     · rw [Polynomial.natDegree_map_of_leadingCoeff_ne_zero f hne]
       exact he
 
-
-theorem linearIndependent_constantExtension₂ {L FL E F : Type u} [Field L] [Field FL] [Field E] [Field F] [Algebra L FL]
-    [Algebra L E] [Algebra E F] [Algebra FL F] (hext : IsConstantFieldExtension L FL E F) {ι : Type*}
-    {v : ι → FL} (hv : LinearIndependent L v) :
-    LinearIndependent E (fun i => algebraMap FL F (v i)) := by
-  classical
-  rw [linearIndependent_iff_finset_linearIndependent]
-  intro t
-  have hmem : ∀ y : t.image v, ∃ i ∈ t, v i = y := fun y => Finset.mem_image.1 y.2
-  let g : t.image v → ι := fun y => (hmem y).choose
-  have hg : ∀ y, v (g y) = y := fun y => (hmem y).choose_spec.2
-  have hginj : Function.Injective g := fun a b hab => Subtype.ext (by rw [← hg a, ← hg b, hab])
-  have hs0 : LinearIndependent L (fun y : t.image v => (y : FL)) := by
-    have := hv.comp g hginj
-    convert this using 1
-    funext y
-    exact (hg y).symm
-  have hs := hext.2 (t.image v) hs0
-  let e : t → t.image v := fun i => ⟨v i, Finset.mem_image_of_mem v i.2⟩
-  have he : Function.Injective e := fun a b hab =>
-    Subtype.ext (hv.injective (congrArg Subtype.val hab))
-  exact hs.comp e he
-
-theorem adjoin_image_eq_top_constantExtension {L FL E F : Type u} [Field L] [Field FL] [Field E] [Field F] [Algebra L FL]
-    [Algebra L E] [Algebra E F] [Algebra FL F] (hext : IsConstantFieldExtension L FL E F)
-    (hagree : ∀ c : L, algebraMap FL F (algebraMap L FL c) = algebraMap E F (algebraMap L E c))
-    {S : Set FL} (hS : IntermediateField.adjoin L S = ⊤) :
-    IntermediateField.adjoin E (algebraMap FL F '' S) = ⊤ := by
-  let K0 : IntermediateField L FL :=
-    ((IntermediateField.adjoin E (algebraMap FL F '' S)).toSubfield.comap
-      (algebraMap FL F)).toIntermediateField (fun c => by
-        show algebraMap FL F (algebraMap L FL c) ∈ IntermediateField.adjoin E (algebraMap FL F '' S)
-        rw [hagree]
-        exact IntermediateField.algebraMap_mem _ _)
-  have h1 : IntermediateField.adjoin L S ≤ K0 := IntermediateField.adjoin_le_iff.2 (fun y hy =>
-    IntermediateField.subset_adjoin E _ ⟨y, hy, rfl⟩)
-  rw [hS] at h1
-  rw [eq_top_iff, ← hext.1, IntermediateField.adjoin_le_iff]
-  rintro _ ⟨f, rfl⟩
-  exact h1 IntermediateField.mem_top
 
 theorem frac_indep {K : Type*} [Field K] {m : ℕ}
     {c : Fin (m + 1) → Fin (m + 1) → Fin (m + 1) → Polynomial K} [IsDomain (MulTableRing K m c)]

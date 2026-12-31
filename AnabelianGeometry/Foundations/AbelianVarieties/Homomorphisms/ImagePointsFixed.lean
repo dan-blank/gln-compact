@@ -48,8 +48,6 @@ theorem cl_eq_iff {T : ThetaVarietyData K Ω} (X Y : T.M) : cl T X = cl T Y ↔ 
   · intro h; have := T.Λ.neg_mem h; simpa [neg_add_eq_sub, neg_sub] using this
   · intro h; have := T.Λ.neg_mem h; simpa [neg_add_eq_sub, neg_sub] using this
 
-theorem mem_k0 (c : k) : algebraMap k Ω c ∈ k0 K k Ω := ⟨c, rfl⟩
-
 theorem k0_le (E : IntermediateField k Ω) : ∀ c ∈ k0 K k Ω, c ∈ E := by
   rintro _ ⟨x, rfl⟩
   exact E.algebraMap_mem x

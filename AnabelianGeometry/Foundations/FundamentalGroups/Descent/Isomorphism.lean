@@ -22,11 +22,6 @@ private theorem ker_comp {D₁ D₀ D₁' D₀' : Dat Q} {π : D₁.Gp →* D₀
     have : y = x := e.injective hxy
     exact this ▸ hy
 
-private theorem surj_comp {D₁ D₁' D₀' : Dat Q} {π' : D₁'.Gp →* D₀'.Gp}
-    (h' : Function.Surjective π') (e : D₁.Gp ≃* D₁'.Gp) :
-    Function.Surjective (π'.comp e.toMonoidHom) :=
-  h'.comp e.surjective
-
 end IsoDescent
 end G
 end PadicSections

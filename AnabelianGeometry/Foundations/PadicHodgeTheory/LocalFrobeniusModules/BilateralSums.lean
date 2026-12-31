@@ -44,15 +44,6 @@ def Orb (ρ₀ : ℚ) (f : ℕ) (R : ValuedFrobeniusRingDatum p P) (d : ℕ) (b 
 def Bd (ρ₀ C : ℚ) (b : WittFractionField p P) : Prop :=
   IsUnitWithoutZerosBeyondRadius p ι ρ₀ b ∧ b ∈ RadiusValuationAtLeast p ι 0 (-C) ∧ vv ι (dg p b 0) ≤ C ∧ 100 * C ≤ ρ₀
 
-def VMul : Prop := ∀ (p : ℕ) [Fact p.Prime] (κ P : Type) [Field κ] [CharP κ p] [PerfectRing κ p]
-  [Field P] [CharP P p] [PerfectRing P p] (ι : P →+* HahnSeries ℚ κ), IsCompletedPerfection p ι →
-  (∀ ρ₀ ρ : ℚ, 0 < ρ₀ → ρ₀ < ρ → ∀ x ∈ B0 p ι ρ₀, ∀ y ∈ B0 p ι ρ₀, ∀ c c' : ℚ,
-    x * y ∈ RadiusValuationAtLeast p ι ρ (c + c') → x ∈ RadiusValuationAtLeast p ι ρ c ∨ y ∈ RadiusValuationAtLeast p ι ρ c')
-
-def BEx : Prop := ∀ (p : ℕ) [Fact p.Prime] (κ P : Type) [Field κ] [CharP κ p] [PerfectRing κ p]
-  [Field P] [CharP P p] [PerfectRing P p] (ι : P →+* HahnSeries ℚ κ), IsCompletedPerfection p ι →
-  (∀ ρ₀ : ℚ, 0 < ρ₀ → ∃ R : ValuedFrobeniusRingDatum p P, R.IsNormCompletion p ι ρ₀)
-
 def H1 : Prop := ∀ (p : ℕ) [Fact p.Prime] (κ P : Type) [Field κ] [CharP κ p] [PerfectRing κ p]
   [Field P] [CharP P p] [PerfectRing P p] (ι : P →+* HahnSeries ℚ κ), IsCompletedPerfection p ι →
   (∀ (ρ₀ : ℚ) (f : ℕ) (R : ValuedFrobeniusRingDatum p P), 1 ≤ f → R.IsNormCompletion p ι ρ₀ →
@@ -65,14 +56,6 @@ def H1 : Prop := ∀ (p : ℕ) [Fact p.Prime] (κ P : Type) [Field κ] [CharP κ
     ∀ ρ > ρ₀, ∀ s : ℕ → R.B, (∀ i, s i ∈ TwistedFrobeniusEigenvectors p f R d b) →
       (∀ n : ℚ, ∀ᶠ i in Filter.atTop, (n : WithTop ℚ) ≤ R.v ρ (s (i + 1) - s i)) →
       ∃ t ∈ TwistedFrobeniusEigenvectors p f R d b, ConvergesAtAllLargerRadii p ρ₀ R s t))
-
-def J5 : Prop := ∀ (p : ℕ) [Fact p.Prime] (κ P : Type) [Field κ] [CharP κ p] [PerfectRing κ p]
-  [Field P] [CharP P p] [PerfectRing P p] (ι : P →+* HahnSeries ℚ κ), IsCompletedPerfection p ι →
-  (∀ (ρ₀ : ℚ) (f : ℕ) (R : ValuedFrobeniusRingDatum p P), 1 ≤ f → R.IsNormCompletion p ι ρ₀ →
-  (∀ (N : ℤ) (D : ℚ), (∀ s ∈ DeepCompletionElements p ι ρ₀ R N D, ∀ t ∈ DeepCompletionElements p ι ρ₀ R N D, s - t ∈ DeepCompletionElements p ι ρ₀ R N D) ∧
-    (∀ x ∈ B0 p ι ρ₀, R.j x ∈ DeepCompletionElements p ι ρ₀ R N D ↔ x ∈ DeepDigitsBelow p ι N D) ∧
-    ∀ s, ∃ σ ∈ B0 p ι ρ₀, (∀ N' : ℤ, s - R.j σ ∈ DeepCompletionElements p ι ρ₀ R N' D) ∧
-      ∀ r, ∀ e ∈ (ι (dg p σ r)).support, e < D))
 
 def H2 : Prop := ∀ (p : ℕ) [Fact p.Prime] (κ P : Type) [Field κ] [CharP κ p] [PerfectRing κ p]
   [Field P] [CharP P p] [PerfectRing P p] (ι : P →+* HahnSeries ℚ κ), IsCompletedPerfection p ι →

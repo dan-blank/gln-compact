@@ -21,7 +21,6 @@ def CuspidalEigensystemTwoPlaces := AllF fun ka K Om _ _ _ _ _ _ _ _ k => ∀ (s
 def UnipotentGroupFacts := AllF fun ka K _ _ _ _ _ _ _ om ψ k => (∀ n n' : Fam ka K (k + 1), Up n → Up n' → psN om ψ (n * n') = psN om ψ n * psN om ψ n') ∧ (∀ γ ∈ UpperUnitriangularSubgroup₂ (k + 1) K, Up (cst γ : Fam ka K _) ∧ psN om ψ (cst γ) = 1) ∧
   ∀ j, ∃ H : Subgroup (Fam ka K (k + 1)), (∀ n, n ∈ H ↔ IsUnipotentTrivialColumns₃ j n) ∧ (∀ n ∈ H, ∀ u, Up u → u * n * u⁻¹ ∈ H) ∧ ∀ (N : B.HDiv ka K) g, 0 ≤ N → IsAdelicFamily g →
     Finite (DoubleCosetMass.DoubleCosetQuotient₃ ((cG ka (UpperUnitriangularSubgroup₂ (k + 1) K)).subgroupOf H) (((AdelicCongruenceSubgroup (k + 1) N).map (MulAut.conj g).toMonoidHom).subgroupOf H))
-def HoweMeanImplication : Prop := HAv → ChartPointsAndPlaces
 def CuspidalClosureImplication : Prop := FunctionFieldLFunctionRoots.WeilDifferentialExists → ChartPointsAndPlaces → R0 → CuspFormTwistsAndAdjoints → G0 → C0 → CuspidalEigensystemTwoPlaces → CuspidalClosureForAll
 def Orth2Of : Prop := FunctionFieldLFunctionRoots.WeilDifferentialExists → HAv → ChartPointsAndPlaces → R0 → R3 → RankinSelbergZerosPolesLocation → HOrth2
 end PadicSections.G.FunctionFieldLanglands.B2

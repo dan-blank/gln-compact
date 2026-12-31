@@ -1,7 +1,7 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.LimitLayers.LayerStatement
 import AnabelianGeometry.Foundations.FundamentalGroups.LimitLayers.GeneralDefs
-import AnabelianGeometry.Foundations.FundamentalGroups.LimitQuotientMap.Existence
+import AnabelianGeometry.Foundations.FieldTheory.Ultralimit.Closed
+import AnabelianGeometry.Foundations.FundamentalGroups.LimitQuotientMap.RelativeDegree
 import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.DatumAxioms
 
 noncomputable section
@@ -11,29 +11,6 @@ namespace G
 namespace LayerRankPreliminaries
 
 open B LabelledGroupData UltralimitFunctionField
-
-theorem up_char {U : Ultrafilter ℕ} {k : ℕ → Type} [∀ i, Field (k i)] {p : ℕ} (hp : p.Prime)
-    (hc : ∀ i, CharP (k i) p) : ringChar (UP U k) = p := by
-  refine CharP.ringChar_of_prime_eq_zero hp ?_
-  have : ((p : ∀ i, k i)) ∈ eventuallyZeroIdeal U k := by
-    show ∀ᶠ i in (U : Filter ℕ), (p : ∀ i, k i) i = 0
-    exact Filter.Eventually.of_forall fun i => by
-      rw [Pi.natCast_apply]; exact CharP.cast_eq_zero (k i) p
-  rw [← map_natCast (Ideal.Quotient.mk (eventuallyZeroIdeal U k)) p]
-  exact Ideal.Quotient.eq_zero_iff_mem.2 this
-
-theorem ae_const {U : Ultrafilter ℕ} (f : ℕ → ℕ) (B : ℕ) (h : ∀ᶠ i in (U : Filter ℕ), f i ≤ B) :
-    ∃ c, ∀ᶠ i in (U : Filter ℕ), f i = c := by
-  have h1 : (⋃ c ∈ (Set.Iic B), {i | f i = c}) ∈ U := by
-    refine Filter.mem_of_superset h fun i hi => ?_
-    exact Set.mem_biUnion (x := f i) (Set.mem_Iic.2 hi) rfl
-  obtain ⟨c, -, hc⟩ := (Ultrafilter.finite_biUnion_mem_iff (Set.finite_Iic B)).1 h1
-  exact ⟨c, hc⟩
-
-theorem isOpen_frattini_of_finite_quotient {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] (l m : ℕ)
-    (hf : Finite (G ⧸ FrattiniFrame.frattiniSeries₂ G l m)) : IsOpen (FrattiniFrame.frattiniSeries₂ G l m : Set G) := by
-  haveI := Subgroup.finiteIndex_of_finite_quotient (H := FrattiniFrame.frattiniSeries₂ G l m)
-  exact Subgroup.isOpen_of_isClosed_of_finiteIndex _ (isClosed_frat G l m)
 
 variable {U : Ultrafilter ℕ} {k L A : ℕ → Type} [∀ i, Field (k i)] [∀ i, Field (L i)]
   [∀ i, Algebra (k i) (L i)] [∀ i, Field (A i)] [∀ i, Algebra (L i) (A i)]

@@ -46,21 +46,7 @@ def KeepsResiduePointAtDegreeOne (l : ℕ) (W : Subgroup (HE.GK K)) (S : Set (Va
 def IsConjugateSectionByKernel {l : ℕ} {W : Subgroup (HE.GK K)} (s s' : W →* TripodPairGroup K l) : Prop :=
   ∃ f ∈ (Tpi K l).ker, ∀ g, s' g = f * s g * f⁻¹
 
-def SectionsTendstoUniformly {l : ℕ} {W : Subgroup (HE.GK K)} (ss : ℕ → (W →* TripodPairGroup K l)) (s : W →* TripodPairGroup K l) : Prop :=
-  ∀ U : Subgroup (TripodPairGroup K l), U.Normal → IsOpen (U : Set (TripodPairGroup K l)) →
-    ∃ i0, ∀ i, i0 ≤ i → ∀ g, ss i g * (s g)⁻¹ ∈ U
-
-def ConvergentSectionsHaveConjugateTerms (l : ℕ) (W : Subgroup (HE.GK K)) (S : Set (ValuationSubring K)) (s : W →* TripodPairGroup K l) : Prop :=
-  ∀ ss : ℕ → (W →* TripodPairGroup K l), (∀ i, IsSectionInertiaCommuting l W S (ss i)) → (∀ i, KeepsResiduePointAtDegreeOne l W S (ss i)) → SectionsTendstoUniformly ss s →
-    ∃ i j, i ≠ j ∧ IsConjugateSectionByKernel (ss i) (ss j)
-
 end Fin0
-
-def GaloisSectionsHaveConjugateTerms : Prop :=
-  ∀ (l : ℕ), l.Prime → 5 ≤ l → ∀ (K : Type) [Field K] [NumberField K],
-  ∀ S : Set (ValuationSubring K), S.Finite → Fin0.ContainsPlacesOverPrime l S →
-  ∀ ss : ℕ → ((⊤ : Subgroup (HE.GK K)) →* Fin0.TripodPairGroup K l), (∀ i, Fin0.IsSectionInertiaCommuting l ⊤ S (ss i)) →
-    (∀ i, Fin0.KeepsResiduePointAtDegreeOne l ⊤ S (ss i)) → ∃ i j, i ≠ j ∧ Fin0.IsConjugateSectionByKernel (ss i) (ss j)
 
 end G
 end PadicSections

@@ -1,4 +1,6 @@
-import AnabelianGeometry.Foundations.Assembly.BaseChange.Main
+import AnabelianGeometry.Foundations.Assembly.BaseChange.ConditionalLifting
+import AnabelianGeometry.Foundations.Assembly.BaseChange.CountAtPoints
+import AnabelianGeometry.Foundations.Assembly.BaseChange.CountOfTypes
 import AnabelianGeometry.Foundations.TraceFormula.OrbitCounting.Span
 import AnabelianGeometry.Foundations.TraceFormula.HeckeRelations.ConstantTermRelation
 import AnabelianGeometry.Foundations.TraceFormula.HeckeRelations.WeightedSumRelation

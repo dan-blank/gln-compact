@@ -98,36 +98,3 @@ theorem kernel_mem_span_of_system {Ph : Type} [Field Ph] (Rg : Subring Ph) {ι :
     apply Subtype.ext
     simpa [cst] using h2
   · intro L _ φ hφ x hx; exact hev L φ hφ x (fun e' he' => hx e' he'.1)
-
-theorem exists_mul_eq_sum_of_mem_span {Ph : Type} [Field Ph] (Rg : Subring Ph) {ι κ : Type} [Fintype ι] [Fintype κ]
-    (g : κ → ι → Rg) (y : ι → Rg)
-    (hy : (fun i => (y i : Ph)) ∈ Submodule.span Ph (Set.range fun j i => (g j i : Ph))) :
-    ∃ (μ : Rg) (a : κ → Rg), μ ≠ 0 ∧ ∀ i, μ * y i = ∑ j, a j * g j i := by
-  obtain ⟨lam, hlam⟩ := (Submodule.mem_span_range_iff_exists_fun Ph).mp hy
-  obtain ⟨D, B, hD, _, hBk, hev⟩ := kernel_mem_span_of_system Rg
-    (Set.range fun i : ι => fun o : Option κ => o.elim (-(y i)) (fun j => g j i))
-  have hD' : Rg.subtype D ≠ 0 := by simpa using hD
-  have hx := hev Ph Rg.subtype hD' (fun o => o.elim 1 lam) (by
-    rintro _ ⟨i, rfl⟩
-    have hi := congrFun hlam i
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at hi
-    simp [Fintype.sum_option]
-    rw [← hi, neg_add_eq_zero]
-    exact Finset.sum_congr rfl (fun j _ => mul_comm _ _))
-  by_cases hall : ∀ β ∈ B, β none = 0
-  · exfalso
-    have hle : Submodule.span Ph ((fun β i => Rg.subtype (β i)) '' B) ≤
-        LinearMap.ker (LinearMap.proj (R := Ph) (φ := fun _ : Option κ => Ph) none) := by
-      rw [Submodule.span_le]
-      rintro _ ⟨β, hβ, rfl⟩
-      simp [hall β hβ]
-    have := hle hx
-    simp at this
-  · push Not at hall
-    obtain ⟨β, hβ, hn⟩ := hall
-    refine ⟨β none, fun j => β (some j), hn, fun i => ?_⟩
-    have h := hBk β hβ _ ⟨i, rfl⟩
-    simp [Fintype.sum_option] at h
-    have h' : ∑ j, β (some j) * g j i = ∑ j, g j i * β (some j) :=
-      Finset.sum_congr rfl (fun _ _ => mul_comm _ _)
-    linear_combination -h - h'

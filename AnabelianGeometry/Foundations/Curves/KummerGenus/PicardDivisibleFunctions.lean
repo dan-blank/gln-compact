@@ -1,5 +1,7 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.KummerGenus.Generators
+import AnabelianGeometry.Foundations.Curves.KummerHurwitz.Main
+import AnabelianGeometry.Foundations.Curves.SClassGroup.PrincipalDivisorDegree
+import AnabelianGeometry.Foundations.Curves.GoodReductionRankOne.LayerSubgroups
 import AnabelianGeometry.Foundations.Curves.FunctionFibres.Divisors
 
 noncomputable section

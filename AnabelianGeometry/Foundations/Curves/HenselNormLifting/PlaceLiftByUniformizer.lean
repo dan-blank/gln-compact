@@ -134,9 +134,5 @@ theorem divisibleDivisorLifting_of_classLifting (hRU : Api_RedUnit5G.{0})
     field_simp
 
 
-theorem equalChar_lifting_of_hensel_steps_and_unit_reduction (hRU : Api_RedUnit5G.{0}) (hCh : NormLiftingChoices) (hTh : NormPolynomialReduction)
-    (hJac : HasseJacobianNonvanishing) (hCnt : NormLiftZeroCountEqualDegree) : DivisibleDivisorFunctionLifting :=
-  divisibleDivisorLifting_of_classLifting hRU (classLifting_of_pointLifting (point_lifting_of_hensel_steps hCh hTh hJac hCnt))
-
 end G
 end PadicSections

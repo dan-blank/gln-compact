@@ -85,8 +85,6 @@ instance instMulActionGp : MulAction V.FrobeniusSemidirectProduct XX where
     rw [V.Ph_zpow_apply_smul, SemidirectProduct.mul_left, SemidirectProduct.mul_right, toAdd_mul, zpow_add,
       Equiv.Perm.mul_apply, mul_smul, frobeniusZpowersHom_apply]
 
-theorem smul_eq_act (s : V.FrobeniusSemidirectProduct) (x : XX) : s • x = V.act s x := rfl
-
 structure Lev (N : Subgroup Ga) (j : ℕ) : Prop where
   isOpen : IsOpen (N : Set Ga)
   normal : N.Normal
@@ -98,42 +96,6 @@ def levelSubgroup₃ (N : Subgroup Ga) (j : ℕ) : Subgroup V.FrobeniusSemidirec
   Subgroup.closure {s | s.left ∈ N ∧ (j : ℤ) ∣ V.dg s}
 
 def orbRel (H : Subgroup V.FrobeniusSemidirectProduct) (x y : XX) : Prop := ∃ h ∈ H, V.act h x = y
-
-variable {V} in
-theorem Lev.frobeniusZpowersHom_mem_of_level {N : Subgroup Ga} {j : ℕ} (hL : V.Lev N j) (n : Multiplicative ℤ) {g : Ga}
-    (hg : g ∈ N) : V.frobeniusZpowersHom n g ∈ N := by
-  have h1 : ∀ g ∈ N, V.ph g ∈ N := fun g hg => by
-    rw [← hL.keep]; exact Subgroup.mem_map_of_mem _ hg
-  have h2 : ∀ g ∈ N, V.ph.toMulEquiv.symm g ∈ N := fun g hg => by
-    rw [← hL.keep] at hg
-    obtain ⟨h, hh, rfl⟩ := hg
-    simpa using hh
-  rw [frobeniusZpowersHom_apply]
-  induction (Multiplicative.toAdd n) using Int.induction_on generalizing g with
-  | zero => simpa using hg
-  | succ n ih =>
-    rw [zpow_add_one, MulAut.mul_apply]; exact ih (h1 g hg)
-  | pred n ih =>
-    rw [sub_eq_add_neg, zpow_add, zpow_neg_one, MulAut.mul_apply]
-    exact ih (h2 g hg)
-
-variable {V} in
-theorem Lev.mem_levelSubgroup {N : Subgroup Ga} {j : ℕ} (hL : V.Lev N j) (s : V.FrobeniusSemidirectProduct) :
-    s ∈ V.levelSubgroup₃ N j ↔ s.left ∈ N ∧ (j : ℤ) ∣ V.dg s := by
-  let S0 : Subgroup V.FrobeniusSemidirectProduct :=
-    { carrier := {s | s.left ∈ N ∧ (j : ℤ) ∣ V.dg s}
-      one_mem' := ⟨by simp, by simp [dg]⟩
-      mul_mem' := fun {a b} ha hb => ⟨by
-          rw [SemidirectProduct.mul_left]; exact N.mul_mem ha.1 (hL.frobeniusZpowersHom_mem_of_level _ hb.1),
-        by simpa [dg] using dvd_add ha.2 hb.2⟩
-      inv_mem' := fun {a} ha => ⟨by
-          rw [SemidirectProduct.inv_left]; exact hL.frobeniusZpowersHom_mem_of_level _ (N.inv_mem ha.1),
-        by simpa [dg] using ha.2⟩ }
-  constructor
-  · intro hs
-    exact (Subgroup.closure_le S0).mpr (fun _ h => h) hs
-  · intro hs
-    exact Subgroup.subset_closure hs
 
 def orbitPlaces (H : Subgroup V.FrobeniusSemidirectProduct) : Type := Quot (V.orbRel H)
 
@@ -176,11 +138,6 @@ structure LevelResidueFieldData (N : Subgroup Ga) (j : ℕ) (Om : Type) [Field O
   ofCC : ∀ ch' ∈ A.CC, ∃ ch ∈ V.levelFiniteOrderCharacters N j Om, V.levelIdeleCorrespondence rp Fy zy ch ch'
 
 attribute [instance] LevelResidueFieldData.fF LevelResidueFieldData.tF LevelResidueFieldData.fR LevelResidueFieldData.tR LevelResidueFieldData.aR
-
-structure LevelCoreData (N : Subgroup Ga) (j : ℕ) (Om : Type) [Field Om] extends V.LevelResidueFieldData N j Om where
-  ok : IsWeaklyAdmissibleCharData toLevelResidueFieldData.A
-
-def EveryLevelHasCoreData (Om : Type) [Field Om] : Prop := ∀ (N : Subgroup Ga) (j : ℕ), V.Lev N j → Nonempty (V.LevelCoreData N j Om)
 
 end FrobeniusGroupData
 end G

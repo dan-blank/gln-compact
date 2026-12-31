@@ -16,18 +16,9 @@ theorem inert_iff (g : HE.GK C) (w : ValuationSubring (HE.Cl C)) :
     HE.InertAt g w ↔ Acts g w 1 := by
   simp only [HE.InertAt, Acts, pow_one]
 
-theorem fr_iff (p : ℕ) (g : HE.GK C) (w : ValuationSubring (HE.Cl C)) (d : ℕ) :
-    HE.Fr p g w d ↔ 1 ≤ d ∧ Acts g w (p ^ d) := by
-  simp only [HE.Fr, Acts]
-
 theorem frob_iff (g : HE.GK C) (w : ValuationSubring (HE.Cl C)) :
     HE.FrobAt g w ↔ Acts g w (Nat.card (IsLocalRing.ResidueField (HE.below w))) := by
   simp only [HE.FrobAt, Acts]
-
-theorem acts_mul {g h : HE.GK C} {w : ValuationSubring (HE.Cl C)} {e e' : ℕ} (hg : Acts g w e)
-    (hh : Acts h w e') : Acts (g * h : HE.GK C) w (e' * e) := by
-  change Acts (⇑g ∘ ⇑h) w (e' * e)
-  exact ResiduePowerAction.comp hg hh
 
 theorem acts_pow {g : HE.GK C} {w : ValuationSubring (HE.Cl C)} {e : ℕ} (hg : Acts g w e) (k : ℕ) :
     Acts (g ^ k : HE.GK C) w (e ^ k) := by

@@ -7,10 +7,6 @@ namespace PadicSections.G.LocalCurveModels
 section D
 variable {r : ℕ} {O S K : Type} [NormedCommRing O] [NormedField S] [NormedCommRing K] {D : PolarGapData r O} (C : PolarGapLaurentChart D S K)
 
-theorem const_mem_disc_subring (s : S) : C.c s ∈ C.B := by
-  refine (C.ft (C.c s)).2.1.mpr ?_
-  funext p; simp only [po, C.cs]; rw [if_neg (by omega)]; rfl
-
 theorem class_eq_zero_of_mem_disc_subring {w : K} (hw : w ∈ C.B) (h1 : ‖w - 1‖ < 1) : C.toCe.cl w = 0 := by
   obtain ⟨v, hv, -⟩ := exists_inv_norm_le_one_of_near_one C.toCe h1
   have hu : IsUnit w := ⟨⟨w, v, hv, by rw [mul_comm]; exact hv⟩, rfl⟩

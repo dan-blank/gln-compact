@@ -17,9 +17,5 @@ def RiemannRochCanonicalFiniteClosure : Prop := ∀ (k F : Type) [Field k] [IsAl
 def ResidueMapExists₂ : Prop := ∀ (k F : Type) [Field k] [IsAlgClosed k] [Field F] [Algebra k F],
   IsFunField k F → ∀ V : HPlace k F, ∃ r : KaehlerDifferential k F →ₗ[k] k, IsResidueMapAt V r
 
-def RiemannRochCanonicalFiniteClosureOfBase : Prop := CurveBasicProperties.{0} → RiemannRochAlgClosed.{0} → RiemannRochCanonicalFiniteClosure
-
-def ResidueMapExistsOfBaseFacts : Prop := CurveBasicProperties.{0} → ResidueMapExists₂
-
 end V
 end PadicSections

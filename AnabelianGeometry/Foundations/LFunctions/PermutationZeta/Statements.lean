@@ -1,6 +1,5 @@
 import Mathlib
 import AnabelianGeometry.Foundations.LFunctions.OrbitEulerProducts.Statement
-import AnabelianGeometry.Foundations.Algebra.LambdaOperations.Statements
 import AnabelianGeometry.Foundations.Curves.DualCohomology.FunctionFieldStatements
 
 namespace PadicSections
@@ -32,13 +31,6 @@ def WeightZetaRules : Prop := ∀ (k X : Type) [Field k] (ph : Equiv.Perm X),
 def ZetaEqWeightZeta : Prop := ∀ (k F : Type) [Field k] [IsAlgClosed k] [Field F] [Algebra k F], B.IsFunField k F →
   ∀ (s : B.ConstantPreservingAut₃ k F) (ph : Equiv.Perm (B.HPlace k F)), (∀ P, ph P = B.HPlace.push s P) →
   ∀ (S : B.HDiv k F) (H : F), grdZeta s S H = weightedOrbitZeta ph (fun P => if S P = 0 then grdVal P H else 0)
-
-def MultisetProductDeterminant : Prop := ∀ (X : Type) (UU : Subring (X → UnitsGroupRing₂)), IsLambdaClosedSubring UU →
-  ∀ (A A' : X → Multiset Qbˣ) (rh m : ℕ) (α : X → Qbˣ), 1 ≤ m →
-    (∀ x, Multiset.card (A x) = rh ∧ Multiset.card (A' x) = rh ∧ (A' x).prod ^ m = 1 ∧ (A x).prod = α x * (A' x).prod) →
-    (fun x => ((A x).map (fun a => MonoidAlgebra.single a (1 : ℤ))).sum) ∈ UU →
-    (fun x => ((A' x).map (fun a => MonoidAlgebra.single a (1 : ℤ))).sum) ∈ UU →
-    (fun x => MonoidAlgebra.single (α x) (1 : ℤ)) ∈ UU
 
 end G
 end PadicSections

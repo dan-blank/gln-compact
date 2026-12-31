@@ -5,23 +5,6 @@ namespace G
 
 open MvPolynomial
 
-theorem GrdNineADropBasic_eval_smul {R : Type} [CommRing R] {r : ℕ} (φ : MvPolynomial (Fin r) R) (n : ℕ) (h : φ.IsHomogeneous n) (a : R) (x : Fin r → R) :
-    eval (a • x) φ = a ^ n * eval x φ := by
-  rw [eval_eq', eval_eq', Finset.mul_sum]
-  refine Finset.sum_congr rfl (fun d hd => ?_)
-  have hdeg : ∑ i, d i = n := by
-    have := h (mem_support_iff.mp hd)
-    simpa [Finsupp.weight_apply, Finsupp.sum_fintype] using this
-  simp only [Pi.smul_apply, smul_eq_mul, mul_pow, Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum, hdeg]
-  ring
-
-theorem GrdNineADropBasic_eval_aeval {R σ τ : Type} [CommRing R] (Q : σ → MvPolynomial τ R) (p : MvPolynomial σ R) (t : τ → R) :
-    eval t (aeval Q p) = eval (fun j => eval t (Q j)) p := by
-  induction p using MvPolynomial.induction_on with
-  | C a => simp
-  | add p q hp hq => rw [map_add, map_add, hp, hq, map_add]
-  | mul_X p i hp => rw [map_mul, map_mul, hp, aeval_X, map_mul, eval_X]
-
 theorem GrdNineADropBasic_res_algClosed {K : Type} [Field K] [IsAlgClosed K] (O : ValuationSubring K) : IsAlgClosed (IsLocalRing.ResidueField O) := by
   refine IsAlgClosed.of_exists_root _ (fun p hmon hirr => ?_)
   obtain ⟨q, hq, hqdeg, hqmon⟩ := Polynomial.lifts_and_degree_eq_and_monic

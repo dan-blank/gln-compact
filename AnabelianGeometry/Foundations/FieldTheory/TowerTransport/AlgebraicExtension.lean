@@ -9,13 +9,6 @@ namespace AlgebraicExtensionOfRingHom
 
 open B
 
-theorem ext_hom {L A M : Type} [Field L] [Field A] [Algebra L A] [Algebra.IsAlgebraic L A]
-    [Field M] [IsAlgClosed M] (f : L →+* M) :
-    ∃ g : A →+* M, ∀ x : L, g (algebraMap L A x) = f x := by
-  let _ : Algebra L M := f.toAlgebra
-  exact ⟨(IsAlgClosed.lift (M := M) (R := L) (S := A)).toRingHom,
-    fun x => (IsAlgClosed.lift (M := M) (R := L) (S := A)).commutes x⟩
-
 theorem val_lt_one_iff {E : Type} [Field E] (W : ValuationSubring E) (x : E) :
     W.valuation x < 1 ↔ x ∈ W ∧ (x = 0 ∨ x⁻¹ ∉ W) := by
   constructor

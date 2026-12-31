@@ -23,8 +23,6 @@ def GeometricAutSubgroup : Subgroup (GaloisClosureAutGroup E A) where
     conv_lhs => rw [← hg a ha]
     exact g.symm_apply_apply a
 
-def ClosurePlace : Type := {W : ValuationSubring A // W ≠ ⊤}
-
 variable {E A}
 
 def ValuationSubringImage (g : GaloisClosureAutGroup E A) (W : ValuationSubring A) : ValuationSubring A :=

@@ -157,9 +157,5 @@ theorem residueSumOfTraceLemmas_holds : ResidueSumOfTraceLemmas := by
   rw [finsum_congr hcongr]
   simpa using hsum
 
-theorem residue_sum_of_trace_lemmas_algebraic_finite : ResidueSumOfTraceToLine := by
-  intro hB hE hD hX hL hTR k F _ _ _ _ _ hF
-  exact residueSumOfTraceLemmas_holds hB hE hD hX hL hTR k F hF
-
 end V
 end PadicSections

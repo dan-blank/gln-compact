@@ -33,24 +33,6 @@ theorem isCoeffLift_one (hy : IsCompatibleApproximateHom C C' s ρ) : IsCoeffLif
 theorem oneUnit_of_isCoeffLift (hy : IsCompatibleApproximateHom C C' s ρ) {u : K} {u' : K'} (hu : U1 u) (h : IsCoeffLift C C' s ρ u u') : U1 u' :=
   lt_of_le_of_lt (norm_sub_one_le_max_of_isCoeffLift hy hu h) (max_lt hu hy.2.1)
 
-theorem norm_sub_pow_le_of_isCoeffLift_pow (hy : IsCompatibleApproximateHom C C' s ρ) {u : K} {u' : K'} (hu : ‖u‖ ≤ 1) (h : IsCoeffLift C C' s ρ u u') :
-    ∀ (k : ℕ) (w : K'), IsCoeffLift C C' s ρ (u ^ k) w → ‖w - u' ^ k‖ ≤ ρ := by
-  have : IsUltrametricDist K' := C'.um.1
-  have hu' := norm_le_one_of_isCoeffLift hy hu h
-  intro k
-  induction k with
-  | zero => intro w hw; rw [pow_zero] at hw ⊢; exact norm_sub_one_le_of_isCoeffLift_one hy hw
-  | succ k ih =>
-    intro w hw
-    have hk := norm_pow_le_one_of_norm_le_one₅ C.toCe hu k
-    obtain ⟨m, hm, -⟩ := existsCoeffLift_holds r O S K S' K' D C C' s ρ hy (u ^ k) hk
-    have e1 := ih m hm
-    rw [pow_succ] at hw
-    have e2 := coeffLiftMultiplicative_holds r O S K S' K' D C C' s ρ hy (u ^ k) u m u' w hk hu hm h hw
-    have : w - u' ^ (k + 1) = (w - m * u') + (m - u' ^ k) * u' := by ring
-    rw [this]
-    exact ultrametric_norm_add_le₅ e2 ((norm_mul_le _ _).trans (by nlinarith [norm_nonneg (m - u' ^ k), norm_nonneg u', hy.1.le]))
-
 theorem class_lift_mul_sub_add_mem (hN1 : N1) (hy : IsCompatibleApproximateHom C C' s ρ) {u v : K} {u' v' w' : K'} (hu : U1 u) (hv : U1 v)
     (hu' : IsCoeffLift C C' s ρ u u') (hv' : IsCoeffLift C C' s ρ v v') (hw : IsCoeffLift C C' s ρ (u * v) w') :
     C'.toCe.cl w' - (C'.toCe.cl u' + C'.toCe.cl v') ∈ C'.toCe.G ρ := by

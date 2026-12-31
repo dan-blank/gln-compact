@@ -27,9 +27,6 @@ def GaloisActionHom (hA : BoA) {p h : ℕ} {T : ThetaVarietyData K Ω} (hT : T.I
     ZarhinThetaJacobians.ThetaQuotientGroup T →+ ZarhinThetaJacobians.ThetaQuotientGroup T :=
   AddMonoidHom.mk' (act T σ) (galois_act_add hA hT σ)
 
-theorem galoisActionHom_apply (hA : BoA) {p h : ℕ} {T : ThetaVarietyData K Ω} (hT : T.IsThetaVariety p k h) (σ : Ω ≃ₐ[K] Ω)
-    (a : ZarhinThetaJacobians.ThetaQuotientGroup T) : GaloisActionHom hA hT σ a = act T σ a := rfl
-
 theorem galois_act_inv_act₂ (hA : BoA) {p h : ℕ} {T : ThetaVarietyData K Ω} (hT : T.IsThetaVariety p k h) (σ : Ω ≃ₐ[K] Ω)
     (a : ZarhinThetaJacobians.ThetaQuotientGroup T) : act T σ⁻¹ (act T σ a) = a := by
   obtain ⟨X, hX⟩ : ∃ X, ZarhinThetaJacobians.cl T X = a := ⟨Quotient.out a, Quotient.out_eq a⟩

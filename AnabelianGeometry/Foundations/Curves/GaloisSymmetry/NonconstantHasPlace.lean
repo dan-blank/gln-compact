@@ -58,15 +58,6 @@ theorem exists_valuation_eq_zpow₃ (hL : IsFunField k L) (v : ValuationSubring 
     rw [map_inv₀] at hm
     rw [zpow_neg, ← hm, inv_inv]
 
-theorem exists_valuation_ne_one_of_notMem_range (hL : IsFunField k L) (x : L) (hx : x ∉ Set.range (algebraMap k L)) :
-    ∃ v : ValuationSubring L, v ≠ ⊤ ∧ v.valuation x ≠ 1 := by
-  have hxR : x ∉ (integralClosure k L).toSubring := by
-    intro h
-    exact hx (hL.2.2 x (IsIntegral.isAlgebraic h))
-  obtain ⟨V, -, hV⟩ := Subring.exists_le_valuationSubring_of_isIntegrallyClosedIn hxR
-  refine ⟨V, fun h => hV (h ▸ ValuationSubring.mem_top x), fun h1 => hV ?_⟩
-  exact (V.valuation_le_one_iff x).1 h1.le
-
 end
 
 end Hzk

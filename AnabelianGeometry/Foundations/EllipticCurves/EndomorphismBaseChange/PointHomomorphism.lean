@@ -90,17 +90,6 @@ theorem baseChange_map_add (hb : φ b1 = b2) (P P' : Pt b1) :
     · rw [es, ← legendreCurve_map₂ φ hb, map_addX]
     · rw [es, ← legendreCurve_map₂ φ hb, map_addY]
 
-theorem pointBaseChange_neg (hb : φ b1 = b2) (P : Pt b1) :
-    im b2 (fun x x' => φ x = x') (-P) = -im b2 (fun x x' => φ x = x') P := by
-  rcases co_cases P with h0 | ⟨x1, y1, h1, rfl⟩
-  · rw [h0, neg_zero, pointBaseChange_zero, neg_zero]
-  have e1 : im b2 (fun x x' => φ x = x') (Point.some x1 y1 h1) = Point.some (φ x1) (φ y1) (legendre_nonsingular_map φ hb h1) :=
-    co_uniq (coords_pointBaseChange φ hb ⟨h1, rfl⟩) ⟨_, rfl⟩
-  rw [e1, Point.neg_some, Point.neg_some]
-  refine co_uniq (coords_pointBaseChange φ hb ⟨(nonsingular_neg ..).mpr h1, rfl⟩)
-    ⟨legendre_nonsingular_map φ hb ((nonsingular_neg ..).mpr h1), LegendreNegation.some_eq _ _ rfl ?_⟩
-  rw [← legendreCurve_map₂ φ hb, map_negY]
-
 def bcH (hb : φ b1 = b2) : Pt b1 →+ Pt b2 := AddMonoidHom.mk' (im b2 (fun x x' => φ x = x')) (baseChange_map_add φ hb)
 
 theorem pointBaseChangeHom_apply (hb : φ b1 = b2) (P : Pt b1) : bcH φ hb P = im b2 (fun x x' => φ x = x') P := rfl

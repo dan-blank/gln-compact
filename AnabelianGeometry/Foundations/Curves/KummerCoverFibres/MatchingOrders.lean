@@ -66,58 +66,6 @@ theorem KummerCoverMatchHypotheses.hf (H : KummerCoverMatchHypotheses l be be₁
 theorem KummerCoverMatchHypotheses.hf' (H : KummerCoverMatchHypotheses l be be₁ h E h' y y') : ∀ b : L', b ^ l ≠ h' :=
   pow_ne_of_reduced_divisor H.u' H.dv' H.prime H.hE' (isReducedDivisor_divisorPushforward H.red) (divisorPushforward_ne_zero H.E0)
 
-theorem KummerCoverMatchHypotheses.adj (H : KummerCoverMatchHypotheses l be be₁ h E h' y y') : IntermediateField.adjoin L {y} = ⊤ :=
-  adjoin_kummerRoot_eq_top_of_finrank H.prime H.hy H.hf H.dim
-
-theorem KummerCoverMatchHypotheses.adj' (H : KummerCoverMatchHypotheses l be be₁ h E h' y y') : IntermediateField.adjoin L' {y'} = ⊤ :=
-  adjoin_kummerRoot_eq_top_of_finrank H.prime H.hy' H.hf' H.dim'
-
-theorem cover_ramificationIdx_match (H : KummerCoverMatchHypotheses l be be₁ h E h' y y') {W : HPlace k L₁} {V : HPlace k L}
-    (hO : PlaceLiesOver₂ W V) : ∃ e : ℤ,
-      (∀ t t₁, IsUnif V t → IsUnif W t₁ →
-        W.1.valuation (algebraMap L L₁ t) = W.1.valuation t₁ ^ e) ∧
-      (∀ t t₁, IsUnif (be V) t → IsUnif (be₁ W) t₁ →
-        (be₁ W).1.valuation (algebraMap L' L₁' t) = (be₁ W).1.valuation t₁ ^ e) := by
-  have hO' := (H.placeLiesOverIff V W).1 hO
-  have hE'V : ∀ t, IsUnif (be V) t → (be V).1.valuation h' = (be V).1.valuation t ^ E V :=
-    fun t ht => by rw [H.hE' (be V) t ht, divisorPushforward_apply]
-  rcases H.red V with h1 | h1 | h1
-  · refine ⟨l, fun t t₁ ht ht₁ => ?_, fun t t₁ ht ht₁ => ?_⟩
-    · exact (kummer_totallyRamified_valuation_eq H.dv H.dv₁ hO H.prime H.hy H.dim ht ht₁ (s := -1) (Or.inr rfl)
-        (by rw [H.hE V t ht, h1])).1
-    · exact (kummer_totallyRamified_valuation_eq H.dv' H.dv₁' hO' H.prime H.hy' H.dim' ht ht₁ (s := -1) (Or.inr rfl)
-        (by rw [hE'V t ht, h1])).1
-  · refine ⟨1, fun t t₁ ht ht₁ => ?_, fun t t₁ ht ht₁ => ?_⟩
-    · rw [zpow_one]
-      exact kummer_unramified_of_valuation_eq_one H.dv₁ (H.deg₁ W) hO H.prime.pos H.lk H.hy H.adj
-        (by rw [H.hE V t ht, h1, zpow_zero]) ht ht₁
-    · rw [zpow_one]
-      exact kummer_unramified_of_valuation_eq_one H.dv₁' (H.deg₁' _) hO' H.prime.pos H.lk' H.hy' H.adj'
-        (by rw [hE'V t ht, h1, zpow_zero]) ht ht₁
-  · refine ⟨l, fun t t₁ ht ht₁ => ?_, fun t t₁ ht ht₁ => ?_⟩
-    · exact (kummer_totallyRamified_valuation_eq H.dv H.dv₁ hO H.prime H.hy H.dim ht ht₁ (s := 1) (Or.inl rfl)
-        (by rw [H.hE V t ht, h1])).1
-    · exact (kummer_totallyRamified_valuation_eq H.dv' H.dv₁' hO' H.prime H.hy' H.dim' ht ht₁ (s := 1) (Or.inl rfl)
-        (by rw [hE'V t ht, h1])).1
-
-theorem divisor_algebraMap_eq_divisorPushforward (H : KummerCoverMatchHypotheses l be be₁ h E h' y y') {g : L} {D : HDiv k L}
-    (hg : IsDivOf k L g D) {g' : L'} (hg' : IsDivOf k' L' g' (DivisorPushforward be D)) {D₁ : HDiv k L₁}
-    (hD₁ : IsDivOf k L₁ (algebraMap L L₁ g) D₁) {D₁' : HDiv k' L₁'}
-    (hD₁' : IsDivOf k' L₁' (algebraMap L' L₁' g') D₁') : D₁' = DivisorPushforward be₁ D₁ := by
-  ext W'
-  rw [← be₁.apply_symm_apply W', divisorPushforward_apply]
-  set W := be₁.symm W'
-  have hne := PadicSections.H.kummer_place_comap_ne_top W H.prime.pos H.hy H.adj
-  set V := PadicSections.H.PlaceTrace W hne
-  have hO : PlaceLiesOver₂ W V := fun x => Iff.rfl
-  obtain ⟨e, he, he'⟩ := cover_ramificationIdx_match H hO
-  obtain ⟨t, ht⟩ := H.u V
-  obtain ⟨t₁, ht₁⟩ := H.u₁ W
-  obtain ⟨t', ht'⟩ := H.u' (be V)
-  obtain ⟨t₁', ht₁'⟩ := H.u₁' (be₁ W)
-  rw [isDivOf_algebraMap_apply_eq_ramificationIdx_mul ((H.placeLiesOverIff V W).1 hO) ht' ht₁' (he' t' t₁' ht' ht₁') hg' hD₁',
-    isDivOf_algebraMap_apply_eq_ramificationIdx_mul hO ht ht₁ (he t t₁ ht ht₁) hg hD₁, divisorPushforward_apply]
-
 end H
 
 end G

@@ -48,56 +48,6 @@ theorem constantBaseChange_places_over_place (k K : Type) [Field k] [Finite k] [
     IsAlgClosed.card_roots_eq_natDegree, Polynomial.natDegree_map, hdeg]
 
 
-theorem constantBaseChange_places_over_finite_set (k K : Type) [Field k] [Finite k] [Field K] [Algebra k K] (Q : ℕ) (F : Type)
-    [Field F] [Algebra (AlgebraicClosure k) F] (ι : K →+* F) (s : B.ConstantPreservingAut₃ (AlgebraicClosure k) F)
-    (hK : B.IsFunField k K) (h : IsConstantBaseChange k K Q F ι s) (S : Set (ValuationSubring K))
-    (hSf : S.Finite) (hSP : S ⊆ PlacesOverSubfield (K := K) k) :
-    {V : B.HPlace (AlgebraicClosure k) F | V.1.comap ι ∈ S}.Finite ∧
-      {V : B.HPlace (AlgebraicClosure k) F | V.1.comap ι ∈ S}.ncard =
-        ∑ᶠ (P : B.HPlace k K) (_ : P.1 ∈ S), P.deg := by
-  classical
-  let d : ValuationSubring K → ℕ := fun v =>
-    if hv : v ∈ PlacesOverSubfield (K := K) k then B.HPlace.deg (⟨v, hv.2, hv.1⟩ : B.HPlace k K) else 0
-  have key : ∀ T : Finset (ValuationSubring K), (↑T : Set (ValuationSubring K)) ⊆ PlacesOverSubfield (K := K) k →
-      {V : B.HPlace (AlgebraicClosure k) F | V.1.comap ι ∈ (↑T : Set (ValuationSubring K))}.Finite ∧
-      {V : B.HPlace (AlgebraicClosure k) F | V.1.comap ι ∈ (↑T : Set (ValuationSubring K))}.ncard =
-        ∑ v ∈ T, d v := by
-    intro T
-    induction T using Finset.induction_on with
-    | empty => intro _; simp
-    | insert a T ha ih =>
-      intro hsub
-      have haP : a ∈ PlacesOverSubfield (K := K) k := hsub (by simp)
-      have hA := constantBaseChange_places_over_place k K Q F ι s hK h a haP
-      obtain ⟨hf, hn⟩ := ih (fun x hx => hsub (by simp [hx]))
-      have e : {V : B.HPlace (AlgebraicClosure k) F |
-          V.1.comap ι ∈ (↑(insert a T) : Set (ValuationSubring K))} =
-          {V : B.HPlace (AlgebraicClosure k) F | V.1.comap ι = a} ∪
-            {V : B.HPlace (AlgebraicClosure k) F | V.1.comap ι ∈ (↑T : Set (ValuationSubring K))} := by
-        ext V; simp [Finset.coe_insert]
-      have hdisj : Disjoint {V : B.HPlace (AlgebraicClosure k) F | V.1.comap ι = a}
-          {V : B.HPlace (AlgebraicClosure k) F | V.1.comap ι ∈ (↑T : Set (ValuationSubring K))} := by
-        rw [Set.disjoint_left]
-        intro V hV hV'
-        simp only [Set.mem_ofPred_eq, Finset.mem_coe] at hV hV'
-        exact ha (hV ▸ hV')
-      rw [e]
-      refine ⟨hA.1.union hf, ?_⟩
-      rw [Set.ncard_union_eq hdisj hA.1 hf, hA.2, hn, Finset.sum_insert ha]
-      simp only [d, dif_pos haP]
-  obtain ⟨T, rfl⟩ := hSf.exists_finset_coe
-  obtain ⟨h1, h2⟩ := key T hSP
-  refine ⟨h1, h2.trans ?_⟩
-  rw [← finsum_mem_coe_finset]
-  symm
-  refine finsum_mem_eq_of_bijOn (s := {P : B.HPlace k K | P.1 ∈ (↑T : Set (ValuationSubring K))})
-    (fun P => P.1) ⟨fun P hP => hP, fun P _ Q _ e => Subtype.ext e, fun v hv =>
-      ⟨⟨v, (hSP hv).2, (hSP hv).1⟩, hv, rfl⟩⟩ ?_
-  intro P hP
-  have hPl : P.1 ∈ PlacesOverSubfield (K := K) k := hSP hP
-  simp only [d, dif_pos hPl]
-  rfl
-
 end ConstantBaseChange
 end G
 end PadicSections

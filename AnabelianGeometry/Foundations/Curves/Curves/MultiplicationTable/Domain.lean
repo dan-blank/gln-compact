@@ -249,7 +249,5 @@ end TableRingDomain
 
 theorem tableRingIsDomain_holds₂ : TableRingIsDomain := fun K _ m d c hD hli => tableRing_isDomain_of_linearIndependent K m c d hD hli
 
-theorem tableRingIsDomain_holds : TableRingIsDomain.{0} := tableRingIsDomain_holds₂
-
 end V
 end PadicSections

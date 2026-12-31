@@ -12,10 +12,6 @@ def GnB : Prop :=
   ∀ (p : ℕ) (k Ω : Type) [Field k] [Field Ω] [Algebra k Ω], p.Prime → IsUniversalDomain p k k Ω →
   ∀ (Fk : Type) [Field Fk] [Algebra k Fk] (M : CurveModelData k Ω Fk), M.ok → B.IsGenus k Fk M.C.g
 
-def NHb : Prop :=
-  ∀ (p : ℕ) (k Ω : Type) [Field k] [Field Ω] [Algebra k Ω], p.Prime → IsUniversalDomain p k k Ω →
-  ∀ (Fk : Type) [Field Fk] [Algebra k Fk] (M : CurveModelData k Ω Fk), M.ok → NHk k Fk → IsNonHyperellipticGenusGeThree M.C
-
 def MoB : Prop :=
   ∀ (k Ω : Type) [Field k] [Field Ω] [Algebra k Ω] (Fk : Type) [Field Fk] [Algebra k Fk]
     (M : CurveModelData k Ω Fk), M.ok → (IsNonIsotrivial k Fk ↔ MoC M.C)

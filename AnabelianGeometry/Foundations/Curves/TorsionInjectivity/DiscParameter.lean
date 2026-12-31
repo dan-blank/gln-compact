@@ -30,15 +30,8 @@ import AnabelianGeometry.Foundations.Curves.ReductionOfUnits.SinglePole
 import AnabelianGeometry.Foundations.Curves.ReductionOfUnits.Splitting
 import AnabelianGeometry.Foundations.Curves.ReductionOfUnits.PoleBound
 import AnabelianGeometry.Foundations.Curves.ReductionOfUnits.Main
-import AnabelianGeometry.Foundations.Curves.KernelOfReduction.Ultrametric
 import AnabelianGeometry.Foundations.Curves.KernelOfReduction.ClassRepresentation
-import AnabelianGeometry.Foundations.Curves.KernelOfReduction.Statements
-import AnabelianGeometry.Foundations.Curves.KernelOfReduction.LinearEstimateStatement
 import AnabelianGeometry.Foundations.Curves.KernelOfReduction.RankOneStatements
-import AnabelianGeometry.Foundations.Curves.KernelOfReduction.UltrametricStatements
-import AnabelianGeometry.Foundations.Curves.GoodReduction.FixedDivisibleClassesFinite
-import AnabelianGeometry.Foundations.Curves.GoodReduction.FixedClassesStatements
-import AnabelianGeometry.Foundations.CurvesGoodReduction.ResidueAction.ReductionOfPlaces
 import AnabelianGeometry.Foundations.CurvesGoodReduction.ResidueAction.EmbeddingValuationRing
 import AnabelianGeometry.Foundations.CurvesGoodReduction.Parts.Part01
 import AnabelianGeometry.Foundations.Curves.LiftingForms.Statements
@@ -59,13 +52,6 @@ theorem vanishingDiscParameterExists_of_liftsToDisc (hLift : RegularFunctionLift
     VanishingDiscParameterExists :=
   fun _ _ _ _ _ _ _ _ _ hC hk _ G hND h V hV =>
     exists_vanishing_discParameter_of_expansion hLift hDisc hC hk G hND h V hV
-
-theorem RTorsInjCutPar_ofValG (hLift : RegularFunctionLiftsToDisc) (hVal : DiscParameterValueInMaximalIdeal) :
-    VanishingDiscParameterExists :=
-  fun E _ O F _ _ Fb _ _ hC hk hAll G hND h V hV =>
-    exists_vanishing_discParameter_of_value hLift hC hk G hND h V hV fun t ht htu =>
-      hVal E O F Fb hC hk hAll G hND _ (h V hV).1.choose_spec.2 t ht htu V hV
-        (h V hV).1.choose_spec.1
 
 theorem RTorsInjCutPar_ofLiftG (hLift : RegularFunctionLiftsToDisc) : VanishingDiscParameterExists :=
   vanishingDiscParameterExists_of_liftsToDisc hLift K.residueDiscExpansion_holds

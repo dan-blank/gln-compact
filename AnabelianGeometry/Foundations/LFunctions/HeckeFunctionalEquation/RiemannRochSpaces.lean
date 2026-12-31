@@ -48,11 +48,6 @@ theorem isDivOf_inv₁₁ {a : K} {D : B.HDiv ka K} (ha : B.IsDivOf ka K a D) :
   intro V t ht
   rw [map_inv₀, ha V t ht, Finsupp.neg_apply, zpow_neg]
 
-theorem isDivOf_zpow₅ {a : K} {D : B.HDiv ka K} (ha : B.IsDivOf ka K a D) (n : ℤ) :
-    B.IsDivOf ka K (a ^ n) (n • D) := by
-  intro V t ht
-  rw [map_zpow₀, ha V t ht, Finsupp.smul_apply, smul_eq_mul, ← zpow_mul, mul_comm]
-
 theorem valuation_algebraMap_const_eq_one₁₂ (V : B.HPlace ka K) {c : ka} (hc : c ≠ 0) :
     V.1.valuation (algebraMap ka K c) = 1 := by
   have h1 := (V.1.valuation_le_one_iff _).2 (V.2.1 c)

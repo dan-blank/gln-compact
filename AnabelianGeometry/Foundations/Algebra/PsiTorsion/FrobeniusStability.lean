@@ -29,22 +29,6 @@ theorem S_mem : S ∈ R0 X La := by
   obtain ⟨s, hs, rfl⟩ := s_ex hC; exact pow_mem' hC hs _
 end
 
-theorem Th_zero_mem_Om (hX : X.IsFrobeniusLevelData) (n0 : ℕ) (x0 : Fin X.t → ℕ) (D : Polynomial X.Wk) (La : Finset X.A)
-    {a : X.A} (ha : a ∈ ThetaIterateSpan X n0 x0 D La) : X.ThetaOperator₂ n0 x0 0 a ∈ ThetaIterateSpan X n0 x0 D La := by
-  refine Submodule.span_induction (p := fun a _ => X.ThetaOperator₂ n0 x0 0 a ∈ ThetaIterateSpan X n0 x0 D La) ?_ ?_ ?_ ?_ ha
-  · rintro z ⟨N, j, l, hl, rfl⟩
-    rw [← Function.iterate_succ_apply' (X.ThetaOperator₂ n0 x0 0)]; exact gen_mem n0 x0 D _ j hl
-  · have e : X.ThetaOperator₂ n0 x0 0 0 = 0 := (ThL hX n0 x0 0).map_zero
-    rw [e]; exact zero_mem _
-  · intro a b _ _ ha hb; rw [Th_add]; exact add_mem ha hb
-  · intro c a _ ha; rw [Th_smul hX]; exact Submodule.smul_mem _ c ha
-
-theorem Th_zero_iterate_mem_Om (hX : X.IsFrobeniusLevelData) (n0 : ℕ) (x0 : Fin X.t → ℕ) (D : Polynomial X.Wk) (La : Finset X.A)
-    (N : ℕ) {a : X.A} (ha : a ∈ ThetaIterateSpan X n0 x0 D La) : (X.ThetaOperator₂ n0 x0 0)^[N] a ∈ ThetaIterateSpan X n0 x0 D La := by
-  induction N with
-  | zero => exact ha
-  | succ N ih => rw [Function.iterate_succ_apply']; exact Th_zero_mem_Om hX n0 x0 D La ih
-
 theorem mul_mem_theta_image_of_frobenius_stable (hX : X.IsFrobeniusLevelData) (n0 : ℕ) (x0 : Fin X.t → ℕ) (D : Polynomial X.Wk) {La : Finset X.A}
     {S : X.A} (hC : IsIntegralLiftChoice X La S) {b : X.A} (hb : ∀ m, X.Dt.si^[m] b ∈ R0 X La)
     {a : X.A} (ha : a ∈ ThetaIterateSpan X n0 x0 D La) : b * a ∈ ThetaIterateSpan X n0 x0 D La := by
@@ -57,10 +41,6 @@ theorem mul_mem_theta_image_of_frobenius_stable (hX : X.IsFrobeniusLevelData) (n
   · rw [mul_zero]; exact zero_mem _
   · intro a a' _ _ ha ha'; rw [mul_add]; exact add_mem ha ha'
   · intro c a _ ha; rw [mul_smul_comm]; exact Submodule.smul_mem _ c ha
-
-theorem si_iterate_y_mem_R0 (hX : X.IsFrobeniusLevelData) {La : Finset X.A} {S : X.A} (hC : IsIntegralLiftChoice X La S) (m : ℕ) :
-    X.Dt.si^[m] X.Dt.y ∈ R0 X La := by
-  rw [frobenius_iterate_eq_pow_pow m _ (PAdicIdealPowers.si_y_eq_y_pow_q hX)]; exact pow_mem' hC (y_mem hC) _
 
 theorem si_iterate_S_mem_R0 (hX : X.IsFrobeniusLevelData) {La : Finset X.A} {S : X.A} (hC : IsIntegralLiftChoice X La S) (m : ℕ) :
     X.Dt.si^[m] S ∈ R0 X La := by

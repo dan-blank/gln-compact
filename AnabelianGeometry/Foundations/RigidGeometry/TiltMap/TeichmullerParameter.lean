@@ -61,11 +61,6 @@ theorem isApproximateHom_mono {S S' : Type} [NormedCommRing S] [NormedCommRing S
   ⟨h.1.trans hρ, fun x y hx hy => ⟨(h.2 x y hx hy).1.trans (max_le_max le_rfl hρ), (h.2 x y hx hy).2.1.trans hρ,
     (h.2 x y hx hy).2.2.trans hρ⟩⟩
 
-theorem coverComparison_mono {r : ℕ} {O S K S' K' : Type} [NormedCommRing O] [NormedCommRing S] [NormedCommRing K]
-    [NormedCommRing S'] [NormedCommRing K'] {D : PolarGapData r O} {C : PolarGapLaurentChart D S K} {C' : PolarGapLaurentChart D S' K'} {s : S → S'} {ρ ρ' : ℝ}
-    (h : IsCompatibleApproximateHom C C' s ρ) (hρ : ρ ≤ ρ') (hρ' : ρ' < 1) : IsCompatibleApproximateHom C C' s ρ' :=
-  ⟨lt_of_lt_of_le h.1 hρ, hρ', isApproximateHom_mono h.2.2.1 hρ, fun c hc => (h.2.2.2 c hc).trans hρ⟩
-
 variable {l : ℕ} [Fact l.Prime]
 theorem mem_and_norm_le_one_of_mem_integerSubring (k : FinitePadicSubfield l) {c : ℂ_[l]} (hc : c ∈ IntegerSubring₃ k) : c ∈ k.1 ∧ ‖c‖ ≤ 1 := by
   induction hc using Subring.closure_induction with

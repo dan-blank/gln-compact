@@ -65,28 +65,6 @@ def InertiaRestrictionSurjective : Prop :=
       ∀ g ∈ twStab W, ∃ g' ∈ twStab W', ∀ (y : twT k L A l S) (y' : twT k L A l S'),
         (y' : A) = (y : A) → ((g' y' : twT k L A l S') : A) = ((g y : twT k L A l S) : A)
 
-def StabilizerEqInertia : Prop :=
-  ∀ (k L A : Type) [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A] (l : ℕ)
-    (S : Set (HPlace k L)), twBase k L A l →
-    ∀ W : towerPlace k L A l S, ((twStab W : Subgroup _) : Set (towerGaloisGroup₂ k L A l S)) = galoisInertiaSet L _ W.1
-
-def TowerAutomorphismExtends₂ : Prop :=
-  ∀ (k L A : Type) [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A] (l : ℕ)
-    (S S' : Set (HPlace k L)), twBase k L A l → S ⊆ S' →
-    ∀ ph : twT k L A l S ≃+* twT k L A l S,
-      (∀ y : L, ∃ y' : L, ph (algebraMap L _ y) = algebraMap L _ y') →
-      (∀ y : L, ∃ y' : L, ph.symm (algebraMap L _ y) = algebraMap L _ y') →
-      (∀ c : k, ∃ c' : k, ph (algebraMap L _ (algebraMap k L c)) = algebraMap L _ (algebraMap k L c')) →
-      (∀ c : k, ∃ c' : k,
-        ph.symm (algebraMap L _ (algebraMap k L c)) = algebraMap L _ (algebraMap k L c')) →
-      (∀ W : ValuationSubring (twT k L A l S), twOverSet k L S' _ W →
-        twOverSet k L S' _ (W.comap ph.toRingHom)) →
-      (∀ W : ValuationSubring (twT k L A l S), twOverSet k L S' _ W →
-        twOverSet k L S' _ (W.comap ph.symm.toRingHom)) →
-      ∃ ph' : twT k L A l S' ≃+* twT k L A l S',
-        ∀ (y : twT k L A l S) (y' : twT k L A l S'), (y' : A) = (y : A) →
-          ((ph' y' : twT k L A l S') : A) = ((ph y : twT k L A l S) : A)
-
 def CanonicalGeneratorExistsUnique : Prop :=
   ∀ (k L A : Type) [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A] (l : ℕ)
     (S : Set (HPlace k L)), twBase k L A l → ∀ z : ℕ → k, twRoots k l z →

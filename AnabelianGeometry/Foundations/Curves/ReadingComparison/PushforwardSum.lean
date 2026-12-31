@@ -43,24 +43,5 @@ theorem pu_sum_sum {ι : Type} (φ : F →ₐ[Ω] E) (s : Finset ι) (D : ι →
   | insert i s hi ih =>
     rw [Finset.sum_insert hi, Finset.sum_insert hi]
     exact pu_add_add φ (h i (Finset.mem_insert_self _ _)) (ih fun j hj => h j (Finset.mem_insert_of_mem hj))
-theorem ph_zero_zero (q : F →ₐ[Ω] E) : ZarhinThetaJacobians.IsDivisorPushforward q 0 0 := by
-  intro V; simp
-theorem ph_add_add (q : F →ₐ[Ω] E) {D₁' D₂' : HDiv Ω E} {D₁'' D₂'' : HDiv Ω F} (h₁ : ZarhinThetaJacobians.IsDivisorPushforward q D₁' D₁'') (h₂ : ZarhinThetaJacobians.IsDivisorPushforward q D₂' D₂'') :
-    ZarhinThetaJacobians.IsDivisorPushforward q (D₁' + D₂') (D₁'' + D₂'') := by
-  intro V
-  rw [Finsupp.add_apply, h₁ V, h₂ V, Finsupp.sum_add_index' (fun _ => by split_ifs <;> rfl) (fun _ _ _ => by split_ifs <;> simp)]
-theorem ph_zsmul_zsmul (q : F →ₐ[Ω] E) (m : ℤ) {D' : HDiv Ω E} {D'' : HDiv Ω F} (h : ZarhinThetaJacobians.IsDivisorPushforward q D' D'') :
-    ZarhinThetaJacobians.IsDivisorPushforward q (m • D') (m • D'') := by
-  intro V
-  rw [Finsupp.smul_apply, h V, Finsupp.sum_smul_index' (fun _ => by split_ifs <;> rfl), Finsupp.smul_sum]
-  refine Finsupp.sum_congr fun W _ => ?_
-  split_ifs <;> simp
-theorem ph_sum_sum {ι : Type} (q : F →ₐ[Ω] E) (s : Finset ι) (D' : ι → HDiv Ω E) (D'' : ι → HDiv Ω F)
-    (h : ∀ i ∈ s, ZarhinThetaJacobians.IsDivisorPushforward q (D' i) (D'' i)) : ZarhinThetaJacobians.IsDivisorPushforward q (∑ i ∈ s, D' i) (∑ i ∈ s, D'' i) := by
-  induction s using Finset.induction_on with
-  | empty => simpa using ph_zero_zero q
-  | insert i s hi ih =>
-    rw [Finset.sum_insert hi, Finset.sum_insert hi]
-    exact ph_add_add q (h i (Finset.mem_insert_self _ _)) (ih fun j hj => h j (Finset.mem_insert_of_mem hj))
 end PXsV6
 end PadicSections.G.LocalCurveModels

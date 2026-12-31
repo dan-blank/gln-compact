@@ -89,50 +89,9 @@ theorem valueOnDivisor_add {f : F} {D E : HDiv k F} {z w : k} (hD : IsValueOnDiv
   · exact exists_value_ne_zero_of_valueOnDivisor hD V h
   · exact exists_value_ne_zero_of_valueOnDivisor hE V h
 
-theorem valueOnDivisor_neg {f : F} {D : HDiv k F} {z : k} (hD : IsValueOnDivisor f D z) :
-    IsValueOnDivisor f (-D) z⁻¹ := by
-  rw [eq_valueProdOnDivisor_of_evalOnDivisor hD, ← valueProdOnDivisor_neg]
-  apply valueOnDivisor_of_exists_value_ne_zero
-  intro V hV
-  rw [Finsupp.support_neg] at hV
-  exact exists_value_ne_zero_of_valueOnDivisor hD V hV
-
 theorem valueOnDivisor_unique {f : F} {D : HDiv k F} {z w : k} (hz : IsValueOnDivisor f D z)
     (hw : IsValueOnDivisor f D w) : z = w := by
   rw [eq_valueProdOnDivisor_of_evalOnDivisor hz, eq_valueProdOnDivisor_of_evalOnDivisor hw]
-
-theorem valueOnDivisor_list_sum_single (f : F) (ps : List (HPlace k F)) (c : HPlace k F → k)
-    (h : ∀ P ∈ ps, IsValueAtPlace P f (c P) ∧ c P ≠ 0) :
-    IsValueOnDivisor f (ps.map fun P => Finsupp.single P (1 : ℤ)).sum (ps.map c).prod := by
-  induction ps with
-  | nil =>
-    refine ⟨fun _ => 1, fun V hV => by simp at hV, ?_⟩
-    simp
-  | cons P ps ih =>
-    rw [List.map_cons, List.sum_cons, List.map_cons, List.prod_cons]
-    apply valueOnDivisor_add _ (ih fun Q hQ => h Q (List.mem_cons_of_mem P hQ))
-    have hP := h P List.mem_cons_self
-    refine ⟨c, fun V hV => ?_, ?_⟩
-    · rw [Finsupp.support_single _ one_ne_zero, Finset.mem_singleton] at hV
-      subst hV; exact hP
-    · rw [Finsupp.prod_single_index (by simp), zpow_one]
-
-
-theorem memRiemannRochSpaceIff_holds : MemRiemannRochSpaceIff.{u} := fun _ _ _ _ _ X a => mem_riemannRochSpace_iff_inL₇ X a
-
-theorem linearSystem_mul : OrderConditionMul.{u} := fun _ _ _ _ _ X Y a b => inL_add_divisor_mul X Y a b
-
-theorem linearSystem_shift : MulMapsRiemannRochSpaceOnto.{u} := fun _ _ _ _ _ f E X a => inL_sub_mul_iff_of_isDivOf f E X a
-
-theorem linearSystem_sub_value : SubValueMemRiemannRochSpace.{u} :=
-  fun _ _ _ _ _ X f P c => inL_sub_single_sub_value X f P c
-
-theorem valueOnDivisorLaws_holds : ValueOnDivisorLaws.{u} := fun _ _ _ _ _ f =>
-  ⟨fun _ _ _ _ => valueOnDivisor_add, fun _ _ => valueOnDivisor_neg, fun _ _ _ => valueOnDivisor_unique,
-    fun ps c h => valueOnDivisor_list_sum_single f ps c h⟩
-
-theorem exists_value_on_divisor_of_unit : ExistsValueOnDivisor.{0} := fun k F _ _ _ _ hF f D hD =>
-  ⟨_, evalOnDivisor_valueProdOnDivisor (CBaseT_base k F hF).2.2.2.2.2.1 hD⟩
 
 end K
 end PadicSections

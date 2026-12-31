@@ -1,6 +1,5 @@
 import Mathlib
 import AnabelianGeometry.Foundations.CurvesGoodReduction.Curves.BasicProperties
-import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.RationalFunctionSubfield
 import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.ComparisonOfDefinitions
 import AnabelianGeometry.Foundations.Curves.Curves.WeilDifferentials.RiemannRoch
 

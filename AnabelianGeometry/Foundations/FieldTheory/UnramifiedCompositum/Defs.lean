@@ -57,9 +57,6 @@ def gen (p : ℕ) (P : ValuationSubring (HE.Cl (RatFunc F)) → Prop) :
 
 theorem MV_eq_gen (p : ℕ) (c : F) : HE.MaximalSolvablePrimeToPExtension₂ p c = gen p (HE.OffFour c) := rfl
 
-theorem maximalSolvableTameExtension_eq_gen (p : ℕ) (T : Set (HE.Cl (RatFunc F))) :
-    MaximalSolvablePrimeToPExtension p T = gen p (fun w => ∀ t ∈ T, ¬ w.valuation t < 1) := rfl
-
 theorem kz_le_generated (p : ℕ) (P : ValuationSubring (HE.Cl (RatFunc F)) → Prop) :
     ∀ x ∈ HE.kz (F := F) p, x ∈ gen p P := by
   intro x hx

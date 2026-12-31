@@ -59,21 +59,3 @@ theorem cu (hP : Pts) (h1 : PushforwardRelDimOne) (hb : Base ka kb l) {a : A} (h
   have := e4 m hm
   rwa [h.ct, sq_loc hP hb hN dvd_rfl hN.1 h hu, map_inv, map_pow] at this
 end PadicSections.G.FunctionFieldLanglands.GenericPurity
-namespace PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution
-open GenericPurity
-theorem gap_of (hP : Pts) (h1 : PushforwardRelDimOne) : Gap := by
-  intro ka kb _ _ _ l _ A _ _ _ a P io hb hN ht hu hp c B1 B2 hc ⟨g, hg⟩ h2 h3 h4 h5 x hx
-  obtain ⟨c', F, c1, c2, c3, c4⟩ := cu hP h1 hb hN ht
-  obtain rfl := Nat.dvd_antisymm (c3 g c hg) (h2 F c' c2)
-  obtain ⟨T, L, e1, e2, e3, e4⟩ := c4 P io 1 one_pos hu (by simpa using isPureOfModulus_of_pure hP hb hN hu hp)
-  have := hN.2.1
-  have := q2 hb
-  obtain ⟨C, hC⟩ := exists_ncard_rational_points_le hP hb (d := 1) (by simpa using ht)
-  rw [mul_one] at e2 e3
-  refine (cntTop (B := c' • B2.map io) (C := c' • B1.map io) (by positivity) 1 (fun m hm => ?_) (fun y hy => ?_) e2 e3 (by simp [e1, h3])).2 _
-    ((Multiset.mem_nsmul_of_ne_zero (by omega)).2 (Multiset.mem_map_of_mem _ hx))
-  · rw [← (e4 m hm).2, ps_nsmul, ps_nsmul, ps_map, ps_map]
-    refine Eq.trans ?_ ((congrArg io (h5 m hm)).symm.trans (io.toAddMonoidHom.map_finsum_mem _ (hC _ (Nat.mul_pos hc hm) _ fun z hz => hz.2).1))
-    simp [ps, mul_sub]
-  · obtain ⟨w, hw, rfl⟩ := Multiset.mem_map.1 (Multiset.mem_of_mem_nsmul hy); exact h4 w hw
-end PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution

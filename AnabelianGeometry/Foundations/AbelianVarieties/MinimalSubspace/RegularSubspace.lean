@@ -1,6 +1,5 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Statements.CurvesAndJacobians.Part13
-import AnabelianGeometry.Foundations.AbelianVarieties.MinimalSubspace.RegularSubspaceStatement
 import AnabelianGeometry.Foundations.AbelianVarieties.MinimalSubspace.SpanIntersection
 import AnabelianGeometry.Foundations.AbelianVarieties.MinimalSubspace.AlgebraicValuesStatement
 
@@ -56,57 +55,6 @@ theorem decomp (L0 L : IntermediateField K Ω) (hle : L0 ≤ L) (A : Submodule L
   have hr := hrep i
   calc _ = (∑ l, (π l (c i) : Ω) * (b l : Ω)) * (g i : X → Ω) x := by rw [← hr]
     _ = _ := by rw [Finset.sum_mul]; exact Finset.sum_congr rfl fun l _ => by ring
-
-end RegularComponents
-
-section RS
-
-variable {K k Ω : Type} [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
-  [IsScalarTower K k Ω]
-
-def RegularComponents.RgS {T : ThetaVarietyData K Ω} {C₁ C₂ : Cv K Ω} (S : Sf T C₁ C₂) (L0 : IntermediateField K Ω) :
-    Submodule L0 (S.X → Ω) where
-  carrier := {γ | S.IsRegularSection L0 γ}
-  add_mem' := by
-    intro γ γ' hγ hγ' x s V₁ V₂ τ₁ τ₂ h1 h2 h3 h4 h5 h6
-    have e := add_mem (hγ x s V₁ V₂ τ₁ τ₂ h1 h2 h3 h4 h5 h6) (hγ' x s V₁ V₂ τ₁ τ₂ h1 h2 h3 h4 h5 h6)
-    simpa [add_div] using e
-  zero_mem' := by
-    intro x s V₁ V₂ τ₁ τ₂ _ _ _ _ _ _
-    simp
-  smul_mem' := by
-    intro a γ hγ x s V₁ V₂ τ₁ τ₂ h1 h2 h3 h4 h5 h6
-    have ha : (a : Ω) ∈ s.w := (h1 a a.2).1
-    have e := mul_mem ha (hγ x s V₁ V₂ τ₁ τ₂ h1 h2 h3 h4 h5 h6)
-    rw [SpanFieldIntersection.smul_fun_apply, mul_div_assoc]
-    exact e
-
-end RS
-
-namespace RegularComponents
-
-def ComponentsAreRegular : Prop :=
-  ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
-    [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ (h : ℕ) (T : ThetaVarietyData K Ω), T.IsThetaVariety p k h →
-  ∀ (C₁ C₂ : Cv K Ω) (S : Sf T C₁ C₂) (U : T.M → C₁.Dv × C₂.Dv → Submodule Ω (TensorFunctionField C₁ C₂)), S.IsAdmissible₂ k p →
-    Gd p h (k0 K k Ω) S.Δ₁ S.Δ₂ T S.π₁ S.π₂ U →
-  ∀ n : ℕ, 1 ≤ n → ∀ (L : IntermediateField K Ω) (Ψ : S.X → Ω), S.IsGenericFamilyDatum h (k0 K k Ω) U n L Ψ →
-    ∀ (r : ℕ) (b : Fin r → Ω) (ψ : Fin r → S.X → Ω), (∀ l, b l ∈ L) → LinearIndependent (k0 K k Ω) b →
-      (∀ l, ψ l ∈ S.NN h (k0 K k Ω) U n) → Ψ = (fun x => ∑ l, b l * ψ l x) → ∀ l, S.IsRegularSection (k0 K k Ω) (ψ l)
-
-theorem regularExistence_of_componentsAreRegular (hN0a : N0a) (hC : ComponentsAreRegular) : RegularExistence.ExR := by
-  intro p K k Ω _ _ _ _ _ _ _ hp hU h T hT C₁ C₂ S U hOK hGd n hn
-  have hN := hN0a p K k Ω hp hU h T hT C₁ C₂ S U hOK hGd n hn
-  refine ⟨S.NN h (k0 K k Ω) U n ⊓ RgS S (k0 K k Ω), ⟨fun γ hγ => hN.1.1 γ hγ.1, fun L Ψ hΨ => ?_⟩,
-    fun γ hγ => hγ.2⟩
-  have hkL := MinimalSubspaceStatements.k0_le hU L hΨ.1
-  obtain ⟨r, b, ψ, hbL, hbi, hψ, hΨe⟩ := decomp (k0 K k Ω) L hkL _ Ψ (hN.1.2 L Ψ hΨ)
-  have hR := hC p K k Ω hp hU h T hT C₁ C₂ S U hOK hGd n hn L Ψ hΨ r b ψ hbL hbi hψ hΨe
-  rw [hΨe]
-  have : (fun x => ∑ l, b l * ψ l x) = ∑ l, (⟨b l, hbL l⟩ : L) • ψ l := by
-    funext x; simp only [Finset.sum_apply]; exact Finset.sum_congr rfl fun l _ => rfl
-  rw [this]
-  exact Submodule.sum_mem _ fun l _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨hψ l, hR l⟩)
 
 end RegularComponents
 

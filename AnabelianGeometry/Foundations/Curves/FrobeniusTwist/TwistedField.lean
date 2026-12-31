@@ -50,10 +50,6 @@ theorem linearIndependent_map_semilinearEquiv {n : ℕ} (v : Fin n → F) (h : L
   have := h _ h1 i
   simpa using this
 
-theorem linearIndependent_iff_map_twist {n : ℕ} (v : Fin n → F) :
-    LinearIndependent k v ↔ LinearIndependent k (fun i => e (v i)) :=
-  ⟨linearIndependent_map_semilinearEquiv e σ he v, fun h => by simpa using linearIndependent_map_semilinearEquiv e.symm σ.symm (he_symm e σ he) _ h⟩
-
 end Gen
 
 variable {k Ω : Type} [Field k] [Field Ω] [Algebra k Ω]

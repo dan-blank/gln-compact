@@ -1,10 +1,10 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Curves.TowerPoints.ResiduePoints
 import AnabelianGeometry.Foundations.FundamentalGroups.ChainLifting.MoebiusCoordinate
-import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroFiniteness.SectionStatements
-import AnabelianGeometry.Foundations.NumberFields.FrobeniusPlaces.HermiteFrobeniusStatement
-import AnabelianGeometry.Foundations.NumberFields.FrobeniusPlaces.GoodPlaceStatement
-import AnabelianGeometry.Foundations.FundamentalGroups.TripodGroup.CompactGroupStatements
+import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroFiniteness.CoordinateChange
+import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroFiniteness.Statement
+import AnabelianGeometry.Foundations.ProfiniteGroups.LowerCentralSeries.Statement
+import AnabelianGeometry.Foundations.FundamentalGroups.TowerReduction.Gluing
 
 noncomputable section
 
@@ -42,12 +42,6 @@ def C3 : Prop := ∀ l : ℕ, l.Prime → ∀ (K : Type) [Field K] [NumberField 
   ∀ (V V' : ValuationSubring (TM K l)) (x x' : HE.Cl K), LiesOverResiduePoint l u V x → LiesOverResiduePoint l u V' x' →
     u.valuation (x - x') < 1 → ∃ f ∈ (Tpi K l).ker, Sim (V.comap f.1.2.toRingHom) V'
 
-def PointLiftsConjugate : Prop := ∀ l : ℕ, l.Prime → ∀ (K : Type) [Field K] [NumberField K],
-  ∀ u : ValuationSubring (HE.Cl K), u.valuation (l : HE.Cl K) = 1 →
-  ∀ (V V' : ValuationSubring (TM K l)) (x x' : HE.Cl K) (e e' : TripodPairGroup K l), LiesOverResiduePoint l u V x → LiesOverResiduePoint l u V' x' →
-    u.valuation (x - x') < 1 → PreservesValuationSubring e V → PreservesValuationSubring e' V' → Tpi K l e = Tpi K l e' →
-    ∃ f ∈ (Tpi K l).ker, e' = f⁻¹ * e * f
-
 def P0 : Prop := ∀ l : ℕ, l.Prime → ∀ (K : Type) [Field K] [NumberField K],
   ∀ x : K, x ≠ 0 → x ≠ 1 → ∃ (V : ValuationSubring (TM K l)) (s : (⊤ : Subgroup (HE.GK K)) →* TripodPairGroup K l),
     LiesOverResiduePoint l ⊤ V (algebraMap K (HE.Cl K) x) ∧ Continuous s ∧
@@ -59,21 +53,6 @@ def P1 : Prop := ∀ l : ℕ, l.Prime → ∀ (K : Type) [Field K] [NumberField 
   ∀ (V : ValuationSubring (TM K l)) (x : HE.Cl K) (u : ValuationSubring (HE.Cl K)), LiesOverResiduePoint l ⊤ V x →
     u.valuation x = 1 → u.valuation (1 - x) = 1 → ∃ V₁ : ValuationSubring (TM K l), LiesOverResiduePoint l u V₁ x ∧
     ∀ e : TripodPairGroup K l, PreservesValuationSubring e V → (∀ c, Tpi K l e c ∈ u ↔ c ∈ u) → PreservesValuationSubring e V₁
-
-def TowerChainWeightStatement : Prop := ∀ l : ℕ, l.Prime → ∀ (K : Type) [Field K] [NumberField K],
-  ∀ (S : Set (ValuationSubring K)) (G' : Subgroup (HE.GK K)) (s s' : (⊤ : Subgroup (HE.GK K)) →* TripodPairGroup K l),
-    S.Finite → ContainsPlacesOverPrime l S → IsOpen (G' : Set (HE.GK K)) → Continuous s → Continuous s' →
-    (∀ g, Tpi K l (s g) = (g : HE.GK K) ∧ Tpi K l (s' g) = (g : HE.GK K)) →
-    (∀ (p : ℕ) g (u : ValuationSubring (HE.Cl K)), p.Prime → u ≠ ⊤ → HE.below u ∉ S → g.1 ∈ G' →
-      HE.Fr p g.1 u 1 → ∃ f ∈ (Tpi K l).ker, s' g = f⁻¹ * s g * f) → IsConjugateSectionByKernel s s'
-
-def TowerChainFirstImplication : Prop := TripodTowerInChainsAllPrimes → C0 → C1
-def TowerChainSecondImplication : Prop := C0 → C3
-def PointLiftsConjugateOfChains : Prop := C1 → C3 → PointLiftsConjugate
-def WfOf : Prop :=
-  HermiteFrobeniusOpenSubgroup → CuspGeneratorsGenerateAllPrimes → CocycleWeightSplitting → CocycleTrivial → GoodOfDegreeOneFrobenius → TripodGeometricGroupAllPrimes → TowerChainWeightStatement
-def TowerChainImplication : Prop := C1 → P0 → P1 → S2M
-def TowerChainOfResiduePointUniqueness : Prop := ResiduePointUniqueAllPrimes → PointLiftsConjugate → P1 → S2R
 
 end TwoAdicTowerPoints
 end G

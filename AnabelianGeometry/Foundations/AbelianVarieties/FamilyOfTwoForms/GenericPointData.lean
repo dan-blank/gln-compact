@@ -2,7 +2,6 @@ import Mathlib
 import AnabelianGeometry.Foundations.AbelianVarieties.FamilyOfTwoForms.FromParts
 import AnabelianGeometry.Foundations.AbelianVarieties.FamilyOfTwoForms.Main
 import AnabelianGeometry.Foundations.Curves.CartierStableForms.NegativeMorphism
-import AnabelianGeometry.Foundations.Curves.CartierStableForms.ImageStabilization
 import AnabelianGeometry.Foundations.AbelianVarieties.GenericPowerRoots.Finiteness
 import AnabelianGeometry.Foundations.AbelianVarieties.ThetaDivisorExistence.Main
 import AnabelianGeometry.Foundations.AbelianVarieties.ThetaPullbackSum.Main
@@ -20,17 +19,6 @@ open scoped TensorProduct
 namespace PadicSections.G.Mv
 
 open PadicSections.G.ThetaVarieties
-
-def TwoFormFamilyGenericPoint.GenericPointDataExist : Prop :=
-  ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
-    [IsScalarTower K k Ω] (h : ℕ) (T : ThetaVarietyData K Ω) (C C' : Cv K Ω) (Δ : CoordinateDerivation₂ C) (Δ' : CoordinateDerivation₂ C')
-    (π : C.CurvePlace₂ → ZarhinThetaJacobians.ThetaQuotientGroup T) (π' : C'.CurvePlace₂ → ZarhinThetaJacobians.ThetaQuotientGroup T) (ks : C.F → Ω) (ks' : C'.F → Ω),
-    TwoFormFamilyDefs.Hyp k p h T Δ Δ' π π' ks ks' → Hh → ∀ E : ℕ,
-  ∀ (a : T.M) (D₁ : C'.Dv × C.Dv), T.Gen h (k0 K k Ω) a →
-    K2 T (fun V => (-((p ^ E : ℕ) : ℤ)) • π' V) (fun V => (-((p ^ E : ℕ) : ℤ)) • π V) a D₁ →
-    ∃ (D : C.Dv) (D' : C'.Dv) (f' : C'.F) (f : C.F) (Bm : Δ'.FormsWithBoundedPoles (-(p ^ E • D')) →ₗ[Ω] C.F),
-      HasThetaPullbackDatum C T π a D ∧ HasThetaPullbackDatum C' T π' a D' ∧ f' ≠ 0 ∧ f ≠ 0 ∧ B.IsDivOf Ω C'.F f' (D₁.1 + p ^ E • D') ∧
-      B.IsDivOf Ω C.F f (D₁.2 + p ^ E • D) ∧ TwoFormFamilyDefs.PS p Δ Δ' ks ks' E D D' Bm
 
 section S
 
@@ -66,14 +54,6 @@ theorem hasThetaPullbackDatum_neg_nsmul (hp : p.Prime) (hU : IsUniversalDomain p
   have e1 : (-fun V => n • π V) = fun V => (-(n : ℤ)) • π V := by
     funext V; simp only [Pi.neg_apply, neg_smul, natCast_zsmul]
   rwa [e1] at h1
-
-theorem iteratedCartierImage_stabilizes (hCa0 : CartierOperatorStatement) (hp : p.Prime) (hU : IsUniversalDomain p K k Ω) {C : Cv K Ω} (hC : C.IsCurveModel)
-    (Δ : CoordinateDerivation₂ C) (X : C.Dv) : ∃ c₀ : ℕ, ∀ c ≥ c₀, IteratedCartierImage p Δ c X = StableCartierImage p Δ X := by
-  obtain ⟨c₀, hc₀⟩ := cartier_iterate_image_stabilizes hCa0 hp hU C hC Δ X
-  refine ⟨c₀, fun c hc => Set.Subset.antisymm (hc₀ c hc) ?_⟩
-  intro x hx
-  obtain ⟨x', hx', rfl⟩ := hx c
-  exact ⟨x', hx', rfl⟩
 
 end S
 

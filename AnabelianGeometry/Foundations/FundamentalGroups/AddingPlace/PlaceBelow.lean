@@ -40,32 +40,6 @@ theorem exists_compatible_primitive_roots {k : Type} [Field k] [IsAlgClosed k] {
   exact (Classical.choose_spec (exists_primitiveRoot_succ_pow_eq hl hlk a (f a).1 (f a).2)).1
 
 
-theorem twHypS_insert {k L : Type} [Field k] [Field L] [Algebra k L] {S : Set (HPlace k L)}
-    {x : HPlace k L} (hx : x ∉ S) (h : twHypS S) : twHypS (insert x S) := by
-  refine ⟨h.1.insert x, fun g hg => ?_⟩
-  have := h.2 g hg
-  rw [Set.ncard_insert_of_notMem hx h.1]; push_cast; linarith
-
-theorem mem_valuationSubring_of_isAlgebraic₂ {L E : Type} [Field L] [Field E] [Algebra L E] [Algebra.IsAlgebraic L E]
-    (W : ValuationSubring E) (hW : ∀ y : L, algebraMap L E y ∈ W) (a : E) : a ∈ W := by
-  let f : L →+* W := (algebraMap L E).codRestrict W.toSubring hW
-  letI : Algebra L W := f.toAlgebra
-  haveI : IsScalarTower L W E := IsScalarTower.of_algebraMap_eq (fun y => rfl)
-  have h1 : IsIntegral L a := (Algebra.IsAlgebraic.isAlgebraic a).isIntegral
-  have h2 : IsIntegral W a := h1.tower_top
-  obtain ⟨y, hy⟩ := (IsIntegrallyClosed.isIntegral_iff (R := W) (K := E)).1 h2
-  rw [← hy]; exact y.2
-
-def towerPlaceBelow₃ {k L A : Type} [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A]
-    [Algebra.IsAlgebraic L A] {l : ℕ} {S : Set (HPlace k L)} (W : towerPlace k L A l S) : HPlace k L :=
-  ⟨W.1.comap (algebraMap L _), fun c => W.2.2 c, fun h => W.2.1 (by
-    haveI : Algebra.IsAlgebraic L (twT k L A l S) :=
-      inferInstance
-    ext a
-    refine ⟨fun _ => ValuationSubring.mem_top a, fun _ => mem_valuationSubring_of_isAlgebraic₂ W.1 (fun y => by
-      have : y ∈ (⊤ : ValuationSubring L) := ValuationSubring.mem_top y
-      rw [← h] at this; exact this) a⟩)⟩
-
 end G
 end PadicSections
 

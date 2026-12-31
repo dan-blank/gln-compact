@@ -13,31 +13,6 @@ theorem comparison_d_gen (j : Fin (r + 1)) (z : Ω) (hz : ‖b.j z‖ < 1) : df 
   rw [X.cls.2]; exact AddSubgroup.subset_closure ⟨j, z, hz, rfl⟩
 theorem discClassSum_mem (s : Fin (r + 1) × Ω →₀ ℤ) (hs : ∀ q ∈ s.support, ‖b.j q.2‖ < 1) : discClassSum X s ∈ M.SameDiscClasses :=
   AddSubgroup.sum_mem _ fun q hq => AddSubgroup.zsmul_mem _ (comparison_d_gen X q.1 q.2 (hs q hq)) _
-theorem comparison_d_rep (y : Pic Ω F) (hy : y ∈ M.SameDiscClasses) : ∃ s : Fin (r + 1) × Ω →₀ ℤ, (∀ q ∈ s.support, ‖b.j q.2‖ < 1) ∧ y = discClassSum X s := by
-  rw [X.cls.2] at hy
-  induction hy using AddSubgroup.closure_induction with
-  | mem x hx =>
-    obtain ⟨j, z, hz, rfl⟩ := hx
-    refine ⟨Finsupp.single (j, z) 1, fun q hq => ?_, ?_⟩
-    · rw [Finsupp.mem_support_iff, Finsupp.single_apply] at hq
-      split_ifs at hq with h
-      · rw [← h]; exact hz
-      · exact absurd rfl hq
-    · rw [discClassSum, Finsupp.sum_single_index (by simp), one_smul]
-  | zero => exact ⟨0, by simp, by simp [discClassSum]⟩
-  | add x y _ _ hx hy =>
-    obtain ⟨s, hs, rfl⟩ := hx
-    obtain ⟨s', hs', rfl⟩ := hy
-    refine ⟨s + s', fun q hq => ?_, ?_⟩
-    · rcases Finset.mem_union.mp (Finsupp.support_add hq) with h | h
-      · exact hs q h
-      · exact hs' q h
-    · rw [discClassSum, discClassSum, discClassSum, Finsupp.sum_add_index' (by simp) (fun _ _ _ => add_smul _ _ _)]
-  | neg x _ hx =>
-    obtain ⟨s, hs, rfl⟩ := hx
-    refine ⟨-s, fun q hq => hs q (by rwa [Finsupp.support_neg] at hq), ?_⟩
-    rw [discClassSum, discClassSum]
-    simp only [Finsupp.sum, Finsupp.support_neg, Finsupp.neg_apply, neg_smul, Finset.sum_neg_distrib]
 theorem io_discClassSum_eq_dv (s : Fin (r + 1) × Ω →₀ ℤ) (hs : ∀ q ∈ s.support, ‖b.j q.2‖ < 1) :
     X.io ⟨discClassSum X s, discClassSum_mem X s hs⟩ = S.dv (s.mapDomain fun q => (q.1, b.j q.2)) := by
   have e : (⟨discClassSum X s, discClassSum_mem X s hs⟩ : M.SameDiscClasses) =

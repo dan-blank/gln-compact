@@ -1,4 +1,5 @@
-import AnabelianGeometry.Foundations.GaloisCohomology.LatticeCocycles.Surjectivity
+import AnabelianGeometry.Foundations.GaloisCohomology.LatticeCocycles.GeometricCocycle
+import AnabelianGeometry.Foundations.GaloisCohomology.FreeProLCocycles.FreeOnGenerators
 noncomputable section
 namespace PadicSections.G.AffineCurveCorrespondences
 open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots EulerProductAndPowerSums Classical

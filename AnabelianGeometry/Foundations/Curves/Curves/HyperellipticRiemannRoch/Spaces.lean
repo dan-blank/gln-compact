@@ -30,8 +30,6 @@ def RiemannRochSpace₃ (D : PadicSections.B.HDiv K F) : Submodule K F where
     have hc : V.1.valuation (algebraMap K F c) ≤ 1 := (V.1.valuation_le_one_iff _).2 (V.2.1 c)
     exact (mul_le_of_le_one_left' hc).trans (ha V t ht)
 
-theorem mem_riemannRochSubspace_iff (D : PadicSections.B.HDiv K F) (h : F) : h ∈ RiemannRochSpace₃ D ↔ PadicSections.B.InL D h := Iff.rfl
-
 theorem unif_val_pos (V : PadicSections.B.HPlace K F) {t : F} (ht : PadicSections.B.IsUnif V t) :
     0 < V.1.valuation t := zero_lt_iff.2 (PadicSections.B.Voc_unif_ne_zero V ht)
 

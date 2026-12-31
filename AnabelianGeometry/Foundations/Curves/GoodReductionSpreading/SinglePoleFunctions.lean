@@ -1,8 +1,17 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Curves.GoodReductionSpreading.SeparableData
-import AnabelianGeometry.Foundations.Curves.Shafarevich.DeuringReduction
+import AnabelianGeometry.Foundations.Curves.Shafarevich.Part01
+import AnabelianGeometry.Foundations.Curves.Shafarevich.IndependenceAlmostEverywhere
+import AnabelianGeometry.Foundations.Curves.Shafarevich.RankOneClosure
+import AnabelianGeometry.Foundations.Curves.FunctionFields.SinglePoleFunction
 import AnabelianGeometry.Foundations.Curves.Shafarevich.PlaceExists
-import AnabelianGeometry.Foundations.Curves.DegreeOnePlace.Table
+import AnabelianGeometry.Foundations.Curves.Curves.PoleOrders.TableExistence
+import AnabelianGeometry.Foundations.Curves.Curves.PoleOrders.AlgebraicOverRational
+import AnabelianGeometry.Foundations.Curves.Curves.PoleOrders.RegularFunctionsConstant
+import AnabelianGeometry.Foundations.Curves.DegreeOnePlace.Uniformizer
+import AnabelianGeometry.Foundations.FunctionFields.DivisorNorm.ResidueDegreeOne
+import AnabelianGeometry.Foundations.CurvesGoodReduction.SurfaceGroup.ProPPresentation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.CurveGroupPresentation.Theorems
 
 noncomputable section
 

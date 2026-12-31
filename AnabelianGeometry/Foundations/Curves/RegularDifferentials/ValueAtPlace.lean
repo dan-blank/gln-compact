@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.RegularDifferentials.DualFamilyStatement
+import AnabelianGeometry.Foundations.Statements.CurvesAndJacobians.Part12
 import AnabelianGeometry.Foundations.Curves.FunctionFieldPlaces.PrincipalDegreeZero
 import AnabelianGeometry.Foundations.Curves.ResidueTheorem.CanonicalDegree
 import AnabelianGeometry.Foundations.Curves.ResidueTheorem.BoundingDivisor
@@ -48,10 +48,5 @@ theorem vl_mem_of_pt_of_mem_FL {L : IntermediateField K Ω} {V : C.CurvePlace₂
     (hf : f ∈ C.FunctionSubfieldOver L) (hV : f ∈ V.1) : C.vl V f ∈ L := by
   obtain ⟨a, ha, h⟩ := hPt.2 f hf hV
   rw [value_eq_of_valuation_sub_lt_one₂ V h]; exact ha
-
-theorem valuation_sub_value_lt_one_of_mem (V : C.CurvePlace₂) {f : C.F} (hV : f ∈ V.1) (hex : ∃ a : Ω, V.1.valuation (f - algebraMap Ω C.F a) < 1) :
-    V.1.valuation (f - algebraMap Ω C.F (C.vl V f)) < 1 := by
-  obtain ⟨a, ha⟩ := hex
-  rw [value_eq_of_valuation_sub_lt_one₂ V ha]; exact ha
 
 end PadicSections.G.Mv.PlaceValueBasics

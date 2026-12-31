@@ -60,10 +60,6 @@ theorem lcsClass_inv (k : ℕ) {g : E} (hg : g ∈ lcsTerm E k) :
     lcsClass E k g⁻¹ = - lcsClass E k g := by
   rw [lcsClass_pos E k _ (inv_mem hg), lcsClass_pos E k _ hg]; rfl
 
-theorem lcsClass_zpow (k : ℕ) {g : E} (hg : g ∈ lcsTerm E k) (n : ℤ) :
-    lcsClass E k (g ^ n) = n • lcsClass E k g := by
-  rw [lcsClass_pos E k _ (zpow_mem hg n), lcsClass_pos E k _ hg]; rfl
-
 theorem lcsClass_surj (k : ℕ) (m : lcsQuotientAdd E k) :
     ∃ g ∈ lcsTerm E k, lcsClass E k g = m := by
   obtain ⟨x, hx⟩ := QuotientGroup.mk_surjective (Additive.toMul m)
@@ -72,27 +68,7 @@ theorem lcsClass_surj (k : ℕ) (m : lcsQuotientAdd E k) :
   show Additive.ofMul (QuotientGroup.mk x : lcsQuotient E k) = m
   rw [hx]; rfl
 
-theorem lcsClass_eq_zero_of_mem_succ (k : ℕ) {w : E} (hw : w ∈ lcsTerm E (k + 1)) : lcsClass E k w = 0 := by
-  rw [lcsClass_pos E k w (lcsTerm_succ_le E k hw)]
-  show Additive.ofMul _ = Additive.ofMul 1
-  congr 1
-  rw [QuotientGroup.eq_one_iff, Subgroup.mem_subgroupOf]
-  exact hw
-
-theorem inv_mul_mem_lcsTerm_succ_of_lcsClass_eq (k : ℕ) {g g' : E} (hg : g ∈ lcsTerm E k) (hg' : g' ∈ lcsTerm E k)
-    (h : lcsClass E k g = lcsClass E k g') : g⁻¹ * g' ∈ lcsTerm E (k + 1) := by
-  rw [lcsClass_pos E k g hg, lcsClass_pos E k g' hg'] at h
-  have h2 := Additive.ofMul.injective h
-  rw [QuotientGroup.eq, Subgroup.mem_subgroupOf] at h2
-  exact h2
-
 theorem lcsTerm_normal (k : ℕ) : (lcsTerm E k).Normal := inferInstance
-
-theorem lcsClass_conj (k m : ℕ) {a c : E} (ha : a ∈ lcsTerm E m) (hc : c ∈ lcsTerm E k) :
-    lcsClass E k (a * c * a⁻¹) = lcsClass E k c := by
-  have e : a * c * a⁻¹ = ⁅a, c⁆ * c := by simp [commutatorElement_def, mul_assoc]
-  have h1 : ⁅a, c⁆ ∈ lcsTerm E (k + 1) := lcsTerm_antitone E (by omega) (commutator_mem_lcsTerm_add_succ E ha hc)
-  rw [e, lcsClass_mul E k (lcsTerm_succ_le E k h1) hc, lcsClass_eq_zero_of_mem_succ E k h1, zero_add]
 
 end
 
