@@ -55,9 +55,6 @@ theorem GaussNormLe₃.add (hf : GaussNormLe₃ b f) (hg : GaussNormLe₃ b g) :
 theorem GaussNormLe₃.sum {J : Type*} {s : Finset J} {F : J → K⟦X⟧} (hb : 0 ≤ b) (h : ∀ j ∈ s, GaussNormLe₃ b (F j)) : GaussNormLe₃ b (∑ j ∈ s, F j) := fun k => by
   rw [map_sum]; exact IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg hb fun j hj => h j hj k
 
-theorem GaussNormLe₃.nsmul (h : GaussNormLe₃ b f) (n : ℕ) : GaussNormLe₃ b (n • f) := fun k => by
-  rw [map_nsmul]; exact (IsUltrametricDist.norm_nsmul_le _ _).trans (h k)
-
 theorem coeff_mul_le {k : ℕ} (hf : ∀ l ≤ k, ‖PowerSeries.coeff l f‖ ≤ a) (hg : ∀ l ≤ k, ‖PowerSeries.coeff l g‖ ≤ b) :
     ‖PowerSeries.coeff k (f * g)‖ ≤ a * b := by
   have ha := (norm_nonneg _).trans (hf k le_rfl)

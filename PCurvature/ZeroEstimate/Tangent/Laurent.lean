@@ -44,8 +44,6 @@ theorem Van.pow (hy : Van a y) : ∀ i : ℕ, Van (a * i) (y ^ i)
   | 0 => by simpa using van_single 0 (1 : R)
   | i + 1 => by simpa [mul_add, pow_succ] using (hy.pow i).mul hy
 
-theorem coeff_C_mul (c : R) (y : R⸨X⸩) (n : ℤ) : (HahnSeries.C c * y).coeff n = c * y.coeff n := by simp
-
 def Ord (n : ℤ) (M : Matrix ι ι R⸨X⸩) : Prop := ∀ i j, Van n (M i j)
 
 namespace Ord

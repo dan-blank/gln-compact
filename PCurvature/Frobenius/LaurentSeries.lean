@@ -21,8 +21,6 @@ theorem theta_mul (f g : R⸨X⸩) : theta (f * g) = f * theta g + g * theta f :
   ext k; by_cases h : k = n <;> simp [h]
 
 @[simp] theorem theta_one : theta (1 : R⸨X⸩) = 0 := by simpa using theta_single 0 (1 : R)
-@[simp] theorem theta_natCast (n : ℕ) : theta (n : R⸨X⸩) = 0 := by induction n <;> simp_all
-
 theorem Ord.mono (h : Ord a f) (l : b ≤ a) : Ord b f := fun k hk => h k (hk.trans_le l)
 theorem Ord.zero : Ord a (0 : R⸨X⸩) := fun _ _ => rfl
 theorem Ord.add (h : Ord a f) (h' : Ord a g) : Ord a (f + g) := fun k l => by simp [h k l, h' k l]

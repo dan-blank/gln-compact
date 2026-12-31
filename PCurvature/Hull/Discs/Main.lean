@@ -19,14 +19,8 @@ theorem sum_disc_mulVec (a ρ z : σ → R) (x : (σ → Fin M) → R) :
   simp only [← this, Fintype.prod_sum, Matrix.mulVec, dotProduct, Finset.sum_mul, Finset.mul_sum, Finset.prod_mul_distrib]
   exact Finset.sum_comm.trans (by simp only [disc, Matrix.of_apply, mul_assoc, mul_left_comm])
 
-theorem Grid.exact (K : ℕ) {n : ℕ} (hn : 0 < n) : Grid K (K * n) (·.1 * n) := ⟨n, 0, hn, rfl, by simp⟩
-
 theorem Grid.of_le (hK : 0 < K) (h : K * K ≤ M) : Grid K M (grid K M) :=
   ⟨M / K, M % K, (M.mod_lt hK).trans_le ((Nat.le_div_iff_mul_le hK).2 h), (M.div_add_mod K).symm, fun _ => rfl⟩
-
-theorem Grid.mul {cut : ℕ × ℕ → ℕ} (h : Grid K M cut) {p : ℕ} (hp : 0 < p) : Grid K (p * M) (p * cut ·) := by
-  obtain ⟨n, r, hr, rfl, h⟩ := h
-  exact ⟨p * n, p * r, by gcongr, by ring, fun c => by simp only [h]; ring⟩
 
 theorem Fits.grid {𝒰 : Filter ℕ} {share : γ → ℝ} {M cut} (h : Fits 𝒰 share M cut) (h𝒰 : 𝒰 ≤ atTop) (hK : 0 < K) :
     Fits 𝒰 (Sum.elim share fun c : ℕ × ℕ => c.1 / K) M (fun N => Sum.elim (cut N) (grid K (M N))) ∧ ∀ᶠ N in 𝒰, Grid K (M N) (grid K (M N)) := by

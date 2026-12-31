@@ -26,12 +26,6 @@ theorem reindex (h : Loc θ B) (s : κ ≃ ι) : Loc θ (B.submatrix s s) := by
   obtain ⟨H, e, hH, h⟩ := loc_iff.1 h
   exact loc_iff.2 ⟨H.submatrix s s, e ∘ s, by simpa using hH, fun i j => by simp [h]⟩
 
-theorem sum (h : Loc θ B) (h' : Loc θ B') : Loc θ (fromBlocks B 0 0 B') := by
-  obtain ⟨H, e, hH, h⟩ := loc_iff.1 h
-  obtain ⟨H', e', hH', h'⟩ := loc_iff.1 h'
-  refine loc_iff.2 ⟨fromBlocks H 0 0 H', Sum.elim e e', by simp [hH, hH'], ?_⟩
-  rintro (i | i) (j | j) <;> simp [fromBlocks_multiply, h, h']
-
 theorem tensor (h : Loc θ B) (h' : Loc θ B') : Loc θ (B ⊗ₖ 1 + 1 ⊗ₖ B') := by
   obtain ⟨H, e, hH, h⟩ := loc_iff.1 h
   obtain ⟨H', e', hH', h'⟩ := loc_iff.1 h'
@@ -39,20 +33,6 @@ theorem tensor (h : Loc θ B) (h' : Loc θ B') : Loc θ (B ⊗ₖ 1 + 1 ⊗ₖ B
   simp only [Matrix.add_mul, ← mul_kronecker_mul, Matrix.one_mul, Matrix.add_apply, kroneckerMap_apply, ← h, ← h', θ.leibniz,
     smul_eq_mul, Rat.cast_add]
   ring
-
-theorem dual (h : Loc θ B) : Loc θ (-Bᵀ) := by
-  obtain ⟨H, e, hH, h⟩ := h
-  have h1 : (H⁻¹ * H).map θ = 0 := by
-    rw [nonsing_inv_mul _ hH.isUnit]; ext i j; by_cases h : i = j <;> simp [h]
-  rw [leibniz, eq_sub_of_add_eq h] at h1
-  have h2 := congrArg (· * H⁻¹) h1
-  simp only [Matrix.add_mul, Matrix.mul_sub, Matrix.sub_mul, ← Matrix.mul_assoc, mul_nonsing_inv_cancel_right _ _ hH.isUnit,
-    nonsing_inv_mul _ hH.isUnit, Matrix.one_mul, Matrix.zero_mul] at h2
-  refine loc_iff.2 ⟨H⁻¹ᵀ, -e, by simpa using hH, fun i j => ?_⟩
-  have h3 := congrFun₂ h2 j i
-  simp only [Matrix.add_apply, Matrix.sub_apply, diagonal_mul, map_apply, Matrix.zero_apply] at h3
-  simp only [Matrix.neg_mul, ← transpose_mul, Matrix.neg_apply, transpose_apply, Pi.neg_apply, Rat.cast_neg]
-  linear_combination h3
 
 theorem gauge (h : Loc θ B) {P B' : Matrix ι ι F} (hP : P.det ≠ 0) (hB : P.map θ + P * B = B' * P) : Loc θ B' := by
   obtain ⟨H, e, hH, h⟩ := h

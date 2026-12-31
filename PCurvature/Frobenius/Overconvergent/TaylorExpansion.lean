@@ -123,9 +123,6 @@ theorem expansion_add (hf : Overconvergent q f) (hg : Overconvergent q g) : expa
   ((h.expands hf).add (h.expands hg)).eq
 theorem expansion_mul (hf : Overconvergent q f) (hg : Overconvergent q g) : expansion α (f * g) = expansion α f * expansion α g :=
   ((h.expands hf).mul (h.expands hg)).eq
-theorem expansion_sub (hf : Overconvergent q f) (hg : Overconvergent q g) : expansion α (f - g) = expansion α f - expansion α g :=
-  ((h.expands hf).sub (h.expands hg)).eq
-
 def expansionHom (h : Inside q α) : Overconvergent.subring q →+* ℂ_[p]⟦X⟧ where
   toFun f := expansion α f
   map_zero' := by simpa using h.expansion_coe 0
@@ -137,13 +134,6 @@ theorem map_expansion_mul {M N : Matrix ι ι ℤ_[p]⟦X⟧} (hM : ∀ a b, Ove
     (M * N).map (expansion α) = M.map (expansion α) * N.map (expansion α) :=
   Matrix.ext fun a b => (Expands.sum h.le fun c => (h.expands (hM a c)).mul (h.expands (hN c b))).eq
 theorem normLe_expansion (hf : Overconvergent q f) : NormLe 1 (expansion α f) := (h.expands hf).normLe
-theorem normLe_of_dvd (hf : Overconvergent q f) (d : (p : ℤ_[p]⟦X⟧) ^ j ∣ f) : NormLe (‖(p : ℂ_[p])‖ ^ j) (expansion α f) := (h.expands hf).of_dvd d
-theorem expansion_derivative (hf : Overconvergent q f) : expansion α (PowerSeries.derivative f) = PowerSeries.derivative (expansion α f) :=
-  (h.expands hf).derivative.eq
-theorem expansion_expand (hf : Overconvergent q f) :
-    expansion α (f.expand p (NeZero.ne p)) = (expansion (α ^ p) f).subst ((.C α + .X) ^ p - .C (α ^ p) : ℂ_[p]⟦X⟧) :=
-  ((h.frob.expands hf).expand h.le _).eq.trans (powerPull_apply _ _ _)
-
 theorem value_spec (hf : Overconvergent q f) (d : (p : ℤ_[p]⟦X⟧) ^ j ∣ P * f - G) : ‖aeval α P * value q α f - aeval α G‖ ≤ ‖(p : ℂ_[p])‖ ^ j := by
   simpa [constantCoeff_around, h.constantCoeff_expansion hf] using (h.expansion_spec hf d).const
 theorem value_coe (P : ℤ_[p][X]) : value q α P = aeval α P := by
@@ -162,8 +152,6 @@ def valueHom (h : Inside q α) : Overconvergent.subring q →+* ℂ_[p] where
 
 theorem value_zero : value q α 0 = 0 := h.valueHom.map_zero
 theorem value_one : value q α 1 = 1 := h.valueHom.map_one
-theorem value_sub (hf : Overconvergent q f) (hg : Overconvergent q g) : value q α (f - g) = value q α f - value q α g :=
-  h.valueHom.map_sub ⟨f, hf⟩ ⟨g, hg⟩
 theorem value_pow (hf : Overconvergent q f) (n : ℕ) : value q α (f ^ n) = value q α f ^ n := h.valueHom.map_pow ⟨f, hf⟩ n
 theorem value_det {M : Matrix ι ι ℤ_[p]⟦X⟧} (hM : ∀ a b, Overconvergent q (M a b)) : value q α M.det = (M.map (value q α)).det :=
   let N : Matrix ι ι (Overconvergent.subring q) := .of fun a b => ⟨M a b, hM a b⟩
@@ -174,8 +162,6 @@ theorem map_value_mul {M N : Matrix ι ι ℤ_[p]⟦X⟧} (hM : ∀ a b, Overcon
   rw [Matrix.map_apply, h.constantCoeff_expansion (.matrix_mul hM hN a b)] at this
   simpa [Matrix.mul_apply, h.constantCoeff_expansion, hM, hN] using this
 theorem norm_value_le (hf : Overconvergent q f) : ‖value q α f‖ ≤ 1 := h.constantCoeff_expansion hf ▸ (h.normLe_expansion hf).const
-theorem norm_value_of_dvd (hf : Overconvergent q f) (d : (p : ℤ_[p]⟦X⟧) ^ j ∣ f) : ‖value q α f‖ ≤ ‖(p : ℂ_[p])‖ ^ j :=
-  h.constantCoeff_expansion hf ▸ (h.normLe_of_dvd hf d).const
 theorem value_expand (hf : Overconvergent q f) : value q α (f.expand p (NeZero.ne p)) = value q (α ^ p) f := by
   rw [← h.constantCoeff_expansion hf.expand, ((h.frob.expands hf).expand h.le _).eq, constantCoeff_powerPull, h.frob.constantCoeff_expansion hf]
 

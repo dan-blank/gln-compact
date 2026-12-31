@@ -18,9 +18,6 @@ theorem exists_le {c : I → ℝ} (h : Tendsto c cofinite (𝓝 0)) : ∃ C ≥ 
   let ⟨C, hC⟩ := h.bddAbove_range_of_cofinite
   ⟨max C 0, le_max_right _ _, fun i => le_max_of_le_left (hC ⟨i, rfl⟩)⟩
 
-theorem bdd_of_null (hv : Null v) : Bdd v :=
-  let ⟨C, _, h⟩ := exists_le (tendsto_zero_iff_norm_tendsto_zero.1 hv); ⟨C, h⟩
-
 theorem null_mul (hv : Null v) (hl : Bdd l) : Null fun i => v i * l i :=
   hv.zero_mul_isBoundedUnder_le (isBoundedUnder_of hl)
 

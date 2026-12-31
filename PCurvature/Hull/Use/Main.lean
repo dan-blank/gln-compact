@@ -115,10 +115,6 @@ theorem Boxed₁.finrank_le {S : _ → Set (m → ℂ[X])} (h : Boxed₁ (.conj 
   rwa [Matrix.map_one _ (map_zero _) (map_one _), show onJets₁ (1 : Matrix m m F) (w * N) = 1 from Matrix.blockDiagonal_one, Matrix.mulVecLin_one,
     Submodule.map_id, Submodule.map_id, inv_mul_cancel_right] at h
 
-theorem Geometric₁.rank_le (h : Geometric₁ ι w Z) (τ ρ : F ≃ₐ[ℚ] F) (f : Matrix Λ m F) (hε : 0 < ε) :
-    ∀ᶠ N : ℕ in atTop, finrank F ((Z ρ N).map (onJets₁ f _).mulVecLin) ≤ finrank F ((Z (τ * ρ) N).map (onJets₁ (f.map τ) _).mulVecLin) + ε * (N : ℝ) := by
-  simpa only [rank_lift, Fintype.card_unique, pow_one] using h.between.rank_le K hι le_rfl τ ρ f hε
-
 theorem Geometric₁.length_le (h : Geometric₁ ι w Z) (τ ρ : F ≃ₐ[ℚ] F) (f : Matrix Λ m (𝓞 F)) {𝔞 : Ideal (𝓞 F)} (h𝔞 : 𝔞 ≠ ⊥) (c : ℝ) (hε : 0 < ε) :
     ∀ᶠ N : ℕ in atTop, length (𝔞 ^ ⌊c * N⌋₊) (onJets₁ f _) (Z ρ N) ≤ length (𝔞 ^ ⌊c * N⌋₊) (onJets₁ (f.map (τ • ·)) _) (Z (τ * ρ) N) + ε * N ^ 2 := by
   simpa only [length_lift, Fintype.card_unique] using h.between.length_le K hι le_rfl τ ρ f h𝔞 c hε

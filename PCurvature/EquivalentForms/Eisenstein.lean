@@ -61,45 +61,6 @@ theorem Eisenstein.exists_tail (h : IsAlgebraic K[X] y) : ∃ w : K⟦X⟧, y �
   have : c • z ∈ B := this ▸ neg_mem (add_mem (add_mem (hf p) (mul_mem (hf v) hw)) (mul_mem hk (pow_mem hw 2)))
   simpa [hc] using B.smul_mem this c⁻¹
 
-theorem eisenstein (h : IsAlgebraic K[X] y) : ∃ M : ℕ, 0 < M ∧ ∀ n, IsIntegral ℤ ((M : K) ^ (n + 1) * PowerSeries.coeff n y) := by
-  obtain ⟨w, hy, g, hg, e⟩ := Eisenstein.exists_tail h
-  have nat (n : ℕ) : IsIntegral ℤ (n : K) := natCast_mem (integralClosure ℤ K) n
-  have key {f} (hf : f ∈ Algebra.adjoin K {X, w}) : ∃ D : ℕ, 0 < D ∧ ∀ M n : ℕ,
-      (∀ k ≤ n, IsIntegral ℤ ((M : K) ^ k * coeff k w)) → IsIntegral ℤ (D * (M : K) ^ n * coeff n f) := by
-    induction hf using Algebra.adjoin_induction with
-    | mem f hf =>
-      refine ⟨1, one_pos, fun M n h => ?_⟩
-      obtain rfl | rfl := hf
-      · by_cases h : n = 1 <;> simp [coeff_X, h, nat, isIntegral_zero]
-      · simpa using h n le_rfl
-    | algebraMap c =>
-      obtain ⟨D, hD, h⟩ := ((IsFractionRing.isAlgebraic_iff ℤ ℚ K).2 (.of_finite ℚ c)).exists_integral_multiple
-      refine ⟨D.natAbs, by simpa, fun M n _ => ?_⟩
-      obtain ⟨D, rfl | rfl⟩ := D.eq_nat_or_neg <;> cases n <;> first | simpa using h | simp [isIntegral_zero]
-    | add f g _ _ hf hg =>
-      obtain ⟨⟨D, hD, hf⟩, E, hE, hg⟩ := hf, hg
-      refine ⟨D * E, by positivity, fun M n h => ?_⟩
-      convert ((nat E).mul (hf M n h)).add ((nat D).mul (hg M n h)) using 1
-      simp only [map_add, Nat.cast_mul]; ring
-    | mul f g _ _ hf hg =>
-      obtain ⟨⟨D, hD, hf⟩, E, hE, hg⟩ := hf, hg
-      refine ⟨D * E, by positivity, fun M n h => ?_⟩
-      rw [coeff_mul, mul_sum]
-      refine .sum _ fun i hi => ?_
-      obtain rfl := mem_antidiagonal.1 hi
-      convert (hf M i.1 fun k hk => h k (by omega)).mul (hg M i.2 fun k hk => h k (by omega)) using 1
-      push_cast; ring
-  obtain ⟨⟨D, hD, hg⟩, E, hE, hy⟩ := key hg, key hy
-  have hw (n : ℕ) : IsIntegral ℤ (((D * E : ℕ) : K) ^ n * coeff n w) := by
-    induction n using Nat.case_strong_induction_on with
-    | hz => simp [e, isIntegral_zero]
-    | hi n ih =>
-      convert (nat E).mul (hg _ n ih) using 1
-      rw [e, coeff_succ_X_mul]; push_cast; ring
-  refine ⟨D * E, by positivity, fun n => ?_⟩
-  convert (nat D).mul (hy _ n fun k _ => hw k) using 1
-  push_cast; ring
-
 theorem eisenstein_house (h : IsAlgebraic K[X] y) : ∃ C : ℝ, 1 ≤ C ∧ ∀ n, house (PowerSeries.coeff n y) ≤ C ^ (n + 1) := by
   obtain ⟨w, hy, g, hg, e⟩ := Eisenstein.exists_tail h
   let N (r : NNReal) (n : ℕ) (f : K⟦X⟧) : NNReal := ∑ k ∈ range n, ‖canonicalEmbedding K (coeff k f)‖₊ * r ^ k

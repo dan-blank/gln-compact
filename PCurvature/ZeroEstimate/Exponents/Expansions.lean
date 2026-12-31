@@ -133,9 +133,6 @@ namespace Van
 theorem add (h : Van s n f) (h' : Van s n g) : Van s n (f + g) := by
   rw [van_iff] at *; simpa using h.add h'
 
-theorem sub (h : Van s n f) (h' : Van s n g) : Van s n (f - g) := by
-  rw [van_iff] at *; simpa using h.sub h'
-
 theorem mul (h : Van s m f) (h' : Van s n g) : Van s (m + n) (f * g) := by
   rw [van_iff] at *; simpa using h.mul h'
 

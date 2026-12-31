@@ -35,8 +35,6 @@ theorem mul : Size p q i n f → Size p q i n' g → Size p q i (n + n') (f * g)
 theorem mono (h : Size p q i n f) (l : n ≤ n') : Size p q i n' f := by
   simpa [l] using h.mul (coe (G := 1) (n := n' - n) (by simp))
 
-theorem anti (h : Size p q i n f) (l : i' ≤ i) : Size p q i' n f := h.imp fun _ h => ⟨h.1, (pow_dvd_pow _ l).trans h.2⟩
-
 theorem congr (h : Size p q i n f) (e : (p : O⟦X⟧) ^ i ∣ g - f) : Size p q i n g :=
   h.imp fun _ h => ⟨h.1, by convert dvd_add h.2 (e.mul_left (q ^ n)) using 1; ring⟩
 

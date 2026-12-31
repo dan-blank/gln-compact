@@ -167,9 +167,5 @@ theorem subst (f : X → Y → ℂ_[p]) (φ : X → Y) (hφ : GeoPred p fun z : 
 theorem comp_tsub {f : ℕ → ℂ_[p]} (hf : Geo f) (ha : Lin a) (hb : Lin b) : Geo fun x => f (a x - b x) :=
   subst (fun _ => f) (fun x => a x - b x) (.eq_tsub Lin.id.snd (ha.comp Lin.id.fst) (hb.comp Lin.id.fst)) (hf.comp Lin.id.snd)
 
-theorem comp_finsupp_tsub {f : (ι →₀ ℕ) → ℂ_[p]} {a b : X → ι →₀ ℕ} (hf : Geo f) (ha : Lin a) (hb : Lin b) : Geo fun x => f (a x - b x) :=
-  subst (fun _ => f) (fun x => a x - b x) ((GeoPred.all fun i => .eq_tsub (Lin.id.snd.finsupp_apply i) ((ha.comp Lin.id.fst).finsupp_apply i)
-    ((hb.comp Lin.id.fst).finsupp_apply i)).congr fun z => by simp [Finsupp.ext_iff]) (hf.comp Lin.id.snd)
-
 end Geo
 end PCurvatureTheory.Diag

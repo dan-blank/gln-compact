@@ -20,11 +20,6 @@ theorem mul (hy : SmallDenominators y) (hz : SmallDenominators z) : SmallDenomin
 
 theorem coe {f : K[X]} (h : ∀ k, IsAlgebraic ℤ (f.coeff k)) : SmallDenominators (f : K⟦X⟧) := (eisenstein h).small
 
-theorem derivative (hy : SmallDenominators y) : SmallDenominators (PowerSeries.derivative y) := by
-  obtain ⟨D, hD, h⟩ := small_iff.1 hy
-  refine small_iff.2 ⟨_, hD.comp 2, fun n k hk => ?_⟩
-  simpa [PowerSeries.coeff_derivative, mul_assoc] using (h (2 * n) (k + 1) (by omega)).mul (int_nat (k + 1))
-
 theorem of_derivative (h0 : IsAlgebraic ℤ (PowerSeries.constantCoeff y)) (hy : SmallDenominators (PowerSeries.derivative y)) :
     SmallDenominators y := by
   obtain ⟨D, hD, h⟩ := small_iff.1 hy
@@ -87,12 +82,6 @@ theorem IsG.within (h : S.IsG) (hT : T.Arithmetic) (hw : T.Within S) : T.IsG := 
   obtain ⟨d, ha, hd, h⟩ := Den.within h.1 hT hw (SmallDenominators.subring K) (fun _ => SmallDenominators.coe) h.2
   exact ⟨hT, fun i j => .of_coe_mul hd ha (h i j)⟩
 
-theorem IsG.sum (h : S.IsG) (hT : T.IsG) : (S.sum T).IsG := by
-  refine ⟨arith_sum h.1 hT.1, ?_⟩
-  rw [fund_sum]
-  rintro (i | i) (j | j)
-  exacts [h.2 i j, zero_mem (SmallDenominators.subring K), zero_mem (SmallDenominators.subring K), hT.2 i j]
-
 theorem IsG.dual (h : S.IsG) : S.dual.IsG := by
   obtain ⟨D, hD, hd⟩ := exists_slow.1 (isG_iff.1 h).2
   refine ⟨arith_dual h.1, fun j i => ?_⟩
@@ -116,9 +105,6 @@ theorem IsG.dual (h : S.IsG) : S.dual.IsG := by
     Matrix.sum_apply, map_sum] at this
   rw [fund_dual, transpose_apply, ← this]
   exact int_sum fun m hm => hZ n m (Finset.mem_range.1 hm) k hk
-
-theorem IsG.tensor (h : S.IsG) (hT : T.IsG) : (S.tensor T).IsG :=
-  ⟨arith_tensor h.1 hT.1, fun i j => by rw [fund_tensor]; exact (h.2 _ _).mul (hT.2 _ _)⟩
 
 theorem IsG.shift (h : S.IsG) {a : K} (ha : IsAlgebraic ℤ a) (hq) : (S.shift a hq).IsG := by
   rw [isG_iff, exists_slow] at *

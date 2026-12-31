@@ -12,11 +12,4 @@ def Scales (ι : F →+* ℂ) : Prop :=
     let rank (a : Bool → ℝ) (n : ℕ) : ℝ := finrank F ↥(⨆ b, (B b).hull ι (A b) w (L b) (a b) n) / n ^ card σ
     ∀ᶠ N : ℕ in atTop, rank a ⌊t * N⌋₊ ≤ rank a' ⌊t' * N⌋₊ + ε
 
-variable (F) in
-def WordsScales (𝒰 : Ultrafilter ℕ) : Prop :=
-  ∀ (γ α : Type) (share : γ → ℝ) (k : α → 𝓞 F) (M M' cut cut'), Fits 𝒰 share M cut → Fits 𝒰 share M' cut' →
-  ∀ (B : Bool → Recipe F m σ γ α) (a a' : Bool → ℝ), (∀ b, a b < a' b) → ∀ ε > 0,
-    let rank (a : Bool → ℝ) cut (n : ℕ) : ℝ := finrank F ↥(⨆ b, (B b).hull ⟨1, cut, k⟩ n (a b)) / n ^ card σ
-    ∀ᶠ N : ℕ in 𝒰, rank a (cut N) (M N) ≤ rank a' (cut' N) (M' N) + ε
-
 end PCurvatureTheory.Hull

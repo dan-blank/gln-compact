@@ -21,10 +21,6 @@ theorem GeoMv.fam (hf : GeoMv f) : GeoFam fun _ : A => f := Geo.comp hf Lin.id.s
 
 theorem GeoFam.at (hF : GeoFam F) (x : A) : GeoMv (F x) := (hF.comp (.const x)).coeff .id
 
-theorem GeoFam.add (hF : GeoFam F) (hG : GeoFam G) : GeoFam fun x => F x + G x := Geo.add hF hG
-
-theorem GeoFam.smul {c : A → ℂ_[p]} (hc : Geo c) (hF : GeoFam F) : GeoFam fun x => c x • F x := (hc.comp Lin.id.fst).mul hF
-
 theorem GeoFam.mul (hF : GeoFam F) (hG : GeoFam G) : GeoFam fun x => F x * G x := by
   classical
   simp only [GeoFam, coeff_mul]
@@ -37,19 +33,10 @@ protected theorem GeoFam.monomial {m : A → ι →₀ ℕ} {c : A → ℂ_[p]} 
   simp only [GeoFam, coeff_monomial]
   exact .ite (.eq Lin.id.snd (hm.comp Lin.id.fst)) (hc.comp Lin.id.fst) (.const 0)
 
-theorem GeoFam.sum (s : Finset J) {F : J → A → MvPowerSeries ι ℂ_[p]} (h : ∀ j, GeoFam (F j)) :
-    GeoFam fun x => ∑ j ∈ s, F j x := by
-  rw [← Finset.sum_fn]
-  exact s.sum_induction F GeoFam (fun _ _ => .add) (Geo.const 0) fun j _ => h j
-
 theorem GeoFam.prod (s : Finset J) {F : J → A → MvPowerSeries ι ℂ_[p]} (h : ∀ j, GeoFam (F j)) :
     GeoFam fun x => ∏ j ∈ s, F j x := by
   rw [← Finset.prod_fn]
   exact s.prod_induction F GeoFam (fun _ _ => .mul) (GeoFam.monomial (.const 0) (.const 1)) fun j _ => h j
-
-protected theorem GeoFam.pderiv (hF : GeoFam F) (i : ι) : GeoFam fun x => pderiv i (F x) := by
-  simp only [GeoFam, coeff_pderiv]
-  exact ((hF.comp Lin.id.fst).coeff (Lin.id.snd.add (.const _))).mul ((Geo.natCast (Lin.id.snd.finsupp_apply i)).add (.const 1))
 
 theorem Tame.fam (hf : Tame f) {n : A → ℕ} (hn : Lin n) : GeoFam fun x => f ^ n x := GeoFam.comp (F := (f ^ ·)) hf hn
 
@@ -96,12 +83,6 @@ theorem Tame.sum (s : Finset J) {f : J → MvPowerSeries ι ℂ_[p]} (h : ∀ j,
 theorem Tame.prod (s : Finset J) {f : J → MvPowerSeries ι ℂ_[p]} (h : ∀ j, Tame (f j)) : Tame (∏ j ∈ s, f j) :=
   s.prod_induction f Tame (fun _ _ => .mul) .one fun j _ => h j
 
-theorem Tame.aeval (hf : Tame f) (P : Polynomial ℤ_[p]) : Tame (Polynomial.aeval f P) := by
-  rw [Polynomial.aeval_def, Polynomial.eval₂_eq_sum_range]
-  refine .sum _ fun n => .mul ?_ (hf.pow n)
-  rw [MvPowerSeries.algebraMap_apply]
-  exact .C (P.coeff n)
-
 protected theorem Tame.subst (hf : Tame f) (ha : ∀ i, Tame (a i)) (h0 : ∀ i, constantCoeff (a i) = 0) : Tame (subst a f) :=
   ((hf.fam .id).subst ha h0).tame (subst_pow (hasSubst_of_constantCoeff_zero h0) f)
 
@@ -135,10 +116,6 @@ theorem geoSeries_iff : GeoSeries y ↔ GeoMv (ι := Unit) y :=
 theorem GeoSeries.subst (hy : GeoSeries y) (hf : Tame f) (h0 : constantCoeff f = 0) : GeoMv (y.subst f) :=
   ((geoSeries_iff.1 hy).fam.subst (fun _ => hf) fun _ => h0).at (0 : ℕ)
 
-theorem Tame.exp (hf : Tame f) (h0 : constantCoeff f = 0) :
-    GeoMv ((PowerSeries.rescale (dworkPi p) (PowerSeries.exp ℂ_[p])).subst f) :=
-  GeoSeries.subst ((Geo.pow_div_factorial .id).congr fun n => by simp [div_eq_mul_inv]) hf h0
-
 theorem tame_polynomial (P : Polynomial ℤ_[p]) : Tame (ι := Unit) (P.map (algebraMap ℤ_[p] ℂ_[p])).toPowerSeries := by
   rw [← Polynomial.eval₂_C_X_eq_coe, Polynomial.eval₂_map, Polynomial.eval₂_eq_sum_range]
   exact .sum _ fun n => (Tame.C _).mul ((Tame.X ()).pow n)
@@ -155,8 +132,6 @@ theorem tame_rational (hq : IsUnit (q.coeff 0)) {P : Polynomial ℤ_[p]}
     Tame (ι := Unit) y := by
   have := (tame_polynomial P).mul (tame_inv hq)
   rwa [← h, mul_right_comm, mul_inv_polynomial hq, one_mul] at this
-
-theorem geoSeries_polynomial (P : Polynomial ℂ_[p]) : GeoSeries (P : PowerSeries ℂ_[p]) := .coe P
 
 theorem GeoSeries.of_mul (hq : IsUnit (q.coeff 0)) (h : GeoSeries ((q.map (algebraMap ℤ_[p] ℂ_[p])).toPowerSeries * y)) :
     GeoSeries y := by

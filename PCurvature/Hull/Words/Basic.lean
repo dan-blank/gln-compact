@@ -9,17 +9,7 @@ variable {F : Type} [Field F] [NumberField F] {m σ κ κ' κ'' γ γ' α α' : 
 namespace Env
 variable (e : Env F γ α) (M : ℕ)
 
-theorem mat_zero : e.mat M (0 : Matrix κ' κ (Word F σ γ α)) = 0 := by ext; simp [mat]
-theorem mat_add (V W : Matrix κ' κ (Word F σ γ α)) : e.mat M (V + W) = e.mat M V + e.mat M W := by ext; simp [mat]
-theorem mat_neg (W : Matrix κ' κ (Word F σ γ α)) : e.mat M (-W) = -e.mat M W := by ext; simp [mat]
 theorem mat_sub (V W : Matrix κ' κ (Word F σ γ α)) : e.mat M (V - W) = e.mat M V - e.mat M W := by ext; simp [mat]
-
-theorem mat_one [DecidableEq κ] : e.mat M (1 : Matrix κ κ (Word F σ γ α)) = 1 := by
-  ext ⟨i, q⟩ ⟨j, p⟩
-  by_cases h : i = j <;> simp [mat, Matrix.one_apply, h]
-
-theorem mat_mul [Fintype κ'] (V : Matrix κ'' κ' (Word F σ γ α)) (W : Matrix κ' κ (Word F σ γ α)) : e.mat M (V * W) = e.mat M V * e.mat M W := by
-  ext; simp [mat, Matrix.mul_apply, Matrix.sum_apply, Fintype.sum_prod_type]
 
 end Env
 
@@ -47,15 +37,6 @@ theorem Word.eval_rename (W : Word F σ γ α) : Word.eval e M (Word.rename c a 
   simp only [RingHom.comp_apply, Word.rename, FreeRing.map_of, Word.eval_of]
   cases l <;> rfl
 
-theorem Env.mat_rename (W : Matrix κ' κ (Word F σ γ α)) : e.mat M (W.map (Word.rename c a)) = (e.comap c a).mat M W := by
-  ext; simp [mat, Word.eval_rename]
-
-theorem Recipe.hull_rename (R : Recipe F m σ γ α) : (R.rename c a).hull e M = R.hull (e.comap c a) M := by
-  ext1; rw [hull, hull, ← Env.mat_rename, ← Env.mat_rename]; rfl
-
-theorem Recipe.body_rename (R : Recipe F m σ γ α) (ι : F →+* ℂ) : (R.rename c a).body ι e M = R.body ι (e.comap c a) M := by
-  rw [body, body, ← Env.mat_rename, ← Env.mat_rename]; rfl
-
 end
 
 section
@@ -82,24 +63,6 @@ theorem Word.eval_map (W : Word F σ γ α) : Word.eval (e.map τ) M W = (Word.e
   | const a =>
     simp only [Letter.eval, Matrix.smul_one_eq_diagonal]
     exact (Matrix.diagonal_map (d := fun _ => (e.const a : F)) f.map_zero).symm
-
-theorem Env.mat_map (W : Matrix κ' κ (Word F σ γ α)) : (e.map τ).mat M W = (e.mat M W).map τ := by
-  ext; simp [mat, Word.eval_map]
-
-theorem Recipe.mem_hull_map (R : Recipe F m σ γ α) (a : ℝ) (v : Jet m σ M F) : τ ∘ v ∈ R.hull (e.map τ) M a ↔ v ∈ R.hull e M a := by
-  have key (τ : F ≃ₐ[ℚ] F) (e : Env F γ α) (v : Jet m σ M F) : v ∈ R.hull e M a → τ ∘ v ∈ R.hull (e.map τ) M a := by
-    have low {κ : Type} {r} {x : κ → F} (h : Low r x) : Low r (τ ∘ x) := fun k => ⟨map_isIntegral_int τ (h k).1, (Discs.house_conj τ _).trans_le (h k).2⟩
-    have mul {κ : Type} (W : Matrix κ R.J (Word F σ γ α)) x : ((e.map τ).mat M W).mulVec (τ ∘ x) = τ ∘ (e.mat M W).mulVec x := by
-      ext; simp [Env.mat_map, Matrix.mulVec, dotProduct]
-    rintro ⟨x, hx, rfl⟩
-    refine ⟨τ ∘ x, ?_, mul _ x⟩
-    induction hx using Submodule.span_induction with
-    | mem x h => exact Submodule.subset_span ⟨low h.1, mul _ x ▸ low h.2⟩
-    | zero => simp
-    | add x y _ _ h h' => exact (congr_arg (· ∈ _) (by ext; simp)).mp (Submodule.add_mem _ h h')
-    | smul c x _ h => exact (congr_arg (· ∈ _) (by ext; simp)).mp (Submodule.smul_mem _ (τ c) h)
-  refine ⟨fun h => ?_, key τ e v⟩
-  simpa [Env.map, Function.comp_def] using key τ⁻¹ _ _ h
 
 end
 
@@ -161,16 +124,5 @@ theorem Env.exists_digits [Fintype κ] [Finite κ'] (W : Matrix κ' κ (Word F �
   rw [nsmul_eq_mul]
   gcongr
   exact (le_mul_of_one_le_right (Nat.cast_nonneg _) (Nat.one_le_cast.2 hM)).trans (Discs.le_exp _)
-
-theorem Env.eventually_digits [Fintype κ] [Finite κ'] (W : Matrix κ' κ (Word F σ γ α)) : ∃ D C : ℕ, 0 < D ∧
-    ∀ {𝒰 : Filter ℕ} {k : ℕ → α → 𝓞 F} {share : γ → ℝ} {M cut}, Slight 𝒰 k → Fits 𝒰 share M cut →
-    ∀ᶠ N in 𝒰, ∀ τ, Digits ((D : F) ^ M N) (exp (C * M N)) (mat ⟨τ, cut N, k N⟩ (M N) W) := by
-  obtain ⟨D, C, S, hD, h⟩ := exists_digits W
-  refine ⟨D, C, hD, fun {𝒰 k share M cut} hk hM => ?_⟩
-  obtain ⟨t, ht, hM⟩ := hM.scale
-  filter_upwards [hM.eventually_const_lt (half_lt_self ht), S.eventually_all.2 fun a _ => hk a _ (half_pos ht)] with N hN hS τ
-  have h0 := (half_pos ht).trans hN
-  exact h _ _ (Nat.pos_of_ne_zero fun e => by simp [e] at h0) fun a ha =>
-    (hS a ha).trans (exp_le_exp.2 (mul_le_of_le_div₀ (by positivity) (by positivity) hN.le))
 
 end PCurvatureTheory.Hull

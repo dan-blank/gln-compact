@@ -31,9 +31,7 @@ noncomputable def ring : Subalgebra ℂ_[p] (PowerSeries ℂ_[p]) where
 
 theorem zero : GeoSeries (0 : PowerSeries ℂ_[p]) := (ring p).zero_mem
 theorem one : GeoSeries (1 : PowerSeries ℂ_[p]) := (ring p).one_mem
-theorem neg (hf : GeoSeries f) : GeoSeries (-f) := (ring p).neg_mem hf
 theorem sub (hf : GeoSeries f) (hg : GeoSeries g) : GeoSeries (f - g) := (ring p).sub_mem hf hg
-theorem smul (hf : GeoSeries f) (c : ℂ_[p]) : GeoSeries (c • f) := (ring p).smul_mem hf c
 theorem pow (hf : GeoSeries f) (n : ℕ) : GeoSeries (f ^ n) := (ring p).pow_mem hf n
 theorem sum (s : Finset J) {f : J → PowerSeries ℂ_[p]} (hf : ∀ i, GeoSeries (f i)) : GeoSeries (∑ i ∈ s, f i) := (ring p).sum_mem fun i _ => hf i
 theorem prod (s : Finset J) {f : J → PowerSeries ℂ_[p]} (hf : ∀ i, GeoSeries (f i)) : GeoSeries (∏ i ∈ s, f i) := (ring p).prod_mem fun i _ => hf i
@@ -42,10 +40,6 @@ theorem coe (P : Polynomial ℂ_[p]) : GeoSeries (P : PowerSeries ℂ_[p]) := by
   induction P using Polynomial.induction_on' with
   | add P Q hP hQ => simpa using hP.add hQ
   | monomial k c => simpa using monomial k c
-
-theorem derivative (hf : GeoSeries f) : GeoSeries (PowerSeries.derivative f) := by
-  simp only [GeoSeries, PowerSeries.coeff_derivative]
-  exact (hf.coeff (Lin.id.add (.const 1))).mul ((Geo.natCast .id).add (.const 1))
 
 theorem matrix_mul {α β : Type*} {A : Matrix α ι (PowerSeries ℂ_[p])} {B : Matrix ι β (PowerSeries ℂ_[p])}
     (hA : ∀ a b, GeoSeries (A a b)) (hB : ∀ a b, GeoSeries (B a b)) (a b) : GeoSeries ((A * B) a b) :=
@@ -83,7 +77,6 @@ theorem one : GeoOp fun _ : X => (1 : Module.End ℂ_[p] (MvPolynomial ι ℂ_[p
   classical exact (Geo.ite (.eq Lin.id.snd.fst Lin.id.snd.snd) (.const 1) (.const 0)).congr (by simp)
 
 theorem add (hF : GeoOp F) (hG : GeoOp G) : GeoOp fun x => F x + G x := (Geo.add hF hG).congr (by simp)
-theorem neg (hF : GeoOp F) : GeoOp fun x => -F x := (Geo.neg hF).congr (by simp)
 theorem sub (hF : GeoOp F) (hG : GeoOp G) : GeoOp fun x => F x - G x := (Geo.sub hF hG).congr (by simp)
 theorem smul {c : X → ℂ_[p]} (hc : Geo c) (hF : GeoOp F) : GeoOp fun x => c x • F x := ((hc.comp Lin.id.fst).mul hF).congr (by simp)
 
@@ -94,9 +87,6 @@ theorem mul (hF : GeoOp F) (hG : GeoOp G) : GeoOp fun x => F x * G x := by
 
 theorem ite {P : X → Prop} [DecidablePred P] (hP : GeoPred p P) (hF : GeoOp F) (hG : GeoOp G) : GeoOp fun x => if P x then F x else G x :=
   (Geo.ite (hP.comp Lin.id.fst) hF hG).congr fun z => by by_cases P z.1 <;> simp [*]
-
-theorem finset_sum (s : Finset J) {F : J → X → Module.End ℂ_[p] (MvPolynomial ι ℂ_[p])} (hF : ∀ i, GeoOp (F i)) :
-    GeoOp fun x => ∑ i ∈ s, F i x := (Geo.finset_sum s hF).congr (by simp [MvPolynomial.coeff_sum])
 
 theorem sum_of_support {F : X → Y → Module.End ℂ_[p] (MvPolynomial ι ℂ_[p])} (hF : GeoOp fun z : X × Y => F z.1 z.2) (s : X → Finset Y)
     (h : ∀ x, ∀ y ∉ s x, F x y = 0) : GeoOp fun x => ∑ y ∈ s x, F x y := by
@@ -121,29 +111,6 @@ theorem expand {F : ℕ → Module.End ℂ_[p] (MvPolynomial ι ℂ_[p])} (hF : 
   ite (.dvd hc .id) ((sum (s := fun n : ℕ => {n / c}) (F := fun _ => F) ((GeoPred.eq_div hc Lin.id.snd Lin.id.fst).congr (by simp))
     (hF.comp Lin.id.snd)).congr (by simp)) zero
 
-theorem diffOp (a b : ι →₀ ℕ) : GeoOp fun _ : X => diffOp ℂ_[p] a b := by
-  classical
-  have h : GeoPred p fun z : X × (ι →₀ ℕ) × (ι →₀ ℕ) => z.2.1 - b + a = z.2.2 := by
-    simp only [Finsupp.ext_iff, Finsupp.add_apply, Finsupp.tsub_apply]
-    refine .all fun i => .congr (P := fun z => z.2.1 i + a i = z.2.2 i + b i ∧ b i ≤ z.2.1 i ∨ a i = z.2.2 i ∧ z.2.1 i ≤ b i) ?_ fun z => by omega
-    fun_prop
-  refine (Geo.ite h (.finset_prod univ fun i => .descFactorial (Lin.id.snd.fst.finsupp_apply i) (b i)) (.const 0)).congr fun z => ?_
-  change _ = (Diag.diffOp _ a b (MvPolynomial.basisMonomials ι ℂ_[p] z.2.1)).coeff _
-  rw [Diag.diffOp, Module.Basis.constr_basis, MvPolynomial.coeff_monomial]
-
 end GeoOp
-
-theorem Raises.geoOp {w : ι → ℕ} {ν : ι} {u : ℂ_[p]} {T} (h : Raises w ν u T) : GeoOp fun _ : X => T := by
-  have : GeoOp fun _ : X => T - u • diffOp ℂ_[p] (.single ν 1) 0 :=
-    Submodule.span_induction (p := fun T _ => GeoOp fun _ : X => T) (by rintro _ ⟨a, b, -, rfl⟩; exact .diffOp a b) .zero
-      (fun _ _ _ _ => .add) (fun c _ _ => .smul (.const c)) h
-  simpa using this.add (.smul (.const u) (.diffOp (.single ν 1) 0))
-
-theorem GeoOp.algHom_const {ρ : MvPolynomial J ℂ_[p] →ₐ[ℂ_[p]] Module.End ℂ_[p] (MvPolynomial ι ℂ_[p])} (h : ∀ ν, GeoOp fun _ : X => ρ (.X ν)) (f) :
-    GeoOp fun _ : X => ρ f := by
-  induction f using MvPolynomial.induction_on with
-  | C c => simpa [Algebra.algebraMap_eq_smul_one] using smul (.const c) (one (X := X) (ι := ι))
-  | add f g hf hg => simpa using hf.add hg
-  | mul_X f ν hf => simpa using hf.mul (h ν)
 
 end PCurvatureTheory.Diag

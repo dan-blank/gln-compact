@@ -62,7 +62,6 @@ def subring : Subring ℤ_[p]⟦X⟧ where
   mul_mem' := mul
   neg_mem' := neg
 
-theorem sub (hf : Overconvergent q f) (hg : Overconvergent q g) : Overconvergent q (f - g) := (subring q).sub_mem hf hg
 theorem pow (hf : Overconvergent q f) (n : ℕ) : Overconvergent q (f ^ n) := (subring q).pow_mem hf n
 theorem sum {κ : Type*} {s : Finset κ} {f : κ → ℤ_[p]⟦X⟧} (h : ∀ i ∈ s, Overconvergent q (f i)) : Overconvergent q (∑ i ∈ s, f i) :=
   (subring q).sum_mem h
@@ -100,24 +99,6 @@ theorem of_mul (d : P ∣ q ^ n) (h : Overconvergent q (P * f)) : Overconvergent
   refine ⟨n + k, R * F, by omega, natDegree_mul_le.trans (by omega), R * a, ?_⟩
   rw [pow_add, ← Polynomial.coe_pow, e]
   push_cast; linear_combination (R : ℤ_[p]⟦X⟧) * ha
-
-protected theorem derivative (hf : Overconvergent q f) : Overconvergent q (PowerSeries.derivative f) := by
-  obtain ⟨C, h⟩ := hf
-  refine of_le C (q.natDegree + 1) fun j => ?_
-  obtain ⟨k, F, hk, hF, a, ha⟩ := h j
-  have := natDegree_derivative_le F
-  have := natDegree_derivative_le q
-  refine ⟨k + 1, q * derivative F - k * derivative q * F, by omega, (natDegree_sub_le _ _).trans (max_le ?_ ?_),
-    q * PowerSeries.derivative a - k * (derivative q : ℤ_[p][X]) * a, ?_⟩
-  · grw [natDegree_mul_le]; omega
-  · grw [natDegree_mul_le, natDegree_mul_le, natDegree_natCast]; omega
-  have e := congr(PowerSeries.derivative $ha)
-  have l := Fund.leibniz_pow (PowerSeries.derivative (R := ℤ_[p])) (by simp) q k
-  have c : PowerSeries.derivative ((p : ℤ_[p]⟦X⟧) ^ j) = 0 := by simp
-  have n : ((k : ℤ_[p][X]) : ℤ_[p]⟦X⟧) = k := map_natCast coeToPowerSeries.ringHom k
-  simp only [map_sub, Derivation.leibniz, smul_eq_mul, c, PowerSeries.derivative_coe] at e l
-  simp only [Polynomial.coe_sub, Polynomial.coe_mul, n]
-  linear_combination (q : ℤ_[p]⟦X⟧) * e - f * l - k * ((derivative q : ℤ_[p][X]) : ℤ_[p]⟦X⟧) * ha
 
 theorem exists_quotient (q : ℤ_[p][X]) : ∃ D, ∀ k j, ∃ H : ℤ_[p][X], H.natDegree ≤ j * D ∧
     (p : ℤ_[p][X]) ^ j ∣ (q ^ p) ^ (k + j) - expand ℤ_[p] p q ^ k * H := by

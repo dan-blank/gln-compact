@@ -1,4 +1,4 @@
-import PCurvature.EquivalentForms.Converse
+import Mathlib.RingTheory.Polynomial.IsIntegral
 import PCurvature.EquivalentForms.Variants
 import PCurvature.Frobenius.Main
 import PCurvature.Hull.Main

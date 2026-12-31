@@ -17,8 +17,6 @@ theorem ofSys_map [Algebra ℚ R] [Algebra ℚ R'] (S : Sys R ι) (f : R →+* R
   refine ⟨by simpa [Sys.map] using h.map f, by simpa [Sys.map] using h'.map f, Data.ext rfl ?_ ?_⟩ <;> ext1 (_ | _) <;>
     simp only [ofSys, Data.map, cond, ← Sys.fund_map] <;> simp [Sys.map, Sys.shift, Function.comp_def]
 
-theorem constantCoeff_tay (α : R) (a : R[X]) : (tay α a).constantCoeff = a.eval α := by simpa using coeff_tay α a 0
-
 theorem exists_data (i : K →+* ℂ_[p]) {T : Sys ℤ_[p] ι} (Φ : Crystal T) {S : Sys K ι} (hS : T.map (algebraMap ℤ_[p] ℂ_[p]) = S.map i)
     {n : ℕ} (hn : 0 < n) {α : K} (hα : i α ∈ T.points n) (h h') : ∃ (E : Data (ints i) ι) (P Q : Matrix ι ι (ints i)) (C : ℕ),
     E.map (ints i).subtype = (ofSys S (S.expand (p ^ n) (NeZero.ne _)) α h h').map i ∧ E.Y false = Φ.Y.map (PowerSeries.map (ofPadic i)) ∧

@@ -1,6 +1,6 @@
 import PCurvature.DifferentialEquations.Solutions
 import PCurvature.DifferentialEquations.Charts
-import PCurvature.DifferentialEquations.NormedAlgebra
+import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Complex.TaylorSeries
 import Mathlib.Topology.Algebra.Polynomial
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
@@ -42,10 +42,6 @@ theorem transport_spec (h : ∀ z ∈ ball a r, S.q.eval z ≠ 0) (hz : z ∈ ba
   rw [SolvesAt, e hz]
   exact ⟨(hY z hz).1, fun i j => (S.sol_iff.1 (hY z hz).2 i j).congr_of_eventuallyEq
     (Filter.eventually_of_mem (isOpen_ball.mem_nhds hz) fun z hz => by simp only [e hz]), s hz⟩
-
-theorem hasSum_transport (h : ∀ z ∈ ball a r, S.q.eval z ≠ 0) (hz : z ∈ ball a r) (i j) :
-    HasSum (fun n => (higher S.q S.A n i j).eval a / (n.factorial * S.q.eval a ^ n) * (z - a) ^ n) (S.transport a z i j) :=
-  (S.transport_spec h hz).2.2 i j
 
 theorem solvesAt_transport (h : ∀ z ∈ ball a r, S.q.eval z ≠ 0) (hz : z ∈ ball a r) : S.SolvesAt (S.transport a) z := (S.transport_spec h hz).2.1
 

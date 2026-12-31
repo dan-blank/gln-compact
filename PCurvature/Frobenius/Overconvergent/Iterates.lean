@@ -17,9 +17,6 @@ namespace Sys
 theorem inside (n0 : 0 < n) (h : α ∈ T.points n) : Inside T.q α :=
   ⟨not_lt.1 fun l => (lt_self_pow₀ l (Nat.one_lt_pow n0.ne' (Fact.out : p.Prime).one_lt)).ne' (by rw [← norm_pow, h.1]), h.2⟩
 
-theorem pow_mem_points (n0 : 0 < n) (h : α ∈ T.points n) (i : ℕ) : α ^ p ^ i ∈ T.points n :=
-  ⟨by rw [pow_right_comm, h.1], ((inside n0 h).pow i).norm⟩
-
 theorem zero_mem_points (T : Sys ℤ_[p] ι) (n : ℕ) : 0 ∈ T.points n := ⟨zero_pow (NeZero.ne _), (inside_zero T.unit).norm⟩
 
 end Sys

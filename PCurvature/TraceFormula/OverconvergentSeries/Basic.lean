@@ -163,15 +163,6 @@ theorem Unital.coeff_mul_proj (hq : Unital q) (h : k < n) (g f : K⟦X⟧) : coe
 theorem Unital.coeff_proj (hq : Unital q) (h : k < n) (f : K⟦X⟧) : coeff k (proj q n f) = coeff k f := by
   simpa using hq.coeff_mul_proj h 1 f
 
-theorem Unital.ext_coord (hq : Unital q) (h : ∀ k, coord q k f = coord q k g) : f = g := ext fun k => by
-  rw [← hq.coeff_proj k.lt_succ_self f, ← hq.coeff_proj k.lt_succ_self g]
-  simp only [hq.proj_eq_sum, h]
-
-theorem Unital.mem_poles_iff_coord (hq : Unital q) : f ∈ poles q n ↔ ∀ k, (q.natDegree + 1) * n ≤ k → coord q k f = 0 := by
-  refine ⟨fun h k => hq.coord_eq_zero h, fun h => ?_⟩
-  rw [hq.ext_coord (f := f) (g := proj q n f) fun k => by simpa [hq.coord_proj] using h k]
-  exact hq.proj_mem n f
-
 theorem Unital.poles_eq_span (hq : Unital q) (n : ℕ) :
     poles q n = .span K (Set.range fun k : Fin ((q.natDegree + 1) * n) => basis q k) := by
   refine le_antisymm (fun f h => ?_) (Submodule.span_le.2 (Set.range_subset_iff.2 fun k => hq.basis_mem k.2))
@@ -246,9 +237,6 @@ theorem Unital.within_iff_coord (hq : Unital q) (hε : 0 ≤ ε) :
   · have := le_level.2 (not_lt.1 hk)
     rw [sub_zero]
     exact (h k).trans (by simp only [neg_mul]; gcongr)
-
-theorem Unital.within_proj (hq : Unital q) (h : Within q ε b f) (n : ℕ) : Within q ε b (proj q n f) :=
-  hq.within_iff_proj.2 fun m => (hq.bd_proj (hq.within_iff_proj.1 h m) n).congr (by simp [hq.proj_proj, min_comm])
 
 end
 end PCurvatureTheory.Trace

@@ -44,14 +44,6 @@ theorem fund_scale (c : R[X]) (h) : (S.scale c h).fund = S.fund := by
   refine (Solves.eq_fund (solves_iff.2 fun i j => ?_) S.constantCoeff_fund).symm
   simp [scale, mul_assoc, solves_iff.1 S.solves_fund, Finset.mul_sum]
 
-theorem fund_sum : (S.sum T).fund = fromBlocks S.fund 0 0 T.fund := by
-  refine (Solves.eq_fund (solves_iff.2 ?_) (by simp [fromBlocks_map, constantCoeff_fund, Matrix.map_zero _ (map_zero (PowerSeries.constantCoeff (R := R)))])).symm
-  rintro (i | i) (j | j)
-  · simp [sum, mul_comm S.q, mul_assoc, solves_iff.1 S.solves_fund, Finset.mul_sum]
-  · simp [sum]
-  · simp [sum]
-  · simp [sum, mul_assoc, solves_iff.1 T.solves_fund, Finset.mul_sum]
-
 theorem fund_dual : S.dual.fund = S.fund⁻¹ᵀ := by
   have hu := (isUnit_iff_isUnit_det _).1 S.isUnit_fund
   refine (Solves.eq_fund (solves_iff.2 fun i j => ?_) ?_).symm

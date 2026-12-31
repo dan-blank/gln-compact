@@ -84,9 +84,6 @@ theorem tendsto_point (c : Option P) : Tendsto (point c) (𝓝[≠] 0) (filter c
 theorem filter_eq_comap (c : Option P) : filter c = comap (coord c) (𝓝[≠] 0) :=
   (comap_eq_of_inverse (point c) (funext (point_coord c)) (tendsto_coord c) (tendsto_point c)).symm
 
-theorem filter_eq_map (c : Option P) : filter c = map (point c) (𝓝[≠] 0) :=
-  (map_eq_of_inverse (φ := point c) (coord c) (funext (point_coord c)) (tendsto_point c) (tendsto_coord c)).symm
-
 instance (c : Option P) : (filter c).NeBot := (tendsto_point c).neBot
 
 theorem basis (c : Option P) : (filter c).HasBasis (0 < ·) (disc c) := by
@@ -147,10 +144,7 @@ theorem eq_of_disc (h : z ∈ disc c (radius P)) (h' : z ∈ disc d (radius P)) 
   · exact h'.2.not_ge (radius_le h ne)
 
 theorem isOpen_half (P : Finset ℂ) : IsOpen (half P) := isOpen_lt continuous_re continuous_const
-theorem convex_half (P : Finset ℂ) : Convex ℝ (half P) := convex_halfSpace_re_lt _
 @[simp] theorem add_mem_half : u + 2 * π * I ∈ half P ↔ u ∈ half P := by simp [half]
-theorem re_neg (h : u ∈ half P) : u.re < 0 := lt_trans h (Real.log_neg (radius_pos P) (radius_lt_one P))
-
 theorem cover_mem_disc : cover c u ∈ disc c (radius P) ↔ u ∈ half P := by
   simp [disc, half, norm_exp, Real.lt_log_iff_exp_lt (radius_pos P)]
 

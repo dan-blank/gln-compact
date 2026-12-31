@@ -94,12 +94,6 @@ variable {S : Sys K ι} {T : Sys K κ}
 theorem arith_iff : S.Arithmetic ↔ S.q ∈ alg K ∧ ∀ i j, S.A i j ∈ alg K :=
   ⟨fun h => ⟨fun k => (h k).1, fun i j k => (h k).2 i j⟩, fun h k => ⟨h.1 k, fun i j => h.2 i j k⟩⟩
 
-theorem arith_sum (h : S.Arithmetic) (hT : T.Arithmetic) : (S.sum T).Arithmetic := by
-  rw [arith_iff] at *
-  refine ⟨mul_mem h.1 hT.1, ?_⟩
-  rintro (i | i) (j | j)
-  exacts [mul_mem hT.1 (h.2 i j), zero_mem (alg K), zero_mem (alg K), mul_mem h.1 (hT.2 i j)]
-
 theorem arith_dual (h : S.Arithmetic) : S.dual.Arithmetic := by
   rw [arith_iff] at *
   exact ⟨h.1, fun i j => neg_mem (h.2 j i)⟩

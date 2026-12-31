@@ -96,14 +96,5 @@ theorem null_diag (h : w ≠ []) : Null fun i => M.word w i i :=
 
 variable {M} [Fintype σ]
 
-theorem Integral.automatic (hM : M.Integral) {f : (σ → ℕ) → ℂ_[p]} (F : List (σ → Fin p) → M.I → ℂ_[p]) (h0 : Bdd (F []))
-    (h : ∀ d w i, F (d :: w) i = ∑' j, M.ψ d i j * F w j) {v : M.I → ℂ_[p]} (hv : Null v) (hf : ∀ w, f (val w) = ∑' i, v i * F w i) : Automatic f :=
-  ⟨M, v, F [], hM, hv, h0, fun w => by rw [hf, M.eq_run w h0 h]; rfl⟩
-
-theorem Integral.states (hM : M.Integral) (F : M.I → (σ → ℕ) → ℂ_[p]) (h0 : ∃ C, ∀ i, ‖F i 0‖ ≤ C)
-    (h : ∀ (d : σ → Fin p) (N : σ → ℕ) i, F i (fun s => d s + p * N s) = ∑' j, M.ψ d i j * F j N) (i) : Automatic (F i) := by
-  classical
-  exact hM.automatic (fun w i => F i (val w)) h0 (fun d w => h d (val w)) (rows_one.null i) fun w => by simp [eq_comm (a := i)]
-
 end Machine
 end PCurvatureTheory.Diag

@@ -27,15 +27,10 @@ theorem series_smul (c : ℂ) (f : ℂ → R) : series (c • f ·) = c • seri
 
 theorem series_const_mul (c : ℂ) (f : ℂ → ℂ) : series (c * f ·) = c • series f := series_smul c f
 
-theorem series_neg (f : ℂ → R) : series (-f ·) = -series f := by simpa using series_smul (-1) f
-
 variable [CompleteSpace R]
 
 theorem series_add (hf : AnalyticAt ℂ f 0) (hg : AnalyticAt ℂ g 0) : series (fun z => f z + g z) = series f + series g := by
   ext n; simp [coeff_series, iteratedDeriv_fun_add hf.contDiffAt hg.contDiffAt]
-
-theorem series_sub (hf : AnalyticAt ℂ f 0) (hg : AnalyticAt ℂ g 0) : series (fun z => f z - g z) = series f - series g := by
-  simp only [sub_eq_add_neg, series_add hf hg.fun_neg, series_neg]
 
 theorem series_sum {s : Finset α} {f : α → ℂ → R} (h : ∀ a ∈ s, AnalyticAt ℂ (f a) 0) : series (∑ a ∈ s, f a ·) = ∑ a ∈ s, series (f a) := by
   ext n; simp [coeff_series, iteratedDeriv_fun_sum fun a m => (h a m).contDiffAt, Finset.smul_sum]
@@ -47,11 +42,6 @@ theorem series_mul (hf : AnalyticAt ℂ f 0) (hg : AnalyticAt ℂ g 0) : series 
   refine Finset.sum_congr rfl fun i hi => ?_
   rw [coeff_series, coeff_series, smul_mul_smul_comm, mul_assoc, ← nsmul_eq_mul, ← Nat.cast_smul_eq_nsmul ℂ, smul_smul,
     Nat.cast_choose ℂ (Finset.mem_range_succ_iff.1 hi), div_eq_mul_inv, inv_mul_cancel_left₀ (mod_cast n.factorial_ne_zero), mul_inv]
-
-theorem series_pow (hf : AnalyticAt ℂ f 0) (n : ℕ) : series (f · ^ n) = series f ^ n := by
-  induction n with
-  | zero => simp
-  | succ n ih => simp only [pow_succ, series_mul (hf.fun_pow n) hf, ih]
 
 theorem hasSum_series {r : ℝ} (hf : DifferentiableOn ℂ f (ball 0 r)) {z : ℂ} (hz : z ∈ ball 0 r) :
     HasSum (fun n => z ^ n • PowerSeries.coeff n (series f)) (f z) := by
@@ -91,8 +81,6 @@ theorem series_deriv {R : Type*} [NormedCommRing R] [NormedAlgebra ℂ R] (f : �
   ext m
   rw [coeff_series, iteratedDeriv_fun_pow_zero, PowerSeries.coeff_X_pow]
   split_ifs with h <;> simp [h, Nat.factorial_ne_zero]
-
-@[simp] theorem series_id : series (fun z : ℂ => z) = PowerSeries.X := by simpa only [pow_one] using series_id_pow 1
 
 theorem series_eval (p : ℂ[X]) : series (p.eval ·) = p := by
   induction p using Polynomial.induction_on' with

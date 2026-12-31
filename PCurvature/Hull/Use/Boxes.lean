@@ -79,13 +79,6 @@ theorem comp {K : T → Set (m → MvPolynomial σ ℂ)} (h : Cut 𝓢 K) (e : m
   obtain ⟨I, _, A, c, r, b, hr, h⟩ := h
   exact (all fun i => le (form (A i) e) (c i) (hr i) (b i)).congr (h.mono fun t h f => by simp [h])
 
-theorem smul (h : Cut 𝓢 K) (a : ℝ) : Cut 𝓢 fun t => (exp (a * 𝓢.N t) : ℂ) • K t := by
-  obtain ⟨I, _, A, c, r, b, hr, h⟩ := h
-  refine ⟨I, ‹_›, A, c, r, fun i => (exp a).toNNReal * b i, hr, h.mono fun t h f => ?_⟩
-  rw [Set.mem_smul_set_iff_inv_smul_mem₀ (by simp), h]
-  simp only [Pi.smul_apply, smul_eval, mul_left_comm _ (_⁻¹), ← Finset.mul_sum, norm_mul, norm_inv, Complex.norm_of_nonneg (exp_nonneg _),
-    inv_mul_le_iff₀ (exp_pos _), NNReal.coe_mul, coe_toNNReal _ (exp_nonneg a), mul_pow, ← exp_nat_mul, mul_comm a]
-
 theorem convex (h : Cut 𝓢 K) : ∀ᶠ t in 𝓢.filter, conv (K t) ⊆ K t := by
   obtain ⟨I, _, A, c, r, b, -, h⟩ := h
   refine h.mono fun t h f hf => (h f).2 fun i z hz => ?_
@@ -133,16 +126,6 @@ omit [Fintype m'] in
 theorem comp (h : IsBox 𝓢 S) (e : m' → m) : IsBox 𝓢 fun t => (· ∘ e) '' S t := by
   obtain ⟨J, _, out, d, K, hK, hM, h⟩ := h
   exact ⟨J, ‹_›, out ∘ e, d, K, hK, hM, h.mono fun t h => by simp only [h, Set.image_image]; rfl⟩
-
-theorem smul (h : IsBox 𝓢 S) (a : ℝ) : IsBox 𝓢 fun t => (exp (a * 𝓢.N t) : ℂ) • S t := by
-  obtain ⟨J, _, out, d, K, hK, ⟨C, hM⟩, h⟩ := h
-  have e (t) : degs d (𝓢.N t) ∩ (exp (a * 𝓢.N t) : ℂ) • K t = (exp (a * 𝓢.N t) : ℂ) • (degs d (𝓢.N t) ∩ K t) := by
-    ext f; simp [Set.mem_smul_set_iff_inv_smul_mem₀, mem_degs]
-  refine ⟨J, ‹_›, out, d, _, hK.smul a, ⟨a + C, hM.mono fun t h => ?_⟩, h.mono fun t h => ?_⟩ <;> simp only [e]
-  · rintro _ ⟨f, hf, rfl⟩ j k
-    simp only [Pi.smul_apply, coeff_smul, norm_smul, Complex.norm_of_nonneg (exp_nonneg _), add_mul, exp_add]
-    gcongr; exact h f hf j k
-  · simp only [h, ← Set.image_smul, Set.image_image]; rfl
 
 theorem pi {S : I → T → Set (m → MvPolynomial σ ℂ)} (h : ∀ l, IsBox 𝓢 (S l)) :
     IsBox 𝓢 fun t => {f : I × m → MvPolynomial σ ℂ | ∀ l, (fun μ => f (l, μ)) ∈ S l t} := by

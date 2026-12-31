@@ -108,9 +108,6 @@ theorem IsCocycle.map {F : Type*} [FunLike F G G'] [MonoidHomClass F G G'] (h : 
 theorem IsRep.map {F : Type*} [FunLike F G G'] [MonoidHomClass F G G'] (h : IsRep e M) (f : F) : IsRep e fun i j => f (M i j) :=
   ⟨h.toIsCocycle.map f, fun c => by simp [holonomy_map, ← map_pow, h.turn]⟩
 
-theorem IsRep.dvd (h : IsRep e M) {e' : ℕ} (d : e ∣ e') : IsRep e' M :=
-  ⟨h.toIsCocycle, fun c => by obtain ⟨k, rfl⟩ := d; simp [pow_mul, h.turn]⟩
-
 variable [NormedAddCommGroup V] {f g : Chart P → ℂ → V}
 
 theorem AtMost.mono {w w' : ℂ → ℝ} (h : AtMost f w) (le : ∀ z ∉ P, w z ≤ w' z) : AtMost f w' :=
@@ -124,9 +121,6 @@ theorem IsSection.zero : IsSection M (0 : Chart P → ℂ → V) := ⟨fun _ _ _
 
 theorem IsSection.add (hf : IsSection M f) (hg : IsSection M g) : IsSection M (f + g) :=
   ⟨fun _ _ _ hi hj => by simp [← hf.glued hi hj, ← hg.glued hi hj], fun i => (hf.holo i).add (hg.holo i)⟩
-
-theorem IsSection.sub (hf : IsSection M f) (hg : IsSection M g) : IsSection M (f - g) :=
-  ⟨fun _ _ _ hi hj => by simp [smul_sub, ← hf.glued hi hj, ← hg.glued hi hj], fun i => (hf.holo i).sub (hg.holo i)⟩
 
 theorem IsSection.smul [SMulCommClass G ℂ V] (hf : IsSection M f) {h : ℂ → ℂ} (hh : ∀ z ∉ P, DifferentiableAt ℂ h z) :
     IsSection M fun i z => h z • f i z :=
@@ -160,23 +154,6 @@ theorem holonomy_turn (M : Cochain P G) (c) : holonomy M (Chart.turn c) =
     M (.loop c 0) (.loop c 1) * (M (.loop c 1) (.loop c 2) * (M (.loop c 2) (.loop c 3) * M (.loop c 3) (.loop c 0))) := by
   simp [Chart.turn]
 
-theorem IsCocycle.congr (h : IsCocycle M) (h₁ : ∀ i, M' i i = 1) (h₂ : ∀ i j : Chart P, (i.set ∩ j.set).Nonempty → M' i j = M i j) : IsCocycle M' :=
-  ⟨h₁, fun hi hj hk => by rw [h₂ _ _ ⟨_, hi, hj⟩, h₂ _ _ ⟨_, hj, hk⟩, h₂ _ _ ⟨_, hi, hk⟩, h.trans hi hj hk]⟩
-
-theorem IsRep.congr (h : IsRep e M) (h₁ : ∀ i, M' i i = 1) (h₂ : ∀ i j : Chart P, (i.set ∩ j.set).Nonempty → M' i j = M i j) : IsRep e M' :=
-  ⟨h.toIsCocycle.congr h₁ h₂, fun c => by
-    simpa only [holonomy, Chart.turn, List.map_map, Function.comp_def, h₂ _ _ (Chart.loop_overlap c _)] using h.turn c⟩
-
-theorem IsCocycle.conj (h : IsCocycle M) (g : Chart P → Gˣ) : IsCocycle fun i j => (g i).val * M i j * (g j)⁻¹.val :=
-  ⟨fun i => by simp [h.refl], fun hi hj hk => by simp [← h.trans hi hj hk, mul_assoc]⟩
-
-theorem holonomy_conj_turn (M : Cochain P G) (g : Chart P → Gˣ) (c) : holonomy (fun i j => (g i).val * M i j * (g j)⁻¹.val) (Chart.turn c) =
-    (g (.loop c 0)).val * holonomy M (Chart.turn c) * (g (.loop c 0))⁻¹.val := by
-  simp [holonomy_turn, mul_assoc]
-
-theorem IsRep.conj (h : IsRep e M) (g : Chart P → Gˣ) : IsRep e fun i j => (g i).val * M i j * (g j)⁻¹.val :=
-  ⟨h.toIsCocycle.conj g, fun c => by rw [holonomy_conj_turn, Units.conj_pow, h.turn]; simp⟩
-
 theorem IsCocycle.op (h : IsCocycle M) : IsCocycle fun i j => MulOpposite.op (M j i) :=
   ⟨fun i => by simp [h.refl], fun hi hj hk => by simp [← h.trans hk hj hi]⟩
 
@@ -190,8 +167,6 @@ theorem IsRep.op (h : IsRep e M) : IsRep e fun i j => MulOpposite.op (M j i) := 
   exact MulOpposite.unop_injective (by simpa [h.turn] using pow_mul_pow_eq_one e this)
 
 variable {ι R : Type*} [Fintype ι] [DecidableEq ι] [CommSemiring R] {M : Cochain P (Matrix ι ι R)}
-
-theorem IsCocycle.dual (h : IsCocycle M) : IsCocycle fun i j => (M j i)ᵀ := h.op.map (transposeRingEquiv ι R).symm
 
 theorem IsRep.dual (h : IsRep e M) : IsRep e fun i j => (M j i)ᵀ := h.op.map (transposeRingEquiv ι R).symm
 

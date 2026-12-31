@@ -13,10 +13,6 @@ theorem extend_span (S : Set (ι → F)) : extend e (span F S) = span K ((e ∘ 
   le_antisymm (span_le.2 (image_span_subset_span (σ₁₂ := e) ⟨⟨(e ∘ ·), fun _ _ => by ext; simp⟩, fun _ _ => by ext; simp⟩ S))
     (span_mono (Set.image_mono subset_span))
 
-theorem extend_sup (Y Z : Submodule F (ι → F)) : extend e (Y ⊔ Z) = extend e Y ⊔ extend e Z := by
-  conv_lhs => rw [← Y.span_eq, ← Z.span_eq, ← span_union, extend_span, Set.image_union, span_union]
-  rfl
-
 variable [Fintype ι]
 
 theorem extend_range (M : Matrix ι' ι F) : extend e (LinearMap.range M.mulVecLin) = LinearMap.range (M.map e).mulVecLin := by

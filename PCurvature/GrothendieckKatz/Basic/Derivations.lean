@@ -52,17 +52,6 @@ variable {L : Type} [Field L] [Algebra k L] {d : ℕ} {x : Fin d → L}
 def IsDual (x : Fin d → L) (D : Fin d → Derivation k L L) : Prop :=
   ∀ i j, D i (x j) = if i = j then 1 else 0
 
-theorem IsDual.aeval {D : Fin d → Derivation k L L} (hD : IsDual x D) (i : Fin d)
-    (f : MvPolynomial (Fin d) k) :
-    D i (MvPolynomial.aeval x f) = MvPolynomial.aeval x (MvPolynomial.pderiv i f) := by
-  induction f using MvPolynomial.induction_on with
-  | C a => simp
-  | add f g hf hg => simp [hf, hg]
-  | mul_X f j hf =>
-    rcases eq_or_ne i j with rfl | h
-    · simp [hf, hD i i]
-    · simp [hf, hD i j, h, MvPolynomial.pderiv_X_of_ne h.symm]
-
 theorem IsDual.map {M : Type} [Field M] [Algebra k M] {D : Fin d → Derivation k L L}
     (hD : IsDual x D) (j : L →+* M) {D' : Fin d → Derivation k M M}
     (h : ∀ i z, D' i (j z) = j (D i z)) : IsDual (fun i => j (x i)) D' := by

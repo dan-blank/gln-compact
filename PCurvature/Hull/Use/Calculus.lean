@@ -21,12 +21,6 @@ theorem Boxed.comp (h : Boxed 𝓢 S) (e : m' → m) : Boxed 𝓢 fun t => (· �
   have ⟨_, h, a, b⟩ := h
   ⟨_, h.comp e, a.map fun _ => .funLeft ℂ (MvPolynomial σ ℂ) e, b.map fun _ => .funLeft ℂ (MvPolynomial σ ℂ) e⟩
 
-theorem Boxed.smul (h : Boxed 𝓢 S) (c : ℝ) : Boxed 𝓢 fun t => (exp (c * 𝓢.N t) : ℂ) • S t := by
-  obtain ⟨B, h, a, b⟩ := h
-  let f (t : T) : (m → MvPolynomial σ ℂ) →ₗ[ℂ] m → MvPolynomial σ ℂ := (exp (c * 𝓢.N t) : ℂ) • LinearMap.id
-  have e (t : T) (S) : f t '' S = (exp (c * 𝓢.N t) : ℂ) • S := rfl
-  exact ⟨_, h.smul c, by simpa only [e] using a.map f, by simpa only [e] using b.map f⟩
-
 theorem Boxed.pi {S : Λ → T → Set (m → MvPolynomial σ ℂ)} (h : ∀ l, Boxed 𝓢 (S l)) :
     Boxed 𝓢 fun t => {f : Λ × m → MvPolynomial σ ℂ | ∀ l, (fun μ => f (l, μ)) ∈ conv (S l t)} := by
   choose B h a b using h
@@ -48,13 +42,6 @@ theorem Boxed.image (h : Boxed 𝓢 S) (A : T → m' → m → ℂ) (hA : ∀ i 
   have e (t) : ⇑(f t) = fun f i => ∑ j, A t i j • f j := by funext g i; simp [f]
   exact ⟨_, h.image A hA, by simpa only [e] using a.map f, by simpa only [e] using b.map f⟩
 
-theorem Boxed.inter (h : Boxed 𝓢 S) (h' : Boxed 𝓢 S') : Boxed 𝓢 fun t => conv (S t) ∩ conv (S' t) := by
-  obtain ⟨B, h, a, b⟩ := h
-  obtain ⟨B', h', a', b'⟩ := h'
-  refine ⟨_, (h.congr h.convex).inter (h'.congr h'.convex), .of_shrink fun ε hε => ?_, .of_shrink fun ε hε => ?_⟩
-  · filter_upwards [a.shrink hε, a'.shrink hε] with t h h' f hf using ⟨h f hf.1, h' f hf.2⟩
-  · filter_upwards [b.shrink hε, b'.shrink hε] with t h h' f hf using ⟨h f hf.1, h' f hf.2⟩
-
 theorem Boxed.iUnion {S : Λ → T → Set (m → MvPolynomial σ ℂ)} (h : ∀ l, Boxed 𝓢 (S l)) : Boxed 𝓢 fun t => ⋃ l, S l t := by
   classical
   refine ((pi h).image (fun _ (μ : m) k => if k.2 = μ then 1 else 0) fun i j => ?_).congr (.of_const (∑ _ : Λ, 1) ?_) (.of_subset fun t f hf => ?_)
@@ -67,16 +54,6 @@ theorem Boxed.iUnion {S : Λ → T → Set (m → MvPolynomial σ ℂ)} (h : ∀
   dsimp only
   split_ifs with e
   exacts [.mem (e ▸ hl), Combo.zero.mono zero_le_one]
-
-theorem Boxed.union (h : Boxed 𝓢 S) (h' : Boxed 𝓢 S') : Boxed 𝓢 fun t => S t ∪ S' t := by
-  simpa only [Set.union_eq_iUnion] using iUnion (𝓢 := 𝓢) (S := fun (b : Bool) t => cond b (S t) (S' t)) (by simp [h, h'])
-
-theorem Boxed.add (h : Boxed 𝓢 S) (h' : Boxed 𝓢 S') : Boxed 𝓢 fun t => conv (S t) + conv (S' t) := by
-  refine (h.union h').congr (.of_subset ?_) (.of_const (1 + 1) ?_)
-  · rintro t f (h | h)
-    exacts [⟨f, .mem h, 0, Combo.zero.mono zero_le_one, add_zero f⟩, ⟨0, Combo.zero.mono zero_le_one, f, .mem h, zero_add f⟩]
-  · rintro t _ ⟨f, hf, g, hg, rfl⟩
-    exact (Combo.subset hf Set.subset_union_left).add (Combo.subset hg Set.subset_union_right)
 
 end
 
@@ -159,10 +136,6 @@ def box₁ (A : I → J → ℂ) (D C : ℝ) (c : I → ℂ) (r b : I → ℝ) (
 
 namespace Boxed₁
 variable {S S' : T → Set (m → ℂ[X])}
-
-omit [Fintype m] in
-theorem congr (h : Boxed₁ 𝓢 S) (le : Within 𝓢 S S') (ge : Within 𝓢 S' S) : Boxed₁ 𝓢 S' :=
-  Boxed.congr h (le.map fun _ => toMv.toLinearMap) (ge.map fun _ => toMv.toLinearMap)
 
 theorem image (h : Boxed₁ 𝓢 S) (A : T → m' → m → ℂ) (hA : ∀ i j, (A · i j) ∈ 𝓢.coeffs) :
     Boxed₁ 𝓢 fun t => (fun f i => ∑ j, A t i j • f j) '' S t := by simpa [Boxed₁, Set.image_image] using Boxed.image h A hA

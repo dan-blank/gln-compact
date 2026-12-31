@@ -151,8 +151,6 @@ section
 variable (h : IsCocycle M)
 include h
 
-theorem isUnit_mono (c : Option P) : IsUnit (mono M c) := ((linked_winding c 4).unit h).isUnit
-
 theorem mono_pow_eq_one : mono M c ^ e = 1 ↔ holonomy M (Chart.turn c) ^ e = 1 := by
   have w : windingChain c 4 = [(side c 4, side c 3), (side c 3, side c 2), (side c 2, side c 1), (side c 1, side c 0)] := by simp [windingChain]
   obtain _ | s := c
@@ -180,7 +178,6 @@ include hu hi
 
 theorem frame_mul_coframe : frame M c i u * coframe M c i u = 1 := (linked_word hu hi).mul_back h
 theorem coframe_mul_frame : coframe M c i u * frame M c i u = 1 := (linked_word hu hi).back_mul h
-theorem isUnit_frame : IsUnit (frame M c i u) := ((linked_word hu hi).unit h).isUnit
 theorem isUnit_coframe : IsUnit (coframe M c i u) := ((linked_word hu hi).back.unit h).isUnit
 
 theorem frame_glued (hj : cover c u ∈ j.set) : frame M c i u = M i j * frame M c j u := by

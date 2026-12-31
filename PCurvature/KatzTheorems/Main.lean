@@ -19,10 +19,6 @@ theorem tame_iff : S.Tame ↔ S.q.Splits ∧ S.Locally Puiseux := by
   rw [← Matrix.smul_mul]
   exact congrArg (· * _) (Matrix.ext fun i j => by simp [T, shift])
 
-theorem IsG.regular (h : S.IsG) : S.Locally Regular :=
-  have := regular_of_galochkin S.q_ne_zero h.1 (isG_iff.1 h).2
-  ⟨fun s _ => this.1 s, this.2 _ S.natDegree_q_lt S.natDegree_A_lt⟩
-
 theorem Flat.vanishes (h : S.Flat) : ∀ᶠ v in large K, Vanishes v S.q S.A (char v) := by
   obtain ⟨-, M, hM, h⟩ := h
   filter_upwards [eventually_natCast hM, eventually_prime] with v hv hp i j k

@@ -42,17 +42,4 @@ theorem HasFrobenius.gauge (h : HasFrobenius Y) (hW : ∀ a b, GeoSeries (W a b)
   simp only [mul_assoc, hZ, ← map_mul z, u, mul_one]
   rw [← mul_assoc V, u, one_mul, c, ← mul_assoc, ← map_mul φ, ← hZ, map_mul, map_mul, l, r, mul_assoc]
 
-theorem HasFrobenius.rational (h : HasFrobenius Y) {d : ℤ_[p][X]} {P : Matrix ι ι ℤ_[p][X]} (hd : IsUnit (d.coeff 0)) (hP : IsUnit (P.det.coeff 0))
-    (hW : ∀ a b, ((d.map (algebraMap ℤ_[p] ℂ_[p]) : ℂ_[p][X]) : ℂ_[p]⟦X⟧) * W a b = ((P a b).map (algebraMap ℤ_[p] ℂ_[p]) : ℂ_[p][X]))
-    (hZ : Z * W.map (fun f => PowerSeries.C f.constantCoeff) = W * Y) : HasFrobenius Z := by
-  let f : ℤ_[p][X] →+* ℂ_[p]⟦X⟧ := coeToPowerSeries.ringHom.comp (mapRingHom (algebraMap _ _))
-  have e : f P.det = f (d ^ Fintype.card ι) * W.det := by
-    rw [map_pow, ← det_smul, f.map_det]; exact congrArg det (Matrix.ext hW).symm
-  have u : IsUnit (f P.det) := PowerSeries.isUnit_iff_constantCoeff.2 (by
-    simpa only [f, RingHom.comp_apply, coeToPowerSeries.ringHom_apply, constantCoeff_coe, coe_mapRingHom, coeff_map] using hP.map (algebraMap ℤ_[p] ℂ_[p]))
-  obtain ⟨w, hw⟩ := (isUnit_of_mul_isUnit_right (e ▸ u)).exists_left_inv
-  refine h.gauge (fun a b => .of_mul hd (hW a b ▸ .coe _)) (.of_mul hP ?_) hw hZ
-  change GeoSeries (f P.det * w)
-  rw [e, mul_assoc, mul_comm _ w, hw, mul_one]; exact .coe _
-
 end PCurvatureTheory.Diag

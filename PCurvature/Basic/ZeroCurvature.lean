@@ -229,13 +229,6 @@ theorem Flat.within (h : S.Flat) (hT : T.Arithmetic) (hw : T.Within S) : T.Flat 
   push_cast
   linear_combination -PowerSeries.X ^ m * T.fund i j * this
 
-theorem Flat.sum (h : S.Flat) (hT : T.Flat) : (S.sum T).Flat := by
-  rw [flat_iff] at *
-  refine ⟨arith_sum h.1 hT.1, ?_⟩
-  rw [fund_sum]
-  rintro (i | i) (j | j)
-  exacts [h.2 i j, zero_mem (AlmostIntegral.subring K), zero_mem (AlmostIntegral.subring K), hT.2 i j]
-
 theorem Flat.dual (h : S.Flat) : S.dual.Flat := by
   rw [flat_iff] at *
   refine ⟨arith_dual h.1, fun i j => ?_⟩
@@ -247,28 +240,6 @@ theorem Flat.dual (h : S.Flat) : S.dual.Flat := by
 theorem Flat.tensor (h : S.Flat) (hT : T.Flat) : (S.tensor T).Flat := by
   rw [flat_iff] at *
   exact ⟨arith_tensor h.1 hT.1, fun i j => by rw [fund_tensor]; exact (h.2 _ _).mul (hT.2 _ _)⟩
-
-theorem Flat.shift (h : S.Flat) {a : K} (ha : IsAlgebraic ℤ a) (hq) : (S.shift a hq).Flat := by
-  obtain ⟨N, hN, hi⟩ := exists_int ha
-  obtain ⟨hS, M, hM, h⟩ := h
-  refine ⟨arith_shift hS ha hq, N ^ S.deg * M, by positivity, fun p hp i j k => ?_⟩
-  have p0 : (p : K) ≠ 0 := by simp [hp.ne_zero]
-  refine ⟨_, int_taylor (c := (M : K) ^ p / p) (Den.natDegree_le S p i j) hi (fun k => ?_) k, ?_⟩
-  · obtain ⟨c, hc, e⟩ := h p hp i j k
-    rwa [div_mul_eq_mul_div, e, mul_div_cancel_left₀ _ p0]
-  · simp only [Sys.shift, higher_taylor, Matrix.map_apply]
-    push_cast; field_simp; ring
-
-theorem Flat.expand (h : S.Flat) (n hn) : (S.expand n hn).Flat := by
-  rw [flat_iff] at *
-  refine ⟨arith_expand h.1 n hn, fun i j => ?_⟩
-  obtain ⟨M, hM, h⟩ := h.2 i j
-  refine ⟨M, hM, fun k => ?_⟩
-  rw [fund_expand, Matrix.map_apply, PowerSeries.coeff_expand]
-  have := Nat.div_le_self k n
-  split_ifs
-  · exact int_dvd (h _) (mul_dvd_mul (pow_dvd_pow _ (by omega)) (thin_dvd_thin this))
-  · simpa using isIntegral_zero
 
 end Sys
 end PCurvatureTheory

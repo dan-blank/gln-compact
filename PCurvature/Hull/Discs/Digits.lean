@@ -26,8 +26,6 @@ open Discs
 theorem house_le (h : Digits D r A) (q p) : house (A q p) ≤ r :=
   (single_le_sum (fun p _ => house_nonneg (A q p)) (mem_univ p)).trans (h.sum_le q)
 
-theorem norm_le (h : Digits D r A) (φ : F →+* ℂ) (q p) : ‖φ (A q p)‖ ≤ r := (norm_embedding_le_house _ φ).trans (h.house_le q p)
-
 theorem norm_mulVec_le [Fintype κ'] (h : Digits D r A) (φ : F →+* ℂ) (x : κ → ℂ) : ‖(A.map φ).mulVec x‖ ≤ r * ‖x‖ := by
   refine (pi_norm_le_iff_of_nonneg (mul_nonneg h.nonneg (norm_nonneg x))).2 fun q => (norm_sum_le _ _).trans ?_
   grw [← h.sum_le q, sum_mul]
@@ -119,8 +117,6 @@ theorem map (h : Alike D r A B) (τ : F ≃ₐ[ℚ] F) : Alike (τ D) r (A.map �
   obtain ⟨d, rfl, h, h'⟩ := h
   let f : Matrix κ κ F →* Matrix κ κ F := τ.toRingEquiv.toRingHom.mapMatrix.toMonoidHom
   exact ⟨d.map f, f.map_mul _ _, h.map τ, h'.map τ⟩
-
-theorem digits : Alike D r A B → Digits D' r' B → Digits (D * D') (r * r') A := fun ⟨_, e, h, _⟩ k => e ▸ h.mul k
 
 theorem norm_le (h : Alike D r A B) (φ : F →+* ℂ) (x : κ → ℂ) : ‖(A.map φ).mulVec x‖ ≤ r * ‖(B.map φ).mulVec x‖ := by
   obtain ⟨d, rfl, h, -⟩ := h

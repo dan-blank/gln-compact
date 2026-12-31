@@ -67,9 +67,6 @@ theorem exists_graded {ι : Type} [Finite ι] (lo hi : ι → L.Sub Unit) (s : F
 
 variable [Lines 𝓜] (ρ : Kˣ)
 
-theorem value_le : X.value m a i ≤ X.value m a (i + k) := Lines.step_mono X m a (by gcongr; omega)
-theorem gap_nonneg : 0 ≤ gap X m k a i := sub_nonneg.2 (rk_mono value_le)
-
 namespace Fits
 variable (f : Fits X l k q) (h : l + k ≤ m)
 include f

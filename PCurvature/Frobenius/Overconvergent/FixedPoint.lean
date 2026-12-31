@@ -70,12 +70,6 @@ def integral : Subring ℂ_[p]⟦X⟧ where
   mul_mem' := NormLe.mul'
   neg_mem' := NormLe.neg
 
-theorem inv_mem {R : Type} [CommRing R] (S : Subring R) {Z : Matrix ι ι R} (h : ∀ a b, Z a b ∈ S) (u : IsUnit Z) (a b) : Z.det ∈ S ∧ Z.det * Z⁻¹ a b ∈ S := by
-  rw [inv_def, Matrix.smul_apply, smul_eq_mul, Ring.mul_inverse_cancel_left _ _ ((isUnit_iff_isUnit_det _).1 u)]
-  obtain ⟨N, rfl⟩ : ∃ N, S.subtype.mapMatrix N = Z := ⟨fun a b => ⟨_, h a b⟩, rfl⟩
-  rw [← RingHom.map_det, ← RingHom.map_adjugate]
-  exact ⟨N.det.2, (N.adjugate a b).2⟩
-
 end Value
 open Value
 
@@ -129,11 +123,6 @@ theorem normLe_fund (h : Inside T.q α) (n0 : 0 < n) (e : α ^ p ^ n = α) (a b)
     exact (((h.normLe_expansion (Φ.overconvergent_iter n i r)).mul' (.C (Φ.norm_inv_frob_le h n s j))).coeff_mul_le
       (norm_pull_le h.le (dvd_pow_self p n0.ne') k0 (fun l lt => ih l lt r s) (top (r, s)))).trans_eq (one_mul _)
   exact (top (a, b)).trans ((le_max_iff.1 this).elim id fun l => by nlinarith [norm_p_lt (p := p)])
-
-include Φ in
-theorem normLe_inv_fund (h : Inside T.q α) (n0 : 0 < n) (e : α ^ p ^ n = α) (a b) : NormLe 1 ((T.near h).fund⁻¹ a b) := by
-  obtain ⟨d, m⟩ := Value.inv_mem (integral p) (Z := (T.near h).fund) (Φ.normLe_fund h n0 e) (Sys.isUnit_fund _) a b
-  exact NormLe.cancel (u := (T.near h).fund.det) d (by rw [RingHom.map_det, RingHom.mapMatrix_apply, Sys.constantCoeff_fund, det_one, norm_one]) m
 
 end Crystal
 end PCurvatureTheory

@@ -47,8 +47,6 @@ theorem rep (h : Spans Φ e A Z X) : Φ.Rep A (fun i => extend e (Z i)) X := by
 
 theorem ratio (h : Spans Φ e A Z X) : Q.Ratio (fun i => finrank F (Z i)) (rk X) := by simpa using h.rep.ratio
 
-theorem le (h : Spans Φ e A Z X) (h' : Spans Φ e A Z' X') (l : ∀ᶠ i in τ.𝒰, Z i ≤ Z' i) : X ≤ X' := h.rep.le h'.rep (l.mono fun _ l => extend_mono e l)
-
 variable (Φ A) in
 theorem range (B : Space Q ι' κ') (h : Entries Adm fun i => (T i).map e) :
     Spans Φ e B (fun i => LinearMap.range (T i).mulVecLin) (Φ.op A B fun i => (T i).map e).range := by

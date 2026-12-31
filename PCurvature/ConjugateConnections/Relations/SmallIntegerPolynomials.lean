@@ -67,9 +67,6 @@ theorem big (h : IntPoly N d p) (h0 : ∀ᶠ i in large N, p i ≠ 0) (e : F →
   rw [leadingCoeff_map, neg_mul, mul_assoc, exp_neg, exp_nat_mul, inv_le_iff_one_le_mul₀ (by positivity)]
   exact this.trans ((norm_norm_le_norm_mul_house_pow _ e).trans (by gcongr; exact house_nonneg _))
 
-theorem comp (h : IntPoly N d p) (hφ : ∀ i, N (φ i) = (s + 1) * N' i) : IntPoly N' (d * (s + 1)) fun i => p (φ i) :=
-  ⟨pull hφ h.int, fun σ => (h.poly σ).comp hφ⟩
-
 end IntPoly
 
 structure Near (T : Sol ℂ μ) (e : F →+* ℂ) (N : ι → ℕ) (d w : ℕ) (u : ι → F⟦X⟧) : Prop where

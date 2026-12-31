@@ -42,9 +42,6 @@ def step (m : ℕ) (a : K) (D : ℕ) : L.Sub Unit := (image 𝓜 (taylor a 1 (D 
 
 def value (m : ℕ) (a : K) (i : ℕ) : L.Sub Unit := X.step m a (i * #X.pts)
 
-theorem class_step {P : Class L} (h : ∀ a, P (𝓜.graph a)) (h' : ∀ b, P (X.mark b)) (m a D) : P (X.step m a D) :=
-  P.map (class_image h (P.finsetInf fun b _ => class_preimage h (P.pow (h' b))))
-
 def obey (m l : ℕ) : L.Sub (X.pts × Fin m) := inter fun p : X.pts × Fin m =>
   (if X.mark p.1 = ⊤ ∧ p.2.1 < l then ⊥ else X.mark p.1).comap (.pull fun _ => p)
 

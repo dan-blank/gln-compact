@@ -37,22 +37,4 @@ theorem meromorphicAt_of_deriv_le {E : Type*} [NormedAddCommGroup E] [NormedSpac
   rw [norm_smul, norm_pow, pow_succ', mul_assoc]
   exact mul_le_mul_of_nonneg_left (key t (by simpa) (by simpa using ht)) (norm_nonneg _)
 
-theorem meromorphicAt_of_gauge {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A] {Y G a b : ℂ → A}
-    (hG : AnalyticAt ℂ G 0) (hb : ContinuousAt b 0)
-    (h : ∀ᶠ t in 𝓝[≠] 0, IsUnit (G t) ∧ HasDerivAt Y (a t * Y t) t ∧ HasDerivAt G (a t * G t - t⁻¹ • (G t * b t)) t) :
-    MeromorphicAt Y 0 := by
-  obtain ⟨N, hN⟩ := exists_nat_gt ‖b 0‖
-  have : MeromorphicAt (fun t => Ring.inverse (G t) * Y t) 0 := by
-    refine meromorphicAt_of_deriv_le (N := N) ?_
-    filter_upwards [h, self_mem_nhdsWithin, nhdsWithin_le_nhds (hb.norm.eventually_lt continuousAt_const hN)]
-      with t ⟨⟨g, hg⟩, hY, hG⟩ (ht : t ≠ 0) (hb : ‖b t‖ < N)
-    have : HasDerivAt (fun t => Ring.inverse (G t) * Y t) (t⁻¹ • (b t * (Ring.inverse (G t) * Y t))) t := by
-      refine (((hasFDerivAt_ringInverse (𝕜 := ℂ) g).comp_hasDerivAt_of_eq t hG hg).mul hY).congr_deriv ?_
-      simp [← hg, mul_sub, sub_mul, add_mul, mul_assoc]
-    refine ⟨this.differentiableAt, ?_⟩
-    grw [this.deriv, smul_inv_smul₀ ht, norm_mul_le (b t), hb]
-  obtain ⟨n, hn⟩ := this
-  refine MeromorphicAt.congr (f := fun t => G t * (Ring.inverse (G t) * Y t)) ⟨n, ?_⟩ (h.mono fun t ht => Ring.mul_inverse_cancel_left _ _ ht.1)
-  simpa only [mul_smul_comm] using hG.fun_mul hn
-
 end PCurvatureTheory.Fuchs

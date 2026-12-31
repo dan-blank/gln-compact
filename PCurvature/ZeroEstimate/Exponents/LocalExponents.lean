@@ -216,16 +216,4 @@ theorem eq_zero_of_van {s : Option κ} {i : ℕ} {c : κ} (hq : q ≠ 0) (h : Va
   rw [zero_sub, ← neg_mul, ← C_neg, Van, ord_mul (by simpa) (pow_ne_zero _ hq), ord_pow hq, ord_C] at h
   simp [c0, hq] at h
 
-theorem Exponents.dvd [CharP κ p] (hp : p.Prime) (hq : q ≠ 0) {s : Option κ} (H : Exponents q G p N C s) {h : ι → κ[X]} {ν : ℤ}
-    (h0 : ∀ a, Van s ν (h a)) (h1 : ∃ a, ¬ Van s (ν + 1) (h a))
-    (h2 : ∀ i, i = 1 ∨ i = p → ∀ a, Van s (i * ord s q + ν + C) (par s ^ i * divided q G i h a)) :
-    ∃ c : ℤ, |c| ≤ C ∧ (p : ℤ) ^ 2 ∣ N * ν - c := by
-  obtain ⟨n, c, hc, ⟨k, hk⟩, h⟩ := H h ν h0 h1
-  obtain ⟨n, rfl⟩ := sq_dvd (κ := κ) (n := n) hp fun i hi => eq_zero_of_van (s := s) (i := i) hq <| by
-    simpa using h i (by have := hp.pos; omega) 0 (by simpa using h2 i hi)
-  rw [ord_par] at hk
-  cases s <;> simp [sgn] at hk
-  · exact ⟨c, hc, k - N * n, by linear_combination hk⟩
-  · exact ⟨-c, by simpa, N * n - k, by linear_combination -hk⟩
-
 end PCurvatureTheory.Zero.Expo

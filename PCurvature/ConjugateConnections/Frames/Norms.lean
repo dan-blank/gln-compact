@@ -32,17 +32,11 @@ theorem nonneg (x : R) : 0 ≤ p x := apply_nonneg p x
 theorem one_le : p 1 ≤ 1 := p.one'
 theorem add_le (hx : p x ≤ r) (hy : p y ≤ s) : p (x + y) ≤ r + s := (map_add_le_add p x y).trans (add_le_add hx hy)
 
-theorem sub_le (hx : p x ≤ r) (hy : p y ≤ s) : p (x - y) ≤ r + s := by
-  rw [sub_eq_add_neg]; exact p.add_le hx (by rwa [map_neg_eq_map])
-
 theorem mul_le (hx : p x ≤ r) (hy : p y ≤ s) : p (x * y) ≤ r * s :=
   (map_mul_le_mul p x y).trans (mul_le_mul hx hy (p.nonneg y) ((p.nonneg x).trans hx))
 
 theorem sum_le (t : Finset ι) (f : ι → R) : p (∑ i ∈ t, f i) ≤ ∑ i ∈ t, p (f i) :=
   le_sum_of_subadditive p (map_zero p).le (map_add_le_add p) t f
-
-theorem sum_le_card [Fintype ι] (h : ∀ i, p (f i) ≤ r) : p (∑ i, f i) ≤ Fintype.card ι * r :=
-  (p.sum_le _ _).trans ((sum_le_sum fun i _ => h i).trans (by simp))
 
 theorem prod_le (t : Finset ι) (h : ∀ i, p (f i) ≤ r) : p (∏ i ∈ t, f i) ≤ r ^ #t := by
   induction t using Finset.cons_induction with
@@ -50,36 +44,6 @@ theorem prod_le (t : Finset ι) (h : ∀ i, p (f i) ≤ r) : p (∏ i ∈ t, f i
   | cons i t hi ih => rw [prod_cons, card_cons, pow_succ']; exact p.mul_le (h i) ih
 
 theorem pow_le (h : p x ≤ r) (n : ℕ) : p (x ^ n) ≤ r ^ n := by simpa using p.prod_le (range n) fun _ => h
-
-theorem prod_sub_le (t : Finset ι) (hr : 1 ≤ r) (hf : ∀ i, p (f i) ≤ r) (hg : ∀ i, p (g i) ≤ r) (h : ∀ i, p (f i - g i) ≤ δ) :
-    p (∏ i ∈ t, f i - ∏ i ∈ t, g i) ≤ #t * r ^ #t * δ := by
-  induction t using Finset.cons_induction with
-  | empty => simp
-  | cons i t hi ih =>
-    rw [prod_cons, prod_cons, card_cons, show ∀ a b c e : R, a * b - c * e = a * (b - e) + (a - c) * e by intros; ring]
-    have := p.mul_le (h i) (p.prod_le t hg)
-    refine (p.add_le (p.mul_le (hf i) ih) (this.trans (le_mul_of_one_le_right ((p.nonneg _).trans this) hr))).trans_eq ?_
-    push_cast; ring
-
-theorem units_smul (u : ℤˣ) (x : R) : p (u • x) = p x := by obtain rfl | rfl := Int.units_eq_one_or u <;> simp
-
-theorem det_le (h : ∀ i j, p (M i j) ≤ r) : p M.det ≤ (Fintype.card μ)! * r ^ Fintype.card μ := by
-  rw [det_apply, ← Fintype.card_perm]
-  exact p.sum_le_card fun σ => (p.units_smul _ _).trans_le (p.prod_le _ fun i => h _ _)
-
-theorem adjugate_le (hr : 1 ≤ r) (h : ∀ i j, p (M i j) ≤ r) (i j : μ) : p (M.adjugate i j) ≤ (Fintype.card μ)! * r ^ Fintype.card μ := by
-  rw [adjugate_apply]
-  refine p.det_le fun k l => ?_
-  rw [updateRow_apply, Pi.single_apply]
-  split_ifs
-  exacts [p.one_le.trans hr, by rw [map_zero]; linarith, h _ _]
-
-theorem det_sub_le (hr : 1 ≤ r) (hM : ∀ i j, p (M i j) ≤ r) (hM' : ∀ i j, p (M' i j) ≤ r) (h : ∀ i j, p (M i j - M' i j) ≤ δ) :
-    p (M.det - M'.det) ≤ (Fintype.card μ)! * (Fintype.card μ * r ^ Fintype.card μ * δ) := by
-  rw [det_apply, det_apply, ← sum_sub_distrib, ← Fintype.card_perm]
-  refine p.sum_le_card fun σ => ?_
-  rw [← smul_sub, p.units_smul]
-  exact p.prod_sub_le _ hr (fun _ => hM _ _) (fun _ => hM' _ _) fun _ => h _ _
 
 end Semi
 
@@ -107,15 +71,7 @@ theorem upTo_le (h : ∀ k < W, ‖PowerSeries.coeff k y‖ ≤ r) : upTo W y �
   (sum_le_sum fun k hk => h k (mem_range.1 hk)).trans (by simp)
 
 theorem upTo_mono (h : d ≤ W) (y : ℂ⟦X⟧) : upTo d y ≤ upTo W y := sum_le_sum_of_subset_of_nonneg (range_mono h) fun _ _ _ => norm_nonneg _
-theorem Close.upTo_le (h : Close r W y z) : upTo W (y - z) ≤ W * r := Conjugate.upTo_le (by simpa [Close] using h)
 theorem Close.of_upTo (h : upTo W (y - z) ≤ r) : Close r W y z := fun k hk => by simpa using (coeff_le_upTo _ hk).trans h
-
-theorem upTo_derivative_le (W : ℕ) (y : ℂ⟦X⟧) : upTo W (PowerSeries.derivative y) ≤ W * upTo (W + 1) y := by
-  rw [upTo_apply, upTo_apply, sum_range_succ', mul_add, mul_sum]
-  refine le_add_of_le_of_nonneg (sum_le_sum fun k hk => ?_) (by positivity)
-  rw [PowerSeries.coeff_derivative, norm_mul, mul_comm]
-  gcongr
-  exact_mod_cast mem_range.1 hk
 
 theorem upTo_le_pow {C : ℝ} (h : ∀ n, ‖PowerSeries.coeff n y‖ ≤ C ^ n) (W : ℕ) : upTo W y ≤ (|C| + 2) ^ W := by
   induction W with
@@ -157,18 +113,6 @@ theorem l1_smul (c : ℂ) (f : ℂ[X]) : l1 (c • f) = ‖c‖ * l1 f := by
   rw [l1_eq_sum (Nat.lt_add_one_of_le (natDegree_smul_le c f)), l1_eq_sum (lt_add_one _)]; simp [mul_sum]
 
 @[simp] theorem l1_monomial (k : ℕ) (c : ℂ) : l1 (monomial k c) = ‖c‖ := sum_monomial_index c (fun _ a => ‖a‖) norm_zero
-@[simp] theorem l1_C (c : ℂ) : l1 (C c) = ‖c‖ := l1_monomial 0 c
-theorem l1_pos (h : f ≠ 0) : 0 < l1 f := (norm_pos_iff.2 (leadingCoeff_ne_zero.2 h)).trans_le (coeff_le_l1 _ _)
-
-theorem l1_derivative_le (hd : f.natDegree ≤ d) : l1 (derivative f) ≤ (d + 1) * l1 f := by
-  rw [l1_eq_upTo (W := d + 1) (by have := natDegree_derivative_le f; omega), ← PowerSeries.derivative_coe]
-  grw [upTo_derivative_le, upTo_coe_le]; simp
-
-theorem norm_eval_le_l1 (hd : f.natDegree ≤ d) {x : ℂ} (hr : 1 ≤ r) (hx : ‖x‖ ≤ r) : ‖f.eval x‖ ≤ l1 f * r ^ d := by
-  rw [eval_eq_sum_range' (Nat.lt_add_one_of_le hd), l1_eq_sum (Nat.lt_add_one_of_le hd), sum_mul]
-  refine norm_sum_le_of_le _ fun k hk => ?_
-  grw [norm_mul, norm_pow, hx, pow_le_pow_right₀ hr (mem_range_succ_iff.1 hk)]
-
 theorem mahler_le_l1 (f : ℂ[X]) : f.mahlerMeasure ≤ l1 f := mahlerMeasure_le_sum_norm_coeff f
 
 theorem l1_le_mahler (hd : f.natDegree ≤ d) : l1 f ≤ 2 ^ d * f.mahlerMeasure := by
@@ -176,10 +120,6 @@ theorem l1_le_mahler (hd : f.natDegree ≤ d) : l1 f ≤ 2 ^ d * f.mahlerMeasure
   refine (sum_le_sum fun k _ => norm_coeff_le_choose_mul_mahlerMeasure k f).trans ?_
   rw [← sum_mul, ← Nat.cast_sum, Nat.sum_range_choose]
   exact mul_le_mul_of_nonneg_right (mod_cast Nat.pow_le_pow_right two_pos hd) (mahlerMeasure_nonneg _)
-
-theorem gelfond (hf : f.natDegree ≤ d) (hg : g.natDegree ≤ W) : l1 f * l1 g ≤ 2 ^ (d + W) * l1 (f * g) := by
-  grw [← mahler_le_l1 (f * g), mahlerMeasure_mul, pow_add, mul_mul_mul_comm]
-  exact mul_le_mul (l1_le_mahler hf) (l1_le_mahler hg) (l1.nonneg _) ((l1.nonneg _).trans (l1_le_mahler hf))
 
 theorem exists_upTo_inv_le (q : ℂ[X]) : ∃ C ≥ (1 : ℝ), ∀ W, upTo W (q : ℂ⟦X⟧)⁻¹ ≤ C ^ W := by
   have := l1.nonneg q
@@ -225,11 +165,5 @@ theorem degree_det_le {M : Matrix μ μ R[X]} (h : ∀ i j, (M i j).natDegree �
   rw [det_apply]
   exact natDegree_sum_le_of_forall_le _ _ fun σ _ => (natDegree_smul_le _ _).trans
     ((natDegree_prod_le _ _).trans ((sum_le_sum fun i _ => h _ _).trans (by simp)))
-
-theorem degree_adjugate_le {M : Matrix μ μ R[X]} (h : ∀ i j, (M i j).natDegree ≤ d) (i j : μ) : (M.adjugate i j).natDegree ≤ Fintype.card μ * d := by
-  rw [adjugate_apply]
-  refine degree_det_le fun k l => ?_
-  rw [updateRow_apply, Pi.single_apply]
-  split_ifs <;> simp [h]
 
 end PCurvatureTheory.Conjugate

@@ -142,9 +142,6 @@ variable (h : Above e w v)
 include h
 
 omit [NumberField E] in
-theorem comap {E' : Type} [Field E'] (f : E' →+* E) : Above (e.comp f) (w.comap f) v := ⟨h.1, fun a l => h.num a l⟩
-
-omit [NumberField E] in
 theorem smul (adm : Adm fun i => e (x i)) (l : ∀ c < t, ∀ᶠ i in τ.𝒰, w (x i) ≤ Real.exp (-c * τ.N i))
     (a : L.Map ι κ) (k : r ≤ t + s) : rkBelow v r ((scal fun i => e (x i)) • a) ≤ rkBelow v s a := r_smul h.1 (val_scal adm ▸ h.num adm l) a k
 
@@ -153,8 +150,5 @@ theorem op (𝔉 : Frame matrices Q) (A : Space Q I ι) (B : Space Q J κ) {a : 
   have ⟨_, k⟩ := exists_singles e w
   k.op h.1 𝔉 A B (k.r_sub h.1 (k.above_iff.1 h).2) adm fun _ m c lt => (m.and (l c lt)).mono fun _ ⟨⟨p, q, k⟩, l⟩ => (congrArg w k).ge.trans (l p q)
 
-theorem act (𝔉 : Frame matrices Q) {a : ∀ i, Matrix (Fin (Q i)) (Fin (Q i)) E} (adm : Entries Adm fun i => (a i).map e)
-    (l : ∀ c < s, ∀ᶠ i in τ.𝒰, ∀ p q, w (a i p q) ≤ Real.exp (-c * τ.N i)) : rkBelow v s (𝔉.act fun i => (a i).map e) ≤ 0 := by
-  simpa only [Acts.op_block] using h.op 𝔉 (.block Q) (.block Q) adm l
 end Above
 end PCurvatureTheory.Hull

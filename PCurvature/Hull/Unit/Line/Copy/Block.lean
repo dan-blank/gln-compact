@@ -57,6 +57,4 @@ include h
 
 theorem class_plot : P (plot 𝓜 a) := P.map (P.inter fun _ => P.comap (h _))
 theorem class_image {X : L.Sub ι} (hX : P X) : P (image 𝓜 a X) := P.map (P.inf (class_plot h) (P.comap hX))
-theorem class_preimage {Y : L.Sub κ} (hY : P Y) : P (preimage 𝓜 a Y) := P.map (P.inf (class_plot h) (P.comap hY))
-
 end PCurvatureTheory.Hull.AnyWorld.Theta

@@ -91,9 +91,6 @@ theorem Bd.pow (hf : Bd b f) (n : ℕ) : Bd (b ^ n) (f ^ n) := by
 
 theorem Bd.unit_pow (hf : Bd 1 f) (n : ℕ) : Bd 1 (f ^ n) := by simpa using hf.pow n
 
-theorem bd_natCast (n : ℕ) : Bd 1 (n : K⟦X⟧) := by
-  simpa using (bd_C (n : K)).mono (IsUltrametricDist.norm_natCast_le_one K n)
-
 protected theorem Bd.derivative (h : Bd b f) : Bd b (derivative f) := fun k => by
   rw [coeff_derivative]
   simpa using norm_mul_le_of_le (h (k + 1)) (IsUltrametricDist.norm_natCast_le_one K (k + 1))

@@ -15,9 +15,6 @@ theorem val_scal (h : Adm x) : Scalars.val (scal x) = num matrices x := by
 
 theorem scal_one : scal (fun _ => 1) = 1 := Scalars.val_injective (by rw [val_scal (.const 1), Pascal.num_one, map_one])
 
-theorem scal_congr (h : Adm x) (k : ∀ᶠ i in τ.𝒰, x i = y i) : scal x = scal y :=
-  Scalars.val_injective (by rw [val_scal h, val_scal (h.congr k), Pascal.num_congr h k])
-
 theorem scal_add (h : Adm x) (k : Adm y) : scal (fun i => x i + y i) = scal x + scal y :=
   Scalars.val_injective (by rw [map_add, val_scal h, val_scal k, val_scal (h.add k), Pascal.num_add h k])
 

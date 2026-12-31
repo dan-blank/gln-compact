@@ -12,9 +12,6 @@ variable {K : Type} [Field K] [NumberField K] {L : Lin} [World L] {𝓜 : Respon
 theorem Line.rk_sections_le (X : Line 𝓜) {m α : ℕ} (h : α ∈ range m) (t) : rk (X.sections m (α * #X.pts - t)) ≤ m * #X.pts :=
   (rk_le_card _).trans (by rw [Nat.card_fin]; exact_mod_cast (Nat.sub_le ..).trans (Nat.mul_le_mul_right _ (mem_range.1 h).le))
 
-theorem Line.count_nonneg (X : Line 𝓜) (g k) : 0 ≤ X.count g k :=
-  expect_nonneg fun _ _ => expect_nonneg fun _ _ => div_nonneg (rk_nonneg _) (by positivity)
-
 def Differ (X X' : Line 𝓜) (E : Finset K) : Prop := ∀ b ∉ E, (b ∈ X.pts ↔ b ∈ X'.pts) ∧ X.mark b = X'.mark b
 
 namespace Differ

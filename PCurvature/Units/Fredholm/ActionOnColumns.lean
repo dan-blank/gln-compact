@@ -65,19 +65,4 @@ theorem exists_op (hc : Tendsto c cofinite (𝓝 0)) (hA : ∀ i j, ‖A i j‖ 
   · show act A ⇑(x • u) i = x • act A u i
     simp only [e, map_smul]
 
-theorem act_assoc {B : I → I → K} (hc : Tendsto c cofinite (𝓝 0)) (hA : ∀ i j, ‖A i j‖ ≤ c j) (hB : ∀ i j, ‖B i j‖ ≤ a)
-    (h : ∀ i, Tendsto (B i) cofinite (𝓝 0)) (hu : ∀ i, ‖u i‖ ≤ b) : act (fun i j => ∑' k, A i k * B k j) u = act A (act B u) := by
-  ext i
-  have s (j) := summable_mul hc (hA i) (hB · j)
-  have : Tendsto (fun z : I × I => A i z.1 * B z.1 z.2) cofinite (𝓝 0) := by
-    refine Metric.tendsto_nhds.2 fun ε hε => ?_
-    have h1 := eventually_cofinite.1 ((hc.mul_const a).eventually_lt_const (u := ε) (by simpa))
-    have h2 (k) := eventually_cofinite.1 (((h k).const_mul (A i k)).norm.eventually_lt_const (u := ε) (by simpa))
-    refine eventually_cofinite.2 ((h1.biUnion fun k _ => (h2 k).image (Prod.mk k)).subset fun z hz => ?_)
-    rw [Set.mem_ofPred, dist_zero_right] at hz
-    exact Set.mem_biUnion (x := z.1) (fun e => hz ((norm_mul_le_of_le (hA _ _) (hB _ _)).trans_lt e)) ⟨z.2, hz, rfl⟩
-  simp only [act, ← tsum_mul_right, ← tsum_mul_left, ← mul_assoc]
-  exact Summable.tsum_comm (f := fun k j => A i k * B k j * u j) (NonarchimedeanAddGroup.summable_of_tendsto_cofinite_zero
-    (this.zero_mul_isBoundedUnder_le (isBoundedUnder_of ⟨b, fun z => hu z.2⟩)))
-
 end PCurvatureTheory.Diag.Fredholm

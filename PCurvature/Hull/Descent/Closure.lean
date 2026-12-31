@@ -37,8 +37,6 @@ theorem const {C : L.Sub κ} (n : Neutral C) (o : On ∅ C) : Descends F fun (_ 
 
 theorem top : Descends F fun (_ : Board σ) _ => (⊤ : L.Sub κ) := const (Class.top _) (Class.top _)
 
-theorem bot : Descends F fun (_ : Board σ) _ => (⊥ : L.Sub κ) := const (Class.bot _) (Class.bot _)
-
 theorem ofMat (a : Mat κ κ') : Descends F fun (_ : Board σ) _ => (Lin.Map.ofMat a : L.Map κ κ').graph := const (Class.HasMap.ofMat a) (Class.HasMap.ofMat a)
 
 theorem leaf (l : σ × Option F × ℝ) : Descends F fun B g => B.leaf g l := fun ε pos =>
@@ -97,9 +95,6 @@ theorem blocks {f : κ' → κ → Board σ → GalQ → L.Map Unit Unit} (h : �
 
 theorem add (h : Descends F fun B g => (f B g).graph) (k : Descends F fun B g => (f' B g).graph) : Descends F fun B g => (f B g + f' B g).graph :=
   ((ofMat (.fst + .snd)).comp (h.pair k)).congr fun _ _ => congrArg _ (by ext; simp)
-
-theorem sub (h : Descends F fun B g => (f B g).graph) (k : Descends F fun B g => (f' B g).graph) : Descends F fun B g => (f B g - f' B g).graph :=
-  ((ofMat (.fst - .snd)).comp (h.pair k)).congr fun _ _ => congrArg _ (by ext; simp)
 
 theorem exists_map (h : Descends F fun B g => (f B g).graph) (pos : 0 < ε) : ∀ᶠ A in fine F σ, ∃ y : L.Map κ κ', KF F y.graph ∧
     ∀ B g u, A.Carries B g u → ∃ y' : L.Map κ κ', y'.graph = B.shift g y.graph ∧ rk ((each κ' u).comp (f B g) - y'.comp (each κ u)).range ≤ ε := by

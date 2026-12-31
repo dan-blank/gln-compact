@@ -9,9 +9,6 @@ variable {F : Type} [Field F] {T I κ V V' : Type} [AddCommGroup V] [Module ℂ 
 namespace Combo
 variable {S S' : Set V} {r s b : ℝ} {x : V}
 
-theorem nonneg (h : Combo S r x) : 0 ≤ r := by
-  induction h <;> first | positivity | linarith
-
 theorem trans (h : Combo S r x) (h' : ∀ y ∈ S, Combo S' s y) (hs : 0 ≤ s) : Combo S' (r * s) x := by
   induction h with
   | zero => simpa using zero
@@ -99,10 +96,6 @@ theorem combo (h : Near ι S Z r d) (hr : 0 ≤ r) (h' : ∀ x ∈ S', Combo S s
     obtain ⟨y, hy, a⟩ := a
     exact ⟨_, Submodule.smul_mem _ c hy, by rw [← smul_sub, norm_smul, mul_assoc]; gcongr⟩
   | mono _ le a => exact a.imp fun _ => .imp_right (·.trans (by gcongr))
-
-theorem perturb (h : Near ι S Z r d) (h' : ∀ x ∈ S', ∃ y ∈ S, ‖x - y‖ ≤ s) : Near ι S' Z (s + r) d :=
-  h.imp fun _ h => ⟨h.1, fun x hx => have ⟨y, hy, le⟩ := h' x hx
-    (h.2 y hy).imp fun _ => .imp_right fun le' => (norm_sub_le_norm_sub_add_norm_sub _ y _).trans (add_le_add le le')⟩
 
 end Near
 

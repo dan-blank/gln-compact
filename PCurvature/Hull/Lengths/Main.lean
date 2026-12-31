@@ -64,22 +64,4 @@ theorem wordsTwo : WordsTwo F m σ 𝒰 := by
     (by positivity) fun i => mul_pos ((Width.N τ).cast_pos i) (B.width.cast_pos i)] with i e h
   rwa [← e, pow_succ']
 
-theorem wordsScales : WordsScales F m σ 𝒰 := by
-  intro γ α share k M M' cut cut' fits fits' R a a' lt ε pos
-  obtain ⟨_, n, lim, one⟩ := exists_ground 𝒰 h𝒰
-  let _ : Algebra F Qbar := (IsAlgClosed.lift (R := ℚ)).toRingHom.toAlgebra
-  let P : Params F γ α := ⟨share, fun _ => k, fun _ => .const _⟩
-  obtain ⟨B, eq, r⟩ := fits.exists_board σ lim one
-  obtain ⟨B', eq', r'⟩ := fits'.exists_board σ lim one
-  choose X x _ l _ using fun b => exists_spans_hull P (R b) B (φ := 1) (g := 1) (fun _ => rfl) r (a b)
-  choose Y y l' _ using fun b => exists_spans_hull P (R b) B' (φ := 1) (g := 1) (fun _ => rfl) r' (a' b)
-  have d b := Descends.hull P (R b) (a b)
-  have := (rk_mono (sup_le_sup (l true) (l false))).trans
-    ((((d true).sup (d false)).rk_eq B 1 B' 1).trans_le (rk_mono (sup_le_sup (l' _ _ (lt _)) (l' _ _ (lt _)))))
-  refine transfer lim ?_
-  filter_upwards [eq, eq', ((x true).rep.sup (x false).rep).ratio.eventually_lt (((y true).rep.sup (y false).rep).ratio.add_const ε) (by linarith)] with i e e' h
-  rw [← e, ← e', iSup_bool_eq, iSup_bool_eq]
-  rw [← extend_sup, ← extend_sup] at h
-  simpa [Board.width_eq] using h.le
-
 end PCurvatureTheory.Hull

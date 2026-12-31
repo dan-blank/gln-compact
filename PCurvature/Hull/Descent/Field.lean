@@ -94,7 +94,4 @@ theorem mem_translate [IsGalois ℚ F] (y : KF F Y) (t g) : KF F (translate matr
     rw [AlgEquiv.mul_apply, AlgEquiv.mul_apply, ← g.restrictNormal_commutes F, m, g.restrictNormal_commutes]; exact g.symm_apply_apply _]
   simp [translate_translate y.1]⟩
 
-theorem ht_translate (y : KF F Y) (b : Bdl Y) (t g) : Bdl (translate matrices t g Y) ∧ ht (translate matrices t g Y) = exp t * ht Y :=
-  Descent.ht_translate y.1 b t g
-
 end PCurvatureTheory.Hull

@@ -22,7 +22,6 @@ variable {r s : ℝ} {u y z : ℂ_[p]⟦X⟧}
 
 theorem nonneg (h : NormLe r y) : 0 ≤ r := (norm_nonneg _).trans (h 0)
 theorem const (h : NormLe r y) : ‖y.constantCoeff‖ ≤ r := by simpa using h 0
-theorem mono (h : NormLe r y) (l : r ≤ s) : NormLe s y := fun k => (h k).trans l
 theorem add (hy : NormLe r y) (hz : NormLe r z) : NormLe r (y + z) := fun k => by
   rw [map_add]; exact (norm_add_le_max _ _).trans (max_le (hy k) (hz k))
 theorem neg (hy : NormLe r y) : NormLe r (-y) := fun k => by simpa using hy k
