@@ -17,7 +17,7 @@ p2m_open "CategoryTheory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_OMod
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Hom.map_appLE IsLocallyNoetherian Scheme.basicOpen_res IsProper Scheme.IdealSheafData.coe_support_vanishingIdeal basicOpen_eq_bot_iff LocallyOfFiniteType.isLocallyNoetherian Scheme.Hom QuasiCompact Scheme.preimage_basicOpen LocallyOfFiniteType Spec IsIntegral Scheme.IdealSheafData.range_subschemeι Scheme Scheme.IdealSheafData.vanishingIdeal QuasiCompact.compactSpace_of_compactSpace IsClosedImmersion IsLocallyNoetherian.component_noetherian IsAffineOpen IsNoetherian Scheme.Hom.appLE_map IsIntegral.component_integral Scheme.IdealSheafData Scheme.Hom.appLE_eq_app OModulePresheaf.pushforward OModulePresheaf.pushforwardUnit OModulePresheaf"
 namespace OModulePresheaf
-p2m_export "AlgebraicGeometry.OModulePresheaf" "prod pow restrOpen ker coker kerImSES imCokerSES pushforward pushforwardUnit Hom res_refl_apply res_res d IsCoherent IsQuasicoherent unit res res_smul res_refl mk module obj res_comp"
+p2m_export "AlgebraicGeometry.OModulePresheaf" "prod pow restrOpen ker coker kerImSES imCokerSES Hom res_refl_apply res_res d IsCoherent IsQuasicoherent unit res res_smul res_refl mk module obj res_comp"
 namespace GenericFreenessAux
 p2m_open "AlgebraicGeometry.OModulePresheaf AlgebraicGeometry"
 
@@ -35,9 +35,9 @@ section
 p2m_open "CategoryTheory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_basicOpen_sections_free_of_isIntegral.AlgebraicGeometry TopologicalSpace Opposite"
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.Hom.map_appLE IsLocallyNoetherian Scheme.basicOpen_res IsProper Scheme.IdealSheafData.coe_support_vanishingIdeal basicOpen_eq_bot_iff LocallyOfFiniteType.isLocallyNoetherian Scheme.Hom QuasiCompact Scheme.preimage_basicOpen LocallyOfFiniteType Spec IsIntegral Scheme.IdealSheafData.range_subschemeι Scheme Scheme.IdealSheafData.vanishingIdeal QuasiCompact.compactSpace_of_compactSpace IsClosedImmersion IsLocallyNoetherian.component_noetherian IsAffineOpen IsNoetherian Scheme.Hom.appLE_map IsIntegral.component_integral Scheme.IdealSheafData Scheme.Hom.appLE_eq_app OModulePresheaf.pushforward OModulePresheaf.pushforwardUnit OModulePresheaf"
+p2m_export "AlgebraicGeometry" "Scheme.Hom.map_appLE IsLocallyNoetherian Scheme.basicOpen_res IsProper Scheme.IdealSheafData.coe_support_vanishingIdeal basicOpen_eq_bot_iff LocallyOfFiniteType.isLocallyNoetherian Scheme.Hom QuasiCompact Scheme.preimage_basicOpen LocallyOfFiniteType Spec IsIntegral Scheme.IdealSheafData.range_subschemeι Scheme Scheme.IdealSheafData.vanishingIdeal QuasiCompact.compactSpace_of_compactSpace IsClosedImmersion IsLocallyNoetherian.component_noetherian IsAffineOpen IsNoetherian Scheme.Hom.appLE_map IsIntegral.component_integral Scheme.IdealSheafData Scheme.Hom.appLE_eq_app"
 namespace OModulePresheaf
-p2m_export "AlgebraicGeometry.OModulePresheaf" "prod pow restrOpen ker coker kerImSES imCokerSES pushforward pushforwardUnit Hom res_refl_apply res_res d IsCoherent IsQuasicoherent unit res res_smul res_refl mk module obj res_comp"
+p2m_export "AlgebraicGeometry.OModulePresheaf" "res res_smul res_refl mk module obj res_comp"
 namespace GenericFreenessAux
 p2m_open "AlgebraicGeometry.OModulePresheaf AlgebraicGeometry"
 

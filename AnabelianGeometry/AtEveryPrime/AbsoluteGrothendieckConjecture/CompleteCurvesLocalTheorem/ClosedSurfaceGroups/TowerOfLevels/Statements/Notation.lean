@@ -15,10 +15,7 @@ import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerOfLeve
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0
 export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0 (ArithAtEveryPrime)
-export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (ClassesOfPointAtEveryPrime CtxAtEveryPrime DeepAtEveryPrime MultiplicityDropsAtEveryPrime ClosedGroupDataExist₂AtEveryPrime OldEtaComponentsGrowthBoundAtEveryPrime KernelClassesInvariantAtEveryPrime ModAtEveryPrime FamilyContainsLevelAtEveryPrime TransportsAndPairsExistAtEveryPrime PtAtEveryPrime StepAtEveryPrime StepsExistAtEveryPrime StepPropertiesAtEveryPrime SymAtEveryPrime TransportPreservesMultiplicityAtEveryPrime TrAtEveryPrime)
-export _root_.AbsoluteGrothendieck.L0 (RankAdditivityAtEveryPrime LeafBaseOverGaussFieldAtEveryPrime FreeModuleSplittingOnSigmaAtEveryPrime SplittingOnTorsionTranslatesAtEveryPrime EigenvectorStatementAtEveryPrime)
-export _root_.AbsoluteGrothendieck.L0 (ThetaEigenvalueOnJetsAtEveryPrime GenusZeroLocalTheoremSplitAtEveryPrime TwistedActionsDiscIdentityAtEveryPrime SenOperatorChangeOfSectionAtEveryPrime)
-export _root_.AbsoluteGrothendieck.L0 (ClassesEqOnTorsionTranslatesAtEveryPrime)
+export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (ClassesOfPointAtEveryPrime CtxAtEveryPrime ClosedGroupDataExist₂AtEveryPrime OldEtaComponentsGrowthBoundAtEveryPrime KernelClassesInvariantAtEveryPrime ModAtEveryPrime FamilyContainsLevelAtEveryPrime TransportsAndPairsExistAtEveryPrime PtAtEveryPrime StepAtEveryPrime StepsExistAtEveryPrime StepPropertiesAtEveryPrime SymAtEveryPrime TransportPreservesMultiplicityAtEveryPrime TrAtEveryPrime)
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0
 
@@ -42,7 +39,7 @@ end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0.ModAtEveryPrime
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0.PtAtEveryPrime
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0.Pt
-export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.L0.PtAtEveryPrime (Alg BlockHasPointAt Cl E G Grp CuspValuedAtTorsionSections K CuspValuedAtZeroSections Level P Reps Sep T IsVisiblePoint₂ c c_ind c_wt eta etaAt m mk rec scale β)
+export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.L0.PtAtEveryPrime (Alg BlockHasPointAt Cl E G Grp K Level P Reps Sep T IsVisiblePoint₂ c c_ind c_wt eta etaAt m mk rec scale β)
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0.PtAtEveryPrime
 
@@ -65,69 +62,56 @@ export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.L0.TrAtEveryPrime (N a h
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0.TrAtEveryPrime
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W71
-export _root_.AbsoluteGrothendieck.W71 (EquivariantMapCommutesThetaAtEveryPrime)
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W71
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.ConstantClassPlane.TowerPlaneBaseAtEveryPrime
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.ConstantClassPlane.TowerPlaneBase
-export _root_.AbsoluteGrothendieck.ConstantClassPlane.PBAtEveryPrime (A De F K a2 act ax gen iA iAC iCS iCZ)
-export _root_.AbsoluteGrothendieck.ConstantClassPlane.PBAtEveryPrime (iG iNF iUD io io_norm mk norm_p r rec Γ β γ)
+export _root_.AbsoluteGrothendieck.ConstantClassPlane.PBAtEveryPrime (A De F K a2 act ax gen iA)
+export _root_.AbsoluteGrothendieck.ConstantClassPlane.PBAtEveryPrime (io io_norm mk norm_p r rec Γ β γ)
 export _root_.AbsoluteGrothendieck.ConstantClassPlane.PBAtEveryPrime (ρ χ)
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.ConstantClassPlane.TowerPlaneBaseAtEveryPrime
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.ConstantClassPlane.TowerPlaneDualityAtEveryPrime
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.ConstantClassPlane.TowerPlaneDuality
-export _root_.AbsoluteGrothendieck.ConstantClassPlane.PlaneClassDataAtEveryPrime (D1 D2 KernelZeroConstantTerm T U d jets m mk rec w0 x)
+export _root_.AbsoluteGrothendieck.ConstantClassPlane.PlaneClassDataAtEveryPrime (T U d jets m mk rec w0 x)
 export _root_.AbsoluteGrothendieck.ConstantClassPlane.PlaneClassDataAtEveryPrime (δ κ)
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.ConstantClassPlane.TowerPlaneDualityAtEveryPrime
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.PointsSpecialisationsForms
-export _root_.AbsoluteGrothendieck.PointsSpecialisationsForms (AbelRelationFormalPartAtEveryPrime GenusZeroWeightNormAtEveryPrime GaussFieldCocycleHypothesesAtEveryPrime)
-export _root_.AbsoluteGrothendieck.PointsSpecialisationsForms (SenTraceEqDetWeightAtEveryPrime)
+export _root_.AbsoluteGrothendieck.PointsSpecialisationsForms (GaussFieldCocycleHypothesesAtEveryPrime)
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.PointsSpecialisationsForms
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.PointsSpecialisationsForms.InGAtEveryPrime
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.PointsSpecialisationsForms.InG
-export _root_.AbsoluteGrothendieck.PointsSpecialisationsForms.GaussFieldCocycleHypothesesAtEveryPrime (ax1 d det eta ev ext gr h1c int kerDeriv kex kum)
-export _root_.AbsoluteGrothendieck.PointsSpecialisationsForms.GaussFieldCocycleHypothesesAtEveryPrime (ll mk nat pc pu rec res supp sw wc)
+export _root_.AbsoluteGrothendieck.PointsSpecialisationsForms.GaussFieldCocycleHypothesesAtEveryPrime (ax1 d det eta ev ext gr int kex)
+export _root_.AbsoluteGrothendieck.PointsSpecialisationsForms.GaussFieldCocycleHypothesesAtEveryPrime (mk nat rec res supp sw)
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.PointsSpecialisationsForms.InGAtEveryPrime
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers
-export _root_.AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers (ConjugationStatementAtEveryPrime ExistsFullTowerAtEveryPrime GaloisTheoryStatementAtEveryPrime DifferentialOfCharacterAtEveryPrime Pnt_Cut_atEveryPrime PreAtEveryPrime Pre0AtEveryPrime OpenTowersSameCurvesAtEveryPrime ArithSemidirectProductAtEveryPrime SurfaceWeightOneHomsAtEveryPrime)
+export _root_.AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers (GaloisTheoryStatementAtEveryPrime PreAtEveryPrime Pre0AtEveryPrime ArithSemidirectProductAtEveryPrime)
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers.PreAtEveryPrime
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers.Pre
-export _root_.AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.PreAtEveryPrime (cusp mk ram rec toPre0AtEveryPrime)
+export _root_.AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.PreAtEveryPrime (mk rec toPre0AtEveryPrime)
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers.PreAtEveryPrime
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers.Pre0AtEveryPrime
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers.Pre0
-export _root_.AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.Pre0AtEveryPrime (D D_closed E Frm Full Gen KK KY M MapsTowerPlaceTo IsDifferentialFormOf Par Tower a act cont faith fin fixX iF iK iT img mk rec semi x)
+export _root_.AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.Pre0AtEveryPrime (D E Frm Full Gen KK KY M Par Tower a act cont faith fin img mk rec semi x)
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers.Pre0AtEveryPrime
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W77
-export _root_.AbsoluteGrothendieck.W77 (TwistedActionFiniteOrbitEqZeroAtEveryPrime)
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W77
-
-namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W77.TowerAuxiliaryOmicron
-export _root_.AbsoluteGrothendieck.W77.FormDecomposition (coeff_eq_zero_of_weight_zero_atEveryPrime)
-
-end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W77.TowerAuxiliaryOmicron
-
-namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W77.TowerAuxiliaryPi
-export _root_.AbsoluteGrothendieck.W77.StabilizerIndex (extension_by_zero_relation_atEveryPrime)
-
-end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W77.TowerAuxiliaryPi
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W80.Ps
 export _root_.AbsoluteGrothendieck.W80.Ps (tate_eq_zero_of_chi_mul_smul_eq_self_atEveryPrime)
@@ -135,7 +119,6 @@ export _root_.AbsoluteGrothendieck.W80.Ps (tate_eq_zero_of_chi_mul_smul_eq_self_
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W80.Ps
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower
-export _root_.AbsoluteGrothendieck.LevelTower (TwistedActionFiniteOrbitEqZeroAtEveryPrime₃)
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower
 
@@ -145,6 +128,5 @@ export _root_.AbsoluteGrothendieck.LevelTower.Dc (weight_one_coeff_eq_zero_of_we
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower.Dc
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower.Ee
-export _root_.AbsoluteGrothendieck.LevelTower.Ee (extension_by_zero_relation_atEveryPrime)
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower.Ee

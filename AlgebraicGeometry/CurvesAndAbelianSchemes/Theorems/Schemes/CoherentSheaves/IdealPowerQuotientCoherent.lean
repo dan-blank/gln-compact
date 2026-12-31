@@ -20,7 +20,7 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "IsLocallyNoetherian Spec Scheme IsLocallyNoetherian.component_noetherian IsNoetherian OModulePresheaf.idealPowQuot OModulePresheaf OModulePresheaf.IsCoherent Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.algebraOfHom"
 namespace OModulePresheaf
-p2m_export "AlgebraicGeometry.OModulePresheaf" "idealPowSub idealPow idealPowSuccSub idealPowQuot_smul_mk idealPowQuot IsCoherent isScalarTower obj"
+p2m_export "AlgebraicGeometry.OModulePresheaf" "idealPowSub idealPow idealPowSuccSub idealPowQuot_smul_mk isScalarTower obj"
 namespace G4T
 p2m_open "AlgebraicGeometry.OModulePresheaf AlgebraicGeometry"
 

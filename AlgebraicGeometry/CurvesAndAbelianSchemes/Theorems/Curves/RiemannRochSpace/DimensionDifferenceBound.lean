@@ -11,10 +11,10 @@ set_option autoImplicit false
 set_option maxHeartbeats 3200000
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "Place Place.coe_algebraMap Divisor Divisor.degree Divisor.degree_single HasPrincipalDivisors HasPrincipalDivisors.exists_divisor IsCurveOver IsCurveOver.finite_residueField LSpace ell mem_lSpace_iff_ord lSpace_mono ConstantsAreBase ell_zero_eq_one_of_constantsAreBase adeleBdd mem_adeleBdd adeleBdd_mono diagonalHom diagonal_mem_adeleBdd_iff globalSub map_diagonal_lSpace WeilDifferentialRankOne StichtenothGenusExists"
+p2m_export "AlgebraicCurve" "Place Place.coe_algebraMap Divisor Divisor.degree Divisor.degree_single HasPrincipalDivisors HasPrincipalDivisors.exists_divisor IsCurveOver IsCurveOver.finite_residueField LSpace ell mem_lSpace_iff_ord lSpace_mono ConstantsAreBase ell_zero_eq_one_of_constantsAreBase adeleBdd mem_adeleBdd adeleBdd_mono diagonalHom globalSub WeilDifferentialRankOne StichtenothGenusExists"
 p2m_open "AlgebraicCurve"
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext coe_algebraMap ResidueField deg adicValuation adicValuation_coe_eq_one_iff ord ord_mul ord_inv ord_coe_unit ord_coe_irreducible ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow toValuationSubring mk adicValuation_eq_exp_neg_ord"
+p2m_export "AlgebraicCurve.Place" "ext ResidueField deg adicValuation adicValuation_coe_eq_one_iff ord ord_mul ord_inv ord_coe_irreducible ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow toValuationSubring mk adicValuation_eq_exp_neg_ord"
 p2m_open "AlgebraicCurve.Place"
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 private theorem _root_.AlgebraicCurve.Place.ord_nonneg_of_mem {f : F} (hf : f ∈ v.toValuationSubring) : 0 ≤ v.ord f :=
@@ -25,10 +25,10 @@ end Place
 end AlgebraicCurve
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "Place Place.coe_algebraMap Divisor Divisor.degree Divisor.degree_single HasPrincipalDivisors HasPrincipalDivisors.exists_divisor IsCurveOver IsCurveOver.finite_residueField LSpace ell mem_lSpace_iff_ord lSpace_mono ConstantsAreBase ell_zero_eq_one_of_constantsAreBase adeleBdd mem_adeleBdd adeleBdd_mono diagonalHom diagonal_mem_adeleBdd_iff globalSub map_diagonal_lSpace WeilDifferentialRankOne StichtenothGenusExists"
+p2m_export "AlgebraicCurve" "HasPrincipalDivisors.exists_divisor"
 p2m_open "AlgebraicCurve"
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-namespace Divisor p2m_export "AlgebraicCurve.Divisor" "degree degree_single principal smul_def smul_apply" end Divisor
+namespace Divisor p2m_export "AlgebraicCurve.Divisor" "principal smul_def smul_apply" end Divisor
 p2m_open_scoped "AlgebraicCurve.Divisor" in
 theorem Divisor.degree_eq_sum_support (D : Divisor K F) :
     Divisor.degree D = ∑ v ∈ D.support, D v * (v.deg : ℤ) := by
@@ -45,18 +45,17 @@ noncomputable section
 p2m_open "Module IsLocalRing Module.IsLocalRing IsDedekindDomain WithZero"
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "Place Place.coe_algebraMap Divisor Divisor.degree Divisor.degree_single HasPrincipalDivisors HasPrincipalDivisors.exists_divisor IsCurveOver IsCurveOver.finite_residueField LSpace ell mem_lSpace_iff_ord lSpace_mono ConstantsAreBase ell_zero_eq_one_of_constantsAreBase adeleBdd mem_adeleBdd adeleBdd_mono diagonalHom diagonal_mem_adeleBdd_iff globalSub map_diagonal_lSpace WeilDifferentialRankOne StichtenothGenusExists"
+p2m_export "AlgebraicCurve" "HasPrincipalDivisors.exists_divisor"
 p2m_open "AlgebraicCurve"
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext coe_algebraMap ResidueField deg adicValuation adicValuation_coe_eq_one_iff ord ord_mul ord_inv ord_coe_unit ord_coe_irreducible ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow toValuationSubring mk adicValuation_eq_exp_neg_ord"
+p2m_export "AlgebraicCurve.Place" "toValuationSubring mk adicValuation_eq_exp_neg_ord"
 p2m_open "AlgebraicCurve.Place"
 
 variable (v : Place K F)
 
-p2m_export "AlgebraicCurve.Place" "mk_mem_maximalIdeal_iff"
 end Place
 
 theorem one_le_deg [IsCurveOver K F] (P : Place K F) : 1 ≤ P.deg := by
@@ -74,7 +73,7 @@ noncomputable section
 p2m_open "Module IsLocalRing Module.IsLocalRing IsDedekindDomain WithZero"
 
 namespace Submodule
-p2m_export "Submodule" "mk mem_bot Quotient.subsingleton_iff Quotient.mk restrictScalars comapSubtypeEquivOfLe mem_comap finrank_quotient_add_finrank Quotient.equiv mkQ mem_map coe_subtype map_smul' zero one quotientQuotientEquivQuotient coe_eq_zero finrank_le range_subtype Quotient.mk_surjective map Quotient.mk_eq_zero comap_subtype_self mapQ subsingleton_iff smul_def mk_eq_zero coe_add ext ker_mkQ comap comap_mono"
+p2m_export "Submodule" "mk mem_bot Quotient.subsingleton_iff Quotient.mk restrictScalars comapSubtypeEquivOfLe mem_comap finrank_quotient_add_finrank Quotient.equiv mkQ mem_map coe_subtype map_smul' zero one coe_eq_zero finrank_le range_subtype Quotient.mk_surjective map Quotient.mk_eq_zero comap_subtype_self mapQ subsingleton_iff smul_def mk_eq_zero coe_add ext ker_mkQ comap comap_mono"
 p2m_open "Submodule"
 
 variable {K X : Type*} [Field K] [AddCommGroup X] [Module K X]
@@ -82,7 +81,7 @@ variable {K X : Type*} [Field K] [AddCommGroup X] [Module K X]
 end Submodule
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "Place Place.coe_algebraMap Divisor Divisor.degree Divisor.degree_single HasPrincipalDivisors HasPrincipalDivisors.exists_divisor IsCurveOver IsCurveOver.finite_residueField LSpace ell mem_lSpace_iff_ord lSpace_mono ConstantsAreBase ell_zero_eq_one_of_constantsAreBase adeleBdd mem_adeleBdd adeleBdd_mono diagonalHom diagonal_mem_adeleBdd_iff globalSub map_diagonal_lSpace WeilDifferentialRankOne StichtenothGenusExists"
+p2m_export "AlgebraicCurve" "HasPrincipalDivisors.exists_divisor"
 p2m_open "AlgebraicCurve"
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]

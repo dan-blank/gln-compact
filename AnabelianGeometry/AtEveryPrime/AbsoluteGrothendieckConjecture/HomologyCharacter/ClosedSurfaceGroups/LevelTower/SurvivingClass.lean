@@ -4,125 +4,104 @@ import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.HomologyCha
 
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0.CtxAtEveryPrime
 open AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0.Ctx
-export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.CtxAtEveryPrime (P)
 
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0.CtxAtEveryPrime
 
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0.ModAtEveryPrime
 open AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0.Mod
-export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.ModAtEveryPrime (C)
 
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0.ModAtEveryPrime
 
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0.PtAtEveryPrime
 open AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0.Pt
-export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.PtAtEveryPrime (C P)
 
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0.PtAtEveryPrime
 
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.Up.L0.PtAtEveryPrime
 open AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.Up.L0.Pt
-export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0.PtAtEveryPrime (P)
 
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.Up.L0.PtAtEveryPrime
 
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem.L0.PtAtEveryPrime
 open AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem.L0.Pt
-export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.PtAtEveryPrime (P)
 
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem.L0.PtAtEveryPrime
 
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.SurfaceGroupCrossedProduct.ClosedSurfaceGroupGalois.L0.CtxAtEveryPrime
 open AbsoluteGrothendieck.CharacterOnH2FromWeights.T.SurfaceGroupCrossedProduct.ClosedSurfaceGroupGalois.L0.Ctx
-export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.CtxAtEveryPrime (P)
 
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.SurfaceGroupCrossedProduct.ClosedSurfaceGroupGalois.L0.CtxAtEveryPrime
 
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.SurfaceGroupCrossedProduct.ClosedSurfaceGroupGalois.L0.ModAtEveryPrime
 open AbsoluteGrothendieck.CharacterOnH2FromWeights.T.SurfaceGroupCrossedProduct.ClosedSurfaceGroupGalois.L0.Mod
-export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.ModAtEveryPrime (C)
 
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.SurfaceGroupCrossedProduct.ClosedSurfaceGroupGalois.L0.ModAtEveryPrime
 
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.SurfaceGroupCrossedProduct.ClosedSurfaceGroupGalois.L0.PtAtEveryPrime
 open AbsoluteGrothendieck.CharacterOnH2FromWeights.T.SurfaceGroupCrossedProduct.ClosedSurfaceGroupGalois.L0.Pt
-export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.PtAtEveryPrime (C P)
 
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.SurfaceGroupCrossedProduct.ClosedSurfaceGroupGalois.L0.PtAtEveryPrime
 
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.SurfaceGroupCrossedProduct.ClosedSurfaceGroupGalois.Up.L0.PtAtEveryPrime
 open AbsoluteGrothendieck.CharacterOnH2FromWeights.T.SurfaceGroupCrossedProduct.ClosedSurfaceGroupGalois.Up.L0.Pt
-export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0.PtAtEveryPrime (P)
 
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.SurfaceGroupCrossedProduct.ClosedSurfaceGroupGalois.Up.L0.PtAtEveryPrime
 
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.L0.CtxAtEveryPrime
 open AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.L0.Ctx
-export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.L0.CtxAtEveryPrime (P)
 
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.L0.CtxAtEveryPrime
 
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.L0.ModAtEveryPrime
 open AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.L0.Mod
-export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.L0.ModAtEveryPrime (C)
 
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.L0.ModAtEveryPrime
 
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.L0.PtAtEveryPrime
 open AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.L0.Pt
-export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.L0.PtAtEveryPrime (C P)
 
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.L0.PtAtEveryPrime
 
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.Up.L0.PtAtEveryPrime
 open AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.Up.L0.Pt
-export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.Up.L0.PtAtEveryPrime (P)
 
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.Up.L0.PtAtEveryPrime
 
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.L0.PtAtEveryPrime
 open AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.L0.Pt
-export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.L0.PtAtEveryPrime (P)
 
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.L0.PtAtEveryPrime
 
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.LevelTower
-export _root_.AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower (WeightZeroOneDecompositionAtEveryPrime)
 
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.LevelTower
 
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.X.ClosedSurfaceGroupGalois.L0.CtxAtEveryPrime
 open AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.X.ClosedSurfaceGroupGalois.L0.Ctx
-export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.L0.CtxAtEveryPrime (P)
 
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.X.ClosedSurfaceGroupGalois.L0.CtxAtEveryPrime
 
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.X.ClosedSurfaceGroupGalois.L0.ModAtEveryPrime
 open AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.X.ClosedSurfaceGroupGalois.L0.Mod
-export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.L0.ModAtEveryPrime (C)
 
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.X.ClosedSurfaceGroupGalois.L0.ModAtEveryPrime
 
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.X.ClosedSurfaceGroupGalois.L0.PtAtEveryPrime
 open AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.X.ClosedSurfaceGroupGalois.L0.Pt
-export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.L0.PtAtEveryPrime (C P)
 
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.X.ClosedSurfaceGroupGalois.L0.PtAtEveryPrime
 
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.X.ClosedSurfaceGroupGalois.Up.L0.PtAtEveryPrime
 open AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.X.ClosedSurfaceGroupGalois.Up.L0.Pt
-export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.Up.L0.PtAtEveryPrime (P)
 
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.X.ClosedSurfaceGroupGalois.Up.L0.PtAtEveryPrime
 
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.X.CompleteCurveLocalTheorem.L0.PtAtEveryPrime
 open AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.X.CompleteCurveLocalTheorem.L0.Pt
-export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.L0.PtAtEveryPrime (P)
 
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.X.CompleteCurveLocalTheorem.L0.PtAtEveryPrime
 
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.X.CompleteCurveLocalTheorem.LevelTower
-export _root_.AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower (WeightZeroOneDecompositionAtEveryPrime)
 
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.X.CompleteCurveLocalTheorem.LevelTower
 

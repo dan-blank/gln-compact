@@ -189,7 +189,6 @@ variable (R : Type u) [CommRing R]
 end TwoChartCech.SerreH0
 
 namespace TwoChartCech
-p2m_export "TwoChartCech" "Cover Sections Sections.cechDiff_apply Sections.finite_H1_of_chartFinite kerMap_injective_of_H0_eq_zero"
 namespace SerreH0
 p2m_open "TwoChartCech"
 open Polynomial LaurentPolynomial
@@ -267,7 +266,6 @@ theorem ker_cechDiff_twistSections_eq_bot (m a : ℕ) (ha : 1 ≤ a) :
 end TwoChartCech.SerreH0
 
 namespace TwoChartCech
-p2m_export "TwoChartCech" "Cover Sections Sections.cechDiff_apply Sections.finite_H1_of_chartFinite kerMap_injective_of_H0_eq_zero"
 namespace SerreH0
 p2m_open "TwoChartCech"
 open Polynomial LaurentPolynomial
@@ -337,7 +335,6 @@ end evalUnit
 end TwoChartCech.SerreH0
 
 namespace TwoChartCech
-p2m_export "TwoChartCech" "Cover Sections Sections.cechDiff_apply Sections.finite_H1_of_chartFinite kerMap_injective_of_H0_eq_zero"
 namespace SerreH0
 p2m_open "TwoChartCech"
 open Polynomial LaurentPolynomial
@@ -435,7 +432,6 @@ end SerreData
 end TwoChartCech.SerreH0
 
 namespace TwoChartCech
-p2m_export "TwoChartCech" "Cover Sections Sections.cechDiff_apply Sections.finite_H1_of_chartFinite kerMap_injective_of_H0_eq_zero"
 namespace SerreH0
 p2m_open "TwoChartCech"
 open Polynomial LaurentPolynomial
@@ -646,7 +642,6 @@ end construction
 end TwoChartCech.SerreH0
 
 namespace TwoChartCech
-p2m_export "TwoChartCech" "Cover Sections Sections.cechDiff_apply Sections.finite_H1_of_chartFinite kerMap_injective_of_H0_eq_zero"
 namespace SerreH0
 p2m_open "TwoChartCech"
 open Polynomial LaurentPolynomial
@@ -751,7 +746,6 @@ end SerreData
 end TwoChartCech.SerreH0
 
 namespace TwoChartCech
-p2m_export "TwoChartCech" "Cover Sections Sections.cechDiff_apply Sections.finite_H1_of_chartFinite kerMap_injective_of_H0_eq_zero"
 namespace SerreH0
 p2m_open "TwoChartCech"
 open Polynomial LaurentPolynomial

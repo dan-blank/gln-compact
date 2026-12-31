@@ -182,7 +182,7 @@ noncomputable section
 open HahnSeries
 
 namespace ModularCurve
-p2m_export "ModularCurve" "jExpansionOverField jExpansionAtQPowOverField jExpansionOverField_eq_map_intCast qExpand qExpand_congr qExpand_qExpand jNum constantCoeff_jNum ofPowerSeries_coeff_of_neg jExpansion_pow map_intCast_pow_char_eq_qExpand"
+p2m_export "ModularCurve" "jExpansionOverField jExpansionAtQPowOverField jExpansionOverField_eq_map_intCast qExpand qExpand_congr qExpand_qExpand constantCoeff_jNum ofPowerSeries_coeff_of_neg map_intCast_pow_char_eq_qExpand"
 p2m_open "ModularCurve"
 namespace CharLRows
 

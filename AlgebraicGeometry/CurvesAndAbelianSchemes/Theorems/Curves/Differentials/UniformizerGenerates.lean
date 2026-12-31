@@ -17,7 +17,7 @@ p2m_export "AlgebraicCurve" "IsCurveOver Place Place.FiniteResidue Place.FiniteR
 p2m_open "AlgebraicCurve"
 
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring dCoord DCoordGenerates"
+p2m_export "AlgebraicCurve.Place" "ext ResidueField ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring dCoord DCoordGenerates"
 p2m_open "AlgebraicCurve.Place"
 
 section Transport
@@ -48,24 +48,13 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver.Alg
 
 open IsDedekindDomain Polynomial
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "IsCurveOver Place Place.FiniteResidue Place.FiniteResidue.finite IsCurveOver.exists_separating_transcendental"
+p2m_export "AlgebraicCurve" "Place.FiniteResidue.finite"
 p2m_open "AlgebraicCurve"
 
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring dCoord DCoordGenerates"
+p2m_export "AlgebraicCurve.Place" "ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring"
 p2m_open "AlgebraicCurve.Place"
 
-section CotangentSpaceLemmas
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
-
-p2m_export "AlgebraicCurve.Place" "polynomialAlgebra"
-p2m_export "AlgebraicCurve.Place" "polynomialAlgebra_algebraMap_X"
-p2m_export "AlgebraicCurve.Place" "polynomialIsScalarTower"
-p2m_export "AlgebraicCurve.Place" "range_mapBaseChange_le_span_D_uniformizer"
-p2m_export "AlgebraicCurve.Place" "range_mapBaseChange_eq_top_of_subsingleton"
-p2m_export "AlgebraicCurve.Place" "span_D_uniformizer_eq_top_of_subsingleton"
-end CotangentSpaceLemmas
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver.AlgebraicCurve"
 
 end Place
@@ -82,26 +71,13 @@ open IsDedekindDomain Polynomial IsLocalRing
 open scoped TensorProduct
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "IsCurveOver Place Place.FiniteResidue Place.FiniteResidue.finite IsCurveOver.exists_separating_transcendental"
+p2m_export "AlgebraicCurve" "Place.FiniteResidue.finite"
 p2m_open "AlgebraicCurve"
 
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring dCoord DCoordGenerates"
+p2m_export "AlgebraicCurve.Place" "ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring"
 p2m_open "AlgebraicCurve.Place"
 
-section LocalResidueLemmas
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
-
-p2m_export "AlgebraicCurve.Place" "maximalIdeal_eq_span_uniformizer"
-p2m_export "AlgebraicCurve.Place" "D_polynomialAlgebra_uniformizer"
-p2m_export "AlgebraicCurve.Place" "ker_algebraMap_residueField_eq_span"
-p2m_export "AlgebraicCurve.Place" "formallyUnramified_polynomial_residueField_of_isSeparable"
-p2m_export "AlgebraicCurve.Place" "subsingleton_residueKaehler_of_isSeparable"
-p2m_export "AlgebraicCurve.Place" "subsingleton_residueTensor_polynomialKaehler_of_isSeparable"
-p2m_export "AlgebraicCurve.Place" "finite_polynomialKaehler_of_finite_kaehler"
-p2m_export "AlgebraicCurve.Place" "subsingleton_polynomialKaehler_of_isSeparable_of_finite"
-end LocalResidueLemmas
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver.AlgebraicCurve"
 
 end Place
@@ -116,20 +92,13 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver.Alg
 
 open IsDedekindDomain Polynomial IsLocalRing
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "IsCurveOver Place Place.FiniteResidue Place.FiniteResidue.finite IsCurveOver.exists_separating_transcendental"
+p2m_export "AlgebraicCurve" "Place.FiniteResidue.finite"
 p2m_open "AlgebraicCurve"
 
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring dCoord DCoordGenerates"
+p2m_export "AlgebraicCurve.Place" "ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring"
 p2m_open "AlgebraicCurve.Place"
 
-section EssFiniteTypeLemmas
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
-
-p2m_export "AlgebraicCurve.Place" "finite_kaehler_of_essFiniteType"
-p2m_export "AlgebraicCurve.Place" "essFiniteType_of_exists_finiteType_isLocalization"
-end EssFiniteTypeLemmas
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver.AlgebraicCurve"
 
 end Place
@@ -144,7 +113,7 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver.Alg
 
 open IsDedekindDomain Polynomial IsLocalRing
 namespace ValuationSubring
-p2m_export "ValuationSubring" "comap idealOfLE mem_comap prime_idealOfLE toSubring ext zero_mem ofPrime_top mem_nonunits_iff ofPrime mem_or_inv_mem' mem_top toSubring_injective mul_mem mem_or_inv_mem add_mem eq_top_iff valuation inclusion ofPrime_idealOfLE ofPrime_bot"
+p2m_export "ValuationSubring" "comap mem_comap toSubring ext zero_mem mem_nonunits_iff mem_top toSubring_injective mul_mem mem_or_inv_mem add_mem eq_top_iff valuation inclusion"
 p2m_open "ValuationSubring"
 
 variable {F : Type*} [Field F]
@@ -153,31 +122,13 @@ end ValuationSubring
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver.AlgebraicCurve"
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "IsCurveOver Place Place.FiniteResidue Place.FiniteResidue.finite IsCurveOver.exists_separating_transcendental"
+p2m_export "AlgebraicCurve" "Place.FiniteResidue.finite"
 p2m_open "AlgebraicCurve"
 
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring dCoord DCoordGenerates"
+p2m_export "AlgebraicCurve.Place" "ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring"
 p2m_open "AlgebraicCurve.Place"
 
-section CenterIdeal
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
-
-variable (A : Subalgebra K F) (hA : (A : Set F) ⊆ (v.toValuationSubring : Set F))
-
-p2m_export "AlgebraicCurve.Place" "modelInclusion"
-attribute [local simp] FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place.coe_modelInclusion
-
-p2m_export "AlgebraicCurve.Place" "modelAlgebra"
-p2m_export "AlgebraicCurve.Place" "centerIdeal"
-attribute [local instance] FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place.centerIdeal_isPrime
-
-p2m_export "AlgebraicCurve.Place" "isUnit_modelInclusion_of_not_mem_centerIdeal"
-p2m_export "AlgebraicCurve.Place" "isUnit_modelInclusion_of_mem_primeCompl"
-p2m_export "AlgebraicCurve.Place" "modelAlgebra_isScalarTower"
-p2m_export "AlgebraicCurve.Place" "essFiniteType_of_finiteType_isLocalization_centerIdeal"
-end CenterIdeal
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver.AlgebraicCurve"
 
 end Place
@@ -193,44 +144,15 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver.Alg
 open IsLocalRing
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "IsCurveOver Place Place.FiniteResidue Place.FiniteResidue.finite IsCurveOver.exists_separating_transcendental"
+p2m_export "AlgebraicCurve" "Place.FiniteResidue.finite"
 p2m_open "AlgebraicCurve"
 
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring dCoord DCoordGenerates"
+p2m_export "AlgebraicCurve.Place" "ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring"
 p2m_open "AlgebraicCurve.Place"
 
-section CenterNonzero
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
-  (A : Subalgebra K F) (hA : (A : Set F) ⊆ (v.toValuationSubring : Set F))
-
-p2m_export "AlgebraicCurve.Place" "centerIdeal_ne_bot_of_isFractionRing"
-end CenterNonzero
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver.AlgebraicCurve"
 
-section LocalizationSubalgebra
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
-  (A : Subalgebra K F) (hA : (A : Set F) ⊆ (v.toValuationSubring : Set F))
-
-p2m_export "AlgebraicCurve.Place" "centerLocalizationSubalgebra"
-attribute [local instance] FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place.centerLocalizationSubalgebra_isLocalization
-
-attribute [local instance] FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place.centerLocalizationSubalgebra_isDomain
-
-p2m_export "AlgebraicCurve.Place" "centerLocalizationSubalgebra_isDiscreteValuationRing"
-attribute [local instance] FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place.centerLocalizationSubalgebra_isFractionRing
-
-p2m_export "AlgebraicCurve.Place" "centerLocalizationSubalgebra_subset"
-p2m_export "AlgebraicCurve.Place" "centerLocalizationValuationSubring"
-attribute [local instance] FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place.centerLocalizationValuationSubring_isDiscreteValuationRing
-
-p2m_export "AlgebraicCurve.Place" "centerLocalizationValuationSubring_le"
-p2m_export "AlgebraicCurve.Place" "centerLocalizationValuationSubring_eq"
-p2m_export "AlgebraicCurve.Place" "mem_centerLocalizationSubalgebra_of_mem"
-p2m_export "AlgebraicCurve.Place" "isLocalization_centerIdeal_of_isDedekindDomain"
-end LocalizationSubalgebra
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver.AlgebraicCurve"
 
 end Place
@@ -246,25 +168,13 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver.Alg
 open IsLocalRing
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "IsCurveOver Place Place.FiniteResidue Place.FiniteResidue.finite IsCurveOver.exists_separating_transcendental"
+p2m_export "AlgebraicCurve" "Place.FiniteResidue.finite"
 p2m_open "AlgebraicCurve"
 
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring dCoord DCoordGenerates"
+p2m_export "AlgebraicCurve.Place" "ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring"
 p2m_open "AlgebraicCurve.Place"
 
-section IntegrallyClosed
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
-
-p2m_export "AlgebraicCurve.Place" "isIntegrallyClosed_toValuationSubring"
-p2m_export "AlgebraicCurve.Place" "mem_valuationSubring_of_isIntegral"
-variable (B : Subalgebra K F) (hB : (B : Set F) ⊆ (v.toValuationSubring : Set F))
-
-p2m_export "AlgebraicCurve.Place" "modelAlgebra_isScalarTower_top"
-p2m_export "AlgebraicCurve.Place" "mem_valuationSubring_of_isIntegral_subalgebra"
-p2m_export "AlgebraicCurve.Place" "integralClosure_subset_valuationSubring"
-end IntegrallyClosed
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver.AlgebraicCurve"
 
 end Place
@@ -276,20 +186,18 @@ end AlgebraicCurve
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver.AlgebraicCurve"
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "IsCurveOver Place Place.FiniteResidue Place.FiniteResidue.finite IsCurveOver.exists_separating_transcendental"
+p2m_export "AlgebraicCurve" "Place.FiniteResidue.finite"
 p2m_open "AlgebraicCurve"
 
 section Gates
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-namespace Place p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring dCoord DCoordGenerates" end Place
+namespace Place p2m_export "AlgebraicCurve.Place" "ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring" end Place
 namespace Place
 end Place
-p2m_export "AlgebraicCurve" "Place.toKSubalgebra"
 namespace Place
 end Place
-p2m_export "AlgebraicCurve" "Place.coe_toKSubalgebra"
 end Gates
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver.AlgebraicCurve"
 
@@ -299,7 +207,7 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver.Alg
 p2m_open "IsLocalRing IntermediateField FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver.IntermediateField IntermediateField.algebraAdjoinAdjoin"
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "IsCurveOver Place Place.FiniteResidue Place.FiniteResidue.finite IsCurveOver.exists_separating_transcendental"
+p2m_export "AlgebraicCurve" "Place.FiniteResidue.finite"
 p2m_open "AlgebraicCurve"
 
 section AdjoinRingProperties
@@ -365,7 +273,7 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver.Alg
 p2m_open "IntermediateField FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver.IntermediateField"
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "IsCurveOver Place Place.FiniteResidue Place.FiniteResidue.finite IsCurveOver.exists_separating_transcendental"
+p2m_export "AlgebraicCurve" "Place.FiniteResidue.finite"
 p2m_open "AlgebraicCurve"
 
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver.AlgebraicCurve"
@@ -378,7 +286,7 @@ noncomputable section
 set_option linter.unusedSectionVars false
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "IsCurveOver Place Place.FiniteResidue Place.FiniteResidue.finite IsCurveOver.exists_separating_transcendental"
+p2m_export "AlgebraicCurve" "Place.FiniteResidue.finite"
 p2m_open "AlgebraicCurve"
 
 section SinglePlace₂
@@ -387,7 +295,6 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
 namespace Place
 end Place
-p2m_export "AlgebraicCurve" "Place.isSeparable_residueField_of_perfectField_of_finiteResidue"
 end SinglePlace₂
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver.AlgebraicCurve"
 
@@ -433,7 +340,7 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver.Alg
 noncomputable section
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "IsCurveOver Place Place.FiniteResidue Place.FiniteResidue.finite IsCurveOver.exists_separating_transcendental"
+p2m_export "AlgebraicCurve" "Place.FiniteResidue.finite"
 p2m_open "AlgebraicCurve"
 
 section CoordinateChainWireRule

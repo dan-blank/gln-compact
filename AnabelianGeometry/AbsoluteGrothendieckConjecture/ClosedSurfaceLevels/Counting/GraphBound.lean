@@ -3,27 +3,24 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.LevelComparison.Characte
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceLevels.Counting.CollapsedVertices
 
 namespace AbsoluteGrothendieck.ClosedGroupLevels.LevelCounting
-export _root_.AbsoluteGrothendieck.LevelTreeComparison.CharacterCounting₂ (GraphActionData Fam Sp character_rank_lower_bound charactersKilling conjSubgroup_conjSubgroup_coe_mul graphDatum_connected_of_invariant card_characters_subgroupOf_eq exists_const_edge_difference_antisymm isOpen_normalCore_of_isOpen₃ character_eq_one_of_procyclic exists_oriented_edge_function)
-export _root_.AbsoluteGrothendieck.LevelTreeComparison.CharacterCounting₂ (characterExtendZero characterExtendZero_mul characterExtendZero_of_mem characterExtendZero_inj characterExtendZero_map_mul characterExtendZero_one characterExtendZero_eq_zero_iff Exa_of_exists_potential fam_chr openNormalFamily_inf openNormalFamily_of_pow_mem fam_pow)
-export _root_.AbsoluteGrothendieck.LevelTreeComparison.CharacterCounting₂ (conjIntoHom characterCount_key exists_open_normal_character_vanishes exists_locallyConstant_character_eq isClosed_normaliser_of_isClosed card_characters_open_subgroup card_characters_open_subgroup_of_subgroup rightInvarianceSubgroup rightInvarianceSubgroup_le rightInvarianceSubgroup_out hasCharacterRank_subgroupOf exists_equivariant_invariant_function)
-export _root_.AbsoluteGrothendieck.LevelTreeComparison.CharacterCounting₂ (exists_equivariant_function_of_character exists_Dt_Sp_of_invariant_families exists_character_with_vertex_edge_values character_conj_eq_of_eq_on_generator)
+export _root_.AbsoluteGrothendieck.LevelTreeComparison.CharacterCounting₂ (GraphActionData Fam Sp character_rank_lower_bound graphDatum_connected_of_invariant card_characters_subgroupOf_eq)
+export _root_.AbsoluteGrothendieck.LevelTreeComparison.CharacterCounting₂ (Exa_of_exists_potential)
+export _root_.AbsoluteGrothendieck.LevelTreeComparison.CharacterCounting₂ (isClosed_normaliser_of_isClosed hasCharacterRank_subgroupOf)
+export _root_.AbsoluteGrothendieck.LevelTreeComparison.CharacterCounting₂ (exists_Dt_Sp_of_invariant_families character_conj_eq_of_eq_on_generator)
 end AbsoluteGrothendieck.ClosedGroupLevels.LevelCounting
 namespace AbsoluteGrothendieck.ClosedGroupLevels.LevelCounting.GraphBoundData
-export _root_.AbsoluteGrothendieck.LevelTreeComparison.CharacterCounting₂.GraphActionData (Con InvariantFamilyCondition FixesEnds R St SwapsEnds e1 e2 i1 i2 mk n1)
+export _root_.AbsoluteGrothendieck.LevelTreeComparison.CharacterCounting₂.GraphActionData (Con FixesEnds R St SwapsEnds e1 e2 i1 mk n1)
 export _root_.AbsoluteGrothendieck.LevelTreeComparison.CharacterCounting₂.GraphActionData (n2)
 end AbsoluteGrothendieck.ClosedGroupLevels.LevelCounting.GraphBoundData
 namespace AbsoluteGrothendieck.ClosedGroupLevels.LevelCounting.Sp
-export _root_.AbsoluteGrothendieck.LevelTreeComparison.CharacterCounting₂.Sp (ac av fixes_or_swaps ends exc exists_eq_conj_vertex fn fx key l1 l2 m1)
-export _root_.AbsoluteGrothendieck.LevelTreeComparison.CharacterCounting₂.Sp (m2 mem_edgeStabiliser_iff_conj_eq mk ne r rc rv st swapsEnds_iff un)
+export _root_.AbsoluteGrothendieck.LevelTreeComparison.CharacterCounting₂.Sp (ac fixes_or_swaps ends exc exists_eq_conj_vertex fn fx key l1 l2 m1)
+export _root_.AbsoluteGrothendieck.LevelTreeComparison.CharacterCounting₂.Sp (m2 mem_edgeStabiliser_iff_conj_eq mk ne r rc st swapsEnds_iff un)
 end AbsoluteGrothendieck.ClosedGroupLevels.LevelCounting.Sp
 
 namespace AbsoluteGrothendieck.ClosedGroupLevels.LevelCounting
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.ClassGroupPTorsion AbsoluteGrothendieck.ClosedGroupLevels.Ba
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
-section
-variable {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F]
-end
 section
 variable {Γ : Subgroup (padicAbsGaloisGroup p)} {E : Type} [Group E] [TopologicalSpace E]
     [IsTopologicalGroup E] [CompactSpace E] [T2Space E] [TotallyDisconnectedSpace E] {π : E →* Γ} {g n : ℕ}

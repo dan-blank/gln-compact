@@ -20,9 +20,9 @@ p2m_open "CategoryTheory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_OMod
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Hom Spec Scheme Scheme.Hom.appLE_map OModulePresheaf.Leray.relAug OModulePresheaf.Leray.relAltCechDifferential OModulePresheaf.Leray.pullOpen OModulePresheaf.Leray.relHPresheaf Scheme.OrderedAffineCover OModulePresheaf Scheme.OrderedAffineCoverOf Scheme.OrderedAffineCoverOf.moduleSections OModulePresheaf.Hom"
 namespace OModulePresheaf
-p2m_export "AlgebraicGeometry.OModulePresheaf" "Leray.relAug Leray.relAltCechDifferential Leray.pullOpen Leray.relHPresheaf res_res d res mk module obj moduleSections Hom"
+p2m_export "AlgebraicGeometry.OModulePresheaf" "res_res d res mk module obj moduleSections"
 namespace Leray
-p2m_export "AlgebraicGeometry.OModulePresheaf.Leray" "relAug relAltCechDifferential relAltCechDifferential_apply' relAltCechCoboundaries pullOpen relHPresheaf"
+p2m_export "AlgebraicGeometry.OModulePresheaf.Leray" "relAltCechDifferential_apply' relAltCechCoboundaries"
 namespace RelHZero
 p2m_open "AlgebraicGeometry.OModulePresheaf.Leray AlgebraicGeometry.OModulePresheaf AlgebraicGeometry"
 

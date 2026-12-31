@@ -1179,7 +1179,7 @@ noncomputable section
 namespace ModuleCochainComplex
 p2m_export "ModuleCochainComplex" "Bounded Bounded.B_zero Bounded.B_succ"
 namespace Bounded
-p2m_export "ModuleCochainComplex.Bounded" "B H B_zero B_succ d X N d_sq hBound"
+p2m_export "ModuleCochainComplex.Bounded" "B H d X N d_sq hBound"
 p2m_open "ModuleCochainComplex.Bounded ModuleCochainComplex"
 
 namespace BoundedComplexSplitting

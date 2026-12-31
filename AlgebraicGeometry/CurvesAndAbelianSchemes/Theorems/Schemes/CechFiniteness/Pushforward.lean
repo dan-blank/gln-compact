@@ -16,7 +16,7 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec Scheme OModulePresheaf OModulePresheaf.cechFinite_iff"
 namespace OModulePresheaf
-p2m_export "AlgebraicGeometry.OModulePresheaf" "cochain d HSucc CechFinite cechFinite_iff"
+p2m_export "AlgebraicGeometry.OModulePresheaf" "cochain d HSucc CechFinite"
 p2m_open "AlgebraicGeometry.OModulePresheaf AlgebraicGeometry"
 
 section CochainEquiv
@@ -108,7 +108,7 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec Scheme IsClosedImmersion OModulePresheaf.pushforward OModulePresheaf OModulePresheaf.d_apply OModulePresheaf.cechFinite_iff_of_cochain_equiv"
 namespace OModulePresheaf
-p2m_export "AlgebraicGeometry.OModulePresheaf" "zero pushforward pushforward_res cochain d d_apply CechFinite res res_refl obj res_comp cechFinite_iff_of_cochain_equiv"
+p2m_export "AlgebraicGeometry.OModulePresheaf" "zero pushforward_res cochain d CechFinite res res_refl obj res_comp"
 p2m_open "AlgebraicGeometry.OModulePresheaf AlgebraicGeometry"
 
 section Transport

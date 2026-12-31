@@ -14,7 +14,7 @@ open MvPowerSeries
 universe u v w z
 
 namespace MvFormalGroup
-p2m_export "MvFormalGroup" "hasSubst_toPowerSeries Hom map mk toPowerSeries constantCoeff_eq_zero Hom.ext adicEval adicEval_coe adicEval_X coe_adicEvalAlgHom adicEval_subst map_adicEval hasSubst_elim"
+p2m_export "MvFormalGroup" "hasSubst_toPowerSeries Hom map mk toPowerSeries constantCoeff_eq_zero Hom.ext adicEval adicEval_X adicEval_subst map_adicEval hasSubst_elim"
 namespace NilAdicEval
 p2m_open "MvFormalGroup"
 

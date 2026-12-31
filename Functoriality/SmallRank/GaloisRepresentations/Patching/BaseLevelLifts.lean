@@ -9,8 +9,6 @@ open scoped Matrix Classical NumberField Pointwise
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR.BaseLevelHeckeModules
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems (AlgebraicForms₃ rc)
-export _root_.TameTaylorWilesSystems.TaylorWilesLevels (mat)
 noncomputable section
 namespace TaylorWilesLevelData₄
 open _root_.TameTaylorWilesSystems.TaylorWilesLevels.TaylorWilesLevelData₃
@@ -61,7 +59,6 @@ open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR.BaseLevelHeckeModules
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems (HasSameResidualTraces)
 noncomputable section
 namespace Ctx
 open _root_.TameTaylorWilesSystems.TaylorWilesLevels.Ctx
@@ -105,8 +102,6 @@ open scoped Matrix Classical NumberField Pointwise
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR.BaseLevelHeckeModules
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems (Gd Pl)
-export _root_.TameTaylorWilesSystems.TaylorWilesLevels (io trace_generic_conj)
 noncomputable section
 namespace Ctx
 open _root_.TameTaylorWilesSystems.TaylorWilesLevels.Ctx
@@ -212,8 +207,6 @@ open scoped Matrix Classical NumberField Pointwise
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR.BaseLevelHeckeModules
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems.TaylorWilesLevels (io)
-export _root_.TameTaylorWilesSystems (rc)
 noncomputable section
 namespace TaylorWilesLevelData₄
 open _root_.TameTaylorWilesSystems.TaylorWilesLevels.TaylorWilesLevelData₃

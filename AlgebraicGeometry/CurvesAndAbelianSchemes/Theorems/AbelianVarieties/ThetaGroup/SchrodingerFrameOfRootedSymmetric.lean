@@ -578,7 +578,7 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec.map_comp Surjective Scheme.Modules.pullback Spec Spec.map Scheme Flat Scheme.Modules.pullbackCongr Spec.map_id Etale Scheme.Modules Scheme.Modules.pullbackComp Polarisation.MemKernel PolarisedAbelianScheme.RootedSymmetricOfType PolarisedAbelianScheme Scheme.Modules.pullbackLocalSection PolarisedAbelianScheme.exists_levelLifts_pi_of_forall_exists_levelLifts PolarisedAbelianScheme.exists_cover_thetaPt_pt_eq_of_memKernel PolarisedAbelianScheme.exists_commutatorPairing_of_thetaPt PolarisedAbelianScheme.forall_eq_zero_of_commutatorPairing_of_rootedSymmetricOfType PolarisedAbelianScheme.thetaPt_eq_of_pt_eq_of_forall_act_eq PolarisedAbelianScheme.exists_levelLifts_of_commutatorPairing_eq_pow"
 namespace Polarisation
-p2m_export "AlgebraicGeometry.Polarisation" "ThetaPt.mul_pt ThetaPt.ofUnit ThetaPt.ofScalar ThetaPt.ofScalar_pt ThetaPt baseScalar MemKernel ThetaPt.exists_monoidHom_pt_comp_eq_act_eq_of_isPullback ThetaPt.mul_act ThetaPt.ofScalar_act"
+p2m_export "AlgebraicGeometry.Polarisation" "ThetaPt.mul_pt ThetaPt.ofUnit ThetaPt.ofScalar ThetaPt.ofScalar_pt ThetaPt baseScalar ThetaPt.exists_monoidHom_pt_comp_eq_act_eq_of_isPullback ThetaPt.mul_act ThetaPt.ofScalar_act"
 namespace TA
 p2m_open "AlgebraicGeometry.Polarisation AlgebraicGeometry"
 
@@ -618,9 +618,9 @@ theorem exists_monoidHom_transport :
 end AlgebraicGeometry.Polarisation.TA
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Spec.map_comp Surjective Scheme.Modules.pullback Spec Spec.map Scheme Flat Scheme.Modules.pullbackCongr Spec.map_id Etale Scheme.Modules Scheme.Modules.pullbackComp Polarisation.MemKernel PolarisedAbelianScheme.RootedSymmetricOfType PolarisedAbelianScheme Scheme.Modules.pullbackLocalSection PolarisedAbelianScheme.exists_levelLifts_pi_of_forall_exists_levelLifts PolarisedAbelianScheme.exists_cover_thetaPt_pt_eq_of_memKernel PolarisedAbelianScheme.exists_commutatorPairing_of_thetaPt PolarisedAbelianScheme.forall_eq_zero_of_commutatorPairing_of_rootedSymmetricOfType PolarisedAbelianScheme.thetaPt_eq_of_pt_eq_of_forall_act_eq PolarisedAbelianScheme.exists_levelLifts_of_commutatorPairing_eq_pow"
+p2m_export "AlgebraicGeometry" "Spec.map_comp Surjective Scheme.Modules.pullback Spec Spec.map Scheme Flat Scheme.Modules.pullbackCongr Spec.map_id Etale Scheme.Modules Scheme.Modules.pullbackComp"
 namespace PolarisedAbelianScheme
-p2m_export "AlgebraicGeometry.PolarisedAbelianScheme" "IsOfType RootedSymmetricOfType IsPullback L A P f comm pol mk exists_levelLifts_pi_of_forall_exists_levelLifts exists_cover_thetaPt_pt_eq_of_memKernel exists_commutatorPairing_of_thetaPt forall_eq_zero_of_commutatorPairing_of_rootedSymmetricOfType thetaPt_eq_of_pt_eq_of_forall_act_eq exists_levelLifts_of_commutatorPairing_eq_pow"
+p2m_export "AlgebraicGeometry.PolarisedAbelianScheme" "IsOfType IsPullback L A P f comm pol mk"
 namespace LevelLift
 p2m_open "AlgebraicGeometry.PolarisedAbelianScheme AlgebraicGeometry"
 
@@ -1214,9 +1214,9 @@ open scoped BigOperators
 noncomputable section
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Spec.map_comp Scheme.Modules.Hom.app_smul Surjective Scheme.Hom.iSup_preimage_eq_top Scheme.Modules.pushforward Scheme.Modules.pullback Scheme.Hom Scheme.Hom.preimage_inf Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Spec Spec.map Scheme.ΓSpecIso_inv_naturality Scheme Scheme.Modules.restrictFunctor Scheme.Modules.Hom.id_app Scheme.Modules.restrictAdjunction IsOpenImmersion Scheme.Hom.comp_appTop Flat Scheme.Hom.opensRange_of_isIso Scheme.Modules.pullbackCongr Spec.map_id Etale Scheme.Modules.pullbackPushforwardAdjunction Scheme.Hom.opensRange_comp_of_isIso Scheme.Modules Scheme.Hom.opensRange_pullbackFst Scheme.Hom.preimage_bot Scheme.Modules.pullbackComp Scheme.ΓSpecIso Polarisation.ThetaPt PolarisedAbelianScheme Scheme.Modules.pullbackLocalSection Scheme.Modules.pullbackLocalSection_def Scheme.Modules.pullbackLocalSection_add Scheme.Modules.pullbackLocalSection_sum Scheme.Modules.pullbackLocalSection_smul Polarisation.ThetaPt.exists_pt_eq_comp_act_eq_of_isIdempotentElem_of_sum_eq_one"
+p2m_export "AlgebraicGeometry" "Spec.map_comp Scheme.Modules.Hom.app_smul Surjective Scheme.Modules.pushforward Scheme.Modules.pullback Scheme.Hom Scheme.Hom.preimage_inf Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Spec Spec.map Scheme.ΓSpecIso_inv_naturality Scheme Scheme.Modules.restrictFunctor Scheme.Modules.Hom.id_app Scheme.Modules.restrictAdjunction IsOpenImmersion Scheme.Hom.comp_appTop Flat Scheme.Hom.opensRange_of_isIso Scheme.Modules.pullbackCongr Spec.map_id Etale Scheme.Modules.pullbackPushforwardAdjunction Scheme.Hom.opensRange_comp_of_isIso Scheme.Modules Scheme.Hom.opensRange_pullbackFst Scheme.Modules.pullbackComp Scheme.ΓSpecIso Polarisation.ThetaPt PolarisedAbelianScheme Scheme.Modules.pullbackLocalSection Scheme.Modules.pullbackLocalSection_def Scheme.Modules.pullbackLocalSection_sum Scheme.Modules.pullbackLocalSection_smul Polarisation.ThetaPt.exists_pt_eq_comp_act_eq_of_isIdempotentElem_of_sum_eq_one"
 namespace Polarisation
-p2m_export "AlgebraicGeometry.Polarisation" "ThetaPt.ofUnit ThetaPt.ofScalar ThetaPt baseScalar SchrodingerFrame ThetaPt.exists_pt_eq_comp_act_eq_of_isIdempotentElem_of_sum_eq_one ThetaPt.exists_monoidHom_pt_comp_eq_act_eq_of_isPullback"
+p2m_export "AlgebraicGeometry.Polarisation" "ThetaPt.ofUnit ThetaPt.ofScalar baseScalar SchrodingerFrame ThetaPt.exists_monoidHom_pt_comp_eq_act_eq_of_isPullback"
 namespace ThetaPtGlue
 p2m_open "AlgebraicGeometry.Polarisation AlgebraicGeometry"
 
@@ -1253,9 +1253,8 @@ theorem pullbackLocalSection_eq_restrict {X Y : Scheme.{0}} (g : Y ⟶ X) [IsOpe
 end AlgebraicGeometry.Polarisation.ThetaPtGlue
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Spec.map_comp Scheme.Modules.Hom.app_smul Surjective Scheme.Hom.iSup_preimage_eq_top Scheme.Modules.pushforward Scheme.Modules.pullback Scheme.Hom Scheme.Hom.preimage_inf Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Spec Spec.map Scheme.ΓSpecIso_inv_naturality Scheme Scheme.Modules.restrictFunctor Scheme.Modules.Hom.id_app Scheme.Modules.restrictAdjunction IsOpenImmersion Scheme.Hom.comp_appTop Flat Scheme.Hom.opensRange_of_isIso Scheme.Modules.pullbackCongr Spec.map_id Etale Scheme.Modules.pullbackPushforwardAdjunction Scheme.Hom.opensRange_comp_of_isIso Scheme.Modules Scheme.Hom.opensRange_pullbackFst Scheme.Hom.preimage_bot Scheme.Modules.pullbackComp Scheme.ΓSpecIso Polarisation.ThetaPt PolarisedAbelianScheme Scheme.Modules.pullbackLocalSection Scheme.Modules.pullbackLocalSection_def Scheme.Modules.pullbackLocalSection_add Scheme.Modules.pullbackLocalSection_sum Scheme.Modules.pullbackLocalSection_smul Polarisation.ThetaPt.exists_pt_eq_comp_act_eq_of_isIdempotentElem_of_sum_eq_one"
+p2m_export "AlgebraicGeometry" "Spec.map_comp Scheme.Modules.Hom.app_smul Surjective Scheme.Modules.pushforward Scheme.Modules.pullback Scheme.Hom Scheme.Hom.preimage_inf Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Spec Spec.map Scheme.ΓSpecIso_inv_naturality Scheme Scheme.Modules.restrictFunctor Scheme.Modules.Hom.id_app Scheme.Modules.restrictAdjunction IsOpenImmersion Scheme.Hom.comp_appTop Flat Scheme.Hom.opensRange_of_isIso Scheme.Modules.pullbackCongr Spec.map_id Etale Scheme.Modules.pullbackPushforwardAdjunction Scheme.Hom.opensRange_comp_of_isIso Scheme.Modules Scheme.Hom.opensRange_pullbackFst Scheme.Modules.pullbackComp Scheme.ΓSpecIso"
 namespace Polarisation
-p2m_export "AlgebraicGeometry.Polarisation" "ThetaPt.ofUnit ThetaPt.ofScalar ThetaPt baseScalar SchrodingerFrame ThetaPt.exists_pt_eq_comp_act_eq_of_isIdempotentElem_of_sum_eq_one ThetaPt.exists_monoidHom_pt_comp_eq_act_eq_of_isPullback"
 namespace EtaleSchrodingerFrameOfCover
 p2m_open "AlgebraicGeometry.Polarisation AlgebraicGeometry"
 
@@ -1640,9 +1639,8 @@ end Idempotents
 end AlgebraicGeometry.Polarisation.EtaleSchrodingerFrameOfCover
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Spec.map_comp Scheme.Modules.Hom.app_smul Surjective Scheme.Hom.iSup_preimage_eq_top Scheme.Modules.pushforward Scheme.Modules.pullback Scheme.Hom Scheme.Hom.preimage_inf Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Spec Spec.map Scheme.ΓSpecIso_inv_naturality Scheme Scheme.Modules.restrictFunctor Scheme.Modules.Hom.id_app Scheme.Modules.restrictAdjunction IsOpenImmersion Scheme.Hom.comp_appTop Flat Scheme.Hom.opensRange_of_isIso Scheme.Modules.pullbackCongr Spec.map_id Etale Scheme.Modules.pullbackPushforwardAdjunction Scheme.Hom.opensRange_comp_of_isIso Scheme.Modules Scheme.Hom.opensRange_pullbackFst Scheme.Hom.preimage_bot Scheme.Modules.pullbackComp Scheme.ΓSpecIso Polarisation.ThetaPt PolarisedAbelianScheme Scheme.Modules.pullbackLocalSection Scheme.Modules.pullbackLocalSection_def Scheme.Modules.pullbackLocalSection_add Scheme.Modules.pullbackLocalSection_sum Scheme.Modules.pullbackLocalSection_smul Polarisation.ThetaPt.exists_pt_eq_comp_act_eq_of_isIdempotentElem_of_sum_eq_one"
+p2m_export "AlgebraicGeometry" "Spec.map_comp Scheme.Modules.Hom.app_smul Surjective Scheme.Modules.pushforward Scheme.Modules.pullback Scheme.Hom Scheme.Hom.preimage_inf Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Spec Spec.map Scheme.ΓSpecIso_inv_naturality Scheme Scheme.Modules.restrictFunctor Scheme.Modules.Hom.id_app Scheme.Modules.restrictAdjunction IsOpenImmersion Scheme.Hom.comp_appTop Flat Scheme.Hom.opensRange_of_isIso Scheme.Modules.pullbackCongr Spec.map_id Etale Scheme.Modules.pullbackPushforwardAdjunction Scheme.Hom.opensRange_comp_of_isIso Scheme.Modules Scheme.Hom.opensRange_pullbackFst Scheme.Modules.pullbackComp Scheme.ΓSpecIso"
 namespace Polarisation
-p2m_export "AlgebraicGeometry.Polarisation" "ThetaPt.ofUnit ThetaPt.ofScalar ThetaPt baseScalar SchrodingerFrame ThetaPt.exists_pt_eq_comp_act_eq_of_isIdempotentElem_of_sum_eq_one ThetaPt.exists_monoidHom_pt_comp_eq_act_eq_of_isPullback"
 namespace TA
 p2m_open "AlgebraicGeometry.Polarisation AlgebraicGeometry"
 
@@ -1682,9 +1680,8 @@ theorem exists_monoidHom_transport :
 end AlgebraicGeometry.Polarisation.TA
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Spec.map_comp Scheme.Modules.Hom.app_smul Surjective Scheme.Hom.iSup_preimage_eq_top Scheme.Modules.pushforward Scheme.Modules.pullback Scheme.Hom Scheme.Hom.preimage_inf Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Spec Spec.map Scheme.ΓSpecIso_inv_naturality Scheme Scheme.Modules.restrictFunctor Scheme.Modules.Hom.id_app Scheme.Modules.restrictAdjunction IsOpenImmersion Scheme.Hom.comp_appTop Flat Scheme.Hom.opensRange_of_isIso Scheme.Modules.pullbackCongr Spec.map_id Etale Scheme.Modules.pullbackPushforwardAdjunction Scheme.Hom.opensRange_comp_of_isIso Scheme.Modules Scheme.Hom.opensRange_pullbackFst Scheme.Hom.preimage_bot Scheme.Modules.pullbackComp Scheme.ΓSpecIso Polarisation.ThetaPt PolarisedAbelianScheme Scheme.Modules.pullbackLocalSection Scheme.Modules.pullbackLocalSection_def Scheme.Modules.pullbackLocalSection_add Scheme.Modules.pullbackLocalSection_sum Scheme.Modules.pullbackLocalSection_smul Polarisation.ThetaPt.exists_pt_eq_comp_act_eq_of_isIdempotentElem_of_sum_eq_one"
+p2m_export "AlgebraicGeometry" "Spec.map_comp Scheme.Modules.Hom.app_smul Surjective Scheme.Modules.pushforward Scheme.Modules.pullback Scheme.Hom Scheme.Hom.preimage_inf Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Spec Spec.map Scheme.ΓSpecIso_inv_naturality Scheme Scheme.Modules.restrictFunctor Scheme.Modules.Hom.id_app Scheme.Modules.restrictAdjunction IsOpenImmersion Scheme.Hom.comp_appTop Flat Scheme.Hom.opensRange_of_isIso Scheme.Modules.pullbackCongr Spec.map_id Etale Scheme.Modules.pullbackPushforwardAdjunction Scheme.Hom.opensRange_comp_of_isIso Scheme.Modules Scheme.Hom.opensRange_pullbackFst Scheme.Modules.pullbackComp Scheme.ΓSpecIso"
 namespace Polarisation
-p2m_export "AlgebraicGeometry.Polarisation" "ThetaPt.ofUnit ThetaPt.ofScalar ThetaPt baseScalar SchrodingerFrame ThetaPt.exists_pt_eq_comp_act_eq_of_isIdempotentElem_of_sum_eq_one ThetaPt.exists_monoidHom_pt_comp_eq_act_eq_of_isPullback"
 namespace EtaleSchrodingerFrameOfCover
 p2m_open "AlgebraicGeometry.Polarisation AlgebraicGeometry"
 

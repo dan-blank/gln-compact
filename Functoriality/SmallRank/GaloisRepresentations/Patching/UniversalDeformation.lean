@@ -11,7 +11,7 @@ open scoped Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing LocalLiftingRing.A IsLocalRing
 namespace LI
 open _root_.PolarisedDeformation
-export _root_.PolarisedDeformation (One TaylorWilesData₂)
+export _root_.PolarisedDeformation (One)
 namespace df1
 open _root_.PolarisedDeformation.df1
 export _root_.PolarisedDeformation.df1 (conj_mem gal_le)
@@ -108,7 +108,6 @@ open _root_.PolarisedDeformation
 export _root_.PolarisedDeformation (Pt)
 namespace df1
 open _root_.PolarisedDeformation.df1
-export _root_.PolarisedDeformation.df1 (conj_mem)
 variable {a : ℕ} {l : ℕ} [Fact l.Prime] {E : Cf l}
 variable {F L : Fld} {T : Finset (Ideal Zb)} {ρb : Rep a (kl l)}
 theorem constr (hR : Res F L T E ρb) {q : ℕ} {Qs : Fin q → Ideal Zb} {σ : Rep a (Ol l)}
@@ -189,7 +188,6 @@ open scoped Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing LocalLiftingRing.A IsLocalRing
 namespace LI
 open _root_.PolarisedDeformation
-export _root_.PolarisedDeformation (Pt TaylorWilesData₂)
 namespace df1
 open _root_.PolarisedDeformation.df1
 variable {a : ℕ} {l : ℕ} [Fact l.Prime] {E : Cf l}
@@ -401,7 +399,6 @@ open _root_.PolarisedDeformation.df1 hiding constr key phi_loc tw_ne tw_uniq
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing LocalLiftingRing.A IsLocalRing _root_.RankTwoModularityLifting.LI.df1
 namespace LI.df2
 open _root_.PolarisedDeformation _root_.PolarisedDeformation.df2
-export _root_.PolarisedDeformation (TaylorWilesData₂)
 variable {l : ℕ} [Fact l.Prime] {E : Cf l} {a : ℕ}
 theorem framed (hW : D.TWb) {F L : Fld} {T : Finset (Ideal Zb)} {ρb : Rep a (kl l)} {q N : ℕ}
     (Q : TaylorWilesData₂ E q) (hR : Res F L T E ρb) (hQ : Q.Ok F L T ρb N) :
@@ -483,7 +480,7 @@ open _root_.PolarisedDeformation.df1 hiding constr key phi_loc tw_ne tw_uniq
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing LocalLiftingRing.A IsLocalRing _root_.RankTwoModularityLifting.LI.df1
 namespace LI.df2
 open _root_.PolarisedDeformation _root_.PolarisedDeformation.df2
-export _root_.PolarisedDeformation (One TaylorWilesData₂ V)
+export _root_.PolarisedDeformation (One V)
 export _root_.PolarisedDeformation.df2 (Phi bar_one inj_of_basis step)
 variable {l : ℕ} [Fact l.Prime] {E : Cf l} {a : ℕ}
 theorem univEx' (hW : D.TWb) {F L : Fld} {T : Finset (Ideal Zb)} {ρb : Rep a (kl l)} {q N : ℕ}
@@ -554,8 +551,7 @@ open _root_.PolarisedDeformation.df1 hiding constr key phi_loc tw_ne tw_uniq
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing LocalLiftingRing.A IsLocalRing _root_.RankTwoModularityLifting.LI.df1
 namespace LI.df2
 open _root_.PolarisedDeformation _root_.PolarisedDeformation.df2
-export _root_.PolarisedDeformation (One TaylorWilesData₂ V)
-export _root_.PolarisedDeformation.df2 (bar_one step tr_push)
+export _root_.PolarisedDeformation.df2 (tr_push)
 variable {l : ℕ} [Fact l.Prime] {E : Cf l} {a : ℕ}
 theorem maximalIdeal_le_span_traces_sup_sq₂ (hW : D.TWb) {F L : Fld} {T : Finset (Ideal Zb)} {ρb : Rep a (kl l)} {q N : ℕ}
     {Q : TaylorWilesData₂ E q} (hR : Res F L T E ρb) (hQ : Q.Ok F L T ρb N) {R : CompleteNoetherianLocalAlgebra E} {r : Rep a R.R}

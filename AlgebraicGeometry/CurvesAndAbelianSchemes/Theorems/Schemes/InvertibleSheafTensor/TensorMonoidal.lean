@@ -13,9 +13,9 @@ p2m_open "CategoryTheory CategoryTheory.MonoidalCategory AlgebraicGeometry Ferma
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme Scheme.Modules Scheme.Modules.IsInvertible Scheme.Modules.pullbackUnitIso"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "ringCatSheaf Modules.pullback Modules.pullbackCongr Modules Opens homOfLE_ι restrict Modules.pullbackComp Modules.IsInvertible Modules.pullbackUnitIso"
+p2m_export "AlgebraicGeometry.Scheme" "ringCatSheaf Modules.pullback Modules.pullbackCongr Modules Opens homOfLE_ι restrict Modules.pullbackComp"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "pullback pullbackCongr restrict pullbackComp IsInvertible pullbackUnitIso tensor pullbackTensorObjIso"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "pullback pullbackCongr restrict pullbackComp tensor pullbackTensorObjIso"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 noncomputable def trivializationOfLE {X : Scheme.{u}} {U V : X.Opens} (h : V ≤ U) (L : X.Modules)

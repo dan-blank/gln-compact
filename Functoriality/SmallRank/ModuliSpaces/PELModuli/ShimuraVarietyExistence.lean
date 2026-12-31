@@ -13,7 +13,6 @@ open NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS KEq ShProj Sp spm)
 namespace ShimuraModelExistence
 open _root_.UnitaryShimuraModels.ShimuraModelExistence
 open AbS
@@ -42,7 +41,6 @@ open NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS KEq Sp spm)
 namespace ShimuraModelExistence
 open _root_.UnitaryShimuraModels.ShimuraModelExistence
 export _root_.UnitaryShimuraModels.ShimuraModelExistence (charZero_of_inj isBaseChange_id_of_isIso specMap_comp₁₃)
@@ -112,7 +110,7 @@ open NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS FlatClosureGenericFibre Sp spm)
+export _root_.UnitaryShimuraModels (FlatClosureGenericFibre)
 namespace ShimuraModelExistence
 open _root_.UnitaryShimuraModels.ShimuraModelExistence
 export _root_.UnitaryShimuraModels.ShimuraModelExistence (fromSpec_f locallyOfFiniteType_of_qProj)
@@ -174,10 +172,9 @@ open NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS spm)
 namespace ShimuraModelExistence
 open _root_.UnitaryShimuraModels.ShimuraModelExistence
-export _root_.UnitaryShimuraModels.ShimuraModelExistence (QProjBC specMap_comp₁₃)
+export _root_.UnitaryShimuraModels.ShimuraModelExistence (QProjBC)
 open AbS
 variable {k : Type} [Field k] [NumberField k] {D : Dat k}
 
@@ -230,10 +227,9 @@ open NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS spm)
 namespace ShimuraModelExistence
 open _root_.UnitaryShimuraModels.ShimuraModelExistence
-export _root_.UnitaryShimuraModels.ShimuraModelExistence (QProjBC RedLoc loc_inj pt_cond)
+export _root_.UnitaryShimuraModels.ShimuraModelExistence (RedLoc loc_inj pt_cond)
 open AbS
 variable {k : Type} [Field k] [NumberField k] {D : Dat k}
 variable {i : Lev D} {R : Type} [CommRing R] [IsDomain R] {s₀ : 𝓞 k →+* R} (S : Sh i s₀) (R' : Type)
@@ -294,7 +290,6 @@ open NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (FlatClosureGenericFibre)
 namespace ShimuraModelExistence
 open _root_.UnitaryShimuraModels.ShimuraModelExistence
 def ShNonempty : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (i : Lev D) (R : Type) [CommRing R]
@@ -319,7 +314,6 @@ open NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (Sp spm)
 namespace ShimuraModelExistence
 open _root_.UnitaryShimuraModels.ShimuraModelExistence
 
@@ -344,10 +338,9 @@ open NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (FlatClosureGenericFibre spm)
 namespace ShimuraModelExistence
 open _root_.UnitaryShimuraModels.ShimuraModelExistence
-export _root_.UnitaryShimuraModels.ShimuraModelExistence (GenOpen RedSub locallyOfFiniteType_of_qProj exists_preimage_of_genericFibre of_qproj specMap_comp₁₃)
+export _root_.UnitaryShimuraModels.ShimuraModelExistence (GenOpen RedSub exists_preimage_of_genericFibre of_qproj)
 
 theorem shNonempty (hME : ModEx) (hCl : FlatClosureGenericFibre) (hN1 : RedSub) (hN2 : AdmLocus) (hN3 : GenOpen) :
     ShNonempty := by
@@ -426,7 +419,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (FlatClosureGenericFibre)
 namespace ShimuraModelExistence
 open _root_.UnitaryShimuraModels.ShimuraModelExistence
 
@@ -448,7 +440,6 @@ open NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS)
 namespace ShimuraModelExistence
 open _root_.UnitaryShimuraModels.ShimuraModelExistence
 open AbS
@@ -486,7 +477,6 @@ section
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (FlatClosureGenericFibre)
 
 theorem ShEx_pf3 (hME : ModEx) (hOB : ObjectBaseChangeCompatibility) (hDI : DescInj) (hLv : LevelStructureCalculus) (hCl : FlatClosureGenericFibre)
     (hN2 : ShimuraModelExistence.AdmLocus) : ShEx :=
@@ -509,10 +499,9 @@ open NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (Sp spm)
 namespace ShimuraModelExistence
 open _root_.UnitaryShimuraModels.ShimuraModelExistence
-export _root_.UnitaryShimuraModels.ShimuraModelExistence (charZero_of_inj fromSpec_f geomPt ptFactor specMap_comp₁₃)
+export _root_.UnitaryShimuraModels.ShimuraModelExistence (geomPt ptFactor)
 variable {k : Type} [Field k] [NumberField k] {D : Dat k}
 
 set_option maxHeartbeats 1000000 in
@@ -602,10 +591,9 @@ open NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (Sp spm)
 namespace ShimuraModelExistence
 open _root_.UnitaryShimuraModels.ShimuraModelExistence
-export _root_.UnitaryShimuraModels.ShimuraModelExistence (aff charZero_of_inj locallyOfFiniteType_of_qProj)
+export _root_.UnitaryShimuraModels.ShimuraModelExistence (aff)
 
 
 theorem admLocus (hOB : ObjectBaseChangeCompatibility) (hAC : AdmClopen) (hLv : LevelStructureCalculus) : AdmLocus := by
@@ -674,7 +662,6 @@ section
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (FlatClosureGenericFibre)
 
 theorem shimura_exists_of_moduli_exists (hME : ModEx) (hOB : ObjectBaseChangeCompatibility) (hDI : DescInj) (hAC : AdmClopen) (hLv : LevelStructureCalculus) (hCl : FlatClosureGenericFibre) :
     ShEx :=

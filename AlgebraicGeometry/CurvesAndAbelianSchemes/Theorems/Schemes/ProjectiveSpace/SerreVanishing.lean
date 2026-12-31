@@ -26,9 +26,9 @@ noncomputable section
 open CategoryTheory Opposite MvPolynomial HomogeneousLocalization TopologicalSpace
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.mem_basicOpen Scheme.basicOpen_res Surjective Scheme.preimage_basicOpen Spec Scheme Proj.mem_basicOpen Proj Proj.stalkIso' Proj.basicOpen Proj.basicOpen_mul Scheme.basicOpen_mul IsAffineOpen IsAffineHom Proj.awayToSection Scheme.basicOpen_le ProjectiveSpectrum.Proj.awayToSection_germ ProjSpace.X_mem_one Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.algebraOfHom ProjSpace.pullbackChart ProjSpace.twistObj ProjSpace.twistRes ProjSpace.twistGradedModule"
+p2m_export "AlgebraicGeometry" "Scheme.mem_basicOpen Scheme.basicOpen_res Surjective Scheme.preimage_basicOpen Spec Scheme Proj.mem_basicOpen Proj Proj.basicOpen Proj.basicOpen_mul Scheme.basicOpen_mul IsAffineOpen IsAffineHom Proj.awayToSection Scheme.basicOpen_le ProjSpace.X_mem_one Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.algebraOfHom ProjSpace.pullbackChart ProjSpace.twistObj ProjSpace.twistRes ProjSpace.twistGradedModule"
 namespace ProjSpace
-p2m_export "AlgebraicGeometry.ProjSpace" "π X_mem_one ratio map pullbackChart frameUnit restrictFun TwistCompatible restrictFun_restrictFun restrictFun_irrel restrictFun_refl restrictFun_algebraMap' twistObj twistObj.smul_val twistObj.algebraMap_smul twistRes twist pullbackOverlap pullbackOverlap_eq_inf frameUnit_cocycle frameUnit_self twistObj.add_val twistObj.zero_val twist_res_val twistFam twistGradedModule isAffineOpen_pullbackChart isAffineOpen_pullbackOverlap twistObj.ext"
+p2m_export "AlgebraicGeometry.ProjSpace" "π ratio map frameUnit restrictFun TwistCompatible restrictFun_restrictFun restrictFun_irrel restrictFun_refl twistObj.smul_val twistObj.algebraMap_smul twist pullbackOverlap pullbackOverlap_eq_inf frameUnit_cocycle frameUnit_self twistObj.add_val twistObj.zero_val twist_res_val twistFam isAffineOpen_pullbackChart isAffineOpen_pullbackOverlap twistObj.ext"
 namespace TwistGradedModuleSections
 p2m_open "AlgebraicGeometry.ProjSpace AlgebraicGeometry"
 
@@ -48,9 +48,9 @@ noncomputable section
 open CategoryTheory Opposite MvPolynomial HomogeneousLocalization TopologicalSpace
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.mem_basicOpen Scheme.basicOpen_res Surjective Scheme.preimage_basicOpen Spec Scheme Proj.mem_basicOpen Proj Proj.stalkIso' Proj.basicOpen Proj.basicOpen_mul Scheme.basicOpen_mul IsAffineOpen IsAffineHom Proj.awayToSection Scheme.basicOpen_le ProjectiveSpectrum.Proj.awayToSection_germ ProjSpace.X_mem_one Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.algebraOfHom ProjSpace.pullbackChart ProjSpace.twistObj ProjSpace.twistRes ProjSpace.twistGradedModule"
+p2m_export "AlgebraicGeometry" "Scheme.mem_basicOpen Scheme.basicOpen_res Surjective Scheme.preimage_basicOpen Spec Scheme Proj.mem_basicOpen Proj Proj.basicOpen Proj.basicOpen_mul Scheme.basicOpen_mul IsAffineOpen IsAffineHom Proj.awayToSection Scheme.basicOpen_le"
 namespace ProjSpace
-p2m_export "AlgebraicGeometry.ProjSpace" "π X_mem_one ratio map pullbackChart frameUnit restrictFun TwistCompatible restrictFun_restrictFun restrictFun_irrel restrictFun_refl restrictFun_algebraMap' twistObj twistObj.smul_val twistObj.algebraMap_smul twistRes twist pullbackOverlap pullbackOverlap_eq_inf frameUnit_cocycle frameUnit_self twistObj.add_val twistObj.zero_val twist_res_val twistFam twistGradedModule isAffineOpen_pullbackChart isAffineOpen_pullbackOverlap twistObj.ext"
+p2m_export "AlgebraicGeometry.ProjSpace" "twistObj.ext"
 namespace TwistGradedModuleSections
 p2m_open "AlgebraicGeometry.ProjSpace AlgebraicGeometry"
 
@@ -68,9 +68,9 @@ noncomputable section
 open CategoryTheory Opposite MvPolynomial HomogeneousLocalization TopologicalSpace
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.mem_basicOpen Scheme.basicOpen_res Surjective Scheme.preimage_basicOpen Spec Scheme Proj.mem_basicOpen Proj Proj.stalkIso' Proj.basicOpen Proj.basicOpen_mul Scheme.basicOpen_mul IsAffineOpen IsAffineHom Proj.awayToSection Scheme.basicOpen_le ProjectiveSpectrum.Proj.awayToSection_germ ProjSpace.X_mem_one Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.algebraOfHom ProjSpace.pullbackChart ProjSpace.twistObj ProjSpace.twistRes ProjSpace.twistGradedModule"
+p2m_export "AlgebraicGeometry" "Scheme.mem_basicOpen Scheme.basicOpen_res Surjective Scheme.preimage_basicOpen Spec Scheme Proj.mem_basicOpen Proj Proj.basicOpen Proj.basicOpen_mul Scheme.basicOpen_mul IsAffineOpen IsAffineHom Proj.awayToSection Scheme.basicOpen_le"
 namespace ProjSpace
-p2m_export "AlgebraicGeometry.ProjSpace" "π X_mem_one ratio map pullbackChart frameUnit restrictFun TwistCompatible restrictFun_restrictFun restrictFun_irrel restrictFun_refl restrictFun_algebraMap' twistObj twistObj.smul_val twistObj.algebraMap_smul twistRes twist pullbackOverlap pullbackOverlap_eq_inf frameUnit_cocycle frameUnit_self twistObj.add_val twistObj.zero_val twist_res_val twistFam twistGradedModule isAffineOpen_pullbackChart isAffineOpen_pullbackOverlap twistObj.ext"
+p2m_export "AlgebraicGeometry.ProjSpace" "twistObj.ext"
 namespace TwistGradedModuleSections
 p2m_open "AlgebraicGeometry.ProjSpace AlgebraicGeometry"
 
@@ -92,9 +92,9 @@ noncomputable section
 open CategoryTheory Opposite MvPolynomial HomogeneousLocalization TopologicalSpace
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.mem_basicOpen Scheme.basicOpen_res Surjective Scheme.preimage_basicOpen Spec Scheme Proj.mem_basicOpen Proj Proj.stalkIso' Proj.basicOpen Proj.basicOpen_mul Scheme.basicOpen_mul IsAffineOpen IsAffineHom Proj.awayToSection Scheme.basicOpen_le ProjectiveSpectrum.Proj.awayToSection_germ ProjSpace.X_mem_one Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.algebraOfHom ProjSpace.pullbackChart ProjSpace.twistObj ProjSpace.twistRes ProjSpace.twistGradedModule"
+p2m_export "AlgebraicGeometry" "Scheme.mem_basicOpen Scheme.basicOpen_res Surjective Scheme.preimage_basicOpen Spec Scheme Proj.mem_basicOpen Proj Proj.basicOpen Proj.basicOpen_mul Scheme.basicOpen_mul IsAffineOpen IsAffineHom Proj.awayToSection Scheme.basicOpen_le"
 namespace ProjSpace
-p2m_export "AlgebraicGeometry.ProjSpace" "π X_mem_one ratio map pullbackChart frameUnit restrictFun TwistCompatible restrictFun_restrictFun restrictFun_irrel restrictFun_refl restrictFun_algebraMap' twistObj twistObj.smul_val twistObj.algebraMap_smul twistRes twist pullbackOverlap pullbackOverlap_eq_inf frameUnit_cocycle frameUnit_self twistObj.add_val twistObj.zero_val twist_res_val twistFam twistGradedModule isAffineOpen_pullbackChart isAffineOpen_pullbackOverlap twistObj.ext"
+p2m_export "AlgebraicGeometry.ProjSpace" "twistObj.ext"
 namespace TwistGradedModuleSections
 p2m_open "AlgebraicGeometry.ProjSpace AlgebraicGeometry"
 
@@ -112,9 +112,9 @@ noncomputable section
 open CategoryTheory Opposite MvPolynomial HomogeneousLocalization TopologicalSpace
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.mem_basicOpen Scheme.basicOpen_res Surjective Scheme.preimage_basicOpen Spec Scheme Proj.mem_basicOpen Proj Proj.stalkIso' Proj.basicOpen Proj.basicOpen_mul Scheme.basicOpen_mul IsAffineOpen IsAffineHom Proj.awayToSection Scheme.basicOpen_le ProjectiveSpectrum.Proj.awayToSection_germ ProjSpace.X_mem_one Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.algebraOfHom ProjSpace.pullbackChart ProjSpace.twistObj ProjSpace.twistRes ProjSpace.twistGradedModule"
+p2m_export "AlgebraicGeometry" "Scheme.mem_basicOpen Scheme.basicOpen_res Surjective Scheme.preimage_basicOpen Spec Scheme Proj.mem_basicOpen Proj Proj.basicOpen Proj.basicOpen_mul Scheme.basicOpen_mul IsAffineOpen IsAffineHom Proj.awayToSection Scheme.basicOpen_le"
 namespace ProjSpace
-p2m_export "AlgebraicGeometry.ProjSpace" "π X_mem_one ratio map pullbackChart frameUnit restrictFun TwistCompatible restrictFun_restrictFun restrictFun_irrel restrictFun_refl restrictFun_algebraMap' twistObj twistObj.smul_val twistObj.algebraMap_smul twistRes twist pullbackOverlap pullbackOverlap_eq_inf frameUnit_cocycle frameUnit_self twistObj.add_val twistObj.zero_val twist_res_val twistFam twistGradedModule isAffineOpen_pullbackChart isAffineOpen_pullbackOverlap twistObj.ext"
+p2m_export "AlgebraicGeometry.ProjSpace" "twistObj.ext"
 namespace TwistGradedModuleSections
 p2m_open "AlgebraicGeometry.ProjSpace AlgebraicGeometry"
 
@@ -132,9 +132,9 @@ noncomputable section
 open CategoryTheory Opposite MvPolynomial HomogeneousLocalization TopologicalSpace
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.mem_basicOpen Scheme.basicOpen_res Surjective Scheme.preimage_basicOpen Spec Scheme Proj.mem_basicOpen Proj Proj.stalkIso' Proj.basicOpen Proj.basicOpen_mul Scheme.basicOpen_mul IsAffineOpen IsAffineHom Proj.awayToSection Scheme.basicOpen_le ProjectiveSpectrum.Proj.awayToSection_germ ProjSpace.X_mem_one Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.algebraOfHom ProjSpace.pullbackChart ProjSpace.twistObj ProjSpace.twistRes ProjSpace.twistGradedModule"
+p2m_export "AlgebraicGeometry" "Scheme.mem_basicOpen Scheme.basicOpen_res Surjective Scheme.preimage_basicOpen Spec Scheme Proj.mem_basicOpen Proj Proj.basicOpen Proj.basicOpen_mul Scheme.basicOpen_mul IsAffineOpen IsAffineHom Proj.awayToSection Scheme.basicOpen_le"
 namespace ProjSpace
-p2m_export "AlgebraicGeometry.ProjSpace" "π X_mem_one ratio map pullbackChart frameUnit restrictFun TwistCompatible restrictFun_restrictFun restrictFun_irrel restrictFun_refl restrictFun_algebraMap' twistObj twistObj.smul_val twistObj.algebraMap_smul twistRes twist pullbackOverlap pullbackOverlap_eq_inf frameUnit_cocycle frameUnit_self twistObj.add_val twistObj.zero_val twist_res_val twistFam twistGradedModule isAffineOpen_pullbackChart isAffineOpen_pullbackOverlap twistObj.ext"
+p2m_export "AlgebraicGeometry.ProjSpace" "twistObj.ext"
 namespace TwistGradedModuleSections
 p2m_open "AlgebraicGeometry.ProjSpace AlgebraicGeometry"
 
@@ -152,9 +152,9 @@ noncomputable section
 open CategoryTheory Opposite MvPolynomial HomogeneousLocalization TopologicalSpace
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.mem_basicOpen Scheme.basicOpen_res Surjective Scheme.preimage_basicOpen Spec Scheme Proj.mem_basicOpen Proj Proj.stalkIso' Proj.basicOpen Proj.basicOpen_mul Scheme.basicOpen_mul IsAffineOpen IsAffineHom Proj.awayToSection Scheme.basicOpen_le ProjectiveSpectrum.Proj.awayToSection_germ ProjSpace.X_mem_one Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.algebraOfHom ProjSpace.pullbackChart ProjSpace.twistObj ProjSpace.twistRes ProjSpace.twistGradedModule"
+p2m_export "AlgebraicGeometry" "Scheme.mem_basicOpen Scheme.basicOpen_res Surjective Scheme.preimage_basicOpen Spec Scheme Proj.mem_basicOpen Proj Proj.basicOpen Proj.basicOpen_mul Scheme.basicOpen_mul IsAffineOpen IsAffineHom Proj.awayToSection Scheme.basicOpen_le"
 namespace ProjSpace
-p2m_export "AlgebraicGeometry.ProjSpace" "π X_mem_one ratio map pullbackChart frameUnit restrictFun TwistCompatible restrictFun_restrictFun restrictFun_irrel restrictFun_refl restrictFun_algebraMap' twistObj twistObj.smul_val twistObj.algebraMap_smul twistRes twist pullbackOverlap pullbackOverlap_eq_inf frameUnit_cocycle frameUnit_self twistObj.add_val twistObj.zero_val twist_res_val twistFam twistGradedModule isAffineOpen_pullbackChart isAffineOpen_pullbackOverlap twistObj.ext"
+p2m_export "AlgebraicGeometry.ProjSpace" "twistObj.ext"
 namespace TwistGradedModuleSections
 p2m_open "AlgebraicGeometry.ProjSpace AlgebraicGeometry"
 
@@ -172,9 +172,9 @@ noncomputable section
 open CategoryTheory Opposite MvPolynomial HomogeneousLocalization TopologicalSpace
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.mem_basicOpen Scheme.basicOpen_res Surjective Scheme.preimage_basicOpen Spec Scheme Proj.mem_basicOpen Proj Proj.stalkIso' Proj.basicOpen Proj.basicOpen_mul Scheme.basicOpen_mul IsAffineOpen IsAffineHom Proj.awayToSection Scheme.basicOpen_le ProjectiveSpectrum.Proj.awayToSection_germ ProjSpace.X_mem_one Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.algebraOfHom ProjSpace.pullbackChart ProjSpace.twistObj ProjSpace.twistRes ProjSpace.twistGradedModule"
+p2m_export "AlgebraicGeometry" "Scheme.mem_basicOpen Scheme.basicOpen_res Surjective Scheme.preimage_basicOpen Spec Scheme Proj.mem_basicOpen Proj Proj.basicOpen Proj.basicOpen_mul Scheme.basicOpen_mul IsAffineOpen IsAffineHom Proj.awayToSection Scheme.basicOpen_le"
 namespace ProjSpace
-p2m_export "AlgebraicGeometry.ProjSpace" "π X_mem_one ratio map pullbackChart frameUnit restrictFun TwistCompatible restrictFun_restrictFun restrictFun_irrel restrictFun_refl restrictFun_algebraMap' twistObj twistObj.smul_val twistObj.algebraMap_smul twistRes twist pullbackOverlap pullbackOverlap_eq_inf frameUnit_cocycle frameUnit_self twistObj.add_val twistObj.zero_val twist_res_val twistFam twistGradedModule isAffineOpen_pullbackChart isAffineOpen_pullbackOverlap twistObj.ext"
+p2m_export "AlgebraicGeometry.ProjSpace" "twistObj.ext"
 namespace TwistGradedModuleSections
 p2m_open "AlgebraicGeometry.ProjSpace AlgebraicGeometry"
 
@@ -186,9 +186,9 @@ variable {A : Type u} [CommRing A] {N : ℕ} {X : Scheme.{u}}
 end AlgebraicGeometry.ProjSpace.TwistGradedModuleSections
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.mem_basicOpen Scheme.basicOpen_res Surjective Scheme.preimage_basicOpen Spec Scheme Proj.mem_basicOpen Proj Proj.stalkIso' Proj.basicOpen Proj.basicOpen_mul Scheme.basicOpen_mul IsAffineOpen IsAffineHom Proj.awayToSection Scheme.basicOpen_le ProjectiveSpectrum.Proj.awayToSection_germ ProjSpace.X_mem_one Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.algebraOfHom ProjSpace.pullbackChart ProjSpace.twistObj ProjSpace.twistRes ProjSpace.twistGradedModule"
+p2m_export "AlgebraicGeometry" "Scheme.mem_basicOpen Scheme.basicOpen_res Surjective Scheme.preimage_basicOpen Spec Scheme Proj.mem_basicOpen Proj Proj.basicOpen Proj.basicOpen_mul Scheme.basicOpen_mul IsAffineOpen IsAffineHom Proj.awayToSection Scheme.basicOpen_le"
 namespace ProjSpace
-p2m_export "AlgebraicGeometry.ProjSpace" "π X_mem_one ratio map pullbackChart frameUnit restrictFun TwistCompatible restrictFun_restrictFun restrictFun_irrel restrictFun_refl restrictFun_algebraMap' twistObj twistObj.smul_val twistObj.algebraMap_smul twistRes twist pullbackOverlap pullbackOverlap_eq_inf frameUnit_cocycle frameUnit_self twistObj.add_val twistObj.zero_val twist_res_val twistFam twistGradedModule isAffineOpen_pullbackChart isAffineOpen_pullbackOverlap twistObj.ext"
+p2m_export "AlgebraicGeometry.ProjSpace" "twistObj.ext"
 namespace TwistGradedModuleSections
 p2m_open "AlgebraicGeometry.ProjSpace AlgebraicGeometry"
 
@@ -206,9 +206,9 @@ noncomputable section
 open CategoryTheory Opposite MvPolynomial HomogeneousLocalization TopologicalSpace
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.mem_basicOpen Scheme.basicOpen_res Surjective Scheme.preimage_basicOpen Spec Scheme Proj.mem_basicOpen Proj Proj.stalkIso' Proj.basicOpen Proj.basicOpen_mul Scheme.basicOpen_mul IsAffineOpen IsAffineHom Proj.awayToSection Scheme.basicOpen_le ProjectiveSpectrum.Proj.awayToSection_germ ProjSpace.X_mem_one Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.algebraOfHom ProjSpace.pullbackChart ProjSpace.twistObj ProjSpace.twistRes ProjSpace.twistGradedModule"
+p2m_export "AlgebraicGeometry" "Scheme.mem_basicOpen Scheme.basicOpen_res Surjective Scheme.preimage_basicOpen Spec Scheme Proj.mem_basicOpen Proj Proj.basicOpen Proj.basicOpen_mul Scheme.basicOpen_mul IsAffineOpen IsAffineHom Proj.awayToSection Scheme.basicOpen_le"
 namespace ProjSpace
-p2m_export "AlgebraicGeometry.ProjSpace" "π X_mem_one ratio map pullbackChart frameUnit restrictFun TwistCompatible restrictFun_restrictFun restrictFun_irrel restrictFun_refl restrictFun_algebraMap' twistObj twistObj.smul_val twistObj.algebraMap_smul twistRes twist pullbackOverlap pullbackOverlap_eq_inf frameUnit_cocycle frameUnit_self twistObj.add_val twistObj.zero_val twist_res_val twistFam twistGradedModule isAffineOpen_pullbackChart isAffineOpen_pullbackOverlap twistObj.ext"
+p2m_export "AlgebraicGeometry.ProjSpace" "twistObj.ext"
 namespace TwistGradedModuleSections
 p2m_open "AlgebraicGeometry.ProjSpace AlgebraicGeometry"
 
@@ -220,9 +220,9 @@ variable {A : Type u} [CommRing A] {N : ℕ} {X : Scheme.{u}}
 end AlgebraicGeometry.ProjSpace.TwistGradedModuleSections
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.mem_basicOpen Scheme.basicOpen_res Surjective Scheme.preimage_basicOpen Spec Scheme Proj.mem_basicOpen Proj Proj.stalkIso' Proj.basicOpen Proj.basicOpen_mul Scheme.basicOpen_mul IsAffineOpen IsAffineHom Proj.awayToSection Scheme.basicOpen_le ProjectiveSpectrum.Proj.awayToSection_germ ProjSpace.X_mem_one Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.algebraOfHom ProjSpace.pullbackChart ProjSpace.twistObj ProjSpace.twistRes ProjSpace.twistGradedModule"
+p2m_export "AlgebraicGeometry" "Scheme.mem_basicOpen Scheme.basicOpen_res Surjective Scheme.preimage_basicOpen Spec Scheme Proj.mem_basicOpen Proj Proj.basicOpen Proj.basicOpen_mul Scheme.basicOpen_mul IsAffineOpen IsAffineHom Proj.awayToSection Scheme.basicOpen_le"
 namespace ProjSpace
-p2m_export "AlgebraicGeometry.ProjSpace" "π X_mem_one ratio map pullbackChart frameUnit restrictFun TwistCompatible restrictFun_restrictFun restrictFun_irrel restrictFun_refl restrictFun_algebraMap' twistObj twistObj.smul_val twistObj.algebraMap_smul twistRes twist pullbackOverlap pullbackOverlap_eq_inf frameUnit_cocycle frameUnit_self twistObj.add_val twistObj.zero_val twist_res_val twistFam twistGradedModule isAffineOpen_pullbackChart isAffineOpen_pullbackOverlap twistObj.ext"
+p2m_export "AlgebraicGeometry.ProjSpace" "twistObj.ext"
 namespace TwistGradedModuleSections
 p2m_open "AlgebraicGeometry.ProjSpace AlgebraicGeometry"
 
@@ -234,9 +234,9 @@ variable {A : Type u} [CommRing A] {N : ℕ} {X : Scheme.{u}}
 end AlgebraicGeometry.ProjSpace.TwistGradedModuleSections
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.mem_basicOpen Scheme.basicOpen_res Surjective Scheme.preimage_basicOpen Spec Scheme Proj.mem_basicOpen Proj Proj.stalkIso' Proj.basicOpen Proj.basicOpen_mul Scheme.basicOpen_mul IsAffineOpen IsAffineHom Proj.awayToSection Scheme.basicOpen_le ProjectiveSpectrum.Proj.awayToSection_germ ProjSpace.X_mem_one Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.algebraOfHom ProjSpace.pullbackChart ProjSpace.twistObj ProjSpace.twistRes ProjSpace.twistGradedModule"
+p2m_export "AlgebraicGeometry" "Scheme.mem_basicOpen Scheme.basicOpen_res Surjective Scheme.preimage_basicOpen Spec Scheme Proj.mem_basicOpen Proj Proj.basicOpen Proj.basicOpen_mul Scheme.basicOpen_mul IsAffineOpen IsAffineHom Proj.awayToSection Scheme.basicOpen_le"
 namespace ProjSpace
-p2m_export "AlgebraicGeometry.ProjSpace" "π X_mem_one ratio map pullbackChart frameUnit restrictFun TwistCompatible restrictFun_restrictFun restrictFun_irrel restrictFun_refl restrictFun_algebraMap' twistObj twistObj.smul_val twistObj.algebraMap_smul twistRes twist pullbackOverlap pullbackOverlap_eq_inf frameUnit_cocycle frameUnit_self twistObj.add_val twistObj.zero_val twist_res_val twistFam twistGradedModule isAffineOpen_pullbackChart isAffineOpen_pullbackOverlap twistObj.ext"
+p2m_export "AlgebraicGeometry.ProjSpace" "twistObj.ext"
 namespace TwistGradedModuleSections
 p2m_open "AlgebraicGeometry.ProjSpace AlgebraicGeometry"
 
@@ -265,9 +265,9 @@ noncomputable section
 open CategoryTheory Opposite MvPolynomial HomogeneousLocalization TopologicalSpace
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.mem_basicOpen Scheme.basicOpen_res Surjective Scheme.preimage_basicOpen Spec Scheme Proj.mem_basicOpen Proj Proj.stalkIso' Proj.basicOpen Proj.basicOpen_mul Scheme.basicOpen_mul IsAffineOpen IsAffineHom Proj.awayToSection Scheme.basicOpen_le ProjectiveSpectrum.Proj.awayToSection_germ ProjSpace.X_mem_one Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.algebraOfHom ProjSpace.pullbackChart ProjSpace.twistObj ProjSpace.twistRes ProjSpace.twistGradedModule"
+p2m_export "AlgebraicGeometry" "Scheme.mem_basicOpen Scheme.basicOpen_res Surjective Scheme.preimage_basicOpen Spec Scheme Proj.mem_basicOpen Proj Proj.basicOpen Proj.basicOpen_mul Scheme.basicOpen_mul IsAffineOpen IsAffineHom Proj.awayToSection Scheme.basicOpen_le"
 namespace ProjSpace
-p2m_export "AlgebraicGeometry.ProjSpace" "π X_mem_one ratio map pullbackChart frameUnit restrictFun TwistCompatible restrictFun_restrictFun restrictFun_irrel restrictFun_refl restrictFun_algebraMap' twistObj twistObj.smul_val twistObj.algebraMap_smul twistRes twist pullbackOverlap pullbackOverlap_eq_inf frameUnit_cocycle frameUnit_self twistObj.add_val twistObj.zero_val twist_res_val twistFam twistGradedModule isAffineOpen_pullbackChart isAffineOpen_pullbackOverlap twistObj.ext"
+p2m_export "AlgebraicGeometry.ProjSpace" "twistObj.ext"
 namespace TwistGradedModuleSections
 p2m_open "AlgebraicGeometry.ProjSpace AlgebraicGeometry"
 
@@ -338,9 +338,9 @@ end Nat
 end AlgebraicGeometry.ProjSpace.TwistGradedModuleSections
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.mem_basicOpen Scheme.basicOpen_res Surjective Scheme.preimage_basicOpen Spec Scheme Proj.mem_basicOpen Proj Proj.stalkIso' Proj.basicOpen Proj.basicOpen_mul Scheme.basicOpen_mul IsAffineOpen IsAffineHom Proj.awayToSection Scheme.basicOpen_le ProjectiveSpectrum.Proj.awayToSection_germ ProjSpace.X_mem_one Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.algebraOfHom ProjSpace.pullbackChart ProjSpace.twistObj ProjSpace.twistRes ProjSpace.twistGradedModule"
+p2m_export "AlgebraicGeometry" "Scheme.mem_basicOpen Scheme.basicOpen_res Surjective Scheme.preimage_basicOpen Spec Scheme Proj.mem_basicOpen Proj Proj.basicOpen Proj.basicOpen_mul Scheme.basicOpen_mul IsAffineOpen IsAffineHom Proj.awayToSection Scheme.basicOpen_le"
 namespace ProjSpace
-p2m_export "AlgebraicGeometry.ProjSpace" "π X_mem_one ratio map pullbackChart frameUnit restrictFun TwistCompatible restrictFun_restrictFun restrictFun_irrel restrictFun_refl restrictFun_algebraMap' twistObj twistObj.smul_val twistObj.algebraMap_smul twistRes twist pullbackOverlap pullbackOverlap_eq_inf frameUnit_cocycle frameUnit_self twistObj.add_val twistObj.zero_val twist_res_val twistFam twistGradedModule isAffineOpen_pullbackChart isAffineOpen_pullbackOverlap twistObj.ext"
+p2m_export "AlgebraicGeometry.ProjSpace" "twistObj.ext"
 namespace TwistGradedModuleSections
 p2m_open "AlgebraicGeometry.ProjSpace AlgebraicGeometry"
 
@@ -421,9 +421,9 @@ end AlgebraicGeometry.ProjSpace.TwistGradedModuleSections
 end
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.mem_basicOpen Scheme.basicOpen_res Surjective Scheme.preimage_basicOpen Spec Scheme Proj.mem_basicOpen Proj Proj.stalkIso' Proj.basicOpen Proj.basicOpen_mul Scheme.basicOpen_mul IsAffineOpen IsAffineHom Proj.awayToSection Scheme.basicOpen_le ProjectiveSpectrum.Proj.awayToSection_germ ProjSpace.X_mem_one Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.algebraOfHom ProjSpace.pullbackChart ProjSpace.twistObj ProjSpace.twistRes ProjSpace.twistGradedModule"
+p2m_export "AlgebraicGeometry" "Scheme.mem_basicOpen Scheme.basicOpen_res Surjective Scheme.preimage_basicOpen Spec Scheme Proj.mem_basicOpen Proj Proj.basicOpen Proj.basicOpen_mul Scheme.basicOpen_mul IsAffineOpen IsAffineHom Proj.awayToSection Scheme.basicOpen_le"
 namespace ProjSpace
-p2m_export "AlgebraicGeometry.ProjSpace" "π X_mem_one ratio map pullbackChart frameUnit restrictFun TwistCompatible restrictFun_restrictFun restrictFun_irrel restrictFun_refl restrictFun_algebraMap' twistObj twistObj.smul_val twistObj.algebraMap_smul twistRes twist pullbackOverlap pullbackOverlap_eq_inf frameUnit_cocycle frameUnit_self twistObj.add_val twistObj.zero_val twist_res_val twistFam twistGradedModule isAffineOpen_pullbackChart isAffineOpen_pullbackOverlap twistObj.ext"
+p2m_export "AlgebraicGeometry.ProjSpace" "twistObj.ext"
 p2m_open "AlgebraicGeometry.ProjSpace AlgebraicGeometry"
 
 attribute [local instance] MvPolynomial.gradedAlgebra
@@ -495,7 +495,7 @@ open CategoryTheory Opposite MvPolynomial HomogeneousLocalization TopologicalSpa
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "IsFinite Spec Scheme Proj IsAffineHom ProjSpace.stdCoverPullback ProjSpace.π OModulePresheaf OModulePresheaf.d_apply ProjSpace.pullbackChart ProjSpace.restrictFun ProjSpace.restrictFun_restrictFun ProjSpace.restrictFun_refl ProjSpace.twistObj ProjSpace.twistRes ProjSpace.twist ProjSpace.twistGradedModule ProjSpace.twistObj.ext ProjSpace.exists_sec_shift_twistGradedModule_equiv ProjSpace.exists_isFG_hom_injective_saturated_twistGradedModule"
 namespace ProjSpace
-p2m_export "AlgebraicGeometry.ProjSpace" "stdCoverPullback π map pullbackChart restrictFun restrictFun_restrictFun restrictFun_refl twistObj twistRes twistRes_val twist twistGradedModule twistObj.ext exists_sec_shift_twistGradedModule_equiv exists_isFG_hom_injective_saturated_twistGradedModule"
+p2m_export "AlgebraicGeometry.ProjSpace" "map twistRes_val twistObj.ext"
 namespace Pack
 p2m_open "AlgebraicGeometry.ProjSpace AlgebraicGeometry"
 
@@ -617,9 +617,9 @@ noncomputable section
 open CategoryTheory Opposite MvPolynomial HomogeneousLocalization TopologicalSpace
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "IsFinite Spec Scheme Proj IsAffineHom ProjSpace.stdCoverPullback ProjSpace.π OModulePresheaf OModulePresheaf.d_apply ProjSpace.pullbackChart ProjSpace.restrictFun ProjSpace.restrictFun_restrictFun ProjSpace.restrictFun_refl ProjSpace.twistObj ProjSpace.twistRes ProjSpace.twist ProjSpace.twistGradedModule ProjSpace.twistObj.ext ProjSpace.exists_sec_shift_twistGradedModule_equiv ProjSpace.exists_isFG_hom_injective_saturated_twistGradedModule"
+p2m_export "AlgebraicGeometry" "IsFinite Spec Scheme Proj IsAffineHom ProjSpace.twistObj.ext"
 namespace ProjSpace
-p2m_export "AlgebraicGeometry.ProjSpace" "stdCoverPullback π map pullbackChart restrictFun restrictFun_restrictFun restrictFun_refl twistObj twistRes twistRes_val twist twistGradedModule twistObj.ext exists_sec_shift_twistGradedModule_equiv exists_isFG_hom_injective_saturated_twistGradedModule"
+p2m_export "AlgebraicGeometry.ProjSpace" "twistObj.ext"
 namespace TV
 p2m_open "AlgebraicGeometry.ProjSpace AlgebraicGeometry"
 

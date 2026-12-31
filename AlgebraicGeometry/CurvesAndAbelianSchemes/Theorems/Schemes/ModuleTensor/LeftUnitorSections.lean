@@ -14,9 +14,8 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme Scheme.Modules Scheme.Modules.tensorSections"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "ringCatSheaf Γ Modules Opens PresheafOfModules Modules.sheafify Modules.tensorSections"
+p2m_export "AlgebraicGeometry.Scheme" "ringCatSheaf Γ Modules Opens PresheafOfModules Modules.sheafify"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "sheafify tensorSections"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 namespace UnitorSections

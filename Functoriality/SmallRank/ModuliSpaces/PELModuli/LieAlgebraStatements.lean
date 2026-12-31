@@ -32,7 +32,7 @@ open scoped Matrix TensorProduct
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS Coc Hasse IsOrderLinearHom FinitePlace₂ IsTangentBaseChange evalAt spm)
+export _root_.UnitaryShimuraModels (Coc IsOrderLinearHom IsTangentBaseChange evalAt spm)
 open AbS
 variable {k : Type} [Field k] [NumberField k] {D : Dat k}
 structure HodgeBundleFrameData₂ {i : Lev D} {R : Type} [CommRing R] {s₀ : 𝓞 k →+* R} (S : Sh i s₀) (ω : Coc S.X) : Type 1 where

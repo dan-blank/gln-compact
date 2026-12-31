@@ -69,7 +69,7 @@ end GalRing
 namespace WeierstrassCurve
 p2m_export "WeierstrassCurve" "Affine map_map map mk map_id Affine.Point baseChange"
 namespace Affine
-p2m_export "WeierstrassCurve.Affine" "CoordinateRing.XYIdeal CoordinateRing Point.baseChange map baseChange CoordinateRing.YClass FunctionField Point CoordinateRing.mk Point.map CoordinateRing.XClass baseChange_polynomial Point.map_some polynomial exists_transEquiv_weilFun_eq weilFun weilPairing0 transEquiv_weilFun genericX genericY genericPoint pointHom_mk Point.xc_map Point.yCoord_map transEquiv transEquiv_algebraMap weilFun_ne_zero exists_map_weilFun_eq_mul_weilFun_smul Point.algEquiv_smul_def"
+p2m_export "WeierstrassCurve.Affine" "CoordinateRing Point.baseChange map baseChange FunctionField Point CoordinateRing.mk Point.map baseChange_polynomial Point.map_some polynomial exists_transEquiv_weilFun_eq weilFun weilPairing0 transEquiv_weilFun genericX genericY genericPoint pointHom_mk Point.xc_map Point.yCoord_map transEquiv transEquiv_algebraMap weilFun_ne_zero exists_map_weilFun_eq_mul_weilFun_smul Point.algEquiv_smul_def"
 p2m_open "WeierstrassCurve.Affine WeierstrassCurve"
 
 section GalA
@@ -178,7 +178,7 @@ end WeierstrassCurve.Affine
 p2m_reactivate "FermatProofs.S_WeierstrassCurve_Affine_weilPairing0_galois.WeierstrassCurve FermatProofs.S_WeierstrassCurve_Affine_weilPairing0_galois.WeierstrassCurve.Affine"
 p2m_reactivate "FermatProofs.S_WeierstrassCurve_Affine_weilPairing0_galois.WeierstrassCurve"
 
-namespace WeierstrassCurve p2m_export "WeierstrassCurve" "Affine map_map map mk map_id Affine.Point baseChange" namespace Affine p2m_export "WeierstrassCurve.Affine" "CoordinateRing.XYIdeal CoordinateRing Point.baseChange map baseChange CoordinateRing.YClass FunctionField Point CoordinateRing.mk Point.map CoordinateRing.XClass baseChange_polynomial Point.map_some polynomial exists_transEquiv_weilFun_eq weilFun weilPairing0 transEquiv_weilFun genericX genericY genericPoint pointHom_mk Point.xc_map Point.yCoord_map transEquiv transEquiv_algebraMap weilFun_ne_zero exists_map_weilFun_eq_mul_weilFun_smul Point.algEquiv_smul_def" namespace Point p2m_export "WeierstrassCurve.Affine.Point" "map_id baseChange map_map map map_some mk xc yc xc_map yCoord_map algEquiv_smul_def" end WeierstrassCurve.Affine.Point
+namespace WeierstrassCurve p2m_export "WeierstrassCurve" "Affine map_map map mk map_id Affine.Point baseChange" namespace Affine p2m_export "WeierstrassCurve.Affine" "CoordinateRing Point.baseChange map baseChange FunctionField Point CoordinateRing.mk Point.map baseChange_polynomial Point.map_some polynomial" namespace Point p2m_export "WeierstrassCurve.Affine.Point" "map_id baseChange map_map map map_some mk xc yc" end Point end Affine end WeierstrassCurve
 p2m_open_scoped "WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point" in
 
 theorem WeierstrassCurve.Affine.Point.smul_zsmul_comm {F K : Type*} [Field F] [Field K] [Algebra F K]

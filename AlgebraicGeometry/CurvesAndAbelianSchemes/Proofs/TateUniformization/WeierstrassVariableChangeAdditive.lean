@@ -6,7 +6,7 @@ namespace FermatProofs.S_WeierstrassCurve_Affine_Point_vcInvFun_add
 namespace WeierstrassCurve
 p2m_export "WeierstrassCurve" "Affine a₃ a₁ map variableChange_a₃ a₄ a₂ variableChange_a₂ toAffine Affine.Point variableChange_a₁ variableChange_a₄ VariableChange Affine.Point.vcInvFun"
 namespace Affine
-p2m_export "WeierstrassCurve.Affine" "Equation negY slope_of_X_ne slope map Point.some Nonsingular negAddY slope_of_Y_ne Point addX addY Y_eq_of_X_eq variableChangeX variableChangeY Point.vcInvFun"
+p2m_export "WeierstrassCurve.Affine" "Equation negY slope_of_X_ne slope map Point.some Nonsingular negAddY slope_of_Y_ne Point addX addY Y_eq_of_X_eq variableChangeX variableChangeY"
 p2m_open "WeierstrassCurve.Affine WeierstrassCurve"
 
 variable {K : Type*} [Field K]
@@ -137,7 +137,7 @@ theorem addY_variableChange (x₁' x₂' y₁' L : K) :
 end Formulas
 
 namespace Point
-p2m_export "WeierstrassCurve.Affine.Point" "add_of_Y_eq some add_some map vcFun vcInvFun vcFun_zero vcFun_leftInverse vcFun_rightInverse"
+p2m_export "WeierstrassCurve.Affine.Point" "add_of_Y_eq some add_some map vcFun vcFun_zero vcFun_leftInverse vcFun_rightInverse"
 p2m_open "WeierstrassCurve.Affine.Point"
 
 variable {C : VariableChange K} {W : WeierstrassCurve.Affine K}

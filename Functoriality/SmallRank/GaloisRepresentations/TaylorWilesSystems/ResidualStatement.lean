@@ -32,11 +32,11 @@ namespace LR.Aut
 export _root_.AutomorphyLifting.LR.Aut (OccursAtLevel)
 end LR.Aut
 namespace LR
-export _root_.AutomorphyLifting.LR (Aut cong congruence_of_formsFreeBaseChange₂ interpolationModPower_of_heckeOperatorsExtend)
+export _root_.AutomorphyLifting.LR (Aut cong)
 export _root_.TameTaylorWilesSystems (Adm HasSameResidualTraces AlgebraicForms₃ Fv Gd Iso Pl Small cap uniformiserDiagonal₂ hk rc)
 end LR
 namespace LR.T
-export _root_.AutomorphyLifting.LR.T (Cong InterpolationModPower)
+export _root_.AutomorphyLifting.LR.T (Cong)
 end LR.T
 namespace LR.CgE
 export _root_.AutomorphyLifting.LR.CongruenceIsotypicEigenvalues (S_le_Iso' eig)
@@ -45,18 +45,16 @@ namespace LR.CgN
 export _root_.AutomorphyLifting.LR.CongruenceReductionIso (red_iso scale)
 end LR.CgN
 namespace LR.CgJ
-export _root_.AutomorphyLifting.LR.CongruenceBaseChange (span_residue_basis_eq_forms)
 end LR.CgJ
 namespace LR.CgO
-export _root_.AutomorphyLifting.LR.CongruenceEigenvectors (exists_iwahori_hecke_eigenvector u_ne)
-export _root_.TameTaylorWilesSystems.CommonEigenvector₂ (uniformiserDiagonal_zero)
+export _root_.AutomorphyLifting.LR.CongruenceEigenvectors (u_ne)
 end LR.CgO
 namespace LR.CgR
 export _root_.AutomorphyLifting.LR.CongruencePoint (point)
 end LR.CgR
 namespace LR.CgU.IC
-export _root_.AutomorphyLifting.LR.CgU.IC (A C colMatrix_mul_rowMatrix_eq_idempotent D D0 GoodFrobeniusInverses₂ E F J K L MM InterpolatedHeckeMatrix interpolatedHeckeMatrix_mulVec_eq_trace_smul O P PointPiece RootOfUnityCoordinatePiece heckeMatrix_mulVec_eq_trace_smul₂ Pd localisedLatticePiece_congr top_le_biSup_localisedPiece_of_top_le InterpolationPoints R RC SR baseChangedForms_eq baseChangedForms_rootOfUnity_eq_span baseChangedForms_rootOfUnity_eq T SpecialisedHeckeEnd TVg TVg_eq_trace_smul_of_mem_pointPiece TVg_apply_jM Tm Tm_mulVec_eq_trace_smul U SpecialisationSpace₂ a aA aO residue_eigenvalue_eq_trace_frobenius adm admissible_singleton_map_character apos augLocal cyclicAugmentationRingHom augmentation_eigenvalue_eq b bM basis_ex bs twistedFormsBasis_baseChange_spec c casesOn cg_piece cl close close_σ cm dd deq e eC eQ eQ_tmul e_adj e_idem heckeOperator_eq_trace_smul_rootOfUnity evZ eval_one_eq_augmentation₂ ev_max fct fd fin fin_ex formsFiniteBaseChange gr_ex grp h1 hDn hL hO hac hact hb hbc hc hcK hcl hcomm hdvd hk exists_continuous_trace_operator_extension hmext hmono hprim hq hq1 hw hz1 instFinitePt instFiniteSubtypeQlLMemSubringOEEMM instFreeSubtypeQlLMemSubringOEEMM invR irr iso jM jM_injective interpolationMap_single jQ_jM_injective jQ_jM_surjective l exists_matrix_localisation_eq_map_range exists_tameLogarithm₂ lift loc locBC lr main map_operatorMatrix heckeOperator_basis_mem_span map_mem_baseChangedForms mem_max mk specialisationScalarMul specialisationScalarMul_eq_smul_of_mem_pointPiece specialisationScalarMul_jM nf noConfusion npos occ occurs_of_Pd_ne_bot ov ovr piece_scalar pow_small prim_ex rec recOn reg repOn_universalCoefficients repOn_map_universalCoefficients root_eq sF mem_sF_and_top_le_iSup_Pc single_mem tA tame_χA top_le tr_range tr_σ tt tt_eig tt_lin tw t₀ w x x_piece Γ Δ γ γ_add γ_one γ_onto ζ0 ζk ζk_inj ζk_zero ι ρb σ τ τA χA χA_w χZ χZ_close χZ_one χZ_w ϖf ϖf_spec 𝒜)
-export _root_.TameTaylorWilesSystems.CgU.IC (frob_gal inj_of_basis not_apart_self residueMap_eq_residue)
+export _root_.AutomorphyLifting.LR.CgU.IC (A C D D0 E F J K L O P Pd R RC SR T Tm U a aO adm apos b bM basis_ex bs c casesOn cl close cm dd deq e eC eQ e_adj e_idem fct fd fin grp h1 hL hO hac hb hbc hc hk hmext hq hq1 hw irr iso jM l lift loc locBC lr main mem_max mk nf noConfusion occ ov ovr pow_small rec recOn reg root_eq sF single_mem tA tt tw t₀ w x Γ Δ γ ζ0 ι ρb σ τ τA χA 𝒜)
+export _root_.TameTaylorWilesSystems.CgU.IC (frob_gal not_apart_self)
 end LR.CgU.IC
 namespace LR.CgU
 export _root_.AutomorphyLifting.LR.CgU (IC)
@@ -71,15 +69,13 @@ end LR.EhC
 namespace LR.EhD
 export _root_.AutomorphyLifting.LR.HeckeStableSubspaces (T_stab U_comm U_stab inv_Q lift_eig rep_Q)
 export _root_.TameTaylorWilesSystems (Adm HasSameResidualTraces Fv Gd Iso Pl cap uniformiserDiagonal₂ hk)
-export _root_.TameTaylorWilesSystems.HeckeStability (anti_first)
 end LR.EhD
 namespace LR.EhE
 export _root_.AutomorphyLifting.LR.EigenvalueComparison (beta_eq)
 export _root_.TameTaylorWilesSystems (Adm HasSameResidualTraces Fv Iso Pl rc)
-export _root_.TameTaylorWilesSystems.TriangularCharpoly (charpoly_conj_gl)
 end LR.EhE
 namespace LR.EhG
-export _root_.AutomorphyLifting.LR.LevelFormsLifting (S_fd residual_forms_le_iwahori_invariants S_lift spherical_hecke_comm_residual spherical_hecke_mem_residual_forms iwahori_hecke_mem_residual_forms inv_K rep_K)
+export _root_.AutomorphyLifting.LR.LevelFormsLifting (S_fd S_lift inv_K rep_K)
 export _root_.TameTaylorWilesSystems (Adm Fv Gd Iso Pl hk)
 end LR.EhG
 namespace LR.EhH
@@ -87,9 +83,8 @@ export _root_.AutomorphyLifting.LR.IwahoriLevelTypes (core)
 export _root_.TameTaylorWilesSystems (Adm HasSameResidualTraces Fv Gd Iso Pl hk rc)
 end LR.EhH
 namespace LR.Q4
-export _root_.AutomorphyLifting.LR.FixedVectorLifting (lift_fix ps_gen)
+export _root_.AutomorphyLifting.LR.FixedVectorLifting (ps_gen)
 export _root_.TameTaylorWilesSystems (Adm Fv Iso Pl hk rc)
-export _root_.TameTaylorWilesSystems.ResidualLifting (admissible_update_iwahori)
 end LR.Q4
 namespace LR.ResidualHeckeModules
 export _root_.TameTaylorWilesSystems (Adm HasSameResidualTraces AlgebraicForms₃ Fv Gd Iso Pl Small cap hk rc)
@@ -98,8 +93,6 @@ export _root_.RankTwoModularityLifting.LR.BaseLevelHeckeModules (GalQ galQ)
 end LR.ResidualHeckeModules
 namespace LR.ResidualHeckeModules.Ctx
 end LR.ResidualHeckeModules.Ctx
-namespace LR.ResidualHeckeModules.ResidualTaylorWilesLevelData
-end LR.ResidualHeckeModules.ResidualTaylorWilesLevelData
 namespace LR.ResidualHeckeModules.ResidualTaylorWilesLattices
 export _root_.TameTaylorWilesSystems.TaylorWilesLevels (io lift mat mat_spec pow_small trace_generic_conj)
 export _root_.TameTaylorWilesSystems.TaylorWilesLevels.CharacterDecomposition₂ (chr prim)
@@ -1053,22 +1046,6 @@ end
 section
 open scoped Matrix Classical NumberField Pointwise
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
-namespace LR.EhH
-open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.ResidualEigenvalues
-noncomputable section
-open _root_.TameTaylorWilesSystems.SphericalAtGoodPlaces hiding S_le_Iso' eig
-open _root_.TameTaylorWilesSystems.FormsBaseChangeConditions hiding span_residue_basis_eq_algebraicForms
-open _root_.TameTaylorWilesSystems.ReductionIsomorphism hiding red_iso scale
-open _root_.TameTaylorWilesSystems.CommonEigenvector₂ hiding exists_common_eigenvector₃ u_ne
-open _root_.TameTaylorWilesSystems.CongruenceKernel hiding int_eig
-open _root_.TameTaylorWilesSystems.HeckeStability hiding T_stab U_comm U_stab inv_Q lift_eig rep_Q
-open _root_.TameTaylorWilesSystems.TriangularCharpoly hiding beta_eq
-open _root_.TameTaylorWilesSystems.ResidualOperators₂ hiding S_fd residualForms_le_iwahoriFixed S_lift sphericalHecke_comm_residualForms sphericalHecke_mem_residualForms iwahoriHecke_mem_residualForms inv_K rep_K
-open _root_.TameTaylorWilesSystems.IwahoriCharacters _root_.AutomorphyLifting.E.LR.CgE _root_.TameTaylorWilesSystems.CgF _root_.TameTaylorWilesSystems.IntegralTwistedLevel _root_.TameTaylorWilesSystems.ReducedTraces _root_.TameTaylorWilesSystems.IntegralEigenvalues₂ _root_.AutomorphyLifting.E.LR.CgJ _root_.TameTaylorWilesSystems.HeckeOperatorCongruence _root_.AutomorphyLifting.E.LR.CgN _root_.AutomorphyLifting.E.LR.CgO _root_.AutomorphyLifting.E.LR.EhC _root_.AutomorphyLifting.E.LR.EhD _root_.AutomorphyLifting.E.LR.EhE _root_.TameTaylorWilesSystems.OneDimHeckeRatio _root_.AutomorphyLifting.E.LR.EhG
-variable {l : ℕ} [Fact l.Prime] {E : Cf l} {F L : Fld} [NumberField L] {T : Finset (Ideal Zb)} {a : ℕ}
-  {Γ : Type} [Group Γ] {U Δ : Subgroup Γ} (D : Fac F L T a Γ U) {ι : Type} [Fintype ι] [DecidableEq ι]
-end
-end LR.EhH
 namespace LR.ResidualHeckeModules
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
 open scoped Matrix Classical NumberField Pointwise

@@ -5,115 +5,98 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.HomologyCharacter.Closed
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.HomologyCharacter.ClosedSurfaceGroups.AbelConverse.TwistedInvariants
 
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0
-export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0 (ClassesOfPoint Ctx Mod Pt Step)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0.Base
-export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.Base (F x β)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0.Base
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0.Cap
-export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.Cap (F x β)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0.Cap
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0.Ctx
-export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.Ctx (P)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0.Ctx
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0.Mod
-export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.Mod (B C IsFull IsModPowerKernel R T V ab d e h δ)
+export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.Mod (IsModPowerKernel)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0.Mod
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0.Pt
-export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.Pt (HasClosedBlockPointAt C Cl E G Level P Reps T c eta β)
+export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.Pt (Level Reps eta)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0.Pt
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0.Step
-export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.Step (Fine Par k ι πC φ φ_norm)
+export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.Step (Fine Par ι πC φ_norm)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0.Step
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0.Sym
-export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.Sym (hq q σ φ)
+export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.Sym (hq)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0.Sym
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0.Tr
-export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.Tr (a y γ)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0.Tr
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.Up.L0
-export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0 (ClassesOfPoint Ctx MarkedGroupDataExist Mod Pt Step)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.Up.L0
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.Up.L0.Ctx
-export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0.Ctx (F x β)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.Up.L0.Ctx
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.Up.L0.Mod
-export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0.Mod (B IsFull IsModPowerKernel R T V ab b d e h)
+export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0.Mod (IsModPowerKernel)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.Up.L0.Mod
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.Up.L0.Pt
-export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0.Pt (HasMarkedBlockPointAt RepresentsMarkedClass E G Level P Reps T c eta β)
+export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0.Pt (Level Reps eta)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.Up.L0.Pt
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.Up.L0.Step
-export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0.Step (Fine Par k ι πC φ φ_norm)
+export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0.Step (Fine Par ι πC φ_norm)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.Up.L0.Step
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.Up.L0.Sym
-export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0.Sym (hq q σ φ)
+export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0.Sym (hq)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.Up.L0.Sym
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.Up.L0.Tr
-export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0.Tr (a y γ)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.Up.L0.Tr
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.L0
-export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (ClassesOfPoint Ctx Mod Pt Step)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.L0
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.L0.Ctx
-export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Ctx (P)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.L0.Ctx
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.L0.Mod
-export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod (B C IsFull IsModPowerKernel R T V ab d e h δ)
+export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod (IsModPowerKernel)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.L0.Mod
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.L0.Pt
-export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Pt (BlockHasPointAt C Cl E G Level P Reps T c eta β)
+export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Pt (BlockHasPointAt Level Reps eta)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.L0.Pt
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.L0.Step
-export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Step (Fine Par k ι πC φ φ_norm)
+export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Step (Fine Par ι πC φ_norm)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.L0.Step
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.L0.Sym
-export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Sym (hq q σ φ)
+export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Sym (hq)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.L0.Sym
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.L0.Tr
-export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Tr (a y γ)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.L0.Tr
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.Up.L0
-export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.Up.L0 (ClassesOfPoint Ctx MarkedGroupDataExist₂ Mod Pt Step)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.Up.L0
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.Up.L0.Ctx
-export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.Up.L0.Ctx (F x β)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.Up.L0.Ctx
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.Up.L0.Mod
-export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.Up.L0.Mod (B IsFull IsModPowerKernel R T V ab b d e h)
+export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.Up.L0.Mod (IsModPowerKernel)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.Up.L0.Mod
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.Up.L0.Pt
-export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.Up.L0.Pt (MarkedBlockHasPointAt RepresentsMarkedClass₂ E G Level P Reps T c eta β)
+export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.Up.L0.Pt (Level Reps eta)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.Up.L0.Pt
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.Up.L0.Step
-export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.Up.L0.Step (Fine Par k ι πC φ φ_norm)
+export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.Up.L0.Step (Fine Par ι πC φ_norm)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.Up.L0.Step
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.Up.L0.Sym
-export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.Up.L0.Sym (hq q σ φ)
+export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.Up.L0.Sym (hq)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.Up.L0.Sym
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.Up.L0.Tr
-export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.Up.L0.Tr (a y γ)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.Up.L0.Tr
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.L0
-export _root_.AbsoluteGrothendieck.L0 (Eqv EtaExistsUnique)
-export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (ClassesOfPoint Ctx Mod Pt Step)
-export _root_.AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 (LevelEtaRankOne)
-export _root_.AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.L0 (BasicObjectsExist₂)
+export _root_.AbsoluteGrothendieck.L0 (Eqv)
+export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (Step)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.L0
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.L0.ClassesOfPoint
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.L0.ClassesOfPoint
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.L0.Ctx
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.L0.Ctx
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.L0.GF
-export _root_.AbsoluteGrothendieck.L0.GaussField₂ (CC De)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.L0.GF
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.L0.Mod
-export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod (B IsFull IsModPowerKernel R T V ab d e h)
+export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod (IsFull IsModPowerKernel R ab)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.L0.Mod
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.L0.Pt
-export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Pt (BlockHasPointAt Cl E G Level P Reps T c eta β)
+export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Pt (BlockHasPointAt Cl Level P Reps c eta β)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.L0.Pt
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.L0.Pt.T
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.L0.Pt.T
@@ -121,10 +104,10 @@ namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheo
 export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Step (Fine Par k ι πC φ φ_norm)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.L0.Step
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.L0.Sym
-export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Sym (hq q σ φ)
+export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Sym (hq φ)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.L0.Sym
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.L0.Tr
-export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Tr (a y γ)
+export _root_.AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Tr (γ)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.L0.Tr
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.W71.Fn.fn_Set
 export _root_.AbsoluteGrothendieck.W71.Fn.fn_Set (hL)
@@ -145,28 +128,19 @@ namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheo
 export _root_.AbsoluteGrothendieck.ConstantClassPlane (g1 g2)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.ConstantClassPlane
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.ConstantClassPlane.AbelRelationPartD
-export _root_.AbsoluteGrothendieck.ConstantClassPlane.PB (De F a2 Γ β γ)
+export _root_.AbsoluteGrothendieck.ConstantClassPlane.PB (a2 Γ β γ)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.ConstantClassPlane.AbelRelationPartD
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.ConstantClassPlane.AbelRelationPartE
-export _root_.AbsoluteGrothendieck.ConstantClassPlane.PlaneClassData (T d x δ)
+export _root_.AbsoluteGrothendieck.ConstantClassPlane.PlaneClassData (δ)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.ConstantClassPlane.AbelRelationPartE
-namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.TransportRankOne.Cofinality₂.AbelRelationPartF
-export _root_.AbsoluteGrothendieck.TransportRankOne.Cof.cf_H (x y z)
-end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.TransportRankOne.Cofinality₂.AbelRelationPartF
-namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.TransportRankOne.Sg.AbelRelationPartG
-export _root_.AbsoluteGrothendieck.TransportRankOne.EigensectionSubspace.holomorphicClosureProperties₂ (C X)
-end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.TransportRankOne.Sg.AbelRelationPartG
-namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.TransportRankOne.Sg.AbelRelationPartH
-export _root_.AbsoluteGrothendieck.TransportRankOne.EigensectionSubspace.torsionValueProperties (C X)
-end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.TransportRankOne.Sg.AbelRelationPartH
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.PointsSpecialisationsForms.InG
-export _root_.AbsoluteGrothendieck.PointsSpecialisationsForms.GaussFieldCocycleHypotheses (d eta)
+export _root_.AbsoluteGrothendieck.PointsSpecialisationsForms.GaussFieldCocycleHypotheses (eta)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.PointsSpecialisationsForms.InG
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers.LA
 export _root_.AbsoluteGrothendieck.CrossedProductTowers.LA (Reps)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers.LA
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers.Pre0
-export _root_.AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceTowers.CrossedProductTowers.Pre0 (E M Par a x)
+export _root_.AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceTowers.CrossedProductTowers.Pre0 (Par)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers.Pre0
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers.Pre0.M
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers.Pre0.M
@@ -174,36 +148,23 @@ namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheo
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers.Pre0.a
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers.Pre0.x
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers.Pre0.x
-namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.GaussPointClasses₄.AbelRelationPartK
-end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.GaussPointClasses₄.AbelRelationPartK
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.W80
-export _root_.AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W80 (ClosedFormWeightSeparation I_Cut CommutingEndomorphismKillsPoint IsPairGroupAction)
+export _root_.AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W80 (IsPairGroupAction)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.W80
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.W80.I
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.W80.I
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.W80.Ps.ps_D
-export _root_.AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W80.Ps.ps_D (a y)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.W80.Ps.ps_D
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.W80.V
 export _root_.AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W80.V (visible_point_class_comparison vc_P vc_near)
 export _root_.AbsoluteGrothendieck.W80.V (vc_frm_le)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.W80.V
-namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.LevelTower.AbelRelationPartL
-end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.LevelTower.AbelRelationPartL
 
 
 section
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.W80.V
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.L0 Filter Topology AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.W72 AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.W72.Eta AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.W80.I
-noncomputable section
-variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {M M' : Mod X} {z : Pt M} {z' : Pt M'}
-
-variable (s : Step z z') {q : X.F → (M'.B →ₗ[ℤ_[p]] M'.B)}
-  (hq : ∀ v ∈ M.V, ∀ w ∈ M'.V, q v (M'.ab w) = M'.ab (v * w * v⁻¹))
-include s hq
-
-end
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.W80.V
 end
 
@@ -211,13 +172,6 @@ section
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.W80.V
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.L0 Filter Topology AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.W72 AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.W72.Eta AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.W80.I
-noncomputable section
-variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {M M' : Mod X} {z : Pt M} {z' : Pt M'}
-
-variable {s : Step z z'} {Γ : Subgroup (X.F × RingAut z'.G.CC)} {mp : Γ →* Equiv.Perm z'.G.CC}
-  {q : X.F → (M'.B →ₗ[ℤ_[p]] M'.B)}
-
-end
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.W80.V
 end
 

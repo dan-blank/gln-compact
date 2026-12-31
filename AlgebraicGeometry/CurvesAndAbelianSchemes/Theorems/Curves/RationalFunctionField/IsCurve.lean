@@ -14,7 +14,7 @@ open IsDedekindDomain WithZero IsLocalRing
 open scoped Polynomial
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "IsCurveOver Place Place.deg Divisor Divisor.degree Divisor.degree_single Divisor.degZero Divisor.principal HasPrincipalDivisors Pic Place.ofHeightOneSpectrum Place.mem_maximalIdeal_iff_adicValuation_lt_one Place.isEquiv_adicValuation_ofHeightOneSpectrum Place.ord_ofHeightOneSpectrum_ne_zero_iff"
+p2m_export "AlgebraicCurve" "IsCurveOver Place Place.deg Divisor Divisor.degree Divisor.degree_single Divisor.principal HasPrincipalDivisors Pic Place.ofHeightOneSpectrum Place.mem_maximalIdeal_iff_adicValuation_lt_one Place.isEquiv_adicValuation_ofHeightOneSpectrum Place.ord_ofHeightOneSpectrum_ne_zero_iff"
 p2m_open "AlgebraicCurve"
 
 namespace RationalFunctionField
@@ -175,7 +175,6 @@ open IsDedekindDomain WithZero IsLocalRing
 open scoped Polynomial
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "IsCurveOver Place Place.deg Divisor Divisor.degree Divisor.degree_single Divisor.degZero Divisor.principal HasPrincipalDivisors Pic Place.ofHeightOneSpectrum Place.mem_maximalIdeal_iff_adicValuation_lt_one Place.isEquiv_adicValuation_ofHeightOneSpectrum Place.ord_ofHeightOneSpectrum_ne_zero_iff"
 p2m_open "AlgebraicCurve"
 
 theorem le_exp_neg_one_of_lt_one {x : ℤᵐ⁰} (hx : x < 1) : x ≤ exp (-1 : ℤ) := by
@@ -187,7 +186,7 @@ theorem le_exp_neg_one_of_lt_one {x : ℤᵐ⁰} (hx : x < 1) : x ≤ exp (-1 : 
     omega
 
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext coe_algebraMap ResidueField deg FiniteResidue adicValuation adicValuation_coe_eq_one_iff adicValuation_coe_irreducible ord ord_zero ord_mul exists_unit_mul_zpow ofHeightOneSpectrum FiniteResidue.finite toValuationSubring mem_maximalIdeal_iff_adicValuation_lt_one isEquiv_adicValuation_ofHeightOneSpectrum ord_ofHeightOneSpectrum_ne_zero_iff"
+p2m_export "AlgebraicCurve.Place" "ext coe_algebraMap ResidueField FiniteResidue adicValuation adicValuation_coe_eq_one_iff adicValuation_coe_irreducible ord ord_zero ord_mul exists_unit_mul_zpow FiniteResidue.finite toValuationSubring"
 p2m_open "AlgebraicCurve.Place"
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
@@ -246,7 +245,6 @@ p2m_export "AlgebraicCurve.Place" "ord_eq_neg_log_of_valuationSubring_eq"
 end Place
 
 namespace RationalFunctionField
-p2m_export "AlgebraicCurve.RationalFunctionField" "placeInfty placeInfty_ne_ofHeightOneSpectrum eq_ofHeightOneSpectrum_or_eq_placeInfty heightOneSpectrumOfIrreducible heightOneSpectrumOfIrreducible_asIdeal exists_irreducible_span finitePlace finitePlace_def deg_ofHeightOneSpectrum deg_finitePlace"
 p2m_open "AlgebraicCurve.RationalFunctionField"
 
 variable {K : Type*} [Field K]
@@ -442,11 +440,10 @@ open IsDedekindDomain WithZero IsLocalRing
 open scoped Polynomial
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "IsCurveOver Place Place.deg Divisor Divisor.degree Divisor.degree_single Divisor.degZero Divisor.principal HasPrincipalDivisors Pic Place.ofHeightOneSpectrum Place.mem_maximalIdeal_iff_adicValuation_lt_one Place.isEquiv_adicValuation_ofHeightOneSpectrum Place.ord_ofHeightOneSpectrum_ne_zero_iff"
 p2m_open "AlgebraicCurve"
 
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext coe_algebraMap ResidueField deg FiniteResidue adicValuation adicValuation_coe_eq_one_iff adicValuation_coe_irreducible ord ord_zero ord_mul exists_unit_mul_zpow ofHeightOneSpectrum FiniteResidue.finite toValuationSubring mem_maximalIdeal_iff_adicValuation_lt_one isEquiv_adicValuation_ofHeightOneSpectrum ord_ofHeightOneSpectrum_ne_zero_iff"
+p2m_export "AlgebraicCurve.Place" "FiniteResidue.finite toValuationSubring"
 p2m_open "AlgebraicCurve.Place"
 
 section DegPos
@@ -464,7 +461,6 @@ end Place
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_isCurveOver_ratFunc.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_isCurveOver_ratFunc.AlgebraicCurve"
 
 namespace RationalFunctionField
-p2m_export "AlgebraicCurve.RationalFunctionField" "placeInfty placeInfty_ne_ofHeightOneSpectrum eq_ofHeightOneSpectrum_or_eq_placeInfty heightOneSpectrumOfIrreducible heightOneSpectrumOfIrreducible_asIdeal exists_irreducible_span finitePlace finitePlace_def deg_ofHeightOneSpectrum deg_finitePlace"
 p2m_open "AlgebraicCurve.RationalFunctionField"
 
 variable (K : Type*) [Field K]
@@ -499,7 +495,6 @@ section Kaehler
 open Polynomial TensorProduct Module
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "IsCurveOver Place Place.deg Divisor Divisor.degree Divisor.degree_single Divisor.degZero Divisor.principal HasPrincipalDivisors Pic Place.ofHeightOneSpectrum Place.mem_maximalIdeal_iff_adicValuation_lt_one Place.isEquiv_adicValuation_ofHeightOneSpectrum Place.ord_ofHeightOneSpectrum_ne_zero_iff"
 p2m_open "AlgebraicCurve"
 
 variable (K : Type*) [Field K]

@@ -4,7 +4,7 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.LevelComparison.Towers.M
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceLevels.Towers.Existence
 
 namespace AbsoluteGrothendieck.ClosedGroupLevels.Tw
-export _root_.AbsoluteGrothendieck.LevelTreeComparison.Tw (tw_Tr tw_key tw_tr2)
+export _root_.AbsoluteGrothendieck.LevelTreeComparison.Tw (tw_Tr)
 end AbsoluteGrothendieck.ClosedGroupLevels.Tw
 
 namespace AbsoluteGrothendieck.ClosedGroupLevels.Tw

@@ -12,9 +12,9 @@ p2m_open "CategoryTheory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Sche
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "morphismRestrict_ι Scheme.Modules.pullback Scheme Scheme.Modules Scheme.Modules.IsLocallyFreeOfRank"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.pullback Modules.pullbackCongr Modules Opens Modules.pullbackComp Modules.IsLocallyFreeOfRank"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.pullback Modules.pullbackCongr Modules Opens Modules.pullbackComp"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "pullback pullbackCongr pullbackComp IsLocallyFreeOfRank"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "pullback pullbackCongr pullbackComp"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 scoped instance opensMap_final_of_hom {X Y : Scheme.{u}} (f : X ⟶ Y) :

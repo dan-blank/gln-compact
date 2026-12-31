@@ -16,7 +16,7 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Modules.pullback Scheme.Hom Spec Scheme Scheme.Hom.preimage_mono IsSeparated isAffineOpen_top isAffineHom_diagonal_iff Scheme.Modules.pullbackPushforwardAdjunction IsAffineOpen Scheme.Modules IsAffineHom OModulePresheaf OModulePresheaf.res_res OModulePresheaf.d_apply Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.specMap OModulePresheaf.ofModules Scheme.Modules.exists_linearEquiv_sections_baseChange_of_locallyTrivial"
 namespace OModulePresheaf
-p2m_export "AlgebraicGeometry.OModulePresheaf" "res_res cochain d d_apply unit res res_refl obj res_comp ofModules"
+p2m_export "AlgebraicGeometry.OModulePresheaf" "cochain d unit res res_refl obj res_comp"
 namespace CechBaseChange
 p2m_open "AlgebraicGeometry.OModulePresheaf AlgebraicGeometry"
 

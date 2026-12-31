@@ -4,12 +4,12 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceLevels.Stab
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceLevels.StabiliserFields.StabiliserImage
 
 namespace AbsoluteGrothendieck.ClosedGroupLevels.Fd
-export _root_.AbsoluteGrothendieck.LevelTreeComparison.Fd (fd_A fd_B fd_C LocallyConstantCharacterModP fd_D fd_E1 fd_E2 fd_In fd_L fd_L_main fd_Mv_inv fd_Mv_mul)
-export _root_.AbsoluteGrothendieck.LevelTreeComparison.Fd (fd_Proj fd_Proj_main IsHomUnramifiedOutside fd_card_free fd_card_q fd_cnt fd_cyc fd_desc fd_fin fd_full fd_kill fd_l_stab)
-export _root_.AbsoluteGrothendieck.LevelTreeComparison.Fd (exists_open_normal_prime_pow_index_killed exists_place_comap_eq_of_valuationSubring eq_one_of_coprime_pow_eq_one_of_proP exists_fixedField_riemannHurwitz fd_split)
+export _root_.AbsoluteGrothendieck.LevelTreeComparison.Fd (fd_D fd_E1 fd_In fd_L_main)
+export _root_.AbsoluteGrothendieck.LevelTreeComparison.Fd (fd_fin)
+export _root_.AbsoluteGrothendieck.LevelTreeComparison.Fd (eq_one_of_coprime_pow_eq_one_of_proP fd_split)
 end AbsoluteGrothendieck.ClosedGroupLevels.Fd
 namespace AbsoluteGrothendieck.ClosedGroupLevels.Fd.fd_In
-export _root_.AbsoluteGrothendieck.LevelTreeComparison.Fd.fd_In (card free gen grp mk rank rhi)
+export _root_.AbsoluteGrothendieck.LevelTreeComparison.Fd.fd_In (card free gen mk rank)
 end AbsoluteGrothendieck.ClosedGroupLevels.Fd.fd_In
 
 namespace AbsoluteGrothendieck.ClosedGroupLevels.Fd

@@ -13,9 +13,9 @@ p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Modules.hom_ext Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Scheme Scheme.Modules Scheme.Modules.baseChangeHom Scheme.Modules.unit_app_comp_pullbackComp_inv"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.hom_ext Hom mk Modules.Hom.comp_app Modules.Hom Hom.comp_app Modules Opens Modules.baseChangeHom Modules.unit_app_comp_pullbackComp_inv"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.hom_ext Hom mk Modules.Hom.comp_app Modules.Hom Hom.comp_app Modules Opens"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "hom_ext pushforwardCongr pushforward pushforwardComp pullback presheaf Hom.comp_app pushforwardId Hom pullbackPushforwardAdjunction pullbackComp baseChangeHom unit_app_app_comp_baseChangeHom_app unit_app_comp_pullbackComp_inv"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "hom_ext pushforwardCongr pushforward pushforwardComp pullback presheaf Hom.comp_app pushforwardId Hom pullbackPushforwardAdjunction pullbackComp unit_app_app_comp_baseChangeHom_app"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 theorem map_eqToHom_comp_app {Y : Scheme.{u}} {M N : Y.Modules} (φ : M ⟶ N) {U V : Y.Opens}

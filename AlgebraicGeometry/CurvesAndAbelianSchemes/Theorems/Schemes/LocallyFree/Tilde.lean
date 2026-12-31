@@ -51,7 +51,7 @@ noncomputable def tildeIsoFreeOfFinrankEq {S : CommRingCat.{u}} [Nontrivial S] (
       (((Module.finBasisOfFinrankEq S N hn).reindex Equiv.ulift.{u, 0}.symm).repr.toModuleIso) ≪≫
     tildeFinsupp (ULift.{u} (Fin n))
 
-namespace Scheme p2m_export "AlgebraicGeometry.Scheme" "Modules.pullback basicOpen Modules.pullbackCongr Modules.pullbackId Modules Opens Modules.pullbackComp Modules.IsLocallyFreeOfRank" namespace Modules p2m_export "AlgebraicGeometry.Scheme.Modules" "pullback pullbackCongr pullbackId pullbackComp IsLocallyFreeOfRank" end Scheme.Modules
+namespace Scheme p2m_export "AlgebraicGeometry.Scheme" "Modules.pullback basicOpen Modules.pullbackCongr Modules.pullbackId Modules Opens Modules.pullbackComp" namespace Modules p2m_export "AlgebraicGeometry.Scheme.Modules" "pullback pullbackCongr pullbackId pullbackComp" end Modules end Scheme
 p2m_open_scoped "AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.Modules" in
 
 theorem Scheme.Modules.opensMap_final'' {X Y : Scheme.{u}} (f : X ⟶ Y) :

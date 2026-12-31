@@ -15,9 +15,9 @@ p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec.map_comp Scheme.Modules.Hom.app_smul Scheme.Modules.pullback Scheme.Hom Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Spec Spec.map Scheme.ΓSpecIso_inv_naturality Scheme Scheme.Modules.Hom.id_app Scheme.Modules.Hom.app Scheme.Hom.comp_appTop Scheme.Modules Scheme.Hom.app_eq_appLE Scheme.Modules.conjugateEquiv_pullbackComp_inv Scheme.Modules.pullbackComp Scheme.ΓSpecIso Scheme.Modules.pullbackLocalSection Scheme.Modules.pullbackLocalSection_app"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.Hom.app_smul Modules.pullback Hom.id_app Hom Γ Modules.Hom.comp_app Hom.app Modules.Hom ΓSpecIso_inv_naturality Modules.Hom.id_app Modules.Hom.app Hom.comp_appTop Hom.comp_app Modules Opens Hom.app_eq_appLE Modules.conjugateEquiv_pullbackComp_inv Modules.pullbackComp ΓSpecIso Modules.pullbackLocalSection Modules.pullbackLocalSection_app"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.Hom.app_smul Modules.pullback Hom.id_app Hom Γ Modules.Hom.comp_app Hom.app Modules.Hom ΓSpecIso_inv_naturality Modules.Hom.id_app Modules.Hom.app Hom.comp_appTop Hom.comp_app Modules Opens Hom.app_eq_appLE Modules.conjugateEquiv_pullbackComp_inv Modules.pullbackComp ΓSpecIso"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "Hom.app_smul pushforwardComp pullback Hom.comp_app Hom pushforward_map_app Hom.id_app Hom.app pullbackPushforwardAdjunction conjugateEquiv_pullbackComp_inv map_smul pullbackComp pullbackLocalSection pullbackLocalSection_def pullbackLocalSection_smul pullbackLocalSection_app"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "Hom.app_smul pushforwardComp pullback Hom.comp_app Hom Hom.id_app Hom.app pullbackPushforwardAdjunction conjugateEquiv_pullbackComp_inv map_smul pullbackComp pullbackLocalSection_def pullbackLocalSection_smul"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 theorem pullbackComp_inv_app_app_pullbackLocalSection {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)

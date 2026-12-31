@@ -83,7 +83,7 @@ open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR.HeckeModuleSystems
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems (Adm AlgebraicForms₃ Fv Gd Pl)
+export _root_.TameTaylorWilesSystems (AlgebraicForms₃)
 noncomputable section
 namespace Ctx
 open _root_.TameTaylorWilesSystems.TaylorWilesLevels.Ctx
@@ -117,7 +117,6 @@ open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR.HeckeModuleSystems
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems (Adm AlgebraicForms₃ Fv Gd Pl)
 export _root_.TameTaylorWilesSystems.TaylorWilesLevels (io mat)
 noncomputable section
 namespace Ctx
@@ -210,7 +209,6 @@ open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR.HeckeModuleSystems
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems (AlgebraicForms₃)
 noncomputable section
 namespace Ctx
 open _root_.TameTaylorWilesSystems.TaylorWilesLevels.Ctx
@@ -368,7 +366,6 @@ open scoped Matrix Classical NumberField TensorProduct
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR.HeckeModuleSystems
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems.TaylorWilesLevels (io)
 noncomputable section
 namespace Ctx
 open _root_.TameTaylorWilesSystems.TaylorWilesLevels.Ctx
@@ -407,7 +404,6 @@ open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR.HeckeModuleSystems
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems (HasSameResidualTraces Gd Pl)
 noncomputable section
 namespace Ctx
 open _root_.TameTaylorWilesSystems.TaylorWilesLevels.Ctx
@@ -440,8 +436,7 @@ open scoped Matrix Classical NumberField TensorProduct
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR.HeckeModuleSystems
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems (AlgebraicForms₃)
-export _root_.TameTaylorWilesSystems.TaylorWilesLevels (io mat_spec)
+export _root_.TameTaylorWilesSystems.TaylorWilesLevels (mat_spec)
 noncomputable section
 namespace Ctx
 open _root_.TameTaylorWilesSystems.TaylorWilesLevels.Ctx
@@ -501,8 +496,6 @@ open scoped Matrix Classical NumberField TensorProduct
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR.HeckeModuleSystems
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems (HasSameResidualTraces)
-export _root_.TameTaylorWilesSystems.TaylorWilesLevels (io)
 noncomputable section
 namespace Ctx
 open _root_.TameTaylorWilesSystems.TaylorWilesLevels.Ctx
@@ -569,7 +562,7 @@ open scoped Matrix Classical NumberField TensorProduct
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR.HeckeModuleSystems
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems.TaylorWilesLevels (io trace_generic_conj)
+export _root_.TameTaylorWilesSystems.TaylorWilesLevels (trace_generic_conj)
 noncomputable section
 namespace Ctx
 open _root_.TameTaylorWilesSystems.TaylorWilesLevels.Ctx
@@ -622,7 +615,6 @@ open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR.HeckeModuleSystems
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems (HasSameResidualTraces Gd)
 noncomputable section
 def BaseLevelRankPos₅ (c : Ctx) : Prop := 0 < c.dd
 def M0Base (c : Ctx) : Prop := ∀ k x, PolarisedDeformation.GPt c.F c.L c.T c.ρb (Fin.elim0 : Fin 0 → Ideal Zb) ((c.M0 k).r x)
@@ -638,7 +630,6 @@ open scoped Matrix Classical NumberField Pointwise
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR.HeckeModuleSystems
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems (Fv Gd Pl rc)
 export _root_.TameTaylorWilesSystems.TaylorWilesLevels (blk)
 noncomputable section
 structure AutomorphicTaylorWilesLevelData (c : Ctx) : Type where
@@ -723,8 +714,6 @@ open scoped Matrix Classical NumberField Pointwise
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR.HeckeModuleSystems
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems (AlgebraicForms₃ rc)
-export _root_.TameTaylorWilesSystems.TaylorWilesLevels (mat)
 noncomputable section
 namespace AutomorphicTaylorWilesLevelData
 open _root_.TameTaylorWilesSystems.TaylorWilesLevels.TaylorWilesLevelData₃
@@ -775,8 +764,6 @@ open scoped Matrix Classical NumberField Pointwise
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR.HeckeModuleSystems
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems.TaylorWilesLevels (io)
-export _root_.TameTaylorWilesSystems (rc)
 noncomputable section
 namespace AutomorphicTaylorWilesLevelData
 open _root_.TameTaylorWilesSystems.TaylorWilesLevels.TaylorWilesLevelData₃
@@ -817,7 +804,6 @@ open scoped Matrix Classical NumberField Pointwise
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR.HeckeModuleSystems
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems (Adm HasSameResidualTraces Fv Gd Pl rc)
 noncomputable section
 def EigHyp : Prop := ∀ (l a : ℕ) [Fact l.Prime] (E : Cf l) (F L : Fld) [NumberField L] (T : Finset (Ideal Zb))
   (ρb : Rep a (kl l)) (Γ : Type) [Group Γ] (U Δ : Subgroup Γ) (D : Fac F L T a Γ U) (ι : Type) [Fintype ι]

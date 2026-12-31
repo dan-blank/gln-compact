@@ -58,7 +58,7 @@ end Valuation
 namespace WeierstrassCurve
 p2m_export "WeierstrassCurve" "Affine a₃ a₁ map mk a₄ a₂ a₆ Affine.FunctionField Affine.Point baseChange Affine.FunctionField.exists_valuation_eq_exp_natDegree_norm Affine.FunctionField.eq_valuationSubring_of_X_not_mem"
 namespace Affine
-p2m_export "WeierstrassCurve.Affine" "negY slope_of_X_ne CoordinateRing.XYIdeal CoordinateRing.XClass_ne_zero CoordinateRing Point.baseChange CoordinateRing.smul map baseChange CoordinateRing.YClass Point.some nonsingular_iff' Nonsingular FunctionField Point CoordinateRing.mk addX CoordinateRing.XClass CoordinateRing.basis Point.add_of_X_ne equation_iff Point.map_some CoordinateRing.YClass_ne_zero Point.xCoord_some genericX genericY genericPoint transEquiv transEquiv_genericX placeOf valuation_algebraMap_le_one FunctionField.exists_valuation_eq_exp_natDegree_norm FunctionField.eq_valuationSubring_of_X_not_mem"
+p2m_export "WeierstrassCurve.Affine" "negY slope_of_X_ne CoordinateRing.XYIdeal CoordinateRing.XClass_ne_zero CoordinateRing Point.baseChange CoordinateRing.smul map baseChange CoordinateRing.YClass Point.some nonsingular_iff' Nonsingular FunctionField Point CoordinateRing.mk addX CoordinateRing.XClass CoordinateRing.basis Point.add_of_X_ne equation_iff Point.map_some CoordinateRing.YClass_ne_zero Point.xCoord_some genericX genericY genericPoint transEquiv transEquiv_genericX placeOf valuation_algebraMap_le_one"
 p2m_open "WeierstrassCurve.Affine WeierstrassCurve"
 
 namespace CoordinateRing

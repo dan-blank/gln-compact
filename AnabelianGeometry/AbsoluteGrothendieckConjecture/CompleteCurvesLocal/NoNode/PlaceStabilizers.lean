@@ -15,8 +15,6 @@ export _root_.AbsoluteGrothendieck.CrossedProductTowers.OM (neg_one_le_ordw_sum_
 export _root_.AbsoluteGrothendieck.CrossedProductTowers.OM (zc_injective_weightOneForms)
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.E3
-export _root_.AbsoluteGrothendieck.CrossedProductTowers.E3 (e3_chi_mul e3_chi_one e3_coord e3_fixed_tr e3_gl homogenizeRatios homogenizeRatios_eval homogenizeRatios_hom e3_pow_mem ratFunc_ringHom_ext_const_X)
-export _root_.AbsoluteGrothendieck.CrossedProductTowers.E3 (e3_smul_chi e3_smul_mul galois_smul_mul_padicComplex e3_smul_one)
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.E3
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.ClosedSurfaceGroupTowers
 export _root_.AbsoluteGrothendieck.CrossedProductTowers.LogarithmicDerivatives (om)

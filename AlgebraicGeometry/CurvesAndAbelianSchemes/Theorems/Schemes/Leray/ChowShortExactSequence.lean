@@ -23,7 +23,6 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec Scheme OModulePresheaf.coker OModulePresheaf.imCokerSES OModulePresheaf.Hom OModulePresheaf OModulePresheaf.IsCoherent"
 namespace OModulePresheaf
-p2m_export "AlgebraicGeometry.OModulePresheaf" "coker imCokerSES Hom IsCoherent"
 namespace G4T
 p2m_open "AlgebraicGeometry.OModulePresheaf AlgebraicGeometry"
 
@@ -77,7 +76,7 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec Scheme OModulePresheaf.coker OModulePresheaf.Hom OModulePresheaf OModulePresheaf.IsQuasicoherent"
 namespace OModulePresheaf
-p2m_export "AlgebraicGeometry.OModulePresheaf" "coker Hom IsQuasicoherent res res_smul mk"
+p2m_export "AlgebraicGeometry.OModulePresheaf" "res res_smul mk"
 namespace G4T
 p2m_open "AlgebraicGeometry.OModulePresheaf AlgebraicGeometry"
 
@@ -148,7 +147,7 @@ p2m_open "CategoryTheory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_OMod
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Hom.map_appLE map_injective_of_isIntegral IsProper Scheme.Hom isPullback_morphismRestrict Spec IsIntegral Scheme image_morphismRestrict_preimage Scheme.Opens Scheme.Hom.appLE_map Scheme.Opens.ι_image_top morphismRestrict_app' Scheme.ΓSpecIso ProjSpace.stdCoverPullback ChowDatumProj OModulePresheaf OModulePresheaf.unit OModulePresheaf.Leray.relHPresheaf OModulePresheaf.SES"
 namespace OModulePresheaf
-p2m_export "AlgebraicGeometry.OModulePresheaf" "IsCoherent IsQuasicoherent SupportedIn unit res module obj Leray.relHPresheaf Hom SES zero coker imCokerSES isCoherent_coker isQuasicoherent_coker"
+p2m_export "AlgebraicGeometry.OModulePresheaf" "IsCoherent IsQuasicoherent SupportedIn res module obj Hom zero coker imCokerSES isCoherent_coker isQuasicoherent_coker"
 p2m_open "AlgebraicGeometry.OModulePresheaf AlgebraicGeometry"
 
 section General
@@ -209,7 +208,7 @@ theorem isQuasicoherent_unit : (unit π).IsQuasicoherent := by
 end General
 
 namespace Leray
-p2m_export "AlgebraicGeometry.OModulePresheaf.Leray" "pullOpen relHPresheaf exists_hom_relHPresheaf_zero isCoherent_relHPresheaf_chow isQuasicoherent_relHPresheaf_chow"
+p2m_export "AlgebraicGeometry.OModulePresheaf.Leray" "pullOpen exists_hom_relHPresheaf_zero isCoherent_relHPresheaf_chow isQuasicoherent_relHPresheaf_chow"
 p2m_open "AlgebraicGeometry.OModulePresheaf.Leray"
 
 section UnitToPullOpen

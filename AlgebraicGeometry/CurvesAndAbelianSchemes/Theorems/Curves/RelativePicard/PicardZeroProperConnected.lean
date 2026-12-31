@@ -469,7 +469,6 @@ p2m_export "CoherentBaseChange.TwoTermComplex" "isClosed_le_fibreH0"
 end CoherentBaseChange.TwoTermComplex
 
 namespace CoherentBaseChange
-p2m_export "CoherentBaseChange" "FibreH0Family TwoTermComplex"
 namespace FibreH0Family
 p2m_export "CoherentBaseChange.FibreH0Family" "G hglue h0"
 p2m_open "CoherentBaseChange.FibreH0Family CoherentBaseChange"
@@ -1530,7 +1529,7 @@ namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "SmoothOfRelativeDimension.smooth SmoothOfRelativeDimension geometrically_iff_of_isClosedUnderIsomorphisms GeometricallyConnected.comp Scheme Smooth UniversallyOpen IsSeparated GeometricallyConnected geometrically RelEffCartierDiv.IsUniversal RelEffCartierDiv fibrePowOver fibrePowOver.toBase RelEffCartierDiv.IsUniversal.exists_sumMap GeometricallyConnected.of_comp_of_surjective"
 p2m_open "AlgebraicGeometry"
 
-namespace GeometricallyConnected p2m_export "AlgebraicGeometry.GeometricallyConnected" "comp of_comp_of_surjective" end GeometricallyConnected
+namespace GeometricallyConnected p2m_export "AlgebraicGeometry.GeometricallyConnected" "comp" end GeometricallyConnected
 p2m_open_scoped "AlgebraicGeometry.GeometricallyConnected" in
 
 theorem GeometricallyConnected.id (X : Scheme.{u}) : GeometricallyConnected (𝟙 X) := by

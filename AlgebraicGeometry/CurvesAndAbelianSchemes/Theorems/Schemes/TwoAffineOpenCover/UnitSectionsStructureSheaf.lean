@@ -15,7 +15,7 @@ p2m_open "CategoryTheory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Sche
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec Scheme Scheme.TwoAffineOpenCover"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "ringCatSheaf mk Modules Cover TwoAffineOpenCover"
+p2m_export "AlgebraicGeometry.Scheme" "ringCatSheaf mk Modules Cover"
 namespace TwoAffineOpenCover
 p2m_export "AlgebraicGeometry.Scheme.TwoAffineOpenCover" "sectionsOf cover structureSheafSections mk"
 p2m_open "AlgebraicGeometry.Scheme.TwoAffineOpenCover AlgebraicGeometry.Scheme AlgebraicGeometry"

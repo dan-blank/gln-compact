@@ -19,7 +19,7 @@ universe u
 namespace TwoChartCech
 p2m_export "TwoChartCech" "Mumford.dK Mumford.ι0 Mumford.ι1 Mumford.comm kerMapBaseChange"
 namespace Mumford
-p2m_export "TwoChartCech.Mumford" "rank lift surjective_coprod K0 dK ι0 ι1 comm"
+p2m_export "TwoChartCech.Mumford" "rank lift surjective_coprod K0"
 p2m_open "TwoChartCech.Mumford TwoChartCech"
 
 variable {R : Type u} [CommRing R]

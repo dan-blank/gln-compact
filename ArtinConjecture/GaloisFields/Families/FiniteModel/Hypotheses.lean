@@ -3,5 +3,5 @@ import ArtinConjecture.GaloisFields.Statements.FiniteModel.UniformLevel
 import ArtinConjecture.GaloisFields.Statements.FreeQuotients.RetractData
 set_option autoImplicit false
 namespace ArtinGaloisProofs.ChainEndomorphismSymmetrisation
-export ArtinGalois.Fam.FiniteModelHeckeGalois (operator_isChainMap opX HasHeckeGaloisOperators OpUnifS OpenIS NaturalFiniteModelGalois)
+export ArtinGalois.Fam.FiniteModelHeckeGalois (operator_isChainMap opX HasHeckeGaloisOperators OpUnifS OpenIS)
 end ArtinGaloisProofs.ChainEndomorphismSymmetrisation

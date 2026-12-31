@@ -6,7 +6,7 @@ namespace FermatProofs.S_AlgebraicCurve_mem_adeleSpace_iff_mem_repartitions
 set_option autoImplicit false
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "Place Divisor HasPrincipalDivisors HasPrincipalDivisors.exists_divisor repartitions mem_repartitions_of_forall_le_exp repartitionsOf principalRepartitions mem_principalRepartitions_iff adeleBdd diagonalHom adeleSpace adeleBdd_le_adeleSpace globalSub mem_adeleSpace_iff"
+p2m_export "AlgebraicCurve" "Place Divisor HasPrincipalDivisors HasPrincipalDivisors.exists_divisor repartitions mem_repartitions_of_forall_le_exp repartitionsOf principalRepartitions mem_principalRepartitions_iff adeleBdd adeleSpace adeleBdd_le_adeleSpace mem_adeleSpace_iff"
 p2m_open "AlgebraicCurve"
 
 open WithZero

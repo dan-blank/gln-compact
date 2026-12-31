@@ -18,9 +18,9 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme Scheme.Modules Scheme.Modules.tensorSections"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "ringCatSheaf Γ Modules Opens PresheafOfModules Modules.sheafify Modules.tensorSections"
+p2m_export "AlgebraicGeometry.Scheme" "ringCatSheaf Γ Modules Opens PresheafOfModules Modules.sheafify"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "tensor sheafify tensorSections"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "tensor"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 namespace UnitorSections
@@ -124,9 +124,9 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme Scheme.Modules Scheme.Modules.sheafify Scheme.Modules.tensorSections"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "ringCatSheaf Γ Modules Opens PresheafOfModules Modules.sheafify Modules.tensorSections"
+p2m_export "AlgebraicGeometry.Scheme" "ringCatSheaf Γ Modules Opens PresheafOfModules"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "tensor sheafify tensorIsoSheafify tensorSections"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "tensor"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 namespace SheafifyMu
@@ -248,9 +248,9 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Modules.Hom Scheme Scheme.Modules.Hom.app Scheme.Modules Scheme.Modules.tensorSections"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "ringCatSheaf Hom Γ Hom.app Modules.Hom Modules.Hom.app Modules Opens PresheafOfModules Modules.sheafify Modules.tensorSections"
+p2m_export "AlgebraicGeometry.Scheme" "ringCatSheaf Hom Γ Hom.app Modules.Hom Modules.Hom.app Modules Opens PresheafOfModules Modules.sheafify"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "presheaf Hom Hom.app sheafify tensorSections sheafify_mu_app_tensorSections_monoidalV2 tensorHom_app_tensorSections_monoidalV2"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "presheaf Hom Hom.app sheafify_mu_app_tensorSections_monoidalV2 tensorHom_app_tensorSections_monoidalV2"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 namespace AssocSections

@@ -17,7 +17,7 @@ p2m_export "AlgebraicCurve" "IsCurveOver IsCurveOver.finrank_kaehler"
 p2m_open "AlgebraicCurve"
 
 namespace IsCurveOver
-p2m_export "AlgebraicCurve.IsCurveOver" "finrank_kaehler instNontrivialKaehler"
+p2m_export "AlgebraicCurve.IsCurveOver" "instNontrivialKaehler"
 p2m_open "AlgebraicCurve.IsCurveOver"
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
@@ -49,7 +49,7 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_IsCurveOver_exists_separating_tran
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-namespace IsCurveOver p2m_export "AlgebraicCurve.IsCurveOver" "finrank_kaehler instNontrivialKaehler" end IsCurveOver
+namespace IsCurveOver end IsCurveOver
 p2m_open_scoped "AlgebraicCurve.IsCurveOver" in
 
 theorem IsCurveOver.trdeg_eq_one [PerfectField K] [IsCurveOver K F]
@@ -68,7 +68,6 @@ p2m_open "KaehlerDifferential IntermediateField TensorProduct Algebra.TensorProd
 open scoped IntermediateField.algebraAdjoinAdjoin
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "IsCurveOver IsCurveOver.finrank_kaehler"
 p2m_open "AlgebraicCurve"
 
 universe u₁ u₂
@@ -135,7 +134,6 @@ theorem finrank_kaehler_eq_card_of_separating' {s : Finset F}
   exact finrank_kaehler_eq_card_of_separating hs
 
 namespace IsCurveOver
-p2m_export "AlgebraicCurve.IsCurveOver" "finrank_kaehler instNontrivialKaehler"
 p2m_open "AlgebraicCurve.IsCurveOver"
 
 theorem trdeg_le_one [PerfectField K] [Algebra.EssFiniteType K F] [IsCurveOver K F] :
@@ -165,7 +163,6 @@ set_option autoImplicit false
 p2m_open "IntermediateField Algebra TensorProduct.Algebra Algebra.TensorProduct.Algebra"
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "IsCurveOver IsCurveOver.finrank_kaehler"
 p2m_open "AlgebraicCurve"
 
 universe u₁ u₂
@@ -173,7 +170,6 @@ universe u₁ u₂
 variable {K : Type u₁} {F : Type u₂} [Field K] [Field F] [Algebra K F]
 
 namespace IsCurveOver
-p2m_export "AlgebraicCurve.IsCurveOver" "finrank_kaehler instNontrivialKaehler"
 p2m_open "AlgebraicCurve.IsCurveOver"
 
 theorem exists_separating_transcendental₅ [PerfectField K] [Algebra.EssFiniteType K F]

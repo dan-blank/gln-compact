@@ -15,9 +15,9 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Modules.pullback Scheme.Hom Scheme.Modules.Hom Scheme.Hom.image_preimage_eq_opensRange_inf Scheme Scheme.Modules.restrictFunctor RingedSpace.isUnit_of_isUnit_germ Scheme.Modules.Hom.isIso_iff_isIso_app Scheme.Modules Scheme.Opens Scheme.Opens.opensRange_ι RingedSpace Scheme.Modules.IsInvertible Scheme.Modules.pullbackUnitIso"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.Hom.app_smul forget ringCatSheaf Modules.pullback Hom.id_app Hom Γ Hom.app Modules.Hom Hom.image_preimage_eq_opensRange_inf Modules.mapPresheaf_app Modules.restrictFunctor toLocallyRingedSpace restrictFunctor Hom.comp_app Modules.Hom.isIso_iff_isIso_app Modules Opens homOfLE_ι grothendieckTopology Opens.opensRange_ι restrict Modules.IsInvertible Modules.pullbackUnitIso"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.Hom.app_smul forget ringCatSheaf Modules.pullback Hom.id_app Hom Γ Hom.app Modules.Hom Hom.image_preimage_eq_opensRange_inf Modules.mapPresheaf_app Modules.restrictFunctor toLocallyRingedSpace restrictFunctor Hom.comp_app Modules.Hom.isIso_iff_isIso_app Modules Opens homOfLE_ι grothendieckTopology Opens.opensRange_ι restrict"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "Hom.app_smul pullback presheaf Hom.comp_app Hom restrictFunctorCongr mapPresheaf_app restrictFunctor Hom.id_app Hom.app restrictFunctorIsoPullback restrict_map isSheaf Hom.isIso_iff_isIso_app restrictFunctorComp restrict IsInvertible pullbackUnitIso"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "Hom.app_smul pullback presheaf Hom.comp_app Hom restrictFunctorCongr mapPresheaf_app restrictFunctor Hom.id_app Hom.app restrictFunctorIsoPullback restrict_map isSheaf Hom.isIso_iff_isIso_app restrictFunctorComp restrict"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 variable {X : Scheme.{u}}
@@ -34,11 +34,11 @@ def restrictTrivializationOfLE {L : X.Modules} {U W : X.Opens} (h : W ≤ U)
 end AlgebraicGeometry.Scheme.Modules
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.Modules.pullback Scheme.Hom Scheme.Modules.Hom Scheme.Hom.image_preimage_eq_opensRange_inf Scheme Scheme.Modules.restrictFunctor RingedSpace.isUnit_of_isUnit_germ Scheme.Modules.Hom.isIso_iff_isIso_app Scheme.Modules Scheme.Opens Scheme.Opens.opensRange_ι RingedSpace Scheme.Modules.IsInvertible Scheme.Modules.pullbackUnitIso"
+p2m_export "AlgebraicGeometry" "Scheme.Modules.pullback Scheme.Hom Scheme.Modules.Hom Scheme.Hom.image_preimage_eq_opensRange_inf Scheme Scheme.Modules.restrictFunctor RingedSpace.isUnit_of_isUnit_germ Scheme.Modules.Hom.isIso_iff_isIso_app Scheme.Modules Scheme.Opens Scheme.Opens.opensRange_ι RingedSpace"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.Hom.app_smul forget ringCatSheaf Modules.pullback Hom.id_app Hom Γ Hom.app Modules.Hom Hom.image_preimage_eq_opensRange_inf Modules.mapPresheaf_app Modules.restrictFunctor toLocallyRingedSpace restrictFunctor Hom.comp_app Modules.Hom.isIso_iff_isIso_app Modules Opens homOfLE_ι grothendieckTopology Opens.opensRange_ι restrict Modules.IsInvertible Modules.pullbackUnitIso"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.Hom.app_smul forget ringCatSheaf Modules.pullback Hom.id_app Hom Γ Hom.app Modules.Hom Hom.image_preimage_eq_opensRange_inf Modules.mapPresheaf_app Modules.restrictFunctor toLocallyRingedSpace restrictFunctor Hom.comp_app Modules.Hom.isIso_iff_isIso_app Modules Opens homOfLE_ι grothendieckTopology Opens.opensRange_ι restrict"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "Hom.app_smul pullback presheaf Hom.comp_app Hom restrictFunctorCongr mapPresheaf_app restrictFunctor Hom.id_app Hom.app restrictFunctorIsoPullback restrict_map isSheaf Hom.isIso_iff_isIso_app restrictFunctorComp restrict IsInvertible pullbackUnitIso"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "Hom.app_smul pullback presheaf Hom.comp_app Hom restrictFunctorCongr mapPresheaf_app restrictFunctor Hom.id_app Hom.app restrictFunctorIsoPullback restrict_map isSheaf Hom.isIso_iff_isIso_app restrictFunctorComp restrict"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 variable {W : Scheme.{u}}
@@ -122,11 +122,11 @@ p2m_reactivate "FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_isI
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_isIso_of_locallySurjective.AlgebraicGeometry"
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.Modules.pullback Scheme.Hom Scheme.Modules.Hom Scheme.Hom.image_preimage_eq_opensRange_inf Scheme Scheme.Modules.restrictFunctor RingedSpace.isUnit_of_isUnit_germ Scheme.Modules.Hom.isIso_iff_isIso_app Scheme.Modules Scheme.Opens Scheme.Opens.opensRange_ι RingedSpace Scheme.Modules.IsInvertible Scheme.Modules.pullbackUnitIso"
+p2m_export "AlgebraicGeometry" "Scheme.Modules.pullback Scheme.Hom Scheme.Modules.Hom Scheme.Hom.image_preimage_eq_opensRange_inf Scheme Scheme.Modules.restrictFunctor RingedSpace.isUnit_of_isUnit_germ Scheme.Modules.Hom.isIso_iff_isIso_app Scheme.Modules Scheme.Opens Scheme.Opens.opensRange_ι RingedSpace"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.Hom.app_smul forget ringCatSheaf Modules.pullback Hom.id_app Hom Γ Hom.app Modules.Hom Hom.image_preimage_eq_opensRange_inf Modules.mapPresheaf_app Modules.restrictFunctor toLocallyRingedSpace restrictFunctor Hom.comp_app Modules.Hom.isIso_iff_isIso_app Modules Opens homOfLE_ι grothendieckTopology Opens.opensRange_ι restrict Modules.IsInvertible Modules.pullbackUnitIso"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.Hom.app_smul forget ringCatSheaf Modules.pullback Hom.id_app Hom Γ Hom.app Modules.Hom Hom.image_preimage_eq_opensRange_inf Modules.mapPresheaf_app Modules.restrictFunctor toLocallyRingedSpace restrictFunctor Hom.comp_app Modules.Hom.isIso_iff_isIso_app Modules Opens homOfLE_ι grothendieckTopology Opens.opensRange_ι restrict"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "Hom.app_smul pullback presheaf Hom.comp_app Hom restrictFunctorCongr mapPresheaf_app restrictFunctor Hom.id_app Hom.app restrictFunctorIsoPullback restrict_map isSheaf Hom.isIso_iff_isIso_app restrictFunctorComp restrict IsInvertible pullbackUnitIso"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "Hom.app_smul pullback presheaf Hom.comp_app Hom restrictFunctorCongr mapPresheaf_app restrictFunctor Hom.id_app Hom.app restrictFunctorIsoPullback restrict_map isSheaf Hom.isIso_iff_isIso_app restrictFunctorComp restrict"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 variable {X : Scheme.{u}}

@@ -20,7 +20,6 @@ open CategoryTheory AlgebraicGeometry NumberField IsLocalRing Topology
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS LieAlgebraBaseChange ExistsUniqueLieDifferential LieEx spm)
 open AbS
 namespace Adm
 open _root_.UnitaryShimuraModels.Adm
@@ -67,7 +66,6 @@ end
 section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (lieBC_holds lieD_holds lieEx_holds)
 
 theorem admissible_clopen_of_marking (hWD : Adm.MarkingWellDefined) (hSp : Adm.MarkingSpecializationInvariant) : AdmClopen :=
   admissible_clopen_of_lie_of_marking lieEx_holds lieD_holds lieBC_holds hWD hSp
@@ -216,7 +214,7 @@ noncomputable section
 namespace SG.Adm
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Adm
-export _root_.UnitaryShimuraModels.Adm (alg_self eq_rho mu_inj_of mu_surj_of rho rho_val)
+export _root_.UnitaryShimuraModels.Adm (mu_inj_of mu_surj_of)
 open AbS Cl Lvc
 variable {k : Type} [Field k] [NumberField k] {D : Dat k} {i : Lev D} {R : Type} [CommRing R]
 
@@ -447,7 +445,6 @@ theorem markingSpecializationInvariant_holds : MarkingSpecializationInvariant :=
 end SG.Adm
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS bcEx_holds bcHom_holds spm)
 theorem admissible_clopen_holds : AdmClopen := admissible_clopen_of_marking Adm.markingWellDefined_holds Adm.markingSpecializationInvariant_holds
 end SG
 

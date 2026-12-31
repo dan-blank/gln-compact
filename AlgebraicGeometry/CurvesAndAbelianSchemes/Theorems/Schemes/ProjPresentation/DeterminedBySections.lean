@@ -11,9 +11,9 @@ p2m_open "CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace MvPolyn
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec.map_comp Scheme.Hom.resLE_comp_ι Scheme.Opens.toSpecΓ_SpecMap_presheaf_map_top_assoc Spec.map_inj Scheme.toSpecΓ_naturality_assoc Scheme.Hom Proj.basicOpenIsoSpec Scheme.Opens.toSpecΓ_SpecMap_appLE_assoc Spec Spec.map Scheme Proj.awayι Proj toSpecΓ_SpecMap_ΓSpecIso_inv Proj.basicOpen IsAffineOpen Scheme.Modules Scheme.Opens Scheme.hom_ext_of_forall Scheme.Hom.appLE_map Scheme.Hom.app_eq_appLE Proj.iSup_basicOpen_eq_top Proj.awayToSection Proj.basicOpenIsoSpec_hom toSpecΓ Scheme.ΓSpecIso ProjSpace.π ProjSpace.irrelevant_le_span_X ProjSpace.X_mem_one ProjSpace.awayι_comp_π ProjSpace.ratio ProjSpace.adjoin_range_ratio Scheme.Modules.ProjPresentation Scheme.Modules.ProjPresentation.mem_preimage_basicOpen_iff"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Hom.resLE_comp_ι Opens.toSpecΓ_SpecMap_presheaf_map_top_assoc toSpecΓ_naturality_assoc Hom Γ isoSpec_hom Opens.toSpecΓ_SpecMap_appLE_assoc basicOpen isBasis_affineOpens Modules Opens hom_ext_of_forall Hom.appLE_map Hom.app_eq_appLE Modules.map_smul ΓSpecIso toSpecΓ Modules.ProjPresentation Modules.ProjPresentation.mem_preimage_basicOpen_iff"
+p2m_export "AlgebraicGeometry.Scheme" "Hom.resLE_comp_ι Opens.toSpecΓ_SpecMap_presheaf_map_top_assoc toSpecΓ_naturality_assoc Hom Γ isoSpec_hom Opens.toSpecΓ_SpecMap_appLE_assoc basicOpen isBasis_affineOpens Modules Opens hom_ext_of_forall Hom.appLE_map Hom.app_eq_appLE Modules.map_smul ΓSpecIso toSpecΓ"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "presheaf Hom map_smul ProjPresentation ProjPresentation.mem_preimage_basicOpen_iff"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "presheaf Hom map_smul"
 namespace ProjPresentationUniqueness
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 

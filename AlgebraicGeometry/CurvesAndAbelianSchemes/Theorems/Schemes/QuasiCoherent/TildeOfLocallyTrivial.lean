@@ -11,11 +11,11 @@ universe u
 p2m_open "CategoryTheory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isIso_fromTildeGamma_of_isLocalization_basicOpen.AlgebraicGeometry Opposite TopologicalSpace"
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Spec Scheme tilde.isUnit_algebraMap_end_basicOpen modulesSpecToSheaf StructureSheaf.globalSectionsIso Scheme.Modules tilde basicOpen_eq_of_affine Scheme.ΓSpecIso Scheme.Modules.isIso_fromTildeGamma_iff_isLocalizedModule"
+p2m_export "AlgebraicGeometry" "Spec Scheme modulesSpecToSheaf StructureSheaf.globalSectionsIso Scheme.Modules tilde basicOpen_eq_of_affine Scheme.ΓSpecIso Scheme.Modules.isIso_fromTildeGamma_iff_isLocalizedModule"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "mk Γ basicOpen Modules Opens basicOpen_le ΓSpecIso Modules.isIso_fromTildeGamma_iff_isLocalizedModule"
+p2m_export "AlgebraicGeometry.Scheme" "mk Γ basicOpen Modules Opens basicOpen_le ΓSpecIso"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "presheaf fromTildeΓ isIso_fromTildeGamma_iff_isLocalizedModule"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "presheaf fromTildeΓ"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 namespace TildeOfLoc

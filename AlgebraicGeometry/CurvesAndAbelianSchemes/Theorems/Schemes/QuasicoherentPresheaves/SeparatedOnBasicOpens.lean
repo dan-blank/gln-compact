@@ -20,7 +20,7 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec Scheme OModulePresheaf.Hom OModulePresheaf OModulePresheaf.IsQuasicoherent"
 namespace OModulePresheaf
-p2m_export "AlgebraicGeometry.OModulePresheaf" "Hom IsQuasicoherent res obj"
+p2m_export "AlgebraicGeometry.OModulePresheaf" "res obj"
 namespace G4T
 p2m_open "AlgebraicGeometry.OModulePresheaf AlgebraicGeometry"
 

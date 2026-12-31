@@ -25,7 +25,7 @@ section GradedDifferentialSquare
 variable {R : Type u} [CommRing R] {n : ℕ}
 variable (D : GradedModule R n)
 
-namespace GradedModule p2m_export "ProjSpaceCech.GradedModule" "secIncl secIncl_trans faceRes d d_apply H" end GradedModule
+namespace GradedModule end GradedModule
 p2m_open_scoped "ProjSpaceCech.GradedModule" in
 
 theorem GradedModule.d_sq' (i : ℕ) :

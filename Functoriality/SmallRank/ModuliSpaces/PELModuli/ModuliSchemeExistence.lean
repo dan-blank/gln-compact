@@ -94,10 +94,10 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobia
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS HomBaseChange IsogOf Sp ofPolarisedAbelianScheme spm)
+export _root_.UnitaryShimuraModels (HomBaseChange IsogOf ofPolarisedAbelianScheme)
 namespace Md
 open _root_.UnitaryShimuraModels.Md
-export _root_.UnitaryShimuraModels.Md (PolarisedLocalBaseChange FinRep ActionTorsionFunctor Sys bcE endBaseChange_comp bcP torsion_nsmul_pointBaseChange_eq_zero pointBaseChange_comp cond_baseChange end_ext factor glue io nrm_iff pt_ext rm rosati_iff_isRosatiFamily specMap_ringHom_comp₂ specMap_ringHom_id₆ str_fin)
+export _root_.UnitaryShimuraModels.Md (FinRep ActionTorsionFunctor Sys bcE endBaseChange_comp bcP torsion_nsmul_pointBaseChange_eq_zero pointBaseChange_comp cond_baseChange end_ext factor glue io nrm_iff pt_ext rm rosati_iff_isRosatiFamily str_fin)
 open AbS Cl PolarisedAbelianScheme
 variable {k : Type} [Field k] [NumberField k] {D : Dat k} (i : Lev D)
 theorem nonempty_mod_of_finiteType (bh : HomBaseChange) (io : IsogOf) (R : Type) [CommRing R] [Algebra.FiniteType ℤ R] (hn : IsUnit (i.n : R))

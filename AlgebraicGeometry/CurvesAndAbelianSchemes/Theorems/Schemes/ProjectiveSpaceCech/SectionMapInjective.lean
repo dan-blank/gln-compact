@@ -24,7 +24,7 @@ section SecMapInj
 
 variable {R : Type u} [CommRing R] {n : ℕ} {D₁ D₂ : GradedModule R n}
 
-namespace GradedModule p2m_export "ProjSpaceCech.GradedModule" "Frac sec sec.mk sec_mk_eq Hom Hom.map_monMul Hom.secMap mk" namespace Hom p2m_export "ProjSpaceCech.GradedModule.Hom" "map_monMul secMap mem_grade mk toLinearMap" end GradedModule.Hom
+namespace GradedModule p2m_export "ProjSpaceCech.GradedModule" "mk" namespace Hom p2m_export "ProjSpaceCech.GradedModule.Hom" "mem_grade mk toLinearMap" end Hom end GradedModule
 p2m_open_scoped "ProjSpaceCech.GradedModule ProjSpaceCech.GradedModule.Hom" in
 theorem GradedModule.Hom.secMap_mk (φ : GradedModule.Hom D₁ D₂) (I : Finset (Fin (n + 1)))
     (x : GradedModule.Frac D₁ I) :

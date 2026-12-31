@@ -10,7 +10,7 @@ open NumberField Finset ComplexConjugate MeasureTheory
 open Complex (I)
 open scoped Classical Real FourierTransform ComplexOrder
 
-export Automorphic.Fourth.Large (cis norm_cis cis_add)
+export Automorphic.Fourth.Large (cis cis_add)
 
 variable {F ι : Type} [Field F] [NumberField F] [Fintype ι]
 

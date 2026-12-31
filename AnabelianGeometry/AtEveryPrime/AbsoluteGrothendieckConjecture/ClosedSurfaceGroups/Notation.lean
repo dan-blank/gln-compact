@@ -2,8 +2,5 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.Nota
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.GenusZero.Statements
 
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0
-export _root_.AbsoluteGrothendieck.L0 (FreeModuleSplittingOnSigmaAtEveryPrime SplittingOnTorsionTranslatesAtEveryPrime)
-export _root_.AbsoluteGrothendieck.L0 (TwistedActionsDiscIdentityAtEveryPrime SenOperatorChangeOfSectionAtEveryPrime)
-export _root_.AbsoluteGrothendieck.L0 (ClassesEqOnTorsionTranslatesAtEveryPrime)
 
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0

@@ -7,7 +7,6 @@ namespace AdmissibleClasses.P.SO.SystemTensorProducts
 export _root_.SolubleTowers.At (it gal_over cocycle_character_eq_of_trivial un1 tt_one)
 end AdmissibleClasses.P.SO.SystemTensorProducts
 namespace AdmissibleClasses.P.SO
-export _root_.SolubleTowers (MonomialRepresentationOfCocycle Coc Chf ExU WXb PrimeWithFrobenius MtE)
 end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P
 section
@@ -25,16 +24,6 @@ open _root_.CharactersWithLocalConditions
 open _root_.AutomorphyLiftingStatement
 open _root_.AutomorphicTensorProduct
 open _root_.BaseChangeAndInduction
-section gen
-variable {Γ : Type} [Group Γ] {Z X X' : Type} [MulAction Γ Z] [MulAction Γ X] [MulAction Γ X']
-end gen
-section isob
-variable {k k' : Fld} [NumberField k] [NumberField k']
-end isob
-section tw
-open _root_.BaseChangeAndInduction.TwistActionPoleCount
-variable {k : Fld} [NumberField k]
-end tw
 section cfg
 open _root_.BaseChangeAndInduction.TwistActionPoleCount
 variable (c : Cfg)
@@ -101,10 +90,10 @@ end
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.SO
-export _root_.SolubleTowers (MtA WXb WXt ExU Eig MonomialRepresentationOfCocycle EqualOrbitSums MtE MatchesAlmostEverywhere₂)
+export _root_.SolubleTowers (WXt EqualOrbitSums)
 end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P.SO.SystemTensorProducts
-export _root_.SolubleTowers.At (adm_prod admissible_orb un1 exists_unitary_weakBaseChange tens_pow weakBaseChange_finset_sum twistOrbit_eq_sum_iterate sat_sum)
+export _root_.SolubleTowers.At (adm_prod admissible_orb exists_unitary_weakBaseChange tens_pow weakBaseChange_finset_sum twistOrbit_eq_sum_iterate sat_sum)
 end AdmissibleClasses.P.SO.SystemTensorProducts
 namespace AdmissibleClasses.P
 section
@@ -200,10 +189,9 @@ end
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.SO
-export _root_.SolubleTowers (Coc MonomialRepresentationOfCocycle ExU WXb ArtinReciprocityForCharacters PrimeWithFrobenius MtE Trs RelativeGaloisSubgroup)
 end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P.SO.ArtinCharacterPowers
-export _root_.SolubleTowers.DescentFrobeniusTraces (unitary_of_artin_character unramified_loc_of_artin_trivial_on_inertia val_unif ex_stab ex_nz gal_of_sol gal_over_sup deg_zpow cocycle_character_mul_left_of_kill)
+export _root_.SolubleTowers.DescentFrobeniusTraces (unitary_of_artin_character unramified_loc_of_artin_trivial_on_inertia val_unif ex_stab ex_nz gal_over_sup cocycle_character_mul_left_of_kill)
 end AdmissibleClasses.P.SO.ArtinCharacterPowers
 namespace AdmissibleClasses.P
 section
@@ -304,7 +292,6 @@ end AdmissibleClasses.P
 namespace AdmissibleClasses.P.SO.ArtinCharacterPowers
 end AdmissibleClasses.P.SO.ArtinCharacterPowers
 namespace AdmissibleClasses.P.SO
-export _root_.SolubleTowers (MonomialRepresentationOfCocycle ExU WXb ArtinReciprocityForCharacters MtE)
 end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P
 section
@@ -365,11 +352,8 @@ namespace AdmissibleClasses.P.SO.AdmissibleCyclicExtensions
 export _root_.SolubleTowers.In (BaseChangePreservesInfChar tc isTotallyComplex_of_le₄)
 end AdmissibleClasses.P.SO.AdmissibleCyclicExtensions
 namespace AdmissibleClasses.P.SO
-export _root_.SolubleTowers (PrimeCyclicTowerLe Cmp InfCharTensorTotallyComplex SplitImaginaryQuadraticExists₂)
+export _root_.SolubleTowers (InfCharTensorTotallyComplex SplitImaginaryQuadraticExists₂)
 end AdmissibleClasses.P.SO
-namespace AdmissibleClasses.P.SO.TwN
-export _root_.SolubleTowers.PrimeCyclicTowerLe (step refl)
-end AdmissibleClasses.P.SO.TwN
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]

@@ -531,7 +531,7 @@ open Filter Topology Metric FormalMultilinearSeries Polynomial
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Place.ext Place.ord IsCurveOver IsCurveOver.deg_eq_one_of_isAlgClosed IsCurveOver.finiteResidue Place.evalAt Place.exists_algHom_laurentSeries_of_deg_eq_one finiteDimensional_adjoin_of_transcendental Place.transcendental_of_ord_ne_zero"
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext coe_algebraMap ResidueField heightOneSpectrum adicValuation adicValuation_ne_zero adicValuation_coe adicValuation_coe_eq_one_iff ord exists_unit_mul_zpow ne_top' algebraMap_mem' toValuationSubring isPrincipalIdealRing' IsRational algebraMap_residueField_injective evalAt algebraMap_evalAt exists_algHom_laurentSeries_of_deg_eq_one transcendental_of_ord_ne_zero"
+p2m_export "AlgebraicCurve.Place" "coe_algebraMap ResidueField heightOneSpectrum adicValuation adicValuation_ne_zero adicValuation_coe adicValuation_coe_eq_one_iff exists_unit_mul_zpow ne_top' algebraMap_mem' toValuationSubring isPrincipalIdealRing' IsRational algebraMap_residueField_injective evalAt algebraMap_evalAt"
 namespace MeroRealize
 p2m_open "AlgebraicCurve.Place AlgebraicCurve"
 
@@ -1119,9 +1119,9 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_Place_exists_localParam_meromorphi
 p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_Place_exists_localParam_meromorphicOrderAt_evalAt_eq_ord_complex.AlgebraicCurve Set"
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "Place Place.ext Place.ord IsCurveOver IsCurveOver.deg_eq_one_of_isAlgClosed IsCurveOver.finiteResidue Place.evalAt Place.exists_algHom_laurentSeries_of_deg_eq_one finiteDimensional_adjoin_of_transcendental Place.transcendental_of_ord_ne_zero"
+p2m_export "AlgebraicCurve" "IsCurveOver.finiteResidue Place.evalAt"
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext coe_algebraMap ResidueField heightOneSpectrum adicValuation adicValuation_ne_zero adicValuation_coe adicValuation_coe_eq_one_iff ord exists_unit_mul_zpow ne_top' algebraMap_mem' toValuationSubring isPrincipalIdealRing' IsRational algebraMap_residueField_injective evalAt algebraMap_evalAt exists_algHom_laurentSeries_of_deg_eq_one transcendental_of_ord_ne_zero"
+p2m_export "AlgebraicCurve.Place" "ne_top' algebraMap_mem' toValuationSubring isPrincipalIdealRing' IsRational evalAt algebraMap_evalAt"
 namespace LocalParam
 p2m_open "AlgebraicCurve.Place AlgebraicCurve"
 

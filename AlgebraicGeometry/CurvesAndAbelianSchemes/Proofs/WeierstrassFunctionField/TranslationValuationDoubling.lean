@@ -73,7 +73,7 @@ end WeierstrassCurve.Affine
 namespace WeierstrassCurve
 p2m_export "WeierstrassCurve" "Affine a₃ a₁ mk a₄ a₂ a₆ baseChange"
 namespace Affine
-p2m_export "WeierstrassCurve.Affine" "negY slope_of_X_ne CoordinateRing.XClass_ne_zero slope CoordinateRing Point.baseChange baseChange Point.add_self_of_Y_eq negAddY FunctionField slope_of_Y_ne Point CoordinateRing.mk addX CoordinateRing.XClass addY Point.add_of_X_ne equation_iff Point.map_some polynomial Point.add_self_of_Y_ne Point.xCoord_some Point.yCoord_some genericX genericY generic_nonsingular genericPoint transPull transEquiv transEquiv_apply placeOf valuation_algebraMap_le_one valuation_algebraMap_eq_one cong_genericX cong_genericY valuation_pointPull_le"
+p2m_export "WeierstrassCurve.Affine" "negY slope_of_X_ne CoordinateRing.XClass_ne_zero slope CoordinateRing Point.baseChange baseChange Point.add_self_of_Y_eq negAddY FunctionField slope_of_Y_ne Point CoordinateRing.mk addX CoordinateRing.XClass addY Point.add_of_X_ne equation_iff Point.map_some polynomial Point.add_self_of_Y_ne"
 p2m_open "WeierstrassCurve.Affine WeierstrassCurve"
 
 open IsDedekindDomain IsDedekindDomain.HeightOneSpectrum WithZero Polynomial

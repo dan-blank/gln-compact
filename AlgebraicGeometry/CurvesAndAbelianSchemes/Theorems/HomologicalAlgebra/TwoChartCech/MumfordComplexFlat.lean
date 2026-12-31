@@ -17,7 +17,7 @@ universe u v w
 namespace TwoChartCech
 p2m_export "TwoChartCech" "Mumford.K0"
 namespace Mumford
-p2m_export "TwoChartCech.Mumford" "rank lift surjective_coprod K0"
+p2m_export "TwoChartCech.Mumford" "rank lift surjective_coprod"
 p2m_open "TwoChartCech.Mumford TwoChartCech"
 
 variable {R : Type u} [CommRing R]

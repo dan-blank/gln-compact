@@ -37,7 +37,7 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Modules.pullback Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Spec Spec.map Scheme Scheme.Modules.Hom.app IsClosedImmersion Spec.map_id IsClosedImmersion.isStableUnderBaseChange Scheme.Modules.pullbackId Scheme.Modules Scheme.Modules.conjugateEquiv_pullbackId_hom Scheme.ΓSpecIso Scheme.Modules.IsSectionBasisOn FramedPolarisedAbelianScheme FramedPolarisedAbelianScheme.IsPullback PolarisedAbelianScheme Scheme.Modules.ProjPresentation PolarisedAbelianScheme.exists_isPullback_univ Scheme.Modules.ProjPresentation.exists_baseChange_of_isPullback"
 namespace FramedPolarisedAbelianScheme
-p2m_export "AlgebraicGeometry.FramedPolarisedAbelianScheme" "IsPullback frame_isClosedImmersion frame_basis toPolarisedAbelianScheme frame"
+p2m_export "AlgebraicGeometry.FramedPolarisedAbelianScheme" "frame_isClosedImmersion frame_basis toPolarisedAbelianScheme frame"
 namespace ExistsIsPullbackGlue
 p2m_open "AlgebraicGeometry.FramedPolarisedAbelianScheme AlgebraicGeometry"
 

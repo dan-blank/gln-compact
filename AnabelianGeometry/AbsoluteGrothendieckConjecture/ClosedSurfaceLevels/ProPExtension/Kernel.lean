@@ -2,20 +2,19 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceLevels.Inte
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.LevelComparison.MaximalProPQuotient.KernelGroup
 
 namespace AbsoluteGrothendieck.ClosedGroupLevels.Ba
-export _root_.AbsoluteGrothendieck.LevelTreeComparison.Ba (Im_cj_eq_Op_iff stabiliserImage_eq_proPResidual_iff stabiliserImage_le Nq_eq_Op_of_Up isClosed_proPResidual₂ conj_mem_proPResidual proPResidual_le₂ proPResidual_le_stabiliserImage proPResidual_le_levelPreimage map_mem_proPResidual cE_Op_comm cE_cj_eq_cj_conjNormal)
-export _root_.AbsoluteGrothendieck.LevelTreeComparison.Ba (cE_coe_eq_cj cE_inf_distrib cE_eq_cE_iff cE_inv_cE cE_cE_inv cE_le_cE_iff conjNormal_mem_cE_iff cE_mul_left cE_one_left isOpen_cE cE_sup_distrib cj_Im_eq_Im_cj_cj)
-export _root_.AbsoluteGrothendieck.LevelTreeComparison.Ba (Im_cj_of_mem_nz cj_Op_comm cj_Op_of_mem_nz cj_inf_distrib cj_eq_cj_iff cj_inv_cj₂ cj_cj_inv₂ cj_le_cj_iff cj_mul_left cj_nz_comm cj_one_left cj_eq_self_of_mem)
-export _root_.AbsoluteGrothendieck.LevelTreeComparison.Ba (cj_sup_distrib coe_NE continuous_conjNormal_ker₂ mul_mul_inv_mem_conjSubgroup mem_extNormaliser_iff_conj_eq mem_proPResidual_iff mem_proPResidual_iff_map_eq_one mem_cE_iff mem_cj_iff mem_normaliser_iff_conj_eq mem_levelPreimage_iff mem_pre')
-export _root_.AbsoluteGrothendieck.LevelTreeComparison.Ba (normaliser_le_normaliser_proPResidual conj_mem_of_mem_normaliser₂ levelPreimage_bot pre_cj_q_eq_cj_pre pre_closed levelPreimage_inf levelPreimage_inj levelPreimage_le_iff pre_leN levelPreimage_mono pre_nz levelPreimage_top)
+export _root_.AbsoluteGrothendieck.LevelTreeComparison.Ba (proPResidual_le₂)
+export _root_.AbsoluteGrothendieck.LevelTreeComparison.Ba (cj_inv_cj₂ cj_le_cj_iff cj_mul_left cj_eq_self_of_mem)
+export _root_.AbsoluteGrothendieck.LevelTreeComparison.Ba (coe_NE mem_cj_iff mem_normaliser_iff_conj_eq)
+export _root_.AbsoluteGrothendieck.LevelTreeComparison.Ba (conj_mem_of_mem_normaliser₂)
 end AbsoluteGrothendieck.ClosedGroupLevels.Ba
 namespace AbsoluteGrothendieck.ClosedGroupLevels.Chain
 end AbsoluteGrothendieck.ClosedGroupLevels.Chain
 namespace AbsoluteGrothendieck.ClosedGroupLevels.Lv
-export _root_.AbsoluteGrothendieck.LevelTreeComparison.Lv (F1 G cb cu ed g1 i1 i2 i3 i4 i5 i6)
+export _root_.AbsoluteGrothendieck.LevelTreeComparison.Lv (F1 G cb cu ed g1 i1 i2)
 export _root_.AbsoluteGrothendieck.LevelTreeComparison.Lv (k mk n1 pre q tb vt y α1 β1)
 end AbsoluteGrothendieck.ClosedGroupLevels.Lv
 namespace AbsoluteGrothendieck.ClosedGroupLevels.ProPExtension
-export _root_.AbsoluteGrothendieck.LevelTreeComparison.MaximalProPQuotient (map_mem_procyclic_conj_cusp centraliserModProPResidual mem_nz_of_Kc Ks_eq_kernelGroup proPResidual_eq_of_pow_mem proPResidual_le_of_pow_mem mem_normaliser_iff_conj_mem normaliser_isClosed place_stabiliser_procyclic_mod_kernel procyclic_of_fixes_place procyclic_of_cyclic_quotient_images)
+export _root_.AbsoluteGrothendieck.LevelTreeComparison.MaximalProPQuotient (centraliserModProPResidual mem_nz_of_Kc Ks_eq_kernelGroup mem_normaliser_iff_conj_mem normaliser_isClosed place_stabiliser_procyclic_mod_kernel)
 end AbsoluteGrothendieck.ClosedGroupLevels.ProPExtension
 
 namespace AbsoluteGrothendieck.ClosedGroupLevels.ProPExtension
@@ -24,9 +23,6 @@ open AbsoluteGrothendieck.L0 (Qb)
 open AbsoluteGrothendieck.ClosedGroupLevels.Ba
 noncomputable section
 open AbsoluteGrothendieck.CrossedProductTowers.CP AbsoluteGrothendieck.ProfiniteSurfaceGroupLocal.Malnormality AbsoluteGrothendieck.ProfiniteSurfaceGroupLocal AbsoluteGrothendieck.ProfiniteSurfaceGroupLocal.QuotientComparison
-section
-variable {p : ℕ} {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F]
-end
 variable (p : ℕ) [Fact p.Prime]
 
 theorem levelKernelGroups_of_normalizerNoPTorsion (hTo : NormalizerModResidualNoPTorsion p) (hO : OneCaseStatement p) (hT : TwistedConjugationAction p) : LevelKernelGroupsStatement p := by

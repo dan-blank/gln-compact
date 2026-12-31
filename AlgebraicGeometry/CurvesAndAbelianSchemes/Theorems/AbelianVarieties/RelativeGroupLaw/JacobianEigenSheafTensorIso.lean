@@ -20,9 +20,9 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Scheme Scheme.Modules.Hom.app Scheme.Modules Scheme.Modules.tensorSections"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "ringCatSheaf Hom Γ Modules.Hom.comp_app Hom.app Modules.Hom Modules.Hom.app Hom.comp_app Modules Opens PresheafOfModules evaluation Modules.sheafify Modules.tensorSections"
+p2m_export "AlgebraicGeometry.Scheme" "ringCatSheaf Hom Γ Modules.Hom.comp_app Hom.app Modules.Hom Modules.Hom.app Hom.comp_app Modules Opens PresheafOfModules evaluation Modules.sheafify"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "presheaf Hom.comp_app Hom Hom.app tensor sheafify tensorIsoSheafify tensorSections"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "presheaf Hom.comp_app Hom Hom.app tensor"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 namespace TensorDescV2

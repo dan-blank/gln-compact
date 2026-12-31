@@ -11,9 +11,9 @@ universe u
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme Scheme.Modules Scheme.Modules.map_smul Scheme.Modules.IsFrameOn Scheme.Modules.UnitCocycle"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Γ Modules Opens Modules.map_smul restrict Modules.IsFrameOn Modules.UnitCocycle"
+p2m_export "AlgebraicGeometry.Scheme" "Γ Modules Opens Modules.map_smul restrict"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "presheaf restrict map_smul IsFrameOn UnitCocycle"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "presheaf restrict map_smul"
 namespace RatioCocycle
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 

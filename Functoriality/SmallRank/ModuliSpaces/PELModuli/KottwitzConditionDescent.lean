@@ -53,11 +53,10 @@ open scoped TensorProduct
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS KEq lieBC_holds lieD_holds lieEx_holds)
 open AbS
 namespace PELObjectBaseChange
 open _root_.UnitaryShimuraModels.Obj
-export _root_.UnitaryShimuraModels.Obj (diffHom dual_zero eq_zero_of_family isDifferential_baseChange ker_eq_range rank_base_change rank_const Φ Φ_alg Φ_tmul)
+export _root_.UnitaryShimuraModels.Obj (diffHom rank_const)
 variable {k : Type} [Field k] [NumberField k]
 theorem kottwitz_descent (D : Dat k) (i : Lev D) (T : Type) [CommRing T] (s : NumberField.RingOfIntegers k →+* T)
     (u : NaiveModuliObject₃ i T) (hok : i.Ok s)
@@ -95,7 +94,6 @@ end
 section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (KEq)
 def DescInjK : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (i : Lev D) (T : Type) [CommRing T]
   [IsNoetherianRing T] (s : NumberField.RingOfIntegers k →+* T) (u : NaiveModuliObject₃ i T), i.Ok s →
   (∀ x : T, x ≠ 0 → ∃ (Ω : Type) (_ : Field Ω) (_ : IsAlgClosed Ω) (φ : T →+* Ω) (u' : NaiveModuliObject₃ i Ω)
@@ -112,7 +110,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobia
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS HomBaseChange bcHom_holds Inv rosatiCompatiblePullback_holds symmetricPullback_holds)
 open AbS Cl
 theorem polarization_kernel_descent_of_baseChangeHom (bh : HomBaseChange) : DescInjK := by
   intro k _ _ D i T _ _ s u hok H
@@ -151,7 +148,7 @@ section
 namespace SG.Done
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Done
-export _root_.UnitaryShimuraModels.Done (clCalc clRigid rosCalc)
+export _root_.UnitaryShimuraModels.Done (clCalc rosCalc)
 theorem object_baseChange_holds₂ : ObjectBaseChangeCompatibility := objectBaseChange_of_baseChange bcEx_holds bcHom_holds
 theorem modEx : ModEx := moduli_existence_of_baseChange bcHom_holds isogOf_holds
 theorem relCalc : RelCalc := relCalc_of_rosatiCalculus rigid_holds₂ isogOf_holds factor_holds clCalc rosCalc

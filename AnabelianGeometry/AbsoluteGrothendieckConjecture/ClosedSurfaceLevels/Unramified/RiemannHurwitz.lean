@@ -2,18 +2,16 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceLevels.Inte
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.LevelComparison.Unramified.RiemannHurwitz
 
 namespace AbsoluteGrothendieck.ClosedGroupLevels.Ba
-export _root_.AbsoluteGrothendieck.LevelTreeComparison.Ba (Im_cj_eq_Op_iff stabiliserImage_eq_proPResidual_iff stabiliserImage_le Nq_eq_Op_of_Up isClosed_proPResidual₂ conj_mem_proPResidual proPResidual_le₂ proPResidual_le_stabiliserImage map_mem_proPResidual cj_Im_eq_Im_cj_cj Im_cj_of_mem_nz cj_Op_comm)
-export _root_.AbsoluteGrothendieck.LevelTreeComparison.Ba (cj_Op_of_mem_nz cj_inf_distrib cj_eq_cj_iff cj_inv_cj₂ cj_cj_inv₂ cj_le_cj_iff cj_mul_left cj_nz_comm cj_one_left cj_eq_self_of_mem cj_sup_distrib mul_mul_inv_mem_conjSubgroup)
-export _root_.AbsoluteGrothendieck.LevelTreeComparison.Ba (mem_proPResidual_iff mem_proPResidual_iff_map_eq_one mem_cj_iff mem_normaliser_iff_conj_eq normaliser_le_normaliser_proPResidual conj_mem_of_mem_normaliser₂)
+export _root_.AbsoluteGrothendieck.LevelTreeComparison.Ba (Im_cj_eq_Op_iff)
 end AbsoluteGrothendieck.ClosedGroupLevels.Ba
 namespace AbsoluteGrothendieck.ClosedGroupLevels.Chain
 end AbsoluteGrothendieck.ClosedGroupLevels.Chain
 namespace AbsoluteGrothendieck.ClosedGroupLevels.Lv
-export _root_.AbsoluteGrothendieck.LevelTreeComparison.Lv (F1 G cb cu ed g1 i1 i2 i3 i4 i5 i6)
+export _root_.AbsoluteGrothendieck.LevelTreeComparison.Lv (F1 G cb cu ed g1 i1)
 export _root_.AbsoluteGrothendieck.LevelTreeComparison.Lv (k mk n1 pre q tb vt y α1 β1)
 end AbsoluteGrothendieck.ClosedGroupLevels.Lv
 namespace AbsoluteGrothendieck.ClosedGroupLevels.Un
-export _root_.AbsoluteGrothendieck.LevelTreeComparison.Un (cover_and_mul_eq_of_sum_eq conjHomOfLeConj relIndex_le_card_mul_relIndex relIndex_cj_inf_nz Rk_cj_of_mem_nz Rk_unique₂)
+export _root_.AbsoluteGrothendieck.LevelTreeComparison.Un (Rk_unique₂)
 end AbsoluteGrothendieck.ClosedGroupLevels.Un
 
 namespace AbsoluteGrothendieck.ClosedGroupLevels.Un

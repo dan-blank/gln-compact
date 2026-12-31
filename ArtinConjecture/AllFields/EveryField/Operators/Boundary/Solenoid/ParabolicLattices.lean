@@ -9,8 +9,7 @@ open scoped Classical
 open Function Set Filter Topology
 namespace ArtinAllFields.EF.Op.Bd.Sol
 open Ch ArtinAllFields.Cx ArtinAllFields.Cx.Lc ArtinAllFields.Bd.Sol
-export ArtinAllFields.EF.Sh.Face (rad_add rad_zero rad_neg rad_injective det_rad split_eq continuous_levi continuous_rad mem_endSub mem_par_end rad_mem_par levi_mem_par
-  split_spec split_mul_snd part_levi part_rad nat_levi rat_levi rat_rad emb_levi cls_levi)
+export ArtinAllFields.EF.Sh.Face (rad_add rad_zero rad_injective split_eq continuous_levi continuous_rad mem_endSub mem_par_end split_spec split_mul_snd part_levi nat_levi rat_levi rat_rad cls_levi)
 open Kron (IsTest IsDist kuhn)
 open ArtinSoluble.Z.K (map_cob cob_congr cob_sub cob_map cob_zero cob_apply)
 open scoped Pointwise Matrix

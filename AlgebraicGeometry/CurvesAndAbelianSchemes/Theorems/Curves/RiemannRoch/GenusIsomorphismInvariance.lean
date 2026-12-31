@@ -17,7 +17,7 @@ variable {K : Type*} [Field K]
 section Helpers
 variable {F : Type*} [Field F] [Algebra K F]
 
-namespace Place p2m_export "AlgebraicCurve.Place" "adicValuation_le_one_of_mem ext heightOneSpectrum heightOneSpectrum_asIdeal adicValuation ne_top' algebraMap_mem' toValuationSubring isPrincipalIdealRing'" end Place
+namespace Place p2m_export "AlgebraicCurve.Place" "adicValuation_le_one_of_mem heightOneSpectrum heightOneSpectrum_asIdeal adicValuation ne_top' algebraMap_mem' toValuationSubring isPrincipalIdealRing'" end Place
 p2m_open_scoped "AlgebraicCurve.Place" in
 
 theorem Place.adicValuation_le_one_iff_mem (v : Place K F) (x : F) :

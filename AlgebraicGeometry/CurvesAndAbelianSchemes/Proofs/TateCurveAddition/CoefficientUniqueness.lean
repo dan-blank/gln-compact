@@ -7,7 +7,7 @@ namespace FermatProofs.TateCoefficientUniqueness
 universe u_1
 
 namespace TateCurve
-p2m_export "TateCurve" "auxiliaryUnit norm_auxiliaryUnit auxiliaryUnit_ne_one auxiliaryEvalRows symSumNum symProdNum OffLattice OffLattice.zpow_mul OffLattice.inv AddParams AddParams.swap addDefectSum addDefectSum_q_mul_left nodal_symSum offLattice_of_norm_eq_one specTail specAlpha specGamma summable_norm_a₄Series summable_norm_a₆Series summable_norm_xSeries summable_norm_ySeries ne_zero_of_one_lt_norm norm_lt_one_of_norm_mul_norm_lt_one norm_inv_lt_one_of_one_lt_norm tent tateXTerm_mul_Fz_eq_tent cauchyMul cauchyMul_zero qSeries_mul summable_norm_cauchyMul xCoeffFull xCoeffFull_zero xCoeffFull_succ yCoeffFull yCoeffFull_zero yCoeffFull_succ a₄Coeff a₄Coeff_zero a₄Coeff_succ a₆Coeff a₆Coeff_zero a₆Coeff_succ tateXTerm yfun pointX pointY term term_zero summable_term coeffSum b a₄ a₆ curve curve_a₁ curve_a₃ xDivTerm yDivTerm xCoeff yCoeff pointX_inv pointX_q_mul pointX_zpow_mul pointPsiTwo addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff psiCoeffFull addDefectDiffCoeff LatticeRep OnHalfLattice pointX_qExpansion pointY_qExpansion pointY_q_mul pointY_inv pointY_zpow_mul"
+p2m_export "TateCurve" "auxiliaryUnit norm_auxiliaryUnit auxiliaryUnit_ne_one auxiliaryEvalRows symSumNum OffLattice OffLattice.zpow_mul OffLattice.inv AddParams AddParams.swap addDefectSum addDefectSum_q_mul_left nodal_symSum offLattice_of_norm_eq_one specTail specAlpha specGamma summable_norm_a₄Series summable_norm_a₆Series summable_norm_xSeries summable_norm_ySeries ne_zero_of_one_lt_norm norm_lt_one_of_norm_mul_norm_lt_one norm_inv_lt_one_of_one_lt_norm tent tateXTerm_mul_Fz_eq_tent cauchyMul cauchyMul_zero qSeries_mul summable_norm_cauchyMul xCoeffFull xCoeffFull_zero xCoeffFull_succ yCoeffFull yCoeffFull_zero yCoeffFull_succ a₄Coeff a₄Coeff_zero a₄Coeff_succ a₆Coeff a₆Coeff_zero a₆Coeff_succ tateXTerm yfun pointX pointY term b a₄ a₆ curve curve_a₁ curve_a₃ xDivTerm yDivTerm xCoeff yCoeff pointX_inv pointX_q_mul pointX_zpow_mul pointPsiTwo addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff psiCoeffFull addDefectDiffCoeff LatticeRep OnHalfLattice pointY_q_mul pointY_inv pointY_zpow_mul"
 p2m_open "TateCurve~tsum_succ_prod_eq_tsum_divisors"
 
 section GeneralRegrouping
@@ -33,7 +33,6 @@ open scoped NNReal
 open IsUltrametricDist Filter Finset
 
 namespace TateCurve
-p2m_export "TateCurve" "auxiliaryUnit norm_auxiliaryUnit auxiliaryUnit_ne_one auxiliaryEvalRows symSumNum symProdNum OffLattice OffLattice.zpow_mul OffLattice.inv AddParams AddParams.swap addDefectSum addDefectSum_q_mul_left nodal_symSum offLattice_of_norm_eq_one specTail specAlpha specGamma summable_norm_a₄Series summable_norm_a₆Series summable_norm_xSeries summable_norm_ySeries ne_zero_of_one_lt_norm norm_lt_one_of_norm_mul_norm_lt_one norm_inv_lt_one_of_one_lt_norm tent tateXTerm_mul_Fz_eq_tent cauchyMul cauchyMul_zero qSeries_mul summable_norm_cauchyMul xCoeffFull xCoeffFull_zero xCoeffFull_succ yCoeffFull yCoeffFull_zero yCoeffFull_succ a₄Coeff a₄Coeff_zero a₄Coeff_succ a₆Coeff a₆Coeff_zero a₆Coeff_succ tateXTerm yfun pointX pointY term term_zero summable_term coeffSum b a₄ a₆ curve curve_a₁ curve_a₃ xDivTerm yDivTerm xCoeff yCoeff pointX_inv pointX_q_mul pointX_zpow_mul pointPsiTwo addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff psiCoeffFull addDefectDiffCoeff LatticeRep OnHalfLattice pointX_qExpansion pointY_qExpansion pointY_q_mul pointY_inv pointY_zpow_mul"
 p2m_open "TateCurve~tsum_succ_prod_eq_tsum_divisors"
 
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
@@ -189,7 +188,6 @@ open scoped NNReal
 open IsUltrametricDist Filter Finset
 
 namespace TateCurve
-p2m_export "TateCurve" "auxiliaryUnit norm_auxiliaryUnit auxiliaryUnit_ne_one auxiliaryEvalRows symSumNum symProdNum OffLattice OffLattice.zpow_mul OffLattice.inv AddParams AddParams.swap addDefectSum addDefectSum_q_mul_left nodal_symSum offLattice_of_norm_eq_one specTail specAlpha specGamma summable_norm_a₄Series summable_norm_a₆Series summable_norm_xSeries summable_norm_ySeries ne_zero_of_one_lt_norm norm_lt_one_of_norm_mul_norm_lt_one norm_inv_lt_one_of_one_lt_norm tent tateXTerm_mul_Fz_eq_tent cauchyMul cauchyMul_zero qSeries_mul summable_norm_cauchyMul xCoeffFull xCoeffFull_zero xCoeffFull_succ yCoeffFull yCoeffFull_zero yCoeffFull_succ a₄Coeff a₄Coeff_zero a₄Coeff_succ a₆Coeff a₆Coeff_zero a₆Coeff_succ tateXTerm yfun pointX pointY term term_zero summable_term coeffSum b a₄ a₆ curve curve_a₁ curve_a₃ xDivTerm yDivTerm xCoeff yCoeff pointX_inv pointX_q_mul pointX_zpow_mul pointPsiTwo addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff psiCoeffFull addDefectDiffCoeff LatticeRep OnHalfLattice pointX_qExpansion pointY_qExpansion pointY_q_mul pointY_inv pointY_zpow_mul"
 p2m_open "TateCurve~tsum_succ_prod_eq_tsum_divisors"
 
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
@@ -273,7 +271,6 @@ set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
 namespace TateCurve
-p2m_export "TateCurve" "auxiliaryUnit norm_auxiliaryUnit auxiliaryUnit_ne_one auxiliaryEvalRows symSumNum symProdNum OffLattice OffLattice.zpow_mul OffLattice.inv AddParams AddParams.swap addDefectSum addDefectSum_q_mul_left nodal_symSum offLattice_of_norm_eq_one specTail specAlpha specGamma summable_norm_a₄Series summable_norm_a₆Series summable_norm_xSeries summable_norm_ySeries ne_zero_of_one_lt_norm norm_lt_one_of_norm_mul_norm_lt_one norm_inv_lt_one_of_one_lt_norm tent tateXTerm_mul_Fz_eq_tent cauchyMul cauchyMul_zero qSeries_mul summable_norm_cauchyMul xCoeffFull xCoeffFull_zero xCoeffFull_succ yCoeffFull yCoeffFull_zero yCoeffFull_succ a₄Coeff a₄Coeff_zero a₄Coeff_succ a₆Coeff a₆Coeff_zero a₆Coeff_succ tateXTerm yfun pointX pointY term term_zero summable_term coeffSum b a₄ a₆ curve curve_a₁ curve_a₃ xDivTerm yDivTerm xCoeff yCoeff pointX_inv pointX_q_mul pointX_zpow_mul pointPsiTwo addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff psiCoeffFull addDefectDiffCoeff LatticeRep OnHalfLattice pointX_qExpansion pointY_qExpansion pointY_q_mul pointY_inv pointY_zpow_mul"
 p2m_open "TateCurve~tsum_succ_prod_eq_tsum_divisors"
 
 open scoped NNReal
@@ -453,7 +450,6 @@ set_option linter.unusedSectionVars false
 set_option linter.unusedSimpArgs false
 
 namespace TateCurve
-p2m_export "TateCurve" "auxiliaryUnit norm_auxiliaryUnit auxiliaryUnit_ne_one auxiliaryEvalRows symSumNum symProdNum OffLattice OffLattice.zpow_mul OffLattice.inv AddParams AddParams.swap addDefectSum addDefectSum_q_mul_left nodal_symSum offLattice_of_norm_eq_one specTail specAlpha specGamma summable_norm_a₄Series summable_norm_a₆Series summable_norm_xSeries summable_norm_ySeries ne_zero_of_one_lt_norm norm_lt_one_of_norm_mul_norm_lt_one norm_inv_lt_one_of_one_lt_norm tent tateXTerm_mul_Fz_eq_tent cauchyMul cauchyMul_zero qSeries_mul summable_norm_cauchyMul xCoeffFull xCoeffFull_zero xCoeffFull_succ yCoeffFull yCoeffFull_zero yCoeffFull_succ a₄Coeff a₄Coeff_zero a₄Coeff_succ a₆Coeff a₆Coeff_zero a₆Coeff_succ tateXTerm yfun pointX pointY term term_zero summable_term coeffSum b a₄ a₆ curve curve_a₁ curve_a₃ xDivTerm yDivTerm xCoeff yCoeff pointX_inv pointX_q_mul pointX_zpow_mul pointPsiTwo addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff psiCoeffFull addDefectDiffCoeff LatticeRep OnHalfLattice pointX_qExpansion pointY_qExpansion pointY_q_mul pointY_inv pointY_zpow_mul"
 p2m_open "TateCurve~tsum_succ_prod_eq_tsum_divisors"
 
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
@@ -461,7 +457,7 @@ variable {q u v : K}
 
 section NeOne
 
-namespace AddParams p2m_export "TateCurve.AddParams" "swap inv_left inv_right v_ne_zero u_ne_zero offLattice_v q_ne_zero mk offLattice_div offLattice_u offLattice_mul" end AddParams
+namespace AddParams p2m_export "TateCurve.AddParams" "inv_left inv_right v_ne_zero u_ne_zero offLattice_v q_ne_zero mk offLattice_div offLattice_u offLattice_mul" end AddParams
 end NeOne
 
 end TateCurve
@@ -475,7 +471,6 @@ open IsUltrametricDist Filter
 open WeierstrassCurve.Affine
 
 namespace TateCurve
-p2m_export "TateCurve" "auxiliaryUnit norm_auxiliaryUnit auxiliaryUnit_ne_one auxiliaryEvalRows symSumNum symProdNum OffLattice OffLattice.zpow_mul OffLattice.inv AddParams AddParams.swap addDefectSum addDefectSum_q_mul_left nodal_symSum offLattice_of_norm_eq_one specTail specAlpha specGamma summable_norm_a₄Series summable_norm_a₆Series summable_norm_xSeries summable_norm_ySeries ne_zero_of_one_lt_norm norm_lt_one_of_norm_mul_norm_lt_one norm_inv_lt_one_of_one_lt_norm tent tateXTerm_mul_Fz_eq_tent cauchyMul cauchyMul_zero qSeries_mul summable_norm_cauchyMul xCoeffFull xCoeffFull_zero xCoeffFull_succ yCoeffFull yCoeffFull_zero yCoeffFull_succ a₄Coeff a₄Coeff_zero a₄Coeff_succ a₆Coeff a₆Coeff_zero a₆Coeff_succ tateXTerm yfun pointX pointY term term_zero summable_term coeffSum b a₄ a₆ curve curve_a₁ curve_a₃ xDivTerm yDivTerm xCoeff yCoeff pointX_inv pointX_q_mul pointX_zpow_mul pointPsiTwo addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff psiCoeffFull addDefectDiffCoeff LatticeRep OnHalfLattice pointX_qExpansion pointY_qExpansion pointY_q_mul pointY_inv pointY_zpow_mul"
 p2m_open "TateCurve~tsum_succ_prod_eq_tsum_divisors"
 
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K]
@@ -571,7 +566,6 @@ set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
 namespace TateCurve
-p2m_export "TateCurve" "auxiliaryUnit norm_auxiliaryUnit auxiliaryUnit_ne_one auxiliaryEvalRows symSumNum symProdNum OffLattice OffLattice.zpow_mul OffLattice.inv AddParams AddParams.swap addDefectSum addDefectSum_q_mul_left nodal_symSum offLattice_of_norm_eq_one specTail specAlpha specGamma summable_norm_a₄Series summable_norm_a₆Series summable_norm_xSeries summable_norm_ySeries ne_zero_of_one_lt_norm norm_lt_one_of_norm_mul_norm_lt_one norm_inv_lt_one_of_one_lt_norm tent tateXTerm_mul_Fz_eq_tent cauchyMul cauchyMul_zero qSeries_mul summable_norm_cauchyMul xCoeffFull xCoeffFull_zero xCoeffFull_succ yCoeffFull yCoeffFull_zero yCoeffFull_succ a₄Coeff a₄Coeff_zero a₄Coeff_succ a₆Coeff a₆Coeff_zero a₆Coeff_succ tateXTerm yfun pointX pointY term term_zero summable_term coeffSum b a₄ a₆ curve curve_a₁ curve_a₃ xDivTerm yDivTerm xCoeff yCoeff pointX_inv pointX_q_mul pointX_zpow_mul pointPsiTwo addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff psiCoeffFull addDefectDiffCoeff LatticeRep OnHalfLattice pointX_qExpansion pointY_qExpansion pointY_q_mul pointY_inv pointY_zpow_mul"
 p2m_open "TateCurve~tsum_succ_prod_eq_tsum_divisors"
 
 open scoped NNReal
@@ -752,7 +746,6 @@ end TateCurve
 p2m_reactivate "FermatProofs.TateCoefficientUniqueness.TateCurve"
 
 namespace TateCurve
-p2m_export "TateCurve" "auxiliaryUnit norm_auxiliaryUnit auxiliaryUnit_ne_one auxiliaryEvalRows symSumNum symProdNum OffLattice OffLattice.zpow_mul OffLattice.inv AddParams AddParams.swap addDefectSum addDefectSum_q_mul_left nodal_symSum offLattice_of_norm_eq_one specTail specAlpha specGamma summable_norm_a₄Series summable_norm_a₆Series summable_norm_xSeries summable_norm_ySeries ne_zero_of_one_lt_norm norm_lt_one_of_norm_mul_norm_lt_one norm_inv_lt_one_of_one_lt_norm tent tateXTerm_mul_Fz_eq_tent cauchyMul cauchyMul_zero qSeries_mul summable_norm_cauchyMul xCoeffFull xCoeffFull_zero xCoeffFull_succ yCoeffFull yCoeffFull_zero yCoeffFull_succ a₄Coeff a₄Coeff_zero a₄Coeff_succ a₆Coeff a₆Coeff_zero a₆Coeff_succ tateXTerm yfun pointX pointY term term_zero summable_term coeffSum b a₄ a₆ curve curve_a₁ curve_a₃ xDivTerm yDivTerm xCoeff yCoeff pointX_inv pointX_q_mul pointX_zpow_mul pointPsiTwo addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff psiCoeffFull addDefectDiffCoeff LatticeRep OnHalfLattice pointX_qExpansion pointY_qExpansion pointY_q_mul pointY_inv pointY_zpow_mul"
 p2m_open "TateCurve~tsum_succ_prod_eq_tsum_divisors"
 variable {K : Type*} [NontriviallyNormedField K]
 p2m_reactivate "FermatProofs.TateCoefficientUniqueness.TateCurve"
@@ -762,7 +755,6 @@ p2m_reactivate "FermatProofs.TateCoefficientUniqueness.TateCurve"
 open scoped NNReal
 
 namespace TateCurve
-p2m_export "TateCurve" "auxiliaryUnit norm_auxiliaryUnit auxiliaryUnit_ne_one auxiliaryEvalRows symSumNum symProdNum OffLattice OffLattice.zpow_mul OffLattice.inv AddParams AddParams.swap addDefectSum addDefectSum_q_mul_left nodal_symSum offLattice_of_norm_eq_one specTail specAlpha specGamma summable_norm_a₄Series summable_norm_a₆Series summable_norm_xSeries summable_norm_ySeries ne_zero_of_one_lt_norm norm_lt_one_of_norm_mul_norm_lt_one norm_inv_lt_one_of_one_lt_norm tent tateXTerm_mul_Fz_eq_tent cauchyMul cauchyMul_zero qSeries_mul summable_norm_cauchyMul xCoeffFull xCoeffFull_zero xCoeffFull_succ yCoeffFull yCoeffFull_zero yCoeffFull_succ a₄Coeff a₄Coeff_zero a₄Coeff_succ a₆Coeff a₆Coeff_zero a₆Coeff_succ tateXTerm yfun pointX pointY term term_zero summable_term coeffSum b a₄ a₆ curve curve_a₁ curve_a₃ xDivTerm yDivTerm xCoeff yCoeff pointX_inv pointX_q_mul pointX_zpow_mul pointPsiTwo addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff psiCoeffFull addDefectDiffCoeff LatticeRep OnHalfLattice pointX_qExpansion pointY_qExpansion pointY_q_mul pointY_inv pointY_zpow_mul"
 p2m_open "TateCurve~tsum_succ_prod_eq_tsum_divisors"
 
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]

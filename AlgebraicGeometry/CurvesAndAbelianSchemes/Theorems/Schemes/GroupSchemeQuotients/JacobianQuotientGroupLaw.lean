@@ -15,7 +15,7 @@ p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra
 namespace GoodReductionJacobian
 p2m_export "GoodReductionJacobian" "schemeHomOverComp schemeHomOverComp_coe RelativeGroupLaw RelativeGroupLaw.one_natural RelativeGroupLaw.actionSource RelativeGroupLaw.action_def"
 namespace RelativeGroupLaw
-p2m_export "GoodReductionJacobian.RelativeGroupLaw" "IsCommutative pointGroup one_natural mul_assoc mul_one one mul_natural inv one_mul inv_mul_cancel mul actionSource actionFstPoint actionSndPoint action action_def"
+p2m_export "GoodReductionJacobian.RelativeGroupLaw" "IsCommutative pointGroup mul_assoc mul_one one mul_natural inv one_mul inv_mul_cancel mul actionFstPoint actionSndPoint action"
 namespace LawDescN
 p2m_open "GoodReductionJacobian.RelativeGroupLaw GoodReductionJacobian"
 

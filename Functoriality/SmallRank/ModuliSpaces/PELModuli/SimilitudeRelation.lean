@@ -15,7 +15,7 @@ noncomputable section
 namespace SG.HeckeRelationCalculus
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.HeckeRelationCalculus
-export _root_.UnitaryShimuraModels.HeckeRelationCalculus (IsogCrit app_nsmul_hom hfac hom_ext_app ptDet sameCl_tensorPower_pullback_iff)
+export _root_.UnitaryShimuraModels.HeckeRelationCalculus (hom_ext_app)
 open AbS Cl
 
 def SimConst : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (Ω : Type) [Field Ω] [IsAlgClosed Ω]
@@ -218,7 +218,7 @@ theorem inK_pullback_iff₂ {δ : D.G} {p p' : InfiniteLevelPoint₃ D s} {m : �
 end SG.HeckeRelationIntegrality
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS bcEx_holds clCalc_of_bcEx RatModInt)
+export _root_.UnitaryShimuraModels (bcEx_holds clCalc_of_bcEx RatModInt)
 open _root_.MiddleDegreeVanishing.SG.HeckeRelationIntegrality
 open _root_.UnitaryShimuraModels.HeckeRelationIntegrality hiding inK_pullback_iff pair_eq smul_nat smul_rat
 open _root_.MiddleDegreeVanishing.SG.HeckeRelationCalculus
@@ -277,7 +277,6 @@ noncomputable section
 namespace SG.HeckeRelationCalculus
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.HeckeRelationCalculus
-export _root_.UnitaryShimuraModels.HeckeRelationCalculus (IsogCrit)
 open AbS Cl
 variable {k : Type} [Field k] [NumberField k] {D : Dat k} {Ω : Type} [Field Ω] [IsAlgClosed Ω] [CharZero Ω]
   {s : 𝓞 k →+* Ω}
@@ -306,7 +305,7 @@ theorem rel_K (rig : Rigid) (ic : IsogCrit) (isog : IsogOf) (fac : Factor) (cc :
 end SG.HeckeRelationCalculus
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS ClCalc Factor isogCrit_holds IsogOf Rigid RosatiCalculus)
+export _root_.UnitaryShimuraModels (ClCalc Factor isogCrit_holds IsogOf Rigid)
 open _root_.MiddleDegreeVanishing.SG.HeckeRelationCalculus
 open _root_.UnitaryShimuraModels.HeckeRelationCalculus hiding SimConst aut_id div_hom div_nsmul dvd_of_tors eq_of_principal oLinear_quasiInverse exists_quasiInverse_of_marking rel_K rel_inv rel_one_iso rel_refl rel_rescale rel_trans smul_nsmul'
 theorem RelCalc_of (rig : Rigid) (isog : IsogOf) (fac : Factor) (cc : ClCalc) (rc : RosatiCalculus) (ic : IsogCrit) :

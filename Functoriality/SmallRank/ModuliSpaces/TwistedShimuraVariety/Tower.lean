@@ -95,9 +95,6 @@ open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.PeriodMap₃
 export _root_.UnitaryShimuraModels.PeriodMap₃ (h_conj lor_perp neg_ne)
 open AbS
-section
-variable {N : ℕ} {H : Matrix (Fin N) (Fin N) ℂ}
-end
 variable {c : TwistedCommonSetting}
 theorem psi_mul_inv (γ : c.Bˣ) : c.I.ψ γ * c.I.ψ (γ⁻¹ : c.Bˣ) = 1 := by rw [← map_mul, Units.mul_inv, map_one]
 theorem psi_inv_mul (γ : c.Bˣ) : c.I.ψ (γ⁻¹ : c.Bˣ) * c.I.ψ γ = 1 := by rw [← map_mul, Units.inv_mul, map_one]
@@ -203,10 +200,9 @@ open scoped Matrix TensorProduct Classical
 noncomputable section
 namespace TwistedShimuraGeometry
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (cj)
 namespace TwistedShimuraTower
 open _root_.UnitaryShimuraModels.Tw
-export _root_.UnitaryShimuraModels.Tw (conj_conj conj_conj' conj_inv)
+export _root_.UnitaryShimuraModels.Tw (conj_conj')
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
   [StarModule k B] {N : ℕ} [NeZero N] {C : AdelicConjHermitianUnit k B} {I : UnitarySimilitudeShimura.Inf k B N}
   {T : TwistedShimuraCohomology.Tower C I} {E₀ : Fld} {K : Subgroup (TwistedShimuraCohomology.TwistedUnitarySimilitudeGroup B C)} {w : Pl k} {ψ ψ' : Spl B N w} {h : TwistedShimuraCohomology.TwistedUnitarySimilitudeGroup B C}
@@ -319,7 +315,7 @@ open scoped Matrix TensorProduct Classical
 noncomputable section
 namespace TwistedShimuraGeometry
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (Act Entry Glue HeckeMap Lev IsImageAtLevel₂ LevelStructureCalculus NaiveModuliObject₂ Rel RelCalc Sh ShEx Sp InfiniteLevelPoint₂ TowerPointCalculus sQ)
+export _root_.UnitaryShimuraModels (Act Entry Glue HeckeMap LevelStructureCalculus RelCalc ShEx TowerPointCalculus)
 namespace TwistedShimuraTower
 open _root_.UnitaryShimuraModels.Tw
 structure Hy : Prop where
@@ -453,7 +449,7 @@ open scoped Matrix TensorProduct Classical
 noncomputable section
 namespace TwistedShimuraGeometry
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (IsHeckeMap₂ Lev Rel Sh)
+export _root_.UnitaryShimuraModels (IsHeckeMap₂)
 namespace TwistedShimuraTower
 open _root_.UnitaryShimuraModels.Tw
 variable {c : TwistedCommonSetting} (H : Hy)
@@ -526,10 +522,9 @@ open scoped Matrix TensorProduct Classical
 noncomputable section
 namespace TwistedShimuraGeometry
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (Lev Rel cj)
 namespace TwistedShimuraTower
 open _root_.UnitaryShimuraModels.Tw
-export _root_.UnitaryShimuraModels.Tw (conjSubgroup_conjSubgroup₂ conjSubgroup_one₂ mem_conjSubgroup_iff₉)
+export _root_.UnitaryShimuraModels.Tw (conjSubgroup_conjSubgroup₂ conjSubgroup_one₂)
 variable {c : TwistedCommonSetting} (H : Hy)
 abbrev GG (c : TwistedCommonSetting) : Type := TwistedShimuraCohomology.TwistedUnitarySimilitudeGroup c.B c.C
 theorem mem_levelSubgroup_iff {i : Lev c.D} {x : GG c} : x ∈ c.b.K i ↔ c.b.eG.symm x ∈ i.K := Subgroup.mem_map_equiv
@@ -594,10 +589,8 @@ open scoped Matrix TensorProduct Classical
 noncomputable section
 namespace TwistedShimuraGeometry
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (Rel cj)
 namespace TwistedShimuraTower
 open _root_.UnitaryShimuraModels.Tw
-export _root_.UnitaryShimuraModels.Tw (mem_conjSubgroup_iff₉)
 variable {c : TwistedCommonSetting} (H : Hy)
 
 theorem tg : IsTopologicalGroup (GG c) := by
@@ -709,7 +702,6 @@ open scoped Matrix TensorProduct Classical
 noncomputable section
 namespace TwistedShimuraGeometry
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (Act Entry Glue HeckeMap Lev IsImageAtLevel₂ LevelStructureCalculus Rel RelCalc Sh ShEx InfiniteLevelPoint₂ TowerPointCalculus sC sQ)
 namespace TwistedShimuraTower
 open _root_.UnitaryShimuraModels.Tw
 variable {c : TwistedCommonSetting} (H : Hy)

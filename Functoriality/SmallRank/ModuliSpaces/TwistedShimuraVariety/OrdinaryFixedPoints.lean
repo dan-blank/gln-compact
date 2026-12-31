@@ -12,10 +12,9 @@ open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftin
 noncomputable section
 namespace TwistedShimuraCohomology
 open _root_.UnitarySimilitudeShimura
-export _root_.UnitarySimilitudeShimura (HFn Inf Over Pts SplitE)
 namespace PointReduction₂
 open _root_.UnitarySimilitudeShimura.B1
-export _root_.UnitarySimilitudeShimura.B1 (IsRightInvariantUnder₂ fs_lmul hl hr isBlockUpperTriangular_of_unipotent isBlockUpperTriangular_mul₂)
+export _root_.UnitarySimilitudeShimura.B1 (fs_lmul isBlockUpperTriangular_of_unipotent isBlockUpperTriangular_mul₂)
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
   [StarModule k B] [FiniteDimensional k B] {N : ℕ} {C : AdelicConjHermitianUnit k B} {w : Pl k} {ψ : Spl B N w}
   [NeZero N] {I : Inf k B N} {T : Tower C I} {E₀ : Fld} {K : Subgroup (TwistedUnitarySimilitudeGroup B C)}
@@ -126,10 +125,9 @@ open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftin
 noncomputable section
 namespace TwistedShimuraCohomology
 open _root_.UnitarySimilitudeShimura
-export _root_.UnitarySimilitudeShimura (HFn Inf Over SplitE hk)
 namespace PointReduction₂
 open _root_.UnitarySimilitudeShimura.B1
-export _root_.UnitarySimilitudeShimura.B1 (exists_k finrank_e0 fr_fun fs_comm fs_fibre hfin mk_out_mul uni_one)
+export _root_.UnitarySimilitudeShimura.B1 (exists_k finrank_e0 fr_fun fs_comm hfin uni_one)
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
   [StarModule k B] [FiniteDimensional k B] {N : ℕ} {C : AdelicConjHermitianUnit k B} {w : Pl k} {ψ : Spl B N w}
   [NeZero N] {I : Inf k B N} {T : Tower C I} {E₀ : Fld} {K : Subgroup (TwistedUnitarySimilitudeGroup B C)}
@@ -292,10 +290,9 @@ open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftin
 noncomputable section
 namespace TwistedShimuraCohomology
 open _root_.UnitarySimilitudeShimura
-export _root_.UnitarySimilitudeShimura (HFn IntegralGLSet)
 namespace PointReduction₂
 open _root_.UnitarySimilitudeShimura.B1
-export _root_.UnitarySimilitudeShimura.B1 (IsBlockDiagonal₂ IsRightInvariantUnder₂ IsSmallFirstColumn bd_inv' fs_lmul hl hr parahoric_doubleCoset_inter_levi_local isRightInvariantUnder_out sc_inv sc_mul uni_conj)
+export _root_.UnitarySimilitudeShimura.B1 (IsSmallFirstColumn parahoric_doubleCoset_inter_levi_local sc_inv sc_mul)
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
   [StarModule k B] [FiniteDimensional k B] {N : ℕ} {C : AdelicConjHermitianUnit k B} {w : Pl k} {ψ : Spl B N w}
   [NeZero N] {E₀ : Fld} {K : Subgroup (TwistedUnitarySimilitudeGroup B C)} (J : Inc (C := C) ψ) (hK : GoodAt E₀ K ψ)
@@ -416,10 +413,10 @@ open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftin
 noncomputable section
 namespace TwistedShimuraCohomology
 open _root_.UnitarySimilitudeShimura
-export _root_.UnitarySimilitudeShimura (HFn IsIntegralLocalMatrix₂)
+export _root_.UnitarySimilitudeShimura (IsIntegralLocalMatrix₂)
 namespace PointReduction₂
 open _root_.UnitarySimilitudeShimura.B1
-export _root_.UnitarySimilitudeShimura.B1 (IsBlockDiagonal₂ bd_inv' bd_one bd_uni_bd exists_bound hfin hr mk_out_mul isRightInvariantUnder_out uni_inv mul_zero_zero_of_isBlockUpperTriangular)
+export _root_.UnitarySimilitudeShimura.B1 (bd_uni_bd exists_bound mul_zero_zero_of_isBlockUpperTriangular)
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
   [StarModule k B] [FiniteDimensional k B] {N : ℕ} {C : AdelicConjHermitianUnit k B} {w : Pl k} {ψ : Spl B N w}
   [NeZero N] {E₀ : Fld} {K : Subgroup (TwistedUnitarySimilitudeGroup B C)} (J : Inc (C := C) ψ) (hK : GoodAt E₀ K ψ)
@@ -558,7 +555,6 @@ open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftin
 noncomputable section
 namespace TwistedShimuraCohomology
 open _root_.UnitarySimilitudeShimura
-export _root_.UnitarySimilitudeShimura (hk)
 namespace PointReduction₂
 open _root_.UnitarySimilitudeShimura.B1
 export _root_.UnitarySimilitudeShimura.B1 (norm_lt_one_iff)
@@ -602,10 +598,9 @@ open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftin
 noncomputable section
 namespace TwistedShimuraCohomology
 open _root_.UnitarySimilitudeShimura
-export _root_.UnitarySimilitudeShimura (HFn hk)
 namespace PointReduction₂
 open _root_.UnitarySimilitudeShimura.B1
-export _root_.UnitarySimilitudeShimura.B1 (finite_doubleCoset_of_isOpen_isCompact hfin hr mk_out_mul isRightInvariantUnder_out)
+export _root_.UnitarySimilitudeShimura.B1 (finite_doubleCoset_of_isOpen_isCompact)
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
   [StarModule k B] [FiniteDimensional k B] {N : ℕ} {C : AdelicConjHermitianUnit k B} {w : Pl k} {ψ : Spl B N w}
   [NeZero N] {E₀ : Fld} {K : Subgroup (TwistedUnitarySimilitudeGroup B C)} (J : Inc (C := C) ψ) (hK : GoodAt E₀ K ψ)
@@ -687,7 +682,6 @@ open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftin
 noncomputable section
 namespace TwistedShimuraCohomology
 open _root_.UnitarySimilitudeShimura
-export _root_.UnitarySimilitudeShimura (hk qw)
 open _root_.HilbertGaloisRepresentation.TwistedShimuraCohomology.PointReduction₂ in
 open _root_.UnitarySimilitudeShimura.B1 hiding LeviFunctionExtension leviFunction_aux_eq leviFunction_aux_ne Inc mem_parahoricLevel_of_mem_of_mem_levi isCompact_parahoricLevel_of_continuous parahoricLevel_le isOpen_parahoricLevel_of_continuous isSmallFirstColumn_of_mem_parahoricLevel PP FixedPointInnerSum fixedPointInnerSum_act_of_mem fixedPointSum_eq_aux fixedPointInnerSum_eq_of_igusa fixedPointInnerSum_eq_of_red_eq fixedPointInnerSum_eq_zero_of_two_le_finrank bound_mulL bound_mulR ctG globalConstantTerm_mul_left₂ globalConstantTerm_mul_right₂ exists_unipotent_of_globalConstantTerm_ne_zero₂ constantTerm_levi_eq localComponent_inv_eq_one_of_isOppositeCentral splitComponent_inv_mul splitComponent_mul splitComponent_mul_inv splitComponent_one val_splitComponentGL localComponent_eq_one_of_isOppositeCentral e0_mem exists_std ext_exists finrank_act fixedPoints_ordinaryFixedPointCount frob_u heckeFunction_constantTerm₂ red_act_eq_of_igusa₂ igusa_self_of_igusa actsTriviallyOnIgusa_one₂ inParabolic_of_mem_levi inParabolic_one isUni_conj kills_conv kills_globalHeckeLift parahoricLevel_doubleCoset_inter_levi two_le_finrank_of_not_igusa pt_red red_K red_act_unipotent_mul_levi₂ red_eq_of_igusa₂ slope_bound in
 theorem fixedPointsViaConstantTerm_of : StSoft → FixedPointsViaConstantTerm := by

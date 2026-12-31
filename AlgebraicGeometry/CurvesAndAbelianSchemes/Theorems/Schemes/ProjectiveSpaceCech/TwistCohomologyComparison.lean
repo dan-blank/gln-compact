@@ -25,7 +25,7 @@ section AltCech
 
 variable (R : Type u) [CommRing R] (n : ℕ) (d : ℤ)
 
-namespace Twist p2m_export "ProjSpaceCech.Twist" "Mon Mon.incl faceRes d d_apply H" end Twist
+namespace Twist p2m_export "ProjSpaceCech.Twist" "H" end Twist
 p2m_open_scoped "ProjSpaceCech.Twist" in
 
 theorem Twist.d_sq (i : ℕ) :
@@ -148,7 +148,7 @@ section Bridge
 variable {R : Type u} [CommRing R] {n : ℕ}
 variable (d₀ : ℤ)
 
-namespace GradedModule p2m_export "ProjSpaceCech.GradedModule" "monMul monMul_congr monMul_add_apply monMul_mem_grade Frac Frac.supp_add sec sec.mk sec_mk_eq secMkAt secIncl secIncl_mk cochain faceRes d d_apply H freeGrade freeGrade_of_nonneg free free_monMul_apply free_monMul_injective FD prod_X_pow_mem_freeGrade mk M xMul grade Frac.num" end GradedModule
+namespace GradedModule p2m_export "ProjSpaceCech.GradedModule" "free mk M xMul grade Frac.num" end GradedModule
 p2m_open_scoped "ProjSpaceCech.GradedModule" in
 
 theorem GradedModule.toNat_sub_neg_toNat (b : ℤ) :

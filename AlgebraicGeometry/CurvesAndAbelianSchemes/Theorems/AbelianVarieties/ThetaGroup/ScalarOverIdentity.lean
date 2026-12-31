@@ -21,9 +21,9 @@ open scoped BigOperators
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec.map_preimage Scheme.Modules.pullback Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Spec Spec.map Scheme Scheme.Modules.Hom.id_app Spec.preimage Scheme.Modules Scheme.ΓSpecIso Polarisation.ThetaPt PolarisedAbelianScheme Scheme.Modules.IsInvertible"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.pullback Hom.id_app Hom Γ Modules.Hom.comp_app empty Modules.Hom Modules.Hom.id_app Hom.comp_app Modules Opens ΓSpecIso Modules.IsInvertible"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.pullback Hom.id_app Hom Γ Modules.Hom.comp_app empty Modules.Hom Modules.Hom.id_app Hom.comp_app Modules Opens ΓSpecIso"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "pushforward pullback Hom.comp_app pushforwardId pushforwardId_inv_app_app Hom pushforward_map_app Hom.id_app pullbackPushforwardAdjunction pullbackId conjugateEquiv_pullbackId_hom topRes topRes_top IsInvertible IsInvertible.pullback pullbackLocalSection pullbackLocalSection_def IsInvertible.exists_forall_app_eq_smul IsInvertible.eq_one_of_forall_smul_eq"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "pushforward pullback Hom.comp_app pushforwardId pushforwardId_inv_app_app Hom pushforward_map_app Hom.id_app pullbackPushforwardAdjunction pullbackId conjugateEquiv_pullbackId_hom topRes topRes_top IsInvertible.pullback pullbackLocalSection pullbackLocalSection_def IsInvertible.exists_forall_app_eq_smul IsInvertible.eq_one_of_forall_smul_eq"
 namespace C8a
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
@@ -93,7 +93,7 @@ theorem exists_units_forall_actOf_eq_smul {X : Scheme.{0}} (M : X.Modules) (hM :
 end AlgebraicGeometry.Scheme.Modules.C8a
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Spec.map_preimage Scheme.Modules.pullback Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Spec Spec.map Scheme Scheme.Modules.Hom.id_app Spec.preimage Scheme.Modules Scheme.ΓSpecIso Polarisation.ThetaPt PolarisedAbelianScheme Scheme.Modules.IsInvertible"
+p2m_export "AlgebraicGeometry" "Spec.map_preimage Scheme.Modules.pullback Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Spec Spec.map Scheme Scheme.Modules.Hom.id_app Spec.preimage Scheme.Modules Scheme.ΓSpecIso"
 namespace PolarisedAbelianScheme
 p2m_export "AlgebraicGeometry.PolarisedAbelianScheme" "Iso IsPullback pol_isInvertible bundle L A f pol"
 namespace C8a
@@ -119,11 +119,11 @@ theorem exists_units_baseScalar_eq {g d n : ℕ} {S : Type} [CommRing S] (u : Po
 end AlgebraicGeometry.PolarisedAbelianScheme.C8a
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Spec.map_preimage Scheme.Modules.pullback Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Spec Spec.map Scheme Scheme.Modules.Hom.id_app Spec.preimage Scheme.Modules Scheme.ΓSpecIso Polarisation.ThetaPt PolarisedAbelianScheme Scheme.Modules.IsInvertible"
+p2m_export "AlgebraicGeometry" "Spec.map_preimage Scheme.Modules.pullback Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Spec Spec.map Scheme Scheme.Modules.Hom.id_app Spec.preimage Scheme.Modules Scheme.ΓSpecIso"
 namespace Polarisation
-p2m_export "AlgebraicGeometry.Polarisation" "translate_one translate ThetaPt ThetaPt.act baseScalar"
+p2m_export "AlgebraicGeometry.Polarisation" "translate_one translate ThetaPt.act baseScalar"
 namespace ThetaPt
-p2m_export "AlgebraicGeometry.Polarisation.ThetaPt" "one inv act pt iso"
+p2m_export "AlgebraicGeometry.Polarisation.ThetaPt" "one inv pt iso"
 p2m_open "AlgebraicGeometry.Polarisation.ThetaPt AlgebraicGeometry.Polarisation AlgebraicGeometry"
 
 theorem act_eq_actOf_translate {S : Type} [CommRing S] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of S)} {L : RelativeGroupLaw S f}

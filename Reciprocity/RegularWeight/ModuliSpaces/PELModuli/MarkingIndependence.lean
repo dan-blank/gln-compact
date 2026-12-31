@@ -78,7 +78,7 @@ noncomputable section
 namespace SG.MarkingIndependence
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.LevelStructurePoints
-export _root_.UnitaryShimuraModels.LevelStructurePoints (HCl HEt EulerCharacteristicProperty PolarisationKernelFinite HTh finrank_pol fld_indep fld_span ktriv locIso ofType root specMap_algebraMap_self_eq_id toId toId_val very)
+export _root_.UnitaryShimuraModels.LevelStructurePoints (HCl HEt EulerCharacteristicProperty PolarisationKernelFinite HTh finrank_pol fld_indep fld_span ktriv locIso ofType root specMap_algebraMap_self_eq_id toId_val very)
 open AbS UnitaryShimuraModels.Cl
 
 variable {k : Type} [Field k] [NumberField k] {D : Dat k} {Ω : Type} [Field Ω] [IsAlgClosed Ω] [CharZero Ω]

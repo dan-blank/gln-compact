@@ -12,9 +12,9 @@ universe u
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme Scheme.Modules Scheme.Modules.unitAutSection"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "ringCatSheaf Γ topIso Modules Opens PresheafOfModules Modules.unitAutSection"
+p2m_export "AlgebraicGeometry.Scheme" "ringCatSheaf Γ topIso Modules Opens PresheafOfModules"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "presheaf map_smul unitAutSection"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "presheaf map_smul"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 variable {Y : Scheme.{u}}

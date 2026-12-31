@@ -119,9 +119,9 @@ p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "IsLocallyNoetherian Scheme Scheme.Modules Scheme.Modules.map_smul Scheme.Modules.IsInvertible Scheme.bijective_presheaf_map_inf_of_isIntegrallyClosed_stalk"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Γ Modules Opens Modules.map_smul restrict Modules.IsInvertible bijective_presheaf_map_inf_of_isIntegrallyClosed_stalk"
+p2m_export "AlgebraicGeometry.Scheme" "Γ Modules Opens Modules.map_smul restrict"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "presheaf isSheaf restrict map_smul IsInvertible IsFrameOn exists_isFrameOn_of_pullback_iso_unit"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "presheaf isSheaf restrict map_smul IsFrameOn exists_isFrameOn_of_pullback_iso_unit"
 namespace HartogsLineBundle
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
@@ -278,9 +278,9 @@ p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "IsLocallyNoetherian Scheme.Modules.pullback Scheme.Modules.Hom Scheme Scheme.Modules.Hom.isIso_iff_isIso_app Scheme.Modules.pullbackPushforwardAdjunction Scheme.Modules Scheme.Opens Scheme.Opens.opensRange_ι Scheme.Modules.IsInvertible"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.pushforward Modules.pullback Hom Γ Modules.Hom Modules.Hom.isIso_iff_isIso_app Modules.pullbackPushforwardAdjunction Modules Opens Opens.opensRange_ι Modules.IsInvertible"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.pushforward Modules.pullback Hom Γ Modules.Hom Modules.Hom.isIso_iff_isIso_app Modules.pullbackPushforwardAdjunction Modules Opens Opens.opensRange_ι"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "pushforward pullback presheaf Hom isSheaf Hom.isIso_iff_isIso_app pullbackPushforwardAdjunction IsInvertible IsFrameOn pullbackLocalSection pullbackLocalSection_zero pullbackLocalSection_sub pullbackLocalSection_smul map_homOfLE_pullbackLocalSection IsInvertible.bijective_presheaf_map_inf_of_isIntegrallyClosed_stalk exists_isFrameOn_of_pullback_iso_unit"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "pushforward pullback presheaf Hom isSheaf Hom.isIso_iff_isIso_app pullbackPushforwardAdjunction IsFrameOn pullbackLocalSection pullbackLocalSection_zero pullbackLocalSection_sub pullbackLocalSection_smul map_homOfLE_pullbackLocalSection IsInvertible.bijective_presheaf_map_inf_of_isIntegrallyClosed_stalk exists_isFrameOn_of_pullback_iso_unit"
 namespace NormalS2
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 

@@ -38,7 +38,6 @@ end AdmissibleClasses.P
 namespace AdmissibleClasses.P.SO.N
 end AdmissibleClasses.P.SO.N
 namespace AdmissibleClasses.P.SO
-export _root_.SolubleTowers (Cmp)
 end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P.SO.Ai
 export _root_.SolubleTowers.CyclicPatching (isTotallyComplex_of_le₃)
@@ -91,13 +90,11 @@ end AdmissibleClasses.P.SO.N
 namespace AdmissibleClasses.P.SO.SolubleInductiveStep
 end AdmissibleClasses.P.SO.SolubleInductiveStep
 namespace AdmissibleClasses.P.SO
-export _root_.SolubleTowers (SplitImaginaryQuadraticExists₂ Cmp InfCharTensorTotallyComplex)
 end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P.SO.InfinityTypeLifts
-export _root_.SolubleTowers.QuadraticAdmissibleFields (mix_up infTw)
+export _root_.SolubleTowers.QuadraticAdmissibleFields (infTw)
 end AdmissibleClasses.P.SO.InfinityTypeLifts
 namespace AdmissibleClasses.P.SO.Ai
-export _root_.SolubleTowers.CyclicPatching (isTotallyComplex_of_le₃)
 end AdmissibleClasses.P.SO.Ai
 namespace AdmissibleClasses.P.SO.AdmissibleCyclicExtensions
 export _root_.SolubleTowers.In (card_fib)
@@ -234,7 +231,6 @@ namespace AdmissibleClasses.P.SO.CentralSymmetricInfinityType
 export _root_.SolubleTowers.E3 (unitary_singleton_of_unitary₂ hs infChar_isobaric_add hs_zero hs_one hs_rec)
 end AdmissibleClasses.P.SO.CentralSymmetricInfinityType
 namespace AdmissibleClasses.P.SO
-export _root_.SolubleTowers (TPw)
 end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P
 section
@@ -352,11 +348,8 @@ end
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.SO
-export _root_.SolubleTowers (AutomorphicTransferInputs PlaceDictionary₃ C4g TPw)
+export _root_.SolubleTowers (AutomorphicTransferInputs PlaceDictionary₃ C4g)
 end AdmissibleClasses.P.SO
-namespace AdmissibleClasses.P.SO.SolubleCaseSixthAuxiliary
-export _root_.SolubleTowers.AlmostEverywhereTempered (tempered_of_spherical_of_halfIntegral_exponents)
-end AdmissibleClasses.P.SO.SolubleCaseSixthAuxiliary
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]

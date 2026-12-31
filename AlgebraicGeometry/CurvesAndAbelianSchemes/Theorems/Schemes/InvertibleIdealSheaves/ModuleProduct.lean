@@ -16,9 +16,9 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "exists_basicOpen_le_affine_inter Scheme IsAffineOpen Scheme.Modules Scheme.IdealSheafData Scheme.Modules.sheafify Scheme.Modules.tensorIsoSheafify Scheme.IdealSheafData.IsInvertible"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "forget ringCatSheaf Hom Γ affineBasicOpen affineOpens basicOpen isBasis_affineOpens Modules Opens grothendieckTopology basicOpen_le PresheafOfModules IdealSheafData Modules.sheafify Modules.tensorIsoSheafify IdealSheafData.IsInvertible"
+p2m_export "AlgebraicGeometry.Scheme" "forget ringCatSheaf Hom Γ affineBasicOpen affineOpens basicOpen isBasis_affineOpens Modules Opens grothendieckTopology basicOpen_le PresheafOfModules IdealSheafData"
 namespace IdealSheafData
-p2m_export "AlgebraicGeometry.Scheme.IdealSheafData" "ideal_mul map subscheme map_id ideal map_comp inclusion subschemeι map_ideal ker_subschemeι_app module IsInvertible"
+p2m_export "AlgebraicGeometry.Scheme.IdealSheafData" "ideal_mul map subscheme map_id ideal map_comp inclusion subschemeι map_ideal ker_subschemeι_app module"
 p2m_open "AlgebraicGeometry.Scheme.IdealSheafData AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 variable {X : Scheme.{u}} (I : X.IdealSheafData)

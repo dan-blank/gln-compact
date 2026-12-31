@@ -9,9 +9,9 @@ p2m_open "CategoryTheory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Sche
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Modules.pullback Scheme Scheme.Modules Scheme.Modules.IsLocallyFreeOfRank"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.pullback Modules Opens Modules.IsLocallyFreeOfRank"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.pullback Modules Opens"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "pullback pullbackCongr pullbackComp IsLocallyFreeOfRank"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "pullback pullbackCongr pullbackComp"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 theorem opensMap_final' {X Y : Scheme.{u}} (f : X ⟶ Y) : (TopologicalSpace.Opens.map f.base).Final :=

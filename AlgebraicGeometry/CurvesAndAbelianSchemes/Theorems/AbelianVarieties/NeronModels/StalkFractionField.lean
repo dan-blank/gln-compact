@@ -354,7 +354,6 @@ theorem isOpenImmersion_opensRange_ι_comp_translate
 end NeronModelInfra.L0
 
 namespace NeronModelInfra
-p2m_export "NeronModelInfra" "specGenericFibreInclusion SchemeHomOver genericFibreRestrict schemeHomOverComp schemeHomOverComp_coe ComponentReading range_specGenericFibreInclusion_eq_basicOpen"
 namespace L0
 p2m_open "NeronModelInfra"
 

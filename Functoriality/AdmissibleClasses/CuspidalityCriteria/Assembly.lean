@@ -10,10 +10,10 @@ import Functoriality.Statements.Assembly.AutomorphicRepresentations.CuspidalityC
 import Functoriality.Statements.AutomorphicForms.CentralCharacter.ScalarSubquotient
 import Functoriality.Statements.ArchimedeanParameters.ContinuousCharacters
 namespace AdmissibleClasses.P.CuspidalityCriteria₃
-export _root_.TransferCuspidality (js bc automorphicInductionSatake)
+export _root_.TransferCuspidality (js)
 end AdmissibleClasses.P.CuspidalityCriteria₃
 namespace AdmissibleClasses.P.CuspidalityCriteria₃.R
-export _root_.TransferCuspidality.R (rd0 SatakeFamilyBasics ParameterFamilyComparison IsUnitaryCuspidal Par SymOf USum Eig TenOf ResOf IndOf)
+export _root_.TransferCuspidality.R (rd0)
 end AdmissibleClasses.P.CuspidalityCriteria₃.R
 namespace AdmissibleClasses.P.CuspidalityCriteria₃.R.SymTensorParameters
 export _root_.TransferCuspidality.R.SymTensorParameters (unitarySum_of_formal_zero pureAE_zero_of_temperedAE)
@@ -216,10 +216,10 @@ end
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.CuspidalityCriteria₃.CuspidalityAssembly₂
-export _root_.TransferCuspidality.CuspidalityAssembly (localIsogenyCalculus_holds finite matchingFunctoriality₂ artinQ artinP modAll representation_family_dictionary core classification mackeyAll adjAll galIrrAll critAll soluble)
+export _root_.TransferCuspidality.CuspidalityAssembly (finite matchingFunctoriality₂ artinQ artinP classification mackeyAll galIrrAll soluble)
 end AdmissibleClasses.P.CuspidalityCriteria₃.CuspidalityAssembly₂
 namespace AdmissibleClasses.P.CuspidalityCriteria₃
-export _root_.TransferCuspidality (classFunctionMatching₂ finite_galois_character_reciprocity finite_order_character_is_galois finiteGroupCharacterTheory cheb basedRingBasicLemmas_holds towerClebschGordanLaws_holds tensorGL2GL2EqualAdjoint_holds primeRank_baseChange_not_cuspidal_induced suba primeRank_baseChange_of_induced baseChangeInductionTransitive_holds rk1 continuous_galois_character_reciprocity invariant_irreducible_extends soluble_tower_closure)
+export _root_.TransferCuspidality (classFunctionMatching₂ finite_galois_character_reciprocity finite_order_character_is_galois finiteGroupCharacterTheory cheb towerClebschGordanLaws_holds tensorGL2GL2EqualAdjoint_holds primeRank_baseChange_not_cuspidal_induced suba primeRank_baseChange_of_induced baseChangeInductionTransitive_holds rk1 continuous_galois_character_reciprocity invariant_irreducible_extends soluble_tower_closure)
 end AdmissibleClasses.P.CuspidalityCriteria₃
 namespace AdmissibleClasses.P
 section
@@ -244,7 +244,7 @@ end
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.CuspidalityCriteria₃.R
-export _root_.TransferCuspidality.R (rd1 basic_representation_family_dictionary rd3 twists ePole infl contragredient_arithmetic_frobenius cjb)
+export _root_.TransferCuspidality.R (rd1 basic_representation_family_dictionary rd3 twists ePole infl contragredient_arithmetic_frobenius)
 end AdmissibleClasses.P.CuspidalityCriteria₃.R
 namespace AdmissibleClasses.P
 section

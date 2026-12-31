@@ -94,7 +94,7 @@ noncomputable section
 namespace SG.PELLevelCondition
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Hf
-export _root_.UnitaryShimuraModels.Hf (QI dense_of_inj exists_homScheme hom_ext_fam nrm_hom pushPoint_app exists_QI_of_baseChange isQuasiInverse_iff sec_uniq sec_up sec_zero specMap_ringHom_id₅ tors_open tors_zero)
+export _root_.UnitaryShimuraModels.Hf (QI dense_of_inj exists_homScheme hom_ext_fam nrm_hom pushPoint_app exists_QI_of_baseChange isQuasiInverse_iff sec_uniq sec_up sec_zero tors_open tors_zero)
 open AbS Cl
 variable {k : Type} [Field k] [NumberField k] {D : Dat k} {i j : Lev D}
 variable {T T' : Type} [CommRing T] [CommRing T'] {σ : T →+* T'}
@@ -267,7 +267,7 @@ noncomputable section
 namespace SG.PELLevelCondition
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Hf
-export _root_.UnitaryShimuraModels.Hf (bilinear_app_of_locallyIso ex_inv exists_homScheme hom_desc isQuasiInverse_iff specMap_algebraMap_eq_id tors_open)
+export _root_.UnitaryShimuraModels.Hf (bilinear_app_of_locallyIso ex_inv hom_desc specMap_algebraMap_eq_id)
 open AbS Cl
 variable {k : Type} [Field k] [NumberField k] {D : Dat k} {i j : Lev D}
 theorem cond_desc (bcE : AbelianSchemeBaseChangeExists) (bcH : HomBaseChange) (isog : IsogOf) (fac : Factor) (ob : ObjectBaseChangeCompatibility) (p : Par i j) {T : Type}
@@ -411,7 +411,7 @@ noncomputable section
 namespace SG.PELLevelCondition
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Hf
-export _root_.UnitaryShimuraModels.Hf (cz ex_geom exists_ringHom_spm_eq sect specMap_algebraMap_eq_id specMap_injective₇)
+export _root_.UnitaryShimuraModels.Hf (cz ex_geom exists_ringHom_spm_eq sect specMap_injective₇)
 open AbS Cl
 variable {k : Type} [Field k] [NumberField k] {D : Dat k} {i j : Lev D}
 theorem full_of_sh (ob : ObjectBaseChangeCompatibility) {M : ℕ} {hM : 0 < M} {K : Type} [Field K] [CharZero K] {s₀ : 𝓞 k →+* K}
@@ -430,7 +430,7 @@ theorem full_of_sh (ob : ObjectBaseChangeCompatibility) {M : ℕ} {hM : 0 < M} {
 end SG.PELLevelCondition
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS AbelianSchemeBaseChangeExists HomBaseChange Factor IsogOf Sp spm)
+export _root_.UnitaryShimuraModels (AbelianSchemeBaseChangeExists HomBaseChange Factor IsogOf)
 open _root_.MiddleDegreeVanishing.SG.PELLevelCondition
 open _root_.UnitaryShimuraModels.Hf hiding Cond Full IsLocalBaseChange Par Pn ExtraTorsionCombination Qc_tors cL cond_desc cond_of_rel eta_Qc ex_c full_of_adm full_of_sh g_nsmul nsmul_inv sec_app yv exists_sub_mem_lattice_of_nsmul_mem
 open AbS Cl

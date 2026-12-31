@@ -4,7 +4,7 @@ p2m_open "TateCurve FermatProofs.S_TateCurve_pointX_normalForm.TateCurve IsUltra
 open scoped NNReal
 
 namespace TateCurve
-p2m_export "TateCurve" "tateXTerm yfun tateXTerm_inv tateYTerm_inv nnnorm_tateXTerm_of_lt_one nnnorm_tateYTerm_of_lt_one xTerm yTerm xTerm_zero yTerm_zero summable_xTerm summable_yTerm s₁ pointX pointY term b sOne_eq_tsum_tateXTerm"
+p2m_export "TateCurve" "tateXTerm yfun tateXTerm_inv nnnorm_tateXTerm_of_lt_one xTerm yTerm summable_xTerm s₁ pointX pointY term b sOne_eq_tsum_tateXTerm"
 p2m_open "TateCurve"
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K]
 

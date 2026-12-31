@@ -29,7 +29,7 @@ set_option autoImplicit false
 universe u
 
 namespace TwoChartCech
-p2m_export "TwoChartCech" "Cover Sections Sections.cechDiff_apply Cover.lineBundle_r0_apply Cover.lineBundle_r1_apply kerMap cokerMap"
+p2m_export "TwoChartCech" "Cover Sections Sections.cechDiff_apply Cover.lineBundle_r0_apply Cover.lineBundle_r1_apply"
 namespace Sk1
 p2m_open "TwoChartCech"
 

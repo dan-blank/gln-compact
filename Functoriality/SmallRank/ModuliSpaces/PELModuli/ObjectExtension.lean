@@ -23,10 +23,6 @@ open AbS UnitaryShimuraModels.Cl AlgebraicGeometry.Polarisation AlgebraicGeometr
 open scoped MonoidalCategory
 
 variable {k : Type} [Field k] [NumberField k] {D : Dat k} {i : Lev D}
-section
-variable {O K : Type} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Field K] [Algebra O K]
-  [IsFractionRing O K] {g : ℕ} {Y : AbS O g} {X : AbS K g} {q : X.A ⟶ Y.A} (hb : IsBC (algebraMap O K) Y X q)
-end
 
 theorem exists_extension_over_valuationRing₂ {O K : Type} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Field K] [Algebra O K]
     [IsFractionRing O K] (u : NaiveModuliObject₃ i K) (Y : AbS O D.g) (q : u.X.A ⟶ Y.A) (hn : IsUnit (i.n : O))
@@ -183,7 +179,7 @@ end
 section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (bcEx_holds bcHom_holds GoodRed)
+export _root_.UnitaryShimuraModels (bcEx_holds bcHom_holds)
 theorem objectExtension_holds₂ : ExtObj := objectExtension_of_objectBaseChange (objectBaseChange_of_baseChange bcEx_holds bcHom_holds)
 end SG
 

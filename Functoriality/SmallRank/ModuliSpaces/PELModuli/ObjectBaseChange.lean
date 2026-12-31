@@ -14,7 +14,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra Good
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS AbelianSchemeBaseChangeExists HomBaseChange Inv RosatiCompatiblePullback Sp SymmetricPullback ofPolarisedAbelianScheme spm)
+export _root_.UnitaryShimuraModels (AbelianSchemeBaseChangeExists HomBaseChange RosatiCompatiblePullback SymmetricPullback ofPolarisedAbelianScheme)
 open AbS Cl
 variable {k : Type} [Field k] [NumberField k]
 theorem PELObjectBaseChange.exists_pObj_baseChange (hS : SymmetricPullback) (hR : RosatiCompatiblePullback) (bc : AbelianSchemeBaseChangeExists) (bh : HomBaseChange) (D : Dat k) {T T' : Type} [CommRing T] [CommRing T']
@@ -54,7 +54,6 @@ open scoped TensorProduct
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS)
 open AbS
 end SG
 
@@ -67,11 +66,11 @@ open scoped TensorProduct
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS lieBC_holds lieEx_holds)
+export _root_.UnitaryShimuraModels (lieBC_holds lieEx_holds)
 open AbS
 namespace PELObjectBaseChange
 open _root_.UnitaryShimuraModels.Obj
-export _root_.UnitaryShimuraModels.Obj (eigenspace_vanishing_baseChange isDifferential_baseChange rank_base_change Φ Φ_alg)
+export _root_.UnitaryShimuraModels.Obj (isDifferential_baseChange rank_base_change Φ Φ_alg)
 variable {T T' : Type} [CommRing T] [CommRing T'] {g : ℕ} {X : AbS T g} {X' : AbS T' g} {gA : X'.A ⟶ X.A}
 variable {k : Type} [Field k] [NumberField k]
 namespace EigenspaceRankBaseChange
@@ -129,7 +128,6 @@ end
 section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbelianSchemeBaseChangeExists HomBaseChange RosatiCompatiblePullback SymmetricPullback)
 theorem objectBaseChange_of_pullback₂ (hS : SymmetricPullback) (hR : RosatiCompatiblePullback) (bc : AbelianSchemeBaseChangeExists) (bh : HomBaseChange) : ObjectBaseChangeCompatibility := by
   intro k _ _ D T T' _ _ φ
   exact ⟨fun i u => PELObjectBaseChange.exists_nObj_baseChange hS hR bh D i φ u, fun t u => PELObjectBaseChange.exists_pObj_baseChange hS hR bc bh D φ t u,
@@ -141,7 +139,7 @@ end
 section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbelianSchemeBaseChangeExists HomBaseChange RosatiCompatiblePullback SymmetricPullback rosatiCompatiblePullback_holds symmetricPullback_holds)
+export _root_.UnitaryShimuraModels (rosatiCompatiblePullback_holds symmetricPullback_holds)
 theorem objectBaseChange_of_baseChange (bc : AbelianSchemeBaseChangeExists) (bh : HomBaseChange) : ObjectBaseChangeCompatibility := objectBaseChange_of_pullback₂ symmetricPullback_holds rosatiCompatiblePullback_holds bc bh
 end SG
 
@@ -153,7 +151,6 @@ open scoped TensorProduct
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS ExistsUniqueLieDifferential)
 open AbS
 namespace PELObjectBaseChange
 open _root_.UnitaryShimuraModels.Obj

@@ -24,11 +24,11 @@ noncomputable section
 open IsDedekindDomain Polynomial
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "Place.restrict_fiber_finite Place.mem_fiber FundamentalIdentity SumRamificationInertia Place Place.ext HasPrincipalDivisors Pic"
+p2m_export "AlgebraicCurve" "Place.mem_fiber SumRamificationInertia Place Place.ext HasPrincipalDivisors Pic"
 p2m_open "AlgebraicCurve"
 
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ramificationIndex ramificationIndex_pos restrict restrict_toValuationSubring ord_restrict restrict_fiber_finite restrictInclusion restrictResidueMap inertiaDeg fiber mem_fiber ext ResidueField deg adicValuation_coe_eq_one_iff ord ord_mul ord_inv ord_coe_irreducible ord_zpow isPrincipalIdealRing_valuationSubring ne_top' algebraMap_mem' toValuationSubring isPrincipalIdealRing' mk"
+p2m_export "AlgebraicCurve.Place" "ramificationIndex ramificationIndex_pos restrict restrict_toValuationSubring ord_restrict restrictInclusion inertiaDeg fiber ResidueField deg adicValuation_coe_eq_one_iff ord ord_mul ord_inv ord_coe_irreducible ord_zpow isPrincipalIdealRing_valuationSubring ne_top' algebraMap_mem' toValuationSubring isPrincipalIdealRing' mk"
 p2m_open "AlgebraicCurve.Place"
 
 section IntegrallyClosed
@@ -180,11 +180,10 @@ noncomputable section
 open IsDedekindDomain WithZero IsLocalRing
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "Place.restrict_fiber_finite Place.mem_fiber FundamentalIdentity SumRamificationInertia Place Place.ext HasPrincipalDivisors Pic"
 p2m_open "AlgebraicCurve"
 
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ramificationIndex ramificationIndex_pos restrict restrict_toValuationSubring ord_restrict restrict_fiber_finite restrictInclusion restrictResidueMap inertiaDeg fiber mem_fiber ext ResidueField deg adicValuation_coe_eq_one_iff ord ord_mul ord_inv ord_coe_irreducible ord_zpow isPrincipalIdealRing_valuationSubring ne_top' algebraMap_mem' toValuationSubring isPrincipalIdealRing' mk"
+p2m_export "AlgebraicCurve.Place" "ne_top' algebraMap_mem' toValuationSubring isPrincipalIdealRing' mk"
 p2m_open "AlgebraicCurve.Place"
 
 section Uniqueness

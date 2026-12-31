@@ -19,7 +19,7 @@ p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Surjective Scheme.Hom.le_ker_comp SmoothOfRelativeDimension Scheme.Hom Scheme.IdealSheafData.map_ker IsFinite Scheme Smooth Scheme.IdealSheafData.le_map_iff_comap_le Scheme.IdealSheafData.comap_top Flat IsClosedImmersion IsSeparated IsClosedImmersion.lift IsClosedImmersion.lift_fac Scheme.Hom.one_le_finrank_iff_surjective LocallyOfFinitePresentation Scheme.Hom.finrank_eq_one_of_isIso Scheme.IdealSheafData prodKerGraph prodKerGraph_zero prodKerGraph_succ RelEffCartierDiv.I_eq_top_of_degree_zero graphOver graphOver_fst RelEffCartierDiv.ofPoint graphOver_snd_assoc RelEffCartierDiv mapOnProdOver mapOnProdOver_fst mapOnProdOver_snd RelEffCartierDiv.pullbackAlong_comp RelEffCartierDiv.I RelEffCartierDiv.exists_I_eq_ker_graphOver_mul RelEffCartierDiv.isInvertible_I RelEffCartierDiv.pullbackAlong_ofPoint Scheme.IdealSheafData.comap_mul Scheme.Hom.finrank_comp_of_finrank_eq_const"
 namespace RelEffCartierDiv
-p2m_export "AlgebraicGeometry.RelEffCartierDiv" "I_eq_top_of_degree_zero ofPoint pullbackAlong pullbackAlong_comp I flat isFinite finrank_eq locallyOfFinitePresentation exists_I_eq_ker_graphOver_mul isInvertible_I pullbackAlong_ofPoint"
+p2m_export "AlgebraicGeometry.RelEffCartierDiv" "pullbackAlong I flat isFinite finrank_eq locallyOfFinitePresentation"
 p2m_open "AlgebraicGeometry.RelEffCartierDiv AlgebraicGeometry"
 
 variable {𝒞 S : Scheme.{u}} {f : 𝒞 ⟶ S} {r : ℕ} {T : Scheme.{u}} {g : T ⟶ S}
@@ -72,7 +72,7 @@ private lemma _root_.AlgebraicGeometry.RelEffCartierDiv.liftOfLE_ι_fst (D : Rel
     D.liftOfLE q hq a ha h ≫ D.I.subschemeι ≫ pullback.fst f g = a := by
   rw [liftOfLE_ι_assoc, pullback.lift_fst]
 
-p2m_export "AlgebraicGeometry.RelEffCartierDiv" "liftOfLE_ι_fst liftOfLE_ι_fst_assoc"
+p2m_export "AlgebraicGeometry.RelEffCartierDiv" "liftOfLE_ι_fst"
 @[reassoc (attr := simp)]
 private lemma _root_.AlgebraicGeometry.RelEffCartierDiv.liftOfLE_ι_snd (D : RelEffCartierDiv f r g) {T' : Scheme.{u}} {g' : T' ⟶ S}
     (q : T' ⟶ T) (hq : q ≫ g = g') (a : T' ⟶ 𝒞) (ha : a ≫ f = g')
@@ -80,7 +80,7 @@ private lemma _root_.AlgebraicGeometry.RelEffCartierDiv.liftOfLE_ι_snd (D : Rel
     D.liftOfLE q hq a ha h ≫ D.I.subschemeι ≫ pullback.snd f g = q := by
   rw [liftOfLE_ι_assoc, pullback.lift_snd]
 
-p2m_export "AlgebraicGeometry.RelEffCartierDiv" "liftOfLE_ι_snd liftOfLE_ι_snd_assoc"
+p2m_export "AlgebraicGeometry.RelEffCartierDiv" "liftOfLE_ι_snd"
 
 private lemma _root_.AlgebraicGeometry.RelEffCartierDiv.hom_subscheme_ext (D : RelEffCartierDiv f r g) {T' : Scheme.{u}}
     {s s' : T' ⟶ D.I.subscheme}
@@ -109,9 +109,9 @@ p2m_export "AlgebraicGeometry.RelEffCartierDiv" "pullbackAlong_I_le_ker_graphOve
 end AlgebraicGeometry.RelEffCartierDiv
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Surjective Scheme.Hom.le_ker_comp SmoothOfRelativeDimension Scheme.Hom Scheme.IdealSheafData.map_ker IsFinite Scheme Smooth Scheme.IdealSheafData.le_map_iff_comap_le Scheme.IdealSheafData.comap_top Flat IsClosedImmersion IsSeparated IsClosedImmersion.lift IsClosedImmersion.lift_fac Scheme.Hom.one_le_finrank_iff_surjective LocallyOfFinitePresentation Scheme.Hom.finrank_eq_one_of_isIso Scheme.IdealSheafData prodKerGraph prodKerGraph_zero prodKerGraph_succ RelEffCartierDiv.I_eq_top_of_degree_zero graphOver graphOver_fst RelEffCartierDiv.ofPoint graphOver_snd_assoc RelEffCartierDiv mapOnProdOver mapOnProdOver_fst mapOnProdOver_snd RelEffCartierDiv.pullbackAlong_comp RelEffCartierDiv.I RelEffCartierDiv.exists_I_eq_ker_graphOver_mul RelEffCartierDiv.isInvertible_I RelEffCartierDiv.pullbackAlong_ofPoint Scheme.IdealSheafData.comap_mul Scheme.Hom.finrank_comp_of_finrank_eq_const"
+p2m_export "AlgebraicGeometry" "Surjective Scheme.Hom.le_ker_comp SmoothOfRelativeDimension Scheme.Hom Scheme.IdealSheafData.map_ker IsFinite Scheme Smooth Scheme.IdealSheafData.le_map_iff_comap_le Scheme.IdealSheafData.comap_top Flat IsClosedImmersion IsSeparated IsClosedImmersion.lift IsClosedImmersion.lift_fac Scheme.Hom.one_le_finrank_iff_surjective LocallyOfFinitePresentation Scheme.Hom.finrank_eq_one_of_isIso Scheme.IdealSheafData graphOver_snd_assoc RelEffCartierDiv.I"
 namespace RelEffCartierDiv
-p2m_export "AlgebraicGeometry.RelEffCartierDiv" "I_eq_top_of_degree_zero ofPoint pullbackAlong pullbackAlong_comp I flat isFinite finrank_eq locallyOfFinitePresentation exists_I_eq_ker_graphOver_mul isInvertible_I pullbackAlong_ofPoint"
+p2m_export "AlgebraicGeometry.RelEffCartierDiv" "I flat isFinite finrank_eq locallyOfFinitePresentation"
 namespace SplitProof
 p2m_open "AlgebraicGeometry.RelEffCartierDiv AlgebraicGeometry"
 

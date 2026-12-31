@@ -235,7 +235,7 @@ set_option autoImplicit false
 open IsLocalRing RingTheory
 
 namespace Module
-p2m_export "Module" "support mem_annihilator annihilator mk annihilator_eq_top_iff support_eq_empty_iff support_eq_zeroLocus length depth"
+p2m_export "Module" "support mem_annihilator annihilator mk support_eq_empty_iff support_eq_zeroLocus length depth"
 p2m_open "Module"
 
 variable (R M : Type*) [CommRing R] [IsLocalRing R] [AddCommGroup M] [Module R M]

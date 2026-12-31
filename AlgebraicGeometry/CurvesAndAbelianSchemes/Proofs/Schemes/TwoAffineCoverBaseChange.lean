@@ -14,9 +14,7 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Hom Scheme.Hom.appLE_comp_appLE Spec Scheme Scheme.Hom.app_eq_appLE Scheme.Hom.comp_preimage Scheme.ΓSpecIso RelPicard.baseChangeSnd Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.specMap RelPicard.LocallyOfFinitePresentation₂.stageHom Scheme.TwoAffineOpenCover.baseChangeSnd_preimage_U0 Scheme.TwoAffineOpenCover.baseChangeSnd_preimage_U1 Scheme.TwoAffineOpenCover.baseChangeSnd_preimage_inf RelPicard.isPullback_baseChangeSnd Scheme.TwoAffineOpenCover.exists_baseChangeIsos_structureSheaf"
 namespace RelPicard
-p2m_export "AlgebraicGeometry.RelPicard" "baseChangeSnd LocallyOfFinitePresentation₂.stageHom isPullback_baseChangeSnd"
 namespace LocallyOfFinitePresentation₂
-p2m_export "AlgebraicGeometry.RelPicard.LocallyOfFinitePresentation₂" "stageHom"
 namespace StageTransport
 p2m_open "AlgebraicGeometry.RelPicard.LocallyOfFinitePresentation₂ AlgebraicGeometry.RelPicard AlgebraicGeometry"
 
@@ -63,11 +61,9 @@ theorem exists_transportAlgEquiv :
 end AlgebraicGeometry.RelPicard.LocallyOfFinitePresentation₂.StageTransport
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.Hom Scheme.Hom.appLE_comp_appLE Spec Scheme Scheme.Hom.app_eq_appLE Scheme.Hom.comp_preimage Scheme.ΓSpecIso RelPicard.baseChangeSnd Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.specMap RelPicard.LocallyOfFinitePresentation₂.stageHom Scheme.TwoAffineOpenCover.baseChangeSnd_preimage_U0 Scheme.TwoAffineOpenCover.baseChangeSnd_preimage_U1 Scheme.TwoAffineOpenCover.baseChangeSnd_preimage_inf RelPicard.isPullback_baseChangeSnd Scheme.TwoAffineOpenCover.exists_baseChangeIsos_structureSheaf"
+p2m_export "AlgebraicGeometry" "Scheme.Hom Scheme.Hom.appLE_comp_appLE Spec Scheme Scheme.Hom.app_eq_appLE Scheme.Hom.comp_preimage Scheme.ΓSpecIso"
 namespace RelPicard
-p2m_export "AlgebraicGeometry.RelPicard" "baseChangeSnd LocallyOfFinitePresentation₂.stageHom isPullback_baseChangeSnd"
 namespace LocallyOfFinitePresentation₂
-p2m_export "AlgebraicGeometry.RelPicard.LocallyOfFinitePresentation₂" "stageHom"
 namespace Stage
 p2m_open "AlgebraicGeometry.RelPicard.LocallyOfFinitePresentation₂ AlgebraicGeometry.RelPicard AlgebraicGeometry"
 
@@ -102,11 +98,9 @@ p2m_reactivate "FermatProofs.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exist
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_stage_baseChangeIsos_structureSheaf.AlgebraicGeometry"
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.Hom Scheme.Hom.appLE_comp_appLE Spec Scheme Scheme.Hom.app_eq_appLE Scheme.Hom.comp_preimage Scheme.ΓSpecIso RelPicard.baseChangeSnd Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.specMap RelPicard.LocallyOfFinitePresentation₂.stageHom Scheme.TwoAffineOpenCover.baseChangeSnd_preimage_U0 Scheme.TwoAffineOpenCover.baseChangeSnd_preimage_U1 Scheme.TwoAffineOpenCover.baseChangeSnd_preimage_inf RelPicard.isPullback_baseChangeSnd Scheme.TwoAffineOpenCover.exists_baseChangeIsos_structureSheaf"
+p2m_export "AlgebraicGeometry" "Scheme.Hom Scheme.Hom.appLE_comp_appLE Spec Scheme Scheme.Hom.app_eq_appLE Scheme.Hom.comp_preimage Scheme.ΓSpecIso"
 namespace RelPicard
-p2m_export "AlgebraicGeometry.RelPicard" "baseChangeSnd LocallyOfFinitePresentation₂.stageHom isPullback_baseChangeSnd"
 namespace LocallyOfFinitePresentation₂
-p2m_export "AlgebraicGeometry.RelPicard.LocallyOfFinitePresentation₂" "stageHom"
 namespace Stage
 p2m_open "AlgebraicGeometry.RelPicard.LocallyOfFinitePresentation₂ AlgebraicGeometry.RelPicard AlgebraicGeometry"
 

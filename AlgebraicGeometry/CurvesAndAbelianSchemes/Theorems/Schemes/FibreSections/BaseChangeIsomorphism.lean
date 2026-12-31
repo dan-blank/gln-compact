@@ -12,9 +12,9 @@ universe u
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec.map_comp Scheme.Modules.toPresheaf Scheme.Modules.Hom.app_smul Scheme.Modules.pullback Scheme.Hom Scheme.Modules.Hom Scheme.Hom.image_top_eq_opensRange Spec Spec.map Scheme Scheme.Modules.restrictFunctorIsoPullback Scheme.Hom.comp_appLE Scheme.Hom.opensRange_of_isIso Scheme.Modules.pullbackCongr Scheme.Modules Scheme.Hom.appLE_map Scheme.Hom.app_eq_appLE Scheme.Modules.map_smul Scheme.Hom.appLE_appIso_inv Scheme.Modules.pullbackComp Scheme.ΓSpecIso Scheme.Modules.geomFibreH0Finrank"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.toPresheaf Modules.Hom.app_smul Modules.pullback Hom Γ Modules.Hom Hom.image_top_eq_opensRange Modules.restrictFunctorIsoPullback Hom.comp_appLE Hom.opensRange_of_isIso Modules.pullbackCongr Modules Hom.appLE_map Hom.app_eq_appLE Modules.map_smul restrict Hom.appLE_appIso_inv Modules.pullbackComp ΓSpecIso Modules.geomFibreH0Finrank"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.toPresheaf Modules.Hom.app_smul Modules.pullback Hom Γ Modules.Hom Hom.image_top_eq_opensRange Modules.restrictFunctorIsoPullback Hom.comp_appLE Hom.opensRange_of_isIso Modules.pullbackCongr Modules Hom.appLE_map Hom.app_eq_appLE Modules.map_smul restrict Hom.appLE_appIso_inv Modules.pullbackComp ΓSpecIso"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "toPresheaf Hom.app_smul pseudofunctor pullback presheaf Hom restrictFunctorIsoPullback pullbackCongr restrict map_smul pullbackComp geomFibreH0Finrank"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "toPresheaf Hom.app_smul pseudofunctor pullback presheaf Hom restrictFunctorIsoPullback pullbackCongr restrict map_smul pullbackComp"
 namespace GeomFibreH0Aux
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 

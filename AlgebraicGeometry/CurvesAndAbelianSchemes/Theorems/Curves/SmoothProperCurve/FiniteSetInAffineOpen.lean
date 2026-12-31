@@ -15,9 +15,8 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec.map_comp Scheme.Hom.resLE_comp_ι IsAffineOpen.isoSpec_inv_toSpecΓ_assoc Spec.map_comp_assoc Proj.opensRange_awayι Scheme.Hom Scheme.Hom.preimage_inf SpecMap_preimage_basicOpen IsAffineOpen.fromSpec_top Scheme.Opens.toSpecΓ_SpecMap_appLE_assoc IsAffineOpen.isoSpec_inv_ι isPullback_opens_inf IsAffineOpen.isoSpec_hom IsAffineOpen.SpecMap_appLE_fromSpec IsAffineOpen.fromSpec_preimage_self Spec Spec.map Proj.basicOpenToSpec Scheme Proj.awayι Scheme.Hom.preimage_opensRange Scheme.isoSpec_Spec_inv Proj Spec.map_injective Proj.awayι_preimage_basicOpen isAffineOpen_top Scheme.Cover.glueMorphisms Proj.basicOpenIsoSpec_inv_ι Proj.basicOpen Scheme.Opens.toSpecΓ_SpecMap_presheaf_map_assoc IsAffineOpen Scheme.Opens Scheme.Hom.appLE_map Scheme.Cover.hom_ext Proj.SpecMap_awayMap_awayι Scheme.Hom.comp_preimage Proj.awayToSection Proj.basicOpenIsoSpec_hom toSpecΓ Scheme.Cover Scheme.ΓSpecIso ProjSpace.grad0Equiv ProjSpace.π ProjSpace.awayι_comp_π ProjSpace.ratio ProjSpace.adjoin_range_ratio SmoothProperCurve.FiniteMapData Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.algebraOfHom"
 namespace SmoothProperCurve
-p2m_export "AlgebraicGeometry.SmoothProperCurve" "FiniteMapData"
 namespace FiniteMapData
-p2m_export "AlgebraicGeometry.SmoothProperCurve.FiniteMapData" "mk U f sup_eq_top m V isAffineOpen_U inf_eq_basicOpen_g isAffineOpen_V g inf_eq_basicOpen levelSet_free res_f_mul_res_g"
+p2m_export "AlgebraicGeometry.SmoothProperCurve.FiniteMapData" "mk U f sup_eq_top m V isAffineOpen_U inf_eq_basicOpen_g isAffineOpen_V g inf_eq_basicOpen res_f_mul_res_g"
 namespace HomProj
 p2m_open "AlgebraicGeometry.SmoothProperCurve.FiniteMapData AlgebraicGeometry.SmoothProperCurve AlgebraicGeometry"
 

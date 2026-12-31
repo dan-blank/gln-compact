@@ -6,7 +6,7 @@ namespace SteinbergForms
 
 open NumberField IsDedekindDomain GaussianFoundations.Ideles Topology
 
-export SteinbergRankThree (adeleAt ev_adeleAt ev_adeleAt_ne arch_adeleAt)
+export SteinbergRankThree (adeleAt ev_adeleAt_ne)
 
 variable {K : Type} [Field K] [NumberField K] {S T : Finset (Place K)} {v w : Place K}
 

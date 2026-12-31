@@ -7,7 +7,7 @@ namespace FermatProofs.S_FrobeniusEndo_trace_det_frob_of_line_of_isotropic
 p2m_open "WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point FrobeniusEndo FermatProofs.S_FrobeniusEndo_trace_det_frob_of_line_of_isotropic.FrobeniusEndo"
 
 namespace FrobeniusEndo
-p2m_export "FrobeniusEndo" "linePencil linePencil_apply kerDeg frobEnd frobEnd_apply frobPencilEnd dvd_kerDeg_of_det_frobPencilEnd_eq_zero det_frobPencilEnd_eq_zero_iff_dvd_kerDeg"
+p2m_export "FrobeniusEndo" "linePencil_apply kerDeg frobEnd frobPencilEnd dvd_kerDeg_of_det_frobPencilEnd_eq_zero det_frobPencilEnd_eq_zero_iff_dvd_kerDeg"
 p2m_open "FrobeniusEndo"
 
 section BivariateDet

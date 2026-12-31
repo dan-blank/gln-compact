@@ -12,7 +12,7 @@ p2m_export "AlgebraicCurve" "Place Place.ext Place.ord"
 p2m_open "AlgebraicCurve"
 
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext heightOneSpectrum heightOneSpectrum_asIdeal adicValuation adicValuation_ne_zero adicValuation_coe ord ord_zero ord_one ord_mul ord_inv ord_coe_irreducible ord_zpow exists_unit_mul_zpow ne_top' toValuationSubring"
+p2m_export "AlgebraicCurve.Place" "heightOneSpectrum heightOneSpectrum_asIdeal adicValuation adicValuation_ne_zero adicValuation_coe ord_zero ord_one ord_mul ord_inv ord_coe_irreducible ord_zpow exists_unit_mul_zpow ne_top' toValuationSubring"
 p2m_open "AlgebraicCurve.Place"
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)

@@ -17,7 +17,6 @@ p2m_open "CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace Algebra
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Modules.Hom.app_smul Scheme.Modules.pushforward Scheme.Modules.pullback Scheme.Hom Scheme.Hom.appLE_comp_appLE Scheme.Modules.Hom Spec Spec.map Scheme Proj Scheme.Modules.pullbackPushforwardAdjunction Proj.basicOpen Scheme.Modules Scheme.Hom.app_eq_appLE Proj.awayToSection GradedOAlgebra.IsCanonicalToProj Scheme.Modules.tensorPowMapIso Scheme.Modules.pullbackTensorPowIso Scheme.Modules.IsFrameOn Scheme.Modules.IsFrameOn.map_iso Scheme.Modules.bijective_smul_unit_app_of_bijective_smul"
 namespace GradedOAlgebra
-p2m_export "AlgebraicGeometry.GradedOAlgebra" "IsCanonicalToProj"
 namespace CompOfCommSq
 p2m_open "AlgebraicGeometry.GradedOAlgebra AlgebraicGeometry"
 

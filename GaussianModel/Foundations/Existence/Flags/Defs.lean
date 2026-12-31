@@ -7,7 +7,7 @@ noncomputable section
 namespace GaussianFoundations.Existence.Flags
 open _root_.GaussianFoundations.Flag Galois MeasureTheory Set Filter Topology Equiv
 open scoped ENNReal
-export Nullstellensatz (RankOneConstantFlag img IsWeight IsState entropy times logMeanExp boltzmannNormalizedExp IsShadow shadowOf)
+export Nullstellensatz (RankOneConstantFlag img IsWeight entropy times logMeanExp boltzmannNormalizedExp IsShadow shadowOf)
 variable {α : Type*} [Lattice α] [BoundedOrder α] [RankLattice α] {I Ω : Type*} {L : Lin}
 
 def Bdd (y : Flag α) : Prop := ∃ a b, y.LawSupportedIn (Icc a b)

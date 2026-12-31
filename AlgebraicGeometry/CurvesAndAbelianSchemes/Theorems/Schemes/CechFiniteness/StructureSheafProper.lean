@@ -15,7 +15,7 @@ p2m_open "CategoryTheory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_OMod
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "IsProper Spec Scheme IsAffineOpen IsAffineOpen.isLocalization_basicOpen OModulePresheaf OModulePresheaf.unit OModulePresheaf.cechFinite_of_isProper"
 namespace OModulePresheaf
-p2m_export "AlgebraicGeometry.OModulePresheaf" "CechFinite IsCoherent IsQuasicoherent unit cechFinite_of_isProper"
+p2m_export "AlgebraicGeometry.OModulePresheaf" "CechFinite IsCoherent IsQuasicoherent"
 p2m_open "AlgebraicGeometry.OModulePresheaf AlgebraicGeometry"
 
 variable {R : Type u} [CommRing R] {V : Scheme.{u}} (π : V ⟶ Spec (.of R))

@@ -481,9 +481,8 @@ p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra
 noncomputable section
 
 namespace GoodReductionJacobian
-p2m_export "GoodReductionJacobian" "schemeHomOverComp schemeHomOverComp_coe RelativeGroupLaw"
 namespace RelativeGroupLaw
-p2m_export "GoodReductionJacobian.RelativeGroupLaw" "mul_inv_cancel one_natural mul_assoc one mul_natural inv one_mul inv_mul_cancel mul actionSource actionFstPoint actionSndPoint action action_def actionFstPoint_coe actionSndPoint_coe"
+p2m_export "GoodReductionJacobian.RelativeGroupLaw" "mul_assoc one mul_natural inv one_mul inv_mul_cancel mul"
 namespace SpreadEtale
 p2m_open "GoodReductionJacobian.RelativeGroupLaw GoodReductionJacobian"
 
@@ -578,9 +577,8 @@ p2m_reactivate "FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_ope
 p2m_reactivate "FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_etale_preimage_snd_action_of_etale_nhds.GoodReductionJacobian FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_etale_preimage_snd_action_of_etale_nhds.GoodReductionJacobian.RelativeGroupLaw FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_etale_preimage_snd_action_of_etale_nhds.GoodReductionJacobian.RelativeGroupLaw.SpreadEtale"
 
 namespace GoodReductionJacobian
-p2m_export "GoodReductionJacobian" "schemeHomOverComp schemeHomOverComp_coe RelativeGroupLaw"
 namespace RelativeGroupLaw
-p2m_export "GoodReductionJacobian.RelativeGroupLaw" "mul_inv_cancel one_natural mul_assoc one mul_natural inv one_mul inv_mul_cancel mul actionSource actionFstPoint actionSndPoint action action_def actionFstPoint_coe actionSndPoint_coe"
+p2m_export "GoodReductionJacobian.RelativeGroupLaw" "mul_assoc one mul_natural inv one_mul inv_mul_cancel mul"
 namespace SpreadEtale
 p2m_open "GoodReductionJacobian.RelativeGroupLaw GoodReductionJacobian"
 
@@ -739,9 +737,8 @@ p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra
 noncomputable section
 
 namespace GoodReductionJacobian
-p2m_export "GoodReductionJacobian" "schemeHomOverComp schemeHomOverComp_coe RelativeGroupLaw"
 namespace RelativeGroupLaw
-p2m_export "GoodReductionJacobian.RelativeGroupLaw" "mul_inv_cancel one_natural mul_assoc one mul_natural inv one_mul inv_mul_cancel mul actionSource actionFstPoint actionSndPoint action action_def actionFstPoint_coe actionSndPoint_coe"
+p2m_export "GoodReductionJacobian.RelativeGroupLaw" "mul_assoc one mul_natural inv one_mul inv_mul_cancel mul"
 namespace SpreadEtale
 p2m_open "GoodReductionJacobian.RelativeGroupLaw GoodReductionJacobian"
 

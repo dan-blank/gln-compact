@@ -311,7 +311,7 @@ noncomputable section
 namespace TwistedShimuraGeometry.AdelicLocalData
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.PELDatumLattice
-export _root_.UnitaryShimuraModels.PELDatumLattice (E_fin alg_apply bez exp_pow le_of_mul single_adele_mul_eq valuation_intCast_le_one₂ v_le v_pow x_val)
+export _root_.UnitaryShimuraModels.PELDatumLattice (E_fin alg_apply exp_pow le_of_mul single_adele_mul_eq valuation_intCast_le_one₂ v_le v_pow x_val)
 open _root_.HilbertGaloisRepresentation.TwistedShimuraGeometry.PELDatumTransport
 open _root_.UnitaryShimuraModels.PELDatumExistence hiding DivisionPlaceProperty LocalDatumProperty Sat Stab
 open _root_.HilbertGaloisRepresentation.TwistedShimuraGeometry
@@ -470,7 +470,6 @@ noncomputable section
 namespace TwistedShimuraGeometry.AdelicLocalData
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.PELDatumLattice
-export _root_.UnitaryShimuraModels.PELDatumLattice (E_fin bez mul_singleAdelicAlgebra singleAdelicAlgebra_eq singleAdelicAlgebra_mul v_le x_val)
 open _root_.HilbertGaloisRepresentation.TwistedShimuraGeometry.PELDatumTransport
 open _root_.UnitaryShimuraModels.PELDatumExistence hiding DivisionPlaceProperty LocalDatumProperty Sat Stab
 open _root_.HilbertGaloisRepresentation.TwistedShimuraGeometry
@@ -622,7 +621,7 @@ noncomputable section
 namespace TwistedShimuraGeometry.AdelicLocalData
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.PELDatumLattice
-export _root_.UnitaryShimuraModels.PELDatumLattice (alg_apply eP_isIdempotent exp_pow nat_ne local_projection_smul v_pow)
+export _root_.UnitaryShimuraModels.PELDatumLattice (eP_isIdempotent local_projection_smul)
 open _root_.HilbertGaloisRepresentation.TwistedShimuraGeometry.PELDatumTransport
 open _root_.UnitaryShimuraModels.PELDatumExistence hiding DivisionPlaceProperty LocalDatumProperty Sat Stab
 open _root_.HilbertGaloisRepresentation.TwistedShimuraGeometry
@@ -754,7 +753,7 @@ noncomputable section
 namespace TwistedShimuraGeometry.AdelicLocalData
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.PELDatumLattice
-export _root_.UnitaryShimuraModels.PELDatumLattice (adelic_involution_smul primePowerRatioAdele primePowerRatioAdele_of_pow_div_pow_mul_eq_one trA_smul)
+export _root_.UnitaryShimuraModels.PELDatumLattice (primePowerRatioAdele_of_pow_div_pow_mul_eq_one trA_smul)
 open _root_.HilbertGaloisRepresentation.TwistedShimuraGeometry.PELDatumTransport
 open _root_.UnitaryShimuraModels.PELDatumExistence hiding DivisionPlaceProperty LocalDatumProperty Sat Stab
 open _root_.HilbertGaloisRepresentation.TwistedShimuraGeometry
@@ -1146,7 +1145,7 @@ end TwistedShimuraGeometry.PELDivisionPlaceModule
 namespace TwistedShimuraGeometry.PELDatumTransport
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.PELDatumExistence
-export _root_.UnitaryShimuraModels.PELDatumExistence (IsCompactOpenSubgroup₃ single_adele_mul)
+export _root_.UnitaryShimuraModels.PELDatumExistence (single_adele_mul)
 open _root_.HilbertGaloisRepresentation.TwistedShimuraGeometry.PELDivisionPlaceModule
 open _root_.UnitaryShimuraModels.PELDivisionPlaceModule hiding DivisionPlaceData PlaceComponentMap₂ placeComponentMap_sgl_one_smul coe_placeComponentMap T1_eq T1_ne algebraDatum_adelicLattice_aux e_mem mem_T1 nonil piV piV_apply smul_piV piV_surjective piV_eq_zero_iff pow_act
 open _root_.HilbertGaloisRepresentation.TwistedShimuraGeometry.AdelicLocalData
@@ -1306,7 +1305,7 @@ noncomputable section
 namespace TwistedShimuraGeometry.ComplexUniformization
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.UniformisationSurjectivity
-export _root_.UnitaryShimuraModels.UniformisationSurjectivity (Sys Tc complexRightMul_apply bf exists_linearEquiv_complexStructure lat_basis)
+export _root_.UnitaryShimuraModels.UniformisationSurjectivity (Sys Tc complexRightMul_apply bf exists_linearEquiv_complexStructure)
 variable {c : TwistedCommonSetting} {τ : c.Tri}
 section
 variable {S : Sys c.k c.B c.D.N} {w₀ : S.W} {ι : S.H ≃ₗ[ℝ] (Fin c.D.g → ℂ)}
@@ -1638,7 +1637,7 @@ open Matrix Complex
 noncomputable section
 namespace TwistedShimuraGeometry
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS KottwitzCondition₂ lieD_holds IsLieDifferentialOfUniformization DifferentialInducesHom sC)
+export _root_.UnitaryShimuraModels (KottwitzCondition₂ lieD_holds)
 open AbS
 namespace ComplexUniformization
 open _root_.UnitaryShimuraModels.UniformisationSurjectivity
@@ -1712,14 +1711,8 @@ open Matrix Complex
 noncomputable section
 namespace TwistedShimuraGeometry
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS bcEx_holds clCalc_of_bcEx KEq lieEx_holds Pos root_holds₃ Ros rosatiCalculus_of_clCalc DifferentialInducesHom rosatiOfAdjointForm_holds tp)
+export _root_.UnitaryShimuraModels (bcEx_holds clCalc_of_bcEx KEq lieEx_holds Pos root_holds₃ Ros rosatiCalculus_of_clCalc rosatiOfAdjointForm_holds tp)
 open AbS
-namespace ComplexUniformization
-open _root_.UnitaryShimuraModels.UniformisationSurjectivity
-section
-variable {g : ℕ} {X : AbS ℂ g}
-end
-end ComplexUniformization
 theorem uniformisationSurjective_holds₂ (un0 : DifferentialInducesHom) : UniformisationSurjective₂ := by
   intro c τ
   obtain ⟨C⟩ := ComplexUniformization.nonempty_complexTorusOfTriple existsCMTypeSplitting_holds latticeFGAndDense_holds formScaledByRational_holds τ

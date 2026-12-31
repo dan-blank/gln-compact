@@ -7,7 +7,7 @@ open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR
 open _root_.TameTaylorWilesSystems
-export _root_.TameTaylorWilesSystems (Adm Fv Gd Iso Pl)
+export _root_.TameTaylorWilesSystems (Adm Fv Gd)
 noncomputable section
 namespace CongruenceIsotypicEigenvalues
 open _root_.TameTaylorWilesSystems.SphericalAtGoodPlaces
@@ -40,7 +40,7 @@ open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR
 open _root_.TameTaylorWilesSystems
-export _root_.TameTaylorWilesSystems (Adm AlgebraicForms₃ Fv Pl Small)
+export _root_.TameTaylorWilesSystems (AlgebraicForms₃ Small)
 noncomputable section
 namespace CongruenceBaseChange
 open _root_.TameTaylorWilesSystems.FormsBaseChangeConditions
@@ -75,7 +75,7 @@ open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR
 open _root_.TameTaylorWilesSystems
-export _root_.TameTaylorWilesSystems (Gd Pl hk)
+export _root_.TameTaylorWilesSystems (hk)
 open _root_.TameTaylorWilesSystems.SphericalAtGoodPlaces hiding S_le_Iso' eig
 open _root_.TameTaylorWilesSystems.FormsBaseChangeConditions hiding span_residue_basis_eq_algebraicForms
 open _root_.AutomorphyLifting.LR.CongruenceIsotypicEigenvalues _root_.TameTaylorWilesSystems.CgF _root_.TameTaylorWilesSystems.IntegralTwistedLevel _root_.TameTaylorWilesSystems.ReducedTraces _root_.TameTaylorWilesSystems.IntegralEigenvalues₂ _root_.AutomorphyLifting.LR.CongruenceBaseChange
@@ -200,7 +200,6 @@ open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR
 open _root_.TameTaylorWilesSystems
-export _root_.TameTaylorWilesSystems (Adm AlgebraicForms₃ Fv Iso Pl)
 noncomputable section
 namespace CongruenceReductionIso
 open _root_.TameTaylorWilesSystems.ReductionIsomorphism

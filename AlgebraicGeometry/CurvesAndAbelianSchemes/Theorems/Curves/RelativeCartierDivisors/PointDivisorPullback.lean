@@ -12,7 +12,7 @@ p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Hom.ker_comp_of_isIso Scheme.Hom Scheme Scheme.IdealSheafData.ker_fst_of_isClosedImmersion IsSeparated Scheme.IdealSheafData graphOver graphOver_snd RelEffCartierDiv.ofPoint RelEffCartierDiv RelEffCartierDiv.ext mapOnProdOver isPullback_mapOnProdOver"
 namespace RelEffCartierDiv
-p2m_export "AlgebraicGeometry.RelEffCartierDiv" "ofPoint ext pullbackAlong"
+p2m_export "AlgebraicGeometry.RelEffCartierDiv" "pullbackAlong"
 namespace OfPointNaturality
 p2m_open "AlgebraicGeometry.RelEffCartierDiv AlgebraicGeometry"
 

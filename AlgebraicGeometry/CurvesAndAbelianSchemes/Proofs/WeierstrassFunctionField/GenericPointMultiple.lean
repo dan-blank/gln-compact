@@ -9,7 +9,7 @@ p2m_open "WeierstrassCurve FermatProofs.S_WeierstrassCurve_Affine_zsmul_genericP
 namespace WeierstrassCurve
 p2m_export "WeierstrassCurve" "Affine map map_baseChange map_injective Affine.MulGood card_torsion_of_isAlgClosed"
 namespace Affine
-p2m_export "WeierstrassCurve.Affine" "Point.map_baseChange map Point.map_injective Point map_baseChange Point.map transPull map_transPull_genericPoint MulGood infinite_point"
+p2m_export "WeierstrassCurve.Affine" "Point.map_baseChange map Point.map_injective Point map_baseChange Point.map transPull map_transPull_genericPoint infinite_point"
 namespace Good
 p2m_open "WeierstrassCurve.Affine WeierstrassCurve"
 

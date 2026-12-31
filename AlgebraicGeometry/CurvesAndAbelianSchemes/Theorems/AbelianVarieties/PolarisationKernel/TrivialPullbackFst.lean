@@ -15,7 +15,7 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Modules.pullback Spec Spec.map Scheme Scheme.Modules.pullbackCongr Scheme.Modules Scheme.Modules.pullbackComp Polarisation.LocIsoOnBase Scheme.Modules.IsInvertible Scheme.Modules.dual Scheme.Modules.pullbackTensorObjIso Scheme.Modules.pullbackTensorUnitObjIso Polarisation.LocIsoOnBase.pullback_of_comp_eq Polarisation.LocIsoOnBase.equivalence"
 namespace Polarisation
-p2m_export "AlgebraicGeometry.Polarisation" "addMor LocIsoOnBase mumfordBundle sliceAt KernelTrivial LocIsoOnBase.pullback_of_comp_eq LocIsoOnBase.equivalence"
+p2m_export "AlgebraicGeometry.Polarisation" "addMor mumfordBundle sliceAt KernelTrivial"
 namespace KernelBaseChangeAux
 p2m_open "AlgebraicGeometry.Polarisation AlgebraicGeometry"
 

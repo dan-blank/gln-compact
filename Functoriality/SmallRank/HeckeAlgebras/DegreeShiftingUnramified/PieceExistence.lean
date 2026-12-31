@@ -100,7 +100,6 @@ noncomputable section
 namespace VH.IwahoriHeckeIsoLemmas
 open _root_.ArithmeticGroupCohomology
 open _root_.ArithmeticGroupCohomology.IwahoriHeckeIsoLemmas
-export _root_.ArithmeticGroupCohomology.IwahoriHeckeIsoLemmas (emb residue_congr_of_coe_eq)
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F] {P : SubquotientData l F} {Q : Tq P}
 variable {θ : LocalGlobalTorsion.RC F (OE P.E')} {R : Finset (Pl F)} {Rn : UnitaryCohomologyData F P.E' P.q P.N P.m}
   {σ : Rn.T →+* P.TT}
@@ -282,7 +281,7 @@ noncomputable section
 namespace VH.IwahoriHeckeIsoLemmas
 open _root_.ArithmeticGroupCohomology
 open _root_.ArithmeticGroupCohomology.IwahoriHeckeIsoLemmas
-export _root_.ArithmeticGroupCohomology.IwahoriHeckeIsoLemmas (closure_re emb)
+export _root_.ArithmeticGroupCohomology.IwahoriHeckeIsoLemmas (closure_re)
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F] {P : SubquotientData l F} {Q : Tq P}
 def em (Rn : UnitaryCohomologyData F P.E' P.q P.N P.m) {R : Finset (Pl F)} (hB : Rn.B = P.B ∪ P.X ∪ R) (x : LocalGlobalTorsion.Gd P.D (P.X ∪ R) × ℕ) :
     {w : Pl F // w ∉ Rn.B ∧ cP (E := F) w ≠ w} × ℕ :=

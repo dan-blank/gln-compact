@@ -17,7 +17,7 @@ noncomputable section
 namespace GoodReductionJacobian
 p2m_export "GoodReductionJacobian" "RelativeGroupLaw.baseChangePointToBase_coe RelativeGroupLaw.baseChangePointToBase_mul schemeHomOverComp schemeHomOverComp_coe RelativeGroupLaw"
 namespace RelativeGroupLaw
-p2m_export "GoodReductionJacobian.RelativeGroupLaw" "baseChangePointToBase_coe baseChange baseChangePointToBase_mul IsCommutative pointGroup one_natural mul_assoc mul_one one mul_natural inv one_mul inv_mul_cancel mul fibre"
+p2m_export "GoodReductionJacobian.RelativeGroupLaw" "baseChange IsCommutative pointGroup one_natural mul_assoc mul_one one mul_natural inv one_mul inv_mul_cancel mul fibre"
 namespace GroupLawDescent
 p2m_open "GoodReductionJacobian.RelativeGroupLaw GoodReductionJacobian"
 

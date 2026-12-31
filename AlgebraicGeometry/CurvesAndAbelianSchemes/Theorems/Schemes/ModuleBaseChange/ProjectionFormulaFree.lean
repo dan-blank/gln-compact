@@ -66,9 +66,9 @@ set_option maxHeartbeats 6400000
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme Scheme.Modules Scheme.Modules.projectionMorphism"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.pushforward Modules.pullback Modules Modules.projectionMorphism"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.pushforward Modules.pullback Modules"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "hom_ext pushforward pullback pullbackPushforwardAdjunction projectionMorphismMate projectionMorphism projectionMorphism_def projectionMorphismMate_def projectionMorphism_naturality"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "hom_ext pushforward pullback pullbackPushforwardAdjunction projectionMorphismMate projectionMorphism_def projectionMorphismMate_def projectionMorphism_naturality"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 namespace ProjectionFormulaFree

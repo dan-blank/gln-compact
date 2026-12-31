@@ -10,7 +10,6 @@ open scoped Matrix Classical NumberField TensorProduct
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR
 open _root_.TameTaylorWilesSystems
-export _root_.TameTaylorWilesSystems (hk)
 noncomputable section
 namespace CgU
 open _root_.TameTaylorWilesSystems.CgU
@@ -117,7 +116,6 @@ open scoped Matrix Classical NumberField TensorProduct
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR
 open _root_.TameTaylorWilesSystems
-export _root_.TameTaylorWilesSystems (hk)
 noncomputable section
 namespace CgU
 open _root_.TameTaylorWilesSystems.CgU
@@ -126,7 +124,6 @@ open _root_.TameTaylorWilesSystems.TaylorWilesLevels hiding Ctx
 open _root_.TameTaylorWilesSystems.IwahoriCharacters _root_.AutomorphyLifting.LR.CongruenceIsotypicEigenvalues _root_.TameTaylorWilesSystems.CgF _root_.TameTaylorWilesSystems.IntegralTwistedLevel _root_.TameTaylorWilesSystems.ReducedTraces _root_.TameTaylorWilesSystems.IntegralEigenvalues₂ _root_.TameTaylorWilesSystems.HeckeOperatorCongruence _root_.TameTaylorWilesSystems.RootOfUnityEvaluation _root_.TameTaylorWilesSystems.GroupRingTwist _root_.AutomorphyLifting.LR.HeckeModuleSystems
 namespace IC
 open _root_.TameTaylorWilesSystems.CgU.IC
-export _root_.TameTaylorWilesSystems.CgU.IC (frob_gal)
 variable (c : IC)
 def sF (k : ZMod (c.l ^ c.K)) : Finset c.𝒜.X := Classical.choose (c.fin_ex (c.hk k))
 theorem mem_sF_and_top_le_iSup_Pc (k : ZMod (c.l ^ c.K)) : c.x ∈ c.sF k ∧
@@ -224,7 +221,6 @@ open scoped Matrix Classical NumberField TensorProduct
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR
 open _root_.TameTaylorWilesSystems
-export _root_.TameTaylorWilesSystems (hk)
 noncomputable section
 namespace CgU
 open _root_.TameTaylorWilesSystems.CgU
@@ -330,7 +326,6 @@ open scoped Matrix Classical NumberField TensorProduct
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR
 open _root_.TameTaylorWilesSystems
-export _root_.TameTaylorWilesSystems (Fv)
 noncomputable section
 namespace CgU
 open _root_.TameTaylorWilesSystems.CgU
@@ -392,7 +387,6 @@ open scoped Matrix Classical NumberField TensorProduct
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR
 open _root_.TameTaylorWilesSystems
-export _root_.TameTaylorWilesSystems (rc)
 noncomputable section
 namespace CgU
 open _root_.TameTaylorWilesSystems.CgU

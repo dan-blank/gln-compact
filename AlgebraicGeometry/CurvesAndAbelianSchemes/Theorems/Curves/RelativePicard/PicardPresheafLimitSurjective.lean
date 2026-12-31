@@ -242,9 +242,8 @@ p2m_open "CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry Fermat
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Hom.map_appLE Scheme.Modules.pullback Scheme.Hom Scheme.Hom.appLE_comp_appLE Spec Scheme Scheme.Hom.naturality Scheme.Modules Scheme.Hom.appLE_map Scheme.Hom.app_eq_appLE RelPicard.baseChangeSnd Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.specMap FGSubalgebra RelPicard.LocallyOfFinitePresentation₂.stageHom"
 namespace RelPicard
-p2m_export "AlgebraicGeometry.RelPicard" "baseChangeSnd RigidifiedLineBundle LocallyOfFinitePresentation₂.stageHom RigidifiedLineBundle.ofInvertible RigidifiedLineBundle.nonempty_ofInvertible_iso_of_iso RigidifiedLineBundle.nonempty_ofInvertible_iso_of_rigidified RigidifiedLineBundle.nonempty_ofInvertible_pullbackAlong_iso"
+p2m_export "AlgebraicGeometry.RelPicard" "RigidifiedLineBundle RigidifiedLineBundle.ofInvertible RigidifiedLineBundle.nonempty_ofInvertible_iso_of_iso RigidifiedLineBundle.nonempty_ofInvertible_iso_of_rigidified RigidifiedLineBundle.nonempty_ofInvertible_pullbackAlong_iso"
 namespace LocallyOfFinitePresentation₂
-p2m_export "AlgebraicGeometry.RelPicard.LocallyOfFinitePresentation₂" "stageHom"
 p2m_open "AlgebraicGeometry.RelPicard.LocallyOfFinitePresentation₂ AlgebraicGeometry.RelPicard AlgebraicGeometry"
 
 section ActR
@@ -669,11 +668,9 @@ p2m_reactivate "FermatProofs.LineBundleFiniteTypeDescent.AlgebraicGeometry Ferma
 p2m_reactivate "FermatProofs.LineBundleFiniteTypeDescent.AlgebraicGeometry"
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.Hom.map_appLE Scheme.Modules.pullback Scheme.Hom Scheme.Hom.appLE_comp_appLE Spec Scheme Scheme.Hom.naturality Scheme.Modules Scheme.Hom.appLE_map Scheme.Hom.app_eq_appLE RelPicard.baseChangeSnd Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.specMap FGSubalgebra RelPicard.LocallyOfFinitePresentation₂.stageHom"
+p2m_export "AlgebraicGeometry" "Scheme.Hom.map_appLE Scheme.Modules.pullback Scheme.Hom Scheme.Hom.appLE_comp_appLE Spec Scheme Scheme.Hom.naturality Scheme.Modules Scheme.Hom.appLE_map Scheme.Hom.app_eq_appLE"
 namespace RelPicard
-p2m_export "AlgebraicGeometry.RelPicard" "baseChangeSnd RigidifiedLineBundle LocallyOfFinitePresentation₂.stageHom RigidifiedLineBundle.ofInvertible RigidifiedLineBundle.nonempty_ofInvertible_iso_of_iso RigidifiedLineBundle.nonempty_ofInvertible_iso_of_rigidified RigidifiedLineBundle.nonempty_ofInvertible_pullbackAlong_iso"
 namespace LocallyOfFinitePresentation₂
-p2m_export "AlgebraicGeometry.RelPicard.LocallyOfFinitePresentation₂" "stageHom"
 p2m_open "AlgebraicGeometry.RelPicard.LocallyOfFinitePresentation₂ AlgebraicGeometry.RelPicard AlgebraicGeometry"
 
 section Vertex
@@ -721,12 +718,12 @@ p2m_reactivate "FermatProofs.LineBundleFiniteTypeDescent.AlgebraicGeometry Ferma
 p2m_reactivate "FermatProofs.LineBundleFiniteTypeDescent.AlgebraicGeometry FermatProofs.LineBundleFiniteTypeDescent.AlgebraicGeometry.RelPicard FermatProofs.LineBundleFiniteTypeDescent.AlgebraicGeometry.RelPicard.LocallyOfFinitePresentation₂"
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.Hom.map_appLE Scheme.Modules.pullback Scheme.Hom Scheme.Hom.appLE_comp_appLE Spec Scheme Scheme.Hom.naturality Scheme.Modules Scheme.Hom.appLE_map Scheme.Hom.app_eq_appLE RelPicard.baseChangeSnd Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.specMap FGSubalgebra RelPicard.LocallyOfFinitePresentation₂.stageHom"
+p2m_export "AlgebraicGeometry" "Scheme.Hom.map_appLE Scheme.Modules.pullback Scheme.Hom Scheme.Hom.appLE_comp_appLE Spec Scheme Scheme.Hom.naturality Scheme.Modules Scheme.Hom.appLE_map Scheme.Hom.app_eq_appLE"
 p2m_open "AlgebraicGeometry"
 
 open CategoryTheory Opposite
 
-namespace Scheme p2m_export "AlgebraicGeometry.Scheme" "Hom.map_appLE Modules.pullback Hom mk Hom.appLE_comp_appLE Γ Hom.naturality Modules Opens Hom.appLE_map Hom.app_eq_appLE Cover TwoAffineOpenCover TwoAffineOpenCover.specMap" namespace Hom p2m_export "AlgebraicGeometry.Scheme.Hom" "map_appLE image appLE_comp_appLE app injective surjective mk naturality cover appLE_map app_eq_appLE comp_apply appLE finrank" end Scheme.Hom
+namespace Scheme p2m_export "AlgebraicGeometry.Scheme" "Hom.map_appLE Modules.pullback Hom mk Hom.appLE_comp_appLE Γ Hom.naturality Modules Opens Hom.appLE_map Hom.app_eq_appLE Cover" namespace Hom p2m_export "AlgebraicGeometry.Scheme.Hom" "map_appLE image appLE_comp_appLE app injective surjective mk naturality cover appLE_map app_eq_appLE comp_apply appLE finrank" end Hom end Scheme
 p2m_open_scoped "AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.Hom" in
 
 theorem Scheme.Hom.appLE_app_apply_of_comp_eq {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (k : X ⟶ Z)
@@ -756,11 +753,9 @@ end AlgebraicGeometry
 p2m_reactivate "FermatProofs.LineBundleFiniteTypeDescent.AlgebraicGeometry FermatProofs.LineBundleFiniteTypeDescent.AlgebraicGeometry.RelPicard FermatProofs.LineBundleFiniteTypeDescent.AlgebraicGeometry.RelPicard.LocallyOfFinitePresentation₂"
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.Hom.map_appLE Scheme.Modules.pullback Scheme.Hom Scheme.Hom.appLE_comp_appLE Spec Scheme Scheme.Hom.naturality Scheme.Modules Scheme.Hom.appLE_map Scheme.Hom.app_eq_appLE RelPicard.baseChangeSnd Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.specMap FGSubalgebra RelPicard.LocallyOfFinitePresentation₂.stageHom"
+p2m_export "AlgebraicGeometry" "Scheme.Hom.map_appLE Scheme.Modules.pullback Scheme.Hom Scheme.Hom.appLE_comp_appLE Spec Scheme Scheme.Hom.naturality Scheme.Modules Scheme.Hom.appLE_map Scheme.Hom.app_eq_appLE"
 namespace RelPicard
-p2m_export "AlgebraicGeometry.RelPicard" "baseChangeSnd RigidifiedLineBundle LocallyOfFinitePresentation₂.stageHom RigidifiedLineBundle.ofInvertible RigidifiedLineBundle.nonempty_ofInvertible_iso_of_iso RigidifiedLineBundle.nonempty_ofInvertible_iso_of_rigidified RigidifiedLineBundle.nonempty_ofInvertible_pullbackAlong_iso"
 namespace LocallyOfFinitePresentation₂
-p2m_export "AlgebraicGeometry.RelPicard.LocallyOfFinitePresentation₂" "stageHom"
 p2m_open "AlgebraicGeometry.RelPicard.LocallyOfFinitePresentation₂ AlgebraicGeometry.RelPicard AlgebraicGeometry"
 
 section VertexGeo

@@ -15,7 +15,7 @@ open _root_.ArithmeticGroupCohomology.PrimaryPartSmallLevel
 noncomputable section
 namespace VH
 open _root_.ArithmeticGroupCohomology
-export _root_.ArithmeticGroupCohomology (Level PGa PGq localComponentGL coh localToAdelicGL localToAdelicPGL prodGL prodSubgroupPGL rationalToAdelicPGL)
+export _root_.ArithmeticGroupCohomology (PGq localToAdelicGL localToAdelicPGL prodSubgroupPGL)
 theorem levelCoefficientDescent_of_level_injective (hAct : ArithmeticGroupCohomology.ActMk) (hLG : ArithmeticGroupCohomology.LocGlob) (hLC : ArithmeticGroupCohomology.LocComm) (hSy : ArithmeticGroupCohomology.SiegelSystemExists) (hLD : ArithmeticGroupCohomology.LevDesc)
     (hLI : ArithmeticGroupCohomology.LevInj) (hF : VH.FiniteAndVanishingAboveDim) (hSM : ArithmeticGroupCohomology.SemiMap) : VH.LevelCoefficientDescent := by
   intro l F _ _ S Λ Λ' κ _ _ _ _ _ _ D c I ϖ J J₁ Z Z' e a 𝔪 𝔞 hl hLrg hTm hfin hr hp he hSm hSm₁ hI₁ hJJ h𝔪 hkill j f hf x hx

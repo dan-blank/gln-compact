@@ -5,7 +5,7 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.Reducti
 namespace FermatProofs.S_WeierstrassCurve_reducePoint_some_add_some_of_le_one
 
 namespace WeierstrassCurve
-p2m_export "WeierstrassCurve" "integralModel_a₂_eq Affine Affine.negY HasGoodReduction Affine.Y_eq_of_Y_ne Affine.slope_of_X_ne hasGoodReduction_iff_isElliptic_reduction a₃ Affine.Point.add_of_Y_eq a₁ map a₄ a₂ Affine.map_equation a₆ Affine.Point.some Affine.nonsingular_iff' Affine.Point.some.injEq integralModel_a₃_eq integralModel_a₁_eq reduction Affine.map_addY integralModel integralModel_a₆_eq Affine.map_addX Affine.nonsingular_add toAffine Affine.slope_of_Y_ne Affine.Point baseChange_integralModel_eq Affine.addX Affine.Point.add_some map_a₆ map_a₁ Affine.equation_iff_nonsingular map_a₄ Affine.equation_iff integralModel_a₄_eq map_a₂ map_a₃ reduceCoord reducePoint_alt valuation_le_one_of_equation reducePoint_some reducePoint_some_eq_zero_iff"
+p2m_export "WeierstrassCurve" "integralModel_a₂_eq Affine Affine.negY HasGoodReduction Affine.Y_eq_of_Y_ne Affine.slope_of_X_ne hasGoodReduction_iff_isElliptic_reduction a₃ Affine.Point.add_of_Y_eq a₁ map a₄ a₂ Affine.map_equation a₆ Affine.Point.some Affine.nonsingular_iff' Affine.Point.some.injEq integralModel_a₃_eq integralModel_a₁_eq reduction Affine.map_addY integralModel Affine.map_addX Affine.nonsingular_add toAffine Affine.slope_of_Y_ne Affine.Point baseChange_integralModel_eq Affine.addX Affine.Point.add_some map_a₆ map_a₁ Affine.equation_iff_nonsingular map_a₄ Affine.equation_iff integralModel_a₄_eq map_a₂ map_a₃ reduceCoord reducePoint_alt valuation_le_one_of_equation reducePoint_some reducePoint_some_eq_zero_iff"
 p2m_open "WeierstrassCurve"
 
 namespace ReducePointAddition

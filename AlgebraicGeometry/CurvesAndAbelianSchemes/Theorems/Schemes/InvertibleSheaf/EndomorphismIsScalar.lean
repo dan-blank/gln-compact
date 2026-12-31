@@ -11,9 +11,9 @@ p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory A
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Hom.appIso_inv_naturality Scheme.Modules.Hom.app_smul Scheme.Hom Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Scheme.Hom.image_preimage_eq_opensRange_inf Scheme Scheme.Modules.restrictFunctor Scheme.Modules.Hom.id_app Scheme.Modules.isSheaf Scheme.Modules Scheme.Opens Scheme.Modules.map_smul Scheme.Opens.opensRange_ι Scheme.Modules.IsInvertible Scheme.Modules.toUnitSection Scheme.Modules.ofUnitSection Scheme.Modules.ofUnitSection_toUnitSection Scheme.Modules.ofUnitSection_injective Scheme.Modules.ofUnitSection_map Scheme.Modules.ofUnitSection_smul Scheme.Modules.restrictIsoOfLE"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Hom.appIso_inv_naturality Modules.Hom.app_smul Hom.id_app Hom Γ Modules.Hom.comp_app Modules.Hom Hom.image_preimage_eq_opensRange_inf Modules.restrictFunctor Modules.Hom.id_app restrictFunctor Hom.comp_app Modules.isSheaf Modules Opens Modules.map_smul Opens.opensRange_ι restrict Modules.IsInvertible Modules.toUnitSection Modules.ofUnitSection Modules.ofUnitSection_toUnitSection Modules.ofUnitSection_injective Modules.ofUnitSection_map Modules.ofUnitSection_smul Modules.restrictIsoOfLE"
+p2m_export "AlgebraicGeometry.Scheme" "Hom.appIso_inv_naturality Modules.Hom.app_smul Hom.id_app Hom Γ Modules.Hom.comp_app Modules.Hom Hom.image_preimage_eq_opensRange_inf Modules.restrictFunctor Modules.Hom.id_app restrictFunctor Hom.comp_app Modules.isSheaf Modules Opens Modules.map_smul Opens.opensRange_ι restrict"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "Hom.app_smul presheaf Hom.comp_app Hom restrictFunctor Hom.id_app isSheaf restrict map_smul IsInvertible toUnitSection ofUnitSection ofUnitSection_toUnitSection ofUnitSection_injective ofUnitSection_map ofUnitSection_smul restrictIsoOfLE"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "Hom.app_smul presheaf Hom.comp_app Hom restrictFunctor Hom.id_app isSheaf restrict map_smul"
 namespace EndScalarAux
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 

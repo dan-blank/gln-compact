@@ -208,9 +208,9 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Modules.pullback Scheme.Hom Scheme.Modules.presheaf Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Spec Spec.map Scheme.Modules.mapPresheaf_app Scheme Scheme.Modules.Hom.id_app IsOpenImmersion Scheme.Hom.comp_base Scheme.Modules.pullbackCongr Scheme.Modules.pullbackPushforwardAdjunction Scheme.Modules Scheme.Hom.preimage_iSup Scheme.Hom.opensRange_pullbackFst range_eq_univ Scheme.Modules.pullbackComp Polarisation.ThetaPt Scheme.Modules.pullbackLocalSection existsUnique_specMap_algebraMap_away_comp_eq_of_sum_eq_one_of_orthogonal Scheme.Modules.existsUnique_iso_forall_pullback_mapIso_eq_of_isOpenImmersion_of_forall_inf_eq_bot Scheme.Modules.pullbackComp_hom_app_pullbackLocalSection Scheme.Modules.bijective_unit_app_of_le_opensRange Scheme.Modules.eq_of_forall_map_homOfLE_eq_and_exists_of_compatible"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.pullback Hom.id_app Hom Modules.presheaf Γ Modules.Hom.comp_app Modules.Hom Modules.mapPresheaf_app Modules.Hom.id_app isOpenImmersion_SpecMap_localizationAway basicOpen_zero Hom.comp_base Hom.comp_app basicOpen Modules.pullbackCongr Modules.pullbackPushforwardAdjunction basicOpen_mul Modules Hom.preimage_iSup Hom.opensRange_pullbackFst Opens Modules.pullbackComp Cover Modules.pullbackLocalSection Modules.existsUnique_iso_forall_pullback_mapIso_eq_of_isOpenImmersion_of_forall_inf_eq_bot Modules.pullbackComp_hom_app_pullbackLocalSection Modules.bijective_unit_app_of_le_opensRange Modules.eq_of_forall_map_homOfLE_eq_and_exists_of_compatible"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.pullback Hom.id_app Hom Modules.presheaf Γ Modules.Hom.comp_app Modules.Hom Modules.mapPresheaf_app Modules.Hom.id_app basicOpen_zero Hom.comp_base Hom.comp_app basicOpen Modules.pullbackCongr Modules.pullbackPushforwardAdjunction basicOpen_mul Modules Hom.preimage_iSup Hom.opensRange_pullbackFst Opens Modules.pullbackComp Cover"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "hom_ext pullback presheaf Hom.comp_app Hom mapPresheaf_app Hom.id_app pullbackCongr pullbackPushforwardAdjunction pullbackId pullbackComp pullbackLocalSection pullbackLocalSection_app existsUnique_iso_forall_pullback_mapIso_eq_of_isOpenImmersion_of_forall_inf_eq_bot pullbackComp_hom_app_pullbackLocalSection bijective_unit_app_of_le_opensRange eq_of_forall_map_homOfLE_eq_and_exists_of_compatible"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "hom_ext pullback presheaf Hom.comp_app Hom mapPresheaf_app Hom.id_app pullbackCongr pullbackPushforwardAdjunction pullbackId pullbackComp pullbackLocalSection_app"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 theorem pullbackComp_inv_app_app_pullbackLocalSection' {X Y Z : Scheme.{0}} (a₁ : X ⟶ Y) (a₂ : Y ⟶ Z)
@@ -270,9 +270,9 @@ theorem Iso.hom_app_inv_app_apply' {X : Scheme.{0}} {M N : X.Modules} (c : M ≅
 end AlgebraicGeometry.Scheme.Modules
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.Modules.pullback Scheme.Hom Scheme.Modules.presheaf Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Spec Spec.map Scheme.Modules.mapPresheaf_app Scheme Scheme.Modules.Hom.id_app IsOpenImmersion Scheme.Hom.comp_base Scheme.Modules.pullbackCongr Scheme.Modules.pullbackPushforwardAdjunction Scheme.Modules Scheme.Hom.preimage_iSup Scheme.Hom.opensRange_pullbackFst range_eq_univ Scheme.Modules.pullbackComp Polarisation.ThetaPt Scheme.Modules.pullbackLocalSection existsUnique_specMap_algebraMap_away_comp_eq_of_sum_eq_one_of_orthogonal Scheme.Modules.existsUnique_iso_forall_pullback_mapIso_eq_of_isOpenImmersion_of_forall_inf_eq_bot Scheme.Modules.pullbackComp_hom_app_pullbackLocalSection Scheme.Modules.bijective_unit_app_of_le_opensRange Scheme.Modules.eq_of_forall_map_homOfLE_eq_and_exists_of_compatible"
+p2m_export "AlgebraicGeometry" "Scheme.Modules.pullback Scheme.Hom Scheme.Modules.presheaf Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Spec Spec.map Scheme.Modules.mapPresheaf_app Scheme Scheme.Modules.Hom.id_app IsOpenImmersion Scheme.Hom.comp_base Scheme.Modules.pullbackCongr Scheme.Modules.pullbackPushforwardAdjunction Scheme.Modules Scheme.Hom.preimage_iSup Scheme.Hom.opensRange_pullbackFst range_eq_univ Scheme.Modules.pullbackComp"
 namespace Polarisation
-p2m_export "AlgebraicGeometry.Polarisation" "translate translate_snd ThetaPt prPt constPtR translate_fst"
+p2m_export "AlgebraicGeometry.Polarisation" "translate translate_snd prPt constPtR translate_fst"
 namespace ThetaPt
 p2m_export "AlgebraicGeometry.Polarisation.ThetaPt" "act pt iso mul inv"
 p2m_open "AlgebraicGeometry.Polarisation.ThetaPt AlgebraicGeometry.Polarisation AlgebraicGeometry"
@@ -287,9 +287,8 @@ theorem act_eq_top' {S : Type} [CommRing S] {A : Scheme.{0}} {f : A ⟶ Spec (Co
 end AlgebraicGeometry.Polarisation.ThetaPt
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.Modules.pullback Scheme.Hom Scheme.Modules.presheaf Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Spec Spec.map Scheme.Modules.mapPresheaf_app Scheme Scheme.Modules.Hom.id_app IsOpenImmersion Scheme.Hom.comp_base Scheme.Modules.pullbackCongr Scheme.Modules.pullbackPushforwardAdjunction Scheme.Modules Scheme.Hom.preimage_iSup Scheme.Hom.opensRange_pullbackFst range_eq_univ Scheme.Modules.pullbackComp Polarisation.ThetaPt Scheme.Modules.pullbackLocalSection existsUnique_specMap_algebraMap_away_comp_eq_of_sum_eq_one_of_orthogonal Scheme.Modules.existsUnique_iso_forall_pullback_mapIso_eq_of_isOpenImmersion_of_forall_inf_eq_bot Scheme.Modules.pullbackComp_hom_app_pullbackLocalSection Scheme.Modules.bijective_unit_app_of_le_opensRange Scheme.Modules.eq_of_forall_map_homOfLE_eq_and_exists_of_compatible"
+p2m_export "AlgebraicGeometry" "Scheme.Modules.pullback Scheme.Hom Scheme.Modules.presheaf Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Spec Spec.map Scheme.Modules.mapPresheaf_app Scheme Scheme.Modules.Hom.id_app IsOpenImmersion Scheme.Hom.comp_base Scheme.Modules.pullbackCongr Scheme.Modules.pullbackPushforwardAdjunction Scheme.Modules Scheme.Hom.preimage_iSup Scheme.Hom.opensRange_pullbackFst range_eq_univ Scheme.Modules.pullbackComp"
 namespace Polarisation
-p2m_export "AlgebraicGeometry.Polarisation" "translate translate_snd ThetaPt prPt constPtR translate_fst"
 namespace ThetaPtGlue
 p2m_open "AlgebraicGeometry.Polarisation AlgebraicGeometry"
 

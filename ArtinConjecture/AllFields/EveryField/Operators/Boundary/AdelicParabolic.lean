@@ -4,8 +4,7 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.OpenFace.RelativePo
 noncomputable section
 open scoped Classical
 namespace ArtinAllFields.EF.Op.Bd
-export ArtinAllFields.EF.Sh.Face (bl toBlockMatrix_apply diagonalBlocks_radical_mul_levi ad par_inj par_inv cell_mul emb_par leviPart_apply nat_levi part_rad part_levi inverseTranspose_unipotentRadical inverseTranspose_levi exists_rad_levi_iff split_spec
-  split_eq split_mul_snd continuous_levi continuous_rad levi_mem_par rad_mem_par emb_levi emb_rad rad_add rad_neg)
+export ArtinAllFields.EF.Sh.Face (bl toBlockMatrix_apply diagonalBlocks_radical_mul_levi ad par_inj par_inv cell_mul emb_par leviPart_apply nat_levi part_rad part_levi inverseTranspose_unipotentRadical inverseTranspose_levi exists_rad_levi_iff split_spec split_eq continuous_levi continuous_rad levi_mem_par rad_mem_par emb_levi emb_rad rad_add rad_neg)
 namespace Md
 export ArtinAllFields.Bd.Md (mem_lat cong_le_lat part_mem_lat eq_of_parts onLat onLat_apply onLat_congr onLat_out sum_onLat eventually_lat onLat_mem_coef coef_lattices nat_mem_iff)
 open Matrix Ch ArtinAllFields.Cx Lc Topology

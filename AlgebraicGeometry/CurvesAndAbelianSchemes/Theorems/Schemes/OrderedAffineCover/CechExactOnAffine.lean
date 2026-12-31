@@ -22,9 +22,9 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.basicOpen_res Spec Scheme IsSeparated IsAffineOpen Scheme.OrderedAffineCoverOf Scheme.OrderedAffineCoverOf.Idx Scheme.OrderedAffineCoverOf.inter Scheme.OrderedAffineCoverOf.face Scheme.OrderedAffineCoverOf.moduleSections Scheme.OrderedAffineCoverOf.cochain Scheme.OrderedAffineCoverOf.res Scheme.OrderedAffineCoverOf.res_apply Scheme.OrderedAffineCoverOf.d Scheme.OrderedAffineCoverOf.d_apply Scheme.OrderedAffineCoverOf.aug Scheme.OrderedAffineCover.isAffineOpen_inf_of_isSeparated Scheme.OrderedAffineCover"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "basicOpen_res Γ basicOpen Opens basicOpen_le restrict OrderedAffineCoverOf OrderedAffineCoverOf.Idx OrderedAffineCoverOf.inter OrderedAffineCoverOf.face OrderedAffineCoverOf.moduleSections OrderedAffineCoverOf.cochain OrderedAffineCoverOf.res OrderedAffineCoverOf.res_apply OrderedAffineCoverOf.d OrderedAffineCoverOf.d_apply OrderedAffineCoverOf.aug OrderedAffineCover.isAffineOpen_inf_of_isSeparated OrderedAffineCover"
+p2m_export "AlgebraicGeometry.Scheme" "basicOpen_res Γ basicOpen Opens basicOpen_le restrict"
 namespace OrderedAffineCoverOf
-p2m_export "AlgebraicGeometry.Scheme.OrderedAffineCoverOf" "Idx inter face inter_le_inter_face inter_le_base moduleSections cochain res res_apply d d_apply aug isAffineOpen U le iSup_eq ι"
+p2m_export "AlgebraicGeometry.Scheme.OrderedAffineCoverOf" "inter_le_inter_face inter_le_base isAffineOpen U le iSup_eq ι"
 namespace Acyclic
 p2m_open "AlgebraicGeometry.Scheme.OrderedAffineCoverOf AlgebraicGeometry.Scheme AlgebraicGeometry"
 

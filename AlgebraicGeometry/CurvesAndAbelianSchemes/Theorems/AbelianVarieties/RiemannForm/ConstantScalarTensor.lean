@@ -19,7 +19,7 @@ p2m_export "AlgebraicGeometry" "Scheme.Modules.hom_ext Scheme.Modules.Hom.comp_a
 namespace Scheme
 p2m_export "AlgebraicGeometry.Scheme" "Modules.hom_ext ringCatSheaf Hom Γ Modules.Hom.comp_app Hom.app Modules.Hom Modules.Hom.app Hom.comp_app Modules Opens Modules.map_smul PresheafOfModules ΓSpecIso Modules.sheafify Modules.tensorSections Modules.tensorSections_smul_left Modules.tensorSections_smul_right"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "hom_ext presheaf Hom.comp_app Hom Hom.app map_smul tensor sheafify tensorIsoSheafify tensorSections tensorSections_smul_left tensorSections_smul_right"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "hom_ext presheaf Hom.comp_app Hom Hom.app map_smul tensor"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 namespace ConstTensor

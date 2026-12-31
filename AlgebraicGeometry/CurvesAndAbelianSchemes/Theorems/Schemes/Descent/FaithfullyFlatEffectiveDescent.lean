@@ -1401,9 +1401,8 @@ noncomputable section
 p2m_open "CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_preimage_basicOpen_comp_projMap_eq.AlgebraicGeometry HomogeneousLocalization"
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.basicOpen_res Proj.opensRange_awayι Scheme.Modules.pullback Proj.basicOpen_pow Spec Spec.map Scheme Proj.awayι Proj.affineOpenCover Proj Scheme.basicOpen_appLE Scheme.Modules.pullbackPushforwardAdjunction Proj.basicOpen Proj.basicOpen_mul Scheme.Modules Proj.awayToSection Proj.map Scheme.Modules.map_smul GradedOAlgebra.IsCanonicalToProj Scheme.Modules.tensorPowMapIso Scheme.Modules.pullbackTensorPowIso GradedOAlgebra.IsSectionRing Scheme.Modules.IsFrameOn Scheme.Modules.IsInvertible GradedOAlgebra.IsCanonicalToProj.comp_projMap GradedOAlgebra.IsCanonicalToProj.comp_of_commSq Proj.basicOpen_mul_eq_basicOpen_awayToSection"
+p2m_export "AlgebraicGeometry" "Scheme.basicOpen_res Proj.opensRange_awayι Scheme.Modules.pullback Proj.basicOpen_pow Spec Spec.map Scheme Proj.affineOpenCover Proj Scheme.basicOpen_appLE Scheme.Modules.pullbackPushforwardAdjunction Proj.basicOpen Proj.basicOpen_mul Scheme.Modules Proj.awayToSection Proj.map Scheme.Modules.map_smul GradedOAlgebra.IsCanonicalToProj Scheme.Modules.tensorPowMapIso Scheme.Modules.pullbackTensorPowIso GradedOAlgebra.IsSectionRing Scheme.Modules.IsFrameOn Scheme.Modules.IsInvertible GradedOAlgebra.IsCanonicalToProj.comp_projMap GradedOAlgebra.IsCanonicalToProj.comp_of_commSq Proj.basicOpen_mul_eq_basicOpen_awayToSection"
 namespace GradedOAlgebra
-p2m_export "AlgebraicGeometry.GradedOAlgebra" "IsCanonicalToProj IsSectionRing IsCanonicalToProj.comp_projMap IsCanonicalToProj.comp_of_commSq"
 namespace PreimageBasicOpen
 p2m_open "AlgebraicGeometry.GradedOAlgebra AlgebraicGeometry"
 

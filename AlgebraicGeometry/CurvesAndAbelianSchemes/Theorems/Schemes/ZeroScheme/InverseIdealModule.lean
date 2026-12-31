@@ -24,9 +24,9 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Modules.Hom.app_smul Scheme.Modules.Hom Scheme Scheme.Modules Scheme.Modules.zeroSchemeIdeal Scheme.Modules.sectionDual Scheme.Modules.dual Scheme.Modules.IsInvertible"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.Hom.app_smul ringCatSheaf Hom Γ Modules.Hom affineOpens Modules Opens IdealSheafData Modules.zeroSchemeIdeal Modules.sectionDual Modules.dual Modules.IsInvertible"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.Hom.app_smul ringCatSheaf Hom Γ Modules.Hom affineOpens Modules Opens IdealSheafData"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "hom_ext Hom.app_smul pushforward presheaf Hom isSheaf ofUnitSection ofUnitSection_injective ofUnitSection_smul restrictSection coeff coeffIdeal coeff_mem_coeffIdeal zeroSchemeIdeal sectionDual dual IsInvertible ihomEval map_ihomEval ihomEval_pre_app unitIsoSelf_hom_app ihomSectionsEquiv ihomSectionsEquiv_app_apply restrictUnitIso' restrictUnitIso_ι_hom_app_apply unitSection map_unitSection IsInvertible.isIso_of_locallySurjective IsInvertible.dual"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "hom_ext Hom.app_smul pushforward presheaf Hom isSheaf ofUnitSection ofUnitSection_injective ofUnitSection_smul restrictSection coeff coeff_mem_coeffIdeal ihomEval map_ihomEval ihomEval_pre_app unitIsoSelf_hom_app ihomSectionsEquiv ihomSectionsEquiv_app_apply restrictUnitIso' restrictUnitIso_ι_hom_app_apply unitSection map_unitSection IsInvertible.isIso_of_locallySurjective IsInvertible.dual"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 namespace SectionDualIso

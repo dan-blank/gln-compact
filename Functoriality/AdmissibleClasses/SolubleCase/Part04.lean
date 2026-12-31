@@ -6,7 +6,6 @@ import Functoriality.SmallRank.GaloisRepresentations.SolubleArtin.DescentFrobeni
 namespace AdmissibleClasses.P.SO.ArtinCharacterKernel
 end AdmissibleClasses.P.SO.ArtinCharacterKernel
 namespace AdmissibleClasses.P.SO
-export _root_.SolubleTowers (MonomialRepresentationOfCocycle MtA MtB VirtualIrreducibleCuspidal VAg MatchesAlmostEverywhere₂ chO RelativeGaloisSubgroup Irr Coc Eig Trs ArtinReciprocityForCharacters PrimeWithFrobenius Sys)
 end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P.SO.ArtinCharacterKernel
 export _root_.SolubleTowers.InductionConfiguration (orbitChar_eq_char_of_forall_exists_smul unramified_loc_of_trivial_on_inertia val_of)
@@ -151,7 +150,6 @@ namespace AdmissibleClasses.P.SO.SystemBaseRestriction
 export _root_.SolubleTowers.FrobeniusMatching (gal_of_sol gal_sup extendByZero_coe₂)
 end AdmissibleClasses.P.SO.SystemBaseRestriction
 namespace AdmissibleClasses.P.SO
-export _root_.SolubleTowers (RelativeGaloisSubgroup MtA)
 end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P
 section
@@ -213,10 +211,10 @@ end
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.SO
-export _root_.SolubleTowers (GaloisCharactersWithGivenValues Eig PrimeWithFrobenius)
+export _root_.SolubleTowers (GaloisCharactersWithGivenValues)
 end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P.SO.SystemBaseRestriction
-export _root_.SolubleTowers.FrobeniusMatching (mkG gal_of_sol)
+export _root_.SolubleTowers.FrobeniusMatching (mkG)
 end AdmissibleClasses.P.SO.SystemBaseRestriction
 namespace AdmissibleClasses.P
 section
@@ -238,14 +236,6 @@ open _root_.CharactersWithLocalConditions
 open _root_.AutomorphyLiftingStatement
 open _root_.AutomorphicTensorProduct
 open _root_.BaseChangeAndInduction
-section
-variable {F M : Fld} [NumberField F] [NumberField M] {X : Type} [MulAction (Gal F) X]
-variable {K : Fld} [NumberField K] (hFK : F ≤ K) (x₁ : X) (hK : ∀ h : Gal F, (h : G) ∈ Gal K ↔ h • x₁ = x₁)
-include hFK hK
-end
-section
-variable {F M L : Fld} [NumberField F] [NumberField M] {X : Type} [MulAction (Gal F) X] [Finite X]
-end
 theorem mk (hX : GaloisCharactersWithGivenValues) (hE : Eig) (c : Cfg) : c.sys.MarkedCharactersExist := by
   intro X _ fX fix tr N hN w w₀ z z₀ l h1 h2 h3 h4 h5 l0
   obtain ⟨L, fL, gL, rfl⟩ := hN
@@ -261,7 +251,6 @@ end
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.SO
-export _root_.SolubleTowers (GaloisCharactersWithGivenValues Eig MtA)
 end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P
 section
@@ -275,7 +264,7 @@ end
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.SO
-export _root_.SolubleTowers (HasFiniteLevel₅ Coc PrimeWithFrobenius MonomialRepresentationOfCocycle Chf ExU WXb IsEigenvalueMultiset)
+export _root_.SolubleTowers (WXb)
 end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P.SO.ArtinCharacterPowers
 export _root_.SolubleTowers.DescentFrobeniusTraces (extendByZero_of_mem₂ cocycle_character_eq_at_one_of_mem gal_of_sol place_under_place_of_prime sub_data deg_zpow ev_pow)

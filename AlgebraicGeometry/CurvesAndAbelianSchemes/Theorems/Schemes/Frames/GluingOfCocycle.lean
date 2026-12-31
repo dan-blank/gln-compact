@@ -14,9 +14,9 @@ universe u
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme Scheme.Modules Scheme.Modules.map_smul Scheme.Modules.IsFrameOn Scheme.Modules.UnitCocycle Scheme.Modules.glueOfCocycle Scheme.Modules.glueFrame Scheme.Modules.isFrameOn_glueFrame Scheme.Modules.map_glueFrame_eq_smul Scheme.Modules.exists_iso_app_eq_of_isFrameOn_of_eq_smul"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Γ Modules Opens Modules.map_smul Modules.IsFrameOn Modules.UnitCocycle Modules.glueOfCocycle Modules.glueFrame Modules.isFrameOn_glueFrame Modules.map_glueFrame_eq_smul Modules.exists_iso_app_eq_of_isFrameOn_of_eq_smul"
+p2m_export "AlgebraicGeometry.Scheme" "Γ Modules Opens Modules.map_smul"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "presheaf map_smul IsFrameOn UnitCocycle glueOfCocycle glueFrame isFrameOn_glueFrame map_glueFrame_eq_smul exists_iso_app_eq_of_isFrameOn_of_eq_smul"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "presheaf map_smul"
 namespace GlueOfCocycleFrame
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 

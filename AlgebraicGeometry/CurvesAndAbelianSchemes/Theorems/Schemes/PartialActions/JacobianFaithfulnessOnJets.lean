@@ -10,7 +10,7 @@ p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_
 universe u
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "IsLocallyNoetherian Scheme.fromSpecStalk_closedPoint Spec.map_comp_assoc Scheme.Hom IsAffineOpen.isoSpec_inv_ι IsAffineOpen.SpecMap_appLE_fromSpec Spec Spec.map Scheme IsAffineOpen.fromSpecStalk Spec.map_injective IsLocallyNoetherian.component_noetherian IsAffineOpen Scheme.Hom.appLE_map Scheme.Hom.comp_apply AffineScheme"
+p2m_export "AlgebraicGeometry" "IsLocallyNoetherian Scheme.fromSpecStalk_closedPoint Spec.map_comp_assoc Scheme.Hom IsAffineOpen.isoSpec_inv_ι IsAffineOpen.SpecMap_appLE_fromSpec Spec Spec.map Scheme IsAffineOpen.fromSpecStalk Spec.map_injective IsLocallyNoetherian.component_noetherian IsAffineOpen Scheme.Hom.appLE_map Scheme.Hom.comp_apply"
 namespace InfinitesimalRigidity
 p2m_open "AlgebraicGeometry"
 
@@ -216,7 +216,7 @@ p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_
 universe u
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "IsLocallyNoetherian IsClosedImmersion.isIso_iff_ker_eq_bot Scheme.Hom.le_ker_comp Scheme.Hom Opens.isDominant_ι isClosedImmersion_equalizer_ι_left Spec IsIntegral Spec.map Scheme IsSchemeTheoreticallyDominant IsClosedImmersion IsSeparated IsDominant IsSchemeTheoreticallyDominant.of_isDominant exists_mem_and_iota_comp_eq_of_forall_specMap_quotient_maximalIdeal_pow_comp_eq"
+p2m_export "AlgebraicGeometry" "IsLocallyNoetherian IsClosedImmersion.isIso_iff_ker_eq_bot Scheme.Hom.le_ker_comp Scheme.Hom Opens.isDominant_ι Spec IsIntegral Spec.map Scheme IsSchemeTheoreticallyDominant IsClosedImmersion IsSeparated IsDominant IsSchemeTheoreticallyDominant.of_isDominant exists_mem_and_iota_comp_eq_of_forall_specMap_quotient_maximalIdeal_pow_comp_eq"
 namespace InfinitesimalRigidityGlobal
 p2m_open "AlgebraicGeometry"
 

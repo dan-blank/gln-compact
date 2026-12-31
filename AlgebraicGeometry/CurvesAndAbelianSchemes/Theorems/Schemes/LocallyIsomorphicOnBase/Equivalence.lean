@@ -13,7 +13,6 @@ universe u
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Modules.pullback Spec Scheme Scheme.Modules.pullbackCongr Scheme.homOfLE Scheme.Modules Scheme.Modules.pullbackComp Polarisation.LocIsoOnBase"
 namespace Polarisation
-p2m_export "AlgebraicGeometry.Polarisation" "LocIsoOnBase"
 namespace LocIsoOnBaseEquivSol
 p2m_open "AlgebraicGeometry.Polarisation AlgebraicGeometry"
 

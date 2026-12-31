@@ -43,7 +43,7 @@ p2m_open "CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry Fermat
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.zariskiTopology Scheme.IdealSheafData.comap_comp Scheme.Hom IsFinite Scheme.exists_preimage_of_isPullback IsZariskiLocalAtTarget Scheme IsOpenImmersion Scheme.OpenCover Scheme.Cover.pullbackHom Flat Scheme.Hom.finrank_of_isPullback IsZariskiLocalAtTarget.iff_of_openCover Scheme.exists_cover_of_mem_pretopology Scheme.Cover.mkOfCovers Scheme.Cover.hom_ext LocallyOfFinitePresentation Scheme.IdealSheafData.comapIso_hom_fst Scheme.IdealSheafData Scheme.Cover RelEffCartierDiv.functor RelEffCartierDiv RelEffCartierDiv.ext mapOnProdOver mapOnProdOver_fst mapOnProdOver_snd isPullback_mapOnProdOver RelEffCartierDiv.I Scheme.IdealSheafData.exists_comap_eq_of_openCover Scheme.IdealSheafData.eq_of_forall_comap_openCover_eq"
 namespace RelEffCartierDiv
-p2m_export "AlgebraicGeometry.RelEffCartierDiv" "pullbackAlong_heq functor functor_map_apply ext pullbackAlong I mk flat isFinite finrank_eq locallyOfFinitePresentation"
+p2m_export "AlgebraicGeometry.RelEffCartierDiv" "pullbackAlong_heq functor_map_apply pullbackAlong I mk flat isFinite finrank_eq locallyOfFinitePresentation"
 namespace SheafProof
 p2m_open "AlgebraicGeometry.RelEffCartierDiv AlgebraicGeometry"
 
@@ -234,7 +234,7 @@ p2m_open "CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry Fermat
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "IsOpenImmersion.lift Scheme.Opens.range_ι Scheme IsOpenImmersion Scheme.Opens IsOpenImmersion.lift_fac RelEffCartierDiv.supportedIn RelEffCartierDiv.functor RelEffCartierDiv"
 namespace RelEffCartierDiv
-p2m_export "AlgebraicGeometry.RelEffCartierDiv" "SupportedIn supportedInLocus supportedIn_pullbackAlong_iff supportedIn mem_supportedIn_iff functor functor_map_snd ext pullbackAlong"
+p2m_export "AlgebraicGeometry.RelEffCartierDiv" "SupportedIn supportedInLocus supportedIn_pullbackAlong_iff mem_supportedIn_iff functor_map_snd ext pullbackAlong"
 p2m_open "AlgebraicGeometry.RelEffCartierDiv AlgebraicGeometry"
 
 variable {𝒞 S : Scheme.{u}} (f : 𝒞 ⟶ S) (r : ℕ) (U : 𝒞.Opens)
@@ -333,7 +333,7 @@ theorem prodKerGraph_congr' {𝒞 S : Scheme.{u}} (f : 𝒞 ⟶ S) {r : ℕ} {T 
   subst h; rfl
 
 namespace RelEffCartierDiv
-p2m_export "AlgebraicGeometry.RelEffCartierDiv" "pullbackAlong pullbackAlong_comp I exists_split exists_I_eq_prodKerGraph"
+p2m_export "AlgebraicGeometry.RelEffCartierDiv" "pullbackAlong pullbackAlong_comp I"
 namespace SameDivisorScheme
 p2m_open "AlgebraicGeometry.RelEffCartierDiv"
 
@@ -769,9 +769,9 @@ end CommRingCat
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Hom.resLE_comp_ι Scheme.Hom.map_appLE Scheme.Opens.topIso_inv Scheme.IdealSheafData.equivOfIsAffine Surjective HasAffineProperty IsFinite.iff_isIntegralHom_and_locallyOfFiniteType isPushout_appTop_of_isPullback Scheme.Hom Scheme.Hom.flat_appTop Scheme.Opens.ι_appIso ext_of_isAffine IsIntegralHom UniversallyClosed IsFinite isAffine_of_isAffineHom QuasiCompact IsAffine LocallyOfFiniteType Spec Spec.map Scheme Scheme.Hom.appTop Scheme.Opens.topIso_hom HasAffineProperty.iff_of_isAffine Flat Scheme.Hom.finrank_of_isPullback isAffineOpen_top Scheme.isoSpec_hom_naturality Scheme.IdealSheafData.ext_of_isAffine Scheme.IdealSheafData.ideal_map_of_isAffineHom HasRingHomProperty.descendsAlong_flat Scheme.Hom.ker_apply Scheme.Opens Scheme.Hom.appLE_map Scheme.Hom.app_eq_appLE LocallyOfFinitePresentation Scheme.Hom.resLE_app_top Scheme.Opens.ι_image_top IsAffineHom Scheme.IdealSheafData.ofIdealTop HasRingHomProperty isIntegral_appTop_of_universallyClosed Scheme.IdealSheafData RelEffCartierDiv RelEffCartierDiv.ext mapOnProdOver mapOnProdOver_fst mapOnProdOver_snd isPullback_mapOnProdOver isPullback_comap_snd_over RelEffCartierDiv.I mapOnProdOver_snd_assoc Scheme.IdealSheafData.comap_injective_of_flat_of_surjective"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Hom.resLE_comp_ι Hom.map_appLE Opens.topIso_inv IdealSheafData.equivOfIsAffine Hom mk Γ Hom.flat_appTop Opens.ι_appIso topIso_hom Hom.appTop Opens.topIso_hom isoSpec Hom.finrank_of_isPullback affineOpens isoSpec_hom_naturality IdealSheafData.ext_of_isAffine IdealSheafData.ideal_map_of_isAffineHom Hom.ker_apply Opens Hom.appLE_map Hom.app_eq_appLE Hom.resLE_app_top Opens.ι_image_top IdealSheafData.ofIdealTop restrict IdealSheafData IdealSheafData.comap_injective_of_flat_of_surjective"
+p2m_export "AlgebraicGeometry.Scheme" "Hom.resLE_comp_ι Hom.map_appLE Opens.topIso_inv IdealSheafData.equivOfIsAffine Hom mk Γ Hom.flat_appTop Opens.ι_appIso topIso_hom Hom.appTop Opens.topIso_hom isoSpec Hom.finrank_of_isPullback affineOpens isoSpec_hom_naturality IdealSheafData.ext_of_isAffine IdealSheafData.ideal_map_of_isAffineHom Hom.ker_apply Opens Hom.appLE_map Hom.app_eq_appLE Hom.resLE_app_top Opens.ι_image_top IdealSheafData.ofIdealTop restrict IdealSheafData"
 namespace IdealSheafData
-p2m_export "AlgebraicGeometry.Scheme.IdealSheafData" "equivOfIsAffine comap_comp mk map subscheme subschemeι_app_surjective ideal ext_of_isAffine ideal_map_of_isAffineHom subschemeι comap ofIdealTop ker_subschemeι_app ideal_comap_of_isOpenImmersion comap_injective_of_flat_of_surjective"
+p2m_export "AlgebraicGeometry.Scheme.IdealSheafData" "equivOfIsAffine comap_comp mk map subscheme subschemeι_app_surjective ideal ext_of_isAffine ideal_map_of_isAffineHom subschemeι comap ofIdealTop ker_subschemeι_app"
 p2m_open "AlgebraicGeometry.Scheme.IdealSheafData AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 variable {X Y : Scheme.{u}}
@@ -788,7 +788,7 @@ theorem ideal_comap_top [IsAffine X] [IsAffine Y] (I : X.IdealSheafData) (f : Y 
 
 end AlgebraicGeometry.Scheme.IdealSheafData
 
-namespace RingHom p2m_export "RingHom" "restrict snd finrank inverse ker_comp_of_injective Flat Flat.respectsIso surjective Finite ext CodescendsAlong faithfullyFlat_algebraMap_iff FaithfullyFlat mk CodescendsAlong.mk flat_algebraMap_iff ker id comp comap_ker FinitePresentation toAlgebra" namespace Flat p2m_export "RingHom.Flat" "comp id respectsIso" end RingHom.Flat
+namespace RingHom p2m_export "RingHom" "restrict snd finrank inverse ker_comp_of_injective Flat Flat.respectsIso surjective Finite ext CodescendsAlong faithfullyFlat_algebraMap_iff FaithfullyFlat mk CodescendsAlong.mk flat_algebraMap_iff ker id comp comap_ker FinitePresentation toAlgebra" namespace Flat p2m_export "RingHom.Flat" "comp id respectsIso" end Flat end RingHom
 p2m_open_scoped "RingHom RingHom.Flat" in
 lemma RingHom.Flat.codescendsAlong_faithfullyFlat' :
     RingHom.CodescendsAlong (fun f => RingHom.Flat f) (fun f => RingHom.FaithfullyFlat f) := by
@@ -798,7 +798,7 @@ lemma RingHom.Flat.codescendsAlong_faithfullyFlat' :
   rw [RingHom.flat_algebraMap_iff] at H ⊢
   exact Module.Flat.of_flat_tensorProduct R T S
 
-namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "Scheme.Hom.resLE_comp_ι Scheme.Hom.map_appLE Scheme.Opens.topIso_inv Scheme.IdealSheafData.equivOfIsAffine Surjective HasAffineProperty IsFinite.iff_isIntegralHom_and_locallyOfFiniteType isPushout_appTop_of_isPullback Scheme.Hom Scheme.Hom.flat_appTop Scheme.Opens.ι_appIso ext_of_isAffine IsIntegralHom UniversallyClosed IsFinite isAffine_of_isAffineHom QuasiCompact IsAffine LocallyOfFiniteType Spec Spec.map Scheme Scheme.Hom.appTop Scheme.Opens.topIso_hom HasAffineProperty.iff_of_isAffine Flat Scheme.Hom.finrank_of_isPullback isAffineOpen_top Scheme.isoSpec_hom_naturality Scheme.IdealSheafData.ext_of_isAffine Scheme.IdealSheafData.ideal_map_of_isAffineHom HasRingHomProperty.descendsAlong_flat Scheme.Hom.ker_apply Scheme.Opens Scheme.Hom.appLE_map Scheme.Hom.app_eq_appLE LocallyOfFinitePresentation Scheme.Hom.resLE_app_top Scheme.Opens.ι_image_top IsAffineHom Scheme.IdealSheafData.ofIdealTop HasRingHomProperty isIntegral_appTop_of_universallyClosed Scheme.IdealSheafData RelEffCartierDiv RelEffCartierDiv.ext mapOnProdOver mapOnProdOver_fst mapOnProdOver_snd isPullback_mapOnProdOver isPullback_comap_snd_over RelEffCartierDiv.I mapOnProdOver_snd_assoc Scheme.IdealSheafData.comap_injective_of_flat_of_surjective" namespace Flat p2m_export "AlgebraicGeometry.Flat" "mk comp" end AlgebraicGeometry.Flat
+namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "Scheme.Hom.resLE_comp_ι Scheme.Hom.map_appLE Scheme.Opens.topIso_inv Scheme.IdealSheafData.equivOfIsAffine Surjective HasAffineProperty IsFinite.iff_isIntegralHom_and_locallyOfFiniteType isPushout_appTop_of_isPullback Scheme.Hom Scheme.Hom.flat_appTop Scheme.Opens.ι_appIso ext_of_isAffine IsIntegralHom UniversallyClosed IsFinite isAffine_of_isAffineHom QuasiCompact IsAffine LocallyOfFiniteType Spec Spec.map Scheme Scheme.Hom.appTop Scheme.Opens.topIso_hom HasAffineProperty.iff_of_isAffine Flat Scheme.Hom.finrank_of_isPullback isAffineOpen_top Scheme.isoSpec_hom_naturality Scheme.IdealSheafData.ext_of_isAffine Scheme.IdealSheafData.ideal_map_of_isAffineHom HasRingHomProperty.descendsAlong_flat Scheme.Hom.ker_apply Scheme.Opens Scheme.Hom.appLE_map Scheme.Hom.app_eq_appLE LocallyOfFinitePresentation Scheme.Hom.resLE_app_top Scheme.Opens.ι_image_top IsAffineHom Scheme.IdealSheafData.ofIdealTop HasRingHomProperty isIntegral_appTop_of_universallyClosed Scheme.IdealSheafData RelEffCartierDiv.I mapOnProdOver_snd_assoc" namespace Flat p2m_export "AlgebraicGeometry.Flat" "mk comp" end Flat end AlgebraicGeometry
 p2m_open_scoped "AlgebraicGeometry AlgebraicGeometry.Flat" in
 scoped instance AlgebraicGeometry.Flat.descendsAlong_surjective_inf_flat_inf_quasicompact' :
     MorphismProperty.DescendsAlong @AlgebraicGeometry.Flat
@@ -807,9 +807,9 @@ scoped instance AlgebraicGeometry.Flat.descendsAlong_surjective_inf_flat_inf_qua
 
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_RelEffCartierDiv_existsUnique_pullbackAlong_eq_of_isPullback_of_isAffine.AlgebraicGeometry.Flat"
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.Hom.resLE_comp_ι Scheme.Hom.map_appLE Scheme.Opens.topIso_inv Scheme.IdealSheafData.equivOfIsAffine Surjective HasAffineProperty IsFinite.iff_isIntegralHom_and_locallyOfFiniteType isPushout_appTop_of_isPullback Scheme.Hom Scheme.Hom.flat_appTop Scheme.Opens.ι_appIso ext_of_isAffine IsIntegralHom UniversallyClosed IsFinite isAffine_of_isAffineHom QuasiCompact IsAffine LocallyOfFiniteType Spec Spec.map Scheme Scheme.Hom.appTop Scheme.Opens.topIso_hom HasAffineProperty.iff_of_isAffine Flat Scheme.Hom.finrank_of_isPullback isAffineOpen_top Scheme.isoSpec_hom_naturality Scheme.IdealSheafData.ext_of_isAffine Scheme.IdealSheafData.ideal_map_of_isAffineHom HasRingHomProperty.descendsAlong_flat Scheme.Hom.ker_apply Scheme.Opens Scheme.Hom.appLE_map Scheme.Hom.app_eq_appLE LocallyOfFinitePresentation Scheme.Hom.resLE_app_top Scheme.Opens.ι_image_top IsAffineHom Scheme.IdealSheafData.ofIdealTop HasRingHomProperty isIntegral_appTop_of_universallyClosed Scheme.IdealSheafData RelEffCartierDiv RelEffCartierDiv.ext mapOnProdOver mapOnProdOver_fst mapOnProdOver_snd isPullback_mapOnProdOver isPullback_comap_snd_over RelEffCartierDiv.I mapOnProdOver_snd_assoc Scheme.IdealSheafData.comap_injective_of_flat_of_surjective"
+p2m_export "AlgebraicGeometry" "Scheme.Hom.resLE_comp_ι Scheme.Hom.map_appLE Scheme.Opens.topIso_inv Scheme.IdealSheafData.equivOfIsAffine Surjective HasAffineProperty IsFinite.iff_isIntegralHom_and_locallyOfFiniteType isPushout_appTop_of_isPullback Scheme.Hom Scheme.Hom.flat_appTop Scheme.Opens.ι_appIso ext_of_isAffine IsIntegralHom UniversallyClosed IsFinite isAffine_of_isAffineHom QuasiCompact IsAffine LocallyOfFiniteType Spec Spec.map Scheme Scheme.Hom.appTop Scheme.Opens.topIso_hom HasAffineProperty.iff_of_isAffine Flat Scheme.Hom.finrank_of_isPullback isAffineOpen_top Scheme.isoSpec_hom_naturality Scheme.IdealSheafData.ext_of_isAffine Scheme.IdealSheafData.ideal_map_of_isAffineHom HasRingHomProperty.descendsAlong_flat Scheme.Hom.ker_apply Scheme.Opens Scheme.Hom.appLE_map Scheme.Hom.app_eq_appLE LocallyOfFinitePresentation Scheme.Hom.resLE_app_top Scheme.Opens.ι_image_top IsAffineHom Scheme.IdealSheafData.ofIdealTop HasRingHomProperty isIntegral_appTop_of_universallyClosed Scheme.IdealSheafData RelEffCartierDiv.I mapOnProdOver_snd_assoc"
 namespace RelEffCartierDiv
-p2m_export "AlgebraicGeometry.RelEffCartierDiv" "ext pullbackAlong I mk flat isFinite finrank_eq locallyOfFinitePresentation"
+p2m_export "AlgebraicGeometry.RelEffCartierDiv" "pullbackAlong I mk flat isFinite finrank_eq locallyOfFinitePresentation"
 namespace AffineDescent
 p2m_open "AlgebraicGeometry.RelEffCartierDiv AlgebraicGeometry"
 
@@ -1042,7 +1042,7 @@ p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "SmoothOfRelativeDimension isAffine_of_isAffineHom IsAffine Scheme Smooth IsSeparated IsAffineHom fibrePowOver fibrePowOver.proj fibrePowOver.toBase fibrePowOver.proj_comp prodKerGraph SameDivisor RelEffCartierDiv RelEffCartierDiv.ext mapOnProdOver PullsBackOver PullsBackOver.eq_pullbackAlong RelEffCartierDiv.I RelEffCartierDiv.exists_I_eq_prodKerGraph prodKerGraph_comap_mapOnProdOver RelEffCartierDiv.exists_sameDivisorScheme Scheme.exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation RelEffCartierDiv.existsUnique_pullbackAlong_eq_of_isPullback_of_isAffine RelEffCartierDiv.pullbackAlong_injective"
 namespace RelEffCartierDiv
-p2m_export "AlgebraicGeometry.RelEffCartierDiv" "ext pullbackAlong pullbackAlong_comp I IsUniversal exists_split exists_I_eq_prodKerGraph exists_sameDivisorScheme existsUnique_pullbackAlong_eq_of_isPullback_of_isAffine pullbackAlong_injective"
+p2m_export "AlgebraicGeometry.RelEffCartierDiv" "pullbackAlong pullbackAlong_comp I IsUniversal exists_split"
 namespace ChartAffine
 p2m_open "AlgebraicGeometry.RelEffCartierDiv AlgebraicGeometry"
 
@@ -1271,7 +1271,7 @@ p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme Scheme.IdealSheafData.comap_top Scheme.IdealSheafData RelEffCartierDiv.empty RelEffCartierDiv.empty_I RelEffCartierDiv"
 namespace RelEffCartierDiv
-p2m_export "AlgebraicGeometry.RelEffCartierDiv" "empty empty_I I_eq_top_of_degree_zero ext I IsUniversal"
+p2m_export "AlgebraicGeometry.RelEffCartierDiv" "I_eq_top_of_degree_zero ext I IsUniversal"
 p2m_open "AlgebraicGeometry.RelEffCartierDiv AlgebraicGeometry"
 
 theorem isUniversal_empty_aux {𝒞 S : Scheme.{u}} (f : 𝒞 ⟶ S) :
@@ -1316,7 +1316,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "IsZariskiLocalAtTarget.restrict IsOpenImmersion.lift SmoothOfRelativeDimension Scheme.Hom.resLE Scheme.Hom IsAffine IsZariskiLocalAtTarget Scheme Smooth IsOpenImmersion Scheme.IdealSheafData.support_top IsSeparated IsOpenImmersion.lift_uniq IsOpenImmersion.lift_fac Scheme.IdealSheafData RelEffCartierDiv.functor RelEffCartierDiv RelEffCartierDiv.supportedIn"
 namespace RelEffCartierDiv
-p2m_export "AlgebraicGeometry.RelEffCartierDiv" "functor ext pullbackAlong pullbackAlong_comp empty I_eq_top_of_degree_zero SupportedIn supportedIn restrictAlong extendAlong extendAlong_supportedIn extendAlong_restrictAlong restrictAlong_extendAlong extendAlong_pullbackAlong range_subset_of_supportedIn exists_isUniversal_of_isAffine isUniversal_empty"
+p2m_export "AlgebraicGeometry.RelEffCartierDiv" "ext pullbackAlong pullbackAlong_comp empty I_eq_top_of_degree_zero SupportedIn restrictAlong extendAlong extendAlong_supportedIn extendAlong_restrictAlong restrictAlong_extendAlong extendAlong_pullbackAlong range_subset_of_supportedIn exists_isUniversal_of_isAffine isUniversal_empty"
 namespace ChartRep
 p2m_open "AlgebraicGeometry.RelEffCartierDiv AlgebraicGeometry"
 

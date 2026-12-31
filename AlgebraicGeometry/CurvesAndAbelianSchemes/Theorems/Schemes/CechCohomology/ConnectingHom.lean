@@ -13,7 +13,7 @@ p2m_open "AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_OModulePresheaf_Aff
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Surjective Spec Scheme IsSeparated OModulePresheaf.AffSES OModulePresheaf"
 namespace OModulePresheaf
-p2m_export "AlgebraicGeometry.OModulePresheaf" "AffHom AffSES AffHom.cochainMap AffHom.cochainMap_comp_d AffHom.HSuccMap_mk cochain d H0 HSucc mk d_comp_d"
+p2m_export "AlgebraicGeometry.OModulePresheaf" "AffHom AffHom.cochainMap AffHom.cochainMap_comp_d AffHom.HSuccMap_mk cochain d H0 HSucc mk d_comp_d"
 namespace LES
 p2m_open "AlgebraicGeometry.OModulePresheaf AlgebraicGeometry"
 

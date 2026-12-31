@@ -119,11 +119,11 @@ p2m_open "CategoryTheory FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInver
 set_option backward.isDefEq.respectTransparency false
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Spec.map_comp tilde.map Scheme.Modules.pseudofunctor Surjective tilde.map_id Scheme.Modules.pullback isAffine_of_isAffineHom IsAffine moduleSpecΓFunctor Spec Spec.map Scheme pullbackSpecIso tilde.functor_obj Flat tilde.functor_map isAffineOpen_top Scheme.isoSpec_hom_naturality tilde.functor tilde.map_comp_assoc StructureSheaf.globalSectionsIso pullbackSpecIso_hom_fst Scheme.Modules tilde Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine IsAffineHom pullbackSpecIso_hom_snd tilde.map_comp tilde.fullyFaithfulFunctor Scheme.Modules.IsInvertible tilde.pullbackSpecIso tilde.pullbackSpecIso_hom_naturality tilde.pullback_map_pullbackSpecIso_hom_comp_pullbackSpecIso_hom"
+p2m_export "AlgebraicGeometry" "Spec.map_comp tilde.map Scheme.Modules.pseudofunctor Surjective tilde.map_id Scheme.Modules.pullback isAffine_of_isAffineHom IsAffine moduleSpecΓFunctor Spec Spec.map Scheme pullbackSpecIso Flat tilde.functor_map isAffineOpen_top Scheme.isoSpec_hom_naturality tilde.functor tilde.map_comp_assoc StructureSheaf.globalSectionsIso pullbackSpecIso_hom_fst Scheme.Modules tilde Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine IsAffineHom pullbackSpecIso_hom_snd tilde.map_comp tilde.fullyFaithfulFunctor Scheme.Modules.IsInvertible tilde.pullbackSpecIso tilde.pullbackSpecIso_hom_naturality tilde.pullback_map_pullbackSpecIso_hom_comp_pullbackSpecIso_hom"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.pseudofunctor Modules.pullback mk Γ isoSpec isoSpec_hom_naturality Modules Opens Modules.IsInvertible"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.pseudofunctor Modules.pullback mk Γ isoSpec isoSpec_hom_naturality Modules Opens"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "pseudofunctor pullback fromTildeΓ pullbackCongr pullbackComp IsInvertible isIso_fromTildeGamma_of_locallyTrivial isInvertible_tilde_of_projective_rankOne projective_sections_of_locallyTrivial finite_sections_of_locallyTrivial finrank_baseChange_sections_eq_one_of_locallyTrivial"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "pseudofunctor pullback fromTildeΓ pullbackCongr pullbackComp isIso_fromTildeGamma_of_locallyTrivial isInvertible_tilde_of_projective_rankOne projective_sections_of_locallyTrivial finite_sections_of_locallyTrivial finrank_baseChange_sections_eq_one_of_locallyTrivial"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 noncomputable abbrev MOD : Pseudofunctor (LocallyDiscrete Scheme.{u}ᵒᵖ) Cat :=
@@ -296,11 +296,11 @@ p2m_open "CategoryTheory FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInver
 set_option backward.isDefEq.respectTransparency false
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Spec.map_comp tilde.map Scheme.Modules.pseudofunctor Surjective tilde.map_id Scheme.Modules.pullback isAffine_of_isAffineHom IsAffine moduleSpecΓFunctor Spec Spec.map Scheme pullbackSpecIso tilde.functor_obj Flat tilde.functor_map isAffineOpen_top Scheme.isoSpec_hom_naturality tilde.functor tilde.map_comp_assoc StructureSheaf.globalSectionsIso pullbackSpecIso_hom_fst Scheme.Modules tilde Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine IsAffineHom pullbackSpecIso_hom_snd tilde.map_comp tilde.fullyFaithfulFunctor Scheme.Modules.IsInvertible tilde.pullbackSpecIso tilde.pullbackSpecIso_hom_naturality tilde.pullback_map_pullbackSpecIso_hom_comp_pullbackSpecIso_hom"
+p2m_export "AlgebraicGeometry" "Spec.map_comp tilde.map Scheme.Modules.pseudofunctor Surjective tilde.map_id Scheme.Modules.pullback isAffine_of_isAffineHom IsAffine moduleSpecΓFunctor Spec Spec.map Scheme pullbackSpecIso Flat tilde.functor_map isAffineOpen_top Scheme.isoSpec_hom_naturality tilde.functor tilde.map_comp_assoc StructureSheaf.globalSectionsIso pullbackSpecIso_hom_fst Scheme.Modules tilde Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine IsAffineHom pullbackSpecIso_hom_snd tilde.map_comp tilde.fullyFaithfulFunctor"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.pseudofunctor Modules.pullback mk Γ isoSpec isoSpec_hom_naturality Modules Opens Modules.IsInvertible"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.pseudofunctor Modules.pullback mk Γ isoSpec isoSpec_hom_naturality Modules Opens"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "pseudofunctor pullback fromTildeΓ pullbackCongr pullbackComp IsInvertible isIso_fromTildeGamma_of_locallyTrivial isInvertible_tilde_of_projective_rankOne projective_sections_of_locallyTrivial finite_sections_of_locallyTrivial finrank_baseChange_sections_eq_one_of_locallyTrivial"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "pseudofunctor pullback fromTildeΓ pullbackCongr pullbackComp"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 section tildeFace
@@ -381,11 +381,11 @@ p2m_open "CategoryTheory FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInver
 set_option backward.isDefEq.respectTransparency false
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Spec.map_comp tilde.map Scheme.Modules.pseudofunctor Surjective tilde.map_id Scheme.Modules.pullback isAffine_of_isAffineHom IsAffine moduleSpecΓFunctor Spec Spec.map Scheme pullbackSpecIso tilde.functor_obj Flat tilde.functor_map isAffineOpen_top Scheme.isoSpec_hom_naturality tilde.functor tilde.map_comp_assoc StructureSheaf.globalSectionsIso pullbackSpecIso_hom_fst Scheme.Modules tilde Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine IsAffineHom pullbackSpecIso_hom_snd tilde.map_comp tilde.fullyFaithfulFunctor Scheme.Modules.IsInvertible tilde.pullbackSpecIso tilde.pullbackSpecIso_hom_naturality tilde.pullback_map_pullbackSpecIso_hom_comp_pullbackSpecIso_hom"
+p2m_export "AlgebraicGeometry" "Spec.map_comp tilde.map Scheme.Modules.pseudofunctor Surjective tilde.map_id Scheme.Modules.pullback isAffine_of_isAffineHom IsAffine moduleSpecΓFunctor Spec Spec.map Scheme pullbackSpecIso Flat tilde.functor_map isAffineOpen_top Scheme.isoSpec_hom_naturality tilde.functor tilde.map_comp_assoc StructureSheaf.globalSectionsIso pullbackSpecIso_hom_fst Scheme.Modules tilde Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine IsAffineHom pullbackSpecIso_hom_snd tilde.map_comp tilde.fullyFaithfulFunctor"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.pseudofunctor Modules.pullback mk Γ isoSpec isoSpec_hom_naturality Modules Opens Modules.IsInvertible"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.pseudofunctor Modules.pullback mk Γ isoSpec isoSpec_hom_naturality Modules Opens"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "pseudofunctor pullback fromTildeΓ pullbackCongr pullbackComp IsInvertible isIso_fromTildeGamma_of_locallyTrivial isInvertible_tilde_of_projective_rankOne projective_sections_of_locallyTrivial finite_sections_of_locallyTrivial finrank_baseChange_sections_eq_one_of_locallyTrivial"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "pseudofunctor pullback fromTildeΓ pullbackCongr pullbackComp"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 namespace AffineInvertibleDescent

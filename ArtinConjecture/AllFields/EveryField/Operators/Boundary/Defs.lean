@@ -7,7 +7,7 @@ open scoped Classical
 namespace ArtinAllFields.EF.Op.Bd
 open Matrix Ch ArtinAllFields.Cx
 open Kron (Site IsTest IsDist kuhn)
-export ArtinAllFields.EF.Sh.Face (LeviGroup mat radMat rad split endType endSub faceVertexRetraction leviVertex cellWt pm lcoef IsStep IsProd parCoef parSys Inner leviSys leviAlexanderWhitney cell cellSite cellTr endCap)
+export ArtinAllFields.EF.Sh.Face (LeviGroup mat radMat rad split endType endSub faceVertexRetraction leviVertex cellWt pm lcoef IsStep IsProd parCoef parSys Inner leviSys leviAlexanderWhitney cell cellSite endCap)
 export ArtinAllFields.EF.Op.KernelFaceDefs (prodKer cenKer)
 export ArtinAllFields.Bd (window)
 variable {p n n' : ℕ} [Fact p.Prime] {K R W M : Type} [Field K] [NumberField K] [CommRing R] [Algebra ℤ_[p] R] [AddCommGroup W] [Module R W]

@@ -66,9 +66,9 @@ p2m_open "CategoryTheory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Sche
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Surjective Scheme Scheme.Modules Scheme.Modules.presheafExteriorPower Scheme.Modules.det Scheme.Modules.IsFrameOn"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "ringCatSheaf Γ Modules Opens grothendieckTopology Modules.map_smul PresheafOfModules Modules.presheafExteriorPower Modules.det Modules.IsFrameOn"
+p2m_export "AlgebraicGeometry.Scheme" "ringCatSheaf Γ Modules Opens grothendieckTopology Modules.map_smul PresheafOfModules"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "presheaf isSheaf map_smul presheafExteriorPower exteriorPower det IsFrameOn"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "presheaf isSheaf map_smul exteriorPower"
 namespace ExteriorPowerTopFrame
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 

@@ -25,7 +25,7 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec Scheme OModulePresheaf.idealPow OModulePresheaf OModulePresheaf.IsQuasicoherent Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.algebraOfHom"
 namespace OModulePresheaf
-p2m_export "AlgebraicGeometry.OModulePresheaf" "idealSections idealSections_eq_ideal idealPowSub idealPow idealPowSub_smul_mem IsQuasicoherent res res_smul isScalarTower obj"
+p2m_export "AlgebraicGeometry.OModulePresheaf" "idealSections idealSections_eq_ideal idealPowSub idealPowSub_smul_mem res res_smul isScalarTower obj"
 namespace G4T
 p2m_open "AlgebraicGeometry.OModulePresheaf AlgebraicGeometry"
 
@@ -337,7 +337,7 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Hom.map_appLE IsLocallyNoetherian Scheme.basicOpen_res IsProper Scheme.IdealSheafData.coe_support_vanishingIdeal LocallyOfFiniteType.isLocallyNoetherian Scheme.Hom QuasiCompact Scheme.preimage_basicOpen LocallyOfFiniteType Spec IsIntegral Scheme.IdealSheafData.range_subschemeι Scheme Scheme.IdealSheafData.vanishingIdeal QuasiCompact.compactSpace_of_compactSpace IsClosedImmersion IsSeparated IsLocallyNoetherian.component_noetherian IsAffineOpen IsNoetherian Scheme.IdealSheafData Scheme.Hom.appLE_eq_app OModulePresheaf.ker OModulePresheaf.im OModulePresheaf.coker OModulePresheaf.kerImSES OModulePresheaf.imCokerSES OModulePresheaf.pushforward OModulePresheaf.pushforwardUnit Scheme.OrderedAffineCover.isAffineOpen_inf_of_isSeparated OModulePresheaf.Hom OModulePresheaf.AffSES Scheme.OrderedAffineCover OModulePresheaf OModulePresheaf.unit Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.algebraOfHom OModulePresheaf.exists_basicOpen_sections_free_of_isIntegral"
 namespace OModulePresheaf
-p2m_export "AlgebraicGeometry.OModulePresheaf" "prod fstHom sndHom pow zero restrOpen ker im coker kerImSES imCokerSES pushforward pushforwardUnit Hom AffSES res_refl_apply res_res CechFinite IsCoherent IsQuasicoherent SupportedIn unit res res_smul res_refl isScalarTower mk obj res_comp exists_basicOpen_sections_free_of_isIntegral"
+p2m_export "AlgebraicGeometry.OModulePresheaf" "prod fstHom sndHom pow zero restrOpen res_refl_apply res_res CechFinite IsCoherent IsQuasicoherent SupportedIn res res_smul res_refl isScalarTower mk obj res_comp"
 namespace PivotQAux
 p2m_open "AlgebraicGeometry.OModulePresheaf AlgebraicGeometry"
 

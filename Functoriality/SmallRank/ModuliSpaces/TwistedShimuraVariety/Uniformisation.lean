@@ -284,7 +284,7 @@ noncomputable section
 namespace TwistedShimuraGeometry.Un
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Un
-export _root_.UnitaryShimuraModels.Un (add_zero ex_ind ex_std ex_unif form_of_cl lim pair_W pairing_pullback pt pt_zero)
+export _root_.UnitaryShimuraModels.Un (ex_ind ex_std ex_unif form_of_cl pair_W pairing_pullback)
 open AbS
 open Cl Lvc Complex Multiplicative
 variable {c : TwistedCommonSetting} (p : c.ComplexTowerPoint) {Γ : Submodule ℤ (Fin c.D.g → ℂ)}
@@ -633,20 +633,6 @@ noncomputable section
 namespace TwistedShimuraGeometry.Un
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Un
-namespace TwistedUniformisationLemmas
-open _root_.UnitaryShimuraModels.Un.ArchimedeanEmbeddingAlgebra
-section gen
-variable {N : ℕ} {k B : Type} [Field k] [DivisionRing B] [Algebra k B] [FiniteDimensional k B]
-
-
-
-
-
-
-
-
-end gen
-end TwistedUniformisationLemmas
 
 theorem rightModuleIsRowVectors_holds : RightModuleIsRowVectors := fun c V _ _ hV ρ hρ => by
   have := c.dat.central
@@ -671,10 +657,6 @@ namespace UniformisationRepresentatives
 open _root_.UnitaryShimuraModels.Un.UniformisationLinearAlgebra
 export _root_.UnitaryShimuraModels.Un.UniformisationLinearAlgebra (ext_hom span_eq)
 open MulOpposite
-section
-variable {O A R : Type} [Ring O] [Ring A] [Ring R] [Algebra ℂ R]
-variable {e : O →+* A} {T : O →+* R}
-end
 end UniformisationRepresentatives
 open _root_.HilbertGaloisRepresentation.TwistedShimuraGeometry.Un.UniformisationRepresentatives
 open _root_.UnitaryShimuraModels.Un.UniformisationLinearAlgebra
@@ -986,7 +968,7 @@ noncomputable section
 namespace TwistedShimuraGeometry.Ui
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Ui
-export _root_.UnitaryShimuraModels.Ui (cplx ind_comp prop_of)
+export _root_.UnitaryShimuraModels.Ui (cplx prop_of)
 open AbS Un
 variable {c : TwistedCommonSetting} {p p' : c.ComplexTowerPoint} {τ τ' : c.Tri}
 theorem fwd (un0 : DifferentialInducesHom) (u : UniformisationData p τ) (u' : UniformisationData p' τ') {δ : c.D.G} (h : Rel δ p' p) :
@@ -1168,7 +1150,7 @@ noncomputable section
 namespace TwistedShimuraGeometry.Un
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Un
-export _root_.UnitaryShimuraModels.Un (real_zero skew)
+export _root_.UnitaryShimuraModels.Un (real_zero)
 namespace UniformisationRepresentatives
 open _root_.UnitaryShimuraModels.Un.UniformisationLinearAlgebra
 open Ui
@@ -1376,7 +1358,7 @@ noncomputable section
 namespace TwistedShimuraGeometry.Un
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Un
-export _root_.UnitaryShimuraModels.Un (Ind ex_unif exp_eq ind_of lat_ext₂ lat_span pt pt_zero real_zero skew)
+export _root_.UnitaryShimuraModels.Un (exp_eq lat_ext₂)
 open AbS
 open MulOpposite Complex Matrix Multiplicative
 variable {c : TwistedCommonSetting}
@@ -1463,7 +1445,7 @@ theorem quad (ρ : c.Bᵐᵒᵖ →+* Module.End ℂ (ComplexLieSpace c)) (z) : 
 end TwistedShimuraGeometry.Un
 namespace TwistedShimuraGeometry
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS Entry RatModInt DifferentialInducesHom trQ)
+export _root_.UnitaryShimuraModels (Entry DifferentialInducesHom)
 open _root_.HilbertGaloisRepresentation.TwistedShimuraGeometry.Un
 open _root_.UnitaryShimuraModels.Un hiding Eps InvariantSkewFormRepresentation invariantSkewFormRepresentation_holds RealGraphSpan ComplexLieSpace₂ RealTensorIdempotents₂ realTensorIdempotents_holds₂ RowVectorModuleUniqueness rowVectorModuleUniqueness_holds torsion_exists_nsmul_mem_adelicLattice₂ Mx Ps_O Ps_rat LatticeSpanFreeRankOne latticeSpanFreeRankOne_holds LeftMulTraceFormula₂ leftMulTraceFormula_holds₂ UniformisationData₂ a'_eq a0 a0_ne generator_mul_star ad_inj arch_im arch_smul arch_span arch_star cen_O exists_nsmul_eq_of_pos₂ eO_generator_unop emb_im emb_star et et_eV et_lin et_zero ex_beta ex_eps ex_form ex_nu ex_w f0 fm traceForm_mul_central traceForm_neg herm instCharZeroB eq_zero_of_forall_mul_inv_mem_lattice quad rB diagonalEmbedding_apply diagonalEmbedding_injective nsmul_mul_diagonalEmbedding_inv addHom_mul_inv_natCast rk rk_comm s_a' signs sim_of star_a0 star_alg complexUniformisation_iff_nonempty weil_eq xi_im xi_re
 open AbS MulOpposite Complex Matrix Multiplicative
@@ -1568,7 +1550,6 @@ open scoped Matrix TensorProduct
 noncomputable section
 namespace TwistedShimuraGeometry
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS RatModInt trQ)
 open AbS
 def ComplexUniformization.TripleIntegralLattice (c : TwistedCommonSetting) (τ : c.Tri) : Submodule ℤ c.B where
   carrier := {y | c.b.eV.symm ((τ.x⁻¹).val * (1 ⊗ₜ[c.k] y)) ∈ c.D.Λ}
@@ -1630,7 +1611,6 @@ theorem lat_dense (x : UnitaryTraceComparison.FiniteAdelicUnits k B) (z : Ad k �
 end TwistedShimuraGeometry.RationalLatticeDensity
 namespace TwistedShimuraGeometry
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (Dat)
 theorem latticeFGAndDense_holds : LatticeFGAndDense := fun c τ => by
   refine ⟨RationalLatticeDensity.lat_fg c.b τ.x _ fun y hy => hy, fun y => ?_, fun z => RationalLatticeDensity.lat_dense c.b τ.x z⟩
   obtain ⟨n, hn, h⟩ := c.D.tors (c.b.eV.symm ((τ.x⁻¹).val * (1 ⊗ₜ[c.k] y)))
@@ -1730,7 +1710,6 @@ theorem form_gen (x : UnitaryTraceComparison.FiniteAdelicUnits k B) (β : B) (ν
 end TwistedShimuraGeometry.RationalLatticeDensity
 namespace TwistedShimuraGeometry
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (Dat RatModInt trQ)
 theorem formScaledByRational_holds : FormScaledByRational := fun c τ e he => by
   obtain ⟨ν, hν⟩ := τ.sim
   exact RationalLatticeDensity.form_gen c.b τ.x τ.β ν hν he
@@ -1788,7 +1767,6 @@ variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Al
 end TwistedShimuraGeometry.UsS
 namespace TwistedShimuraGeometry
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (Dat)
 open CharactersWithLocalConditions UsS
 theorem existsCMTypeSplitting_holds : ExistsCMTypeSplitting := fun c τ => by
   set α : c.k := ((c.D.τ c.D.a : 𝓞 c.k) : c.k) with hα

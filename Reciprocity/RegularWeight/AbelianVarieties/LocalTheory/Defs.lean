@@ -639,7 +639,7 @@ open NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS Inv KEq Nrm IsOrderLinearHom Pos RatModInt Ros orderActionOnPoints spm tp)
+export _root_.UnitaryShimuraModels (Nrm Pos RatModInt Ros orderActionOnPoints)
 open AbS
 namespace LevelGroupActionPolarization
 open _root_.UnitaryShimuraModels.LevelGroupActionPolarization
@@ -672,7 +672,6 @@ open CategoryTheory AlgebraicGeometry NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS)
 open AbS
 namespace LevelGroupActionPolarization
 open _root_.UnitaryShimuraModels.LevelGroupActionPolarization
@@ -718,7 +717,6 @@ open CategoryTheory AlgebraicGeometry NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS orderActionOnPoints spm)
 open AbS
 namespace LevelGroupActionPolarization
 open _root_.UnitaryShimuraModels.LevelGroupActionPolarization
@@ -792,7 +790,7 @@ open scoped TensorProduct
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS ExistsUniqueLieDifferential LieEx)
+export _root_.UnitaryShimuraModels (ExistsUniqueLieDifferential LieEx)
 open AbS
 namespace LevelGroupActionPolarization
 open _root_.UnitaryShimuraModels.LevelGroupActionPolarization
@@ -856,7 +854,6 @@ open CategoryTheory AlgebraicGeometry NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS Inv KEq Nrm Pos RatModInt Ros orderActionOnPoints tp)
 open AbS
 namespace LevelGroupActionPolarization
 open _root_.UnitaryShimuraModels.LevelGroupActionPolarization
@@ -885,11 +882,10 @@ open CategoryTheory AlgebraicGeometry NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS ClCalc)
+export _root_.UnitaryShimuraModels (ClCalc)
 open AbS
 namespace LevelGroupActionPolarization
 open _root_.UnitaryShimuraModels.LevelGroupActionPolarization
-export _root_.UnitaryShimuraModels.LevelGroupActionPolarization (PolPull)
 
 variable {k : Type} [Field k] [NumberField k]
 
@@ -920,7 +916,6 @@ namespace SG
 open _root_.UnitaryShimuraModels
 namespace Adm
 open _root_.UnitaryShimuraModels.Adm
-export _root_.UnitaryShimuraModels.Adm (isUnit_of_ne_zero)
 variable {k : Type} [Field k] [NumberField k] (D : Dat k) {R : Type} [CommRing R] (s : 𝓞 k →+* R)
   {E : Type} [Ring E] [Algebra R E] (ρ : D.O →+* E)
 
@@ -942,11 +937,11 @@ open CategoryTheory AlgebraicGeometry TensorProduct Module NumberField IsLocalRi
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS LieAlgebraBaseChange ExistsUniqueLieDifferential LieEx)
+export _root_.UnitaryShimuraModels (LieAlgebraBaseChange)
 open AbS
 namespace Adm
 open _root_.UnitaryShimuraModels.Adm
-export _root_.UnitaryShimuraModels.Adm (LieDifferentialRingHom Dv_eq_conj_baseChange isD_Dv eq_Dv_of_isD baseChangeConj baseChangeConj_algebraMap conj_zero_iff finrank_conj isClopen_iInter isClopen_rank ker_eq_range quadE zE)
+export _root_.UnitaryShimuraModels.Adm (LieDifferentialRingHom Dv_eq_conj_baseChange isD_Dv eq_Dv_of_isD baseChangeConj baseChangeConj_algebraMap finrank_conj isClopen_iInter isClopen_rank ker_eq_range)
 variable {k : Type} [Field k] [NumberField k]
 
 namespace LagrangeEigenspaceKernel

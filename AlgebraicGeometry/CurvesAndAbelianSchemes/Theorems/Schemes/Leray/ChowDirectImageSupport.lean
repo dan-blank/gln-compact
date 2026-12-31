@@ -21,9 +21,9 @@ p2m_open "CategoryTheory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_OMod
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec Scheme IsSeparated IsAffineOpen OModulePresheaf.Leray.restrictToPreimage OModulePresheaf.Leray.relHPresheaf Scheme.OrderedAffineCover OModulePresheaf Scheme.OrderedAffineCoverOf Scheme.OrderedAffineCoverOf.moduleSections Scheme.OrderedAffineCoverOf.res Scheme.OrderedAffineCoverOf.d_apply"
 namespace OModulePresheaf
-p2m_export "AlgebraicGeometry.OModulePresheaf" "Leray.restrictToPreimage Leray.relHPresheaf res_res cochain d d_apply H0 HSucc res obj moduleSections"
+p2m_export "AlgebraicGeometry.OModulePresheaf" "res_res cochain d d_apply H0 HSucc res obj moduleSections"
 namespace Leray
-p2m_export "AlgebraicGeometry.OModulePresheaf.Leray" "inter_restrictToPreimage restrictToPreimage relAltC relAltCechDifferential relAltCechDifferential_apply' relAltCechCoboundaries relHPresheaf"
+p2m_export "AlgebraicGeometry.OModulePresheaf.Leray" "inter_restrictToPreimage relAltC relAltCechDifferential relAltCechDifferential_apply' relAltCechCoboundaries"
 namespace CoverMatch
 p2m_open "AlgebraicGeometry.OModulePresheaf.Leray AlgebraicGeometry.OModulePresheaf AlgebraicGeometry"
 
@@ -183,9 +183,9 @@ p2m_open "CategoryTheory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_OMod
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec.map_comp IsLocallyNoetherian IsProper LocallyOfFiniteType.isLocallyNoetherian IsAffineOpen.fromSpec_top IsAffine.of_isIso QuasiCompact IsAffine isPullback_morphismRestrict IsAffineOpen.SpecMap_appLE_fromSpec LocallyOfFiniteType Spec Spec.map Scheme QuasiCompact.compactSpace_of_compactSpace Scheme.isoSpec_Spec_inv IsSeparated isAffineOpen_top IsAffineOpen IsNoetherian Scheme.homOfLE_ι Scheme.ΓSpecIso ProjSpace.stdCoverPullback ChowDatumProj OModulePresheaf Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.algebraOfHom OModulePresheaf.Leray.relHPresheaf Scheme.OrderedAffineCoverOf Scheme.OrderedAffineCoverOf.moduleSections Scheme.OrderedAffineCoverOf.ker_d_succ_le_range_d_of_isAffineOpen"
 namespace OModulePresheaf
-p2m_export "AlgebraicGeometry.OModulePresheaf" "d HSucc SupportedIn obj moduleSections Leray.relHPresheaf"
+p2m_export "AlgebraicGeometry.OModulePresheaf" "d HSucc SupportedIn obj moduleSections"
 namespace Leray
-p2m_export "AlgebraicGeometry.OModulePresheaf.Leray" "restrictToPreimage relAltH relHPresheaf nonempty_relHPresheaf_obj_equiv_of_isAffineOpen"
+p2m_export "AlgebraicGeometry.OModulePresheaf.Leray" "restrictToPreimage nonempty_relHPresheaf_obj_equiv_of_isAffineOpen"
 p2m_open "AlgebraicGeometry.OModulePresheaf.Leray AlgebraicGeometry.OModulePresheaf AlgebraicGeometry"
 
 attribute [local instance] MvPolynomial.gradedAlgebra

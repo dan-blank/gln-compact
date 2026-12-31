@@ -8,8 +8,7 @@ open Matrix Ch ArtinAllFields.Cx Lc Topology
 open Kron (IsTest IsDist kuhn)
 attribute [-simp] coe_units_inv
 open ArtinSoluble.Z.K.Ad (ev_ext ev_idem)
-export ArtinAllFields.EF.Sh.Face (rad_add rad_zero rad_neg rad_injective det_rad split_eq continuous_levi continuous_rad mem_endSub mem_par_end rad_mem_par levi_mem_par
-  split_spec split_mul_snd part_levi part_rad nat_levi rat_levi rat_rad emb_levi cls_levi)
+export ArtinAllFields.EF.Sh.Face (rad_add rad_neg det_rad split_eq continuous_levi continuous_rad mem_par_end rad_mem_par levi_mem_par split_spec split_mul_snd part_levi part_rad nat_levi rat_levi rat_rad cls_levi)
 variable {p n n' : ℕ} [Fact p.Prime] {K R : Type} [Field K] [NumberField K] [CommRing R] [Algebra ℤ_[p] R] (X : Side p K) (b : Bool)
   (y y' : LeviMatrix₃ n n' K) (z z' w : Fin n × Fin n' → Af K) (m m' : LA n n' K) (i j : Fin n) (k l : Fin n') (S : Set (Pl K))
 

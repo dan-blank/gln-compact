@@ -20,9 +20,9 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec Scheme Scheme.OrderedAffineCoverOf Scheme.OrderedAffineCoverOf.face Scheme.OrderedAffineCoverOf.moduleSections Scheme.OrderedAffineCoverOf.res_apply Scheme.OrderedAffineCoverOf.d_apply Scheme.OrderedAffineCoverOf.aug"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Γ Opens OrderedAffineCoverOf OrderedAffineCoverOf.face OrderedAffineCoverOf.moduleSections OrderedAffineCoverOf.res_apply OrderedAffineCoverOf.d_apply OrderedAffineCoverOf.aug"
+p2m_export "AlgebraicGeometry.Scheme" "Γ Opens"
 namespace OrderedAffineCoverOf
-p2m_export "AlgebraicGeometry.Scheme.OrderedAffineCoverOf" "Idx inter face inter_le_base moduleSections cochain res_apply d d_apply aug U le iSup_eq ι"
+p2m_export "AlgebraicGeometry.Scheme.OrderedAffineCoverOf" "Idx inter inter_le_base cochain d U le iSup_eq ι"
 namespace Acyclic
 p2m_open "AlgebraicGeometry.Scheme.OrderedAffineCoverOf AlgebraicGeometry.Scheme AlgebraicGeometry"
 

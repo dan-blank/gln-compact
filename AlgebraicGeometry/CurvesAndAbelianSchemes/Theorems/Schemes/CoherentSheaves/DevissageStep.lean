@@ -95,7 +95,7 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "IsLocallyNoetherian Scheme.basicOpen_res Surjective Scheme.IdealSheafData.coe_support_vanishingIdeal Scheme.Hom Spec Scheme Scheme.IdealSheafData.vanishingIdeal Scheme.IdealSheafData.vanishingIdeal_ideal IsSeparated IsLocallyNoetherian.component_noetherian IsNoetherian Scheme.Hom.app_eq_appLE Scheme.IdealSheafData OModulePresheaf.appLE_algebraMap OModulePresheaf.pushforward OModulePresheaf.DevissageStep OModulePresheaf.HasDevissageStep Scheme.OrderedAffineCover.isAffineOpen_inf_of_isSeparated OModulePresheaf.AffSES Scheme.OrderedAffineCover OModulePresheaf OModulePresheaf.IsCoherent OModulePresheaf.IsQuasicoherent OModulePresheaf.SupportedIn Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.algebraOfHom Scheme.TwoAffineOpenCover.restrictAlgHom Scheme.isIntegral_subscheme_vanishingIdeal"
 namespace OModulePresheaf
-p2m_export "AlgebraicGeometry.OModulePresheaf" "zero ker appLE_algebraMap pushforward DevissageStep HasDevissageStep Hom AffSES d IsCoherent IsQuasicoherent SupportedIn res res_smul res_refl isScalarTower mk module obj res_comp addCommGroup moduleSections"
+p2m_export "AlgebraicGeometry.OModulePresheaf" "zero ker Hom d res res_smul res_refl isScalarTower mk module obj res_comp addCommGroup moduleSections"
 namespace AnnihilatorDevissage
 p2m_open "AlgebraicGeometry.OModulePresheaf AlgebraicGeometry"
 

@@ -806,13 +806,13 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace MvPolynomial
 open HomogeneousLocalization TensorProduct
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Spec.map_comp IsOpenImmersion.lift Surjective Proj.pullbackAwayιIso_hom_SpecMap_awayMap_right Proj.opensRange_awayι IsClosedImmersion.of_comp Scheme.Hom Scheme.Pullback.range_map Proj.pullbackAwayιIso_hom_SpecMap_awayMap_left IsZariskiLocalAtTarget Spec Spec.map Scheme.ΓSpecIso_inv_naturality Scheme Proj.awayι Scheme.Pullback.openCoverOfLeftRight pullbackSpecIso Proj.fromOfGlobalSections_toSpecZero IsOpenImmersion Proj Scheme.Cover.pullbackHom IsClosedImmersion.spec_of_surjective Proj.pullbackAwayιIso IsClosedImmersion IsSeparated Proj.awayι_preimage_basicOpen ext_to_Spec IsOpenImmersion.isoOfRangeEq toSpecΓ_SpecMap_ΓSpecIso_inv Proj.basicOpen Proj.pullbackAwayιIso_inv_fst IsZariskiLocalAtTarget.of_openCover pullbackSpecIso_hom_fst Scheme.Pullback.openCoverOfLeftRight_f Scheme.Hom.opensRange_pullbackFst Scheme.Cover.ι_glueMorphisms Proj.SpecMap_awayMap_awayι Scheme.Hom.comp_preimage Proj.fromOfGlobalSections pullbackSpecIso_hom_snd IsOpenImmersion.lift_fac Scheme.Hom.comp_apply Scheme.Cover IsOpenImmersion.isoOfRangeEq_hom_fac Scheme.ΓSpecIso pullbackSpecIso_hom_fst_assoc ProjSpace.grad0Equiv ProjSpace.π ProjSpace.isProper_π ProjSpace.X_mem_one ProjSpace.awayι_comp_π ProjSpace.ratio ProjSpace.ratio_self ProjSpace.val_algebraMap ProjSpace.affineOpenCover ProjSpace.affineOpenCover_f ProjSpace.adjoin_range_ratio ProjSpace.prodOver ProjSpace.prodOverπ ChowDatum ChowDatumProj"
+p2m_export "AlgebraicGeometry" "Spec.map_comp IsOpenImmersion.lift Surjective Proj.pullbackAwayιIso_hom_SpecMap_awayMap_right Proj.opensRange_awayι IsClosedImmersion.of_comp Scheme.Hom Scheme.Pullback.range_map Proj.pullbackAwayιIso_hom_SpecMap_awayMap_left IsZariskiLocalAtTarget Spec Spec.map Scheme.ΓSpecIso_inv_naturality Scheme Proj.awayι Scheme.Pullback.openCoverOfLeftRight pullbackSpecIso Proj.fromOfGlobalSections_toSpecZero IsOpenImmersion Proj Scheme.Cover.pullbackHom IsClosedImmersion.spec_of_surjective Proj.pullbackAwayιIso IsClosedImmersion IsSeparated Proj.awayι_preimage_basicOpen ext_to_Spec IsOpenImmersion.isoOfRangeEq toSpecΓ_SpecMap_ΓSpecIso_inv Proj.basicOpen Proj.pullbackAwayιIso_inv_fst IsZariskiLocalAtTarget.of_openCover Scheme.Pullback.openCoverOfLeftRight_f Scheme.Hom.opensRange_pullbackFst Scheme.Cover.ι_glueMorphisms Proj.SpecMap_awayMap_awayι Scheme.Hom.comp_preimage Proj.fromOfGlobalSections IsOpenImmersion.lift_fac Scheme.Hom.comp_apply Scheme.Cover IsOpenImmersion.isoOfRangeEq_hom_fac Scheme.ΓSpecIso pullbackSpecIso_hom_fst_assoc ProjSpace.grad0Equiv ProjSpace.π ProjSpace.isProper_π ProjSpace.X_mem_one ProjSpace.awayι_comp_π ProjSpace.ratio ProjSpace.ratio_self ProjSpace.val_algebraMap ProjSpace.affineOpenCover ProjSpace.affineOpenCover_f ProjSpace.adjoin_range_ratio ProjSpace.prodOver ProjSpace.prodOverπ ChowDatum ChowDatumProj"
 p2m_open "AlgebraicGeometry"
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
 namespace ProjSpace
-p2m_export "AlgebraicGeometry.ProjSpace" "grad0Equiv π isProper_π X_mem_one awayι_comp_π ratio ratio_self val_algebraMap affineOpenCover affineOpenCover_f adjoin_range_ratio prodOver prodOverπ map"
+p2m_export "AlgebraicGeometry.ProjSpace" "map"
 namespace Segre
 p2m_open "AlgebraicGeometry.ProjSpace"
 
@@ -1527,9 +1527,9 @@ p2m_open "CategoryTheory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_OMod
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec Scheme IsSeparated OModulePresheaf.Leray.LerayDoubleComplex Scheme.OrderedAffineCover OModulePresheaf OModulePresheaf.unit"
 namespace OModulePresheaf
-p2m_export "AlgebraicGeometry.OModulePresheaf" "Leray.LerayDoubleComplex cochain d H0 HSucc unit mk mk.injEq"
+p2m_export "AlgebraicGeometry.OModulePresheaf" "cochain d H0 HSucc mk mk.injEq"
 namespace Leray
-p2m_export "AlgebraicGeometry.OModulePresheaf.Leray" "LerayDoubleComplex biAug dH dV rows_exact leray_dV_comp_biAug"
+p2m_export "AlgebraicGeometry.OModulePresheaf.Leray" "biAug dH dV rows_exact leray_dV_comp_biAug"
 namespace Stair
 p2m_open "AlgebraicGeometry.OModulePresheaf.Leray AlgebraicGeometry.OModulePresheaf AlgebraicGeometry"
 
@@ -1857,9 +1857,9 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec Scheme OModulePresheaf.Leray.LerayDoubleComplex OModulePresheaf.Leray.relHPresheaf Scheme.OrderedAffineCover OModulePresheaf OModulePresheaf.d_apply Scheme.OrderedAffineCoverOf Scheme.OrderedAffineCoverOf.moduleSections"
 namespace OModulePresheaf
-p2m_export "AlgebraicGeometry.OModulePresheaf" "Leray.LerayDoubleComplex Leray.relHPresheaf cochain d d_apply H0 HSucc mk moduleSections"
+p2m_export "AlgebraicGeometry.OModulePresheaf" "cochain d H0 HSucc mk moduleSections"
 namespace Leray
-p2m_export "AlgebraicGeometry.OModulePresheaf.Leray" "LerayDoubleComplex dV horizontalDiff_apply_face relAltCechDifferential relAltCechCoboundaries relAltH relResKer relHPresheaf bicomplexTermUncurry verticalDiff_uncurry"
+p2m_export "AlgebraicGeometry.OModulePresheaf.Leray" "dV horizontalDiff_apply_face relAltCechDifferential relAltCechCoboundaries relResKer bicomplexTermUncurry verticalDiff_uncurry"
 p2m_open "AlgebraicGeometry.OModulePresheaf.Leray AlgebraicGeometry.OModulePresheaf AlgebraicGeometry"
 
 variable {R : Type u} [CommRing R] {V' Z : Scheme.{u}}
@@ -2023,7 +2023,7 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "IsProper Spec IsIntegral Scheme IsSeparated Scheme.OrderedAffineCover OModulePresheaf OModulePresheaf.cechFinite_iff OModulePresheaf.unit ProjSpace.stdCoverPullback ChowDatum ChowDatumProj ChowDatum.nonempty ChowDatumProj.nonempty_of OModulePresheaf.cechFinite_of_affSES_left"
 namespace OModulePresheaf
-p2m_export "AlgebraicGeometry.OModulePresheaf" "CechFinite cechFinite_iff IsCoherent IsQuasicoherent SupportedIn unit cechFinite_unit_of_isClosedImmersion_proj cechFinite_of_affSES_left"
+p2m_export "AlgebraicGeometry.OModulePresheaf" "CechFinite IsCoherent IsQuasicoherent SupportedIn cechFinite_unit_of_isClosedImmersion_proj"
 namespace Leray
 p2m_export "AlgebraicGeometry.OModulePresheaf.Leray" "LerayDoubleComplex relHPresheaf isCoherent_relHPresheaf_chow isQuasicoherent_relHPresheaf_chow supportedIn_relHPresheaf_chow exists_chowSES"
 p2m_open "AlgebraicGeometry.OModulePresheaf.Leray AlgebraicGeometry.OModulePresheaf AlgebraicGeometry"

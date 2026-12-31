@@ -799,7 +799,7 @@ open MvPowerSeries
 universe u v w z
 
 namespace MvFormalGroup
-p2m_export "MvFormalGroup" "map mk adicEval adicEval_coe coe_adicEvalAlgHom map_adicEval"
+p2m_export "MvFormalGroup" "map mk adicEval map_adicEval"
 namespace NilAdicEval
 p2m_open "MvFormalGroup"
 

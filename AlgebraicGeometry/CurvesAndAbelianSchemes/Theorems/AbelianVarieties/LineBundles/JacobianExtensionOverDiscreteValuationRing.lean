@@ -168,14 +168,14 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec.map_comp Scheme.Modules.pullback Scheme.Hom QuasiCompact Spec Spec.map Scheme.ΓSpecIso_inv_naturality Scheme QuasiCompact.compactSpace_of_compactSpace Scheme.Hom.comp_appTop Scheme.Modules.pullbackCongr IsAffineOpen isCompact_iff_finite_and_eq_biUnion_affineOpens Scheme.Modules QuasiSeparated Scheme.Modules.map_smul quasiSeparated_iff_quasiSeparatedSpace Scheme.Modules.pullbackComp Scheme.ΓSpecIso Scheme.Modules.IsInvertible isLocalization_map_app_pullback_fst_preimage_of_isAffineOpen Scheme.Hom.appInf Scheme.Hom.appInf_map_left Scheme.Hom.appInf_map_right"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.pullback Hom.id_app Hom Γ ΓSpecIso_inv_naturality Hom.comp_appTop affineOpens Hom.comp_app Modules.pullbackCongr isBasis_affineOpens Modules Opens Modules.map_smul Modules.pullbackComp ΓSpecIso Modules.IsInvertible Modules.pullbackLocalSection Hom.appInf Hom.appInf_map_left Hom.appInf_map_right"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.pullback Hom.id_app Hom Γ ΓSpecIso_inv_naturality Hom.comp_appTop affineOpens Hom.comp_app Modules.pullbackCongr isBasis_affineOpens Modules Opens Modules.map_smul Modules.pullbackComp ΓSpecIso Modules.pullbackLocalSection Hom.appInf Hom.appInf_map_left Hom.appInf_map_right"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "hom_ext Hom.app_smul Hom.mapPresheaf pullback presheaf Hom.comp_app Hom Hom.id_app pullbackCongr map_smul pullbackComp IsInvertible IsFrameOn pullbackLocalSection pullbackLocalSection_smul map_homOfLE_pullbackLocalSection exists_iso_app_eq_of_iSup_eq_top_of_forall_smul_eq exists_isFrameOn_of_pullback_iso_unit"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "hom_ext Hom.app_smul pullback presheaf Hom.comp_app Hom Hom.id_app pullbackCongr map_smul pullbackComp IsFrameOn pullbackLocalSection_smul map_homOfLE_pullbackLocalSection exists_isFrameOn_of_pullback_iso_unit"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 variable {X : Scheme.{u}}
 
-namespace Hom p2m_export "AlgebraicGeometry.Scheme.Modules.Hom" "app_smul mapPresheaf comp_app id_app app" end Hom
+namespace Hom p2m_export "AlgebraicGeometry.Scheme.Modules.Hom" "app_smul comp_app id_app app" end Hom
 private def _root_.AlgebraicGeometry.Scheme.Hom.appInf {Y : Scheme.{u}} (π : Y ⟶ X) (V W : X.Opens) :
     Γ(X, V ⊓ W) ⟶ Γ(Y, π ⁻¹ᵁ V ⊓ π ⁻¹ᵁ W) :=
   π.app (V ⊓ W)
@@ -941,9 +941,9 @@ universe u
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Scheme Scheme.Modules.Hom.id_app Scheme.Modules Scheme.Modules.map_smul Scheme.Modules.unitSection Scheme.Modules.map_unitSection Scheme.Modules.isFrameOn_unitSection Scheme.Modules.UnitCocycle Scheme.Modules.UnitCocycle.trivial Scheme.Modules.glueOfCocycle Scheme.Modules.glueFrame Scheme.Modules.exists_iso_glueOfCocycle_app_eq_glueFrame"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Hom.id_app Hom Γ Modules.Hom.comp_app Modules.Hom Modules.Hom.id_app Hom.comp_app Modules Opens Modules.map_smul Modules.unitSection Modules.map_unitSection Modules.isFrameOn_unitSection Modules.UnitCocycle Modules.UnitCocycle.trivial Modules.glueOfCocycle Modules.glueFrame Modules.exists_iso_glueOfCocycle_app_eq_glueFrame"
+p2m_export "AlgebraicGeometry.Scheme" "Hom.id_app Hom Γ Modules.Hom.comp_app Modules.Hom Modules.Hom.id_app Hom.comp_app Modules Opens Modules.map_smul"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "presheaf Hom.comp_app Hom Hom.id_app map_smul unitSection map_unitSection IsFrameOn isFrameOn_unitSection UnitCocycle UnitCocycle.trivial glueOfCocycle glueFrame exists_iso_glueOfCocycle_app_eq_glueFrame"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "presheaf Hom.comp_app Hom Hom.id_app map_smul IsFrameOn"
 namespace GlueOfCocycleFrame
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
@@ -954,11 +954,11 @@ variable {X : Scheme.{u}} {M : X.Modules}
 end AlgebraicGeometry.Scheme.Modules.GlueOfCocycleFrame
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Scheme Scheme.Modules.Hom.id_app Scheme.Modules Scheme.Modules.map_smul Scheme.Modules.unitSection Scheme.Modules.map_unitSection Scheme.Modules.isFrameOn_unitSection Scheme.Modules.UnitCocycle Scheme.Modules.UnitCocycle.trivial Scheme.Modules.glueOfCocycle Scheme.Modules.glueFrame Scheme.Modules.exists_iso_glueOfCocycle_app_eq_glueFrame"
+p2m_export "AlgebraicGeometry" "Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Scheme Scheme.Modules.Hom.id_app Scheme.Modules Scheme.Modules.map_smul"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Hom.id_app Hom Γ Modules.Hom.comp_app Modules.Hom Modules.Hom.id_app Hom.comp_app Modules Opens Modules.map_smul Modules.unitSection Modules.map_unitSection Modules.isFrameOn_unitSection Modules.UnitCocycle Modules.UnitCocycle.trivial Modules.glueOfCocycle Modules.glueFrame Modules.exists_iso_glueOfCocycle_app_eq_glueFrame"
+p2m_export "AlgebraicGeometry.Scheme" "Hom.id_app Hom Γ Modules.Hom.comp_app Modules.Hom Modules.Hom.id_app Hom.comp_app Modules Opens Modules.map_smul"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "presheaf Hom.comp_app Hom Hom.id_app map_smul unitSection map_unitSection IsFrameOn isFrameOn_unitSection UnitCocycle UnitCocycle.trivial glueOfCocycle glueFrame exists_iso_glueOfCocycle_app_eq_glueFrame"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "presheaf Hom.comp_app Hom Hom.id_app map_smul"
 namespace GlueOfCocycleFrame
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 end AlgebraicGeometry.Scheme.Modules.GlueOfCocycleFrame
@@ -1582,9 +1582,9 @@ p2m_open "CategoryTheory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Sche
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "IsOpenImmersion.lift Scheme.Modules.pullback Scheme.Opens.range_ι Scheme.Hom IsIntegral Scheme IsOpenImmersion Scheme.Modules.pullbackCongr Scheme.Hom.opensRange Scheme.Modules IsNoetherian Scheme.Opens IsOpenImmersion.lift_fac Scheme.Modules.pullbackComp Scheme.Modules.IsInvertible Scheme.Modules.IsInvertible.exists_locallyTrivial_opensRange_nonempty_pullback_iso Scheme.Modules.exists_mem_nonempty_pullback_inf_iso_unit_of_uniqueFactorizationMonoid_stalk Scheme.Modules.exists_locallyTrivial_sup_nonempty_pullback_iso_of_pullback_inf_iso_unit"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "ringCatSheaf Modules.pullback Opens.range_ι Hom Modules.pullbackCongr Hom.opensRange Modules Opens Modules.pullbackComp Modules.IsInvertible Modules.IsInvertible.exists_locallyTrivial_opensRange_nonempty_pullback_iso Modules.exists_mem_nonempty_pullback_inf_iso_unit_of_uniqueFactorizationMonoid_stalk Modules.exists_locallyTrivial_sup_nonempty_pullback_iso_of_pullback_inf_iso_unit"
+p2m_export "AlgebraicGeometry.Scheme" "ringCatSheaf Modules.pullback Opens.range_ι Hom Modules.pullbackCongr Hom.opensRange Modules Opens Modules.pullbackComp"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "pullback presheaf Hom pullbackCongr pullbackComp IsInvertible IsInvertible.exists_locallyTrivial_opensRange_nonempty_pullback_iso exists_mem_nonempty_pullback_inf_iso_unit_of_uniqueFactorizationMonoid_stalk exists_locallyTrivial_sup_nonempty_pullback_iso_of_pullback_inf_iso_unit"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "pullback presheaf Hom pullbackCongr pullbackComp"
 namespace PicRestrSurj
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 

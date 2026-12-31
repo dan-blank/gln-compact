@@ -81,7 +81,6 @@ open scoped Matrix Classical NumberField Pointwise
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing _root_.TameTaylorWilesSystems.CommonEigenvectors
 namespace LR.BaseLevelHeckeModules
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems (Adm Fv Pl hk rc)
 noncomputable section
 namespace TaylorWilesLevelData₄
 open _root_.TameTaylorWilesSystems.TaylorWilesLevels.TaylorWilesLevelData₃
@@ -185,7 +184,6 @@ open scoped Matrix Classical NumberField Pointwise
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing _root_.TameTaylorWilesSystems.CommonEigenvectors
 namespace LR.BaseLevelHeckeModules
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems (AlgebraicForms₃)
 export _root_.TameTaylorWilesSystems.TaylorWilesLevels (mem_lev)
 noncomputable section
 namespace TaylorWilesLevelData₄

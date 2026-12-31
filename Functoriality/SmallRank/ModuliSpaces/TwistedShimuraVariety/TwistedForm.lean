@@ -1088,7 +1088,7 @@ open scoped Matrix TensorProduct Classical
 noncomputable section
 namespace TwistedShimuraGeometry
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS Kw Lev Loc IsImageAtLevel₂ OrdAff Rel Sh T1 InfiniteLevelPoint₂ cj qw sQ sW)
+export _root_.UnitaryShimuraModels (Kw OrdAff T1 cj qw sW)
 open AbS
 structure ShimuraTowerIdentification (c : TwistedCommonSetting) (T : TwistedShimuraCohomology.Tower c.C c.I) : Type 1 where
   cls : InfiniteLevelPoint₂ c.D (sQ c.k) → T.Pt
@@ -1265,7 +1265,7 @@ noncomputable section
 namespace TwistedShimuraGeometry.PELDatumTransport
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.PELDatumExistence
-export _root_.UnitaryShimuraModels.PELDatumExistence (IsCompactOpenSubgroup₃ IsChi Set' approx tA)
+export _root_.UnitaryShimuraModels.PELDatumExistence (IsChi approx)
 def DatP : Prop := ∀ (k E₀ : Fld) [NumberField k] [IsCMField k] (B : Type) [DivisionRing B] [Algebra k B]
   [StarRing B] [StarModule k B] [FiniteDimensional k B] (N : ℕ) (C : AdelicConjHermitianUnit k B) (φ₀ : Qb →+* ℂ) (ξ : k)
   (χ : Ad k →+ RatModInt) (Λ : AddSubgroup (Ad k ⊗[k] B)) (a : 𝓞 k) (t n : ℤ), Set' N B ξ χ → IsCompactOpenSubgroup₃ Λ →
@@ -1452,7 +1452,6 @@ noncomputable section
 namespace TwistedShimuraGeometry.PELDatumTransport
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.PELDatumExistence
-export _root_.UnitaryShimuraModels.PELDatumExistence (IsCompactOpenSubgroup₃ Set' nsmul_inv)
 namespace PELFormScalarApproximation
 open _root_.UnitaryShimuraModels.PELDatumExistence.PELFormScalarApproximation
 export _root_.UnitaryShimuraModels.PELDatumExistence.PELFormScalarApproximation (AdelicLinearFormExtension₂ Lm_tmul ex_l ratModInt_exists_int_smul_on_torsion small)
@@ -1742,7 +1741,6 @@ open scoped Matrix TensorProduct Classical
 noncomputable section
 namespace TwistedShimuraGeometry
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (cj spm)
 namespace TwistedShimuraTower
 open _root_.UnitaryShimuraModels.Tw
 export _root_.UnitaryShimuraModels.Tw (conj_conj conj_inv mem_conjSubgroup_iff₉ isPullback_iso_comp₂)

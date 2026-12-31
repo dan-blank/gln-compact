@@ -715,7 +715,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 namespace GoodReductionJacobian
 p2m_export "GoodReductionJacobian" "RelativeGroupLaw RelativeGroupLaw.exists_isGreatest_opens_difference_extension"
 namespace RelativeGroupLaw
-p2m_export "GoodReductionJacobian.RelativeGroupLaw" "mul_inv_cancel one_natural mul_assoc mul_one one mk inv mul exists_isGreatest_opens_difference_extension"
+p2m_export "GoodReductionJacobian.RelativeGroupLaw" "mul_inv_cancel one_natural mul_assoc mul_one one mk inv mul"
 namespace SelfProductDenseOpen
 p2m_open "GoodReductionJacobian.RelativeGroupLaw GoodReductionJacobian"
 

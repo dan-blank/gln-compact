@@ -13,7 +13,7 @@ open scoped Polynomial.Bivariate
 namespace WeierstrassCurve
 p2m_export "WeierstrassCurve" "baseChange_ΨSq Affine map_map map baseChange_Φ ΨSq map_baseChange Affine.Point baseChange_ψ map_injective baseChange Affine.genericPoint card_torsion_of_isAlgClosed Affine.Point.exists_zsmul_some_eq_some_baseChange Affine.Point.smul_some_eq_zero_iff Affine.evalEval_psi_sq"
 namespace Affine
-p2m_export "WeierstrassCurve.Affine" "Point.map_baseChange CoordinateRing map baseChange Point.some Point.map_injective FunctionField Point map_baseChange Point.map polynomial Point.xCoord_some Point.yCoord_some genericX genericY generic_nonsingular genericPoint transPull map_transPull_genericPoint MulGood mulPull infinite_point placeOf valuation_mulPull_le Point.exists_zsmul_some_eq_some_baseChange Point.smul_some_eq_zero_iff evalEval_psi_sq"
+p2m_export "WeierstrassCurve.Affine" "Point.map_baseChange CoordinateRing map baseChange Point.some Point.map_injective FunctionField Point map_baseChange Point.map polynomial Point.xCoord_some Point.yCoord_some genericX genericY generic_nonsingular transPull map_transPull_genericPoint MulGood mulPull infinite_point placeOf valuation_mulPull_le"
 namespace PullEasy
 p2m_open "WeierstrassCurve.Affine WeierstrassCurve"
 

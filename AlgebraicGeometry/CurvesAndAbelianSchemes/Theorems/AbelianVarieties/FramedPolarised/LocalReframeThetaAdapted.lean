@@ -512,7 +512,7 @@ p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Modules.pullback Spec Spec.map Scheme Scheme.Modules.pullbackCongr Scheme.Modules Scheme.Modules.pullbackComp PolarisedAbelianScheme PolarisedAbelianScheme.IsPullback"
 namespace PolarisedAbelianScheme
-p2m_export "AlgebraicGeometry.PolarisedAbelianScheme" "Iso IsPullback L A P f pol"
+p2m_export "AlgebraicGeometry.PolarisedAbelianScheme" "Iso L A P f pol"
 namespace H2Aux
 p2m_open "AlgebraicGeometry.PolarisedAbelianScheme AlgebraicGeometry"
 

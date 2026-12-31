@@ -26,7 +26,7 @@ theorem prodKerGraph_congr {𝒞 S : Scheme.{u}} (f : 𝒞 ⟶ S) {r : ℕ} {T :
   subst h; rfl
 
 namespace RelEffCartierDiv
-p2m_export "AlgebraicGeometry.RelEffCartierDiv" "pullbackAlong pullbackAlong_comp I IsUniversal exists_split exists_I_eq_prodKerGraph"
+p2m_export "AlgebraicGeometry.RelEffCartierDiv" "pullbackAlong pullbackAlong_comp I"
 namespace IsUniversal
 p2m_export "AlgebraicGeometry.RelEffCartierDiv.IsUniversal" "lift lift_comp pullsBackOver_lift hom_ext"
 p2m_open "AlgebraicGeometry.RelEffCartierDiv.IsUniversal AlgebraicGeometry.RelEffCartierDiv"

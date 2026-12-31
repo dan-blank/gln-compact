@@ -28,7 +28,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing N
 noncomputable section
 namespace UnramifiedAuxiliaryPlaces
 open _root_.DerivedPatching
-export _root_.DerivedPatching (A1b)
 namespace B
 open _root_.DerivedPatching.B
 def AuxiliaryPlaceExists₃ : Prop := ∀ (l : ℕ) (F : Fld) [NumberField F] (D : Finset (TameTaylorWilesSystems.Pl F)), l.Prime → LargeUnramifiedPrimes.Lrg 5 l F →
@@ -55,7 +54,6 @@ open _root_.ArithmeticGroupCohomology (prodGL prodSubgroupPGL localComponentGL)
 noncomputable section
 namespace UnramifiedAuxiliaryPlaces
 open _root_.DerivedPatching
-export _root_.DerivedPatching (A1h GeometricHomologyFinitelyGenerated top_cohomology_of_neat_auxiliary)
 namespace PermutationModuleMap
 open _root_.DerivedPatching.PermutationModuleMap
 variable {F : Fld} [NumberField F]
@@ -139,7 +137,6 @@ open _root_.ArithmeticGroupCohomology (prodGL prodSubgroupPGL localComponentGL)
 noncomputable section
 namespace UnramifiedAuxiliaryPlaces
 open _root_.DerivedPatching
-export _root_.DerivedPatching (A1f cohomology_finite_of_neat_auxiliary)
 open _root_.DerivedPatching.FiniteDetectionOfClasses hiding fin_any in
 open PermutationModuleMap in
 theorem FiniteDetectionOfClasses.fin_any (h1 : ArithmeticGroupCohomology.TopFin) (h2 : ArithmeticGroupCohomology.GeometryPGL) (h3 : ArithmeticGroupCohomology.NeatLevelPGL) (h5 : ArithmeticGroupCohomology.CompTest) (h6 : B.AuxiliaryPlaceExists₃) (l : ℕ) (F : Fld)

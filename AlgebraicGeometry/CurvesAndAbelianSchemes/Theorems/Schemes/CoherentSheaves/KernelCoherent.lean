@@ -20,7 +20,7 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "IsLocallyNoetherian Spec Scheme IsLocallyNoetherian.component_noetherian IsNoetherian OModulePresheaf.ker OModulePresheaf.kerImSES OModulePresheaf.Hom OModulePresheaf OModulePresheaf.IsCoherent"
 namespace OModulePresheaf
-p2m_export "AlgebraicGeometry.OModulePresheaf" "ker kerImSES Hom IsCoherent obj"
+p2m_export "AlgebraicGeometry.OModulePresheaf" "obj"
 namespace G4T
 p2m_open "AlgebraicGeometry.OModulePresheaf AlgebraicGeometry"
 

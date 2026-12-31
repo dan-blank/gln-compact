@@ -338,7 +338,7 @@ open scoped TensorProduct
 namespace GoodReductionJacobian
 p2m_export "GoodReductionJacobian" "schemeHomOverComp RelativeGroupLaw RelativeGroupLaw.nsmul_succ"
 namespace RelativeGroupLaw
-p2m_export "GoodReductionJacobian.RelativeGroupLaw" "finComb pointGroup mul_inv_cancel mul_assoc mul_one one mul_natural one_mul mul nsmul nsmul_succ"
+p2m_export "GoodReductionJacobian.RelativeGroupLaw" "finComb pointGroup mul_inv_cancel mul_assoc mul_one one mul_natural one_mul mul nsmul"
 namespace LevelDescentAux
 p2m_open "GoodReductionJacobian.RelativeGroupLaw GoodReductionJacobian"
 

@@ -14,9 +14,9 @@ p2m_open "CategoryTheory CategoryTheory.MonoidalCategory"
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme Scheme.Modules Scheme.IdealSheafData Scheme.Modules.dual Scheme.Modules.IsInvertible Scheme.IdealSheafData.IsInvertible Scheme.Modules.IsInvertible.dual Scheme.Modules.IsInvertible.dual_tensor"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules IdealSheafData Modules.dual Modules.IsInvertible IdealSheafData.IsInvertible Modules.IsInvertible.dual Modules.IsInvertible.dual_tensor"
+p2m_export "AlgebraicGeometry.Scheme" "Modules IdealSheafData Modules.IsInvertible.dual"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "tensor dual IsInvertible IsInvertible.tensor IsInvertible.dual IsInvertible.dual_tensor"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "tensor IsInvertible.tensor IsInvertible.dual"
 namespace InverseUnique
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 

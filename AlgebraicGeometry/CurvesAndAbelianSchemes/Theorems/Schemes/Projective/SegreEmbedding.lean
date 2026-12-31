@@ -24,7 +24,7 @@ p2m_open "AlgebraicGeometry"
 attribute [local instance] MvPolynomial.gradedAlgebra
 
 namespace ProjSpace
-p2m_export "AlgebraicGeometry.ProjSpace" "grad0Equiv π X_mem_one awayι_comp_π ratio ratio_self val_algebraMap affineOpenCover affineOpenCover_f adjoin_range_ratio map"
+p2m_export "AlgebraicGeometry.ProjSpace" "map"
 namespace Segre
 p2m_open "AlgebraicGeometry.ProjSpace"
 

@@ -21,7 +21,7 @@ variable {R : Type u} [CommRing R] {X : Scheme.{u}} (𝒱 : X.TwoAffineOpenCover
 variable (F : OModulePresheaf c)
 
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "mk empty Opens OrderedAffineCover OrderedAffineCover.Idx TwoAffineOpenCover"
+p2m_export "AlgebraicGeometry.Scheme" "mk empty Opens"
 namespace TwoAffineOpenCover
 p2m_export "AlgebraicGeometry.Scheme.TwoAffineOpenCover" "toOrderedAffineCover cover res_res U1 U0 mk"
 p2m_open "AlgebraicGeometry.Scheme.TwoAffineOpenCover AlgebraicGeometry.Scheme"
@@ -253,7 +253,7 @@ end TwoChartCech
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_OModulePresheaf_cechFinite_toOrderedAffineCover_iff.AlgebraicGeometry.Scheme FermatProofs.S_AlgebraicGeometry_OModulePresheaf_cechFinite_toOrderedAffineCover_iff.AlgebraicGeometry.Scheme.TwoAffineOpenCover FermatProofs.S_AlgebraicGeometry_OModulePresheaf_cechFinite_toOrderedAffineCover_iff.AlgebraicGeometry"
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Surjective Spec Scheme Scheme.OrderedAffineCover Scheme.OrderedAffineCover.Idx OModulePresheaf Scheme.TwoAffineOpenCover"
+p2m_export "AlgebraicGeometry" "Surjective Spec Scheme"
 p2m_open "AlgebraicGeometry"
 
 universe u
@@ -264,9 +264,9 @@ variable {R : Type u} [CommRing R] {X : Scheme.{u}} (𝒱 : X.TwoAffineOpenCover
 variable (F : OModulePresheaf c)
 
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "mk empty Opens OrderedAffineCover OrderedAffineCover.Idx TwoAffineOpenCover"
+p2m_export "AlgebraicGeometry.Scheme" "mk empty Opens"
 namespace TwoAffineOpenCover
-p2m_export "AlgebraicGeometry.Scheme.TwoAffineOpenCover" "toOrderedAffineCover cover res_res U1 U0 mk"
+p2m_export "AlgebraicGeometry.Scheme.TwoAffineOpenCover" "U1 U0 mk"
 p2m_open "AlgebraicGeometry.Scheme.TwoAffineOpenCover AlgebraicGeometry.Scheme"
 
 local notation "K" => 𝒱.toOrderedAffineCover
@@ -292,7 +292,7 @@ p2m_reactivate "FermatProofs.S_AlgebraicGeometry_OModulePresheaf_cechFinite_toOr
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_OModulePresheaf_cechFinite_toOrderedAffineCover_iff.AlgebraicGeometry.Scheme FermatProofs.S_AlgebraicGeometry_OModulePresheaf_cechFinite_toOrderedAffineCover_iff.AlgebraicGeometry.Scheme.TwoAffineOpenCover FermatProofs.S_AlgebraicGeometry_OModulePresheaf_cechFinite_toOrderedAffineCover_iff.AlgebraicGeometry"
 
 namespace OModulePresheaf
-p2m_export "AlgebraicGeometry.OModulePresheaf" "res_refl_apply res_res cochain d d_apply H0 HSucc CechFinite twoChartSections res mk obj"
+p2m_export "AlgebraicGeometry.OModulePresheaf" "res mk obj"
 p2m_open "AlgebraicGeometry.OModulePresheaf"
 
 local notation "K" => 𝒱.toOrderedAffineCover

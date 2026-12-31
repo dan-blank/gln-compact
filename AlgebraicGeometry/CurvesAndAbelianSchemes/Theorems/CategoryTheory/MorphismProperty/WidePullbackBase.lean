@@ -78,7 +78,7 @@ end CategoryTheory.Limits.WidePullback
 namespace CategoryTheory
 p2m_export "CategoryTheory" "Category MorphismProperty inv over IsIso"
 namespace MorphismProperty
-p2m_export "CategoryTheory.MorphismProperty" "pullback_snd IsStableUnderBaseChange over IsMultiplicative pullbacks cancel_left_of_respectsIso under of_isIso comp_mem"
+p2m_export "CategoryTheory.MorphismProperty" "pullback_snd IsStableUnderBaseChange over IsMultiplicative cancel_left_of_respectsIso under of_isIso comp_mem"
 p2m_open "CategoryTheory.MorphismProperty CategoryTheory"
 
 variable {C : Type u} [Category.{v} C] [HasPullbacks C] [HasFiniteWidePullbacks C]

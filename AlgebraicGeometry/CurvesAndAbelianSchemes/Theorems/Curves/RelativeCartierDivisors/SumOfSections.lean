@@ -16,7 +16,7 @@ p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "SmoothOfRelativeDimension Scheme Smooth IsSeparated prodKerGraph prodKerGraph_zero prodKerGraph_succ RelEffCartierDiv.empty RelEffCartierDiv.empty_I RelEffCartierDiv.ofPoint RelEffCartierDiv.ofPoint_I RelEffCartierDiv RelEffCartierDiv.exists_I_eq_mul"
 namespace RelEffCartierDiv
-p2m_export "AlgebraicGeometry.RelEffCartierDiv" "empty empty_I ofPoint ofPoint_I I exists_I_eq_mul"
+p2m_export "AlgebraicGeometry.RelEffCartierDiv" "I"
 namespace SumInduction
 p2m_open "AlgebraicGeometry.RelEffCartierDiv AlgebraicGeometry"
 

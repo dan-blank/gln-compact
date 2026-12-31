@@ -15,7 +15,7 @@ universe u v w
 namespace TwoChartCech
 p2m_export "TwoChartCech" "Mumford.K0"
 namespace Mumford
-p2m_export "TwoChartCech.Mumford" "rank lift K0 mem_K0_iff dK ι0 dK_apply ι0_apply"
+p2m_export "TwoChartCech.Mumford" "rank lift mem_K0_iff dK ι0 dK_apply ι0_apply"
 p2m_open "TwoChartCech.Mumford TwoChartCech"
 
 variable {R : Type u} [CommRing R]

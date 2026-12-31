@@ -14,7 +14,7 @@ p2m_open "CategoryTheory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_OMod
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Modules.Hom.app_smul Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Spec Scheme.Modules.mapPresheaf_app Scheme Scheme.Modules.Hom.id_app Scheme.Modules OModulePresheaf.ofModules OModulePresheaf OModulePresheaf.cechFinite_iff"
 namespace OModulePresheaf
-p2m_export "AlgebraicGeometry.OModulePresheaf" "ofModules ofModules_algebraMap_smul cochain d d_apply H0 HSucc CechFinite cechFinite_iff res module obj"
+p2m_export "AlgebraicGeometry.OModulePresheaf" "ofModules_algebraMap_smul cochain d d_apply H0 HSucc CechFinite res module obj"
 p2m_open "AlgebraicGeometry.OModulePresheaf AlgebraicGeometry"
 namespace IsoTransfer
 

@@ -33,7 +33,7 @@ namespace TwistedShimuraGeometry
 open _root_.UnitaryShimuraModels
 namespace ActionOnTriples
 open _root_.UnitaryShimuraModels.LevelGroupFixedPoints
-export _root_.UnitaryShimuraModels.LevelGroupFixedPoints (ring_core v_rel)
+export _root_.UnitaryShimuraModels.LevelGroupFixedPoints (v_rel)
 open _root_.HilbertGaloisRepresentation.TwistedShimuraCohomology
 open _root_.UnitarySimilitudeShimura hiding AtW UnitarySimilitudeGroupType GUs GoodAt ActsTriviallyOnIgusa InP IsOppositeCentral Model ShVar Sim Slope Tower Tri cw
 
@@ -154,25 +154,6 @@ export _root_.UnitarySimilitudeShimura (GLw IntegralGLSet)
 namespace PointReduction₂
 open _root_.UnitarySimilitudeShimura.B1
 export _root_.UnitarySimilitudeShimura.B1 (IsBlockDiagonal₂ bd_inv bd_mul bd_one)
-section mat
-variable {F : Type} [Field F] {N : ℕ} [NeZero N]
-
-
-
-
-
-
-end mat
-
-section int
-variable {E : Type} [Field E] [NumberField E] {w : Pl E} {m n : Type} [Fintype m] [Fintype n]
-
-
-
-variable (w) (N : ℕ)
-
-
-end int
 
 section glob
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
@@ -268,7 +249,7 @@ open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftin
 noncomputable section
 namespace TwistedShimuraCohomology
 open _root_.UnitarySimilitudeShimura
-export _root_.UnitarySimilitudeShimura (GLw HFn IntegralGLSet KOs VanishesOnLatticeClassesMod)
+export _root_.UnitarySimilitudeShimura (HFn KOs VanishesOnLatticeClassesMod)
 namespace PointReduction₂
 open _root_.UnitarySimilitudeShimura.B1
 export _root_.UnitarySimilitudeShimura.B1 (IsRightInvariantUnder₂ fs_inj hl hr mem_integralGL₂ mk_out_mul isRightInvariantUnder_out)
@@ -371,7 +352,7 @@ open scoped Matrix
 noncomputable section
 namespace TwistedShimuraGeometry
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (Entry HeckeMap Lev IsImageAtLevel₂ LevelStructureCalculus NaiveModuliObject₂ Pure Rel RelCalc Sh ShEx ShField IsSmoothOfDimAt Sp sC)
+export _root_.UnitaryShimuraModels (Entry HeckeMap LevelStructureCalculus Pure RelCalc ShEx ShField IsSmoothOfDimAt)
 namespace ActionOnTriples
 open _root_.UnitaryShimuraModels.LevelGroupFixedPoints
 export _root_.UnitaryShimuraModels.LevelGroupFixedPoints (conj_lvl isPullback_id_specMap_id neg_pres proj_proper isSmoothOfDimAt_transfer)
@@ -568,15 +549,6 @@ namespace TwistedShimuraCohomology.SimilitudeFactorLemmas
 open _root_.UnitarySimilitudeShimura
 open _root_.UnitarySimilitudeShimura.ParahoricSlopeMatrices
 export _root_.UnitarySimilitudeShimura.ParahoricSlopeMatrices (HasIdentityLowerRows hasIdentityLowerRows_of_mul_eq_one hasIdentityLowerRows_mul hasIdentityLowerRows_one UT_of_NS v_inv v_mul)
-section mat
-variable {F : Type} [Field F] {n : ℕ}
-
-
-
-
-
-
-end mat
 
 section glob
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
@@ -673,10 +645,7 @@ noncomputable section
 namespace TwistedShimuraCohomology.SimilitudeFactorLemmas
 open _root_.UnitarySimilitudeShimura
 open _root_.UnitarySimilitudeShimura.ParahoricSlopeMatrices
-export _root_.UnitarySimilitudeShimura.ParahoricSlopeMatrices (HasIdentityLowerRows FirstRowUnipotentMatrix Un_zero_zero_eq_one Un_mul_Un_eq_Un_add intM_Un_of_valuation_le_one Un_mul_apply col_mul cut cut_ne cut_zero mul_firstRowUnipotent_apply NS_Un hasIdentityLowerRows_conj UT_of_NS opp_c solve uG firstRowUnipotentUnit_inv_val firstRowUnipotentUnit_val v_mul)
-section unip
-variable {E : Type} [Field E] [NumberField E] {w : Pl E} {n : ℕ}
-end unip
+export _root_.UnitarySimilitudeShimura.ParahoricSlopeMatrices (FirstRowUnipotentMatrix Un_zero_zero_eq_one Un_mul_Un_eq_Un_add intM_Un_of_valuation_le_one Un_mul_apply col_mul cut cut_ne cut_zero mul_firstRowUnipotent_apply NS_Un hasIdentityLowerRows_conj opp_c solve uG firstRowUnipotentUnit_inv_val firstRowUnipotentUnit_val)
 
 section glob
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
@@ -828,11 +797,7 @@ noncomputable section
 namespace TwistedShimuraCohomology.SimilitudeFactorLemmas
 open _root_.UnitarySimilitudeShimura
 open _root_.UnitarySimilitudeShimura.ParahoricSlopeMatrices
-export _root_.UnitarySimilitudeShimura.ParahoricSlopeMatrices (HasIdentityLowerRows blockDiagonal_commute_of_hasIdentityLowerRows corner_eq_one_and_blockDiagonal_of_mul_eq UT_of_NS)
-section mat
-variable {F : Type} [Field F] {n : ℕ}
-
-end mat
+export _root_.UnitarySimilitudeShimura.ParahoricSlopeMatrices (blockDiagonal_commute_of_hasIdentityLowerRows corner_eq_one_and_blockDiagonal_of_mul_eq)
 
 section glob
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
@@ -933,14 +898,6 @@ namespace TwistedShimuraCohomology.SimilitudeFactorLemmas
 open _root_.UnitarySimilitudeShimura
 open _root_.UnitarySimilitudeShimura.ParahoricSlopeMatrices
 export _root_.UnitarySimilitudeShimura.ParahoricSlopeMatrices (tmul_mul_one zA zA_apply_eq_ite zA_mul_zA_eq_one)
-section ad
-variable {k : Fld} [NumberField k] [IsCMField k]
-
-
-
-
-
-end ad
 
 section glob
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
@@ -999,7 +956,7 @@ noncomputable section
 namespace TwistedShimuraCohomology.SimilitudeFactorLemmas
 open _root_.UnitarySimilitudeShimura
 open _root_.UnitarySimilitudeShimura.ParahoricSlopeMatrices
-export _root_.UnitarySimilitudeShimura.ParahoricSlopeMatrices (ev_val tendsto_zA_nhds_one tmul_mul_one zA auxiliaryElement_mul)
+export _root_.UnitarySimilitudeShimura.ParahoricSlopeMatrices (ev_val tendsto_zA_nhds_one auxiliaryElement_mul)
 section glob
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
   [StarModule k B] [FiniteDimensional k B] {n : ℕ} {C : AdelicConjHermitianUnit k B} {w : Pl k} {ψ : Spl B (n + 1) w}
@@ -1202,10 +1159,6 @@ namespace TwistedShimuraCohomology.SimilitudeFactorLemmas
 open _root_.UnitarySimilitudeShimura
 open _root_.UnitarySimilitudeShimura.ParahoricSlopeMatrices
 export _root_.UnitarySimilitudeShimura.ParahoricSlopeMatrices (exists_conj_dominant_corner)
-section
-variable {E : Type} [Field E] [NumberField E] {w : Pl E} {n : ℕ}
-
-end
 
 section glob
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
@@ -1328,7 +1281,7 @@ noncomputable section
 namespace TwistedShimuraGeometry.AffineSpreading
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.AffineOrdinaryLocusAux
-export _root_.UnitaryShimuraModels.AffineOrdinaryLocusAux (finite_places place_core proj_proper)
+export _root_.UnitaryShimuraModels.AffineOrdinaryLocusAux (finite_places place_core)
 open AbS
 
 
@@ -1411,7 +1364,7 @@ theorem aff_aux (hSh : ShEx) (hPj : ShProj) (hOm : HodgeBundleExists₂) (hPer :
 end TwistedShimuraGeometry.AffineSpreading
 namespace TwistedShimuraGeometry
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS HodgeBundleAmpleAlgebraic AmpleSpread Div Hasse Kw Lev Loc NaiveModuliObject₂ ModuliObjectBaseChange HodgeBundleExists₂ OrdAff SmallScheme₄ Sh ShEx ShField ShProj Sp qw sW spm)
+export _root_.UnitaryShimuraModels (HodgeBundleAmpleAlgebraic AmpleSpread Hasse ModuliObjectBaseChange HodgeBundleExists₂ ShProj)
 open _root_.HilbertGaloisRepresentation.TwistedShimuraGeometry.AffineSpreading in
 open _root_.UnitaryShimuraModels.AffineOrdinaryLocusAux hiding aff_aux gen_spread in
 theorem affineness_holds (hSh : ShEx) (hPj : ShProj) (hOm : HodgeBundleExists₂) (hPer : PerEx) (hAmp : HodgeBundleAmpleAlgebraic) (hAS : AmpleSpread) (hH : Hasse)
@@ -1539,7 +1492,7 @@ noncomputable section
 namespace TwistedShimuraGeometry.LocalConjugationLemmas
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.ModelsAtPlaces
-export _root_.UnitaryShimuraModels.ModelsAtPlaces (conjSubgroup_eq_self mem_conjSubgroup₂ nat_notmem isOpen_conjSubgroup₂ prime_eq)
+export _root_.UnitaryShimuraModels.ModelsAtPlaces (conjSubgroup_eq_self nat_notmem isOpen_conjSubgroup₂ prime_eq)
 open _root_.HilbertGaloisRepresentation.TwistedShimuraCohomology
 open _root_.UnitarySimilitudeShimura hiding ForallShimuraModels AtW ConstU Del Ext UnitarySimilitudeGroupType GUs GoodAt Hyp ActsTriviallyOnIgusa InP IsOppositeCentral IsInc IsUOperatorElement IsUni LineStabiliser MM Model Pack ShVar Sim Slope StA FixedPointsReduceToOrdinary StSoft Tower Tri ct cw cwG upW
 open _root_.HilbertGaloisRepresentation.TwistedShimuraCohomology.PointReduction₂
@@ -1645,7 +1598,7 @@ open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftin
 noncomputable section
 namespace TwistedShimuraGeometry
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (InfinitelyManySplitPlaces ShEx)
+export _root_.UnitaryShimuraModels (InfinitelyManySplitPlaces)
 
 theorem shVar_of (hUN : UnitarySimilitudeShimura.AbelianUniformisation) (hBr : AlgebraDatumExists) (hBD : PELDatumDictionary) (hTw : TowerEx) (hMo : ModelEx)
     (hMC : ModelConj) (hAf : AffEx) (hMW : InfinitelyManySplitPlaces) (hSh : ShEx) : TwistedShimuraCohomology.ShVar := by

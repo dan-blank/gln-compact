@@ -46,7 +46,7 @@ universe u
 p2m_open "CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_AffineLimit_presheafULift_isOpenImmersion_and_isLocallySurjective_of_locallyOfFiniteType.AlgebraicGeometry TopologicalSpace"
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Spec.map_comp Spec.map_preimage IsOpenImmersion.lift Scheme.openCoverOfIsOpenCover_X Scheme.zariskiTopology morphismRestrict_ι Scheme.Opens.range_ι Scheme.Hom IsAffine LocallyOfFiniteType Spec Spec.map Scheme IsOpenImmersion Scheme.openCoverOfIsOpenCover_f Scheme.Hom.isoImage_inv_ι Spec.preimage HasRingHomProperty.Spec_iff Scheme.Cover.glueMorphisms Scheme.Opens.ι_apply Scheme.isBasis_affineOpens IsAffineOpen Scheme.Opens Scheme.homOfLE_ι Scheme.Hom.coe_image Scheme.Cover.ι_glueMorphisms Scheme.Cover.hom_ext Scheme.Opens.iSupOpenCover HasRingHomProperty IsOpenImmersion.lift_fac Scheme.Hom.comp_apply Scheme.Cover"
+p2m_export "AlgebraicGeometry" "Spec.map_comp Spec.map_preimage IsOpenImmersion.lift Scheme.zariskiTopology morphismRestrict_ι Scheme.Opens.range_ι Scheme.Hom IsAffine LocallyOfFiniteType Spec Spec.map Scheme IsOpenImmersion Scheme.Hom.isoImage_inv_ι Spec.preimage HasRingHomProperty.Spec_iff Scheme.Cover.glueMorphisms Scheme.Opens.ι_apply Scheme.isBasis_affineOpens IsAffineOpen Scheme.Opens Scheme.homOfLE_ι Scheme.Hom.coe_image Scheme.Cover.ι_glueMorphisms Scheme.Cover.hom_ext Scheme.Opens.iSupOpenCover HasRingHomProperty IsOpenImmersion.lift_fac Scheme.Hom.comp_apply Scheme.Cover"
 namespace AffineLimit
 p2m_export "AlgebraicGeometry.AffineLimit" "specOver IsLocallyFinitePresentationSurj IsLocallyFinitePresentationInj HomIsLocallyOfFinitePresentation"
 p2m_open "AlgebraicGeometry.AffineLimit AlgebraicGeometry"
@@ -570,9 +570,9 @@ p2m_open "CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry Fermat
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Modules.Hom.app_smul Scheme.Modules.Hom.mapPresheaf Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Spec Spec.map Scheme.Modules.mapPresheaf_app Scheme Scheme.Modules.Hom.id_app Scheme.Modules RelPicard.baseChangeSnd Scheme.TwoAffineOpenCover AffineLimit.IsLocallyFinitePresentationInj FGSubalgebra.tensorStage FGSubalgebra.tensorStageMap FGSubalgebra.tensorStageToColimit FGSubalgebra.tensorStageToColimit_comp FGSubalgebra.tensorStageToColimit_surj FGSubalgebra.tensorStageToColimit_zero FGSubalgebra RelPicard.LocallyOfFinitePresentation₂.stageHom Scheme.TwoAffineOpenCover.exists_stage_baseChangeIsos_structureSheaf Scheme.TwoAffineOpenCover.nonempty_iso_of_sectionsOf_linearEquiv_of_isInvertible"
 namespace RelPicard
-p2m_export "AlgebraicGeometry.RelPicard" "baseChangeSnd RigidifiedLineBundle RigidifiedLineBundle.setoid relPicardPresheaf LocallyOfFinitePresentation₂.stageHom"
+p2m_export "AlgebraicGeometry.RelPicard" "RigidifiedLineBundle RigidifiedLineBundle.setoid relPicardPresheaf"
 namespace LocallyOfFinitePresentation₂
-p2m_export "AlgebraicGeometry.RelPicard.LocallyOfFinitePresentation₂" "stageHom stageHom_val"
+p2m_export "AlgebraicGeometry.RelPicard.LocallyOfFinitePresentation₂" "stageHom_val"
 p2m_open "AlgebraicGeometry.RelPicard.LocallyOfFinitePresentation₂ AlgebraicGeometry.RelPicard AlgebraicGeometry"
 
 p2m_open "AlgebraicGeometry.Scheme.TwoAffineOpenCover"
@@ -613,11 +613,9 @@ theorem exists_sectionsOf_linearEquiv_of_iso
 end AlgebraicGeometry.RelPicard.LocallyOfFinitePresentation₂
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.Modules.Hom.app_smul Scheme.Modules.Hom.mapPresheaf Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Spec Spec.map Scheme.Modules.mapPresheaf_app Scheme Scheme.Modules.Hom.id_app Scheme.Modules RelPicard.baseChangeSnd Scheme.TwoAffineOpenCover AffineLimit.IsLocallyFinitePresentationInj FGSubalgebra.tensorStage FGSubalgebra.tensorStageMap FGSubalgebra.tensorStageToColimit FGSubalgebra.tensorStageToColimit_comp FGSubalgebra.tensorStageToColimit_surj FGSubalgebra.tensorStageToColimit_zero FGSubalgebra RelPicard.LocallyOfFinitePresentation₂.stageHom Scheme.TwoAffineOpenCover.exists_stage_baseChangeIsos_structureSheaf Scheme.TwoAffineOpenCover.nonempty_iso_of_sectionsOf_linearEquiv_of_isInvertible"
+p2m_export "AlgebraicGeometry" "Scheme.Modules.Hom.app_smul Scheme.Modules.Hom.mapPresheaf Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Spec Spec.map Scheme.Modules.mapPresheaf_app Scheme Scheme.Modules.Hom.id_app Scheme.Modules"
 namespace RelPicard
-p2m_export "AlgebraicGeometry.RelPicard" "baseChangeSnd RigidifiedLineBundle RigidifiedLineBundle.setoid relPicardPresheaf LocallyOfFinitePresentation₂.stageHom"
 namespace LocallyOfFinitePresentation₂
-p2m_export "AlgebraicGeometry.RelPicard.LocallyOfFinitePresentation₂" "stageHom stageHom_val"
 p2m_open "AlgebraicGeometry.RelPicard.LocallyOfFinitePresentation₂ AlgebraicGeometry.RelPicard AlgebraicGeometry"
 
 section ActR
@@ -1199,11 +1197,9 @@ p2m_reactivate "FermatProofs.RelPicardLimitInjective.AlgebraicGeometry FermatPro
 p2m_reactivate "FermatProofs.RelPicardLimitInjective.AlgebraicGeometry"
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.Modules.Hom.app_smul Scheme.Modules.Hom.mapPresheaf Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Spec Spec.map Scheme.Modules.mapPresheaf_app Scheme Scheme.Modules.Hom.id_app Scheme.Modules RelPicard.baseChangeSnd Scheme.TwoAffineOpenCover AffineLimit.IsLocallyFinitePresentationInj FGSubalgebra.tensorStage FGSubalgebra.tensorStageMap FGSubalgebra.tensorStageToColimit FGSubalgebra.tensorStageToColimit_comp FGSubalgebra.tensorStageToColimit_surj FGSubalgebra.tensorStageToColimit_zero FGSubalgebra RelPicard.LocallyOfFinitePresentation₂.stageHom Scheme.TwoAffineOpenCover.exists_stage_baseChangeIsos_structureSheaf Scheme.TwoAffineOpenCover.nonempty_iso_of_sectionsOf_linearEquiv_of_isInvertible"
+p2m_export "AlgebraicGeometry" "Scheme.Modules.Hom.app_smul Scheme.Modules.Hom.mapPresheaf Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Spec Spec.map Scheme.Modules.mapPresheaf_app Scheme Scheme.Modules.Hom.id_app Scheme.Modules"
 namespace RelPicard
-p2m_export "AlgebraicGeometry.RelPicard" "baseChangeSnd RigidifiedLineBundle RigidifiedLineBundle.setoid relPicardPresheaf LocallyOfFinitePresentation₂.stageHom"
 namespace LocallyOfFinitePresentation₂
-p2m_export "AlgebraicGeometry.RelPicard.LocallyOfFinitePresentation₂" "stageHom stageHom_val"
 p2m_open "AlgebraicGeometry.RelPicard.LocallyOfFinitePresentation₂ AlgebraicGeometry.RelPicard AlgebraicGeometry"
 
 p2m_open "AlgebraicGeometry.Scheme.TwoAffineOpenCover TwoChartCech"
@@ -1350,7 +1346,7 @@ universe u
 
 p2m_open "CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry FermatProofs.PicardZeroLimitInjective.AlgebraicGeometry AlgebraicGeometry.RelPicard FermatProofs.PicardZeroLimitInjective.AlgebraicGeometry.RelPicard NeronModelInfra AlgebraicGeometry.AffineLimit"
 
-namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "SmoothOfRelativeDimension IsProper GeometricallyIntegral Spec Scheme SmoothProperCurve.FiniteMapData AffineLimit.specOverOfSubalgebra AffineLimit.IsLocallyFinitePresentationInj" namespace RelPicard p2m_export "AlgebraicGeometry.RelPicard" "relPicardPresheaf SubPicCondition algEquivZeroCut relSubPicPresheaf relSubPicPresheaf_map_coe isLocallyFinitePresentationInj_relPicardPresheaf" end AlgebraicGeometry.RelPicard
+namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "SmoothOfRelativeDimension IsProper GeometricallyIntegral Spec Scheme SmoothProperCurve.FiniteMapData AffineLimit.specOverOfSubalgebra AffineLimit.IsLocallyFinitePresentationInj" namespace RelPicard p2m_export "AlgebraicGeometry.RelPicard" "relPicardPresheaf SubPicCondition algEquivZeroCut relSubPicPresheaf relSubPicPresheaf_map_coe isLocallyFinitePresentationInj_relPicardPresheaf" end RelPicard end AlgebraicGeometry
 p2m_open_scoped "AlgebraicGeometry AlgebraicGeometry.RelPicard" in
 
 theorem AlgebraicGeometry.RelPicard.isLocallyFinitePresentationInj_relSubPicPresheaf_of_relPicardPresheaf

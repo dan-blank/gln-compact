@@ -20,7 +20,7 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec Scheme OModulePresheaf.idealPowQuot OModulePresheaf OModulePresheaf.IsQuasicoherent Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.algebraOfHom"
 namespace OModulePresheaf
-p2m_export "AlgebraicGeometry.OModulePresheaf" "idealSections idealSections_eq_ideal idealPowSub idealPow idealPowSuccSub idealPowSub_smul_mem idealPowQuot idealPowSES IsQuasicoherent res res_smul isScalarTower obj"
+p2m_export "AlgebraicGeometry.OModulePresheaf" "idealSections idealSections_eq_ideal idealPowSub idealPow idealPowSuccSub idealPowSub_smul_mem idealPowSES res res_smul isScalarTower obj"
 namespace G4T
 p2m_open "AlgebraicGeometry.OModulePresheaf AlgebraicGeometry"
 

@@ -8,7 +8,7 @@ noncomputable section
 open HahnSeries
 
 namespace ModularCurve
-p2m_export "ModularCurve" "jExpansionOverField jNum constantCoeff_jNum ofPowerSeries_coeff_of_neg jExpansion_pow"
+p2m_export "ModularCurve" "jExpansionOverField jNum constantCoeff_jNum ofPowerSeries_coeff_of_neg"
 p2m_open "ModularCurve"
 namespace CharLRows
 

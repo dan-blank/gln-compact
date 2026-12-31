@@ -25,7 +25,7 @@ section Cohomology
 
 variable (R : Type u) [CommRing R] (n : ℕ) (d : ℤ)
 
-namespace Twist p2m_export "ProjSpaceCech.Twist" "MonExp negSupp mem_negSupp Mon Mon.incl Mon.incl_injective Sec faceRes cochain d d_apply cochain_subsingleton_of_lt H" end Twist
+namespace Twist end Twist
 p2m_open_scoped "ProjSpaceCech.Twist" in
 
 theorem Twist.subsingleton_cohomology_of_lt {i : ℕ} (hi : n < i) :

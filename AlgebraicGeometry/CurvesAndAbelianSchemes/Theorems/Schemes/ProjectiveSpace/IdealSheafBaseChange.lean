@@ -17,7 +17,6 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Proj.awayToSection_comp_appLE Scheme Proj Scheme.IdealSheafData.ext_of_iSup_eq_top Proj.isAffineOpen_basicOpen Proj.basicOpen Proj.map_preimage_basicOpen Proj.iSup_basicOpen_eq_top Proj.awayToSection Scheme.IdealSheafData ProjSpace.irrelevant_le_span_X ProjSpace.X_mem_one ProjSpace.mvMapGraded ProjSpace.mvMapGraded_X ProjSpace.irrelevant_le_map_mvMapGraded ProjSpace.map ProjSpace.map_eq Scheme.IdealSheafData.ideal_comap_of_le"
 namespace ProjSpace
-p2m_export "AlgebraicGeometry.ProjSpace" "irrelevant_le_span_X X_mem_one mvMapGraded mvMapGraded_X irrelevant_le_map_mvMapGraded map map_eq"
 namespace BCComap
 p2m_open "AlgebraicGeometry.ProjSpace AlgebraicGeometry"
 

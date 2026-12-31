@@ -6,7 +6,7 @@ import Functoriality.SmallRank.GaloisRepresentations.SolubleArtin.AlmostEverywhe
 namespace AdmissibleClasses.P.SO.Up
 end AdmissibleClasses.P.SO.Up
 namespace AdmissibleClasses.P.SO
-export _root_.SolubleTowers (MtA MtB VirtualIrreducibleCuspidal VAg MonomialRepresentationOfCocycle PrimeCyclicTowerLe Coc inc RelativeGaloisSubgroup Fix Trs MatchesAlmostEverywhere₂ Irr Cmp)
+export _root_.SolubleTowers (MtB Irr Cmp)
 end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P.SO.Up
 export _root_.SolubleTowers.Up (orbitChar_eq_char_of_transitive exists_weakBaseChange_isobaric weakBaseChange_of_satake_pow)
@@ -156,7 +156,6 @@ end AdmissibleClasses.P
 namespace AdmissibleClasses.P.SO.M9
 end AdmissibleClasses.P.SO.M9
 namespace AdmissibleClasses.P.SO
-export _root_.SolubleTowers (Coc RelativeGaloisSubgroup PrimeWithFrobenius MonomialRepresentationOfCocycle Chf MtE)
 end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P.SO.M9
 export _root_.SolubleTowers.M9 (kill_pow gal_sol cocycle_character_eq_of_mem_kill fix_of)
@@ -271,10 +270,10 @@ end AdmissibleClasses.P
 namespace AdmissibleClasses.P.SO.M9
 end AdmissibleClasses.P.SO.M9
 namespace AdmissibleClasses.P.SO
-export _root_.SolubleTowers (inc Coc PrimeWithFrobenius Kap Trs RelativeGaloisSubgroup MtE MonomialRepresentationOfCocycle)
+export _root_.SolubleTowers (Kap)
 end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P.SO.M9
-export _root_.SolubleTowers.M9 (comp_kill unit_order lift kill_pow comp_pow fd_sup gal_step cocycle_comp_character gal_sup gal_sol fix_of)
+export _root_.SolubleTowers.M9 (comp_kill unit_order lift comp_pow fd_sup gal_step cocycle_comp_character gal_sup)
 end AdmissibleClasses.P.SO.M9
 namespace AdmissibleClasses.P
 section

@@ -16,9 +16,9 @@ open Opposite TopologicalSpace
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Modules.pullback Scheme.Hom IsFinite Spec Scheme Proj Scheme.Hom.comp_app Proj.basicOpen Scheme.Modules Scheme.Hom.comp_preimage Proj.awayToSection ProjSpace.ratio Scheme.Modules.FiniteBySections"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.Hom.app_smul Modules.pullback Hom Γ Modules.Hom Hom.comp_app basicOpen Modules Opens Hom.comp_preimage Modules.FiniteBySections"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.Hom.app_smul Modules.pullback Hom Γ Modules.Hom Hom.comp_app basicOpen Modules Opens Hom.comp_preimage"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "Hom.app_smul pullback presheaf Hom.comp_app Hom mapPresheaf_app pullbackPushforwardAdjunction ProjPresentation FiniteBySections bijective_smul_unit_app_of_bijective_smul"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "Hom.app_smul pullback presheaf Hom.comp_app Hom mapPresheaf_app pullbackPushforwardAdjunction ProjPresentation bijective_smul_unit_app_of_bijective_smul"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 namespace PresPre

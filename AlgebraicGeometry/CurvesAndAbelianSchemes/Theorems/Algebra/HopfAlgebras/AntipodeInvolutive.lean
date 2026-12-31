@@ -7,7 +7,7 @@ p2m_open "Coalgebra HopfAlgebra FermatProofs.S_HopfAlgebra_antipode_antipode.Hop
 p2m_open_scoped "TensorProduct Coalgebra.TensorProduct"
 
 namespace HopfAlgebra
-p2m_export "HopfAlgebra" "antipode_one antipode_mul sum_antipode_mul_eq_algebraMap_counit"
+p2m_export "HopfAlgebra" "antipode_one sum_antipode_mul_eq_algebraMap_counit"
 p2m_open "HopfAlgebra"
 
 section GeneralHopf

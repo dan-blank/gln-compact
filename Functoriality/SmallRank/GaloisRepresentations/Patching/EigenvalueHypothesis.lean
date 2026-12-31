@@ -7,7 +7,6 @@ open scoped Matrix Classical NumberField Pointwise
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR.BaseLevelHeckeModules
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems (Adm HasSameResidualTraces Fv Gd Pl rc)
 noncomputable section
 def EigHyp : Prop := ∀ (l a : ℕ) [Fact l.Prime] (E : Cf l) (F L : Fld) [NumberField L] (T : Finset (Ideal Zb))
   (ρb : Rep a (kl l)) (Γ : Type) [Group Γ] (U Δ : Subgroup Γ) (D : Fac F L T a Γ U) (ι : Type) [Fintype ι]
@@ -35,15 +34,10 @@ open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftin
 namespace LR.EhH
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.ResidualEigenvalues
 export _root_.TameTaylorWilesSystems (Adm Fv Pl hk)
-noncomputable section
-open _root_.TameTaylorWilesSystems.IwahoriCharacters _root_.TameTaylorWilesSystems.SphericalAtGoodPlaces _root_.TameTaylorWilesSystems.CgF _root_.TameTaylorWilesSystems.IntegralTwistedLevel _root_.TameTaylorWilesSystems.ReducedTraces _root_.TameTaylorWilesSystems.IntegralEigenvalues₂ _root_.TameTaylorWilesSystems.FormsBaseChangeConditions _root_.TameTaylorWilesSystems.HeckeOperatorCongruence _root_.TameTaylorWilesSystems.ReductionIsomorphism _root_.TameTaylorWilesSystems.CommonEigenvector₂ _root_.TameTaylorWilesSystems.CongruenceKernel _root_.TameTaylorWilesSystems.HeckeStability _root_.TameTaylorWilesSystems.TriangularCharpoly _root_.TameTaylorWilesSystems.OneDimHeckeRatio _root_.TameTaylorWilesSystems.ResidualOperators₂
-variable {l : ℕ} [Fact l.Prime] {E : Cf l} {F L : Fld} [NumberField L] {T : Finset (Ideal Zb)} {a : ℕ}
-  {Γ : Type} [Group Γ] {U Δ : Subgroup Γ} (D : Fac F L T a Γ U) {ι : Type} [Fintype ι] [DecidableEq ι]
-end
 end LR.EhH
 namespace LR.BaseLevelHeckeModules
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems (Adm Fv Pl hk)
+export _root_.TameTaylorWilesSystems (hk)
 open scoped Matrix Classical NumberField Pointwise
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 theorem eigHyp : EigHyp := by

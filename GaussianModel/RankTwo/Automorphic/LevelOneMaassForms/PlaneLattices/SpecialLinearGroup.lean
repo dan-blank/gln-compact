@@ -4,7 +4,7 @@ noncomputable section
 namespace Automorphic.Plain
 open Matrix Filter Topology
 open scoped MatrixGroups
-export Maass.Adelic (upper lower coe_upper coe_lower upper_add lower_add upper_zero lower_zero)
+export Maass.Adelic (upper lower upper_add lower_add)
 
 abbrev G := SL(2, ℝ)
 scoped instance : MeasurableSpace G := borel _

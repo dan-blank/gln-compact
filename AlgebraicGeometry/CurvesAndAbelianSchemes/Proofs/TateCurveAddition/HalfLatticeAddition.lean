@@ -9,7 +9,7 @@ p2m_open "TateCurve FermatProofs.TateHalfLatticeAddition.TateCurve FLT.DivisorCo
 
 universe u_1 u_2
 namespace TateCurve
-p2m_export "TateCurve" "eq_or_mul_eq_one_of_pointX_eq SymAddHyps nonsingular_point SymAddHyps.sum symSumNum symSumNum_comm symSumNum_eq_b OffLattice OffLattice.zpow_mul OffLattice.q_mul OffLattice.inv AddParams addDefectSum offLattice_of_norm_eq_one tateXTerm yfun pointX pointY b a₆ curve curve_a₁ curve_a₃ pointX_inv pointX_zpow_mul equation_pointX_pointY pointY_inv pointY_zpow_mul addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff psiCoeffFull addDefectDiffCoeff LatticeRep OnHalfLattice tate_series_identities_part_one"
+p2m_export "TateCurve" "eq_or_mul_eq_one_of_pointX_eq SymAddHyps nonsingular_point SymAddHyps.sum symSumNum symSumNum_comm symSumNum_eq_b OffLattice OffLattice.zpow_mul OffLattice.q_mul OffLattice.inv AddParams addDefectSum offLattice_of_norm_eq_one pointX pointY b curve curve_a₁ curve_a₃ pointX_inv pointX_zpow_mul equation_pointX_pointY pointY_inv pointY_zpow_mul addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff psiCoeffFull addDefectDiffCoeff LatticeRep OnHalfLattice tate_series_identities_part_one"
 p2m_open "TateCurve"
 
 theorem sub_negY_curve : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] (q x y : K),
@@ -49,9 +49,9 @@ p2m_export "TateCurve" "AddParams.latticeRep"
 end TateCurve
 
 namespace WeierstrassCurve
-p2m_export "WeierstrassCurve" "Affine a₃ a₁ a₆ Affine.nonsingular_add toAffine ψ₂ Affine.Y_eq_of_X_eq j Affine.addX_add_addX_negY_mul_sq'"
+p2m_export "WeierstrassCurve" "Affine a₃ a₁ Affine.nonsingular_add toAffine Affine.Y_eq_of_X_eq j Affine.addX_add_addX_negY_mul_sq'"
 namespace Affine
-p2m_export "WeierstrassCurve.Affine" "negY slope Point.some Point.some.injEq Nonsingular nonsingular_add Point addX nonsingular_neg Point.some_ne_zero addY Y_eq_of_X_eq Point.add_of_X_ne Point.neg_some addX_add_addX_negY_mul_sq' addX_mul_sq_of_X_ne"
+p2m_export "WeierstrassCurve.Affine" "negY slope Point.some Point.some.injEq Nonsingular nonsingular_add Point addX addY Y_eq_of_X_eq Point.add_of_X_ne Point.neg_some addX_mul_sq_of_X_ne"
 p2m_open "WeierstrassCurve.Affine WeierstrassCurve"
 
 lemma addX_sub_addX_negY_mul_sq {F : Type*} [Field F] {W : WeierstrassCurve F} [DecidableEq F]
@@ -73,7 +73,7 @@ set_option linter.unusedSectionVars false
 p2m_open "WeierstrassCurve.Affine FermatProofs.TateHalfLatticeAddition.WeierstrassCurve.Affine"
 
 namespace TateCurve
-p2m_export "TateCurve" "eq_or_mul_eq_one_of_pointX_eq SymAddHyps nonsingular_point SymAddHyps.sum symSumNum symSumNum_comm symSumNum_eq_b OffLattice OffLattice.zpow_mul OffLattice.q_mul OffLattice.inv AddParams addDefectSum offLattice_of_norm_eq_one tateXTerm yfun pointX pointY b a₆ curve curve_a₁ curve_a₃ pointX_inv pointX_zpow_mul equation_pointX_pointY pointY_inv pointY_zpow_mul addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff psiCoeffFull addDefectDiffCoeff LatticeRep OnHalfLattice tate_series_identities_part_one"
+p2m_export "TateCurve" "SymAddHyps.sum"
 p2m_open "TateCurve"
 
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
@@ -105,7 +105,7 @@ set_option linter.unusedSectionVars false
 p2m_open "WeierstrassCurve.Affine FermatProofs.TateHalfLatticeAddition.WeierstrassCurve.Affine"
 
 namespace TateCurve
-p2m_export "TateCurve" "eq_or_mul_eq_one_of_pointX_eq SymAddHyps nonsingular_point SymAddHyps.sum symSumNum symSumNum_comm symSumNum_eq_b OffLattice OffLattice.zpow_mul OffLattice.q_mul OffLattice.inv AddParams addDefectSum offLattice_of_norm_eq_one tateXTerm yfun pointX pointY b a₆ curve curve_a₁ curve_a₃ pointX_inv pointX_zpow_mul equation_pointX_pointY pointY_inv pointY_zpow_mul addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff psiCoeffFull addDefectDiffCoeff LatticeRep OnHalfLattice tate_series_identities_part_one"
+p2m_export "TateCurve" "SymAddHyps.sum"
 p2m_open "TateCurve"
 
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
@@ -119,7 +119,7 @@ set_option linter.unusedSectionVars false
 p2m_open "WeierstrassCurve.Affine FermatProofs.TateHalfLatticeAddition.WeierstrassCurve.Affine"
 
 namespace TateCurve
-p2m_export "TateCurve" "eq_or_mul_eq_one_of_pointX_eq SymAddHyps nonsingular_point SymAddHyps.sum symSumNum symSumNum_comm symSumNum_eq_b OffLattice OffLattice.zpow_mul OffLattice.q_mul OffLattice.inv AddParams addDefectSum offLattice_of_norm_eq_one tateXTerm yfun pointX pointY b a₆ curve curve_a₁ curve_a₃ pointX_inv pointX_zpow_mul equation_pointX_pointY pointY_inv pointY_zpow_mul addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff psiCoeffFull addDefectDiffCoeff LatticeRep OnHalfLattice tate_series_identities_part_one"
+p2m_export "TateCurve" "SymAddHyps.sum"
 p2m_open "TateCurve"
 
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
@@ -687,7 +687,7 @@ set_option linter.unusedSectionVars false
 p2m_open "WeierstrassCurve.Affine FermatProofs.TateHalfLatticeAddition.WeierstrassCurve.Affine"
 
 namespace TateCurve
-p2m_export "TateCurve" "eq_or_mul_eq_one_of_pointX_eq SymAddHyps nonsingular_point SymAddHyps.sum symSumNum symSumNum_comm symSumNum_eq_b OffLattice OffLattice.zpow_mul OffLattice.q_mul OffLattice.inv AddParams addDefectSum offLattice_of_norm_eq_one tateXTerm yfun pointX pointY b a₆ curve curve_a₁ curve_a₃ pointX_inv pointX_zpow_mul equation_pointX_pointY pointY_inv pointY_zpow_mul addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff psiCoeffFull addDefectDiffCoeff LatticeRep OnHalfLattice tate_series_identities_part_one"
+p2m_export "TateCurve" "SymAddHyps.sum"
 p2m_open "TateCurve"
 
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]

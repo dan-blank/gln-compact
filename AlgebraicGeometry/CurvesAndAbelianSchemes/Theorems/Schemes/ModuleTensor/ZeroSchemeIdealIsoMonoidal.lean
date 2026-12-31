@@ -51,7 +51,7 @@ end
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_zeroSchemeIdeal_comp_eq_of_isIso_monoidalV2
 
-namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "Scheme Scheme.Modules Scheme.Modules.zeroSchemeIdeal Scheme.Modules.zeroSchemeIdeal_comp_le_monoidalV2" namespace Scheme p2m_export "AlgebraicGeometry.Scheme" "Modules Modules.zeroSchemeIdeal Modules.zeroSchemeIdeal_comp_le_monoidalV2" namespace Modules p2m_export "AlgebraicGeometry.Scheme.Modules" "zeroSchemeIdeal zeroSchemeIdeal_comp_le_monoidalV2" end AlgebraicGeometry.Scheme.Modules
+namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "Scheme Scheme.Modules Scheme.Modules.zeroSchemeIdeal Scheme.Modules.zeroSchemeIdeal_comp_le_monoidalV2" namespace Scheme p2m_export "AlgebraicGeometry.Scheme" "Modules" namespace Modules end Modules end Scheme end AlgebraicGeometry
 p2m_open_scoped "AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.Modules" in
 alias AlgebraicGeometry.Scheme.Modules.zeroSchemeIdeal_comp_le := AlgebraicGeometry.Scheme.Modules.zeroSchemeIdeal_comp_le_monoidalV2
 

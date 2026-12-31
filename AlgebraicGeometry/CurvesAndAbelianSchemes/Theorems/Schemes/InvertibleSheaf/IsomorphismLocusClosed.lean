@@ -667,9 +667,9 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Modules.hom_ext Scheme.Modules.Hom.app_smul Scheme.Modules.Hom.zero_app map_injective_of_isIntegral Scheme.Modules.pullback Scheme.Hom Scheme.Opens.ι_appIso Scheme.Modules.Hom Scheme.Hom.image_preimage_eq_opensRange_inf IsIntegral Scheme Scheme.Modules.restrictFunctor Scheme.Modules.restrictFunctorIsoPullback Scheme.Modules Scheme.Opens Scheme.Modules.map_smul Scheme.Opens.opensRange_ι Scheme.Modules.IsInvertible Scheme.Modules.dual Scheme.Modules.IsFrameOn Scheme.Modules.Hom.isIso_of_isIso_app_of_iSup_eq_top Scheme.Modules.IsFrameOn.bijective_self"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.hom_ext Modules.Hom.app_smul Modules.Hom.zero_app ringCatSheaf Modules.pullback Hom Γ empty Opens.ι_appIso Modules.Hom Hom.image_preimage_eq_opensRange_inf Modules.restrictFunctor Modules.restrictFunctorIsoPullback restrictFunctor Modules Opens grothendieckTopology Modules.map_smul Opens.opensRange_ι restrict PresheafOfModules Modules.IsInvertible Modules.dual Modules.IsFrameOn Modules.Hom.isIso_of_isIso_app_of_iSup_eq_top Modules.IsFrameOn.bijective_self"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.hom_ext Modules.Hom.app_smul Modules.Hom.zero_app ringCatSheaf Modules.pullback Hom Γ empty Opens.ι_appIso Modules.Hom Hom.image_preimage_eq_opensRange_inf Modules.restrictFunctor Modules.restrictFunctorIsoPullback restrictFunctor Modules Opens grothendieckTopology Modules.map_smul Opens.opensRange_ι restrict PresheafOfModules Modules.IsFrameOn.bijective_self"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "hom_ext Hom.app_smul Hom.zero_app pushforward pullback presheaf Hom restrictFunctor restrictFunctorIsoPullback isSheaf restrict map_smul IsInvertible tensor dual IsFrameOn Hom.isIso_of_isIso_app_of_iSup_eq_top IsFrameOn.bijective_self"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "hom_ext Hom.app_smul Hom.zero_app pushforward pullback presheaf Hom restrictFunctor restrictFunctorIsoPullback isSheaf restrict map_smul tensor IsFrameOn.bijective_self"
 namespace TrivialOfSectionAndDualSection
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
@@ -772,11 +772,11 @@ theorem exists_isFrameOn (hL : Scheme.Modules.IsInvertible L) (x : X) :
 end AlgebraicGeometry.Scheme.Modules.TrivialOfSectionAndDualSection
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.Modules.hom_ext Scheme.Modules.Hom.app_smul Scheme.Modules.Hom.zero_app map_injective_of_isIntegral Scheme.Modules.pullback Scheme.Hom Scheme.Opens.ι_appIso Scheme.Modules.Hom Scheme.Hom.image_preimage_eq_opensRange_inf IsIntegral Scheme Scheme.Modules.restrictFunctor Scheme.Modules.restrictFunctorIsoPullback Scheme.Modules Scheme.Opens Scheme.Modules.map_smul Scheme.Opens.opensRange_ι Scheme.Modules.IsInvertible Scheme.Modules.dual Scheme.Modules.IsFrameOn Scheme.Modules.Hom.isIso_of_isIso_app_of_iSup_eq_top Scheme.Modules.IsFrameOn.bijective_self"
+p2m_export "AlgebraicGeometry" "Scheme.Modules.hom_ext Scheme.Modules.Hom.app_smul Scheme.Modules.Hom.zero_app map_injective_of_isIntegral Scheme.Modules.pullback Scheme.Hom Scheme.Opens.ι_appIso Scheme.Modules.Hom Scheme.Hom.image_preimage_eq_opensRange_inf IsIntegral Scheme Scheme.Modules.restrictFunctor Scheme.Modules.restrictFunctorIsoPullback Scheme.Modules Scheme.Opens Scheme.Modules.map_smul Scheme.Opens.opensRange_ι Scheme.Modules.IsFrameOn.bijective_self"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.hom_ext Modules.Hom.app_smul Modules.Hom.zero_app ringCatSheaf Modules.pullback Hom Γ empty Opens.ι_appIso Modules.Hom Hom.image_preimage_eq_opensRange_inf Modules.restrictFunctor Modules.restrictFunctorIsoPullback restrictFunctor Modules Opens grothendieckTopology Modules.map_smul Opens.opensRange_ι restrict PresheafOfModules Modules.IsInvertible Modules.dual Modules.IsFrameOn Modules.Hom.isIso_of_isIso_app_of_iSup_eq_top Modules.IsFrameOn.bijective_self"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.hom_ext Modules.Hom.app_smul Modules.Hom.zero_app ringCatSheaf Modules.pullback Hom Γ empty Opens.ι_appIso Modules.Hom Hom.image_preimage_eq_opensRange_inf Modules.restrictFunctor Modules.restrictFunctorIsoPullback restrictFunctor Modules Opens grothendieckTopology Modules.map_smul Opens.opensRange_ι restrict PresheafOfModules Modules.IsFrameOn.bijective_self"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "hom_ext Hom.app_smul Hom.zero_app pushforward pullback presheaf Hom restrictFunctor restrictFunctorIsoPullback isSheaf restrict map_smul IsInvertible tensor dual IsFrameOn Hom.isIso_of_isIso_app_of_iSup_eq_top IsFrameOn.bijective_self"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "hom_ext Hom.app_smul Hom.zero_app pushforward pullback presheaf Hom restrictFunctor restrictFunctorIsoPullback isSheaf restrict map_smul IsFrameOn.bijective_self"
 namespace TrivialOfSectionAndDualSection
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
@@ -911,11 +911,11 @@ theorem map_injective_of_isInvertible [IsIntegral Y] (hP : Scheme.Modules.IsInve
 end AlgebraicGeometry.Scheme.Modules.TrivialOfSectionAndDualSection
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.Modules.hom_ext Scheme.Modules.Hom.app_smul Scheme.Modules.Hom.zero_app map_injective_of_isIntegral Scheme.Modules.pullback Scheme.Hom Scheme.Opens.ι_appIso Scheme.Modules.Hom Scheme.Hom.image_preimage_eq_opensRange_inf IsIntegral Scheme Scheme.Modules.restrictFunctor Scheme.Modules.restrictFunctorIsoPullback Scheme.Modules Scheme.Opens Scheme.Modules.map_smul Scheme.Opens.opensRange_ι Scheme.Modules.IsInvertible Scheme.Modules.dual Scheme.Modules.IsFrameOn Scheme.Modules.Hom.isIso_of_isIso_app_of_iSup_eq_top Scheme.Modules.IsFrameOn.bijective_self"
+p2m_export "AlgebraicGeometry" "Scheme.Modules.hom_ext Scheme.Modules.Hom.app_smul Scheme.Modules.Hom.zero_app map_injective_of_isIntegral Scheme.Modules.pullback Scheme.Hom Scheme.Opens.ι_appIso Scheme.Modules.Hom Scheme.Hom.image_preimage_eq_opensRange_inf IsIntegral Scheme Scheme.Modules.restrictFunctor Scheme.Modules.restrictFunctorIsoPullback Scheme.Modules Scheme.Opens Scheme.Modules.map_smul Scheme.Opens.opensRange_ι"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.hom_ext Modules.Hom.app_smul Modules.Hom.zero_app ringCatSheaf Modules.pullback Hom Γ empty Opens.ι_appIso Modules.Hom Hom.image_preimage_eq_opensRange_inf Modules.restrictFunctor Modules.restrictFunctorIsoPullback restrictFunctor Modules Opens grothendieckTopology Modules.map_smul Opens.opensRange_ι restrict PresheafOfModules Modules.IsInvertible Modules.dual Modules.IsFrameOn Modules.Hom.isIso_of_isIso_app_of_iSup_eq_top Modules.IsFrameOn.bijective_self"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.hom_ext Modules.Hom.app_smul Modules.Hom.zero_app ringCatSheaf Modules.pullback Hom Γ empty Opens.ι_appIso Modules.Hom Hom.image_preimage_eq_opensRange_inf Modules.restrictFunctor Modules.restrictFunctorIsoPullback restrictFunctor Modules Opens grothendieckTopology Modules.map_smul Opens.opensRange_ι restrict PresheafOfModules"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "hom_ext Hom.app_smul Hom.zero_app pushforward pullback presheaf Hom restrictFunctor restrictFunctorIsoPullback isSheaf restrict map_smul IsInvertible tensor dual IsFrameOn Hom.isIso_of_isIso_app_of_iSup_eq_top IsFrameOn.bijective_self"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "hom_ext Hom.app_smul Hom.zero_app pushforward pullback presheaf Hom restrictFunctor restrictFunctorIsoPullback isSheaf restrict map_smul"
 namespace TrivialOfSectionAndDualSection
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 

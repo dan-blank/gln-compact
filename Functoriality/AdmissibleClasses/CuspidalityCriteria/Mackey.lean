@@ -52,10 +52,9 @@ end AdmissibleClasses.P
 namespace AdmissibleClasses.P.CuspidalityCriteria₃.R.RepSymPowerGaloisComparison
 end AdmissibleClasses.P.CuspidalityCriteria₃.R.RepSymPowerGaloisComparison
 namespace AdmissibleClasses.P.CuspidalityCriteria₃.R
-export _root_.TransferCuspidality.R (SatakeFamilyBasicsOver IsUnitaryCuspidal Par Fixes SatakeFamilyBasics TwistCriterion INFL ParameterFamilyComparison ContragredientArithFrobenius Eig)
+export _root_.TransferCuspidality.R (INFL ContragredientArithFrobenius)
 end AdmissibleClasses.P.CuspidalityCriteria₃.R
 namespace AdmissibleClasses.P.CuspidalityCriteria₃.R.RepTensorSelfTwistCriteria
-export _root_.TransferCuspidality.R.RepTensorSelfTwistCriteria (cr exists_form_parameter twistIff)
 end AdmissibleClasses.P.CuspidalityCriteria₃.R.RepTensorSelfTwistCriteria
 namespace AdmissibleClasses.P.CuspidalityCriteria₃.R.RepSymPowerGaloisComparison
 export _root_.TransferCuspidality.R.RepSymPowerGaloisComparison (mulOne)
@@ -194,10 +193,9 @@ end AdmissibleClasses.P
 namespace AdmissibleClasses.P.CuspidalityCriteria₃.R.RepCyclicMackeyCriteria
 end AdmissibleClasses.P.CuspidalityCriteria₃.R.RepCyclicMackeyCriteria
 namespace AdmissibleClasses.P.CuspidalityCriteria₃.R
-export _root_.TransferCuspidality.R (IsUnitaryCuspidal Par FixedBy cjb SatakeFamilyBasicsOver IsCuspidalAutomorphicInduction TwistCriterion IsOne Twist IsCuspidalBaseChange₂ IsCuspidalTensorProduct UnitarySumMembersCuspidality ResOf Member USum SatakeFamilyBasics ParameterFamilyComparison BaseChangeAutEqConj)
+export _root_.TransferCuspidality.R (FixedBy cjb BaseChangeAutEqConj)
 end AdmissibleClasses.P.CuspidalityCriteria₃.R
 namespace AdmissibleClasses.P.CuspidalityCriteria₃
-export _root_.TransferCuspidality (tw)
 end AdmissibleClasses.P.CuspidalityCriteria₃
 namespace AdmissibleClasses.P.CuspidalityCriteria₃.R.RepCyclicMackeyCriteria
 export _root_.TransferCuspidality.R.RepCyclicMackeyCriteria (exists_form_baseChange_iff_cuspidal rank_tw member_V)
@@ -376,7 +374,6 @@ end
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.CuspidalityCriteria₃
-export _root_.TransferCuspidality (CuspidalityInputs AdjunctionInExtensions Mackey ad Aut)
 end AdmissibleClasses.P.CuspidalityCriteria₃
 namespace AdmissibleClasses.P
 section

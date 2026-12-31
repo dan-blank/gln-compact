@@ -25,16 +25,14 @@ p2m_open "GoodReductionJacobian.RelativeGroupLaw"
 variable {R : Type u} [CommRing R]
 variable {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)}
 
-p2m_export "GoodReductionJacobian.RelativeGroupLaw" "one_coe_eq_comp_one"
 end RelativeGroupLaw
 end GoodReductionJacobian
 
 namespace GoodReductionJacobian
-p2m_export "GoodReductionJacobian" "schemeHomOverComp schemeHomOverComp_coe RelativeGroupLaw"
 p2m_open "GoodReductionJacobian"
 
 namespace RelativeGroupLaw
-p2m_export "GoodReductionJacobian.RelativeGroupLaw" "nsmul nsmul_zero nsmul_succ nsmul_natural idPoint schemeNsmul pointGroup one_natural mul_one one mul_natural mk inv one_mul mul"
+p2m_export "GoodReductionJacobian.RelativeGroupLaw" "mul_one one mul_natural mk inv one_mul mul"
 p2m_open "GoodReductionJacobian.RelativeGroupLaw"
 
 variable {R : Type u} [CommRing R]
@@ -42,7 +40,6 @@ variable {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)}
 
 p2m_export "GoodReductionJacobian.RelativeGroupLaw" "groupLawUnitSection"
 
-p2m_export "GoodReductionJacobian.RelativeGroupLaw" "groupLawUnitSection_comp"
 
 open CategoryTheory.Limits
 
@@ -52,11 +49,10 @@ end RelativeGroupLaw
 end GoodReductionJacobian
 
 namespace GoodReductionJacobian
-p2m_export "GoodReductionJacobian" "schemeHomOverComp schemeHomOverComp_coe RelativeGroupLaw"
 p2m_open "GoodReductionJacobian"
 
 namespace RelativeGroupLaw
-p2m_export "GoodReductionJacobian.RelativeGroupLaw" "nsmul nsmul_zero nsmul_succ nsmul_natural idPoint schemeNsmul pointGroup one_natural mul_one one mul_natural mk inv one_mul mul"
+p2m_export "GoodReductionJacobian.RelativeGroupLaw" "mul_one one mul_natural mk inv one_mul mul"
 p2m_open "GoodReductionJacobian.RelativeGroupLaw"
 
 variable {R : Type u} [CommRing R]
@@ -71,11 +67,10 @@ section IsUnitDischarge
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NeronModelInfra
 
 namespace GoodReductionJacobian
-p2m_export "GoodReductionJacobian" "schemeHomOverComp schemeHomOverComp_coe RelativeGroupLaw"
 p2m_open "GoodReductionJacobian"
 
 namespace RelativeGroupLaw
-p2m_export "GoodReductionJacobian.RelativeGroupLaw" "nsmul nsmul_zero nsmul_succ nsmul_natural idPoint schemeNsmul pointGroup one_natural mul_one one mul_natural mk inv one_mul mul"
+p2m_export "GoodReductionJacobian.RelativeGroupLaw" "mul_one one mul_natural mk inv one_mul mul"
 p2m_open "GoodReductionJacobian.RelativeGroupLaw"
 
 variable {R : Type u} [Field R]

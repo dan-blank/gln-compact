@@ -305,9 +305,9 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Modules.pseudofunctor Surjective morphismRestrict_ι Scheme.Modules.pullback QuasiCompact Scheme Flat Scheme.Modules.pullbackCongr Scheme.Modules IsAffineHom Scheme.Modules.pullbackComp Scheme.Modules.IsInvertible Scheme.Modules.pullbackUnitIso Scheme.Modules.toDescentData_map_bijective_of_openCover Scheme.Modules.toDescentData_map_bijective_unit_of_flat_of_surjective"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.pseudofunctor ringCatSheaf Modules.pullback Hom mk Modules.pullbackCongr Modules Opens homOfLE_ι restrict Modules.pullbackComp Modules.IsInvertible Modules.pullbackUnitIso Modules.toDescentData_map_bijective_of_openCover Modules.toDescentData_map_bijective_unit_of_flat_of_surjective"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.pseudofunctor ringCatSheaf Modules.pullback Hom mk Modules.pullbackCongr Modules Opens homOfLE_ι restrict Modules.pullbackComp"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "pseudofunctor pushforward pullback presheaf Hom pullbackCongr restrict pullbackComp IsInvertible pullbackUnitIso toDescentData_map_bijective_of_openCover toDescentData_map_bijective_unit_of_flat_of_surjective"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "pseudofunctor pushforward pullback presheaf Hom pullbackCongr restrict pullbackComp"
 namespace HomDescentFullyFaithful
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 

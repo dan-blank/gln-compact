@@ -34,7 +34,7 @@ variable (σ : GradedModule.Presentation D)
 local notation "ιC" => GradedModule.Hom.cochainMap (GradedModule.Presentation.kerIncl σ)
 local notation "πC" => GradedModule.Hom.cochainMap σ.hom
 
-namespace GradedModule p2m_export "ProjSpaceCech.GradedModule" "monMul monMul_add_apply monMul_mem_grade Frac Frac.supp_add sec sec.mk sec_mk_eq cochain d H Hom Hom.map_monMul Hom.secMap Hom.cochainMap Hom.cochainMap_comm Hom.cochainMapKer Hom.HMap Presentation Presentation.kerIncl mk grade d_sq" end GradedModule
+namespace GradedModule p2m_export "ProjSpaceCech.GradedModule" "mk grade" end GradedModule
 p2m_open_scoped "ProjSpaceCech.GradedModule" in
 
 theorem GradedModule.piC_surjective (i : ℕ) : Function.Surjective (πC i) := by
@@ -203,7 +203,7 @@ theorem GradedModule.delta0_vanish_on_bdry (j : ℕ)
     rwa [LinearMap.comp_apply, LinearMap.zero_apply] at h0
   simp only [Submodule.coe_subtype, hh, hsq, zero_add]
 
-namespace GradedModule p2m_export "ProjSpaceCech.GradedModule" "monMul monMul_add_apply monMul_mem_grade Frac Frac.supp_add sec sec.mk sec_mk_eq cochain d H Hom Hom.map_monMul Hom.secMap Hom.cochainMap Hom.cochainMap_comm Hom.cochainMapKer Hom.HMap Presentation Presentation.kerIncl mk grade d_sq" namespace Presentation p2m_export "ProjSpaceCech.GradedModule.Presentation" "F K ker kerIncl surj mk hom" end GradedModule.Presentation
+namespace GradedModule p2m_export "ProjSpaceCech.GradedModule" "mk grade" namespace Presentation p2m_export "ProjSpaceCech.GradedModule.Presentation" "F K ker surj mk hom" end Presentation end GradedModule
 p2m_open_scoped "ProjSpaceCech.GradedModule ProjSpaceCech.GradedModule.Presentation" in
 
 theorem GradedModule.Presentation.finite_H_of_shortExact_aux [IsNoetherianRing R] (i : ℕ)
@@ -370,7 +370,7 @@ section Main
 
 variable {R : Type u} [CommRing R] {n : ℕ}
 
-namespace GradedModule p2m_export "ProjSpaceCech.GradedModule" "H subsingleton_cohomology_of_lt Presentation IsFinitelyGeneratedGradedModule Presentation.finite_H_of_shortExact Presentation.ker_isFG finite_cohomology_pi_FD" end GradedModule
+namespace GradedModule end GradedModule
 p2m_open_scoped "ProjSpaceCech.GradedModule" in
 
 theorem GradedModule.finite_cohomology_of_isFG' [IsNoetherianRing R] (D : GradedModule R n)
@@ -432,7 +432,7 @@ p2m_open "AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_OModulePresheaf_cec
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec.map_comp Scheme.Hom.appLE_map' Scheme.Hom.map_appLE Scheme.mem_basicOpen Surjective Proj.awayMap_awayToSection Proj.awayι_toSpecZero Scheme.Hom Scheme.Hom.preimage_inf Proj.basicOpenIsoAway Scheme.preimage_basicOpen Spec Spec.map Proj.basicOpenToSpec Scheme Proj.awayι Scheme.Hom.appTop Proj.mem_basicOpen Scheme.Opens.topIso_hom Scheme.Hom.comp_appTop Proj IsClosedImmersion Proj.stalkIso' Proj.basicOpenIsoSpec_inv_ι Proj.isAffineOpen_basicOpen Proj.basicOpen Proj.basicOpen_mul IsAffineOpen Scheme.Opens Scheme.Hom.app_eq_appLE Scheme.Opens.ι_appTop Proj.awayToSection Proj.basicOpenToSpec_app_top Proj.basicOpenIsoSpec_hom Scheme.basicOpen_le Proj.basicOpen_mono ProjectiveSpectrum.Proj.awayToSection_germ Scheme.ΓSpecIso_inv_naturality_assoc Scheme.ΓSpecIso ProjSpace.stdCoverPullback ProjSpace.grad0Equiv ProjSpace.π ProjSpace.X_mem_one OModulePresheaf OModulePresheaf.d_apply OModulePresheaf.unit Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.algebraOfHom"
 namespace ProjSpace
-p2m_export "AlgebraicGeometry.ProjSpace" "stdCoverPullback grad0Equiv π X_mem_one map"
+p2m_export "AlgebraicGeometry.ProjSpace" "map"
 namespace ClosedImmersionCech
 p2m_open "AlgebraicGeometry.ProjSpace AlgebraicGeometry"
 

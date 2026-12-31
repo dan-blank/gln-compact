@@ -175,7 +175,7 @@ set_option autoImplicit false
 
 open TensorProduct
 
-namespace Module p2m_export "Module" "Injective mk restrictScalars Finite.fg_top jacobson Projective projective_lifting_property" namespace Projective p2m_export "Module.Projective" "mk" end Module.Projective
+namespace Module p2m_export "Module" "Injective mk restrictScalars Finite.fg_top jacobson Projective projective_lifting_property" namespace Projective p2m_export "Module.Projective" "mk" end Projective end Module
 p2m_open_scoped "Module Module.Projective" in
 
 private lemma Module.Projective.le_jacobson_bot_of_sq_eq_bot_aux
@@ -294,9 +294,9 @@ p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Hom.map_appLE Scheme.Hom Spec Scheme Scheme.Hom.appLE_map RelPicard.baseChangeSnd Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.specMap RelPicard.LocallyOfFinitePresentation₂.stageHom Scheme.TwoAffineOpenCover.baseChangeSnd_preimage_U0 Scheme.TwoAffineOpenCover.baseChangeSnd_preimage_U1 Scheme.TwoAffineOpenCover.baseChangeSnd_preimage_inf"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Hom.map_appLE Hom mk Hom.appLE_map TwoAffineOpenCover TwoAffineOpenCover.specMap TwoAffineOpenCover.baseChangeSnd_preimage_U0 TwoAffineOpenCover.baseChangeSnd_preimage_U1 TwoAffineOpenCover.baseChangeSnd_preimage_inf"
+p2m_export "AlgebraicGeometry.Scheme" "Hom.map_appLE Hom mk Hom.appLE_map"
 namespace TwoAffineOpenCover
-p2m_export "AlgebraicGeometry.Scheme.TwoAffineOpenCover" "specMap cover cover_ρ0_apply cover_ρ1_apply pullback U1 U0 mk exists_stage_baseChangeIsos_structureSheaf baseChangeSnd_preimage_U0 baseChangeSnd_preimage_U1 baseChangeSnd_preimage_inf"
+p2m_export "AlgebraicGeometry.Scheme.TwoAffineOpenCover" "cover cover_ρ0_apply cover_ρ1_apply pullback U1 U0 mk exists_stage_baseChangeIsos_structureSheaf"
 namespace ChartQuotAppLE
 p2m_open "AlgebraicGeometry.Scheme.TwoAffineOpenCover AlgebraicGeometry.Scheme AlgebraicGeometry"
 

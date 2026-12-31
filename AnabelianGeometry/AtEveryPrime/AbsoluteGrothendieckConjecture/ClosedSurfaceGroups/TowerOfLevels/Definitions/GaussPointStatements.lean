@@ -33,7 +33,6 @@ end
 section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.W80
-export _root_.AbsoluteGrothendieck.W80 (IsometryFixesDerivationKernelAtEveryPrime)
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.W80
 

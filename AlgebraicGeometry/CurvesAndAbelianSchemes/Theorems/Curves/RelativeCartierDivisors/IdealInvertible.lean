@@ -129,7 +129,7 @@ theorem Submodule.fg_of_localizationSpan' {M : Type*} [AddCommGroup M] [Module A
     (fun g ↦ N.toLocalized' (Rₚ g) (Submonoid.powers g.1) (ϕ g))
     (fun g ↦ Module.Finite.iff_fg.mpr (H g))]
 
-namespace Module p2m_export "Module" "FaithfullyFlat.of_comap_surjective Flat Injective Free.chooseBasis Free.ChooseBasisIndex End.isUnit_iff FinitePresentation.fg_ker Finite.exists_fin' equiv Finite.equiv free_of_flat_of_isLocalRing Finite.of_localizationSpan' Finite.of_finite_tensorProduct_of_faithfullyFlat Flat.of_flat_tensorProduct FinitePresentation.of_equiv Free algebraMap_end_apply mk FaithfullyFlat Free.of_equiv Flat.of_linearEquiv Finite.iff_fg End flat_of_isLocalized_span FinitePresentation Flat.trans Flat.lTensor_preserves_injective_linearMap FinitePresentation.exists_free_localizedModule_powers FinitePresentation.fg_ker_iff Finite.of_isLocalizedModule" namespace FinitePresentation p2m_export "Module.FinitePresentation" "mk trans fg_ker of_equiv of_localizationSpan' exists_free_localizedModule_powers fg_ker_iff" end Module.FinitePresentation
+namespace Module p2m_export "Module" "FaithfullyFlat.of_comap_surjective Flat Injective Free.chooseBasis Free.ChooseBasisIndex End.isUnit_iff FinitePresentation.fg_ker Finite.exists_fin' equiv Finite.equiv free_of_flat_of_isLocalRing Finite.of_localizationSpan' Finite.of_finite_tensorProduct_of_faithfullyFlat Flat.of_flat_tensorProduct FinitePresentation.of_equiv Free algebraMap_end_apply mk FaithfullyFlat Free.of_equiv Flat.of_linearEquiv Finite.iff_fg End flat_of_isLocalized_span FinitePresentation Flat.trans Flat.lTensor_preserves_injective_linearMap FinitePresentation.exists_free_localizedModule_powers FinitePresentation.fg_ker_iff Finite.of_isLocalizedModule" namespace FinitePresentation p2m_export "Module.FinitePresentation" "mk trans fg_ker of_equiv of_localizationSpan' exists_free_localizedModule_powers fg_ker_iff" end FinitePresentation end Module
 p2m_open_scoped "Module Module.FinitePresentation" in
 
 theorem Module.FinitePresentation.of_localizationSpan_of_isLocalizedModule
@@ -646,7 +646,7 @@ p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Surjective Scheme.Hom.le_ker_comp SmoothOfRelativeDimension Scheme.Hom IsFinite Scheme Smooth Scheme.ker_eq_top_of_isEmpty Scheme.IdealSheafData.ker_fst_of_isClosedImmersion Scheme.IdealSheafData.ker_subschemeι Scheme.Hom.one_le_finrank_map Flat IsSeparated smoothOfRelativeDimension_isStableUnderBaseChange Scheme.Hom.ker Scheme.Hom.one_le_finrank_iff_surjective Scheme.IdealSheafData graphOver graphOver_fst graphOver_snd graphOver_snd_assoc RelEffCartierDiv mapOnProdOver mapOnProdOver_fst mapOnProdOver_snd isPullback_mapOnProdOver Scheme.IdealSheafData.isInvertible_top Scheme.Hom.isInvertible_ker_of_comp_eq_id RelEffCartierDiv.exists_I_eq_ker_graphOver_mul Scheme.IdealSheafData.isInvertible_of_isInvertible_comap"
 namespace RelEffCartierDiv
-p2m_export "AlgebraicGeometry.RelEffCartierDiv" "pullbackAlong I flat isFinite finrank_eq locallyOfFinitePresentation exists_I_eq_ker_graphOver_mul"
+p2m_export "AlgebraicGeometry.RelEffCartierDiv" "pullbackAlong I flat isFinite finrank_eq locallyOfFinitePresentation"
 namespace CartierInduction
 p2m_open "AlgebraicGeometry.RelEffCartierDiv AlgebraicGeometry"
 

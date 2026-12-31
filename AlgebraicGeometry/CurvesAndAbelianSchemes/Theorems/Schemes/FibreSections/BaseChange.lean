@@ -12,9 +12,9 @@ p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec.map_comp Scheme.Modules.Hom.app_smul Scheme.Modules.pullback Scheme.Hom Scheme.Hom.appLE_comp_appLE Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Scheme.Hom.image_top_eq_opensRange Spec Spec.map Scheme Scheme.Modules.Hom.id_app Scheme.Modules.restrictFunctorIsoPullback Scheme.Hom.appLE_appIso_inv_assoc Scheme.Hom.opensRange_of_isIso Scheme.Modules.pullbackCongr Scheme.Modules Scheme.Modules.map_smul Scheme.Modules.pullbackComp Scheme.ΓSpecIso Scheme.Modules.geomFibreH0Finrank"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.Hom.app_smul Modules.pullback Hom.id_app Hom Hom.appLE_comp_appLE Γ Modules.Hom.comp_app Modules.Hom Hom.image_top_eq_opensRange Modules.Hom.id_app Modules.restrictFunctorIsoPullback Hom.appLE_appIso_inv_assoc Hom.opensRange_of_isIso Hom.comp_app Modules.pullbackCongr Modules Opens Modules.map_smul restrict Modules.pullbackComp ΓSpecIso Modules.geomFibreH0Finrank"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.Hom.app_smul Modules.pullback Hom.id_app Hom Hom.appLE_comp_appLE Γ Modules.Hom.comp_app Modules.Hom Hom.image_top_eq_opensRange Modules.Hom.id_app Modules.restrictFunctorIsoPullback Hom.appLE_appIso_inv_assoc Hom.opensRange_of_isIso Hom.comp_app Modules.pullbackCongr Modules Opens Modules.map_smul restrict Modules.pullbackComp ΓSpecIso"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "hom_ext Hom.app_smul pullback presheaf Hom.comp_app Hom Hom.id_app restrictFunctorIsoPullback pullbackCongr restrict map_smul pullbackComp geomFibreH0Finrank"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "hom_ext Hom.app_smul pullback presheaf Hom.comp_app Hom Hom.id_app restrictFunctorIsoPullback pullbackCongr restrict map_smul pullbackComp"
 namespace H0CartesianAux
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 

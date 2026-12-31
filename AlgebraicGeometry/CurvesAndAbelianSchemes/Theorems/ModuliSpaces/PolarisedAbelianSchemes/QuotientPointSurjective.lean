@@ -15,7 +15,7 @@ open CategoryTheory Opposite TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.IdealSheafData.ideal_bot LocallyRingedSpace Surjective Scheme.ker_of_isAffine Scheme.Hom Scheme.forgetToLocallyRingedSpace Spec Spec.map Scheme.ΓSpecIso_inv_naturality Scheme SheafedSpace.epi_of_base_surjective_of_stalk_mono PresheafedSpace Scheme.Hom.app_injective IsSchemeTheoreticallyDominant LocallyRingedSpace.forgetToSheafedSpace PresheafedSpace.congr_app SheafedSpace.forgetToPresheafedSpace SheafedSpace isSchemeTheoreticallyDominant_iff Scheme.IdealSheafData.ofIdealTop_ideal Scheme.IdealSheafData Scheme.ΓSpecIso"
+p2m_export "AlgebraicGeometry" "Scheme.IdealSheafData.ideal_bot LocallyRingedSpace Surjective Scheme.ker_of_isAffine Scheme.Hom Scheme.forgetToLocallyRingedSpace Spec Spec.map Scheme.ΓSpecIso_inv_naturality Scheme PresheafedSpace Scheme.Hom.app_injective IsSchemeTheoreticallyDominant LocallyRingedSpace.forgetToSheafedSpace PresheafedSpace.congr_app SheafedSpace.forgetToPresheafedSpace SheafedSpace isSchemeTheoreticallyDominant_iff Scheme.IdealSheafData.ofIdealTop_ideal Scheme.IdealSheafData Scheme.ΓSpecIso"
 p2m_open "AlgebraicGeometry"
 
 namespace PresheafedSpace p2m_export "AlgebraicGeometry.PresheafedSpace" "Hom ext Γ congr_app" end PresheafedSpace

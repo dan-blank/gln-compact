@@ -6,7 +6,7 @@ import Functoriality.SmallRank.AutomorphicForms.SystemsOfForms.ExactTensorProduc
 import Functoriality.SmallRank.AutomorphicForms.SystemsOfForms.ExactCyclicLifts
 import Functoriality.SmallRank.Assembly.SolubleTransfers.ExactLifts
 namespace AdmissibleClasses.P.SO.N
-export _root_.SolubleTowers.N (wS IsExactBaseChange₂ IsExactInduction TPx)
+export _root_.SolubleTowers.N (wS IsExactBaseChange₂ IsExactInduction)
 end AdmissibleClasses.P.SO.N
 namespace AdmissibleClasses.P
 section
@@ -55,7 +55,6 @@ end
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.SO.N
-export _root_.SolubleTowers.N (wS)
 end AdmissibleClasses.P.SO.N
 namespace AdmissibleClasses.P
 section
@@ -79,7 +78,6 @@ end
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.SO
-export _root_.SolubleTowers (ArtinReciprocityForCharacters HasFiniteLevel₅ Sol)
 end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P.SO.InducedRealizationSpan
 export _root_.SolubleTowers.InducedMonomialMatrices (ind_mat cg normal_conj extendChar_of_mem sol_of term)
@@ -142,7 +140,7 @@ end
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.SO
-export _root_.SolubleTowers (ArtinReciprocityForCharacters FiniteOrderCharactersWithComponents)
+export _root_.SolubleTowers (FiniteOrderCharactersWithComponents)
 end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P.SO.N
 export _root_.SolubleTowers.N (LocalExtensionGlobalisation)
@@ -217,7 +215,7 @@ end
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.SO.N
-export _root_.SolubleTowers.N (SpanningFamilyReciprocity wS cS)
+export _root_.SolubleTowers.N (SpanningFamilyReciprocity cS)
 end AdmissibleClasses.P.SO.N
 namespace AdmissibleClasses.P
 section
@@ -285,10 +283,8 @@ end
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.SO
-export _root_.SolubleTowers (ArtinReciprocityForCharacters FiniteOrderCharactersWithComponents)
 end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P.SO.N
-export _root_.SolubleTowers.N (LocalExtensionGlobalisation SpanningFamilyReciprocity)
 end AdmissibleClasses.P.SO.N
 namespace AdmissibleClasses.P
 section
@@ -300,7 +296,7 @@ end SO.N
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.SO.N
-export _root_.SolubleTowers.N (SpanningFamilyReciprocity IsExactBaseChange₂ CharacterSystemRestriction)
+export _root_.SolubleTowers.N (CharacterSystemRestriction)
 end AdmissibleClasses.P.SO.N
 namespace AdmissibleClasses.P.SO.N.TensorLocalParameters
 export _root_.SolubleTowers.N.ExactTensorProducts (rf rt weilSystem_eq_localChar_of_isMaximal weilSystem_eq_zero_of_not_isMaximal)
@@ -412,11 +408,7 @@ end
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.SO.N
-export _root_.SolubleTowers.N (SpanningFamilyReciprocity)
 end AdmissibleClasses.P.SO.N
-namespace AdmissibleClasses.P.SO.N.TensorLocalParameters
-export _root_.SolubleTowers.N.ExactTensorProducts (weilSystem_eq_localChar_of_isMaximal weilSystem_eq_zero_of_not_isMaximal)
-end AdmissibleClasses.P.SO.N.TensorLocalParameters
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
@@ -448,23 +440,16 @@ end
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.SO.N
-export _root_.SolubleTowers.N (SpanningFamilyReciprocity WsA IsExactBaseChange₂)
+export _root_.SolubleTowers.N (WsA)
 end AdmissibleClasses.P.SO.N
 namespace AdmissibleClasses.P.SO
-export _root_.SolubleTowers (PrimeCyclicTowerLe)
 end AdmissibleClasses.P.SO
-namespace AdmissibleClasses.P.SO.SystemTensorProducts
-export _root_.SolubleTowers.At (exists_unitary_weakBaseChange)
-end AdmissibleClasses.P.SO.SystemTensorProducts
 namespace AdmissibleClasses.P.SO.Md
 export _root_.SolubleTowers.InductionAlongTowers (hasAutomorphicInduction_of_unitary)
 end AdmissibleClasses.P.SO.Md
 namespace AdmissibleClasses.P.SO.N.TensorLocalParameters
 export _root_.SolubleTowers.N.ExactTensorProducts (characterSystem_eq_induced_of_twist_eq)
 end AdmissibleClasses.P.SO.N.TensorLocalParameters
-namespace AdmissibleClasses.P.SO.TwN
-export _root_.SolubleTowers.PrimeCyclicTowerLe (step)
-end AdmissibleClasses.P.SO.TwN
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
@@ -499,8 +484,8 @@ end
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.SO.M
-export _root_.SolubleTowers.M (I Z ws)
+export _root_.SolubleTowers.M (Z ws)
 end AdmissibleClasses.P.SO.M
 namespace AdmissibleClasses.P.SO
-export _root_.SolubleTowers (art xH)
+export _root_.SolubleTowers (xH)
 end AdmissibleClasses.P.SO

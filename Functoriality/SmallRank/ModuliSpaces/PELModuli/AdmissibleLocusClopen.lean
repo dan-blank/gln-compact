@@ -85,7 +85,7 @@ theorem markingSpecializationInvariant_holds₃ : MarkingSpecializationInvariant
 end SG.Adm
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS bcEx_holds bcHom_holds spm)
+export _root_.UnitaryShimuraModels (bcEx_holds bcHom_holds)
 theorem admissible_locus_clopen : AdmClopen := admissible_clopen_of_marking₂ Adm.markingWellDefined_holds₃ Adm.markingSpecializationInvariant_holds₃
 end SG
 

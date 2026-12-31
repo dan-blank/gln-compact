@@ -104,11 +104,11 @@ end PresBC
 end AlgebraicGeometry.Scheme.Modules
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.Hom.congr_app Scheme.Modules.pullback Scheme.Hom Proj.awayToSection_comp_appLE Spec Spec.map Scheme Proj Scheme.Hom.comp_app Scheme.Modules.pullbackPushforwardAdjunction Proj.basicOpen Scheme.Modules Scheme.Hom.comp_preimage Proj.awayToSection Scheme.Hom.appLE ProjSpace.π ProjSpace.X_mem_one ProjSpace.ratio ProjSpace.mvMapGraded ProjSpace.mvMapGraded_X ProjSpace.irrelevant_le_map_mvMapGraded ProjSpace.map ProjSpace.isPullback_map ProjSpace.map_preimage_basicOpen_X"
+p2m_export "AlgebraicGeometry" "Scheme.Hom.congr_app Scheme.Modules.pullback Scheme.Hom Proj.awayToSection_comp_appLE Spec Spec.map Scheme Proj Scheme.Hom.comp_app Scheme.Modules.pullbackPushforwardAdjunction Proj.basicOpen Scheme.Modules Scheme.Hom.comp_preimage Proj.awayToSection Scheme.Hom.appLE"
 namespace Scheme
 p2m_export "AlgebraicGeometry.Scheme" "Hom.congr_app Modules.Hom.app_smul Modules.pullback Hom mk Γ Modules.Hom Hom.comp_app basicOpen Modules.pullbackPushforwardAdjunction Modules Opens Hom.comp_preimage Modules.map_smul Hom.appLE"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "Hom.app_smul pullback presheaf Hom.comp_app Hom mapPresheaf_app pullbackPushforwardAdjunction map_smul ProjPresentation bijective_smul_unit_app_of_bijective_smul"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "Hom.app_smul pullback presheaf Hom.comp_app Hom mapPresheaf_app pullbackPushforwardAdjunction map_smul"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 namespace PresBC

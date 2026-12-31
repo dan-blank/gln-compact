@@ -24,7 +24,7 @@ section HMapBijective
 
 variable {R : Type u} [CommRing R] {n : ℕ} {D₁ D₂ : GradedModule R n}
 
-namespace GradedModule p2m_export "ProjSpaceCech.GradedModule" "cochain d Hom Hom.cochainMap Hom.cochainMap_comm Hom.cochainMapKer Hom.HMap mk" end GradedModule
+namespace GradedModule p2m_export "ProjSpaceCech.GradedModule" "mk" end GradedModule
 p2m_open_scoped "ProjSpaceCech.GradedModule" in
 
 theorem GradedModule.bijective_cohomologyMap_of_bijective_cochainMap (φ : GradedModule.Hom D₁ D₂)

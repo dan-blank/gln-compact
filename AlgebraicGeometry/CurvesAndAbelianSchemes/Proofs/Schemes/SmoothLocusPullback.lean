@@ -9,7 +9,7 @@ p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_
 universe u
 
 namespace Module
-p2m_export "Module" "reflection FaithfullyFlat.lTensor_reflects_triviality Flat support equiv free_of_flat_of_isLocalRing Flat.of_flat_tensorProduct Free mk FaithfullyFlat Free.of_equiv support_subset_of_injective Flat.of_linearEquiv freeLocus FaithfullyFlat.of_flat_of_isLocalHom restrictScalars FinitePresentation mem_freeLocus_iff_tensor freeLocus_congr notMem_support_iff"
+p2m_export "Module" "FaithfullyFlat.lTensor_reflects_triviality Flat support equiv free_of_flat_of_isLocalRing Flat.of_flat_tensorProduct Free mk FaithfullyFlat Free.of_equiv support_subset_of_injective Flat.of_linearEquiv freeLocus FaithfullyFlat.of_flat_of_isLocalHom restrictScalars FinitePresentation mem_freeLocus_iff_tensor freeLocus_congr notMem_support_iff"
 p2m_open "Module"
 
 variable {S S' : Type*} [CommRing S] [CommRing S'] [Algebra S S']
@@ -73,7 +73,7 @@ theorem comap_mem_freeLocus_of_mem_freeLocus_baseChange [Module.Flat S S']
 end Module
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.Hom.resLE_comp_ι Scheme.Hom.preimage_smoothLocus_eq Surjective Scheme.Hom.isPullback_resLE formallySmooth_stalkMap_iff isPushout_appTop_of_isPullback Scheme.Hom IsAffine Spec Scheme.Hom.stalkMap_comp Spec.map Scheme Smooth IsOpenImmersion Scheme.Hom.comp_base Flat isAffineOpen_top IsAffineOpen.comap_primeIdealOf_appLE Scheme.Hom.mem_smoothLocus Scheme.Opens.ι IsAffineOpen Scheme.Opens Scheme.Hom.app_eq_appLE LocallyOfFinitePresentation Scheme.Hom.comp_preimage Scheme.arrowStalkMapSpecIso geometrically Scheme.Hom.smoothLocus_le_preimage_of_isPullback"
+p2m_export "AlgebraicGeometry" "Scheme.Hom.resLE_comp_ι Scheme.Hom.preimage_smoothLocus_eq Surjective Scheme.Hom.isPullback_resLE formallySmooth_stalkMap_iff isPushout_appTop_of_isPullback Scheme.Hom IsAffine Spec Scheme.Hom.stalkMap_comp Spec.map Scheme Smooth IsOpenImmersion Scheme.Hom.comp_base Flat isAffineOpen_top IsAffineOpen.comap_primeIdealOf_appLE Scheme.Hom.mem_smoothLocus Scheme.Opens.ι IsAffineOpen Scheme.Opens Scheme.Hom.app_eq_appLE LocallyOfFinitePresentation Scheme.Hom.comp_preimage Scheme.Hom.smoothLocus_le_preimage_of_isPullback"
 namespace SmoothLocusBC
 p2m_open "AlgebraicGeometry"
 
@@ -188,14 +188,14 @@ theorem isSmoothAt_comap_of_isSmoothAt_baseChange
 end AlgebraicGeometry.SmoothLocusBC
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.Hom.resLE_comp_ι Scheme.Hom.preimage_smoothLocus_eq Surjective Scheme.Hom.isPullback_resLE formallySmooth_stalkMap_iff isPushout_appTop_of_isPullback Scheme.Hom IsAffine Spec Scheme.Hom.stalkMap_comp Spec.map Scheme Smooth IsOpenImmersion Scheme.Hom.comp_base Flat isAffineOpen_top IsAffineOpen.comap_primeIdealOf_appLE Scheme.Hom.mem_smoothLocus Scheme.Opens.ι IsAffineOpen Scheme.Opens Scheme.Hom.app_eq_appLE LocallyOfFinitePresentation Scheme.Hom.comp_preimage Scheme.arrowStalkMapSpecIso geometrically Scheme.Hom.smoothLocus_le_preimage_of_isPullback"
+p2m_export "AlgebraicGeometry" "Scheme.Hom.resLE_comp_ι Scheme.Hom.preimage_smoothLocus_eq Surjective Scheme.Hom.isPullback_resLE formallySmooth_stalkMap_iff isPushout_appTop_of_isPullback Scheme.Hom IsAffine Spec Scheme.Hom.stalkMap_comp Spec.map Scheme Smooth IsOpenImmersion Scheme.Hom.comp_base Flat isAffineOpen_top IsAffineOpen.comap_primeIdealOf_appLE Scheme.Hom.mem_smoothLocus Scheme.Opens.ι IsAffineOpen Scheme.Opens Scheme.Hom.app_eq_appLE LocallyOfFinitePresentation Scheme.Hom.comp_preimage Scheme.Hom.smoothLocus_le_preimage_of_isPullback"
 namespace SmoothLocusBC
 p2m_open "AlgebraicGeometry"
 
 end AlgebraicGeometry.SmoothLocusBC
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.Hom.resLE_comp_ι Scheme.Hom.preimage_smoothLocus_eq Surjective Scheme.Hom.isPullback_resLE formallySmooth_stalkMap_iff isPushout_appTop_of_isPullback Scheme.Hom IsAffine Spec Scheme.Hom.stalkMap_comp Spec.map Scheme Smooth IsOpenImmersion Scheme.Hom.comp_base Flat isAffineOpen_top IsAffineOpen.comap_primeIdealOf_appLE Scheme.Hom.mem_smoothLocus Scheme.Opens.ι IsAffineOpen Scheme.Opens Scheme.Hom.app_eq_appLE LocallyOfFinitePresentation Scheme.Hom.comp_preimage Scheme.arrowStalkMapSpecIso geometrically Scheme.Hom.smoothLocus_le_preimage_of_isPullback"
+p2m_export "AlgebraicGeometry" "Scheme.Hom.resLE_comp_ι Scheme.Hom.preimage_smoothLocus_eq Surjective Scheme.Hom.isPullback_resLE formallySmooth_stalkMap_iff isPushout_appTop_of_isPullback Scheme.Hom IsAffine Spec Scheme.Hom.stalkMap_comp Spec.map Scheme Smooth IsOpenImmersion Scheme.Hom.comp_base Flat isAffineOpen_top IsAffineOpen.comap_primeIdealOf_appLE Scheme.Hom.mem_smoothLocus Scheme.Opens.ι IsAffineOpen Scheme.Opens Scheme.Hom.app_eq_appLE LocallyOfFinitePresentation Scheme.Hom.comp_preimage Scheme.Hom.smoothLocus_le_preimage_of_isPullback"
 namespace SmoothLocusBC
 p2m_open "AlgebraicGeometry"
 

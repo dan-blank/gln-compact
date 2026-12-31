@@ -23,11 +23,6 @@ export _root_.UnitaryShimuraModels.PointsWithModels (proper_of)
 open AbS
 open CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 
-section ow
-variable {k : Fld} [NumberField k] (w : HeightOneSpectrum (𝓞 k))
-end ow
-
-
 variable {c : TwistedCommonSetting} {T : TwistedShimuraCohomology.Tower c.C c.I} (L : ShimuraTowerIdentification c T)
 def IsPointCompatibleIso {s₀ : 𝓞 c.k →+* c.k} {i : Lev c.D} (S : Sh i s₀) (e : T.S (c.b.K i) ≅ S.X) : Prop :=
   e.hom ≫ S.f = T.f _ ∧ ∀ p u, IsImageAtLevel₂ i p u → (T.pt (c.b.K i) (L.cls p)).1 ≫ e.hom ≫ S.c = S.pt (algebraMap c.k Qb) u
@@ -104,7 +99,7 @@ noncomputable section
 namespace TwistedShimuraGeometry.Bd
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Bd
-export _root_.UnitaryShimuraModels.Bd (E_tend Eid adjoint_smul mul_cen integerToAdele trA_smul v_mem_pow val_zero)
+export _root_.UnitaryShimuraModels.Bd (E_tend Eid mul_cen integerToAdele trA_smul v_mem_pow val_zero)
 variable {k E₀ : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
   [StarModule k B] [FiniteDimensional k B] {C : AdelicConjHermitianUnit k B} {φ₀ : Qb →+* ℂ} {D : Dat k}
   (b : Br (B := B) D C E₀ φ₀)
@@ -643,7 +638,7 @@ noncomputable section
 namespace TwistedShimuraGeometry.Bd
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Bd
-export _root_.UnitaryShimuraModels.Bd (AdelicScalarRetraction Lr_cont Lr_t c_nat isClosed_finR nat_inv_mul nat_tend nsmul_cancel similitude_mul_eq_one_of_inverse sim_inv smul_one_t uN)
+export _root_.UnitaryShimuraModels.Bd (AdelicScalarRetraction Lr_cont Lr_t c_nat isClosed_finR nat_inv_mul sim_inv smul_one_t uN)
 variable {k E₀ : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
   [StarModule k B] [FiniteDimensional k B] {C : AdelicConjHermitianUnit k B} {φ₀ : Qb →+* ℂ} {D : Dat k}
   (b : Br (B := B) D C E₀ φ₀)
@@ -807,7 +802,7 @@ noncomputable section
 namespace TwistedShimuraGeometry.Bd
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Bd
-export _root_.UnitaryShimuraModels.Bd (E_tend Eid Eid_eq Eid_sq Ind mul_cen integerToAdele one_sub_Ind pr_Ind_smul)
+export _root_.UnitaryShimuraModels.Bd (Eid_eq Eid_sq Ind one_sub_Ind pr_Ind_smul)
 variable {k E₀ : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
   [StarModule k B] [FiniteDimensional k B] {C : AdelicConjHermitianUnit k B} {φ₀ : Qb →+* ℂ} {D : Dat k}
   (b : Br (B := B) D C E₀ φ₀)
@@ -1161,7 +1156,7 @@ noncomputable section
 namespace TwistedShimuraGeometry.TwistedShimuraModel
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.PointsWithModels
-export _root_.UnitaryShimuraModels.PointsWithModels (localRingAlgebra₂ dis_ne_zero fe_bcMap_of_finite_etale over_ex charZero_ow localRing_dvr auxiliary_finiteness localRing_frac ok_of_good₂ localRing_unit proper_of toLocalRing_injective slope_r toK_comp_eq_algebraMap)
+export _root_.UnitaryShimuraModels.PointsWithModels (localRingAlgebra₂ dis_ne_zero fe_bcMap_of_finite_etale over_ex charZero_ow auxiliary_finiteness localRing_frac ok_of_good₂ localRing_unit slope_r)
 open AbS
 open CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 variable {c : TwistedCommonSetting} {w : Pl c.k} {l : Loc c.D w} {i : Lev c.D} (hi : l.Good i) (S : Sh i (sW w))
@@ -1228,8 +1223,8 @@ end TwistedShimuraGeometry.TwistedShimuraModel
 
 namespace TwistedShimuraGeometry
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS FlatClosureGenericFibre HeckeCorrespondenceExists₂ ExistsLocalSetting ModelUniquenessDescent Entry Glue HeckeMap IgusaCalculus IgusaOfEqualReduction IsProj Lev LieConditionConnectedLine LieScalEx LiftEx LiftUniq Loc LocAlg LevelStructureCalculus NaiveModuliObject₂ ModuliObjectBaseChange RedCalc RelCalc Sh ShEx)
-export _root_.UnitaryShimuraModels (ShProj ShSmooth Sp SpecialPointIsReduction TowerPointCalculus SpecialisationMapProperties sW spm tp)
+export _root_.UnitaryShimuraModels (FlatClosureGenericFibre HeckeCorrespondenceExists₂ ExistsLocalSetting ModelUniquenessDescent Entry Glue HeckeMap IgusaCalculus IgusaOfEqualReduction LieConditionConnectedLine LieScalEx LiftEx LiftUniq LocAlg LevelStructureCalculus ModuliObjectBaseChange RedCalc RelCalc ShEx)
+export _root_.UnitaryShimuraModels (ShProj ShSmooth SpecialPointIsReduction TowerPointCalculus SpecialisationMapProperties tp)
 open _root_.HilbertGaloisRepresentation.TwistedShimuraGeometry.TwistedShimuraModel
 open _root_.UnitaryShimuraModels.PointsWithModels hiding Cx IsTowerModelIso conj_iso corr nonempty_of_existsLocalSetting gen_ex exists_heckeMap_eq_transition₂ iso_ex mem_K proj pure sh_k smK
 open AbS CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup

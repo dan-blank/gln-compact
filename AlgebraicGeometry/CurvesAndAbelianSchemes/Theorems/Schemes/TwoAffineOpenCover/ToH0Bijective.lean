@@ -14,9 +14,9 @@ universe u
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec Scheme Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.algebraOfHom"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Γ Opens Cover TwoAffineOpenCover TwoAffineOpenCover.algebraOfHom"
+p2m_export "AlgebraicGeometry.Scheme" "Γ Opens Cover"
 namespace TwoAffineOpenCover
-p2m_export "AlgebraicGeometry.Scheme.TwoAffineOpenCover" "algebraOfHom cover structureSheafSections toH0 toH0_apply_coe U1 U0 sup_eq_top"
+p2m_export "AlgebraicGeometry.Scheme.TwoAffineOpenCover" "cover structureSheafSections toH0 toH0_apply_coe U1 U0 sup_eq_top"
 p2m_open "AlgebraicGeometry.Scheme.TwoAffineOpenCover AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace

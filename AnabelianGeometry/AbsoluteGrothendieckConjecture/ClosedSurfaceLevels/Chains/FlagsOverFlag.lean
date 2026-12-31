@@ -5,10 +5,8 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceLevels.Chai
 namespace AbsoluteGrothendieck.ClosedGroupLevels.Ch
 export _root_.AbsoluteGrothendieck.LevelTreeComparison.Ch (IsAlternatingMatching isMaximalWalk alternatingWalk_closed_under_step residualConj_equivalence exists_alternatingWalk alternatingWalk_not_rel_of_lt conjugateUnderResidual residualConj_conj alternatingWalk_unique)
 end AbsoluteGrothendieck.ClosedGroupLevels.Ch
-namespace AbsoluteGrothendieck.ClosedGroupLevels.Ch.LocalFlagConditions
-end AbsoluteGrothendieck.ClosedGroupLevels.Ch.LocalFlagConditions
 namespace AbsoluteGrothendieck.ClosedGroupLevels.Ch.FlagsOverFlagAuxiliary
-export _root_.AbsoluteGrothendieck.LevelTreeComparison.Ch.IsAlternatingMatching (eqv fn irr mk mv per sym)
+export _root_.AbsoluteGrothendieck.LevelTreeComparison.Ch.IsAlternatingMatching (eqv fn irr mk mv sym)
 end AbsoluteGrothendieck.ClosedGroupLevels.Ch.FlagsOverFlagAuxiliary
 
 namespace AbsoluteGrothendieck.ClosedGroupLevels.Ch

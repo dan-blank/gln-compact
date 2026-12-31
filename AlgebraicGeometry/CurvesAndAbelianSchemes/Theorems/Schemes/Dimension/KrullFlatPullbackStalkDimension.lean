@@ -10,7 +10,7 @@ universe u
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Topology
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Spec.map_apply Scheme.Hom GeometricallyIrreducible IsAffineOpen.SpecMap_appLE_fromSpec LocallyOfFiniteType Spec Scheme UniversallyOpen Scheme.Hom.comp_base Flat HasRingHomProperty.appLE exists_isAffineOpen_mem_and_subset isAffineOpen_top IsAffineOpen Flat.generalizingMap HasRingHomProperty Scheme.Hom.isIrreducible_preimage geometrically Scheme.ΓSpecIso"
+p2m_export "AlgebraicGeometry" "Spec.map_apply Scheme.Hom GeometricallyIrreducible IsAffineOpen.SpecMap_appLE_fromSpec LocallyOfFiniteType Spec Scheme UniversallyOpen Scheme.Hom.comp_base Flat HasRingHomProperty.appLE exists_isAffineOpen_mem_and_subset isAffineOpen_top IsAffineOpen Flat.generalizingMap HasRingHomProperty Scheme.Hom.isIrreducible_preimage Scheme.ΓSpecIso"
 namespace GenericFibreDim
 p2m_open "AlgebraicGeometry"
 

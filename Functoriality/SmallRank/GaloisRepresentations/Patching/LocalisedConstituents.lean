@@ -11,8 +11,7 @@ open scoped Matrix Classical NumberField Pointwise
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR.BaseLevelHeckeModules
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems (Adm Fv Gd Pl Small)
-export _root_.TameTaylorWilesSystems.TaylorWilesLevels (blk)
+export _root_.TameTaylorWilesSystems (Small)
 noncomputable section
 namespace TaylorWilesLevelData₄
 open _root_.TameTaylorWilesSystems.TaylorWilesLevels.TaylorWilesLevelData₃
@@ -116,8 +115,7 @@ open scoped Matrix Classical NumberField Pointwise
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR.BaseLevelHeckeModules
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems (Adm Fv Gd Pl)
-export _root_.TameTaylorWilesSystems.TaylorWilesLevels (Vop io mat)
+export _root_.TameTaylorWilesSystems.TaylorWilesLevels (Vop)
 noncomputable section
 namespace TaylorWilesLevelData₄
 open _root_.TameTaylorWilesSystems.TaylorWilesLevels.TaylorWilesLevelData₃
@@ -262,11 +260,7 @@ open scoped Matrix Classical NumberField Pointwise
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR.BaseLevelHeckeModules
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems (HasSameResidualTraces AlgebraicForms₃)
 noncomputable section
-section
-variable {l : ℕ} [Fact l.Prime]
-end
 namespace TaylorWilesLevelData₄
 open _root_.TameTaylorWilesSystems.TaylorWilesLevels.TaylorWilesLevelData₃
 variable {c : Ctx} (d : TaylorWilesLevelData₄ c)
@@ -329,12 +323,8 @@ open scoped Matrix Classical NumberField Pointwise
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing _root_.TameTaylorWilesSystems.CommonEigenvectors
 namespace LR.BaseLevelHeckeModules
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems (AlgebraicForms₃ Pl cap)
+export _root_.TameTaylorWilesSystems (cap)
 noncomputable section
-section
-variable {a : ℕ} {F L : Fld} [NumberField L] {T : Finset (Ideal Zb)} {Γ : Type} [Group Γ]
-  {U : Subgroup Γ} (D : Fac F L T a Γ U) {ι : Type} [Fintype ι] [DecidableEq ι] {A : Type} [CommRing A]
-end
 namespace TaylorWilesLevelData₄
 open _root_.TameTaylorWilesSystems.TaylorWilesLevels.TaylorWilesLevelData₃
 variable {c : Ctx} (d : TaylorWilesLevelData₄ c)
@@ -405,7 +395,6 @@ open scoped Matrix Classical NumberField Pointwise
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing _root_.TameTaylorWilesSystems.CommonEigenvectors
 namespace LR.BaseLevelHeckeModules
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems (AlgebraicForms₃ Fv Pl)
 noncomputable section
 namespace TaylorWilesLevelData₄
 open _root_.TameTaylorWilesSystems.TaylorWilesLevels.TaylorWilesLevelData₃
@@ -487,7 +476,7 @@ open scoped Matrix Classical NumberField Pointwise
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing _root_.TameTaylorWilesSystems.CommonEigenvectors
 namespace LR.BaseLevelHeckeModules
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems.TaylorWilesLevels (mat residueMap_eq_zero_iff₅)
+export _root_.TameTaylorWilesSystems.TaylorWilesLevels (residueMap_eq_zero_iff₅)
 noncomputable section
 namespace TaylorWilesLevelData₄
 open _root_.TameTaylorWilesSystems.TaylorWilesLevels.TaylorWilesLevelData₃
@@ -608,7 +597,7 @@ open scoped Matrix Classical NumberField Pointwise
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing _root_.TameTaylorWilesSystems.CommonEigenvectors
 namespace LR.BaseLevelHeckeModules
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems.TaylorWilesLevels (mem_lev residueMap_eq_zero_iff₅)
+export _root_.TameTaylorWilesSystems.TaylorWilesLevels (mem_lev)
 noncomputable section
 namespace TaylorWilesLevelData₄
 open _root_.TameTaylorWilesSystems.TaylorWilesLevels.TaylorWilesLevelData₃
@@ -917,7 +906,7 @@ open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftin
 namespace LR.BaseLevelHeckeModules.LocalisedConstituents
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels _root_.TameTaylorWilesSystems.TaylorWilesLevels.CharacterDecomposition₂
 export _root_.TameTaylorWilesSystems (cap)
-export _root_.TameTaylorWilesSystems.TaylorWilesLevels (io mat)
+export _root_.TameTaylorWilesSystems.TaylorWilesLevels (io)
 noncomputable section
 namespace Lat
 open _root_.TameTaylorWilesSystems.TaylorWilesLevels.CharacterDecomposition₂.Lat
@@ -1144,8 +1133,7 @@ open scoped Matrix Classical NumberField TensorProduct
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR.BaseLevelHeckeModules.LocalisedConstituents
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels _root_.TameTaylorWilesSystems.TaylorWilesLevels.CharacterDecomposition₂
-export _root_.TameTaylorWilesSystems (HasSameResidualTraces Pl)
-export _root_.TameTaylorWilesSystems.TaylorWilesLevels (io lift mat trace_generic_conj)
+export _root_.TameTaylorWilesSystems (Pl)
 noncomputable section
 section dense
 variable {c : Ctx} (d : TaylorWilesLevelData₄ c)
@@ -1331,7 +1319,6 @@ open scoped Matrix Classical NumberField Pointwise
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR.BaseLevelHeckeModules
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems (rc)
 noncomputable section
 namespace TaylorWilesLevelData₄
 open _root_.TameTaylorWilesSystems.TaylorWilesLevels.TaylorWilesLevelData₃

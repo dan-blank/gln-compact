@@ -20,9 +20,9 @@ p2m_open "CategoryTheory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_OMod
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec.map_comp Scheme.Hom.map_appLE IsLocallyNoetherian Scheme.basicOpen_res IsProper LocallyOfFiniteType.isLocallyNoetherian Scheme.Hom IsAffineOpen.fromSpec_top QuasiCompact Scheme.preimage_basicOpen IsAffineOpen.SpecMap_appLE_fromSpec LocallyOfFiniteType Spec Spec.map Scheme QuasiCompact.compactSpace_of_compactSpace Scheme.isoSpec_Spec_inv IsClosedImmersion IsSeparated isAffineOpen_top IsAffineOpen IsNoetherian Scheme.Hom.appLE_map Scheme.ΓSpecIso ProjSpace.stdCoverPullback ChowDatumProj Scheme.OrderedAffineCover OModulePresheaf Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.algebraOfHom Scheme.OrderedAffineCover.fiberAffineOpen OModulePresheaf.Leray.relHPresheaf Scheme.OrderedAffineCoverOf Scheme.OrderedAffineCoverOf.moduleSections"
 namespace OModulePresheaf
-p2m_export "AlgebraicGeometry.OModulePresheaf" "d IsQuasicoherent res res_smul mk obj moduleSections Leray.relHPresheaf Hom"
+p2m_export "AlgebraicGeometry.OModulePresheaf" "d IsQuasicoherent res res_smul mk obj moduleSections Hom"
 namespace Leray
-p2m_export "AlgebraicGeometry.OModulePresheaf.Leray" "relAltC relAltCechDifferential relAltCechCoboundaries relAltH pullOpen relAltC_modΓ relAltCechDifferential_Γsmul relRes relRes_comm relResKer relHPresheaf"
+p2m_export "AlgebraicGeometry.OModulePresheaf.Leray" "relAltC relAltCechDifferential relAltCechCoboundaries pullOpen relAltC_modΓ relAltCechDifferential_Γsmul relRes relRes_comm relResKer"
 p2m_open "AlgebraicGeometry.OModulePresheaf.Leray AlgebraicGeometry.OModulePresheaf AlgebraicGeometry"
 
 attribute [local instance] MvPolynomial.gradedAlgebra

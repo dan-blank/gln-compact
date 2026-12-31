@@ -13,7 +13,7 @@ noncomputable section
 namespace TwistedShimuraGeometry.PELDatumTransport
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.PELDatumExistence
-export _root_.UnitaryShimuraModels.PELDatumExistence (Set' c_fin ex_P ex_Y ex_m ex_max idm adeleIdempotent_apply conj_adeleIdempotent indicatorElement_empty idm_mem_finR adeleIdempotent_mul idm_smul_singleAdelicAlgebra mat_dual nat_inv sgl_mem_finR adeleSingle_mul_adeleIdempotent trL_eq_card_mul_trace)
+export _root_.UnitaryShimuraModels.PELDatumExistence (ex_P ex_Y ex_m ex_max idm adeleIdempotent_apply conj_adeleIdempotent indicatorElement_empty idm_mem_finR adeleIdempotent_mul idm_smul_singleAdelicAlgebra mat_dual nat_inv sgl_mem_finR adeleSingle_mul_adeleIdempotent trL_eq_card_mul_trace)
 variable {k : Type} [Field k] [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B]
   [StarRing B] [StarModule k B] [FiniteDimensional k B]
 variable (C : AdelicConjHermitianUnit k B) {ξ : k} {N : ℕ} {χ : Ad k →+ RatModInt} (H : Set' N B ξ χ)
@@ -181,7 +181,7 @@ noncomputable section
 namespace TwistedShimuraGeometry.PELDatumTransport
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.PELDatumExistence
-export _root_.UnitaryShimuraModels.PELDatumExistence (omP_holds Set' xiP_holds ex_chi nat_mem)
+export _root_.UnitaryShimuraModels.PELDatumExistence (omP_holds xiP_holds ex_chi nat_mem)
 end TwistedShimuraGeometry.PELDatumTransport
 namespace TwistedShimuraGeometry
 open _root_.UnitaryShimuraModels
@@ -255,23 +255,6 @@ namespace TwistedShimuraCohomology.TowerCohomology
 open _root_.UnitarySimilitudeShimura
 open _root_.UnitarySimilitudeShimura.ShimuraTowerCohomology
 export _root_.UnitarySimilitudeShimura.ShimuraTowerCohomology (bcMap_comp bcMap_congr bcMap_id bcMap_snd finiteEtale_baseChangeMap smoothProjective_baseChange)
-
-section
-variable {R A : Type} [CommRing R] [CommRing A] {X Y : SmallScheme₃} {f : X ⟶ Sp R} {f' : Y ⟶ Sp R} {φ : R →+* A}
-
-
-
-
-
-
-
-
-
-end
-
-
-
-
 
 section tower
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
@@ -864,7 +847,7 @@ noncomputable section
 namespace TwistedShimuraCohomology.TowerCohomology
 open _root_.UnitarySimilitudeShimura
 open _root_.UnitarySimilitudeShimura.ShimuraTowerCohomology
-export _root_.UnitarySimilitudeShimura.ShimuraTowerCohomology (isoGen isoGen_bcMap isoGen_snd smoothProjective_baseChange)
+export _root_.UnitarySimilitudeShimura.ShimuraTowerCohomology (isoGen_bcMap isoGen_snd)
 
 
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
@@ -1150,7 +1133,6 @@ noncomputable section
 namespace TwistedShimuraCohomology.TowerCohomology
 open _root_.UnitarySimilitudeShimura
 open _root_.UnitarySimilitudeShimura.ShimuraTowerCohomology
-export _root_.UnitarySimilitudeShimura.ShimuraTowerCohomology (smoothProjective_baseChange)
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
   [StarModule k B] [FiniteDimensional k B] {N : ℕ} [NeZero N] {C : AdelicConjHermitianUnit k B} {I : Inf k B N} {T : Tower C I}
   {l : ℕ} [Fact l.Prime] {W : Coh l} {i : ℕ} {E₀ : Fld} {K : TwistedSmallLevel T} {w : Pl k} {ψ : Spl B N w}
@@ -1230,7 +1212,7 @@ noncomputable section
 namespace TwistedShimuraCohomology.TowerCohomology
 open _root_.UnitarySimilitudeShimura
 open _root_.UnitarySimilitudeShimura.ShimuraTowerCohomology
-export _root_.UnitarySimilitudeShimura.ShimuraTowerCohomology (ptJ sum_fin)
+export _root_.UnitarySimilitudeShimura.ShimuraTowerCohomology (sum_fin)
 
 
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
@@ -1501,7 +1483,7 @@ noncomputable section
 namespace TwistedShimuraCohomology.TowerCohomology
 open _root_.UnitarySimilitudeShimura
 open _root_.UnitarySimilitudeShimura.ShimuraTowerCohomology
-export _root_.UnitarySimilitudeShimura.ShimuraTowerCohomology (adj_abs adj_sum bcMap_snd exists_eq_genericFibrePoint smoothProjective_baseChange)
+export _root_.UnitarySimilitudeShimura.ShimuraTowerCohomology (adj_abs adj_sum)
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
   [StarModule k B] [FiniteDimensional k B] {N : ℕ} [NeZero N] {C : AdelicConjHermitianUnit k B} {I : Inf k B N} {T : Tower C I}
   {l : ℕ} [Fact l.Prime] {W : Coh l} {i : ℕ} {E₀ : Fld} {K : TwistedSmallLevel T} {w : Pl k} {ψ : Spl B N w}

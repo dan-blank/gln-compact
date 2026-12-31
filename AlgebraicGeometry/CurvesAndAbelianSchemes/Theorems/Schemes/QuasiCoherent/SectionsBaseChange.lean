@@ -13,9 +13,9 @@ p2m_open "CategoryTheory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Sche
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Modules.pushforward Scheme.Modules.pullback tilde.adjunction moduleSpecΓFunctor Spec Spec.map Scheme pullbackSpecIso Scheme.Modules.pullbackPushforwardAdjunction Scheme.Modules tilde Scheme.Modules.pushforwardSpecCompΓIso tilde.pullbackSpecIso tilde.pullbackSpecIso_unit"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.pushforward Modules.pullback Γ Modules.pullbackPushforwardAdjunction Modules Modules.pushforwardSpecCompΓIso"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.pushforward Modules.pullback Γ Modules.pullbackPushforwardAdjunction Modules"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "pushforward pullback fromTildeΓ pullbackPushforwardAdjunction pushforwardSpecCompΓIso"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "pushforward pullback fromTildeΓ pullbackPushforwardAdjunction"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 namespace AffineBC

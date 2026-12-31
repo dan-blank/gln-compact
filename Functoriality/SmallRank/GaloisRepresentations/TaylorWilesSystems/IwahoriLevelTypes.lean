@@ -12,7 +12,6 @@ open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR.HeckeModuleSystems
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems (HasSameResidualTraces)
 noncomputable section
 namespace Ctx
 open _root_.TameTaylorWilesSystems.TaylorWilesLevels.Ctx
@@ -56,8 +55,6 @@ open scoped Matrix Classical NumberField Pointwise
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR.HeckeModuleSystems
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems (Gd Pl)
-export _root_.TameTaylorWilesSystems.TaylorWilesLevels (io trace_generic_conj)
 noncomputable section
 namespace Ctx
 open _root_.TameTaylorWilesSystems.TaylorWilesLevels.Ctx
@@ -140,10 +137,6 @@ open _root_.TameTaylorWilesSystems.FormsBaseChangeConditions hiding span_residue
 open _root_.TameTaylorWilesSystems.ReductionIsomorphism hiding red_iso scale
 open _root_.TameTaylorWilesSystems.CommonEigenvector₂ hiding exists_common_eigenvector₃ u_ne
 open _root_.TameTaylorWilesSystems.IwahoriCharacters _root_.TameTaylorWilesSystems.IntegralUnitriangular₂ _root_.AutomorphyLifting.LR.CongruenceIsotypicEigenvalues _root_.TameTaylorWilesSystems.CgF _root_.TameTaylorWilesSystems.IntegralTwistedLevel _root_.TameTaylorWilesSystems.ReducedTraces _root_.TameTaylorWilesSystems.IntegralEigenvalues₂ _root_.AutomorphyLifting.LR.CongruenceBaseChange _root_.TameTaylorWilesSystems.HeckeOperatorCongruence _root_.AutomorphyLifting.LR.CongruenceReductionIso _root_.AutomorphyLifting.LR.CongruenceEigenvectors
-section kill
-variable {l : ℕ} [Fact l.Prime] {Γ ι X : Type}
-variable {W : X → Submodule (Ql l) (Γ → ι → Ql l)} {v : Γ → ι → kl l}
-end kill
 variable {l : ℕ} [Fact l.Prime] {E : Cf l} {F L : Fld} [NumberField L] {T : Finset (Ideal Zb)} {a : ℕ}
   {Γ : Type} [Group Γ] {U Δ : Subgroup Γ} (D : Fac F L T a Γ U) {ι : Type} [Fintype ι] [DecidableEq ι]
 theorem int_eig (hFm : TameTaylorWilesSystems.T.FormsFiniteFreeBaseChange) {τ : Γ → Matrix ι ι (OE E)} (𝒜 : Aut D Δ E τ) {Q : Finset (Pl L)}
@@ -644,7 +637,7 @@ end
 end LR.IwahoriLevelTypes
 namespace LR.HeckeModuleSystems
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems (Adm HasSameResidualTraces Fv Gd Iso Pl hk rc)
+export _root_.TameTaylorWilesSystems (Iso hk)
 open scoped Matrix Classical NumberField Pointwise
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 theorem eigHyp : EigHyp := by
@@ -785,7 +778,6 @@ open scoped Matrix Classical NumberField Pointwise
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing _root_.TameTaylorWilesSystems.CommonEigenvectors
 namespace LR.HeckeModuleSystems
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems (Adm Fv Pl hk rc)
 noncomputable section
 namespace AutomorphicTaylorWilesLevelData
 open _root_.TameTaylorWilesSystems.TaylorWilesLevels.TaylorWilesLevelData₃

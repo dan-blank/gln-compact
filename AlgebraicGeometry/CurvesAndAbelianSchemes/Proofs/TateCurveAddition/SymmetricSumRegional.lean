@@ -10,7 +10,7 @@ p2m_open "TateCurve~SymAddHyps FermatProofs.S_TateCurve_symAdd_sum_regional.Tate
 universe u_1 u_2
 
 namespace TateCurve
-p2m_export "TateCurve" "auxiliaryUnit nnnorm_auxiliaryUnit norm_auxiliaryUnit auxiliaryUnit_ne_zero auxiliaryUnit_ne_one auxiliaryUnit_injective laurent_eval_eq_zero_of_infinite_roots auxiliaryEvalRows symSumNum AddParams addDefectSum addDefectSum_eq_zero_iff addDefectSum_q_mul_left offLattice_of_norm_eq_one norm_finsetSum_mul_zpow_le_of_norm_eq_one specTail specAlpha specGamma cauchyMulInt Fz Gz Fz_natCast tent cauchyMul xCoeffFull a₄Coeff a₆Coeff tateXTerm yfun pointX pointY term b a₄ a₆ curve xDivTerm xCoeff addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice tate_series_identities_part_one tate_series_identities_part_two tate_series_identities_part_three tate_series_identities_part_four tate_series_identities_part_five tate_series_identities_part_six tate_series_identities_part_seven"
+p2m_export "TateCurve" "auxiliaryUnit nnnorm_auxiliaryUnit norm_auxiliaryUnit auxiliaryUnit_ne_zero auxiliaryUnit_ne_one auxiliaryUnit_injective laurent_eval_eq_zero_of_infinite_roots auxiliaryEvalRows symSumNum AddParams addDefectSum addDefectSum_eq_zero_iff addDefectSum_q_mul_left offLattice_of_norm_eq_one norm_finsetSum_mul_zpow_le_of_norm_eq_one specTail specAlpha specGamma cauchyMulInt Fz Gz Fz_natCast tent xCoeffFull a₄Coeff a₆Coeff pointX pointY term b curve xDivTerm xCoeff addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex tate_series_identities_part_one tate_series_identities_part_two tate_series_identities_part_three tate_series_identities_part_four tate_series_identities_part_five tate_series_identities_part_six tate_series_identities_part_seven"
 p2m_open "TateCurve~SymAddHyps"
 
 theorem expansionRegion_of_spectator : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {q' w v : K} (hq'0 : q' ≠ 0)
@@ -32,13 +32,11 @@ namespace AddParams p2m_export "TateCurve.AddParams" "swap v_ne_zero u_ne_zero o
 end TateCurve
 
 namespace TateCurve
-p2m_export "TateCurve" "auxiliaryUnit nnnorm_auxiliaryUnit norm_auxiliaryUnit auxiliaryUnit_ne_zero auxiliaryUnit_ne_one auxiliaryUnit_injective laurent_eval_eq_zero_of_infinite_roots auxiliaryEvalRows symSumNum AddParams addDefectSum addDefectSum_eq_zero_iff addDefectSum_q_mul_left offLattice_of_norm_eq_one norm_finsetSum_mul_zpow_le_of_norm_eq_one specTail specAlpha specGamma cauchyMulInt Fz Gz Fz_natCast tent cauchyMul xCoeffFull a₄Coeff a₆Coeff tateXTerm yfun pointX pointY term b a₄ a₆ curve xDivTerm xCoeff addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice tate_series_identities_part_one tate_series_identities_part_two tate_series_identities_part_three tate_series_identities_part_four tate_series_identities_part_five tate_series_identities_part_six tate_series_identities_part_seven"
 p2m_open "TateCurve~SymAddHyps"
 
 end TateCurve
 
 namespace TateCurve
-p2m_export "TateCurve" "auxiliaryUnit nnnorm_auxiliaryUnit norm_auxiliaryUnit auxiliaryUnit_ne_zero auxiliaryUnit_ne_one auxiliaryUnit_injective laurent_eval_eq_zero_of_infinite_roots auxiliaryEvalRows symSumNum AddParams addDefectSum addDefectSum_eq_zero_iff addDefectSum_q_mul_left offLattice_of_norm_eq_one norm_finsetSum_mul_zpow_le_of_norm_eq_one specTail specAlpha specGamma cauchyMulInt Fz Gz Fz_natCast tent cauchyMul xCoeffFull a₄Coeff a₆Coeff tateXTerm yfun pointX pointY term b a₄ a₆ curve xDivTerm xCoeff addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice tate_series_identities_part_one tate_series_identities_part_two tate_series_identities_part_three tate_series_identities_part_four tate_series_identities_part_five tate_series_identities_part_six tate_series_identities_part_seven"
 p2m_open "TateCurve~SymAddHyps"
 
 theorem summable_polyGeomSeq : ∀ (d : ℕ) {r : ℝ} (h0 : 0 < r) (h1 : r < 1),
@@ -69,7 +67,6 @@ theorem master_of_hasSum_qshift_envelope : ∀ {K : Type u_1} [NontriviallyNorme
 end TateCurve
 
 namespace TateCurve
-p2m_export "TateCurve" "auxiliaryUnit nnnorm_auxiliaryUnit norm_auxiliaryUnit auxiliaryUnit_ne_zero auxiliaryUnit_ne_one auxiliaryUnit_injective laurent_eval_eq_zero_of_infinite_roots auxiliaryEvalRows symSumNum AddParams addDefectSum addDefectSum_eq_zero_iff addDefectSum_q_mul_left offLattice_of_norm_eq_one norm_finsetSum_mul_zpow_le_of_norm_eq_one specTail specAlpha specGamma cauchyMulInt Fz Gz Fz_natCast tent cauchyMul xCoeffFull a₄Coeff a₆Coeff tateXTerm yfun pointX pointY term b a₄ a₆ curve xDivTerm xCoeff addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice tate_series_identities_part_one tate_series_identities_part_two tate_series_identities_part_three tate_series_identities_part_four tate_series_identities_part_five tate_series_identities_part_six tate_series_identities_part_seven"
 p2m_open "TateCurve~SymAddHyps"
 
 theorem constantBin_eq_zero : ∀ {K : Type u_1} [NontriviallyNormedField K] [CharZero K] {M : ℕ} (hM : 0 < M),
@@ -116,7 +113,6 @@ theorem addDefectSumCoeff_swap : ∀ {K : Type u_1} [NontriviallyNormedField K] 
 end TateCurve
 
 namespace TateCurve
-p2m_export "TateCurve" "auxiliaryUnit nnnorm_auxiliaryUnit norm_auxiliaryUnit auxiliaryUnit_ne_zero auxiliaryUnit_ne_one auxiliaryUnit_injective laurent_eval_eq_zero_of_infinite_roots auxiliaryEvalRows symSumNum AddParams addDefectSum addDefectSum_eq_zero_iff addDefectSum_q_mul_left offLattice_of_norm_eq_one norm_finsetSum_mul_zpow_le_of_norm_eq_one specTail specAlpha specGamma cauchyMulInt Fz Gz Fz_natCast tent cauchyMul xCoeffFull a₄Coeff a₆Coeff tateXTerm yfun pointX pointY term b a₄ a₆ curve xDivTerm xCoeff addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice tate_series_identities_part_one tate_series_identities_part_two tate_series_identities_part_three tate_series_identities_part_four tate_series_identities_part_five tate_series_identities_part_six tate_series_identities_part_seven"
 p2m_open "TateCurve~SymAddHyps"
 
 theorem groupE1_eq_sum_lines : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {u : K} [CharZero K] (hu0 : u ≠ 0) (hu1 : u ≠ 1) (v : K) (M : ℕ),
@@ -158,13 +154,11 @@ theorem groupD_cross_diffSq_distrib : ∀ {K : Type u_1} [NontriviallyNormedFiel
 end TateCurve
 
 namespace TateCurve
-p2m_export "TateCurve" "auxiliaryUnit nnnorm_auxiliaryUnit norm_auxiliaryUnit auxiliaryUnit_ne_zero auxiliaryUnit_ne_one auxiliaryUnit_injective laurent_eval_eq_zero_of_infinite_roots auxiliaryEvalRows symSumNum AddParams addDefectSum addDefectSum_eq_zero_iff addDefectSum_q_mul_left offLattice_of_norm_eq_one norm_finsetSum_mul_zpow_le_of_norm_eq_one specTail specAlpha specGamma cauchyMulInt Fz Gz Fz_natCast tent cauchyMul xCoeffFull a₄Coeff a₆Coeff tateXTerm yfun pointX pointY term b a₄ a₆ curve xDivTerm xCoeff addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice tate_series_identities_part_one tate_series_identities_part_two tate_series_identities_part_three tate_series_identities_part_four tate_series_identities_part_five tate_series_identities_part_six tate_series_identities_part_seven"
 p2m_open "TateCurve~SymAddHyps"
 
 end TateCurve
 
 namespace TateCurve
-p2m_export "TateCurve" "auxiliaryUnit nnnorm_auxiliaryUnit norm_auxiliaryUnit auxiliaryUnit_ne_zero auxiliaryUnit_ne_one auxiliaryUnit_injective laurent_eval_eq_zero_of_infinite_roots auxiliaryEvalRows symSumNum AddParams addDefectSum addDefectSum_eq_zero_iff addDefectSum_q_mul_left offLattice_of_norm_eq_one norm_finsetSum_mul_zpow_le_of_norm_eq_one specTail specAlpha specGamma cauchyMulInt Fz Gz Fz_natCast tent cauchyMul xCoeffFull a₄Coeff a₆Coeff tateXTerm yfun pointX pointY term b a₄ a₆ curve xDivTerm xCoeff addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice tate_series_identities_part_one tate_series_identities_part_two tate_series_identities_part_three tate_series_identities_part_four tate_series_identities_part_five tate_series_identities_part_six tate_series_identities_part_seven"
 p2m_open "TateCurve~SymAddHyps"
 
 theorem groupC_eq_sum_lines : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] (u v : K) (M : ℕ),
@@ -197,7 +191,6 @@ set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
 namespace TateCurve
-p2m_export "TateCurve" "auxiliaryUnit nnnorm_auxiliaryUnit norm_auxiliaryUnit auxiliaryUnit_ne_zero auxiliaryUnit_ne_one auxiliaryUnit_injective laurent_eval_eq_zero_of_infinite_roots auxiliaryEvalRows symSumNum AddParams addDefectSum addDefectSum_eq_zero_iff addDefectSum_q_mul_left offLattice_of_norm_eq_one norm_finsetSum_mul_zpow_le_of_norm_eq_one specTail specAlpha specGamma cauchyMulInt Fz Gz Fz_natCast tent cauchyMul xCoeffFull a₄Coeff a₆Coeff tateXTerm yfun pointX pointY term b a₄ a₆ curve xDivTerm xCoeff addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice tate_series_identities_part_one tate_series_identities_part_two tate_series_identities_part_three tate_series_identities_part_four tate_series_identities_part_five tate_series_identities_part_six tate_series_identities_part_seven"
 p2m_open "TateCurve~SymAddHyps"
 
 open FLT.DivisorConvolution
@@ -456,7 +449,6 @@ set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
 namespace TateCurve
-p2m_export "TateCurve" "auxiliaryUnit nnnorm_auxiliaryUnit norm_auxiliaryUnit auxiliaryUnit_ne_zero auxiliaryUnit_ne_one auxiliaryUnit_injective laurent_eval_eq_zero_of_infinite_roots auxiliaryEvalRows symSumNum AddParams addDefectSum addDefectSum_eq_zero_iff addDefectSum_q_mul_left offLattice_of_norm_eq_one norm_finsetSum_mul_zpow_le_of_norm_eq_one specTail specAlpha specGamma cauchyMulInt Fz Gz Fz_natCast tent cauchyMul xCoeffFull a₄Coeff a₆Coeff tateXTerm yfun pointX pointY term b a₄ a₆ curve xDivTerm xCoeff addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice tate_series_identities_part_one tate_series_identities_part_two tate_series_identities_part_three tate_series_identities_part_four tate_series_identities_part_five tate_series_identities_part_six tate_series_identities_part_seven"
 p2m_open "TateCurve~SymAddHyps"
 
 open FLT.DivisorConvolution
@@ -934,7 +926,6 @@ set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
 namespace TateCurve
-p2m_export "TateCurve" "auxiliaryUnit nnnorm_auxiliaryUnit norm_auxiliaryUnit auxiliaryUnit_ne_zero auxiliaryUnit_ne_one auxiliaryUnit_injective laurent_eval_eq_zero_of_infinite_roots auxiliaryEvalRows symSumNum AddParams addDefectSum addDefectSum_eq_zero_iff addDefectSum_q_mul_left offLattice_of_norm_eq_one norm_finsetSum_mul_zpow_le_of_norm_eq_one specTail specAlpha specGamma cauchyMulInt Fz Gz Fz_natCast tent cauchyMul xCoeffFull a₄Coeff a₆Coeff tateXTerm yfun pointX pointY term b a₄ a₆ curve xDivTerm xCoeff addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice tate_series_identities_part_one tate_series_identities_part_two tate_series_identities_part_three tate_series_identities_part_four tate_series_identities_part_five tate_series_identities_part_six tate_series_identities_part_seven"
 p2m_open "TateCurve~SymAddHyps"
 
 open FLT.DivisorConvolution
@@ -2176,7 +2167,6 @@ open scoped NNReal
 open IsUltrametricDist Filter Finset
 
 namespace TateCurve
-p2m_export "TateCurve" "auxiliaryUnit nnnorm_auxiliaryUnit norm_auxiliaryUnit auxiliaryUnit_ne_zero auxiliaryUnit_ne_one auxiliaryUnit_injective laurent_eval_eq_zero_of_infinite_roots auxiliaryEvalRows symSumNum AddParams addDefectSum addDefectSum_eq_zero_iff addDefectSum_q_mul_left offLattice_of_norm_eq_one norm_finsetSum_mul_zpow_le_of_norm_eq_one specTail specAlpha specGamma cauchyMulInt Fz Gz Fz_natCast tent cauchyMul xCoeffFull a₄Coeff a₆Coeff tateXTerm yfun pointX pointY term b a₄ a₆ curve xDivTerm xCoeff addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice tate_series_identities_part_one tate_series_identities_part_two tate_series_identities_part_three tate_series_identities_part_four tate_series_identities_part_five tate_series_identities_part_six tate_series_identities_part_seven"
 p2m_open "TateCurve~SymAddHyps"
 
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
@@ -2184,7 +2174,7 @@ variable {q u v : K}
 
 section RegionSwap
 
-namespace ExpansionRegion p2m_export "TateCurve.ExpansionRegion" "div_hi params v_hi u_hi norm_q_lt_one div_lo mul_lo mul_hi u_lo v_lo" end ExpansionRegion
+namespace ExpansionRegion p2m_export "TateCurve.ExpansionRegion" "params" end ExpansionRegion
 end RegionSwap
 
 section SpectatorPairs
@@ -2493,7 +2483,6 @@ open scoped NNReal
 open IsUltrametricDist Finset
 
 namespace TateCurve
-p2m_export "TateCurve" "auxiliaryUnit nnnorm_auxiliaryUnit norm_auxiliaryUnit auxiliaryUnit_ne_zero auxiliaryUnit_ne_one auxiliaryUnit_injective laurent_eval_eq_zero_of_infinite_roots auxiliaryEvalRows symSumNum AddParams addDefectSum addDefectSum_eq_zero_iff addDefectSum_q_mul_left offLattice_of_norm_eq_one norm_finsetSum_mul_zpow_le_of_norm_eq_one specTail specAlpha specGamma cauchyMulInt Fz Gz Fz_natCast tent cauchyMul xCoeffFull a₄Coeff a₆Coeff tateXTerm yfun pointX pointY term b a₄ a₆ curve xDivTerm xCoeff addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice tate_series_identities_part_one tate_series_identities_part_two tate_series_identities_part_three tate_series_identities_part_four tate_series_identities_part_five tate_series_identities_part_six tate_series_identities_part_seven"
 p2m_open "TateCurve~SymAddHyps"
 
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]

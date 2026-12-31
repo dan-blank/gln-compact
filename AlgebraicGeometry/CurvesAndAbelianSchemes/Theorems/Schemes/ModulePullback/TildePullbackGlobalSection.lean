@@ -9,7 +9,7 @@ universe u
 
 p2m_open "CategoryTheory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_tilde_pullbackSpecIso_hom_app_top_unit_toOpen.AlgebraicGeometry Opposite TensorProduct"
 
-namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "Scheme.Modules.pushforward tilde.adjunction moduleSpecΓFunctor Spec Spec.map Scheme pullbackSpecIso Scheme.Modules.pullbackPushforwardAdjunction tilde.functor Scheme.Modules tilde tilde.toOpen Scheme.Modules.pushforwardSpecCompΓIso tilde.pullbackSpecIso" namespace tilde p2m_export "AlgebraicGeometry.tilde" "adjunction toOpen pullbackSpecIso" end AlgebraicGeometry.tilde
+namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "Scheme.Modules.pushforward tilde.adjunction moduleSpecΓFunctor Spec Spec.map Scheme pullbackSpecIso Scheme.Modules.pullbackPushforwardAdjunction tilde.functor Scheme.Modules tilde tilde.toOpen Scheme.Modules.pushforwardSpecCompΓIso tilde.pullbackSpecIso" namespace tilde p2m_export "AlgebraicGeometry.tilde" "adjunction toOpen" end tilde end AlgebraicGeometry
 p2m_open_scoped "AlgebraicGeometry AlgebraicGeometry.tilde" in
 
 theorem AlgebraicGeometry.tilde.pullbackSpecIso_unit_aux {R S : CommRingCat.{u}} (φ : R ⟶ S) (M : ModuleCat.{u} R) :

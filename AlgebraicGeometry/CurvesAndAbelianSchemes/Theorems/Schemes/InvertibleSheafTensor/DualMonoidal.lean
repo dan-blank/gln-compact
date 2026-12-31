@@ -20,7 +20,7 @@ p2m_export "PresheafOfModules" "sheafification sheafify presheaf sections pullba
 p2m_open "PresheafOfModules"
 
 namespace InternalHom
-p2m_export "PresheafOfModules.InternalHom" "map_id_apply naturalFamilies naturalFamilies_ext naturality congr_app smul_app presheaf"
+p2m_export "PresheafOfModules.InternalHom" "naturalFamilies naturalFamilies_ext congr_app"
 p2m_open "PresheafOfModules.InternalHom"
 
 variable {C : Type u'} [Category.{v'} C] {R : Cᵒᵖ ⥤ CommRingCat.{u}}
@@ -106,7 +106,7 @@ end PresheafOfModules
 
 end
 
-namespace PresheafOfModules p2m_export "PresheafOfModules" "sheafification sheafify presheaf sections pullback naturality_apply pushforward evaluation inverseImage_W_toPresheaf_eq_inverseImage_isomorphisms map map_comp_apply IsLocallyInjective Hom toPresheaf unit free restriction pullbackComp mk homMk obj IsLocallySurjective InternalHom.map_id_apply InternalHom.naturality InternalHom.smul_app InternalHom.presheaf ihomObj uncurry' uncurry'_app_tmul InvertibleDual.TrivializationBelow.toPMod" end PresheafOfModules
+namespace PresheafOfModules p2m_export "PresheafOfModules" "sheafification sheafify presheaf sections pullback naturality_apply pushforward evaluation inverseImage_W_toPresheaf_eq_inverseImage_isomorphisms map map_comp_apply IsLocallyInjective Hom toPresheaf unit free restriction pullbackComp mk homMk obj IsLocallySurjective InvertibleDual.TrivializationBelow.toPMod" end PresheafOfModules
 p2m_open_scoped "PresheafOfModules" in
 
 private theorem PresheafOfModules.isSheaf_ihomObj {C : Type u} [Category.{u} C]
@@ -137,7 +137,7 @@ universe u
 p2m_open "CategoryTheory CategoryTheory.MonoidalCategory CategoryTheory.Limits CategoryTheory.MonoidalCategory.Limits"
 
 namespace PresheafOfModules
-p2m_export "PresheafOfModules" "sheafification sheafify presheaf sections pullback naturality_apply pushforward evaluation inverseImage_W_toPresheaf_eq_inverseImage_isomorphisms map map_comp_apply IsLocallyInjective Hom toPresheaf unit free restriction pullbackComp mk homMk obj IsLocallySurjective InternalHom.map_id_apply InternalHom.naturality InternalHom.smul_app InternalHom.presheaf ihomObj uncurry' uncurry'_app_tmul InvertibleDual.TrivializationBelow.toPMod"
+p2m_export "PresheafOfModules" "sheafification sheafify presheaf sections pullback naturality_apply pushforward evaluation inverseImage_W_toPresheaf_eq_inverseImage_isomorphisms map map_comp_apply IsLocallyInjective Hom toPresheaf unit free restriction pullbackComp mk homMk obj IsLocallySurjective InvertibleDual.TrivializationBelow.toPMod"
 p2m_open "PresheafOfModules"
 
 namespace InvertibleDual
@@ -292,9 +292,9 @@ end PresheafOfModules
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Hom Scheme.Opens.ι_appIso Scheme.Hom.image_preimage_eq_opensRange_inf Scheme IsSeparated Scheme.Modules Scheme.Opens Scheme.Opens.opensRange_ι Scheme.Modules.IsInvertible Scheme.Modules.pullbackUnitIso Scheme.Modules.dual Scheme.Modules.tensorIsoSheafify"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "forget ringCatSheaf Modules.pullback Hom mk Γ Opens.ι_appIso Hom.image_preimage_eq_opensRange_inf Modules.restrictFunctor restrictFunctor Modules.pullbackCongr Modules Opens homOfLE_ι grothendieckTopology Opens.opensRange_ι PresheafOfModules Modules.pullbackComp evaluation Modules.IsInvertible Modules.pullbackUnitIso Modules.dual Modules.sheafify Modules.tensorIsoSheafify"
+p2m_export "AlgebraicGeometry.Scheme" "forget ringCatSheaf Modules.pullback Hom mk Γ Opens.ι_appIso Hom.image_preimage_eq_opensRange_inf Modules.restrictFunctor restrictFunctor Modules.pullbackCongr Modules Opens homOfLE_ι grothendieckTopology Opens.opensRange_ι PresheafOfModules Modules.pullbackComp evaluation Modules.sheafify"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "toPresheaf pushforward pullback presheaf Hom restrictFunctor restrictFunctorIsoPullback pullbackCongr isSheaf map_smul pullbackComp IsInvertible pullbackUnitIso dual sheafify tensorIsoSheafify pullbackTensorUnitObjIso"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "toPresheaf pushforward pullback presheaf Hom restrictFunctor restrictFunctorIsoPullback pullbackCongr isSheaf map_smul pullbackComp pullbackTensorUnitObjIso"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 open TopologicalSpace Opposite PresheafOfModules.InvertibleDual
@@ -439,11 +439,11 @@ end AlgebraicGeometry.Scheme.Modules
 set_option maxHeartbeats 16000000
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.Hom Scheme.Opens.ι_appIso Scheme.Hom.image_preimage_eq_opensRange_inf Scheme IsSeparated Scheme.Modules Scheme.Opens Scheme.Opens.opensRange_ι Scheme.Modules.IsInvertible Scheme.Modules.pullbackUnitIso Scheme.Modules.dual Scheme.Modules.tensorIsoSheafify"
+p2m_export "AlgebraicGeometry" "Scheme.Hom Scheme.Opens.ι_appIso Scheme.Hom.image_preimage_eq_opensRange_inf Scheme IsSeparated Scheme.Modules Scheme.Opens Scheme.Opens.opensRange_ι"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "forget ringCatSheaf Modules.pullback Hom mk Γ Opens.ι_appIso Hom.image_preimage_eq_opensRange_inf Modules.restrictFunctor restrictFunctor Modules.pullbackCongr Modules Opens homOfLE_ι grothendieckTopology Opens.opensRange_ι PresheafOfModules Modules.pullbackComp evaluation Modules.IsInvertible Modules.pullbackUnitIso Modules.dual Modules.sheafify Modules.tensorIsoSheafify"
+p2m_export "AlgebraicGeometry.Scheme" "forget ringCatSheaf Modules.pullback Hom mk Γ Opens.ι_appIso Hom.image_preimage_eq_opensRange_inf Modules.restrictFunctor restrictFunctor Modules.pullbackCongr Modules Opens homOfLE_ι grothendieckTopology Opens.opensRange_ι PresheafOfModules Modules.pullbackComp evaluation"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "toPresheaf pushforward pullback presheaf Hom restrictFunctor restrictFunctorIsoPullback pullbackCongr isSheaf map_smul pullbackComp IsInvertible pullbackUnitIso dual sheafify tensorIsoSheafify pullbackTensorUnitObjIso"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "toPresheaf pushforward pullback presheaf Hom restrictFunctor restrictFunctorIsoPullback pullbackCongr isSheaf map_smul pullbackComp"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 open TopologicalSpace Opposite PresheafOfModules.InvertibleDual
@@ -512,7 +512,7 @@ private theorem isInvertible_dual (L : X.Modules) [Fact (Scheme.Modules.IsInvert
 
 end AlgebraicGeometry.Scheme.Modules
 
-namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "Scheme.Hom Scheme.Opens.ι_appIso Scheme.Hom.image_preimage_eq_opensRange_inf Scheme IsSeparated Scheme.Modules Scheme.Opens Scheme.Opens.opensRange_ι Scheme.Modules.IsInvertible Scheme.Modules.pullbackUnitIso Scheme.Modules.dual Scheme.Modules.tensorIsoSheafify" namespace Scheme p2m_export "AlgebraicGeometry.Scheme" "forget ringCatSheaf Modules.pullback Hom mk Γ Opens.ι_appIso Hom.image_preimage_eq_opensRange_inf Modules.restrictFunctor restrictFunctor Modules.pullbackCongr Modules Opens homOfLE_ι grothendieckTopology Opens.opensRange_ι PresheafOfModules Modules.pullbackComp evaluation Modules.IsInvertible Modules.pullbackUnitIso Modules.dual Modules.sheafify Modules.tensorIsoSheafify" namespace Modules p2m_export "AlgebraicGeometry.Scheme.Modules" "toPresheaf pushforward pullback presheaf Hom restrictFunctor restrictFunctorIsoPullback pullbackCongr isSheaf map_smul pullbackComp IsInvertible pullbackUnitIso dual sheafify tensorIsoSheafify pullbackTensorUnitObjIso" namespace IsInvertible p2m_export "AlgebraicGeometry.Scheme.Modules.IsInvertible" "pullback mk" end AlgebraicGeometry.Scheme.Modules.IsInvertible
+namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "Scheme.Hom Scheme.Opens.ι_appIso Scheme.Hom.image_preimage_eq_opensRange_inf Scheme IsSeparated Scheme.Modules Scheme.Opens Scheme.Opens.opensRange_ι" namespace Scheme p2m_export "AlgebraicGeometry.Scheme" "forget ringCatSheaf Modules.pullback Hom mk Γ Opens.ι_appIso Hom.image_preimage_eq_opensRange_inf Modules.restrictFunctor restrictFunctor Modules.pullbackCongr Modules Opens homOfLE_ι grothendieckTopology Opens.opensRange_ι PresheafOfModules Modules.pullbackComp evaluation" namespace Modules p2m_export "AlgebraicGeometry.Scheme.Modules" "toPresheaf pushforward pullback presheaf Hom restrictFunctor restrictFunctorIsoPullback pullbackCongr isSheaf map_smul pullbackComp" namespace IsInvertible p2m_export "AlgebraicGeometry.Scheme.Modules.IsInvertible" "pullback mk" end IsInvertible end Modules end Scheme end AlgebraicGeometry
 namespace AlgebraicGeometry.Scheme.Modules.IsInvertible
 p2m_open_scoped "AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme.Modules.IsInvertible" in
 open _root_.AlgebraicGeometry _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual_monoidalV2.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme.Modules _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual_monoidalV2.AlgebraicGeometry.Scheme.Modules in

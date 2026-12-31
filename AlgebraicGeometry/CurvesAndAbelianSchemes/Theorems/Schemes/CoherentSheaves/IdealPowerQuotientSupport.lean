@@ -20,7 +20,7 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec Scheme OModulePresheaf.idealPowQuot OModulePresheaf OModulePresheaf.SupportedIn"
 namespace OModulePresheaf
-p2m_export "AlgebraicGeometry.OModulePresheaf" "idealPow idealPowSuccSub idealPowQuot SupportedIn obj"
+p2m_export "AlgebraicGeometry.OModulePresheaf" "idealPow idealPowSuccSub obj"
 namespace G4T
 p2m_open "AlgebraicGeometry.OModulePresheaf AlgebraicGeometry"
 

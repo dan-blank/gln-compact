@@ -8,7 +8,7 @@ p2m_open "TateCurve FermatProofs.S_TateCurve_diffHyp_unconditional.TateCurve FLT
 
 universe u_1 u_2
 namespace TateCurve
-p2m_export "TateCurve" "symSumNum AddParams addDefectSum specTail specAlpha specGamma cauchyMulInt Fz Gz zpowSubInv_neg zpowSubInv_natCast symmPowerSum_mul_antisymmPowerSum tent tent_eq_sq_add_sum_Ico sum_mul_Fz_eq_sum_lines_nat cauchyMul xCoeffFull a₄Coeff a₆Coeff tateXTerm yfun pointX pointY term b curve xDivTerm xCoeff addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice auxiliaryUnit auxiliaryEvalRows tate_series_identities_part_one tate_series_identities_part_two tate_series_identities_part_three tate_series_identities_part_five tate_series_identities_part_six symAdd_sum_regional"
+p2m_export "TateCurve" "symSumNum AddParams cauchyMulInt Fz Gz zpowSubInv_neg zpowSubInv_natCast symmPowerSum_mul_antisymmPowerSum tent tent_eq_sq_add_sum_Ico xCoeffFull pointX pointY term b curve xCoeff addDefectDiff DiffHyp ExpansionRegion psiCoeffFull addDefectDiffCoeff svComplex tate_series_identities_part_one tate_series_identities_part_two tate_series_identities_part_three tate_series_identities_part_five tate_series_identities_part_six symAdd_sum_regional"
 p2m_open "TateCurve"
 
 theorem diffExpansion_of_coeff_eq : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {f : K → K → ℕ → K}
@@ -26,7 +26,6 @@ namespace AddParams p2m_export "TateCurve.AddParams" "v_ne_zero u_ne_zero offLat
 end TateCurve
 
 namespace TateCurve
-p2m_export "TateCurve" "symSumNum AddParams addDefectSum specTail specAlpha specGamma cauchyMulInt Fz Gz zpowSubInv_neg zpowSubInv_natCast symmPowerSum_mul_antisymmPowerSum tent tent_eq_sq_add_sum_Ico sum_mul_Fz_eq_sum_lines_nat cauchyMul xCoeffFull a₄Coeff a₆Coeff tateXTerm yfun pointX pointY term b curve xDivTerm xCoeff addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice auxiliaryUnit auxiliaryEvalRows tate_series_identities_part_one tate_series_identities_part_two tate_series_identities_part_three tate_series_identities_part_five tate_series_identities_part_six symAdd_sum_regional"
 p2m_open "TateCurve"
 
 theorem cauchyMulInt_psiCoeffFull_eq_rows : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] (u v : K) (M : ℕ),
@@ -49,7 +48,6 @@ theorem crossInterior_block_eq_rows : ∀ {K : Type u_1} [NontriviallyNormedFiel
 end TateCurve
 
 namespace TateCurve
-p2m_export "TateCurve" "symSumNum AddParams addDefectSum specTail specAlpha specGamma cauchyMulInt Fz Gz zpowSubInv_neg zpowSubInv_natCast symmPowerSum_mul_antisymmPowerSum tent tent_eq_sq_add_sum_Ico sum_mul_Fz_eq_sum_lines_nat cauchyMul xCoeffFull a₄Coeff a₆Coeff tateXTerm yfun pointX pointY term b curve xDivTerm xCoeff addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice auxiliaryUnit auxiliaryEvalRows tate_series_identities_part_one tate_series_identities_part_two tate_series_identities_part_three tate_series_identities_part_five tate_series_identities_part_six symAdd_sum_regional"
 p2m_open "TateCurve"
 
 theorem diff_identity_of_rowExpansion_odd_envelope : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {q u v : K} {B : ℝ} {d : ℕ} (hB : 0 ≤ B)
@@ -80,7 +78,6 @@ theorem svComplex_eq_rowBlocks : ∀ {K : Type u_1} [NontriviallyNormedField K] 
 end TateCurve
 
 namespace TateCurve
-p2m_export "TateCurve" "symSumNum AddParams addDefectSum specTail specAlpha specGamma cauchyMulInt Fz Gz zpowSubInv_neg zpowSubInv_natCast symmPowerSum_mul_antisymmPowerSum tent tent_eq_sq_add_sum_Ico sum_mul_Fz_eq_sum_lines_nat cauchyMul xCoeffFull a₄Coeff a₆Coeff tateXTerm yfun pointX pointY term b curve xDivTerm xCoeff addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice auxiliaryUnit auxiliaryEvalRows tate_series_identities_part_one tate_series_identities_part_two tate_series_identities_part_three tate_series_identities_part_five tate_series_identities_part_six symAdd_sum_regional"
 p2m_open "TateCurve"
 
 theorem sum_nest3_eq_sigma : ∀ {β : Type u_2} [AddCommMonoid β] (S : Finset ℕ) (T : ℕ → Finset ℕ)
@@ -91,7 +88,6 @@ theorem sum_nest3_eq_sigma : ∀ {β : Type u_2} [AddCommMonoid β] (S : Finset 
 end TateCurve
 
 namespace TateCurve
-p2m_export "TateCurve" "symSumNum AddParams addDefectSum specTail specAlpha specGamma cauchyMulInt Fz Gz zpowSubInv_neg zpowSubInv_natCast symmPowerSum_mul_antisymmPowerSum tent tent_eq_sq_add_sum_Ico sum_mul_Fz_eq_sum_lines_nat cauchyMul xCoeffFull a₄Coeff a₆Coeff tateXTerm yfun pointX pointY term b curve xDivTerm xCoeff addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice auxiliaryUnit auxiliaryEvalRows tate_series_identities_part_one tate_series_identities_part_two tate_series_identities_part_three tate_series_identities_part_five tate_series_identities_part_six symAdd_sum_regional"
 p2m_open "TateCurve"
 
 theorem diffHyp_of_region_closed : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] [CharZero K] [DecidableEq K] {q τ : K} (hq0 : q ≠ 0) (hq : ‖q‖ < 1) (hτ : τ ^ 2 = q)
@@ -115,7 +111,6 @@ set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
 namespace TateCurve
-p2m_export "TateCurve" "symSumNum AddParams addDefectSum specTail specAlpha specGamma cauchyMulInt Fz Gz zpowSubInv_neg zpowSubInv_natCast symmPowerSum_mul_antisymmPowerSum tent tent_eq_sq_add_sum_Ico sum_mul_Fz_eq_sum_lines_nat cauchyMul xCoeffFull a₄Coeff a₆Coeff tateXTerm yfun pointX pointY term b curve xDivTerm xCoeff addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice auxiliaryUnit auxiliaryEvalRows tate_series_identities_part_one tate_series_identities_part_two tate_series_identities_part_three tate_series_identities_part_five tate_series_identities_part_six symAdd_sum_regional"
 p2m_open "TateCurve"
 
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
@@ -394,7 +389,6 @@ set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
 namespace TateCurve
-p2m_export "TateCurve" "symSumNum AddParams addDefectSum specTail specAlpha specGamma cauchyMulInt Fz Gz zpowSubInv_neg zpowSubInv_natCast symmPowerSum_mul_antisymmPowerSum tent tent_eq_sq_add_sum_Ico sum_mul_Fz_eq_sum_lines_nat cauchyMul xCoeffFull a₄Coeff a₆Coeff tateXTerm yfun pointX pointY term b curve xDivTerm xCoeff addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice auxiliaryUnit auxiliaryEvalRows tate_series_identities_part_one tate_series_identities_part_two tate_series_identities_part_three tate_series_identities_part_five tate_series_identities_part_six symAdd_sum_regional"
 p2m_open "TateCurve"
 
 open IsUltrametricDist
@@ -808,7 +802,6 @@ set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
 namespace TateCurve
-p2m_export "TateCurve" "symSumNum AddParams addDefectSum specTail specAlpha specGamma cauchyMulInt Fz Gz zpowSubInv_neg zpowSubInv_natCast symmPowerSum_mul_antisymmPowerSum tent tent_eq_sq_add_sum_Ico sum_mul_Fz_eq_sum_lines_nat cauchyMul xCoeffFull a₄Coeff a₆Coeff tateXTerm yfun pointX pointY term b curve xDivTerm xCoeff addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice auxiliaryUnit auxiliaryEvalRows tate_series_identities_part_one tate_series_identities_part_two tate_series_identities_part_three tate_series_identities_part_five tate_series_identities_part_six symAdd_sum_regional"
 p2m_open "TateCurve"
 
 open IsUltrametricDist

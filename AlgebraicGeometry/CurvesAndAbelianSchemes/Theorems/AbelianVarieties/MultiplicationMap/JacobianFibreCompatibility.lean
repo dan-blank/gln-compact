@@ -12,7 +12,7 @@ universe u
 namespace GoodReductionJacobian
 p2m_export "GoodReductionJacobian" "schemeHomOverComp RelativeGroupLaw RelativeGroupLaw.fibreStr RelativeGroupLaw.fibrePointToBase_coe RelativeGroupLaw.fibrePointOfBase_coe RelativeGroupLaw.idPoint"
 namespace RelativeGroupLaw
-p2m_export "GoodReductionJacobian.RelativeGroupLaw" "baseResidueField fibreStr fibrePointToBase fibrePointOfBase fibrePointToBase_coe fibrePointOfBase_coe fibrePointToBase_ofBase fibre fibre_mul nsmul nsmul_succ nsmul_natural idPoint schemeNsmul schemeNsmul_over"
+p2m_export "GoodReductionJacobian.RelativeGroupLaw" "baseResidueField fibrePointToBase fibrePointOfBase fibrePointToBase_ofBase fibre fibre_mul nsmul nsmul_succ nsmul_natural schemeNsmul schemeNsmul_over"
 p2m_open "GoodReductionJacobian.RelativeGroupLaw GoodReductionJacobian"
 variable {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)}
 

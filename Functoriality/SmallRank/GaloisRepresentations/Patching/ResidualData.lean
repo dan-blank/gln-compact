@@ -296,8 +296,8 @@ open scoped TensorProduct Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing LocalLiftingRing.A IsLocalRing _root_.PolarisedDeformation.ca1 _root_.PolarisedDeformation.ca2 MvPowerSeries Module
 namespace LI.th1
 open _root_.PolarisedDeformation _root_.PolarisedDeformation.th1
-export _root_.PolarisedDeformation (Ad Pt TaylorWilesData₂ aug diamondGenerator)
-export _root_.PolarisedDeformation.th1 (IsTopologicallyGeneratedBy Lev constPowerSeriesAlgHom)
+export _root_.PolarisedDeformation (Ad aug diamondGenerator)
+export _root_.PolarisedDeformation.th1 (Lev constPowerSeriesAlgHom)
 variable {l a : ℕ} [Fact l.Prime] {E : Cf l} {T : Finset (Ideal Zb)} {κ : Type} {d h₀ q g N : ℕ}
 theorem lev_ex (hW : D.TWb) (hU : D.Univ) (hP : D.Pts) (hG : D.Gen) {F L : Fld} {ρb : Rep a (kl l)}
     {S : κ → Ideal Zb → Rep a (Ol l) → Prop} {M₀ : κ → HeckeModule E (Gal L) a (Fin d → OE E)}
@@ -390,13 +390,9 @@ open scoped TensorProduct Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing LocalLiftingRing.A IsLocalRing _root_.PolarisedDeformation.ca1 _root_.PolarisedDeformation.ca2 MvPowerSeries Module
 namespace LI.th1
 open _root_.PolarisedDeformation _root_.PolarisedDeformation.th1
-export _root_.PolarisedDeformation.th1 (IsTopologicallyGeneratedBy conjRep_conjRep₃ conjRep_one₃ charpoly_conj_generalLinear₂ constPowerSeriesAlgHom toO)
-export _root_.PolarisedDeformation (One Pt TaylorWilesData₂ V)
+export _root_.PolarisedDeformation.th1 (charpoly_conj_generalLinear₂ toO)
+export _root_.PolarisedDeformation (V)
 variable {l a : ℕ} [Fact l.Prime] {E : Cf l} {T : Finset (Ideal Zb)} {κ : Type} {d h₀ q : ℕ}
-section
-variable {ρS : PS E (q + h₀) →ₐ[OE E] PS E h₀} {ιS : PS E h₀ →ₐ[OE E] PS E (q + h₀)} {R₀ : CompleteNoetherianLocalAlgebra E}
-  (Ψ₀ : R₀.R →ₐ[OE E] Matrix (Fin d) (Fin d) (OE E))
-end
 theorem out (fd : FiniteDimensional ℚ_[l] E) (hP : D.Pts) {F L : Fld} {ρb : Rep a (kl l)}
     {M₀ : κ → HeckeModule E (Gal L) a (Fin d → OE E)} {Rv : T → CompleteNoetherianLocalAlgebra E} {ρv : ∀ P, Rep a (Rv P).R}
     (h : Res F L T E ρb) {R₀ : CompleteNoetherianLocalAlgebra E} {r₀ γ₀ f₀} (h0 : IsUnivG F L T ρb (TaylorWilesData₂.nil E) R₀ r₀)
@@ -523,7 +519,6 @@ open _root_.PolarisedDeformation
 export _root_.PolarisedDeformation (TaylorWilesData₂)
 namespace th1
 open _root_.PolarisedDeformation.th1
-export _root_.PolarisedDeformation.th1 (constPowerSeriesAlgHom)
 variable {l : ℕ} [Fact l.Prime] {E : Cf l}
 end th1
 theorem patch (hGW : GreenbergWilesCohomology.GreenbergWilesInequality) (hU : D.Univ) (hP : D.Pts) (hW : D.TWb) (hF : D.Frm) (hA : D.AdEx)
@@ -718,7 +713,6 @@ open scoped Matrix
 open Module CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LI.df3
 open _root_.PolarisedDeformation _root_.PolarisedDeformation.df3
-export _root_.PolarisedDeformation (Ad)
 variable {l : ℕ} [Fact l.Prime] {a : ℕ} {E : Cf l} {F L : Fld}
 variable {T : Finset (Ideal Zb)} {ρb : Rep a (kl l)} (D : Ad E F L ρb)
 variable (hR : Res F L T E ρb)
@@ -761,7 +755,6 @@ open scoped Matrix
 open Module CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LI.df3
 open _root_.PolarisedDeformation _root_.PolarisedDeformation.df3
-export _root_.PolarisedDeformation (Ad)
 variable {l : ℕ} [Fact l.Prime] {a : ℕ} {E : Cf l} {F L : Fld}
 variable {T : Finset (Ideal Zb)} {ρb : Rep a (kl l)} (D : Ad E F L ρb)
 variable (hR : Res F L T E ρb)
@@ -813,7 +806,6 @@ open scoped Matrix
 open Module CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LI.df3
 open _root_.PolarisedDeformation _root_.PolarisedDeformation.df3
-export _root_.PolarisedDeformation (Ad)
 variable {l : ℕ} [Fact l.Prime] {a : ℕ} {E : Cf l} {F L : Fld}
 variable {T : Finset (Ideal Zb)} {ρb : Rep a (kl l)} (D : Ad E F L ρb)
 variable (hR : Res F L T E ρb)
@@ -847,7 +839,7 @@ open scoped Matrix
 open Module CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LI.df3
 open _root_.PolarisedDeformation _root_.PolarisedDeformation.df3
-export _root_.PolarisedDeformation (Ad TaylorWilesData₂)
+export _root_.PolarisedDeformation (TaylorWilesData₂)
 variable {l : ℕ} [Fact l.Prime] {a : ℕ} {E : Cf l} {F L : Fld}
 variable {T : Finset (Ideal Zb)} {ρb : Rep a (kl l)} (D : Ad E F L ρb)
 variable (hR : Res F L T E ρb)
@@ -991,7 +983,6 @@ open scoped Matrix
 open Module CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LI.df3
 open _root_.PolarisedDeformation _root_.PolarisedDeformation.df3
-export _root_.PolarisedDeformation (Ad)
 export _root_.PolarisedDeformation.df3 (conjugation₂)
 variable {l : ℕ} [Fact l.Prime] {a : ℕ} {E : Cf l} {F L : Fld}
 variable {T : Finset (Ideal Zb)} {ρb : Rep a (kl l)}
@@ -1101,7 +1092,6 @@ section
 open Module CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LI.df3
 open _root_.PolarisedDeformation _root_.PolarisedDeformation.df3
-export _root_.PolarisedDeformation (IsAdequateWithEigenvalues)
 variable {l : ℕ} [hl : Fact l.Prime] {a : ℕ} {E : Cf l} {F L : Fld}
 variable {T : Finset (Ideal Zb)} {ρb : Rep a (kl l)}
 variable (hR : Res F L T E ρb) (hA : IsAdequateWithEigenvalues L E ρb)
@@ -1188,8 +1178,6 @@ open scoped Matrix
 open Module CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LI.df3
 open _root_.PolarisedDeformation _root_.PolarisedDeformation.df3
-export _root_.PolarisedDeformation (Ad)
-export _root_.PolarisedDeformation.df3 (mem_Gal_cyc)
 variable {l : ℕ} [hl : Fact l.Prime] {a : ℕ} {E : Cf l} {F L : Fld}
 variable {T : Finset (Ideal Zb)} {ρb : Rep a (kl l)} (D : Ad E F L ρb) (hR : Res F L T E ρb)
 include hR
@@ -1237,7 +1225,7 @@ open scoped Matrix
 open Module CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LI.df3
 open _root_.PolarisedDeformation _root_.PolarisedDeformation.df3
-export _root_.PolarisedDeformation (Ad IsAdequateWithEigenvalues V)
+export _root_.PolarisedDeformation (V)
 variable {l : ℕ} [hl : Fact l.Prime] {a : ℕ} {E : Cf l} {F L : Fld}
 variable {T : Finset (Ideal Zb)} {ρb : Rep a (kl l)} (D : Ad E F L ρb) (hR : Res F L T E ρb)
 variable (hA : IsAdequateWithEigenvalues L E ρb) (N : ℕ)

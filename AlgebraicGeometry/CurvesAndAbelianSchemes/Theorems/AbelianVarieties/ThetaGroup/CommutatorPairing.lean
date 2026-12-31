@@ -21,7 +21,7 @@ open scoped BigOperators
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec.map_preimage Scheme.Modules.pullback Spec Spec.map Scheme Spec.preimage Scheme.Modules Scheme.Modules.map_smul PolarisedAbelianScheme Scheme.Modules.ProjPresentation PolarisedAbelianScheme.exists_units_forall_thetaPt_act_act_eq_smul_act_act Scheme.Modules.ProjPresentation.exists_projPresentation_pullback_sigma_eq_toProj_eq"
 namespace PolarisedAbelianScheme
-p2m_export "AlgebraicGeometry.PolarisedAbelianScheme" "IsPullback pol_veryAmple bundle L A f pol exists_units_forall_thetaPt_act_act_eq_smul_act_act exists_units_forall_thetaPt_act_eq_smul_of_pt_eq_one"
+p2m_export "AlgebraicGeometry.PolarisedAbelianScheme" "IsPullback pol_veryAmple bundle L A f pol exists_units_forall_thetaPt_act_eq_smul_of_pt_eq_one"
 namespace L1
 p2m_open "AlgebraicGeometry.PolarisedAbelianScheme AlgebraicGeometry"
 

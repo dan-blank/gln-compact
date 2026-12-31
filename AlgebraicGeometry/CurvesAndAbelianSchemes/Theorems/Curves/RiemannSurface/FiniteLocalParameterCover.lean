@@ -14,7 +14,7 @@ open scoped Manifold ContDiff Topology
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Place.ext Place.coe_algebraMap Place.ord Place.ord_zero Place.ord_inv Divisor Divisor.degree HasPrincipalDivisors HasPrincipalDivisors.exists_divisor IsCurveOver IsCurveOver.deg_eq_one_of_isAlgClosed IsCurveOver.finiteResidue Place.evalAt Place.evalAt_one"
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext coe_algebraMap ResidueField deg heightOneSpectrum adicValuation adicValuation_ne_zero adicValuation_coe adicValuation_coe_eq_one_iff ord ord_zero ord_mul ord_inv ord_coe_unit ord_zpow exists_unit_mul_zpow ne_top' algebraMap_mem' toValuationSubring IsRational algebraMap_residueField_injective residueInv_algebraMap evalAt evalAt_of_mem algebraMap_evalAt evalAt_one"
+p2m_export "AlgebraicCurve.Place" "ResidueField deg heightOneSpectrum adicValuation adicValuation_ne_zero adicValuation_coe adicValuation_coe_eq_one_iff ord_mul ord_coe_unit ord_zpow exists_unit_mul_zpow ne_top' algebraMap_mem' toValuationSubring IsRational algebraMap_residueField_injective residueInv_algebraMap evalAt evalAt_of_mem algebraMap_evalAt"
 namespace FiniteCover
 p2m_open "AlgebraicCurve.Place AlgebraicCurve"
 

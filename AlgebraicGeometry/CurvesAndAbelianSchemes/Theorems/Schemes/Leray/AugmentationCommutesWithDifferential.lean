@@ -15,9 +15,9 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec Scheme OModulePresheaf.Leray.LerayDoubleComplex OModulePresheaf.Leray.biAug Scheme.OrderedAffineCover OModulePresheaf OModulePresheaf.d OModulePresheaf.unit Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.res_res Scheme.OrderedAffineCoverOf Scheme.OrderedAffineCoverOf.moduleSections Scheme.OrderedAffineCoverOf.d_apply Scheme.OrderedAffineCover.d_toCoverOf"
 namespace OModulePresheaf
-p2m_export "AlgebraicGeometry.OModulePresheaf" "Leray.LerayDoubleComplex Leray.biAug res_res cochain d d_apply unit obj moduleSections"
+p2m_export "AlgebraicGeometry.OModulePresheaf" "res_res cochain d_apply obj moduleSections"
 namespace Leray
-p2m_export "AlgebraicGeometry.OModulePresheaf.Leray" "LerayDoubleComplex biAug biAug_apply biOpen dV verticalDiff_apply_face pullOpen"
+p2m_export "AlgebraicGeometry.OModulePresheaf.Leray" "biAug_apply biOpen dV verticalDiff_apply_face pullOpen"
 p2m_open "AlgebraicGeometry.OModulePresheaf.Leray AlgebraicGeometry.OModulePresheaf AlgebraicGeometry"
 
 section Aux

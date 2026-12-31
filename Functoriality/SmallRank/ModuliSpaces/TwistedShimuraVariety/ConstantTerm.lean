@@ -28,10 +28,10 @@ open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftin
 noncomputable section
 namespace TwistedShimuraCohomology
 open _root_.UnitarySimilitudeShimura
-export _root_.UnitarySimilitudeShimura (GLw HFn Inf KOs VanishesOnLatticeClassesMod Over conv hk lat qw)
+export _root_.UnitarySimilitudeShimura (conv hk lat qw)
 namespace PointReduction₂
 open _root_.UnitarySimilitudeShimura.B1
-export _root_.UnitarySimilitudeShimura.B1 (fr_inj fs_fibre hr kl_conv lat_key not_opp_self)
+export _root_.UnitarySimilitudeShimura.B1 (fr_inj fs_fibre kl_conv lat_key not_opp_self)
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
   [StarModule k B] [FiniteDimensional k B] {N : ℕ} {C : AdelicConjHermitianUnit k B} {w : Pl k} {ψ : Spl B N w}
   [NeZero N] {I : Inf k B N} {T : Tower C I} {E₀ : Fld} {K : Subgroup (TwistedUnitarySimilitudeGroup B C)}
@@ -122,7 +122,7 @@ open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftin
 noncomputable section
 namespace TwistedShimuraCohomology
 open _root_.UnitarySimilitudeShimura
-export _root_.UnitarySimilitudeShimura (GLw RationalFiniteAdeles SplitE hk)
+export _root_.UnitarySimilitudeShimura (RationalFiniteAdeles SplitE)
 namespace PointReduction₂
 open _root_.UnitarySimilitudeShimura.B1
 export _root_.UnitarySimilitudeShimura.B1 (Uni inv_mul_mem_integralGLSet_of_isBlockDiagonal bd_inv' iwasawa_exists_levi_unipotent_integral_decomposition opp_c uni_conj uni_inv uni_mul)
@@ -193,7 +193,6 @@ open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftin
 noncomputable section
 namespace TwistedShimuraCohomology
 open _root_.UnitarySimilitudeShimura
-export _root_.UnitarySimilitudeShimura (GLw qw)
 namespace PointReduction₂
 open _root_.UnitarySimilitudeShimura.B1
 export _root_.UnitarySimilitudeShimura.B1 (bd_diag dg0_comm diagFirstEntries exists_unif)
@@ -358,7 +357,6 @@ open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftin
 noncomputable section
 namespace TwistedShimuraGeometry
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (Lev)
 namespace SimilitudeQuotient
 open _root_.UnitaryShimuraModels.UniformisationClosure
 export _root_.UnitaryShimuraModels.UniformisationClosure (countable_cosets countable_units eig_finite minpoly_conj sel)
@@ -438,7 +436,7 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGro
 noncomputable section
 namespace TwistedShimuraGeometry
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS Act Entry Lev IsImageAtLevel₂ LevelStructureCalculus NaiveModuliObject₂ ModuliObjectBaseChange Rel RelCalc Sh ShEx Sp TowerPointCalculus sC sQ spm)
+export _root_.UnitaryShimuraModels (Act TowerPointCalculus)
 open AbS
 namespace SimilitudeQuotient
 open _root_.UnitaryShimuraModels.UniformisationClosure
@@ -586,7 +584,7 @@ open NumberField IsDedekindDomain IsLocalRing
 noncomputable section
 namespace TwistedShimuraGeometry
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (Dat Div IsProj Lev InfinitelyManySplitPlaces ModuliObjectBaseChange FinitePlace₂ Sh ShEx ShField ShProj sW)
+export _root_.UnitaryShimuraModels (FinitePlace₂)
 namespace ProjectiveModel₂
 open _root_.UnitaryShimuraModels.GenericFibreUniqueness
 export _root_.UnitaryShimuraModels.GenericFibreUniqueness (of_not_mem injective_toLocalRing localRing_unit pick)
@@ -648,7 +646,7 @@ open NumberField IsDedekindDomain IsLocalRing
 noncomputable section
 namespace TwistedShimuraGeometry
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (Ctx ExistsLocalSetting InfinitelyManySplitPlaces ModuliObjectBaseChange ProjectiveModelSetting ShEx ShProj ShSmooth sW)
+export _root_.UnitaryShimuraModels (Ctx ExistsLocalSetting ProjectiveModelSetting ShSmooth)
 open CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 
 theorem genericSmooth_of (hMW : InfinitelyManySplitPlaces) (hSE : ShEx) (hSP : ShProj) (hOB : ModuliObjectBaseChange) (hCx : ExistsLocalSetting) (hSS : ShSmooth)
@@ -701,7 +699,7 @@ open CategoryTheory AlgebraicGeometry IsDedekindDomain NumberField CharactersWit
 noncomputable section
 namespace TwistedShimuraCohomology
 open _root_.UnitarySimilitudeShimura
-export _root_.UnitarySimilitudeShimura (GLw KOs Sp)
+export _root_.UnitarySimilitudeShimura (Sp)
 namespace TwistedLocalHeckeLift
 open _root_.UnitarySimilitudeShimura.LocalHeckeLift
 export _root_.UnitarySimilitudeShimura.LocalHeckeLift (Sp localSubgroup_ext mem_kos up)
@@ -844,7 +842,7 @@ noncomputable section
 namespace TwistedShimuraCohomology.D
 open _root_.UnitarySimilitudeShimura
 open _root_.UnitarySimilitudeShimura.D
-export _root_.UnitarySimilitudeShimura.D (CommutesWithGroup galoisRestrictFixedVectorsBaseChange galois_fixedBaseChangeEnd_congr galois_fixedBaseChangeEnd_mul galoisRestrictFixedVectorsBaseChange_pow)
+export _root_.UnitarySimilitudeShimura.D (galoisRestrictFixedVectorsBaseChange)
 open UnitarySimilitudeShimura.Hk
 
 
@@ -943,7 +941,6 @@ noncomputable section
 namespace TwistedShimuraCohomology.D
 open _root_.UnitarySimilitudeShimura
 open _root_.UnitarySimilitudeShimura.D
-export _root_.UnitarySimilitudeShimura.D (galoisRestrictFixedVectors)
 open UnitarySimilitudeShimura.Hk
 variable {k E₀ : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
   [StarModule k B] [FiniteDimensional k B] {N : ℕ} [NeZero N] {C : AdelicConjHermitianUnit k B}
@@ -967,7 +964,7 @@ noncomputable section
 namespace TwistedShimuraCohomology.TwistedSimilitudeGroup
 open _root_.UnitarySimilitudeShimura
 open _root_.UnitarySimilitudeShimura.AdelicSimilitudeGroup
-export _root_.UnitarySimilitudeShimura.AdelicSimilitudeGroup (placesOverPrimesBelow_finite ex_prime Sm_sub_one_of_integral zO zO_apply_eq_ite zO_mul_zO_inv)
+export _root_.UnitarySimilitudeShimura.AdelicSimilitudeGroup (placesOverPrimesBelow_finite Sm_sub_one_of_integral)
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
   [StarModule k B] [FiniteDimensional k B] {N : ℕ} {C : AdelicConjHermitianUnit k B} {κ : Type} [Fintype κ] {E₀ : Fld}
 
@@ -1086,7 +1083,6 @@ open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftin
 noncomputable section
 namespace TwistedShimuraCohomology
 open _root_.UnitarySimilitudeShimura
-export _root_.UnitarySimilitudeShimura (GLw KOs hk)
 namespace TwistedParahoricLevel
 open _root_.UnitarySimilitudeShimura.Cg
 export _root_.UnitarySimilitudeShimura.Cg (SplitProductSubgroup IsCommutingSplitting dec_rest)
@@ -1168,7 +1164,7 @@ open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftin
 noncomputable section
 namespace TwistedShimuraCohomology
 open _root_.UnitarySimilitudeShimura
-export _root_.UnitarySimilitudeShimura (HFn KOs SP)
+export _root_.UnitarySimilitudeShimura (SP)
 namespace TwistedParahoricLevel
 open _root_.UnitarySimilitudeShimura.Cg
 open ParahoricTrace₂

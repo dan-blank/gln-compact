@@ -128,7 +128,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS AbelianSchemeBaseChangeExists HomBaseChange Glue SmallScheme₄ Sp spm)
+export _root_.UnitaryShimuraModels (SmallScheme₄)
 namespace Hk
 open _root_.UnitaryShimuraModels.HeckeMaps
 export _root_.UnitaryShimuraModels.HeckeMaps (noeth exists_affine_representing_tuples)

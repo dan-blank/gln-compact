@@ -13,7 +13,7 @@ universe u
 namespace GoodReductionJacobian
 p2m_export "GoodReductionJacobian" "schemeHomOverComp RelativeGroupLaw"
 namespace RelativeGroupLaw
-p2m_export "GoodReductionJacobian.RelativeGroupLaw" "baseChangeStr baseChangePointToBase baseChangePointOfBase baseChangePointToBase_coe baseChangePointOfBase_coe baseChangePointToBase_ofBase baseChange baseChange_mul nsmul nsmul_succ nsmul_natural idPoint schemeNsmul schemeNsmul_over basePointInclusion"
+p2m_export "GoodReductionJacobian.RelativeGroupLaw" "baseChangeStr baseChangePointToBase baseChangePointOfBase baseChangePointToBase_coe baseChangePointOfBase_coe baseChangePointToBase_ofBase baseChange baseChange_mul nsmul nsmul_succ nsmul_natural idPoint schemeNsmul schemeNsmul_over"
 p2m_open "GoodReductionJacobian.RelativeGroupLaw GoodReductionJacobian"
 
 variable {R : Type u} [CommRing R] {R' : Type u} [CommRing R']

@@ -18,7 +18,6 @@ noncomputable section
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Place.deg Place.ofHeightOneSpectrum RationalFunctionField.toValuationSubring_eq_of_forall_ne_ofHeightOneSpectrum Place.mem_maximalIdeal_iff_adicValuation_lt_one"
 namespace RationalFunctionField
-p2m_export "AlgebraicCurve.RationalFunctionField" "toValuationSubring_eq_of_forall_ne_ofHeightOneSpectrum"
 p2m_open "AlgebraicCurve.RationalFunctionField AlgebraicCurve"
 
 namespace InfinitePlaceDegree

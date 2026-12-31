@@ -8,14 +8,13 @@ p2m_open "TateCurve FermatProofs.TateAdditionRowSums.TateCurve FLT.DivisorConvol
 universe u_1 u_2
 
 namespace TateCurve
-p2m_export "TateCurve" "symSumNum AddParams addDefectSum cauchyMul_eq_sum_range cauchyMulInt xCoeffFull_of_pos cauchyMulInt_eq_sum_Sols Fz Gz Fz_natCast Fz_mul_Fz xDivTerm_eq_mul_Fz a₆Coeff_of_pos tent tateXTerm_mul_Fz_eq_tent cauchyMulInt_a4Coeff_xCoeffFull_eq_neg_sum_Sols tent_eq_sq_add_sum_Ico add_le_of_mem_Sols cauchyMul xCoeffFull xCoeffFull_succ a₄Coeff a₄Coeff_succ a₆Coeff tateXTerm yfun tateXTerm_inv pointX pointY term b b_mul_twelve a₄ a₆ curve xDivTerm xCoeff addDefectDiff ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice tate_series_identities_part_one tate_series_identities_part_two"
+p2m_export "TateCurve" "symSumNum AddParams addDefectSum cauchyMul_eq_sum_range cauchyMulInt xCoeffFull_of_pos cauchyMulInt_eq_sum_Sols Fz Gz Fz_natCast Fz_mul_Fz xDivTerm_eq_mul_Fz a₆Coeff_of_pos tent tateXTerm_mul_Fz_eq_tent cauchyMulInt_a4Coeff_xCoeffFull_eq_neg_sum_Sols tent_eq_sq_add_sum_Ico add_le_of_mem_Sols cauchyMul xCoeffFull xCoeffFull_succ a₄Coeff a₄Coeff_succ a₆Coeff tateXTerm tateXTerm_inv pointX pointY term b b_mul_twelve curve xDivTerm xCoeff addDefectDiff ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex tate_series_identities_part_one tate_series_identities_part_two"
 p2m_open "TateCurve"
 
 namespace AddParams p2m_export "TateCurve.AddParams" "swap" end AddParams
 end TateCurve
 
 namespace TateCurve
-p2m_export "TateCurve" "symSumNum AddParams addDefectSum cauchyMul_eq_sum_range cauchyMulInt xCoeffFull_of_pos cauchyMulInt_eq_sum_Sols Fz Gz Fz_natCast Fz_mul_Fz xDivTerm_eq_mul_Fz a₆Coeff_of_pos tent tateXTerm_mul_Fz_eq_tent cauchyMulInt_a4Coeff_xCoeffFull_eq_neg_sum_Sols tent_eq_sq_add_sum_Ico add_le_of_mem_Sols cauchyMul xCoeffFull xCoeffFull_succ a₄Coeff a₄Coeff_succ a₆Coeff tateXTerm yfun tateXTerm_inv pointX pointY term b b_mul_twelve a₄ a₆ curve xDivTerm xCoeff addDefectDiff ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice tate_series_identities_part_one tate_series_identities_part_two"
 p2m_open "TateCurve"
 
 theorem Fz_inv : ∀ {K : Type u_1} [NontriviallyNormedField K] {v : K} (a : ℤ),
@@ -68,7 +67,6 @@ set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
 namespace TateCurve
-p2m_export "TateCurve" "symSumNum AddParams addDefectSum cauchyMul_eq_sum_range cauchyMulInt xCoeffFull_of_pos cauchyMulInt_eq_sum_Sols Fz Gz Fz_natCast Fz_mul_Fz xDivTerm_eq_mul_Fz a₆Coeff_of_pos tent tateXTerm_mul_Fz_eq_tent cauchyMulInt_a4Coeff_xCoeffFull_eq_neg_sum_Sols tent_eq_sq_add_sum_Ico add_le_of_mem_Sols cauchyMul xCoeffFull xCoeffFull_succ a₄Coeff a₄Coeff_succ a₆Coeff tateXTerm yfun tateXTerm_inv pointX pointY term b b_mul_twelve a₄ a₆ curve xDivTerm xCoeff addDefectDiff ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice tate_series_identities_part_one tate_series_identities_part_two"
 p2m_open "TateCurve"
 
 open FLT.DivisorConvolution
@@ -501,7 +499,6 @@ set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
 namespace TateCurve
-p2m_export "TateCurve" "symSumNum AddParams addDefectSum cauchyMul_eq_sum_range cauchyMulInt xCoeffFull_of_pos cauchyMulInt_eq_sum_Sols Fz Gz Fz_natCast Fz_mul_Fz xDivTerm_eq_mul_Fz a₆Coeff_of_pos tent tateXTerm_mul_Fz_eq_tent cauchyMulInt_a4Coeff_xCoeffFull_eq_neg_sum_Sols tent_eq_sq_add_sum_Ico add_le_of_mem_Sols cauchyMul xCoeffFull xCoeffFull_succ a₄Coeff a₄Coeff_succ a₆Coeff tateXTerm yfun tateXTerm_inv pointX pointY term b b_mul_twelve a₄ a₆ curve xDivTerm xCoeff addDefectDiff ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice tate_series_identities_part_one tate_series_identities_part_two"
 p2m_open "TateCurve"
 
 open FLT.DivisorConvolution
@@ -787,7 +784,6 @@ end Assembly
 end TateCurve
 
 namespace TateCurve
-p2m_export "TateCurve" "symSumNum AddParams addDefectSum cauchyMul_eq_sum_range cauchyMulInt xCoeffFull_of_pos cauchyMulInt_eq_sum_Sols Fz Gz Fz_natCast Fz_mul_Fz xDivTerm_eq_mul_Fz a₆Coeff_of_pos tent tateXTerm_mul_Fz_eq_tent cauchyMulInt_a4Coeff_xCoeffFull_eq_neg_sum_Sols tent_eq_sq_add_sum_Ico add_le_of_mem_Sols cauchyMul xCoeffFull xCoeffFull_succ a₄Coeff a₄Coeff_succ a₆Coeff tateXTerm yfun tateXTerm_inv pointX pointY term b b_mul_twelve a₄ a₆ curve xDivTerm xCoeff addDefectDiff ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice tate_series_identities_part_one tate_series_identities_part_two"
 p2m_open "TateCurve"
 
 open Finset
@@ -915,7 +911,6 @@ set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
 namespace TateCurve
-p2m_export "TateCurve" "symSumNum AddParams addDefectSum cauchyMul_eq_sum_range cauchyMulInt xCoeffFull_of_pos cauchyMulInt_eq_sum_Sols Fz Gz Fz_natCast Fz_mul_Fz xDivTerm_eq_mul_Fz a₆Coeff_of_pos tent tateXTerm_mul_Fz_eq_tent cauchyMulInt_a4Coeff_xCoeffFull_eq_neg_sum_Sols tent_eq_sq_add_sum_Ico add_le_of_mem_Sols cauchyMul xCoeffFull xCoeffFull_succ a₄Coeff a₄Coeff_succ a₆Coeff tateXTerm yfun tateXTerm_inv pointX pointY term b b_mul_twelve a₄ a₆ curve xDivTerm xCoeff addDefectDiff ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice tate_series_identities_part_one tate_series_identities_part_two"
 p2m_open "TateCurve"
 
 variable {K : Type*} [NontriviallyNormedField K] {u v : K}
@@ -1143,7 +1138,6 @@ set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
 namespace TateCurve
-p2m_export "TateCurve" "symSumNum AddParams addDefectSum cauchyMul_eq_sum_range cauchyMulInt xCoeffFull_of_pos cauchyMulInt_eq_sum_Sols Fz Gz Fz_natCast Fz_mul_Fz xDivTerm_eq_mul_Fz a₆Coeff_of_pos tent tateXTerm_mul_Fz_eq_tent cauchyMulInt_a4Coeff_xCoeffFull_eq_neg_sum_Sols tent_eq_sq_add_sum_Ico add_le_of_mem_Sols cauchyMul xCoeffFull xCoeffFull_succ a₄Coeff a₄Coeff_succ a₆Coeff tateXTerm yfun tateXTerm_inv pointX pointY term b b_mul_twelve a₄ a₆ curve xDivTerm xCoeff addDefectDiff ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice tate_series_identities_part_one tate_series_identities_part_two"
 p2m_open "TateCurve"
 
 open FLT.DivisorConvolution
@@ -1270,7 +1264,6 @@ set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
 namespace TateCurve
-p2m_export "TateCurve" "symSumNum AddParams addDefectSum cauchyMul_eq_sum_range cauchyMulInt xCoeffFull_of_pos cauchyMulInt_eq_sum_Sols Fz Gz Fz_natCast Fz_mul_Fz xDivTerm_eq_mul_Fz a₆Coeff_of_pos tent tateXTerm_mul_Fz_eq_tent cauchyMulInt_a4Coeff_xCoeffFull_eq_neg_sum_Sols tent_eq_sq_add_sum_Ico add_le_of_mem_Sols cauchyMul xCoeffFull xCoeffFull_succ a₄Coeff a₄Coeff_succ a₆Coeff tateXTerm yfun tateXTerm_inv pointX pointY term b b_mul_twelve a₄ a₆ curve xDivTerm xCoeff addDefectDiff ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice tate_series_identities_part_one tate_series_identities_part_two"
 p2m_open "TateCurve"
 
 open FLT.DivisorConvolution
@@ -1335,7 +1328,6 @@ set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
 namespace TateCurve
-p2m_export "TateCurve" "symSumNum AddParams addDefectSum cauchyMul_eq_sum_range cauchyMulInt xCoeffFull_of_pos cauchyMulInt_eq_sum_Sols Fz Gz Fz_natCast Fz_mul_Fz xDivTerm_eq_mul_Fz a₆Coeff_of_pos tent tateXTerm_mul_Fz_eq_tent cauchyMulInt_a4Coeff_xCoeffFull_eq_neg_sum_Sols tent_eq_sq_add_sum_Ico add_le_of_mem_Sols cauchyMul xCoeffFull xCoeffFull_succ a₄Coeff a₄Coeff_succ a₆Coeff tateXTerm yfun tateXTerm_inv pointX pointY term b b_mul_twelve a₄ a₆ curve xDivTerm xCoeff addDefectDiff ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice tate_series_identities_part_one tate_series_identities_part_two"
 p2m_open "TateCurve"
 
 open FLT.DivisorConvolution
@@ -1472,7 +1464,6 @@ set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
 namespace TateCurve
-p2m_export "TateCurve" "symSumNum AddParams addDefectSum cauchyMul_eq_sum_range cauchyMulInt xCoeffFull_of_pos cauchyMulInt_eq_sum_Sols Fz Gz Fz_natCast Fz_mul_Fz xDivTerm_eq_mul_Fz a₆Coeff_of_pos tent tateXTerm_mul_Fz_eq_tent cauchyMulInt_a4Coeff_xCoeffFull_eq_neg_sum_Sols tent_eq_sq_add_sum_Ico add_le_of_mem_Sols cauchyMul xCoeffFull xCoeffFull_succ a₄Coeff a₄Coeff_succ a₆Coeff tateXTerm yfun tateXTerm_inv pointX pointY term b b_mul_twelve a₄ a₆ curve xDivTerm xCoeff addDefectDiff ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice tate_series_identities_part_one tate_series_identities_part_two"
 p2m_open "TateCurve"
 
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]

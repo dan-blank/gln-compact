@@ -30,7 +30,6 @@ open NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (spm)
 namespace TowerPointBaseChange
 open _root_.UnitaryShimuraModels.ShimuraModelAssembly
 open ShimuraModelExistence
@@ -189,7 +188,7 @@ noncomputable section
 namespace SG.TowerPointBaseChange
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.ShimuraModelAssembly
-export _root_.UnitaryShimuraModels.ShimuraModelAssembly (isDifferential_comp₅ isIso_baseChange lIso_iff_cl_eq oLinear_baseChange specMap_algebraMap_comm)
+export _root_.UnitaryShimuraModels.ShimuraModelAssembly (isDifferential_comp₅ isIso_baseChange lIso_iff_cl_eq specMap_algebraMap_comm)
 open AbS Cl
 variable {k : Type} [Field k] [NumberField k] {D : Dat k}
 variable {Ω Ω' : Type} [Field Ω] [Field Ω'] {s : 𝓞 k →+* Ω} {σ : Ω →+* Ω'}
@@ -275,10 +274,6 @@ open AbS UnitaryShimuraModels.Cl AlgebraicGeometry.Polarisation AlgebraicGeometr
 open scoped MonoidalCategory
 
 variable {k : Type} [Field k] [NumberField k] {D : Dat k} {i : Lev D}
-section
-variable {O K : Type} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Field K] [Algebra O K]
-  [IsFractionRing O K] {g : ℕ} {Y : AbS O g} {X : AbS K g} {q : X.A ⟶ Y.A} (hb : IsBC (algebraMap O K) Y X q)
-end
 
 theorem exists_extension_over_valuationRing {O K : Type} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Field K] [Algebra O K]
     [IsFractionRing O K] (u : NaiveModuliObject i K) (Y : AbS O D.g) (q : u.X.A ⟶ Y.A) (hn : IsUnit (i.n : O))
@@ -435,7 +430,6 @@ end
 section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (bcEx_holds bcHom_holds GoodRed)
 theorem object_extension_holds : ExtObj := object_extension_of_objectBaseChange (objectBaseChange_of_hom_baseChange bcEx_holds bcHom_holds)
 end SG
 
@@ -458,7 +452,6 @@ noncomputable section
 namespace SG.TowerPointBaseChange
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.ShimuraModelAssembly
-export _root_.UnitaryShimuraModels.ShimuraModelAssembly (app_pointBaseChange)
 open AbS Cl
 variable {k : Type} [Field k] [NumberField k] {D : Dat k}
 variable {Ω Ω' : Type} [Field Ω] [Field Ω'] [IsAlgClosed Ω] [CharZero Ω] [IsAlgClosed Ω'] [CharZero Ω']
@@ -528,10 +521,10 @@ open NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS HomBaseChange ClRigid LieAlgebraBaseChange ExistsUniqueLieDifferential Rigid)
+export _root_.UnitaryShimuraModels (ClRigid)
 namespace TowerPointBaseChange
 open _root_.UnitaryShimuraModels.ShimuraModelAssembly
-export _root_.UnitaryShimuraModels.ShimuraModelAssembly (app_pointBaseChange pointBaseChange_injective epi_g hom_desc isBaseChange_comp_iso lIso_iff_cl_eq)
+export _root_.UnitaryShimuraModels.ShimuraModelAssembly (epi_g hom_desc isBaseChange_comp_iso)
 open AbS Cl
 variable {k : Type} [Field k] [NumberField k] {D : Dat k}
 variable {Ω Ω' : Type} [Field Ω] [Field Ω'] [IsAlgClosed Ω] [CharZero Ω] [IsAlgClosed Ω'] [CharZero Ω']

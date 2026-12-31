@@ -16,9 +16,9 @@ open CategoryTheory
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Modules.pullback Scheme Scheme.Modules Scheme.Modules.exteriorPower"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "ringCatSheaf Modules.pullback Modules Opens PresheafOfModules Modules.exteriorPower"
+p2m_export "AlgebraicGeometry.Scheme" "ringCatSheaf Modules.pullback Modules Opens PresheafOfModules"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "pullback presheaf presheafExteriorPower exteriorPower restrictPresheaf restrictPresheaf₀ restrictPresheafIsoRestrictPresheaf₀ sheafificationCompPullbackIso restrictOpen restrictOpenIsoPullback"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "pullback presheaf presheafExteriorPower restrictPresheaf restrictPresheaf₀ restrictPresheafIsoRestrictPresheaf₀ sheafificationCompPullbackIso restrictOpen restrictOpenIsoPullback"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 variable {X : Scheme.{u}}
@@ -246,7 +246,7 @@ end PresheafOfModules
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_Scheme_Modules_nonempty_exteriorPower_free_iso_unit.exteriorPower FermatProofs.S_AlgebraicGeometry_Scheme_Modules_nonempty_exteriorPower_free_iso_unit.PresheafOfModules"
 
 namespace PresheafOfModules
-p2m_export "PresheafOfModules" "sheafification presheaf sections map_id sheafificationAdjunction evaluation map ofPresheaf hom_ext evaluationJointlyReflectsLimits unit free restriction map_comp isSheaf_of_isLimit homMk obj ExteriorPower.mapₗ ExteriorPower.mapₗ_ιMulti ExteriorPower.mapₗ_smul ExteriorPower.presheafAb exteriorPower"
+p2m_export "PresheafOfModules" "sheafification presheaf sections map_id sheafificationAdjunction evaluation map ofPresheaf hom_ext evaluationJointlyReflectsLimits unit free restriction map_comp isSheaf_of_isLimit homMk obj"
 p2m_open "PresheafOfModules"
 
 lemma sum_app {C : Type*} [Category C] {R : Cᵒᵖ ⥤ RingCat.{u}} {M N : PresheafOfModules.{u} R}
@@ -272,9 +272,9 @@ p2m_reactivate "FermatProofs.S_AlgebraicGeometry_Scheme_Modules_nonempty_exterio
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme Scheme.Modules Scheme.Modules.exteriorPower"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "forget ringCatSheaf Modules Opens grothendieckTopology PresheafOfModules evaluation Modules.exteriorPower"
+p2m_export "AlgebraicGeometry.Scheme" "forget ringCatSheaf Modules Opens grothendieckTopology PresheafOfModules evaluation"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "hom_ext presheaf isSheaf map_smul exteriorPower"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "hom_ext presheaf isSheaf map_smul"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 open TopologicalSpace

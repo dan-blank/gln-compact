@@ -19,7 +19,7 @@ theorem aut_pairing_smul (g : P.flip.Aut) (χ : X) (y : Y) :
 
 variable {P} (b : P.Base)
 
-export RootSystem (posRoots mem_posRoots)
+export RootSystem (posRoots)
 
 section
 variable [Fintype ι] {G : Type*} [Group G] [MulAction G ι]

@@ -245,7 +245,6 @@ noncomputable section
 namespace VH.LevelShapeExistence
 open _root_.ArithmeticGroupCohomology
 open _root_.ArithmeticGroupCohomology.LevelShapeExistence
-export _root_.ArithmeticGroupCohomology.LevelShapeExistence (cc)
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F] {E : Cf l} {q N m : ℕ}
 variable {Λ : Type} [CommRing Λ] [Algebra (Aco E q N m) Λ] {U : PGLTwoLevelData F E q N m Λ}
 
@@ -278,7 +277,7 @@ theorem idx (h : U.Ok) (x : Pl F × ℕ) (hx : x ∈ U.I4) :
 end VH.LevelShapeExistence
 namespace VH
 open _root_.ArithmeticGroupCohomology
-export _root_.ArithmeticGroupCohomology (Aco IsUnitaryLocalEmbedding Level LocStr UnitaryLocalEmbeddingExists Shape UnitarySystemExists UUa unitaryComponent unitaryProductLevel₃)
+export _root_.ArithmeticGroupCohomology (IsUnitaryLocalEmbedding LocStr UnitaryLocalEmbeddingExists UnitarySystemExists)
 theorem shapeEx_of (hFS : FintzenShinPairExists) (hLU : UnitaryLocalEmbeddingExists) (hSy : UnitarySystemExists) (hLS : LocStr) : ShapeEx := by
   intro l _ F _ _ E q N m Λ _ _ U h
   obtain ⟨⟨J₀, lam, hF⟩, -⟩ := hFS F U.w₀ l m Fact.out h.pos.1 (h.spl _ h.w0.1).1

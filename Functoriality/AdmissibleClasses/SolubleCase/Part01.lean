@@ -26,7 +26,7 @@ end
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.SO
-export _root_.SolubleTowers (PP Sys RelativeGaloisSubgroup PrimeWithFrobenius MatchesAlmostEverywhere₂ Trs inc Coc IsEigenvalueMultiset IsVirtuallyAutomorphic HasFiniteLevel₅ Sol Rad)
+export _root_.SolubleTowers (PP Sys RelativeGaloisSubgroup PrimeWithFrobenius MatchesAlmostEverywhere₂ Trs inc Coc IsEigenvalueMultiset IsVirtuallyAutomorphic Sol)
 end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P
 section
@@ -115,7 +115,7 @@ end
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.SO
-export _root_.SolubleTowers (VAg MtA PP RelativeGaloisSubgroup MatchesAlmostEverywhere₂)
+export _root_.SolubleTowers (VAg MtA)
 end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P.SO.SolubleArtinTowers
 export _root_.SolubleTowers.SolubleArtinAutomorphy (ker_fld sol_step Mt_finset_sum)
@@ -156,7 +156,7 @@ end
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.SO
-export _root_.SolubleTowers (MtE PrimeWithFrobenius MonomialRepresentationOfCocycle Coc Chf Eig MtA VAg MatchesAlmostEverywhere₂ IsVirtuallyAutomorphic)
+export _root_.SolubleTowers (MtE MonomialRepresentationOfCocycle Chf Eig)
 end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P.SO.CocycleAutomorphy
 export _root_.SolubleTowers.MarkedCocycles (gal_over OrderFiveMarking main)
@@ -244,7 +244,7 @@ end
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.SO
-export _root_.SolubleTowers (Mono VAg VirtualIrreducibleCuspidal PP RelativeGaloisSubgroup IsVirtuallyAutomorphic Fix)
+export _root_.SolubleTowers (Mono VirtualIrreducibleCuspidal Fix)
 end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P
 section
@@ -314,7 +314,7 @@ end
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.SO
-export _root_.SolubleTowers (Eig MtA MonomialRepresentationOfCocycle VAg MtE Mono VirtualIrreducibleCuspidal ArtinReciprocityForCharacters L6 L7 L8 L9)
+export _root_.SolubleTowers (ArtinReciprocityForCharacters L6 L7 L8 L9)
 end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P.SO.CocycleAutomorphy
 export _root_.SolubleTowers.MarkedCocycles (aux_self)

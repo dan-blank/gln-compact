@@ -21,7 +21,7 @@ p2m_export "AlgebraicCurve" "Place.finite_setOf_restrict_eq Place RationalFuncti
 p2m_open "AlgebraicCurve"
 
 namespace Place
-p2m_export "AlgebraicCurve.Place" "mem_of_eval_monic_eq_zero finite_setOf_restrict_eq restrict ord_restrict ord ord_mul toValuationSubring"
+p2m_export "AlgebraicCurve.Place" "mem_of_eval_monic_eq_zero restrict ord_restrict ord ord_mul toValuationSubring"
 p2m_open "AlgebraicCurve.Place~ord_eq_zero_iff_adicValuation_eq_one~exists_ord_pos"
 
 section SupportTransfer

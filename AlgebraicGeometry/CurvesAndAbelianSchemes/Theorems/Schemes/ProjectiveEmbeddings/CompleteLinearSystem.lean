@@ -22,7 +22,7 @@ theorem map_map {V₁ V₂ V₃ : X.Opens} (h₂₁ : V₂ ≤ V₁) (h₃₂ : 
 
 end FrameL1Aux
 
-namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "Spec Scheme RingedSpace.isUnit_res_of_isUnit_germ Scheme.Modules Scheme.Modules.map_smul RingedSpace Scheme.ΓSpecIso Scheme.Modules.IsSectionBasis Scheme.Modules.IsInvertible Scheme.Modules.ProjPresentation Scheme.Modules.IsFrameOn Scheme.Modules.exists_projPresentation_of_iSup_eq_top" namespace Scheme p2m_export "AlgebraicGeometry.Scheme" "Γ empty toLocallyRingedSpace Modules Opens Modules.map_smul ΓSpecIso Modules.IsSectionBasis Modules.IsInvertible Modules.ProjPresentation Modules.IsFrameOn Modules.exists_projPresentation_of_iSup_eq_top" namespace Modules p2m_export "AlgebraicGeometry.Scheme.Modules" "presheaf isSheaf map_smul IsSectionBasis IsInvertible ProjPresentation IsFrameOn exists_projPresentation_of_iSup_eq_top" namespace BasisPresentation end AlgebraicGeometry.Scheme.Modules.BasisPresentation
+namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "Spec Scheme RingedSpace.isUnit_res_of_isUnit_germ Scheme.Modules Scheme.Modules.map_smul RingedSpace Scheme.ΓSpecIso Scheme.Modules.IsSectionBasis Scheme.Modules.IsInvertible Scheme.Modules.ProjPresentation Scheme.Modules.IsFrameOn Scheme.Modules.exists_projPresentation_of_iSup_eq_top" namespace Scheme p2m_export "AlgebraicGeometry.Scheme" "Γ empty toLocallyRingedSpace Modules Opens Modules.map_smul ΓSpecIso" namespace Modules p2m_export "AlgebraicGeometry.Scheme.Modules" "presheaf isSheaf map_smul" namespace BasisPresentation end BasisPresentation end Modules end Scheme end AlgebraicGeometry
 p2m_open_scoped "AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.Modules" in
 open _root_.AlgebraicGeometry.Scheme.Modules FrameL1Aux in
 
@@ -97,11 +97,11 @@ theorem AlgebraicGeometry.Scheme.Modules.BasisPresentation.isFrameOn_iSup
     rw [this, hg i]
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Spec Scheme RingedSpace.isUnit_res_of_isUnit_germ Scheme.Modules Scheme.Modules.map_smul RingedSpace Scheme.ΓSpecIso Scheme.Modules.IsSectionBasis Scheme.Modules.IsInvertible Scheme.Modules.ProjPresentation Scheme.Modules.IsFrameOn Scheme.Modules.exists_projPresentation_of_iSup_eq_top"
+p2m_export "AlgebraicGeometry" "Spec Scheme RingedSpace.isUnit_res_of_isUnit_germ Scheme.Modules Scheme.Modules.map_smul RingedSpace Scheme.ΓSpecIso"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Γ empty toLocallyRingedSpace Modules Opens Modules.map_smul ΓSpecIso Modules.IsSectionBasis Modules.IsInvertible Modules.ProjPresentation Modules.IsFrameOn Modules.exists_projPresentation_of_iSup_eq_top"
+p2m_export "AlgebraicGeometry.Scheme" "Γ empty toLocallyRingedSpace Modules Opens Modules.map_smul ΓSpecIso"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "presheaf isSheaf map_smul IsSectionBasis IsInvertible ProjPresentation IsFrameOn exists_projPresentation_of_iSup_eq_top"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "presheaf isSheaf map_smul"
 namespace BasisPresentation
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 

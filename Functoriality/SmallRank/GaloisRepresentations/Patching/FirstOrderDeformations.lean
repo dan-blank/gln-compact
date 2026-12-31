@@ -214,7 +214,6 @@ open scoped Matrix
 open Module CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LI.df3
 open _root_.PolarisedDeformation _root_.PolarisedDeformation.df3
-export _root_.PolarisedDeformation (Ad IsAdequateWithEigenvalues)
 variable {l : ℕ} [hl : Fact l.Prime] {a : ℕ} {E : Cf l} {F L : Fld}
 variable {T : Finset (Ideal Zb)} {ρb : Rep a (kl l)}
 variable (D : Ad E F L ρb) (hR : Res F L T E ρb) (hA : IsAdequateWithEigenvalues L E ρb) (N : ℕ)
@@ -277,7 +276,6 @@ theorem new_place (hsm : ∃ Nc : Fld, FiniteDimensional ℚ Nc ∧ ∀ g : Gal 
 end LI.df3
 namespace LI.df3
 open _root_.PolarisedDeformation _root_.PolarisedDeformation.df3
-export _root_.PolarisedDeformation (Ad IsAdequateWithEigenvalues)
 variable {l : ℕ} [hl : Fact l.Prime] {a : ℕ} {E : Cf l} {F L : Fld}
 variable {T : Finset (Ideal Zb)} {ρb : Rep a (kl l)}
 theorem pad_place (D : Ad E F L ρb) (hR : Res F L T E ρb) (N : ℕ) (B : Finset ℕ)
@@ -302,7 +300,6 @@ open scoped Matrix Pointwise
 open Module CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LI.df3
 open _root_.PolarisedDeformation _root_.PolarisedDeformation.df3
-export _root_.PolarisedDeformation (Ad TaylorWilesData₂)
 export _root_.PolarisedDeformation.df3 (mem_set not_same pr)
 variable {l : ℕ} [hl : Fact l.Prime] {a : ℕ} {E : Cf l} {F L : Fld}
 variable {T : Finset (Ideal Zb)} {ρb : Rep a (kl l)} (D : Ad E F L ρb) (hR : Res F L T E ρb)
@@ -362,8 +359,7 @@ open scoped Matrix Pointwise
 open Module CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LI.df3
 open _root_.PolarisedDeformation _root_.PolarisedDeformation.df3
-export _root_.PolarisedDeformation (Ad IsAdequateWithEigenvalues TaylorWilesData₂)
-export _root_.PolarisedDeformation.df3 (W0 pr)
+export _root_.PolarisedDeformation.df3 (W0)
 variable {l : ℕ} [hl : Fact l.Prime] {a : ℕ} {E : Cf l} {F L : Fld}
 variable {T : Finset (Ideal Zb)} {ρb : Rep a (kl l)} (D : Ad E F L ρb)
 variable (hR : Res F L T E ρb) (hA : IsAdequateWithEigenvalues L E ρb) (N : ℕ)
@@ -448,7 +444,6 @@ open scoped Matrix Pointwise
 open Module CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LI.df3
 open _root_.PolarisedDeformation _root_.PolarisedDeformation.df3
-export _root_.PolarisedDeformation (Ad IsAdequateWithEigenvalues)
 variable {l : ℕ} [hl : Fact l.Prime] {a : ℕ} {E : Cf l} {F L : Fld}
 variable {T : Finset (Ideal Zb)} {ρb : Rep a (kl l)} (D : Ad E F L ρb)
 variable (hR : Res F L T E ρb) (hA : IsAdequateWithEigenvalues L E ρb) (N : ℕ)
@@ -521,7 +516,6 @@ open scoped Matrix Pointwise
 open Module CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LI.df3
 open _root_.PolarisedDeformation _root_.PolarisedDeformation.df3
-export _root_.PolarisedDeformation (Ad IsAdequateWithEigenvalues)
 variable {l : ℕ} [hl : Fact l.Prime] {a : ℕ} {E : Cf l} {F L : Fld}
 variable {T : Finset (Ideal Zb)} {ρb : Rep a (kl l)} (D : Ad E F L ρb)
 variable (hR : Res F L T E ρb) (hA : IsAdequateWithEigenvalues L E ρb) (N : ℕ)
@@ -584,7 +578,6 @@ open scoped Matrix Pointwise
 open Module CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LI.df3
 open _root_.PolarisedDeformation _root_.PolarisedDeformation.df3
-export _root_.PolarisedDeformation (Ad)
 export _root_.PolarisedDeformation.df3 (kap)
 variable {l : ℕ} [hl : Fact l.Prime] {a : ℕ} {E : Cf l} {F L : Fld}
 variable {T : Finset (Ideal Zb)} {ρb : Rep a (kl l)} (D : Ad E F L ρb)
@@ -614,8 +607,8 @@ open scoped Matrix Pointwise
 open Module CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LI.df3
 open _root_.PolarisedDeformation _root_.PolarisedDeformation.df3
-export _root_.PolarisedDeformation (Ad IsAdequateWithEigenvalues lam)
-export _root_.PolarisedDeformation.df3 (Phi W0 chi dl)
+export _root_.PolarisedDeformation (lam)
+export _root_.PolarisedDeformation.df3 (Phi chi dl)
 variable {l : ℕ} [hl : Fact l.Prime] {a : ℕ} {E : Cf l} {F L : Fld}
 variable {T : Finset (Ideal Zb)} {ρb : Rep a (kl l)} (D : Ad E F L ρb)
 variable (hR : Res F L T E ρb) (hA : IsAdequateWithEigenvalues L E ρb) (N : ℕ)
@@ -677,8 +670,6 @@ open scoped Matrix Pointwise
 open Module CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LI.df3
 open _root_.PolarisedDeformation _root_.PolarisedDeformation.df3
-export _root_.PolarisedDeformation (Ad IsAdequateWithEigenvalues)
-export _root_.PolarisedDeformation.df3 (mem_Gal_cyc)
 variable {l : ℕ} [hl : Fact l.Prime] {a : ℕ} {E : Cf l} {F L : Fld}
 variable {T : Finset (Ideal Zb)} {ρb : Rep a (kl l)} (D : Ad E F L ρb)
 variable (hR : Res F L T E ρb) (hA : IsAdequateWithEigenvalues L E ρb) (N : ℕ)
@@ -778,8 +769,6 @@ open scoped Matrix Pointwise
 open Module CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LI.df3
 open _root_.PolarisedDeformation _root_.PolarisedDeformation.df3
-export _root_.PolarisedDeformation (Ad IsAdequateWithEigenvalues)
-export _root_.PolarisedDeformation.df3 (Phi W0 chi dl)
 variable {l : ℕ} [hl : Fact l.Prime] {a : ℕ} {E : Cf l} {F L : Fld}
 variable {T : Finset (Ideal Zb)} {ρb : Rep a (kl l)} (D : Ad E F L ρb)
 variable (hR : Res F L T E ρb) (hA : IsAdequateWithEigenvalues L E ρb) (N : ℕ)
@@ -822,7 +811,7 @@ theorem w0_bound (hfin : Module.Finite D.k (Submodule.span D.k (GreenbergWilesCo
 end LI.df3
 namespace LI.D
 open _root_.PolarisedDeformation _root_.PolarisedDeformation.D
-export _root_.PolarisedDeformation (Ad IsAdequateWithEigenvalues)
+export _root_.PolarisedDeformation (IsAdequateWithEigenvalues)
 open _root_.PolarisedDeformation.df3 hiding conj_mem_cyclotomicLayerGaloisGroup ad'_hom ad'_in ad'_one ad'_triv ad_hom ad_one ad_rho_in ad_rho_out adjoint_smooth ad_triv exists_trace_ne_zero_of_adequate chebotarev_cyclotomicLayer claim cocycle_coboundary_on_cyclotomicLayer adjointCocycle_conj adjointCocycle_inv adjointCocycle_one adjointCocycle_mul_of_trivial commutator_mem_cyclotomicLayerGaloisGroup comm_L conj_A sub_coboundary_eq_zero_of_mem_cyclotomicLayer sub_coboundary_mul sub_coboundary_eq_smul_one decomp e_eq_one_of_mem_gal_cyc exA exists_conj_F taylorWilesSnoc_ok_and_prj fin_k gal_inf_le_gal_cyc_pow_ee im_eq irr_cyclotomicLayerGaloisGroup lam_bound new_place nonempty pad_place residualRepOverResidueField rho_inv rho_inv' rho_inv_eq rho_mul rho_one rho_one_of rk_conj scal_of_comm setup span_rho tw_clause two_clause w0_bound in
 open _root_.RankTwoModularityLifting.LI.df3 in
 theorem taylorWilesData_exist : TaylorWilesDataExist₃ := fun _ _ _ _ _ _ _ _ D q N hR hA hfin hq => by

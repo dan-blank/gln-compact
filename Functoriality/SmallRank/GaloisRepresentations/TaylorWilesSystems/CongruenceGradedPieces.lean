@@ -9,7 +9,6 @@ open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR
 open _root_.TameTaylorWilesSystems
-export _root_.TameTaylorWilesSystems (Adm AlgebraicForms₃ Fv Gd Pl Small hk)
 noncomputable section
 namespace CgU
 open _root_.TameTaylorWilesSystems.CgU
@@ -147,7 +146,6 @@ open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR
 open _root_.TameTaylorWilesSystems
-export _root_.TameTaylorWilesSystems (Fv Gd Pl hk)
 noncomputable section
 namespace CgU
 open _root_.TameTaylorWilesSystems.CgU
@@ -381,7 +379,6 @@ open _root_.TameTaylorWilesSystems.TaylorWilesLevels hiding Ctx
 open _root_.TameTaylorWilesSystems.IwahoriCharacters _root_.AutomorphyLifting.LR.CongruenceIsotypicEigenvalues _root_.TameTaylorWilesSystems.CgF _root_.TameTaylorWilesSystems.IntegralTwistedLevel _root_.TameTaylorWilesSystems.ReducedTraces _root_.TameTaylorWilesSystems.IntegralEigenvalues₂ _root_.TameTaylorWilesSystems.HeckeOperatorCongruence _root_.TameTaylorWilesSystems.RootOfUnityEvaluation _root_.TameTaylorWilesSystems.GroupRingTwist _root_.AutomorphyLifting.LR.HeckeModuleSystems
 namespace IC
 open _root_.TameTaylorWilesSystems.CgU.IC
-export _root_.TameTaylorWilesSystems.CgU.IC (frob_gal)
 variable (c : IC)
 theorem close {ζ : Ql c.l} (hζ : ζ ^ (c.l ^ c.K) = 1) (x' : c.𝒜.X) {z : Fin c.D0 → Ql c.l}
     (hz : z ∈ c.RootOfUnityCoordinatePiece hζ x') (hz0 : z ≠ 0) (he : c.e.map (c.evZ hζ) *ᵥ z = z) (j : c.J) :
@@ -617,7 +614,7 @@ open _root_.TameTaylorWilesSystems.TaylorWilesLevels hiding Ctx
 open _root_.TameTaylorWilesSystems.IwahoriCharacters _root_.AutomorphyLifting.LR.CongruenceIsotypicEigenvalues _root_.TameTaylorWilesSystems.CgF _root_.TameTaylorWilesSystems.IntegralTwistedLevel _root_.TameTaylorWilesSystems.ReducedTraces _root_.TameTaylorWilesSystems.IntegralEigenvalues₂ _root_.TameTaylorWilesSystems.HeckeOperatorCongruence _root_.TameTaylorWilesSystems.RootOfUnityEvaluation _root_.TameTaylorWilesSystems.GroupRingTwist _root_.AutomorphyLifting.LR.HeckeModuleSystems
 namespace IC
 open _root_.TameTaylorWilesSystems.CgU.IC
-export _root_.TameTaylorWilesSystems.CgU.IC (frob_gal residueMap_eq_residue)
+export _root_.TameTaylorWilesSystems.CgU.IC (residueMap_eq_residue)
 variable (c : IC)
 theorem tr_σ (h : G) (hh : h ∈ Gal c.L) : (gen (c.𝒜.r c.x) h).val.trace = (gen c.σ h).val.trace := by
   obtain ⟨X, hX⟩ := c.iso

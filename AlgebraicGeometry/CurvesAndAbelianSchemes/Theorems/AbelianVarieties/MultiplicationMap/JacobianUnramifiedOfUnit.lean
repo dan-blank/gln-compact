@@ -17,7 +17,7 @@ namespace GoodReductionJacobian
 p2m_export "GoodReductionJacobian" "schemeHomOverComp schemeHomOverComp_coe RelativeGroupLaw RelativeGroupLaw.formallyUnramified_schemeNsmul_of_forall_sqZero"
 p2m_open "GoodReductionJacobian"
 namespace RelativeGroupLaw
-p2m_export "GoodReductionJacobian.RelativeGroupLaw" "nsmul nsmul_zero nsmul_succ nsmul_natural idPoint schemeNsmul pointGroup one_natural mul_one one mul_natural mk inv one_mul mul formallyUnramified_schemeNsmul_of_forall_sqZero"
+p2m_export "GoodReductionJacobian.RelativeGroupLaw" "nsmul nsmul_zero nsmul_succ nsmul_natural idPoint schemeNsmul pointGroup one_natural mul_one one mul_natural mk inv one_mul mul"
 p2m_open "GoodReductionJacobian.RelativeGroupLaw"
 
 variable {R : Type u} [CommRing R]
@@ -57,11 +57,10 @@ end RelativeGroupLaw
 end GoodReductionJacobian
 
 namespace GoodReductionJacobian
-p2m_export "GoodReductionJacobian" "schemeHomOverComp schemeHomOverComp_coe RelativeGroupLaw RelativeGroupLaw.formallyUnramified_schemeNsmul_of_forall_sqZero"
 p2m_open "GoodReductionJacobian"
 
 namespace RelativeGroupLaw
-p2m_export "GoodReductionJacobian.RelativeGroupLaw" "nsmul nsmul_zero nsmul_succ nsmul_natural idPoint schemeNsmul pointGroup one_natural mul_one one mul_natural mk inv one_mul mul formallyUnramified_schemeNsmul_of_forall_sqZero"
+p2m_export "GoodReductionJacobian.RelativeGroupLaw" "mul_one one mul_natural mk inv one_mul mul"
 p2m_open "GoodReductionJacobian.RelativeGroupLaw"
 
 variable {R : Type u} [CommRing R]
@@ -162,11 +161,10 @@ end RelativeGroupLaw
 end GoodReductionJacobian
 
 namespace GoodReductionJacobian
-p2m_export "GoodReductionJacobian" "schemeHomOverComp schemeHomOverComp_coe RelativeGroupLaw RelativeGroupLaw.formallyUnramified_schemeNsmul_of_forall_sqZero"
 p2m_open "GoodReductionJacobian"
 
 namespace RelativeGroupLaw
-p2m_export "GoodReductionJacobian.RelativeGroupLaw" "nsmul nsmul_zero nsmul_succ nsmul_natural idPoint schemeNsmul pointGroup one_natural mul_one one mul_natural mk inv one_mul mul formallyUnramified_schemeNsmul_of_forall_sqZero"
+p2m_export "GoodReductionJacobian.RelativeGroupLaw" "mul_one one mul_natural mk inv one_mul mul"
 p2m_open "GoodReductionJacobian.RelativeGroupLaw"
 
 variable {R : Type u} [CommRing R]
@@ -614,11 +612,10 @@ section IsUnitDischarge
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NeronModelInfra
 
 namespace GoodReductionJacobian
-p2m_export "GoodReductionJacobian" "schemeHomOverComp schemeHomOverComp_coe RelativeGroupLaw RelativeGroupLaw.formallyUnramified_schemeNsmul_of_forall_sqZero"
 p2m_open "GoodReductionJacobian"
 
 namespace RelativeGroupLaw
-p2m_export "GoodReductionJacobian.RelativeGroupLaw" "nsmul nsmul_zero nsmul_succ nsmul_natural idPoint schemeNsmul pointGroup one_natural mul_one one mul_natural mk inv one_mul mul formallyUnramified_schemeNsmul_of_forall_sqZero"
+p2m_export "GoodReductionJacobian.RelativeGroupLaw" "mul_one one mul_natural mk inv one_mul mul"
 p2m_open "GoodReductionJacobian.RelativeGroupLaw"
 
 variable {R : Type u} [CommRing R] [IsLocalRing R]
@@ -675,7 +672,7 @@ end IsUnitDischarge
 
 end
 
-namespace GoodReductionJacobian p2m_export "GoodReductionJacobian" "schemeHomOverComp schemeHomOverComp_coe RelativeGroupLaw RelativeGroupLaw.formallyUnramified_schemeNsmul_of_forall_sqZero" namespace RelativeGroupLaw p2m_export "GoodReductionJacobian.RelativeGroupLaw" "nsmul nsmul_zero nsmul_succ nsmul_natural idPoint schemeNsmul pointGroup one_natural mul_one one mul_natural mk inv one_mul mul formallyUnramified_schemeNsmul_of_forall_sqZero" end GoodReductionJacobian.RelativeGroupLaw
+namespace GoodReductionJacobian namespace RelativeGroupLaw p2m_export "GoodReductionJacobian.RelativeGroupLaw" "mul_one one mul_natural mk inv one_mul mul" end RelativeGroupLaw end GoodReductionJacobian
 p2m_open_scoped "GoodReductionJacobian GoodReductionJacobian.RelativeGroupLaw" in
 open CategoryTheory AlgebraicGeometry NeronModelInfra _root_.GoodReductionJacobian _root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_formallyUnramified_schemeNsmul_of_isUnit_of_isLocalRing.GoodReductionJacobian in
 theorem GoodReductionJacobian.RelativeGroupLaw.eq_one_of_sqZero_of_nsmul_eq_one_of_isUnit_of_isLocalRing

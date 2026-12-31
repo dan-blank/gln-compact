@@ -13,7 +13,7 @@ p2m_open "MvPolynomial HomogeneousLocalization AlgebraicGeometry FermatProofs.S_
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "ProjSpace.ratio ProjSpace.val_algebraMap"
 namespace ProjSpace
-p2m_export "AlgebraicGeometry.ProjSpace" "ratio val_algebraMap map"
+p2m_export "AlgebraicGeometry.ProjSpace" "map"
 namespace ChartLift
 p2m_open "AlgebraicGeometry.ProjSpace AlgebraicGeometry"
 

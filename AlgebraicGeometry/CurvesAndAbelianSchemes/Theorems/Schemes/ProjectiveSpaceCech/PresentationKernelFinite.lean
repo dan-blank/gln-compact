@@ -27,7 +27,7 @@ variable (σ : GradedModule.Presentation D)
 
 local notation "S" => MvPolynomial (Fin (n + 1)) R
 
-namespace GradedModule p2m_export "ProjSpaceCech.GradedModule" "d freeGrade freeGrade_of_nonneg free pi FD Presentation IsFinitelyGeneratedGradedModule Presentation.K_xMul_stable M xMul_mem_grade xMul grade xMul_comm" end GradedModule
+namespace GradedModule p2m_export "ProjSpaceCech.GradedModule" "d free M xMul_mem_grade xMul grade xMul_comm" end GradedModule
 p2m_open_scoped "ProjSpaceCech.GradedModule" in
 
 scoped instance GradedModule.F_module : Module S σ.F.M :=
@@ -188,7 +188,7 @@ theorem GradedModule.freeDegreeProjection_apply_of_mem_grade (d e : ℤ) {m : σ
       rw [ite_eq_left rfl]; exact hmk0.symm
     · rw [ite_eq_right hde]; rfl
 
-namespace GradedModule p2m_export "ProjSpaceCech.GradedModule" "d freeGrade freeGrade_of_nonneg free pi FD Presentation IsFinitelyGeneratedGradedModule Presentation.K_xMul_stable M xMul_mem_grade xMul grade xMul_comm" namespace Presentation p2m_export "ProjSpaceCech.GradedModule.Presentation" "F K K_xMul_stable ker d₀ surj fJ J hom" end GradedModule.Presentation
+namespace GradedModule p2m_export "ProjSpaceCech.GradedModule" "M xMul_mem_grade xMul grade xMul_comm" namespace Presentation p2m_export "ProjSpaceCech.GradedModule.Presentation" "F K ker d₀ surj fJ J hom" end Presentation end GradedModule
 p2m_open_scoped "ProjSpaceCech.GradedModule ProjSpaceCech.GradedModule.Presentation" in
 
 theorem GradedModule.Presentation.ker_isFG' [IsNoetherianRing R] : GradedModule.IsFinitelyGeneratedGradedModule σ.ker := by

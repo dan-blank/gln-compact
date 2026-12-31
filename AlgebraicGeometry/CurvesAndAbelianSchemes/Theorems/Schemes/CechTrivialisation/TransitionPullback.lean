@@ -13,9 +13,9 @@ universe u
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Hom.resLE_comp_ι morphismRestrict_ι Scheme.Modules.pullback Scheme.Hom Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Scheme Scheme.Modules.Hom.id_app Scheme.Modules.Hom.app Scheme.Hom.resLE_map Scheme.Hom.appTop Scheme.Modules Scheme.Hom.resLE_app_top IsAffineHom Scheme.Modules.CechTrivialisation Scheme.Modules.homEquiv_symm_app_pullbackLocalSection Scheme.Modules.pullbackComp_hom_app_comp_pullbackUnitIso_hom"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Hom.resLE_comp_ι ringCatSheaf Modules.pullback Hom.id_app Hom Γ Modules.Hom.comp_app Hom.app Modules.Hom topIso Modules.Hom.id_app Modules.Hom.app Hom.resLE_map Hom.appTop Hom.comp_app Modules Opens homOfLE_ι Hom.resLE_app_top restrict PresheafOfModules OrderedAffineCover Modules.CechTrivialisation Modules.homEquiv_symm_app_pullbackLocalSection Modules.pullbackComp_hom_app_comp_pullbackUnitIso_hom"
+p2m_export "AlgebraicGeometry.Scheme" "Hom.resLE_comp_ι ringCatSheaf Modules.pullback Hom.id_app Hom Γ Modules.Hom.comp_app Hom.app Modules.Hom topIso Modules.Hom.id_app Modules.Hom.app Hom.resLE_map Hom.appTop Hom.comp_app Modules Opens homOfLE_ι Hom.resLE_app_top restrict PresheafOfModules OrderedAffineCover"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "pullback presheaf Hom.comp_app Hom pseudofunctor_associativity Hom.id_app Hom.app pullbackCongr pullbackPushforwardAdjunction restrict map_smul pullbackComp pullbackUnitIso unitAutSection CechTrivialisation CechTrivialisation.comap pullbackLocalSection pullbackLocalSection_app homEquiv_symm_app_pullbackLocalSection pullbackComp_hom_app_comp_pullbackUnitIso_hom"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "pullback presheaf Hom.comp_app Hom pseudofunctor_associativity Hom.id_app Hom.app pullbackCongr pullbackPushforwardAdjunction restrict map_smul pullbackComp pullbackUnitIso unitAutSection CechTrivialisation.comap pullbackLocalSection pullbackLocalSection_app"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 variable {Y : Scheme.{u}}

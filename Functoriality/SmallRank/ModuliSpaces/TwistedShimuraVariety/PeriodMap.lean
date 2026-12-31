@@ -213,7 +213,7 @@ noncomputable section
 namespace TwistedShimuraGeometry.ComplexPointPresentation
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.PeriodMap₃
-export _root_.UnitaryShimuraModels.PeriodMap₃ (IsExp neg_ne neg_smul' prop_of)
+export _root_.UnitaryShimuraModels.PeriodMap₃ (neg_smul' prop_of)
 open AbS
 variable {c : TwistedCommonSetting} {i : Lev c.D}
 theorem addHom_inv_natCast_mul {W : Type} [AddCommGroup W] [Module ℂ W] (J : c.B →+ W) (n : ℕ) (hn : 0 < n) (y : c.B) :
@@ -358,12 +358,9 @@ noncomputable section
 namespace TwistedShimuraGeometry.ComplexPointPresentation
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.PeriodMap₃
-export _root_.UnitaryShimuraModels.PeriodMap₃ (CF IsExp mkExp val)
+export _root_.UnitaryShimuraModels.PeriodMap₃ (CF mkExp val)
 open AbS
 variable {c : TwistedCommonSetting} {i : Lev c.D}
-section
-variable {T : Type} [CommRing T] {g : ℕ} {X : AbS T g} {σ : T →+* ℂ} {Y : AbS ℂ g} {gA : Y.A ⟶ X.A}
-end
 theorem torsion_sections_eq_of_eq_at_point (hy : Hy) {Z : Type} [TopologicalSpace Z] [PreconnectedSpace Z] {T : Type} [CommRing T] [Algebra ℂ T]
     {g : ℕ} {X : AbS T g} {σ : Z → (T →+* ℂ)} (s s' : ∀ z, X.Pt (spm (σ z))) {m m' : ℕ} (hm : 0 < m) (hm' : 0 < m')
     (h : ∀ z, m • s z = 0) (h' : ∀ z, m' • s' z = 0) (hs : CF fun z => (s z).1) (hs' : CF fun z => (s' z).1)
@@ -436,7 +433,7 @@ noncomputable section
 namespace TwistedShimuraGeometry.ComplexPointPresentation
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.PeriodMap₃
-export _root_.UnitaryShimuraModels.PeriodMap₃ (CF LL LL_bijective_of_linearIndependent linearCombination_mem_span_iff P_over fib_ext psh psh_val)
+export _root_.UnitaryShimuraModels.PeriodMap₃ (LL LL_bijective_of_linearIndependent linearCombination_mem_span_iff P_over fib_ext psh psh_val)
 open AbS
 variable {c : TwistedCommonSetting} {i : Lev c.D} {T : Type} [CommRing T] [Algebra ℂ T]
 theorem exists_isLatticePresentation_family (hy : Hy) [IsNoetherianRing T] {Z : Type} [TopologicalSpace Z] [PreconnectedSpace Z] {o : NaiveModuliObject₂ i T}
@@ -586,7 +583,7 @@ noncomputable section
 namespace TwistedShimuraGeometry.ComplexPointPresentation
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.PeriodMap₃
-export _root_.UnitaryShimuraModels.PeriodMap₃ (neg_ne vecMul_rows)
+export _root_.UnitaryShimuraModels.PeriodMap₃ (vecMul_rows)
 open AbS
 variable {c : TwistedCommonSetting} {i : Lev c.D} {T : Type} [CommRing T] [Algebra ℂ T]
 theorem chart_ex (hy : Hy) [Algebra.FiniteType ℂ T] (n : ℕ) [Algebra.IsStandardSmoothOfRelativeDimension n ℂ T]
@@ -833,7 +830,7 @@ noncomputable section
 namespace TwistedShimuraGeometry.ComplexPointPresentation
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.PeriodMap₃
-export _root_.UnitaryShimuraModels.PeriodMap₃ (kap_eq neg_ne)
+export _root_.UnitaryShimuraModels.PeriodMap₃ (kap_eq)
 open AbS
 variable {c : TwistedCommonSetting} {i : Lev c.D} {E : PeriodMapSetting c i} {ω : Coc E.S.X} (W : HodgeBundleData E.S ω) {T : Type} [CommRing T] [Algebra ℂ T]
 theorem at_fr (hy : Hy) {a : ω.I} {φ : Γ(E.S.X, ω.U a) →+* T} {y : Sp T ⟶ E.Y} (h : y ≫ E.f = spm (algebraMap ℂ T))
@@ -1052,7 +1049,6 @@ noncomputable section
 namespace TwistedShimuraGeometry.ComplexPointPresentation
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.PeriodMap₃
-export _root_.UnitaryShimuraModels.PeriodMap₃ (IsExp exp_app)
 open AbS Cl
 variable {c : TwistedCommonSetting}
 def obP (i : Lev c.D) (p : c.ComplexTowerPoint) : AbelianVarietyWithLevel c i :=
@@ -1947,7 +1943,7 @@ namespace HilbertGaloisRepresentation
 section
 namespace TwistedShimuraGeometry
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (Entry LevelStructureCalculus ModuliObjectBaseChange UniformisationInFamilies RelCalc)
+export _root_.UnitaryShimuraModels (ModuliObjectBaseChange UniformisationInFamilies)
 open _root_.HilbertGaloisRepresentation.TwistedShimuraGeometry.ComplexPointPresentation in
 open _root_.UnitaryShimuraModels.PeriodMap₃ hiding At Cmp comparison_holds₂ Cnt auxiliary_statement_holds₃ Disc periodDiscreteness_holds IsEquivalentThrough Fib Fr HasFrameDeterminant₂ GG FiniteAdelicUnitGroupData IsSameLevelPoint HasHolomorphicLift₂ Hy TripleClasses₂ J_div addHom_inv_natCast_mul Lat AbelianVarietyWithLevel₂ One one_holds₂ IsPeriodPresentation Pr0 PresentationTransport presentationTransport_holds₂ PresentationIsomorphism presentationIsomorphism_holds₂ PresentationOfUniformisation presentationOfUniformisation_holds exists_isPeriodPresentation_of_uniformisation NegTransposeInverseForm dotProduct_negTransposeInverseForm PeriodMapSetting₂ SpanPsi spanPsi_holds aB aC aC' at_fr baseChange_of_localBaseChange_complex beta_eq chart_ex cls cnt_pt countable_B countable_k dv eV_emb emb embeddingAddHom₂ adelicInvMulAddHom invMulAddMonoidHom₂ embeddingAddHom_apply₂ embNsmul emb_add emb_gam emb_mul emb_nsmul embedding_ratScalar_mul emb_rat emb_tors eq1_of exists_gamma fac presentationTransition₂ presentationTransition_mul_order₂ presentationTransition_mul_right₂ apply_presentationTransition₂ fam exists_continuous_period_fibres exists_isLatticePresentation_family₂ smul_sub_mem_lattice exists_hasFrameDeterminant₂ exists_frame_matrix_of_isPeriodPresentation fr_at fr_gam fr_hol fr_of frm traceFormLeftAddHom traceFormRightAddHom frm_add_left frm_add_right frm_eq frm_ne frm_nondeg traceForm_ratScalar_mul_left₂ traceForm_ratScalar_mul_right₂ frm_scale herm herm_inv isSameLevelPoint_iff hol hom_of instCharZeroB instFiniteDimensionalRatB exists_iso_of_localBaseChange_id kap_mem preimageLattice lat_fg loc lor mem_preimageLattice mkT exists_localBaseChange_of_point comp_eq_point_of_localBaseChange neg_iff neg_mem' neg_rel ob obP one_tmul_rat over_rho perEx pos_of_sign pres psi_inv_mul psi_mul_inv psi_rat psi_rel psi_star ratToRatAdele rB mul_ratScalar_mul_comm ratScalar_mul ratScalar_natCast_mul₂ ratScalar_one₂ eq_one_of_rationalUnit_eq_one sim_h smul_emb nsmul_smul_comm₂ star_ratScalar₂ str_eq taut three_le torsion_family_eq_of_connected tr rationalTrace_map_add rationalTrace_one_ne_zero₃ rationalTrace_map_one_ne_zero rationalTrace_ratScalar_mul tr_fix tr_mulVec uu uu_mkT uu_ne_zero uu_mem_neg uu_eq_smul_of_conj vecMul_cancel vv star_vv_vecMul triple_vector_apply_eq weil_step in
 theorem period_exists_of_uniformisation (per : UniformisationInFamilies) (uniformisationExists₄ : UniformisationExists) (unsurj : UniformisationSurjective₂) (uniff : UniformisationRelIffHom) (ent : Entry) (lv : LevelStructureCalculus)

@@ -119,7 +119,7 @@ theorem main
 end AlgebraicGeometry.TildePullbackCompAux
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Spec.map_comp Scheme.Modules.pushforwardCongr Scheme.Modules.pullback tilde.adjunction moduleSpecΓFunctor Spec Spec.map Scheme pullbackSpecIso Scheme.Modules.pullbackCongr tilde.functor Scheme.Modules tilde Scheme.Modules.pushforwardCongr_hom_app_app Scheme.Modules.pullbackComp tilde.pullbackSpecIso tilde.pullbackSpecIso_unit"
+p2m_export "AlgebraicGeometry" "Spec.map_comp Scheme.Modules.pushforwardCongr Scheme.Modules.pullback tilde.adjunction moduleSpecΓFunctor Spec Spec.map Scheme pullbackSpecIso Scheme.Modules.pullbackCongr tilde.functor Scheme.Modules tilde Scheme.Modules.pushforwardCongr_hom_app_app Scheme.Modules.pullbackComp"
 namespace TildePullbackCompAux
 p2m_open "AlgebraicGeometry"
 

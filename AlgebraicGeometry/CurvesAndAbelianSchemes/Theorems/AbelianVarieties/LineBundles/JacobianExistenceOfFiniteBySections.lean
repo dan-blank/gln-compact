@@ -897,7 +897,7 @@ open scoped CategoryTheory.MonObj
 attribute [local instance] MvPolynomial.gradedAlgebra
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Surjective LocallyOfFiniteType Spec IsIntegral Scheme LocallyOfFiniteType.jacobsonSpace exists_over_hom_base_closedPoint_eq_of_isClosed_singleton"
+p2m_export "AlgebraicGeometry" "Surjective LocallyOfFiniteType Spec IsIntegral Scheme LocallyOfFiniteType.jacobsonSpace"
 namespace Scheme
 p2m_export "AlgebraicGeometry.Scheme" "forget mk"
 namespace TranslateCore

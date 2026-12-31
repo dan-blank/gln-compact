@@ -46,9 +46,6 @@ theorem sim_one {a : D.G} (ha : ∀ y, a • y ∈ D.Λ ↔ y ∈ D.Λ) :
     have := Rat.num_pos.2 hc
     exact Rat.ext (by rw [Rat.num_one]; omega) h1
   exact ⟨u, by simpa [h3] using h⟩
-section
-variable {R : Type} [CommRing R] {g g' : ℕ} {X : AbS R g} {Y : AbS R g'}
-end
 theorem kottwitzCondition_of_iso {T : Type} [CommRing T] {s : 𝓞 k →+* T} {X Y : AbS T D.g} {i : D.O →+* End X} {j : D.O →+* End Y}
     (θ : Hom X Y) [IsIso (Hom.m θ)] (h : IsOrderLinearHom i j θ) (K : KottwitzCondition D s X i) : KottwitzCondition D s Y j := by
   obtain ⟨d, Dv, h1, h2⟩ := K
@@ -65,7 +62,7 @@ noncomputable section
 namespace SG.Lvc
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Lvc
-export _root_.UnitaryShimuraModels.Lvc (W app_inj app_surj mem_polarisationKernel_iff_weilPairing locallyIso_iff_class_eq lIso_pb_iff_pbc_cl_eq app_orderActionOnPoints isOrderLinearHom_iff)
+export _root_.UnitaryShimuraModels.Lvc (W app_inj app_surj mem_polarisationKernel_iff_weilPairing locallyIso_iff_class_eq lIso_pb_iff_pbc_cl_eq isOrderLinearHom_iff)
 open AbS Cl
 variable {k : Type} [Field k] [NumberField k] {D : Dat k} {Ω : Type} [Field Ω]
 theorem nsmul_inv (m : ℕ) (hm : 0 < m) (y : D.V) : m • ((m : ℚ)⁻¹ • y) = y := by
@@ -237,7 +234,7 @@ noncomputable section
 namespace SG.HeckeRelationCalculus
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.HeckeRelationCalculus
-export _root_.UnitaryShimuraModels.HeckeRelationCalculus (IsogCrit app_nsmul_hom ker_of_sameCl oLinear_app_comm ptDet sameCl_tensorPower_pullback_iff)
+export _root_.UnitaryShimuraModels.HeckeRelationCalculus (IsogCrit app_nsmul_hom ker_of_sameCl oLinear_app_comm ptDet)
 open AbS Cl
 
 
@@ -351,7 +348,7 @@ noncomputable section
 namespace SG.HeckeRelationCalculus
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.HeckeRelationCalculus
-export _root_.UnitaryShimuraModels.HeckeRelationCalculus (IsogCrit hfac hom_app_id kEq_one_pb_of_iso neg_comm ptDet sameCl_tensorPower_pullback_iff)
+export _root_.UnitaryShimuraModels.HeckeRelationCalculus (hfac kEq_one_pb_of_iso neg_comm)
 open AbS Cl
 variable {k : Type} [Field k] [NumberField k] {D : Dat k} {Ω : Type} [Field Ω] [IsAlgClosed Ω] [CharZero Ω]
   {s : 𝓞 k →+* Ω}
@@ -439,7 +436,7 @@ noncomputable section
 namespace SG.Lvc
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Lvc
-export _root_.UnitaryShimuraModels.Lvc (W app_inj app_surj exists_A exists_inv exists_u lIso_pb_iff_pbc_cl_eq app_orderActionOnPoints isOrderLinearHom_iff)
+export _root_.UnitaryShimuraModels.Lvc (exists_A exists_inv exists_u)
 open AbS Cl
 variable {k : Type} [Field k] [NumberField k] {D : Dat k} {Ω : Type} [Field Ω] {s : 𝓞 k →+* Ω} {i : Lev D}
 def Mid (i : Lev D) (p p' : InfiniteLevelPoint D s) (α : Hom p.X p'.X) : Prop :=
@@ -572,7 +569,7 @@ noncomputable section
 namespace SG.HeckeRelationCalculus
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.HeckeRelationCalculus
-export _root_.UnitaryShimuraModels.HeckeRelationCalculus (IsogCrit app_nsmul_hom hfac hom_ext_app ptDet sameCl_tensorPower_pullback_iff)
+export _root_.UnitaryShimuraModels.HeckeRelationCalculus (hom_ext_app)
 open AbS Cl
 
 def SimConst : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (Ω : Type) [Field Ω] [IsAlgClosed Ω]
@@ -775,7 +772,7 @@ theorem mem_polarisationKernel_pullback_iff {δ : D.G} {p p' : InfiniteLevelPoin
 end SG.HeckeRelationIntegrality
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS bcEx_holds clCalc_of_bcEx RatModInt)
+export _root_.UnitaryShimuraModels (bcEx_holds clCalc_of_bcEx)
 open _root_.IwahoriModel.SG.HeckeRelationIntegrality
 open _root_.UnitaryShimuraModels.HeckeRelationIntegrality hiding inK_pullback_iff pair_eq smul_nat smul_rat
 open _root_.IwahoriModel.SG.HeckeRelationCalculus
@@ -836,7 +833,6 @@ noncomputable section
 namespace SG.HeckeRelationCalculus
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.HeckeRelationCalculus
-export _root_.UnitaryShimuraModels.HeckeRelationCalculus (IsogCrit)
 open AbS Cl
 variable {k : Type} [Field k] [NumberField k] {D : Dat k} {Ω : Type} [Field Ω] [IsAlgClosed Ω] [CharZero Ω]
   {s : 𝓞 k →+* Ω}
@@ -865,7 +861,7 @@ theorem rel_K (rig : Rigid) (ic : IsogCrit) (isog : IsogOf) (fac : Factor) (cc :
 end SG.HeckeRelationCalculus
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS ClCalc Factor isogCrit_holds IsogOf Rigid RosatiCalculus)
+export _root_.UnitaryShimuraModels (Factor isogCrit_holds IsogOf Rigid)
 open _root_.IwahoriModel.SG.HeckeRelationCalculus
 open _root_.UnitaryShimuraModels.HeckeRelationCalculus hiding SimConst aut_id div_hom div_nsmul dvd_of_tors eq_of_principal oLinear_quasiInverse exists_quasiInverse_of_marking rel_K rel_inv rel_one_iso rel_refl rel_rescale rel_trans smul_nsmul'
 theorem RelCalc_of (rig : Rigid) (isog : IsogOf) (fac : Factor) (cc : ClCalc) (rc : RosatiCalculus) (ic : IsogCrit) :

@@ -24,7 +24,7 @@ section PiCochains
 
 variable {R : Type u} [CommRing R]
 
-namespace GradedModule p2m_export "ProjSpaceCech.GradedModule" "monMul monMul_add_apply monMul_mem_grade Frac sec sec.mk sec_mk_eq secIncl cochain faceRes d d_apply H pi mk M xMul" end GradedModule
+namespace GradedModule p2m_export "ProjSpaceCech.GradedModule" "mk M xMul" end GradedModule
 p2m_open_scoped "ProjSpaceCech.GradedModule" in
 
 def GradedModule.piComm {α : Type*} {β : Type*} (M : α → β → Type*)

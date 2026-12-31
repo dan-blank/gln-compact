@@ -5,7 +5,7 @@ noncomputable section
 namespace RankTwoForms.Lattices
 open Matrix Filter Topology NumberField
 open scoped MatrixGroups
-export Maass.Adelic (upper lower coe_upper coe_lower upper_add lower_add upper_zero lower_zero)
+export Maass.Adelic (upper lower coe_upper upper_add lower_add lower_zero)
 
 abbrev G := SL(2, Adele)
 instance : MeasurableSpace G := borel _

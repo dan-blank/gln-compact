@@ -76,7 +76,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS spm)
 namespace HeckeLevelMaps
 open _root_.UnitaryShimuraModels.HeckeMaps
 export _root_.UnitaryShimuraModels.HeckeMaps (Desc)
@@ -114,7 +113,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (EtTrick Glue)
 
 end SG
 
@@ -237,7 +235,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (Glue Sp spm)
 def HeckeLevelMaps.ForgetLoc : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (i : Lev D) (M : ℕ)
   (hM : 0 < M) (K : Type) [Field K] [CharZero K] (s₀ : 𝓞 k →+* K) (S : Sh (i.full M hM) s₀) (S' : Sh i s₀),
   Function.Injective s₀ → ∀ (T : Type) [CommRing T] (w : Sp T ⟶ S.X), IsOpenImmersion w →
@@ -275,7 +272,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (Glue Sp)
 
 theorem HeckeLevelMaps.forgetExists_of_local (fl : HeckeLevelMaps.ForgetLoc) (gl : Glue) (lc : LevelStructureCalculus) (en : Entry) (rc : RelCalc) :
     HeckeLevelMaps.ForgetEx := by
@@ -347,7 +343,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS Sp spm)
 def HeckeLevelMaps.TorsLoc : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (i : Lev D) (M : ℕ)
   (hM : 0 < M) (K : Type) [Field K] [CharZero K] (s₀ : 𝓞 k →+* K) (S : Sh (i.full M hM) s₀),
   Function.Injective s₀ → ∀ (T : Type) [CommRing T] (w : Sp T ⟶ S.X), IsOpenImmersion w →

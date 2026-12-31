@@ -14,9 +14,9 @@ p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Modules.pullback Spec Scheme Scheme.Modules.pullbackPushforwardAdjunction Scheme.Modules Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.specMap Scheme.Modules.exists_linearEquiv_sections_baseChange_of_locallyTrivial"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "ringCatSheaf Modules.pullback Γ Modules.pullbackPushforwardAdjunction Modules Opens TwoAffineOpenCover TwoAffineOpenCover.specMap Modules.exists_linearEquiv_sections_baseChange_of_locallyTrivial"
+p2m_export "AlgebraicGeometry.Scheme" "ringCatSheaf Modules.pullback Γ Modules.pullbackPushforwardAdjunction Modules Opens"
 namespace TwoAffineOpenCover
-p2m_export "AlgebraicGeometry.Scheme.TwoAffineOpenCover" "sectionsOf specMap pullback isAffineOpen_U0 isAffineOpen_inf U1 U0 isAffineOpen_U1"
+p2m_export "AlgebraicGeometry.Scheme.TwoAffineOpenCover" "sectionsOf pullback isAffineOpen_U0 isAffineOpen_inf U1 U0 isAffineOpen_U1"
 namespace SectionsBCDatum
 p2m_open "AlgebraicGeometry.Scheme.TwoAffineOpenCover AlgebraicGeometry.Scheme AlgebraicGeometry"
 

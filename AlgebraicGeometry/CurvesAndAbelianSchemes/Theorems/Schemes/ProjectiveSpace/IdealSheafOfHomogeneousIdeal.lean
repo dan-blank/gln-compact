@@ -66,7 +66,7 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Opens.topIso_inv Scheme.IdealSheafData.equivOfIsAffine Proj.pullbackAwayιIso_hom_SpecMap_awayMap_right Proj.opensRange_awayι Scheme.IdealSheafData.comap_comp Scheme.Hom Scheme.Hom.appLE_comp_appLE Proj.pullbackAwayιIso_hom_SpecMap_awayMap_left Proj.basicOpenIsoSpec IsAffine Spec Scheme.Hom.id_appTop Spec.map Scheme.ΓSpecIso_inv_naturality Scheme Proj.awayι Scheme.IdealSheafData.equivOfIsAffine_apply Scheme.Hom.comp_appTop Proj Proj.pullbackAwayιIso isAffineOpen_top Scheme.IdealSheafData.equivOfIsAffine_symm_apply Proj.isAffineOpen_basicOpen Proj.basicOpen Proj.basicOpenIsoAway_hom Scheme.Opens Scheme.IdealSheafData.ofIdealTop Proj.awayToSection Proj.basicOpenToSpec_app_top Proj.basicOpenIsoSpec_hom Scheme.Opens.ι_preimage_self Scheme.Opens.ι_appLE Scheme.IdealSheafData Scheme.ΓSpecIso Scheme.Hom.appLE_eq_app ProjSpace.X_mem_one ProjSpace.affineOpenCover Scheme.IdealSheafData.ideal_comap_of_le Scheme.IdealSheafData.exists_comap_eq_of_openCover Scheme.IdealSheafData.comap_ofIdealTop"
 namespace ProjSpace
-p2m_export "AlgebraicGeometry.ProjSpace" "X_mem_one affineOpenCover map"
+p2m_export "AlgebraicGeometry.ProjSpace" "map"
 namespace K0
 p2m_open "AlgebraicGeometry.ProjSpace AlgebraicGeometry"
 
@@ -153,9 +153,8 @@ end
 noncomputable section
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.Opens.topIso_inv Scheme.IdealSheafData.equivOfIsAffine Proj.pullbackAwayιIso_hom_SpecMap_awayMap_right Proj.opensRange_awayι Scheme.IdealSheafData.comap_comp Scheme.Hom Scheme.Hom.appLE_comp_appLE Proj.pullbackAwayιIso_hom_SpecMap_awayMap_left Proj.basicOpenIsoSpec IsAffine Spec Scheme.Hom.id_appTop Spec.map Scheme.ΓSpecIso_inv_naturality Scheme Proj.awayι Scheme.IdealSheafData.equivOfIsAffine_apply Scheme.Hom.comp_appTop Proj Proj.pullbackAwayιIso isAffineOpen_top Scheme.IdealSheafData.equivOfIsAffine_symm_apply Proj.isAffineOpen_basicOpen Proj.basicOpen Proj.basicOpenIsoAway_hom Scheme.Opens Scheme.IdealSheafData.ofIdealTop Proj.awayToSection Proj.basicOpenToSpec_app_top Proj.basicOpenIsoSpec_hom Scheme.Opens.ι_preimage_self Scheme.Opens.ι_appLE Scheme.IdealSheafData Scheme.ΓSpecIso Scheme.Hom.appLE_eq_app ProjSpace.X_mem_one ProjSpace.affineOpenCover Scheme.IdealSheafData.ideal_comap_of_le Scheme.IdealSheafData.exists_comap_eq_of_openCover Scheme.IdealSheafData.comap_ofIdealTop"
+p2m_export "AlgebraicGeometry" "Scheme.Opens.topIso_inv Scheme.IdealSheafData.equivOfIsAffine Proj.pullbackAwayιIso_hom_SpecMap_awayMap_right Proj.opensRange_awayι Scheme.IdealSheafData.comap_comp Scheme.Hom Scheme.Hom.appLE_comp_appLE Proj.pullbackAwayιIso_hom_SpecMap_awayMap_left Proj.basicOpenIsoSpec IsAffine Spec Scheme.Hom.id_appTop Spec.map Scheme.ΓSpecIso_inv_naturality Scheme Proj.awayι Scheme.IdealSheafData.equivOfIsAffine_apply Scheme.Hom.comp_appTop Proj Proj.pullbackAwayιIso isAffineOpen_top Scheme.IdealSheafData.equivOfIsAffine_symm_apply Proj.isAffineOpen_basicOpen Proj.basicOpen Proj.basicOpenIsoAway_hom Scheme.Opens Scheme.IdealSheafData.ofIdealTop Proj.awayToSection Proj.basicOpenToSpec_app_top Proj.basicOpenIsoSpec_hom Scheme.Opens.ι_preimage_self Scheme.Opens.ι_appLE Scheme.IdealSheafData Scheme.ΓSpecIso Scheme.Hom.appLE_eq_app"
 namespace ProjSpace
-p2m_export "AlgebraicGeometry.ProjSpace" "X_mem_one affineOpenCover map"
 namespace K0
 p2m_open "AlgebraicGeometry.ProjSpace AlgebraicGeometry"
 

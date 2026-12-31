@@ -7,7 +7,7 @@ open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR
 open _root_.TameTaylorWilesSystems
-export _root_.TameTaylorWilesSystems (Adm Fv Gd Iso Pl cap uniformiserDiagonal₂)
+export _root_.TameTaylorWilesSystems (cap uniformiserDiagonal₂)
 noncomputable section
 namespace CongruenceEigenvectors
 open _root_.TameTaylorWilesSystems.CommonEigenvector₂
@@ -117,7 +117,7 @@ open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 namespace LR
 open _root_.TameTaylorWilesSystems
-export _root_.TameTaylorWilesSystems (Adm Fv Gd Iso Pl rc)
+export _root_.TameTaylorWilesSystems (rc)
 noncomputable section
 namespace CongruencePoint
 open _root_.TameTaylorWilesSystems.IwahoriLevelPoints₂

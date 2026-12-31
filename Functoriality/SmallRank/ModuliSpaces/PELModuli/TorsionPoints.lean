@@ -13,7 +13,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS AbelianSchemeBaseChangeExists HomBaseChange Glue Sp spm)
 open AbS
 
 theorem Hk.torsLoc_of_objectBaseChange (ob : ObjectBaseChangeCompatibility) (gl : Glue) (lc : LevelStructureCalculus) : Hk.TorsLoc := by

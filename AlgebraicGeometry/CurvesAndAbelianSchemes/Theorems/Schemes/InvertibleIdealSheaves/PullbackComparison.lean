@@ -141,7 +141,7 @@ p2m_export "AlgebraicGeometry" "Scheme.Hom.resLE_comp_ι Scheme.Hom.map_appLE Sc
 namespace Scheme
 p2m_export "AlgebraicGeometry.Scheme" "Hom.resLE_comp_ι Hom.map_appLE Modules.Hom.app_smul Opens.topIso_inv ringCatSheaf Modules.pushforward Modules.pullback Hom Γ Opens.ι_appIso topIso_hom Modules.Hom Hom.appTop Opens.topIso_hom affineOpens isBasis_affineOpens Modules Hom.ker_apply Opens Hom.appLE_map Hom.resLE_app_top Opens.ι_image_top restrict IdealSheafData"
 namespace IdealSheafData
-p2m_export "AlgebraicGeometry.Scheme.IdealSheafData" "comap_comp map subscheme subschemeι_app_surjective ideal inclusion subschemeι comap ker_subschemeι_app ideal_comap_of_isOpenImmersion moduleToPushforwardComapModule pullbackModuleComparison module moduleι range_moduleIota_app_and_injective"
+p2m_export "AlgebraicGeometry.Scheme.IdealSheafData" "comap_comp map subscheme subschemeι_app_surjective ideal inclusion subschemeι comap ker_subschemeι_app ideal_comap_of_isOpenImmersion"
 p2m_open "AlgebraicGeometry.Scheme.IdealSheafData AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 open Opposite TopologicalSpace

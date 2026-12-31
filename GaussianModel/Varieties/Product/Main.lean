@@ -107,7 +107,7 @@ theorem Smooth.exists_opposite {W : Problem (S.prod S) F Unit} (h : γ.Smooth W)
 variable {X} in
 theorem line_mem (a : ℕ) : Λ.line X γ (fun _ => a) ∈ γ.rational X := by simpa [ray] using ray_mem (X := X) (γ := γ) a
 
-export Product (mul_mem box_mem Δ_mem transpose_mem app_mem comp_mem)
+export Product (mul_mem box_mem Δ_mem transpose_mem comp_mem)
 
 variable (γ) in
 theorem exists_omega : ∃ a₁ a₂ : ℕ, ∃ u ∈ γ.rational X, IsUnit u ∧ ∀ (a₀ a : ℕ) (N : Problem S (UltraPower R γ.filter) Unit) (c : ℝ) f, a₀ + a₂ ≤ a → γ.all.RegularFrom a₀ N → 0 < c →

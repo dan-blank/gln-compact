@@ -4,7 +4,7 @@ import Functoriality.SmallRank.GaloisRepresentations.SolubleArtin.PairOfPlaces
 import Functoriality.SmallRank.GaloisRepresentations.SolubleArtin.AlmostEverywhereMatching
 import Functoriality.SmallRank.GaloisRepresentations.SolubleArtin.InductionConfiguration
 namespace AdmissibleClasses.P.SO
-export _root_.SolubleTowers (MonomialRepresentationOfCocycle Coc Chf ExU MtE MatchesAlmostEverywhere₂ PrimeWithFrobenius IsEigenvalueMultiset RtG Eig Kap Trs RelativeGaloisSubgroup inc)
+export _root_.SolubleTowers (ExU RtG)
 end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P.SO.CocycleCharacterValues
 export _root_.SolubleTowers.PointCocycles (cocycle_character_eq_one_of_trivial stab_field prim_root isTotallyComplex_mono root_char close_lvl gal_sup exists_cocycle_pow_character_eq exists_place_above_degree_one)
@@ -124,7 +124,6 @@ end
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.SO
-export _root_.SolubleTowers (MtE MonomialRepresentationOfCocycle Kap)
 end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P
 section
@@ -141,7 +140,6 @@ end AdmissibleClasses.P
 namespace AdmissibleClasses.P.SO.CocycleCharacterValues
 end AdmissibleClasses.P.SO.CocycleCharacterValues
 namespace AdmissibleClasses.P.SO
-export _root_.SolubleTowers (RtG Eig MonomialRepresentationOfCocycle ExU Kap MtE Trs RelativeGaloisSubgroup PrimeWithFrobenius IsEigenvalueMultiset)
 end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P
 section
@@ -218,14 +216,11 @@ end
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.SO
-export _root_.SolubleTowers (RelativeGaloisSubgroup HasFiniteLevel₅ PrimeCyclicTowerLe Coc Fix Trs MonomialRepresentationOfCocycle MtA MatchesAlmostEverywhere₂ chO Chf)
+export _root_.SolubleTowers (chO)
 end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P.SO.ArtinCharacterKernel
 export _root_.SolubleTowers.InductionConfiguration (stab_le)
 end AdmissibleClasses.P.SO.ArtinCharacterKernel
-namespace AdmissibleClasses.P.SO.TwN
-export _root_.SolubleTowers.PrimeCyclicTowerLe (step)
-end AdmissibleClasses.P.SO.TwN
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]

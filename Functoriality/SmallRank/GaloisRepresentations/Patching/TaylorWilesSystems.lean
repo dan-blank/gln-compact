@@ -68,13 +68,7 @@ open scoped Matrix Classical NumberField Pointwise
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing _root_.TameTaylorWilesSystems.CommonEigenvectors
 namespace LR.BaseLevelHeckeModules
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems (Fv Pl)
-export _root_.TameTaylorWilesSystems.TaylorWilesLevels (io)
 noncomputable section
-section gen
-variable {l : ℕ} [Fact l.Prime] {Γ ι : Type}
-open _root_.TameTaylorWilesSystems.IntegralEigenvalues₂
-end gen
 namespace TaylorWilesLevelData₄
 open _root_.TameTaylorWilesSystems.TaylorWilesLevels.TaylorWilesLevelData₃
 variable {c : Ctx} (d : TaylorWilesLevelData₄ c) (ψ : PolarisedDeformation.DiamondGroupRing c.E d.q d.N →+* Ql c.l)
@@ -222,14 +216,9 @@ open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftin
 namespace LR.Q4
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.ResidualLifting
 export _root_.TameTaylorWilesSystems (Fv rc)
-noncomputable section
-variable {l : ℕ} [Fact l.Prime] {a : ℕ} {L : Fld} [NumberField L]
-end
 end LR.Q4
 namespace LR.BaseLevelHeckeModules
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems (Fv rc)
-export _root_.TameTaylorWilesSystems.TaylorWilesLevels (blk)
 noncomputable section
 namespace TaylorWilesLevelData₄
 open _root_.TameTaylorWilesSystems.TaylorWilesLevels.TaylorWilesLevelData₃
@@ -383,7 +372,7 @@ open scoped Matrix Classical NumberField Pointwise
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing _root_.TameTaylorWilesSystems.CommonEigenvectors
 namespace LR.BaseLevelHeckeModules
 open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-export _root_.TameTaylorWilesSystems (Iso cap)
+export _root_.TameTaylorWilesSystems (Iso)
 export _root_.TameTaylorWilesSystems.TaylorWilesLevels (changeCoeff_injective)
 noncomputable section
 namespace TaylorWilesLevelData₄

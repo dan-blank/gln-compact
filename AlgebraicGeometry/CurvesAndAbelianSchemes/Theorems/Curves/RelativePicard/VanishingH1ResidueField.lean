@@ -21,9 +21,9 @@ p2m_open "CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace Algebra
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Modules.Hom.app_smul Scheme.Modules.pushforward Scheme.Modules.pullback Scheme.Hom Scheme.Hom.isAffineOpen_iff_of_isOpenImmersion Scheme.Modules.Hom Scheme.Hom.image_preimage_eq_opensRange_inf IsAffine Spec Scheme IsOpenImmersion IsSeparated Scheme.Hom.isIso_app isAffineOpen_top isAffineHom_diagonal_iff Scheme.Modules.pullbackPushforwardAdjunction Scheme.Hom.preimage_image_eq IsAffineOpen Scheme.Modules Scheme.Opens IsAffineHom Scheme.Opens.opensRange_ι toSpecΓ Scheme.Hom.image_le_opensRange Scheme.TwoAffineOpenCover OModulePresheaf OModulePresheaf.d_apply OModulePresheaf.ofModules OModulePresheaf.ofModules_res_apply Scheme.Modules.IsInvertible Scheme.Modules.bijective_unit_app_of_le_opensRange OModulePresheaf.ker_d_succ_le_range_d_of_isQuasicoherent OModulePresheaf.isQuasicoherent_ofModules_of_locallyTrivial"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.Hom.app_smul ringCatSheaf Modules.pushforward Modules.pullback Hom mk Γ Hom.isAffineOpen_iff_of_isOpenImmersion Modules.Hom Hom.image_preimage_eq_opensRange_inf Hom.naturality Hom.isIso_app Modules.pullbackPushforwardAdjunction Hom.preimage_image_eq Modules Opens Opens.opensRange_ι Hom.image_le_opensRange PresheafOfModules toSpecΓ TwoAffineOpenCover OrderedAffineCover Modules.IsInvertible Modules.bijective_unit_app_of_le_opensRange"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.Hom.app_smul ringCatSheaf Modules.pushforward Modules.pullback Hom mk Γ Hom.isAffineOpen_iff_of_isOpenImmersion Modules.Hom Hom.image_preimage_eq_opensRange_inf Hom.naturality Hom.isIso_app Modules.pullbackPushforwardAdjunction Hom.preimage_image_eq Modules Opens Opens.opensRange_ι Hom.image_le_opensRange PresheafOfModules toSpecΓ OrderedAffineCover"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "Hom.app_smul pushforward pullback presheaf Hom isSheaf pullbackPushforwardAdjunction IsFrameOn IsInvertible bijective_unit_app_of_le_opensRange"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "Hom.app_smul pushforward pullback presheaf Hom isSheaf pullbackPushforwardAdjunction IsFrameOn"
 namespace CoverIndep
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 

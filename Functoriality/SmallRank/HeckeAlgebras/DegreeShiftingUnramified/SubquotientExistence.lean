@@ -23,9 +23,6 @@ noncomputable section
 namespace VH
 open _root_.ArithmeticGroupCohomology
 export _root_.ArithmeticGroupCohomology (IsLevelPGL Level PGa Small SiegelHeckeSystem coh rationalToAdelicPGL)
-section pgl
-variable {F : Type} [Field F] [NumberField F]
-end pgl
 def FiniteAndVanishingAboveDim : Prop := ∀ (l : ℕ) (F : CharactersWithLocalConditions.Fld) [NumberField F] [IsCMField F] (S T : Type) [CommRing S] [CommRing T] [Algebra S T]
   (L : Level S (PGa F)) (a : L.Act T) (N : Type) [AddCommGroup N] [Module S N] (j : ℕ), l.Prime → LargeUnramifiedPrimes.Lrg 5 l F →
   IsLevelPGL L.K → Finite N → (∃ r, ∀ x : N, l ^ r • x = 0) →
@@ -42,9 +39,6 @@ def LevelCoefficientDescent : Prop := ∀ (l : ℕ) (F : CharactersWithLocalCond
       fun w => e (algebraMap Λ Λ' (algebraMap S Λ (a w))))) (coh Z'.a Λ' (rationalToAdelicPGL F) q),
     MvPolynomial.map ((algebraMap Λ Λ').comp (algebraMap S Λ)) f • x = 0) →
   ∀ j, ∀ f ∈ 𝔞 ^ (3 * Fintype.card (AutomorphicRepresentationsGL.CP F) + 1), ∀ x ∈ DerivedPatching.PrimaryPart 𝔪 (Z.H Λ j), f • x = 0
-section uu
-variable {F : Type} [Field F] [NumberField F] [IsCMField F]
-end uu
 end VH
 
 end
@@ -65,7 +59,7 @@ open TameTaylorWilesSystems (Pl Fv)
 noncomputable section
 namespace VH
 open _root_.ArithmeticGroupCohomology
-export _root_.ArithmeticGroupCohomology (Aco CongruentIntModPow IsDet1 IsIwahoriCongruenceSubgroup IsLev UnitaryCohomologyData SiegelHeckeSystem iwahoriFourCharacter groupRingToCoefficients seqAt)
+export _root_.ArithmeticGroupCohomology (Aco IsDet1 IsIwahoriCongruenceSubgroup IsLev UnitaryCohomologyData iwahoriFourCharacter groupRingToCoefficients seqAt)
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F] {E : Cf l} {q N m : ℕ}
 structure PGLTwoLevelData (F : Fld) [NumberField F] [IsCMField F] (E : Cf l) (q N m : ℕ) (Λ : Type) [CommRing Λ]
     [Algebra (Aco E q N m) Λ] where
@@ -150,7 +144,7 @@ open TameTaylorWilesSystems (Pl Fv)
 noncomputable section
 namespace VH
 open _root_.ArithmeticGroupCohomology
-export _root_.ArithmeticGroupCohomology (Aco IsTrivialAbovePrime CongruentIntModPow FSPair GLa IsLev IsLocLev IsXLev Level Shape SiegelLeviProjection₃ IsTorsionSubquotient UnitaryHeckeSystem localComponentGL unitaryComponent coh iwahoriFourCharacter prodGL unitaryProductLevel₃ rationalToAdelicPGL unitaryRationalToAdelic groupRingToCoefficients sgP siegel transl)
+export _root_.ArithmeticGroupCohomology (IsTrivialAbovePrime FSPair GLa IsLocLev IsXLev Shape SiegelLeviProjection₃ IsTorsionSubquotient UnitaryHeckeSystem localComponentGL unitaryComponent prodGL unitaryProductLevel₃ unitaryRationalToAdelic sgP siegel transl)
 export _root_.ArithmeticGroupCohomology (detTwistFunction ulB)
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F] {E : Cf l} {q N m : ℕ}
 variable {Λ : Type} [CommRing Λ] [Algebra (Aco E q N m) Λ]
@@ -252,7 +246,7 @@ open TameTaylorWilesSystems (Pl Fv)
 noncomputable section
 namespace VH
 open _root_.ArithmeticGroupCohomology
-export _root_.ArithmeticGroupCohomology (Aco Coef CongruentIntModPow IsDet1 IsIwahoriCongruenceSubgroup IsLev RunEx UnitaryCohomologyData IsTorsionSubquotient SiegelHeckeSystem coh rationalToAdelicPGL unitaryRationalToAdelic groupRingToCoefficients siegel)
+export _root_.ArithmeticGroupCohomology (Coef)
 attribute [instance] Coef.cr Coef.aA Coef.aL
 def PieceEx : Prop := ∃ C₀ : ℕ, ∀ (l : ℕ) [Fact l.Prime] (F : Fld) [NumberField F] [IsCMField F] (ι : Ql l ≃+* ℂ) (E E' : Cf l)
   (q N m : ℕ) (Y Yu B X : Finset (Pl F)) (c : ∀ w : Pl F, Fv w → PolarisedDeformation.DiamondGroupRing E q N) ϖ (a : LocalGlobalTorsion.opI Yu B → OE E) (u : Pl F → OE E)
@@ -442,7 +436,6 @@ open TameTaylorWilesSystems (Pl Fv)
 noncomputable section
 namespace VH
 open _root_.ArithmeticGroupCohomology
-export _root_.ArithmeticGroupCohomology (Aco IsLocLev OpsEx Shape UnitaryHeckeSystem iwahoriFourCharacter)
 def OpsEx' : Prop := ∀ (l : ℕ) [Fact l.Prime] (F : Fld) [NumberField F] [IsCMField F] (E : Cf l) (q N m : ℕ) (Λ : Type)
   [CommRing Λ] [Algebra (Aco E q N m) Λ] (U : PGLTwoLevelData F E q N m Λ) (D : Shape F) (κ) (Y : UnitaryHeckeSystem D (Aco E q N m) κ)
   (lam : D.J U.w₀ →* Multiplicative (ZMod (l ^ m))), U.Ok → D.Ok → D.Y = U.Y → D.Z = U.ShapePlacesUnramified → D.ϖ = U.ϖ → D.I = U.I4 → U.Lev D.J →
@@ -470,7 +463,6 @@ open TameTaylorWilesSystems (Pl Fv)
 noncomputable section
 namespace VH
 open _root_.ArithmeticGroupCohomology
-export _root_.ArithmeticGroupCohomology (Aco seqAt)
 namespace UnitaryHeckeDataExistence
 open _root_.ArithmeticGroupCohomology.UnitaryHeckeDataExistence
 export _root_.ArithmeticGroupCohomology.UnitaryHeckeDataExistence (hpoly_congr hpoly_map)
@@ -893,7 +885,7 @@ noncomputable section
 namespace VH.IwahoriHeckeIsoLemmas
 open _root_.ArithmeticGroupCohomology
 open _root_.ArithmeticGroupCohomology.IwahoriHeckeIsoLemmas
-export _root_.ArithmeticGroupCohomology.IwahoriHeckeIsoLemmas (inv_sq_aux rcMap rcMap_loc rcT rcT_loc_eq_mul_inv_sq tame_g v_one_close)
+export _root_.ArithmeticGroupCohomology.IwahoriHeckeIsoLemmas (inv_sq_aux rcT rcT_loc_eq_mul_inv_sq tame_g v_one_close)
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F] {P : SubquotientData l F} {Q : Tq P}
 def SubquotientData.U (P : SubquotientData l F) (θ : LocalGlobalTorsion.RC F (OE P.E')) (R : Finset (Pl F)) : PGLTwoLevelData F P.E' P.q P.N P.m P.C.L where
   Y := P.Y
@@ -1002,7 +994,7 @@ noncomputable section
 namespace VH.IwahoriHeckeIsoLemmas
 open _root_.ArithmeticGroupCohomology
 open _root_.ArithmeticGroupCohomology.IwahoriHeckeIsoLemmas
-export _root_.ArithmeticGroupCohomology.IwahoriHeckeIsoLemmas (CompatiblePairsSubring cc p4_map rsd_iff_residue_eq)
+export _root_.ArithmeticGroupCohomology.IwahoriHeckeIsoLemmas (CompatiblePairsSubring cc p4_map)
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F] {P : SubquotientData l F} {Q : Tq P}
 def Tq.iS (Q : Tq P) (hP : P.Ok) (hQ : Q.Ok) : P.C.L →+* CompatiblePairsSubring Q.ρ P.res :=
   (Q.φ.prod (C : P.C.L →+* P.TT)).codRestrict _ fun x => ⟨fun y => φ_act hP hQ x y, by
@@ -1106,7 +1098,7 @@ noncomputable section
 namespace VH.IwahoriHeckeIsoLemmas
 open _root_.ArithmeticGroupCohomology
 open _root_.ArithmeticGroupCohomology.IwahoriHeckeIsoLemmas
-export _root_.ArithmeticGroupCohomology.IwahoriHeckeIsoLemmas (emb exists_pow_smul_primary_eq_zero residue_congr_of_coe_eq rsd_iff_residue_eq subquotient_relation_submodule)
+export _root_.ArithmeticGroupCohomology.IwahoriHeckeIsoLemmas (emb subquotient_relation_submodule)
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F] {P : SubquotientData l F} {Q : Tq P}
 variable {θ : LocalGlobalTorsion.RC F (OE P.E')} {R : Finset (Pl F)} {Rn : UnitaryCohomologyData F P.E' P.q P.N P.m}
   {σ : Rn.T →+* P.TT}
@@ -1211,7 +1203,7 @@ open TameTaylorWilesSystems (Pl Fv)
 noncomputable section
 namespace VH
 open _root_.ArithmeticGroupCohomology
-export _root_.ArithmeticGroupCohomology (Aco lowerLeftBlock lowerRightBlock₂ prodGL ulB)
+export _root_.ArithmeticGroupCohomology (lowerLeftBlock lowerRightBlock₂)
 namespace SubquotientLocalLevels
 open _root_.ArithmeticGroupCohomology.SubquotientLocalLevels
 export _root_.ArithmeticGroupCohomology.SubquotientLocalLevels (cmp_scal valued_det_eq_one_of_mem_maximalCompact scal_d1 scalar_det_mem_iwahoriCongruence scal_par unip_par)
@@ -1299,7 +1291,7 @@ open TameTaylorWilesSystems (Pl Fv)
 noncomputable section
 namespace VH
 open _root_.ArithmeticGroupCohomology
-export _root_.ArithmeticGroupCohomology (Aco ActMk Beta ResLev2 UUa coh polyOp rationalToAdelicGL₅ rationalToAdelicPGL unitaryRationalToAdelic groupRingToCoefficients siegel detTwistFunction)
+export _root_.ArithmeticGroupCohomology (ActMk Beta ResLev2 UUa polyOp rationalToAdelicGL₅)
 open _root_.MiddleDegreeVanishing.VH.SubquotientLocalLevels in
 open _root_.ArithmeticGroupCohomology.SubquotientLocalLevels hiding lam_pow lev_l lev_unip scal_at scal_lev two_unit in
 theorem subEx_of (hB : Beta) (hE : UnramifiedUnitaryEmbedding) (hR : ResLev2) (hA : ActMk) : SubEx := by

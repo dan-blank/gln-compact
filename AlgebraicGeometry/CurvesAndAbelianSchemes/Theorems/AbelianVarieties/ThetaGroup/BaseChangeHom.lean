@@ -12,9 +12,9 @@ p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.Bicategory Algebra
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Modules.hom_ext Scheme.Modules.Hom.app_smul Scheme.Modules.pullback Scheme.Hom Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Spec Spec.map Scheme.ΓSpecIso_inv_naturality Scheme Scheme.Modules.Hom.id_app Scheme.Hom.comp_appTop Scheme.Hom.naturality Scheme.Modules Scheme.ΓSpecIso Scheme.Modules.pullbackLocalSection Scheme.Modules.fibration RiemannForm.modulePair RiemannForm.modulePair_base RiemannForm.modulePair_fiber"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.hom_ext Modules.Hom.app_smul Modules.pullback Hom.id_app Hom Γ Modules.Hom.comp_app Modules.Hom ΓSpecIso_inv_naturality Modules.Hom.id_app Hom.comp_appTop Hom.naturality Hom.comp_app Modules Opens Hom.ext ΓSpecIso Modules.pullbackLocalSection Modules.fibration"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.hom_ext Modules.Hom.app_smul Modules.pullback Hom.id_app Hom Γ Modules.Hom.comp_app Modules.Hom ΓSpecIso_inv_naturality Modules.Hom.id_app Hom.comp_appTop Hom.naturality Hom.comp_app Modules Opens Hom.ext ΓSpecIso"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "hom_ext Hom.app_smul pushforward pullback presheaf Hom.comp_app pushforwardId pushforwardId_inv_app_app Hom pushforward_map_app Hom.id_app pullbackCongr pseudofunctor_right_unitality pseudofunctor_left_unitality pullbackPushforwardAdjunction pullbackId conjugateEquiv_pullbackId_hom pullbackComp homothety homothety_app homothetyIso pullbackLocalSection pullbackLocalSection_def pullbackLocalSection_smul pullbackLocalSection_app pullback_hom_ext fibration fibration_map_toFunctor pullbackComp_hom_app_pullbackLocalSection"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "hom_ext Hom.app_smul pushforward pullback presheaf Hom.comp_app pushforwardId Hom Hom.id_app pullbackCongr pseudofunctor_right_unitality pseudofunctor_left_unitality pullbackPushforwardAdjunction pullbackId pullbackComp homothety homothety_app homothetyIso pullbackLocalSection_def pullbackLocalSection_smul pullbackLocalSection_app pullback_hom_ext fibration_map_toFunctor pullbackComp_hom_app_pullbackLocalSection"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 theorem pullbackComp_inv_app_app_pullbackLocalSection {X Y Z : Scheme.{0}} (a₁ : X ⟶ Y) (a₂ : Y ⟶ Z)
@@ -199,7 +199,6 @@ theorem mapIso_homothetyIso_conj {Y Y' : Scheme.{0}} (b : Y' ⟶ Y) (N : Y.Modul
   rw [pullback_map_homothety, homothety_comp, Iso.inv_hom_id_assoc, Units.coe_map, MonoidHom.coe_coe]
 
 namespace fibration
-p2m_export "AlgebraicGeometry.Scheme.Modules.fibration" "mapComp_inv_app pullbackCongr_hom_app_eq_eqToHom pullbackCongr_inv_app_eq_eqToHom autOfIso autOfIso_hom_base autOfIso_hom_fiber reflIso"
 p2m_open "AlgebraicGeometry.Scheme.Modules.fibration"
 
 variable {X X' : Scheme.{0}} (g : X' ⟶ X) (M : X.Modules) (M' : X'.Modules)
@@ -268,7 +267,7 @@ p2m_reactivate "FermatProofs.S_AlgebraicGeometry_Polarisation_ThetaPt_exists_mon
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_Polarisation_ThetaPt_exists_monoidHom_pt_comp_eq_act_eq_of_isPullback.AlgebraicGeometry.Scheme.Modules.fibration FermatProofs.S_AlgebraicGeometry_Polarisation_ThetaPt_exists_monoidHom_pt_comp_eq_act_eq_of_isPullback.AlgebraicGeometry"
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.Modules.hom_ext Scheme.Modules.Hom.app_smul Scheme.Modules.pullback Scheme.Hom Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Spec Spec.map Scheme.ΓSpecIso_inv_naturality Scheme Scheme.Modules.Hom.id_app Scheme.Hom.comp_appTop Scheme.Hom.naturality Scheme.Modules Scheme.ΓSpecIso Scheme.Modules.pullbackLocalSection Scheme.Modules.fibration RiemannForm.modulePair RiemannForm.modulePair_base RiemannForm.modulePair_fiber"
+p2m_export "AlgebraicGeometry" "Scheme.Modules.hom_ext Scheme.Modules.Hom.app_smul Scheme.Modules.pullback Scheme.Hom Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Spec Spec.map Scheme.ΓSpecIso_inv_naturality Scheme Scheme.Modules.Hom.id_app Scheme.Hom.comp_appTop Scheme.Hom.naturality Scheme.Modules Scheme.ΓSpecIso"
 namespace Polarisation
 p2m_export "AlgebraicGeometry.Polarisation" "PtGrp prPt constPtR translate_fst translate_one translateIso baseScalarHom_apply ThetaPt.ofUnit ThetaPt.ofScalar ThetaPt.ofScalar_eq ThetaPt.toAut ThetaPt.toAut_mul ThetaPt.toGrp_injective translate translate_snd ThetaPt baseScalar"
 p2m_open "AlgebraicGeometry.Polarisation AlgebraicGeometry"
@@ -353,7 +352,7 @@ variable (𝓛 : A.Modules) (𝓛' : A'.Modules)
   (c : (Scheme.Modules.pullback b).obj ((Scheme.Modules.pullback (pullback.fst f t)).obj 𝓛) ≅
     (Scheme.Modules.pullback (pullback.fst f' t')).obj 𝓛')
 
-namespace ThetaPt p2m_export "AlgebraicGeometry.Polarisation.ThetaPt" "mul one inv ofUnit ofScalar ofScalar_eq toAut toAut_mul toGrp_injective act pt iso" end ThetaPt
+namespace ThetaPt p2m_export "AlgebraicGeometry.Polarisation.ThetaPt" "mul one inv act pt iso" end ThetaPt
 p2m_open_scoped "AlgebraicGeometry.Polarisation.ThetaPt" in
 
 def ThetaPt.baseChangeFun (θ : ThetaPt f L 𝓛 t) : ThetaPt f' L' 𝓛' t' where

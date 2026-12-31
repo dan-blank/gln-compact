@@ -65,7 +65,6 @@ open TameTaylorWilesSystems (Pl Fv)
 noncomputable section
 namespace VH
 open _root_.ArithmeticGroupCohomology
-export _root_.ArithmeticGroupCohomology (Aco GLa Level localComponentGL prodGL)
 namespace LocalComponentCharacters
 open _root_.ArithmeticGroupCohomology.LocalComponentCharacters
 export _root_.ArithmeticGroupCohomology.LocalComponentCharacters (cc localComponentDet localComponentDet_mul ldet_ne_zero localComponentDet_one loc_mul loc_one ofA zE)
@@ -182,10 +181,9 @@ open TameTaylorWilesSystems (Pl Fv)
 noncomputable section
 namespace VH
 open _root_.ArithmeticGroupCohomology
-export _root_.ArithmeticGroupCohomology (Aco GLa localComponentGL prodGL groupRingToCoefficients)
 namespace LocalComponentCharacters
 open _root_.ArithmeticGroupCohomology.LocalComponentCharacters
-export _root_.ArithmeticGroupCohomology.LocalComponentCharacters (ev_det localComponentDet ofA rc_prod zE)
+export _root_.ArithmeticGroupCohomology.LocalComponentCharacters (ev_det rc_prod)
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F] {E : Cf l} {q N m : ℕ}
 variable {Λ : Type} [CommRing Λ] [Algebra (Aco E q N m) Λ] {U : PGLTwoLevelData F E q N m Λ}
 theorem lm_zero (hU : U.Ok) : (l : Λ) ^ m = 0 := by
@@ -275,7 +273,6 @@ open TameTaylorWilesSystems (Pl Fv)
 noncomputable section
 namespace VH
 open _root_.ArithmeticGroupCohomology
-export _root_.ArithmeticGroupCohomology (Aco GLa prodGL)
 namespace LocalComponentCharacters
 open _root_.ArithmeticGroupCohomology.LocalComponentCharacters
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F] {E : Cf l} {q N m : ℕ}
@@ -325,10 +322,10 @@ open ArithmeticGroupCohomology.SiegelBlockRelations (ent index_inl index_inr rev
 noncomputable section
 namespace VH
 open _root_.ArithmeticGroupCohomology
-export _root_.ArithmeticGroupCohomology (Aco GLa InP IsIwahoriCongruenceSubgroup LocStr Shape SiegelLeviProjection₃ UnitaryHeckeSystem localComponentGL unitaryComponent fsPos lowerRightBlock₂ prodGL siegel ulB)
+export _root_.ArithmeticGroupCohomology (InP LocStr fsPos)
 namespace LocalComponentCharacters
 open _root_.ArithmeticGroupCohomology.LocalComponentCharacters
-export _root_.ArithmeticGroupCohomology.LocalComponentCharacters (b_c b_n cc four valued_entry_le_of_inP valued_entry_le_succ_of_inP valued_sub_one_le_of_mem_iwahoriCongruence mem_D castAdd_ne_natAdd_fin_two one_rev par_iff pos_c pos_n siegelProj_component_apply proj_mem₂ siegelSection_lowerLeft_eq_zero sec_lr sec_mem siegelSection_upperLeft siegelSection_upperRight_eq_zero)
+export _root_.ArithmeticGroupCohomology.LocalComponentCharacters (b_c b_n four valued_entry_le_of_inP valued_entry_le_succ_of_inP valued_sub_one_le_of_mem_iwahoriCongruence mem_D castAdd_ne_natAdd_fin_two one_rev par_iff pos_c pos_n siegelProj_component_apply proj_mem₂ siegelSection_lowerLeft_eq_zero sec_lr sec_mem siegelSection_upperLeft siegelSection_upperRight_eq_zero)
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F] {E : Cf l} {q N m : ℕ}
 variable {Λ : Type} [CommRing Λ] [Algebra (Aco E q N m) Λ] {U : PGLTwoLevelData F E q N m Λ}
 variable {D : Shape F} {κ : ∀ w : Pl F, TameTaylorWilesSystems.Gv w 4 → Aco E q N m} (Y : UnitaryHeckeSystem D (Aco E q N m) κ) (Sa : SiegelLeviProjection₃ (AutomorphicRepresentationsGL.FiniteAdeles₄ F))
@@ -480,10 +477,9 @@ open TameTaylorWilesSystems (Pl Fv)
 noncomputable section
 namespace VH
 open _root_.ArithmeticGroupCohomology
-export _root_.ArithmeticGroupCohomology (Aco)
 namespace LocalComponentCharacters
 open _root_.ArithmeticGroupCohomology.LocalComponentCharacters
-export _root_.ArithmeticGroupCohomology.LocalComponentCharacters (valued_diag_of_mem_iwahori loc_mul ofA)
+export _root_.ArithmeticGroupCohomology.LocalComponentCharacters (valued_diag_of_mem_iwahori)
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F] {E : Cf l} {q N m : ℕ}
 variable {Λ : Type} [CommRing Λ] [Algebra (Aco E q N m) Λ] {U : PGLTwoLevelData F E q N m Λ}
 theorem place_y (hU : U.Ok) {w : Pl F} (hw : w ∈ U.Y) {a : TameTaylorWilesSystems.Gv w 2} (ha : a ∈ TameTaylorWilesSystems.IwahoriSubgroup₃ w 2) :
@@ -523,10 +519,9 @@ open TameTaylorWilesSystems (Pl Fv)
 noncomputable section
 namespace VH
 open _root_.ArithmeticGroupCohomology
-export _root_.ArithmeticGroupCohomology (Aco Level Shape SiegelLeviProjection₃ UnitaryHeckeSystem localComponentGL unitaryComponent fsPos prodGL siegel ulB)
 namespace LocalComponentCharacters
 open _root_.ArithmeticGroupCohomology.LocalComponentCharacters
-export _root_.ArithmeticGroupCohomology.LocalComponentCharacters (cc valued_entry_le_of_inP valued_entry_le_succ_of_inP localComponentDet ofA siegelProj_component_apply siegelProj_component_eq_upperLeftBlock)
+export _root_.ArithmeticGroupCohomology.LocalComponentCharacters (siegelProj_component_eq_upperLeftBlock)
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F] {E : Cf l} {q N m : ℕ}
 variable {Λ : Type} [CommRing Λ] [Algebra (Aco E q N m) Λ] {U : PGLTwoLevelData F E q N m Λ}
 variable {D : Shape F} {κ : ∀ w : Pl F, TameTaylorWilesSystems.Gv w 4 → Aco E q N m} (Y : UnitaryHeckeSystem D (Aco E q N m) κ) (Sa : SiegelLeviProjection₃ (AutomorphicRepresentationsGL.FiniteAdeles₄ F))
@@ -645,10 +640,10 @@ open ArithmeticGroupCohomology.SiegelCocycleIndex (cmp_loc cmp_loc_ne loc_mem)
 noncomputable section
 namespace VH
 open _root_.ArithmeticGroupCohomology
-export _root_.ArithmeticGroupCohomology (Aco IsLocLev Level localComponentGL localToAdelicGL prodGL)
+export _root_.ArithmeticGroupCohomology (localToAdelicGL)
 namespace LocalComponentCharacters
 open _root_.ArithmeticGroupCohomology.LocalComponentCharacters
-export _root_.ArithmeticGroupCohomology.LocalComponentCharacters (cc comm_of ldet_locGL_self ldet_locGL_of_ne loc_mul loc_one ofA)
+export _root_.ArithmeticGroupCohomology.LocalComponentCharacters (comm_of ldet_locGL_self ldet_locGL_of_ne)
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F] {E : Cf l} {q N m : ℕ}
 variable {Λ : Type} [CommRing Λ] [Algebra (Aco E q N m) Λ] {U : PGLTwoLevelData F E q N m Λ}
 abbrev RestrictedLocalLevel (hU : U.Ok) (w : Pl F) : Level (Aco E q N m) (TameTaylorWilesSystems.Gv w 2) := (GLTwoProductLevel hU).res (localToAdelicGL w)
@@ -770,7 +765,7 @@ open DerivedPatching.IwahoriCharacterSystem
 noncomputable section
 namespace VH
 open _root_.ArithmeticGroupCohomology
-export _root_.ArithmeticGroupCohomology (Aco GLa IsDom LocComm LocGlob localToAdelicGL)
+export _root_.ArithmeticGroupCohomology (IsDom LocComm LocGlob)
 namespace LocalComponentCharacters
 open _root_.ArithmeticGroupCohomology.LocalComponentCharacters
 export _root_.ArithmeticGroupCohomology.LocalComponentCharacters (CommuteModIdeal loc_comm mapDomain_mul_mapDomain_comm₃)
@@ -877,10 +872,9 @@ open ArithmeticGroupCohomology.SiegelCocycleIndex (cmp_loc cmp_loc_ne loc_mem)
 noncomputable section
 namespace VH
 open _root_.ArithmeticGroupCohomology
-export _root_.ArithmeticGroupCohomology (Aco IsDom LocStr localToAdelicGL prodGL)
 namespace LocalComponentCharacters
 open _root_.ArithmeticGroupCohomology.LocalComponentCharacters
-export _root_.ArithmeticGroupCohomology.LocalComponentCharacters (Phi cc diagonalPowerOnSet_apply_self diagonalPowerOnSet_apply_ne₂ first_mono localDualHom localDualHom_spec unif_le)
+export _root_.ArithmeticGroupCohomology.LocalComponentCharacters (Phi diagonalPowerOnSet_apply_self diagonalPowerOnSet_apply_ne₂ first_mono localDualHom localDualHom_spec unif_le)
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F] {E : Cf l} {q N m : ℕ}
 variable {Λ : Type} [CommRing Λ] [Algebra (Aco E q N m) Λ] {U : PGLTwoLevelData F E q N m Λ}
 theorem tauM_mem_level_conj (hLS : LocStr) (hU : U.Ok) {w : Pl F} (h : HasLocalOperator U w) (g : TameTaylorWilesSystems.Gv w 2) : localDualHom hLS w g ∈ U.J (cP (E := F) w) ↔ g ∈ U.J w := by
@@ -942,10 +936,10 @@ open ArithmeticGroupCohomology.SiegelCocycleIndex (cmp_loc cmp_loc_ne loc_mem)
 noncomputable section
 namespace VH
 open _root_.ArithmeticGroupCohomology
-export _root_.ArithmeticGroupCohomology (Aco BlockParabolicLeviData GLa IsDom LocComm LocGlob LocStr Shape SiegelLeviProjection₃ UnitaryHeckeSystem unitaryComponent localToAdelicGL prodGL siegel)
+export _root_.ArithmeticGroupCohomology (BlockParabolicLeviData)
 namespace LocalComponentCharacters
 open _root_.ArithmeticGroupCohomology.LocalComponentCharacters
-export _root_.ArithmeticGroupCohomology.LocalComponentCharacters (Phi Phi_inl Phi_inr Phi_val cc diagonalPowerOnSet_inv_apply_self diagonalPowerOnSet_inv_apply_ne first_mono mapDomain_res_hk doubleCosetOperator_comp_sub_mem_ideal localComponentDet ldet_locGL_of_ne localComponentDet_mul localDualHom localDualHom_spec unif_le)
+export _root_.ArithmeticGroupCohomology.LocalComponentCharacters (Phi_inl Phi_inr Phi_val diagonalPowerOnSet_inv_apply_self diagonalPowerOnSet_inv_apply_ne mapDomain_res_hk doubleCosetOperator_comp_sub_mem_ideal)
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F] {E : Cf l} {q N m : ℕ}
 variable {Λ : Type} [CommRing Λ] [Algebra (Aco E q N m) Λ] {U : PGLTwoLevelData F E q N m Λ}
 theorem dom_b (hLS : LocStr) (hU : U.Ok) {w : Pl F} (b : ℕ) :
@@ -1062,10 +1056,9 @@ open TameTaylorWilesSystems (Pl Fv)
 noncomputable section
 namespace VH
 open _root_.ArithmeticGroupCohomology
-export _root_.ArithmeticGroupCohomology (Aco GLa IsLocLev LocComm LocGlob LocSat LocStr Shape SiegelLeviProjection₃ UnitaryHeckeSystem unitaryComponent iwahoriFourCharacter siegel)
+export _root_.ArithmeticGroupCohomology (LocSat)
 namespace LocalComponentCharacters
 open _root_.ArithmeticGroupCohomology.LocalComponentCharacters
-export _root_.ArithmeticGroupCohomology.LocalComponentCharacters (Phi localDualHom localDualHom_spec)
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F] {E : Cf l} {q N m : ℕ}
 variable {Λ : Type} [CommRing Λ] [Algebra (Aco E q N m) Λ] {U : PGLTwoLevelData F E q N m Λ}
 variable (hLS : LocStr) (hC : LocComm) (hG : LocGlob) (hS : LocSat) (hU : U.Ok)
@@ -1171,7 +1164,7 @@ open ArithmeticGroupCohomology.SiegelCocycleIndex (cmp_loc cmp_loc_ne loc_mem)
 noncomputable section
 namespace VH
 open _root_.ArithmeticGroupCohomology
-export _root_.ArithmeticGroupCohomology (Aco Beta GLa Level LocComm localToAdelicGL localToAdelicPGL transl detTwistFunction)
+export _root_.ArithmeticGroupCohomology (localToAdelicPGL)
 namespace LocalComponentCharacters
 open _root_.ArithmeticGroupCohomology.LocalComponentCharacters
 export _root_.ArithmeticGroupCohomology.LocalComponentCharacters (Rel det_diagonalPowerOnSet_first det_loc localIdele_mul_snd)
@@ -1242,10 +1235,9 @@ open ArithmeticGroupCohomology.SiegelCocycleIndex (cmp_loc cmp_loc_ne loc_mem)
 noncomputable section
 namespace VH
 open _root_.ArithmeticGroupCohomology
-export _root_.ArithmeticGroupCohomology (Aco Beta GLa IsDom LocComm LocGlob LocStr localToAdelicGL detTwistFunction)
 namespace LocalComponentCharacters
 open _root_.ArithmeticGroupCohomology.LocalComponentCharacters
-export _root_.ArithmeticGroupCohomology.LocalComponentCharacters (Rel det_loc det_sc dg1 dg1_mem_parahoric di0 di2 diagonalPowerOnSet_apply dual_0 dual_1 dual_2 loc_scalar scal_val scalar_center localDualHom localDualHom_spec unif_le)
+export _root_.ArithmeticGroupCohomology.LocalComponentCharacters (det_sc dg1 dg1_mem_parahoric di0 di2 diagonalPowerOnSet_apply dual_0 dual_1 dual_2 loc_scalar scal_val scalar_center)
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F] {E : Cf l} {q N m : ℕ}
 variable {Λ : Type} [CommRing Λ] [Algebra (Aco E q N m) Λ] {U : PGLTwoLevelData F E q N m Λ}
 def zc (U : PGLTwoLevelData F E q N m Λ) (w : Pl F) : (Fv (cP (E := F) w))ˣ := Units.map (UnitaryLift.cL (E := F) (w := w) rfl).toMonoidHom (U.ϖ w)
@@ -1397,10 +1389,9 @@ open ArithmeticGroupCohomology.SiegelCocycleIndex (cmp_loc cmp_loc_ne loc_mem)
 noncomputable section
 namespace VH
 open _root_.ArithmeticGroupCohomology
-export _root_.ArithmeticGroupCohomology (Aco LocStr)
 namespace LocalComponentCharacters
 open _root_.ArithmeticGroupCohomology.LocalComponentCharacters
-export _root_.ArithmeticGroupCohomology.LocalComponentCharacters (cc coef_id dg1 dg1_mem_parahoric)
+export _root_.ArithmeticGroupCohomology.LocalComponentCharacters (coef_id)
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F] {E : Cf l} {q N m : ℕ}
 variable {Λ : Type} [CommRing Λ] [Algebra (Aco E q N m) Λ] {U : PGLTwoLevelData F E q N m Λ}
 theorem localTwistChar_one (w : Pl F) : zt U w 1 = 1 := by
@@ -1531,7 +1522,7 @@ open TameTaylorWilesSystems (Pl Fv)
 noncomputable section
 namespace VH
 open _root_.ArithmeticGroupCohomology
-export _root_.ArithmeticGroupCohomology (Aco ActMk Beta GLa IsDom LocComm LocGlob LocSat LocStr SiegEx detTwistFunction)
+export _root_.ArithmeticGroupCohomology (SiegEx)
 open _root_.MiddleDegreeVanishing.VH.LocalComponentCharacters in
 open _root_.ArithmeticGroupCohomology.LocalComponentCharacters hiding HasLocalOperator₂ J_k J_y GL2ProductLevel LM_chi LM_s LM_y Phi_K PGL2OperatorPolynomialRing ConjugatePairOperator₂ LevelAtPlace₂ Rw_K T_cm T_k T_mem T_ne T_z DoubleCosetOperatorAt Tw_eq firstOperatorValues₂ firstOperatorValues_eq bV bV_of_spherical c0 c1 chU levelUnitCharacter chi_core chi_lev chr cong_add cong_eq cong_mono cong_mul det_v isDom_dg1 dom_a dom_b ideleCharacterProduct ideleCharacterProduct_val fac glob_i level_eq_ite_of_hasLocalOperator₂ hasLocalOperator_conjPlace conjPlace_ne_of_hasLocalOperator not_mem_exceptional_of_not_mem_B4 hEta hecke_transport_hypotheses jsG jsG_mul jsG_loc_of_not_mem jsG_one degOne_of_mem_Js₂ not_mem_and_ne_of_mem_Js lam_eq lev_loc lk lm_zero locC loc_op ls mapDomain_localOperator_inl mapDomain_localOperator_inr mem_J mul_dom mem_B_of_mem_placesOver place_y psi_one_of_mem_Y localPsiProduct localPsiProduct_mul localPsiProduct_loc_of_not_mem localPsiProduct_one localPsiProduct_loc_of_mem psi_eta rF pow_dvd_degOneToPadicInt_sub degOneToPadicInt_eq_choose degOneToPadicInt_mul degOneToPadicInt_one conjPlace_of_mem_Rs reductionModPrimePow₃ reductionModPrimePow_eq reduction_jsG_eq_prod_sq red_r rel_P rel_a rel_b rel_one rel_sc rel_single_scalar_C_sq rel_sum rel_var restrict_character_at_place satakeImagePolynomial satakeImagePolynomial_eq_single_term sat_1 sat_2 sat_3 sat_4 sat_sph sc_dom scal_mem isTameChar_ch_of_mem_Y tame_of localDualHom_mem_level detCharacterProduct detCharacterProduct_mul detCharacterProduct_n detCharacterProduct_one detCharacterProduct_y eta_det_eq_detCharacterProduct twS twistAux₂ uc valued_uc unr_c conjPlace_of_mem_Xs not_mem_B_of_mem_Xs x_nr y_b conjPlace_of_mem_Y y_ne0 z_chi zc zc_eq_uniformizer character_conjUnit_inv conjUnit_val disjoint_Y_Rs_Xs_pair Y_union_Zs_eq zt zt_eq_eta₂ localTwistChar_inv localCharacterValue_mul localCharacterValue_one zt_eq_one_of_unit in
 theorem opsEx'_of (hC : LocComm) (hS : LocSat) (hLS : LocStr) (hSE : SiegEx) (hA : ActMk) (hG : LocGlob) (hB : Beta) : OpsEx' := by

@@ -26,9 +26,9 @@ p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Modules.hom_ext Scheme.Modules.pushforward Scheme.Modules.pullback Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Scheme Scheme.Modules.Hom.app Scheme.Modules Scheme.Modules.pullbackComp Scheme.Modules.baseChangeHom Scheme.Modules.unit_app_comp_pullbackComp_inv"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.hom_ext Modules.pushforward Modules.pullback Hom Modules.Hom.comp_app Hom.app Modules.Hom Modules.Hom.app Hom.comp_app Modules Opens Modules.pullbackComp Modules.baseChangeHom Modules.unit_app_comp_pullbackComp_inv"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.hom_ext Modules.pushforward Modules.pullback Hom Modules.Hom.comp_app Hom.app Modules.Hom Modules.Hom.app Hom.comp_app Modules Opens Modules.pullbackComp"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "hom_ext pushforward pullback presheaf Hom.comp_app Hom Hom.app pullbackPushforwardAdjunction pullbackComp baseChangeHom unit_app_app_comp_baseChangeHom_app unit_app_comp_pullbackComp_inv"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "hom_ext pushforward pullback presheaf Hom.comp_app Hom Hom.app pullbackPushforwardAdjunction pullbackComp unit_app_app_comp_baseChangeHom_app"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 theorem map_eqToHom_comp_app₂ {Y : Scheme.{u}} {M N : Y.Modules} (φ : M ⟶ N) {U V : Y.Opens}
@@ -155,9 +155,9 @@ p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Modules.pullback Scheme.Hom Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Scheme Scheme.Modules.Hom.app IsOpenImmersion Scheme.Hom.opensRange_comp_of_isIso Scheme.Modules Scheme.Opens Scheme.Opens.opensRange_ι Scheme.Modules.baseChangeHom"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.pullback Hom Modules.Hom.comp_app Hom.app Modules.Hom Modules.Hom.app Hom.comp_app Hom.opensRange_comp_of_isIso Modules Opens Opens.opensRange_ι restrict Modules.baseChangeHom"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.pullback Hom Modules.Hom.comp_app Hom.app Modules.Hom Modules.Hom.app Hom.comp_app Hom.opensRange_comp_of_isIso Modules Opens Opens.opensRange_ι restrict"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "pushforward pullback Hom.comp_app Hom Hom.app Hom.isIso_iff_isIso_app pullbackPushforwardAdjunction restrict pullbackComp baseChangeHom baseChangeHom_comp_horizontal isIso_baseChangeHom_iff_of_isPullback isIso_baseChangeHom_of_isOpenImmersion Hom.isIso_of_isIso_app_of_iSup_eq_top bijective_unit_app_of_le_opensRange"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "pushforward pullback Hom.comp_app Hom Hom.app Hom.isIso_iff_isIso_app pullbackPushforwardAdjunction restrict pullbackComp baseChangeHom_comp_horizontal isIso_baseChangeHom_iff_of_isPullback isIso_baseChangeHom_of_isOpenImmersion Hom.isIso_of_isIso_app_of_iSup_eq_top bijective_unit_app_of_le_opensRange"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 theorem isIso_baseChangeHom_congr_bottom {X T X' T' : Scheme.{u}} {π : X ⟶ T} {π' : X' ⟶ T'} {g' : X' ⟶ X}
@@ -290,9 +290,9 @@ p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Surjective Scheme.Modules.pushforward Scheme.Modules.pullback tilde.adjunction Scheme.Hom moduleSpecΓFunctor Spec Spec.map isIso_fromTildeΓ_iff Scheme.Modules.mapPresheaf_app Scheme pullbackSpecIso Scheme.Modules.fromTildeΓ Flat modulesSpecToSheaf Scheme.Modules.pullbackPushforwardAdjunction tilde.functor IsAffineOpen Scheme.Modules tilde Scheme.ΓSpecIso Scheme.Hom.appLE_eq_app Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.specMap Scheme.Modules.baseChangeHom tilde.pullbackSpecIso Scheme.Modules.IsInvertible Scheme.Modules.isIso_baseChangeHom_iff_of_isPullback"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "ringCatSheaf Modules.pushforward Modules.pullback Hom Γ Modules.mapPresheaf_app Modules.fromTildeΓ Modules.pullbackPushforwardAdjunction Modules Opens ΓSpecIso Hom.appLE_eq_app TwoAffineOpenCover TwoAffineOpenCover.specMap Modules.baseChangeHom Modules.IsInvertible Modules.isIso_baseChangeHom_iff_of_isPullback"
+p2m_export "AlgebraicGeometry.Scheme" "ringCatSheaf Modules.pushforward Modules.pullback Hom Γ Modules.mapPresheaf_app Modules.fromTildeΓ Modules.pullbackPushforwardAdjunction Modules Opens ΓSpecIso Hom.appLE_eq_app"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "pushforward pullback presheaf Hom mapPresheaf_app fromTildeΓ pullbackPushforwardAdjunction map_smul baseChangeHom unit_app_app_comp_baseChangeHom_app IsInvertible isIso_fromTildeGamma_pushforward_of_locallyTrivial projective_sections_of_locallyTrivial exists_linearEquiv_sections_baseChange_of_locallyTrivial isIso_baseChange_sections_of_isIso_fromTildeGamma isIso_baseChangeHom_iff_of_isPullback"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "pushforward pullback presheaf Hom mapPresheaf_app fromTildeΓ pullbackPushforwardAdjunction map_smul unit_app_app_comp_baseChangeHom_app isIso_fromTildeGamma_pushforward_of_locallyTrivial projective_sections_of_locallyTrivial exists_linearEquiv_sections_baseChange_of_locallyTrivial isIso_baseChange_sections_of_isIso_fromTildeGamma"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 theorem isIso_of_isIso_moduleSpecΓFunctor_map {A : Type u} [CommRing A]
@@ -899,7 +899,7 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec.map_preimage Scheme.Modules.Hom.zero_app SmoothOfRelativeDimension Scheme.Modules.pushforward IsProper Scheme.Modules.pullback Scheme.Modules.Hom LocallyOfFiniteType Spec Spec.map Scheme Scheme.Modules.Hom.app Spec.preimage Scheme.Modules.pullbackPushforwardAdjunction Scheme.Modules Scheme.Modules.IsInvertible SmoothProperCurve.FiniteMapData mapOnProdOver isPullback_mapOnProdOver RelPicard.BaseChange.baseChangeSnd_snd' Scheme.Modules.pullbackTwoSquare Scheme.Modules.baseChangeHom Scheme.Modules.baseChangeHom_counit RelPicard.isIso_baseChangeHom_pushforward_of_forall_fibre RelPicard.exists_twoAffineOpenCover_fibre_linearEquiv_sectionsOf_of_isPullback"
 namespace RelPicard
-p2m_export "AlgebraicGeometry.RelPicard" "baseChangeSnd fibreAt fibreModule BaseChange.baseChangeSnd_snd' isIso_baseChangeHom_pushforward_of_forall_fibre exists_twoAffineOpenCover_fibre_linearEquiv_sectionsOf_of_isPullback"
+p2m_export "AlgebraicGeometry.RelPicard" "baseChangeSnd fibreAt fibreModule"
 namespace CounitNonvanishing
 p2m_open "AlgebraicGeometry.RelPicard AlgebraicGeometry"
 
@@ -929,9 +929,8 @@ theorem app_top_eq_zero_of_counit_eq_zero (N : Y.Modules)
 end AlgebraicGeometry.RelPicard.CounitNonvanishing
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Spec.map_preimage Scheme.Modules.Hom.zero_app SmoothOfRelativeDimension Scheme.Modules.pushforward IsProper Scheme.Modules.pullback Scheme.Modules.Hom LocallyOfFiniteType Spec Spec.map Scheme Scheme.Modules.Hom.app Spec.preimage Scheme.Modules.pullbackPushforwardAdjunction Scheme.Modules Scheme.Modules.IsInvertible SmoothProperCurve.FiniteMapData mapOnProdOver isPullback_mapOnProdOver RelPicard.BaseChange.baseChangeSnd_snd' Scheme.Modules.pullbackTwoSquare Scheme.Modules.baseChangeHom Scheme.Modules.baseChangeHom_counit RelPicard.isIso_baseChangeHom_pushforward_of_forall_fibre RelPicard.exists_twoAffineOpenCover_fibre_linearEquiv_sectionsOf_of_isPullback"
+p2m_export "AlgebraicGeometry" "Spec.map_preimage Scheme.Modules.Hom.zero_app SmoothOfRelativeDimension Scheme.Modules.pushforward IsProper Scheme.Modules.pullback Scheme.Modules.Hom LocallyOfFiniteType Spec Spec.map Scheme Scheme.Modules.Hom.app Spec.preimage Scheme.Modules.pullbackPushforwardAdjunction Scheme.Modules"
 namespace RelPicard
-p2m_export "AlgebraicGeometry.RelPicard" "baseChangeSnd fibreAt fibreModule BaseChange.baseChangeSnd_snd' isIso_baseChangeHom_pushforward_of_forall_fibre exists_twoAffineOpenCover_fibre_linearEquiv_sectionsOf_of_isPullback"
 namespace CounitNonvanishing
 p2m_open "AlgebraicGeometry.RelPicard AlgebraicGeometry"
 

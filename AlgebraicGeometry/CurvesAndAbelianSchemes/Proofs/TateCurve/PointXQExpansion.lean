@@ -10,7 +10,7 @@ open scoped NNReal
 open IsUltrametricDist Filter
 
 namespace TateCurve
-p2m_export "TateCurve" "tateXTerm yfun pointX term b xDivTerm yDivTerm xCoeff growthBound one_le_growthBound norm_xDivTerm_le pointX_normalForm hasSum_tateXTerm hasSum_choose_two_mul_pow_yfun tsum_succ_prod_eq_tsum_divisors"
+p2m_export "TateCurve" "tateXTerm yfun pointX term b xDivTerm yDivTerm xCoeff growthBound one_le_growthBound norm_xDivTerm_le pointX_normalForm hasSum_tateXTerm tsum_succ_prod_eq_tsum_divisors"
 p2m_open "TateCurve"
 
 section GeneralRegrouping

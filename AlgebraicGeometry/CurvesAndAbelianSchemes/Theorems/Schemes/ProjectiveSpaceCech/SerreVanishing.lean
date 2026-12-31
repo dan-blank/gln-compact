@@ -28,7 +28,7 @@ section Homotopy
 
 variable {n : ℕ}
 
-namespace Twist p2m_export "ProjSpaceCech.Twist" "MonExp negSupp Mon Mon.incl Mon.incl_injective faceRes cochain d d_apply H" end Twist
+namespace Twist end Twist
 variable (R : Type u) [CommRing R] (d : ℤ)
 
 p2m_open_scoped "ProjSpaceCech.Twist" in
@@ -236,14 +236,14 @@ noncomputable section
 open Finset Function
 
 namespace ProjSpaceCech
-p2m_export "ProjSpaceCech" "Twist.cochain_subsingleton_of_lt Twist.H"
+p2m_export "ProjSpaceCech" "Twist.H"
 p2m_open "ProjSpaceCech"
 
 section Cohomology
 
 variable (R : Type u) [CommRing R] (n : ℕ) (d : ℤ)
 
-namespace Twist p2m_export "ProjSpaceCech.Twist" "d cochain_subsingleton_of_lt H" end Twist
+namespace Twist p2m_export "ProjSpaceCech.Twist" "d" end Twist
 end Cohomology
 
 end ProjSpaceCech
@@ -269,14 +269,14 @@ noncomputable section
 open Finset Function
 
 namespace ProjSpaceCech
-p2m_export "ProjSpaceCech" "Twist.MonExp Twist.negSupp Twist.mem_negSupp Twist.Mon Twist.Mon.incl Twist.Mon.incl_injective Twist.Sec Idx Idx.img Idx.card_img Idx.face Idx.img_face_subset Twist.faceRes Twist.cochain Twist.d Twist.d_apply Twist.cochain_subsingleton_of_lt Twist.H Twist.subsingleton_cohomology_succ_of_le"
+p2m_export "ProjSpaceCech" "Twist.MonExp Twist.negSupp Twist.mem_negSupp Twist.Mon Twist.Mon.incl Twist.Mon.incl_injective Twist.Sec Idx Idx.img Idx.card_img Idx.face Idx.img_face_subset Twist.faceRes Twist.cochain Twist.d Twist.d_apply Twist.H Twist.subsingleton_cohomology_succ_of_le"
 p2m_open "ProjSpaceCech"
 
 section Homotopy
 
 variable {n : ℕ}
 
-namespace Twist p2m_export "ProjSpaceCech.Twist" "MonExp negSupp mem_negSupp Mon Mon.incl Mon.incl_injective Sec faceRes cochain d d_apply cochain_subsingleton_of_lt H subsingleton_cohomology_succ_of_le" end Twist
+namespace Twist end Twist
 variable (R : Type u) [CommRing R] (d : ℤ)
 
 p2m_open_scoped "ProjSpaceCech.Twist" in
@@ -505,8 +505,8 @@ variable (σ : GradedModule.Presentation D)
 local notation "ιC" => GradedModule.Hom.cochainMap (GradedModule.Presentation.kerIncl σ)
 local notation "πC" => GradedModule.Hom.cochainMap σ.hom
 
-namespace GradedModule p2m_export "ProjSpaceCech.GradedModule" "monMul monMul_add_apply monMul_mem_grade Frac Frac.supp_add sec sec.mk sec_mk_eq cochain d H Hom Hom.map_monMul Hom.secMap Hom.cochainMap Hom.cochainMap_comm Hom.cochainMapKer Presentation Presentation.kerIncl mk grade d_sq" end GradedModule
-namespace GradedModule p2m_export "ProjSpaceCech.GradedModule" "monMul monMul_add_apply monMul_mem_grade Frac Frac.supp_add sec sec.mk sec_mk_eq cochain d H Hom Hom.map_monMul Hom.secMap Hom.cochainMap Hom.cochainMap_comm Hom.cochainMapKer Presentation Presentation.kerIncl mk grade d_sq" namespace Presentation p2m_export "ProjSpaceCech.GradedModule.Presentation" "F K ker kerIncl surj mk hom" end GradedModule.Presentation
+namespace GradedModule p2m_export "ProjSpaceCech.GradedModule" "mk grade" end GradedModule
+namespace GradedModule p2m_export "ProjSpaceCech.GradedModule" "mk grade" namespace Presentation p2m_export "ProjSpaceCech.GradedModule.Presentation" "F K ker surj mk hom" end Presentation end GradedModule
 open FermatProofs.CechFiniteOfShortExact.ProjSpaceCech (GradedModule.ker_delta0_le)
 p2m_open_scoped "ProjSpaceCech.GradedModule ProjSpaceCech.GradedModule.Presentation" in
 
@@ -572,7 +572,7 @@ section SerreVanishing
 
 variable {R : Type u} [CommRing R] {n : ℕ}
 
-namespace GradedModule p2m_export "ProjSpaceCech.GradedModule" "sec d H subsingleton_cohomology_of_lt freeGrade shift pi FD Hom Hom.secMap Hom.cochainMap Presentation IsFinitelyGeneratedGradedModule Presentation.F Presentation.ker M grade xMul_comm cohomologyMap_bijective_of_cochainMap_bijective nonempty_HEquiv_FD nonempty_HEquiv_pi Presentation.subsingleton_cohomology_of_shortExact Presentation.ker_isFG" end GradedModule
+namespace GradedModule p2m_export "ProjSpaceCech.GradedModule" "d M grade xMul_comm" end GradedModule
 p2m_open_scoped "ProjSpaceCech.GradedModule" in
 
 theorem GradedModule.subsingleton_H_pi_FD {ι : Type} [Fintype ι] (e : ι → ℤ) {i : ℕ} (hi : 1 ≤ i)
@@ -587,7 +587,7 @@ theorem GradedModule.subsingleton_H_pi_FD {ι : Type} [Fintype ι] (e : ι → �
 
 variable {M : GradedModule R n}
 
-namespace GradedModule p2m_export "ProjSpaceCech.GradedModule" "sec d H subsingleton_cohomology_of_lt freeGrade shift pi FD Hom Hom.secMap Hom.cochainMap Presentation IsFinitelyGeneratedGradedModule Presentation.F Presentation.ker M grade xMul_comm cohomologyMap_bijective_of_cochainMap_bijective nonempty_HEquiv_FD nonempty_HEquiv_pi Presentation.subsingleton_cohomology_of_shortExact Presentation.ker_isFG" namespace Presentation p2m_export "ProjSpaceCech.GradedModule.Presentation" "F K ker d₀ surj J hom subsingleton_cohomology_of_shortExact ker_isFG" end GradedModule.Presentation
+namespace GradedModule p2m_export "ProjSpaceCech.GradedModule" "M grade xMul_comm" namespace Presentation p2m_export "ProjSpaceCech.GradedModule.Presentation" "K d₀ surj J hom" end Presentation end GradedModule
 namespace GradedModule.Presentation
 p2m_open_scoped "ProjSpaceCech.GradedModule ProjSpaceCech.GradedModule.Presentation" in
 

@@ -4,7 +4,7 @@ import Functoriality.SmallRank.GaloisRepresentations.SolubleArtin.ArtinOverTower
 import Functoriality.SmallRank.LFunctions.Asai.DualsAndTwists
 import Functoriality.SmallRank.Assembly.SolubleTransfers.ArtinAndTensorProducts
 namespace AdmissibleClasses.P.SO
-export _root_.SolubleTowers (SplitImaginaryQuadraticExists₂ NonUnitaryIsobaricCyclicTransfer Cmp MtA MtB ExU MtE Eig ArtinReciprocityForCharacters VAg HasFiniteLevel₅ Sol PrimeCyclicTowerLe inc MatchesAlmostEverywhere₂ PrimeWithFrobenius)
+export _root_.SolubleTowers (NonUnitaryIsobaricCyclicTransfer)
 end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P.SO.SolubleArtinTowers
 export _root_.SolubleTowers.SolubleArtinAutomorphy (tv DoubledSumLocalMatch sol_comp isWeakInduction_of_unramified_euler character_trace_mul_one_add Chf_ch_of_FL e0 ind_eq dbl_at sat_one half_cancel eigenvalues_at_frobenius_of_unramified)
@@ -121,13 +121,8 @@ end
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.SO
-export _root_.SolubleTowers (MtA MtB HasFiniteLevel₅ MatchesAlmostEverywhere₂ Sol inc RelativeGaloisSubgroup)
 end AdmissibleClasses.P.SO
-namespace AdmissibleClasses.P.SO.SolubleArtinTowers
-export _root_.SolubleTowers.SolubleArtinAutomorphy (ker_fld sol_step matchesAlmostEverywhere_nsmul_trivial e0 inf_n rad_fld sol_K)
-end AdmissibleClasses.P.SO.SolubleArtinTowers
 namespace AdmissibleClasses.P.SO
-export _root_.SolubleTowers (VAg MtA SplitImaginaryQuadraticExists₂ NonUnitaryIsobaricCyclicTransfer Cmp MtB ExU MtE Eig ArtinReciprocityForCharacters)
 end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P
 section
@@ -161,10 +156,10 @@ end SO.M
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.SO.M
-export _root_.SolubleTowers.M (I xU mA mB v1 vg kp qe nonUnitaryLifts_holds O hx)
+export _root_.SolubleTowers.M (xU mA mB v1 vg kp nonUnitaryLifts_holds O)
 end AdmissibleClasses.P.SO.M
 namespace AdmissibleClasses.P.SO
-export _root_.SolubleTowers (monI wXb art mtE eig cmp wXt equalOrbitSums_holds l6 l7 l8 l9 mono)
+export _root_.SolubleTowers (monI wXb art mtE eig wXt equalOrbitSums_holds l6 l7 l8 l9 mono)
 end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P.SO.Sh
 export _root_.SolubleTowers.Sh (xG rtG)

@@ -13,9 +13,9 @@ p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Modules.hom_ext Scheme.Modules.pullback Scheme.Hom Scheme Scheme.Hom.comp_app Scheme.Modules Scheme.Modules.pullbackComp Scheme.Modules.pullbackUnitIso"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.hom_ext ringCatSheaf Modules.pullback Hom Γ Hom.comp_app Modules Opens Modules.pullbackComp Modules.pullbackUnitIso"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.hom_ext ringCatSheaf Modules.pullback Hom Γ Hom.comp_app Modules Opens Modules.pullbackComp"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "hom_ext pushforward pushforwardComp pullback Hom.comp_app Hom pushforward_map_app pullbackPushforwardAdjunction conjugateEquiv_pullbackComp_inv pullbackComp pullbackUnitIso"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "hom_ext pushforward pushforwardComp pullback Hom.comp_app Hom pushforward_map_app pullbackPushforwardAdjunction conjugateEquiv_pullbackComp_inv pullbackComp"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 variable {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)

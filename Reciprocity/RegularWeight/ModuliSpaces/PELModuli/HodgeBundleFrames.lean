@@ -22,7 +22,6 @@ open scoped TensorProduct
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS lieD_holds IsTangentBaseChange)
 open AbS
 namespace Om
 open _root_.UnitaryShimuraModels.Om
@@ -88,11 +87,10 @@ open scoped TensorProduct
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS lieD_holds lieEx_holds evalAt spm)
 open AbS
 namespace Om
 open _root_.UnitaryShimuraModels.Om
-export _root_.UnitaryShimuraModels.Om (Fr ev ev_spec fr_mat res res_spec ring_ext tan_comp tan_ex)
+export _root_.UnitaryShimuraModels.Om (ev ev_spec fr_mat res res_spec ring_ext tan_comp tan_ex)
 variable {k : Type} [Field k] [NumberField k] {D : Dat k} {i : Lev D}
   {B B' T T' : Type} [CommRing B] [CommRing B'] [CommRing T] [CommRing T'] {R : Type} [CommRing R]
 theorem fr_ex (ob : ObjectBaseChange₂) (C : LieVectorFamily i B) (φ : B →+* T) :
@@ -191,11 +189,10 @@ open scoped TensorProduct
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS lieEx_holds Sp evalAt spm)
 open AbS
 namespace Om
 open _root_.UnitaryShimuraModels.Om
-export _root_.UnitaryShimuraModels.Om (Fr ev_of exists_basis_away ker_proj mat_eq res res_spec tan_e top_le_fromSpec)
+export _root_.UnitaryShimuraModels.Om (ev_of exists_basis_away ker_proj mat_eq top_le_fromSpec)
 variable {k : Type} [Field k] [NumberField k] {D : Dat k} {i : Lev D} {R : Type} [CommRing R] {s₀ : 𝓞 k →+* R}
 theorem exists_lieFrameChart (sx : ShEx) (ob : ObjectBaseChange₂) [IsDedekindDomain R] (hi : Function.Injective s₀) (hok : i.Ok s₀) (S : Sh i s₀)
     (x : S.X) : ∃ (U : S.X.Opens) (hU : IsAffineOpen U), x ∈ U ∧ Nonempty (LieFrameChart S hU) := by
@@ -296,7 +293,7 @@ open NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS Coc sep_of)
+export _root_.UnitaryShimuraModels (sep_of)
 open _root_.IwahoriModel.SG.Om
 open _root_.UnitaryShimuraModels.Om hiding Ch Chg LieVectorFamily₂ IsFr exists_hodgeBundleChart chart_structureMap_comp_eq chg_ex transition_cocycle isEigenspaceFrame_baseChange fr_ex fr_iso fr_of mat_of moduli_localBaseChange_cancel moduli_localBaseChange_of_baseChange moduliPoint_comp_of_localBaseChange pair two_charts
 open AbS

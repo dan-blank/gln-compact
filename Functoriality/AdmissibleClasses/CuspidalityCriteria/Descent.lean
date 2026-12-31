@@ -5,7 +5,6 @@ import Functoriality.Statements.Statements.AutomorphicRepresentations.ParameterE
 import Functoriality.Statements.ArchimedeanParameters.CuspFormStatement
 import Functoriality.Statements.ArchimedeanWeilGroups.Traces
 namespace AdmissibleClasses.P.CuspidalityCriteria₃
-export _root_.TransferCuspidality (MatchesFrobeniusPowers trc bc Aut homPoleOrder Iso IsUnitaryHeckeCharacter₂ FinOrd sing GalSol tensorSatake tw)
 end AdmissibleClasses.P.CuspidalityCriteria₃
 namespace AdmissibleClasses.P.CuspidalityCriteria₃.GaloisTypeDescent
 export _root_.TransferCuspidality.GaloisTypeDescent (normal_range index_range conjHom)

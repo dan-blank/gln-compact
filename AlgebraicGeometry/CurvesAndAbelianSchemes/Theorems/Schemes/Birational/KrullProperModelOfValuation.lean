@@ -13,7 +13,7 @@ universe u
 noncomputable section
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "IsOpenImmersion.lift IsImmersion.of_comp IsProper morphismRestrict_ι IsClosedImmersion.of_comp Scheme.Opens.range_ι Scheme.Hom QuasiCompact Scheme.Hom.support_ker Spec IsIntegral Scheme.IdealSheafData.range_subschemeι Scheme IsOpenImmersion Scheme.Hom.comp_base IsReduced.of_openCover IsClosedImmersion IsReduced IsSeparated QuasiCompact.of_comp IsImmersion Scheme.Hom.ker_apply Scheme.Opens IsImmersion.isPullback_toImage_liftCoborder IsOpenImmersion.lift_fac Scheme.Hom.comp_apply Scheme.IdealSheafData isIntegral_of_irreducibleSpace_of_isReduced"
+p2m_export "AlgebraicGeometry" "IsOpenImmersion.lift IsImmersion.of_comp IsProper morphismRestrict_ι IsClosedImmersion.of_comp Scheme.Opens.range_ι Scheme.Hom QuasiCompact Scheme.Hom.support_ker Spec IsIntegral Scheme.IdealSheafData.range_subschemeι Scheme IsOpenImmersion Scheme.Hom.comp_base IsReduced.of_openCover IsClosedImmersion IsReduced IsSeparated QuasiCompact.of_comp IsImmersion Scheme.Hom.ker_apply Scheme.Opens IsOpenImmersion.lift_fac Scheme.Hom.comp_apply Scheme.IdealSheafData isIntegral_of_irreducibleSpace_of_isReduced"
 namespace GraphClosure
 p2m_open "AlgebraicGeometry"
 

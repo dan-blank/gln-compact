@@ -9,7 +9,7 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
-export AbsoluteGrothendieck.SurfaceGroupCrossedProduct.CompleteCurveLocalTheorem.W77 (NonprincipalUltrafilter form_smul sc scS cH cj gl)
+export AbsoluteGrothendieck.SurfaceGroupCrossedProduct.CompleteCurveLocalTheorem.W77 (NonprincipalUltrafilter sc scS cH cj gl)
 
 structure Sc {X : Ctx p} (A : Arith X.toBase) where
   M : ℕ → Mod X

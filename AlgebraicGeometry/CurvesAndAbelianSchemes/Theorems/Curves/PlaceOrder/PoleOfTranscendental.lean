@@ -15,7 +15,7 @@ open IsDedekindDomain
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Place.coe_algebraMap Place.ofHeightOneSpectrum Place.ofHeightOneSpectrum_toValuationSubring"
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext coe_algebraMap ofHeightOneSpectrum ofHeightOneSpectrum_toValuationSubring toValuationSubring"
+p2m_export "AlgebraicCurve.Place" "ext toValuationSubring"
 p2m_open "AlgebraicCurve.Place AlgebraicCurve"
 
 variable {K F F' : Type*} [Field K] [Field F] [Field F']

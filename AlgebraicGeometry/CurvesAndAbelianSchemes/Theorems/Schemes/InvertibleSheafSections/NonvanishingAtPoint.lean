@@ -83,7 +83,7 @@ theorem eq_zero_of_zeroSchemeIdeal_eq_bot (hM : Scheme.Modules.IsInvertible M) (
 end AlgebraicGeometry.NonzeroSectionOfFinrankPos
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.Modules.hom_ext Scheme.IdealSheafData.ideal_bot Scheme.Modules.Hom.app_smul Scheme.Modules.Hom.zero_app pointOfClosedPoint_apply Scheme.Modules.Hom.comp_app pointOfClosedPoint Scheme.Modules.Hom LocallyOfFiniteType Spec Scheme.Modules.mapPresheaf_app Scheme Scheme.Modules.Hom.id_app LocallyOfFiniteType.jacobsonSpace pointOfClosedPoint_comp IsReduced Scheme.Modules Scheme.IdealSheafData.support_eq_top_iff Scheme.IdealSheafData Scheme.ΓSpecIso Scheme.Modules.zeroSchemeIdeal Scheme.Modules.pullbackSection Scheme.Modules.IsInvertible"
+p2m_export "AlgebraicGeometry" "Scheme.Modules.hom_ext Scheme.IdealSheafData.ideal_bot Scheme.Modules.Hom.app_smul Scheme.Modules.Hom.zero_app pointOfClosedPoint_apply Scheme.Modules.Hom.comp_app pointOfClosedPoint Scheme.Modules.Hom LocallyOfFiniteType Spec Scheme.Modules.mapPresheaf_app Scheme Scheme.Modules.Hom.id_app LocallyOfFiniteType.jacobsonSpace pointOfClosedPoint_comp IsReduced Scheme.Modules Scheme.IdealSheafData.support_eq_top_iff Scheme.IdealSheafData Scheme.ΓSpecIso"
 namespace NonzeroSectionOfFinrankPos
 p2m_open "AlgebraicGeometry"
 

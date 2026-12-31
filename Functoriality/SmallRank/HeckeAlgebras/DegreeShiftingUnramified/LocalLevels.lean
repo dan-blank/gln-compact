@@ -151,7 +151,6 @@ open TameTaylorWilesSystems (Pl Fv)
 noncomputable section
 namespace VH
 open _root_.ArithmeticGroupCohomology
-export _root_.ArithmeticGroupCohomology (coh rationalToAdelicPGL groupRingToCoefficients)
 open _root_.MiddleDegreeVanishing.VH.DegreeShiftingLevels in
 open _root_.ArithmeticGroupCohomology.DegreeShiftingLevels hiding ann_of desc not_dvd_relIndex_iwahori₂ levels in
 theorem degreeShiftingUniformUnramified_of (hP : VH.PieceEx) (hD : VH.LevelCoefficientDescent) (hS : ArithmeticGroupCohomology.SiegelSystemExists) (hF : VH.FiniteAndVanishingAboveDim) (hC : ArithmeticGroupCohomology.ChevalleySplitModuli) (hPs : VH.PsiEx2)

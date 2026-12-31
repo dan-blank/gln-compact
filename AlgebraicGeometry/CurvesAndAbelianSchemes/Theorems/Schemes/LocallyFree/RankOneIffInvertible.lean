@@ -13,9 +13,8 @@ p2m_open "CategoryTheory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Sche
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme Scheme.Modules Scheme.Modules.IsLocallyFreeOfRank Scheme.Modules.IsInvertible"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "ringCatSheaf Modules Modules.IsLocallyFreeOfRank Modules.IsInvertible"
+p2m_export "AlgebraicGeometry.Scheme" "ringCatSheaf Modules"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "IsLocallyFreeOfRank IsInvertible"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 namespace RankOne

@@ -25,11 +25,11 @@ open IsDedekindDomain WithZero IsLocalRing
 open scoped Polynomial
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "IsCurveOver Place Place.FiniteResidue HasPrincipalDivisors Place.ofHeightOneSpectrum Place.FiniteResidue.finite RationalFunctionField.hasPrincipalDivisors"
+p2m_export "AlgebraicCurve" "Place.FiniteResidue.finite"
 p2m_open "AlgebraicCurve"
 
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ResidueField deg FiniteResidue ofHeightOneSpectrum FiniteResidue.finite"
+p2m_export "AlgebraicCurve.Place" "ResidueField deg FiniteResidue.finite"
 p2m_open "AlgebraicCurve.Place"
 
 section DegPos
@@ -43,7 +43,7 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_instIsCurveOverRatFunc.AlgebraicCu
 end Place
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_instIsCurveOverRatFunc.AlgebraicCurve"
 namespace RationalFunctionField
-p2m_export "AlgebraicCurve.RationalFunctionField" "exists_irreducible_span deg_ofHeightOneSpectrum placeInfty eq_ofHeightOneSpectrum_or_eq_placeInfty deg_placeInfty hasPrincipalDivisors"
+p2m_export "AlgebraicCurve.RationalFunctionField" "exists_irreducible_span deg_ofHeightOneSpectrum placeInfty eq_ofHeightOneSpectrum_or_eq_placeInfty deg_placeInfty"
 p2m_open "AlgebraicCurve.RationalFunctionField"
 variable (K : Type*) [Field K]
 
@@ -70,7 +70,7 @@ end RationalFunctionField
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_instIsCurveOverRatFunc.AlgebraicCurve FermatProofs.S_AlgebraicCurve_instIsCurveOverRatFunc.AlgebraicCurve.RationalFunctionField"
 
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ResidueField deg FiniteResidue ofHeightOneSpectrum FiniteResidue.finite"
+p2m_export "AlgebraicCurve.Place" "FiniteResidue.finite"
 p2m_open "AlgebraicCurve.Place"
 
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_instIsCurveOverRatFunc.AlgebraicCurve FermatProofs.S_AlgebraicCurve_instIsCurveOverRatFunc.AlgebraicCurve.RationalFunctionField"
@@ -90,7 +90,7 @@ noncomputable section
 open KaehlerDifferential
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "IsCurveOver Place Place.FiniteResidue HasPrincipalDivisors Place.ofHeightOneSpectrum Place.FiniteResidue.finite RationalFunctionField.hasPrincipalDivisors"
+p2m_export "AlgebraicCurve" "Place.FiniteResidue.finite"
 p2m_open "AlgebraicCurve"
 
 variable (K F : Type*) [Field K] [Field F] [Algebra K F]
@@ -109,7 +109,6 @@ theorem IsCurveOver.of_finiteResidue_of_kaehlerRankOne
   kaehler_free_rank_one := hΩ
 
 namespace RationalFunctionField
-p2m_export "AlgebraicCurve.RationalFunctionField" "exists_irreducible_span deg_ofHeightOneSpectrum placeInfty eq_ofHeightOneSpectrum_or_eq_placeInfty deg_placeInfty hasPrincipalDivisors"
 p2m_open "AlgebraicCurve.RationalFunctionField"
 
 variable (K : Type*) [Field K]
@@ -138,7 +137,7 @@ set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "IsCurveOver Place Place.FiniteResidue HasPrincipalDivisors Place.ofHeightOneSpectrum Place.FiniteResidue.finite RationalFunctionField.hasPrincipalDivisors"
+p2m_export "AlgebraicCurve" "Place.FiniteResidue.finite"
 p2m_open "AlgebraicCurve"
 
 variable (K : Type*) [Field K]

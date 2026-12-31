@@ -11,9 +11,9 @@ p2m_open "CategoryTheory CategoryTheory.MonoidalCategory"
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Modules.pullback Scheme Scheme.Modules Scheme.Modules.IsInvertible Scheme.Modules.dual Scheme.Modules.pullbackTensorUnitObjIso Scheme.Modules.IsInvertible.dual_monoidalV2"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.pullback Modules Modules.IsInvertible Modules.dual Modules.pullbackTensorUnitObjIso Modules.IsInvertible.dual_monoidalV2"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.pullback Modules"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "pullback IsInvertible dual pullbackTensorUnitObjIso IsInvertible.dual_monoidalV2"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "pullback"
 namespace InverseUnique
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 

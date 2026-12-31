@@ -3,7 +3,7 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.LevelComparison.Stabilis
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceLevels.StabiliserFields.Main
 
 namespace AbsoluteGrothendieck.ClosedGroupLevels.Fd
-export _root_.AbsoluteGrothendieck.LevelTreeComparison.Fd (fd_D_main faithful_tower_quotient_exists_places fd_d_cyc fd_d_fin fd_d_free map_eq_one_of_fixesMaxProPUnramifiedOutside finite_isPGroup_quotient_of_proP fd_d_triv fd_in)
+export _root_.AbsoluteGrothendieck.LevelTreeComparison.Fd (fd_D_main fd_in)
 end AbsoluteGrothendieck.ClosedGroupLevels.Fd
 
 namespace AbsoluteGrothendieck.ClosedGroupLevels.Fd

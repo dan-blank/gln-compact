@@ -2,9 +2,9 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.Stat
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.TransportRankOne.Unconditional
 
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0
-export _root_.AbsoluteGrothendieck.L0 (BaseChangeStatement Bare FreeModuleSplittingOnSigma SplittingOnTorsionTranslates Conv EmbeddingStatement Eqv EtaBoundByIndex FunAuxiliaryStatement GaussField₂ Hol IsHolomorphicOverRadius)
-export _root_.AbsoluteGrothendieck.L0 (EtaEmbeddingNaturality EtaExistsUnique IndependenceStatement IsEig KK RestrictionToSigmaRingHom TwistedActionsDiscIdentity SecAuxiliaryStatement SplittingProperty Split ThetaConnection Tors)
-export _root_.AbsoluteGrothendieck.L0 (ClassesEqOnTorsionTranslates beta chi dZ dd eps es form onS shift val)
+export _root_.AbsoluteGrothendieck.L0 (Conv EmbeddingStatement GaussField₂)
+export _root_.AbsoluteGrothendieck.L0 (KK Split)
+export _root_.AbsoluteGrothendieck.L0 (chi dd eps es form shift val)
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.SurfaceGaussField
 export _root_.AbsoluteGrothendieck.L0.GaussField₂ (C' CC De FF ext hy io io_norm mk zp θ κ)
@@ -16,8 +16,8 @@ namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.W71.Fn.fn_Set
 export _root_.AbsoluteGrothendieck.W71.Fn.fn_Set (hL hr mk)
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.W71.Fn.fn_Set
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.W72
-export _root_.AbsoluteGrothendieck.W72 (SplittingComparisonReduction DirectSumReduction GenerationReduction EigensectionIsoReduction MultiplicationMatrixReduction TorsionTranslationReduction Bd Cmp_Cut Cong Core_Cut Dir_Cut Gen_Cut)
-export _root_.AbsoluteGrothendieck.W72 (IsSublatticeBasisIso Iso_Cut KernelEigensectionsVanishingAtTorsion KernelEigensectionsVanishingAtZero Lin Mult_Cut IsNearModLattice Rank_Cut Sys Tate Tau_Cut ev0)
+export _root_.AbsoluteGrothendieck.W72 (Bd)
+export _root_.AbsoluteGrothendieck.W72 (Lin Sys Tate)
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.W72
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.W72.Sex
 export _root_.AbsoluteGrothendieck.W72.Sex (chi_padicAbsGaloisGroup_one actionClosedPredicate exists_stable_basis_block_matrices exists_gaussField_isometric_embedding form_add_left₂ form_ext₂ latticeForm_add_right form_smul_right₂ formPullback formPullbackLin formPullback_comp₂ formPullback_form)
@@ -27,7 +27,7 @@ namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.W72.Sex.actionClosedPred
 export _root_.AbsoluteGrothendieck.W72.Sex.actionClosedPredicate (P act add mk rat sub zero)
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.W72.Sex.actionClosedPredicate
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.TransportRankOne
-export _root_.AbsoluteGrothendieck.TransportRankOne (CoefficientwiseDerivation₂ GenericOrGeneratorStatement EigenvalueShiftOperators ConvergesOnOpenPolydisc₂ EigensectionsInKernelDelta HasGrowthOrderLeOne TorsionTranslationRingHom Sub IsPrimePowerTorsionPoint evZ iA latticeMapMatrix₂)
+export _root_.AbsoluteGrothendieck.TransportRankOne (Sub)
 export _root_.AbsoluteGrothendieck.TransportRankOne (res)
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.TransportRankOne
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.TransportRankOne.Cof.SurfaceAuxSecond
@@ -35,7 +35,7 @@ export _root_.AbsoluteGrothendieck.TransportRankOne.Cof.cf_H (ext mk x y z)
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.TransportRankOne.Cof.SurfaceAuxSecond
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.TransportRankOne.Pair
 export _root_.AbsoluteGrothendieck.TransportRankOne.Pair (inertiaCyclotomicChar_inertiaConjHom chi_ne_zero₂ chi_map_one₂ De_apply_io norm_De_apply De_apply_theta form_map_add continuous_form_right form_map_neg form_pi_single_one form_smul_left₃ isHom_map_inv₅)
-export _root_.AbsoluteGrothendieck.TransportRankOne.Pair (inertiaConjHom continuous_kH additive_apply_inv_mul_mul galois_smul_sub_cp smul_key galois_smul_prime_pow_mul sum_eq_sum_embedding_of_eq_zero eq_zero_of_th_eq_one th_nsmul_eq_pow th_zero_eq_one continuous_zc₂)
+export _root_.AbsoluteGrothendieck.TransportRankOne.Pair (inertiaConjHom continuous_kH additive_apply_inv_mul_mul galois_smul_sub_cp smul_key galois_smul_prime_pow_mul sum_eq_sum_embedding_of_eq_zero)
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.TransportRankOne.Pair
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.TransportRankOne.Sg.SurfaceAuxThird
 export _root_.AbsoluteGrothendieck.TransportRankOne.EigensectionSubspace.holomorphicClosureProperties₂ (C X add es mk mono mul)

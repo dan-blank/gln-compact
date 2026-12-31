@@ -18,7 +18,7 @@ open scoped TensorProduct
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS lieD_holds IsTangentBaseChange)
+export _root_.UnitaryShimuraModels (lieD_holds)
 open AbS
 namespace Om
 open _root_.UnitaryShimuraModels.Om
@@ -44,9 +44,6 @@ theorem exists_factor_nb_of_comp {φ : T →+* T'} {ψ : T' →+* T''} {χ : T �
     · rw [Category.assoc, hb, h'.Q, Category.assoc, h.Q, Cl.specMap_comp_eq₁₃, Category.assoc]
     · have w := hB.bc.pb.w
       rw [Category.assoc, w, ← Category.assoc, (u''.Q j).2, Category.assoc, (u'.Q j).2]; simp
-section
-variable {g : ℕ} {X : AbS T g} {X₁ : AbS T' g} {X₂ : AbS T'' g}
-end
 theorem frame_of_tangent_baseChange₂ {ψ : T →+* T'} {X : AbS T D.g} {X₁ : AbS T' D.g} {gA : X₁.A ⟶ X.A} (hb : IsBC ψ X X₁ gA)
     {d : X.Lie} {d₁ : X₁.Lie} {N : ℕ} {f : Fin N → d.V} {f₁ : Fin N → d₁.V} (hf : Fr f (0 : Module.End T d.V) 0)
     (ht : IsTangentBaseChange ψ d d₁ gA f f₁) : Fr f₁ (0 : Module.End T' d₁.V) 0 := by
@@ -87,11 +84,10 @@ open scoped TensorProduct
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS lieD_holds lieEx_holds evalAt spm)
 open AbS
 namespace Om
 open _root_.UnitaryShimuraModels.Om
-export _root_.UnitaryShimuraModels.Om (Fr ev ev_spec fr_mat res res_spec ring_ext tan_comp tan_ex)
+export _root_.UnitaryShimuraModels.Om (ev ev_spec fr_mat res res_spec ring_ext tan_comp tan_ex)
 variable {k : Type} [Field k] [NumberField k] {D : Dat k} {i : Lev D}
   {B B' T T' : Type} [CommRing B] [CommRing B'] [CommRing T] [CommRing T'] {R : Type} [CommRing R]
 theorem fr_ex (ob : ObjectBaseChangeCompatibility) (C : LieVectorFamily₃ i B) (φ : B →+* T) :
@@ -190,11 +186,10 @@ open scoped TensorProduct
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS lieEx_holds Sp evalAt spm)
 open AbS
 namespace Om
 open _root_.UnitaryShimuraModels.Om
-export _root_.UnitaryShimuraModels.Om (Fr ev_of exists_basis_away ker_proj mat_eq res res_spec tan_e top_le_fromSpec)
+export _root_.UnitaryShimuraModels.Om (ev_of exists_basis_away ker_proj mat_eq top_le_fromSpec)
 variable {k : Type} [Field k] [NumberField k] {D : Dat k} {i : Lev D} {R : Type} [CommRing R] {s₀ : 𝓞 k →+* R}
 theorem exists_framedAffineChart (sx : ShEx) (ob : ObjectBaseChangeCompatibility) [IsDedekindDomain R] (hi : Function.Injective s₀) (hok : i.Ok s₀) (S : Sh i s₀)
     (x : S.X) : ∃ (U : S.X.Opens) (hU : IsAffineOpen U), x ∈ U ∧ Nonempty (Ch S hU) := by
@@ -293,7 +288,7 @@ open NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS Coc sep_of)
+export _root_.UnitaryShimuraModels (sep_of)
 open _root_.MiddleDegreeVanishing.SG.Om
 open _root_.UnitaryShimuraModels.Om hiding Ch Chg LieVectorFamily₂ IsFr exists_hodgeBundleChart chart_structureMap_comp_eq chg_ex transition_cocycle isEigenspaceFrame_baseChange fr_ex fr_iso fr_of mat_of moduli_localBaseChange_cancel moduli_localBaseChange_of_baseChange moduliPoint_comp_of_localBaseChange pair two_charts
 open AbS

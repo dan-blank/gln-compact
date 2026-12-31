@@ -13,9 +13,9 @@ p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Modules.Hom.app_smul Scheme.Modules.pullback Scheme.Hom Scheme.Hom.appLE_comp_appLE Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Spec Spec.map Scheme Scheme.Modules.Hom.id_app Scheme.Modules.Hom.app IsOpenImmersion Scheme.Modules Scheme.Hom.app_eq_appLE Scheme.Modules.conjugateEquiv_pullbackComp_inv Scheme.Modules.pullbackComp Scheme.ΓSpecIso Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.specMap Scheme.TwoAffineOpenCover.moduleSectionsOfHom Scheme.Modules.pullbackLocalSection"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.Hom.app_smul Modules.pullback Hom.id_app Hom Hom.appLE_comp_appLE Γ Modules.Hom.comp_app Hom.app Modules.Hom Modules.Hom.id_app Modules.Hom.app restrictFunctor Hom.comp_app Modules Opens Hom.app_eq_appLE Modules.conjugateEquiv_pullbackComp_inv Modules.pullbackComp ΓSpecIso TwoAffineOpenCover TwoAffineOpenCover.specMap TwoAffineOpenCover.moduleSectionsOfHom Modules.pullbackLocalSection"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.Hom.app_smul Modules.pullback Hom.id_app Hom Hom.appLE_comp_appLE Γ Modules.Hom.comp_app Hom.app Modules.Hom Modules.Hom.id_app Modules.Hom.app restrictFunctor Hom.comp_app Modules Opens Hom.app_eq_appLE Modules.conjugateEquiv_pullbackComp_inv Modules.pullbackComp ΓSpecIso"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "Hom.app_smul pushforwardComp pullback presheaf Hom.comp_app Hom pushforward_map_app restrictFunctor Hom.id_app Hom.app restrictFunctorIsoPullback restrictAdjunction pullbackPushforwardAdjunction conjugateEquiv_pullbackComp_inv map_smul pullbackComp pullbackLocalSection pullbackLocalSection_def pullbackLocalSection_smul"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "Hom.app_smul pushforwardComp pullback presheaf Hom.comp_app Hom restrictFunctor Hom.id_app Hom.app restrictFunctorIsoPullback restrictAdjunction pullbackPushforwardAdjunction conjugateEquiv_pullbackComp_inv map_smul pullbackComp pullbackLocalSection_def pullbackLocalSection_smul"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 theorem pullbackComp_inv_app_app_pullbackLocalSection {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)

@@ -22,7 +22,7 @@ open HomogeneousLocalization TensorProduct
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec.map_comp pullbackSpecIso_inv_snd Proj.awayι_toSpecZero Proj.opensRange_awayι Scheme.Hom Scheme.Pullback.range_map Proj.awayι_comp_map IsZariskiLocalAtTarget Scheme.Pullback.openCoverOfLeft_f Spec Spec.map Scheme Proj.awayι pullbackSpecIso pullbackSpecIso_inv_fst_assoc IsOpenImmersion Proj Scheme.Cover.pullbackHom Proj.mapAffineOpenCover Scheme.Pullback.openCoverOfLeft IsOpenImmersion.isoOfRangeEq Proj.basicOpen Scheme.Spec IsZariskiLocalAtTarget.of_openCover Scheme.Hom.opensRange_pullbackFst Proj.map_preimage_basicOpen Scheme.Hom.comp_preimage Proj.map Scheme.Cover IsOpenImmersion.isoOfRangeEq_hom_fac ProjSpace.π ProjSpace.map"
 namespace ProjSpace
-p2m_export "AlgebraicGeometry.ProjSpace" "grad0Equiv π X_mem_one awayι_comp_π ratio ratio_self val_algebraMap affineOpenCover affineOpenCover_f adjoin_range_ratio mvMapGraded mvMapGraded_X irrelevant_le_map_mvMapGraded map map_eq"
+p2m_export "AlgebraicGeometry.ProjSpace" "grad0Equiv X_mem_one awayι_comp_π ratio ratio_self val_algebraMap affineOpenCover affineOpenCover_f adjoin_range_ratio mvMapGraded mvMapGraded_X irrelevant_le_map_mvMapGraded map_eq"
 p2m_open "AlgebraicGeometry.ProjSpace AlgebraicGeometry"
 
 attribute [local instance] MvPolynomial.gradedAlgebra

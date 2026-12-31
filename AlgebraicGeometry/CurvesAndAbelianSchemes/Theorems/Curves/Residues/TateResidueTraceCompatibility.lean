@@ -17,14 +17,12 @@ p2m_export "AlgebraicCurve" "Place Divisor HasPrincipalDivisors Pic0 IsCurveOver
 p2m_open "AlgebraicCurve"
 end AlgebraicCurve
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "Place Divisor HasPrincipalDivisors Pic0 IsCurveOver HasCanonicalLocalResidueKStar Place.mem_restrict_iff Place.mem_fiber Place.restrict_mem_fiber algebraMap_mem_adicCompletionIntegers_iff completionTraceAtPlace"
 namespace ResidueFieldTraceCompat
 p2m_open "AlgebraicCurve"
 end AlgebraicCurve.ResidueFieldTraceCompat
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "Place Divisor HasPrincipalDivisors Pic0 IsCurveOver HasCanonicalLocalResidueKStar Place.mem_restrict_iff Place.mem_fiber Place.restrict_mem_fiber algebraMap_mem_adicCompletionIntegers_iff completionTraceAtPlace"
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue heightOneSpectrum heightOneSpectrum_asIdeal ord ord_one ord_mul ord_inv ord_coe_irreducible ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring mk uniformizer ramificationIndex ramificationIndex_pos exists_ord_eq_ramificationIndex ramificationIndex_dvd_ord irreducible_mk_comap restrict mem_restrict_iff fiber mem_fiber restrict_mem_fiber adicCompletion adicCompletionIntegers placeCompletionComap valued_adicCompletionComap placeCompletionIntegersComap algebraAdicCompletionComap algebraMap_adicCompletionComap_eq placeCompletionRankOne placeCompletionAbsoluteValue placeCompletionComap_algebraMap_algebraMap placeCompletionLinearCombination denseRange_completionLinearCombination placeCompletionTraceOnField"
+p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue heightOneSpectrum heightOneSpectrum_asIdeal ord ord_one ord_mul ord_inv ord_coe_irreducible ord_unit_smul_zpow exists_unit_mul_zpow ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring mk uniformizer ramificationIndex ramificationIndex_pos restrict fiber adicCompletion adicCompletionIntegers placeCompletionComap valued_adicCompletionComap placeCompletionIntegersComap algebraAdicCompletionComap algebraMap_adicCompletionComap_eq placeCompletionRankOne placeCompletionAbsoluteValue placeCompletionComap_algebraMap_algebraMap placeCompletionLinearCombination denseRange_completionLinearCombination placeCompletionTraceOnField"
 p2m_open "AlgebraicCurve.Place AlgebraicCurve"
 end AlgebraicCurve.Place
 namespace FLT
@@ -62,33 +60,28 @@ namespace FiberCompletionSemilocal
 p2m_open "ModularCurve"
 end ModularCurve.FiberCompletionSemilocal
 namespace ModularCurve
-p2m_export "ModularCurve" "TateResidue.TateCommutatorFinite TateResidue.TateResidueTraceCompatible"
 namespace FiberCompletionSeparable
 p2m_open "ModularCurve"
 end ModularCurve.FiberCompletionSeparable
 namespace ModularCurve
-p2m_export "ModularCurve" "TateResidue.TateCommutatorFinite TateResidue.TateResidueTraceCompatible"
 namespace PlaceCompletionComparison
 p2m_open "ModularCurve"
 end ModularCurve.PlaceCompletionComparison
 namespace ModularCurve
-p2m_export "ModularCurve" "TateResidue.TateCommutatorFinite TateResidue.TateResidueTraceCompatible"
 namespace TateResidue
-p2m_export "ModularCurve.TateResidue" "finrankTrace tateComm tateComm_apply tateCommRestrict tateCommRestrict_apply tateCommTrace tateComm_eq_of_commute adicIntegersKSubmod tateProj completionMulLeft tateRes TateCommutatorFinite TateResidueTraceCompatible"
+p2m_export "ModularCurve.TateResidue" "finrankTrace tateComm tateComm_apply tateCommRestrict tateCommRestrict_apply tateCommTrace tateComm_eq_of_commute adicIntegersKSubmod tateProj completionMulLeft tateRes"
 p2m_open "ModularCurve.TateResidue ModularCurve"
 end ModularCurve.TateResidue
 namespace ModularCurve
-p2m_export "ModularCurve" "TateResidue.TateCommutatorFinite TateResidue.TateResidueTraceCompatible"
 namespace FiberLocalizedPolarApprox
 p2m_open "ModularCurve"
 end ModularCurve.FiberLocalizedPolarApprox
 namespace ModularCurve
-p2m_export "ModularCurve" "TateResidue.TateCommutatorFinite TateResidue.TateResidueTraceCompatible"
 namespace PlaceCompletion₃
 p2m_open "ModularCurve"
 end ModularCurve.PlaceCompletion₃
 namespace Module
-p2m_export "Module" "Basis.repr_reindex_apply Injective Free.chooseBasis Free.ChooseBasisIndex isTorsionFree_iff_algebraMap_injective Basis.localizationLocalization_apply equiv Finite.equiv finrank Free mk IsTorsionFree free_of_finite_type_torsion_free' restrictScalars Basis.equivFun_apply IsNoetherian.finite Finite.of_submodule_quotient finBasis Basis.localizationLocalization_repr_algebraMap finrank_eq_card_chooseBasisIndex Basis.reindex_apply Basis"
+p2m_export "Module" "Basis.repr_reindex_apply Injective Free.chooseBasis Free.ChooseBasisIndex isTorsionFree_iff_algebraMap_injective Basis.localizationLocalization_apply equiv Finite.equiv finrank Free mk IsTorsionFree free_of_finite_type_torsion_free' restrictScalars Basis.equivFun_apply IsNoetherian.finite finBasis Basis.localizationLocalization_repr_algebraMap finrank_eq_card_chooseBasisIndex Basis.reindex_apply Basis"
 p2m_open "Module"
 end Module
 namespace MonoidWithZeroHom
@@ -112,7 +105,7 @@ p2m_export "Polynomial" "X coe_one aeval_map_algebraMap aeval_def algebraMap_eq 
 p2m_open "Polynomial"
 end Polynomial
 namespace Submodule
-p2m_export "Submodule" "quotEquivOfEq inclusion mem_sup_right map_top smul_mem' mk smul_mem mem_bot coe_mem Quotient.mk span restrictScalars projectionOnto_apply_left restrictScalars_top mem_closure_iff Quotient.restrictScalarsEquiv mem_comap injective_subtype mem_top Quotient.equiv mem_span_singleton mkQ map_mono map_smul' equivMapOfInjective zero quotientQuotientEquivQuotient coe_eq_zero range_subtype Quotient.mk_surjective restrictScalars_mono map mem_inf inclusion_apply Quotient.mk_eq_zero exists_isCompl projectionOnto finiteDimensional_of_le closure_eq topEquiv smul_def mk_eq_zero restrictScalarsEquiv closed_of_finiteDimensional mkQ_apply pi ext subtype_apply ker_mkQ add comap finiteDimensional_sup liftQ mem_sup_left smul restrictScalars_mem"
+p2m_export "Submodule" "quotEquivOfEq inclusion mem_sup_right map_top smul_mem' mk smul_mem mem_bot coe_mem Quotient.mk span restrictScalars projectionOnto_apply_left restrictScalars_top mem_closure_iff Quotient.restrictScalarsEquiv mem_comap injective_subtype mem_top Quotient.equiv mem_span_singleton mkQ map_mono map_smul' equivMapOfInjective zero coe_eq_zero range_subtype Quotient.mk_surjective map mem_inf inclusion_apply Quotient.mk_eq_zero exists_isCompl projectionOnto finiteDimensional_of_le closure_eq topEquiv smul_def mk_eq_zero restrictScalarsEquiv closed_of_finiteDimensional mkQ_apply pi ext subtype_apply ker_mkQ add comap finiteDimensional_sup liftQ mem_sup_left smul restrictScalars_mem"
 p2m_open "Submodule"
 end Submodule
 namespace TensorProduct
@@ -159,9 +152,7 @@ p2m_open "LinearMap FermatProofs.TateResidueTraceCompatibility.LinearMap Submodu
 noncomputable section
 
 namespace ModularCurve
-p2m_export "ModularCurve" "TateResidue.TateCommutatorFinite TateResidue.TateResidueTraceCompatible"
 namespace TateResidue
-p2m_export "ModularCurve.TateResidue" "finrankTrace tateComm tateComm_apply tateCommRestrict tateCommRestrict_apply tateCommTrace tateComm_eq_of_commute adicIntegersKSubmod tateProj completionMulLeft tateRes TateCommutatorFinite TateResidueTraceCompatible"
 p2m_open "ModularCurve.TateResidue ModularCurve"
 
 end ModularCurve.TateResidue
@@ -180,13 +171,12 @@ noncomputable section
 p2m_open "IsDedekindDomain FermatProofs.TateResidueTraceCompatibility.IsDedekindDomain WithZero FermatProofs.TateResidueTraceCompatibility.WithZero IsLocalRing FermatProofs.TateResidueTraceCompatibility.IsLocalRing"
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "Place Divisor HasPrincipalDivisors Pic0 IsCurveOver HasCanonicalLocalResidueKStar Place.mem_restrict_iff Place.mem_fiber Place.restrict_mem_fiber algebraMap_mem_adicCompletionIntegers_iff completionTraceAtPlace"
 p2m_open "AlgebraicCurve"
 
 variable (K F : Type*) [Field K] [Field F] [Algebra K F]
 
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue heightOneSpectrum heightOneSpectrum_asIdeal ord ord_one ord_mul ord_inv ord_coe_irreducible ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring mk uniformizer ramificationIndex ramificationIndex_pos exists_ord_eq_ramificationIndex ramificationIndex_dvd_ord irreducible_mk_comap restrict mem_restrict_iff fiber mem_fiber restrict_mem_fiber adicCompletion adicCompletionIntegers placeCompletionComap valued_adicCompletionComap placeCompletionIntegersComap algebraAdicCompletionComap algebraMap_adicCompletionComap_eq placeCompletionRankOne placeCompletionAbsoluteValue placeCompletionComap_algebraMap_algebraMap placeCompletionLinearCombination denseRange_completionLinearCombination placeCompletionTraceOnField"
+p2m_export "AlgebraicCurve.Place" "ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring mk uniformizer"
 p2m_open "AlgebraicCurve.Place"
 
 variable {K F}
@@ -212,7 +202,7 @@ variable {K F}
 end Pic0
 
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue heightOneSpectrum heightOneSpectrum_asIdeal ord ord_one ord_mul ord_inv ord_coe_irreducible ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring mk uniformizer ramificationIndex ramificationIndex_pos exists_ord_eq_ramificationIndex ramificationIndex_dvd_ord irreducible_mk_comap restrict mem_restrict_iff fiber mem_fiber restrict_mem_fiber adicCompletion adicCompletionIntegers placeCompletionComap valued_adicCompletionComap placeCompletionIntegersComap algebraAdicCompletionComap algebraMap_adicCompletionComap_eq placeCompletionRankOne placeCompletionAbsoluteValue placeCompletionComap_algebraMap_algebraMap placeCompletionLinearCombination denseRange_completionLinearCombination placeCompletionTraceOnField"
+p2m_export "AlgebraicCurve.Place" "ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring mk uniformizer"
 p2m_open "AlgebraicCurve.Place"
 
 p2m_open_scoped "Pointwise"
@@ -225,7 +215,6 @@ variable (v : Place K F)
 end Place
 
 namespace Divisor
-p2m_export "AlgebraicCurve.Divisor" "smul_def smul_apply"
 p2m_open "AlgebraicCurve.Divisor"
 
 p2m_open_scoped "Pointwise"
@@ -235,7 +224,6 @@ variable {K F}
 end Divisor
 
 namespace Pic0
-p2m_export "AlgebraicCurve.Pic0" "mk mk_surjective"
 p2m_open "AlgebraicCurve.Pic0"
 
 p2m_open_scoped "Pointwise"
@@ -245,7 +233,7 @@ variable {K F}
 end Pic0
 
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue heightOneSpectrum heightOneSpectrum_asIdeal ord ord_one ord_mul ord_inv ord_coe_irreducible ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring mk uniformizer ramificationIndex ramificationIndex_pos exists_ord_eq_ramificationIndex ramificationIndex_dvd_ord irreducible_mk_comap restrict mem_restrict_iff fiber mem_fiber restrict_mem_fiber adicCompletion adicCompletionIntegers placeCompletionComap valued_adicCompletionComap placeCompletionIntegersComap algebraAdicCompletionComap algebraMap_adicCompletionComap_eq placeCompletionRankOne placeCompletionAbsoluteValue placeCompletionComap_algebraMap_algebraMap placeCompletionLinearCombination denseRange_completionLinearCombination placeCompletionTraceOnField"
+p2m_export "AlgebraicCurve.Place" "ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring mk uniformizer"
 p2m_open "AlgebraicCurve.Place"
 
 variable {K F}
@@ -268,11 +256,10 @@ noncomputable section
 p2m_open "IsDedekindDomain FermatProofs.TateResidueTraceCompatibility.IsDedekindDomain WithZero FermatProofs.TateResidueTraceCompatibility.WithZero IsLocalRing FermatProofs.TateResidueTraceCompatibility.IsLocalRing"
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "Place Divisor HasPrincipalDivisors Pic0 IsCurveOver HasCanonicalLocalResidueKStar Place.mem_restrict_iff Place.mem_fiber Place.restrict_mem_fiber algebraMap_mem_adicCompletionIntegers_iff completionTraceAtPlace"
 p2m_open "AlgebraicCurve"
 
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue heightOneSpectrum heightOneSpectrum_asIdeal ord ord_one ord_mul ord_inv ord_coe_irreducible ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring mk uniformizer ramificationIndex ramificationIndex_pos exists_ord_eq_ramificationIndex ramificationIndex_dvd_ord irreducible_mk_comap restrict mem_restrict_iff fiber mem_fiber restrict_mem_fiber adicCompletion adicCompletionIntegers placeCompletionComap valued_adicCompletionComap placeCompletionIntegersComap algebraAdicCompletionComap algebraMap_adicCompletionComap_eq placeCompletionRankOne placeCompletionAbsoluteValue placeCompletionComap_algebraMap_algebraMap placeCompletionLinearCombination denseRange_completionLinearCombination placeCompletionTraceOnField"
+p2m_export "AlgebraicCurve.Place" "ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring mk uniformizer"
 p2m_open "AlgebraicCurve.Place"
 
 end Place
@@ -304,7 +291,6 @@ section
 noncomputable section
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "Place Divisor HasPrincipalDivisors Pic0 IsCurveOver HasCanonicalLocalResidueKStar Place.mem_restrict_iff Place.mem_fiber Place.restrict_mem_fiber algebraMap_mem_adicCompletionIntegers_iff completionTraceAtPlace"
 p2m_open "AlgebraicCurve"
 
 variable {K F F' : Type*} [Field K] [Field F] [Field F']
@@ -312,19 +298,17 @@ variable {K F F' : Type*} [Field K] [Field F] [Field F']
   [Algebra.IsIntegral F F'] [HasPrincipalDivisors K F']
 
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue heightOneSpectrum heightOneSpectrum_asIdeal ord ord_one ord_mul ord_inv ord_coe_irreducible ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring mk uniformizer ramificationIndex ramificationIndex_pos exists_ord_eq_ramificationIndex ramificationIndex_dvd_ord irreducible_mk_comap restrict mem_restrict_iff fiber mem_fiber restrict_mem_fiber adicCompletion adicCompletionIntegers placeCompletionComap valued_adicCompletionComap placeCompletionIntegersComap algebraAdicCompletionComap algebraMap_adicCompletionComap_eq placeCompletionRankOne placeCompletionAbsoluteValue placeCompletionComap_algebraMap_algebraMap placeCompletionLinearCombination denseRange_completionLinearCombination placeCompletionTraceOnField"
+p2m_export "AlgebraicCurve.Place" "ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring mk uniformizer"
 p2m_open "AlgebraicCurve.Place"
 
 end Place
 
 namespace Divisor
-p2m_export "AlgebraicCurve.Divisor" "smul_def smul_apply"
 p2m_open "AlgebraicCurve.Divisor"
 
 end Divisor
 
 namespace Divisor
-p2m_export "AlgebraicCurve.Divisor" "smul_def smul_apply"
 p2m_open "AlgebraicCurve.Divisor"
 
 end Divisor
@@ -347,9 +331,8 @@ noncomputable section
 p2m_open "IsDedekindDomain FermatProofs.TateResidueTraceCompatibility.IsDedekindDomain IsDedekindDomain.HeightOneSpectrum FermatProofs.TateResidueTraceCompatibility.IsDedekindDomain.HeightOneSpectrum IsLocalRing FermatProofs.TateResidueTraceCompatibility.IsLocalRing WithZero FermatProofs.TateResidueTraceCompatibility.WithZero MonoidWithZeroHom FermatProofs.TateResidueTraceCompatibility.MonoidWithZeroHom"
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "Place Divisor HasPrincipalDivisors Pic0 IsCurveOver HasCanonicalLocalResidueKStar Place.mem_restrict_iff Place.mem_fiber Place.restrict_mem_fiber algebraMap_mem_adicCompletionIntegers_iff completionTraceAtPlace"
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue heightOneSpectrum heightOneSpectrum_asIdeal ord ord_one ord_mul ord_inv ord_coe_irreducible ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring mk uniformizer ramificationIndex ramificationIndex_pos exists_ord_eq_ramificationIndex ramificationIndex_dvd_ord irreducible_mk_comap restrict mem_restrict_iff fiber mem_fiber restrict_mem_fiber adicCompletion adicCompletionIntegers placeCompletionComap valued_adicCompletionComap placeCompletionIntegersComap algebraAdicCompletionComap algebraMap_adicCompletionComap_eq placeCompletionRankOne placeCompletionAbsoluteValue placeCompletionComap_algebraMap_algebraMap placeCompletionLinearCombination denseRange_completionLinearCombination placeCompletionTraceOnField"
+p2m_export "AlgebraicCurve.Place" "ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring mk uniformizer"
 p2m_open "AlgebraicCurve.Place AlgebraicCurve"
 
 end AlgebraicCurve.Place
@@ -370,9 +353,8 @@ noncomputable section
 p2m_open "IsDedekindDomain FermatProofs.TateResidueTraceCompatibility.IsDedekindDomain IsDedekindDomain.HeightOneSpectrum FermatProofs.TateResidueTraceCompatibility.IsDedekindDomain.HeightOneSpectrum IsLocalRing FermatProofs.TateResidueTraceCompatibility.IsLocalRing WithZero FermatProofs.TateResidueTraceCompatibility.WithZero MonoidWithZeroHom FermatProofs.TateResidueTraceCompatibility.MonoidWithZeroHom"
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "Place Divisor HasPrincipalDivisors Pic0 IsCurveOver HasCanonicalLocalResidueKStar Place.mem_restrict_iff Place.mem_fiber Place.restrict_mem_fiber algebraMap_mem_adicCompletionIntegers_iff completionTraceAtPlace"
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue heightOneSpectrum heightOneSpectrum_asIdeal ord ord_one ord_mul ord_inv ord_coe_irreducible ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring mk uniformizer ramificationIndex ramificationIndex_pos exists_ord_eq_ramificationIndex ramificationIndex_dvd_ord irreducible_mk_comap restrict mem_restrict_iff fiber mem_fiber restrict_mem_fiber adicCompletion adicCompletionIntegers placeCompletionComap valued_adicCompletionComap placeCompletionIntegersComap algebraAdicCompletionComap algebraMap_adicCompletionComap_eq placeCompletionRankOne placeCompletionAbsoluteValue placeCompletionComap_algebraMap_algebraMap placeCompletionLinearCombination denseRange_completionLinearCombination placeCompletionTraceOnField"
+p2m_export "AlgebraicCurve.Place" "ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring mk uniformizer"
 p2m_open "AlgebraicCurve.Place AlgebraicCurve"
 
 end AlgebraicCurve.Place
@@ -393,9 +375,8 @@ noncomputable section
 p2m_open "Polynomial FermatProofs.TateResidueTraceCompatibility.Polynomial IsLocalRing FermatProofs.TateResidueTraceCompatibility.IsLocalRing IsDedekindDomain FermatProofs.TateResidueTraceCompatibility.IsDedekindDomain"
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "Place Divisor HasPrincipalDivisors Pic0 IsCurveOver HasCanonicalLocalResidueKStar Place.mem_restrict_iff Place.mem_fiber Place.restrict_mem_fiber algebraMap_mem_adicCompletionIntegers_iff completionTraceAtPlace"
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue heightOneSpectrum heightOneSpectrum_asIdeal ord ord_one ord_mul ord_inv ord_coe_irreducible ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring mk uniformizer ramificationIndex ramificationIndex_pos exists_ord_eq_ramificationIndex ramificationIndex_dvd_ord irreducible_mk_comap restrict mem_restrict_iff fiber mem_fiber restrict_mem_fiber adicCompletion adicCompletionIntegers placeCompletionComap valued_adicCompletionComap placeCompletionIntegersComap algebraAdicCompletionComap algebraMap_adicCompletionComap_eq placeCompletionRankOne placeCompletionAbsoluteValue placeCompletionComap_algebraMap_algebraMap placeCompletionLinearCombination denseRange_completionLinearCombination placeCompletionTraceOnField"
+p2m_export "AlgebraicCurve.Place" "ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring mk uniformizer"
 p2m_open "AlgebraicCurve.Place AlgebraicCurve"
 
 section CompletionAlgebra
@@ -575,9 +556,8 @@ p2m_open "IsDedekindDomain FermatProofs.TateResidueTraceCompatibility.IsDedekind
 p2m_open_scoped "Valued FermatProofs.TateResidueTraceCompatibility.Valued WithZero FermatProofs.TateResidueTraceCompatibility.WithZero"
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "Place Divisor HasPrincipalDivisors Pic0 IsCurveOver HasCanonicalLocalResidueKStar Place.mem_restrict_iff Place.mem_fiber Place.restrict_mem_fiber algebraMap_mem_adicCompletionIntegers_iff completionTraceAtPlace"
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue heightOneSpectrum heightOneSpectrum_asIdeal ord ord_one ord_mul ord_inv ord_coe_irreducible ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring mk uniformizer ramificationIndex ramificationIndex_pos exists_ord_eq_ramificationIndex ramificationIndex_dvd_ord irreducible_mk_comap restrict mem_restrict_iff fiber mem_fiber restrict_mem_fiber adicCompletion adicCompletionIntegers placeCompletionComap valued_adicCompletionComap placeCompletionIntegersComap algebraAdicCompletionComap algebraMap_adicCompletionComap_eq placeCompletionRankOne placeCompletionAbsoluteValue placeCompletionComap_algebraMap_algebraMap placeCompletionLinearCombination denseRange_completionLinearCombination placeCompletionTraceOnField"
+p2m_export "AlgebraicCurve.Place" "ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring mk uniformizer"
 p2m_open "AlgebraicCurve.Place AlgebraicCurve"
 
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place"
@@ -618,7 +598,6 @@ noncomputable section
 p2m_open "KaehlerDifferential FermatProofs.TateResidueTraceCompatibility.KaehlerDifferential"
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "Place Divisor HasPrincipalDivisors Pic0 IsCurveOver HasCanonicalLocalResidueKStar Place.mem_restrict_iff Place.mem_fiber Place.restrict_mem_fiber algebraMap_mem_adicCompletionIntegers_iff completionTraceAtPlace"
 p2m_open "AlgebraicCurve"
 
 variable (K F : Type*) [Field K] [Field F] [Algebra K F]
@@ -633,7 +612,7 @@ end IsCurveOver
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place"
 
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue heightOneSpectrum heightOneSpectrum_asIdeal ord ord_one ord_mul ord_inv ord_coe_irreducible ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring mk uniformizer ramificationIndex ramificationIndex_pos exists_ord_eq_ramificationIndex ramificationIndex_dvd_ord irreducible_mk_comap restrict mem_restrict_iff fiber mem_fiber restrict_mem_fiber adicCompletion adicCompletionIntegers placeCompletionComap valued_adicCompletionComap placeCompletionIntegersComap algebraAdicCompletionComap algebraMap_adicCompletionComap_eq placeCompletionRankOne placeCompletionAbsoluteValue placeCompletionComap_algebraMap_algebraMap placeCompletionLinearCombination denseRange_completionLinearCombination placeCompletionTraceOnField"
+p2m_export "AlgebraicCurve.Place" "ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring mk uniformizer"
 p2m_open "AlgebraicCurve.Place"
 
 variable {K F}
@@ -650,7 +629,6 @@ end AlgebraicCurve
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place"
 
 namespace ModularCurve
-p2m_export "ModularCurve" "TateResidue.TateCommutatorFinite TateResidue.TateResidueTraceCompatible"
 p2m_open "ModularCurve"
 
 p2m_open "AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve"
@@ -659,7 +637,6 @@ end ModularCurve
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place"
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "Place Divisor HasPrincipalDivisors Pic0 IsCurveOver HasCanonicalLocalResidueKStar Place.mem_restrict_iff Place.mem_fiber Place.restrict_mem_fiber algebraMap_mem_adicCompletionIntegers_iff completionTraceAtPlace"
 p2m_open "AlgebraicCurve"
 
 variable (K F : Type*) [Field K] [Field F] [Algebra K F]
@@ -668,7 +645,6 @@ end AlgebraicCurve
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place"
 
 namespace ModularCurve
-p2m_export "ModularCurve" "TateResidue.TateCommutatorFinite TateResidue.TateResidueTraceCompatible"
 p2m_open "ModularCurve"
 
 end ModularCurve
@@ -690,13 +666,12 @@ noncomputable section
 p2m_open "IsDedekindDomain FermatProofs.TateResidueTraceCompatibility.IsDedekindDomain WithZero FermatProofs.TateResidueTraceCompatibility.WithZero Module FermatProofs.TateResidueTraceCompatibility.Module IsLocalRing FermatProofs.TateResidueTraceCompatibility.IsLocalRing Module.IsLocalRing"
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "Place Divisor HasPrincipalDivisors Pic0 IsCurveOver HasCanonicalLocalResidueKStar Place.mem_restrict_iff Place.mem_fiber Place.restrict_mem_fiber algebraMap_mem_adicCompletionIntegers_iff completionTraceAtPlace"
 p2m_open "AlgebraicCurve"
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
 namespace Place
-p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue heightOneSpectrum heightOneSpectrum_asIdeal ord ord_one ord_mul ord_inv ord_coe_irreducible ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring mk uniformizer ramificationIndex ramificationIndex_pos exists_ord_eq_ramificationIndex ramificationIndex_dvd_ord irreducible_mk_comap restrict mem_restrict_iff fiber mem_fiber restrict_mem_fiber adicCompletion adicCompletionIntegers placeCompletionComap valued_adicCompletionComap placeCompletionIntegersComap algebraAdicCompletionComap algebraMap_adicCompletionComap_eq placeCompletionRankOne placeCompletionAbsoluteValue placeCompletionComap_algebraMap_algebraMap placeCompletionLinearCombination denseRange_completionLinearCombination placeCompletionTraceOnField"
+p2m_export "AlgebraicCurve.Place" "ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring mk uniformizer"
 p2m_open "AlgebraicCurve.Place"
 
 variable (v : Place K F)
@@ -734,7 +709,6 @@ p2m_open "AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCur
 noncomputable section
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "Place Divisor HasPrincipalDivisors Pic0 IsCurveOver HasCanonicalLocalResidueKStar Place.mem_restrict_iff Place.mem_fiber Place.restrict_mem_fiber algebraMap_mem_adicCompletionIntegers_iff completionTraceAtPlace"
 p2m_open "AlgebraicCurve"
 
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place"
@@ -773,9 +747,7 @@ p2m_open "ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.Mo
 noncomputable section
 
 namespace ModularCurve
-p2m_export "ModularCurve" "TateResidue.TateCommutatorFinite TateResidue.TateResidueTraceCompatible"
 namespace TateResidue
-p2m_export "ModularCurve.TateResidue" "finrankTrace tateComm tateComm_apply tateCommRestrict tateCommRestrict_apply tateCommTrace tateComm_eq_of_commute adicIntegersKSubmod tateProj completionMulLeft tateRes TateCommutatorFinite TateResidueTraceCompatible"
 p2m_open "ModularCurve.TateResidue ModularCurve"
 
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place"
@@ -811,9 +783,7 @@ p2m_open "IsDedekindDomain FermatProofs.TateResidueTraceCompatibility.IsDedekind
 noncomputable section
 
 namespace ModularCurve
-p2m_export "ModularCurve" "TateResidue.TateCommutatorFinite TateResidue.TateResidueTraceCompatible"
 namespace TateResidue
-p2m_export "ModularCurve.TateResidue" "finrankTrace tateComm tateComm_apply tateCommRestrict tateCommRestrict_apply tateCommTrace tateComm_eq_of_commute adicIntegersKSubmod tateProj completionMulLeft tateRes TateCommutatorFinite TateResidueTraceCompatible"
 p2m_open "ModularCurve.TateResidue ModularCurve"
 
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place"
@@ -843,14 +813,13 @@ p2m_open "Filter FermatProofs.TateResidueTraceCompatibility.Filter"
 namespace IsDedekindDomain
 p2m_export "IsDedekindDomain" "HeightOneSpectrum.adicCompletionIntegers HeightOneSpectrum.adicCompletionIntegers.integers HeightOneSpectrum.ext mk HeightOneSpectrum"
 namespace HeightOneSpectrum
-p2m_export "IsDedekindDomain.HeightOneSpectrum" "valuation_of_algebraMap intValuation_le_pow_iff_mem isMaximal mk comap valuedAdicCompletion_eq_valuation' adicCompletion valuation adicCompletionIntegers valuedAdicCompletion_surjective adicCompletionIntegers.integers mem_integers_of_valuation_le_one denseRange_algebraMap intValuation completionIdeal adicCompletion.mem_completionIdeal_pow"
+p2m_export "IsDedekindDomain.HeightOneSpectrum" "valuation_of_algebraMap intValuation_le_pow_iff_mem isMaximal mk comap valuedAdicCompletion_eq_valuation' adicCompletion valuation adicCompletionIntegers valuedAdicCompletion_surjective adicCompletionIntegers.integers mem_integers_of_valuation_le_one denseRange_algebraMap intValuation"
 p2m_open "IsDedekindDomain.HeightOneSpectrum IsDedekindDomain"
 
 variable {A : Type*} (K : Type*) [CommRing A] [Field K] [Algebra A K] [IsFractionRing A K]
     [IsDedekindDomain A] (v : HeightOneSpectrum A)
 
 namespace adicCompletion
-p2m_export "IsDedekindDomain.HeightOneSpectrum.adicCompletion" "mem_completionIdeal_pow"
 p2m_open "IsDedekindDomain.HeightOneSpectrum.adicCompletion"
 
 local notation "vK" => (Valued.v : Valuation (v.adicCompletion K) ℤᵐ⁰)
@@ -885,7 +854,6 @@ p2m_open "IsDedekindDomain FermatProofs.TateResidueTraceCompatibility.IsDedekind
 p2m_open "FermatProofs.TateResidueTraceCompatibility.ModularCurve.PlaceCompletion₃ AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place"
 
 namespace ModularCurve
-p2m_export "ModularCurve" "TateResidue.TateCommutatorFinite TateResidue.TateResidueTraceCompatible"
 namespace PlaceCompletionComparison
 p2m_open "ModularCurve"
 
@@ -929,9 +897,7 @@ p2m_open "IsDedekindDomain FermatProofs.TateResidueTraceCompatibility.IsDedekind
 noncomputable section
 
 namespace ModularCurve
-p2m_export "ModularCurve" "TateResidue.TateCommutatorFinite TateResidue.TateResidueTraceCompatible"
 namespace TateResidue
-p2m_export "ModularCurve.TateResidue" "finrankTrace tateComm tateComm_apply tateCommRestrict tateCommRestrict_apply tateCommTrace tateComm_eq_of_commute adicIntegersKSubmod tateProj completionMulLeft tateRes TateCommutatorFinite TateResidueTraceCompatible"
 p2m_open "ModularCurve.TateResidue ModularCurve"
 
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.ModularCurve FermatProofs.TateResidueTraceCompatibility.ModularCurve.PlaceCompletionComparison"
@@ -962,9 +928,7 @@ p2m_open "ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.Mo
 noncomputable section
 
 namespace ModularCurve
-p2m_export "ModularCurve" "TateResidue.TateCommutatorFinite TateResidue.TateResidueTraceCompatible"
 namespace TateResidue
-p2m_export "ModularCurve.TateResidue" "finrankTrace tateComm tateComm_apply tateCommRestrict tateCommRestrict_apply tateCommTrace tateComm_eq_of_commute adicIntegersKSubmod tateProj completionMulLeft tateRes TateCommutatorFinite TateResidueTraceCompatible"
 p2m_open "ModularCurve.TateResidue ModularCurve"
 
 section AgreementReduce
@@ -1024,9 +988,7 @@ p2m_open "ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.Mo
 noncomputable section
 
 namespace ModularCurve
-p2m_export "ModularCurve" "TateResidue.TateCommutatorFinite TateResidue.TateResidueTraceCompatible"
 namespace TateResidue
-p2m_export "ModularCurve.TateResidue" "finrankTrace tateComm tateComm_apply tateCommRestrict tateCommRestrict_apply tateCommTrace tateComm_eq_of_commute adicIntegersKSubmod tateProj completionMulLeft tateRes TateCommutatorFinite TateResidueTraceCompatible"
 p2m_open "ModularCurve.TateResidue ModularCurve"
 
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.ModularCurve FermatProofs.TateResidueTraceCompatibility.ModularCurve.PlaceCompletionComparison"
@@ -1057,9 +1019,7 @@ p2m_open "ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.Mo
 noncomputable section
 
 namespace ModularCurve
-p2m_export "ModularCurve" "TateResidue.TateCommutatorFinite TateResidue.TateResidueTraceCompatible"
 namespace TateResidue
-p2m_export "ModularCurve.TateResidue" "finrankTrace tateComm tateComm_apply tateCommRestrict tateCommRestrict_apply tateCommTrace tateComm_eq_of_commute adicIntegersKSubmod tateProj completionMulLeft tateRes TateCommutatorFinite TateResidueTraceCompatible"
 p2m_open "ModularCurve.TateResidue ModularCurve"
 
 section DeltaLemmas
@@ -1208,9 +1168,7 @@ p2m_open "ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.Mo
 noncomputable section
 
 namespace ModularCurve
-p2m_export "ModularCurve" "TateResidue.TateCommutatorFinite TateResidue.TateResidueTraceCompatible"
 namespace TateResidue
-p2m_export "ModularCurve.TateResidue" "finrankTrace tateComm tateComm_apply tateCommRestrict tateCommRestrict_apply tateCommTrace tateComm_eq_of_commute adicIntegersKSubmod tateProj completionMulLeft tateRes TateCommutatorFinite TateResidueTraceCompatible"
 p2m_open "ModularCurve.TateResidue ModularCurve"
 
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.ModularCurve FermatProofs.TateResidueTraceCompatibility.ModularCurve.PlaceCompletionComparison"
@@ -1244,9 +1202,7 @@ p2m_open "IsDedekindDomain FermatProofs.TateResidueTraceCompatibility.IsDedekind
 noncomputable section
 
 namespace ModularCurve
-p2m_export "ModularCurve" "TateResidue.TateCommutatorFinite TateResidue.TateResidueTraceCompatible"
 namespace TateResidue
-p2m_export "ModularCurve.TateResidue" "finrankTrace tateComm tateComm_apply tateCommRestrict tateCommRestrict_apply tateCommTrace tateComm_eq_of_commute adicIntegersKSubmod tateProj completionMulLeft tateRes TateCommutatorFinite TateResidueTraceCompatible"
 p2m_open "ModularCurve.TateResidue ModularCurve"
 
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.ModularCurve FermatProofs.TateResidueTraceCompatibility.ModularCurve.PlaceCompletionComparison"
@@ -1278,9 +1234,7 @@ p2m_open "IsDedekindDomain FermatProofs.TateResidueTraceCompatibility.IsDedekind
 noncomputable section
 
 namespace ModularCurve
-p2m_export "ModularCurve" "TateResidue.TateCommutatorFinite TateResidue.TateResidueTraceCompatible"
 namespace TateResidue
-p2m_export "ModularCurve.TateResidue" "finrankTrace tateComm tateComm_apply tateCommRestrict tateCommRestrict_apply tateCommTrace tateComm_eq_of_commute adicIntegersKSubmod tateProj completionMulLeft tateRes TateCommutatorFinite TateResidueTraceCompatible"
 p2m_open "ModularCurve.TateResidue ModularCurve"
 
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.ModularCurve FermatProofs.TateResidueTraceCompatibility.ModularCurve.PlaceCompletionComparison"
@@ -1313,9 +1267,7 @@ p2m_open "ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.Mo
 noncomputable section
 
 namespace ModularCurve
-p2m_export "ModularCurve" "TateResidue.TateCommutatorFinite TateResidue.TateResidueTraceCompatible"
 namespace TateResidue
-p2m_export "ModularCurve.TateResidue" "finrankTrace tateComm tateComm_apply tateCommRestrict tateCommRestrict_apply tateCommTrace tateComm_eq_of_commute adicIntegersKSubmod tateProj completionMulLeft tateRes TateCommutatorFinite TateResidueTraceCompatible"
 p2m_open "ModularCurve.TateResidue ModularCurve"
 
 section DeltaQuotFactor
@@ -1379,9 +1331,7 @@ p2m_open "ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.Mo
 noncomputable section
 
 namespace ModularCurve
-p2m_export "ModularCurve" "TateResidue.TateCommutatorFinite TateResidue.TateResidueTraceCompatible"
 namespace TateResidue
-p2m_export "ModularCurve.TateResidue" "finrankTrace tateComm tateComm_apply tateCommRestrict tateCommRestrict_apply tateCommTrace tateComm_eq_of_commute adicIntegersKSubmod tateProj completionMulLeft tateRes TateCommutatorFinite TateResidueTraceCompatible"
 p2m_open "ModularCurve.TateResidue ModularCurve"
 
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.ModularCurve FermatProofs.TateResidueTraceCompatibility.ModularCurve.PlaceCompletionComparison FermatProofs.TateResidueTraceCompatibility.ModularCurve.TateResidue"
@@ -1418,9 +1368,7 @@ p2m_open "ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.Mo
 noncomputable section
 
 namespace ModularCurve
-p2m_export "ModularCurve" "TateResidue.TateCommutatorFinite TateResidue.TateResidueTraceCompatible"
 namespace TateResidue
-p2m_export "ModularCurve.TateResidue" "finrankTrace tateComm tateComm_apply tateCommRestrict tateCommRestrict_apply tateCommTrace tateComm_eq_of_commute adicIntegersKSubmod tateProj completionMulLeft tateRes TateCommutatorFinite TateResidueTraceCompatible"
 p2m_open "ModularCurve.TateResidue ModularCurve"
 
 section KerInf
@@ -1581,9 +1529,7 @@ p2m_open "ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.Mo
 noncomputable section
 
 namespace ModularCurve
-p2m_export "ModularCurve" "TateResidue.TateCommutatorFinite TateResidue.TateResidueTraceCompatible"
 namespace TateResidue
-p2m_export "ModularCurve.TateResidue" "finrankTrace tateComm tateComm_apply tateCommRestrict tateCommRestrict_apply tateCommTrace tateComm_eq_of_commute adicIntegersKSubmod tateProj completionMulLeft tateRes TateCommutatorFinite TateResidueTraceCompatible"
 p2m_open "ModularCurve.TateResidue ModularCurve"
 
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.ModularCurve FermatProofs.TateResidueTraceCompatibility.ModularCurve.PlaceCompletionComparison FermatProofs.TateResidueTraceCompatibility.ModularCurve.TateResidue"
@@ -1826,9 +1772,7 @@ p2m_open "ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.Mo
 noncomputable section
 
 namespace ModularCurve
-p2m_export "ModularCurve" "TateResidue.TateCommutatorFinite TateResidue.TateResidueTraceCompatible"
 namespace TateResidue
-p2m_export "ModularCurve.TateResidue" "finrankTrace tateComm tateComm_apply tateCommRestrict tateCommRestrict_apply tateCommTrace tateComm_eq_of_commute adicIntegersKSubmod tateProj completionMulLeft tateRes TateCommutatorFinite TateResidueTraceCompatible"
 p2m_open "ModularCurve.TateResidue ModularCurve"
 
 section Additivity
@@ -1889,9 +1833,7 @@ p2m_open "ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.Mo
 noncomputable section
 
 namespace ModularCurve
-p2m_export "ModularCurve" "TateResidue.TateCommutatorFinite TateResidue.TateResidueTraceCompatible"
 namespace TateResidue
-p2m_export "ModularCurve.TateResidue" "finrankTrace tateComm tateComm_apply tateCommRestrict tateCommRestrict_apply tateCommTrace tateComm_eq_of_commute adicIntegersKSubmod tateProj completionMulLeft tateRes TateCommutatorFinite TateResidueTraceCompatible"
 p2m_open "ModularCurve.TateResidue ModularCurve"
 
 section DualAmbient
@@ -2172,9 +2114,7 @@ p2m_open "ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.Mo
 noncomputable section
 
 namespace ModularCurve
-p2m_export "ModularCurve" "TateResidue.TateCommutatorFinite TateResidue.TateResidueTraceCompatible"
 namespace TateResidue
-p2m_export "ModularCurve.TateResidue" "finrankTrace tateComm tateComm_apply tateCommRestrict tateCommRestrict_apply tateCommTrace tateComm_eq_of_commute adicIntegersKSubmod tateProj completionMulLeft tateRes TateCommutatorFinite TateResidueTraceCompatible"
 p2m_open "ModularCurve.TateResidue ModularCurve"
 
 section ConjNaturality
@@ -2388,9 +2328,7 @@ p2m_open "ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.Mo
 noncomputable section
 
 namespace ModularCurve
-p2m_export "ModularCurve" "TateResidue.TateCommutatorFinite TateResidue.TateResidueTraceCompatible"
 namespace TateResidue
-p2m_export "ModularCurve.TateResidue" "finrankTrace tateComm tateComm_apply tateCommRestrict tateCommRestrict_apply tateCommTrace tateComm_eq_of_commute adicIntegersKSubmod tateProj completionMulLeft tateRes TateCommutatorFinite TateResidueTraceCompatible"
 p2m_open "ModularCurve.TateResidue ModularCurve"
 
 section Freeness
@@ -2741,9 +2679,7 @@ p2m_open "ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.Mo
 noncomputable section
 
 namespace ModularCurve
-p2m_export "ModularCurve" "TateResidue.TateCommutatorFinite TateResidue.TateResidueTraceCompatible"
 namespace TateResidue
-p2m_export "ModularCurve.TateResidue" "finrankTrace tateComm tateComm_apply tateCommRestrict tateCommRestrict_apply tateCommTrace tateComm_eq_of_commute adicIntegersKSubmod tateProj completionMulLeft tateRes TateCommutatorFinite TateResidueTraceCompatible"
 p2m_open "ModularCurve.TateResidue ModularCurve"
 
 section Construct
@@ -2858,7 +2794,6 @@ open AlgebraicCurve.ResidueFieldTraceCompat
 noncomputable section
 
 namespace ModularCurve
-p2m_export "ModularCurve" "TateResidue.TateCommutatorFinite TateResidue.TateResidueTraceCompatible"
 namespace FiberCompletionSemilocal
 p2m_open "ModularCurve"
 
@@ -2997,7 +2932,6 @@ p2m_open_scoped "AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility
 noncomputable section
 
 namespace ModularCurve
-p2m_export "ModularCurve" "TateResidue.TateCommutatorFinite TateResidue.TateResidueTraceCompatible"
 namespace FiberCompletionSeparable
 p2m_open "ModularCurve"
 
@@ -3105,9 +3039,7 @@ p2m_open "ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.Mo
 noncomputable section
 
 namespace ModularCurve
-p2m_export "ModularCurve" "TateResidue.TateCommutatorFinite TateResidue.TateResidueTraceCompatible"
 namespace TateResidue
-p2m_export "ModularCurve.TateResidue" "finrankTrace tateComm tateComm_apply tateCommRestrict tateCommRestrict_apply tateCommTrace tateComm_eq_of_commute adicIntegersKSubmod tateProj completionMulLeft tateRes TateCommutatorFinite TateResidueTraceCompatible"
 p2m_open "ModularCurve.TateResidue ModularCurve"
 
 section IsSeparableLift

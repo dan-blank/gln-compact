@@ -146,7 +146,7 @@ universe u v
 open scoped TensorProduct
 
 namespace HopfAlgebra
-p2m_export "HopfAlgebra" "mk antipode_one ofAlgHom mul_antipode_lTensor_comul_apply antipode_mul mul_antipode_rTensor_comul mul_antipode_lTensor_comul mul_antipode_rTensor_comul_apply"
+p2m_export "HopfAlgebra" "mk antipode_one ofAlgHom mul_antipode_lTensor_comul_apply mul_antipode_rTensor_comul mul_antipode_lTensor_comul mul_antipode_rTensor_comul_apply"
 p2m_open "HopfAlgebra"
 namespace HopfIdealQuotient
 

@@ -24,7 +24,7 @@ section SecMapSat
 
 variable {R : Type u} [CommRing R] {n : ℕ} {D₁ D₂ : GradedModule R n}
 
-namespace GradedModule p2m_export "ProjSpaceCech.GradedModule" "monMul monMul_add_apply monMul_single Frac sec sec.mk sec_mk_eq Hom Hom.secMap mk xMul grade Hom.secMap_injective" namespace Hom p2m_export "ProjSpaceCech.GradedModule.Hom" "secMap mem_grade mk toLinearMap secMap_injective" end GradedModule.Hom
+namespace GradedModule p2m_export "ProjSpaceCech.GradedModule" "mk xMul grade" namespace Hom p2m_export "ProjSpaceCech.GradedModule.Hom" "mem_grade mk toLinearMap" end Hom end GradedModule
 p2m_open_scoped "ProjSpaceCech.GradedModule ProjSpaceCech.GradedModule.Hom" in
 theorem GradedModule.Hom.secMap_mk (φ : GradedModule.Hom D₁ D₂) (I : Finset (Fin (n + 1)))
     (x : GradedModule.Frac D₁ I) :
@@ -122,7 +122,7 @@ section CochainSat
 
 variable {R : Type u} [CommRing R] {n : ℕ} {D₁ D₂ : GradedModule R n}
 
-namespace GradedModule p2m_export "ProjSpaceCech.GradedModule" "Hom Hom.secMap Hom.cochainMap xMul grade Hom.secMap_bijective_of_saturated" namespace Hom p2m_export "ProjSpaceCech.GradedModule.Hom" "secMap cochainMap toLinearMap secMap_bijective_of_saturated" end GradedModule.Hom
+namespace GradedModule p2m_export "ProjSpaceCech.GradedModule" "xMul grade" namespace Hom p2m_export "ProjSpaceCech.GradedModule.Hom" "toLinearMap" end Hom end GradedModule
 p2m_open_scoped "ProjSpaceCech.GradedModule ProjSpaceCech.GradedModule.Hom" in
 
 theorem GradedModule.Hom.cochainMap_bijective_of_saturated' (φ : GradedModule.Hom D₁ D₂)
@@ -192,7 +192,7 @@ section HMapSat
 
 variable {R : Type u} [CommRing R] {n : ℕ} {D₁ D₂ : GradedModule R n}
 
-namespace GradedModule p2m_export "ProjSpaceCech.GradedModule" "Hom Hom.HMap xMul grade Hom.cochainMap_bijective_of_saturated cohomologyMap_bijective_of_cochainMap_bijective" namespace Hom p2m_export "ProjSpaceCech.GradedModule.Hom" "HMap toLinearMap cochainMap_bijective_of_saturated" end GradedModule.Hom
+namespace GradedModule p2m_export "ProjSpaceCech.GradedModule" "xMul grade" namespace Hom p2m_export "ProjSpaceCech.GradedModule.Hom" "toLinearMap" end Hom end GradedModule
 p2m_open_scoped "ProjSpaceCech.GradedModule ProjSpaceCech.GradedModule.Hom" in
 
 theorem GradedModule.Hom.bijective_cohomologyMap_of_saturated (φ : GradedModule.Hom D₁ D₂)

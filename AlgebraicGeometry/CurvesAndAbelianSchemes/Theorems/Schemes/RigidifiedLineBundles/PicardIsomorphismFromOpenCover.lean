@@ -15,9 +15,9 @@ p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Modules.pseudofunctor Scheme.Modules.pullback Scheme.Pullback.range_fst Spec Scheme IsOpenImmersion Scheme.Modules.pullbackCongr Scheme.Modules Scheme.Modules.pullbackComp Scheme.Modules.IsInvertible Scheme.Modules.pullbackUnitIso RelPicard.RigidifiedLineBundle Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.specMap Scheme.TwoAffineOpenCover.algebraOfHom RelPicard.RigidifiedLineBundle.exists_iso_map_pullback_rigSection_comp_eq RelPicard.RigidifiedLineBundle.iso_eq_of_map_pullback_rigSection_comp_eq Scheme.Modules.toDescentData_map_bijective_of_openCover Scheme.Modules.pullbackComp_pullbackCongr_pasteSquares_app"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.pseudofunctor ringCatSheaf Modules.pullback Γ Pullback.range_fst Modules.pullbackCongr Modules Modules.pullbackComp Modules.IsInvertible Modules.pullbackUnitIso TwoAffineOpenCover TwoAffineOpenCover.specMap TwoAffineOpenCover.algebraOfHom Modules.toDescentData_map_bijective_of_openCover Modules.pullbackComp_pullbackCongr_pasteSquares_app"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.pseudofunctor ringCatSheaf Modules.pullback Γ Pullback.range_fst Modules.pullbackCongr Modules Modules.pullbackComp"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "pseudofunctor pullback pullbackCongr pullbackComp IsInvertible pullbackUnitIso toDescentData_map_bijective_of_openCover pullbackComp_pullbackCongr_pasteSquares_app"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "pseudofunctor pullback pullbackCongr pullbackComp"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 variable {X₀ X₁ X₂ X₃ : Scheme.{u}}
@@ -119,9 +119,9 @@ end AlgebraicGeometry.Scheme.Modules
 
 noncomputable section
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.Modules.pseudofunctor Scheme.Modules.pullback Scheme.Pullback.range_fst Spec Scheme IsOpenImmersion Scheme.Modules.pullbackCongr Scheme.Modules Scheme.Modules.pullbackComp Scheme.Modules.IsInvertible Scheme.Modules.pullbackUnitIso RelPicard.RigidifiedLineBundle Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.specMap Scheme.TwoAffineOpenCover.algebraOfHom RelPicard.RigidifiedLineBundle.exists_iso_map_pullback_rigSection_comp_eq RelPicard.RigidifiedLineBundle.iso_eq_of_map_pullback_rigSection_comp_eq Scheme.Modules.toDescentData_map_bijective_of_openCover Scheme.Modules.pullbackComp_pullbackCongr_pasteSquares_app"
+p2m_export "AlgebraicGeometry" "Scheme.Modules.pseudofunctor Scheme.Modules.pullback Scheme.Pullback.range_fst Spec Scheme IsOpenImmersion Scheme.Modules.pullbackCongr Scheme.Modules Scheme.Modules.pullbackComp"
 namespace RelPicard
-p2m_export "AlgebraicGeometry.RelPicard" "baseChangeSnd rigSection postComp baseChangeSnd_comp rigSection_baseChangeSnd RigidifiedLineBundle RigidifiedLineBundle.exists_iso_map_pullback_rigSection_comp_eq RigidifiedLineBundle.iso_eq_of_map_pullback_rigSection_comp_eq"
+p2m_export "AlgebraicGeometry.RelPicard" "baseChangeSnd rigSection postComp baseChangeSnd_comp rigSection_baseChangeSnd"
 namespace DescentAux
 p2m_open "AlgebraicGeometry.RelPicard AlgebraicGeometry"
 
@@ -221,9 +221,8 @@ p2m_reactivate "FermatProofs.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_
 
 noncomputable section
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.Modules.pseudofunctor Scheme.Modules.pullback Scheme.Pullback.range_fst Spec Scheme IsOpenImmersion Scheme.Modules.pullbackCongr Scheme.Modules Scheme.Modules.pullbackComp Scheme.Modules.IsInvertible Scheme.Modules.pullbackUnitIso RelPicard.RigidifiedLineBundle Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.specMap Scheme.TwoAffineOpenCover.algebraOfHom RelPicard.RigidifiedLineBundle.exists_iso_map_pullback_rigSection_comp_eq RelPicard.RigidifiedLineBundle.iso_eq_of_map_pullback_rigSection_comp_eq Scheme.Modules.toDescentData_map_bijective_of_openCover Scheme.Modules.pullbackComp_pullbackCongr_pasteSquares_app"
+p2m_export "AlgebraicGeometry" "Scheme.Modules.pseudofunctor Scheme.Modules.pullback Scheme.Pullback.range_fst Spec Scheme IsOpenImmersion Scheme.Modules.pullbackCongr Scheme.Modules Scheme.Modules.pullbackComp"
 namespace RelPicard
-p2m_export "AlgebraicGeometry.RelPicard" "baseChangeSnd rigSection postComp baseChangeSnd_comp rigSection_baseChangeSnd RigidifiedLineBundle RigidifiedLineBundle.exists_iso_map_pullback_rigSection_comp_eq RigidifiedLineBundle.iso_eq_of_map_pullback_rigSection_comp_eq"
 namespace DescentAux
 p2m_open "AlgebraicGeometry.RelPicard AlgebraicGeometry"
 
@@ -290,9 +289,8 @@ p2m_reactivate "FermatProofs.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_
 
 noncomputable section
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.Modules.pseudofunctor Scheme.Modules.pullback Scheme.Pullback.range_fst Spec Scheme IsOpenImmersion Scheme.Modules.pullbackCongr Scheme.Modules Scheme.Modules.pullbackComp Scheme.Modules.IsInvertible Scheme.Modules.pullbackUnitIso RelPicard.RigidifiedLineBundle Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.specMap Scheme.TwoAffineOpenCover.algebraOfHom RelPicard.RigidifiedLineBundle.exists_iso_map_pullback_rigSection_comp_eq RelPicard.RigidifiedLineBundle.iso_eq_of_map_pullback_rigSection_comp_eq Scheme.Modules.toDescentData_map_bijective_of_openCover Scheme.Modules.pullbackComp_pullbackCongr_pasteSquares_app"
+p2m_export "AlgebraicGeometry" "Scheme.Modules.pseudofunctor Scheme.Modules.pullback Scheme.Pullback.range_fst Spec Scheme IsOpenImmersion Scheme.Modules.pullbackCongr Scheme.Modules Scheme.Modules.pullbackComp"
 namespace RelPicard
-p2m_export "AlgebraicGeometry.RelPicard" "baseChangeSnd rigSection postComp baseChangeSnd_comp rigSection_baseChangeSnd RigidifiedLineBundle RigidifiedLineBundle.exists_iso_map_pullback_rigSection_comp_eq RigidifiedLineBundle.iso_eq_of_map_pullback_rigSection_comp_eq"
 namespace DescentAux
 p2m_open "AlgebraicGeometry.RelPicard AlgebraicGeometry"
 

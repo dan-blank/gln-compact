@@ -5,7 +5,7 @@ import Functoriality.Statements.Statements.AutomorphicRepresentations.ParameterE
 import Functoriality.Statements.ArchimedeanParameters.CuspFormStatement
 import Functoriality.Statements.ArchimedeanWeilGroups.Traces
 namespace AdmissibleClasses.P.CuspidalityCriteria₃
-export _root_.TransferCuspidality (CuspidalityInputs ClassFunctionMatching MatchingFunctoriality Ext ad two tensorSatake IsTemperedAutomorphic IsDihedral₂ homPoleOrder triv IsTetrahedral Iso IsOctahedral IsQuasiIcosahedral OfGal projCard MatchesFrobeniusPowers trc IsCuspidalFamily)
+export _root_.TransferCuspidality (ClassFunctionMatching MatchingFunctoriality triv MatchesFrobeniusPowers trc)
 end AdmissibleClasses.P.CuspidalityCriteria₃
 namespace AdmissibleClasses.P.CuspidalityCriteria₃.DihedralMatrixCriterion
 export _root_.TransferCuspidality.DihedralMatrixCriterion (exists_abelian_index_two_of_dihedral sumOne Irr toEps dihedral_of_character_fixes_trace)
@@ -108,7 +108,7 @@ end
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.CuspidalityCriteria₃
-export _root_.TransferCuspidality (Based Model CuspidalityInputs MOD BasedRingDictionaryHolds BasedRingBasicLemmas TensorGL2GL2EqualAdjoint Rank)
+export _root_.TransferCuspidality (Based TensorGL2GL2EqualAdjoint)
 end AdmissibleClasses.P.CuspidalityCriteria₃
 namespace AdmissibleClasses.P
 section
@@ -144,7 +144,7 @@ end
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.CuspidalityCriteria₃
-export _root_.TransferCuspidality (CuspidalityInputs MOD BasedRingDictionaryHolds BasedRingBasicLemmas TowerClebschGordanLaws Core TransfersOverField BasedRingDictionary IsCuspidalFamily two IsTemperedAutomorphic sym IsUnitaryHeckeCharacter₂ ad sing tensorSatake triv Fam homPoleOrder IsDihedral₂)
+export _root_.TransferCuspidality (TowerClebschGordanLaws)
 end AdmissibleClasses.P.CuspidalityCriteria₃
 namespace AdmissibleClasses.P
 section
@@ -271,7 +271,7 @@ end
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.CuspidalityCriteria₃
-export _root_.TransferCuspidality (FiniteLevelGaloisComparison Fam MatchesFrobeniusPowers trc Par extension_family_identities)
+export _root_.TransferCuspidality (FiniteLevelGaloisComparison extension_family_identities)
 end AdmissibleClasses.P.CuspidalityCriteria₃
 namespace AdmissibleClasses.P.CuspidalityCriteria₃.IrreducibleIffStableSubspaces
 export _root_.TransferCuspidality.IrreducibleIffStableSubspaces (irr_iff)
@@ -350,7 +350,6 @@ end
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.CuspidalityCriteria₃
-export _root_.TransferCuspidality (Fam MatchesFrobeniusPowers trc two IsUnitaryHeckeCharacter₂ IsTemperedAutomorphic triv)
 end AdmissibleClasses.P.CuspidalityCriteria₃
 namespace AdmissibleClasses.P
 section
@@ -395,7 +394,7 @@ end
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.CuspidalityCriteria₃
-export _root_.TransferCuspidality (CuspidalityInputs MOD BasedRingDictionaryHolds BasedRingBasicLemmas TowerClebschGordanLaws Core dict TransfersOverField BasedRingDictionary DecompositionFacts IsCuspidalFamily two tensorExtendsToSums_of_operations IsTemperedAutomorphic sym ad sing)
+export _root_.TransferCuspidality (dict)
 end AdmissibleClasses.P.CuspidalityCriteria₃
 namespace AdmissibleClasses.P.CuspidalityCriteria₃.IcosahedralPartner
 export _root_.TransferCuspidality.IcosahedralPartner (pairOf topSix)

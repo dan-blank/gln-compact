@@ -14,7 +14,7 @@ open scoped Matrix
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS Ctx ProjectiveModelSetting)
+export _root_.UnitaryShimuraModels (Ctx ProjectiveModelSetting)
 open AbS
 attribute [instance] Ctx.fk Ctx.nk Ctx.nz Ctx.fΩ Ctx.ac Ctx.cz
 namespace Ctx
@@ -27,10 +27,6 @@ def LieScal {k : Type} [Field k] [NumberField k] {D : Dat k} {Ω : Type} [Field 
   ∃ (d : p.X.Lie) (Da Dφ : Module.End Ω d.V), Lie.IsDifferentialOf d d (End.h (p.i D.α)) Da ∧ Lie.IsDifferentialOf d d φ Dφ ∧
     ∀ v, Da v = s (D.τ j D.α) • v → Dφ v = μ • v
 attribute [instance] ProjectiveModelSetting.cr ProjectiveModelSetting.dom ProjectiveModelSetting.dvr ProjectiveModelSetting.loc
-namespace ShC
-open _root_.UnitaryShimuraModels.ProjectiveModelSetting
-variable {c : Ctx} (h : ProjectiveModelSetting c)
-end ShC
 end SG
 
 end
@@ -42,7 +38,7 @@ open scoped Matrix TensorProduct
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS Coc Hasse IsOrderLinearHom FinitePlace₂ IsTangentBaseChange evalAt spm)
+export _root_.UnitaryShimuraModels (Coc IsTangentBaseChange evalAt)
 open AbS
 variable {k : Type} [Field k] [NumberField k] {D : Dat k}
 def InfiniteLevelPoint.IsPointBaseChange {Ω Ω' : Type} [Field Ω] [Field Ω'] {s : 𝓞 k →+* Ω} {s' : 𝓞 k →+* Ω'} (σ : Ω →+* Ω') (p : InfiniteLevelPoint D s)

@@ -7,10 +7,10 @@ import Functoriality.Statements.Statements.AutomorphicRepresentations.ParameterE
 import Functoriality.Statements.ArchimedeanParameters.CuspFormStatement
 import Functoriality.Statements.ArchimedeanWeilGroups.Traces
 namespace AdmissibleClasses.P.CuspidalityAuxiliary
-export _root_.AutomorphicRepresentation (Rep Notion)
+export _root_.AutomorphicRepresentation (Rep)
 end AdmissibleClasses.P.CuspidalityAuxiliary
 namespace AdmissibleClasses.P.DihedralCuspidalityModels
-export _root_.AutomorphicRepComparison (Fa AllR)
+export _root_.AutomorphicRepComparison (AllR)
 end AdmissibleClasses.P.DihedralCuspidalityModels
 namespace AdmissibleClasses.P.CuspidalityCriteria₃
 export _root_.TransferCuspidality (Par two HasCuspidalSymmetricPower IsCuspidalFamily sym IsDihedral₂ IsTetrahedral IsOctahedral IsQuasiIcosahedral Pole tw HasChr IsNontrivialHeckeCharacter Iso ad tensorSatake SelfTw Pairs HasCuspidalTensorProduct hom Aut IsCuspidalConstituent NoCommonConstituent IsUnitaryHeckeCharacter₂ Ext zeta bc HasCuspidalBaseChange automorphicInductionSatake HasCuspidalInduction Fam IsGaloisConjugate OfGal projCard JacquetShalikaPoleOrder JacquetShalikaCuspidalityCriterion TransferCuspidalityCriteria JacquetShalikaClassification Mackey BaseChangePrimeRankCriterion GalIrr)
@@ -125,7 +125,7 @@ end
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.CuspidalityCriteria₃
-export _root_.TransferCuspidality (TransfersOverField Ext Pairs Par tensorSatake IsCuspidalFamily sym Pole tw IsDihedral₂ IsTetrahedral IsOctahedral IsQuasiIcosahedral HasChr Fam CuspidalityInputs AdjunctionInExtensions Adj SatakeFamilyIdentities₂ BaseChangeSatakeIdentities GaloisConjugateSatakeIdentities DecompositionFacts Pairing IsUnitaryHeckeCharacter₂ Aut bc automorphicInductionSatake Rank homPoleOrder Iso)
+export _root_.TransferCuspidality (TransfersOverField CuspidalityInputs AdjunctionInExtensions Adj SatakeFamilyIdentities₂ BaseChangeSatakeIdentities GaloisConjugateSatakeIdentities DecompositionFacts Pairing Rank homPoleOrder)
 end AdmissibleClasses.P.CuspidalityCriteria₃
 namespace AdmissibleClasses.P.CuspidalityCriteria₃.TensorWithDihedral
 export _root_.TransferCuspidality.TensorWithDihedral (gal_two self_pos tw_inv)
@@ -247,7 +247,7 @@ end
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.CuspidalityCriteria₃
-export _root_.TransferCuspidality (CuspidalityInputs AdjunctionInExtensions IsCuspidalFamily Aut bc Rank IsTemperedFamily₂ IsTemperedAutomorphic homPoleOrder ad zeta automorphicInductionSatake)
+export _root_.TransferCuspidality (IsTemperedFamily₂ IsTemperedAutomorphic)
 end AdmissibleClasses.P.CuspidalityCriteria₃
 namespace AdmissibleClasses.P
 section
@@ -326,7 +326,7 @@ end
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.CuspidalityCriteria₃
-export _root_.TransferCuspidality (Model CuspidalityInputs MOD BasedRingDictionaryHolds Core TransfersOverField BasedRingDictionary DecompositionFacts SatakeFamilyIdentities₂ RankTwoSatakeIdentities IsCuspidalFamily two IsTemperedAutomorphic sym)
+export _root_.TransferCuspidality (Model MOD BasedRingDictionaryHolds Core BasedRingDictionary RankTwoSatakeIdentities)
 end AdmissibleClasses.P.CuspidalityCriteria₃
 namespace AdmissibleClasses.P.CuspidalityCriteria₃.SymPowerDecompositions
 export _root_.TransferCuspidality.SymPowerDecompositions (mEq tetrahedral_symPower_decomposition octahedral_symPower_decomposition icosahedral_sym_decomposition)

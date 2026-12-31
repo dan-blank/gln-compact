@@ -20,7 +20,6 @@ open NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (spm)
 namespace ModuliTestPoints
 open _root_.UnitaryShimuraModels.ShimuraModelAssembly
 open ShimuraModelExistence
@@ -88,42 +87,6 @@ end SG
 
 end
 end
-section
-set_option backward.isDefEq.respectTransparency.types false
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-open NumberField
-noncomputable section
-namespace SG.ModuliTestPoints
-open _root_.UnitaryShimuraModels
-open _root_.UnitaryShimuraModels.ShimuraModelAssembly
-export _root_.UnitaryShimuraModels.ShimuraModelAssembly (bcQ app_pointBaseChange pointBaseChange_eq_of_comp pointBaseChange_injective exists_torsion_pointBaseChange_eq pointBaseChange_comp₂ oLinear_baseChange)
-open AbS Cl Lvc Polarisation
-variable {k : Type} [Field k] [NumberField k] {D : Dat k}
-variable {Ω Ω' : Type} [Field Ω] [Field Ω'] [IsAlgClosed Ω] [CharZero Ω] [IsAlgClosed Ω'] [CharZero Ω']
-  {s : 𝓞 k →+* Ω} {σ : Ω →+* Ω'}
-
-end SG.ModuliTestPoints
-
-end
-end
-section
-set_option backward.isDefEq.respectTransparency.types false
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-open NumberField
-open scoped TensorProduct
-noncomputable section
-namespace SG.ModuliTestPoints
-open _root_.UnitaryShimuraModels
-open _root_.UnitaryShimuraModels.ShimuraModelAssembly
-export _root_.UnitaryShimuraModels.ShimuraModelAssembly (isDifferential_comp₅ isIso_baseChange lIso_iff_cl_eq oLinear_baseChange specMap_algebraMap_comm)
-open AbS Cl
-variable {k : Type} [Field k] [NumberField k] {D : Dat k}
-variable {Ω Ω' : Type} [Field Ω] [Field Ω'] {s : 𝓞 k →+* Ω} {σ : Ω →+* Ω'}
-
-end SG.ModuliTestPoints
-
-end
-end
 end MiddleDegreeVanishing
 end
 end
@@ -131,25 +94,6 @@ section
 set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
-section
-set_option backward.isDefEq.respectTransparency.types false
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-open NumberField
-open scoped TensorProduct
-noncomputable section
-namespace SG.ModuliTestPoints
-open _root_.UnitaryShimuraModels
-open _root_.UnitaryShimuraModels.ShimuraModelAssembly
-export _root_.UnitaryShimuraModels.ShimuraModelAssembly (app_pointBaseChange)
-open AbS Cl
-variable {k : Type} [Field k] [NumberField k] {D : Dat k}
-variable {Ω Ω' : Type} [Field Ω] [Field Ω'] [IsAlgClosed Ω] [CharZero Ω] [IsAlgClosed Ω'] [CharZero Ω']
-  {s : 𝓞 k →+* Ω} {σ : Ω →+* Ω'}
-
-end SG.ModuliTestPoints
-
-end
-end
 end MiddleDegreeVanishing
 end
 end
@@ -164,16 +108,7 @@ open NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS HomBaseChange ClRigid LieAlgebraBaseChange ExistsUniqueLieDifferential Rigid)
-namespace ModuliTestPoints
-open _root_.UnitaryShimuraModels.ShimuraModelAssembly
-export _root_.UnitaryShimuraModels.ShimuraModelAssembly (app_pointBaseChange pointBaseChange_injective epi_g hom_desc isBaseChange_comp_iso lIso_iff_cl_eq)
-open AbS Cl
-variable {k : Type} [Field k] [NumberField k] {D : Dat k}
-variable {Ω Ω' : Type} [Field Ω] [Field Ω'] [IsAlgClosed Ω] [CharZero Ω] [IsAlgClosed Ω'] [CharZero Ω']
-  {s : 𝓞 k →+* Ω} {σ : Ω →+* Ω'}
-
-end ModuliTestPoints
+export _root_.UnitaryShimuraModels (HomBaseChange Rigid)
 
 end SG
 

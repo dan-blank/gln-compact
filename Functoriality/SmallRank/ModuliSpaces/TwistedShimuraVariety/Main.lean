@@ -212,7 +212,7 @@ noncomputable section
 namespace TwistedShimuraGeometry.Bd
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Bd
-export _root_.UnitaryShimuraModels.Bd (IR NonOppositePlacesIdempotent Ind Ind_add Ind_congr Ind_mul Ind_true intM_matrix_mul PlaceIdempotent b0_mem c_Ind one_sub_Ind pr_Ind_smul tau_p)
+export _root_.UnitaryShimuraModels.Bd (IR NonOppositePlacesIdempotent Ind_add Ind_congr Ind_mul Ind_true intM_matrix_mul PlaceIdempotent b0_mem c_Ind tau_p)
 variable {k E₀ : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
   [StarModule k B] [FiniteDimensional k B] {C : AdelicConjHermitianUnit k B} {φ₀ : Qb →+* ℂ} {D : Dat k}
   (b : Br (B := B) D C E₀ φ₀) {w : Pl k} (l : UnitaryShimuraModels.Loc D w)
@@ -346,7 +346,7 @@ noncomputable section
 namespace TwistedShimuraGeometry.Bd
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Bd
-export _root_.UnitaryShimuraModels.Bd (E_tend Eid Eid_eq IR Ind_add Ind_congr Ind_mul b0_mem jn natCast_centre_pow_smul integerToAdele one_sub_Ind pr_Ind_smul tau_p)
+export _root_.UnitaryShimuraModels.Bd (jn natCast_centre_pow_smul)
 variable {k E₀ : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
   [StarModule k B] [FiniteDimensional k B] {C : AdelicConjHermitianUnit k B} {φ₀ : Qb →+* ℂ} {D : Dat k}
   (b : Br (B := B) D C E₀ φ₀) {w : Pl k} (l : UnitaryShimuraModels.Loc D w)
@@ -475,7 +475,7 @@ noncomputable section
 namespace TwistedShimuraGeometry.Bd
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Bd
-export _root_.UnitaryShimuraModels.Bd (IR AdelicScalarRetraction Lr_cont Lr_t PQv intM_cw_of_stabilises pr_Ind_smul smul_one_t t_inj)
+export _root_.UnitaryShimuraModels.Bd (intM_cw_of_stabilises t_inj)
 variable {k E₀ : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
   [StarModule k B] [FiniteDimensional k B] {C : AdelicConjHermitianUnit k B} {φ₀ : Qb →+* ℂ} {D : Dat k}
   (b : Br (B := B) D C E₀ φ₀) {w : Pl k} (l : UnitaryShimuraModels.Loc D w)
@@ -654,7 +654,7 @@ noncomputable section
 namespace TwistedShimuraGeometry.Bd
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Bd
-export _root_.UnitaryShimuraModels.Bd (IR NonOppositePlacesIdempotent intM_matrix_one PlaceIdempotent integerToAdele pr_Ind_smul localProj_smul rat_unit supp_fix t1_smul)
+export _root_.UnitaryShimuraModels.Bd (intM_matrix_one localProj_smul rat_unit supp_fix)
 variable {k E₀ : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
   [StarModule k B] [FiniteDimensional k B] {C : AdelicConjHermitianUnit k B} {φ₀ : Qb →+* ℂ} {D : Dat k}
   (b : Br (B := B) D C E₀ φ₀) {w : Pl k} (l : UnitaryShimuraModels.Loc D w)
@@ -784,7 +784,6 @@ noncomputable section
 namespace TwistedShimuraGeometry.Bd
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Bd
-export _root_.UnitaryShimuraModels.Bd (intM_cw_of_stabilises integerToAdele tau_p)
 variable {k E₀ : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
   [StarModule k B] [FiniteDimensional k B] {C : AdelicConjHermitianUnit k B} {φ₀ : Qb →+* ℂ} {D : Dat k}
   (b : Br (B := B) D C E₀ φ₀) {w : Pl k} (l : UnitaryShimuraModels.Loc D w)
@@ -865,7 +864,7 @@ noncomputable section
 namespace TwistedShimuraGeometry.Bd
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Bd
-export _root_.UnitaryShimuraModels.Bd (NonOppositePlacesIdempotent Ind_apply adjoint_smul int_scale localProj_smul qw_mem_asIdeal residue_card_at_place_pos exists_qw_eq_prime_pow supp_fix t1_inj t1_smul v_eq_one v_mem_pow)
+export _root_.UnitaryShimuraModels.Bd (Ind_apply int_scale qw_mem_asIdeal residue_card_at_place_pos exists_qw_eq_prime_pow t1_inj v_eq_one)
 variable {k E₀ : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
   [StarModule k B] [FiniteDimensional k B] {C : AdelicConjHermitianUnit k B} {φ₀ : Qb →+* ℂ} {D : Dat k}
   (b : Br (B := B) D C E₀ φ₀) {w : Pl k} (l : UnitaryShimuraModels.Loc D w) {ψ : Spl B D.N w}
@@ -983,7 +982,6 @@ noncomputable section
 namespace TwistedShimuraGeometry.Bd
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Bd
-export _root_.UnitaryShimuraModels.Bd (IR IsIntegerLimit nat_tend)
 variable {k E₀ : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
   [StarModule k B] [FiniteDimensional k B] {C : AdelicConjHermitianUnit k B} {φ₀ : Qb →+* ℂ} {D : Dat k}
   (b : Br (B := B) D C E₀ φ₀) {w : Pl k} (l : UnitaryShimuraModels.Loc D w)
@@ -1067,7 +1065,7 @@ noncomputable section
 namespace TwistedShimuraGeometry.Bd
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Bd
-export _root_.UnitaryShimuraModels.Bd (IR NonOppositePlacesIdempotent Ind_congr Ind_mul PlaceIdempotent IsIntegerLimit conj_eq_self_of_mem_QA adjoint_smul nat_inv_mul integerToAdele pr_Ind_smul localProj_smul rat_unit t1_smul v_mem_pow isIntegerLimit_of_valued_le_one)
+export _root_.UnitaryShimuraModels.Bd (conj_eq_self_of_mem_QA)
 variable {k E₀ : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
   [StarModule k B] [FiniteDimensional k B] {C : AdelicConjHermitianUnit k B} {φ₀ : Qb →+* ℂ} {D : Dat k}
   (b : Br (B := B) D C E₀ φ₀) {w : Pl k} (l : UnitaryShimuraModels.Loc D w) {ψ : Spl B D.N w} {g₀ : GL (Fin D.N) (Ew k w)}
@@ -1244,7 +1242,6 @@ noncomputable section
 namespace TwistedShimuraGeometry.Bd
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Bd
-export _root_.UnitaryShimuraModels.Bd (IR intM_cw_of_stabilises nat_tend nsmul_cancel pr_Ind_smul)
 variable {k E₀ : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
   [StarModule k B] [FiniteDimensional k B] {C : AdelicConjHermitianUnit k B} {φ₀ : Qb →+* ℂ} {D : Dat k}
   (b : Br (B := B) D C E₀ φ₀) {w : Pl k} (l : UnitaryShimuraModels.Loc D w) {ψ : Spl B D.N w}
@@ -1417,7 +1414,7 @@ section
 namespace TwistedShimuraGeometry.Done
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Done
-export _root_.UnitaryShimuraModels.Done (act corrEx entry hasse heckeMap igCalc igRed lieScalEx levelStructureCalculus_holds₂ moduliObjectBaseChange_holds hodgeBundleExists_holds₂ redCalc relCalc shEx shProj shSmooth towerPointCalculus_holds wSpec)
+export _root_.UnitaryShimuraModels.Done (act corrEx entry hasse heckeMap igCalc igRed lieScalEx levelStructureCalculus_holds₂ hodgeBundleExists_holds₂ redCalc relCalc shSmooth towerPointCalculus_holds wSpec)
 theorem unIff : UniformisationRelIffHom := uniformisationRelIffHom_of UnitarySimilitudeShimura.un0
 theorem genPure_of (pe : PerEx) : GenPure :=
   generic_purity shEx shimuraFieldBaseChange_holds heckeMap genFib pe realApproximation_holds UnitarySimilitudeShimura.pure unIff levelStructureCalculus_holds₂ entry relCalc
@@ -1441,7 +1438,7 @@ section
 namespace TwistedShimuraGeometry.Done
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Done
-export _root_.UnitaryShimuraModels.Done (act entry lieMdl liftEx liftUniq levelStructureCalculus_holds₂ moduliObjectBaseChange_holds relCalc shEx towerPointCalculus_holds)
+export _root_.UnitaryShimuraModels.Done (lieMdl liftEx liftUniq)
 theorem uniformisationExists_holds : UniformisationExists := uniformisationExists_of UnitarySimilitudeShimura.un0 entry
 theorem unSurj : UniformisationSurjective₂ := uniformisationSurjective_holds₂ UnitarySimilitudeShimura.un0
 theorem cmPointsAlgebraic_holds : CMPointsAlgebraic := cmPointsAlgebraic_of uniformisationExists_holds unSurj unIff towerPointCalculus_holds shEx entry levelStructureCalculus_holds₂ relCalc act moduliObjectBaseChange_holds

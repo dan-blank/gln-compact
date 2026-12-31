@@ -15,9 +15,9 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Modules.pullback Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Scheme Scheme.Modules.Hom.id_app Scheme.Modules.Hom.app Scheme.Modules Scheme.Modules.pullbackComp Scheme.Modules.pullbackTensorObjIso"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "ringCatSheaf Modules.pullback Hom.id_app Hom Γ Modules.Hom.comp_app Hom.app Modules.Hom Modules.Hom.id_app Modules.Hom.app Hom.comp_app Modules.pullbackPushforwardAdjunction Modules Opens PresheafOfModules Modules.pullbackComp Modules.pullbackTensorObjIso Modules.sheafify Modules.tensorSections"
+p2m_export "AlgebraicGeometry.Scheme" "ringCatSheaf Modules.pullback Hom.id_app Hom Γ Modules.Hom.comp_app Hom.app Modules.Hom Modules.Hom.id_app Modules.Hom.app Hom.comp_app Modules.pullbackPushforwardAdjunction Modules Opens PresheafOfModules Modules.pullbackComp Modules.sheafify Modules.tensorSections"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "hom_ext pushforwardComp pullback Hom.comp_app pushforwardComp_hom_app_app Hom pushforward_map_app Hom.id_app Hom.app pullbackPushforwardAdjunction conjugateEquiv_pullbackComp_inv pullbackComp pullbackTensorObjIso tensor sheafify tensorIsoSheafify tensorSections pullbackLocalSection pullbackLocalSection_def pullbackLocalSection_app app_pullbackLocalSection pullbackTensorObjIso_hom_app_pullbackLocalSection_monoidalV2"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "hom_ext pullback Hom.comp_app pushforwardComp_hom_app_app Hom pushforward_map_app Hom.id_app Hom.app pullbackPushforwardAdjunction conjugateEquiv_pullbackComp_inv pullbackComp tensor pullbackLocalSection pullbackLocalSection_def pullbackLocalSection_app app_pullbackLocalSection pullbackTensorObjIso_hom_app_pullbackLocalSection_monoidalV2"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 namespace PullbackCompTensor

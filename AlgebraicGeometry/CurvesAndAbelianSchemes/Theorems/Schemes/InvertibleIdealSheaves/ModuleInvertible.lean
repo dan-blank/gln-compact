@@ -16,9 +16,9 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Modules.pullback Scheme.Hom Scheme.Opens.ι_appIso Scheme.Hom.image_preimage_eq_opensRange_inf Scheme IsAffineOpen Scheme.Modules Scheme.Opens Scheme.Opens.opensRange_ι Scheme.IdealSheafData Scheme.Modules.IsInvertible Scheme.IdealSheafData.IsInvertible"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "forget ringCatSheaf Modules.pullback Hom Γ Opens.ι_appIso Hom.image_preimage_eq_opensRange_inf Modules.restrictFunctor Modules.restrictFunctorIsoPullback restrictFunctor affineBasicOpen affineOpens basicOpen Modules IdealSheafData.map_ideal Opens grothendieckTopology Opens.opensRange_ι basicOpen_le restrict PresheafOfModules IdealSheafData Modules.IsInvertible IdealSheafData.IsInvertible"
+p2m_export "AlgebraicGeometry.Scheme" "forget ringCatSheaf Modules.pullback Hom Γ Opens.ι_appIso Hom.image_preimage_eq_opensRange_inf Modules.restrictFunctor Modules.restrictFunctorIsoPullback restrictFunctor affineBasicOpen affineOpens basicOpen Modules IdealSheafData.map_ideal Opens grothendieckTopology Opens.opensRange_ι basicOpen_le restrict PresheafOfModules IdealSheafData"
 namespace IdealSheafData
-p2m_export "AlgebraicGeometry.Scheme.IdealSheafData" "map subscheme map_id ideal map_comp inclusion subschemeι map_ideal ker_subschemeι_app module invModule IsInvertible"
+p2m_export "AlgebraicGeometry.Scheme.IdealSheafData" "map subscheme map_id ideal map_comp inclusion subschemeι map_ideal ker_subschemeι_app module invModule"
 p2m_open "AlgebraicGeometry.Scheme.IdealSheafData AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 variable {X : Scheme.{u}} (I : X.IdealSheafData)

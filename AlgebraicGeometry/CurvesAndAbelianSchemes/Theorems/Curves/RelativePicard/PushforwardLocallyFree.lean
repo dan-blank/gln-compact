@@ -54,9 +54,9 @@ end TwoChartCech
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Surjective Scheme.Modules.pushforward Scheme.Modules.pullback Scheme.Hom Spec Scheme.Modules.mapPresheaf_app Scheme Scheme.Modules.fromTildeΓ Flat modulesSpecToSheaf Scheme.Modules.pullbackPushforwardAdjunction IsAffineOpen Scheme.Modules tilde Scheme.ΓSpecIso Scheme.Hom.appLE_eq_app Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.specMap Scheme.Modules.IsLocallyFreeOfRank"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "ringCatSheaf Modules.pushforward Modules.pullback Hom Γ Modules.mapPresheaf_app Modules.fromTildeΓ Modules.pullbackPushforwardAdjunction Modules Opens ΓSpecIso Hom.appLE_eq_app TwoAffineOpenCover TwoAffineOpenCover.specMap Modules.IsLocallyFreeOfRank"
+p2m_export "AlgebraicGeometry.Scheme" "ringCatSheaf Modules.pushforward Modules.pullback Hom Γ Modules.mapPresheaf_app Modules.fromTildeΓ Modules.pullbackPushforwardAdjunction Modules Opens ΓSpecIso Hom.appLE_eq_app"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "pushforward pullback presheaf Hom mapPresheaf_app fromTildeΓ pullbackPushforwardAdjunction map_smul IsLocallyFreeOfRank isIso_fromTildeGamma_pushforward_of_locallyTrivial isLocallyFreeOfRank_tilde projective_sections_of_locallyTrivial IsLocallyFreeOfRank.of_iso exists_linearEquiv_sections_baseChange_of_locallyTrivial"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "pushforward pullback presheaf Hom mapPresheaf_app fromTildeΓ pullbackPushforwardAdjunction map_smul isIso_fromTildeGamma_pushforward_of_locallyTrivial isLocallyFreeOfRank_tilde projective_sections_of_locallyTrivial IsLocallyFreeOfRank.of_iso exists_linearEquiv_sections_baseChange_of_locallyTrivial"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 p2m_open "AlgebraicGeometry.Scheme.TwoAffineOpenCover"
@@ -354,9 +354,9 @@ p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec.map_comp Scheme.Modules.pushforward Scheme.Modules.pullback IsAffineOpen.fromSpec_top isPullback_morphismRestrict IsAffineOpen.SpecMap_appLE_fromSpec LocallyOfFiniteType Spec Spec.map Scheme Scheme.isoSpec_Spec_inv isAffineOpen_top IsAffineOpen Scheme.Modules Scheme.ΓSpecIso Scheme.Modules.IsLocallyFreeOfRank Scheme.TwoAffineOpenCover"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.pushforward Modules.pullback mk Γ isoSpec_Spec_inv isoSpec Modules Opens ΓSpecIso Modules.IsLocallyFreeOfRank TwoAffineOpenCover"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.pushforward Modules.pullback mk Γ isoSpec_Spec_inv isoSpec Modules Opens ΓSpecIso"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "pushforwardCongr pushforward pushforwardComp pullback pushforwardId restrictFunctorIsoPullback pullbackCongr pullbackPushforwardAdjunction pullbackComp IsLocallyFreeOfRank pushforwardRestrictIso IsLocallyFreeOfRank.of_forall_exists_opens IsLocallyFreeOfRank.of_iso"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "pushforwardCongr pushforward pushforwardComp pullback pushforwardId restrictFunctorIsoPullback pullbackCongr pullbackPushforwardAdjunction pullbackComp pushforwardRestrictIso IsLocallyFreeOfRank.of_forall_exists_opens IsLocallyFreeOfRank.of_iso"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 section iso
@@ -418,9 +418,9 @@ theorem isLocallyFreeOfRank_pushforward_of_forall_exists_isPullback_aux
 end AlgebraicGeometry.Scheme.Modules
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Spec.map_comp Scheme.Modules.pushforward Scheme.Modules.pullback IsAffineOpen.fromSpec_top isPullback_morphismRestrict IsAffineOpen.SpecMap_appLE_fromSpec LocallyOfFiniteType Spec Spec.map Scheme Scheme.isoSpec_Spec_inv isAffineOpen_top IsAffineOpen Scheme.Modules Scheme.ΓSpecIso Scheme.Modules.IsLocallyFreeOfRank Scheme.TwoAffineOpenCover"
+p2m_export "AlgebraicGeometry" "Spec.map_comp Scheme.Modules.pushforward Scheme.Modules.pullback IsAffineOpen.fromSpec_top isPullback_morphismRestrict IsAffineOpen.SpecMap_appLE_fromSpec LocallyOfFiniteType Spec Spec.map Scheme Scheme.isoSpec_Spec_inv isAffineOpen_top IsAffineOpen Scheme.Modules Scheme.ΓSpecIso"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.pushforward Modules.pullback mk Γ isoSpec_Spec_inv isoSpec Modules Opens ΓSpecIso Modules.IsLocallyFreeOfRank TwoAffineOpenCover"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.pushforward Modules.pullback mk Γ isoSpec_Spec_inv isoSpec Modules Opens ΓSpecIso"
 namespace TwoAffineOpenCover
 p2m_export "AlgebraicGeometry.Scheme.TwoAffineOpenCover" "specMap algebraOfHom pullback mk"
 p2m_open "AlgebraicGeometry.Scheme.TwoAffineOpenCover AlgebraicGeometry.Scheme AlgebraicGeometry"

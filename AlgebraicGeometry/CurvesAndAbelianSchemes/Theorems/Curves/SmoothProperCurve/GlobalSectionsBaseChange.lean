@@ -698,9 +698,9 @@ open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec.map_comp Surjective IsAffineOpen.fromSpec_top IsAffineOpen.SpecMap_appLE_fromSpec Spec Spec.map Scheme Scheme.isoSpec_Spec_inv Flat IsReduced HasRingHomProperty.Spec_iff isAffineOpen_top IsAffineOpen HasRingHomProperty geometrically Scheme.ΓSpecIso Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.specMap Scheme.TwoAffineOpenCover.algebraOfHom"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "mk Γ isoSpec_Spec_inv Opens ΓSpecIso TwoAffineOpenCover TwoAffineOpenCover.specMap TwoAffineOpenCover.algebraOfHom"
+p2m_export "AlgebraicGeometry.Scheme" "mk Γ isoSpec_Spec_inv Opens ΓSpecIso"
 namespace TwoAffineOpenCover
-p2m_export "AlgebraicGeometry.Scheme.TwoAffineOpenCover" "specMap algebraOfHom restrictAlgHom cover structureSheafSections toH0 toH0_apply_coe pullback isAffineOpen_U0 isAffineOpen_inf U1 U0 mk isAffineOpen_U1 toH0_bijective exists_baseChangeIsos_structureSheaf"
+p2m_export "AlgebraicGeometry.Scheme.TwoAffineOpenCover" "restrictAlgHom cover structureSheafSections toH0 toH0_apply_coe pullback isAffineOpen_U0 isAffineOpen_inf U1 U0 mk isAffineOpen_U1 toH0_bijective exists_baseChangeIsos_structureSheaf"
 p2m_open "AlgebraicGeometry.Scheme.TwoAffineOpenCover AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 namespace PushforwardStructureSheaf
@@ -960,7 +960,7 @@ p2m_open "CategoryTheory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Smoo
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec Scheme IsAffineOpen SmoothProperCurve.FiniteMapData Scheme.TwoAffineOpenCover"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Γ basicOpen Opens basicOpen_le Cover TwoAffineOpenCover"
+p2m_export "AlgebraicGeometry.Scheme" "Γ basicOpen Opens basicOpen_le Cover"
 namespace TwoAffineOpenCover
 p2m_export "AlgebraicGeometry.Scheme.TwoAffineOpenCover" "cover cover_ρ0_apply cover_ρ1_apply lineBundleSections"
 p2m_open "AlgebraicGeometry.Scheme.TwoAffineOpenCover AlgebraicGeometry.Scheme AlgebraicGeometry"
@@ -1018,9 +1018,8 @@ end ChartFiniteInstances
 end AlgebraicGeometry.Scheme.TwoAffineOpenCover
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Spec Scheme IsAffineOpen SmoothProperCurve.FiniteMapData Scheme.TwoAffineOpenCover"
+p2m_export "AlgebraicGeometry" "Spec Scheme IsAffineOpen"
 namespace SmoothProperCurve
-p2m_export "AlgebraicGeometry.SmoothProperCurve" "FiniteMapData"
 namespace FiniteMapData
 p2m_export "AlgebraicGeometry.SmoothProperCurve.FiniteMapData" "twoAffineOpenCover finite_f U f m V isAffineOpen_U inf_eq_basicOpen_g isAffineOpen_V finite_g g inf_eq_basicOpen res_f_mul_res_g"
 p2m_open "AlgebraicGeometry.SmoothProperCurve.FiniteMapData AlgebraicGeometry.SmoothProperCurve AlgebraicGeometry"
@@ -1239,9 +1238,9 @@ end TwoChartCech
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec IsIntegral Scheme Flat Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.specMap"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Γ TwoAffineOpenCover TwoAffineOpenCover.specMap"
+p2m_export "AlgebraicGeometry.Scheme" "Γ"
 namespace TwoAffineOpenCover
-p2m_export "AlgebraicGeometry.Scheme.TwoAffineOpenCover" "specMap algebraOfHom structureSheafSections pullback toH0_bijective exists_baseChangeIsos_structureSheaf"
+p2m_export "AlgebraicGeometry.Scheme.TwoAffineOpenCover" "algebraOfHom structureSheafSections pullback toH0_bijective exists_baseChangeIsos_structureSheaf"
 p2m_open "AlgebraicGeometry.Scheme.TwoAffineOpenCover AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 theorem finrank_ker_eq_one_of_isAlgClosed

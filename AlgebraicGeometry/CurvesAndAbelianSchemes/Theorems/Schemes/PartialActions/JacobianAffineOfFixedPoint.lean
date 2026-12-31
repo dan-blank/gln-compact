@@ -97,7 +97,7 @@ open Topology
 universe u
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Spec.map_comp Scheme.Hom.liftQuotient_comp IsOpenImmersion.lift Surjective Scheme.Hom Spec Scheme.Hom.id_appTop Spec.map Scheme.ΓSpecIso_inv_naturality Scheme Spec.map_surjective IsOpenImmersion Spec.map_base Scheme.Hom.comp_appTop Spec.map_injective Spec.map_id IsOpenImmersion.lift_fac Scheme.Hom.comp_apply Scheme.ΓSpecIso AffineScheme isPushout_appTop_pullback_fst_appTop_pullback_snd_of_flat"
+p2m_export "AlgebraicGeometry" "Spec.map_comp Scheme.Hom.liftQuotient_comp IsOpenImmersion.lift Surjective Scheme.Hom Spec Scheme.Hom.id_appTop Spec.map Scheme.ΓSpecIso_inv_naturality Scheme Spec.map_surjective IsOpenImmersion Spec.map_base Scheme.Hom.comp_appTop Spec.map_injective Spec.map_id IsOpenImmersion.lift_fac Scheme.Hom.comp_apply Scheme.ΓSpecIso isPushout_appTop_pullback_fst_appTop_pullback_snd_of_flat"
 namespace InfinitesimallyConstant
 p2m_open "AlgebraicGeometry"
 
@@ -1779,7 +1779,7 @@ universe u
 namespace GoodReductionJacobian
 p2m_export "GoodReductionJacobian" "schemeHomOverComp RelativeGroupLaw PartialAction PartialAction.exists_defined_act_eq_of_forall_act_eq PartialAction.exists_generalLinearGroup_jet_of_forall_defined_act_eq PartialAction.eq_one_of_forall_act_jet_eq_of_subsingleton RelativeGroupLaw.isAffine_of_smooth_of_forall_generalLinearGroup_eq_one_imp_eq_one"
 namespace PartialAction
-p2m_export "GoodReductionJacobian.PartialAction" "Defined act UnitActs Assoc Compatible hom exists_defined_act_eq_of_forall_act_eq exists_generalLinearGroup_jet_of_forall_defined_act_eq eq_one_of_forall_act_jet_eq_of_subsingleton"
+p2m_export "GoodReductionJacobian.PartialAction" "Defined act UnitActs Assoc Compatible hom"
 namespace FixedPointCriterion
 p2m_open "GoodReductionJacobian.PartialAction GoodReductionJacobian"
 

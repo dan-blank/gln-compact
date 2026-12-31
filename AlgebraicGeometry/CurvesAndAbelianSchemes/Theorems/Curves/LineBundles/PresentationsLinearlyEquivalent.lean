@@ -26,7 +26,7 @@ p2m_export "AlgebraicCurve" "Place Place.adicValuation_le_exp_iff Place.exists_f
 p2m_open "AlgebraicCurve"
 
 namespace Place
-p2m_export "AlgebraicCurve.Place" "adicValuation ord ord_zero ord_one ord_mul ord_inv ord_zpow adicValuation_le_exp_iff exists_forall_ord_eq_finset ord_add_eq_of_lt min_ord_le_ord_add"
+p2m_export "AlgebraicCurve.Place" "adicValuation ord ord_zero ord_one ord_mul ord_inv ord_zpow ord_add_eq_of_lt min_ord_le_ord_add"
 p2m_open "AlgebraicCurve.Place"
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
@@ -340,9 +340,9 @@ p2m_open "CategoryTheory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Sche
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "SmoothOfRelativeDimension IsProper IsAffine.of_isIso IsAffine Spec IsIntegral Scheme IsAffineOpen Scheme.Modules Scheme.Modules.exists_forall_eq_mul_of_presentations not_isAffine_of_isProper_of_smoothOfRelativeDimension_one"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Γ topIso functionField isBasis_affineOpens Modules Opens Modules.exists_forall_eq_mul_of_presentations"
+p2m_export "AlgebraicGeometry.Scheme" "Γ topIso functionField isBasis_affineOpens Modules Opens"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "presheaf exists_forall_eq_mul_of_presentations"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "presheaf"
 namespace PresUniq
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 open AlgebraicCurve TopologicalSpace WithZero
@@ -391,7 +391,7 @@ theorem exp_eq_mul_exp_of_forall_mem_iff {K F : Type*} [Field K] [Field F] [Alge
 
 end AlgebraicGeometry.Scheme.Modules.PresUniq
 
-namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "SmoothOfRelativeDimension IsProper IsAffine.of_isIso IsAffine Spec IsIntegral Scheme IsAffineOpen Scheme.Modules Scheme.Modules.exists_forall_eq_mul_of_presentations not_isAffine_of_isProper_of_smoothOfRelativeDimension_one" namespace Scheme p2m_export "AlgebraicGeometry.Scheme" "Γ topIso functionField isBasis_affineOpens Modules Opens Modules.exists_forall_eq_mul_of_presentations" namespace Modules p2m_export "AlgebraicGeometry.Scheme.Modules" "presheaf exists_forall_eq_mul_of_presentations" end AlgebraicGeometry.Scheme.Modules
+namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "SmoothOfRelativeDimension IsProper IsAffine.of_isIso IsAffine Spec IsIntegral Scheme IsAffineOpen Scheme.Modules" namespace Scheme p2m_export "AlgebraicGeometry.Scheme" "Γ topIso functionField isBasis_affineOpens Modules Opens" namespace Modules p2m_export "AlgebraicGeometry.Scheme.Modules" "presheaf" end Modules end Scheme end AlgebraicGeometry
 p2m_open_scoped "AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.Modules" in
 open AlgebraicGeometry.Scheme.Modules.PresUniq AlgebraicCurve in
 

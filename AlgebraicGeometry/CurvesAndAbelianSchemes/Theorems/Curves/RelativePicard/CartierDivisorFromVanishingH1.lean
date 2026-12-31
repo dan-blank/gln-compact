@@ -471,7 +471,7 @@ universe u
 p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry~Scheme.IdealSheafData.ideal_comap_of_le FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_isInvertible_zeroSchemeIdeal_and_flat.AlgebraicGeometry TensorProduct nonZeroDivisors"
 
 namespace Algebra
-p2m_export "Algebra" "TensorProduct.rid ofId IsPushout TensorProduct.includeRight mk algebraMap TensorProduct.congr TensorProduct.map_tmul TensorProduct.lTensor_ker IsPushout.equiv FiniteType smul_def TensorProduct.includeLeft id TensorProduct.congr_apply TensorProduct.map IsPushout.equiv_tmul"
+p2m_export "Algebra" "TensorProduct.rid ofId IsPushout TensorProduct.includeRight mk algebraMap TensorProduct.congr TensorProduct.map_tmul IsPushout.equiv FiniteType smul_def TensorProduct.includeLeft id TensorProduct.congr_apply TensorProduct.map IsPushout.equiv_tmul"
 namespace IsPushout
 p2m_export "Algebra.IsPushout" "mk equiv symm equiv_tmul"
 p2m_open "Algebra.IsPushout Algebra"
@@ -485,11 +485,11 @@ p2m_open "CommRingCat"
 end CommRingCat
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.Hom.resLE_comp_ι Scheme.Hom.map_appLE IsLocallyNoetherian Scheme.Opens.topIso_inv Surjective Scheme.Hom.isPullback_resLE LocallyOfFiniteType.isLocallyNoetherian isPushout_appTop_of_isPullback Scheme.Hom exists_basicOpen_le_affine_inter Scheme.Hom.appLE_comp_appLE Scheme.Opens.ι_appIso isIso_pushoutSection_iff isAffine_of_isAffineHom IsAffine LocallyOfFiniteType Spec Spec.map Scheme.Hom.map_appLE_assoc Scheme Scheme.Hom.appTop pushoutSection Scheme.Hom.comp_appLE Scheme.Opens.topIso_hom Flat IsLocallyNoetherian.component_noetherian HasRingHomProperty.appLE isAffineOpen_top Scheme.IdealSheafData.ideal_map_of_isAffineHom IsAffineOpen Scheme.Modules Scheme.Hom.ker_apply isIso_pushoutSection_of_isAffineOpen Scheme.Opens Scheme.Hom.appLE_map Scheme.Hom.app_eq_appLE Scheme.Hom.resLE_app_top Scheme.Opens.ι_image_top Scheme.ΓSpecIso_naturality IsAffineHom HasRingHomProperty HasRingHomProperty.iff_exists_appLE Scheme.Hom.appLE Scheme.IdealSheafData Scheme.ΓSpecIso Scheme.Modules.coeff Scheme.Modules.zeroSchemeIdeal Scheme.Modules.IsInvertible"
+p2m_export "AlgebraicGeometry" "Scheme.Hom.resLE_comp_ι Scheme.Hom.map_appLE IsLocallyNoetherian Scheme.Opens.topIso_inv Surjective Scheme.Hom.isPullback_resLE LocallyOfFiniteType.isLocallyNoetherian isPushout_appTop_of_isPullback Scheme.Hom exists_basicOpen_le_affine_inter Scheme.Hom.appLE_comp_appLE Scheme.Opens.ι_appIso isIso_pushoutSection_iff isAffine_of_isAffineHom IsAffine LocallyOfFiniteType Spec Spec.map Scheme.Hom.map_appLE_assoc Scheme Scheme.Hom.appTop Scheme.Hom.comp_appLE Scheme.Opens.topIso_hom Flat IsLocallyNoetherian.component_noetherian HasRingHomProperty.appLE isAffineOpen_top Scheme.IdealSheafData.ideal_map_of_isAffineHom IsAffineOpen Scheme.Modules Scheme.Hom.ker_apply isIso_pushoutSection_of_isAffineOpen Scheme.Opens Scheme.Hom.appLE_map Scheme.Hom.app_eq_appLE Scheme.Hom.resLE_app_top Scheme.Opens.ι_image_top Scheme.ΓSpecIso_naturality IsAffineHom HasRingHomProperty HasRingHomProperty.iff_exists_appLE Scheme.Hom.appLE Scheme.IdealSheafData Scheme.ΓSpecIso Scheme.Modules.coeff Scheme.Modules.zeroSchemeIdeal Scheme.Modules.IsInvertible"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Hom.resLE_comp_ι Hom.map_appLE Opens.topIso_inv Hom.isPullback_resLE Hom mk Hom.appLE_comp_appLE Γ Opens.ι_appIso topIso_hom Hom.map_appLE_assoc Hom.appTop Hom.comp_appLE Opens.topIso_hom affineBasicOpen affineOpens basicOpen IdealSheafData.ideal_map_of_isAffineHom isBasis_affineOpens Modules Hom.ker_apply Opens Hom.appLE_map Hom.app_eq_appLE Hom.resLE_app_top Opens.ι_image_top ΓSpecIso_naturality basicOpen_le restrict Hom.appLE IdealSheafData ΓSpecIso Modules.coeff Modules.zeroSchemeIdeal Modules.IsInvertible"
+p2m_export "AlgebraicGeometry.Scheme" "Hom.resLE_comp_ι Hom.map_appLE Opens.topIso_inv Hom.isPullback_resLE Hom mk Hom.appLE_comp_appLE Γ Opens.ι_appIso topIso_hom Hom.map_appLE_assoc Hom.appTop Hom.comp_appLE Opens.topIso_hom affineBasicOpen affineOpens basicOpen IdealSheafData.ideal_map_of_isAffineHom isBasis_affineOpens Modules Hom.ker_apply Opens Hom.appLE_map Hom.app_eq_appLE Hom.resLE_app_top Opens.ι_image_top ΓSpecIso_naturality basicOpen_le restrict Hom.appLE IdealSheafData ΓSpecIso"
 namespace IdealSheafData
-p2m_export "AlgebraicGeometry.Scheme.IdealSheafData" "comap_comp mk map subscheme subschemeι_app_surjective ideal ideal_map_of_isAffineHom subschemeι comap map_ideal ker_subschemeι_app ideal_comap_of_isOpenImmersion module IsInvertible resLE"
+p2m_export "AlgebraicGeometry.Scheme.IdealSheafData" "comap_comp mk map subscheme subschemeι_app_surjective ideal ideal_map_of_isAffineHom subschemeι comap map_ideal ker_subschemeι_app module IsInvertible resLE"
 p2m_open "AlgebraicGeometry.Scheme.IdealSheafData~ideal_comap_of_le AlgebraicGeometry.Scheme~IdealSheafData.ideal_comap_of_le AlgebraicGeometry~Scheme.IdealSheafData.ideal_comap_of_le"
 
 variable {X Y : Scheme.{u}}
@@ -787,7 +787,7 @@ universe u
 p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry~Scheme.IdealSheafData.ideal_comap_of_le FermatProofs.S_AlgebraicGeometry_RelEffCartierDiv_exists_I_eq_zeroSchemeIdeal.AlgebraicGeometry TensorProduct nonZeroDivisors"
 
 namespace Algebra
-p2m_export "Algebra" "TensorProduct.rid ofId IsPushout TensorProduct.includeRight algebraMap TensorProduct.lTensor_ker QuasiFinite IsPushout.equiv Smooth smul_def TensorProduct.includeLeft id TensorProduct.map"
+p2m_export "Algebra" "TensorProduct.rid ofId IsPushout TensorProduct.includeRight algebraMap QuasiFinite IsPushout.equiv Smooth smul_def TensorProduct.includeLeft id TensorProduct.map"
 namespace IsPushout
 p2m_export "Algebra.IsPushout" "equiv symm"
 p2m_open "Algebra.IsPushout Algebra"
@@ -803,9 +803,9 @@ end CommRingCat
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Hom.resLE_comp_ι Scheme.Hom.map_appLE IsLocallyNoetherian SmoothOfRelativeDimension.smooth Scheme.Opens.topIso_inv Surjective Scheme.Hom.finrank_comp_left_of_isIso SmoothOfRelativeDimension IsProper Scheme.IdealSheafData.comapIso_inv_subschemeι Scheme.IdealSheafData.comap_comp isPushout_appTop_of_isPullback Scheme.Hom Scheme.Opens.ι_appIso LocallyQuasiFinite IsFinite isAffine_of_isAffineHom Scheme.Pullback.range_fst IsAffine Scheme.preimage_basicOpen Spec Spec.map Scheme Smooth Scheme.Hom.appTop Scheme.Opens.topIso_hom Scheme.Hom.comp_base Flat Scheme.Hom.finrank_of_isPullback isAffineOpen_top Scheme.fromSpecResidueField_apply Scheme.IdealSheafData.ideal_map_of_isAffineHom locallyQuasiFinite_iff_finite_preimage_singleton Scheme.Modules Scheme.Hom.ker_apply Scheme.Opens Scheme.Hom.appLE_map Scheme.Hom.app_eq_appLE LocallyOfFinitePresentation Scheme.Hom.resLE_app_top Scheme.Opens.ι_image_top IsAffineHom IsFinite.of_isProper_of_locallyQuasiFinite Scheme.Hom.comp_apply Scheme.Hom.appLE range_eq_univ Scheme.IdealSheafData Scheme.Modules.zeroSchemeIdeal RelEffCartierDiv mapOnProdOver mapOnProdOver_fst mapOnProdOver_snd Scheme.Modules.IsInvertible"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Hom.resLE_comp_ι Hom.map_appLE fromSpecResidueField Opens.topIso_inv Hom.finrank_comp_left_of_isIso IdealSheafData.comapIso_inv_subschemeι IdealSheafData.comap_comp Hom Γ Opens.ι_appIso topIso_hom Pullback.range_fst preimage_basicOpen Hom.appTop Opens.topIso_hom Hom.comp_base residueField Hom.finrank_of_isPullback affineBasicOpen affineOpens basicOpen fromSpecResidueField_apply IdealSheafData.ideal_map_of_isAffineHom Modules Hom.ker_apply Opens Hom.appLE_map Hom.app_eq_appLE Hom.resLE_app_top Opens.ι_image_top restrict Hom.comp_apply Hom.appLE IdealSheafData Modules.zeroSchemeIdeal Modules.IsInvertible"
+p2m_export "AlgebraicGeometry.Scheme" "Hom.resLE_comp_ι Hom.map_appLE fromSpecResidueField Opens.topIso_inv Hom.finrank_comp_left_of_isIso IdealSheafData.comapIso_inv_subschemeι IdealSheafData.comap_comp Hom Γ Opens.ι_appIso topIso_hom Pullback.range_fst preimage_basicOpen Hom.appTop Opens.topIso_hom Hom.comp_base residueField Hom.finrank_of_isPullback affineBasicOpen affineOpens basicOpen fromSpecResidueField_apply IdealSheafData.ideal_map_of_isAffineHom Modules Hom.ker_apply Opens Hom.appLE_map Hom.app_eq_appLE Hom.resLE_app_top Opens.ι_image_top restrict Hom.comp_apply Hom.appLE IdealSheafData"
 namespace IdealSheafData
-p2m_export "AlgebraicGeometry.Scheme.IdealSheafData" "comapIso_inv_subschemeι comap_comp comapIso map subscheme subschemeι_app_surjective ideal ideal_map_of_isAffineHom subschemeι comap ker_subschemeι_app ideal_comap_of_isOpenImmersion invModuleSection IsInvertible resLE"
+p2m_export "AlgebraicGeometry.Scheme.IdealSheafData" "comapIso_inv_subschemeι comap_comp comapIso map subscheme subschemeι_app_surjective ideal ideal_map_of_isAffineHom subschemeι comap ker_subschemeι_app invModuleSection IsInvertible resLE"
 p2m_open "AlgebraicGeometry.Scheme.IdealSheafData~ideal_comap_of_le AlgebraicGeometry.Scheme~IdealSheafData.ideal_comap_of_le AlgebraicGeometry~Scheme.IdealSheafData.ideal_comap_of_le"
 
 variable {X Y : Scheme.{u}}
@@ -981,9 +981,9 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Modules.pullback Scheme Scheme.Modules Scheme.Modules.IsInvertible Scheme.Modules.dual Scheme.Modules.pullbackSection Scheme.Modules.pullbackSection_def"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.pullback mk Modules evaluation Modules.IsInvertible Modules.dual Modules.pullbackSection Modules.pullbackSection_def"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.pullback mk Modules evaluation"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "pullback IsInvertible dual pullbackSection pullbackSection_def IsInvertible.dual"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "pullback IsInvertible.dual"
 namespace CoevAux
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
@@ -1274,9 +1274,8 @@ end FibreIso
 end AlgebraicGeometry.RelPicard.ChartAux
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "SmoothOfRelativeDimension IsProper Scheme.Modules.pullback GeometricallyIntegral.geometrically_isIntegral Scheme.Hom GeometricallyIntegral Spec IsIntegral Scheme IsSeparated Scheme.Modules.pullbackCongr Scheme.Modules.pullbackId Scheme.Modules Scheme.IdealSheafData Scheme.Modules.pullbackComp Scheme.Modules.IsInvertible Scheme.Modules.isInvertible_unit RelEffCartierDiv Scheme.TwoAffineOpenCover Scheme.Modules.pullbackTensorObjIso Scheme.Modules.pullbackTensorUnitObjIso Scheme.IdealSheafData.IsInvertible Scheme.TwoAffineOpenCover.exists_linearEquiv_sectionsOf_of_iso Scheme.IdealSheafData.IsInvertible.isIso_pullbackModuleComparison Scheme.Hom.isInvertible_ker_of_comp_eq_id Scheme.Hom.isFinite_and_finrank_subschemeIota_ker_pow_of_comp_eq_id RelEffCartierDiv.eulerChar_tensor_lineBundle_eq Scheme.IdealSheafData.IsInvertible.eulerChar_sectionsOf_tensor_invModule_eq Scheme.TwoAffineOpenCover.finrank_H1_sectionsOf_unit_eq_and_finrank_H0_eq_one"
+p2m_export "AlgebraicGeometry" "SmoothOfRelativeDimension IsProper Scheme.Modules.pullback GeometricallyIntegral.geometrically_isIntegral Scheme.Hom GeometricallyIntegral Spec IsIntegral Scheme IsSeparated Scheme.Modules.pullbackCongr Scheme.Modules.pullbackId Scheme.Modules Scheme.IdealSheafData Scheme.Modules.pullbackComp"
 namespace RelPicard
-p2m_export "AlgebraicGeometry.RelPicard" "baseChangeSnd rigSection fibreAt sectionIdeal sectionTwist fibreModule toProdSpec toProdSpec_fst fst_toProdSpec Scheme.IdealSheafData.IsInvertible.nonempty_invModule_tensor_module_iso nonempty_pullback_sectionTwist_iso"
 namespace ChartAux
 p2m_open "AlgebraicGeometry.RelPicard AlgebraicGeometry"
 

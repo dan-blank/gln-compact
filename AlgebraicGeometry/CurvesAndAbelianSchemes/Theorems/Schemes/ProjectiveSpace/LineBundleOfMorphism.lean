@@ -20,7 +20,7 @@ noncomputable section
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Modules.pullback Scheme Proj Proj.basicOpen Scheme.Modules Proj.iSup_basicOpen_eq_top ProjSpace.π ProjSpace.irrelevant_le_span_X Scheme.Modules.glueOfCocycle Scheme.Modules.isFrameOn_glueFrame Scheme.Modules.IsFrameOn ProjSpace.pullbackChart ProjSpace.frameUnit ProjSpace.restrictFun ProjSpace.restrictFun_restrictFun ProjSpace.pullbackOverlap ProjSpace.pullbackOverlap_eq_inf ProjSpace.frameUnit_cocycle ProjSpace.frameUnit_self Scheme.Modules.IsFrameOn.nonempty_pullback_iso_unit"
 namespace ProjSpace
-p2m_export "AlgebraicGeometry.ProjSpace" "π irrelevant_le_span_X ratio map pullbackChart frameUnit restrictFun restrictFun_restrictFun pullbackOverlap pullbackOverlap_eq_inf frameUnit_cocycle frameUnit_self"
+p2m_export "AlgebraicGeometry.ProjSpace" "ratio map"
 namespace PRES
 p2m_open "AlgebraicGeometry.ProjSpace AlgebraicGeometry"
 

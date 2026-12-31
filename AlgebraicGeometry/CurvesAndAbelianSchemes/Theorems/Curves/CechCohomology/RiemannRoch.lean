@@ -118,7 +118,6 @@ theorem finite_setOf_not_adicValuation_le_of_mem_adeleSpace {β : Place K F → 
 end AlgebraicCurve
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "Place Divisor repartitions repartitionsOf principalRepartitions mem_principalRepartitions_iff IsCurveOver LSpace adeleBdd mem_adeleBdd adeleSpace diagonal_mem_adeleSpace mem_adeleSpace_iff RiemannGenusReachedAt lSpaceOn mem_range_cechDiff_iff extendOffChart coe_extendOffChart_apply_of_mem coe_extendOffChart_apply_of_not_mem algebraMap_mem_principalRepartitions cechH1ToH1 cechH1ToH1_mk mem_adeleSpace_iff_mem_repartitions exists_forall_adicValuation_sub_le_of_riemannGenusReachedAt"
 p2m_open "AlgebraicCurve"
 
 theorem cechH1ToH1_injective {K F : Type*} [Field K] [Field F] [Algebra K F]
@@ -160,7 +159,6 @@ theorem cechH1ToH1_injective {K F : Type*} [Field K] [Field F] [Algebra K F]
 end AlgebraicCurve
 
 namespace AlgebraicCurve
-p2m_export "AlgebraicCurve" "Place Divisor repartitions repartitionsOf principalRepartitions mem_principalRepartitions_iff IsCurveOver LSpace adeleBdd mem_adeleBdd adeleSpace diagonal_mem_adeleSpace mem_adeleSpace_iff RiemannGenusReachedAt lSpaceOn mem_range_cechDiff_iff extendOffChart coe_extendOffChart_apply_of_mem coe_extendOffChart_apply_of_not_mem algebraMap_mem_principalRepartitions cechH1ToH1 cechH1ToH1_mk mem_adeleSpace_iff_mem_repartitions exists_forall_adicValuation_sub_le_of_riemannGenusReachedAt"
 p2m_open "AlgebraicCurve"
 
 theorem cechH1ToH1_surjective {K F : Type*} [Field K] [Field F] [Algebra K F] [IsCurveOver K F]

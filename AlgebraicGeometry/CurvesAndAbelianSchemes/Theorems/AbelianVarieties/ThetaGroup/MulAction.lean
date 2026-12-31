@@ -12,9 +12,9 @@ p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Modules.pullback Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Spec Scheme Scheme.Modules.Hom.id_app Scheme.Modules Polarisation.ThetaPt Scheme.Modules.fibration"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.pullback Hom.id_app Hom Γ Modules.Hom.comp_app Modules.Hom Modules.Hom.id_app Hom.comp_app Modules Opens Modules.fibration"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.pullback Hom.id_app Hom Γ Modules.Hom.comp_app Modules.Hom Modules.Hom.id_app Hom.comp_app Modules Opens"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "pushforward pullback Hom.comp_app pushforwardId pushforwardId_inv_app_app Hom pushforward_map_app Hom.id_app pullbackCongr pullbackPushforwardAdjunction pullbackId conjugateEquiv_pullbackId_hom pullbackComp topRes_top homothety homothety_app homothetyIso pullbackLocalSection pullbackLocalSection_def pullbackLocalSection_app fibration pullbackComp_hom_app_pullbackLocalSection"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "pushforward pullback Hom.comp_app pushforwardId Hom Hom.id_app pullbackCongr pullbackPushforwardAdjunction pullbackId pullbackComp topRes_top homothety homothety_app homothetyIso pullbackLocalSection pullbackLocalSection_def pullbackLocalSection_app pullbackComp_hom_app_pullbackLocalSection"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 namespace Hom p2m_export "AlgebraicGeometry.Scheme.Modules.Hom" "comp_app id_app app" end Hom
@@ -91,11 +91,11 @@ end fibration
 end AlgebraicGeometry.Scheme.Modules
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.Modules.pullback Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Spec Scheme Scheme.Modules.Hom.id_app Scheme.Modules Polarisation.ThetaPt Scheme.Modules.fibration"
+p2m_export "AlgebraicGeometry" "Scheme.Modules.pullback Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Spec Scheme Scheme.Modules.Hom.id_app Scheme.Modules"
 namespace Polarisation
-p2m_export "AlgebraicGeometry.Polarisation" "translate_mul translateIso ThetaPt.mul translate ThetaPt ThetaPt.act SchrodingerFrame SchrodingerFrame.lift_act"
+p2m_export "AlgebraicGeometry.Polarisation" "translate_mul translateIso ThetaPt.mul translate ThetaPt.act SchrodingerFrame SchrodingerFrame.lift_act"
 namespace ThetaPt
-p2m_export "AlgebraicGeometry.Polarisation.ThetaPt" "mul inv act pt iso"
+p2m_export "AlgebraicGeometry.Polarisation.ThetaPt" "inv pt iso"
 p2m_open "AlgebraicGeometry.Polarisation.ThetaPt AlgebraicGeometry.Polarisation AlgebraicGeometry"
 
 variable {S : Type} [CommRing S] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of S)} {L : RelativeGroupLaw S f}

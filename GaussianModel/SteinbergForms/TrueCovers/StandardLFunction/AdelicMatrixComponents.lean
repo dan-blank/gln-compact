@@ -7,9 +7,9 @@ namespace SteinbergForms.Actual.Linear
 open NumberField GaussianFoundations.Ideles Filter Topology
 open RamanujanBound.Change.Compare (trunc)
 open scoped Classical
-export Analysis.Standard (whole mem_whole mem_compact valued_det Satake Inverts inverts inverts_inv)
-export RamanujanBound.Statement (maximalCompact matrixAt adeleAt)
-export RamanujanBound.Cusp (comp comp_matrixAt comp_matrixAt_ne ev_adeleAt ev_adeleAt_ne arch_adeleAt)
+export Analysis.Standard (whole Satake)
+export RamanujanBound.Statement (matrixAt adeleAt)
+export RamanujanBound.Cusp (comp comp_matrixAt ev_adeleAt arch_adeleAt)
 
 variable [Rank] {v w : Place F} {S : Finset (Place F)}
 

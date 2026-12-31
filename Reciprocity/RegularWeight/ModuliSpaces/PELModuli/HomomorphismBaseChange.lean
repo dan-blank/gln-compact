@@ -302,10 +302,9 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobia
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS HomBaseChange IsogOf Sp ofPolarisedAbelianScheme spm)
 namespace Md
 open _root_.UnitaryShimuraModels.Md
-export _root_.UnitaryShimuraModels.Md (PolarisedLocalBaseChange FinRep ActionTorsionFunctor Sys bcE endBaseChange_comp bcP torsion_nsmul_pointBaseChange_eq_zero pointBaseChange_comp cond_baseChange end_ext factor glue io nrm_iff pt_ext rm rosati_iff_isRosatiFamily specMap_ringHom_comp₂ specMap_ringHom_id₆ str_fin)
+export _root_.UnitaryShimuraModels.Md (FinRep ActionTorsionFunctor Sys bcE endBaseChange_comp bcP torsion_nsmul_pointBaseChange_eq_zero pointBaseChange_comp cond_baseChange end_ext factor glue io nrm_iff pt_ext rm rosati_iff_isRosatiFamily str_fin)
 open AbS Cl PolarisedAbelianScheme
 variable {k : Type} [Field k] [NumberField k] {D : Dat k} (i : Lev D)
 theorem nonempty_moduli_of_finiteType (bh : HomBaseChange) (io : IsogOf) (R : Type) [CommRing R] [Algebra.FiniteType ℤ R] (hn : IsUnit (i.n : R))
@@ -426,7 +425,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS AbelianSchemeBaseChangeExists HomBaseChange Glue Sp spm)
 open AbS
 
 theorem HeckeLevelMaps.torsion_locus_holds (ob : ObjectBaseChange₂) (gl : Glue) (lc : LevelStructureCalculus) : HeckeLevelMaps.TorsLoc := by
@@ -745,7 +743,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS AbelianSchemeBaseChangeExists HomBaseChange Glue SmallScheme₄ Sp spm)
+export _root_.UnitaryShimuraModels (SmallScheme₄)
 namespace HeckeLevelMaps
 open _root_.UnitaryShimuraModels.HeckeMaps
 export _root_.UnitaryShimuraModels.HeckeMaps (noeth exists_affine_representing_tuples)
@@ -991,7 +989,7 @@ noncomputable section
 namespace SG.Hf
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Hf
-export _root_.UnitaryShimuraModels.Hf (QI dense_of_inj exists_homScheme hom_ext_fam nrm_hom pushPoint_app exists_QI_of_baseChange isQuasiInverse_iff sec_uniq sec_up sec_zero specMap_ringHom_id₅ tors_open tors_zero)
+export _root_.UnitaryShimuraModels.Hf (QI dense_of_inj exists_homScheme hom_ext_fam nrm_hom pushPoint_app exists_QI_of_baseChange isQuasiInverse_iff sec_uniq sec_up sec_zero tors_open tors_zero)
 open AbS Cl
 variable {k : Type} [Field k] [NumberField k] {D : _root_.IwahoriModel.SG.Dat k} {i j : _root_.IwahoriModel.SG.Lev D}
 variable {T T' : Type} [CommRing T] [CommRing T'] {σ : T →+* T'}
@@ -1166,7 +1164,7 @@ noncomputable section
 namespace SG.Hf
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Hf
-export _root_.UnitaryShimuraModels.Hf (bilinear_app_of_locallyIso ex_inv exists_homScheme hom_desc isQuasiInverse_iff specMap_algebraMap_eq_id tors_open)
+export _root_.UnitaryShimuraModels.Hf (bilinear_app_of_locallyIso ex_inv hom_desc specMap_algebraMap_eq_id)
 open AbS Cl
 variable {k : Type} [Field k] [NumberField k] {D : _root_.IwahoriModel.SG.Dat k} {i j : _root_.IwahoriModel.SG.Lev D}
 theorem cond_desc (bcE : AbelianSchemeBaseChangeExists) (bcH : HomBaseChange) (isog : IsogOf) (fac : Factor) (ob : ObjectBaseChange₂) (p : Par i j) {T : Type}
@@ -1310,7 +1308,7 @@ noncomputable section
 namespace SG.Hf
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Hf
-export _root_.UnitaryShimuraModels.Hf (cz ex_geom exists_ringHom_spm_eq sect specMap_algebraMap_eq_id specMap_injective₇)
+export _root_.UnitaryShimuraModels.Hf (cz ex_geom exists_ringHom_spm_eq sect specMap_injective₇)
 open AbS Cl
 variable {k : Type} [Field k] [NumberField k] {D : _root_.IwahoriModel.SG.Dat k} {i j : _root_.IwahoriModel.SG.Lev D}
 theorem full_of_sh (ob : ObjectBaseChange₂) {M : ℕ} {hM : 0 < M} {K : Type} [Field K] [CharZero K] {s₀ : 𝓞 k →+* K}
@@ -1329,7 +1327,6 @@ theorem full_of_sh (ob : ObjectBaseChange₂) {M : ℕ} {hM : 0 < M} {K : Type} 
 end SG.Hf
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS AbelianSchemeBaseChangeExists HomBaseChange Factor IsogOf Sp spm)
 open _root_.IwahoriModel.SG.Hf
 open _root_.UnitaryShimuraModels.Hf hiding Cond Full IsLocalBaseChange Par Pn ExtraTorsionCombination Qc_tors cL cond_desc cond_of_rel eta_Qc ex_c full_of_adm full_of_sh g_nsmul nsmul_inv sec_app yv exists_sub_mem_lattice_of_nsmul_mem
 open AbS Cl

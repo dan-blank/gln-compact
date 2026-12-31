@@ -1838,7 +1838,7 @@ end CutGeo
 namespace GoodReductionJacobian
 p2m_export "GoodReductionJacobian" "RelativeGroupLaw.germ_mul_sub_fst_sub_snd_mem_maximalIdeal_sq schemeHomOverComp schemeHomOverComp_coe RelativeGroupLaw"
 namespace RelativeGroupLaw
-p2m_export "GoodReductionJacobian.RelativeGroupLaw" "germ_mul_sub_fst_sub_snd_mem_maximalIdeal_sq actionSource actionFstPoint actionSndPoint action action_def actionFstPoint_coe actionSndPoint_coe action_over pointGroup mul_one one mul_natural mk inv one_mul mul"
+p2m_export "GoodReductionJacobian.RelativeGroupLaw" "actionSource actionFstPoint actionSndPoint action action_def actionFstPoint_coe actionSndPoint_coe action_over pointGroup mul_one one mul_natural mk inv one_mul mul"
 namespace CutBody
 p2m_open "GoodReductionJacobian.RelativeGroupLaw GoodReductionJacobian"
 

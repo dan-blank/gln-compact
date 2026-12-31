@@ -13,9 +13,9 @@ p2m_open "CategoryTheory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Sche
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Surjective Spec Scheme Scheme.TwoAffineOpenCover.moduleSectionsOfHom Scheme.TwoAffineOpenCover"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Γ Modules Opens TwoAffineOpenCover.moduleSectionsOfHom TwoAffineOpenCover"
+p2m_export "AlgebraicGeometry.Scheme" "Γ Modules Opens"
 namespace TwoAffineOpenCover
-p2m_export "AlgebraicGeometry.Scheme.TwoAffineOpenCover" "moduleSectionsOfHom restrictSections sectionsOf restrict_mem_H0 U1 U0 sup_eq_top"
+p2m_export "AlgebraicGeometry.Scheme.TwoAffineOpenCover" "restrictSections sectionsOf restrict_mem_H0 U1 U0 sup_eq_top"
 namespace ModH0
 p2m_open "AlgebraicGeometry.Scheme.TwoAffineOpenCover AlgebraicGeometry.Scheme AlgebraicGeometry"
 

@@ -22,7 +22,7 @@ universe u
 namespace TwoChartCech
 p2m_export "TwoChartCech" "Mumford.rank Mumford.K0 kerMapBaseChange cokerMapBaseChange Mumford.finite_K0 Mumford.flat_K0 Mumford.bijective_kerMapBaseChange Mumford.bijective_cokerMapBaseChange"
 namespace Mumford
-p2m_export "TwoChartCech.Mumford" "rank K0 dK ι0 ι1 comm finite_K0 flat_K0 bijective_kerMapBaseChange bijective_cokerMapBaseChange"
+p2m_export "TwoChartCech.Mumford" "dK ι0 ι1 comm"
 p2m_open "TwoChartCech.Mumford TwoChartCech"
 
 variable {R : Type u} [CommRing R]

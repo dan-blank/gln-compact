@@ -16,7 +16,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct
 namespace TwoChartCech
 p2m_export "TwoChartCech" "Cover Sections Sections.cechDiff_apply"
 namespace Sections
-p2m_export "TwoChartCech.Sections" "cechDiff cechDiff_apply H0 H1 mk.injEq r1 r0 M1 mk M01 M0"
+p2m_export "TwoChartCech.Sections" "cechDiff H0 H1 mk.injEq r1 r0 M1 mk M01 M0"
 namespace BC
 p2m_open "TwoChartCech.Sections TwoChartCech"
 

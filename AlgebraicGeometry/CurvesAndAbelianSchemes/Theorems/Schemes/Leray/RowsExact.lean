@@ -15,11 +15,11 @@ p2m_open "CategoryTheory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_OMod
 noncomputable section
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Spec Scheme IsSeparated OModulePresheaf.Leray.LerayDoubleComplex OModulePresheaf.Leray.biAug Scheme.OrderedAffineCover OModulePresheaf OModulePresheaf.d OModulePresheaf.unit Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.res_res Scheme.OrderedAffineCoverOf Scheme.OrderedAffineCoverOf.moduleSections Scheme.OrderedAffineCoverOf.res Scheme.OrderedAffineCoverOf.d_apply Scheme.OrderedAffineCoverOf.aug_apply Scheme.OrderedAffineCover.d_toCoverOf Scheme.OrderedAffineCover.isAffineOpen_inter Scheme.OrderedAffineCoverOf.ker_d_succ_le_range_d_of_isAffineOpen Scheme.OrderedAffineCoverOf.ker_d_zero_eq_range_aug Scheme.OrderedAffineCoverOf.aug_injective"
+p2m_export "AlgebraicGeometry" "Spec Scheme IsSeparated OModulePresheaf.Leray.LerayDoubleComplex OModulePresheaf.Leray.biAug Scheme.OrderedAffineCover OModulePresheaf OModulePresheaf.d OModulePresheaf.unit Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.res_res Scheme.OrderedAffineCoverOf Scheme.OrderedAffineCoverOf.moduleSections Scheme.OrderedAffineCoverOf.res Scheme.OrderedAffineCoverOf.d_apply Scheme.OrderedAffineCoverOf.aug_apply Scheme.OrderedAffineCover.isAffineOpen_inter Scheme.OrderedAffineCoverOf.ker_d_succ_le_range_d_of_isAffineOpen Scheme.OrderedAffineCoverOf.ker_d_zero_eq_range_aug Scheme.OrderedAffineCoverOf.aug_injective"
 namespace OModulePresheaf
-p2m_export "AlgebraicGeometry.OModulePresheaf" "Leray.LerayDoubleComplex Leray.biAug res_res cochain d d_apply unit res obj moduleSections"
+p2m_export "AlgebraicGeometry.OModulePresheaf" "res_res cochain d_apply res obj moduleSections"
 namespace Leray
-p2m_export "AlgebraicGeometry.OModulePresheaf.Leray" "LerayDoubleComplex biAug biAug_apply rowCoverOf inter_rowCoverOf biOpen dH pullOpen bicomplexTermUncurryVariant horizontalDiff_uncurry"
+p2m_export "AlgebraicGeometry.OModulePresheaf.Leray" "biAug_apply rowCoverOf inter_rowCoverOf biOpen dH pullOpen bicomplexTermUncurryVariant horizontalDiff_uncurry"
 p2m_open "AlgebraicGeometry.OModulePresheaf.Leray AlgebraicGeometry.OModulePresheaf AlgebraicGeometry"
 
 section Aux

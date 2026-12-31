@@ -122,7 +122,7 @@ noncomputable section
 namespace SG.TorsionPointEntries
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.LevelStructurePoints
-export _root_.UnitaryShimuraModels.LevelStructurePoints (HCl HEt EulerCharacteristicProperty PolarisationKernelFinite HTh finrank_pol fld_indep fld_span ktriv locIso ofType root specMap_algebraMap_self_eq_id toId toId_val very)
+export _root_.UnitaryShimuraModels.LevelStructurePoints (HCl HEt EulerCharacteristicProperty PolarisationKernelFinite HTh finrank_pol fld_indep fld_span ktriv locIso ofType root specMap_algebraMap_self_eq_id toId_val very)
 open AbS UnitaryShimuraModels.Cl
 
 variable {k : Type} [Field k] [NumberField k] {D : Dat k} {Ω : Type} [Field Ω] [IsAlgClosed Ω] [CharZero Ω]
@@ -308,7 +308,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS spm)
 namespace Hk
 open _root_.UnitaryShimuraModels.HeckeMaps
 export _root_.UnitaryShimuraModels.HeckeMaps (Desc)
@@ -346,7 +345,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (EtTrick Glue)
 
 end SG
 
@@ -467,7 +465,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (Glue Sp spm)
 def Hk.ForgetLoc : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (i : Lev D) (M : ℕ)
   (hM : 0 < M) (K : Type) [Field K] [CharZero K] (s₀ : 𝓞 k →+* K) (S : Sh (i.full M hM) s₀) (S' : Sh i s₀),
   Function.Injective s₀ → ∀ (T : Type) [CommRing T] (w : Sp T ⟶ S.X), IsOpenImmersion w →
@@ -505,7 +502,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (Glue Sp)
 
 theorem Hk.forgetEx_of_forgetLoc (fl : Hk.ForgetLoc) (gl : Glue) (lc : LevelStructureCalculus) (en : Entry) (rc : RelCalc) :
     Hk.ForgetEx := by
@@ -575,7 +571,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
-export _root_.UnitaryShimuraModels (AbS Sp spm)
 def Hk.TorsLoc : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (i : Lev D) (M : ℕ)
   (hM : 0 < M) (K : Type) [Field K] [CharZero K] (s₀ : 𝓞 k →+* K) (S : Sh (i.full M hM) s₀),
   Function.Injective s₀ → ∀ (T : Type) [CommRing T] (w : Sp T ⟶ S.X), IsOpenImmersion w →
@@ -718,7 +713,7 @@ noncomputable section
 namespace SG.Lvc
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Lvc
-export _root_.UnitaryShimuraModels.Lvc (W app_inj app_surj mem_polarisationKernel_iff_weilPairing locallyIso_iff_class_eq lIso_pb_iff_pbc_cl_eq app_orderActionOnPoints isOrderLinearHom_iff)
+export _root_.UnitaryShimuraModels.Lvc (W app_inj app_surj mem_polarisationKernel_iff_weilPairing locallyIso_iff_class_eq lIso_pb_iff_pbc_cl_eq isOrderLinearHom_iff)
 open AbS Cl
 variable {k : Type} [Field k] [NumberField k] {D : Dat k} {Ω : Type} [Field Ω]
 theorem nsmul_inv (m : ℕ) (hm : 0 < m) (y : D.V) : m • ((m : ℚ)⁻¹ • y) = y := by
@@ -846,7 +841,7 @@ noncomputable section
 namespace SG.Lvc
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Lvc
-export _root_.UnitaryShimuraModels.Lvc (W app_inj app_surj exists_A exists_inv exists_u lIso_pb_iff_pbc_cl_eq app_orderActionOnPoints isOrderLinearHom_iff)
+export _root_.UnitaryShimuraModels.Lvc (exists_A exists_inv exists_u)
 open AbS Cl
 variable {k : Type} [Field k] [NumberField k] {D : Dat k} {Ω : Type} [Field Ω] {s : 𝓞 k →+* Ω} {i : Lev D}
 def Mid (i : Lev D) (p p' : InfiniteLevelPoint₃ D s) (α : Hom p.X p'.X) : Prop :=
@@ -1018,7 +1013,7 @@ noncomputable section
 namespace SG.HeckeRelationCalculus
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.HeckeRelationCalculus
-export _root_.UnitaryShimuraModels.HeckeRelationCalculus (IsogCrit app_nsmul_hom ker_of_sameCl oLinear_app_comm ptDet sameCl_tensorPower_pullback_iff)
+export _root_.UnitaryShimuraModels.HeckeRelationCalculus (IsogCrit app_nsmul_hom ker_of_sameCl oLinear_app_comm ptDet)
 open AbS Cl
 
 
@@ -1132,7 +1127,7 @@ noncomputable section
 namespace SG.HeckeRelationCalculus
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.HeckeRelationCalculus
-export _root_.UnitaryShimuraModels.HeckeRelationCalculus (IsogCrit hfac hom_app_id kEq_one_pb_of_iso neg_comm ptDet sameCl_tensorPower_pullback_iff)
+export _root_.UnitaryShimuraModels.HeckeRelationCalculus (hfac kEq_one_pb_of_iso neg_comm)
 open AbS Cl
 variable {k : Type} [Field k] [NumberField k] {D : Dat k} {Ω : Type} [Field Ω] [IsAlgClosed Ω] [CharZero Ω]
   {s : 𝓞 k →+* Ω}

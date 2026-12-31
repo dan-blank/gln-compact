@@ -25,7 +25,6 @@ theorem Fz_mul_Fz_mul_Fz_mul_Fz : ∀ {K : Type u_1} [NontriviallyNormedField K]
 end TateCurve
 
 namespace TateCurve
-p2m_export "TateCurve" "cauchyMulInt Fz Fz_mul_Fz tent tent_eq_sq_add_sum_Ico add_le_of_mem_Sols sum_mul_Fz_eq_sum_lines_nat sum_mul_Fz_eq_sum_lines_int xCoeffFull a₄Coeff a₆Coeff term b curve xDivTerm xCoeff addDefectSumCoeff cauchyMulIntTriple tate_series_identities_part_four tate_series_identities_part_five"
 p2m_open "TateCurve"
 
 theorem sum_nest3_eq_sigma : ∀ {β : Type u_2} [AddCommMonoid β] (S : Finset ℕ) (T : ℕ → Finset ℕ)
@@ -65,7 +64,6 @@ set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
 namespace TateCurve
-p2m_export "TateCurve" "cauchyMulInt Fz Fz_mul_Fz tent tent_eq_sq_add_sum_Ico add_le_of_mem_Sols sum_mul_Fz_eq_sum_lines_nat sum_mul_Fz_eq_sum_lines_int xCoeffFull a₄Coeff a₆Coeff term b curve xDivTerm xCoeff addDefectSumCoeff cauchyMulIntTriple tate_series_identities_part_four tate_series_identities_part_five"
 p2m_open "TateCurve"
 
 open FLT.DivisorConvolution
@@ -853,7 +851,6 @@ set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
 namespace TateCurve
-p2m_export "TateCurve" "cauchyMulInt Fz Fz_mul_Fz tent tent_eq_sq_add_sum_Ico add_le_of_mem_Sols sum_mul_Fz_eq_sum_lines_nat sum_mul_Fz_eq_sum_lines_int xCoeffFull a₄Coeff a₆Coeff term b curve xDivTerm xCoeff addDefectSumCoeff cauchyMulIntTriple tate_series_identities_part_four tate_series_identities_part_five"
 p2m_open "TateCurve"
 
 open FLT.DivisorConvolution
@@ -1447,7 +1444,6 @@ set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
 namespace TateCurve
-p2m_export "TateCurve" "cauchyMulInt Fz Fz_mul_Fz tent tent_eq_sq_add_sum_Ico add_le_of_mem_Sols sum_mul_Fz_eq_sum_lines_nat sum_mul_Fz_eq_sum_lines_int xCoeffFull a₄Coeff a₆Coeff term b curve xDivTerm xCoeff addDefectSumCoeff cauchyMulIntTriple tate_series_identities_part_four tate_series_identities_part_five"
 p2m_open "TateCurve"
 
 open FLT.DivisorConvolution

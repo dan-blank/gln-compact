@@ -713,7 +713,7 @@ open CategoryTheory CategoryTheory.Limits
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.isoOfEq_hom_ι IsOpenImmersion.lift Surjective morphismRestrict_ι Scheme.Opens.range_ι Scheme.Hom IsAffine.of_isIso UniversallyClosed IsFinite IsAffine isPullback_morphismRestrict Scheme IsOpenImmersion Flat IsAffineOpen Scheme.Opens LocallyOfFinitePresentation Scheme.Pullback.exists_preimage_pullback IsOpenImmersion.lift_fac Scheme.Hom.comp_apply Scheme.quotient_baseChange_of_finiteLocallyFree_of_isPullback Scheme.exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "isoOfEq_hom_ι Opens.range_ι Hom Opens Pullback.exists_preimage_pullback isoOfEq restrict Hom.comp_apply quotient_baseChange_of_finiteLocallyFree_of_isPullback exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation"
+p2m_export "AlgebraicGeometry.Scheme" "isoOfEq_hom_ι Opens.range_ι Hom Opens Pullback.exists_preimage_pullback isoOfEq restrict Hom.comp_apply"
 p2m_open "AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 namespace InvariantAffineImage

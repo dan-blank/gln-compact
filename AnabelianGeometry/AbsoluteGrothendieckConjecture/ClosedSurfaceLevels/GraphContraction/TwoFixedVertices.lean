@@ -7,7 +7,7 @@ namespace AbsoluteGrothendieck.ClosedGroupLevels.Gd
 export _root_.AbsoluteGrothendieck.LevelTreeComparison.Gd (mem_cj_iff_inv_mul_mul_mem)
 end AbsoluteGrothendieck.ClosedGroupLevels.Gd
 namespace AbsoluteGrothendieck.ClosedGroupLevels.Lv
-export _root_.AbsoluteGrothendieck.LevelTreeComparison.Lv (F1 G cb cu ed g1 i1 i2 i3 i4 i5 i6)
+export _root_.AbsoluteGrothendieck.LevelTreeComparison.Lv (F1 G cb cu ed g1 i1)
 export _root_.AbsoluteGrothendieck.LevelTreeComparison.Lv (k mk n1 pre q tb vt y α1 β1)
 end AbsoluteGrothendieck.ClosedGroupLevels.Lv
 

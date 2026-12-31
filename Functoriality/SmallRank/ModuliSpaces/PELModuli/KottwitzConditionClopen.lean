@@ -10,7 +10,6 @@ namespace SG
 open _root_.UnitaryShimuraModels
 namespace Adm
 open _root_.UnitaryShimuraModels.Adm
-export _root_.UnitaryShimuraModels.Adm (isUnit_of_ne_zero)
 variable {k : Type} [Field k] [NumberField k] (D : Dat k) {R : Type} [CommRing R] (s : 𝓞 k →+* R)
   {E : Type} [Ring E] [Algebra R E] (ρ : D.O →+* E)
 
@@ -36,7 +35,7 @@ export _root_.UnitaryShimuraModels (AbS LieAlgebraBaseChange ExistsUniqueLieDiff
 open AbS
 namespace Adm
 open _root_.UnitaryShimuraModels.Adm
-export _root_.UnitaryShimuraModels.Adm (LieDifferentialRingHom Dv_eq_conj_baseChange isD_Dv eq_Dv_of_isD baseChangeConj baseChangeConj_algebraMap conj_zero_iff finrank_conj isClopen_iInter isClopen_rank ker_eq_range quadE zE)
+export _root_.UnitaryShimuraModels.Adm (LieDifferentialRingHom Dv_eq_conj_baseChange isD_Dv eq_Dv_of_isD baseChangeConj baseChangeConj_algebraMap finrank_conj isClopen_iInter isClopen_rank ker_eq_range)
 variable {k : Type} [Field k] [NumberField k]
 
 namespace LagrangeEigenspaceKernel

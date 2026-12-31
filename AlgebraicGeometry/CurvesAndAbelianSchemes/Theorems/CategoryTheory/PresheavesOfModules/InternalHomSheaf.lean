@@ -17,7 +17,7 @@ p2m_export "PresheafOfModules" "presheaf map Hom restriction mk homMk obj Intern
 p2m_open "PresheafOfModules"
 
 namespace InternalHom
-p2m_export "PresheafOfModules.InternalHom" "naturalFamilies naturalFamilies_ext naturality congr_app presheaf"
+p2m_export "PresheafOfModules.InternalHom" "naturalFamilies naturalFamilies_ext naturality congr_app"
 p2m_open "PresheafOfModules.InternalHom"
 
 variable {C : Type u'} [Category.{v'} C] {R : Cᵒᵖ ⥤ CommRingCat.{u}}
