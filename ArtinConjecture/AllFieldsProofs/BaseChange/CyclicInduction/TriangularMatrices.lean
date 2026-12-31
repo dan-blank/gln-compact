@@ -51,12 +51,6 @@ theorem col_omul (ht : t (Fin.last n) = 0) (x y : Mat (n + 1) R) (i : Fin (n + 1
   simp only [cst_block, cst_right, one_mul, col]
   ring
 
-theorem omul_apply_last_last (ht : t (Fin.last n) = 0) (x y : Mat (n + 1) R) :
-    triangularAlgebraMul t x y (Fin.last _) (Fin.last _) = x (Fin.last _) (Fin.last _) * y (Fin.last _) (Fin.last _) := by
-  rw [orderMul_apply, Finset.sum_eq_single (Fin.last (n + 1)) (fun m _ hm => by rw [cst_eq_zero ht (.inl ⟨rfl, rfl, hm⟩)]; simp)
-    (by simp)]
-  simp
-
 theorem toMat_block (ht : t (Fin.last n) = 0) (x y : Mat (n + 1) R) :
     (toMat t (triangularAlgebraMul t x y)).submatrix Fin.castSucc Fin.castSucc =
       (toMat t x).submatrix Fin.castSucc Fin.castSucc * (toMat t y).submatrix Fin.castSucc Fin.castSucc := by

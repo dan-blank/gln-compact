@@ -17,9 +17,6 @@ theorem pl : Nonempty (RamanujanSelberg.Pl F) := by
 
 theorem cast_par {x : LocalCorrespondence.LF} {n m : ℕ} (h : n = m) (V : WD x n) : par (h ▸ V : WD x m) = par V := by
   subst h; rfl
-theorem cast_unr {x : LocalCorrespondence.LF} {n m : ℕ} (h : n = m) {V : WD x n} (hV : V.Unr) : (h ▸ V : WD x m).Unr := by
-  subst h; exact hV
-
 theorem family_iso_iff {φ ψ : Fam F} :
     IsLocallyIsomorphicFamily φ ψ ↔ InfEq φ ψ ∧ φ.n = ψ.n ∧ ∀ v, par (φ.fin v) = par (ψ.fin v) := by
   constructor

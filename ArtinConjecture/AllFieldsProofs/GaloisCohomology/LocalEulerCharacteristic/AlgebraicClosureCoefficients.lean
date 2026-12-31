@@ -34,12 +34,6 @@ theorem limEuler_of (hL : StableLatticeExists₃ p) (hM : LimLatE p) (hB : Euler
 
 end
 
-theorem descRepC_holds : DescRepC := fun q _ => descRep_holds q
-
-theorem stableLatticeAllPrimes_holds : StableLatticeAllPrimes := fun q _ => stableLatticeExists_holds₂ (p := q)
-
-theorem baseChangeH1AllPrimes_holds : BaseChangeH1AllPrimes := fun q _ => baseChangeContinuousH1_holds (p := q)
-
 theorem limEulerC_of (hZ : IntegralLimitEulerAllPrimes) (hR : RestrictScalarsEulerAllPrimes) : ArtinGalois.TateEulerCharacteristic.LimEulerC := by
   unfold ArtinGalois.TateEulerCharacteristic.LimEulerC
   intro q _

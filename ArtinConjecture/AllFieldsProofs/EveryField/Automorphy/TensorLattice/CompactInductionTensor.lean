@@ -53,9 +53,6 @@ theorem pt_c2 (dis : Disjoint T₁ T₂) (g x y : GA K N) : part T₂ (g⁻¹ * 
       simp [h1, h2]
     · simp [h2]
 
-theorem mem_pre_grp {J₁ J₂ : Subgroup (GA K N)} (a : GA K N) :
-    a ∈ (grp T₁ T₂ J₁ J₂).comap (part (T₁ ∪ T₂)) ↔ part T₁ a ∈ J₁ ∧ part T₂ a ∈ J₂ := by
-  rw [Subgroup.mem_comap, mem_grp, part_union_part_union, pt_u1, pt_u2]; exact and_iff_right rfl
 end parts
 
 section sum

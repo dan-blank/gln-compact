@@ -10,8 +10,6 @@ variable {p : ℕ} [Fact p.Prime] {𝒦 : PField p} {n : ℕ} {m : PadicAbsolute
 def integersToField (E : PField p) : IntegerSubring₂ E →+* E :=
   (Subring.subtype (IntegerSubring₂ E)).codRestrict E fun a => a.2.1
 
-theorem integersToField_apply₂ (a : IntegerSubring₂ E) : integersToField E a = ofIntegers a := rfl
-
 theorem isFractionRing_ints (E : PField p) : @IsFractionRing (IntegerSubring₂ E) _ E _ (integersToField E).toAlgebra := by
   let := (integersToField E).toAlgebra
   have hv : ∀ a : IntegerSubring₂ E, ((algebraMap (IntegerSubring₂ E) E a : E) : PadicAlgCl p) = (a : PadicAlgCl p) := fun _ => rfl

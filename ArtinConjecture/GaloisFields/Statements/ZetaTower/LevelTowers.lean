@@ -41,9 +41,6 @@ structure Hida where
   hecke : ∀ v ∉ G.S, ∀ i, ∃ h : Λ, ∀ x ∈ pts, x h = ((π x).H B.ι v).coeff i
 attribute [instance] Hida.cr Hida.dom Hida.nor Hida.alg Hida.fin
 end tower
-def KatzTypeScalarEndomorphism : Prop := TwEx → LamEx → Dens → ForallPadicBases fun p _ B => KatzOp B → OneFormMeasureTheorem B → ∀ star (G : Geo B star ∅) (𝒯 : Tower G) f,
-  IsFn G.G G.S f → (∀ g ∈ G.G, f g ∈ WittSubring p) → ∃ e, 𝒯.Scalar e ∧ ∀ j y π, (𝒯.D j).OccursInComplex (RingHom.id _) y π →
-    (𝒯.D j).Acts (RingHom.id _) (e j) y π (B.katzThetaMeasure star π G.S G.T f)
 def ScalarTowerHidaElementExists : Prop := ∀ (p : ℕ) [Fact p.Prime] (B : Base p) star Mx (G : Geo B star Mx) (𝒯 : Tower G) (H : Hida 𝒯) e,
   𝒯.Scalar e → ∃ a : H.Λ, ∀ x ∈ H.pts, (𝒯.D (H.j x)).Acts (RingHom.id _) (e (H.j x)) (H.y x) (H.π x) (x a)
 section fam
@@ -61,6 +58,4 @@ structure Slices (star : Bool) (S' T' : ℕ → Set QPlace) where
 def Sliced : Prop := ∀ star S (G : ℕ → Subgroup GQ) S' T', IsLevel L S → X.S₀ ⊆ S → IsFieldSeq L.toSubgroup G →
   IsSetSeq S S' → (∀ᶠ m in NatHyperfilter, B.IsModulus star (G m) (S' m) (T' m)) → Nonempty (Slices X star S' T')
 end fam
-def ZetaMeasuresOfKatzTower : Prop := KatzTypeScalarEndomorphism → ScalarTowerHidaElementExists → TwEx → LamEx → Dens → LocWell → ForallPadicBases fun p _ B => KatzOp B → OneFormMeasureTheorem B →
-  ∀ (L : LimitField p) (A : Type) [CommRing A] (X : Family B L A), Sliced X → X.HasMeasures
 end ArtinGalois.ZZ

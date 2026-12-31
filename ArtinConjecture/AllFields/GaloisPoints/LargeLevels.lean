@@ -64,9 +64,6 @@ theorem index_eq (F : Fld E) : F.G.index = 2 * F.d := by
 
 theorem isFrobeniusDense_univ : IsFrobeniusDense (Set.univ : Set F.Prime) := ArtinAllFieldsProofs.YLevel2.rich_univ F
 theorem IsFrobeniusDense.mono (h : IsFrobeniusDense 𝒮) {𝒮'} (l : 𝒮 ⊆ 𝒮') : IsFrobeniusDense 𝒮' := fun S U t => (h S U t).imp fun _ a => ⟨l a.1, a.2⟩
-theorem IsFrobeniusDense.fresh (h : IsFrobeniusDense 𝒮) (S : F.Lev) : IsFrobeniusDense {w ∈ 𝒮 | Fresh w S} := ArtinAllFieldsProofs.YLevel2.rich_sep_fresh h S
-theorem IsFrobeniusDense.dense (h : IsFrobeniusDense 𝒮) (t : IsTest S U) (hd : {g | F.ε g = 1} ⊆ closure {g ∈ U | F.ε g = 1}) :
-    IsFrobeniusDense {w ∈ 𝒮 | frob w ∈ U} := ArtinAllFieldsProofs.YLevel2.rich_sep_frob_mem_of_dense h t hd
 theorem IsFrobeniusDense.ne_one (h : IsFrobeniusDense 𝒮) {M : Type} [CommMonoid M] (χ : F.G →* M) (hc : IsClosed {g | χ g = 1})
     (hu : ∀ g ∈ inertiaOff F.G S.set, χ g = 1) (hΓ : ∃ g, F.ε g = 1 ∧ ¬ IsOfFinOrder (χ g)) :
     IsFrobeniusDense {w ∈ 𝒮 | χ (frob w) ≠ 1} := ArtinAllFieldsProofs.YLevel2.rich_sep_char_frob_ne_one h χ hc hu hΓ

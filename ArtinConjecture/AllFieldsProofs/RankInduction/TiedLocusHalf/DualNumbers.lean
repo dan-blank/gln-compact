@@ -45,7 +45,6 @@ variable (f : L →ₐ[O] B) {s : Set L} {d : L →ₗ[O] B} (h : d ∈ Tan f s)
 
 @[simp] theorem pair_fst (x : L) : (pair f h x).fst = f x := by simp [pair]
 @[simp] theorem pair_snd (x : L) : (pair f h x).snd = d x := by simp [pair]
-theorem fst_pair : (duFst O B).comp (pair f h) = f := AlgHom.ext fun x => pair_fst f h x
 theorem pair_zero {x : L} (a : f x = 0) (b : d x = 0) : pair f h x = 0 := by ext <;> simp [a, b]
 theorem isLocalHom_pair [IsLocalHom f] : IsLocalHom (pair f h) :=
   ⟨fun x u => IsLocalHom.map_nonunit (f := f) x (pair_fst f h x ▸ isUnit_tangentDualNumbers_iff.1 u)⟩
@@ -72,9 +71,6 @@ theorem isLocalHom_scale (u : B) : IsLocalHom (scale (O := O) u) :=
   ⟨fun x h => isUnit_tangentDualNumbers_iff.2 (by simpa using isUnit_tangentDualNumbers_iff.1 h)⟩
 
 theorem isLocalHom_dualInclusion : IsLocalHom (du0 O B) := ⟨fun x h => by simpa using isUnit_tangentDualNumbers_iff.1 h⟩
-
-theorem kills_span {g : Set L} (a : ∀ x ∈ g, f x = 0) (b : ∀ x ∈ g, d x = 0) :
-    Ideal.span g ≤ RingHom.ker (pair f h) := Ideal.span_le.2 fun x m => pair_zero f h (a x m) (b x m)
 
 theorem map_inverse {R R' : Type} [CommRing R] [CommRing R'] (g : R →+* R') [IsLocalHom g] (x : R) :
     g (Ring.inverse x) = Ring.inverse (g x) := by

@@ -82,15 +82,6 @@ theorem ind_equiv {κ : Type} [Fintype κ] (σ : κ ≃ ι) {e : ∀ i, Ext x (z
   rw [ind_iff, (ind_iff e V U).1 h]
   exact (σ.sum_comp fun i => AutomorphicRepresentationsGL.indP (chosenModel x).pt (up (e i)).pt 1 ((up (e i)).par (V i))).symm
 
-theorem ind_uniq {e : ∀ i, Ext x (z i)} {V : ∀ i, WD (z i) m} {U U' : WD x n}
-    (h : WD.IsInd e V U) (h' : WD.IsInd e V U') : U.Iso U' :=
-  (iso_iff _ _).2 (((ind_iff e V U).1 h).trans ((ind_iff e V U').1 h').symm)
-
-theorem ind_cong {e : ∀ i, Ext x (z i)} {V : ∀ i, WD (z i) m} {U U' : WD x n}
-    (h : WD.IsInd e V U) (hU : U.Iso U') : WD.IsInd e V U' := by
-  rw [ind_iff, ← (iso_iff _ _).1 hU]
-  exact (ind_iff e V U).1 h
-
 theorem dim_induced_parameter (e : Ext x y) (V : WD y m) :
     SymmetricPowerDeduction.Loc.parameterDim (AutomorphicRepresentationsGL.indP (chosenModel x).pt (up e).pt 1 ((up e).par V)) = e.deg * m := by
   obtain ⟨hov, hdeg, him⟩ := WeilDeligneDictionary.Fin1.ovFact _ _ _ _ _ _ (up_over_chosenModel e)

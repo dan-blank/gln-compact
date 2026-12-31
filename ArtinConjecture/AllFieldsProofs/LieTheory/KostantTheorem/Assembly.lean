@@ -181,5 +181,3 @@ theorem main : KostantHalfMultiBlockOfParts := by
   rw [← (hfin t).2]
 
 end ArtinAllFieldsLemmas.KostantMultiBlockAssembly
-
-theorem ArtinAllFieldsProofs.P3_11.kostantHalfMultiBlockOfParts_holds : ArtinAllFieldsProofs.P3_11.KostantHalfMultiBlockOfParts := ArtinAllFieldsLemmas.KostantMultiBlockAssembly.main

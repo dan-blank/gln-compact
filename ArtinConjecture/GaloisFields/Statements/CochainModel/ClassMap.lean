@@ -109,6 +109,4 @@ def CochLow : Prop := CuspidalCohomologyHypothesesFlath → ∀ {B : Base} (D : 
   (ρi : Representation ℂ ((D.K →+* ℂ) → GL (Fin D.N) ℂ) V), ArtinGalois.RCt.IsWt wt σ → IsArchimedeanExtension D j σ ρi →
   ∀ U Uw S (f : RamanujanSelberg.Form D.K) (A : RamanujanSelberg.Pl D.K → Multiset ℂ) (hn : f.n = D.N), Lev D U Uw S → Sph f.φ → UnitaryTraceFormula.RegAlg f →
   (∀ w ∉ S, RamanujanSelberg.Sat w f.φ (A w)) → (∃ i, GeneralisedHeckeEigenspace₂ D U σ S A i ≠ ⊥) → ∀ i < D.β, Coch D j ρi U (hn ▸ f.φ) i = ⊥
-def CochainModelOfInjectiveSurjective : Prop := CochainMapInjective → CochainMapSurjective → CochainsGaloisStable → CBm
-def DeRhamComparisonOfResolution : Prop := NaturalClassMapExists → DeRhamResolution → ChainG → ChainH → HarmonicCochainsAreClosedForms → CochainsGaloisStable → CochLow → DeRhamGaloisHeckeComparison
 end ArtinGalois.HarmonicFormComparison

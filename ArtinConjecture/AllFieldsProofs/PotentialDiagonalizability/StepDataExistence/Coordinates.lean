@@ -30,14 +30,6 @@ theorem repr_T (r : IntegersTensorAinf E) : r = ∑ i, algebraMap _ (IntegersTen
     conv_lhs => rw [hx, hy]
     simp only [map_add, mul_add, Finset.sum_add_distrib]
 
-theorem coordinate_sum_basis_mul (c : Module.Free.ChooseBasisIndex ℤ_[p] (OE E) → Ainf p) (j) :
-    tensorAinfCoord j (∑ i, algebraMap _ (IntegersTensorAinf E) (bO E i) * iT E (c i)) = c j := by
-  classical
-  simp only [map_sum, aT_eq, ainfInclusion_eq_one_tmul, Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul, coordinate_tmul_eq_coord_smul,
-    Module.Basis.coord_apply, Module.Basis.repr_self, Finsupp.single_apply]
-  rw [Finset.sum_eq_single j (fun i _ h => by simp [h]) (by simp)]
-  simp
-
 theorem ext_of_coord_eq₂ {r s : IntegersTensorAinf E} (h : ∀ i, tensorAinfCoord i r = tensorAinfCoord i s) : r = s := by
   rw [repr_T r, repr_T s]; simp only [h]
 

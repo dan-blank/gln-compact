@@ -18,9 +18,6 @@ structure IsFixedMultiplicativeTwist (H : Subgroup (Γ p)) (χ : Γ p → ℂ_[p
   mul : ∀ a ∈ H, ∀ b ∈ H, χ (a * b) = χ a * χ b
   fix : ∀ a ∈ H, ∀ b ∈ H, σC a (χ b) = χ b
 
-theorem IsFixedMultiplicativeTwist.mono {H V : Subgroup (Γ p)} {χ : Γ p → ℂ_[p]} (h : IsFixedMultiplicativeTwist H χ) (hV : V ≤ H) : IsFixedMultiplicativeTwist V χ :=
-  ⟨fun a ha b hb => h.mul a (hV ha) b (hV hb), fun a ha b hb => h.fix a (hV ha) b (hV hb)⟩
-
 theorem Cyc.mono {H V : Subgroup (Γ p)} {χ c : Γ p → ℂ_[p]} (h : Cyc H χ c) (hV : V ≤ H) : Cyc V χ c :=
   fun a ha b hb => h a (hV ha) b (hV hb)
 

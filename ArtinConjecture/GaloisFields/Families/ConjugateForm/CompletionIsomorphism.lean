@@ -88,11 +88,6 @@ def uMap (τ : v.adicCompletion F →+* v0.adicCompletion F) (hv : ∀ y, Valued
   ArtinGaloisProofs.WeightGaloisAction.mkU v0 (τ ((u : v.adicCompletionIntegers F) : v.adicCompletion F))
     (by rw [hv]; exact ArtinGaloisProofs.WeightGaloisAction.val_unit v u)
 
-theorem uMap_val (τ : v.adicCompletion F →+* v0.adicCompletion F) (hv : ∀ y, Valued.v (τ y) = Valued.v y)
-    (u : (v.adicCompletionIntegers F)ˣ) :
-    ((uMap τ hv u : v0.adicCompletionIntegers F) : v0.adicCompletion F) =
-      τ ((u : v.adicCompletionIntegers F) : v.adicCompletion F) := rfl
-
 theorem uMap_cont (τ : v.adicCompletion F →+* v0.adicCompletion F) (hc : Continuous τ)
     (hv : ∀ y, Valued.v (τ y) = Valued.v y) : Continuous (uMap τ hv) := by
   rw [(ArtinGaloisProofs.WeightGaloisAction.emb v0).continuous_iff, Topology.IsInducing.subtypeVal.continuous_iff]

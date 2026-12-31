@@ -65,12 +65,4 @@ theorem reached (f : Footed 𝔷 𝔜 𝔩) : Reached 𝔜 (𝔱.families 𝔜) 
     ZetaOperatorFamily.not_bad le_rfl G.1 G.1 G.fits G.lineY N ch nb (by apply LevelAlphabet.Bad.mono (𝔭 := 𝔮) (A := A) <;> first | assumption | exact G.1 | exact G.fits | exact ⟨q, all, le⟩)
   exact G.flat rfl P.inner P.alone P.good
 
-theorem ladder (f : Footed 𝔷 𝔜 𝔩) (γ : ∀ v : DistinguishedWildPrimes D, Dec v.1.1) (hγ : ∀ v, (γ v).1.1 ∈ v.1.1.place.I ∧ D.K.ε (γ v).1 ≠ 1) :
-    ∃ V, IsLocal V 𝔩 ∧ InSlice γ V ∧ (Always A fun a n b S => ∀ m, Into (𝔱.families 𝔜 a n b S) V (𝔜.pt a n) b S m) ∧
-      ∀ u χ, 𝔱.IsChi u χ → ∀ g m, ((uB (OO W) D).c (𝔱.V.idx u) g).det -
-        Ser.ev _ (fun _ => (uB (OO W) D).w) (χ (cond (𝔱.V.s u) g g⁻¹)) * ∏ i, (uB (OO W) D).δ (𝔱.V.idx u) g i ∈ V m := by
-  obtain ⟨V, l, s, i⟩ := h.segmentFamilies.ladder_slice γ (h.reached f) hγ
-  obtain ⟨S, G, j⟩ := ((h.output.generic ArtinAllFields.EF.RankInduction₂.Purity₃.leg).and (i ArtinAllFields.EF.RankInduction₂.Purity₃.leg)).exists
-  exact ⟨V, l, s, i, fun u χ c g m => c.det_local G.base G.level G.unob G.fits g ⟨l.1, l.ge, l.1.flat⟩ (j m)⟩
-
 end ArtinAllFields.EF.RankInduction₂.Purity₃.Input

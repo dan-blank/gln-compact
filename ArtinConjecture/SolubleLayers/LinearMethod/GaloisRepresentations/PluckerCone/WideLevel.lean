@@ -1,5 +1,5 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.GaloisRepresentations.FittingIdeals.KuriharaNumbers
-import ArtinConjecture.SolubleLayers.FittingIdeals.LargeModuli.Existence
+import ArtinConjecture.SolubleLayers.FittingIdeals.LargeModuli.Nonvanishing
 noncomputable section
 namespace ArtinSoluble.L.Rep.PluckerCone
 open Lines Polynomial IsLocalRing

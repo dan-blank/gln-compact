@@ -42,9 +42,6 @@ def tw : Kˣ →* Module.End R (Fn Λ R) where
   map_mul' u v := by ext; simp [mul_smul, mul_left_comm]
 theorem tw_apply (u) (f : Fn Λ R) : tw δ u f = (δ u : R) • u • f := rfl
 @[simp] theorem ev_tw (u y) (f : Fn Λ R) : ev y (tw δ u f) = δ u * ev (u • y) f := by simp [tw_apply]
-@[fun_prop] theorem continuous_tw {X : Type} [TopologicalSpace X] {u : X → Kˣ} {f : X → Fn Λ R} (hu : Continuous u) (hf : Continuous f) :
-    Continuous fun x => tw δ (u x) (f x) := (Units.continuous_val.comp (δ.continuous.comp hu)).smul (hu.smul hf)
-
 variable (Λ) in
 def Z1 : Submodule R (Kˣ → Fn Λ R) where
   carrier := {c | Continuous c ∧ ∀ u v, c (u * v) = c u + tw δ u (c v)}

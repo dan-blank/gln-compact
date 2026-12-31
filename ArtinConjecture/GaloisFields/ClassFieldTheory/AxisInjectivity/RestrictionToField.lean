@@ -50,8 +50,6 @@ theorem gal_conj (k : Fld) (c : AbsGaloisRat) (hc : ∀ x ∈ k, c⁻¹ x ∈ k)
 def pl (k : Fld) [NumberField k] (P : Ideal Zb) [P.IsMaximal] : RamanujanSelberg.Pl k :=
   ⟨P.under _, (CharactersWithLocalConditions.under_max k P).isPrime, CharactersWithLocalConditions.under_ne_bot k P⟩
 
-theorem place_asIdeal_eq_under₂ (k : Fld) [NumberField k] (P : Ideal Zb) [P.IsMaximal] : (pl k P).asIdeal = P.under (𝓞 k) := rfl
-
 theorem under_mono' {k l : Fld} (h : k ≤ l) {P Q : Ideal Zb} (e : LieOverSamePlace l P Q) : LieOverSamePlace k P Q := by
   unfold LieOverSamePlace at e ⊢
   ext a

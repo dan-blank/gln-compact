@@ -169,12 +169,6 @@ theorem IsPrimitive.exists_remainder (hθ : IsPrimitive θ) (x : Iwasawa A G) :
   obtain ⟨r, h, h'⟩ := Remainder.exists_remainder hθ.residue_mem_nonZeroDivisors x
   exact ⟨r, h, fun B _ f J _ => h' B f J⟩
 
-theorem IsPrimitive.dvd_of_mapCoeff_dvd (hθ : IsPrimitive θ) (f : A →+* B) (J : Ideal B) [IsAdicComplete J B]
-    (hf : ∀ a ∈ maximalIdeal A, f a ∈ J.radical) (hinj : Function.Injective f) {x : Iwasawa A G}
-    (h : mapCoeff G f θ ∣ mapCoeff G f x) : θ ∣ x := by
-  obtain ⟨r, h1, h2⟩ := hθ.exists_remainder x
-  rwa [(map_eq_zero_iff _ (mapCoeff_injective hinj)).1 (h2 B f J hf h), sub_zero] at h1
-
 theorem IsPrimitive.dvd_of_forall_mapAdd (hθ : IsPrimitive θ) (f : A →+* B) (J : Ideal B) [IsAdicComplete J B]
     (hf : ∀ a ∈ maximalIdeal A, f a ∈ J.radical) (ℓ : ι → B →+ A) (hlin : ∀ i a b, ℓ i (f a * b) = a * ℓ i b)
     (hsep : ∀ b, (∀ i, ℓ i b = 0) → b = 0) {x : Iwasawa B G} (h : ∀ i, θ ∣ mapAdd G (ℓ i) x) :

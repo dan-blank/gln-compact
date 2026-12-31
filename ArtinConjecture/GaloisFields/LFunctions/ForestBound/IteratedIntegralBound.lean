@@ -31,9 +31,6 @@ def TsumLIntegral (h : K × ℝ → ℝ≥0∞) : ℝ≥0∞ := ∑' k, ∫⁻ x
 theorem Phi_mono {n : ℕ} {G G' : (Fin n → K × ℝ) → ℝ≥0∞} (h : ∀ ξ, G ξ ≤ G' ξ) : Phi ν n G ≤ Phi ν n G' :=
   ENNReal.tsum_le_tsum fun _ => lintegral_mono fun _ => h _
 
-theorem tsumLIntegral_mono {G G' : K × ℝ → ℝ≥0∞} (h : ∀ ξ, G ξ ≤ G' ξ) : TsumLIntegral ν G ≤ TsumLIntegral ν G' :=
-  ENNReal.tsum_le_tsum fun _ => lintegral_mono fun _ => h _
-
 theorem Phi_mul_const {n : ℕ} (G : (Fin n → K × ℝ) → ℝ≥0∞) (c : ℝ≥0∞) (hc : c ≠ ⊤) :
     Phi ν n (fun ξ => G ξ * c) = Phi ν n G * c := by
   unfold Phi

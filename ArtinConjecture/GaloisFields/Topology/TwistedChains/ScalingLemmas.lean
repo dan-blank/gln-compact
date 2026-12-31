@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Topology.TwistedChains.SmallCoveringReduction
+import ArtinConjecture.GaloisFields.Topology.TwistedChains.HomologousToStandard
 import ArtinConjecture.GaloisFields.Assembly.FundamentalChain.FineChain
 import ArtinConjecture.GaloisFields.MeasureTheory.FundamentalDomains.SlabUnfolding
 import ArtinConjecture.GaloisFields.Topology.CupProduct.FundamentalChainIntegral

@@ -1,6 +1,6 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Setting
 import ArtinConjecture.SolubleLayers.LinearMethod.LimitFieldLemmas
-import ArtinConjecture.SolubleLayers.FittingIdeals.LargeModuli.Existence
+import ArtinConjecture.SolubleLayers.FittingIdeals.LargeModuli.Nonvanishing
 noncomputable section
 namespace ArtinSoluble.L.Rep.KatzDeterminantNonvanishing
 open R.Moduli R.Setting Iwasawa IsLocalRing Filter

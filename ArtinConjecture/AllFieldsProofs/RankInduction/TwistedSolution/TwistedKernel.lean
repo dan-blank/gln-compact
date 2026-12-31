@@ -12,8 +12,6 @@ variable (N₀ : Submodule R₀ N) (l : C)
 
 def κ : MatrixVectorAlgebra n R₀ ⊗[R₀] N₀ →+ el (n := n) N := (ι₀ N N₀).codRestrict _ fun _ => ιN_mem N _
 
-theorem coe_κ (m : MatrixVectorAlgebra n R₀ ⊗[R₀] N₀) : ((κ N N₀ m : el (n := n) N) : El n C) = ι₀ N N₀ m := rfl
-
 theorem ι₀_smul (r : R₀) (c : C) (h : ∀ z : N, ((r • z : N) : C) = c * z) (m : MatrixVectorAlgebra n R₀ ⊗[R₀] N₀) :
     (∀ i k, (ι₀ N N₀ (r • m)).y i k = c * (ι₀ N N₀ m).y i k) ∧ ∀ j, (ι₀ N N₀ (r • m)).e j = c * (ι₀ N N₀ m).e j := by
   induction m using TensorProduct.induction_on with

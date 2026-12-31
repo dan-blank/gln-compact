@@ -19,21 +19,6 @@ theorem down_prev (i : ℕ) : (ComplexShape.down ℕ).prev i = i + 1 := by simp
 section dual
 variable {W : Type} [CommRing W] {C D : ChainComplex (ModuleCat.{0} W) ℕ}
 
-theorem cochains_d (i j : ℕ) (h : C.X i ⟶ ModuleCat.of W W) :
-    (((cochains W).obj (op C)).d i j).hom h = C.d j i ≫ h := rfl
-
-theorem subsingleton_coh_iff (i : ℕ) : Subsingleton ((coh W i).obj (op C)) ↔
-    ∀ φ : C.X i →ₗ[W] W, φ ∘ₗ (C.d (i + 1) i).hom = 0 → ∃ ψ : C.X (i - 1) →ₗ[W] W, ψ ∘ₗ (C.d i (i - 1)).hom = φ := by
-  show Subsingleton (((cochains W).obj (op C)).homology i) ↔ _
-  rw [subsingleton_homology_iff (up_prev i) (up_next i)]
-  constructor
-  · intro H φ hφ
-    obtain ⟨ψ, hψ⟩ := H (ModuleCat.ofHom φ) (ModuleCat.hom_ext hφ)
-    exact ⟨ModuleCat.Hom.hom ψ, congrArg ModuleCat.Hom.hom hψ⟩
-  · intro H φ hφ
-    obtain ⟨ψ, hψ⟩ := H (ModuleCat.Hom.hom φ) (congrArg ModuleCat.Hom.hom hφ)
-    exact ⟨ModuleCat.ofHom ψ, ModuleCat.hom_ext hψ⟩
-
 def DualInjectiveInDegree (u : C ⟶ D) (i : ℕ) : Prop :=
   ∀ φ : D.X i →ₗ[W] W, φ ∘ₗ (D.d (i + 1) i).hom = 0 →
     (∃ γ : C.X (i - 1) →ₗ[W] W, γ ∘ₗ (C.d i (i - 1)).hom = φ ∘ₗ (u.f i).hom) →
@@ -92,32 +77,12 @@ theorem rho_eq_zero {p : W} (hker : ∀ w, r w = 0 ↔ p ∣ w) (M : ModuleCat.{
 
 variable (C D : ChainComplex (ModuleCat.{0} W) ℕ) {p : W}
 
-def REx (p : W) (i : ℕ) : Prop :=
-  ∀ x : C.X i, (∃ z, (C.d i (i - 1)).hom x = p • z) → ∃ y z, x = (C.d (i + 1) i).hom y + p • z
-
 variable {C D} [∀ i, Module.Free W (C.X i)] [∀ i, Module.Free W (D.X i)]
 
 theorem rho_d_eq_zero (hker : ∀ w, r w = 0 ↔ p ∣ w) (i j : ℕ) (x : C.X i) :
     ((((ModuleCat.extendScalars r).mapHomologicalComplex (ComplexShape.down ℕ)).obj C).d i j).hom (rho r (C.X i) x) = 0 ↔ ∃ z, (C.d i j).hom x = p • z := by
   rw [show ((((ModuleCat.extendScalars r).mapHomologicalComplex (ComplexShape.down ℕ)).obj C).d i j).hom (rho r (C.X i) x) = rho r (C.X j) ((C.d i j).hom x) from rho_map r _ x]
   exact rho_eq_zero r hker _ _
-
-theorem exactAt_red_iff (hr : Function.Surjective r) (hker : ∀ w, r w = 0 ↔ p ∣ w) (i : ℕ) :
-    (((ModuleCat.extendScalars r).mapHomologicalComplex (ComplexShape.down ℕ)).obj C).ExactAt i ↔ REx C p i := by
-  rw [exactAt_elem (down_prev i) (down_next i)]
-  constructor
-  · intro H x hx
-    obtain ⟨y, hy⟩ := H (rho r (C.X i) x) ((rho_d_eq_zero r hker _ _ x).2 hx)
-    obtain ⟨y, rfl⟩ := rho_surjective r hr (C.X (i + 1)) y
-    obtain ⟨z, hz⟩ := (rho_eq_zero r hker (C.X i) (x - (C.d (i + 1) i).hom y)).1
-      (by rw [map_sub, sub_eq_zero, ← rho_map]; exact hy.symm)
-    exact ⟨y, z, by rw [← hz, add_sub_cancel]⟩
-  · intro H x hx
-    obtain ⟨x, rfl⟩ := rho_surjective r hr (C.X i) x
-    obtain ⟨y, z, rfl⟩ := H x ((rho_d_eq_zero r hker _ _ x).1 hx)
-    refine ⟨rho r _ y, ?_⟩
-    rw [map_add, (rho_eq_zero r hker (C.X i) (p • z)).2 ⟨z, rfl⟩, add_zero]
-    exact rho_map r _ y
 
 def ReductionInjectiveInDegree (u : C ⟶ D) (p : W) (i : ℕ) : Prop :=
   ∀ x : C.X i, (∃ z, (C.d i (i - 1)).hom x = p • z) → (∃ y z, (u.f i).hom x = (D.d (i + 1) i).hom y + p • z) →
@@ -176,20 +141,6 @@ theorem exists_prime [IsDomain W] [IsDiscreteValuationRing W] (hr : Function.Sur
     Ideal.mem_span_singleton]
 
 variable [IsDomain W] [IsDiscreteValuationRing W] [IsAdicComplete (IsLocalRing.maximalIdeal W) W]
-
-theorem coh_zero_iff (hr : Function.Surjective r) :
-    (∀ i, Subsingleton ((coh W i).obj (op C))) ↔ (((ModuleCat.extendScalars r).mapHomologicalComplex (ComplexShape.down ℕ)).obj C).Acyclic := by
-  obtain ⟨p, hp, hker, hm⟩ := exists_prime r hr
-  have : IsAdicComplete (Ideal.span {p}) W := hm ▸ inferInstance
-  letI := r.toAlgebra
-  simp only [subsingleton_coh_iff, HomologicalComplex.Acyclic, exactAt_red_iff r hr hker]
-  have dd : ∀ i j l, (C.d j l).hom ∘ₗ (C.d i j).hom = 0 := fun i j l => LinearMap.ext (d_d_apply₂ i j l)
-  constructor
-  · intro H i x hx
-    exact red_exact_of_dual (k := k) hp hr hker (C.d (i + 2) (i + 1)).hom (C.d (i + 1) i).hom (C.d i (i - 1)).hom
-      (dd _ _ _) (H (i + 1)) (H i) x hx
-  · intro H i φ hφ
-    exact dual_exact_of_red (k := k) hp hr hker (C.d (i + 1) i).hom (C.d i (i - 1)).hom (dd _ _ _) (H i) φ hφ
 
 def mappingConeDifferential₂ (u : C ⟶ D) (i : ℕ) : (C.X i × D.X (i + 1)) →ₗ[W] (C.X (i - 1) × D.X i) :=
   (-((C.d i (i - 1)).hom ∘ₗ LinearMap.fst W _ _)).prod

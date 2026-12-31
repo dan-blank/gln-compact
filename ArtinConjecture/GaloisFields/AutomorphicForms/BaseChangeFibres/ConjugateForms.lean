@@ -59,9 +59,6 @@ theorem nat_mem_under {w : RamanujanSelberg.Pl K} {l : ℕ} (h : (l : 𝓞 K) �
 
 end gen
 
-theorem conjugate_datum_mul {M : Type} [Field M] [NumberField M] (t : M ≃ₐ[ℚ] M) (a b : Dat M) :
-    conjugateDatum t (a * b) = conjugateDatum t a * conjugateDatum t b := rfl
-
 theorem conjugate_datum_inv_cancel {M : Type} [Field M] [NumberField M] (t : M ≃ₐ[ℚ] M) (a : Dat M) : conjugateDatum t⁻¹ (conjugateDatum t a) = a := by
   funext w m
   exact congrArg (a · m) (conjPlace_conjPlace_inv w)

@@ -114,7 +114,3 @@ theorem main (hψ : ArtinGalois.AdelicMeasuresSpectralDensities.PsiLoc) : ArtinG
     exact hv (unr _ a b (norm_algebraMap_eq_one_of_valuation_eq_one _ _ hn2) (norm_algebraMap_eq_one_of_valuation_eq_one _ _ hn3))
 
 end ArtinGaloisProofs.AdditiveCharacterUnramified
-
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Sy.yPsiUnrP_holds : ArtinGalois.AutomorphicHeckeAnalysis.Sy.YPsiUnrP := by
-  unfold ArtinGalois.AutomorphicHeckeAnalysis.Sy.YPsiUnrP
-  exact fun _ hψ _ => ArtinGaloisProofs.AdditiveCharacterUnramified.main hψ

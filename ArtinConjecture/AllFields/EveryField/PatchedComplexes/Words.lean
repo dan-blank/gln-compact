@@ -82,16 +82,6 @@ theorem under_local (ok : y.Ok) (l : Pat.IsLim StageUltrafilter₃ x) (un : y.Un
 
 end ScalarKoszulComplex
 
-theorem Num.exists_seedWord (large : S.Large) (ok : y.Ok) (l : Pat.IsLim StageUltrafilter₃ x) (un : y.Under x δ) {𝔰 : Ideal (S.𝔸 (OO W) (N + 1))} [𝔰.IsPrime] (seed : S.IsSeedPt 𝔰) :
-    ∃ z la, (Pat.real 𝒪.κ).IsSeedWord (.id (S.Tor (N + 1))) 𝔰 z ∧ List.Forall₂ (fun a => D.Approx x (T := S) (δ ∘ a)) z la := by
-  obtain ⟨z, hz⟩ := 𝒪.real.imports.exists_seedWord large.toFull.ample large.l2.hypP (δ := .id (S.Tor (N + 1))) ⟨.id _, fun _ => rfl⟩ (𝔰 := 𝔰) (by
-    rwa [show 𝔰.comap (ArtinSoluble.Iwasawa.push (OO W) (.id _)) = 𝔰 by ext; rw [Ideal.mem_comap, ArtinSoluble.Iwasawa.push_id]])
-  have := ScalarKoszulComplex.under_local ok l un
-  have := StageRingComparison.complete l
-  have : ArtinSoluble.CA.IsCNL A := {}
-  choose! la ap using fun a m => D.exists_approx l ((hz.letter a m).map δ)
-  exact ⟨z, z.map la, hz, List.forall₂_map_right_iff.2 (List.forall₂_same.2 ap)⟩
-
 theorem Num.word_lift (ok : y.Ok) (l : Pat.IsLim StageUltrafilter₃ x) (un : y.Under x δ) {z la} (ap : List.Forall₂ (fun a => D.Approx x (T := S) (δ ∘ a)) z la) (lt : ∀ l ∈ z, CyclicPatchedModules.IsLetter l) (𝒮) :
     letI C := (Pat.real 𝒪.κ).ch (.id (S.Tor (N + 1))); ∃ L : ArtinAllFields.OperatorCalculus.Lift δ (C.Y 𝒮) (D.patchedFlagComplex x (D.supp 𝒮) y),
       L.map (C.word 𝒮 z) = D.patchedOperatorEnd x _ (la.map (D.katz _ S (D.kr 𝒪) S)).prod y ∧ ∀ v ∉ S.primes, ∀ k, L.map (C.hecke 𝒮 v k) = D.patchedOperatorEnd x _ (D.hecke _ S R v k) y := by
@@ -119,13 +109,5 @@ theorem Num.word_defines (large : S.Large) (ok : y.Ok) (l : Pat.IsLim StageUltra
   have n := mt S.prime_mem_primes.2 n
   exact ⟨ScalarKoszulComplex.comm_lift L (List.forall_mem_map.2 fun a m => ScalarKoszulComplex.real_comm 𝒪.κ _ n k (.zeta S le_rfl a (hz.letter a m))),
     fun t => Ideal.Quotient.eq.1 ((Ideal.Quotient.eq.2 ((val t).1 (vv _))).trans (Ideal.Quotient.eq.2 ((val t).2 w n k)))⟩
-
-theorem Num.exists_defines (large : S.Large) (ok : y.Ok) (l : Pat.IsLim StageUltrafilter₃ x) (un : y.Under x δ) (f : A →+* B) (seed : S.IsSeedPt (δ.map f).centre) :
-    ∃ z : D.Ops (N + 1) S R, ∀ e, letI op T := D.patchedOperatorEnd x (D.supp (S.ends e (N + 1))) T y
-      ∃ v, ArtinAllFields.OperatorCalculus.Defines f (maximalIdeal B) (op z) (top (N + 1) D.K) ((Pat.real 𝒪.κ).toEnds.hat e (δ.map f)) v ∧ ∀ w ∉ S.primes, ∀ k,
-        ArtinAllFields.OperatorCalculus.Htpy (op z ≫ op (D.hecke _ S R w k)) (op (D.hecke _ S R w k) ≫ op z) ∧
-          (e = (fun _ => true) → v (op (D.hecke _ S R w k)) - (𝒪.Th.hecke (δ.map f) w).coeff k ∈ 𝒪.Th.sheet (δ.map f)) := by
-  obtain ⟨z, la, hz, ap⟩ := D.exists_seedWord 𝒪 large ok l un seed
-  exact ⟨_, D.word_defines 𝒪 large ok l un f seed hz ap⟩
 
 end ArtinAllFields.EF.Sh

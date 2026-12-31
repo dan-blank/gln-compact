@@ -22,9 +22,6 @@ theorem norm_int_le (w : RamanujanSelberg.Pl k) (y : w.adicCompletion k) (hy : y
   rw [← norm_le_iff_v] at this
   simpa using this
 
-theorem norm_one_entry {n : ℕ} (i j : Fin n) : ‖(1 : Matrix (Fin n) (Fin n) ℂ) i j‖ ≤ 1 := by
-  by_cases h : i = j <;> simp [Matrix.one_apply, h]
-
 theorem fixLoc : ArtinGaloisProofs.TensorFunctionalEquation.FixLoc := by
   intro hP k _ _ Tw e t f hm v hv a ε r φ hL hφ
   have hf : ArtinGalois.Aut.Sph f.φ := hm.1.2.2.1

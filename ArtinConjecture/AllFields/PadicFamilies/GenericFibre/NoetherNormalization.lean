@@ -19,38 +19,6 @@ theorem Aux.inc_finite {E' : PadicCoeffField p} [FiniteDimensional ℚ_[p] E'] (
     fun P hP h => (le_maximalIdeal hP.ne_top).antisymm fun o ho =>
       Aux.algebraMap_mem (E := E') hP (by simpa only [map_natCast] using h p (mem_maximalIdeal_integers_iff_norm_lt_one.2 norm_p)) (mem_maximalIdeal_integers_iff_norm_lt_one.1 ho)
 
-theorem Aux.max_disc : maximalIdeal (MvPowerSeries σ A) = (maximalIdeal A).map MvPowerSeries.C ⊔ .span (Set.range MvPowerSeries.X) := by
-  rw [ArtinSoluble.CA.maximalIdeal_mvPowerSeries, ArtinSoluble.CA.comap_constantCoeff]
-
-theorem exists_disc_pt (x : Pts E A) (t : σ → Qp p) (ht : ∀ i, ‖t i‖ < 1) :
-    ∃ y : Pts E (MvPowerSeries σ A), (∀ a, y (.C a) = x a) ∧ ∀ i, y (.X i) = t i := by
-  obtain ⟨E', _, mem, tmem⟩ : ∃ E' : PadicCoeffField p, FiniteDimensional ℚ_[p] E' ∧ (∀ a, x a ∈ E') ∧ ∀ i, t i ∈ E' := by
-    obtain ⟨C, _, -, h⟩ := exists_field x
-    have := IntermediateField.finiteDimensional_adjoin (K := ℚ_[p]) (S := Set.range t) fun a _ => Algebra.IsIntegral.isIntegral a
-    exact ⟨C ⊔ .adjoin _ (Set.range t), inferInstance, fun a => le_sup_left (a := C) (h a),
-      fun i => le_sup_right (a := C) (IntermediateField.subset_adjoin _ _ ⟨i, rfl⟩)⟩
-  let := (x.toRingHom.codRestrict (OE E') fun a => show x a ∈ OE E' from ⟨mem a, norm_le_one x a⟩).toAlgebra
-  obtain ⟨f, hf⟩ := ArtinSoluble.CA.exists_eval (R := A) (maximalIdeal (OE E')) (fun i => ⟨t i, tmem i, (ht i).le⟩) fun i => mem_maximalIdeal_integers_iff_norm_lt_one.2 (ht i)
-  have e (a) : (f (.C a)).val = x a := congrArg Subtype.val (f.commutes a)
-  exact ⟨⟨(OE E').val.toRingHom.comp f.toRingHom, fun o => by
-    rw [MvPowerSeries.algebraMap_apply]; exact (e _).trans (x.commutes o)⟩, e, fun i => congrArg Subtype.val (hf i)⟩
-
-theorem norm_X (y : Pts E (MvPowerSeries σ A)) (i : σ) : ‖y (.X i)‖ < 1 := norm_lt y (by simp [MvPowerSeries.isUnit_iff_constantCoeff])
-
-theorem hasSum_disc (y : Pts E (MvPowerSeries σ A)) (g : MvPowerSeries σ A) :
-    HasSum (fun d : σ →₀ ℕ => y (.C (MvPowerSeries.coeff d g)) * ∏ i, y (.X i) ^ d i) (y g) := by
-  classical
-  refine (tendsto_of_adic y (l := .atTop) (f := fun s : Finset (σ →₀ ℕ) => ∑ d ∈ s, MvPowerSeries.monomial d (MvPowerSeries.coeff d g))
-    fun n => ?_).congr fun s => ?_
-  · filter_upwards [Filter.eventually_ge_atTop (Finsupp.finite_of_degree_le (σ := σ) n).toFinset] with s hs
-    refine LocalLiftingRing.A.mem_of_coeff fun d hd => ?_
-    have : d ∈ s := hs (by simpa using hd.le)
-    simp [MvPowerSeries.coeff_monomial, this]
-  · simp only [map_sum, MvPowerSeries.monomial_eq', Finsupp.prod_pow, map_mul, map_prod, map_pow]
-
-theorem disc_ext {y y' : Pts E (MvPowerSeries σ A)} (hC : ∀ a, y (.C a) = y' (.C a)) (hX : ∀ i, y (.X i) = y' (.X i)) : y = y' :=
-  AlgHom.ext fun g => (hasSum_disc y g).unique (by simpa only [hC, hX] using hasSum_disc y' g)
-
 theorem Formal.disc_reduced (X : Formal p) (g : MvPowerSeries σ X.A) (h : ∀ y : Pts X.E (MvPowerSeries σ X.A), y g = 0) :
     g = 0 := MvPowerSeries.ext fun d => X.reduced _ fun x => by
   by_contra ne
@@ -66,17 +34,6 @@ theorem Aux.exists_gens {R S : Type} [CommRing R] [CommRing S] {f : R →+* S} (
   algebraize [f]
   obtain ⟨n, b, h⟩ := Module.Finite.exists_fin (R := R) (M := S)
   exact ⟨n, b, fun s => (Submodule.mem_span_range_iff_exists_fun R).1 (h.ge (Submodule.mem_top (x := s)))⟩
-
-theorem exists_fn_hasSum {E' : PadicCoeffField p} [FiniteDimensional ℚ_[p] E'] (le : E ≤ E') (g : MvPowerSeries σ (OE E')) :
-    ∃ c : Fn E (MvPowerSeries σ (OE E)), ∀ y : Pts E (MvPowerSeries σ (OE E)),
-      HasSum (fun d : σ →₀ ℕ => (MvPowerSeries.coeff d g).val * ∏ i, y (.X i) ^ d i) (ev y c) := by
-  obtain ⟨n, b, h⟩ := exists_gens (inc_finite le)
-  choose c hc using fun d => h (MvPowerSeries.coeff d g)
-  obtain ⟨G, hG⟩ : ∃ G : Fin n → MvPowerSeries σ (OE E), ∀ i d, MvPowerSeries.coeff d (G i) = c d i := ⟨fun i d => c d i, fun _ _ => rfl⟩
-  refine ⟨∑ i, (b i).val ⊗ₜ G i, fun y => ?_⟩
-  simp only [← hc, AddSubmonoidClass.coe_finset_sum, Finset.sum_mul, map_sum, ev_tmul]
-  refine hasSum_sum fun i _ => ((hasSum_disc y (G i)).mul_left _).congr_fun fun d => ?_
-  rw [hG, show y (.C (c d i)) = (c d i).val from y.commutes _, Subalgebra.coe_mul, inc_val]; ring
 
 namespace Aux
 

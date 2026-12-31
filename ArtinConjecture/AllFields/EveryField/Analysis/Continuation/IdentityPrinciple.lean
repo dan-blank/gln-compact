@@ -20,15 +20,6 @@ variable [NormedAlgebra (PadicAlgCl p) C] [CompleteSpace C] [CompleteSpace V] [I
 
 variable (p) in
 include p in
-theorem expChar_apply {d : G → C} (hc : Continuous d) (hd : ∀ a b, d (a * b) = d a + d b) (h : ∀ a, ‖d a‖ ≤ (p : ℝ)⁻¹ ^ 2) (a) :
-    (expChar d a : C) = NormedSpace.exp (d a) := by
-  have : NormedAlgebra ℚ_[p] C := .restrictScalars ℚ_[p] (PadicAlgCl p) C
-  have : IsUltrametricDist C := .of_normedAlgebra ℚ_[p]
-  simpa using (Runge.exp_spec (p := p) hc hd (x := 1)
-    (fun g => by rw [one_mul]; exact (h g).trans_lt (pow_lt_self_of_lt_one₀ (Pow.inv_p_pos p) (Pow.inv_p_lt p) one_lt_two)) a).2.2
-
-variable (p) in
-include p in
 theorem HolOn.series (h : HolOn X f) {d : G → C} (hc : Continuous d) (hd : ∀ a b, d (a * b) = d a + d b) (k : ∀ᶠ x : C in 𝓝 0, χ₁ * expChar (x • d) ∈ X) :
     ∃ a : ℕ → V, ∀ᶠ x : C in 𝓝 0, HasSum (fun n => x ^ n • a n) (f (χ₁ * expChar (x • d))) := by
   have : NormedAlgebra ℚ_[p] C := .restrictScalars ℚ_[p] (PadicAlgCl p) C
@@ -68,24 +59,6 @@ theorem HolOn.eq_zero (h : HolOn (hyp C π T m) f) (hπ : Faithful π) (hT : T �
   obtain ⟨r₀, -, h0, le⟩ := ((Chars.Affinoid.singleton χ₁).union (.singleton χ)).subset_ball
   obtain ⟨r, lt, -, H⟩ := runge (C := C) (V := V) hπ hT h0
   exact H m f (h _ Set.inter_subset_left ((Chars.affinoid_ball lt).mono Set.inter_subset_right)) χ₁ ⟨h1, le (.inl rfl)⟩ ε hε n k χ ⟨hχ, le (.inr rfl)⟩
-
-theorem HolOn.cancel {u : Chars G C → C} (h : HolOn (hyp C π T m) f) (hu : HolOn (hyp C π T m) u) (hπ : Faithful π) (hT : T ≠ .univ)
-    (h1 : χ₁ ∈ hyp C π T m) (ne : u χ₁ ≠ 0) (k : ∀ χ ∈ hyp C π T m, u χ • f χ = 0) : ∀ χ ∈ hyp C π T m, f χ = 0 := by
-  have : NormedAlgebra ℚ_[p] C := .restrictScalars ℚ_[p] (PadicAlgCl p) C
-  have : IsUltrametricDist C := .of_normedAlgebra ℚ_[p]
-  by_contra no
-  have (ε : ℝ) (e : 0 < ε) := mt (h.eq_zero (n := 0) hπ hT h1 e) no
-  push Not at this
-  choose! ν c z using this
-  have w (ε e) := Runge.hyp_shift h1 (Runge.Alg.hyp (c ε e).2)
-  obtain ⟨r, r0, lt, b⟩ := Chars.exists_ball χ₁
-  refine ne (tendsto_nhds_unique (l := 𝓝[>] (0 : ℝ))
-    ((hu _ Set.inter_subset_left ((Chars.affinoid_ball lt).mono Set.inter_subset_right)).tendsto (χ := (χ₁ * ν ·)) ?_ ⟨h1, b⟩ fun g => ?_)
-    (tendsto_nhds_of_eventually_eq (eventually_nhdsWithin_of_forall fun ε e => (smul_eq_zero.1 (k _ (w ε e))).resolve_right (z ε e))))
-  · filter_upwards [Ioc_mem_nhdsGT r0] with ε e using ⟨w ε e.1, Chars.mul_mem_ball lt b (Chars.ball_mono e.2 (c ε e.1).1)⟩
-  have : Tendsto (fun ε => (ν ε g : C)) (𝓝[>] 0) (𝓝 1) := tendsto_iff_norm_sub_tendsto_zero.2 <|
-    squeeze_zero' (by simp) (eventually_nhdsWithin_of_forall fun ε e => (c ε e).1 g trivial) (tendsto_id.mono_left nhdsWithin_le_nhds)
-  simpa using this.const_mul (χ₁ g : C)
 
 variable [NormedAlgebra ℂ_[p] C] [IsScalarTower (PadicAlgCl p) ℂ_[p] C] {E : Edge p G} {S : Vec.Site K E} {𝔈 : Curve p} {s : Bool} {b : ℤ}
 

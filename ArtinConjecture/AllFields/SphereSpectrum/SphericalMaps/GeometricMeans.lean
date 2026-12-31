@@ -34,9 +34,6 @@ instance : MeanClosed p (Set.univ : Set A) := ⟨fun _ _ => trivial⟩
 
 instance {R : Type} [Ring R] [Module R A] : MeanClosed p ((⊤ : Submodule R A) : Set A) := ⟨fun _ _ => trivial⟩
 
-theorem MeanClosed.inter {S T : Set A} (h : MeanClosed p S) (k : MeanClosed p T) : MeanClosed p (S ∩ T) :=
-  ⟨fun v m => ⟨h.1 v fun i => (m i).1, k.1 v fun i => (m i).2⟩⟩
-
 abbrev Mean.ofInj {D : Type} [AddCommGroup D] (μ : (Fin p → D) → D) (f : D →+ A) (inj : Injective f)
     (h : ∀ v, f (μ v) = mean fun k => f (v k)) : Mean p D := ⟨μ, by
   obtain ⟨R, _, ι, r, c, i, e⟩ := Mean.emb (p := p) (A := A)
@@ -104,9 +101,6 @@ theorem IsMean₂.flip {f : A → B → C} (h : IsMean₂ p f) : IsMean₂ p fun
 
 theorem IsMean₂.left {f : A → B → C} (h : IsMean₂ p f) (b) : IsMean p (f · b) := h.flip.right b
 
-theorem IsMean.indicator {X : Type} (T : Set X) : IsMean p (T.indicator : (X → A) → X → A) := fun v => funext fun x => by
-  by_cases h : x ∈ T <;> simp [h]
-
 instance {R : Type} [Ring R] [Module R A] : MeanClosed p ((⊥ : Submodule R A) : Set A) := ⟨fun _ h => mean_eq_zero 0 (h 0)⟩
 
 theorem MeanPair.top {S Z : Set A} (h : MeanClosed p S) (k : S ⊆ Z) : MeanPair p S Z :=
@@ -128,7 +122,6 @@ theorem IsMean₂.mul : IsMean₂ p fun a b : R => a * b := fun _ _ => eq_mean (
 theorem IsMean.hom {F : Type} [FunLike F R S] [MonoidHomClass F R S] (f : F) : IsMean p f := fun _ =>
   eq_mean (by rw [← map_pow, mean_pow, map_prod])
 
-theorem mean_zmod (v : Fin p → ZMod p) : mean v = ∏ k, v k := by rw [← mean_pow, ZMod.pow_card]
 end
 
 abbrev Mean.algebra {R : Type} [CommRing R] (c : (p : R) = 0) : Algebra (ZMod p) R :=

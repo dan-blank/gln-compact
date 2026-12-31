@@ -63,8 +63,6 @@ instance [h : A.Principal] : IsIntegrallyClosed A.Λbar := h.normal
 
 instance [h : A.Principal] : CA.HasBigCM A.Λ := h.bigCM
 
-theorem u_mem [A.Principal] : A.u ∈ A.𝔓 := A.span_u ▸ Ideal.mem_span_singleton_self _
-
 theorem u_dvd_p [A.Principal] : A.u ∣ (p : A.Λ) := Ideal.mem_span_singleton.1 (A.span_u ▸ A.p_mem)
 
 theorem u_ne_zero [A.Principal] : A.u ≠ 0 := fun h => by

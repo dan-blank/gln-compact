@@ -117,13 +117,6 @@ theorem exists_ana_comp_zz_of_isAnalytic (H : L.IsAnalytic n Φ) : ∃ Ψ, Ana L
   · simp only [← map_sub] at h1 ⊢
     exact Eq.trans (by simp) ((H (β (movingEmbeddings L n b))).2 _ (norm_zz_le_iff_dvd.1 (h1 b)))
 
-theorem Ana.taylor (H : Ana L n Ψ) {A} (hA : L.IsTaylor n (fun b => Ψ (movingEmbeddings L n b)) A) :
-    ∃ r > 0, ∀ b z, ‖z‖ ≤ r → Ψ (movingEmbeddings L n b + z) = sumAt (A b) z := by
-  obtain ⟨h, hA⟩ := hA
-  obtain ⟨h', k, H⟩ := ((eventually_ge_atTop h).and H).exists
-  exact ⟨_, ppos h', fun b z => (H b).eq (L := L) (n := n) (Ser.shrink ⟨_, (hA b).1, fun _ _ => rfl⟩ k) fun a ha => by
-    rw [← map_add]; exact (hA b).2 a fun i => (pow_dvd_pow _ k).trans (ha i)⟩
-
 theorem Ana.sum {ι : Type} (s : Finset ι) (c : ι → C) {Ψ : ι → (d × Fin (f - 1) → C) → C} (H : ∀ i ∈ s, Ana L n (Ψ i)) :
     Ana L n fun z => ∑ i ∈ s, c i * Ψ i z := by
   classical

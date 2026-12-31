@@ -42,8 +42,6 @@ def CoreInt1St : Prop := ∀ (G : Glob F k) (m r' : ℕ), 2 * (r' + 1) < m + 1 �
         conj (Q.inertSuperdiagonalCharacter (Q.uP (m + 1) (r' + 1) j q.1)))
       ((Q.muJ (m + 1) (r' + 1) j).prod (Measure.pi fun _ => Q.Dx.dx))
 
-def OrbitIdentityPosOfIntegrable : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k],
-  OrbitUnionJointIntegrable (F := F) (k := k) → CoreInt1St (F := F) (k := k) → OrbitIdentityPointwisePos (F := F) (k := k)
 def OrbitUnionIntegrableAllFields : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], OrbitUnionJointIntegrable (F := F) (k := k)
 def YCoreInt1 : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], CoreInt1St (F := F) (k := k)
 def OrbitalFibreIdentityOfParts : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k],

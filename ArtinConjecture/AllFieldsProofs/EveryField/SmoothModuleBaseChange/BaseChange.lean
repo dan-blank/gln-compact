@@ -7,9 +7,6 @@ open CategoryTheory Topology TensorProduct _root_.ArtinAllFields.EF ArtinAllFiel
 
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {R R' : Type} [CommRing R] [CommRing R'] [Algebra R R']
 
-theorem bcRep_rho_tmul {H : Type} [Group H] (V : Rep.{0} R H) (g : H) (r : R') (v : V) :
-    ((baseChangeRep R').obj V).ρ g (r ⊗ₜ[R] v) = r ⊗ₜ[R] V.ρ g v := rfl
-
 omit [IsTopologicalGroup G] in
 theorem isSmooth_baseChange {V : Rep.{0} R G} (h : IsSmoothRep V) : IsSmoothRep ((baseChangeRep R').obj V) := by
   intro x

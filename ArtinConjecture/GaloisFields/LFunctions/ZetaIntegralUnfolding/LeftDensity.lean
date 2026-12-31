@@ -114,9 +114,6 @@ lemma Q1 (X : Setup K N) (g : GL (Fin N) K) (x x' : X.H) (l : GL (Fin N) K) (hx 
 def InvActFstLinearMap (X : Setup K N) (g : GL (Fin N) K) : (X.H × X.H) →ₗ[ℝ] (X.H × X.H) :=
   LinearMap.prodMap (actLin X g⁻¹) LinearMap.id
 
-lemma invActFstLinearMap_apply (X : Setup K N) (g : GL (Fin N) K) (v : X.H × X.H) :
-    InvActFstLinearMap X g v = (X.act g⁻¹ v.1, v.2) := rfl
-
 lemma trace_term_left_equivariant (X : Setup K N) (g : GL (Fin N) K) (x x' : X.H) (hx : x ∈ X.cone) (hx' : x' ∈ X.cone) (l : GL (Fin N) K)
     (α α' : X.H [⋀^Fin X.q']→L[ℝ] (X.δ → ℂ)) (β : X.H [⋀^Fin X.q]→L[ℝ] (X.δ → ℂ))
     (hα : ∀ v, α' (fun i => X.act g (v i)) = X.ρ true g *ᵥ α v) (w : TraceArgumentIndex X → X.H × X.H) :

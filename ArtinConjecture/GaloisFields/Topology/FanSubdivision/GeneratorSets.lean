@@ -75,12 +75,6 @@ theorem map_pos {A : Finset E} {x : E} (e : E ≃L[ℝ] E) (hx : Pos A x) :
   · rw [Finset.sum_image (fun u _ v _ h => e.injective h), map_sum]
     simp
 
-theorem pos_fixed {A : Finset E} {x : E} (e : E ≃L[ℝ] E) (h : ∀ v ∈ A, e v = v) (hx : Pos A x) :
-    e x = x := by
-  obtain ⟨a, -, rfl⟩ := hx
-  rw [map_sum]
-  exact Finset.sum_congr rfl fun v hv => by rw [map_smul, h v hv]
-
 theorem sum_mem_cone {Ω : Set E} (hΩ : OpenCone Ω) {A : Finset E} {x : E}
     (hA : ∀ v ∈ A, v ∈ Ω) (hne : A.Nonempty) (hx : Pos A x) : x ∈ Ω := by
   obtain ⟨-, hconv, -, -, hs, -⟩ := hΩ

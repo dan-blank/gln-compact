@@ -27,9 +27,6 @@ def val (t : M p J) : (Pole p J → Witt p) →ₗ[Witt p] ℂ_[p] where
     ((ArtinSoluble.L.Op.Ker.hasSum_pair (fun α => (D α).2) t).add (ArtinSoluble.L.Op.Ker.hasSum_pair (fun α => (D' α).2) t)).tsum_eq
   map_smul' c _ := (tsum_congr fun _ => mul_assoc c.1 _ _).trans tsum_mul_left
 
-theorem exists_val (D : Pole p J → Witt p) : ∃ L : M p J →L[ℂ_[p]] ℂ_[p], ∀ t, val t D = L t :=
-  (ArtinSoluble.L.Op.Ker.exists_pair fun α => (D α).2).imp fun _ => congrFun
-
 theorem val_single (D : Pole p J → Witt p) (α) : val (.single α) D = D α := by simp [val, M.pair, ArtinSoluble.C.Rec.Symb.single_apply]
 
 theorem val_ext {D D' : Pole p J → Witt p} (h : ∀ t, val t D = val t D') : D = D' :=

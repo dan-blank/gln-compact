@@ -25,8 +25,6 @@ def evI (i : Fin r) :
       rw [Subgroup.coe_inv, stabMap_val]; group
     rw [e, f.2, inv_inv]⟩
 
-theorem evalAtRep_apply (i : Fin r) (f : Fu D U ρ) : (evI ρ g i).hom f = f.1 (g i) := rfl
-
 def coinducedFunction (i : Fin r) {P : Rep ℤ (GL (Fin D.N) D.K)}
     (ψ : Rep.res (arithmeticStabiliser D U (g i)).subtype P ⟶ intRep₂ (stabRep D U ρ (g i))) (x : P) :
     Representation.coindV (arithmeticStabiliser D U (g i)).subtype (stabRep D U ρ (g i)) :=
@@ -90,9 +88,6 @@ variable {r : ℕ} (g : Fin r → FiniteAdelicGL₁₁ D)
 def frobeniusReciprocityMap {P : Rep ℤ (GL (Fin D.N) D.K)} (f : P ⟶ intRep₂ (EquivariantFunctionsRep D U ρ)) (i : Fin r) :
     Rep.res (arithmeticStabiliser D U (g i)).subtype P ⟶ intRep₂ (stabRep D U ρ (g i)) :=
   (Rep.resFunctor (arithmeticStabiliser D U (g i)).subtype).map f ≫ evI ρ g i
-
-theorem frobeniusReciprocityMap_apply {P : Rep ℤ (GL (Fin D.N) D.K)} (f : P ⟶ intRep₂ (EquivariantFunctionsRep D U ρ)) (i : Fin r) (x : P) :
-    (frobeniusReciprocityMap ρ g f i).hom x = (f.hom x : Fu D U ρ).1 (g i) := rfl
 
 variable (hcov : ∀ x : FiniteAdelicGL₁₁ D, ∃ i γ, ∃ u ∈ U, x = iK D γ * g i * u)
   (hdis : ∀ i j γ, ∀ u ∈ U, g j = iK D γ * g i * u → i = j)

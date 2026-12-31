@@ -31,13 +31,6 @@ theorem nat_norm_one {m : ℕ} (h : ¬ p ∣ m) : ‖(m : AutomorphyLiftingState
   exact (PadicAlgCl.norm_extends p (m : ℚ_[p])).trans
     (Padic.norm_natCast_eq_one_iff.2 ((Nat.Prime.coprime_iff_not_dvd Fact.out).2 h))
 
-theorem dot_le {ι : Type} [Fintype ι] {C : ℝ} (hC : 0 ≤ C) {a b : ι → AutomorphyLiftingStatement.Ql p} (ha : ∀ s, ‖a s‖ ≤ 1)
-    (hb : ∀ s, ‖b s‖ ≤ C) : ‖∑ s, a s * b s‖ ≤ C :=
-  IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg hC fun s _ => by
-    rw [norm_mul]
-    calc ‖a s‖ * ‖b s‖ ≤ 1 * C := mul_le_mul (ha s) (hb s) (norm_nonneg _) zero_le_one
-      _ = C := one_mul C
-
 theorem norm_sub_max {c l : AutomorphyLiftingStatement.Ql p} (hc : ‖c‖ ≤ 1) (h : 1 ≤ ‖c - l‖) : max 1 ‖l‖ ≤ ‖c - l‖ := by
   refine max_le h ?_
   have e : l = c - (c - l) := by ring

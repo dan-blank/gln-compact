@@ -40,6 +40,4 @@ theorem norm_of_isUnit {x : Witt p} (h : IsUnit x) : ‖(x : ℂ_[p])‖ = 1 := 
   have c : ‖(x : ℂ_[p])‖ * ‖(v : ℂ_[p])‖ = 1 := by rw [← norm_mul, ← Subring.coe_mul, e]; simp
   nlinarith [norm_nonneg (x : ℂ_[p]), norm_nonneg (v : ℂ_[p])]
 
-theorem isUnit_iff_norm {x : Witt p} : IsUnit x ↔ ‖(x : ℂ_[p])‖ = 1 := ⟨norm_of_isUnit, isUnit_of_norm x⟩
-
 end ArtinAllFieldsProofs.PoleSeparation

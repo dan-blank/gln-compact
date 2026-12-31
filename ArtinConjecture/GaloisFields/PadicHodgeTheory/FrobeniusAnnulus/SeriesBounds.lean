@@ -21,9 +21,6 @@ def TwistedGammaSubOneBound : Prop := ∀ z : Fl p, IsZeta z → 7 ≤ p → ∀
   ¬ EpsNear (m + 1) γ → ∀ (n : ℕ) (B : Matrix (Fin n) (Fin n) (Fl p)), (∀ i j, B i j ∈ OE (p := p)) →
   (∀ i j, piT z ^ p ^ m ∣ B i j - if i = j then 1 else 0) → ∃ a : ℕ, ∀ c : ℕ, BoundB z γ B a c
 
-def Core178E : Prop := (∀ (q : ℕ) [Fact q.Prime], @GammaSubOneOrderAndInverse q _ ∧ @Theta178 q _ ∧ @AxSenTateSplitDivisibility q _ ∧ @Stab178 q _) →
-  ∀ (q : ℕ) [Fact q.Prime], @TwistedGammaSubOneBound q _
-
 def Lift178 : Prop := ∀ z : Fl p, IsZeta z → 7 ≤ p → ∀ G' : Subgroup (Γ p), G'.Normal → IsOpen (G' : Set (Γ p)) →
   ∀ (n : ℕ) (b : Fin n → Fl p) (d : Fl p), d ≠ 0 → d ∈ OE (p := p) → (∀ i, b i ∈ OE' G') →
   (∀ a : Fin n → Fl p, (∀ i, a i ∈ OE (p := p)) → ∑ i, a i * b i = 0 → ∀ i, a i = 0) →
@@ -40,6 +37,5 @@ def Glue178 : Prop := (∀ (q : ℕ) [Fact q.Prime], @Eps178 q _ ∧ @Fin178b q 
 end
 end ArtinGalois.CyclotomicTiltDescent
 namespace ArtinGalois.PadicHodgeTateDualityStatements
-def TwistedGammaSubOneBoundAllPrimes : Prop := ∀ (q : ℕ) [Fact q.Prime], @ArtinGalois.CyclotomicTiltDescent.TwistedGammaSubOneBound q _
 def Lift178C : Prop := ∀ (q : ℕ) [Fact q.Prime], @ArtinGalois.CyclotomicTiltDescent.Lift178 q _
 end ArtinGalois.PadicHodgeTateDualityStatements

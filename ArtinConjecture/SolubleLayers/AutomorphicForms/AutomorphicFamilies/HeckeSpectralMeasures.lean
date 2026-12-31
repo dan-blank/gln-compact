@@ -26,17 +26,4 @@ theorem heckeSpectrumOfSatake_holds : ArtinGalois.BaseChangeLemmaOfInputs.HeckeS
     rw [e w w' ν d F h hF, e w₁ w' ν₁ d₁ F h₁ hF, e (a • w + w₁) w' ν₂ d₂ F h₂ hF, M.ι.map_add, M.ι.map_smul,
       (C.Φ F).map_add, (C.Φ F).map_smul, inner_add_right, inner_smul_right]
 
-theorem heckeSpectralMeasureExists_holds : ArtinGalois.BaseChangeLemmaOfInputs.SpectralMeasureExistsReduction := by
-  intro _ hS _ k _ _ _ r Z hr Sg w h₁ h₂ h₃ h₄
-  have : NeZero r := ⟨hr.ne'⟩
-  obtain ⟨H, _, _, _, ⟨M⟩⟩ := exists_model Z Sg
-  obtain ⟨C, hB, hC, -⟩ := M.calculus' hS
-  lift w to V Z Sg using (⟨h₁, h₂, h₃, h₄⟩ : Z.L2 Sg w)
-  refine ⟨C.μ (M.ι w), C.fin _, (hB _).mono fun x hx => ⟨hx.1, fun v hv => ?_⟩, fun l l' hl =>
-    ⟨sep_words.integrable (hB _) (Submodule.subset_span ⟨l, l', hl, rfl⟩), ?_⟩⟩
-  · obtain ⟨t, a, b⟩ := hx.2 v hv
-    exact ⟨t, fun i => ann_ne (a i), b⟩
-  · simpa only [mul_one] using M.moment hC hB (w := w) (w' := w) (d := fun _ => 1) (hB (M.ι w))
-      (fun m hm => by simpa only [mul_one] using C.integral_eq hm _) l l' hl
-
 end ArtinSoluble.X.Fr

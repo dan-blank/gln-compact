@@ -108,5 +108,3 @@ theorem gradedCuspRegionAnnihilation_holds : ArtinAllFieldsProofs.P3_11.GradedCu
   rw [show hh ((γ * x).1, (γ * x).2 * a) = 0 from this, add_zero]
 
 end ArtinAllFieldsLemmas.FlowHomotopyAnnihilation
-
-theorem ArtinAllFieldsProofs.P3_11.gradedCuspRegionAnnihilation_holds₂ : ArtinAllFieldsProofs.P3_11.GradedCuspRegionAnnihilation := ArtinAllFieldsLemmas.FlowHomotopyAnnihilation.gradedCuspRegionAnnihilation_holds

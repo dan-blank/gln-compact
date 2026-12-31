@@ -14,7 +14,4 @@ def SplitOrbitalJointIntegrable : Prop := ∀ (G : Glob F k) (m r' : ℕ), 2 * (
     Integrable (fun q => Q.FactoredOrbitalIntegrand (m + 1) (r' + 1) j Φ g₁.val g₂.val q.1 q.2)
       ((Measure.pi fun _ => Q.splitQuotientMeasure).prod (Q.FactoredOrbitalMeasure (m + 1) (r' + 1) j))
 
-def SplitJointIntegrableAllFields : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], SplitOrbitalJointIntegrable (F := F) (k := k)
-def SplitStepZeroOfJointIntegrable : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], SplitOrbitalIntegrable (F := F) (k := k) → SplitOrbitalJointIntegrable (F := F) (k := k) → SplitFactoredStepZero (F := F) (k := k)
-def SplitStepPosOfJointIntegrable : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], SplitOrbitalIntegrable (F := F) (k := k) → SplitOrbitalJointIntegrable (F := F) (k := k) → SplitFactoredStepPos (F := F) (k := k)
 end ArtinGalois.EllipticWhittakerLocal

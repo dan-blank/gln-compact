@@ -128,8 +128,6 @@ def TameLocalLevelSubgroup : Subgroup (FiniteAdelicGL₁₁ D) where
   inv_mem' {a} ha w := ⟨fun hw => by rw [map_inv]; exact congruenceSubgroup_inv_mem₂ ((ha w).1 hw),
     fun hw => by rw [map_inv, (ha w).2 hw, inv_one]⟩
 
-theorem mem_tameLocalLevelSubgroup {u : FiniteAdelicGL₁₁ D} : u ∈ TameLocalLevelSubgroup D ↔ u ∈ LocalLevelProductSet D := Iff.rfl
-
 theorem mem_levelSubgroup_of_mem_tameLevelSet {n cc : ℕ} {u : FiniteAdelicGL₁₁ D} (hu : u ∈ LocalLevelProductSet D) : u ∈ LevelSubgroup D n cc := by
   apply Subgroup.subset_closure
   intro w

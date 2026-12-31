@@ -87,79 +87,9 @@ theorem exists_unit (hq : Marked.IsDeep ⟨w, τ, φ⟩ K) : ∃ u : ℤ_[p]ˣ, 
 
 end RamifiedPrimes₂
 
-noncomputable def deepUnit (K : LimitField p) (q : Marked p) : ℤ_[p]ˣ :=
-  Classical.epsilon fun u => ∀ τ φ : K.toSubgroup, ↑τ = q.τ → ↑φ = q.φ → ∀ (R M : Type) [Ring R] [AddCommGroup M] [Module R M]
-    (α : Representation R K.toSubgroup M), IsTwist α → ∀ c ∈ Z2 α q.w.D, Dual.inv q.w c = pmul (u : ℤ_[p]) (c τ φ - c φ τ)
-
-section Finite
-variable {q : Marked p} {τ φ : K.toSubgroup} {R R' M M' A : Type} [Ring R] [Ring R'] [AddCommGroup M] [Module R M]
-  [AddCommGroup M'] [Module R' M'] [AddCommGroup A] {α ρ : Representation R K.toSubgroup M} {ρ' : Representation R' K.toSubgroup M'}
-
-theorem dual_inv_deep (hα : IsTwist α) (hq : q.IsDeep K) {c} (hc : c ∈ Z2 α q.w.D) (hτ : ↑τ = q.τ) (hφ : ↑φ = q.φ) :
-    Dual.inv q.w c = pmul (deepUnit K q : ℤ_[p]) (c τ φ - c φ τ) := by
-  refine Classical.epsilon_spec (p := fun u : ℤ_[p]ˣ => ∀ τ φ : K.toSubgroup, ↑τ = q.τ → ↑φ = q.φ →
-    ∀ (R M : Type) [Ring R] [AddCommGroup M] [Module R M] (α : Representation R K.toSubgroup M), IsTwist α →
-      ∀ c ∈ Z2 α q.w.D, Dual.inv q.w c = pmul (u : ℤ_[p]) (c τ φ - c φ τ)) ?_ τ φ hτ hφ R M α hα c hc
-  refine (RamifiedPrimes₂.exists_unit (w := q.w) (τ := τ) (φ := φ) (by rwa [hτ, hφ])).imp fun u h τ' φ' a b => ?_
-  rwa [Subtype.ext (a.trans hτ.symm), Subtype.ext (b.trans hφ.symm)]
-
-theorem deepUnit_mul_tame (hq : q.IsDeep K) (hu : q.w.I ≤ K) : deepUnit K q * q.w.tame q.τ = 1 := by
-  refine PadicInt.ext_of_toZModPow.1 fun n => ?_
-  have t := isTwist_twist K.toSubgroup (RamifiedPrimes₂.tors n)
-  obtain ⟨c, hc, e⟩ := Dual.inv_surj t q.w 1
-  have := dual_inv_deep (τ := ⟨_, hq.isTau.1.2⟩) (φ := ⟨_, hq.isFrob.mem⟩) t hq hc rfl rfl
-  rw [← Dual.inv_deep t hq hu hc rfl rfl] at this
-  simpa [e, pmul_zmod] using this.symm
-
-theorem dual_pair_deep {B : M →+ M' →+ A} (hB : IsPairing ρ ρ' B) (hq : q.IsDeep K) {h h'} (hh : h ∈ Z1 ρ q.w.D)
-    (hh' : h' ∈ Z1 ρ' q.w.D) (hτ : ↑τ = q.τ) (hφ : ↑φ = q.φ) :
-    Dual.pair q.w B h h' = pmul (deepUnit K q : ℤ_[p]) (B (h τ) (ρ' τ (h' φ)) - B (h φ) (ρ' φ (h' τ))) := by
-  have a : ↑τ ∈ q.w.D := hτ ▸ q.w.I_le_D hq.isTau.1.1
-  have b : ↑φ ∈ q.w.D := hφ ▸ hq.isFrob.mem_D
-  rw [Dual.pair, dual_inv_deep (isTwist_twist _ _) hq (cupOneOne_mem_Z2 hB hh hh') hτ hφ, cupOneOne, cupOneOne, hh'.2 τ φ a b, hh'.2 φ τ b a,
-    add_sub_cancel_left, add_sub_cancel_left]
-
-end Finite
-
 variable {A R X ι : Type} [CommRing A] [CommRing R] [Algebra A R] [AddCommGroup X] [Module A X] [Fintype ι] [DecidableEq ι]
-
-section
-open LocalPair
-variable [IsNoetherianRing A] [IsLocalRing A] [IsAdicComplete (IsLocalRing.maximalIdeal A) A] {τ φ : LG K w}
-
-theorem localInv_deep {c : LG K w → LG K w → X} (h : IsTwo A c) (hq : Marked.IsDeep ⟨w, τ, φ⟩ K) (ψ : ℤ_[p] →+* A) :
-    LocalPair.inv A c = ψ (deepUnit K ⟨w, τ, φ⟩) • (c τ φ - c φ τ) := by
-  obtain ⟨P, _, _, _, f, c, hc, rfl⟩ := h.exists_finite
-  rw [hc.inv_map, ← map_sub, ← map_smul]
-  refine congrArg f (eq_of_killed A fun Y _ _ k g => ?_)
-  rw [map_smul, ← hc.inv_map, (hc.map g).inv_disc k, ← k.pmul h.p_mem]
-  exact (dual_inv_deep (isTwist_twist _ _) hq ((hc.map g).mem_Z2 k) (τ := incl w τ) (φ := incl w φ) rfl rfl).trans
-    (by simp only [toLoc_incl, map_sub])
-
-theorem localPair_deep (hp : (p : A) ∈ nonunits A) {r : MatRep (LG K w) ι R} {h h'} (hh : IsContCocycle A r.lin ∅ h)
-    (hh' : IsContCocycle A (r.tate A).lin ∅ h') (hq : Marked.IsDeep ⟨w, τ, φ⟩ K) (ψ : ℤ_[p] →+* A) :
-    LocalPair.pair A h h' = ψ (deepUnit K ⟨w, τ, φ⟩) • (h τ ⬝ᵥ r.tate A τ *ᵥ h' φ - h φ ⬝ᵥ r.tate A φ *ᵥ h' τ) :=
-  (localInv_deep (isTwo_cup hp hh hh') hq ψ).trans (by simp [hh'.mul])
-
-end
 
 open Tate
 variable [CA.IsCNL A] {τ φ : Loc K.toSubgroup w}
-
-theorem cocycleInvariant_eq_commutator_of_isDeep {c : Loc K.toSubgroup w → Loc K.toSubgroup w → X} (h : IsTateTwistTwoCocycle A c) (hq : Marked.IsDeep ⟨w, τ, φ⟩ K)
-    (ψ : ℤ_[p] →+* A) : localInvariantCoeff A c = ψ (deepUnit K ⟨w, τ, φ⟩) • (c τ φ - c φ τ) := by
-  obtain ⟨N, c, _, hc, rfl⟩ := h.exists_finite
-  rw [hc.localInvariant_map, ← map_sub, ← map_smul]
-  refine congrArg _ (eq_of_discrete A fun Y _ _ f n hY => ?_)
-  obtain ⟨α, hα, e⟩ := hY.twist K h.p_mem
-  let _ := Module.compHom Y ψ
-  have := dual_inv_deep hα hq ((hc.map f).mem_Z2 hY e) (τ := toK τ) (φ := toK φ) rfl rfl
-  rw [pmul_eq_smul hα.tors, toD_toK, toD_toK] at this
-  rwa [map_smul, ← hc.hasInv Y f n hY, map_sub]
-
-theorem tate_pair_deep [Module R X] [IsScalarTower A R X] {r r' : MatRep (Loc K.toSubgroup w) ι R} (t : IsTate A r r') {h h'}
-    (hh : IsContCocycle A (r.tensor X) ∅ h) (hh' : IsContCocycle A r'.lin ∅ h') (hq : Marked.IsDeep ⟨w, τ, φ⟩ K) (ψ : ℤ_[p] →+* A) :
-    Tate.pair A h h' = ψ (deepUnit K ⟨w, τ, φ⟩) • (md A (h τ) (r'.lin τ (h' φ)) - md A (h φ) (r'.lin φ (h' τ))) := by
-  rw [Tate.pair, cocycleInvariant_eq_commutator_of_isDeep (t.isC2_cup hh hh') hq ψ, cup_eq hh', cup_eq hh']
 
 end ArtinAllFields.AppS

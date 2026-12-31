@@ -59,9 +59,6 @@ def tr {U U' : Subgroup (FiniteAdelicGL₁₁ D)} (g : FiniteAdelicGL₁₁ D) (
       show σ γ ((f : FiniteAdelicGL₁₁ D → M) ((iK D γ)⁻¹ * (x * g))) = σ γ ((f : FiniteAdelicGL₁₁ D → M) ((iK D γ)⁻¹ * x * g))
       rw [mul_assoc])⟩
 
-theorem tr_val {U U' : Subgroup (FiniteAdelicGL₁₁ D)} (g : FiniteAdelicGL₁₁ D) (h : ∀ u ∈ U', g⁻¹ * u * g ∈ U) (f : LevelInvariantFunctions₂ D (R := ℂ) (M := M) U) (x : FiniteAdelicGL₁₁ D) :
-    (((tr D σ g h).hom f : LevelInvariantFunctions₂ D (R := ℂ) (M := M) U') : FiniteAdelicGL₁₁ D → M) x = (f : FiniteAdelicGL₁₁ D → M) (x * g) := rfl
-
 theorem tr_inv {U U' : Subgroup (FiniteAdelicGL₁₁ D)} (g : FiniteAdelicGL₁₁ D) (h : ∀ u ∈ U', g⁻¹ * u * g ∈ U) (h' : ∀ u ∈ U, g⁻¹⁻¹ * u * g⁻¹ ∈ U') :
     tr D σ g h ≫ tr D σ g⁻¹ h' = 𝟙 _ := by
   refine Rep.hom_ext ?_

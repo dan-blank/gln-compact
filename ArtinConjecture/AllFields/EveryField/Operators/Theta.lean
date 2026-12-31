@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.Operators.ThetaDefs
 import ArtinConjecture.AllFields.EveryField.Operators.BoundaryTwistKernel
-import ArtinConjecture.AllFieldsProofs.Operators.ThetaFace.MultiplicativeIntegrals
 import ArtinConjecture.AllFieldsProofs.Operators.ThetaZeta.TwistedClassFunction
 import ArtinConjecture.AllFieldsProofs.Operators.PreKernel.Basic
 import ArtinConjecture.AllFieldsProofs.Operators.ThetaKernelChangeOfRings.Kernel
@@ -28,47 +27,6 @@ theorem isZeta (h : τ.IsGlobal S) {la : (Af K)ˣ → A} (hl : IsClassFn S la) :
   have : Fact 𝔰.j.Prime := ⟨𝔰.prime⟩
   exact ⟨ThetaMeasures.TwistedClassFunction.isLev τ h, nil, KernelFaces.toKer_cocycle X nil h.lt (Classical.epsilon_spec (τ.exists_isLift X.mu N)).toIsCocycle,
     ThetaMeasures.TwistedClassFunction.isTwFn τ h hl⟩
-
-section
-variable (a b) {ω ω' : (Af K)ˣ →* A} (h : IsLocallyConstant (ω ∘ 𝔰.cen)) (h' : IsLocallyConstant (ω' ∘ 𝔰.cen))
-
-include X h h' in
-theorem isUnit_faceUnit : IsUnit (τ.faceUnit a b ω ω') := by
-  obtain ⟨ζ, hζ⟩ := X.mu
-  have rv : ∀ v, ∃ ζ : 𝒦 v, IsPrimitiveRoot ζ p := fun v =>
-    ⟨_, hζ.map_of_injective (f := (𝔰.X.π v).comp (algebraMap K (Af K))) (RingHom.injective _)⟩
-  have e : τ.faceUnit a b ω ω' = integ (kappaAll F a b τ.𝔟 τ.s)
-      fun z : P → (Z2 p)ˣ × (Z2 p)ˣ => ω (𝔰.cen (Prod.fst ∘ z)) * ω' (𝔰.cen (Prod.snd ∘ z)) := by
-    simp only [Stage.Twist.faceUnit, Stage.Twist.κ, map_one, one_smul, integ]
-    rfl
-  have sm : IsLocallyConstant fun z : P → (Z2 p)ˣ × (Z2 p)ˣ => ω (𝔰.cen (Prod.fst ∘ z)) * ω' (𝔰.cen (Prod.snd ∘ z)) :=
-    (h.comp_continuous (show Continuous fun z : P → (Z2 p)ˣ × (Z2 p)ˣ => Prod.fst ∘ z from continuous_pi fun v => (continuous_apply v).fst)).comp₂
-      (h'.comp_continuous (show Continuous fun z : P → (Z2 p)ˣ × (Z2 p)ˣ => Prod.snd ∘ z from continuous_pi fun v => (continuous_apply v).snd)) (· * ·)
-  have cen_mul : ∀ z w : P → (Z2 p)ˣ, 𝔰.cen (z * w) = 𝔰.cen z * 𝔰.cen w := fun z w => by
-    simp [Stage.cen, Finset.prod_mul_distrib, map_mul]
-  have cen_one : 𝔰.cen 1 = 1 := by simp [Stage.cen]
-  rw [e]
-  refine ArtinAllFieldsProofs.MultiplicativeIntegralUnit.isUnit_integ_of_mul (isUnitDist_kappaAll Q F a b τ.𝔟 τ.s rv) sm ?_ fun z w => ?_
-  · rw [show (Prod.fst ∘ (1 : P → (Z2 p)ˣ × (Z2 p)ˣ)) = 1 from rfl, show (Prod.snd ∘ (1 : P → (Z2 p)ˣ × (Z2 p)ˣ)) = 1 from rfl,
-      cen_one, map_one, map_one, one_mul]
-  · rw [show Prod.fst ∘ (z * w) = (Prod.fst ∘ z) * (Prod.fst ∘ w) from rfl, show Prod.snd ∘ (z * w) = (Prod.snd ∘ z) * (Prod.snd ∘ w) from rfl,
-      cen_mul, cen_mul, map_mul, map_mul, mul_mul_mul_comm]
-
-include X in
-theorem faceUnit_swap : ∃ u : ℤˣ, ∀ ω ω' : (Af K)ˣ → A, IsLocallyConstant (ω ∘ 𝔰.cen) → IsLocallyConstant (ω' ∘ 𝔰.cen) →
-    τ.faceUnit b a ω' ω = u • τ.faceUnit a b ω ω' := by
-  obtain ⟨ζ, hζ⟩ := X.mu
-  have rv : ∀ v, ∃ ζ : 𝒦 v, IsPrimitiveRoot ζ p := fun v =>
-    ⟨_, hζ.map_of_injective (f := (𝔰.X.π v).comp (algebraMap K (Af K))) (RingHom.injective _)⟩
-  obtain ⟨u, hu⟩ := kappaAll_swap Q F a b τ.𝔟 τ.s rv
-  refine ⟨u, fun ω ω' h h' => ?_⟩
-  have sm : IsLocallyConstant fun z : P → (Z2 p)ˣ × (Z2 p)ˣ => ω (𝔰.cen (Prod.fst ∘ z)) * ω' (𝔰.cen (Prod.snd ∘ z)) :=
-    (h.comp_continuous (show Continuous fun z : P → (Z2 p)ˣ × (Z2 p)ˣ => Prod.fst ∘ z from continuous_pi fun v => (continuous_apply v).fst)).comp₂
-      (h'.comp_continuous (show Continuous fun z : P → (Z2 p)ˣ × (Z2 p)ˣ => Prod.snd ∘ z from continuous_pi fun v => (continuous_apply v).snd)) (· * ·)
-  simp only [Stage.Twist.faceUnit, Stage.Twist.κ, map_one, one_smul, integ]
-  refine Eq.trans ?_ (ArtinAllFieldsProofs.MultiplicativeIntegralUnit.integ_units_smul u hu sm)
-  exact congrArg (integ (kappaAll F b a τ.𝔟 τ.s)) (funext fun z => mul_comm _ _)
-end
 
 variable {Λ' A' : Type} [CommRing Λ'] [IsLocalRing Λ'] [IsNoetherianRing Λ'] [IsAdicComplete (maximalIdeal Λ') Λ'] [ArtinSoluble.PComplete p Λ'] [Algebra (Witt p) Λ']
   [CommRing A'] [Algebra Λ' A'] [Algebra ℤ_[p] A'] (φ₀ : Λ →ₐ[Witt p] Λ') [IsLocalHom φ₀] (φ : A →+* A') (comm : ∀ x, φ (algebraMap Λ A x) = algebraMap Λ' A' (φ₀ x))

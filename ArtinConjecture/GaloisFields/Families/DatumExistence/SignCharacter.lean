@@ -14,8 +14,6 @@ theorem field_le_largerField : d2.kp ≤ d7.frakKPlus := le_trans d7.st2.1.1 le_
 
 theorem kPlus_le_F_signCharacter (d9 : I9 d8) : d2.kp ≤ d9.F := le_trans (le_trans field_le_largerField le_sup_left) (kkp_sup_le_F d9)
 
-theorem Q_le_F (d9 : I9 d8) : d1.Q' ≤ d9.F := le_trans le_sup_right (kkp_sup_le_F d9)
-
 theorem mem_gal_sup_iff_cocycle_eq_zero {F' : Fld} (h : d2.kp ≤ F') (g : AbsGaloisRat) : g ∈ Gal (F' ⊔ d6.M) ↔ g ∈ Gal F' ∧ d6.c g = 0 := by
   rw [gal_sup, Subgroup.mem_inf, d6.hM]
   exact ⟨fun ⟨a, _, b⟩ => ⟨a, b⟩, fun ⟨a, b⟩ => ⟨a, gal_anti h a, b⟩⟩

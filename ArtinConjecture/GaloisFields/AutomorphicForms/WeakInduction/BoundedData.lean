@@ -30,13 +30,6 @@ theorem conv_of_agreeAtPositivePowers {a a' : Dat F} (h : AgreeAtPositivePowers 
   intro x hx; refine (ha x hx).congr fun p => ?_
   rw [term_eq_of_agreeAtPositivePowers h h]
 
-theorem finiteNorm_of_agreeAtPositivePowers {a a' : Dat F} (h : AgreeAtPositivePowers a a') (ha : HasFiniteNorm a) : HasFiniteNorm a' := by
-  obtain ⟨hc, C, hC⟩ := ha
-  exact ⟨conv_of_agreeAtPositivePowers h hc, C, fun x hx hx' => by rw [← zeta_eq_of_agreeAtPositivePowers h h]; exact hC x hx hx'⟩
-
-theorem pair_of_agreeAtPositivePowers {a a' b b' : Dat F} {c : ℂ} (h : AgreeAtPositivePowers a a') (h' : AgreeAtPositivePowers b b') (hp : Pair a b c) : Pair a' b' c :=
-  ⟨conv_of_agreeAtPositivePowers h hp.1, conv_of_agreeAtPositivePowers h' hp.2.1, hp.2.2.congr fun x => by rw [zeta_eq_of_agreeAtPositivePowers h h']⟩
-
 theorem term_mul (η a b : Dat F) (z : ℂ) (p : RamanujanSelberg.Pl F × ℕ) : term (η * a) b z p = term a (star η * b) z p := by
   unfold term
   simp only [Pi.mul_apply, Pi.star_apply, star_mul', star_star]
@@ -62,8 +55,6 @@ theorem Bdd.add {C C' : ℝ} {a b : Dat F} (ha : Bdd C a) (hb : Bdd C' b) : Bdd 
 
 theorem Bdd.sub {C C' : ℝ} {a b : Dat F} (ha : Bdd C a) (hb : Bdd C' b) : Bdd (C + C') (a - b) := fun v m => by
   simp only [Pi.sub_apply]; exact (norm_sub_le _ _).trans (add_le_add (ha v m) (hb v m))
-
-theorem Bdd.mono {C C' : ℝ} {a : Dat F} (ha : Bdd C a) (h : C ≤ C') : Bdd C' a := fun v m => (ha v m).trans h
 
 theorem bd_mul_bdd {ϑ C : ℝ} {a η : Dat F} (hC : 0 ≤ C) (hη : Bdd C η) (ha : Bd ϑ a) : Bd ϑ (η * a) := by
   obtain ⟨D, _, hD⟩ := bd_pos ha
@@ -118,9 +109,6 @@ theorem ae_mul {a b c d : Dat F} (h : EqAtAlmostAllPlaces a b) (h' : EqAtAlmostA
 
 theorem ae_star {a b : Dat F} (h : EqAtAlmostAllPlaces a b) : EqAtAlmostAllPlaces (star a) (star b) :=
   h.mono fun _ hv m hm => by simp only [Pi.star_apply, hv m hm]
-
-theorem ae_smul {a b : Dat F} (c : ℂ) (h : EqAtAlmostAllPlaces a b) : EqAtAlmostAllPlaces (c • a) (c • b) :=
-  h.mono fun _ hv m hm => by simp only [Pi.smul_apply, hv m hm]
 
 def dL (l : List (RamanujanSelberg.Form F)) : Dat F := (l.map cuspFormDatum).sum
 

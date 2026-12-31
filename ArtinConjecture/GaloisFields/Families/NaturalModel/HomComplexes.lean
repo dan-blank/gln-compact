@@ -20,8 +20,6 @@ def bz (β : N →+ M) (hβ : ∀ g x, β (σ g x) = ρ g (β x)) : intRep₂ σ
   Rep.ofHom ⟨{ toFun := fun v : N => β v, map_add' := map_add β, map_smul' := fun k v => map_zsmul β k v },
     fun g => LinearMap.ext fun v => hβ g v⟩
 
-theorem bz_hom_apply (β : N →+ M) (hβ : ∀ g x, β (σ g x) = ρ g (β x)) (v : N) : (bz β hβ).hom v = β v := rfl
-
 theorem hom_ext' {P : Rep ℤ Γ} {f f' : P ⟶ intRep₂ ρ} (h : ∀ x, (f.hom x : M) = f'.hom x) : f = f' :=
   Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext fun x => h x))
 

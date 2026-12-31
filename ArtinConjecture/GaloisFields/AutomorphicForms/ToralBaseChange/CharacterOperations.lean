@@ -60,24 +60,6 @@ def weilDeligneCharInv (U : WD x 1) : WD x 1 where
 
 theorem weilDeligneCharInv_apply (U : WD x 1) (g : x.W) : (weilDeligneCharInv U).ρ g 0 0 = (U.ρ g 0 0)⁻¹ := by simp [weilDeligneCharInv]
 
-theorem weilDeligneCharInv_unr {U : WD x 1} (h : U.Unr) : (weilDeligneCharInv U).Unr := by
-  refine ⟨rfl, ?_⟩
-  rw [eq_top_iff]
-  intro v _
-  have hv : v ∈ U.inv := h.2 ▸ trivial
-  simp only [WD.inv, Submodule.mem_iInf, LinearMap.mem_ker] at hv ⊢
-  intro g hg
-  have hU := hv g hg
-  by_cases h0 : v 0 = 0
-  · have : v = 0 := funext fun a => Subsingleton.elim a 0 ▸ h0
-    simp [this]
-  · have h1 : U.ρ g 0 0 = 1 := by
-      have := congrFun hU 0
-      rw [one_mat (U.ρ g)] at this
-      simp [Matrix.sub_mulVec, Matrix.smul_mulVec, sub_eq_zero] at this
-      exact mul_right_cancel₀ h0 (by rw [this, one_mul])
-    simp [weilDeligneCharInv, h1]
-
 theorem sum_of_mat {V : WD x n} {U : Fin n → WD x 1} (J : GL (Fin n) ℂ) (hN : V.N = 0)
     (h : ∀ w, V.ρ w * J.val = J.val * Matrix.diagonal fun k => (U k).ρ w 0 0) : WD.IsSum U 0 V := by
   refine ⟨by simp, fun k => Matrix.of fun a _ => J.val a k, ?_, fun k => ⟨by simp [hN, monodromy_eq_zero_of_dim_one], fun w => ?_⟩⟩

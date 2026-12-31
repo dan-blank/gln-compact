@@ -9,10 +9,6 @@ open R Bundle
 variable {p : ℕ} [Fact p.Prime] {D : R.Setting p} {X : Slice D} [X.Principal] (Y : SelmerModules X) {y : D.Pt X.toSliceRing}
   {L : D.Layer} {Q Q' : Finset D.Probe}
 
-theorem exists_cover (hy : D.MemOpenSet y) (h : (y.asIdeal.comap (algebraMap X.Λbar _)).height ≤ 1) :
-    ∃ (K : D.Cover X.toSliceRing 5) (i : _), K.f i ∉ y.asIdeal :=
-  (Sect.exists_cover hy le_rfl).imp fun _ h => ⟨0, h 0⟩
-
 variable (y) in
 abbrev denoms : Submonoid (Iwasawa X.Λ D.Γ) := (y.asIdeal.comap (X.reduction D.Γ).π).primeCompl
 

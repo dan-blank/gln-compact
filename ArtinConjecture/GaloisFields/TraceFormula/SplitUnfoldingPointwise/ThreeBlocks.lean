@@ -89,39 +89,12 @@ theorem fromBlocks_mul_zeroPaddedColumnBlock {m : ℕ} (A : Matrix (Fin r) (Fin 
 theorem zeroPaddedColumnBlock_mul {m : ℕ} (X Y : Matrix (Fin r) (Fin r) K) : zeroPaddedColumnBlock (m := m) X * Y = zeroPaddedColumnBlock (X * Y) := by
   ext p c; rcases p with i | i <;> simp [Matrix.mul_apply, zeroPaddedColumnBlock]
 
-theorem zeroPaddedColumnBlock_add {m : ℕ} (X Y : Matrix (Fin r) (Fin r) K) : zeroPaddedColumnBlock (m := m) X + zeroPaddedColumnBlock Y = zeroPaddedColumnBlock (X + Y) := by
-  ext p c; rcases p with i | i <;> simp [zeroPaddedColumnBlock]
-
 theorem zeroPaddedRowBlock_mul_fromBlocks {m : ℕ} (A : Matrix (Fin r) (Fin r) K) (B : Matrix (Fin m) (Fin m) K) (X : Matrix (Fin r) (Fin r) K) :
     zeroPaddedRowBlock (m := m) X * fromBlocks A 0 0 B = zeroPaddedRowBlock (X * A) := by
   ext c p; rcases p with i | i <;> simp [Matrix.mul_apply, zeroPaddedRowBlock, Fintype.sum_sum_type]
 
 theorem mul_zeroPaddedRowBlock {m : ℕ} (X Y : Matrix (Fin r) (Fin r) K) : Y * zeroPaddedRowBlock (m := m) X = zeroPaddedRowBlock (Y * X) := by
   ext c p; rcases p with i | i <;> simp [Matrix.mul_apply, zeroPaddedRowBlock]
-
-theorem upperLeftBlockEmbed2_mul (h : 2 * r ≤ n) (a b : Matrix (Fin r) (Fin r) K) : upperLeftBlockEmbed₂ n (a * b) = upperLeftBlockEmbed₂ n a * upperLeftBlockEmbed₂ n b := by
-  rw [upperLeftBlockEmbed2_eq_submatrix_fromBlocks h, upperLeftBlockEmbed2_eq_submatrix_fromBlocks h, upperLeftBlockEmbed2_eq_submatrix_fromBlocks h, submatrix_mul_equiv]
-  congr 1; simp [fromBlocks_multiply]
-
-theorem upperLeftBlockEmbed2_mul_lowerRightBlockEmbed_comm (h : 2 * r ≤ n) (a b : Matrix (Fin r) (Fin r) K) : upperLeftBlockEmbed₂ n a * lowerRightBlockEmbed n b = lowerRightBlockEmbed n b * upperLeftBlockEmbed₂ n a := by
-  rw [upperLeftBlockEmbed2_eq_submatrix_fromBlocks h, lowerRightBlockEmbed_eq_submatrix_fromBlocks h, submatrix_mul_equiv, submatrix_mul_equiv]
-  congr 1; simp [fromBlocks_multiply]
-
-theorem blockSwapMatrix_mul_upperLeftBlockEmbed2 (h : 2 * r < n) (a : Matrix (Fin r) (Fin r) K) : blockSwapMatrix n r * upperLeftBlockEmbed₂ n a = lowerRightBlockEmbed n a * blockSwapMatrix n r := by
-  rw [s0_rep h, upperLeftBlockEmbed2_eq_submatrix_fromBlocks h.le, lowerRightBlockEmbed_eq_submatrix_fromBlocks h.le, submatrix_mul_equiv, submatrix_mul_equiv]
-  congr 1; simp [fromBlocks_multiply, fromBlocks_mul_zeroPaddedColumnBlock, zeroPaddedColumnBlock_mul, zeroPaddedRowBlock_mul_fromBlocks, mul_zeroPaddedRowBlock]
-
-theorem blockSwapMatrix_mul_lowerRightBlockEmbed (h : 2 * r < n) (a : Matrix (Fin r) (Fin r) K) : blockSwapMatrix n r * lowerRightBlockEmbed n a = upperLeftBlockEmbed₂ n a * blockSwapMatrix n r := by
-  rw [s0_rep h, upperLeftBlockEmbed2_eq_submatrix_fromBlocks h.le, lowerRightBlockEmbed_eq_submatrix_fromBlocks h.le, submatrix_mul_equiv, submatrix_mul_equiv]
-  congr 1; simp [fromBlocks_multiply, fromBlocks_mul_zeroPaddedColumnBlock, zeroPaddedColumnBlock_mul, zeroPaddedRowBlock_mul_fromBlocks, mul_zeroPaddedRowBlock]
-
-theorem upperRightBlockUnipotent_mul (h : 2 * r < n) (X Y : Matrix (Fin r) (Fin r) K) : upperRightBlockUnipotent n X * upperRightBlockUnipotent n Y = upperRightBlockUnipotent n (X + Y) := by
-  rw [upperRightBlockUnipotent_eq_submatrix_fromBlocks h, upperRightBlockUnipotent_eq_submatrix_fromBlocks h, upperRightBlockUnipotent_eq_submatrix_fromBlocks h, submatrix_mul_equiv]
-  congr 1; simp [fromBlocks_multiply, zeroPaddedColumnBlock_add, add_comm]
-
-theorem upperLeftBlockEmbed2_mul_upperRightBlockUnipotent (h : 2 * r < n) (g X : Matrix (Fin r) (Fin r) K) : upperLeftBlockEmbed₂ n g * upperRightBlockUnipotent n X = upperRightBlockUnipotent n (g * X) * upperLeftBlockEmbed₂ n g := by
-  rw [upperRightBlockUnipotent_eq_submatrix_fromBlocks h, upperRightBlockUnipotent_eq_submatrix_fromBlocks h, upperLeftBlockEmbed2_eq_submatrix_fromBlocks h.le, submatrix_mul_equiv, submatrix_mul_equiv]
-  congr 1; simp [fromBlocks_multiply, fromBlocks_mul_zeroPaddedColumnBlock, zeroPaddedColumnBlock_mul]
 
 end blocks
 end ArtinGaloisProofs.SplitUnfolding

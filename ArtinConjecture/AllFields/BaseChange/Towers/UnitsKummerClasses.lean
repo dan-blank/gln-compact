@@ -44,8 +44,6 @@ theorem exists_pair_hom {q q' : Marked p} (hq : IsNew S q) (hq' : IsNew (S.add q
 
 theorem isKummer_kummerClass_of_hypU (hS : S.HasSplitArtinAndInjectiveUnits) (ha : a ∈ S.U) : S.IsKummer a (S.kummerClass a) :=
   UnitsAndCharacters.isKummer_kummerClass (UnitsAndCharacters.surjective_art_of_hypU hS) ha
-theorem kummerClass_eq_of_isKummer_of_hypU (hS : S.HasSplitArtinAndInjectiveUnits) (ha : a ∈ S.U) {η : F.G → ZMod p} (h : S.IsKummer a η) : S.kummerClass a = η :=
-  UnitsAndCharacters.kummerClass_eq_of_isKummer (UnitsAndCharacters.surjective_art_of_hypU hS) h
 theorem kummerClass_mul_of_hypU (hS : S.HasSplitArtinAndInjectiveUnits) (ha : a ∈ S.U) (hb : b ∈ S.U) : S.kummerClass (a * b) = S.kummerClass a + S.kummerClass b :=
   UnitsAndCharacters.kummerClass_mul (UnitsAndCharacters.surjective_art_of_hypU hS) ha hb
 theorem kummerClass_surjective_of_hypU (hS : S.HasSplitArtinAndInjectiveUnits) {η : F.G → ZMod p} (hη : η ∈ S.homs (ZMod p)) : ∃ a ∈ S.U, S.kummerClass a = η :=

@@ -18,10 +18,6 @@ abbrev phi (𝒜 : ℕ → Set (Pos C.D.K)) (T : C.D.Ops (n + 1) C.S 𝔯.R) : s
 abbrev rho {𝒜 𝒜' : ℕ → Set (Pos C.D.K)} (le : 𝒜' ≤ 𝒜) : stageProductComplex P 𝒜 ⟶ stageProductComplex P 𝒜' :=
   ArtinAllFields.OperatorCalculus.piMap fun i => (totMap (chainsRestrict C.D.X (C.D.lev C.S i.2) _ (le i.2))).app (P.π i)
 
-theorem complex_eq_baseChange_stageProductComplex (f : 𝔯.Λ →+* A) (𝒜) : P.cx f 𝒜 = (ArtinAllFields.OperatorCalculus.tens (f.comp 𝔯.x)).cx.obj (stageProductComplex P 𝒜) := rfl
-theorem op_eq (f : 𝔯.Λ →+* A) (𝒜) (T) : P.op f 𝒜 T = (ArtinAllFields.OperatorCalculus.tens (f.comp 𝔯.x)).cx.map (phi P 𝒜 T) := rfl
-theorem res_eq (f : 𝔯.Λ →+* A) {𝒜 𝒜'} (le : 𝒜' ≤ 𝒜) : P.res f 𝒜 𝒜' le = (ArtinAllFields.OperatorCalculus.tens (f.comp 𝔯.x)).cx.map (rho P le) := rfl
-
 private theorem complex_piMap_comp {I : Type} {B : I → Type} [∀ i, CommRing (B i)] {Y Y₁ Y₂ : ∀ i, ArtinAllFields.OperatorCalculus.Cx (B i)}
     (f : ∀ i, Y i ⟶ Y₁ i) (g : ∀ i, Y₁ i ⟶ Y₂ i) :
     ArtinAllFields.OperatorCalculus.piMap f ≫ ArtinAllFields.OperatorCalculus.piMap g = ArtinAllFields.OperatorCalculus.piMap (fun i => f i ≫ g i) := rfl

@@ -24,14 +24,10 @@ def NCycAdm : Prop := LocalGlobalInputs.Lent2 → ArtinGalois.EN.NCycAdm
 def NOne : Prop := LocalGlobalInputs.Lent2 → ArtinGalois.LocalConstantInductionReductions.NOne
 def NormCharacterOfLocalGlobal : Prop := LocalGlobalInputs.Lent2 → ArtinGalois.LocalConstantInductionReductions.NormCharacterOfLocalConstants
 def LocalConstantsOfLocalGlobal : Prop := LocalGlobalInputs.Lent2 → ArtinGalois.LocalConstantReductions.LocalConstantsOfConductors
-def ConverseTheoremReduction : Prop := LocalGlobalInputs.Lent2 → ArtinGalois.LocalConstantReductions.ConverseTheoremReduction
 def RamanujanRationalOfLocalGlobal : Prop := LocalGlobalInputs.Lent2 → ArtinGalois.GaloisBaseChangeReductions.RamanujanRationalReduction
 def RankinSelbergFunEqReduction : Prop := LocalGlobalInputs.Lent2 → ArtinGalois.LocalConstantReductions.RankinSelbergFunEqReduction
 def StrongArtinTransferOfLocalGlobal : Prop := LocalGlobalInputs.Lent2 → ArtinGalois.EN.StrongArtinTransferReduction
 def InductionTransferOfLocalGlobal : Prop := LocalGlobalInputs.Lent2 → ArtinGalois.EN.InductionBaseChangeTransferReduction
 def NIndFE : Prop := LocalGlobalInputs.Lent2 → E.OpsEx → E.FunctionalEquationOperations₂ → E.OpsProj → AutomorphicParameterComparison.FamilyOperationsComparison → EL.WDc → ArtinGalois.LocalConstantReductions.NIndFE
-def ArthurClozelOfLocalGlobal : Prop := LocalGlobalInputs.Lent2 → ArtinGalois.EN.ArthurClozelReduction
-def RankinSelbergOfLocalGlobal : Prop := LocalGlobalInputs.Lent2 → ArtinGalois.EN.RankinSelbergReduction₂
-def LEpsilonComparisonReduction : Prop := LocalGlobalInputs.Lent2 → ArtinGalois.LocalConstantReductions.LEpsilonComparisonReduction
 def FamilyExistenceOfLocalGlobal : Prop := LocalGlobalInputs.Lent2 → ArtinGalois.EN.FamilyExistenceComparisonClaim
 end ArtinGalois.ComparisonReductions

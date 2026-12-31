@@ -96,11 +96,6 @@ theorem Generic.exists_sufficient_on (h𝓕 : D.Generic X x 𝓕) {Y : Set (D.Pt
       hz.2 (H z e (hY z hz.1) fun q hq => hsim z hz.1 q (b q hq)))
   exact hr ((PrimeSpectrum.mem_vanishingIdeal _ _).1 this y ⟨hy, hn⟩)
 
-theorem MemOpenSet.exists_sufficient_superset (hy : D.MemOpenSet y) (h₀ : L.Splits Q₀) (hs : ∀ q ∈ Q₀, D.Simple y q) :
-    ∃ Q, Q₀ ⊆ Q ∧ L.Sufficient y Q := by
-  obtain ⟨x, 𝓕, h𝓕, h⟩ := hy.exists_generic
-  exact (h𝓕.exists_sufficient hy h (fun _ => id) h₀ hs).imp fun _ e => ⟨e.1, e.2.2⟩
-
 theorem MemOpenSet.exists_sufficient (hy : D.MemOpenSet y) (L : D.Layer) (hS : IsPrimeSet D.K S) :
     ∃ Q, L.Sufficient y Q ∧ ∀ q ∈ Q, q.w ∉ S ∧ toCl _ S q.φK = 1 := by
   obtain ⟨x, 𝓕, h𝓕, h⟩ := hy.exists_generic

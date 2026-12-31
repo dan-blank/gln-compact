@@ -32,9 +32,6 @@ def kA (x x' : X.H) : ℂ :=
 theorem top_eq (x : X.H) (α : X.H [⋀^Fin X.q']→L[ℝ] (X.δ → ℂ)) (β : X.H [⋀^Fin X.q]→L[ℝ] (X.δ → ℂ)) :
     X.top x α β = topPairingFun X x α β := rfl
 
-theorem isA_iff_eq_integral_operatorIntegrand (η : X.ValuedDifferentialForm X.q) (s : ℂ) (A : X.ValuedDifferentialForm X.q) :
-    X.IsKernelOperatorImage η s A ↔ ∀ x ∈ X.cone, ∀ a v, A x a v = ∫ x' in X.cone, operatorIntegrand X η s x a v x' := Iff.rfl
-
 theorem operatorIntegrand_eq (η : X.ValuedDifferentialForm X.q) (s : ℂ) (x : X.H) (a : FiniteAdelicGeneralLinear₂ K N) (v : Fin X.q → X.H) (x' : X.H) :
     operatorIntegrand X η s x a v x' = ((X.detProduct₂ x' / X.detProduct₂ x : ℝ) : ℂ) ^ s • (kA X x x' • permutationSumAlternating X x x' (η x' a) v) := by
   unfold operatorIntegrand kA permutationSumAlternating

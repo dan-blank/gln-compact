@@ -95,9 +95,6 @@ def ArchimedeanWhittakerIntegrand (g : GlobalChoices k) (w : InfinitePlace k) {N
   Φ ((uC t)⁻¹ * (uC t).map (starRingEnd ℂ)) *
     (starRingEnd ℂ) ((ArtinGalois.AutomorphicHeckeAnalysis.Fg.complexPlaceAddChar₂ g w (∑ i, ∑ j, if i.val + 1 = j.val then uC t i j else 0) : ℂ))
 
-theorem archWhittakerTransform_eq_integral (g : GlobalChoices k) (w : InfinitePlace k) {N : ℕ} (Φ : Matrix (Fin N) (Fin N) ℂ → ℂ) :
-    WPhiInf (ArtinGalois.AutomorphicHeckeAnalysis.Fg.complexPlaceAddChar₂ g w) Φ = ∫ t, ArchimedeanWhittakerIntegrand g w Φ t := rfl
-
 theorem uI_eq_un_uM (N : ℕ) (r : ArtinGalois.AutomorphicHeckeAnalysis.Fg.Tr N → InfinitePlace k → ℝ) :
     ArtinGalois.AutomorphicHeckeAnalysis.Fg.uI N r = GlobalChoices.un (uM fun p => ArtinGalois.AutomorphicHeckeAnalysis.Fg.iInf (r (triangleIndexEquiv N p))) := rfl
 

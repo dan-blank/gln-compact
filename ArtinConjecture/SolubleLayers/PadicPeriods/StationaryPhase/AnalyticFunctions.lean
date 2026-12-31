@@ -75,21 +75,6 @@ theorem _root_.ArtinSoluble.P.Phase.summable_of_le {V ι : Type} [NormedAddCommG
     {x : ι → V} {b : ι → ℝ} (hb : Tendsto b cofinite (𝓝 0)) (h : ∀ i, ‖x i‖ ≤ b i) : Summable x :=
   NonarchimedeanAddGroup.summable_of_tendsto_cofinite_zero (squeeze_zero_norm h hb)
 
-theorem _root_.ArtinSoluble.P.Phase.tail_le {V ι : Type} [NormedAddCommGroup V] [IsUltrametricDist V] [CompleteSpace V]
-    {b : ι → ℝ} (hb : Tendsto b cofinite (𝓝 0)) {δ : ℝ} (hδ : 0 < δ) :
-    ∀ᶠ s : Finset ι in atTop, ∀ x : ι → V, (∀ i, ‖x i‖ ≤ b i) → ‖∑' i, x i - ∑ i ∈ s, x i‖ ≤ δ := by
-  filter_upwards [eventually_ge_atTop (eventually_cofinite.1 (hb.eventually (ge_mem_nhds hδ))).toFinset] with s hs x h
-  rw [← (summable_of_le hb h).sum_add_tsum_compl (s := s), add_sub_cancel_left]
-  refine IsUltrametricDist.norm_tsum_le_of_forall_le_of_nonneg hδ.le fun i => (h i).trans ?_
-  by_contra c
-  exact i.2 (hs (by simpa using c))
-
-theorem tsum [CompleteSpace R] {ι : Type} {F : ι → (d → L.X) → R} (h : ∀ i, L.IsLaurentAnalyticOn τ S U (F i)) {b : ι → ℝ}
-    (hb : Tendsto b cofinite (𝓝 0)) (hF : ∀ x ∈ U, ∀ i, ‖F i x‖ ≤ b i) : L.IsLaurentAnalyticOn τ S U fun x => ∑' i, F i x :=
-  close 1 fun δ hδ => by
-    obtain ⟨s, hs⟩ := (tail_le (V := R) hb hδ).exists
-    exact ⟨_, sum s fun i _ => h i, fun x hx => by simpa using hs _ (hF x hx)⟩
-
 variable (hU : L.Dom U)
 include hU
 

@@ -157,6 +157,4 @@ theorem coef (ax : ArtinGalois.PW.PlAx) : ArtinGalois.SliceCentralCharacter.Coef
 
 end Coef
 
-theorem coefficientBounds_holds : ArtinGalois.BaseChangeLemmaOfInputs.CoefficientsOfWeylIntegration := fun _ _ h _ => Coef.coef h
-
 end ArtinSoluble.X.Fr

@@ -15,11 +15,6 @@ def LocalTwistFactorExchange : Prop := AllL fun _ ε r => AllF fun F _ _ => ∀ 
       (Nice ε ζ' → Nice ε ζ) ∧ (∀ v ∈ S, (ζ.fin v).inv = ⊥) ∧
       ∀ i (t : ℝ), ¬ EqAtAlmostAllPlaces (cuspFormDatum (A.f i)) fun v m => star (cuspFormDatum τ' v m) * ((RamanujanSelberg.q v : ℝ) : ℂ) ^ (t * I * m)
 def UTw {x : LocalCorrespondence.LF} {n m : ℕ} (V : WD x n) (U : WD x m) : Prop := ∃ z : ℂ, WD.IsSum (fun _ : Unit => V) (fun _ => z) U
-def ConverseTheoremLocalTwists : Prop := AllL fun _ ε r => AllF fun F _ _ => ∀ (n : ℕ) (S : Finset (RamanujanSelberg.Pl F)), 1 ≤ n → S.Nonempty →
-  ∃ V : ∀ v : RamanujanSelberg.Pl F, WD (lf v) n, (∀ v ∈ S, (V v).Irr) ∧ ∀ (φ : Fam F) (a : Dat F), φ.n = n + 1 → Small φ → HasAutomorphicDeterminant r φ →
-    HasDat φ a → (∀ (σ : RamanujanSelberg.Form F) (ψ η : Fam F), σ.n = n → OfForm r σ ψ → (∀ v ∈ S, UTw (V v) (ψ.fin v)) → IsTensorFamily₃ φ ψ η →
-      Nice ε η ∧ ∀ v ∈ S, (η.fin v).inv = ⊥) →
-    ∃ T : RamanujanSelberg.RealIsobaricSum F, (∀ i, Sph (T.f i).φ) ∧ EqAtAlmostAllPlaces a (isobaricSumDatum T)
 def Bdd {x : LocalCorrespondence.LF} {n : ℕ} (V : WD x n) : Prop := ∃ C : ℝ, ∀ w i j, ‖V.ρ w i j‖ ≤ C
 def RamanujanRealPlaceRational : Prop := AllL fun _ _ r => ∀ (f : RamanujanSelberg.Form ℚ) (φ : Fam ℚ), OfForm r f φ → (∃ v, Bdd (φ.fin v)) →
   ∀ w hw, ∀ c ∈ φ.re w hw, c.2 = 0

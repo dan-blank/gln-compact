@@ -30,11 +30,6 @@ theorem exists_exp (k : ℕ) : ∃ m : ℕ, Odd m ∧ (p : ℤ_[p]) ^ k ∣ j.la
   · exact ⟨_ + p ^ k, e.add_odd D.p_odd.pow, by push_cast; rw [← sub_sub]; exact dvd_sub h dvd_rfl⟩
   · exact ⟨_, e, h⟩
 
-theorem zpow_congr {G : Type} [Group G] {a : G} {k : ℕ} {m m' : ℤ} (ha : a ^ p ^ k = 1)
-    (h : (p : ℤ_[p]) ^ k ∣ j.lam - m) (h' : (p : ℤ_[p]) ^ k ∣ j.lam - m') : a ^ m = a ^ m' := by
-  obtain ⟨c, hc⟩ : (p ^ k : ℤ) ∣ m - m' := (PadicInt.pow_p_dvd_int_iff _ _).1 (by simpa using dvd_sub h' h)
-  rw [← mul_inv_eq_one, ← zpow_sub, hc, zpow_mul]; norm_cast; simp [ha]
-
 theorem zpow_congr_odd {G : Type} [Group G] {a : G} {k : ℕ} {m m' : ℤ} (ha : a ^ (2 * p ^ k) = 1) (o : Odd m) (o' : Odd m')
     (h : (p : ℤ_[p]) ^ k ∣ j.lam - m) (h' : (p : ℤ_[p]) ^ k ∣ j.lam - m') : a ^ m = a ^ m' := by
   have h1 : (p ^ k : ℤ) ∣ m - m' := (PadicInt.pow_p_dvd_int_iff _ _).1 (by simpa using dvd_sub h' h)
@@ -57,12 +52,6 @@ def pw (g : D.GK) : D.GK := (j.exists_toGal_eq_zpow g).choose
 
 theorem toGal_pw_eq_zpow_of_odd {g : D.GK} {k : ℕ} {m : ℤ} (hk : L.toGal g ^ (2 * p ^ k) = 1) (o : Odd m)
     (hm : (p : ℤ_[p]) ^ k ∣ j.lam - m) : L.toGal (j.pw g) = L.toGal g ^ m := (j.exists_toGal_eq_zpow g).choose_spec L k m hk o hm
-
-theorem toGal_pw_eq_zpow_of_pow_eq_one {g : D.GK} {k : ℕ} {m : ℤ} (hk : L.toGal g ^ p ^ k = 1)
-    (hm : (p : ℤ_[p]) ^ k ∣ j.lam - m) : L.toGal (j.pw g) = L.toGal g ^ m := by
-  obtain ⟨n, o, hn⟩ := j.exists_exp k
-  rw [j.toGal_pw_eq_zpow_of_odd (k := k) (m := n) (by rw [pow_mul', hk, one_pow]) (by simpa) (by simpa)]
-  exact j.zpow_congr hk (by simpa) hm
 
 variable (L) in
 def exp : ℕ := (j.exists_exp (L.exists_exponent.choose + 1)).choose

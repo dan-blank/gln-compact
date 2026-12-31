@@ -55,9 +55,6 @@ structure IsLevel (L : Submodule ℤ (n × X.Φ → ℂ)) : Prop where
 def IsConn (L : Submodule ℤ (n × X.Φ → ℂ)) (x : n → k) : Prop :=
   ∀ w ∉ X.conn, ∃ a ∉ w.asIdeal, emb X.Φ ((a : k) • x) ∈ L
 
-def IsEtale (L : Submodule ℤ (n × X.Φ → ℂ)) (x : n → k) : Prop :=
-  ∀ w ∈ X.conn, ∃ a ∉ w.asIdeal, emb X.Φ ((a : k) • x) ∈ L
-
 def extend (f : (n → k) → ℂ_[p]) (x : n → Af k) : ℂ_[p] := limUnder ((𝓝 x).comap X.co) f
 
 def tube {L : Submodule ℤ (n × X.Φ → ℂ)} (c : Chart X.ι L) : Set (n → Af k) :=

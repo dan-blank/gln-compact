@@ -57,7 +57,6 @@ def LcL : (I0 r → ℝ) ≃ₗ[ℝ] Matrix (Fin r) (Fin r) ℂ where
 
 def RealCoordinateEquiv (r : ℕ) : (I0 r → ℝ) ≃L[ℝ] Matrix (Fin r) (Fin r) ℂ := (LcL (r := r)).toContinuousLinearEquiv
 
-theorem Lc_apply (τ : I0 r → ℝ) : RealCoordinateEquiv r τ = ∑ b : I0 r, τ b • RealBasisMatrix b := rfl
 theorem Lc_symm_apply (M : Matrix (Fin r) (Fin r) ℂ) : (RealCoordinateEquiv r).symm M = realImagCoordinates M := rfl
 
 def lI (r : ℕ) : List (I0 r) := (Finset.univ : Finset (I0 r)).toList

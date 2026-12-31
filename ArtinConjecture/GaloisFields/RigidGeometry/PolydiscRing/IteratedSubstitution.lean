@@ -45,11 +45,6 @@ theorem ker_le_Ih (fd : FiniteDimensional ℚ_[p] E) {t : ℕ} (ht : 0 < t) {F :
   rw [SetLike.mem_coe, Ideal.mem_comap, map_sub, map_pow, map_mul, map_natCast, th_X, th_X]
   exact Ideal.subset_span ⟨i, rfl⟩
 
-theorem iteratedSubstitution_relation (fd : FiniteDimensional ℚ_[p] E) {t : ℕ} (ht : 0 < t) (i : Fin d) :
-    iteratedSubstitution fd ht (C (X i) ^ t - (p : (MvPowerSeries (Fin d) (MvPowerSeries (Fin d) (OE E)))) * X i) = 0 := by
-  rw [map_sub, map_pow, map_mul, map_natCast, iteratedSubstitution_C, iteratedSubstitution_X, map_X, smul_eq_C_mul, ← mul_assoc,
-    p_C_inv, one_mul, sub_self]
-
 theorem exists_ringHom_lift_of_mem_range₂ {S B M : Type} [CommRing S] [CommRing B] [CommRing M] (ιB : B →+* M)
     (hB : Function.Injective ιB) (f : S →+* M) (h : ∀ s, f s ∈ ιB.range) :
     ∃ Φ : S →+* B, ∀ s, ιB (Φ s) = f s := by

@@ -139,8 +139,6 @@ def Gen : Set ((σ.𝒯.G →* Oˣ) → N.E.W) := {F | ∃ (m : An.Two.Maps σ.�
   ∀ᶠ χ in σ.generic, letI v a := algebraMap _ (FractionRing (𝕆 N.E.Λ)) (MC.evAt ((Units.map (algebraMap O N.E.Λ).toMonoidHom).comp χ) (m.mc a))
     F χ = 1 ⊗ₜ (v a * Ring.inverse (v a'))}
 
-theorem 𝓡_eq : c.𝓡 𝔈 = Submodule.span _ (Gen 𝔈 c) := rfl
-
 theorem far_neBot : (Companions₂.Torus.far 𝔈 σ.𝒯 k.t C c.m).NeBot := by
   rw [Filter.neBot_iff]; intro h
   have e := Companions₂.Torus.eqOn_of_far (𝔈 := 𝔈) (A := C.C) (f := fun _ => (0 : C.C)) (g := fun _ => 1) (Companions₂.Torus.holOn_const _)

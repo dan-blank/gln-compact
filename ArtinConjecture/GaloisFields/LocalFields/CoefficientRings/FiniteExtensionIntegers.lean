@@ -89,9 +89,6 @@ theorem Oof_teich {Ep : IntermediateField ℚ_[B.p] (Ql B.p)} [FiniteDimensional
 
 theorem norm_aC (x : Ql B.p) : ‖algebraMap (Ql B.p) ℂ_[B.p] x‖ = ‖x‖ := PadicComplex.norm_extends B.p x
 
-theorem isometry_aC : Isometry (algebraMap (Ql B.p) ℂ_[B.p]) :=
-  AddMonoidHomClass.isometry_of_norm _ norm_aC
-
 theorem IsTeichmuellerElement.aC {t : Ql B.p} (h : IsTeichmuellerElement B.p t) : IsTeichmuellerElement B.p (algebraMap (Ql B.p) ℂ_[B.p] t) := by
   rcases h with rfl | ⟨m, hm, h⟩
   · left; simp

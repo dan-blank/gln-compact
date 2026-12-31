@@ -1,7 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.LocalKernels.BoundedLocalFactor
-import ArtinConjecture.GaloisFields.Statements.ThetaSystems.LocalPolynomialMean
-import ArtinConjecture.GaloisFields.Statements.ThetaSystems.EllipticParameterShape
-set_option autoImplicit false
-namespace ArtinGalois.ConditionalImplications
-def NormClaimOfLocalCore : Prop := ArtinGalois.AutomorphicHeckeAnalysis.Lf.LocalMeanWithTestPolynomial → ArtinGalois.BaseChangeLemmaOfInputs.IrreducibleTensorLFactor → ArtinGalois.BaseChangeLemmaOfInputs.EllPar → ArtinGalois.BaseChangeLemmaOfInputs.SpanLoc → ArtinGalois.BaseChangeLemmaOfInputs.SphericalCuspFormTranslate → ArtinGalois.AutomorphicHeckeAnalysis.BoundedLocalFactor.MeanLimitOfUnitaryLocalIdentity
-end ArtinGalois.ConditionalImplications

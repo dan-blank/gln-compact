@@ -90,29 +90,5 @@ theorem isExt_id (v : QPlace) :
     (ArtinSoluble.Brauer.Artin.pt k v).IsExt (ArtinSoluble.Brauer.Artin.pt k v) (RingHom.id _) :=
   ⟨continuous_id, fun a b h => by rw [show a = b from Subtype.ext h]; rfl⟩
 
-theorem not_pow_of_moved (v : QPlace) {p : ℕ} (hp : p.Prime) {x : kˣ}
-    (hmov : ∃ σ ∈ CharactersWithLocalConditions.Dec v.ideal ⊓ Gal k, ∃ y : Qb, y ^ p = ((x : k) : Qb) ∧ σ y ≠ y)
-    (hroots : ∀ σ ∈ CharactersWithLocalConditions.Dec v.ideal ⊓ Gal k, ∀ ζ : Qb, ζ ^ p = 1 → σ ζ = ζ) :
-    ArtinGaloisProofs.GrunwaldWangClassField.gl (primeUnderPlace k v) x ∉ CompletionPowers (primeUnderPlace k v) p := by
-  rintro ⟨z, hz⟩
-  have hz' : (z : (primeUnderPlace k v).adicCompletion k) ^ p = algebraMap k _ (x : k) := by
-    have := congrArg Units.val hz
-    simpa using this
-  obtain ⟨b, hb, hbx⟩ := ArtinSoluble.Brauer.Artin.hensel (L := k) (n := p) hp.pos ⟨le_rfl, rfl⟩ (isExt_id v) x
-    (z : (primeUnderPlace k v).adicCompletion k) hz'
-  obtain ⟨σ, hσ, y, hy, hne⟩ := hmov
-  have hbp : b.val ^ p = ((x : k) : Qb) := by
-    have := congrArg ArtinSoluble.Brauer.Gm.val hbx
-    simpa using this
-  have hb0 : b.val ≠ 0 := b.val_ne
-  have hσb : σ b.val = b.val := by
-    have := congrArg ArtinSoluble.Brauer.Gm.val (hb σ hσ)
-    simpa using this
-  have hζ : (y / b.val) ^ p = 1 := by rw [div_pow, hy, hbp, div_self]; simp
-  have := hroots σ hσ _ hζ
-  apply hne
-  have e : y = (y / b.val) * b.val := by field_simp
-  rw [e, map_mul, this, hσb]
-
 end Galois
 end ArtinGaloisProofs.GrunwaldWangClassField

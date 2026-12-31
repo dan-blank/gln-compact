@@ -24,13 +24,6 @@ theorem structureConstant_castSucc_castSucc_last (i m : Fin (n + 1)) : cst t i.c
   rw [if_neg (by omega), mul_one]
   exact prod_congr rfl fun j _ => if_congr (by omega) rfl rfl
 
-theorem cst_Lcc (i m : Fin (n + 1)) : cst t (.last _) i.castSucc m.castSucc = wt (Fin.init t) m i := by
-  rw [cst_symm, structureConstant_castSucc_castSucc_last]
-
-theorem wt_L_mul (i m : Fin (n + 1)) :
-    wt (Fin.init t) (.last n) m * wt (Fin.init t) m i = wt (Fin.init t) (.last n) i * cst (Fin.init t) (.last n) m i := by
-  rw [wt_mul, mul_comm]
-
 section
 variable (h0 : t (.last n) = 0)
 include h0
@@ -50,11 +43,6 @@ theorem sub_twistedMul (y z : Mat (n + 1) R) : sub (triangularAlgebraMul t y z) 
 
 theorem twistedMul_last_last (y z : Mat (n + 1) R) : triangularAlgebraMul t y z (.last _) (.last _) = y (.last _) (.last _) * z (.last _) (.last _) := by
   simp [orderMul_apply, Fin.sum_univ_castSucc, structureConstant_last_castSucc_last h0]
-
-omit h0 in
-theorem toMat_sub (y : Mat (n + 1) R) :
-    toMat (Fin.init t) (sub y) = (toMat t y).submatrix Fin.castSucc Fin.castSucc := by
-  ext i k; simp [toMat_apply, wt_cc]
 
 theorem minor_cc (j : Fin n) (y : Mat (n + 1) R) :
     minor t j.castSucc y = minor (Fin.init t) j (sub y) * y (.last _) (.last _) := by
@@ -178,7 +166,5 @@ theorem T_uconj {up : Bool} {k : Mat (n + 1) R} (hk : IsUni up k) {c : R} {g : E
     one_mul, mul_one]
 
 end
-
-theorem map_sub_comm₂ (f : R →+* R') (y : Mat (n + 1) R) : (sub y).map f = sub (y.map f) := rfl
 
 end ArtinAllFieldsProofs.YCone

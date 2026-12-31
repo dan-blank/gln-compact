@@ -36,7 +36,6 @@ def sgH (w : RamanujanSelberg.Pl k) : w.adicCompletion k →+ RamanujanSelberg.A
   map_zero' := Prod.ext rfl (RestrictedProduct.single_zero _ _)
   map_add' a b := Prod.ext (add_zero 0).symm (RestrictedProduct.single_add _ _ _ _)
 
-theorem singleAdeleHom_apply (w : RamanujanSelberg.Pl k) (y : w.adicCompletion k) : sgH w y = ArtinGalois.AutomorphicHeckeAnalysis.Fg.singleTerm₂ w y := rfl
 theorem singleAdeleHom_fst (w : RamanujanSelberg.Pl k) (y : w.adicCompletion k) : (sgH w y).1 = 0 := rfl
 theorem singleAdeleHom_snd_same (w : RamanujanSelberg.Pl k) (y : w.adicCompletion k) : (sgH w y).2 w = y := ArtinGaloisProofs.LocalCharactersAbovePlace.placeSingle_same w y
 theorem singleAdeleHom_snd_of_ne {w u : RamanujanSelberg.Pl k} (hu : u ≠ w) (y : w.adicCompletion k) : (sgH w y).2 u = 0 :=
@@ -102,8 +101,6 @@ def tH : (g.Qi v h).y.K →+ AntiInvariantAdeles g.c :=
       rw [mem_Am]
       show g.c (sgH (g.Qi v h).w ((g.Qi v h).δv * (g.Qi v h).e.f y)) = -sgH (g.Qi v h).w ((g.Qi v h).δv * (g.Qi v h).e.f y)
       rw [conj_singleAdeleHom, sig_t, map_neg])
-
-theorem tH_val (y : (g.Qi v h).y.K) : ((tH g v h y : AntiInvariantAdeles g.c) : RamanujanSelberg.Ad k) = sgH (g.Qi v h).w ((g.Qi v h).δv * (g.Qi v h).e.f y) := rfl
 
 theorem cont_tH : Continuous (tH g v h) := by
   refine Continuous.subtype_mk ?_ _

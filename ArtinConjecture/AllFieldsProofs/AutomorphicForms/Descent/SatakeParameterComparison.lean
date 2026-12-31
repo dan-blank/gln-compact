@@ -1,5 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.AutomorphicForms.Descent.Lemmas
-import ArtinConjecture.AllFieldsProofs.AutomorphicForms.Descent.UnramifiedMatching
+import ArtinConjecture.AllFieldsProofs.AutomorphicForms.Descent.LocalWeilGroup
 import ArtinConjecture.AllFieldsProofs.AutomorphicForms.Descent.CyclicBaseChange
 import ArtinConjecture.SolubleLayers.ZetaCocycles.RootPowers
 import ArtinConjecture.SolubleLayers.SelmerGroups.Ramification.Frobenius
@@ -117,47 +117,5 @@ theorem off_cofinite (K : Fld) [NumberField K] (S0 : Finset ℕ) :
     rw [Ideal.dvd_span_singleton]
     exact not_not.1 fun e => hv fun _ => e
   · exact .of_forall fun v h => absurd h hl
-
-theorem agree (ι : Ql p ≃+* ℂ) (F K : Fld) [NumberField F] [NumberField K] (h : F ≤ K) (S0 : Finset ℕ) (ρ : Rep p n)
-    (Sd : RamanujanSelberg.RealIsobaricSum F) (S S' : RamanujanSelberg.RealIsobaricSum K) (hr : IsRep F ρ) (hp : p ∈ S0)
-    (hF : ∀ Q : Ideal Zb, Q.IsMaximal → Off S0 Q → RegularReciprocity.St.UnrAt F Q ρ) (hM : MatchOff ι F S0 ρ Sd) (hB : IsBaseChangeOfSum h Sd S)
-    (hK : ∀ Q : Ideal Zb, Q.IsMaximal → (p : Zb) ∉ Q → RegularReciprocity.St.UnrAt K Q ρ) (h1 : IsOne S')
-    (hfull : ∀ a ε r, LocalCorrespondence.IsLocalLanglandsData a ε r → ∀ u : RamanujanSelberg.Pl K, FullAt ι r S' ρ u) :
-    ∀ᶠ w in cofinite, ∃ b, IsobaricHasSatakeParameter S w b ∧ IsobaricHasSatakeParameter S' w b ∧ FrobAt ι K ρ w b := by
-  letI := ArtinGalois.alg h
-  obtain ⟨-, -, ⟨ar, ε, r, L⟩, -⟩ := LocalCorrespondence.local_langlands_of_supercuspidal_correspondence LocalLanglandsCorrespondence.Top.localLanglands_supercuspidal
-  filter_upwards [hB.2.2.2.2.1, (BCStep.tendsto_under (E := F) (L := K)).eventually (off_cofinite F S0),
-    off_cofinite K {p}] with w hw hv hwp
-  obtain ⟨a, sa, fa⟩ := hM.2.2 _ hv
-  have up := frobAt_up h ι hr w (fun Q hQ e => hF Q hQ fun l hl pl hlQ => hv l hl pl (by
-    rw [e]; simpa using hlQ)) a fa
-  obtain ⟨Q, hQ, eQ⟩ := exists_above K w
-  have pQ : (p : Zb) ∉ Q := fun hpQ => hwp p (by simp) (Fact.out : p.Prime) (by rw [eQ]; simpa using hpQ)
-  obtain ⟨b, sb, fb⟩ := ThetaMeasures.Desc.match_holds ι K S' ρ ar ε r Q w L h1 (isRep_up h hr) hQ eQ pQ (hK Q hQ pQ)
-    (hfull ar ε r L w)
-  cases frobAt_unique up fb
-  exact ⟨_, hw a sa, sb, up⟩
-
-theorem satake_parameter_eventually_iff (ι : Ql p ≃+* ℂ) (F K : Fld) [NumberField F] [NumberField K] (h : F ≤ K) (S0 : Finset ℕ) (ρ : Rep p n)
-    (Sd : RamanujanSelberg.RealIsobaricSum F) (S S' : RamanujanSelberg.RealIsobaricSum K) (hr : IsRep F ρ) (hp : p ∈ S0)
-    (hF : ∀ Q : Ideal Zb, Q.IsMaximal → Off S0 Q → RegularReciprocity.St.UnrAt F Q ρ) (hM : MatchOff ι F S0 ρ Sd) (hB : IsBaseChangeOfSum h Sd S)
-    (hK : ∀ Q : Ideal Zb, Q.IsMaximal → (p : Zb) ∉ Q → RegularReciprocity.St.UnrAt K Q ρ) (h1 : IsOne S')
-    (hfull : ∀ a ε r, LocalCorrespondence.IsLocalLanglandsData a ε r → ∀ u : RamanujanSelberg.Pl K, FullAt ι r S' ρ u) :
-    ∀ᶠ w in cofinite, ∀ a, IsobaricHasSatakeParameter S w a ↔ IsobaricHasSatakeParameter S' w a := by
-  filter_upwards [agree ι F K h S0 ρ Sd S S' hr hp hF hM hB hK h1 hfull] with w hw a
-  obtain ⟨b, sb, sb', -⟩ := hw
-  exact ⟨fun ha => satake_parameter_unique₂ hB.2.1 ha sb ▸ sb', fun ha => satake_parameter_unique₂ h1.2 ha sb' ▸ sb⟩
-
-theorem same_base (ι : Ql p ≃+* ℂ) (F K : Fld) [NumberField F] [NumberField K] (h : F ≤ K) (S0 : Finset ℕ) (ρ : Rep p n)
-    (Sd : RamanujanSelberg.RealIsobaricSum F) (S S' : RamanujanSelberg.RealIsobaricSum K) (hr : IsRep F ρ) (hp : p ∈ S0)
-    (hF : ∀ Q : Ideal Zb, Q.IsMaximal → Off S0 Q → RegularReciprocity.St.UnrAt F Q ρ) (hM : MatchOff ι F S0 ρ Sd) (hB : IsBaseChangeOfSum h Sd S)
-    (hK : ∀ Q : Ideal Zb, Q.IsMaximal → (p : Zb) ∉ Q → RegularReciprocity.St.UnrAt K Q ρ) (h1 : IsOne S')
-    (hfull : ∀ a ε r, LocalCorrespondence.IsLocalLanglandsData a ε r → ∀ u : RamanujanSelberg.Pl K, FullAt ι r S' ρ u) :
-    ∃ x x', Shift S x ∧ Shift S' x' ∧ (∀ j, Sph (S.f j).φ) ∧ (∀ j, Sph (S'.f j).φ) ∧
-      ∀ᶠ w in cofinite, ∀ a, IsobaricHasSatakeParameter S w a ↔ IsobaricHasSatakeParameter S' w a := by
-  obtain ⟨x, hx⟩ := hM.1
-  have x' : ∃ x', Shift S' x' :=
-    ⟨S'.x (Fin.cast h1.1.symm 0), fun i => congrArg S'.x (Fin.ext (by have := i.2; simp [h1.1] at this ⊢; omega))⟩
-  exact ⟨x, x'.choose, hB.1 x hx, x'.choose_spec, hB.2.1, h1.2, satake_parameter_eventually_iff ι F K h S0 ρ Sd S S' hr hp hF hM hB hK h1 hfull⟩
 
 end ThetaMeasures.Desc.One

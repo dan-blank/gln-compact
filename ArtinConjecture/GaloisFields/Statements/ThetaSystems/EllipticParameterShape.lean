@@ -15,5 +15,4 @@ def SphericalCuspFormTranslateClaim : Prop := SphericalCuspFormTranslate
 def TowerFunEqOfEllipticParameter : Prop := EllPar → IrreducibleTensorLFactor → SphericalCuspFormTranslate → IsArtinConductorExponent → FunEqOfLocalSpan
 def MWt : Prop := EllPar → IrreducibleTensorLFactor → SphericalCuspFormTranslate → IsArtinConductorExponent → JWt
 def MFamCount : Prop := EllPar → SphericalCuspFormTranslate → IsArtinConductorExponent → JFamCount
-def MShape : Prop := EllPar → SphericalCuspFormTranslate → JShape
 end ArtinGalois.BaseChangeLemmaOfInputs

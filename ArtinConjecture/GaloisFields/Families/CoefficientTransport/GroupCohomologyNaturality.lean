@@ -61,9 +61,6 @@ def cocyclePostcomp (n : ℕ) : LinearMap.ker ((inhomogeneousCochains A₁).sc n
     rw [h2, map_zero] at h1
     exact h1)
 
-lemma kmap_coe_eq_cmap (n : ℕ) (c : LinearMap.ker ((inhomogeneousCochains A₁).sc n).g.hom) :
-    (cocyclePostcomp τ f hρ n c).1 = cochainPostcomp τ f n c.1 := rfl
-
 def concreteCohomologyMap (n : ℕ) : ((inhomogeneousCochains A₁).sc n).moduleCatLeftHomologyData.H →ₛₗ[τ]
     ((inhomogeneousCochains A₂).sc n).moduleCatLeftHomologyData.H :=
   Submodule.mapQ _ _ (cocyclePostcomp τ f hρ n) (by

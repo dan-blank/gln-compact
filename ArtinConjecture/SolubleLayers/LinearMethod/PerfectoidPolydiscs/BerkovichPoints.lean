@@ -42,20 +42,6 @@ theorem Pt.exists_lift {Ω : Geo p} (φ : R →ₐ[ℂ_[p]] Ω) (y : Pt p S) (h 
   obtain ⟨F, j, i, hj, hi, e⟩ := BerkovichPoints.amalgamate (y.ev.comp f) φ (by rw [← comap_of, of_ev, h])
   exact ⟨F, i, j.comp y.ev, hi, by ext; simp [hj], AlgHom.ext e⟩
 
-theorem Pt.exists_le (μ : RingSeminorm R) (na : IsNonarchimedean μ) (const : ∀ c, μ (algebraMap ℂ_[p] R c) = ‖c‖) (g : R) :
-    ∃ x : Pt p R, (∀ a, x a ≤ μ a) ∧ x g = smoothingFun μ g := by
-  have one : μ 1 = 1 := by simpa using const 1
-  have ex {g} := BerkovichPoints.exists_max (μ := smoothingSeminorm μ one.le na) (g := g) (fun c => (smoothingFun_le_self μ _).trans (const c).le)
-    (isNonarchimedean_smoothingFun μ one.le na) (isPowMul_smoothingFun μ one.le)
-  suffices ∃ x : Pt p R, (∀ a, x a ≤ smoothingFun μ a) ∧ x g = smoothingFun μ g from
-    this.imp fun x h => ⟨fun a => (h.1 a).trans (smoothingFun_le_self μ a), h.2⟩
-  refine (lt_or_ge 0 (smoothingFun μ g)).elim ex fun z => (@ex 1 ?_).imp fun x h => ⟨h.1, (h.1 g).antisymm (z.trans (x.nonneg g))⟩
-  exact one_pos.trans_eq ((smoothingFun_apply_of_map_mul_eq_mul μ one.le (by simp [one])).trans one).symm
-
-theorem Pt.exists_near_one (μ : RingSeminorm R) (na : IsNonarchimedean μ) (const : ∀ c, μ (algebraMap ℂ_[p] R c) ≤ ‖c‖) {I : Ideal R}
-    (h : ∀ x : Pt p R, (∀ a, x a ≤ μ a) → ∃ a ∈ I, x a ≠ 0) : ∃ a ∈ I, μ (1 - a) < 1 := by
-  contrapose! h; exact BerkovichPoints.exists_zero const na h
-
 theorem Pt.ax (y : Pt p S) {s : S} {ε : ℝ} (hε : 0 < ε)
     (h : ∀ (Ω : Geo p) (ψ ψ' : S →ₐ[ℂ_[p]] Ω), .of ψ = y → .of ψ' = y → ψ.comp f = ψ'.comp f → ‖ψ s - ψ' s‖ ≤ ε) :
     ∃ a b, y (f b * s - f a) < p ^ 3 * ε * y (f b) := by

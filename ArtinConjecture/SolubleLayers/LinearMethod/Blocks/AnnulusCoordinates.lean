@@ -260,9 +260,6 @@ theorem norm_eq_max (x : Ann p R J) :
   simp only [max_le_iff, norm_le_iff, coef_res, gw_pure_eq_rpow]
   simp only [gw, mul_max_of_nonneg _ _ (norm_nonneg _), max_le_iff, forall_and]
 
-theorem norm_le_of_circles {x : Ann p R J} (h : ∀ s (hs : s ∈ J), ‖res (pure_le hs) x‖ ≤ M) : ‖x‖ ≤ M :=
-  (norm_eq_max x).trans_le (max_le (h J.fst ⟨le_rfl, J.2⟩) (h J.snd ⟨J.2, le_rfl⟩))
-
 theorem norm_teichmuller_mul {s : ℝ} (y : Cfl p) (x : Ann p R (.pure s)) : ‖tch R _ y * x‖ = ‖y‖ ^ (p : ℝ) ^ s * ‖x‖ := by
   have k (y : Cfl p) (x : Ann p R (.pure s)) : ‖tch R _ y * x‖ ≤ ‖y‖ ^ (p : ℝ) ^ s * ‖x‖ :=
     norm_mul_le_of_le ((norm_teichmuller_le_gw y).trans_eq (gw_pure_eq_rpow s y)) le_rfl

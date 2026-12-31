@@ -44,9 +44,6 @@ theorem cU_cU_eq_self (hC : ConjStd) (y : (RamanujanSelberg.Ad k)ˣ) : cU g (cU 
 theorem conj_of_mul (z : (RamanujanSelberg.Ad k)ˣ) (h : z * cU g z = 1) : z.val * g.c z.val = 1 := by
   rw [← val_conjUnit, ← Units.val_mul, h, Units.val_one]
 
-theorem mul_of_conj (z : (RamanujanSelberg.Ad k)ˣ) (h : z.val * g.c z.val = 1) : z * cU g z = 1 :=
-  Units.ext (by rw [Units.val_mul, val_conjUnit, h, Units.val_one])
-
 def localIdeleDivConj (w : RamanujanSelberg.Pl k) (a : (w.adicCompletion k)ˣ) : (RamanujanSelberg.Ad k)ˣ := locU w a * (cU g (locU w a))⁻¹
 
 theorem normOneIdele_mul_conj (hC : ConjStd) (w : RamanujanSelberg.Pl k) (a : (w.adicCompletion k)ˣ) : localIdeleDivConj g w a * cU g (localIdeleDivConj g w a) = 1 := by

@@ -55,14 +55,4 @@ theorem wBlow_of (hC : WClosedHead O D k) (hS : WDomSplitHead O D k) (hF : WDomF
       refine sat_cancel (centre'_prime ht') (fun h => hu ?_) le
       rw [← te, ← comap_centre'_flag (k + 1 + b)]; exact h
 
-theorem wBlow_split_of (hC : WClosedHead O D k) (hS : WDomSplitHead O D k) :
-    ∀ (𝔶 : Ideal (𝒰 O D.K (k + k + 1))) (S : D.K.Lev), IsUnobstructed₃ 𝔶 S → ∀ b : ℕ, b + 2 * D.b ≤ k →
-      (sat (J₂ O k S b) (centre' O k 𝔶 S b)).comap (splitHom O k) = (split D b k).locus 𝔶 S ∧
-      (sat (J₂ O k S (k + 1 + b)) (centre' O k 𝔶 S (k + 1 + b))).comap (splitHom O k) =
-        (split D (k + 1 + b) k).locus 𝔶 S := by
-  intro 𝔶 S U b hb
-  obtain ⟨c₁, c₂, -⟩ := hC S b hb
-  exact ⟨split_clause U (Or.inl hb) c₁ (hS 𝔶 S U b hb).1,
-    split_clause U (Or.inr (by omega)) c₂ (hS 𝔶 S U b hb).2⟩
-
 end ArtinAllFieldsProofs.TwoFlagLocus.B

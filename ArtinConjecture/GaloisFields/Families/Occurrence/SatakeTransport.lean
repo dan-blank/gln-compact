@@ -1,4 +1,5 @@
-import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.Occurrence
+import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.OccurrenceAndCuspidalPoints
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.WeightComparison
 import ArtinConjecture.GaloisFields.Families.FibreComparison.RankEquality
 import ArtinConjecture.GaloisFields.Families.OccurringSystems.ParameterUniqueness
 import ArtinConjecture.GaloisFields.Families.Counting.OperatorsCount

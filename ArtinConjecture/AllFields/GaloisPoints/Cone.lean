@@ -2,8 +2,6 @@ import ArtinConjecture.AllFields.GaloisPoints.ConeArrows
 import ArtinConjecture.AllFields.GaloisPoints.ConeDefs
 import ArtinConjecture.AllFields.GaloisPoints.ArrowsWithCharts
 import ArtinConjecture.AllFieldsProofs.GaloisPoints.SelmerRankBound.ColumnSplitting
-import ArtinConjecture.AllFieldsProofs.GaloisPoints.SelmerRankBound.PrincipalUnitOrder
-import ArtinConjecture.AllFieldsProofs.GaloisPoints.SelmerRankBound.SelmerFlag
 noncomputable section
 namespace ArtinAllFields.Gal
 open ArtinSoluble ArtinSoluble.CA IsLocalRing Module
@@ -16,10 +14,6 @@ theorem GPt.trunc_map (P : GPt F (n + 1) R) (f : R →+* R') : (P.map f).trunc b
 section
 variable (h0 : P.t (.last n) = 0)
 include h0
-theorem IsFlagged.trunc (h : IsFlagged S A P) : IsFlagged S A (P.trunc b) ∧ ∀ v i g, (P.trunc b).δ v i g = P.δ v i.castSucc g :=
-  ArtinAllFieldsProofs.YCone.isFlagged_trunc h0 h
-theorem IsPt.trunc (h : IsPt b S A P) : IsPt b S A (P.trunc b) :=
-  ArtinAllFieldsProofs.YCone.pt_trunc h0 h
 theorem IsLocPt.trunc [IsCNL R] (h : IsLocPt b S P) : IsLocPt b S (P.trunc b) :=
   ArtinAllFieldsProofs.YCone.locPt_trunc h0 h
 theorem IsFlagged.exists_last (h : IsFlagged S A P) : ∃ χ : F.G →* Rˣ, ∀ g, χ g = P.χ (.last _) g ∧ ∀ v, P.δ v (.last _) g = χ g :=
@@ -37,11 +31,4 @@ theorem IsLocPt.col_split {P : GPt F (n + 1) A} (h : IsLocPt b S P) (f : A →+*
 
 variable {z : Point (Y (n + 1) b S)} {M : MatRep F.G (Fin (n + 1)) z.k} (hM : ⇑M = z.pt.quot)
 include hM
-theorem plain_quot (hp : (p : Y (n + 1) b S) ∈ z.ker) (ht : ∀ j, z.pt.t j = 0 ↔ j = .last n) (hs : z.pt.Spans) {v} (hv : Wild v)
-    (hi : z.pt.Indep v) : Plain M :=
-  ArtinAllFieldsProofs.YCone.plain hM hp ht hs hv hi
-theorem selmerCorank_quot_le (h0 : I0 _ b S ≤ z.ker) (hS : S.IsDeep) (hd : ∀ w ∈ S.primes, Deep w → (M (frob w) - 1).det ≠ 0) :
-    selmerCorank (Y (n + 1) b S) S M ≤ ∑ i : Fin (n + 1), z.corank i.castSucc (.last _) :=
-  ArtinAllFieldsProofs.YCone.quot_le hM h0 hS hd
-
 end ArtinAllFields.Gal

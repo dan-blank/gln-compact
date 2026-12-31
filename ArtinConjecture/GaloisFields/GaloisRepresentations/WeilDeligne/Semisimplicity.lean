@@ -4,81 +4,6 @@ open scoped Classical Pointwise Matrix
 noncomputable section
 namespace ArtinGaloisProofs.InertiaFiniteSemisimple
 
-theorem conj_finite {G V : Type} [Group G] [AddCommGroup V] [Module ℂ V] (f : G →* Multiplicative ℤ)
-    (σ : G →* Module.End ℂ V) (hI : (σ '' (f.ker : Set G)).Finite) (hs : ∀ g, (σ g).IsSemisimple)
-    (S : Submodule ℂ V) (hS : ∀ g y, y ∈ S → σ g y ∈ S) :
-    ∃ p : Module.End ℂ V, LinearMap.IsProj S p ∧ (Set.range fun g => σ g * p * σ g⁻¹).Finite := by
-  obtain ⟨⟨_, Φ, rfl⟩, hgen⟩ := IsCyclic.exists_generator (α := f.range)
-  have dec : ∀ g, ∃ k : ℤ, (Φ ^ k)⁻¹ * g ∈ f.ker := by
-    intro g
-    obtain ⟨k, hk⟩ := Subgroup.mem_zpowers_iff.1 (hgen ⟨f g, g, rfl⟩)
-    refine ⟨k, ?_⟩
-    have hk' := congrArg Subtype.val hk
-    simp only [SubgroupClass.coe_zpow] at hk'
-    simp [MonoidHom.mem_ker, map_mul, map_inv, map_zpow, hk']
-  have cinj : ∀ g (a b : Module.End ℂ V), σ g * a * σ g⁻¹ = σ g * b * σ g⁻¹ → a = b := by
-    intro g a b h
-    have := congrArg (fun c => σ g⁻¹ * c * σ g) h
-    simpa [← mul_assoc, ← map_mul, mul_assoc _ (σ g⁻¹) (σ g)] using this
-  let T := σ '' (f.ker : Set G)
-  have : Finite T := hI.to_subtype
-  have hmem : ∀ (a : ℕ) (t : T), σ (Φ ^ a) * (t : Module.End ℂ V) * σ (Φ ^ a)⁻¹ ∈ T := by
-    rintro a ⟨_, i, hi, rfl⟩
-    exact ⟨Φ ^ a * i * (Φ ^ a)⁻¹, f.normal_ker.conj_mem i hi _, by simp⟩
-  obtain ⟨a, b, hab, he⟩ :=
-    Finite.exists_ne_map_eq_of_infinite (fun a : ℕ => fun t : T => (⟨_, hmem a t⟩ : T))
-  obtain ⟨m, hm, hT⟩ : ∃ m : ℕ, 0 < m ∧ ∀ t ∈ T, Commute (σ (Φ ^ m)) t := by
-    have key : ∀ a b : ℕ, a < b → (∀ t : T, σ (Φ ^ a) * (t : Module.End ℂ V) * σ (Φ ^ a)⁻¹ =
-        σ (Φ ^ b) * (t : Module.End ℂ V) * σ (Φ ^ b)⁻¹) → ∃ m : ℕ, 0 < m ∧ ∀ t ∈ T, Commute (σ (Φ ^ m)) t := by
-      intro a b hlt h
-      refine ⟨b - a, by omega, fun t ht => ?_⟩
-      have hb : Φ ^ b = Φ ^ a * Φ ^ (b - a) := by rw [← pow_add, Nat.add_sub_cancel' hlt.le]
-      have h1 : t = σ (Φ ^ (b - a)) * t * σ (Φ ^ (b - a))⁻¹ := cinj (Φ ^ a) _ _ (by
-        rw [h ⟨t, ht⟩, hb, mul_inv_rev, map_mul, map_mul]; simp only [mul_assoc])
-      show _ * _ = _ * _
-      conv_rhs => rw [h1, mul_assoc, ← map_mul, inv_mul_cancel, map_one, mul_one]
-    rcases hab.lt_or_gt with h | h
-    · exact key a b h fun t => congrArg Subtype.val (congrFun he t)
-    · exact key b a h fun t => (congrArg Subtype.val (congrFun he t)).symm
-  obtain ⟨U, hU, hSU⟩ := Module.End.isSemisimple_iff.1 (hs (Φ ^ m)) S
-    (fun y hy => hS _ y hy)
-  let p : Module.End ℂ V := S.projection U hSU
-  have hp : Commute (σ (Φ ^ m)) p := by
-    apply LinearMap.ext
-    intro y
-    obtain ⟨s, hs', u, hu, rfl⟩ := Submodule.mem_sup.1 (show y ∈ S ⊔ U by simp [hSU.sup_eq_top])
-    simp only [Module.End.mul_apply, map_add, p]
-    rw [Submodule.projection_apply_of_mem_left hSU hs', Submodule.projection_apply_of_mem_right hSU hu,
-      Submodule.projection_apply_of_mem_left hSU (hS _ s hs'),
-      Submodule.projection_apply_of_mem_right hSU (hU hu), map_zero]
-  refine ⟨p, ⟨fun y => Submodule.projection_apply_mem hSU y,
-    fun y hy => Submodule.projection_apply_of_mem_left hSU hy⟩, ?_⟩
-  refine (((Set.finite_Iio m).prod (hI.prod hI)).image
-    (fun z => σ (Φ ^ z.1) * (z.2.1 * p * z.2.2) * σ (Φ ^ z.1)⁻¹)).subset ?_
-  rintro _ ⟨g, rfl⟩
-  obtain ⟨k, hk⟩ := dec g
-  obtain ⟨r, hr⟩ : ∃ r : ℕ, k % (m : ℤ) = r := ⟨(k % m).toNat, (Int.toNat_of_nonneg (Int.emod_nonneg _ (by omega))).symm⟩
-  set i := (Φ ^ k)⁻¹ * g with hi
-  refine ⟨(r, σ i, σ i⁻¹), ⟨?_, ⟨i, hk, rfl⟩, ⟨i⁻¹, inv_mem hk, rfl⟩⟩, ?_⟩
-  · have := Int.emod_lt_of_pos k (show (0 : ℤ) < m by omega)
-    simp only [Set.mem_Iio]; omega
-  have hg : g = Φ ^ r * (Φ ^ m) ^ (k / m) * i := by
-    rw [hi, ← zpow_natCast Φ r, ← zpow_natCast Φ m, ← zpow_mul, ← zpow_add, ← hr, Int.emod_add_mul_ediv,
-      mul_inv_cancel_left]
-  set M := (Φ ^ m) ^ (k / m) with hM
-  have hc : ∀ X, Commute (σ (Φ ^ m)) X → Commute X (σ M) := by
-    intro X hX
-    have := Commute.units_zpow_right (u := σ.toHomUnits (Φ ^ m)) (a := X) (by simpa using hX.symm) (k / m)
-    rw [← map_zpow] at this
-    rw [hM]
-    exact this
-  have hX : Commute (σ i * p * σ i⁻¹) (σ M) :=
-    ((hc _ (hT _ ⟨i, hk, rfl⟩)).mul_left (hc _ hp)).mul_left (hc _ (hT _ ⟨i⁻¹, inv_mem hk, rfl⟩))
-  show σ (Φ ^ r) * (σ i * p * σ i⁻¹) * σ (Φ ^ r)⁻¹ = σ g * p * σ g⁻¹
-  have h2 : σ g * p * σ g⁻¹ = σ (Φ ^ r) * (σ M * (σ i * p * σ i⁻¹) * σ M⁻¹) * σ (Φ ^ r)⁻¹ := by
-    rw [hg]; simp only [mul_inv_rev, map_mul, mul_assoc]
-  rw [h2, ← hX.eq, mul_assoc _ (σ M) (σ M⁻¹), ← map_mul, mul_inv_cancel, map_one, mul_one]
-
 theorem compl_of_finite {G V : Type} [Group G] [AddCommGroup V] [Module ℂ V]
     (σ : G →* Module.End ℂ V) (S : Submodule ℂ V) (hS : ∀ g y, y ∈ S → σ g y ∈ S)
     (p : Module.End ℂ V) (hp : LinearMap.IsProj S p) (hf : (Set.range fun g => σ g * p * σ g⁻¹).Finite) :
@@ -149,17 +74,3 @@ theorem inertia_finite {x : LocalCorrespondence.LF} {n : ℕ} (V : LocalCorrespo
   exact ⟨R ⟨w, hw⟩, hfac.extend_apply _ ⟨w, hw⟩⟩
 
 end ArtinGaloisProofs.InertiaFiniteSemisimple
-
-theorem ArtinGalois.ParahoricJacquetModule.weilRepCompletelyReducible_holds : ArtinGalois.ParahoricJacquetModule.WeilRepCompletelyReducible := by
-  intro x n V S hS
-  let e : Matrix (Fin n) (Fin n) ℂ ≃ₐ[ℂ] Module.End ℂ (Fin n → ℂ) := Matrix.toLinAlgEquiv'
-  let σ : x.W →* Module.End ℂ (Fin n → ℂ) := e.toAlgHom.toRingHom.toMonoidHom.comp V.ρ
-  have hσ : ∀ w y, σ w y = V.ρ w *ᵥ y := fun _ _ => rfl
-  have hS' : ∀ w y, y ∈ S → σ w y ∈ S := hS
-  have hI := ArtinGaloisProofs.InertiaFiniteSemisimple.inertia_finite V
-  obtain ⟨p, hp, hf⟩ := ArtinGaloisProofs.InertiaFiniteSemisimple.conj_finite _ σ
-    (by
-      refine (hI.image e).subset ?_
-      rintro _ ⟨w, hw, rfl⟩
-      exact ⟨V.ρ w, ⟨w, hw, rfl⟩, rfl⟩) (fun w => V.ss w) S hS'
-  exact ArtinGaloisProofs.InertiaFiniteSemisimple.compl_of_finite σ S hS' p hp hf

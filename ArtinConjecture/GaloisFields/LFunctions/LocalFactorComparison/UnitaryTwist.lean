@@ -7,8 +7,6 @@ open LocalCorrespondence (lf WD)
 
 def circ (z : ℂ) (hz : ‖z‖ = 1) : Circle := ⟨z, by simp [Submonoid.unitSphere, hz]⟩
 
-lemma circ_coe (z : ℂ) (hz : ‖z‖ = 1) : ((circ z hz : Circle) : ℂ) = z := rfl
-
 variable {x : LocalCorrespondence.LF}
 
 lemma unit_norm_ne (y : x.Kˣ) : ‖(y : x.K)‖ ≠ 0 := norm_ne_zero_iff.2 y.ne_zero

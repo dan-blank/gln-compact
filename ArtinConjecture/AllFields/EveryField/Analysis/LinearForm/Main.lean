@@ -34,27 +34,6 @@ theorem isOver_of_mul (hn : n ≠ 0) (h : (n * θ).IsOver) : θ.IsOver := by
     simp only [map_natCast, smul_eq_mul]; rw [e, mul_comm])
   exact this ▸ hy default
 
-theorem Cont.of_mul {ω} {f : Chars G C → A} (hι : IsPoint ι) (hn : n ≠ 0) (h : Cont 𝔈 S s b ι l c ω (n * θ) f) : Cont 𝔈 S s b ι l c ω θ ((n : C)⁻¹ • f) := by
-  have e : (n : E.𝔸 Λ) * (l * θ) = l * (n * θ) := mul_left_comm ..
-  have hθ : (l * θ).IsOver := isOver_of_mul hn (e ▸ h.isOver)
-  let _ : NormedAlgebra ℚ_[p] C := NormedAlgebra.restrictScalars ℚ_[p] ℂ_[p] C
-  have : IsUltrametricDist C := IsUltrametricDist.isUltrametricDist_of_forall_norm_natCast_le_one fun k => by
-    rw [← map_natCast (algebraMap ℂ_[p] C), norm_algebraMap']
-    exact IsUltrametricDist.norm_natCast_le_one ℂ_[p] k
-  refine ⟨fun m hm U hU hA => ((Chars.Approx.const ((n : C)⁻¹)).smul hA (h.hol m hm U hU hA)), fun m hm r hr => ?_, hθ, ?_⟩
-  · obtain ⟨M, hM⟩ := h.bdd m hm r hr
-    refine ⟨‖(n : C)⁻¹‖ * M, fun χ hχ => ?_⟩
-    rw [Pi.smul_apply, norm_smul]
-    exact mul_le_mul_of_nonneg_left (hM χ hχ) (norm_nonneg _)
-  · have hnO : (algebraMap (Iwasawa Λ G) (E.𝔸 Λ) n).IsOver := Bdry.isOver_algebraMap _
-    have hv : ∀ᶠ χ in E.near C, E.val ι (l * (n * θ)) χ = (n : A) * E.val ι (l * θ) χ := by
-      filter_upwards [E.val_mul (C := C) hι hnO hθ, E.val_algebraMap (C := C) hι] with χ h1 h2
-      rw [← e, ← map_natCast (algebraMap (Iwasawa Λ G) (E.𝔸 Λ)), h1, h2, ← hι.evHom_apply, map_natCast]
-    have hC : CharZero C := charZero_of_injective_algebraMap (algebraMap ℂ_[p] C).injective
-    filter_upwards [h.value, (hv.prod_inr (Vec.far 𝔈 K)).filter_mono (inf_le_left.trans inf_le_left)] with y h1 h2
-    rw [Pi.smul_apply, h1, h2, inv_smul_eq_iff₀ (Nat.cast_ne_zero.2 hn), Algebra.smul_def, map_natCast]
-    ring
-
 variable (hρ : P.IsSub ρ)
 include hρ
 

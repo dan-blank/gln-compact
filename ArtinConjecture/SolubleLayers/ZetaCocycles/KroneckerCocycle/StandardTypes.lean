@@ -78,26 +78,4 @@ theorem isType_base (B : Base p) : IsType p B.E (B.type false) where
   mul g s (hs : s ∈ B.E) := by simp [Base.type, mul_mem_cancel_right hs]
   conj g := by simp [Base.type, conj_mul]
 
-theorem isType_flip {B : Base p} (F : Flip B) (τ) : IsType p F.k (F.type τ) where
-  cm := F.cm
-  unr := F.unr
-  mul g s (hs : s ∈ F.k) := by
-    simp [Flip.type, Flip.embeddingsOver₂, Base.type, ← mul_assoc, mul_mem_cancel_right hs, mul_mem_cancel_right (show s ∈ B.E from F.le_E hs)]
-  conj g := by
-    have c : Qb.conj⁻¹ = Qb.conj := inv_eq_of_mul_eq_one_left (AlgEquiv.ext fun x => Qb.toC.injective (by simp [Qb.toComplex_conj]))
-    have k : ∀ g, τ⁻¹ * g ∈ F.k → (τ⁻¹ ∈ B.E ↔ g ∈ B.E) := fun g h => (Subgroup.mul_mem_iff_of_index_two B.index).1 (F.le_E h)
-    have := k g; have := k (Qb.conj * g); have := conj_mul B g
-    simp [Flip.type, Flip.embeddingsOver₂, Base.type, mul_assoc]; grind
-
-theorem exists_flip {B : Base p} (j : PadicAlgCl p ≃+* ℂ) (e : ∀ a, B.ι (j a) = a) (F : Flip B) :
-    ∃ Ω h, Flip.IsStd { F with Ω := Ω, Ω_ne := h } := by
-  refine ⟨fun τ σ => periodOf B.ι F.k (F.type τ.out) σ.out, fun _ _ => (isType_flip F _).periodOf_ne B.odd j e _, fun τ σ _ => ?_⟩
-  obtain ⟨a, ha⟩ := QuotientGroup.mk_out_eq_mul F.k.toSubgroup τ
-  obtain ⟨b, hb⟩ := QuotientGroup.mk_out_eq_mul F.k.toSubgroup σ
-  change periodOf B.ι F.k (F.type _) _ = periodOf B.ι F.k (F.type τ) σ
-  have : K.embOf (IntermediateField.fixedField F.k.toSubgroup) (σ * b) = K.embOf _ σ :=
-    RingHom.ext fun x => congrArg (fun y => Qb.toC (σ y)) (x.2 b)
-  rw [ha, hb, show F.type (τ * a) = F.type τ by
-    simp [Flip.type, Flip.embeddingsOver₂, mul_assoc, mul_mem_cancel_left (show a.1⁻¹ ∈ F.k from inv_mem a.2)], periodOf, this, periodOf]
-
 end ArtinSoluble.Z.Std

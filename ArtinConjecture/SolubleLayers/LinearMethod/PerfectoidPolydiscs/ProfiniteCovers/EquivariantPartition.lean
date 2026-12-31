@@ -153,7 +153,6 @@ instance : MulSemiringAction (stab ρ y) y.H := .compHom (M := y.H →+* y.H) _
     map_one' := congrArg AlgHom.toRingHom (Pt.H_ext (j := .id _ _) (by simp) (by simp) (by simp))
     map_mul' σ τ := congrArg AlgHom.toRingHom (Pt.H_ext (j := (Pt.mapH (ρ σ) y σ.2).comp (Pt.mapH (ρ τ) y τ.2)) (by simp) (by simp) (by simp)) }
 
-theorem stab_smul (σ : stab ρ y) (z : y.H) : σ • z = Pt.mapH (ρ σ) y σ.2 z := rfl
 @[simp] theorem smul_ev (σ : stab ρ y) (a) : σ • y.ev a = y.ev (ρ σ a) := Pt.liftH_ev _ _ a
 instance : IsIsometricSMul (stab ρ y) y.H := ⟨fun _ => Pt.isometry_liftH _ _⟩
 

@@ -26,9 +26,6 @@ variable {a : LocalCorrespondence.ArtinMapFamily} {ε : LocalCorrespondence.Epsi
 variable {Φ₀ : Dat ℚ} {φ₀ : Fam ℚ} {Z0 : Set (RamanujanSelberg.Pl ℚ)}
 include H
 
-theorem tr_one {x : LocalCorrespondence.LF} {n : ℕ} (V : WD x n) : V.tr 1 = n := by
-  simp [WD.tr, map_one]
-
 theorem match_U (hR : ArtinGalois.FamilyRanksAndTraces.Ranks) (hZ : Z0.Finite)
     (mk : ∀ T : Set (RamanujanSelberg.Pl ℚ), T.Finite → ∃ G : AuxiliaryAbelianFieldData r Φ₀ φ₀ Z0, ∀ l ∈ T, G.sp l) :
     ∃ G : AuxiliaryAbelianFieldData r Φ₀ φ₀ Z0, ∀ p ∉ Z0, ∀ w,

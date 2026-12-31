@@ -1,4 +1,6 @@
-import ArtinConjecture.GaloisFields.TraceFormula.HybridData.SliceMeasureExistence
+import ArtinConjecture.GaloisFields.TraceFormula.HybridData.SobolevBound
+import ArtinConjecture.GaloisFields.TraceFormula.HybridData.SliceMassBound
+import ArtinConjecture.GaloisFields.Statements.Slices.SliceMeasureTransport
 set_option autoImplicit false
 set_option linter.unusedVariables false
 set_option maxHeartbeats 800000

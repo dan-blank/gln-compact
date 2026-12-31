@@ -6,6 +6,4 @@ def HolomorphicImpliesSmooth : Prop := ∀ (E : Type) [NormedAddCommGroup E] [No
   IsOpen s → DifferentiableOn ℂ f s → ContDiffOn ℂ ∞ f s
 def BeH : Prop := HolomorphicImpliesSmooth → BeM
 def LinearConeReplacementOfHolomorphic : Prop := HolomorphicImpliesSmooth → ArtinGalois.Z.LinearConeReplacementOfFormLemmas
-def OmegaIntegrableOfHolomorphic : Prop := HolomorphicImpliesSmooth → OmegaIntegrableSmooth
-def OmegaClosedOfHolomorphic : Prop := HolomorphicImpliesSmooth → OmegaClosed
 end ArtinGalois.QuotientStokesForms

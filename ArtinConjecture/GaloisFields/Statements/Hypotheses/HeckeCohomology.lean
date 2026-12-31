@@ -1,12 +1,11 @@
 import Mathlib
-import ArtinConjecture.GaloisFields.Statements.HidaComplexes.BorelSerreBoundary
 import ArtinConjecture.GaloisFields.Statements.Hypotheses.CyclicBaseChange
 set_option autoImplicit false
 open NumberField IsDedekindDomain Filter
 open scoped Classical
 noncomputable section
 namespace ArtinGalois.CohomologicalHeckeSystems
-open ArtinGalois.Fam ArtinGalois.BoundaryCompactSupportCohomology
+open ArtinGalois.Fam
 variable {B : Base} (D : Datum B) {M : Type} [AddCommGroup M] [Module ℂ M]
 def CohomologyEndomorphism₂ (U : Subgroup (FiniteAdelicGL₁₁ D)) (σ : Representation ℂ (GL (Fin D.N) D.K) M)
     (φ : Rep.of (DiagonalInvariantFunctionsRep D U σ) ⟶ Rep.of (DiagonalInvariantFunctionsRep D U σ)) (i : ℕ) : HcV D U σ i →ₗ[ℂ] HcV D U σ i :=
@@ -29,10 +28,8 @@ def GeneralisedHeckeEigenspace₂ (U : Subgroup (FiniteAdelicGL₁₁ D)) (σ : 
 end ArtinGalois.CohomologicalHeckeSystems
 
 namespace ArtinGalois.CohomologicalHeckeSystems
-open ArtinGalois.Fam ArtinGalois.BoundaryCompactSupportCohomology ArtinGalois.Aut
+open ArtinGalois.Fam ArtinGalois.Aut
 variable {B : Base} (D : Datum B)
-abbrev rK : ℕ := Fintype.card (InfinitePlace D.K)
-def hInf (i : ℕ) : ℕ := if D.β ≤ i ∧ i ≤ D.βs then Nat.choose (D.N * rK D - 1) (i - D.β) else 0
 def Fix {x : LocalCorrespondence.LF} {n : ℕ} (σ : LocalCorrespondence.Irr x n) (Uw : Subgroup (GL (Fin n) x.K)) : Submodule ℂ σ.V :=
   ⨅ g ∈ Uw, LinearMap.ker (σ.π g - 1)
 def DimFix (Uw : ∀ w : RamanujanSelberg.Pl D.K, Subgroup (GL (Fin D.N) (w.adicCompletion D.K))) (φ : RamanujanSelberg.G D.K D.N → ℂ) (d : ℕ) : Prop :=

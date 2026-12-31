@@ -23,11 +23,6 @@ theorem y_f (a : QL.InertMiddleCoordinates n r → Q.x.K) (b b' : QL.OffBlockInd
   simp only [QS.splitLocalYElement, Matrix.of_apply]
   split_ifs <;> first | rfl | exact hb _
 
-theorem splitLocalYElement_apply_congr (a a' : QL.InertMiddleCoordinates n r → Q.x.K) (b : QL.OffBlockIndex n r → Q.x.K) (i j : Fin n)
-    (ha : ∀ h, a ⟨(i, j), h⟩ = a' ⟨(i, j), h⟩) : Q.splitLocalYElement n r a b i j = Q.splitLocalYElement n r a' b i j := by
-  simp only [QS.splitLocalYElement, Matrix.of_apply]
-  split_ifs <;> first | rfl | exact ha _
-
 theorem y_diag (a : QL.InertMiddleCoordinates n r → Q.x.K) (b : QL.OffBlockIndex n r → Q.x.K) (i : Fin n) : Q.splitLocalYElement n r a b i i = 1 := by
   simp [QS.splitLocalYElement]
 

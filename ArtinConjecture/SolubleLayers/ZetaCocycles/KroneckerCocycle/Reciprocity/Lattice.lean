@@ -188,13 +188,6 @@ def lat : Submodule ℤ (J → ℂ) := ((rel s L).comap ((AddMonoidHom.inr _ _).
 
 theorem mem_lat : v ∈ lat L s ↔ Rel s L 0 (vs s v) := .rfl
 
-theorem Rel.mem_iff (r : Rel s L z (vs s v)) (h : IsPol L H) (m : ℕ) : m • z ∈ L ↔ m • v ∈ lat L s := by
-  rw [mem_lat, map_nsmul]
-  exact ⟨fun a => by simpa using (r.nsmul m).sub (rel_of_mem a), fun a => Rel.mem (s := s) (by simpa using (r.nsmul m).sub a) h⟩
-
-theorem Rel.tors_iff (r : Rel s L z (vs s v)) (h : IsPol L H) : z ∈ tors L ↔ v ∈ tors (lat L s) :=
-  exists_congr fun m => and_congr_right' (r.mem_iff h m)
-
 theorem isLat (s) (h : IsPol L H) : IsLat (lat L s) where
   discrete := by
     obtain ⟨_, -, h⟩ := exists_isVeryAmpleNormallyGenerated_nsmul h

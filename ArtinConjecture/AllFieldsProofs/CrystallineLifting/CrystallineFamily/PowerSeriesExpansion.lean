@@ -54,9 +54,6 @@ theorem X_mem_max (i : σ) : (X i : MvPowerSeries σ R) ∈ maximalIdeal _ := by
   intro hu
   simpa using hu.map constantCoeff
 
-theorem mem_max_ps {h : MvPowerSeries σ R} : h ∈ maximalIdeal _ ↔ constantCoeff h ∈ maximalIdeal R :=
-  ⟨fun hh hu => hh (MvPowerSeries.isUnit_iff_constantCoeff.2 hu), fun hh hu => hh (hu.map _)⟩
-
 theorem expands {t : σ → R} (ht : ∀ i, t i ∈ maximalIdeal R) : Expands t := fun h => by
   have := ArtinSoluble.CA.isAdicComplete_mvPowerSeries (R := R) σ
   obtain ⟨s, hs⟩ := ArtinSoluble.CA.exists_eval (R := R) (maximalIdeal _) (fun i => (X i + C (t i) : MvPowerSeries σ R))
@@ -129,14 +126,4 @@ theorem ps_height [IsDomain R] {K : Type} [CommRing K] (y : MvPowerSeries σ R �
   exact RingHom.mem_ker.2 this
 end
 
-section
-open ArtinAllFields.EF.EveryFieldAutomorphy
-variable {p : ℕ} [Fact p.Prime] (E : ArtinSoluble.L.PField p)
-
-set_option synthInstance.maxHeartbeats 400000 in
-theorem isIntegrallyClosed_ints : IsIntegrallyClosed (IntegerSubring₂ E) := by
-  have : ValuationRing (IntegerSubring₂ E) := ValuationRing.iff_dvd_total.2 ⟨fun a b => by
-    simp only [DomainFamilyAlgebra.dvd_iff]; exact le_total _ _⟩
-  infer_instance
-end
 end ArtinAllFieldsProofs.FiniteAlgebraDilation

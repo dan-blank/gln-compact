@@ -4,7 +4,6 @@ import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticSubquotient.TestVectorMo
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticSubquotient.RowSubmodules
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticSubquotient.HeckeAction
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticSubquotient.AdicCompleteness
-import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticSubquotient.FormExtension
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticSubquotient.Convolution
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticSubquotient.PadicIntegral
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticSubquotient.ContinuousForms
@@ -488,26 +487,5 @@ theorem test_meas {ℓ : E.𝔸 (Z2 p) →ₗ[Z2 p] Z2 p} (hℓ : IsCts ℓ) :
     abel
 
 end Par.IsSub
-
-theorem extend_form {V W : Type} [AddCommGroup V] [Module (NormalClosureIntegers K)[X] V] [AddCommGroup W] [Module (NormalClosureIntegers K)[X] W] [IsAddTorsionFree W]
-    [IsAdicComplete (Ideal.span {(p : (NormalClosureIntegers K)[X])}) W] {m : ℕ} (hV : ∀ v : V, (.X ^ (m + 1) : (NormalClosureIntegers K)[X]) • v = 0)
-    (flat : ∀ a : W, (.X ^ m : (NormalClosureIntegers K)[X]) • a = 0 ↔ ∃ b, a = (.X : (NormalClosureIntegers K)[X]) • b)
-    {M : Submodule (NormalClosureIntegers K)[X] V} (sat : ∀ v, p • v ∈ M → v ∈ M) (Z : M →ₗ[(NormalClosureIntegers K)[X]] W) : ∃ Z' : V →ₗ[(NormalClosureIntegers K)[X]] W, ∀ t : M, Z' t = Z t := by
-  let _ : Module (NormalClosureIntegers K) V := Module.compHom V (Polynomial.C : NormalClosureIntegers K →+* (NormalClosureIntegers K)[X])
-  let _ : Module (NormalClosureIntegers K) W := Module.compHom W (Polynomial.C : NormalClosureIntegers K →+* (NormalClosureIntegers K)[X])
-  have : IsScalarTower (NormalClosureIntegers K) (NormalClosureIntegers K)[X] V := IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-  have : IsScalarTower (NormalClosureIntegers K) (NormalClosureIntegers K)[X] W := IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-  have : IsAdicComplete (Ideal.span {Polynomial.C ((p : ℕ) : NormalClosureIntegers K)}) W := by
-    rw [map_natCast]; infer_instance
-  have := ArtinAllFieldsProofs.CompleteSubmoduleRetraction.SubExtForm.complete_restrict (W := W) ((p : ℕ) : NormalClosureIntegers K)
-  refine ArtinAllFieldsProofs.CompleteSubmoduleRetraction.SubExtForm.exists_extend ((p : ℕ) : NormalClosureIntegers K) (fun w h => ?_) hV flat (fun v h => ?_) Z
-  · rw [Nat.cast_smul_eq_nsmul] at h
-    exact (nsmul_eq_zero_iff_right (Fact.out : p.Prime).ne_zero).1 h
-  · rw [Nat.cast_smul_eq_nsmul] at h
-    exact sat v h
-
-theorem exists_retraction {Λ W : Type} [CommRing Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [IsAdicComplete (IsLocalRing.maximalIdeal Λ) Λ]
-    [AddCommGroup W] [Module Λ W] [Module.Flat Λ W] {w : W} (h : w ∉ IsLocalRing.maximalIdeal Λ • (⊤ : Submodule Λ W)) : ∃ r : W →ₗ[Λ] Λ, r w = 1 :=
-  flat_retraction h
 
 end ArtinAllFields.EF.An

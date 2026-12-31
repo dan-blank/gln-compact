@@ -58,12 +58,6 @@ theorem O_le (S : AddSubgroup B.F) (h : ∀ z, ∀ y ∈ AdjoinedIntegerSubring 
   · rintro _ _ - - ⟨z, y, m, rfl⟩ ⟨z', y', m', rfl⟩
     exact ⟨z * z', _, mul_mem m m', by simp only [map_mul]; ring⟩
 
-theorem closed_O (hs : ∀ c ∈ s, B.j.IsIntegralElem c) : IsClosed (B.O s : Set B.F) := by
-  obtain ⟨ι, _, e, o, -, sp⟩ := exists_lattice hs
-  refine (o.toF B).isClosed (emb_boundary_witt B) _ (fun x => Subring.subset_closure (.inl ⟨x, rfl⟩)) (O_le (comb B.wit _).range fun z y hy => ?_)
-  obtain ⟨w, rfl⟩ := sp y hy
-  exact ⟨z • fun i => WittVector.map B.jT (w i), by rw [comb_smul]; simp [comb, B.witt_map_eq_algebraMap]⟩
-
 theorem O_le_one (hs : ∀ c ∈ s, B.j.IsIntegralElem c) : ∀ x ∈ B.O s, ‖x‖ ≤ 1 := O_le (unitBall B.F).toAddSubgroup fun z y hy => by
   have := B.ultraC
   refine nmul (B.norm_witt_le_one z) ((norm_algebraMap' _ _).trans_le (not_lt.1 fun l => ?_))

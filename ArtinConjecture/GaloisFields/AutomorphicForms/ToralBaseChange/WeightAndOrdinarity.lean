@@ -23,11 +23,6 @@ theorem dual_symm {x : LF} {n : ℕ} {V V' : WD x n} (h : WD.IsDual V V') : WD.I
     rw [Matrix.transpose_mul, Matrix.transpose_mul, Matrix.transpose_transpose, ← mul_assoc] at this
     exact this
 
-theorem weilDeligneCharInv_im {x y : LF} {e : Ext x y} {U : WD x 1} {U' : WD y 1}
-    (h : ∀ g' g, e.Im g' g → U'.ρ g' 0 0 = U.ρ g 0 0) :
-    ∀ g' g, e.Im g' g → (weilDeligneCharInv U').ρ g' 0 0 = (weilDeligneCharInv U).ρ g 0 0 := fun g' g hg => by
-  rw [weilDeligneCharInv_apply, weilDeligneCharInv_apply, h g' g hg]
-
 theorem unr_im (hC : LocalCorrespondence.LLC) {x y : LF} (e : Ext x y) {U : WD x 1} {U' : WD y 1}
     (h : ∀ g' g, e.Im g' g → U'.ρ g' 0 0 = U.ρ g 0 0) (hU : U.Unr) : U'.Unr := by
   refine ⟨monodromy_eq_zero_of_dim_one U', ArtinGaloisProofs.DegreeOneTowerBaseChange.inv_top fun g' hg' => ?_⟩

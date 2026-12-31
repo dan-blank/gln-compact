@@ -77,5 +77,4 @@ def DescComp : Prop := ∀ [CanP], Up → AutomorphicInputs → CoefficientRingP
 
 
 def N_join : Prop := GermLift → LiesSub → SatPow → SimplePointUniqueComponent → SimplePointLimitEigensystem → GamTriv → DescComp → InductionStepImplication
-def PrimeDegreeStepOfParts : Prop := AxisWeightMapUnique → N_join
 end ArtinGalois.Fam.SubfieldDescentStep

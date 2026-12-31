@@ -277,11 +277,6 @@ theorem Round.exists_taylor (h : Round U) (hx : x ∈ U) (h0 : x ≠ 0) (hf : Un
   refine ((Nat.cast_injective (R := ℤ)).hasSum_iff fun m hm => ?_).1 ((ha x hx).congr_fun fun n => by simp [(Int.natCast_nonneg n).not_gt])
   simp [not_le.1 fun h => hm ⟨_, Int.toNat_of_nonneg h⟩]
 
-theorem neg_eq_zero (h0 : x ≠ 0) (ha : ∀ y : C, ‖y‖ = ‖x‖ → HasSum (fun m => a m * y ^ m) (f y))
-    (hf : UnifLim (pows C) {y | ‖y‖ = ‖x‖} f) : ∀ m < 0, a m = 0 := by
-  obtain ⟨b, b1, b2⟩ := (round (· = ‖x‖)).exists_taylor (x := x) rfl h0 hf
-  rwa [(round (· = ‖x‖)).rot.unique (fun m => ⟨x, rfl, zpow_ne_zero _ h0⟩) ha b2]
-
 theorem strassmann_disc (hf : UnifLim (pows C) {x | ‖x‖ ≤ 1} f) (h : {x | ‖x‖ ≤ 1 ∧ f x = 0}.Infinite) (hx : ‖x‖ ≤ 1) :
     f x = 0 := by
   obtain ⟨c, hc, h⟩ : ∃ c : C, ‖c‖ ≤ 1 ∧ {x | ‖x - c‖ = 1 ∧ f x = 0}.Infinite := by

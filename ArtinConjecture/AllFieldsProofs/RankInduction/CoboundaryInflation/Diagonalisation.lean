@@ -191,13 +191,6 @@ theorem adL_mem_hMod (x : (MatrixVectorAlgebra n k)ˣ) {q : MatrixVectorAlgebra 
   rw [e]
   exact ((hq.mul _).1.mul _).2.add (((Zr_commutator C _).mul _).2.smul _)
 
-theorem adL_adL_eq_adL_mul (x y : (MatrixVectorAlgebra n k)ˣ) (q : MatrixVectorAlgebra n k × k) :
-    adL (x : MatrixVectorAlgebra n k) (adL (y : MatrixVectorAlgebra n k) q) = adL (↑(x * y) : MatrixVectorAlgebra n k) q := by
-  simp only [adL, Ring.inverse_unit]
-  simp only [_root_.mul_inv_rev, Units.val_mul, mul_assoc]
-
-theorem adL_one (q : MatrixVectorAlgebra n k × k) : adL (1 : MatrixVectorAlgebra n k) q = q := by simp [adL]
-
 section rep
 variable {G : Type} [Group G] (X : G →* MatrixVectorAlgebra n k)
 

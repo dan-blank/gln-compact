@@ -1,4 +1,5 @@
-import ArtinConjecture.GaloisFields.Topology.InvariantFans.TriangulationFromFan
+import ArtinConjecture.GaloisFields.Topology.MiddleSpace.LocalSystemInvariantCycle
+import ArtinConjecture.GaloisFields.Topology.InvariantFans.Statements
 
 set_option autoImplicit false
 
@@ -17,9 +18,3 @@ def FanExP : Prop :=
     ∃ F : Set (List E), IsSimplicialFan Ω F ∧ Inv act F ∧ FanSubordinate F 𝒱
 
 end ArtinGalois.TFan
-
-namespace ArtinGalois.TSpace
-
-def ZFromFanP : Prop := ArtinGalois.TFan.FanExP → ArtinGalois.TFan.CommonRefine → ZTri2ExistsTC
-
-end ArtinGalois.TSpace

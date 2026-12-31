@@ -337,35 +337,6 @@ theorem factor (ι : AutomorphyLiftingStatement.Ql p ≃+* ℂ) {N d : ℕ} {ξ 
     simp [hu, map_zpow₀]
 end factor
 
-section tensor
-variable {J : Type} [Fintype J] [DecidableEq J] {d : J → ℕ} {R : Type} [CommRing R]
-
-theorem tensor_mulVec (A : ∀ j, Matrix (Fin (d j)) (Fin (d j)) R) (v : ∀ j, Fin (d j) → R) :
-    (Matrix.of fun (a b : ∀ j, Fin (d j)) => ∏ j, A j (a j) (b j)) *ᵥ (fun b => ∏ j, v j (b j)) =
-      fun a => ∏ j, (A j *ᵥ v j) (a j) := by
-  funext a
-  simp only [Matrix.mulVec, dotProduct, Matrix.of_apply]
-  rw [Fintype.prod_sum (fun j (c : Fin (d j)) => A j (a j) c * v j c)]
-  refine Finset.sum_congr rfl fun b _ => ?_
-  rw [Finset.prod_mul_distrib]
-
-theorem tensor_vecMul (A : ∀ j, Matrix (Fin (d j)) (Fin (d j)) R) (v : ∀ j, Fin (d j) → R) :
-    (fun (a : ∀ j, Fin (d j)) => ∏ j, v j (a j)) ᵥ* (Matrix.of fun (a b : ∀ j, Fin (d j)) => ∏ j, A j (a j) (b j)) =
-      fun b => ∏ j, (v j ᵥ* A j) (b j) := by
-  funext b
-  simp only [Matrix.vecMul, dotProduct, Matrix.of_apply]
-  rw [Fintype.prod_sum (fun j (c : Fin (d j)) => v j c * A j c (b j))]
-  refine Finset.sum_congr rfl fun a _ => ?_
-  rw [Finset.prod_mul_distrib]
-
-theorem tensor_dot (φ v : ∀ j, Fin (d j) → R) :
-    (fun (a : ∀ j, Fin (d j)) => ∏ j, φ j (a j)) ⬝ᵥ (fun (a : ∀ j, Fin (d j)) => ∏ j, v j (a j)) = ∏ j, φ j ⬝ᵥ v j := by
-  simp only [dotProduct]
-  rw [Fintype.prod_sum (fun j (c : Fin (d j)) => φ j c * v j c)]
-  refine Finset.sum_congr rfl fun a _ => ?_
-  rw [Finset.prod_mul_distrib]
-end tensor
-
 section conj
 variable {p : ℕ} [hp : Fact p.Prime]
 

@@ -123,33 +123,4 @@ theorem characterEvaluation_unique₂ (χ : Arith D) {n : ℕ} {g g' : LevelWeig
     rw [map_mul, map_mul, hg.2, hg'.2, ← RingHom.comp_apply g, characterExtension_unique χ hg.1 hg'.1, RingHom.comp_apply]
   | add x y hx hy => rw [map_add, map_add, hx, hy]
 
-set_option maxHeartbeats 800000 in
-set_option synthInstance.maxHeartbeats 200000 in
-theorem degree_le (χ : Arith D) (hμ : IsOfFinOrder χ.μ) {n r : ℕ} {g : LevelWeightDiamondAlgebra D c n →+* Ql B.p} (hg : EvS χ n g)
-    (M : Matrix (Fin r) (Fin r) (LevelWeightDiamondAlgebra D c n)) (x : Ql B.p) (hx : (M.map g).charpoly.eval x = 0) :
-    Module.finrank ℚ_[B.p] (IntermediateField.adjoin ℚ_[B.p] {x}) ≤ Module.finrank ℚ_[B.p] (characterValueField₂ c χ) * r := by
-  set E := characterValueField₂ c χ with hE
-  have := finiteDimensional_characterValueField c χ hμ
-  let M' : Matrix (Fin r) (Fin r) E := fun a b => ⟨g (M a b), evaluation_mem_characterValueField χ hμ hg _⟩
-  have hM : M.map g = M'.map (algebraMap E (Ql B.p)) := rfl
-  have hr : Polynomial.aeval x M'.charpoly = 0 := by
-    rw [hM, Matrix.charpoly_map, Polynomial.eval_map] at hx
-    rw [Polynomial.aeval_def]; exact hx
-  have hi : IsIntegral E x := ⟨M'.charpoly, M'.charpoly_monic, hr⟩
-  have : FiniteDimensional E (IntermediateField.adjoin E {x}) := IntermediateField.adjoin.finiteDimensional hi
-  have hd : Module.finrank E (IntermediateField.adjoin E {x}) ≤ r := by
-    rw [IntermediateField.adjoin.finrank hi]
-    refine le_trans (Polynomial.natDegree_le_of_dvd (minpoly.dvd E x hr) M'.charpoly_monic.ne_zero) ?_
-    simp
-  let X := (IntermediateField.adjoin E ({x} : Set (Ql B.p))).restrictScalars ℚ_[B.p]
-  have hle : IntermediateField.adjoin ℚ_[B.p] {x} ≤ X :=
-    IntermediateField.adjoin_le_iff.2 fun y hy => IntermediateField.subset_adjoin E {x} hy
-  have : FiniteDimensional ℚ_[B.p] (IntermediateField.adjoin E {x}) := FiniteDimensional.trans ℚ_[B.p] E _
-  have : FiniteDimensional ℚ_[B.p] X.toSubalgebra.toSubmodule := this
-  refine le_trans (Submodule.finrank_mono (s := (IntermediateField.adjoin ℚ_[B.p] {x}).toSubalgebra.toSubmodule)
-    (t := X.toSubalgebra.toSubmodule) hle) ?_
-  show Module.finrank ℚ_[B.p] (IntermediateField.adjoin E {x}) ≤ _
-  rw [← Module.finrank_mul_finrank ℚ_[B.p] E (IntermediateField.adjoin E {x})]
-  exact Nat.mul_le_mul_left _ hd
-
 end ArtinGaloisProofs.ComplexRankBound

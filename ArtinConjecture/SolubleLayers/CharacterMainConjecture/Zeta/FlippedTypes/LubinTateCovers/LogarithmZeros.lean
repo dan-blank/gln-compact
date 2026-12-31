@@ -15,14 +15,6 @@ theorem norm_teichmuller_frobenius_sub_le {s t : B.T} (hs : ‖s‖ ≤ 1) (ht :
   refine nle (le_max_of_le_right ?_) (le_max_left _ _)
   rw [norm_sub_rev, map_sub]; exact (B.teich n).sub' (le hs) (le ht)
 
-theorem teichmuller_frobenius_ext {s t : B.T} (hs : ‖s‖ ≤ 1) (ht : ‖t‖ ≤ 1) (h : ∀ l, B.tm n (frobeniusZPow p l s) = B.tm n (frobeniusZPow p l t)) : s = t := by
-  rw [← sub_eq_zero, ← map_eq_zero (B.tm n), ← norm_le_zero_iff]
-  refine ge_of_tendsto' ((tendsto_pow_atTop_nhds_zero_of_lt_one (by positivity) (inv_lt_one_of_one_lt₀ (pR (p := p)))).comp
-    (tendsto_pow_atTop_atTop_of_one_lt hp.1.one_lt)) fun k => ?_
-  have := pow_le_pow_left₀ (norm_nonneg _) (norm_teichmuller_frobenius_sub_le (n := n) hs ht (-k)) (p ^ k)
-  rw [← norm_pow, ← map_pow, frobenius_pow_prime_pow] at this
-  simpa [h] using this
-
 theorem Y_zero (h : Lo L n n y = 0) (e : ‖y‖ = ‖L.ξ‖) : ‖Y B f n (-1) (L.c y) ^ (p ^ f - 1) + p‖ < ‖(p : C)‖ := by
   have hq := four_le L
   have := Log_sub (n := n) (e := (p : ℝ) ^ f + 1) (pow_pos pR0 f) ((L.norm_c _).trans (e.trans ϖ_ξ)).le {0, -1} fun i hi => by

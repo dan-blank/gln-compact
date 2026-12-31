@@ -1,5 +1,4 @@
 import ArtinConjecture.GaloisFields.Statements.MassFormula.MassChain
-import ArtinConjecture.GaloisFields.AutomorphicForms.SpectralIdentity.Orthogonality
 set_option autoImplicit false
 set_option linter.unusedVariables false
 open NumberField MeasureTheory

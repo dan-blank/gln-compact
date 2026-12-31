@@ -53,12 +53,7 @@ def ResBd : Prop := Ana → ForallTwistData fun k _ _ _ _ _ _ _ _ T gc => ∀ R 
         K₁ * (∏ b, (base T).cond (c'.2.1 b) * (1 + ‖s b‖)) ^ C₂ * (W0 T Tw n gc).T i ^ C₃ *
           (W0 T Tw n gc).X i ^ ((r' : ℝ) * (th R / 10 + th R / (100 * (R + 1))) - th R / 20)
 
-def XResBd : Prop := ContPsi → ResExp → ResBd
-def LowRankBoundOfMaximumPrinciple : Prop := TestPolynomialLengthBound → MeanTest2 → MultivariableMaximumPrinciple → ResBd → TestPolynomialLowRankTerms
-def ResidueExpansionOfMaximumPrinciple : Prop := ArtinGalois.BaseChangeLemmaOfInputs.MeanOne → ArtinGalois.SliceCentralCharacter.Coef → TestPolynomialLengthBound → MeanTest → MeanTest2 → ResExp → ContPsi → MultivariableMaximumPrinciple → TermEqMatchedResidues
 def TestMeansOfCoefficients : Prop := ArtinGalois.SliceCentralCharacter.Coef → MeanTest2 ∧ MeanTest
-def YZero2 : Prop := ArtinGalois.SliceCentralCharacter.Coef → TestPolynomialLengthBound → MeanTest → ResExp → ContPsi → TestPolynomialRankZeroTerm
-
 def XMeanTest2 : Prop := ArtinGalois.SliceCentralCharacter.Coef → MeanTest2
 def XContPsi : Prop := ContPsi
 def MaximumPrincipleInput : Prop := MultivariableMaximumPrinciple

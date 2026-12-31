@@ -10,14 +10,6 @@ theorem eval_hom {R X T : Type} [CommRing R] [CommRing X] [CommRing T] (sx : R �
     (x : X) : κ (P.eval₂ sx x) = P.eval₂ (κ.comp sx) (κ x) :=
   Polynomial.hom_eval₂ _ _ _ _
 
-theorem aeval_map_eq {R R' T : Type} [CommRing R] [CommRing R'] [CommRing T] [Algebra R' T] (φ : R →+* R') (P : R[X])
-    (y : T) : aeval y (P.map φ) = P.eval₂ ((algebraMap R' T).comp φ) y := by
-  rw [aeval_def, eval₂_map]
-
-theorem aeval_deriv_map_eq {R R' T : Type} [CommRing R] [CommRing R'] [CommRing T] [Algebra R' T] (φ : R →+* R')
-    (P : R[X]) (y : T) : aeval y (derivative (P.map φ)) = (derivative P).eval₂ ((algebraMap R' T).comp φ) y := by
-  rw [Polynomial.derivative_map, aeval_def, eval₂_map]
-
 theorem kap_eval {R R' X T : Type} [CommRing R] [CommRing R'] [CommRing X] [CommRing T] [Algebra R' T]
     (sx : R →+* X) (κ : X →+* T) (φ : R →+* R') (h : κ.comp sx = (algebraMap R' T).comp φ) (P : R[X]) (t : X) :
     aeval (κ t) (P.map φ) = κ (P.eval₂ sx t) := by

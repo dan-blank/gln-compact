@@ -1,4 +1,4 @@
-import ArtinConjecture.AllFieldsProofs.HeckeAlgebras.SchwartzHomology.AnnihilationLemmaStatements
+import ArtinConjecture.AllFieldsProofs.HeckeAlgebras.SchwartzHomology.AnnihilationStatement
 set_option autoImplicit false
 open scoped Pointwise TensorProduct Topology
 open Filter NumberField IsDedekindDomain
@@ -42,52 +42,6 @@ theorem exists_isDiagPowersAtP (p : ℕ) [Fact p.Prime] : ∃ t : ArithmeticGrou
     congr 1
     funext j
     simp [d, ev_componentAtP, h]
-
-def lowerUnitriangularSubgroup {F : Type} [Field F] (n : ℕ) : Subgroup (GL (Fin n) F) where
-  carrier := {g | g.val.BlockTriangular OrderDual.toDual ∧ ∀ j, g.val j j = 1}
-  one_mem' := ⟨Matrix.blockTriangular_one, fun j => by simp⟩
-  mul_mem' {a b} ha hb := ⟨by simpa using ha.1.mul hb.1, fun j => by
-    rw [Units.val_mul, Matrix.mul_apply, Finset.sum_eq_single j]
-    · simp [ha.2 j, hb.2 j]
-    · intro i _ hi
-      rcases lt_or_gt_of_ne hi with h | h
-      · simp [hb.1 (show OrderDual.toDual j < OrderDual.toDual i from h)]
-      · simp [ha.1 (show OrderDual.toDual i < OrderDual.toDual j from h)]
-    · simp⟩
-  inv_mem' {a} ha := by
-    have h1 : (↑a⁻¹ : Matrix (Fin n) (Fin n) F).BlockTriangular OrderDual.toDual := by
-      have : Invertible a.val := Units.invertible a
-      rw [Matrix.coe_units_inv]
-      exact Matrix.blockTriangular_inv_of_blockTriangular ha.1
-    refine ⟨h1, fun j => ?_⟩
-    have := congrFun (congrFun a.mul_inv j) j
-    rw [Matrix.mul_apply, Finset.sum_eq_single j] at this
-    · simpa [ha.2 j] using this
-    · intro i _ hi
-      rcases lt_or_gt_of_ne hi with h | h
-      · simp [h1 (show OrderDual.toDual j < OrderDual.toDual i from h)]
-      · simp [ha.1 (show OrderDual.toDual i < OrderDual.toDual j from h)]
-    · simp
-
-open Classical in
-theorem exists_lowerIwahori_subgroup (p b : ℕ) (Kt : ∀ w : AdelicSymplecticBasics.Pl E, Subgroup (GL (Fin N) (AdelicSymplecticBasics.Fv E w)))
-    (J : Subgroup (ArithmeticGroupCohomology.GLa E N)) (hJ : ∀ g, g ∈ J ↔ ArtinAllFieldsProofs.P3_11.GLIwahoriLevelData.IsInCongruenceLevel p b Kt g) :
-    ∃ Jm : Subgroup (ArithmeticGroupCohomology.GLa E N), ∀ g, g ∈ Jm ↔ ArtinAllFieldsProofs.P3_11.GLIwahoriLevelData.IsLowerUnipotentCongruence p b g := by
-  refine ⟨J ⊓ ⨅ w : AdelicSymplecticBasics.Pl E,
-    (if (p : 𝓞 E) ∈ w.asIdeal then lowerUnitriangularSubgroup N else ⊥).comap (ArithmeticGroupCohomology.localComponentGL w), fun g => ?_⟩
-  simp only [Subgroup.mem_inf, Subgroup.mem_iInf, Subgroup.mem_comap, hJ]
-  constructor
-  · rintro ⟨h1, h2⟩ w
-    have := h2 w
-    refine ⟨fun h => ?_, fun h => ?_⟩
-    · rw [if_pos h] at this
-      exact ⟨fun i j hij => this.1 hij, this.2, (h1 w).1 h⟩
-    · rwa [if_neg h, Subgroup.mem_bot] at this
-  · intro h0
-    refine ⟨fun w => ⟨fun h => ((h0 w).1 h).2.2, fun h => by rw [(h0 w).2 h]; exact one_mem _⟩, fun w => ?_⟩
-    split_ifs with h
-    · exact ⟨fun i j hij => ((h0 w).1 h).1 i j hij, ((h0 w).1 h).2.1⟩
-    · exact Subgroup.mem_bot.2 ((h0 w).2 h)
 
 open Classical in
 theorem tors_bound {O : Type} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] (a : O) (ha : ¬ IsUnit a)

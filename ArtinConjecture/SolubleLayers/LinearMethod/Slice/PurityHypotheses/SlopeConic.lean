@@ -8,8 +8,6 @@ variable {ι Q σ R A Ω k : Type} [Fintype ι] [DecidableEq ι] [Fintype Q] [De
 def line (a : Finset ι → R) (c : ι → R) : R[X] := ev (fun J => C (a J)) fun i => X * C (c i)
 lemma eval₂_line (φ : R →+* A) (u) (a : Finset ι → R) (c) : (line a c).eval₂ φ u = ev (fun J => φ (a J)) fun i => u * φ (c i) := by
   rw [← coe_eval₂RingHom, line, G.map_ev]; simp only [coe_eval₂RingHom, eval₂_mul, eval₂_X, eval₂_C]
-lemma eval_line (u) (a : Finset ι → R) (c) : (line a c).eval u = ev a fun i => u * c i := eval₂_line (.id R) u a c
-
 lemma ev_ite (a : Finset ι → R) (S : Finset ι) (u : R) : ev a (fun i => if i ∈ S then u else 0) = ∑ J ∈ S.powerset, a J * u ^ J.card := by
   rw [← Finset.univ_inter S.powerset, ← Finset.sum_ite_mem]; simp [ev, Finset.prod_ite_zero, Finset.subset_iff]
 

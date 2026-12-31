@@ -125,10 +125,6 @@ theorem pall_le_comap_sgn (z : 𝔠.zero = ∅) : conditionSolutionIdeal O 0 D.K
   sup_le (plainSolutionIdeal_sgn.trans (Ideal.comap_mono le_sup_left)) <| Ideal.map_le_iff_le_comap.1 <| le_sup_of_le_right <| by
     rw [Cond.map_ideal, loc_sgn]; exact sc_ideal z
 
-theorem block_map (f : B →+* B') (P : Loc D.K n B) : (P.block D b).map f = (P.map f).block D b := by
-  refine Blk.ext rfl rfl (funext₂ fun v g => ?_)
-  simp only [Blk.map, Loc.block]; split <;> simp only [Matrix.transpose_map, map_toMat, Summands₂.map_blockParameter] <;> rfl
-
 theorem onC_le_comap_sgn {V} (h : b + 2 * D.b ≤ n + n + 1) (o : b + 2 * D.b ≤ n ∨ n < b) : onC V S m _ b ≤ (onC V S m _ b).comap (sgn O D n) := by
   have e : (uP O D Empty _).toLoc.map (sgn O D n) = (sg (uP O D Empty _)).toLoc := loc_sgn
   have bl : (sgn O D n).comp (blockP O D _ b) = blockP O D _ b := (RealPair.block_comp h (fun a => Pl.uP_mem' (J := Empty) (.inl (.loc a))) e).trans (congrArg _ (sg_block_eq h o))

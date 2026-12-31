@@ -39,25 +39,6 @@ theorem haar_zero (h : IsSchwartz F) (r0 : 0 < r)
   obtain ⟨s, -, c⟩ := h.2.elim_nhds_subcover (closedBall · r) fun x _ => closedBall_mem_nhds x r0
   exact this s F fun u n => ⟨by simpa only [Set.mem_iUnion, exists_prop] using c (subset_tsupport _ n), fun _ _ => rfl⟩
 
-theorem norm_haar_inv (h : IsSchwartz F) {n : ℕ} (e : ∀ a, F a ≠ 0 → F a ^ p ^ n = 1) : ‖haar p K F⁻¹‖ = ‖haar p K F‖ := by
-  classical
-  have U : Unif p K := Classical.arbitrary _
-  obtain ⟨j, s, sep, q⟩ := ((tendsto_pow_atTop_nhdsWithin_zero_of_lt_one (norm_pos_iff.2 U.ne) U.lt).eventually h.exists_sum).exists
-  rw [← zpow_natCast] at sep q
-  have : F⁻¹ = ∑ b ∈ s, (F b)⁻¹ • Set.indicator {a | ‖a - b‖ ≤ ‖U.π‖ ^ (j : ℤ)} 1 := funext fun a => by
-    rw [Pi.inv_apply, congrFun q a]
-    simp only [Finset.sum_apply, Pi.smul_apply, Set.indicator_apply, Set.mem_setOf_eq, Pi.one_apply, smul_eq_mul, mul_boole, ← Finset.sum_filter]
-    obtain ⟨b, l⟩ := (Finset.card_le_one_iff_subset_singleton (s := s.filter (‖a - ·‖ ≤ ‖U.π‖ ^ (j : ℤ)))).1 <| Finset.card_le_one.2 fun b m c k => by
-      rw [Finset.mem_filter] at m k
-      exact sep.eq m.1 k.1 (sub_add_sub_cancel b a c ▸ (norm_add_le_max (b - a) (a - c)).trans (max_le (norm_sub_rev a b ▸ m.2) k.2)).not_gt
-    obtain e | e := Finset.subset_singleton_iff.1 l <;> rw [e] <;> simp
-  rw [this, congrArg (haar p K) q]
-  simp only [map_sum, map_smul, haar_ball, ← Finset.sum_smul, norm_smul]
-  have := GaussSum.norm_sum_inv (by rw [← map_natCast (algebraMap ℚ_[p] ℂ_[p]), norm_algebraMap']; exact Padic.norm_p_lt_one)
-    (fun b : s.filter (F · ≠ 0) => F b) fun b => e _ (Finset.mem_filter.1 b.2).2
-  rw [Finset.sum_coe_sort _ F, Finset.sum_coe_sort _ fun b => (F b)⁻¹, Finset.sum_filter_ne_zero, Finset.sum_filter_of_ne (by simp)] at this
-  rw [this]
-
 noncomputable def un (η : K →*₀ ℂ_[p]) (a : K) : ℂ_[p] := if ‖a‖ = 1 then η a else 0
 
 variable (z r ε κ η) in
@@ -124,26 +105,5 @@ theorem Has.invGamma (k1 : 1 < ‖κ‖) (U : Unif p K) : invGamma z U η = η �
     split_ifs <;> simp; field_simp
   simp only [Rec.invGamma, this]
   rw [finsum_eq_single _ (-j - 1).toNat fun _ _ => if_neg (by omega), if_pos (by omega), if_neg neg.ne']; simp
-
-theorem Has.norm (k0 : κ ≠ 0) {n : ℕ} (ord : ∀ a ≠ 0, η a ^ p ^ n = 1) (le : ‖(p : K) ^ n * κ‖ ≤ 1) :
-    ‖Rec.fourier z (un η) κ‖ ^ 2 = ‖κ‖ ^ Module.finrank ℚ_[p] K * rootDisc p K ^ 2 := by
-  have U : Unif p K := Classical.arbitrary _
-  obtain ⟨j, e⟩ := U.exists_zpow k0
-  obtain ⟨c, nc, inv⟩ := exists_fourier_fourier K z
-  let ψ : AddChar K ℂ_[p] := ⟨psi z, psi_eq_one (by simp), psi_add⟩
-  have iso := norm_haar_inv (F := fun x => un η x * psi z (-(x * κ))) ⟨h.isSchwartz_characterFunction.1.mul (lc_psi κ), h.isSchwartz_characterFunction.2.mul_right⟩ (n := n) fun a ne => by
-    obtain ⟨a1, a0⟩ := ite_ne_right_iff.1 (left_ne_zero_of_mul ne)
-    rw [mul_pow, un, if_pos a1, ord a (by simpa using a0), one_mul]
-    exact (ψ.map_nsmul_eq_pow _ _).symm.trans (psi_eq_one (by simpa [a1] using le))
-  have sw := h.isSchwartz_characterFunction.fourier (z := z)
-  have : Rec.fourier z (un η) κ * haar p K (fun x => un η x * psi z (-(x * κ)))⁻¹ =
-      ((p : ℂ_[p]) ^ U.f) ^ j * Rec.fourier z (Rec.fourier z (un η)) (-1) := by
-    refine ((haar p K).map_smul _ _).symm.trans ((congrArg _ (funext fun x => ?_)).trans
-      (IsSchwartz.haar_affine ⟨sw.1.mul (lc_psi (z := z) (-1)), sw.2.mul_right⟩ U e 0))
-    simp [h.fourier k0, show ∀ a : K, psi z (-a) = (psi z a)⁻¹ from ψ.map_neg_eq_inv]; ring_nf
-  rw [sq]; nth_rw 2 [Rec.fourier]
-  rw [← iso, ← norm_mul, this, inv _ h.isSchwartz_characterFunction, e, ← zpow_natCast (_ ^ j), zpow_comm, zpow_natCast, eq_inv_of_mul_eq_one_left U.norm_pow,
-    norm_mul, norm_zpow, norm_pow, ← map_natCast (algebraMap ℚ_[p] ℂ_[p]), norm_algebraMap']
-  simp [un, nc]
 
 end ArtinSoluble.C.Deep.GaussIntegralPhase₂

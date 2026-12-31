@@ -13,8 +13,6 @@ theorem HasHomologicalDimensionLE.of_injective {Γ Δ : Type} [Group Γ] [Group 
 theorem hDim_of_finiteIndex {Γ : Type} [Group Γ] [Countable Γ] (Δ : Subgroup Γ) [Δ.FiniteIndex] {b}
     (h : ∀ (A : Type) [AddCommGroup A] (ρ : Representation ℤ Δ A), Vanishes ρ b) : HasHomologicalDimensionLE Γ b := ArtinAllFieldsProofs.Dim.ofFiniteIndex_closed Γ Δ b h
 
-theorem hDim_rat (N r : ℕ) : ∃ b, ∀ n : ℕ, n ≠ 0 → n.primeFactors.card ≤ r → HasHomologicalDimensionLE (GL (Fin N) (Localization.Away (n : ℤ))) b := ArtinAllFieldsProofs.Dim.rat_closed N r
-
 theorem hDim_arith (N n r : ℕ) : ∃ b, ∀ (K : Type) [Field K] [NumberField K], Module.finrank ℚ K ≤ n →
     ∀ S : Finset (HeightOneSpectrum (𝓞 K)), S.card ≤ r → ∀ Γ : Subgroup (GL (Fin N) K),
       (∃ c : Kˣ, ∀ γ ∈ Γ, ∀ v ∉ S, ∀ i j, v.valuation K (c * γ.val i j) ≤ 1) → HasHomologicalDimensionLE Γ b := ArtinAllFieldsProofs.Dim.arith_closed N n r

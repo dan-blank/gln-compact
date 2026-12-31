@@ -130,5 +130,4 @@ def LevelZeroNaturalModelFinOrder : Prop := OpsIn2 → GalStabIn → IwasawaComp
               e i (cohomologyMapOfChainMap ((htZ (w, j)).map f0.range.subtype) i z) = twistedCohomologyEnd i (cochainMapOfHom D (o.T w j)) (e i z)
 
 def NaturalModelFinOrderOfMatching : Prop := LevelZeroModelMatchingFinOrder → LevelZeroNaturalModelFinOrder → NaturalFiniteModelFinOrder
-def NaturalFiniteModelOfCases : Prop := NaturalFiniteModelFinOrder → NaturalFiniteModelCaseRZero → NaturalFiniteModelLevelZero
 end ArtinGalois.Fam

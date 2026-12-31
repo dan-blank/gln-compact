@@ -119,5 +119,3 @@ theorem ArtinGalois.Fam.heckeLocalOfComparison_holds : ArtinGalois.Fam.HeckeLoca
   · exact hTl Rs h1 h2 (q.symm v)
   · rw [hd, q.finrank_eq]
   · rw [htr, LinearMap.trace_conj']
-
-theorem ArtinGalois.Fam.heckeLocalOfLocalLines_holds : ArtinGalois.Fam.HeckeLocalOfLocalLines := fun _ _ _ => ArtinGalois.Fam.heckeLocalOfComparison_holds

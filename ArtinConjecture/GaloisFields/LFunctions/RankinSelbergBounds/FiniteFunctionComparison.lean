@@ -9,8 +9,6 @@ def L1E : Prop := ForallTwistData fun _ _ _ _ _ _ _ _ _ T gc => ∀ R : ℕ, ∃
   (base T).rank π ≤ R → (base T).rank π' ≤ R → ∃ g, IsEntireRankinSelbergExtension (W0 T Tw n gc) π π' g ∧ ∃ a ε r η E, LocalCorrespondence.IsLocalLanglandsData a ε r ∧
     ArtinGalois.AutomorphicAnalyticInputs.IsRankinSelbergFamily r π.out.1 π'.out.1 η ∧ ArtinGalois.AutomorphicAnalyticInputs.IsFin η (fun s => (s - 1) ^ ArtinGalois.AutomorphicAnalyticInputs.δ π.out.1 π'.out.1) E ∧
     ∀ t : ℝ, K₁ * ((base T).cond π * (base T).cond π') ^ (-B) * ‖E (1 + t * I)‖ ≤ ‖g (t * I)‖
-def BrumleyBoundOfComparison : Prop := L1E → BrumleyBoundOfContinuation
-
 def A4q : Prop := ∀ (k k' L K : Fld) [NumberField k] [IsCMField k] [NumberField K] [NumberField L]
   (hS : Setting k k' L K) (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS), BaseField k → ∀ R : ℕ, ∀ e > (0 : ℝ),
   ∀ (Tw : Tower2 k) (n : ℕ) (gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants) (D : WeightMassData T Tw), ∃ K₀ : ℝ, ∀ π π' : (base T).Form,
@@ -43,9 +41,4 @@ def RankinSelbergPolynomialGrowth : Prop := ArtinGalois.Par.AllF fun F _ _ => �
   ∃ K₁ : ℝ, ∀ z : ℂ, -1 ≤ z.re → z.re ≤ 1 → ‖g z‖ ≤ K₁ * (2 + ‖z‖) ^ C
 def MajorantOfRankinSelberg : Prop := RankinSelbergPolynomialGrowth → MajorantBound
 def RankinSelbergGrowthOfInputs : Prop := ArtinGalois.AutomorphicAnalyticInputs.Tree → RankinSelbergPolynomialGrowth
-def ContinuationComparisonOfInputs : Prop := ArtinGalois.AutomorphicAnalyticInputs.Tree → ArtinGalois.AsaiFamilyMasses.L1D → L1E
-def LocalBridgeOfInputs : Prop := ArtinGalois.AutomorphicAnalyticInputs.Tree → ArtinGalois.AsaiFamilyMasses.L1D → A4q
-def RankinSelbergAssemblyBridge : Prop := RankStarCountOfInput → ContinuationOfExponentData → FirstEstimateOfBridge → SecondEstimateOfMajorant → MajorantOfRankinSelberg → FirstPartOfContinuation → SecondPartOfContinuation → BrumleyBoundOfComparison → A4q → RankinSelbergPolynomialGrowth → L1E → ArtinGalois.AsaiFamilyMasses.SatakeBoundAndDual → MSd →
-  SatakeExponentBelowHalf → ArtinGalois.AutomorphicAnalyticInputs.MuellerSpehBound → ArtinGalois.AutomorphicAnalyticInputs.Tree → ArtinGalois.AutomorphicAnalyticInputs.MuellerSpehFixedFormBound → ArtinGalois.AutomorphicAnalyticInputs.BrumleyThornerZaman → ArtinGalois.AutomorphicAnalyticInputs.HarcosThornerConvexityBound → ArtinGalois.AutomorphicAnalyticInputs.Br → ArtinGalois.AsaiFamilyMasses.L1D →
-  ArtinGalois.LocalGlobalCompatibilityInputs.One → ArtinGalois.LocalGlobalCompatibilityInputs.CompTw → ArtinGalois.AutomorphicAnalyticInputs.ConductorInfCharCompat → ArtinGalois.PW.A4true
 end ArtinGalois.PW

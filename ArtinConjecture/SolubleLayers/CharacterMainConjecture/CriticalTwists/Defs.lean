@@ -25,20 +25,11 @@ def HasVal (I : Set QPlace) (v : 𝕌 p) : Prop :=
 def Sums (a : MvPowerSeries σ (𝕌 p)) (ξ : P.Chars p σ) (v : 𝕌 p) : Prop :=
   P.Bdd a ∧ HasSum (fun m => a.coeff m * m.prod fun i k => emb (P.coord ξ i) ^ k) v
 
-def integersEmbedding : IntegersOfPadicAlgCl p →+* 𝕌 p := emb.comp (algebraMap _ _)
-
 variable (K T) in
 abbrev univ : MatRep K.toSubgroup Unit (Iwasawa ℤ_[p] (Cl K.toSubgroup T)) := .ofChar (universalChar ℤ_[p] K.toSubgroup T)
 
-variable (χ) in
-def IsTorus (γ : Coords K σ) (f : Iwasawa ℤ_[p] (Cl K.toSubgroup T) →ₐ[ℤ_[p]] MvPowerSeries σ (IntegersOfPadicAlgCl p)) : Prop :=
-  ∀ g m, ((f (univ K T g () ())).coeff m).1 = χ g * Z.binom γ m g
-
 variable (fr) in
 abbrev embOf (i : Fin fr.n) : GQ := toAbsoluteGalois p (B.dec 1 (fr.s i) * fr.base i)
-
-variable (K k) in
-def weightSum₃ (X : Set GQ) : ℤ := ∑ᶠ (σ : GQ ⧸ fixedGrp K) (_ : σ.out ∈ X), (2 * k σ.out - 1)
 
 scoped instance : CA.IsCNL ℤ_[p] := {}
 

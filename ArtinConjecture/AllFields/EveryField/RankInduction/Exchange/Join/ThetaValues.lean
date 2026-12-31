@@ -93,10 +93,6 @@ theorem w_mem : (uT _ _ n).w ∈ J := by
 theorem finite : ((Ideal.Quotient.mk J).comp 𝔣.ι).Finite := by
   obtain ⟨Y, q, l, rfl⟩ := h.ex
   exact h.line.finite h.deep q l
-theorem noeth (l : J ≤ 𝔮) : IsNoetherianRing (_ ⧸ 𝔮) := by
-  obtain ⟨Y, q, le, rfl⟩ := h.ex
-  have := h.line.noeth h.deep q le
-  exact isNoetherianRing_of_surjective _ _ _ (Ideal.Quotient.factor_surjective l)
 theorem defAt (reg : RegAt J 𝔮) (m : T ∈ 𝔣.polys Z) : ∃ a, ∃ b ∉ 𝔮, 𝔣.Th J T a b := by
   obtain ⟨Y, q, l, rfl⟩ := h.ex
   exact h.line.defAt h.deep q l h.letter reg m

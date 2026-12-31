@@ -45,14 +45,4 @@ end
 variable (B : Bases (OO W) A) (a n b : ℕ) {𝔜 : RankInduction₂.Chain (OO W) A} (h : B.Under 𝔜)
 include h
 
-theorem eventually_poor_parallel_locus : ∀ᶠ S in high A, IsFiniteHeckeLocus S ((B.P a n b S).comap ((uP (OO W) D Empty n).dat.hom (OO W))) := by
-  filter_upwards [nice_blk (𝔜.base a n) b, exists_lift (𝔜.base a n) (B.isBase a n) (fun _ => .inl) (h a n) b,
-    poor_of_generization_parallel_locus (𝔜.base a n) (B.isBase a n) (fun _ => .inl) (h a n) b] with S N ⟨𝔮, N', e⟩ po
-  exact po _ ((FiniteHeckeLoci.rel_le N'.prime (le_sup_left.trans (N.ge.trans N'.ge))).trans e.le) le_rfl
-
-theorem eventually_poor_hecke_blk_locus : ∀ᶠ S in high A, IsFiniteHeckeLocus S (RankInduction₂.hecke ((RankInduction₂.blk D b).locus (𝔜.pt a n) S)) := by
-  filter_upwards [nice_blk (𝔜.base a n) b, exists_lift (𝔜.base a n) (B.isBase a n) (fun _ => .inl) (h a n) b,
-    poor_of_generization_parallel_locus (𝔜.base a n) (B.isBase a n) (fun _ => .inl) (h a n) b] with S N ⟨𝔮, N', e⟩ po
-  exact po _ (FiniteHeckeLoci.rel_le N.prime (le_sup_left.trans N.ge)) ((Ideal.comap_mono N'.ge).trans e.le)
-
 end ArtinAllFields.EF.ParallelLoci

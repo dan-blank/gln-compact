@@ -86,11 +86,6 @@ protected abbrev Fn : Type := Fn X.E X.A
 
 def Irred : Prop := IsDomain X.Fn
 
-def Split : Prop := ∀ a : X.A, ∃ o : OE X.E, a - algebraMap _ _ o ∈ maximalIdeal X.A
-
-theorem eq_of_pts {a b : X.A} (h : ∀ x : X.Pts, x a = x b) : a = b :=
-  sub_eq_zero.1 (X.reduced _ fun x => by rw [map_sub, h, sub_self])
-
 instance nonempty : Nonempty X.Pts := by_contra fun h => one_ne_zero (X.reduced 1 fun x => (h ⟨x⟩).elim)
 
 end Formal
@@ -103,13 +98,8 @@ structure Hom (Y : Formal p) (E : PadicCoeffField p) (A : Type) [CommRing A] [Al
 namespace Hom
 variable {Y Z : Formal p} (f : Hom Y E A)
 
-def ofAlg {A : Type} [CommRing A] [Algebra (OE Y.E) A] (φ : A →ₐ[OE Y.E] Y.A) : Hom Y Y.E A := ⟨le_rfl, φ, φ.commutes⟩
-
 def comp (g : Hom Z Y.E Y.A) : Hom Z E A :=
   ⟨f.le.trans g.le, g.ring.comp f.ring, fun o => (congrArg g.ring (f.commutes o)).trans (g.commutes _)⟩
-
-def compAlg (φ : B →ₐ[OE E] A) : Hom Y E B :=
-  ⟨f.le, f.ring.comp φ, fun o => (congrArg f.ring (φ.commutes o)).trans (f.commutes _)⟩
 
 def pts (y : Y.Pts) : Pts E A := ⟨y.toRingHom.comp f.ring, fun o => (congrArg y (f.commutes o)).trans (y.commutes _)⟩
 
@@ -131,16 +121,6 @@ def fn : Fn E A →ₐ[Qp p] Y.Fn :=
   | zero => simp only [map_zero]
   | tmul c a => rw [fn_tmul]; rfl
   | add a b ha hb => simp only [map_add, ha, hb]
-
-def Inner [IsLocalRing A] : Prop := ∃ π : OE Y.E, ‖π.val‖ < 1 ∧ ∀ a ∈ maximalIdeal A, algebraMap _ Y.A π ∣ f.ring a
-
-structure Cuts (I : Ideal (Fn E A)) : Prop where
-  finite : f.ring.Finite
-  span : ∀ b, b ∈ Submodule.span (OE Y.E) (Set.range f.ring)
-  surjective : Function.Surjective f.fn
-  ker : RingHom.ker f.fn = I
-  injective : Function.Injective f.pts
-  range : ∀ x, (∃ y, f.pts y = x) ↔ ∀ c ∈ I, ev x c = 0
 
 end Hom
 end ArtinAllFields.SL.RigidGenericFibre

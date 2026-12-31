@@ -13,8 +13,6 @@ import ArtinConjecture.AllFieldsProofs.AutomorphicForms.HarmonicCochains.Ordinar
 set_option autoImplicit false
 namespace ThetaMeasures
 
-theorem line_holds : Line := lineOf_holds lineEig_holds lineSpan_holds lineContract_holds
-
 theorem betti_holds : Betti :=
   bettiOf_holds bettiModelExists_holds bettiEigenspaceDoubling_holds bettiHarmonicHecke_holds (classOf2_holds classExp2_holds classCo_holds classLine2_holds)
 

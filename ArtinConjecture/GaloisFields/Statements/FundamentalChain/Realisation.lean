@@ -59,7 +59,6 @@ def BoundarySimplexLabelsNotSpanning : Prop := ∀ (K : Type) [Field K] [NumberF
   (∀ i j, (τ i).2 = (τ j).2) → ArtinGalois.SmallTriangulationOrientation.Small X τ → X.Bdc c (Finset.univ.image fun i => X.vertexAction₂ g (τ i)) →
   ¬ ArtinSoluble.L.Op.Spans (List.ofFn fun i => L (τ i))
 def NeatLevelConjugateImplication : Prop := ArtinGalois.FundamentalChainEigenclass.ConjStd → NeatLevelConjugateIntegral
-def StokesJ : Prop := BoundarySimplexLabelsNotSpanning → LabelledChainStokes
 def SmallFundJ : Prop := ArtinGalois.SmallTriangulationOrientation.Geo → ArtinGalois.FineFundamentalChainCap.CombinatorialChainWithSupport → ArtinGalois.SmallTriangulationOrientation.OrientInv → ArtinGalois.FundamentalChainSplit.TruncCpt → ArtinGalois.FundamentalChainSplit.RelCycle →
   ArtinGalois.FundamentalChainSplit.Unfold → SmallFund
 def FundRealJ : Prop := TopCard → NeatLevelConjugateIntegral → ShortestVectorLabellingExists → SmallFund → PhiSwap → LabelledChainStokes → LabelledChainFubini → ArtinGalois.FundamentalChainEigenclass.FundReal

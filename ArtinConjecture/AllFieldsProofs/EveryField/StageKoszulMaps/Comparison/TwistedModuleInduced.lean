@@ -11,8 +11,6 @@ variable {p n M : ℕ} [Fact p.Prime] {K R F : Type} [Field K] [NumberField K] [
 
 abbrev cθ (S : Set (Pl K)) (θ : (Af K)ˣ →* Rˣ) : GA K n →* Rˣ := (θ.comp X.cls).comp (part S)
 
-theorem unit_smul_eq (u : Rˣ) (v : F) : u • v = (u : R) • v := rfl
-
 theorem tsub_piZero (θ : (Af K)ˣ →* Rˣ) (hθ : IsLocallyConstant θ) (w : GA K n → Rˣ) :
     tsub X S θ (piZero X 𝔫 S R F w) = piZero X 𝔫 S R F (fun x => w x * (cθ X S θ x)⁻¹) := by
   have hc : ∀ᶠ z : GA K n in 𝓝 1, cθ X S θ z = 1 := by
@@ -59,11 +57,5 @@ theorem tsub_piZero (θ : (Af K)ˣ →* Rˣ) (hθ : IsLocallyConstant θ) (w : G
     · change (((cθ X S θ g)⁻¹ : Rˣ) : R) • f g = 0
       rw [h3 g (fun b hb => hg (b.1, b.2.1, (w b.1 : R)) ⟨hb.1, rfl⟩), smul_zero]
 
-
-theorem piTw_eq_piZero_weight (δ : Fin n → (Af K)ˣ →* Rˣ) (θ : (Af K)ˣ →* Rˣ) (hθ : IsLocallyConstant θ) (nil : IsNilpotent (p : R))
-    (sm : ∀ i, IsLocallyConstant (δ i ∘ part S)) :
-    piTw X S S θ (piZero X 𝔫 S R F (blockDiagonalScalar X 𝔫 S δ)) = piZero X 𝔫 S R F (fun x => blockDiagonalScalar X 𝔫 S δ x * (cθ X S θ x)⁻¹) := by
-  show tsub X S θ (pi p S S _) = _
-  rw [pi_piZero_self X 𝔫 (exists_nhds_weight_eq_one X 𝔫 δ nil sm), tsub_piZero X 𝔫 θ hθ]
 
 end ArtinAllFieldsProofs.StageKoszulMapReduction

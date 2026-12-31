@@ -64,9 +64,6 @@ def residualModelX (h : B.Splits Q) : V.G B Q (Layers.strict D none) (ZMod p) B.
 theorem _root_.ArtinSoluble.R.ModelComparison₂.le_side (B : D.Layer) (t : Bool) : B.U ≤ (D.side t).E := by
   cases t <;> exact B.le_K.trans D.K_le_E
 
-def residualModelS (h : B.Splits Q) (t : Bool) : V.G B Q (Layers.strict D (some t)) Empty (Place p × Place p) :=
-  (V.fixed h).globalModelS (le_side B t)
-
 end Small
 
 variable [X.Principal] {S M : Type} [CommRing S] [Algebra (Iwasawa X.Λ D.Γ) S] [AddCommGroup M] [Module S M]
@@ -105,10 +102,6 @@ theorem tower (hM : ∀ x : M, uS X S • x = 0) :
 variable (S)
 
 def lift (r : V.R) : S := liftBar X S (algebraMap _ _ r)
-
-variable {S} in
-theorem mv_lift (hM : ∀ x : M, uS X S • x = 0) {a b : Type} [Fintype b] (A : Matrix a b V.R) (x : b → M) :
-    mvec (A.map (V.lift S)) x = letI := V.mod hM; mvec A x := rfl
 
 variable {ν I0 I κ I0' I' κ' : Type} [Fintype ν] [Fintype I0] [Fintype I0'] [Fintype κ]
 

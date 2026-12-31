@@ -66,11 +66,6 @@ theorem laurent_pow {f : (P → ℂˣ) → ℂ} (hf : IsLaurentPolynomialFunctio
   | zero => simpa using laurent_const (P := P) 1
   | succ m ih => exact isLaurentPolynomialFunction_congr (isLaurentPolynomialFunction_mul ih hf) fun u => pow_succ _ _
 
-theorem laurent_coord_zpow (p : P) (m : ℤ) : IsLaurentPolynomialFunction fun u : P → ℂˣ => ((u p : ℂˣ) : ℂ) ^ m := by
-  rcases Int.eq_nat_or_neg m with ⟨k, rfl | rfl⟩
-  · exact isLaurentPolynomialFunction_congr (laurent_pow (laurent_coord p) k) fun u => by simp
-  · exact isLaurentPolynomialFunction_congr (laurent_pow (laurent_coord_inv p) k) fun u => by simp [zpow_neg, inv_pow]
-
 theorem laurent_mvPolynomial_eval {Q : Type} (F : MvPolynomial Q ℂ) {g : Q → (P → ℂˣ) → ℂ} (hg : ∀ q, IsLaurentPolynomialFunction (g q)) :
     IsLaurentPolynomialFunction fun u => eval (fun q => g q u) F := by
   induction F using MvPolynomial.induction_on with

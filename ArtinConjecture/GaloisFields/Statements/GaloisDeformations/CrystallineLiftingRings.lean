@@ -72,16 +72,4 @@ structure ApproxFacts : Prop where
   chars : ∀ (p : ℕ) [Fact p.Prime] k P (χ χ' : Rep 1 (Ql p)), IsPadicPlace p k P → IsPotentiallyCrystallineAt k P χ → IsPotentiallyCrystallineAt k P χ' →
     SameWt k P χ χ' → Approx k P χ χ'
 
-def LemmaB5_1 : Prop := ∀ (p n : ℕ) [Fact p.Prime] (k : Fld) (P : Ideal Zb) (h : HodgeTateWeightFamily p) (X : Type)
-  (r : X → Rep n (Ol p)) (𝒜 : Subalgebra (Ql p) (X → ℂ_[p])), IsPadicPlace p k P →
-  (∀ x, PadicHodge.D.S k k P h (r x)) →
-  (∀ x, ∀ g ∈ loc k P, ∀ i j, ‖((gen (r x) g).val - 1) i j‖ ≤ ‖(p : Ql p)‖) →
-  IsDomain 𝒜 → (∀ (f : ℕ → X → ℂ_[p]) (g : X → ℂ_[p]), (∀ m, f m ∈ 𝒜) → TendstoUniformly f g Filter.atTop → g ∈ 𝒜) →
-  (∀ g ∈ loc k P, ∀ i j, (fun x => (((gen (r x) g).val i j : Ql p) : ℂ_[p])) ∈ 𝒜) →
-  ∀ x y, Connect k P (r x) (r y)
-def LemmaB5_1T : Prop := ∀ (p n : ℕ) [Fact p.Prime] (k : Fld) (P : Ideal Zb) (E : Cf p) (r : Ol p → Rep n (Ql p)), IsPadicPlace p k P →
-  FiniteDimensional ℚ_[p] E → (∀ s, RepAt k P (r s) ∧ CrysAt k P (r s)) → (∀ s s', SameWt k P (r s) (r s')) →
-  (∀ g ∈ loc k P, ∀ i j, ∀ ε > (0 : ℝ), ∃ f : Polynomial E, ∀ s : Ol p, ‖(r s g).val i j - Polynomial.aeval (s : Ql p) f‖ ≤ ε) →
-  (∀ ε > (0 : ℝ), ∃ U ∈ nhds (1 : G), ∀ g ∈ U, g ∈ loc k P → ∀ s i j, ‖((r s g).val - 1) i j‖ ≤ ε) →
-  ∀ s s', Approx k P (r s) (r s')
 end ArtinGalois.Loc

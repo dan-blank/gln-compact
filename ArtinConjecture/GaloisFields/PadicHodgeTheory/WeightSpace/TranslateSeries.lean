@@ -150,7 +150,3 @@ theorem p92 (hI : @IdentityTheoremCosetConjugates p _) (hT : @ArtinGalois.TateSe
 
 end
 end ArtinGaloisProofs.TranslateSeries
-
-theorem ArtinGalois.PadicLogIdentityTheorem.translateSeries_holds : ArtinGalois.PadicLogIdentityTheorem.CosetIdentityOfConjIdentity := by
-  unfold ArtinGalois.PadicLogIdentityTheorem.CosetIdentityOfConjIdentity
-  exact fun h q _ => ArtinGaloisProofs.TranslateSeries.p92 (h q).1 (h q).2.2

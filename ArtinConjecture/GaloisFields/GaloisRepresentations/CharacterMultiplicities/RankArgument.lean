@@ -34,8 +34,6 @@ theorem mem_eig {V : WD x n} {μ : x.W →* ℂˣ} {a : Fin n → ℂ} :
   simp [eig, Submodule.mem_iInf, LinearMap.mem_ker, Matrix.mulVecLin_apply, Matrix.sub_mulVec,
     Matrix.smul_mulVec, sub_eq_zero]
 
-theorem mult_eq (V : WD x n) (μ : x.W →* ℂˣ) : mult V μ = Module.finrank ℂ (eig V μ) := rfl
-
 theorem sum_mult_le_n (V : WD x n) (s : Finset (x.W →* ℂˣ)) : ∑ c ∈ s, mult V c ≤ n := by
   have hli : LinearIndependent ℂ (fun c : s => (((Units.coeHom ℂ).comp (c : x.W →* ℂˣ) : x.W →* ℂ) : x.W → ℂ)) :=
     (linearIndependent_monoidHom x.W ℂ).comp (fun c : s => (Units.coeHom ℂ).comp (c : x.W →* ℂˣ))

@@ -16,8 +16,6 @@ theorem iso_refl {n : ℕ} (V : WD x n) : V.Iso V := ⟨1, by simp, fun w => by 
 
 theorem tr_cast {n m : ℕ} (h : n = m) (V : WD x n) : (h ▸ V : WD x m).tr = V.tr := by subst h; rfl
 
-theorem N_cast {n m : ℕ} (h : n = m) (V : WD x n) : (h ▸ V : WD x m).N = 0 ↔ V.N = 0 := by subst h; rfl
-
 def TwJ {n n' : ℕ} (V : WD x n) (V' : WD x n') (c : x.W → ℂ) : Prop :=
   ∃ (j : Matrix (Fin n') (Fin n) ℂ) (j' : Matrix (Fin n) (Fin n') ℂ), j * j' = 1 ∧ j' * j = 1 ∧
     ∀ w, V'.ρ w * j = c w • (j * V.ρ w)
@@ -75,54 +73,10 @@ theorem iso_of_isTwist_one {n : ℕ} {U V : WD x n} (h : TwJ U V 1) (hU : U.N = 
 theorem iso_tr {n : ℕ} {U V : WD x n} (h : U.Iso V) : U.tr = V.tr := by
   funext w; rw [trace_of_isTwist (isTwist_one_of_iso h) w]; simp
 
-theorem iso_N {n : ℕ} {U V : WD x n} (h : U.Iso V) (hU : U.N = 0) : V.N = 0 := by
-  obtain ⟨X, hN, -⟩ := h
-  rw [hU, Matrix.mul_zero] at hN
-  have := congrArg (fun M => M * (X⁻¹ : GL (Fin n) ℂ).val) hN
-  simpa [Matrix.mul_assoc] using this
-
 theorem exists_isTwist_one_of_trace_eq (ha : ArtinGalois.EL.WDa) {n m : ℕ} (V : WD x n) (U : WD x m) (h : V.tr = U.tr) :
     ∃ e : m = n, TwJ (e ▸ U) V 1 := by
   obtain ⟨e, g, hg⟩ := (ha x).1 n m V U h
   refine ⟨e, g.val, (g⁻¹ : GL (Fin n) ℂ).val, by simp, by simp, fun w => by simp [hg w]⟩
-
-theorem isTwist_one_of_trace_eq (ha : ArtinGalois.EL.WDa) {n : ℕ} (V U : WD x n) (h : V.tr = U.tr) : TwJ U V 1 := by
-  obtain ⟨e, hj⟩ := exists_isTwist_one_of_trace_eq ha V U h
-  exact hj
-
-theorem iso_of_tr (ha : ArtinGalois.EL.WDa) {n : ℕ} (V U : WD x n) (h : V.tr = U.tr) (hV : V.N = 0) (hU : U.N = 0) :
-    U.Iso V := iso_of_isTwist_one (isTwist_one_of_trace_eq ha V U h) hU hV
-
-theorem hom_le_of_isTwist {n n' m m' : ℕ} {V : WD x n} {V' : WD x n'} {U : WD x m} {U' : WD x m'} {c : x.W → ℂ}
-    (hV : TwJ V V' c) (hU : TwJ U U' c) (hc : ∀ w, c w ≠ 0) : ArtinGalois.EL.hom V' U' ≤ ArtinGalois.EL.hom V U := by
-  obtain ⟨j, j', h1, h2, hρ⟩ := hV
-  obtain ⟨k, k', k1, k2, kρ⟩ := hU
-  let f : Matrix (Fin n') (Fin m') ℂ →ₗ[ℂ] Matrix (Fin n) (Fin m) ℂ :=
-    { toFun := fun M => j' * M * k
-      map_add' := fun a b => by rw [Matrix.mul_add, Matrix.add_mul]
-      map_smul' := fun a b => by simp [Matrix.mul_smul, Matrix.smul_mul] }
-  have hmap : ∀ M ∈ ArtinGalois.EL.Hom V' U', f M ∈ ArtinGalois.EL.Hom V U := by
-    intro M hM w
-    have e1 : V.ρ w * j' = (c w)⁻¹ • (j' * V'.ρ w) := by
-      rw [inverse_mul_eq_smul_of_intertwine h1 h2 hρ w, smul_smul, inv_mul_cancel₀ (hc w), one_smul]
-    show V.ρ w * (j' * M * k) = j' * M * k * U.ρ w
-    rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, e1, Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_assoc j',
-      hM w, Matrix.mul_assoc, Matrix.mul_assoc, kρ, Matrix.mul_smul, Matrix.mul_smul, smul_smul,
-      inv_mul_cancel₀ (hc w), one_smul]
-    simp only [Matrix.mul_assoc]
-  let g : ArtinGalois.EL.Hom V' U' →ₗ[ℂ] ArtinGalois.EL.Hom V U := (f.domRestrict _).codRestrict _ fun M => hmap M.1 M.2
-  apply LinearMap.finrank_le_finrank_of_injective (f := g)
-  intro a b hab
-  have : f a.1 = f b.1 := congrArg Subtype.val hab
-  have e : ∀ M : Matrix (Fin n') (Fin m') ℂ, j * f M * k' = M := fun M => by
-    show j * (j' * M * k) * k' = M
-    rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, h1, Matrix.one_mul, Matrix.mul_assoc, k1, Matrix.mul_one]
-  exact Subtype.ext (by rw [← e a.1, ← e b.1, this])
-
-theorem hom_eq_of_isTwist {n n' m m' : ℕ} {V : WD x n} {V' : WD x n'} {U : WD x m} {U' : WD x m'} {c : x.W → ℂ}
-    (hV : TwJ V V' c) (hU : TwJ U U' c) (hc : ∀ w, c w ≠ 0) : ArtinGalois.EL.hom V' U' = ArtinGalois.EL.hom V U :=
-  le_antisymm (hom_le_of_isTwist hV hU hc)
-    (hom_le_of_isTwist (isTwist_symm hV hc) (isTwist_symm hU hc) fun w => inv_ne_zero (hc w))
 
 theorem mult_le_of_isTwist {n n' : ℕ} {V : WD x n} {V' : WD x n'} {c : x.W → ℂ} (hV : TwJ V V' c) (hc : ∀ w, c w ≠ 0)
     (μ μ' : x.W →* ℂˣ) (hμ : ∀ w, (μ' w : ℂ) = c w * μ w) : ArtinGalois.Par.mult V' μ' ≤ ArtinGalois.Par.mult V μ := by
@@ -214,11 +168,6 @@ theorem N_isDual {n : ℕ} {V U : WD x n} (h : V.IsDual U) (hV : V.N = 0) : U.N 
 theorem exists_isTensor₂ {n m : ℕ} (V : WD x n) (V' : WD x m) : ∃ U : WD x (n * m), V.IsTensorProductWD V' U := by
   obtain ⟨U, hU⟩ := (WeilDeligneDictionary.ops x).2.1 n m V V'
   exact ⟨U, (hU U).2 (iso_refl U)⟩
-
-theorem iso_of_isTensor {n m : ℕ} {V : WD x n} {V' : WD x m} {U U' : WD x (n * m)} (h : V.IsTensorProductWD V' U)
-    (h' : V.IsTensorProductWD V' U') : U.Iso U' := by
-  obtain ⟨U0, hU⟩ := (WeilDeligneDictionary.ops x).2.1 n m V V'
-  exact iso_trans (iso_symm ((hU U).1 h)) ((hU U').1 h')
 
 theorem dual_ex {n : ℕ} (V : WD x n) : ∃ U : WD x n, V.IsDual U := by
   obtain ⟨U, hU⟩ := (WeilDeligneDictionary.ops x).2.2.2.1 n V

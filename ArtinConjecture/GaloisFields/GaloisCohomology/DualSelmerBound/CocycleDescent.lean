@@ -54,10 +54,6 @@ theorem down_fac (H : Subgroup G) (N : Fld) (hc : FactorsThroughGalQuotient H N 
   apply dualInclusion_injective E h
   rw [down_spec E h z hz, down_spec E h z hz, hc g hg u hu]
 
-theorem unramifiedOutside_oneCochain_down (F : Fld) (S : Ideal Zb → Prop) (hc : C1S F S z) : C1S F S (down E h z) := by
-  obtain ⟨N, hN, hf⟩ := hc
-  exact ⟨N, hN, down_fac E h z hz _ N hf⟩
-
 theorem down_zero (g : G) (hg : z g = 0) : down E h z g = 0 := by
   apply dualInclusion_injective E h
   rw [down_spec E h z hz, hg]

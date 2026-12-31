@@ -43,9 +43,6 @@ theorem Wop_apply (A : M →ₗ[ℂ] M) (x : ⋀[ℂ]^m M × ⋀[ℂ]^(m + 1) M)
 theorem exteriorPairMap_apply (g : M →ₗ[ℂ] M) (x : ⋀[ℂ]^m M × ⋀[ℂ]^(m + 1) M) :
     ExteriorPairMap m g x = (exteriorPower.map m g x.1, exteriorPower.map (m + 1) g x.2) := rfl
 
-theorem Wop_add (A A' : M →ₗ[ℂ] M) : Wop m (A + A') = Wop m A + Wop m A' := by
-  ext x <;> simp [Wop_apply, der_add]
-
 theorem Wop_sub (A A' : M →ₗ[ℂ] M) : Wop m (A - A') = Wop m A - Wop m A' := by
   ext x <;> simp [Wop_apply, der_sub]
 

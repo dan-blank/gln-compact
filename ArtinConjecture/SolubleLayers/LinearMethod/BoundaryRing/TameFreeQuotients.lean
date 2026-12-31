@@ -100,44 +100,6 @@ theorem eq_ofD_mul_of_frequently_val_eq (hi : Function.Injective ι) (hx : x.IsO
   filter_upwards [E.val_mul hι k hx, E.units.val_map hι E.isHom_incl (.id Λ) hb] with χ a b c
   rw [a, b, c, RingHom.comp_id]
 
-theorem exists_quotient (hi : Function.Injective ι) (hx : x.IsOver) (hy : y.IsOver) (hp : x.Primitive)
-    {X : Set (Chars G C)} (hX : X.Nonempty) (hξ : ∀ δ ∈ X, ∀ ξ, IsOfFinOrder ξ → δ * ξ ∈ X)
-    {s : ℕ → Chars G C → A} (hs : ∀ n, SeesOnly E.D (s n))
-    (h : E.Far fun n δ => δ ∈ X → E.val ι y (E.θ z n * δ) = s n δ * E.val ι x (E.θ z n * δ)) :
-    ∃ b : E.units.𝔸 Λ, b.IsOver ∧ y = E.ofD Λ b * x ∧
-      E.Far fun n δ => δ ∈ X → E.units.val ι b ((E.θ z n * δ).comp E.incl) = s n δ := by
-  obtain ⟨b, hb, H⟩ := E.exists_ratio C hι hx hy fun h => hp (Ideal.le_radical h)
-  have k : E.Far fun n δ => δ ∈ X → E.units.val ι b ((E.θ z n * δ).comp E.incl) = s n δ := fun r hr => by
-    filter_upwards [h r hr, E.far_of_near z H r hr] with n h H e δ hδ hX
-    refine (one_mul _).symm.trans (H e δ hδ _ 1 fun ν a b => ?_)
-    rw [one_mul, mul_assoc, h e _ (mul_mem_ball hr hδ (mem_ball_of_eq_one ((norm_nonneg _).trans (hδ 1 E.D.one_mem)) b))
-      (hξ δ hX ν a), hs n δ ν b]
-  obtain ⟨δ, hδ⟩ := hX
-  exact ⟨b, hb, E.eq_ofD_mul_of_frequently_val_eq hι hi hx hy hb δ fun ξ e => (E.tendsto_along z _).frequently
-    (((h.and k).frequently (δ * ξ)).mono fun n a => by rw [a.2.1 (hξ δ hδ ξ e), a.2.2 (hξ δ hδ ξ e)]), k⟩
-
-theorem lemma4 [NormMulClass A] [NormOneClass A] (hi : Function.Injective ι) {x y : Bool → E.𝔸 Λ}
-    (hx : ∀ t, (x t).IsOver) (hy : ∀ t, (y t).IsOver) (hp : ∀ t, (x t).Primitive)
-    {X : Bool → Set (Chars G C)} (hξ : ∀ t, ∀ δ ∈ X t, ∀ ξ, IsOfFinOrder ξ → δ * ξ ∈ X t)
-    {s : Bool → ℕ → Chars G C → A} (hs : ∀ t n, SeesOnly E.D (s t n))
-    (h : ∀ t, E.Far fun n δ => δ ∈ X t → E.val ι (y t) (E.θ z n * δ) = s t n δ * E.val ι (x t) (E.θ z n * δ))
-    (δ : Chars G C) (δ' : Bool → ℕ → Chars G C) {r : ℝ} (hr : r < 1) (hδ : ∀ t j, δ' t j ∈ X t ∩ ball C E.D r)
-    (hlim : ∀ t, ∀ d ∈ E.D, Tendsto (fun j => (δ' t j d : C)) atTop (𝓝 (δ d)))
-    (hcont : ∀ t, ∀ᶠ n in atTop, Even n → Tendsto (fun j => s t n (δ' t j)) atTop (𝓝 (s t n δ)))
-    (hone : ∃ᶠ n in atTop, Even n ∧ ‖s true n δ * s false n δ‖ = 1) :
-    ∃ b : Bool → E.units.𝔸 Λ, Bdry.Balanced (b true) (b false) ∧ ∀ t, (b t).IsOver ∧ y t = E.ofD Λ (b t) * x t := by
-  choose b hb e H using fun t => E.exists_quotient hι z hi (hx t) (hy t) (hp t) ⟨_, (hδ t 0).1⟩ (hξ t) (hs t) (h t)
-  have T := (E.isHom_incl.tendsto C).comp (E.tendsto_θ_mul z δ)
-  have k t : ∀ᶠ n in atTop, Even n → E.units.val ι (b t) ((E.θ z n * δ).comp E.incl) = s t n δ := by
-    filter_upwards [H t r hr, hcont t, ((E.isHom_incl.tendsto C).comp (E.tendsto_θ z)).eventually
-      ((E.units.overFun_val hι (hb t)).1.approx ((affinoid_ball hr).union (.singleton (δ.comp E.incl))))] with n h1 h2 h3 e
-    have := h3.tendsto (χ := fun j => (δ' t j).comp E.incl) (ψ := δ.comp E.incl)
-      (.of_forall fun j => .inl fun d _ => (hδ t j).2 d.1 d.2) (.inr rfl) fun d => hlim t d.1 d.2
-    exact tendsto_nhds_unique (this.congr fun j => h1 e _ (hδ t j).2 (hδ t j).1) (h2 e)
-  refine ⟨b, E.units.orderZero_of_norm_val (C := C) hι rfl ((hb true).mul (hb false)) (T.frequently (hone.mp ?_)), fun t => ⟨hb t, e t⟩⟩
-  filter_upwards [k true, k false, T.eventually (E.units.val_mul hι (hb true) (hb false))] with n a b c e
-  rw [c, Function.comp_apply, a e.1, b e.1, e.2]
-
 omit hι in
 open Laurent in
 theorem exists_quotient' {ι : Λ →+* C} (hι : IsPoint ι) (hi : Function.Injective ι) (hx : x.IsOver) (hy : y.IsOver)

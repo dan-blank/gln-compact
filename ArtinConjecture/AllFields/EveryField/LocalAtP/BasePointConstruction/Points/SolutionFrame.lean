@@ -98,8 +98,6 @@ variable {p : ℕ} [Fact p.Prime] {D : Setting p}
 
 theorem mul_mem_E_iff {a b : 𝔾 p} : a * b ∈ D.E.E ↔ (a ∈ D.E.E ↔ b ∈ D.E.E) := Subgroup.mul_mem_iff_of_index_two D.E.index_eq
 
-theorem c_inv' : (complexConjugation p)⁻¹ = complexConjugation p := inv_eq_of_mul_eq_one_left complexConjugation_sq₂
-
 theorem k_conj {g : 𝔾 p} (m : g ∈ D.F ⊓ D.E.E) : complexConjugation p * g * (complexConjugation p)⁻¹ ∈ D.F ⊓ D.E.E :=
   ⟨D.F.mul_mem (D.F.mul_mem complexConjugation_mem_F m.1) (D.F.inv_mem complexConjugation_mem_F), mul_mem_E_iff.2 (by have m2 : g ∈ D.E.E := m.2; simp [mul_mem_E_iff, complexConjugation_notMem_E, m2])⟩
 

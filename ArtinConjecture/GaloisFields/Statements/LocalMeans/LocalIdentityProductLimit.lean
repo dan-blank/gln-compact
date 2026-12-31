@@ -33,23 +33,6 @@ def HvC {B : Base} (W : TowerWithFamilies B) (ϑ : ℝ) (i : W.Fam) (v : B.V) (f
 section body
 variable {k : Fld} [NumberField k] [IsCMField k] {k' L K : Fld} [NumberField K] [NumberField L] {hS : Setting k k' L K}
 
-def LocIdB (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants) (g : GlobalChoices k) (R n : ℕ) (O : ℝ) (κ : ℕ) (Tw : Tower2 k)
-    (S : Sys T Tw n gc g κ O) (M : ℝ) (r : ℕ) : Prop :=
-  ∃ (Av : (places k).V → ∀ c : Cf (base T) r, (Fin c.1 → ℝ) → ℂ)
-    (εv : ArtinGalois.PW.Fam Tw → (places k).V → ∀ c : Cf (base T) r, (Fin c.1 → ℝ) → ℂ),
-    (∀ v c t, Av v c t ≠ 0) ∧ (∀ v c, Continuous (Av v c)) ∧ (∀ i v c, Continuous (εv i v c)) ∧
-    (∀ i (c : Cf (base T) r), ∃ Z : Finset (places k).V, (∀ v ∉ Z, ∀ t, εv i v c t = 1) ∧
-      ∀ t, ∏ v ∈ Z, εv i v c t = ∏ a, eps Tw i (c.2.1 a) (line M t a)) ∧
-    ∀ i μ, IsSupportedOffS T Tw n gc μ →
-      (∀ v, (∀ h ω, (g.Qs v h).Test ω ((ArtinGalois.AutomorphicHeckeAnalysis.L10.DsW S i μ).Φs v h) → IsUnitaryCharacter₂ ω) ∧
-        ∀ h ω, (g.Qi v h).Test ω ((ArtinGalois.AutomorphicHeckeAnalysis.L10.DsW S i μ).Φi v h) → IsUnitaryCharacter₂ ω) ∧
-      ∃ f : ∀ v : (places k).V, grp n ((places k).split v) → ℂ,
-      (∀ x, ∏ᶠ v, f v (x v) = mono (fun p => (W0 T Tw n gc).x i p x) μ) ∧ (∀ v, (∀ p ∈ μ.support, pl p ≠ v) → f v = 1) ∧
-      ∀ v c t, (∀ h, SplitMeanContinuesTo T g n r M v (ArtinGalois.AutomorphicHeckeAnalysis.L10.DsW S i μ) h c t
-          (Av v c t * εv i v c t * HvC (W0 T Tw n gc) (th R) i v (f v) c.2.1 t M)) ∧
-        ∀ h, InertMeanContinuesTo T g n r M v (ArtinGalois.AutomorphicHeckeAnalysis.L10.DsW S i μ) h c t
-          (Av v c t * εv i v c t * HvC (W0 T Tw n gc) (th R) i v (f v) c.2.1 t M)
-
 def ProdLimB (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants) (g : GlobalChoices k) (R n : ℕ) (Tw : Tower2 k) (M : ℝ) (r : ℕ) : Prop :=
   ∀ i μ, IsSupportedOffS T Tw n gc μ → ∀ f : ∀ v : (places k).V, grp n ((places k).split v) → ℂ,
     (∀ x, ∏ᶠ v, f v (x v) = mono (fun p => (W0 T Tw n gc).x i p x) μ) → (∀ v, (∀ p ∈ μ.support, pl p ≠ v) → f v = 1) →
@@ -61,7 +44,6 @@ def ProdLimB (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (g
           (fun t => ContinuedMean (W0 T Tw n gc) (th R) i (mon T Tw n gc i μ) c.2.1 (line M t)) Filter.atTop Kc
 end body
 
-def LocId9 : Prop := ArtinGalois.AutomorphicHeckeAnalysis.L10.ForLargeStandardSystems fun k _ _ k' L K _ _ hS T gc g R n O κ Tw S M r => LocIdB T gc g R n O κ Tw S M r
 def ProdLim9 : Prop := ArtinGalois.AutomorphicHeckeAnalysis.L10.ForLargeStandardSystems fun k _ _ k' L K _ _ hS T gc g R n O κ Tw S M r => ProdLimB T gc g R n Tw M r
 
 end ArtinGalois.AutomorphicHeckeAnalysis.LocalIdentityAndLimit

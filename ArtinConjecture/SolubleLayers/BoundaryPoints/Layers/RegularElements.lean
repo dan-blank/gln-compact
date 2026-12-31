@@ -60,15 +60,6 @@ theorem exists_sq_eq_of_isProbe (h : Y.IsTestPrime q) : ∃ y ∈ q.w.D, y * D.g
   obtain ⟨γ, k, h, n, rfl⟩ := r
   simp [eps_eq_one_of_toGQ_eq_one n.1, D.eps_g₀]
 
-theorem exists_isProbe_smul (h : Y.IsTestPrime q) (hg : g ∈ D.K) : ∃ q', Y.IsTestPrime q' ∧ q'.w = g • q.w := by
-  have m : (g • q.w).IsMoving := Place.isMoving_smul.2 h.std.moving
-  obtain ⟨τ, t1, t2⟩ := Place.tame_surjOn m.not_mem_pPlaces 1
-  obtain ⟨y, ⟨γ, k, x, n, r⟩, f, e⟩ := h.frob
-  exact ⟨⟨g • q.w, τ, g * q.φ * g⁻¹⟩, ⟨.of_frob m ⟨t1, D.K_fixed _ (m.toAbsoluteGalois_eq_one_of_mem_inertia t1)⟩ t2 (h.std.isFrob.smul hg)
-    (by simpa using h.std.deep.2 ⟨h.std.isFrob.mem_D, h.std.isFrob.1⟩), g * y * g⁻¹,
-    ⟨g * γ, mul_mem hg k, x, n, by rw [r]; group⟩, Place.isFrob_top.1 ((Place.isFrob_top.2 f).smul trivial),
-    by simp [e]⟩, rfl⟩
-
 variable {R : Type} [CommRing R] {f : Y.𝕋 →+* R}
 
 theorem rep_apply (hf : Y.Extends f) (g : L.G) : Y.rep L f g = Y.ρ.map (IsLocalization.lift hf) ⟨g, g.2.1⟩ := by
@@ -102,18 +93,6 @@ theorem rep_line (hf : Y.Extends f) {φ : L.G} (e : ∃ γ ∈ D.K, ∃ h ∈ Y.
   rw [rep_apply L hf, show (⟨φ, φ.2.1⟩ : D.GK) = ⟨γ, k⟩ * (⟨h, N_K n⟩ * ⟨_, (isConj D).sq⟩) * ⟨γ, k⟩⁻¹ from Subtype.ext e,
     MatRep.map_apply, map_mul, map_mul, map_mul, ((mem_N ⟨h, N_K n⟩).1 n).2, one_mul]
   exact ⟨_, l⟩
-
-theorem rep_pol (hf : Y.Extends f) (c : IsConj L.K D.g₀) :
-    ∃ T : Module.End R (Matrix (ZMod p) (ZMod p) R), ∀ g, (Y.rep L f (c.θ g)⁻¹)ᵀ = T (Y.rep L f g) := by
-  obtain ⟨P, hP⟩ := Y.isUnit_pol.map (IsLocalization.lift hf : Y.Loc →+* R).mapMatrix
-  refine ⟨LinearMap.mulLeftRight R (P.1ᵀ, P⁻¹.1ᵀ), fun g => ?_⟩
-  have e : (Y.rep L f g)ᵀ * P * Y.rep L f (c.θ g) = P := by
-    have := congrArg (IsLocalization.lift hf : Y.Loc →+* R).mapMatrix (Y.pol_eq ⟨g, g.2.1⟩ ⟨c.θ g, (c.θ g).2.1⟩ rfl)
-    rw [map_mul, map_mul, ← hP] at this
-    rwa [rep_apply L hf, rep_apply L hf]
-  have e := congrArg (fun A => P⁻¹.1 * (A * Y.rep L f (c.θ g)⁻¹)) e
-  simp only [mul_assoc, ← map_mul, mul_inv_cancel, map_one, mul_one, Units.inv_mul_cancel_left] at e
-  rw [← e, transpose_mul, transpose_mul]; rfl
 
 open Polynomial in
 theorem line_root {ν : Type} [Fintype ν] [DecidableEq ν] {φ : Matrix ν ν R} {ℓ} (h : IsLineMat 1 φ ℓ 0 0) :

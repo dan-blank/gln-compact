@@ -79,10 +79,6 @@ theorem map (h : IsKer B N) (f : R →+* R') : IsKer (B.map f) (N.map f) := by
   simp only [← Matrix.map_mul, ← Matrix.map_add _ (map_add f), h1, h2, h3, h4]
   simp
 
-theorem surjective (h : IsKer B N) : Function.Surjective B.mulVec := by
-  obtain ⟨C, D, h1, -⟩ := h
-  exact fun v => ⟨C *ᵥ v, by simp [h1]⟩
-
 theorem eq_zero (h : IsKer B N) {v : ι → R} (hv : N *ᵥ v = 0) : v = 0 := by
   obtain ⟨C, D, -, -, h3, -⟩ := h
   simpa [h3] using congrArg (D *ᵥ ·) hv

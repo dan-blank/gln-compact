@@ -7,36 +7,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.BoundaryNeighbourhoods
 open Filter Topology
 open scoped Matrix
 noncomputable section
-open ArtinSoluble.L.Chars in
-theorem ArtinSoluble.L.Edge.unifLim_iff {p c : ℕ} [Fact p.Prime] [NeZero c] {G C V : Type} [CommGroup G] [TopologicalSpace G] [NormedField C]
-    [NormedAddCommGroup V] [NormedSpace C V] (E : Edge p G) {f : Chars G C → V} (U : Set (Chars G C)) :
-    (∀ ε > 0, ∃ (a : G →₀ V) (k : ℕ), ∀ χ ∈ U ∩ E.nearSet C c, ‖f χ - (E.t χ ^ k)⁻¹ • poly a χ‖ ≤ ε) ↔
-      UnifLim (E.laurent C) (U ∩ E.nearSet C c) f := by
-  refine forall₂_congr fun ε _ => ⟨?_, ?_⟩
-  · rintro ⟨a, k, h⟩
-    refine ⟨_, ?_, h⟩
-    clear h
-    induction a using Finsupp.induction_linear with
-    | zero => simpa using IsComb.single (E.laurent C).one_mem (0 : V)
-    | add _ _ a b => simpa using a.add b
-    | single g v => simpa [mul_smul] using IsComb.single (M := E.laurent C) ⟨g, k, rfl⟩ v
-  rintro ⟨g, hg, h⟩
-  suffices ∀ᶠ k in atTop, ∃ a, ∀ χ, E.t χ ≠ 0 → (E.t χ ^ k)⁻¹ • poly a χ = g χ from
-    let ⟨k, a, e⟩ := this.exists; ⟨a, k, fun χ hχ => by rw [e χ (E.t_ne_zero hχ.2)]; exact h χ hχ⟩
-  clear h
-  induction hg with
-  | add _ _ a b => exact (a.and b).mono fun k ⟨⟨a, ha⟩, b, hb⟩ => ⟨a + b, fun χ h => by simp [ha χ h, hb χ h]⟩
-  | single h v =>
-    obtain ⟨g, k, rfl⟩ := h
-    have (j : ℕ) (g : G) : ∃ a, ∀ χ : Chars G C, poly a χ = (E.t χ ^ j * χ g) • v := by
-      induction j generalizing g v with
-      | zero => exact ⟨.single g v, by simp⟩
-      | succ j ih =>
-        choose a ha using ih
-        exact ⟨a v (E.γ * g) + a (-v) g, fun χ => by simp only [poly_add, ha, t, map_mul, Units.val_mul]; module⟩
-    refine (eventually_ge_atTop k).mono fun j hj => (this (j - k) g).imp fun a ha χ h => ?_
-    rw [ha, smul_smul, pow_sub₀ _ h hj, mul_assoc, inv_mul_cancel_left₀ (pow_ne_zero _ h)]
-
 namespace ArtinSoluble.L.Blk
 variable {p : ℕ} [Fact p.Prime] {K : PField p} [FiniteDimensional ℚ_[p] K] [HasQuad K] {K' : PField p} [FiniteDimensional ℚ_[p] K'] {X Y C A A' G ι : Type}
   [NormedField C] [NormedAlgebra (PadicAlgCl p) C] [IsUltrametricDist C] [CompleteSpace C]
@@ -217,22 +187,6 @@ theorem IsLocal.near_fn {E : Edge p G} {φ : Kˣ →ₜ* G} (h : IsLocal E φ) (
   rw [map_mul, StrictBoundaryNorm.tOf_eq, hζ χ hχ, hτ χ hχ, ← map_mul, map_one, ← (algebraMap C A).map_one]
   exact congrArg _ (inv_mul_cancel₀ (st χ (hU hχ)).scale.unit.ne_zero)
 
-theorem IsLocal.holAt_coord {E : Edge p G} {φ : Kˣ →ₜ* G} (h : IsLocal E φ) (B : Bd₀ F) (η : Kˣ →ₜ* Aˣ) : ∃ c,
-    ∀ U : Set (Chars G C), Chars.Affinoid U → ∀ s : ∀ χ, H (twist η φ χ), IsSec (Chars.monomials G C) U s →
-    ∃ a : Emb p K → Chars G C → A, (∀ χ ∈ U ∩ E.nearSet C c, s χ = ∑ σ, a σ χ • B.h _ σ) ∧ ∀ σ, ∀ ε > 0,
-      ∃ (b : G →₀ A) (k : ℕ), ∀ χ ∈ U ∩ E.nearSet C c, ‖a σ χ - (E.t χ ^ k)⁻¹ • Chars.poly b χ‖ ≤ ε := by
-  let _ : NormedAlgebra ℚ_[p] C := .restrictScalars ℚ_[p] (PadicAlgCl p) C
-  obtain ⟨c, hc⟩ := (h.near_fn C η B.c).exists
-  refine ⟨c + 1, fun U hU s hs => ?_⟩
-  obtain e | ne := (U ∩ E.nearSet C (c + 1)).eq_empty_or_nonempty
-  · rw [e]; simp
-  obtain ⟨R, ξ, u, x, hx⟩ := (hs.comp (E.laurent_bdd hU) (fun χ => χ) Set.inter_subset_left
-    (by rintro _ ⟨g, rfl⟩; exact ((Chars.Hol.apply g).holAt E (c + 1)).unif hU)).exists_fn ne
-  have n := hc _ Set.inter_subset_right (hU.mono Set.inter_subset_left) R ξ u
-  obtain ⟨b, hb⟩ := B.basis n
-  refine ⟨fun σ χ => R.ev χ (b.repr x σ), fun χ hχ => ?_, fun σ => (E.unifLim_iff U).2 (R.hol _)⟩
-  conv_lhs => rw [← hx χ hχ, ← b.sum_repr x]
-  simp only [map_sum, map_smulₛₗ, hb, B.map_h _ n]
 end
 
 theorem SecAux.monomial_primeUnit (m : Emb p K → ℤ) : mono m primeUnit₂ = (p : PadicAlgCl p) ^ ∑ σ, m σ := by

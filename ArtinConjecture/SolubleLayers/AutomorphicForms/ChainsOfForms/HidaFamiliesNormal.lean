@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.HidaSlices.HidaExtension
+import ArtinConjecture.GaloisFields.Statements.HidaSlices.LevelPoints
 import ArtinConjecture.GaloisFields.LocalFields.CoefficientRings.Main
 import ArtinConjecture.GaloisFields.Families.IwasawaAlgebra.Main
 import ArtinConjecture.SolubleLayers.AutomorphicForms.ChainsOfForms.HidaFamilies.Normal
@@ -78,7 +78,5 @@ theorem HidaExt_holds [CanP] (up : Up) (ins : AutomorphicInputs) (f103 : AxisOpe
   obtain ⟨F⟩ := k
   exact ⟨F, Hida.fac_dense F (fun Y => ∃ π, ArtinGalois.FiniteOrderLevelPoints.IsFiniteOrderLevelPoint R n (Zn n) Y π)
     (Hida.level up.f64 up.f71 (weightRingImplication_holds coefficientRingProperties_holds) (towerImplication_holds ins) h0 (Zn n) hida R r bf ev bc)⟩
-
-theorem HidaExtV_holds : ArtinGalois.ZApV.HidaExtV := fun up ins f103 _ fs => HidaExt_holds up ins f103 fs
 
 end ArtinSoluble.X.ZV

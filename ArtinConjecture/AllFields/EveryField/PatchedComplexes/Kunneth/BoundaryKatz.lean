@@ -33,24 +33,4 @@ theorem Oper.hasBd_katz {X : Side p K} (κ : X.KroneckerData W) : ∃ (w : W) (u
   · simp only [Prod.fst_one, Prod.snd_one, one_pow, div_one, Pi.one_apply, Units.val_one, one_mul, ← sum]
     exact integ_mass (K := K) r fun _ => la (x * y)
 
-theorem PatchedKunneth.exists_expansion (X : Side p K) {T} (fin : T.Finite) {la : (Af K)ˣ → W} (h : IsClassFn T la) : ∃ (len : ℕ) (e : ℕ → (Af K)ˣ → W) (g : ℕ → (Af K)ˣ),
-    (∀ a, IsClassFn T (e a) ∧ IsClassFn T fun y => la (g a * y)) ∧ ∀ x y, la (x * y) = ∑ a ∈ .range len, e a x * la (g a * y) := by
-  obtain ⟨ι, _, e, g, cl, sum⟩ := ArtinAllFields.Zeta.FrameConstruction.cls_decomp X fin h
-  let f := (Fintype.equivFin ι).symm
-  refine ⟨Fintype.card ι, fun a => if h : _ then e (f ⟨a, h⟩) else la, fun a => if h : _ then g (f ⟨a, h⟩) else 1, fun a => ⟨by dsimp only; split_ifs; exacts [cl _, h],
-    h.1.comp_continuous (continuous_const_mul _), fun _ _ => by rw [← mul_assoc, h.2], fun _ _ m => by rw [← mul_assoc, h.3 _ _ m]⟩, fun x y => ?_⟩
-  rw [sum, ← f.sum_comp, Finset.sum_range]
-  simp only [Fin.is_lt, dif_pos]
-
-theorem Num.isBd_katz {E : ArtinSoluble.ImagQuad p} {F : Fld E} (D : Num F) (κ : D.KroneckerClassFamily₂ W) : ∃ (w : ℕ → W) (u : ℕ → Bool → ℤ_[p]ˣ),
-    ∀ (R : ℕ → Type) [∀ j, CommRing (R j)] [∀ j, Algebra ℤ_[p] (R j)] [∀ j, Algebra W (R j)], (∀ j, IsNilpotent (p : R j)) → (∀ j m, IsUnit (algebraMap W (R j) (w m))) ∧
-    ∀ b 𝒵₁ 𝒵₂ (S T : F.Lev), S ≤ T → ∀ (la : ∀ i : StageIndex₂, (Af D.K)ˣ → R i.1) (len : StageIndex₂ → ℕ) (la₁ la₂ : ℕ → ∀ i : StageIndex₂, (Af D.K)ˣ → R i.1),
-    (∀ᶠ i : StageIndex₂ in StageUltrafilter₃, IsClassFn (D.lev T i.2) (la i) ∧ (∀ a, IsClassFn (D.lev T i.2) (la₁ a i) ∧ IsClassFn (D.lev T i.2) (la₂ a i)) ∧
-      ∀ x y, la i (x * y) = ∑ a ∈ .range (len i), la₁ a i x * la₂ a i y) →
-    (⟨len, fun a i => ((u i.2 b).val • algebraMap W (R i.1) (w i.2)) • D.katz n S κ T (la₁ a) i, fun a => D.katz n' S κ T (la₂ a)⟩ : D.OperatorTensorSum n n' S R).IsBd b 𝒵₁ 𝒵₂
-      (D.katz _ S κ T la) := by
-  choose w u H using fun m => Oper.hasBd_katz n n' (κ m)
-  exact ⟨w, u, fun R _ _ _ nil => ⟨fun j m => (H m _ _ (nil j)).1, fun b _ _ S T le la len la₁ la₂ h => h.mono fun i h =>
-    (H i.2 _ (algebraMap W _) (nil i.1)).2 b _ _ _ _ (D.isLev T _) (D.lev_mono S le _) _ _ (la₁ · i) (la₂ · i) h.1 h.2.1 h.2.2⟩⟩
-
 end ArtinAllFields.EF.Sh

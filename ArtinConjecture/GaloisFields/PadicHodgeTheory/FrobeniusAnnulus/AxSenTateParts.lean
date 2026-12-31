@@ -10,8 +10,6 @@ def GammaSubOneInjective : Prop := ∀ z : Fl p, IsZeta z → 7 ≤ p → ∀ (�
   ∀ y, MemFractionalPowerSpan z y → σF γ y = y → y = 0
 def GammaSubOneBoundedInverse : Prop := ∀ z : Fl p, IsZeta z → 7 ≤ p → ∀ (γ : Γ p) (m : ℕ), 2 ≤ m → EpsNear m γ → ¬ EpsNear (m + 1) γ →
   ∀ (x : Fl p) (k : ℕ), MemFractionalPowerSpan z x → piT z ^ (k + p ^ (m - 1)) ∣ x → ∃ y, MemFractionalPowerSpan z y ∧ σF γ y - y = x ∧ piT z ^ k ∣ y
-def GammaSubOneOfParts : Prop := (∀ (q : ℕ) [Fact q.Prime], @GammaSubOneRaisesOrder q _ ∧ @GammaSubOneInjective q _ ∧ @GammaSubOneBoundedInverse q _) →
-  ∀ (q : ℕ) [Fact q.Prime], @GammaSubOneOrderAndInverse q _
 end
 end ArtinGalois.CyclotomicTiltDescent
 namespace ArtinGalois.PadicHodgeTateDualityStatements

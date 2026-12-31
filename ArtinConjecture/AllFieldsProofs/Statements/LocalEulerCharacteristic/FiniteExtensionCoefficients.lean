@@ -106,12 +106,3 @@ def BaseChangeContinuousH1 : Prop :=
 
 end
 end ArtinGalois.TateEulerLimit
-
-namespace ArtinGalois.TateEulerLimit
-def StableLatticeAllPrimes : Prop := ∀ (q : ℕ) [Fact q.Prime], StableLatticeExists₃ q
-def LatticeLimitEulerAllPrimes : Prop := ∀ (q : ℕ) [Fact q.Prime], LimLatE q
-def DescRepC : Prop := ∀ (q : ℕ) [Fact q.Prime], DescRep q
-def BaseChangeEulerAllPrimes : Prop := ∀ (q : ℕ) [Fact q.Prime], EulerCharacteristicBaseChange q
-def BCInvC : Prop := ∀ (q : ℕ) [Fact q.Prime], InvariantsBaseChangeDimension q
-def BaseChangeH1AllPrimes : Prop := ∀ (q : ℕ) [Fact q.Prime], BaseChangeContinuousH1 q
-end ArtinGalois.TateEulerLimit

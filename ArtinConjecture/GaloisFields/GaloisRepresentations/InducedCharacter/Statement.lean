@@ -13,9 +13,6 @@ open LocalCorrespondence (lf)
 abbrev inducedCharacterRep {B : Base} {D : Datum B} (A : F0 D) (η : A.Wax →* (Ql B.p)ˣ) : Rep B.p B.p :=
   ArtinGalois.Data.IndRep A.t (D.kF ⊔ A.M) (A.psiEta η)
 
-def InducedRepContinuousSemisimple : Prop := ∀ (B : Base) (D : Datum B) (A : F0 D) (η : A.Wax →* (Ql B.p)ˣ), IsOfFinOrder η →
-  DworkFamily.St.IsRep D.K (inducedCharacterRep A η) ∧ RegularReciprocity.St.IsSemisimpleOver D.K (inducedCharacterRep A η)
-
 def PHk : Prop := ∀ [CanP], AutomorphicInputs → AxisWeightMapUnique → ArtinGalois.Fam.DescentsExistUnique.WtPsi →
   ∀ (B : Base) (D : Datum B) (A : F0 D) (η : A.Wax →* (Ql B.p)ˣ), IsOfFinOrder η →
     ∃ (_ : NumberField ↥(D.K ⊔ A.M)) (χ : RamanujanSelberg.G ↥(D.K ⊔ A.M) 1 → ℂ) (h : RamanujanSelberg.IsCuspForm χ),

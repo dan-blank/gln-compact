@@ -146,12 +146,6 @@ theorem Fib.IsDual.mono (v : 𝔉.Valid) (h : 𝔉.IsDual Δ D c) (le : Δ' ≤ 
   · rw [ev (mw t), ← q.2]
   · simpa [mv_one v, (q.1.lf v).del_apply] using congrFun (e t) 1
 
-theorem Fib.IsDual.of_primitive (v : 𝔉.Valid) (h : 𝔉.IsDual Δ D c) (per : 𝔉.IsPer Δ (D + 1) c') (cl : ∀ t, t ≠ [] → ¬ 𝔉.bd t → bdry c' t = 0)
-    (prim : ∀ (n : ℤ) w, 𝔉.IsPer Δ (D + 2) w → (∀ t, ¬ 𝔉.bd t → n ∣ c' t - bdry w t) → IsUnit n) : 𝔉.IsDual Δ D c' := by
-  obtain ⟨u, w, -, q, e⟩ := dual_int v h le_rfl per (del_eq_zero.2 cl)
-  obtain ⟨u, rfl⟩ := prim u w q fun t b => by simp [e, q.toSup.del_eq b]
-  exact dual_sim v (dual_mul v h u) per (del_eq_zero.2 cl) ⟨w, q.toSup, fun t => by rw [e]; ring⟩
-
 theorem Fn.dual_sign (v : 𝔉.Valid) (h : 𝔉.IsDual Δ D c) (h' : 𝔉.IsDual Δ' D c') (k : Δ.Commensurable Δ') :
     ∃ u : ℤˣ, Sim 𝔉 Δ D (fun t => u * c t) c' := by
   have a := h.mono (Δ' := Δ ⊓ Δ') v inf_le_left (by rw [Subgroup.inf_relIndex_left]; exact k.2.relIndex_ne_zero)

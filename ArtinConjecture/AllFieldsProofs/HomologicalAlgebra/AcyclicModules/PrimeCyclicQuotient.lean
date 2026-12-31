@@ -25,12 +25,6 @@ theorem rep_geomSum_sub (ρ : Representation ℤ F A) (t : F) (p : ℕ) (x : A) 
   rw [← h, Finset.sum_sub_distrib]
   simp [PowerSumMap, pow_succ', map_mul]
 
-theorem geomSum_rep (ρ : Representation ℤ F A) (t : F) (p : ℕ) (x : A) :
-    PowerSumMap ρ t p (ρ t x) = ρ t (PowerSumMap ρ t p x) := by
-  simp only [PowerSumMap, LinearMap.sum_apply, map_sum]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [← Module.End.mul_apply, ← map_mul, ← pow_succ, pow_succ', map_mul, Module.End.mul_apply]
-
 theorem subgroupNorm_geomSum (ρ : Representation ℤ F A) {Q : Subgroup F} {t : F}
     (ht : ∀ q, q ∈ Q ↔ t * q * t⁻¹ ∈ Q) (p : ℕ) (x : A) :
     SubgroupNormMap ρ Q (PowerSumMap ρ t p x) = PowerSumMap ρ t p (SubgroupNormMap ρ Q x) := by

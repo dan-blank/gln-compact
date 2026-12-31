@@ -29,16 +29,6 @@ theorem isSm_of_basis_eventually_fixed [TopologicalSpace H] {V : Rep.{0} R H} {�
 
 theorem conj_nhds (a : GA K N) : Filter.Tendsto (a * · * a⁻¹) (𝓝 1) (𝓝 1) := Continuous.tendsto' (by fun_prop) _ _ (by simp)
 
-theorem isMod_lat : IsMod Q (lat N R Q) := by
-  have mem {a : GA K N} : a ∈ sph N Q ↔ ∀ v ∈ Q, evG v a ∈ Loc.maxCompact _ _ := by simp only [sph, Subgroup.mem_iInf]; rfl
-  refine ⟨isSm_of_basis_eventually_fixed Finsupp.basisSingleOne (QuotientGroup.forall_mk.2 fun a => ?_), inferInstanceAs (Module.Free R (_ →₀ R)),
-    fun g => congrArg (Finsupp.lmapDomain R R) (funext (QuotientGroup.forall_mk.2 fun a => QuotientGroup.eq.2 (mem.2 fun v h => ?_)))⟩
-  · filter_upwards [conj_nhds a⁻¹ ((isOpen_cong (p := 1)).mem_nhds (one_mem _))] with g h
-    refine Finsupp.mapDomain_single.trans (congrArg (Finsupp.single · 1) (QuotientGroup.eq.2 (mem.2 fun v _ => ?_)).symm)
-    have := mem_cong_one.1 (show a⁻¹ * (g * a) ∈ cong 1 K N by simpa [mul_assoc] using h)
-    exact Loc.IwahoriGroup₂.mem_maxCompact'.2 fun i j => ⟨Valued.toNormedField.norm_le_one_iff.2 (this.1 i j v), Valued.toNormedField.norm_le_one_iff.2 (this.2 i j v)⟩
-  · simp [h, mul_assoc]
-
 variable {𝔅 : Set (GA K N × H × R)} {V : Rep.{0} R H}
 
 theorem isSmoothRep_ind_obj : IsSmoothRep ((ind 𝔅).obj V) := fun f =>

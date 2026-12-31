@@ -234,6 +234,4 @@ theorem normalisedDiagonalPreservesLattice_holds {B : Base} : NormalisedDiagonal
     rw [Subring.smul_def, map_smul, ← Subring.smul_def]
     exact Submodule.smul_mem _ _ hy
 
-theorem diagonalPreservesLatticeAllBases_holds : DiagonalPreservesLatticeAllBases := fun _ => normalisedDiagonalPreservesLattice_holds
-
 end ArtinGalois.Fam

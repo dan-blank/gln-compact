@@ -167,8 +167,6 @@ end Frame
 
 include hp
 
-theorem exists_const_of_inertia {x : Per p R} (h : ∀ w ∈ inertia K, w • x = x) : ∃ a, x = algebraMap R _ a := Sen.const_of_inertia hp h
-
 open Classical in
 theorem rank_h0 (δ : Kˣ →ₜ* Cˣ) : Module.rank C (LinearMap.ker (cob (ofChar δ))) = if AvoidsH0Collisions δ then 0 else 1 := by
   have M : ∀ x, x ∈ LinearMap.ker (cob (ofChar δ)) ↔ ∀ w, Sen.dd δ w (x ()) = 0 := fun x => by simp [funext_iff, Sen.cob_char]

@@ -17,9 +17,6 @@ namespace Md
 theorem shares_smul {t : List (FibreVertex₂ K (n + 1))} {F i} (h : Shares t (F, i)) (γ : GeneralLinearOver K (n + 1)) : Shares (t.map (γ • ·)) (CoordSubspace.move γ F, i) :=
   List.forall_mem_map.2 fun v m => ⟨_, h v m, rfl⟩
 
-theorem Fits.smul {t : List (FibreVertex₂ K (n + 1))} (h : Fits b t) (γ : GeneralLinearOver K (n + 1)) : Fits b (t.map (γ • ·)) := fun F i sh e =>
-  (Tr.finrank_move γ⁻¹ F).symm.trans (h (CoordSubspace.move γ⁻¹ F) i (by simpa [Function.comp_def] using shares_smul sh γ⁻¹) e)
-
 theorem mk_eq_iff {G I : Type} [Group G] {𝔉 : Fib G I} (v : 𝔉.Valid) {s t : List I} :
     (Quot.mk _ s : Pl.SimplexOrbits 𝔉) = Quot.mk _ t ↔ ∃ γ, s.map (𝔉.act γ) = t := by
   refine Quot.eq.trans (Equivalence.eqvGen_iff ⟨fun s => ⟨1, List.map_id'' v.act_one s⟩, ?_, ?_⟩)
@@ -131,10 +128,6 @@ theorem Ok.zeta_eq (hc : X.IsKernel c) (hl : IsClassFn S' la) :
   refine ((Z.isCo ord (Sys.isCo_of _)).1.desc_of (I.sub s ne f m)).trans ?_
   simp only [List.map_id, id]
   exact zetaCo_eq Z h.le ((EndMap.mem_parSub sh).1 m).1 sh (fun _ => Sys.of_nil) (fun _ => Sys.of_zero) (of_act (BorelIwasawa.valid_rel X))
-
-theorem Ok.isHom_parZeta (hc : (parSite n R X b).IsCocycle (dimX K (n + 1)) c) (hl : IsClassFn S' la) :
-    IsHom 0 (parZeta X S' b c la (EndSystem b H χ)) ∧ IsHom 0 (parZeta X S' b c la (MiddleSystem₂ b H χ S')) :=
-  ⟨(h.isPar_end b).isHom hl hc, (h.isPar_mid b).isHom hl hc⟩
 
 theorem Ok.htpy_kernel (hc : X.IsKernel c) (ex : (parSite n R X b).IsExact (c - c')) (hl : IsClassFn S' la) :
     Htpy R 0 (parZeta X S' b c la (MiddleSystem₂ b H χ S')) (parZeta X S' b c' la (MiddleSystem₂ b H χ S')) := (h.isPar_mid b).htpy hl (par_cochain hc.1) ex

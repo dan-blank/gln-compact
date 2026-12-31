@@ -11,7 +11,4 @@ theorem towHida_of [CanP] (hT : BaseChangeTowerProperties) (br : ArtinGalois.Int
   rintro m ⟨D', L, e, -, -, -, fi, -, ram, nn, hnn, -, o, f⟩
   exact ⟨D'.lv nn hnn, ⟨L.ν, L.cont⟩, e, L.reach, o, fi, ram, f⟩
 
-theorem tower_hida_family_holds : ArtinGalois.HidaTowerDatumForms.TowHidaN := by
-  intro hT _ _ _ br _ _ dim nf _ hS _ lev lat _ h51 h53 _ _ dat _ _ _ _
-  exact towHida_of hT br dim nf hS lev lat h51 h53 @dat
 end ArtinSoluble.X.Fr

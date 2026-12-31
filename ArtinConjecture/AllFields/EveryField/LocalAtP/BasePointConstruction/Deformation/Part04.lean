@@ -136,7 +136,6 @@ theorem bs_natCast_mul (a : Z) (m : ℕ) : bs ρ ((m : Z) * a) = bs ρ a ^ m := 
   | zero => simp [mappedBinomialSeries_zero]
   | succ m ih => rw [Nat.cast_succ, add_mul, one_mul, mappedBinomialSeries_add, ih, pow_succ]
 
-theorem constantCoeff_bs_sub_one (c : Z) : constantCoeff (bs ρ c - 1) = 0 := by simp [constantCoeff_mappedBinomialSeries]
 end
 
 section

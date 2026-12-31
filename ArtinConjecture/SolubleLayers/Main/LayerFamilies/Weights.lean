@@ -17,11 +17,6 @@ structure Arch : Prop where
   span : ∀ (k : DworkFamily.St.Fld) [NumberField k] (n) (φ : RamanujanSelberg.G k n → ℂ), 0 < n → RamanujanSelberg.IsCuspForm φ → ArtinGalois.Aut.Sph φ → ∀ ψ ∈ ArtinGalois.Aut.SatakeSpan φ, ψ ≠ 0 →
     RamanujanSelberg.IsCuspForm ψ ∧ ∀ᶠ u in cofinite, ∀ a, RamanujanSelberg.Sat u φ a → RamanujanSelberg.Sat u ψ a
 
-theorem weights_le {g i} (h : i ∈ weights B g) : |i| ≤ (B.b * B.κ : ℤ) := by
-  obtain ⟨a, ha, rfl⟩ := Multiset.mem_map.1 (Multiset.mem_toFinset.1 h)
-  rw [abs_mul, Nat.abs_cast]
-  exact mul_le_mul_of_nonneg_right (abs_le.2 (Finset.mem_Icc.1 ha)) (by positivity)
-
 theorem step_neg {X : Type} (b κ) (f : ℤ → X) : (stepWeights b κ).map (fun a => f (-a)) = (stepWeights b κ).map f := by
   simp only [stepWeights, Multiset.map_map]
   exact Multiset.map_eq_map_of_bij_of_nodup _ _ (Finset.nodup _) (Finset.nodup _) (fun a _ => -a) (by simp; omega) (by simp)

@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.GaloisPoints.TriangularWordDensity
 import ArtinConjecture.AllFields.GaloisPoints.NormalityAndFlatness
-import ArtinConjecture.AllFieldsProofs.GaloisPoints.TriangularWordDensity.Main
 import ArtinConjecture.AllFieldsProofs.GaloisPoints.ChevalleyCount.Basic
 noncomputable section
 namespace ArtinAllFields.Gal

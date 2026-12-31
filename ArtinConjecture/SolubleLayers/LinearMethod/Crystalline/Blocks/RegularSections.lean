@@ -95,10 +95,6 @@ theorem reduced (R : Fn p A (monomials S.G C) P.U) {t : R.R} {u σ} (k : C) (e :
   rw [map_mul, hT ⟨χ, m⟩, hr χ m, Finset.smul_sum, ← B.sum_repr (R.ev χ a)]
   exact Finset.sum_congr rfl fun i _ => by rw [← hco a i ⟨χ, m⟩, eq, smul_smul]; rfl
 
-theorem off_of_unit (h : ∀ j : ℤ, IsUnit ((S.gal b χ primeUnit₂ : A) - algebraMap (PadicAlgCl p) A (p ^ j))) {k η} (e : Shift k η (S.gal b χ)) : Off η :=
-  off_of fun _ t _ _ => by_contra fun n => (isUnit_iff C).1 (h _) <| (map_sub ..).trans <| sub_eq_zero.2 <| (collide e t n).2.trans <|
-    ((lin_r p C A _).trans (by rw [map_zpow₀, map_natCast])).symm
-
 theorem exists_isSec (cl : χ₀ ∈ S.clean) (h : S.Flat b χ₀ ∨ ∀ {k η}, Shift k η (S.gal b χ₀) → Off η) {w} (k : P.Sec (F.blocks.hi b) w) :
     ∃ (f : S.X → C) (s : ∀ χ, S.Block b χ), Approx P.U f ∧ f χ₀ ≠ 0 ∧ IsSec (monomials S.G C) P.U s ∧
       ∀ᶠ χ in P.ballZariskiNhds, (F.F b.1).shift (S.shift b χ) (s χ) = S.cls b χ (f χ • w χ) := by

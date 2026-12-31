@@ -61,21 +61,6 @@ theorem exists_of_pair {C : F.Lev → Type} [∀ T, CommRing (C T)] {v : ∀ T :
   choose f hf e using fun T => exists_isNat (h T) (c T)
   exact ⟨ofNat f hf, e⟩
 
-theorem exists_of_nil {V : ∀ (T : F.Lev) (R : Type) [CommRing R], Pt O (S.Tor N × T.LevelClassGroup) R → R → Prop}
-    (h : ∀ T, IsValues (S.eis O N) 𝔰.primeCompl (V T)) : ∃ θ : S.BoundedMeasures 𝔰,
-    ∀ (T : F.Lev) (R : Type) [CommRing R] [IsNoetherianRing R] (y : Pt O (S.Tor N × T.LevelClassGroup) R), IsNilpotentOnAndInverts (S.eis O N) 𝔰.primeCompl y.fst → V T R y (θ.val T y) := by
-  choose f hf e using fun T => (h T).exists_isNat
-  exact ⟨ofNat f hf, e⟩
 end
-
-theorem val_eq_of_germ (θ' : S.BoundedMeasures 𝔰) (h𝔰 : S.IsSeedPt 𝔰)
-    (H : ∀ (C : Type) [CommRing C] [IsLocalRing C] [IsArtinianRing C] (x : Pt O (S.Tor N) C), x.centre = 𝔰 → θ.val T (x.germ T.LevelClassGroup) = θ'.val T (x.germ T.LevelClassGroup))
-    {y : Pt O (S.Tor N × T.LevelClassGroup) R} (hy : S.Over 𝔰 y.fst) : θ.val T y = θ'.val T y := by
-  obtain ⟨B, _, _, _, u, hu, rfl⟩ := exists_univ h𝔰
-  obtain ⟨g, e⟩ := hu.lift hy
-  have nat : IsNat (S.eis O N) u.centre.primeCompl fun _ _ y => θ.val T y - θ'.val T y := fun _ _ _ _ y g h h' =>
-    (congrArg₂ (· - ·) (θ.isNat T y g h h') (θ'.isNat T y g h h')).trans (map_sub g _ _).symm
-  have := nat.mem_of_germ hu.isAdicCompletion (J := ⊥) (fun C _ _ _ q _ _ => sub_eq_zero.2 (H C _ (u.centre_map q))) (over_iff.1 hy) e
-  rwa [Ideal.map_bot, Ideal.mem_bot, sub_eq_zero] at this
 
 end ArtinAllFields.Fld.Lev.BoundedMeasures

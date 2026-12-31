@@ -56,12 +56,6 @@ theorem resDeg_eq_and_deg_artinMap_eq_neg_ord : Z.resDeg π.G (e⁻¹ • B.v₀
   obtain ⟨w, a, b⟩ := Y.rel_artinMap u
   exact ⟨w, by rw [decompositionEmbedding_eq_loc, B.toZ.loc_eq_res]; exact a, (h w).trans (by rw [b])⟩
 
-theorem isFrob_artin_uniformiser {u : Kˣ} (h : ord u = 1) : Z.IsFrob π.G (e⁻¹ • B.v₀) (decompositionEmbedding₃ B e (art K u)) := by
-  obtain ⟨w, a, b⟩ := (resDeg_eq_and_deg_artinMap_eq_neg_ord hK).2 u
-  rw [← a]
-  refine ArtinSoluble.C.Zeta.ArtinReciprocity.isFrob ?_
-  rw [← h, ← b]; exact WeilDeligneTheory.isDeg_deg w.2
-
 variable [IsIso B] (hπ : IsBasic B W π) {α : Fin W.N → ℂ_[p]ˣ} (hH : π.H B.ι (e⁻¹ • B.v₀) = ∏ i, (1 - C (α i).1 * X))
 include hπ hH
 

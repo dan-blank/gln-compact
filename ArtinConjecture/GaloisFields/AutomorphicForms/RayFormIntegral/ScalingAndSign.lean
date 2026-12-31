@@ -12,12 +12,6 @@ set_option linter.unusedSectionVars false
 section asm
 variable {K : Type} [Field K] [NumberField K] {N : ℕ} (X : Setup K N)
 
-theorem kernelIntegral_kernelTerm (b : X.ι ≃ Fin X.q ⊕ Fin X.q' ⊕ Unit) (φ : Setup.Test (K := K) (N := N)) (a a' : FiniteAdelicGeneralLinear₂ K N)
-    (e' : Fin X.q → X.H) (x x' : X.H) (u : Fin X.q' → X.H) (v' v : X.δ → ℂ) (r : ℝ) :
-    rayIntegrand X b φ a a' e' x x' u v' v r = ∑' l : GL (Fin N) K, φ (a⁻¹ * iK K N l * a').val *
-      cexp (-∑ σ : X.Φ, (X.u x (r • x') l σ * l.val.map σ.1).trace) *
-      DifferentialDeterminant X x (r • x') l b e' x' (fun j => r • u j) * (v' ⬝ᵥ X.Q x (r • x') l *ᵥ v) := rfl
-
 theorem Bk_smul_eq_pow_mul (x y : X.H) (l : GL (Fin N) K) (b : X.ι ≃ Fin X.q ⊕ Fin X.q' ⊕ Unit) (e' : Fin X.q → X.H)
     (y₀ : X.H) (g : Fin X.q' → X.H) (r : ℝ) :
     DifferentialDeterminant X x y l b e' y₀ (fun j => r • g j) = (r : ℂ) ^ X.q' * DifferentialDeterminant X x y l b e' y₀ g := by

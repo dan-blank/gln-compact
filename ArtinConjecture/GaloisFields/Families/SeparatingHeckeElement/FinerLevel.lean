@@ -73,8 +73,6 @@ theorem lid_sm_eq_self (c : Coef B) (s : WeightDiamondIwasawaAlgebra D c) : (lid
   simp only [RingHom.coe_comp, Function.comp_apply, ArtinSoluble.Iwasawa.mapCoeff_id]
   exact ArtinSoluble.Iwasawa.push_id s
 
-theorem lid_nu (g : WeightGroup D) : ((lid D S h hq nn hnn).ν (g, 1)).1 = g := rfl
-
 theorem containsBadPlacesAbove_lev : ContainsBadPlacesAbove D (D.lev S h hq nn hnn) := fun v' v ho hv => by
   obtain rfl := ArtinGaloisProofs.DescentQuadraticField.eq_of_over_self (F := D.F) ho
   exact h hv

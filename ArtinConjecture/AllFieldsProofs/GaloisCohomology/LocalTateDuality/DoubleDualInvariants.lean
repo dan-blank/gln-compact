@@ -8,9 +8,6 @@ variable {p : ℕ} [Fact p.Prime]
 section
 variable {U : Type} [AddCommGroup U] [Module (Qp p) U]
 
-theorem mem_B1 {H : Subgroup (Γ p)} {ρ : Γ p → Module.End (Qp p) U} {c : Γ p → U} :
-    c ∈ B1 H ρ ↔ ∃ u, ∀ g ∈ H, c g = ρ g u - u := Iff.rfl
-
 def res (H : Subgroup (Γ p)) : (Γ p → U) →ₗ[Qp p] (H → U) :=
   LinearMap.funLeft (Qp p) U (Subtype.val : H → Γ p)
 

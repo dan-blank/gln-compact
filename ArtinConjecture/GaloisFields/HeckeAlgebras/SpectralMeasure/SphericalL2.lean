@@ -1,10 +1,10 @@
-import ArtinConjecture.GaloisFields.HeckeAlgebras.SpectralMeasure.Annulus
+import ArtinConjecture.GaloisFields.HeckeAlgebras.SpectralMeasure.SatakeAnnulusBound
 set_option autoImplicit false
 open NumberField Filter MeasureTheory Topology
 open scoped Classical ENNReal
 noncomputable section
 namespace ArtinGaloisProofs.HeckeSpectralMeasurePair
-open ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities ArtinGalois.AutomorphicHeckeAnalysis
+open ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities
 
 section hil
 variable {k : Type} [Field k] [NumberField k] {r : ℕ} (Z : Fix k r) (Sg : Finset (RamanujanSelberg.Pl k))

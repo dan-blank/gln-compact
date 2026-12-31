@@ -147,15 +147,4 @@ theorem Dual.exists_adjoint (d : Dual 𝓕 α ρ ρ' B) (d₁ : Dual 𝓕 α σ 
   obtain ⟨x, rfl⟩ : ∃ x', ρ g x' = x := ⟨ρ g⁻¹ x, by simp [← d.left.mul, d.left.one]⟩
   simp [hj, d.equiv, e, d₁.equiv]
 
-theorem Short.card_dual_le (s : Short ρ σ τ i π) (d : Dual 𝓕 α ρ ρ' B) (d₁ : Dual 𝓕 α σ σ' B₁) (d₂ : Dual 𝓕 α τ τ' B₂)
-    [Finite (Z 𝓕 ρ')] : Nat.card (Z 𝓕 σ') ≤ Nat.card (Z 𝓕 τ') * Nat.card (Z 𝓕 ρ') := by
-  obtain ⟨j, j1, j2, -⟩ := d.exists_adjoint d₁ s.left
-  obtain ⟨k, k1, k2, k3⟩ := d₁.exists_adjoint d₂ s.right
-  refine (card_cocycles_mul_card_range_zmap k1 j1 (k3 s.surj) fun y => ⟨fun h => ?_, ?_⟩).ge.trans (Nat.mul_le_mul_left _ (AddSubgroup.card_le_card_addGroup _))
-  · obtain ⟨z, hz⟩ := d₂.surj (π.liftOfSurjective s.surj ⟨B₁.flip y, fun x hx => by
-      obtain ⟨x, rfl⟩ := (s.exact x).1 hx; simp [← j2, h]⟩)
-    exact ⟨z, d₁.ext fun x => by simp [k2, hz]⟩
-  · rintro ⟨z, rfl⟩
-    exact d.sepRight _ fun x => by simp [j2, k2, s.exact.apply_apply_eq_zero]
-
 end ArtinSoluble.PoitouTate₃.GreenbergWiles₃

@@ -29,8 +29,6 @@ theorem bd_vertexEmbeddingMap (s : List (SubspaceFlagVertex K N)) : (tits L N).b
 variable [NumberField K] [NumberField L] (T : Set (Pl K))
 
 theorem below_surjective : Surjective (below i) := FieldEmbedding.exists_above i
-theorem below_wild : below i ⁻¹' wild p K = wild p L :=
-  Set.ext fun w => iff_of_eq (congrArg (· ∈ w.asIdeal) (map_natCast (RingOfIntegers.mapRingHom i) p))
 theorem isClosedEmbedding_finiteAdeleEmbeddingMap : IsClosedEmbedding (finiteAdeleEmbeddingMap i) := FieldEmbedding.closed i
 theorem isClosedEmbedding_adelicGeneralLinearMap : IsClosedEmbedding (adelicGeneralLinearMap (N := N) i) := (FieldEmbedding.closed i).generalLinearGroup_map
 theorem finiteAdeleEmbeddingMap_idem : finiteAdeleEmbeddingMap i (idem T) = idem (below i ⁻¹' T) := FieldEmbedding.map_idem i T

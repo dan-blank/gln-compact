@@ -75,12 +75,6 @@ theorem sat {U : MvPolynomial σ R} {k : ℕ} (n : ℕ) (e : (p : MvPolynomial �
   | zero => simpa using e
   | succ n ih => exact ih (by rwa [pow_succ', mul_assoc, mem_pow_idealOfVars_iff, h.support, ← mem_pow_idealOfVars_iff] at e)
 
-theorem sat_xy {U : MvPolynomial (Fin 2) R} (s : ℕ) (e : (X 0 * X 1) ^ s ∣ p * U) : (X 0 * X 1) ^ s ∣ U := by
-  obtain ⟨d, hd⟩ : ∃ d, (X 0 * X 1 : MvPolynomial (Fin 2) R) ^ s = monomial d 1 := ⟨_, by rw [X, X, monomial_mul, monomial_pow, mul_one, one_pow]⟩
-  have key (U : MvPolynomial (Fin 2) R) := mem_ideal_span_monomial_image (x := U) (s := {d})
-  simp only [Set.image_singleton, Ideal.mem_span_singleton, ← hd] at key
-  rwa [key, h.support, ← key] at e
-
 theorem frob (U : MvPolynomial σ R) : (p : MvPolynomial σ R) ∣ U ^ p ^ f - expand (p ^ f) U := by
   induction U using MvPolynomial.induction_on with
   | C r => simpa using map_dvd (C (σ := σ)) (h.fermat r)
@@ -170,35 +164,5 @@ theorem defect_mem {m n : ℕ} (h1 : m ≤ n) (h2 : (p ^ f) ^ m ≤ n) : defect 
     refine ih (h.sat 1 ?_)
     simpa using sub_mem e (Ideal.pow_le_pow_right (Nat.pow_le_pow_right (pow_pos hp.1.pos f) (hn.trans n.le_succ)) (defect_succ (p := p) a hU n))
 
-theorem honda_law_eq_add_mod (n : ℕ) : (∃ W, pol p f (1 : R) n = X 0 + X 1 + X 0 * X 1 * W) ∧
-    ∃ V W : MvPolynomial (Fin 2) R, pol p f (1 : R) n = X 0 + X 1 + (p : MvPolynomial (Fin 2) R) * V + (X 0 * X 1) ^ p ^ (f - 1) * W := by
-  induction n with
-  | zero => exact ⟨⟨0, by simp [pol]⟩, 0, 0, by simp [pol]⟩
-  | succ n ih =>
-    obtain ⟨W, hW⟩ := ih.1
-    obtain ⟨G, e, -, δ, hδ, b, rfl⟩ := h.pol_succ 1 n
-    simp only [hW, map_add, map_mul, expand_X] at hδ
-    generalize expand (p ^ f) W = W' at hδ
-    have hs := fun U => h.sat_xy (U := U)
-    rw [e, map_one]
-    generalize (X 0 : MvPolynomial (Fin 2) R) = x, (X 1 : MvPolynomial (Fin 2) R) = y at hδ hs ⊢
-    have key (x y W : MvPolynomial (Fin 2) R) (k : ℕ) : x * y ∣ (x + y + x * y * W) ^ p ^ k - (x ^ p ^ k + y ^ p ^ k + x ^ p ^ k * y ^ p ^ k * W') := by
-      obtain ⟨r, hr⟩ := exists_add_pow_prime_pow_eq hp.1 x y k
-      obtain ⟨s, hs⟩ := sub_dvd_pow_sub_pow (x + y + x * y * W) (x + y) (p ^ k)
-      obtain ⟨t, ht⟩ := dvd_pow_self (x * y) (pow_ne_zero k hp.1.ne_zero)
-      exact ⟨W * s + p * r - t * W', by linear_combination hs + hr - W' * ht⟩
-    constructor
-    · obtain ⟨c, hc⟩ := @hs δ 1 (by rw [pow_one, ← hδ]; exact key ..)
-      exact ⟨-c * b, by rw [hc]; ring⟩
-    · obtain ⟨r, hr⟩ := exists_add_pow_prime_pow_eq hp.1 x y (f - 1)
-      obtain ⟨r', hr'⟩ := exists_add_pow_prime_pow_eq hp.1 (x + y) (x * y * W) (f - 1)
-      rw [show p ^ f = p ^ (f - 1) * p by rw [← pow_succ]; congr 1; have := h.two_le; omega] at hδ
-      generalize p ^ (f - 1) = s at *
-      obtain ⟨u, hu⟩ := dvd_sub_pow_of_dvd_sub (p := p) (a := (x + y + x * y * W) ^ s) (b := x ^ s + y ^ s + x ^ s * y ^ s * W ^ s)
-        ⟨x * y * r + (x + y) * (x * y * W) * r', by linear_combination hr + hr'⟩ 1
-      obtain ⟨v, hv⟩ := key (x ^ s) (y ^ s) (W ^ s) 1
-      simp only [pow_one, ← pow_mul] at hu hv
-      obtain ⟨c, hc⟩ := @hs (δ - p * u) s ⟨v, by linear_combination hu + hv - hδ⟩
-      exact ⟨-u * b, -c * b, by linear_combination -b * hc⟩
 end Base
 end ArtinSoluble.P.Honda

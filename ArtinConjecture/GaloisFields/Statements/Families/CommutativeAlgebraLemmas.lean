@@ -23,6 +23,4 @@ def BoundedSeqSimpleRootLift : Prop := ∀ (p : ℕ) [Fact p.Prime] (e : ℕ) (P
   ∃ β : ℕ → Ql p, (∀ᶠ n in NatHyperfilter₂, (P n).IsRoot (β n)) ∧ Tendsto β NatHyperfilter₂ (𝓝 α) ∧
     ∀ E : IntermediateField ℚ_[p] (Ql p), FiniteDimensional ℚ_[p] E → α ∈ E → (∀ n i, (P n).coeff i ∈ E) →
       ∀ᶠ n in NatHyperfilter₂, β n ∈ E
-def SimplePointLiftingOfLemmas : Prop := CoprimeFactorizationEtaleLift → LocalMinimalModelOfComplex → SimplePointLifting
-def FiniteOrderStructureOfRootLift : Prop := BoundedSeqSimpleRootLift → OccurringPointsClosed → SimplePointLifting → FormsAreSimplePoints → FiniteOrderSimplePointStructure
 end ArtinGalois.Fam

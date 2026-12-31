@@ -27,9 +27,6 @@ theorem inverseNebentypus_eq (u : FiniteAdelicGL₁₁ D) :
     inverseNebentypus D c n 𝔞 u = weightGroupCharacter D c n 𝔞 (normDetCharacter D u)⁻¹ * auxiliaryPlacesCharacter D c n 𝔞 (logLowerBlockDet D n u)⁻¹ :=
   map_mul (Units.map (Ideal.Quotient.mk 𝔞).toMonoidHom) _ _
 
-theorem weightGroupCharacter_val (x : WeightGroup D) : ((weightGroupCharacter D c n 𝔞 x : (LevelWeightDiamondAlgebra D c n ⧸ 𝔞)ˣ) : LevelWeightDiamondAlgebra D c n ⧸ 𝔞) =
-    Ideal.Quotient.mk 𝔞 (algebraMap (WeightIwasawaAlgebra D c) (LevelWeightDiamondAlgebra D c n) ((ArtinSoluble.Iwasawa.of (A := c.O)) x)) := rfl
-
 end ArtinGaloisProofs.NebentypusUnitProduct
 
 namespace ArtinGalois.Fam

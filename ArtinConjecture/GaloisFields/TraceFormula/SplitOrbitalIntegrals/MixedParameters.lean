@@ -69,7 +69,4 @@ def RedCSt : Prop := SplitOrbitalIntegrable (F := F) (k := k) → SplitOrbitalJo
       ∂Measure.pi fun _ => Q.splitQuotientMeasure
 
 
-def XRedC : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], RedCSt (F := F) (k := k)
-def SplitStepPosOfChangeOfVariables : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], RedCSt (F := F) (k := k) → SplitOrbitalIntegrable (F := F) (k := k) → SplitOrbitalJointIntegrable (F := F) (k := k) →
-  SplitFactoredStepPos (F := F) (k := k)
 end ArtinGalois.EllipticWhittakerLocal

@@ -43,10 +43,6 @@ theorem psi_comm (hw : IntBasis H w ρ) {g : Γ p} (hg : g ∈ H) (a : Fin m →
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun i _ => by rw [mul_comm]
 
-theorem integralMatrixRep_integralBasisMatrix_congr (hw : IntBasis H w ρ) {g : Γ p} (hg : g ∈ H) (h : Γ p) (hh : h ∈ H)
-    (hgh : ∀ v, ρ g v = ρ h v) : integralMatrixRep p (integralBasisMatrix hw) g = integralMatrixRep p (integralBasisMatrix hw) h :=
-  LinearMap.ext fun a => (basisCombinationMap_bijective hw).1 (by rw [psi_comm hw hg, psi_comm hw hh, hgh])
-
 theorem padicIntMatrix_eq_of_toLin_map_eq {M N : Matrix (Fin m) (Fin m) ℤ_[p]}
     (h : Matrix.toLin' (M.map (algebraMap ℤ_[p] ℚ_[p])) = Matrix.toLin' (N.map (algebraMap ℤ_[p] ℚ_[p]))) : M = N := by
   have h2 := Matrix.toLin'.injective h

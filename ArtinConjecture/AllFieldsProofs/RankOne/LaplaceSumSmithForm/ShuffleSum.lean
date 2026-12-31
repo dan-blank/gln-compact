@@ -86,10 +86,6 @@ def prodML (D : MultilinearMap A (fun _ : κ₁ => V) A) (X : MultilinearMap A (
         Function.update_comp_eq_of_forall_ne _ _ (fun a => disj a b), X.map_update_smul, smul_eq_mul]
       ring
 
-theorem prodML_apply (D : MultilinearMap A (fun _ : κ₁ => V) A) (X : MultilinearMap A (fun _ : κ₂ => V) A)
-    (e₁ : κ₁ → ι) (e₂ : κ₂ → ι) (h₁ h₂ disj cov) (v : ι → V) :
-    prodML D X e₁ e₂ h₁ h₂ disj cov v = D (v ∘ e₁) * X (v ∘ e₂) := rfl
-
 end ProdML
 
 section Lap

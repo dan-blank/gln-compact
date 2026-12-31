@@ -95,8 +95,6 @@ theorem F_inc_mem (n : ℕ) (x : ℤ[Fin (n + 1) → Γ]) : F (inc n x) ∈ sp (
   refine Submodule.sum_mem _ fun c _ => Submodule.smul_mem _ _ ?_
   simpa using hF.2.2.2.1 (List.ofFn c)
 
-theorem lift_apply (n : ℕ) (x : ℤ[Fin (n + 1) → Γ]) : (lift hF n).hom x = res n (F (inc n x)) := rfl
-
 theorem lift_comm (n : ℕ) (x : ℤ[Fin (n + 1 + 1) → Γ]) :
     Rep.standardComplex.d ℤ Γ (n + 1) (res (n + 1) (F (inc (n + 1) x))) =
       res n (F (inc n (Rep.standardComplex.d ℤ Γ (n + 1) x))) := by

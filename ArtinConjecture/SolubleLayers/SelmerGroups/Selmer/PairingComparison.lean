@@ -18,8 +18,4 @@ theorem IsTateTwistTwoCocycle.localInvariantCoeff_eq_inv {c : Loc K.toSubgroup w
         LocalPair.dinv fun a b => Submodule.mkQ _ (c a b)) ⟨x, k⟩ n).symm
   rw [← e, key _ _ x hx]; rfl
 
-theorem IsTate.pair_eq {r r' : MatRep (Loc K.toSubgroup w) ι R} (t : IsTate A r r') {h h'} (hh : IsContCocycle A r.lin ∅ h)
-    (hh' : IsContCocycle A r'.lin ∅ h') : Tate.pair A h h' = LocalPair.pair A h h' :=
-  (t.isC2_cup hh hh').localInvariantCoeff_eq_inv.trans (congrArg _ (funext₂ fun _ _ => md_eq_dotProduct (A := A) _ _))
-
 end ArtinSoluble.Tate

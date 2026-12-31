@@ -114,10 +114,6 @@ variable (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (Tw : 
     LocalFamilyTranslationBounds T Tw n gc g O₀ Lf C R t ∧ PsiAll T Tw n gc g t
 end oq
 
-theorem localFamilyOffSplitPlaces_of_psiNormalised {T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS} {Tw : Tower2 k} {n : ℕ} {gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants} {g : GlobalChoices k} {O₀ : ℕ}
-    {Lf : LocFam Tw n g} (h : LocalFamilyPsiNormalised T Tw n gc g O₀ Lf) : LocalFamilyOffSplitPlaces T Tw n gc g O₀ Lf :=
-  ⟨h.1, h.2.1, by obtain ⟨C, R, t, hm, -⟩ := h.2.2; exact ⟨C, R, t, hm⟩⟩
-
 def OutsideLocalTestsPsiNormalised : Prop := In → Tree → SatakeG → LocalWhittakerBounds₂ → ArtinGalois.EllipticPrimeRank.E1 → AsaiContinuation → ArtinGalois.BaseChangeLemmaOfInputs.WeylSU → ArtinGalois.BaseChangeLemmaOfInputs.WeylIntegrationSymplectic →
   ArtinGalois.PW.MemShape → ArtinGalois.BaseChangeIntermediate.NearPar → ArtinGalois.LocalGlobalCompatibilityInputs.One → ArtinGalois.BaseChangeLemmaOfInputs.SpanLoc → ForallTwistData fun k _ _ _ _ _ _ _ _ T gc => ∀ (g : GlobalChoices k) n, 1 ≤ n →
   ∃ O₀ : ℕ, ∀ Tw : Tower2 k, Tw.N = 2 * n + 1 → ∃ Lf : LocFam Tw n g, LocalFamilyPsiNormalised T Tw n gc g O₀ Lf

@@ -21,14 +21,6 @@ theorem SeesPairs.exists_galVec_ne_zero (h𝒞 : ρ.SeesPairs A S 𝒞 ℓ) (hp 
       ρ.galVec A S Z Q (fun _ => ℓ) (sel Finset.univ) ≠ 0 :=
   Bundle.exists_galVec_ne_zero h𝒞 hp hZ hρ reg reg'
 
-theorem SeesPairs.exists_kill_unramified (h𝒞 : ρ.SeesPairs A S 𝒞 ℓ) (hp : p ≠ 2) (hZ : IsBalanced E K S Z)
-    (hρ : ρ.IsRep A S) {w : Marked p} (hw : w.IsDeep K) (hwI : w.w.I ≤ K) (hwZ : w.w ∈ Z)
-    (reg : ∀ v ∈ Z \ w.w.prime K, localInv ρ.lin v = ⊥) (reg' : ∀ v ∈ S \ Z, localInv (ρ.tate A).lin v = ⊥) :
-    ∃ (n : ℕ) (Q : Fin n → Marked p), (∀ i, Q i ∈ 𝒞) ∧ ρ.Lined A E S Z Q (fun _ => ℓ) ∧
-      ∀ h ∈ ρ.selmerCocyclesTrivialOn A (S ∪ primes K Q) (Z \ w.w.prime K), (∃ x, h (inK K w.τ) = ρ (inK K w.τ) *ᵥ x - x) →
-        (∀ i, ℓ ⬝ᵥ h (inK K (Q i).φ) = 0) → ∃ x, ∀ g, h g = ρ g *ᵥ x - x :=
-  Bundle.exists_kill_unramified h𝒞 hp hZ hρ hw hwI hwZ reg reg'
-
 theorem exists_not_proportional (hp : p ≠ 2) (hZ : IsBalanced E K S Z) (hH : IsDeepCoset S H g)
     (hρ : ρ.IsRep A S) (hρ' : ρ'.IsRep A S)
     (reg : ∀ v ∈ Z, localInv ρ.lin v = ⊥ ∧ localInv ρ'.lin v = ⊥)

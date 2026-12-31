@@ -39,10 +39,6 @@ def EverywhereIntegralSubgroup : Subgroup (FiniteAdelicUnitaryGroup₃ k (Unitar
   mul_mem' {a b} ha hb w := by simpa using mul_mem (ha w) (hb w)
   inv_mem' {a} ha w := by simpa using inv_mem (ha w)
 
-theorem mem_integralAdelicSubgroup {g : FiniteAdelicUnitaryGroup₃ k (UnitaryBaseChange.MatrixAlgebraWithInvolution₂ n k)} : g ∈ EverywhereIntegralSubgroup Z ↔ ∀ w, prW w g.1 ∈ Z.K w := Iff.rfl
-
-theorem isIntegralAboveP_of_mem_integralAdelicSubgroup {p : ℕ} {g : FiniteAdelicUnitaryGroup₃ k (UnitaryBaseChange.MatrixAlgebraWithInvolution₂ n k)} (hg : g ∈ EverywhereIntegralSubgroup Z) : IsIntegralAboveP₂ Z p g := fun w _ => hg w
-
 def PrescribedComponentSubgroup (w₁ : Pl k) (H : Subgroup (GLv (Fin (2 * n + 1)) w₁)) : Subgroup (FiniteAdelicUnitaryGroup₃ k (UnitaryBaseChange.MatrixAlgebraWithInvolution₂ n k)) :=
   EverywhereIntegralSubgroup Z ⊓ H.comap (cmp Z hS w₁)
 

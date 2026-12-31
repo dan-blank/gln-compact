@@ -1,4 +1,5 @@
-import ArtinConjecture.GaloisFields.Statements.GLnCohomology.IntegralShift
+import ArtinConjecture.GaloisFields.Statements.GLnCohomology.TotallyComplex
+import ArtinConjecture.GaloisFields.Statements.ZetaTower.OneLevel
 import ArtinConjecture.GaloisFields.AutomorphicForms.LocalComponents.Existence02
 import ArtinConjecture.GaloisFields.AutomorphicForms.StrongMultiplicityOne.Main
 import Functoriality.SmallRank.PadicGroups.JacquetExponents.PolynomialRoots
@@ -69,35 +70,4 @@ theorem good_vec (π : AutomorphicRepresentationsGL.Cusp K (Fin n)) (hn : 0 < n)
 
 end general
 
-theorem sph_of_unr (π : ArtinSoluble.Z.Form) (hs : ArtinGalois.Aut.Sph π.f.φ) (P : AutomorphicRepresentationsGL.Cusp π.K (Fin π.f.n)) (hL : RamanujanSelberg.Link π.f.φ P)
-    {v : ArtinSoluble.QPlace} (hv : π.Unr v) : (P.loc (π.pl v)).Sph := by
-  obtain ⟨V, ⟨a, ε, r, σ, hr, hσ, hiso⟩, hu⟩ := hv
-  have hI := RegularReciprocity.WeilDeligneComparison₂.loc_link RamanujanSelberg.down RamanujanSelberg.satakeLocalComponentProperties_holds RamanujanSelberg.hkL RamanujanSelberg.linkedFormLocalComparison_holds RamanujanSelberg.strongMultiplicityOneSatake_holds π.f.pos hs hσ P hL
-  exact (ArtinGaloisProofs.StrongMultiplicityOneSatake₂.rec_unr hr σ P hI).1.1 (ArtinGaloisProofs.StrongMultiplicityOneSatake₂.unr_of_iso (ArtinGaloisProofs.StrongMultiplicityOneSatake₂.wdIso_symm hiso) hu)
-
 end ArtinGaloisProofs.CuspFormFixedVector
-
-theorem ArtinGalois.GLnCohomologyOccurrence.formVecS_holds : ArtinGalois.GLnCohomologyOccurrence.FormVecS := by
-  unfold ArtinGalois.GLnCohomologyOccurrence.FormVecS
-  intro π _
-  have hs : ArtinGalois.Aut.Sph π.f.φ := π.sph
-  obtain ⟨P, hU, hL⟩ := RamanujanSelberg.down π.K π.f
-  obtain ⟨φ, hc, hsat, hinf, hlev⟩ := ArtinGaloisProofs.CuspFormFixedVector.good_vec P π.f.pos hU
-  have hloc : ∀ v a, RamanujanSelberg.Sat v π.f.φ a → RamanujanSelberg.Sat v φ a := fun v a ha => by
-    obtain ⟨h1, h2⟩ := (RamanujanSelberg.linkedFormLocalComparison_holds RamanujanSelberg.hkL RamanujanSelberg.satakeLocalComponentProperties_holds _ _ π.f.φ P v hL).1 a ha
-    exact h2 ▸ hsat v h1
-  have hsg : ArtinGalois.Aut.Sph φ := hs.mono fun v hv => hv.elim fun a ha => ⟨a, hloc v a ha⟩
-  have hw : ∀ s : π.K →+* ℂ, RamanujanSelberg.HasInfinitesimalCharacter s φ ((π.weights s).val.map fun k : ℤ => (k : ℂ) - π.x) := fun s => by
-    obtain ⟨ψ, hψ, hae, hI⟩ := π.inf s
-    exact ArtinGaloisProofs.CuspFormFixedVector.inf_eq π.f hs P hL hψ hae hI ▸ hinf s
-  let g : RamanujanSelberg.Form π.K := ⟨π.f.n, π.f.pos, φ, hc⟩
-  refine ⟨g, rfl, Eventually.of_forall hloc, hsg, fun s => ⟨_, hw s, ?_, fun z hz => ?_⟩, hw,
-    fun v hv => ⟨_, hsat _ (ArtinGaloisProofs.CuspFormFixedVector.sph_of_unr π hs P hL hv)⟩, hlev, fun w => ArtinGaloisProofs.LocalComponentExistence₂.loc_ex g hsg w⟩
-  · exact (π.weights s).nodup.map fun i j h => by simpa using h
-  · obtain ⟨k, -, rfl⟩ := Multiset.mem_map.1 hz
-    obtain ⟨b, hb⟩ := π.odd
-    refine ⟨k - b, ?_⟩
-    show (k : ℂ) - π.x + π.x = ((k - b : ℤ) : ℂ) + ((π.f.n : ℂ) - 1) / 2
-    rw [hb]
-    push_cast
-    ring

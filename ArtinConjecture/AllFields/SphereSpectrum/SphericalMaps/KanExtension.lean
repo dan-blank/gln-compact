@@ -120,7 +120,5 @@ def lift (h : IsKan u X Y f) (a : Lift X) : Lift Y := (h.exists_lift a).choose
 
 theorem sph_lift (h : IsKan u X Y f) (a : Lift X) : Sph u a (h.lift a) 0 f := (h.exists_lift a).choose_spec
 
-theorem lift_eq (h : IsKan u X Y f) (s : Sph u a b 0 f) : h.lift a = b := (h.sph (h.sph_lift a) (.id Y) s).eq
-
 end IsKan
 end ArtinAllFields.SphereSpectrum

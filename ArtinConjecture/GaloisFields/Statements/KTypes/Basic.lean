@@ -78,7 +78,6 @@ def WedgeRaisingMap : Prop := ∀ {B : Base} (D : Datum B) (j : DworkFamily.St.Q
       exteriorPower.ιMulti ℂ (D.β + 1) (Fin.append (positiveRootVector D j) (fun _ : Fin 1 => dg D t)) ∧
     (∀ k, InUnitaryCompactSubgroup D k → L ∘ₗ exteriorPower.map D.β (adL D k) = exteriorPower.map (D.β + 1) (adL D k) ∘ₗ L) ∧
     ∀ y ∈ Kid D D.β, L y ∈ Kid D (D.β + 1)
-def CochainVanishingOfFrobeniusReciprocity : Prop := PiFrob → DualSpannedByWeights → CochainVanishingTopWeight
 def KTypeInjectiveOfVanishing : Prop := CochainVanishingTopWeight → TopWedgeWeightUnique → DualHasTopWeight → CochainMapInjective
 def CochLowOf : Prop := CochainVanishingTopWeight → TopWedgeWeightUnique → DualHasTopWeight → CochLow
 def KTypeSurjectiveOfWedge : Prop := WedgeRaisingMap → CochainMapSurjective

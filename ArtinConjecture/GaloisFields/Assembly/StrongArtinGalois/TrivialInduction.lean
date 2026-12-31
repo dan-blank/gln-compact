@@ -32,26 +32,6 @@ theorem sph_one (hk : HeckeCharacterRankOneForm) {F : Type} [Field F] [NumberFie
   obtain ⟨a, ha⟩ := hv
   exact ⟨a, sat_mul _ ha⟩
 
-theorem cast_tr {x : LocalCorrespondence.LF} {a b : ℕ} (h : a = b) (U : WD x a) : (h ▸ U : WD x b).tr = U.tr := by
-  subst h; rfl
-
-theorem cast_N {x : LocalCorrespondence.LF} {a b : ℕ} (h : a = b) (U : WD x a) (hU : U.N = 0) : (h ▸ U : WD x b).N = 0 := by
-  subst h; exact hU
-
-theorem iso_tr {x : LocalCorrespondence.LF} {n : ℕ} {U V : WD x n} (h : U.Iso V) : U.tr = V.tr := by
-  obtain ⟨X, -, hX⟩ := h
-  funext w
-  simp only [WD.tr]
-  have h1 : V.ρ w = X.val * U.ρ w * (X⁻¹).val := by
-    rw [← hX w, Matrix.mul_assoc, ← Units.val_mul, mul_inv_cancel, Units.val_one, Matrix.mul_one]
-  rw [h1, Matrix.trace_mul_cycle, ← Units.val_mul, inv_mul_cancel, Units.val_one, Matrix.one_mul]
-
-theorem trace_eq_of_family_iso {F : Type} [Field F] [NumberField F] {φ ψ : Fam F} (h : IsLocallyIsomorphicFamily φ ψ) (v : RamanujanSelberg.Pl F) :
-    (φ.fin v).tr = (ψ.fin v).tr := by
-  obtain ⟨-, h, hv⟩ := h
-  rw [← cast_tr h]
-  exact iso_tr (hv v)
-
 theorem nrm_zero {x : LocalCorrespondence.LF} (w : x.W) : LocalCorrespondence.LF.nrm (0 : ℂ) w = 1 := by
   simp [LocalCorrespondence.LF.nrm]
 

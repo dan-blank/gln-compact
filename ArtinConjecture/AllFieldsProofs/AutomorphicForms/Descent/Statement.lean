@@ -13,6 +13,4 @@ def Target : Prop :=
     ∃ S : RamanujanSelberg.RealIsobaricSum F, IsOne S ∧ WtAt S P ∧ (∀ v : RamanujanSelberg.Pl F, (p : 𝓞 F) ∉ v.asIdeal → ∀ j, NoMon v (S.f j).φ) ∧
       ∀ a ε r, LocalCorrespondence.IsLocalLanglandsData a ε r → ∀ v : RamanujanSelberg.Pl F, SemisimpleMatchAt ι r S ρ v
 
-theorem cyc_zero (F : Fld) : Cyc F 0 (fun _ => F) := ⟨rfl, fun i h => absurd h (Nat.not_lt_zero i)⟩
-
 end ThetaMeasures.Desc

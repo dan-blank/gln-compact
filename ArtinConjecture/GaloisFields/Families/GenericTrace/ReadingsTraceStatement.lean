@@ -18,5 +18,4 @@ def TraceAtFieldPoint : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B) (H : T
     (∀ x ∈ C.GeneralizedEigenvectorsAtPoint y i, ∃ e : List (bT D c × L), (e.map fun p => p.2 * y p.1).sum ≠ 0 ∧
       heckeTensorActionAt C i y e *ᵥ (M *ᵥ x - w • x) ∈ C.Bc y i) →
     a.trace = (h : L) * w
-def GenericTraceOfFieldExtension : Prop := UnobstructedFieldExtension → TraceAtFieldPoint → P_Lift → P_Desc → ArtinGalois.Fam.F8_trace.GenericTraceRational
 end ArtinGalois.Fam.F8t_gen

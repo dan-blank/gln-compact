@@ -12,10 +12,6 @@ theorem ofFn_range' {β : Type} (f : ℕ → β) (s m : ℕ) :
     List.ofFn (fun b : Fin m => f (s + b.val)) = (List.range' s m).map f :=
   List.ext_getElem (by simp) fun i h₁ h₂ => by simp [List.getElem_range']
 
-theorem hcast {n m : ℕ} (e : n = m) (x : Fin m) : (e ▸ x : Fin n).val = x.val := by
-  subst e
-  rfl
-
 section
 variable {K : Type} [Field K] [NumberField K] {N : ℕ} (X : Setup K N)
 

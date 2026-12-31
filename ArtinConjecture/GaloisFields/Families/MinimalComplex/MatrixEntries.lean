@@ -9,8 +9,6 @@ variable {B : Base} {D : Datum B} {c : Coef B} {R : Type} [CommRing R] (σ : bS 
 
 def evS (n : ℕ) : bS D c →+* LevelWeightDiamondAlgebra D c n := Pi.evalRingHom (fun n => LevelWeightDiamondAlgebra D c n) n
 
-theorem evS_apply (n : ℕ) (f : bS D c) : evS n f = f n := rfl
-
 theorem ext_evS {f g : bS D c} (h : ∀ n, evS n f = evS n g) : f = g := funext h
 
 theorem evS_indS (n : ℕ) (X : Set ℕ) : evS n (levelIndicator (D := D) (c := c) X) = if n ∈ X then 1 else 0 := by

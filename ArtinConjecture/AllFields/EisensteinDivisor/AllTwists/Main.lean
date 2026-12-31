@@ -100,16 +100,4 @@ theorem isXi_of_larger (hθ : Th.IsKatz θ) (hU : U.Large) (su : S ≤ U) (uv : 
   exact le_antisymm (Ideal.span_singleton_le_span_singleton.2 (down hΞ.reduces b a (fun _ _ _ _ y a b c => (top y a b c).symm.dvd) y on hc ht))
     (Ideal.span_singleton_le_span_singleton.2 (down hθ.reduces a b (fun _ _ _ _ y a b c => (top y a b c).dvd) y on hc ht))
 
-theorem katzXi_of_self (K : ∀ {S : F.Lev}, S.IsDeep → S.Large → Th.KatzXi S n S) (hi : S.InfOrder S T) : Th.KatzXi S n T := by
-  obtain _ | n := n
-  · exact katzXi_zero P hS hT
-  intro 𝔰 θ hθ
-  obtain ⟨U, le, new, hU⟩ := BaseChange₃.exists_level_large T hS.witness hS.witnessBar _ (fresh_inf hS.toFull hθ.seed)
-  have tu : T.DeepLE U := ⟨le, fun w a b => (new w a b).1⟩
-  have dU := hd.of_deepLE (hT.trans tu)
-  refine isXi_of_larger P P₂ hF hd hS hC hT hθ hU (hT.le.trans le) le_rfl tu (fun w a b => (em (w ∈ T)).elim (hi w · b) fun b => (new w a b).2)
-    (fun _ a b => (b a).elim) (fun w a b => (new w a b).2) (K dU hU) fun z y on' u _ ht on _ hc _ e => ?_
-  obtain ⟨θ', h⟩ := (P.atLevel hU _).exists_katz _ on'.near.seed
-  exact ⟨θ', h, P₂.katzUnique hS hU (hT.le.trans le) le_rfl dU (fun _ a b => (b a).elim) hθ h z on' le_rfl u ht y e on hc⟩
-
 end ArtinAllFields.AllTwists

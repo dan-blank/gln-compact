@@ -56,9 +56,6 @@ theorem exists_formFamilySum_ae_res_of_weakBaseChange (hd : WeakTransferIffDataE
   rw [← datS_formFamilySum hs]
   exact (hd2 f S hf hs).1 hS
 
-theorem res_formFamilySum {ι : Type} [Fintype ι] (p : ι → RamanujanSelberg.Form F) (w : RamanujanSelberg.Pl K) (m : ℕ) :
-    res K (formFamilySum p) w m = ∑ i, res K (cuspFormDatum (p i)) w m := rfl
-
 end one
 
 theorem conjugate_datum_one {M : Type} [Field M] [NumberField M] (a : Dat M) : conjugateDatum (1 : M ≃ₐ[ℚ] M) a = a := by

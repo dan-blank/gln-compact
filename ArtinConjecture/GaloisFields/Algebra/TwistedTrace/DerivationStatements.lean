@@ -52,5 +52,4 @@ def NormalDomainTensorNormal : Prop := ∀ (O W : Type) [CommRing O] [IsDomain O
     IsIntegrallyClosed (T ⊗[MvPowerSeries (Fin d) O] MvPowerSeries (Fin d) W)
 def UnramifiedNormalityOfTensorNormal : Prop := NormalDomainTensorNormal → UnramifiedExtensionNormality
 def AbstractTwistedTraceOfSyzygyFree : Prop := TwistedTraceBasisIndependent → RegularLocalSyzygyFree → AbstractTwistedTraceLemma
-def TwistedTraceLemmaOfAbstract : Prop := TwistedTraceHypotheses → AbstractTwistedTraceLemma → TwistedTraceLemma
 end ArtinGalois.FA

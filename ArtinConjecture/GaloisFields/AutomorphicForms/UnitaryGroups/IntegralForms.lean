@@ -89,5 +89,4 @@ def DCount : Prop := ForallHyperspecialFrames fun k _ _ B _ _ _ _ _ N C S _ F l 
       ∀ i ≤ N, ‖(p : Ql p) ^ (f * (κ * i * (N - i) / 2)) *
         ι.symm (((AutomorphicTensorProduct.sat (σ y w₀)).map (·⁻¹)).esymm i - ((AutomorphicTensorProduct.sat (σ₀ w₀)).map (·⁻¹)).esymm i)‖ < 1) ∧
     (PrincipalCongruenceSubgroup₆ w₁ N m).relIndex (PrincipalCongruenceSubgroup₆ w₁ N 1) ≤ c * ∑ y, mlt m θ (σ y w₁)
-def DimensionCountOfWeylLattice : Prop := UnitaryBasicFacts → WeylLat → AbsCount → ConstituentContribution → DCount
 end ArtinGalois.UnitaryFormCount

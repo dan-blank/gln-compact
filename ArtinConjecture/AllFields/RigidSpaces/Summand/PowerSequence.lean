@@ -50,24 +50,6 @@ variable [IsNoetherianRing U]
 theorem comm_proj {f : End Z} (h : Commute (hoEnd f) (hoEnd w)) : Commute (hoEnd (proj m)) (hoEnd f) :=
   ((hoEnd_comm f (proj m)).1 (m.natural m (f := f) ((hoEnd_comm f w).2 h))).symm
 
-theorem exists_inv (s : Sharp (.id U) w) {Q G q : End Z} {c : U} (u : IsUnit c) (e : c • 1 = w * w * q + G * Q) (a : Commute Q G) (b : Commute Q w) :
-    ∃ g : End Z, hoEnd (Q * g) = hoEnd (1 - proj m) ∧ hoEnd (g * Q) = hoEnd (1 - proj m) := by
-  have z := (hoEnd_eq ((1 - proj m) * w * ((1 - proj m) * w)) 0).1 (htpy_sq (null_compl m s))
-  have co {f : End Z} (h : Commute f w) : Commute (hoEnd f) (hoEnd (1 - proj m)) := by
-    rw [map_sub, map_one]
-    exact (Commute.one_right _).sub_right (comm_proj m (h.map _)).symm
-  have id := (idem m).one_sub.map hoEnd
-  generalize 1 - proj m = p at *
-  rw [map_mul, map_mul, map_zero, (co (.refl w)).mul_mul_mul_comm, id.eq] at z
-  obtain ⟨v, hv⟩ := u.exists_left_inv
-  have k : hoEnd (v • (p * G) * Q) = hoEnd p := by
-    rw [smul_mul_assoc, mul_assoc, ← sub_eq_of_eq_add' e]
-    simp only [map_smul, map_mul, map_sub, map_one]
-    rw [mul_sub, ← mul_assoc, z, zero_mul, sub_zero, mul_smul_one, smul_smul, hv, one_smul]
-  refine ⟨_, .trans ?_ k, k⟩
-  simp only [map_smul, map_mul]
-  exact ((co b).mul_right (a.map _)).smul_right v
-
 theorem equiv_of_factor {f g : End Z} (c : Commute f g) (e : f * g = w) : homotopyEquivalences _ _ (m.ι ≫ f ≫ m.π) := by
   let a (f : End Z) : End m.P := m.ι ≫ f ≫ m.π
   have h (f g : Z ⟶ Z) (k : Htpy (g ≫ m.π ≫ m.ι) (m.π ≫ m.ι ≫ g)) : Htpy ((m.ι ≫ g ≫ m.π) ≫ m.ι ≫ f ≫ m.π) (m.ι ≫ (g ≫ f) ≫ m.π) :=
@@ -93,20 +75,6 @@ theorem exists_compl [IsCNL U] {J : Ideal U} {z : Z ⟶ Z} (m : Model J z) (le :
   have := same_coeff C (idCoeff U) fun f => m.ι ≫ b f ≫ m.π
   simp only [C.cx.map_comp] at this
   exact this
-
-theorem exists_retract {w : Z ⟶ Z} (m : Model ⊥ w) {P : Cx U} {I : Type} {a : I → (P ⟶ P)} {b : I → (Z ⟶ Z)} (h : Same a fun f => m.ι ≫ b f ≫ m.π) :
-    ∃ (ι : P ⟶ Z) (π : Z ⟶ P), Htpy (ι ≫ π) (𝟙 _) ∧ (∀ f, Htpy (ι ≫ b f ≫ π) (a f)) ∧
-      (∀ f : End Z, Commute (hoEnd (proj m)) (hoEnd f) → Htpy (f ≫ π ≫ ι) (π ≫ ι ≫ f)) ∧
-      ∀ Q : End Z, (∃ g : End Z, hoEnd (Q * g) = hoEnd (1 - proj m) ∧ hoEnd (g * Q) = hoEnd (1 - proj m)) →
-        ∃ g, Htpy (g ≫ Q) (𝟙 _ - π ≫ ι) ∧ Htpy (Q ≫ g) (𝟙 _ - π ≫ ι) := by
-  obtain ⟨k, h⟩ := h
-  have e : Homotopy ((m.π ≫ k.inv) ≫ k.hom ≫ m.ι) (m.π ≫ m.ι) := (k.homotopyInvHomId.compRight m.ι).compLeft m.π
-  have e' : (ho U).map (𝟙 _ - m.π ≫ m.ι) = (ho U).map (𝟙 _ - (m.π ≫ k.inv) ≫ k.hom ≫ m.ι) := by
-    rw [Functor.map_sub, Functor.map_sub, htpy_iff.1 ⟨e⟩]
-  exact ⟨k.hom ≫ m.ι, m.π ≫ k.inv, ⟨by simpa [reassoc_of% m.ι_π] using k.homotopyHomInvId⟩,
-    fun f => ⟨((h f).some.symm.compRight k.inv).trans (k.homotopyHomInvId.compLeftId (a f))⟩,
-    fun f c => ⟨(e.compLeft f).trans (((hoEnd_comm _ _).2 c).some.trans (e.symm.compRight f))⟩,
-    fun Q ⟨g, p, q⟩ => ⟨g, htpy_iff.2 (p.trans e'), htpy_iff.2 (q.trans e')⟩⟩
 
 variable (u Y) in
 def mv : (ℕ → End Y) →+* End ((tens u).cx.obj (pi fun _ : ℕ => Y)) := ((tens u).lift _).map.comp (piEnd fun _ => Y)
@@ -163,23 +131,5 @@ theorem exists_move_equiv : ∃ m : Summand u (seq fun n => z ^ n), Nonempty (Ho
   obtain ⟨m, k, -⟩ := exists_moved M e h s m₀
   obtain ⟨m', k', -⟩ := exists_compl m bot_le id
   exact ⟨m', ⟨k.trans k'.symm⟩⟩
-
-theorem move : ∃ (ι : (tens a).cx.obj m₀.P ⟶ (tens u).cx.obj (pi fun _ : ℕ => Y)) (π : _ ⟶ _), Htpy (ι ≫ π) (𝟙 _) ∧
-      (∀ f, Htpy (ι ≫ (mv u Y fun _ => f) ≫ π) ((tens a).cx.map (act m₀ f))) ∧
-      (∀ f : End Y, Htpy (f ≫ z) (z ≫ f) → Htpy ((mv u Y fun _ => f) ≫ π ≫ ι) (π ≫ ι ≫ mv u Y fun _ => f)) ∧
-      ∀ Q : ℕ → A[X], (∀ n, IsUnit (x ((Q n).coeff 0))) → ∃ g,
-        Htpy (g ≫ mv u Y fun n => aeval z (Q n)) (𝟙 _ - π ≫ ι) ∧ Htpy ((mv u Y fun n => aeval z (Q n)) ≫ g) (𝟙 _ - π ≫ ι) := by
-  obtain ⟨m, k⟩ := exists_moved M e h s m₀
-  obtain ⟨ι, π, h₁, h₂, h₃, h₄⟩ := exists_retract m k
-  refine ⟨ι, π, h₁, h₂, fun f c => h₃ _ (comm_proj m ?_), fun Q uQ => h₄ _ ?_⟩
-  · rw [commute_iff_eq, ← map_mul, ← map_mul, ← map_mul, ← map_mul, ← hoEnd_eq]
-    exact ⟨(tens u).F.mapHomotopy (htpy_piMap (Y := fun _ : ℕ => Y) fun n => (hoEnd_comm f (z ^ n)).2
-      (by rw [map_pow]; exact ((hoEnd_comm z f).1 c).symm.pow_right n)).some⟩
-  · choose q G k using fun n => bezout z (Q n) (n + n) 0
-    refine exists_inv m (((tens u).lift _).sharp s) (G := mv u Y fun n => aeval z (G n)) (q := mv u Y fun n => aeval z (q n))
-      (unit_pow M uQ fun n => n + n) ?_ ((Commute.pi fun n => (Commute.all (Q n) (G n)).map (aeval z)).map _)
-      ((Commute.pi fun n => (commute_aeval z (Q n)).symm.pow_right n).map _)
-    rw [← map_one (mv u Y), ← mv_smul, ← map_mul, ← map_mul, ← map_mul, ← map_add]
-    exact congrArg _ (funext fun n => by simpa [pow_add] using k n)
 
 end ArtinAllFields.OperatorCalculus.OperatorSummand

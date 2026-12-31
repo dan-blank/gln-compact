@@ -16,5 +16,4 @@ def CondResLow : Prop := ∀ (a : LocalCorrespondence.ArtinMapFamily) (ε : Loca
     (∃ w : y.W, ArtinGalois.EllipticPrimeRank.Congr y ϖ (e - 1) (a y w : y.K) ∧ LocalCorrespondence.LF.deg w = 0 ∧ χ.ρ w ≠ 1) →
     ∀ χ' : LocalCorrespondence.WD z 1, LocalCorrespondence.WD.IsRes j χ χ' → e ≤ ArtinGalois.AutomorphicAnalyticInputs.weilDeligneArtinConductor ε χ' + C
 
-def TopSuppR2 : Prop := SupportRestrictsAtFinitePlaces → Step2c → ArtinGalois.BoundedStepLemmas.StepCond → FiniteInertialTypesBoundedCond → CondResLow → ArtinGalois.BoundedStepLemmas.TopSupp
 end ArtinGalois.InertialTypeConductor

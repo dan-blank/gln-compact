@@ -31,18 +31,12 @@ theorem IsNearZeroDeRham.mono {κ κ' N N' : ℕ} {z : BdRPlus p} (h : IsNearZer
 theorem IsNearZeroDeRham.pmul {κ N : ℕ} {z : BdRPlus p} (h : IsNearZeroDeRham κ N z) (c : ℕ) : IsNearZeroDeRham κ (N + c) ((p : BdRPlus p) ^ c * z) := by
   obtain ⟨r, d, rfl⟩ := h
   exact ⟨r, p ^ c * d, by ring⟩
-theorem IsNearZeroDeRham.near_mul_ainf {κ N : ℕ} {z : BdRPlus p} (h : IsNearZeroDeRham κ N z) (a : Ainf p) : IsNearZeroDeRham κ N (z * aD p a) := by
-  obtain ⟨r, d, rfl⟩ := h
-  exact ⟨r * a, d * aD p a, by rw [map_mul]; ring⟩
 theorem IsNearZeroDeRham.mul_bd {κ N c : ℕ} {z w : BdRPlus p} (hz : IsNearZeroDeRham κ (N + c) z) (hw : Bd κ c w) : IsNearZeroDeRham κ N (z * w) := by
   obtain ⟨r, d, rfl⟩ := hz
   obtain ⟨r', d', e⟩ := hw
   refine ⟨r * r', (p : BdRPlus p) ^ N * aD p r * d' + d * w, ?_⟩
   rw [map_mul]
   linear_combination (p : BdRPlus p) ^ N * aD p r * e
-theorem IsNearZeroDeRham.near_succ_xi_mul {κ N : ℕ} {z : BdRPlus p} (h : IsNearZeroDeRham κ N z) : IsNearZeroDeRham (κ + 1) N (xiBdRPlus p * z) := by
-  obtain ⟨r, d, rfl⟩ := h
-  exact ⟨xi p * r, d, by rw [map_mul]; ring⟩
 theorem IsNearZeroDeRham.near_xi_pow_mul {κ N : ℕ} (d : BdRPlus p) : IsNearZeroDeRham κ N (xiBdRPlus p ^ κ * d) := ⟨0, d, by simp⟩
 theorem IsNearZeroDeRham.near_p_pow_mul_of_ainf {κ N : ℕ} (r : Ainf p) : IsNearZeroDeRham κ N ((p : BdRPlus p) ^ N * PadicHodge.aD p r) := ⟨r, 0, by simp⟩
 theorem IsNearZeroDeRham.σ {κ N : ℕ} {z : BdRPlus p} (h : IsNearZeroDeRham κ N z) (g : Γ p) : IsNearZeroDeRham κ N (σDp g z) := by
@@ -92,11 +86,6 @@ theorem Bd.bounded_of_ainf {κ : ℕ} (r : Ainf p) : Bd κ 0 (PadicHodge.aD p r)
 theorem Bd.ex (κ : ℕ) (z : BdRPlus p) : ∃ c, Bd κ c z := by
   obtain ⟨c, r, d, e⟩ := D_bdd z κ
   exact ⟨c, r, d, e⟩
-theorem Bd.pmul {κ c : ℕ} {z : BdRPlus p} (h : Bd κ c z) (c' : ℕ) : Bd κ c ((p : BdRPlus p) ^ c' * z) := by
-  obtain ⟨r, d, e⟩ := h
-  exact ⟨(p : Ainf p) ^ c' * r, (p : BdRPlus p) ^ c' * d, by
-    simp only [map_mul, map_pow, map_natCast]; linear_combination (p : BdRPlus p) ^ c' * e⟩
-
 theorem mem_of_fix {M : IntermediateField ℚ_[p] (Qp p)} {a : Qp p} (h : ∀ g ∈ M.fixingSubgroup, g a = a) : a ∈ M := by
   rw [← InfiniteGalois.fixedField_fixingSubgroup M]
   exact fun g => h g.1 g.2

@@ -203,22 +203,11 @@ theorem extend_push (h' : W'.EnlargeOn N' Q Q' T') (hM' : Lives u m' T' M') (hW 
   h'.extend_eq hM' (((h.extend_mem hM hv).push φ).mono hW hN)
     (fun q hq _ => by simp [h.extend_off hM hv q hq]) (by rw [cut_push φ.map_zero, h.cut_extend hM hv])
 
-theorem extend_extend (h' : W.EnlargeOn N Q' Q'' T) (h'' : W.EnlargeOn N Q Q'' T) (hv : W.Mem N Q v) :
-    W.extend N Q' Q'' (W.extend N Q Q' v) = W.extend N Q Q'' v := by
-  have H := h.extend_mem hM hv
-  refine (h''.extend_eq hM (h'.extend_mem hM H)
-    (fun q hq g => by rw [h'.extend_inl hM H, h.extend_off hM hv q hq]) ?_).symm
-  rw [← cut_cut (Finset.disjSum_mono h.subset h.subset), h'.cut_extend hM H, h.cut_extend hM hv]
-
 @[simps] noncomputable def map (S : Type) [Semiring S] [Module S M] [SMulCommClass S R M] :
     W.sec S N Q M →ₗ[S] W.sec S N Q' M where
   toFun v := ⟨W.extend N Q Q' v, h.extend_mem hM v.2⟩
   map_add' a b := Subtype.ext (h.extend_add hM a.2 b.2)
   map_smul' s a := Subtype.ext (h.extend_push hM h hM le_rfl le_rfl (DistribSMul.toLinearMap R M s) a.2)
-
-omit h in
-theorem extend_self (h : W.EnlargeOn N Q Q T) (hv : W.Mem N Q v) : W.extend N Q Q v = v :=
-  h.extend_eq hM hv hv.isFn.inl.supp hv.isFn.cut_eq
 
 end EnlargeOn
 

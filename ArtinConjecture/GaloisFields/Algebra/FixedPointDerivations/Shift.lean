@@ -255,11 +255,6 @@ end ArtinGaloisProofs.F8A_tw
 
 namespace ArtinGalois.FA
 
-theorem fixed_point_derivations_holds : TwistedTraceLemmaOfAbstract := by
-  intro hset hcore p _ O _ _ _ _ _ _ m f _ q _ hq γB hγ 𝕂 _ _ _ _ _ D hD1 hD2 𝒜 _ _ _ γ hγA het
-  obtain ⟨hR, hRb, hdom, hchar, hex, -⟩ := hset p O m f q hq
-  exact ArtinGaloisProofs.F8A_tw.fixed_point_derivations_at_prime hcore O m f q hR hRb hdom hchar hex γB hγ 𝕂 D hD1 hD2 𝒜 γ hγA het
-
 theorem fixed_point_derivations_variant_holds : SpecialPrimeTwistedTraceOfAbstract := by
   intro hset hcore p _ O _ _ _ _ _ _ m f _ q _ hq hsp γB hγ 𝕂 _ _ _ _ _ D hD1 hD2 𝒜 _ _ _ γ hγA het
   obtain ⟨hR, hRb, hdom, hchar, hex, -⟩ := hset p O m f q hq hsp

@@ -47,9 +47,6 @@ def SplitOrbitalStepOn (P : ℕ → ℕ → ℕ → Prop) : Prop := ∀ (G : Glo
         Q.OjS (m + 1) (r' + 1) j (fun s => ∫ z : (Fin (r' + 1) → Q.x.K) × (Fin (r' + 1) → Q.x.K),
           (∫ x : (Fin (r' + 1) → Q.x.K) × (Fin (r' + 1) → Q.x.K), η x * (Q.D.ψ (-(∑ i, x.1 i * z.1 i) + ∑ i, x.2 i * z.2 i) : ℂ) ∂((Measure.pi fun _ => Q.D.dx).prod (Measure.pi fun _ => Q.D.dx))) *
           Φ ((upperUnipotentColumn (m + 1) (r' + 1) j z.1)⁻¹ * s * upperUnipotentColumn (m + 1) (r' + 1) j z.2) ∂((Measure.pi fun _ => Q.D.dx).prod (Measure.pi fun _ => Q.D.dx))) g₁.val g₂.val
-def SplitOrbitalStepZero : Prop := SplitOrbitalStepOn (F := F) (k := k) fun n r j => j + r ≤ n
-def SplitOrbitalStepPos : Prop := SplitOrbitalStepOn (F := F) (k := k) fun n r j => n < j + r
-
 def SplitLastOrbitUnfolding : Prop := ∀ (G : Glob F k) (m r' : ℕ), 2 * (r' + 1) < m + 1 →
   ∀ (Q : QS G) (a : LocalCorrespondence.ArtinMapFamily) (εf : LocalCorrespondence.EpsilonFactorFunction) (rr : LocalCorrespondence.Rec), LocalCorrespondence.IsLocalLanglandsData a εf rr → IsCompactMeasureNormalized Q.D → IsCompactMeasureNormalized Q.Dy → ∃ c : kˣ,
     ∀ (ω : Q.x.Kˣ →* ℂˣ) (Φ : Matrix (Fin (m + 1)) (Fin (m + 1)) Q.x.K → ℂ), Q.Test ω Φ → ∀ g₁ g₂ : Q.x.G (r' + 1),
@@ -57,9 +54,5 @@ def SplitLastOrbitUnfolding : Prop := ∀ (G : Glob F k) (m r' : ℕ), 2 * (r' +
         ((‖algebraMap k Q.x.K c‖ * ‖algebraMap k Q.x.K (G.c.σ c)‖ : ℝ) : ℂ) ^ (1 / 2 : ℂ) * ∫ b : QL.Tri (r' + 1) → Q.x.K,
           Q.SplitPartialOrbitalIntegral (m + 1) (r' + 1) Φ (Q.uT b * g₁.val) g₂.val (Q.eLastS (r' + 1)) * conj (Q.splitUnipotentCharacter b) ∂Measure.pi fun _ => Q.splitQuotientMeasure
 
-def SplitOrbitalStepZeroAllFields : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], SplitOrbitalStepZero (F := F) (k := k)
-def SplitOrbitalStepPosAllFields : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], SplitOrbitalStepPos (F := F) (k := k)
 def SplitLastOrbitUnfoldingAllFields : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], SplitLastOrbitUnfolding (F := F) (k := k)
-def SplitIterationOfSteps : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], SplitOrbitalStepZero (F := F) (k := k) → SplitOrbitalStepPos (F := F) (k := k) → SplitLastOrbitUnfolding (F := F) (k := k) →
-  SplitOrbitalIteration (F := F) (k := k)
 end ArtinGalois.EllipticWhittakerLocal

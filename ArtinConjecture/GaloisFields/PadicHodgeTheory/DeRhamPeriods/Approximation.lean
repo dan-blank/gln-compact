@@ -127,15 +127,5 @@ theorem filtrationIdeal_eq_span_pow (k : ℕ) : ThetaKernelPower p k = Ideal.spa
     rw [kerP_eq, Ideal.map_span, Set.image_singleton]; rfl
   rw [ThetaKernelPower, e, Ideal.span_singleton_pow]
 
-theorem approx (k : ℕ) (b : BdRPlus p) : ∃ (m : ℕ) (a : Ainf p), (p : BdRPlus p) ^ m * b - ainfToBdRPlus p a ∈ ThetaKernelPower p k := by
-  obtain ⟨r, d, hrd⟩ := D_dense b k
-  obtain ⟨m, a, hma⟩ := ainfP_exists_p_pow_mul_eq_algebraMap r
-  refine ⟨m, a, ?_⟩
-  rw [filtrationIdeal_eq_span_pow, Ideal.mem_span_singleton]
-  refine ⟨(p : BdRPlus p) ^ m * d, ?_⟩
-  have e : ainfToBdRPlus p a = algebraMap (AinfP p) (BdRPlus p) ((p : AinfP p) ^ m * r) := by
-    rw [hma]; rfl
-  rw [e, map_mul, map_pow, map_natCast, hrd]; ring
-
 end
 end ArtinGaloisProofs.annulusLayerToBdRPlus_of_level_of_limit

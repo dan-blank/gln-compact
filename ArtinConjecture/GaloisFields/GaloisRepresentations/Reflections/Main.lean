@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.GaloisRepresentations.Reflections.AnticyclotomicElement
+import ArtinConjecture.GaloisFields.GaloisRepresentations.Reflections.AdditiveCharacterPowers
 import ArtinConjecture.GaloisFields.Statements.ResidualImage.EigenvalueComplexConjugation
 
 set_option autoImplicit false

@@ -18,12 +18,6 @@ theorem aff_one (x : d → L.X) : L.aff 1 b x = x + L.cen b := by
 
 @[simp] theorem aff_id (x : d → L.X) : L.aff 1 0 x = x := by ext i; simp [aff_one, cen]
 
-theorem aff_aff (x : d → L.X) : L.aff g b (L.aff g' b' x) = L.aff (g * g') (g *ᵥ b' + b) x := by
-  ext i
-  simp only [aff, smul_add, Finset.smul_sum, Finset.sum_add_distrib, Matrix.mul_apply, Finset.sum_smul, mul_smul,
-    Pi.add_apply, add_smul, Matrix.mulVec, dotProduct, add_assoc]
-  rw [Finset.sum_comm]
-
 theorem Adm.rad (h : L.Adm ρ g b) : Rad ρ := ⟨fun i => norm_pos_iff.1 ((norm_nonneg _).trans_lt (h.cen i)), h.lt⟩
 
 theorem Adm.one (h1 : ∀ i, ‖ρ i‖ < 1) (h2 : ∀ i, ‖b i • L.ξ‖ < ‖ρ i‖) (h3 : ∀ i j, ‖ρ j‖ ^ p ^ f < ‖ρ i‖) : L.Adm ρ 1 b :=
@@ -66,10 +60,6 @@ theorem _root_.ArtinSoluble.P.Phase.Teich.Conv.mono {V : Type} [SeminormedAddCom
     (h0 : ∀ i, ρ i ≠ 0) (h : ∀ i, ‖ρ i‖ ≤ ‖ρ' i‖) : τ.Conv ρ' t :=
   squeeze_zero (fun _ => by positivity) (fun β => mul_le_mul_of_nonneg_left (weight_anti h0 h β) (norm_nonneg _)) ht
 
-theorem _root_.ArtinSoluble.P.Phase.Teich.Decay.mono (ht : τ.Decay f ρ t) (h0 : ∀ i, ρ i ≠ 0) (h : ∀ i, ‖ρ i‖ ≤ ‖ρ' i‖) :
-    τ.Decay f ρ' t :=
-  Exists.imp (fun _ H k β hk => (mul_le_mul_of_nonneg_left (weight_anti h0 h β) (norm_nonneg _)).trans (H k β hk)) ht
-
 theorem sum_weight {ι : Type} (s : Finset ι) (c t : ι → R) {w : ℝ} (hw : 0 ≤ w) :
     ‖∑ i ∈ s, c i * t i‖ * w ≤ ∑ i ∈ s, ‖c i‖ * (‖t i‖ * w) := by
   simp only [← mul_assoc, ← Finset.sum_mul]
@@ -110,54 +100,6 @@ theorem op_indep (h' : L.Adm ρ' g b) : L.op τ.tm ρ (L.aff g b) m = L.op τ.tm
 theorem ker_map {R' : Type} [NormedCommRing R'] (φ : R →+* R') (hφ : Continuous φ) (α β : Idx p d) :
     φ (L.ker τ.tm ρ (L.aff g b) m α β) = L.ker (fun x => φ (τ.tm x)) ρ (L.aff g b) m α β :=
   (Tendsto.limUnder_eq (((hφ.tendsto _).comp ((isLaurentAnalyticOn_kernel h hm _).tendsto_avg_principalPart₂ h.rad α)).congr (by simp [avg]))).symm
-
-theorem ker_mul_le (α β : Idx p d) (r : R) :
-    ‖L.ker τ.tm ρ (L.aff g b) m α β * r‖ ≤ ‖τ.tm (mon ρ α.1)‖ * (‖r‖ * ‖τ.tm (mon ρ (-β.1))‖) :=
-  (norm_mul_le_of_le (ker_le h hm α β) le_rfl).trans_eq (by ring)
-
-theorem hasSum_op (ht : τ.Conv ρ t) (α : Idx p d) :
-    HasSum (fun β => L.ker τ.tm ρ (L.aff g b) m α β * t β) (L.op τ.tm ρ (L.aff g b) m t α) :=
-  (summable_of_le (by simpa using Tendsto.const_mul ‖τ.tm (mon ρ α.1)‖ ht) fun β => ker_mul_le (τ := τ) h hm α β (t β)).hasSum
-
-theorem op_sum {ι : Type} (s : Finset ι) (c : ι → R) {t : ι → Idx p d → R} (ht : ∀ i ∈ s, τ.Conv ρ (t i)) (α : Idx p d) :
-    L.op τ.tm ρ (L.aff g b) m (fun β => ∑ i ∈ s, c i * t i β) α = ∑ i ∈ s, c i * L.op τ.tm ρ (L.aff g b) m (t i) α := by
-  rw [← (hasSum_sum fun i hi => (hasSum_op h hm (ht i hi) α).mul_left (c i)).tsum_eq]
-  exact tsum_congr fun β => by simp only [Finset.mul_sum, mul_left_comm]
-
-theorem op_principalPart₂ {S : Set d} (hF : L.IsLaurentAnalyticOn τ S (L.torus ρ) F) :
-    L.op τ.tm ρ (L.aff g b) m (L.pp τ.tm ρ F) = L.pp τ.tm ρ fun x => τ.tm (m x) * F (L.aff g b x) := by
-  ext α
-  have hρ := h.rad
-  refine sub_eq_zero.1 (hF.ext hρ.dom (fun F => L.op τ.tm ρ (L.aff g b) m (L.pp τ.tm ρ F) α -
-    L.pp τ.tm ρ (fun x => τ.tm (m x) * F (L.aff g b x)) α) ‖τ.tm (mon ρ α.1)‖ (fun F G a c => ?_) (fun F δ _ a c => ?_) fun r β _ => ?_)
-  · simp only [op, principalPart_add₂ hρ a c, mul_add]
-    rw [principalPart_add₂ hρ (isLaurentAnalyticOn_mul_comp_affine h hm a) (isLaurentAnalyticOn_mul_comp_affine h hm c),
-      (hasSum_op h hm (principalPart_converges hρ a) α).summable.tsum_add (hasSum_op h hm (principalPart_converges hρ c) α).summable]
-    ring
-  · exact norm_sub_le_of_le_ultrametric₂ (IsUltrametricDist.norm_tsum_le_of_forall_le_of_nonneg (by positivity) fun β =>
-      (ker_mul_le h hm α β _).trans (mul_le_mul_of_nonneg_left (norm_principalPart_mul_le₂ hρ a c β) (norm_nonneg _)))
-      (norm_principalPart_le₃ hρ (isLaurentAnalyticOn_mul_comp_affine h hm a) (fun x hx => nmul (τ.le_one (hm.2 x)) (c _ (h.mapsTo hx))) α)
-  simp only [op, principalPart_monomial hρ, sub_eq_zero]
-  by_cases k : ∀ i, 0 < (-β) i
-  · rw [tsum_eq_single ⟨-β, k⟩ fun γ e => by rw [if_neg fun c => e (Subtype.ext c), mul_zero], if_pos rfl, mul_comm]
-    have := principalPart_sum₂ (τ := τ) hρ {()} (fun _ => r) (fun _ _ => isLaurentAnalyticOn_kernel h hm β) α
-    simpa only [ker, Finset.sum_singleton, neg_neg, map_mul, mul_left_comm r] using this.symm
-  · obtain ⟨i, hi⟩ := not_forall.1 k
-    rw [principalPart_eq_zero_of_holomorphic hρ (isLaurentAnalyticOn_mul_comp_affine h hm (.term (S := {i}ᶜ) r β (by simpa using hi))) (i := i) (by simp)]
-    have (γ : Idx p d) : γ.1 ≠ -β := fun e => k (e ▸ γ.2)
-    simp [this]
-
-theorem op_fn (ht : τ.Conv ρ t) :
-    L.op τ.tm ρ (L.aff g b) m t = L.pp τ.tm ρ fun x => τ.tm (m x) * L.fn τ t (L.aff g b x) := by
-  rw [← op_principalPart₂ h hm (isLaurentAnalyticOn_fn_of_converges ht), principalPart_fn_eq_self h.rad ht]
-
-theorem op_conv (ht : τ.Conv ρ t) : τ.Conv ρ (L.op τ.tm ρ (L.aff g b) m t) := by
-  rw [op_fn h hm ht]; exact principalPart_converges h.rad (isLaurentAnalyticOn_mul_comp_affine h hm (isLaurentAnalyticOn_fn_of_converges ht))
-
-theorem op_op (h' : L.Adm ρ g' b') (hm' : L.IsMul m') (ht : τ.Conv ρ t) :
-    L.op τ.tm ρ (L.aff g b) m (L.op τ.tm ρ (L.aff g' b') m' t) =
-      L.pp τ.tm ρ fun x => τ.tm (m x * m' (L.aff g b x)) * L.fn τ t (L.aff g' b' (L.aff g b x)) := by
-  rw [op_fn h' hm' ht, op_principalPart₂ h hm (isLaurentAnalyticOn_mul_comp_affine h' hm' (isLaurentAnalyticOn_fn_of_converges ht))]; simp only [map_mul, mul_assoc]
 
 end
 end ArtinSoluble.P.Phase.LT

@@ -30,8 +30,6 @@ def reductionModScalar {R G : Type} [CommRing R] [Group G] (q : R) (W : Rep.{0} 
 def toReductionModScalar {R G : Type} [CommRing R] [Group G] (q : R) (W : Rep.{0} R G) : W ⟶ reductionModScalar q W :=
   Rep.ofHom ⟨Submodule.mkQ _, fun _ => rfl⟩
 
-def smulIdHom {R G : Type} [CommRing R] [Group G] (q : R) (W : Rep.{0} R G) : W ⟶ W := q • 𝟙 W
-
 theorem toReductionModScalar_zero {R G : Type} [CommRing R] [Group G] (q : R) (W : Rep.{0} R G) (w : W) :
     (toReductionModScalar q W).hom w = 0 ↔ ∃ y, q • y = w := Submodule.Quotient.mk_eq_zero _
 

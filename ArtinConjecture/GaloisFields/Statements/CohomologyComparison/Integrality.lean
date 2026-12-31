@@ -23,6 +23,4 @@ def HeckeEigenvalueIntegral : Prop := ∀ (B : Base) (D : Datum B) (φ : Ramanuj
     ∀ (i : ℕ) (v : σw.V) (e : ℂ), 0 < i → i < D.N → v ≠ 0 → v ∈ ArtinGalois.ParahoricJacquetModule.InvertiblePartEigenspace σw (D.N - 1) cc ϖ χw → e ≠ 0 →
       ArtinGalois.ParahoricJacquetModule.GEv (ArtinGalois.ParahoricJacquetModule.hkJ σw (D.N - 1) χw (ArtinGalois.CyclicBaseChangeInputs.lp i ϖ)) e v → vq * (i * (D.N - i) / 2 : ℝ) + S i ≤ ArtinGalois.ParahoricJacquetModule.val B.iC e
 def IntegralityOfCentralAndEigenvalue : Prop := CentralCharacterIntegral → HeckeEigenvalueIntegral → CuspFormLocalIntegrality
-def CountOpsN : Prop := (∀ {B : Base} (D : Datum B), ArtinGalois.CuspidalCohomologyInputs.P2c D ∧ ArtinGalois.CuspidalCohomologyInputs.BottomDegreeDescription D) → ArtinGalois.ParahoricJacquetModule.OrdinaryEigenspaceLine → ArtinGalois.ParahoricJacquetModule.TwoBlockEigenspaceLine →
-  ArtinGalois.CuspidalCohomologyInputs.GenIn → ArtinGalois.CuspidalCohomologyInputs.FlathFactorisationOpenLevel → ArtinGalois.Fam.StrongMultiplicityOneHypothesis → LocalCorrespondence.LLC → PadicComplexComparison → CuspFormLocalIntegrality → CountOps
 end ArtinGalois.Fam

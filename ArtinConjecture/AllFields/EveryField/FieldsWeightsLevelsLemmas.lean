@@ -8,7 +8,6 @@ variable {p : ℕ} [Fact p.Prime] {g x : 𝔾 p} {w : Place p} {s : PadicAbsolut
 namespace Const
 variable (C : Const p)
 
-theorem eps_dec : eps p (C.B.dec g s) = eps p (C.B.dec₀ s) := by simp [ArtinSoluble.L.Base.dec_apply]
 theorem sgn_inv : C.sgn g⁻¹ = C.sgn g := funext fun _ => by simp
 
 theorem place_mem_P : C.B.place g ∈ C.E.P ↔ g ∈ C.E.E := by
@@ -22,13 +21,7 @@ theorem place_mem_image (P : (Fin 3 → ℤˣ) → Prop) : C.B.place g ∈ C.B.p
 
 theorem place_mem_oct_iff_sgn_eq {t} : C.B.place g ∈ C.wildPlacesOfSign t ↔ C.sgn g = t := C.place_mem_image (· = t)
 theorem place_mem_V : C.B.place g ∈ C.V ↔ C.sgn g = 1 := C.place_mem_oct_iff_sgn_eq
-theorem place_mem_half : C.B.place g ∈ C.half ↔ C.sgn g 0 = -1 := C.place_mem_image (· 0 = -1)
 theorem V_subset : C.V ⊆ pPlaces p := fun _ ⟨_, _, e⟩ => e ▸ C.B.place_mem _
-theorem half_subset : C.half ⊆ pPlaces p := fun _ ⟨_, _, e⟩ => e ▸ C.B.place_mem _
-theorem notMem_half (h : w ∈ C.V) : w ∉ C.half := by
-  obtain ⟨g, h : _ = _, rfl⟩ := h
-  rw [place_mem_half, h]; decide
-
 theorem h_rev (i : Fin C.N) : C.h i.rev = -C.h i := by
   have := i.2
   rw [h, h, ← mul_neg, Fin.val_rev]; congr 1; simp only [N] at *; omega
@@ -175,8 +168,6 @@ theorem Level.le_add (S : A.Level) (h : w ∈ A.set) : S ≤ S.add h := fun _ =>
 theorem Level.mem_add (S : A.Level) (h : w ∈ A.set) : w ∈ (S.add h).1 := Or.inr (w.mem_prime_self _)
 theorem Level.isDeep (S : A.Level) : S.1.IsDeep := fun w h => (S.2.2 w h).imp_right (Cls.isDeep · _)
 theorem Level.isLevel (S : A.Level) : ArtinSoluble.IsLevel D.F S.1.set := ⟨⟨S.2.1, S.1.isLevel.finite⟩, S.1.isLevel.pPlaces_subset⟩
-theorem Level.split (S : A.Level) (h : w ∈ S.1) : w.Split D.F D.L :=
-  (S.2.2 w h).elim D.split fun m _ k => D.Γ_le_L (A.split w m k.1)
 end Cls
 end Setting
 end ArtinAllFields.EF

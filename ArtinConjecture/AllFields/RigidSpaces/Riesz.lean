@@ -134,14 +134,6 @@ theorem exists_norm (Q : A[X]) (hn : n ≠ 0) : ∃ Q' : A[X], Q'.coeff 0 = Q.co
     have c : (compRingHom (X ^ n : A[X])).comp C = C := RingHom.ext fun _ => C_comp
     exact ⟨q.eval₂ (compRingHom (X ^ n)) X, by simpa [eval₂_map, c] using congr(eval₂ (compRingHom (X ^ n : A[X])) X $e.symm)⟩
 
-theorem shift_aeval (k : ℤ) (q : A[X]) :
-    RankAt x (aeval (End.of ((shiftFunctor (Cx A) k).map z)) q : End _) i r ↔ RankAt x (aeval z q : End Y) (i + k) r := by
-  let φ : End Y →ₐ[A] End ((shiftFunctor (Cx A) k).obj Y) :=
-    ⟨⟨⟨⟨(shiftFunctor (Cx A) k).map, rfl⟩, fun _ _ => rfl⟩, rfl, fun _ _ => rfl⟩, fun _ => rfl⟩
-  change RankAt x (aeval (φ z) q : End _) i r ↔ _
-  rw [aeval_algHom_apply, rankAt_iff, rankAt_iff]
-  exact exists_congr fun c => and_congr_right' (HasRankModIdealHomotopy.shift (f := c • aeval z q) k)
-
 end RieszCalculus
 
 theorem SplitAt.mono (h : SplitAt x z i n) {m : ℕ} (hm : n ≤ m) : SplitAt x z i m := by
@@ -216,23 +208,9 @@ theorem riesz_pow (hn : n ≠ 0) : Riesz x (z ^ n) ↔ Riesz x z := by
       (exists_norm Q hn).imp fun _ k => ⟨by rw [k.1, map_pow]; exact v.pow _, k.2⟩
     rwa [map_pow, aeval_X] at this
 
-theorem riesz_shift (k : ℤ) : Riesz x (End.of ((shiftFunctor (Cx A) k).map z)) ↔ Riesz x z := by
-  simp only [Riesz, splitAt_iff, shift_aeval]
-  exact ⟨fun h i => by simpa only [sub_add_cancel] using h (i - k), fun h i => h _⟩
-
-theorem nil_shift (k : ℤ) : Nil x (End.of ((shiftFunctor (Cx A) k).map z)) ↔ Nil x z := by
-  have := fun i n => shift_aeval (x := x) (z := z) (i := i) (r := 0) k (X ^ n)
-  simp only [map_pow, aeval_X] at this
-  simp only [Nil, this]
-  exact ⟨fun h i => by simpa only [sub_add_cancel] using h (i - k), fun h i => h _⟩
-
 theorem Riesz.of_factor (h : Riesz x z') (a : Y ⟶ Y') (b : Y' ⟶ Y) (e : Null x (z ^ n - End.of (a ≫ b) : End Y))
     (c : Null x (z ≫ a - a ≫ z') ∨ Null x (z' ≫ b - b ≫ z)) : Riesz x z := fun i =>
   let ⟨_, k⟩ := h i; ⟨_, transfer k (dom_factor a b e c)⟩
-
-theorem Nil.of_factor (h : Nil x z') (a : Y ⟶ Y') (b : Y' ⟶ Y) (e : Null x (z ^ n - End.of (a ≫ b) : End Y))
-    (c : Null x (z ≫ a - a ≫ z') ∨ Null x (z' ≫ b - b ≫ z)) : Nil x z := fun i =>
-  transfer_nil (h i) (dom_factor a b e c)
 
 def WeakKer (f : Y' ⟶ Y) (g : Y ⟶ Y'') : Prop := ∀ (W : Cx A) (k : W ⟶ Y), Htpy (k ≫ g) 0 → ∃ l : W ⟶ Y', Htpy k (l ≫ f)
 
@@ -265,26 +243,5 @@ theorem WeakKer.splitAt {f : Y' ⟶ Y} {g : Y ⟶ Y''} (h : WeakKer f g) (cf : N
   obtain ⟨⟨r', a'⟩, Q', u', b'⟩ := splitAt_iff.1 h''
   exact splitAt_iff.2 ⟨⟨_, of_dvd (middle h cf cg a a') ⟨1, by ring⟩⟩, Q * Q', by rw [mul_coeff_zero, map_mul]; exact u.mul u',
     of_dvd (middle h cf cg b b') ⟨1, by ring⟩⟩
-
-theorem WeakKer.nil {f : Y' ⟶ Y} {g : Y ⟶ Y''} (h : WeakKer f g) (cf : Null x (z' ≫ f - f ≫ z)) (cg : Null x (z ≫ g - g ≫ z''))
-    (h' : Nil x z') (h'' : Nil x z'') : Nil x z := fun i =>
-  let ⟨n, k⟩ := h' i
-  transfer_nil (n := n) (h'' i) fun _ _ e => middle (r := 0) h cf cg (by rwa [map_pow, aeval_X]) e
-
-theorem riesz_of_cross {C' C'' : Cx A} {a : C' ⟶ Y} {b : Y ⟶ C''} {f : Y' ⟶ Y} {g : Y ⟶ Y''} (ha : WeakKer a g) (hb : WeakKer f b)
-    (cf : Null x (z' ≫ f - f ≫ z)) (cg : Null x (z ≫ g - g ≫ z'')) (pole : Null x (a ≫ (z ^ n : End Y) ≫ b))
-    (h' : Riesz x z') (h'' : Riesz x z'') : Riesz x z := fun i => by
-  have key : ∀ {p q : A[X]} {r r' : ℕ}, RankAt x (aeval z' p : End Y') i r → RankAt x (aeval z'' q : End Y'') i r' →
-      RankAt x (aeval z (p * (X ^ n * q)) : End Y) i (r' + 0 + r) := by
-    intro p q r r' s t
-    rw [map_mul, map_mul, map_pow, aeval_X]
-    have k := ghost ha ((near (comm_aeval cg q i)).2 (t.precomp g)) (pole i)
-    exact ghost (α := (z ^ n * aeval z q : End Y)) hb k ((near (comm_aeval cf p i)).1 (s.postcomp f))
-  obtain ⟨k, h'⟩ := h' i
-  obtain ⟨m, h''⟩ := h'' i
-  obtain ⟨⟨r, a⟩, Q, u, b⟩ := splitAt_iff.1 h'
-  obtain ⟨⟨r', a'⟩, Q', u', b'⟩ := splitAt_iff.1 h''
-  exact ⟨k + n + m, splitAt_iff.2 ⟨⟨_, of_dvd (key a a') ⟨1, by ring⟩⟩, Q * Q', by rw [mul_coeff_zero, map_mul]; exact u.mul u',
-    of_dvd (key b b') ⟨1, by ring⟩⟩⟩
 
 end ArtinAllFields.OperatorCalculus

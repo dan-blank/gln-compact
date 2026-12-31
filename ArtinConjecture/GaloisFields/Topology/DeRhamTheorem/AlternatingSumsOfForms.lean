@@ -13,8 +13,6 @@ def sg (j : ℕ) : ℝ := (-1 : ℝ) ^ j
 
 theorem succ_relation (j : ℕ) : sg (j + 1) = - sg j := by simp [sg, pow_succ]
 
-theorem alternatingSign_mul_self (j : ℕ) : sg j * sg j = 1 := by simp [sg, ← mul_pow]
-
 abbrev c0 (f : F) : E [⋀^Fin 0]→L[ℝ] F := ContinuousAlternatingMap.constOfIsEmpty ℝ E (Fin 0) f
 
 theorem d_const (f : E [⋀^Fin n]→L[ℝ] F) (x : E) : extDeriv (fun _ : E => f) x = 0 := by

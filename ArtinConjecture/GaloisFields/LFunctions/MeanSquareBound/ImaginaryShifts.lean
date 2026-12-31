@@ -13,9 +13,6 @@ def ys : Kind B → List ℝ
   | .inl _ => [0]
   | .inr (_, _, z) => [0, z.im]
 
-lemma pt_im (M : Set B.Form) (κ : Kind B) (t : ℝ) : (pt W i M κ t).2.im = t := by
-  simp [pt]
-
 lemma rng_sub (κ : Kind B) : rng W c i κ ⊆ Set.Icc (-3 * W.H c i) (3 * W.H c i) := by
   rcases κ with π | ⟨π, π', z⟩
   · exact subset_refl _

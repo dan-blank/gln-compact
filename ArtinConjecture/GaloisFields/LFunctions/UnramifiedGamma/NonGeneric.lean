@@ -1,5 +1,6 @@
 import Functoriality.Statements.PadicGroups.LocalLanglands.Part02
-import ArtinConjecture.GaloisFields.Statements.UnramifiedFamilies.GammaMeasurable
+import ArtinConjecture.GaloisFields.Statements.UnramifiedFamilies.SymmetricMeasurability
+import ArtinConjecture.GaloisFields.Statements.LocalMeans.LocalValues
 set_option autoImplicit false
 open scoped Classical
 noncomputable section
@@ -57,8 +58,3 @@ theorem gam (D : LocalCorrespondence.Ms x) (τ τ' : LocalCorrespondence.Irr x n
       h.choose_spec.choose_spec.choose s * h.choose s / h.choose_spec.choose (1 - s) else (0 : ℂ)) e
 
 end ArtinGaloisProofs.NongenericGammaFactor
-
-theorem ArtinGalois.AutomorphicHeckeAnalysis.GammaFactorMeasurability.gammaIndependentOfNotGeneric_holds : ArtinGalois.AutomorphicHeckeAnalysis.GammaFactorMeasurability.GammaIndependentOfNotGeneric := by
-  unfold ArtinGalois.AutomorphicHeckeAnalysis.GammaFactorMeasurability.GammaIndependentOfNotGeneric
-  intro x D n m τ τ' σ hg s
-  exact ArtinGaloisProofs.NongenericGammaFactor.gam D τ τ' σ hg s

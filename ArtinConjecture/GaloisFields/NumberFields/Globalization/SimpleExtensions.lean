@@ -16,17 +16,11 @@ def comp {x y z : LF} (e0 : Ext x y) (e1 : Ext y z) : Ext x z where
     show e1.b (e0.b (algebraMap _ _ a)) = algebraMap _ _ (e1.f (e0.f a))
     rw [e0.comm, e1.comm]
 
-theorem comp_b {x y z : LF} (e0 : Ext x y) (e1 : Ext y z) (t : x.Kb) : (comp e0 e1).b t = e1.b (e0.b t) := rfl
-
 def idE (x : LF) : Ext x x where
   f := RingHom.id _
   cont := continuous_id
   b := RingEquiv.refl _
   comm := fun _ => rfl
-
-theorem f_eq_of_b {x y : LF} (e e' : Ext x y) (h : ∀ t, e.b t = e'.b t) (a : x.K) : e.f a = e'.f a := by
-  apply (algebraMap y.K y.Kb).injective
-  rw [← e.comm, ← e'.comm, h]
 
 theorem ext_of_sub {x y z : LF} (j : Ext x y) (e : Ext x z)
     (hsub : ∀ b : y.K, ∃ c : z.K, e.b.symm (algebraMap z.K z.Kb c) = j.b.symm (algebraMap y.K y.Kb b)) :

@@ -22,8 +22,6 @@ def vm (v : V → K) : V → ℂ := fun r => ι (v r)
 
 theorem vs_vm_cancel (v : V → K) : vs ι (vm ι v) = v := by funext r; simp [vs, vm]
 
-theorem vm_vs_cancel (v : V → ℂ) : vm ι (vs ι v) = v := by funext r; simp [vs, vm]
-
 theorem vm_mulVec_eq_map_mulVec (A : Matrix V V K) (v : V → K) : vm ι (A *ᵥ v) = A.map ι *ᵥ vm ι v := by
   funext r
   simp only [vm, Matrix.mulVec, dotProduct, map_sum, map_mul, Matrix.map_apply]

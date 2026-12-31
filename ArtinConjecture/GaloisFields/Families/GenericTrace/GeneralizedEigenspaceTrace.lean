@@ -150,10 +150,6 @@ theorem kill_smul (a : L) {v : Fin r → L} (hv : Kill T y Z B v) : Kill T y Z B
   obtain ⟨hz, e, he, h⟩ := hv
   exact ⟨Z.smul_mem a hz, e, he, by rw [mulVec_smul]; exact B.smul_mem a h⟩
 
-theorem kill_b {v : Fin r → L} (hv : Kill T y Z B v) (hG : v ∈ G) : v ∈ B := by
-  obtain ⟨_, e, he, h⟩ := hv
-  exact op_inj S he hG h
-
 theorem kill_sum {ι : Type} (s : Finset ι) : ∀ v : ι → Fin r → L, (∀ j ∈ s, Kill T y Z B (v j)) →
     ∑ j ∈ s, v j ∈ G → ∑ j ∈ s, v j ∈ B := by
   induction s using Finset.induction with

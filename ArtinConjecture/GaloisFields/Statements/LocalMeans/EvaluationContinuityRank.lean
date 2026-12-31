@@ -1,4 +1,5 @@
-import ArtinConjecture.GaloisFields.Statements.LocalMeans.EvaluationContinuity
+import ArtinConjecture.GaloisFields.Statements.LocalMeans.ContinuationRootBounds
+import ArtinConjecture.GaloisFields.Statements.ThetaSystems.LocalPolynomialMean
 set_option autoImplicit false
 namespace ArtinGalois.AutomorphicHeckeAnalysis.LocalContinuationWithRank
 def EvCont9c : Prop := ArtinGalois.AutomorphicHeckeAnalysis.Lf.LocalMeanWithTestPolynomial → ArtinGalois.BaseChangeLemmaOfInputs.WeylSU → ArtinGalois.BaseChangeLemmaOfInputs.WeylIntegrationSymplectic → ArtinGalois.AsaiFamilyMasses.SatakeBoundAndDual → ArtinGalois.AutomorphicHeckeAnalysis.FamilyMeanLocalValue.RootBd →

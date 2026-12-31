@@ -18,9 +18,6 @@ def tk (n : ℤ) : K ⊗[ℤ_[p]] BdR p := 1 ⊗ₜ tt p n
 
 theorem tPowTensor_mem_filtration (n : ℤ) : tk K n ∈ F K n := tmul_mem_F 1 (leadingTerm_tt_one n).mem
 
-theorem tk_neg_mul_tk (n : ℤ) : tk K (-n) * tk K n = 1 := by
-  rw [tk, tk, Algebra.TensorProduct.tmul_mul_tmul, one_mul, tt_neg]; rfl
-
 theorem tk_add_eq_mul (n m : ℤ) : tk K (n + m) = tk K n * tk K m := by
   rw [tk, tk, tk, Algebra.TensorProduct.tmul_mul_tmul, one_mul, tt_add]
 

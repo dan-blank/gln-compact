@@ -45,8 +45,6 @@ def evalAtPlace₂ (u : QPlace) : (Cx.Af (F.StageField m))ˣ →* (pt (F.field m
 def Sym (u : QPlace) (x : (Cx.Af (F.StageField m))ˣ) (g : GQ) : Prop := ∃ w : (pt (F.field m) u).W, w.1 = g ∧ WeilDeligneTheory.weilReciprocityMap _ w = evalAtPlace₂ u x
 
 theorem sym_symbol (u x) : Sym u x (F.symbol m u x) := ⟨_, rfl, invFun_eq (WeilDeligneTheory.F.rec_surj ClassFieldsTheory.classFieldTheory_of_reciprocity _ _)⟩
-theorem sym_one : Sym u (1 : (Cx.Af (F.StageField m))ˣ) 1 := ⟨1, rfl, by rw [MonoidHom.map_one, MonoidHom.map_one]⟩
-
 theorem exists_sym (h : g ∈ (pt (F.field m) u).W) : ∃ x : (Cx.Af (F.StageField m))ˣ, Sym u x g :=
   (evalUnits_surjective (F.under m u) (WeilDeligneTheory.weilReciprocityMap (pt (F.field m) u) ⟨g, h⟩)).imp fun _ e => ⟨⟨g, h⟩, rfl, e.symm⟩
 

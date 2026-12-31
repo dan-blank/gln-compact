@@ -1,5 +1,7 @@
 import ArtinConjecture.SolubleLayers.Main.BoundaryPoints.Crystalline
-import ArtinConjecture.GaloisFields.PadicHodgeTheory.DualNumberPoints.DeRhamRestriction
+import ArtinConjecture.GaloisFields.PadicHodgeTheory.DeRhamFamilies.TateCohomology
+import ArtinConjecture.GaloisFields.PadicHodgeTheory.DualNumberPoints.Tangent
+import ArtinConjecture.GaloisFields.PadicHodgeTheory.DeRhamFamilies.TrivialSubspace
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
@@ -17,18 +19,6 @@ variable {U V U' : Type} [AddCommGroup U] [Module (Qp p) U] [AddCommGroup V] [Mo
 
 theorem ofChar_app (μ : Γ p → (Qp p)ˣ) (g : Γ p) (x : Qp p) : ofChar μ g x = (μ g : Qp p) * x := by
   simp [ofChar, twist]
-
-theorem crys_open (h : IsCrys H ρ) : IsOpen (H : Set (Γ p)) := by
-  obtain ⟨n, σ, -, hc⟩ := h
-  exact hc.1.1
-
-theorem crys_fin (h : IsCrys H ρ) : Module.Finite (Qp p) U := by
-  obtain ⟨n, σ, ⟨b, -⟩, -⟩ := h
-  exact Module.Finite.of_basis b
-
-theorem crys_congr [Module.Finite (Qp p) U] {ρ₁ : Γ p → Module.End (Qp p) U} (h : IsCrys H ρ)
-    (e : ∀ g ∈ H, ρ g = ρ₁ g) : IsCrys H ρ₁ :=
-  ArtinSoluble.Main.CrystallineBoundaryPoints.crys_sub h .id Function.injective_id fun g hg v => by rw [e g hg]; rfl
 
 theorem crys_quot [Module.Finite (Qp p) V] (h : IsCrys H ρ) (π : U →ₗ[Qp p] V) (hπ : Function.Surjective π)
     (e : ∀ g ∈ H, ∀ u, π (ρ g u) = ρ' g (π u)) : IsCrys H ρ' := by
@@ -75,13 +65,6 @@ theorem crys_bilin [Module.Finite (Qp p) V] (h : IsCrys H ρ) (h' : IsCrys H ρ�
     | tmul u u' => rw [TensorProduct.map_tmul, TensorProduct.lift.tmul, TensorProduct.lift.tmul, e g hg]
     | add x y hx hy => simp only [map_add, hx, hy]
 
-theorem crys_char_mul {μ ν : Γ p → (Qp p)ˣ} (h : IsCrys H (ofChar μ)) (h' : IsCrys H (ofChar ν)) :
-    IsCrys H (ofChar (μ * ν)) := by
-  refine crys_bilin h h' (LinearMap.mul (Qp p) (Qp p)) ?_ fun g _ u v => ?_
-  · exact eq_top_iff.2 fun x _ => Submodule.subset_span ⟨x, 1, mul_one x⟩
-  · simp only [LinearMap.mul_apply', ofChar_app, Pi.mul_apply, Units.val_mul]
-    ring
-
 theorem crys_char_inv {μ : Γ p → (Qp p)ˣ} (h : IsCrys H (ofChar μ)) : IsCrys H (ofChar μ⁻¹) := by
   let b : Module.Basis (Fin 1) (Qp p) (Qp p) := Module.Basis.singleton (Fin 1) (Qp p)
   obtain ⟨τ, hτ, hc⟩ := ArtinSoluble.Main.CrystallineBoundaryPoints.crys_basis h .id Function.injective_id (fun g _ x => show ofChar μ g x = LinearMap.id (ofChar μ g x) from rfl) b
@@ -97,36 +80,6 @@ theorem crys_char_inv {μ : Γ p → (Qp p)ˣ} (h : IsCrys H (ofChar μ)) : IsCr
       simp [b, Matrix.mul_apply, LinearMap.toMatrix_apply, ofChar_app])
     rw [this, diagonal_transpose]
     rfl
-
-theorem crys_char_div {μ ν : Γ p → (Qp p)ˣ} (h : IsCrys H (ofChar μ)) (h' : IsCrys H (ofChar ν)) :
-    IsCrys H (ofChar (μ / ν)) := by
-  rw [div_eq_mul_inv]
-  exact crys_char_mul h (crys_char_inv h')
-
-theorem crys_triv [Module.Finite (Qp p) U] (ho : IsOpen (H : Set (Γ p))) :
-    IsCrys H (fun _ => (1 : Module.End (Qp p) U)) :=
-  ⟨_, 1, ⟨Module.finBasis _ U, fun g _ => by rw [Pi.one_apply, Units.val_one]; exact (LinearMap.toMatrix_id _).symm⟩,
-    ((local_admissibility_laws p).triv _ H ho).1⟩
-
-theorem crys_unr [Module.Finite (Qp p) U] (ho : IsOpen (H : Set (Γ p))) (hr : IsRep H ρ)
-    (h : ∀ g ∈ H, Deg g 0 0 → ρ g = 1) : IsCrys H ρ := by
-  classical
-  let b := Module.finBasis (Qp p) U
-  let M := fun g => LinearMap.toMatrix b b (ρ g)
-  have hM1 : M 1 = 1 := by simp only [M]; rw [hr.one]; exact LinearMap.toMatrix_id b
-  have inv : ∀ g ∈ H, ∀ g' ∈ H, M (g * g') = M g * M g' := fun g hg g' hg' => by
-    simp only [M]; rw [hr.mul g hg g' hg', LinearMap.toMatrix_mul]
-  have hinv : ∀ g ∈ H, M g * M g⁻¹ = 1 ∧ M g⁻¹ * M g = 1 := fun g hg =>
-    ⟨by rw [← inv g hg _ (H.inv_mem hg), mul_inv_cancel, hM1], by rw [← inv _ (H.inv_mem hg) g hg, inv_mul_cancel, hM1]⟩
-  let r : LRep p _ := fun g => if hg : g ∈ H then ⟨M g, M g⁻¹, (hinv g hg).1, (hinv g hg).2⟩ else 1
-  have e : ∀ g ∈ H, (r g).val = M g := fun g hg => by simp [r, hg]
-  refine ⟨_, r, ⟨b, e⟩, ((local_admissibility_laws p).unr _ H r ⟨ho, fun a ha c hc => Units.ext ?_, ?_⟩ fun g hg hd => Units.ext ?_).1⟩
-  · rw [Units.val_mul, e _ (H.mul_mem ha hc), e a ha, e c hc, inv a ha c hc]
-  · refine continuousOn_pi.2 fun i => continuousOn_pi.2 fun j => ?_
-    refine (hr.cont (b.coord i) (b j)).congr fun g hg => ?_
-    simp only [e g hg, M, LinearMap.toMatrix_apply]
-    rfl
-  · rw [e g hg, Units.val_one]; simp only [M]; rw [h g hg hd]; exact LinearMap.toMatrix_id b
 
 end
 end ArtinGaloisProofs.CrystallineTensorDual

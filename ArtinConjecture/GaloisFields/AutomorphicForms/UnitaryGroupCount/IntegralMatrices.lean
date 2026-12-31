@@ -36,8 +36,6 @@ theorem up_mul [DecidableEq κ] (M M' : Matrix κ κ (OE E)) : up (M * M') = up 
 theorem up_one [DecidableEq κ] : up (1 : Matrix κ κ (OE E)) = 1 := by
   ext r s; by_cases h : r = s <;> simp [up, Matrix.one_apply, h]
 
-theorem up_zero : up (0 : Matrix κ κ (OE E)) = 0 := by ext r s; simp [up]
-
 theorem int_mul [DecidableEq κ] {M M' : Matrix κ κ (Ql p)} (h : ∀ r s, M r s ∈ OE E) (h' : ∀ r s, M' r s ∈ OE E) :
     ∀ r s, (M * M') r s ∈ OE E := by
   have e : M * M' = up (liftM E M * liftM E M') := by rw [up_mul, up_liftM h, up_liftM h']

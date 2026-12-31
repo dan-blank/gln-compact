@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.ChainIndependence.ShortRemainder
+import ArtinConjecture.GaloisFields.Statements.ChainIndependence.SmallRemainder
 set_option autoImplicit false
 open NumberField Matrix MeasureTheory
 open scoped Classical
@@ -29,54 +29,4 @@ theorem sum_sub {α γ : Type} [CommRing γ] (A B : α →₀ ℤ) (G : α → �
     (by intro a b₁ b₂; push_cast; ring)
   simpa [Finsupp.sum] using this
 
-theorem homChg_of (h : ArtinGalois.FactorFourHomologousChains.RelZero4) : ArtinGalois.FactorFourHomologousChains.HomChgZ4 := by
-  unfold ArtinGalois.FactorFourHomologousChains.HomChgZ4
-  intro K _ _ N X o c ch c₁ ch' hs hc hc2 hf hsm _ hle hf₁ hsm'
-  have hf' := isFund_mono X o hle ch' hf₁
-  have hsupp : ∀ σ ∈ (ch - ch').support, σ ∈ ch.support ∨ σ ∈ ch'.support := by
-    intro σ hσ
-    have := Finsupp.support_sub hσ
-    simpa [Finset.mem_union] using this
-  obtain ⟨P, R, hP, hR, hPR⟩ := h K N X o c (ch - ch') hs hc hc2
-    (by
-      intro σ hσ
-      rcases hsupp σ hσ with h1 | h1
-      · exact ⟨(hf.1 σ h1).1, (hf.1 σ h1).2, hsm σ h1⟩
-      · exact ⟨(hf'.1 σ h1).1, (hf'.1 σ h1).2, hsm' σ h1⟩)
-    (by
-      intro e f hinv hb
-      have h1 := hf.2.1 e f hinv hb
-      have h2 := hf'.2.1 e f hinv hb
-      have := sum_sub (γ := ℤ) ch ch' (fun σ => ∑ k : Fin (Fintype.card X.ι - 1 + 1),
-        (-1) ^ k.val * f (fun a => σ (e ▸ k.succAbove a)))
-      simp only [Int.cast_id] at this
-      rw [this, h1, h2, sub_zero])
-    (by
-      intro D₀ hD f hcont hinv hsh
-      have h1 := hf.2.2 D₀ hD f hcont hinv hsh
-      have h2 := hf'.2.2 D₀ hD f hcont hinv hsh
-      have := sum_sub (γ := ℂ) ch ch' (fun σ => (X.orient o σ : ℂ) *
-        ∫ y in X.openSimplexCone σ ∩ {y | 1 ≤ X.detProduct₂ y * Setup.adet (X.tag σ).out ∧ X.detProduct₂ y * Setup.adet (X.tag σ).out ≤ Real.exp 1},
-          f (y, X.tag σ) * (X.detProduct₂ y : ℂ) ^ (-(N : ℂ)))
-      have e1 : ∀ A : (Fin (Fintype.card X.ι) → X.Z) →₀ ℤ,
-          ∑ σ ∈ A.support, ((A σ * X.orient o σ : ℤ) : ℂ) *
-            ∫ y in X.openSimplexCone σ ∩ {y | 1 ≤ X.detProduct₂ y * Setup.adet (X.tag σ).out ∧ X.detProduct₂ y * Setup.adet (X.tag σ).out ≤ Real.exp 1},
-              f (y, X.tag σ) * (X.detProduct₂ y : ℂ) ^ (-(N : ℂ)) =
-          ∑ σ ∈ A.support, (A σ : ℂ) * ((X.orient o σ : ℂ) *
-            ∫ y in X.openSimplexCone σ ∩ {y | 1 ≤ X.detProduct₂ y * Setup.adet (X.tag σ).out ∧ X.detProduct₂ y * Setup.adet (X.tag σ).out ≤ Real.exp 1},
-              f (y, X.tag σ) * (X.detProduct₂ y : ℂ) ^ (-(N : ℂ))) := by
-        intro A
-        refine Finset.sum_congr rfl (fun σ _ => ?_)
-        push_cast; ring
-      rw [e1, this, ← e1, ← e1, h1, h2, sub_self])
-  refine ⟨P, R, hP, hR, fun f hinv => ?_⟩
-  have h1 := hPR f hinv
-  have h2 := sum_sub (γ := ℂ) ch ch' f
-  rw [h2] at h1
-  linear_combination h1
-
 end ArtinGaloisProofs.HomologyChange
-
-theorem ArtinGalois.FactorFourHomologousChains.factorFourHomotopyOfRelZero_holds : ArtinGalois.FactorFourHomologousChains.FactorFourHomotopyOfRelZero := by
-  unfold ArtinGalois.FactorFourHomologousChains.FactorFourHomotopyOfRelZero
-  exact fun h => ArtinGaloisProofs.HomologyChange.homChg_of h

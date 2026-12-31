@@ -38,8 +38,6 @@ def IntegralAbovePSubgroup (Z : Fr k n (UnitaryBaseChange.MatrixAlgebraWithInvol
   mul_mem' {a b} ha hb w hw := by simpa using mul_mem (ha w hw) (hb w hw)
   inv_mem' {a} ha w hw := by simpa using inv_mem (ha w hw)
 
-theorem mem_integralSubgroupAboveP {g : FiniteAdelicUnitaryGroup₃ k (UnitaryBaseChange.MatrixAlgebraWithInvolution₂ n k)} : g ∈ IntegralAbovePSubgroup Z p ↔ IsIntegralAboveP₂ Z p g := Iff.rfl
-
 theorem level_KA_le_KP : EverywhereIntegralSubgroup Z ≤ IntegralAbovePSubgroup Z p := fun _ h w _ => h w
 
 theorem prime_mem_conjPlace_asIdeal_iff {w : Pl k} : (p : 𝓞 k) ∈ (cP w).asIdeal ↔ (p : 𝓞 k) ∈ w.asIdeal := UnitarySimilitudeShimura.E.nat_mem_cPl w p
@@ -48,8 +46,6 @@ namespace EigenformSetting
 
 variable (A : EigenformSetting Z p κ W₀ P w₁ ξ)
 include A
-
-theorem c₁ : cP w₁ ≠ w₁ := A.split w₁ A.w₁p
 
 theorem up_iff {g : FiniteAdelicUnitaryGroup₃ k (UnitaryBaseChange.MatrixAlgebraWithInvolution₂ n k)} : Up Z P g ↔ ∀ w ∈ P, (cmp Z A.hS w g).val.BlockTriangular id :=
   ⟨fun h w hw => h w hw (A.hS w), fun h w hw _ => h w hw⟩

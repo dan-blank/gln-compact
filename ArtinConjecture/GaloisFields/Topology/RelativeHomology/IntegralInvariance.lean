@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Topology.RelativeHomology.Reduction
+import ArtinConjecture.GaloisFields.Statements.RelativeHomology.TopDegree
 import ArtinConjecture.GaloisFields.AutomorphicForms.StokesOnQuotient.WeightedStokes
 import ArtinConjecture.GaloisFields.Topology.CupProduct.FundamentalChainIntegral
 import ArtinConjecture.GaloisFields.MeasureTheory.FundamentalDomains.SlabUnfolding

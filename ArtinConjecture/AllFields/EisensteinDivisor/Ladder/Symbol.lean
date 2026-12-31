@@ -17,19 +17,6 @@ theorem Site.IsSym.iff {r} (h : σ.IsSym e c r s) : σ.IsSym e c r s' ↔ s - s'
   rw [← hd, Site.IsSym, show r - (p : σ.Γ.C) ^ e * σ.Γ.c s' = (r - p ^ e * σ.Γ.c s) + p ^ e * σ.Γ.c (s - s') by rw [map_sub]; ring]
   exact dvd_add_right h
 
-theorem Site.IsBlindFlagInvariantSymbol.congr (h : σ.IsBlindFlagInvariantSymbol c s) (e : s - s' ∈ σ.ideal c) : σ.IsBlindFlagInvariantSymbol c s' := by
-  intro R _ _ _ _ y hy d hd st
-  obtain ⟨u, v, huv⟩ := Ideal.mem_span_pair.1 e
-  have z := ArtinAllFieldsProofs.DerivationDualNumbers.der_natCast y.toRingHom ⟨⟨d, ?_⟩, hd.1⟩ hd.2.1 c
-  · have : d (s - s') = 0 := by
-      rw [← huv, hd.1, hd.2.1, hd.2.1, show d (σ.𝒜.P.t (.last n)) = 0 from congrFun st.t _, show d (c : σ.𝒜.A) = 0 from z,
-        show y.toRingHom (c : σ.𝒜.A) = 0 by rw [map_natCast]; exact hy.c, show y.toRingHom (σ.𝒜.P.t (.last n)) = 0 from hy.t]
-      simp
-    have h2 := hd.1 (s - s') s'
-    rw [sub_add_cancel, h y hy d hd st, this, zero_add] at h2
-    exact h2.symm
-  · simpa using hd.1 0 0
-
 include H
 
 theorem Site.IsSym.weight (h : σ.IsSym e c (σ.form m G f) s) {ξ β w} (hξ : IsSymmetry σ.𝒜.P ξ β)

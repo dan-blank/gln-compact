@@ -70,10 +70,6 @@ def bA (W0 : BasicWeightData D) (𝔞 : Ideal (LevelWeightDiamondAlgebra D c n))
     Module.Basis (Fin (Module.finrank c.O (DescendedBasicLattice c W0))) (LevelWeightDiamondAlgebra D c n ⧸ 𝔞) (LatticeCoefficientModule D c W0 n 𝔞) :=
   Algebra.TensorProduct.basis (LevelWeightDiamondAlgebra D c n ⧸ 𝔞) (bV c W0)
 
-theorem qM_bA_eq_bA {𝔞 𝔟 : Ideal (LevelWeightDiamondAlgebra D c n)} (h : 𝔞 ≤ 𝔟) (t : Fin (Module.finrank c.O (DescendedBasicLattice c W0))) :
-    coefficientModuleReduction W0 h (bA W0 𝔞 t) = bA W0 𝔟 t := by
-  simp only [bA, Algebra.TensorProduct.basis_apply, latticeQuotientMap_tmul, map_one]
-
 theorem repr_latticeQuotientMap {𝔞 𝔟 : Ideal (LevelWeightDiamondAlgebra D c n)} (h : 𝔞 ≤ 𝔟) (x : LatticeCoefficientModule D c W0 n 𝔞)
     (t : Fin (Module.finrank c.O (DescendedBasicLattice c W0))) :
     (bA W0 𝔟).repr (coefficientModuleReduction W0 h x) t = Ideal.Quotient.factor h ((bA W0 𝔞).repr x t) := by

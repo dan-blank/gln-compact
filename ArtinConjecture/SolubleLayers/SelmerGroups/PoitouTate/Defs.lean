@@ -68,8 +68,6 @@ variable {G X M M' A : Type} [Group G] [AddCommGroup M] [AddCommGroup M'] [AddCo
 
 def IsRightInvariantOneCochain (J : Set G) (f : G → X) : Prop := ∀ a, ∀ j ∈ J, f (a * j) = f a
 def IsRightInvariantTwoCochain (J : Set G) (c : G → G → X) : Prop := IsRightInvariantOneCochain J c ∧ ∀ a, IsRightInvariantOneCochain J (c a)
-def IsRightInvariantThreeCochain (J : Set G) (t : G → G → G → X) : Prop := IsRightInvariantOneCochain J t ∧ ∀ a, IsRightInvariantTwoCochain J (t a)
-
 variable (ρ : G → M →+ M) (H : Subgroup G)
 
 def d1 (u : G → M) (a b : G) : M := ρ a (u b) - u (a * b) + u a

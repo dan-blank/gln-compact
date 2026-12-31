@@ -26,9 +26,6 @@ theorem compactO (c : Coef B) : CompactSpace c.O := by
   have := c.fin
   exact isCompact_iff_compactSpace.1 (compact_Oof c.Ep)
 
-theorem inc_inj {c c' : Coef B} (h : c.Ep ≤ c'.Ep) : Function.Injective (Coef.inc h) := fun _ _ e =>
-  Subtype.ext (congrArg (Subtype.val : c'.O → Ql B.p) e)
-
 theorem inc_finite (hO : CoefficientRingProperties) {c c' : Coef B} (h : c.Ep ≤ c'.Ep) : (Coef.inc h).Finite := by
   classical
   have := c.fin

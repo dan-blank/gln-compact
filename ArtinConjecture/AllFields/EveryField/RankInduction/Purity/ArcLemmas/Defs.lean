@@ -11,8 +11,6 @@ open ArtinSoluble.CA (IsCNL)
 variable {p : ℕ} [Fact p.Prime] {W R B : Type} [CommRing W] [IsScal p W] [Algebra ℤ_[p] W] [CommRing R] [CommRing B] {D : Setting p} {A : D.Cls} {n b : ℕ} {S : D.K.Lev} {𝔱 : ComplexChoices W D}
   {𝔶 𝔦 : Ideal (𝒰 (OO W) D.K n)}
 
-def incl [Algebra (ArtinSoluble.L.Op.Witt p) W] (𝔷 : ZetaOperatorFamily 𝔱) (S) (l : (𝔷.zetaAlphabet true S).L) : (𝔷.zetaAlphabet false S).L := ⟨l.1, l.2.le, (Bool.noConfusion ·), l.2.letter⟩
-
 variable (ν : NumberedSplittingAlgebra (𝔱.fr n S)) (C : Cut n) (h : b + D.N ≤ n + 1)
 
 def ordinaryFaceComplex (𝔈 : Set Bool) (f : OO ν.Λ →+* R) : OrdinaryComplexParts R ((𝔱.fr n S).Ops 𝔱.𝔫) :=

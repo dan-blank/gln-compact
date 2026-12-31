@@ -192,12 +192,6 @@ theorem IsVal.bounded (v : IsVal 𝔣 𝔫 h I s θ) : letI := ((s.comp h).comp 
   obtain ⟨N, fg, hN⟩ := (a.tight (f := g.comp h) rfl).bounded
   obtain ⟨M, l, fg, hM⟩ := GeneralisedEigenspace₂.graph_fg le (fun x => GeneralisedEigenspace₂.mem_graph g s (h (𝔣.ι x))) fg (maximalIdeal _)
   exact ⟨M, l, fg, fun T c => have := hN _ _ (a.sc rfl v c); (hM (val T, θ T) (k T c) this.1).imp_right fun h e _ k t => h e (k ▸ this.2 _ t)⟩
-theorem IsVal.finite (v : IsVal 𝔣 𝔫 h I s θ) : ∃ M : Submodule ((s.comp h).comp 𝔣.ι).range R, M.FG ∧ ∀ T, Central 𝔫 T → θ T ∈ M := by
-  let _ := ((s.comp h).comp 𝔣.ι).toAlgebra
-  obtain ⟨_, _, ⟨t, rfl⟩, k⟩ := v.bounded a
-  refine ⟨_, ⟨t, rfl⟩, fun T c => ?_⟩
-  exact Submodule.span_induction (fun _ m => Submodule.subset_span m) (zero_mem _) (fun _ _ _ _ => add_mem)
-    (fun r _ _ m => Submodule.smul_mem _ (((s.comp h).comp 𝔣.ι).rangeRestrict r) m) (k T c).1
 theorem IsVal.isOpChar [IsCNL R] (v : IsVal 𝔣 𝔫 h I s θ) (l : IsLocalHom (s.comp h)) : IsOpChar 𝔣 𝔫 (s.comp h) θ := by
   obtain ⟨le, K, _, g, val, rfl, has, k⟩ := id v
   have t := a.tight (f := g.comp h) rfl

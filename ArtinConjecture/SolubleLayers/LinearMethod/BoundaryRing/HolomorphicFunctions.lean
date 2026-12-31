@@ -243,7 +243,6 @@ theorem apply (g : G) : Hol fun χ : Chars G C => (χ g : C) := fun _ _ => .appl
 theorem poly (a : G →₀ V) : Hol (poly (C := C) a) := fun _ _ _ hε => ⟨a, fun _ _ => by simpa using hε.le⟩
 theorem add (h : Hol f) (k : Hol g) : Hol fun χ => f χ + g χ := fun U hU => (h U hU).add (k U hU)
 theorem sub (h : Hol f) (k : Hol g) : Hol fun χ => f χ - g χ := fun U hU => (h U hU).sub (k U hU)
-theorem neg (h : Hol f) : Hol fun χ => -f χ := fun U hU => (h U hU).unif.neg.approx
 theorem smul {f : Chars G C → C} (h : Hol f) (k : Hol g) : Hol fun χ => f χ • g χ := fun U hU => (h U hU).smul hU (k U hU)
 theorem mul {A : Type} [NormedRing A] [NormedAlgebra C A] {f g : Chars G C → A} (h : Hol f) (k : Hol g) :
     Hol fun χ => f χ * g χ := fun U hU => ((h U hU).unif.mul hU.unif (k U hU).unif).approx

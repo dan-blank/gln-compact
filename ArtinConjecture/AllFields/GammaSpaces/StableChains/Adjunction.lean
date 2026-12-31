@@ -110,9 +110,6 @@ def stableChainExtendScalars : stableSimplicialChains S ≅ stableSimplicialChai
 def stableChainRestrictScalars : stableSimplicialChains R ⟶ stableSimplicialChains S ⋙ each _ (ModuleCat.restrictScalars φ) :=
   Functor.whiskerLeft flatResolution ((Functor.whiskeringRight _ _ _).map (linRestrict φ))
 
-lemma stableChainExtendScalars_mk {X : GSp} {n} (c : BarCell (X.obj n) n.unop.len) : ((stableChainExtendScalars φ).hom.app X).app n (stableChainMk S c) = extMk φ _ (stableChainMk R c) :=
-  linToExt_mk φ _
-
 @[simp] lemma stableChainRestrictScalars_mk {X : GSp} {n} (c : BarCell (X.obj n) n.unop.len) : ((stableChainRestrictScalars φ).app X).app n (stableChainMk R c) = stableChainMk S c :=
   linRestrict_mk φ _
 
@@ -123,21 +120,11 @@ def chainExtendScalars : ch S ≅ ch R ⋙ (ModuleCat.extendScalars φ).mapHomol
   Functor.isoWhiskerRight (stableChainExtendScalars φ) (alternatingFaceMapComplex _) ≪≫
     Functor.isoWhiskerLeft (stableSimplicialChains R) (alternatingFaceMapComplexMapIso (ModuleCat.extendScalars φ)).symm
 
-def chainRestrictScalars : ch R ⟶ ch S ⋙ (ModuleCat.restrictScalars φ).mapHomologicalComplex _ :=
-  Functor.whiskerRight (stableChainRestrictScalars φ) (alternatingFaceMapComplex _) ≫
-    Functor.whiskerLeft (stableSimplicialChains S) (alternatingFaceMapComplexMapIso (ModuleCat.restrictScalars φ)).inv
-
-lemma chainExtendScalars_f (X : GSp) (n : ℕ) : ((chainExtendScalars φ).hom.app X).f n = ((stableChainExtendScalars φ).hom.app X).app (op ⦋n⦌) := Category.comp_id _
-lemma chainRestrictScalars_f (X : GSp) (n : ℕ) : ((chainRestrictScalars φ).app X).f n = ((stableChainRestrictScalars φ).app X).app (op ⦋n⦌) := Category.comp_id _
-
 def homologyExactIso {C E : Type*} [Category* C] [Category* E] [Abelian C] [Abelian E] (F : C ⥤ E) [F.Additive] [F.PreservesHomology]
     {ι : Type*} (c : ComplexShape ι) (i : ι) :
     F.mapHomologicalComplex c ⋙ HomologicalComplex.homologyFunctor E c i ≅ HomologicalComplex.homologyFunctor C c i ⋙ F :=
   Functor.isoWhiskerLeft (HomologicalComplex.shortComplexFunctor C c i) (ShortComplex.homologyFunctorIso F)
 
-def HRestrict (i : ℕ) : H R i ⟶ H S i ⋙ ModuleCat.restrictScalars φ :=
-  Functor.whiskerRight (chainRestrictScalars φ) (HomologicalComplex.homologyFunctor _ _ i) ≫
-    Functor.whiskerLeft (ch S) (homologyExactIso (ModuleCat.restrictScalars φ) _ i).hom
 end coef
 
 section tensor

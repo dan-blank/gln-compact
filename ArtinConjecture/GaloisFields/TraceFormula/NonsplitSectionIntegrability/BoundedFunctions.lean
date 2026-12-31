@@ -20,23 +20,6 @@ theorem act_mul {n : ℕ} (s g g' : Matrix (Fin n) (Fin n) Q.x.K) :
     Q.act s (g * g') = Q.act (Q.act s g) g' := by
   simp only [QL.act, QL.entrywiseConjugate, Matrix.mul_inv_rev, Matrix.map_mul, Matrix.mul_assoc]
 
-theorem exists_norm_le_of_norm_embedding_le (M : ℝ) : ∃ B : ℝ, ∀ b : Q.y.K, ‖Q.e.f b‖ ≤ M → ‖b‖ ≤ B := by
-  have hc : ContinuousAt Q.e.f 0 := Q.e.cont.continuousAt
-  have hM : (0:ℝ) < 1 / (max M 1 + 1) := by positivity
-  obtain ⟨ε, hε, hball⟩ := Metric.continuousAt_iff.1 hc _ hM
-  refine ⟨ε⁻¹, fun b hb => ?_⟩
-  by_contra hlt0
-  have hlt := not_le.1 hlt0
-  have hbpos : 0 < ‖b‖ := lt_trans (inv_pos.2 hε) hlt
-  have hb0 : b ≠ 0 := norm_pos_iff.1 hbpos
-  have h1 : dist b⁻¹ 0 < ε := by
-    rw [dist_zero_right, norm_inv]; exact (inv_lt_comm₀ hε hbpos).1 hlt
-  have h2 := hball h1
-  rw [map_zero, dist_zero_right, map_inv₀, norm_inv] at h2
-  have hf0 : 0 < ‖Q.e.f b‖ := norm_pos_iff.2 ((map_ne_zero Q.e.f).2 hb0)
-  rw [one_div, inv_lt_inv₀ hf0 (by positivity)] at h2
-  linarith [le_max_left M 1]
-
 theorem loc_const {n : ℕ} {ω : Q.x.Kˣ →* ℂˣ} {Φ : Matrix (Fin n) (Fin n) Q.x.K → ℂ} (hΦ : Q.Test ω Φ)
     {E : Type} [TopologicalSpace E] (f : E → Matrix (Fin n) (Fin n) Q.x.K) (hf : Continuous f)
     (hu : ∀ q, IsUnit (f q).det) (s : Matrix (Fin n) (Fin n) Q.x.K) :

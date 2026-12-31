@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.LocalKernels.FactorizationAtPlace
+import ArtinConjecture.GaloisFields.Statements.LocalKernels.SliceRegularity
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

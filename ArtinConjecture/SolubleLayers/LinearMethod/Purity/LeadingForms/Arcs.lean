@@ -74,8 +74,6 @@ theorem primeSet : IsPrimeSet Z.K E.P := by
 
 theorem levelT : IsLevel Z.K E.T := E.level.union E.primeSet
 theorem subT : E.S ⊆ E.T := Set.subset_union_left
-theorem reps_q : E.Reps Z.K E.q := ⟨q_mem, fun i => w_mem (q_mem i), fun _ => Set.mem_iUnion.1, E.inj⟩
-
 theorem exists_reps (o : Z.Ok L) : ∃ (n : ℕ) (w : Fin n → Marked p), E.Reps L w := by
   obtain ⟨n, v, h⟩ := (E.primeSet.mono (Z.reach o).le).exists_reps (K := ⟨L, Z.isOpen o⟩)
   choose w m e using fun i => exists_mark (h.mem i)
@@ -142,8 +140,6 @@ def sl (y : 𝔾 p → ℤ_[p]) (z : E.Q) : C := algebraMap ℚ_[p] C (y z.1.τ)
 
 variable (E L) in
 def Slope (t : E.Q → C) : Prop := ∀ z z' : E.Q, z.1 ∈ orb L z'.1 → t z = t z'
-
-theorem Slope.mono {t} (h : E.Slope L t) (le : M ≤ L) : E.Slope M t := fun _ _ m => h _ _ (orb_mono le m)
 
 theorem Fld.slope (f : E.Fld L) (h : E.Arc L y) : E.Slope L (E.sl y) := fun z z' ⟨l, m, e⟩ => by
   rw [sl, ← e, Marked.smul_τ, WreathDefect.Hom.conj h.hom.add m (f.tau z'.2), sl]

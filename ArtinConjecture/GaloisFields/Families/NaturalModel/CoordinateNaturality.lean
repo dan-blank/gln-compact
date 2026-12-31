@@ -22,8 +22,6 @@ def bZ : intRep₂ (ArtinGalois.Fam.matRep ρA (RingHom.id A)) ⟶ intRep₂ (Ar
       rw [RingHom.map_mulVec]
       rfl⟩
 
-theorem bZ_hom_apply_eq_map (v : Fin d → A) : (bZ ρA φ).hom v = fun k => φ (v k) := rfl
-
 theorem eqvF_comp_bZ (X : Type) (f : Rep.free ℤ Γ X ⟶ intRep₂ (ArtinGalois.Fam.matRep ρA (RingHom.id A))) :
     freeHomLinearEquiv (ArtinGalois.Fam.matRep ρA φ) X (f ≫ bZ ρA φ) = fun x k => φ (freeHomLinearEquiv (ArtinGalois.Fam.matRep ρA (RingHom.id A)) X f x k) := rfl
 

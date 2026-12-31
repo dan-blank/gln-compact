@@ -153,11 +153,4 @@ theorem measurePreserving_triangularShearEquiv_snd (hc : Continuous fun q : P ×
   simp [triangularShearEquiv_apply, sub_neg_eq_add]
 end Shear
 
-theorem pi_smul_eq_prod_smul_pi {ι K : Type} [Fintype ι] [MeasurableSpace K] (ν : Measure K) [SigmaFinite ν] (w : ι → ENNReal)
-    [∀ i, SigmaFinite (w i • ν)] :
-    Measure.pi (fun i => w i • ν) = (∏ i, w i) • Measure.pi (fun _ : ι => ν) := by
-  refine (Measure.pi_eq fun s _ => ?_)
-  rw [Measure.smul_apply, Measure.pi_pi, smul_eq_mul, ← Finset.prod_mul_distrib]
-  rfl
-
 end ArtinGaloisProofs.TriangularShearMeasure

@@ -14,8 +14,6 @@ namespace HomotopyMultiplicities
 theorem small_map {y : Datum N A S} (h : y.Small) (f : A →+* B) [IsLocalHom f] : (y.map f).Small :=
   ⟨fun i a u => h.δ i a (.of_map f _ (by rwa [map_sub, map_one])), fun v i u => h.η v i (.of_map f _ u)⟩
 
-theorem map_map (y : Datum N A S) (f : A →+* B) (g : B →+* Λ) : (y.map f).map g = y.map (g.comp f) := rfl
-
 structure Comes (y : Datum N (StageRingProduct R) S) (y' : Datum N (StageRingProduct R') S) (φ : ∀ i : StageIndex₂, R i.1 →+* R' i.1) : Prop where
   ok : y.Ok
   ok' : (y.map (sqMap φ)).Ok
@@ -66,9 +64,6 @@ theorem exists_point [IsLocalRing Λ] [IsNoetherianRing Λ] (𝔭 : Ideal Λ) [�
 
 variable (Λ) in
 theorem ae_lim [IsLocalRing Λ] [IsNoetherianRing Λ] : FactorsThroughGerm (lim Λ) := factorsThroughGerm_of_isLim (A := ArtinSoluble.UltraRing (ArtinSoluble.UltraRing Λ)) (isLim_lim Λ)
-
-theorem above_tens {Y : ArtinAllFields.OperatorCalculus.Cx A} {i} (h : Subsingleton (Y.X i)) (f : A →+* B) : Subsingleton (((tens f).cx.obj Y).X i) :=
-  ModuleCat.subsingleton_of_isZero ((tens f).F.map_isZero (ModuleCat.isZero_iff_subsingleton.2 h))
 
 section
 variable {G ι κ : Type} [Group G] {Φ Φ' : (∀ i : StageIndex₂, RepCochainComplex (R i.1) G) ⥤ ArtinAllFields.OperatorCalculus.Cx A} (op : κ → End Φ) {C C' : ∀ i : StageIndex₂, RepCochainComplex (R i.1) G} (u : ι → (C ⟶ C)) (c : Comm u)

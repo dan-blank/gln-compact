@@ -22,12 +22,6 @@ def conjFixedRationalPoints (g : GlobalChoices k) : Set (RamanujanSelberg.Ad k) 
 def ConjFixedFundamentalDomain (g : GlobalChoices k) : Set (RamanujanSelberg.Ad k) :=
   {a | g.c a = a ∧ ∃ μ : k, algebraMap k (RamanujanSelberg.Ad k) μ ∈ AntiInvariantAdeles g.c ∧ a + algebraMap k (RamanujanSelberg.Ad k) μ ∈ (GT.San.D0 k : Set (RamanujanSelberg.Ad k))}
 
-lemma ap_am_zero (g : GlobalChoices k) (x : RamanujanSelberg.Ad k) (h1 : g.c x = x) (h2 : g.c x = -x) : x = 0 := by
-  have : x + x = 0 := by
-    have e : x = -x := h1.symm.trans h2
-    nth_rewrite 1 [e]; exact neg_add_cancel x
-  rw [← hh_mul_add_self x, this, mul_zero]
-
 lemma hh_eq_algebraMap_half : hh k = algebraMap k (RamanujanSelberg.Ad k) (1 / 2) := rfl
 
 lemma exact_p (g : GlobalChoices k) (s : RamanujanSelberg.Ad k) (hs : s ∈ ApR g) : ∃! a, a ∈ conjFixedRationalPoints g ∧ a + s ∈ ConjFixedFundamentalDomain g := by
@@ -60,8 +54,6 @@ lemma exact_p (g : GlobalChoices k) (s : RamanujanSelberg.Ad k) (hs : s ∈ ApR 
         rw [hα', map_sub, hμm]; abel
       rw [← this, hh_mul_add_self]
     exact key
-
-lemma count_k' : Countable k := inferInstance
 
 lemma meas_Dp (g : GlobalChoices k) : MeasurableSet {a : ConjFixedAdeles g | a.1 ∈ ConjFixedFundamentalDomain g} := by
   have e : {a : ConjFixedAdeles g | a.1 ∈ ConjFixedFundamentalDomain g} = ⋃ μ : k, {a : ConjFixedAdeles g | algebraMap k (RamanujanSelberg.Ad k) μ ∈ AntiInvariantAdeles g.c ∧

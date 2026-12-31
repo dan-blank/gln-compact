@@ -105,14 +105,6 @@ theorem boxValue_biUnion (t : List (MatrixSiteVertex k K N)) {ι : Type} (s : Fi
   have hm : ArtinAllFields.Kron.IsDist (dom p 𝔰.j K N) fun Z => bv τ N t Z U := fun Z Z' hZ hZ' d => boxValue_union τ N t hZ hZ' d hU
   exact isDist_biUnion hm s Y hY hd
 
-theorem boxValue_update_biUnion (t : List (MatrixSiteVertex k K N)) (Y : Set (Mat K N N)) {U : ∀ v, Set (GL (Fin N) (𝒦 v))}
-    (hU : ∀ v, ArtinAllFields.Kron.IsTest .univ (U v)) (w : P) {ι : Type} (s : Finset ι) (V : ι → Set (GL (Fin N) (𝒦 w)))
-    (hV : ∀ i ∈ s, ArtinAllFields.Kron.IsTest .univ (V i)) (hd : (s : Set ι).PairwiseDisjoint V) :
-    bv τ N t Y (Function.update U w (⋃ i ∈ s, V i)) = ∑ i ∈ s, bv τ N t Y (Function.update U w (V i)) := by
-  have hm : ArtinAllFields.Kron.IsDist (Set.univ : Set (GL (Fin N) (𝒦 w))) fun Z => bv τ N t Y (Function.update U w Z) :=
-    fun Z Z' hZ hZ' d => boxValue_update_union τ N t Y w hU hZ hZ' d
-  exact isDist_biUnion hm s V hV hd
-
 theorem boxValue_eq_zero_of_factor_empty (t : List (MatrixSiteVertex k K N)) (Y : Set (Mat K N N)) {U : ∀ v, Set (GL (Fin N) (𝒦 v))} (w : P) (hw : U w = ∅)
     (hU : ∀ v, ArtinAllFields.Kron.IsTest .univ (U v)) : bv τ N t Y U = 0 := by
   refine boxValue_eq_of_formalSum τ N hU ?_

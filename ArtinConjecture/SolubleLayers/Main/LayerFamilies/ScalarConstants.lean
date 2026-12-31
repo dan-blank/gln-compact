@@ -16,20 +16,6 @@ structure IsWeightDiamondCoordinates (Y : ArtinSoluble.D.Rings D) (e : G.fam.TT 
     ∀ i, Y.wt (1 + .X i) = e (algebraMap (WeightDiamondIwasawaAlgebra G.D c) _ (of c.O (b.symm (.ofAdd (Pi.single i 1)))))
   axis : ∀ i, ∃ g, Y.axis (Y.wt (1 + .X i)) = of _ g
 
-theorem isWeightDiamondCoordinates_rings (M : G.Model Bz) {τ r} (H : BoundaryDataConstruction.Hyp Δ.d10 M.S Bz τ) (hr : BoundaryDataConstruction.IsReg Δ.d10 r) (fin) {n}
-    (b : WeightGroup G.D × Dg G.D ≃ₜ* Multiplicative (Fin n → ℤ_[B.p])) : IsWeightDiamondCoordinates G (CrystallineBoundaryPoints.rings M H hr fin b) M.e.symm := by
-  have e : ∀ i, CrystallineBoundaryPoints.toS M b (1 + .X i) = of c.O (b.symm (.ofAdd (Pi.single i 1))) := fun i => by
-    rw [← coords_of_basis b i]; simp [CrystallineBoundaryPoints.toS, -coords_of_basis]
-  refine ⟨⟨b, fun i => congrArg (CrystallineBoundaryPoints.ofS M) (e i)⟩, fun (i : Fin n) => ?_⟩
-  change ∃ g, M.Y.axis (M.e.symm (algebraMap _ _ (CrystallineBoundaryPoints.toS M b (1 + .X i)))) = of _ g
-  obtain ⟨x, hx⟩ : ∃ x, CrystallineBoundaryPoints.toS M b (1 + .X i) = of c.O x := ⟨_, e i⟩
-  obtain ⟨g, hg⟩ : ∃ g, M.toAxisHom g = G.axis.j x.1 := ⟨.ofAdd fun i => (G.axis.j x.1).toAdd (Fin.cast M.fits.d i),
-    Multiplicative.toAdd.injective (funext fun i => M.toWax_apply _ (Fin.cast M.fits.d.symm i))⟩
-  refine ⟨g, mapCoeff_injective (f := M.eO.toRingHom) M.eO.injective (push_injective (p := B.p) (φ := M.toAxisHom) (fun x y h => ?_) ?_)⟩
-  · exact Multiplicative.toAdd.injective (funext fun i => by rw [← M.toWax_apply, h, M.toWax_apply])
-  · refine (M.axis _).trans ((congrArg G.axis.α (M.e.apply_symm_apply _)).trans ((G.axis.αS _).trans ?_))
-    simp [hx, hg, ArtinGalois.Fam.iwasawaAlgebraMap]; try rfl
-
 namespace CompletedScalarExtension
 
 theorem ramified {A W : Type} [CommRing A] [CommRing W] [IsDomain W] [IsDiscreteValuationRing W] (f : A →+* W) (p : ℕ)

@@ -61,17 +61,6 @@ theorem coe_integral [MeasurableSpace X] [BorelSpace X] [T2Space X] (ν : Measur
     ← integral_inner (c.continuousOn.integrableOn_compact hK)]
   exact integral_congr_ae (.of_forall fun x => (ip _).trans (integral_congr_ae (e x).restrict))
 
-theorem deriv_mem {T S : ℝ → Lp ℂ 2 μ} (c : Continuous S) {f f' : ℝ → G → ℂ} (e : ∀ t, T t =ᵐ[μ] f t) (e' : ∀ t, S t =ᵐ[μ] f' t)
-    (cf : Continuous (uncurry f')) (d : ∀ g t, HasDerivAt (f · g) (f' t g) t) (H : Submodule ℂ (Lp ℂ 2 μ)) (cl : IsClosed H.carrier)
-    (mem : ∀ t, T t ∈ H) : S 0 ∈ H := by
-  refine cl.mem_of_tendsto (c.integral_hasStrictDerivAt 0 0).hasDerivAt.tendsto_slope_zero_right
-    (eventually_nhdsWithin_of_forall fun t (ht : 0 < t) => H.smul_of_tower_mem _ ?_)
-  rw [zero_add, intervalIntegral.integral_same, sub_zero, intervalIntegral.integral_of_le ht.le, ← integral_Icc_eq_integral_Ioc]
-  convert H.sub_mem (mem t) (mem 0)
-  refine Lp.ext (((coe_integral volume isCompact_Icc c e' cf).trans (.of_forall fun g => ?_)).trans ((Lp.coeFn_sub _ _).trans ((e t).sub (e 0))).symm)
-  simp only [integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le ht.le]
-  exact intervalIntegral.integral_eq_sub_of_hasDerivAt (fun t _ => d g t) ((cf.uncurry_right g).intervalIntegrable ..)
-
 theorem exists_orbit' [Group G] [IsTopologicalGroup G] [μ.IsMulLeftInvariant] [μ.IsMulRightInvariant] {Γ : Subgroup G} [Countable Γ] {D}
     (fd : IsFundamentalDomain Γ D μ) {w : G → ℂ} (c : Continuous w) (hw : ∀ (a : Γ) g, w (a.1 * g) = w g) (m : MemLp w 2 (μ.restrict D)) :
     ∃ T : G → Lp ℂ 2 (μ.restrict D), Continuous T ∧ (∀ h, T h =ᵐ[μ.restrict D] fun g => w (g * h)) ∧

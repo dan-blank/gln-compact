@@ -23,10 +23,6 @@ theorem ae_add {a a' b b' : Dat F} (h : EqAtAlmostAllPlaces a a') (h' : EqAtAlmo
   filter_upwards [h, h'] with v e e' m hm
   simp [e m hm, e' m hm]
 
-theorem ae_neg {a a' : Dat F} (h : EqAtAlmostAllPlaces a a') : EqAtAlmostAllPlaces (-a) (-a') := by
-  filter_upwards [h] with v e m hm
-  simp [e m hm]
-
 theorem ae_sub {a a' b b' : Dat F} (h : EqAtAlmostAllPlaces a a') (h' : EqAtAlmostAllPlaces b b') : EqAtAlmostAllPlaces (a - b) (a' - b') := by
   filter_upwards [h, h'] with v e e' m hm
   simp [e m hm, e' m hm]

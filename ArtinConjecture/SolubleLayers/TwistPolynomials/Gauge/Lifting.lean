@@ -228,15 +228,6 @@ theorem exists_lift (h : General r H) (hC : InC r a) (s : Spec (Sum.elim a y) (S
   exact ⟨V, Ω, _, j, f, _, pairOfEntries (z ∘ .inl), hf, ⟨fun _ _ _ => z2 _, rfl, hr⟩, polys_pmap _ _, fun M m =>
     spec_of_hom (IsFractionRing.injective V K) f j M (z ∘ .inr) (fun _ => z1 _) (fun _ => z2 _) m.red⟩
 
-theorem exists_invariant [CharZero K'] (h : General r H) (hC : InC r a) (s : Spec (Sum.elim a y) (Sum.elim (polys H) y')) :
-    ∃ G : Pair ι K, polys G = a ∧ (diff G).rank ≤ r ∧ Spec (Sum.elim (ents G) y) (Sum.elim (ents H) y') ∧
-      ∀ δ : Equiv.Perm ι, (∀ e J, a (e, J.image δ) = a (e, J)) → (∀ e, (H e).submatrix δ δ = H e) → ∀ e, (G e).submatrix δ δ = G e := by
-  obtain ⟨V, Ω, _, j, f, b, P, _, l, rfl, sp⟩ := exists_lift h hC s
-  have : CharZero Ω := (RingHom.charZero_iff j.injective).1 ‹_›
-  obtain ⟨M, m, inv⟩ := l.invariant (general_map h j)
-  exact ⟨_, by rw [polys_pmap, m.polys], m.rank, sp M m, fun δ hb hH e => congrArg (Matrix.map · (algebraMap V K))
-    (inv δ (fun e J => Subtype.ext (hb e J)) (fun e a b => congrArg j (congrFun₂ (hH e) a b)) e)⟩
-
 theorem exists_skew_field (h : General r H) (hC : InC r a) (s : Spec (Sum.elim a y) (Sum.elim (polys H) y')) {c : ι → ι}
     (hc : Function.Involutive c) (hH : ∀ e, IsSkew c (H e)) (fe : ∀ e (J : Finset ι), a (e, J.image c) = (-1) ^ J.card * a (e, J)) :
     ∃ G : Pair ι K, polys G = a ∧ (diff G).rank ≤ r ∧ Spec (Sum.elim (ents G) y) (Sum.elim (ents H) y') ∧ ∀ e, IsSkew c (G e) := by

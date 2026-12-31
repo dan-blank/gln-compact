@@ -132,9 +132,6 @@ theorem eilenbergZilber_list_map {I' J' : Type} (f : I' → I) (g : J' → J) (c
 theorem ez_eq_sign_smul_ez_swap (c : List (I × J) → M) (s t) :
     ez c s t = (-1 : ℤ) ^ ((s.length + 1) * (t.length + 1)) • ez (fun r => c (r.map Prod.swap)) t s := ez_eq_neg_one_pow_smul_swap c s t
 
-theorem ez_ez_assoc {L : Type} (c : List ((I × J) × L) → M) (s t u) :
-    ez (ez c · u) s t = ez (ez (fun r => c (r.map (Equiv.prodAssoc I J L).symm)) s) t u := ez_ez_eq_ez_prodAssoc c s t u
-
 theorem ez_aw_projection_formula (g : ℕ) {m : List (I × J) → List J → M} (h : m [] = 0) (n : ∀ r, Normal (m r)) (s t) :
     ez (aw g fun r u => m r (u.map Prod.snd)) s t = aw g (fun t u => ez (m · u) s t) t := by
   by_cases l : s.length + t.length ≤ g + 1

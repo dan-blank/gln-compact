@@ -356,9 +356,6 @@ theorem ρG_mul (m : ℤ) (q q' : P) (g : S.MinimalComplexTerm m) : S.ρG m (q *
   funext bq
   simp [mul_assoc]
 
-theorem isRActG (m : ℤ) : IsRAct (S.ρG m) :=
-  ⟨LinearMap.ext (S.ρG_one m), fun q q' => LinearMap.ext (S.ρG_mul m q q')⟩
-
 theorem dG_mem_radical (m : ℤ) (g : S.MinimalComplexTerm m) : S.dG m g ∈ radicalSubmodule (S.ρG (m + 1)) ⊤ := by
   have key (β : S.HomologyBasisIndex₂ m) : S.φ (m + 1) ((S.Y.d m (m + 1)).hom (S.hh m β)) ∈ radicalSubmodule (S.ρG (m + 1)) ⊤ := by
     have hk : (S.Y.d m (m + 1)).hom (S.hh m β) ∈ radicalSubmodule (S.ρ (m + 1)) ⊤ := by
@@ -394,8 +391,6 @@ def G : ArtinAllFields.OperatorCalculus.Cx A where
 
 theorem G_d (m : ℤ) : S.G.d m (m + 1) = ModuleCat.ofHom (S.dG m) := by
   simp only [G]; rfl
-
-theorem G_X (m : ℤ) : S.G.X m = ModuleCat.of A (S.MinimalComplexTerm m) := rfl
 
 def φc : S.Y ⟶ S.G where
   f m := ModuleCat.ofHom (S.φ m)

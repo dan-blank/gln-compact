@@ -71,6 +71,4 @@ lemma continuous_kY_and_norm_le (hcut : LabelledConfigurationBounds.CutInt) {Y �
     calc Y ^ ρ * ‖kk (↑ρ + ↑θ * I)‖ ≤ Y ^ ρ * (K / ρ * (1 + θ ^ 2)⁻¹) := by gcongr
       _ = _ := by ring
 
-lemma integrable_inv_sq : Integrable fun θ : ℝ => (1 + θ ^ 2)⁻¹ := integrable_inv_one_add_sq
-
 end ArtinGaloisProofs.A6High

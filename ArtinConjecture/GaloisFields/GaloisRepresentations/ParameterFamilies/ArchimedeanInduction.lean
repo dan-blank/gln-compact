@@ -54,11 +54,6 @@ theorem traceReal_sum {ι : Type} [Fintype ι] (f : ι → Multiset (SymmetricPo
 theorem traceComplex_sum {ι : Type} [Fintype ι] (f : ι → Multiset (ℤ × ℂ)) : trC (∑ i, f i) = ∑ i, trC (f i) :=
   map_sum (AddMonoidHom.mk' trC w5.2.2.2.2.2.1) f Finset.univ
 
-theorem comap_of {t : K →+* ℂ} {w : InfinitePlace K} (ht : InfinitePlace.mk t = w) {τ : F →+* ℂ}
-    (h : t.comp (algebraMap F K) = τ) : w.comap (algebraMap F K) = InfinitePlace.mk τ := by
-  subst ht h
-  exact InfinitePlace.comap_mk _ _
-
 theorem lift_ex (τ : F →+* ℂ) (w : InfinitePlace K) (hw : w.comap (algebraMap F K) = InfinitePlace.mk τ) :
     ∃ t : K →+* ℂ, t.comp (algebraMap F K) = τ ∧ InfinitePlace.mk t = w := by
   rw [← InfinitePlace.mk_embedding w, InfinitePlace.comap_mk, InfinitePlace.mk_eq_iff] at hw

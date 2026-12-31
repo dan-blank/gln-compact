@@ -105,10 +105,6 @@ theorem norm_inv_apply_le_one_of_mem_Vb {r : ℕ} {ε : ℝ} (hε0 : 0 ≤ ε) (
   · rw [Pi.single_apply]; split_ifs <;> simp
   · exact norm_entry_le_one_of_mem_entrywiseBallAtOne hε.le hp _ _
 
-theorem isUnit_det_of_mem_Vb {r : ℕ} {ε : ℝ} (hε0 : 0 ≤ ε) (hε : ε < 1) {p : Matrix (Fin r) (Fin r) K}
-    (hp : p ∈ EntrywiseBallAtOne r ε) : IsUnit p.det := by
-  rw [isUnit_iff_ne_zero]; intro h; have := norm_det_eq_one_of_mem_Vb hε0 hε hp; rw [h, norm_zero] at this; exact zero_ne_one this
-
 theorem entrywiseBallAtOne_mem_nhds {r : ℕ} {ε : ℝ} (hε : 0 < ε) : EntrywiseBallAtOne (K := K) r ε ∈ 𝓝 1 := by
   show ∀ᶠ p in 𝓝 (1 : Matrix (Fin r) (Fin r) K), ∀ i j, ‖p i j - (1 : Matrix (Fin r) (Fin r) K) i j‖ ≤ ε
   refine Filter.eventually_all.2 fun i => Filter.eventually_all.2 fun j => ?_

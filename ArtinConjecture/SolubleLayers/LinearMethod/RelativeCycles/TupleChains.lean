@@ -1,5 +1,7 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.RelativeCycles.Defs
-import ArtinConjecture.GaloisFields.Topology.RelativeHomology.BoundaryFromTopDegree
+import ArtinConjecture.GaloisFields.Topology.RelativeHomology.IntegralFunctional
+import ArtinConjecture.GaloisFields.Topology.RelativeHomology.IntegralInvariance
+import ArtinConjecture.GaloisFields.Topology.RelativeHomology.IntegralCocycle
 import ArtinConjecture.GaloisFields.Topology.RelativeHomology.RelativeCycle
 noncomputable section
 namespace ArtinSoluble.L.FE

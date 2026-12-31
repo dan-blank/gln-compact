@@ -33,11 +33,6 @@ section
 variable (Y g : Matrix (Fin N) (Fin N) ℂ)
 def h1 (k : ℤ) : Matrix (Fin N) (Fin N) ℂ := if 0 ≤ k then g else star g
 
-theorem hm_eq (k : ℤ) : hm g k = h1 g k ^ k.natAbs := by
-  unfold hm h1; split_ifs with h
-  · congr 1; omega
-  · congr 1; omega
-
 theorem coeff_zero_tracePowerJet (k : ℤ) : coeff 0 (TracePowerJet Y g k) = tracePower g k := by
   unfold TracePowerJet tracePower hm; split_ifs <;> rw [coeff_trace, U0]
 

@@ -17,8 +17,6 @@ theorem realGammaTerm_congr_of_mod_two_eq {e e' : ℕ} (h : e % 2 = e' % 2) (u u
 
 def tensorRealParam (P Q : ArchimedeanWeilGroup.RealParameter₃) : ArchimedeanWeilGroup.RealParameter₃ := P.bind fun b => Q.bind fun a => (SymmetricPowerDeduction.RI.realWeilTensorDecomposition b.1 a.1).map fun c => (c, b.2 + a.2)
 
-theorem tensorParameter_eq₂ (P Q : ArchimedeanWeilGroup.RealParameter₃) : (SymmetricPowerDeduction.Loc.tenP (l := WeilDeligneTheory.locR) P Q : ArchimedeanWeilGroup.RealParameter₃) = tensorRealParam P Q := rfl
-
 theorem tensorRealParam_single (b a : SymmetricPowerDeduction.RI × ℝ) : tensorRealParam {b} {a} = (SymmetricPowerDeduction.RI.realWeilTensorDecomposition b.1 a.1).map fun c => (c, b.2 + a.2) := by
   simp [tensorRealParam]
 

@@ -50,10 +50,6 @@ theorem coord : IsCoord (Matrix.vecCons (p : σ.Λ) fun i => fam.f (algebraMap _
 variable {y : Point σ.Λ} [IsAlgClosed y.k] (hp : (p : σ.Λ) ∈ y.ker) (ht : ∀ i, fam.f (algebraMap _ _ (fam.P.t i)) ∉ y.ker)
 include hp ht
 
-theorem plain {F' : Fld E} (le : F' ≤ F) :
-    Plain (F := F') ((fam.M.base (y.comap fam.f).k).comp (Fld.res le).toMonoidHom) :=
-  PlainPoints.plain fam y.f ht le
-
 theorem exists_larger_level_versalAt (free : ∀ v, ∀ i < j.succ, ¬ σ.coll v i ≤ y.ker.comap σ.π) : BaseChange₃.HoldsAtLargerLevel S fun T _ => T.IsDeep ∧ T.Large ∧
     (∀ w ∈ T.primes \ S.primes, Function.Injective fun i => σ.χ i (frob w)) ∧ fam.VersalAt T y ∅ :=
   PlainPoints.exists_larger_level_versalAt_plain fam hp ht free

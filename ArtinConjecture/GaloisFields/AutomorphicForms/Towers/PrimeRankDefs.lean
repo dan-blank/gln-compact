@@ -39,6 +39,4 @@ def InducibilityHypothesisPrimeRank (L₀ K₀ : Fld) : Prop := ∀ P : Finset �
   BaseField' k ∧ IsGalois ℚ k' ∧ (∀ a b : k' ≃ₐ[ℚ] k', a * b = b * a) ∧
   (∀ p ∈ P, p.Prime → SplitsCompletely p k') ∧ H' k k' (L₀ ⊔ k') (K₀ ⊔ k') (hS.le1.trans hS.le2)
 
-def InducibleOfHypothesisPrimeRank : Prop := ∀ (L₀ K₀ : Fld) [NumberField K₀], FiniteDimensional ℚ L₀ → Normal ℚ L₀ → K₀ ≤ L₀ →
-  InducibilityHypothesisPrimeRank L₀ K₀ → ArtinGalois.Aut.Inducible K₀
 end ArtinGalois.FieldTowers

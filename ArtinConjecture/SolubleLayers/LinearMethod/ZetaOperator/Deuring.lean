@@ -96,6 +96,4 @@ theorem exists_periods (Q : Quad p k 𝔈) : ∃ P : Periods Q, ∀ s, IsParam Q
   · refine isEis_of_eq (fun _ => (E true).witt _) (E true) norm_one fun φ h α => ?_
     rw [cond_true, cond_true, dil_one h.tame, Matrix.diagonal_one, 𝔈.pull_one]; rfl
 
-theorem nonempty_periods (Q : Quad p k 𝔈) : Nonempty (Periods Q) := (exists_periods Q).nonempty
-
 end ArtinSoluble.L.Op

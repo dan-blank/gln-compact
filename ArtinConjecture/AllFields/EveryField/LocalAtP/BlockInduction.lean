@@ -10,7 +10,6 @@ variable {C : Type} [NormedField C] [NormedAlgebra (PadicAlgCl p) C] [IsUltramet
   [Algebra O C] {N : Num O C}
   {V : ℕ → Ideal (𝔹 O D)} {χ : DetChar O D} {m k : ℕ}
 
-theorem genericLocalIdeal_isPrime : (genericParallelLegIdeal O D).IsPrime := LocalBlocks₂.gen_spec.1
 theorem comap_genericLocalIdeal : (genericParallelLegIdeal O D).comap (blockAlgHom O D) = genericBlockIdeal O D := by rw [← LocalBlocks₂.gen_spec.2, LocalBlocks₂.bL]; rfl
 theorem uniserial_genericBlockIdeal : Uniserial (genericBlockIdeal O D) := LocalBlocks₂.uniserial
 

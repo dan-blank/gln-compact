@@ -96,15 +96,4 @@ theorem OneModule.move [IsCNL R] (o : OneModule x z j) {g : UltraRing B →+* R}
     (OperatorSummand.exactAt_tens (RingHom.flat_algebraMap_iff.2 inferInstance) (o.exact m₀ i l.ne))).baseChange
       (x' := g.comp (ultra x)) ((OperatorSummand.idCoeff _).lift _) rfl fl (s.riesz.map _)
 
-theorem Summand.move (m : Summand x z) (h : Riesz ((residue B).comp x) z) :
-    ∃ (ι : (tens (algebraMap B (UltraRing B))).cx.obj m.P ⟶ (tens (ultra x)).cx.obj (pi fun _ : ℕ => Y)) (π : _ ⟶ _), Htpy (ι ≫ π) (𝟙 _) ∧
-      (∀ f, Htpy (ι ≫ (tens (ultra x)).cx.map (seq fun _ => f) ≫ π) ((tens (algebraMap B (UltraRing B))).cx.map (m.act f))) ∧
-      (∀ f : End Y, Htpy (f ≫ z) (z ≫ f) →
-        Htpy ((tens (ultra x)).cx.map (seq fun _ => f) ≫ π ≫ ι) (π ≫ ι ≫ (tens (ultra x)).cx.map (seq fun _ => f))) ∧
-      ∀ Q : ℕ → A[X], (∀ n, IsUnit (x ((Q n).coeff 0))) → ∃ g,
-        Htpy (g ≫ (tens (ultra x)).cx.map (seq fun n => aeval z (Q n))) (𝟙 _ - π ≫ ι) ∧
-        Htpy ((tens (ultra x)).cx.map (seq fun n => aeval z (Q n)) ≫ g) (𝟙 _ - π ≫ ι) :=
-  have : IsCNL (UltraRing B) := {}
-  OperatorSummand.move (a := algebraMap B _) (isMove_ultra x) rfl h ((isMove_ultra x).sharp h) m
-
 end ArtinAllFields.OperatorCalculus

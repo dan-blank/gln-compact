@@ -150,7 +150,3 @@ theorem main (hcl : BaseFieldDataClaims) (hAD : AutomorphicFormsCorrespondence) 
   exact this.trans (by exact_mod_cast hK)
 
 end ArtinGaloisProofs.B3low
-
-theorem ArtinGalois.AutomorphyLiftingGlobalData.g_low_holds : ArtinGalois.AutomorphyLiftingGlobalData.G_low := by
-  unfold ArtinGalois.AutomorphyLiftingGlobalData.G_low
-  exact ArtinGaloisProofs.B3low.main

@@ -24,12 +24,6 @@ def CountAt (L : ∀ v : WildPrime F, LocBasis v.1) (𝔠 : Cond F) (Z : WildPri
       c ≤ nPos (n := n) 𝔠 Z ∧ (∀ j, π (e j) = 0) ∧
       RingHom.ker π ≤ sat (Ideal.span (Set.range e)) (Ideal.comap π (𝔭.map (Ideal.Quotient.mk (conditionLocalIdeal O 𝔠))))
 
-def CountGoal : Prop :=
-  ∀ (L : ∀ v : WildPrime F, LocBasis v.1) (𝔠 : Cond F) (_ : 𝔠.Valid n) (_ : F.F1) (Z : WildPrime F → Set ℕ)
-    (_ : ∀ v ∈ 𝔠.tie, Z v ⊆ {n / 2} ∨ Z v = .univ) (𝔭 : Ideal (𝕃 O F n)) (_ : 𝔭.IsPrime) (_ : conditionLocalIdeal O 𝔠 ≤ 𝔭)
-    (_ : (uL O F n).Avoids O 1 𝔭) (hle : conditionLocalIdeal O { 𝔠 with cut := 𝔠.cut ⊔ Z } ≤ (conditionLocalIdeal O 𝔠).comap ((ArtinAllFieldsProofs.ErasingSubstitution.eraseLoc O n Z).hom O)),
-    CountAt O L 𝔠 Z 𝔭 hle
-
 def Sym (𝔠 : Cond F) : Prop :=
   ∀ v ∈ 𝔠.tie, ∀ i k : ℕ, i ≤ n / 2 → k ≤ n / 2 → Across (𝔠.cut v) (n / 2 + 1 + i) (n / 2 + 1 + k) → Across (𝔠.cut v) i k
 

@@ -17,28 +17,6 @@ theorem differentiable_inverseLFactor {x : LocalCorrespondence.LF} {n : ℕ} (V 
     exact_mod_cast this
   exact (Polynomial.differentiable P).comp (differentiable_neg.const_cpow (Or.inl hq))
 
-theorem norm_Linv_bounded_on_vertical_strip {x : LocalCorrespondence.LF} {n : ℕ} (V : LocalCorrespondence.WD x n) (Φ : x.W) (a b : ℝ) :
-    ∃ C : ℝ, ∀ s : ℂ, a ≤ s.re → s.re ≤ b → ‖V.WeilDeligneLFactorInv Φ s‖ ≤ C := by
-  obtain ⟨P, -, hP⟩ := ArtinGaloisProofs.GammaDeterminesLEpsilon.exists_polynomial_eval_zero_one_Linv_eq V Φ
-  have hq : (0 : ℝ) < x.q := by
-    have : Ideal.absNorm x.v.asIdeal ≠ 0 := fun h => x.v.ne_bot (Ideal.absNorm_eq_zero_iff.1 h)
-    exact_mod_cast Nat.pos_of_ne_zero this
-  set M : ℝ := (x.q : ℝ) ^ (-a) + (x.q : ℝ) ^ (-b) with hM
-  have hK : IsCompact (Metric.closedBall (0 : ℂ) M) := isCompact_closedBall 0 M
-  obtain ⟨C, hC⟩ := hK.exists_bound_of_continuousOn (P.continuous.continuousOn)
-  refine ⟨C, fun s ha hb => ?_⟩
-  rw [hP]
-  apply hC
-  rw [Metric.mem_closedBall, dist_zero_right, Complex.norm_natCast_cpow_of_pos (by exact_mod_cast hq)]
-  rw [Complex.neg_re]
-  rcases le_total 1 (x.q : ℝ) with h1 | h1
-  · have : (x.q : ℝ) ^ (-s.re) ≤ (x.q : ℝ) ^ (-a) := Real.rpow_le_rpow_of_exponent_le h1 (by linarith)
-    have h0 : 0 ≤ (x.q : ℝ) ^ (-b) := Real.rpow_nonneg hq.le _
-    linarith
-  · have : (x.q : ℝ) ^ (-s.re) ≤ (x.q : ℝ) ^ (-b) := Real.rpow_le_rpow_of_exponent_ge hq h1 (by linarith)
-    have h0 : 0 ≤ (x.q : ℝ) ^ (-a) := Real.rpow_nonneg hq.le _
-    linarith
-
 theorem cont_of (hM : ArtinGalois.AutomorphicHeckeAnalysis.Tf.Match) : ArtinGaloisProofs.TensorFunctionalEquation.Cont := by
   intro hP
   unfold ArtinGalois.AsaiFamilyMasses.ForallTwistData

@@ -22,27 +22,4 @@ def AreCohomologousForms (X : Setup K N) (dual : Bool) {n : ℕ} (w₁ w₂ : X.
     ∀ a, ∀ x ∈ X.cone, ∀ v : Fin n → X.H, w₁ x a v - w₂ x a v = extDeriv (β · a) x (fun i => v (Fin.cast h i))
 
 
-def DeRhamStraightSimplices : Prop := ∀ (K : IntermediateField ℚ Qb) [NumberField K] [IsTotallyComplex K] (N : ℕ) (X : Setup K N)
-  (E : Type) [Fintype E] [DecidableEq E] (e : E ≃ (K →+* ℂ)) (Φ : Finset E) (𝒱 : ArtinSoluble.L.Loc.Weight N) (k : E → ℤ)
-  (eq : X.δ ≃ (E → 𝒱.d)), Match X e Φ 𝒱 k X.U eq → X.Std → ∀ η : ArtinSoluble.L.Op.AdelicCochain K N ℂ (E → 𝒱.d),
-    ArtinSoluble.L.Op.IsComplexCochain (ArtinSoluble.L.Op.complexTwistedRep e 𝒱 k) X.U η → Z.K.cob η = 0 → (∀ s, s.length ≠ X.q + 1 → η s = 0) →
-    ∃ w0 : X.ValuedDifferentialForm X.q, SClosed X false w0 ∧
-      ArtinSoluble.L.Op.Exact (ArtinSoluble.L.Op.IsComplexCochain (ArtinSoluble.L.Op.complexTwistedRep e 𝒱 k) X.U) (fun s a j => η s a j - dRγ X w0 s a (eq.symm j))
-
-def StokesList : Prop := ∀ (K : IntermediateField ℚ Qb) [NumberField K] [IsTotallyComplex K] (N : ℕ) (X : Setup K N)
-  (E : Type) [Fintype E] [DecidableEq E] (e : E ≃ (K →+* ℂ)) (Φ : Finset E) (𝒱 : ArtinSoluble.L.Loc.Weight N) (k : E → ℤ)
-  (eq : X.δ ≃ (E → 𝒱.d)), Match X e Φ 𝒱 k X.U eq → X.Std → ∀ w₁ w₂ : X.ValuedDifferentialForm X.q,
-    SClosed X false w₁ → SClosed X false w₂ → AreCohomologousForms X false w₁ w₂ →
-    ArtinSoluble.L.Op.Exact (ArtinSoluble.L.Op.IsComplexCochain (ArtinSoluble.L.Op.complexTwistedRep e 𝒱 k) X.U)
-      (fun s a j => dRγ X w₁ s a (eq.symm j) - dRγ X w₂ s a (eq.symm j))
-
-def CompactRep : Prop := ∀ (K : IntermediateField ℚ Qb) [NumberField K] [IsTotallyComplex K] (N : ℕ) (X : Setup K N)
-  (E : Type) [Fintype E] [DecidableEq E] (e : E ≃ (K →+* ℂ)) (Φ : Finset E) (𝒱 : ArtinSoluble.L.Loc.Weight N) (k : E → ℤ)
-  (eq : X.δ ≃ (E → 𝒱.d)), Match X e Φ 𝒱 k X.U eq → X.Std → ∀ (f : ArtinSoluble.Z.Form) (η : ArtinSoluble.L.Op.AdelicCochain K N ℂ (E → 𝒱.d)),
-    ArtinGalois.Z.HasWeights₂ f K (fun σ i => 𝒱.wt i + k (e.symm σ)) →
-    ArtinSoluble.L.Op.IsClass (ArtinSoluble.L.Op.IsComplexCochain (ArtinSoluble.L.Op.complexTwistedRep e 𝒱 k) X.U) (ArtinSoluble.L.Op.eulerAt K f) η →
-    ∀ w0 : X.ValuedDifferentialForm X.q, SClosed X false w0 →
-      ArtinSoluble.L.Op.Exact (ArtinSoluble.L.Op.IsComplexCochain (ArtinSoluble.L.Op.complexTwistedRep e 𝒱 k) X.U) (fun s a j => η s a j - dRγ X w0 s a (eq.symm j)) →
-      ∃ ηf : X.ValuedDifferentialForm X.q, X.Closed false ηf ∧ AreCohomologousForms X false w0 ηf
-def DeRhamCompactRepOfStokes : Prop := DeRhamStraightSimplices → StokesList → CompactRep → ArtinGalois.FundamentalChainEigenclass.DeRhamCompactRepresentative
 end ArtinGalois.StraightSimplexDeRham

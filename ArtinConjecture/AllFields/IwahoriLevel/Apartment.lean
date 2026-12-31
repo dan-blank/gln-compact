@@ -11,8 +11,6 @@ variable {ι : Type} [Fintype ι] [DecidableEq ι] [LinearOrder ι] {F : Type} [
 namespace ApartmentLocalization
 theorem diag_val (t : ι → Fˣ) : (diag t).val = Matrix.diagonal fun i => (t i : F) := rfl
 theorem perm_val (w : Equiv.Perm ι) (i j : ι) : (perm w : GL ι F).val i j = if i = w j then 1 else 0 := rfl
-theorem mem_units {u : Fˣ} : u ∈ units F ↔ ‖(u : F)‖ = 1 := Iff.rfl
-
 theorem diag_perm (t : ι → Fˣ) (w : Equiv.Perm ι) : diag t * perm w = perm w * diag (t ∘ w) := by
   ext i j
   simp only [Units.val_mul, diag_val, Matrix.diagonal_mul, Matrix.mul_diagonal, perm_val]

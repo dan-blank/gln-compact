@@ -156,8 +156,6 @@ theorem exists_frob : ∃ (ς : ℂ_[p] ≃+* ℂ_[p]) (g : PadicAlgCl p ≃ₐ[
 
 end DworkCongruence
 
-theorem exists_isFrob : ∃ ς : ℂ_[p] ≃+* ℂ_[p], IsFrob ς := let ⟨ς, _, h, _⟩ := DworkCongruence.exists_frob p; ⟨ς, h⟩
-
 theorem dwork {U : ℂ_[p]⟦X⟧} (hW : IsDefinedOverWitt U) (h : SeriesBoundedBy U 1) (h0 : constantCoeff U = 1) {ε : ℝ} (hε : 0 < ε) :
     ∃ n : ℕ, ∀ m, p ^ n ∣ m → (∃ w ∈ Witt p, ‖coeff m (X * CompatibilityTheory.PowerSeries.derivative ℂ_[p] U * U⁻¹) - w‖ ≤ ε) ∧
       ∀ ς, IsFrob ς → ‖coeff (p * m) (X * CompatibilityTheory.PowerSeries.derivative ℂ_[p] U * U⁻¹) - ς (coeff m (X * CompatibilityTheory.PowerSeries.derivative ℂ_[p] U * U⁻¹))‖ ≤ ε := by

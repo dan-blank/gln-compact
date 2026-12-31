@@ -15,9 +15,6 @@ theorem le_refl' (b : Bool) (i : Fin (n + 1)) : OrientedLe b i i := by cases b <
 theorem le_trans' {b : Bool} {i j k : Fin (n + 1)} (h1 : OrientedLe b i j) (h2 : OrientedLe b j k) : OrientedLe b i k := by
   cases b <;> simp only [OrientedLe, Bool.false_eq_true, if_false, if_true, Fin.le_def] at h1 h2 ⊢ <;> omega
 
-theorem le_antisymm' {b : Bool} {i k : Fin (n + 1)} (h1 : OrientedLe b i k) (h2 : OrientedLe b k i) : i = k := by
-  apply Fin.ext; cases b <;> simp only [OrientedLe, Bool.false_eq_true, if_false, if_true, Fin.le_def] at h1 h2 <;> omega
-
 theorem indexDist_add {b : Bool} {i j k : Fin (n + 1)} (h1 : OrientedLe b i j) (h2 : OrientedLe b j k) : dst i k = dst i j + dst j k := by
   cases b <;> simp only [OrientedLe, Bool.false_eq_true, if_false, if_true, Fin.le_def] at h1 h2 <;> simp only [dst, Nat.dist] <;> omega
 
@@ -107,13 +104,5 @@ theorem scale_mul {b : Bool} {M N : Matrix (Fin (n + 1)) (Fin (n + 1)) R} (hM : 
 theorem mid_scale {b : Bool} {M N : Matrix (Fin (n + 1)) (Fin (n + 1)) R} (hM : IsTriangularOriented b M) (hN : IsTriangularOriented b N) (κ : R)
     (i k : Fin (n + 1)) : mid (scale κ M) (scale κ N) i k = κ ^ dst i k * mid M N i k := by
   rw [mid, mid, Finset.mul_sum]; exact Finset.sum_congr rfl fun j _ => scale_term hM hN κ i j k
-
-theorem scale_map {S : Type} [CommRing S] (φ : R →+* S) (κ : R) (M : Matrix (Fin (n + 1)) (Fin (n + 1)) R) :
-    (scale κ M).map φ = scale (φ κ) (M.map φ) := by
-  ext i k; simp [map_mul, map_pow]
-
-theorem mid_map {S : Type} [CommRing S] (φ : R →+* S) (M N : Matrix (Fin (n + 1)) (Fin (n + 1)) R)
-    (i k : Fin (n + 1)) : φ (mid M N i k) = mid (M.map φ) (N.map φ) i k := by
-  simp [mid, map_sum, map_mul]
 
 end ArtinAllFieldsProofs.TriangularFamilyFilling

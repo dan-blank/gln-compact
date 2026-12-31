@@ -15,8 +15,6 @@ def quotientLiftTensor {X Y Z : Cx p I} (β : X.Tens Y Z) : GammaLiftClass X →
 variable (p) in
 instance stableData : StableData p := dataOf (fun β => quotientLiftTensor β) fun m => (sphericalWittLift m).cls
 
-theorem sph_cls {u : I ⥤ J} {X : Cx p I} {Y : Cx p J} (a : GammaLift X) (b : GammaLift Y) (e f) : Sph u a.cls b.cls e f ↔ GSph a (b.comap u) e f := .rfl
-
 variable (p I J)
 
 theorem kanLaws : KanLaws p I J where

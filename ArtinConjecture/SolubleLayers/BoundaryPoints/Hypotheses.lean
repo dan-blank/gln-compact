@@ -18,8 +18,6 @@ theorem exists_lsum : ∃ f : (ℕ → C) →ₗ[C] C, ∀ a, Summable a → f a
 
 def lsum : (ℕ → C) →ₗ[C] C := (exists_lsum C).choose
 
-theorem lsum_eq {a : ℕ → C} (h : Summable a) : lsum a = ∑' i, a i := (exists_lsum C).choose_spec a h
-
 def frob (K : LimitField p) (w : Place p) : K.toSubgroup := Classical.epsilon fun φ => w.IsFrob K φ.1
 
 def Sys.IsGalois {K : LimitField p} {B R ν : Type} [CommRing B] [Algebra (Qp p) B] [CommRing R] [IsLocalRing R]

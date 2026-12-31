@@ -17,8 +17,6 @@ variable {p : ℕ} [Fact p.Prime] [Fact (7 ≤ p)] {𝔈 : Curve p} {K : PField 
 variable (N) in
 @[reducible] def act : MulAction (Z2 p)ˣ (GL (Fin N) K) := MulAction.compHom _ (cen N F)
 
-theorem act_smul (z : (Z2 p)ˣ) (g : GL (Fin N) K) : (act F N).smul z g = cen N F z * g := rfl
-
 theorem act_cont : @ContinuousSMul (Z2 p)ˣ (GL (Fin N) K) (act F N).toSMul _ _ := by
   have hof : Continuous (fun x : Z2 p => (ofUnramifiedQuadraticIntegers F x : K)) := by
     refine continuous_induced_rng.2 ?_

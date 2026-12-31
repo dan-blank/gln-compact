@@ -77,14 +77,8 @@ theorem act_act {n : ℕ} (s g h : Matrix (Fin n) (Fin n) Q.x.K) :
 def zc (r l : ℕ) (c : Fin l → Q.y.K) : Fin r → Q.x.K := fun i =>
   if h : i.val < l then Q.e.f (c ⟨i.val, h⟩) else 0
 
-def SuperdiagonalColumnMatrix (n l : ℕ) (c : Fin l → Q.y.K) : Matrix (Fin n) (Fin n) Q.x.K := of fun i k =>
-  if h : i.val < l ∧ k.val = l then Q.e.f (c ⟨i.val, h.1⟩) else 0
-
 def PartialColumnMatrix (n j l : ℕ) (c : Fin l → Q.y.K) : Matrix (Fin n) (Fin n) Q.x.K := of fun i k =>
   if h : k.val = j ∧ i.val < l then Q.e.f (c ⟨i.val, h.2⟩) else 0
-
-def uR (r l : ℕ) (c : Fin l → Q.y.K) : Matrix (Fin r) (Fin r) Q.x.K := of fun i k =>
-  if i = k then 1 else if h : i.val < l ∧ k.val = l then Q.δv * Q.e.f (c ⟨i.val, h.1⟩) else 0
 
 theorem nCol_zc_eq_one_add_partialColumnMatrix {n r j l : ℕ} (hlr : l < r) (hrj : r ≤ j) (c : Fin l → Q.y.K) :
     Q.nCol n r j (zc Q r l c) = 1 + PartialColumnMatrix Q n j l c := by
@@ -94,39 +88,8 @@ theorem nCol_zc_eq_one_add_partialColumnMatrix {n r j l : ℕ} (hlr : l < r) (hr
   · subst h; split_ifs <;> first | (exfalso; omega) | simp
   · simp only [h, if_false, zero_add]; split_ifs <;> first | (exfalso; omega) | rfl
 
-theorem ul_uR_eq_one_add_smul_superdiagonalColumn {n r l : ℕ} (hlr : l < r) (c : Fin l → Q.y.K) :
-    Q.ul n (uR Q r l c) = 1 + Q.δv • SuperdiagonalColumnMatrix Q n l c := by
-  refine Matrix.ext fun i k => ?_
-  simp only [QL.ul, uR, SuperdiagonalColumnMatrix, of_apply, Matrix.add_apply, Matrix.one_apply, Matrix.smul_apply, smul_eq_mul]
-  by_cases h : i = k
-  · subst h; split_ifs <;> first | (exfalso; omega) | simp
-  · simp only [h, if_false, zero_add]
-    split_ifs with h1 h2 h3 <;> first | (exfalso; simp [Fin.ext_iff] at *; omega) | rfl | simp
-
-
 section stab
 variable {n r j l : ℕ}
-
-theorem lowerBlock_mul_partialColumnMatrix (hl : j + r = n + l) (c : Fin l → Q.y.K) : LowerBlock Q n r (Q.eJ n r j) * PartialColumnMatrix Q n j l c = 0 := by
-  refine Matrix.ext fun a b => ?_
-  rw [Matrix.mul_apply]
-  refine Finset.sum_eq_zero fun t _ => ?_
-  simp only [LowerBlock, QL.eJ, PartialColumnMatrix, of_apply]
-  split_ifs <;> first | (exfalso; omega) | simp
-
-theorem partialColumnMatrix_mul_superdiagonalColumnMatrix (hlr : l < r) (hrj : r ≤ j) (c : Fin l → Q.y.K) : PartialColumnMatrix Q n j l c * SuperdiagonalColumnMatrix Q n l c = 0 := by
-  refine Matrix.ext fun a b => ?_
-  rw [Matrix.mul_apply]
-  refine Finset.sum_eq_zero fun t _ => ?_
-  simp only [SuperdiagonalColumnMatrix, PartialColumnMatrix, of_apply]
-  split_ifs <;> first | (exfalso; omega) | simp
-
-theorem superdiagonalColumnMatrix_mul_self (c : Fin l → Q.y.K) : SuperdiagonalColumnMatrix Q n l c * SuperdiagonalColumnMatrix Q n l c = 0 := by
-  refine Matrix.ext fun a b => ?_
-  rw [Matrix.mul_apply]
-  refine Finset.sum_eq_zero fun t _ => ?_
-  simp only [SuperdiagonalColumnMatrix, of_apply]
-  split_ifs <;> first | (exfalso; omega) | simp
 
 theorem partialColumnMatrix_mul_self (hlr : l < r) (hrj : r ≤ j) (c : Fin l → Q.y.K) : PartialColumnMatrix Q n j l c * PartialColumnMatrix Q n j l c = 0 := by
   refine Matrix.ext fun a b => ?_
@@ -134,53 +97,6 @@ theorem partialColumnMatrix_mul_self (hlr : l < r) (hrj : r ≤ j) (c : Fin l �
   refine Finset.sum_eq_zero fun t _ => ?_
   simp only [PartialColumnMatrix, of_apply]
   split_ifs <;> first | (exfalso; omega) | simp
-
-theorem partialColumnMatrix_mul_lowerBlock (hl : j + r = n + l) (h2r : 2 * r ≤ n) (hjn : j < n) (hlr : l < r) (c : Fin l → Q.y.K) :
-    PartialColumnMatrix Q n j l c * LowerBlock Q n r (Q.eJ n r j) = SuperdiagonalColumnMatrix Q n l c := by
-  refine Matrix.ext fun a b => ?_
-  rw [Matrix.mul_apply, Finset.sum_eq_single ⟨j, hjn⟩]
-  · simp only [LowerBlock, QL.eJ, PartialColumnMatrix, SuperdiagonalColumnMatrix, of_apply, true_and]
-    split_ifs <;> first | (exfalso; omega) | simp
-  · intro t _ ht
-    have : t.val ≠ j := fun h => ht (Fin.ext h)
-    simp only [PartialColumnMatrix, of_apply]
-    split_ifs <;> first | (exfalso; omega) | simp
-  · simp
-
-theorem barM_partialColumnMatrix (c : Fin l → Q.y.K) : Q.entrywiseConjugate (PartialColumnMatrix Q n j l c) = PartialColumnMatrix Q n j l c := by
-  refine Matrix.ext fun a b => ?_
-  simp only [QL.entrywiseConjugate, Matrix.map_apply, PartialColumnMatrix, of_apply]
-  split_ifs <;> simp [fixF]
-
-theorem stab_col (hl : j + r = n + l) (h2r : 2 * r ≤ n) (hjn : j < n) (hlr : l < r) (hrj : r ≤ j)
-    (c : Fin l → Q.y.K) (B : Matrix (Fin n) (Fin n) Q.x.K) :
-    Q.act (Q.sX n r (Q.eJ n r j)) (Q.ul n (uR Q r l c) * B) =
-      Q.act (Q.sX n r (Q.eJ n r j)) (Q.nCol n r j (zc Q r l c) * B) := by
-  set E := LowerBlock Q n r (Q.eJ n r j) with hE
-  set Z := PartialColumnMatrix Q n j l c
-  set C := SuperdiagonalColumnMatrix Q n l c
-  have hg : Q.nCol n r j (zc Q r l c) = 1 + Z := nCol_zc_eq_one_add_partialColumnMatrix Q hlr hrj c
-  have hEZ : E * Z = 0 := lowerBlock_mul_partialColumnMatrix Q hl c
-  have hZE : Z * E = C := partialColumnMatrix_mul_lowerBlock Q hl h2r hjn hlr c
-  have hk : (1 + Z) + Q.δv • (E * (1 + Z) - (1 + Z) * E) = (1 + Z) - Q.δv • C := by
-    rw [Matrix.mul_add, Matrix.add_mul, hEZ, hZE, Matrix.mul_one, Matrix.one_mul]
-    simp only [add_zero, sub_add_eq_sub_sub, sub_self, zero_sub, smul_neg, ← sub_eq_add_neg]
-  have hkc : ((1 + Z) - Q.δv • C) * (1 + Q.δv • C) = 1 + Z := by
-    have h1 : Z * C = 0 := partialColumnMatrix_mul_superdiagonalColumnMatrix Q hlr hrj c
-    have h2 : C * C = 0 := superdiagonalColumnMatrix_mul_self Q c
-    simp only [Matrix.sub_mul, Matrix.add_mul, Matrix.mul_add, Matrix.one_mul, Matrix.mul_one, Matrix.smul_mul,
-      Matrix.mul_smul, h1, h2, smul_zero]
-    abel
-  have hinv : (1 + Z) * (1 - Z) = 1 := by
-    rw [Matrix.add_mul, Matrix.one_mul, Matrix.mul_sub, Matrix.mul_one, partialColumnMatrix_mul_self Q hlr hrj c]; abel
-  have hu : IsUnit ((1 + Z) + Q.δv • (E * (1 + Z) - (1 + Z) * E)).det := by
-    rw [hk]
-    refine Matrix.isUnit_det_of_right_inverse (B := (1 + Q.δv • C) * (1 - Z)) ?_
-    rw [← Matrix.mul_assoc, hkc, hinv]
-  have hbar : Q.entrywiseConjugate (1 + Z) = 1 + Z := by rw [barM_add, barM_one, barM_partialColumnMatrix]
-  have hfix := act_fix Q (1 + Z) E hbar (lowerBlock_bar Q n r _) (lowerBlock_sq Q n r _) hu
-  rw [← sX_eq_one_add_smul_lowerBlock, hk] at hfix
-  rw [hg, ← hkc, Matrix.mul_assoc, ← act_act Q _ (1 + Z - Q.δv • C), hfix, ul_uR_eq_one_add_smul_superdiagonalColumn Q hlr]
 
 end stab
 

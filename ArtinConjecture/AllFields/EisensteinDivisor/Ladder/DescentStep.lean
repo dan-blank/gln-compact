@@ -85,9 +85,6 @@ theorem exists_above (P : Th.ComplexesTheorems) (P₂ : Th.BaseChangeTheorems) (
 
 variable {ρ : F'.G →* Mat n Ω}
 
-theorem Above.pKer_le (h : Above T Th x ι ψ ρ) : pKer T ≤ F'.G :=
-  ((layer_step T h.step).pKer_eq (unram_step h.step h.mem)).ge.trans EisensteinLadder.pKer_le
-
 theorem Above.bridge (h : Above T Th x ι ψ ρ) {F₂ : Fld E} {T₂ ψ₂} {ρ₂ : F₂.G →* Mat n Ω} (h₂ : Above T₂ Th x ι ψ₂ ρ₂) {w : Place p}
     (dis : ∀ v ∈ T.add w, v ∈ T₂ → v ∈ S) (van : BaseChange₃.Van ψ₂ w) {g : F'.G} (fr : FrobIs S w g) :
     (ρ g).charpolyRev = (Th.hecke x (F.prime w)).map ι := by

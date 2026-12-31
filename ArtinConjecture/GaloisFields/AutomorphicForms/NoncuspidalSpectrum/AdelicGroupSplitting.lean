@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.AutomorphicForms.NoncuspidalSpectrum.InertSphericalForms
+import ArtinConjecture.GaloisFields.Statements.UnitaryGroups.AutomorphicForms
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.FiniteAdeles
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -15,9 +15,6 @@ def mm (g : UnitaryDatumGroup D) : AdelicQuadraticMatrix D := mA D g
 theorem eq_of_adelicMatrix_eq {g h : UnitaryDatumGroup D} (e : mm D g = mm D h) : g = h := Subtype.ext (Units.ext e)
 theorem adelicMatrix_mul (g h : UnitaryDatumGroup D) : mm D (g * h) = mm D g * mm D h := rfl
 theorem adelicMatrix_one : mm D (1 : UnitaryDatumGroup D) = 1 := rfl
-
-theorem A_ext {x y : A Kp} (h1 : infiniteAdeleProj x = infiniteAdeleProj y) (h2 : ∀ v, pv v x = pv v y) : x = y :=
-  Prod.ext h1 (Subtype.ext (funext h2))
 
 instance instSecondCountableTopologyInfiniteAdeleRing : SecondCountableTopology (InfiniteAdeleRing Kp) :=
   have (w : InfinitePlace Kp) : SecondCountableTopology w.Completion :=
@@ -57,8 +54,6 @@ def mk (M : AdelicQuadraticMatrix D) (h : star M * M = 1) : UnitaryDatumGroup D 
     rw [hermitianForm_map_adele_eq_one, Matrix.mul_one, h]⟩ : UnitaryAdelicPoints₂ D)
 
 @[simp] theorem mm_mk_eq_self (M : AdelicQuadraticMatrix D) (h : star M * M = 1) : mm D (mk D M h) = M := rfl
-
-theorem star_apply' (M : AdelicQuadraticMatrix D) (i j : Fin n) : (star M) i j = star (M j i) := rfl
 
 theorem Q_star_cont {R : Type} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] {a : R} :
     Continuous fun z : Q R a => star z := continuous_induced_rng.2 (by
@@ -125,85 +120,6 @@ instance t2 : T2Space (UnitaryDatumGroup D) := (co_closed D).isEmbedding.t2Space
 instance lc : LocallyCompactSpace (UnitaryDatumGroup D) := (co_closed D).locallyCompactSpace
 instance sc : SecondCountableTopology (UnitaryDatumGroup D) := (co_closed D).isEmbedding.secondCountableTopology
 instance borel₂ : BorelSpace (UnitaryDatumGroup D) := ⟨rfl⟩
-
-def mixedComponentMatrix (g h : UnitaryDatumGroup D) : AdelicQuadraticMatrix D := Matrix.of fun i j =>
-  ⟨((mm D g i j).re.1, (mm D h i j).re.2), ((mm D g i j).im.1, (mm D h i j).im.2)⟩
-
-theorem map_inf (g h : UnitaryDatumGroup D) :
-    (mixedComponentMatrix D g h).map (quadraticRingMap infiniteAdeleProj (algebraMap Kp (A Kp) D.d)) = (mm D g).map (quadraticRingMap infiniteAdeleProj _) := rfl
-theorem map_fin (g h : UnitaryDatumGroup D) (v : HeightOneSpectrum (𝓞 Kp)) :
-    (mixedComponentMatrix D g h).map (quadraticRingMap (pv v) (algebraMap Kp (A Kp) D.d)) = (mm D h).map (quadraticRingMap (pv v) _) := rfl
-
-theorem adelicQuadraticMatrix_ext {M N : AdelicQuadraticMatrix D} (h1 : M.map (quadraticRingMap infiniteAdeleProj (algebraMap Kp (A Kp) D.d)) = N.map (quadraticRingMap infiniteAdeleProj _))
-    (h2 : ∀ v, M.map (quadraticRingMap (pv v) (algebraMap Kp (A Kp) D.d)) = N.map (quadraticRingMap (pv v) _)) : M = N :=
-  Matrix.ext fun i j => QuadraticAlgebra.ext
-    (A_ext (congrArg (fun X => (X i j).re) h1) fun v => congrArg (fun X => (X i j).re) (h2 v))
-    (A_ext (congrArg (fun X => (X i j).im) h1) fun v => congrArg (fun X => (X i j).im) (h2 v))
-
-theorem map_unit {S : Type} [CommRing S] (f : A Kp →+* S) (M : AdelicQuadraticMatrix D) :
-    (star M * M).map (quadraticRingMap f (algebraMap Kp (A Kp) D.d)) = star (M.map (quadraticRingMap f _)) * M.map (quadraticRingMap f _) := by
-  rw [Matrix.map_mul]
-  congr 1
-  exact Matrix.ext fun i j => quadraticRingMap_star f _ (M j i)
-
-theorem star_mixedComponentMatrix_mul_self (g h : UnitaryDatumGroup D) : star (mixedComponentMatrix D g h) * mixedComponentMatrix D g h = 1 := by
-  refine adelicQuadraticMatrix_ext D ?_ fun v => ?_
-  · rw [map_unit, map_inf, ← map_unit, star_adelicMatrix_mul_self]
-  · rw [map_unit, map_fin, ← map_unit, star_adelicMatrix_mul_self]
-
-def mix (g h : UnitaryDatumGroup D) : UnitaryDatumGroup D := mk D (mixedComponentMatrix D g h) (star_mixedComponentMatrix_mul_self D g h)
-
-theorem mm_mix_eq_mixM (g h : UnitaryDatumGroup D) : mm D (mix D g h) = mixedComponentMatrix D g h := rfl
-
-theorem mix_mul (g h g' h' : UnitaryDatumGroup D) : mix D g h * mix D g' h' = mix D (g * g') (h * h') := by
-  refine eq_of_adelicMatrix_eq D (adelicQuadraticMatrix_ext D ?_ fun v => ?_)
-  · rw [adelicMatrix_mul, Matrix.map_mul, mm_mix_eq_mixM, mm_mix_eq_mixM, mm_mix_eq_mixM, map_inf, map_inf, map_inf, adelicMatrix_mul, Matrix.map_mul]
-  · rw [adelicMatrix_mul, Matrix.map_mul, mm_mix_eq_mixM, mm_mix_eq_mixM, mm_mix_eq_mixM, map_fin, map_fin, map_fin, adelicMatrix_mul, Matrix.map_mul]
-
-theorem mix_self (g : UnitaryDatumGroup D) : mix D g g = g := eq_of_adelicMatrix_eq D (adelicQuadraticMatrix_ext D rfl fun _ => rfl)
-
-theorem mix_cont : Continuous fun p : UnitaryDatumGroup D × UnitaryDatumGroup D => mix D p.1 p.2 := by
-  refine (co_closed D).isInducing.continuous_iff.2 (continuous_pi fun i => continuous_pi fun j => ?_)
-  have c1 : Continuous fun p : UnitaryDatumGroup D × UnitaryDatumGroup D => toP D (mm D p.1) i j :=
-    ((continuous_apply j).comp (continuous_apply i)).comp ((co_closed D).continuous.comp continuous_fst)
-  have c2 : Continuous fun p : UnitaryDatumGroup D × UnitaryDatumGroup D => toP D (mm D p.2) i j :=
-    ((continuous_apply j).comp (continuous_apply i)).comp ((co_closed D).continuous.comp continuous_snd)
-  exact ((c1.fst.fst).prodMk c2.fst.snd).prodMk (c1.snd.fst.prodMk c2.snd.snd)
-
-def pF : UnitaryDatumGroup D →* UnitaryDatumGroup D where
-  toFun g := mix D 1 g
-  map_one' := mix_self D 1
-  map_mul' g h := by rw [mix_mul, mul_one]
-def pI : UnitaryDatumGroup D →* UnitaryDatumGroup D where
-  toFun g := mix D g 1
-  map_one' := mix_self D 1
-  map_mul' g h := by rw [mix_mul, mul_one]
-
-theorem continuous_finitePart₅ : Continuous (pF D) := (mix_cont D).comp (continuous_const.prodMk continuous_id)
-theorem continuous_infinitePart₂ : Continuous (pI D) := (mix_cont D).comp (continuous_id.prodMk continuous_const)
-theorem infinitePart_mul_finitePart (g : UnitaryDatumGroup D) : pI D g * pF D g = g := by
-  show mix D g 1 * mix D 1 g = g
-  rw [mix_mul, mul_one, one_mul, mix_self]
-theorem infinitePart_mul_finitePart_comm (g h : UnitaryDatumGroup D) : pI D g * pF D h = pF D h * pI D g := by
-  show mix D g 1 * mix D 1 h = mix D 1 h * mix D g 1
-  simp only [mix_mul, mul_one, one_mul]
-
-def lv (v : HeightOneSpectrum (𝓞 Kp)) : UnitaryDatumGroup D →* UnitaryLocalPoints D v := loc D v
-def li : UnitaryDatumGroup D →* UnitaryArchimedeanPoints D := locInf D
-
-theorem loc_eq_iff {v : HeightOneSpectrum (𝓞 Kp)} {g h : UnitaryDatumGroup D} :
-    lv D v g = lv D v h ↔ (mm D g).map (quadraticRingMap (pv v) _) = (mm D h).map (quadraticRingMap (pv v) _) :=
-  ⟨fun e => congrArg (fun x => x.1.val) e, fun e => Subtype.ext (Units.ext e)⟩
-theorem locInf_eq_iff {g h : UnitaryDatumGroup D} :
-    li D g = li D h ↔ (mm D g).map (quadraticRingMap infiniteAdeleProj _) = (mm D h).map (quadraticRingMap infiniteAdeleProj _) :=
-  ⟨fun e => congrArg (fun x => x.1.val) e, fun e => Subtype.ext (Units.ext e)⟩
-
-theorem loc_mix (g h : UnitaryDatumGroup D) (v : HeightOneSpectrum (𝓞 Kp)) : lv D v (mix D g h) = lv D v h :=
-  (loc_eq_iff D).2 rfl
-theorem locInf_mix (g h : UnitaryDatumGroup D) : li D (mix D g h) = li D g := (locInf_eq_iff D).2 rfl
-
-theorem adelicGroup_ext_localComponents {g h : UnitaryDatumGroup D} (h1 : li D g = li D h) (h2 : ∀ v, lv D v g = lv D v h) : g = h :=
-  eq_of_adelicMatrix_eq D (adelicQuadraticMatrix_ext D ((locInf_eq_iff D).1 h1) fun v => (loc_eq_iff D).1 (h2 v))
 
 end H1
 end ArtinGaloisProofs.AdelicGroupInfiniteSplitting

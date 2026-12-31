@@ -19,9 +19,6 @@ def plK (v : QPlace) : RamanujanSelberg.Pl D.K :=
 
 theorem lies_placeBelow (v : QPlace) : Lies v.ideal (plK D v) := ⟨v.isMaximal, rfl⟩
 
-theorem eq_placeBelow_of_lies {v : QPlace} {w : RamanujanSelberg.Pl D.K} (h : Lies v.ideal w) : w = plK D v :=
-  IsDedekindDomain.HeightOneSpectrum.ext h.2.symm
-
 theorem placeBelow_smul {v : QPlace} {g : GQ} (hg : g ∈ D.K.fixingSubgroup) : plK D (g • v) = plK D v := by
   refine IsDedekindDomain.HeightOneSpectrum.ext (Ideal.ext fun a => ?_)
   show algebraMap (𝓞 D.K) AlgebraicIntegers₃ a ∈ g • v.ideal ↔ algebraMap (𝓞 D.K) AlgebraicIntegers₃ a ∈ v.ideal

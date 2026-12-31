@@ -16,13 +16,6 @@ variable {k J I Γ : Type} [Field k] [NumberField k] [Fintype J] [DecidableEq J]
 theorem Quad.IsEis.exists_kernel (h : Q.IsEis s Ω μ) (𝔠 : Cut p) :
     ∃ κ : List (FramedVertex k J) → ((J → k) → ℤ) → Pole p J → ℂ_[p], Q.IsKernel 𝔠 μ κ := Ker.exists_kernel h 𝔠
 
-theorem Quad.IsKernel.mono (h : Q.IsKernel 𝔠' μ κ) (le : 𝔠 ≤ 𝔠') : Q.IsKernel 𝔠 μ κ := 
-  ⟨⟨h.witt, h.deg, h.rel, fun t φ ψ a b => h.add t φ ψ (a.mono le le_rfl) (b.mono le le_rfl), fun γ t φ a => h.smul γ t φ (a.mono le le_rfl)⟩,
-    fun t φ a => h.closed t φ (a.mono le le_rfl), fun γ φ a => h.prod γ φ fun i => (a i).mono le le_rfl⟩
-
-theorem Quad.IsKernel.unique (h : Q.IsKernel 𝔠 μ κ) (h' : Q.IsKernel 𝔠 μ κ') :
-    ∃ β, Q.IsCochain 𝔠 (Fintype.card J - 1) β ∧ ∀ t φ, Good 𝔠 (subs FramedVertex.U t) φ → κ' t φ - κ t φ = cob (β · φ) t := Ker.unique h h'
-
 theorem Quad.IsKernel.dil {𝔭 : Periods Q} (h : Q.IsKernel 𝔠 𝔭.μ κ) (s : Bool) :
     Q.IsKernel 𝔠 (fun φ a => M.pair (𝔭.μ (Op.dil (𝔭.b s).val φ)) (𝔈.pull (.diagonal fun _ => 𝔭.u s) (.single a)))
       fun t φ a => M.pair (κ t (Op.dil (𝔭.b s).val φ)) (𝔈.pull (.diagonal fun _ => 𝔭.u s) (.single a)) := 

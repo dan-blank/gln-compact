@@ -1,5 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.HidaSlices.ChainDatum
-import ArtinConjecture.GaloisFields.Statements.HidaSlices.Slices
+import ArtinConjecture.GaloisFields.Statements.HidaSlices.HidaFactors
 import ArtinConjecture.GaloisFields.Statements.FamilyComplexes.Specialization
 import ArtinConjecture.GaloisFields.Families.SliceRings.Statements
 set_option autoImplicit false
@@ -13,9 +12,4 @@ def NormFin : Prop := ∀ (B : ArtinGalois.Fam.Base) (D : ArtinGalois.Fam.Datum 
 def SMOUnr : Prop := ∀ (K : DworkFamily.St.Fld) [NumberField K] (n : ℕ) (φ φ' : RamanujanSelberg.G K n → ℂ), RamanujanSelberg.IsCuspForm φ →
   RamanujanSelberg.IsCuspForm φ' → ArtinGalois.Aut.Sph φ → ArtinGalois.Aut.Sph φ' → (∀ᶠ w in Filter.cofinite, ∀ a, RamanujanSelberg.Sat w φ a → RamanujanSelberg.Sat w φ' a) →
   ∀ w a, ArtinGalois.Fam.SatAt w φ a → ArtinGalois.Fam.SatAt w φ' a
-def HidaTowerBaseFieldOfInputs : Prop := ∀ [CanP], DimPos → NormFin → SMOUnr → ArtinGalois.Fam.WeightRingProperties → ArtinGalois.ZZ.TensoredComplexIsLevel → ArtinGalois.ZZ.CommensurableTensorLatticeExists → ArtinGalois.Fam.CanHyp →
-  ArtinGalois.Fam.InterpolatingComplexExists → ArtinGalois.Fam.SpecializedCohomologyLowDegrees → ArtinGalois.Fam.CmpIn → ArtinGalois.Fam.CountIn → ArtinGalois.Fam.HidaFamilyLimitTheorem → ArtinGalois.ZV.ApproximantEulerConvergence → ArtinGalois.HidaTowerLayers.TowHidaK
-def TowHidaN : Prop := ∀ [CanP], ArtinGalois.ReachedChainData.DatReach → DimPos → NormFin → SMOUnr → ArtinGalois.Fam.WeightRingProperties → ArtinGalois.HidaTowerLayers.TowHidaK →
-  ArtinGalois.ZZ.TensoredComplexIsLevel → ArtinGalois.ZZ.CommensurableTensorLatticeExists → ArtinGalois.Fam.CanHyp → ArtinGalois.Fam.InterpolatingComplexExists → ArtinGalois.Fam.SpecializedCohomologyLowDegrees → ArtinGalois.Fam.CmpIn → ArtinGalois.Fam.CountIn → ArtinGalois.Fam.ToralBaseChangeIsForm →
-  ArtinGalois.Fam.HidaFamilyLimitTheorem → ArtinGalois.ZV.ApproximantEulerConvergence → ArtinGalois.ZV.CuspidalBaseChangeIsForm → ArtinGalois.BaseChangeFormConverse.BaseChangeConverse → ArtinGalois.HidaLevelTowers.TowHida
 end ArtinGalois.HidaTowerFiniteness

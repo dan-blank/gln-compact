@@ -12,9 +12,6 @@ variable {p : ℕ} [Fact p.Prime] {O : Type} [CommRing O] [IsScal p O] {D : Sett
 abbrev frameHom (μ : Ser O (Option (WCo D k))) : 𝒰 O D.K (k + k + 1) →ₐ[O] Ser O (Option (WCo D k)) :=
   (frameSol (frameMat k μ) (blowupTautSolution O k)).hom O
 
-theorem splitHom_eq : splitHom O k = frameHom (D := D) k (Ser.X O none) := rfl
-theorem flagHom_eq : flagHom O k = frameHom (D := D) k (-Ser.X O none) := rfl
-
 variable {k}
 
 theorem const_frameSol_co {τ : Type} (c : SCo D.K (k + k + 1) → Ser O τ) (μ : Ser O τ)

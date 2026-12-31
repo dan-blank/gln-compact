@@ -332,8 +332,6 @@ theorem doldKanIso_naturality (Φ : X ⟶ X) :
 def doldKanSplitting : Splitting X :=
   (Γ₀.splitting ((normalizedMooreComplex _).obj X)).ofIso (doldKanIso X)
 
-theorem doldKanSplitting_N (n : ℕ) : (doldKanSplitting X).N n = ((normalizedMooreComplex _).obj X).X n := rfl
-
 theorem doldKanSplitting_ι_comp (Φ : X ⟶ X) (n : ℕ) :
     (doldKanSplitting X).ι n ≫ Φ.app (op ⦋n⦌) = ((normalizedMooreComplex _).map Φ).f n ≫ (doldKanSplitting X).ι n := by
   have h1 := congrArg (fun τ => NatTrans.app τ (op ⦋n⦌)) (doldKanIso_naturality X Φ)

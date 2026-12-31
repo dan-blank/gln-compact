@@ -35,9 +35,6 @@ def InductionRestrictionComparison : Prop := AllExt fun F K _ _ _ _ _ =>
   (∀ (φ' : Fam K) (φ : Fam F) ψ' ψ, IsSameParameterFamily φ' ψ' → IsSameParameterFamily φ ψ → (Ind φ' φ ↔ ψ'.Ind ψ)) ∧
   ∀ (φ : Fam F) (φ' : Fam K) (h : φ.n = φ'.n) ψ (ψ' : AutomorphicRepresentation.Fam K φ.n), IsSameParameterFamily φ ψ → IsSameParameterFamily φ' (h ▸ ψ') → (Res φ φ' ↔ ψ.Res ψ')
 def FamilyOperationsComparison : Prop := FamilyExistenceComparison ∧ LEpsilonFactorComparison ∧ InductionRestrictionComparison
-def Strip : Prop := AllL fun _ ε r => AllF fun F _ _ => ∀ n n' (π : AutomorphicRepresentation.Rep F n) (π' : AutomorphicRepresentation.Rep F n') φ φ' χ,
-  π.Cuspidal → π'.Cuspidal → π.Unitary → π'.Unitary → π.Rec r φ → π'.Rec r φ' → φ.IsTensorFamily φ' χ →
-  (∀ t, ¬ CompletedLFunctionResults.Contra π π' t) → CompletedLFunctionResults.Nice ε χ 0
 def StrongArtinTransfer : Prop := AllL fun _ _ r => ∀ (F : Type) [Field F] [NumberField F] (k : DworkFamily.St.Fld) [NumberField k] (_ : F ≃+* k) (d : ℕ),
   StrongArtinUpToDimension k d → AutomorphicRepresentation.StrongArtin F r fun N _ => N ≤ d
 def InductionBaseChangeTransfer : Prop := AllL fun _ _ r => AllExt fun F K _ _ _ _ _ => ∀ P : ℕ → Prop,

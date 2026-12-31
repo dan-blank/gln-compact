@@ -26,9 +26,6 @@ theorem chi_inertia (hw : w ∉ S.S) (h : ↑g ∈ w.I) : chi x g = 1 := chi_of_
 
 theorem tw_apply (b g) : tw x b r g = ((D.branch R b g).1 * x (univ D.B Λ S g)) • r g := rfl
 
-theorem tw_map {R' : Type} [CommRing R'] (f : R →+* R') (b) : (tw x b r).map f = tw (f.comp x) b (r.map f) := by
-  ext; simp [tw_apply]
-
 variable {x}
 theorem Based.cont (h : Based A x) : IsCont A fun g => (chi x g).1 := by
   obtain ⟨j, _, e⟩ := h

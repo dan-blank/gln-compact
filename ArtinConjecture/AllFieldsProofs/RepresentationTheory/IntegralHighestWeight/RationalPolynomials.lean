@@ -1,4 +1,4 @@
-import ArtinConjecture.AllFieldsProofs.RepresentationTheory.BorelWeil.Statement
+import ArtinConjecture.GaloisFields.Statements.TotallyComplexFields.WeightsAndLevels
 set_option autoImplicit false
 noncomputable section
 open Matrix
@@ -52,19 +52,6 @@ theorem RatPol.sum {κ : Type} (s : Finset κ) {f : κ → GL (Fin N) ℂ → �
       fun x => by simp [Finset.sum_insert ha]
 
 def rationalToComplexGL : GL (Fin N) ℚ →* GL (Fin N) ℂ := Matrix.GeneralLinearGroup.map (algebraMap ℚ ℂ)
-
-theorem RatPol.at_rat {f : GL (Fin N) ℂ → ℂ} (hf : RatPol f) (h : GL (Fin N) ℚ) : ∃ q : ℚ, f (rationalToComplexGL h) = q := by
-  obtain ⟨D, P, hP⟩ := hf
-  refine ⟨MvPolynomial.eval (fun z => h.val z.1 z.2) P / h.val.det ^ D, ?_⟩
-  have hd : (rationalToComplexGL h).val.det = (h.val.det : ℂ) := by
-    show (h.val.map (algebraMap ℚ ℂ)).det = _
-    rw [← RingHom.mapMatrix_apply, ← RingHom.map_det, eq_ratCast]
-  have h1 := hP (rationalToComplexGL h)
-  have h2 : MvPolynomial.aeval (fun z => (rationalToComplexGL h).val z.1 z.2) P = ((MvPolynomial.eval (fun z => h.val z.1 z.2) P : ℚ) : ℂ) := by
-    rw [← eq_ratCast (algebraMap ℚ ℂ), MvPolynomial.aeval_def, ← MvPolynomial.eval₂_id, MvPolynomial.eval₂_comp_left,
-      RingHom.comp_id]
-    rfl
-  rw [Rat.cast_div, Rat.cast_pow, ← h2, ← h1, ← hd, mul_div_assoc, div_self (pow_ne_zero _ (det_ne _)), mul_one]
 
 theorem RatPol.transl {f : GL (Fin N) ℂ → ℂ} (hf : RatPol f) (h k : GL (Fin N) ℚ) :
     RatPol (fun x => f (rationalToComplexGL h * x * rationalToComplexGL k)) := by

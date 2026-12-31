@@ -184,9 +184,6 @@ theorem map_mahler {A B : Type} [CommRing A] [CommRing B] (j : A →+* B) (z : I
     induction P using MvPolynomial.induction_on' <;> simp_all [pair_monomial]
   simp [mahlerCoefficient, this]
 
-theorem map_mon {A B : Type} [CommRing A] [CommRing B] (j : A →+* B) (z : I → A) (m) : j (Res.mon z m) = Res.mon (j ∘ z) m := by
-  simp [Res.mon]
-
 variable (hκ : IsKernel D ρ (fun i => (S.W i - cst (S.z i)).1) (S.W₀ * ∏ i, S.W i).1 C κ) (hC : 0 ≤ C) (hsC : S.s * C < 1)
   (hg : ∀ t x, (S.A.det ^ n).1 x ≠ 0 → g t x * (S.A.det ^ n).1 x = (G t).1 x)
   (hQ : ∀ (k : I →₀ ℕ) x, at' x S.A.det ^ n * Q.eval (fun i => (k i : ℂ_[p])) =

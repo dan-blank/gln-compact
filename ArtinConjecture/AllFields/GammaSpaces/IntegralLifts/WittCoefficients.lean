@@ -44,14 +44,6 @@ theorem IsPointwiseCompatibleMap.act {g} (w : IsPointwiseCompatibleMap V V' β �
   rw [w.σ]
   exact congrArg _ (funext fun _ => w.nat φ b _)
 
-variable (X S A) in
-theorem IsPointwiseCompatibleMap.exists_map {g : ∀ i, U i →+ U' i} (w : IsPointwiseCompatibleMap V V' β β' fun i => g i) (i) : ∃ r : (sy X S V A i).Ch →+ (sy X S V' A i).Ch,
-    ∀ s, ∀ f ∈ (sy X S V A i).sub s, r ((sy X S V A i).of s f) = (sy X S V' A i).of s (g i ∘ f) :=
-  HomotopyColimitChains.add_desc X.valid_sys (fun s f => (sy X S V' A i).of s (g i ∘ f)) (by simp)
-    (fun s a x b y => by rw [map_comp_add]; exact ((sy X S V' A i).isCo_of.lin s).add _ (w.sub x) _ (w.sub y))
-    (fun s a z => Sys.of_null fun x m => (congrArg (g i) (z x m)).trans (w.zero i))
-    fun γ s a m => (sy X S V' A i).isCo_of.inv γ s _ (w.sub m) (X.valid_sys.sub_act γ s _ (w.sub m))
-
 variable [Algebra (ZMod p) R] [Algebra (ZMod (p ^ j)) R'] [∀ i, Mean p (U i)] [∀ i, Module (ZMod p) (U i)] [Stable p]
 
 theorem integral_vals (me : (V.scalars β).HasMeans p) (h : IsGalLev G X S) (pr : V.IsProj X S) (hA) {τ ρ} (wτ : IsPointwiseCompatibleMap V V' β β' τ) (wρ : IsPointwiseCompatibleMap V' V β' β ρ)

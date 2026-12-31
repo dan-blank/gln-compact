@@ -136,12 +136,6 @@ theorem g1_inr (k : ℕ+) (t x : ℝ) (s : ℂ) :
     push_cast; ring
   rw [a1, a2, div_inv_eq_mul, div_eq_mul_inv]; ring
 
-theorem tensorParameter_singleton₂ (b a : SymmetricPowerDeduction.RI × ℝ) :
-    (SymmetricPowerDeduction.Loc.tenP (l := WeilDeligneTheory.locR) {b} {a} : ArchimedeanWeilGroup.RealParameter₃) = (SymmetricPowerDeduction.RI.realWeilTensorDecomposition b.1 a.1).map fun c => (c, b.2 + a.2) := by
-  show ({b} : Multiset (SymmetricPowerDeduction.RI × ℝ)).bind (fun a' => ({a} : Multiset (SymmetricPowerDeduction.RI × ℝ)).bind fun b' =>
-    (SymmetricPowerDeduction.RI.realWeilTensorDecomposition a'.1 b'.1).map fun c => (c, a'.2 + b'.2)) = _
-  simp
-
 def Valid (a : SymmetricPowerDeduction.RI × ℝ) (ch : List (ℕ × ℂ)) : Prop :=
   (∃ (β : Bool) (t : ℝ) (e : ℕ), a = (Sum.inl (β, t), a.2) ∧ e % 2 = β.toNat ∧ ch = [(e, (a.2 : ℂ) + t * I)]) ∨
   ∃ (k : ℕ+) (t : ℝ) (e₁ e₂ : ℕ), a = (Sum.inr (k, t), a.2) ∧ (e₁ + e₂ + k + 1) % 2 = 0 ∧

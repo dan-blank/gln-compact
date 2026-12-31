@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.BrauerInduction.MonomialEpsilon
+import ArtinConjecture.GaloisFields.Statements.BrauerInduction.Families
 import ArtinConjecture.GaloisFields.GaloisRepresentations.CompanionIsometry.GlobalComparison
 import ArtinConjecture.GaloisFields.GaloisRepresentations.WeilDeligne.TwistsAndBoundedness
 import ArtinConjecture.GaloisFields.LFunctions.FunctionalFamilies.SumsTensorsInductions

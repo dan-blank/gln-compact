@@ -77,8 +77,6 @@ namespace AreLines
 variable (hW : AreLines ρ S ℓ e W)
 include hW
 
-theorem mono (h : J ⊆ W) : AreLines ρ S ℓ e J := ⟨fun q hq => hW.line q (h hq), hW.distinct.mono h⟩
-
 theorem new : IsNew K S (Subtype.val : W → Marked p) :=
   ⟨fun q => (hW.line q q.2).std.1, fun q => (hW.line q q.2).not_mem, fun a b g hg e => Subtype.ext (hW.distinct a a.2 b b.2 g hg e)⟩
 

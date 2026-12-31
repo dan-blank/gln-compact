@@ -26,14 +26,6 @@ theorem exists_two (F : Fld E) (a b : ZMod p) : ∃ c : ZMod p, c ≠ a ∧ c �
   have := three_le F
   omega
 
-theorem down_of (h : S ≤ T) (g : F.G) : down h (of ℤ_[p] (T.toCl g)) = of ℤ_[p] (S.toCl g) := by
-  refine (push_of (A := ℤ_[p]) (Lev.lower h) (T.toCl g)).trans ?_
-  rw [show Lev.lower h (T.toCl g) = S.toCl g from congrArg S.toCl (Subtype.ext (by simp))]
-
-theorem of_mem_down {𝔭 : Ideal S.Λ} (h : S ≤ T) (g : F.G) :
-    of ℤ_[p] (T.toCl g) - 1 ∈ 𝔭.comap (down h) ↔ of ℤ_[p] (S.toCl g) - 1 ∈ 𝔭 := by
-  rw [Ideal.mem_comap, map_sub, map_one, down_of]
-
 theorem root_mem {𝔭 : Ideal S.Λ} (h𝔭 : 𝔭.IsPrime) (hp' : (p : S.Λ) ∈ 𝔭) {g : F.G} {m : ℕ} (hm : m ≠ 0)
     (h : of ℤ_[p] (S.toCl (g ^ m)) - 1 ∈ 𝔭) : of ℤ_[p] (S.toCl g) - 1 ∈ 𝔭 := by
   obtain ⟨a, m', hm', rfl⟩ := Nat.exists_eq_pow_mul_and_not_dvd hm p hp.out.ne_one

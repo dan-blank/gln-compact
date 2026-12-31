@@ -9,9 +9,6 @@ variable {K Q H ι : Type} [Field K] [Fintype Q] [DecidableEq Q] [Fintype ι] [D
 
 def IsNotDiagonallySymmetrizable (M : Matrix ι ι K) : Prop := ∀ d : ι → K, (∀ a b, M a b * d b = d a * M b a) → ∀ a, d a = 0
 
-theorem IsNotDiagonallySymmetrizable.ne [Nonempty ι] {M : Matrix ι ι K} (h : IsNotDiagonallySymmetrizable M) {d : ι → K} (hd : ∀ a, d a ≠ 0) : M ≠ ArtinSoluble.G.gauge d Mᵀ := fun e =>
-  hd (Classical.arbitrary _) (h d (fun a b => (eq_div_iff (hd b)).1 (congrFun₂ e a b)) _)
-
 theorem Base.transpose (h : Base g) : Base gᵀ :=
   ⟨fun a b n => h.ne b a n.symm, fun a a' b b' ha hb k => h.minor b b' a a' hb ha (k.trans (mul_comm _ _)),
     fun a b c i j k => (h.cycle a b c i j k).symm⟩
@@ -78,17 +75,6 @@ theorem Good.once (h : Good g G) {g' : Matrix Q Q K} (e : pminor g' = pminor g) 
   obtain rfl : Y = ∅ := by simpa using h1
   exact h2 q (notMem_empty _)
 
-theorem Good.not_symmetrizable_of_good (h : Good g G) : IsNotDiagonallySymmetrizable G := fun d hd ⟨a, x⟩ => by
-  have k (a q) : ∑ y, G a (q, y) * d (q, y) = d a * g q a.1 := by simp only [hd, ← Finset.mul_sum, h.col]
-  have cst := h.once (ArtinSoluble.G.pminor_transpose g) d k
-  have e (a b) : g a b * d (b, x) = d (a, x) * g b a := by
-    rw [← k (a, x), ← h.row (a, x), Finset.sum_mul]
-    exact sum_congr rfl fun y _ => by rw [cst b x y]
-  obtain ⟨b, ba, -⟩ := h.new a a a
-  obtain ⟨c, ca, cb, -⟩ := h.new a b a
-  refine mul_left_cancel₀ (sub_ne_zero.2 (h.base.cycle a b c ba.symm ca.symm cb.symm)) ?_
-  linear_combination g a b * g b c * e c a + g a b * g a c * e b c + g a c * g c b * e a b
-
 theorem Good.unique [CharZero K] (h : Good g G) {M} (hp : pminor M = pminor G) (hM : Sums g M) : M = G := by
   ext a b
   obtain ⟨q, qa, qb, -⟩ := h.new a.1 b.1 a.1
@@ -113,21 +99,5 @@ theorem Good.firm_of_good_of_alternating (h : Good g G) (alt : ∀ a b, g b a = 
 
 theorem Base.rigid (h : Base g) (four : 4 ≤ Fintype.card Q) : Rigid g :=
   ⟨by simpa, fun _ ⟨a, ha, a', ha', n⟩ ⟨b, hb, b', hb', n'⟩ th => h.minor a a' b b' n n' (th a ha a' ha' b hb b' hb')⟩
-
-theorem Good.restrict (h : Good g G) (e : ι ↪ Q) (lg : GaugeRigidity.large (Fintype.card H) ≤ Fintype.card ι) :
-    Good (g.submatrix e e) (G.submatrix (Prod.map e id) (Prod.map e id)) := by
-  have n {a b} := e.injective.ne (a₁ := a) (a₂ := b)
-  have base : Base (g.submatrix e e) := ⟨fun _ _ i => h.base.ne _ _ (n i), fun _ _ _ _ i j => h.base.minor _ _ _ _ (n i) (n j),
-    fun _ _ _ i j k => h.base.cycle _ _ _ (n i) (n j) (n k)⟩
-  refine ⟨⟨fun z q => h.row (e z.1, z.2) (e q), fun z q => h.col (e z.1, z.2) (e q)⟩, base, lg, fun k f => h.spread k (f.trans e),
-    fun _ _ i => h.sep _ _ (n i), fun _ _ i => h.sepT _ _ (n i), fun g' hg => ?_⟩
-  have := Fintype.card_pos (α := H)
-  obtain ⟨g₁, e₁, rfl⟩ : ∃ g₁ : Matrix Q Q K, pminor g₁ = pminor g ∧ g₁.submatrix e e = g' := by
-    obtain ⟨d, hd, k⟩ := ArtinSoluble.G.hartfiel_loewy (base.rigid (le_trans (by omega) ((Nat.le_mul_of_pos_left _ (Nat.two_pow_pos _)).trans lg))) hg
-    have d0 (q) : Function.extend e d 1 q ≠ 0 := by unfold Function.extend; split_ifs <;> simp [hd]
-    obtain rfl | rfl := k
-    · exact ⟨_, pminor_gauge d0 g, by ext; simp [ArtinSoluble.G.gauge, e.injective.extend_apply]⟩
-    · exact ⟨_, (pminor_gauge d0 gᵀ).trans (ArtinSoluble.G.pminor_transpose g), by ext; simp [ArtinSoluble.G.gauge, e.injective.extend_apply]⟩
-  exact fun κ _ f => h.tight g₁ e₁ κ (f.trans e)
 
 end ArtinSoluble.L.GaugeRigidity

@@ -24,9 +24,6 @@ def CongruentOnLine (R : Matrix n n B) (r : Matrix n n E) : Prop := ∀ x i j, L
 
 theorem K_apply (M : Matrix n n E) (i j : n) : K L M i j = L.k (M i j) := rfl
 
-theorem K_add (M N : Matrix n n E) : K L (M + N) = K L M + K L N := by
-  ext i j; simp [K_apply]
-
 theorem K_sub (M N : Matrix n n E) : K L (M - N) = K L M - K L N := by
   ext i j; simp [K_apply]
 
@@ -63,13 +60,6 @@ theorem Md_one_one : CongruentOnLine L (1 : Matrix n n B) 1 := by
   by_cases h : i = j
   · simp [Matrix.one_apply, h]
   · simp [Matrix.one_apply, h]
-
-theorem Md_mul_mul {R S : Matrix n n B} {r s : Matrix n n E} (hR : CongruentOnLine L R r) (hS : CongruentOnLine L S s) :
-    CongruentOnLine L (R * S) (r * s) := by
-  intro x i j
-  simp only [Matrix.mul_apply, Finset.mul_sum, map_sum]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  rw [← mul_assoc, hR, hS, mul_assoc]
 
 theorem Md_transpose_transpose {R : Matrix n n B} {r : Matrix n n E} (h : CongruentOnLine L R r) : CongruentOnLine L Rᵀ rᵀ := fun x i j => h x j i
 

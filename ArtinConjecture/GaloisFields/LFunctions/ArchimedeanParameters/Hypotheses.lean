@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.RankinSelberg.GammaFactorCyclic
+import ArtinConjecture.GaloisFields.Statements.RankinSelberg.GammaFactor
 import ArtinConjecture.GaloisFields.Assembly.CyclicBaseChange.Prerequisites
 import ArtinConjecture.GaloisFields.LFunctions.LocalConstants.DeligneLocalConstants
 import ArtinConjecture.GaloisFields.LFunctions.LocalConstants.InverseLFactorPolynomial

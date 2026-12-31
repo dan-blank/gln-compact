@@ -70,7 +70,6 @@ def phi (hq : x.q = y.q) : y.W →* x.W where
   map_one' := Subtype.ext (Prod.ext (map_one _) rfl)
   map_mul' v w := Subtype.ext (Prod.ext (map_mul _ _ _) rfl)
 
-theorem phi_fst (hq : x.q = y.q) (w : y.W) : ((phi f b hb hq w).1.1 : x.Kb ≃ₐ[x.K] x.Kb) = cj f b hb w.1.1 := rfl
 theorem phi_deg (hq : x.q = y.q) (w : y.W) : LocalCorrespondence.LF.deg (phi f b hb hq w) = LocalCorrespondence.LF.deg w := rfl
 
 theorem phi_cont (hq : x.q = y.q) : Continuous (phi f b hb hq) :=

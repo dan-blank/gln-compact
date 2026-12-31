@@ -16,11 +16,6 @@ theorem proj_pair {c : Vec Y j} {e} (h : c.IsProj e) {x} (hx : (Y.d j (j + 1)).h
   obtain ⟨a, b, k⟩ := h.eq
   simpa [k, hx] using LinearMap.congr_fun hl (a.hom x)
 
-theorem val_eq {c c' : Vec Y j} {e} (h : c.IsProj e) (h' : c'.IsProj e) (f) : c.val f = c'.val f := by
-  have a := (proj_pair h c.cyc (cocyc c f)).symm.trans (proj_pair h' c.cyc (cocyc c f))
-  have b := (proj_pair h (cyc c' f) c'.cocyc).symm.trans (proj_pair h' (cyc c' f) c'.cocyc)
-  simpa [Vec.one, Vec.val] using a.trans ((mul_comm _ _).trans b)
-
 theorem vec_iso (c : Vec Y j) (e : Y ≅ Y') : ∃ c' : Vec Y' j, ∀ f f', f ≫ e.hom = e.hom ≫ f' → c'.val f' = c.val f ∧ (c.IsProj f → c'.IsProj f') := by
   have i (x) : (e.inv.f j).hom ((e.hom.f j).hom x) = x := congrArg (fun f => (f.f j).hom x) e.hom_inv_id
   refine ⟨⟨_, _, cyc c e.hom, cocyc c e.inv, (congrArg c.ℓ (i _)).trans c.one⟩, fun f f' k => ?_⟩

@@ -24,10 +24,6 @@ theorem eq_of_span {Z Z' : MultilinearMap R M A} (S : ∀ i, Set (M i)) (h : ∀
     (hy : ∀ i, y i ∈ span R (S i)) : Z y = Z' y :=
   pi_induction (Q := fun y => Z y = Z' y) S y h fun x i k => LinearMap.eqOn_span (f := Z.toLinearMap x i) (g := Z'.toLinearMap x i) k (hy i)
 
-theorem ext_of_span {Z Z' : MultilinearMap R M A} (q : ∀ i, X i → M i) (sp : ∀ i, span R (.range (q i)) = ⊤)
-    (h : ∀ x : ∀ i, X i, Z (fun i => q i (x i)) = Z' fun i => q i (x i)) : Z = Z' :=
-  MultilinearMap.ext fun y => eq_of_span (fun i => .range (q i)) (fun x k => by choose a e using k; simpa only [e] using h a) fun i => by simp [sp]
-
 theorem exists_descend (Z : MultilinearMap R P A) (q : ∀ i, P i →ₗ[R] M i) (hq : ∀ i, Surjective (q i))
     (h : ∀ x i, q i (x i) = 0 → Z x = 0) : ∃ Z' : MultilinearMap R M A, ∀ x : ∀ i, P i, Z' (fun i => q i (x i)) = Z x := by
   have key (x y : ∀ i, P i) : (∀ i, q i (x i) = q i (y i)) → Z x = Z y := fun e => by

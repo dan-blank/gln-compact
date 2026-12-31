@@ -352,9 +352,6 @@ theorem additive_pi [Fintype ι] [DecidableEq ι] {l : Multiplicative (ι → �
   refine ((congrArg L (Finset.univ_sum_single a)).symm.trans (map_sum ..)).trans (Finset.sum_congr rfl fun i _ => ?_)
   exact additive_padicInt (L.comp (AddMonoidHom.single (fun _ => ℤ_[p]) i))
     (hc.comp (continuous_ofAdd.comp (continuous_single (A := fun _ => ℤ_[p]) i))) (a i)
-theorem padicLog_char_padicInt (χ : Chars (Multiplicative ℤ_[p]) C) (a : ℤ_[p]) :
-    padicLogarithm (χ (.ofAdd a) : C) = algebraMap ℚ_[p] C a * padicLogarithm (χ (.ofAdd 1) : C) :=
-  additive_padicInt (.mk' (fun a => padicLogarithm (χ (.ofAdd a) : C)) fun _ _ => padicLog_char_apply_mul p χ _ _) (continuous_padicLog_char p χ) a
 theorem padicLog_char_pi [Fintype ι] [DecidableEq ι] (χ : Chars (Multiplicative (ι → ℤ_[p])) C) (a : ι → ℤ_[p]) :
     padicLogarithm (χ (.ofAdd a) : C) = ∑ i, algebraMap ℚ_[p] C (a i) * padicLogarithm (χ (.ofAdd (Pi.single i 1)) : C) :=
   additive_pi (continuous_padicLog_char p χ) (padicLog_char_apply_mul p χ) a

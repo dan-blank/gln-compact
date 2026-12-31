@@ -34,10 +34,6 @@ theorem cong_trans {R : Type} [CommRing R] {𝒜 : Subalgebra R (Mat n R)} {I : 
   obtain ⟨f, hf, rfl⟩ := hbc
   exact ⟨e + f + e * f, add_mem (add_mem he hf) (smulOrder_mul he (smulOrder_le I hf)), by noncomm_ring⟩
 
-theorem cong_mono {R : Type} [CommRing R] {J J' : Submodule R (Mat n R)} (h : J ≤ J') {a b : Mat n R}
-    (hab : Cong J a b) : Cong J' a b :=
-  let ⟨e, he, h'⟩ := hab; ⟨e, h he, h'⟩
-
 theorem inv_one_add_sub_one_mem {R : Type} [CommRing R] [IsLocalRing R] {𝒜 : Subalgebra R (Mat n R)} {I : Ideal R}
     (hfg : 𝒜.toSubmodule.FG) (hI : I ≤ IsLocalRing.maximalIdeal R) {a : Mat n R} (ha : a ∈ I • 𝒜.toSubmodule) :
     (1 + a)⁻¹ - 1 ∈ I • 𝒜.toSubmodule := by

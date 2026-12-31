@@ -54,18 +54,12 @@ theorem VN_aeval_int_polynomial {N : ℕ} {y : Fl p} (hy : IsIntPolynomialModPow
   refine h2.trans ?_
   simpa only [eval_map_algebraMap] using sub_dvd_eval_sub y (aeval (piT z) q2) (q.map (algebraMap ℤ (Fl p)))
 
-theorem InClosureIntPolynomials.add {x y : Fl p} (hx : InClosureIntPolynomials z x) (hy : InClosureIntPolynomials z y) : InClosureIntPolynomials z (x + y) := fun N => VN_closed_add (hx N) (hy N)
 theorem InClosureIntPolynomials.sub {x y : Fl p} (hx : InClosureIntPolynomials z x) (hy : InClosureIntPolynomials z y) : InClosureIntPolynomials z (x - y) := fun N => VN_closed_sub (hx N) (hy N)
 theorem InClosureIntPolynomials.mul {x y : Fl p} (hx : InClosureIntPolynomials z x) (hy : InClosureIntPolynomials z y) : InClosureIntPolynomials z (x * y) := fun N => VN_closed_mul (hx N) (hy N)
 theorem InClosureIntPolynomials.int (k : ℤ) : InClosureIntPolynomials z (k : Fl p) := fun N => VN_intCast N k
 theorem InClosureIntPolynomials.zero : InClosureIntPolynomials z (0 : Fl p) := fun N => VN_of_zero N
 theorem InClosureIntPolynomials.sum {ι : Type} (s : Finset ι) (f : ι → Fl p) (h : ∀ i ∈ s, InClosureIntPolynomials z (f i)) : InClosureIntPolynomials z (∑ i ∈ s, f i) :=
   fun N => VN_finset_sum s f fun i hi => h i hi N
-theorem InClosureIntPolynomials.aeval {y : Fl p} (hy : InClosureIntPolynomials z y) (q : ℤ[X]) : InClosureIntPolynomials z (aeval y q) := fun N => VN_aeval_int_polynomial (hy N) q
-
-theorem InClosureIntPolynomials.of_dvd {x y : Fl p} (h : ∀ N, piT z ^ N ∣ x - y) (hy : InClosureIntPolynomials z y) : InClosureIntPolynomials z x :=
-  fun N => VN_of_pow_dvd_sub (h N) (hy N)
-
 theorem InClosureIntPolynomials.inClosureIntPolynomials_of_inV {x : Fl p} (hx : InV z x) : InClosureIntPolynomials z x := by
   obtain ⟨c, hc⟩ := hx
   intro N

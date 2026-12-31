@@ -30,10 +30,6 @@ theorem weilCharacterValue_ne_zero (U : WD x 1) (g : x.W) : weilCharacterValue U
   rw [mul_inv_cancel, weilCharacterValue_one, h, zero_mul] at this
   exact one_ne_zero this
 
-theorem weilCharacterValue_inv (U : WD x 1) (g : x.W) : weilCharacterValue U g⁻¹ = (weilCharacterValue U g)⁻¹ := by
-  refine eq_inv_of_mul_eq_one_left ?_
-  rw [← weilCharacterValue_mul, inv_mul_cancel, weilCharacterValue_one]
-
 theorem deg_mul (g h : x.W) : LocalCorrespondence.LF.deg (g * h) = LocalCorrespondence.LF.deg g + LocalCorrespondence.LF.deg h := rfl
 
 theorem deg_inv (g : x.W) : LocalCorrespondence.LF.deg g⁻¹ = -LocalCorrespondence.LF.deg g := rfl

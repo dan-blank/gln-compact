@@ -17,15 +17,8 @@ theorem weil_deg_zpow (a : x.W) (k : ℤ) : deg (a ^ k) = k * deg a := by
   obtain ⟨n, rfl | rfl⟩ := k.eq_nat_or_neg
   · rw [zpow_natCast, dgPow]
   · rw [zpow_neg, zpow_natCast, deg_inv_weil, dgPow]; ring
-theorem normPow_eq_one_of_deg_eq_zero (s : ℂ) {w : x.W} (h : deg w = 0) : nrm s w = 1 := by simp [nrm, h]
 theorem charZeroK (x : LocalCorrespondence.LF) : CharZero x.K :=
   charZero_of_injective_algebraMap (algebraMap x.F x.K).injective
-
-theorem isOpen_inertia_deg_eq_zero (x : LocalCorrespondence.LF) : IsOpen {w : x.W | deg w = 0} := by
-  have e : {w : x.W | deg w = 0} = (fun w : x.W => w.1.2) ⁻¹' {1} := by
-    ext w; exact ⟨fun h => Multiplicative.toAdd.injective (by simpa [deg] using h), fun h => by simp_all [deg]⟩
-  rw [e]
-  exact (isOpen_discrete _).preimage (continuous_snd.comp continuous_subtype_val)
 
 theorem per {M : Type} [Monoid M] {ζ : M} {q m : ℕ} (h : ζ ^ q ^ m = ζ) (a : ℕ) :
     ∀ j, ζ ^ q ^ (a + m * j) = ζ ^ q ^ a := by

@@ -1,6 +1,8 @@
 import ArtinConjecture.SolubleLayers.FittingIdeals.Lagrangian.Defs
-import ArtinConjecture.SolubleLayers.FittingIdeals.SliceData.MatrixExistence
-import ArtinConjecture.SolubleLayers.FittingIdeals.LargeModuli.Existence
+import ArtinConjecture.SolubleLayers.FittingIdeals.BaseChange.Measures
+import ArtinConjecture.SolubleLayers.FittingIdeals.SliceData.Hypotheses
+import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData.GaussRingEmbedding
+import ArtinConjecture.SolubleLayers.FittingIdeals.LargeModuli.Nonvanishing
 import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData
 import ArtinConjecture.SolubleLayers.FittingIdeals.Lagrangian.FractionRange
 import ArtinConjecture.SolubleLayers.Algebra.Normality.LocalCompletionNormal
@@ -8,16 +10,6 @@ import ArtinConjecture.SolubleLayers.FittingIdeals.Points
 import ArtinConjecture.SolubleLayers.SelmerGroups.Kurihara.Main
 import ArtinConjecture.SolubleLayers.Algebra.PluckerCharts.Specialization
 import ArtinConjecture.SolubleLayers.Algebra.PluckerCharts.Rank
-
-theorem ArtinSoluble.Charts.comp_mem_graph {ι ι' O : Type} [Fintype ι] [DecidableEq ι] [Fintype ι'] [DecidableEq ι']
-    [CommRing O] (φ : ι' ↪ ι) {J : Finset ι'} {B : Matrix ι ι O} {v} (hv : v ∈ graph (J.map φ) B)
-    (h0 : ∀ i ∉ Set.range φ, v (.inl i) = 0) : v ∘ Sum.map φ φ ∈ graph J (B.submatrix φ φ) := by
-  have hs (i) : Sum.map φ φ (sel J i) = sel (J.map φ) (φ i) := by by_cases h : i ∈ J <;> simp [sel, h]
-  have hc (i) : Sum.map φ φ (complementCoordinate J i) = complementCoordinate (J.map φ) (φ i) := by by_cases h : i ∈ J <;> simp [complementCoordinate, h]
-  rw [mem_graph'] at hv ⊢
-  simp only [Function.comp_apply, hs, hc, hv]
-  refine fun i => (Fintype.sum_of_injective φ φ.injective _ _ (fun j hj => ?_) fun _ => rfl).symm
-  rw [sel, if_neg fun h => hj ((Finset.mem_map.1 h).imp fun _ => And.right), h0 j hj, mul_zero]
 
 namespace ArtinSoluble.R.Slice
 open Iwasawa Charts Setting
@@ -29,18 +21,6 @@ variable {p : ℕ} [Fact p.Prime] {D : Setting p} {X : Slice D} {t : Bool} {L B 
 theorem SafeAt.bot (hL : L.Safe) (hQ : L.Splits Q) : X.SafeAt L Q ⊥ := ⟨hL, hQ, memOpenSet_bot, fun q _ => simple_bot q⟩
 
 variable [X.Principal]
-
-theorem Imports.nonempty_graphs (h : X.Imports) : Nonempty X.Graphs := by
-  obtain ⟨S, -, hS, -⟩ := D.isGoodModulus_basePlaces.exists_large
-  obtain ⟨S₀, h1, h2, h3, H⟩ := h.exists_matrices hS.toIsGoodModulus
-  have := D.zpFinite_T h2.toIsPrimeSet
-  let r := X.reduction (D.T S₀)
-  have : IsAdicComplete (IsLocalRing.maximalIdeal (r.O ⊥)) (r.O ⊥) := by
-    rw [(r.prime_elementOverIntegers ⊥).irreducible.maximalIdeal_eq]; infer_instance
-  obtain ⟨M, hM⟩ := H (r.O ⊥) (algebraMap _ _) (by
-    rw [← map_natCast (algebraMap (Iwasawa X.Λ (D.T S₀)) _), map_ne_zero_iff _ (r.algebraMap_injective ⊥)]
-    exact Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero) (r.isUnit_algebraMap_iff ⊥)
-  exact ⟨⟨h.laws, S₀, hS.mono h2 h1, h3, M, hM⟩⟩
 
 theorem Laws.specialise_layerKuriharaNumber (hX : X.Laws) (t : Bool) (h : X.SafeAt L Q y) (hle : y' ≤ y) (J) :
     (X.reduction D.Γ).spec hle (X.DL t L Q y J) = X.DL t L Q y' J := by
@@ -176,13 +156,6 @@ theorem 𝓛_shrink (hL : L.Safe) (hQ' : L.Splits Q') (hQ : Q ⊆ Q') (hJ : IsUn
   have : graph ∅ (C.G t L Q) = graph J ((A'.submatrix (L.placesEmb hQ) (L.placesEmb hQ)).map (C.incl ⊥)) :=
     graph_submatrix (L.placesEmb hQ) (I := ∅) (G := C.G t L Q') h1
   rw [𝓛, this, specialize_graph (C.incl_injective ⊥)]; rfl
-
-theorem cut_mem (hL : L.Safe) (hQ' : L.Splits Q') (hQ : Q ⊆ Q') (hJ : IsUnit (X.DL t L Q ⊥ J)) {v}
-    (hv : v ∈ C.𝓛 t L Q') (h0 : ∀ z : L.Places Q', z.1.1 ∉ Q → v (.inl z) = 0) :
-    v ∘ Sum.map (L.placesEmb hQ) (L.placesEmb hQ) ∈ C.𝓛 t L Q := by
-  obtain ⟨A, -, hA⟩ := C.exists_lift hL hQ' ((C.layerKuriharaNumber_map_placesEmb t (.bot hL hQ') hQ J).symm ▸ hJ)
-  rw [C.𝓛_shrink hL hQ' hQ hJ hA]
-  exact comp_mem_graph _ (hA ▸ hv) fun z hz => h0 z fun h => hz ⟨(⟨_, h⟩, z.2), rfl⟩
 
 theorem finrank_le (hL : L.Safe) (hQ : L.Splits Q) (hJ : IsUnit (X.DL false L Q ⊥ J))
     (hJ' : IsUnit (X.DL true L Q ⊥ J')) :

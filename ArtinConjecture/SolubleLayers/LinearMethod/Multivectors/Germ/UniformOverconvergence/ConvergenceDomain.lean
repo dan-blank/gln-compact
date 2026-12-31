@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Parameters.LimitC
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.Values.OneForm
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.Theta.LimitAndDivision
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.NormRelations.ClassicalPoint
-import ArtinConjecture.SolubleLayers.ZetaCocycles.InducedUnramified
 noncomputable section
 namespace ArtinSoluble.L.Multivectors.UniformOverconvergence
 open Filter Topology

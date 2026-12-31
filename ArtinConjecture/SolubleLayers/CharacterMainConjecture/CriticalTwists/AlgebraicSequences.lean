@@ -30,13 +30,6 @@ theorem mul (h : IsAlgSeq B S χ k S' X) (h' : IsAlgSeq B S ψ l T' Y) : IsAlgSe
   exact ⟨{ cont := c.cont.mul d.cont, one := by simp [c.one, d.one], unr := fun v n i x y => by simp [c.unr v n i x y, d.unr v n i x y],
            mul := fun a x b y => by simp only [Pi.mul_apply, c.mul a x b y, d.mul a x b y]; ring }, a.mul b⟩
 
-theorem res (h : IsAlgSeq B S χ k S' X) (le : K ≤ L) (fixed : IsFixedField K.toSubgroup) : IsAlgSeq B S (χ.comp (Z.incl le)) k S' X :=
-  have l : fixedGrp K ≤ fixedGrp L := fun _ m => le m
-  let ⟨n, n0, x, e⟩ := h.const
-  ⟨h.level, fun s m => h.lim s (le m), h.alg.mono fun _ ⟨c, a⟩ =>
-    ⟨{ cont := c.cont.mono l, one := c.one, unr := fun v n i x => c.unr v n i (l x), mul := fun a x b y => c.mul a (l x) b (l y) },
-      a.res l (MixedFunctionalEquation.isOpen_fixed fixed)⟩, n, n0, x, e.mono fun _ e g m => e g (l m)⟩
-
 theorem tendsto (h : IsAlgSeq B S χ k S' X) (s) (m : ofSeq p s ∈ L.toSubgroup) : Tendsto (fun m => X m (s m)) NatHyperfilter (𝓝 (toPadicComplex₂ (χ ⟨_, m⟩).1)) :=
   tendsto_sub_nhds_zero_iff.1 (hasLim_zero_iff.1 (sub_self (emb (χ ⟨_, m⟩).1) ▸ (h.lim s m).sub (.const (toPadicComplex₂ (χ ⟨_, m⟩).1))))
 
@@ -52,17 +45,6 @@ theorem pow (h : IsAlgSeq B S χ k S' X) : ∃ n, 0 < n ∧ ∀ᶠ m in NatHyper
   rintro ⟨_, i⟩ ⟨s, rfl⟩
   exact tendsto_nhds_unique_of_eventuallyEq ((AtZero.lim_seq fixed (AtZero.isChar a) i).pow n) ((tendsto h s i).pow n)
     ((e.and ((MixedFunctionalEquation.fieldSeq fixed s).1 i)).mono fun _ k => (q _ k.2).trans (k.1 _ k.2).symm)
-
-theorem wt (h : IsAlgSeq B S χ k S' X) (g) : B.wt χ g = k g := by
-  obtain ⟨n, n0, e⟩ := pow fixed h
-  obtain ⟨m, e, -, a⟩ := (e.and h.alg).exists
-  obtain ⟨o, ν, c, w, q⟩ := PadicHeckeCharacter.isAlg_iff.1 a
-  rw [B.wt_def]
-  refine (P.wtHom_congr ((B.ev_dec_mem L g).mono fun s i => mul_left_cancel₀ (Nat.cast_ne_zero.2 n0.ne') ?_)).trans (w g).wtHom_eq
-  have := e ⟨_, i⟩
-  rw [B.toAbsoluteGalois_decomposition_eq_local, ← q (B.loc g s) i, ← map_pow, ← map_pow] at this
-  change _ * P.padicLogarithm (B.locChar χ g s).1 = _
-  rw [B.locChar_eq χ i, ← P.plog_pow (P.Log.norm_char χ _), ← toPadicComplex₂.injective this, P.plog_pow (PadicHeckeCharacter.char_norm (g := B.loc g s) o c i)]
 
 variable (B) in
 theorem of_fin (t : IsSetSeq T T') (u : UnrOut T χ) (f : IsOfFinOrder χ) : ∃ X, IsAlgSeq B T χ 0 T' X := by

@@ -56,9 +56,6 @@ theorem exists_mem_KO_val_eq_of_CongO_zero {M : Matrix (Fin N) (Fin N) x.K} (hM 
   rw [Matrix.coe_units_inv]
   exact integral_inv_of_valuation_det_eq_one h1 hd
 
-theorem congruent_zero_iff_exists_integralGL {M : Matrix (Fin N) (Fin N) x.K} : IsPrincipalCongruent M 0 ↔ ∃ g : x.G N, g ∈ RamanujanSelberg.KO x.v N ∧ g.val = M :=
-  ⟨exists_mem_KO_val_eq_of_CongO_zero, fun ⟨g, hg, e⟩ => e ▸ congruent_zero_of_mem_integralGL hg⟩
-
 theorem congruent_zero_mul {A B : Matrix (Fin N) (Fin N) x.K} (hA : IsPrincipalCongruent A 0) (hB : IsPrincipalCongruent B 0) : IsPrincipalCongruent (A * B) 0 := by
   obtain ⟨g, hg, rfl⟩ := exists_mem_KO_val_eq_of_CongO_zero hA
   obtain ⟨h, hh, rfl⟩ := exists_mem_KO_val_eq_of_CongO_zero hB

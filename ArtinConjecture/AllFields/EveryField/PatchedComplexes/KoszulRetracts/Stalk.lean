@@ -1,4 +1,7 @@
-import ArtinConjecture.AllFields.Assembly.Support.Main
+import ArtinConjecture.AllFields.Assembly.Support.Defs
+import ArtinConjecture.AllFields.Assembly.UnitRank
+import ArtinConjecture.AllFields.PatchedComplexes.Points.InitialPoint
+import ArtinConjecture.AllFields.Assembly.Support.CohenMacaulayPoint
 import ArtinConjecture.AllFields.CharacterSpaces.Basic
 import ArtinConjecture.AllFields.RigidSpaces.Stalk
 import ArtinConjecture.AllFields.PatchedComplexes.Points.SpecialPointDefs

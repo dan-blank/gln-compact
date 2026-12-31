@@ -85,12 +85,6 @@ theorem unitaryLevelGroup_open {w₁ : Pl E} {Q : Subgroup (LocalisedAlgebra �
   · filter_upwards [eventually_cofinite_ne w₁] with u hu
     exact Qw_apply_of_ne Z Q hu
 
-theorem unitaryLevelGroup_K {w₁ : Pl E} {Q : Subgroup (LocalisedAlgebra 𝔅 w₁)ˣ} (le : Q ≤ Z.K w₁) {g : FiniteAdelicUnitaryGroup₃ E 𝔅} (hg : g ∈ UnitaryLevelGroup Z w₁ Q) (u : Pl E) :
-    prW u g.1 ∈ Z.K u := by
-  by_cases hu : u = w₁
-  · subst hu; exact le ((mem_unitaryLevelGroup Z).1 hg).1
-  · exact ((mem_unitaryLevelGroup Z).1 hg).2 u hu
-
 theorem placeStructure_level_place {w₁ : Pl E} {Q : Subgroup (LocalisedAlgebra 𝔅 w₁)ˣ} (le : Q ≤ Z.K w₁) (h : cP w₁ ≠ w₁) :
     IsLocalProductDecomposition (UnitaryLevelGroup Z w₁ Q) Q (iS Z h) ((prW w₁).comp (UnitarySubgroupOfUnits _).subtype) where
   pi s := prW_iS Z h s

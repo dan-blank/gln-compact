@@ -13,10 +13,6 @@ def DualNumberSynonym.toT (p : DualNumberSynonym K) : TrivSqZeroExt K K := p
 def DualNumberSynonym.ofT (p : TrivSqZeroExt K K) : DualNumberSynonym K := p
 
 lemma DualNumberSynonym.toTrivSqZeroExt_mul (p q : DualNumberSynonym K) : (p * q).toT = p.toT * q.toT := rfl
-lemma DualNumberSynonym.toTrivSqZeroExt_add (p q : DualNumberSynonym K) : (p + q).toT = p.toT + q.toT := rfl
-lemma DualNumberSynonym.toTrivSqZeroExt_one : (1 : DualNumberSynonym K).toT = 1 := rfl
-lemma DualNumberSynonym.toTrivSqZeroExt_zero : (0 : DualNumberSynonym K).toT = 0 := rfl
-
 def DualNumberSynonym.fst : DualNumberSynonym K →+* K where
   toFun p := p.toT.fst
   map_one' := rfl

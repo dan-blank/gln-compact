@@ -38,20 +38,6 @@ theorem isProd_one (F : Fam p V A) {T : Act J W} (π : V → W) (act : ∀ {i j}
     F.IsProd (bar T (.const p J (ZMod p))) F π id fun _ => LinearMap.lsmul _ _ :=
   ⟨act, fun _ _ => rfl, fun φ => ZMod.map_smul (F.map φ), fun _ => IsMean₂.smul, fun j s _ => by rw [List.map_id]; exact .one_left⟩
 
-theorem SphCo.tensor {T : Act J V} {b : Lift Y} {η : ∀ j, List V → ZMod p → Y.M j} (h : (bar T (.const p J (ZMod p))).SphCo L (𝟭 J) b e η)
-    (β : Y.Tens X.cx Z) : (bar T X).SphCo L (𝟭 J) (tens β b X.lift) e fun j s a => β.mul j (η j s 1) a := by
-  obtain ⟨W, ⟨γ⟩⟩ : ∃ W, Nonempty ((bar T (.const p J (ZMod p))).cx.Tens X.cx W) := ⟨_, ⟨Cx.tensorTens _ _⟩⟩
-  obtain ⟨f, sf, ef⟩ := ((bar T X).isProd_one (T := T) id fun _ _ => rfl).exists_cap (.of_mean (bar_isCocycle T X) fun _ _ _ _ => rfl) γ
-  obtain ⟨g, sg, eg⟩ := h.ex
-  obtain ⟨k, sk, ek⟩ := γ.exists_sph₂ β sg (sph_id X.lift) (add_zero _)
-  rw [smul_tens] at sk
-  rw [one_smul] at sf
-  refine ⟨by simp [h.nil], _, sk.pre (sf.twist' L), fun j s n a _ => ?_⟩
-  have := ef j s 1 trivial a trivial
-  simp only [LinearMap.lsmul_apply, one_smul, aw, List.map_id, Nat.sub_zero, List.take_length] at this
-  rw [this, ek j 0 _ (Dg.mem_complex_degree_iff.2 (.inl rfl)), eg j s n 1 trivial, mul_zero]
-  exact one_smul _ _
-
 theorem IsProd.cap {E : Fam p W B} {π ν c} {u : J ⥤ K} {Y : Cx p K} {b : Lift Y} {η} (h : F.IsProd F₁ F₂ π₁ π₂ μ) (hc : F₂.Spherical X M n c)
     (hν : E.IsMul F₁ X π ν) (hη : E.SphCo (L * M) u b e η) (k : ∀ j, List V → A j → B j)
     (add : ∀ j t, t.length = n + 1 → ∀ a ∈ F.sub j t, ∀ b ∈ F.sub j t, k j t (a + b) = k j t a + k j t b)

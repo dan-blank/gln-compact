@@ -42,16 +42,6 @@ theorem compact {z : Kˣ} (hz : ‖(z : K)‖ ≤ (p : ℝ)⁻¹) (e : ℕ) :
   obtain ⟨g, eq⟩ := (pow_dvd_iff (e := e) (f := act s 𝒱 (dg N 1 z) f - act s 𝒱 (dg N 1 z) f')).2 l
   exact ⟨g, f', m, by rw [← eq, sub_sub_cancel]⟩
 
-theorem slope : ∃ C : ℝ, ∀ (z : Kˣ) (a : NormalClosureIntegers K), ‖(z : K)‖ ≤ 1 → C * ‖(z : K)‖ ^ (Module.finrank ℚ_[p] K * ∑ i with i ≠ 0, 𝒱.hw i + 1) ≤ ‖a.1‖ →
-    ∀ f : Crit K s 𝒱, ∃ g, act s 𝒱 (dg N 1 z) f - Polynomial.C a • g ∈ fil s 𝒱 ∅ := by
-  refine (RatioSeries.near_alg K s 𝒱 hp).imp fun C h z a hz le f => ?_
-  have a1 := (WeightCharacter.mem_OK_iff.1 a.2).2
-  obtain ⟨φ, cl, l⟩ := h z _ hz le a1 f
-  obtain ⟨f', rfl⟩ := (exists_iff (s := s) (𝒱 := 𝒱) (φ := φ)).2 ⟨fun ω => RatioSeries.norm_le_of_norm_sub_le (RatioSeries.crit_le f _) ((l ω).trans a1),
-    fun ε pos => (cl _ (fun _ => True) ε pos).imp fun g h => ⟨h.1, fun ω => h.2 ω trivial⟩⟩
-  obtain ⟨g, eq⟩ := (dvd_iff (a := a) (f := act s 𝒱 (dg N 1 z) f - f')).2 fun ω => by rw [sub_apply, act_apply hp (stepDiagonal_mem_monoid hz)]; exact l ω
-  exact ⟨g, by rw [← eq, sub_sub_cancel]; exact mem_fil.2 (cl _ _)⟩
-
 theorem ofRow_mem (r) : ofRow s 𝒱 r ∈ fil (K := K) s 𝒱 ∅ :=
   Submodule.sum_mem _ fun u _ => Submodule.smul_mem _ _ <| mem_fil.2 <|
     (CritCl.cl_gen (m := 0) u fun _ _ => rfl).congr fun _ _ => (of_gen hp u (m := 0) fun _ _ => rfl).symm

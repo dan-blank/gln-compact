@@ -50,8 +50,6 @@ theorem IsNearIdentity.transpose {M : Matrix ι ι K} (h : IsNearIdentity M) : I
   rwa [Matrix.sub_apply, Matrix.transpose_apply, ← Matrix.transpose_apply (1 : Matrix ι ι K) i j,
     Matrix.transpose_one] at *
 
-theorem Int.of_nr {M : Matrix ι ι K} (h : IsNearIdentity M) : Int M := h.int
-
 theorem diag_sq {ε : ι → K} (hε : ∀ i, ε i = 1 ∨ ε i = -1) : Matrix.diagonal ε * Matrix.diagonal ε = 1 := by
   rw [Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
   congr 1; ext i; rcases hε i with e | e <;> simp [e]

@@ -59,29 +59,6 @@ theorem orbit_diagonalElement_eq_singleton {m : ℕ} (ϖ : x.Kˣ) :
   · rintro rfl
     exact ⟨1, one_smul _ _⟩
 
-theorem prod_norm_one {m : ℕ} (D : LocalCorrespondence.Ms x) {σ : LocalCorrespondence.Irr x (m + 1)} {v₀ : σ.V} {α : Multiset ℂ}
-    (hu : ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedSplitDistribution.Unit σ) (hv : v₀ ≠ 0) (hs : ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedSplitDistribution.HasLocalSatakeParameters σ v₀ α) : ‖α.prod‖ = 1 := by
-  obtain ⟨hc, hK, hH⟩ := hs
-  have h := hH D.ϖ D.unif (m + 1) le_rfl
-  rw [orbit_diagonalElement_eq_singleton, finsum_mem_singleton] at h
-  obtain ⟨k, hk⟩ := QuotientGroup.mk_out_eq_mul (RamanujanSelberg.KO x.v (m + 1)) (RamanujanSelberg.blockScalarDiagonal (m + 1) D.ϖ)
-  rw [hk, map_mul, Module.End.mul_apply, hK k k.2, Nat.sub_self, Nat.mul_zero, pow_zero,
-    Multiset.esymm] at h
-  have hp : Multiset.powersetCard (m + 1) α = {α} := by rw [← hc]; exact Multiset.powersetCard_self α
-  rw [hp, Multiset.map_singleton, Multiset.sum_singleton] at h
-  simp only [Complex.ofReal_one, one_mul] at h
-  obtain ⟨B, hB1, hB2, hB3⟩ := hu
-  have e := hB3 (RamanujanSelberg.blockScalarDiagonal (m + 1) D.ϖ) v₀ v₀
-  simp only [h, LinearMap.map_smulₛₗ, LinearMap.smul_apply, map_smul, RingHom.id_apply, smul_eq_mul] at e
-  have hne : B v₀ v₀ ≠ 0 := fun h0 => by have := hB2 v₀ hv; rw [h0] at this; simp at this
-  have h1 : (starRingEnd ℂ) α.prod * α.prod = 1 := by
-    have : ((starRingEnd ℂ) α.prod * α.prod - 1) * B v₀ v₀ = 0 := by linear_combination e
-    exact sub_eq_zero.1 ((mul_eq_zero.1 this).resolve_right hne)
-  have h2 := congrArg norm h1
-  rw [norm_mul, Complex.norm_conj, norm_one] at h2
-  have h3 := norm_nonneg α.prod
-  nlinarith
-
 theorem mem_O (a : x.K) : a ∈ x.v.adicCompletionIntegers x.F ↔ ‖a‖ ≤ 1 := by
   rw [IsDedekindDomain.HeightOneSpectrum.mem_adicCompletionIntegers, Valued.toNormedField.norm_le_one_iff]
 

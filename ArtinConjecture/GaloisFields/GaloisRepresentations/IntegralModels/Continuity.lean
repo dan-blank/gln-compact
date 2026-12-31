@@ -38,11 +38,6 @@ theorem impOf {d1 : ArtinGalois.Data.I1} {d2 : ArtinGalois.Data.I2 d1} {d3 : Art
 
 end ArtinGaloisProofs.IntegralModelContinuity
 
-theorem ArtinGalois.Sel.toC_holds : ArtinGalois.Sel.ToC := by
-  unfold ArtinGalois.Sel.ToC
-  intro p _ E A _ _ _ δ s F ι Q r0 d ρ fd hA h
-  exact ArtinGaloisProofs.IntegralModelContinuity.typeDc fd hA h
-
 theorem ArtinGalois.Sel.impToC_holds : ArtinGalois.Sel.ImpToC := by
   unfold ArtinGalois.Sel.ImpToC
   intro C h p _ d1 d2 d3 d4 d5 d6 d7 d8 d9 hC hι

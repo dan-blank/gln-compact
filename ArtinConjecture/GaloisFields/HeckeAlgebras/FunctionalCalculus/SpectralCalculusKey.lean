@@ -1,4 +1,5 @@
-import ArtinConjecture.GaloisFields.HeckeAlgebras.FunctionalCalculus.HeckeDensityKey
+import ArtinConjecture.GaloisFields.HeckeAlgebras.FunctionalCalculus.SphericalInvarianceKey
+import ArtinConjecture.GaloisFields.Statements.ConditionalForms.Part28
 import ArtinConjecture.GaloisFields.HeckeAlgebras.SpectralMeasure.TotalMassBound
 set_option autoImplicit false
 set_option linter.unusedVariables false

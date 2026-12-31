@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Families.DatumExistence.Hypotheses
 import ArtinConjecture.GaloisFields.Families.DatumExistence.DatumConstruction
 import ArtinConjecture.GaloisFields.Families.DatumExistence.Conclusion
-import ArtinConjecture.GaloisFields.Families.DatumGalois.Character
 import ArtinConjecture.GaloisFields.Families.DatumPrimes.FieldDisjointness
 import ArtinConjecture.GaloisFields.Families.DatumPrimes.TorsionAndNorm
 import ArtinConjecture.GaloisFields.NumberFields.DihedralField.Properties

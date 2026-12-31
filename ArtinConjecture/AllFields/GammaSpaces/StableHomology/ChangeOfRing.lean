@@ -60,7 +60,4 @@ def HomologyCoefficientChange (i : ℕ) (X : GSp) : (H R i).obj X →+ (H R' i).
 lemma HomologyCoefficientChange_map (i : ℕ) {X Y : GSp} (f : X ⟶ Y) (x : (H R i).obj X) :
     HomologyCoefficientChange σ i Y ((H R i).map f x) = (H R' i).map f (HomologyCoefficientChange σ i X x) := addApp_map _ f x
 
-abbrev HomologyReduction (p a i : ℕ) (X : GSp) : (H (ZMod (p ^ (a + 1))) i).obj X →+ (H (ZMod (p ^ a)) i).obj X :=
-  HomologyCoefficientChange (ZMod.castHom (pow_dvd_pow p a.le_succ) _) i X
-
 end ArtinAllFields.GammaSpaceModel

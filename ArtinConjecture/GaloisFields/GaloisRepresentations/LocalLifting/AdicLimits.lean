@@ -7,8 +7,6 @@ open ArtinGalois.Lift
 
 variable {n : ℕ}
 
-theorem inverseTranspose_val₅ {A : Type} [CommRing A] (X : GL (Fin n) A) : (inverseTranspose₆ X).val = (X⁻¹).valᵀ := rfl
-
 theorem inverseTranspose_inverseTranspose₃ {A : Type} [CommRing A] (X : GL (Fin n) A) : inverseTranspose₆ (inverseTranspose₆ X) = X := by
   ext i j; simp [inverseTranspose₆]
 

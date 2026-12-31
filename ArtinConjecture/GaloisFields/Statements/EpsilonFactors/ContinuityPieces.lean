@@ -1,11 +1,12 @@
-import ArtinConjecture.GaloisFields.Statements.EpsilonFactors.Continuity
+import ArtinConjecture.GaloisFields.Statements.EpsilonFactors.ParameterTransport
+import ArtinConjecture.GaloisFields.Statements.LocalParameters.GenericPoints
 set_option autoImplicit false
 open NumberField MeasureTheory Complex
 open scoped Classical
 noncomputable section
 namespace ArtinGalois.AutomorphicHeckeAnalysis.EpsilonContinuityPieces
 open ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities ArtinGalois.AsaiFamilyMasses ArtinGalois.SliceCentralCharacter ArtinGalois.EllipticWhittakerLocal DworkFamily.St ArtinGalois.FieldTowers ArtinGalois.AW ArtinGalois.PW ArtinGalois.AW.Places ArtinGalois.BaseChangeLemmaOfInputs ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par
-open ArtinGalois.AutomorphicHeckeAnalysis.L8 ArtinGalois.AutomorphicHeckeAnalysis.LocalMeanUniqueness ArtinGalois.AutomorphicHeckeAnalysis.LocalIdentityAndLimit ArtinGalois.AutomorphicHeckeAnalysis.LocalIdentityInputs ArtinGalois.AutomorphicHeckeAnalysis.FamilyMeanLocalValue ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedGammaFactor
+open ArtinGalois.AutomorphicHeckeAnalysis.L8 ArtinGalois.AutomorphicHeckeAnalysis.LocalMeanUniqueness ArtinGalois.AutomorphicHeckeAnalysis.LocalIdentityAndLimit ArtinGalois.AutomorphicHeckeAnalysis.FamilyMeanLocalValue ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedGammaFactor
 
 def GenericOfNonzeroWhittaker : Prop := ∀ (x : LocalCorrespondence.LF) (n : ℕ) (τ : LocalCorrespondence.Irr x n) (ψ : AddChar x.K Circle), Continuous ψ → ψ ≠ 1 →
   (∃ W ∈ τ.Wh ψ, W ≠ 0) → τ.Generic

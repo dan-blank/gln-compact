@@ -17,8 +17,6 @@ variable {p : ℕ} [Fact p.Prime] {O : Type} [CommRing O] [IsScal p O] {D : Sett
 def turnLoc {R : Type} [CommRing R] (ζ : R) (P : Loc D.K n R) : Loc D.K n R :=
   ⟨P.toPar.swap D, P.t, fun v g => unipotentConj P.t (turnMat D ζ P.t v) (P.c v g)⟩
 
-theorem turnLoc_toLoc {R : Type} [CommRing R] (ζ : R) (P : Sol D.K n R) : (P.turn D ζ).toLoc = turnLoc ζ P.toLoc := rfl
-
 section maps
 variable {R R' : Type} [CommRing R] [CommRing R'] (f : R →+* R')
 
@@ -44,12 +42,6 @@ theorem turnLoc_map (ζ : R) (P : Loc D.K n R) : (turnLoc ζ P).map f = turnLoc 
   · funext v g; simp only [turnLoc, Loc.map_c, Loc.map_t]
     rw [map_uconj P.t f, turnMat_map]; rfl
 
-theorem Loc.co_map' (P : Loc D.K n R) (a) : (P.map f).co a = f (P.co a) := by
-  rcases a with (_ | ⟨v, g, i⟩) | j | ⟨v, g, a⟩
-  · rfl
-  · simp [Loc.co, Par.co]
-  · rfl
-  · simp only [Loc.co, Loc.map_c]; exact val_map f _ a
 end maps
 
 section local_

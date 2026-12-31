@@ -1,4 +1,5 @@
-import ArtinConjecture.GaloisFields.Statements.CohomologyModel.WeightSumZero
+import ArtinConjecture.GaloisFields.Statements.CohomologyModel.ZeroExponent
+import ArtinConjecture.GaloisFields.Statements.TotallyComplexFields.GeneralLinearGeometry
 import ArtinConjecture.GaloisFields.AutomorphicForms.InducedAutomorphy.SatakeNormalisation
 import ArtinConjecture.GaloisFields.AutomorphicForms.Weights.CentralTranslations
 set_option autoImplicit false

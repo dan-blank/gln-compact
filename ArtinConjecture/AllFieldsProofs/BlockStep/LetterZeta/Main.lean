@@ -67,8 +67,6 @@ def charHom : ClassGroupModTorsion T →* 𝔯.Λ where
   map_one' := by rw [out_one level, Units.val_one]
   map_mul' a b := by rw [out_mul level, Units.val_mul]
 
-theorem charHom_apply (g : ClassGroupModTorsion T) : charHom level g = (χ g.out : 𝔯.Λ) := rfl
-
 include small level in
 theorem isLetter_out : CyclicPatchedModules.IsLetter fun g : ClassGroupModTorsion T => (χ g.out : 𝔯.Λ) :=
   isLetter_char (p := p) (ArtinSoluble.PComplete.mem_maximalIdeal p _) (charHom level) fun g => (mem_maximalIdeal _).2 (small g.out)

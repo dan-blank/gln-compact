@@ -1,5 +1,6 @@
-import ArtinConjecture.GaloisFields.LFunctions.SplitLocalConstants.FrobeniusIndependence
-import ArtinConjecture.GaloisFields.LFunctions.SplitLocalConstants.Polarisation
+import ArtinConjecture.GaloisFields.LFunctions.SplitLocalConstants.WeilDeligneDuality
+import ArtinConjecture.GaloisFields.LFunctions.EpsilonGammaBounds.UnramifiedTwist
+import ArtinConjecture.GaloisFields.Statements.AutomorphicForms.FormsAndMeasures
 import ArtinConjecture.GaloisFields.AutomorphicForms.TransposeInverse.HarishChandraDual
 import ArtinConjecture.GaloisFields.AutomorphicForms.TwistConjugateDual.ConjugateParameters
 import ArtinConjecture.GaloisFields.AutomorphicForms.LocalComponents.Existence02
@@ -10,7 +11,7 @@ import Reciprocity.RegularWeight.GaloisRepresentations.LocalGlobal.WeilDeligneTw
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.MainTheorems
 
 open scoped Classical
-open NumberField IsDedekindDomain ArtinGalois.AutZ ArtinGalois.OddCardinalityValueVanishing
+open NumberField IsDedekindDomain ArtinGalois.AutZ
 open Filter (cofinite)
 set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
@@ -65,52 +66,5 @@ def cjI (c : K ≃+* K) {w : RamanujanSelberg.Pl K} (σ : LocalCorrespondence.Ir
         left_inv := fun S => rfl
         right_inv := fun S => rfl
         map_rel_iff' := Iff.rfl }).2 inferInstance
-
-theorem par_pair {c : K ≃+* K} {π : Form K} (hp : π.Pol c) (hn : 0 < π.f.n) (w' : RamanujanSelberg.Pl K) :
-    ∃ (σ τ : LocalCorrespondence.Irr (LocalCorrespondence.lf (AutomorphicRepresentationsGL.plE c w')) π.f.n) (σ' : LocalCorrespondence.Irr (LocalCorrespondence.lf w') π.f.n),
-      ArtinGalois.Aut.Loc (AutomorphicRepresentationsGL.plE c w') π.f.φ σ ∧ ArtinGalois.Aut.Loc w' π.f.φ σ' ∧ σ.IsDual τ ∧
-      ∀ φ : (LocalCorrespondence.lf (AutomorphicRepresentationsGL.plE c w')).K ≃+* (LocalCorrespondence.lf w').K,
-        (∀ z : K, φ (algebraMap K _ z) = algebraMap K _ (c z)) → Continuous φ →
-        ∃ j : τ.V ≃ₗ[ℂ] σ'.V, ∀ g b, j (τ.π g b) = σ'.π (Matrix.GeneralLinearGroup.map φ.toRingHom g) (j b) := by
-  have hf := π.f.cusp
-  have hs : ArtinGalois.Aut.Sph π.f.φ := π.unr
-  obtain ⟨σ', hσ'⟩ := ArtinGaloisProofs.LocalComponentExistence₂.loc_ex π.f hs w'
-  obtain ⟨-, hsat⟩ := pol_facts hp hn
-  have R1 : ArtinGaloisProofs.F8B_tw.Rel (AutomorphicRepresentationsGL.plE c) (fun _ b => b) π.f.φ (mv th 1 π.f.φ) := by
-    have h2 : ∀ᶠ u in cofinite, ∀ v₁ b, Carries c.toRingHom (AutomorphicRepresentationsGL.plE c u) v₁ → RamanujanSelberg.Sat (AutomorphicRepresentationsGL.plE c u) π.f.φ b →
-        RamanujanSelberg.Sat v₁ π.f.φ (b.map (·⁻¹)) := (AutomorphicRepresentationsGL.plE c).injective.tendsto_cofinite.eventually hsat
-    have h3 : ∀ᶠ u in cofinite, ∃ b, RamanujanSelberg.Sat (AutomorphicRepresentationsGL.plE c u) π.f.φ b :=
-      (AutomorphicRepresentationsGL.plE c).injective.tendsto_cofinite.eventually hs
-    filter_upwards [h2, h3] with u h2 h3 b hb
-    obtain ⟨b', hb'⟩ := h3
-    have e := ArtinGaloisProofs.e_tw.sat_unique hf.ne hb (h2 u b' (AutomorphicRepresentationsGL.over_placeTransport c u) hb')
-    have := ArtinGaloisProofs.F8B_tw.satake_dualForm hb'
-    rw [← e] at this
-    exact this
-  have hd0 : RamanujanSelberg.IsCuspForm (mv (F := K) th 1 π.f.φ) := good_dualForm.cusp _ hf
-  have h1 : ArtinGalois.Aut.Loc (AutomorphicRepresentationsGL.plE c w') (mv th 1 π.f.φ) (cjI c σ') := by
-    refine (good_conjugateMap c).loc hs R1 hd0.ne (π := σ') (π' := cjI c σ') (lT c w') (fun k => conjugateMap_localEmbedding c w' k)
-      (LinearEquiv.refl ℂ σ'.V) (fun k y => ?_) hσ'
-    show σ'.π (lT c w' k) y = _
-    rw [MonoidHom.one_apply, one_smul]
-    rfl
-  have R2 : ArtinGaloisProofs.F8B_tw.Rel (Equiv.refl _) (fun _ b => b.map (·⁻¹)) (mv th 1 π.f.φ) π.f.φ := by
-    have h4 : ∀ᶠ u in cofinite, ∃ b, RamanujanSelberg.Sat u π.f.φ b := hs
-    filter_upwards [h4] with u h4 b hb
-    obtain ⟨b', hb'⟩ := h4
-    rw [ArtinGaloisProofs.e_tw.sat_unique hd0.ne hb (ArtinGaloisProofs.F8B_tw.satake_dualForm hb'), Multiset.map_map]
-    simpa using hb'
-  have h2 : ArtinGalois.Aut.Loc (AutomorphicRepresentationsGL.plE c w') π.f.φ (transposeInverseTwist (cjI c σ')) := by
-    refine good_dualForm.loc h1.1 R2 hf.ne th (fun g => th_jFin g) (π := cjI c σ') (π' := transposeInverseTwist (cjI c σ'))
-      (LinearEquiv.refl ℂ (cjI c σ').V) (fun g y => ?_) h1
-    show (cjI c σ').π (th g) y = _
-    rw [MonoidHom.one_apply, one_smul]
-    rfl
-  refine ⟨transposeInverseTwist (cjI c σ'), cjI c σ', σ', h2, hσ', transposeInverseTwist_isDual _, fun φ hφ hφc => ⟨LinearEquiv.refl ℂ σ'.V, fun k b => ?_⟩⟩
-  have e : φ.toRingHom = (AutomorphicRepresentationsGL.completionTransportEquiv c w').toRingHom :=
-    RingHom.ext (congrFun ((SymplecticTransfer.denseRange_toCompletion₃ (AutomorphicRepresentationsGL.plE c w')).equalizer hφc (AutomorphicRepresentationsGL.continuous_completionTransportEquiv w')
-      (funext fun z => (hφ z).trans (AutomorphicRepresentationsGL.completionTransportEquiv_toV (σ := c) w' z).symm)))
-  rw [e]
-  rfl
 
 end ArtinGaloisProofs.SplitTateLocalConstantDuality

@@ -128,10 +128,6 @@ theorem sup_stable (A B : Fld) (hA : ∀ g : AbsGaloisRat, ∀ x ∈ A, g x ∈ 
   rw [IntermediateField.map_sup]
   exact sup_le_sup (stable_map hA g) (stable_map hB g)
 
-theorem inf_stable (A B : Fld) (hA : ∀ g : AbsGaloisRat, ∀ x ∈ A, g x ∈ A) (hB : ∀ g : AbsGaloisRat, ∀ x ∈ B, g x ∈ B) :
-    ∀ g : AbsGaloisRat, ∀ x ∈ A ⊓ B, g x ∈ A ⊓ B :=
-  fun g x hx => ⟨hA g x hx.1, hB g x hx.2⟩
-
 theorem cubeRootTwoSplittingField_stable : ∀ g : AbsGaloisRat, ∀ x ∈ cubeRootTwoSplittingField, g x ∈ cubeRootTwoSplittingField := by
   refine map_stable (fun g => ?_)
   unfold cubeRootTwoSplittingField

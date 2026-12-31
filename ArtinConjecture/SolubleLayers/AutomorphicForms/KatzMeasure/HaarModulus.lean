@@ -150,21 +150,6 @@ theorem J_right (s : IsSchwartzBruhat₂ h) (g : FiniteAdelicGeneralLinear₂ K 
   let e : SquareMatrix₂ N (FiniteAdeles₈ K) ≃ₜ SquareMatrix₂ N (FiniteAdeles₈ K) := ⟨g.mulRight, continuous_mul_const _, continuous_mul_const _⟩
   rw [← J_mul]; exact ⟨isSchwartzBruhat_comp s e, J_comp s e fun _ _ => add_mul ..⟩
 
-theorem J_tr (s : IsSchwartzBruhat₂ h) : IsSchwartzBruhat₂ (fun x => h xᵀ) ∧ J (fun x => h xᵀ) = J h := by
-  let e : SquareMatrix₂ N (FiniteAdeles₈ K) ≃ₜ SquareMatrix₂ N (FiniteAdeles₈ K) := ⟨⟨transpose, transpose, fun _ => rfl, fun _ => rfl⟩, continuous_id.matrix_transpose, continuous_id.matrix_transpose⟩
-  refine ⟨isSchwartzBruhat_comp s e, (J_comp s e fun _ _ => rfl).trans ?_⟩
-  rw [show Set.indicator (lat K N : Set (SquareMatrix₂ N (FiniteAdeles₈ K))) 1 ∘ e = Set.indicator (lat K N) (1 : SquareMatrix₂ N (FiniteAdeles₈ K) → ℂ) from funext fun x => by
-    simp [Set.indicator_apply, show e x ∈ lat K N ↔ x ∈ lat K N from forall_comm], J_lat, one_mul]
-
 theorem adelicAbsDet_eq_finprod (g : FiniteAdelicGeneralLinear₂ K N) : L.Op.adet g = ∏ᶠ w, ‖Z.K.Ad.ev w g.val.det‖ := finprod_congr fun w => by rw [RingHom.map_det]; rfl
-
-theorem J_two (s : IsSchwartzBruhat₂ h) (a b : FiniteAdelicGeneralLinear₂ K N) : J (fun x => h (a.val * x * b.val)) = (L.Op.adet (b * a) : ℂ)⁻¹ ^ N * J h := by
-  obtain ⟨t, e⟩ := (isUnit_transpose _).2 a.isUnit
-  have p := J_right (J_tr s).1 t
-  have q := J_tr p.1
-  have r := (J_right q.1 b).2
-  rw [q.2, p.2, (J_tr s).2, adelicAbsDet_eq_finprod t, e, det_transpose, ← adelicAbsDet_eq_finprod, ← (J_right s a).2, ← (J_right (J_right s a).1 b).2] at r
-  rw [← (J_right s _).2]
-  simpa only [transpose_mul, transpose_transpose, mul_assoc, Units.val_mul] using r
 
 end ArtinSoluble.X.Katz.AdelicMatrixHaarIntegral

@@ -30,63 +30,19 @@ lemma st_sh (a : B.P → ℂ) (u : ℂ) : st (sh a u) = sh (st a) (conj u) := by
   congr 1
   rw [← map_neg (starRingEnd ℂ), Complex.cpow_conj _ _ (by rw [Complex.natCast_arg]; exact Real.pi_ne_zero.symm)]
   simp
-lemma st_st (a : B.P → ℂ) : st (st a) = a := by funext p; simp [st, (bar_bar_and_placeNorm_and_place_and_two_le hm hB p).1]
 def barEquiv : B.P ≃ B.P := Function.Involutive.toPerm bar fun p => (bar_bar_and_placeNorm_and_place_and_two_le hm hB p).1
 lemma pairing_star_star (a a' : B.P → ℂ) : pr (st a) (st a') = conj (pr a a') := by
   unfold pr
   rw [Complex.conj_tsum, ← (barEquiv hm hB).tsum_eq]
   refine tsum_congr fun p => ?_
   simp [barEquiv, st, Function.Involutive.toPerm, (bar_bar_and_placeNorm_and_place_and_two_le hm hB p).1]
-lemma finite_le (t : ℝ) : {p : B.P | (nm p : ℝ) ≤ t}.Finite := ((hm B hB).2.1 t).1
 lemma finite_len (t : ℝ) : {μ : B.P →₀ ℕ | (len μ : ℝ) ≤ t}.Finite := ((hm B hB).2.1 t).2
 
-lemma part_eq (t : ℝ) (a : B.P → ℂ) : part 0 t a = fun p => if (nm p : ℝ) ≤ t then a p else 0 := by
-  funext p
-  simp [part, (lt_of_lt_of_le one_pos (one_le_nm₂ hm hB p))]
-lemma part_fin (t : ℝ) (a : B.P → ℂ) : (Function.support (part 0 t a)).Finite :=
-  (finite_le hm hB t).subset fun p hp => by
-    simp only [part_eq hm hB, Function.mem_support, ne_eq, ite_eq_right_iff, Classical.not_imp] at hp
-    exact hp.1
-lemma pr_part_part_eq_sum (t : ℝ) (a a' : B.P → ℂ) :
-    pr (part 0 t a) (part 0 t a') = ∑ p ∈ (finite_le hm hB t).toFinset, a p * a' (bar p) := by
-  unfold pr
-  rw [part_eq hm hB, part_eq hm hB]
-  refine (tsum_eq_sum (s := (finite_le hm hB t).toFinset) fun p hp => ?_).trans (Finset.sum_congr rfl fun p hp => ?_)
-  · simp only [Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hp
-    simp [hp]
-  · simp only [Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hp
-    simp [hp, (bar_bar_and_placeNorm_and_place_and_two_le hm hB p).2.1]
-lemma lin_part (t : ℝ) (a l : B.P → ℂ) :
-    ∑' p, part 0 t a p * l p = ∑ p ∈ (finite_le hm hB t).toFinset, a p * l p := by
-  rw [part_eq hm hB]
-  refine (tsum_eq_sum (s := (finite_le hm hB t).toFinset) fun p hp => ?_).trans (Finset.sum_congr rfl fun p hp => ?_)
-  all_goals simp only [Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hp; simp [hp]
-lemma placeNorm_cast_le_length {μ : B.P →₀ ℕ} {p : B.P} (hp : p ∈ μ.support) : (nm p : ℝ) ≤ len μ := by
-  have h1 : 1 ≤ μ p := Nat.one_le_iff_ne_zero.2 (Finsupp.mem_support_iff.1 hp)
-  have h2 : nm p ≤ len μ := by
-    refine le_trans (Nat.le_self_pow (by omega) _) (Nat.le_of_dvd ?_ (Finset.dvd_prod_of_mem _ hp))
-    exact Finset.prod_pos fun q _ => pow_pos (by have := (bar_bar_and_placeNorm_and_place_and_two_le hm hB q).2.2.2; omega) _
-  exact_mod_cast h2
-lemma mono_part (t : ℝ) (a : B.P → ℂ) (μ : B.P →₀ ℕ) :
-    mono (part 0 t a) μ = if ∀ p ∈ μ.support, (nm p : ℝ) ≤ t then mono a μ else 0 := by
-  simp only [mono, Finsupp.prod, part_eq hm hB]
-  split
-  · next h => exact Finset.prod_congr rfl fun p hp => by simp [h p hp]
-  · next h =>
-    push Not at h
-    obtain ⟨p, hp, hp'⟩ := h
-    exact Finset.prod_eq_zero hp (by simp [not_le.2 hp', Finsupp.mem_support_iff.1 hp])
 end places
 
 section comb
 variable {B : Places} {S : Type} [Fintype S]
 def comb (cf : S → ℂ) (d : S → B.P → ℂ) (w : S → ℂ) : B.P → ℂ := fun p => ∑ s, cf s * sh (d s) (w s) p
-
-lemma mono_norm_le {a : B.P → ℂ} {b : B.P → ℝ} (h : ∀ p, ‖a p‖ ≤ b p) (μ : B.P →₀ ℕ) :
-    ‖mono a μ‖ ≤ μ.prod fun p k => b p ^ k := by
-  simp only [mono, Finsupp.prod, norm_prod, norm_pow]
-  gcongr with p
-  exact h p
 
 structure IsBoundedSquareSummableDatum (ϑ M L x₀ : ℝ) (d : B.P → ℂ) : Prop where
   bd : ∀ p, ‖d p‖ ≤ M * (nm p : ℝ) ^ (-ϑ)
@@ -131,12 +87,6 @@ lemma normSq_shift_comb_le {w : S → ℂ} {x : ℝ} (hw : ∀ s, x₀ ≤ (w s)
   gcongr
   refine (Finset.sum_le_card_nsmul _ _ L fun s _ => (hd s).nsq).trans (le_of_eq ?_)
   simp
-
-lemma normSq_comb_le {w : S → ℂ} (hw : ∀ s, x₀ ≤ (w s).re) :
-    Summable (fun p => ‖comb cf d w p‖ ^ 2) ∧ nsq (comb cf d w) ≤ (Fintype.card S : ℝ) ^ 2 * L := by
-  have h := normSq_shift_comb_le hm hB hcf hd (w := w) (x := 0) (by simpa using hw)
-  have e : sh (comb cf d w) ((0 : ℝ) : ℂ) = comb cf d w := by funext p; simp [sh]
-  rwa [e] at h
 
 omit hcf hd in
 lemma comb_diff {w : ℂ → S → ℂ} {z : ℂ} (hw : ∀ s, DifferentiableAt ℂ (fun z => w z s) z) (p : B.P) :

@@ -29,8 +29,4 @@ theorem ev_ext (f g : MvPowerSeries κ Q →ₐ[Q] B) [IsLocalHom f] (h : ∀ j,
   ext x
   simpa using congrArg (fun φ : Ser Q κ →ₐ[Q] B => φ (e.symm x)) k
 
-theorem ev_local_of_X (f : MvPowerSeries κ Q →ₐ[Q] B) (hf : ∀ j, f (X j) ∈ maximalIdeal B) : IsLocalHom f := by
-  obtain ⟨g, hg, hgX⟩ := exists_ev (Q := Q) (B := B) (fun j => f (X j)) hf
-  rwa [ev_ext g f fun j => by rw [hgX]] at hg
-
 end ArtinAllFieldsProofs.WeightedGradedCompletion

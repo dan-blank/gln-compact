@@ -10,6 +10,4 @@ def CharCond : Prop := ∀ (a : LocalCorrespondence.ArtinMapFamily) (ε : LocalC
   (ϖ : x.Kˣ), RamanujanSelberg.Unif x.v ϖ → ∀ m : ℕ,
   (ArtinGalois.AutomorphicAnalyticInputs.weilDeligneArtinConductor ε χ ≤ m ↔ ∀ w : x.W, LocalCorrespondence.LF.deg w = 0 → ArtinGalois.EllipticPrimeRank.Congr x ϖ m (a x w : x.K) → χ.ρ w = 1)
 def DepthRestrictionOfReciprocity : Prop := ArtinGalois.AutomorphicAnalyticInputs.Tree → WeilDeligneDictionary.Conductors → LocalCorrespondence.All → ArtinReciprocityCommutesWithNorm → CharCond → ArtinGalois.UniformDepthTransfer.DepthResZ
-def CondResLowC : Prop := ArtinGalois.AutomorphicAnalyticInputs.Tree → WeilDeligneDictionary.Conductors → LocalCorrespondence.All → ArtinReciprocityCommutesWithNorm → CharCond → ArtinGalois.InertialTypeConductor.CondResLow
-def CondResUpC : Prop := ArtinGalois.AutomorphicAnalyticInputs.Tree → WeilDeligneDictionary.Conductors → LocalCorrespondence.All → ArtinReciprocityCommutesWithNorm → CharCond → ArtinGalois.TopFieldSupport.CondResUp
 end ArtinGalois.LocalClassFieldConductor

@@ -21,12 +21,8 @@ def BorelNear : Prop := ∀ (K : IntermediateField ℚ Qb) [NumberField K] [IsTo
           ∃ (m : ℕ) (h : m + 1 = X.q) (β : X.ValuedDifferentialForm m), IsSmoothInvariantForm X false β ∧
             ∀ a, ∀ x ∈ X.cone, X.Short c (x, QuotientGroup.mk a) → w0 x a = dF X h β x a)
 
-def DiffSInv : Prop := ∀ (K : Type) [Field K] [NumberField K] (N : ℕ) (X : Setup K N) (m n : ℕ) (h : m + 1 = n)
-  (w : X.ValuedDifferentialForm n) (β : X.ValuedDifferentialForm m), SClosed X false w → IsSmoothInvariantForm X false β → SClosed X false (fun x a => w x a - dF X h β x a)
-
 def CptOfFar : Prop := ∀ (K : IntermediateField ℚ Qb) [NumberField K] [IsTotallyComplex K] (N : ℕ) (X : Setup K N)
   (n : ℕ) (w : X.ValuedDifferentialForm n) (c : ℝ), X.Std → 0 < c → SClosed X false w →
     (∀ a, ∀ x ∈ X.cone, X.Short c (x, QuotientGroup.mk a) → w x a = 0) → X.Closed false w
 
-def CompactRepJ : Prop := BorelNear → ArtinGalois.StraightSimplexDeRham.CompactRep
 end ArtinGalois.CompactRepresentativeBorel

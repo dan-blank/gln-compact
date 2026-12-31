@@ -32,12 +32,6 @@ def cocharacterDiagonal {x : LocalCorrespondence.LF} (D : LocalCorrespondence.Ms
 def casselmanShalikaValue₂ (w : RamanujanSelberg.Pl k) {N : ℕ} (μ : Fin N → ℤ) (y : Fin N → ℂ) : ℂ :=
   if Antitone μ then dl w (1 / 2) μ * SymplecticTransfer.schur μ y else 0
 
-def HeckeListBounded (w : RamanujanSelberg.Pl k) (N : ℕ) (ϖ : (w.adicCompletion k)ˣ) (L : ℝ) (J : ℕ) (c : Fin J → ℂ)
-    (l : Fin J → List (Bool × GL (Fin N) (w.adicCompletion k))) (B : ℝ) : Prop :=
-  (∑ j, ‖c j‖ ≤ B) ∧ ∃ m : GL (Fin N) (w.adicCompletion k) → (Fin N → ℤ), ∀ j,
-    (∀ p ∈ l j, Antitone (m p.2) ∧ (∀ i, 0 ≤ m p.2 i) ∧ dpow w ϖ (m p.2) p.2) ∧
-    ((l j).map fun p => ((LocalCorrespondence.lf w).q : ℝ) ^ (∑ i, m p.2 i)).prod ≤ L
-
 def FamHyp (Q : QS G) (n : ℕ) (sp : Prop) (t₁ : GL (Fin (2 * n + 1)) Q.x.K) (ζ : Circle)
     (W₁ W₂ : grp n sp → Q.x.G (2 * n + 1) → ℂ) (e : grp n sp → Fin (2 * n + 1) → ℂ) : Prop :=
   (∀ o (u g : Q.x.G (2 * n + 1)), u.val.BlockTriangular id → (∀ i, u.val i i = 1) →

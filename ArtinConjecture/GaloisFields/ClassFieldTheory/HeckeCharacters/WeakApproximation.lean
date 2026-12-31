@@ -7,8 +7,6 @@ open scoped Classical
 noncomputable section
 namespace ArtinGaloisProofs.e_markers
 variable {F : Type} [Field F] [NumberField F]
-abbrev PlaceCompletion₂ (v : RamanujanSelberg.Pl F) : Type := v.adicCompletion F
-
 theorem isOpen_lt (v : RamanujanSelberg.Pl F) (δ : WithZero (Multiplicative ℤ)) :
     IsOpen {x : v.adicCompletion F | Valued.v x < δ} := by
   by_cases h0 : δ = 0

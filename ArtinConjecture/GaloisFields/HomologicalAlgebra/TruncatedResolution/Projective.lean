@@ -48,12 +48,6 @@ def rT (k : ℕ) : Rep.free ℤ Γ (Fin (Fr.m k)) ⟶ TruncatedResolutionTerm Fr
 abbrev iT (k : ℕ) : TruncatedResolutionTerm Fr nn k ⟶ Rep.free ℤ Γ (Fin (Fr.m k)) :=
   Rep.subtype (Rep.free ℤ Γ (Fin (Fr.m k))) (TruncationTerm Fr nn k) (Wk_le_comap_free_action Fr nn k)
 
-omit hex in
-theorem iT_hom_apply (k : ℕ) (x : TruncatedResolutionTerm Fr nn k) : (iT Fr nn k).hom x = (x : Fin (Fr.m k) →₀ MonoidAlgebra ℤ Γ) := rfl
-
-theorem truncationRetraction_apply (k : ℕ) (x : Fin (Fr.m k) →₀ MonoidAlgebra ℤ Γ) :
-    (((rT Fr nn hex k).hom x : TruncationTerm Fr nn k) : Fin (Fr.m k) →₀ MonoidAlgebra ℤ Γ) = (mF (TruncationIdempotent Fr nn k)).hom x := rfl
-
 theorem iT_comp_rT_eq_id (k : ℕ) : iT Fr nn k ≫ rT Fr nn hex k = 𝟙 _ := by
   refine Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext fun x => Subtype.ext ?_))
   exact LinearMap.mem_eqLocus.1 x.2

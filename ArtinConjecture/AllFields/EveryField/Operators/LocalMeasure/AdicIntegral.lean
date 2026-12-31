@@ -76,7 +76,6 @@ theorem of_isSchwartz (h : IsSch O f) : IsCont I f := ⟨h.compact, fun _ => h.s
 theorem of_cc (h : ArtinSoluble.L.Loc.IsCc f) : IsCont I f := ⟨h.compact, fun _ => h.smooth.comp _⟩
 theorem zero : IsCont I fun _ : X => 0 := .of_isSchwartz (O := .univ) .zero
 theorem add (h : IsCont I f) (k : IsCont I g) : IsCont I fun x => f x + g x := ⟨h.1.add k.1, fun e => (h.2 e).add (k.2 e)⟩
-theorem neg (h : IsCont I f) : IsCont I fun x => -f x := ⟨h.1.neg, fun e => (h.2 e).neg⟩
 theorem sub (h : IsCont I f) (k : IsCont I g) : IsCont I fun x => f x - g x := ⟨h.1.sub k.1, fun e => (h.2 e).sub (k.2 e)⟩
 theorem mul_left (h : IsCont I f) (k : ∀ e, IsLocallyConstant (Ideal.Quotient.mk (I ^ e) ∘ g)) : IsCont I fun x => g x * f x :=
   ⟨h.1.mul_left, fun e => (k e).mul (h.2 e)⟩
@@ -111,10 +110,6 @@ theorem swap {Φ : X × Y → B} (h : IsCont I Φ) : IsCont I fun z : Y × X => 
 end IsCont
 
 variable (d : IsDist .univ m)
-
-theorem adic_image {e : Y → X} (he : Surjective e) (m : Set X → B) (f : X → B) : (adic I (fun U => m (e '' U)) fun y => f (e y)) = adic I m f := by
-  unfold adic; congr! 4
-  exact integ_image he m (Ideal.Quotient.mk _ ∘ f)
 
 theorem adic_congr (h : IsCont I f) (e : ∀ U, IsTest (support f) U → m U = m' U) : adic I m f = adic I m' f := by
   unfold adic; congr! 4

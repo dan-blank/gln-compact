@@ -57,19 +57,6 @@ theorem unram_of_unr {Z : ArtinGalois.AdelicMeasuresSpectralDensities.Fix K n} {
   by_contra! c
   exact absurd ((h v m 1).1 fun y hy => c y (by rwa [zpow_one] at hy)) (by norm_num)
 
-theorem Pure.isCasselmanShalika_of_hecke_eigenfunction [NeZero n] {Z : ArtinGalois.AdelicMeasuresSpectralDensities.Fix K n} {φ : G K n → ℂ} {w W} (p : Pure (chi Z) φ w W) {v} (ur : SymplecticTransfer.Unram v (Z.ψl v)) {α : Fin n → ℂ}
-    (h0 : ∀ i, α i ≠ 0) (sph : W v 1 = 1 ∧ ∀ k ∈ RamanujanSelberg.KO v n, ∀ g, W v (g * k) = W v g) {f : RamanujanSelberg.G K n → ℂ} (f0 : f ≠ 0) (sat : RamanujanSelberg.Sat v f (ms α))
-    (eig : ∀ x, ∃ c : ℂ, RamanujanSelberg.hecke v x f = c • f ∧ RamanujanSelberg.hecke v x (fun y => φ (e y)) = c • fun y => φ (e y)) : SymplecticTransfer.IsCasselmanShalika (v := v) (Z.ψl v) α (W v) := by
-  refine isCasselmanShalika_of_hecke ur h0 sph.1 sph.2 (fun u hu g => (p.unip v hu g).trans (congrArg (· * _) (character_superdiagonalSum_local Z v u))) fun ϖ un i hi g => ?_
-  obtain ⟨c, a, b⟩ := eig (RamanujanSelberg.blockScalarDiagonal i ϖ)
-  obtain ⟨y, ne⟩ : ∃ y, f y ≠ 0 := Function.ne_iff.1 f0
-  have fin := ((RamanujanSelberg.HeckeCosetSatake.localHeckeOperators_holds K n v).2.2.2 ϖ un i hi).1
-  rw [mul_right_cancel₀ ne ((sat.2.2 ϖ un i hi y).symm.trans (congrFun a y)), finsum_mem_eq_finite_toFinset_sum _ fin]
-  refine p.rel (fun x => ?_) g
-  have := congrFun b (e.symm x)
-  rw [RamanujanSelberg.hecke, finsum_mem_eq_finite_toFinset_sum _ fin] at this
-  simpa only [map_mul, RamanujanSelberg.AdelicModelIsomorphism.e_fin isAdelicModelComparison_productModelEquiv, Pi.smul_apply, smul_eq_mul, e.apply_symm_apply] using this
-
 variable {k : DworkFamily.St.Fld} [NumberField k]
 
 theorem exists_common_central [NeZero n] {χ} {φ φ' : G k n → ℂ} {w w' W W'} (h : RamanujanSelberg.Cb φ) (h' : RamanujanSelberg.Cb φ') (p : Pure χ φ w W) (p' : Pure χ φ' w' W')
@@ -89,19 +76,10 @@ theorem exists_common_central [NeZero n] {χ} {φ φ' : G k n → ℂ} {w w' W W
 
 variable [IsCMField k]
 
-def infProd (Wi : InfinitePlace k → Matrix (Fin n) (Fin n) ℂ → ℂ) (x : ArchimedeanGL₃ k n) : ℂ := ∏ w, Wi w (x.2 ⟨w, IsTotallyComplex.isComplex w⟩).val
-
 theorem ab_eq (x : RamanujanSelberg.G k n) : ArtinGalois.SliceCentralCharacter.ab x = RankinSelbergTheory.ad (e x) := by
   have : IsEmpty (AutomorphicRepresentationsGL.RP k) := ⟨fun w => InfinitePlace.not_isReal_iff_isComplex.2 (IsTotallyComplex.isComplex w.1) w.2⟩
   rw [ArtinGalois.SliceCentralCharacter.ab, RankinSelbergTheory.ad, abI, Finset.univ_eq_empty (α := AutomorphicRepresentationsGL.RP k), Finset.prod_empty, one_mul, mul_comm]
   refine congrArg₂ (· * ·) (Fintype.prod_equiv (Equiv.subtypeUnivEquiv IsTotallyComplex.isComplex).symm _ _ fun w => rfl) (finprod_congr fun v => ?_)
   exact congrArg (fun y : Fv k v => ‖y‖) ((ev v).map_det (e x).2.val).symm
-
-theorem pure_of_factorizable_whittaker [NeZero n] {g : ArtinGalois.SliceCentralCharacter.GlobalChoices k} {φ : G k n → ℂ} {Wi Wf Sg} (h : RamanujanSelberg.Cb φ) (fac : ArtinGalois.AutomorphicHeckeAnalysis.MassGlobalUnfolding.WhittakerFactorsOverPlaces g (fun x => φ (e x)) Wi Wf)
-    (sph : ArtinGalois.AutomorphicHeckeAnalysis.MassGlobalUnfolding.SphOff Sg Wf) : Pure (chi (g.Z n)) φ (infProd Wi) Wf := by
-  refine ⟨ps_chi _, cuspFunction_of_cb h, h.ne, (above Sg).eventually_cofinite_notMem.mono fun v m => ?_, funext fun y => ?_⟩
-  · rw [← RamanujanSelberg.HeckeCosetSatake.integralGeneralLinearAt_eq_integralGL]; exact sph v (notMem_above.1 m)
-  · obtain ⟨x, rfl⟩ := e.surjective y
-    rw [← whittakerCoefficient_eq _ h.inv, fac x]; rfl
 
 end ArtinSoluble.X.A12.Norm

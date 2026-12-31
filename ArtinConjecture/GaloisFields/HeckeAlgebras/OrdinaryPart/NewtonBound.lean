@@ -9,8 +9,6 @@ variable {p : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ)
 
 theorem one_lt_p : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
 
-theorem val_zero : val ι 0 = 0 := by simp [val]
-
 theorem val_mul {z w : ℂ} (hz : z ≠ 0) (hw : w ≠ 0) : val ι (z * w) = val ι z + val ι w := by
   have hz' : ‖ι.symm z‖ ≠ 0 := by simpa using hz
   have hw' : ‖ι.symm w‖ ≠ 0 := by simpa using hw

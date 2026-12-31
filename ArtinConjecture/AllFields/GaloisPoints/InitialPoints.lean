@@ -16,9 +16,6 @@ theorem Point.IsSeed.spans (ok : Ok n b S) (h : z.IsSeed) :
     z.pt.Spans ∧ z.coranks = n ∧ ∀ w ∈ S.primes, Deep w → z.pt.Sep w :=
   ⟨ArtinAllFieldsProofs.YSeeds.spans_of_seed ok h, ArtinAllFieldsProofs.YSeeds.coranks_eq ok h, fun _ hw hd => ArtinAllFieldsProofs.YSeeds.sep_deep h hw hd⟩
 
-theorem Point.IsSeed.tangentDim_fibre (ok : Ok n b S) (h : z.IsSeed) :
-    z.tangentDim (ts n b S ∪ {a | ∃ i g, (upt n b S).χ i g = a}) + (n + 1) * (F.d + tamePrimeCount S.primes + 1) ≤ expectedDimension n S + 2 * n := ArtinAllFieldsProofs.YSeeds.tangentDim_fibre_le ok h
-
 variable (h : Seeded n b S)
 include h
 

@@ -65,20 +65,5 @@ theorem isDist {ν : I → AdelicDistribution k p n} (hν : ∀ i, IsDist (ν i)
     (.of_forall fun i => (hν i).bound f hf hs r hr)
   witt f hf hs h := by rw [dist_apply, M.eq _ _ (M.witt fun i => ⟨_, (hν i).witt f hf hs h⟩)]; exact Subtype.mem _
 
-theorem tsum {C A : Type} [NormedField C] [CompleteSpace C] (c : ℂ_[p] →+* C) (hc : ∀ x, ‖c x‖ = ‖x‖) {t : A → C}
-    (ht : Tendsto t cofinite (𝓝 0)) {ν : A → I → AdelicDistribution k p n} (hν : ∀ a i, IsDist (ν a i)) {f} (hf : Continuous f ∧ HasCompactSupport f)
-    {u : C} {y} (h : ∀ᶠ i in l, u * ∑' a, t a * c (ν a i f) = c (y i)) : u * ∑' a, t a * c (M.dist (ν a) f) = c (M.Λ y) := by
-  have : IsUltrametricDist C := .isUltrametricDist_of_forall_norm_natCast_le_one fun m => by
-    rw [← map_natCast c, hc]; exact IsUltrametricDist.norm_natCast_le_one _ _
-  let _ := (c.comp (Witt p).subtype).toAlgebra
-  let e : ℂ_[p] →ₗ[Witt p] C := ⟨⟨c, c.map_add⟩, fun a => c.map_mul a⟩
-  have hW (a : Witt p) : ‖algebraMap _ C a‖ ≤ 1 := (hc _).trans_le (Witt.norm_le a)
-  obtain ⟨r, hr⟩ := hf.1.bounded_above_of_compact_support hf.2
-  have lim {y} (h : Tame (Witt p) l y) : Lim l M.L (fun i => c (y i)) (c (M.Λ y)) :=
-    (M.lim h).map e (AddMonoidHomClass.isometry_of_norm c hc).continuous
-  have := ((Lim.tsum ht (fun a => lim (tame (hν a) hf.1 hf.2)) (fun i a => (hc _).trans_le ((hν a i).bound f hf.1 hf.2 r hr))
-    fun a => (hc _).trans_le ((M.isDist (hν a)).bound f hf.1 hf.2 r hr)).mul u).congr h
-  exact this.unique M.hL hW (lim (this.tame hW e hc))
-
 end Limit
 end ArtinSoluble.Z.K.Join

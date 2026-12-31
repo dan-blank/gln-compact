@@ -13,11 +13,6 @@ theorem exists_isNbhd' [IsRegularLocalRing A] (fin : ((Ideal.Quotient.mk N).comp
   simp only [and_comm (b := NeighbourhoodExistence.Lifts _)]
   exact NeighbourhoodExistence.main le fun _ m => (mem_sat q).1 (un m)
 
-theorem exists_isNbhd [IsRegularLocalRing A] (fin : ((Ideal.Quotient.mk N).comp ι).Finite) (q : 𝔮.IsPrime) (le : N ≤ 𝔮) (ch : CharZero (T ⧸ 𝔮))
-    (un : 𝔮 ≤ sat (N ⊔ (𝔮.comap ι).map ι) 𝔮) : ∃ (B H : Type) (_ : CommRing B) (_ : CommRing H) (_ : ArtinSoluble.CA.IsCNL B) (ρ : A →+* B) (π : B →+* H) (g : _),
-      IsRegularLocalRing B ∧ IsNbhd ι N 𝔮 ρ π g :=
-  let ⟨B, H, _, _, c, ρ, π, g, r, h, _⟩ := exists_isNbhd' fin q le ch un; ⟨B, H, _, _, c, ρ, π, g, r, h⟩
-
 namespace IsNbhd
 variable [IsLocalRing B] {ρ : A →+* B} {π : B →+* H} {g : T →+* H} (h : IsNbhd ι N 𝔮 ρ π g)
 include h

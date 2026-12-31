@@ -82,12 +82,6 @@ def UnipotentIntegral (n r : ℕ) (Φ : Matrix (Fin n) (Fin n) Q.x.K → ℂ) (W
 def IwasawaComparisonConstant (n r : ℕ) (ωP : Q.x.Kˣ →* ℂˣ) (s : ℂ) (l : Q.x.Kˣ) : ℂ :=
   ((‖(l : Q.x.K)‖ ^ r : ℝ) : ℂ) ^ (((n : ℂ) - r - 1) / 2 + s) * (ωP l : ℂ)
 
-theorem Cl_ne (ωP : Q.x.Kˣ →* ℂˣ) (s : ℂ) (l : Q.x.Kˣ) : IwasawaComparisonConstant Q n r ωP s l ≠ 0 := by
-  refine mul_ne_zero ?_ (ωP l).ne_zero
-  rw [Ne, Complex.cpow_eq_zero_iff]
-  rintro ⟨h, -⟩
-  exact pow_ne_zero r (norm_ne_zero_iff.2 l.ne_zero) (Complex.ofReal_eq_zero.1 h)
-
 theorem key (h : n = r + (M + r)) (hM : 0 < M) (hr : 0 < r) {Φ : Matrix (Fin n) (Fin n) Q.x.K → ℂ}
     {σ' : LocalCorrespondence.Irr Q.x r} {ωP : Q.x.Kˣ →* ℂˣ} (hcc : σ'.IsCentralCharacter ωP) {W' : Q.x.G r → ℂ} (hW : W' ∈ σ'.Wh Q.Dx.ψ⁻¹)
     (s : ℂ) (l : Q.x.Kˣ) (hl : (l : Q.x.K) = -(2 * Q.δv)) (a : Q.x.G r)

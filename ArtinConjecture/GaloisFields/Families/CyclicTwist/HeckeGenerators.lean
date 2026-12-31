@@ -60,8 +60,6 @@ def HeckeAlgebraTwist₂ (ζ : ∀ n, PlaceOutsideLevel D n → c.Oˣ) : bT D c 
 
 def inverseUnitFamily (ζ : ∀ n, PlaceOutsideLevel D n → c.Oˣ) : ∀ n, PlaceOutsideLevel D n → c.Oˣ := fun n w => (ζ n w)⁻¹
 
-lemma Th_apply (ζ : ∀ n, PlaceOutsideLevel D n → c.Oˣ) (t : bT D c) (n : ℕ) : HeckeAlgebraTwist₂ D c ζ t n = twT D c n (ζ n) (t n) := rfl
-
 lemma twT_mk (n : ℕ) (ζ : PlaceOutsideLevel D n → c.Oˣ) (P : MvPolynomial (Gen D n) (LevelWeightDiamondAlgebra D c n)) :
     twT D c n ζ (AbstractLevelHeckeAlgebra.mk D c P) = twP D c n ζ P := rfl
 

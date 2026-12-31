@@ -1,7 +1,7 @@
 import ArtinConjecture.AllFields.EveryField.Compressions.FlatRibbon
 import ArtinConjecture.AllFields.EveryField.Compressions.ThinPolynomials.CompressionIndependence
 import ArtinConjecture.AllFieldsProofs.EveryField.ThinOperatorProducts.GenericCompression
-import ArtinConjecture.AllFieldsProofs.EveryField.ThinOperatorProducts.ThinProduct
+import ArtinConjecture.AllFieldsProofs.EveryField.ThinOperatorProducts.HeckePrime
 import ArtinConjecture.AllFieldsProofs.EveryField.ThinOperatorCompression.EigenvalueRatio
 noncomputable section
 namespace ArtinAllFields.EF.Rat
@@ -21,11 +21,6 @@ include ok s
 theorem nonempty_gen : ∀ᶠ S in high A, ∀ m > 0, Nonempty (X.Gen n b m S) := by
   filter_upwards [ok.smooth s, ok.ribbon s] with S hs hr m hm
   exact ArtinAllFieldsProofs.ThinOperatorProduct.gen_nonempty hs.1 hr.1.prime (hr.2 m).2.1 hm
-theorem thin_mul : ∀ᶠ S in high A, ∀ (m) (𝔭 : Ideal _) (g F : X.Poly n S), X.Smooth n b S 𝔭 → X.IsThin b m 𝔭 g → X.UnitAt b 𝔭 F →
-    X.IsThin b m 𝔭 (F * g * F) := by
-  filter_upwards [ok.line 0 n b, ok.letter n, ok.ribbon s, ok.nonempty_gen s] with S hl hZ hr hne m 𝔭 g F hs hg hF
-  obtain ⟨γ₁⟩ := hne 1 one_pos
-  exact ArtinAllFieldsProofs.ThinOperatorProduct.thin_mul_of hl hZ hr.1.prime γ₁ hs hg hF
 theorem form_le : ∀ᶠ S in high A, ∀ (m 𝔭 g) (a : X.OperatorForm n S), X.Smooth n b S 𝔭 → X.IsForm b m 𝔭 g a → ∀ k ≤ m, X.IsForm b k 𝔭 g a :=
   (ThinPolynomials.eventually_isHighLevel ok s (ok.ribbon s)).mono fun _ L _ _ _ _ sm h _ => ThinPolynomials.form_le L sm.reg.le h
 theorem form_comp : ∀ᶠ S in high A, ∀ m > 0, ∀ a : X.OperatorForm n S, X.FormAt b m (X.B.P 0 n b S) a → ∃ γ : X.Gen n b m S, ∀ T ∈ X.polys n S,

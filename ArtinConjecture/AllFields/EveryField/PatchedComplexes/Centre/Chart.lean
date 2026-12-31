@@ -10,9 +10,6 @@ open CategoryTheory _root_.ArtinAllFields.Cx _root_.ArtinAllFields.Cx.Lc Functio
 open Finsupp (single mapDomain)
 variable {p N : ℕ} {K R R' ι G H : Type} [Field K] [NumberField K] [CommRing R] [CommRing R'] [Group G] [Group H]
 
-theorem map_esym {Φ : Type} [FunLike Φ R R'] [RingHomClass Φ R R'] (f : Φ) (x : Fin N → R) (i) : f (esym x i) = esym (fun k => f (x k)) i := by
-  simp [esym]
-
 open MvPolynomial in
 def IsNorm (η : Polynomial R) (s : Fin N → R) (c : R) : Prop := ∃ P : MvPolynomial (Fin N) R, eval s P = c ∧
   ∀ (B : Type) [CommRing B] (f : R →+* B) (x : Fin N → B), eval₂ f (esym x) P = ∏ i, (1 + η.eval₂ f (x i - 1))

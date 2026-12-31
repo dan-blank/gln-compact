@@ -37,35 +37,4 @@ theorem sq_dvd {R : Type} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] (hp 
   convert sq_dvd_add_pow_sub_sub (x - 1) 1 m using 1
   simp only [add_sub_cancel, one_pow]; ring
 
-theorem rescale {K : LimitField p} {A B ι : Type} [CommRing A] [CA.IsCNL A] [Algebra ℤ_[p] A] [CommRing B] [Fintype ι]
-    [DecidableEq ι] (hp : (p : A) ∈ maximalIdeal A) {θ : System K.toSubgroup A} {S : Set (Place p)} {Q : ι → Marked p}
-    {τ : ι → 𝔾 p} {a : ι → ℤ_[p]} {f : Iwasawa A (Cl K.toSubgroup S) →+* B} {Dn}
-    (h : θ.IsKurihara S (fun i => ⟨(Q i).w, τ i, (Q i).φ⟩) f Dn) (pow : ∀ i, IsPow K (Q i).τ (τ i) (a i))
-    (mem : ∀ i, (Q i).τ ∈ K) (one : ∀ i, cl K S (Q i).τ = 1) :
-    θ.IsKurihara S Q f fun J => (∏ i ∈ J, f (algebraMap A _ (algebraMap _ A (a i)))) * Dn J := by
-  intro T k hT hQ
-  have := System.zpFinite hT
-  have := PComplete.of_mem _ hp
-  choose c hc using fun i => sq_dvd (p := p) (R := Iwasawa A (Cl K.toSubgroup T))
-    (fun u : IsUnit _ => hp (by simpa using u.map (aug _ _))) (x := of A (cl K T (Q i).τ)) (y := of A (cl K T (τ i)))
-    (a := algebraMap A _ (algebraMap _ A (a i))) fun n => by
-      obtain ⟨m, g, hg, d, e⟩ := pow i n
-      refine ⟨m, of A (toCl _ T ⟨g, hg⟩), fun u : IsUnit _ => by simpa using u.map (aug _ _), ?_, ?_⟩
-      · simpa only [map_pow, map_sub, map_natCast] using
-          map_dvd (algebraMap A (Iwasawa A (Cl K.toSubgroup T))) (map_dvd (algebraMap _ A) d)
-      · rw [e, cl_of_mem (mem i), cl_of_mem (mul_mem (pow_mem (mem i) m) (pow_mem hg _))]
-        simp only [← map_pow, ← map_mul]; rfl
-  have e := h T k hT hQ
-  simp only [hc] at e
-  obtain ⟨s, d, u, e, hd⟩ := e
-  refine ⟨s, fun J => d J * ∏ i ∈ J, (algebraMap A _ (algebraMap _ A (a i)) + (of A (cl K T (Q i).τ) - 1) * c i), u,
-    e.trans (Finset.sum_congr rfl fun J _ => ?_), fun J => ?_⟩
-  · simp only [Expansion.mono, Finset.prod_mul_distrib]; ring
-  · have z : ∀ i, System.lower K.toSubgroup A k (of A (cl K T (Q i).τ)) = 1 := fun i => by
-      rw [System.lower_of, one, MonoidHom.map_one]
-    rw [RingHom.map_mul, hd, map_prod]
-    simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, map_add (System.lower K.toSubgroup A k),
-      map_mul (System.lower K.toSubgroup A k), map_sub, map_one, z, sub_self, zero_mul, add_zero, AlgHom.commutes, System.cofactor]
-    ring
-
 end ArtinSoluble.G.Can.KuriharaRescaling

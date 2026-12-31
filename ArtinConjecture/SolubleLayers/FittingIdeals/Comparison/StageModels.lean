@@ -91,22 +91,5 @@ variable {p : ℕ} [Fact p.Prime] {D : Setting p} {X : Slice D} [X.Principal] {C
 variable (H : AllRed C j) (V : Small X) (S : Type) [CommRing S] [Algebra (Iwasawa X.Λ D.Γ) S]
   (ha : a.L.L.HasBottom X.n a.L.L) (ha' : a'.L.L.HasBottom X.n a'.L.L)
 
-def cS (t) : Std V S j (V.residualModelS (splitsQ a) t) ((C.glue K).datum (some t) a) := (nonempty_std V S (H.fits ha (some t)) _).some
-
-theorem overS (h : a ≤ a') (t) : (H.cS V S ha t).toCmp.Over (H.cS V S ha' t).toCmp
-    (V.toMatrixComplexHom S (V.symbolModelHom (splitsQ a) (splitsQ a') (layer_le h) (stageProbes_mono h) t)) (((C.glue K).sys (.bar _ K.lift S) (some t)).map h 1) :=
-  Std.over _ _ (splitsQ a) (splitsQ a') (layer_le h) (stageProbes_mono h) ha.bottom.isAnticyclotomic.abelian ((C.glue K).datum_mono _ h) rfl
-    (g := 1) (by rw [map_one, one_pow]) _
-    (fun x => by rw [show baseLayerConj (layer_le h) 1 x = ⟨x, h.1 x.2⟩ from Subtype.ext (by simp [baseLayerConj])]; rfl)
-    (fun _ => (map_one V.ρ).symm) rfl (H.cS (a := middle h) V S ha t) rfl rfl
-
-include H V in
-theorem models (hd : Deep (algebraMap _ S ∘ K.lift) (S ⧸ Ideal.span {uS X S})) :
-    Glue.Family.Models (F := D.frame X.n j.lam) (C.glue K) S where
-  sys
-    | none, _, ha => (H.cX V S ha).toCmp.hasModel hd fun h => (h rfl).elim
-    | some t, _, ha => (H.cS V S ha t).toCmp.hasModel hd fun _ => inferInstance
-  Y t _ ha := (H.cY V S ha t).hasModel hd False.elim
-
 end AllRed
 end ArtinSoluble.R.ModelComparison₂

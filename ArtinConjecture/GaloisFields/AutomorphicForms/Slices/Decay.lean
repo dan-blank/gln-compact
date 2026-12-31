@@ -7,7 +7,3 @@ theorem ArtinGalois.AutomorphicHeckeAnalysis.SD.j_holds : ArtinGalois.Automorphi
   unfold ArtinGalois.AutomorphicHeckeAnalysis.SD.J
   intro hP hI
   exact ArtinGaloisProofs.SliceMajorantDecay.slice_decay_of_pieces ArtinGaloisProofs.SliceMajorantDecay.kDom hP hI
-
-theorem ArtinGalois.AutomorphicHeckeAnalysis.SD.xDom_holds : ArtinGalois.AutomorphicHeckeAnalysis.SD.DifferentiationUnderIntegralClaim := by
-  unfold ArtinGalois.AutomorphicHeckeAnalysis.SD.DifferentiationUnderIntegralClaim
-  exact ArtinGaloisProofs.SliceMajorantDecay.kDom

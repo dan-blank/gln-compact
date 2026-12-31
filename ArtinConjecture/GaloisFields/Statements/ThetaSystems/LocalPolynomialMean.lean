@@ -29,11 +29,8 @@ def LocalMeanWithTestPolynomial : Prop := ArtinGalois.BaseChangeLemmaOfInputs.We
       ∀ σ z, 0 ≤ σ → Reg (th R) σ z → ∀ s : Finset ℕ,
         ∑ j ∈ s, ‖c j z‖ ^ 2 * (q : ℝ) ^ (-2 * (σ + O) * dg j) ≤ 1 + K₁ * (q : ℝ) ^ (-2 : ℝ)
 
-def FiniteMeanOfLocalMean : Prop := LocalMeanWithTestPolynomial → DatumIsPowerSumOfRoots → SmallPlacesMeanContinuation
-
 def LocalPolynomialMeanClaim : Prop := LocalMeanWithTestPolynomial
 def J2 : Prop := LocalMeanWithTestPolynomial → ArtinGalois.AutomorphicHeckeAnalysis.L6.FiniteProductMeanFormula
 
 
-def J : Prop := ArtinGalois.AutomorphicHeckeAnalysis.L6.FiniteProductMeanFormula
 end ArtinGalois.AutomorphicHeckeAnalysis.Lf

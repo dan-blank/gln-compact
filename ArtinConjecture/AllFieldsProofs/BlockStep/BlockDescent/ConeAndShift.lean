@@ -22,8 +22,6 @@ def shD (n n' : ℤ) : ShiftedTerm B n →ₗ[A] ShiftedTerm B n' where
   map_add' c c' := by funext m; simp; abel
   map_smul' a c := by funext m; simp
 
-theorem shiftDifferential_apply (n n' : ℤ) (c : ShiftedTerm B n) (m : {m : ℤ // m = n' + 1}) : shD B n n' c m = -(B.d (n + 1) m.1).hom (c ⟨n + 1, rfl⟩) := rfl
-
 def sh : Cx A where
   X n := ModuleCat.of A (ShiftedTerm B n)
   d n n' := if n' = n + 1 then ModuleCat.ofHom (shD B n n') else 0
@@ -36,10 +34,6 @@ def sh : Cx A where
     show -(B.d (n + 1 + 1) m.1).hom (-(B.d (n + 1) (n + 1 + 1)).hom (c ⟨n + 1, rfl⟩)) = 0
     rw [map_neg, d_d_apply_eq_zero, neg_zero, neg_zero]
 
-theorem sh_d (n : ℤ) (c : ShiftedTerm B n) (m : {m : ℤ // m = n + 1 + 1}) :
-    ((sh B).d n (n + 1)).hom c m = -(B.d (n + 1) m.1).hom (c ⟨n + 1, rfl⟩) := by
-  rw [show (sh B).d n (n + 1) = ModuleCat.ofHom (shD B n (n + 1)) from if_pos rfl]; rfl
-
 theorem sh_d' (n : ℤ) : (sh B).d n (n + 1) = ModuleCat.ofHom (shD B n (n + 1)) := if_pos rfl
 
 variable {B} {B' : Cx A}
@@ -47,8 +41,6 @@ def shL (f : B ⟶ B') (n : ℤ) : ShiftedTerm B n →ₗ[A] ShiftedTerm B' n wh
   toFun c m := (f.f m.1).hom (c m)
   map_add' c c' := by funext m; simp
   map_smul' a c := by funext m; simp
-
-theorem shiftMap_apply (f : B ⟶ B') (n : ℤ) (c : ShiftedTerm B n) (m : {m : ℤ // m = n + 1}) : shL f n c m = (f.f m.1).hom (c m) := rfl
 
 def shMap (f : B ⟶ B') : sh B ⟶ sh B' where
   f n := ModuleCat.ofHom (shL f n)

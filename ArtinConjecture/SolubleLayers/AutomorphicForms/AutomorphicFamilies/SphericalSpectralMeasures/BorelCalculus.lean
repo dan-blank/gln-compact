@@ -64,17 +64,6 @@ theorem norm_toL2 (w : H) (m : bm X) : ‖C.toL2 w m‖ = ‖C.hom m w‖ :=
   (Lp.norm_toLp m.1 (boundedMeasurable_memLp _ 2 m.2)).trans (by rw [C.eLpNorm_eq m.2, toReal_enorm]; rfl)
 theorem coe_toL2 (w : H) (h : IsBoundedMeasurable₃ m) : C.toL2 w ⟨m, h⟩ =ᵐ[C.μ w] m := (boundedMeasurable_memLp _ 2 h).coeFn_toLp
 
-theorem integral_eq (h : IsBoundedMeasurable₃ m) (w : H) : ∫ x, m x ∂C.μ w = inner ℂ w (C.Φ m w) := by
-  have key : ∀ a b, inner ℂ (C.toL2 w a) (C.toL2 w b) = inner ℂ (C.hom a w) (C.hom b w) := fun a b => by
-    rw [inner_eq_sum_norm_sq_div_four, inner_eq_sum_norm_sq_div_four]
-    simp only [← (C.toL2 w).map_smul, ← (C.toL2 w).map_add, ← (C.toL2 w).map_sub, norm_toL2]
-    simp only [map_smul, map_add, map_sub]; rfl
-  have := key 1 ⟨m, h⟩
-  rw [map_one C.hom, L2.inner_def] at this
-  refine (integral_congr_ae ?_).trans this
-  filter_upwards [C.coe_toL2 w h, C.coe_toL2 w (bm_const_fun 1)] with x a (b : C.toL2 w 1 x = 1)
-  rw [a, b]; simp
-
 theorem exists_density (w w' : H) : ∃ (ν : Measure X) (d : X → ℂ), ν ≪ C.μ w ∧ ν Set.univ ≤ ‖w‖ₑ * ‖w'‖ₑ ∧ Measurable d ∧
     (∀ x, ‖d x‖ ≤ 1) ∧ ∀ m, IsBoundedMeasurable₃ m → ∫ x, m x * d x ∂ν = inner ℂ w' (C.Φ m w) := by
   obtain ⟨f, hf, e⟩ := riesz (C.toL2 w) ((innerSL ℂ w' ∘L ContinuousLinearMap.apply ℂ H w).toLinearMap ∘ₗ C.hom.toLinearMap)

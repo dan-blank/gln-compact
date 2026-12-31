@@ -18,10 +18,6 @@ def basicTestMap {F F' : Type} [AddCommGroup F] [Module R F] [AddCommGroup F'] [
     𝔫.basic R S F ⟶ 𝔫.basic R S F' :=
   (ind _).map (triv φ)
 
-theorem basicTestMap_apply {F F' : Type} [AddCommGroup F] [Module R F] [AddCommGroup F'] [Module R F'] (φ : F →ₗ[R] F')
-    (w : 𝔫.basic R S F) (g : GroupTimesTorus n M K) : ((basicTestMap S 𝔫 φ).hom w).1 g = φ (w.1 g) := rfl
-
-
 theorem bmap_comp_bmap {F F' F'' : Type} [AddCommGroup F] [Module R F] [AddCommGroup F'] [Module R F'] [AddCommGroup F''] [Module R F'']
     (φ : F →ₗ[R] F') (ψ : F' →ₗ[R] F'') : basicTestMap S 𝔫 φ ≫ basicTestMap S 𝔫 ψ = basicTestMap S 𝔫 (ψ ∘ₗ φ) := rfl
 
@@ -216,28 +212,12 @@ theorem dec_nat {i j : ℤ} (u : (Φ.obj V).X i →ₗ[R] (Φ.obj V).X j)
   simp only [LinearMap.comp_apply, Finsupp.mapRange.linearMap_apply, Finsupp.mapRange_apply, dec_apply]
   exact LinearMap.congr_fun (h κ) z
 
-theorem rec_nat {i j : ℤ} (u : (Φ.obj V).X i →ₗ[R] (Φ.obj V).X j)
-    (u₀ : (Φ.obj (𝔫.basic R S (Unit →₀ R))).X i →ₗ[R] (Φ.obj (𝔫.basic R S (Unit →₀ R))).X j)
-    (h : ∀ κ, u ∘ₗ ((Φ.map (sk 𝔫 e κ)).f i).hom = ((Φ.map (sk 𝔫 e κ)).f j).hom ∘ₗ u₀) :
-    rec 𝔫 e j ∘ₗ Finsupp.mapRange.linearMap u₀ = u ∘ₗ rec 𝔫 e i := by
-  refine Finsupp.lhom_ext fun κ z => ?_
-  simp only [LinearMap.comp_apply, Finsupp.mapRange.linearMap_apply, Finsupp.mapRange_single, rec_single]
-  exact (LinearMap.congr_fun (h κ) z).symm
-
 theorem d_comm_coordMap (i j : ℤ) (κ : ι) : ((Φ.map (ck 𝔫 e κ)).f j).hom ∘ₗ ((Φ.obj V).d i j).hom =
     ((Φ.obj (𝔫.basic R S (Unit →₀ R))).d i j).hom ∘ₗ ((Φ.map (ck 𝔫 e κ)).f i).hom := by
   rw [← ModuleCat.hom_comp, ← ModuleCat.hom_comp, (Φ.map (ck 𝔫 e κ)).comm]
 
-theorem d_sk (i j : ℤ) (κ : ι) : ((Φ.obj V).d i j).hom ∘ₗ ((Φ.map (sk 𝔫 e κ)).f i).hom =
-    ((Φ.map (sk 𝔫 e κ)).f j).hom ∘ₗ ((Φ.obj (𝔫.basic R S (Unit →₀ R))).d i j).hom := by
-  rw [← ModuleCat.hom_comp, ← ModuleCat.hom_comp, (Φ.map (sk 𝔫 e κ)).comm]
-
 theorem natTrans_comm_coordMap (T : Φ ⟶ Φ) (k : ℤ) (κ : ι) : ((Φ.map (ck 𝔫 e κ)).f k).hom ∘ₗ ((T.app V).f k).hom =
     ((T.app _).f k).hom ∘ₗ ((Φ.map (ck 𝔫 e κ)).f k).hom := by
-  rw [← ModuleCat.hom_comp, ← ModuleCat.hom_comp, ← HomologicalComplex.comp_f, ← HomologicalComplex.comp_f, T.naturality]
-
-theorem T_sk (T : Φ ⟶ Φ) (k : ℤ) (κ : ι) : ((T.app V).f k).hom ∘ₗ ((Φ.map (sk 𝔫 e κ)).f k).hom =
-    ((Φ.map (sk 𝔫 e κ)).f k).hom ∘ₗ ((T.app _).f k).hom := by
   rw [← ModuleCat.hom_comp, ← ModuleCat.hom_comp, ← HomologicalComplex.comp_f, ← HomologicalComplex.comp_f, T.naturality]
 
 end retract

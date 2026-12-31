@@ -11,13 +11,6 @@ namespace ArtinGaloisProofs.AuxiliaryPrimesFrobenius
 theorem sq_spec' (a : ℚ) : ArtinGalois.Data.sq a ^ 2 = algebraMap ℚ Qb a :=
   Classical.choose_spec (IsAlgClosed.exists_pow_nat_eq (algebraMap ℚ Qb a) two_pos)
 
-theorem sq_ne_zero' {a : ℚ} (ha : a < 0) : ArtinGalois.Data.sq a ≠ 0 := by
-  intro h
-  have := sq_spec' a
-  rw [h, zero_pow two_ne_zero] at this
-  have h2 : a = 0 := (algebraMap ℚ Qb).injective (by rw [← this, map_zero])
-  linarith
-
 theorem galois_sqrt_eq_or_eq_neg (a : ℚ) (τ : AbsGaloisRat) : τ (ArtinGalois.Data.sq a) = ArtinGalois.Data.sq a ∨ τ (ArtinGalois.Data.sq a) = -ArtinGalois.Data.sq a := by
   have h : τ (ArtinGalois.Data.sq a) ^ 2 = ArtinGalois.Data.sq a ^ 2 := by rw [← map_pow, sq_spec', AlgEquiv.commutes]
   have : (τ (ArtinGalois.Data.sq a) - ArtinGalois.Data.sq a) * (τ (ArtinGalois.Data.sq a) + ArtinGalois.Data.sq a) = 0 := by ring_nf; rw [h]; ring

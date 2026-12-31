@@ -28,14 +28,6 @@ def ActsNontriviallyOnFixed (hh : RamifiedHeckeFunction D c W0) (w : RamanujanSe
     ∑ x ∈ Rs, B.iC ((hh.h x : c.O) : Ql B.p) • σ.π (atW D w x) v ≠ 0
 end bt
 
-def BernLocInT : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B) (W0 : BasicWeightData D), D.SatisfiesStandingConditions →
-  ∀ (w : RamanujanSelberg.Pl D.K), D.LiesAbovePlaceSet₂ (↑D.S0 \ D.P) w → ∀ φ0 : RamanujanSelberg.G D.K D.N → ℂ, RamanujanSelberg.IsCuspForm φ0 → Toral w φ0 → IcO c w φ0 →
-    ∃ (hh : RamifiedHeckeFunction D c W0) (k : ℕ), ConvSq hh k ∧ IsSupportedAtPlace₂ hh w ∧
-      ∀ φ : RamanujanSelberg.G D.K D.N → ℂ, RamanujanSelberg.IsCuspForm φ → ∀ σ, ArtinGalois.Aut.Loc w φ σ →
-        (SameInertialClass w φ φ0 → FixedVectorsOfSet σ (Ucg (D := D) w) ≠ ⊥ → ActsNontriviallyOnFixed hh w σ) ∧ (¬ SameInertialClass w φ φ0 → ActsByH hh w σ 0)
-
-def BernsteinLocalOfType : Prop := BernTypeW → BernLocInT
-
 def HeckeLocalNonzero : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B) (W0 : BasicWeightData D), D.Neat → D.LevelSupportedAwayFromP →
   ∀ (n : ℕ) (χ : Arith D) (f : AbstractLevelHeckeAlgebra D c n →+* Ql B.p) (φ : RamanujanSelberg.G D.K D.N → ℂ),
     IsOfFinOrder χ.μ → (∀ τ, χ.m τ = 0) → IsForm n χ φ → ArtinGalois.Aut.Sph φ → EvF n χ φ f →
@@ -46,5 +38,4 @@ def HeckeLocalNonzero : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B) (W0 : 
         ∀ σ, ArtinGalois.Aut.Loc w φ σ → (∃ z ∈ UnitPartEigenspace o D.β, z ≠ 0) →
           FixedVectorsOfSet σ (Ucg (D := D) w) ≠ ⊥ ∧ (ActsNontriviallyOnFixed hh w σ → ∃ z ∈ UnitPartEigenspace o D.β, cohomologyEndomorphism D.β (cochainMapOfHom D (ψ hh)) z ≠ 0)
 
-def H0_bern_N3 : Prop := LiftIn → MuZero → FormDim → SpecializedCohomologyLowDegrees → CmpHIn → BernLocInT → FormPartLocalHeckeAction → HeckeLocalNonzero → H0_bern
 end ArtinGalois.Fam

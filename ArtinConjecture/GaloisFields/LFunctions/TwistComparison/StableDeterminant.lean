@@ -10,8 +10,6 @@ open Matrix
 def dOn {M : Type*} [AddCommGroup M] [Module ℂ M] (f : Module.End ℂ M) (S : Submodule ℂ M) : ℂ :=
   if h : ∀ a ∈ S, f a ∈ S then LinearMap.det (f.restrict h) else 0
 
-theorem detOn_eq {n : ℕ} (A : LocalCorrespondence.Mat n) (S : Submodule ℂ (Fin n → ℂ)) : LocalCorrespondence.detOn A S = dOn A.mulVecLin S := rfl
-
 theorem dOn_conj {M N : Type*} [AddCommGroup M] [Module ℂ M] [AddCommGroup N] [Module ℂ N]
     (f : Module.End ℂ M) (g : Module.End ℂ N) (e : M ≃ₗ[ℂ] N) (hfg : ∀ a, e (f a) = g (e a))
     (S : Submodule ℂ M) : dOn g (S.map (e : M →ₗ[ℂ] N)) = dOn f S := by

@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Families.Hypotheses.Defs
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.FunctionalEquation.EpsilonFactorTwist
 import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Parameters.BaseChangeEulerRoots
 import ArtinConjecture.SolubleLayers.ZetaCocycles.TwistParameter
-import ArtinConjecture.SolubleLayers.ZetaCocycles.InducedUnramified
 noncomputable section
 namespace ArtinSoluble.L.PatchedFamilies
 open Fam Z.Form Z.Form.FC Polynomial

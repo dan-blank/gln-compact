@@ -48,7 +48,4 @@ def NormCharacterBracketFormula : Prop :=
           ∀ᶠ s in far, bracket ι E ιE _ (χ.comp N.toMonoidHom) (fun τ => k (τ.comp (algebraMap K K₁))) s =
             u * ∏ᶠ α : {α : Gal K S →* ℂ_[p]ˣ // ∀ g, α (N g) = 1}, bracket ι E ιE S (χ * α.1) k s
 
-def HeadArtinJoin : Prop :=
-  InputRec → InputTate → U.HeadProfinite → U.HeadVal → U.HeadDetermined → HeadCrit → NormCharacterBracketFormula → HeadArtin
-
 end ArtinAllFieldsProofs.Z.B

@@ -27,13 +27,6 @@ theorem val_nat_eq_one (hj : j.Prime) {w : HeightOneSpectrum (𝓞 K)} (hw : (j 
   push_cast at h1 h2
   exact le_antisymm h1 (not_lt.1 h2)
 
-theorem val_nat_pow (hj : j.Prime) {w : HeightOneSpectrum (𝓞 K)} (hw : (j : 𝓞 K) ∈ w.asIdeal) {n : ℕ}
-    (hn : n ≠ 0) : ∃ e : ℕ, w.valuation K (n : K) = w.valuation K (j : K) ^ e := by
-  obtain ⟨e, u, hu, rfl⟩ := Nat.exists_eq_pow_mul_and_not_dvd hn j hj.ne_one
-  refine ⟨e, ?_⟩
-  push_cast
-  rw [map_mul, map_pow, val_nat_eq_one hj hw hu, mul_one]
-
 theorem val_jInt_le (hj : j.Prime) {w : HeightOneSpectrum (𝓞 K)} (hw : (j : 𝓞 K) ∈ w.asIdeal) {m : ℕ} {y : ℚ}
     (h : JInt j m y) : w.valuation K (y : K) ≤ w.valuation K (j : K) ^ m := by
   obtain ⟨a, b, hb, e⟩ := h

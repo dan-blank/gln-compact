@@ -62,7 +62,6 @@ lemma congr {s t : F} {x y : V} (e : x = y) (h : s - star s = t - star t) : ψ.�
 lemma comm (x y : V) : H.ρ x * H.ρ y = ψ.χ (2 * ⟪x, y⟫) • (H.ρ y * H.ρ x) := by
   rw [H.mul, H.mul, smul_smul, ← AddChar.map_add_eq_mul]; exact H.congr (add_comm _ _) (by simp; ring)
 lemma add {x y : V} (h : ⟪x, y⟫ = 0) : H.ρ (x + y) = H.ρ x * H.ρ y := by simp [H.mul, h]
-lemma commute {x y : V} (h : ⟪x, y⟫ = 0) : Commute (H.ρ x) (H.ρ y) := by simpa [h, commute_iff_eq] using H.comm x y
 lemma mul_neg (x : V) : H.ρ x * H.ρ (-x) = 1 := by rw [H.mul, ψ.real _ (by simp)]; simp
 
 def traces : Submodule R (End R Ω) := Submodule.span R (Set.range fun x => ∑ t : unitary F, H.ρ (t.1 • x))
@@ -143,102 +142,12 @@ def weil : Representation R (Uni F V) Ω where
   toFun g := ∑ x, H.ρ (g.1 x) * H.ρ (-x)
   map_one' := (H.isWeil_sum 1).eq_one
   map_mul' g g' := (H.isWeil_sum _).unique ((H.isWeil_sum g).mul (H.isWeil_sum g'))
-lemma isWeil (g : Uni F V) : H.IsWeil g (H.weil g) := H.isWeil_sum g
-lemma weil_ρ (g : Uni F V) (x : V) (φ : Ω) : H.weil g (H.ρ x φ) = H.ρ (g.1 x) (H.weil g φ) := congr($((H.isWeil g).2 x) φ)
-
 def S : Representation R (unitary F) Ω := H.weil.comp (scal V)
-lemma S_ρ (t : unitary F) (x : V) (φ : Ω) : H.S t (H.ρ x φ) = H.ρ (t.1 • x) (H.S t φ) := H.weil_ρ _ _ _
 def Inv (v : Ω) : Prop := ∀ t, H.S t v = v
-
-variable {H} in
-lemma Normal.exists_trace (ha : H.Normal a) : ∃ b : End R Ω, ∀ φ, a φ = φ + ∑ t, H.S t (b (H.S t⁻¹ φ)) := by
-  have h : ∀ a ∈ H.traces, ∃ b : End R Ω, ∀ φ, a φ = ∑ t, H.S t (b (H.S t⁻¹ φ)) := fun a ha => by
-    induction ha using Submodule.span_induction with
-    | mem _ h => obtain ⟨x, rfl⟩ := h; exact ⟨H.ρ x, fun φ => by simp [S_ρ]⟩
-    | zero => exact ⟨0, by simp⟩
-    | add _ _ _ _ h k => obtain ⟨b, h⟩ := h; obtain ⟨c, k⟩ := k; exact ⟨b + c, by simp [h, k, sum_add_distrib]⟩
-    | smul r _ _ h => obtain ⟨b, h⟩ := h; exact ⟨r • b, by simp [h, smul_sum]⟩
-  obtain ⟨b, hb⟩ := h _ ha
-  exact ⟨b, fun φ => by simp [← hb]⟩
-variable {H} in
-lemma Normal.exists_norm (ha : H.Normal a) {v : Ω} (hv : H.Inv v) : ∃ y, a v = v + ∑ t, H.S t y :=
-  let ⟨b, hb⟩ := ha.exists_trace; ⟨b v, by simp only [hb, hv _]⟩
 
 def proj (L : Submodule F V) : End R Ω := ∑ x : L, H.ρ x
 lemma proj_apply (φ : Ω) : H.proj L φ = ∑ x : L, H.ρ x φ := by simp [proj]
 def Fixed (L : Submodule F V) (φ : Ω) : Prop := ∀ x ∈ L, H.ρ x φ = φ
-lemma normal_proj (L : Submodule F V) : H.Normal (H.proj L) := by simpa [proj] using H.normal_sum L.subtype 0 rfl fun _ _ => rfl
-lemma proj_comm {x : V} (hx : x ∈ perp L) (φ : Ω) : H.proj L (H.ρ x φ) = H.ρ x (H.proj L φ) := by
-  simp only [proj_apply, map_sum]; exact sum_congr rfl fun y _ => congr($((H.commute (hx y y.2)).eq.symm) φ)
-lemma fixed_proj (hL : L ≤ perp L) (φ : Ω) : H.Fixed L (H.proj L φ) := fun x hx => by
-  simp only [proj_apply, map_sum]
-  exact Fintype.sum_equiv (Equiv.addLeft ⟨x, hx⟩) _ _ fun y => by simp [H.add (hL hx y y.2)]
-lemma proj_ρ (hL : L ≤ perp L) {x : V} (hx : x ∈ L) (φ : Ω) : H.proj L (H.ρ x φ) = H.proj L φ := by
-  rw [H.proj_comm (hL hx), H.fixed_proj hL φ x hx]
-variable {H} in
-lemma Fixed.proj_eq {φ : Ω} (h : H.Fixed L φ) : H.proj L φ = φ := by
-  rw [proj_apply, sum_congr rfl fun (x : L) _ => h x x.2, ψ.sum_const]
-lemma proj_eq_zero (hL : L ≤ perp L) {φ : Ω} (h : H.Fixed L' φ) {x z : V} (hx : x ∈ L) (hx' : x ∈ L') (hz : ⟪z, x⟫ ≠ 0) :
-    H.proj L (H.ρ z φ) = 0 := by
-  refine ψ.eq_zero (mul_ne_zero Quad.two (mt orth_symm hz)) fun c => ?_
-  conv_rhs => rw [← H.proj_ρ hL (L.smul_mem c hx), ← End.mul_apply (H.ρ _), H.comm]
-  simp [h _ (L'.smul_mem c hx'), mul_left_comm]
-lemma weil_proj (g : Uni F V) (φ : Ω) : H.weil g (H.proj L φ) = H.proj (L.map g.1.toLinearMap) (H.weil g φ) := by
-  simp only [proj_apply, map_sum, weil_ρ]; exact Fintype.sum_equiv (g.1.submoduleMap L).toEquiv _ _ fun _ => rfl
 end Heis
 
-lemma cayley_ne (c : skewAdjoint F) : 2 * c.1 - 1 ≠ 0 := fun h => Quad.two (F := F) (by
-  have k := congrArg star h; simp at k; linear_combination -h - k)
-def cayley (c : skewAdjoint F) : unitary F := ⟨(2 * c + 1) / (2 * c - 1), Unitary.mem_iff_star_mul_self.2 (by
-  have h := cayley_ne c
-  rw [star_div₀, div_mul_div_comm, div_eq_one_iff_eq (mul_ne_zero (star_ne_zero.2 h) h)]; simp; ring)⟩
-lemma cayley_mul (c : skewAdjoint F) : (cayley c).1 * (2 * c - 1) = 2 * c + 1 := div_mul_cancel₀ _ (cayley_ne c)
-lemma sum_cayley {M : Type} [AddCommGroup M] (f : unitary F → M) : ∑ t, f t = f 1 + ∑ c, f (cayley c) := by
-  have h2 := Quad.two (F := F)
-  have h1 : ∀ c : skewAdjoint F, (cayley c).1 - 1 ≠ 0 := fun c h => h2 (by linear_combination (2 * c.1 - 1) * h - cayley_mul c)
-  rw [← add_sum_erase _ _ (mem_univ 1)]; congr 1; symm
-  refine sum_bij (fun c _ => cayley c) (fun c _ => mem_erase.2 ⟨fun h => h1 c (by simp [h]), mem_univ _⟩) (fun c _ d _ e => ?_) (fun t ht => ?_) fun _ _ => rfl
-  · have k := cayley_mul d; rw [← e] at k
-    exact Subtype.ext (mul_left_cancel₀ (mul_ne_zero h2 (h1 c)) (by linear_combination cayley_mul c - k))
-  · have h : 2 * (t.1 - 1) ≠ 0 := mul_ne_zero h2 (sub_ne_zero.2 fun h => ne_of_mem_erase ht (Subtype.ext h))
-    let c : skewAdjoint F := ⟨(t.1 + 1) / (2 * (t.1 - 1)), by
-      rw [skewAdjoint.mem_iff, star_div₀, ← neg_div, div_eq_div_iff (star_ne_zero.2 h) h]; simp; linear_combination 4 * t.2.1⟩
-    have e : c.1 * (2 * (t.1 - 1)) = t.1 + 1 := div_mul_cancel₀ _ h
-    exact ⟨c, mem_univ _, Subtype.ext (mul_right_cancel₀ (cayley_ne c) (by linear_combination cayley_mul c - e))⟩
-lemma Psi.sum_skew (ψ : Psi F R) (φ : Ω) : ∑ _c : skewAdjoint F, φ = -φ :=
-  eq_neg_of_add_eq_zero_right ((sum_cayley fun _ => φ).symm.trans (ψ.sum_unitary φ))
-lemma Psi.sum_skew_mul (ψ : Psi F R) {b : F} (hb : star b = b) (h0 : b ≠ 0) : ∑ c : skewAdjoint F, ψ.χ (c * b) = 0 := by
-  refine ψ.eq_zero (mul_ne_zero Quad.two h0) fun a => ?_
-  simp only [smul_eq_mul, mul_sum, ← AddChar.map_add_eq_mul]
-  exact Fintype.sum_equiv (Equiv.addLeft ⟨a - star a, by simp [skewAdjoint.mem_iff]⟩) _ _ fun c => ψ.congr (by simp [hb]; ring)
-lemma Psi.sum_gauss (ψ : Psi F R) {A : Submodule F V} (hA : MaxIso A) (G : V → Ω) (φ : Ω) (h1 : ∀ x ∈ A, G x = φ)
-    (h0 : ∀ x, ∀ y ∈ A, ⟪x, y⟫ ≠ 0 → G x = 0) : ∑ c : skewAdjoint F, ∑ x, ψ.χ (c * ⟪x, x⟫) • G x = -φ := by
-  rw [sum_comm, ← ψ.sum_const (E := A) (-φ)]; symm
-  refine Fintype.sum_of_injective Subtype.val Subtype.val_injective _ _ (fun x hx => ?_) fun x => ?_
-  · by_cases! h : ∀ y ∈ A, ⟪x, y⟫ = 0
-    · rw [← sum_smul, ψ.sum_skew_mul (by simp) fun k => hx ⟨⟨x, hA.max x h k⟩, rfl⟩, zero_smul]
-    · obtain ⟨y, hy, h⟩ := h; simp [h0 x y hy h]
-  · simp only [hA.iso x.2 x x.2, h1 x x.2, mul_zero, AddChar.map_zero_eq_one, one_smul, ψ.sum_skew]
-
-namespace Heis
-variable {ψ : Psi F R} (H : Heis V Ω ψ) {L L' : Submodule F V} {a : End R Ω} {v : Ω}
-lemma S_cayley (c : skewAdjoint F) : H.S (cayley c) = ∑ x, ψ.χ (c * ⟪x, x⟫) • H.ρ x := by
-  have h2 := Quad.two (F := F)
-  symm; refine Fintype.sum_equiv (Equiv.smulRight (div_ne_zero (cayley_ne c) h2)) _ _ fun x => ?_
-  rw [H.mul, scal_apply, Equiv.smulRight_apply, smul_smul, ← mul_div_assoc, cayley_mul]
-  exact H.congr (by match_scalars; field_simp; ring) (by simp; field_simp; ring)
-
-theorem proj_norm (hL : MaxIso L) (φ : Ω) : H.proj L (∑ t, H.S t φ) = 0 := by
-  have e : ∀ t, H.proj L (H.S t φ) = H.proj L (H.S t (H.proj L φ)) := fun t => by
-    rw [H.proj_apply φ, map_sum, map_sum, sum_congr rfl fun (x : L) _ => by rw [H.S_ρ, H.proj_ρ hL.iso (L.smul_mem _ x.2)], ψ.sum_const]
-  have hf := H.fixed_proj hL.iso φ
-  rw [map_sum, sum_congr rfl fun t _ => e t, sum_cayley]
-  generalize H.proj L φ = φ at hf
-  simp only [S_cayley, LinearMap.sum_apply, LinearMap.smul_apply, map_sum, map_smul]
-  rw [ψ.sum_gauss hL _ (H.proj L φ) (fun x hx => H.proj_ρ hL.iso hx φ) fun x y hy h => H.proj_eq_zero hL.iso hf hy hy h]; simp
-
-lemma proj_normal (hL : MaxIso L) (hv : H.Inv v) (ha : H.Normal a) : H.proj L (a v) = H.proj L v := by
-  obtain ⟨y, hy⟩ := ha.exists_norm hv; rw [hy, map_add, H.proj_norm hL, add_zero]
-lemma proj_proj (hL : MaxIso L) (hv : H.Inv v) : H.proj L (H.proj L' v) = H.proj L v := H.proj_normal hL hv (H.normal_proj _)
-end Heis
 end ArtinSoluble.T.Weil

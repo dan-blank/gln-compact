@@ -73,22 +73,6 @@ theorem ae_up {k K M : Fld} [NumberField k] [NumberField K] [NumberField M] (h1 
   letI := ArtinGalois.alg hM
   exact ae_trans' hAE' (ae_symm' h3)
 
-theorem ram_mid {E E' L : Fld} [NumberField E] [NumberField E'] [NumberField L] (h1 : E ≤ E') (h2 : E' ≤ L)
-    {w : RamanujanSelberg.Pl E} {w' : RamanujanSelberg.Pl E'} (hw' : letI := ArtinGalois.alg h1; w'.under (𝓞 E) = w)
-    (h : ArtinGalois.BrauerParameterFamilies.UnrIn E L (h1.trans h2) w) : letI := ArtinGalois.alg h1; w'.asIdeal.ramificationIdx (𝓞 E) = 1 := by
-  letI := ArtinGalois.alg h1; letI := ArtinGalois.alg h2; letI := ArtinGalois.alg (h1.trans h2)
-  haveI : IsScalarTower E E' L := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  haveI : IsScalarTower (𝓞 E) (𝓞 E') (𝓞 L) := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  obtain ⟨P, hP⟩ := ArtinGaloisProofs.BaseChangeFibres.exists_over (F := E') (K := L) w'
-  have hPw : P.asIdeal.under (𝓞 E) = w.asIdeal := by
-    rw [← hw', ← hP]
-    exact (Ideal.under_under P.asIdeal).symm
-  have he := h P hPw
-  haveI : P.asIdeal.LiesOver w'.asIdeal := ⟨(congrArg IsDedekindDomain.HeightOneSpectrum.asIdeal hP).symm⟩
-  have ht := Ideal.ramificationIdx_tower (R := 𝓞 E) (S := 𝓞 E') (T := 𝓞 L) w'.asIdeal P.asIdeal
-  rw [he] at ht
-  exact (mul_eq_one.1 ht.symm).1
-
 theorem under_two' {F K M : Type} [Field F] [Field K] [Field M] [NumberField M]
     [Algebra F K] [Algebra K M] [Algebra F M] [IsScalarTower F K M] (x : RamanujanSelberg.Pl M) :
     (x.under (𝓞 K)).under (𝓞 F) = x.under (𝓞 F) := by

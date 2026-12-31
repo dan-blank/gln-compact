@@ -9,12 +9,6 @@ open DworkFamily.St (Fld Qb Zb Ql AbsGaloisRat Gal DecompositionGroupAt)
 
 variable {B : Base}
 
-theorem alg_inj [CanP] {D : Datum B} {c : Coef B} {𝔊 : Loci D c} {φ0 : RamanujanSelberg.G D.K D.N → ℂ} (𝓕 : FamilyThroughAnchor 𝔊 φ0) :
-    Function.Injective (algebraMap 𝓕.A 𝓕.TT) := by
-  intro a b h
-  have h' := congrArg (fun z : integralClosure 𝓕.A (FractionRing 𝓕.A) => (z : FractionRing 𝓕.A)) h
-  exact IsFractionRing.injective 𝓕.A (FractionRing 𝓕.A) h'
-
 theorem away_key {A T : Type} [CommRing A] [CommRing T] [IsDomain T] (f : A →+* T) (a : A) (hf : f a ≠ 0) (t : T)
     (hsurj : Function.Surjective (Localization.awayMap f a)) : ∃ (b : A) (k : ℕ), f b = t * f a ^ k := by
   obtain ⟨zz, hzz⟩ := hsurj (algebraMap T _ t)

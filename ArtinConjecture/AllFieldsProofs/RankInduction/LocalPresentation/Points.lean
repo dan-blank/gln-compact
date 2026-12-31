@@ -54,38 +54,6 @@ omit [IsScal p O] [IsCNL B] [AnalyticLocalRing O B] in
 theorem coord_map_universalLocal (f : 𝕃 O F n →ₐ[O] B) (a : LCo F n) : ((uL O F n).map f).co a = f (Ser.X O a) := by
   rw [Rep.loc_co_map, uL, Rep.loc_co_of]
 
-theorem hom_eq_of_gens (L : ∀ v : WildPrime F, LocBasis v.1) (f f' : 𝕃 O F n →ₐ[O] B) [IsLocalHom f] [IsLocalHom f']
-    (hf : locs O F n ≤ RingHom.ker f) (hf' : locs O F n ≤ RingHom.ker f')
-    (h : ∀ a, IsGen L a → f (Ser.X O a) = f' (Ser.X O a)) : f = f' := by
-  have E : (uL O F n).map f = (uL O F n).map f' := by
-    refine Loc.eq_of_gens (p_mem O) inferInstance L ((locs_le_ker_iff_isLoc f).1 hf) ((locs_le_ker_iff_isLoc f').1 hf')
-      (fun a => ?_) (fun a => ?_) fun a ha => ?_
-    · rw [coord_map_universalLocal]; exact Rep.X_mem f a
-    · rw [coord_map_universalLocal]; exact Rep.X_mem f' a
-    · rw [coord_map_universalLocal, coord_map_universalLocal]; exact h a ha
-  calc f = ((uL O F n).map f).hom O := (Loc.hom_map f).symm
-    _ = ((uL O F n).map f').hom O := by rw [E]
-    _ = f' := Loc.hom_map f'
-
-theorem hom_eq_of_gens_of_le (L : ∀ v : WildPrime F, LocBasis v.1) {I : Ideal (𝕃 O F n)} (hI : locs O F n ≤ I)
-    (f f' : 𝕃 O F n →ₐ[O] B) [IsLocalHom f] [IsLocalHom f'] (hf : I ≤ RingHom.ker f) (hf' : I ≤ RingHom.ker f')
-    (h : ∀ a, IsGen L a → f (Ser.X O a) = f' (Ser.X O a)) : f = f' :=
-  hom_eq_of_gens L f f' (hI.trans hf) (hI.trans hf') h
-
-theorem hom_eq_of_gens_pattern (L : ∀ v : WildPrime F, LocBasis v.1) {I : Ideal (𝕃 O F n)} (hI : locs O F n ≤ I)
-    (free : WildPrime F → Fin (n + 1) → Fin (n + 1) → Prop)
-    (hz : ∀ v g (i k : Fin (n + 1)), i ≠ k → ¬ free v i k → Ser.X O (.c v g (.y i k)) ∈ I)
-    (f f' : 𝕃 O F n →ₐ[O] B) [IsLocalHom f] [IsLocalHom f'] (hf : I ≤ RingHom.ker f) (hf' : I ≤ RingHom.ker f')
-    (h : ∀ a, IsGen L a → (∀ v g (i k : Fin (n + 1)), a = .c v g (.y i k) → i = k ∨ free v i k) → f (Ser.X O a) = f' (Ser.X O a)) :
-    f = f' := by
-  refine hom_eq_of_gens_of_le L hI f f' hf hf' fun a ha => ?_
-  by_cases H : ∀ v g (i k : Fin (n + 1)), a = .c v g (.y i k) → i = k ∨ free v i k
-  · exact h a ha H
-  · simp only [not_forall, not_or] at H
-    obtain ⟨v, g, i, k, rfl, ne, nf⟩ := H
-    have m := hz v g i k ne nf
-    rw [RingHom.mem_ker.1 (hf m), RingHom.mem_ker.1 (hf' m)]
-
 end
 
 end ArtinAllFieldsProofs.ErasingSubstitution

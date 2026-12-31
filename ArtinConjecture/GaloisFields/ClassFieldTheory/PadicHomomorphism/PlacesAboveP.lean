@@ -26,13 +26,9 @@ instance csW (w : TT p K) : ContinuousSMul (F0 p) (FinitePlaceCompletion w.1) :=
 abbrev CompletionsAboveP (p : ℕ) [Fact p.Prime] (K : Fld) [NumberField K] : Type := ∀ w : TT p K, FinitePlaceCompletion w.1
 
 def io : K →+* CompletionsAboveP p K := RingHom.pi fun w => algebraMap K (FinitePlaceCompletion w.1)
-lemma diagonalEmbedding_apply₂ (x : K) (w : TT p K) : io (p := p) x w = algebraMap K (FinitePlaceCompletion w.1) x := rfl
-
 def mvT {a : G} {s : K ≃+* K} (ha : Acts a s) : TT p K ≃ TT p K :=
   Equiv.ofBijective (fun v => ⟨mv a v.1, mem_placesAboveP_iff.2 (mv_mem ha (mem_placesAboveP_iff.1 v.2))⟩)
     (Finite.injective_iff_bijective.1 fun v₁ v₂ h => Subtype.ext (mv_inj ha (congrArg Subtype.val h)))
-lemma coe_movePlaceAboveP {a : G} {s : K ≃+* K} (ha : Acts a s) (v : TT p K) : (mvT ha v).1 = mv a v.1 := rfl
-
 lemma completionTransport_algebraMap {a : G} {s : K ≃+* K} (ha : Acts a s) (v : TT p K) (c : F0 p) :
     tr ha v.1 (algebraMap (F0 p) (FinitePlaceCompletion v.1) c) = algebraMap (F0 p) (FinitePlaceCompletion (mvT ha v).1) c := by
   have h1 := Ex.comp (tr_ex ha v.1) (completionExtensionHom_extends (mem_placesAboveP_iff.1 v.2))

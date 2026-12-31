@@ -53,12 +53,6 @@ theorem commute_jacquetAction_central_leviHeckeOnJacquet {σ : LocalCorresponden
   refine LinearMap.ext fun y => ?_
   rw [Module.End.mul_apply, Module.End.mul_apply, ← jacquetAction_mul (isLev_dg i ϖ _) hl, ← jacquetAction_mul hl (isLev_dg i ϖ _), z_comm hl]
 
-theorem piJ_dg_pz_mem_JE {σ : LocalCorrespondence.Irr x n} {i : ℕ} {ϖ : x.Kˣ} {χ : x.K →*₀ ℂ} {y : Jac σ i} (hy : y ∈ JacquetModuleEigenspace σ i χ) :
-    piJ σ i (dg ϖ (pz i)) y ∈ JacquetModuleEigenspace σ i χ := by
-  refine mem_JE_iff.2 fun k hk => ?_
-  rw [← jacquetAction_mul (mem_integralLevi_iff.1 hk).1 (isLev_dg i ϖ _), ← z_comm (mem_integralLevi_iff.1 hk).1, jacquetAction_mul (isLev_dg i ϖ _) (mem_integralLevi_iff.1 hk).1,
-    mem_JE_iff.1 hy k hk, map_smul]
-
 theorem HQ_pz_add_eq_piJ_HQ_pm {σ : LocalCorrespondence.Irr x n} {i c j : ℕ} {ϖ : x.Kˣ} {χ : x.K →*₀ ℂ} (hχ : IsChi c ϖ χ) (hc : 1 ≤ c)
     {y : Jac σ i} (hy : y ∈ JacquetModuleEigenspace σ i χ) :
     LeviHeckeOnJacquet σ i χ hχ.1 (pz (i + j)) y = piJ σ i (dg ϖ (pz i)) (LeviHeckeOnJacquet σ i χ hχ.1 (pm i j) y) := by

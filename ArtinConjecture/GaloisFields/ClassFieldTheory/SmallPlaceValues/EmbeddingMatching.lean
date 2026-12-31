@@ -24,9 +24,6 @@ def contEmbeddingEquiv (A : Fld) [NumberField A] (v : RamanujanSelberg.Pl A) : C
       obtain ⟨σ, hσ⟩ := exists_cres_eq_of_induces_place τ.2
       exact ⟨σ, Subtype.ext hσ⟩⟩
 
-theorem contEmbeddingEquiv_apply (A : Fld) [NumberField A] (v : RamanujanSelberg.Pl A) (σ : CompletionContinuousEmbedding A v p) :
-    (contEmbeddingEquiv A v σ).1 = restrictCompletionEmbedding σ := rfl
-
 theorem comp_bij {X Y : Type} [NontriviallyNormedField X] [CompleteSpace X] [Field Y] [TopologicalSpace Y]
     [IsTopologicalRing Y] [T2Space Y] (f : X →+* Y) (hf : Continuous f)
     (h1 : letI := f.toAlgebra; Module.finrank X Y = 1) :

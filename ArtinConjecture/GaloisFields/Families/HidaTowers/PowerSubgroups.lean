@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.HidaSlices.TowerImageFinite
+import ArtinConjecture.GaloisFields.Statements.HidaSlices.ChainData
 import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Kernel
 import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.ZpModules
 set_option autoImplicit false
@@ -16,8 +16,6 @@ variable {p : ℕ} [Fact p.Prime] {B : ArtinSoluble.Z.Base p} {star : Bool} {Mx 
 
 def powO (j : ℕ) : OpenSubgroup W' :=
   { toSubgroup := (powMonoidHom (p ^ j) : W' →* W').range, isOpen' := IsFiniteZpModule.isOpen_range_pow W' j }
-
-theorem mem_powerSubgroup {j : ℕ} {g : W'} : g ∈ powO (p := p) (W' := W') j ↔ ∃ k : W', k ^ p ^ j = g := Iff.rfl
 
 theorem Wr_le_OW : WittSubring p ≤ WittExtendedSubring G.O := le_sup_right
 

@@ -23,10 +23,6 @@ def HeadUp : Prop := ∀ (k K : Type) [Field k] [NumberField k] [Field K] [Numbe
   Continuous (up k K) ∧ (∀ x : k, up k K (algebraMap k _ x) = algebraMap K _ (algebraMap k K x)) ∧
   (∀ x y, up k K (x * y) = up k K x * up k K y) ∧ ∀ P : Set (RamanujanSelberg.Pl k), up k K (idem P) = idem (above K P)
 
-def HeadPadicUp : Prop := ∀ (k K : Type) [Field k] [NumberField k] [Field K] [NumberField K] [Algebra k K]
-  (p : ℕ) [Fact p.Prime] (ι : ℂ →+* ℂ_[p]) (σ : K →+* ℂ) (x : ArtinGalois.Z.FiniteAdeles₈ k),
-  padicEmb ι σ (up k K x) = padicEmb ι (σ.comp (algebraMap k K)) x
-
 def HeadLin : Prop := ∀ (k K n : Type) [Field k] [NumberField k] [Field K] [NumberField K] [Algebra k K] [Fintype n]
   [DecidableEq n] (N : ℕ) (b : Module.Basis n k (SquareMatrix₂ N K)),
   (∀ (c : ArtinGalois.Z.FiniteAdeles₈ k) x, lin b (c • x) = up k K c • lin b x) ∧

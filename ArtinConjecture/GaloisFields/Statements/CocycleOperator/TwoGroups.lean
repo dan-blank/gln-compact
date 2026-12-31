@@ -8,8 +8,6 @@ variable {Γ Γ' V V' R M M' : Type} [Group Γ] [Group Γ'] [MulAction Γ V] [Mu
   [AddCommGroup M] [Module R M] [AddCommGroup M'] [Module R M']
 def homogeneousCoboundary {G A : Type} [AddCommGroup A] {n : ℕ} (F : (Fin (n + 1) → G) → A) : (Fin (n + 2) → G) → A :=
   fun g => ∑ k : Fin (n + 2), ((-1 : ℤ) ^ k.val) • F (g ∘ k.succAbove)
-def IsHom {G A : Type} [Group G] [AddCommGroup A] [Module R A] (ρ : Representation R G A) {n : ℕ}
-    (F : (Fin (n + 1) → G) → A) : Prop := ∀ γ g, F (fun a => γ * g a) = ρ γ (F g)
 def paths (i j : ℕ) : Finset (Fin (i + j + 1) → Fin (i + 1) × Fin (j + 1)) :=
   Finset.univ.filter fun P => (P 0).1.val = 0 ∧ (P 0).2.val = 0 ∧ ∀ k : Fin (i + j),
     (P k.castSucc).1 ≤ (P k.succ).1 ∧ (P k.castSucc).2 ≤ (P k.succ).2 ∧
@@ -43,17 +41,4 @@ def Dat.Z (i : ℕ) (F : (Fin (i + 1) → Γ') → M') (g : Fin (i + 1) → Γ) 
     D.β (List.ofFn fun k => (g (P k).1 • D.vb, σ ⟨i + (P k).2.val, by have := (P k).2.isLt; omega⟩))
       (F fun a => D.r (σ ⟨a.val, by have := a.isLt; omega⟩))
   else 0
-def OpChain : Prop := ∃ e : ℕ → ℕ → ℤˣ, ∀ (Γ Γ' V V' R M M' : Type) [Group Γ] [Group Γ'] [MulAction Γ V] [MulAction Γ' V'] [CommRing R]
-  [AddCommGroup M] [Module R M] [AddCommGroup M'] [Module R M'] (D : Dat Γ Γ' V V' R M M'),
-  (∀ i (F : (Fin (i + 1) → Γ') → M'), IsHom D.ρ' F → IsHom D.ρ (D.Z i F)) ∧
-  ∀ i (F : (Fin (i + 1) → Γ') → M'), IsHom D.ρ' F →
-    homogeneousCoboundary (fun g => (e D.d i : ℤ) • D.Z i F g) = fun g => (e D.d (i + 1) : ℤ) • D.Z (i + 1) (homogeneousCoboundary F) g
-def slant {A : Type} [AddCommGroup A] {a b : ℕ} (β : List (V × V') → A) (τ : Fin (a + 1) → V) (θ : Fin (b + 1) → V') : A :=
-  ∑ P ∈ paths a b, sgn P • β (List.ofFn fun k => (τ (P k).1, θ (P k).2))
-def SlantCob : Prop := ∃ ε : ℕ → ℕ → ℤˣ, ∀ (V V' A : Type) [AddCommGroup A] (β : List (V × V') → A) (a b : ℕ),
-  (∀ s : List (V × V'), s.length = a + b + 3 → ArtinSoluble.Z.K.cob β s = 0) →
-  ∀ (τ : Fin (a + 2) → V) (θ : Fin (b + 2) → V'),
-    ∑ k : Fin (a + 2), ((-1 : ℤ) ^ k.val) • slant (a := a) (b := b + 1) β (τ ∘ k.succAbove) θ =
-      (ε a b : ℤ) • ∑ l : Fin (b + 2), ((-1 : ℤ) ^ l.val) • slant (a := a + 1) (b := b) β τ (θ ∘ l.succAbove)
-def OpChainJ : Prop := SlantCob → OpChain
 end ArtinGalois.RelativeCocycleSlantOperator

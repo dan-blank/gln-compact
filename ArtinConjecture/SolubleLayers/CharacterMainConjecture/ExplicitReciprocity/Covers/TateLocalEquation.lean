@@ -59,10 +59,6 @@ theorem frac_scale {c : ι → ℂ_[p]} {d : ℂ_[p]} (h : D.FractionHypotheses 
   · convert Submodule.zero_mem _
     ext x; simp [e]
 
-theorem frac_cross {d : ℂ_[p]} (h : D.FractionHypotheses f v Ψ u w) (h' : D.FractionHypotheses f v Ψ u' w')
-    (e : ∀ x, u' x * w x = d * u x * w' x) : D.frac f v Ψ u' w' = d • D.frac f v Ψ u w := by
-  simpa using frac_scale (c := 1) (d := d) (u' := u') (w' := w') h (by simpa) (by simpa)
-
 end disc
 
 variable {K : Type} [NormedField K] [NormedAlgebra ℚ_[p] K] [FiniteDimensional ℚ_[p] K]
@@ -197,52 +193,6 @@ theorem act_frac (h : G.FractionHypotheses I v Ψ k) (ha : a ≠ 0) :
     rw [← zpow_natCast, ← zpow_natCast, ← zpow_add₀ ((map_ne_zero τ).2 ha)]; congr 1; omega
   simp only [Function.comp, Finset.prod_apply, Pi.pow_apply, G.q_smul, mul_pow, Finset.prod_mul_distrib, this]
   ring
-
-theorem frac_eq (h : G.FractionHypotheses I v Ψ k) {u w : G.X → ℂ_[p]} (m n : Emb p K → ℕ) (d : ℂ_[p])
-    (h' : G.D.FractionHypotheses (fun i => G.q (I i) ^ (k' (I i)).toNat) (fun a : K => a • v) Ψ u w) (hk : ∀ i, k' (I i) = k (I i))
-    (hm : ∀ i, m (I i) = 0) (e : ∀ τ ∉ Finset.univ.image I, n τ = k τ + m τ)
-    (hu : ∀ x, u x = ∏ τ, G.q τ x ^ m τ) (hw : ∀ x, d * w x = ∏ τ ∈ (Finset.univ.image I)ᶜ, G.q τ x ^ n τ) :
-    G.D.frac (fun i => G.q (I i) ^ (k' (I i)).toNat) (fun a : K => a • v) Ψ u w = d • G.frac I v Ψ k := by
-  simp only [hk] at h' ⊢
-  refine frac_cross (toDisc h) h' fun x => ?_
-  have key (m : Emb p K → ℕ) (hm : ∀ i, m (I i) = 0) : ∏ τ, G.q τ x ^ m τ = ∏ τ ∈ (Finset.univ.image I)ᶜ, G.q τ x ^ m τ :=
-    (Finset.prod_subset (Finset.subset_univ _) (by simp [hm])).symm
-  simp only [Finset.prod_apply, Pi.pow_apply]
-  rw [mul_right_comm, hw, hu, key m hm, key _ fun i => by have := h.pos i; omega]
-  simp only [← Finset.prod_mul_distrib, ← pow_add]
-  exact Finset.prod_congr rfl fun τ hτ => congrArg _ (by have := e τ (Finset.mem_compl.1 hτ); omega)
-
-theorem mul_frac (h : G.FractionHypotheses I v Ψ k) {τ : Emb p K} (hτ : τ ∉ Set.range I) :
-    G.D.mul (G.q τ) (G.frac I v Ψ k) = G.frac I v Ψ (k - Pi.single τ 1) := by
-  have ne (i) : I i ≠ τ := fun e => hτ ⟨i, e⟩
-  have h' : G.FractionHypotheses I v Ψ (k - Pi.single τ 1) := ⟨h.base, h.schwartz, by simpa [ne] using h.pos,
-    h.origin.imp_right fun h σ hσ => by have := h σ hσ; simp only [Pi.sub_apply, Pi.single_apply]; split_ifs <;> omega⟩
-  have h0 := toDisc h
-  have hq := mem_hol (G.q_mem τ)
-  refine (h0.mul_frac hq).trans ((frac_eq h' (fun σ => (if σ = τ then 1 else 0) + (-k σ).toNat) (fun σ => (k σ).toNat) 1
-    { h0 with num := mul_mem hq h0.num } (by simp [ne]) (fun i => ?_) (fun σ _ => ?_) (fun x => ?_) (by simp)).trans (one_smul _ _))
-  · have := h.pos i; simp only [if_neg (ne i)]; omega
-  · simp only [Pi.sub_apply, Pi.single_apply]; split_ifs <;> omega
-  · simp only [pow_add, Finset.prod_mul_distrib]; simp
-
-theorem tendsto_frac (h : G.FractionHypotheses I v Ψ k) (h1 : ∀ a, Ψ a ≠ 0 → ‖a‖ = 1) :
-    Tendsto (fun n : ℕ => (∏ τ ∈ (Finset.univ.image I)ᶜ, G.q τ v) ^ n.factorial •
-      G.frac I v Ψ fun τ => if τ ∈ Finset.univ.image I then k τ else k τ + n.factorial) atTop (𝓝 (G.frac I v Ψ k)) := by
-  set C := ∏ τ ∈ (Finset.univ.image I)ᶜ, G.q τ v with hC
-  have C0 : C ≠ 0 := Finset.prod_ne_zero_iff.2 fun τ hτ => h.base.ne τ (by simpa using hτ)
-  let g := C⁻¹ • ∏ τ ∈ (Finset.univ.image I)ᶜ, G.q τ
-  have hg : g ∈ G.D.hol := smul_hol _ (prod_mem fun τ _ => mem_hol (G.q_mem τ))
-  have g1 (a : K) (ha : Ψ a ≠ 0) : ‖g (a • v)‖ = 1 := by
-    simp [g, G.q_smul, Finset.prod_mul_distrib, ← hC, LF.norm_emb, h1 a ha, C0]
-  have h0 := toDisc h
-  refine (h0.tendsto_frac hg g1).congr fun n => ?_
-  refine frac_eq ⟨h.base, h.schwartz, by simpa using h.pos, .inl (by simpa using h1 0)⟩ (fun σ => (-k σ).toNat)
-    (fun σ => (k σ).toNat + n.factorial) _ ⟨h0.zeros, h0.smooth, h0.compact, h0.num, mul_mem h0.den (pow_mem hg _), fun a ha =>
-      mul_ne_zero (h0.ne a ha) (pow_ne_zero _ (norm_ne_zero_iff.1 (ne_zero_of_eq_one (g1 a ha))))⟩
-    (by simp) (fun i => by have := h.pos i; omega) (fun τ hτ => by rw [if_neg hτ]; omega) (by simp) fun x => ?_
-  simp only [g, Pi.mul_apply, Pi.pow_apply, Pi.smul_apply, smul_eq_mul, Finset.prod_apply, pow_add,
-    Finset.prod_mul_distrib, Finset.prod_pow]
-  rw [mul_left_comm, ← mul_pow, mul_inv_cancel_left₀ C0]
 
 variable {χ : K →*₀ ℂ_[p]}
 

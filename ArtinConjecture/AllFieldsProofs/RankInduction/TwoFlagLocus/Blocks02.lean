@@ -39,8 +39,6 @@ theorem full_mul (y y' : Mat (k + k + 1) R) : full v (y * y') = if up v.1 then f
   · exact (submatrix_mul_equiv _ _ _ _ _).symm
   · rw [transpose_mul]; exact (submatrix_mul_equiv _ _ _ _ _).symm
 theorem full_add (y y' : Mat (k + k + 1) R) : full v (y + y') = full v y + full v y' := by ext; simp only [full_apply, Matrix.add_apply]; split_ifs <;> rfl
-theorem full_one : full v (1 : Mat (k + k + 1) R) = 1 := by
-  ext a b; simp only [full_apply, Matrix.one_apply, EmbeddingLike.apply_eq_iff_eq, eq_comm (a := b)]; split_ifs <;> rfl
 theorem full_map (f : R → R') (y : Mat (k + k + 1) R) : full v (y.map f) = (full v y).map f := by
   ext; simp only [full_apply, Matrix.map_apply]; split_ifs <;> rfl
 theorem entry (i j : Fin (k + k + 1 + 1)) : ∃ a b, (∀ (R : Type) [CommRing R] (y : Mat (k + k + 1) R), y i j = full v y a b) ∧

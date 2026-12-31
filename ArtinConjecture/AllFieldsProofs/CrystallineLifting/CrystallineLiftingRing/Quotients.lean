@@ -64,8 +64,6 @@ theorem q_max (hJ : J ≠ ⊤) : haveI := quotient_isCNL R J hJ;
   haveI := quotient_isCNL R J hJ
   exact (IsLocalRing.map_maximalIdeal_of_surjective _ Ideal.Quotient.mk_surjective).symm
 
-theorem algebraMap_integer_mem_maximalIdeal (a : IntegerSubring₂ E) (ha : ‖(a : PadicAlgCl p)‖ < 1) :
-    algebraMap (LocalLiftingRing.OE E) R.R (integersRingEquiv₂ E a) ∈ IsLocalRing.maximalIdeal R.R := R.lam _ ha
 end
 
 end ArtinAllFieldsProofs.CrystallineLiftingRing

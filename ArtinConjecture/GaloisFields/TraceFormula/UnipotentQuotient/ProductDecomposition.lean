@@ -23,6 +23,4 @@ theorem unipotentHaarCovolumeOne_of (h1 : UnipotentHaarProduct) (h2 : UnipotentF
   obtain ⟨ν, hP⟩ := h1 k g N e he
   obtain ⟨D, hD⟩ := h2 k g N e ν he hP
   exact ⟨ν, D, hP.1, hP.2.1, hD, h3 k g N e ν D he hP hD, hP.2.2⟩
-theorem orbitSum_of_haarProduct_of_volumeOne (ha : UnipotentFundamentalDomainIntegral) (he : UnipotentMeasurableCoordinates) (h1 : UnipotentHaarProduct) (h2 : UnipotentFundamentalDomainExists) (h3 : UnipotentQuotientVolumeOne) : ArtinGalois.AutomorphicHeckeAnalysis.L9.StandardDatumOrbitSumOfInputs :=
-  orbitSum_of_haarCovolumeOne ha he (unipotentHaarCovolumeOne_of h1 h2 h3)
 end ArtinGaloisProofs.OrbitalDecomposition

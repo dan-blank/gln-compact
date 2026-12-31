@@ -47,14 +47,8 @@ theorem frac_perm (h : G.FractionHypotheses I v Ψ k) (s : Equiv.Perm ι) : G.fr
   · rw [e']
     exact ⟨fun i => h0.zeros.mem (s i), fun i => h0.zeros.zero (s i), h0.zeros.inj, h0.zeros.cont, h0.zeros.proper,
       fun ρ hρ U hU t => h0.zeros.near ρ hρ U hU (s.surjective.forall.2 t)⟩
-theorem frac_base (h : G.FractionHypotheses I v Ψ k) (ha : a ≠ 0) : G.frac I (a • v) (fun x => Ψ (a * x)) k = G.frac I v Ψ k := CoverLemmas.frac_base ha
 theorem act_frac (h : G.FractionHypotheses I v Ψ k) (ha : a ≠ 0) :
     G.act a (G.frac I v Ψ k) = (algChar k a)⁻¹ • G.frac I v (fun x => Ψ (a * x)) k := CoverLemmas.act_frac h ha
-theorem mul_frac (h : G.FractionHypotheses I v Ψ k) {τ : Emb p K} (hτ : τ ∉ Set.range I) :
-    G.D.mul (G.q τ) (G.frac I v Ψ k) = G.frac I v Ψ (k - Pi.single τ 1) := CoverLemmas.mul_frac h hτ
-theorem tendsto_frac (h : G.FractionHypotheses I v Ψ k) (h1 : ∀ a, Ψ a ≠ 0 → ‖a‖ = 1) :
-    Tendsto (fun n : ℕ => (∏ τ ∈ (Finset.univ.image I)ᶜ, G.q τ v) ^ n ! •
-      G.frac I v Ψ fun τ => if τ ∈ Finset.univ.image I then k τ else k τ + n !) atTop (𝓝 (G.frac I v Ψ k)) := CoverLemmas.tendsto_frac h h1
 end FractionHypotheses
 
 variable {χ : K →*₀ ℂ_[p]}

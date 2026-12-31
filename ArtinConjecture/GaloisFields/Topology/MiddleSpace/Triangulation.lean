@@ -96,14 +96,4 @@ structure IsZTri (C : Type) [Group C] {Cl : Type} [MulAction C Cl] (Xc : Equivar
     Xc.dim σ = Xc.dim τ + 1 → Xc.face τ σ → q.v ∈ (dat σ).E → q.v ∉ (dat τ).E → ColAt B N q (dat τ).hi col →
     or σ * Xc.inc σ τ = ε * (if col = good₂ q.v then 1 else -1)
 
-def ZTriExists : Prop :=
-  ∀ (K : Type) [Field K] [NumberField K] (p : ℕ) (B : Base K p) (N : ℕ) (𝒰 : Subgroup (LocalGeneralLinearProduct₂ B N)) (Cg : Subgroup Kˣ)
-    (k : B.S → ℕ) (Q₀ : Finset (PlaceOfField K)) (good₂ : PlaceOfField K → ℕ), p.Prime → p ≠ 2 → IsLevel B N 𝒰 → (Cg : Set Kˣ).Finite → (∀ g ∈ Cg, (g : K) * B.X.c (g : K) = 1) → Odd (Nat.card Cg) →
-    IsDivisibleByPSqAndPrimesOfS (B := B) k → (∀ w ∈ Q₀, Stable B w) → (∀ w, good₂ w < 2) →
-    ∃ (Cl : Type) (_ : MulAction Cg Cl) (Xc : EquivariantCellComplex Cg Cl) (real : Cl → Set (Z 𝒰 Cg k)) (dat : Cl → Cell B N)
-      (chart : ∀ σ, (Fin (Xc.dim σ + 1) → ℝ) → Z 𝒰 Cg k) (or : Cl → ℤ),
-      IsZTri (B := B) (N := N) Cg Xc (fun g => Matrix.GeneralLinearGroup.mkOfDetNeZero
-        (diagonal (Function.update 1 (Fin.last N) ((g : Kˣ) : K))) (by simp [det_diagonal, Fin.prod_univ_castSucc]))
-        Cg 𝒰 k Q₀ good₂ real dat chart or
-
 end ArtinGalois.MiddleSpaceTriangulation

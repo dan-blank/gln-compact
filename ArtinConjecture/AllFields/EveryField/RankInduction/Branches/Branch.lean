@@ -105,9 +105,6 @@ theorem jetOn {x a b} (e : algebraMap R B r = algebraMap R B w ^ m * x) (h : ρ 
   simp only [pow_one, ← β.ker, ← β.eq_zero, map_sub, map_mul, β.comm, ← h] at this ⊢
   linear_combination ρ b * this
 
-theorem defAt_jet (hr : r ∈ I m) : DefAt (JetOn w I f Y m r) 𝔭 :=
-  have ⟨x, e⟩ := (β.mem _ _).1 hr; have ⟨a, b, hb, h⟩ := β.germ.surj (π x); ⟨a, b, hb, β.jetOn e h⟩
-
 variable (g : IsRibbon (f w) G Y) (fl : FlatAt (f w) G 𝔭) (m0 : 0 < m) (l : I m ≤ (G m).comap f)
 include g fl m0 l
 
@@ -188,10 +185,6 @@ theorem exists_err {x} (e : algebraMap R B r = algebraMap R B w * x) : ∃ a, �
   · obtain ⟨δ, e⟩ := extend θ ψ (fun a h => k a ((z a).1 h)) fun x => have ⟨a, u, hu, e⟩ := su x; ⟨u, a, un u hu, e⟩
     exact ⟨δ.comp F, by simpa [e] using congrArg δ hs, by simp [c, e], fun x a u h => by simpa [e] using map_dvd δ (d x a u h)⟩
 
-theorem defAt_err (hr : r ∈ I 1) : DefAt (Err w I f G m r) 𝔭 := by
-  rw [β.mem, pow_one] at hr
-  obtain ⟨a, b, hb, h, -⟩ := β.exists_err g fl m0 l hr.choose_spec
-  exact ⟨a, b, hb, h⟩
 end IsBranch
 
 variable {T κ : Type} [CommRing T] [Algebra R T] [CommRing κ] {f₃ : T →+* U} {P : ℕ → Ideal T} {ε : L →+* κ} {φ : B ⊗[R] T →+* κ}

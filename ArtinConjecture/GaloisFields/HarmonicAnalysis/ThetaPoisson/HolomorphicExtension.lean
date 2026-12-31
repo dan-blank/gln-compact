@@ -25,14 +25,6 @@ lemma Phi_real (d : J →₀ ℕ) (H : J → J → ℂ) (r : ℝ) (p w : J → �
   unfold ArtinSoluble.Z.K.herm
   rw [e1, ← e2]
 
-lemma Phi_shift (d : J →₀ ℕ) (H : J → J → ℂ) (r : ℝ) (p w : J → ℂ) (z : ℂ) (s : ℝ) :
-    Phi d H r p w (z + s) = Phi d H r (p + s • w) w z := by
-  have e1 : star p + (z + s) • star w = star (p + s • w) + z • star w := by
-    rw [star_add, star_smul, star_trivial s, ← Complex.coe_smul, add_smul]; abel
-  have e2 : p + (z + s) • w = (p + s • w) + z • w := by
-    rw [← Complex.coe_smul, add_smul]; abel
-  rw [Phi, Phi, e1, e2]
-
 lemma Phi_scale (d : J →₀ ℕ) (H : J → J → ℂ) (r : ℝ) (hr : 0 < r) (p w : J → ℂ) (z : ℂ) :
     Phi d H r p w z = ((Real.sqrt r : ℂ) ^ (∑ j ∈ d.support, d j))⁻¹ *
       Phi d H 1 (Real.sqrt r • p) w ((Real.sqrt r : ℂ) * z) := by

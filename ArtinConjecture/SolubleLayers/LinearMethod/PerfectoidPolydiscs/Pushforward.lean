@@ -10,11 +10,6 @@ variable {F : Model 𝔈 K} {Λ : Legs F} (𝔅 : FarguesFontaineRing Λ) {N : �
 variable {ε : Fin N → Kˣ →ₜ* ℂ_[p]ˣ} {ϑ : Kˣ →ₜ* ℂ_[p]ˣ}
 variable [NeZero N] {U : Set (Pt p (Hol (LegDisc Λ (LegIndex F N))))} {T : Set (Pt p (Hol (MatrixDisc F N)))} {β : AlexanderSpanierDeRhamCochain p (Hol (LegDisc Λ (LegIndex F N)))}
 
-variable (Λ) in
-theorem exists_legSheet (hε : ∀ k, IsLocallyConstant (ε k)) (hϑ : IsLocallyConstant ϑ) (σ u o) :
-    ∀ᶠ t in 𝓝[>] 0, ∃ U V, IsEigenclassSheet U V ε ϑ (AlexanderSpanierDeRhamCochain.beta Λ ε ϑ σ u o t) :=
-  (SheetPushforward.isLegSheet Λ hε hϑ σ u o).mono fun _ h => ⟨_, _, h⟩
-
 section
 variable {𝔅} {e e' : AlexanderSpanierDeRhamCochain p (Hol (MatrixLegDisc Λ N))} {h h' : AlexanderSpanierDeRhamCochain p (Hol (MatrixDisc F N))} (hU : IsEigenclassSheet U V ε ϑ β)
 include hU

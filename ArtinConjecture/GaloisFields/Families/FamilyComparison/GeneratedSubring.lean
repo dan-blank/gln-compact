@@ -6,16 +6,6 @@ noncomputable section
 namespace ArtinGaloisProofs.F12_three
 open ArtinGalois.Fam ArtinGalois.Fam.F12_three
 
-theorem root_of_kap {R X T : Type} [CommRing R] [CommRing X] [CommRing T] [IsDomain T] (sx : R →+* X) (t : X)
-    (𝒬 : Finset (Ideal X)) (m : Ideal X → R[X]) (hQall : ∀ Q : Ideal X, Q.IsPrime → Q.comap sx = ⊥ → Q ∈ 𝒬)
-    (hm : ∀ Q ∈ 𝒬, (m Q).eval₂ sx t ∈ Q) (κ : X →+* T) (hinj : Function.Injective (κ.comp sx)) :
-    RingHom.ker κ ∈ 𝒬 ∧ κ ((∏ Q ∈ 𝒬, m Q).eval₂ sx t) = 0 := by
-  have hQ : RingHom.ker κ ∈ 𝒬 := by
-    refine hQall _ (RingHom.ker_isPrime κ) ?_
-    rw [RingHom.comap_ker]
-    exact (RingHom.injective_iff_ker_eq_bot _).mp hinj
-  exact ⟨hQ, RingHom.mem_ker.mp (prod_mem sx t 𝒬 m _ hQ (hm _ hQ))⟩
-
 theorem ker_comp_inj {X T K : Type} [CommRing X] [CommRing T] [CommRing K] (κ : X →+* T) (ι : T →+* K)
     (hι : Function.Injective ι) : RingHom.ker (ι.comp κ) = RingHom.ker κ := by
   ext a

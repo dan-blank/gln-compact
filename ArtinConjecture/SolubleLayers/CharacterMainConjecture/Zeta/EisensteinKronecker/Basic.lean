@@ -39,9 +39,6 @@ theorem CechFormalProperties.coe_mem {S : List (ChartCandidate (n × X.Φ)) → 
   exact ⟨fun s => if f s ∈ (if s.length = r then S s else ⊥) then f s else 0,
     fun s _ => ite_mem.2 ⟨id, fun _ => AddSubgroup.zero_mem _⟩, Germ.coe_eq.2 (h.mono fun _ k => if_pos k)⟩
 
-theorem IsChart.isUnit {U : ChartCandidate (n × X.Φ)} (h : IsChart X N U) : IsUnit (U.2 : Fn (n × X.Φ)) := by
-  exact isUnit_iff_exists_inv.2 ⟨↑(U.2⁻¹), Germ.coe_eq.2 ((CechFormalProperties.ok_of_isChart h).ne.mono fun _ k => mul_inv_cancel₀ k)⟩
-
 theorem mem_sec {s} (hs : ∀ U ∈ s, IsChart X N U) {F} : F ∈ sec X N y s ↔
     ∃ (m : ℕ) (θ : _), IsTheta X N y (m • (s.map Prod.fst).sum) θ ∧ F = ↑(θ / den s ^ m) := by
   refine ⟨fun h => ?_, fun h => AddSubgroup.subset_closure h⟩
@@ -130,16 +127,6 @@ theorem glob_le : glob X N y r ≤ loc X N y r := by
   split_ifs at h ⊢
   exacts [CechFormalProperties.sec_le_stalk hs h, h]
 
-theorem CechFormalProperties.cechDifferential_mem_cochains {S : List (ChartCandidate (n × X.Φ)) → AddSubgroup (Fn (n × X.Φ))} (hc : c ∈ cochains X N S r)
-    (hS : ∀ s t, (∀ U ∈ s, IsChart X N U) → t ⊆ s → S t ≤ S s) : dC c ∈ cochains X N S (r + 1) := by
-  obtain ⟨f, h, rfl⟩ := hc
-  rw [Germ.coe_coeAddHom, cechDifferential_coe]
-  refine CechFormalProperties.coe_mem _ (CechFormalProperties.far_chart.mono fun s hs => cob_mem fun t le e => ?_)
-  replace h := (AddSubgroup.mem_pi _).1 h t trivial
-  simp only [← e, add_left_inj]
-  split_ifs at h ⊢
-  exacts [hS s t hs le h, h]
-
 theorem CechFormalProperties.act_mem {S S' : List (ChartCandidate (n × X.Φ)) → AddSubgroup (Fn (n × X.Φ))} (hg : IsAut X g) (hc : c ∈ cochains X N S r)
     (hS : ∀ s, S s ≤ (S' (s.map (ChartCandidate.pull (X.gl g)))).comap (CechFormalProperties.pullHom (X.gl g))) : act g c ∈ cochains X N S' r := by
   obtain ⟨f, h, rfl⟩ := hc
@@ -151,12 +138,6 @@ theorem CechFormalProperties.act_mem {S S' : List (ChartCandidate (n × X.Φ)) �
   · have := hS _ h
     rwa [CechFormalProperties.index_pull_inv_pull] at this
   · rw [AddSubgroup.mem_bot.1 h]; exact map_zero (CechFormalProperties.pullHom (X.gl g))
-
-theorem cechDifferential_mem_glob (hc : c ∈ glob X N y r) : dC c ∈ glob X N y (r + 1) := by
-  exact CechFormalProperties.cechDifferential_mem_cochains hc fun _ _ => CechFormalProperties.sec_mono
-
-theorem cechDifferential_mem_loc (hc : c ∈ loc X N y r) : dC c ∈ loc X N y (r + 1) := by
-  exact CechFormalProperties.cechDifferential_mem_cochains hc fun _ _ => CechFormalProperties.stalk_mono
 
 theorem act_glob (hg : IsAut X g) (e : Dvd X N (y ᵥ* g.val - y')) (hc : c ∈ glob X N y r) : act g c ∈ glob X N y' r := by
   exact CechFormalProperties.act_mem hg hc (CechFormalProperties.sec_pull hg e)

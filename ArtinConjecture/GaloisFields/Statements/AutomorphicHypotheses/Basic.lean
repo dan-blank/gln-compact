@@ -62,14 +62,4 @@ def StrongMultiplicityOneHypothesis : Prop := ∀ (K : Fld) [NumberField K] (n :
     ∀ V a, ArtinGalois.Aut.HasFiniteLocalParameter r w φ V → (SatAt w φ a ↔ V.Unr ∧ ∀ Φ, LocalCorrespondence.LF.deg Φ = -1 → (V.ρ Φ).charpoly.roots = a)) ∧
   (∀ (w : InfinitePlace K) (hw : w.IsComplex), ∃! P, ArtinGalois.Aut.HasComplexLocalParameter w hw φ P) ∧
   ∃ ψ ∈ ArtinGalois.Aut.SatakeSpan φ, IsAlmostSphericalCuspForm ψ ∧ ∀ w a, SatAt w φ a → RamanujanSelberg.Sat w ψ a
-def InHecke : Prop := ∀ (B : Base) (K : Fld) [NumberField K] [IsTotallyComplex K],
-  (∀ (ψ : Rep B.p 1) (k : (Qb →+* Ql B.p) → ℤ), DworkFamily.St.IsRep K ψ →
-    (∀ P, ArtinGalois.Data.Over B.p P → ∀ j, DworkFamily.St.Ind j P → DworkFamily.St.IsDeRhamLocalRep (DworkFamily.St.localGaloisSubgroup j K P) (DworkFamily.St.pullbackToLocalGalois j ψ) ∧ ∀ γ : DworkFamily.St.Γ B.p,
-      DworkFamily.St.HasHodgeTateWeightMultiset (DworkFamily.St.localGaloisSubgroup j K P) (DworkFamily.St.pullbackToLocalGalois j ψ) γ {-(k ((γ : Ql B.p →+* Ql B.p).comp j))}) →
-    (∀ (σ : Qb →+* Ql B.p) c, RegularReciprocity.St.IsComplexConjugationElement c → (∀ z, B.iC (σ (c z)) = star (B.iC (σ z))) → k σ + k (σ.comp (c : Qb →+* Qb)) = 0) →
-    ∃ (χ : RamanujanSelberg.G K 1 → ℂ) (h : RamanujanSelberg.IsCuspForm χ), ArtinGalois.Aut.Belongs B.iC ⟨1, one_pos, χ, h⟩ ψ ∧
-      ∀ σ : Qb →+* Ql B.p, HasEmbeddingParameter ((B.iC.toRingHom.comp σ).comp (algebraMap K Qb)) χ {(2 * k σ, 0)}) ∧
-  ∀ (n : ℕ) (φ : RamanujanSelberg.G K n → ℂ), 0 < n → IsAlmostSphericalCuspForm φ →
-    (∀ e, ∃ a : Multiset ℤ, HasEmbeddingParameter e φ (a.map fun x => (2 * x, 0))) → ∃ ρ, IsCentralCharacterAvatar B φ ρ ∧
-      ∀ w a P f, (B.p : 𝓞 K) ∉ w.asIdeal → SatAt w φ a → Lies P w → IsFrob K P f → B.iC ((ρ f⁻¹).val 0 0) = a.prod
 end ArtinGalois.Fam

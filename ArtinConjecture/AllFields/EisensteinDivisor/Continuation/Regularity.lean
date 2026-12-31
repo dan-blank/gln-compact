@@ -106,24 +106,6 @@ theorem InAt.exists_eq [IsNoetherianRing B] [IsLocalRing B] [IsAdicComplete (max
   exact ⟨b, (I.sub_mem_iff_left (hr 0)).1 (hb 0).1, sub_eq_zero.1 (sep.le (Ideal.mem_iInf.2 fun n => by
     simpa using sub_mem (Ideal.mem_comap.1 (hb n).2) (e n)))⟩
 
-theorem exists_pow_mul_of_regAt (b : B)
-    (h : ∀ 𝔤 : Ideal B, 𝔤.IsPrime → 𝔪.comap φ ≤ 𝔤 → b ∉ 𝔤 → RegAt φ 𝔪 𝔤 x) (n : ℕ) :
-    ∃ (k : ℕ) (r : B), φ b ^ k * x - φ r ∈ 𝔪 ^ n := by
-  let J : Ideal B :=
-    { carrier := {s | ∃ r, φ s * x - φ r ∈ 𝔪 ^ n}
-      zero_mem' := ⟨0, by simp⟩
-      add_mem' := fun ⟨r, e⟩ ⟨r', e'⟩ => ⟨r + r', by
-        convert add_mem e e' using 1; simp only [map_add]; ring⟩
-      smul_mem' := fun c _ ⟨r, e⟩ => ⟨c * r, by
-        convert Ideal.mul_mem_left _ (φ c) e using 1; simp only [smul_eq_mul, map_mul]; ring⟩ }
-  obtain ⟨k, r, e⟩ : b ∈ J.radical := by
-    rw [Ideal.radical_eq_sInf]
-    refine Ideal.mem_sInf.2 fun 𝔤 ⟨le, hg⟩ => by_contra fun hb => ?_
-    obtain ⟨s, hs, e⟩ := h 𝔤 hg (fun a ha => hg.mem_of_pow_mem n (le ⟨0, by
-      simpa using Ideal.mul_mem_right x _ (Ideal.pow_mem_pow (Ideal.mem_comap.1 ha) n)⟩)) hb n
-    exact hs (le e)
-  exact ⟨k, r, by simpa using e⟩
-
 variable [Fintype ι]
 
 theorem IsCoord.comp {κ : Type} [Fintype κ] {τ : ι → X} (h : IsCoord τ) {f : κ → ι}
@@ -216,36 +198,5 @@ theorem regAt_of_height_le_one [IsNoetherianRing B] {τ : ι → B} (frame : IsF
     obtain ⟨r, rfl⟩ := Ideal.mem_span_singleton.1 hr
     exact ⟨t, ht, r, primary frame (y := φ a) (fun m => ha (comap.le m)) (by
       convert e using 1; rw [map_mul]; ring)⟩
-
-theorem RegAt.descend {τ : ι → B} (frame : IsFrame (φ ∘ τ))
-    (rat : RegAt φ (ideal (φ ∘ τ)) ((ideal (φ ∘ τ)).comap φ) x)
-    {φ' : A →+* C} (f : B →+* A) (flat : f.Flat) (g : X →+* C) (comm : ∀ b, g (φ b) = φ' (f b))
-    (frame' : IsFrame (φ' ∘ f ∘ τ)) (comap : (ideal (φ' ∘ f ∘ τ)).comap φ' = ideal (f ∘ τ))
-    {z : Ideal A} [z.IsPrime] (h : RegAt φ' (ideal (φ' ∘ f ∘ τ)) z (g x)) :
-    RegAt φ (ideal (φ ∘ τ)) (z.comap f) x := by
-  intro n
-  obtain ⟨s, hs, r, e⟩ := rat n
-  obtain ⟨s', hs', r', e'⟩ := h n
-  have eg := map_mem_pow g e
-  rw [show g ∘ φ ∘ τ = φ' ∘ f ∘ τ from funext fun _ => comm _] at eg
-  have m : s' * f r - f s * r' ∈ (ideal τ ^ n).map f := by
-    rw [Ideal.map_pow, map_ideal]
-    refine mem_pow_of_map frame' comap ?_
-    convert sub_mem (Ideal.mul_mem_left _ (φ' (f s)) e') (Ideal.mul_mem_left _ (φ' s') eg) using 1
-    simp only [map_sub, map_mul, comm]; ring
-  by_contra no
-  let _ := f.toAlgebra
-  have : Module.Flat B A := flat
-  refine hs' (Ideal.map_comap_le (f := f) (ArtinSoluble.FlatColon.mem (I := Ideal.span {s} ⊔ ideal τ ^ n) (a := r)
-    (fun t ht => by_contra fun nt => ?_) ?_))
-  · obtain ⟨a, k, hk, E⟩ := Ideal.mem_span_singleton_sup.1 ht
-    refine no ⟨t, nt, a, primary frame (y := φ s) hs ?_⟩
-    convert add_mem (Ideal.mul_mem_left _ (φ t) e) (map_mem_pow φ hk) using 1
-    replace E := congrArg φ E
-    simp only [map_add, map_mul] at E
-    linear_combination -E
-  · rw [mul_comm]
-    exact (Submodule.sub_mem_iff_left _ (Ideal.mul_mem_right r' _ (Ideal.mem_map_of_mem f
-      (Ideal.mem_sup_left (Ideal.mem_span_singleton_self s))))).1 (Ideal.map_mono le_sup_right m)
 
 end ArtinAllFields.EisensteinContinuation₃

@@ -5,7 +5,7 @@ open scoped ComplexConjugate Matrix
 noncomputable section
 namespace ArtinGaloisProofs.LocalFactorExponentialIdentity
 open ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities ArtinGalois.AsaiFamilyMasses ArtinGalois.SliceCentralCharacter ArtinGalois.EllipticWhittakerLocal DworkFamily.St ArtinGalois.FieldTowers ArtinGalois.AW ArtinGalois.PW ArtinGalois.AW.Places ArtinGalois.BaseChangeLemmaOfInputs ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par
-open ArtinGalois.AutomorphicHeckeAnalysis.L8 ArtinGalois.AutomorphicHeckeAnalysis.LocalMeanUniqueness ArtinGalois.AutomorphicHeckeAnalysis.LocalIdentityAndLimit ArtinGalois.AutomorphicHeckeAnalysis.LocalIdentityInputs ArtinGalois.AutomorphicHeckeAnalysis.FamilyMeanLocalValue
+open ArtinGalois.AutomorphicHeckeAnalysis.L8 ArtinGalois.AutomorphicHeckeAnalysis.LocalMeanUniqueness ArtinGalois.AutomorphicHeckeAnalysis.LocalIdentityAndLimit ArtinGalois.AutomorphicHeckeAnalysis.FamilyMeanLocalValue
 
 section w
 variable {k : Fld} [NumberField k] [IsCMField k] {k' L K : Fld} [NumberField K] [NumberField L] {hS : Setting k k' L K}
@@ -15,9 +15,6 @@ theorem q_gt (w : RamanujanSelberg.Pl k) : 1 < RamanujanSelberg.q w := by
   unfold RamanujanSelberg.q; exact_mod_cast NumberField.HeightOneSpectrum.one_lt_absNorm w
 theorem q_conjOf₂ (w : RamanujanSelberg.Pl k) : RamanujanSelberg.q (conjOf w) = RamanujanSelberg.q w := by
   unfold RamanujanSelberg.q; rw [ArtinGaloisProofs.g1true.absNorm_conjOf]
-
-theorem placeOf_primePower (v : (places k).V) (m : ℕ+) : wOf (pF v m) = v.1 := rfl
-theorem wOf_pT (v : (places k).V) (hs : (places k).split v) (m : ℕ+) : wOf (pT v hs m) = conjOf v.1 := rfl
 
 theorem side_term' (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (Tw : Tower2 k) (n : ℕ) (gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants) {m : ℕ}
     (π : Fin m → (base T).Form) (t : Fin m → ℝ) (u : ℂ) (p : (base T).P) (hp : pl p ∉ (W0 T Tw n gc).S) (tr : ℂ)

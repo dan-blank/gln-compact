@@ -42,39 +42,6 @@ def sliceK {G : Glob F k} (Q : QS G) (n r : ℕ) (Φ : Matrix (Fin n) (Fin n) Q.
       (Q.uT b₁ * a₁.val) ∂Measure.pi fun _ => Q.D.dx ∂Measure.pi fun _ => Q.D.dx
 end loc
 
-def SplitWhittakerKernelAverage : Prop := ArtinGalois.BaseChangeLemmaOfInputs.ForAllNumberFieldExtensions fun F k _ _ _ _ _ => ∀ (G : Glob F k) (Q : QS G) (m r' : ℕ) (M : ℝ)
-  (σ₁ σ₂ : LocalCorrespondence.Irr Q.x (r' + 1)) (ω₁ ω₂ : Q.x.Kˣ →* ℂˣ),
-  σ₁.Generic → σ₂.Generic → HasExponentsBelowHalf σ₁ → HasExponentsBelowHalf σ₂ → σ₁.IsCentralCharacter ω₁ → σ₂.IsCentralCharacter ω₂ →
-  ∀ V : Set (Matrix (Fin (r' + 1)) (Fin (r' + 1)) Q.x.K), V ∈ 𝓝 1 → IsCompact V → (∀ p ∈ V, ∀ q ∈ V, p * q ∈ V) →
-  ∀ (ω ω' : Q.x.Kˣ →* ℂˣ) (Φ Φ' : Matrix (Fin (m + 1)) (Fin (m + 1)) Q.x.K → ℂ), Q.Test ω Φ → Q.Test ω' Φ' →
-    IsMirabolicInvariantSplit Q m r' V Φ → IsMirabolicInvariantSplit Q m r' V Φ' →
-  ∀ K2 : Q.x.G (r' + 1) → Q.x.G (r' + 1) → ℂ, (∀ c₂, (fun c₁ => K2 c₁ c₂) ∈ σ₁.Wh Q.D.ψ⁻¹) →
-    (∀ c₁, (fun c₂ => K2 c₁ c₂) ∈ σ₂.Wh Q.D.ψ) →
-    (∃ U₁ U₂ : Subgroup (Q.x.G (r' + 1)), IsOpen (U₁ : Set (Q.x.G (r' + 1))) ∧ IsOpen (U₂ : Set (Q.x.G (r' + 1))) ∧
-      ∀ c₁ c₂, ∀ p₁ ∈ U₁, ∀ p₂ ∈ U₂, K2 (c₁ * p₁) (c₂ * p₂) = K2 c₁ c₂) →
-    (∃ J : Finset ℤ, ∀ t ∉ J, sliceK Q (m + 1) (r' + 1) Φ t K2 M = 0 ∧ sliceK Q (m + 1) (r' + 1) Φ' t K2 M = 0) →
-    ∃ (κ : ℂ) (N : ℕ) (cf : Fin N → ℂ) (W₁ W₂ : Fin N → Q.x.G (r' + 1) → ℂ) (Li Li' : Fin N → ℂ),
-      (∀ i, W₁ i ∈ σ₁.Wh Q.D.ψ⁻¹ ∧ W₂ i ∈ σ₂.Wh Q.D.ψ ∧ SpecialD Q.D V (W₁ i) ∧ SpecialD Q.D V (W₂ i) ∧
-        HasSum (fun t : ℤ => Q.slice (m + 1) (r' + 1) Φ t (W₁ i) (W₂ i) M) (Li i) ∧
-        HasSum (fun t : ℤ => Q.slice (m + 1) (r' + 1) Φ' t (W₁ i) (W₂ i) M) (Li' i)) ∧
-      HasSum (fun t : ℤ => sliceK Q (m + 1) (r' + 1) Φ t K2 M) (κ * ∑ i, cf i * Li i) ∧
-      HasSum (fun t : ℤ => sliceK Q (m + 1) (r' + 1) Φ' t K2 M) (κ * ∑ i, cf i * Li' i)
-
-def InertWhittakerKernelAverage : Prop := ArtinGalois.BaseChangeLemmaOfInputs.ForAllNumberFieldExtensions fun F k _ _ _ _ _ => ∀ (G : Glob F k) (Q : QL G) (m r' : ℕ) (M : ℝ)
-  (σ' : LocalCorrespondence.Irr Q.x (r' + 1)) (ωP : Q.x.Kˣ →* ℂˣ), σ'.Generic → HasExponentsBelowHalf σ' → σ'.IsCentralCharacter ωP →
-  ∀ V : Set (Matrix (Fin (r' + 1)) (Fin (r' + 1)) Q.x.K), V ∈ 𝓝 1 → IsCompact V → (∀ p ∈ V, ∀ q ∈ V, p * q ∈ V) →
-  ∀ (ω ω' : Q.x.Kˣ →* ℂˣ) (Φ Φ' : Matrix (Fin (m + 1)) (Fin (m + 1)) Q.x.K → ℂ), Q.Test ω Φ → Q.Test ω' Φ' →
-    IsMirabolicInvariantInert Q m r' V Φ → IsMirabolicInvariantInert Q m r' V Φ' →
-  ∀ W : Q.x.G (r' + 1) → ℂ, W ∈ σ'.Wh Q.Dx.ψ⁻¹ →
-    (∃ U₁ : Subgroup (Q.x.G (r' + 1)), IsOpen (U₁ : Set (Q.x.G (r' + 1))) ∧ ∀ c, ∀ p ∈ U₁, W (c * p) = W c) →
-    (∃ J : Finset ℤ, ∀ t ∉ J, Q.slice (m + 1) (r' + 1) Φ t W M = 0 ∧ Q.slice (m + 1) (r' + 1) Φ' t W M = 0) →
-    ∃ (κ : ℂ) (N : ℕ) (cf : Fin N → ℂ) (W' : Fin N → Q.x.G (r' + 1) → ℂ) (Li Li' : Fin N → ℂ),
-      (∀ i, W' i ∈ σ'.Wh Q.Dx.ψ⁻¹ ∧ SpecialD Q.Dx V (W' i) ∧
-        HasSum (fun t : ℤ => Q.slice (m + 1) (r' + 1) Φ t (W' i) M) (Li i) ∧
-        HasSum (fun t : ℤ => Q.slice (m + 1) (r' + 1) Φ' t (W' i) M) (Li' i)) ∧
-      HasSum (fun t : ℤ => Q.slice (m + 1) (r' + 1) Φ t W M) (κ * ∑ i, cf i * Li i) ∧
-      HasSum (fun t : ℤ => Q.slice (m + 1) (r' + 1) Φ' t W M) (κ * ∑ i, cf i * Li' i)
-
 def LanglandsDatumLocalComponents : Prop := (∃ (a : LocalCorrespondence.ArtinMapFamily) (ε : LocalCorrespondence.EpsilonFactorFunction) (rr : LocalCorrespondence.Rec), LocalCorrespondence.IsLocalLanglandsData a ε rr) ∧
   ∀ (k : Fld) [NumberField k] [IsCMField k] (g : GlobalChoices k) (v : (places k).V) (r' : ℕ) (St : RamanujanSelberg.RealIsobaricSum k)
     (Sg : Finset (RamanujanSelberg.Pl k)) (x : ArtinGalois.Pair.Dat k), IsDatumOfIsobaricSum Sg (r' + 1) St x →
@@ -87,22 +54,6 @@ def LanglandsDatumLocalComponents : Prop := (∃ (a : LocalCorrespondence.ArtinM
     (∀ h : ¬ (places k).split v, ∃ (lam : ℂ) (σ' : LocalCorrespondence.Irr (g.Qi v h).x (r' + 1)) (ωP : (g.Qi v h).x.Kˣ →* ℂˣ),
       (g.Qi v h).Lam ε lam ∧ lam ≠ 0 ∧ IsobaricHasFiniteParameter rr (g.Qi v h).w St (rr (g.Qi v h).x (r' + 1) σ') ∧
       σ'.Generic ∧ HasExponentsBelowHalf σ' ∧ σ'.IsCentralCharacter ωP)
-
-def TestFunctionCommonLevel : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (g : GlobalChoices k) (n r' : ℕ) (v : (places k).V) (D D' : FiniteLocalData g n),
-  2 * (r' + 1) < 2 * n + 1 → D.IsAdmissibleLocalData₂ → D'.IsAdmissibleLocalData₂ → ArtinGalois.AutomorphicHeckeAnalysis.BoundedLocalFactor.Bdd v D → ArtinGalois.AutomorphicHeckeAnalysis.BoundedLocalFactor.Bdd v D' →
-  (∀ h : (places k).split v, ∃ (V : Set (Matrix (Fin (r' + 1)) (Fin (r' + 1)) (g.Qs v h).x.K))
-    (ω ω' : (g.Qs v h).x.Kˣ →* ℂˣ) (E : SplitWhittakerFamily (g.Qs v h) (2 * n) (D.Φs v h)) (E' : SplitWhittakerFamily (g.Qs v h) (2 * n) (D'.Φs v h)),
-    V ∈ 𝓝 1 ∧ IsCompact V ∧ (∀ p ∈ V, ∀ q ∈ V, p * q ∈ V) ∧
-    IsMirabolicInvariantSplit (g.Qs v h) (2 * n) r' V (D.Φs v h) ∧ IsMirabolicInvariantSplit (g.Qs v h) (2 * n) r' V (D'.Φs v h) ∧
-    (g.Qs v h).Test ω (D.Φs v h) ∧ IsUniformSplitFamily E ∧ SplitLevelCompatible (g.Qs v h) (2 * n) r' V (D.Φs v h) E ∧ IsUnitaryCharacter₂ ω ∧
-    (g.Qs v h).Test ω' (D'.Φs v h) ∧ IsUniformSplitFamily E' ∧ SplitLevelCompatible (g.Qs v h) (2 * n) r' V (D'.Φs v h) E' ∧ IsUnitaryCharacter₂ ω') ∧
-  (∀ h : ¬ (places k).split v, ∃ (V : Set (Matrix (Fin (r' + 1)) (Fin (r' + 1)) (g.Qi v h).x.K))
-    (ω ω' : (g.Qi v h).x.Kˣ →* ℂˣ) (E : ArtinGalois.EllipticWhittakerLocal.Fam (g.Qi v h) (2 * n) (D.Φi v h))
-    (E' : ArtinGalois.EllipticWhittakerLocal.Fam (g.Qi v h) (2 * n) (D'.Φi v h)),
-    V ∈ 𝓝 1 ∧ IsCompact V ∧ (∀ p ∈ V, ∀ q ∈ V, p * q ∈ V) ∧
-    IsMirabolicInvariantInert (g.Qi v h) (2 * n) r' V (D.Φi v h) ∧ IsMirabolicInvariantInert (g.Qi v h) (2 * n) r' V (D'.Φi v h) ∧
-    (g.Qi v h).Test ω (D.Φi v h) ∧ IsUniformInertFamily E ∧ InertLevelCompatible (g.Qi v h) (2 * n) r' V (D.Φi v h) E ∧ IsUnitaryCharacter₂ ω ∧
-    (g.Qi v h).Test ω' (D'.Φi v h) ∧ IsUniformInertFamily E' ∧ InertLevelCompatible (g.Qi v h) (2 * n) r' V (D'.Φi v h) E' ∧ IsUnitaryCharacter₂ ω')
 
 def WhittakerConjTransport : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (w w' : RamanujanSelberg.Pl k) (r : ℕ) (σb : LocalCorrespondence.Irr (LocalCorrespondence.lf w') r)
   (σ₂ : LocalCorrespondence.Irr (LocalCorrespondence.lf w) r), IsConjugateTransport₂ σb σ₂ → ∀ e : (LocalCorrespondence.lf w').K ≃+* (LocalCorrespondence.lf w).K, Continuous e →

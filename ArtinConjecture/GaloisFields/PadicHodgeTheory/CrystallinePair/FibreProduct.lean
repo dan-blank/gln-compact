@@ -63,9 +63,6 @@ theorem mem_congruentPairs {x : A × A} : x ∈ congruentPairs₂ (E := E) η �
 def congruentPairsFst : congruentPairs₂ (E := E) η →ₐ[E] A := (AlgHom.fst E A A).comp (congruentPairs₂ η).val
 def congruentPairsSnd : congruentPairs₂ (E := E) η →ₐ[E] A := (AlgHom.snd E A A).comp (congruentPairs₂ η).val
 
-theorem congruentPairsFst_apply (x : congruentPairs₂ (E := E) η) : congruentPairsFst η x = x.1.1 := rfl
-theorem congruentPairsSnd_apply (x : congruentPairs₂ (E := E) η) : congruentPairsSnd η x = x.1.2 := rfl
-
 theorem pair_inj (x y : congruentPairs₂ (E := E) η) (h₁ : congruentPairsFst η x = congruentPairsFst η y) (h₂ : congruentPairsSnd η x = congruentPairsSnd η y) : x = y :=
   Subtype.ext (Prod.ext h₁ h₂)
 

@@ -59,7 +59,6 @@ theorem normalizedHeightGL_act (hH : HtAll) {N : ℕ} (γ : GLq E N) (x : PosDef
   simp only [normalizedHeightGL]
   rw [archimedeanHeight_act hH, hF, hD.2, Real.mul_rpow hD.1.le (finiteDetNorm_pos_of_heights hH g).le]
   linear_combination (archimedeanHeight x.1 v * finiteLatticeHeight g v * detF g ^ (N : ℝ)⁻¹) * fac_det hH γ
-theorem stdRep_apply {N : ℕ} (γ : GLq E N) (v : Fin N → E) : IntegralDuality.stdRep E (Fin N) γ v = γ.val *ᵥ v := rfl
 theorem smul_line {N : ℕ} (γ : GLq E N) (ℓ : IntegralDuality.RepresentationLines (IntegralDuality.stdRep E (Fin N))) (v : Fin N → E) (hv : v ≠ 0)
     (hl : Projectivization.mk E v hv = ℓ) (hv' : γ.val *ᵥ v ≠ 0) : γ • ℓ = Projectivization.mk E (γ.val *ᵥ v) hv' := by
   subst hl

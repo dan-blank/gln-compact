@@ -48,12 +48,6 @@ structure Projector (W : Bundle u P G) (B N : Subgroup G) (Q : Finset P) (T : Su
   natural : ∀ {M M' : Type} [AddCommGroup M] [Module R M] [AddCommGroup M'] [Module R M']
     (hM : Lives u m T M) (hM' : Lives u m T M') (φ : M →ₗ[R] M') v, e hM' (push φ v) = push φ (e hM v)
 
-def Projector.lin (π : W.Projector B N Q T m) (S : Type) [Semiring S] [Module S M] [SMulCommClass S R M]
-    (hM : Lives u m T M) : Module.End S (P ⊕ P → G → M) where
-  toFun := π.e hM
-  map_add' := map_add _
-  map_smul' s v := π.natural hM hM (DistribSMul.toLinearMap R M s) v
-
 theorem IsProj.op_eq [Fintype (G ⧸ N)] {t E} (hE : W.IsProj B N Q m t E) (hM : ∀ x : M, u ^ m • x = 0)
     (hv : W.Mem N Q v) : op (fun a : (Q.disjSum Q) × G ⧸ N => E (delta R a)) v = t • v := by
   induction hv with
@@ -122,19 +116,5 @@ theorem SplitOn.mem_of_isFn (h : W.SplitOn B N Q T) (hM : Lives u m T M) [N'.Nor
   rw [hE.op_eq hM.kill hv] at H
   convert H.push (hM.div ht)
   funext i g; simp
-
-theorem Mem.induction_algebra (A : Type) [CommRing A] [Algebra R A] [Module A M] [IsScalarTower R A M]
-    (hu : algebraMap R A (u ^ m) = 0) {C : (P ⊕ P → G → M) → Prop} (h : W.Mem N Q v) (h0 : C 0)
-    (ha : ∀ a b, C a → C b → C (a + b)) (hW : W.SplitOn B N Q T) (hT : ∀ t ∈ T, IsUnit (algebraMap R A t))
-    (ht : ∀ (w : P ⊕ P → G → A) (x : M), W.Mem N Q w → C (Bundle.tens w x)) : C v := by
-  have := hW.finiteIndex
-  obtain ⟨π⟩ := hW.projector m
-  have hM : Lives u m T M := .of_algebra A hu hT
-  have hA : Lives u m T A := .of_algebra A hu hT
-  rw [← π.fix hM h]
-  refine h.isFn.induction A (C := fun v => C (π.e hM v)) (by rwa [map_zero])
-    (fun a b h1 h2 => by rw [map_add]; exact ha _ _ h1 h2) fun w x _ => ?_
-  have := π.natural hA hM ((LinearMap.toSpanSingleton A M x).restrictScalars R) w
-  exact (congrArg C this).mpr (ht _ x (π.mem hA w))
 
 end ArtinSoluble.R.Bundle

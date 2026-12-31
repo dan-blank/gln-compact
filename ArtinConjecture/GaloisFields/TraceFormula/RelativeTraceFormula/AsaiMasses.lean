@@ -20,13 +20,4 @@ def FamilyMassCauchySchwarz : Prop := FamilyMassTheoremWith fun k _ _ _ _ _ _ _ 
   ∀ G : Set (Mem Tw i), c * (G.ncard * Tw.T i.1 ^ (-((Tw.N * (Tw.N - 1) : ℕ) / 4 : ℝ))) ^ 2 ≤ ∑ᶠ τ ∈ G, D.mass i τ
 def ExplicitMassTheoremOfBounds : Prop := Ana → (∀ R r, r ≤ R → P8 R r) → FamilyMassTheoremExplicit
 def FamilyMassCauchySchwarzOfBounds : Prop := Ana → (∀ r, AsaiGrowthBoundOfRank r) → FamilyMassTheoremExplicit → FamilyMassCauchySchwarz
-theorem supercuspidalTowerBound_of_familyMassCauchySchwarz (h : FamilyMassCauchySchwarz) : PrimeRankSupercuspidalTowerBound := fun k k' L K _ _ _ _ hS T hb A hA => by
-  obtain ⟨C₁, h1, C₀, h0, H⟩ := h k k' L K hS T hb A hA
-  refine ⟨C₁, h1, C₀, h0, fun C hC => ?_⟩
-  obtain ⟨N₀, H⟩ := H C hC
-  refine ⟨N₀, fun n hn => ?_⟩
-  obtain ⟨g₀, H⟩ := H n hn
-  refine ⟨g₀, fun Tw gc a b => ?_⟩
-  obtain ⟨D, x, y, -⟩ := H Tw gc a b
-  exact ⟨D, x, y⟩
 end ArtinGalois.AsaiFamilyMasses

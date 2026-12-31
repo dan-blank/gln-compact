@@ -54,10 +54,6 @@ theorem εT_apply (i l : Fin (n + 1)) :
     · have : ¬ C.edge < i.1 := by omega
       cases hf : C.first <;> simp [hi, this, diagonal_apply, Matrix.sub_apply]
   · cases hf : C.first <;> simp [h, hf, diagonal_apply, Matrix.sub_apply, one_apply]
-theorem εT_apply' (i l : Fin (n + 1)) [Decidable (MemCutInterval C i)] :
-    (εT C : Mat n R) i l = if i = l ∧ ¬ MemCutInterval C i then 1 else 0 := by
-  rw [εT_apply]; simp only [inCutBlock_iff]
-
 theorem uT_mem_hMod : uT C R ∈ hMod' C R := by
   refine ⟨fun i l hi _ => ?_, fun i l hi hl => ?_, fun j _ => rfl⟩
   · rw [inCutBlock_iff] at hi; simp [uT, εT_apply, hi]

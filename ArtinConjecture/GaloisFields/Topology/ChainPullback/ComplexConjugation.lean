@@ -77,8 +77,6 @@ def phi : X.H ≃ₗ[ℝ] Y.H where
   left_inv x := by funext s a b; simp [conjIndex_conjIndex Y.typ X.typ]
   right_inv x := by funext s a b; simp [conjIndex_conjIndex X.typ Y.typ]
 
-theorem phi_symm (x : Y.H) : (phi X Y).symm x = phi Y X x := rfl
-
 theorem phi_phi (x : X.H) : phi Y X (phi X Y x) = x := (phi X Y).symm_apply_apply x
 
 theorem phi_cont : Continuous (phi X Y) := (phi X Y).toLinearMap.continuous_of_finiteDimensional

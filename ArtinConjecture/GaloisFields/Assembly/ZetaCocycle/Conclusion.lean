@@ -23,10 +23,20 @@ import ArtinConjecture.GaloisFields.Analysis.ShuffleTriangulation.Main
 import ArtinConjecture.GaloisFields.AutomorphicForms.FundamentalDomain.Main
 import ArtinConjecture.GaloisFields.Analysis.SegmentHomotopy.Main
 import ArtinConjecture.GaloisFields.LFunctions.GindikinHomotopy.Main
-import ArtinConjecture.GaloisFields.LFunctions.ZetaIntegralEulerProduct.Main
-import ArtinConjecture.GaloisFields.LFunctions.EulerProductDoubleCosets.Main
-import ArtinConjecture.GaloisFields.LFunctions.UnramifiedZetaIntegral.Main
-import ArtinConjecture.GaloisFields.LFunctions.GodementJacquetLocal.RamifiedPlaces
+import ArtinConjecture.GaloisFields.Families.GaloisAction.AdelicRingHomUniqueness
+import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.LocalHeckeOperators
+import ArtinConjecture.GaloisFields.Adeles.DoubleCosets.FiniteFibres
+import Functoriality.SmallRank.Adeles.GeneralLinearGroup.RestrictedProduct
+import Reciprocity.RegularWeight.PadicGroups.LocalLanglands.WeilDeligneComparison
+import Reciprocity.RegularWeight.PadicGroups.LocalLanglands.FiniteExtensions
+import ArtinConjecture.GaloisFields.LFunctions.Rationality.PowerSeriesIdentity
+import Functoriality.SmallRank.LFunctions.EulerProducts.HeckeEigenvalueBound
+import ArtinConjecture.GaloisFields.LFunctions.GodementJacquetLocal.HaarMeasureIndex
+import ArtinConjecture.GaloisFields.LFunctions.CriticalFunctionalEquation.LocalFactorsIndependent
+import ArtinConjecture.GaloisFields.GaloisRepresentations.LocalGlobalCompatibility.EpsilonFromTrace
+import ArtinConjecture.GaloisFields.GaloisRepresentations.ParameterFamilies.ArchimedeanDuals
+import ArtinConjecture.GaloisFields.PadicGroups.ModerateGrowth.Main
+import ArtinConjecture.GaloisFields.LFunctions.LocalConvergence.Main
 namespace ArtinGalois.ZA
 open ArtinGalois.Z ArtinGalois.ConeSegmentHomotopy ArtinGalois.QuotientStokesForms
 theorem tool : DifferentialFormLemmas := ⟨stokes_simplex_holds, homInv_holds, tri_holds, dominatedParametricIntegralSmooth_holds, fundamentalDomainOfQuotient_holds s0_holds quoL_holds⟩
@@ -39,6 +49,4 @@ theorem p4C_holds : P4C := p4J_holds ArtinGalois.AutZ.archimedeanIntegralFormula
     (kernelIntegralPropertyOfEquivariance_holds kerBdS_holds fibreIntegral_smooth_holds kernelIntegralEquivariant_holds etaGr2_holds tool etaGr_holds gamInt_holds)
     (homotopyFormulaOfSegmentHomotopy_holds gIntP_holds segmentHomotopyFormula_holds segmentHomotopyEquivariant_holds segGP_holds kerBdS_holds fibreIntegral_smooth_holds kernelWedgeLeibnizPointwise_holds stokesCP_holds
       kernelIntegralEquivariant_holds tool etaGr2_holds gamInt_holds))
-theorem s4C_holds : S4C := ArtinGalois.HeckeEigenStandardLevel.s4J_holds ArtinGalois.HeckeEigenStandardLevel.stdD_holds ArtinGalois.HeckeEigenStandardLevel.doubleCosetEulerProduct_holds ArtinGalois.HeckeEigenStandardLevel.sphSer_holds
-  ArtinGalois.HeckeEigenStandardLevel.locUnr_holds ArtinGalois.HeckeEigenStandardLevel.locT_holds
 end ArtinGalois.ZA

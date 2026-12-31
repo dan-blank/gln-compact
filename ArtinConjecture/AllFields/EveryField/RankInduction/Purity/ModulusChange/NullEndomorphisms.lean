@@ -33,11 +33,6 @@ theorem null_mul_mem {f : End Y} (h : f ∈ torsionNullEndomorphisms u Y) (g : E
   ⟨fun j => (h j).imp fun _ m => Set.mem_of_eq_of_mem (Linear.comp_smul ..).symm (hp_map g m).1,
     fun j => (h j).imp fun _ m => Set.mem_of_eq_of_mem (Linear.smul_comp ..).symm (hp_map g m).2⟩
 
-theorem sub_mem_nul_of_homotopy {f g : End Y} (h : Homotopy f g) : f - g ∈ torsionNullEndomorphisms u Y := fun j => ⟨0, h.hom _ _, h.hom _ _, by
-  show _ = _ • (f.f j - g.f j)
-  rw [h.comm j, dNext_eq _ (show (ComplexShape.up ℤ).Rel j (j + 1) from rfl), prevD_eq _ (show (ComplexShape.up ℤ).Rel (j - 1) j from sub_add_cancel _ _)]
-  module⟩
-
 theorem exists_mat (h : Sh.Betti u Y r) (j) : ∃ ψ : (Y.X j ⟶ Y.X j) →ₗ[A] Module.End A (Fin (r j) → A), ∀ f : Y ⟶ Y, ψ (f.f j) ∈ (hp Y j).map ψ → ∃ c : ℕ, u ^ c • f.f j ∈ hp Y j := by
   obtain ⟨k, v, un, a, b, s, t, m⟩ := h j
   rw [show RingHom.ker (RingHom.id A) = ⊥ from rfl, Submodule.bot_smul, Submodule.mem_bot, sub_eq_zero, sub_sub] at m

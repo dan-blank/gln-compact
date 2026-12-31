@@ -16,10 +16,6 @@ def piMap {R : Type} [CommRing R] {r : ℕ} {K L : Fin r → CochainComplex (Mod
     rw [← LinearMap.comp_apply, ← ModuleCat.hom_comp, ← LinearMap.comp_apply, ← ModuleCat.hom_comp,
       (h i).comm]
 
-theorem piMap_apply {R : Type} [CommRing R] {r : ℕ} {K L : Fin r → CochainComplex (ModuleCat R) ℕ}
-    (h : ∀ i, K i ⟶ L i) (q : ℕ) (y : (PiCochainComplex K).X q) (i : Fin r) :
-    ((piMap h).f q).hom y i = ((h i).f q).hom (y i) := rfl
-
 def piIso {R : Type} [CommRing R] {r : ℕ} {K L : Fin r → CochainComplex (ModuleCat R) ℕ} (h : ∀ i, K i ≅ L i) :
     PiCochainComplex K ≅ PiCochainComplex L where
   hom := piMap fun i => (h i).hom
@@ -40,15 +36,5 @@ def cochIso {R M N Γ : Type} [CommRing R] [Group Γ] [AddCommGroup M] [Module R
     groupCohomology.inhomogeneousCochains (Rep.of ρ) ≅ groupCohomology.inhomogeneousCochains (Rep.of τ) :=
   (groupCohomology.cochainsFunctor R Γ).mapIso
     (Rep.mkIso (Representation.Equiv.mk e (fun γ => LinearMap.ext fun x => he γ x)))
-
-theorem cochIso_hom {R M N Γ : Type} [CommRing R] [Group Γ] [AddCommGroup M] [Module R M] [AddCommGroup N]
-    [Module R N] (ρ : Representation R Γ M) (τ : Representation R Γ N) (e : M ≃ₗ[R] N)
-    (he : ∀ γ x, e (ρ γ x) = τ γ (e x)) (q : ℕ) (x : (Fin q → Γ) → M) (σ : Fin q → Γ) :
-    (((cochIso ρ τ e he).hom.f q).hom x σ : N) = e (x σ) := rfl
-
-theorem cochIso_inv {R M N Γ : Type} [CommRing R] [Group Γ] [AddCommGroup M] [Module R M] [AddCommGroup N]
-    [Module R N] (ρ : Representation R Γ M) (τ : Representation R Γ N) (e : M ≃ₗ[R] N)
-    (he : ∀ γ x, e (ρ γ x) = τ γ (e x)) (q : ℕ) (x : (Fin q → Γ) → N) (σ : Fin q → Γ) :
-    (((cochIso ρ τ e he).inv.f q).hom x σ : M) = e.symm (x σ) := rfl
 
 end ArtinGaloisProofs.NaturalModelProductMap

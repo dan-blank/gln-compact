@@ -62,14 +62,6 @@ def UnipotentMeasureDecomposition₂ : Prop := ∀ (k : Fld) [NumberField k] [Is
       ((((g.Z r).μU.restrict (g.Z r).DU).prod ((g.Z r).μU.restrict (g.Z r).DU)).prod (fundamentalBoxMeasure g N r D))
       (Measure.map (fun u : AdelicUpperUnipotent k N => (u : RamanujanSelberg.G k N)) ((g.Z N).μU.restrict E))
 
-def StabiliserUnfolding : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (g : GlobalChoices k) (N r : ℕ), 1 ≤ r → 2 * r < N →
-  (∀ x, g.c (g.c x) = x) → ∀ D : Set (RamanujanSelberg.Ad k), IsAddFundamentalDomain (kA k) D g.μ →
-  ∀ φ : RamanujanSelberg.G k N → ℂ, (∀ h, StA g N r h → ∀ y, φ (h * y) = φ y) →
-    (∀ q : UnipotentSliceQuotient k N r, AEStronglyMeasurable (fun c => φ (gQ q.out.1 * yfull N r c)) (fundamentalBoxMeasure g N r D)) →
-    Integrable (fun c => ∑' q : UnipotentSliceQuotient k N r, ‖φ (gQ q.out.1 * yfull N r c)‖) (fundamentalBoxMeasure g N r D) →
-    Integrable (fun b => φ (ubA g N r b)) (bM g N r) ∧
-      ∫ c, ∑' q : UnipotentSliceQuotient k N r, φ (gQ q.out.1 * yfull N r c) ∂(fundamentalBoxMeasure g N r D) = ∫ b, φ (ubA g N r b) ∂(bM g N r)
-
 def ConjPreservesSectionMeasure : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (g : GlobalChoices k) (N r : ℕ), 1 ≤ r → 2 * r < N →
   ∀ x₁ x₃ : AdelicUpperUnipotent k r, ∃ T : ((QL.InertMiddleCoordinates N r → AntiInvariantAdeles g.c) × (QL.OffBlockIndex N r → RamanujanSelberg.Ad k)) → ((QL.InertMiddleCoordinates N r → AntiInvariantAdeles g.c) × (QL.OffBlockIndex N r → RamanujanSelberg.Ad k)),
     MeasurePreserving T (bM g N r) (bM g N r) ∧ Function.Bijective T ∧

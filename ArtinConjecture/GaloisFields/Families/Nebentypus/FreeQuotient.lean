@@ -76,11 +76,6 @@ def groupAlgebraQuotientHom : MonoidAlgebra (PrimePowerLevelAlgebra D c j) (Diam
 
 def Φq : LevelWeightDiamondAlgebra D c n →+* Tq D c n j := (groupAlgebraQuotientHom D c n j).comp (fF D c n j)
 
-theorem alg_eq (x : WeightIwasawaAlgebra D c) :
-    algebraMap (WeightIwasawaAlgebra D c) (LevelWeightDiamondAlgebra D c n) x = (MonoidAlgebra.single 1 x : MonoidAlgebra (WeightIwasawaAlgebra D c) (DiamondGroupModPow D n)) := rfl
-
-theorem of_eq (d : DiamondGroupModPow D n) : LevelWeightDiamondAlgebra.of D c d = (MonoidAlgebra.single d 1 : MonoidAlgebra (WeightIwasawaAlgebra D c) (DiamondGroupModPow D n)) := rfl
-
 theorem fF_single_eq_single_proj (d : DiamondGroupModPow D n) (x : WeightIwasawaAlgebra D c) :
     fF D c n j (MonoidAlgebra.single d x : MonoidAlgebra (WeightIwasawaAlgebra D c) (DiamondGroupModPow D n)) =
       MonoidAlgebra.single d (ArtinSoluble.Iwasawa.proj (A := c.O) (PrimePowerImageOpenSubgroup D j) x) :=

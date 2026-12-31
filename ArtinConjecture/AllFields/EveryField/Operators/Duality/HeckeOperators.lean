@@ -10,14 +10,6 @@ open Sh (Oper indSub)
 open Sh.ExactFreeChains
 variable {p N : ℕ} [Fact p.Prime] {K R R' W W' : Type} [Field K] [NumberField K] [CommRing R] [CommRing R'] [AddCommGroup W] {X : Side p K} {S T : Set (Pl K)}
 
-theorem fn_indSub {H : Type} [Group H] (𝔅 : Set (GA K N × H × R)) (V) : fn rfl (indSub 𝔅 V) = indSub {b | (dl rfl b.1, b.2) ∈ 𝔅} V := by
-  suffices ∀ 𝔅 : Set (GA K N × H × R), fn rfl (indSub 𝔅 V) ≤ indSub {b | (dl rfl b.1, b.2) ∈ 𝔅} V from
-    fn_eq _ (this _) (by simpa using this {b | (dl rfl b.1, b.2) ∈ 𝔅})
-  rintro 𝔅 f ⟨a, c, C, k, e⟩
-  refine ⟨fun b m g => by simpa using a _ m (dl rfl g), (((continuous_groupDual rfl).tendsto' 1 1 (map_one _)).eventually c).mono fun _ k g => by simpa using k (dl rfl g),
-    _, k.image (continuous_groupDual rfl), fun g n => ?_⟩
-  simpa using e (dl rfl g) fun b m k => n (dl rfl b.1, b.2) (by simpa using m) ⟨_, k, by simp⟩
-
 abbrev cf (C : X.Coef N R S) : X.Coef N R S := ⟨C.W, fn rfl C.π, supp N X S C.A, isSupp_supp⟩
 theorem dualSystem_eq_system_dualCoef (C : X.Coef N R S) : sys rfl (sy C) = sy (cf C) := sys_sys (supp_supp _ C.supp)
 
@@ -95,9 +87,6 @@ def dual : Oper N R X S →ₐ[R] Oper N R X S where
 variable (Z : Oper N R X S)
 theorem ch_dual_eq_dualTransport : Z.dual.ch = tp Z.ch := ch_of_tp_eq_tp_ch Z
 
-theorem ch_dual_eq_dual_sy (C : X.Coef N R S) (F : ∀ Ψ : OrdinaryCoefficientSystem N K R C.W, Module.End R Ψ.Ch) (e : Z.ch (cf C) = F _) : Z.dual.ch C = Op.DualOperator.dual F (sy C) := by
-  ext x; rw [ch_dual_eq_dualTransport, dualTransport_apply, e, Op.DualOperator.dual, dualSystem_eq_system_dualCoef]; rfl
-
 theorem D_dual (C : X.Coef N R S) {π A a} (e : sys rfl (sy C) = sy (⟨C.W, π, A, a⟩ : X.Coef N R S)) (x) :
     D rfl (sy C) _ (Z.dual.ch C x) = Z.ch ⟨C.W, π, A, a⟩ (D rfl (sy C) _ x) := by
   have l : locOp S (fun f : GA K N → C.W => f 1) = id := by ext; simp [locOp]
@@ -126,9 +115,6 @@ theorem Over.dual {Z : Oper N R X S} {φ : R →+* R'} {Z' : Oper N R' X T} (h :
   intro C C' w k x
   obtain ⟨a, b⟩ := change_dual (dualSystem_eq_system_dualCoef C) (dualSystem_eq_system_dualCoef C') k
   rw [ch_dual_eq_dualTransport, ch_dual_eq_dualTransport, dualTransport_apply, dualTransport_apply, b, h (cf C) (cf C') w a, (change_dual (sys_symm (dualSystem_eq_system_dualCoef C)) (sys_symm (dualSystem_eq_system_dualCoef C')) a).2]
-
-theorem push_dual (φ : R →+* R') (le : T ⊆ S) : Z.dual.push φ T = (Z.push φ T).dual :=
-  push_eq φ le _ ((over_iff_chainMap_over ..).1 (Over.dual ((over_iff_chainMap_over ..).2 (Z.ov_ch_push_ch φ le))))
 
 theorem dual_hecke (lev : IsLev p S) (v) {i} (le : i ≤ N) :
     (Oper.hecke X S v i : Oper N R X S).dual * Oper.hecke X S v N = (Ideal.absNorm v.asIdeal : R) ^ (i * (N - 1)) • Oper.hecke X S v (N - i) := by

@@ -92,11 +92,6 @@ def basicMap {K R R' : Type} [Field K] [NumberField K] [CommRing R] [CommRing R'
   map_smul' r h := Subtype.ext (funext fun g => by ext; simp)
 
 omit [Fact p.Prime] in
-theorem basicMap_apply {K R R' : Type} [Field K] [NumberField K] [CommRing R] [CommRing R'] {N M' : ℕ} {B : Blk N M' K} (𝔫 : NeatLevel p B)
-    (S : Set (Pl K)) (ψ : R →+* R') (h : 𝔫.basic R S (Unit →₀ R)) (g : GroupTimesTorus N M' K) :
-    (basicMap 𝔫 S ψ h).1 g = Finsupp.mapRange ψ ψ.map_zero (h.1 g) := rfl
-
-omit [Fact p.Prime] in
 theorem basicMap_eqv {K R R' : Type} [Field K] [NumberField K] [CommRing R] [CommRing R'] {N M' : ℕ} {B : Blk N M' K} (𝔫 : NeatLevel p B)
     (S : Set (Pl K)) (ψ : R →+* R') (x : GroupTimesTorus N M' K) (h : 𝔫.basic R S (Unit →₀ R)) :
     basicMap 𝔫 S ψ ((𝔫.basic R S (Unit →₀ R)).ρ x h) = (𝔫.basic R' S (Unit →₀ R')).ρ x (basicMap 𝔫 S ψ h) := rfl

@@ -48,15 +48,6 @@ theorem term_eq (md : Mod 𝔬.X S) (χ : Chars S.LevelClassGroup ℂ_[p]) {a : 
       (fun _ h => (congrArg ξ (rc_unram 𝔫 md.2 h)).trans ξ.map_one) hn)
   exact this
 
-theorem term_mem (md : Mod 𝔬.X S) {χ : Chars S.LevelClassGroup ℂ_[p]} (alg : ∀ g, ∃ c, B.ι c = (χ g).1) (a : (Af 𝔫.fld)ˣ) (l : (𝔫.fld)ˣ) :
-    term 𝔬 (test (fun g => (χ g).1) a) l.1 ∈ B.ι.fieldRange := by
-  let _ := 𝔬.alg
-  have rt (r : ℚ) : (Witt p).subtype (ee 𝔬 r) ∈ B.ι.fieldRange := B.range_ι.ge <| ArtinSoluble.Z.PadicHeckeCharacter.exists_coe <| .of_pow r.den_pos <| by
-    rw [← map_pow, ← AddChar.map_nsmul_eq_pow, (𝔬.𝔰.ker_e _).2 (by simp [𝔬.𝔰.prime.ne_one]), map_one]; exact isIntegral_one
-  rw [(eq_inv_mul_iff_mul_eq₀ (NeZero.ne _)).2 (term_eq 𝔬 md χ rfl)]
-  exact mul_mem (inv_mem (pow_mem (natCast_mem _ _) _)) (mul_mem (ite_mem.2 ⟨fun _ => alg _, fun _ => zero_mem _⟩)
-    (ite_mem.2 ⟨fun _ => sum_mem fun _ _ => mul_mem (alg _) (rt _), fun _ => zero_mem _⟩))
-
 theorem isPartialLValueAtZero_sum (md : Mod 𝔬.X S) {χ : Chars S.LevelClassGroup ℂ_[p]} (alg : ∀ g, ∃ c, B.ι c = (χ g).1) {c : 𝔫.fld → ℂ_[p]} (hc : ∀ z, c z = (χ (rc 𝔫 S (atJ (jj 𝔬) z))).1)
     (ne : (dat 𝔬).num (Witt p).subtype c ≠ 0) {I : Type} [Fintype I] {a : I → (Af 𝔫.fld)ˣ} {s : I → ℂ_[p]} (reps : IsReps a)
     (ser : ∀ i, IsSer 𝔬 (test (fun g => (χ g).1) (a i)) (s i)) : IsPartialLValueAtZero B χ ((dat 𝔬).den c / (dat 𝔬).num (Witt p).subtype c * ∑ i, s i) := by

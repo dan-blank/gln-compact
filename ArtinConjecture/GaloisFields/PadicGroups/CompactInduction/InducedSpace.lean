@@ -36,8 +36,6 @@ def CompactInducedSubmodule (L : Lam x n) {ϖ : x.Kˣ} (h : RamanujanSelberg.Uni
     refine ⟨fun k hk g => by simp [e₁ k hk], ⟨C₁, fun g hg => s₁ g fun h0 => hg (by simp [h0])⟩, ϖ₁, m₁, h₁,
       fun X h' g hX => by simp [r₁ X h' g hX]⟩
 
-theorem mem_CI (L : Lam x n) {ϖ : x.Kˣ} (h : RamanujanSelberg.Unif x.v ϖ) {f : x.G n → L.V} : f ∈ CompactInducedSubmodule L h ↔ f ∈ cIndSet L := Iff.rfl
-
 theorem translate_mem (L : Lam x n) (f : x.G n → L.V) (hf : f ∈ cIndSet L) (g : x.G n) :
     (fun y => f (y * g)) ∈ cIndSet L := by
   obtain ⟨e₁, ⟨C, s₁⟩, ϖ₁, m₁, h₁, r₁⟩ := hf

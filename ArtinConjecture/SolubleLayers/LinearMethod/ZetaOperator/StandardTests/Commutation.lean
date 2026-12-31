@@ -31,29 +31,7 @@ variable [TopologicalSpace G] [IsTopologicalGroup G]
 theorem Reps.compact (h : Reps U c s y) (k : IsCompact (U : Set G)) : HasCompactSupport c :=
   .of_support_subset_isCompact (s.isCompact_biUnion fun i _ => k.image (continuous_const_mul (y i))) fun x n => by simpa [QuotientGroup.eq] using h.all x n
 
-theorem exists_reps (o : IsOpen (U : Set G)) (k : HasCompactSupport c) (f : G → G) (h : ∀ x, c x ≠ 0 → (f x)⁻¹ * x ∈ U) : ∃ s, Reps U c s f := by
-  have := QuotientGroup.discreteTopology o
-  simp only [← QuotientGroup.eq] at h
-  obtain ⟨s, e, i⟩ := Set.exists_image_eq_and_injOn (Function.support c) fun x => (f x : G ⧸ U)
-  have e := e.trans (Set.image_congr h)
-  lift s to Finset G using Set.Finite.of_finite_image
-    ((k.image (QuotientGroup.continuous_mk (N := U))).finite_of_discrete.subset (e.trans_subset (Set.image_mono subset_closure))) i
-  exact ⟨s, i, fun x n => e.ge ⟨x, n, rfl⟩⟩
 end
-
-theorem sum_nebentypusIndicator_left_eq_right {M R B I : Type} [Monoid M] [CommRing R] [AddCommGroup B] [Module R B] {U : Subgroup Mˣ} (ϰ : U →* Rˣ) {c : Mˣ → B} {s s' : Finset I} {y}
-    (a : Reps U c s y) (b : Reps U (c ·⁻¹) s' y) (f : M →* M) (fy : ∀ i, (y i).map f = y i) {x} (fx : f x = x)
-    (e : ∀ (u : U) z, u.1.map f = u → c (z * u) = (ϰ u)⁻¹.val • c z ∧ c (z * u)⁻¹ = (ϰ u).val • c z⁻¹) :
-    ∑ i ∈ s, ext0 (nebentypusIndicator U ϰ) ((y i)⁻¹.val * x) • c (y i) = ∑ i ∈ s', ext0 (nebentypusIndicator U ϰ) (x * (y i).val) • c (y i)⁻¹ := by
-  obtain ⟨x, rfl⟩ | n := em (IsUnit x)
-  · have fx : x.map f = x := Units.ext fx
-    have z (x : Mˣ) (n : x ∉ U) := ext0_nebentypusIndicator_eq_zero ϰ (x := x) fun ⟨u, e⟩ => n (Units.ext e ▸ u.2)
-    simp only [← Units.val_mul]
-    rw [a.single x (fun i n => by rw [z _ n, zero_smul]) fun i u k => ?_,
-      b.single x⁻¹ (fun i n => by rw [z _ fun m => n (by simpa using inv_mem m), zero_smul]) fun i u k => ?_, inv_inv]
-    · rw [← k, (e u _ (by simp [eq_inv_mul_of_mul_eq k, fx, fy])).2, show x * y i = (u⁻¹ : U) by simp [eq_inv_mul_of_mul_eq k], ext0_nebentypusIndicator_val, ϰ.map_inv, inv_inv]
-    · rw [← k, (e u _ (by simp [eq_inv_mul_of_mul_eq k, fx, fy])).1, inv_mul_cancel_left, ext0_nebentypusIndicator_val]
-  · rw [Finset.sum_eq_zero fun i _ => ?_, Finset.sum_eq_zero fun i _ => ?_] <;> rw [ext0_nebentypusIndicator_eq_zero ϰ fun ⟨u, e⟩ => n (by simpa [e, -Units.isUnit] using u.1.isUnit), zero_smul]
 
 variable {p : ℕ} [Fact p.Prime] {𝔈 : Curve p} {k : Type} [Field k] [NumberField k] {Q : Quad p k 𝔈}
   {K : IntermediateField ℚ Qb} [NumberField K] [Algebra k K] {P : Type} [Fintype P] [DecidableEq P] {𝒦 : P → PField p}
@@ -123,56 +101,6 @@ end
 
 variable (h : L.IsStd p A.S ϰ)
 include h
-
-theorem isReg_sum [Algebra (Witt p) R] (s : Finset I) (r : I → R) (y : I → FiniteAdelicGeneralLinear₂ K N) : IsReg A.cut A.S fun x => ∑ i ∈ s, r i * A.fn ϰ ((y i).val * x) := by
-  have t := fun i => (isReg h).translate (y i) 1
-  simp only [Units.val_one, mul_one] at t
-  choose C k m using fun i => (t i).compact
-  refine ⟨A.finite, A.sub, lc_sum _ fun i => (t i).smooth.comp (r i * ·), fun x => Finset.sum_congr rfl fun i _ => congrArg _ ((t i).off_p x),
-    ⟨_, s.isCompact_biUnion fun i _ => k i, fun x n => ?_⟩, fun x n => ?_, A.supp, A.q', A.notMem, fun v v0 => (IsKilledAway.sum (fun i => (fq A ϰ v0).left ?_ (r i) (y i)) s).kill⟩
-  · obtain ⟨i, a, n⟩ := Finset.exists_ne_zero_of_sum_ne_zero n
-    exact Set.mem_iUnion₂_of_mem a (m i x (right_ne_zero_of_mul n))
-  · obtain ⟨i, -, n⟩ := Finset.exists_ne_zero_of_sum_ne_zero n
-    exact (t i).unit x (right_ne_zero_of_mul n)
-  · rintro a _ ⟨y, rfl⟩; exact ⟨a *ᵥ y, (mul_vecMulVec _ _ _).symm⟩
-
-theorem comm [Algebra (Witt p) R] [Algebra (Z2 p) R] [TopologicalSpace R] [IsRing p R] (Z : Zeta F N 𝔭 X) {t : Pole p (Idx F N) → Matrix δ δ R}
-    (ht : X.IsTest L L A.cut A.S χ (A.fn ϰ) t) {c} (hc : IsCor L L c) {s s' : Finset I} {y} (a : Reps L.U c s y) (b : Reps L.U (c ·⁻¹) s' y)
-    (tm : ∀ i, part (tame p K)ᶜ (y i) = 1) {r r' : I → R} (hr : ∀ i, c (y i) = r i • 1) (hr' : ∀ i, c (y i)⁻¹ = r' i • 1)
-    (e : ∀ x, ∑ i ∈ s, (χ (part A.Sᶜ (y i)⁻¹.det) * A.fn ϰ ((y i)⁻¹.val * x)) • c (y i) = ∑ i ∈ s', (χ (part A.Sᶜ (y i).det) * A.fn ϰ (x * (y i).val)) • c (y i)⁻¹) :
-    NullHtpy L L fun η => hecke L.U c (Z.std A ϰ χ t η) - Z.std A ϰ χ t (hecke L.U c η) := by
-  have reg := isReg_sum h s (fun i => r i * χ (part A.Sᶜ (y i)⁻¹.det)) (y ·)⁻¹
-  have act (i u) : X.act (y i * u)⁻¹ 1 t = X.act u⁻¹ 1 t ∧ X.act 1 (y i * u) t = X.act 1 u t := by
-    have e : part (tame p K)ᶜ (y i * u) = part (tame p K)ᶜ u := by rw [MonoidHom.map_mul, tm, one_mul]
-    constructor <;> rw [Frame.act, Frame.act, ← X.mulMat_part]
-    · rw [MonoidHom.map_inv, e, ← MonoidHom.map_inv, X.mulMat_part]
-    · rw [e, X.mulMat_part]
-  obtain ⟨D, H⟩ := Z.op_hecke ht hc reg ht.null fun x α => by
-    have e := congrArg (· * t α) (e x)
-    simp only [hr, hr', Finset.sum_mul, Matrix.smul_mul, Matrix.one_mul] at e
-    refine ((b.finsum (fun y => (χ (part A.Sᶜ y.det) * A.fn ϰ (x * y.val)) • (c y⁻¹ * X.act 1 y t α)) _
-      (fun _ z => by simp only [z, zero_mul, smul_zero]) fun i u => ?_).trans e.symm).trans ?_
-    · have := ht.eqv 1 u (x * (y i).val) α
-      simp only [act, (cor_mul hc u _).2, hr', Subgroup.coe_one, Units.val_one, one_mul, L.σ.map_one, mul_one, MonoidHom.map_mul, Units.val_mul, mul_assoc x,
-        Matrix.smul_mul] at this ⊢
-      linear_combination (norm := module) (r' i * χ (part A.Sᶜ (y i).det)) • this
-    · rw [Finset.sum_smul]; exact Finset.sum_congr rfl fun _ _ => by rw [Pi.inv_apply]; module
-  have E := Z.hecke_op ht hc reg ht.null fun x α => by
-    rw [Finset.sum_smul]
-    refine a.finsum (fun y => (χ (part A.Sᶜ y⁻¹.det) * A.fn ϰ (y⁻¹.val * x)) • (X.act y⁻¹ 1 t α * c y)) _ (fun _ z => by simp only [z, mul_zero, smul_zero]) fun i u => ?_
-    have := ht.eqv u⁻¹ 1 ((y i)⁻¹.val * x) α
-    rw [(act i u).1, (cor_mul hc u _).1, hr, _root_.mul_inv_rev]
-    simp only [Subgroup.coe_one, Subgroup.coe_inv, Units.val_one, one_mul, L.σ.map_one, mul_one, MonoidHom.map_mul, Units.val_mul, mul_assoc _ _ x,
-      Matrix.mul_smul, Pi.inv_apply] at this ⊢
-    linear_combination (norm := module) (r i * χ (part A.Sᶜ (y i)⁻¹.det)) • this
-  refine ⟨-D, fun η m => ?_⟩
-  obtain ⟨m, e⟩ := H η m
-  refine ⟨⟨by simp [m.nil], by simp [m.left], fun u s a => by simp [m.right, neg_vecMul]⟩, ?_⟩
-  have n (f : AdelicCochain K N R δ) : ArtinSoluble.Z.K.cob (-f) = -ArtinSoluble.Z.K.cob f := funext fun t => by
-    induction t generalizing f with
-    | nil => exact neg_zero.symm
-    | cons a t ih => exact (congrArg (-f t - ·) (ih fun s => f (a :: s))).trans (neg_sub' _ _).symm
-  rw [LinearMap.neg_apply, LinearMap.neg_apply, n, ← neg_add, ← e, neg_sub, ← E]
 
 variable (hw : w ∈ tame p K \ A.S)
 include hw

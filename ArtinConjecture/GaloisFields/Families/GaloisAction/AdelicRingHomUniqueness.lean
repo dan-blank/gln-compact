@@ -35,8 +35,6 @@ lemma continuous_adeleSingle (w : HeightOneSpectrum R) : Continuous (singleTerm�
 lemma finiteAdele_mul_apply (x y : FiniteAdeleRing R K) (v : HeightOneSpectrum R) : (x * y) v = x v * y v := rfl
 lemma finiteAdele_add_apply₂ (x y : FiniteAdeleRing R K) (v : HeightOneSpectrum R) : (x + y) v = x v + y v := rfl
 lemma finiteAdele_zero_apply (v : HeightOneSpectrum R) : (0 : FiniteAdeleRing R K) v = 0 := rfl
-lemma finiteAdele_one_apply (v : HeightOneSpectrum R) : (1 : FiniteAdeleRing R K) v = 1 := rfl
-
 lemma mul_adeleSingle_one (w : HeightOneSpectrum R) (x : FiniteAdeleRing R K) : x * singleTerm₂ w 1 = singleTerm₂ w (x w) := by
   apply FiniteAdeleRing.ext
   intro v

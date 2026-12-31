@@ -19,5 +19,4 @@ def CentralAvatarBaseChange : Prop := ∀ (B : Base) (K K' : Fld) [NumberField K
   (φ : RamanujanSelberg.G K n → ℂ) (φ' : RamanujanSelberg.G K' n → ℂ), AutomorphicInputs → BaseChangeTowerProperties → 0 < n → Reach K K' → IsCuspidalBaseChange₃ φ φ' →
   ∀ ρ ρ', IsCentralCharacterAvatar B φ ρ → IsCentralCharacterAvatar B φ' ρ' → ∀ x ∈ Gal K', ρ' x = ρ x
 
-def N_join : Prop := CenConj → CentralAvatarBaseChange → PolarizationImplication
 end ArtinGalois.Fam.F8_pol

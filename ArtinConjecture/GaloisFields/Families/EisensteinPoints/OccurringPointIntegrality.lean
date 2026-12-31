@@ -10,12 +10,6 @@ open DworkFamily.St (Fld Qb Zb Ql AbsGaloisRat)
 section lin
 variable {L V : Type} [Field L] [AddCommGroup V] [Module L V]
 
-theorem pow_mem_of_inv (A : Module.End L V) (Bs : Submodule L V) (hAB : ∀ b ∈ Bs, A b ∈ Bs) (k : ℕ) :
-    ∀ b ∈ Bs, (A ^ k) b ∈ Bs := by
-  induction k with
-  | zero => intro b hb; simpa using hb
-  | succ k ih => intro b hb; rw [pow_succ', Module.End.mul_apply]; exact hAB _ (ih b hb)
-
 theorem eig_eq (A A' : Module.End L V) (Z Bs : Submodule L V) (hAZ : ∀ z ∈ Z, A z ∈ Z)
     (hAB : ∀ b ∈ Bs, A b ∈ Bs) (hA'B : ∀ b ∈ Bs, A' b ∈ Bs) (hd : ∀ z ∈ Z, A z - A' z ∈ Bs)
     (x : V) (hxZ : x ∈ Z) (hxB : x ∉ Bs) (l l' : L) (k k' : ℕ)

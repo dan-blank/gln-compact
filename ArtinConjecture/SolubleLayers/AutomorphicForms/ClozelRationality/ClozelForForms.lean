@@ -36,6 +36,4 @@ theorem Clozel_holds : ArtinGalois.ZZ.Clozel := fun π τ tc => by
   exact congrArg _ (key (Ideal.absNorm (π.pl v).asIdeal) (j * (π.f.n - j)) _ _ (mt Ideal.absNorm_eq_zero_iff.1 (π.pl v).ne_bot)
     (by have := π.odd; rw [Nat.even_mul]; grind) (e j))
 
-theorem ClozelJ_holds : ArtinGalois.GLnCohomologyOccurrence.ClozelJ := fun _ _ _ _ _ => Clozel_holds
-
 end ArtinSoluble.X.ClozelJ

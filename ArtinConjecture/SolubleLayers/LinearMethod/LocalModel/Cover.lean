@@ -206,9 +206,6 @@ theorem l_t_eq_zero (σ τ) : Λ.l τ (Λ.t σ) = 0 ↔ τ = σ := by
   exact ⟨fun h => by_contra fun ne => this.ne _ (fun ⟨_, e⟩ => ne (cEmb_bijective.1 e.symm)) h,
     fun h => by simpa [h, l] using this.zeros.zero 0 1⟩
 
-theorem per_ne_zero (σ τ) : Λ.per σ τ ≠ 0 := by
-  unfold per; split_ifs with h <;> simp [l_t_eq_zero, Finset.prod_eq_zero_iff, Λ.c_ne, hp.1.ne_zero, h]
-
 theorem prod_per (s σ) : ∏ i, Λ.per (F.emb (s, i)) σ = 𝔈.per s (side σ) * Λ.c σ := by
   have key s : 𝔈.q (side σ) (𝔈.ξ s) = Λ.c σ * ∏ i, Λ.l σ (Λ.t (F.emb (s, i))) := by
     rw [← l_prod, prod, Λ.iso_t, F.l_pt, map_one, one_mul]
@@ -235,9 +232,6 @@ theorem prod_per (s σ) : ∏ i, Λ.per (F.emb (s, i)) σ = 𝔈.per s (side σ)
     have := g0 s
     field_simp
   · simp only [per, off h, if_false, Finset.prod_inv_distrib]; field_simp
-
-theorem coord_prod (s σ x) : 𝔈.per s (side σ) * F.l σ (Λ.prod x) = ∏ i, Λ.coord (F.emb (s, i)) σ (x i) := by
-  simp only [coord, Finset.prod_mul_distrib, prod_per, l_prod, mul_assoc]
 
 end Legs
 end ArtinSoluble.L.Loc

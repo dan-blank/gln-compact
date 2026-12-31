@@ -17,5 +17,4 @@ def EquivariantMapCommutesDerivatives : Prop := ForallEmbeddedCMFieldData fun k 
   (∀ φ ∈ V, ∀ i β, IsAdelicTestFunction₂ Sg β → Z.R β φ ∈ V → Ψ i (Z.R β φ) = Z.R β (Ψ i φ)) →
   ∀ φ ∈ V, ∀ i l, Ψ i (der l φ) = der l (Ψ i φ)
 
-def EquivariantDerivOfUnimodular : Prop := ArtinGalois.AdelicMeasuresSpectralDensities.Unimod → EquivariantMapCommutesDerivatives
 end ArtinGalois.AutomorphicHeckeAnalysis.Hd

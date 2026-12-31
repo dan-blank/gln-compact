@@ -50,11 +50,6 @@ theorem ϖ_rad (h : ℕ) : ‖L.rad h‖ = ϖ L ^ ((p : ℝ) ^ f / p * ((p : ℝ
   rw [Phase.LT.rad, norm_frobeniusIterate, L.norm_c, ϖ_ξ, ← Real.rpow_mul ϖ_pos.le, zpow_sub_one₀ pR0.ne', zpow_mul]
   congr 1; simp only [zpow_natCast]; ring
 
-theorem exists_ϖ {b : ℝ} (hb : b < 1) : ∃ s : ℝ, 0 < s ∧ b ≤ ϖ L ^ s := by
-  have h0 : 0 < max b 2⁻¹ := by positivity
-  exact ⟨Real.logb (ϖ L) (max b 2⁻¹), Real.logb_pos_of_base_lt_one ϖ_pos ϖ_lt h0 (max_lt hb (by norm_num)),
-    by rw [Real.rpow_logb ϖ_pos ϖ_lt.ne h0]; simp⟩
-
 variable (B f n) in
 def Y (i : ℤ) : B.T →*₀ C := (B.tm n).comp (frobeniusZPow p (n + f * i)).toRingHom.toMonoidWithZeroHom
 
@@ -165,33 +160,5 @@ theorem Y_ξ : ‖Y B f n (-1) (L.c L.ξ) ^ (p ^ f - 1) + p‖ < ‖(p : C)‖ :
     norm_mul, N, Real.rpow_add_one ϖ_pos.ne'] at this
   rw [B.norm_prime_eq_inv₈, ϖ_p L]
   exact (le_of_mul_le_mul_right this ϖ_pos).trans_lt (ϖ_lt_iff.2 (by linarith))
-
-variable (L n) in
-theorem exists_major (l : ℤ) {b : ℝ} (hb : b < 1) : ∃ m : ℤ → ℝ, Tendsto m cofinite (𝓝 0) ∧
-    ∀ x : L.X, ‖x‖ ≤ b → ∀ i, ‖(p : C) ^ (-i) * Y B f n i (frobeniusZPow p l (L.c x))‖ ≤ m i := by
-  obtain ⟨s, hs, k⟩ := exists_ϖ (L := L) hb
-  refine ⟨_, term_null L (mul_pos hs (zpow_pos (pR0 (p := p)) l)), fun x hx => term_le ?_⟩
-  rw [norm_frobeniusIterate, L.norm_c, Real.rpow_mul ϖ_pos.le]; gcongr; exact hx.trans k
-
-variable (L n) in
-theorem Lo_small (j) {b : ℝ} (h0 : 0 ≤ b) (hb : b < 1) :
-    ∃ M, ∀ (h : ℕ) (x : L.X), ‖x‖ ≤ b ^ p ^ (f * h) → ‖Lo L n j x‖ ≤ M * (p : ℝ)⁻¹ ^ h := by
-  obtain ⟨m, hm, H⟩ := exists_major L n (j - n) hb
-  obtain ⟨M, hM⟩ := hm.bddAbove_range_of_cofinite
-  refine ⟨M, fun h x hx => ?_⟩
-  obtain ⟨y, rfl⟩ := L.div h x
-  rw [L.norm_ppow, pow_le_pow_iff_left₀ (norm_nonneg _) h0 (pow_ne_zero _ hp.1.ne_zero)] at hx
-  rw [Lo_smul, map_pow, map_natCast, norm_mul, norm_pow, B.norm_prime_eq_inv₈, mul_comm, Lo_apply, Log_eq]
-  gcongr
-  exact IsUltrametricDist.norm_tsum_le_of_forall_le fun i => (H y hx i).trans (hM ⟨i, rfl⟩)
-
-theorem analytic_Y_comp {S : Set d} {U} (hU : L.Dom U) {F} (h : L.IsLaurentAnalyticOn (.id p B.T) S U F) (i) : L.IsLaurentAnalyticOn (B.teich n) S U fun x => Y B f n i (F x) :=
-  (h.frobenius_zpow_comp _).tm hU
-
-theorem analytic_logarithm_coord {S : Set d} {U} (hU : L.Dom U) (j) (i : d) : L.IsLaurentAnalyticOn (B.teich n) S U fun x => Lo L n j (x i) := by
-  obtain ⟨a, b, hb, k⟩ := Hol.coord hU i
-  obtain ⟨m, hm, H⟩ := exists_major L n (j - n) hb
-  simp only [Lo_apply, Log_eq]
-  exact IsLaurentAnalyticOn.tsum (fun i => (IsLaurentAnalyticOn.const _).mul hU (analytic_Y_comp hU (a.any.frobenius_zpow_comp _) i)) hm fun x hx => H _ (k x hx)
 
 end ArtinSoluble.P.LubinTateResidues

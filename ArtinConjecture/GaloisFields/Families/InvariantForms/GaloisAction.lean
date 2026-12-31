@@ -28,10 +28,6 @@ theorem galK_inv {g : AbsGaloisRat} (h : GalK D g) : GalK D g⁻¹ := by
   rw [AlgEquiv.symm_apply_apply]
   exact hy
 
-theorem coe_galois_smul_integer (g : AbsGaloisRat) (x : Zb) : ((g • x : Zb) : Qb) = g (x : Qb) := rfl
-
-theorem alg_coe (x : 𝓞 D.K) : ((algebraMap (𝓞 D.K) Zb x : Zb) : Qb) = ((x : D.K) : Qb) := rfl
-
 def gO {g : AbsGaloisRat} (h : GalK D g) : 𝓞 D.K ≃+* 𝓞 D.K :=
   RingOfIntegers.mapRingEquiv
     ({ toFun := fun x => (⟨g x.1, h.2 x.1 x.2⟩ : D.K)

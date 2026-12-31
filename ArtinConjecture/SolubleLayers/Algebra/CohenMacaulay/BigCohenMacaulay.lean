@@ -79,15 +79,6 @@ theorem exists_monomials (h : Seq.Full fun i => algebraMap R B (x i)) {I : Ideal
     exact Ideal.mul_mem_right _ _ (key _ fun hd => Finset.ne_of_mem_erase hj
       (E.injective (Subtype.ext (Multiset.eq_of_le_of_card_le hd (by simp)))))
 
-theorem IsParam.exists_basis (h : IsParam x) {𝔫 : Ideal B}
-    (h𝔫 : 𝔫 = (Ideal.span (Set.range x)).map (algebraMap R B)) (n : ℕ) :
-    ∃ (r : ℕ) (e : Fin r → B), 𝔫 ^ n = Ideal.span (Set.range e) ∧
-      ∀ b : Fin r → B, ∑ i, b i * e i ∈ 𝔫 ^ (n + 1) → ∀ i, b i ∈ 𝔫 := by
-  obtain ⟨r, e, h1, h2⟩ := exists_monomials B (h.full B) rfl n
-  subst h𝔫
-  exact ⟨r, fun i => algebraMap R B (e i), by rw [← Ideal.map_pow, h1, map_span_range],
-    fun b hb => h2 b (by simpa [Algebra.smul_def, Ideal.map_pow, mul_comm] using hb)⟩
-
 theorem bijective_of_injective {k M N : Type} [CommRing k] (hk : ∀ a : k, ¬ IsUnit a → IsNilpotent a)
     [AddCommGroup M] [Module k M] [AddCommGroup N] [Module k N] (b : Module.Basis ι k M)
     (c : Module.Basis ι k N) (f : M →ₗ[k] N) (hf : Function.Injective f) : Function.Bijective f := by

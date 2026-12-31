@@ -16,13 +16,6 @@ section pull
 variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] {v : AdelicSymplecticBasics.Pl K} {w : AdelicSymplecticBasics.Pl L}
   {c : AdelicSymplecticBasics.Fv K v ≃+* AdelicSymplecticBasics.Fv L w}
 
-theorem gm_reidx {ι ι' : Type} [Fintype ι] [DecidableEq ι] [Fintype ι'] [DecidableEq ι'] (e : ι' ≃ ι)
-    (g : AutomorphicComparison.GLv ι' v) :
-    AutomorphicRepresentationsGL.Ld.gm c (Units.map (Matrix.reindexAlgEquiv (AdelicSymplecticBasics.Fv K v) (AdelicSymplecticBasics.Fv K v) e).toMulEquiv.toMonoidHom g) =
-      Units.map (Matrix.reindexAlgEquiv (AdelicSymplecticBasics.Fv L w) (AdelicSymplecticBasics.Fv L w) e).toMulEquiv.toMonoidHom (AutomorphicRepresentationsGL.Ld.gm c g) := by
-  ext i j
-  simp [AutomorphicRepresentationsGL.Ld.gm, Matrix.GeneralLinearGroup.map, Matrix.reindexAlgEquiv, Matrix.reindex]
-
 theorem pull_reidx {ι ι' : Type} [Fintype ι] [DecidableEq ι] [Fintype ι'] [DecidableEq ι'] (e : ι' ≃ ι)
     (X : Rp (AutomorphicComparison.GLv ι w)) : AutomorphicRepresentationsGL.Ld.pull c (AutomorphicRepresentationsGL.reidx e X) = AutomorphicRepresentationsGL.reidx e (AutomorphicRepresentationsGL.Ld.pull c X) := by
   obtain ⟨Y, π⟩ := X

@@ -31,14 +31,6 @@ lemma adm_true {x : ℝ} {Z : Type} {S : Set Z} {u : Z → ℂ} (hu : ∀ z ∈ 
   simp only [List.mem_singleton] at hG; subst hG
   exact ⟨hπ, hm, fun z hz => ⟨by simp [newG], hs z hz⟩⟩
 
-lemma true_ev {Z : Type} {m : ℕ} (π : Fin m → B.Form) (s : Z → Fin m → ℂ) (z : Z) (gs : List (Grp B)) :
-    ([newG (fun _ => (0 : ℂ)) π s] : List (ParametricGroup B Z)).map (fun G : ParametricGroup B Z => G.ev z) ++ gs =
-      ((0 : ℂ), List.ofFn fun a => (π a, s z a)) :: gs := rfl
-
-lemma const_ev {Z : Type} (pre : List (Grp B)) (z : Z) (gs : List (Grp B)) :
-    (pre.map (constGroupFamily (Z := Z))).map (fun G : ParametricGroup B Z => G.ev z) ++ gs = pre ++ gs := by
-  rw [map_constGroupFamily_ev]
-
 lemma ofFn_get_eq (cf : List (Ptc B)) :
     List.ofFn (fun a : Fin cf.length => ((cf.get a).1, (cf.get a).2)) = cf := by
   simp

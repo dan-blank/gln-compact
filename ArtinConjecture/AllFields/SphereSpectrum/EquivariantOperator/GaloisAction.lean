@@ -18,7 +18,6 @@ variable {p N : ℕ} {K R W W' G : Type} [Field K] [NumberField K] [CommRing R] 
 theorem finiteAdeleEmbeddingMap_galois_bijective : Bijective (finiteAdeleEmbeddingMap (gal K σ)) := bijective_iff_has_inverse.2 ⟨finiteAdeleEmbeddingMap (gal K σ⁻¹), fun _ => by simp, fun _ => by simp⟩
 theorem adelicGeneralLinearMap_bijective : Bijective (adelicGeneralLinearMap (N := N) (gal K σ)) := bijective_iff_has_inverse.2 ⟨adelicGeneralLinearMap (gal K σ⁻¹), fun _ => by simp, fun _ => by simp⟩
 theorem generalLinearEmbeddingMap_bijective : Bijective (generalLinearEmbeddingMap (N := N) (gal K σ)) := bijective_iff_has_inverse.2 ⟨generalLinearEmbeddingMap (gal K σ⁻¹), fun _ => by simp, fun _ => by simp⟩
-theorem vertexEmbeddingMap_gal_bijective : Bijective (vertexEmbeddingMap (N := N) (gal K σ)) := bijective_iff_has_inverse.2 ⟨vertexEmbeddingMap (gal K σ⁻¹), fun _ => by simp, fun _ => by simp⟩
 theorem mat_bij : Bijective fun y : Mat K N N => y.map (finiteAdeleEmbeddingMap (gal K σ)) := (finiteAdeleEmbeddingMap_galois_bijective σ).comp_left.comp_left
 
 def galPt (z : Pt N N K) : Pt N N K := (adelicGeneralLinearMap (gal K σ) z.1, z.2.map (finiteAdeleEmbeddingMap (gal K σ)))
@@ -122,13 +121,5 @@ theorem zker_galFn_galPt (h : IsGalLev G X S) (cl : IsClassFn S la) (inv : ∀ x
       if_congr (forall₂_congr fun i j => .trans (by simp [finiteAdeleEmbeddingMap_idem, h.stable]) (finiteAdeleEmbeddingMap_mem_ints_iff (gal K σ))) rfl rfl
     simp only [Cv.term, orientation_eq_one₂ ch, cls_adelicGeneralLinearMap (h.side σ), ← map_div (ideleMap _), inv, ← map_inv, val_adelicGeneralLinearMap_galois, ← Matrix.map_mul, idem_eq_iff σ h, this]
   · simp only [galFn, map_mul, ← (part_adelicGeneralLinearMap_galois σ⁻¹ h u).2, hφ.2.1 _ ((adelicGeneralLinearMap_mem_cong _).2 hu)]; simp
-
-omit ch in
-theorem push_gal (he : (eqSite N R G X S).IsCochain e) (m : W →ₗ[R] W') {𝒮 : Submodule R (GA K N → W)} {x x'} (hx : x ∈ testFunctionsOnInvertibles S 𝒮)
-    (k : ∀ z, x' (galPt σ z) = m (x z)) (r) : eqPush e (List.map (Prod.map (vertexEmbeddingMap (gal K σ)) (galoisActVertex σ)) r) x' = galFn σ m (eqPush e r x) := by
-  refine funext ((adelicGeneralLinearMap_bijective σ).2.forall.2 fun a => ?_)
-  rw [galFn, adelicGeneralLinearMap_galois_mul, inv_mul_cancel, gal_one, adelicGeneralLinearMap_id, eqPush, ← integ_image (mat_bij σ).2, eqPush, ← integ_map (he.dist _ trivial) (isSch hx a)]
-  refine (congrArg _ (funext fun y => k (a, y))).trans (integ_congr ((isSch hx a).comp m m.map_zero) fun U t _ => ?_)
-  rw [← he.sym _ (.inr ⟨σ, rfl⟩) _ U trivial t, one_mul, List.map_map, List.map_map]; rfl
 
 end ArtinAllFields.SphereSpectrum.EquivariantOperator

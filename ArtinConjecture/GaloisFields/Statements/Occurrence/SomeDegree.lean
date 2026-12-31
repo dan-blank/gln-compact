@@ -10,5 +10,4 @@ def OccurrenceInSomeDegree : Prop := CuspidalCohomologyHypothesesFlath → ∀ {
   SigOfV D lam σ → ∀ U Uw S (f : RamanujanSelberg.Form D.K) (A : RamanujanSelberg.Pl D.K → Multiset ℂ) (hn : f.n = D.N),
   Lev D U Uw S → Sph f.φ → (∀ w ∉ S, RamanujanSelberg.Sat w f.φ (A w)) → HasWt lam (hn ▸ f.φ) →
   (∃ ψ ∈ SatakeSpan (hn ▸ f.φ), ψ ≠ 0 ∧ ∀ u ∈ U, ∀ h g, IsFinPartA D u h → ψ (g * h) = ψ g) → ∃ i, GeneralisedHeckeEigenspace₂ D U σ S A i ≠ ⊥
-def SecondChainedImplication : Prop := OccurrenceForSatakeEquivalentForm → OccurrenceInSomeDegree → WtConv → FixVec → SphLine → LocIrr → LocEx → BurnsideSubalgebraEqTop → GlobalHeckeOperatorExists → CoefficientModuleIsAlgebraic → RegularAlgebraicModelOfHasWeight → CuspidalCohomologyOfFlath
 end ArtinGalois.CuspidalOccurrence

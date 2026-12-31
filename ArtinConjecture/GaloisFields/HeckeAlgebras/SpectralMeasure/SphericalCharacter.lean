@@ -5,7 +5,7 @@ open NumberField Filter MeasureTheory Topology Polynomial
 open scoped Classical ENNReal InnerProductSpace
 noncomputable section
 namespace ArtinGaloisProofs.HeckeSpectralMeasurePair
-open ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities ArtinGalois.AutomorphicHeckeAnalysis
+open ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities
 
 theorem roots_exist {r : ℕ} (a : ℕ → ℂ) (h0 : a 0 = 1) (hr : a r ≠ 0) :
     ∃ s : Fin r → ℂ, (∀ i, s i ≠ 0) ∧ ∀ j ≤ r, (Finset.univ.val.map s).esymm j = a j := by

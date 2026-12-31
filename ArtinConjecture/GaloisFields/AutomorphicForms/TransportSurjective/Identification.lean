@@ -126,9 +126,6 @@ variable {B : Base} {D : Datum B} {Uw : ∀ w : RamanujanSelberg.Pl D.K, Subgrou
 variable {j : DworkFamily.St.Qb →+* ℂ} {M : ArtinGalois.HarmonicCochainModel.CohomologyModelData D Uw S A}
   {ι : ArtinGalois.ArchimedeanStandardDatum.GiN D.K M.n × AutomorphicCohomology.GfN D.K M.n ≃* RamanujanSelberg.G D.K D.N}
 
-theorem cG_inj {N n : ℕ} (h : N = n + 1) (R : Type) [CommRing R] : Function.Injective (ArtinGalois.HarmonicCochainModel.cG h R) :=
-  Units.map_injective (Matrix.reindexAlgEquiv R R (finCongr h)).injective
-
 theorem fin_eq (hi : IsStandardIdentification j M ι) (x : ArtinGalois.ArchimedeanStandardDatum.GiN D.K M.n × AutomorphicCohomology.GfN D.K M.n) :
     ArtinGalois.HarmonicCochainModel.cG M.hN _ (adelicFinitePart D (ι x)) = AutomorphicCohomology.eN D.K M.n x.2 := by
   let Φ : GL (Fin (M.n + 1)) (AutomorphicRepresentationsGL.FiniteAdeles₄ D.K) →* GL (Fin (M.n + 1)) (AutomorphicRepresentationsGL.FiniteAdeles₄ D.K) :=

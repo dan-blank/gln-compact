@@ -40,20 +40,6 @@ def Spaced (k : F.Prime → Fin N → ℤ) : Prop := ∃ (a : ArtinSoluble.Algeb
 
 variable (x : StageRingProduct R →+* L) (y : Datum N (StageRingProduct R) S) (t : F.Prime → L[X]) (k : ℤ)
 
-def IsScalar (𝒜 : ℕ → Set (Pos D.K)) (T : D.Ops N S R) (θ : L) : Prop := ∀ k, ActsBy (D.heckePart (fixedPrimes F) (D.sop 𝒜 x y) t k) (D.sop 𝒜 x y T) θ
-
-def ordinaryHeckePart : Submodule L ((D.patchedFlagComplex x ⊤ y).homology k) := D.heckePart (fixedPrimes F) (D.patchedOperatorEnd x ⊤ · y) t _
-
-structure IsCuspAt : Prop where
-  finite : ∀ 𝒜, 𝒜 = ⊥ ∨ 𝒜 = ⊤ → ∀ j, Module.Finite L ((D.patchedFlagComplex x 𝒜 y).homology j)
-  last : IsGreatest {j | D.ordinaryHeckePart x y t j ≠ ⊥} k
-  bound : |k| ≤ F.d * N ^ 2
-  interior : Disjoint (D.ordinaryHeckePart x y t k) (LinearMap.ker (HomologicalComplex.homologyMap (D.ordinaryRestriction x y ⊤ ⊥) _).hom)
 end Num
-
-def Sees {K : Type} [Field K] [NumberField K] (X : Side p K) {T : Set (Pl K)} (δ : Fin N → (Af K)ˣ →* Λˣ) (t : Pl K → ℕ → Λ) (k : ℤ) (Z : Oper N Λ X T) (θ : Λ) : Prop :=
-  ∃ (z : (functionChainComplex X T (X.principalSeriesAt Λ T δ) .univ).homology k) (f : (functionChainComplex X T (X.principalSeriesAt Λ T δ) .univ).opcycles k →ₗ[Λ] Λ),
-    ∀ w : List (↥Tᶜ × ℕ), ∀ e ≤ 1, f ((HomologicalComplex.homologyMap (((w.map fun a : ↥Tᶜ × ℕ => Oper.hecke (N := N) (R := Λ) X T a.1 a.2).prod * Z ^ e).on (X.principalSeriesAt Λ T δ) .univ) _ ≫
-      HomologicalComplex.homologyι _ _).hom z) = (w.map fun a => t a.1 a.2).prod * θ ^ e
 
 end ArtinAllFields.EF.Sh

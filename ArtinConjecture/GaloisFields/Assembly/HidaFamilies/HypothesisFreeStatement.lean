@@ -22,6 +22,4 @@ structure Lend : Prop where
 def AutomorphicInputsOfKnown : Prop := ∀ [CanP], Lend → AutomorphicInputsOfLocalLanglands
 def AxisWeightMapOfAutomorphicInputs : Prop := ∀ [CanP], AutomorphicInputs → AxisWeightMapUnique
 def BasicConclusionOfAutomorphicInputs : Prop := ∀ [CanP], F8B_hk2.CenParC → AutomorphicInputs → ComplexFreeFamilyTheorems
-def N_Val : Prop := ∀ [CanP], AutomorphicInputs → InertHeckePolyShape
-def N_Loc : Prop := ∀ [CanP], DescentLocalParameters.InducedLocalGlobalCompatAboveP → AutomorphicInputs → DescentLocalParameters
 end ArtinGalois.Fam.FAsmB

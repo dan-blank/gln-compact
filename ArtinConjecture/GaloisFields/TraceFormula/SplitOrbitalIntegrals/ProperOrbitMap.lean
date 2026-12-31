@@ -15,7 +15,6 @@ def OrbBddSt : Prop := ∀ (G : Glob F k) (Q : QS G) (n r j : ℕ), 2 * r < n �
       Q.sX n r (Q.shiftedIndicatorMatrix n r j) * (Q.factoredUnipotentSection n r j 0 0 p.2.2.2.1 p.2.2.2.2 * upperLeftBlockEmbed n a₂)) i c‖ ≤ R) →
     (∀ t, ‖U t‖ ≤ R') ∧ (∀ t, ‖p.1 t‖ ≤ R') ∧ (∀ t, ‖p.2.1 t‖ ≤ R') ∧ (∀ t, ‖p.2.2.1.1 t‖ ≤ R') ∧
       (∀ t, ‖p.2.2.1.2 t‖ ≤ R') ∧ (∀ t, ‖p.2.2.2.1 t‖ ≤ R') ∧ (∀ t, ‖p.2.2.2.2 t‖ ≤ R')
-def XOrbBdd : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], OrbBddSt (F := F) (k := k)
 def SplitIntegrableOfProperOrbit : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], OrbBddSt (F := F) (k := k) → SplitOrbitalIntegrable (F := F) (k := k)
 def SplitJointIntegrableOfProperOrbit : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], OrbBddSt (F := F) (k := k) → SplitOrbitalJointIntegrable (F := F) (k := k)
 end ArtinGalois.EllipticWhittakerLocal

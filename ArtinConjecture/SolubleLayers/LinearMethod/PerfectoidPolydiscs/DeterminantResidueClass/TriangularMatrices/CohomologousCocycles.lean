@@ -146,9 +146,6 @@ theorem of_exact (h : deRhamComplex.Closed Z k φ) (e : deRhamComplex.Exact Z k 
     fun x hx m => ⟨gm_zero.2 (nA x ⟨hx, m ∘ .inl⟩), gm_zero.2 (nB x ⟨hx, m ∘ .inr⟩)⟩⟩
 end Coh
 
-theorem exact_of_gm (h : φ ∈ deRhamComplex.deg k) (h' : ψ ∈ deRhamComplex.deg k) (e : ∀ x ∈ Z, gm x φ = gm x ψ) : deRhamComplex.Exact Z k (φ - ψ) :=
-  ⟨sub_mem h h', 0, Cx.Closed.zero.toChain, fun x hx => by simpa using gm_eq.1 (e x hx)⟩
-
 theorem exact_trans (h : deRhamComplex.Exact Z k (φ - ψ)) (h' : deRhamComplex.Exact Z k (ψ - χ)) : deRhamComplex.Exact Z k (φ - χ) := by simpa using h.add h'
 
 theorem map_coprod [Fintype ι] (φ : ι → AlexanderSpanierDeRhamCochain p R) : AlexanderSpanierDeRhamCochain.map f (AlexanderSpanierDeRhamCochain.prod φ) = AlexanderSpanierDeRhamCochain.prod fun i => AlexanderSpanierDeRhamCochain.map f (φ i) := by

@@ -8,8 +8,6 @@ open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinSo
 variable {p : ℕ} [Fact p.Prime] {O : Type} [CommRing O] [IsScal p O] {D : Setting p} {A : D.Cls} {n : ℕ} {S : D.K.Lev}
   {a b m : ℕ} {𝔜 : Chain O A} {I : ℕ → ∀ n, ℕ → D.K.Lev → ℕ → Ideal (𝕋 O D.K n)} {V : ℕ → Ideal (𝔹 O D)}
 
-theorem isPrime_ordinaryBlockIdeal : (ordinaryBlockComponent O D).IsPrime := (uniserial_ordinaryBlockComponent (O := O) (D := D)).prime
-
 theorem data_w : data O D.K n (uT O D.K n).w = (uS O D.K n).w := by
   have := congrArg (fun P : Dat D.K n (𝒰 O D.K n) => P.w) (map_data (O := O) (F := D.K) (n := n))
   simpa [Sol.dat] using this

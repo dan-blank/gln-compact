@@ -21,7 +21,6 @@ variable (G) (h0 : ϖ ≠ 0) (h1 : ‖ϖ‖ < 1)
 include h0 h1
 
 theorem tateAlg.isDomain : IsDomain (tateAlg (ball C (.univ : Set G) ‖ϖ‖)) := have := Tate.isRad h0 h1; inferInstance
-theorem tateAlg.isNoetherianRing : IsNoetherianRing (tateAlg (ball C (.univ : Set G) ‖ϖ‖)) := have := Tate.isRad h0 h1; inferInstance
 theorem tateAlg.ufd : UniqueFactorizationMonoid (tateAlg (ball C (.univ : Set G) ‖ϖ‖)) := have := Tate.isRad h0 h1; inferInstance
 
 variable {G}
@@ -42,17 +41,6 @@ theorem Approx.dvd_of_norm_le (hf : Approx (ball C .univ ‖ϖ‖) f) (hg : Appr
   Tate.of_dvd (hf := hf) (hg := hg) (affinoid_ball h1) (Tate.dvd_of_norm_le fun χ => h χ χ.2)
 
 end Ball
-
-theorem Hol.dvd_of_norm_le (hf : Hol f) (hg : Hol g) (h : ∀ U, Affinoid U → ∃ M : ℝ, ∀ χ ∈ U, ‖f χ‖ ≤ M * ‖g χ‖) :
-    ∃ q : Chars G C → C, Hol q ∧ ∀ χ, f χ = g χ * q χ := 
-  Tate.dvd_of_balls hf hg fun r _ => (h _ (Tate.aff G C r)).elim fun _ h => Tate.dvd_of_norm_le fun χ => h χ χ.2
-
-variable (G C) in
-theorem isIntegrallyClosed_holAlg : IsIntegrallyClosed (holAlg G C C) := by
-  have := isDomain_holAlg G C
-  refine Tate.isIntegrallyClosed_of fun a b h => ?_
-  obtain ⟨q, hq, e⟩ := Tate.dvd_of_balls a.2 b.2 fun r _ => h _ _ (Tate.resHom_injective G C r)
-  exact ⟨⟨q, hq⟩, Subtype.ext (funext e)⟩
 
 theorem Hol.logForm_dvd (hf : Hol f) (c : G →₀ C) (k : C) (h : ∀ χ, logForm c χ = k → f χ = 0) :
     ∃ q : Chars G C → C, Hol q ∧ ∀ χ, f χ = (logForm c χ - k) * q χ := by
@@ -81,15 +69,6 @@ theorem HolOn.hol {V : Type} [NormedAddCommGroup V] [NormedSpace C V] {f : Chars
     obtain ⟨a, b, ha, hb, n, e⟩ := h _ hB χ ⟨trivial, χ.2⟩
     exact n (z (Tate.res hb) ⟨a, ha, fun ψ => e ψ ⟨trivial, ψ.2⟩⟩)
   exact (hg.mono k).congr fun χ a => (e ⟨χ, k a⟩).symm.trans (one_smul C _)
-
-theorem Hol.inv (hf : Hol f) (h : ∀ χ, f χ ≠ 0) : Hol fun χ => (f χ)⁻¹ := HolOn.hol fun U hU χ _ =>
-  ⟨_, f, .const 1, hf U hU, h χ, fun ψ _ => mul_inv_cancel₀ (h ψ)⟩
-
-theorem Hol.norm_eq (hf : Hol f) (h : ∀ χ, f χ ≠ 0) (χ ψ : Chars G C) : ‖f χ‖ = ‖f ψ‖ := by
-  obtain ⟨r, _, k⟩ := Tate.exists_subset ((Affinoid.singleton χ).union (.singleton ψ))
-  obtain ⟨η, H⟩ := (Tate.main G C r).2.1 ![Tate.res (hf _ (Tate.aff G C r)), Tate.res (hf.inv h _ (Tate.aff G C r))]
-  have e (χ) (a : χ ∈ ball C .univ r) : ‖f χ‖ = ‖f η‖ := (H 0 ⟨χ, a⟩).antisymm (by simpa [inv_le_inv₀, h] using H 1 ⟨χ, a⟩)
-  rw [e χ (k (.inl rfl)), e ψ (k (.inr rfl))]
 
 theorem HolOn.hartogs (hf : HolOn X f) (h : ∀ U, Affinoid U → ∃ s : Finset (G × G × Chars G C),
       ∀ χ ∈ U, χ ∉ X → ∃ x ∈ s, Indep p x.1 x.2.1 ∧ χ x.1 = x.2.2 x.1 ∧ χ x.2.1 = x.2.2 x.2.1) :

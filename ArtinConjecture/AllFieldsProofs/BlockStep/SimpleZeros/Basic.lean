@@ -1,5 +1,4 @@
 import ArtinConjecture.AllFields.EveryField.BlockStep.XiMeasures
-import ArtinConjecture.SolubleLayers.SelmerGroups.Kurihara.LocalTwist
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 

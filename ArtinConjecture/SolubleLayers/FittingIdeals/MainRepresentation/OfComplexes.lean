@@ -25,12 +25,4 @@ theorem exists_input [D.Strict] {𝔫 : Ideal A} [IsAdicComplete 𝔫 A] (C : Pa
     hL ⟨Place.mem_I_smul.1 hx.1, by simpa using D.conj_mem_K (inv_mem (D.basicData_Kc_le_F hg)) hx.2⟩
   simpa [mul_assoc] using L.L.conj_mem g hg _ h1
 
-theorem mainRep_of_complexes {X : Slice D} (hX : X.Laws) [Algebra (Iwasawa X.Λ D.Γ) A]
-    [CA.IsBigCM (Iwasawa X.Λ D.Γ) A] (C : Complexes (D.frame n lam) (nn (Iwasawa X.Λ D.Γ) A)) (hl : lam ≠ -1)
-    (h : lam = 1 → ∀ t b S (hS : D.IsLarge S), D.CStable S → ∀ x, InFitt C t b S x →
-      mapCoeff _ (algebraMap _ A) (thetaΓ X t b hS) ∣ x) : Nonempty (MainRep X) := by
-  have := nn_complete (Iwasawa X.Λ D.Γ) A
-  obtain ⟨V, ⟨I⟩⟩ := exists_input C.toPair (p_mem_nn _ A p) (nn_nilpotent _ A) hl (nn_ne_top _ A)
-  exact mainRep_of_input hX I (h (C.toPair.lam_eq_one (p_mem_nn _ A p) (nn_nilpotent _ A) hl (nn_ne_top _ A)))
-
 end ArtinSoluble.R.Main

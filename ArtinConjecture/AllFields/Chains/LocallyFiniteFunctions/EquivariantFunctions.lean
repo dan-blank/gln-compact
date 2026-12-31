@@ -236,20 +236,4 @@ theorem exactAt_iff : ExactAt (𝔉.sys (fun γ => ρ γ) S).Ch n ↔
     obtain ⟨y, e⟩ := (h.homol v st .zero).2 (by simpa using e z h ((h.closed v st).1 c))
     exact ⟨y, by simp [e]⟩
 
-omit st in
-theorem _root_.ArtinAllFields.Ch.Fib.Valid.exists_coeff (ρ : Representation R G B) (S : Submodule R B) (st : ∀ γ, ∀ b ∈ S, ρ γ b ∈ S) :
-    (𝔉.sys (fun γ => ρ γ) S).Valid ∧ ∃ E : (𝔉.sys (fun γ => ρ γ) S).Ch →ₗ[R] List I → B,
-      (∀ x, (𝔉.sum fun t => Sys.of _ t (E x t)) = x) ∧ (∀ x t, t ≠ [] → E (d x) t = 𝔉.keep (bdry (E x)) t) ∧
-      (∀ n x, x ∈ DifferentialGrading.X n ↔ ∀ t, E x t ≠ 0 → (t.length : ℤ) = n + 1) ∧
-      ∀ z, z ∈ Set.range E ↔ z [] = 0 ∧ 𝔉.keep z = z ∧ (∀ t, z t ∈ S) ∧ (∀ γ t, z (t.map (𝔉.act γ)) = ρ γ (z t)) ∧
-        ∃ T : Finset (List I), ∀ t, z t ≠ 0 → ∃ γ, t.map (𝔉.act γ) ∈ T := by
-  have m := mixed_co v st
-  refine ⟨valid_sys v st, co 𝔉 ρ S, chainOfFun_funOfChain v st, fun x t e => by simp [co_d v st, (m x).del_eq v, Cell, e, Fib.keep],
-    fun n x => ⟨co_deg v, fun h => chainOfFun_funOfChain v st x ▸ chainOfFun_mem_grading h⟩, fun z => ⟨?_, fun ⟨a, b, c, e, f⟩ => ⟨_, Mixed.funOfChain_chainOfFun v ⟨fun t h => ?_, c, e, f⟩⟩⟩⟩
-  · rintro ⟨x, rfl⟩
-    exact ⟨(m x).cell _ (·.1 rfl), funext fun t => ite_eq_left_iff.2 fun h => ((m x).cell t (h ·.2)).symm, (m x).mem, (m x).eqv, (m x).fin⟩
-  · by_cases e : t = []
-    · rwa [e]
-    · rw [← b]; exact if_neg fun k => h ⟨e, k⟩
-
 end ArtinAllFields.Ch.Fn

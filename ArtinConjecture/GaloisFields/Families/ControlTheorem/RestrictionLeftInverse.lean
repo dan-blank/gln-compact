@@ -21,9 +21,6 @@ def incl (hle : U' ≤ U) (he : ∀ u : U', ρ' u = ρ ⟨u.1, hle u.2⟩) : FuR
       isIntertwining' := fun γ => by
         apply LinearMap.ext; intro f; apply Subtype.ext; funext g; rfl }
 
-lemma incl_apply (hle : U' ≤ U) (he : ∀ u : U', ρ' u = ρ ⟨u.1, hle u.2⟩) (f) (g : FiniteAdelicGL₁₁ D) :
-    ((incl hle he).hom.toLinearMap f).1 g = f.1 g := rfl
-
 section cores
 variable (hle : U' ≤ U) (he : ∀ u : U', ρ' u = ρ ⟨u.1, hle u.2⟩)
 

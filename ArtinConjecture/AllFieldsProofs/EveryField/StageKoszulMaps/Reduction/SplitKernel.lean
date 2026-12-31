@@ -12,8 +12,6 @@ variable {A R M N P : Type} [CommRing A] [CommRing R] [AddCommGroup M] [Module R
 
 def kerIn {Z Z' : ArtinAllFields.CyclicPatchedModules.Cx A} (f : Z ⟶ Z') : ArtinAllFields.EF.BlockStep₂.kernelComplex₃ f ⟶ Z := ⟨fun _ => ModuleCat.ofHom (Submodule.subtype _), fun _ _ _ => rfl⟩
 
-theorem kerι_app {𝒞 : Type*} [Category 𝒞] {Φ Ψ : 𝒞 ⥤ ArtinAllFields.CyclicPatchedModules.Cx A} (f : Φ ⟶ Ψ) (V : 𝒞) : (ArtinAllFields.EF.BlockStep₂.kerι f).app V = kerIn (f.app V) := rfl
-
 theorem red_ker (hφ : ∀ b ∈ 𝔟, φ b = 0) (aW : FrameConstruction.Red M 𝔟 φ W) (aY : FrameConstruction.Red N 𝔟 φ Y) (π : W ⟶ Y) (g : M →ₗ[R] N)
     (hg : FrameConstruction.Rep aW aY 0 (ArtinAllFields.CyclicPatchedModules.mat π) g) (hs : ArtinAllFields.CyclicPatchedModules.IsSplit (kerIn π) π) (hP : IsDifferentialGraded R P) (j : P →ₗ[R] M) (hj : IsHom 0 j)
     (ij : Function.Injective j) (rj : LinearMap.range j = LinearMap.ker g) :

@@ -86,44 +86,5 @@ theorem lim_of {R : Type} [CommRing R] {a : R} (hc : IsAdicComplete (Ideal.span 
   obtain ⟨L, hL⟩ := hc.toIsPrecomplete.prec (f := F) fun {m n} hmn => (smod_iff a _ _ m).2 (h m n hmn)
   exact ⟨L, fun n => (smod_iff a _ _ n).1 (hL n)⟩
 
-theorem complete_of {R : Type} [CommRing R] (a b h c : R) (N : ℕ) (hN1 : 1 ≤ N) (hb : b = a * h)
-    (hN : a ^ N = b * c) (hc : IsAdicComplete (Ideal.span {a}) R) : IsAdicComplete (Ideal.span {b}) R where
-  haus' x hx := haus_of hc x fun k => by
-    have := (smod_iff b x 0 k).1 (hx k)
-    rw [sub_zero, hb, mul_pow] at this
-    exact dvd_trans (dvd_mul_right _ _) this
-  prec' F hF := by
-    have hF' : ∀ m n, m ≤ n → b ^ m ∣ F m - F n := fun m n hmn => (smod_iff b _ _ m).1 (hF hmn)
-    obtain ⟨L, hL⟩ := lim_of hc F fun m n hmn => by
-      have := hF' m n hmn
-      rw [hb, mul_pow] at this
-      exact dvd_trans (dvd_mul_right _ _) this
-    refine ⟨L, fun n => (smod_iff b _ _ n).2 ?_⟩
-    have e : F n - L = (F n - F (N * n)) + (F (N * n) - L) := by ring
-    rw [e]
-    refine dvd_add (hF' n (N * n) (Nat.le_mul_of_pos_left n hN1)) ?_
-    have := hL (N * n)
-    rw [pow_mul, hN, mul_pow] at this
-    exact dvd_trans (dvd_mul_right _ _) this
-
-section QRc
-variable (O : Type) [CommRing O] [Algebra (Polynomial ℤ_[p]) O]
-
-theorem QR_complete : IsAdicComplete (Ideal.span {AnnulusBaseChangeX p O}) (AnnulusBaseChange p O) := by
-  have := AdicCompletion.isAdicComplete_self (Ideal.span {AnnulusTensorVariable p O}) (Submodule.fg_span_singleton _)
-  rw [Ideal.map_span, Set.image_singleton] at this
-  convert this using 3
-  rw [AnnulusBaseChangeX, ιQ, RingHom.comp_apply, iRC, compMap_of]; rfl
-end QRc
-
-omit [Fact p.Prime] in
-def padicCompletionInverse {R : Type} [CommRing R] (hc : IsAdicComplete (Ideal.span {(p : R)}) R) : PadicCompletionRing₂ p R →+* R :=
-  (RingEquiv.ofBijective (algebraMap R (PadicCompletionRing₂ p R)) (AdicCompletion.of_bijective (Ideal.span {(p : R)}) R)).symm.toRingHom
-
-omit [Fact p.Prime] in
-theorem padicCompletionInverse_algebraMap {R : Type} [CommRing R] (hc : IsAdicComplete (Ideal.span {(p : R)}) R) (x : R) :
-    padicCompletionInverse hc (algebraMap R (PadicCompletionRing₂ p R) x) = x :=
-  (RingEquiv.ofBijective (algebraMap R (PadicCompletionRing₂ p R)) (AdicCompletion.of_bijective (Ideal.span {(p : R)}) R)).symm_apply_apply x
-
 end
 end ArtinGaloisProofs.beta178

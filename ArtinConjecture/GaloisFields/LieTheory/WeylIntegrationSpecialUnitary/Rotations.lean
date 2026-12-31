@@ -20,9 +20,6 @@ def SpecialUnitaryLieBasis : Fin 3 → Matrix (Fin 2) (Fin 2) ℂ := ![!![0, 1; 
 def EmbeddedLieMatrix (c : Fin 3) (j k : Fin N) : Matrix (Fin N) (Fin N) ℂ := PlaneEmbeddingMatrix j k * SpecialUnitaryLieBasis c * (PlaneEmbeddingMatrix j k)ᴴ
 def wt (N : ℕ) : Fin 3 → ℂ := ![1, 1, 2 / N]
 
-theorem star01 (p : Prop) [Decidable p] : (starRingEnd ℂ) (if p then (1:ℂ) else 0) = if p then 1 else 0 := by
-  split_ifs <;> simp
-
 theorem PtP {j k : Fin N} (h : j ≠ k) : (PlaneEmbeddingMatrix j k)ᴴ * PlaneEmbeddingMatrix j k = 1 := by
   have e : ∀ (a : Fin N) (i : Fin 2), star (PlaneEmbeddingMatrix j k a i) = PlaneEmbeddingMatrix j k a i := fun a i => by
     simp only [PlaneEmbeddingMatrix, Matrix.of_apply]; split_ifs <;> simp

@@ -148,14 +148,6 @@ theorem isSymbol_extend (hρ : ρ.IsRep A S) (hS : IsPrimeSet K S) (hZ : IsStabl
     fun a => ⟨a.zero, a.add, a.equiv, a.unr, fun _ hz =>
       ((hρ.isContCocycle_extend B hS).2 (a.cocycle (fun g => hZ g g.2) hz)).cont⟩⟩
 
-theorem presents_Z1_extend (hρ : ρ.IsRep A S) (hS : IsPrimeSet K S) {m : Type} {D : Matrix m σ R} {u}
-    (P : Presents (ρ.Z1 A S) D u) : Presents (ρ.Z1 B S) D u := by
-  intro M _ _ _ _
-  let _ := Module.compHom M (algebraMap A R)
-  have : IsScalarTower A R M := .of_algebraMap_smul fun _ _ => rfl
-  convert P M using 1
-  exact Set.ext fun _ => hρ.isContCocycle_extend B hS
-
 theorem presents_H1_extend (hρ : ρ.IsRep A S) (hS : IsPrimeSet K S) (hZ : IsStable K Z) {m : Type} {D : Matrix m σ R} {u}
     (P : Presents (ρ.H1 A S Z) D u) : Presents (ρ.H1 B S Z) D u := by
   intro M _ _ _ _

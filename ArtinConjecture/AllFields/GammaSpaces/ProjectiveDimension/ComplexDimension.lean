@@ -125,12 +125,6 @@ theorem projectiveDimension_le_of_projective_opcycles {d : ℕ} (h : ∀ n, d < 
     ⟨_, ((K.exactAt_iff' (n + 2) (n + 1) n (by simp) (by simp)).1 (h _ hn)).liftFromProjective_comp (P := K.X (n + 1)) _ z⟩
   exact ⟨t ≫ a, Eq.symm (by simpa [ha, sub_eq_zero] using hu.symm =≫ a)⟩
 
-theorem projective_cycles {n : ℕ} (h : ∀ M, ExtZero K (n + 1) M) : Projective (K.cycles (n + 1)) := by
-  obtain ⟨b, hb⟩ := (extZero_iff n _).1 (h _) (K.pOpcycles (n + 1)) (by simp)
-  obtain ⟨s, hs⟩ := Projective.factors b (K.pOpcycles (n + 1))
-  have e : K.d (n + 1) n ≫ s ≫ K.d (n + 1) n = K.d (n + 1) n := by simpa [← hs] using hb =≫ K.fromOpcycles (n + 1) n
-  exact Retract.projective ⟨K.iCycles _, K.liftCycles (𝟙 _ - K.d (n + 1) n ≫ s) n (by simp) (by simp [e]),
-    by simp [← cancel_mono (K.iCycles _)]⟩
 end
 
 lemma extZero_sing {j m n : ℕ} (h : j + m = n) (Z M : A) : ExtZero (sing j Z) n M ↔ Subsingleton (Ext.{1} Z M m) :=

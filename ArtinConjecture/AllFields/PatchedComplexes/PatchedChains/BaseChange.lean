@@ -10,13 +10,6 @@ open ArtinAllFields.Cx (IsClassFn part princ unif IsSUnit)
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {S T : F.Lev} {N n : ℕ} {W Γ Δ : Type} [CommRing W] [Algebra ℤ_[p] W] [IsCoef p W]
   [CommGroup Γ] [TopologicalSpace Γ] [IsFiniteZpModule p Γ] [CommGroup Δ] [TopologicalSpace Δ] [IsFiniteZpModule p Δ] (κ : KroneckerClassFamily E W)
 
-theorem IsLim.exists_lift {I Λ Λ' : Type} {A B : I → Type} [∀ i, CommRing (A i)] [∀ i, CommRing (B i)] [CommRing Λ] [CommRing Λ'] [CA.IsCNL Λ]
-    [CA.IsCNL Λ'] {𝒰 : Ultrafilter I} {x : (∀ i, A i) →+* Λ} {y : (∀ i, B i) →+* Λ'} (h : IsLim 𝒰 x) (k : IsLim 𝒰 y) (φ : Λ →+* Λ')
-    (res : Function.Surjective ((IsLocalRing.residue Λ').comp φ)) {ψ : ∀ i, A i →+* B i} (e : ∀ a, (y fun i => ψ i (a i)) = φ (x a))
-    {Y : ∀ i, OperatorCalculus.Cx (A i)} {Y' : ∀ i, OperatorCalculus.Cx (B i)} (L : ∀ i, OperatorCalculus.Lift (ψ i) (Y i) (Y' i)) (hL : ∀ i, (L i).C = OperatorCalculus.tens (ψ i)) :
-    ∃ M : OperatorCalculus.Lift φ (pat x Y) (pat y Y'), ∀ f, M.map (patchedMap x f) = patchedMap y fun i => (L i).map (f i) :=
-  (Ex.exists_lift_patched_completedBaseChange h k res e L hL).imp fun _ => And.right
-
 theorem exists_stLift (δ : S.Tor (n + 1) →ₜ* Γ) (𝒮) (φ : Γ →ₜ* Δ) (i : StageIndex₂) :
     ∃ L : OperatorCalculus.Lift (StageRing.push W i.1 φ).toRingHom (stY W δ 𝒮 i) (stY W (φ.comp δ) 𝒮 i), L.C = OperatorCalculus.tens _ ∧
       (∀ T ≥ S, ∀ la : ∀ i, StageIdeles F i → StageRing W Γ i.1, IsClassFn (T.st i.2) (la i) →

@@ -143,8 +143,5 @@ def iotaMap (i : Fin r) : Rep.coind (arithmeticStabiliser D U (g i)).subtype (Re
           rw [mul_inv_rev, inv_inv]
         · rfl) }
 
-lemma iotaMap_apply (i : Fin r) (ψ : Representation.coindV (arithmeticStabiliser D U (g i)).subtype (stabRep D U ρ (g i)))
-    (x : FiniteAdelicGL₁₁ D) : (((iotaMap ρ g hcov hdis i).hom ψ : Fu D U ρ) : FiniteAdelicGL₁₁ D → M) x = iotaFun ρ g hcov i ψ x := rfl
-
 end
 end ArtinGaloisProofs.ShapiroCochainLevel

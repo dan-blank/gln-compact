@@ -243,6 +243,4 @@ theorem main (a123 : ArtinGalois.E.UnramifiedParameterMatch) (a01 : ArtinGalois.
 
 end WeilTraceSum
 
-theorem singleFormBaseChangeReduction_holds : ArtinGalois.LocalConstantInductionReductions.SingleFormBaseChangeReduction := fun _ M B O => let ⟨_, _, _, L⟩ := M.llc.2.2.1; WeilTraceSum.main B M O L
-
 end ArtinSoluble.X.Fr

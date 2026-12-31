@@ -223,6 +223,3 @@ theorem main (hW2 : ExplicitWhittakerVector) (hU : WhittakerFunctionalUnique) (h
   exact ⟨this.ge, this.le⟩
 
 end ArtinGaloisProofs.SchurOrthogonalityConstant
-
-theorem ArtinGalois.EllipticWhittakerLocal.d7Size_holds : ArtinGalois.EllipticWhittakerLocal.D7Size := fun hW2 _ _ _ hU hF hP =>
-  ArtinGaloisProofs.SchurOrthogonalityConstant.main hW2 hU hF hP

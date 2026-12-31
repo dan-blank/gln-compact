@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Topology.RelativeHomology.Reduction
+import ArtinConjecture.GaloisFields.Statements.RelativeHomology.TopDegree
 import ArtinConjecture.GaloisFields.MeasureTheory.FundamentalDomains.SlabUnfolding
 set_option autoImplicit false
 open NumberField Matrix MeasureTheory

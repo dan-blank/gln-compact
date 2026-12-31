@@ -39,8 +39,6 @@ def ThetaXiFixedCoefficients {p : ℕ} [Fact p.Prime] (B : Base p) : Prop :=
 
 def Spec : Prop := ∀ {p : ℕ} [Fact p.Prime] (B : Base p), KatzTypeMainConjecture B → ThetaXiComparison B
 
-def FixedZ : Prop := ∀ {p : ℕ} [Fact p.Prime] (B : Base p), RankOneKatzMeasure B → KatzTypeMainConjecture B → ThetaXiFixedCoefficients B
-
 def Main : Prop := ∀ {p : ℕ} [Fact p.Prime] (B : Base p), B.IsStd → ThetaXiComparison B ∧ ThetaXiFixedCoefficients B
 
 end ArtinAllFieldsProofs.C

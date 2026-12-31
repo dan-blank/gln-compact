@@ -109,15 +109,11 @@ theorem ι_apply (x : PS n A) : ι u hl x = Ideal.Quotient.mk _ (TrivSqZeroExt.i
 theorem ρ_ι (x : PS n A) : ρ u hl (ι u hl x) = π x := by rw [ι_apply, ρ_mk, TrivSqZeroExt.fst_inl]
 theorem ρ_κ (z : PS n A) : ρ u hl (κ u hl z) = 0 := by rw [κ, ρ_mk, TrivSqZeroExt.fst_inr, map_zero]
 theorem κ_add (z z' : PS n A) : κ u hl (z + z') = κ u hl z + κ u hl z' := by rw [κ, κ, κ, TrivSqZeroExt.inr_add, map_add]
-theorem κ_neg (z : PS n A) : κ u hl (-z) = -κ u hl z := by rw [κ, κ, TrivSqZeroExt.inr_neg, map_neg]
-theorem κ_sub (z z' : PS n A) : κ u hl (z - z') = κ u hl z - κ u hl z' := by rw [κ, κ, κ, TrivSqZeroExt.inr_sub, map_sub]
 theorem κ_zero : κ u hl (0 : PS n A) = 0 := by rw [κ, TrivSqZeroExt.inr_zero, map_zero]
 theorem κ_mul_κ (z z' : PS n A) : κ u hl z * κ u hl z' = 0 := by
   rw [κ, κ, ← map_mul, TrivSqZeroExt.inr_mul_inr, map_zero]
 theorem ι_mul_κ (x z : PS n A) : ι u hl x * κ u hl z = κ u hl (x * z) := by
   rw [ι_apply, κ, κ, ← map_mul, TrivSqZeroExt.inl_mul_inr, smul_eq_mul]
-theorem κ_mul_ι (x z : PS n A) : κ u hl z * ι u hl x = κ u hl (x * z) := by rw [mul_comm, ι_mul_κ]
-
 theorem l_zero {l' : PS n A → D} (h : Fn (φU.comp π) (RingHom.ker π) l') : l' 0 = 0 := by simpa using h.mul 0 0 (by simp)
 
 variable {u hl}
@@ -151,37 +147,6 @@ theorem ker_ρ {e : SquareZeroExtensionRing u hl} (he : ρ u hl e = 0) (sφ : Fu
   rw [map_add, ρ_ι, ρ_κ, add_zero] at he
   obtain ⟨z', hz'⟩ := (sφ.comp sπ) (u * l x)
   exact ⟨z' + z, by rw [ι_of_ker he hz', κ_add]⟩
-end ArtinAllFieldsProofs.LocalBlockTriangular.Ext
-
-namespace ArtinAllFieldsProofs.LocalBlockTriangular.Ext
-open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.Smo IsLocalRing
-variable {A U D : Type} [CommRing A] [CommRing U] [CommRing D] {n : ℕ}
-  {π : PS n A →+* U} {φU : U →+* D} {u : D} {l : PS n A → D} {hl : Fn (φU.comp π) (RingHom.ker π) l}
-  (sφ : Function.Surjective φU) (sπ : Function.Surjective π)
-include sφ sπ
-
-theorem cancel [IsDomain D] {W : PS n A} (hW : φU (π W) ≠ 0) {e e' : SquareZeroExtensionRing u hl} (h1 : ρ u hl e = ρ u hl e')
-    (h2 : ι u hl W * e = ι u hl W * e') : e = e' := by
-  obtain ⟨z, hz⟩ := ker_ρ (e := e - e') (by rw [map_sub, h1, sub_self]) sφ sπ
-  rw [← sub_eq_zero, hz]
-  have : κ u hl (W * z) = 0 := by rw [← ι_mul_κ, ← hz, mul_sub, h2, sub_self]
-  rw [κ_eq_zero, map_mul, map_mul] at this
-  exact κ_eq_zero.2 ((mul_eq_zero.1 this).resolve_left hW)
-
-theorem div {W xc zc : PS n A} {α u₁ : D} (hzc : φU (π zc) = φU (π W) * α) (hu : u = φU (π W) * u₁) {y : U}
-    (hy : π W * y = π xc) : ∃ Y, ρ u hl Y = y ∧ ι u hl W * Y = ι u hl xc + κ u hl zc ∧
-      ∃ x z, Y = ι u hl x + κ u hl z ∧ φU (π z) = α - u₁ * l (W * x - xc) := by
-  obtain ⟨x, rfl⟩ := sπ y
-  obtain ⟨z, hz⟩ := (sφ.comp sπ) (α - u₁ * l (W * x - xc))
-  simp only [Function.comp_apply] at hz
-  obtain ⟨z₀, h₀⟩ := (sφ.comp sπ) (u * l (W * x - xc))
-  simp only [Function.comp_apply] at h₀
-  have k : ι u hl (W * x - xc) = κ u hl z₀ := ι_of_ker (by rw [map_sub, map_mul, hy, sub_self]) h₀
-  refine ⟨ι u hl x + κ u hl z, by rw [map_add, ρ_ι, ρ_κ, add_zero], ?_, x, z, rfl, hz⟩
-  rw [mul_add, ι_mul_κ, ← map_mul, show W * x = xc + (W * x - xc) by ring, map_add, k, add_assoc, ← κ_add]
-  congr 1
-  rw [κ_eq_iff, map_add, map_add, map_mul, map_mul, h₀, hz, hzc, hu]
-  ring
 end ArtinAllFieldsProofs.LocalBlockTriangular.Ext
 
 namespace ArtinAllFieldsProofs.LocalBlockTriangular.Ext

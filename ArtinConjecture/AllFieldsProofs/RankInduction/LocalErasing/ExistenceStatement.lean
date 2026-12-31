@@ -35,10 +35,4 @@ def ExistHalf (L : ∀ v : WildPrime F, LocBasis v.1) (𝔠 : Cond F) (Z : WildP
       RingHom.ker π ≤ sat (Ideal.span (Set.range e)) (Ideal.comap π (𝔭.map (Ideal.Quotient.mk (conditionLocalIdeal O 𝔠)))) ∧
       π (Matrix.of fun i k => d i (e k)).det ∉ 𝔭.map (Ideal.Quotient.mk (conditionLocalIdeal O 𝔠))
 
-def ExistHalfGoal : Prop :=
-  ∀ (L : ∀ v : WildPrime F, LocBasis v.1) (𝔠 : Cond F) (_ : 𝔠.Valid n) (_ : F.F1) (Z : WildPrime F → Set ℕ)
-    (_ : ∀ v ∈ 𝔠.tie, Z v ⊆ {n / 2} ∨ Z v = .univ) (𝔭 : Ideal (𝕃 O F n)) (_ : 𝔭.IsPrime) (_ : conditionLocalIdeal O 𝔠 ≤ 𝔭)
-    (_ : (uL O F n).Avoids O 1 𝔭) (hle : conditionLocalIdeal O { 𝔠 with cut := 𝔠.cut ⊔ Z } ≤ (conditionLocalIdeal O 𝔠).comap ((ArtinAllFieldsProofs.ErasingSubstitution.eraseLoc O n Z).hom O)),
-    ExistHalf O L 𝔠 Z 𝔭 hle
-
 end ArtinAllFieldsProofs.LocalErasingSmoothness

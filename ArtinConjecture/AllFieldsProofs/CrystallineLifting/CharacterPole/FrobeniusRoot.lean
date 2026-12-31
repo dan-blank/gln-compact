@@ -21,9 +21,6 @@ theorem coe_unitFrobenius_iterate (w : (EichlerShimuraIwahori.BQ p)ˣ) (n : ℕ)
 def HasFrobeniusRootPeriod (H : Subgroup (Γ p)) (μ : Γ p → (Qp p)ˣ) (f : ℕ) (c : (Qp p)ˣ) : Prop :=
   ∃ w : (EichlerShimuraIwahori.BQ p)ˣ, (∀ g ∈ H, uA (μ g) * uS g w = w) ∧ (uF (p := p))^[f] w = w * uA c
 
-theorem HasFrobeniusRootPeriod.congr (h : HasFrobeniusRootPeriod H μ f c) (e : ∀ g ∈ H, ν g = μ g) : HasFrobeniusRootPeriod H ν f c :=
-  let ⟨w, a, b⟩ := h; ⟨w, fun g hg => by rw [e g hg, a g hg], b⟩
-
 theorem HasFrobeniusRootPeriod.mul (h : HasFrobeniusRootPeriod H μ f c) (k : HasFrobeniusRootPeriod H ν f d) : HasFrobeniusRootPeriod H (μ * ν) f (c * d) := by
   obtain ⟨w, a, b⟩ := h
   obtain ⟨v, a', b'⟩ := k

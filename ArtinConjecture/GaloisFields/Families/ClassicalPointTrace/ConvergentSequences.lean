@@ -39,8 +39,6 @@ end cv
 variable {B : Base} {D : Datum B} {c : Coef B}
 def ToConvergentSeqHom (f : ∀ n, AbstractLevelHeckeAlgebra D c n →+* Ql B.p) (y0 : bT D c →+* Ql B.p) (hf : IsLim y0 f) : bT D c →+* Cv B.p :=
   (RingHom.pi fun n => (f n).comp (prT D c n)).codRestrict (Cv B.p) fun t => ⟨y0 t, hf t⟩
-theorem convergentSeqEval_toConvergentSeqHom (f : ∀ n, AbstractLevelHeckeAlgebra D c n →+* Ql B.p) (y0 : bT D c →+* Ql B.p) (hf : IsLim y0 f) (n : ℕ) (t : bT D c) :
-    convergentSeqEval n (ToConvergentSeqHom f y0 hf t) = f n (t n) := rfl
 theorem convergentSeqLimit_toConvergentSeqHom (f : ∀ n, AbstractLevelHeckeAlgebra D c n →+* Ql B.p) (y0 : bT D c →+* Ql B.p) (hf : IsLim y0 f) (t : bT D c) :
     convergentSeqLimit (ToConvergentSeqHom f y0 hf t) = y0 t := convergentSeqLimit_eq (hf t)
 

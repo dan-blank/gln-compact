@@ -56,9 +56,6 @@ theorem stable_radicalSubmodule [IsLocalRing A] {ρ : P → M →ₗ[A] M} {X : 
   rw [radicalSubmodule, Submodule.map_sup]
   exact sup_le_sup (stab_smul h _ q) (stable_augmentationSubmodule h q)
 
-theorem radicalSubmodule_le_of_stable [IsLocalRing A] {ρ : P → M →ₗ[A] M} {X : Submodule A M} (h : Stab ρ X) : radicalSubmodule ρ X ≤ X :=
-  sup_le (Submodule.smul_le_right) (augmentationSubmodule_le_of_stable h)
-
 theorem map_radicalSubmodule_le [IsLocalRing A] {N : Type} [AddCommGroup N] [Module A N] (ρ : P → M →ₗ[A] M) (σ : P → N →ₗ[A] N)
     (f : M →ₗ[A] N) (hf : ∀ q, f ∘ₗ ρ q = σ q ∘ₗ f) (X : Submodule A M) : (radicalSubmodule ρ X).map f ≤ radicalSubmodule σ (X.map f) := by
   rw [radicalSubmodule, radicalSubmodule, Submodule.map_sup, Submodule.map_smul'']

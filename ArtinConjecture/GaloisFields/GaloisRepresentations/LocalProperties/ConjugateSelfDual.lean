@@ -12,11 +12,6 @@ theorem hecke_zero {F : Fld} [NumberField F] (v : RamanujanSelberg.Pl F) (a : Mu
     RegularReciprocity.St.heckePoly 0 v a = AutomorphicRepresentationsGL.polyOf a := by
   simp [RegularReciprocity.St.heckePoly, AutomorphicRepresentationsGL.polyOf]
 
-theorem map_symm_map (ι : Ql p ≃+* ℂ) (q : Polynomial ℂ) : (q.map ι.symm.toRingHom).map ι.toRingHom = q := by
-  rw [Polynomial.map_map]
-  have : ι.toRingHom.comp ι.symm.toRingHom = RingHom.id ℂ := by ext z; simp
-  rw [this, Polynomial.map_id]
-
 theorem polyOf_map_symm (ι : Ql p ≃+* ℂ) (a : Multiset ℂ) :
     (AutomorphicRepresentationsGL.polyOf a).map ι.symm.toRingHom = AutomorphicRepresentationsGL.GaloisRepresentationBasics.pol (a.map ι.symm) := by
   simp [AutomorphicRepresentationsGL.polyOf, AutomorphicRepresentationsGL.GaloisRepresentationBasics.pol, Polynomial.map_multiset_prod, Multiset.map_map, Function.comp_def]

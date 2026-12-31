@@ -69,8 +69,6 @@ theorem jFin_val (u : RamanujanSelberg.Pl k) (y : GL (Fin N) (u.adicCompletion k
 
 theorem rho_val (x : RamanujanSelberg.G k N) (i j : Fin N) : (ArtinGaloisProofs.ThetaSpectralExpansion.rho x).val i j = (x.val i j).1 := rfl
 
-theorem io_map_one (g : GlobalChoices k) (w : RamanujanSelberg.Pl k) : (io g w : GL (Fin N) _ ≃* _) 1 = 1 := map_one _
-
 theorem exists_diagonal_bar_invariant_translation (g : GlobalChoices k) (w : RamanujanSelberg.Pl k) (hw : conjOf w ≠ w) (t₁ : GL (Fin N) (w.adicCompletion k))
     (hd : t₁.val.IsDiag) : ∃ tv : RamanujanSelberg.G k N, (∀ u, u ≠ w → u ≠ conjOf w → cpt u tv = 1) ∧
       (∀ a b, (tv.val a b).1 = if a = b then 1 else 0) ∧ cpt w tv = t₁ ∧ io g w (cpt (conjOf w) tv) = t₁ ∧

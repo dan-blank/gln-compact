@@ -55,9 +55,6 @@ end basic
 section gen
 variable {p : ℕ} [hp : Fact p.Prime] {R k : Type} [CommRing R] [Field k] {f : R →+* k} {s : Set R}
 
-theorem charP_of_mem (h : f (p : R) = 0) : CharP k p :=
-  (CharP.charP_iff_prime_eq_zero hp.out).2 (by simpa using h)
-
 def Gen (p : ℕ) {n : ℕ} (g : Fin n → R) : Prop := ∀ r, ∃ (a : Fin n → R) (b : R), r = (∑ i, a i ^ p * g i) + p * b
 
 variable {n : ℕ} {g : Fin n → R}

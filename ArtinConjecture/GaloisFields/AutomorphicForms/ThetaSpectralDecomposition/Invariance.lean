@@ -89,7 +89,4 @@ theorem inv : ArtinGaloisProofs.ThetaSpectralExpansion.Inv := by
   simp only [ArtinGalois.SliceCentralCharacter.GlobalChoices.bar, Matrix.GeneralLinearGroup.map_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
   exact cc g.c g.hc _
 
-theorem reduced (hA : ArtinGaloisProofs.ThetaSpectralExpansion.ThetaHeckeWordExpansion) (hD : ArtinGaloisProofs.ThetaSpectralExpansion.TranslatedThetaFiniteDecomposition) : ArtinGalois.BaseChangeLemmaOfInputs.GSpecN :=
-  ArtinGaloisProofs.ThetaSpectralExpansion.assembleFin inv hA hkFin hD
-
 end ArtinGaloisProofs.ThetaSpectralExpansion

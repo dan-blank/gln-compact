@@ -65,10 +65,5 @@ def Pol [CanP] : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B) (A : F0 D) (H
       ∀ a, ∃ p q : (WeightDiamondIwasawaAlgebra D c)[X], q.eval₂ (sX C ls hls) (mkX C ls hls (tB l)) ∉ Q ∧
         q.eval₂ (sX C ls hls) (mkX C ls hls (tB l)) * a - p.eval₂ (sX C ls hls) (mkX C ls hls (tB l)) ∈ Q
 
-def N_Sep : Prop := ∀ [CanP], Up → AutomorphicInputs → CoefficientRingProperties → WeightRingProperties → FamilyThroughAnchorTheorems → ArtinGalois.FA.CharpolyRootsAtPoint → ApiRec → FamilyLevelIndependence → FamilyBaseChangeTheorem → FamilyChangeOfDatum → Sep
-def N_Kap : Prop := ∀ [CanP], Up → AutomorphicInputs → CoefficientRingProperties → WeightRingProperties → FamilyThroughAnchorTheorems → ArtinGalois.FA.CharpolyRootsAtPoint → ApiRec → FamilyLevelIndependence → FamilyBaseChangeTheorem → FamilyChangeOfDatum → Kap
 def N_Lev : Prop := ∀ [CanP], Up → AutomorphicInputs → CoefficientRingProperties → WeightRingProperties → FamilyThroughAnchorTheorems → ArtinGalois.FA.CharpolyRootsAtPoint → ApiRec → FamilyLevelIndependence → FamilyBaseChangeTheorem → FamilyChangeOfDatum → Lev
-def N_Pol : Prop := ∀ [CanP], Up → AutomorphicInputs → CoefficientRingProperties → WeightRingProperties → FamilyThroughAnchorTheorems → ArtinGalois.FA.CharpolyRootsAtPoint → ApiRec → FamilyLevelIndependence → FamilyBaseChangeTheorem → FamilyChangeOfDatum → Pol
-
-def N_join : Prop := N_Kap → N_Lev → N_Pol → N_Sep → N_F12_3
 end ArtinGalois.Fam.F12_three

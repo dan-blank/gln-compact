@@ -232,26 +232,6 @@ theorem shuffle_simp {a : List P → MooreTotalModule A} {b : List Q → MooreTo
   rw [ha.comp f (inc_map i monotone_fst) u, hb.comp g (inc_map i monotone_snd) v]
   simp only [List.map_map]; rfl
 
-theorem shuffle_mem (u : a ∈ DifferentialGrading.X m) (v : b ∈ DifferentialGrading.X n) : μ.shuffle a b ∈ DifferentialGrading.X (m + n) := by
-  rw [μ.shuffle_eq u v, eilenbergZilber_congr₂ (c' := fun r => if r.length = m + n + 1 then μ.lev (face (r.map Prod.fst) a) (face (r.map Prod.snd) b) else 0)
-    fun r _ e _ _ => (if_pos (by simp at e; omega)).symm]
-  refine shuffle_mem_of_inc (increasing_range m) (increasing_range n) fun r i _ _ => ?_
-  split_ifs with e
-  exacts [(μ.simp_cross (simp_face a) (simp_face b)).mem' i e, zero_mem _]
-
-theorem d_shuffle (u : a ∈ DifferentialGrading.X m) (b) : d (μ.shuffle a b) = μ.shuffle (d a) b + (-1 : ℤ) ^ m • μ.shuffle a (d b) := by
-  induction b using hind with
-  | add x y i j => simp only [map_add, i, j, smul_add]; abel
-  | of n b v =>
-    have k (c c' : List ℕ → MooreTotalModule C) (n) (h : ∀ t, Inc t → c t = c' t) : cob c (rg n) = cob c' (rg n) := by
-      rw [← sub_eq_zero, ← cob_sub]
-      exact cob_mem_sublist (S := ⊥) fun t u => sub_eq_zero.2 (h t ((increasing_range n).sublist u))
-    rw [μ.shuffle_eq u v, map_eilenbergZilber₂, shuffle_congr_of_inc (increasing_range m) (increasing_range n) fun r i _ _ => (μ.simp_cross (simp_face a) (simp_face b)).d_eq i, ez_cob_eq_cob_sub_sign_smul_cob,
-      ← k _ _ m fun t i => μ.shuffle_simp (simp_face a) (simp_face b) i (increasing_range n),
-      ← k _ _ n fun t i => μ.shuffle_simp (simp_face a) (simp_face b) (increasing_range m) i, d_eq_cob u, d_eq_cob v, map_cob (μ.shuffle a),
-      ← μ.shuffle.flip_apply (cob _ _), map_cob]
-    simp [face_range₂ u, face_range₂ v, pow_succ]
-
 theorem map_shuffle (ν : Pair A' B' C') (f : A ⟶ A') (g : B ⟶ B') (h : C ⟶ C')
     (e : ∀ n x y, h.app n (μ.mul n x y) = ν.mul n (f.app n x) (g.app n y)) (a b) : smap h (μ.shuffle a b) = ν.shuffle (smap f a) (smap g b) := by
   induction a using hind with | add x y i j => simp only [map_add, LinearMap.add_apply, i, j] | of m a u

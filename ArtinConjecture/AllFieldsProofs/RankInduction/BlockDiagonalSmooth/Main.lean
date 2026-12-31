@@ -10,10 +10,6 @@ open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinSo
 section
 variable {p : ℕ} [Fact p.Prime] {O : Type} [CommRing O] [IsScal p O] {D : Setting p} {n b : ℕ}
 
-theorem local_of_comp {R S T : Type} [CommRing R] [CommRing S] [CommRing T] (f : S →+* T) (g : R →+* S)
-    [IsLocalHom (f.comp g)] : IsLocalHom g :=
-  ⟨fun a ha => IsUnit.of_map (f.comp g) a (ha.map f)⟩
-
 theorem block_c (h : b + 2 * D.b ≤ n) {R : Type} [CommRing R] (P : Loc D.K n R) (v : DistinguishedWildPrimes D) (g : Dec v.1.1) (i k) :
     (P.block D b).c v g i k = W P.t (up v.1.1) (sh b i) (sh b k) * (P.c v.1 g).y (sh b i) (sh b k) := by
   rw [← triangleWeightedMatrix_apply]

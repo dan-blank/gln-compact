@@ -25,8 +25,6 @@ theorem galoisActVertex_mul (τ τ' : G) (v : B.V) : B.galoisActVertex (τ * τ'
 theorem galoisActVertex_actVx (τ : G) (γ) (v : B.V) : B.galoisActVertex τ (B.actVx γ v) = B.actVx (generalLinearEmbeddingMap (ArtinAllFields.Cx.gal K τ) γ) (B.galoisActVertex τ v) := by
   ext1 <;> simp [galoisActVertex, actVx, Set.image_image, B.comm]
 
-theorem valid_core {π : Submodule R (GA K N → Q₀ → R)} : (B.core X (coef T (cong p K N) π)).Valid := (TubeChains.inside_core _ π).valid
-
 namespace IsTube
 variable (t : B.IsTube Y S i σ U n θ)
 include t

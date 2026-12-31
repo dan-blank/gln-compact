@@ -299,13 +299,4 @@ theorem one_pos (hv : Wild v) (L : LocBasis v) [IsCNL A] (hp : (p : A) ∈ maxim
     have eq := Submodule.eq_of_le_of_finrank_eq le (by rw [hW, rk])
     exact ⟨l, fun c => by rw [mem, eq, LinearMap.mem_ker], by simp [hl, he]⟩
 
-theorem isEps_iff_of_charP [IsCNL A] (hp0 : (p : κ) = 0) (ψ : ℤ_[p] →+* A) (χ : Dec v →* A) :
-    IsEps ψ χ κ ↔ ∀ g : Dec v, algebraMap A κ (χ g) = 1 := by
-  have e (g : Dec v) : algebraMap A κ (ψ (F.ε g.1)) = 1 := by
-    obtain ⟨c, hc⟩ := F.mu g.1.1 g.1.2
-    have : (F.ε g.1 : ℤ_[p]) = 1 + p * c := by
-      rw [← hc]; simp [Fld.ε]
-    rw [this, map_add, map_one, map_mul, map_natCast, map_add, map_one, map_mul, map_natCast, hp0, zero_mul, add_zero]
-  simp only [IsEps, e]
-
 end ArtinAllFieldsProofs.LocalErasingSmoothness

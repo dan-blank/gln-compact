@@ -112,10 +112,6 @@ theorem val_mem_iff [IsLocalRing R] {g : 𝕋 (OO W) D.K n →+* R} {val} (k : (
 
 end ModuleLinkage
 
-theorem LinkedAt.linked {M} (h : LinkedAt 𝔞 𝔶 b M) : Linked 𝔞 𝔶 b M := by
-  obtain ⟨o, R, _, _, g, val, k, ⟨m, z⟩, c, h⟩ := h
-  exact ⟨o, m, fun f K => h f (K R g val k z c)⟩
-
 theorem apart_of_at (G : 𝔞.Generic A 𝔶 b) (N : Nice ((blk D b).locus 𝔶 S) 𝔷 𝔶) (h : ∀ M, LinkedAt 𝔞 𝔶 b M → ¬ Meets 𝔞 𝔶 M 𝔷) (l : 𝔮 ≤ 𝔷) :
     Apart 𝔱 n b S (𝔞.set n) ((blk D b).locus 𝔶 S) 𝔮 := fun m => by
   have inn := JetComparison.inner (b := b) G.unob
@@ -154,8 +150,5 @@ theorem apart_of_at (G : 𝔞.Generic A 𝔶 b) (N : Nice ((blk D b).locus 𝔶 
       rw [show (fun l => ψ (θ (𝔞.ops n l))) = _ from funext fun l => congrFun u.symm _]
       exact char_eq _ (𝔞.ops n) k (residue R) (ThetaCoefficients.val_one o.has) (ModuleLinkage.val_mul 𝔞 o su)) pr eq.symm (un fun z => ht (N.ge z))
   exact (thin_of k (mem_range 𝔞 _ _) rfl thin).imp_left fun e => by rwa [e]
-
-theorem apart_of (G : 𝔞.Generic A 𝔶 b) (N : Nice ((blk D b).locus 𝔶 S) 𝔷 𝔶) (h : ∀ M, Linked 𝔞 𝔶 b M → ¬ Meets 𝔞 𝔶 M 𝔷) (l : 𝔮 ≤ 𝔷) :
-    Apart 𝔱 n b S (𝔞.set n) ((blk D b).locus 𝔶 S) 𝔮 := apart_of_at G N (fun M k => h M k.linked) l
 
 end ArtinAllFields.EF.Rat.LinkedModules

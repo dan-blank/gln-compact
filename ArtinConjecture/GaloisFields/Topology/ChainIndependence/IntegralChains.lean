@@ -191,18 +191,3 @@ theorem label_eq (hH : ArtinGalois.HomologousChainsHadamardShortVectors.Hadamard
   exact hcyc
 
 end ArtinGaloisProofs.IntegralChainIndependence
-
-open ArtinGaloisProofs.IntegralChainIndependence ArtinGalois.Z ArtinGalois.FundamentalChainEigenclass ArtinGalois.FundamentalChainRealization ArtinSoluble in
-theorem ArtinGalois.IntegralHomologousChains.independenceOfIntegralChains_holds : ArtinGalois.IntegralHomologousChains.IndependenceOfIntegralChains := by
-  unfold ArtinGalois.IntegralHomologousChains.IndependenceOfIntegralChains
-  intro hZ hH K _ _ N X o c c' ch ch' L L' hS hp hp' A _ d hcob hns hinv
-  obtain ⟨hc0, hc1, hF, hsm, hL⟩ := hp
-  obtain ⟨hc0', hc1', hF', hsm', hL'⟩ := hp'
-  rw [integ_labelSimplexChain_eq_ev L' ch' (fun σ h => hF'.1 σ h), integ_labelSimplexChain_eq_ev L ch (fun σ h => hF.1 σ h)]
-  rcases le_total c' c with hle | hle
-  · obtain ⟨P, R, hP, hR, hid⟩ := hZ K N X o c ch c' ch' hS hc0 hc1 hF hsm hc0' hle hF' hsm'
-    rw [chain_eq hinv hns hcob hH hS hL ch ch' P R hP hR hid]
-    exact label_eq hinv hns hcob hH hS hL hL' o c' hc1' ch' hF' hsm'
-  · obtain ⟨P, R, hP, hR, hid⟩ := hZ K N X o c' ch' c ch hS hc0' hc1' hF' hsm' hc0 hle hF hsm
-    rw [chain_eq hinv hns hcob hH hS hL' ch' ch P R hP hR hid]
-    exact label_eq hinv hns hcob hH hS hL hL' o c hc1 ch hF hsm

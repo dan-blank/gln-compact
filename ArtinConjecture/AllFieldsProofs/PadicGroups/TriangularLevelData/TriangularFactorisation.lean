@@ -122,21 +122,11 @@ theorem p_ne [Fact p.Prime] (w : Pl E) : (p : Fv E w) ≠ 0 := by
   rw [← map_natCast (algebraMap E (Fv E w)), ne_eq, _root_.map_eq_zero]
   exact Nat.cast_ne_zero.2 (Nat.Prime.ne_zero Fact.out)
 
-theorem finite_above [Fact p.Prime] : {w : Pl E | (p : 𝓞 E) ∈ w.asIdeal}.Finite := by
-  have h := Ideal.finite_factors (R := 𝓞 E) (I := Ideal.span {(p : 𝓞 E)})
-    (by simpa using (Nat.Prime.ne_zero (Fact.out : p.Prime)))
-  exact h.subset fun w hw => by simpa [Ideal.dvd_span_singleton] using hw
-
 def IsCongruentOneModPrimePower (p b : ℕ) (w : Pl E) (g : Matrix (Fin N) (Fin N) (Fv E w)) : Prop :=
   ∀ i j, ∃ y ∈ w.adicCompletionIntegers E, g i j = (if i = j then 1 else 0) + (p : Fv E w) ^ b * y
 
 theorem IsCongruentOneModPrimePower.one (w : Pl E) : IsCongruentOneModPrimePower p b w (1 : Matrix (Fin N) (Fin N) (Fv E w)) := fun i j =>
   ⟨0, zero_mem _, by simp [one_apply]⟩
-
-theorem IsCongruentOneModPrimePower.entry {w : Pl E} {g : Matrix (Fin N) (Fin N) (Fv E w)} (h : IsCongruentOneModPrimePower p b w g) (j : Fin N) :
-    ∃ y ∈ w.adicCompletionIntegers E, g j j = 1 + (p : Fv E w) ^ b * y := by
-  obtain ⟨y, hy, e⟩ := h j j
-  exact ⟨y, hy, by simpa using e⟩
 
 theorem exists_ldu_of_congruent_one [Fact p.Prime] (hb : 0 < b) {w : Pl E} (hw : (p : 𝓞 E) ∈ w.asIdeal)
     {g : GL (Fin N) (Fv E w)} (hg : IsCongruentOneModPrimePower p b w g.val) :

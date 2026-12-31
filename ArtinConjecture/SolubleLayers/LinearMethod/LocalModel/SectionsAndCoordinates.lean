@@ -27,9 +27,6 @@ abbrev B1 : Cover p K (Fin 1) := Λ.T.G 0 (Nat.zero_le _)
 
 def prod (x : Fin F.a → Λ.B1.X) : Fin F.a → 𝔈.X := Λ.iso (Λ.T.prod F.m (Nat.le_add_right _ _) x)
 
-def matProd {N : ℕ} (x : Fin F.a → Matrix (Fin N) (Fin N) Λ.B1.X) (i : F.Idx N) : 𝔈.X :=
-  ∑ w : Fin (F.a + 1) → Fin N with w 0 = i.2.1 ∧ w (Fin.last _) = i.2.2, Λ.prod (fun j => x j (w j.castSucc) (w j.succ)) i.1
-
 def det {n : ℕ} (h : n ≤ F.m + F.a) (x : Matrix (Fin (n + 1)) (Fin (n + 1)) Λ.B1.X) : (Λ.T.G n h).X :=
   ∑ w : Equiv.Perm (Fin (n + 1)), Equiv.Perm.sign w • Λ.T.prod n h fun i => x (w i) i
 
@@ -39,10 +36,6 @@ def per (σ τ : Emb p K) : ℂ_[p] :=
   if τ = σ then Λ.c σ ^ 2 / p ^ rot (side σ) * ∏ τ' ∈ Finset.univ.erase σ, Λ.l σ (Λ.t τ') else (Λ.l τ (Λ.t σ))⁻¹
 
 def coord (σ τ : Emb p K) (x : Λ.B1.X) : ℂ_[p] := Λ.per σ τ * Λ.l τ x
-
-def leg (σ : Emb p K) (δ : Kˣ →ₜ* ℂ_[p]ˣ) (Φ : Kˣ → ℂ_[p]) : M p (Fin 1) :=
-  (∏ τ, Λ.per σ τ ^ (-integerWeights δ τ)) •
-    Λ.B1.frac (fun _ => cEmb σ) (Λ.t σ) (ext0 fun u => Φ u / sm δ u) (Function.extend cEmb (integerWeights δ) 0)
 
 end Legs
 end ArtinSoluble.L.Loc

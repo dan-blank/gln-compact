@@ -24,11 +24,4 @@ def IsPartialUpOperator (U : Subgroup (FiniteAdelicGL₁₁ D)) (ρ : Representa
   IsUnif π ∧ ∀ t, IsLocAt D w (Matrix.diagonal fun j => if j.val < i then (if Str D w then π else π⁻¹) else 1) t →
     IsDoubleCosetOperatorOnReps D U ρ t A ψ
 end p5
-def PartialUpOperatorsCommute : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B) (W0 : BasicWeightData D) (n : ℕ) (𝔞 : Ideal (LevelWeightDiamondAlgebra D c n)) (cc : ℕ),
-  OpHyp D c W0 n 𝔞 cc → ∀ w : RamanujanSelberg.Pl D.K, D.LiesAbovePlaceSet₂ D.P w →
-  (∀ i π, 1 ≤ i → i ≤ D.N - 1 → IsUnif π → ∃ ψ, IsPartialUpOperator D (LevelSubgroup D n cc) (coefficientModuleRep D c W0 n 𝔞 cc) w i π (normalisedDiagonalAction D c W0 n 𝔞 w i π) ψ) ∧
-  ∀ (i j : ℕ) (π π' : w.adicCompletion D.K) (ψ ψ' : FuR D (LevelSubgroup D n cc) (coefficientModuleRep D c W0 n 𝔞 cc) ⟶ FuR D (LevelSubgroup D n cc) (coefficientModuleRep D c W0 n 𝔞 cc)),
-    IsPartialUpOperator D _ _ w i π (normalisedDiagonalAction D c W0 n 𝔞 w i π) ψ →
-    (IsPartialUpOperator D _ _ w j π' (normalisedDiagonalAction D c W0 n 𝔞 w j π') ψ' ∨ (∃ w', w' ≠ w ∧ IsLocalOperatorOnDomain D c W0 n 𝔞 cc w' ψ') ∨
-      ∃ hh : RamifiedHeckeFunction D c W0, IsHeckeAlgebraOperator D c W0 n 𝔞 cc hh ψ') → ψ ≫ ψ' = ψ' ≫ ψ
 end ArtinGalois.Fam

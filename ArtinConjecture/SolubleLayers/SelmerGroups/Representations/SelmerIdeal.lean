@@ -12,9 +12,6 @@ namespace Selmer
 theorem balanced_xi (hK : K ≤ E.E) (hS : IsLevel K S) : IsBalanced E K S (S \ E.P) :=
   .xi hK hS
 
-theorem balanced_tilde (hK : K ≤ E.E) (hS : IsLevel K S) : IsBalanced E K S E.ConjugatePlaces :=
-  .tilde hK hS
-
 theorem balanced_compl (h : IsBalanced E K S Z) : IsBalanced E.star K S (S \ Z) :=
   ⟨h.le, h.level, stable_diff h.level.stable h.stable,
     E.star_Pbar_eq_P ▸ fun _ hw => ⟨h.level.pPlaces_subset (E.P_subset hw), fun hz => (h.upper hz).2 hw⟩,
@@ -54,16 +51,6 @@ theorem selIdeal_mul (hp : p ≠ 2) (hZ : IsBalanced E K S Z) [DecidableEq σ] {
 theorem selIdeal_congr (hp : p ≠ 2) (hZ : IsBalanced E K S Z) (hρ : ρ.IsRep A S) (hρ' : ρ'.IsRep A S)
     (h : ∀ g, (ρ g).charpoly = (ρ' g).charpoly) : ρ.selmerDetIdeal A S Z = ρ'.selmerDetIdeal A S Z := by
   simpa using selIdeal_prod hp hZ hρ (fun _ : Unit => hρ') (by simpa using h)
-
-omit [Fact p.Prime] [CA.IsCNL A] in
-theorem isRep_induce (hS : IsStable K S) (hu : UnramOutside K L S) [DecidableEq σ] {t : σ → 𝔾 p}
-    (ht : IsCosetReps K.toSubgroup L t) {r : MatRep L.toSubgroup ι R} (hr : r.IsRep A S) : (r.induce ht).IsRep A S :=
-  isRep_induce' ht hS hu hr
-
-theorem selIdeal_induce (hZ : IsBalanced E K S Z) (hu : UnramOutside K L S) [DecidableEq σ] {t : σ → 𝔾 p}
-    (ht : IsCosetReps K.toSubgroup L t) {r : MatRep L.toSubgroup ι R} (hr : r.IsRep A S) :
-    (r.induce ht).selmerDetIdeal A S Z = r.selmerDetIdeal A S Z :=
-  selIdeal_induce' ht hZ.level.stable hZ.stable hu
 
 theorem selIdeal_res_abelian (hp : p ≠ 2) (hZ : IsBalanced E K S Z) (hL : L.toSubgroup ≤ K) (hu : UnramOutside K L S)
     (hρ : ρ.IsRep A S) {O : Type} [CommRing O] [IsDomain O] (f : O →+* R) {η : σ → K.toSubgroup →* Oˣ}
@@ -140,13 +127,6 @@ theorem selIdeal_conj {K L : Subgroup (𝔾 p)} (ρ : MatRep K ι R) (g : 𝔾 p
     {S' Z' : Set (Place p)} (hS : ∀ w, g • w ∈ S ↔ w ∈ S') (hZ : ∀ w, g • w ∈ Z ↔ w ∈ Z') :
     (ρ.conj g fun x => (h x).2).selmerDetIdeal A S' Z' = ρ.selmerDetIdeal A S Z :=
   selIdeal_conj' ρ g h hS hZ
-
-theorem XiTilde_conj_tate (hp : p ≠ 2) (hK : K ≤ E.E) (hS : IsLevel K S) (hρ : ρ.IsRep A S) {c : 𝔾 p} (hc : c ∉ E.E)
-    (h : ∀ x, c * x * c⁻¹ ∈ K.toSubgroup ↔ x ∈ K.toSubgroup) (hcS : ∀ w, c • w ∈ S ↔ w ∈ S) :
-    ((ρ.tate A).conj c fun x => (h x).2).XiTilde A E S = ρ.SelmerDeterminant A E S := by
-  unfold MatRep.XiTilde MatRep.SelmerDeterminant MatRep.selmerDetGenerator
-  rw [selIdeal_conj _ c h hcS fun _ => E.smul_mem_P hc, ← selIdeal_tate hp (.xi hK hS) hρ,
-    Set.diff_diff_cancel_left (E.P_subset.trans hS.pPlaces_subset)]
 
 theorem selIdeal_relax (hp : p ≠ 2) {Z' : Set (Place p)} (hZ : IsBalanced E K S Z) (hZ' : IsBalanced E K S Z')
     (hle : Z ⊆ Z') (hρ : ρ.IsRep A S)

@@ -88,16 +88,6 @@ theorem ofFn_prod_tri (t : Fin n → R) {up : Bool} (F : Fin (n + 1) → Mat n R
     obtain ⟨i, rfl⟩ := List.mem_ofFn.1 hx
     exact Submodule.sub_mem _ (hF i) (Submodule.smul_mem _ _ one_mem_tri)
 
-theorem hasFlag_tri {D : Type} (t : Fin n → R) (up : Bool) (y : D → Mat n R) (h : ∀ g, y g ∈ tri n R up) :
-    HasFlag (fun g => Ot.of t (y g)) fun i g => y g (side up i) (side up i) := by
-  intro g
-  rw [ofFn_prod_tri t (up := up) (fun i => y (g i)) (fun i => y (g i) (side up i) (side up i)) fun i => h (g i),
-    prod_zero_of_flag (side up), map_zero]
-  · intro i l k hlk
-    have ho := side_symm_lt_iff.1 hlk
-    simp [h (g i) l k ho, show l ≠ k by rintro rfl; simp at hlk]
-  · intro i; simp
-
 theorem hasFlag_of_upper {D : Type} (e : Equiv.Perm (Fin (n + 1))) (y : D → Mat n R)
     (hF : ∀ g l k, e.symm k < e.symm l → y g l k = 0) :
     HasFlag y fun i g => y g (e i) (e i) := by

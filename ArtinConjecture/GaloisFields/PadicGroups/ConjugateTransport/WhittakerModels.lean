@@ -89,11 +89,6 @@ theorem mS_mE_eq_self (w : RamanujanSelberg.Pl k) (r : ℕ) (g : (LocalCorrespon
   change (E w).symm (E w (g.val i j)) = g.val i j
   exact (E w).symm_apply_apply _
 
-theorem mE_mS_eq_self (w : RamanujanSelberg.Pl k) (r : ℕ) (g : (LocalCorrespondence.lf w).G r) : mE w r (mS w r g) = g := by
-  refine Units.ext (Matrix.ext fun i j => ?_)
-  change (E w) ((E w).symm (g.val i j)) = g.val i j
-  exact (E w).apply_symm_apply _
-
 theorem mS_surjective (w : RamanujanSelberg.Pl k) (r : ℕ) : Function.Surjective (mS w r) := fun g => ⟨mE w r g, mS_mE_eq_self w r g⟩
 
 theorem continuous_conjPlaceMap (w : RamanujanSelberg.Pl k) (r : ℕ) : Continuous (mS w r) := by
@@ -105,9 +100,6 @@ def tr (w : RamanujanSelberg.Pl k) {r : ℕ} (σb : LocalCorrespondence.Irr (Loc
   π := σb.π.comp (mS w r)
   smooth a := (σb.smooth a).preimage (continuous_conjPlaceMap w r)
   irr := irr_comp σb.π (mS w r) (mS_surjective w r) σb.irr
-
-theorem tr_pi (w : RamanujanSelberg.Pl k) {r : ℕ} (σb : LocalCorrespondence.Irr (LocalCorrespondence.lf (ArtinGalois.PW.conjOf w)) r) (g : (LocalCorrespondence.lf w).G r) (a : σb.V) :
-    (tr w σb).π g a = σb.π (mS w r g) a := rfl
 
 theorem trp_self_tr (w : RamanujanSelberg.Pl k) {r : ℕ} (σb : LocalCorrespondence.Irr (LocalCorrespondence.lf (ArtinGalois.PW.conjOf w)) r) :
     ArtinGalois.AutomorphicHeckeAnalysis.L8.IsConjugateTransport₂ σb (tr w σb) := by

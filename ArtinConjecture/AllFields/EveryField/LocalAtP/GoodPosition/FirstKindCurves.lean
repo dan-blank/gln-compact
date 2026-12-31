@@ -25,10 +25,6 @@ theorem Germ.extend_polar (G : Germ K C t) (hk : ∀ σ ∉ cmType K t, k σ = 0
   rw [← cst_xz, ← cst_inv, ← Kinds.rep_twist, cob_up (δ := G.χ) G (twist U (Sen.xz C (k ·))⁻¹) fun _ _ _ => rfl, e, d]
   simp; ring
 
-theorem Germ.Lead.bockstein (d : G.dir ≠ 0) {o y v} (l : G.Lead (ofChar γ) o y v)
-    (h : ∀ f ∈ G.far, cls (G.fib (ofChar γ) f) (G.ev f y) = 0) :
-    ∃ z x, ∀ w, Sen.dd γ w z = 0 ∧ v w () = G.dir (recip w) • z + Sen.dd γ w x := Kinds.bockstein hp d l h
-
 theorem Germ.Lead.first (d : G.dir ≠ 0) (ty : OfType γ m) (pos : ∀ σ ∈ cmType K t, 0 < m σ ∧ m σ ≤ k σ) (s : Shift k γ η) {o y v}
     (h : G.InPos (ofChar γ) y) (l : G.Lead (ofChar γ) o y v) :
     ∃ z x, ∀ w, Sen.dd η w z = 0 ∧ Sen.lk C F k * v w () = G.dir (recip w) • z + Sen.dd η w x := open Kinds in by

@@ -47,7 +47,6 @@ theorem pair_smul_left (a : K) : pair (a • f) y = algebraMap K _ a * pair f y 
 @[simp] theorem pair_zero : pair f 0 = 0 := by simp [pair]
 theorem pair_add : pair f (y + y') = pair f y + pair f y' := by simp [pair, mul_add, Finset.sum_add_distrib]
 theorem pair_neg : pair f (-y) = -pair f y := by simp [pair]
-theorem pair_sub : pair f (y - y') = pair f y - pair f y' := by simp [pair, mul_sub]
 theorem pair_smul (a : Af K) : pair f (a • y) = a * pair f y := by simp [pair, Finset.mul_sum, mul_left_comm]
 @[simp] theorem pair_single (i : J) : pair (Pi.single i 1) y = y i := by simp [pair, Pi.single_apply]
 @[fun_prop] theorem continuous_pair : Continuous (pair f) := by unfold pair; fun_prop

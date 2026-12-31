@@ -100,7 +100,4 @@ theorem tensor (Y : MeanDiagram p B) : (Y.tensor X).IsSum T fun j m => (pr j m).
     | zero => simp
     | add _ _ _ _ x y => rw [TensorProduct.tmul_add]; exact add_mem x y
 
-theorem comap {I : Type} [SmallCategory I] (u : I ⥤ J) : (X.comap u).IsSum (T.comap u) fun i => pr (u.obj i) :=
-  ⟨fun _ => h.mean _, fun _ => h.nat _, fun _ => h.idem _, fun _ => h.orth _, fun _ => h.span _⟩
-
 end ArtinAllFields.SphereSpectrum.MeanDiagram.IsSum

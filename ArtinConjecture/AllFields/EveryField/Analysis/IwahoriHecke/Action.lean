@@ -116,9 +116,6 @@ theorem IwahoriModuleEnd.add_op : (a + b).op A m = a.op A m + b.op A m := map_ad
 namespace IsAct
 variable (hA : IsAct Δ A)
 include hA
-theorem onFun : IsAct Δ (onFun A) :=
-  ⟨hA.le, fun _ _ _ => funext fun _ => hA.add .., fun _ => funext fun _ => by simp [An.onFun, hA.one],
-    fun x hx y hy _ => funext fun _ => by simp [An.onFun, hA.mul x hx y hy, mul_assoc]⟩
 variable (hm : ∀ k ∈ iwahoriSubgroup₈ K N, A k m = m)
 include hm
 theorem op_fixed (ha : a ∈ IwahoriModuleEnd.ring Δ) : ∀ k ∈ iwahoriSubgroup₈ K N, A k (a.op A m) = a.op A m := fun k hk => by

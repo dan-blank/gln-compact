@@ -38,9 +38,6 @@ def mkK (B : Base p) {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] (ϖ :
     liftS := fun b hb => ArtinAllFieldsProofs.SpecialFibreStepConstruction.exists_breuilKisin_lift_of_red B b hb hE
     unitS := fun _ hr hu => ArtinAllFieldsProofs.SpecialFibreStepConstruction.exists_breuilKisin_inv_of_isUnit_red B hE hr hu }
 
-theorem stepData_u_eq_base_x (B : Base p) {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] (ϖ : OE E) (hE : IsSplittingCoefficientField B E ϖ) :
-    (mkK B ϖ hE).u = B.x := rfl
-
 theorem eq_of_theta_stepData_xi_eq_zero (B : Base p) {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] (ϖ : OE E) (hE : IsSplittingCoefficientField B E ϖ)
     {i j : SgK B.𝒦 E} (h : thS (ArtinAllFieldsProofs.SpecialFibreStepConstruction.σOf i) ((mkK B ϖ hE).ξ j) = 0) : i = j :=
   ArtinAllFieldsProofs.SpecialFibreStepConstruction.tau_eq B hE h

@@ -103,14 +103,4 @@ theorem tri_gen (h : V.Good M) (hA : ∀ u, IsAct (intg (V.𝒦 u) N) fun g => (
         rw [op_last h hA e y u i hl, this, Finset.prod_empty, one_smul])
   exact ⟨F, G, _, prod_dvd b y hy, hFG, hGF⟩
 
-variable (V) in
-theorem step_triangle (𝒱 : Weight N) (k : V.ι → ℤ) (e : ℕ) (b : ℕ) (R : Type) [CommRing R] (nil : IsNilpotent (p : R))
-    (j : ∀ u, NormalClosureIntegers (V.𝒦 u) →+* R) (y : V.ι → Fin N → R) (hy : ∀ u i, y u i ∣ p ^ b) :
-    ∃ (F : V.test (V.alg 𝒱 k j) e y ⟶ kos.obj (Kos.of (one.obj (V.ind (V.alg 𝒱 k j)))
-        fun a => one.map (p ^ e • hX V (V.alg 𝒱 k j) a - y a.1 a.2 • 𝟙 _)))
-      (G : kos.obj (Kos.of (one.obj (V.ind (V.alg 𝒱 k j))) fun a => one.map (p ^ e • hX V (V.alg 𝒱 k j) a - y a.1 a.2 • 𝟙 _)) ⟶
-        V.test (V.alg 𝒱 k j) e y) (d : R),
-      d ∣ (p : R) ^ (b * (Fintype.card V.ι * N * N)) ∧ F ≫ G = d • 𝟙 _ ∧ G ≫ F = d • 𝟙 _ :=
-  tri_gen V (V.good_alg 𝒱 k j nil) (V.isAct_alg 𝒱 k j) e b y hy
-
 end ArtinAllFieldsProofs.KoszulPermutation.PermJoinTri

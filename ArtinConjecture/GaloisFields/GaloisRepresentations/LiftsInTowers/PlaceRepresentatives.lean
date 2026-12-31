@@ -22,10 +22,6 @@ theorem normal_conj {K : Fld} [Normal ℚ K] (g : AbsGaloisRat) {h : AbsGaloisRa
   rw [mem_gal.1 hh _ hx']
   exact g.apply_symm_apply x
 
-theorem closure_ex {K : Fld} (hK : FiniteDimensional ℚ K) : ∃ K' : Fld, FiniteDimensional ℚ K' ∧ Normal ℚ K' ∧ K ≤ K' :=
-  ⟨IntermediateField.normalClosure ℚ K Qb, normalClosure.is_finiteDimensional ℚ K Qb,
-    normalClosure.normal ℚ K Qb, IntermediateField.le_normalClosure K⟩
-
 theorem nhds_ex {U : Set AbsGaloisRat} (hU : U ∈ 𝓝 (1 : AbsGaloisRat)) :
     ∃ K : Fld, FiniteDimensional ℚ K ∧ Normal ℚ K ∧ ((Gal K : Subgroup AbsGaloisRat) : Set AbsGaloisRat) ⊆ U := by
   obtain ⟨K, h1, h2, h3⟩ := (krullTopology_mem_nhds_one_iff_of_normal ℚ Qb U).1 hU

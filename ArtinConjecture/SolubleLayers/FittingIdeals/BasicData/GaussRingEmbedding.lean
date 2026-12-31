@@ -26,17 +26,6 @@ theorem exists_uniformiser_𝔬 : ∃ ϖ : A.𝔬 T, maximalIdeal (A.𝔬 T) = I
   rw [← Set.image_singleton, ← Ideal.map_span, ← h.maximalIdeal_eq, ← Localization.AtPrime.map_eq_maximalIdeal,
     Ideal.map_map, IsLocalization.lift_comp, CompletedLocal.maximalIdeal_eq, ← Ideal.map_map, ← gaussPrime_eq]
 
-theorem exists_𝔬_lift {B : Type} [CommRing B] [IsDomain B] [IsLocalRing B] [IsAdicComplete (maximalIdeal B) B]
-    (hp : (p : B) ≠ 0) (f : Iwasawa A.Λ T →+* B)
-    (hf : ∀ a, IsUnit (f a) ↔ Iwasawa.mapCoeff T (Ideal.Quotient.mk A.𝔓) a ≠ 0) :
-    ∃ F : A.𝔬 T →+* B, IsLocalHom F ∧ Function.Injective F ∧ ∀ a, F (algebraMap _ _ a) = f a := by
-  obtain ⟨F, h1, h2⟩ := CompletedLocal.exists_lift (A.gaussPrime T) f hf
-  obtain ⟨ϖ, h⟩ := A.exists_uniformiser_𝔬 T
-  refine ⟨F, h1, CompletedLocal.injective_of_principal h F (x := p) ?_ (by simpa using hp), h2⟩
-  have : (p : Iwasawa A.Λ T) ∈ A.gaussPrime T := by simp [gaussPrime]
-  rw [CompletedLocal.maximalIdeal_eq]
-  simpa using Ideal.mem_map_of_mem (algebraMap _ (A.𝔬 T)) this
-
 instance : CharZero (A.𝔬 T) := by
   have h1 : Function.Injective (CompletedLocal.ofLoc (A.gaussPrime T)) :=
     AdicCompletion.of_injective (maximalIdeal (Localization.AtPrime (A.gaussPrime T))) (Localization.AtPrime (A.gaussPrime T))

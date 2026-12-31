@@ -174,7 +174,4 @@ theorem proj_move (h : α ∈ testVectors F 𝒱 δ) (k : Λ.J) : Λ.proj δ (mo
   · rw [← has_proj Λ h false, proj_eq, proj_eq, move_pr_comm_of_ne Λ (proj_mem₂ Λ h _) (by decide), move_proj_eq_smul Λ h, pr_move_eq_smul Λ h]
   · rw [proj_eq, proj_eq, ← move_pr_comm_of_ne Λ h (by decide), pr_move_eq_smul Λ (proj_mem₂ Λ h _)]
 
-theorem lineProj_eq_self (h : ∀ k : Λ.J, move δ s k α = (Λ.ϰ k : ℂ_[p]) • α) : pr δ Λ s α = α := by
-  simp only [pr, Line.mean, h, inv_smul_smul₀ (Units.ne_zero _), avg_const]
-
 end ArtinSoluble.L.Multivectors.NewVectorScalars

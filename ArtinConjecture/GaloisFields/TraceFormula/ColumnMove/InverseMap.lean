@@ -127,9 +127,5 @@ def ColumnMoveEquiv (n r j a : ℕ) (c : Fin a → Q.x.K) : MixedParameterSpace 
   measurable_toFun := meas_S Q c
   measurable_invFun := meas_T Q c
 
-theorem columnMoveEquiv_apply (c : Fin a → Q.x.K) (q : MixedParameterSpace Q n r j) : ColumnMoveEquiv Q n r j a c q = ColumnMoveMap Q n r j a c q := rfl
-
-theorem mpT (c : Fin a → Q.x.K) : MeasurePreserving (InverseColumnMoveMap Q n r j a c) (MixedParameterMeasure Q n r j) (MixedParameterMeasure Q n r j) :=
-  (mpS Q c).symm (ColumnMoveEquiv Q n r j a c)
 end Eqv
 end ArtinGaloisProofs.ColumnMove

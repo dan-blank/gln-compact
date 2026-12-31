@@ -89,9 +89,6 @@ theorem conjSquareMatrix_involutive (A : Matrix (Fin N) (Fin N) Q.x.K) : Q.entry
 theorem conjMatrix_baseEmbedding (x : Q.y.G N) : Q.entrywiseConjugate (ι Q N x).val = (ι Q N x).val := by
   ext i j; simp [QL.entrywiseConjugate, sig_f]
 
-theorem conjMatrix_inv_mul (g : Q.x.G N) : Q.entrywiseConjugate (g⁻¹).val * Q.entrywiseConjugate g.val = 1 := by
-  rw [← conjMatrix_mul₃, ← Units.val_mul, inv_mul_cancel, Units.val_one, conjSquareMatrix_one]
-
 theorem conjMatrix_mul_inv (g : Q.x.G N) : Q.entrywiseConjugate g.val * Q.entrywiseConjugate (g⁻¹).val = 1 := by
   rw [← conjMatrix_mul₃, ← Units.val_mul, mul_inv_cancel, Units.val_one, conjSquareMatrix_one]
 

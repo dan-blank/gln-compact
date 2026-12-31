@@ -9,7 +9,6 @@ open DworkFamily.St
 section base
 variable (k : Fld) [NumberField k] [IsCMField k]
 def BaseField : Prop := ∀ P : RamanujanSelberg.Pl k, ∃ x y : 𝓞 k, (y : k) = IsCMField.complexConj k x ∧ y - x ∉ P.asIdeal
-def isConjugatePlace₂ (w w' : RamanujanSelberg.Pl k) : Prop := UnitaryTraceFormula.IsConjugatePlace w w'
 def IsSplitPlace (w : RamanujanSelberg.Pl k) : Prop := ∀ w', UnitaryTraceFormula.IsConjugatePlace w w' → w' ≠ w
 end base
 
@@ -107,15 +106,4 @@ def H (k k' L K : Fld) [NumberField k] [IsCMField k] [NumberField K] (hK : k ≤
 def SplitsCompletely (p : ℕ) (k' : Fld) [NumberField k'] : Prop :=
   ∀ P : RamanujanSelberg.Pl k', (p : 𝓞 k') ∈ P.asIdeal → P.asIdeal.ramificationIdx ℤ = 1 ∧ P.asIdeal.inertiaDeg ℤ = 1
 
-def WeakInductionTheorem : Prop := ∀ (k k' L K : Fld) [NumberField k] [IsCMField k] [NumberField K] (hS : Setting k k' L K),
-  BaseField k → H k k' L K (hS.le1.trans hS.le2) →
-    ∀ f : RamanujanSelberg.Form K, ArtinGalois.Aut.Sph f.φ → letI := ArtinGalois.alg (hS.le1.trans hS.le2); ∃ B : RamanujanSelberg.RealIsobaricSum k, ArtinGalois.Aut.WeakInd f B
-
-def InducibilityHypothesis (L₀ K₀ : Fld) : Prop := ∀ P : Finset ℕ, ∃ (k k' : Fld) (_ : NumberField k) (_ : IsCMField k)
-  (_ : NumberField k') (_ : NumberField ↥(K₀ ⊔ k')) (hS : Setting k k' (L₀ ⊔ k') (K₀ ⊔ k')),
-  BaseField k ∧ IsGalois ℚ k' ∧ (∀ a b : k' ≃ₐ[ℚ] k', a * b = b * a) ∧
-  (∀ p ∈ P, p.Prime → SplitsCompletely p k') ∧ H k k' (L₀ ⊔ k') (K₀ ⊔ k') (hS.le1.trans hS.le2)
-
-def InducibleOfHypothesis : Prop := ∀ (L₀ K₀ : Fld) [NumberField K₀], FiniteDimensional ℚ L₀ → Normal ℚ L₀ → K₀ ≤ L₀ →
-  InducibilityHypothesis L₀ K₀ → ArtinGalois.Aut.Inducible K₀
 end ArtinGalois.FieldTowers

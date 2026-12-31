@@ -16,10 +16,4 @@ def L5Hom2 : Prop := ∀ (Γ : Type) [Group Γ] (Fr : IntegralDuality.FiniteFree
   ∃ C : CochainComplex (ModuleCat R) ℕ, (∀ k, nn < k → IsZero (C.X k)) ∧
     (∀ k, ∃ (s : C.X k →ₗ[R] (Fin (Fr.m k) → M)) (t : (Fin (Fr.m k) → M) →ₗ[R] C.X k), t ∘ₗ s = LinearMap.id) ∧
     Nonempty (HomotopyEquiv (groupCohomology.inhomogeneousCochains (Rep.of ρ)) C)
-def Lem5U : Prop := ∀ (B : Base) (D : Datum B) (n cc : ℕ) {R M : Type} [CommRing R] [AddCommGroup M] [Module R M]
-  (ρ : Representation R (LevelSubgroup D n cc) M), 1 ≤ cc → HasTorsionFreeLocalFactor (LevelSubgroup D n cc) →
-  ∃ (C : CochainComplex (ModuleCat R) ℕ) (top : ℕ), (∀ i, top < i → IsZero (C.X i)) ∧
-    (∀ i, ∃ (r : ℕ) (s : C.X i →ₗ[R] (Fin r → M)) (t : (Fin r → M) →ₗ[R] C.X i), t ∘ₗ s = LinearMap.id) ∧
-    Nonempty (HomotopyEquiv (LevelCochainComplex₃ D (LevelSubgroup D n cc) ρ) C)
-def LevelCochainFinitenessOfShapiro : Prop := DoubleCosetSpaceFinite → ShapiroStabiliserDecomposition → LevelStabiliserTypeFPInfinity → L5Hom2 → LevelSubgroupOpenCompactAllBases → Lem5U
 end ArtinGalois.Fam

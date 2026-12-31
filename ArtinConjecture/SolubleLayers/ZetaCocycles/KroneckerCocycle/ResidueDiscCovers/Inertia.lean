@@ -64,11 +64,6 @@ theorem norm_symm (x) : ‖g.s.symm x‖ = ‖x‖ := by rw [← g.norm]; simp
 variable (D t) in
 def Acts : Prop := ∀ x i b, D.T (t x) i b = g.s (D.T x i b)
 
-omit [Fintype ι] in
-theorem exists_acts (D : Disc p ι G) : ∃ t, g.Acts D t := by
-  choose t h using fun x => D.surj (fun i => g.s.toMonoidHom.compAddChar (D.T x i)) fun i => (g.norm _).trans_lt (D.lt x i)
-  exact ⟨t, fun x i b => by rw [h]; rfl⟩
-
 namespace Acts
 variable {g} (A : g.Acts D t)
 include A
@@ -78,34 +73,6 @@ theorem series (m : f ∈ D.hol) : D.IsSeries (fun a => g.s.symm (D.coeff f a)) 
     simpa [Function.comp_def, mon, A x] using ((isSeries_coeff m).sum (t x)).map g.s.symm (AddMonoidHomClass.isometry_of_norm _ g.norm_symm).continuous⟩
 
 theorem hol (m : f ∈ D.hol) : (fun x => g.s.symm (f (t x))) ∈ D.hol := (A.series m).mem fun _ => trivial
-
-theorem fix (m : f ∈ D.holIn (Witt p)) (x) : g.s.symm (f (t x)) = f x := ((A.series (mem_hol m)).sum x).unique <| by
-  simpa only [fun a => g.s.symm_apply_eq.2 (g.fix _ (coeff_mem WittSubring.isClosed m a)).symm] using (isSeries_coeff (mem_hol m)).sum x
-
-theorem comm {κ Y : Type} {E : Disc p κ Y} {t' ψ} (B : g.Acts E t') (m : D.IsMor E (Witt p) ψ) (x) : t' (ψ x) = ψ (t x) :=
-  E.inj (funext fun i => AddChar.ext _ _ fun b => (B _ _ _).trans (g.s.symm_apply_eq.1 (A.fix (m i b) x)).symm)
-
-theorem eq_id {ψ} (m : D.IsMor D (Witt p) ψ)
-    (d : ∀ f ∈ D.int, D.Approx {u | u ∈ D.hol ∧ ∃ δ < 1, ∀ x, ‖g.s.symm (u (t x)) - u (ψ x)‖ ≤ δ} f) (x) : x = ψ x := by
-  classical
-  have K (i b) : ‖D.T x i b - D.T (ψ x) i b‖ ≤ ‖(p : ℂ_[p])‖ := by
-    have W := sub_mem (T_mem i b) (m i b)
-    refine (Disc.norm_le_iff (mem_hol W)).2 (fun a => WittSubring.norm_le_of_dvd ((WittSubring.dvd_iff (x := ⟨_, coeff_mem WittSubring.isClosed W a⟩)).2 ?_)) x
-    obtain ⟨ρ, l, hρ⟩ := m.rad_le one_half_lt_one
-    obtain ⟨u, ⟨hu, δ, δ1, hδ⟩, c⟩ := d _ (T_mem i b) _ (max_lt l one_half_lt_one) (1 / 2 * (1 / 2) ^ deg a) (by positivity)
-    have U := sub_mem (A.hol hu) ((m.mono le_top).comp_mem hu)
-    have := (Ser.series_le_iff (ε := 1 / 2 * (1 / 2) ^ deg a) (Ser.series_sub (isSeries_coeff (mem_hol W)) (isSeries_coeff U)) one_half_pos one_half_lt_one).1 (fun x h =>
-      le_of_eq_of_le (congrArg _ (by simp [A x]; ring)) (Ser.sub_le' ((g.norm_symm _).trans_le (c (t x) (le_max_of_le_right
-        (by simpa only [ReciprocityFractions.rad_le, A x, g.norm] using h)))) (c _ (le_max_of_le_left (hρ x h))))) a
-    simpa using Ser.add_lt' ((le_of_mul_le_mul_right this (by positivity)).trans_lt one_half_lt_one) (((Disc.norm_le_iff U).1 hδ a).trans_lt δ1)
-  refine D.inj (funext fun i => AddChar.ext _ _ fun b => eq_of_forall_dist_le fun ε ε0 => ?_)
-  obtain ⟨n, h⟩ := exists_pow_lt_of_lt_one ε0 (ReciprocityFractions.p_lt (p := p))
-  obtain ⟨b, rfl⟩ : ∃ c, b = p ^ n • c := ⟨ppow p (-n) * b, Subtype.ext (by simp [ppow, Ser.coe_nat, hp.out.ne_zero])⟩
-  let T (x) : C.Rec.padicComplexIntegers₄ p := ⟨D.T x i b, Symb.le_one (T_mem i b) x⟩
-  obtain ⟨c, e⟩ := (pow_dvd_pow _ n.le_succ).trans (dvd_sub_pow_of_dvd_sub (p := p) (a := T x) (b := T (ψ x))
-    ⟨⟨_ / _, (norm_div _ _).trans_le (div_le_one_of_le₀ (K i b) (norm_nonneg _))⟩, Subtype.ext (mul_div_cancel₀ _ ReciprocityFractions.p_ne).symm⟩ n)
-  rw [dist_eq_norm, AddChar.map_nsmul_eq_pow, AddChar.map_nsmul_eq_pow]
-  exact (congrArg (‖·.1‖) (e.trans (mul_comm _ _))).trans_le (Symb.mul_le c.2 ((norm_pow (p : ℂ_[p]) n).trans_le h.le))
 
 end Acts
 end Inertia

@@ -65,62 +65,7 @@ end IsLoc
 namespace Local
 variable {D : Fields p} (L : D.TotallyRealLayer) {g : 𝔾 p} {s t : Γ p}
 
-theorem F_le : L.F ≤ D.F := by
-  obtain ⟨F, h⟩ := L
-  induction h with
-  | refl => exact le_rfl
-  | tail _ h ih => exact fun x hx => ih (h.galois.1 hx)
-
-theorem F_fixed : IsFixedField L.F.toSubgroup := by
-  obtain ⟨F, _ | ⟨_, h⟩⟩ := L
-  exacts [fun g h => D.K_le_F (D.K_fixed g h), h.fixed]
-
-theorem w_mem (D : Fields p) : D.w ∈ pPlaces p := by
-  obtain ⟨g, -, e⟩ := D.w_mem
-  simpa [← e] using D.E.v_mem
-
-theorem loc_mem_E (D : Fields p) (s) : D.loc s ∈ D.E.E := by
-  obtain ⟨g, hg, e⟩ := D.w_mem
-  have := D.E.split (Place.mem_D_smul.1 (e ▸ D.isLoc.mem_D s))
-  simpa [mul_assoc] using mul_mem (mul_mem hg this) (inv_mem hg)
-
-theorem mem_H : s ∈ L.H g ↔ g * D.loc s * g⁻¹ ∈ L.K := .rfl
-
-theorem mem_H_iff : s ∈ L.H g ↔ g * D.loc s * g⁻¹ ∈ L.F :=
-  ⟨fun h => h.2, fun h => ⟨D.K1_le_K (D.K1_split (g • D.w) (by simpa using w_mem D)
-    ⟨(D.isLoc.smul g).mem_D s, F_le L h⟩), h⟩⟩
-
-theorem isOpen_H (g) : IsOpen (L.H g : Set (Γ p)) := L.K.isOpen.preimage (conjLoc g D.loc).continuous
-
-theorem loc_eq (h : s ∈ L.H g) : L.loc g s = ⟨g * D.loc s * g⁻¹, h⟩ := dif_pos h
-
-theorem loc_mul (h : s ∈ L.H g) (k : t ∈ L.H g) : L.loc g (s * t) = L.loc g s * L.loc g t := by
-  rw [loc_eq L h, loc_eq L k, loc_eq L (mul_mem h k)]; exact Subtype.ext (map_mul (conjLoc g D.loc) s t)
-
-theorem continuousOn_loc (g) : ContinuousOn (L.loc g) (L.H g) :=
-  Topology.IsInducing.subtypeVal.continuousOn_iff.2
-    ((conjLoc g D.loc).continuous.continuousOn.congr fun _ h => congrArg Subtype.val (loc_eq L h))
-
-theorem isHom_loc {M : Type} [Add M] [TopologicalSpace M] {l : L.G → M} (h : ∀ a b, l (a * b) = l a + l b)
-    (c : Continuous l) (g) : P.IsHom (L.H g) (l ∘ L.loc g) :=
-  ⟨fun a ha b hb => by simp [loc_mul L ha hb, h], c.comp_continuousOn (continuousOn_loc L g)⟩
-
-theorem isChar_loc (χ : L.G →* (Qp p)ˣ) (c : Continuous fun g => (χ g : Qp p)) (g) :
-    P.IsChar (L.H g) (χ ∘ L.loc g) :=
-  ⟨fun a ha b hb => by simp [loc_mul L ha hb], c.comp_continuousOn (continuousOn_loc L g)⟩
-
 theorem K_le_𝔨 (D : Fields p) : D.K ≤ D.𝔨 := fun _ h => D.le_𝔨 ⟨D.K_le_F h, D.K_le_E h⟩
-
-theorem isExt_H (hg : g ∈ D.𝔨) : P.IsExt D.f (L.H g) :=
-  ⟨isOpen_H L g, fun s h => (D.loc_mem s).1 (by
-    simpa [mul_assoc] using mul_mem (mul_mem (inv_mem hg) (K_le_𝔨 D ((mem_H L).1 h).1)) hg)⟩
-
-theorem exists_localHom {M : Type} [AddCommGroup M] [TopologicalSpace M] {l : Γ p → M} (h : P.IsHom (L.H g) l) :
-    ∃ f : ↥((g • D.w).D ⊓ L.K) →ₜ* Multiplicative M, ∀ s x, x.1 = g * D.loc s * g⁻¹ → (f x).toAdd = l s := by
-  let e : L.H g ≃ₜ* _ := (D.isLoc.smul g).equiv L.K
-  refine ⟨⟨.mk' (fun x => .ofAdd (l (e.symm x))) fun a b => ?_, h.2.restrict.comp e.symm.continuous⟩, fun s x hx => ?_⟩
-  · rw [map_mul]; exact h.1 _ (e.symm a).2 _ (e.symm b).2
-  · exact congrArg l ((D.isLoc.smul g).injective ((congrArg Subtype.val (e.apply_symm_apply x)).trans hx))
 
 end Local
 end ArtinSoluble.D

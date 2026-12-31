@@ -13,10 +13,6 @@ variable (U : At) (q : U.Δ.d11.gs) {i : Fin U.Gr.D.r}
 theorem char_ne_p (n : ℕ) : (indexedPlaceOver U q n).char ≠ U.B.p := fun h =>
   ((U.auxDataAdmissible n).max q).2 (by have := (indexedPlaceOver U q n).char_mem; rwa [h] at this)
 
-theorem absNorm_q {n : ℕ} (h : ArtinGalois.Fam.Lies (indexedPlaceOver U q n).ideal (U.Gr.D.q i n)) :
-    Ideal.absNorm (U.Gr.D.q i n).asIdeal = (indexedPlaceOver U q n).char ^ Z.resDeg (Gal U.Gr.D.F) (indexedPlaceOver U q n) := by
-  rw [← h.2]; exact ArtinSoluble.Main.LayerFamilies.absNorm_place
-
 theorem isMoving_ofSeq_placeOver (h : ∀ᶠ n in NatHyperfilter, ArtinGalois.Fam.Lies (indexedPlaceOver U q n).ideal (U.Gr.D.q i n)) :
     (Place.ofSeq U.B.p (indexedPlaceOver U q)).IsMoving := by
   refine Cheb.isMoving_iff.2 fun N => ?_

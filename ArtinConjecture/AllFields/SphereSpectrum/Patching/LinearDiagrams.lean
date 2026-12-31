@@ -107,8 +107,6 @@ variable {ξ M}
 theorem mk_coe {n} (x : ∀ i, (M i).isDG.piece n) : mk ξ M n (fun i => x i) = incl ξ M n (Base.mk ξ x) :=
   congrArg (fun y => incl ξ M n (Base.mk ξ y)) (funext fun i => Subtype.ext ((M i).isDG.part_self (x i).2))
 
-theorem mk_part (n) (x : ∀ i, M i) : mk ξ M n (fun i => (M i).isDG.part n (x i)) = mk ξ M n x := mk_coe (parts M n x)
-
 theorem induct_incl {n} {P : Patched ξ M → Prop} (of : ∀ (c : κ) (x : ∀ i, M i), (∀ i, x i ∈ DifferentialGrading.X n) → P (c • mk ξ M n x))
     (add : ∀ x y, P x → P y → P (x + y)) (x) : P (incl ξ M n x) := by
   induction x using Base.induct with

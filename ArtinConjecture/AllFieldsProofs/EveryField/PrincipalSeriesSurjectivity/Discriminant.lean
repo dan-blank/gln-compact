@@ -149,11 +149,6 @@ theorem comm_ops {a b : ι} (ne : a ≠ b) {x y : GA K N} (hx : SuppIn {(g a).w}
     (Set.disjoint_singleton.2 fun e => ne (hc.inj e)) hx hy
 
 omit hd in
-theorem localMatrix_weylElementAtPrimes_eq_prod (σ : ι → Equiv.Perm (Fin N)) (v : Pl K) :
-    evG v (weylElementAtPrimes N g σ) = ((Finset.univ : Finset ι).toList.map fun j => evG v (PermutationAtPrime g j (σ j))).prod := by
-  rw [weylElementAtPrimes, map_list_prod, List.map_map]; rfl
-
-omit hd in
 theorem T_list (σ : ι → Equiv.Perm (Fin N)) : ∀ l : List ι, l.Nodup →
     SuppIn {v | ∃ i ∈ l, (g i).w = v} (l.map fun i => PermutationAtPrime g i (σ i)).prod ∧
       T (p := p) R g (l.map fun i => PermutationAtPrime g i (σ i)).prod = (l.reverse.map fun i => T (p := p) (N := N) R g (PermutationAtPrime g i (σ i))).prod
@@ -168,10 +163,6 @@ theorem T_list (σ : ι → Equiv.Perm (Fin N)) : ∀ l : List ι, l.Nodup →
         (S' := {v | ∃ i' ∈ l, (g i').w = v}) (fun v hv => by obtain ⟨k, _, ek⟩ := hv; exact ⟨k, ek⟩)
         (Set.disjoint_singleton_left.2 fun hv => by obtain ⟨k, hk, ek⟩ := hv; exact hi (hc.inj ek ▸ hk)) (suppIn_singleton_Pw i _) s, e]
       simp
-
-omit hd in
-theorem comm_Aop {a b : ι} (ne : a ≠ b) : Commute (Aop (p := p) (N := N) R g a) (Aop R g b) :=
-  Commute.sum_left _ _ _ fun _ _ => Commute.sum_right _ _ _ fun _ _ => comm_ops hc ne (suppIn_singleton_Pw a _) (suppIn_singleton_Pw b _)
 
 omit hd in
 theorem sum_list (F : ι → Equiv.Perm (Fin N) → Module.End R (GA K N ⧸ iwQ p N g →₀ R)) :

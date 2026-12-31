@@ -88,19 +88,6 @@ theorem ReducedRepresentationData.mono {r : 𝔾 p → Mat n (IntegerSubring₂ 
   ⟨h.one, fun g a g' b => h.mul g (le a) g' (le b), isLocallyConstant_mono le h.cont, fun g a => h.fx g (le a),
     fun g a => h.res g (le a)⟩
 
-theorem Approx.mono {J : Ideal (Rg E j)} {r : 𝔾 p → Mat n (IntegerSubring₂ E)} {y : Arc p n} {x : 𝔾 p → Mat n (Rg E j)}
-    (h : Approx E j H₀ J r y x) (le : H ≤ H₀) : Approx E j H J r y x where
-  cont := isLocallyConstant_mono le h.cont
-  fx g a := h.fx g (le a)
-  mul g a g' b := h.mul g (le a) g' (le b)
-  unr w hw g a := h.unr w hw g ⟨a.1, le a.2⟩
-  baseA g a := h.baseA g (le a)
-  baseB g a := h.baseB g (le a)
-  res g a := h.res g (le a)
-  frame w hw := by
-    obtain ⟨F, a, b, c⟩ := h.frame w hw
-    exact ⟨F, a, b, fun g hg => c g ⟨hg.1, le hg.2⟩⟩
-
 theorem further_le {D D' : Setting p} {T T' : Finset ℕ} (h : Further D T T' D') : D'.K.K ≤ D.K.K := by
   obtain ⟨F', e, -, rfl⟩ := h
   exact inf_le_left

@@ -62,9 +62,6 @@ theorem im_embedding_mul (a : Q.y.K) (z : Q.x.K) : im Q (Q.e.f a * z) = a * im Q
 theorem re_delta_mul (z : Q.x.K) : re Q (Q.δv * z) = d2 Q * im Q z := by
   have h : Q.δv = Q.e.f 0 + Q.δv * Q.e.f 1 := by simp
   rw [re_mul, h, re_ab, im_ab]; ring
-theorem im_delta_mul (z : Q.x.K) : im Q (Q.δv * z) = re Q z := by
-  have h : Q.δv = Q.e.f 0 + Q.δv * Q.e.f 1 := by simp
-  rw [im_mul, h, re_ab, im_ab]; ring
 theorem sub_re (z : Q.x.K) : z - Q.e.f (re Q z) = Q.δv * Q.e.f (im Q z) := by
   nth_rewrite 1 [← re_im Q z]; ring
 

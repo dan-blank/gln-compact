@@ -16,7 +16,6 @@ def TwistedEulerPolynomialRational [CanP] : Prop := AllF fun B D _ _ φ0 𝓕 =>
   (∀ ar ε r, LocalCorrespondence.IsLocalLanglandsData ar ε r → ∀ V, ArtinGalois.Aut.HasFiniteLocalParameter r w φ0 V → ∀ u, LocalCorrespondence.LF.deg u = 0 → V.ρ u ^ m = 1) →
   ∃ (H : 𝓕.TT[X]) (v : 𝓕.TT), v ≠ 0 ∧ H.coeff 0 = v ∧ ∀ χ x Fs, 𝓕.Appr χ x Fs → ∃ (P : ℕ → (Ql B.p)[X]) (H' : 𝓕.TT[X]) (s : 𝓕.TT),
     x s ≠ 0 ∧ C s * H = C v * H' ∧ (∀ᶠ n in NatHyperfilter₂, EulTw B w (Fs n) η (P n)) ∧ PolynomialTendsto P (C (x s)⁻¹ * H'.map x)
-def TwistedEulerRationalOfInputs : Prop := ∀ [CanP], Up → AutomorphicInputs → CoefficientRingProperties → WeightRingProperties → FinOrderCharsZariskiDense → FamilyThroughAnchorTheorems → TwistedEulerPolynomialRational
 def FixedComponentDescentOfInputs : Prop := ∀ [CanP], Up → AutomorphicInputs → CoefficientRingProperties → WeightRingProperties → FinOrderCharsZariskiDense → FamilyThroughAnchorTheorems → BaseChangeTowerProperties → ArtinGalois.FA.F_degree → L7b → FamilyLevelIndependence → FamilyBaseChangeTheorem →
   FamilyChangeOfDatum → FamilyAxisTheorem → CyclicGeneratorAction → ComponentAnchorEtale → InvariantCyclicDescent → TwistedEulerPolynomialRational → FixedComponentCyclicDescent
 end ArtinGalois.Fam

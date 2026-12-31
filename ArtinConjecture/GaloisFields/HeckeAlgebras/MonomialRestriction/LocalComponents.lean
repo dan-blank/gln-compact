@@ -37,13 +37,6 @@ theorem remainder_mul₂ (g g' : FiniteAdelicGL₁₁ D) : rr (n := n) (g * g') 
 
 theorem jP_hP_rr_decomposition (g : FiniteAdelicGL₁₁ D) : jP (hP (n := n) g) * rr (n := n) g = g := mul_inv_cancel_left _ _
 
-theorem rr_apply_jP (h : ∀ w : AuxiliaryLevelPlace D n, G (LocalCorrespondence.lf w.1) (2 * B.b + 1)) : rr (n := n) (jP h) = 1 :=
-  ArtinGaloisProofs.LocalLevelHeckeOperator.adelicGroup_eq_of_localComponent_eq D fun v => by
-    rw [componentAt_remainder, map_one]
-    split_ifs with hv
-    · rfl
-    · rw [componentAt_productEmbedding, dif_neg hv]
-
 theorem hP_mem (hcc : 1 ≤ cc) {u : FiniteAdelicGL₁₁ D} (hu : u ∈ LevelSubgroup D n cc) (w : AuxiliaryLevelPlace D n) :
     hP (n := n) u w ∈ J1g (x := LocalCorrespondence.lf w.1) (n := 2 * B.b + 1) (B.b + 1) := by
   refine (rho_mem_J1g _ _).1 ?_
@@ -110,20 +103,9 @@ theorem mP_mul (ϖ : ∀ w : AuxiliaryLevelPlace D n, (LocalCorrespondence.lf w.
   simp only [mul_assoc]
   rfl
 
-theorem mP_inv (ϖ : ∀ w : AuxiliaryLevelPlace D n, (LocalCorrespondence.lf w.1).Kˣ) (x : MWt (AuxiliaryLevelPlace D n) B.b) :
-    mP ϖ (affineWeylInv x) = (mP ϖ x)⁻¹ := by
-  funext w
-  show te (ϖ w) (fun a => -(x w).1 ((x w).2 a)) * pm (x w).2⁻¹ = (te (ϖ w) (x w).1 * pm (x w).2)⁻¹
-  rw [_root_.mul_inv_rev, permMatrix_inv₂, te_inv_eq_te_neg, pm_mul_te_eq_te_mul_pm]
-  congr 2
-
 theorem iota_mul (ϖ : ∀ w : AuxiliaryLevelPlace D n, (LocalCorrespondence.lf w.1).Kˣ) (x y : MWt (AuxiliaryLevelPlace D n) B.b) :
     iota ϖ (affineWeylMul x y) = iota ϖ x * iota ϖ y := by
   rw [iota, mP_mul, map_mul]; rfl
-
-theorem iota_inv (ϖ : ∀ w : AuxiliaryLevelPlace D n, (LocalCorrespondence.lf w.1).Kˣ) (x : MWt (AuxiliaryLevelPlace D n) B.b) :
-    iota ϖ (affineWeylInv x) = (iota ϖ x)⁻¹ := by
-  rw [iota, mP_inv, map_inv]; rfl
 
 theorem inW_iff_mem_WJ_block {σ : Equiv.Perm (Fin (2 * B.b + 1))} : PreservesBlocks₂ (B.b + 1) σ ↔ σ ∈ BlockPermutationGroup (2 * B.b + 1) (B.b + 1) :=
   ⟨fun h a => preservesBlocks_apply_lt_iff h a, fun h a ha => (h a).2 ha⟩

@@ -109,16 +109,4 @@ theorem Tower.cut_g_pow (c : ℕ) : ((T.cut m).g ^ c).hom = SimplicialKoszul.rot
 
 variable {T} (f : T.X ⟶ T'.X) (hf : ∀ t, (T.ρ t).hom ≫ f = f ≫ (T'.ρ t).hom)
 
-def Tower.cutMap : (T.cut m).X ⟶ (T'.cut m).X := SimplicialKoszul.map m 0 f hf
-
-theorem Tower.cutMap_ρ (t : Λ) : ((T.cut m).ρ t).hom ≫ cutMap m f hf = cutMap m f hf ≫ ((T'.cut m).ρ t).hom := by
-  show SimplicialKoszul.shift T m t ≫ SimplicialKoszul.map m 0 f hf = SimplicialKoszul.map m 0 f hf ≫ SimplicialKoszul.shift T' m t
-  simp only [SimplicialKoszul.shift, MonoidHom.coe_mk, OneHom.coe_mk, SimplicialKoszul.map_comp]
-  exact SimplicialKoszul.map_congr T m rfl (hf t)
-
-theorem Tower.cutMap_g (hg : T.g.hom ≫ f = f ≫ T'.g.hom) : (T.cut m).g.hom ≫ cutMap m f hf = cutMap m f hf ≫ (T'.cut m).g.hom := by
-  show SimplicialKoszul.rot T m 1 ≫ SimplicialKoszul.map m 0 f hf = SimplicialKoszul.map m 0 f hf ≫ SimplicialKoszul.rot T' m 1
-  simp only [SimplicialKoszul.rot, SimplicialKoszul.map_comp]
-  exact SimplicialKoszul.map_congr T m rfl (by rwa [pow_one, pow_one])
-
 end ArtinAllFields.Tr

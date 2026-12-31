@@ -101,13 +101,6 @@ theorem IsRankOneElement.form_comm (h : IsRankOneElement v g) (h' : IsRankOneEle
     simp only [mul_assoc, k.left_comm, k.eq] at a b ⊢
     rw [← a, b]
 
-theorem IsRankOneElement.form_eigen (h : IsRankOneElement v g) (k : Commute g f) (T) : form v g (f * T) = form v g f * form v g T ∧ form v g (T * f) = form v g f * form v g T := by
-  have u := c.unit_mul h.1 (h.sq c)
-  have a := h.form_eq c g (f * T) 1; have b := h.form_eq c 1 f (T * g); have d := h.form_eq c g T 1
-  have a' := h.form_eq c 1 (T * f) g; have b' := h.form_eq c (g * T) f 1; have d' := h.form_eq c 1 T g
-  simp only [mul_assoc, one_mul, mul_one, k.left_comm, k.eq] at a b d a' b' d'
-  exact ⟨u.mul_left_inj.1 (by rw [← a, b, d, mul_assoc]), u.mul_left_inj.1 (by rw [← a', b', d', mul_assoc])⟩
-
 variable (k : Akin v v') (o : v' 1 = 1)
 include k o
 theorem Akin.res (T) : residue R (v' T) = residue R (v T) := by

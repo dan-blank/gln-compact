@@ -1,5 +1,4 @@
 import ArtinConjecture.GaloisFields.Statements.HidaSlices.BaseChangeFamilies
-import ArtinConjecture.GaloisFields.Statements.HidaSlices.CharactersToralPlaces
 set_option autoImplicit false
 open NumberField Filter Topology ArtinSoluble ArtinSoluble.Z ArtinSoluble.Ultra
 open ArtinGalois.Fam (Datum Coef Loci FamilyThroughAnchor F0 Axis FiniteOrderDiamondBase Slice Seed CanP Lies PadicComplexUltrapower)
@@ -43,15 +42,11 @@ def PolarC : Prop := AllSl fun _ D _ A _ _ _ _ _ Sl Bz => ∀ X : Family Bz (Lim
   (∀ g, InvolK D g → X.Polarised g) ∧ ∀ (R : Reached D A) (Y : Family Bz R.L Sl.Λ), IsBaseChangeFamily X R Y → ∀ g, Invol R g → Y.Polarised g
 def SliceTower : Prop := AllSl fun _ _ _ _ _ _ _ _ _ Sl Bz => Nonempty (PolarisedSliceFamilyTower Bz Sl)
 def FamiliesAreSliced : Prop := AllSl fun _ _ _ _ _ _ _ _ _ Sl Bz => ∀ T : PolarisedSliceFamilyTower Bz Sl, ArtinGalois.ZZ.Sliced T.X0 ∧ ∀ R, ArtinGalois.ZZ.Sliced (T.fam R)
-def SliceMeasures : Prop := AllSl fun _ _ _ _ _ _ _ _ _ Sl Bz => ArtinGalois.Z.KatzOp Bz → ArtinSoluble.Z.OneFormMeasureTheorem Bz → ∀ T : PolarisedSliceFamilyTower Bz Sl, T.HasMeas
 end concl
 
 def SliceBaseFamilyOfHypotheses : Prop := ∀ [CanP], ArtinGalois.ZW.FiniteOrderPointsDense₂ → ArtinGalois.ZW.FiniteOrderPointsCountable → ArtinGalois.Fam.SliceCompleteLocal → ApprExC → ApproximantEulerConvergence → SliceBaseFamily₂
 def BaseChangeOpenOfInputs : Prop := ∀ [CanP], ArtinGalois.Fam.AxisOpenLocus → CuspidalBaseChangeIsForm → BaseChangeOpenLocus
 def BaseChangeFamilyStatement : Prop := ∀ [CanP], BaseChangeOpenLocus → ArtinGalois.Fam.BaseChangeTowerProperties → ArtinGalois.ZZ.LocWell → ArtinGalois.ZX.UnramifiedEulerBaseChangeSatake → ArtinGalois.ZW.PowPolyN → ApproximantEulerConvergence → BaseChangeFamilyExists₂
-def PlacesToralOfHypotheses : Prop := ∀ [CanP], ArtinGalois.Fam.BlockPolynomialsStatement → ArtinGalois.Fam.BaseChangeTowerProperties → ApproximantEulerConvergence → CuspidalBaseChangeIsForm → PlacesToral
 def PolarN : Prop := ∀ [CanP], ArtinGalois.Fam.CentralCharacterStatement → ArtinGalois.Fam.FamilyPolarisationStatement → ApproximantEulerConvergence → CuspidalBaseChangeIsForm → CentralCharacterCongruence → CenEx → PlacesToral → PolarC
 def SliceTowerReduction : Prop := ∀ [CanP], SliceBaseFamily₂ → BaseChangeFamilyExists₂ → PolarC → SliceTower
-def SliceMeasuresReduction : Prop := ∀ [CanP], ArtinGalois.ZZ.ZetaMeasuresOfKatzTower → ArtinGalois.ZZ.KatzTypeScalarEndomorphism → ArtinGalois.ZZ.ScalarTowerHidaElementExists → ArtinGalois.ZZ.TwEx → ArtinGalois.ZZ.LamEx → ArtinGalois.ZZ.Dens → ArtinGalois.ZZ.LocWell →
-  FamiliesAreSliced → SliceMeasures
 end ArtinGalois.ZV

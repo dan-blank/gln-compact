@@ -15,13 +15,4 @@ theorem eventually_summand (C : Cx D c (RamifiedHeckeFunction D c W0)) (hN : D.N
   obtain ⟨F⟩ := OrdinarySummand.ccModelIn J D c W0 n j cc (hop 0 cc h2).2.1 (levelHasTorsionFreeFactor_holds D n cc w hw htf) htw
   exact OrdinarySummand.summand_free F htw hfin fun k => (OrdinarySummand.summand_open C hN (hfin k) (hop k cc h2) (hM cc h1 k)).some
 
-theorem exists_isUpOperator_free (h1 : 1 ≤ cc) (h : TwAt D c W0 n (aFree D c n j) cc) (hw : D.LiesAbovePlaceSet₂ D.P w)
-    {π : w.adicCompletion D.K} (hπ : IsUnif π) :
-    ∃ ψ, IsUpOperator D (LevelSubgroup D n cc) (coefficientModuleRep D c W0 n (aFree D c n j) cc) w π (normalizedActionOnCoefficients D c W0 n _ w π) ψ := OrdinarySummand.exists_isUpOperator h hπ
-
-theorem exists_isPartialUpOperator_free (h1 : 1 ≤ cc) (h : TwAt D c W0 n (aFree D c n j) cc) (hw : D.LiesAbovePlaceSet₂ D.P w)
-    {π : w.adicCompletion D.K} (hπ : IsUnif π) {i : ℕ} (hi : 1 ≤ i) (hi' : i ≤ D.N - 1) :
-    ∃ ψ, IsPartialUpOperator D (LevelSubgroup D n cc) (coefficientModuleRep D c W0 n (aFree D c n j) cc) w i π (normalisedDiagonalAction D c W0 n _ w i π) ψ :=
-  OrdinarySummand.exists_isPartialUpOperator₂ h hπ i
-
 end ArtinSoluble.L.PatchedFamilies

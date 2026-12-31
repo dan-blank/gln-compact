@@ -35,11 +35,6 @@ theorem exists_thom [FiniteDimensional ℝ W] : ∃ θ : List W → k, IsThom θ
   have := g.cyc m
   rw [e, ← map_ex, t4] at this; simp at this
 
-theorem IsThom.simplex (h : IsThom θ) (b : Basis (Fin n) ℝ W) {x} (hx : ∀ i, b.repr x i < 0) : θ (.ofFn b ++ [x]) ≠ 0 := by
-  have := gen_simplex b hx (List.nodup_finRange n)
-  rw [flat_eq b (by simp)] at this
-  simpa [List.ofFn_eq_map] using h.ex_ne this
-
 theorem IsThom.gen [FiniteDimensional ℝ W] [Module k M] (h : IsThom θ) {π : I → W} (su : Surjective π) {c : List I → M}
     (s : Kills (List.map π ⁻¹' miss {0}) c) (cl : cob c = 0) :
     ∃ m b, Kills (List.map π ⁻¹' miss {0}) b ∧ ∀ s, c s = θ (s.map π) • m + cob b s := by

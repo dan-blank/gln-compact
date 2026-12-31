@@ -10,9 +10,6 @@ structure Ladders (S : Type) (p : ℕ) (κ : Type) [Field κ] (n : ℕ) where
     ((scalarDiagramRestriction κ ((𝟭 ℕ).prod (Mid.down S (step p k)).toFunctor)).obj (X k))
     ((scalarDiagramRestriction κ ((𝟭 ℕ).prod (Mid.up S (step p k)).toFunctor)).obj (X (k + 1)))
 
-def InRange (p : ℕ) {I : Type} [SmallCategory I] (X : I ⥤ GSp) (a b : ℕ) : Prop :=
-  ∀ i, i < a ∨ b < i → ∀ x, IsZero ((H (ZMod p) i).obj (X.obj x))
-
 variable {S : Type} {p : ℕ} {κ : Type} [Field κ] {n : ℕ}
 
 abbrev Ladder.obj (L : Ladder S p κ n) (k : ℕ) : GSp := (L.X k).obj (.star _, .star _)

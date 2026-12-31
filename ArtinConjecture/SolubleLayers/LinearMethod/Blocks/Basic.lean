@@ -57,12 +57,6 @@ theorem Over.map_pull {ρ' τ'} (h : Over f ρ ρ') (k : Over f τ τ') (a : Con
   obtain ⟨c, hc, rfl⟩ := x.exists_cls
   rw [a.pull_cls hc, k.map_cls (a.mem hc), h.map_cls hc, b.pull_cls (h.mem hc)]
   exact congrArg _ (by ext; simp)
-theorem Conj.pull_mul {ρ' : ContinuousWeilRep K R m} {τ' : ContinuousWeilRep K' R m} {X Y} (h : Conj s ρ τ) (k : Conj s ρ' τ') (a : IsPeriod X ρ ρ')
-    (b : IsPeriod Y τ τ') (e : ∀ i j, s • X i j = Y i j) (x) : k.pull (a.mul x) = b.mul (h.pull x) := by
-  obtain ⟨c, hc, rfl⟩ := x.exists_cls
-  rw [a.mul_cls hc, k.pull_cls (a.mem hc), h.pull_cls hc, b.mul_cls (h.mem hc)]
-  exact congrArg _ (by ext; simp [Matrix.mulVec, dotProduct, Finset.smul_sum, e])
-
 def H.cast {δ' : Kˣ →ₜ* Rˣ} (e : δ = δ') : H δ ≃ₗ[R] H δ' := e ▸ .refl R _
 @[simp] theorem H.cast_self (e : δ = δ) (x) : H.cast e x = x := rfl
 end

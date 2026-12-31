@@ -95,6 +95,4 @@ theorem Bop_mul_left (f g h : LL N) : PolarizedDiagonalOperator (f * g) h = Pola
           Bv_add_left, show v + u + w = v + w + u by abel, show v + (w + u) = v + w + u by abel, ← single_add]
         congr 1; push_cast; ring
 
-theorem Bop_mul_right (f g h : LL N) : PolarizedDiagonalOperator f (g * h) = PolarizedDiagonalOperator f g * h + g * PolarizedDiagonalOperator f h := by
-  rw [Bop_comm, Bop_mul_left, Bop_comm, Bop_comm h]
 end ArtinGaloisProofs.SpecialUnitaryWeylMoments

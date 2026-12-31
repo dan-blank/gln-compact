@@ -27,9 +27,6 @@ def lr (A A' B B' : ComplexMatrixSpace₂ N) (h1 : A' * A = 1) (h2 : A * A' = 1)
         simp only [Matrix.mul_assoc]
         rw [h4, Matrix.mul_one, ← Matrix.mul_assoc, h2, Matrix.one_mul] }
 
-theorem lr_apply (A A' B B' : ComplexMatrixSpace₂ N) (h1 : A' * A = 1) (h2 : A * A' = 1) (h3 : B * B' = 1) (h4 : B' * B = 1)
-    (M : ComplexMatrixSpace₂ N) : lr A A' B B' h1 h2 h3 h4 M = A * M * B := rfl
-
 theorem unitary_star_mul_self (k : ComplexUnitaryGroup N) : star (k : ComplexMatrixSpace₂ N) * (k : ComplexMatrixSpace₂ N) = 1 := Matrix.mem_unitaryGroup_iff'.1 k.2
 theorem u_ss' (k : ComplexUnitaryGroup N) : (k : ComplexMatrixSpace₂ N) * star (k : ComplexMatrixSpace₂ N) = 1 := Matrix.mem_unitaryGroup_iff.1 k.2
 
@@ -45,8 +42,6 @@ def UnitaryRightMulEquiv (k : ComplexUnitaryGroup N) : ComplexMatrixSpace₂ N �
       right_inv := fun M => by
         simp only [Matrix.mul_assoc]
         rw [unitary_star_mul_self k, Matrix.mul_one] }
-
-theorem Rk_apply (k : ComplexUnitaryGroup N) (M : ComplexMatrixSpace₂ N) : UnitaryRightMulEquiv k M = M * k := rfl
 
 def toContinuousLinearEquivOfFinite {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] (f : E ≃ₗ[ℝ] E) :
     E ≃L[ℝ] E :=
@@ -64,8 +59,6 @@ theorem Rk_cont : Continuous fun k : ComplexUnitaryGroup N => ((UnitaryRightMulE
 
 
 def TkL (k : ComplexUnitaryGroup N) := clmOf (E := ComplexMatrixSpace₂ N) (UnitaryConjugationEquiv k).toLinearEquiv.toLinearMap
-
-theorem unitaryConjCLM_apply (k : ComplexUnitaryGroup N) (Y : ComplexMatrixSpace₂ N) : TkL k Y = star (k : ComplexMatrixSpace₂ N) * Y * k := rfl
 
 theorem continuous_unitaryConjCLM : Continuous (TkL (N := N)) :=
   continuous_clm_apply.2 fun Y => by

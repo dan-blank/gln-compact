@@ -89,7 +89,6 @@ def Deg (k : ℤ) : Submodule R (𝔸 p R) :=
   ⟨⟨⟨{a | ∃ φ, Rep k φ a}, fun ⟨_, h⟩ ⟨_, k⟩ => ⟨_, h.add k⟩⟩, _, rep_zero⟩, fun u _ ⟨_, h⟩ => ⟨_, h.smul u⟩⟩
 theorem Rep.deg (h : Rep k φ a) : a ∈ Deg k := ⟨_, h⟩
 theorem deg_mul {m} (h : a ∈ Deg k) (h' : b ∈ Deg l) (e : k + l = m := by omega) : a * b ∈ Deg m := (h.choose_spec.mul h'.choose_spec e).deg
-theorem deg_d (h : a ∈ Deg k) : d a ∈ Deg (k + 1) := h.choose_spec.D.deg
 theorem d_mul (h : a ∈ Deg 0) (b) : d (a * b) = d a * b + a * d b := by
   obtain ⟨_, h, a, rfl, rfl⟩ := h; obtain ⟨b, rfl⟩ := cl_surj b
   simp only [← cl.map_mul, ← cl.map_add, d_cl]

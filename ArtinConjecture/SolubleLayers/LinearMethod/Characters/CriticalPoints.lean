@@ -24,10 +24,6 @@ theorem Crit.mul (hT : IsLevel K T) (h : Crit B T t χ k) {ν} (hν : IsPt T ν)
   have pt := pow_one ν ▸ AtZero.isPt_mul h.1 hν 1
   exact ⟨pt, h.crit, AtZero.alg_of_pow hK.fixed hT h.alg pt.unr n0 fun g => (mul_pow (χ g) (ν g) n).trans (by rw [e, mul_one])⟩
 
-theorem Crit.mono (hS : IsLevel K S) (hT : IsLevel K T) (h : Crit B S t χ k) (sub : S ⊆ T) : Crit B T t χ k := 
-  have pt : IsPt T χ := ⟨fun w n => h.unr w (mt (@sub w) n), h.1.2⟩
-  ⟨pt, h.crit, AtZero.alg_of_pow hK.fixed hT h.alg pt.unr one_pos fun _ => rfl⟩
-
 theorem crit_iff (hT : IsLevel K T) (hω : IsBranch ω) (un : Z.UnrOut T ω) {ψ : Z.Twist K}
     (e : ∀ g, (ψ g : Qp p) = (ω g : ℤ_[p]) • (χ g : Qp p)) :
     Crit B T t χ k ↔ IsPt T χ ∧ (halfSystemType B t).Crit k ∧ ∃ S ψ', IsAlgSeq B.toZ T ψ k S ψ' := by

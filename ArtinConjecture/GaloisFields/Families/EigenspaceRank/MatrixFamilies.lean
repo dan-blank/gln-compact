@@ -82,19 +82,5 @@ theorem specializedMatrix_add {rk rk' : ℕ → ℕ} (a b : ℕ) (M N : ∀ n, M
   simp only [evalLevel_paddedEntryFamily]
   split_ifs <;> simp
 
-theorem specializedMatrix_one_of_indicator (P : Set ℕ) (hP : σ (levelIndicator P) = 1) {k : ℕ → ℕ} {a : ℕ} (hk : ∀ n ∈ P, k n = a) :
-    matrixFamilyInAlgebra σ a a (fun n => (1 : Matrix (Fin (k n)) (Fin (k n)) (LevelWeightDiamondAlgebra D c n))) = 1 := by
-  ext i j
-  rw [specializedMatrix_apply_eq_paddedEntryFamily, Matrix.one_apply, ← map_one σ, ← map_zero σ, ← apply_ite σ]
-  apply sig_eq_of_ind σ P hP
-  intro n hn
-  rw [evalLevel_paddedEntryFamily]
-  have hkn := hk n hn
-  subst hkn
-  by_cases hij : i = j
-  · subst hij; simp
-  · have : (i : ℕ) ≠ j := fun h => hij (Fin.ext h)
-    simp [hij, Matrix.one_apply, this]
-
 end mats
 end ArtinGaloisProofs.GeneralisedEigenspaceDimension

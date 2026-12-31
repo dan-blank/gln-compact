@@ -62,13 +62,8 @@ theorem list_cocycle {φ : ι → AlexanderSpanierDeRhamCochain p R} (c : ∀ i,
   | nil => simpa using one_cocycle
   | cons i s ih => simpa [mul_add, add_comm] using (c i).mul ih
 
-theorem prod_cocycle {φ : ι → AlexanderSpanierDeRhamCochain p R} (c : ∀ i, deRhamComplex.Cocycle Z k (φ i)) : deRhamComplex.Cocycle Z (k * Fintype.card ι) (AlexanderSpanierDeRhamCochain.prod φ) := by
-  simpa [AlexanderSpanierDeRhamCochain.prod] using list_cocycle c Finset.univ.toList
-
 theorem list_null {φ : ι → AlexanderSpanierDeRhamCochain p R} {i} {s : List ι} (m : i ∈ s) (h : φ i ∈ deRhamComplex.null x) : (s.map φ).prod ∈ deRhamComplex.null x := by
   obtain ⟨a, b, rfl⟩ := List.append_of_mem m; simp [null_iff, null_iff.1 h]
-
-theorem prod_null {φ : ι → AlexanderSpanierDeRhamCochain p R} (i) (h : φ i ∈ deRhamComplex.null x) : AlexanderSpanierDeRhamCochain.prod φ ∈ deRhamComplex.null x := list_null (by simp) h
 
 theorem map_prod (φ : ι → AlexanderSpanierDeRhamCochain p R) : AlexanderSpanierDeRhamCochain.map f (AlexanderSpanierDeRhamCochain.prod φ) = AlexanderSpanierDeRhamCochain.prod fun i => AlexanderSpanierDeRhamCochain.map f (φ i) := by
   rw [AlexanderSpanierDeRhamCochain.prod, map_list_prod, List.map_map]; rfl

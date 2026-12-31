@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.HeckeAlgebras.FunctionalCalculus.HeckeBoundedKey
+import ArtinConjecture.GaloisFields.HeckeAlgebras.FunctionalCalculus.OperatorExtensionKey
 import Functoriality.SmallRank.AutomorphicForms.Temperedness.GlobalConverse
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.AdelicGroup
 import Functoriality.SmallRank.Assembly.CuspForms.FunctionsAndRepresentations

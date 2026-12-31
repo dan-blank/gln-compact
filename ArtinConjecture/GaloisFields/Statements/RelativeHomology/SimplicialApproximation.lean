@@ -30,39 +30,4 @@ def chainPairing (X : Setup K N) (D : (Fin (Fintype.card X.ι) → X.Z) →₀ �
 def boundaryPairing (X : Setup K N) (P : (Fin (Fintype.card X.ι + 1) → X.Z) →₀ ℤ) (f : (Fin (Fintype.card X.ι) → X.Z) → ℂ) : ℂ :=
   ∑ τ ∈ P.support, (P τ : ℂ) * ∑ k : Fin (Fintype.card X.ι + 1), (-1 : ℂ) ^ k.val * f (fun i => τ (k.succAbove i))
 
-def TriAll : Prop := ∀ (K : Type) [Field K] [NumberField K] (N : ℕ) (X : Setup K N)
-  (o : Fin (Fintype.card X.ι) ≃ X.ι) (c : ℝ), X.Std → 0 < c → c < 1 / (2 * N) →
-  ∃ T R, ArtinGalois.SmallTriangulationOrientation.TriData X o c T R
-
-def Approx : Prop := ∀ (K : Type) [Field K] [NumberField K] (N : ℕ) (X : Setup K N)
-  (o : Fin (Fintype.card X.ι) ≃ X.ι) (c : ℝ) (T : Set (Fin (Fintype.card X.ι) → X.Z))
-  (R : Finset (Fin (Fintype.card X.ι) → X.Z)) (D : (Fin (Fintype.card X.ι) → X.Z) →₀ ℤ),
-  X.Std → 0 < c → c < 1 / (2 * N) → ArtinGalois.SmallTriangulationOrientation.TriData X o c T R → IsSmallChain X D → RelCyc X c D →
-  ∃ (a : (Fin (Fintype.card X.ι) → X.Z) →₀ ℤ) (P : (Fin (Fintype.card X.ι + 1) → X.Z) →₀ ℤ)
-    (Rb : (Fin (Fintype.card X.ι) → X.Z) →₀ ℤ),
-    a.support ⊆ R ∧ RelCyc X c a ∧ IsChainInConeComponent X P ∧ IsBoundarySimplexChain X c Rb ∧
-    ∀ f : (Fin (Fintype.card X.ι) → X.Z) → ℂ, (∀ g σ, f (ArtinGalois.SmallTriangulationOrientation.tr X g σ) = f σ) →
-      chainPairing X D f = chainPairing X a f + boundaryPairing X P f + chainPairing X Rb f
-
-def RelativeCycleConnectedness : Prop := ∀ (K : Type) [Field K] [NumberField K] (N : ℕ) (X : Setup K N)
-  (o : Fin (Fintype.card X.ι) ≃ X.ι) (c : ℝ) (T : Set (Fin (Fintype.card X.ι) → X.Z))
-  (R : Finset (Fin (Fintype.card X.ι) → X.Z)) (a : (Fin (Fintype.card X.ι) → X.Z) →₀ ℤ),
-  X.Std → 0 < c → c < 1 / (2 * N) → ArtinGalois.SmallTriangulationOrientation.TriData X o c T R → a.support ⊆ R → RelCyc X c a →
-  ∃ (k : FiniteAdelicGeneralLinear₂ K N ⧸ X.U → ℤ) (P : (Fin (Fintype.card X.ι + 1) → X.Z) →₀ ℤ) (Rb : (Fin (Fintype.card X.ι) → X.Z) →₀ ℤ),
-    (∀ (g : GL (Fin N) K) b, k (iK K N g • b) = k b) ∧ IsChainInConeComponent X P ∧ IsBoundarySimplexChain X c Rb ∧
-    ∀ f : (Fin (Fintype.card X.ι) → X.Z) → ℂ, (∀ g σ, f (ArtinGalois.SmallTriangulationOrientation.tr X g σ) = f σ) →
-      chainPairing X a f = ∑ ρ ∈ R, ((k (X.tag ρ) * X.orient o ρ : ℤ) : ℂ) * f ρ + boundaryPairing X P f + chainPairing X Rb f
-
-def FundRep : Prop := ∀ (K : Type) [Field K] [NumberField K] (N : ℕ) (X : Setup K N)
-  (o : Fin (Fintype.card X.ι) ≃ X.ι) (c : ℝ) (T : Set (Fin (Fintype.card X.ι) → X.Z))
-  (R : Finset (Fin (Fintype.card X.ι) → X.Z)) (F : (Fin (Fintype.card X.ι) → X.Z) →₀ ℤ) (k : FiniteAdelicGeneralLinear₂ K N ⧸ X.U → ℤ),
-  X.Std → 0 < c → c < 1 / (2 * N) → ArtinGalois.SmallTriangulationOrientation.TriData X o c T R → X.IsFund o c F →
-  (∀ σ ∈ F.support, ArtinGalois.SmallTriangulationOrientation.Small X σ) → (∀ (g : GL (Fin N) K) b, k (iK K N g • b) = k b) →
-  ∃ (P : (Fin (Fintype.card X.ι + 1) → X.Z) →₀ ℤ) (Rb : (Fin (Fintype.card X.ι) → X.Z) →₀ ℤ),
-    IsChainInConeComponent X P ∧ IsBoundarySimplexChain X c Rb ∧
-    ∀ f : (Fin (Fintype.card X.ι) → X.Z) → ℂ, (∀ g σ, f (ArtinGalois.SmallTriangulationOrientation.tr X g σ) = f σ) →
-      ∑ σ ∈ F.support, ((k (X.tag σ) * F σ : ℤ) : ℂ) * f σ =
-        ∑ ρ ∈ R, ((k (X.tag ρ) * X.orient o ρ : ℤ) : ℂ) * f ρ + boundaryPairing X P f + chainPairing X Rb f
-
-def RelDegJ : Prop := ArtinGalois.TFan.PFanRays → Approx → RelativeCycleConnectedness → ArtinGalois.ConeIntegralRelativeDegree.BumpEx → ArtinGalois.ConeIntegralRelativeDegree.RelDeg
 end ArtinGalois.RelativeCycleDegree

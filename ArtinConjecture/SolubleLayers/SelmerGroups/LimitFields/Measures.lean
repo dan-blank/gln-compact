@@ -126,15 +126,6 @@ theorem HomLim.unique {Q : Type} {f g} {F : _ → Q} (h : X.HomLim f F) (k : X.H
 
 variable {Q : Type} [CommGroup Q] [TopologicalSpace Q] [DiscreteTopology Q]
 
-variable {X} in
-theorem HomLim.unique_left {f} {F G : Cl K.toSubgroup S →ₜ* Q} (h : X.HomLim f F) (k : X.HomLim f G) : F = G := by
-  have := Continuous.ext_on (Dense.preimage (f := ((↑) : K.toSubgroup → 𝔾 p)) (denseRange_ofSeq p) K.isOpen.isOpenMap_subtype_val)
-    (map_continuous (F.comp (toCl _ S))) (map_continuous (G.comp (toCl _ S))) (by
-      rintro ⟨_, hs⟩ ⟨s, rfl⟩
-      obtain ⟨m, a, b⟩ := ((h s hs).and (k s hs)).exists
-      rwa [a, cl_of_mem hs] at b)
-  exact DFunLike.ext _ _ ((toCl_surjective _ _).forall.2 (congrFun this))
-
 theorem exists_homs (hQ : ∃ n : ℕ, ∀ q : Q, q ^ p ^ n = 1) (F : Cl K.toSubgroup S →ₜ* Q) :
     ∃ f : ∀ m, X.Cl' m →ₜ* Q, X.HomLim (fun m => f m) F := by
   obtain ⟨f, hl, hf⟩ := Z.exists_locallyConstant_seq (L := K) (f := F.comp (toCl _ S))
@@ -304,17 +295,6 @@ theorem measure_of {c a} (h : X.ClLim c a) : (X.measure fun m => Iwasawa.of A (c
   Iwasawa.ext fun U => by
     rw [proj_measure, proj_of, ← map_one UltraRing.mk]
     exact mkGroupRing_single (((X.quo_spec U).apply h).mono fun m e => by rw [← e]; exact toGroupRing_of _ _ _)
-
-theorem push_measure (Y : FixedSeq L T) (hK : K ≤ L) (hS : T ⊆ S) (φ : ∀ m, X.Cl' m →ₜ* Y.Cl' m)
-    (hφ : ∀ᶠ m in NatHyperfilter, ∀ g ∈ (X.K' m).toSubgroup, φ m (cl _ _ g) = cl _ _ g) (θ : ∀ m, Iwasawa A (X.Cl' m)) :
-    push _ (Cl.map (K := L.toSubgroup) (L := K.toSubgroup) hK hS) (X.measure θ) = Y.measure fun m => push A (φ m) (θ m) := Iwasawa.ext fun V => by
-  obtain ⟨U, h⟩ := Iwasawa.exists_level (Cl.map (K := L.toSubgroup) (L := K.toSubgroup) hK hS) V
-  rw [proj_push _ U V h, proj_measure, proj_measure]
-  let ψ := QuotientGroup.map U.toSubgroup V.toSubgroup (Cl.map (K := L.toSubgroup) (L := K.toSubgroup) hK hS).toMonoidHom h
-  refine UltraRing.mkGroupRing_push ψ ((((X.quo_spec U).comp ψ).unique (g := fun m c => Y.quo V m (φ m c)) fun s hs => ?_).mono
-    fun m e => toFin_push _ _ _ _ e _)
-  filter_upwards [hφ, (X.field s).1 hs, Y.quo_spec V s (hK hs)] with m a b c
-  rw [a _ b, c, ← Cl.map_cl (K := L.toSubgroup) hK hS hs]; rfl
 
 end Measure
 end FixedSeq

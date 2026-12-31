@@ -59,8 +59,6 @@ theorem continuous_alternantC_zero (n : ℕ) : Continuous fun θ : Fin n → ℝ
     Continuous.zpow₀ ((continuous_apply j).comp continuous_torusExp) _ fun θ => Or.inl (torusExp_ne_zero θ j)
   exact (hc _).sub (hc _)
 
-theorem zD_symplecticCharacter_eq {n : ℕ} : ((zD n).1 : Fin n → ℤ) = 0 := rfl
-
 theorem torusSp (n : ℕ) (y : Fin n → ℂ) (hy : ∀ i, ‖y i‖ < 1) :
     ∫ θ, (∏ i, ∏ j ∈ Ioi i, (1 - y i * y j)) / (∏ a, ∏ i, (1 - UnitaryLift.symplecticEigenvalues (symplecticTorusUnits θ) a * y i)) *
       (((‖weylNumeratorSp (0 : Fin n → ℤ) (ep θ)‖ ^ 2 : ℝ)) : ℂ) ∂nu n = (((2 ^ n * n.factorial : ℕ)) : ℂ) := by

@@ -72,12 +72,4 @@ theorem fubini [μ.IsAddLeftInvariant] (L : W → Fac G) (orth : ∀ v w, w ≠ 
   have v : P.vol = ∏ w : T, (L w).vol := by simp only [Fac.vol, Measure.real, ← Complex.ofReal_prod, ← ENNReal.toReal_prod]; exact congrArg _ (congrArg _ (Measure.pi_pi _ _))
   rw [e, v, Finset.prod_mul_distrib, Finset.prod_inv_distrib, ← integral_fintype_prod_eq_prod]
 
-theorem integral_curry {A B J : Type} [Fintype A] [Fintype B] [Fintype J] (e : A × B ≃ J) (F : (A → B → ℝ) → ℂ) : ∫ x, F x = ∫ x : J → ℝ, F fun a b => x (e (a, b)) := by
-  let E : (A → B → ℝ) ≃ᵐ (J → ℝ) := ⟨⟨fun x j => x (e.symm j).1 (e.symm j).2, fun x a b => x (e (a, b)), fun x => by simp, fun x => by simp⟩,
-    by simp only [Equiv.coe_fn_mk]; fun_prop, CompatibilityTheory.measurable_pi_lambda _ fun a => CompatibilityTheory.measurable_pi_lambda _ fun b => measurable_pi_apply _⟩
-  have : MeasurePreserving E := ⟨E.measurable, (Measure.pi_eq fun s _ => by
-    rw [E.map_apply, show E ⁻¹' .pi .univ s = .pi .univ fun a => .pi .univ fun b => s (e (a, b)) by ext; simp [E, e.surjective.forall], ← e.prod_comp]
-    simp only [volume_pi_pi, Fintype.prod_prod_type]).symm⟩
-  exact (this.symm.integral_comp' F).symm
-
 end ArtinSoluble.X.Fr.AdeleConjugation

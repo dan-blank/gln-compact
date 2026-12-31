@@ -7,8 +7,6 @@ noncomputable section
 open DworkFamily.St (Fld Qb Zb AbsGaloisRat Gal Ine IsFrob)
 open ArtinGalois.Fam
 
-theorem ArtinGalois.Fam.F10_gal.chebotarevAtLevel_holds : ArtinGalois.Fam.F10_gal.ChebotarevAtLevel₂ := ArtinGaloisProofs.F10_gal.chebotarevAtLevel
-
 namespace ArtinGaloisProofs.F10_gal
 
 theorem gal_le {k l : Fld} (h : k ≤ l) {g : AbsGaloisRat} (hg : g ∈ Gal l) : g ∈ Gal k :=

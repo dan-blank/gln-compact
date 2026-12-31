@@ -13,8 +13,6 @@ def dot : (n → R) →ₗ[R] (n → N) →ₗ[R] N := (Fintype.bilinearCombinat
 
 theorem dot_apply (l : n → R) (x : n → N) : dot l x = ∑ j, l j • x j := rfl
 
-theorem eq_dot (D : Matrix m n R) (x : n → N) (i) : mvec D x i = dot (D i) x := rfl
-
 theorem dot_matVec (l : n' → R) (D : Matrix n' n R) (x : n → N) : dot l (mvec D x) = dot (l ᵥ* D) x :=
   (congrFun (matVec_mul (replicateRow Unit l) D x) ()).symm
 

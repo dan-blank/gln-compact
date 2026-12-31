@@ -49,8 +49,6 @@ def rlC : RealLieAlgebraCoordinates D j →L[ℝ] ComplexLieAlgebraCoordinates D
     map_add' := fun Y Y' => funext fun ι => ArtinGaloisProofs.GaloisConjugateCochains.realToLie_add D j Y Y' ι
     map_smul' := fun c Y => funext fun ι => ArtinGaloisProofs.GaloisConjugateCochains.realToLie_smul D j c Y ι }
 
-theorem realInclusionCLM_apply (Y : RealLieAlgebraCoordinates D j) : rlC j Y = rl D j Y := rfl
-
 theorem rl_add_I_smul_rl (Z : ComplexLieAlgebraCoordinates D) : rl D j (Y1 D j Z) + Complex.I • rl D j (Y2 D j Z) = Z := by
   funext ι
   ext p q

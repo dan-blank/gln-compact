@@ -16,8 +16,6 @@ def supportedIdealMatrices (V : Ideal A) (T : Fin N → Fin N → Prop) : Submod
   add_mem' := fun hx hy i k => ⟨V.add_mem (hx i k).1 (hy i k).1, fun h => by simp [(hx i k).2 h, (hy i k).2 h]⟩
   smul_mem' := fun a X hx i k => ⟨V.mul_mem_left a (hx i k).1, fun h => by simp [(hx i k).2 h]⟩
 
-theorem mem_supportedIdealMatrices {T : Fin N → Fin N → Prop} {X : Matrix (Fin N) (Fin N) A} : X ∈ supportedIdealMatrices V T ↔ ∀ i k, X i k ∈ V ∧ (¬T i k → X i k = 0) := Iff.rfl
-
 structure Supp (N : ℕ) where
   S : Fin N → Fin N → Prop
   T : Fin N → Fin N → Prop
@@ -123,8 +121,6 @@ variable {u : A} {E : Type} [CommRing E] (P : Push V u E)
 
 open Classical in
 def Push.j' (a : A) : E := if h : a ∈ V then P.j ⟨a, h⟩ else 0
-
-theorem Push.j'_eq {a : A} (h : a ∈ V) : P.j' a = P.j ⟨a, h⟩ := dif_pos h
 
 def Push.J {T : Fin N → Fin N → Prop} : supportedIdealMatrices V T →+ Matrix (Fin N) (Fin N) E where
   toFun X := .of fun i k => P.j ⟨X.1 i k, (X.2 i k).1⟩

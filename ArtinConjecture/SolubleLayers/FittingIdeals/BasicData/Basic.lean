@@ -90,7 +90,6 @@ instance : OrderTop D.Layer where
     fun w h h' _ hg => D.K1_le_Kω (D.layerK1.unram w h h' hg)⟩
   le_top L := L.le_Kω
 
-variable {L B} in theorem le_def : L ≤ B ↔ L.U ≤ B.U := .rfl
 @[simp] theorem inf_U : (L ⊓ B).U = L.U ⊓ B.U := rfl
 @[simp] theorem sup_U : (L ⊔ B).U = L.U ⊔ B.U := rfl
 @[simp] theorem top_U : (⊤ : D.Layer).U = D.Kω := rfl

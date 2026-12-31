@@ -17,8 +17,6 @@ theorem continuous_flat : Continuous (flat (K := K) (N := N)) := continuous_pi f
 
 theorem continuous_unflattenAdelicMatrix : Continuous (unflattenAdelicMatrix (K := K) (N := N)) := continuous_pi fun a => continuous_pi fun b => continuous_apply (a, b)
 
-theorem unflattenAdelicMatrix_flat (y : Matrix (Fin N) (Fin N) (Af K)) : unflattenAdelicMatrix (flat y) = y := rfl
-
 def near (y : Matrix (Fin N) (Fin N) (Af K)) (M : ℕ) : Set (Matrix (Fin N) (Fin N) (Af K)) :=
   {z | ∀ a b, ∀ w : Pl K, val w (z a b - y a b) ≤ w.valuation K (M : K)}
 

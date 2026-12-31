@@ -10,8 +10,4 @@ def FiniteRankinSelbergComparison : Prop := ForallTwistData fun _ _ _ _ _ _ _ _ 
     ArtinGalois.AutomorphicAnalyticInputs.IsRankinSelbergFamily r π.out.1 π'.out.1 η ∧ ArtinGalois.AutomorphicAnalyticInputs.IsFin η (fun s => (s - 1) ^ ArtinGalois.AutomorphicAnalyticInputs.δ π.out.1 π'.out.1) E ∧
     ∀ t : ℝ, K₁ * ((base T).cond π * (base T).cond π') ^ (-B) * ‖E (1 + t * I)‖ ≤ ‖g (t * I)‖
 def BrumleyBoundOfUniformComparison : Prop := FiniteRankinSelbergComparison → BrumleyBoundOfContinuation
-def UniformComparisonOfInputs : Prop := ArtinGalois.AutomorphicAnalyticInputs.Tree → ArtinGalois.AsaiFamilyMasses.L1D → FiniteRankinSelbergComparison
-def RankinSelbergAssemblyUniformTriple : Prop := RankStarCountOfInput → ContinuationOfExponentData → FirstEstimateOfUniformBridge → SecondEstimateOfMajorant → MajorantOfRankinSelberg → FirstPartOfContinuation → SecondPartOfFirstPart → BrumleyBoundOfUniformComparison → UniformLocalLanglandsBridge → RankinSelbergPolynomialGrowth → FiniteRankinSelbergComparison → ArtinGalois.AsaiFamilyMasses.SatakeBoundAndDual →
-  MSd → SatakeExponentBelowHalf → ArtinGalois.AutomorphicAnalyticInputs.MuellerSpehBound → ArtinGalois.AutomorphicAnalyticInputs.Tree → ArtinGalois.AutomorphicAnalyticInputs.MuellerSpehFixedFormBound → ArtinGalois.AutomorphicAnalyticInputs.BrumleyThornerZaman → ArtinGalois.AutomorphicAnalyticInputs.HarcosThornerConvexityBound → ArtinGalois.AutomorphicAnalyticInputs.Br →
-  ArtinGalois.AsaiFamilyMasses.L1D → ArtinGalois.LocalGlobalCompatibilityInputs.One → ArtinGalois.LocalGlobalCompatibilityInputs.CompTw → ArtinGalois.AutomorphicAnalyticInputs.ConductorInfCharCompat → ArtinGalois.PW.A4true
 end ArtinGalois.PW

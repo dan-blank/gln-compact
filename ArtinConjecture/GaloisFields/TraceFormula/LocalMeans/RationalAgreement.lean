@@ -67,40 +67,4 @@ theorem tend_int {m : ℕ} {ι : Type*} {l : Filter ι} [l.NeBot] (ν : Measure 
         rw [div_lt_iff₀ (by linarith)]
         nlinarith
 
-theorem rat_val (I : ℂ → ℂ) (q : ℕ) (hq : 1 < q) (X0 y : ℂ) (pa pb ha hb : Polynomial ℂ) (hpb : pb.eval X0 ≠ 0)
-    (hpa : pa.eval X0 = y * pb.eval X0) (C C' : ℝ)
-    (hP : ∀ s : ℂ, s.re < C → I s * pb.eval ((q : ℂ) ^ (-s)) = pa.eval ((q : ℂ) ^ (-s)))
-    (hH : ∀ s : ℂ, s.re < C' → I s * hb.eval ((q : ℂ) ^ (-s)) = ha.eval ((q : ℂ) ^ (-s))) :
-    y * hb.eval X0 = ha.eval X0 := by
-  have hpoly : ha * pb = pa * hb := by
-    by_contra hne
-    have h0 : ha * pb - pa * hb ≠ 0 := sub_ne_zero.mpr hne
-    apply h0
-    apply Polynomial.eq_zero_of_infinite_isRoot
-    obtain ⟨N0, hN0⟩ := exists_nat_gt (-(min C C'))
-    let f : ℕ → ℂ := fun n => ((q ^ (n + N0) : ℕ) : ℂ)
-    have finj : Function.Injective f := fun a b hab => by
-      have h1 : q ^ (a + N0) = q ^ (b + N0) := Nat.cast_injective hab
-      have h2 := Nat.pow_right_injective hq h1
-      omega
-    refine Set.Infinite.mono ?_ (Set.infinite_range_of_injective finj)
-    rintro _ ⟨j, rfl⟩
-    have hs : (-(((j + N0 : ℕ) : ℂ))).re < min C C' := by
-      have : (-(((j + N0 : ℕ) : ℂ))).re = -((j + N0 : ℕ) : ℝ) := by simp
-      rw [this]
-      have : (N0 : ℝ) ≤ ((j + N0 : ℕ) : ℝ) := by exact_mod_cast Nat.le_add_left N0 j
-      linarith
-    have hX : (q : ℂ) ^ (-(-(((j + N0 : ℕ) : ℂ)))) = f j := by
-      rw [neg_neg, Complex.cpow_natCast]; simp [f]
-    have e1 := hP _ (lt_of_lt_of_le hs (min_le_left _ _))
-    have e2 := hH _ (lt_of_lt_of_le hs (min_le_right _ _))
-    rw [hX] at e1 e2
-    simp only [Polynomial.IsRoot, Polynomial.eval_sub, Polynomial.eval_mul]
-    show Polynomial.eval (f j) ha * Polynomial.eval (f j) pb - Polynomial.eval (f j) pa * Polynomial.eval (f j) hb = 0
-    rw [← e1, ← e2]; ring
-  have h := congrArg (Polynomial.eval X0) hpoly
-  simp only [Polynomial.eval_mul] at h
-  apply mul_right_cancel₀ hpb
-  linear_combination -h - hb.eval X0 * hpa
-
 end ArtinGaloisProofs.a12_l7n_norm7

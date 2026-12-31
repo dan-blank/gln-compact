@@ -4,7 +4,7 @@ open NumberField Matrix IsDedekindDomain
 open scoped Classical ComplexOrder
 noncomputable section
 namespace ArtinGaloisProofs.CuspCutOff
-open ArtinGalois.Z ArtinGalois.BorelNearCutoff ArtinSoluble
+open ArtinGalois.Z ArtinSoluble
 
 variable {K : Type} [Field K] [NumberField K]
 

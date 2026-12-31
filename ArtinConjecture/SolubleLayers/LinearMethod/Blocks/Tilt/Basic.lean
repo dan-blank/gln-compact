@@ -103,8 +103,6 @@ def algClosurePrimeField : Subfield (Cfl p) where
   __ := perRing p (Cfl p)
   inv_mem' := fun _ ⟨n, n0, h⟩ => ⟨n, n0, by rw [inv_pow, h]⟩
 
-theorem mem_fbar_iff_pow_eq {x : Cfl p} : x ∈ algClosurePrimeField p ↔ ∃ n, 0 < n ∧ x ^ p ^ n = x := Iff.rfl
-
 omit hp in
 theorem per_map {R S F : Type} [CommMonoid R] [CommMonoid S] [FunLike F R S] [MonoidHomClass F R S] (f : F) {x : R}
     (h : x ∈ per p R) : f x ∈ per p S := h.imp fun _ h => ⟨h.1, by rw [← map_pow, h.2]⟩

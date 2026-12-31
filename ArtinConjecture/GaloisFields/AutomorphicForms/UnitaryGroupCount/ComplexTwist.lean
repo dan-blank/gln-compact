@@ -85,8 +85,6 @@ def TransportSemilinearMap : ((Fin d → ℂ) →ₗ[ℂ] (G → κ → ℂ)) �
   map_add' Φ Φ' := Tr_add ι τc W Φ Φ'
   map_smul' c Φ := Tr_smul ι τc W c Φ
 
-theorem transportSemilinearMap_apply (Φ : (Fin d → ℂ) →ₗ[ℂ] (G → κ → ℂ)) : TransportSemilinearMap ι τc W Φ = Tr ι τc W Φ := rfl
-
 theorem Tr_inj (hW : W' * W = 1) {Φ Φ' : (Fin d → ℂ) →ₗ[ℂ] (G → κ → ℂ)} (h : Tr ι τc W Φ = Tr ι τc W Φ') : Φ = Φ' := by
   have h1 : ∀ g, fc τc Φ g = fc τc Φ' g := by
     intro g

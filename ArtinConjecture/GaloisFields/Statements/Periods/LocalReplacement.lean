@@ -15,5 +15,4 @@ def RepLoc2 : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (g : GlobalCho
   v ∈ E₀ → IsVectorOfMember τ φ → IsKFiniteUnramifiedOff E₀ φ → WhittakerFactorsOverFinitePlaces g φ Wi Wf → InMod2 g E₀ τ Wf → φ ≠ 0 → IsFormOfMember τ φ₀ → ArtinGalois.Aut.Loc (g.Qi v h).w φ₀ σ →
     W' ∈ σ.Wh (g.Qi v h).Dx.ψ → ∃ φ', IsVectorOfMember τ φ' ∧ IsKFiniteUnramifiedOff E₀ φ' ∧ WhittakerFactorsOverFinitePlaces g φ' Wi (Function.update Wf (g.Qi v h).w W')
 
-def PerInvV3 : Prop := Per2Y → GlobalPeriodNonvanishing → RepLoc2 → TrLoc → InertWhittakerModelsAgree → ArtinGalois.AutomorphicHeckeAnalysis.SphericalLineInertInputs.PerInvV
 end ArtinGalois.AutomorphicHeckeAnalysis.PeriodInvarianceNonzeroVectors

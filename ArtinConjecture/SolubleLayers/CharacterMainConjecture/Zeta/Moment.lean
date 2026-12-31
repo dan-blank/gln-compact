@@ -35,48 +35,4 @@ omit lt in
 theorem isLimFn : IsLimFn T fun g => ofZp p (Ring.choose (l (γ g)).toAdd n) :=
   hγ.isLimFn.comp (continuous_ofPadicInt.comp ((PadicInt.continuous_choose n).comp (continuous_toAdd.comp l.continuous)))
 
-theorem coeff_ser (s : Seq B K π T) {θ : Iwasawa W G} (m : B.IsMeas star π T x 1 γ θ) :
-    x (coeff n (ser (aug W G) l θ)) = B.lim star π T fun g => ofZp p (Ring.choose (l (γ g)).toAdd n) := by
-  classical
-  refine eq_of_forall_dist_le fun ε e0 => ?_
-  have cb (j) (a : Multiplicative ℤ_[p]) : x (coeff j (bin W W a)) = ofZp p (Ring.choose a.toAdd j) := by
-    rw [coeff_bin]; exact map_algebraMap_padicInt lt _
-  obtain ⟨U, hU⟩ : ∃ U : OpenSubgroup G, ∀ u ∈ U, ∀ F, ‖x (coeff n (F * (bin W W (l u) - 1)))‖ ≤ ε := by
-    have (j : ℕ) : ∀ᶠ a : Multiplicative ℤ_[p] in 𝓝 1, ‖x (coeff j (bin W W a - 1))‖ ≤ ε := by
-      filter_upwards [Metric.tendsto_nhds.1 ((continuous_ofPadicInt.comp ((PadicInt.continuous_choose (p := p) j).comp continuous_toAdd)).tendsto 1) ε e0] with a h
-      rw [← bin_one (W := W) (p := p), map_sub, map_sub, cb, cb, ← dist_eq_norm]; exact h.le
-    obtain ⟨V, a, b, c⟩ := eventually_nhds_iff.1 ((eventually_all_finset (Finset.HasAntidiagonal.antidiagonal n)).2 fun j _ => this j.2)
-    obtain ⟨N, hN⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one b c
-    refine ⟨N.toOpenSubgroup.comap l.toMonoidHom l.continuous, fun u hu F => ?_⟩
-    rw [coeff_mul, map_sum]
-    refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg e0.le fun j hj => ?_
-    rw [map_mul, norm_mul]
-    exact (mul_le_of_le_one_left (norm_nonneg _) (norm_le lt _)).trans (a _ (hN hu) j hj)
-  obtain ⟨F, hF⟩ : ∃ F : G ⧸ U.toSubgroup → Ultra ℂ_[p], ∀ g : G, ‖F g - ofZp p (Ring.choose (l g).toAdd n)‖ ≤ ε := by
-    refine ⟨fun c => x (coeff n (bin W W (l c.out))), fun g => ?_⟩
-    obtain ⟨u, e⟩ := QuotientGroup.mk_out_eq_mul U.toSubgroup g
-    simpa only [e, map_mul, bin_mul, mul_sub, mul_one, map_sub, ← cb] using hU u u.2 (bin W W (l g))
-  have fn := hγ.isLimFn.comp ((isLocallyConstant_mk U).comp F).continuous
-  refine (IsUltrametricDist.dist_triangle_max _ (B.lim star π T fun g => F (γ g)) _).trans (max_le ?_ ?_) <;> rw [dist_eq_norm]
-  swap
-  · exact (congrArg norm (s.sub fn (isLimFn hγ l n))).symm.trans_le
-      (s.norm_le (fn.comp₂ (isLimFn hγ l n) (· - ·) continuous_sub) fun g => hF _)
-  have := s.lim_eq_sum (star := star) (η := 1) (.const 1) hγ U F
-  simp only [← (s.isMeas_iff_coeff (η := 1) (.const 1) hγ).1 m] at this
-  simp only [Pi.one_apply, one_mul] at this
-  rw [this]; clear this m
-  generalize θ = θ'
-  revert θ'
-  refine measure_induction (p := p) U ?_ ?_ ?_
-  · intro a b h k
-    refine le_trans (le_of_eq ?_) ((IsUltrametricDist.norm_add_le_max _ _).trans (max_le h k))
-    simp [mul_add, Finset.sum_add_distrib, add_sub_add_comm]
-  · intro a g
-    refine le_trans (le_of_eq ?_) ((mul_le_of_le_one_left (norm_nonneg _) (norm_le lt a)).trans (hF g))
-    rw [← norm_mul, norm_sub_rev, Finset.sum_eq_single (g : G ⧸ U.toSubgroup) (fun c _ h => by simp [h]) (by simp)]
-    congr 1; simp [cb]; ring
-  · intro a u hu
-    have : proj U (of W u) = 1 := by rw [proj_of, (QuotientGroup.eq_one_iff u).2 hu]; rfl
-    simpa [this, -proj_of] using hU u hu (ser (aug W G) l a)
-
 end ArtinSoluble.C.Zeta.MeasureMoments

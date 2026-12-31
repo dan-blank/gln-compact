@@ -31,23 +31,6 @@ def TowHida : Prop := AllSl fun J D c A 𝔊 _ 𝓕 _ b _ Bz => ∀ (R : Reached
             ((tow m).D j).OccursInComplex (RingHom.id _) y' π' ∧ (∀ o r, ev (o ⊗ₜ r) = o * y' r) ∧ ∀ a : (tow m).Lim, Yn (ι a) = ev (a.1 j)) ∧
         ∀ v ∉ (G m).S, ∀ i, ∃ h : (Zn m).ext (ArtinGalois.Fam.integersToCompletedUnramified b.c'), ∀ Yn π', IsPtBC 𝓕 R Z m (Zn m) Yn π' →
           Yn h = (π'.H Bz.ι v).coeff i
-def TowHidaK : Prop := AllSl fun J D c A 𝔊 _ 𝓕 _ b _ Bz => ∀ (R : Reached D A), R.m = 0 → ∀ (star : Bool) (S : Set (Place J.p))
-  (S' T' : ℕ → Set QPlace), IsLevel R.L S → ArtinGalois.Fam.FamilyThroughAnchor.SR D ⊆ S → IsSetSeq S S' →
-  (∀ᶠ m in NatHyperfilter, Bz.IsModulus star (Gal (R.F R.m m)) (S' m) (T' m)) →
-  ∃ (G : ℕ → Geo Bz star ∅) (tow : ∀ m, ArtinGalois.ZZ.Tower (G m)),
-    (∀ᶠ m in NatHyperfilter, (G m).G = Gal (R.F R.m m) ∧ (G m).S = S' m ∧ (G m).T = T' m) ∧
-    ∀ (Z : ArtinGalois.Fam.Over b 𝓕.A) (Zn : ∀ n, ArtinGalois.Fam.Over b (ArtinGalois.Fam.AbstractLevelHeckeAlgebra D c n)), 𝓕.IsGoodComponent Z → (∀ᶠ n in NatHyperfilter, ArtinGalois.Fam.IsHida 𝔊 n (Zn n)) →
-      ∀ᶠ m in NatHyperfilter, ∃ ι : (tow m).Lim →+* (Zn m).ext (ArtinGalois.Fam.integersToCompletedUnramified b.c'), ι.Finite ∧
-        (∀ Yn π', IsPtBC 𝓕 R Z m (Zn m) Yn π' →
-          ∃ j, ∃ y' : ((tow m).D j).R →+* ℂ_[J.p], ∃ ev : WittExtendedSubring (G m).O ⊗[(G m).O] ((tow m).D j).R →+* ℂ_[J.p],
-            ((tow m).D j).OccursInComplex (RingHom.id _) y' π' ∧ (∀ o r, ev (o ⊗ₜ r) = o * y' r) ∧ ∀ a : (tow m).Lim, Yn (ι a) = ev (a.1 j)) ∧
-        ∀ v ∉ (G m).S, ∀ i, ∃ h : (Zn m).ext (ArtinGalois.Fam.integersToCompletedUnramified b.c'), ∀ Yn π', IsPtBC 𝓕 R Z m (Zn m) Yn π' →
-          Yn h = (π'.H Bz.ι v).coeff i
-def HidaExt : Prop := ArtinGalois.ZV.AllSl fun _ D c A 𝔊 _ 𝓕 _ b _ _ => ∀ (R : Reached D A) (Z : ArtinGalois.Fam.Over b 𝓕.A)
-  (Zn : ∀ n, ArtinGalois.Fam.Over b (ArtinGalois.Fam.AbstractLevelHeckeAlgebra D c n)), 𝓕.IsGoodComponent Z → (∀ᶠ n in NatHyperfilter, ArtinGalois.Fam.IsHida 𝔊 n (Zn n)) → (∀ χ y Fs, 𝓕.ZAppr Z χ y Fs → ∀ᶠ n in NatHyperfilter, ∃! yn, ArtinGalois.Fam.FormLiesOnHidaFamily (Zn n) (y.comp Z.bB) χ (Fs n) yn) →
-  ∀ᶠ m in NatHyperfilter, ∃ H : HidaFac ((Zn m).ext (ArtinGalois.Fam.integersToCompletedUnramified b.c')), ∀ i (a : H.Λ i),
-    (∀ Y' : H.Λ i →+* ℂ_[_], (∃ π', IsPtBC 𝓕 R Z m (Zn m) ((Y'.comp (Pi.evalRingHom H.Λ i)).comp H.q.toRingHom) π') →
-      Y' a = 0) → a = 0
 def LiesOverApproximantForm {J : ArtinGalois.Fam.Base} {D : ArtinGalois.Fam.Datum J} {c : ArtinGalois.Fam.Coef J} {A : ArtinGalois.Fam.F0 D} {𝔊 : ArtinGalois.Fam.Loci D c}
     {φ0 : RamanujanSelberg.G D.K D.N → ℂ} (𝓕 : ArtinGalois.Fam.FamilyThroughAnchor 𝔊 φ0) {a : ArtinGalois.Fam.Axis A 𝓕} {b : ArtinGalois.Fam.FiniteOrderDiamondBase D c} (Sl : ArtinGalois.Fam.Slice a b)
     (R : Reached D A) (Z : ArtinGalois.Fam.Over b 𝓕.A) (z : Z.ext (ArtinGalois.Fam.oW b.c') →+* Sl.Λ) (x : Sl.Λ →+* ArtinGalois.Fam.PadicComplexUltrapower J.p)
@@ -73,14 +56,4 @@ def BaseChangePointExistsOne : Prop := AllSl fun _ D _ A _ _ 𝓕 a b Sl Bz => �
 end concl
 def PtEx0N : Prop := ∀ [CanP], ArtinGalois.Fam.HidaFamilyLimitTheorem → ArtinGalois.Fam.SliceBasicProperties → ArtinGalois.ZV.ApproximantEulerConvergence → BaseChangePointExistsZero
 def PtEx1N : Prop := ∀ [CanP], ArtinGalois.Fam.HidaFamilyLimitTheorem → ArtinGalois.Fam.SliceBasicProperties → ArtinGalois.ZV.ApproximantEulerConvergence → ArtinGalois.ZV.CuspidalBaseChangeIsForm → ArtinGalois.BaseChangeFormConverse.BaseChangeConverse → BaseChangePointExistsOne
-def SlicedBaseFieldOfInputs : Prop := ∀ [CanP], ArtinGalois.Fam.HidaFamilyLimitTheorem → ArtinGalois.Fam.SliceBasicProperties → ArtinGalois.Fam.SliceCompleteLocal → ArtinGalois.ZV.ApproximantEulerConvergence → ArtinGalois.ZX.ReachK → TowHida → HidaExt →
-  BaseChangePointExistsZero → ArtinGalois.SlicedFamiliesZeta.SlicedOverBaseField
-def SlicedExtensionOfInputs : Prop := ∀ [CanP], ArtinGalois.Fam.HidaFamilyLimitTheorem → ArtinGalois.Fam.SliceBasicProperties → ArtinGalois.Fam.SliceCompleteLocal → ArtinGalois.ZV.ApproximantEulerConvergence → ArtinGalois.ZV.CuspidalBaseChangeIsForm →
-  ArtinGalois.BaseChangeFormConverse.BaseChangeConverse → ArtinGalois.ZX.ReachK → TowHida → HidaExt → BaseChangePointExistsOne → ArtinGalois.SlicedFamiliesZeta.SlicedOverExtension
-def HidaTowerBaseFieldOfInputs : Prop := ∀ [CanP], SMOInf → ArtinGalois.HidaTowerFiniteness.DimPos → ArtinGalois.HidaTowerFiniteness.NormFin → ArtinGalois.HidaTowerFiniteness.SMOUnr → ArtinGalois.Fam.WeightRingProperties → ArtinGalois.ZZ.TensoredComplexIsLevel →
-  ArtinGalois.ZZ.CommensurableTensorLatticeExists → ArtinGalois.Fam.CanHyp → ArtinGalois.Fam.InterpolatingComplexExists → ArtinGalois.Fam.SpecializedCohomologyLowDegrees → ArtinGalois.Fam.CmpIn → ArtinGalois.Fam.CountIn → ArtinGalois.Fam.HidaFamilyLimitTheorem → ArtinGalois.ZV.ApproximantEulerConvergence →
-  TowHidaK
-def TowHidaN : Prop := ∀ [CanP], SMOInf → ArtinGalois.ReachedChainData.DatReach → ArtinGalois.HidaTowerFiniteness.DimPos → ArtinGalois.HidaTowerFiniteness.NormFin → ArtinGalois.HidaTowerFiniteness.SMOUnr → ArtinGalois.Fam.WeightRingProperties →
-  TowHidaK → ArtinGalois.ZZ.TensoredComplexIsLevel → ArtinGalois.ZZ.CommensurableTensorLatticeExists → ArtinGalois.Fam.CanHyp → ArtinGalois.Fam.InterpolatingComplexExists → ArtinGalois.Fam.SpecializedCohomologyLowDegrees → ArtinGalois.Fam.CmpIn → ArtinGalois.Fam.CountIn →
-  ArtinGalois.Fam.ToralBaseChangeIsForm → ArtinGalois.Fam.HidaFamilyLimitTheorem → ArtinGalois.ZV.ApproximantEulerConvergence → ArtinGalois.ZV.CuspidalBaseChangeIsForm → ArtinGalois.BaseChangeFormConverse.BaseChangeConverse → TowHida
 end ArtinGalois.LevelBaseChangePoints

@@ -11,8 +11,6 @@ theorem chebT : CharactersWithLocalConditions.Chebotarev := WeilDeligneTheory.ch
 
 attribute [local instance] Ideal.Quotient.field
 
-theorem coe_inj {x y : Zb} (h : (x : Qb) = (y : Qb)) : x = y := RingOfIntegers.ext h
-
 theorem exists_prime_not_pth_power_mod {p : ℕ} (hp : p.Prime) (k : Fld) [NumberField k] (a : 𝓞 k) (ha : a ≠ 0)
     (hna : ∀ y : k, y ^ p ≠ (a : k)) (B : Finset ℕ) (hB : ∀ l ∈ B, l.Prime) :
     ∃ P : Ideal Zb, P.IsMaximal ∧ (∀ l ∈ B, (l : Zb) ∉ P) ∧ algebraMap (𝓞 k) Zb a ∉ P ∧

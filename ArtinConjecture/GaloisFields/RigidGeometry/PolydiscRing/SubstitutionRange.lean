@@ -8,8 +8,6 @@ variable {p : ℕ} [Fact p.Prime] (E : Cf p) {d : ℕ} (t : ℕ)
 
 theorem p_ne : (p : E) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero
 
-theorem coe_integersToField₂ (o : OE E) : ((toE E o : E) : Ql p) = (o : Ql p) := rfl
-
 def RescaledSubstCoeff (g : MvPowerSeries (Fin d ⊕ Fin d) (OE E)) (e : Fin d →₀ ℕ) : OE E :=
   ∑ q ∈ Finset.Iic (dv t e), coeff ((e - t • q).sumElim q) g * (p : OE E) ^ (dv t e - q).degree
 

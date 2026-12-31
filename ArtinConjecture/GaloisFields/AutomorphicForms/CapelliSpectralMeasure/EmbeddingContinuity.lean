@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.AutomorphicForms.CapelliSpectralMeasure.IntegrationByPartsWords
+import ArtinConjecture.GaloisFields.AutomorphicForms.CapelliSpectralMeasure.ConvolutionOfWords
 set_option autoImplicit false
 set_option linter.unusedVariables false
 open NumberField Filter Topology Complex MeasureTheory Matrix

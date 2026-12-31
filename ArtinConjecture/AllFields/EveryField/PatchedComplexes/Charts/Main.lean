@@ -174,45 +174,4 @@ theorem rich_and_mult_bot_eq_mult_top [Algebra ℤ_[p] Λ] [FFinite p Λ] (𝒪 
   by_contra! H
   exact int I ⟨fam, fun t m => Units.ext ((chr_prod _ _).trans (by have := H t m; simp only [RingHom.comp_apply, v] at this; exact this))⟩
 
-theorem exists_span {G : Type} (y : G → Mat n R) (f : R →+* L) (h : Submodule.span L (.range fun g => (y g).map f) = ⊤) :
-    ∃ c, f c ≠ 0 ∧ ∀ m, c • m ∈ Submodule.span R (.range y) := by
-  let s : Module.Basis (Fin (n + 1) × Fin (n + 1)) L (Mat n L) := .ofEquivFun (LinearEquiv.curry L L _ _).symm
-  let b := Module.Basis.ofSpan h.ge
-  choose g e using fun i => Module.Basis.ofSpan_subset h.ge ⟨(b.indexEquiv s).symm i, rfl⟩
-  let A := Matrix.of fun (a : Fin (n + 1) × Fin (n + 1)) i => y (g i) a.1 a.2
-  refine ⟨A.det, ?_, fun m => ?_⟩
-  · rw [f.map_det]
-    refine ne_of_eq_of_ne ?_ (s.isUnit_det (b.reindex (b.indexEquiv s))).ne_zero
-    rw [s.det_apply]; congr 1; ext a i
-    rw [s.toMatrix_apply, b.reindex_apply]; exact congrFun₂ (e i) a.1 a.2
-  have : A.det • m = ∑ i, A.cramer (fun a => m a.1 a.2) i • y (g i) := Matrix.ext fun a c =>
-    (congrFun (A.mulVec_cramer fun a => m a.1 a.2) (a, c)).symm.trans (by rw [Matrix.sum_apply]; exact Finset.sum_congr rfl fun _ _ => mul_comm ..)
-  exact this ▸ sum_mem fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨_, rfl⟩)
-
-theorem isRep {A} (dp : S.IsDeep) (h : IsLocPt (.std F A) S P) : IsRep S P :=
-  ⟨h.toIsFlagged, fun v => by simpa using h.chart _ (Top.Gen.deep_of dp v.1.2 v.2), h.p_mem, fun g i k => h.mem (.y g i k),
-    fun v i => by simpa [GPt.coord, Frame.o] using h.mem (.η v i)⟩
-
-theorem seed_Y {b : Frame F} (sd : Seeded n b S) : IsSeedAt S (upt n b S) (I0 n b S) := by
-  have pr := sd.isPrime_I0
-  have ok := sd.toOk
-  obtain ⟨L, _, f, k⟩ := exists_field (⊥ : Ideal (Y0 n b S))
-  have inj := (RingHom.injective_iff_ker_eq_bot f).2 k
-  let φ : Y n b S →+* Y0 n b S := Ideal.Quotient.mk _
-  have : IsLocalHom φ := .of_surjective _ Ideal.Quotient.mk_surjective
-  have hz := sd.seed ⟨f.comp φ⟩ ((RingHom.ker_comp_of_injective φ inj).trans Ideal.mk_ker)
-  have t (j) : (upt n b S).t j ∈ I0 n b S := Ideal.subset_span (.inr ⟨j, rfl⟩)
-  have pt := (isLocPt_universalPoint n b S).map φ
-  obtain ⟨has, hx, io⟩ := pt.toTorus_sum ok.deep (padicIntHom p _) (funext fun j => Ideal.Quotient.eq_zero_iff_mem.2 (t j)) (Y0.chars n b S) fun _ _ => rfl
-  have e : (ArtinAllFields.Pt.ofChr (padicIntHom p _) (S.sum (Y0.chars n b S))).chr = S.sum (Y0.chars n b S) := ArtinAllFields.Pt.chr_ofChr _ ⟨maximalIdeal _, inferInstance, pt.p_mem,
-    Fld.Lev.sum_sub_one_mem has fun i g => by have := pt.mem (.y g i i); rwa [show (b.o n (Y0 n b S)).coord (.y g i i) = 1 from Matrix.one_apply_eq i] at this⟩
-  generalize ArtinAllFields.Pt.ofChr (padicIntHom p _) (S.sum (Y0.chars n b S)) = x at hx e
-  have ho : (((upt n b S).map φ).map f).InOrder S (x.map f).chr ⊥ := fun w m d i => sub_eq_zero.2 (by rw [x.coe_chr_map, e, sub_eq_zero.1 (io w m d i)]; rfl)
-  have k := torus_ker φ (hx.map f) ho ok hz.le
-  rw [show RingHom.ker (x.map f) = _ from RingHom.ker_comp_of_injective x inj] at k
-  exact ⟨pr, t, (exists_span _ (f.comp φ) (top_unique ((Eq.ge (hz.spans ok).1).trans (Submodule.span_mono (Set.image_subset_range _ _))))).imp
-    fun c a => ⟨fun m => a.1 (hz.le m), a.2⟩, x, fun g i => by
-      rw [e, show S.glob i (S.toCl g) = S.emb i (S.sec (S.toCl g)) from rfl, Fld.Lev.sum_emb, (BaseChange₃.hypU_of_full ok.full).artin_section, S.desc_toCl (has i)]; rfl,
-    ⟨RingHom.ker_isPrime _, k.1, k.2.1 ▸ hz.seed⟩, k.2.1 ▸ hz.chain, fun I a c => hz.regular I ((k.2.2 I).1 ⟨a, c⟩)⟩
-
 end ArtinAllFields.EF.Sh.ChartCharacters

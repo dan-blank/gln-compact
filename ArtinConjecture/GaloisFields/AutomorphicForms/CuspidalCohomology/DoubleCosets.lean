@@ -128,12 +128,6 @@ theorem hecke_of {𝒢 : Type} [Group 𝒢] {K : Subgroup 𝒢} {t : MonoidAlgeb
     show (MonoidAlgebra.single k.1 (1 : ℂ) - MonoidAlgebra.single 1 ((Level.triv ℂ K).χ k).val) * t ∈ _
     rw [show ((Level.triv ℂ K).χ k).val = 1 from rfl, ← MonoidAlgebra.one_def, sub_mul, one_mul]
     rwa [← MonoidAlgebra.one_def, one_mul] at h1
-theorem mem_ideal_of {𝒢 : Type} [Group 𝒢] {K : Subgroup 𝒢} {x : MonoidAlgebra ℂ 𝒢}
-    (h : ArithmeticGroupCohomology.transl (LevelQuotientModule₃ K) x (universalLevelFunction K) = 0) : x ∈ (Level.triv ℂ K).ideal := by
-  have := congrFun h 1
-  rw [transl_universalLevelFunction, ← MonoidAlgebra.one_def, one_mul] at this
-  exact (Submodule.Quotient.mk_eq_zero _).1 this
-
 theorem dbl_hecke (J : ∀ w : Pl E, Subgroup (GL (Fin N) (Fv E w))) (v : Pl E) (δ : GL (Fin N) (Fv E v))
     (hf : (MulAction.orbit (J v) (δ : GL (Fin N) (Fv E v) ⧸ J v)).Finite) :
     dbl ℂ (localToAdelicGL v) (J v) δ ∈ (Level.triv ℂ (prodGL J)).hecke := by

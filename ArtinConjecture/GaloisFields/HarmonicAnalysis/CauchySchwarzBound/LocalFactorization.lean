@@ -16,13 +16,6 @@ theorem place_conj₄ (p : B.P) : pl (bar p) = pl p := by
   · have e : bar p = p := dif_neg h
     rw [e]
 
-theorem primeNorm_conj (p : B.P) : nm (bar p) = nm p := by
-  by_cases h : B.split p.1.1
-  · have e : bar p = ⟨(p.1.1, !p.1.2.1, p.1.2.2), fun _ => h⟩ := dif_pos h
-    rw [e]; rfl
-  · have e : bar p = p := dif_neg h
-    rw [e]
-
 theorem x_gpt_pl_eq (i : W.Fam) (p : B.P) (g : W.K) : W.x i p (associatedPoint W (pl p) (g (pl p))) = W.x i p g := by
   simp [TowerWithFamilies.x, TowerWithFamilies.tracePowerAtPrime, associatedPoint]
 

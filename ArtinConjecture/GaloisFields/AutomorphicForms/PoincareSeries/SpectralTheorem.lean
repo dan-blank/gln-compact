@@ -27,10 +27,4 @@ def Fix.IsSphericalSpectralMeasure (Z : Fix k r) (Sg : Finset (RamanujanSelberg.
 def SpectralMeasureExists : Prop := ForallCMFieldData fun k _ _ _ r Z => ∀ (Sg : Finset (RamanujanSelberg.Pl k)) (w : RamanujanSelberg.G k r → ℂ), Continuous w →
   (∀ (a : RationalGeneralLinear k r) g, w (a.1 * g) = w g) → (∀ v ∉ Sg, ∀ x ∈ RamanujanSelberg.KO v r, ∀ g, w (g * RamanujanSelberg.finitePlaceEmbedding v x) = w g) →
   MemLp w 2 (Z.μ.restrict Z.D) → ∃ ν, Z.IsSphericalSpectralMeasure Sg w ν
-def Step1 : Prop := ForallCMFieldData fun k _ _ _ r Z => ∀ (Sg : Finset (RamanujanSelberg.Pl k)) (w : RamanujanSelberg.G k r → ℂ) ν, Continuous w →
-  (∀ (a : RationalGeneralLinear k r) g, w (a.1 * g) = w g) → (∀ v ∉ Sg, ∀ x ∈ RamanujanSelberg.KO v r, ∀ g, w (g * RamanujanSelberg.finitePlaceEmbedding v x) = w g) →
-  MemLp w 2 (Z.μ.restrict Z.D) → Z.IsSphericalSpectralMeasure Sg w ν → ∀ᵐ x ∂ν, ∃ S : RamanujanSelberg.RealIsobaricSum k, (∀ i, Sph (S.f i).φ) ∧ S.rank = r ∧
-    ∀ v ∉ Sg, ∃ a, IsobaricHasSatakeParameter S v a ∧ ∀ m, x v m = ps a m
-def SpectralMeasureNoShifts : Prop := ForallCMFieldData fun k _ _ _ r Z => ∀ (Sg : Finset (RamanujanSelberg.Pl k)) (w : RamanujanSelberg.G k r → ℂ) ν, Z.Unr Sg → Z.InPoincareClosure Sg w →
-  Z.IsSphericalSpectralMeasure Sg w ν → ∀ᵐ x ∂ν, ∃ S, IsDatumOfIsobaricSum Sg r S x
 end ArtinGalois.AdelicMeasuresSpectralDensities

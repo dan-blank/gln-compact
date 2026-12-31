@@ -158,17 +158,6 @@ theorem apartment_coboundary_eq_zero {N : ℕ} {L : Type} [Fintype L] [Nontrivia
     subst hxl
     exact hx
 
-omit [Fact p.Prime] in
-theorem integ_apartment_coboundary_eq_zero {N : ℕ} {L : Type} [Fintype L] [Nontrivial L] (e : L → SquareMatrix₁₃ N K) {d : List (MatrixSiteVertex k K N) → Set (Mat K N N) → A}
-    (hd : (site p j k N χ ∅).IsExact d) {O : Set (Mat K N N)} (hO : O ⊆ dom p j K N)
-    (g : ∀ y ∈ O, ∀ T : Set L, T ≠ ∅ → T ≠ .univ → ¬ Has p j (.span k (e '' T)) y ∧ ¬ Kills j (.span k (e '' T)) y)
-    {F : Mat K N N → A} (s : Lc.IsSch O F) : integ (apt d e) F = 0 := by
-  have z (U) (t : Kron.IsTest O U) : apt d e U = 0 := by
-    rw [apt, Tm.cube_apply]
-    exact apartment_coboundary_eq_zero e hd ⟨t.1, t.2, t.3.trans hO⟩ fun y hy => g y (t.3 hy)
-  rw [KernelFaces.integ_erase s (z ∅ ⟨isCompact_empty, isOpen_empty, Set.empty_subset _⟩)]
-  exact Finset.sum_eq_zero fun w hw => by rw [z _ (s.fibre (Finset.ne_of_mem_erase hw)), smul_zero]
-
 theorem cycle_congr {L : Type} [Fintype L] [Nontrivial L] (e : L → SquareMatrix₁₃ a K × SquareMatrix₁₃ b K) {Y : Set (Mat K (a + b) (a + b))} (f : Fits p j k e Y)
     {c c₀ : List (MatrixSiteVertex k K (a + b)) → Set (Mat K (a + b) (a + b)) → A} (hd : (site p j k (a + b) χ ∅).IsExact (c - c₀)) :
     ∀ᶠ n in big p, cycle (c · Y) n e = cycle (c₀ · Y) n e :=

@@ -49,9 +49,6 @@ lemma loc_mem_levelSubgroup {n cc : ℕ} {w : RamanujanSelberg.Pl D.K} (hP : D.L
   ArtinGaloisProofs.ColumnClearing.mem_levelSubgroup_loc hP (LevelSubgroup D n cc).one_mem (fun w' hw' => by rw [ArtinGaloisProofs.DoubleCosetLeftReps.localComponent_loc_of_ne hw', map_one])
     (by rwa [ArtinGaloisProofs.DoubleCosetLeftReps.localComponent_loc_self])
 
-lemma loc_supported_at_place {w : RamanujanSelberg.Pl D.K} (g : LocalGeneralLinear D w) : IsSupportedOnPlaces (· = w) (ArtinGaloisProofs.DoubleCosetLeftReps.loc w D.N g) :=
-  fun w' hw' => ArtinGaloisProofs.DoubleCosetLeftReps.localComponent_loc_of_ne hw' g
-
 theorem F_glob {n cc : ℕ} (hcc : 1 ≤ cc) {w : RamanujanSelberg.Pl D.K} (hP : D.LiesAbovePlaceSet₂ D.P w) {π : w.adicCompletion D.K}
     (hπ : IsUnif (D := D) π) {t : FiniteAdelicGL₁₁ D} (ht : IsLocAt D w (Matrix.diagonal (ArtinGaloisProofs.UOperatorCommutation.zd w π)) t)
     {v : FiniteAdelicGL₁₁ D} (hv : v ∈ LevelSubgroup D n cc) (hvs : IsSupportedOnPlaces (· = w) v) :

@@ -9,9 +9,6 @@ open ArtinGalois.Fam
 
 variable {B : Base} {D : Datum B} {w : RamanujanSelberg.Pl D.K} (p : Fin D.N → Prop)
 
-lemma hasIntegralValuedEntries_of_mem_integralPoints {g : LocalGeneralLinear D w} (hg : g ∈ IntegralGeneralLinear₃ D w) : HasIntegralValuedEntries g.val := hg.1
-lemma hasIntegralValuedEntries_inv_of_mem_integralPoints {g : LocalGeneralLinear D w} (hg : g ∈ IntegralGeneralLinear₃ D w) : HasIntegralValuedEntries (g⁻¹).val := hg.2
-
 lemma levi_conj_mem_unipotent {m n : LocalGeneralLinear D w} (hm : m ∈ LKs p) (hn : n ∈ NKs p) : m * n * m⁻¹ ∈ NKs p := by
   have hm' : (m⁻¹).val * CoordinateProjection D w p = CoordinateProjection D w p * (m⁻¹).val := (LKs p).inv_mem hm
   have hP := (isComplementaryIdempotents_coordinateProjection (D := D) (w := w) p).comm_P (show m.val * CoordinateProjection D w p = CoordinateProjection D w p * m.val from hm)

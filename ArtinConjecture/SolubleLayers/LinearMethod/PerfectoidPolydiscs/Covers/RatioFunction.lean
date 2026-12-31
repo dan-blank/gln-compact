@@ -134,8 +134,6 @@ theorem comap_actLegFactor_mem_iff : z.comap (actLegFactor Λ u w) ∈ 𝔅.X A 
   refine and_congr_right fun m => and_congr_right' ((Equiv.divRight (∏ j, u j)).exists_congr fun {ν} => and_congr_right' ?_).symm
   simp only [𝔅.legs_comp_actP (PerfectoidCovers.comp_mem mapsTo_comap_prP m), Finset.prod_smul, Equiv.prod_comp, smul_smul, ← Units.coe_prod, ← Units.val_mul,
     Equiv.divRight_apply, div_mul_cancel]
-theorem nu_comap_actMatrixFactor (hV : V ⊆ NonzeroLegsLocus Λ _) (m : z ∈ 𝔅.X A V) : 𝔅.nu (z.comap (actMatrixFactor Λ g h)) = g.det * h.det * 𝔅.nu z :=
-  𝔅.nu_mem (A := {_}) hV ((𝔅.comap_actMatrixFactor_mem_iff g h).2 (𝔅.mem_X_nu m rfl))
 theorem nu_comap_actLegFactor (hV : V ⊆ NonzeroLegsLocus Λ _) (m : z ∈ 𝔅.X A V) : 𝔅.nu (z.comap (actLegFactor Λ u w)) = 𝔅.nu z / ∏ j, u j :=
   𝔅.nu_mem (A := {_}) le_rfl ((𝔅.comap_actLegFactor_mem_iff u w).2 (𝔅.mem_X_nu (𝔅.X_mono le_rfl (hV.trans (mapsTo_legged u w)) m) rfl))
 end FarguesFontaineRing

@@ -38,9 +38,6 @@ lemma continuous_hermitian_inv_cone (σ : X.Φ) : Continuous (fun x : X.cone => 
   rw [e]
   exact (hc.matrix_det.inv₀ fun x => det_hm_ne_zero X x.2 σ).smul hc.matrix_adjugate
 
-lemma continuousOn_hermitian_inv_cone (σ : X.Φ) : ContinuousOn (fun x : X.H => (hm (x σ))⁻¹) X.cone :=
-  continuousOn_iff_continuous_restrict.2 (continuous_hermitian_inv_cone X σ)
-
 lemma continuousOn_dlog (v : X.H) : ContinuousOn (fun x : X.H => X.dlog x v) X.cone := by
   refine continuousOn_iff_continuous_restrict.2 ?_
   show Continuous fun x : X.cone => X.dlog (x : X.H) v

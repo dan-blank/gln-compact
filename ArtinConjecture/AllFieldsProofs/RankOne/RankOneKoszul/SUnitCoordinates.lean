@@ -23,12 +23,6 @@ theorem zmodPow_add₂ (k l : ZMod N) : pw x (k + l) = pw x k * pw x l := by
   simp only [pw, ZMod.val_add, pow_mod_of hN, pow_add]
 
 omit hN in
-theorem zmodPow_zero₂ : pw x (0 : ZMod N) = 1 := by simp [pw]
-
-theorem zmodPow_neg (k : ZMod N) : pw x (-k) = (pw x k)⁻¹ :=
-  eq_inv_of_mul_eq_one_left (by rw [← zmodPow_add₂ hN, neg_add_cancel, zmodPow_zero₂])
-
-omit hN in
 theorem sub_one_mul_geometricSum (k : ZMod N) : ((x : R) - 1) * gs (x : R) k = ((pw x k : Rˣ) : R) - 1 := by
   rw [mul_comm, gs, geom_sum_mul, pw, Units.val_pow_eq_pow_val]
 

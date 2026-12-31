@@ -63,10 +63,6 @@ def cuspSub : Submodule ℂ (RamanujanSelberg.G F n → ℂ) where
       rw [integral_add (int φ h.1 h.2.2.1) (int ψ h'.1 h'.2.2.1), h.2.2.2 i i0 iN μ D hD g,
         h'.2.2.2 i i0 iN μ D hD g, add_zero]⟩
 
-theorem scalarMatrix_commute₂ (z : (RamanujanSelberg.Ad F)ˣ) (g : RamanujanSelberg.G F n) : RamanujanSelberg.blockScalarDiagonal n z * g = g * RamanujanSelberg.blockScalarDiagonal n z := by
-  refine Units.ext (Matrix.ext fun a b => ?_)
-  simp [RamanujanSelberg.blockScalarDiagonal, Matrix.diagonal_mul, Matrix.mul_diagonal, mul_comm]
-
 theorem scalarDiagonal_mul₃ (z w : (RamanujanSelberg.Ad F)ˣ) :
     (RamanujanSelberg.blockScalarDiagonal n (z * w) : RamanujanSelberg.G F n) = RamanujanSelberg.blockScalarDiagonal n z * RamanujanSelberg.blockScalarDiagonal n w := by
   refine Units.ext (Matrix.ext fun a b => ?_)

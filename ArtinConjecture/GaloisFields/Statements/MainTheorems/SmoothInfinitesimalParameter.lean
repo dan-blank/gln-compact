@@ -14,9 +14,7 @@ def InfPar' : Prop := ∀ (F : Type) [Field F] [NumberField F] (n : ℕ) (φ : R
   ∀ (w : InfinitePlace F) (hw : w.IsComplex) P, HasComplexLocalParameter w hw φ P →
     ∃ ψ ∈ SatakeSpan φ, ψ ≠ 0 ∧ RamanujanSelberg.HasInfinitesimalCharacter w.embedding ψ (AutomorphicRepresentationsGL.pz P) ∧ RamanujanSelberg.HasInfinitesimalCharacter (ComplexEmbedding.conjugate w.embedding) ψ (AutomorphicRepresentationsGL.antiholomorphicExponents P)
 def X2 : Prop := LocalCorrespondence.LLC ∧ AutomorphicRepresentation.Checks ∧ AutomorphicRepresentation.ParameterConsistency ∧ ∀ a ε rec, LocalCorrespondence.IsLocalLanglandsData a ε rec → AutomorphicRepresentation.WellDefined rec
-def NLocEx : Prop := X2 → LocExists
 def LocalComponentsUniqueOf : Prop := X2 → LocUnique
-def NSatRec : Prop := X2 → SatRec
 def NParEx : Prop := X2 → ParExists
 def NInfPar : Prop := X2 → InfPar'
 end ArtinGalois.TopN2

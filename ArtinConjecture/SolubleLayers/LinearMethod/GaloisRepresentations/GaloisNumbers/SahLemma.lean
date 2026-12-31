@@ -53,8 +53,6 @@ theorem sah_adaptedPoint : SahLemmaHypotheses W.lin H := by
   rw [map_sub, map_one] at this
   rw [e, hz, map_smul, toLin'_one]; exact this
 
-theorem sah_tateDual : SahLemmaHypotheses (W.tate A).lin H := let ⟨_, a, b⟩ := h.line.exists_fixed; sah_adaptedPoint (adapted_tate h a b)
-
 theorem distinct : (Distinct fun b => (cond b W (W.tate A)).lin) ∧ FrobeniusFree fun b => (cond b W (W.tate A)).lin := by
   obtain ⟨a, h0, ha, h1, h2⟩ := scalar h
   have := nonempty h

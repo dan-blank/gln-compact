@@ -19,10 +19,6 @@ theorem T_nonneg (Tw : Tower2 k) (e : ℕ) : 0 ≤ Tw.T e := by
   unfold Tower.T
   exact Finset.prod_nonneg fun w _ => pow_nonneg (q_nonneg w) _
 
-theorem X_nonneg (Tw : Tower2 k) (e : ℕ) : 0 ≤ Tw.X e := by
-  unfold Tower.X
-  exact pow_nonneg (T_nonneg Tw e) _
-
 theorem t3 (g : GlobalChoices k) {Tw : Tower2 k} {n : ℕ} {i : ArtinGalois.PW.Fam Tw} (τ : ArtinGalois.PW.Mem Tw i)
     (Φs : ∀ v h, Matrix (Fin (2 * n + 1)) (Fin (2 * n + 1)) (g.Qs v h).x.K → ℂ)
     (Φi : ∀ v h, Matrix (Fin (2 * n + 1)) (Fin (2 * n + 1)) (g.Qi v h).x.K → ℂ) (Sg : Finset (places k).V)

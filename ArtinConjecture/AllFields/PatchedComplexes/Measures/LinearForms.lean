@@ -170,9 +170,4 @@ theorem integral_padicIntHom_comp [Fact p.Prime] [PComplete p Λ] {f : G → ℤ
     rw [Ideal.Quotient.eq.2 (LetterLinearForms.mem_of_dvd (pow_dvd_moment_sub_sum μ h n U c hc)), Ideal.Quotient.eq]
     exact (isLetter_padicIntHom_comp h).integ_spec μ n U _ fun g => LetterLinearForms.mem_of_dvd (p := p) (by simpa using map_dvd (padicIntHom p Λ) (hc g))
 
-theorem integ_chr [PComplete p Λ'] (x : Pt Λ' G Λ) [IsLocalHom x] (μ : Iwasawa Λ' G) :
-    integ (mapCoeff G (x.comp (algebraMap Λ' _)) μ) (fun g => x.chr g) = x μ := 
-  have L := LetterLinearForms.of_adicCont (LetterLinearForms.chr_cont x)
-  ((LetterLinearForms.cont L).coeff _).eq (LetterLinearForms.cont_pt x) (fun a g => by rw [map_mul, mapCoeff_algebraMap, mapCoeff_of, LetterLinearForms.dirac L, map_mul]; rfl) μ
-
 end ArtinAllFields.CyclicPatchedModules

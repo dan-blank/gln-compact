@@ -73,11 +73,6 @@ def cu (x : ℝ) : ℂˣ := Units.mk0 (Complex.exp (2 * Real.pi * x * Complex.I)
 
 theorem circleUnit_val_eq_exp (x : ℝ) : (cu x : ℂ) = Complex.exp (2 * Real.pi * x * Complex.I) := rfl
 
-theorem norm_circleUnit (x : ℝ) : ‖(cu x : ℂ)‖ = 1 := by
-  rw [circleUnit_val_eq_exp]
-  have : (2 * Real.pi * x * Complex.I : ℂ) = ((2 * Real.pi * x : ℝ) : ℂ) * Complex.I := by push_cast; ring
-  rw [this, Complex.norm_exp_ofReal_mul_I]
-
 def cz {m : ℕ} [NeZero m] (x : ZMod m) : ℂˣ := Circle.toUnits (ZMod.toCircle x)
 
 theorem zmodCharacter_add {m : ℕ} [NeZero m] (x y : ZMod m) : cz (x + y) = cz x * cz y := by

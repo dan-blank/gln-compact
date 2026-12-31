@@ -55,9 +55,6 @@ abbrev HomotopyEndomorphismRing : Type := (hCon d).Quotient
 
 def cls {F : ∀ i, Matrix (Fin (rk i)) (Fin (rk i)) A} (hF : IsCM d d F) : HomotopyEndomorphismRing d := (hCon d).mk' ⟨F, hF⟩
 
-theorem cls_eq {F G : ∀ i, Matrix (Fin (rk i)) (Fin (rk i)) A} (hF : IsCM d d F) (hG : IsCM d d G) :
-    cls d hF = cls d hG ↔ ChainHomotopic d F G := (hCon d).eq
-
 variable {R : Type} [CommRing R] (φ : A →+* R)
 
 theorem matrixFamiliesHomotopic_map {F G : ∀ i, Matrix (Fin (rk i)) (Fin (rk i)) A} (h : ChainHomotopic d F G) :
@@ -115,9 +112,6 @@ def act (i : ℕ) : HomotopyEndomorphismRing d →+* Module.End R (MatrixComplex
     show (F.1 i + G.1 i).map φ *ᵥ x = _
     rw [Matrix.map_add φ (map_add φ), Matrix.add_mulVec]
     rfl
-
-theorem act_cls (i : ℕ) {F : ∀ i, Matrix (Fin (rk i)) (Fin (rk i)) A} (hF : IsCM d d F) :
-    act d φ i (cls d hF) = cohomologyMapOfChainMap (IsCM.map hF φ) i := rfl
 
 theorem act_smul (i : ℕ) (a : A) {F : ∀ i, Matrix (Fin (rk i)) (Fin (rk i)) A} (hF : IsCM d d F)
     (haF : IsCM d d fun i => a • F i) : act d φ i (cls d haF) = φ a • act d φ i (cls d hF) := by

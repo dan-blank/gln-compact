@@ -62,12 +62,6 @@ theorem rel_norm (g : GlobalChoices k) {N : ℕ} {X Y : RamanujanSelberg.G k N} 
   rw [map_mul, map_one, ← g.hc.2]
   simpa using h0
 
-theorem ι_injective {N : ℕ} : Function.Injective (ι k N) := by
-  intro a b h
-  have hinj : Function.Injective (algebraMap k (RamanujanSelberg.Ad k)) :=
-    NumberField.AdeleRing.algebraMap_injective (NumberField.RingOfIntegers k) k
-  exact Units.ext (Matrix.ext fun i j => hinj (congrArg (fun M : RamanujanSelberg.G k N => M.val i j) h))
-
 theorem gam_rat {N : ℕ} (γ : Gam k N) : ∃ γ₀ : GL (Fin N) k, ι k N γ₀ = γ.1.1 ∧ ArtinGalois.KA.IsUpperUnitriangular₆ (γ₀⁻¹).val := by
   have hinj : Function.Injective (algebraMap k (RamanujanSelberg.Ad k)) :=
     NumberField.AdeleRing.algebraMap_injective (NumberField.RingOfIntegers k) k

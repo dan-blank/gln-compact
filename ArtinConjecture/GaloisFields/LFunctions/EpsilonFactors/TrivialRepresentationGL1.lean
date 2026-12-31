@@ -20,8 +20,6 @@ def triv (x : LocalCorrespondence.LF) : LocalCorrespondence.Irr x 1 where
     exact ⟨fun W => (eq_bot_or_eq_top W.toSubmodule).imp
       (fun h => Subrepresentation.toSubmodule_injective h) (fun h => Subrepresentation.toSubmodule_injective h)⟩
 
-theorem triv_cc : (triv x).IsCentralCharacter 1 := fun _ y => (one_smul ℂ y).symm
-
 theorem triv_gen : (triv x).Generic := by
   intro ψ _ _
   refine ⟨fun _ => 1, ⟨LinearMap.id, (1 : ℂ), fun u hu h1 b => ?_, rfl⟩, fun h => one_ne_zero (α := ℂ) (congrFun h 1)⟩
@@ -45,17 +43,6 @@ theorem cpow_ne (x : LocalCorrespondence.LF) (s : ℂ) : (x.q : ℂ) ^ s ≠ 0 :
   simp [Complex.cpow_eq_zero_iff, q_ne x]
 
 theorem IsLaurentPolynomialGLOne.const (c : ℂ) : IsLaurentPolynomialGLOne x (fun _ => c) := ⟨Polynomial.C c, 0, fun s => by simp⟩
-
-theorem IsLaurentPolynomialGLOne.add {e f : ℂ → ℂ} (he : IsLaurentPolynomialGLOne x e) (hf : IsLaurentPolynomialGLOne x f) : IsLaurentPolynomialGLOne x (e + f) := by
-  obtain ⟨p, N, hp⟩ := he
-  obtain ⟨q, M, hq⟩ := hf
-  refine ⟨p * Polynomial.X ^ M + q * Polynomial.X ^ N, N + M, fun s => ?_⟩
-  simp [← hp s, ← hq s, pow_add]; ring
-
-theorem IsLaurentPolynomialGLOne.smul {e : ℂ → ℂ} (c : ℂ) (he : IsLaurentPolynomialGLOne x e) : IsLaurentPolynomialGLOne x (c • e) := by
-  obtain ⟨p, N, hp⟩ := he
-  refine ⟨Polynomial.C c * p, N, fun s => ?_⟩
-  simp [← hp s]; ring
 
 theorem IsLaurentPolynomialGLOne.isLaurentPolynomialGLOne_mul_polynomial {e P : ℂ → ℂ} (he : IsLaurentPolynomialGLOne x e)
     (hP : ∃ p : Polynomial ℂ, ∀ s, P s = p.eval ((x.q : ℂ) ^ (-s))) : IsLaurentPolynomialGLOne x (e * P) := by

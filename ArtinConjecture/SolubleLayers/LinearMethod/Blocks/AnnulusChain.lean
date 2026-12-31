@@ -15,9 +15,6 @@ theorem lo (s : ℝ) (j : ℤ) : halfIntegerCircle s j ≤ ann s j := le_of (by 
 theorem hi (s : ℝ) (j : ℤ) : halfIntegerCircle s j ≤ ann s (j + 1) := le_of (by ivl)
 theorem fits_ann {w : weil K} {j k : ℤ} (e : k = j + deg w.1) : Fits w (ann s k) (ann s j) := by subst e; ivl
 
-theorem co_add (x y : n → Ann p R J) : co (x + y) = co x + co y := by ext; simp [co]
-theorem co_neg (x : n → Ann p R J) : co (-x) = -co x := by ext; simp [co]
-theorem co_sub (x y : n → Ann p R J) : co (x - y) = co x - co y := by ext; simp [co]
 theorem op_eq_iff (h) {x : n → Ann p R J} {y} : op ρ 1 J J' h x = y ↔ co x = co y :=
   ⟨fun e => by rw [← e, co_op], fun e => co_inj (by rwa [co_op])⟩
 variable (ρ) in
@@ -55,70 +52,6 @@ theorem glue (x : ∀ j, T → n → Ann p R (ann s j)) (c : ∀ j, Continuous (
     ((continuous_apply i).comp (cz J)).congr fun t => (hy t i J).symm), fun j t => (funext (hy t · _)).trans (co_inj ((hz _ t).trans (e j t).symm))⟩
 
 variable (ρ) in
-theorem cousin (x : ∀ j, n → Ann p R (halfIntegerCircle s j)) : ∃ a : ∀ j, n → Ann p R (ann s j),
-    ∀ j, op ρ 1 _ _ (fits_one (hi s j)) (a (j + 1)) - op ρ 1 _ _ (fits_one (lo s j)) (a j) = x j := by
-  obtain ⟨D, hD⟩ : ∃ D : ∀ j, (∀ j, n → Ann p R (ann s j)) →L[R] n → Ann p R (halfIntegerCircle s j),
-      ∀ j a, D j a = op ρ 1 _ _ (fits_one (hi s j)) (a (j + 1)) - op ρ 1 _ _ (fits_one (lo s j)) (a j) :=
-    ⟨fun j => (op ρ 1 _ _ (fits_one (hi s j))).comp (.proj (j + 1)) - (op ρ 1 _ _ (fits_one (lo s j))).comp (.proj j), fun _ _ => rfl⟩
-  simp only [← hD]
-  have cD (j a) : co (D j a) = co (a (j + 1)) - co (a j) := by rw [hD, co_sub, co_op, co_op]
-  have one (N : ℕ) (k : ℤ) : ∃ a, ∀ j, k - N < j → j < k + N → D j a = if j = k then x j else 0 := by
-    choose l r h using fun i : n => Ann.exists_split (p := p) (R := R) (I := halfIntegerCircle s k) (J := ⟨(s + k + 1 / 2 - N, s + k + 1 / 2), by simp⟩)
-      (J' := ⟨(s + k + 1 / 2, s + k + 1 / 2 + N), by simp⟩) (le_of (by ivl)) (le_of (by ivl)) rfl rfl
-    replace h : co (fun i => l i (x k i)) + co (fun i => r i (x k i)) = co (x k) := by
-      ext i b; simpa [co] using congrArg (Ann.coef b) (h i (x k i)).1
-    generalize (fun i => l i (x k i)) = l, (fun i => r i (x k i)) = r at h
-    have (j : ℤ) (a : k - N + 1 ≤ j) (b : j ≤ k + N) : ∃ y : n → Ann p R (ann s j), co y = if j ≤ k then co (-l) else co r := by
-      split_ifs with c
-      · rify at a c; exact ⟨op ρ 1 _ _ (by ivl) (-l), co_op _ _⟩
-      · rw [not_le, ← Int.add_one_le_iff] at c; rify at b c; exact ⟨op ρ 1 _ _ (by ivl) r, co_op _ _⟩
-    choose! a ha using this
-    refine ⟨a, fun j _ _ => co_inj ?_⟩
-    rw [cD, ha _ (by omega) (by omega), ha _ (by omega) (by omega)]
-    obtain rfl | e := eq_or_ne j k
-    · rw [if_neg (by omega), if_pos le_rfl, if_pos rfl, ← h, co_neg]; abel
-    · simp only [show j + 1 ≤ k ↔ j ≤ k by omega, sub_self, e]; ext; simp [co]
-  have fin (N : ℕ) : ∃ a, ∀ j ∈ Finset.Icc (-N : ℤ) N, D j a = x j := by
-    choose a ha using one (2 * N + 1)
-    refine ⟨∑ k ∈ Finset.Icc (-N : ℤ) N, a k, fun j hj => ?_⟩
-    rw [map_sum, Finset.sum_congr rfl fun k hk => ha k j (by simp at hj hk; omega) (by simp at hj hk; omega), Finset.sum_ite_eq, if_pos hj]
-  choose a ha using fin
-  have small (N : ℕ) (d) (h : ∀ j ∈ Finset.Icc (-N : ℤ) N, D j d = 0) :
-      ∃ b, (∀ j, D j b = D j d) ∧ ∀ j ∈ Finset.Icc (-N : ℤ) N, ‖b j‖ ≤ (1 / 2) ^ N := by
-    have e (j : ℤ) (a : -N ≤ j) : j ≤ N → co (d j) = co (d (-N)) := by
-      induction j, a using Int.le_induction with
-      | base => simp
-      | succ j a ih => intro b; rw [← ih (by omega), ← sub_eq_zero, ← cD, h j (by simp; omega)]; ext; simp [co]
-    obtain ⟨z, -, hz⟩ := Lives.sup (c := fun _ : Unit => co (d (-N))) ⟨fun _ => d (-N), continuous_const, fun _ => rfl⟩
-      ⟨fun _ => d N, continuous_const, fun _ => e N (by omega) le_rfl⟩
-    obtain ⟨u, hu⟩ := periodRestrict_denseRange.exists_dist_lt (z ()) (pow_pos one_half_pos N)
-    refine ⟨d - fun _ => rs _ u, fun j => by rw [map_sub, hD j fun _ => rs _ u]; simp, fun j hj => le_trans ?_ hu.le⟩
-    obtain ⟨a, b⟩ := Finset.mem_Icc.1 hj
-    have f := fits_one (K := K) (le_window (J := ann s j) (s := s) (j := -N) (k := N) 
-      (show _ ≤ s + j - 1 / 2 by gcongr) (show s + j + 1 / 2 ≤ _ by gcongr))
-    rw [show (d - fun j => rs (ann s j) u) j = op ρ 1 _ _ f (z () - rs _ u) by simp [(op_eq_iff f).2 ((hz ()).trans (e j a b).symm)], op_one, dist_eq_norm]
-    exact (pi_norm_le_iff_of_nonneg (norm_nonneg _)).2 fun i => (Ann.norm_mor_le _ _ _).trans (norm_le_pi_norm _ i)
-  choose b hb nb using fun N => small N (a (N + 1) - a N) fun j hj => by rw [map_sub, ha N j hj, ha _ j (by simp at hj ⊢; omega), sub_self]
-  have ev (j : ℤ) : ∀ᶠ N : ℕ in atTop, j ∈ Finset.Icc (-N : ℤ) N := (eventually_ge_atTop j.natAbs).mono fun N _ => by simp; omega
-  obtain ⟨c, hc⟩ : Summable b := Pi.summable.2 fun j => .of_norm_bounded_eventually_nat summable_geometric_two ((ev j).mono (nb · j))
-  refine ⟨c + a 0, fun j => ?_⟩
-  rw [map_add]
-  refine tendsto_nhds_unique_of_eventuallyEq (((D j).hasSum hc).tendsto_sum_nat.add_const _) tendsto_const_nhds ((ev j).mono fun N h => ?_)
-  simp only [hb, map_sub]
-  rw [Finset.sum_range_sub fun N => D j (a N), sub_add_cancel, ha N j h]
-
-theorem continuous_op (a : ∀ j, n → Ann p R (ann s j)) (j : ℤ) :
-    Continuous fun w : weil K => op ρ w _ (ann s j) (fits_ann rfl) (a (j + deg w.1)) := by
-  refine continuous_pi fun i => continuous_finsetSum _ fun k _ => (ρ.continuous.matrix_elem i k).smul
-    (continuous_of_locally_uniform_approx_of_continuousAt fun w u hu => ?_)
-  obtain ⟨ε, hε, h⟩ := Metric.mem_uniformity_dist.1 hu
-  obtain ⟨x, hx⟩ := Ann.dense_res.exists_dist_lt (a (j + deg w.1) k) hε
-  refine ⟨{v | deg v.1 = deg w.1}, ((isOpen_discrete {degHom w.1}).preimage (degHom.continuous.comp continuous_subtype_val)).mem_nhds rfl,
-    fun v => Per.res _ (v.1 • x), by fun_prop, fun v (e : deg v.1 = deg w.1) => h ?_⟩
-  rw [← e, dist_eq_norm] at hx
-  simpa [dist_eq_norm] using (Ann.norm_mor_le v.1 (Fits.mem (fits_ann rfl)) _).trans_lt hx
-
-variable (ρ) in
 def Prim (z : weil K → n → Per p R) (y : n → Ann p R J) : Prop := inertiaCoboundary₃ J ρ y = inertiaRestrict₂ J z
 variable {z : weil K → n → Per p R} {y : n → Ann p R J} {w Φ : weil K} {x : Coh ρ} {t : Bool}
 
@@ -138,7 +71,6 @@ theorem Prim.op (h : Prim ρ z y) (hz : z ∈ Z1 ρ) (f : Fits w J J') : Prim ρ
   simp only [hz.2, map_add] at b
   simp only [op_op, e, map_add, map_sub, op_periodRestrict] at a ⊢
   linear_combination a + b
-theorem z_one (hz : z ∈ Z1 ρ) : z 1 = 0 := by simpa using hz.2 1 1
 theorem inertiaTrivialClasses_le (f : Fits w J J') : inertiaTrivialClasses J ρ ≤ inertiaTrivialClasses J' ρ := fun x h => by
   obtain ⟨z, hz, rfl⟩ := x.exists_cls
   obtain ⟨y, hy⟩ := (cls_mem_dies_iff_exists_primitive hz).1 h
@@ -221,57 +153,7 @@ theorem exists_pieces (h : Cut ρ s) (hΦ : IsFrob Φ) (c : ∀ j : ℤ, Inertia
   convert keep y (k j hj).2 using 2
   rw [← l]; funext g; simp [rZ_apply_eq_op_one, inertiaRestrict_eq]
 
-def pair {B : Type} [CommRing B] [Algebra R B] (Q : Matrix n m R) : (n → B) →+ (m → B) →+ Unit → B :=
-  .mk' (fun x => .mk' (fun y _ => ∑ i, ∑ j, Q i j • (x i * y j)) fun _ _ => by ext; simp [mul_add, Finset.sum_add_distrib])
-    fun _ _ => AddMonoidHom.ext fun _ => by ext; simp [add_mul, Finset.sum_add_distrib]
-theorem pair_apply {B : Type} [CommRing B] [Algebra R B] (Q : Matrix n m R) (x : n → B) (y u) : pair Q x y u = ∑ i, ∑ j, Q i j • (x i * y j) := rfl
-
 variable [HasQuad K]
 theorem bodd_deg (j : ℤ) (w : weil K) : (j + deg w.1).bodd = j.bodd := (even_deg w).elim fun _ h => by simp [h]
 
-theorem cup {ρ' : ContinuousWeilRep K R m} (h : Cut ρ s) (h' : Cut ρ' s) (χ : ContinuousWeilRep K R Unit) {Q : Matrix n m R}
-    (hQ : ∀ w, (ρ w)ᵀ * Q * ρ' w = χ w () () • Q) {c c'} (hc : c ∈ Z1 ρ) (hc' : c' ∈ Z1 ρ') (a : cls ρ c ∈ pos ρ s t)
-    (a' : cls ρ' c' ∈ pos ρ' s !t) : ∃ b : weil K → Unit → Per p R, Continuous b ∧ ∀ v w, b v + tw χ v (b w) - b (v * w) = pair Q (c v) (tw ρ' v (c' w)) := by
-  have opp (w J J' f x y) : op χ w J J' f (pair Q x y) = pair Q (op ρ w J J' f x) (op ρ' w J J' f y) := by
-    have e (Q : Matrix n m R) (x : n → Ann p R J') (y u) : pair Q x y u = x ⬝ᵥ Q.map (algebraMap R _) *ᵥ y := by
-      simp [pair_apply, dotProduct, Matrix.mulVec, Finset.mul_sum, Algebra.smul_def, mul_left_comm]
-    have o {n : Type} [Fintype n] [DecidableEq n] (ρ : ContinuousWeilRep K R n) (x) :
-        op ρ w J J' f x = (ρ w).map (algebraMap R _) *ᵥ fun i => Ann.mor w.1 (Fits.mem f) (x i) := by
-      ext; simp [op, annulusTwist_apply, dotProduct, Matrix.mulVec, Algebra.smul_def]
-    ext u
-    rw [e, o ρ, o ρ', ← Matrix.vecMul_transpose, ← Matrix.dotProduct_mulVec, Matrix.mulVec_mulVec, Matrix.mulVec_mulVec,
-      ← Matrix.transpose_map, ← Matrix.map_mul, ← Matrix.map_mul, hQ, ← e _ _ _ u]
-    simp [op, annulusTwist_apply, pair_apply, Finset.smul_sum, mul_smul]
-  choose! y hy using fun j e => (cls_mem_dies_iff_exists_primitive hc).1 (mem_pos.1 a j e)
-  choose! y' hy' using fun j e => (cls_mem_dies_iff_exists_primitive hc').1 (mem_pos.1 a' j (Bool.eq_not.2 e))
-  choose u hu using fun j => (h j).2 (inertiaRestrict_mem_inertiaCocycles hc)
-  choose u' hu' using fun j => (h' j).2 (inertiaRestrict_mem_inertiaCocycles hc')
-  obtain ⟨β, hβ⟩ : ∃ β : ∀ j, weil K → Unit → Ann p R (ann s j), ∀ j w,
-    β j w = if j.bodd = t then pair Q (y j) (rs _ (c' w)) else -pair Q (rs _ (c w)) (y' j + rs _ (c' w)) := ⟨_, fun _ _ => rfl⟩
-  obtain ⟨μ, hμ⟩ : ∃ μ : Bool → ∀ k, Unit → Ann p R (halfIntegerCircle s k), ∀ b k, μ b k = if b = t then 0 else pair Q (u k) (u' k) := ⟨_, fun _ _ => rfl⟩
-  have fc (k : ℤ) (w : weil K) : Fits w (halfIntegerCircle s (k + deg w.1)) (halfIntegerCircle s k) := by ivl
-  have key {j k} (le : halfIntegerCircle s k ≤ ann s j) (w) :
-      op χ 1 _ _ (fits_one le) (β j w) = pair Q (u k) (rs _ (c' w)) - op χ w _ _ (fc k w) (μ j.bodd _) + μ j.bodd k := by
-    by_cases e : j.bodd = t <;> simp only [hβ, hμ, e, if_true, if_false, map_neg, opp]
-    · simp [(hy j e).op_eq (hu k) hc h le_rfl, z_one hc]
-    rw [(op ρ' 1 _ _ _).map_add, (hy' j e).op_eq (hu' k) hc' h' le_rfl, Prim.op_eq (hu _) (hu k) hc h le_rfl, Prim.op_eq (hu' _) (hu' k) hc' h' le_rfl]
-    simp only [z_one hc', op_periodRestrict, tw_one, map_add, map_zero, AddMonoidHom.add_apply]; abel
-  obtain ⟨a, ha⟩ := cousin χ fun k => μ (k + 1).bodd k - μ k.bodd k
-  have idx {j k : ℤ} (e : j = k) (w J f) : op χ w _ J f (a j) = op χ w _ J (e ▸ f) (a k) := by subst e; rfl
-  obtain ⟨b, cb, hb⟩ := glue χ (fun j w => β j w + op χ w _ (ann s j) (fits_ann rfl) (a (j + deg w.1)) - a j)
-    (fun j => (Continuous.add (continuous_pi fun _ => by
-      have := hc.1; have := hc'.1
-      by_cases e : j.bodd = t <;> simp only [hβ, e, if_true, if_false, Pi.neg_apply, pair_apply, Pi.add_apply, periodRestrict_apply] <;> fun_prop)
-      (continuous_op a j)).sub continuous_const) fun j w => by
-    have := congrArg (op χ w _ _ (fc j w)) (ha (j + deg w.1))
-    simp only [map_add, map_sub, op_op, one_mul, mul_one, key (lo s j), key (hi s j), Int.bodd_add _ 1, bodd_deg,
-      idx (add_right_comm j 1 (deg w.1))] at this ha ⊢
-    linear_combination this - ha j
-  obtain ⟨j, e⟩ : ∃ j : ℤ, j.bodd = t := by cases t; exacts [⟨0, rfl⟩, ⟨1, rfl⟩]
-  refine ⟨b, cb, fun v w => periodRestrict_injective (ann s j) ?_⟩
-  rw [map_sub, map_add, ← op_periodRestrict (fits_ann rfl), hb, hb, hb, show ∀ x y, rs (p := p) (R := R) (ann s j) (pair Q x y) = pair Q (rs _ x) (rs _ y) from
-    fun _ _ => by ext; simp [periodRestrict_apply, pair_apply]]
-  simp only [hβ, bodd_deg, e, if_true, map_add, map_sub, op_op, opp, op_periodRestrict, hc'.2, AddMonoidHom.add_apply,
-    (hy _ ((bodd_deg j v).trans e)).op_eq (hy j e) hc h (lo s j), idx (show j + deg (v * w).1 = j + deg v.1 + deg w.1 by simp [add_assoc])]
-  abel
 end ArtinSoluble.L.Blk.BlockSummands

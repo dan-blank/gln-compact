@@ -78,5 +78,4 @@ def PadicCoefficientSystem : Prop := ForallHyperspecialFrames fun k _ _ B _ _ _ 
       (p : Ql p) ^ (f * ((κ - 1) * i * (N - i) / 2)) * ξ (jw F w₀ h₀ (x * (UnitaryTraceFormula.tk w₀ N i)⁻¹ * y)) r s ∈ OE E
 
 def CoefficientsOfWeylLattice : Prop := WeylLat → PadicCoefficientSystem
-def DefiniteCountOfBasicFacts : Prop := UnitaryBasicFacts → AbsCount → ConstituentContribution → PadicCoefficientSystem → SplitPlaceEmbeddingProperties → LocalTypeProperties → HeckeP → TypedFormsSpannedByConstituents → DCount
 end ArtinGalois.DC

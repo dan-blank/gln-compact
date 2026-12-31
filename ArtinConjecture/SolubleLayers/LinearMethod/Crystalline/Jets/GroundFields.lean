@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.Jets.FamilyZeta
 import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.Jets.Tower
 import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.Jets.HeckeBaseChange
 import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.Kurihara.Artin
-import ArtinConjecture.SolubleLayers.Main.LayerFamilies.BaseChangeTransitive
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 200000
 noncomputable section

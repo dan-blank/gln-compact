@@ -140,25 +140,5 @@ variable {p : ℕ} [Fact p.Prime] {D : Setting p} {X : Slice D} [X.Principal] {C
   (I : Inputs C j 𝔫 π) (V : Small X) (redS : ∀ t a, (((C.glue K).change π (some t)).two.app a).IsRed (uS X S))
 include I V redS
 
-theorem injS (t) {a a' : (K.probing X.n).Stage} (h : a ≤ a') (ha : a.L.L.HasBottom X.n a.L.L) (ha' : a'.L.L.HasBottom X.n a'.L.L) :
-    Injective ((tor S true (S ⧸ 𝔫)).map (((C.glue K).sys A (some t)).two.res h)) := by
-  let := V.mod I.kill
-  refine LinearMap.ker_eq_bot.1 (LinearMap.ker_eq_bot'.2 fun z hz => ?_)
-  obtain ⟨x, rfl⟩ := (I.H.cS V S ha t).t1_surj I.base (redS t a) z
-  obtain ⟨x', e, e'⟩ := (I.H.overS V S ha ha' h t).t1 I.base (redS t a) (redS t a')
-    (two_nat ((C.glue K).change π (some t)) h 1) x
-  obtain ⟨y, hy⟩ := (Cmp.t1_eq_zero _ _ _ _).1 (e.trans hz)
-  rw [Subsingleton.elim y 0, mv_zero, e'] at hy
-  have hB : mvec (V.residualModelS (splitsQ a) t).T.P.B x.1 = 0 := funext fun i => congrFun x.2 (.inl i)
-  refine (Cmp.t1_eq_zero _ _ _ _).2 ⟨0, ((V.residualModelS (splitsQ a) t).T.D0_eq hB).2 fun s => ?_⟩
-  have := (V.symbolModelHom (splitsQ a) (splitsQ a') (layer_le h) (stageProbes_mono h) t).ev_φ1 hB s
-  rw [show mvec (V.symbolModelHom (splitsQ a) (splitsQ a') (layer_le h) (stageProbes_mono h) t).φ1 x.1 = 0 from hy.symm, LinearMap.map_zero] at this
-  exact ((mv_zero _).trans (this.trans (matVec_one _))).symm
-
-theorem truth : Nonempty (Tri.Truth ((D.frame X.n j.lam).stages (K.probing X.n)) 𝔫 ((C.glue K).tri A)) :=
-  (I.truthXY V).map fun T => { T with
-    S := fun t _ _ h => I.injS V redS t h
-    spanS := fun t a ha => V.spans (I.H.cS (a := a) V S ha t).toCmp I.base I.le (redS t a) }
-
 end Inputs
 end ArtinSoluble.R.ModelComparison₂

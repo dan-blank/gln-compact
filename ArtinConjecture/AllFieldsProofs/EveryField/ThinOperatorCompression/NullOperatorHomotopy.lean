@@ -38,10 +38,6 @@ theorem op_add (T T' : 𝔣.Ops 𝔫) : 𝔣.op τ g (T + T') = 𝔣.op τ g T +
 theorem ae_frame : Sh.FactorsThroughGerm (g.comp 𝔣.x) :=
   (Sh.factorsThroughGerm_of_isLim (A := ArtinSoluble.UltraRing (ArtinSoluble.UltraRing 𝔣.Λ)) (Sh.isLim_lim 𝔣.Λ)).comp (g.comp 𝔣.ι)
 
-theorem operator_eq_patF (U : 𝔣.Ops 𝔫) : 𝔣.op τ g U = (Sh.patchingFunctor (g.comp 𝔣.x)).map (fun i =>
-    (Sh.totMap ((U i).nat (Sh.idRel (n + 1) (Sh.TruncatedStageRing 𝔣.Λ i.1) (𝔫.lev S i.2)) ((⊥ : ℕ → Set (ArtinAllFields.Cx.Pos 𝔫.K)) i.2))).app
-      (((𝔫.sharp 𝔣.y.st).obj τ) i)) := rfl
-
 theorem nat_zero' {p N : ℕ} [Fact p.Prime] {K R H : Type} [Group H] [Field K] [NumberField K] [CommRing R] {X : ArtinAllFields.Cx.Side p K}
     {S : Set (ArtinSoluble.Z.K.Pl K)} (𝔅 : Set (ArtinAllFields.Cx.GA K N × H × R)) (A : Set (ArtinAllFields.Cx.Pos K)) :
     Sh.Oper.nat 𝔅 (0 : Sh.Oper N R X S) A = 0 := by

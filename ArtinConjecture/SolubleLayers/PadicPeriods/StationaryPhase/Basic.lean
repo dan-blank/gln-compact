@@ -185,14 +185,6 @@ theorem sub' (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖τ.tm x - τ.tm y - 
   simpa [sub_sub] using τ.add' hy (norm_sub_le_of_le_ultrametric₂ hx hy)
 theorem sub_le {r : ℝ} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) (h1 : τ.ε ≤ r) (h2 : ‖τ.tm (x - y)‖ ≤ r) :
     ‖τ.tm x - τ.tm y‖ ≤ r := nle ((τ.sub' hx hy).trans h1) h2
-theorem sum' {ι : Type} (s : Finset ι) {x : ι → T} (h : ∀ i, ‖x i‖ ≤ 1) :
-    ‖τ.tm (∑ i ∈ s, x i) - ∑ i ∈ s, τ.tm (x i)‖ ≤ τ.ε := by
-  induction s using Finset.cons_induction with
-  | empty => simpa using τ.ε_pos.le
-  | cons a s _ ih =>
-    rw [Finset.sum_cons, Finset.sum_cons]
-    exact norm_sub_le_trans_ultrametric₂ (τ.add' (h a) (norm_sum_le_of_le_ultrametric zero_le_one fun i _ => h i)) (by simpa)
-
 theorem pow_sub {a b : R} (ha : ‖a‖ ≤ 1) (hb : ‖b‖ ≤ 1) (h : ‖a - b‖ ≤ τ.ε) (n : ℕ) :
     ‖a ^ p ^ n - b ^ p ^ n‖ ≤ τ.ε ^ n := by
   induction n with

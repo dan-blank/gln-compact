@@ -63,9 +63,6 @@ theorem IsLocalCosetDecomposition.one : unitaryElementAtSplitPlace Z w hw 1 = 1 
   rw [mul_one] at this
   exact (mul_eq_left.1 this.symm)
 
-theorem IsLocalCosetDecomposition.inv (x : GLv (Fin (2 * n + 1)) w) : unitaryElementAtSplitPlace Z w hw x⁻¹ = (unitaryElementAtSplitPlace Z w hw x)⁻¹ :=
-  eq_inv_of_mul_eq_one_left (by rw [← D.c3, inv_mul_cancel, D.one])
-
 theorem IsLocalCosetDecomposition.level_unitaryElementAtSplitPlace (w₁ : Pl k) (h₁ : w₁ ∉ Z.SB) (hw₁ : w ≠ w₁) (hw₁' : w ≠ cP w₁) {x : GLv (Fin (2 * n + 1)) w}
     (hx : x ∈ SymplecticTransfer.IntegralGLSubgroup w (Fin (2 * n + 1))) : IsInUnitaryLevel Z w₁ h₁ (unitaryElementAtSplitPlace Z w hw x) := by
   refine ⟨fun u e1 e2 => ?_, ?_⟩

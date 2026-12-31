@@ -21,11 +21,6 @@ def UnrChar (x : LocalCorrespondence.LF) (ψ : AddChar x.K Circle) : Prop :=
 def IsRightIntegralInvariant {x : LocalCorrespondence.LF} {N : ℕ} (W : x.G N → ℂ) : Prop :=
   ∀ (a u : x.G N), (∀ i j, ‖u.val i j‖ ≤ 1) → (∀ i j, ‖(u⁻¹ : x.G N).val i j‖ ≤ 1) → W (a * u) = W a
 
-def ShintaniFormulaUnramified : Prop := ∀ (x : LocalCorrespondence.LF) (N : ℕ) (σ : LocalCorrespondence.Irr x N) (α : Fin N → ℂ), ArtinGalois.SliceCentralCharacter.IsUnramifiedWithPowerSums σ (fun m => ∑ i, α i ^ m) →
-  (∀ i, α i ≠ 0) → ∀ ψ : AddChar x.K Circle, UnrChar x ψ → ∀ W ∈ σ.Wh ψ, IsRightIntegralInvariant W →
-  ∀ ϖ : x.Kˣ, RamanujanSelberg.Unif x.v ϖ → ∀ l : Fin N → ℤ,
-    LocalCorrespondence.ev W (diagonal fun i => ((ϖ ^ l i : x.Kˣ) : x.K)) = (if Antitone l then borelModulusSqrt x l * schur l α else 0) * W 1
-
 def SphericalIwasawaIntegrationFormula : Prop := ∀ (x : LocalCorrespondence.LF) (D : LocalCorrespondence.Ms x) (m : ℕ) (f : x.G m → ℂ), IsRightIntegralInvariant f →
   LocalCorrespondence.iwasawaIntegral₂ D f = ((D.dk m Set.univ).toReal : ℂ) * ∑' a : Fin m → ℤ,
     (∏ i, (x.q : ℂ) ^ (((m : ℤ) - 1 - 2 * i.val) * a i)) * LocalCorrespondence.ev f (diagonal fun i => ((D.ϖ ^ a i : x.Kˣ) : x.K))
@@ -41,14 +36,4 @@ def AsEuler : Prop := ∀ (B : ArtinGalois.AW.Base) (v : B.V), ¬ B.split v → 
     Apm 1 (ArtinGalois.AutomorphicHeckeAnalysis.AsaiEulerFactorisation.fib B v a) = (∏ i, (1 - α i / (Real.sqrt (B.q v) : ℂ))⁻¹) *
       ∏ p : {p : Fin N × Fin N // p.1 < p.2}, (1 - α p.1.1 * α p.1.2 / (B.q v : ℂ))⁻¹
 
-def MatchLoc : Prop := ArtinGalois.PW.A4true → ArtinGalois.AsaiFamilyMasses.L1D → ArtinGalois.PW.PlAx → ArtinGalois.BaseChangeLemmaOfInputs.EllPar → ArtinGalois.BaseChangeLemmaOfInputs.SphericalCuspFormTranslate → ArtinGalois.BaseChangeLemmaOfInputs.WeylSU →
-  ArtinGalois.BaseChangeLemmaOfInputs.WeylIntegrationSymplectic → Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∀ Tw : Tower2 k, Tw.N = 2 * n + 1 →
-  ∀ v ∉ (W0 T Tw n gc).S, ∀ h : ¬ (places k).split v, ∀ i (τ : ArtinGalois.PW.Mem Tw i) (π : Form k), Match T gc Tw n i τ π →
-    ∀ (φ : RamanujanSelberg.G k (2 * n + 1) → ℂ) (σ : LocalCorrespondence.Irr (g.Qi v h).x (2 * n + 1)), IsFormOfMember τ φ → ArtinGalois.Aut.Loc (g.Qi v h).w φ σ →
-      ∃ α : Fin (2 * n + 1) → ℂ, ArtinGalois.SliceCentralCharacter.IsUnramifiedWithPowerSums σ (fun m => ∑ j, α j ^ m) ∧ (∀ j, ‖α j‖ ≤ 1) ∧ ∏ j, α j = 1 ∧
-        (∀ p, pl p = v → (base T).dat π p =
-          (∑ j, α j ^ deg p) / (Real.sqrt ((deg p : ℝ) * (nm p : ℝ)) : ℂ)) ∧
-        (base T).q v = (g.Qi v h).x.q
-
-def I2J : Prop := ShintaniFormulaUnramified → SphericalIwasawaIntegrationFormula → TruncatedLittlewoodIdentity → AsEuler → MatchLoc → ArtinGalois.AutomorphicHeckeAnalysis.InertWeightAsaiFactor.I2
 end ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedAsaiPeriodPieces

@@ -60,12 +60,6 @@ theorem cl_eval' {σ : Type} (P : MvPolynomial σ ℂ) : ∃ D : ℕ, ∀ (U B :
       (h1 U B S wt v hU hBU hw hv) (hv i)
     exact cl_mono this (fun p _ => by rw [pow_succ])
 
-theorem Cl_const_mul₂ {wt : Pm → ℝ} (hU : IsOpen U) (hBU : B ⊆ U) (hw : ∀ p ∈ S, 0 ≤ wt p) (c : ℂ)
-    {h : E → Pm → ℂ} (hh : IsWeightedSmooth U B S wt h) : IsWeightedSmooth U B S wt (fun y p => c * h y p) := by
-  have h1 : IsWeightedSmooth U B S (fun _ => (1 : ℝ)) (fun _ _ => c) := cl_par (fun _ _ => zero_le_one) (fun _ => c) ‖c‖ (fun p _ => by simp)
-  have := cl_mul hU hBU (fun _ _ => zero_le_one) h1 hh
-  exact cl_mono this (fun p _ => by rw [one_mul])
-
 theorem cl_fderiv {wt : Pm → ℝ} (hw : ∀ p ∈ S, 0 ≤ wt p) {h : E → Pm → ℂ} (hh : IsWeightedSmooth U B S wt h) : ∃ C : ℝ, 0 ≤ C ∧
     ∀ y ∈ B, ∀ p ∈ S, ‖h y p‖ ≤ C * wt p ∧ ‖fderiv ℝ (fun y => h y p) y‖ ≤ C * wt p := by
   obtain ⟨C0, h0, b0⟩ := hh.2 0

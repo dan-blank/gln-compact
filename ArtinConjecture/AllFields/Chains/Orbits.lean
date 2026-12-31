@@ -135,9 +135,6 @@ theorem Valid.null_of_sum (v : Φ.Valid) {ι : Type*} {T : Finset ι} {s : ι �
   rw [map_sum, Finset.sum_eq_single_of_mem i mi fun j mj n => y _ _ fun γ e => n (sep j mj γ e), x _ m] at this
   simpa using this
 
-theorem Valid.null_of_eq_zero (v : Φ.Valid) {s a} (ne : s ≠ []) (m : a ∈ Φ.sub s) (h : Φ.of s a = 0) : a ∈ Φ.null s :=
-  let ⟨k, x, _⟩ := v.exists_coef ne; by simpa [h] using (x a m).symm
-
 theorem Valid.of_act (v : Φ.Valid) (γ) {s a} (m : a ∈ Φ.sub s) : Φ.of (s.map (Φ.act γ)) (Φ.ρ γ a) = Φ.of s a :=
   Φ.isCo_of.inv γ s a m (v.sub_act γ s a m)
 

@@ -1,5 +1,4 @@
 import ArtinConjecture.GaloisFields.Statements.ThetaSystems.LevelAndConductorCount
-import ArtinConjecture.GaloisFields.Statements.Orbits.OrbitsWithCentralCharacter
 import ArtinConjecture.GaloisFields.Statements.SpectralMembers.FinitenessOverCMFields
 import ArtinConjecture.GaloisFields.Statements.AdelicMeasures.Unimodularity
 import ArtinConjecture.GaloisFields.Statements.ThetaSystems.StandardConjugation
@@ -44,21 +43,6 @@ def OrbitVanishingOfUnimodular : Prop := ArtinGalois.BaseChangeLemmaOfInputs.Con
 def BadOrbitsOfVanishing : Prop := ArtinGalois.SliceCentralCharacter.SysCen → ArtinGalois.AutomorphicHeckeAnalysis.OrbitSumPieces.Conv → Van → ArtinGalois.AutomorphicHeckeAnalysis.OrbitSumPieces.Bad
 def XRk : Prop := ArtinGalois.SliceCentralCharacter.SysCen → ArtinGalois.AutomorphicHeckeAnalysis.OrbitSumPieces.Conv → ArtinGalois.BaseChangeLemmaOfInputs.ConjStd → ArtinGalois.AdelicMeasuresSpectralDensities.Unimod → Van → ArtinGalois.AutomorphicHeckeAnalysis.OrbitSumPieces.RankOrbitContribution
 end ArtinGalois.AutomorphicHeckeAnalysis.Vn
-namespace ArtinGalois.AutomorphicHeckeAnalysis.SmoothingApproximation
-open ArtinGalois.AdelicMeasuresSpectralDensities
-def WcK : Prop := Ker → ForallCMFieldData fun k _ _ _ r Z => ∀ (Sg : Finset (RamanujanSelberg.Pl k)) (β : RamanujanSelberg.G k r → ℂ), IsAdelicTestFunction₂ Sg β →
-  ∃ κ, Z.L2 Sg κ ∧ ∀ w, Z.L2 Sg w → Z.WhittakerCoefficientAt (Z.R β w) 1 = ∫ g in Z.D, w g * star (κ g) ∂Z.μ
-def SmoothingPreservesHilbertSpace : Prop := Ker → ApproximateIdentityL2 → ForallCMFieldData fun k _ _ _ r Z => ∀ (Sg : Finset (RamanujanSelberg.Pl k)) (β w : RamanujanSelberg.G k r → ℂ), IsAdelicTestFunction₂ Sg β →
-  (∀ v ∉ Sg, ∀ x ∈ RamanujanSelberg.KO v r, ∀ g, β (RamanujanSelberg.finitePlaceEmbedding v x * g) = β g) → Z.InPoincareClosure Sg w → Z.InPoincareClosure Sg (Z.R β w)
-def Fam : Prop := Ker → ApproximateIdentityL2 → ForallCMFieldData fun k _ _ _ r Z => ∀ (Sg : Finset (RamanujanSelberg.Pl k)) (L : ℕ), 0 < L →
-  ∃ α : ℕ → RamanujanSelberg.G k r → ℂ, (∀ i, IsAdelicTestFunction₂ Sg (α i) ∧ Lev L (fun g => α i g⁻¹) ∧
-      ∀ v ∉ Sg, ∀ x ∈ RamanujanSelberg.KO v r, ∀ g, α i (RamanujanSelberg.finitePlaceEmbedding v x * g) = α i g) ∧
-    ∀ (w : RamanujanSelberg.G k r → ℂ) (j : ℕ) (B : ℝ), Z.L2 Sg w → Lev L w → Z.Sob j B w → ∀ e > (0 : ℝ), ∀ᶠ i in atTop,
-      Z.Sob j e (Z.R (α i) w - w)
-def WhittakerKernelOfUnimodular : Prop := Unimod → WcK
-def SmoothingPreservesOfUnimodular : Prop := Unimod → SmoothingPreservesHilbertSpace
-def J : Prop := Unimod → WcK → SmoothingPreservesHilbertSpace → ArtinGalois.BaseChangeLemmaOfInputs.ApproximationOfKernel
-end ArtinGalois.AutomorphicHeckeAnalysis.SmoothingApproximation
 namespace ArtinGalois.AutomorphicHeckeAnalysis.S3
 open ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities
 def HeckePreservesSphericalL2 : Prop := ForallCMFieldData fun k _ _ _ r Z => ∀ (Sg : Finset (RamanujanSelberg.Pl k)) (u : RamanujanSelberg.G k r → ℂ) (p : RamanujanSelberg.Pl k)

@@ -3,7 +3,7 @@ import ArtinConjecture.AllFieldsProofs.BaseChange.LefschetzFreeComplexes.Basic
 import ArtinConjecture.AllFieldsProofs.BaseChange.LefschetzFreeComplexes.Cone
 import ArtinConjecture.AllFieldsProofs.BaseChange.LefschetzFiniteModel.Model
 import ArtinConjecture.AllFieldsProofs.BaseChange.LefschetzFiniteModel.ResidueFieldReduction
-import ArtinConjecture.AllFieldsProofs.BaseChange.LefschetzHomotopy.Main
+import ArtinConjecture.AllFieldsProofs.BaseChange.LefschetzHomotopy.BaseChange
 noncomputable section
 namespace ArtinAllFields.Tr
 open CategoryTheory Opposite IsLocalRing TensorProduct
@@ -40,9 +40,6 @@ theorem finiteCoh_iff (hr : Function.Surjective r) : FiniteCoh C ↔
     (∀ i, Module.Finite k (((red r).obj C).homology i)) ∧ ∃ d, ∀ i, d ≤ i → ((red r).obj C).ExactAt i :=
   ArtinAllFieldsProofs.LefschetzFiniteModelHomology.Red.finiteCoh_iff_aux C hr
 
-theorem coh_zero_iff (hr : Function.Surjective r) : (∀ i, Subsingleton ((coh W i).obj (op C))) ↔ ((red r).obj C).Acyclic :=
-  ArtinAllFieldsProofs.LefschetzTraceInvariance.coh_zero_iff r hr
-
 theorem cohIso_iff (hr : Function.Surjective r) (u : C ⟶ D) : CohIso u ↔ QuasiIso ((red r).map u) :=
   ArtinAllFieldsProofs.LefschetzTraceInvariance.coh_iso_iff r hr u
 
@@ -50,17 +47,5 @@ theorem FiniteCoh.exists_model (h : FiniteCoh C) : ∃ (P : _) (u : C ⟶ P), Fi
     ∀ f : C ⟶ C, ∃ g : P ⟶ P, Nonempty (Homotopy (f ≫ u) (u ≫ g)) := by
   obtain ⟨P, u, hfree, hfin, hbd, hiso, hlift⟩ := ArtinAllFieldsProofs.LefschetzFiniteModelHomology.Model.exists_model h
   exact ⟨P, u, ⟨hfree, hfin, hbd⟩, hiso, hlift⟩
-
-theorem FiniteCoh.lef_sub_finsum_contractLeft_mem (hC : FiniteCoh C) (f : C ⟶ C) (I : Ideal W) (t : ∀ i, Module.Dual W (C.X i) ⊗[W] C.X i)
-    (ht : ∃ d, ∀ i, d ≤ i → t i = 0) (s : ∀ i j, C.X i ⟶ C.X j)
-    (h : ∀ i x, (f - Homotopy.nullHomotopicMap s).f i x - dualTensorHom W _ _ (t i) x ∈ I • (⊤ : Submodule W (C.X i))) :
-    lefschetzNumber f - ∑ᶠ i : ℕ, (-1) ^ i * contractLeft W _ (t i) ∈ I := by
-  obtain ⟨P, u, hP, hu, hg⟩ := hC.exists_model
-  obtain ⟨g, ⟨H⟩⟩ := hg f
-  have : ∀ i, Module.Free W (P.X i) := hP.free
-  have : ∀ i, Module.Finite W (P.X i) := hP.finite
-  have hq := (cohIso_iff (k := ResidueField W) (r := residue W) residue_surjective u).1 hu
-  rw [CohIso.lefschetzNumber_eq_of_homotopy hu H, FiniteFree.lefschetzNumber_eq_alternating_trace hP g]
-  exact ArtinAllFieldsProofs.LefschetzHomotopyBaseChange.core I hP.bounded u hq f g H t ht s h
 
 end ArtinAllFields.Tr

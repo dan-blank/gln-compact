@@ -55,8 +55,6 @@ def mkExt (hf : Ex c f) : LocalCorrespondence.Ext (LocalCorrespondence.lf v) (Lo
   let b := IsAlgClosure.equiv (FinitePlaceCompletion v) (AlgebraicClosure (FinitePlaceCompletion v)) (AlgebraicClosure (FinitePlaceCompletion w))
   ⟨f, hf.1, b.toRingEquiv, fun a => b.commutes a⟩
 
-theorem mkExt_f (hf : Ex c f) : (mkExt hf).f = f := rfl
-
 end ext
 end ArtinGaloisProofs.e_adapt
 

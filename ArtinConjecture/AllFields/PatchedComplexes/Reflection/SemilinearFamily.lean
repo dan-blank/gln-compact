@@ -26,15 +26,6 @@ def conj (f : X ⟶ Y) (g : Y ⟶ X) (M : Mat Y ((twist φ).obj Y)) : Mat X ((tw
 
 variable (f : X ⟶ Y) (g : Y ⟶ X) {M : Mat Y ((twist φ).obj Y)}
 
-theorem conj_smul (c : A) (M : Mat Y ((twist φ).obj Y)) : conj f g (c • M) = c • conj f g M := by
-  funext i j; simp [conj, LinearMap.comp_smul, LinearMap.smul_comp]
-
-theorem conj_add (M M' : Mat Y ((twist φ).obj Y)) : conj f g (M + M') = conj f g M + conj f g M' := by
-  funext i j; simp [conj, LinearMap.comp_add, LinearMap.add_comp]
-
-theorem conj_sum {α : Type} (t : Finset α) (M : α → Mat Y ((twist φ).obj Y)) : conj f g (∑ a ∈ t, M a) = ∑ a ∈ t, conj f g (M a) :=
-  map_sum (AddMonoidHom.mk' (conj f g) (conj_add f g)) M t
-
 theorem conj_comm (n : ℤ) (M : Mat Y ((twist φ).obj Y)) {i j : ℤ} (e : i + n + 1 = j) :
     comm n (conj f g M) i j = conj f g (comm n M) i j := by
   refine LinearMap.ext fun x => ?_

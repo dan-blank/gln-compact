@@ -1,4 +1,3 @@
-import ArtinConjecture.GaloisFields.Statements.ConditionalStatements.ConverseSupercuspidal
 import ArtinConjecture.GaloisFields.Statements.ConverseTheorem.CentralCharacterArchimedeanData
 import Functoriality.Statements.Assembly.LocalGlobal.Part01
 import Functoriality.Statements.AutomorphicForms.LocalGlobal.CompletionModels
@@ -109,9 +108,6 @@ theorem re_congr' (φ : Fam F) {w w' : InfinitePlace F} (e : w = w') (h : w.IsRe
 theorem co_congr' (φ : Fam F) {w w' : InfinitePlace F} (e : w = w') (h : w.IsComplex) (h' : w'.IsComplex) :
     φ.co w h = φ.co w' h' := by subst e; rfl
 
-theorem conj_ne {K : Type} [Field K] {τ : K →+* ℂ} (h : ¬ ComplexEmbedding.IsReal τ) :
-    ComplexEmbedding.conjugate τ ≠ τ := h
-
 theorem exists_family_parFacts (L2 : ArtinGalois.LocalGlobalInputs.Lent2) (brops : ArtinGalois.AutomorphicParameterComparison.FamilyOperationsComparison) (σ : k ≃+* F) {n : ℕ} (φ : Fam F) (hφn : φ.n = n + 1)
     (hsm : ArtinGalois.Par.Small φ) : ∃ (φX : AutomorphicRepresentation.Fam F φ.n) (φ₀ : TotallyRealAndCMFunctoriality.Fam k), ArtinGalois.ConverseCentralCharacter.ParFacts σ n φ φX φ₀ := by
   obtain ⟨φX, hX⟩ := (brops.1 F).1 φ
@@ -215,16 +211,4 @@ theorem converse_theorem_rank_ge_two (hAO : ArtinGalois.ConverseCentralCharacter
     hcc e l kk c hbk hpar hc hcZ hre hco C0 hC0 hnice
   exact hBk L2 loc lent brops main ops a ε r hL k F σ n S φ dat hφn hsm hdet hdat φX φ₀ hPF A D hrk hD hA
 
-theorem converseTheoremReduction_of (hAO : ArtinGalois.ConverseCentralCharacter.CentralCharacterArchimedeanData) (hNK : ArtinGalois.ConverseCentralCharacter.TwistedFunctionalEquationModelForm) (hBk : ArtinGalois.ConverseCentralCharacter.Back) (hC1 : ArtinGalois.ConverseCentralCharacter.ConverseTheoremRankOne₂) : ArtinGalois.ComparisonReductions.ConverseTheoremReduction := by
-  unfold ArtinGalois.ComparisonReductions.ConverseTheoremReduction ArtinGalois.LocalConstantReductions.ConverseTheoremReduction
-  intro L2 loc lent brops main ops
-  unfold ArtinGalois.ConverseMainTheoremsReduction.ConverseTheoremLocalTwists
-  intro a ε r hL F _ _ n S hn hS
-  rcases Nat.lt_or_ge n 2 with h | h
-  · obtain rfl : n = 1 := by omega
-    exact hC1 L2 loc lent brops main ops a ε r hL F S hS
-  · exact converse_theorem_rank_ge_two hAO hNK hBk L2 loc lent brops main ops hL h S hS
-
 end ArtinGaloisProofs.ConverseTheoremSupercuspidal
-
-theorem ArtinGalois.ConditionalReductions.converseTheoremReduction_holds : ArtinGalois.ConditionalReductions.ConverseTheoremReduction := ArtinGaloisProofs.ConverseTheoremSupercuspidal.converseTheoremReduction_of

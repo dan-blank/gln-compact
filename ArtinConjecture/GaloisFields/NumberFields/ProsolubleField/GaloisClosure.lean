@@ -23,11 +23,6 @@ theorem stable_galoisClosure (F E : Fld) : Stab F (RelativeGaloisClosure F E) :=
   rintro _ ⟨_, ⟨y, hy, rfl⟩, rfl⟩
   exact map_le_galoisClosure (F := F) (E := E) (mul_mem hg h.2) ⟨y, hy, rfl⟩
 
-theorem galoisClosure_le {F E Ω : Fld} (hS : Stab F Ω) (h : E ≤ Ω) : RelativeGaloisClosure F E ≤ Ω := by
-  refine iSup_le fun g => ?_
-  rintro _ ⟨y, hy, rfl⟩
-  exact hS g g.2 y (h hy)
-
 theorem isComplexConjugation_conj {c : AbsGaloisRat} (hc : RegularReciprocity.St.IsComplexConjugationElement c) (g : AbsGaloisRat) : RegularReciprocity.St.IsComplexConjugationElement (g⁻¹ * c * g) := by
   obtain ⟨φ, hφ⟩ := hc
   refine ⟨φ.comp (g : Qb →+* Qb), fun z => ?_⟩

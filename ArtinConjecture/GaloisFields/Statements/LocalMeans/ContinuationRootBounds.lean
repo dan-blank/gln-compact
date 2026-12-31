@@ -6,7 +6,7 @@ open scoped Classical
 noncomputable section
 namespace ArtinGalois.AutomorphicHeckeAnalysis.StripContinuationRootBounds
 open ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities ArtinGalois.AsaiFamilyMasses ArtinGalois.SliceCentralCharacter ArtinGalois.EllipticWhittakerLocal DworkFamily.St ArtinGalois.FieldTowers ArtinGalois.AW ArtinGalois.PW ArtinGalois.AW.Places ArtinGalois.BaseChangeLemmaOfInputs ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par
-open ArtinGalois.AutomorphicHeckeAnalysis.L8 ArtinGalois.AutomorphicHeckeAnalysis.LocalMeanUniqueness ArtinGalois.AutomorphicHeckeAnalysis.LocalIdentityAndLimit ArtinGalois.AutomorphicHeckeAnalysis.LocalIdentityInputs ArtinGalois.AutomorphicHeckeAnalysis.FamilyMeanLocalValue
+open ArtinGalois.AutomorphicHeckeAnalysis.L8 ArtinGalois.AutomorphicHeckeAnalysis.LocalMeanUniqueness ArtinGalois.AutomorphicHeckeAnalysis.LocalIdentityAndLimit ArtinGalois.AutomorphicHeckeAnalysis.FamilyMeanLocalValue
 
 def RootLo : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (k' L K : Fld) [NumberField K] [NumberField L]
     (hS : Setting k k' L K) (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (R : ℕ) (π : (base T).Form), (base T).rank π ≤ R →
@@ -54,12 +54,4 @@ def GamHolB (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (gc
           {s : ℂ | s.re < th R / 8}
 end body
 
-def ACont9 : Prop := RootBd → RootLo →
-  ArtinGalois.AutomorphicHeckeAnalysis.L10.ForLargeStandardSystems fun k _ _ k' L K _ _ hS T gc g R n O κ Tw S M r => AContB T gc R n Tw M r
-def EvCont9 : Prop := RootBd →
-  ArtinGalois.AutomorphicHeckeAnalysis.L10.ForLargeStandardSystems fun k _ _ k' L K _ _ hS T gc g R n O κ Tw S M r => EvContB T gc g R n O κ Tw S M r
-def GamHol9 : Prop := RootBd → RootsPt → GamUnr →
-  ArtinGalois.AutomorphicHeckeAnalysis.L10.ForLargeStandardSystems fun k _ _ k' L K _ _ hS T gc g R n O κ Tw S M r => GamHolB T gc g R n O κ Tw S M r
-def ContX9 : Prop := RootBd → RootLo → RootsPt → GamUnr → StandardSystemMeanContinuation
-def ContinuationOfPieces : Prop := ACont9 → EvCont9 → GamHol9 → ContX9
 end ArtinGalois.AutomorphicHeckeAnalysis.StripContinuationRootBounds

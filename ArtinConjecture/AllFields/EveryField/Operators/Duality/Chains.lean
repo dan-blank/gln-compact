@@ -46,12 +46,6 @@ theorem sys_rel (k₀ : Supp h X A₀ A₀') (k : Supp h X A A') : sys h (X.rel 
 
 variable {Ψ : OrdinaryCoefficientSystem N K R W} {Ψ' : OrdinaryCoefficientSystem N' K R W}
 
-theorem isOrd (k : X.IsOrd S Ψ) : X.IsOrd S (sys h Ψ) := by
-  suffices ∀ Θ, X.IsPair S (cong p K N) (cong p K N) Ψ Θ → X.IsOrd S (sys h Ψ) from this _ k
-  rintro _ (⟨π, A, a⟩ | ⟨π, A₀, A, a, b⟩)
-  · rw [sys_sys (supp_supp h a)]; exact .sys _ _ isSupp_supp
-  · rw [sys_rel (supp_supp h a) (supp_supp h b)]; exact .rel _ _ _ isSupp_supp isSupp_supp
-
 section
 variable (e : sys h Ψ = Ψ')
 include e
@@ -78,8 +72,6 @@ theorem D_D (x) : D h.symm Ψ' Ψ (D h Ψ Ψ' x) = x :=
 
 theorem bijective_D : Bijective (D h Ψ Ψ') := bijective_iff_has_inverse.2 ⟨_, D_D e, D_D (sys_symm e)⟩
 
-theorem dual_eq (Z : ∀ N, ∀ Ψ : OrdinaryCoefficientSystem N K R W, Module.End R Ψ.Ch) : dual (Z N) Ψ = D h.symm Ψ' Ψ ∘ₗ Z N' Ψ' ∘ₗ D h Ψ Ψ' := by subst h e; rfl
-
 theorem map_dual [Module R W'] {Θ : OrdinaryCoefficientSystem N K R W'} {Θ' F} (e' : sys h Θ = Θ') (k : Ψ.IsMap Θ id id F) {F' : _ → _ → W'}
     (eq : ∀ f a, F' f a = F (fun a => f (dl h a)) (dl h.symm a)) :
     Ψ'.IsMap Θ' id id F' ∧ ∀ x, D h Θ Θ' (Ψ.map Θ id F x) = Ψ'.map Θ' id F' (D h Ψ Ψ' x) := by
@@ -102,19 +94,6 @@ theorem change_dual [Module R' W'] {Θ : OrdinaryCoefficientSystem N K R' W'} {�
 end
 
 variable {Z : ∀ Ψ : OrdinaryCoefficientSystem N K R W, Module.End R Ψ.Ch}
-
-theorem isHom_dual (v : Ψ.Valid) (k : IsHom 0 (Z (sys rfl Ψ))) : IsHom 0 (dual Z Ψ) :=
-  (isHom_D (sys_symm (h := rfl) rfl) (valid rfl v)).comp (k.comp (isHom_D rfl v))
-
-theorem dual_change [Module R' W'] {Θ : OrdinaryCoefficientSystem N K R' W'} {φ : R →+* R'} {w : W →ₛₗ[φ] W'} (k : IsChange w Ψ Θ) {Z' : ∀ Ψ : OrdinaryCoefficientSystem N K R' W', Module.End R' Ψ.Ch}
-    (H : IsChange w (sys rfl Ψ) (sys rfl Θ) → ∀ x, Z' _ (change w (sys rfl Ψ) (sys rfl Θ) x) = change w _ _ (Z _ x)) (x) :
-    dual Z' Θ (change w Ψ Θ x) = change w Ψ Θ (dual Z Ψ x) := by
-  obtain ⟨a, b⟩ := change_dual (h := rfl) rfl rfl k
-  simp only [dual, LinearMap.comp_apply, b, H a, (change_dual (sys_symm rfl) (sys_symm rfl) a).2]
-
-theorem twist_dual (e : sys h Ψ = Ψ') {Θ : OrdinaryCoefficientSystem N K R W} {Θ'} (e' : sys h Θ = Θ') {ξ : (Af K)ˣ → R} (k : Ψ.IsMap Θ id id (X.twist ξ)) :
-    Ψ'.IsMap Θ' id id (X.twist (ξ ·⁻¹)) ∧ ∀ x, D h Θ Θ' (Ψ.map Θ id (X.twist ξ) x) = Ψ'.map Θ' id (X.twist (ξ ·⁻¹)) (D h Ψ Ψ' x) :=
-  map_dual e e' k (by simp [Side.twist])
 
 variable [Fact p.Prime] [Algebra ℤ_[p] R] (δ : Fin N → (Af K)ˣ →* Rˣ)
 

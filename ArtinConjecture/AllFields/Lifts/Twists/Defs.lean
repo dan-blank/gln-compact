@@ -17,13 +17,6 @@ structure IsKer : Prop where
 structure Adds : Prop extends S.DeepLE T where
   split : ∀ w ∈ T, w ∉ S → w.D ≤ Γ
 
-def HasDenseFrobenius (𝒮 : Set F.Prime) : Prop := ∀ T U, S.DeepLE T → Gal.IsTest T U → (∃ g ∈ U, ↑g ∈ Γ) →
-  ∃ v ∈ 𝒮, Gal.Fresh v T ∧ Gal.frob v ∈ U ∧ Adds Γ T (T.add v.place)
-
-def After (P : F.Lev → Prop) : Prop := ∀ 𝒮, HasDenseFrobenius Γ S 𝒮 → ∃ T, Adds Γ S T ∧ (∀ v ∈ T.primes, v ∉ S.primes → v ∈ 𝒮) ∧ P T
-
-def EventuallyAlongEnlargements (P : F.Lev → Prop) : Prop := After Γ S fun T => ∀ T', Adds Γ T T' → P T'
-
 variable (F) in
 def Tied (Z : Set (Place p)) (w : Place p) : Prop := ∃ V, IsPrimeSet F.G V ∧ (∀ v ∈ V, v.IsFixed ∧ v ∉ pPlaces p ∧ v ∉ Z) ∧
   ∀ L : LimitField p, IsFixedField L.toSubgroup → (∀ v ∈ V, v.D ⊓ F.G ≤ L) → w.D ⊓ F.G ≤ L
@@ -62,9 +55,6 @@ namespace Chars
 variable (c : Chars F M)
 
 protected abbrev Γ : Subgroup (𝔾 p) := kerEps c.N
-
-def ψb (g : F.G) : ZMod p := ZMod.castHom (dvd_pow_self p c.pos) _ (c.ψ g)
-def ξb (g : F.G) : ZMod p := ZMod.castHom (dvd_pow_self p c.pos) _ (c.ξ g)
 
 def Splits : Prop := ∀ w ∈ S, w ∉ c.B → w.D ⊓ F.G ≤ c.N
 
@@ -121,27 +111,6 @@ def step (s : Bool) : Fld E := ((c.side s).exists_layer 1).choose
   | 1 => c.step s
   | k + 2 => ((c.tw s t).exists_layer (k + 2)).choose
 
-structure IsRes (k : ℕ) {L : Fld E} (c' : Chars L (M - k)) : Prop extends c.IsLayer k L where
-  ψ : ∀ g, c.ψ (Fld.res le g) = p ^ k * (c'.ψ g).val
-  ξ : ∀ g, c'.ξ g = ZMod.castHom (pow_dvd_pow p (M.sub_le k)) _ (c.ξ (Fld.res le g))
-  B : c'.B = c.B.above le
-  R : c'.R = c.R
-
-structure IsFor (J R₀ : Set (Place p)) : Prop where
-  splits : c.Splits S
-  B : ∀ w ∈ S, w ∈ c.B ↔ w ∈ pPlaces p ∨ w ∈ J
-  R : c.R = R₀ ∪ (c.B.set \ S.set)
-  card : (c.B.primes \ S.primes).card ≤ 4
-  onto : ∀ a b, ∃ g : F.G, ↑g ∈ ramKer F.G S.set ∧ c.ψ g = a ∧ c.ξ g = b
-
 end Chars
-
-structure IsKind (J R₀ : Set (Place p)) (M : ℕ) : Prop where
-  f1 : F.F1
-  pos : M ≠ 0
-  stable : IsStable F.G J
-  stable' : IsStable F.G R₀
-  tame : ∀ w ∈ J, w ∈ S ∧ w ∉ pPlaces p ∧ ¬ w.IsDeep F.G
-  delta : ∀ w ∈ R₀, w ∈ J ∧ Delta F w M
 
 end ArtinAllFields.GaloisLifts.EnlargementTwists

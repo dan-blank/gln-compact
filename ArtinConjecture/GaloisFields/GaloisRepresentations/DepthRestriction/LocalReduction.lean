@@ -28,19 +28,6 @@ def KeyZ : Prop := ArtinGalois.AutomorphicAnalyticInputs.Tree → LocalCorrespon
     ∀ ϖz : z.Kˣ, RamanujanSelberg.Unif z.v ϖz → C < e →
     ∃ h : z.W, LocalCorrespondence.LF.deg h = 0 ∧ ArtinGalois.EllipticPrimeRank.Congr z ϖz (e - C - 1) (a z h : z.K) ∧ ((χs b h : ℂˣ) : ℂ) ≠ 1
 
-theorem fixed_of_one {z : LocalCorrespondence.LF} {n : ℕ} (U : LocalCorrespondence.WD z n) (χs : Fin n → (z.W →* ℂˣ)) (X : GL (Fin n) ℂ)
-    (hX : ∀ w, U.ρ w * X.val = X.val * Matrix.diagonal fun b => ((χs b w : ℂˣ) : ℂ)) (h : z.W) (b : Fin n)
-    (hb : ((χs b h : ℂˣ) : ℂ) = 1) : ∃ v : Fin n → ℂ, v ≠ 0 ∧ U.ρ h *ᵥ v = v := by
-  refine ⟨X.val *ᵥ Pi.single b 1, ?_, ?_⟩
-  · intro h0
-    have := congrArg (fun v => (X⁻¹ : GL (Fin n) ℂ).val *ᵥ v) h0
-    simp only [Matrix.mulVec_mulVec, Matrix.mulVec_zero] at this
-    rw [show (X⁻¹ : GL (Fin n) ℂ).val * X.val = 1 from by simp] at this
-    rw [Matrix.one_mulVec] at this
-    have h1 := congrFun this b
-    simp at h1
-  · rw [Matrix.mulVec_mulVec, hX h, ← Matrix.mulVec_mulVec, Matrix.diagonal_mulVec_single, hb, one_mul]
-
 theorem of_key (hK : KeyZ) : ArtinGalois.LocalClassFieldConductor.DepthRestrictionOfReciprocity := by
   unfold KeyZ at hK
   intro hT _hC hA hN hCC

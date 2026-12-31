@@ -44,18 +44,6 @@ theorem diag_mem {t : Fin N → Fˣ} (h : ∀ i, ‖(t i).val‖ = 1) : Loc.diag
     rw [← map_inv, val_diag, val_diag]
     by_cases e : i = j <;> simp [e, h]
 
-theorem val_perm (w : Equiv.Perm (Fin N)) (i j) : (Loc.perm w : GL _ F).val i j = if i = w j then 1 else 0 := rfl
-
-theorem exists_tri [IsUltrametricDist F] [ProperSpace F] (hU : Loc.IsTame (Loc.units F)) (g : GL (Fin N) F) :
-    ∃ b t, Tri b t ∧ g * b ∈ Loc.maxCompact (Fin N) F := by
-  obtain ⟨a, ha, _, ⟨t, w, rfl⟩, n, hn, rfl⟩ := Loc.iwasawa hU g
-  have e : Loc.diag t * Loc.perm w = Loc.perm w * Loc.diag (t ∘ w) := by
-    ext i j
-    by_cases e : i = w j <;> simp [val_diag, val_perm, e]
-  have k : Tri (Loc.diag (t ∘ w) * n) (t ∘ w) := ⟨fun i j l => by simp [val_diag, hn.1 i j l], fun i => by simp [val_diag, hn.2]⟩
-  have m : Loc.perm w ∈ Loc.maxCompact (Fin N) F := Subgroup.subset_closure fun i j => by
-    rw [← map_inv, val_perm, val_perm]; split_ifs <;> simp
-  exact ⟨_, _, k.inv, by rw [e]; simpa [mul_assoc] using mul_mem (Loc.iwahori_le_maxCompact hU ha) m⟩
 end Local
 
 variable {K : Type} [Field K] [NumberField K] {v w : Pl K} {T : Set (Pl K)}
@@ -91,16 +79,6 @@ theorem cmp_diag (t : Fin N → (Af K)ˣ) : localComponentGL v (diag t) = Loc.di
 
 theorem part_mul_compl (T : Set (Pl K)) (a : GA K N) : part T a * part Tᶜ a = a :=
   cmp_ext fun v => by by_cases h : v ∈ T <;> simp [cmp_part, h]
-
-theorem exists_cmp (S : Finset (Pl K)) (b : ∀ v : Pl K, GL (Fin N) (Fv K v)) : ∃ h : GA K N, ∀ v, localComponentGL v h = if v ∈ S then b v else 1 := by
-  induction S using Finset.induction with
-  | empty => exact ⟨1, by simp⟩
-  | insert w S n ih =>
-    obtain ⟨h, e⟩ := ih
-    refine ⟨localToAdelicGL w (b w) * h, fun v => ?_⟩
-    rcases eq_or_ne v w with rfl | c
-    · simp [cmp_loc_self, e, n]
-    · simp [cmp_loc_ne c, e, c]
 
 theorem continuous_mix : Continuous (mix T : GA K N × GA K N → GA K N) :=
   Continuous.of_coeHom_comp (((Units.continuous_val.comp continuous_fst).const_smul (idem T)).add

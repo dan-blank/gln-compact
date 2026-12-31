@@ -20,9 +20,6 @@ def scal : (ArtinAllFieldsProofs.Z.FiniteAdeles₆ K)ˣ →* ArtinGalois.Z.Finit
 theorem ideleDet_val_eq_entry (x : ArtinGalois.Z.FiniteAdelicGeneralLinear₂ K 1) : (dt x).val = x.val 0 0 := by
   rw [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_one]
 
-theorem mat_ext {y z : ArtinSoluble.X.Katz.SquareMatrix₂ 1 (ArtinAllFieldsProofs.Z.FiniteAdeles₆ K)} (h : ∀ w, y 0 0 w = z 0 0 w) : y = z := Matrix.ext fun i j => by
-  rw [Subsingleton.elim i 0, Subsingleton.elim j 0]; exact Ad.ev_ext h
-
 theorem mat_mul (x y : ArtinSoluble.X.Katz.SquareMatrix₂ 1 (ArtinAllFieldsProofs.Z.FiniteAdeles₆ K)) (w : ArtinAllFieldsProofs.Z.FinitePlaceType K) : (x * y) 0 0 w = x 0 0 w * y 0 0 w := by
   rw [Matrix.mul_apply, Fin.sum_univ_one]; rfl
 

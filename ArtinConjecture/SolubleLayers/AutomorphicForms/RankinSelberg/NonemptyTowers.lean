@@ -96,6 +96,4 @@ theorem Ne_holds : ArtinGalois.AsaiFamilyMasses.PrimeRankTowersExist := by
   choose t sat using fun v : {v // v ∉ Tw.S} => sat v (fun e => v.2 (by rw [e]; simp [Tower.S, Tw])) fun e => v.2 (by rw [e]; simp [Tower.S, Tw])
   exact ⟨⟨e, _, t, ⟨f, pol, wt, sat, by simp [Tw, a, b], by simp [Tw]⟩, rfl⟩, le⟩
 
-theorem nonempty_towers_of_large_level : ArtinGalois.BaseChangeLemmaOfInputs.FNe := fun _ _ _ _ _ => Ne_holds
-
 end ArtinSoluble.X.A12

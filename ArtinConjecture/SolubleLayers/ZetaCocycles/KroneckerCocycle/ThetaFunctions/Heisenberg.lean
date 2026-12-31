@@ -10,37 +10,6 @@ theorem finrank_sq (h : IsPol L H) : finrank ℂ (theta L H) ^ 2 = L.toAddSubgro
   classical
   rw [← Nat.cast_inj (R := ℝ), index_dual h, ← finrank_eq h]; simp [sq]
 
-attribute [local irreducible] heisenbergCommutator in
-theorem irreducible (h : IsPol L H) {S : Submodule ℂ ((J → ℂ) → ℂ)} (hS : S ≤ theta L H) (h0 : S ≠ ⊥)
-    (hs : ∀ a ∈ dual L H, ∀ θ ∈ S, shift H a θ ∈ S) : S = theta L H := by
-  have := finite h; have := Submodule.finiteDimensional_of_le hS
-  obtain ⟨Q, r, hQ, hr, hi⟩ : ∃ (Q : Type) (r : Q → J → ℂ), finrank ℂ (theta L H) ^ 2 = Nat.card Q ∧
-      (∀ q, r q ∈ dual L H) ∧ ∀ q q', -r q + r q' ∈ L → q = q' :=
-    ⟨_ ⧸ L.toAddSubgroup.addSubgroupOf (dual L H).toAddSubgroup, fun q => q.out.1, finrank_sq h, fun q => q.out.2,
-      fun q q' e => by rw [← QuotientAddGroup.out_eq' q, ← QuotientAddGroup.out_eq' q']; exact QuotientAddGroup.eq.2 e⟩
-  obtain ⟨χ, eχ⟩ : ∃ χ : Q → Multiplicative (dual L H) →* ℂ, ∀ q b, χ q b = heisenbergCommutator H (r q) b.toAdd.1 :=
-    ⟨fun q => ⟨⟨fun b => heisenbergCommutator H (r q) b.toAdd.1, by simp [heisenbergCommutator]⟩, fun _ _ => heisenbergCommutator_add_right⟩, by simp⟩
-  have hχ := (linearIndependent_monoidHom _ ℂ).comp χ fun q q' e => hi _ _ <| mem_lattice_of_heisenbergCommutator_eq_one h fun b hb => by
-    have : heisenbergCommutator H (r q) b = heisenbergCommutator H (r q') b := by simpa [eχ] using DFunLike.congr_fun e (.ofAdd ⟨b, hb⟩)
-    rw [heisenbergCommutator_add_left, ← this, ← heisenbergCommutator_add_left, neg_add_cancel]; simp [heisenbergCommutator]
-  obtain ⟨θ, hθ, n0⟩ := S.ne_bot_iff.1 h0
-  obtain ⟨z, hz⟩ := Function.ne_iff.1 n0
-  have li : LinearIndependent ℂ fun q => (shift H (r q)).restrict (hs _ (hr q)) := linearIndependent_iff'.2 fun s c e i hi => by
-    have := linearIndependent_iff'.1 hχ s (fun q => c q * shift H (r q) θ (z - r i)) (funext fun b => by
-      have := congrArg (fun T : S →ₗ[ℂ] S => (T ⟨_, hs _ b.toAdd.2 θ hθ⟩).1 (z - r i - b.toAdd.1)) e
-      simp only [LinearMap.sum_apply, Submodule.coe_sum, Finset.sum_apply] at this ⊢
-      refine mul_left_cancel₀ (Complex.exp_ne_zero
-        (-(π * herm H (z - r i - b.toAdd.1) b.toAdd.1 + π * herm H b.toAdd.1 b.toAdd.1 / 2))) ?_
-      rw [Finset.mul_sum, Pi.zero_apply, mul_zero]
-      refine (Finset.sum_congr rfl fun q _ => ?_).trans this
-      show _ * (_ * χ q b) = c q * shift H (r q) (shift H b.toAdd.1 θ) _
-      rw [eχ, shift_comm h.pos.1, Pi.smul_apply, shift_apply (a := b.toAdd.1), sub_add_cancel, smul_eq_mul]; ring) i hi
-    exact (mul_eq_zero.1 this).resolve_right (by rwa [shift_eq_zero, sub_add_cancel])
-  have := li.finite; have := Fintype.ofFinite Q
-  have le := li.fintype_card_le_finrank
-  rw [finrank_linearMap, ← Nat.card_eq_fintype_card, ← hQ, sq] at le
-  exact Submodule.eq_of_le_of_finrank_le hS (Nat.mul_self_le_mul_self_iff.1 le)
-
 theorem le_of_eigen {V I : Type} [AddCommGroup V] [Module ℂ V] (U : I → V →ₗ[ℂ] V) (hc : ∀ i j v, U i (U j v) = U j (U i v))
     (S W : Submodule ℂ V) [FiniteDimensional ℂ W] (hW : ∀ i, ∀ v ∈ W, U i v ∈ W ∧ U i (U i v) = v)
     (hS : ∀ v ∈ W, (∀ i, ∃ c : ℂ, c * c = 1 ∧ U i v = c • v) → v ∈ S) : W ≤ S := by

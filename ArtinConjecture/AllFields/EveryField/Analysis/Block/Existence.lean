@@ -18,18 +18,6 @@ theorem _root_.ArtinAllFields.EF.An.BlockExistence.mem_V {w w'} (e : D.K.prime w
   rw [← inv_inv g, ← D.B.place_mul, D.place_mem_V, map_mul, map_inv, D.sgn_F g (D.K_le_F m), inv_one, mul_one]; exact h
 
 variable (𝔫) in
-theorem _root_.ArtinAllFields.EF.An.BlockExistence.exists_isCompletionAt_inducedPlace (x : ArtinSoluble.GQ) : ∃ 𝒦 : PField p, FiniteDimensional ℚ_[p] 𝒦 ∧ HasQuad 𝒦 ∧ ∃ π : ArtinAllFields.Cx.Af 𝔫.K →+* 𝒦,
-    BlockExistence.IsCompletionAt π (FieldType₂.under 𝔫.fld (D.B.toZ.inducedPlace x)) ∧ ∀ y : 𝔫.fld, (π (algebraMap 𝔫.K _ y) : PadicAlgCl p) = D.B.j (x y) := by
-  obtain ⟨𝒦, d, q, fix⟩ : ∃ 𝒦 : PField p, FiniteDimensional ℚ_[p] 𝒦 ∧ HasQuad 𝒦 ∧ ∀ s, s ∈ 𝒦.fixingSubgroup ↔ D.B.toZ.loc x s ∈ 𝔫.fld.fixingSubgroup := by
-    refine ⟨D.B.fld D.K.K (ArtinSoluble.ofAbsGaloisRat p x), inferInstance, inferInstance, fun s => ?_⟩
-    rw [D.B.fixingSubgroup_fld]
-    show D.B.dec _ s ∈ D.K.G ↔ _
-    rw [D.B.dec_apply, D.B.dec₀_eq, ← D.B.toZ.dec_mul_left, one_mul, D.B.toZ.dec_apply, BlockExistence.mem_G 𝔫, ArtinSoluble.toAbsGaloisRat_ofAbsGaloisRat]
-  obtain ⟨E, h⟩ := ArtinSoluble.X.PlacesAboveP₂.DoubleCosetPlaces.exists_completionIso fix
-  rw [D.B.j_eq]
-  exact ⟨𝒦, d, q, _, BlockExistence.IsCompletionAt.of_equiv (K := 𝔫.fld) E h.homeo.continuous, h.eq⟩
-
-variable (𝔫) in
 theorem _root_.ArtinAllFields.EF.An.BlockExistence.exists_isCpl_under_fld (g : ArtinSoluble.𝔾 p) : ∃ (P : _) (π : ArtinAllFields.Cx.Af 𝔫.K →+* D.B.fld D.K.K g), D.K.prime (.ofQ p P) = D.K.prime (D.B.place g) ∧
     BlockExistence.IsCompletionAt π (FieldType₂.under 𝔫.fld P) ∧ ∀ y : 𝔫.fld, (π (algebraMap 𝔫.K _ y) : PadicAlgCl p) = D.B.j (ArtinSoluble.toAbsoluteGalois p g y.1) := by
   have fix (s) : s ∈ (D.B.fld D.K.K g).fixingSubgroup ↔ D.B.toZ.loc (ArtinSoluble.toAbsoluteGalois p g) s ∈ 𝔫.fld.fixingSubgroup := by

@@ -76,9 +76,6 @@ variable {K c}
 theorem toTor_surjective : Function.Surjective (toTor K c S) := Quot.mk_surjective
 theorem Tor.ofCl_surjective : Function.Surjective (Tor.ofCl K c S) :=
   .of_comp (g := toCl K S) toTor_surjective
-theorem Tor.map_surjective (h : S ⊆ S') : Function.Surjective (Tor.map K c h) :=
-  .of_comp (g := toTor K c S') toTor_surjective
-
 theorem toTor_eq_one {g : K} : toTor K c S g = 1 ↔ ∀ a : K → ℤ_[p], IsAnticyclotomicChar K c S a → a g = 0 :=
   (QuotientGroup.eq_one_iff g).trans mem_torKer
 

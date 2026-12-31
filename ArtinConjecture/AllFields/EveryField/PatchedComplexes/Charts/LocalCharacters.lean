@@ -136,12 +136,4 @@ theorem exists_chars (dp : S.IsDeep) {r : Tame S → Fin (n + 1) → R} (one : �
   exact ⟨ψ, ⟨fun v w g m i => (e i ⟨v, wild_mem w⟩ g m).trans (a i ⟨v, _⟩ w _), fun v g m q k i => by rw [fr, e i v.1 g m]; exact b i v.1 v.2 _ q k,
     by simpa only [fr] using rt⟩, sm, fr⟩
 
-theorem exists_eig : ∃ e : Eig (n + 1) S Λ, e.BelongsTo₂ P := by
-  have H (i) (v : S.primes) : ∃ χ : Dec v.1 →* Λ, Good χ ∧ (Wild v.1 → ∀ g, χ g = P.δ v i g) := (em (Wild v.1)).elim
-    (fun w => (wild_char (.id Λ) h w i).imp fun _ a => ⟨a.1, fun _ => a.2⟩) fun w => ⟨1, by simp [Good], w.elim⟩
-  choose χ gd a using H
-  choose ψ sm e using fun i => glue h.p_mem (gd i)
-  exact ⟨⟨⟨fun i => (ψ i).toHomUnits, fun v => P.η v, _⟩, fun v => (P.mat (frob v)).charpolyRev⟩, ⟨sm, fun _ => h.η_mem _⟩,
-    fun v w g m i => (e i ⟨v, wild_mem w⟩ g m).trans (a i ⟨v, _⟩ w _), fun _ => rfl, fun _ _ => rfl, fun _ _ => rfl⟩
-
 end ArtinAllFields.EF.Sh.ChartCharacters

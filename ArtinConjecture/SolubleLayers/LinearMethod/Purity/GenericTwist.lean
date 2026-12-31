@@ -138,13 +138,6 @@ theorem exists_of_ev {P : _ → Prop} (h : ∀ᶠ a in gen t, P a) : ∃ T ψ, I
   exact ⟨S, ψ, a, (k S ψ a b c d).2, c, twist_mul_of_toral b c, (k S ψ a b c d).1⟩
 end
 
-theorem meet [Finite ι] {U : ι → Set (Place p) → (𝔾 p → Cˣ) → Prop} (hχ : Z.Twist L S χ) (o : ∀ i, Z.IsOpenProp L (U i))
-    (ne : ∀ i, ∃ S' ψ, IsLevel L S' ∧ S ⊆ S' ∧ Toral L S' ∅ ψ ∧ U i S' (χ * ψ)) {S₁} (h₁ : IsLevel L S₁) :
-    ∃ S' ψ, IsLevel Z.K S' ∧ S ∪ S₁ ⊆ S' ∧ Toral L S' ∅ ψ ∧ Z.Twist L S' (χ * ψ) ∧ ∀ i, U i S' (χ * ψ) := by
-  obtain ⟨T, ψ, a, b, c, d, e, f⟩ := exists_of_ev hχ ((ev_sub hχ h₁).and (q := fun a => ∀ i, U i a.1 a.2)
-    (Filter.eventually_all.2 fun i => let ⟨_, _, a, b, c, d⟩ := ne i; (o i).ev hχ a b c d))
-  exact ⟨T, ψ, a, Set.union_subset b e, c, d, f⟩
-
 theorem IsOpenProp.mul {U S₁} (o : Z.IsOpenProp L U) (hν : Z.Twist L S₁ ν) : Z.IsOpenProp L fun S χ => S₁ ⊆ S ∧ U S (χ * ν) := by
   refine ⟨fun S χ t u => ?_, fun w φ f => ?_⟩
   · simpa only [u.1, true_and, mul_right_comm χ ν] using o.zariskiOpenCondition S _ (twist_mul₂ t (twist_mono_level hν t.level u.1)) u.2
@@ -208,17 +201,6 @@ theorem isOpenProp_ne {M} (a : N ≤ M) (le : M ≤ L) : Z.IsOpenProp L fun S χ
   isOpenProp' Z N L ν (a.trans le) (fun _ f => ∃ x, Inv M x ∧ f x ≠ 0) (fun _ _ _ _ c e ⟨x, h, n⟩ => ⟨x, h, e x (h.mono a) ▸ mul_ne_zero c n⟩)
     fun _ _ _ _ ⟨x, h, n⟩ => ⟨.X ⟨x, h.mono a⟩, by simpa, fun _ Φ _ n =>
       ⟨Φ.pt x, fun l m r => by simp only [PreBlocks.Deform.pt, h l m r, Φ.inv l (le m) r], by simpa using n⟩⟩
-
-theorem isOpenProp {S₁} (hν : Z.Twist N S₁ ν) (hL : Z.Ok L) (le : N ≤ L) (A : (𝔾 p → Cˣ) → (Z.B.Pt → C) → Prop)
-    (smul : ∀ χ f g (c : C), c ≠ 0 → (∀ x, Inv N x → g x = c * f x) → A χ f → A χ g)
-    (wit : ∀ χ f, IsChar L χ → Z.B.IsForm N (χ * ν) f → A χ f → ∃ (a : ℕ) (x : Fin a → Z.B.Pt) (P : MvPolynomial (Fin a) C),
-      (∀ i, Inv N (x i)) ∧ P.eval (fun i => f (x i)) ≠ 0 ∧
-      ∀ ψ (Φ : Z.B.Deform L ψ) g, P.eval (fun i => g (Φ.pt (x i))) ≠ 0 → A (χ * ψ) g) :
-    Z.IsOpenProp L fun S χ => S₁ ⊆ S ∧ A χ (Z.z N S (χ * ν)) := by
-  refine (isOpenProp' Z N L ν le A smul fun χ f a b c => ?_).and (.const (P := (S₁ ⊆ ·)) fun _ _ a b => b.trans a) |>.congr
-    fun S χ t => ⟨fun h => ⟨h.2, h.1.2⟩, fun h => ⟨⟨twist_mono_level hν (t.level.mono le) h.1, h.2⟩, h.1⟩⟩
-  obtain ⟨_, x, P, i, h⟩ := wit χ f a b c
-  exact ⟨P.rename fun a => ⟨x a, i a⟩, by simp only [MvPolynomial.eval_rename]; exact h⟩
 
 theorem isOpenProp_regular (hN : Z.Ok N) (hL : Z.Ok L) (gal : Galois N L) : Z.IsOpenProp L (Z.Regular N L) := by
   have := fin hN

@@ -129,56 +129,10 @@ theorem enlargeOn (o) (hQ : Q ⊆ Q') (hq : ∀ q ∈ Q', D.Simple y q) (hL : L 
     (C.W o).EnlargeOn L.sub Q Q' (y.asIdeal.comap (X.reduction D.Γ).π).primeCompl :=
   (h.atlas o).elim fun _ a => a.enlargeOn hQ hq hL
 
-theorem mem_lat_iff (t) (hle : L ≤ B) (hs : L.Splits Q) (hL : L.Safe) {m : ℕ} {w}
-    (hw : IsFn L.sub (Q.disjSum Q) w) : w ∈ (C.W (some t)).lat Q m ↔
-    ∃ x ∈ C.𝓛 t L Q, ∀ k, (X.reduction D.Γ).uO ⊥ ^ m ∣ algebraMap (Iwasawa X.Λ D.Γ) _ (L.toFin Q w k) - x k := by
-  obtain ⟨Z, a⟩ := h.atlas (some t)
-  refine (a.mem_lat_iff hle hs hL hw).trans ⟨fun ⟨x, x1, x2⟩ => ⟨_, x1.2.1, fun k => x2 _ _⟩, fun ⟨x, x1, x2⟩ =>
-    ⟨L.ofFin Q x, (C.safeModules t).push_ofFin_mem (.id _) hL hs x1, ?_⟩⟩
-  rw [← ofFin_toFin hw]
-  rintro (q | q) g <;> simp only [ofFin, Sum.elim_inl, Sum.elim_inr] <;> split_ifs
-  exacts [x2 _, by simp, x2 _, by simp]
-
 variable {S : Type} [CommRing S] [Algebra (Iwasawa X.Λ D.Γ) S] (φ : X.O y →+* S)
   (hφ : ∀ a, φ (algebraMap (Iwasawa X.Λ D.Γ) _ a) = algebraMap _ S a) {m : ℕ}
   (hu : algebraMap _ S (algebraMap X.Λ (Iwasawa X.Λ D.Γ) X.u) ^ m = 0)
 include hφ hu
-
-theorem mem_iff_graph (hl : L ∈ Cube.layers B Q (Cube.harmlessSet y)) (hL : L.Safe) {J}
-    {A : Matrix (L.Places Q) (L.Places Q) (X.O y)} (hA : C.𝓛 t L Q = graph J (A.map ((X.reduction D.Γ).spec bot_le)))
-    (v : D.Probe ⊕ D.Probe → D.GK → S) :
-    (C.W (some t)).Mem L.sub Q v ↔ IsFn L.sub (Q.disjSum Q) v ∧ L.toFin Q v ∈ graph J (A.map φ) := by
-  obtain ⟨Z, a⟩ := h.atlas (some t)
-  have e := a.sec_eq h.safeAt.simple hl hL φ hφ hu
-  set f := ((X.reduction D.Γ).spec (bot_le : ⊥ ≤ y)).toRingHom
-  let T : (D.Probe ⊕ D.Probe → D.GK → S) →ₗ[S] (L.Places Q ⊕ L.Places Q → S) :=
-    ⟨⟨L.toFin Q, fun _ _ => rfl⟩, fun _ _ => rfl⟩
-  refine ⟨fun hv => ⟨hv.isFn, ?_⟩, fun ⟨v1, v2⟩ => ?_⟩
-  · refine (Submodule.span_le (p := (graph J (A.map φ)).comap T)).2 ?_ (e.le hv)
-    rintro _ ⟨x, hx, rfl⟩
-    exact map_mem_graph φ ((map_mem_graph_iff (f := f) (v := L.toFin Q x) (Reduction.spec_injective _ _)).1
-      (hA.le hx.2.1))
-  · rw [← colSpan_frame, colSpan, Matrix.range_mulVecLin, ← frame_map] at v2
-    obtain ⟨w, w1, w2⟩ := (Submodule.span_le (p := ((C.W (some t)).sec S L.sub Q S).map T)).2 (by
-      rintro _ ⟨j, rfl⟩
-      refine ⟨_, e.ge (Submodule.subset_span ⟨L.ofFin Q ((frame J A).col j),
-        (C.safeModules t).push_ofFin_mem f hL hl.2.1 (hA.ge (map_mem_graph f ?_)), rfl⟩),
-        congrArg (φ ∘ ·) (toFin_ofFin _)⟩
-      simpa using frame_mulVec_mem J A (Pi.single j 1)) v2
-    rw [← ofFin_toFin v1, ← w2]
-    exact (congrArg _ (ofFin_toFin (Mem.isFn w1))).mpr w1
-
-theorem sec_none : (C.W none).sec S B.sub Q S =
-    (C.W (some false)).sec S B.sub Q S ⊔ (C.W (some true)).sec S B.sub Q S := by
-  have e := fun o => (h.atlas o).choose_spec.sec_eq h.safeAt.simple (Cube.self_mem_layers h.safeAt.splits)
-    h.safeAt.safe φ hφ hu
-  refine le_antisymm ((e none).le.trans (Submodule.span_le.2 ?_))
-    (sup_le (fun _ x => Mem.mono x (C.W_le _) le_rfl) fun _ x => Mem.mono x (C.W_le _) le_rfl)
-  rintro _ ⟨x, hx, rfl⟩
-  obtain ⟨a, ha, b, hb, rfl⟩ := Submodule.mem_sup.1 (h.atlas_none.2 hx)
-  rw [Family.push_add]
-  exact Submodule.add_mem_sup ((e (some false)).ge (Submodule.subset_span ⟨a, ha, rfl⟩))
-    ((e (some true)).ge (Submodule.subset_span ⟨b, hb, rfl⟩))
 
 end Charted
 end ArtinSoluble.R.Slice.LagrangianModules

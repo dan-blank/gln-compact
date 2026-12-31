@@ -25,40 +25,4 @@ theorem exists_minors (R κ ν : Type) [CommRing R] [Fintype κ] [DecidableEq κ
   obtain ⟨_, ⟨i, rfl⟩, h⟩ := Set.not_subset.1 fun h => (perm t h).elim fun σ e => ne (q.symm.injective (Subtype.ext (by rw [hs, ← hl]; simp [e])))
   rw [Matrix.det_eq_zero_of_row_eq_zero i fun j => by simp [show l t j ≠ v i from fun e => h ⟨j, e⟩], zero_smul]
 
-namespace Tower₄
-open Filter Topology
-open P.Phase hiding ppow mon norm_emb none ppow_pos coe_ppow
-open P.Honda (q_ne)
-theorem ind_index {p : ℕ} [hp : Fact p.Prime] {K : Type} [NormedField K] [NormedAlgebra ℚ_[p] K] [FiniteDimensional ℚ_[p] K] (U : Unif p K)
-    {j f} {G : Cover p K (Fin j)} {r b} (hG : G.IsInd f r b) : f ∣ U.f ∧ ∃ δ : ZMod f, ∀ τ, r τ = U.d τ + δ := by
-  classical
-  obtain ⟨f2, ⟨t, ht, hr, B, hB⟩, hq⟩ := hG
-  obtain ⟨σ⟩ := LF.nonempty_emb p K
-  have := LF.ultra p K
-  have f0 : 0 < f := by omega
-  have tf : t ^ p ^ f = t := by rw [← pow_sub_one_mul q_ne, ht.pow_eq_one, one_mul]
-  have inj {a b : ℕ} (h : t ^ p ^ a = t ^ p ^ b) : a ≡ b [MOD f] := by
-    have lt (a : ℕ) : p ^ (a % f) < p ^ f - 1 := by
-      have h1 : p ^ (a % f) * 2 ≤ p ^ f := (Nat.mul_le_mul_left _ hp.1.two_le).trans (Nat.pow_le_pow_right hp.1.pos (Nat.mod_lt a f0))
-      have h2 := (Nat.pow_le_pow_left hp.1.two_le 2).trans (Nat.pow_le_pow_right hp.1.pos f2)
-      omega
-    exact Nat.pow_right_injective hp.1.two_le (ht.pow_inj (lt a) (lt b) (by rwa [pow_mod tf, pow_mod tf]))
-  have tU : t ^ p ^ U.f = t := by
-    have t1 := LF.norm_le_of_pow_eq (Nat.one_lt_pow f0.ne' hp.1.one_lt) tf
-    obtain ⟨s, hs, -⟩ := LF.existsUnique_digit U t1
-    obtain ⟨n, a, b⟩ := ((LF.eventually_pow_eq f0 tf).and (LF.eventually_pow_eq (LF.f_pos U) hs.1)).exists
-    rw [LF.digit_unique (by simpa using pow_lt_one₀ (norm_nonneg _) (LF.norm_p_lt p K) n.factorial_ne_zero) t1 ⟨a, by simp⟩ ⟨b, hs.2⟩, hs.1]
-  obtain ⟨z, zf, hz⟩ : ∃ z : ℂ_[p], z ^ p ^ f = z ∧ ∀ τ : Emb p K, τ t = z ^ p ^ U.d τ := by
-    obtain ⟨ω, hω, e⟩ := exists_omega U tU
-    refine ⟨sharp ω, ?_, fun τ => by simp [← e τ 0, frobeniusIterate_natCast]⟩
-    rw [← map_pow, (frobeniusZPow p (U.d σ + U.f * 0)).injective (eq_of_mem_Fb_of_norm_sharp_sub_lt (frobenius_mem_Fb (pow_mem hω (p ^ f)) _) (frobenius_mem_Fb hω _) ?_)]
-    rw [map_pow, map_pow, e, ← map_pow, tf]; simp
-  choose m hm using fun τ => (@inj (U.d τ + r σ) (U.d σ + r τ) (σ.injective (by
-    have := congrArg (· ^ p ^ U.d σ) (hr σ τ)
-    simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, map_pow, hz] at this ⊢
-    linear_combination -this))).dvd
-  refine ⟨Nat.modEq_zero_iff_dvd.1 (inj (by simpa using tU)), r σ - U.d σ, fun τ => ?_⟩
-  have := congrArg (Int.cast : ℤ → ZMod f) (hm τ)
-  push_cast [ZMod.natCast_self] at this; linear_combination this
-end Tower₄
 end ArtinSoluble.C.Rec

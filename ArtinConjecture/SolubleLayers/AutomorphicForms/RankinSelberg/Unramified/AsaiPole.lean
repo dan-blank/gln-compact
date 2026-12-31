@@ -47,9 +47,4 @@ theorem per_of_asai (E : Emb K L) {S : Finset (Pl K)} {π : Cusp L (Fin (n + 1))
     (fun s _ => df.analyticAt s) (an.mul (Finset.analyticOnNhd_fun_prod (T \ S) fun v _ s _ => (dP v).analyticAt s)) (convex_halfSpace_re_ge 1).isPreconnected
     (by simp) (eventually_of_mem ((isOpen_lt continuous_const Complex.continuous_re).mem_nhds (lt_add_one (max x 2))) eq) (by simp)
 
-theorem per_of_pole {E : Emb K L} {S} {π : Cusp L (Fin (n + 1))} {r W} (d : Per.Data E S π r W) (ne : r ≠ 0) (_ : ∀ v : Pl K, Spl L v ∨ Ine L v)
-    (cen : AutomorphicRepresentationsGL.Cen π.1 0) : CyclicBaseChange.A.Per E π :=
-  have ⟨_, _, h, an, e, p⟩ := d.asai
-  per_of_asai E (fun w m => (h w m).2) an (e.trans_ne ne) p cen
-
 end ArtinSoluble.X.A12.Unr

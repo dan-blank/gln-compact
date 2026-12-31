@@ -70,8 +70,6 @@ def CohenNN : Prop := ∀ (p : ℕ) [Fact p.Prime] (E : Cf p) (D : CompleteNoeth
 
 def FormLiftImplication : Prop := ProjFacts → PropB4_2form
 def SeedLiftImplication : Prop := ProjFacts → PropB4_2seed
-def N_b43 : Prop := ProjFacts → B4_3
-def AutomorphyIntermediateImplication : Prop := LemmaB5_1 → LemmaB5_1T
 def N_b54 : Prop := KisinCrystallineLiftingRings → PropB5_4
 def N_b55 : Prop := PtRing → PtIrr → CohenNN → LemmaB5_5
 def N_b62 : Prop := ProjFacts → LemmaB6_2

@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.LocalKernels.TestDataLocalBounds
+import ArtinConjecture.GaloisFields.Statements.LocalKernels.LocalAveraging
 set_option autoImplicit false
 open NumberField MeasureTheory Topology
 open scoped Classical

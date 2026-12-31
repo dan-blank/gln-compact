@@ -46,7 +46,6 @@ theorem Tame.drop (h : l ∈ Tame K (T ∪ q.w.prime K)) (hq : IsStd K q) (h0 : 
 theorem lev_insert : lev K T (insert q J) = lev K (T ∪ q.w.prime K) J := by
   rw [lev, Finset.set_biUnion_insert, lev, Set.union_assoc]
 theorem lev_add : lev K (T ∪ Z) J = lev K T J ∪ Z := Set.union_right_comm ..
-theorem lev_lev : lev K (lev K T J) P = lev K T (J ∪ P) := by simp only [lev, Finset.set_biUnion_union, Set.union_assoc]
 theorem subset_lev : T ⊆ lev K T J := Set.subset_union_left
 theorem add_subset_lev (h : q ∈ J) : T ∪ q.w.prime K ⊆ lev K T J :=
   Set.union_subset_union_right _ fun _ k => Set.mem_biUnion h k
@@ -102,17 +101,6 @@ theorem IsDual.prod_mem (h : IsDual K T P x) (k : J ⊆ P) : ∏ w ∈ J, up (x 
 section prodPrimes
 variable {M : Type} [CommMonoid M] {f : Place p → M}
 @[simp] theorem prodPrimes_empty : prodPrimes K f ∅ = 1 := by simp [prodPrimes]
-theorem prodPrimes_union (h : IsPrimeSet K Z) (h' : IsPrimeSet K Z') (hd : Disjoint Z Z') :
-    prodPrimes K f (Z ∪ Z') = prodPrimes K f Z * prodPrimes K f Z' :=
-  finprod_mem_union (hd.preimage Quotient.out) (System.finite_out h) (System.finite_out h')
-theorem prodPrimes_prime {w : Place p} (h : ∀ g ∈ K, f (g • w) = f w) : prodPrimes K f (w.prime K) = f w := by
-  simp only [prodPrimes, System.mem_prime_iff, Quotient.out_eq, finprod_cond_eq_left]
-  obtain ⟨g, hg, e⟩ := (System.mem_prime_iff (K := K.toSubgroup) (w := w)).2 (Quotient.out_eq _)
-  rw [← e, h g hg]
-theorem prodPrimes_eq (h : IsPrimeSet K Z) :
-    ∃ s : Finset (Place p), (∀ w ∈ s, w ∈ Z) ∧ ∀ (M : Type) [CommMonoid M] (f : Place p → M), prodPrimes K f Z = ∏ w ∈ s, f w :=
-  ⟨(System.finite_out h).toFinset.map ⟨_, Quotient.out_injective⟩, by simp, fun _ _ f => by
-    rw [Finset.prod_map]; exact finprod_mem_eq_finite_toFinset_prod _ (System.finite_out h)⟩
 end prodPrimes
 
 namespace Sys.NormRel
@@ -170,14 +158,6 @@ theorem congr (hP : New K T P) (h0 : ∀ q ∈ P, (θ.H q.w).eval 1 = 0) (hF : F
     exact (h.lev P).zero (hP.std q m) (hP.head hq subset_rfl) (h0 q m)
       (mul_mem (Flat.mono (mul_mem hF (hu q m)) subset_rfl subset_lev) (hx.prod_mem s)) m
 
-theorem shift (hP : New K T P) (h0 : ∀ q ∈ P, (θ.H q.w).eval 1 = 0) (hF : F ∈ Fn (Flat K T P)) (hx : IsDual K T P x)
-    (a : K.toSubgroup) :
-    θ.m (D.lev K T P) (F * fun g => (∏ q ∈ P, up (x q)) (a * g)) = θ.m (D.lev K T P) (F * ∏ q ∈ P, up (x q)) := by
-  rw [← h.congr hP h0 hF hx (u := fun q => algebraMap _ _ (zq (x q a))) fun _ _ => Subalgebra.algebraMap_mem ..]
-  congr 2; ext g
-  simp only [Finset.prod_apply]
-  exact Finset.prod_congr rfl fun q hq => by simp [(hx.tame q hq).1.1, add_comm]
-
 theorem kuriharaNumber_eq_moment (hP : New K T P) (h0 : ∀ q ∈ P, (θ.H q.w).eval 1 = 0) (hx : IsDual K T P x) :
     θ.raw T P = θ.m (D.lev K T P) (∏ q ∈ P, up (x q)) := by
   have hy := Classical.epsilon_spec ⟨x, hx⟩
@@ -185,27 +165,6 @@ theorem kuriharaNumber_eq_moment (hP : New K T P) (h0 : ∀ q ∈ P, (θ.H q.w).
     have k := sub_mem (hy.flat hq) (hx.flat hq)
     Fn.mem ⟨Tame.drop k.1 (hP.std q hq) (by simp [hx.τ q hq, hy.τ q hq]), k.2⟩
   simpa [raw, dualFn] using this
-
-theorem kuriharaNumber_eq_eulerFactor_mul (hU : IsLevel K U) (s : T ⊆ U) (hP : New K U P) (h0 : ∀ q ∈ P, (θ.H q.w).eval 1 = 0)
-    (hx : IsDual K T P x) : θ.raw U P = θ.eul (U \ T) * θ.raw T P := by
-  nth_rw 1 [← Set.union_diff_cancel s]
-  refine System.prime_induction (hU.toIsPrimeSet.diff h.level.stable)
-    (P := fun Y => θ.raw (T ∪ Y) P = θ.eul Y * θ.raw T P) (by simp [eul]) fun Y sY hY w hw hwY ih => ?_
-  have h1 := h.mono (h.level.union hY) Set.subset_union_left
-  have x1 := hx.mono subset_rfl (Set.subset_union_left (t := Y))
-  have s1 : T ∪ Y ⊆ U := Set.union_subset s (sY.trans Set.diff_subset)
-  have P1 := hP.mono subset_rfl s1
-  obtain ⟨φ, hφ⟩ := w.exists_isFrob K
-  have nw : w ∉ D.lev K (T ∪ Y) P := not_or.2 ⟨not_or.2 ⟨hw.2, hwY⟩, fun m => by
-    obtain ⟨a, ha, g, hg, rfl⟩ := Set.mem_iUnion₂.1 m
-    exact hP.not_mem a ha ((hU.stable.smul_mem_iff hg).1 hw.1)⟩
-  rw [← Set.union_assoc, (h1.add w).kuriharaNumber_eq_moment (hP.mono subset_rfl (Set.union_subset s1 (System.prime_subset hU.stable hw.1)))
-    h0 (x1.mono subset_rfl Set.subset_union_left), lev_add,
-    (h1.lev P).affine nw (φ := ⟨φ, hφ.1⟩) hφ (Flat.tame (x1.prod_mem subset_rfl)) (θ.raw (T ∪ Y) P) 0 fun n => ?_, ih,
-    eul, eul, prodPrimes_union hY (w.isPrimeSet_prime _) (System.disjoint_prime hY.stable hwY),
-    prodPrimes_prime fun g hg => by rw [h.H_smul w hw.2 g hg]]
-  · ring
-  · simpa only [one_mul, mul_zero, add_zero, h1.kuriharaNumber_eq_moment P1 h0 x1] using h1.shift P1 h0 (one_mem _) x1 _
 
 theorem moment (hP : New K T P) (h0 : ∀ q ∈ P, (θ.H q.w).eval 1 = 0) (hF : F ∈ Fn (Flat K T P)) (hx : IsDual K T P x)
     (hc : HasChart K T P) (hl : l ∈ Tame K (D.lev K T P)) {a b : Marked p → ℤ_[p]}

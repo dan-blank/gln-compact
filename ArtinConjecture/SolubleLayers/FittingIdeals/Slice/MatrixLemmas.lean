@@ -71,9 +71,6 @@ theorem eval₂_reflect_of_mul {R : Type} [CommRing R] (j : Λ →+* R) {x y : R
   letI : Invertible x := ⟨y, h, by rwa [mul_comm]⟩
   eval₂_reflect_mul_pow j x k H hd
 
-theorem reflect_charpolyRev [Nontrivial Λ] (M : Matrix ν ν Λ) : M.charpolyRev.reflect (Fintype.card ν) = M.charpoly := by
-  rw [← reverse_charpoly, reverse, charpoly_natDegree_eq_dim, reflect_reflect]
-
 theorem charpolyRev_lead [Nontrivial Λ] {M : Matrix ν ν Λ} (h : IsUnit M) :
     IsUnit M.charpolyRev.leadingCoeff ∧ M.charpolyRev.natDegree = Fintype.card ν := by
   have h0 : IsUnit (M.charpoly.coeff 0) :=
@@ -81,15 +78,5 @@ theorem charpolyRev_lead [Nontrivial Λ] {M : Matrix ν ν Λ} (h : IsUnit M) :
   have t : M.charpoly.natTrailingDegree = 0 := natTrailingDegree_eq_zero.mpr (.inr h0.ne_zero)
   rw [← reverse_charpoly, reverse_leadingCoeff, trailingCoeff, reverse_natDegree, t]
   exact ⟨h0, by simp⟩
-
-theorem charpoly_eq_of_inverse [IsDomain Λ] {M N N' : Matrix ν ν Λ} (hN : N' * N = 1) {c : Λ}
-    (h : M.charpoly = C c * N.charpolyRev) : N'.charpoly = M.charpoly := by
-  obtain ⟨c', h'⟩ : ∃ c', N'.charpoly = C c' * N.charpolyRev :=
-    ⟨(-1) ^ Fintype.card ν * Ring.inverse N.det, by
-      rw [← inv_eq_left_inv hN, charpoly_inv _ (IsUnit.of_mul_eq_one_right _ hN)]; simp⟩
-  have a := congrArg leadingCoeff h
-  have a' := congrArg leadingCoeff h'
-  rw [(charpoly_monic _).leadingCoeff, leadingCoeff_mul, leadingCoeff_C] at a a'
-  rw [h, h', show c = c' by linear_combination c * a' - c' * a]
 
 end ArtinSoluble.R.Nine

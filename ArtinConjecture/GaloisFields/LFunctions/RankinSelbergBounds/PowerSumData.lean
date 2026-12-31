@@ -39,6 +39,5 @@ def UniformLocalLanglandsBridgeAssembly : Prop := I0 → I1 → I2 → I3 → I5
 def I0N : Prop := ArtinGalois.AutomorphicAnalyticInputs.Tree → I0
 def I1N : Prop := ArtinGalois.AutomorphicAnalyticInputs.Tree → I1
 def I2N : Prop := ArtinGalois.AutomorphicAnalyticInputs.Tree → ArtinGalois.BaseChangeIntermediate.NearPar → I2
-def I3N : Prop := ArtinGalois.AutomorphicAnalyticInputs.Tree → ArtinGalois.AutomorphicAnalyticInputs.MuellerSpehBound → I3
 def I6N : Prop := ArtinGalois.AutomorphicAnalyticInputs.Tree → ArtinGalois.AutomorphicAnalyticInputs.ConductorInfCharCompat → I6
 end ArtinGalois.EulerProductComparison

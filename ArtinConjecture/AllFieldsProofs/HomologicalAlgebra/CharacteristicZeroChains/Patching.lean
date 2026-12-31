@@ -31,9 +31,6 @@ def coeffEnd {A₀ A₁ : Type} [CommRing A₀] [CommRing A₁] {φ : A₀ →+*
 def patchEndRingHom (Y : ∀ i : Sh.StageIndex₂, ArtinAllFields.OperatorCalculus.Cx (R i.1)) : (∀ i, End (Y i)) →+* End ((Sh.patchingFunctor x).obj Y) :=
   (coeffEnd (ArtinAllFields.OperatorCalculus.tens x) (ArtinAllFields.OperatorCalculus.pi Y)).comp (ArtinAllFields.OperatorCalculus.piEnd Y)
 
-theorem patchEndRingHom_apply (Y : ∀ i : Sh.StageIndex₂, ArtinAllFields.OperatorCalculus.Cx (R i.1)) (u : ∀ i, End (Y i)) :
-    patchEndRingHom x Y u = (Sh.patchingFunctor x).map (u : Y ⟶ Y) := rfl
-
 theorem patchEndRingHom_smul_one (Y : ∀ i : Sh.StageIndex₂, ArtinAllFields.OperatorCalculus.Cx (R i.1)) (c : Sh.StageRingProduct R) :
     patchEndRingHom x Y (fun i => c i • (1 : End (Y i))) = x c • (1 : End ((Sh.patchingFunctor x).obj Y)) := by
   have hpi : ArtinAllFields.OperatorCalculus.piMap (fun i => c i • (1 : End (Y i))) = c • 𝟙 (ArtinAllFields.OperatorCalculus.pi Y) := by

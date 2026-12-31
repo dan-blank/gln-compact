@@ -27,9 +27,6 @@ theorem val_map {G ι A A' : Type} [CommRing A] [CommRing A'] (f : A →+* A') (
   rw [Finsupp.sum_mapRange_index (fun _ => zero_mul _), map_finsuppSum]
   simp only [map_mul]
 
-theorem val_eq_sum {G ι A : Type} [CommRing A] (c : Form G ι A) (z : G → ι → A) :
-    c.val z = ∑ x ∈ c.support, c x * z x.1 x.2 := rfl
-
 theorem tw_ev {χ : F.G →* Rˣ} {ι : 𝕆 R →+* C} (pt : IsPoint ι) {V : MatRep u.K.fixingSubgroup Unit C}
     (hV : ∀ g, V g () () = restrictToBase ι (χ (B.loc F.K u.emb g))) (χ' : Chars 𝒯.G C) (g : u.K.fixingSubgroup) :
     ev pt χ' (atU (RingHom.id _) ((locTw 𝒯.π (cpt (MatRep.ofChar χ) u)) g () ())) = (χ' (𝒯.π g) : C) * V g () () := by

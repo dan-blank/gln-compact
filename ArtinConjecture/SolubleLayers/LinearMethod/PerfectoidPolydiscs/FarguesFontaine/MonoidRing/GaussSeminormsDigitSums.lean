@@ -79,8 +79,6 @@ def sem : RingSeminorm (R K T) where
   neg' x := le_antisymm (by simpa [wt] using mon_le U ρ t (-1) 1 x) (by simpa [wt] using mon_le U ρ t (-1) 1 (-x))
   mul_le' _ _ := nu_mul_le
 
-theorem nu_near (x y) : |ν t x - ν t y| ≤ ν t (x - y) := abs_sub_map_le_sub (sem U ρ t) x y
-
 variable [CharP T p]
 theorem one_le : 1 ≤ ν t 1 := le_nu fun b hb => not_lt.1 fun lt => by
   let f := (O T).subtype

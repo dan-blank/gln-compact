@@ -19,15 +19,6 @@ structure Thick (P : K.toSubgroup → Prop) : Prop where
   residual : ∀ᶠ x in residual (Thick.Deep K), P x.1
 
 namespace Thick
-theorem top : Thick K fun _ => True := ⟨by simp, ⟨∅, isPrimeSet_empty _, by simp⟩, by simp⟩
-
-theorem and (h : Thick K P) (h' : Thick K P') : Thick K fun x => P x ∧ P' x := by
-  obtain ⟨S, hS, a⟩ := h.level
-  obtain ⟨T, hT, b⟩ := h'.level
-  exact ⟨fun k x e => ⟨h.conj k x e.1, h'.conj k x e.2⟩, ⟨_, hS.union hT, fun x r hr e =>
-    ⟨a x r (ramKer_mono le_rfl Set.subset_union_left hr) e.1, b x r (ramKer_mono le_rfl Set.subset_union_right hr) e.2⟩⟩,
-    h.residual.and h'.residual⟩
-
 theorem θ (h : Thick K P) (c : IsConj K g) : Thick K fun x => P (c.θ x) := by
   obtain ⟨S, hS, a⟩ := h.level
   have hT := (isPrimeSet_primesOf ⊤ hS.finite).mono (L := K.toSubgroup) le_top
@@ -74,11 +65,6 @@ theorem hom {G : Type} [CommGroup G] [TopologicalSpace G] [T1Space G] [IsMulTors
     refine injective_pow_iff_not_isOfFinOrder.2 (not_isOfFinOrder_of_isMulTorsionFree h) ?_
     simpa using (not_not.1 hn).trans (not_not.1 hm).symm
 
-theorem ne_zero (hl : l ∈ Homs K S) (hS : IsPrimeSet K S) {σ : K.toSubgroup} (hσ : eps p σ = 1) (h : l σ ≠ 0) :
-    Thick K fun x => l x ≠ 0 :=
-  have : T1Space (Multiplicative ℤ_[p]) := inferInstanceAs (T1Space ℤ_[p])
-  hom (.mk' (fun x => Multiplicative.ofAdd (l x)) hl.1) hl.2.1 hS (fun x ⟨w, hw, hx⟩ => hl.2.2 w hw x hx) hσ h
-
 theorem det {A R κ ν : Type} [CommRing A] [IsNoetherianRing A] [CommRing R] [Algebra A R] [CommRing κ] [IsDomain κ] [Fintype ν]
     [DecidableEq ν] {U : MatRep K.toSubgroup ν R} (hU : U.IsRep A S) (hS : IsPrimeSet K S) (f : R →+* κ) {σ : K.toSubgroup}
     (hσ : eps p σ = 1) {ζ : κˣ} (h : (U σ).map f = ζ.1 • 1) (hζ : ¬ IsOfFinOrder ζ) :
@@ -101,16 +87,5 @@ theorem det {A R κ ν : Type} [CommRing A] [IsNoetherianRing A] [CommRing R] [A
     generalize U.map f x ^ m = M
     congr 2; ext i j; simp [pow_mul]; ring
 
-omit [Fact p.Prime] in
-theorem det_twist {κ ν : Type} [CommRing κ] [Fintype ν] [DecidableEq ν] {M : Matrix ν ν κ} (h : ∀ m : ℕ, m ≠ 0 → (1 - M ^ m).det ≠ 0)
-    {s : κ} (hs : IsOfFinOrder s) {n : ℕ} (hn : n ≠ 0) : (1 - s • M ^ n).det ≠ 0 := fun e => by
-  obtain ⟨m, hm, hs⟩ := hs.exists_pow_eq_one
-  refine h (n * m) (by positivity) ?_
-  have := congrArg Matrix.det (mul_neg_geom_sum (s • M ^ n) m)
-  rwa [Matrix.det_mul, e, zero_mul, smul_pow, hs, one_smul, ← pow_mul, eq_comm] at this
-
-theorem rich_of_thick (h : Thick K P) : Aux.Rich K {x | ∃ hx : x ∈ K, P ⟨x, hx⟩} :=
-  .of_dense fun x hx => map_mem_closure (f := fun x : Deep K => x.1.1) (by fun_prop)
-    (dense_of_mem_residual h.residual ⟨⟨x, hx.1⟩, hx.2⟩) fun y hy => ⟨⟨y.1.2, hy⟩, y.1.2, y.2⟩
 end Thick
 end ArtinSoluble.D

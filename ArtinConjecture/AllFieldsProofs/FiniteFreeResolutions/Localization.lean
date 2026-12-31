@@ -50,8 +50,4 @@ theorem HasFiniteFreeResolution₂.of_isLocalizedModule : ∀ (n : ℕ) {M M' : 
     rw [hker]
     exact hIH
 
-theorem HasFiniteFreeResolution₂.localization {A : Type} [CommRing A] (S : Submonoid A) {M : Type} [AddCommGroup M] [Module A M]
-    {n : ℕ} (h : HasFiniteFreeResolution₂ A M n) : HasFiniteFreeResolution₂ (Localization S) (LocalizedModule S M) n :=
-  HasFiniteFreeResolution₂.of_isLocalizedModule S (Localization S) n (LocalizedModule.mkLinearMap S M) h
-
 end ArtinAllFieldsProofs.HomStack

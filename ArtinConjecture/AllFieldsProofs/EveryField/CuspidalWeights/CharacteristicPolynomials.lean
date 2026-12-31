@@ -48,11 +48,6 @@ theorem R_zero (rep : IsRep S P) (of : e.BelongsTo₂ P) (X : Rb φ 𝔷 e →+*
   rw [charpolyLift_natDegree] at this
   rw [this, map_one]
 
-theorem R_big (rep : IsRep S P) (of : e.BelongsTo₂ P) (X : Rb φ 𝔷 e →+* O) (g : F.G) {j : ℕ} (hj : n + 1 < j) :
-    R rep of X g j = 0 := by
-  rw [R_eq_charpoly, Polynomial.revAt_eq_self_of_lt hj,
-    Polynomial.coeff_eq_zero_of_natDegree_lt (by rw [charpolyLift_natDegree]; exact hj), map_zero]
-
 theorem R_hecke (rep : IsRep S P) (of : e.BelongsTo₂ P) (X : Rb φ 𝔷 e →+* O) {v : F.Prime} (hv : v ∉ S.primes) {g : F.G}
     (h : (P.mat g).charpolyRev = (P.mat (frob v)).charpolyRev) (j : ℕ) :
     ∃ hm : (e.hecke v).coeff j ∈ Rb φ 𝔷 e, R rep of X g j = X ⟨_, hm⟩ :=
@@ -70,10 +65,6 @@ theorem newton_R (rep : IsRep S P) (of : e.BelongsTo₂ P) (X : Rb φ 𝔷 e →
     exact EisensteinLadder.newton_charpolyRev (P.mat g) k)
   show EisensteinLadder.newton (n + 1) (fun i => X (a i)) k = X ⟨_, trace_mem rep of (g ^ k)⟩
   rw [← EisensteinLadder.map_newton, h]
-
-theorem R_eq_of_tr [CharZero O] (rep : IsRep S P) (of : e.BelongsTo₂ P) (X : Rb φ 𝔷 e →+* O) {g g' : F.G}
-    (h : ∀ k, tr rep of X (g ^ k) = tr rep of X (g' ^ k)) : R rep of X g = R rep of X g' :=
-  EisensteinLadder.eq_of_newton (N := n + 1) (by rw [R_zero, R_zero]) fun k => by rw [newton_R, newton_R]; exact h k
 
 theorem R_conj (rep : IsRep S P) (of : e.BelongsTo₂ P) (X : Rb φ 𝔷 e →+* O) (x g : F.G) :
     R rep of X (x * g * x⁻¹) = R rep of X g := by
@@ -105,42 +96,11 @@ theorem fixed (D : Num F) : ArtinSoluble.IsFixedField F.K.toSubgroup := fun g hg
   rw [hg]
   exact one_mem _
 
-theorem mem_stab_of_toGQ_eq_one (D : Num F) (rep : IsRep S P) (dp : S.IsDeep) (of : e.BelongsTo₂ P)
-    (η : ∀ v i, e.η v i ∈ φ '' (𝔷 : Set A)) (X : Rb φ 𝔷 e →+* O)
-    (hX : ∀ m, ∃ k, ∀ a : Rb φ 𝔷 e, (a : Λ) ∈ Ext.near (zSet φ 𝔷 e) (maximalIdeal Λ) k → X a ∈ maximalIdeal O ^ m)
-    (m : ℕ) (h : F.G) (hh : ArtinSoluble.toAbsoluteGalois p h = 1) : h ∈ stab rep of X m := by
-  let L : ArtinSoluble.LimitField p :=
-    ⟨(stab rep of X m).map F.G.subtype, F.K.isOpen.isOpenMap_subtype_val _ (stab_open rep of X hX m)⟩
-  have hun : ArtinSoluble.UnramOutside F.K.toSubgroup L.toSubgroup (ArtinSoluble.pPlaces p) :=
-    fun w hw g hg => ⟨⟨g, hg.2⟩, stab_unram rep dp of η X hX m hw hg.1, rfl⟩
-  obtain ⟨y, hy, e'⟩ :=
-    ArtinSoluble.isFixedField_of_unramOutside (fixed D) (ArtinAllFieldsProofs.UnramifiedFrobeniusCharpoly.B.isPrimeSet_pPlaces F.K) (fun w _ => ⟨p, by assumption⟩) hun h hh
-  rwa [Subtype.ext e'] at hy
-
-theorem R_eq_of_toGQ_eq [CharZero O] (D : Num F) (rep : IsRep S P) (dp : S.IsDeep) (of : e.BelongsTo₂ P)
-    (η : ∀ v i, e.η v i ∈ φ '' (𝔷 : Set A)) (X : Rb φ 𝔷 e →+* O)
-    (hX : ∀ m, ∃ k, ∀ a : Rb φ 𝔷 e, (a : Λ) ∈ Ext.near (zSet φ 𝔷 e) (maximalIdeal Λ) k → X a ∈ maximalIdeal O ^ m)
-    {g g' : F.G} (h : ArtinSoluble.toAbsoluteGalois p g = ArtinSoluble.toAbsoluteGalois p g') : R rep of X g = R rep of X g' := by
-  refine R_eq_of_tr rep of X fun k => (sub_eq_zero.1 ?_).symm
-  have h1 : ArtinSoluble.toAbsoluteGalois p ((g⁻¹ * g' : F.G) : ArtinSoluble.𝔾 p) = 1 := by
-    show ArtinSoluble.toAbsoluteGalois p ((g : ArtinSoluble.𝔾 p)⁻¹ * g') = 1
-    rw [map_mul, map_inv, h, inv_mul_cancel]
-  have h0 : tr rep of X (g' ^ k) - tr rep of X (g ^ k) ∈ ⨅ m : ℕ, maximalIdeal O ^ m :=
-    Submodule.mem_iInf _ |>.2 fun m => by
-      have := tr_pow_stab rep of X g (mem_stab_of_toGQ_eq_one D rep dp of η X hX m _ h1) k
-      rwa [mul_inv_cancel_left] at this
-  rwa [Ideal.iInf_pow_eq_bot_of_isLocalRing _ (maximalIdeal.isMaximal O).ne_top, Ideal.mem_bot] at h0
-
 theorem ofAbsGaloisRat_mem_iff (D : Num F) (g : ArtinSoluble.GQ) : ArtinSoluble.ofAbsGaloisRat p g ∈ F.G ↔ g ∈ D.fld.fixingSubgroup := by
   show ArtinSoluble.ofAbsGaloisRat p g ∈ (F.K : Subgroup (ArtinSoluble.𝔾 p)) ↔ _
   rw [D.eq]
   show ArtinSoluble.toAbsoluteGalois p (ArtinSoluble.ofAbsGaloisRat p g) ∈ D.fld.fixingSubgroup ↔ _
   rw [ArtinSoluble.toAbsGaloisRat_ofAbsGaloisRat]
-
-theorem toAbsGaloisRat_mem_fixingSubgroup (D : Num F) (x : F.G) : ArtinSoluble.toAbsoluteGalois p x ∈ D.fld.fixingSubgroup := by
-  have h : (x : ArtinSoluble.𝔾 p) ∈ (F.K : Subgroup (ArtinSoluble.𝔾 p)) := x.2
-  rw [D.eq] at h
-  exact h
 
 section point
 variable (rep : IsRep S P) (of : e.BelongsTo₂ P) (X : Rb φ 𝔷 e →+* O) (j : O →+* PadicAlgCl p)
@@ -229,10 +189,6 @@ variable (D : Num F) (dp : S.IsDeep) (η : ∀ v i, e.η v i ∈ φ '' (𝔷 : S
   (hX : ∀ m, ∃ k, ∀ a : Rb φ 𝔷 e, (a : Λ) ∈ Ext.near (zSet φ 𝔷 e) (maximalIdeal Λ) k → X a ∈ maximalIdeal O ^ m)
 
 include D dp η hX
-
-theorem r_toGQ_eq_map_R [CharZero O] (x : F.G) (i : ℕ) : r rep of X j (ArtinSoluble.toAbsoluteGalois p x) i = j (R rep of X x i) := by
-  have h : ArtinSoluble.ofAbsGaloisRat p (ArtinSoluble.toAbsoluteGalois p x) ∈ F.G := (ofAbsGaloisRat_mem_iff D _).2 (toAbsGaloisRat_mem_fixingSubgroup D x)
-  rw [r, dif_pos h, R_eq_of_toGQ_eq D rep dp of η X hX (g := ⟨_, h⟩) (g' := x) (ArtinSoluble.toAbsGaloisRat_ofAbsGaloisRat _)]
 
 theorem continuousOn_powerSum (hj : ∀ ε > 0, ∃ m : ℕ, ∀ x ∈ maximalIdeal O ^ m, ‖j x‖ < ε) (k : ℕ) :
     ContinuousOn (pw rep of X j k) (D.fld.fixingSubgroup : Set ArtinSoluble.GQ) := by

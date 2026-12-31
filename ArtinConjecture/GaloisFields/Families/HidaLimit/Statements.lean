@@ -52,5 +52,4 @@ def HidaLimitOverExtendedWeights : Prop := ∀ [CanP], Hyps → AllF fun _ D c �
   ∀ Zn : ∀ n, Over b (AbstractLevelHeckeAlgebra D c n), C1 (𝔊 := 𝔊) Zn → C2 𝓕 Z Zn → Sep 𝓕 Z Zn → HidaLimitSecondClause 𝓕 Z Zn
 
 def N_join : Prop := SeparatedHidaFamiliesExist → PDense → HidaLimitOverExtendedWeights → N_F11_1
-def HidaFamiliesOfLimitEigensystem : Prop := SimplePointLimitEigensystem → SeparatedHidaFamiliesExist
 end ArtinGalois.Fam.F11_one

@@ -76,13 +76,6 @@ theorem trivialSolution_mul_mem (S : D.K.Lev) (X : Finset D.K.Prime) (g h : D.K.
   linear_combination e
 
 omit [IsScal p O] in
-theorem trivialSolution_inertia_mem (S : D.K.Lev) (X : Finset D.K.Prime) {g : D.K.G} (hg : g ∈ inertiaOff D.K.G S.set) :
-    xr (O := O) g ∈ twists O D S X := mem_twists fun B _ _ _ f _ hs _ _ _ _ => by
-  have e := congrArg (fun x : El 0 B => x.y 0 0) (hs.unr g hg)
-  simp only [of_x_y, El.one_y, Matrix.one_apply_eq] at e
-  linear_combination e
-
-omit [IsScal p O] in
 theorem trivialSolution_decomposition_mem (S : D.K.Lev) (X : Finset D.K.Prime) {v : D.K.Prime} (hv : v ∈ X) {g : D.K.G} (hg : g ∈ Dec v) :
     xr (O := O) g ∈ twists O D S X := mem_twists fun B _ _ _ f _ _ _ _ _ hx => by
   have e := congrArg (fun x : El 0 B => x.y 0 0) (hx v hv g hg)

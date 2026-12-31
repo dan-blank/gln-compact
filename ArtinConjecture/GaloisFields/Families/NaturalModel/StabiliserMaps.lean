@@ -75,10 +75,6 @@ def eta (i : Fin r) (P : Rep.{0} ℤ (GL (Fin D.N) D.K)) :
     (congrArg _ (show psiOf ρ g i (c • h) x = c • psiOf ρ g i h x from rfl)).trans
       (map_smul (ArtinGaloisProofs.ShapiroCochainLevel.iotaLin ρ g hcov hdis i) _ _)
 
-theorem eta_apply (i : Fin r) {P : Rep.{0} ℤ (GL (Fin D.N) D.K)} (h : rs g i P ⟶ intRep₂ (stabRep D U ρ (g i))) (x : P.V)
-    (z : FiniteAdelicGL₁₁ D) : ((eta ρ g hcov hdis i P h).hom x : Fu D U ρ).1 z =
-      ArtinGaloisProofs.ShapiroCochainLevel.iotaFun ρ g hcov i (psiOf ρ g i h x) z := rfl
-
 theorem ev_eta (i j : Fin r) {P : Rep.{0} ℤ (GL (Fin D.N) D.K)} (h : rs g i P ⟶ intRep₂ (stabRep D U ρ (g i))) :
     (i ≠ j → stabiliserEvaluationMap ρ g j P (eta ρ g hcov hdis i P h) = 0) ∧ stabiliserEvaluationMap ρ g i P (eta ρ g hcov hdis i P h) = h := by
   have e : ∀ a, ((g a : FiniteAdelicGL₁₁ D)) = iK D 1 * g a * ((1 : U) : FiniteAdelicGL₁₁ D) := fun a => by simp

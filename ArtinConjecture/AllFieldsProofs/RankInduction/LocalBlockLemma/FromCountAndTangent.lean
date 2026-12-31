@@ -23,10 +23,6 @@ def TanAtI (L : ∀ v : WildPrime F, LocBasis v.1) (𝔠 : Cond F) (Z : WildPrim
       (Submodule.span (FractionRing (𝕃 O F n ⧸ 𝔭)) (ArtinAllFieldsProofs.ErasingExistenceDerivation.tanVecs ((Ideal.Quotient.factor hcl).comp π) (RingHom.ker π)))
       + ArtinAllFieldsProofs.ErasingExistenceDerivation.nPos (n := n) 𝔠 Z ≤ a
 
-theorem tanAt_eq (L : ∀ v : WildPrime F, LocBasis v.1) (𝔠 : Cond F) (Z : WildPrime F → Set ℕ) (𝔭 : Ideal (𝕃 O F n)) [𝔭.IsPrime]
-    (hcl : conditionLocalIdeal O 𝔠 ≤ 𝔭)
-    (hle : conditionLocalIdeal O { 𝔠 with cut := 𝔠.cut ⊔ Z } ≤ (conditionLocalIdeal O 𝔠).comap ((ArtinAllFieldsProofs.ErasingSubstitution.eraseLoc O n Z).hom O)) :
-    ArtinAllFieldsProofs.ErasingExistenceDerivation.TanAt O L 𝔠 Z 𝔭 hcl hle = TanAtI O L 𝔠 Z (conditionLocalIdeal O { 𝔠 with cut := 𝔠.cut ⊔ Z }) (conditionLocalIdeal O 𝔠) 𝔭 hcl hle := rfl
 end gen
 
 variable {p : ℕ} [Fact p.Prime] {O : Type} [CommRing O] [IsScal p O] {D : Setting p} {n b : ℕ}

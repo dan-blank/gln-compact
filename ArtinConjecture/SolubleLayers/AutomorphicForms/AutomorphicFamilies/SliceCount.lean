@@ -176,45 +176,11 @@ theorem absDet_mul_pow_le_one (z : Size g Φ B L y) (n : Φ s ≠ 0) (i : g.InAd
 def emb : (places k).V ↪ RamanujanSelberg.Pl k := .subtype _
 
 theorem Q_eq (t : ValuationSlice k) : t.Q = nm (t.embDomain emb) := (Finsupp.prod_embDomain (v := t) (f := emb) (g := fun w e => RamanujanSelberg.q w ^ e)).symm
-theorem Q_pos (t : ValuationSlice k) : 0 < t.Q := Finset.prod_pos fun _ _ => zpow_pos (q_pos _) _
 theorem emb_in (t : ValuationSlice k) {w} (h : Chosen w) : t.embDomain emb w = t ⟨w, h⟩ := Finsupp.embDomain_apply_self emb t ⟨w, h⟩
 theorem emb_out (t : ValuationSlice k) {w} (h : ¬ Chosen w) : t.embDomain emb w = 0 := Finsupp.embDomain_notin_range _ _ _ fun ⟨v, e⟩ => h (e ▸ v.2)
 
-theorem prod_conj {T : Finset (RamanujanSelberg.Pl k)} (st : ∀ w ∈ T, conjOf w ∈ T) (f : RamanujanSelberg.Pl k → ℝ) : ∏ w ∈ T, f (conjOf w) = ∏ w ∈ T, f w :=
-  Finset.prod_nbij' conjOf conjOf st st (fun w _ => conj_conj w) (fun w _ => conj_conj w) fun _ _ => rfl
-
-theorem prod_localAbsDet (e : ∀ v, avF a v = RamanujanSelberg.q v.1 ^ (-t v)) {T : Finset (RamanujanSelberg.Pl k)} (st : ∀ w ∈ T, conjOf w ∈ T) (sub : (t.embDomain emb).support ⊆ T) :
-    ∏ w ∈ T, localAbsDet a w = t.Q⁻¹ := by
-  trans (∏ w ∈ T, if Chosen w then localAbsDet a w else 1) * ∏ w ∈ T, if Chosen w then 1 else localAbsDet a w
-  · rw [← Finset.prod_mul_distrib]; exact Finset.prod_congr rfl fun w _ => by split_ifs <;> simp
-  rw [← prod_conj st fun w => if Chosen w then 1 else _, Q_eq, nm, Finsupp.prod_of_support_subset _ sub _ (by simp),
-    ← Finset.prod_mul_distrib, ← Finset.prod_inv_distrib]
-  refine Finset.prod_congr rfl fun w _ => ?_
-  have c : Chosen (conjOf w) ↔ ¬ WellOrderingRel w (conjOf w) := by rw [Chosen, conj_conj]
-  by_cases h : Chosen w
-  swap; · simp [h, emb_out t h, c.2 (asymm (not_not.1 h))]
-  rw [emb_in t h, ← _root_.zpow_neg, if_pos h]
-  refine .trans ?_ (e ⟨w, h⟩)
-  by_cases sp : conjOf w = w
-  · rw [sp, if_pos h, mul_one]; exact (if_neg (not_not.2 sp)).symm
-  · rw [if_neg fun n => (trichotomous_of WellOrderingRel (conjOf w) w).elim h (·.elim sp (c.1 n))]; exact (if_pos sp).symm
-
-theorem le_Q (z : Size g Φ B L y) (h₁ : 1 ≤ r) (h : 2 * r < N) (n : slice g N r (Ψ * Φ) M t ≠ 0) : t.Q⁻¹ ≤ y r := by
-  obtain ⟨a, s, e, n, i, l⟩ := of_slice h.le n
-  have low (w : RamanujanSelberg.Pl k) : ‖ArtinGalois.KA.lowMinor (cpt w s).val r (by omega)‖ = localAbsDet a (conjOf w) := by
-    rw [← norm_bar (g := g)]; simp only [← l _ _]; rfl
-  obtain ⟨A, sub, mem⟩ : ∃ A, (t.embDomain emb).support ⊆ A ∧ ∀ w : RamanujanSelberg.Pl k, (L : 𝓞 k) ∈ w.asIdeal → w ∈ A :=
-    ⟨_ ∪ (Ideal.finite_factors (I := .span {(L : 𝓞 k)}) (by simp [z.pos.ne'])).toFinset, Finset.subset_union_left, fun w m => by simp [m]⟩
-  have st : ∀ w ∈ A ∪ A.image conjOf, conjOf w ∈ A ∪ A.image conjOf := by have := conj_conj (k := k); grind
-  have := z.minor s i n r (by omega) h₁ h (fun w => by
-    rw [← norm_ne_zero_iff, low]; exact norm_ne_zero_iff.2 (GeneralLinearGroup.det_ne_zero _)) _ st fun w m => Finset.mem_union_left _ (mem w m)
-  simpa only [low, prod_conj st (localAbsDet a), prod_localAbsDet e st (sub.trans Finset.subset_union_left)] using this
 end NonvanishingSliceCount
 open NonvanishingSliceCount
-
-theorem SlMin_holds : ArtinGalois.AutomorphicHeckeAnalysis.LocalSlicePieces.SlMin := fun k _ _ g n _ _ => ⟨0, fun _ _ => ⟨0, fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ z r m t ne =>
-  have m := Finset.mem_Icc.1 m
-  inv_le_of_inv_le₀ (Q_pos t) (le_Q z m.1 (by omega) ne)⟩⟩
 
 theorem SlCnt_holds : ArtinGalois.AutomorphicHeckeAnalysis.LocalSlicePieces.SlCnt := by
   intro k _ _ g n _ _

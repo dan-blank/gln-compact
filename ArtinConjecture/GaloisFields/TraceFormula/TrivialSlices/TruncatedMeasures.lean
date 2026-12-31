@@ -28,14 +28,4 @@ theorem truncatedMeasure_eq_of_slice_eq {k : Fld} [NumberField k] [IsCMField k] 
   simp_rw [e] at s1
   exact s1.unique s2
 
-theorem unr_mono {k : Type} [Field k] [NumberField k] {r : ℕ} (Z : Fix k r) {Sg Sg' : Finset (RamanujanSelberg.Pl k)} (hs : Sg ⊆ Sg')
-    (h : Z.Unr Sg) : Z.Unr Sg' := fun v hv => h v (fun hv' => hv (hs hv'))
-
-theorem inH_mono {k : Type} [Field k] [NumberField k] {r : ℕ} (Z : Fix k r) {Sg Sg' : Finset (RamanujanSelberg.Pl k)} (hs : Sg ⊆ Sg')
-    {w : RamanujanSelberg.G k r → ℂ} (h : Z.InPoincareClosure Sg w) : Z.InPoincareClosure Sg' w := by
-  obtain ⟨h1, h2, h3, h4, h5⟩ := h
-  refine ⟨h1, h2, fun v hv => h3 v (fun hv' => hv (hs hv')), h4, fun e he => ?_⟩
-  obtain ⟨h, c1, c2, c3, c4⟩ := h5 e he
-  exact ⟨h, c1, c2, fun v hv => c3 v (fun hv' => hv (hs hv')), c4⟩
-
 end ArtinGaloisProofs.TrivialSliceTruncatedMeasures

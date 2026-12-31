@@ -45,10 +45,4 @@ theorem chi_one (v : WildPrime F) (j : Fin (n + 1)) : chi hcl v j 1 = 1 := by
 theorem chi_inv (v : WildPrime F) (j : Fin (n + 1)) (g : Dec v.1) : chi hcl v j g * chi hcl v j g⁻¹ = 1 := by
   rw [← chi_mul hcl hp, mul_inv_cancel, chi_one hcl hp]
 
-theorem chi_tors (v : WildPrime F) (j : Fin (n + 1)) (g : Dec v.1) (hg : ↑g ∈ Tors v.1) : chi hcl v j g = 1 := by
-  rw [chi_eq]
-  have := ((isLoc_T hcl hp).chr v j).tors g hg
-  simp only [Loc.map, Par.map, Ideal.Quotient.mkₐ_eq_mk] at this
-  rw [this, map_one]
-
 end ArtinAllFieldsProofs.ErasingExistenceDerivation

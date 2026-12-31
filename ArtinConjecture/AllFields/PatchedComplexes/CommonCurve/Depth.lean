@@ -104,25 +104,4 @@ theorem exists_seq [IsCM A] (𝔞 : Ideal A) (x : A) {f : ℕ} (H : ∀ Q : Idea
   rwa [(Submodule.quotEquivOfEq _ _ e).isWeaklyRegular_congr, ← isWeaklyRegular_map_algebraMap_iff (A ⧸ span {z}), List.map_map,
     List.map_congr_left (f := algebraMap A (A ⧸ span {z}) ∘ g) (g := id) g2, List.map_id]
 
-open TensorProduct in
-theorem vector {s : A →+* A} {𝔓 𝔠 : Ideal A} [𝔓.IsPrime] [𝔠.IsPrime] (le : 𝔠 ≤ 𝔓) (fix : ∀ x, s x - x ∈ 𝔓) (off : ∃ x, s x - x ∉ 𝔠) :
-    ∃ D : Derivation ℤ A 𝔓.ResidueField, D ≠ 0 ∧ ∀ x, s x - x ∈ 𝔠 → D x = 0 := by
-  let N : Submodule A (A ⧸ 𝔠) := .span A (Set.range fun x => Ideal.Quotient.mk 𝔠 (s x - x))
-  let d : A →+ N := .mk' (fun x => ⟨Ideal.Quotient.mk 𝔠 (s x - x), Submodule.subset_span ⟨x, rfl⟩⟩) fun x y => by ext; simp; ring
-  have dm : ∀ x y, d (x * y) = s x • d y + y • d x := fun x y => by ext; simp [d, Algebra.smul_def]; ring
-  have : Nontrivial (𝔓.ResidueField ⊗[A] N) := (Module.mem_support_iff_nontrivial_residueField_tensorProduct ⟨𝔓, ‹_›⟩).1 (by
-    obtain ⟨x, hx⟩ := off
-    refine Module.mem_support_iff'.2 ⟨d x, fun r hr e => ?_⟩
-    have : r * (s x - x) ∈ 𝔠 := Ideal.Quotient.eq_zero_iff_mem.1 (congrArg Subtype.val e)
-    exact hr (le ((‹𝔠.IsPrime›.mem_or_mem this).resolve_right hx)))
-  have : Nontrivial (N →ₗ[A] 𝔓.ResidueField) := (LinearMap.liftBaseChangeEquiv 𝔓.ResidueField).toEquiv.nontrivial
-  obtain ⟨φ, h⟩ := exists_ne (0 : N →ₗ[A] 𝔓.ResidueField)
-  have hs : ∀ x, algebraMap A 𝔓.ResidueField (s x) = algebraMap A _ x := fun x => by
-    rw [← sub_eq_zero, ← map_sub]; exact algebraMap_residueField_eq_zero.2 (fix x)
-  refine ⟨.mk' (φ.toAddMonoidHom.comp d).toIntLinearMap fun x y => by simp [dm, Algebra.smul_def, hs], fun e => h ?_, fun x hx => ?_⟩
-  · refine (Submodule.linearMap_eq_zero_iff_of_eq_span φ rfl).2 ?_
-    rintro ⟨_, x, rfl⟩; exact DFunLike.congr_fun e x
-  · have : d x = 0 := Subtype.ext (Ideal.Quotient.eq_zero_iff_mem.2 hx)
-    simp [this]
-
 end ArtinAllFields.CyclicPatchedModules.CommonCurve

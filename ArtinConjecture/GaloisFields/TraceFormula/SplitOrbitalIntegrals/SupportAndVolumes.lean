@@ -25,9 +25,6 @@ def SplitOrbitalIntegrandSupport : Prop := ∀ (G : Glob F k) (m r' : ℕ), 2 * 
     (∀ i, ‖z.1 i‖ ≤ R ∧ ‖z.2 i‖ ≤ R) ∧ (∀ t, ‖p.1 t‖ ≤ R) ∧ (∀ t, ‖p.2.1.1 t‖ ≤ R) ∧ (∀ t, ‖p.2.1.2 t‖ ≤ R) ∧
       (∀ t, ‖p.2.2.1 t‖ ≤ R) ∧ (∀ t, ‖p.2.2.2 t‖ ≤ R)
 
-def SplitAbsConvergentOfSupport : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k],
-  WGaugeUSt → HaarBallSt → SplitOrbitalIntegrandSupport (F := F) (k := k) → SplitAbsConvergenceUnitary (F := F) (k := k)
-
 def HaarBall : Prop := HaarBallSt
 def SplitIntegrandSupportAllFields : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], SplitOrbitalIntegrandSupport (F := F) (k := k)
 end ArtinGalois.EllipticWhittakerLocal

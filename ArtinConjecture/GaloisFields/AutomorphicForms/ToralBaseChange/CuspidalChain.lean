@@ -48,12 +48,6 @@ theorem SameSatakeParametersAE.parE_of_sameSatakeParametersAE {φ φ' : Ramanuja
   unfold ArtinGalois.Fam.HasEmbeddingParameter ArtinGalois.Aut.HasComplexLocalParameter at hP ⊢
   rw [← h.sp]; exact hP
 
-theorem isCuspForm_of_wChain {A B : Fld} [NumberField A] [NumberField B] {hn : 0 < n} {φ : RamanujanSelberg.G A n → ℂ} {φ' : RamanujanSelberg.G B n → ℂ}
-    (hφ : RamanujanSelberg.IsCuspForm φ) (hc : WChain n hn A φ B φ') : RamanujanSelberg.IsCuspForm φ' := by
-  cases hc with
-  | refl => exact hφ
-  | tail h h1 h2 hd hbc hc => exact h2
-
 theorem numberField_of_le {A B : Fld} [NumberField B] (h : A ≤ B) : NumberField A := by
   have : FiniteDimensional ℚ A := FiniteDimensional.of_injective
     (IntermediateField.inclusion h).toLinearMap (IntermediateField.inclusion_injective h)

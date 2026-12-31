@@ -86,8 +86,4 @@ theorem act_w (g : GlobalChoices k) (w : RamanujanSelberg.Pl k) (s U : Ramanujan
     cpt w (g.act s U) = (cpt w U)⁻¹ * cpt w s * io g w (cpt (conjOf w) U) := by
   rw [ArtinGaloisProofs.ThetaSpectralExpansion.act_cpt, cpt_bar_w]
 
-theorem localComponent_conjOf_act (g : GlobalChoices k) (w : RamanujanSelberg.Pl k) (s U : RamanujanSelberg.G k N) :
-    cpt (conjOf w) (g.act s U) = (cpt (conjOf w) U)⁻¹ * cpt (conjOf w) s * (io g w).symm (cpt w U) := by
-  rw [ArtinGaloisProofs.ThetaSpectralExpansion.act_cpt, localComponent_conjOf_bar]
-
 end ArtinGaloisProofs.SplitOutsideComparison

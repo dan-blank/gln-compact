@@ -1,7 +1,16 @@
 import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.Residue
 import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.GeneralisedLimit
 import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.KatzMeasures
-import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.MixedPlaces
+import ArtinConjecture.SolubleLayers.PadicPeriods.StationaryPhase.ClassicalVectors
+import ArtinConjecture.SolubleLayers.PadicPeriods.StationaryPhase.Local
+import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.ResidueDiscCovers.PolarParts.SecondKindPullback
+import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.ResidueDiscCovers.PolarParts.SymbolFractions
+import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.ResidueDiscCovers.PairingBound
+import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.ResidueDiscCovers.Inertia
+import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.ResidueDiscCovers.Uniformisation.Germ
+import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.ResidueDiscCovers.StandardCover.ProductType
+import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.ResidueDiscCovers.StandardCover.MixedPlaces
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.ExplicitReciprocity.MultiplicativeGroup.Measure
 noncomputable section
 open Matrix NumberField IsDedekindDomain Filter Topology Set
 open scoped Real ComplexOrder
@@ -63,34 +72,5 @@ theorem katzCocycle (hX : X.mixed = ∅) : KatzCocycle X := fun n _ _ G hG => by
   refine M.const ((evt ⟨(x, m), hm, hx⟩).mono fun i hi => sub_eq_zero.2 ?_)
   dsimp only; split_ifs with b
   exacts [by simp [t2 _ _ b], ν2 i _ x m hm hi e]
-
-open ArtinSoluble.P in
-theorem flipCocycle {X : CMTypeData k p} {C : Type} [NormedField C] [NormedAlgebra (PadicAlgCl p) C] {B : Boundary p C} {f : ℕ} {κ : Type}
-    [Field κ] [Fintype κ] [CharP κ p] (T : FlipDat X B f) (L : Cover B f κ) : ∃ cs, FlipCocycle T L cs := by
-  obtain ⟨cs, same, loc⟩ := local_flip T L
-  refine ⟨cs, fun n _ _ => ?_⟩
-  have z : IsDist (0 : AdelicDistribution k p n) := ⟨fun f _ _ r h => by simpa using (norm_nonneg _).trans (h 0), fun _ _ _ _ => zero_mem _⟩
-  cases isEmpty_or_nonempty n
-  · exact ⟨1, fun G _ => ⟨0, fun _ _ => z, fun _ _ => rfl, fun _ _ _ => ⟨0, ⟨rfl, fun _ _ _ => rfl⟩, fun _ _ _ h => (not_box G _ _ h).elim⟩⟩⟩
-  refine (loc n).imp fun sg loc G hG => ?_
-  obtain ⟨I, l, M, Z, μ, fin, res, evt, h⟩ := exists_system _ G hG (P := X.conn) fun w ⟨σ, hσ, e⟩ => by
-    have mem {σ} (hσ : σ ∈ X.Φ) (ne : σ ≠ T.τ true 0) : σ ∈ (T.cm cs 0).Φ :=
-      Finset.mem_filter.2 ⟨Finset.mem_univ _, iff_of_true hσ ⟨ne, fun e => (X.type σ).1 (e ▸ T.mem 0) hσ⟩⟩
-    obtain rfl | ne := eq_or_ne σ (T.τ true 0)
-    · refine ⟨_, mem (T.mem 1) fun e => ?_, fun x => (e x).trans ?_⟩
-      · have := Nat.le_of_dvd one_pos (Nat.modEq_zero_iff_dvd.1 ((T.eq_iff _ _).1 e)); have := L.two_le; omega
-      · rw [← T.norm_c, ← B.norm_ς, ← T.succ, T.norm_c]; rfl
-    · exact ⟨σ, mem hσ ne, e⟩
-  choose ν ν1 ν2 using fun i s => loc _ (fin i) _ (res i s) _ hG.2.1
-  have := Classical.decPred G.Bdry; have := B.complete
-  have d (s : List G.V) (α i) : IsDist (if G.Bdry s then 0 else ν i s α) := by split_ifs; exacts [z, ν1 i s α]
-  refine ⟨_, fun s α => M.isDist (d s α), fun s b => funext fun α => LinearMap.ext fun f => M.const (by simp [b]), fun r H hH => ?_⟩
-  obtain ⟨t, t1, t2, t3⟩ := h _ (same r)
-  refine (t3 H hH).imp fun β => .imp_right fun h x m hm hx s hs e v => ?_
-  rw [← h ⟨(x, m), hm, hx⟩, FlipDat.value, ← smul_mul_assoc]
-  refine M.tsum T.c T.norm_c (T.tendsto_cofinite_zero_locFn L r s x hm _ _) (fun _ => d _ _) (CMTypeData.continuous_test _ x hm e) ((evt ⟨(x, m), hm, hx⟩).mono fun i hi => ?_)
-  split_ifs with b
-  · simp [t2 _ _ b]
-  · rw [smul_mul_assoc]; exact ν2 i _ r _ (t1 i _) x m hm hi s hs e
 
 end ArtinSoluble.Z.K

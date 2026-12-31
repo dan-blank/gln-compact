@@ -56,19 +56,4 @@ theorem n_TopFive_holds : ArtinGalois.ReciprocityTheoremAssembly.N_TopFive := by
   exact hmout hF hS hco hfam B Δ Bz c G M hL hDF
     (htop hF hS h02 h111 hsk hext hco hfam hax henl hbc hw h1 h2 h3 h4 h5 h6 hout B (toReciprocityData Δ) hex hre hfive)
 
-theorem n_R02_holds : ArtinGalois.ReciprocityTheoremAssembly.ReciprocityAssemblyFromLemmas := by
-  unfold ArtinGalois.ReciprocityTheoremAssembly.ReciprocityAssemblyFromLemmas
-  intro hF hS hext hco henl hbc htop h13 ha3 ha4 hgw h133 h143 hth hsys hmc h6 h7 B Bz Δ hz1 hz2 hz3 hm hrec c
-    hL G hDF M
-  have hfit : Bz.Fits := M.base
-  have hM : Models Δ Bz := ⟨hm, fun c G M => (hrec c G M).r01.hasRho⟩
-  refine htop B Δ Bz hM ?_ c hL G hDF M
-  intro D₀ 𝓦 r hlaw
-  obtain ⟨θ, hθ⟩ := hth B (toReciprocityData Δ) Bz hfit hz2 D₀ 𝓦 r
-  have meas : Meas 𝓦 := ⟨θ, hsys hF hS hext hco henl hbc B Δ Bz hfit hz1 hz2 hz3 D₀ 𝓦 r hlaw θ hθ,
-    hmc hF hS hext hco henl hbc B Δ Bz hfit hz1 hz2 hz3 D₀ 𝓦 r hlaw θ hθ hm hrec,
-    fun {i' i} => h6 hF hS hext hco henl hbc B Δ Bz hfit hz1 hz2 hz3 D₀ 𝓦 r hlaw θ hθ i' i,
-    h7 hF hS hext hco henl hbc B Δ Bz hfit hz1 hz2 hz3 D₀ 𝓦 r hlaw θ hθ⟩
-  exact ⟨h133 h13 ha3 hgw B.p 𝓦 hlaw meas, fun 𝔰 => h143 h13 ha4 B.p 𝓦 hlaw 𝔰 meas⟩
-
 end ArtinGalois.ReciprocityTheoremAssembly

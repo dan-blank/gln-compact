@@ -72,24 +72,5 @@ theorem mul_res (h : x.T.IsFin η) (le : L' ≤ L) : (x.mul η).res le = (x.res 
   refine .symm <| IsMul.eq_mk ⟨fun g m => ?_, Edge.Akin.comp (isMul h).pow (Fam.isHom_map B le s)⟩
   simpa [ch, iwasawaTwist, -KuriharaLevel.res_S, Cl.map_cl (L := L'.toSubgroup) (K := L.toSubgroup) le s m] using (isMul h).ch g (le m)
 
-theorem twist_ppow {G : Type} [CommGroup G] [TopologicalSpace G] [IsFiniteZpModule p G] (E : Edge p G) (ν : G →* Λˣ) (hν) {k : ℕ} (pow : ν ^ p ^ k = 1) (a) :
-    E.twist ν hν (Edge.map (E.isHom_ppow k) (.id Λ) a) = Edge.map (E.isHom_ppow k) (.id Λ) a := by
-  have e g : (ν g : Λ) ^ p ^ k = 1 := congrArg Units.val (DFunLike.congr_fun pow g)
-  have e' g : algebraMap Λ (Iwasawa Λ G) (ν g) ^ p ^ k = 1 := by rw [← map_pow, e, map_one]
-  have := Edge.iwasawa_hom_ext _ (PComplete.mem_maximalIdeal p Λ) (F := (Edge.twist₀ ν hν).comp (Iwasawa.push Λ (.id G ^ p ^ k)).toRingHom)
-    (F' := (Iwasawa.push Λ (.id G ^ p ^ k)).toRingHom) (by simp) (by simp) (by simp [mul_pow, e'])
-  exact DFunLike.congr_fun (Bdry.hom_ext (E.𝕀 Λ) (F' := (E.twist ν hν).comp (Edge.map (E.isHom_ppow k) (.id Λ)))
-    (fun _ m => (Edge.extends_map (.id Λ) (E.isHom_ppow k)).mem (Ideal.mem_map_of_mem _ m))
-    fun a => by simpa [Edge.twist_algebraMap] using congrArg (algebraMap _ (E.𝔸 Λ)) (this a).symm).symm a
-
-theorem mul_eq_twist {A : Type} [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [PComplete p A]
-    [IsAdicComplete (IsLocalRing.maximalIdeal A) A] (j : Λ →+* A) [IsLocalHom j] (y : BoundaryTwist B L A R) (ν : Cl L.toSubgroup y.T.S →* Aˣ) (hν)
-    {k : ℕ} (pow : ν ^ p ^ k = 1) (e : ∀ g ∈ L, y.coef (ν (cl L y.T.S g)) = η g) (a) :
-    ((⟨y.T, y.f.comp (Edge.spec _ j)⟩ : BoundaryTwist B L Λ R).mul η).f a = y.f (Edge.twist _ ν hν (Edge.spec _ j a)) := by
-  refine DFunLike.congr_fun (IsMul.eq (x := ⟨y.T, y.f.comp (Edge.spec _ j)⟩) (f := y.f.comp ((Edge.twist _ ν hν).comp (Edge.spec _ j)))
-    ⟨fun g m => ?_, k, Edge.isHom_ppow _ k, fun a => ?_⟩) a
-  · simp [ch, iwasawaTwist, ← e g m, coef, Edge.twist_algebraMap, mul_comm]
-  · simp only [RingHom.comp_apply]; rw [Edge.spec_map, twist_ppow _ ν hν pow]
-
 end BoundaryTwist
 end ArtinSoluble.L.KuriharaNumbers

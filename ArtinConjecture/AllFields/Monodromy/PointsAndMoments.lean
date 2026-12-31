@@ -87,7 +87,6 @@ theorem Small.of_pt (J : Ideal R) [IsAdicComplete J R] (hp : (p : R) ∈ J.radic
 theorem Small.pComplete {G : Type} {η : G → Rˣ} (h : Small p η) : PComplete p R := h.elim fun J ⟨_, hp, _⟩ => .of_mem J hp
 theorem Small.comp {G G' : Type} {η : G → Rˣ} (h : Small p η) (f : G' → G) : Small p fun a => η (f a) :=
   h.imp fun _ k => ⟨k.1, k.2.1, fun _ => k.2.2 _⟩
-theorem Small.left (h : Small p (η.coprod η')) : Small p η := by simpa using h.comp (·, 1)
 theorem Small.right (h : Small p (η.coprod η')) : Small p η' := by simpa using h.comp (1, ·)
 theorem Small.mul (h : Small p (η.coprod η')) : Small p (η * η' : Γ →* Rˣ) := h.comp fun a => (a, a)
 theorem Small.complete (h : Small p η) : IsAdicComplete (Ideal.span (insert (p : R) (Set.range fun g => (η g : R) - 1))) R := by
@@ -203,11 +202,6 @@ theorem twist_map (h : Small p η) (h' : Small p ((Units.map g.toMonoidHom).comp
   have := h.pComplete
   rw [twist_apply, taylor_map, map_apply x.taylor, ofChr_mapCoeff]
   exact RingHom.congr_fun (ofChr_map g (.id R) h h') _
-theorem ofChr_twist (h : Small p (η.coprod η')) : (ofChr ι η).twist η' = ofChr ι (η * η') :=
-  ofChr_eq ι h.mul (by simp) fun a => by rw [← coe_chr, chr_twist _ h.right, chr_ofChr _ h.left]
-theorem twist_twist (h : Small p (η.coprod η')) : (x.twist η).twist η' = x.twist (η * η') := RingHom.ext fun μ => by
-  have := h.pComplete
-  rw [twist_apply, twist_apply, ← ofChr_twist _ h, twist_apply, taylor_taylor]; rfl
 theorem centre_twist [IsLocalRing R] : (x.twist η).centre = x.centre := by
   by_cases s : Small p η
   · obtain ⟨J, _, -, h⟩ := s

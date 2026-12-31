@@ -64,8 +64,3 @@ theorem count : ∃ C : Set (RamanujanSelberg.Form K), C.Countable ∧ ∀ ρ : 
   rfl
 
 end ArtinGaloisProofs.sm2_count
-
-theorem ArtinGalois.SmallHeckeFormCount.countFormsN_holds : ArtinGalois.SmallHeckeFormCount.CountFormsN := by
-  unfold ArtinGalois.SmallHeckeFormCount.CountFormsN
-  intro K _ _
-  exact ArtinGaloisProofs.sm2_count.count

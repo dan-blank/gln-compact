@@ -70,9 +70,4 @@ theorem integ {n r j : ℕ} (hr : r ≤ j) (hj : j < n) {ω : Q.x.Kˣ →* ℂˣ
     show (∫ p, Q.FactoredOrbitalIntegrand n r j Φ a₁.val a₂.val U p ∂Q.FactoredOrbitalMeasure n r j) * conj (Q.splitUnipotentCharacter U) = 0
     rw [hi0, zero_mul]
 
-theorem splitOrbitalIntegrable_of_orbit_bound (hB : ∀ (G : Glob F k) (Q : QS G) (n r j : ℕ), 2 * r < n → r ≤ j → j < n → SplitOrbitBound Q n r j) :
-    SplitOrbitalIntegrable (F := F) (k := k) := by
-  intro G m r' hm Q ω Φ hΦ j hj1 hj2 g₁ g₂
-  exact integ Q hj1 hj2 hΦ g₁ g₂ (hB G Q (m + 1) (r' + 1) j hm hj1 hj2)
-
 end ArtinGaloisProofs.SplitOrbitalConvergence

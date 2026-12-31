@@ -30,11 +30,6 @@ theorem cyc_one : cyc (1 : K) = 1 := by
   apply Subtype.ext
   rw [coe_cyc (one_ne_zero : (1 : K) ≠ 0)]; simp
 
-theorem cyc_pow {x : K} (hx : x ≠ 0) (n : ℕ) : cyc (x ^ n) = cyc x ^ n := by
-  induction n with
-  | zero => simpa using cyc_one
-  | succ n ih => rw [pow_succ, cyc_mul (pow_ne_zero _ hx) hx, ih, pow_succ]
-
 omit [FiniteDimensional ℚ_[p] K] in
 theorem continuous_norm_alg : Continuous fun x : K => Algebra.norm ℚ_[p] x := by
   have : (fun x : K => Algebra.norm ℚ_[p] x) = fun x => (ContinuousLinearMap.mul ℚ_[p] K x).det := by

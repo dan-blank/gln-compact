@@ -9,8 +9,6 @@ namespace ArtinGaloisProofs.LowRankBound
 open DworkFamily.St ArtinGalois.FieldTowers ArtinGalois.AW ArtinGalois.PW ArtinGalois.AW.Places ArtinGalois.AsaiFamilyMasses ArtinGalois.AutomorphicHeckeAnalysis ArtinGalois.AutomorphicHeckeAnalysis.MatchedResidues ArtinGalois.AutomorphicHeckeAnalysis.Pl
 
 theorem line_re {m : ℕ} (σ : ℝ) (t : Fin m → ℝ) (a : Fin m) : (line σ t a).re = σ := by simp [line]
-theorem line_im {m : ℕ} (σ : ℝ) (t : Fin m → ℝ) (a : Fin m) : (line σ t a).im = t a := by simp [line]
-
 theorem re_pt (a b : ℝ) : ((a : ℂ) + b * I).re = a := by simp
 theorem im_pt (a b : ℝ) : ((a : ℂ) + b * I).im = b := by simp
 

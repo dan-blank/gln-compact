@@ -1,5 +1,5 @@
 import ArtinConjecture.SolubleLayers.Main.Layers.Main
-import ArtinConjecture.SolubleLayers.AutomorphicForms.AutomorphicFamilies.SolubleExtensionCompletions
+import ArtinConjecture.GaloisFields.Statements.Hypotheses.GlobalAnalytic
 import ArtinConjecture.GaloisFields.LocalFields.KrasnerGlobalization.Main
 import ArtinConjecture.GaloisFields.LocalFields.WeilGroupOpenSubgroups.Main
 import ArtinConjecture.GaloisFields.AutomorphicForms.SolvableTowerCompatibility.TensorFactor

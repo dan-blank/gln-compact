@@ -49,38 +49,3 @@ theorem decay_smul {N : ℕ} (κ : ℕ) (c : ℂ) (hc : c ≠ 0) (F : Matrix (Fi
 
 
 end ArtinGaloisProofs.ScalarMultipleStability
-
-open ArtinGalois.EllipticWhittakerLocal in
-attribute [local instance] Matrix.normedAddCommGroup Matrix.normedSpace in
-theorem ArtinGalois.EllipticWhittakerLocal.testFunctionOfUnitaryAverage_holds : ArtinGalois.EllipticWhittakerLocal.TestFunctionOfUnitaryAverage := by
-  unfold ArtinGalois.EllipticWhittakerLocal.TestFunctionOfUnitaryAverage
-  intro hH hG hPh hD hWst
-  unfold ArtinGalois.EllipticWhittakerLocal.ArchimedeanTestFunctionOfWeak
-  intro hL
-  unfold ArtinGalois.EllipticWhittakerLocal.ArchimedeanTestFunctionExists
-  intro N hN
-  obtain ⟨κ₁, hκ₁⟩ := hL N hN
-  obtain ⟨κ₂, hκ₂⟩ := hWst N hN
-  obtain ⟨ν, hν1, hνL, hνR⟩ := hH N hN
-  refine ⟨max κ₁ κ₂, ?_⟩
-  intro l κ hκ hκ1 hgap μ hμ hμR ψ hψc hψ1 hψR
-  obtain ⟨Φ, v, hP, -, hsm, hPhi, hW, hdec⟩ :=
-    hκ₁ l κ (le_trans (le_max_left _ _) hκ) hκ1 hgap μ hμ hμR ψ hψc hψ1 hψR
-  obtain ⟨α, hαP, hαc, hWne⟩ := hκ₂ l κ (le_trans (le_max_right _ _) hκ) hκ1 hgap μ hμ hμR ψ hψc hψ1 hψR
-    ν hν1 hνL hνR v Φ hP hsm hPhi hdec hW
-  obtain ⟨hP', hU', hsm'⟩ := hG N l ν α v hN hν1 hνL hνR hαP hP hsm
-  have hPhi' := hPh N μ ν α v Φ hN hμ hν1 hαc hsm.continuousOn hPhi
-  have hdec' := hD N κ μ ν α v Φ hN hμ hν1 hαc hsm hPhi hdec
-  have hc0 : (WPhiInf ψ (PhiAvg ν α Φ))⁻¹ ≠ 0 := inv_ne_zero hWne
-  refine ⟨fun s => (WPhiInf ψ (PhiAvg ν α Φ))⁻¹ * PhiAvg ν α Φ s,
-    fun g => (WPhiInf ψ (PhiAvg ν α Φ))⁻¹ * unitaryGroupAverage ν α v g, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro b' g hbt hb' hg
-    beta_reduce
-    rw [hP' b' g hbt hb' hg]; ring
-  · exact ArtinGaloisProofs.ScalarMultipleStability.unitaryFinite_smul _ _ hU'
-  · exact contDiffOn_const.mul hsm'
-  · intro g hg
-    beta_reduce
-    rw [hPhi' g hg, ← integral_const_mul]
-  · rw [ArtinGaloisProofs.ScalarMultipleStability.whittakerIntegral_smul, inv_mul_cancel₀ hWne]
-  · exact ArtinGaloisProofs.ScalarMultipleStability.decay_smul κ _ hc0 _ hdec'

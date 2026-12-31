@@ -36,26 +36,14 @@ variable (C : Cx R A) (C' : Cx R A') (C'' : Cx R A'')
 
 abbrev X (d : ℕ) : Type := Subquotient₄ (C.T d) (C.B d)
 def d (i : ℕ) : C.X i →ₗ[R] C.X (i + 1) := Subquotient₄.map C.δ _ _ _ _
-def Good : Prop := ∀ i, C.B i ≤ C.T i ∧ C.T i ≤ (C.T (i + 1)).comap C.δ ∧ C.B i ≤ (C.B (i + 1)).comap C.δ ∧
-  C.T i ≤ (C.B (i + 2)).comap (C.δ ∘ₗ C.δ)
 def Z (i : ℕ) : Submodule R A := C.T i ⊓ (C.B (i + 1)).comap C.δ
 def Bd : ℕ → Submodule R A
   | 0 => C.B 0
   | i + 1 => C.B (i + 1) ⊔ (C.T i).map C.δ
 abbrev H (i : ℕ) : Type := Subquotient₄ (C.Z i) (C.Bd i)
-def IsHom (φ : A →ₗ[R] A') : Prop := ∀ i, C.T i ≤ (C'.T i).comap φ ∧ C.B i ≤ (C'.B i).comap φ ∧
-  C.T i ≤ (C'.B (i + 1)).comap (φ ∘ₗ C.δ - C'.δ ∘ₗ φ)
 def map (φ : A →ₗ[R] A') (i : ℕ) : C.X i →ₗ[R] C'.X i := Subquotient₄.map φ _ _ _ _
 def hmap (φ : A →ₗ[R] A') (i : ℕ) : C.H i →ₗ[R] C'.H i := Subquotient₄.map φ _ _ _ _
-def IsQuasiIso₂ (φ : A →ₗ[R] A') : Prop := C.IsHom C' φ ∧ ∀ i, Function.Bijective (C.hmap C' φ i)
-def OnlyIn (j : ℕ) : Prop := ∀ i ≠ j, C.Z i ≤ C.Bd i
-def Flat : Prop := ∀ i, Module.Flat R (C.X i)
-def IsMul (μ : ℕ → ℕ → A →ₗ[R] A' →ₗ[R] A'') : Prop := ∀ a b, ∀ x ∈ C.T a, ∀ y ∈ C'.T b,
-  μ a b x y ∈ C''.T (a + b) ∧ ((x ∈ C.B a ∨ y ∈ C'.B b) → μ a b x y ∈ C''.B (a + b)) ∧
-  C''.δ (μ a b x y) - (μ (a + 1) b (C.δ x) y + (-1 : R) ^ a • μ a (b + 1) x (C'.δ y)) ∈ C''.B (a + b + 1)
 def mul (μ : ℕ → ℕ → A →ₗ[R] A' →ₗ[R] A'') (a b : ℕ) : C.X a →ₗ[R] C'.X b →ₗ[R] C''.X (a + b) := Subquotient₄.mul (μ a b) _ _ _ _ _ _
-def hmul (μ : ℕ → ℕ → A →ₗ[R] A' →ₗ[R] A'') (a b : ℕ) : C.H a →ₗ[R] C'.H b →ₗ[R] C''.H (a + b) := Subquotient₄.mul (μ a b) _ _ _ _ _ _
-
 def fib (C₁ C₂ C₃ : Cx R A) : Cx R (A × A) where
   T i := (C₁.T i).prod (C₃.T i) ⊓ (C₂.B i).comap (LinearMap.fst R A A - LinearMap.snd R A A)
   B i := (C₁.B i).prod (C₃.B i)
@@ -109,14 +97,6 @@ def pull (M : Matrix n n' k) : AmbientModule₄ n X →ₗ[O X] AmbientModule₄
   toFun f s z := f (s.map (M *ᵥ ·)) (matInf X M z)
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
-
-def aw (a : ℕ) : AmbientModule₄ n X →ₗ[O X] AmbientModule₄ n X →ₗ[O X] AmbientModule₄ n X :=
-  LinearMap.mk₂ _ (fun f g s z => f (s.take (a + 1)) z * g (s.drop a) z)
-    (fun _ _ _ => by ext; simp [add_mul]) (fun _ _ _ => by ext; simp [Subring.smul_def, mul_assoc])
-    (fun _ _ _ => by ext; simp [mul_add]) (fun _ _ _ => by ext; simp [Subring.smul_def, mul_left_comm])
-
-def box (P₁ : Matrix n₁ n k) (P₂ : Matrix n₂ n k) (a _b : ℕ) : AmbientModule₄ n₁ X →ₗ[O X] AmbientModule₄ n₂ X →ₗ[O X] AmbientModule₄ n X :=
-  (aw a).compl₁₂ (pull X P₁) (pull X P₂)
 
 variable (n X) in
 def ev : AmbientModule₄ n X →ₗ[O X] ℂ where
@@ -175,8 +155,6 @@ def TranslationCoinvariantsComplex (l : ℕ) (𝕏 Y : Submodule k (n → k)) : 
   B d := (C W Y).B d ⊔ rel W l 𝕏 Y d Set.univ
   δ := ambientCoboundary n X
 
-def Isotropic (𝕏 : Submodule k (n → k)) : Prop := ∀ x ∈ 𝕏, ∀ y ∈ 𝕏, W.h x y = 0
-
 def perp (𝕏 : Submodule k (n → k)) : Submodule k (n → k) where
   carrier := {y | ∀ x ∈ 𝕏, W.h y x = 0}
   zero_mem' x _ := by simp [Herm.h]
@@ -194,34 +172,9 @@ def toX (l : ℕ) (𝕏 : Submodule k (n → k)) : ω W →ₗ[O X] ωX W l 𝕏
 def D (l : ℕ) (𝕏 : Submodule k (n → k)) : Cx (O X) (AmbientModule₄ n X × AmbientModule₄ n X) :=
   Cx.fib (TranslationCoinvariantsComplex W l 𝕏 ⊤) (TranslationCoinvariantsComplex W l 𝕏 (perp W 𝕏)) (C W (perp W 𝕏))
 
-def cls (l : ℕ) (𝕏 : Submodule k (n → k)) : (D W l 𝕏).H W.index →ₗ[O X] ωX W l 𝕏 :=
-  (D W l 𝕏).hmap (TranslationCoinvariantsComplex W l 𝕏 ⊤) (LinearMap.fst _ _ _) _
-
 variable (n X) in
 def evD : AmbientModule₄ n X × AmbientModule₄ n X →ₗ[O X] ℂ := ev n X ∘ₗ LinearMap.snd _ _ _
 
-def evX (l : ℕ) (𝕏 : Submodule k (n → k)) : (D W l 𝕏).X 0 →ₗ[O X] Subquotient₄ (Submodule.span (O X) {(1 : ℂ)}) ⊥ :=
-  Subquotient₄.map (evD n X) _ _ _ _
-
 variable (X) in
 def pullbackOnPairs (M : Matrix n n' k) : AmbientModule₄ n X × AmbientModule₄ n X →ₗ[O X] AmbientModule₄ n' X × AmbientModule₄ n' X := (pull X M).prodMap (pull X M)
-def exteriorProductOnPairs (P₁ : Matrix n₁ n k) (P₂ : Matrix n₂ n k) (a b : ℕ) :
-    AmbientModule₄ n₁ X × AmbientModule₄ n₁ X →ₗ[O X] AmbientModule₄ n₂ X × AmbientModule₄ n₂ X →ₗ[O X] AmbientModule₄ n X × AmbientModule₄ n X :=
-  LinearMap.mk₂ _ (fun u v => (box P₁ P₂ a b u.1 v.1, box P₁ P₂ a b u.2 v.2))
-    (fun _ _ _ => by simp) (fun _ _ _ => by simp) (fun _ _ _ => by simp) (fun _ _ _ => by simp)
-
-structure IsIsom (W' : Herm n' X) (M : Matrix n n' k) : Prop where
-  β : W'.β = W.β
-  h : ∀ x y, W'.h x y = W.h (M *ᵥ x) (M *ᵥ y)
-  bij : Function.Bijective (M *ᵥ · : (n' → k) → n → k)
-
-structure IsSum (W₁ : Herm n₁ X) (W₂ : Herm n₂ X) (P₁ : Matrix n₁ n k) (P₂ : Matrix n₂ n k) : Prop where
-  β₁ : W₁.β = W.β
-  β₂ : W₂.β = W.β
-  h : ∀ x y, W.h x y = W₁.h (P₁ *ᵥ x) (P₁ *ᵥ y) + W₂.h (P₂ *ᵥ x) (P₂ *ᵥ y)
-  bij : Function.Bijective fun x : n → k => (P₁ *ᵥ x, P₂ *ᵥ x)
-
-def sumSub (P₁ : Matrix n₁ n k) (P₂ : Matrix n₂ n k) (𝕏₁ : Submodule k (n₁ → k)) (𝕏₂ : Submodule k (n₂ → k)) :
-    Submodule k (n → k) := 𝕏₁.comap P₁.mulVecLin ⊓ 𝕏₂.comap P₂.mulVecLin
-
 end ArtinGalois.SmoothComplexQuotients

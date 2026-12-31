@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.LFunctions.SpectralDensity.TubeShift
+import ArtinConjecture.GaloisFields.LFunctions.SpectralDensity.SeparateHolomorphy
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.GaloisFields.LFunctions.PairFactors.RegularityAndShear
 set_option autoImplicit false

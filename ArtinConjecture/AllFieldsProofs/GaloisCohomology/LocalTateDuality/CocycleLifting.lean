@@ -27,14 +27,6 @@ theorem inv_ext_le [FiniteDimensional (Qp p) U] {H : Subgroup (Γ p)} {ρ : Γ p
         rw [h2, smul_sub, neg_smul, neg_smul]; abel⟩ hn
   exact (Submodule.finrank_mono hle).trans (Submodule.finrank_map_le _ _)
 
-theorem inl_equiv (ρ : Γ p → Module.End (Qp p) U) (c : Γ p → U) (g : Γ p)
-    (ψ : Module.Dual (Qp p) (U × Qp p)) :
-    (LinearMap.inl (Qp p) U (Qp p)).dualMap (ArtinGalois.TateSenFontaineInputs.tateDualRep (ext ρ c) g ψ) =
-      ArtinGalois.TateSenFontaineInputs.tateDualRep ρ g ((LinearMap.inl (Qp p) U (Qp p)).dualMap ψ) := by
-  refine LinearMap.ext fun u => ?_
-  show (epsL g : Qp p) * ψ (ext ρ c g⁻¹ (u, 0)) = (epsL g : Qp p) * ψ (ρ g⁻¹ u, 0)
-  rw [ext_apply, zero_smul, add_zero]
-
 theorem snd_equiv (ρ : Γ p → Module.End (Qp p) U) (c : Γ p → U) (g : Γ p) (t : Module.Dual (Qp p) (Qp p)) :
     (LinearMap.snd (Qp p) U (Qp p)).dualMap (ArtinGalois.TateSenFontaineInputs.tateDualRep (fun _ : Γ p => (1 : Module.End (Qp p) (Qp p))) g t) =
       ArtinGalois.TateSenFontaineInputs.tateDualRep (ext ρ c) g ((LinearMap.snd (Qp p) U (Qp p)).dualMap t) := by

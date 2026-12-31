@@ -67,7 +67,4 @@ theorem mem_of_sat (he : IsAdelicModelComparison e) (n0 : 0 < n) (c : IsCuspForm
     exact (map_restrict_map_twistedExtension s σ).symm
   rwa [show φ = ψ from funext fun g => by rw [c2.eq (Submodule.mem_span_singleton_self φ), c1.eq m]; exact congrArg _ (congrFun eq _).symm]
 
-theorem mem_of_link (he : IsAdelicModelComparison e) (n0 : 0 < n) (c : IsCuspForm fun g => φ (e g)) (s : ArtinGalois.Aut.Sph fun g => φ (e g)) (l : Link (fun g => φ (e g)) π) : φ ∈ π.1 :=
-  mem_of_sat he n0 c (s.mono fun v ⟨a, s⟩ => ((linkedFormLocalComparison_holds hkL satakeLocalComponentProperties_holds K n _ π v l).1 a s).2 ▸ s)
-
 end RamanujanSelberg.CuspFormDictionary

@@ -97,11 +97,6 @@ theorem comm1 (l : List ℕ) (i : ℕ) : ∀ {W : x.G n → x.G n → ℂ}, IsRi
     intro W H
     rw [List.foldl_cons, List.foldl_cons, ih (lv1 H a), comm H a i]
 
-theorem level_foldl_fst (l : List ℕ) : ∀ {W : x.G n → x.G n → ℂ}, IsRightInvariantNearOne W → IsRightInvariantNearOne (l.foldl (O1 D S) W) := by
-  induction l with
-  | nil => exact fun H => H
-  | cons a l ih => exact fun H => ih (lv1 H a)
-
 theorem level_foldl_snd (l : List ℕ) : ∀ {W : x.G n → x.G n → ℂ}, IsRightInvariantNearOne W → IsRightInvariantNearOne (l.foldl (O2 D S) W) := by
   induction l with
   | nil => exact fun H => H

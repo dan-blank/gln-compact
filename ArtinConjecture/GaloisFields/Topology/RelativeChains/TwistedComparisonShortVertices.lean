@@ -1,5 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.RelativeHomology.WithoutConnectedness
-import ArtinConjecture.GaloisFields.Topology.TwistedChains.SmallCovering
+import ArtinConjecture.GaloisFields.Topology.TwistedChains.SlabRescaling
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 open NumberField Matrix MeasureTheory

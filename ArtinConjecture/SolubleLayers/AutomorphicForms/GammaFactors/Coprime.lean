@@ -168,8 +168,4 @@ theorem gammaFactor_coprimality_holds : ArtinGalois.ZZ.HeckePolynomialsCoprime :
   · rw [(tw s).1, gamma_eq L h du d std, ← Complex.cpow_add _ _ (q_ne _), ← neg_add]
     exact e _ (by simp only [Complex.add_re, Complex.ofReal_re]; linarith)
 
-theorem gammaFactor_coprime (_ : ArtinGalois.DeligneLocalConstants.EpsMono) : ArtinGalois.ZZ.HeckePolynomialsCoprime := gammaFactor_coprimality_holds
-
-theorem coprimalityOfExtra_holds : ArtinGalois.ZZ.CoprimalityOfExtra := fun h _ _ _ _ => gammaFactor_coprime h.2.2.2.1.2.1
-
 end ArtinSoluble.X.d10

@@ -15,12 +15,6 @@ def Summand.act (m : Summand x z) (f : End Y) : m.P ⟶ m.P := m.ι ≫ (hat x).
 
 theorem exists_summand (h : Riesz ((residue R).comp x) z) : ∃ m : Summand x z, Minimal m.P := OperatorSummand.exists_min h
 
-theorem Summand.rankAt_iff (m : Summand x z) (h : Riesz ((residue R).comp x) z) (min : Minimal m.P) (i : ℤ) (r : ℕ) :
-    (∃ n : ℕ, RankAt ((residue R).comp x) (z ^ n : End Y) i r) ↔ Module.finrank R (m.P.X i) ≤ r :=
-  let b := Module.finBasis R (m.P.X i)
-  ⟨fun k => OperatorSummand.finrank_le min (OperatorSummand.rankAt_id m k),
-    fun l => (OperatorSummand.rankAt_of_span m h b fun y => ⟨b.repr y, 0, by simp⟩).imp fun _ k => k.mono l⟩
-
 structure Summand.Top (m : Summand x z) (j : ℤ) (I : Ideal R) (v : End Y → R) (ε : m.P.X j →ₗ[R] R ⧸ I) : Prop where
   above : ∀ i > j, Subsingleton (m.P.X i)
   surj : Function.Surjective ε

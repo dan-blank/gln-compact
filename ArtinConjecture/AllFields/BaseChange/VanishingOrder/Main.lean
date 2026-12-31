@@ -11,8 +11,6 @@ theorem Lines.hasBoundedZetaOrder_of_lines (h : Lines S ψ φ₀) (hn : 0 < n) :
 
 theorem HasBoundedZetaOrder.layer {φ' : F'.G → ℤ_[p]} (h : HasBoundedZetaOrder S φ) (l : IsLayer φ n φ') : HasBoundedZetaOrder (S.above l.le) φ' := Probe.isProbe_above_of_isLayer h l
 
-theorem HasBoundedZetaOrder.l2 (h : HasBoundedZetaOrder S φ) (h1 : ∀ w ∈ S, ¬ Van (bar φ) w) : S.L2 := Probe.l2_of_isProbe_of_not_van h h1
-
 theorem Lines.l2 (h : Lines S ψ φ₀) : S.L2 := Probe.l2_of_lines h fun _ => memAt_J
 
 theorem Lines.l2_layer {ψ' : F'.G → ℤ_[p]} (h : Lines S ψ φ₀) (l : IsLayer ψ n ψ') : (S.above l.le).L2 := Probe.l2_layer h h.l2 l

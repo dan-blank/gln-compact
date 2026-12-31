@@ -68,45 +68,6 @@ theorem solAlg_sub {R : Type} [CommRing R] (P : Sol D.K n R) (c k : ℕ) (hck : 
   simp only [solAlg, intervalBlock, Sol.sub, submatrixElement, blockParameter₂, MatrixVectorAlgebra.mk_u, dif_pos hj, ht]
   rw [mul_assoc, hinv, hsub, split, mul_comm (∏ i : Fin (n + 1) with c + j.1 + 1 < i.1 ∧ i.1 ≤ c + k, y' i i)]
 
-theorem diag_inv {R : Type} [CommRing R] {x : D.K.G → El n R} (h1 : x 1 = 1) (hmul : ∀ g h, x (g * h) = groupLaw₂ 0 (x g) (x h))
-    (g : D.K.G) (i : Fin (n + 1)) : (x g).y i i * (x g⁻¹).y i i = 1 := by
-  have e := congrArg (fun x : El n R => x.y i i) (hmul g g⁻¹)
-  simp only [mul_inv_cancel, h1, El.one_y, groupLaw₂, triangularAlgebraMul_zero_apply_diag] at e
-  simpa using e.symm
-
-def dualHom {L U : Type} [CommRing L] [CommRing U] [Algebra O L] [Algebra O U] (f : L →ₐ[O] U) {s : Set L} (d : L →ₗ[O] U)
-    (hd : d ∈ Tan f s) : L →ₐ[O] DualNumber U where
-  toFun r := dl (f r) (d r)
-  map_one' := by
-    have h1 : d 1 = 0 := by
-      have := hd.1 1 1
-      simp only [mul_one, map_one, one_mul] at this
-      simpa using this
-    simp [dl, h1]
-  map_mul' a b := by
-    refine TrivSqZeroExt.ext ?_ ?_
-    · simp [dl]
-    · simp only [dl, TrivSqZeroExt.snd_add, TrivSqZeroExt.snd_inl, TrivSqZeroExt.snd_inr, zero_add, TrivSqZeroExt.snd_mul,
-        TrivSqZeroExt.fst_add, TrivSqZeroExt.fst_inl, TrivSqZeroExt.fst_inr, add_zero, smul_eq_mul, MulOpposite.smul_eq_mul_unop,
-        MulOpposite.unop_op, hd.1 a b]
-      ring
-  map_zero' := by simp [dl]
-  map_add' a b := by
-    refine TrivSqZeroExt.ext ?_ ?_ <;> simp [dl]
-  commutes' r := by
-    have h1 : d 1 = 0 := by
-      have := hd.1 1 1
-      simp only [mul_one, map_one, one_mul] at this
-      simpa using this
-    have : d (algebraMap O L r) = 0 := by rw [Algebra.algebraMap_eq_smul_one, map_smul, h1, smul_zero]
-    refine TrivSqZeroExt.ext ?_ ?_ <;> simp only [dl, this, AlgHom.commutes, TrivSqZeroExt.fst_add, TrivSqZeroExt.fst_inl,
-      TrivSqZeroExt.fst_inr, TrivSqZeroExt.snd_add, TrivSqZeroExt.snd_inl, TrivSqZeroExt.snd_inr, add_zero] <;> rfl
-
-theorem dualSolution_map_eq_map_dualHom {m : ℕ} {U : Type} [CommRing U] [Algebra O U] (f : 𝒰 O D.K m →ₐ[O] U) {s : Set (𝒰 O D.K m)}
-    (d : 𝒰 O D.K m →ₗ[O] U) (hd : d ∈ Tan f s) :
-    dualSolution ((uS O D.K m).map f) ((uS O D.K m).map d) = (uS O D.K m).map (dualHom f d hd) := rfl
-
-
 section SubAny
 open IsLocalRing Polynomial
 

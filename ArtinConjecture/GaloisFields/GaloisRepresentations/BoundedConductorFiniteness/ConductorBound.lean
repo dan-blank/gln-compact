@@ -27,34 +27,4 @@ theorem isCond_unique {x : LocalCorrespondence.LF} {n : ℕ} {V : WD x n} {f f' 
   have := (h.2 L hL).symm.trans (h'.2 L hL)
   exact_mod_cast this
 
-theorem cond_bound (hLLC : LocalCorrespondence.LLC) (hC : WeilDeligneDictionary.Conductors) {a : LocalCorrespondence.ArtinMapFamily} {ε : LocalCorrespondence.EpsilonFactorFunction} {r : LocalCorrespondence.Rec} (hL : LocalCorrespondence.IsLocalLanglandsData a ε r)
-    (x : LocalCorrespondence.LF) (D : LocalCorrespondence.Ms x) (n c : ℕ) : ∃ C : ℕ, ∀ (m : ℕ) (U : WD x m), m ≤ n → ArtinGalois.LocalGlobalCompatibilityInputs.CondLe ε D U c →
-      ∃ f, WeilDeligneDictionary.IsCond U f ∧ f ≤ C := by
-  obtain ⟨d, hd⟩ := hC.2.1 x D
-  refine ⟨c + n * d.natAbs, fun m U hm hU => ?_⟩
-  obtain ⟨Φ, hΦ⟩ := (hLLC.2.1.1 x).2.2
-  obtain ⟨f, c', hf, hc', he⟩ := (hC.2.2 a ε r hL).1 x D m U Φ d hΦ hd
-  obtain ⟨b, f', hf', he'⟩ := hU Φ hΦ
-  refine ⟨f, hf, ?_⟩
-  have h0 := (he 0).symm.trans (he' 0)
-  simp only [mul_zero, neg_zero, Complex.cpow_zero, mul_one] at h0
-  have h1 := (he 1).symm.trans (he' 1)
-  rw [h0] at h1
-  have hb : b ≠ 0 := h0 ▸ hc'
-  have h2 := mul_left_cancel₀ hb h1
-  have h3 : ((f : ℤ) + m * d) = f' := by
-    apply cpow_int_inj x
-    rw [← h2]; push_cast; ring_nf
-  have : (m : ℤ) * d ≥ -(n * d.natAbs) := by
-    have h4 : (m : ℤ) * d ≥ -((m : ℤ) * d.natAbs) := by
-      rw [Int.natCast_natAbs]
-      nlinarith [neg_abs_le d, (by positivity : (0 : ℤ) ≤ m)]
-    have : (m : ℤ) * d.natAbs ≤ n * d.natAbs := by
-      exact mul_le_mul_of_nonneg_right (by exact_mod_cast hm) (by positivity)
-    linarith
-  have : (f : ℤ) ≤ c + n * d.natAbs := by
-    have := abs_le.mp hf'
-    linarith [this.2]
-  exact_mod_cast this
-
 end ArtinGaloisProofs.BoundedConductorFiniteness₂

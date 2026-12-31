@@ -63,9 +63,6 @@ theorem comm_fix {z : PadicHodge.Qp p} {m : ℕ} (m0 : m ≠ 0) (hz : z ^ m = 1)
   rw [← AlgEquiv.mul_apply g, mul_inv_cancel, AlgEquiv.one_apply, ← AlgEquiv.mul_apply, mul_inv_cancel,
     AlgEquiv.one_apply]
 
-theorem comm_deg (g h : PadicHodge.Γ p) : Deg (g * h * g⁻¹ * h⁻¹) 0 0 :=
-  TotallyRealModularity.FontaineLaffaille.h.deg_of' fun _ ⟨_, hn, hw⟩ => comm_fix (TotallyRealModularity.FontaineLaffaille.h.n0 hn) hw g h
-
 theorem fix_q {g : PadicHodge.Γ p} (hg : Deg g 0 0) {z : PadicHodge.Qp p} {q : ℕ} (q1 : 1 ≤ q) (hq : (q - 1).Coprime p)
     (hz : z ^ q = z) : g z = z := by
   rcases eq_or_ne z 0 with rfl | z0

@@ -1,9 +1,11 @@
-import ArtinConjecture.AllFields.Lifts.Classicality.AutomorphicDefs
+import ArtinConjecture.AllFields.Assembly.Induction.FlagsLatticesDefs
 import ArtinConjecture.AllFieldsProofs.GaloisRepresentations.BalancedRepresentations.Main
 import ArtinConjecture.AllFieldsProofs.GaloisRepresentations.BalancedRepresentations.DeterminantPower
 import ArtinConjecture.AllFieldsProofs.GaloisRepresentations.BalancedRepresentations.RelativeChebotarevEigenvalues
 import ArtinConjecture.AllFieldsProofs.GaloisRepresentations.BalancedRepresentations.PureCharacterWeight
-import ArtinConjecture.AllFieldsProofs.AutomorphicForms.ClozelConjugation.InfinitesimalCharacterUniqueness
+import Functoriality.Statements.AutomorphicForms.ModelComparison.Archimedean
+import ArtinConjecture.SolubleLayers.AutomorphicForms.ClozelRationality.Clozel
+import Functoriality.Statements.AutomorphicForms.IsobaricSums.TransferStatements
 import ArtinConjecture.GaloisFields.AutomorphicForms.TotallyComplexCohomology.ParameterInduction
 noncomputable section
 open NumberField ArtinAllFieldsProofs.Top Polynomial
@@ -54,21 +56,6 @@ lemma exists_roots (v : Pl K) (e : Fin (n + 1) → ℂ) : ∃ A : Multiset ℂ, 
   have c : A.card = n + 1 := by rw [← h.monic.1, (IsAlgClosed.splits Q).natDegree_eq_card_roots, ← hA, Multiset.card_map]
   exact ⟨A, c, (h.iff (isPoly_hecke c)).1 (by simp only [hecke_eq, smul_eq_mul, hA]; exact (IsAlgClosed.splits Q).eq_prod_roots_of_monic h.monic.2)⟩
 
-lemma bridge (P : AutomorphicRepresentationsGL.Cusp K (Fin N)) (hN : 0 < N) {k : (K →+* ℂ) → Fin N → ℤ} (w : P.Wt fun τ i => -k τ i.rev - ((N : ℤ) - 1 - (i : ℕ))) :
-    ∃ π : AutomorphicRepresentation.Rep K N, π.Cuspidal ∧ HasWt π k ∧ ∀ v : Pl K, (P.loc v).Sph → π.HasSatakeParameters v (AutomorphicTensorProduct.sat (P.loc v)) := by
-  obtain ⟨e, he⟩ := RamanujanSelberg.exists_adelicModelComparison K N
-  obtain ⟨π, hπ⟩ := AutomorphicRepComparison.upR K N e he hN P
-  obtain ⟨hc, hV, -, -, -, hS, -⟩ := AutomorphicRepComparison.ofR K N e he hN π P hπ
-  obtain ⟨φ, m, no⟩ := SetLike.exists_of_lt π.irr.2.2.1
-  refine ⟨π, hc, fun τ => ⟨φ, m, no, ?_⟩, fun v hv => (hS v _).2 ⟨hv, rfl⟩⟩
-  obtain ⟨ψ, hψ, rfl⟩ := hV.subset m
-  have := ArtinAllFieldsLemmas.ClozelConjugationNormTwist.inf_twist e he P ((1 - N) / 2) hψ τ
-  push_cast at this
-  refine (congrArg (RamanujanSelberg.HasInfinitesimalCharacter τ _) ?_).mp this
-  conv_rhs => rw [← Multiset.map_univ_val_equiv Fin.revPerm]
-  rw [(w τ).2, Multiset.map_map, Multiset.map_map]
-  exact Multiset.map_congr rfl fun i _ => by simp [AutomorphicRepresentationsGL.rhoB]; ring
-
 variable [IsTotallyComplex K]
 
 lemma sph_of (hN : 0 < N) {L : ArithmeticGroupCohomology.Level ℂ (ArithmeticGroupCohomology.GLa K N)} {T : Type} [CommRing T] [Algebra ℂ T] {a : L.Act T} {θ : T →ₐ[ℂ] ℂ} (hL : ArtinGalois.RCt.IsLevelOutsideGL L S)
@@ -86,33 +73,5 @@ lemma sph_of (hN : 0 < N) {L : ArithmeticGroupCohomology.Level ℂ (ArithmeticGr
   have e := eig t (ArithmeticGroupCohomology.dbl ℂ (.id _) (SymplecticTransfer.IntegralGLSubgroup v (Fin N)) (UnitaryTraceFormula.tk v N j)) (by rw [← AutomorphicCohomology.DoubleCosetOrbitIsotypic.dbl_map _ _ _ f]; exact ht)
   rw [AutomorphicCohomology.DoubleCosetOrbitIsotypic.act_dbl _ _ _ f] at e
   exact smul_left_injective ℂ y0 (e.symm.trans (c.2.2.2.2.1 y ((Representation.mem_invariants _ _).2 fun u => hy u u.2) j l))
-
-theorem cusp_of (top : ArtinAllFieldsProofs.P3_11.WeightBalancedTopDegreeCuspidal) (ι : Ql p ≃+* ℂ) {r : DworkFamily.St.Rep p (n + 1)} (rep : DworkFamily.St.IsRep K r) (irr : RegularReciprocity.St.Irr K r)
-    {k : (K →+* ℂ) → Fin (n + 1) → ℤ} {θ : Pl K × Fin (n + 1) → Ql p}
-    (hecke : ∀ v ∉ S, ∀ (P : Ideal Zb) g, P.IsMaximal → v.asIdeal = P.under (𝓞 K) → DworkFamily.St.IsFrob K P g⁻¹ → ∀ i : Fin (n + 1),
-      (r g).val.charpoly.coeff (n - i) = (-1) ^ (i.1 + 1) * (Ideal.absNorm v.asIdeal : Ql p) ^ (i.1 + 1).choose 2 * θ (v, i))
-    (h : Occurs k S fun x => ι (θ x)) : ∃ π : AutomorphicRepresentation.Rep K (n + 1), π.Cuspidal ∧ HasWt π k ∧
-      ∀ v ∉ S, ∀ P : Ideal Zb, P.IsMaximal → v.asIdeal = P.under (𝓞 K) → ∃ a, π.HasSatakeParameters v a ∧ RegularReciprocity.St.MatchAt ι 0 r P v a := by
-  obtain ⟨V, _, _, ρ, L, T, _, _, a, t, s, m, wt, lev, sph, nd, deg, eig⟩ := h
-  have mat {v} (hv : v ∉ S) {P : Ideal Zb} (mx : P.IsMaximal) (un : v.asIdeal = P.under (𝓞 K)) {A : Multiset ℂ} (c : A.card = n + 1)
-      (e : ∀ i : Fin (n + 1), t (s v (i + 1)) = UnitaryTraceFormula.ev v (n + 1) (i + 1) A) : RegularReciprocity.St.MatchAt ι 0 r P v A := fun f hf => by
-    have := ((isPoly_hecke (v := v) c).iff (e' := fun i => ι (θ (v, i))) (Q' := (r f⁻¹).val.charpoly.map ι.toRingHom)
-      ⟨⟨by simp, (Matrix.charpoly_monic _).map _⟩, fun i => by rw [coeff_map, hecke v hv P f⁻¹ mx un (by rwa [inv_inv])]; simp⟩).2
-      fun i => (e i).symm.trans (eig v hv i)
-    ext; simp [this]
-  have bal := ArtinAllFieldsProofs.P3_11.irreducibleBalancedGaloisChar_of ArtinAllFieldsProofs.P3_11.galoisCharChebotarev_holds ArtinAllFieldsProofs.P3_11.galoisCharFiniteOrder_holds ArtinAllFieldsProofs.P3_11.balancedOfPadicAvatars_holds p ι K _ r rep irr (fun v j => t (s v j)) (by
-    filter_upwards [S.eventually_cofinite_notMem, (Ideal.finite_factors (I := .span {(p : 𝓞 K)})
-      (by simpa using (Fact.out : p.Prime).ne_zero)).eventually_cofinite_notMem] with v hv hp
-    obtain ⟨P, mx, ⟨un⟩⟩ := Ideal.exists_maximal_ideal_liesOver_of_isIntegral (S := Zb) v.asIdeal
-    obtain ⟨A, c, e⟩ := exists_roots v fun i : Fin (n + 1) => t (s v (i + 1))
-    refine ⟨P, A, mx, by simpa [un] using hp, un, mat hv mx un c e, ?_⟩
-    rintro (_ | j) m
-    · simp at m
-    · exact e ⟨j, (Finset.mem_Icc.1 m).2⟩)
-  obtain ⟨-, P, w, loc⟩ := top K _ n.succ_pos _ V ρ L S T a t s m wt lev sph nd bal deg
-  obtain ⟨π, c, w, sat⟩ := bridge P n.succ_pos w
-  refine ⟨π, c, w, fun v hv Q mx un => ?_⟩
-  obtain ⟨u, c, e⟩ := sph_of n.succ_pos lev loc hv
-  exact ⟨_, sat v u, mat hv mx un c fun i => e _ i.2 _ (sph v hv _ (Finset.mem_Icc.2 ⟨Nat.succ_pos _, i.2⟩))⟩
 
 end ArtinAllFields.GaloisLifts.Classicality₂.BalancedEigensystem

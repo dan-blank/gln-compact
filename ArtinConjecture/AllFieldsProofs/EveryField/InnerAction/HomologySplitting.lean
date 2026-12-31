@@ -14,10 +14,6 @@ theorem comm_apply {Y Y' : ArtinAllFields.OperatorCalculus.Cx F} (A : Y ⟶ Y') 
   have h := congrArg (fun f => f.hom v) (A.comm a b)
   exact h
 
-theorem d_apply_d_apply (Y : ArtinAllFields.OperatorCalculus.Cx F) (a b c : ℤ) (v : Y.X a) : (Y.d b c).hom ((Y.d a b).hom v) = 0 := by
-  have h := congrArg (fun f => f.hom v) (Y.d_comp_d a b c)
-  exact h
-
 structure Split (Y : ArtinAllFields.OperatorCalculus.Cx F) (i : ℤ) (m : ℕ) where
   z : Fin m → Y.X i
   π : Fin m → (Y.X i →ₗ[F] F)

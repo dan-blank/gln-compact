@@ -73,12 +73,6 @@ theorem IsSumS.congr {𝔬 : FieldChoices 𝔨 𝔫} {𝒯 : Torus u.K} {N : ℕ
     rw [eq]
     exact .smul c.1 c.isUnit h₀
 
-theorem IsSumS.cast {𝔬 : FieldChoices 𝔨 𝔫} {𝒯 : Torus u.K} {N : ℕ} {w : Fin N → ℤ} {ω : 𝕆 R} {Θ : Sys D.K R} (h : IsSumS (W := W) S 𝔬 𝒯 N w ω Θ)
-    {N' : ℕ} (e : N = N') {w' : Fin N' → ℤ} (hw : ∀ i, w' (Fin.cast e i) = w i) : IsSumS (W := W) S 𝔬 𝒯 N' w' ω Θ := by
-  subst e
-  obtain rfl : w' = w := funext fun i => by simpa using hw i
-  exact h
-
 theorem IsSumS.mild {𝔬 : FieldChoices 𝔨 𝔫} {𝒯 : Torus u.K} {k₀ : Type} [Field k₀] [NumberField k₀] (Q : L.Op.Quad p k₀ 𝔨.𝔈) (root : ∃ ζ : u.K, IsPrimitiveRoot ζ p)
     {ι : 𝕆 R →+* C} (pt : IsCoefficientCompatiblePoint (baseCoefficientHom ((MC.const W R).comp (Big.j u))) ι)
     (hW : ∀ y : L.Op.Witt p, restrictToBase ι (algebraMap _ R y) = algebraMap ℂ_[p] C (y : ℂ_[p]))

@@ -47,25 +47,6 @@ theorem hasPolar_frac {ε : ℝ} {r : ι → ℝ} (e0 : 0 < ε) (r0 : ∀ i, 0 <
     exact AlexanderSpanierDeRhamCochain.deg_mul (AlexanderSpanierDeRhamCochain.deg_mul (AlexanderSpanierDeRhamCochain.deg_fn _) (AlexanderSpanierDeRhamCochain.deg_fn _)) (AlexanderSpanierDeRhamCochain.deg_mul (AlexanderSpanierDeRhamCochain.deg_step hg.finite) (rep_symb p r0 z).1)
   · simpa only [sub_mul, mul_sub, mul_assoc] using AlexanderSpanierDeRhamCochain.mul_null (AlexanderSpanierDeRhamCochain.var u) (n x hx)
 
-theorem CochainSymbols.small_radii : ∀ᶠ δ in 𝓝[>] 0, ∀ x ∈ spec D, (∀ i, x (Hol.mk D (z i)) ≤ δ) → (∀ᶠ y in 𝓝 x, g y = g x) ∧ (g x ≠ 0 → δ < x (Hol.mk D w)) := by
-  obtain ⟨K, sK, cK, hK⟩ := hg.supp
-  have a := shrink (O := {x | ∀ᶠ y in 𝓝 x, g y = g x}) cK fun x k z =>
-    (hg.const x (sK k) z).eventually_nhds.mono fun _ h => h.mono fun _ e => e.trans h.self_of_nhds.symm
-  have b := shrink (z := Option.elim' (Hol.mk D w) fun i => Hol.mk D (z i)) (O := {x | g x = 0}) cK fun x k e =>
-    (hg.const x (sK k) fun i => e (some i)).mono fun _ q => q.trans (by
-      obtain ⟨a, rfl⟩ := (zeros_eq h.zeros).le ⟨sK k, fun i => e (some i)⟩
-      rw [hg.eq]; exact not_imp_not.1 (h.ne a) ((Hol.ev_mk h.den _).symm.trans (norm_eq_zero.1 (e none))))
-  filter_upwards [a, b] with δ a b x hx t
-  by_cases k : x ∈ K
-  · exact ⟨a x k t, fun n => not_le.1 fun l => n (b x k (Option.forall.2 ⟨l, t⟩))⟩
-  · rw [(hK x ⟨hx, k⟩).eq_of_nhds]; exact ⟨hK x ⟨hx, k⟩, absurd rfl⟩
 end
 
-theorem polar_frac [TopologicalSpace V] {z : ι → X → ℂ_[p]} {v : V → X} {Ψ : V → ℂ_[p]} {u w : X → ℂ_[p]} (h : D.FractionHypotheses z v Ψ u w)
-    {g} (hg : IsTube (spec D) (fun i => Hol.mk D (z i)) (cpt D ∘ v) Ψ g) :
-    ∃ δ > 0, ∀ ε ∈ Set.Ioo 0 δ, ∀ r : ι → ℝ, (∀ i, r i ∈ Set.Ioo 0 δ) →
-      polar D (AlexanderSpanierDeRhamCochain.var (Hol.mk D u) * AlexanderSpanierDeRhamCochain.inv ε (Hol.mk D w) * (AlexanderSpanierDeRhamCochain.step g * AlexanderSpanierDeRhamCochain.symbol r fun i => Hol.mk D (z i))) = D.frac z v Ψ u w :=
-  let ⟨δ, H, d0⟩ := ((CochainSymbols.small_radii h hg).and self_mem_nhdsWithin).exists
-  ⟨δ, d0, fun _ e _ r => polar_eq (hasPolar_frac h hg e.1 (fun i => (r i).1) fun x hx t =>
-    (H x hx fun i => (t i).trans (r i).2.le).imp_right fun h n => e.2.trans (h n))⟩
 end ArtinSoluble.L.BerkovichSpaces

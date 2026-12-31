@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.TraceFormula.SplitOrbitalIntegrals.SkewProduct
+import ArtinConjecture.GaloisFields.TraceFormula.SplitOrbitalIntegrals.JointIntegrability
 set_option autoImplicit false
 open NumberField IsDedekindDomain MeasureTheory Matrix Filter
 open scoped Classical ComplexConjugate Topology

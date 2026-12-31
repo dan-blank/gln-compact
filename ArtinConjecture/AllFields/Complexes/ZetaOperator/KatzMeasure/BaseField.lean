@@ -3,7 +3,7 @@ import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Stages.Places
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Zeta.Cochains
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.StatementOrdinary
 import ArtinConjecture.AllFields.Monodromy.CharacterPoints
-import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.FlipExists
+import ArtinConjecture.SolubleLayers.PadicPeriods.HondaFormalModule.UniversalCover
 noncomputable section
 open scoped Classical
 open NumberField Filter Topology

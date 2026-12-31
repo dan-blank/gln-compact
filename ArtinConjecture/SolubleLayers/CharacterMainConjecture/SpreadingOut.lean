@@ -37,10 +37,6 @@ theorem van_map_iff [IsDomain R'] [Infinite R'] (f : R →+* R') (φ : Λ →+* 
   refine forall_congr' fun d => ?_
   by_cases h : (generic Φ φ m).coeff d = 0 <;> simp [MvPolynomial.coeff_map, h]
 
-theorem van_mul_iff [IsDomain R] {φ : Λ →+* R} {W : ∀ a, Submodule R (N a → R)} (d : Λ) :
-    Van (.C d * Φ) φ W ↔ (φ d ≠ 0 → Van Φ φ W) := by
-  by_cases h : φ d = 0 <;> simp [Van, h]
-
 variable {p : ℕ} [Fact p.Prime] {𝕂 σ : Type} [NormedField 𝕂] [NormedAlgebra (PadicAlgCl p) 𝕂] [Fintype σ]
 
 variable (𝕂 σ) in
@@ -116,13 +112,6 @@ theorem exists_coeffs (hb : ∀ a i j, Bdd (𝔟 a i j)) : ∃ s : Set (bdd B.F 
   refine eventually_congr ((eventually_all.2 h2).mono fun n e => ?_)
   simp only [e]
   exact van_map_iff ((Pi.evalRingHom _ n).comp ((RingHom.snd _ _).comp (takes B).val.toRingHom)) u m
-
-theorem C3_1a (hb : ∀ ξ, IsOfFinOrder ξ → ∀ a, HasBoundaryValue B ℓ 𝓕 (W a) (𝔟 a) (χ * ξ))
-    (h : ∀ ξ, IsOfFinOrder ξ → Van Φ (y (χ * ξ)) (W · (χ * ξ))) : Van Φ tw fun a => rows (𝔟 a) := by
-  obtain ⟨s, h1, h2⟩ := exists_coeffs Φ h𝓕 ht W fun a => (hb 1 .one a).1
-  refine h1.2 fun c hc => P1_1b c.2 χ fun ξ hξ => (h2 _ (hb ξ hξ)).1 (.of_forall fun n => ?_) c hc
-  rw [mul_left_comm]
-  exact h _ ((B.isOfFinOrder_θ ℓ n).mul hξ)
 
 theorem C3_1b (hb : ∀ a, HasBoundaryValue B ℓ 𝓕 (W a) (𝔟 a) χ) (h : Van Φ tw fun a => rows (𝔟 a)) :
     ∀ᶠ n in 𝓕, Van Φ (y (B.θ ℓ n * χ)) (W · (B.θ ℓ n * χ)) := by

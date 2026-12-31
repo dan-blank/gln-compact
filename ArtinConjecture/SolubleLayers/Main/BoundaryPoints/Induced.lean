@@ -53,43 +53,4 @@ theorem regAt {T A₀ ι : Type} [CommRing T] [CommRing A₀] [IsDomain A] [Fint
       Polynomial.eq_rootMultiplicity_map hk, ← Matrix.charpoly_map, map_one, map_one] at hφ
 end
 
-open Polynomial in
-theorem choose_add {e k : ℕ} (h : e < p ^ k) (n m : ℕ) : ((n + p ^ k * m).choose e : ZMod p) = n.choose e := by
-  induction m with
-  | zero => simp
-  | succ m ih =>
-    rw [← ih, mul_add_one, ← add_assoc, ← coeff_X_add_one_pow, pow_add, add_pow_char_pow, one_pow, mul_add, mul_one, coeff_add,
-      coeff_mul_X_pow', if_neg h.not_ge, zero_add, coeff_X_add_one_pow]
-
-open MvPowerSeries in
-theorem universalCharacterModP_eq (S : R.Setting p) (a : GQ → Fin S.d → ℤ_[p]) (g : GQ) : ArtinGalois.Data.universalCharacterModP a g = S.θ₀ (.ofAdd (a g)) := by
-  refine MvPowerSeries.ext fun e => ?_
-  change ∏ i, ArtinGalois.Data.padicBinomModP (a g i) (e i) = _
-  generalize a g = x
-  have lt : ∀ k, k < p ^ (k + 1) := fun k => k.lt_succ_self.trans (Nat.lt_pow_self hp.out.one_lt)
-  obtain ⟨n, y, hx, hn⟩ : ∃ (n : Fin S.d → ℕ) (y : Fin S.d → ℤ_[p]), x = ∑ i, n i • Pi.single i 1 + p ^ (e.degree + 1) • y ∧
-      ∀ i, ArtinGalois.Data.padicBinomModP (x i) (e i) = (n i).choose (e i) := by
-    choose y hy using fun i => Ideal.mem_span_singleton.1 (PadicInt.appr_spec (e.degree + 1) (x i))
-    refine ⟨fun i => (x i).appr (e.degree + 1), y, funext fun i => by simp [Pi.single_apply, ← hy], fun i => ?_⟩
-    have le : e i + 1 ≤ e.degree + 1 := Nat.succ_le_succ (e.le_degree i)
-    obtain ⟨m, hm⟩ := PadicInt.dvd_appr_sub_appr (x i) _ _ le
-    rw [ArtinGalois.Data.padicBinomModP, ← choose_add (lt (e i)) _ m, ← hm, Nat.add_sub_cancel' (PadicInt.appr_mono _ le)]
-  have : CharP (MvPowerSeries (Fin S.d) (ZMod p)) p := charP_of_injective_ringHom (C (σ := Fin S.d) (R := ZMod p)).injective p
-  obtain ⟨z, z0, hz⟩ : ∃ z, constantCoeff z = 0 ∧ (S.θ₀ (.ofAdd y)).1 = 1 + z :=
-    ⟨(S.θ₀ (.ofAdd y)).1 - 1, by simp [S.constantCoeff_θ₀], by ring⟩
-  simp only [hn]
-  simp only [hx, ofAdd_add, ofAdd_sum, ofAdd_nsmul, map_mul, map_prod, map_pow, Units.val_mul, Units.coe_prod, Units.val_pow_eq_pow_val, S.θ₀_single]
-  rw [hz, add_pow_char_pow, one_pow, mul_add, mul_one, map_add, coeff_of_lt_order (f := _ * z ^ _)
-    ((Nat.cast_lt.2 (lt _)).trans_le ((le_order_pow_of_constantCoeff_eq_zero _ z0).trans (le_add_self.trans le_order_mul))), add_zero]
-  have k : ∀ i, (1 + X i : MvPowerSeries (Fin S.d) (ZMod p)) ^ n i = ∑ k ∈ Finset.range (n i + 1), monomial (.single i k) ((n i).choose k : ZMod p) :=
-    fun i => by
-      rw [add_comm, add_pow]
-      exact Finset.sum_congr rfl fun k _ => by rw [one_pow, mul_one, ← nsmul_eq_mul', X_pow_eq, ← map_nsmul, nsmul_one]
-  simp only [k, Finset.prod_univ_sum, prod_monomial, map_sum]
-  rw [Finset.sum_eq_single ⇑e (fun b _ h => coeff_monomial_ne (fun k => h (by rw [k]; ext; simp [Finsupp.single_apply])) _)]
-  · simp
-  · intro h
-    obtain ⟨i, h⟩ : ∃ i, n i < e i := by simpa using h
-    rw [Finset.prod_eq_zero (Finset.mem_univ i) (by simp [Nat.choose_eq_zero_of_lt h])]; simp
-
 end ArtinSoluble.Main.CrystallineBoundaryPoints

@@ -87,23 +87,6 @@ theorem test_level (t : IsTest S U) (h : S ≤ T) : IsTest T U :=
 theorem fresh_of_le (h : Fresh v T) (l : S ≤ T) : Fresh v S :=
   ⟨fun a => h.notMem (T.mem_primes.2 (l (S.mem_primes.1 a))), h.deep, h.split⟩
 
-theorem rich_sep_fresh (h : IsFrobeniusDense 𝒮) (S : F.Lev) : IsFrobeniusDense {w ∈ 𝒮 | Fresh w S} := by
-  intro S' U t
-  obtain ⟨w, hw, f, hU⟩ := h (S ⊔ S') U (test_level t le_sup_right)
-  exact ⟨w, ⟨hw, fresh_of_le f le_sup_left⟩, fresh_of_le f le_sup_right, hU⟩
-
-theorem rich_sep_frob_mem_of_dense (h : IsFrobeniusDense 𝒮) (t : IsTest S U) (hd : {g | F.ε g = 1} ⊆ closure {g ∈ U | F.ε g = 1}) :
-    IsFrobeniusDense {w ∈ 𝒮 | frob w ∈ U} := by
-  intro S' U' t'
-  have a := test_level (T := S ⊔ S') t le_sup_left
-  have a' := test_level (T := S ⊔ S') t' le_sup_right
-  obtain ⟨g, hg, he⟩ := t'.meets
-  obtain ⟨x, hx', hx, hxe⟩ := mem_closure_iff.1 (hd he) U' t'.isOpen hg
-  have tt : IsTest (S ⊔ S') (U ∩ U') := ⟨t.isOpen.inter t'.isOpen, fun g hg k => ⟨t.conj g hg.1 k, t'.conj g hg.2 k⟩,
-    fun g hg k hk => ⟨a.level g hg.1 k hk, a'.level g hg.2 k hk⟩, x, ⟨hx, hx'⟩, hxe⟩
-  obtain ⟨w, hw, f, hU⟩ := h _ _ tt
-  exact ⟨w, ⟨hw, hU.1⟩, fresh_of_le f le_sup_right, hU.2⟩
-
 theorem exists_pow_mem_nhds {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
     (g : G) {N : Set G} (hN : N ∈ nhds (1 : G)) : ∃ n : ℕ, 0 < n ∧ g ^ n ∈ N := by
   obtain ⟨c, hc⟩ := exists_clusterPt_of_compactSpace (Filter.map (fun n : ℕ => g ^ n) Filter.atTop)

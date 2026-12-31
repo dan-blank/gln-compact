@@ -86,14 +86,9 @@ def FullEx {d9 : I9 d8} (d10 : AuxiliaryFieldDatum d9) : Prop := ∀ S x₀ x₁
   ∃ gs₀ : Finset AbsGaloisRat, (∀ g ∈ gs₀, Data.Refl d9.F (d9.K ⊔ d10.Ω) d2.ω g ∧ General (p := p) d2.E g) ∧
     ∀ d11 : ReflectionTowerDatum d10, gs₀ ⊆ d11.gs → ∀ Q : ℕ → FrobeniusTameData d11.gs, (∀ m g, (Q m).P g = d11.q g m) → (∀ m, (Q m).Ok p m d9.F) →
       ∀ᶠ m in Filter.atTop, S.Full (Q m).φ
-def LinkAt (d8 : I8 d7) : Prop := ∃ d9 : I9 d8, ∀ d10 : AuxiliaryFieldDatum d9, ∃ S x₀ x₁ r₀ r₁, AtData d10 S x₀ x₁ r₀ r₁ ∧
-  ∃ gs₀ : Finset AbsGaloisRat, (∀ g ∈ gs₀, Data.Refl d9.F (d9.K ⊔ d10.Ω) d2.ω g ∧ General (p := p) d2.E g) ∧
-    ∀ d11 : ReflectionTowerDatum d10, gs₀ ⊆ d11.gs → ∀ Q : ℕ → FrobeniusTameData d11.gs, (∀ m g, (Q m).P g = d11.q g m) → (∀ m, (Q m).Ok p m d9.F) →
-      ∃ ρ, IsLink S x₀ x₁ r₀ r₁ Q ρ
 end out
 def AllData (X : ∀ (p : ℕ) [Fact p.Prime] (d1 : I1) (d2 : I2 d1) (d3 : I3 p d1 d2) (d4 : I4 d3) (d5 : I5 d4) (d6 : I6 d5)
     (d7 : I7 d6), I8 d7 → Prop) : Prop := ∀ (p : ℕ) [Fact p.Prime] d1 d2 d3 d4 d5 d6 d7 d8, X p d1 d2 d3 d4 d5 d6 d7 d8
 def SetupAll : Prop := AllData fun _ _ _ _ _ _ _ _ _ d8 => Setup d8
 def FullAll : Prop := AllData fun _ _ _ _ _ _ _ _ _ d8 => ∀ (d9 : I9 d8) (d10 : AuxiliaryFieldDatum d9), FullEx d10
-def LinkAll : Prop := AllData fun _ _ _ _ _ _ _ _ _ d8 => LinkAt d8
 end ArtinGalois.BMid

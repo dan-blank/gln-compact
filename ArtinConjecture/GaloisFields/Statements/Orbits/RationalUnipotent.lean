@@ -22,8 +22,4 @@ def IsCoord (g : GlobalChoices k) (N : ℕ) (e : FixedAdelicUnipotent g N × ((Q
 def UnipotentProductMeasure (g : GlobalChoices k) (N : ℕ) (e : FixedAdelicUnipotent g N × ((QL.InertMiddleCoordinates N 0 → AntiInvariantAdeles g.c) × (QL.OffBlockIndex N 0 → RamanujanSelberg.Ad k)) ≃ᵐ AdelicUpperUnipotent k N)
     (ν : Measure (FixedAdelicUnipotent g N)) : Prop :=
   SigmaFinite ν ∧ SigmaFinite (μY g N 0) ∧ (g.Z N).μU = (ν.prod (μY g N 0)).map e
-def UnipotentFundamentalDomainExists : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (g : GlobalChoices k) (N : ℕ) e ν, IsCoord g N e → UnipotentProductMeasure g N e ν →
-  ∃ D, IsFundamentalDomain ((FixedRationalUnipotent g N).subgroupOf (FixedAdelicUnipotent g N)) D ν
-def UnipotentQuotientVolumeOne : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (g : GlobalChoices k) (N : ℕ) e ν D, IsCoord g N e → UnipotentProductMeasure g N e ν →
-  IsFundamentalDomain ((FixedRationalUnipotent g N).subgroupOf (FixedAdelicUnipotent g N)) D ν → ν D = 1
 end ArtinGalois.AutomorphicHeckeAnalysis.IdentityOrbitIntegral

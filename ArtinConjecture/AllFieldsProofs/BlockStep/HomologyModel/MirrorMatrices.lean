@@ -199,7 +199,6 @@ theorem pW_cons_apply (a : Y.W.X i) : ((pW op (ν :: x)).f i).hom a = ((op ν).W
   simp [pW, End.mul_def]
 theorem pX_cons_apply (a : Y.X.X i) : ((pX op (ν :: x)).f i).hom a = ((op ν).X.f i).hom (((pX op x).f i).hom a) := by
   simp [pX, End.mul_def]
-theorem map_op_eq_self : (x.map fun ν => (op ν).E) = x.map (fun ν => (op ν).E) := rfl
 theorem pW_incl_eq_incl_pB (b : Y.B.X i) : ((pW op x).f i).hom ((Y.incl.f i).hom b) = (Y.incl.f i).hom (((pB op x).f i).hom b) := by
   induction x with
   | nil => simp

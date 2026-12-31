@@ -21,8 +21,6 @@ theorem dF3 (f : Fn G M 3) (a b c e) :
     dF f ![a, b, c, e] = f ![b, c, e] - f ![a, c, e] + f ![a, b, e] - f ![a, b, c] := by
   simp only [dF_cons, dF_nil]; abel
 
-theorem closed0 {f : Fn G M 1} (d : dF f = 0) (x) : f x = f ![1] := by
-  rw [fin_one_fun_eq_vec x, ← sub_eq_zero, ← dF1, d]; rfl
 theorem closed1 {f : Fn G M 2} (d : dF f = 0) (a b) : f ![a, b] = f ![1, b] - f ![1, a] := by
   have := dF2 f 1 a b
   rw [d, Pi.zero_apply] at this
@@ -34,22 +32,6 @@ theorem IsCochain.equiv2 {f : Fn G M 2} (h : IsCochain ρ H N f) (g : K) (hg : (
     ρ g (f ![a, b]) = f ![g * a, g * b] := (h.equiv g hg _).symm.trans (congrArg f (fin_two_fun_eq_vec _))
 theorem IsCochain.equiv3 {f : Fn G M 3} (h : IsCochain ρ H N f) (g : K) (hg : (g : G) ∈ H) (a b c) :
     ρ g (f ![a, b, c]) = f ![g * a, g * b, g * c] := (h.equiv g hg _).symm.trans (congrArg f (fin_three_fun_eq_vec _))
-
-theorem evalCohomologyZero_injective : Injective (evalCohomologyZero ρ H N) := by
-  refine (injective_iff_map_eq_zero _).2 fun c hc => ?_
-  obtain ⟨f, d, rfl⟩ := Cx.cls_surj _ c
-  exact (Cx.cls_eq_zero _).2 ((Cx.mem_B_zero _).2 (Subtype.ext (funext fun x => (closed0 congr(($d).1) x).trans hc)))
-
-theorem range_evalCohomologyZero : LinearMap.range (evalCohomologyZero ρ H N) = Z0 ρ H := by
-  ext m
-  constructor
-  · rintro ⟨c, rfl⟩ g hg
-    obtain ⟨f, d, rfl⟩ := Cx.cls_surj _ c
-    exact (f.2.equiv g hg _).symm.trans (closed0 congr(($d).1) _)
-  · intro hm
-    refine ⟨(cx ρ H N).cls ⟨fun _ => m, ⟨default, fun _ _ _ => rfl⟩, fun g hg _ => (hm g hg).symm, fun _ _ _ => rfl,
-      by simp⟩ (Subtype.ext (funext fun x => ?_)), rfl⟩
-    rw [fin_two_fun_eq_vec x]; exact (dF1 _ _ _).trans (sub_self m)
 
 theorem IsCochain.inhomogeneousOneCochain_mem {f : Fn G M 2} (h : IsCochain ρ H N f) (d : dF f = 0) : inhomogeneousOneCochain K f ∈ Z1 ρ H := by
   refine ⟨h.smooth.imp fun U hU a u _ _ hu => hU _ _ fun i => ?_, fun a b ha _ => ?_⟩

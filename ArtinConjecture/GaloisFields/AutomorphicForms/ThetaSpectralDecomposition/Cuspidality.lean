@@ -293,7 +293,4 @@ theorem thetaTranslateCuspidal_of (hA : ThetaCuspidalityAnalytic) (hSC : ArtinGa
     · intro r hr hr' μ _ D hD y
       exact hcu r hr hr' μ D hD y
 
-theorem j_of (hA : ThetaCuspidalityAnalytic) : ArtinGalois.AutomorphicHeckeAnalysis.Sp.J := fun hFin hMem hC hSC hSp =>
-  reducedF hC (thetaTranslateCuspidal_of hA hSC) (spectralFinitenessCM_of hFin) hMem hSC hSp
-
 end ArtinGaloisProofs.ThetaSpectralExpansion

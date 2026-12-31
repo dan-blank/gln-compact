@@ -71,9 +71,6 @@ def fillLastSlotsCLM {d q n : ℕ} (h : d + q = n + (q + 1)) (V : Fin (q + 1) �
     calc ‖f fun k => Fin.append w V (Fin.cast h k)‖ ≤ ‖f‖ * ∏ k, ‖Fin.append w V (Fin.cast h k)‖ := f.le_opNorm _
       _ = ((∏ i, ‖V i‖) * ‖f‖) * ∏ i, ‖w i‖ := by rw [prod_fill]; ring
 
-lemma fillLastSlotsCLM_apply {d q n : ℕ} (h : d + q = n + (q + 1)) (V : Fin (q + 1) → E) (f : E [⋀^Fin (d + q)]→L[ℝ] F)
-    (w : Fin n → E) : fillLastSlotsCLM h V f w = f fun k => Fin.append w V (Fin.cast h k) := rfl
-
 lemma append_val {α : Type} {m q : ℕ} (u : Fin m → α) (v : Fin q → α) (k : Fin (m + q)) :
     Fin.append u v k = if h : (k : ℕ) < m then u ⟨k, h⟩ else v ⟨k - m, by omega⟩ := by
   refine Fin.addCases (fun j => ?_) (fun j => ?_) k
@@ -148,9 +145,6 @@ def alternatingPullbackCLM {E' : Type} [NormedAddCommGroup E'] [NormedSpace ℝ 
     refine (f.norm_compContinuousLinearMap_le g).trans (le_of_eq ?_)
     simp [mul_comm]
 
-lemma alternatingPullbackCLM_apply {E' : Type} [NormedAddCommGroup E'] [NormedSpace ℝ E'] (m : ℕ) (g : E →L[ℝ] E')
-    (f : E' [⋀^Fin m]→L[ℝ] F) (w : Fin m → E) : alternatingPullbackCLM m g f w = f fun i => g (w i) := rfl
-
 def alternatingPostcompCLM {F' : Type} [NormedAddCommGroup F'] [NormedSpace ℝ F'] (m : ℕ) (L : F →L[ℝ] F') :
     (E [⋀^Fin m]→L[ℝ] F) →L[ℝ] (E [⋀^Fin m]→L[ℝ] F') :=
   LinearMap.mkContinuous
@@ -161,9 +155,6 @@ def alternatingPostcompCLM {F' : Type} [NormedAddCommGroup F'] [NormedSpace ℝ 
     calc ‖L (f w)‖ ≤ ‖L‖ * ‖f w‖ := L.le_opNorm _
       _ ≤ ‖L‖ * (‖f‖ * ∏ i, ‖w i‖) := by gcongr; exact f.le_opNorm w
       _ = ‖L‖ * ‖f‖ * ∏ i, ‖w i‖ := by ring
-
-lemma alternatingPostcompCLM_apply {F' : Type} [NormedAddCommGroup F'] [NormedSpace ℝ F'] (m : ℕ) (L : F →L[ℝ] F')
-    (f : E [⋀^Fin m]→L[ℝ] F) (w : Fin m → E) : alternatingPostcompCLM m L f w = L (f w) := rfl
 
 theorem core' {d n q : ℕ} (hd : d = n + 1) (h : d + q = n + (q + 1)) (Ω : E → E [⋀^Fin (d + q)]→L[ℝ] F) (p : E)
     (hΩ : DifferentiableAt ℝ Ω p) (hcl : extDeriv Ω p = 0) (V1 : Fin d → E) (V2 : Fin (q + 1) → E) :

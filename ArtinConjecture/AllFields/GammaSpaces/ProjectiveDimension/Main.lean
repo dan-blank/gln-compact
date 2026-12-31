@@ -134,17 +134,6 @@ theorem finPd_restrictScalars [Finite Γ] (hΓ : IsPGroup p Γ) {k₀ : Type} [F
   · refine iff_of_false (fun H => h ?_) (fun H => h ?_) <;> refine (quasiIsoAt_of_finPd H).imp fun d H n hn => ?_
     exacts [(quasiIsoAt_map_iff_of_preservesHomology _ (ModuleCat.restrictScalars ι) n).1 (H n hn _), H n hn _]
 
-theorem finPd_iff_trivial [Finite Γ] (hΓ : IsPGroup p Γ) (f : P ⟶ Q) :
-    ConeFiniteProjDim f ↔ (∃ d, ∀ n, d < n → QuasiIsoAt (f.app (.star _)) n) ∧
-      ∃ d : ℤ, ∀ j ≤ d, Bij (der.map ((pack k _ _).map f)) (sg j ((Functor.const _).obj (.of k k))) := by
-  refine ⟨fun h => ⟨(quasiIsoAt_of_finPd h).imp fun d H n hn => H n hn _, h.imp fun d H j hj => H j hj _⟩, fun ⟨⟨a, ha⟩, d, hd⟩ => ?_⟩
-  have := Fintype.ofFinite Γ
-  obtain ⟨Z, hZ⟩ := exists_syzygy_zero_of_quasiIsoAt (a := a + d.natAbs) f fun n hn => ha n (by omega)
-  refine hZ.finPd (projective_of_trivial hΓ Z ?_)
-  obtain ⟨N, hN, hZ⟩ := hZ
-  obtain ⟨g, δ, hT⟩ := cone_triangle hN
-  exact (hZ.extZero_iff 0 _).1 (orth_of_bij hT (hd _ (by omega)) (hd _ (by omega)))
-
 theorem finPd_iff_borel (g : Γ) (hg : orderOf g = p) (gen : ∀ x, x ∈ Subgroup.zpowers g) (f : P ⟶ Q) {d : ℕ}
     (h : ∀ n, d < n → QuasiIsoAt (f.app (.star _)) n) :
     ConeFiniteProjDim f ↔ BorelHomologyInjective p (P.map (arr g)) (Q.map (arr g)) d (f.app _) ∧ BorelHomologySurjective p (P.map (arr g)) (Q.map (arr g)) (d + 1) (f.app _) := by

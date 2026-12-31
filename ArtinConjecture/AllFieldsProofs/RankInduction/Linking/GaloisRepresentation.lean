@@ -602,26 +602,6 @@ def condL₂ (C : Cut n) (ρ : ArtinSoluble.MatRep K (EntryCentralTwistIndex n) 
   smul_mem' := fun c {a} ⟨x, hx, ha⟩ => ⟨c • x, Submodule.smul_mem _ c hx, fun i => by
     funext g; simp only [Pi.smul_apply, Submodule.coe_smul, ha i, map_smul]⟩
 
-theorem mem_selmerLocalCondition_of_coboundary {K : Subgroup (𝔾 p)} {A₀ k : Type} [CommRing A₀] [Field k] [Algebra A₀ k] {σ : Type} (v : σ → Place p)
-    (X : K →* MatrixVectorAlgebra n k) (W Z U : Set (Place p)) (hU : ∀ i, v i ∈ U → ∀ g : K, (g : 𝔾 p) ∈ (v i).I → X g = 1)
-    (x : ∀ i, ArtinSoluble.MatRep.localOneCocycles A₀ (adjointTwistRep X) (v i))
-    (hx : ∀ i, (x i).1 ∈ (adjointTwistRep X).localOneCoboundaries (v i)) : x ∈ selmerLocalCondition (A₀ := A₀) v (adjointTwistRep X) W Z U := fun i => ⟨fun _ => hx i, fun _ g => by
-  obtain ⟨m, hm⟩ := hx i
-  rw [← hm]
-  simp only [ArtinSoluble.cobd_apply, ArtinSoluble.MatRep.lin_apply, Pi.sub_apply, Matrix.mulVec, dotProduct, Fintype.sum_sum_type]
-  simp [adjointTwistRep, adMat, coord, adL, basisV, ArtinSoluble.MatRep.loc], fun h g hg => by
-  obtain ⟨m, hm⟩ := hx i
-  rw [← hm]
-  funext a
-  simp only [ArtinSoluble.cobd_apply, ArtinSoluble.MatRep.lin_apply, ArtinSoluble.MatRep.loc, ArtinSoluble.MatRep.res, ArtinSoluble.MatRep.pull_apply]
-  rw [show (adjointTwistRep X) (Subgroup.inclusion inf_le_right g) = 1 by
-    show adMat (X _) = 1; rw [hU i h _ hg]; exact adMat_one]
-  simp⟩
 end Cond
-
-section Dual
-variable [𝔶.IsPrime]
-
-end Dual
 
 end ArtinAllFieldsProofs.TwoBlockLinking

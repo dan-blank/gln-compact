@@ -47,25 +47,6 @@ end
 
 variable {δ : S.Tor (n + 2) →ₜ* Γ}
 
-theorem rung [IsCNL R] [PComplete p R] [IsCM R] (h : Pa.IsSeedWord δ x.centre z) (pol : Sd.Pol δ z) (fl : x.Flat) {𝔯₀ v}
-    (df : OperatorCalculus.Defines x (maximalIdeal R) (Pa.on (δ.comp (S.trunc _)) e (Pa.down δ (n + 1) z)) (topDeg F (n + 1)) 𝔯₀ v) :
-    IsRankStep S (fun a => (x.chr (δ (S.emb (Fin.last _) a)) : R)) (e (n + 1))
-      (fun f => v ((Pa.ch (δ.comp (S.trunc _))).Z _ S (divBy O (δ.comp (S.glob (Fin.last _))) f))) 𝔯₀ (Pa.toEnds.hat e (x.pull δ)) :=
-  Sd.rung H hS (Sd.ad_of_word h) pol fl df
-
-theorem val_down (par : IsPar δ) : ∃ c : Oˣ, ∀ {R : Type} [CommRing R] [IsLocalRing R] [IsArtinianRing R] (x : Pt O Γ R) z,
-    Pa.IsSeedWord δ x.centre z → S.GlobalCharacterIdeal O (Fin.last _) ≤ RingHom.ker (x.pull δ) → ∀ f r, (∀ l ∈ f, IsLetter l) →
-    OperatorCalculus.Val x (Pa.on (δ.comp (S.trunc _)) e (Pa.down δ (n + 1) z)) (topDeg F (n + 1)) (Pa.on (δ.comp (S.trunc _)) e (Pa.down δ (n + 1) f)) r →
-    OperatorCalculus.Val x (Pa.on δ e z) (topDeg F (n + 2)) (Pa.on δ e f) (x (algebraMap O _ c) ^ f.length * r) := by
-  obtain ⟨B, bz, -, m⟩ := Sd.bdry H hS e par
-  obtain ⟨c, k⟩ := bz S le_rfl
-  refine ⟨c, fun x z h iu f r hf v => ?_⟩
-  rw [← map_pow]
-  refine m (Sd.ad_of_word h) iu ?_ (v.smul _)
-  simp only [Patched.on, Chains.word, Patched.down, List.map_map, Sd.tail_last]
-  rw [← Sd.prod_smul]; rw [PolarWords.comp_lower] at k
-  exact Sd.pair_prod f fun l h => k l (hf l h)
-
 theorem hecke_eis [IsLocalRing R] [IsArtinianRing R] {x : Pt O (S.Tor (n + 2)) R} (on : Pa.toEnds.IsPointOfLocus (fun _ => true) x)
     (le : S.GlobalCharacterIdeal O (Fin.last _) ≤ RingHom.ker x) {w : Place p} (hw : w ∉ S) {φ : F.G} (hφ : w.IsFrob F.G φ) : Pa.toEnds.hecke x (F.prime w) =
       Pa.toEnds.hecke (x.pull (S.trunc _)) (F.prime w) * (1 - Polynomial.C (x.chr (S.glob (Fin.last _) (S.toCl φ)) : R) * Polynomial.X) := by

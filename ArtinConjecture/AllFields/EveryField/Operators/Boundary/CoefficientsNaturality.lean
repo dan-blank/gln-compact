@@ -88,12 +88,6 @@ theorem mem_lift {π : Submodule R (Y → W)} {F} : F ∈ E.lift π ↔ ∀ a, (
 
 theorem up_mem {π : Submodule R (Y → W)} (le : T ≤ stab π) : ∀ f ∈ π, E.up ∘ f ∈ E.lift π := fun f m a => le (E.Λ a).2 f m
 
-theorem x_change {Ψ : OrdinaryCoefficientSystem N K R W} {Ψ' : OrdinaryCoefficientSystem N K E.A E.V} (h : IsChange E.up Ψ Ψ') (t : T) (k : IsChange t.1 Ψ Ψ) (y) :
-    E.x 1 • change E.up Ψ Ψ' (change t.1 Ψ Ψ y) = E.x t • change E.up Ψ Ψ' y := by
-  refine Sys.Ch.ind (fun s f m => ?_) (fun _ _ a b => by simp [a, b]) y
-  rw [k.of m, h.of m, h.of (k.sub s f m), ← (Ψ'.isCo_of.lin s).smul _ _ (h.sub s f m), ← (Ψ'.isCo_of.lin s).smul _ _ (h.sub s _ (k.sub s f m))]
-  exact congrArg _ (funext fun _ => E.coefficientProj_ext fun a => by simp [coefficientProj_smul, coefficientProj_inclusion, mul_comm a, E.Λ_x])
-
 variable (X S) in
 theorem good {π : Submodule R (GA K N → W)} (le : T ≤ stab π) :
     Good E.φ ℓ (E.x 1) E.x (change E.up (low X S π) (low X S (E.lift π))) fun t => change t.1 (low X S π) (low X S π) := by
@@ -118,11 +112,6 @@ theorem good {π : Submodule R (GA K N → W)} (le : T ≤ stab π) :
 
 theorem lift_pair (π₁ : Submodule R (GA K n → W)) (π₂ : Submodule R (GA K n' → W)) : E.lift (pair π₁ π₂) = pair (E.lift π₁) (E.lift π₂) :=
   Submodule.ext fun _ => ⟨fun h => ⟨fun y a => (h a).1 y, fun y a => (h a).2 y⟩, fun h a => ⟨(h.1 · a), (h.2 · a)⟩⟩
-
-theorem central (σ : Submodule R (LeviGroup n n' (Af K) → W)) (z) (r : R) (h : ∀ f ∈ lcoef p S σ, ∀ a, f (a * z) = r • f a) :
-    ∀ f ∈ lcoef p S (E.lift σ), ∀ a, f (a * z) = algebraMap R E.A r • f a := fun F m y => E.coefficientProj_ext fun b =>
-  (h (E.pr b ∘ F) ⟨fun x => m.1 x b, fun u h a => congrArg (E.pr b) (m.2.1 u h a), m.2.2.1.mono fun _ e a => congrArg (E.pr b) (e a),
-    m.2.2.2.imp fun _ => .imp_right fun e a n => congrArg (E.pr b) (e a n)⟩ y).trans (E.pr_algebraMap_smul b r _).symm
 
 variable [Algebra ℤ_[p] R] {δ : Fin N → (Af K)ˣ →* Rˣ}
 
@@ -180,8 +169,6 @@ namespace Pack
 attribute [instance] g m g₁ m₁ g₂ m₂
 variable (φ : R →+* R') (P : Pack n n' R X S) (P' : Pack n n' R' X S) (b : Bool)
 
-abbrev face := Sh.Face.endMap X S b P.π P.σ P.μ P.π₁ P.π₂ {b}
-
 structure Hom where
   w : P.W →ₛₗ[φ] P'.W
   w₁ : P.W₁ →ₛₗ[φ] P'.W₁
@@ -197,8 +184,6 @@ variable {φ P P'} (u : Hom φ P P')
 abbrev src := change u.w (ends X S P.π {b}) (ends X S P'.π {b})
 abbrev tgt := TensorProduct.map (change u.w₁ (low X S P.π₁) (low X S P'.π₁)) (change u.w₂ (low X S P.π₂) (low X S P'.π₂))
 
-theorem face (x) : P'.face b (u.src b x) = u.tgt (P.face b x) := P.step.endMap_change P.prod P'.step P'.prod (Set.mem_singleton b) u.w u.w₁ u.w₂ u.hμ u.h u.h₁ u.h₂ x
-
 end Hom
 
 variable (𝒯 : Set (Hom (.id R) P P))
@@ -213,55 +198,5 @@ def Natural : Prop := ∀ (B : Type) [CommRing B] [Algebra R B] (ℓ : B →ₗ[
     ∀ b {e Y Z Y' Z'}, Lifts φ (u.src b) u.tgt Y Y' → Lifts φ (u.src b) u.tgt Z Z' → Htpy A e Y' Z' → P.EndHtpy b 𝒯 e (Y ℓ) (Z ℓ)
 
 end Pack
-
-theorem natural_left {π} {τ : Submodule R (GA K n → W)} {δ : Fin n' → (Af K)ˣ →* Rˣ} (c : IsChar p S δ) (h : IsStep X S π (pair τ (X.principalSeriesAt W S δ))) :
-    (Pack.mk h (Sh.Face.isProd_left τ c)).Natural {t | t.w₁ = t.w ∧ t.w₂ = .id} := fun B _ _ ℓ => by
-  obtain ⟨E⟩ := nonempty_env_of_subalgebra ℓ (stab π ⊓ stab τ)
-  have k := Sh.Face.isProd_left (X := X) (E.lift τ) (E.isChar c)
-  rw [← E.lift_flaggedFunctions_eq, ← E.lift_pair] at k
-  refine ⟨E.A, _, _, _, E.φ, ⟨E.isStep h, k⟩, ⟨E.up, E.up, (algebraMap R E.A).toSemilinearMap, fun x r => E.up.map_smulₛₗ r x, E.up_mem inf_le_left,
-    E.up_mem inf_le_right, E.alg_mem X S δ⟩, E.central _, fun b _ _ _ _ _ hY hZ H => ?_⟩
-  have u : IsChange E.up (ends X S π {b}) (ends X S (E.lift π) {b}) := isChange_rel X S (E.up_mem inf_le_left) _ _
-  obtain ⟨H, deg, e, nat⟩ := ((E.good X S inf_le_right).left (E.isExt X c)).descend (u.isHom X.valid_rel X.valid_rel)
-    (fun t => E.x_change u t (isChange_rel X S t.2.1 _ _)) hY hZ H
-  refine ⟨H, deg, e, ?_⟩
-  rintro ⟨w, w₁, w₂, _, m, m₁, m₂⟩ ⟨rfl : w₁ = w, rfl : w₂ = _⟩
-  rw [Pack.Hom.tgt, change_id]
-  exact nat ⟨w₁, m, m₁⟩
-
-theorem natural_right {π} {τ : Submodule R (GA K n' → W)} {δ : Fin n → (Af K)ˣ →* Rˣ} (c : IsChar p S δ) (h : IsStep X S π (pair (X.principalSeriesAt W S δ) τ)) :
-    (Pack.mk h (Sh.Face.isProd_right c τ)).Natural {t | t.w₂ = t.w ∧ t.w₁ = .id} := fun B _ _ ℓ => by
-  obtain ⟨E⟩ := nonempty_env_of_subalgebra ℓ (stab π ⊓ stab τ)
-  have k := Sh.Face.isProd_right (X := X) (E.isChar c) (E.lift τ)
-  rw [← E.lift_flaggedFunctions_eq, ← E.lift_pair] at k
-  refine ⟨E.A, _, _, _, E.φ, ⟨E.isStep h, k⟩, ⟨E.up, (algebraMap R E.A).toSemilinearMap, E.up, fun r x => E.up.map_smulₛₗ r x, E.up_mem inf_le_left,
-    E.alg_mem X S δ, E.up_mem inf_le_right⟩, E.central _, fun b _ _ _ _ _ hY hZ H => ?_⟩
-  have u : IsChange E.up (ends X S π {b}) (ends X S (E.lift π) {b}) := isChange_rel X S (E.up_mem inf_le_left) _ _
-  obtain ⟨H, deg, e, nat⟩ := ((E.good X S inf_le_right).right (E.isExt X c)).descend (u.isHom X.valid_rel X.valid_rel)
-    (fun t => E.x_change u t (isChange_rel X S t.2.1 _ _)) hY hZ H
-  refine ⟨H, deg, e, ?_⟩
-  rintro ⟨w, w₁, w₂, _, m, m₁, m₂⟩ ⟨rfl : w₂ = w, rfl : w₁ = _⟩
-  rw [Pack.Hom.tgt, change_id]
-  exact nat ⟨w₂, m, m₂⟩
-
-open CategoryTheory Limits in
-theorem tot_of_end {G : Type} [Group G] {Φ Ψ : Rep.{0} R G ⥤ ArtinAllFields.OperatorCalculus.Cx R} [Φ.Additive] [Ψ.Additive] {T T' : Φ ⟶ Ψ}
-    (h : ∀ V, ∃ H : Homotopy (T.app V) (T'.app V), ∀ (f : V ⟶ V) i j, (Φ.map f).f i ≫ H.hom i j = H.hom i j ≫ (Ψ.map f).f j) (V : Sh.RepCochainComplex R G) :
-    ArtinAllFields.OperatorCalculus.Htpy ((Sh.totMap T).app V) ((Sh.totMap T').app V) := by
-  obtain ⟨H, nat⟩ := h (∏ᶜ V.X)
-  have r (a) : Pi.ι V.X a ≫ Pi.π V.X a = 𝟙 _ := Pi.ι_π_eq_id _ _
-  have e (T : Φ ⟶ Ψ) (a) : T.app (V.X a) = Φ.map (Pi.ι V.X a) ≫ T.app _ ≫ Ψ.map (Pi.π V.X a) := by
-    rw [T.naturality_assoc, ← Ψ.map_comp, r, Ψ.map_id, Category.comp_id]
-  have key {a b} (f : V.X a ⟶ V.X b) (i j) : (Φ.map f).f i ≫ (Φ.map (Pi.ι V.X b)).f i ≫ H.hom i j ≫ (Ψ.map (Pi.π V.X b)).f j =
-      (Φ.map (Pi.ι V.X a)).f i ≫ H.hom i j ≫ (Ψ.map (Pi.π V.X a)).f j ≫ (Ψ.map f).f j := by
-    have r (Φ : Rep.{0} R G ⥤ ArtinAllFields.OperatorCalculus.Cx R) (a i) : (Φ.map (Pi.ι V.X a)).f i ≫ (Φ.map (Pi.π V.X a)).f i = 𝟙 _ := by
-      rw [← HomologicalComplex.comp_f, ← Φ.map_comp, r, Φ.map_id]; rfl
-    simpa [r, reassoc_of% r] using (Φ.map (Pi.ι V.X a)).f i ≫= nat (Pi.π V.X a ≫ f ≫ Pi.ι V.X b) i j =≫ (Ψ.map (Pi.π V.X b)).f j
-  have this (a) : ∃ k : Homotopy (T.app (V.X a)) (T'.app (V.X a)), k.hom = fun i j => (Φ.map (Pi.ι V.X a)).f i ≫ H.hom i j ≫ (Ψ.map (Pi.π V.X a)).f j := by
-    rw [e T, e T']; exact ⟨(H.compRight _).compLeft _, rfl⟩
-  choose k hk using this
-  have : Sh.NaturallyHomotopic ((inducedFunctor V.X).whiskerLeft T) ((inducedFunctor V.X).whiskerLeft T') :=
-    ⟨k, fun a b f i j => show (Φ.map f.hom).f i ≫ (k b).hom i j = (k a).hom i j ≫ (Ψ.map f.hom).f j by rw [hk a, hk b]; exact key f.hom i j⟩
-  exact this.tot ⟨id, fun i j => ⟨V.d i j⟩, fun i j n => InducedCategory.hom_ext (V.shape i j n), fun i j k _ _ => InducedCategory.hom_ext (V.d_comp_d i j k)⟩
 
 end ArtinAllFields.EF.Op.Bd.BoundaryCoefficients

@@ -15,9 +15,6 @@ variable {K : Type} [Field K] [NumberField K] {N : ℕ} (X : Setup K N)
 def PullbackFormBySnd (η : X.ValuedDifferentialForm X.q) : ArtinGalois.ConeSegmentHomotopy.TwoVariableForm X X.q := fun a z =>
   (η z.2 a).compContinuousLinearMap (ContinuousLinearMap.snd ℝ X.H X.H)
 
-theorem kint_raw_Om_eq_integral_operatorIntegrand (η : X.ValuedDifferentialForm X.q) (s : ℂ) (x : X.H) (a : FiniteAdelicGeneralLinear₂ K N) (v : Fin X.q → X.H) :
-    ArtinGalois.ConeSegmentHomotopy.coneKernelIntegral X s (ArtinGalois.ConeSegmentHomotopy.raw X (PullbackFormBySnd X η)) x a v = ∫ x' in X.cone, ArtinGaloisProofs.KernelOperatorEquivariance.operatorIntegrand X η s x a v x' := rfl
-
 theorem pullbackFormBySnd_equivariant {η : X.ValuedDifferentialForm X.q} (hη : X.Closed false η) : ArtinGalois.ConeSegmentHomotopy.IsEqv2 X (PullbackFormBySnd X η) where
   eqv g z hz a W := hη.eqv g z.2 hz.2 a (fun i => (W i).2)
   lev u hu z hz a := by

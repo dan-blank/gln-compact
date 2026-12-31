@@ -20,8 +20,6 @@ theorem comp_mem_schwartz_of_isProperMap {f : Y → k} (h : f ∈ schwartzFuncti
   ⟨h.1.comp_continuous c.continuous, .intro' (c.isCompact_preimage h.2) ((isClosed_tsupport f).preimage c.continuous)
     fun _ m => image_eq_zero_of_notMem_tsupport m⟩
 
-theorem mul_mem_schwartzFunctions {f u : X → k} (h : f ∈ schwartzFunctions₃ k X) (c : IsLocallyConstant u) : (fun x => u x * f x) ∈ schwartzFunctions₃ k X := ⟨c.mul h.1, h.2.mul_left⟩
-
 theorem finite_range [Zero M] {f : X → M} (l : IsLocallyConstant f) (c : HasCompactSupport f) : (Set.range f).Finite :=
   letI : TopologicalSpace M := ⊥
   haveI : DiscreteTopology M := ⟨rfl⟩

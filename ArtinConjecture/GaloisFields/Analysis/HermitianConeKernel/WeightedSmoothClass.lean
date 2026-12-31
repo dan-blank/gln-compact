@@ -89,30 +89,6 @@ theorem cl_sum (hU : IsOpen U) (hBU : B ⊆ U) {wt : Pm → ℝ} (hwt : ∀ p �
     simp only [Finset.sum_insert ha]
     exact cl_add hU hBU (hh a (Finset.mem_insert_self a s)) (ih fun i hi => hh i (Finset.mem_insert_of_mem hi))
 
-theorem cl_eval (hU : IsOpen U) (hBU : B ⊆ U) {wt : Pm → ℝ} (hwt : ∀ p ∈ S, 1 ≤ wt p) {σ : Type}
-    {v : σ → E → Pm → ℂ} (hv : ∀ i, IsWeightedSmooth U B S wt (v i)) (P : MvPolynomial σ ℂ) :
-    ∃ D : ℕ, IsWeightedSmooth U B S (fun p => wt p ^ D) (fun y p => MvPolynomial.eval (fun i => v i y p) P) := by
-  have h0 : ∀ p ∈ S, 0 ≤ wt p := fun p hp => zero_le_one.trans (hwt p hp)
-  have hmono : ∀ {D D' : ℕ}, D ≤ D' → ∀ p ∈ S, wt p ^ D ≤ wt p ^ D' :=
-    fun hD p hp => pow_le_pow_right₀ (hwt p hp) hD
-  induction P using MvPolynomial.induction_on with
-  | C a =>
-    refine ⟨0, ?_⟩
-    simp only [MvPolynomial.eval_C]
-    exact cl_par (fun p hp => by positivity) (fun _ => a) ‖a‖ (fun p _ => by simp)
-  | add P Q hP hQ =>
-    obtain ⟨D1, h1⟩ := hP
-    obtain ⟨D2, h2⟩ := hQ
-    refine ⟨max D1 D2, ?_⟩
-    simp only [map_add]
-    exact cl_add hU hBU (cl_mono h1 (hmono (le_max_left _ _))) (cl_mono h2 (hmono (le_max_right _ _)))
-  | mul_X P i hP =>
-    obtain ⟨D, h1⟩ := hP
-    refine ⟨D + 1, ?_⟩
-    simp only [map_mul, MvPolynomial.eval_X]
-    have := cl_mul hU hBU (fun p hp => pow_nonneg (h0 p hp) D) h1 (hv i)
-    exact cl_mono this (fun p _ => by rw [pow_succ])
-
 theorem norm_iter_cexp (n : ℕ) (z : ℂ) : ‖iteratedFDeriv ℝ n cexp z‖ = ‖cexp z‖ := by
   have h1 : ContDiffAt ℂ n Complex.exp z := Complex.contDiff_exp.contDiffAt
   rw [← h1.restrictScalars_iteratedFDeriv (𝕜 := ℝ), Function.comp_apply,

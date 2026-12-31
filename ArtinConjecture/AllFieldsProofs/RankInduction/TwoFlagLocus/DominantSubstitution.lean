@@ -53,23 +53,6 @@ theorem exists_of_mem_map [h𝔭 : 𝔭.IsPrime] {r : R}
 
 end Germ
 
-section Cover
-variable {O τ A B₁ B₂ : Type} [CommRing O] [IsCNL O] [CommRing A] [CommRing B₁] [Algebra O B₁]
-  [CommRing B₂] [Algebra O B₂]
-
-theorem comap_sat_eq_of_smoothAt {f₁ : B₁ →ₐ[O] Ser O τ} {f₂ : B₂ →ₐ[O] Ser O τ} {𝔠₁ : Ideal B₁} {𝔠₂ : Ideal B₂}
-    {I 𝔭 : Ideal (Ser O τ)} (h₁ : SmoothAt f₁ 𝔠₁ I 𝔭) (h₂ : SmoothAt f₂ 𝔠₂ I 𝔭) (d₁ : A →+* B₁) (d₂ : A →+* B₂)
-    (hd : ∀ r, f₁ (d₁ r) - f₂ (d₂ r) ∈ sat I 𝔭) :
-    (sat 𝔠₁ (𝔭.comap f₁)).comap d₁ = (sat 𝔠₂ (𝔭.comap f₂)).comap d₂ := by
-  rw [← h₁.comap_sat, ← h₂.comap_sat]
-  ext r
-  simp only [Ideal.mem_comap]
-  constructor
-  · intro h; simpa using Ideal.sub_mem _ h (hd r)
-  · intro h; simpa using Ideal.add_mem _ h (hd r)
-
-end Cover
-
 section Core
 open PowerSeries
 variable {R : Type} [CommRing R] [IsDomain R] {a m u : R}
@@ -250,30 +233,11 @@ theorem expand_X_none : expand O σ (Ser.X O none) = PowerSeries.X := by
 theorem restr_incl (r : Ser O σ) : restr O σ (incl O σ r) = r := by
   simp [restr, expand_incl]
 
-theorem restr_comp_incl : (restr O σ).comp (incl O σ).toRingHom = RingHom.id _ := RingHom.ext (restr_incl O σ)
-
 theorem restr_X_none : restr O σ (Ser.X O none) = 0 := by
   simp [restr, expand_X_none]
 
 variable {O σ}
 variable {J 𝔡 : Ideal (Ser O σ)}
-
-theorem comap_sat_incl (h𝔡 : 𝔡.IsPrime) :
-    (sat (J.map (incl O σ)) (𝔡.comap (restr O σ))).comap (incl O σ) = sat J 𝔡 := by
-  ext r
-  rw [Ideal.mem_comap, mem_sat_iff (Ideal.comap_isPrime _ _), mem_sat_iff h𝔡]
-  constructor
-  · rintro ⟨s, hs, hsr⟩
-    refine ⟨restr O σ s, hs, ?_⟩
-    have hJ : (J.map (incl O σ)).map (restr O σ) ≤ J := by
-      rw [Ideal.map_le_iff_le_comap, Ideal.map_le_iff_le_comap]
-      intro x hx
-      simpa [Ideal.mem_comap, restr_incl] using hx
-    have := hJ (Ideal.mem_map_of_mem (restr O σ) hsr)
-    rwa [map_mul, restr_incl] at this
-  · rintro ⟨u, hu, hur⟩
-    refine ⟨incl O σ u, by simpa [Ideal.mem_comap, restr_incl] using hu, ?_⟩
-    rw [← map_mul]; exact Ideal.mem_map_of_mem _ hur
 
 theorem comap_sat_blowUp {a m : Ser O σ} (hJ : RegAt J 𝔡) (ha : RegAt (J ⊔ Ideal.span {a}) 𝔡)
     (hm : m ∉ sat (J ⊔ Ideal.span {a}) 𝔡) :

@@ -27,24 +27,4 @@ def DualExY : Prop := Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g 
     ∀ (φ : RamanujanSelberg.G k (2 * n + 1) → ℂ) (σ₁ : LocalCorrespondence.Irr (g.Qs v h).x (2 * n + 1)), IsFormOfMember τ φ → ArtinGalois.Aut.Loc (g.Qs v h).w φ σ₁ →
       ∃ σ₂ : LocalCorrespondence.Irr (g.Qs v h).x (2 * n + 1), σ₁.IsDual σ₂
 
-def LocalRankinSelbergAbsConvergence : Prop := DualExY → Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∀ κ (Tw : Tower2 k), Tw.N = 2 * n + 1 →
-  ∀ S : Sys T Tw n gc g κ O, ArtinGalois.AutomorphicHeckeAnalysis.L12.IsMassFormulaSystem S →
-    ∀ i (τ : ArtinGalois.PW.Mem Tw i) (π : Form k) (φ φ' : RamanujanSelberg.G k (2 * n + 1) → ℂ) (Wi Wi' : ArF k (2 * n + 1))
-      (Wf Wf' : ∀ w : RamanujanSelberg.Pl k, GL (Fin (2 * n + 1)) (w.adicCompletion k) → ℂ), Match T gc Tw n i τ π → IsVectorOfMember τ φ → IsVectorOfMember τ φ' →
-      TrK τ φ → TrK τ φ' → WhittakerFactorsOverFinitePlaces g φ Wi Wf → WhittakerFactorsOverFinitePlaces g φ' Wi' Wf' → InMod g (ArtinGalois.AutomorphicHeckeAnalysis.L12.E0 S) τ Wf → InMod g (ArtinGalois.AutomorphicHeckeAnalysis.L12.E0 S) τ Wf' →
-      ∀ v ∈ ArtinGalois.AutomorphicHeckeAnalysis.L12.E0 S, ∀ (L : ℕ) (s : ℝ), s ∈ Set.Icc (1 : ℝ) 2 → AbsAt g v L s Wf Wf'
-
-def LocContY : Prop := LocalRankinSelbergAbsConvergence → DualExY → Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∀ κ (Tw : Tower2 k), Tw.N = 2 * n + 1 →
-  ∀ S : Sys T Tw n gc g κ O, ArtinGalois.AutomorphicHeckeAnalysis.L12.IsMassFormulaSystem S →
-    ∀ i (τ : ArtinGalois.PW.Mem Tw i) (π : Form k) (φ φ' : RamanujanSelberg.G k (2 * n + 1) → ℂ) (Wi Wi' : ArF k (2 * n + 1))
-      (Wf Wf' : ∀ w : RamanujanSelberg.Pl k, GL (Fin (2 * n + 1)) (w.adicCompletion k) → ℂ), Match T gc Tw n i τ π → IsVectorOfMember τ φ → IsVectorOfMember τ φ' →
-      TrK τ φ → TrK τ φ' → WhittakerFactorsOverFinitePlaces g φ Wi Wf → WhittakerFactorsOverFinitePlaces g φ' Wi' Wf' → InMod g (ArtinGalois.AutomorphicHeckeAnalysis.L12.E0 S) τ Wf → InMod g (ArtinGalois.AutomorphicHeckeAnalysis.L12.E0 S) τ Wf' →
-      ∀ v ∈ ArtinGalois.AutomorphicHeckeAnalysis.L12.E0 S, ∃ L₀ : ℕ, ∀ L : ℕ, L₀ ≤ L →
-        Tendsto (fun s : ℝ => localZetaAtPlace g v L s Wf Wf') (𝓝[>] 1) (𝓝 (localZetaAtPlace g v L 1 Wf Wf'))
-
-def PartialRankinSelbergResidueLimit : Prop := Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∀ κ (Tw : Tower2 k), Tw.N = 2 * n + 1 →
-  ∀ S : Sys T Tw n gc g κ O, ArtinGalois.AutomorphicHeckeAnalysis.L12.IsMassFormulaSystem S → ∀ i (τ : ArtinGalois.PW.Mem Tw i) (π : Form k), Match T gc Tw n i τ π →
-    Tendsto (fun s : ℝ => ((s : ℂ) - 1) * PartialRankinSelbergLFunction (base T) (ArtinGalois.AutomorphicHeckeAnalysis.L12.E0 S) π s) (𝓝[>] 1)
-      (𝓝 (PartialRankinSelbergResidue (base T) (ArtinGalois.AutomorphicHeckeAnalysis.L12.E0 S) π : ℂ))
-
 end ArtinGalois.AutomorphicHeckeAnalysis.LocalZetaIntegralPieces

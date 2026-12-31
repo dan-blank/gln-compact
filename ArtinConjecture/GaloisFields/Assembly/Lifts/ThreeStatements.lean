@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.GaloisRepresentations.LiftsInTowers.Main
+import ArtinConjecture.GaloisFields.GaloisRepresentations.LiftsInTowers.HodgeTateTransfer
 import ArtinConjecture.GaloisFields.Statements.GlobalData.AxisData
 set_option autoImplicit false
 open DworkFamily.St ArtinGalois.Data ArtinGalois.Lift ArtinGalois.BMid ArtinGalois.AutomorphyLiftingGlobalData ArtinGalois.Loc

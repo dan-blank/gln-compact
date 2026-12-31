@@ -116,12 +116,10 @@ def EllipticParameterPrimeRank : Prop := ∀ (a : LocalCorrespondence.ArtinMapFa
           χ.ρ w ≠ χ.ρ w')
 
 def SplitWhittakerProductOfUnique : Prop := WhittakerFunctionalUnique → SupercuspidalWhittakerMirabolicSupport → SplitWhittakerProductFormula (F := F) (k := k)
-def SplitDeepPlaceWhittakerOfProduct : Prop := WhittakerFunctionalUnique → SupercuspidalWhittakerMirabolicSupport → ArtinGalois.EllipticPrimeRank.E1 → SplitWhittakerProductFormula (F := F) (k := k) → SplitDeepPlaceWhittakerBound (F := F) (k := k)
 def SplitFixedPlaceWhittakerOfProduct : Prop := WhittakerFunctionalUnique → SupercuspidalWhittakerMirabolicSupport → SplitWhittakerProductFormula (F := F) (k := k) → SplitFixedPlaceWhittakerVectors (F := F) (k := k)
 def WhittakerOrbitalStepClaim : Prop := WhittakerOrbitalStep
 def L5 : Prop := WhittakerFunctionalUnique → FlickerGammaFactorExists (F := F) (k := k)
 
 def InertUnramifiedWhittakerClaim : Prop := InertUnramifiedWhittakerValue (F := F) (k := k)
 def E1 : Prop := ArtinGalois.EllipticPrimeRank.E1
-def E2p : Prop := RankinSelbergFunctionalEquationOddRank → ArtinGalois.EllipticPrimeRank.E1 → EllipticParameterPrimeRank
 end ArtinGalois.EllipticWhittakerLocal

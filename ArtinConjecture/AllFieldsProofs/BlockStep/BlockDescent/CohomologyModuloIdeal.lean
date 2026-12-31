@@ -46,13 +46,6 @@ theorem mem_boundaries_iff_exists_sub_differential (M : Cx A) (𝔟 : Ideal A) {
 theorem mem_cyc_iff (M : Cx A) (𝔟 : Ideal A) (i : ℤ) (x : M.X i) :
     x ∈ cyc M 𝔟 i ↔ dif M i (i + 1) x ∈ 𝔟 • (⊤ : Submodule A (M.X (i + 1))) := Iff.rfl
 
-theorem boundaries_le_cycles (M : Cx A) (𝔟 : Ideal A) (i : ℤ) : boundary₂ M 𝔟 i ≤ cyc M 𝔟 i := by
-  intro x hx
-  obtain ⟨w, hw⟩ := (mem_boundaries_iff_exists_sub_differential M 𝔟 (sub_add_cancel i 1) x).1 hx
-  rw [mem_cyc_iff]
-  have := d_mem M (b := i + 1) hw
-  rwa [map_sub, dd, sub_zero] at this
-
 def cy (M : Cx A) (𝔟 : Ideal A) (n : ℤ) : AddSubgroup (M.X n) := (cyc M 𝔟 n).toAddSubgroup
 def bd (M : Cx A) (𝔟 : Ideal A) (n : ℤ) : AddSubgroup (cy M 𝔟 n) := (boundary₂ M 𝔟 n).toAddSubgroup.comap (cy M 𝔟 n).subtype
 abbrev H (M : Cx A) (𝔟 : Ideal A) (n : ℤ) : Type := cy M 𝔟 n ⧸ bd M 𝔟 n
@@ -412,11 +405,6 @@ def AdditiveChainMapModIdeal.eH {M : Cx A} {𝔟 : Ideal A} (φ : AdditiveChainM
 
 section Ring
 variable {M : Cx A} (𝔟 : Ideal A) (n : ℤ)
-
-theorem AdditiveChainMapModIdeal.H_ext {M' : Cx A} {𝔟' : Ideal A} {φ ψ : AdditiveChainMapModIdeal M M' 𝔟 𝔟'} (h : ∀ x, x ∈ ArtinAllFields.CyclicPatchedModules.cyc M 𝔟 n → φ.f n x = ψ.f n x) : φ.H n = ψ.H n := by
-  refine AddMonoidHom.ext fun c => ?_
-  obtain ⟨x, hx, rfl⟩ := cls_surj c
-  rw [AdditiveChainMapModIdeal.H_cls, AdditiveChainMapModIdeal.H_cls]; exact cls_congr _ (h x hx)
 
 def CohomologyRingHom : End M →+* AddMonoid.End (H M 𝔟 n) where
   toFun f := (AdditiveChainMapModIdeal.ofHom f 𝔟).H n

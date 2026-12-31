@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.MassFormula.LowerBound
+import ArtinConjecture.GaloisFields.Statements.ConverseTheorem.TestPolynomialMeanBound
 set_option autoImplicit false
 set_option linter.unusedVariables false
 open NumberField Filter Topology Complex MeasureTheory
@@ -32,6 +32,4 @@ def ContPsi2 : Prop := Ana → ForallTwistData fun k _ _ _ _ _ _ _ _ T gc => ∀
           ∏ a, (1 + |(u a).im|) ^ (-2 : ℝ)
 
 def XCont2 : Prop := ContPsi2 ∧ ContPsi
-def J3 : Prop := MeanTest2 → ContPsi2 → MultivariableMaximumPrinciple → TestPolynomialLengthBound → ResExp → TestPolynomialLowRankTerms
-def ExpansionOfZetaContinuation : Prop := ArtinGalois.BaseChangeLemmaOfInputs.MeanOne → ArtinGalois.SliceCentralCharacter.Coef → TestPolynomialLengthBound → MeanTest → MeanTest2 → ResExp → ContPsi2 → MultivariableMaximumPrinciple → TermEqMatchedResidues
 end ArtinGalois.AutomorphicHeckeAnalysis.Pl

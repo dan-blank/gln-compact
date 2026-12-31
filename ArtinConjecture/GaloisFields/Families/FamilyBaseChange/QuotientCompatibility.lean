@@ -19,9 +19,6 @@ theorem quot_map {R A A' : Type} [CommRing R] [CommRing A] [CommRing A'] (π : R
 def ofSmallerLevel {B : Base} {D' : Datum B} (nn : Ideal (𝓞 D'.F)) (hnn : nn ≠ ⊥) (χ : Arith (D'.lv nn hnn)) : Arith D' :=
   { μ := χ.μ, δ := χ.δ, cμ := χ.cμ, cδ := χ.cδ, fδ := χ.fδ, χ := χ.χ, fχ := χ.fχ, m := χ.m, m0 := χ.m0, eq := χ.eq }
 
-theorem toSmallerLevel_ofSmallerLevel {B : Base} {D' : Datum B} (nn : Ideal (𝓞 D'.F)) (hnn : nn ≠ ⊥) (χ : Arith (D'.lv nn hnn)) :
-    toSmallerLevel nn hnn (ofSmallerLevel nn hnn χ) = χ := rfl
-
 set_option maxHeartbeats 800000 in
 theorem isForm_of_level_le {B : Base} {D' : Datum B} {nn : Ideal (𝓞 D'.F)} {hnn : nn ≠ ⊥} (hle : nn ≤ D'.nn) {n : ℕ}
     {χ : Arith D'} {φ : RamanujanSelberg.G D'.K D'.N → ℂ} (h : IsForm n χ φ) :
@@ -30,12 +27,6 @@ theorem isForm_of_level_le {B : Base} {D' : Datum B} {nn : Ideal (𝓞 D'.F)} {h
   refine ⟨h1, h2, h3, h4, ⟨ψ, hψ, hne, fun w hw k hk g => hfix w hw k ?_ g⟩, h6, h7⟩
   obtain ⟨k1, k2, k3⟩ := hk
   exact ⟨k1, k2, fun i j => by obtain ⟨x, hx, hv⟩ := k3 i j; exact ⟨x, hle hx, hv⟩⟩
-
-set_option maxHeartbeats 800000 in
-theorem limOf_of_level_le {B : Base} {D' : Datum B} {c : Coef B} {nn : Ideal (𝓞 D'.F)} {hnn : nn ≠ ⊥} (hle : nn ≤ D'.nn)
-    {χ : Arith D'} {y : bT D' c →+* DworkFamily.St.Ql B.p} {Fs : ℕ → RamanujanSelberg.G D'.K D'.N → ℂ} (h : LimOf χ y Fs) :
-    LimOf (D := D'.lv nn hnn) (toSmallerLevel nn hnn χ) y Fs := by
-  exact ⟨h.choose, h.choose_spec.1.mono fun n h => ⟨isForm_of_level_le hle h.1, h.2⟩, h.choose_spec.2⟩
 
 set_option maxHeartbeats 800000 in
 theorem limOf_lv' {B : Base} {D' : Datum B} {c : Coef B} {nn : Ideal (𝓞 D'.F)} {hnn : nn ≠ ⊥} (hle : nn ≤ D'.nn)

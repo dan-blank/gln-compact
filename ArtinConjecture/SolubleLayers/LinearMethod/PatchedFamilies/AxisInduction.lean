@@ -1,6 +1,5 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.EulerPolynomialDefs
 import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.Jets.SatakeVertices
-import ArtinConjecture.SolubleLayers.ZetaCocycles.InducedUnramified
 namespace ArtinSoluble.Main.LayerFamilies
 open Filter Polynomial NumberField
 open ArtinGalois.Fam (Coef Datum Lies DatumLiesOver DatumOf WeightDiamondIwasawaAlgebra SrW Off IsCuspidalBaseChange₃ IsFamilyBaseChangeMap PowRoots)

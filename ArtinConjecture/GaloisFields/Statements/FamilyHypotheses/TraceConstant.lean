@@ -21,7 +21,6 @@ def LocTrInE : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B), D.SatisfiesSta
             κ * (Module.finrank ℂ (ArtinGalois.Fam.FixedVectorsOfSet σ (Ucg (D := D) w)) : Ql B.p) *
               ∑ s : Equiv.Perm (Fin D.N) with (∀ j u, LocalCorrespondence.LF.deg u = 0 → θ (s j) u = θ j u),
                 ∏ j, B.iC.symm ((U (s j)).ρ Φ 0 0) ^ m j
-def TracePropertyOfLocalTrace : Prop := MuZero → CmpHIn → ArtinGalois.CuspidalCohomologyInputs.GenIn → FormPartLocalFixedVectors → LocTrInE → ComplexTraceProperty
 def LocalTraceOfPrincipalSeries : Prop := ArtinGalois.PrincipalSeriesJacquet.GenericMonodromyZeroIsPrincipalSeries → LocTrInE
 def CanHypTrN : Prop := RkBd → ComplexGaloisHeckeProperty → H0_hmul → ComplexHeckeOneProperty → ComplexGaloisSubgroupProperty → ComplexGaloisMulProperty → H0_form → H0_sign → ComplexLevelZeroProperty → ComplexOldformProperty → ComplexIsobaricProperty → ComplexLevelZeroIsobaricProperty → H0_bern → ComplexBernsteinProperty → H0_toral → ComplexAuxPlaceOperatorProperty → H9_iso → H9_tr → ComplexTraceProperty → @CanHypTr canSpec
 end ArtinGalois.Fam

@@ -61,7 +61,6 @@ lemma mem_perp {x : V} : x ∈ perp S ↔ ∀ y ∈ S, ⟪x, y⟫ = 0 := Iff.rfl
 lemma mem_perp_iff_le {x : V} : x ∈ perp S ↔ S ≤ LinearMap.ker (hermitianFormLinearLeft x) :=
   ⟨fun h y hy => orth_symm (h y hy), fun h _ hy => orth_symm (h hy)⟩
 lemma le_perp_symm (h : S ≤ perp S') : S' ≤ perp S := fun x hx _ hy => orth_symm (h hy x hx)
-lemma perp_anti (h : S ≤ S') : perp S' ≤ perp S := fun _ hx y hy => hx y (h hy)
 lemma perp_sup : perp (S ⊔ S') = perp S ⊓ perp S' := by ext; simp [mem_perp_iff_le]
 lemma mem_perp_span {x : V} {s : Set V} : x ∈ perp (span F s) ↔ ∀ y ∈ s, ⟪x, y⟫ = 0 :=
   ⟨fun h y hy => h y (subset_span hy), fun h => mem_perp_iff_le.2 (span_le.2 fun y hy => orth_symm (h y hy))⟩
@@ -69,9 +68,6 @@ lemma mem_perp_span {x : V} {s : Set V} : x ∈ perp (span F s) ↔ ∀ y ∈ s,
 structure MaxIso (A : Submodule F V) : Prop where
   iso : A ≤ perp A
   max : ∀ x ∈ perp A, ⟪x, x⟫ = 0 → x ∈ A
-lemma MaxIso.eq_of_le (hA : MaxIso A) (hB : B ≤ perp B) (h : A ≤ B) : A = B :=
-  h.antisymm fun x hx => hA.max x (perp_anti h (hB hx)) (hB hx x hx)
-
 variable [Fintype V]
 lemma riesz (f : V →ₗ[F] F) : ∃ y, ∀ x, ⟪x, y⟫ = f x := by
   obtain ⟨y, rfl⟩ := (Finite.injective_iff_surjective_of_equiv (f := hermitianFormLinearLeft (F := F) (V := V))
@@ -107,8 +103,6 @@ lemma finrank_perp (S : Submodule F V) : finrank F S + finrank F (perp S) = finr
   rw [← l.finrank_range_add_finrank_ker, h1, h2]; simp
 @[simp] lemma perp_perp (S : Submodule F V) : perp (perp S) = S :=
   (eq_of_le_of_finrank_eq (le_perp_symm le_rfl) (by have := finrank_perp S; have := finrank_perp (perp S); omega)).symm
-lemma perp_inf : perp (S ⊓ S') = perp S ⊔ perp S' := by rw [← perp_perp (_ ⊔ _), perp_sup, perp_perp, perp_perp]
-
 def NoPlane (S : Submodule F V) : Prop := ∀ x ∈ S, ∀ y ∈ S, ⟪x, x⟫ = 0 → ⟪y, y⟫ = 0 → ⟪x, y⟫ = 0
 lemma NoPlane.exists_gen (h : NoPlane S) : ∃ y ∈ S, ∀ x ∈ S, ∃ c : F, x - c • y ∈ perp S := by
   by_cases! h0 : ∀ y ∈ S, ⟪y, y⟫ = 0
@@ -146,25 +140,6 @@ lemma exists_maxIso (h : A ≤ perp A) : ∃ B, A ≤ B ∧ MaxIso B := by
   refine ⟨B, h1, h2.1, fun x hx h0 => h2.2 (y := B ⊔ F ∙ x) (iso_sup h2.1 ?_ ?_) le_sup_left (mem_sup_right (mem_span_singleton_self x))⟩
   · simpa [mem_perp_span] using h0
   · simpa using hx
-lemma maxIso_of_finrank (h : A ≤ perp A) (hd : finrank F V / 2 ≤ finrank F A) : MaxIso A := by
-  obtain ⟨B, h1, h2⟩ := exists_maxIso h
-  rwa [eq_of_le_of_finrank_le h1 (h2.finrank ▸ hd)]
-lemma MaxIso.perp_eq (h : MaxIso A) (he : Even (Module.finrank F V)) : perp A = A :=
-  (eq_of_le_of_finrank_le h.iso (by have := finrank_perp A; have := h.finrank; grind)).symm
-
-lemma good_of_noPlane {b : ℕ} (z : Fin b → V) (hV : 2 * b < finrank F V) (h : NoPlane (perp (span F (Set.range z)))) :
-    finrank F V = 2 * b + 1 ∧ LinearIndependent F z ∧ MaxIso (span F (Set.range z)) := by
-  set Z := span F (Set.range z)
-  have h1 := h.finrank_le
-  rw [perp_perp] at h1
-  have h2 := finrank_perp Z
-  have h3 : finrank F Z ≤ b := (finrank_range_le_card z).trans (by simp)
-  have h4 := finrank_mono (inf_le_right : perp Z ⊓ Z ≤ Z)
-  refine ⟨by omega, linearIndependent_iff_card_eq_finrank_span.2 ?_,
-    maxIso_of_finrank (inf_eq_right.1 (eq_of_le_of_finrank_le inf_le_right (by omega))) (by omega)⟩
-  change _ = finrank F Z
-  rw [Fintype.card_fin]; omega
-
 variable (F V) in
 def Uni : Subgroup (V ≃ₗ[F] V) where
   carrier := {g | ∀ x y, ⟪g x, g y⟫ = ⟪x, y⟫}

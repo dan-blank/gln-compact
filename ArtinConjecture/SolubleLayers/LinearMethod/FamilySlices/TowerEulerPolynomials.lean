@@ -90,15 +90,6 @@ theorem Clean.axis {F : ∀ L, Reached D L → Z.Family B.toZ L A.Λ} (cl : Clea
   simpa [e, Polynomial.map_comp, d] using (a.mul b ((Nat.div_ne_zero_iff_of_dvd (q.w.resDeg_dvd L.le_K)).2
     ⟨(q.w.resDeg_pos _).ne', (q.w.resDeg_pos _).ne'⟩) (l.Hplus_spec q hw hq).1 (l.Hminus_spec q hw hq).1).map (Ideal.Quotient.mk A.𝔓)
 
-def Raw.katz {T : Z.Tower B.toZ D A.Λ} (r : Raw A T.fam) : Z.Tower B.toZ D A.Λ where
-  fam := r.fam
-  rank := T.rank
-  level := T.level
-  bc := r.bc'
-  roots L h w n := by rw [r.H_off _ _ n, r.H_off _ _ n]; exact T.roots L h w n
-  measures L h S a b t G S' T' f c d e := (T.measures L h S a b t G S' T' f c d e).imp fun _ k x m => k x m.1
-  polarised L h a b := r.polarised (T.polarised L h a b)
-
 def Raw.lin {D : Setting p} {A : R.Slice D.toR} {T : Tower D A.Λ} (r : Raw A T.fam) : Tower D A.Λ where
   fam := r.fam
   rank := T.rank

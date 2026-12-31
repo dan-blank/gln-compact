@@ -21,18 +21,6 @@ theorem exists_eq_jD_padicInt (y : BdRPlusWithCoefficients p ℤ_[p]) : ∃ b : 
   rw [← hc]
   simp
 
-theorem exists_deRham_algebraMap_padicInt_eq (A : Type) [CommRing A] [Algebra ℤ_[p] A] (r : ℤ_[p]) :
-    ∃ b : BdRPlus p, coeffAinfToBdRPlus p A (aR p A (algebraMap ℤ_[p] A r)) = jD p A b := by
-  obtain ⟨b, hb⟩ := exists_eq_jD_padicInt (coeffAinfToBdRPlus p ℤ_[p] (aR p ℤ_[p] r))
-  have := congrArg (xD (Algebra.ofId ℤ_[p] A)) hb
-  rw [PhiModuleTheory.Y.PeriodRingInclusion₂.xD_rD_aR, xD_jD_eq_jD] at this
-  exact ⟨b, this⟩
-
-theorem exists_iota_padicInt_period_eq {A : Type} [CommRing A] [Algebra ℤ_[p] A] (hA : Coef p A) (c : BmaxPlusWithCoefficients p ℤ_[p]) :
-    ∃ b : BdRPlus p, iota p A (PeriodModule.DualNumberPeriodSplitting.basePeriodInclusion A c) = jD p A b := by
-  obtain ⟨b, hb⟩ := exists_eq_jD_padicInt (iota p ℤ_[p] c)
-  refine ⟨b, ?_⟩
-  rw [PeriodModule.DualNumberPeriodSplitting.basePeriodInclusion, PhiModuleTheory.Y.PeriodRingInclusion₂.iota_bmaxMap coef_padicInt hA, hb, xD_jD_eq_jD]
 end zp
 
 section lamD

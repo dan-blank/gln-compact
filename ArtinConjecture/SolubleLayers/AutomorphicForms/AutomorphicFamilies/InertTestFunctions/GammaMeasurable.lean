@@ -1,4 +1,6 @@
-import ArtinConjecture.GaloisFields.LFunctions.UnramifiedGamma.Main
+import ArtinConjecture.GaloisFields.LFunctions.UnramifiedGamma.RankinSelbergGamma
+import ArtinConjecture.GaloisFields.LFunctions.UnramifiedGamma.Measurability
+import ArtinConjecture.GaloisFields.LFunctions.UnramifiedGamma.DualWeilDeligne
 import ArtinConjecture.GaloisFields.LFunctions.UnramifiedGamma.NonGeneric
 import ArtinConjecture.GaloisFields.LFunctions.GammaFactors.UnramifiedTwist
 import Reciprocity.RegularWeight.GaloisRepresentations.LocalGlobal.WeilDeligneTwists

@@ -57,12 +57,8 @@ def ForAllLevelComparisonData (Q : ∀ {B : Base} (D : Datum B) (c : Coef B) (W0
 def LevelCohomologyFiniteLength : Prop := ForAllLevelComparisonData fun D c W0 n 𝔞 cc _ _ _ _ i =>
   IsArtinian (Rb D c n 𝔞) ((LevelQuotientCochains D c W0 n 𝔞 cc).homology i) ∧ IsNoetherian (Rb D c n 𝔞) ((LevelQuotientCochains D c W0 n 𝔞 cc).homology i)
 def HeckeHom : Prop := ForAllLevelComparisonData fun _ _ _ _ _ _ ψU ψP ψM _ i => ∀ a b, Commute (bas ψU ψP ψM i a) (bas ψU ψP ψM i b)
-def ResCorCommutesSymmetric : Prop := ForAllLevelComparisonData fun _ _ _ _ _ _ _ ψP ψM ψΥ i => ∀ t ∈ SymmetricOperatorAlgebra ψP ψM i, Commute t (hop ψΥ i)
-def LocBridge : Prop := ForAllLevelComparisonData fun _ _ _ _ _ _ ψU ψP ψM _ i =>
-  ∀ t ∈ BlockSymmetricOperatorAlgebra ψP ψM i, ∃ t' ∈ SymmetricOperatorAlgebra ψP ψM i, ∀ y ∈ P3b ψU ψP ψM i, t y = t' y
 def IdPhi : Prop := ForAllLevelComparisonData fun _ _ _ _ _ _ ψU ψP ψM ψΥ i =>
   ∃ (m : ℕ) (f g : Fin m → Module.End _ _), (∀ k, f k ∈ BlockSymmetricOperatorAlgebra ψP ψM i ∧ g k ∈ BlockSymmetricOperatorAlgebra ψP ψM i) ∧
     (∀ x, ∑ k, f k (hop ψΥ i (g k x)) = ∑ k, f k (g k x)) ∧
     ∀ y ∈ P3b ψU ψP ψM i, ∑ k, f k (g k y) = 0 → y = 0
-def ResCorIdentityOfCommuting : Prop := OpsIn2 → ArtinGalois.ParahoricJacquetModule.ParahoricHeckeRestrictionBijective → LevelCohomologyFiniteLength → ResCorCommutesSymmetric → HeckeHom → LocBridge → IdPhi → IdempotentSandwichIdentity
 end ArtinGalois.Fam

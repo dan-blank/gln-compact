@@ -13,9 +13,6 @@ variable {p N M : ℕ} [Fact p.Prime] {K : Type} [Field K] [NumberField K]
 
 namespace UnipotentRadicalQuotient
 
-theorem v_nat (v : Pl K) (m : ℕ) : Valued.v ((m : ℕ) : v.adicCompletion K) = v.valuation K m := by
-  rw [← ArtinSoluble.Z.K.Ad.val_nat, ArtinSoluble.Z.K.Ad.val_eq, map_natCast (ev v)]
-
 theorem mem_lvl {T : Set (Pl K)} {m : ℕ} {g : GA K M} : g ∈ lvl T m ↔ part T g = g ∧ g ∈ cong m K M :=
   ⟨by rintro ⟨u, h, rfl⟩; exact ⟨by rw [part_part, Set.inter_self], part_mem_cong _ h⟩, fun h => ⟨g, h.2, h.1⟩⟩
 
@@ -27,15 +24,6 @@ theorem conj_cong {m : ℕ} {a b : GA K M} (ha : a ∈ cong 1 K M) (hb : b ∈ c
 theorem conj_lvl {T : Set (Pl K)} {m : ℕ} {a b : GA K M} (ha : a ∈ lvl T 1) (hb : b ∈ lvl T m) : a⁻¹ * b * a ∈ lvl T m := by
   rw [mem_lvl] at ha hb ⊢
   exact ⟨by rw [map_mul, map_mul, map_inv, ha.1, hb.1], conj_cong ha.2 hb.2⟩
-
-theorem det_one {F : Type} [CommRing F] (A : Matrix (Fin M) (Fin M) F) (Q : Fin M → Prop)
-    (h : ∀ a b, ¬ (Q a ∧ ¬ Q b) → A a b = if a = b then 1 else 0) : A.det = 1 := by
-  rw [Matrix.twoBlockTriangular_det A Q fun i a j b => (h i j (a ·.1)).trans (if_neg fun (e : i = j) => a (e ▸ b))]
-  have e1 : A.toSquareBlockProp Q = 1 := Matrix.ext fun i j => by
-    rw [Matrix.toSquareBlockProp_def, Matrix.of_apply, h _ _ fun k => k.2 j.2, Matrix.one_apply]; simp [Subtype.ext_iff]
-  have e2 : A.toSquareBlockProp (fun i => ¬ Q i) = 1 := Matrix.ext fun i j => by
-    rw [Matrix.toSquareBlockProp_def, Matrix.of_apply, h _ _ fun k => i.2 k.1, Matrix.one_apply]; simp [Subtype.ext_iff]
-  rw [e1, e2]; simp
 
 variable (X : Side p K) (B : Blk N M K) (fin : B.V.Finite) (S : Set (Pl K))
 
@@ -86,10 +74,6 @@ theorem conj_mem (le : B.V ⊆ S) {m : ℕ} {κ : GA K M} (hκ : κ ∈ lvl B.V 
   obtain ⟨c, g, hg, t, tri⟩ := (mem_stabAt X B fin S).1 h
   refine (mem_stabAt X B fin S).2 ⟨?_, _, conj_lvl hκ hg, t, tri_conj X B fin S le (mem_lvl.1 hκ).1 tri⟩
   rwa [map_mul, map_mul, map_inv, part_levi' B fin S le, inv_one, one_mul, mul_one]
-
-theorem conj_iff (le : B.V ⊆ S) {m : ℕ} {κ : GA K M} (hκ : κ ∈ lvl B.V 1) {b} :
-    (blockLeviEmbedding B fin κ)⁻¹ * b * blockLeviEmbedding B fin κ ∈ stabAt X B fin S (lvl B.V m) ↔ b ∈ stabAt X B fin S (lvl B.V m) :=
-  ⟨fun h => by simpa [mul_assoc] using conj_mem X B fin S le (inv_mem hκ) h, conj_mem X B fin S le hκ⟩
 
 def Ent (m : ℕ) (v : Pl K) (i j : Fin N) (lo : Prop) (x : v.adicCompletion K) : Prop :=
   if v ∈ S then (if B.Has v i ∧ B.Has v j then Valued.v (x - if i = j then 1 else 0) ≤ v.valuation K m else (lo → x = 0))

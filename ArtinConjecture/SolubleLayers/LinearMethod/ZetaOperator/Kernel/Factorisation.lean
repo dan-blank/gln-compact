@@ -31,8 +31,6 @@ theorem fac_rel (h : a ∈ fac ι f) {s : Finset Y} {c : Y → K} {x : Y → X} 
   obtain ⟨L, h⟩ := h
   simpa [h] using congrArg L e
 
-theorem fac_comp (h : a ∈ fac ι f) (x : Y → X) : a ∘ x ∈ fac ι (f ∘ x) := h.imp fun _ h _ => h _
-
 theorem fac_linear (f : E' →ₗ[K] E) (hf : Function.Injective f) {a : E' → F} (add : ∀ x y, a (x + y) = a x + a y)
     (smul : ∀ (c : K) x, a (c • x) = ι c * a x) : a ∈ fac ι f := by
   obtain ⟨g, hg⟩ := f.exists_leftInverse_of_injective (LinearMap.ker_eq_bot.2 hf)

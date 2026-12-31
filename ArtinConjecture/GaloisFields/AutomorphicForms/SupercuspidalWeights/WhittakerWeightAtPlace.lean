@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.AutomorphicForms.SupercuspidalWeights.WeightAtPlace
+import ArtinConjecture.GaloisFields.AutomorphicForms.SupercuspidalWeights.FixedComponent
 import ArtinConjecture.GaloisFields.Statements.MassFormula.NormalizedMassChain
 set_option autoImplicit false
 open NumberField

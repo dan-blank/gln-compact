@@ -1,4 +1,3 @@
-import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.CuspidalPoints
 import ArtinConjecture.GaloisFields.Families.CuspidalPoints.SatakeParameters
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

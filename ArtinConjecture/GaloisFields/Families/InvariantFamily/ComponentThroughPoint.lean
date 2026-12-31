@@ -1,6 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.Families.GoodPointImplications
 import ArtinConjecture.GaloisFields.Families.InvariantFamily.LimitBase
-import ArtinConjecture.GaloisFields.Families.InvariantFamily.OccurrenceFieldMaps
+import ArtinConjecture.GaloisFields.Families.EigenSystemBounds.EigenSystemCount
 import ArtinConjecture.GaloisFields.Families.InvariantFamily.LimitSurjective
 set_option autoImplicit false
 open Filter Topology NumberField

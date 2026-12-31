@@ -16,13 +16,6 @@ theorem mem_Oof {x : Ql B.p} : x ∈ Oof B c.Ep ↔ x ∈ c.Ep ∧ ‖x‖ ≤ 1
 theorem norm_p : ‖(B.p : Ql B.p)‖ = (B.p : ℝ)⁻¹ := by
   rw [← map_natCast (algebraMap ℚ_[B.p] (Ql B.p)), norm_algebraMap', Padic.norm_p]
 
-theorem dvd_O {a b : c.O} (ha : a ≠ 0) (h : ‖(b : Ql B.p)‖ ≤ ‖(a : Ql B.p)‖) : a ∣ b := by
-  have ha' : (a : Ql B.p) ≠ 0 := fun e => ha (Subtype.ext e)
-  refine ⟨⟨(a : Ql B.p)⁻¹ * b, mem_Oof.2 ⟨mul_mem (inv_mem (mem_Oof.1 a.2).1) (mem_Oof.1 b.2).1, ?_⟩⟩, Subtype.ext ?_⟩
-  · rw [norm_mul, norm_inv, inv_mul_le_iff₀ (norm_pos_iff.2 ha'), mul_one]; exact h
-  · show (b : Ql B.p) = (a : Ql B.p) * ((a : Ql B.p)⁻¹ * b)
-    rw [mul_inv_cancel_left₀ ha']
-
 theorem coe_p {c : Coef B} : ((B.p : c.O) : Ql B.p) = (B.p : Ql B.p) := map_natCast (Subring.subtype (Oof B c.Ep)) _
 
 theorem p_ne_zero {c : Coef B} : (B.p : c.O) ≠ 0 := fun e => by

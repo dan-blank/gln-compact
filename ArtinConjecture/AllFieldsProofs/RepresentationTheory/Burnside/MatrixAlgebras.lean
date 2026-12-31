@@ -1,4 +1,4 @@
-import ArtinConjecture.AllFieldsProofs.RepresentationTheory.Burnside.Statement
+import ArtinConjecture.AllFieldsProofs.Statements.MainTheorem.Reductions
 import Mathlib.RepresentationTheory.AlgebraRepresentation.Basic
 import Mathlib.RingTheory.SimpleModule.Basic
 
@@ -52,7 +52,3 @@ theorem burnside_mat {K : Type} [Field K] [IsAlgClosed K] {n : ℕ} (S : Set (Ma
     exact e.injective hxy ▸ hy
 
 end ArtinAllFieldsLemmas.BurnsideMatrixAlgebra
-
-theorem ArtinAllFieldsProofs.Top.BurnsideMat.head_holds : ArtinAllFieldsProofs.Top.BurnsideMat.Head := by
-  unfold ArtinAllFieldsProofs.Top.BurnsideMat.Head
-  exact fun K _ _ n S h => ArtinAllFieldsLemmas.BurnsideMatrixAlgebra.burnside_mat S h

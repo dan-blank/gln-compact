@@ -69,8 +69,6 @@ theorem padicInt_char_pow_ne_one (f : Multiplicative ℤ_[p] →ₜ* (C : Type)�
   rw [key,  ← Nat.cast_pow, ← nsmul_one, ofAdd_nsmul, map_pow, Units.val_pow_eq_pow_val] at this
   exact h _ (pow_pos (Fact.out : p.Prime).pos _) this
 
-theorem toCl_onto (T : F.Lev) : Function.Surjective T.toCl := toCl_surjective _ _
-
 theorem exists_tame_moves {W Q : Set (Place p)} (s : Finset T.LevelClassGroup) (h : ∀ z ∈ s, z ∉ MC.tameKer W Q T) :
     ∃ l : T.LevelClassGroup →ₜ* Multiplicative ℤ_[p], MC.Tame W Q l ∧ ∀ z ∈ s, l z ≠ 1 := by
   have e1 : ∀ z ∈ s, ∃ l : T.LevelClassGroup →ₜ* Multiplicative ℤ_[p], MC.Tame W Q l ∧ l z ≠ 1 := fun z hz => by

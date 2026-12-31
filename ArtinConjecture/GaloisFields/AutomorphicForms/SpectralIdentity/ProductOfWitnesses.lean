@@ -37,15 +37,6 @@ theorem goodE_sub {N : ℕ} (E₀ : Finset (places k).V) (φ φ' : RamanujanSelb
     refine ⟨U ⊓ U', by rw [Subgroup.coe_inf]; exact hU.inter hV, fun x hx y => ?_⟩
     simp only [Pi.sub_apply, Pi.smul_apply, hU' x hx.1 y, hV' x hx.2 y]
 
-theorem badPlaces_subset_exceptionalPlaces {k' L K : Fld} [NumberField K] [NumberField L] {hS : Setting k k' L K}
-    {T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS} {Tw : Tower2 k} {n : ℕ} {gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants} {g : GlobalChoices k} {κ : ℕ} {O : ℝ}
-    (S : Sys T Tw n gc g κ O) (hW : SysW S) : (W0 T Tw n gc).S ⊆ E0 S := by
-  intro v hv
-  have h : ∃ x, EOk S x := hW.2
-  unfold E0
-  rw [dif_pos h]
-  exact h.choose_spec.1 v hv
-
 theorem whittaker_one_eq_arch_mul_finprod (g : GlobalChoices k) {N : ℕ} (φ : RamanujanSelberg.G k N → ℂ) (Wi : ArF k N)
     (Wf : ∀ w : RamanujanSelberg.Pl k, GL (Fin N) (w.adicCompletion k) → ℂ) (hF : WhittakerFactorsOverFinitePlaces g φ Wi Wf) :
     (g.Z N).WhittakerCoefficientAt φ 1 = Wi (fun _ => 1) * ∏ᶠ w : RamanujanSelberg.Pl k, Wf w 1 := by

@@ -27,8 +27,6 @@ theorem sX_eJ_mul_apply_of_add_le (h2 : 2 * r < n) (hjr : j + r ≤ n) (A : Matr
       rw [sX_eJ_apply_of_add_le Q h2 hjr, if_neg (Ne.symm hx), if_neg (by omega), zero_mul]),
       sX_eJ_apply_of_add_le Q h2 hjr, if_pos rfl, one_mul]
 
-theorem barM_apply_eq_sigma {n : ℕ} (A : Matrix (Fin n) (Fin n) Q.x.K) (i c : Fin n) : Q.entrywiseConjugate A i c = Q.σ (A i c) := rfl
-
 section M
 variable (X : Fin (j - r) × Fin r → Q.y.K) (yd : TYd n r j → Q.y.K) (yk : TYk n r j → Q.x.K)
   (zz : Fin r × Fin (n - j - 1) → Q.x.K) (z : Fin r → Q.x.K)

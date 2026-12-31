@@ -25,50 +25,6 @@ theorem integral_of_norm_le (j : A →+* PadicAlgCl p) (hj : ∀ a : ℚ_[p], �
     rw [Polynomial.coeff_map]; exact hj _ ((spectralValue_le_one_iff m).1 h n)) (m.map (algebraMap _ _))
   exact ⟨Q, hQ, by rw [← Polynomial.eval_map, e]; simp⟩
 
-theorem hasSum_of_bdd (ψ : MvPowerSeries σ A →+ C) {M : ℝ} (hM : ∀ a, ‖ψ a‖ ≤ M) {χ : Chars p σ}
-    (h : ∀ a s, ψ (a * .X s) = ψ a * algebraMap _ C (coord χ s)) (a : MvPowerSeries σ A) :
-    HasSum (fun m => ψ (.C (a.coeff m)) * mon C χ m) (ψ a) := by
-  classical
-  have : IsUltrametricDist C := .of_normedAlgebra (PadicAlgCl p)
-  have h1 (a s) (n : ℕ) : ψ (a * .X s ^ n) = ψ a * algebraMap _ C (coord χ s) ^ n := by
-    induction n <;> simp [pow_succ, ← mul_assoc, *]
-  have h2 (c m) : ψ (.C c) * mon C χ m = ψ (.monomial m c) := by
-    rw [MvPowerSeries.monomial_eq', Finsupp.prod_pow, mon]
-    induction (Finset.univ : Finset σ) using Finset.induction with
-    | empty => simp
-    | insert s u hs ih => simp only [Finset.prod_insert hs, mul_comm (_ ^ m s), ← mul_assoc, h1, ih]
-  refine Metric.nhds_basis_closedBall.tendsto_right_iff.2 fun ε hε => ?_
-  obtain ⟨q, hq⟩ := (eventually_all.2 fun s => ((tendsto_pow_atTop_nhds_zero_of_lt_one (norm_nonneg _)
-    (coord_lt χ s)).const_mul M).eventually_le_const ((mul_zero M).trans_lt hε)).exists
-  refine (eventually_ge_atTop (Finset.Iic (Finsupp.equivFunOnFinite.symm fun _ : σ => q))).mono fun u hu => ?_
-  have := (CA.mem_span_X_pow q .univ (a - ∑ m ∈ u, .monomial m (a.coeff m))).2 fun d hd => by
-    have : d ∈ u := hu (Finset.mem_Iic.2 fun s => (hd s (by simp)).le)
-    simp [MvPowerSeries.coeff_monomial, this]
-  rw [Finset.coe_univ, Set.image_univ] at this
-  obtain ⟨c, hc⟩ := Ideal.mem_span_range_iff_exists_fun.1 this
-  simp only [h2]
-  rw [mem_closedBall_iff_norm', ← map_sum, ← map_sub, ← hc, map_sum]
-  exact IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg hε.le fun s _ => by
-    rw [h1]; exact (norm_mul_le_of_le (hM _) (by simp)).trans (hq s)
-
-theorem eq_ev (ψ : MvPowerSeries σ A →+* C) (hM : ∀ a, ‖ψ a‖ ≤ 1) {χ : Chars p σ} {j : A →+* C} (hj : ∀ a, ψ (.C a) = j a)
-    (h : ∀ s, ψ (.X s) = algebraMap _ C (coord χ s)) (a : MvPowerSeries σ A) : ψ a = ev (a.map j) χ := by
-  simpa [ev_eq, hj] using (hasSum_of_bdd ψ.toAddMonoidHom hM (χ := χ) (by simp [h]) a).tsum_eq.symm
-
-theorem exists_pow {χ : Chars p σ} (h : IsOfFinOrder χ) : ∃ n : ℕ, ∀ g, χ g ^ p ^ n = 1 := by
-  obtain ⟨N, N0, h⟩ := h.exists_pow_eq_one
-  obtain ⟨n, u, e⟩ := IsDiscreteValuationRing.associated_pow_irreducible (x := (N : ℤ_[p])) (by simpa using N0.ne') PadicInt.irreducible_p
-  refine ⟨n, fun g => ?_⟩
-  have : g ^ p ^ n = Multiplicative.ofAdd (u.1 • g.toAdd) ^ N :=
-    Multiplicative.toAdd.injective (funext fun s => by simp [← e]; ring)
-  rw [← map_pow, this, map_pow, ← ContinuousMonoidHom.pow_apply, h]; rfl
-
-theorem exists_eval (x : R →+* PadicAlgCl p) {χ : Chars p σ} (h : IsOfFinOrder χ) :
-    ∃ f : Iwasawa R (Multiplicative (σ → ℤ_[p])) →+* PadicAlgCl p, (∀ a, f (algebraMap R _ a) = x a) ∧ ∀ g, f (Iwasawa.of R g) = χ g := by
-  obtain ⟨n, hn⟩ := exists_pow h
-  exact ⟨Iwasawa.eval x ⊥ χ.toMonoidHom fun _ => ⟨⟨_, IsFiniteZpModule.isOpen_range_pow (p := p) _ n⟩, by rintro _ ⟨g, rfl⟩; simp [hn]⟩,
-    by simp, by simp⟩
-
 variable [hO : IsInt p O]
 
 namespace IsInt
@@ -93,13 +49,6 @@ include hO in
 theorem isPrincipalIdealRing_of_noetherian [IsDomain O] [IsNoetherianRing O] : IsPrincipalIdealRing O :=
   have : ValuationRing O := ValuationRing.iff_dvd_total.2 ⟨fun _ _ => (le_total _ _).imp hO.dvd hO.dvd⟩
   inferInstance
-
-theorem fixed {c : PadicAlgCl p} (h : ‖c‖ ≤ 1) (k : ∀ g : PadicAlgCl p ≃ₐ[O] PadicAlgCl p, g c = c) :
-    ∃ a, algebraMap O _ a = c := by
-  obtain ⟨E, -, e⟩ := hO.range
-  obtain ⟨c, rfl⟩ := (InfiniteGalois.mem_range_algebraMap_iff_fixed (k := E) c).2 fun g =>
-    k { g with commutes' := fun a => g.commutes ⟨_, (e.le ⟨a, rfl⟩).1⟩ }
-  exact e.ge ⟨c.2, h⟩
 
 end IsInt
 
@@ -246,32 +195,7 @@ theorem pt_gen : ∃ (n : ℕ) (t : Fin n → PadicAlgCl p), (∀ i, ‖t i‖ �
 
 variable [DecidableEq σ] [PComplete p R]
 
-def ser : Iwasawa R (Multiplicative (σ → ℤ_[p])) ≃ₐ[R] MvPowerSeries σ R := Iwasawa.coords R (.refl _)
-
-theorem hasSum_jet [Algebra (PadicAlgCl p) A] [IsLocalRing A] [Module.Finite (PadicAlgCl p) A] (r : A →ₐ[PadicAlgCl p] PadicAlgCl p)
-    (f : Iwasawa R (Multiplicative (σ → ℤ_[p])) →+* A) {χ : Chars p σ}
-    (hf : ∀ o : O, f (algebraMap R _ (algebraMap _ _ o)) = algebraMap (PadicAlgCl p) A (algebraMap _ _ o))
-    (hχ : ∀ g, f (Iwasawa.of R g) = algebraMap (PadicAlgCl p) A (χ g)) (l : A →ₗ[PadicAlgCl p] C) (b) :
-    HasSum (fun m => l (f (algebraMap R _ ((ser b).coeff m))) * mon C χ m) (l (f b)) := by
-  have : CA.IsCNL (Iwasawa R (Multiplicative (σ → ℤ_[p]))) := {}
-  have : Nonempty (Iwasawa R (Multiplicative (σ → ℤ_[p])) →ₐ[O] O) := aug.map (·.comp ((Iwasawa.aug R _).restrictScalars O))
-  obtain ⟨M, hM⟩ := (lin_jet (O := O) r f hf l).bdd
-  have hX (s) : f (ser.symm (.X s)) = algebraMap _ A (coord χ s) := by
-    have : ser (Iwasawa.of R (.ofAdd (Pi.single s (1 : ℤ_[p])))) = 1 + .X s := Iwasawa.coords_of_basis (.refl _) s
-    rw [← sub_eq_of_eq_add' this]
-    simp [hχ, coord]
-    congr!
-  have hC (a : R) : (ser (p := p) (σ := σ)).symm (.C a) = algebraMap R _ a := ser.symm.commutes a
-  simpa [hC] using hasSum_of_bdd (.mk' (fun a => l (f (ser.symm a))) (by simp)) (fun _ => hM _) (χ := χ) (fun a s => by
-    simp only [AddMonoidHom.mk'_apply, map_mul, hX, ← Algebra.commutes, ← Algebra.smul_def, map_smul]) (ser b)
-
 variable (C) in
 abbrev ptC : R →+* C := (algebraMap _ C).comp x.toRingHom
-
-variable (C) in
-theorem eval_eq {f : Iwasawa R (Multiplicative (σ → ℤ_[p])) →+* PadicAlgCl p} {χ : Chars p σ}
-    (hf : ∀ a, f (algebraMap R _ a) = x a) (hχ : ∀ g, f (Iwasawa.of R g) = χ g) (b) :
-    algebraMap _ C (f b) = ev ((ser b).map (ptC C x)) χ := by
-  simpa [ev_eq, hf] using (hasSum_jet (O := O) (.id _ _) f (by simp [hf]) hχ (Algebra.linearMap _ C) b).tsum_eq.symm
 
 end ArtinSoluble.D.BoundaryPointRing

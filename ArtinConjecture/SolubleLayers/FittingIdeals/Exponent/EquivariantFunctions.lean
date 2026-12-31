@@ -35,8 +35,6 @@ def inc : D.GK →* GaloisGroupKc D := Subgroup.inclusion D.setting_le_conjugati
 def cj (d : GaloisGroupKc D) (x : D.GK) : D.GK := D.conjGaloisGroupK d (D.basicData_Kc_le_F d.2) x
 @[simp] theorem coe_inc (x : D.GK) : (inc x : 𝔾 p) = x := rfl
 @[simp] theorem coe_conjAction_galoisGroupK (d : GaloisGroupKc D) (x : D.GK) : (cj d x : 𝔾 p) = d * x * (d : 𝔾 p)⁻¹ := rfl
-theorem inclusion_conjAction_galoisGroupK (d : GaloisGroupKc D) (x : D.GK) : inc (cj d x) = d * inc x * d⁻¹ := rfl
-
 def grp (L : D.Layer) : Subgroup (GaloisGroupKc D) := L.U.toSubgroup.subgroupOf _
 instance (L : D.Layer) : (grp L).Normal := ⟨fun _ h g => L.conj_mem g g.2 _ h⟩
 instance (L : D.Layer) : (grp L).FiniteIndex := by unfold grp; infer_instance

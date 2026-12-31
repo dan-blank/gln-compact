@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.LocalKernels.FactorizationAtPlace
+import ArtinConjecture.GaloisFields.Statements.LocalKernels.SliceRegularity
 set_option autoImplicit false
 open ArtinGalois.EllipticWhittakerLocal Matrix
 noncomputable section

@@ -15,18 +15,8 @@ def act (r : G →* E) : Representation ℤ G X := (Module.toModuleEnd ℤ X (S 
 
 @[simp] theorem act_apply (r : G →* E) (g : G) (x : X) : act X r g x = r g • x := rfl
 
-theorem act_alg (r : G →* E) (c : MonoidAlgebra ℤ G) (x : X) :
-    (act X r).asAlgebraHom c x = MonoidAlgebra.lift ℤ E G r c • x := by
-  induction c using MonoidAlgebra.induction_linear with
-  | zero => simp
-  | add a b ha hb => simp [ha, hb, add_smul]
-  | single g c => rw [Representation.asAlgebraHom_single, MonoidAlgebra.lift_single, smul_assoc]; rfl
-
 theorem mulVec_comp₂ (f : X →ₗ[E] Y) (D : Matrix m n E) (x : n → X) : mvec D (f ∘ x) = f ∘ mvec D x := by
   ext; simp [mvec]
-
-theorem mulVec_sub_apply (D : Matrix m n E) (x y : n → X) (i : m) : mvec D (x - y) i = mvec D x i - mvec D y i := by
-  simp [mvec, smul_sub]
 
 variable [TopologicalSpace G] {e : Eqns G I} {r : G →* E} {D : Matrix m n E} {u : Matrix I n E}
 

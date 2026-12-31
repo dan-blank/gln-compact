@@ -151,20 +151,6 @@ theorem lift (h : IsPatch p δ) (π : R →+* S) (hπ : Function.Surjective π) 
     ∃! x : B →+* R, (∀ g, x (δ g) = χ g) ∧ π.comp x = b := by
   simpa [RelPerf.group_ext] using PEtale.lift h π hπ hp (MonoidAlgebra.lift ℤ R Γ χ).toRingHom b (by simpa [RelPerf.group_ext] using e)
 
-theorem derivation (h : IsPatch p δ) {M : Type} [AddCommGroup M] [Module B M] [IsAdicComplete (Ideal.span {(p : B)}) M]
-    (η : Γ → M) (hη : ∀ g g', η (g * g') = η g + η g') : ∃! D : Derivation ℤ B M, ∀ g, D (δ g) = δ g • η g := by
-  let _ : Module Bᵐᵒᵖ M := Module.compHom M ((RingHom.id B).fromOpposite mul_comm)
-  have : IsCentralScalar B M := ⟨fun _ _ => rfl⟩
-  have one : η 1 = 0 := by simpa using hη 1 1
-  let χ : Γ →* TrivSqZeroExt B M :=
-    { toFun g := .inl (δ g) + .inr (δ g • η g)
-      map_one' := by ext <;> simp [one]
-      map_mul' _ _ := by ext <;> simp [hη]; module }
-  have e : (TrivSqZeroExt.fstHom B B M).toRingHom.comp (MonoidAlgebra.lift ℤ _ Γ χ).toRingHom = (MonoidAlgebra.lift ℤ B Γ δ).toRingHom := by
-    simp [RelPerf.group_ext, χ]
-  simpa [RelPerf.group_ext, TrivSqZeroExt.ext_iff, χ] using
-    RelPerf.exists_graph h (MonoidAlgebra.lift ℤ _ Γ χ).toRingHom (RingHom.congr_fun e)
-
 variable [Fact p.Prime] [TopologicalSpace Γ] [IsFiniteZpModule p Γ]
 
 theorem taylor (h : IsPatch p δ) [PComplete p R] (x : B →+* R) :

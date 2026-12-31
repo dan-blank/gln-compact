@@ -72,11 +72,6 @@ theorem tensorGaloisAction_mul (B : CompleteNoetherianLocalAlgebra E) (g h : G) 
   | add a b ha hb => rw [map_add, map_add, map_add, ha, hb]
   | tmul o b => rw [tensorGaloisAction_tmul, tensorGaloisAction_tmul, tensorGaloisAction_tmul, map_mul]; rfl
 
-theorem tensorGaloisAction_algebraMap (B : CompleteNoetherianLocalAlgebra E) (g : G) (b : B.R) :
-    gT act hfix B g (algebraMap B.R (TT (E' := E') B) b) = algebraMap B.R (TT (E' := E') B) b := by
-  show gT act hfix B g ((1 : OE E') ⊗ₜ b) = (1 : OE E') ⊗ₜ b
-  rw [tensorGaloisAction_tmul, map_one]
-
 theorem tensorPoint_tensorGaloisAction (B : CompleteNoetherianLocalAlgebra E) (x : B.R →ₐ[OE E] OE E) (g : G) (t : TT (E' := E') B) :
     ptT B x (gT act hfix B g t) = act g (ptT B x t) := by
   induction t using TensorProduct.induction_on with

@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.ChainIndependence.IntegralChains
+import ArtinConjecture.GaloisFields.Statements.ChainIndependence.GeneralNumberField
 import ArtinConjecture.GaloisFields.Topology.LabelledChains.LabelValues
 import ArtinConjecture.GaloisFields.Lattices.ShortRegion.Hadamard
 set_option autoImplicit false

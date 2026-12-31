@@ -104,9 +104,5 @@ theorem rep_eq {p u : AutomorphyLiftingStatement.Pl k} (ap : rep w₁ p = p) (h 
 
 theorem rep_w₁ : rep w₁ w₁ = w₁ := by simp [rep]
 
-theorem rep_split {p : AutomorphyLiftingStatement.Pl k} (ap : rep w₁ p = p) (hc : AutomorphyLiftingStatement.conjPlace k p ≠ p) :
-    rep w₁ (AutomorphyLiftingStatement.conjPlace k p) ≠ AutomorphyLiftingStatement.conjPlace k p := by
-  rw [rep_c, ap]; exact hc.symm
-
 end pick
 end ArtinGaloisProofs.UnitaryFormDimension

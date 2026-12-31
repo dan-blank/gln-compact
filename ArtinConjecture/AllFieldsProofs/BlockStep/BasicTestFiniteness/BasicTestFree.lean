@@ -106,9 +106,6 @@ def tq : Subgroup (Fin n → (ArtinSoluble.Z.K.Af K)ˣ) where
 
 def setSub : Subgroup (GroupTimesTorus n M K) := (𝔫.𝕂.comap (ArtinAllFields.Cx.part B.V)).prod (tq S 𝔫)
 
-omit [Fact p.Prime] in
-theorem mem_setSub (a : GroupTimesTorus n M K) : a ∈ setSub S 𝔫 ↔ a ∈ 𝔫.set S := Iff.rfl
-
 theorem eventually_snd_mem_torusPowers (fin : S.Finite) : ∀ᶠ x : GroupTimesTorus n M K in 𝓝 1, x.2 ∈ tq S 𝔫 := by
   obtain ⟨e, he⟩ := 𝔫.pow
   have : NeZero 𝔫.Q := ⟨by rw [he]; exact pow_ne_zero _ (Fact.out : p.Prime).ne_zero⟩
@@ -162,44 +159,6 @@ theorem isLevel_basic (F : Type) [AddCommGroup F] [Module R F] : IsSmoothOfLevel
       · rw [show (cut S B z).2 = 1 from congrArg Prod.snd hz, one_pow]
     rw [e, h1 z hzs]
 
-omit [Fact p.Prime] in
-theorem isLevel_of_iso {V W : Rep.{0} R (GroupTimesTorus n M K)} (e : V ≅ W) (h : IsSmoothOfLevel S B W) : IsSmoothOfLevel S B V := by
-  have k : ∀ v, e.inv.hom (e.hom.hom v) = v := fun v => by simp
-  refine ⟨fun v => ?_, fun a => ?_⟩
-  · filter_upwards [h.smooth (e.hom.hom v)] with g hg
-    rw [← k (V.ρ g v), Rep.hom_comm_apply, hg, k]
-  · refine LinearMap.ext fun v => ?_
-    have inj : Function.Injective e.hom.hom := fun x y hxy => by rw [← k x, hxy, k]
-    apply inj
-    rw [Rep.hom_comm_apply, Rep.hom_comm_apply, h.at_ a]
-
-omit [Fact p.Prime] in
-theorem isLevel_of_isBasic (V : Rep.{0} R (GroupTimesTorus n M K)) (hV : 𝔫.IsBasic S V) : IsSmoothOfLevel S B V := by
-  obtain ⟨ι, ⟨e⟩⟩ := hV
-  exact isLevel_of_iso S e (isLevel_basic S 𝔫 _)
-
-theorem basic_free (fin : S.Finite) (V : Rep.{0} R (GroupTimesTorus n M K)) (hV : 𝔫.IsBasic S V) : Module.Free R V := by
-  obtain ⟨ι, ⟨e⟩⟩ := hV
-  have k : ∀ v, e.inv.hom (e.hom.hom v) = v := fun v => by simp
-  have k' : ∀ w, e.hom.hom (e.inv.hom w) = w := fun w => by simp
-  have := free_basic S 𝔫 fin (R := R) (ι →₀ R)
-  exact Module.Free.of_equiv (LinearEquiv.ofLinearMap e.inv.hom.toLinearMap e.hom.hom.toLinearMap
-    (LinearMap.ext fun v => k v) (LinearMap.ext fun w => k' w))
 end Basic
-
-theorem split_stage {p n M : ℕ} [Fact p.Prime] {K R : Type} [Field K] [NumberField K] [CommRing R] [Algebra ℤ_[p] R] [IsSt p R]
-    (X : ArtinAllFields.Cx.Side p K) (S : Set (ArtinSoluble.Z.K.Pl K)) {B : Blk n M K} (𝔫 : NeatLevel p B) (δ : Fin (n + 1) → (ArtinSoluble.Z.K.Af K)ˣ →* Rˣ)
-    (V : Rep.{0} R (GroupTimesTorus n M K)) (hV : 𝔫.IsBasic S V) (h : ArtinAllFields.Cx.IsChar p S δ) :
-    ArtinAllFields.CyclicPatchedModules.IsSplit ((kerι (highChainRestriction X S B δ)).app V) ((highChainRestriction X S B δ).app V) := by
-  have high := ArtinAllFieldsProofs.CoefficientDirectSum.isRel_tor (X := X) (B := B) (C := ⟨B.V, B.o, fun v => (B.le v).trans n.le_succ⟩) (ι := Fin.castSucc)
-    h.lev.finite h.nil h.smooth (𝔫.wild.trans h.lev.2)
-  have lv := isLevel_of_isBasic S 𝔫 V hV
-  have fr := basic_free S 𝔫 h.lev.finite V hV
-  refine PatchedFunctors.isSplit_of fun k => .of Subtype.val_injective (LinearMap.exact_subtype_ker_map _) ?_
-  have su : Function.Surjective (((highChainRestriction X S B δ).app V).f k).hom := PatchedFunctors.res_surjective X _ (allow_le X S (Set.subset_univ _)) V k
-  obtain ⟨_, b, -⟩ := ArtinAllFieldsProofs.CoefficientDirectSum.isSum_chains high (X.allow S (Face.types n 1 {true})) k
-  have fT : Module.Free R (((highChainFunctor X S B δ {true}).obj V).X k) := Module.Free.of_equiv (b V lv).symm
-  have pT : Module.Projective R (((highChainFunctor X S B δ {true}).obj V).X k) := Module.Projective.of_free
-  exact Module.projective_lifting_property _ _ su
 
 end ArtinAllFieldsProofs.BasicTestFiniteness

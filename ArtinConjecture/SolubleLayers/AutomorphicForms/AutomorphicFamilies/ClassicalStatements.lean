@@ -1,6 +1,5 @@
 import ArtinConjecture.SolubleLayers.AutomorphicForms.Chebotarev.ClassicalStatements
 namespace ArtinSoluble.X.Fr
-theorem All_holds : LocalCorrespondence.All := LocalCorrespondence.Fin0.all
 theorem San_holds : LocalCorrespondence.LocalDataNonempty := by
   have h := LocalCorrespondence.local_langlands_of_supercuspidal_correspondence LocalLanglandsCorrespondence.Top.localLanglands_supercuspidal
   unfold LocalCorrespondence.LLC at h

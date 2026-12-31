@@ -34,8 +34,6 @@ theorem φ1_apply (a : Perm (Unit ⊕ Fin q' ⊕ Fin q)) (s) :
 theorem φ2_apply (b : Perm (ι ⊕ Fin q)) (s : Unit ⊕ Fin q' ⊕ ι ⊕ Fin q) :
     φ2 ι q q' b s = Sum.map id (Sum.map id b) s := rfl
 
-theorem κ'_apply (π : Perm (Fin q)) (w : ι ⊕ Fin q) : κ' ι q π w = Sum.map id π w := rfl
-
 theorem φ1_inj : Function.Injective (φ1 ι q q') := by
   intro a b h
   have h1 := (R ι q q').symm.permCongrHom.injective h

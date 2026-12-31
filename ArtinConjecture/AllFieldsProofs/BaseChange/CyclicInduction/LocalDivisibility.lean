@@ -24,8 +24,6 @@ theorem Below.diff (h : Below Th n m e) (σ : Site Th n A S) {v w : Place p} {g 
     (hw : FrobIs S w g) : σ.t ^ m ∣ ev σ (heckePrimeDifferencePoly n v w) ∧ (p : σ.Γ.C) ^ e ∣ frm σ m (heckePrimeDifferencePoly n v w) := by
   rw [← heckeNewtonDefectPoly_one]; exact h.pow σ v w g 1 hv (by rwa [pow_one])
 
-theorem ok_hecke_of_notMem {T : F.Lev} {w : Place p} (h : w ∉ T) (i : ℕ) : (HVar.hecke w i : HVar p (n + 2)).Ok T := h
-
 theorem ok_of_mem_vars_polE {T T' : F.Lev} {v w : Place p} {k : ℕ} (hv : v ∉ T ∧ v ∉ T') (hw : w ∉ T ∧ w ∉ T') :
     ∀ x ∈ (heckeNewtonDefectPoly n v w k).vars, HVar.Ok T x ∧ HVar.Ok T' x := fun x hx => by
   obtain ⟨i, rfl | rfl⟩ := vars_heckeNewtonDefectPoly hx

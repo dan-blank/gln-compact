@@ -79,8 +79,6 @@ def raise : ChainComplex (ModuleCat.{0} R) ℕ ⥤ ChainComplex (ModuleCat.{0} R
   map_id _ := HomologicalComplex.hom_ext _ _ fun i => by cases i <;> rfl
   map_comp _ _ := HomologicalComplex.hom_ext _ _ fun i => by cases i <;> rfl
 
-def raises (N : ℕ) : ChainComplex (ModuleCat.{0} R) ℕ ⥤ ChainComplex (ModuleCat.{0} R) ℕ := N.rec (𝟭 _) fun _ F => F ⋙ raise R
-
 end StableRange
 
 def deloop : GSp ⥤ GSp := (StableRange.sm (SSet.boundary 1)).along

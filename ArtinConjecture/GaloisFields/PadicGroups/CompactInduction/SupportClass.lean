@@ -50,7 +50,6 @@ def NondegSt : Prop := ∀ (x : LocalCorrespondence.LF) (n e : ℕ) (ϖ : x.Kˣ)
       (∀ g, T a g ≠ 0 → ∃ c ∈ C, ∃ k ∈ CenterMulIntegralPoints x n, g = k * c) → B a b = ∑ c ∈ C, T₂ b c (T a c)) →
   OnCls i (T a) → OnCls (i + j) (T₂ b) → (∀ s : x.G n, InCls j s → B a (σ₂.π s b) = 0) → a = 0 ∨ b = 0
 
-def D6PerForm : Prop := EllipticLevelIsSupercuspidal → SupercuspidalWhittakerMirabolicSupport → KirillovContainsFiniteDoubleCosetSupport → WhittakerFunctionalUnique → PerFormSt
 def SupportClassShiftOfUniqueness : Prop := WhittakerFunctionalUnique → ExplicitWhittakerVector → WhittakerSupportClassShift
 def DualSupportClassShiftOfUniqueness : Prop := WhittakerFunctionalUnique → DualCompactInductionWhittakerVector → DualWhittakerSupportClassShift
 def D6Indep : Prop := OnlyCenterCompactIntertwines → MackeyCompactInductionSupercuspidal → CSuppSt → IrrDSt → IndepSt

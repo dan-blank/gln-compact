@@ -57,53 +57,6 @@ theorem test_translate {n : ℕ} (ω : Q.x.Kˣ →* ℂˣ) (Φ : Matrix (Fin n) 
     rw [Matrix.mul_smul, Matrix.smul_mul]
     exact hz z _
 
-theorem joint_int {n : ℕ} {α β : Type} [MeasurableSpace α] [TopologicalSpace β] [MeasurableSpace β]
-    [OpensMeasurableSpace β] (μ : Measure α) (ν : Measure β) [SFinite μ] [SFinite ν]
-    (Φ : Matrix (Fin n) (Fin n) Q.x.K → ℂ) (V : Set (Matrix (Fin n) (Fin n) Q.x.K)) (hV : V ∈ 𝓝 1)
-    (hinv : ∀ s g₁ g₂, g₁ ∈ V → g₂ ∈ V → IsUnit g₁.det → IsUnit g₂.det → Φ (g₁⁻¹ * s * g₂) = Φ s)
-    (M : α → Matrix (Fin n) (Fin n) Q.x.K) (χ : α → ℂ) (g h : β → Matrix (Fin n) (Fin n) Q.x.K)
-    (hg : Continuous g) (hh : Continuous h) (hgu : ∀ b, IsUnit (g b).det) (hhu : ∀ b, IsUnit (h b).det)
-    (w : β → ℂ) (hw : Integrable w ν) (hwc : HasCompactSupport w)
-    (hF : ∀ b, Integrable (fun p => Φ ((g b)⁻¹ * M p * h b) * χ p) μ)
-    (hmeas : AEStronglyMeasurable (fun q : α × β => w q.2 * (Φ ((g q.2)⁻¹ * M q.1 * h q.2) * χ q.1)) (μ.prod ν)) :
-    Integrable (fun q : α × β => w q.2 * (Φ ((g q.2)⁻¹ * M q.1 * h q.2) * χ q.1)) (μ.prod ν) := by
-  let O : β → Set β := fun b₀ => {b | (g b₀)⁻¹ * g b ∈ interior V ∧ (h b₀)⁻¹ * h b ∈ interior V}
-  have hOo : ∀ b₀, IsOpen (O b₀) := fun b₀ =>
-    (isOpen_interior.preimage (continuous_const.mul hg)).inter (isOpen_interior.preimage (continuous_const.mul hh))
-  have hOm : ∀ b₀, b₀ ∈ O b₀ := fun b₀ => by
-    have h1 : (1 : Matrix (Fin n) (Fin n) Q.x.K) ∈ interior V := mem_interior_iff_mem_nhds.2 hV
-    exact ⟨by rw [nonsing_inv_mul _ (hgu b₀)]; exact h1, by rw [nonsing_inv_mul _ (hhu b₀)]; exact h1⟩
-  have hO : ∀ b₀, ∀ b ∈ O b₀, ∀ p, Φ ((g b)⁻¹ * M p * h b) = Φ ((g b₀)⁻¹ * M p * h b₀) := by
-    intro b₀ b hb p
-    have k1 := interior_subset hb.1
-    have k2 := interior_subset hb.2
-    have u1 : IsUnit ((g b₀)⁻¹ * g b).det := by
-      rw [det_mul, det_nonsing_inv]; exact (hgu b₀).ringInverse.mul (hgu b)
-    have u2 : IsUnit ((h b₀)⁻¹ * h b).det := by
-      rw [det_mul, det_nonsing_inv]; exact (hhu b₀).ringInverse.mul (hhu b)
-    rw [← hinv ((g b₀)⁻¹ * M p * h b₀) _ _ k1 k2 u1 u2]
-    congr 1
-    rw [Matrix.mul_inv_rev, nonsing_inv_nonsing_inv _ (hgu b₀)]
-    simp only [Matrix.mul_assoc]
-    rw [mul_nonsing_inv_cancel_left _ _ (hgu b₀), ← Matrix.mul_assoc (h b₀) (h b₀)⁻¹, mul_nonsing_inv _ (hhu b₀),
-      Matrix.one_mul]
-  obtain ⟨t, -, ht⟩ := hwc.isCompact.elim_nhds_subcover O fun b _ => (hOo b).mem_nhds (hOm b)
-  let B : α × β → ℝ := fun q => ∑ c ∈ t, ‖(O c).indicator w q.2‖ * ‖Φ ((g c)⁻¹ * M q.1 * h c) * χ q.1‖
-  have hB : Integrable B (μ.prod ν) := by
-    refine integrable_finsetSum _ fun c _ => ?_
-    have := Integrable.mul_prod (μ := μ) (ν := ν) (hF c).norm ((hw.indicator (hOo c).measurableSet).norm)
-    refine this.congr (Filter.Eventually.of_forall fun q => ?_)
-    simp only [mul_comm]
-  refine hB.mono' hmeas (Filter.Eventually.of_forall fun q => ?_)
-  by_cases hq : w q.2 = 0
-  · rw [hq, zero_mul, norm_zero]
-    exact Finset.sum_nonneg fun c _ => mul_nonneg (norm_nonneg _) (norm_nonneg _)
-  · have hT : q.2 ∈ tsupport w := subset_tsupport _ hq
-    obtain ⟨c, hct, hc⟩ : ∃ c ∈ t, q.2 ∈ O c := by simpa using ht hT
-    refine le_trans ?_ (Finset.single_le_sum (f := fun c => ‖(O c).indicator w q.2‖ * ‖Φ ((g c)⁻¹ * M q.1 * h c) * χ q.1‖)
-      (fun c _ => mul_nonneg (norm_nonneg _) (norm_nonneg _)) hct)
-    rw [Set.indicator_of_mem hc, norm_mul, hO c q.2 hc q.1]
-
 theorem joint_int2 {n : ℕ} {α β : Type} [MeasurableSpace α] [TopologicalSpace β] [MeasurableSpace β]
     [OpensMeasurableSpace β] (μ : Measure α) (ν : Measure β) [SFinite μ] [SFinite ν]
     (Φ : Matrix (Fin n) (Fin n) Q.x.K → ℂ) (V : Set (Matrix (Fin n) (Fin n) Q.x.K)) (hV : V ∈ 𝓝 1)

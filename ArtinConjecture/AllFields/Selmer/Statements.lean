@@ -33,14 +33,4 @@ end Finite
 
 variable {A κ ι : Type} [CommRing A] [CA.IsCNL A] [Field κ] [Algebra A κ] [Fintype ι] [DecidableEq ι] {ρ : MatRep K.toSubgroup ι κ}
 
-theorem selmerCocyclesTrivialOn_add (hS : IsLevel K S) (hρ : ρ.IsRep A S) (hw : w ∉ S) (hq : Marked.IsDeep ⟨w, τ, φ⟩ K) (he : (1 - ρ φ).det ≠ 0) :
-    ρ.selmerCocyclesTrivialOn A (S ∪ w.prime K) Z = ρ.selmerCocyclesTrivialOn A S Z ∧
-      ρ.selmerCocyclesTrivialOn A (S ∪ w.prime K) (Z ∪ w.prime K) = ρ.selmerCocyclesTrivialOn A S Z := Points.selmerCocyclesTrivialOn_add hρ hw hq he
-
-theorem unram_of_orth (hK : TotallyComplex K.toSubgroup) (hS : IsLevel K S) (hv : IsReps K S v) (hρ : ρ.IsRep A S) (hw : w ∉ S)
-    (hq : Marked.IsDeep ⟨w, τ, φ⟩ K) (hu : w.I ≤ K) {ℓ : ι → κ} (hℓ : IsLineMat 1 (ρ φ) ℓ 0 0) {h y : K.toSubgroup → ι → κ}
-    (hh : h ∈ ρ.cocycles A S) (hf : ℓ ⬝ᵥ h φ ≠ 0) (hy : y ∈ (ρ.tate A).cocycles A (S ∪ w.prime K))
-    (ho : ∑ i, Tate.pair A (Tate.loc (v i) h) (Tate.loc (v i) y) = 0) : y ∈ (ρ.tate A).cocycles A S :=
-  Points.unram_of_orth hK hS hv hρ hw hq hu hℓ hh hf hy ho
-
 end ArtinAllFields.AppS

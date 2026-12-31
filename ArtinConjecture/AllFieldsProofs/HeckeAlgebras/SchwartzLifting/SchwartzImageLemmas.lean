@@ -1,4 +1,4 @@
-import ArtinConjecture.AllFieldsProofs.HeckeAlgebras.SchwartzLifting.SchwartzImageStatement
+import ArtinConjecture.AllFieldsProofs.HeckeAlgebras.SchwartzLifting.Defs
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 open scoped Pointwise TensorProduct Topology
@@ -22,9 +22,6 @@ theorem ellTensorId_tensorCoeffAction {J : Subgroup G} (σ : Representation O J 
     simp [SchwartzLifting.ellTensorId, SchwartzLifting.tensorCoeffAction, this, mul_smul]
   | add a b ha hb => simp [map_add, ha, hb]
 
-theorem act_one {J : Subgroup G} (σ : Representation O J V) (y : V ⊗[O] M) : SchwartzLifting.tensorCoeffAction J σ 1 y = y := by
-  simp [SchwartzLifting.tensorCoeffAction, Module.End.one_eq_id]
-
 theorem act_triv {J : Subgroup G} (σ : Representation O J V) (q : O) (hq : ∀ m : M, q • m = 0) (j : J)
     (h : ∀ x : V, ∃ z : V, σ j x - x = q • z) (y : V ⊗[O] M) : SchwartzLifting.tensorCoeffAction J σ j y = y := by
   induction y using TensorProduct.induction_on with
@@ -34,28 +31,6 @@ theorem act_triv {J : Subgroup G} (σ : Representation O J V) (q : O) (hq : ∀ 
     rw [sub_eq_iff_eq_add] at hz
     simp [SchwartzLifting.tensorCoeffAction, hz, TensorProduct.add_tmul, TensorProduct.smul_tmul, hq]
   | add a b ha hb => simp [map_add, ha, hb]
-
-theorem killed (p : ℕ) [Fact p.Prime] [Algebra ℤ_[p] O] [Finite M] : ∃ n : ℕ, ∀ m : M, (p : O) ^ n • m = 0 := by
-  have key : ∀ m : M, ∃ n : ℕ, (p : O) ^ n • m = 0 := fun m => by
-    obtain ⟨i, k, hik, he⟩ := Finite.exists_ne_map_eq_of_infinite (fun n : ℕ => (p : O) ^ n • m)
-    wlog hlt : i < k generalizing i k
-    · exact this k i (Ne.symm hik) he.symm (by omega)
-    refine ⟨i, ?_⟩
-    have hu : IsUnit (1 - (p : O) ^ (k - i)) := by
-      have hz : IsUnit (1 - (p : ℤ_[p]) ^ (k - i)) := by
-        refine IsLocalRing.isUnit_one_sub_self_of_mem_nonunits _ ?_
-        rw [mem_nonunits_iff, isUnit_pow_iff (by omega)]
-        exact PadicInt.p_nonunit
-      simpa using hz.map (algebraMap ℤ_[p] O)
-    have h0 : (1 - (p : O) ^ (k - i)) • ((p : O) ^ i • m) = 0 := by
-      rw [sub_smul, one_smul, smul_smul, ← pow_add, Nat.sub_add_cancel hlt.le]
-      exact sub_eq_zero.2 he
-    exact hu.smul_eq_zero.1 h0
-  choose f hf using key
-  obtain ⟨b, hb⟩ := (Set.finite_range f).bddAbove
-  refine ⟨b, fun m => ?_⟩
-  have hm : f m ≤ b := hb ⟨m, rfl⟩
-  rw [← Nat.sub_add_cancel hm, pow_add, mul_smul, hf, smul_zero]
 
 end alg
 

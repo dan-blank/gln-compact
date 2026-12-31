@@ -31,5 +31,4 @@ def C3z : Prop := CuspidalCohomologyHypothesesFlath → ∀ {B : Base} (D : Datu
       ∀ (w : hS.toFinset) tw (Tw : Fix (σw w) (Uw w) →ₗ[ℂ] Fix (σw w) (Uw w)), IsLocalHeckeOperator (σw w) (Uw w) tw Tw →
         ∀ y y' : X3 M D.β, (y' : M.u.M.Y) = M.u.M.π.asAlgebraHom (hkG M w.1 tw) y →
           e3 y' = PiTensorProduct.map (Function.update (fun _ => LinearMap.id) w Tw) (e3 y)
-def Core2Of2 : Prop := C1z → C2a → C2b → C3z → C4z → ArtinGalois.CuspidalOccurrence.OccurrenceForSatakeEquivalentForm
 end ArtinGalois.HarmonicCochainModel

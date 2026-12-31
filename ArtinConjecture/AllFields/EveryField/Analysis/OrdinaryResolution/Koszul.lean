@@ -95,7 +95,6 @@ theorem ker (Φ : M →ₗ[R] P) (inv : ∀ n x, Φ (T n x) = Φ x) (inj : ∀ n
 end Graded
 end
 
-theorem dd (C : RepCochainComplex R G) (i j k x) : (C.d j k).hom ((C.d i j).hom x) = 0 := ap (C.d_comp_d i j k) x
 theorem df {C D : RepCochainComplex R G} (f : C ⟶ D) (i j x) : (D.d i j).hom ((f.f i).hom x) = (f.f j).hom ((C.d i j).hom x) := ap (f.comm i j) x
 
 def Kills {C : RepCochainComplex R G} (f : C ⟶ C) : Prop := ∀ i x, (C.d (i + 1) (i + 1 + 1)).hom x = 0 → ∃ y, (C.d i _).hom y = (f.f _).hom x

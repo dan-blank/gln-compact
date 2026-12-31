@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.HeckeAlgebras.SmallOperators.CountabilityStatements
+import ArtinConjecture.GaloisFields.HeckeAlgebras.SmallOperators.LatticeAndPointsDefs
 import Functoriality.SmallRank.Assembly.SimpleTraceFormula.BaseChangeIdentity
 import Functoriality.SmallRank.Analysis.IntegralTransforms.GammaVerticalStrips
 import Functoriality.SmallRank.RepresentationTheory.WeylIntegration.Alternants

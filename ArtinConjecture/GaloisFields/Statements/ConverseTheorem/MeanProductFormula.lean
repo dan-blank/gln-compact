@@ -48,7 +48,6 @@ def PProd : Prop := ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℂ E] [F
     DifferentiableOn ℂ (fun z => ∏' v, h v z) U ∧ ∀ z ∈ U, ‖∏' v, h v z‖ ≤ Real.exp (∑' v, c v)
 
 def MeanFactorizationInput : Prop := MeanFactorsOverPlaces
-def H6 : Prop := MeanFactorsOverPlaces → LocalMeanContinuation₂ → PProd → ArtinGalois.BaseChangeLemmaOfInputs.GroupMomentMeanOfWeylIntegration
 def MeanProductInput : Prop := PProd
 
 def LocalMeanFormula : Prop := LocalMeanContinuation₂

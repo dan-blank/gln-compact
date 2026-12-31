@@ -167,9 +167,6 @@ theorem pair_sub (k : IsOrientationForm Γ η) (k' : IsOrientationForm Γ η') :
   obtain ⟨T, a, b, e⟩ := ((h.sum k).and ((h.sum k').and (h.sum (k.sub k')))).exists
   simp [a, b, e, sub_smul]
 
-theorem pair_add (k : IsOrientationForm Γ η) (k' : IsOrientationForm Γ η') : pair (η + η') c = pair η c + pair η' c := by
-  rw [← sub_eq_iff_eq_add, ← h.pair_sub (k.add k') k']; simp
-
 theorem pair_smul (k : IsOrientationForm Γ η) (n : ℤ) : pair (n • η) c = n • pair η c := by
   obtain ⟨T, a, b⟩ := ((h.sum k).and (h.sum (k.mono (η' := n • η) (by simp +contextual)))).exists
   rw [a, b]; simp [Finset.smul_sum, mul_smul]
@@ -219,9 +216,6 @@ theorem pair_htpy {η : List J → ℤ} {H : List I → List J →₀ ℤ} (k : 
 theorem bdry_htpy [IsCancelSMul Γ J] {H : List I → List J →₀ ℤ} (e : Eqv Γ F) (e' : Eqv Γ F') (eH : Eqv Γ H) (b : ∀ s, bd (H s) = F s - F' s - cob H s)
     {t} (ne : t ≠ []) : Ch.bdry (PD.push H c) t = PD.push F c t - PD.push F' c t - PD.push H (Ch.bdry c) t := by
   rw [bdry_eq_pair, h.pair_push (of_delta ne).cob eH, h.pair_htpy (of_delta ne) e e' eH b]; simp [PD.push]
-
-theorem bdry_sub [IsCancelSMul Γ I] (h' : Cof Γ c') {t} (ne : t ≠ []) : Ch.bdry (c - c') t = Ch.bdry c t - Ch.bdry c' t := by
-  simp only [bdry_eq_pair, h.sub_pair h' (of_delta ne).cob]
 
 theorem bdry_add [IsCancelSMul Γ I] (h' : Cof Γ c') {t} (ne : t ≠ []) : Ch.bdry (c + c') t = Ch.bdry c t + Ch.bdry c' t := by
   simp only [bdry_eq_pair, h.add_pair h' (of_delta ne).cob]

@@ -129,7 +129,6 @@ theorem Cocycle.comm (h : deRhamComplex.Cocycle Z k φ) (h' : deRhamComplex.Cocy
   rw [AlexanderSpanierCochain₃.Hom.tot_cup h.1.2 h'.1.2, sub_sub_cancel]
   exact add_mem (n (.inl (h.3 x a))) (AlexanderSpanierDeRhamCochain.null_smul (n (.inr (h'.3 x a))) _)
 
-theorem Closed.toWeighted (h : deRhamComplex.Closed Z k φ) (r : Pt p R → ℝ) : (weighted r).Closed Z k φ := (Calc.mono fun _ _ _ => AlexanderSpanierDeRhamCochain.small_of_null).1 h
 theorem Exact.toWeighted (h : deRhamComplex.Exact Z k φ) (r : Pt p R → ℝ) : (weighted r).Exact Z k φ := (Calc.mono fun _ _ _ => AlexanderSpanierDeRhamCochain.small_of_null).2 h
 theorem Cocycle.toWeighted (h : deRhamComplex.Cocycle Z k φ) (r : Pt p R → ℝ) : (weighted r).Cocycle Z k φ := ⟨h.1, h.2, fun x a => AlexanderSpanierDeRhamCochain.small_of_null (h.3 x a)⟩
 
@@ -139,17 +138,11 @@ theorem Closed.closed_weighted_mono (h : (weighted r).Closed Z k φ) (H : ∀ x 
   (Calc.mono fun x a _ h => AlexanderSpanierDeRhamCochain.small_mono h (H x a).1 (H x a).2).1 h
 theorem Exact.exact_weighted_mono (h : (weighted r).Exact Z k φ) (H : ∀ x ∈ Z, 0 ≤ r x ∧ r x ≤ s x) : (weighted s).Exact Z k φ :=
   (Calc.mono fun x a _ h => AlexanderSpanierDeRhamCochain.small_mono h (H x a).1 (H x a).2).2 h
-theorem Closed.closed_weighted_map (h : (weighted r).Closed Z k φ) (hf : IsProper f Z' Z) : (weighted fun y => r (y.comap f)).Closed Z' k (AlexanderSpanierDeRhamCochain.map f φ) :=
-  (Calc.map (N := (weighted r).null) hf fun _ _ _ => AlexanderSpanierDeRhamCochain.small_map).1 h
 theorem Exact.exact_weighted_map (h : (weighted r).Exact Z k φ) (hf : IsProper f Z' Z) : (weighted fun y => r (y.comap f)).Exact Z' k (AlexanderSpanierDeRhamCochain.map f φ) :=
   (Calc.map (N := (weighted r).null) hf fun _ _ _ => AlexanderSpanierDeRhamCochain.small_map).2 h
-theorem Closed.weighted_smul (h : (weighted r).Closed Z k φ) {c : ℂ_[p]} (c0 : c ≠ 0) (H : ∀ x ∈ Z, 0 ≤ r x ∧ ‖c‖ * r x ≤ s x) : (weighted s).Closed Z k (c • φ) := by
-  simpa [AlexanderSpanierDeRhamCochain.step_const_mul] using (Calc.bdd_mul ((AlexanderSpanierDeRhamCochain.const_cocycle c).toWeighted _) fun x a => ⟨(H x a).1, ‖c‖, by simpa, AlexanderSpanierDeRhamCochain.bdd_step (by simp), (H x a).2⟩).1 h
 theorem Exact.weighted_smul (h : (weighted r).Exact Z k φ) {c : ℂ_[p]} (c0 : c ≠ 0) (H : ∀ x ∈ Z, 0 ≤ r x ∧ ‖c‖ * r x ≤ s x) : (weighted s).Exact Z k (c • φ) := by
   simpa [AlexanderSpanierDeRhamCochain.step_const_mul] using (Calc.bdd_mul ((AlexanderSpanierDeRhamCochain.const_cocycle c).toWeighted _) fun x a => ⟨(H x a).1, ‖c‖, by simpa, AlexanderSpanierDeRhamCochain.bdd_step (by simp), (H x a).2⟩).2 h
 end
-theorem Cocycle.mul_closed₀ (h : (small 0).Cocycle Z k φ) (h' : (small 0).Closed Z l ψ) : (small 0).Closed Z (k + l) (φ * ψ) :=
-  (Calc.mul h.1 h.2 (fun x a _ n => (AlexanderSpanierDeRhamCochain.reg_mul_small (h.2 x a) n).1) fun x a _ r => (AlexanderSpanierDeRhamCochain.reg_mul_small r (h.3 x a)).2).1 h'
 theorem Cocycle.mul_exact₀ (h : (small 0).Cocycle Z k φ) (h' : (small 0).Exact Z l ψ) : (small 0).Exact Z (k + l) (φ * ψ) :=
   (Calc.mul h.1 h.2 (fun x a _ n => (AlexanderSpanierDeRhamCochain.reg_mul_small (h.2 x a) n).1) fun x a _ r => (AlexanderSpanierDeRhamCochain.reg_mul_small r (h.3 x a)).2).2 h'
 end Cx

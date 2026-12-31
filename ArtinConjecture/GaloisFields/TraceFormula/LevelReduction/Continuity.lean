@@ -49,9 +49,6 @@ theorem oneAddBaseCoordUnit_val (yk : QL.TYk n r j → Q.x.K) : (uniM H yk).val 
 @[fun_prop] theorem continuous_columnAbovePredRow {f : α → QL.TYd n r (j - 1) → Q.x.K} (hf : Continuous f) (i : Fin (j - 1 - r)) :
     Continuous (fun a => colY H (f a) i) := by unfold colY; fun_prop
 
-theorem cont_f2 : Continuous (fun p : RowVectorPair Q n r j × (FixedSectionParams Q n r j × UpperBlockParams Q n r j) => f2 Q H p.1 p.2.1 p.2.2) := by
-  unfold f2; fun_prop
-
 theorem cont_f1 (g₂ : Q.x.G r) :
     Continuous (fun p : RowVectorPair Q n r j × ((UpperBlockParams Q n r j × FixedSectionParams Q n r j) × LowerBlockParams Q r j) => f1 Q H g₂ p.1 p.2.1 p.2.2) := by
   unfold f1; fun_prop

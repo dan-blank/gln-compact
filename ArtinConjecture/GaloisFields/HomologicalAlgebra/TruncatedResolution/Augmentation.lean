@@ -18,9 +18,6 @@ def pt : vRep Γ PUnit ⟶ Rep.trivial ℤ Γ ℤ :=
 
 def truncatedAugmentation : TruncatedResolutionTerm Fr nn 0 ⟶ Rep.trivial ℤ Γ ℤ := iT Fr nn 0 ≫ resolutionAugmentation Fr ≫ pt
 
-theorem truncatedAugmentation_apply (x : TruncatedResolutionTerm Fr nn 0) :
-    (truncatedAugmentation Fr nn).hom x = ((resolutionAugmentation Fr).hom (x : Fin (Fr.m 0) →₀ MonoidAlgebra ℤ Γ)) PUnit.unit := rfl
-
 theorem dT_comp_epsT_eq_zero : dT Fr nn 0 ≫ truncatedAugmentation Fr nn = 0 := by
   refine Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext fun y => ?_))
   change ((resolutionAugmentation Fr).hom ((dF Fr 0).hom (y : Fin (Fr.m 1) →₀ MonoidAlgebra ℤ Γ))) PUnit.unit = 0

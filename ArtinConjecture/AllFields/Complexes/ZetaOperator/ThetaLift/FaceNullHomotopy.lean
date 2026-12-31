@@ -59,9 +59,6 @@ private theorem ThetaLiftFace.valid_big : (big n X S O).Valid := by
 
 include h ch sm
 
-theorem ker_mem {φ} (m : φ ∈ schwartzOnQuotient (big n X S O).V (coef S (cong p K n) H.π)) : ker X S χ O φ ∈ schwartzTensor _ (coef S (cong p K _) (X.ind S H.π χ)) :=
-  ThetaLiftFace.ker_mem h ch sm m
-
 include hc
 
 theorem isCocycle_faceCap : ((face n X S O b).tot (base χ H)).IsCocycle (X.parSys S b H.π χ H.𝓘) Prod.fst forget (deg K * (n + 1) * n) (faceCap X S χ O c) :=

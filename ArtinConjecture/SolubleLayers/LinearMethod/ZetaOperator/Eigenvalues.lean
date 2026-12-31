@@ -57,8 +57,6 @@ theorem Zeta.values (s : Bool) : Z.HasSign s (Z.sign s) := by
   have := full _ (std.le _ (mem_of_nebentypusIndicator_ne_zero (ϰ := ϰ) (left_ne_zero_of_mul n.1)))
   rwa [part_part, Set.inter_eq_left.2 Set.diff_subset] at this
 
-theorem Zeta.exists_sign (s : Bool) : ∃ ε, Z.HasSign s ε := ⟨_, Z.values s⟩
-
 variable {𝒱 : Weight N} {U : Subgroup (FiniteAdelicGeneralLinear₂ K N)} {hU : IsNeat U} {ϰ : U →* ℂ_[p]ˣ} {S : Set (RamanujanSelberg.Pl K)} {Φ : ∀ v, GL (Fin N) (𝒦 v) → ℂ_[p]}
 
 theorem Frame.isVec_t {s χ} (pos : ∀ v, (F v).PosOn s 𝒱 (χ.comp (X.inc v))) (hΦ : ∀ v, IsCc (Φ v))

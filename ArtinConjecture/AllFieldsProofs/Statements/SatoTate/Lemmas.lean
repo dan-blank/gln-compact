@@ -13,9 +13,6 @@ namespace ArtinAllFieldsProofs.ST
 def symTrace (n : ℕ) (t : ℝ) : ℝ :=
   ∑ i ∈ Finset.range (n + 1), Real.cos (((n : ℝ) - 2 * (i : ℝ)) * t)
 
-def SatoTateMoments : Prop :=
-  ∀ n : ℕ, satoTate (symTrace n) = if n = 0 then 1 else 0
-
 def SatoTateWeylCriterion : Prop :=
   ∀ {ι : Type} (S : ℝ → Finset ι) (θ : ι → ℝ), (∀ i, θ i ∈ Set.Icc 0 π) →
     (∀ᶠ x in atTop, (S x).Nonempty) →

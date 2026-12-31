@@ -94,8 +94,6 @@ theorem monoidAlgebraChainMap_smul (r : B) (F : MonoidAlgebra B M) : monoidAlgeb
   rw [Finsupp.sum_smul_index' (by simp), Finsupp.smul_sum]
   simp [smul_smul]
 
-theorem monoidAlgebraChainMap_zero : monoidAlgebraChainMap κ φ (0 : MonoidAlgebra B M) = 0 := by simp [monoidAlgebraChainMap]
-
 theorem val_monoidAlgebraChainMap (c : Vec Y j) (F : MonoidAlgebra B M) : c.val (monoidAlgebraChainMap κ φ F) = F.coeff.sum fun T a => κ a * c.val (φ T) := by
   simp only [monoidAlgebraChainMap, Finsupp.sum]
   rw [show ∀ (s : Finset M) (f : M → (Y ⟶ Y)), c.val (∑ T ∈ s, f T) = ∑ T ∈ s, c.val (f T) from fun s f => by

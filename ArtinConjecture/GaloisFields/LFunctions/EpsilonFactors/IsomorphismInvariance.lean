@@ -22,10 +22,6 @@ theorem localEquation_of_rank_lt {x : LocalCorrespondence.LF} (D : LocalCorrespo
   intro ω _
   refine ⟨fun h => absurd h (by omega), fun k h h' => absurd (h.trans h'.symm) (by omega)⟩
 
-theorem eps_const_of_lt {x : LocalCorrespondence.LF} (D : LocalCorrespondence.Ms x) {n m : ℕ} (τ : LocalCorrespondence.Irr x n) (σ σ' : LocalCorrespondence.Irr x m) (hnm : n < m)
-    (s : ℂ) : ArtinGalois.AutomorphicHeckeAnalysis.FamilyMeanLocalValue.rankinSelbergEpsilon D τ σ s = ArtinGalois.AutomorphicHeckeAnalysis.FamilyMeanLocalValue.rankinSelbergEpsilon D τ σ' s :=
-  eps_eq_of_LE D τ σ σ' (fun P Pd ε => ⟨fun _ => localEquation_of_rank_lt D τ σ' hnm P Pd ε, fun _ => localEquation_of_rank_lt D τ σ hnm P Pd ε⟩) s
-
 end ArtinGaloisProofs.EpsilonContinuity
 
 namespace ArtinGaloisProofs.EpsilonContinuity
@@ -88,30 +84,6 @@ theorem eps_zero {x : LocalCorrespondence.LF} (D : LocalCorrespondence.Ms x) {n 
   rw [dif_neg]
   rintro ⟨P, Pd, ε, hL, -⟩
   exact no_LE D τ σ hW hmn hn ω hω P Pd ε hL
-
-end ArtinGaloisProofs.EpsilonContinuity
-
-namespace ArtinGaloisProofs.EpsilonContinuity
-
-theorem localEquation_of_rank_ne {x : LocalCorrespondence.LF} (D : LocalCorrespondence.Ms x) {n m : ℕ} (τ : LocalCorrespondence.Irr x n) (σ : LocalCorrespondence.Irr x m) (h1 : ¬ m < n)
-    (h2 : ∀ k, n = k + 1 → m ≠ k + 1) (P Pd ε : ℂ → ℂ) : LocalCorrespondence.HasLocalLAndEpsilonFactors D τ σ P Pd ε := by
-  intro ω _
-  exact ⟨fun h => absurd h h1, fun k h h' => absurd h' (h2 k h)⟩
-
-theorem eps_form {x : LocalCorrespondence.LF} (D : LocalCorrespondence.Ms x) {n m : ℕ} (τ : LocalCorrespondence.Irr x n) (σ : LocalCorrespondence.Irr x m) :
-    (∀ s, ArtinGalois.AutomorphicHeckeAnalysis.FamilyMeanLocalValue.rankinSelbergEpsilon D τ σ s = 0) ∨
-      ∃ (c : ℂ) (j : ℤ), c ≠ 0 ∧ ∀ s, ArtinGalois.AutomorphicHeckeAnalysis.FamilyMeanLocalValue.rankinSelbergEpsilon D τ σ s = c * ((x.q : ℂ) ^ (-s)) ^ j := by
-  by_cases h : ∃ P Pd ε : ℂ → ℂ, LocalCorrespondence.HasLocalLAndEpsilonFactors D τ σ P Pd ε ∧ ArtinGalois.EllipticWhittakerLocal.IsNormalizedLocalFactors x P Pd ε
-  · right
-    obtain ⟨c, j, hc, hε⟩ := h.choose_spec.choose_spec.choose_spec.2.2.2
-    refine ⟨c, j, hc, fun s => ?_⟩
-    unfold ArtinGalois.AutomorphicHeckeAnalysis.FamilyMeanLocalValue.rankinSelbergEpsilon
-    rw [dif_pos h]
-    exact hε s
-  · left
-    intro s
-    unfold ArtinGalois.AutomorphicHeckeAnalysis.FamilyMeanLocalValue.rankinSelbergEpsilon
-    rw [dif_neg h]
 
 end ArtinGaloisProofs.EpsilonContinuity
 

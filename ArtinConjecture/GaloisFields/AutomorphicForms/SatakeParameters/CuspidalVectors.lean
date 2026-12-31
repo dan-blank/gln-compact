@@ -56,15 +56,6 @@ theorem charpoly_eq_of_iso₄ {V U : LocalCorrespondence.WD x n} (h : V.Iso U) (
 
 end wd
 
-theorem rep_sat {n : ℕ} {π : AutomorphicRepresentation.Rep F n} (hc : π.Cuspidal) {φ0 : RamanujanSelberg.G F n → ℂ} (hm : φ0 ∈ π.V) (h0 : φ0 ≠ 0)
-    {v : RamanujanSelberg.Pl F} {a : Multiset ℂ} (hs : RamanujanSelberg.Sat v φ0 a) : π.HasSatakeParameters v a := by
-  have hW : π.W = ⊥ := hc.2.1
-  refine ⟨hs.1, φ0, hm, by rw [hW]; simpa using h0, fun k hk => funext fun g => hs.2.1 k hk g,
-    fun ϖ hϖ i hi => ?_⟩
-  rw [hW, Submodule.mem_bot, sub_eq_zero]
-  funext g
-  simp [hs.2.2 ϖ hϖ i hi g]
-
 theorem sat_congr {n : ℕ} {π π' : AutomorphicRepresentation.Rep F n} (hV : π.V = π'.V) (hW : π.W = π'.W) {v : RamanujanSelberg.Pl F}
     {a : Multiset ℂ} (h : π.HasSatakeParameters v a) : π'.HasSatakeParameters v a := by
   obtain ⟨h1, φ, hm, hw, hk, hh⟩ := h

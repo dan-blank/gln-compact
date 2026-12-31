@@ -89,8 +89,6 @@ def invariantSubspaceRep (i : ℕ) : Representation ℂ (AutomorphicCohomology.G
   map_one' := LinearMap.ext fun y => Subtype.ext (by simp)
   map_mul' x z := LinearMap.ext fun y => Subtype.ext (by simp)
 
-theorem restrictedRep_apply₂ (i : ℕ) (x : AutomorphicCohomology.GfN D.K M.n) (y : PP M i) : (invariantSubspaceRep M i x y : M.u.M.Y) = M.u.M.π x y := rfl
-
 def InLev (x : AutomorphicCohomology.GfN D.K M.n) : Prop := ∀ w, cc M x w ∈ (Uw w).map (cG M.hN _)
 
 theorem inLev_jj_of_mem_localLevel {w : RamanujanSelberg.Pl D.K} {g : GL (Fin D.N) (w.adicCompletion D.K)} (hg : g ∈ Uw w) : InLev M (jj M w g) := fun u => by

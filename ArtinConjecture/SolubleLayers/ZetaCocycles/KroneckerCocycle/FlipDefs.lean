@@ -34,8 +34,6 @@ variable {X B f} (T : FlipDat X B f) {κ : Type} [Field κ] [Fintype κ] [CharP 
 
 def cm (r : ℕ) : CMTypeData k p := X.flip (T.τ true r) (cs.b r)
 
-def IsDen (s : ℕ) (x : n → Af k) : Prop := ∀ i u, ‖(p : ℂ_[p]) ^ s * padicEmb X.ι (T.τ u 0) (x i)‖ ≤ 1
-
 open Classical in
 def locFn (r s : ℕ) (x : n → Af k) (m : ℕ) (e : n → (k →+* ℂ) → ℕ) (y : n × Bool → WittVector p κ) : C :=
   ∏ a, if ‖B.type L.τ₀ 0 (y a) / p ^ s - T.c (padicEmb X.ι (T.τ a.2 0) (x a.1))‖ ≤ ‖(m : C)‖ then

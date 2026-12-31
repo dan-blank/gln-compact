@@ -21,10 +21,6 @@ def InertOrbitalJointIntegrable : Prop := ∀ (G : Glob F k) (m r' : ℕ), 2 * (
         ((Measure.pi fun _ => Q.Dx.dx).prod (Measure.pi fun _ => Q.Dx.dx)))))
 
 def InertJointIntegrableAllFields : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], InertOrbitalJointIntegrable (F := F) (k := k)
-def InertStepZeroOfJointIntegrable : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k],
-  InertOrbitalIntegrable (F := F) (k := k) → InertOrbitalJointIntegrable (F := F) (k := k) → InertFactoredStepZero (F := F) (k := k)
-def InertStepPosOfJointIntegrable : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k],
-  InertOrbitalIntegrable (F := F) (k := k) → InertOrbitalJointIntegrable (F := F) (k := k) → InertFactoredStepPos (F := F) (k := k)
 def InertUnfoldingOfDoublingIteration : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k],
   InertOrbitalIterationDoubling (F := F) (k := k) → InertZetaUnfolding (F := F) (k := k) → InertLatticeAverageFubini (F := F) (k := k) → InertUnfoldingQuadraticLatticeGrowth (F := F) (k := k)
 end ArtinGalois.EllipticWhittakerLocal

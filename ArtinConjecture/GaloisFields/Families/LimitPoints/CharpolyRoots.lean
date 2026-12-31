@@ -42,8 +42,6 @@ theorem isRoot_charpoly_of_pow_mulVec_mem {ι : Type} [Fintype ι] [DecidableEq 
 
 variable {B : Base} {D : Datum B} {c : Coef B} {L : Type} [Field L] {n : ℕ} (f : AbstractLevelHeckeAlgebra D c n →+* L)
 
-theorem evalAtLevel_apply (t : bT D c) : (evN (D := D) (c := c) n) t = t n := rfl
-
 theorem pt_apply (t : bT D c) : (f.comp (evN n)) t = f (t n) := rfl
 
 theorem rankAtPoint_comp_evalAtLevel (rk : ℕ → ℕ) : rankAtPoint (f.comp (evN n)) rk = rk n := by

@@ -53,7 +53,6 @@ def EtaGr : Prop := ForallSetups fun _ _ _ _ X => ∀ n k : ℕ, ∃ M : ℕ, �
   ∀ x ∈ X.cone, ‖iteratedFDeriv ℝ k (η · a) x‖ ≤ C * X.sz x ^ M
 def GamInt : Prop := ForallSetups fun _ _ _ _ X => ∀ M : ℕ, ∃ r : ℝ, ∀ t c : ℝ, r < t → 0 < c →
   IntegrableOn (fun x => X.sz x ^ M * X.detProduct₂ x ^ t * Real.exp (-c * ∑ σ, ∑ i, x σ i i)) X.cone
-def HomotopyFormulaOfGrowth : Prop := DifferentialFormLemmas → EtaGr → GamInt → S3b
 def KernelIntegralPropertyOfGrowth : Prop := DifferentialFormLemmas → EtaGr → GamInt → S3a
 def LinearConeReplacementOfFormLemmas : Prop := DifferentialFormLemmas → LinearConeReplacementOfHasSum
 section

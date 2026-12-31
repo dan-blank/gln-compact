@@ -18,8 +18,6 @@ def emMap {A A' : Type} [AddCommGroup A] [AddCommGroup A'] (φ : A →+ A') : em
     { app _ := GrpCat.ofHom (Finsupp.mapRange.addMonoidHom φ).toMultiplicative
       naturality _ _ f := GrpCat.ext fun x => ConcreteCategory.congr_hom (((em ℤ).map (ModuleCat.ofHom φ.toIntLinearMap)).naturality f) x }
 
-lemma ofGrp_emG {R : Type} [CommRing R] (V : ModuleCat.{0} R) : ofGrp.obj (emG V) = disc.obj ((em R).obj V) := rfl
-
 lemma exists_em (P : FinPt ⥤ GrpCat.{0}) (h0 : ∀ x : P.obj .nil, x = 1)
     (h : ∀ (K L : FinPt) x, P.map (K.prl L) x = 1 → P.map (K.prr L) x = 1 → x = 1) :
     ∃ (A : Type) (_ : AddCommGroup A) (c : P ⟶ emGrp A), ∀ K, Function.Bijective (c.app K) := by

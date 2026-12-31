@@ -83,9 +83,4 @@ def CharacterNormalisationInert : Prop := AdelicConjugationCompatible → Conjug
 def LocalOutsideSplitNormalisedClaim : Prop := LocalOutsideSplitNormalised
 def LocalOutsideInertNormalisedClaim : Prop := LocalOutsideInertNormalised
 def CharacterNormalisationOfConjugation : Prop := ArtinGalois.BaseChangeLemmaOfInputs.ConjStd → CharacterNormalisationSplit ∧ CharacterNormalisationInert
-def SystemOfNormalisingTranslation : Prop := LocalOutsideSplitNormalised → LocalOutsideInertNormalised → CharacterNormalisationSplit → CharacterNormalisationInert → ComplexPlaceCharacterProperties → PsiUnrP → ConjugationOnAdelicComponents → AdelicBoundsOfSplitLocalBounds → AdelicOfLocalInertOutsideS → ComparisonOutsideSplitCentral →
-  LocTestSdP2 → DeepS4 → LocalTestFunctionFinitePlaces → MemberLocalComponents → GFactP → ArtinGalois.BaseChangeLemmaOfInputs.ConjStd → ArtinGalois.AdelicMeasuresSpectralDensities.Unimod →
-  ArtinGalois.AdelicMeasuresSpectralDensities.PsiLoc → ArtinGalois.BaseChangeLemmaOfInputs.SpanLoc → ArtinGalois.BaseChangeIntermediate.NearPar → ArtinGalois.LocalGlobalCompatibilityInputs.One → ArtinGalois.BaseChangeLemmaOfInputs.WeylSU → ArtinGalois.BaseChangeLemmaOfInputs.WeylIntegrationSymplectic → ArtinGalois.PW.MemShape → ArtinGalois.BaseChangeLemmaOfInputs.EllPar →
-  ArtinGalois.BaseChangeLemmaOfInputs.SphericalCuspFormTranslate → ArtinGalois.BaseChangeLemmaOfInputs.SupercuspidalFinitenessUniform → ArtinGalois.AutomorphicHeckeAnalysis.SpectralMassPieces.SchurS → ArtinGalois.BaseChangeLemmaOfInputs.In → ArtinGalois.AutomorphicAnalyticInputs.Tree → ArtinGalois.AutomorphicAnalyticInputs.SatakeG → ArtinGalois.BaseChangeLemmaOfInputs.LocalWhittakerBounds₂ → ArtinGalois.EllipticPrimeRank.E1 →
-  ArtinGalois.AsaiFamilyMasses.AsaiContinuation → ArtinGalois.AutomorphicHeckeAnalysis.L12.SysEx5
 end ArtinGalois.AutomorphicHeckeAnalysis.Sx

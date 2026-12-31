@@ -121,11 +121,6 @@ theorem TopLifts.smul {a : End B} {b : End W} (h : TopLifts ic a b) (c : A) : To
   unfold TopLifts at *
   rw [Linear.smul_comp, Linear.comp_smul, h]
 
-theorem TopLifts.sub {a a' : End B} {b b' : End W} (h : TopLifts ic a b) (h' : TopLifts ic a' b') :
-    TopLifts ic (a - a') (b - b') := by
-  unfold TopLifts at *
-  rw [Preadditive.sub_comp, Preadditive.comp_sub, h, h']
-
 theorem TopLifts.pow {a : End B} {b : End W} (h : TopLifts ic a b) : ∀ n : ℕ, TopLifts ic (a ^ n) (b ^ n)
   | 0 => by simpa using TopLifts.one
   | n + 1 => by rw [pow_succ, pow_succ]; exact (h.pow n).mul h

@@ -19,12 +19,6 @@ theorem invTranspose_mul₁₀ (X Y : GL (Fin N) R) : inverseTranspose₆ (X * Y
 theorem invTranspose_invTranspose₈ (X : GL (Fin N) R) : inverseTranspose₆ (inverseTranspose₆ X) = X :=
   Units.ext (by simp [inverseTranspose₆])
 
-theorem invTranspose_inv₅ (X : GL (Fin N) R) : inverseTranspose₆ X⁻¹ = (inverseTranspose₆ X)⁻¹ :=
-  Units.ext (by simp [inverseTranspose₆])
-
-theorem invTranspose_one₄ : inverseTranspose₆ (1 : GL (Fin N) R) = 1 :=
-  Units.ext (by simp [inverseTranspose₆])
-
 theorem map_invTranspose₃ {S : Type} [CommRing S] (f : R →+* S) (X : GL (Fin N) R) :
     Matrix.GeneralLinearGroup.map f (inverseTranspose₆ X) = inverseTranspose₆ (Matrix.GeneralLinearGroup.map f X) :=
   Units.ext (by

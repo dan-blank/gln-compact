@@ -38,10 +38,6 @@ theorem eilenbergZilber_level_invariant {V : GL (Fin N) K →* Matrix δ δ ℂ}
   rw [shuffle_value_apply, shuffle_value_apply]
   exact congrArg (fun F => ez F s t) (funext fun q => hc.right u hu u' hu' q b x)
 
-theorem cob_len (F : List (GL (Fin N) K) → FiniteAdelicGeneralLinear₂ K N → δ → ℂ) (s : List (GL (Fin N) K))
-    (h : ∀ t, t.length + 1 = s.length → F t = 0) : cob F s = 0 := by
-  rw [ArtinGaloisProofs.EilenbergZilberSlant.cob_congr s F (fun _ => 0) h, ArtinGaloisProofs.EilenbergZilberSlant.cob_zero]
-
 variable {V : GL (Fin N) K →* Matrix δ δ ℂ} {U : Subgroup (FiniteAdelicGeneralLinear₂ K N)} {r : ℕ} {c : Ker K N ℂ δ δ} {η : AdelicCochain K N ℂ δ}
 
 theorem isCochain_primitive (hc : IsAbsoluteCochain V U r c) (t : List (GL (Fin N) K)) (x : FiniteAdelicGeneralLinear₂ K N) :

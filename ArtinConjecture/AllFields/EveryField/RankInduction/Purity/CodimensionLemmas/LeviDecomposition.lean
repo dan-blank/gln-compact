@@ -23,8 +23,6 @@ theorem lev_apply (i k) : lev j y i k = if (i.1 ≤ j.1 ↔ k.1 ≤ j.1) then y 
 theorem map_lev : (lev j y).map φ = lev j (y.map φ) := by ext; simp [lev_apply, apply_ite φ]
 theorem sumElement_y (g : El n R) : (sumElement j g).y = lev j g.y := by ext; simp [sumElement, Across, lev_apply]; grind
 theorem sumElement_e (g : El n R) (i) : (sumElement j g).e i = if i = j then 0 else g.e i := by simp [sumElement, Fin.ext_iff]
-theorem map_sumElement (g : El n R) : (sumElement j g).map φ = sumElement j (g.map φ) := El.ext (by simp [sumElement_y, map_lev]) (by ext; simp [sumElement_e, apply_ite φ])
-
 theorem para_of_lev_eq {s} (h : lev j y = y) : IsParabolicMatrix j s y := fun i k o => by rw [← h, lev_apply, if_neg]; grind [Off]
 theorem IsParabolicMatrix.mul {s} (a : IsParabolicMatrix j s x) (b : IsParabolicMatrix j s y) : IsParabolicMatrix j s (triangularAlgebraMul t x y) := fun i k o => (orderMul_apply ..).trans <| Finset.sum_eq_zero fun m _ => by
   rcases show Off j s i m ∨ Off j s m k by grind [Off] with h | h

@@ -154,36 +154,4 @@ theorem CritEq.down (ht : t.Good) (hK : t.Over K) (fixed : IsFixedField K.toSubg
   rw [hm_scaleRoots m, show (ev T W ψ).toRingHom.comp j = _ from congrArg AlgHom.toRingHom (ev_comp q hT hU le)]
   exact (mul_eq_zero.1 H).resolve_left (pow_ne_zero _ ne.2)
 
-theorem critEq (I : Imports W fr z u T₀) (I' : Imports W fr' z u' T₀') (wide : Wide t K T₀) (avoid : ∀ w ∈ T₀ \ pPlaces p, ¬ TrivOn (up χ) w.D)
-    {a b : Fin fr.n → K.toSubgroup} (loc : ∀ i, ↑(a i) ∈ (fr.place i).D ∧ ↑(b i) ∈ (fr.place i).D)
-    (nd : ∀ i, χ (a i) ≠ 1 ∧ (up χ (b i) : 𝕌 p) ≠ Z.ofZp p (eps p (b i))) (hT : IsLevel K T) (pt : IsPt T χ) : CritEq T fr z χ W u := by
-  refine (MixedFunctionalEquation.induct (fun U => T ⊆ U ∧ (CritEq U fr z χ W u → CritEq T fr z χ W u)) (Q := fun _ => True) hT.toIsPrimeSet wide.level.toIsPrimeSet
-    (fun w _ => exists_seq K w) ⟨le_rfl, id⟩ fun U v hU _ m n _ e => ⟨e.1.trans Set.subset_union_left, fun h => e.2
-      (h.down I.good I.le I.fixed ⟨hU, hT.pPlaces_subset.trans e.1⟩ (pt_mono pt e.1) n (avoid _ ⟨m, fun a => n (e.1 (hT.pPlaces_subset a))⟩))⟩).2 ?_
-  have hS := hT.union wide.level.toIsPrimeSet
-  replace pt := pt_mono pt (Set.subset_union_left (t := T₀))
-  have le : T₀ ⊆ T ∪ T₀ := Set.subset_union_right
-  generalize T ∪ T₀ = S at *
-  intro Δ xi
-  obtain ⟨Δ, hΔ, rfl⟩ : ∃ Δ' : ∀ T, fr.Form T W, AllXi Δ' ∧ Δ' S = Δ := by
-    classical
-    choose! Δ' hΔ using fun T => fr.exists_isXi (T := T) W I.odd I.good I.le
-    refine ⟨Function.update Δ' S Δ, fun T a b => ?_, by simp⟩
-    obtain rfl | n := eq_or_ne T S
-    exacts [by simpa, by simpa [n] using hΔ T a b]
-  obtain ⟨N, -, hF⟩ := I.zeta.ex a b loc
-  choose! F hF using hF
-  obtain ⟨χ₀, h₀, fin, b0⟩ := exists_fin_branch hS pt
-  obtain ⟨μ, m, un, root⟩ := hasEq I I' wide hΔ (I.isZ wide loc hF) hS le h₀ fin
-  refine ⟨μ, fr.den W a b S, m, un trivial, ?_, fun ψ k c v br cr wt star bk ⟨X, al, lv, lim⟩ ne => ?_⟩
-  · simp only [Frame.den, map_prod, Finset.prod_ne_zero_iff, map_mul, map_sub, map_one, AlgHom.commutes, Coef.zp, pt.ev_of hS, mul_ne_zero_iff, sub_ne_zero]
-    exact fun i _ => ⟨mt up_one.1 (nd i).1, (nd i).2⟩
-  have e := (hF S hS le).val ψ k _ X c br.toIsPt cr (al.isAlgSeq hS lv) star (by simp [ne]) (absurd · wt)
-  simp only [mul_div_right_comm (u k)] at e
-  rw [((Ultra.hasLim_const_iff.2 tendsto_const_nhds).mul lim).unique e]
-  refine (mul_eq_zero.1 (homogenization_mul_mul.symm.trans (.trans (congrArg₂ _ ?_ ?_)
-    (show hm (ev S W ψ).toRingHom μ _ _ = 0 from root _ ψ c ⟨br.toIsPt, fun g h => (br.eq g h).trans (b0.eq g h)⟩ bk)))).resolve_left (pow_ne_zero _ (pow_ne_zero (N + 1) ne))
-  · rw [Wt0.val_smul, map_pow, pow_succ', mul_assoc, mul_div_cancel₀ _ (pow_ne_zero _ ne)]
-  · rw [Wt0.val_smul, map_pow]
-
 end ArtinSoluble.C.Crit

@@ -43,9 +43,6 @@ theorem isFrob_of_resDeg {L K : Subgroup (𝔾 p)} {φ : 𝔾 p} (hL : L ≤ K) 
 
 variable {n : ℕ} {R : Type} [CommRing R] [IsCNL R] {b : Frame F} {S : F.Lev} {P : GPt F n R}
 
-theorem p_mem (h : IsLocPt b S P) : (p : R) ∈ maximalIdeal R := h.p_mem
-theorem t_mem (h : IsLocPt b S P) (j : Fin n) : P.t j ∈ maximalIdeal R := by
-  simpa [GPt.coord, Frame.o] using h.mem (.t j)
 theorem η_mem (h : IsLocPt b S P) (v : F.Prime) (i : Fin (n + 1)) : P.η v i ∈ maximalIdeal R := by
   simpa [GPt.coord, Frame.o] using h.mem (.η v i)
 theorem x_res (h : IsLocPt b S P) (g : F.G) : (P.x g).y.map (residue R) = 1 := by

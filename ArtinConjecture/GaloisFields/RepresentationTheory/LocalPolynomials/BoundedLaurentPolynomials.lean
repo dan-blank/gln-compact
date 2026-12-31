@@ -53,16 +53,6 @@ theorem one_mem_specialUnitaryTorusPolynomials (n : ℕ) : (1 : (Fin (2 * n) →
 theorem one_mem_symplecticTorusPolynomials (n : ℕ) : (1 : (Fin n → ℝ) → ℂ) ∈ SymplecticTorusPolynomials n 0 :=
   Submodule.subset_span ⟨0, by simp, by funext θ; simp [symplecticTorusMonomial]⟩
 
-theorem pow_mem_specialUnitaryTorusPolynomials {n L : ℕ} {F : (Fin (2 * n) → ℝ) → ℂ} (hF : F ∈ SpecialUnitaryTorusPolynomials n L) (m : ℕ) : F ^ m ∈ SpecialUnitaryTorusPolynomials n (m * L) := by
-  induction m with
-  | zero => simpa using one_mem_specialUnitaryTorusPolynomials n
-  | succ m ih => rw [pow_succ]; have := mul_mem_specialUnitaryTorusPolynomials ih hF; rwa [show m * L + L = (m + 1) * L by ring] at this
-
-theorem pow_mem_symplecticTorusPolynomials {n L : ℕ} {F : (Fin n → ℝ) → ℂ} (hF : F ∈ SymplecticTorusPolynomials n L) (m : ℕ) : F ^ m ∈ SymplecticTorusPolynomials n (m * L) := by
-  induction m with
-  | zero => simpa using one_mem_symplecticTorusPolynomials n
-  | succ m ih => rw [pow_succ]; have := mul_mem_symplecticTorusPolynomials ih hF; rwa [show m * L + L = (m + 1) * L by ring] at this
-
 theorem span_van {X : Type} [MeasurableSpace X] (ν : Measure X) (S : Set (X → ℂ)) (K : X → ℂ)
     (hS : ∀ F ∈ S, Integrable (fun x => F x * K x) ν ∧ ∫ x, F x * K x ∂ν = 0) :
     ∀ F ∈ Submodule.span ℂ S, Integrable (fun x => F x * K x) ν ∧ ∫ x, F x * K x ∂ν = 0 := by

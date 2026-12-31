@@ -7,23 +7,6 @@ noncomputable section
 namespace ArtinGaloisProofs.FrameExistenceUniqueness
 open ArtinGalois.ReciprocityTheoremAssembly
 
-theorem sigma_facts (hE : CompleteLocalExcellence) (hB : HatBasic) (hF : HatFinite) {p : ℕ} [Fact p.Prime] {O : Type}
-    [CommRing O] [IsO p O] {m : ℕ} {T : Type} [CommRing T] [Algebra (MvPowerSeries (Fin m) O) T]
-    (𝔓 : Ideal T) [𝔓.IsPrime] (hT : Cover O m T) :
-    ∃ σ : Hat (und 𝔓 O m) →+* Hat 𝔓, IsHatMap (algebraMap _ T) (und 𝔓 O m) 𝔓 σ ∧
-      (∀ σ', IsHatMap (algebraMap _ T) (und 𝔓 O m) 𝔓 σ' → σ' = σ) ∧ Function.Injective σ ∧ σ.Finite ∧
-      IsDomain (Hat (und 𝔓 O m)) ∧ IsDomain (Hat 𝔓) ∧ Function.Injective (toHat (und 𝔓 O m)) := by
-  have hTc := cnl_of_cover hB hF p O m T hT
-  obtain ⟨hdom, hic, -, hfin, hinj⟩ := hT
-  have hN : IsNoetherianRing T := Algebra.FiniteType.isNoetherianRing (MvPowerSeries (Fin m) O) T
-  obtain ⟨σ, hσ, hσu⟩ := (hB T 𝔓).2.2.2.2.2 (MvPowerSeries (Fin m) O) (algebraMap _ T)
-  obtain ⟨hdP, -⟩ := hE T hTc 𝔓
-  have : IsIntegrallyClosed (MvPowerSeries (Fin m) O) := ArtinSoluble.CA.isIntegrallyClosed_mvPowerSeries _
-  obtain ⟨hdQ, -⟩ := hE (MvPowerSeries (Fin m) O) (cnl_mvPowerSeries hB hF p O m) (und 𝔓 O m)
-  have h := (hF (MvPowerSeries (Fin m) O) T (und 𝔓 O m)).1 𝔓 σ hσ
-  exact ⟨σ, hσ, hσu, h.2.2.1 inferInstance inferInstance hdom hinj hdQ, h.1, hdQ, hdP,
-    (hB (MvPowerSeries (Fin m) O) (und 𝔓 O m)).2.1 inferInstance⟩
-
 theorem restrict {A K : Type} [CommRing A] [Field K] (φ : A →+* K) (hφ : Function.Injective φ)
     (D : Derivation ℤ K K) (hpres : ∀ x ∈ φ.range, D x ∈ φ.range) :
     ∃ δ : A → A, (∀ a, φ (δ a) = D (φ a)) ∧ (∀ x y, δ (x + y) = δ x + δ y) ∧

@@ -30,8 +30,6 @@ lemma trace_pow_eq_one_add_powerSum (m : ℕ) (g : grp n False) : tp m g = 1 + q
 section jets
 variable {X : OddComplexMatrix n} (hX : IsLie X)
 
-lemma eg_mul_val_eq_ex_mul (t : ℝ) (g : grp n False) : (eg hX t * g).val.val = ex X t * g.val.val := rfl
-
 lemma cont_trace_pow (A : OddComplexMatrix n) (m : ℕ) : Continuous fun g : grp n False => trace (A * g.val.val ^ m) :=
   (continuous_const.mul ((continuous_subtype_val.comp continuous_subtype_val).pow m)).matrix_trace
 

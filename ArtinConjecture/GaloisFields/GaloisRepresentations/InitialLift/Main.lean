@@ -389,4 +389,3 @@ end b43
 end ArtinGaloisProofs.LiftOfSeedRepresentation
 
 theorem ArtinGalois.DeformationLinkStatements.seedLiftImplication_holds : ArtinGalois.DeformationLinkStatements.SeedLiftImplication := ArtinGaloisProofs.LiftOfSeedRepresentation.seed_holds
-theorem ArtinGalois.DeformationLinkStatements.n_b43_holds : ArtinGalois.DeformationLinkStatements.N_b43 := ArtinGaloisProofs.LiftOfSeedRepresentation.b43_holds

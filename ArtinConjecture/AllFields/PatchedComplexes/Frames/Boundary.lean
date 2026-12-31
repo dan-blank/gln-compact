@@ -21,11 +21,4 @@ theorem bdryAll_eq (v : S.primes) : bdryAll S O N = S.bdry O N * ∏ I : S.Fam N
 
 theorem bdryAll_le (v : S.primes) : bdryAll S O N ≤ S.bdry O N := Ideal.le_of_dvd ⟨_, bdryAll_eq v⟩
 
-theorem map_bdryAll (v : S.primes) {x : Pt O (S.Tor N) R} (h : S.IsRegularPt x.centre) : (bdryAll S O N).map x = (S.bdry O N).map x := by
-  rw [bdryAll_eq v, Ideal.map_mul]
-  refine (congrArg (_ * ·) (not_not.1 fun k => ?_)).trans (Ideal.mul_top _)
-  obtain ⟨I, a, b⟩ := (Ideal.IsPrime.prod_le inferInstance).1 (Ideal.map_le_iff_le_comap.1 (IsLocalRing.le_maximalIdeal k))
-  simp only [Finset.mem_filter] at a
-  exact a.2.2 fun u => h I a.2.1 b u v
-
 end ArtinAllFields.CyclicPatchedModules

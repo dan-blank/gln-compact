@@ -253,6 +253,4 @@ end conj
 
 theorem conjStd : ArtinGalois.AutomorphicHeckeAnalysis.ConjStd := fun _ _ _ c hc => ⟨c_invol c hc, c_norm c hc⟩
 
-theorem sliceN_of (hB : ArtinGalois.AutomorphicHeckeAnalysis.SlLoc) (hCnt : ArtinGalois.AutomorphicHeckeAnalysis.SlCnt) (hD : ArtinGalois.AutomorphicHeckeAnalysis.SlSum) : ArtinGalois.SliceCentralCharacter.SliceN :=
-  assemble (slMin_of conjStd) hB hCnt hD
 end ArtinGaloisProofs.SliceMinorEstimates

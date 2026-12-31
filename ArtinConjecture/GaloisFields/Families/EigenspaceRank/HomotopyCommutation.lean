@@ -38,8 +38,6 @@ theorem specializedMatrix_zero_family {A : Type} [CommRing A] (τ : bS D c →+*
   rw [evalLevel_paddedEntryFamily, map_zero]
   split_ifs <;> rfl
 
-theorem indicator_rank_pattern_eq_one (hP : C.HasRankPattern σ r) : σ (levelIndicator {n | ∀ i, C.rk n i = r i}) = 1 := hP
-
 theorem baseChangedDifferential_sq_eq_zero (hP : C.HasRankPattern σ r) (i : ℕ) : C.baseChangedDifferential σ r (i + 1) * C.baseChangedDifferential σ r i = 0 := by
   unfold Cx.baseChangedDifferential
   rw [specializedMatrix_mul σ _ hP (fun n hn => hn i) (fun n hn => hn (i + 1)) (fun n hn => hn (i + 1 + 1))]

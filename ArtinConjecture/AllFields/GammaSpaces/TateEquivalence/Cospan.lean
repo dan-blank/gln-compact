@@ -46,21 +46,4 @@ theorem exists_twistBound (p : ℕ) [Fact p.Prime] (S : Type) [Finite S] (k : �
     fun f hY hZ low => hr κ f d hX hY hZ top fun n hn => low n (by omega)⟩
   exact Mid.faithful_cyc S (step p k)
 
-theorem exists_cospan (p : ℕ) [Fact p.Prime] (S : Type) [Finite S] (k w : ℕ) : ∃ w', w ≤ w' ∧
-    ∀ (κ : Type) [Field κ] [CharP κ p] [PerfectRing κ p] (X Y : KSp κ (ℕ × SingleObj (Mid S (step p k)))) (a : ℕ),
-      IsMod p X → IsMod p Y → InRange p X a w → InRange p Y a w →
-      Linked p (fun c : ℕ => cyc (Mid.c S (step p k)) ⋙ Prod.sectR c _) X Y →
-      ∃ (Z : KSp κ _) (f : X ⟶ Z) (g : Y ⟶ Z), IsMod p Z ∧ InRange p Z a w' ∧
-        ∀ c : ℕ, TateEqv p (cyc (Mid.c S (step p k)) ⋙ Prod.sectR c _) f ∧ TateEqv p (cyc (Mid.c S (step p k)) ⋙ Prod.sectR c _) g := by
-  obtain ⟨r, hr⟩ := exists_twistBound p S k
-  obtain ⟨ρ⟩ := nonempty_rho_mul (Multiplicative (ZMod (p ^ (k + 1)))) (w + r + 1)
-  refine ⟨w + 2 * (w + r + 1), by omega, fun κ _ _ _ X Y a hX hY rX rY h => ?_⟩
-  obtain ⟨Z, f, s, hs, t⟩ := hr κ ρ hX (fun n hn => rX n (.inr hn)) (by omega) h
-  have sh := (ρ.sh_tw _ p Y).trans (IsHomologyShift.of_eqv s hs)
-  refine ⟨Z, f, ρ.euler _ Y ≫ s, sh.isMod_iff.1 hY, sh.inRange rY (by omega) (by omega), fun c => ⟨t c, ?_⟩⟩
-  rw [tateEqv_def, Functor.whiskerLeft_comp, IsTateEquivalence.comp_iff_left, ← tateEqv_def]
-  · refine ρ.tateEqv_euler _ _ ?_ hY
-    exact Mid.faithful_cyc S (step p k)
-  · exact .of_weakEquiv fun _ => hs _
-
 end ArtinAllFields.GammaSpaceModel

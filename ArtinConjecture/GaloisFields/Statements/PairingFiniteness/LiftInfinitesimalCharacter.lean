@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.PairingFiniteness.LiftLevelConductor
+import ArtinConjecture.GaloisFields.Statements.PairingFiniteness.StrongMultiplicityOne
 set_option autoImplicit false
 open NumberField
 open scoped Classical

@@ -1,4 +1,5 @@
-import ArtinConjecture.SolubleLayers.AutomorphicForms.AutomorphicFamilies.ArchimedeanFactor
+import ArtinConjecture.SolubleLayers.AutomorphicForms.AutomorphicFamilies.HaarRestrictedProductFubini
+import ArtinConjecture.SolubleLayers.AutomorphicForms.AutomorphicFamilies.AdeleConjugation
 import ArtinConjecture.GaloisFields.Statements.Orbits.RankZeroFactorization
 import ArtinConjecture.GaloisFields.Adeles.Fubini.FiniteComponents
 import ArtinConjecture.GaloisFields.Statements.UnitaryGroups.AdelicPoints
@@ -123,7 +124,5 @@ theorem amFub (H : ConjLoc) : AntiInvariantAdelicFubini := by
   obtain _ | v := w
   · simp at n
   exact (mem v _).2 (h v (by simpa using n) a)
-
-theorem imaginaryAdeles_restrictedProduct : ArtinGalois.AutomorphicHeckeAnalysis.Fg.YAm := fun H => ⟨archFac H, amFub H⟩
 
 end ArtinSoluble.X.Fr

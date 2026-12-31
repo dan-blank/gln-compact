@@ -41,8 +41,6 @@ theorem d_zero (w : RamanujanSelberg.Pl k) : d w 0 = 0 := by
 def ev (u : RamanujanSelberg.Pl k) : RamanujanSelberg.Ad k →+* u.adicCompletion k :=
   { toFun := fun a => a.2 u, map_one' := rfl, map_mul' := fun _ _ => rfl, map_zero' := rfl, map_add' := fun _ _ => rfl }
 
-theorem ev_apply (u : RamanujanSelberg.Pl k) (a : RamanujanSelberg.Ad k) : ev u a = a.2 u := rfl
-
 theorem adele_ext {a b : RamanujanSelberg.Ad k} (h1 : a.1 = b.1) (h2 : ∀ u : RamanujanSelberg.Pl k, a.2 u = b.2 u) : a = b :=
   Prod.ext h1 (RestrictedProduct.ext _ _ h2)
 

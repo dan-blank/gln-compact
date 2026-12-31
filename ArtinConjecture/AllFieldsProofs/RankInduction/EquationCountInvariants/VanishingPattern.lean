@@ -25,9 +25,6 @@ theorem across_univ {i k : ℕ} : Across Set.univ i k ↔ i ≠ k := by
   refine ⟨fun h e => not_across_self _ i (by subst e; exact h), fun h => ⟨min i k, trivial, ?_⟩⟩
   omega
 
-theorem out_irrefl {up : Bool} (i : Fin (n + 1)) : ¬ Out up i i := by
-  cases up <;> simp [Out]
-
 theorem mem_tri {R : Type} [CommRing R] {up : Bool} {y : Mat n R} (h : ∀ i k, Out up i k → y i k = 0) :
     y ∈ tri n R up := h
 

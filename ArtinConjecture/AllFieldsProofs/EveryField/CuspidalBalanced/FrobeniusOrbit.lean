@@ -36,31 +36,4 @@ theorem frob_at {R : Type} [CommRing R] (r : ArtinSoluble.MatRep F.G (Fin N) R) 
   rw [map_mul, map_mul]
   exact charpolyRev_conj _ _ _ (by rw [← map_mul, mul_inv_cancel, map_one]) (by rw [← map_mul, inv_mul_cancel, map_one])
 
-theorem frob_unique {A R : Type} [CommRing A] [CommRing R] [Algebra A R] (r : ArtinSoluble.MatRep F.G (Fin N) R)
-    (hrep : ArtinSoluble.MatRep.IsRep A r (ArtinSoluble.pPlaces p)) {w : ArtinSoluble.Place p} (hw : w ∉ ArtinSoluble.pPlaces p) {φ φ' : F.G}
-    (hφ : ArtinSoluble.Place.IsFrob F.G w (φ : ArtinSoluble.𝔾 p)) (hφ' : ArtinSoluble.Place.IsFrob F.G w (φ' : ArtinSoluble.𝔾 p)) : r φ' = r φ := by
-  have hi := (hφ.isFrob_iff).1 hφ'
-  have h1 : r (φ⁻¹ * φ') = 1 := hrep.unr _ ⟨w, hw, by simpa using hi.1⟩
-  have : φ' = φ * (φ⁻¹ * φ') := by group
-  rw [this, map_mul, h1, mul_one]
-
-theorem charpolyRev_frob_ofQ {A R : Type} [CommRing A] [CommRing R] [Algebra A R] (r : ArtinSoluble.MatRep F.G (Fin N) R)
-    (hrep : ArtinSoluble.MatRep.IsRep A r (ArtinSoluble.pPlaces p)) {P : ArtinSoluble.QPlace} (hP : ArtinSoluble.Place.ofQ p P ∉ ArtinSoluble.pPlaces p) {φ : ArtinSoluble.𝔾 p}
-    (hF : ArtinSoluble.Place.IsFrob F.G (ArtinSoluble.Place.ofQ p P) φ) :
-    (r ⟨φ, hF.1⟩).charpolyRev = (r (Gal.frob (F.prime (ArtinSoluble.Place.ofQ p P)))).charpolyRev := by
-  obtain ⟨ψ, hψ, hc⟩ := frob_at r (u := F.prime (ArtinSoluble.Place.ofQ p P)) rfl
-  rw [← hc, frob_unique r hrep hP hψ (φ' := ⟨φ, hF.1⟩) hF]
-
-theorem ofQ_not_pPlaces {P : ArtinSoluble.QPlace} (hp : ((p : ℤ) : ArtinSoluble.AlgebraicIntegers₃) ∉ P.ideal) : ArtinSoluble.Place.ofQ p P ∉ ArtinSoluble.pPlaces p := by
-  intro h
-  have h1 : (ArtinSoluble.Place.ofQ p P).char = ((p : ℕ) : (↑ArtinSoluble.NatHyperfilter : Filter ℕ).Germ ℕ) := h
-  rw [ArtinSoluble.Place.ofQ, ArtinSoluble.Place.char_ofSeq] at h1
-  have h2 : P.char = p := Filter.Germ.const_inj.1 h1
-  apply hp
-  have h3 : ((p : ℕ) : ArtinSoluble.AlgebraicIntegers₃ ⧸ P.ideal) = 0 := by
-    rw [← h2]
-    exact ringChar.Nat.cast_ringChar
-  rw [← Ideal.Quotient.eq_zero_iff_mem]
-  exact_mod_cast h3
-
 end ArtinAllFieldsProofs.UnramifiedFrobeniusCharpoly

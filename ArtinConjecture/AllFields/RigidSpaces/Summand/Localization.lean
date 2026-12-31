@@ -125,9 +125,6 @@ theorem HC_id (c) : CoefficientHomologyMap C i (𝟙 Y) c = c := by rw [Coeffici
 theorem HC_add (f g : Y ⟶ Y') : CoefficientHomologyMap C i (f + g) = CoefficientHomologyMap C i f + CoefficientHomologyMap C i g := by
   rw [CoefficientHomologyMap, C.cx.map_add, H, homologyMap_add]; rfl
 
-theorem HC_sub (f g : Y ⟶ Y') : CoefficientHomologyMap C i (f - g) = CoefficientHomologyMap C i f - CoefficientHomologyMap C i g := by
-  rw [CoefficientHomologyMap, C.cx.map_sub, H, homologyMap_sub]; rfl
-
 theorem HC_htpy {f g : Y ⟶ Y'} (h : Htpy f g) : CoefficientHomologyMap C i f = CoefficientHomologyMap C i g :=
   congr($((C.F.mapHomotopy h.some).homologyMap_eq i).hom)
 

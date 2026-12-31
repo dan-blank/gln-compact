@@ -274,12 +274,6 @@ structure I8 {d5 : I5 d4} {d6 : I6 d5} (d7 : I7 d6) where
 namespace I8
 variable {d5 : I5 d4} {d6 : I6 d5} {d7 : I7 d6} (d : I8 d7)
 def r0 : Rep p p := IndRep d.s d7.frakKCompositumM d.ψ
-def Spread : Prop :=
-  (∀ u, Over p u → LieOverSamePlace d2.k u d3.v0 → ∃ Pv : Ideal Zb, Over p Pv ∧ LieOverSamePlace d7.kk Pv u ∧
-    (∀ σ : Qb →+* Ql p, ∀ P, Ind σ P → LieOverSamePlace d7.frakKCompositumM P Pv → d.w σ = -(d3.b * d4.κ : ℤ)) ∧
-    ∀ P', Over p P' → LieOverSamePlace d7.kk P' u → ¬ LieOverSamePlace d7.frakKCompositumM P' Pv → ∃ σ : Qb →+* Ql p, Ind σ P' ∧ d.w σ = (d3.b * d4.κ : ℤ)) ∧
-  ∀ u, Over p u → LieOverSamePlace d2.k u d3.v1 → ∀ P', Over p P' → LieOverSamePlace d7.kk P' u →
-    ∃ σ : Qb →+* Ql p, Ind σ P' ∧ d.w σ = (d3.b * d4.κ : ℤ)
 def Claims : Prop := IsConjugateSelfDual₃ d7.kk d.r0 ∧
   (∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∉ P → RegularReciprocity.St.UnrAt (d7.kk ⊔ d6.Mt) P d.r0) ∧
   HasStepHodgeTateWeights d7.kk d3.b d4.κ d.r0 ∧ RedIs d7.kk d.r0 d3.residualCharpoly ∧
@@ -434,8 +428,6 @@ def LemmaB2_3 {d9 : I9 d8} (d10 : AuxiliaryFieldDatum d9) : Prop := LemmaB2_3' (
 def LamExists (d9 : I9 d8) : Prop := ∀ c, d9.IsAdaptedConjugation c → ∀ c', RegularReciprocity.St.IsComplexConjugationElement c' → ∃ lam : AbsGaloisRat → ℚ_[p],
   (∀ x ∈ Gal d9.K, ∀ y ∈ Gal d9.K, lam (x * y) = lam x + lam y) ∧ ContinuousOn lam (Gal d9.K) ∧
   (∀ h ∈ Gal d9.K, lam (c * h * c⁻¹) = -lam h) ∧ (∀ h ∈ Gal d9.K, lam (c' * h * c'⁻¹) = lam h) ∧ ∃ h ∈ Gal d9.K, lam h ≠ 0
-def ReflGood (d9 : I9 d8) (d10 : AuxiliaryFieldDatum d9) : Prop := ∀ c, d9.IsAdaptedConjugation c → ∀ g, Refl d9.F (d9.K ⊔ d10.Ω) d2.ω g →
-  General (p := p) d2.E g → ∀ σ ∈ Gal d9.F, Good (p := p) d9.K c (σ * g * σ⁻¹)
 def AxisExist (d9 : I9 d8) : Prop := ∀ c, d9.IsAdaptedConjugation c → ∀ Pv, SmallV d8 Pv →
   (∃ (dW : ℕ) (a : AbsGaloisRat → Fin dW → ℤ_[p]), IsAbelianProPQuotient₂ (d2.k ⊔ d9.F ⊔ d6.M) d7.frakKCompositumM c Pv dW a) ∧
   ∃ tt : Fin p → AbsGaloisRat, Cosets (d2.k ⊔ d9.F) (d2.k ⊔ d9.F ⊔ d6.M) tt
@@ -490,10 +482,6 @@ def B1_1 : Prop := ∀ (p : ℕ) [Fact p.Prime] (n κ : ℕ) (H : Subgroup (Γ p
   (∀ a γ, HasHodgeTateWeightMultiset H (χ a) γ {-(wt a γ)}) → (∀ g ∈ H, (U g).val = Matrix.diagonal fun a => (χ a g).val 0 0) →
   (∀ γ, (Finset.univ.val.map fun a => wt a γ) = (Finset.Icc (-(((n : ℤ) - 1) / 2)) (((n : ℤ) - 1) / 2)).val.map (· * (κ : ℤ))) →
   ∀ i, 0 < i → i < n → (Break H U κ i ↔ ∃ I : Finset (Fin n), I.card = i ∧ ∀ γ, ∀ a ∈ I, ∀ b ∉ I, wt a γ < wt b γ)
-def B1_2 : Prop := ∀ (p : ℕ) [Fact p.Prime] (b κ : ℕ) (H : Subgroup (Γ p)) (U : LocalGaloisMatrixFunction p (2 * b + 1)) r N,
-  (∀ γ, HasHodgeTateWeightMultiset H U γ (stepWeights b κ)) → PadicHodge.IsWeilDeligneRepOf H U r N →
-  (∀ V : Submodule (PadicAlgClosure p) (Fin (2 * b + 1) → PadicAlgClosure p), (∀ g ∈ H, (∃ a c, PadicHodge.Deg g a c) → ∀ v ∈ V, (r g) *ᵥ v ∈ V) →
-    (∀ v ∈ V, N *ᵥ v ∈ V) → V = ⊥ ∨ V = ⊤) → ∀ i, ¬ Break H U κ i
 end lemmas
 
 section claims

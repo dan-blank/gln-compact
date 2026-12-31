@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.AutomorphicForms.CentralCharacter.Sign
+import ArtinConjecture.GaloisFields.AutomorphicForms.CentralCharacter.Reduction
 import ArtinConjecture.GaloisFields.Adeles.Conjugation.Involution
 set_option autoImplicit false
 open NumberField IsDedekindDomain

@@ -9,11 +9,6 @@ open DworkFamily.St ArtinGalois.FieldTowers ArtinGalois.AW ArtinGalois.PW ArtinG
 
 variable {k : Fld} [NumberField k] [IsCMField k] {k' L K : Fld} [NumberField K] [NumberField L] {hS : Setting k k' L K}
 
-theorem x_local (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (Tw : Tower2 k) (n : ℕ) (gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants) (i : ArtinGalois.PW.Fam Tw)
-    (p : (places k).P) (x : (W0 T Tw n gc).K) :
-    (W0 T Tw n gc).x i p (Pi.mulSingle (pl p) (x (pl p))) = (W0 T Tw n gc).x i p x := by
-  simp [TowerWithFamilies.x, TowerWithFamilies.tracePowerAtPrime]
-
 theorem fOf_mono (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (Tw : Tower2 k) (n : ℕ) (gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants) (i : ArtinGalois.PW.Fam Tw)
     (μ : (places k).P →₀ ℕ) (x : (W0 T Tw n gc).K) :
     ∏ᶠ v, fOf T Tw n gc i μ v (x v) = mono (fun p => (W0 T Tw n gc).x i p x) μ := by
@@ -87,10 +82,6 @@ theorem pureTensorData_of_localFamily {k' L K : Fld} [NumberField K] [NumberFiel
     · exact hok.2.clS i μ hμ v h hv
   · intro v h
     exact hok.2.clI i μ hμ v h
-
-theorem gPureP : GPureP := by
-  intro k _ _ k' L K _ _ hS T gc hB g n O₁ O₂ Tw Lf hn hN hok i μ hμ
-  exact ⟨fOf T Tw n gc i μ, fOf_mono T Tw n gc i μ, fOf_cof T Tw n gc i μ, pureTensorData_of_localFamily hok i μ hμ⟩
 
 theorem fOf_one {k' L K : Fld} [NumberField K] [NumberField L] {hS : Setting k k' L K}
     (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (Tw : Tower2 k) (n : ℕ) (gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants) (i : ArtinGalois.PW.Fam Tw)

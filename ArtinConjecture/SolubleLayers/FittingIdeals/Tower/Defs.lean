@@ -62,7 +62,6 @@ structure IsModule (ρ : Representation A D.GK M) : Prop where
 
 variable {T} {B B' B'' L : D.Layer} {Z Z' : Set (Place p)} {g : 𝔾 p}
 
-theorem mem_ker : g ∈ T.ker ↔ ∀ L, T.Mem L → g ∈ L.U := by simp [ker]
 theorem mem_H : g ∈ T.H ↔ ∀ B, T.Bot B → g ∈ B.U := by simp [H]
 theorem Over.hasBottom (h : T.Over B L) : L.HasBottom T.n B := ⟨h.bot.bottom, h.le, h.unram⟩
 theorem Over.mem (h : T.Over B L) : T.Mem L := ⟨B, h⟩

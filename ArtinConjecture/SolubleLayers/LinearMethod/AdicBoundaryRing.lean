@@ -94,8 +94,6 @@ def val {C A : Type} [NormedField C] [NormedAddCommGroup A] [NormedSpace C A] (e
 
 def OrderZero (x : Bdry I T) : Prop := ∃ u : Rˣ, x - algebraMap R _ u ∈ ideal I T
 
-def Balanced (x y : Bdry I T) : Prop := OrderZero (x * y)
-
 def Primitive (x : Bdry I T) : Prop := x ∉ (ideal I T).radical
 
 end Bdry

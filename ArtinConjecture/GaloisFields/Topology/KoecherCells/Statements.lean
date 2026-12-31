@@ -16,9 +16,6 @@ structure KoecherHypotheses (Ω S : Set E) : Prop where
   cpos : ∀ s ∈ S, s ∉ convexHull ℝ (S \ {s})
   bd : ∀ ℓ : E →L[ℝ] ℝ, (∀ x ∈ Ω, 0 ≤ ℓ x) → (∃ b ∈ closure Ω, b ≠ 0 ∧ ℓ b = 0) → ∀ c : ℝ, 0 < c → ∃ s ∈ S, ℓ s < c
 
-def CoverC (Ω : Set E) (P : Set (Finset E)) : Prop :=
-  ∀ x ∈ Ω, ∃! F, F ∈ P ∧ ∃ t : ℝ, 0 < t ∧ t • x ∈ intrinsicInterior ℝ (convexHull ℝ (↑F : Set E))
-
 def FacesC (P : Set (Finset E)) : Prop :=
   ∀ F ∈ P, ∀ (ℓ : E →L[ℝ] ℝ) (c : ℝ), (∀ v ∈ F, c ≤ ℓ v) → (∃ v ∈ F, ℓ v = c) → F.filter (fun v => ℓ v = c) ∈ P
 

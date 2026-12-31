@@ -14,9 +14,6 @@ variable {B : Base} {D : Datum B} (A : F0 D) {η : A.Wax →* (Ql B.p)ˣ}
 
 theorem p_ne (B : Base) : B.p ≠ 0 := by have := B.h7; omega
 
-theorem ite_omega_eq_one_or_two (f : AbsGaloisRat) : (if A.ω f = 1 then (1 : ℕ) else 2) = 1 ∨ (if A.ω f = 1 then (1 : ℕ) else 2) = 2 := by
-  split <;> simp
-
 theorem of_descE {K : Fld} [NumberField K] {φ : RamanujanSelberg.G K D.N → ℂ} (h : A.IsDescE η K φ) : IsAlmostSphericalCuspForm φ := by
   obtain ⟨w, hw⟩ := exists_place_of_eventually_cofinite (ev_off (K := K) B.p (p_ne B))
   exact ⟨h.1, (h.2.1 w hw).1⟩

@@ -180,8 +180,6 @@ def reg (i : I) : Subring (BanachLaurentSeries R ρ) where
     · simp [h a l]
     · simp [k (b - a) (sub_neg.2 (e.trans_le l))]
 
-theorem mem_reg {i : I} {f : BanachLaurentSeries R ρ} : f ∈ reg R ρ i ↔ ∀ a : I → ℚ, a i < 0 → coeff a f = 0 := Iff.rfl
-
 theorem single_mem {i : I} {a : I → ℚ} (h : 0 ≤ a i) (r : R) : single ρ a r ∈ reg R ρ i := fun b e => by
   rw [coeff_single, if_neg]; rintro rfl; exact h.not_gt e
 

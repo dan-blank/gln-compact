@@ -43,17 +43,4 @@ theorem pi_factor {n : ℕ} {Λ : Fin (n + 1) → Type} [∀ i, CommRing (Λ i)]
   show f b = f (Pi.single i (b i))
   exact key b
 
-theorem same_symm {π π' : Form} (h : ArtinGalois.ZZ.Same π π') : ArtinGalois.ZZ.Same π' π := by
-  obtain ⟨hf, hr⟩ := h
-  refine ⟨fun g => ?_, hr.mono fun v hv => ?_⟩
-  · have := hf g; simp only [one_mul, inv_one, mul_one] at this ⊢; exact this.symm
-  · simp only [one_smul] at hv ⊢; exact hv.symm
-
-theorem same_trans {π π' π'' : Form} (h : ArtinGalois.ZZ.Same π π') (k : ArtinGalois.ZZ.Same π' π'') : ArtinGalois.ZZ.Same π π'' := by
-  obtain ⟨hf, hr⟩ := h
-  obtain ⟨kf, kr⟩ := k
-  refine ⟨fun g => ?_, (hr.and kr).mono fun v hv => ?_⟩
-  · have h1 := hf g; have h2 := kf g; simp only [one_mul, inv_one, mul_one] at h1 h2 ⊢; exact h2.trans h1
-  · simp only [one_smul] at hv ⊢; exact hv.2.trans hv.1
-
 end ArtinGaloisProofs.SlicePointFormSelection

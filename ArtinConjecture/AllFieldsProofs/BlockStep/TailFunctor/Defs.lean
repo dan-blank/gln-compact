@@ -302,14 +302,10 @@ instance TailFunctor_linear : (TailFunctor 𝔒).Linear (DiscRing₂ 𝔒) where
     rw [ModuleCat.hom_smul, ModuleCat.hom_smul, ModuleCat.hom_ofHom]
     exact tailFunctorMap_smul r f.hom)
 
-theorem tailFunctor_map_hom {N N' : ModuleCat.{0} (DiscRing₂ 𝔒)} (f : N ⟶ N') : ((TailFunctor 𝔒).map f).hom = Gmap f.hom := rfl
-
 def classAtLevel (a : ℕ) (N : Type) [AddCommGroup N] [Module (DiscRing₂ 𝔒) N] : N →ₗ[DiscRing₂ 𝔒] C 𝔒 N a where
   toFun n := ⟨fun _ => Submodule.Quotient.mk n, fun _ => rfl⟩
   map_add' x y := Subtype.ext <| funext fun _ => Submodule.Quotient.mk_add _
   map_smul' r x := Subtype.ext <| funext fun _ => Submodule.Quotient.mk_smul _ _ _
-
-theorem chat_apply_eq_quotient_mk (a : ℕ) (n : N) (b : ℕ) : (classAtLevel 𝔒 a N n).1 b = Submodule.Quotient.mk n := rfl
 
 def ιG : 𝟭 (ModuleCat.{0} (DiscRing₂ 𝔒)) ⟶ TailFunctor 𝔒 where
   app N := ModuleCat.ofHom (ofG 𝔒 N 1 ∘ₗ classAtLevel 𝔒 1 N)
@@ -317,8 +313,6 @@ def ιG : 𝟭 (ModuleCat.{0} (DiscRing₂ 𝔒)) ⟶ TailFunctor 𝔒 where
     show ofG 𝔒 N' 1 (classAtLevel 𝔒 1 N' (f.hom n)) = Gmap f.hom (ofG 𝔒 N 1 (classAtLevel 𝔒 1 N n))
     rw [tailMap_of]
     rfl
-
-theorem ιG_app (N : ModuleCat.{0} (DiscRing₂ 𝔒)) (n : N) : ((ιG 𝔒).app N).hom n = ofG 𝔒 N 1 (classAtLevel 𝔒 1 N n) := rfl
 
 end Fun
 

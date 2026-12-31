@@ -12,11 +12,6 @@ namespace ArtinGalois.AutomorphyLiftingGlobalData
 section
 variable {p : ℕ} [Fact p.Prime] {d1 : I1} {d2 : I2 d1} {d3 : I3 p d1 d2} {d4 : I4 d3} {d5 : I5 d4} {d6 : I6 d5}
   {d7 : I7 d6} {d8 : I8 d7}
-def ReflectionExistsGeneral (d9 : I9 d8) (d10 : AuxiliaryFieldDatum d9) : Prop := (∃ g, Refl d9.F (d9.K ⊔ d10.Ω) d2.ω g) ∧
-    (∀ g, Refl d9.F (d9.K ⊔ d10.Ω) d2.ω g → General (p := p) d2.E g →
-      ∃ O : Set AbsGaloisRat, IsOpen O ∧ g ∈ O ∧ ∀ h ∈ O, Refl d9.F (d9.K ⊔ d10.Ω) d2.ω h → General (p := p) d2.E h) ∧
-    ∀ O : Set AbsGaloisRat, IsOpen O → (∃ h ∈ O, Refl d9.F (d9.K ⊔ d10.Ω) d2.ω h) →
-      ∃ h ∈ O, Refl d9.F (d9.K ⊔ d10.Ω) d2.ω h ∧ General (p := p) d2.E h
 def PropB2_4ab (d9 : I9 d8) (d10 : AuxiliaryFieldDatum d9) : Prop :=
   ∀ c : AbsGaloisRat, d9.IsAdaptedConjugation c → ∀ Pv : Ideal Zb, SmallV d8 Pv → ∀ (dW : ℕ) (a : AbsGaloisRat → Fin dW → ℤ_[p]),
   IsAbelianProPQuotient₂ (d2.k ⊔ d9.F ⊔ d6.M) d7.frakKCompositumM c Pv dW a → ∀ tt : Fin p → AbsGaloisRat, Cosets (d2.k ⊔ d9.F) (d2.k ⊔ d9.F ⊔ d6.M) tt →
@@ -37,8 +32,6 @@ def C_full : Prop := Claims2 → FullAll
 def C_b82 : Prop := ArtinGalois.B8.PolExt → ArtinGalois.BNodes.ForAllGlobalDataTen (fun _ _ _ _ _ _ _ _ _ _ d9 d10 => PropB2_4ab d9 d10) →
   ArtinGalois.BNodes.ForAllGlobalDataNine (fun _ _ _ _ _ _ _ _ _ _ d9 => CExists d9 ∧ AxisExist d9) →
   ArtinGalois.BNodes.ForAllGlobalDataTen fun _ _ _ _ _ _ _ _ _ _ _ d10 => ArtinGalois.BImp.PropB8_2 d10
-def C_24b : Prop := ArtinGalois.BNodes16.AntiCyc → ArtinGalois.BNodes18.AntiCycRank1 → ArtinGalois.BNodes2.GlobalDataAuxiliaryProperty →
-  ArtinGalois.BNodes.ForAllGlobalDataTen fun _ _ _ _ _ _ _ _ _ _ d9 d10 => ReflectionExistsGeneral d9 d10
 def ConjugationExistsOfOnto : Prop := ArtinGalois.BNodes6.I9Onto → ArtinGalois.BNodes.ForAllGlobalDataNine fun _ _ _ _ _ _ _ _ _ _ d9 => CExists d9
 def C_axis : Prop := ArtinGalois.BNodes.ForAllGlobalDataNine fun _ _ _ _ _ _ _ _ _ _ d9 => AxisExist d9
 def CrystallineCharacterUniqueOfExists : Prop := ArtinGalois.BNodes12.CrystallineCharacterExistsGeSeven → ArtinGalois.BNodes12.CrystallineCharacterUniqueGeSeven

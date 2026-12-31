@@ -148,11 +148,6 @@ theorem exists_moves {s : List (SubspaceFlagVertex K N)} (h : Ok σ s) : ∃ γ,
   rw [show G j = F j hj from dif_pos hj] at e
   rw [← e]; exact move_mem_flag_smul (hF j hj w hw)
 
-theorem ok_list_of_moves {s : List (SubspaceFlagVertex K N)} {γ : GeneralLinearOver K N} (h : Moves σ γ s) : Ok σ s := fun j hj => by
-  refine ⟨CoordSubspace.move γ⁻¹ (stdSub K N j), (rk_move _ _).trans (rk_std (le_N hσ hj)), fun v hv => ?_⟩
-  obtain ⟨E, hE, e⟩ := exists_move_eq_of_mem_smul_fl (h v hv j hj)
-  rwa [move_inv e]
-
 theorem ok_map_standardFlagVertex_val (t : List (StandardFlagVertex K N σ)) : Ok σ (t.map Subtype.val) := fun j hj =>
   ⟨stdSub K N j, rk_std (le_N hσ hj), fun v hv => by
     obtain ⟨w, _, rfl⟩ := List.mem_map.1 hv; exact w.2 j hj⟩

@@ -49,8 +49,6 @@ def Fr (j0 : J) (α : Frac J) (r : ℝ) (z : ThetaParameterSpace J) : ℂ := the
 theorem Fr_eq (j0 : J) (α : Frac J) (r : ℝ) : Fr j0 α r = ThetaOnParameters α ∘ RayScalingMap j0 r := by
   funext z; simp [Fr, ThetaOnParameters, Lr_apply]
 
-theorem ray_eq (j0 : J) (α : Frac J) (z : ThetaParameterSpace J) : ray j0 α z.1 z.2 = ∫ r in Ioi (0 : ℝ), Fr j0 α r z := rfl
-
 def ThetaParameterDomain (J : Type) [Fintype J] : Set (ThetaParameterSpace J) := Dom J ×ˢ univ
 
 theorem isOpen_thetaParameterDomain : IsOpen (ThetaParameterDomain J) := dom_open.prod isOpen_univ

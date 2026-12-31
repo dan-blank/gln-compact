@@ -193,28 +193,4 @@ theorem exists_indep_family (I : Ideal A) (hI : I ≤ maximalIdeal A) [IsLocalRi
     refine (Set.ncard_image_le Set.finite_univ).trans ?_
     rw [Set.ncard_univ, Nat.card_fin]
 
-omit [IsNoetherianRing A] in
-theorem indep_of_derivation {ι : Type} [Fintype ι] {x : ι → A} {K J : Type} [Field K] [Algebra A K]
-    [IsLocalHom (algebraMap A K)] (m : ∀ i, x i ∈ maximalIdeal A) (D : J → Derivation ℤ A K)
-    (h : LinearIndependent K fun i j => D j (x i)) (c : ι → A)
-    (hc : ∑ i, c i * x i ∈ maximalIdeal A ^ 2) (i : ι) : c i ∈ maximalIdeal A := by
-  have h0 : ∀ a ∈ maximalIdeal A, algebraMap A K a = 0 := fun a ha => by
-    by_contra hne
-    exact ha (IsUnit.of_map (algebraMap A K) a (isUnit_iff_ne_zero.2 hne))
-  have hsq : ∀ j, ∀ a ∈ maximalIdeal A ^ 2, D j a = 0 := fun j a ha => by
-    rw [pow_two] at ha
-    induction ha using Submodule.mul_induction_on' with
-    | mem_mul_mem u hu v hv =>
-      rw [(D j).leibniz, Algebra.smul_def, Algebra.smul_def, h0 u hu, h0 v hv, zero_mul, zero_mul, add_zero]
-    | add u _ v _ hu hv => rw [map_add, hu, hv, add_zero]
-  have key : ∑ i, algebraMap A K (c i) • (fun j => D j (x i)) = 0 := by
-    funext j
-    rw [Finset.sum_apply, Pi.zero_apply, ← hsq j _ hc, map_sum]
-    refine Finset.sum_congr rfl fun k _ => ?_
-    rw [Pi.smul_apply, (D j).leibniz, Algebra.smul_def (x k), h0 _ (m k), zero_mul, add_zero,
-      smul_eq_mul, Algebra.smul_def]
-  rw [Fintype.linearIndependent_iff] at h
-  intro hu
-  exact (hu.map (algebraMap A K)).ne_zero (h _ key i)
-
 end ArtinAllFieldsProofs.RRegular5

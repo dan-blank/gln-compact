@@ -16,46 +16,14 @@ theorem ball_level (l : m ≤ n) (h0 : 0 ≤ M') (h : M ^ p ^ m ≤ M' ^ p ^ n) 
 theorem bounded_level (l : m ≤ n) {t : Set B.F} : B.Bounded m t → B.Bounded n t := fun ⟨c, M, a, h⟩ =>
   ⟨c, max (M ^ p ^ m) 1, a, h.trans (ball_level l (by positivity) (le_sup_left.trans (le_self_pow₀ le_sup_right (NeZero.ne _))))⟩
 
-theorem null_level (l : m ≤ n) {x : ω → B.F} : B.Null m x → B.Null n x := fun ⟨b, c, a, h⟩ =>
-  ⟨bounded_level l b, c, a, fun ε e => (h _ (pow_pos e (p ^ (n - m)))).mono fun _ h =>
-    ball_level l e.le (by rw [← pow_mul, ← pow_add, Nat.sub_add_cancel l]) h⟩
-
 theorem comb_mem_graph (t : Finset ω) (e : ω → C) {z : ω → WittVector p B.T} (h : ∀ a, B.Conv n (z a)) :
     (∑ a ∈ t, e a • B.wit (z a), ∑ a ∈ t, e a * B.ιW n (z a)) ∈ B.graph n := by
   simpa only [Algebra.smul_def] using sum_mem_graph t e fun a => (gr (h a)).mem
-
-theorem norm_ι_ball {x : B.F} (h : x ∈ B.ball n c M) : x ∈ B.R n ∧ ‖B.ι n x‖ ≤ (∑ a ∈ c, ‖a‖) * M := by
-  obtain ⟨z, h, rfl⟩ := h
-  obtain ⟨r, e⟩ := mem_graph_iff.1 (comb_mem_graph c (fun a => a) fun a => (h a).1)
-  rw [e, Finset.sum_mul]
-  exact ⟨r, norm_sum_le_of_le _ fun a _ => norm_mul_le_of_le le_rfl (Bd.norm (h a).2 (gr (h a).1))⟩
 
 theorem continuous_ι (R : B.Banach m) (l : m ≤ n) : Continuous (R.ι n l) := Metric.continuous_iff.2 fun x ε e =>
   ⟨ε ^ p ^ n, by positivity, fun y h => by
     rw [dist_eq_norm] at h ⊢
     rw [← map_sub]; exact lt_of_pow_lt_pow_left₀ _ e.le ((R.norm_ι n l _).trans_lt h)⟩
-
-theorem exists_null_sum [Countable ω] {x : ω → B.F} (h : B.Null m x) :
-    ∃ S, B.Bounded m {S} ∧ ∀ n, m ≤ n → HasSum (fun w => B.ι n (x w)) (B.ι n S) := by
-  classical
-  obtain ⟨⟨c, M, ac, b⟩, d, ad, h⟩ := h
-  obtain ⟨f, hf⟩ := exists_injective_nat ω
-  let P := fun w (k : ℕ) => x w ∈ B.ball m (c ∪ d) (max M 1 * (p : ℝ)⁻¹ ^ k)
-  choose z hz e using fun w => Nat.findGreatest_spec (P := P w) (f w).zero_le (ball_mono Finset.subset_union_left (by simp) (b ⟨w, rfl⟩))
-  have t : Tendsto (fun w => Nat.findGreatest (P w) (f w)) cofinite atTop := tendsto_atTop.2 fun k => by
-    filter_upwards [h _ (mul_pos (lt_max_of_lt_right one_pos : 0 < max M 1) (pow_pos (q0 (p := p)) k)),
-      (Nat.cofinite_eq_atTop ▸ hf.tendsto_cofinite).eventually_ge_atTop k] with w a b
-    exact Nat.le_findGreatest b (ball_mono Finset.subset_union_right le_rfl a)
-  have t := (((tendsto_inv_prime_pow_zero₃ (p := p)).comp t).const_mul (max M 1)).pow (p ^ m)
-  rw [mul_zero, zero_pow (NeZero.ne _)] at t
-  choose Z hZ using fun a => NonarchimedeanAddGroup.summable_of_tendsto_cofinite_zero (G := BoundaryBanachRing B m)
-    (f := fun w => ⟨z w a, (hz w a).1⟩) (squeeze_zero_norm (E := BoundaryBanachRing B m) (fun w => size_pow_le_of_bound (hz w a).2) t)
-  refine ⟨∑ a ∈ c ∪ d, a • B.wit (inc (Z a)), ⟨c ∪ d, ∑ a ∈ c ∪ d, sz (Z a), Finset.forall_mem_union.2 ⟨ac, ad⟩, ?_⟩, fun n l => ?_⟩
-  · exact Set.singleton_subset_iff.2 (ball_sum (Finset.sum_nonneg fun a _ => (bd_sz _).nonneg) fun a ha =>
-      ⟨ha, conv_inc _, (bd_sz _).mono (Finset.single_le_sum (fun a _ => (bd_sz (Z a)).nonneg) ha)⟩)
-  rw [ι_of_mem (comb_mem_graph _ _ fun a => conv_mono l (conv_inc _))]
-  refine (hasSum_sum fun a _ => (HasSum.map (α := (banach B m).R) (hZ a) _ (continuous_ι (banach B m) l)).mul_left a).congr_fun fun w => ?_
-  rw [e w, ι_of_mem (comb_mem_graph _ _ fun a => conv_mono l (hz w a).1)]; rfl
 
 theorem exists_smul_sum (hs : ∀ c ∈ s, B.j.IsIntegralElem c) {y : ω → C} (hy : ∀ w, y w ∈ AdjoinedIntegerSubring B s) (h0 : Tendsto y cofinite (𝓝 0))
     {b : ω → B.F} (hb : B.Bounded n (Set.range b)) :
@@ -114,9 +82,6 @@ theorem exists_zeta (B : Boundary p C) (x : ℚ_[p]) :
     (B.teich 0).sub' ((norm_tm_le_one_iff (n := 0)).1 (by rw [hk, norm_one])) norm_one.le
   rw [hk, map_one, sub_self, zero_sub, norm_neg, B.norm_sharp] at h
   exact ⟨z, lt_of_pow_lt_pow_left₀ (p ^ k) zero_le_one (by rw [← norm_pow, sub_pow_char_pow, one_pow, one_pow]; exact h.trans_lt q1), tm⟩
-
-theorem ι_teichmuller (z : B.T) : B.wit (teichmuller p z) ∈ B.ball n {1} ‖B.tm n z‖ ∧ B.ι n (B.wit (teichmuller p z)) = B.tm n z :=
-  ⟨⟨_, fun _ => ⟨(ConvergentRingGraph.tch z).conv, Bd.tch z⟩, by simp⟩, ι_of_mem (ConvergentRingGraph.tch z).mem⟩
 
 variable {σ : Type} [Fintype σ]
 

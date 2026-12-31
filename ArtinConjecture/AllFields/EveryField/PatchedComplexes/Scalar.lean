@@ -26,13 +26,6 @@ structure OnSheet : Prop where
 
 variable [IsLocalRing A] [IsNoetherianRing A] (x : StageRingProduct R →+* A) (φ : A →+* Λ)
 
-structure Classifies (y : Datum N (StageRingProduct R) S) (e : Eig N S Λ) (𝔮 : Ideal Λ) [𝔮.IsPrime] : Prop where
-  ok : y.Ok
-  lim : Pat.IsLim StageUltrafilter₃ x
-  loc : IsLocalHom φ
-  same : (y.map (φ.comp x)).Same e.toDatum
-  versal : (y.map x).Versal ((algebraMap Λ 𝔮.ResidueField).comp φ)
-
 namespace Num
 
 theorem poor_top_and_poor_bot_of_parallel_weights [IsDomain Λ] [ArtinSoluble.CA.IsCNL A] [IsLocalHom φ] (inj : Function.Injective φ) (dp : S.IsDeep) (rep : IsRep S P) (of : e.BelongsTo₂ P) (r : D.MultiplicityLowerBound e ⊥)

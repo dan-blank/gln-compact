@@ -47,19 +47,6 @@ lemma ser_iff (j : ℕ) {τ : AbsGaloisRat} (hτ : τ ∈ Gal F0) (g : AbsGalois
     have := ser_norm hEF hEn j τ hτ ⟨_, hg, rfl⟩
     simpa [mul_assoc] using this
 
-lemma ser_le_F0 : ∀ j, Ser F0 E j ≤ Gal F0
-  | 0 => le_rfl
-  | j + 1 => sup_le (le_trans (Subgroup.commutator_le.2 fun a ha b hb => by
-      rw [commutatorElement_def]
-      exact (Ser F0 E j).mul_mem ((Ser F0 E j).mul_mem ((Ser F0 E j).mul_mem ha hb) ((Ser F0 E j).inv_mem ha))
-        ((Ser F0 E j).inv_mem hb)) (ser_le_F0 j)) hEF
-
-lemma ser_succ_le (j : ℕ) : Ser F0 E (j + 1) ≤ Ser F0 E j :=
-  sup_le (Subgroup.commutator_le.2 fun a ha b hb => by
-      rw [commutatorElement_def]
-      exact (Ser F0 E j).mul_mem ((Ser F0 E j).mul_mem ((Ser F0 E j).mul_mem ha hb) ((Ser F0 E j).inv_mem ha))
-        ((Ser F0 E j).inv_mem hb)) (ser_ge hEF j)
-
 lemma ser_term [hN : ((Gal E).subgroupOf (Gal F0)).Normal]
     (hS : Group.IsSolvable (Gal F0 ⧸ (Gal E).subgroupOf (Gal F0))) : ∃ k, Ser F0 E k ≤ Gal E := by
   set N := (Gal E).subgroupOf (Gal F0)

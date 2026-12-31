@@ -33,9 +33,6 @@ def iU (e : LocalCorrespondence.Ext (lf v) (lf v')) (hd : e.deg = 1) :
       e.f ((a : v.adicCompletionIntegers F) : v.adicCompletion F) * e.f ((b : v.adicCompletionIntegers F) : v.adicCompletion F)
     rw [Units.val_mul, MulMemClass.coe_mul, map_mul]))
 
-theorem coe_iU_eq (e : LocalCorrespondence.Ext (lf v) (lf v')) (hd : e.deg = 1) (x : (v.adicCompletionIntegers F)ˣ) :
-    ((iU e hd x : (v'.adicCompletionIntegers F')ˣ) : v'.adicCompletionIntegers F') =
-      e.f ((x : v.adicCompletionIntegers F) : v.adicCompletion F) := rfl
 end units
 
 variable {B : Base} {D D' : Datum B}

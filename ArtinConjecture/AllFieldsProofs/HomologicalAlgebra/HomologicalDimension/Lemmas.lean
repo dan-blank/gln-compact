@@ -18,8 +18,4 @@ def ActionFin : Prop :=
   ∀ (Γ : Type) [Group Γ] (D b0 : ℕ),
     HasStabResolution Γ D (fun H => HomologicalDimensionLEOnAcyclic H b0) → HomologicalDimensionLEOnAcyclic Γ (b0 + D)
 
-def ActionHD : Prop :=
-  ∀ (Γ : Type) [Group Γ] (D b0 : ℕ),
-    HasStabResolution Γ D (fun H => HomologicalDimensionLE H b0) → HomologicalDimensionLE Γ (b0 + D)
-
 end ArtinAllFieldsProofs.Dim

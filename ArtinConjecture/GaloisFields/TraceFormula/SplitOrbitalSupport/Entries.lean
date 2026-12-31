@@ -187,10 +187,6 @@ theorem block_lower_right_inl_inl (Y : Matrix (Fin t ⊕ Fin r) (Fin t ⊕ Fin r
       rfl
     · rw [splitUnipotentSection_apply_of_gt]; rw [val_threeBlockEquiv_inr_inl, val_threeBlockEquiv_inr_inl]; omega
 
-theorem sectionBasePoint_reindex_apply (i j : Fin (r + (t + r))) :
-    Q.sX n r (Q.eRS n r) (eq3 h ((eq3 h).symm (Fin.cast h i))) (eq3 h ((eq3 h).symm (Fin.cast h j))) =
-    Q.sX n r (Q.eRS n r) (Fin.cast h i) (Fin.cast h j) := by simp
-
 theorem sX_apply_inl_inl (i j : Fin r) :
     Q.sX n r (Q.eRS n r) (eq3 h (Sum.inl i)) (eq3 h (Sum.inl j)) = if i = j then 1 else 0 := by
   have := eq3_l h i; have := eq3_l h j

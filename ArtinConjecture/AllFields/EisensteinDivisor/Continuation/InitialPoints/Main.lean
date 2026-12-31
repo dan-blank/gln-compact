@@ -48,9 +48,6 @@ theorem existsUnique_hom {R : Type} [CommRing R] [IsCNL R] [Algebra O R] (f : Y 
 theorem normal (h : Clean n b S) : 𝒜.AugmentationIdealModP.IsPrime ∧ IsIntegrallyClosed (𝒜.A ⧸ 𝒜.AugmentationIdealModP) ∧ IsFrame (Matrix.vecCons (p : 𝒜.A) 𝒜.P.t) := by
   exact InitialPoints₂.normal 𝒜 h
 
-theorem existsUnique_flagDer (𝒜 : Base O (n + 1) b S) (α : Root F (n + 1)) : ∃! d, 𝒜.IsFlagDer α d := by
-  exact InitialPoints₂.existsUnique_flagDer 𝒜 α
-
 variable {𝒜 : Base O (n + 1) b S} {R : Type} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] {f : 𝒜.A →+* R}
   {x : Pt O (T.Tor (n + 2)) R} (h : 𝒜.Sends f x) (P : Th.ComplexesTheorems) (ih : Th.IsGalois T n) (std : b.ψ = 0) (base : F.IsBase (n + 2) b.A) (le : S ≤ T)
   (deep : T.IsDeep) (large : T.Large) (near : T.Near x) (chain : T.IsChain (T.ratios x.centre))

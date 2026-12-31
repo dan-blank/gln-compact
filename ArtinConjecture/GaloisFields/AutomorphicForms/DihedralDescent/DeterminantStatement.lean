@@ -10,5 +10,4 @@ def InducedDeterminantIsHeckeCharacter : Prop := ∀ (B : Base) (D : Datum B) (A
     SatAt w χ a → B.iC.symm a.prod = (ArtinGalois.Data.IndRep A.t (D.kF ⊔ A.M) (A.psiEta η) f⁻¹).val.det
 def N_det : Prop := ∀ [CanP], AutomorphicInputs → WtPsi → InducedDeterminantIsHeckeCharacter
 def QuadraticDescentReduction : Prop := ∀ [CanP], AutomorphicInputs → BaseChangeTowerProperties → CyclicInductionCuspFormExists → InducedDeterminantIsHeckeCharacter → QuadraticDescentExists
-def FamilyDescentReduction : Prop := N_wt → N_ind → N_det → QuadraticDescentReduction → DescentBaseChangeReduction → N_join → FamilyDescentImplication
 end ArtinGalois.Fam.DescentsExistUnique

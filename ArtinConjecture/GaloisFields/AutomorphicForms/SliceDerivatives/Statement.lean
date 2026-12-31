@@ -75,9 +75,4 @@ theorem xSlReg_of (hS : SliceArchimedeanSmoothness) (hD : XSlDom) : XSlReg := by
     (hκ₁ κ (le_of_max_le_left hκ) l Φa hA M h1 h2 j hj Φf B Lv y hB hinv hSz r hr t ht d hd).2,
     hκ₂ κ (le_of_max_le_right hκ) l Φa hA M h1 h2 j hj Φf B Lv y hB hinv hSz r hr t ht d hd⟩
 
-open ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AsaiFamilyMasses ArtinGalois.SliceCentralCharacter ArtinGalois.EllipticWhittakerLocal DworkFamily.St ArtinGalois.FieldTowers in
-def XSlClopen : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (r : ℕ) (t : ValuationSlice k),
-  IsClopen {x : RamanujanSelberg.G k r | ∀ v, avF x v = RamanujanSelberg.q v.1 ^ (-t v)}
-
-
 end ArtinGaloisProofs.SliceDerivativeRegularity

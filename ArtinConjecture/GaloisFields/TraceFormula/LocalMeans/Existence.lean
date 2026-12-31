@@ -68,47 +68,4 @@ theorem normA_ofD (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K h
       (fun P t => ∏ v ∈ P, e i μ v c t) (E7 T Tw n gc R M i μ c) hGc (hU _ hFc)
 end gen
 
-theorem pre9_and (B1 B2 : B7) (h1 : ArtinGalois.AutomorphicHeckeAnalysis.L10.ForLargeStandardSystems B1) (h2 : ArtinGalois.AutomorphicHeckeAnalysis.L10.ForLargeStandardSystems B2) :
-    ArtinGalois.AutomorphicHeckeAnalysis.L10.ForLargeStandardSystems fun k _ _ k' L K _ _ hS T gc g R n O κ Tw S M r =>
-      B1 k k' L K hS T gc g R n O κ Tw S M r ∧ B2 k k' L K hS T gc g R n O κ Tw S M r := by
-  intro k _ _ k' L K _ _ hS T gc hk g R
-  obtain ⟨n1, H1⟩ := h1 k k' L K hS T gc hk g R
-  obtain ⟨n2, H2⟩ := h2 k k' L K hS T gc hk g R
-  refine ⟨max n1 n2, fun n hn O => ?_⟩
-  obtain ⟨M1, H1⟩ := H1 n (le_of_max_le_left hn) O
-  obtain ⟨M2, H2⟩ := H2 n (le_of_max_le_right hn) O
-  refine ⟨max M1 M2, fun M0 hM0 => ?_⟩
-  obtain ⟨κ1, H1⟩ := H1 M0 (le_of_max_le_left hM0)
-  obtain ⟨κ2, H2⟩ := H2 M0 (le_of_max_le_right hM0)
-  exact ⟨max κ1 κ2, fun κ hκ Tw hTw S M hSU hM hM' r hr =>
-    ⟨H1 κ (le_of_max_le_left hκ) Tw hTw S M hSU hM hM' r hr, H2 κ (le_of_max_le_right hκ) Tw hTw S M hSU hM hM' r hr⟩⟩
-
-end ArtinGaloisProofs.a12_l7n_norm7
-
-namespace ArtinGaloisProofs.a12_l7n_norm7
-open ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities ArtinGalois.AsaiFamilyMasses ArtinGalois.SliceCentralCharacter ArtinGalois.EllipticWhittakerLocal DworkFamily.St ArtinGalois.FieldTowers ArtinGalois.AW ArtinGalois.PW ArtinGalois.AW.Places ArtinGalois.BaseChangeLemmaOfInputs ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par ArtinGalois.AutomorphicHeckeAnalysis.L8 ArtinGalois.AutomorphicHeckeAnalysis.LocalMeanNormalisation
-def LocVal9 : Prop := ArtinGalois.AutomorphicHeckeAnalysis.L10.ForLargeStandardSystems fun k _ _ k' L K _ _ hS T gc g R n O κ Tw S M r =>
-  LocValD T gc g n Tw M r (ArtinGalois.AutomorphicHeckeAnalysis.L10.DsW S)
-def LocalMeanFactorisationForFamily : Prop := ArtinGalois.AutomorphicHeckeAnalysis.L10.ForLargeStandardSystems fun k _ _ k' L K _ _ hS T gc g R n O κ Tw S M r =>
-  LocalMeanFactorisationData T gc g R n Tw M r (ArtinGalois.AutomorphicHeckeAnalysis.L10.DsW S)
-
-theorem norm9_of (h1 : LocVal9) (h2 : LocalMeanFactorisationForFamily) : ArtinGalois.AutomorphicHeckeAnalysis.L10.StandardSystemMeanProductLimit := by
-  have h := pre9_and _ _ h1 h2
-  intro k _ _ k' L K _ _ hS T gc hk g R
-  obtain ⟨n0, H⟩ := h k k' L K hS T gc hk g R
-  refine ⟨n0, fun n hn O => ?_⟩
-  obtain ⟨M1, H⟩ := H n hn O
-  refine ⟨M1, fun M0 hM0 => ?_⟩
-  obtain ⟨κ0, H⟩ := H M0 hM0
-  exact ⟨κ0, fun κ hκ Tw hTw S M hSU hM hM' r hr =>
-    normA_ofD T gc g R n Tw M r _ (H κ hκ Tw hTw S M hSU hM hM' r hr).1 (H κ hκ Tw hTw S M hSU hM hM' r hr).2⟩
-
-def NormalizationHypotheses (P : Prop) : Prop := Tree → ArtinGalois.BaseChangeIntermediate.NearPar → SatakeBoundAndDual → ArtinGalois.BaseChangeLemmaOfInputs.LocalWhittakerBounds₂ → ArtinGalois.AutomorphicHeckeAnalysis.BoundedLocalFactor.PerPlaceLocalIdentityUnitary → L6 →
-  ArtinGalois.AutomorphicHeckeAnalysis.L6.MeanFactorsOverPlaces → ArtinGalois.AutomorphicHeckeAnalysis.L6.LocalMeanContinuationBound → TrEx → TrMeas → ArtinGalois.BaseChangeLemmaOfInputs.WeylSU → ArtinGalois.BaseChangeLemmaOfInputs.WeylIntegrationSymplectic → ArtinGalois.PW.MemShape →
-  ArtinGalois.DeligneLocalConstants.Loc → P
-
-theorem xNorm11_of (h1 : NormalizationHypotheses LocVal9) (h2 : NormalizationHypotheses LocalMeanFactorisationForFamily) : ArtinGalois.AutomorphicHeckeAnalysis.BoundedLocalFactor.MeanLimitOfUnitaryLocalIdentity := by
-  unfold ArtinGalois.AutomorphicHeckeAnalysis.BoundedLocalFactor.MeanLimitOfUnitaryLocalIdentity
-  intro a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14
-  exact norm9_of (h1 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14) (h2 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14)
 end ArtinGaloisProofs.a12_l7n_norm7

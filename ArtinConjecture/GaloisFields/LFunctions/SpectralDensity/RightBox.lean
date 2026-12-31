@@ -10,12 +10,6 @@ open ArtinGaloisProofs.EmptyConfigurationTerm ArtinGalois.AW ArtinGalois.AW.Plac
 
 variable {m : ℕ} {B : Base} (W : TowerWithFamilies B) (π : Fin m → B.Form)
 
-theorem openStrip (lo hi : ℝ) : IsOpen {v : Fin m → ℂ | ∀ a, lo < (v a).re ∧ (v a).re < hi} := by
-  rw [Set.ofPred_forall]
-  refine isOpen_iInter_of_finite fun a => ?_
-  exact (isOpen_lt continuous_const (Complex.continuous_re.comp (continuous_apply a))).inter
-    (isOpen_lt (Complex.continuous_re.comp (continuous_apply a)) continuous_const)
-
 theorem one_add_norm_sub (z w : ℂ) : 1 + ‖-z - w‖ ≤ (1 + ‖z‖) * (1 + ‖w‖) := by
   have : ‖-z - w‖ ≤ ‖z‖ + ‖w‖ := by
     rw [show -z - w = -(z + w) by ring, norm_neg]; exact norm_add_le _ _

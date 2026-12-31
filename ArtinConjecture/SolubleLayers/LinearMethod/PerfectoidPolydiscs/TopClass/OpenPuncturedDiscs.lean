@@ -33,11 +33,6 @@ include h
 
 theorem maps : MapsTo (Pt.comap f) Z' Z := fun y m => let ⟨r, i, l⟩ := h.lt y m; (h.proper r i).1 ⟨m, l.le⟩
 
-theorem isSpace : IsSpace Z' := fun y m => by
-  obtain ⟨r, i, l⟩ := h.lt y m
-  obtain ⟨K, a, b, n⟩ := proper_space (h.proper r i) h.base y ⟨m, l.le⟩
-  exact ⟨K, fun _ m => (a m).1, b, (nhdsWithin_restrict' Z' (((Pt.continuous_val t).tendsto y).eventually_le_const l)).le n⟩
-
 theorem inj₀ (hr : r ∈ I) (c : deRhamComplex.Closed Z k φ) (e : deRhamComplex.Exact (Z' ∩ {y | y t = r}) k (AlexanderSpanierDeRhamCochain.map f φ)) : deRhamComplex.Exact Z k φ :=
   (h.inj r hr k φ 0 c .zero (by simpa)).1
 

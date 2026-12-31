@@ -32,7 +32,6 @@ def ArtinianInertiaCoinvariantsFree : Prop := ∀ (p m r : ℕ) [Fact p.Prime] (
 def UnrOnComp : Prop := ∀ (p b κ i : ℕ) [Fact p.Prime] (k : Fld) (P : Ideal Zb) (ρ₁ ρ₂ : AutomorphyLiftingStatement.Rep (2 * b + 1) (AutomorphyLiftingStatement.Ol p)), IsPadicPlace p k P →
   0 < κ → 0 < i → i < 2 * b + 1 → Connect k P ρ₁ ρ₂ → ArtinGalois.BEnd.StepAt k P b κ (AutomorphyLiftingStatement.gen ρ₁) → ∀ j, Ind j P →
   UnrQuot (localGaloisSubgroup j k P) (TwistedExteriorPower κ i (pullbackToLocalGalois j (AutomorphyLiftingStatement.gen ρ₁))) = UnrQuot (localGaloisSubgroup j k P) (TwistedExteriorPower κ i (pullbackToLocalGalois j (AutomorphyLiftingStatement.gen ρ₂)))
-def CoinvariantsFreeOfSlopesUnique : Prop := LemmaB1_4 → SlopesUniq → PotCrystallineHasWeilDeligne → ArtinianInertiaCoinvariantsFree
 def UnramifiedOnComponentOfKisin : Prop := KisinCrystallineLiftingRings → ExteriorTwistWeilDeligne → ExteriorTwistCrystallineAlgebra → ArtinianInertiaCoinvariantsFree → UnrOnComp
 def ComponentBreakOfUnramifiedOnComponent : Prop := LemmaB1_4 → SlopesRes → SlopesUniq → PotCrystallineHasWeilDeligne → ExteriorTwistWeilDeligne → UnrOnComp → LemmaB5_2
 def BreakUnitOfSlopesUnique : Prop := LemmaB1_4 → SlopesUniq → ExteriorTwistWeilDeligne → BreakUnit

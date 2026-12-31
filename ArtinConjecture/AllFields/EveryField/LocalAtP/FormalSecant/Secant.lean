@@ -3,9 +3,6 @@ noncomputable section
 namespace ArtinAllFields.EF.LocalAtP
 variable {κ : Type} [Field κ] {k : ℕ} (P : Pair κ k)
 
-theorem Tripod.Covers.flat {Z : Tripod κ} {G} (pos : 0 < k) (nat : P.Nat (fun _ x => (P.co x).Crit k 0) G) (h : Z.Covers P G) : P.Flat G :=
-  Form.flat_of_covers pos nat h
-
 structure Pair.Ratios (G : Fin 2 → ∀ S, P.X S → S) (Γ : ∀ S, P.X S → S) : Prop where
   nat : ∀ i, P.Nat (fun _ x => (P.co x).Crit k i) (G i)
   nat_Γ : P.Nat P.Par Γ
@@ -134,43 +131,10 @@ theorem Sec.secant (flat : P.Flat (G 0)) (face : ∀ S (x : P.X S), (P.co x).t =
     linear_combination this - (t * ζ) ^ (k - 1) * e + p * ζ ^ (k - 1) * ht + q * t ^ (k - 1) * hζ
   simpa [D, σ.fr_zero, sub_eq_zero, crit, leg] using E z (bd_crit pos z hw dvd_rfl (dvd_zero _) (dvd_zero _))
 
-omit h pos in
-theorem dvd_of_ker {w e : R} (gen : Algebra.adjoin κ {w, e} = ⊤) (hw : w ^ (k + 1) = 0) {f : R →ₐ[κ] S} (hf : f e = 0) (ne : f w ^ k ≠ 0)
-    {a} (ha : f a = 0) : e ∣ a := by
-  have all (a : R) (m : a ∈ Algebra.adjoin κ {w, e}) : ∃ (p : Polynomial κ) (c : R), a = Polynomial.aeval w p + e * c := by
-    refine Algebra.adjoin_induction ?_ (fun r => ⟨.C r, 0, by simp⟩) ?_ ?_ m
-    · rintro _ (rfl | rfl); exacts [⟨.X, 0, by simp⟩, ⟨0, 1, by simp⟩]
-    · rintro _ _ - - ⟨p, c, rfl⟩ ⟨q, d, rfl⟩; exact ⟨p + q, c + d, by rw [map_add]; ring⟩
-    · rintro _ y - - ⟨p, c, rfl⟩ ⟨q, d, hy⟩; exact ⟨p * q, c * y + Polynomial.aeval w p * d, by rw [map_mul, hy]; ring⟩
-  obtain ⟨p, c, rfl⟩ := all a (gen ▸ Algebra.mem_top)
-  have d : minpoly κ (f w) ∣ .X ^ (k + 1) := minpoly.dvd κ (f w) (by simpa using congr(f $hw))
-  have d' : minpoly κ (f w) ∣ p := minpoly.dvd κ (f w) (by rw [Polynomial.aeval_algHom_apply]; simpa [hf] using ha)
-  obtain ⟨i, -, as⟩ := (dvd_prime_pow Polynomial.prime_X (k + 1)).1 d
-  obtain ⟨q, rfl⟩ := as.symm.dvd.trans d'
-  have z : Polynomial.aeval (f w) (.X ^ i : Polynomial κ) = 0 := minpoly.dvd_iff.1 as.dvd
-  rw [Polynomial.aeval_X_pow] at z
-  have : k + 1 ≤ i := not_le.1 fun le => ne (pow_eq_zero_of_le le z)
-  simp [pow_eq_zero_of_le this hw]
 end Form
 
 open Form
 include h pos
-
-theorem Pair.Ratios.secant (flat : P.Flat (G 0)) (face : ∀ S (x : P.X S), (P.co x).t = 0 → (P.co x).Crit k 1 → G 1 S x = 0)
-    (far : P.Far Γ) (glue : P.Glue)
-    {R S : ArtinLocalAlgebra κ} {x : P.X R} {w e : R} (gen : Algebra.adjoin κ {w, e} = ⊤) (co : P.co x = ⟨0, !![w, 0; 0, 0], !![e, 0; 0, 0]⟩)
-    {f g : R →ₐ[κ] S} (onto : Function.Surjective f) (hw : g w = f w) (hf : f e = 0) (hg : g e = f w ^ k) (par : P.Par S (P.map f x)) :
-    G 0 S (P.map g x) = Γ S (P.map f x) := by
-  have b : Bd k k (P.co x) := ⟨by simp [co], (P.ok x).T, (P.ok x).m⟩
-  have nil : w ^ (k + 1) = 0 := by simpa [co, pow_succ] using b.TT 0 0 0 0
-  by_cases z : f w ^ k = 0
-  · obtain rfl : g = f := AlgHom.ext_of_adjoin_eq_top gen (by rintro _ (rfl | rfl); exacts [hw, by rw [hg, z, hf]])
-    exact h.ind _ _ _ par (by constructor <;> simp [P.co_map, co, hg])
-  obtain ⟨σ, pa, hσ⟩ := exists_sec_glue glue x b (eq_top_mono (Algebra.adjoin_mono <| by
-    rw [co]; rintro _ (rfl | rfl); exacts [⟨.inr (.inl (0, 0)), rfl⟩, ⟨.inr (.inr (0, 0)), rfl⟩]) gen) onto
-    (fun a ha => Ideal.mem_of_dvd _ (dvd_of_ker gen nil hf z ha) (by simpa [co] using mem_ent (P.co x).m 0 0)) par
-  rw [← σ.fix b hσ f, ← σ.fix b hσ g]
-  simpa [P.co_map, co, TwoLegCoordinates.map, map_two, hw, hf, hg, zero_two] using Sec.secant h pos flat face far pa (w := f w) (by simpa using congr(f $nil))
 
 theorem Pair.Ratios.good (flat : P.Flat (G 0)) (face : ∀ i S (x : P.X S), (P.co x).t = 0 → (P.co x).Crit k i → G i S x = 0)
     (far : P.Far Γ) {S : ArtinLocalAlgebra κ} {x : P.X S} {w : S} (gen : Algebra.adjoin κ {w} = ⊤) (co : P.co x = ⟨0, !![w, 0; 0, 0], 0⟩) (par : P.Par S x) :

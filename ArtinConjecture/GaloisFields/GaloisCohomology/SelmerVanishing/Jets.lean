@@ -7,14 +7,6 @@ namespace ArtinGaloisProofs.AdjointSelmerVanishing
 section jet
 variable (K : Type) [Field K] {ι : Type} (i : ι)
 
-open Finset in
-theorem anti_single : antidiagonal (Finsupp.single i 1 : ι →₀ ℕ) =
-    {(Finsupp.single i 1, 0), (0, Finsupp.single i 1)} := by
-  rw [Finsupp.antidiagonal_single]
-  ext ⟨a, b⟩
-  simp [Finset.Nat.antidiagonal_succ]
-  tauto
-
 def psi : MvPowerSeries ι K →ₐ[K] DualNumber K where
   toFun f := TrivSqZeroExt.inl (MvPowerSeries.constantCoeff f) +
     TrivSqZeroExt.inr (MvPowerSeries.coeff (Finsupp.single i 1) f)

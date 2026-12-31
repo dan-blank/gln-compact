@@ -7,9 +7,6 @@ open ArtinAllFields _root_.ArtinAllFields.Cx
 
 variable {K : Type} [Field K] [NumberField K] {S : Set (Pl K)}
 
-theorem classFn_comp {Y Y' : Type} {la : (Af K)ˣ → Y} (h : IsClassFn S la) (g : Y → Y') : IsClassFn S (g ∘ la) :=
-  ⟨h.smooth.comp g, fun x u => by simp [h.princ], fun x u m => by simp [h.unram x u m]⟩
-
 theorem classFn_pair {Y Y' : Type} {f : (Af K)ˣ → Y} {g : (Af K)ˣ → Y'} (hf : IsClassFn S f) (hg : IsClassFn S g) :
     IsClassFn S fun z => (f z, g z) :=
   ⟨(IsLocallyConstant.iff_eventually_eq _).2 fun x =>

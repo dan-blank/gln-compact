@@ -1,11 +1,7 @@
 import ArtinConjecture.GaloisFields.Statements.RankinSelberg.EulerProduct
-import ArtinConjecture.GaloisFields.Statements.RankinSelberg.Boundedness
 set_option autoImplicit false
 noncomputable section
 namespace ArtinGalois.InducedOftenGood
 def BoundednessOfTempered : Prop := ArtinGalois.AutomorphicAnalyticInputs.Tree → ArtinGalois.LocalGlobalCompatibilityInputs.Main → ArtinGalois.AutomorphicAnalyticInputs.GrunwaldWangSoluble → ArtinGalois.AutomorphicAnalyticInputs.MuellerSpehFixedFormBound → ArtinGalois.AutomorphicAnalyticInputs.TensorConductorInequality →
   ArtinGalois.EllipticWhittakerLocal.EllipticParameterPrimeRank → ArtinGalois.TwistedNonvanishingTowers₂.SumWeakBaseChangeLemma → ArtinGalois.InducedDatumApproximation.TemperedAtUnramifiedPlaces → ArtinGalois.AutomorphicAnalyticInputs.RankinSelbergFinitePart → ArtinGalois.EntirenessBoundedConductor.EntMatch → EulerProductBound
-def OftenGoodOfTempered : Prop := ArtinGalois.AutomorphicAnalyticInputs.Tree → ArtinGalois.LocalGlobalCompatibilityInputs.Main → ArtinGalois.AutomorphicAnalyticInputs.GrunwaldWangSoluble → ArtinGalois.AutomorphicAnalyticInputs.MuellerSpehFixedFormBound → ArtinGalois.AutomorphicAnalyticInputs.TensorConductorInequality →
-  ArtinGalois.EllipticWhittakerLocal.EllipticParameterPrimeRank → ArtinGalois.TwistedNonvanishingTowers₂.SumWeakBaseChangeLemma → ArtinGalois.InducedDatumApproximation.TemperedAtUnramifiedPlaces → ArtinGalois.AutomorphicAnalyticInputs.RankinSelbergFinitePart → ArtinGalois.EntirenessBoundedConductor.EntMatch → ArtinGalois.TwistedNonvanishingTowers₂.TowerMembersOftenGood
-def OftenGoodTemperedAssembly : Prop := EntirenessOfAnalyticInputs → BoundednessOfTempered → FunctionalEquationOfInputs → OftenGoodOfTempered
 end ArtinGalois.InducedOftenGood

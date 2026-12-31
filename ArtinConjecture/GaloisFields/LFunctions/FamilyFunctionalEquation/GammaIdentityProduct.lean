@@ -40,10 +40,6 @@ def GammaIdentityOffZeros : Prop := ArtinGalois.AutomorphicHeckeAnalysis.Tf.Func
       ArtinGalois.Par.invLFactorInfinite φ' (1 / 2 - u) ≠ 0 →
       ArtinGalois.AsaiFamilyMasses.gam Tw π u * ArtinGalois.Par.invLFactorInfinite φ' (1 / 2 - u) = ArtinGalois.Par.epsilonInfinite η * ArtinGalois.Par.invLFactorInfinite η (1 / 2 + u)
 
-theorem gamIdD_holds : GamIdD := by
-  intro hP k _ _ k' L K _ _ hS T _ _ Tw n π _ _ i τ a ε r f g η hD φ' hd u
-  exact gam_div hP T Tw π i τ a ε r f g η hD φ' hd u
-
 theorem gammaIdentityOffZeros_holds : GammaIdentityOffZeros := by
   intro hP k _ _ k' L K _ _ hS T _ _ Tw n π _ _ i τ a ε r f g η hD φ' hd u h0
   rw [gam_div hP T Tw π i τ a ε r f g η hD φ' hd u, div_mul_cancel₀ _ h0]

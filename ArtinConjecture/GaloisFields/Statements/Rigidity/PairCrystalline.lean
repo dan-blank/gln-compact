@@ -21,6 +21,4 @@ def PairCrys : Prop := ∀ (p : ℕ) [Fact p.Prime] (E : Cf p) (A : Type) [CommR
     (r g).val.map (algebraMap E (DualNumber E))) →
   CrysAAt E (DualNumber E) F P ρε
 
-def ConjugateOnConstantsOfCrystalline : Prop := PairCrys → ArtinGaloisProofs.RigidityModEta.ConjugateOnConstants
-
 end ArtinGaloisProofs.PairRingCrystallinity

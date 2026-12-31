@@ -64,9 +64,6 @@ theorem HasBoundedEntriesOn.mul {m l p : Type} [Fintype l] {A : α → Matrix m 
     (hB : HasBoundedEntriesOn s B) : HasBoundedEntriesOn s (fun x => A x * B x) := fun i c =>
   (bd_sum _ fun k => (hA i k).mul (hB k c)).congr fun x _ => Matrix.mul_apply
 
-theorem HasBoundedEntriesOn.sub {m l : Type} {A B : α → Matrix m l K} (hA : HasBoundedEntriesOn s A) (hB : HasBoundedEntriesOn s B) :
-    HasBoundedEntriesOn s (fun x => A x - B x) := fun i c => ((hA i c).sub (hB i c)).congr fun x _ => Matrix.sub_apply _ _ _ _
-
 theorem HasBoundedEntriesOn.congr {m l : Type} {A B : α → Matrix m l K} (hB : HasBoundedEntriesOn s B) (h : ∀ x ∈ s, A x = B x) : HasBoundedEntriesOn s A :=
   fun i c => (hB i c).congr fun x hx => by rw [h x hx]
 

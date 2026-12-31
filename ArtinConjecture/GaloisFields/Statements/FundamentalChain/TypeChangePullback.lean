@@ -47,23 +47,6 @@ theorem ec_ec_cancel (p : Ψ × Fin N × Fin N) : ec h' (ec h p) = p := by
   · simp [ec, m, tau_mem h h' s, tau_tau h h' s]
   · simp [ec, m, tau_mem h h' s, tau_tau h h' s]
 
-def ecE : Ψ × Fin N × Fin N ≃ Φ × Fin N × Fin N := ⟨ec h, ec h', ec_ec_cancel h h', ec_ec_cancel h' h⟩
-
-def sgn {d d' : ℕ} (o : Fin d ≃ Φ × Fin N × Fin N) (o' : Fin d' ≃ Ψ × Fin N × Fin N) : ℤˣ :=
-  Equiv.Perm.sign ((o'.trans ((ecE h h').trans o.symm)).trans
-    (finCongr (Fin.equiv_iff_eq.1 ⟨o'.trans ((ecE h h').trans o.symm)⟩).symm))
-
-def cj (Φ : Finset (K →+* ℂ)) (s : Ψ) : ℂ →+* ℂ := if s.1 ∈ Φ then RingHom.id ℂ else starRingEnd ℂ
-
-theorem conjOutsideType_re (s : Ψ) (z : ℂ) : (cj Φ s z).re = z.re := by unfold cj; split <;> simp
-
-theorem conjOutsideType_star (s : Ψ) (z : ℂ) : cj Φ s (star z) = star (cj Φ s z) := by unfold cj; split <;> simp
-
-theorem cj_comp_tau (s : Ψ) : (cj Φ s).comp (tau h s).1 = s.1 := by
-  by_cases m : s.1 ∈ Φ
-  · simp [cj, tau, m]
-  · simp [cj, tau, m, starRingEnd_comp_starRingEnd_comp]
-
 end types
 
 variable (X Y : Setup K N)
@@ -91,5 +74,4 @@ def PullFund : Prop := ∀ (K : Type) [Field K] [NumberField K] (N : ℕ) (X Y :
   (o : Fin (Fintype.card X.ι) ≃ X.ι) (p : Fin (Fintype.card Y.ι) ≃ Y.ι) (c : ℝ)
   (ch : (Fin (Fintype.card X.ι) → X.Z) →₀ ℤ) (L : X.Z → GL (Fin N) K),
   Y.Φ = X.Φ → HEq p o → X.Std → Y.Std → Pkg X o c ch L → Y.U ≤ X.U → Y.IsFund p c (pullbackChain X Y ch)
-def CoverJ2 : Prop := PullFund → ArtinGalois.OneLevelIndependence.Indep → ArtinGalois.LabelFubiniReduction.LabelCoveringCompat
 end ArtinGalois.FundamentalChainPullback

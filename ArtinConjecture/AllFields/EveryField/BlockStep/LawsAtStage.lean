@@ -1,4 +1,3 @@
-import ArtinConjecture.AllFields.EveryField.BlockStep.BasicTestHypotheses
 import ArtinConjecture.AllFields.EveryField.BlockStep.RankOneKoszul
 import ArtinConjecture.AllFields.EveryField.BlockStep.MetaplecticCaps
 import ArtinConjecture.AllFields.EveryField.BlockStep.ChainFunctors

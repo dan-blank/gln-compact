@@ -20,12 +20,6 @@ lemma fix_prod {g : CharactersWithLocalConditions.G} {u v w : CharactersWithLoca
     g w = w := by
   rcases hw with h | h <;> rw [h] <;> simp [map_mul, gu, gv]
 
-lemma omega_one {d1 : I1} (d2 : I2 d1) : d2.ω 1 = 1 :=
-  ArtinGaloisProofs.DihedralFieldConstruction.quad_eq_one.2 rfl
-
-lemma omega_ne {p : ℕ} [Fact p.Prime] {d1 : I1} (d2 : I2 d1) (g : CharactersWithLocalConditions.G) : ((d2.ω g : ℤ) : ZMod p) ≠ 0 := by
-  rcases ArtinGaloisProofs.DihedralFieldConstruction.ω_val d2 g with h | h <;> rw [h] <;> simp
-
 lemma exists_s {d1 : I1} (d2 : I2 d1) : ∃ s ∈ CharactersWithLocalConditions.Gal d2.kp, d2.ω s = -1 := by
   obtain ⟨pq1, pq2, pl1, pl2⟩ := d2.prime
   have m3 : (4 : ℤ) ∣ (d2.l1 : ℤ) - 1 := by

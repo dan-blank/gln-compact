@@ -134,10 +134,6 @@ theorem h0_inj (h : ∀ w, F.ell R σ ∣ dd δ w x) (e : fontaineMap (F.pt σ �
 theorem dvd_of_regular (h : ∀ w, F.ell R σ ∣ dd δ w x) (r : IsRegular (wt δ σ)) : F.ell R σ ∣ x :=
   h0_inj F hp h (r.left.mul_left_eq_zero_iff.1 ((h0 F hp _).1 ⟨x, h, rfl⟩))
 
-theorem dvd_of_eigen (h : ∀ w : weil K, w.1 • x = algebraMap _ R (σ (recip w)) • x) : F.ell R σ ∣ x :=
-  dvd_of_regular (δ := (emb R σ)⁻¹) F hp (fun w => by
-    rw [characterCoboundary_apply, h]; exact (dvd_zero _).trans (sub_eq_zero.2 (inv_smul_smul (emb R σ (recip w)) x)).symm.dvd) (by rw [wt_inv, wt_emb, if_pos rfl]; exact isUnit_neg_one.isRegular)
-
 variable (σ δ) in
 theorem h1 : ∃ e : Z1 (ofChar δ) →ₗ[R] R ⧸ Ideal.span {wt δ σ}, ∀ c, (e c = 0 ↔ ∃ x, ∀ w, F.ell R σ ∣ c.1 w () - dd δ w x) ∧
     ∃ s, (∀ w, F.ell R σ ∣ wt δ σ • c.1 w () - dd δ w s) ∧ e c = Ideal.Quotient.mk _ (fontaineMap (F.pt σ • s)) ∧

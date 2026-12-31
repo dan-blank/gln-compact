@@ -55,9 +55,6 @@ def proj (g : 𝒢) (r : δ) : (kerFstRestrictionRep K K' ι ι' W₁₂ b).V �
       rw [Prod.mk_mul_mk, mul_one] at h
       exact h) (r, s)⟩) (fun _ _ => rfl)
 
-theorem proj_val (g : 𝒢) (r : δ) (f : Fn b (δ × δ' → ℂ)) (g' : 𝒢') (s : δ') :
-    ((proj K K' ι ι' W₂ W₁₂ b g r f).1 g' s) = f.val (g, g') (r, s) := rfl
-
 theorem proj_right (g : 𝒢) (k : 𝒢) (hk : k ∈ K) (r : δ) :
     proj K K' ι ι' W₂ W₁₂ b (g * k) r = proj K K' ι ι' W₂ W₁₂ b g r := by
   refine AddMonoidHom.ext fun (f : Fn b (δ × δ' → ℂ)) => Subtype.ext (funext fun g' => funext fun s => ?_)

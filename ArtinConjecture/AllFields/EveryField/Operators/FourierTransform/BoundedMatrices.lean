@@ -28,7 +28,6 @@ variable {x : Mx K a b}
 theorem ball_sub (h : x ∈ ball T r) (le : T' ⊆ T) : x ∈ ball T' r := fun i k v m => h i k v (le m)
 theorem ball_le (h : x ∈ ball T r) (n : ℕ) (e : r = t * n) : x ∈ ball T t := fun i k v m =>
   (h i k v m).trans (by rw [e, Rat.cast_mul, map_mul, Rat.cast_natCast]; exact mul_le_of_le_one_right' (valuation_nat_le v n))
-theorem ball_dvd (h : x ∈ ball T n) : c ∣ n → x ∈ ball T c := fun ⟨d, e⟩ => ball_le h d (by simp [e])
 theorem ball_smul (h : x ∈ ball T r) (t : ℚ) : t • x ∈ ball T (t * r) := fun i k v m => by
   rw [Matrix.smul_apply, Rat.smul_def, Rat.cast_mul, map_mul, map_mul]; exact mul_le_mul' le_rfl (h i k v m)
 theorem ball_one (r0 : r ≠ 0) : x ∈ ball T r ↔ r⁻¹ • x ∈ ball T 1 := ⟨fun h => by simpa [r0] using ball_smul h r⁻¹, fun h => by simpa [r0] using ball_smul h r⟩

@@ -13,12 +13,6 @@ open DworkFamily.St (Fld AbsGaloisRat Qb)
 theorem tr_scalar (u : ℂˣ) : (Matrix.GeneralLinearGroup.scalar (Fin 1) u : Matrix (Fin 1) (Fin 1) ℂ).trace = u := by
   simp [Matrix.GeneralLinearGroup.scalar, Matrix.trace]
 
-theorem roots_fin_one (M : Matrix (Fin 1) (Fin 1) ℂ) : M.charpoly.roots = {M.trace} := by
-  have e : M = Matrix.diagonal fun _ => M 0 0 := by
-    ext i j; fin_cases i; fin_cases j; rfl
-  rw [e, Matrix.charpoly_diagonal, Fin.prod_univ_one, Polynomial.roots_X_sub_C]
-  simp [Matrix.trace]
-
 section chars
 def chU {G : Type} [Group G] (ψ : AddChar (Additive G) ℂ) : G →* ℂˣ where
   toFun σ := Units.mk0 (ψ (Additive.ofMul σ)) (by
@@ -132,21 +126,6 @@ theorem card_gal [FiniteDimensional F K] [IsGalois F K] : Fintype.card (K ≃ₐ
 theorem rho_pow [FiniteDimensional F K] [IsGalois F K] (χ : (K ≃ₐ[F] K) →* ℂˣ) (g : AbsGaloisRat) (hg : g ∈ F.fixingSubgroup) :
     (rho hal χ g).val.trace ^ Module.finrank F K = 1 := by
   rw [rho_tr hal χ g hg, ← Units.val_pow_eq_pow_val, ← map_pow, ← card_gal hal, pow_card_eq_one, map_one, Units.val_one]
-
-theorem rho_sq (χ : (K ≃ₐ[F] K) →* ℂˣ) (c : AbsGaloisRat) (hc : c ∈ F.fixingSubgroup) (h2 : c * c = 1) :
-    (rho hal χ c).val.trace ^ 2 = 1 := by
-  rw [rho_tr hal χ c hc, ← Units.val_pow_eq_pow_val, ← map_pow, pow_two, ← map_mul]
-  have : (⟨c, hc⟩ : F.fixingSubgroup) * ⟨c, hc⟩ = 1 := Subtype.ext h2
-  rw [this, map_one, map_one, Units.val_one]
-
-theorem rho_sum [FiniteDimensional F K] [IsGalois F K] (χ : Fin (Module.finrank F K) → ((K ≃ₐ[F] K) →* ℂˣ))
-    (hχ : ∀ σ, ∑ j, (χ j σ : ℂ) = if σ = 1 then (Module.finrank F K : ℂ) else 0) (g : AbsGaloisRat) (hg : g ∈ F.fixingSubgroup) :
-    ∑ j, (rho hal (χ j) g).val.trace = if g ∈ K.fixingSubgroup then (Module.finrank F K : ℂ) else 0 := by
-  simp only [rho_tr hal _ g hg]
-  rw [hχ]
-  by_cases h : g ∈ K.fixingSubgroup
-  · rw [if_pos ((R_eq_one hal ⟨g, hg⟩).2 h), if_pos h]
-  · rw [if_neg (fun e => h ((R_eq_one hal ⟨g, hg⟩).1 e)), if_neg h]
 
 theorem reps [FiniteDimensional F K] [IsGalois F K] : ∃ s : Finset AbsGaloisRat, (∀ t ∈ s, t ∈ DworkFamily.St.Gal F) ∧
     (∀ g ∈ DworkFamily.St.Gal F, ∃! t, t ∈ s ∧ t⁻¹ * g ∈ DworkFamily.St.Gal K) ∧

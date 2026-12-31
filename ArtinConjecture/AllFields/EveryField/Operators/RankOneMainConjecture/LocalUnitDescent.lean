@@ -91,16 +91,6 @@ theorem Ext.exists_is {W : Type} [CommRing W] [IsCNL W] [PComplete p W] [Ints p 
   exact L.Fam.Retract.exists_is (Ints.injective he) (Module.finBasis W A.O) (fun x => ⟨_, (Module.finBasis W A.O).sum_repr x⟩)
     fun b => (Ints.residue_onto he (residue _ b)).imp fun _ e => Ideal.Quotient.eq.1 e.symm
 
-theorem descend_unit {W : Type} [CommRing W] [IsCNL W] [PComplete p W] [Ints p W] (A : Ext p W) {θ Ξ : 𝔸 W S.LevelClassGroup} {u} (un : IsUnit u)
-    (e : measureRingMap A.i θ = inc _ _ u * measureRingMap A.i Ξ) : ∃ v, IsUnit v ∧ θ = inc W _ v * Ξ := by
-  obtain ⟨r, s⟩ := A.exists_is
-  obtain ⟨_, h⟩ := LocalUnitDescent.total (RingHom.ext A.e_i) s (inc _ _ u)
-  obtain ⟨v, rfl⟩ := h.exists_inc p s un
-  obtain ⟨c, ec⟩ := ((IsUnit.of_map ((residue _).comp A.i) (r 1) (by simp [s.res])).map PowerSeries.C).map (algebraMap _ (𝕀 W S.LevelClassGroup))
-  have : inc W _ v.1 * Ξ = inc W _ c.1 * θ := BoundaryRing₂.eq_of_forall_cf_eq fun U q k => by
-    rw [(h.mul Ξ).coeff_eq_retract_coeff s, ← e, show inc W _ c.1 = algebraMap W _ (r 1) from ec ▸ Iwasawa.mapCoeff_algebraMap .., LocalUnitDescent.cf_algebraMap_mul, mul_comm, ← s.lin, mul_one, BoundaryRing₂.cf_amap_eq_map_cf]
-  exact ⟨_, c⁻¹.isUnit.mul v.isUnit, by rw [map_mul, mul_assoc, this, ← mul_assoc, ← map_mul, c.inv_mul, map_one, one_mul]⟩
-
 theorem descend {W : Type} [CommRing W] [IsCNL W] [PComplete p W] [Ints p W] (A : Ext p W) {X : F.Lev} (b : (𝔸 A.O X.H)ˣ) : ∃ c, IsUnit c ∧
     ∀ S θ Ξ u, IsUnit u → measureRingMap A.i θ = inc _ _ u * glob X S b.1 * measureRingMap A.i Ξ → ∃ v, IsUnit v ∧ θ = inc W _ v * glob X S c * Ξ := by
   have he : (Ints.e (p := p)).comp A.i = Ints.e := RingHom.ext A.e_i

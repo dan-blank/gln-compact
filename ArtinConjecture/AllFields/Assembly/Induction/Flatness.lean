@@ -114,10 +114,6 @@ theorem exists_sum_pi {ι : Type} [Finite ι] (f : ι → (χ.on S A).ind Λ) :
   obtain ⟨n, e, g, h⟩ := exists_sum (pi_mem f)
   exact ⟨n, e, g, fun j => Subtype.ext (funext fun x => by simpa [mul_comm] using congrFun (h x) j)⟩
 
-theorem flat : Module.Flat Λ ((χ.on S A).ind Λ) := .of_forall_isTrivialRelation fun {l a f} h => by
-  obtain ⟨n, e, g, H⟩ := exists_sum_pi f
-  exact ⟨n, _, e, H, fun i => by simpa using congrFun (congrArg Subtype.val h) (g i)⟩
-
 variable (M) in
 def tens (c : Chr K N Λ) : TensorProduct Λ (c.ind Λ) M →ₗ[Λ] c.ind M :=
   TensorProduct.lift (LinearMap.mk₂ Λ (fun f m => ⟨fun g => f.1 g • m, by
@@ -129,16 +125,4 @@ def tens (c : Chr K N Λ) : TensorProduct Λ (c.ind Λ) M →ₗ[Λ] c.ind M :=
 omit [Finite Λ] in
 @[simp] theorem tens_tmul (c : Chr K N Λ) (f : c.ind Λ) (m : M) (g) : (tens M c (f ⊗ₜ m)).1 g = f.1 g • m := rfl
 
-theorem tens_bijective : Function.Bijective (tens M (χ.on S A)) := by
-  refine ⟨(injective_iff_map_eq_zero _).2 fun z hz => ?_, fun f => ?_⟩
-  · obtain ⟨l, f, m, rfl⟩ := z.exists_sum_tmul_eq
-    obtain ⟨n, e, g, H⟩ := exists_sum_pi f
-    have z (i) : ∑ j, (f j).1 (g i) • m j = 0 := by simpa using congrFun (congrArg Subtype.val hz) (g i)
-    calc _ = ∑ j, (∑ i, (f j).1 (g i) • e i) ⊗ₜ[Λ] m j := by simp only [← H]
-      _ = 0 := by
-        simp only [TensorProduct.sum_tmul, TensorProduct.smul_tmul]
-        rw [Finset.sum_comm]
-        simp only [← TensorProduct.tmul_sum, z, TensorProduct.tmul_zero, Finset.sum_const_zero]
-  · obtain ⟨n, e, g, h⟩ := exists_sum f.2
-    exact ⟨∑ i, e i ⊗ₜ f.1 (g i), Subtype.ext (funext fun x => by simpa using (h x).symm)⟩
 end ArtinAllFields.Top.InductionDescent₂

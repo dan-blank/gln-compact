@@ -123,6 +123,4 @@ variable {O}
 abbrev hecke (𝔭 : Ideal (𝒰 O F n)) : Ideal (𝕋 O F n) := 𝔭.comap (data O F n)
 abbrev summand (𝔭 : Ideal (𝒰 O F n)) (c k : ℕ) : Ideal (𝒰 O F k) := 𝔭.comap (subMap O F n c k)
 
-def Sol.HasFlags (P : Sol F n R) : Prop := ∀ v, IsUni (!up v.1) (P.j v).y ∧ (P.j v).e = 0
-
 end ArtinAllFields.EF.RankInduction₂

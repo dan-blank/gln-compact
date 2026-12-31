@@ -20,14 +20,6 @@ lemma conj_eq {Γ H : Type} [Group Γ] [TopologicalSpace Γ] {K : Subgroup Γ} [
     (hx : x ∈ K) (e : (h : Γ) = x * g * x⁻¹) : f h = f g := by
   lift x to K using hx
   rw [show h = x * g * x⁻¹ from Subtype.ext e]; simp
-lemma kills_inertia {H : Type} [CommGroup H] [TopologicalSpace H] [T1Space H] (f : L.toSubgroup →ₜ* H) {q : Marked p} (d : q.IsDeep L)
-    (h : f ⟨q.τ, d.isTau.1.2⟩ = 1) {w} (hw : w ∈ q.w.prime L) (g : L.toSubgroup) (hg : ↑g ∈ w.I) : f g = 1 := by
-  obtain ⟨x, hx, rfl⟩ := hw
-  obtain ⟨y, hy, e⟩ := d.isTau.I_le d.moving (H := f.toMonoidHom.ker.map L.toSubgroup.subtype)
-    (L.isClosed.isClosedMap_subtype_val _ (isClosed_singleton.preimage f.continuous)) ⟨_, h, rfl⟩
-    ⟨Place.mem_I_smul.1 hg, L.toSubgroup.mul_mem (mul_mem (inv_mem hx) g.2) hx⟩
-  exact (conj_eq f hx (by rw [show (y : 𝔾 p) = _ from e]; group)).trans hy
-
 variable (B D ι) in
 structure Input where
   two : ∀ v : QPlace, v.char = 2 → v.D ≤ B.E.toSubgroup
@@ -95,18 +87,6 @@ lemma free_τ : IsFreeFamily p fun i => toTor Y.L'.toSubgroup D.c Y.U (Y.τ i) :
   · rw [c_τ, inv_inv, ft, show π (cl _ _ (Y.Q i).τ) = _ from h1, hm, ← hu, Nat.cast_two, mul_two]; rfl
   · rw [c_τ, ft, show π (cl _ _ (Y.Q j).τ) = _ from h2 (.inl j) (by simpa)]; simp
 
-lemma toTor_frobenius_eq_one (i) : toTor Y.L'.toSubgroup D.c Y.U ⟨(Y.Q i).φ, (Y.deep i).isFrob.1⟩ = 1 := by
-  obtain ⟨q, g, hg, -, e⟩ := Y.probe i
-  have hN (n : ℕ) : D.c * q.φ ^ n * D.c⁻¹ * (q.φ ^ n)⁻¹ ∈ D.N := by
-    induction n with
-    | zero => simp
-    | succ n ih => convert mul_mem ih (D.conj_mem_N (pow_mem (D.K_le_F q.isDeep.isFrob.1) n) q.c_φ) using 1; group
-  obtain ⟨y, hy⟩ : ∃ y : Y.L'.toSubgroup, (y : 𝔾 p) = (g • Y.Q i).φ := ⟨⟨_, ((Y.deep i).isFrob.smul hg).1⟩, rfl⟩
-  have z := D.map_N_of_le Y.fld'.reached.N_le (toTor Y.L'.toSubgroup D.c Y.U) (x := cj D.c Y.fld'.conj_mem y * y⁻¹)
-    (by rw [Subgroup.coe_mul, coe_conj_eq, Subgroup.coe_inv, hy, e]; exact hN _)
-  rw [map_mul, toTor_conj (g := y) rfl, map_inv, ← pow_two, pow_eq_one_iff_left two_ne_zero, inv_eq_one] at z
-  exact (conj_eq _ hg hy).symm.trans z
-
 abbrev set : T.Setting B ι Y.Γ where
   seven_le := D.seven_le
   two_split := Y.two
@@ -147,45 +127,5 @@ def twist : (Y.set I).Tor ∅ →ₜ* Tor Y.L.toSubgroup D.c Y.S₀ :=
   ⟨QuotientGroup.lift _ _ ((Y.set I).ker_le f fun i _ => toTor_inertia (g := Z.incl Y.real.le (Y.τ i)) (w := (Y.Q i).w) (S := Y.S₀)
     (fun h => Y.notMem i (Y.sub h)) (Y.deep i).isTau.1.1),
     continuous_quot_lift _ f.continuous⟩
-lemma twist_taut (g) : Y.twist I ((Y.set I).tautologicalCharacter ∅ g) = toTor _ D.c Y.S₀ (Z.incl Y.real.le g) := rfl
-
-lemma moves : (Y.set I).Moves := by
-  refine ⟨?_, fun w a b => (Y.dec w a b).imp fun g h => ⟨h.1, fun e => h.2 (by rw [← Y.twist_taut I, e, map_one])⟩⟩
-  obtain ⟨v, hv⟩ := QPlace.exists_char_eq (Fact.out : p.Prime)
-  obtain ⟨g, a, -, h2, h3, h4⟩ := ClassicalResults.anticyclotomic_rank (p := p) (F := ⊤) (M := B.E.toSubgroup) (n := 1) B.E.isOpen le_top (by simpa using B.index)
-    (fun c hc => ⟨trivial, fun h => by
-      obtain ⟨s, rfl⟩ := R.Setting.Aux.isComplexConjugation_iff.1 hc
-      exact B.imaginary (by simpa using (Subgroup.normal_of_index_eq_two B.index).mem_comm h)⟩)
-    hv (inf_le_left.trans (B.split v hv)) (Subgroup.relIndex_eq_one.2 (B.split v hv)).ge
-  let r : Y.L.toSubgroup →ₜ* B.E.toSubgroup := ⟨((toAbsoluteGalois p).toMonoidHom.comp (Subgroup.subtype _)).codRestrict _
-    fun x => (I.fam _ (Z.reached_of_G Y.fld.reached)).le_E x x.2, ((toAbsoluteGalois p).continuous.comp continuous_subtype_val).subtype_mk _⟩
-  refine ⟨a 0, (torLift ((a 0).comp r) (kills _ (fun w hw x hx => ?_) fun x y e => ?_)).comp (Y.twist I),
-    fun e => (h2 0 0).1 (by rw [e]; rfl) rfl, h3 0 _ trivial B.imaginary, fun _ => rfl⟩
-  · rcases R.Setting.Aux.toAbsGaloisRat_eq_one_or_mem_inertia (mt (@Y.hp w) hw) hx with e | ⟨u, hu, m⟩
-    · exact (congrArg (a 0) (Subtype.ext e : r x = 1)).trans (map_one _)
-    · exact h4 0 u (fun s _ e => hu (by rw [← e, QPlace.char_smul, hv])) (r x) m
-  · exact h3 0 _ trivial (Y.set I).not_mem (r x) (r y) ((congrArg (toAbsoluteGalois p) e).trans (by rw [map_mul, map_mul, map_inv]; rfl))
-
-lemma permutes {g} (hg : g ∈ Y.L) {e : Equiv.Perm ι} (h : ∀ i, g • (Y.Q i).w ∈ (Y.Q (e i)).w.prime Y.L') : (Y.set I).Permutes g e := fun i => by
-  obtain ⟨j, x, hx, k⟩ := Y.perm g hg i
-  obtain rfl := Y.inj (e i) j (G.Fld.tr ⟨x, hx, congrArg Marked.w k⟩ (h i))
-  exact ⟨h i, fun y hy => (conj_eq (toTor _ _ _) hx (by rw [hy]; exact (congrArg Marked.τ k).symm)).symm⟩
-
-lemma symmetry : (Y.set I).IsSymmetry Y.L := by
-  have gal := G.Fld.real_galois Y.real
-  refine ⟨gal, Y.real.pPow, fun δ h => (G.Fld.nm_c_of_isFld Y.fld' _).1 (by simpa [mul_assoc] using Y.real.real _ (inv_mem h)), Y.level.stable, fun δ h => ?_,
-    fun δ h g y e z => ?_⟩
-  · choose j x hx e using Y.perm δ h
-    have m (i) : δ • (Y.Q i).w ∈ (Y.Q (j i)).w.prime Y.L' := G.Fld.sy ⟨x i, hx i, congrArg Marked.w (e i)⟩
-    refine ⟨.ofBijective j (Finite.injective_iff_bijective.1 fun a b k => Y.inj a b ?_), Y.permutes I h m⟩
-    have z := (G.Fld.nm gal (inv_mem h)).prime (G.Fld.tr (k ▸ m b) (G.Fld.sy (m a)))
-    simpa using z
-  · obtain rfl : y = cj δ (gal.conj_mem δ h) g := Subtype.ext e
-    refine toTor_eq_one.2 fun a ha => ?_
-    let f : Y.L'.toSubgroup →ₜ* Multiplicative ℤ_[p] := ⟨.mk' (fun g => .ofAdd (a g)) ha.2, ha.1⟩
-    refine kills (f.comp (cj δ (gal.conj_mem δ h))) (fun w hw x hx => ha.3 _ (mt (Y.stable.smul_mem_iff h).1 hw) _ (Place.conj_mem_I_smul.2 hx))
-      (fun x y e => ?_) g z
-    exact (conj_eq f (g := cj δ (gal.conj_mem δ h) y) (h := cj D.c Y.fld'.conj_mem (cj δ (gal.conj_mem δ h) x)) (Y.real.real δ h)
-      (by simp [e, mul_assoc])).symm.trans (ha.4 _ _ rfl)
 end Input
 end ArtinSoluble.AnticyclotomicTorus

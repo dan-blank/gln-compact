@@ -15,9 +15,6 @@ def piMap {K L : Fin r → CochainComplex (ModuleCat R) ℕ} (f : ∀ i, K i ⟶
     refine ModuleCat.hom_ext (LinearMap.ext fun y => funext fun i => ?_)
     exact congrArg (fun g => (ModuleCat.Hom.hom g) (y i)) ((f i).comm p q)
 
-theorem piMap_apply {K L : Fin r → CochainComplex (ModuleCat R) ℕ} (f : ∀ i, K i ⟶ L i) (q : ℕ)
-    (y : (ArtinGalois.Fam.PiCochainComplex K).X q) (i : Fin r) : ((piMap f).f q).hom y i = ((f i).f q).hom (y i) := rfl
-
 theorem piMap_comp {K L M : Fin r → CochainComplex (ModuleCat R) ℕ} (f : ∀ i, K i ⟶ L i) (g : ∀ i, L i ⟶ M i) :
     piMap f ≫ piMap g = piMap (fun i => f i ≫ g i) :=
   HomologicalComplex.hom_ext _ _ fun _ => ModuleCat.hom_ext (LinearMap.ext fun _ => rfl)
@@ -85,12 +82,6 @@ variable {R : Type} [CommRing R] (φ : A →+* R)
 
 def SumProductComponentEquiv (k : ℕ) : (Fin (rkS rk k) → R) ≃ₗ[R] (∀ i, Fin (rk i k) → R) :=
   (LinearEquiv.funCongrLeft R R (sumIndexEquiv rk k)).trans (LinearEquiv.piCurry R (fun i (_ : Fin (rk i k)) => R))
-
-theorem LS_apply_index (k : ℕ) (v : Fin (rkS rk k) → R) (i : Fin r) (j : Fin (rk i k)) :
-    SumProductComponentEquiv rk (R := R) k v i j = v (sumIndexEquiv rk k ⟨i, j⟩) := rfl
-
-theorem LS_symm_apply_index (k : ℕ) (w : ∀ i, Fin (rk i k) → R) (m : Fin (rkS rk k)) :
-    (SumProductComponentEquiv rk (R := R) k).symm w m = w ((sumIndexEquiv rk k).symm m).1 ((sumIndexEquiv rk k).symm m).2 := rfl
 
 theorem dS_map_mulVec_apply (k : ℕ) (v : Fin (rkS rk k) → R) (i : Fin r) (j : Fin (rk i (k + 1))) :
     ((dS rk dZ k).map φ *ᵥ v) (sumIndexEquiv rk (k + 1) ⟨i, j⟩) = ((dZ i k).map φ *ᵥ fun j' => v (sumIndexEquiv rk k ⟨i, j'⟩)) j := by

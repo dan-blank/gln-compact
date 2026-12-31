@@ -53,11 +53,6 @@ def S (x : Matrix (Fin N) (Fin N) ℂ) : ℝ := ∑ a, ∑ b, ‖x a b‖
 theorem S_nonneg (x : Matrix (Fin N) (Fin N) ℂ) : 0 ≤ S x :=
   Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _
 
-theorem le_S (x : Matrix (Fin N) (Fin N) ℂ) (i j : Fin N) : ‖x i j‖ ≤ S x :=
-  (Finset.single_le_sum (f := fun b => ‖x i b‖) (fun _ _ => norm_nonneg _) (Finset.mem_univ j)).trans
-    (Finset.single_le_sum (f := fun a => ∑ b, ‖x a b‖) (fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _)
-      (Finset.mem_univ i))
-
 theorem S_mul (x y : Matrix (Fin N) (Fin N) ℂ) : S (x * y) ≤ S x * S y := by
   unfold S
   rw [Finset.sum_mul_sum]

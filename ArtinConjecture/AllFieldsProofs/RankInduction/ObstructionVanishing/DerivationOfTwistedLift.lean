@@ -9,8 +9,6 @@ open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAl
 section TwCNL
 variable {C : Type} [CommRing C]
 
-theorem mem_squareZeroSubring_iff {N : Ideal C} {x : DualNumber C} : x ∈ sqz N ↔ x.snd ∈ N := Iff.rfl
-
 theorem ne_top_of_sq {N : Ideal C} [Nontrivial C] (hN : N * N = ⊥) : N ≠ ⊤ := fun h => by
   have h1 : (1 : C) ∈ N := by rw [h]; trivial
   have : (1 : C) * 1 ∈ N * N := Ideal.mul_mem_mul h1 h1
@@ -185,11 +183,6 @@ theorem kbar_add (hN : N * N = ⊥) (x y : TwistedSquareZeroRing N l) : kbar N l
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x
   obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective y
   rw [← map_add, kbar_mk N l hN, kbar_mk N l hN, kbar_mk N l hN, kap_add]
-
-theorem kbar_sub (hN : N * N = ⊥) (x y : TwistedSquareZeroRing N l) : kbar N l (x - y) = kbar N l x - kbar N l y := by
-  obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x
-  obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective y
-  rw [← map_sub, kbar_mk N l hN, kbar_mk N l hN, kbar_mk N l hN, kap_sub]
 
 theorem ιT_apply (c : C) : ιT N l c = Ideal.Quotient.mk (twist N l) (algebraMap C (sqz N) c) := rfl
 

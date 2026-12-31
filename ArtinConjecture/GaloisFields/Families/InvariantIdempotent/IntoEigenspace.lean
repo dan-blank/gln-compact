@@ -69,10 +69,6 @@ theorem sub_mem_BR_of_chainHomotopic {M M' : ∀ i, Matrix (Fin (r i)) (Fin (r i
 
 variable (y : bT D c →+* K)
 
-theorem mem_GER_iff {ρ : R →+* K} {i : ℕ} {x : Fin (r i) → K} : x ∈ C.GeneralizedEigenCycles σ r y ρ i ↔
-    x ∈ C.BaseChangeCycles₂ σ r ρ i ∧ ∀ t : bT D c, ∃ k : ℕ,
-      ((C.tR σ r t i).map ρ - y t • (1 : Matrix (Fin (r i)) (Fin (r i)) K)) ^ k *ᵥ x ∈ C.BaseChangedBoundaries₃ σ r ρ i := Iff.rfl
-
 variable (hP : PatternMatrixRingHom) (hpat : C.HasRankPattern σ r) (ρ : R →+* K)
 include hP hpat
 

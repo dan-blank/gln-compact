@@ -42,40 +42,6 @@ theorem nrm_add (a b : ℂ) : (nrm (a + b) : x.W → ℂ) = nrm a * nrm b := by
   simp only [Pi.mul_apply, nrm_exp, ← Complex.exp_add]
   congr 1; ring
 
-def imG (e : Ext x y) : Subgroup (y.W × x.W) where
-  carrier := {p | e.Im p.1 p.2}
-  one_mem' := fun z => rfl
-  mul_mem' := by
-    intro p q hp hq z
-    show e.b (p.2.1.1 (q.2.1.1 z)) = p.1.1.1 (q.1.1.1 (e.b z))
-    rw [hp, hq]
-  inv_mem' := by
-    intro p hp z
-    show e.b (p.2.1.1.symm z) = p.1.1.1.symm (e.b z)
-    apply p.1.1.1.injective
-    rw [AlgEquiv.apply_symm_apply, ← hp, AlgEquiv.apply_symm_apply]
-
-set_option maxHeartbeats 400000 in
-theorem nrm_im (h : LocalCorrespondence.LLC) (e : Ext x y) : ∃ σ : ℝ, ∀ w' w, e.Im w' w → ∀ s : ℂ, nrm s w = nrm ((σ : ℂ) * s) w' := by
-  obtain ⟨Φ', hΦ⟩ := (h.2.1.1 y).2.2
-  obtain ⟨u, hu, -⟩ := h.2.1.2.1 x y e Φ'
-  refine ⟨(-(deg u : ℝ)) * lq x / lq y, fun w' w hw s => ?_⟩
-  have hp : ((Φ', u) : y.W × x.W) ^ deg w' ∈ imG e := Subgroup.zpow_mem _ (show (Φ', u) ∈ imG e from hu) (deg w')
-  have hm : e.Im (w' * Φ' ^ deg w') (w * u ^ deg w') := by
-    have h2 := Subgroup.mul_mem _ (show ((w', w) : y.W × x.W) ∈ imG e from hw) hp
-    rw [Prod.pow_def, Prod.mk_mul_mk] at h2
-    exact h2
-  have hd : deg (w' * Φ' ^ deg w') = 0 := by rw [ArtinGaloisProofs.SmallParameterLocalFactorBounds.deg_mul, ArtinGaloisProofs.SmallParameterLocalFactorBounds.deg_zpow, hΦ]; ring
-  have h0 := ArtinGaloisProofs.DegreeOneTowerBaseChange.im_deg0 h e hm hd
-  rw [ArtinGaloisProofs.SmallParameterLocalFactorBounds.deg_mul, ArtinGaloisProofs.SmallParameterLocalFactorBounds.deg_zpow] at h0
-  have hc : (deg w : ℂ) = -((deg w' : ℂ) * (deg u : ℂ)) := by
-    rw [← eq_neg_iff_add_eq_zero] at h0; rw [h0]; push_cast; rfl
-  have hy : (lq y : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 (lq_pos y).ne'
-  rw [nrm_exp, nrm_exp, hc]
-  congr 1
-  push_cast
-  field_simp
-
 theorem iso_refl (V : WD x n) : V.Iso V := ⟨1, by simp, fun w => by simp⟩
 
 theorem sum_ex {ι : Type} [Fintype ι] {d : ι → ℕ} (V : ∀ i, WD x (d i)) :

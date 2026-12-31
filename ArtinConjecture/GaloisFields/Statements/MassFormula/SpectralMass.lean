@@ -10,11 +10,6 @@ open ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDen
 
 variable {k : Fld} [NumberField k] [IsCMField k] {k' L K : Fld} [NumberField K] [NumberField L] {hS : Setting k k' L K}
 
-def massOf {T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS} {Tw : Tower2 k} {n : ℕ} {gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants} {g : GlobalChoices k} {κ : ℕ} {O : ℝ}
-    (S : Sys T Tw n gc g κ O) (i : ArtinGalois.PW.Fam Tw) (τ : ArtinGalois.PW.Mem Tw i) : ℂ :=
-  if h : ∃ m : ArtinGalois.PW.Mem Tw i → ℂ, ∀ μ, IsSupportedOffS T Tw n gc μ → (g.Z _).WhittakerCoefficientAt (g.θ (S.Φ i μ)) 1 =
-      ∑ᶠ τ : ArtinGalois.PW.Mem Tw i, m τ * mon T Tw n gc i μ ((W0 T Tw n gc).ev i τ).2 then h.choose τ else 0
-
 def IsLocalFactorProduct {T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS} {Tw : Tower2 k} {n : ℕ} {gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants} {g : GlobalChoices k} {κ : ℕ} {O : ℝ}
     (S : Sys T Tw n gc g κ O) (i : ArtinGalois.PW.Fam Tw) (B : ℝ) : Prop := let W := W0 T Tw n gc
   ∃ (f : ∀ v : (places k).V, grp n ((places k).split v) → ℂ)
@@ -43,11 +38,6 @@ def SchurS : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [Numbe
     Q.Dist σ₁ σ₂ ∧ ∃ b : ℝ, 0 < b ∧ ∀ W₁ ∈ σ₁.Wh Q.D.ψ, ∀ W₂ ∈ σ₂.Wh Q.D.ψ⁻¹, W₁ 1 = 1 → W₂ 1 = 1 →
       Q.Bv (Q.SplitTestFunctionOfWhittaker W₁ W₂) σ₁ σ₂ b ∧ ∀ b' : ℂ, Q.Bv (Q.SplitTestFunctionOfWhittaker W₁ W₂) σ₁ σ₂ b' → b' = b
 
-def MassId : Prop := SysCen → SpanLoc → SchurS → ArtinGalois.PW.MemShape → ArtinGalois.SliceCentralCharacter.SpectralSideExpansion → ArtinGalois.BaseChangeIntermediate.NearPar → In → Tree → SatakeG → LocalWhittakerBounds → TensorConductorInequality → EllipticParameterPrimeRank → FamCount → AsaiContinuation →
-  ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∃ κ₀ : ℕ, ∀ κ ≥ κ₀, ∀ Tw : Tower2 k, Tw.N = 2 * n + 1 →
-    ∀ S : Sys T Tw n gc g κ O, ∃ c : ℂ, ∀ i τ (π : Form k) (B : ℝ), Match T gc Tw n i τ π → IsLocalFactorProduct S i B →
-      massOf S i τ * deriv (AsC (W0 T Tw n gc) (-1) π) 0 = c * B
-
 def BvS : Prop := SchurS → ArtinGalois.PW.MemShape → ArtinGalois.SliceCentralCharacter.SpectralSideExpansion → ArtinGalois.BaseChangeIntermediate.NearPar → In → Tree → SatakeG → LocalWhittakerBounds → TensorConductorInequality → EllipticParameterPrimeRank → FamCount → AsaiContinuation →
   ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∃ κ₀ : ℕ, ∀ κ ≥ κ₀, ∀ Tw : Tower2 k, Tw.N = 2 * n + 1 →
     ∀ S : Sys T Tw n gc g κ O, let W := W0 T Tw n gc
@@ -55,7 +45,5 @@ def BvS : Prop := SchurS → ArtinGalois.PW.MemShape → ArtinGalois.SliceCentra
         C⁻¹ * W.T i ^ (-(W.N * (W.N - 1) / 4 : ℝ)) ≤ B ∧ B ≤ C * W.T i ^ (-(W.N * (W.N - 1) / 4 : ℝ))
 
 def XSchur : Prop := SchurS
-def XId : Prop := MassId
 def XBv : Prop := SpanLoc → BvS
-def J3 : Prop := SysCen → SpanLoc → MassId → BvS → SchurS → ArtinGalois.SliceCentralCharacter.SpectralSideExpansion → ArtinGalois.PW.MemShape → ArtinGalois.BaseChangeIntermediate.NearPar → Lift → AsPos → NMassN
 end ArtinGalois.AutomorphicHeckeAnalysis.SpectralMassPieces

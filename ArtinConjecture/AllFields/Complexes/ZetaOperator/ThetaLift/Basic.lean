@@ -31,9 +31,6 @@ theorem isFace_cov : IsFace C.𝔉 𝔎 Prod.fst id (C.cov R Ψ.act) ((C.piece �
   ⟨v.fib, F, v.cov (valid_triv w), (v.piece F).cov (valid_triv w), fun _ _ => rfl,
     fun γ => ⟨γ, fun _ => rfl, fun m => ⟨⟨_, m⟩, congrArg (Prod.map · _) (F.act ⟨_, m⟩).symm, rfl⟩⟩, fun _ => h.st _, h.sub, h.sub', h.null, h.bd⟩
 
-theorem toFace_of (k : ∀ s, Ψ.sub s = 𝒮) {t} (m : φ ∈ (C.tot Ψ).sub t) :
-    C.toFace Ψ 𝔎 (Sys.of _ t φ) = (-1 : ℤ) ^ t.length • (cob (C.onFace Ψ 𝔎 · φ) t - d (C.onFace Ψ 𝔎 t φ)) := (v.isFace F w k).conn_of m
-
 theorem isHom_toFace (k : ∀ s, Ψ.sub s = 𝒮) : IsHom (-1) (C.toFace Ψ 𝔎) := (v.isFace F w k).isHom
 
 end CorrespondenceFibre₃.Valid

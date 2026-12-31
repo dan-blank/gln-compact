@@ -24,9 +24,6 @@ theorem existsUnique_isLim {N} (h : ∀ᶠ m in NatHyperfilter, HasPole N (a' m)
 theorem IsLim.mul (h : IsLim a' a) (k : IsLim b' b) : IsLim (a' * b') (a * b) := DeterminantLimit.lim_mul hK st h k
 theorem exists_isLim_inc (u' : ∀ m, 𝕀 R (S' m).LevelClassGroup) : ∃ u, IsLim (fun m => inc R _ (u' m)) (inc _ S.LevelClassGroup u) ∧ (IsUnit u ↔ ∀ᶠ m in NatHyperfilter, IsUnit (u' m)) :=
   ⟨_, DeterminantLimit.lim_inc hK st u', DeterminantLimit.isUnit_iwasawaUltralimitHom_iff hK st u'⟩
-theorem isLim_glob (hX : ∀ w ∈ X, w.IsFixed) (l : X ≤ S) (c : 𝔸 R X.H) : IsLim (fun m => glob X (S' m) c) (glob X S (measureRingMap (algebraMap R _) c)) := by
-  rw [show glob _ S (measureRingMap (algebraMap R (UltraRing R)) c) = measureRingMap (algebraMap R _) (glob _ S c) from push_mapCoeff ..]; exact DeterminantLimit.lim_glob hK st hX l c
-
 variable {x' : ℕ → MatRep K.G ι R} (hx : Small S x) (hx' : ∀ᶠ m in NatHyperfilter, Small (S' m) (x' m)) (lim : RepLim x' x)
 include hx hx' lim
 

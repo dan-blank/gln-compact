@@ -22,8 +22,6 @@ theorem T_act (C : Cx Δ K K₁ U' τ₁ τ') {J : Finset Γ'} {cf : Γ' → Mat
   rw [up_mv, up_mv, (hc a ha j).eq, mul_assoc, mul_assoc,
     show ((1 : Γ₁), j) * (a, (1 : Γ')) = (a, 1) * (1, j) by simp]
 
-theorem act_int {a : Γ₁} {f : Fn p Γ₁ Γ' κ} (h : IsInt E f) : IsInt E (act τ₁ a f) := fun x i => mv_int _ (h _) i
-
 theorem pow_eig {Y : Module.End (Ql p) (Fn p Γ₁ Γ' κ)} {f : Fn p Γ₁ Γ' κ} {a : Ql p} (h : Y f = a • f) :
     ∀ n : ℕ, (Y ^ n) f = a ^ n • f
   | 0 => by simp
@@ -39,10 +37,6 @@ def LinkedEigenforms : Set (Fn p Γ₁ Γ' κ) :=
 def IntegralEigenforms : Set (Fn p Γ₁ Γ' κ) :=
   {f | f ∈ M Δ K U' τ₁ τ' ∧ ∀ b, ∃ c : Ql p, ‖c‖ ≤ 1 ∧ T (J b) (cf b) f = c • f}
 variable {Δ K K₁ U' τ₁ τ' J cf c₀}
-
-theorem mem_Es_of_mem_Gs {f : Fn p Γ₁ Γ' κ} (h : f ∈ LinkedEigenforms Δ K U' τ₁ τ' J cf c₀) : f ∈ IntegralEigenforms Δ K U' τ₁ τ' J cf :=
-  ⟨h.1, fun b => let ⟨c, hc, e⟩ := h.2 b; ⟨c, by
-    simpa using (IsUltrametricDist.norm_add_le_max (c - c₀ b) (c₀ b : Ql p)).trans (max_le hc.le (nle _)), e⟩⟩
 
 namespace Adj
 variable {Y Z : Module.End (Ql p) (Fn p Γ₁ Γ' κ)}

@@ -116,8 +116,6 @@ theorem preservesCycles_heckeOperator (hR : RanksAttained y C) (t : bT D c) (i :
 theorem com_tY_tY (hR : RanksAttained y C) (s t : bT D c) (i : ℕ) : CommuteOnCohomology C y i (tY C y s i) (tY C y t i) :=
   fun _ hx => opT_comm_on_cohomology hR s t hx
 
-theorem mem_cycles_of_mem_genEigen {x : Fin (rankAtPoint y fun n => C.rk n i) → L} (hx : x ∈ C.GeneralizedEigenvectorsAtPoint y i) : x ∈ C.CyclesAtPoint y i := hx.1
-
 theorem ge_map (hR : RanksAttained y C) (hT : Nice C y i T) (hc : ∀ t, CommuteOnCohomology C y i T (tY C y t i))
     {x : Fin (rankAtPoint y fun n => C.rk n i) → L} (hx : x ∈ C.GeneralizedEigenvectorsAtPoint y i) : T *ᵥ x ∈ C.GeneralizedEigenvectorsAtPoint y i := by
   refine ⟨hT.1 x hx.1, fun t => ?_⟩

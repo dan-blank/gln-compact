@@ -51,20 +51,6 @@ theorem linear_mem_of_mem_map {C : Type} [CommRing C] [Algebra R C] (ℓ : C →
 
 def Kills (θ : R) (q : Ideal R) : Prop := ∃ z, ¬ θ ∣ z ∧ ∀ a ∈ q, θ ∣ a * z
 
-theorem dvd_of_forall_kills [IsNoetherianRing R] {θ z : R}
-    (h : ∀ q : Ideal R, q.IsPrime → θ ∈ q → Kills θ q → ∃ t ∉ q, θ ∣ t * z) : θ ∣ z := by
-  by_contra hz
-  have key : ∀ a w : R, a ∈ (⊥ : Submodule R (R ⧸ Ideal.span {θ})).colon {Ideal.Quotient.mk _ w} ↔
-      θ ∣ a * w := fun a w => by
-    rw [Submodule.mem_colon_singleton, Submodule.mem_bot, ← Ideal.Quotient.eq_zero_iff_dvd]; rfl
-  obtain ⟨q, hq, hle⟩ := exists_le_isAssociatedPrime_of_isNoetherianRing R
-    (Ideal.Quotient.mk (Ideal.span {θ}) z) (by rwa [Ne, Ideal.Quotient.eq_zero_iff_dvd])
-  obtain ⟨hp, w, rfl⟩ := isAssociatedPrime_iff.1 hq
-  obtain ⟨w, rfl⟩ := Ideal.Quotient.mk_surjective w
-  obtain ⟨t, ht, hd⟩ := h _ hp ((key _ _).2 (dvd_mul_right _ _))
-    ⟨w, fun hw => hp.one_notMem ((key _ _).2 (by simpa)), fun a ha => (key _ _).1 ha⟩
-  exact ht (hle ((key _ _).2 hd))
-
 theorem exists_between [IsNoetherianRing R] {θ u z : R} {q y : Ideal R} [y.IsPrime]
     (hreg : ∀ a, θ ∣ u * a → θ ∣ a) (hu : u ∈ y) (hq : ∀ a ∈ q, θ ∣ a * z)
     (hz : z ∉ sat y (Ideal.span {θ})) :

@@ -15,9 +15,6 @@ theorem deg_mul (a b : x.W) : LocalCorrespondence.LF.deg (a * b) = LocalCorrespo
 theorem deg_zpow (a : x.W) (m : ℤ) : LocalCorrespondence.LF.deg (a ^ m) = m * LocalCorrespondence.LF.deg a := by
   simp [LocalCorrespondence.LF.deg]
 
-theorem deg_inv (a : x.W) : LocalCorrespondence.LF.deg a⁻¹ = - LocalCorrespondence.LF.deg a := by
-  simp [LocalCorrespondence.LF.deg]
-
 theorem zpow_act (V : LocalCorrespondence.WD x n) (g : x.W) (v : Fin n → ℂ) (c : ℂ) (hc : c ≠ 0) (h : V.ρ g *ᵥ v = c • v) :
     ∀ m : ℤ, V.ρ (g ^ m) *ᵥ v = c ^ m • v := by
   have hinv : V.ρ g⁻¹ *ᵥ v = c⁻¹ • v := by

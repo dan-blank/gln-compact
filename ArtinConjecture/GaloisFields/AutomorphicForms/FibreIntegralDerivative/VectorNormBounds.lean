@@ -17,10 +17,6 @@ theorem one_le_sz' (x : X.H) : 1 ≤ X.sz x := by
   have h2 : 0 ≤ ∑ σ, ∑ i, ∑ j, ‖(hm (x σ))⁻¹ i j‖ := by positivity
   linarith
 
-theorem pow_mul_pow_le_pow_mul_pow {S ρ : ℝ} (hS : 1 ≤ S) (hρ : 1 ≤ ρ) {a e P E : ℕ} (ha : a ≤ P) (he : e ≤ E) :
-    S ^ a * ρ ^ e ≤ S ^ P * ρ ^ E :=
-  mul_le_mul (pow_le_pow_right₀ hS ha) (pow_le_pow_right₀ hρ he) (by positivity) (by positivity)
-
 theorem absorb' {x' : X.H} (hx' : x' ∈ X.cone) {c : ℝ} (hc : 0 < c) (E : ℕ) (t : ℝ) :
     X.detProduct₂ x' ^ t * Real.exp (-c * ∑ σ, ∑ i, x' σ i i) * (1 + ‖x'‖) ^ E ≤
       (E ! * (2 / c) ^ E * Real.exp (c / 2)) * (X.detProduct₂ x' ^ t * Real.exp (-(c / 2) * ∑ σ, ∑ i, x' σ i i)) := by

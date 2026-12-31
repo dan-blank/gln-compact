@@ -25,10 +25,6 @@ lemma nv_sub_le_add (II : Finset ℤ) (v w : ℤ → ℂ) : nv II (fun t => v t 
   rw [finsetNorm_eq_euclidean_norm, finsetNorm_eq_euclidean_norm, finsetNorm_eq_euclidean_norm]
   exact norm_sub_le (toE II v) (toE II w)
 
-lemma nv_le_nv_of_norm_le (II : Finset ℤ) (v w : ℤ → ℂ) (h : ∀ t ∈ II, ‖v t‖ ≤ ‖w t‖) : nv II v ≤ nv II w := by
-  apply Real.sqrt_le_sqrt
-  exact Finset.sum_le_sum fun t ht => pow_le_pow_left₀ (norm_nonneg _) (h t ht) 2
-
 lemma finsetNorm_mul_le (II : Finset ℤ) (q v : ℤ → ℂ) (Q : ℝ) (hQ : 0 ≤ Q) (hq : ∀ t ∈ II, ‖q t‖ ≤ Q) :
     nv II (fun t => q t * v t) ≤ Q * nv II v := by
   rw [nv, nv, ← Real.sqrt_sq hQ, ← Real.sqrt_mul (sq_nonneg _)]
@@ -44,11 +40,6 @@ lemma nv_const_mul (II : Finset ℤ) (c : ℂ) (v : ℤ → ℂ) : nv II (fun t 
   refine Finset.sum_congr rfl fun t _ => ?_
   rw [norm_mul, mul_pow]
 
-lemma norm_le_finsetNorm (II : Finset ℤ) (v : ℤ → ℂ) (t : ℤ) (ht : t ∈ II) : ‖v t‖ ≤ nv II v := by
-  rw [nv, ← Real.sqrt_sq (norm_nonneg (v t))]
-  apply Real.sqrt_le_sqrt
-  exact Finset.single_le_sum (f := fun t => ‖v t‖ ^ 2) (fun _ _ => sq_nonneg _) ht
-
 lemma Pap_le (II : Finset ℤ) (P : ℤ → ℤ → ℂ) (v : ℤ → ℂ) : nv II (Pap II P v) ≤ Real.sqrt (HS II P) * nv II v := by
   rw [nv, nv, HS, ← Real.sqrt_mul (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)]
   apply Real.sqrt_le_sqrt
@@ -61,10 +52,6 @@ lemma Pap_le (II : Finset ℤ) (P : ℤ → ℤ → ℂ) (v : ℤ → ℂ) : nv 
   have h2 := Finset.sum_mul_sq_le_sq_mul_sq II (fun t' => ‖P t t'‖) (fun t' => ‖v t'‖)
   calc ‖Pap II P v t‖ ^ 2 ≤ (∑ t' ∈ II, ‖P t t'‖ * ‖v t'‖) ^ 2 := pow_le_pow_left₀ (norm_nonneg _) h1 2
     _ ≤ _ := h2
-
-lemma Pap_sub (II : Finset ℤ) (P : ℤ → ℤ → ℂ) (v w : ℤ → ℂ) :
-    Pap II P (fun t => v t - w t) = fun t => Pap II P v t - Pap II P w t := by
-  ext t; simp only [Pap, mul_sub, Finset.sum_sub_distrib]
 
 def diagonalSandwichProduct (II : Finset ℤ) (P : ℤ → ℤ → ℂ) (q : ℤ → ℂ) : ℤ → ℤ → ℂ :=
   fun t t' => ∑ s ∈ II, P t s * q s * P s t'

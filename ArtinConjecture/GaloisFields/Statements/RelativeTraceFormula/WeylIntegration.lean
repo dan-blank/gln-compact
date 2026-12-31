@@ -25,5 +25,4 @@ def WeylSymplecticInput : Prop := WeylIntegrationSymplectic
 def EMeanOne : Prop := WeylSU → WeylIntegrationSymplectic → SatakeBoundAndDual → PlAx → CompactGroupMomentBounds → MeanOne
 def GroupMomentLemmaOfWeylIntegration : Prop := WeylSU → WeylIntegrationSymplectic → GroupMomentLemmaReduction
 def GroupMomentMeanOfWeylIntegration : Prop := WeylSU → WeylIntegrationSymplectic → GroupMomentMeanReduction
-def CoefficientsOfWeylIntegration : Prop := WeylSU → WeylIntegrationSymplectic → CoefficientsOfMomentBounds
 end ArtinGalois.BaseChangeLemmaOfInputs

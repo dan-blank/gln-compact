@@ -45,16 +45,6 @@ theorem isLine_affine (h : IsSpace Z) : IsLine CAlgHom X (Pt.comap CAlgHom ⁻¹
     exact ⟨φ, _, a, b (), by simpa [holeSum] using e⟩
   · simpa using (H r pos).inj a (fun _ => b) (by simpa [holeSum, discWithHoles_circle])
 
-theorem IsLine.shrink {t I} (h : IsLine f t Z' Z I) (ρ : ℝ) : IsLine f t (Z' ∩ {y | y t < ρ}) Z (I ∩ Iio ρ) := by
-  have a {r} (l : r < ρ) : Z' ∩ {y | y t < ρ} ∩ {y | y t ≤ r} = Z' ∩ {y | y t ≤ r} := by grind
-  have b {r} (l : r < ρ) : Z' ∩ {y | y t < ρ} ∩ {y | y t = r} = Z' ∩ {y | y t = r} := by grind
-  refine ⟨h.1, fun r m => h.pos r m.1, fun r m s l => ⟨h.lower r m.1 l, l.2.trans m.2⟩, fun y m => ?_, fun r m => a m.2 ▸ h.proper r m.1,
-    fun r m => a m.2 ▸ h.disc r m.1, fun r m => b m.2 ▸ h.surj r m.1, fun r m => b m.2 ▸ h.inj r m.1⟩
-  obtain ⟨r, i, l⟩ := h.lt y m.1; obtain ⟨s, u, v⟩ := exists_between (lt_min l m.2)
-  exact ⟨s, (lt_min_iff.1 v).imp_left fun v => h.lower r i ⟨(y.nonneg _).trans_lt u, v⟩, u⟩
-
-theorem isLine_disc (h : IsSpace Z) (ρ : ℝ) : IsLine CAlgHom X {y | y.comap CAlgHom ∈ Z ∧ y X < ρ} Z (Ioo 0 ρ) := (isLine_affine h).shrink ρ
-
 namespace Top
 theorem line_dense {Ω Ω' : Geo p} (i : Ω →+* Ω') (hi : ∀ a, ‖i a‖ = ‖a‖) (w : Ω') :
     ∃ F : Filter Ω, F.NeBot ∧ ∀ P : Polynomial Ω, Tendsto (‖P.eval ·‖) F (𝓝 ‖P.eval₂ i w‖) := by

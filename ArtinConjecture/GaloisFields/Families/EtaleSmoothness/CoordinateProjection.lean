@@ -46,12 +46,6 @@ theorem toAdd_extHom' (z : Multiplicative ({i // i ∉ Jd} → ℤ_[p])) (i : Fi
   show (if h : i ∈ Jd then 0 else Multiplicative.toAdd z ⟨i, h⟩) = _
   rw [dif_pos h]
 
-theorem qHom_extHom (z : Multiplicative ({i // i ∉ Jd} → ℤ_[p])) : qHom Jd (extHom Jd z) = z := by
-  show Multiplicative.ofAdd (fun i : {i // i ∉ Jd} => Multiplicative.toAdd (extHom Jd z) i.1) = z
-  have : (fun i : {i // i ∉ Jd} => Multiplicative.toAdd (extHom Jd z) i.1) = Multiplicative.toAdd z :=
-    funext fun i => toAdd_extHom Jd z i.1 i.2
-  rw [this]; rfl
-
 open Classical in
 theorem extHom_qHom_basis (i : Fin m) :
     extHom Jd (qHom Jd (Multiplicative.ofAdd (Pi.single i 1) : PadicIntPower p m)) =

@@ -70,30 +70,6 @@ instance iwasawa [FFinite p A] (Γ : Type) [CommGroup Γ] [TopologicalSpace Γ] 
   RelPerf.fFinite_of_complete (Iwasawa.aug A Γ).toRingHom (fun a => ⟨_, (Iwasawa.aug A Γ).commutes a⟩) (Iwasawa.pIdeal p A Γ)
     (Submodule.FG.sup (Ideal.FG.map (Submodule.fg_span_singleton _) _) (Iwasawa.augIdeal_fg _)) (le_sup_of_le_right Iwasawa.ker_aug.le)
 
-theorem finite_kaehler [FFinite p A] (h : IsNilpotent (p : A)) : Module.Finite A (Ω[A⁄ℤ]) := by
-  obtain ⟨n, s, hs⟩ := RelPerf.exists_gens p A
-  let N := Submodule.span A (.range fun i => KaehlerDifferential.D ℤ A (s i))
-  have one : ⊤ ≤ N ⊔ Ideal.span {(p : A)} • ⊤ := by
-    refine (KaehlerDifferential.span_range_derivation ℤ A).ge.trans (Submodule.span_le.2 ?_)
-    rintro _ ⟨a, rfl⟩
-    obtain ⟨c, d, rfl⟩ := hs a
-    have (w : Ω[A⁄ℤ]) : (p : A) • w ∈ N ⊔ Ideal.span {(p : A)} • ⊤ :=
-      Submodule.mem_sup_right (Submodule.smul_mem_smul (Ideal.subset_span rfl) trivial)
-    simp only [map_add, map_sum, Derivation.leibniz, Derivation.leibniz_pow, Derivation.map_natCast, smul_zero, add_zero,
-      ← Nat.cast_smul_eq_nsmul A]
-    exact add_mem (sum_mem fun i _ => add_mem (Submodule.mem_sup_left (N.smul_mem _ (Submodule.subset_span ⟨i, rfl⟩)))
-      (Submodule.smul_mem _ _ (this _))) (this _)
-  have (k : ℕ) : ⊤ ≤ N ⊔ Ideal.span {(p : A)} ^ k • ⊤ := by
-    induction k with
-    | zero => simp
-    | succ k ih =>
-      refine ih.trans (sup_le le_sup_left ((Submodule.smul_mono le_rfl one).trans ?_))
-      rw [Submodule.smul_sup, pow_succ, mul_smul]
-      exact sup_le_sup_right Submodule.smul_le_right _
-  obtain ⟨k, hk⟩ := h
-  have e : N = ⊤ := by simpa [Ideal.span_singleton_pow, hk] using this k
-  exact ⟨e ▸ Submodule.fg_span (Set.finite_range _)⟩
-
 variable [IsNoetherianRing A]
 
 theorem of_complete (I : Ideal A) [IsAdicComplete I A] (h : FFinite p (A ⧸ I)) : FFinite p A :=

@@ -12,10 +12,6 @@ open DworkFamily.St (Ql)
 def elementarySymmetricSum₂ {κ S : Type} [Fintype κ] [CommRing S] (f : κ → S) (k : ℕ) : S :=
   ∑ t ∈ Finset.univ.powersetCard k, ∏ j ∈ t, f j
 
-theorem map_elementarySymmetric {κ S T : Type} [Fintype κ] [CommRing S] [CommRing T] (φ : S →+* T) (f : κ → S) (k : ℕ) :
-    φ (elementarySymmetricSum₂ f k) = elementarySymmetricSum₂ (fun j => φ (f j)) k := by
-  simp [elementarySymmetricSum₂]
-
 theorem neg_pow_card_eq_sum_elementarySymmetric {κ S : Type} [Fintype κ] [CommRing S] (f : κ → S) (j : κ) :
     (-f j) ^ Fintype.card κ =
       -∑ k ∈ Finset.range (Fintype.card κ), elementarySymmetricSum₂ f (k + 1) * (-f j) ^ (Fintype.card κ - (k + 1)) := by

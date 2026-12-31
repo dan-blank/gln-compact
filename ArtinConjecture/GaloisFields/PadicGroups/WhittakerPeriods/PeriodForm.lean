@@ -35,7 +35,3 @@ theorem main (hE : EllipticLevelIsSupercuspidal) (hS : SupercuspidalWhittakerMir
     exact h (isUnit_iff_ne_zero.2 hne)
 
 end ArtinGaloisProofs.a5e_perform
-
-theorem ArtinGalois.EllipticWhittakerLocal.d6PerForm_holds : ArtinGalois.EllipticWhittakerLocal.D6PerForm := by
-  unfold ArtinGalois.EllipticWhittakerLocal.D6PerForm
-  exact fun hE hS _ _ => ArtinGaloisProofs.a5e_perform.main hE hS

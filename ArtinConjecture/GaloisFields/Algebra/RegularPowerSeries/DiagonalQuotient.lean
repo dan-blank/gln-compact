@@ -14,8 +14,6 @@ def diagSection : MvPowerSeries (Fin m) O →+* B0 O m f := (rename (R := O) (e0
 
 lemma diagRingHom_apply (x : B0 O m f) : diagRingHom O m f x = diag O m f x := rfl
 lemma diagRingHom_diagSection (c : MvPowerSeries (Fin m) O) : diagRingHom O m f (diagSection O m f c) = c := diag_rename_e0 O m f c
-lemma ker_diagRingHom : RingHom.ker (diagRingHom O m f) = RingHom.ker (diag O m f) := rfl
-
 lemma diag_surj : Function.Surjective (diagRingHom O m f) := fun z => ⟨_, diagRingHom_diagSection O m f z⟩
 
 variable (q : Ideal (B0 O m f)) [q.IsPrime]

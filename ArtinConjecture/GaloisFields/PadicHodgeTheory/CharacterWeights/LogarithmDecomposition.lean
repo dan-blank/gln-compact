@@ -1,5 +1,5 @@
 import ArtinConjecture.GaloisFields.PadicHodgeTheory.CharacterWeights.LubinTateCharacter
-import ArtinConjecture.GaloisFields.PadicHodgeTheory.WeightSpace.PadicLogarithm
+import ArtinConjecture.GaloisFields.PadicHodgeTheory.DualNumberPoints.Tangent
 set_option autoImplicit false
 open PadicHodge ArtinSoluble.P Filter Topology
 open scoped Classical

@@ -33,9 +33,6 @@ theorem prG_iI_eq_one_of_ne (s : UnitaryLift.LocalOddUnitary n (UnitaryLift.orb 
   rw [UnitaryBaseChange.InertHeckeOperators.coe_iG_eq_iH_inG]
   exact UnitaryBaseChange.InertHeckeOperators.prW_iH_eq_one Z _ _ (ne_orb hc hu)
 
-theorem iI_mem_Gv (s : UnitaryLift.LocalOddUnitary n (UnitaryLift.orb w)) : iI Z hc s ∈ LocalUnitarySubgroup₂ B (UnitaryLift.cA k) w :=
-  mem_Gv'.2 fun u hu _ => prG_iI_eq_one_of_ne Z hc s u hu
-
 theorem inertProjection_inertInclusion (s : UnitaryLift.LocalOddUnitary n (UnitaryLift.orb w)) : pI Z hc (iI Z hc s) = s := by
   apply UnitaryBaseChange.InertHeckeOperators.inG_injective
   show UnitaryBaseChange.Fr.prI Z _ (UnitaryBaseChange.finAdelicUnitaryEquiv.symm (UnitaryBaseChange.finAdelicUnitaryEquiv (UnitaryBaseChange.InertHeckeOperators.iG Z (UnitaryBaseChange.AdelicMatching.orb_inert hc) s))).1 = _

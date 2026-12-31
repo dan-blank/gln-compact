@@ -64,24 +64,6 @@ theorem Many.avoid {P : (Γ → ℤ_[p]) → Prop} (h : Many D P) {ρ : Fin p ×
   have l := Nat.pow_lt_pow_succ (n := 5) hp.out.one_lt
   simp at this; exact l.not_ge (this.trans_eq (by ring))
 
-variable (p) in
-theorem exists_test {C : Type} [Field C] {r : Γ → Cˣ} (hr : IsChar D r) (ne : ∃ g ∈ D, r g ≠ 1) : ∃ ρ : Γ → ZMod p, Hom D ρ ∧
-    ∀ m : ℕ, (∀ g ∈ D, r (g ^ p ^ m) = 1) → (∃ g ∈ D, ρ g ≠ 0) ∧ ∀ g ∈ D, r g = 1 → ρ g = 0 := by
-  by_cases ex : ∃ m : ℕ, ∀ g ∈ D, r (g ^ p ^ m) = 1
-  swap
-  · exact ⟨_, hom_zero, fun m h => (ex ⟨m, h⟩).elim⟩
-  have pw (g) (m : g ∈ D) (n : ℕ) : r (g ^ n) = r g ^ n := (MonoidHom.mk' (fun g : D => r g) fun a b => hr _ a.2 _ b.2).map_pow ⟨g, m⟩ n
-  obtain ⟨m, n, h⟩ := Nat.exists_not_and_succ_of_not_zero_of_exists (by simpa) ex
-  obtain ⟨x, hx, n⟩ := not_forall₂.1 n
-  replace h (g) (k : g ∈ D) : (r g ^ p ^ m) ^ p = 1 := by rw [← pow_mul, ← pw g k]; exact h g k
-  rw [pw x hx] at n
-  have o := orderOf_eq_prime (h x hx) n
-  choose! ρ _ e using fun g k => (IsPrimitiveRoot.iff_orderOf.2 o).eq_pow_of_mem_rootsOfUnity (ξ := r g ^ p ^ m) (h g k)
-  have eq (a b : ℕ) : (a : ZMod p) = b ↔ (r x ^ p ^ m) ^ a = (r x ^ p ^ m) ^ b := by rw [pow_eq_pow_iff_modEq, o, ZMod.natCast_eq_natCast_iff]
-  have z (g) (k : g ∈ D) : (ρ g : ZMod p) = 0 ↔ r g ^ p ^ m = 1 := by simpa [e g k] using eq (ρ g) 0
-  exact ⟨fun g => ρ g, fun a u b v => by beta_reduce; rw [← Nat.cast_add, eq, pow_add, e _ u, e _ v, e _ (mul_mem u v), hr a u b v, mul_pow],
-    fun _ _ => ⟨⟨x, hx, mt (z x hx).1 n⟩, fun g k e => by rw [z g k, e, one_pow]⟩⟩
-
 def cj (γ : Γ) (y : Γ → ℤ_[p]) (g : Γ) (i : ZMod p) : ℤ_[p] := y (γ ^ i.val * g * (γ ^ i.val)⁻¹)
 
 theorem circulant {y v : ZMod p → ZMod p} (ne : ∑ i, y i ≠ 0) (h : ∀ j, ∑ i, y (i + j) * v i = 0) : v = 0 := by

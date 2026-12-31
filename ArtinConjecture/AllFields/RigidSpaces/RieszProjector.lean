@@ -19,20 +19,6 @@ theorem Model.π_natural (m : Model J z) (m' : Model J z') {f : Z ⟶ Z'} (h : H
   have : Htpy _ _ := ⟨(m.natural m' h).some.symm.compRight m'.π⟩
   simpa [m'.ι_π] using this
 
-theorem Model.weakKer (m' : Model J z') (m : Model J z) (m'' : Model J z'') {f : Z' ⟶ Z} {g : Z ⟶ Z''} (h : WeakKer f g)
-    (cf : Htpy (z' ≫ f) (f ≫ z)) (cg : Htpy (z ≫ g) (g ≫ z'')) : WeakKer (m'.ι ≫ f ≫ m.π) (m.ι ≫ g ≫ m''.π) := by
-  intro W k e
-  have a := m.ι_natural m'' cg
-  have b := m'.π_natural m cf
-  rw [Mod.htpy_iff] at a b e
-  obtain ⟨l, hl⟩ := h W (k ≫ m.ι) (by
-    rw [Mod.htpy_iff, Category.assoc, Functor.map_comp, a]
-    simpa using e =≫ (ho R).map m''.ι)
-  refine ⟨l ≫ m'.π, ?_⟩
-  rw [Mod.htpy_iff] at hl ⊢
-  rw [Category.assoc, Functor.map_comp, ← b, Functor.map_comp, ← Functor.map_comp_assoc, ← hl, ← Functor.map_comp, Category.assoc, m.ι_π,
-    Category.comp_id]
-
 def Model.Serves (m : Model J z) (w : Z ⟶ Z) : Prop :=
   Htpy (w ≫ m.π ≫ m.ι) (m.π ≫ m.ι ≫ w) ∧ homotopyEquivalences _ _ (m.ι ≫ w ≫ m.π) ∧
     Nil (Ideal.Quotient.mk J) (End.of (w - w ≫ m.π ≫ m.ι))

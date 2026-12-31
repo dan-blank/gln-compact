@@ -25,32 +25,6 @@ structure Link' where
   algebraMapIntegersEquivEq : ∀ o, algebraMap _ (Qp p) (eO o) = q o
   comm : ∀ o, t (oT o) = κ (oW o)
 
-theorem consts' (k : Link' κ q oW oT t Y) (hX' : Consts X' κ' ν) (E : Emb ν q oW 𝒞) {b a} (h : X'.IsConst 𝒞 b a) :
-    a ∈ Subring.closure (Set.range 𝒞.bd.j ∪ Set.range fun a : Y.O => algebraMap (Qp p) 𝒞.C (algebraMap _ _ a)) := by
-  obtain ⟨w, -, e⟩ := hX'.iff.1 h
-  obtain ⟨o, -, g⟩ := E.gen
-  exact Subring.closure_mono (Set.union_subset_union_right _ (Set.singleton_subset_iff.2 (Set.mem_range.2 ⟨k.eO o, by rw [k.algebraMapIntegersEquivEq, E.ofO]⟩)))
-    (g.le ⟨w, 𝒞.emb.injective ((E.emb w).trans e)⟩)
-
-theorem isLin_comp' (hX : Consts X κ ν) (hX' : Consts X' κ' ν) (lj : IsLocalHom j) (hj : ∀ w, j (κ' w) = κ w) {J : Type} [NormedAddCommGroup J] [NormedSpace 𝒞.C J]
-    {y : A → J} (h : X.IsLin 𝒞 y) : X'.IsLin 𝒞 fun a => y (j a) := by
-  have := X.isLocalRing; have := X'.isLocalRing
-  refine ⟨h.finite, fun a b => by rw [j.map_add, h.add], fun a b x hx => ?_,
-    fun r hr => (h.cont r hr).imp fun n hn a ha => hn _ (CompletedScalarExtension.map_mem_pow j lj ha)⟩
-  obtain ⟨w, rfl, e⟩ := hX'.iff.1 hx
-  rw [j.map_mul]; exact h.smul _ _ x (hX.iff.2 ⟨w, (hj w).symm, e⟩)
-
-theorem null' (k : Link' κ q oW oT t Y) (X : Z.Family Bz K A) (X' : Z.Family Bz K' A') (lj : IsLocalHom j) {e : ℕ → A'} {f : ℕ → T} (hj : ∀ i, j (e i) = t (f i))
-    (h : ∀ n : ℕ, ∀ᶠ i in atTop, e i ∈ @maximalIdeal _ _ X'.isLocalRing ^ n) (n : ℕ) : ∀ᶠ i in atTop, k.e (f i) ∈ maximalIdeal Y.𝕋 ^ n := by
-  have := X.isLocalRing; have := X'.isLocalRing
-  obtain ⟨m, hm⟩ := CA.chevalley (fun m : ℕ => (IsLocalRing.maximalIdeal Y.𝕋W ^ m).comap (algebraMap Y.𝕋 _))
-    (Antitone.directed_ge fun _ _ h => Ideal.comap_mono (Ideal.pow_le_pow_right h)) (by
-      rw [← Ideal.comap_iInf, Ideal.iInf_pow_eq_bot_of_isLocalRing _ Ideal.IsPrime.ne_top']
-      exact Ideal.comap_bot_of_injective _ (FaithfulSMul.algebraMap_injective _ _)) n
-  refine (h m).mono fun i hi => hm ?_
-  rw [Ideal.mem_comap, ← k.toW, ← hj]
-  exact CompletedScalarExtension.map_mem_pow k.eW.toRingHom (.of_surjective _ k.eW.surjective) (CompletedScalarExtension.map_mem_pow j lj hi)
-
 variable [IsLocalRing T] [IsLocalRing A] (k : Link' κ q oW oT t Y) (hX : Consts X κ ν) (E : Emb ν q oW 𝒞) (sc : CA.IsScalars oT oW t κ)
 include hX E sc
 
@@ -122,33 +96,13 @@ variable (hF : FamilyTheorems) (hM : AuxiliaryFamilyStatements) (𝒞 : Z.Coeffs
   (hX : X.IsClassicalPointFamily G.fam) (hX' : X'.IsClassicalPointFamily G'.fam) {f : G'.fam.TT →+* G.fam.TT} {j : G'.fam.HeckeRingScalarExtension →+* G.fam.HeckeRingScalarExtension} (hj : IsLinearExtensionOverW G G' f j)
 include hF hM
 
-include k hX' in
-theorem consts {b a} (h : X'.IsConst 𝒞 b a) :
-    a ∈ Subring.closure (Set.range 𝒞.bd.j ∪ Set.range fun a : Y.O => algebraMap (Qp B.p) 𝒞.C (algebraMap _ _ a)) := 
-  (CompletedScalarExtension.exists_emb hM hX' 𝒞).elim fun E => CompletedScalarExtension.consts' (CompletedScalarExtension.link k) (CompletedScalarExtension.consts hX') E h
-
 include hX
-
-include hX' hj in
-theorem isLin_comp {J : Type} [NormedAddCommGroup J] [NormedSpace 𝒞.C J] {y : G.fam.HeckeRingScalarExtension → J} (h : X.IsLin 𝒞 y) :
-    X'.IsLin 𝒞 fun a => y (j a) := CompletedScalarExtension.isLin_comp' (CompletedScalarExtension.consts hX) (CompletedScalarExtension.consts hX') (CompletedScalarExtension.isLocalHom hX X' hj) hj.const h
-
-include hX' hj in
-theorem null {e : ℕ → G'.fam.TT} (h : ∀ n : ℕ, ∀ᶠ i in atTop, G'.fam.toW (e i) ∈ @IsLocalRing.maximalIdeal _ _ X'.isLocalRing ^ n) (n : ℕ) :
-    ∀ᶠ i in atTop, k.e (f (e i)) ∈ IsLocalRing.maximalIdeal Y.𝕋 ^ n := CompletedScalarExtension.null' (CompletedScalarExtension.link k) X X' (CompletedScalarExtension.isLocalHom hX X' hj) (fun i => hj.toW (e i)) h n
 
 theorem lin (y : Y.𝕋 →ₗ[Y.O] Qp B.p) (h : Z.ZetaCocycleBoundary.Cont y) :
     ∃ y' : G.fam.HeckeRingScalarExtension → 𝒞.C, (∀ a, y' (G.fam.toW a) = algebraMap _ _ (y (k.e a))) ∧ X.IsLin 𝒞 y' := by
   obtain ⟨E⟩ := CompletedScalarExtension.exists_emb hM hX 𝒞
   have := X.isLocalRing; have := k.e.symm.isLocalRing
   exact CompletedScalarExtension.lin' (CompletedScalarExtension.link k) (CompletedScalarExtension.consts hX) E (CompletedScalarExtension.isScalars hF hM k) y h
-
-theorem hom (R : Type) [NormedCommRing R] [NormedAlgebra 𝒞.C R] [Module.Finite 𝒞.C R] (x : Y.𝕋 →+* R) (h : Z.ZetaCocycleBoundary.Cont x)
-    (hO : ∀ a : Y.O, x (algebraMap _ _ a) = algebraMap 𝒞.C R (algebraMap (Qp B.p) _ (algebraMap _ _ a))) :
-    ∃ y : G.fam.HeckeRingScalarExtension →+* R, (∀ a, y (G.fam.toW a) = x (k.e a)) ∧ X.IsLin 𝒞 y := by
-  obtain ⟨E⟩ := CompletedScalarExtension.exists_emb hM hX 𝒞
-  have := X.isLocalRing; have := k.e.symm.isLocalRing
-  exact CompletedScalarExtension.hom' (CompletedScalarExtension.link k) (CompletedScalarExtension.consts hX) E (CompletedScalarExtension.isScalars hF hM k) R x h hO
 
 include k in
 theorem big (hw : IsWeightDiamondCoordinates G Y.toRings k.e) : Nonempty (ArtinSoluble.D.Big Y 𝒞.bd) := by

@@ -41,8 +41,6 @@ theorem rig1 (hT : HeckeCharTrivialOfAlmostAll) {χ : RamanujanSelberg.G K 1 →
   | add x y _ _ hx hy => intro z g; simp only [Pi.add_apply]; rw [hx z g, hy z g]; ring
   | smul a x _ hx => intro z g; simp only [Pi.smul_apply, smul_eq_mul]; rw [hx z g]; ring
 
-theorem exists_centralCharacter_gl_one {χ : RamanujanSelberg.G K 1 → ℂ} (hχ : RamanujanSelberg.IsCuspForm χ) : ∃ c, IsUnitaryHeckeCharacter₆ c ∧ Cen χ c := cen_exists hχ
-
 theorem complexParameter_eq_singleton {w : InfinitePlace K} {hw : w.IsComplex} {φ : RamanujanSelberg.G K 1 → ℂ} {Q : Multiset (ℤ × ℂ)}
     (h : HasComplexLocalParameter w hw φ Q) : ∃ q, Q = {q} := by
   obtain ⟨a, -, rfl, -⟩ := h

@@ -87,8 +87,6 @@ theorem borelWeight_mul {a b : GA K N} (ha : Up g a) (hb : Up g b) : wtB X δ g 
   rw [← map_mul] at this
   rw [borelWeight_eq_of_isTriangular X hs, borelWeight_eq_of_isTriangular X ht, borelWeight_eq_of_isTriangular X this, map_mul, Units.val_mul]
 
-theorem up_one : Up g (1 : GA K N) := fun j => by rw [map_one]; exact Matrix.blockTriangular_one
-
 theorem borelWeight_one : wtB X δ g (1 : GA K N) = 1 := by
   have : X.IsTri (part (pQ g) (1 : GA K N)) 1 := by rw [map_one]; exact Par.noBlk_tri.1 (Par.tri_one)
   rw [borelWeight_eq_of_isTriangular X this, map_one, Units.val_one]

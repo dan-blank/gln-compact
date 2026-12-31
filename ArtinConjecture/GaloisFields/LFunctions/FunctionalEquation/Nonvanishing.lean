@@ -29,18 +29,6 @@ theorem complex_multiset_map_sum {ι : Type} (s : Finset ι) (T : ι → Multise
 
 def E0 (ε : EpsilonFactorFunction) (V : WD x n) (ψ : AddChar x.K Circle) (s : ℂ) : ℂ := ε x ψ (V.tr * nrm s)
 
-theorem epsilon_factor_ne_zero {a : ArtinMapFamily} {ε : EpsilonFactorFunction} (hE : IsEps a ε) (D : Ms x) (V : WD x n) (s : ℂ) : E0 ε V D.ψ s ≠ 0 := by
-  have := hE.ne x D n (ArtinGaloisProofs.e_e22.tw V (ArtinGaloisProofs.e_e22.nrmHom x s) (ArtinGaloisProofs.e_e22.open_nrm x s))
-  unfold E0
-  convert this using 2
-  funext w
-  show _ = ((ArtinGaloisProofs.e_e22.nrmHom x s w : ℂ) • V.ρ w).trace
-  rw [Matrix.trace_smul, smul_eq_mul, mul_comm]
-  rfl
-
-theorem P_sum {ι : Type} [Fintype ι] (T : ι → Multiset ℂ) (d : ℂ) : P (∑ i, T i) d = ∏ i, P (T i) d :=
-  map_prod_sum _ T _
-
 theorem prod_eq_of_trace_eq {a : ArtinMapFamily} {ε : EpsilonFactorFunction} (hE : IsEps a ε) (D : Ms x) {Φ : x.W} (hΦ : deg Φ = -1) {k l : ℕ}
     {d : Fin k → ℕ} {d' : Fin l → ℕ} (V : WD x n) (U : ∀ i, WD x (d i)) (W : ∀ i, WD x (d' i))
     (e : V.tr + ∑ i, (W i).tr = ∑ i, (U i).tr) (s : ℂ) :
@@ -112,12 +100,6 @@ theorem sum_loc {a : ArtinMapFamily} {ε : EpsilonFactorFunction} (hE : IsEps a 
 
 def G (ε : EpsilonFactorFunction) (V : WD x n) (Φ : x.W) (ψ : AddChar x.K Circle) (s : ℂ) : ℂ := V.eps ε Φ ψ s * V.WeilDeligneLFactorInv Φ s
 
-theorem G_ne {a : ArtinMapFamily} {ε : EpsilonFactorFunction} (hE : IsEps a ε) (D : Ms x) (V : WD x n) (Φ : x.W) (s : ℂ) (h : V.WeilDeligneLFactorInv Φ s ≠ 0) :
-    G ε V Φ D.ψ s ≠ 0 := by
-  refine mul_ne_zero ?_ h
-  rw [eps_eq]
-  exact mul_ne_zero (epsilon_factor_ne_zero hE D V s) (div_ne_zero (prod_ne (zero_notMem₂ (z0 V) Φ) (q_pow x _)) (prod_ne (zero_notMem₂ V Φ) (q_pow x _)))
-
 theorem gamma_equation_virtual_sum {a : ArtinMapFamily} {ε : EpsilonFactorFunction} (hE : IsEps a ε) (D : Ms x) {Φ : x.W} (hΦ : deg Φ = -1) {k l : ℕ}
     {d : Fin k → ℕ} {d' : Fin l → ℕ} {V V' : WD x n} {U U' : ∀ i, WD x (d i)} {W W' : ∀ i, WD x (d' i)}
     (hV : V.IsDual V') (hU : ∀ i, (U i).IsDual (U' i)) (hW : ∀ i, (W i).IsDual (W' i))
@@ -161,10 +143,6 @@ theorem nz_diff {f : ℂ → ℂ} (hf : Differentiable ℂ f) (u : ℂ) (h : f u
 theorem nz_all {ι : Type} (t : Finset ι) {f : ι → ℂ → ℂ} (h : ∀ i ∈ t, NonvanishingCodiscrete (f i)) : NonvanishingCodiscrete fun s => ∏ i ∈ t, f i s := by
   filter_upwards [(Finset.eventually_all t).2 h] with s hs
   exact Finset.prod_ne_zero_iff.2 hs
-
-theorem differentiable_multiset_prod_one_sub {T : Multiset ℂ} {g : ℂ → ℂ} (hg : Differentiable ℂ g) :
-    Differentiable ℂ fun s => (T.map fun l => 1 - g s * l).prod :=
-  ArtinGaloisProofs.e_e22.diff_prod (fun l s => 1 - g s * l) (fun l => (hg.mul_const l).const_sub 1) T
 
 theorem nonvanishingCodiscrete_euler_factor (x : LF) (T : Multiset ℂ) {a b : ℂ} (ha : a = 1 ∨ a = -1) :
     NonvanishingCodiscrete fun s => (T.map fun l => 1 - (x.q : ℂ) ^ (a * s + b) * l).prod := by

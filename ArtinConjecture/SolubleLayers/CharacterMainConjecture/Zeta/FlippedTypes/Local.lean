@@ -77,49 +77,4 @@ theorem dual (inj : Function.Injective (Rec.emb L.K ∘ s)) (h : Set.range (Rec.
   refine ⟨k, h ∘ e.symm, ⟨ex.wts, fun i => by simpa using ex.exp (e.symm i)⟩, ?_⟩
   simpa only [pow_zero, one_mul, AlternatingMap.domDomCongr_apply, Function.comp_def, e.symm_apply_apply] using m
 
-theorem direct (hp : 7 ≤ p) (h : Function.Bijective (Sum.elim (Rec.emb L.K ∘ L.s) (Rec.emb L.K ∘ s))) :
-    ∃ C : ℂ_[p], ‖C‖ * rootDisc p L.K = 1 ∧ L.IsLinear z s id (fun χ k => ∃ a ≠ 0, smooth (χ.on L.A.art) k a ≠ 1) fun χ k =>
-      (-1) ^ (∑ i, k (Rec.emb L.K (s i))) * C * Rec.invGamma z L.U (smooth (χ.on L.A.art) k) /
-        ∏ τ, ((-k τ).toNat.factorial : ℂ_[p]) := by
-  have pos : 0 < L.m ∧ 0 < Fintype.card κ := by
-    obtain ⟨f, r, b, -, ind, -⟩ := L.ind
-    obtain ⟨-, -, -, B, -⟩ := ind.roots
-    have h1 := Module.finrank_eq_card_basis B
-    have h2 := (Fintype.card_of_bijective h).trans card_emb
-    simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_fin] at h1 h2
-    have := L.A.two_le_finrank
-    have := Nat.mul_le_mul_right L.m ind.two_le
-    have : 0 < L.m := Nat.pos_of_mul_pos_left (a := f) (by omega)
-    omega
-  obtain ⟨Θ, cΘ, iΘ, C, hC, vΘ⟩ := L.A.exists_isDualMap z L.U pos.1 pos.2 (s := L.s) (s' := s ∘ (Fintype.equivFin κ).symm) (by
-    convert h.comp (Equiv.sumCongr (.refl _) (Fintype.equivFin κ).symm).bijective using 1; funext i; cases i <;> rfl)
-  generalize (Fintype.equivFin κ).symm = q at vΘ
-  obtain ⟨y, cg, int, val⟩ := Lin.exists_y L z rfl
-  refine ⟨C, hC, Lin.of_alt L z s fun a b => ?_⟩
-  obtain ⟨n, x, e, he, sum⟩ := Lin.exists_comm L a b
-  obtain ⟨m, l, binet⟩ := exists_minors ℂ_[p] (Fin L.m) (Fin n)
-  choose α fam hα using fun t => int _ fun i => he (l t i)
-  obtain ⟨Y, hY⟩ : ∃ Y : Rec.Char p L.𝒢 → (Γ p → ℂ_[p]) [⋀^κ]→ₗ[ℂ_[p]] M p (Fin L.m), ∀ χ h, Y χ h = ∑ t, Θ χ (fun i => h (q i)) (fun j => x (l t j)) • α t χ :=
-    ⟨fun χ => (Fintype.linearCombination ℂ_[p] (α · χ) ∘ₗ LinearMap.funLeft ℂ_[p] ℂ_[p] fun t j => x (l t j)).compAlternatingMap ((Θ χ).domDomCongr q), fun _ _ => rfl⟩
-  refine ⟨L.m, Y, fun χ h h' k => by rw [hY, hY, cΘ χ _ _ fun i => k (q i)], fun h c => ?_, fun χ k reg (cr : L.Crit χ k) ok => ?_⟩
-  · choose F mem hF using iΘ _ fun i => c (q i)
-    refine ⟨∑ t, fun χ => F (fun j => x (l t j)) χ • α t χ, Finset.sum_induction _ (IsFam (CompletedUnramifiedIntegers p L.K)) (fun _ _ a b x => Subring.add_mem _ (a x) (b x))
-      (fun _ => Subring.zero_mem _) fun t _ x => Subring.mul_mem _ (mem _) (fam t x), fun χ r => by simp only [hY, Finset.sum_apply, hF _ χ r, id]⟩
-  obtain ⟨g, ex, mem⟩ := val χ k reg cr
-  have w : HasIntegerWeights ((L.A.eps / χ).on L.A.art) (1 - k) := by
-    filter_upwards [cr.1, L.A.hasIntegerWeights_eps, eventually_ne_nhds (one_ne_zero' L.K)] with x h1 h2 x0
-    rw [← mul_left_inj' ((map_ne_zero (χ.on L.A.art)).2 x0), ← UnitDeterminants.on_mul, div_mul_cancel, h1, h2]
-    simp only [algChar, ← Finset.prod_mul_distrib]
-    exact Finset.prod_congr rfl fun τ _ => by rw [← zpow_add₀ ((map_ne_zero τ).2 x0), Pi.sub_apply, sub_add_cancel]
-  choose g' ex' using fun i => L.A.exists_isExp z w (s := s i) (by
-    have := mt (cr.2 (Rec.emb L.K (s i))).1 fun ⟨j, e⟩ => Sum.inl_ne_inr (h.1 (a₁ := .inl j) (a₂ := .inr i) e)
-    rw [Pi.sub_apply, Pi.one_apply]; omega)
-  refine ⟨_, g', ⟨w, ex'⟩, ?_⟩
-  simp only [hY, vΘ χ k g (fun i => g' (q i)) ex ⟨w, fun i => ex' (q i)⟩ ok, mul_smul _ (Matrix.det _), ← Finset.smul_sum, ← hα _ χ reg, id, Function.comp_apply]
-  rw [binet (y χ) (e · χ) fun i t => g i (x t), Lin.wedge L (cg χ) fun i => sum χ _ (ex.exp i).isCocycle, smul_smul, q.sum_comp fun i => k (Rec.emb L.K (s i))]
-  have fin (u v : ℂ_[p]) (e : v = u * (∏ τ, ((k τ - 1).toNat.factorial : ℂ_[p]))⁻¹) : u • y χ g - v • L.vec z χ k 0 ∈ L.G.cob L.U (χ.on L.A.art L.U.π) := by
-    rw [e, mul_smul, ← smul_sub]; exact Submodule.smul_mem _ _ mem
-  apply fin
-  rw [eq_mul_inv_iff_mul_eq₀ (Finset.prod_ne_zero_iff.2 fun _ _ => Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)), gammaStar, Finset.prod_div_distrib, Fin.prod_const]; ring
-
 end ArtinSoluble.C.Zeta.Flip.Leg

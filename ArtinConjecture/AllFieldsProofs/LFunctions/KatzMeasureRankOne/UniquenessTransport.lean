@@ -67,10 +67,6 @@ theorem isPadicAvatar_transport_of_rank_one {ι : ℂ →+* ℂ_[p]} {a : GQ} (c
     simpa using this
   exact (congrArg (Polynomial.map ι) e).trans (b _ f')
 
-theorem norm_char_one (h : C.IsAlg B G χ k) {g : GQ} (hg : g ∈ G) : ‖χ g‖ = 1 := by
-  obtain ⟨o, ν, c, -, e⟩ := PadicHeckeCharacter.isAlg_iff.1 h
-  rw [← e g hg, P.norm_toCp_eq]; exact PadicHeckeCharacter.char_norm o c hg
-
 theorem exists_crit {a : GQ} {σ : Form} (c : π.IsConj a π') (hN : π'.N = 1) (ha : a ∉ B.E) (h : π.IsPadicAvatar B.ι χ)
     {star : Bool} (t : π'.IsTwist B.ι ψ σ) (crit : σ.Critical (B.type star)) :
     ∃ τ : Form, π.IsTwist B.ι (fun g => ψ (a * g * a⁻¹)) τ ∧ τ.Critical (B.type (!star)) := by

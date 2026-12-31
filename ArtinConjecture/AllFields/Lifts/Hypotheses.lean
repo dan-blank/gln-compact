@@ -19,7 +19,4 @@ structure Inputs (Pa : Patched E O) (Th : Theory E O) : Prop where
   tame : Tame Pa
   enters : Top.Enters Pa
 
-variable (E) in
-def Supplied : Prop := p ≠ 2 → ∃ (O : Type) (_ : CommRing O) (_ : IsCoef p O) (Pa : Patched E O) (Th : Theory E O), Inputs Pa Th
-
 end ArtinAllFields.GaloisLifts

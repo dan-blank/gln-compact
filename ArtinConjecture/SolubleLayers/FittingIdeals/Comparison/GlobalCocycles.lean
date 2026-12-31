@@ -22,10 +22,6 @@ variable (ρ Q e) in
 def globalCocycleFamily : Fam R K.toSubgroup ν :=
   Fam.lined (fun M _ _ => ρ.Z1 R (pPlaces p ∪ primes K Q) M) (fun i => inK K (Q i).τ) e
 
-variable (ρ Q e) in
-def strictSymbolFamily (Z : Set (Place p)) (z : Place p) : Fam R (Place p × Place p) ν :=
-  Fam.lined (fun M _ _ => ρ.H1 R (pPlaces p ∪ primes K Q) Z M) (fun i => (z, inK K (Q i).τ • z)) e
-
 theorem Fixed.coe_τ (h : Fixed ρ Q e ℓ) (i) : (inK K (Q i).τ : 𝔾 p) = (Q i).τ := by
   rw [inK_of_mem (h.new.deep i).isTau.1.2]
 
@@ -194,58 +190,6 @@ theorem Fixed.exists_pres_globalCocycleFamily (h : Fixed ρ Q e ℓ) (hK : K ≤
     ⟨E.v, E.v_mem, id⟩ π hπ
   rw [k, k, half_index hK, Fintype.sum_empty] at this
   push_cast at this ⊢
-  linarith
-
-theorem Fixed.exists_pres_strictSymbolFamily (h : Fixed ρ Q e ℓ) (hK : K ≤ E.E) {z : Place p} (hz : z ∈ E.ConjugatePlaces) :
-    ∃ P : Pres (strictSymbolFamily ρ Q e E.ConjugatePlaces z), P.m + Fintype.card ι ≤ P.n := by
-  have hc : TotallyComplex K.toSubgroup := E.complex.mono hK
-  have hZ : IsPrimeSet K E.ConjugatePlaces := E.isPrimeSet_conjugatePlaces hK
-  have st : ∀ g : K.toSubgroup, ∀ z ∈ E.ConjugatePlaces, g • z ∈ E.ConjugatePlaces := fun g => hZ.1 g g.2
-  have hρ : ρ.IsRep R (pPlaces p ∪ primes K Q) := h.rep.mono Set.subset_union_left
-  obtain ⟨m, n, D, u, H⟩ := hρ.exists_presents_H1 hc (level_primes K Q) hZ.1
-    (E.Pbar_subset_pPlaces.trans Set.subset_union_left) ⟨z, hz⟩
-  obtain ⟨P⟩ : Nonempty (Pres (strictSymbolFamily ρ Q e E.ConjugatePlaces z)) := Pres.nonempty_lined ⟨m, n, D, u, fun M _ _ => H M⟩ _ h.one
-  obtain ⟨r, v, hv⟩ := hZ.exists_reps
-  have k : ∀ (M : Type) [AddCommGroup M] [Module R M],
-      ln (strictSymbolFamily ρ Q e E.ConjugatePlaces z M × (ν → M)) = ln (PairsL M ρ Q e v) := fun M _ _ => by
-    have sy : ∀ b : strictSymbolFamily ρ Q e E.ConjugatePlaces z M, IsSymbol R (ρ.tensor M) (inertiaOff K (pPlaces p ∪ primes K Q)) E.ConjugatePlaces b.1 :=
-      fun b => b.2.1
-    refine logCard_congr (.ofBijective (fun x => ⟨(⟨fun g => x.1.1 (z, g • z) + (ρ.tensor M g x.2 - x.2),
-      (ρ.Z1 R _ M).add_mem ((sy x.1).cocycle st hz) (hρ.cobd x.2), fun i => by simpa [h.ρ_τ] using x.1.2.2 i⟩,
-      fun k => x.1.1 (v k, z) + x.2), fun k g hg => by
-        simp only [(sy x.1).cocycle_eq st hz (hv.mem k) g, show g • v k = v k from hg, map_add]; abel⟩) ⟨?_, ?_⟩)
-    · intro x y H
-      have key : ∀ w ∈ E.ConjugatePlaces, x.1.1 (w, z) + x.2 = y.1.1 (w, z) + y.2 := fun w hw => by
-        obtain ⟨k, g, hg, rfl⟩ := hv.surj w hw
-        have := congrArg (fun t => ρ.tensor M ⟨g, hg⟩ (t.1.2 k) - t.1.1.1 ⟨g, hg⟩) H
-        simp only [(sy _).cocycle_eq st hz (hv.mem k) ⟨g, hg⟩, map_add] at this
-        change x.1.1 ((⟨g, hg⟩ : K.toSubgroup) • v k, z) + _ = y.1.1 ((⟨g, hg⟩ : K.toSubgroup) • v k, z) + _
-        linear_combination (norm := abel) this
-      have e2 : x.2 = y.2 := by simpa [(sy _).self] using key z hz
-      simp only [e2, add_left_inj] at key
-      exact Prod.ext (Subtype.ext ((sy _).ext (sy _) st hz (fun g => by rw [(sy x.1).swap, key _ (st g z hz), ← (sy _).swap])
-        fun w hw => ⟨1, key _ (st 1 w hw)⟩)) e2
-    · rintro ⟨⟨c, a⟩, ha⟩
-      obtain ⟨b, hb, hbv⟩ := IsContCocycle.exists_symbol (Z := E.ConjugatePlaces) c.2.1 hρ.cobd (v := v)
-        (fun w => ⟨fun hw => let ⟨k, g, hg, e⟩ := hv.surj w hw; ⟨k, ⟨g, hg⟩, e⟩, fun ⟨k, g, e⟩ => e ▸ st g _ (hv.mem k)⟩)
-        (fun i j g => hv.inj i j g g.2) a ha
-      obtain ⟨o, -⟩ := hv.surj z hz
-      have e1 : ∀ g : K.toSubgroup, b (z, g • z) + (ρ.tensor M g (a o - b (v o, z)) - (a o - b (v o, z))) = c.1 g := fun g => by
-        have := hbv o o g
-        rw [hb.eq_sub hz (hv.mem o) (st g _ (hv.mem o))] at this
-        rw [hb.cocycle_eq st hz (hv.mem o), map_sub]
-        linear_combination (norm := abel) this
-      refine ⟨(⟨b, hb, fun i => by simpa [← e1, h.ρ_τ] using c.2.2 i⟩, a o - b (v o, z)),
-        Subtype.ext (Prod.ext (Subtype.ext (funext e1)) (funext fun k => ?_))⟩
-      have := hbv k o 1
-      rw [one_smul, hb.eq_sub hz (hv.mem k) (hv.mem o), IsContCocycle.one c.2.1, map_one, Module.End.one_apply] at this
-      dsimp only
-      linear_combination (norm := abel) this
-  refine P.exists_of_gain _ fun M M' _ _ _ _ _ _ _ _ π hπ => ?_
-  have := h.gain hc hv hZ.1 E.Pbar_subset_pPlaces ⟨E.v, E.v_mem, fun H => H.2 (Place.mem_prime_self _ _)⟩ π hπ
-  have s : ∑ k, pDeg K (v k) = K.toSubgroup.relIndex E.E :=
-    (Finset.sum_congr rfl fun k _ => if_pos (hv.mem k).1).trans (E.star.sum_locDeg (K := K) hK (by rwa [E.star_P]))
-  rw [← k, ← k, half_index hK, s, logCard_prod, logCard_prod, ln_fun_eq_card_mul, ln_fun_eq_card_mul, Nat.card_eq_fintype_card] at this
   linarith
 
 end ArtinSoluble.R.ModelComparison₂

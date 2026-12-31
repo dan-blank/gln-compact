@@ -23,14 +23,7 @@ def CapOne : Prop := ∀ (K : IntermediateField ℚ Qb) [NumberField K] [IsTotal
     evV X F (capV X (labelSimplexChain X L ch) X.q (dRγ X ϑ)) = evV X F (chainLabels X L (X.cap hm ch (X.straightSimplexDeRhamMap ϑ))) +
       evV X F (bdV X w) + evV X F b
 
-section
-variable {K : Type} [Field K] [NumberField K] {N : ℕ}
-
-end
-
-
 def HadamardShortLatticeVectorsSubspace : Prop := ∀ (K : IntermediateField ℚ Qb) [NumberField K] [IsTotallyComplex K] (N : ℕ) (X : Setup K N)
   (z : X.Z) (d : ℕ) (v : Fin d → Fin N → K), X.Std → z.1 ∈ X.cone → (∀ i, Setup.InLat z.2.out (v i)) →
   (∀ i, X.scaleFreeLength z (v i) < 1) → ∃ x : Fin N → K, x ≠ 0 ∧ ∀ i, x ⬝ᵥ v i = 0
-def LabelledCapFineOfHadamard : Prop := LabelledCapsHomologous → HadamardShortLatticeVectorsSubspace → ArtinGalois.FineFundamentalChainCap.LabelledCapFine
 end ArtinGalois.LabelledCapChange

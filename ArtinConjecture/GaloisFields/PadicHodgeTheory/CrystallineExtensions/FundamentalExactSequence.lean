@@ -29,10 +29,6 @@ theorem tmap_galois_mem_EBe {x : BdRScalarExtension p} (g : Γ p) (h : x ∈ EBe
   obtain ⟨y, hy, rfl⟩ := mem_EBe_iff.1 h
   exact mem_EBe_iff.2 ⟨algClosureTensorMap (σB g) y, by rw [← σ_φ, hy], (jQ_equivariant g y).symm⟩
 
-theorem tmap_galois_mem_EBp {x : BdRScalarExtension p} (g : Γ p) (h : x ∈ EBp p) : algClosureTensorMap (σD g) x ∈ EBp p := by
-  obtain ⟨y, rfl⟩ := mem_EBp_iff.1 h
-  exact mem_EBp_iff.2 ⟨_, (pQ_equivariant g y).symm⟩
-
 theorem incl_lam : IsCrisIncl (PeriodModulesAndTowers.PeriodRingRegularity.lam p) := by
   refine ⟨fun x => PeriodModulesAndTowers.PeriodRingRegularity.lam_cc x, fun k => ⟨k, fun z => ?_⟩⟩
   obtain ⟨r, d, h⟩ := PeriodModulesAndTowers.PeriodRingRegularity.lam_bdd k z

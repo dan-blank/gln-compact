@@ -74,9 +74,6 @@ theorem lead_E (h7 : 7 ≤ p) (h0 : 0 < t) (h1 : t < 1) {x y} (hx : 𝔈.D.rad x
 
 end BoundaryWeilPairing
 
-theorem norm_E_sub_le (x y : 𝔈.X) {B : ℝ} (h : ∀ r : ℤ, ‖𝔈.D.T x () (ppow p r) * 𝔈.D.T y () (ppow p (-r))‖ ≤ B) :
-    ‖𝔈.E x y - 1 - ∑' r : ℤ, 𝔈.D.T x () (ppow p r) * 𝔈.D.T y () (ppow p (-r))‖ ≤ max (p : ℝ)⁻¹ (B ^ 2) := 𝔈.norm_E_sub_tsum x y h
-
 theorem weil_mem (Γ : Matrix ι ι (Q2 p)) : weil 𝔈 Γ ∈ (𝔈.disc (ι ⊕ ι)).holIn (W2 p) := by
   have h i : (𝔈.disc (ι ⊕ ι)).IsMor 𝔈.D (W2 p) (· i) := fun _ => Disc.T_mem i
   unfold weil

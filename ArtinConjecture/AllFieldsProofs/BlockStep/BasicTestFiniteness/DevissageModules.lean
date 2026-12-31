@@ -210,9 +210,6 @@ section Iso
 variable {p n M : ℕ} [Fact p.Prime] {K R : Type} [Field K] [NumberField K] [CommRing R] {S : Set (Pl K)}
   {B : Blk n M K} (𝔫 : NeatLevel p B) [Fintype (AdditiveTorusQuotient S 𝔫)]
 
-theorem triv_inv (w : triv S 𝔫 R R) : ∀ a, part B.V a.1 ∈ 𝔫.𝕂 → ∀ g : GroupTimesTorus n M K, w.1 (g * a) = w.1 g :=
-  ((mem_ind_triv R (P := {a | (cut S B a).1 ∈ 𝔫.𝕂}) w.1).1 w.2).1
-
 variable (R) in
 theorem psi_mem (fin : S.Finite) (φ : AdditiveTorusQuotient S 𝔫 → triv S 𝔫 R R) :
     (fun g : GroupTimesTorus n M K => (φ (mkA S 𝔫 g.2)).1 g) ∈
@@ -267,9 +264,6 @@ def psiInv : 𝔫.basic R S R →ₗ[R] (AdditiveTorusQuotient S 𝔫 → triv S
 
 theorem psi_apply (fin : S.Finite) (φ : AdditiveTorusQuotient S 𝔫 → triv S 𝔫 R R) (g : GroupTimesTorus n M K) :
     (psi 𝔫 fin φ).1 g = (φ (mkA S 𝔫 g.2)).1 g := rfl
-
-theorem psiInv_apply (f : 𝔫.basic R S R) (b : AdditiveTorusQuotient S 𝔫) (g : GroupTimesTorus n M K) :
-    (psiInv 𝔫 f b).1 g = f.1 (g.1, rep S 𝔫 b) := rfl
 
 theorem psiInv_psi (fin : S.Finite) (φ : AdditiveTorusQuotient S 𝔫 → triv S 𝔫 R R) : psiInv 𝔫 (psi 𝔫 fin φ) = φ := by
   funext b

@@ -48,8 +48,6 @@ theorem pos_add {n : ℕ} {a b : Fin n → ℤ} (ha : Pos a) (hb : Pos b) : Pos 
   simp only [UnitaryTraceFormula.WeylCharacterFormula₂.pr, Pi.add_apply, add_mul, Finset.sum_add_distrib] at *
   linarith
 
-theorem pos_zero {n : ℕ} : Pos (0 : Fin n → ℤ) := fun f _ => by simp [UnitaryTraceFormula.WeylCharacterFormula₂.pr]
-
 theorem pos_sum {n : ℕ} {J : Type} (s : Finset J) (g : J → Fin n → ℤ) (h : ∀ i ∈ s, Pos (g i)) :
     Pos (fun a => ∑ i ∈ s, g i a) := by
   classical

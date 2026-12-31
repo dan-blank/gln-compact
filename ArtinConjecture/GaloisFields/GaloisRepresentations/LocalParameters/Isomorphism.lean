@@ -38,14 +38,6 @@ theorem iso_symm {n : ℕ} {U U' : WD x n} (hi : U.Iso U') : U'.Iso U := by
     simp only [Matrix.mul_assoc] at this
     simpa [← Matrix.mul_assoc, Units.inv_mul, Units.mul_inv] using this.symm
 
-theorem tr_iso {n : ℕ} {U U' : WD x n} (hi : U.Iso U') : U'.tr = U.tr := by
-  obtain ⟨X, -, hXρ⟩ := hi
-  funext w
-  unfold WD.tr
-  have : U'.ρ w = X.val * U.ρ w * (X⁻¹ : GL (Fin n) ℂ).val := by
-    rw [← hXρ w, Matrix.mul_assoc, ← Units.val_mul, mul_inv_cancel, Units.val_one, Matrix.mul_one]
-  rw [this, Matrix.trace_mul_cycle, ← Units.val_mul, inv_mul_cancel, Units.val_one, Matrix.one_mul]
-
 theorem conj_eq {n : ℕ} {A B : Matrix (Fin n) (Fin n) ℂ} (X : GL (Fin n) ℂ) (h : B * X.val = X.val * A) :
     B = X.val * A * (X⁻¹ : GL (Fin n) ℂ).val := by
   rw [← h, Matrix.mul_assoc, ← Units.val_mul, mul_inv_cancel, Units.val_one, Matrix.mul_one]
@@ -53,29 +45,6 @@ theorem conj_eq {n : ℕ} {A B : Matrix (Fin n) (Fin n) ℂ} (X : GL (Fin n) ℂ
 theorem conj_eq' {n : ℕ} {A B : Matrix (Fin n) (Fin n) ℂ} (X : GL (Fin n) ℂ) (h : B * X.val = X.val * A) :
     A * (X⁻¹ : GL (Fin n) ℂ).val = (X⁻¹ : GL (Fin n) ℂ).val * B := by
   rw [conj_eq X h, ← Matrix.mul_assoc, ← Matrix.mul_assoc, ← Units.val_mul, inv_mul_cancel, Units.val_one,
-    Matrix.one_mul]
-
-theorem isRes_iso_left {y : LocalCorrespondence.LF} {n : ℕ} {e : LocalCorrespondence.Ext x y} {V V₁ : WD x n} {U : WD y n}
-    (hi : V.Iso V₁) (h : WD.IsRes e V U) : WD.IsRes e V₁ U := by
-  obtain ⟨Y, hYN, hYρ⟩ := hi
-  obtain ⟨X, hXN, hXρ⟩ := h
-  refine ⟨X * Y⁻¹, ?_, fun w' w hw => ?_⟩
-  · rw [Units.val_mul, ← Matrix.mul_assoc, hXN, Matrix.mul_assoc, conj_eq' Y hYN, Matrix.mul_assoc]
-  · rw [Units.val_mul, ← Matrix.mul_assoc, hXρ w' w hw, Matrix.mul_assoc, conj_eq' Y (hYρ w), Matrix.mul_assoc]
-
-theorem isRes_iso_right {y : LocalCorrespondence.LF} {n : ℕ} {e : LocalCorrespondence.Ext x y} {V : WD x n} {U U₂ : WD y n}
-    (h : WD.IsRes e V U) (hi : U.Iso U₂) : WD.IsRes e V U₂ := by
-  obtain ⟨Z, hZN, hZρ⟩ := hi
-  obtain ⟨X, hXN, hXρ⟩ := h
-  refine ⟨Z * X, ?_, fun w' w hw => ?_⟩
-  · rw [Units.val_mul, ← Matrix.mul_assoc, hZN, Matrix.mul_assoc, hXN, Matrix.mul_assoc]
-  · rw [Units.val_mul, ← Matrix.mul_assoc, hZρ w', Matrix.mul_assoc, hXρ w' w hw, Matrix.mul_assoc]
-
-theorem tr_of_isRes {y : LocalCorrespondence.LF} {n : ℕ} {e : LocalCorrespondence.Ext x y} {V : WD x n} {U : WD y n}
-    (h : WD.IsRes e V U) {w' : y.W} {w : x.W} (hw : e.Im w' w) : U.tr w' = V.tr w := by
-  obtain ⟨X, -, hXρ⟩ := h
-  unfold WD.tr
-  rw [conj_eq X (hXρ w' w hw), Matrix.trace_mul_cycle, ← Units.val_mul, inv_mul_cancel, Units.val_one,
     Matrix.one_mul]
 
 theorem mult_iso {n : ℕ} {U U' : WD x n} (hi : U.Iso U') (μ : x.W →* ℂˣ) :

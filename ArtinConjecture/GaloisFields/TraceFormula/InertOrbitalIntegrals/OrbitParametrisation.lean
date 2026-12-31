@@ -32,8 +32,4 @@ def InertOrbitTwoSections : Prop := ∀ (G : Glob F k) (m r' : ℕ), 2 * (r' + 1
             (Q.uP (m + 1) (r' + 1) j q.1 * Q.nCol (m + 1) (r' + 1) j q.2 * Q.ul (m + 1) g.val)) *
           conj (Q.inertSuperdiagonalCharacter (Q.uP (m + 1) (r' + 1) j q.1)) ∂(Q.muJ (m + 1) (r' + 1) j).prod (Measure.pi fun _ => Q.Dx.dx)
 
-def InertTwoSectionsOfJointIntegrable : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k],
-  InertOrbitalJointIntegrable (F := F) (k := k) → InertOrbitTwoSections (F := F) (k := k)
-def InertStepZeroOfTwoSections : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k],
-  InertOrbitalIntegrable (F := F) (k := k) → InertOrbitalJointIntegrable (F := F) (k := k) → InertOrbitTwoSections (F := F) (k := k) → InertFactoredStepZero (F := F) (k := k)
 end ArtinGalois.EllipticWhittakerLocal

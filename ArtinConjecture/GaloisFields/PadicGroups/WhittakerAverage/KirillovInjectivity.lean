@@ -1,6 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.LocalKernels.UnipotentTranslation
 import ArtinConjecture.GaloisFields.LFunctions.TestIntegralAtOne.PointwiseIdentity
-import ArtinConjecture.GaloisFields.PadicGroups.DeepLevelTestFunctions.WhittakerAveraging
+import ArtinConjecture.GaloisFields.PadicGroups.DeepLevelTestFunctions.MirabolicStep
 import ArtinConjecture.GaloisFields.PadicGroups.KirillovModel.Injectivity
 set_option autoImplicit false
 set_option maxHeartbeats 800000

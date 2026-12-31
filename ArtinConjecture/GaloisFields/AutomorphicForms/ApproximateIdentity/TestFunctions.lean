@@ -162,41 +162,4 @@ theorem congruenceBump_nonneg (Sg : Finset (RamanujanSelberg.Pl k)) (N : ℕ) (�
 theorem aF_apply_one (Sg : Finset (RamanujanSelberg.Pl k)) (N : ℕ) (ρ : ℝ) (hρ : 0 < ρ) : bumpTimesIndicator (r := r) Sg N ρ hρ 1 = 1 := by
   rw [bumpTimesIndicator, inv_one, Ac_one, Phi_one, Set.indicator_of_mem ((CongruenceSubgroupAtPlaces Sg N).one_mem), one_mul]
 
-set_option maxSynthPendingDepth 3 in
-set_option synthInstance.maxSize 512 in
-set_option maxHeartbeats 800000 in
-set_option synthInstance.maxHeartbeats 200000 in
-theorem exists_alpha (μ : Measure (RamanujanSelberg.G k r)) [μ.IsHaarMeasure] (Sg : Finset (RamanujanSelberg.Pl k)) (N : ℕ) (hN : 0 < N)
-    (ρ : ℝ) (hρ : 0 < ρ) :
-    ∃ α : RamanujanSelberg.G k r → ℂ, IsAdelicTestFunction₂ Sg α ∧ Continuous α ∧ HasCompactSupport α ∧ ∫ h, α h ∂μ = 1 ∧
-      ∫⁻ h, ‖α h‖ₑ ∂μ ≤ 1 ∧ ∀ g, α g ≠ 0 → g ∈ Bd Sg N ρ := by
-  have ha := continuous_congruenceBump (r := r) Sg N hN ρ hρ
-  have hac := hasCompactSupport_aF (r := r) Sg N hN ρ hρ
-  have hI : 0 < ∫ h, bumpTimesIndicator Sg N ρ hρ h ∂μ :=
-    ha.integral_pos_of_hasCompactSupport_nonneg_nonzero hac (congruenceBump_nonneg Sg N ρ hρ) (x := 1)
-      (by rw [aF_apply_one]; exact one_ne_zero)
-  obtain ⟨I, hIe⟩ : ∃ I, I = ∫ h, bumpTimesIndicator Sg N ρ hρ h ∂μ := ⟨_, rfl⟩
-  rw [← hIe] at hI
-  have hac' : HasCompactSupport fun g : RamanujanSelberg.G k r => bumpTimesIndicator Sg N ρ hρ g / I :=
-    HasCompactSupport.intro (Bd_cpt (r := r) Sg N hN ρ) fun g hg => by
-      by_contra h
-      exact hg (mem_bounded_of_congruenceBump_ne_zero (hρ := hρ) fun (h0 : bumpTimesIndicator Sg N ρ hρ g = 0) => h (by rw [h0, zero_div]))
-  refine ⟨fun g => ((bumpTimesIndicator Sg N ρ hρ g / I : ℝ) : ℂ), ?_, ?_, ?_, ?_, ?_, fun g hg => mem_bounded_of_congruenceBump_ne_zero (hρ := hρ)
-    fun (h0 : bumpTimesIndicator Sg N ρ hρ g = 0) => hg (by simp [h0])⟩
-  · refine testFunction_of_isCongruenceTestFunction hN ⟨fun z => ((Phi (k := k) (r := r) ρ hρ z / I : ℝ) : ℂ),
-      Complex.ofRealCLM.contDiff.comp ((contDiff_archimedeanBump ρ hρ).div_const I), fun g => ?_⟩ ?_
-    · simp only [bumpTimesIndicator, congruenceIndicator, Set.indicator]
-      split_ifs <;> simp
-    · exact hac'.comp_left Complex.ofReal_zero
-  · exact Complex.continuous_ofReal.comp (ha.div_const I)
-  · exact hac'.comp_left Complex.ofReal_zero
-  · rw [integral_complex_ofReal, integral_div, ← hIe, div_self hI.ne', Complex.ofReal_one]
-  · have hi : Integrable (fun g => bumpTimesIndicator Sg N ρ hρ g / I) μ :=
-      (ha.div_const I).integrable_of_hasCompactSupport hac'
-    have e : ∀ g : RamanujanSelberg.G k r, ‖((bumpTimesIndicator Sg N ρ hρ g / I : ℝ) : ℂ)‖ₑ = ENNReal.ofReal (bumpTimesIndicator Sg N ρ hρ g / I) := fun g => by
-      rw [← ofReal_norm, Complex.norm_real, Real.norm_of_nonneg (div_nonneg (congruenceBump_nonneg Sg N ρ hρ g) hI.le)]
-    simp_rw [e]
-    rw [← ofReal_integral_eq_lintegral_ofReal hi (ae_of_all _ fun (g : RamanujanSelberg.G k r) => div_nonneg (congruenceBump_nonneg Sg N ρ hρ g) hI.le),
-      integral_div, ← hIe, div_self hI.ne', ENNReal.ofReal_one]
-
 end ArtinGaloisProofs.SmoothL2Approximation

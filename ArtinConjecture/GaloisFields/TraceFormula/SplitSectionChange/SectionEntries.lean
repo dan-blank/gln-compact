@@ -17,11 +17,6 @@ theorem flatSecondUpperEntry_eq_baseCoordEntry (i c : ℕ) : FlatSecondUpperEntr
 theorem flatFirstColumnEntry_eq_ite (i c : ℕ) : FlatFirstColumnEntry n r j (a0 Q (q, ζ)) i c = if c = j then xp ζ.1 i else upperRightBlockEntry (n := n) q.2.2.1.2 i c := rfl
 theorem flatSecondColumnEntry_eq_ite (i c : ℕ) : FlatSecondColumnEntry n r j (a0 Q (q, ζ)) i c = if c = j then xp ζ.2 i else upperRightBlockEntry (n := n) q.2.2.2.2 i c := rfl
 
-theorem lowerLeftBlockEntry_const_zero {m : ℕ} (i c : ℕ) : lowerLeftBlockEntry (m := m) (r := r) (fun _ => (0 : Q.x.K)) i c = 0 := by
-  unfold lowerLeftBlockEntry; split_ifs <;> rfl
-theorem deltaCoordEntry_const_zero {m : ℕ} (i c : ℕ) : deltaCoordEntry (n := n) (m := m) (r := r) (fun _ => (0 : Q.x.K)) i c = 0 := by
-  unfold deltaCoordEntry; split_ifs <;> rfl
-
 include hr in
 theorem nCol_sum (A : Matrix (Fin n) (Fin n) Q.x.K) (v : Fin r → Q.x.K) (i c : Fin n) :
     (A * upperUnipotentColumn n r j v) i c = A i c + if (c : ℕ) = j then ∑ e : Fin n, A i e * xp v e else 0 := by

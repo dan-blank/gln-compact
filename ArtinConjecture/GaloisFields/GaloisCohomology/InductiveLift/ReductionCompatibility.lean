@@ -42,9 +42,6 @@ theorem Ik_le_Kc_of_le {k : ℕ} (hk : S.m ≤ k) : FiltrationIdeal₂ S 𝔟 k 
 theorem r'_le : pa p (2 * S.ν + 1 + 2 * S.ν) S.𝔞 ≤ FiltrationIdeal₂ S 𝔟 S.m :=
   le_sup_of_le_right (pa_antitone S.𝔞 (by unfold NewtonLiftingData.m; omega))
 
-theorem powMulIdeal_le_annihilatingIdeal : pa p (2 * S.ν + 1 + 2 * S.ν) S.𝔞 ≤ AnnihilatingIdeal S 𝔟 :=
-  (r'_le S 𝔟).trans (Ik_le_Kc_of_le S 𝔟 le_rfl)
-
 theorem push_eq_push_residual_of_agree {k : ℕ} (hk : S.m ≤ k) (ρ : Rep p (S.B.R ⧸ FiltrationIdeal₂ S 𝔟 k))
     (hag : Agree (Gal S.F) (𝔟 ⊔ pa p k S.𝔞) _ (𝔟 ⊔ pa p S.m S.𝔞) ρ S.r') :
     ∀ g ∈ Gal S.F, push (Ideal.Quotient.factor (Ik_le_Kc_of_le S 𝔟 hk)) ρ g =

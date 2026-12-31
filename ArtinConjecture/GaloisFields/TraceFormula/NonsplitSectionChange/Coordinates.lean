@@ -88,8 +88,6 @@ def quadraticCoordHomeomorph : (Fin 2 → Q.y.K) ≃ₜ Q.x.K where
     · exact re_cont Q
     · exact im_cont Q
 
-theorem quadraticCoordHomeomorph_apply (v : Fin 2 → Q.y.K) : quadraticCoordHomeomorph Q v = iota Q v := rfl
-
 theorem iota_add (v w : Fin 2 → Q.y.K) : iota Q (v + w) = iota Q v + iota Q w := by
   simp only [iota, Pi.add_apply, map_add]; ring
 

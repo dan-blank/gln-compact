@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.Families.SignComparison.PointToCohomology
 import ArtinConjecture.GaloisFields.Families.EigenspaceCount.StandardCoefficients
 import ArtinConjecture.GaloisFields.Families.LevelComparison.ProductLevel
 import ArtinConjecture.GaloisFields.Families.Counting.OperatorsCount
-import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.SignGaloisHecke
 import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.OccurrenceFiniteOrderPoints
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

@@ -3,8 +3,6 @@ set_option autoImplicit false
 noncomputable section
 open ArtinGalois.Fam ArtinGalois.Fam.FixedComponentDescentParts
 
-theorem ArtinGalois.Fam.CyclicDescentUnramified.pUnr_holds : ArtinGalois.Fam.CyclicDescentUnramified.DescentUnramified := ArtinGaloisProofs.CyclicDescentUnramified.cyclic_descent_unramified
-
 theorem ArtinGalois.Fam.CyclicDescentUnramified.n_join_holds : ArtinGalois.Fam.CyclicDescentUnramified.N_join := by
   intro h2 h3
   unfold DescentBaseChangeMap ForallCyclicExtensionSetting

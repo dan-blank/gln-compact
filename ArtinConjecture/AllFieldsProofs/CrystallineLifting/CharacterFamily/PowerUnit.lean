@@ -36,11 +36,6 @@ theorem powerUnit_mul {o o' : LocalLiftingRing.OE E} (ho : (p : LocalLiftingRing
   show PadicExponentialSeries.ser (p_mem_maximalIdeal₂ A) q _ = PadicExponentialSeries.ser (p_mem_maximalIdeal₂ A) q _ * PadicExponentialSeries.ser (p_mem_maximalIdeal₂ A) q _
   rw [cc_mul h ho ho', map_add, mul_add, PadicExponentialSeries.ser_add A.complete (p_mem_maximalIdeal₂ A) hq]
 
-theorem powerUnit_one : xU h A hq σ' 1 = 1 := by
-  have e := powerUnit_mul h A hq σ' (o := 1) (o' := 1) (by simp) (by simp)
-  rw [one_mul] at e
-  exact mul_eq_left.1 e.symm
-
 theorem dvd_powerUnit_sub_one (o : LocalLiftingRing.OE E) :
     q * ((p : A.R) * (σ' * algebraMap (LocalLiftingRing.OE E) A.R (cc h o))) ∣ ((xU h A hq σ' o : A.Rˣ) : A.R) - 1 :=
   PadicExponentialSeries.ser_dvd A.complete (p_mem_maximalIdeal₂ A) hq _

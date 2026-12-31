@@ -21,13 +21,6 @@ lemma blk_iff (i j : Fin D.N) : blk D w (D.N - 1) i j ↔
   · simp only [hS, if_true, Fin.ext_iff, hl]; omega
   · simp only [hS, if_false, Fin.ext_iff, hl]; omega
 
-lemma blk_op (i j : Fin D.N) (h1 : blk D w (D.N - 1) i j) (h2 : op w i j) : False := by
-  rw [blk_iff] at h1
-  unfold op at h2
-  by_cases hS : Str D w
-  · simp only [hS, if_true] at h1 h2; exact h2.1 h1.1
-  · simp only [hS, if_false] at h1 h2; exact h1.1 h2.1
-
 lemma zd_ratio {π : w.adicCompletion D.K} (hπ : π ≠ 0) (i j : Fin D.N) :
     (zd w π i)⁻¹ * zd w π j = if blk D w (D.N - 1) i j then π else if op w i j then π⁻¹ else 1 := by
   rw [blk_iff]

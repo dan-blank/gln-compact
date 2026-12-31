@@ -37,10 +37,6 @@ theorem Right.map {M Q : Matrix (Fin n) (Fin n) R} {v} (h : Right M v Q) (f : R 
   rw [Matrix.map_mul, Matrix.map_mul, diagonal_map (map_zero f), Matrix.mul_assoc (P.map f) (diagonal fun l => (u l).1), diagonal_mul_diagonal]
   simp only [← hu, mul_comm]
 
-theorem Right.gl {M Q : Matrix (Fin n) (Fin n) R} {v} (h : Right M v Q) :
-    ∃ H H' : GL (Fin n) R, M = H.val * diagonal v * H'.val ∧ H'.val = Q :=
-  let ⟨hQ, _, hP, e⟩ := h; ⟨hP.unit, hQ.unit, e, rfl⟩
-
 theorem exists_equivariant {G I Y : Type} [Group G] [MulAction G I] (b : G → Y → Y) (hb : ∀ g h y, b (g * h) y = b g (b h y))
     (P : I → Y → Prop) (hP : ∀ g i y, P i y → P (g • i) (b g y)) (ex : ∀ i, ∃ y, P i y ∧ ∀ g, g • i = i → b g y = y) :
     ∃ f : I → Y, (∀ i, P i (f i)) ∧ ∀ g i, b g (f i) = f (g • i) := by

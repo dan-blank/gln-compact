@@ -19,7 +19,6 @@ theorem prime : Y.IsPrime := h.eq ▸ h.reg'.isPrime_sat
 theorem ge : I ≤ Y := h.eq ▸ le_sat h.reg'.1
 theorem reg : RegAt Y 𝔭 := h.reg'.congr (h.ge.trans (le_sat h.reg'.1)) h.eq.ge
 theorem mono (q : 𝔮.IsPrime) (l : I ≤ 𝔮) (l' : 𝔮 ≤ 𝔭) : Comp I Y 𝔮 := ⟨h.reg'.mono q l l', (h.reg'.sat_eq q l l').trans h.eq⟩
-theorem minimal : Y ∈ I.minimalPrimes := ⟨⟨h.prime, h.ge⟩, fun _ q l => (h.mono q.1 q.2 (l.trans h.reg.le)).reg.le⟩
 omit h in
 theorem of_minimal (m : Y ∈ I.minimalPrimes) (r : RegAt I 𝔭) (l : Y ≤ 𝔭) : Comp I Y 𝔭 :=
   have := sat_le m.1.1 m.1.2 l; ⟨r, this.antisymm (m.2 ⟨r.isPrime_sat, le_sat r.1⟩ this)⟩

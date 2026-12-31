@@ -56,12 +56,6 @@ theorem _root_.ArtinAllFields.EF.Sh.Datum.Ok.exists_sum (nb : y.Numbered) : ∃ 
   obtain ⟨y₂, e₂, n₂, o₂⟩ := ok.exists_roots nb (Fin.natAdd n)
   exact ⟨y₁, y₂, ⟨by rw [e₁, e₂]; exact Fin.append_castAdd_natAdd.symm, nb, n₁, n₂⟩, o₁, o₂⟩
 
-theorem bcx_ordBlk_iso_patchRes (ae : FactorsThroughGerm x) {B : Blk (n + n') M D.K} (le : B.V ⊆ wild p _) :
-    ∃ e : ∀ 𝒜, (∀ m, B.Inv D.X (𝒜 m)) → ((D.bcx x 𝒜 y B).obj (D.ordBlk y B) ≅ D.patchedFlagComplex x 𝒜 y), ∀ 𝒜 h,
-      (Carries (e 𝒜 h).hom (fun T : D.Ops _ S R => (D.blockPatchedOperator x 𝒜 T y B).app (D.ordBlk y B)) fun T => D.patchedOperatorEnd x 𝒜 T y) ∧
-      ∀ 𝒜' h' (l : 𝒜' ≤ 𝒜), (e 𝒜 h).hom ≫ D.ordinaryRestriction x y 𝒜 𝒜' = (patchRes _ _ x _ l).app (D.ordBlk y B) ≫ (e 𝒜' h').hom :=
-  D.exists_blockComplex_iso ok x le _ rfl
-
 section
 variable (ok₁ : y₁.Ok) (ok₂ : y₂.Ok) (δ : y.δ = Fin.append y₁.δ y₂.δ) (nb₁ : y₁.Numbered) (nb₂ : y₂.Numbered) (b : Bool)
 include l ok₁ ok₂ δ nb₁ nb₂
@@ -78,9 +72,6 @@ theorem face_ordAt' : ∃ e, D.IsFace x (p * x y.disc) b (D.ordinaryRestriction 
   have eu : x ((p : StageRingProduct R) * y.disc) = p * x y.disc := by rw [map_mul, map_natCast]
   obtain ⟨e, k⟩ := Kunneth₂.isFaceOf (R := R) (S := S) D l eu (Kunneth₂.isPerf_ord (R := R) (y := y) D _ e₁ ok₁ nb₁) (Kunneth₂.isPerf_ord (R := R) (y := y) D _ e₂ ok₂ nb₂) st
   exact ⟨e, k⟩
-
-theorem face_ord' : ∃ e, D.IsFace x (p * x y.disc) b (D.ordinaryRestriction x y (D.faces n n' S {b}) (D.faces n n' S ∅)) (D.patchedOperatorEnd x _ · y) (D.patchedOperatorEnd x ⊥ · y₁) (D.patchedOperatorEnd x ⊥ · y₂)
-    (D.ordinaryCentralChars y₁) (D.ordinaryCentralChars y₂) e := (D.face_ordAt' l ok ok₁ ok₂ δ nb₁ nb₂ b).imp fun _ => And.left
 
 variable {B : Blk (n + n') M D.K} (le : B.V ⊆ wild p _) {π : Tower M D.K R} (h : IsTower B.V π) {c : ℕ} (sl : IsSlope p B.V (p ^ c) π)
 include le h sl

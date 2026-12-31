@@ -46,9 +46,6 @@ def atV (X : Setup K N) (U' : Subgroup (FiniteAdelicGeneralLinear₂ K N)) (hU' 
       exact (Subgroup.isClosed_of_isOpen _ X.opn).inter ((Subgroup.isClosed_of_isOpen _ hU').preimage (by fun_prop))
     neat := fun g a h hg => X.neat g a h.1 hg }
 
-lemma atConjugateLevel_level (X : Setup K N) (U' : Subgroup (FiniteAdelicGeneralLinear₂ K N)) (hU' : IsOpen (U' : Set (FiniteAdelicGeneralLinear₂ K N))) (b : FiniteAdelicGeneralLinear₂ K N) :
-    (atV X U' hU' b).U = ConjugateIntersectionLevel X.U U' b := rfl
-
 lemma atConjugateLevel_std (X : Setup K N) (U' : Subgroup (FiniteAdelicGeneralLinear₂ K N)) (hU' : IsOpen (U' : Set (FiniteAdelicGeneralLinear₂ K N))) (b : FiniteAdelicGeneralLinear₂ K N)
     (hX : X.Std) : (atV X U' hU' b).Std := fun u hu w => hX u hu.1 w
 

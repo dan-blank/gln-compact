@@ -1,6 +1,10 @@
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.SpreadingOut.Chart
 import ForMathlib.Compatibility.MemLp
-import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Zeta.FlippedTypes.Main
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Zeta.FlippedTypes.Coefficients
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Zeta.FlippedTypes.ZetaForm.Zeta
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Zeta.TateFactors.RayClassPullback
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Zeta.FlippedTypes.MixedPlaces.Completions
+import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.KroneckerClass
 
 noncomputable section
 namespace ArtinSoluble.C.Crit

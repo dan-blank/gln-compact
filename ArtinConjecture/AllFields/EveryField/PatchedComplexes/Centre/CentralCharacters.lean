@@ -24,9 +24,6 @@ theorem isTri_ctr (z) : X.IsTri (ctr N X z) fun _ => z := fun _ _ _ => rfl
 theorem ind_off {H : Type} [Group H] {𝔅 : Set (GA K N × H × R)} (m : (sca N z, 1, 1) ∈ 𝔅) {V} (f : indSub 𝔅 V) : indRho 𝔅 V (sca N z) f = f :=
   Subtype.ext (funext fun a => (ind_rho (scalar_comm₂ z) m f a).trans (by simp))
 
-theorem ps_rho_ctr_eq_smul (e : part T z = z) (f) : (ps X T δ).ρ (ctr N X z) f = ((∏ i, δ i z) * eps p .univ R z ^ N.choose 2).1 • f :=
-  Subtype.ext <| funext <| ind_rho (𝔅 := psRel X T δ) (g := ()) (ctr_mul_comm z) ⟨fun _ => z, by simpa only [part_ctr_eq_ctr_part, e] using isTri_ctr z, by rw [wt_const_eq_inv_prod_mul_eps_pow, e]; rfl⟩ f
-
 theorem mem_grp_par_of_central_character (fin : B.V.Finite) (le : B.V ⊆ T) {δ' : Fin M → (Af K)ˣ →* Rˣ} (d : ∀ v ∈ B.V, ∀ i a, δ' i (part {v} a) = δ (B.idx v i) (part {v} a))
     (e : part T z = z) {π t I} {ψ χ : (Af K)ˣ →* Rˣ} (m : part B.V z ∈ grp X π t I (ψ * ∏ i, δ' i)) (k : χ z = ψ (part B.V z) * ∏ i, δ i z) :
     z ∈ grp X ((onComplexes (par X T δ B)).obj π) t I χ := by
@@ -60,10 +57,6 @@ include ok
 
 theorem chrs_part_eq_atSt {v} (w : v ∈ wild p D.K) (i k z) : D.stageCharacter₂ y.st i k (part {v} z) = atSt (y.δ k) i.1 (D.toH S (part {v} z)) :=
   .trans (by rw [part_part, Set.inter_eq_right.2 (by simpa)]) (D.stageCharacter_part_wild ok i k (part {v} z))
-
-theorem centre_ord : D.WildCentre (D.ordWild y.st) t I (∏ k, y.δ k) where
-  off i z e := one_ind (b := fun _ => id) <| ind_off (𝔅 := psRel _ _ _) ⟨1, by simp [part_scalar₂, e, Side.IsTri], by simp⟩
-  mem i v w z := ⟨∏ k, D.stageCharacter₂ y.st i k (part {v} z), by simp [D.chrs_part_eq_atSt ok w], .strict (one_ind (ps_rho_ctr_eq_smul (by rw [part_part, Set.inter_eq_right.2 (by simpa)])))⟩
 
 theorem centre_blk {B : Blk N M D.K} (le : B.V ⊆ wild p _) (o : Fin M → Fin N) (ho : ∀ v ∈ B.V, ∀ k, B.idx v k = o k) {π : Tower M D.K (TruncatedStageRing Λ)}
     (off : ∀ z, ψ (D.toH S (part B.V z)) = ψ (D.toH S z))

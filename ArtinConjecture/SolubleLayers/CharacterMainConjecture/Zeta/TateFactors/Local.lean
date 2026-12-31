@@ -1,5 +1,6 @@
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Zeta.EulerProduct
-import Functoriality.SmallRank.Assembly.EndTheorems.ImplicationsPart03
+import Functoriality.SmallRank.Assembly.BundledImplications.Part27
+import Functoriality.SmallRank.Assembly.BundledImplications.Part33
 
 noncomputable section
 namespace ArtinSoluble.C.Zeta.TateFactors

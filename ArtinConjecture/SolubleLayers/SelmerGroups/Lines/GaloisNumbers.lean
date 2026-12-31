@@ -195,12 +195,6 @@ theorem galVec_union [IsLocalRing R] (h : ρ.Lined A E S Z Q ℓ) {T : Set (Plac
   congr 2
   ext ((i | i) | i) j <;> rfl
 
-theorem galVec_add_prime [IsLocalRing R] (h : ρ.Lined A E S Z Q ℓ) {w : Place p} (hw : w ∉ S ∪ primes K Q)
-    {φ : K.toSubgroup} (hφ : w.IsFrob K φ) :
-    ∃ u : Rˣ, ∀ a, ρ.galVec A (S ∪ w.prime K) (Z ∪ w.prime K) Q ℓ a = u * ((1 - ρ φ).det * ρ.galVec A S Z Q ℓ a) := by
-  simpa using h.galVec_union (ι' := Unit) (Place.isPrimeSet_prime K w).stable (v := fun _ => w)
-    ⟨fun _ => Place.mem_prime_self _ _, fun _ a => ⟨(), a⟩, fun _ _ _ _ _ => rfl⟩ (fun _ => hw) fun _ => hφ
-
 theorem mem_range_cobd (h : ρ.Lined A E S Z Q ℓ) {a : ι → ι ⊕ ι} (ha : IsUnit (ρ.galVec A S Z Q ℓ a))
     {k : K.toSubgroup → ν → R} (hk : k ∈ ρ.selmerCocyclesTrivialOn A (S ∪ primes K Q) Z) (h0 : ∀ i, sf K Q ℓ k (a i) = 0) :
     k ∈ LinearMap.range (cobd ρ.lin) := by

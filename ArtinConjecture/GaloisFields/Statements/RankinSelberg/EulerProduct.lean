@@ -23,11 +23,4 @@ def EntMatch : Prop := ArtinGalois.AutomorphicAnalyticInputs.Tree → ArtinGaloi
         (∀ i, HasProd (fun v : RamanujanSelberg.Pl K => (((η i).fin v).WeilDeligneLFactorInv (Φ v) (1 / 2 + u))⁻¹) (x i)) ∧
         TwistedPartialEulerProduct Tw.toTower T.Sig T.φd t u = ∏ i, (x i * ∏ v ∈ SKp, ((η i).fin v).WeilDeligneLFactorInv (Φ v) (1 / 2 + u))
 
-def EntRank : Prop := ArtinGalois.AutomorphicAnalyticInputs.Tree → ArtinGalois.LocalGlobalCompatibilityInputs.Main → ArtinGalois.AutomorphicAnalyticInputs.GrunwaldWangSoluble → ArtinGalois.AutomorphicAnalyticInputs.MuellerSpehFixedFormBound → ArtinGalois.AutomorphicAnalyticInputs.TensorConductorInequality →
-  ArtinGalois.EllipticWhittakerLocal.EllipticParameterPrimeRank → ArtinGalois.TwistedNonvanishingTowers₂.SumWeakBaseChangeLemma →
-  ∀ (k k' L K : Fld) [NumberField k] [IsCMField k] [NumberField K] [NumberField L]
-  (hS : Setting k k' L K) (T : Twist k k' L K hS) (Tw : Tower2 k), BaseField' k → T.d < Tw.N →
-  ∃ e₁ : ℕ, ∀ e ≥ e₁, ∀ t, IsMemberWithWeakBaseChange hS Tw e t → ∀ SK : RamanujanSelberg.RealIsobaricSum K, IsBC (hS.le1.trans hS.le2) t SK →
-    ∀ (j : Fin SK.r) (g : RamanujanSelberg.Form K), ArtinGalois.Aut.Sph g.φ → g.n = T.B.n → ∀ y : ℝ, ¬ ArtinGalois.AutomorphicAnalyticInputs.Tw (SK.f j) g y
-def EntirenessOfEulerMatchRank : Prop := EntMatch → EntRank → ArtinGalois.InducedOftenGood.EntirenessOfAnalyticInputs
 end ArtinGalois.EntirenessBoundedConductor

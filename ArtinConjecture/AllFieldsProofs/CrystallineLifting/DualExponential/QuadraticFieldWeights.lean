@@ -61,9 +61,6 @@ theorem quad_facts {K : ArtinSoluble.L.PField p}
 
 variable {H : Subgroup (Γ p)}
 
-theorem isChar_one : IsChar H (1 : Γ p → (Qp p)ˣ) :=
-  ⟨fun _ _ _ _ => (mul_one 1).symm, continuousOn_const⟩
-
 theorem eta_facts (ho : IsOpen (H : Set (Γ p))) (idx : H.index = 2) {χ u₀ u₁ η : Γ p → (Qp p)ˣ} {s₁ : Γ p}
     (hs₁ : s₁ ∉ H) (cχ : PadicHodge.IsRepL H (PadicHodge.dgL fun _ : Fin 1 => χ))
     (ht1 : PadicHodge.HasHT H (PadicHodge.dgL fun _ : Fin 1 => χ) 1 {-1})

@@ -80,15 +80,6 @@ theorem lowerBlock_mul_sectionSubLowerPart_sub_one (Y : Fin (n - r) → Fin r �
   · simp only [LowerBlock, of_apply]
     split_ifs <;> first | (exfalso; omega) | simp
 
-theorem Ry_mul_Yf_sub_one (hLr : L < r) (y : Fin L → Q.y.K) : PartialRowMatrix Q n j L y * (SectionSubLowerPart Q X yd yk - 1) = 0 := by
-  refine Matrix.ext fun a b => ?_
-  rw [Matrix.mul_apply]
-  refine Finset.sum_eq_zero fun t _ => ?_
-  by_cases ht : t.val < r
-  · rw [sectionSubLowerPart_sub_one_apply_eq_zero Q X yd yk t b (Or.inl ht), mul_zero]
-  · simp only [PartialRowMatrix, of_apply]
-    split_ifs <;> first | (exfalso; omega) | simp
-
 theorem Nm_mul_Nm (cc : Fin L → Q.y.K) (X' : Fin (j - 1 - r) × Fin r → Q.y.K) : IwasawaCorrectionMatrix Q X cc yk * IwasawaCorrectionMatrix Q X' cc yk = 0 := by
   refine Matrix.ext fun a b => ?_
   rw [Matrix.mul_apply]

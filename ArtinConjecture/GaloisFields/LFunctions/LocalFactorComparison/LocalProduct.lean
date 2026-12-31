@@ -39,13 +39,6 @@ lemma invLFactorInfinite_ent (φ : Fam F) : Ent (invLFactorInfinite φ) := by
   funext z
   rfl
 
-lemma infiniteEpsilon_ne_zero (φ : Fam F) : epsilonInfinite φ ≠ 0 := by
-  rw [epsilonInfinite, Finset.prod_ne_zero_iff]
-  intro w _
-  by_cases h : w.IsReal
-  · simpa [h] using realEpsilon_ne_zero (φ.re w h)
-  · simpa [h] using complexEpsilon_ne_zero (φ.co w (InfinitePlace.not_isReal_iff_isComplex.1 h))
-
 lemma num_mul_den_eq_prod_local (ε : LocalCorrespondence.EpsilonFactorFunction) (D : ∀ v : RamanujanSelberg.Pl F, LocalCorrespondence.Ms (LocalCorrespondence.lf v)) (Φ : ∀ v : RamanujanSelberg.Pl F, (LocalCorrespondence.lf v).W)
     (S : Finset (RamanujanSelberg.Pl F)) (φ ψ' : Fam F) (s : ℂ) :
     num ε D Φ S φ s * den Φ S ψ' s = (∏ u ∈ S, (φ.fin u).eps ε (Φ u) (D u).ψ s * (φ.fin u).WeilDeligneLFactorInv (Φ u) s *

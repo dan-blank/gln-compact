@@ -14,10 +14,6 @@ theorem orderEmbOfFin_succAbove_eq_erase₂ {α : Type} [LinearOrder α] {n : �
     ((Q.orderEmbOfFin hQ).injective e), Finset.orderEmbOfFin_mem _ _ _⟩)
     ((Q.orderEmbOfFin hQ).strictMono.comp (Fin.strictMono_succAbove m))
 
-theorem card_erase_orderEmbOfFin {α : Type} [LinearOrder α] {k : ℕ} (Q : Finset α) (hQ : Q.card = k) (m : Fin k) :
-    (Q.erase (Q.orderEmbOfFin hQ m)).card = k - 1 := by
-  rw [Finset.card_erase_of_mem (Finset.orderEmbOfFin_mem _ _ _), hQ]
-
 variable {B : Base} (D : Datum B) (j : DworkFamily.St.Qb →+* ℂ) [LinearOrder (xPT D j)] (hC : ChartP)
 
 theorem differentiableAt_mul_ex_of_smooth (φ : (xPT D j → GL (Fin D.N) ℂ) → ℂ) (h : UnitaryBaseChange.IsLocallySmoothRestriction (chartSymmetricPair D j).toLG φ) (x : xPT D j → GL (Fin D.N) ℂ)

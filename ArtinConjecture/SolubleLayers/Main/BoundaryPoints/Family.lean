@@ -22,10 +22,6 @@ structure Claims : Prop where
 
 theorem Claims.inOmega (h : Claims Δ) : InOmega Δ.d10 Δ.d9.F := ⟨h.c1, h.c9, BoundaryDataConstruction.fd_F _, le_rfl, Δ.d10.hΩ.1⟩
 
-theorem mapCoeff_onto {A A' W : Type} [CommRing A] [CommRing A'] [CommGroup W] [TopologicalSpace W] (e : A ≃+* A') :
-    Function.Surjective (mapCoeff W e.toRingHom) := fun y =>
-  ⟨mapCoeff _ e.symm.toRingHom y, ext_coeff fun U g => by rw [coeff_proj_mapCoeff, coeff_proj_mapCoeff]; exact e.apply_symm_apply _⟩
-
 def toQ : M.Y.O →+* PadicHodge.Qp B.p := (ArtinGalois.Fam.Oof B c.Ep).subtype.comp M.eO.toRingHom
 def ofS : ArtinGalois.Fam.WeightDiamondIwasawaAlgebra G.D c →+* M.Y.𝕋 := M.e.symm.toRingHom.comp (algebraMap _ _)
 def ofO : M.Y.O →+* M.Y.𝕋 := (ofS M).comp ((algebraMap c.O _).comp M.eO.toRingHom)
@@ -41,11 +37,6 @@ theorem axis_ofO_eq_algebraMap (a) : M.Y.axis (ofO M a) = algebraMap _ _ a := by
   · exact Multiplicative.toAdd.injective (funext fun i => by rw [← M.toWax_apply, h, M.toWax_apply])
   · rw [M.axis, e_ofO_eq_algebraMap, G.axis.αS, ArtinGalois.Fam.iwasawaAlgebraMap]
     simp
-
-def toBar : M.Y.𝕋 →+* MvPowerSeries (Fin M.S.d) (ResidueField M.Y.O) :=
-  ((coords (p := B.p) (ResidueField M.Y.O) (ContinuousMulEquiv.refl M.S.W)).toRingEquiv.toRingHom.comp (mapCoeff M.S.W (residue M.Y.O))).comp M.Y.axis
-
-theorem ker_toBar : RingHom.ker (toBar M) = M.Y.𝔓 := RingHom.ker_equiv_comp ((mapCoeff M.S.W (residue M.Y.O)).comp M.Y.axis) _
 
 variable (low : G.D.F = Δ.d9.F)
 include low
@@ -121,79 +112,8 @@ theorem regAt' {A₀ A : Type} [CommRing A₀] [CommRing A] [IsDomain A] {ρ : D
   exact regAt h hj (fun g => N (toAbsoluteGalois B.p g)) (by simp) pq hN (g := fun i => ⟨g i, (mem_K M low).2 (mem_sup.1 (hg i)).1⟩)
     (fun i => (mem_sup.1 (hg i)).2) hi (by simp) hφ
 
-theorem exists_regular (h : Claims Δ) (hR : M.Reciprocity) {ρ} (hρ : R.IsRho M.Y ρ) : ∃ r, BoundaryDataConstruction.IsReg Δ.d10 r ∧
-    RegAt ρ (om M) (Lines.inK _ (ofAbsGaloisRat B.p r * ofAbsGaloisRat B.p r)) (RingHom.ker M.Y.origin) ∧ RegAt ρ (om M) (Lines.inK _ (ofAbsGaloisRat B.p r * ofAbsGaloisRat B.p r)) M.Y.𝔓 := by
-  have H := h.inOmega
-  obtain ⟨a, hW, ha⟩ : ∃ a, ArtinGalois.Data.IsAbelianProPQuotient₂ (Δ.d2.k ⊔ Δ.d9.F ⊔ Δ.d6.M) Δ.d7.frakKCompositumM G.A.c0 Δ.d8.Pv M.S.d a ∧
-      ∀ g : M.S.GK, M.S.rot g = 0 → M.S.ξ 0 g = .ofAdd (a (toAbsoluteGalois B.p g)) := by
-    refine ⟨fun g i => G.A.a g (Fin.cast M.fits.d i), ?_, fun g k => funext (M.fits.ξ g g.2 k)⟩
-    obtain ⟨-, -, -, c4, -, c6, c7⟩ := G.initialFamilyOf
-    have e : Gal (Δ.d2.k ⊔ Δ.d9.F ⊔ Δ.d6.M) = Gal (G.D.kF ⊔ G.A.M) := Subgroup.ext fun g => by
-      have : g ∈ Gal Δ.d9.F → (g ∈ Gal Δ.d2.k ↔ g ∈ Gal Δ.d2.E) := fun k => (R.Construct.mem_k (H.gal_le_gal_subfield k)).trans R.Construct.quadChar_eq_one
-      simp only [ArtinGalois.Fam.Datum.kF, c4, low, Δ.base.2.2.2.2, mem_sup]; clear * - this; tauto
-    rw [le_antisymm (BoundaryDataConstruction.le_of_gal e.ge) (BoundaryDataConstruction.le_of_gal e.le), ← c6, ← c7]
-    have k : ∀ d (e : d = G.A.dW), ArtinGalois.Data.IsAbelianProPQuotient₂ (G.D.kF ⊔ G.A.M) G.A.Gv G.A.c0 G.A.Pv d fun g i => G.A.a g (Fin.cast e i) := by
-      rintro _ rfl; exact G.A.isW
-    exact k _ _
-  obtain ⟨r, t, hr, ht, i0, i1, s0, s1⟩ := BoundaryDataConstruction.exists_reg H h.cExists h.axis h.b2_4 (H.ground.mem_FM_of_isComplexConjugation G.A.hc0) (H.ground.cx _ G.A.hc0).2.2.1 hW
-  have e : r ^ 2 = toAbsoluteGalois B.p (Lines.inK M.S.K.toSubgroup (ofAbsGaloisRat B.p r * ofAbsGaloisRat B.p r)) := by
-    obtain ⟨τ, -, e⟩ := exists_ind Bz Δ.d3.hP
-    have m : ofAbsGaloisRat B.p r * ofAbsGaloisRat B.p r ∈ M.S.K.toSubgroup := ((hyp M low h (τ := τ) (by rw [e]; rfl)).fields hr).g₀_good.1
-    rw [Lines.inK, dif_pos m]; simp [pow_two]
-  rw [e] at s0 s1
-  refine ⟨r, hr, ?_, ?_⟩
-  · obtain ⟨P, Q, pq, -, k⟩ := seed_conj M low
-    rw [← RingHom.ker_comp_of_injective _ (toQ_injective M)]
-    exact regAt' M low (by rw [← Det.map_map, hρ.map_origin hR.imports, Det.map_of]; rfl) (j := .id _) Function.injective_id i0 pq k s0
-  · let ι := ZMod.castHom (dvd_refl B.p) (ResidueField M.Y.O)
-    let F := (coords (p := B.p) (ResidueField M.Y.O) (ContinuousMulEquiv.refl M.S.W)).toRingEquiv.toRingHom.comp (mapCoeff M.S.W (residue M.Y.O))
-    have : IsDomain (MvPowerSeries (Fin M.S.d) (ResidueField M.Y.O)) := NoZeroDivisors.to_isDomain _
-    obtain ⟨P, Q, pq, k⟩ := induced M low (M.Y.ind.map F) (((R.Construct.field_le_largerField _).trans H.kkp_le_field).trans le_sup_right) le_rfl
-      (fun g => MvPowerSeries.map ι (ArtinGalois.Data.universalCharacterModP a g)) (fun x hx y hy => by simp [universalCharacterModP_eq, hW.hom x hx y hy]) (fun g => by
-        change F (if 0 = M.S.act g 0 then algebraMap _ _ (M.Y.ψ 0 g).val * of M.Y.O (M.S.ξ 0 g) else 0) = _
-        by_cases k : M.S.rot g = 0
-        · rw [universalCharacterModP_eq, ← ha g k, M.S.coe_θ₀, ← coords_mapCoeff]
-          simp [R.Setting.act, k, F, psi_eq M g k]
-        · simp [R.Setting.act, k, Ne.symm k]) ht
-    rw [← ker_toBar]
-    refine regAt' M low (r := M.Y.ind.map F) (by rw [toBar, ← Det.map_map, (hR.r01.a ρ hρ).axis, Det.map_of]; rfl) (j := MvPowerSeries.map ι)
-      (fun x y e => MvPowerSeries.ext fun n => ι.injective (congrArg (MvPowerSeries.coeff n) e)) i1 pq (fun g => Matrix.ext fun x y => ?_) s1
-    rw [k, Matrix.map_apply, Vax, apply_ite (MvPowerSeries.map ι), map_zero]; rfl
-
 omit low
 variable {τ r : GQ} (H : BoundaryDataConstruction.Hyp Δ.d10 M.S Bz τ) (hr : BoundaryDataConstruction.IsReg Δ.d10 r) (fin : Module.Finite (ArtinGalois.Fam.WeightDiamondIwasawaAlgebra G.D c) G.fam.TT)
   {n : ℕ} (b : ArtinGalois.Fam.WeightGroup G.D × ArtinGalois.Fam.Dg G.D ≃ₜ* Multiplicative (Fin n → ℤ_[B.p]))
-
-def toS : MvPowerSeries (Fin n) M.Y.O →+* ArtinGalois.Fam.WeightDiamondIwasawaAlgebra G.D c := (mapCoeff _ M.eO.toRingHom).comp (coords M.Y.O b).symm.toRingEquiv.toRingHom
-
-theorem toS_bijective : Function.Bijective (toS M b) :=
-  Function.Bijective.comp (g := mapCoeff _ M.eO.toRingHom) ⟨mapCoeff_injective M.eO.injective, mapCoeff_onto M.eO⟩ (coords M.Y.O b).symm.bijective
-
-@[reducible] def rings : D.Rings (H.fields hr) :=
-  letI := (ofO M).toAlgebra
-  letI := (toQ M).toAlgebra
-  { toFamily := M.Y
-    O_injective := toQ_injective M
-    O_range := ⟨c.Ep, c.fin, (M.eO.surjective.range_comp Subtype.val).trans Subtype.range_coe⟩
-    axis_O := axis_ofO_eq_algebraMap M
-    isLocalHom_axis :=
-      have : IsLocalHom ((aug M.Y.O M.S.W).toRingHom.comp M.Y.axis) := .of_surjective _ fun a => ⟨ofO M a, by simp [axis_ofO_eq_algebraMap]⟩
-      isLocalHom_of_comp _ (aug M.Y.O M.S.W).toRingHom
-    n := n
-    wt := ⟨(ofS M).comp (toS M b), fun a => congrArg (ofS M)
-      ((congrArg (mapCoeff _ M.eO.toRingHom) ((coords M.Y.O b).symm.commutes a)).trans (mapCoeff_algebraMap _ a))⟩
-    wt_finite := ((RingHom.Finite.of_surjective M.e.symm.toRingHom M.e.symm.surjective).comp (RingHom.finite_algebraMap.2 fin)).comp
-      (.of_surjective _ (toS_bijective M b).2)
-    wt_injective := fun x y e => (toS_bijective M b).1 (G.fam.inj (IsFractionRing.injective G.fam.A (FractionRing G.fam.A)
-      (congrArg Subtype.val (M.e.symm.injective e)))) }
-
-include low in
-theorem exists_fam (h : Claims Δ) (hR : M.Reciprocity) : ∃ (r : _) (hr : BoundaryDataConstruction.IsReg Δ.d10 r) (Z : D.Fam (H.fields hr)),
-    Z.toRings = rings M H hr fin b ∧ ∀ ρ, R.IsRho Z.toFamily ρ → ρ.map (algebraMap _ _) = .of Z.ρ := by
-  obtain ⟨ρ, hρ, -⟩ := hR.r01.existsUnique
-  obtain ⟨r, hr, h0, h1⟩ := exists_regular M low h hR hρ
-  have : IsDomain (MvPowerSeries (Fin M.S.d) (ResidueField M.Y.O)) := NoZeroDivisors.to_isDomain _
-  have hP : M.Y.𝔓.IsPrime := ker_toBar M ▸ RingHom.ker_isPrime _
-  exact ⟨r, hr, D.FamilyExistence₇.exists_fam (hP := hP) (rings M H hr fin b) hR.r01 hρ h0 h1⟩
 
 end ArtinSoluble.Main.CrystallineBoundaryPoints

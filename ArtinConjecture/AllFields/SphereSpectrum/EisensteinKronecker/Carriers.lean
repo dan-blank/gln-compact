@@ -57,9 +57,6 @@ def mulRep (a : G →* Y ≃ₜ Y) (m : G → Y → k) (lc : ∀ γ, IsLocallyCo
   map_one' := by ext; simp [one]
   map_mul' _ _ := by ext; simp [mul, mul_assoc]
 
-theorem mulRep_apply (a : G →* Y ≃ₜ Y) (m : G → Y → k) (lc one mul h γ f y) :
-    (mulRep a m lc one mul O h γ f).1 y = m γ ((a γ).symm y) * f.1 ((a γ).symm y) := rfl
-
 theorem mulRep_mean [CharP k p] [PerfectRing k p] {a : G →* Y ≃ₜ Y} {m : G → Y → k} {lc one mul h} (γ) : IsMean p (mulRep a m lc one mul O h γ) :=
   fun v => Subtype.ext (funext fun y => IsMean₂.mul.right (m γ ((a γ).symm y)) fun i => (v i).1 ((a γ).symm y))
 

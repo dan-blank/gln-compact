@@ -29,9 +29,6 @@ lemma frob_mk {φ : G} (h : IsFrob k P φ) {x : Zb} (hx : φ • x = x) (hx0 : x
     rw [mul_one, ← pow_succ', Nat.sub_add_cancel hq]; exact e.symm
   exact mul_left_cancel₀ h0 this
 
-omit [NumberField k] hP in
-lemma mem_under {x : 𝓞 k} : algebraMap (𝓞 k) Zb x ∈ P ↔ x ∈ P.under (𝓞 k) := Iff.rfl
-
 lemma dvd_q {r : ℕ} (hr : r.Prime) (hrP : (r : Zb) ∉ P) (hN : Dec P ⊓ Gal k ≤ Gal N)
     (hμ : ∀ z : Qb, z ^ r = 1 → z ∈ N) : r ∣ qq k P - 1 := by
   obtain ⟨φ, hφ⟩ := exists_frob k P

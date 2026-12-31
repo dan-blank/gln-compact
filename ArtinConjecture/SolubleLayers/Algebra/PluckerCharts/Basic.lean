@@ -9,9 +9,6 @@ variable {ι κ R S : Type} [CommRing R] [CommRing S] [DecidableEq ι]
 @[simp] lemma chartCoordinate_empty : sel (∅ : Finset ι) = Sum.inl := by ext i; simp [sel]
 @[simp] lemma complementCoordinate_empty : complementCoordinate (∅ : Finset ι) = Sum.inr := by ext i; simp [complementCoordinate]
 
-lemma chartCoordinate_injective (J : Finset ι) : Injective (sel J) := by
-  intro i j; unfold sel; split_ifs <;> simp
-
 lemma chartCoordinate_or_complementCoordinate (J : Finset ι) (k : ι ⊕ ι) : (∃ i, sel J i = k) ∨ ∃ i, complementCoordinate J i = k := by
   rcases k with i | i <;> by_cases h : i ∈ J
   · exact .inr ⟨i, if_pos h⟩
@@ -202,12 +199,6 @@ lemma space_smul_pluckerVector₂ {r : R} (hr : IsUnit r) {M : Matrix κ ι R} {
   rw [det_smul, det_adjugate]
   exact (hr.pow _).mul (h.pow _)
 
-lemma colSpan_eq_of_pluckerVector₂ {r : R} {M N : Matrix κ ι R} {a : ι → κ} (ha : IsUnit (pluckerVector₂ M a))
-    (h : pluckerVector₂ M = r • pluckerVector₂ N) : colSpan M = colSpan N := by
-  have : IsUnit (r * pluckerVector₂ N a) := by rwa [h] at ha
-  rw [← space_smul_pluckerVector₂ isUnit_one ha, one_smul, h,
-    space_smul_pluckerVector₂ (isUnit_of_mul_isUnit_left this) (isUnit_of_mul_isUnit_right this)]
-
 lemma eq_frame_mul {M : Matrix (ι ⊕ ι) ι R} {J : Finset ι} {A : Matrix ι ι R}
     (h : colSpan M ≤ graph J A) : M = frame J A * M.submatrix (sel J) id := by
   rw [← colSpan_frame, colSpan_le_iff] at h
@@ -313,11 +304,6 @@ lemma IsPluckerVector.mul_principalMinor_chart (h : IsPluckerVector w) (hJ : IsU
 lemma IsPluckerVector.space_eq (h : IsPluckerVector w) (hJ : IsUnit (w (sel J))) : space w = graph J (chart w J) := by
   conv_lhs => rw [h.eq_smul_chart hJ]
   rw [space_smul_pluckerVector₂ hJ (a := sel J) (by simp), colSpan_frame]
-
-lemma chart_smul_pluckerVector₂ {r : R} (hr : IsUnit r) (J : Finset ι) (A : Matrix ι ι R) :
-    chart (r • pluckerVector₂ (frame J A)) J = A := by
-  ext i j
-  simp [chart, cols_smul, Ring.inverse_mul_cancel_left _ _ hr]
 
 omit [Fintype ι] in
 lemma mul_chart (hJ : IsUnit (w (sel J))) (i j : ι) :

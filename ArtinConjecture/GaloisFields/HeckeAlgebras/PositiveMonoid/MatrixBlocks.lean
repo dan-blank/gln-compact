@@ -47,18 +47,10 @@ theorem valuation_small_mul_integral_lt_one {α β γ : Type} [Fintype β] (A : 
   rw [Matrix.mul_apply]
   exact Valuation.map_sum_lt _ one_ne_zero fun l _ => v_mul_lt v (hA _ _) (hA' _ _)
 
-theorem rmul_int {α β γ : Type} [Fintype β] (A : Matrix α β L) (A' : Matrix β γ L) (hA : ∀ i j, v (A i j) ≤ 1)
-    (hA' : ∀ i j, v (A' i j) ≤ 1) (i : α) (j : γ) : v ((A * A') i j) ≤ 1 := by
-  rw [Matrix.mul_apply]
-  exact Valuation.map_sum_le _ fun l _ => v_mul_le1 v (hA _ _) (hA' _ _)
-
 def dd (ϖ : L) (k : ℕ) (l : Fin N) : L := if l.val < k then ϖ else 1
 
 theorem diagonal_pattern_entry_ne_zero (ϖ : L) (hϖ0 : ϖ ≠ 0) (k : ℕ) (l : Fin N) : dd ϖ k l ≠ 0 := by
   unfold dd; split_ifs; exacts [hϖ0, one_ne_zero]
-
-theorem valuation_diagonal_pattern_entry_le_one (ϖ : L) (hϖ : v ϖ ≤ 1) (k : ℕ) (l : Fin N) : v (dd ϖ k l) ≤ 1 := by
-  unfold dd; split_ifs; exacts [hϖ, by simp]
 
 theorem ratio (ϖ : L) (hϖ : v ϖ ≤ 1) (hϖ0 : ϖ ≠ 0) (k : ℕ) (i l : Fin N) (hi : k0 ≤ i.val) (hl : ¬ k0 ≤ l.val) :
     v ((dd ϖ k i)⁻¹ * dd ϖ k l) ≤ 1 := by

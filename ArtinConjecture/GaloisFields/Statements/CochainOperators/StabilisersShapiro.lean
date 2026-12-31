@@ -22,11 +22,4 @@ def ShapiroStabiliserDecomposition : Prop := ∀ (B : Base) (D : Datum B) (U : S
   {R M : Type} [CommRing R] [AddCommGroup M] [Module R M] (ρ : Representation R U M),
   (∀ x : FiniteAdelicGL₁₁ D, ∃ i γ, ∃ u ∈ U, x = iK D γ * g i * u) → (∀ i j γ, ∀ u ∈ U, g j = iK D γ * g i * u → i = j) →
   Nonempty (HomotopyEquiv (LevelCochainComplex₃ D U ρ) (∐ fun i : Fin r => groupCohomology.inhomogeneousCochains (Rep.of (stabRep D U ρ (g i)))))
-def StabiliserFiniteResolution : Prop := ∀ (B : Base) (D : Datum B) (U : Subgroup (FiniteAdelicGL₁₁ D)) (g : FiniteAdelicGL₁₁ D), HasTorsionFreeLocalFactor U → IsOpen (U : Set (FiniteAdelicGL₁₁ D)) →
-  IsCompact (U : Set (FiniteAdelicGL₁₁ D)) → ∃ (Fr : IntegralDuality.FiniteFreeGroupRingResolution (arithmeticStabiliser D U g) PUnit) (n : ℕ), ∀ k, n < k → Fr.m k = 0
-def L5Hom : Prop := ∀ (Γ : Type) [Group Γ] (Fr : IntegralDuality.FiniteFreeGroupRingResolution Γ PUnit) (n : ℕ), (∀ k, n < k → Fr.m k = 0) →
-  ∀ {R M : Type} [CommRing R] [AddCommGroup M] [Module R M] (ρ : Representation R Γ M),
-  ∃ C : CochainComplex (ModuleCat R) ℕ, (∀ k, Nonempty (C.X k ≅ ModuleCat.of R (Fin (Fr.m k) → M))) ∧
-    (∀ k, n < k → IsZero (C.X k)) ∧ Nonempty (HomotopyEquiv (groupCohomology.inhomogeneousCochains (Rep.of ρ)) C)
-def L5J : Prop := DoubleCosetSpaceFinite → ShapiroStabiliserDecomposition → StabiliserFiniteResolution → L5Hom → Lem5A
 end ArtinGalois.Fam

@@ -13,32 +13,17 @@ section
 variable {k : Fld} [NumberField k] [IsCMField k] {k' L K : Fld} [NumberField K] [NumberField L]
   {hS : Setting k k' L K} (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (Tw : Tower2 k) (n : ℕ)
 
-theorem om_eq_of_goodC (gc gc' : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants) : om T Tw n gc = om T Tw n gc' := rfl
-theorem dn_gc (gc gc' : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants) (σ : ℝ) (i : ArtinGalois.PW.Fam Tw) {m : ℕ} (π : Fin m → (ArtinGalois.PW.base T).Form) :
-    dn T Tw n gc σ i π = dn T Tw n gc' σ i π := rfl
 theorem pairFactor_eq (gc gc' : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants) (D : ArtinGalois.PW.WeightMassData T Tw) : (ArtinGalois.PW.worldOfWeightMass T Tw n gc D).pf = (W0 T Tw n gc').pf := rfl
 theorem worldOfWeightMass_mean_eq (gc gc' : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants) (D : ArtinGalois.PW.WeightMassData T Tw) :
     (ArtinGalois.PW.worldOfWeightMass T Tw n gc D).placewiseMean = (W0 T Tw n gc').placewiseMean := rfl
 theorem J_w (gc gc' : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants) (D : ArtinGalois.PW.WeightMassData T Tw) : (ArtinGalois.PW.worldOfWeightMass T Tw n gc D).J = (W0 T Tw n gc').J := rfl
-theorem worldOfWeightMass_lengthFiltration_eq (gc gc' : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants) (D : ArtinGalois.PW.WeightMassData T Tw) :
-    (ArtinGalois.PW.worldOfWeightMass T Tw n gc D).LenK = (W0 T Tw n gc').LenK := rfl
-theorem worldOfWeightMass_norm_eq (gc gc' : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants) (D : ArtinGalois.PW.WeightMassData T Tw) :
-    (ArtinGalois.PW.worldOfWeightMass T Tw n gc D).integralLpNorm = (W0 T Tw n gc').integralLpNorm := rfl
-theorem worldOfWeightMass_measure_eq (gc gc' : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants) (D : ArtinGalois.PW.WeightMassData T Tw) :
-    (ArtinGalois.PW.worldOfWeightMass T Tw n gc D).μK = (W0 T Tw n gc').μK := rfl
 theorem worldOfWeightMass_weight_eq (gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants) (m : ∀ i, ArtinGalois.PW.Mem Tw i → ℝ) :
     (ArtinGalois.PW.worldOfWeightMass T Tw n gc (Dom T Tw n gc m)).ω = om T Tw n gc := rfl
-theorem T_w (gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants) (D : ArtinGalois.PW.WeightMassData T Tw) (i : ArtinGalois.PW.Fam Tw) :
-    (ArtinGalois.PW.worldOfWeightMass T Tw n gc D).T i = Tw.T i.1 := rfl
 theorem X_w (gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants) (D : ArtinGalois.PW.WeightMassData T Tw) (i : ArtinGalois.PW.Fam Tw) (hN : Tw.N = 2 * n + 1) :
     (ArtinGalois.PW.worldOfWeightMass T Tw n gc D).X i = Tw.X i.1 := by
   show Tw.T i.1 ^ (2 * n + 1) = Tw.T i.1 ^ Tw.N
   rw [hN]
 end
-
-theorem y_eq (A : ℕ) (C₁ C : ℝ) : (⟨A, C₁, C⟩ : Consts).y = th (2 * A + 1) / 20 := by
-  simp [Consts.y, Consts.ϑ, Consts.R, th]
-theorem R_eq (A : ℕ) (C₁ C : ℝ) : (⟨A, C₁, C⟩ : Consts).R = 2 * A + 1 := rfl
 
 theorem prod_norm_le {m : ℕ} (x : Fin m → ℂ) (B : ℝ) (hx : ∀ a, ‖x a‖ ≤ B) : ‖∏ a, x a‖ ≤ B ^ m := by
   rw [norm_prod]

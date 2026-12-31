@@ -5,13 +5,6 @@ namespace ArtinAllFields.GammaSpaceModel.AdamsTower
 
 variable {p : ℕ} [Fact p.Prime] {I : Type} [SmallCategory I]
 
-theorem hom_eq {X Y : I ⥤ GSp} (h : Van ((chD (ZMod p) I).obj X) ((chD (ZMod p) I).obj Y) 0)
-    (f g : (toHo p I).obj X ⟶ (toHo p I).obj Y) : f = g := by
-  obtain ⟨S⟩ := nonempty_stab p I
-  obtain ⟨e, -⟩ := exists_chIso S
-  have := (frame S).eq_zero (isLE_ι S X) (isLE_ι S Y) ((h.iso (e Y).symm).iso_left (e X).symm)
-  exact S.ι.map_injective ((this _).trans (this _).symm)
-
 theorem spherical {X Y : I ⥤ GSp} (h : Van ((chD (ZMod p) I).obj X) ((chD (ZMod p) I).obj Y) 1)
     (φ : (chD (ZMod p) I).obj X ⟶ (chD (ZMod p) I).obj Y) : Spherical X Y φ := by
   obtain ⟨S⟩ := nonempty_stab p I

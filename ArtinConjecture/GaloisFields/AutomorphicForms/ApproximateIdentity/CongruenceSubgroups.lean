@@ -31,8 +31,6 @@ def LevelCongruenceCondition (Sg : Finset (RamanujanSelberg.Pl k)) (N : ℕ) (g 
   (v ∈ Sg → ∀ i j, Valued.v ((cpt v g).val i j - (1 : Matrix (Fin r) (Fin r) (v.adicCompletion k)) i j) ≤
     Valued.v (N : v.adicCompletion k))
 
-theorem valued_natCast_le_one (v : RamanujanSelberg.Pl k) (N : ℕ) : Valued.v (N : v.adicCompletion k) ≤ 1 := valued_natCast_le_one₃ v N
-
 def CongruenceSubgroupAtPlaces (Sg : Finset (RamanujanSelberg.Pl k)) (N : ℕ) : Subgroup (RamanujanSelberg.G k r) where
   carrier := {g | LevelCongruenceCondition Sg N g}
   one_mem' := fun v => ⟨by rw [map_one]; exact (RamanujanSelberg.KO v r).one_mem, fun _ i j => by simp⟩

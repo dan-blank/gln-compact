@@ -132,16 +132,6 @@ theorem aEnd_map_boundaries_of_isCh_commute {ρ : DegreewiseAddEnd E} (ch : ρ.I
     rw [h2]
     exact mem_span_smul_top.2 ⟨_, rfl⟩
 
-theorem additiveEnd_mem_cycles_of_commute {ρ : DegreewiseAddEnd E} (ch : ρ.IsChainEndomorphism) (hϖ : Commute ρ (DegreewiseAddEnd.of (ϖ • 1))) {i : ℤ} {v : E.X i}
-    (hv : v ∈ cyc E (.span {ϖ}) i) : ρ i v ∈ cyc E (.span {ϖ}) i := by
-  have hv' : dif E i (i + 1) v ∈ (Ideal.span {ϖ} : Ideal A) • (⊤ : Submodule A (E.X (i + 1))) := hv
-  show dif E i (i + 1) (ρ i v) ∈ (Ideal.span {ϖ} : Ideal A) • (⊤ : Submodule A (E.X (i + 1)))
-  obtain ⟨y, hy⟩ := mem_span_smul_top.1 hv'
-  rw [← ch i (i + 1) v, ← hy]
-  have h2 : ρ (i + 1) (ϖ • y) = ϖ • ρ (i + 1) y := DFunLike.congr_fun (congrFun hϖ.eq (i + 1)) y
-  rw [h2]
-  exact mem_span_smul_top.2 ⟨_, rfl⟩
-
 end Ops
 
 section Corner

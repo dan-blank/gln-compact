@@ -25,9 +25,6 @@ theorem spec_of_tends {σ : Type} {j : R →+* O} {F : R →+* B⟦X⟧} (i : O 
 
 def num (Z : Finset ι) (c : Finset ι → R) (X Y : ι → R) (J : Finset ι) : R := ∑ I with I \ Z = J, c I * ∏ i ∈ Z, if i ∈ I then X i else Y i
 
-theorem map_num (g : R →+* B) (Z c) (X Y : ι → R) (J) : g (num Z c X Y J) = num Z (fun I => g (c I)) (fun i => g (X i)) (fun i => g (Y i)) J := by
-  simp only [num, map_sum, map_mul, map_prod, apply_ite g]
-
 theorem form_num (Z : Finset ι) (c : Finset ι → R) (X Y : ι → R) :
     form c X Y = form (fun J : Finset {i // i ∉ Z} => num Z c X Y (J.image Subtype.val)) (fun i => X i) fun i => Y i := by
   rw [form, ← Finset.sum_fiberwise _ (Finset.subtype (· ∉ Z))]

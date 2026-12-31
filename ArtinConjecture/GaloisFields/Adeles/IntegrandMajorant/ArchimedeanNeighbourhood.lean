@@ -19,8 +19,6 @@ open ArtinGaloisProofs.SliceL2Bound (blockSwapMatrix_apply₃ blockSwapMatrix_mu
 
 variable {k : Fld} [NumberField k] [IsCMField k]
 
-theorem archimedeanCoordinateHom_apply (w : InfinitePlace k) (x : RamanujanSelberg.Ad k) : archimedeanCoordinateHom w x = arE w (x.1 w) := rfl
-
 theorem norm_archimedeanCoordinateHom (w : InfinitePlace k) (x : RamanujanSelberg.Ad k) : ‖archimedeanCoordinateHom w x‖ = ‖x.1 w‖ :=
   (InfinitePlace.Completion.isometry_extensionEmbedding w).norm_map_of_map_zero (map_zero _) (x.1 w)
 

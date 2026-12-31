@@ -190,27 +190,6 @@ theorem l2_lieDerivative (hw : Z.L2 Sg w) (s : Z.Sob (j + 1) B w) (a) : Z.L2 Sg 
     fun v p x q => dr_mul_eq_of_invariant (u := RamanujanSelberg.finitePlaceEmbedding v x) (fun i j => add_zero ((1 : RamanujanSelberg.G k r).val i j).1) (hw.2.2.1 v p x q) a,
     memLp_iff.2 (b.2.trans_lt ENNReal.ofReal_lt_top)⟩
 
-theorem inH_lieDerivative (hw : Z.InPoincareClosure Sg w) (s : Z.Sob (j + 1) B w) (a) : Z.InPoincareClosure Sg (dr a w) := by
-  have l := l2_lieDerivative (l2 hw) s a
-  obtain ⟨H, cl, mem⟩ := exists_space Z Sg
-  obtain ⟨T, -, hT, -⟩ := exists_orbit (l2 hw)
-  obtain ⟨S, cS, hS, -⟩ := exists_orbit l
-  refine (mem _ (S (flow a 0)) l ((hS _).mono fun g e => by rw [e]; simp only [flow, ex_zero, map_one, mul_one])).1 ?_
-  have : T2Space (RamanujanSelberg.G k r) := by
-    first
-      | exact Units.instT2Space
-      | exact
-          have : T2Space (InfiniteAdeleRing k) := Pi.t2Space
-          have : T2Space (IsDedekindDomain.FiniteAdeleRing (𝓞 k) k) := RestrictedProduct.instT2Space
-          have : T2Space (AdeleRing (𝓞 k) k) := Prod.t2Space
-          have : T2Space (Matrix (Fin r) (Fin r) (AdeleRing (𝓞 k) k)) := Pi.t2Space
-          Units.instT2Space
-  have : LocallyCompactSpace (RamanujanSelberg.G k r) := ArtinGaloisProofs.a12_unimod.lcG
-  have : SecondCountableTopology (RamanujanSelberg.G k r) := ArtinGaloisProofs.a12_unimod.scG
-  exact deriv_mem (T := fun t => T (flow a t)) (S := fun t => S (flow a t)) (cS.comp (flow_cont a)) (fun _ => hT _) (fun _ => hS _)
-    (l.1.comp (continuous_snd.mul ((flow_cont a).comp continuous_fst))) (hasD_and_sobolev_dr s a).1.all H cl
-    fun t => have h := inH_rightTranslate_archimedean hw (archimedean_jC a.1 (ex a.X t)); (mem _ _ (l2 h) (hT _)).2 h
-
 theorem l2_R (hw : Z.L2 Sg w) (t : IsAdelicTestFunction₂ Sg β) : Z.L2 Sg (Z.R β w) := by
   obtain ⟨T, -, -, int⟩ := exists_orbit hw
   refine ⟨r_cont (t.1 []).1 t.2.2.1 hw.1, fun γ g => by simp only [Fix.R, mul_assoc, hw.2.1], fun v p x q g => ?_,
@@ -280,13 +259,6 @@ end SmoothApproximation
 open SmoothApproximation
 attribute [local instance] Fix.h
 
-theorem stableUnderDerivativesClaim_holds : ArtinGalois.BaseChangeLemmaOfInputs.StableUnderDerivativesClaim := fun k _ _ _ r Z _ Sg w l B hw s => by
-  induction l using List.reverseRecOn generalizing w with
-  | nil => exact hw
-  | append_singleton l a ih =>
-    rw [List.length_append, List.length_singleton] at s
-    rw [der_snoc]; exact ih _ (inH_lieDerivative hw s a) (hasD_and_sobolev_dr s a).2
-
 theorem CAppr0_holds : ArtinGalois.BaseChangeLemmaOfInputs.CAppr0 := fun k _ _ _ r Z _ Sg w hw => ⟨fun _ => l2_R hw, fun e he => by
   obtain ⟨V, hV, nr⟩ := near hw (m := 1) continuous_const he
   obtain ⟨α, t, i1, i2, H⟩ := exists_bump₀ Z Sg hV
@@ -312,7 +284,5 @@ theorem Appr_holds : Appr := fun k _ _ _ r Z hr Sg L hL _ => by
   have h := inH_rightTranslate_archimedean inH ha
   simp only [← e w hw lv] at h
   exact S.smul_mem _ ((mem _ _ (l2 h) (hT g)).2 h)
-
-theorem approximate_identities : ArtinGalois.BaseChangeLemmaOfInputs.ApproximationOfKernel := fun _ _ => Appr_holds
 
 end ArtinSoluble.X.A12.P3

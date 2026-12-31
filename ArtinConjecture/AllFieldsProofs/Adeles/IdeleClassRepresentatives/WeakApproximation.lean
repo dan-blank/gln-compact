@@ -41,10 +41,6 @@ lemma torsion_bound : ∃ γ : WithZero (Multiplicative ℤ), (∃ m : K, m ≠ 
     rw [map_mul] at h3
     exact absurd h3 (not_le.2 (mul_lt_of_lt_one_left (zero_lt_iff.2 hne) hπv))
 
-lemma isCompact_scalar_image_unitIdeles : IsCompact ((sc : (FiniteAdeles₆ K)ˣ → ArtinGalois.Z.FiniteAdelicGeneralLinear₂ K 1) ''
-    (ArtinAllFieldsLemmas.KatzUniquenessProfiniteness.units K : Set (FiniteAdeles₆ K)ˣ)) :=
-  (ArtinAllFieldsLemmas.KatzUniquenessProfiniteness.isCompact_units K).image continuous_sc
-
 variable {γ : WithZero (Multiplicative ℤ)}
 
 lemma finite_quot {m : K} (hm : m ≠ 0) (hγ : γ = w₀.valuation K m) :

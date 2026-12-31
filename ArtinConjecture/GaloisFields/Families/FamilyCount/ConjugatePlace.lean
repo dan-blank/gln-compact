@@ -46,13 +46,6 @@ theorem isConjugatePlace_conjugateFinitePlace (w : RamanujanSelberg.Pl k) : Unit
   have hy : y = cO x := NumberField.RingOfIntegers.ext (by rw [hxy, coe_integerConj₂])
   rw [mem_conjugateFinitePlace, hy, RingEquiv.symm_apply_apply]
 
-theorem conjPl_unique {w w' : RamanujanSelberg.Pl k} (h : UnitaryTraceFormula.IsConjugatePlace w w') : w' = conjugateFinitePlace w := by
-  apply IsDedekindDomain.HeightOneSpectrum.ext
-  ext y
-  rw [mem_conjugateFinitePlace, integerConj_symm]
-  have := h (cO y) y (by rw [coe_integerConj₂]; exact (NumberField.IsCMField.complexConj_apply_apply (K := k) (y : k)).symm)
-  exact this.symm
-
 theorem conjugateFinitePlace_involutive (w : RamanujanSelberg.Pl k) : conjugateFinitePlace (conjugateFinitePlace w) = w := by
   apply IsDedekindDomain.HeightOneSpectrum.ext
   ext y

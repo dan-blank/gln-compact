@@ -141,7 +141,4 @@ def chIso {G : Type} [Group G] {A : Rep R G} {B : Rep S G} (L : ArtinGaloisProof
   have := HomologicalComplex.Hom.isIso_of_components (ArtinGaloisProofs.ResCorCochainOperators.chD L)
   asIso (ArtinGaloisProofs.ResCorCochainOperators.chD L)
 
-theorem chIso_hom {G : Type} [Group G] {A : Rep R G} {B : Rep S G} (L : ArtinGaloisProofs.ResCorCochainOperators.SemilinearDown (e : S →+* R) B A)
-    (hL : Function.Bijective L.f) : (chIso L hL).hom = ArtinGaloisProofs.ResCorCochainOperators.chD L := rfl
-
 end ArtinGaloisProofs.MatchesRestrictScalars

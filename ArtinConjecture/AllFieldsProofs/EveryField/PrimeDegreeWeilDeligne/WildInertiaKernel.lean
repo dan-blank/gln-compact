@@ -10,9 +10,6 @@ open PadicHodge
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
-theorem apply_eq_self_of_deg_zero_of_tame {g : PadicHodge.Γ p} (hg : Deg g 0 0) {z : PadicHodge.Qp p} (t : TotallyRealModularity.FontaineLaffaille.h.Tm z) : g z = z :=
-  TotallyRealModularity.FontaineLaffaille.h.sep (t.g g) t (by simpa using hg z t.n.le)
-
 theorem unit_root {u : PadicHodge.Qp p} (hu : ‖u‖ ≤ 1) (h : ‖u ^ p - 1‖ < 1) : ‖u - 1‖ < 1 := by
   have hx : ‖u - 1‖ ≤ 1 := by
     rw [sub_eq_add_neg]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (by simp [hu])

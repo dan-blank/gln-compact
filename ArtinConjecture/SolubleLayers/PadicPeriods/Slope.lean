@@ -52,34 +52,4 @@ theorem norm_eq (ra : IsRepL H α) (rb : IsRepL H β) (ha : HasUnitPeriodEigenva
       simp only [Algebra.smul_def, map_mul]; linear_combination e - algebraMap (Qp p) (Qp p ⊗[ℤ_[p]] Bcris p) (d ^ m) * hx)
   exact (pow_left_inj₀ (by positivity) (by positivity) hm.1.ne').1 (by simpa [mul_pow, pow_mul] using congrArg norm this)
 
-theorem alwaysGeneric {A : Type} [AddCommGroup A] [Fintype A] {deg : Γ p → A} (sj : Function.Surjective deg)
-    (mul : ∀ s t, deg (s * t) = deg s + deg t) (h0 : ∀ s ∈ H, deg s = 0) {a b : A → ℤ} (ca : Crys H α) (cb : Crys H β)
-    (ha : ∀ s, HasHT H α s {a (deg s)}) (hb : ∀ s, HasHT H β s {b (deg s)}) (ne : ∑ τ, (a τ + 1 - b τ) ≠ 0) :
-    AlwaysGeneric H (ofChar (chr α / chr β)) := fun H' l o => by_contra fun h => by
-  obtain ⟨f, hf⟩ := SemistableCompatibility.LocalGlobalCompatOfFlag.exists_residueDegree_of_isOpen EichlerShimuraIwahori.rDw ca.1.1
-  obtain ⟨K, _, rfl⟩ := (PadicHodge.trans p).fixed H ca.1.1
-  let r : Γ p → K →ₐ[ℚ_[p]] Qp p := fun γ => γ.toAlgHom.comp K.val
-  have rs : Function.Surjective r := fun τ => ⟨.ofBijective (τ.liftNormal (Qp p)) (AlgHom.normal_bijective _ _ _ _),
-    AlgHom.ext (τ.liftNormal_commutes (Qp p))⟩
-  obtain ⟨D, rfl⟩ := (Function.factorsThrough_iff (f := r) deg).1 fun s t e => by
-    rw [← mul_inv_cancel_left s t, mul, h0 (s⁻¹ * t) fun x => s.symm_apply_eq.2 (AlgHom.congr_fun e x).symm, add_zero]
-  have key : ∀ {α : LRep p 1}, Crys K.fixingSubgroup α → ∃ c, EichlerShimuraIwahori.HasFrobeniusMatrix K.fixingSubgroup α f (Matrix.scalar _ c) := fun h => by
-    obtain ⟨M, hM⟩ := (EichlerShimuraIwahori.laws_holds p).ex _ _ _ f hf h
-    exact ⟨M 0 0, by convert hM; ext i j; simp [Subsingleton.elim i 0, Subsingleton.elim j 0]⟩
-  obtain ⟨c, hc⟩ := key ca
-  obtain ⟨d, hd⟩ := key cb
-  have e := EichlerShimuraIwahori.slope1T p K β f d (fun τ => b (D τ)) hf cb hd hb
-  have p0 : 0 < ‖(p : Qp p)‖ := norm_pos_iff.2 (NeZero.ne _)
-  rw [← norm_eq ca.1 cb.1 (hasFrobeniusMatrix_scalar_iff.1 hc) (hasFrobeniusMatrix_scalar_iff.1 hd) l o h, mul_pow, EichlerShimuraIwahori.slope1T p K α f c (fun τ => a (D τ)) hf ca hc ha,
-    ← pow_mul, ← zpow_natCast, ← zpow_add₀ p0.ne', zpow_right_inj₀ p0 (by
-      rw [← map_natCast (algebraMap ℚ_[p] (Qp p)), norm_algebraMap']; exact Padic.norm_p_lt_one.ne),
-    Nat.cast_mul, ← mul_add, mul_right_inj' (Nat.cast_ne_zero.2 hf.1.ne')] at e
-  have mean : ∀ k : A → ℤ, ∑ τ, k (D τ) = 0 → ∑ n, k n = 0 := fun k hk => by
-    have : ∑ n, ∑ τ, k (n + D τ) = 0 := Fintype.sum_eq_zero _ (sj.forall.2 fun s =>
-      (Fintype.sum_bijective (s.toAlgHom.comp ·) (Finite.injective_iff_bijective.1 fun _ _ e =>
-        AlgHom.ext fun x => s.injective (AlgHom.congr_fun e x)) _ _ (rs.forall.2 fun t => congrArg k (mul s t).symm)).trans hk)
-    rw [Finset.sum_comm] at this
-    simpa [fun m => show ∑ n, k (n + m) = _ from Equiv.sum_comp (.addRight m) k, Module.finrank_pos.ne'] using this
-  exact ne (mean _ (by simp [Finset.sum_add_distrib, e]))
-
 end ArtinSoluble.P.Slope

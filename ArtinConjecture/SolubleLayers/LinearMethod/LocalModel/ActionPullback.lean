@@ -149,16 +149,6 @@ theorem eventually_pull (a : Pole p ι) {ε : ℝ} (hε : 0 < ε) : ∀ᶠ A : G
   rw [show 𝔈.lin A.1 x i = x i + 𝔈.lin (A.1 - 1) x i by simp [Curve.lin, sub_smul, Matrix.one_apply]]
   exact (h i x k).le
 
-theorem pull_perm (e : Equiv.Perm ι) (α : M p ι) (a : Pole p ι) :
-    𝔈.pull (e.permMatrix (Q2 p)) α a = Equiv.Perm.sign e • α (subPole e a) := by
-  have hu : IsUnit (e.permMatrix (Q2 p)) := by simp [Matrix.isUnit_iff_isUnit_det]
-  rw [Symb.clm_ext (𝔈.pull (e.permMatrix (Q2 p))) (((Equiv.Perm.sign e : ℤ) : ℂ_[p]) • renameVariables e) (fun b => ?_) α, Units.smul_def, zsmul_eq_mul]
-  · rfl
-  show _ = ((Equiv.Perm.sign e : ℤ) : ℂ_[p]) • renameVariables e (.single b)
-  rw [pull_single 𝔈 hu, rename_single, ← Disc.inv_pows (D := 𝔈.disc ι), ← inv_perm e (Disc.isSys_pows _)]
-  congr 1; ext i x
-  simp [Curve.lin, Disc.pows, subPole, Disc.power]
-
 theorem pull_fromBlocks {B : Matrix κ κ (Q2 p)} (hA : IsUnit A) (hB : IsUnit B) (α : M p ι) (β : M p κ) :
     𝔈.pull (.fromBlocks A 0 0 B) (α.tmul β) = (𝔈.pull A α).tmul (𝔈.pull B β) := by
   set L := 𝔈.pull (.fromBlocks A 0 0 B)

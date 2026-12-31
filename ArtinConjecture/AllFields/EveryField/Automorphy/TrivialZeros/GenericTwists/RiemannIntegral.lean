@@ -87,10 +87,6 @@ theorem exists_push (c : IsCont A f) {φ : G → H} (cφ : Continuous φ) : ∃ 
     | single g a => rw [transition_single, Finset.sum_eq_single (g : H ⧸ U.toSubgroup) (fun b _ n => by simp [n]) (by simp)]; change _ = h g * _; simp [Finsupp.single_apply, h]
   · rw [← mul_sub]; exact Ideal.mul_mem_left _ _ (u _)
 
-theorem int_mapAdd (c : IsCont A f) (l : A →+ A') (k : ∀ e : ℕ, ∃ n : ℕ, ∀ a ∈ maximalIdeal A ^ n, l a ∈ maximalIdeal A' ^ e) {f' : G → A'}
-    (h : ∀ g a, l (f g * a) = f' g * l a) : int (mapAdd G l μ) f' = l (int μ f) := Has.eq fun e => (k e).elim fun n k =>
-  (has_int μ c n).mono fun U m => by simpa [riemannSum_apply, h] using k _ m
-
 variable [PComplete p A] {χ : G →* Aˣ} (s : ∀ g, (χ g).1 - 1 ∈ maximalIdeal A)
 include p s in
 theorem isCont_small : IsCont A fun g => (χ g).1 := isCont_char_iff.2 fun e =>

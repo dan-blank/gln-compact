@@ -12,9 +12,6 @@ def Kills (K : Set (List I)) (c : List I → M) : Prop := ∀ s ∈ K, c s = 0
 
 def miss (B : Set W) : Set (List W) := {s | ∀ y ∈ convexHull ℝ {v | v ∈ s}, y ∉ B}
 
-theorem mem_miss_zero {s : List W} : s ∈ miss {0} ↔ 0 ∉ convexHull ℝ {v | v ∈ s} :=
-  ⟨fun h m => h 0 m rfl, by rintro h _ m rfl; exact h m⟩
-
 theorem mem_miss {B C : Set W} {s : List W} (cv : Convex ℝ C) (h : ∀ v ∈ s, v ∈ C) (k : ∀ y ∈ C, y ∉ B) : s ∈ miss B :=
   fun y m => k y (convexHull_min h cv m)
 
@@ -111,25 +108,6 @@ theorem flat_eq {l : List ι} (h : ∀ i, i ∈ l) : (flat b l : Set W) = {0} :=
 
 theorem miss_half {B : Submodule ℝ W} {f : W →ₗ[ℝ] ℝ} {s : List W} (h : ∀ v ∈ s, f v < 0) : s ∈ miss (half B f) :=
   mem_miss (convex_halfSpace_lt f.isLinear 0) h fun _ l m => m.2.not_gt l
-
-theorem gen_simplex {x : W} (hx : ∀ i, b.repr x i < 0) : ∀ {l : List ι}, l.Nodup → Gen (miss (flat b l : Set W)) l.length (dl (l.map b ++ [x]))
-  | [], _ => gen_zero x
-  | i :: l, h => by
-    obtain ⟨ni, nd⟩ := List.nodup_cons.1 h
-    have ih := gen_simplex hx nd
-    refine ih.step (basis_mem_flat b ni) (by simp) (fun k => ?_) fun {M _ c} k => ?_
-    · rw [extend_delta]
-      let g : W →ₗ[ℝ] ℝ := ∑ j ∈ l.toFinset, b.coord j
-      have g1 : g x ≤ 0 := by simpa [g] using Finset.sum_nonpos fun j _ => (hx j).le
-      refine k _ (mem_miss (convex_halfSpace_lt (((g x - 1) / b.repr x i) • b.coord i - g).isLinear 0) (fun v m => ?_) fun y hy m => ?_)
-      · simp only [List.mem_append, List.mem_map, List.mem_singleton] at m
-        obtain ⟨j, m, rfl⟩ | rfl := m
-        · simp [g, Finsupp.single_apply, m, ne_of_mem_of_not_mem m ni]
-        · simp [(hx i).ne]
-      · have : g y = 0 := by simpa [g] using Finset.sum_eq_zero fun j hj => (mem_flat b).1 m.1 j (List.mem_toFinset.1 hj)
-        exact (mul_nonneg (div_nonneg_of_nonpos (by linarith : g x - 1 ≤ 0) (hx i).le) m.2).not_gt (by simpa [this] using hy)
-    · simpa [cob_cons] using ih.cyc (c := fun t => c (b i :: t)) fun s m =>
-        k _ (cons_miss (basis_mem_flat b ni) (by simp) fun y hy k => m y hy k.1)
 
 section
 variable {A : Type} [AddCommGroup A] (e : ι → A) (x : A)

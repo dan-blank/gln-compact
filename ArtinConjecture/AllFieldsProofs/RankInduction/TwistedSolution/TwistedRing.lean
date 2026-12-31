@@ -50,9 +50,6 @@ def πT : TwistedSquareZeroRing N l →+* C ⧸ N :=
 
 theorem πT_ιT (c : C) : πT N l (ιT N l c) = Ideal.Quotient.mk N c := by
   rw [ιT_eq]; show Ideal.Quotient.mk N ((pr N c 0 : sqz N) : DualNumber C).fst = _; rw [squareZeroPair_fst]
-theorem πT_εT (z : N) : πT N l (εT N l z) = 0 := by
-  show Ideal.Quotient.mk N ((pr N 0 z : sqz N) : DualNumber C).fst = 0; rw [squareZeroPair_fst, map_zero]
-
 theorem εT_mem (z : N) : εT N l z ∈ twKer N l :=
   Ideal.mem_map_of_mem _ (show Ideal.Quotient.mk N ((pr N 0 z : sqz N) : DualNumber C).fst = 0 by rw [squareZeroPair_fst, map_zero])
 

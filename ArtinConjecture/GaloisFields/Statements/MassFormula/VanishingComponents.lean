@@ -47,25 +47,6 @@ end defs
 def IsZeroOrIsotypic {k : Fld} [NumberField k] [IsCMField k] {Tw : Tower2 k} {n : ℕ} {i : ArtinGalois.PW.Fam Tw} (τ : ArtinGalois.PW.Mem Tw i)
     (ψ : RamanujanSelberg.G k (2 * n + 1) → ℂ) : Prop := ψ = 0 ∨ Iso τ ψ
 
-def IsotypicProjectionAllowingZero : Prop := Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∃ κ₀ : ℕ, ∀ κ ≥ κ₀, ∀ Tw : Tower2 k, Tw.N = 2 * n + 1 →
-  ∀ (S : Sys T Tw n gc g κ O) i, ∃ ψ : ArtinGalois.PW.Mem Tw i → RamanujanSelberg.G k (2 * n + 1) → ℂ, (∀ τ, IsZeroOrIsotypic τ (ψ τ)) ∧
-    (∀ x, g.θ (S.Φ i 0) x = ∑ᶠ τ, ψ τ x) ∧
-    ∀ μ, IsSupportedOffS T Tw n gc μ → (g.Z _).WhittakerCoefficientAt (g.θ (S.Φ i μ)) 1 =
-      ∑ᶠ τ : ArtinGalois.PW.Mem Tw i, (g.Z _).WhittakerCoefficientAt (ψ τ) 1 * mon T Tw n gc i μ ((W0 T Tw n gc).ev i τ).2
-
-def GlobalIdentityAllowingZero : Prop := Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∃ κ₀ : ℕ, ∀ κ ≥ κ₀, ∀ Tw : Tower2 k, Tw.N = 2 * n + 1 →
-  ∀ S : Sys T Tw n gc g κ O, ∃ a : ℂ, ∀ i f Φs Φi, LocData S i f Φs Φi →
-    ∀ ψ : ArtinGalois.PW.Mem Tw i → RamanujanSelberg.G k (2 * n + 1) → ℂ, (∀ τ, IsZeroOrIsotypic τ (ψ τ)) → (∀ x, g.θ (S.Φ i 0) x = ∑ᶠ τ, ψ τ x) →
-    ∀ τ (π : Form k), Match T gc Tw n i τ π →
-      (g.Z _).WhittakerCoefficientAt (ψ τ) 1 * (((W0 T Tw n gc).Res π : ℝ) : ℂ) = a * AsC (W0 T Tw n gc) 1 π 0 * wtP (T := T) (gc := gc) g Φs τ
-
-def TensorFactorisationAllowingZero : Prop := GlobalUnfoldingIdentity → Per → Norm → Arch → Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O =>
-  ∃ κ₀ : ℕ, ∀ κ ≥ κ₀, ∀ Tw : Tower2 k, Tw.N = 2 * n + 1 → ∀ S : Sys T Tw n gc g κ O,
-  ∃ (c : ℂ) (E : Finset (places k).V), ∀ i f Φs Φi, LocData S i f Φs Φi →
-    ∀ ψ : ArtinGalois.PW.Mem Tw i → RamanujanSelberg.G k (2 * n + 1) → ℂ, (∀ τ, IsZeroOrIsotypic τ (ψ τ)) → (∀ x, g.θ (S.Φ i 0) x = ∑ᶠ τ, ψ τ x) →
-    ∀ Sg, Large T Tw n gc g i f Φs Φi E Sg → ∀ τ (π : Form k), Match T gc Tw n i τ π →
-      (g.Z _).WhittakerCoefficientAt (ψ τ) 1 * (PartialRankinSelbergResidue (base T) Sg π : ℂ) = c * PartialAsaiContinuation (base T) Sg 1 π 0 * ∏ v ∈ Sg, weightAtPlace T Tw n gc g Φs Φi τ v
-
 def Orth : Prop := Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∀ κ (Tw : Tower2 k), Tw.N = 2 * n + 1 →
   ∀ (S : Sys T Tw n gc g κ O) i (ψ : ArtinGalois.PW.Mem Tw i → RamanujanSelberg.G k (2 * n + 1) → ℂ), (∀ τ, IsZeroOrIsotypic τ (ψ τ)) →
     (∀ x, g.θ (S.Φ i 0) x = ∑ᶠ τ, ψ τ x) → ∀ τ (φ : RamanujanSelberg.G k (2 * n + 1) → ℂ), Iso τ φ →
@@ -96,9 +77,6 @@ def Prod : Prop := Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O
 def FinVol : Prop := Hyps → ∀ (k : Fld) [NumberField k] [IsCMField k] (g : GlobalChoices k) (N : ℕ),
   (g.Z N).μ ((g.Z N).D ∩ determinantSlab₂) < ⊤
 
-def HeckeOrth : Prop := Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∀ (Tw : Tower2 k), Tw.N = 2 * n + 1 →
-  ∀ i (τ τ' : ArtinGalois.PW.Mem Tw i) (ψ φ : RamanujanSelberg.G k (2 * n + 1) → ℂ), τ' ≠ τ → Iso τ' ψ → Iso τ φ → peterssonProduct g ψ φ = 0
-
 def LocalValueUnique : Prop := Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∀ (Tw : Tower2 k), Tw.N = 2 * n + 1 →
   ∀ i (τ : ArtinGalois.PW.Mem Tw i),
   (∀ (v : (places k).V) (h : (places k).split v) (Φv : Matrix (Fin (2 * n + 1)) (Fin (2 * n + 1)) (g.Qs v h).x.K → ℂ)
@@ -110,13 +88,5 @@ def LocalValueUnique : Prop := Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ 
     IsFormOfMember τ φ → ArtinGalois.Aut.Loc (g.Qi v h).w φ σ → (g.Qi v h).IsInertWhittakerValue (nμ (g.Qi v h) (2 * n)) Φv σ b →
     IsFormOfMember τ φ' → ArtinGalois.Aut.Loc (g.Qi v h).w φ' σ' → (g.Qi v h).IsInertWhittakerValue (nμ (g.Qi v h) (2 * n)) Φv σ' b' → b = b'
 
-def J : Prop := ResId → ResPos → MassUniq → IsotypicProjectionAllowingZero → AtS → GlobalUnfoldingIdentity → Per → Norm → Arch → Unr → Loc2 → Riesz → FinVol →
-  HeckeOrth → LocalValueUnique → ArtinGalois.AutomorphicHeckeAnalysis.SpectralMassPieces.YId
-def GlobalMassOfPieces : Prop := Per → Norm → GlobalUnfoldingIdentity → Arch → Unr → Loc2 → Riesz → FinVol → HeckeOrth → LocalValueUnique → ArtinGalois.BaseChangeLemmaOfInputs.GlobalIdentityOfResiduePositive
-def XLoc2 : Prop := ArtinGalois.AdelicMeasuresSpectralDensities.Unimod → FinVol → Loc2
-def XRiesz : Prop := ArtinGalois.AdelicMeasuresSpectralDensities.Unimod → FinVol → Orth → Loc2 → Riesz
-def FiniteVolumeHeckeOrthogonality : Prop := ArtinGalois.AdelicMeasuresSpectralDensities.Unimod → FinVol ∧ HeckeOrth
 def LocalValueUniqueClaim : Prop := LocalValueUnique
-def OrthogonalityOfHeckeOrthogonality : Prop := FinVol → HeckeOrth → Orth
-def XProj0 : Prop := ArtinGalois.AutomorphicHeckeAnalysis.Sp.ThC → ArtinGalois.AutomorphicHeckeAnalysis.Sp.ThetaTranslateAdmissible → ArtinGalois.AutomorphicHeckeAnalysis.Sp.CuspFormFiniteEigenSum → ArtinGalois.AutomorphicHeckeAnalysis.Sp.ThetaComponentMemFamily → IsotypicProjectionAllowingZero
 end ArtinGalois.AutomorphicHeckeAnalysis.Mt

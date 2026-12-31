@@ -6,7 +6,7 @@ open NumberField Filter MeasureTheory Topology
 open scoped Classical ENNReal InnerProductSpace
 noncomputable section
 namespace ArtinGaloisProofs.HeckeSpectralMeasurePair
-open ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities ArtinGalois.AutomorphicHeckeAnalysis
+open ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities
 
 theorem spectralMeasureExists_holds : SpecThm → SpectralMeasureExists := by
   intro hST k _ _ _ r Z hr Sg w hc hi hk hm
@@ -22,8 +22,3 @@ theorem spectralMeasureExists_holds : SpecThm → SpectralMeasureExists := by
     exact ⟨t, fun i => ann_ne (v := v) ht i, e⟩⟩
 
 end ArtinGaloisProofs.HeckeSpectralMeasurePair
-
-theorem ArtinGalois.BaseChangeLemmaOfInputs.spectralMeasureExistsReduction_holds : ArtinGalois.BaseChangeLemmaOfInputs.SpectralMeasureExistsReduction := by
-  unfold ArtinGalois.BaseChangeLemmaOfInputs.SpectralMeasureExistsReduction
-  intro _ hST _
-  exact ArtinGaloisProofs.HeckeSpectralMeasurePair.spectralMeasureExists_holds hST

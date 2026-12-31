@@ -59,10 +59,6 @@ def LinCount : Prop :=
 
 end
 
-def LinCountC : Prop := ∀ (q : ℕ) [Fact q.Prime], LinCount q
-def LevEqC : Prop := ∀ (q : ℕ) [Fact q.Prime], LevEq q
-def DualInvC : Prop := ∀ (q : ℕ) [Fact q.Prime], DualInv q
-def H0GrowC : Prop := ∀ (q : ℕ) [Fact q.Prime], H0Grow q
 def H1CardLowerBoundAllPrimes : Prop := ∀ (q : ℕ) [Fact q.Prime], H1CardLowerBound q
 def H1CardUpperBoundAllPrimes : Prop := ∀ (q : ℕ) [Fact q.Prime], H1CardUpperBound q
 

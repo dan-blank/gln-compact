@@ -18,15 +18,6 @@ theorem exists_isUpOperator (h : TwAt D c W0 n 𝔞 cc) (hπ : IsUnif π) :
     exact isDoubleCosetOperatorOnReps_dop (comm_z c W0 n 𝔞 cc h w π (unif_ne hπ) _ ht)
   · exact ⟨0, hπ, fun t ht' => absurd ⟨t, ht'⟩ ht⟩
 
-theorem exists_isPartialUpOperator₂ (h : TwAt D c W0 n 𝔞 cc) (hπ : IsUnif π) (i : ℕ) :
-    ∃ ψ, IsPartialUpOperator D (LevelSubgroup D n cc) (coefficientModuleRep D c W0 n 𝔞 cc) w i π (normalisedDiagonalAction D c W0 n 𝔞 w i π) ψ := by
-  by_cases ht : ∃ t, IsLocAt D w (Matrix.diagonal (partialOperatorDiagonal w i π)) t
-  · obtain ⟨t, ht⟩ := ht
-    refine ⟨doubleCosetOperatorBy D _ _ t (normalisedDiagonalAction D c W0 n 𝔞 w i π), hπ, fun t' ht' => ?_⟩
-    rw [locAt_unique ht' ht]
-    exact isDoubleCosetOperatorOnReps_dop (comm_normalisedDiagonalAction_partialOperatorDiagonal c W0 n 𝔞 cc h w i π (unif_ne hπ) _ ht)
-  · exact ⟨0, hπ, fun t ht' => absurd ⟨t, ht'⟩ ht⟩
-
 theorem qM_baseChange_comm (h : 𝔞 ≤ 𝔟) (f : DescendedBasicLattice c W0 →ₗ[c.O] DescendedBasicLattice c W0) (m : LatticeCoefficientModule D c W0 n 𝔞) :
     coefficientModuleReduction W0 h (f.baseChange (LevelWeightDiamondAlgebra D c n ⧸ 𝔞) m) = f.baseChange (LevelWeightDiamondAlgebra D c n ⧸ 𝔟) (coefficientModuleReduction W0 h m) := by
   induction m using TensorProduct.induction_on with

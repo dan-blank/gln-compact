@@ -366,10 +366,6 @@ theorem desc_art_loc {χ : F.G →* Aˣ} (hχ : S.Has χ) {v : F.Prime} (hv : v 
   rw [cl, dif_pos g.2]
   rfl
 
-theorem χ_mul_zero (h : IsLocPt b S P) (h0 : P.t = 0) (i : Fin (n + 1)) (g g' : F.G) : P.χ i (g * g') = P.χ i g * P.χ i g' := by
-  simp only [GPt.χ, h.mul, groupMul_y_eq_algebraMul, h0]
-  exact twistedMul_zero_diag_eq_mul _ _ i
-
 theorem toTorus_sum (h : IsLocPt b S P) (hS : S.IsDeep) (ι : O →+* A) (h0 : P.t = 0) (χ : Fin (n + 1) → F.G →* Aˣ)
     (hχ : ∀ i g, χ i g = P.χ i g) :
     (∀ i, S.Has (χ i)) ∧ P.ToTorus b S ι (.id A) (Pt.ofChr ι (S.sum χ)) ∧ P.InOrder S (S.sum χ) ⊥ := by

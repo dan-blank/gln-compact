@@ -221,9 +221,6 @@ theorem artinianLocalPoints_of_trace_eq_one (hσ : ρ.trace D.σK = 1) : Artinia
     rw [Det.trace, (h.familyAxisAndDeterminant_holds hY).conj_dual γ hγ hE]; exact (ht hr (ι k)⁻¹).symm)) hP₀ h0
   exact ⟨P, hP, fun g g' e => by rw [← h1]; exact congrArg (r · * P) (Subtype.ext e)⟩
 
-theorem irreducibleAndUnique_of_slices (Z : Slices Y) : IrreducibleAndUniqueUpToConjugacy Y ρ := h.irreducibleAndUnique_of_trace_eq_one hY (h.trace_σ Z)
-theorem artinianLocalPoints_of_slices (Z : Slices Y) : ArtinianLocalPointsProperty Y ρ := h.artinianLocalPoints_of_trace_eq_one hY (h.trace_σ Z)
-
 end IsRho
 
 end ArtinSoluble.R

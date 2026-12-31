@@ -74,11 +74,6 @@ theorem inv_deep (hα : IsTwist α) (hq : q.IsDeep K) (hu : q.w.I ≤ K) (hc : c
 theorem IsTwist.isSmooth (hα : IsTwist α) : Smooth α := fun m =>
   (ev_tw hα.1).exists.imp fun _ h g hg => (hα.2 g m).trans (h g hg m)
 
-theorem trace_add (hM : IsTorsionKilledByPow p M) (hc : c ∈ Z2 ρ w.D) (hc' : c' ∈ Z2 ρ w.D) :
-    trace ρ w (c + c') = trace ρ w c + trace ρ w c' := by
-  rw [trace, trace, trace, ← inv_add (isTwist_twist _ _) (z2_mkQ hM hc) (z2_mkQ hM hc')]
-  exact inv_congr fun a b _ _ => map_add _ _ _
-
 theorem inv_of_trace (hM : IsTorsionKilledByPow p M) (hA : IsTorsionKilledByPow p A) (f : M →+ A)
     (hf : ∀ g : K.toSubgroup, (g : 𝔾 p) ∈ w.D → ∀ m, f (ρ g m) = pmul (eps p g : ℤ_[p]) (f m)) (hc : c ∈ Z2 ρ w.D) {m : M}
     (hm : trace ρ w c = (coinvRel ρ w).mkQ m) : inv w (fun a b => f (c a b)) = f m := by
@@ -135,32 +130,6 @@ theorem trace_eq_zero_iff (hρ : Smooth ρ) (hM : IsTorsionKilledByPow p M) (hc 
   refine (b2_iff rfl (ag_self_amb σ') e).2 ((localDuality_limitField K w).two dl zD fun y hy => ?_)
   refine ((e.comp y).inv du.tors (dl.z2 hy zD)).symm.trans ((inv_of_trace (m := 0) fin'.3 du.tors y (fun g hg m => ?_) z' t0).trans y.map_zero)
   rw [← ag_self_amb]; exact dl.equiv_inv hy g ⟨hg, g.2⟩ m
-
-theorem trace_surj (hρ : Smooth ρ) (hM : IsTorsionKilledByPow p M) (x : M ⧸ coinvRel ρ w) :
-    ∃ c ∈ Z2 ρ w.D, trace ρ w c = x := by
-  obtain ⟨m, rfl⟩ := Submodule.mkQ_surjective _ x
-  obtain ⟨N, σ, l, fin, hσ⟩ := exists_fin hρ hM (Set.finite_singleton m)
-  let T := (AddMonoidHom.mk' (fun c : Z2 σ w.D => trace σ w c.1) fun a b => trace_add fin.3 a.2 b.2).range
-  suffices (coinvRel σ w).mkQ ⟨m, l rfl⟩ ∈ T from this.elim fun c h =>
-    ⟨_, z2_map c.2 N.subtype fun g _ => hσ g, trace_map fin.3 hM N.subtype (fun g _ => hσ g) c.2 h⟩
-  obtain ⟨n, hn⟩ := fin.3
-  have := fin.1
-  let π := (QuotientAddGroup.mk' T).comp (coinvRel σ w).mkQ.toAddMonoidHom
-  have sπ : Function.Surjective π := (QuotientAddGroup.mk'_surjective T).comp (Submodule.mkQ_surjective _)
-  have := Finite.of_surjective π sπ
-  refine (QuotientAddGroup.eq_zero_iff _).1 (eq_zero_of_hom (n := p ^ n) (sπ.forall.2 fun x => by rw [← map_nsmul, hn, map_zero]) _ fun f => ?_)
-  obtain ⟨τ, du⟩ := exists_dual fin hn
-  have dl := du.pt.mono (inf_le_right (a := w.D))
-  have hy : f.comp π ∈ H0 (amb τ) (w.D ⊓ K) := (all_iff rfl).2 fun g hg => by
-    rw [ag_self_amb]; ext x
-    obtain ⟨x, rfl⟩ := (σ.apply_bijective g).2 x
-    exact (du.equiv g x _).trans ((congrArg (f.comp (QuotientAddGroup.mk' T)) (mkQ_equiv (ρ := σ) fin.3 g hg x)).trans
-      (map_pmul (IsTorsionKilledByPow.quot fin.3 _) du.tors _ _ _)).symm
-  refine DFunLike.congr_fun ((localDuality_limitField K w).zero dl _ hy fun C z => ?_) ⟨m, l rfl⟩
-  have zc := (z2_iff rfl (ag_self_amb σ) z.1.e2).2 z
-  refine ((dl.z2 hy z).1.e2.inv du.tors (dl.z2 hy z)).symm.trans
-    ((inv_map (isTwist_twist _ _) du.tors (f.comp (QuotientAddGroup.mk' T)) (z2_mkQ fin.3 zc)).trans ?_)
-  exact (congrArg f ((QuotientAddGroup.eq_zero_iff (N := T) _).2 ⟨⟨_, zc⟩, rfl⟩)).trans f.map_zero
 
 theorem mem_B2_of_unram (hρ : Smooth ρ) (hM : IsTorsionKilledByPow p M) (hI : TrivialOn ρ w.I) (hc : c ∈ Z2 ρ w.D)
     (hu : Unram2 w.D w c) : c ∈ B2 ρ w.D := unram_mem_B2 hρ hM hI hc hu

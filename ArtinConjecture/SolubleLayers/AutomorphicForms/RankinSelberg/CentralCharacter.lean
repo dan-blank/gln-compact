@@ -117,6 +117,4 @@ theorem cenF (T : Tree) (I : ArtinGalois.BaseChangeLemmaOfInputs.CenInf) : Artin
     F8B_cen.mul_scalarMatrix_comm, cen, CentralCharacter₃.toIdele_complexUnit, ← ha, ← hb] at this
   exact Units.ext ((mul_right_cancel₀ hg this).trans (Complex.exp_eq_one_iff.2 ⟨a, by simp [un]; ring⟩))
 
-theorem centralCharacter_trivial_of_polarised : ArtinGalois.BaseChangeLemmaOfInputs.FiniteCentralCharacterOfInputs := fun _ T _ _ _ _ _ => cenF T
-
 end ArtinSoluble.X.A12

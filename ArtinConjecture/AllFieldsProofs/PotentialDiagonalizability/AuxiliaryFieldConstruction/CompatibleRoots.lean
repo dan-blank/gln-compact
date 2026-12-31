@@ -116,25 +116,6 @@ theorem bez {n : ℕ} (hn : 0 < n) :
   push_cast at this ⊢
   linear_combination -this
 
-omit hp in
-theorem zpow_split {T : F} {m : ℕ} {π : F} (hT : T ^ m = π) (X : ℤ) : T ^ ((m : ℤ) * X) = π ^ X := by
-  rw [zpow_mul, zpow_natCast, hT]
-
-theorem compatibleRoot_pow {t ρ : ℕ → F} {π : F} (hπ : π ≠ 0) (htD : ∀ n, t n ^ PartialProductDenominator p n = π) (hρ : ∀ a, ρ a ^ p ^ a = π)
-    {n : ℕ} (hn : 0 < n) : rr p t ρ n ^ n = π := by
-  have hm := oc_pos_of_pos hp hn
-  have hT := Tm_pow_eq_of_coprime hp htD hm (coprime_primeToPart hp hn)
-  have hR := hρ (vp p n)
-  have e := bez hp hn
-  set A := Nat.gcdA (p ^ vp p n) (primeToPPart₂ p n)
-  set B := Nat.gcdB (p ^ vp p n) (primeToPPart₂ p n)
-  have hn' : ((n : ℕ) : ℤ) = ((p ^ vp p n : ℕ) : ℤ) * (primeToPPart₂ p n : ℤ) := by
-    rw [← Nat.cast_mul]; exact congrArg _ (pow_factorization_mul_primeToPart hp n).symm
-  rw [rr, ← zpow_natCast, mul_zpow, ← zpow_mul, ← zpow_mul, hn',
-    show A * (((p ^ vp p n : ℕ) : ℤ) * (primeToPPart₂ p n : ℤ)) = (primeToPPart₂ p n : ℤ) * (A * ((p ^ vp p n : ℕ) : ℤ)) by ring,
-    show B * (((p ^ vp p n : ℕ) : ℤ) * (primeToPPart₂ p n : ℤ)) = ((p ^ vp p n : ℕ) : ℤ) * (B * (primeToPPart₂ p n : ℤ)) by ring,
-    zpow_split hT, zpow_split (m := p ^ vp p n) hR, ← zpow_add₀ hπ, e, zpow_one]
-
 theorem compatibleRoot_one {t ρ : ℕ → F} {π : F} (hπ : π ≠ 0) (ht : ∀ n, t (n + 1) ^ primeToPPart₂ p (n + 1) = t n) (ht0 : t 0 = π)
     (hρ0 : ρ 0 = π) : rr p t ρ 1 = π := by
   have e := bez (p := p) hp Nat.one_pos

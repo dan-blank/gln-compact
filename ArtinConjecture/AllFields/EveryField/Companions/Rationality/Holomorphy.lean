@@ -34,9 +34,6 @@ theorem IsRow.under_on {U} (le : U ⊆ 𝒯.hyp t C m) (af : Chars.Affinoid U) :
   change ((∏ σ, LocalCharacterWeights.char C σ ^ m σ) x.det).val * (χ (𝒯.S.π x.det))⁻¹.val * _ = _
   rw [mul_mul_mul_comm, mul_inv_cancel₀ (Units.ne_zero _), one_mul, Units.val_inv_eq_inv_val]
 
-theorem IsRow.under {r : ℝ} (lt : r < 1) : ∃ k c, ∀ χ ∈ 𝒯.hyp t C m ∩ Chars.ball C .univ r, An.Under (An.doms N K t k) c (quo f χ) :=
-  letI : NormedAlgebra ℚ_[p] C := .restrictScalars ℚ_[p] (PadicAlgCl p) C
-  h.under_on Set.inter_subset_left ((Chars.affinoid_ball (p := p) lt).mono Set.inter_subset_right)
 theorem IsRow.under_at {χ} (mem : χ ∈ 𝒯.hyp t C m) : ∃ k c, An.Under (An.doms N K t k) c (quo f χ) :=
   have ⟨k, c, u⟩ := h.under_on (Set.singleton_subset_iff.2 mem) (.singleton χ)
   ⟨k, c, u χ rfl⟩

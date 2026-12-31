@@ -10,11 +10,6 @@ def HasBoundedWeilImage {x : LocalCorrespondence.LF} {n : ℕ} (V : LocalCorresp
 
 def BoundedImageNoMonodromy : Prop := ∀ (x : LocalCorrespondence.LF) (n : ℕ) (V : LocalCorrespondence.WD x n), HasBoundedWeilImage V → V.N = 0
 
-def StepBd : Prop := AllL fun _ _ r => AllExt fun F K _ _ _ _ _ => IsTotallyComplex F → IsGalois F K → (Module.finrank F K).Prime →
-  ∀ (A : RamanujanSelberg.RealIsobaricSum F) (A' : RamanujanSelberg.RealIsobaricSum K) (φ : Fam F) (X : Fam K), IsSum A → IsSum A' →
-  EqAtAlmostAllPlaces (isobaricSumDatum A') (res K (isobaricSumDatum A)) → OfSum r A φ → OfSum r A' X →
-  ∀ w : RamanujanSelberg.Pl K, (HasBoundedWeilImage (φ.fin (w.under (𝓞 F))) ↔ HasBoundedWeilImage (X.fin w))
-
 def StepCond : Prop := AllL fun _ ε r => AllExt fun F K _ _ _ _ _ => IsTotallyComplex F → IsGalois F K → (Module.finrank F K).Prime →
   ∀ (n : ℕ) (w : RamanujanSelberg.Pl K), ∃ C : ℕ, ∀ (A : RamanujanSelberg.RealIsobaricSum F) (A' : RamanujanSelberg.RealIsobaricSum K) (φ : Fam F) (X : Fam K), IsSum A → IsSum A' →
   EqAtAlmostAllPlaces (isobaricSumDatum A') (res K (isobaricSumDatum A)) → OfSum r A φ → OfSum r A' X → φ.n = n →
@@ -40,7 +35,4 @@ def TopSupp : Prop := ArtinGalois.RamifiedPlaceBounds.RamifiedBaseChangeInputs �
   (u.under (𝓞 k) ∈ Tw.Sd → ∀ {ι : Type} [Fintype ι] (d : ι → ℕ) (U : ∀ i, LocalCorrespondence.WD (LocalCorrespondence.lf u) (d i))
     (s : ι → ℂ), LocalCorrespondence.WD.IsSum U s (X.fin u) → ∀ i, 0 < d i → M ≤ ArtinGalois.AutomorphicAnalyticInputs.weilDeligneArtinConductor ε (U i))
 
-def LocBdJ : Prop := BoundedImageNoMonodromy → StepBd → StepEx → TopSupp → ArtinGalois.RamifiedPlaceBounds.LocBdW
-def RamifiedConductorBoundOfSteps : Prop := StepCond → StepEx → TopSupp → ArtinGalois.RamifiedPlaceBounds.RamifiedConductorPartBound
-def MemCondJ : Prop := ArtinGalois.BaseChangeIntermediate.VirtualStrongMultiplicityOne → StepCond → StepEx → TopSupp → ArtinGalois.RamifiedPlaceBounds.MemCondW
 end ArtinGalois.BoundedStepLemmas

@@ -360,12 +360,7 @@ theorem thetaCuspFormExpansion_of (hF : HeckeDoubleCosetFinite) (hM : MemShape) 
   refine Finset.sum_congr rfl fun τ _ => Finset.sum_congr rfl fun j _ => ?_
   ring
 
-theorem assembleF (hTh : ThX) (hE : ThetaCuspFormExpansion) : ArtinGalois.BaseChangeLemmaOfInputs.FSpecN := fun hM => assemble' hTh hE (spM_shape hM)
-
-theorem assembleG (hTh : ThX) (hE : ThetaCuspFormExpansion) : ArtinGalois.BaseChangeLemmaOfInputs.GSpecN := fun _ => assembleF hTh hE
-
 theorem assembleFin (hI : Inv) (hA : ThetaHeckeWordExpansion) (hF : HeckeDoubleCosetFinite) (hD : TranslatedThetaFiniteDecomposition) : ArtinGalois.BaseChangeLemmaOfInputs.GSpecN :=
   fun _ hM => assemble' (th_of hI hA) (thetaCuspFormExpansion_of hF hM hD) (spM_shape hM)
 
-theorem assembleG' (hI : Inv) (hA : ThetaHeckeWordExpansion) (hE : ThetaCuspFormExpansion) : ArtinGalois.BaseChangeLemmaOfInputs.GSpecN := assembleG (th_of hI hA) hE
 end ArtinGaloisProofs.ThetaSpectralExpansion

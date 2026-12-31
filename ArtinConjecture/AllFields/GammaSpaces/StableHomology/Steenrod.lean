@@ -6,10 +6,6 @@ namespace ArtinAllFields.GammaSpaceModel.Cross
 
 variable (R : Type) [CommRing R]
 
-theorem finite_H [Finite R] (i : ℕ) (X : GammaSet₂) (h : ∀ K, Finite (X.obj K)) : Finite ((H R i).obj (disc.obj X)) :=
-  @Finite.of_equiv _ _ (finite_T (isZero_T_sigmaCorepresentable R) i ((freeM R).obj X) fun _ => inferInstance)
-    ((torIso R i).app X).symm.toLinearEquiv.toEquiv
-
 lemma exists_witness_aux {V W : Type} [AddCommGroup V] [AddCommGroup W] (f g : V →+ W) :
     ∃ s : ∀ K : FinPt, (K →₀ V) →+ (K.wedge K →₀ W),
       (∀ K L (u : K ⟶ L) x, s L (push V u x) = push W (wedgeSelfMap u) (s K x)) ∧

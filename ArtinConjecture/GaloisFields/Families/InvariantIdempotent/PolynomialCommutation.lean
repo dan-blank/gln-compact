@@ -58,10 +58,6 @@ theorem chainHomotopic_mul_right {t t' : ∀ i, Matrix (Fin (rk i)) (Fin (rk i))
   · simp only; rw [← Matrix.sub_mul, h0, Matrix.mul_assoc, Matrix.mul_assoc, hu 0]
   · simp only; rw [← Matrix.sub_mul, hs i, Matrix.add_mul, Matrix.mul_assoc, Matrix.mul_assoc, Matrix.mul_assoc, hu (i+1)]
 
-theorem chainHomotopic_mul_of_isChain {t t' u u' : ∀ i, Matrix (Fin (rk i)) (Fin (rk i)) R} (ht : IsChain d t) (hu' : IsChain d u')
-    (h1 : ChainHomotopic d t t') (h2 : ChainHomotopic d u u') : ChainHomotopic d (fun i => t i * u i) (fun i => t' i * u' i) :=
-  chainHomotopic_of_homotopic_of_homotopic d (chainHomotopic_mul_left d t ht h2) (chainHomotopic_mul_right d u' hu' h1)
-
 theorem chain_add {t u : ∀ i, Matrix (Fin (rk i)) (Fin (rk i)) R} (ht : IsChain d t) (hu : IsChain d u) :
     IsChain d (fun i => t i + u i) := fun i => by simp only [Matrix.mul_add, Matrix.add_mul, ht i, hu i]
 

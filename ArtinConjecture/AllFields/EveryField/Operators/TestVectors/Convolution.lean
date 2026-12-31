@@ -95,13 +95,6 @@ theorem co : (productCylinder 𝔉 Ψ (cover Φ' w)).IsCo fun r x => η (r.map (
 
 theorem isCo : Ψ.IsCo fun s b => hco 𝔉 D f ℓ ℓ' w e η s (k b) := prism_isCo h.pull.base (h.cylinder hf).base ((h.cylinder hf).isCo_pull hf (h.co hη))
 
-theorem isCo_op : Ψ.IsCo fun s b => 𝔉.pull D f ℓ' η s (op w e (k b)) := by
-  have i : Ψ.IsMap (cylinderSystem Ψ) id .inr id := ⟨by simp, fun _ _ => ⟨by simp, by simp⟩, by simp, by simp, by simp⟩
-  convert i.isCo ((h.cylinder hf).isCo_pull hf (h.co hη)) using 3
-  symm; refine Fib.pull_eq_of_coef Sum.inr fun u _ t r _ => congrArg₂ η ?_ ?_
-  · simp [comp_def, Prod.map]
-  · ext; simp [Pl.coef, op, comp_def, Finset.smul_sum]
-
 theorem homotopy [DifferentialGrading M] {n : ℤ} (hom : IsHom n (Φ'.desc η)) : let H := Ψ.desc fun s b => hco 𝔉 D f ℓ ℓ' w e η s (k b)
     Deg (D + n + 1) H ∧ ∀ s, ∀ b ∈ Ψ.sub s,
       𝔉.pull D f ℓ (fun r x => η r (op w e x)) s (k b) - 𝔉.pull D f ℓ' η s (op w e (k b)) = d (H (Ψ.of s b)) + H (d (Ψ.of s b)) := by

@@ -11,11 +11,6 @@ open CategoryTheory _root_.ArtinAllFields.EF.Sh _root_.ArtinAllFields.Cx _root_.
 variable {p N : ℕ} [Fact p.Prime] {K R ι : Type} [Fintype ι] [Field K] [NumberField K] [CommRing R] [Algebra ℤ_[p] R]
   {g : ι → Gen K} {η : ι → Polynomial R} {I : Ideal R} (X : Side p K) {δ : Fin N → (Af K)ˣ →* Rˣ}
 
-theorem localMatrix_part_primeSet (a : GA K N) (j : ι) : evG (g j).w (part (pQ g) a) = evG (g j).w a := by rw [evalGL_part, if_pos ⟨j, rfl⟩]
-
-theorem part_primeSet_mem_iwahoriLevel {q : GA K N} (h : q ∈ iwQ p N g) : part (pQ g) q ∈ iwQ p N g :=
-  mem_iwahoriLevel_iff_localMatrix.2 fun j => by rw [localMatrix_part_primeSet]; exact mem_iwahoriLevel_iff_localMatrix.1 h j
-
 theorem mem_iwahoriLevel_and_weight_eq_one_of_trivial {c : GA K N} (h : ∀ j, evG (g j).w c = 1) : c ∈ iwQ p N g ∧ Up g c ∧ wtB X δ g c = 1 := by
   refine ⟨mem_iwahoriLevel_iff_localMatrix.2 fun j => by rw [h]; exact one_mem _, fun j => by rw [h]; exact Matrix.blockTriangular_one, ?_⟩
   have e : part (pQ g) c = part (pQ g) 1 := ga_ext fun v => by

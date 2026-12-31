@@ -133,9 +133,6 @@ theorem mk_eq_zero {c : W} (hker : RingHom.ker φ = Ideal.span {c}) (M : ModuleC
     obtain ⟨y, rfl⟩ := mem_cm.1 hx
     rw [LinearMap.map_smulₛₗ, show φ c = 0 from RingHom.mem_ker.1 (hker ▸ Ideal.mem_span_singleton_self c), zero_smul]
 
-theorem mk_map {M N : ModuleCat.{0} W} (f : M ⟶ N) (x : M) :
-    ((ModuleCat.extendScalars φ).map f).hom (mk φ M x) = mk φ N (f.hom x) := rfl
-
 variable {C P : ModuleComplexCategory W}
 
 theorem mk_d (a b : ℕ) (x : C.X a) :

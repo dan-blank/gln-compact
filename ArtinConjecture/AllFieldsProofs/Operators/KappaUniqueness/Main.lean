@@ -296,19 +296,4 @@ theorem kappa_eq_of_testFunctions (Q : ArtinSoluble.L.Op.Quad p k 𝔈) {κ κ''
   exact Finset.sum_congr rfl fun q _ => by rw [key q]
 
 
-theorem kappa_main (Q : ArtinSoluble.L.Op.Quad p k 𝔈) {κ κ'' : Set ((Z2 p)ˣ × (Z2 p)ˣ) → E.𝔸 Λ} (h : IsKappa F s a b S Λ κ)
-    (d : ArtinAllFields.Kron.IsDist .univ κ'') (junk : ∀ U, ¬ IsClopen U → κ'' U = 0)
-    (eq : ∀ (β : Pole p (F.Idx a) × Pole p (F.Idx b)) D, IsRow F s β D → ∀ f, IsCont (E.𝕀 Λ) f → RadInv f →
-      (∀ m ∈ radInt K a b, ∀ g, f (g * rad m) = f g) → support f ⊆ cpt K (a + b) →
-      HasAdicSumModPowers (fun α => algebraMap (Witt p) Λ (D α) • mu F s S Λ f α)
-        (adic (E.𝕀 Λ) κ'' fun z => mu F s S Λ (fun l₁ => mu F s S Λ (fun l₂ => cterm f (cen a F z.1 * l₁, cen b F z.2 * l₂)) β.2) β.1)) :
-    κ'' = κ := by
-  refine kappa_eq_of_testFunctions F s a b S Λ Q h d junk fun n w β D hD => ?_
-  have hG : (fun z : (Z2 p)ˣ × (Z2 p)ˣ => mu F s S Λ (fun l₁ => mu F s S Λ (fun l₂ =>
-      cterm (tf p F a b (E.𝔸 Λ) n w) (cen a F z.1 * l₁, cen b F z.2 * l₂)) β.2) β.1) = KappaTestFunction F s S Λ n w β :=
-    funext fun z => G_eq F s S Λ n w z β
-  have h1 := eq β D hD _ (isCont_testFunction F _ n w) (radInv_testFunction F n w) (testFunction_mul_rad F n w) (support_testFunction_subset_cpt F n w)
-  rw [hG] at h1
-  exact h1
-
 end KappaUniqueness

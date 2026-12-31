@@ -84,8 +84,6 @@ def Cen (β : Matrix (Fin n) (Fin n) k) : Submodule k (Matrix (Fin n) (Fin n) k)
     simp only [Set.mem_setOf_eq] at *
     rw [smul_mul_assoc, mul_smul_comm, ha]
 
-theorem mem_Cen {β A : Matrix (Fin n) (Fin n) k} : A ∈ Cen β ↔ A * β = β * A := Iff.rfl
-
 theorem cyc_inj {β : Matrix (Fin n) (Fin n) k} (hβ : Irreducible β.charpoly) {v₀ : Fin n → k} (hv : v₀ ≠ 0) :
     Function.Injective (fun c : Fin n → k => ∑ i, c i • ((β ^ (i : ℕ)) *ᵥ v₀)) := by
   let M : (Fin n → k) →ₗ[k] (Fin n → k) :=

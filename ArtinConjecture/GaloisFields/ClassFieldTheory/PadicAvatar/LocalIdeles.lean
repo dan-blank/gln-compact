@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.WeilRepresentation.SplittingCharacterAvatar
+import ArtinConjecture.GaloisFields.Statements.AutomorphicForms.FormsAndMeasures
 import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.FiniteDifferences
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.AdelicGroup
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.IdeleClassCompactness
@@ -14,10 +14,6 @@ open ArtinGalois.AutZ
 variable {K : Type} [Field K] [NumberField K]
 
 def sg (v : RamanujanSelberg.Pl K) (a : Fv K v) : AutomorphicRepresentationsGL.FiniteAdeles₄ K := upd v 0 a
-theorem eval_finiteAdeleSingle (v u : RamanujanSelberg.Pl K) (a : Fv K v) : ev u (sg v a) = if h : u = v then h ▸ a else 0 := by
-  by_cases h : u = v
-  · subst h; simp [sg, AutomorphicRepresentationsGL.ev_update_self]
-  · simp [sg, h, AutomorphicRepresentationsGL.ev_update_ne h]
 theorem eval_finiteAdeleSingle_self (v : RamanujanSelberg.Pl K) (a : Fv K v) : ev v (sg v a) = a := AutomorphicRepresentationsGL.ev_update_self _ _ _
 theorem eval_finiteAdeleSingle_of_ne {v u : RamanujanSelberg.Pl K} (h : u ≠ v) (a : Fv K v) : ev u (sg v a) = 0 := by
   simp [sg, AutomorphicRepresentationsGL.ev_update_ne h]
@@ -58,7 +54,6 @@ theorem map_finiteAdeleSingle_one_eq_zero {L : Type*} [NormedField L] (φ : Auto
   rw [dist_zero_right, ← map_pow, ← finiteAdeleSingle_one_mul_algebraMap, map_mul, e, one_mul, map_pow, map_pow, norm_pow] at this
   exact absurd this (not_lt.2 (one_le_pow₀ h1))
 
-def evU (v : RamanujanSelberg.Pl K) : (AutomorphicRepresentationsGL.FiniteAdeles₄ K)ˣ →* (Fv K v)ˣ := Units.map (ev v).toMonoidHom
 theorem finiteLocalIdele_eq_snd_localIdele (w : RamanujanSelberg.Pl K) (y : (Fv K w)ˣ) : finId w y = (AutomorphicRepresentationsGL.localIdeleEmbedding₂ w y).2 := by
   refine Units.ext (AutomorphicRepresentationsGL.ext_ev fun u => ?_)
   show ev u ((RamanujanSelberg.finitePlaceEmbedding (n := 1) w (RamanujanSelberg.blockScalarDiagonal 1 y)).val.det).2 = ev u (upd w 1 (y : Fv K w))
@@ -72,17 +67,6 @@ theorem finiteLocalIdele_eq_snd_localIdele (w : RamanujanSelberg.Pl K) (y : (Fv 
   · rw [RestrictedProduct.single_eq_of_ne _ _ h, AutomorphicRepresentationsGL.ev_update_ne h, map_one, add_zero]
 theorem ev_finId_self (w : RamanujanSelberg.Pl K) (y : (Fv K w)ˣ) : ev w (finId w y).val = y := by
   rw [finiteLocalIdele_eq_snd_localIdele]; exact AutomorphicRepresentationsGL.ev_update_self _ _ _
-theorem ev_finId_ne {w u : RamanujanSelberg.Pl K} (h : u ≠ w) (y : (Fv K w)ˣ) : ev u (finId w y).val = 1 := by
-  rw [finiteLocalIdele_eq_snd_localIdele]; show ev u (upd w 1 (y : Fv K w)) = 1
-  rw [AutomorphicRepresentationsGL.ev_update_ne h, map_one]
-theorem finId_one {L : Type*} [Field L] (φ : AutomorphicRepresentationsGL.FiniteAdeles₄ K →+* L) {w : RamanujanSelberg.Pl K} (h : φ (sg w 1) = 0) (y : (Fv K w)ˣ) :
-    φ (finId w y).val = 1 := by
-  have e : (finId w y).val * (1 - sg w 1) = 1 - sg w 1 := AutomorphicRepresentationsGL.ext_ev fun u => by
-    by_cases h : u = w
-    · subst h; simp [eval_finiteAdeleSingle_self]
-    · simp [eval_finiteAdeleSingle_of_ne h, ev_finId_ne h]
-  simpa [h] using congrArg φ e
-
 theorem tendsto_finiteAdele_truncation (x : AutomorphicRepresentationsGL.FiniteAdeles₄ K) (a : Finset (RamanujanSelberg.Pl K) → AutomorphicRepresentationsGL.FiniteAdeles₄ K)
     (ha : ∀ T u, ev u (a T) = if u ∈ T then ev u x else 1) : Tendsto a atTop (𝓝 x) := by
   obtain ⟨T0, hT0⟩ := AutomorphicRepresentationsGL.exists_mem_integralOutside x
@@ -101,46 +85,6 @@ theorem tendsto_finiteAdele_truncation (x : AutomorphicRepresentationsGL.FiniteA
       rw [map_zero]
       exact eq_of_nhds_neBot (h1.clusterPt.mono h2)
   simpa using t.const_sub x
-
-theorem mem_of_local (H : Subgroup (AutomorphicRepresentationsGL.FiniteAdeles₄ K)ˣ) (hH : IsClosed (H : Set (AutomorphicRepresentationsGL.FiniteAdeles₄ K)ˣ)) (z : (AutomorphicRepresentationsGL.FiniteAdeles₄ K)ˣ)
-    (h : ∀ v, finId v (evU v z) ∈ H) : z ∈ H := by
-  let P : Finset (RamanujanSelberg.Pl K) → (AutomorphicRepresentationsGL.FiniteAdeles₄ K)ˣ := fun T => ∏ v ∈ T, finId v (evU v z)
-  have hP : ∀ T u, ev u (P T).val = if u ∈ T then ev u z.val else 1 := fun T u => by
-    simp only [P, Units.coe_prod, map_prod]
-    split_ifs with hu
-    · rw [Finset.prod_eq_single u (fun v _ hv => ev_finId_ne (Ne.symm hv) _) (fun h => absurd hu h), ev_finId_self]
-      rfl
-    · exact Finset.prod_eq_one fun v hv => ev_finId_ne (by rintro rfl; exact hu hv) _
-  have hPi : ∀ T u, ev u ((P T)⁻¹).val = if u ∈ T then ev u (z⁻¹).val else 1 := fun T u => by
-    rw [map_units_inv, map_units_inv, hP]; split_ifs <;> simp
-  refine hH.mem_of_tendsto (f := P) (b := atTop) ?_ (.of_forall fun T => prod_mem fun v _ => h v)
-  rw [Units.isInducing_embedProduct.tendsto_nhds_iff]
-  exact (tendsto_finiteAdele_truncation _ _ hP).prodMk_nhds ((MulOpposite.continuous_op.tendsto _).comp (tendsto_finiteAdele_truncation _ _ hPi))
-
-theorem denseRange_algebraMap_finiteAdele : DenseRange (algebraMap K (AutomorphicRepresentationsGL.FiniteAdeles₄ K)) := fun x => by
-  choose q h1 h2 using fun p : Finset (RamanujanSelberg.Pl K) × ℕ =>
-    SymplecticTransfer.IteratedFiniteDifferences.strong_approx (fun v => ev v x) (AutomorphicRepresentationsGL.ev_int x) p.1 (ε := 1 / ((p.2 : ℝ) + 1)) Nat.one_div_pos_of_nat
-  have t : Tendsto (fun p => x - algebraMap K _ (q p)) atTop (𝓝 0) :=
-    AutomorphicRepresentationsGL.isCompact_integralFiniteAdeles₄.tendsto_nhds_of_unique_mapClusterPt (.of_forall fun p v => by
-      rw [map_sub]
-      by_cases h : v ∈ p.1
-      · exact (h1 p v h).trans (div_le_one_of_le₀ (by simp) (by positivity))
-      · exact h2 p v h) fun y _ hy => AutomorphicRepresentationsGL.ext_ev fun v => by
-      have a := hy.continuousAt_comp (AutomorphicRepresentationsGL.ev_cont v).continuousAt
-      have b : Tendsto (ev v ∘ fun p => x - algebraMap K _ (q p)) atTop (𝓝 0) := by
-        refine squeeze_zero_norm' ?_ (tendsto_one_div_add_atTop_nhds_zero_nat.comp
-          (f := fun p : Finset (RamanujanSelberg.Pl K) × ℕ => p.2) (by rw [← prod_atTop_atTop_eq]; exact tendsto_snd))
-        filter_upwards [eventually_ge_atTop (({v}, 0) : Finset (RamanujanSelberg.Pl K) × ℕ)] with p hp
-        rw [Function.comp, map_sub]
-        exact h1 p v (hp.1 (Finset.mem_singleton_self v))
-      rw [map_zero]
-      exact eq_of_nhds_neBot (a.clusterPt.mono b)
-  refine mem_closure_of_tendsto (f := fun p => algebraMap K _ (q p)) (b := atTop) ?_ (.of_forall fun p => ⟨_, rfl⟩)
-  simpa using t.const_sub x
-
-theorem ring_ext {X : Type*} [TopologicalSpace X] [T2Space X] {f g : AutomorphicRepresentationsGL.FiniteAdeles₄ K → X} (hf : Continuous f)
-    (hg : Continuous g) (h : ∀ a, f (algebraMap K _ a) = g (algebraMap K _ a)) : f = g :=
-  denseRange_algebraMap_finiteAdele.equalizer hf hg (funext h)
 
 theorem exists_prime_mem (v : RamanujanSelberg.Pl K) : ∃ l : ℕ, l.Prime ∧ (l : 𝓞 K) ∈ v.asIdeal := by
   have : Finite (𝓞 K ⧸ v.asIdeal) := Ideal.finiteQuotientOfFreeOfNeBot v.asIdeal v.ne_bot

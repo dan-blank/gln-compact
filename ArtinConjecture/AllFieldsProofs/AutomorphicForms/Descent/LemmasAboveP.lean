@@ -4,12 +4,6 @@ noncomputable section
 namespace ThetaMeasures.Desc
 open DworkFamily.St NumberField ArtinGalois.Aut ArtinGalois.Data
 
-def Up : Prop :=
-  ∀ {p : ℕ} [Fact p.Prime] {n : ℕ} (ι : Ql p ≃+* ℂ) (F K : Fld) [NumberField F] [NumberField K] (h : F ≤ K)
-    (S' : RamanujanSelberg.RealIsobaricSum K) (ρ : Rep p n) (v : RamanujanSelberg.Pl F) (i : Qb →+* (LocalCorrespondence.lf v).Kb) (j : Qb →+* Ql p) (Q : Ideal Zb),
-    RegularReciprocity.St.Over v i → (p : 𝓞 F) ∈ v.asIdeal → RegularReciprocity.St.InduceSamePrime i j Q →
-    (∀ a ε r, LocalCorrespondence.IsLocalLanglandsData a ε r → ∀ u : RamanujanSelberg.Pl K, FullAt ι r S' ρ u) → ∃ r N, PadicHodge.IsWeilDeligneRepOf (localGaloisSubgroup j K Q) (pullbackToLocalGalois j ρ) r N
-
 def Desc26G : Prop :=
   ∀ {p : ℕ} [Fact p.Prime] {n : ℕ} (ι : Ql p ≃+* ℂ) (K : Fld) [NumberField K] (S0 : Finset ℕ) (ρ : Rep p n),
     IsTotallyComplexField K → IsRep K ρ → (∀ Q : Ideal Zb, Q.IsMaximal → Off S0 Q → RegularReciprocity.St.UnrAt K Q ρ) →

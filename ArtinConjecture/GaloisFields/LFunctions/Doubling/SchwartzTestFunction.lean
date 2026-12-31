@@ -1,4 +1,5 @@
-import ArtinConjecture.GaloisFields.LFunctions.Doubling.SplitValueStatements
+import ArtinConjecture.GaloisFields.Statements.AutomorphicForms.LocalGodementJacquet
+import ArtinConjecture.GaloisFields.Statements.WeilRepresentation.Defs
 import ArtinConjecture.GaloisFields.LFunctions.LocalConstants.ArtinRestriction
 set_option autoImplicit false
 open MeasureTheory Matrix Complex Topology Filter
@@ -49,69 +50,5 @@ theorem ker_open (χ : x.Kˣ →* ℂˣ) (hχ : Continuous χ) : IsOpen {z | χ 
     simp only [Set.mem_ofPred_eq, map_pow, Units.val_pow_eq_pow_val] at this
     exact this.le
   exact Subgroup.isOpen_of_mem_nhds _ hH
-
-theorem val_open : IsOpenEmbedding (Units.val : x.G n → Matrix (Fin n) (Fin n) x.K) := by
-  have ho : IsOpen {M : Matrix (Fin n) (Fin n) x.K | M.det ≠ 0} :=
-    isOpen_ne_fun (continuous_id.matrix_det) continuous_const
-  let h : x.G n ≃ₜ {M : Matrix (Fin n) (Fin n) x.K // M.det ≠ 0} :=
-    { toFun := fun g => ⟨g.val, g.det_ne_zero⟩
-      invFun := fun m => GeneralLinearGroup.mkOfDetNeZero m.1 m.2
-      left_inv := fun g => Units.ext rfl
-      right_inv := fun m => rfl
-      continuous_toFun := Units.continuous_val.subtype_mk _
-      continuous_invFun := by
-        refine Units.continuous_iff.2 ⟨continuous_subtype_val, ?_⟩
-        have e : ∀ m : {M : Matrix (Fin n) (Fin n) x.K // M.det ≠ 0},
-            (((GeneralLinearGroup.mkOfDetNeZero m.1 m.2)⁻¹ : x.G n) : Matrix (Fin n) (Fin n) x.K) =
-              (m.1.det)⁻¹ • m.1.adjugate := fun m => by
-          rw [Matrix.coe_units_inv]
-          show (m.1)⁻¹ = _
-          rw [Matrix.inv_def, Ring.inverse_eq_inv']
-        simp only [e]
-        exact ((continuous_subtype_val.matrix_det).inv₀ fun m => m.2).smul continuous_subtype_val.matrix_adjugate }
-  exact ho.isOpenEmbedding_subtypeVal.comp h.isOpenEmbedding
-
-theorem schwartz_levelTestFunction (χ : x.Kˣ →* ℂˣ) (hχ : Continuous χ) (z : x.Kˣ) (U : Subgroup (x.G n))
-    (hU : IsOpen (U : Set (x.G n))) (hc : IsCompact (U : Set (x.G n))) : ArtinGalois.TDbl.IsMatrixSchwartz (ArtinGalois.TDbl.levelCosetTestFunction χ z U) := by
-  let S : Set (Fin n → Fin n → x.K) := {l | ∃ k ∈ U, (k : Matrix (Fin n) (Fin n) x.K) = (z : x.K)⁻¹ • Matrix.of l}
-  let T : Matrix (Fin n) (Fin n) x.K → (Fin n → Fin n → x.K) := fun M => Matrix.of.symm ((z : x.K) • M)
-  have hS : S = T '' (Units.val '' (U : Set (x.G n))) := by
-    ext l
-    constructor
-    · rintro ⟨k, hk, e⟩
-      exact ⟨k.val, ⟨k, hk, rfl⟩, by simp [T, e]⟩
-    · rintro ⟨_, ⟨k, hk, rfl⟩, rfl⟩
-      exact ⟨k, hk, by simp [T]⟩
-  have hS' : S = (fun l => (z : x.K)⁻¹ • Matrix.of l) ⁻¹' (Units.val '' (U : Set (x.G n))) := by
-    ext l; exact Iff.rfl
-  have hT : Continuous T := continuous_id.const_smul (z : x.K)
-  have hSc : IsCompact S := hS ▸ (hc.image Units.continuous_val).image hT
-  have hSo : IsOpen S := hS' ▸ (val_open.isOpenMap _ hU).preimage
-    (show Continuous (fun l : Matrix (Fin n) (Fin n) x.K => (z : x.K)⁻¹ • l) from (continuous_id (X := Matrix (Fin n) (Fin n) x.K)).const_smul ((z : x.K)⁻¹))
-  have h0 : ∀ l, l ∉ S → ArtinGalois.TDbl.levelCosetTestFunction χ z U l = 0 := fun l hl => if_neg hl
-  refine ⟨(IsLocallyConstant.iff_eventually_eq _).2 fun l => ?_, HasCompactSupport.intro hSc h0⟩
-  by_cases hl : l ∈ S
-  · have hd : (Matrix.of l).det ≠ 0 := by
-      obtain ⟨k, _, e⟩ := hl
-      intro h
-      refine k.det_ne_zero ?_
-      rw [e, Matrix.det_smul, h, mul_zero]
-    let E : Set x.Kˣ := {u | χ u = χ (Units.mk0 _ hd)}
-    have hE : IsOpen E := by
-      have : E = ((Units.mk0 _ hd)⁻¹ * ·) ⁻¹' {u | χ u = 1} := by
-        ext u; simp only [E, Set.mem_preimage, Set.mem_ofPred_eq, map_mul, map_inv, inv_mul_eq_one]; exact eq_comm
-      exact this ▸ (ker_open χ hχ).preimage (continuous_const_mul _)
-    have hEo : IsOpen (Units.val '' E) := IsOpenUnits.isOpenEmbedding_unitsVal.isOpenMap _ hE
-    have hc' : Continuous fun l' : Fin n → Fin n → x.K => (Matrix.of l').det :=
-      Continuous.matrix_det (A := fun l' : Fin n → Fin n → x.K => Matrix.of l') continuous_id
-    filter_upwards [hSo.mem_nhds hl, (hEo.preimage hc').mem_nhds ⟨_, rfl, rfl⟩] with l' h1 h2
-    obtain ⟨u, hu, eu⟩ := h2
-    have eu' : (u : x.K) = (Matrix.of l').det := eu
-    have hd' : (Matrix.of l').det ≠ 0 := eu' ▸ u.ne_zero
-    have : Units.mk0 _ hd' = u := Units.ext eu.symm
-    unfold ArtinGalois.TDbl.levelCosetTestFunction
-    rw [if_pos (by exact h1), if_pos (by exact hl), dif_pos hd, dif_pos hd', this, show χ u = χ (Units.mk0 _ hd) from hu]
-  · filter_upwards [hSc.isClosed.isOpen_compl.mem_nhds hl] with l' h1
-    rw [h0 l' h1, h0 l hl]
 
 end ArtinGaloisProofs.ZetaGammaFactorProduct

@@ -50,16 +50,6 @@ theorem meets_of_face (X : Setup K N) (c' : ℝ) {n m : ℕ} (e : n = m + 1) (σ
   · rw [Fin.sum_univ_succAbove _ k]
     simpa using hs
 
-theorem meets_of_openSimplexCone (X : Setup K N) {σ : Fin (Fintype.card X.ι) → X.Z} {z : X.Z} (c' : ℝ)
-    (hl : z.1 ∈ X.openSimplexCone σ) (ht : z.2 = X.tag σ) (hs : ¬ X.Short c' z) :
-    MeetsT X c' σ := by
-  obtain ⟨t, htp, hz⟩ := hl
-  have hd := card_pos X
-  refine ⟨t, fun j => (htp j).le, ⟨0, hd⟩, htp _, ?_⟩
-  have : z = (∑ j, t j • (σ j).1, (σ ⟨0, hd⟩).2) := by
-    rw [Prod.ext_iff]; refine ⟨hz, ?_⟩; rw [ht, Setup.tag, dif_pos hd]
-  rwa [← this]
-
 theorem meets_of_closure (X : Setup K N) (o : Fin (Fintype.card X.ι) ≃ X.ι) {σ : Fin (Fintype.card X.ι) → X.Z}
     {z : X.Z} (c' : ℝ) (hor : X.orient o σ ≠ 0) (hcomp : ∀ i j, (σ i).2 = (σ j).2) (hc : z.1 ∈ X.cone)
     (hl : z.1 ∈ closure (X.openSimplexCone σ)) (ht : z.2 = X.tag σ) (hs : ¬ X.Short c' z) : MeetsT X c' σ := by

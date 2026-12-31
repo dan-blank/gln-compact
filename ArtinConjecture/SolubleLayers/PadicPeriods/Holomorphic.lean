@@ -102,36 +102,9 @@ theorem holOn_apply (g) : HolOn X fun χ => algebraMap (PadicAlgCl p) C (χ g) :
     exact fun _ _ _ h => (norm_algebraMap' _ _).trans_le (h g)
   (Bdd.holOn ⟨1, h.norm_coeff⟩).congr fun χ _ => h.ev_series χ
 
-theorem HolOn.exists_ball (h : HolOn X F) (m : ξ ∈ X) (ne : F ξ ≠ 0) :
-    ∃ ε > 0, ∀ χ ∈ X, dist (coord χ) (coord ξ) < ε → F χ ≠ 0 := by
-  classical
-  have : IsUltrametricDist C := .of_normedAlgebra (PadicAlgCl p)
-  obtain ⟨r, r0, r1, n, -⟩ := exists_radius ξ ξ
-  obtain ⟨a, ha, e⟩ := h r r0 r1
-  obtain ⟨M, M0, lip⟩ := conv_lip ha r0
-  obtain ⟨ε, ε0, hε⟩ := exists_pos_mul_lt (norm_pos_iff.2 ne) M
-  refine ⟨min ε r, lt_min ε0 r0, fun χ m' d z => hε.not_ge ?_⟩
-  have d := fun i => le_min_iff.1 ((dist_eq_norm _ _).ge.trans ((dist_le_pi_dist (coord χ) (coord ξ) i).trans d.le))
-  have n' : ∀ i, ‖coord χ i‖ ≤ r := fun i => by
-    simpa using (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (d i).2 (n i))
-  have : ‖ev a χ - ev a ξ‖ ≤ _ := lip _ _ (norm_pt r0 n') (norm_pt r0 n)
-  rw [← e χ m' n', ← e ξ m n, z, zero_sub, norm_neg] at this
-  exact this.trans (mul_le_mul_of_nonneg_left ((pi_norm_le_iff_of_nonneg ε0.le).2 fun i => by
-    simpa only [Pi.sub_apply, pt, ← map_sub, norm_algebraMap'] using (d i).1) M0)
-
 def disc (T : Set σ) (ξ : Chars p σ) : Set (Chars p σ) := {χ | ∀ i ∉ T, coord χ i = coord ξ i}
 
 variable {T : Set σ}
-
-theorem disc_apply (h : χ ∈ disc T ξ) {x : σ → ℤ_[p]} (hx : ∀ i ∈ T, x i = 0) : χ (.ofAdd x) = ξ (.ofAdd x) := by
-  classical
-  rw [← Finset.univ_sum_single x, ofAdd_sum, map_prod, map_prod]
-  refine Finset.prod_congr rfl fun i _ => ?_
-  by_cases m : i ∈ T; · simp [hx i m]
-  have c := fun χ : Chars p σ => (map_continuous χ).comp (continuous_ofAdd.comp (continuous_single (A := fun _ => ℤ_[p]) i))
-  refine congrFun (PadicInt.denseRange_natCast.equalizer (c χ) (c ξ) (funext fun n => ?_)) (x i)
-  simp only [Function.comp]
-  rw [← nsmul_one, Pi.single_smul', ofAdd_nsmul, map_pow, map_pow, Units.ext (sub_left_injective (h i m))]
 
 theorem exists_mul_ne (f : HolOn (disc T ξ) F) (g : HolOn (disc T ξ) G) (hF : ∃ χ ∈ disc T ξ, F χ ≠ 0)
     (hG : ∃ χ ∈ disc T ξ, G χ ≠ 0) : ∃ χ ∈ disc T ξ, F χ * G χ ≠ 0 := by
@@ -164,10 +137,5 @@ def general : Filter (Chars p σ) where
     fun χ m n => ⟨c χ m (left_ne_zero_of_mul n), c' χ m (right_ne_zero_of_mul n)⟩⟩
 
 instance : (general C ξ T).NeBot := forall_mem_nonempty_iff_neBot.1 fun _ ⟨_, _, ⟨χ, m, n⟩, c⟩ => ⟨χ, c χ m n⟩
-
-theorem general_mem : ∀ᶠ χ in general C ξ T, χ ∈ disc T ξ := ⟨1, one_mem _, ⟨ξ, fun _ _ => rfl, one_ne_zero⟩, fun _ m _ => m⟩
-
-theorem HolOn.general (h : HolOn (disc T ξ) F) (m : χ ∈ disc T ξ) (n : F χ ≠ 0) : ∀ᶠ χ in general C ξ T, F χ ≠ 0 :=
-  ⟨F, h, ⟨χ, m, n⟩, fun _ _ => id⟩
 
 end ArtinSoluble.P

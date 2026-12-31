@@ -8,9 +8,6 @@ namespace ArtinGaloisProofs.CapelliSmoothing
 open ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities ArtinGalois.AutomorphicHeckeAnalysis.CapelliSmoothingStatements
 variable {k : Type} [Field k] [NumberField k] [IsTotallyComplex k] {r : ℕ}
 
-lemma ev1 (c : ℂ) (m : List (LieAlgebraBasisIndex k r)) (α : RamanujanSelberg.G k r → ℂ) (g : RamanujanSelberg.G k r) : ev [(c, m)] α g = c * der m α g := by
-  simp [ev]
-
 lemma neg_derivative_evalWords_singleton (α : RamanujanSelberg.G k r → ℂ) (hα : IsSmoothAtInfinity₃ α) (a : LieAlgebraBasisIndex k r) (c : ℂ) (m : List (LieAlgebraBasisIndex k r)) :
     (fun h => -(der [a] (ev [(c, m)] α) h)) = ev [(-c, a :: m)] α := by
   funext g

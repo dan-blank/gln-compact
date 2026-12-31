@@ -11,9 +11,6 @@ open ArtinGalois.Data (CycExt Ground LocChar)
 
 def PowMemGaloisModInertia (v : QPlace) (f : GQ) (L : Fld) (n : ℕ) : Prop := ∃ y ∈ Gal L, (f ^ n)⁻¹ * y ∈ v.I
 
-theorem powMemGaloisModInertia_zero (v : QPlace) (f : GQ) (L : Fld) : PowMemGaloisModInertia v f L 0 :=
-  ⟨1, one_mem _, by simp⟩
-
 def IsDeg (v : QPlace) (f : GQ) (L : Fld) (d : ℕ) : Prop := ∀ n, PowMemGaloisModInertia v f L n ↔ d ∣ n
 
 theorem pow_coset {v : QPlace} {a b : GQ} (ha : a ∈ v.D) (h : a⁻¹ * b ∈ v.I) (k : ℕ) :

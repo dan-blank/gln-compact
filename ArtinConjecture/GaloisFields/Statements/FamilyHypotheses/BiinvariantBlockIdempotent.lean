@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.FamilyHypotheses.BernsteinIdempotentSupport
+import ArtinConjecture.GaloisFields.Statements.FamilyHypotheses.BernsteinBlockIdempotent
 set_option autoImplicit false
 open CategoryTheory Matrix
 open scoped Classical

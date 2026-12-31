@@ -9,8 +9,6 @@ variable {B : Base} {D : Datum B} {c : Coef B} {R : Type} [CommRing R] (σ : bS 
 
 def evS (n : ℕ) : bS D c →+* LevelWeightDiamondAlgebra D c n := Pi.evalRingHom (fun n => LevelWeightDiamondAlgebra D c n) n
 
-theorem evalLevel_eq_apply (n : ℕ) (f : bS D c) : evS n f = f n := rfl
-
 theorem levelProduct_eq_of_evalLevel_eq {f g : bS D c} (h : ∀ n, evS n f = evS n g) : f = g := funext h
 
 theorem evalLevel_levelIndicator (n : ℕ) (X : Set ℕ) : evS n (levelIndicator (D := D) (c := c) X) = if n ∈ X then 1 else 0 := by
@@ -66,47 +64,6 @@ theorem specializedMatrix_mul_of_ranks (k1 k2 k3 : ℕ → ℕ) (a b e : ℕ) (h
   simp only [map_sum, map_mul, evalLevel_entry]
   rw [dif_pos ⟨i.isLt, j.isLt⟩, Matrix.mul_apply]
   exact Finset.sum_congr rfl fun l _ => by rw [dif_pos ⟨i.isLt, l.isLt⟩, dif_pos ⟨l.isLt, j.isLt⟩]
-
-theorem specializedMatrix_add_family (k1 k2 : ℕ → ℕ) (a b : ℕ) (M N : ∀ n, Matrix (Fin (k2 n)) (Fin (k1 n)) (LevelWeightDiamondAlgebra D c n)) :
-    matrixFamilyInAlgebra σ a b (fun n => M n + N n) = matrixFamilyInAlgebra σ a b M + matrixFamilyInAlgebra σ a b N := by
-  ext i j
-  rw [Matrix.add_apply]
-  simp only [specializedMatrix_apply_eq_entry]
-  rw [← map_add]
-  congr 1
-  refine levelProduct_eq_of_evalLevel_eq fun n => ?_
-  rw [map_add]
-  simp only [evalLevel_entry]
-  split_ifs
-  · rfl
-  · rw [add_zero]
-
-theorem specializedMatrix_smul (k1 k2 : ℕ → ℕ) (a b : ℕ) (M : ∀ n, Matrix (Fin (k2 n)) (Fin (k1 n)) (LevelWeightDiamondAlgebra D c n)) (x : bS D c) :
-    matrixFamilyInAlgebra σ a b (fun n => x n • M n) = σ x • matrixFamilyInAlgebra σ a b M := by
-  ext i j
-  rw [Matrix.smul_apply, smul_eq_mul]
-  simp only [specializedMatrix_apply_eq_entry]
-  rw [← map_mul]
-  congr 1
-  refine levelProduct_eq_of_evalLevel_eq fun n => ?_
-  rw [map_mul]
-  simp only [evalLevel_entry]
-  split_ifs
-  · rfl
-  · rw [mul_zero]
-
-theorem specializedMatrix_one_of_rank_indicator (k : ℕ → ℕ) (a : ℕ) (hX : σ (levelIndicator {n | k n = a}) = 1) :
-    matrixFamilyInAlgebra σ a a (fun n => (1 : Matrix (Fin (k n)) (Fin (k n)) (LevelWeightDiamondAlgebra D c n))) = 1 := by
-  ext i j
-  rw [specializedMatrix_apply_eq_entry, Matrix.one_apply]
-  have he : (if i = j then (1 : R) else 0) = σ (if i = j then 1 else 0) := by split_ifs <;> simp
-  rw [he]
-  refine sigma_congr σ hX fun n hn => ?_
-  obtain rfl := hn
-  rw [evalLevel_entry, dif_pos ⟨i.isLt, j.isLt⟩, Matrix.one_apply]
-  by_cases hij : i = j
-  · subst hij; simp
-  · rw [if_neg hij, if_neg (fun h => hij (Fin.ext (Fin.mk.inj h))), map_zero]
 
 theorem levelwiseAlgebraMap_levelIndicator_eq (A : Set ℕ) : levelwiseAlgebraMap D c (levelIndicator A) = ind A := by
   funext n

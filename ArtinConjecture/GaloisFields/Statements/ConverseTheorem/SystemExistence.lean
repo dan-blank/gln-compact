@@ -18,8 +18,6 @@ def SpanLoc : Prop := ∀ (F : Type) [Field F] [NumberField F] (f : RamanujanSel
   (∀ g ∈ K', ∀ h, φ' (h * RamanujanSelberg.finitePlaceEmbedding w g) = θ g * φ' h) → ∃ a : σ.V, a ≠ 0 ∧ ∀ g ∈ K', σ.π g a = θ g • a
 def JSpanLoc : Prop := In → ArtinGalois.AutomorphicAnalyticInputs.LocalComponentsExistUnique₂ → LocalCorrespondence.LLC → SpanLoc
 def JFamCount : Prop := SpanLoc → HFamCount
-def JShape : Prop := SpanLoc → GShape
 def FunEqOfLocalSpan : Prop := SpanLoc → FunEqOfFamilyCount
 def JWt : Prop := SpanLoc → IWt
-def JSysEx : Prop := SpanLoc → GSysEx
 end ArtinGalois.BaseChangeLemmaOfInputs

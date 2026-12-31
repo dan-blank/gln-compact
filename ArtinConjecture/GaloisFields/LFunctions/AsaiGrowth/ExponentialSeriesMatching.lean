@@ -43,8 +43,6 @@ theorem partialAsaiPlusContinuation_of_entire (h : PartialAsaiPlusEntire) : Part
 
 theorem assembleE (hOff : PartialAsaiPlusEntire) (hGr : AsaiPlusGrowthQuotient) : ArtinGalois.BaseChangeLemmaOfInputs.GAs := assembleP (partialAsaiPlusContinuation_of_entire hOff) hGr
 
-theorem assemble2 (hOff : ArtinGalois.BaseChangeLemmaOfInputs.CenInf → PartialAsaiPlusEntire) (hGr : AsaiPlusGrowthQuotient) : ArtinGalois.BaseChangeLemmaOfInputs.NAs2 :=
-  fun hC => assembleE (hOff hC) hGr
 def DnZ : Prop := ArtinGalois.BaseChangeLemmaOfInputs.CenInf → ∀ (k : Fld) [NumberField k] [IsCMField k] (f : RamanujanSelberg.Form k), ArtinGalois.AutomorphicAnalyticInputs.IsNormalizedForm f →
   ∃ ρ : AutomorphicRepresentationsGL.Cusp k (Fin f.n), ρ.Unitary ∧ AutomorphicRepresentationsGL.Cen ρ.1 0 ∧
     ∀ (v : RamanujanSelberg.Pl k) (a : Multiset ℂ), RamanujanSelberg.Sat v f.φ a → (ρ.loc v).Sph ∧ RamanujanSelberg.satR ρ v = a
@@ -145,7 +143,6 @@ theorem partialAsaiPlusEntire_of_centralExponent (hD : DnZ) : ArtinGalois.BaseCh
   rw [e]
   ring
 
-theorem assemble3 (hD : DnZ) (hGr : AsaiPlusGrowthQuotient) : ArtinGalois.BaseChangeLemmaOfInputs.NAs2 := assemble2 (partialAsaiPlusEntire_of_centralExponent hD) hGr
 theorem centralExponent_zero_holds : DnZ := by
   intro hC k _ _ f hN
   obtain ⟨π, e, s, he, hs0, hcs, hcs', hl⟩ := ArtinGaloisProofs.a12_as.dn_cen k f
@@ -176,7 +173,5 @@ theorem centralExponent_zero_holds : DnZ := by
     norm_num at this
   subst hs
   exact ⟨π, ⟨0, by simp, hcs⟩, hcs, fun v a h => (hd v).1 a h⟩
-
-theorem assemble4 (hGr : AsaiPlusGrowthQuotient) : ArtinGalois.BaseChangeLemmaOfInputs.NAs2 := assemble3 centralExponent_zero_holds hGr
 
 end ArtinGaloisProofs.a12_as

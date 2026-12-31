@@ -30,22 +30,12 @@ theorem fst_sub (a b : RamanujanSelberg.Ad k) : (a - b).1 = a.1 - b.1 := rfl
 theorem snd_mul (a b : RamanujanSelberg.Ad k) (w : RamanujanSelberg.Pl k) : (a * b).2 w = a.2 w * b.2 w := rfl
 theorem snd_add (a b : RamanujanSelberg.Ad k) (w : RamanujanSelberg.Pl k) : (a + b).2 w = a.2 w + b.2 w := rfl
 theorem snd_sub (a b : RamanujanSelberg.Ad k) (w : RamanujanSelberg.Pl k) : (a - b).2 w = a.2 w - b.2 w := rfl
-theorem snd_one (w : RamanujanSelberg.Pl k) : (1 : RamanujanSelberg.Ad k).2 w = 1 := rfl
-theorem snd_zero (w : RamanujanSelberg.Pl k) : (0 : RamanujanSelberg.Ad k).2 w = 0 := rfl
-
 theorem localEmbedding_mul₃ (w : RamanujanSelberg.Pl k) (x y : w.adicCompletion k) : io w (x * y) = io w x * io w y := by
   refine ad_ext _ _ (by simp only [fst_mul, fst_add, fst_sub, localEmbedding_fst, mul_zero, add_zero, sub_zero]) fun w' => ?_
   rw [snd_mul]
   by_cases h : w' = w
   · subst h; simp only [localEmbedding_apply_self₂]
   · simp only [localEmbedding_apply_of_ne h, mul_zero]
-
-theorem localEmbedding_add (w : RamanujanSelberg.Pl k) (x y : w.adicCompletion k) : io w (x + y) = io w x + io w y := by
-  refine ad_ext _ _ (by simp only [fst_mul, fst_add, fst_sub, localEmbedding_fst, mul_zero, add_zero, sub_zero]) fun w' => ?_
-  rw [snd_add]
-  by_cases h : w' = w
-  · subst h; simp only [localEmbedding_apply_self₂]
-  · simp only [localEmbedding_apply_of_ne h, add_zero]
 
 theorem localEmbedding_zero (w : RamanujanSelberg.Pl k) : io w 0 = 0 := by
   refine ad_ext _ _ rfl fun w' => ?_

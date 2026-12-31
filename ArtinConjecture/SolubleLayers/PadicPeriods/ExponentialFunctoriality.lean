@@ -115,9 +115,6 @@ theorem mem_hodge_of_map (h : c ∈ hod b H ρ e) (F : U →ₗ[Qp p] U')
     (k : ∀ g ∈ H', g ∈ H ∧ (∀ u, ρ' g (F u) = F (ρ g u)) ∧ c' g = F (c g)) : c' ∈ hod b H' ρ' e :=
   mem_hodge_of_conj h (tensorMap_galois_one e) F fun g hg => ⟨g, (k g hg).1, by simp, (k g hg).2⟩
 
-theorem mem_hodge_congr (h : c ∈ hod b H ρ e) (k : ∀ g ∈ H, d g = c g) : d ∈ hod b H ρ e :=
-  mem_hodge_of_map h .id fun g hg => ⟨hg, fun _ => rfl, k g hg⟩
-
 theorem coboundaries_le_hodge (f0 : 0 < f) (hf : IsExt f H) : B1 H ρ ≤ hod b H ρ (idem p f τ) := by
   rintro c ⟨u, h⟩
   have : ∀ {e : BdRScalarExtension p}, ∀ g ∈ H, algClosureTensorMap (σD g) e = e → e ⊗ₜ c g = tr g (ρ g) (e ⊗ₜ u) - e ⊗ₜ u := fun g hg he => by
@@ -126,22 +123,5 @@ theorem coboundaries_le_hodge (f0 : 0 < f) (hf : IsExt f H) : B1 H ρ ≤ hod b 
   · refine ⟨0, 1 ⊗ₜ u, Submodule.subset_span ⟨1, one_mem_bcrisFrobeniusInvariants, u, rfl⟩, ?_, fun g hg => this g hg (map_one _)⟩
     rw [smul_zero, sub_zero]; exact Submodule.subset_span ⟨1, ⟨1, map_one _⟩, u, rfl⟩
   · exact ⟨_, idem_mem u, fun g hg => this g hg (σD_idem f0 (hf.2 g hg))⟩
-
-theorem hasBePeriod_of_injective (h : HasBePeriod H ρ) (F : U →ₗ[Qp p] U') (i : Function.Injective F)
-    (k : ∀ g ∈ H, ∀ u, ρ' g (F u) = F (ρ g u)) : HasBePeriod H ρ' := by
-  obtain ⟨x, hx, n, h⟩ := h
-  refine ⟨tr 1 F x, tr_mem (fun _ => galois_mem_bcrisFrobeniusInvariants 1) F hx, fun h0 => n ?_, fun g hg => by rw [deRham_transport (by simp) (k g hg), h g hg]⟩
-  obtain ⟨G, hG⟩ := F.exists_leftInverse_of_injective (LinearMap.ker_eq_bot.2 i)
-  have : tr 1 G ∘ₗ tr 1 F = .id := TensorProduct.ext' fun x u => by
-    simp only [LinearMap.comp_apply, tr_tmul, tensorMap_galois_one]; exact congrArg _ (LinearMap.congr_fun hG u)
-  have := LinearMap.congr_fun this x
-  rwa [LinearMap.comp_apply, h0, LinearMap.map_zero, eq_comm] at this
-
-theorem hasBePeriod_of_fixed {u : U} (n : u ≠ 0) (h : ∀ g ∈ H, ρ g u = u) : HasBePeriod H ρ := by
-  have i : Function.Injective (algebraMap ℤ_[p] (Qp p)) := (algebraMap ℚ_[p] (Qp p)).injective.comp Subtype.val_injective
-  have : Nontrivial (BdRScalarExtension p) := Algebra.TensorProduct.nontrivial_of_algebraMap_injective_of_isDomain _ _ _ i
-    ((W.fZ p).comp_algebraMap ▸ (W.fZ p).injective.comp i)
-  refine ⟨1 ⊗ₜ u, Submodule.subset_span ⟨1, one_mem_bcrisFrobeniusInvariants, u, rfl⟩, ?_, fun g hg => (tr_tmul (ρ g) 1 u).trans (by rw [map_one, h g hg])⟩
-  exact (Module.FaithfullyFlat.one_tmul_eq_zero_iff _ _ u).not.2 n
 
 end ArtinSoluble.P.Fn

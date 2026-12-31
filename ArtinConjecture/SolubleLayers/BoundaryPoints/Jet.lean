@@ -8,9 +8,6 @@ open IsLocalRing
 open PadicHodge (Qp)
 variable {p : ℕ} [Fact p.Prime] {D : Fields p} {Y : Fam D}
 
-variable (Y) in
-def seedJet : Y.Jet := { A := Qp p, r := .id _ _, x := Y.x₀.toRingHom, x_O := Y.x₀.commutes, r_x := fun _ => rfl }
-
 namespace Jet
 variable (A : Y.Jet)
 
@@ -24,10 +21,6 @@ theorem isNilpotent {a : A.A} (h : A.r a = 0) : IsNilpotent a :=
 theorem isUnit {a : A.A} (h : A.r a ≠ 0) : IsUnit a := by
   simpa using (A.isNilpotent (a := a - algebraMap _ _ (A.r a)) (by simp)).isUnit_add_right_of_commute
     (h.isUnit.map (algebraMap _ A.A)) (.all _ _)
-
-theorem «extends» : Y.Extends A.x := fun m =>
-  (Submonoid.closure_le (S := (IsUnit.submonoid _).comap A.x)).2
-    (fun a h => A.isUnit ((A.r_x a).trans_ne ((map_ne_zero_iff _ Y.O_injective).2 h.1))) m.2
 
 variable (Y) in
 theorem exists_finite_padicInt_ringHom : ∃ j : ℤ_[p] →+* Y.O, (∀ z, algebraMap _ (Qp p) (j z) = algebraMap _ _ z) ∧ j.Finite ∧
@@ -64,14 +57,6 @@ instance finite_range : Module.Finite ℤ_[p] A.xₐ.range := by
       Ideal.Quotient.eq_zero_iff_mem.2 ((map_pow A.x a n).trans hn)) (IsNoetherian.noetherian _)
   exact .equiv (Ideal.quotientKerEquivRange A.xₐ).toLinearEquiv
 
-theorem isRep (L : D.TotallyRealLayer) : (Y.rep L A.x).IsRep ℤ_[p] D.pR := by
-  let _ := A.x.toAlgebra
-  have : IsScalarTower ℤ_[p] Y.𝕋 A.A := .of_algebraMap_eq fun z => (A.x_algebraMap z).symm
-  have h := (Y.isRep.res L.le).map ⟨IsLocalization.lift A.extends, IsLocalization.lift_eq _⟩
-  rw [rep, dif_pos A.extends]
-  exact ⟨PadicInt.p_nonunit, fun i j => (h.cont i j).restrict_padic A.xₐ fun r (e : A.x r = 0) x =>
-    show A.x r * x = 0 by simp [e], h.unr⟩
-
 theorem exists_pt {σ : Type} [Fintype σ] (ξ : P.Chars p σ) :
     ∃ f : Iwasawa Y.𝕋 (Multiplicative (σ → ℤ_[p])) →ₐ[ℤ_[p]] A.A, Module.Finite ℤ_[p] f.range ∧
       (∀ a, f (algebraMap _ _ a) = A.x a) ∧ ∀ g, f (Iwasawa.of _ g) = algebraMap (Qp p) _ (ξ g) := by
@@ -104,24 +89,6 @@ def pt {σ : Type} [Fintype σ] (ξ : P.Chars p σ) : Iwasawa Y.𝕋 (Multiplica
 
 instance {σ : Type} [Fintype σ] (ξ : P.Chars p σ) : Module.Finite ℤ_[p] (A.pt ξ).range := (A.exists_pt ξ).choose_spec.1
 
-theorem isPoint {Y : Data D} (A : Y.Jet) {L} (𝒯 : Torus Y L) (ξ) :
-    𝒯.IsPoint (A.pt ξ).toRingHom A.x fun g => algebraMap (Qp p) _ (ξ g) :=
-  ⟨RingHom.ext (A.exists_pt ξ).choose_spec.2.1, (A.exists_pt ξ).choose_spec.2.2⟩
-
-def quot (I : Ideal A.A) (r : A.A ⧸ I →ₐ[Qp p] Qp p) : Y.Jet where
-  A := A.A ⧸ I
-  isLocalRing := have := r.toRingHom.domain_nontrivial; .of_surjective' _ Ideal.Quotient.mk_surjective
-  r := r
-  x := (Ideal.Quotient.mk I).comp A.x
-  x_O a := congrArg (Ideal.Quotient.mk I) (A.x_O a)
-  r_x a := by
-    simpa [sub_eq_zero] using ((A.isNilpotent (a := A.x a - algebraMap _ _ (Y.x₀ a)) (by simp [A.r_x])).map
-      (r.comp (Ideal.Quotient.mkₐ _ I))).eq_zero
-
 end Jet
-
-theorem isRep_x₀ (Y : Fam D) (L : D.TotallyRealLayer) : (Y.rep L Y.x₀.toRingHom).IsRep ℤ_[p] D.pR := by
-  have := Y.seedJet.isRep L
-  rwa [show Y.seedJet.algebra_padicInt_jet = (inferInstance : Algebra ℤ_[p] (Qp p)) from Algebra.algebra_ext _ _ fun _ => rfl] at this
 
 end ArtinSoluble.D.Fam

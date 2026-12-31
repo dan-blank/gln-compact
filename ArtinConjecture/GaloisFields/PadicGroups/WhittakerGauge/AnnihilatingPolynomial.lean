@@ -24,9 +24,6 @@ theorem apply_mem_coinvariantKernel_of_conj_mem {V : Type} [AddCommGroup V] [Mod
   rw [map_sub, e]
   exact Submodule.subset_span ⟨_, hg u hu, _, rfl⟩
 
-theorem dg_val_apply_eq_ite (t : Fin n → x.Kˣ) (a b : Fin n) : (dg t).val a b = if a = b then (t a).val else 0 := by
-  simp [dg, diagonal_apply]
-
 theorem conj_val (t : Fin n → x.Kˣ) (u : x.G n) (a b : Fin n) :
     (dg t * u * (dg t)⁻¹).val a b = (t a).val * u.val a b * ((t b)⁻¹).val := by
   have : ((dg t)⁻¹).val = diagonal fun i => ((t i)⁻¹).val := rfl

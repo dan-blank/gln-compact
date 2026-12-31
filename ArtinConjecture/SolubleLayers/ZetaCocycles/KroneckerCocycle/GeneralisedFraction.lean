@@ -16,14 +16,6 @@ theorem IsPres.lift (h : IsPres o M Z α U₀ F a) : ∃ b : J → natAlg M U₀
 theorem IsPres.pol {a : J → natAlg M U₀} (h : IsPres o M Z α U₀ F fun i => a (o i)) (u : IsAff L U₀) {x} (hx : x ∈ Z) :
     Fr.Pol (Fr.gr u (h.subset hx) ⟨F, h.mem⟩) (Fr.gr u (h.subset hx) ∘ a) (α x) := (Fr.polar_gr u _ ⟨F, h.mem⟩ a).1 (h.polar x hx)
 
-theorem IsPres.unique (h : IsPres o M Z α U₀ F a) (h' : IsPres o M Z α' U₀ F a) : α = α' := by
-  obtain ⟨L, -, u, -⟩ := h.reg
-  obtain ⟨a, rfl⟩ := h.lift
-  ext x v
-  by_cases hx : x ∈ Z
-  · rw [(h.pol u hx).2, (h'.pol u hx).2]
-  · rw [h.support x hx, h'.support x hx]
-
 theorem IsPres.add (h : IsPres o M Z α U₀ F a) (h' : IsPres o M Z α' U₀ F' a) (c : ℂ) :
     IsPres o M Z (c • α + α') U₀ (c • F + F') a := by
   obtain ⟨L, -, u, -⟩ := h.reg

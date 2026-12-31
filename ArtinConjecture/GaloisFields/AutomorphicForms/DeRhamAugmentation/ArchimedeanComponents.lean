@@ -114,12 +114,6 @@ lemma twistedCoord_eq_twistedCoordHom (ι : D.K →+* ℂ) (h : RamanujanSelberg
 lemma embeddingCoord_apply (ι : D.K →+* ℂ) (h : RamanujanSelberg.G D.K D.N) (x y : Fin D.N) :
     (rawH D ι h : Matrix (Fin D.N) (Fin D.N) ℂ) x y = ext D ι (((h : Matrix (Fin D.N) (Fin D.N) (RamanujanSelberg.Ad D.K)) x y).1 (InfinitePlace.mk ι)) := rfl
 
-lemma inverseTranspose_injective {n : Type} [Fintype n] [DecidableEq n] {R : Type} [CommRing R] (X Y : GL n R)
-    (h : inverseTransposeHom₄ X = inverseTransposeHom₄ Y) : X = Y := by
-  have h1 := congrArg (fun u : GL n R => ((u : Matrix n n R)ᵀ)) h
-  simp only [inverseTransposeHom₄, MonoidHom.coe_mk, OneHom.coe_mk, Matrix.transpose_transpose] at h1
-  exact inv_injective (Units.ext h1)
-
 lemma extendEmbedding_conjEmbedding (ι ι' : D.K →+* ℂ) (hι : cj D ι = ι') (y : InfiniteAdeleRing D.K) :
     ext D ι' (y (InfinitePlace.mk ι')) = starRingEnd ℂ (ext D ι (y (InfinitePlace.mk ι))) := by
   subst hι

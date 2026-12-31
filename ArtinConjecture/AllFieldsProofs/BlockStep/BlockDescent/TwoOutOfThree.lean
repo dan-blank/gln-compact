@@ -38,20 +38,6 @@ theorem RedMap.refl {P Q : Type} [AddCommGroup P] [Module A P] [AddCommGroup Q] 
   obtain ⟨w, hw⟩ := h.ker (v - ϖ • m) (by rw [map_sub, map_smul, ← hm', pow_one, sub_self])
   exact ⟨m + w, by rw [pow_one, smul_add, ← hw]; abel⟩
 
-theorem RedMap.prod {P Q P' Q' : Type} [AddCommGroup P] [Module A P] [AddCommGroup Q] [Module A Q] [AddCommGroup P'] [Module A P']
-    [AddCommGroup Q'] [Module A Q'] {ϖ : A} {F : P →ₗ[A] Q} {F' : P' →ₗ[A] Q'} (h : RedMap ϖ F) (h' : RedMap ϖ F') :
-    RedMap ϖ (F.prodMap F') := by
-  refine ⟨fun q => ?_, fun v hv => ?_⟩
-  · obtain ⟨a, ha⟩ := h.surj q.1; obtain ⟨b, hb⟩ := h'.surj q.2; exact ⟨(a, b), Prod.ext ha hb⟩
-  · obtain ⟨w, hw⟩ := h.ker v.1 (congrArg Prod.fst hv); obtain ⟨w', hw'⟩ := h'.ker v.2 (congrArg Prod.snd hv)
-    exact ⟨(w, w'), Prod.ext hw hw'⟩
-
-theorem RedMap.pi {ι : Type} {P Q : ι → Type} [∀ i, AddCommGroup (P i)] [∀ i, Module A (P i)] [∀ i, AddCommGroup (Q i)]
-    [∀ i, Module A (Q i)] {ϖ : A} {F : ∀ i, P i →ₗ[A] Q i} (h : ∀ i, RedMap ϖ (F i)) : RedMap ϖ (LinearMap.pi fun i => F i ∘ₗ LinearMap.proj i) := by
-  refine ⟨fun q => ?_, fun v hv => ?_⟩
-  · choose a ha using fun i => (h i).surj (q i); exact ⟨a, funext ha⟩
-  · choose w hw using fun i => (h i).ker (v i) (congrFun hv i); exact ⟨w, funext hw⟩
-
 namespace FunctorialDescentData
 variable {𝒞 : Type 1} [Category.{0} 𝒞] [Preadditive 𝒞] (Y : FunctorialDescentData A 𝒞 r) (h : Y.Ok)
 

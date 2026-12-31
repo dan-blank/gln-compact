@@ -78,7 +78,3 @@ theorem main (hD : NumberFieldZariskiDensity) : RationalPointsDensity := by
     · exact absurd h (pow_ne_zero _ hne)
 
 end ArtinAllFieldsLemmas.RationalPointsZariskiDensity
-
-theorem ArtinAllFieldsProofs.P3_11.rationalToComplexTransfer_holds : ArtinAllFieldsProofs.P3_11.RationalToComplexTransfer := by
-  unfold ArtinAllFieldsProofs.P3_11.RationalToComplexTransfer
-  exact ArtinAllFieldsLemmas.RationalPointsZariskiDensity.main

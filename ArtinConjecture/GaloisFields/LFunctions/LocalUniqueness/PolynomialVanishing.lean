@@ -55,22 +55,4 @@ theorem agree_of (q : ℕ) (hq : 1 < q) (I I' : ℂ → ℂ) (ha hb ha' hb' : �
       _ = I' s * (hb.eval X * hb'.eval X) := by ring
   exact mul_right_cancel₀ (mul_ne_zero hbX hbX') this
 
-theorem poly_zero_of (q : ℕ) (hq : 1 < q) (p : ℂ[X]) (M : ℝ)
-    (h : ∀ t : ℝ, M ≤ t → p.eval ((q : ℂ) ^ (-(t : ℂ))) = 0) : p = 0 := by
-  apply Polynomial.eq_zero_of_infinite_isRoot
-  have hq0 : (0 : ℝ) < q := by positivity
-  have hlq : Real.log q ≠ 0 := (Real.log_pos (by exact_mod_cast hq)).ne'
-  have hinj : Set.InjOn (fun t : ℝ => (q : ℂ) ^ (-(t : ℂ))) (Set.Ici M) := by
-    intro a _ b _ hab
-    have h2 := congrArg (fun z : ℂ => Real.log ‖z‖) hab
-    simp only [Complex.norm_natCast_cpow_of_pos (by omega : 0 < q), Complex.neg_re, Complex.ofReal_re,
-      Real.log_rpow hq0] at h2
-    have : (a - b) * Real.log q = 0 := by linarith
-    rcases mul_eq_zero.1 this with h3 | h3
-    · linarith
-    · exact absurd h3 hlq
-  refine Set.Infinite.mono ?_ ((Set.Ici_infinite M).image hinj)
-  rintro _ ⟨t, ht, rfl⟩
-  exact h t ht
-
 end ArtinGaloisProofs.LocalDataUniqueness

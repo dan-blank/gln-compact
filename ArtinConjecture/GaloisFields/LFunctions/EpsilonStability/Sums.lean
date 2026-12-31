@@ -58,11 +58,6 @@ theorem character_one_eq_dim₅ {x : Pt} {d : ℕ} (σ : x.W →* Mat d ℂ) : c
   rw [ch, subgroupExtendByZero_of_mem₂ _ (one_mem _)]
   simp [show (⟨1, one_mem _⟩ : x.W) = 1 from rfl]
 
-theorem character_pow_eq_trace {x : Pt} {d : ℕ} (σ : x.W →* Mat d ℂ) (w : x.W) (k : ℕ) :
-    ch σ ((w : CharactersWithLocalConditions.G) ^ k) = Matrix.trace (σ (w ^ k)) := by
-  rw [ch, subgroupExtendByZero_of_mem₂ _ (pow_mem w.2 k)]
-  rfl
-
 theorem sum_stab {x : Pt} {ψ : AddChar x.K Circle} (g : GoodPsi x ψ) {K : ℕ} (d : Fin K → ℕ)
     (σ : ∀ j, x.W →* Mat (d j) ℂ) (hσ : ∀ j, Smooth (σ j)) :
     ∃ N : ℕ, 2 ≤ N ∧ ∀ α : x.Kˣ →* ℂˣ, Continuous α → N ≤ cond x α →

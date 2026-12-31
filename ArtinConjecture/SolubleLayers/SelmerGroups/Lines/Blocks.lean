@@ -17,8 +17,6 @@ namespace IsBlock
 
 variable {τ φ : Module.End R V} {ℓ : V →ₗ[R] W} {X Y : R}
 
-theorem map_τ_zero (b : IsBlock τ φ ℓ 0 Y) (v : V) : ℓ (τ v) = ℓ v := by simpa using b.map_τ v
-
 theorem map_φ_zero (b : IsBlock τ φ ℓ X 0) (v : V) : ℓ (φ v) = ℓ v := by simpa using b.map_φ v
 
 theorem of_bijective (e : W →ₗ[R] V) (he : ∀ w, ℓ (e w) = w) (hτ : ∀ v, ℓ (τ v) = (1 + X) • ℓ v)
@@ -73,12 +71,6 @@ noncomputable def sect (b : IsBlock τ φ ℓ X 0) : W →ₗ[R] V where
 @[simp] theorem φ_sect (b : IsBlock τ φ ℓ X 0) (w : W) : φ (b.sect w) = b.sect w :=
   (b.exists_fixed w).choose_spec.2
 
-theorem τ_sect (b : IsBlock τ φ ℓ X 0) (hc : Commute τ φ) (w : W) : τ (b.sect w) = (1 + X) • b.sect w :=
-  b.fixed_ext (by rw [← Module.End.mul_apply, ← hc.eq]; simp) (by simp) (by simp [b.map_τ])
-
-theorem map_rel (b : IsBlock τ φ ℓ X Y) (s f : V) : ℓ ((τ f - f) - (φ s - s)) = X • ℓ f + Y • ℓ s := by
-  simp only [map_sub, b.map_τ, b.map_φ]; module
-
 theorem exists_coboundary (b : IsBlock τ φ ℓ X Y) (hc : Commute τ φ) {s f : V} (h : τ f - f = φ s - s) (a : W)
     (hs : ℓ s = X • a) (hf : ℓ f = -(Y • a)) : ∃ v, ℓ v = a ∧ τ v - v = s ∧ φ v - v = f := by
   obtain ⟨v, rfl⟩ := b.surj a
@@ -92,10 +84,6 @@ theorem exists_coboundary (b : IsBlock τ φ ℓ X Y) (hc : Commute τ φ) {s f 
   subst h1
   simp only [map_sub, h3] at h ⊢
   linear_combination (norm := abel) h
-
-theorem eq_zero_of_s (b : IsBlock τ φ ℓ X Y) {s f : V} (h : τ f - f = φ s - s) (hτ : τ f = f) (hs : ℓ s = 0) :
-    s = 0 :=
-  b.ker_inj s hs (by rw [← sub_eq_zero, ← h, hτ, sub_self])
 
 theorem congr {V' : Type*} [AddCommGroup V'] [Module R V'] (b : IsBlock τ φ ℓ X Y) (g : V' ≃ₗ[R] V)
     {τ' φ' : Module.End R V'} (hτ : ∀ v, g (τ' v) = τ (g v)) (hφ : ∀ v, g (φ' v) = φ (g v)) :
@@ -119,14 +107,6 @@ theorem smul (b : IsBlock τ φ ℓ X Y) {a : R} (ha : IsUnit a) : IsBlock τ φ
   ker_surj v h := by
     obtain ⟨u, h0, hu⟩ := b.ker_surj v (ha.smul_eq_zero.1 h)
     exact ⟨u, by simp [h0], hu⟩
-
-theorem of_scalar (hℓ : Function.Bijective ℓ) (hτ : ∀ v, τ v = (1 + X) • v) (hφ : ∀ v, φ v = (1 - Y) • v) :
-    IsBlock τ φ ℓ X Y where
-  surj := hℓ.2
-  map_τ v := by simp [hτ]
-  map_φ v := by simp [hφ]
-  ker_inj v h _ := hℓ.1 (by simp [h])
-  ker_surj v h := ⟨0, by simp, hℓ.1 (by simp [h])⟩
 
 end IsBlock
 

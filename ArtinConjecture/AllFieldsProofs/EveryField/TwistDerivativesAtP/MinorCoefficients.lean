@@ -27,9 +27,6 @@ def tensorFractionInclusion : E.κ ⊗[E.Λ] MC.𝕆 E.Λ →ₗ[E.κ] E.W :=
   TensorProduct.AlgebraTensorModule.lTensor E.κ E.κ
     (IsScalarTower.toAlgHom E.Λ (MC.𝕆 E.Λ) (FractionRing (MC.𝕆 E.Λ))).toLinearMap
 
-theorem tensorFractionInclusion_tmul (c : E.κ) (a : MC.𝕆 E.Λ) :
-    tensorFractionInclusion E (c ⊗ₜ a) = c ⊗ₜ algebraMap (MC.𝕆 E.Λ) (FractionRing (MC.𝕆 E.Λ)) a := rfl
-
 theorem tensorFractionInclusion_injective : Function.Injective (tensorFractionInclusion E) := by
   have _ := flat_Λ_κ (E := E)
   have h := Module.Flat.lTensor_preserves_injective_linearMap (M := E.κ)

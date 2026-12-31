@@ -92,9 +92,4 @@ def IdempotentSandwichIdentity : Prop := ∀ (B : Base) (D : Datum B) (c : Coef 
         NilpotentPartSum (LevelCochainComplex₃ D (LevelSubgroup D n cc) (coefficientModuleRep D c W0 n (bI D c n 𝔞) cc)) _ _
           (U3 D c W0 n (bI D c n 𝔞) cc ψU ψP) (N3 D c W0 n (bI D c n 𝔞) cc ψP ψM) i
 
-def ResCorOfOperators : Prop := OpsIn2 → GalStabIn → ResCor
-def DirectSummandOfResCor : Prop := OpsIn2 → GalStabIn → ResCor → IdempotentSandwichIdentity → LevelZeroDirectSummand
-def ResCorIdentityOfHensel : Prop := OpsIn2 → ArtinGalois.ParahoricJacquetModule.ParahoricHeckeRestrictionBijective → IdempotentSandwichIdentity
-
-def DirectSummandOfResCorIdentity : Prop := ResCorOfOperators → DirectSummandOfResCor → ResCorIdentityOfHensel → DirectSummandOfStableLevels
 end ArtinGalois.Fam

@@ -21,7 +21,6 @@ theorem Has.mul (h : Has f u) (k : Has g v) : Has (f * g) (u * v) := by
 
 theorem HasGeometricBound.nonneg (h : HasGeometricBound ρ B f) : 0 ≤ B := by simpa using (norm_nonneg _).trans (h 0)
 theorem HasGeometricBound.mono (h : HasGeometricBound ρ B f) (h0 : 0 ≤ ρ) (le : ρ ≤ ρ') : HasGeometricBound ρ' B f := fun m => (h m).trans (by have := h.nonneg; gcongr)
-theorem HasGeometricBound.add (h : HasGeometricBound ρ B f) (k : HasGeometricBound ρ B' g) : HasGeometricBound ρ (B + B') (f + g) := fun m => (norm_add_le_of_le (h m) (k m)).trans_eq (add_mul ..).symm
 theorem HasGeometricBound.mul (h : HasGeometricBound ρ B f) (k : HasGeometricBound ρ B' g) : HasGeometricBound ρ (B * B') (f * g) := fun m => by
   rw [coeff_mul]
   exact IsUltrametricDist.norm_sum_le_of_forall_le_of_nonempty ⟨(m, 0), by simp⟩ fun i e =>
@@ -135,38 +134,6 @@ theorem ser_mul (h : AnalyticAt ℂ F 0) (k : AnalyticAt ℂ G 0) : ser ι ζ (F
 theorem ser_smul (h : AnalyticAt ℂ G 0) (a : ℂ) : ser ι ζ (a • G) = .C (ι a) * ser ι ζ G := by
   rw [← ser_const (ζ := ζ), ← ser_mul analyticAt_const h]; rfl
 
-theorem ser_sum {I : Type} {g : I → (J → ℂ) → ℂ} (h : ∀ i, AnalyticAt ℂ (g i) 0) (c : I → ℂ) (s : Finset I) :
-    ser ι ζ (∑ i ∈ s, c i • g i) = ∑ i ∈ s, .C (ι (c i)) * ser ι ζ (g i) := by
-  induction s using Finset.cons_induction with
-  | empty => exact (ser_const 0).trans (by simp)
-  | cons i s _ ih => rw [Finset.sum_cons, Finset.sum_cons, ser_add (h i).const_smul (s.analyticAt_sum fun i _ => (h i).const_smul), ih, ser_smul (h i)]
-
-theorem ser_coord (a : J) : ser ι ζ (· a) = monomial 1 (ζ a) := by
-  classical
-  ext (_ | m)
-  · simp [coeff_monomial]
-  rw [ser_succ]; unfold pd
-  simp only [(hasFDerivAt_apply (𝕜 := ℂ) (F' := fun _ => ℂ) a _).fderiv, ser_const]
-  cases m <;> simp [coeff_monomial, Pi.single_apply, apply_ite]
-
-theorem ser_comp (A : Matrix J J' ℂ) (ζ : J' → ℂ_[p]) (h : AnalyticAt ℂ G 0) : ser ι ζ (fun z => G (A *ᵥ z)) = ser ι (A.map ι *ᵥ ζ) G := by
-  classical
-  let l := A.mulVecLin.toContinuousLinearMap
-  change ser ι ζ (G ∘ l) = _
-  ext m
-  induction m generalizing G with
-  | zero => simp
-  | succ m ih =>
-    have e (b) : pd b (G ∘ l) =ᶠ[𝓝 0] ∑ a, A a b • (pd a G ∘ l) :=
-      ((l.continuous.tendsto' 0 0 l.map_zero).eventually h.eventually_analyticAt).mono fun z a => by
-        rw [pd, fderiv_comp _ a.differentiableAt l.differentiableAt, l.fderiv, ContinuousLinearMap.comp_apply, pi_eq_sum_univ' (l (Pi.basisFun _ _ _))]
-        simp [pd, l]
-    rw [ser_succ, ser_succ]
-    refine congrArg _ ?_
-    simp only [ser_congr (e _), ser_sum fun a => (analyticAt_pd h a).comp_of_eq (l.analyticAt 0) l.map_zero, map_sum, coeff_C_mul, ih (analyticAt_pd h _)]
-    simp only [Matrix.mulVec, dotProduct, Finset.mul_sum, Finset.sum_mul, Matrix.map_apply, mul_assoc, mul_left_comm (ζ _)]
-    exact Finset.sum_comm
-
 theorem sm_taylorSeries_mul_es {S : Set ((J → ℂ) → ℂ)} (ω : J → ℂ_[p]) {d : ℝ} (d0 : 0 ≤ d) (an : ∀ G ∈ S, AnalyticAt ℂ G 0 ∧ ‖ι (G 0)‖ ≤ 1)
     (st : ∀ G ∈ S, ∀ b, ∃ w δ, ‖ι w - ω b‖ ≤ d ∧ ‖ι δ‖ ≤ d ∧ ∃ F ∈ S, pd b G = w • G + δ • F) (h : G ∈ S) :
     HasGeometricBound (p * (‖ζ‖ * d)) 1 (ser ι ζ G * es (-(ζ ⬝ᵥ ω))) := coeffBound_of_norm_factorial_mul_coeff_le fun m => by
@@ -186,28 +153,5 @@ theorem sm_taylorSeries_mul_es {S : Set ((J → ℂ) → ℂ)} (ω : J → ℂ_[
     refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (by positivity) fun b _ => le_of_eq_of_le (congrArg _ ?_)
       (norm_mul_le_of_le (norm_le_pi_norm ζ b) (C.Rec.Ser.add_le' (norm_mul_le_of_le (hw b) (ih h)) (norm_mul_le_of_le (hδ b) (ih (hF b)))))
     simp only [coeff_C_mul, map_add]; ring
-
-theorem coeff_eq_zero (an : AnalyticAt ℂ G 0) {r m : ℕ} (h : G =O[𝓝 0] (‖·‖ ^ r)) (l : m < r) : coeff m (ser ι ζ G) = 0 := by
-  have ball {P : (J → ℂ) → Prop} (h : ∀ᶠ z in 𝓝 0, P z) : ∀ᶠ R in 𝓝 0, ∀ z, ‖z‖ ≤ R → P z :=
-    (eventually_closedBall_subset h).mono fun R k z l => k (mem_closedBall_zero_iff.2 l)
-  obtain ⟨C, k⟩ : ∃ C, ∀ᶠ R in 𝓝 (0 : ℝ), 0 < R → ∀ z, ‖z‖ ≤ R → ‖G z‖ ≤ C * R ^ r :=
-    let ⟨C, _, k⟩ := h.exists_pos; ⟨C, (ball k.bound).mono fun R k _ z l => (k z l).trans (by rw [norm_pow, norm_norm]; gcongr)⟩
-  clear h
-  induction m generalizing G r C with
-  | zero =>
-    simpa [l.ne'] using ge_of_tendsto (((by fun_prop : Continuous fun R : ℝ => C * R ^ r).tendsto 0).mono_left (nhdsWithin_le_nhds (s := .Ioi 0)))
-      (eventually_nhdsWithin_iff.2 (k.mono fun R k (l : 0 < R) => k l 0 (by simpa using l.le)))
-  | succ m ih =>
-    obtain _ | r := r
-    · omega
-    rw [ser_succ, Finset.sum_eq_zero fun b _ => mul_eq_zero_of_right _ (ih (analyticAt_pd an b) (r := r) (by omega) (C * 2 ^ (r + 1)) ?_), mul_zero]
-    filter_upwards [((by fun_prop : Continuous fun R : ℝ => R + R).tendsto' 0 0 (by simp)).eventually (k.and (ball an.eventually_analyticAt))]
-      with R ⟨k, a⟩ R0 z hz
-    have le {t : ℂ} (h : ‖t‖ ≤ R) : ‖z + t • Pi.basisFun ℂ J b‖ ≤ R + R := norm_add_le_of_le hz (by classical simpa [norm_smul, Pi.norm_single])
-    rw [pd, ← (a z (by linarith)).differentiableAt.lineDeriv_eq_fderiv]
-    exact (Complex.norm_deriv_le_of_forall_mem_sphere_norm_le (c := 0) (f := G ∘ fun t : ℂ => z + t • Pi.basisFun ℂ J b) R0
-      (DifferentiableOn.diffContOnCl_ball (fun t h => ((a _ (le (mem_closedBall_zero_iff.1 h))).differentiableAt.comp t
-        (by fun_prop)).differentiableWithinAt) subset_rfl) fun t h => k (by linarith) _ (le (mem_sphere_zero_iff_norm.1 h).le)).trans_eq
-      (by rw [div_eq_iff R0.ne']; ring)
 
 end ArtinSoluble.Z.K.ResidueDiscCover.FT

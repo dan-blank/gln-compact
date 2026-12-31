@@ -32,14 +32,6 @@ theorem dimP_tenP_eq_mul {l : SymmetricPowerDeduction.Loc} (hL : l.Laws) (φ ψ 
   rw [Multiset.map_map]
   exact hL.dimTensor a.1 b.1
 
-theorem parameterDim_dual {l : SymmetricPowerDeduction.Loc} (hL : l.Laws) (φ : l.Par) : parameterDim (dualP φ) = parameterDim φ := by
-  unfold parameterDim dualP
-  rw [Multiset.map_map]
-  congr 1
-  apply Multiset.map_congr rfl
-  intro a _
-  exact hL.dim_dual a.1
-
 def eulerFactorRoots (x : Pt) (φ : Par x) : Multiset ℂ :=
   (φ.filter fun a => IsUnramifiedIrreducible a.1.1).map fun a => a.1.1.1 (Phi x.k x.P) * (x.q : ℂ) ^ (-((a.2 : ℂ) + (a.1.2 : ℂ) / 2))
 

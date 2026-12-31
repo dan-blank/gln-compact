@@ -23,11 +23,8 @@ theorem tr_mem_boundaries_iff {𝔟 : Ideal A} {j j' : ℤ} (h : j = j') {x : X.
   subst h; rfl
 theorem tr_sub {j j' : ℤ} (h : j = j') (x y : X.X j) : tr h (x - y) = tr h x - tr h y := by subst h; rfl
 theorem tr_add {j j' : ℤ} (h : j = j') (x y : X.X j) : tr h (x + y) = tr h x + tr h y := by subst h; rfl
-theorem tr_smul {j j' : ℤ} (h : j = j') (c : A) (x : X.X j) : tr h (c • x) = c • tr h x := by subst h; rfl
 theorem tr_app (e : End X) {j j' : ℤ} (h : j = j') (x : X.X j) : app e j' (tr h x) = tr h (app e j x) := by subst h; rfl
 theorem tr_tr {j j' : ℤ} (h : j = j') (x : X.X j) : tr h.symm (tr h x) = x := by subst h; rfl
-theorem tr_entry {Z : Cx A} (M : Mat Z X) {i j j' : ℤ} (h : j = j') (y : Z.X i) : M i j' y = tr h (M i j y) := by
-  subst h; rfl
 theorem tr_two {Z W : Cx A} (M : Mat Z X) (N : Mat W Z) {i k k' j j' : ℤ} (hk : k = k') (hj : j = j') (y : W.X i) :
     M k' j' (N i k' y) = tr hj (M k j (N i k y)) := by
   subst hk hj; rfl

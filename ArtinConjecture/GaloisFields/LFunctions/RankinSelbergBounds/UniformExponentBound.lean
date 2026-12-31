@@ -6,7 +6,6 @@ noncomputable section
 namespace ArtinGalois.PW
 open DworkFamily.St ArtinGalois.FieldTowers ArtinGalois.AW ArtinGalois.AW.Places
 
-def ContinuationOfExponentBound : Prop := ArtinGalois.AutomorphicAnalyticInputs.MuellerSpehBound → ContinuationAndSummability
 def LogDerivLemmaFirstPart : Prop := ArtinGalois.AutomorphicAnalyticInputs.MuellerSpehBound → ArtinGalois.AutomorphicAnalyticInputs.Tree → ArtinGalois.AutomorphicAnalyticInputs.MuellerSpehFixedFormBound → ArtinGalois.AutomorphicAnalyticInputs.BrumleyThornerZaman → ArtinGalois.AutomorphicAnalyticInputs.HarcosThornerConvexityBound → ArtinGalois.AutomorphicAnalyticInputs.Br → ArtinGalois.AsaiFamilyMasses.L1D →
   ArtinGalois.LocalGlobalCompatibilityInputs.One → ArtinGalois.LocalGlobalCompatibilityInputs.CompTw → ArtinGalois.AutomorphicAnalyticInputs.ConductorInfCharCompat → ∀ (k k' L K : Fld) [NumberField k] [IsCMField k] [NumberField K] [NumberField L]
   (hS : Setting k k' L K) (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS), BaseField k → ∃ A₀ : ℕ, ∀ A : ℕ, A₀ ≤ A →
@@ -35,7 +34,4 @@ def BrumleyBoundImaginaryAxis : Prop := ArtinGalois.AutomorphicAnalyticInputs.Mu
     let c : Consts := ⟨A, C₁, C⟩
     ∃ K > (0 : ℝ), ∀ π π', (base T).rank π ≤ c.R → (base T).rank π' ≤ c.R → ∀ t : ℝ,
       K * ((base T).cond π * (base T).cond π' * (1 + |t|)) ^ (-c.C) ≤ ‖W.DD π π' (t * I)‖
-def RankinSelbergAssemblyExponent : Prop := RankAndCountingBounds → ContinuationOfExponentBound → RankinSelbergGrowthBounds → MajorantBound → LogDerivLemmaFirstPart → LogDerivLemmaSecondPart → BrumleyBoundImaginaryAxis → ArtinGalois.AutomorphicAnalyticInputs.MuellerSpehBound → ArtinGalois.AutomorphicAnalyticInputs.Tree → ArtinGalois.AutomorphicAnalyticInputs.MuellerSpehFixedFormBound →
-  ArtinGalois.AutomorphicAnalyticInputs.BrumleyThornerZaman → ArtinGalois.AutomorphicAnalyticInputs.HarcosThornerConvexityBound → ArtinGalois.AutomorphicAnalyticInputs.Br → ArtinGalois.AsaiFamilyMasses.L1D → ArtinGalois.LocalGlobalCompatibilityInputs.One → ArtinGalois.LocalGlobalCompatibilityInputs.CompTw → ArtinGalois.AutomorphicAnalyticInputs.ConductorInfCharCompat →
-  ArtinGalois.PW.A4true
 end ArtinGalois.PW

@@ -65,5 +65,4 @@ def CharP : Prop := ∀ [CanP], AutomorphicInputs → AxisWeightMapUnique → Ar
         ‖B.iC.symm z‖ = (B.p : ℝ) ^ (∑ᶠ ι : {ι : K1 →+* Ql B.p // Ind ι w},
           (lamOf χa).a (rs (D.noR K1 h.1.1).hFK ι.1) (lastIndex₂ (D.noR K1 h.1.1))))
 def N_join : Prop := HkL → DescentAtPlacesAboveP → CharP → WeilDeligneUnramifiedSum → ArtinGalois.Fam.DescentsToralLevelZero.DescentLocalPropertiesOfWeights
-def DescentAtPlacesAbovePReduction : Prop := ArtinGalois.Fam.CuspidalInduction.CompositumCyclicOfDegreeP → ArtinGalois.Fam.CuspidalInduction.NotInvariantOfWeights → DescentAtPlacesAboveP
 end ArtinGalois.Fam.DescentLocalUnramified

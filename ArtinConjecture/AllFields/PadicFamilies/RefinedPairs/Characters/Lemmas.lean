@@ -37,12 +37,6 @@ theorem Der.mul (h : Der f a θ) (h' : Der f' a' θ') : Der (fun g => f g * f' g
 protected theorem near (h : Tendsto f (𝓝 1) (𝓝 1)) : ∀ᶠ g in 𝓝 1, Nr (io (f g)) :=
   (ClassFieldsTheory.LA.tend_nr h ClassFieldsTheory.LA.p_pos).mono fun _ => (ClassFieldsTheory.LA.norm_padicComplexEmbedding_sub_one _).trans_lt
 
-theorem Der.lg (h : Der f 1 θ) : (fun g => ClassFieldsTheory.LA.lg (io (f g)) - io ((ClassFieldsTheory.LA.ep g - 1) * θ)) =o[𝓝 1] (ClassFieldsTheory.LA.ep · - 1) := by
-  have : (fun g => ClassFieldsTheory.LA.lg (io (f g)) - (io (f g) - 1)) =O[𝓝 1] fun g => (f g - 1) * (f g - 1) :=
-    .of_bound ‖(p : ℂ_[p])‖⁻¹ ((Ch.near h.tendsto).mono fun g n => (ClassFieldsTheory.LA.isAttractingFixedPoint_one_add_pow_sub_one.sub n).trans_eq (by rw [ClassFieldsTheory.LA.norm_padicComplexEmbedding_sub_one, norm_mul]; ring))
-  exact ((this.trans_isLittleO (h.square h)).add ((isBigO_of_le _ fun _ => (ClassFieldsTheory.LA.norm_padicComplexEmbedding _).le).trans_isLittleO h)).congr_left fun _ => by
-    simp only [map_sub, map_one]; ring
-
 theorem der_iff {V : Γ p → Matrix (Fin n) (Fin n) (Qp p)} {Θ : Matrix (Fin n) (Fin n) (Qp p)} :
     (∀ ε : ℝ, 0 < ε → ∃ U : Subgroup (Γ p), IsOpen (U : Set (Γ p)) ∧ ∀ g ∈ U, ∀ i j,
       ‖(V g - 1 - ((epsL g : Qp p) - 1) • Θ) i j‖ ≤ ε * ‖(epsL g : Qp p) - 1‖) ↔ ∀ i j, Der (V · i j) ((1 : Matrix _ _ _) i j) (Θ i j) :=
@@ -83,132 +77,6 @@ theorem isSen_twist {ρ τ : LRep p n} {χ : LRep p 1} {P : (Qp p)[X]} (hH : IsO
   · rw [neg_add', Matrix.smul_one_eq_diagonal, ← Matrix.scalar_apply, Matrix.charpoly_sub_scalar, Polynomial.map_comp]
     simp [sub_eq_add_neg]
 
-theorem isSen_triangular {ρ : LRep p n} {χ : Fin n → LRep p 1} {k : Fin n → Qp p} (hρ : IsRepL H ρ)
-    (tri : ∀ g ∈ H, (ρ g).val.BlockTriangular id) (e : ∀ g ∈ H, ∀ i, (ρ g).val i i = (χ i g).val 0 0)
-    (hχ : ∀ i, IsSen (χ i) γ (X - C (k i))) : IsSen ρ γ (∏ i, (X - C (k i))) := by
-  induction n with
-  | zero =>
-    obtain ⟨P, Θ, h, -⟩ := (lawSMain p).ex _ _ _ γ hρ
-    exact ⟨Θ, h, by simp⟩
-  | succ n ih =>
-    have z (g) (hg : g ∈ H) (j : Fin n) : (ρ g).val (Fin.last n) j.castSucc = 0 := tri g hg (Fin.castSucc_lt_last j)
-    obtain ⟨σ, rep, eσ⟩ := Ch.exists_rep hρ.1 (fun g => (ρ g).val.submatrix Fin.castSucc Fin.castSucc)
-      (by rw [SenMatrixLift.rep_one hρ]; exact Matrix.submatrix_one _ (Fin.castSucc_injective _))
-      (fun a ha b hb => by ext i j; simp [hρ.2.1 a ha b hb, Matrix.mul_apply, Fin.sum_univ_castSucc, z b hb])
-      ((continuous_id.matrix_submatrix _ _).comp_continuousOn hρ.2.2)
-    obtain ⟨P, h⟩ := (lawSMain p).ex _ _ _ γ hρ
-    have := ih rep (fun g hg i j l => by rw [eσ g hg]; exact tri g hg l) (fun g hg i => by rw [eσ g hg]; exact e g hg _) fun i => hχ i.castSucc
-    rwa [Fin.prod_univ_castSucc, ← (lawSMain p).blk n 1 H ρ _ _ γ _ _ _ hρ (fun g hg => ?_) h this (hχ (Fin.last n))]
-    refine ⟨fun i _ => (ρ g).val i.castSucc (Fin.last n), (Equiv.symm_apply_eq _).1 ?_⟩
-    rw [eσ g hg]
-    ext (i | i) (j | j)
-    · rfl
-    · rw [j.eq_zero]; rfl
-    · rw [i.eq_zero]; exact z g hg j
-    · rw [i.eq_zero, j.eq_zero]; exact e g hg _
-
-theorem cob_of_isSen {χ : LRep p 1} (rep : IsRepL H χ) (hχ : IsSen χ γ (X - C k)) :
-    ClassFieldsTheory.LA.Cob fun g => ClassFieldsTheory.LA.lg ((γ⁻¹ ((χ g).val 0 0) : Qp p) : ℂ_[p]) +
-      ((γ⁻¹ k : Qp p) : ℂ_[p]) * ClassFieldsTheory.LA.lg (((epsL g).val : Qp p) : ℂ_[p]) := by
-  open ClassFieldsTheory.LA in
-  obtain ⟨U, m, v, o, m0, per, fix, der⟩ := Ch.rank_one hχ
-  obtain ⟨c, ch, ec⟩ : ∃ c, ClassFieldsTheory.LA.Ch H c ∧ ∀ g, γ⁻¹ ((χ g).val 0 0) = c g :=
-    ⟨_, ClassFieldsTheory.LA.Ch.gal (φ := fun g => (χ g).val 0 0) ⟨by simp [SenMatrixLift.rep_one rep], fun a ha b hb => by simp [rep.2.1 a ha b hb, Matrix.mul_apply],
-      (continuous_apply_apply 0 0).comp_continuousOn rep.2.2⟩ γ⁻¹, fun _ => rfl⟩
-  simp only [ec] at per ⊢
-  generalize γ⁻¹ k = θ at *
-  obtain ⟨W, oW, hW⟩ := ex_open ((ev_open o).and <| (ev_open rep.1).and <| (ch.fix rep.1).and <| eventually_near_one_padicCyclotomicChar.and <|
-    (Ch.near der.tendsto).and (Ch.near (ch.tend rep.1)))
-  choose mU mH fc ne nv nc using hW
-  replace per (g) (hg : g ∈ W) : σC g m = io (v g / c g) * m := by
-    rw [map_div₀, div_mul_eq_mul_div, eq_div_iff (nc g hg).ne]; linear_combination per g (mU g hg)
-  have mul (g) (hg : g ∈ W) (h) (hh : h ∈ W) : io (v (g * h)) = io (v g) * io (v h) := by
-    have := per _ (mul_mem hg hh)
-    rw [σC_mul, per h hh, map_mul, per g hg, show ∀ a, σC g (io a) = io (g a) from σC_coe g] at this
-    simp only [map_div₀, fix h (mU h hh) g (mU g hg), fc g hg h (mH h hh), ch.mul g (mH g hg) h (mH h hh), map_mul] at this
-    have a := (nc g hg).ne
-    have b := (nc h hh).ne
-    field_simp at this
-    linear_combination -this
-  have pw {f : Γ p → ℂ_[p]} (nr : ∀ g ∈ W, Nr (f g)) (mul : ∀ g ∈ W, ∀ h ∈ W, f (g * h) = f g * f h) {g} (hg : g ∈ W) (n : ℕ) (pos : 1 ≤ n) :
-      lg (f (g ^ n)) = n * lg (f g) := by
-    induction n, pos using Nat.le_induction with
-    | base => simp
-    | succ n _ ih => rw [pow_succ, mul _ (pow_mem hg _) _ hg, padicLog_mul₃ (nr _ (pow_mem hg _)) (nr _ hg), ih]; simp [add_mul]
-  have small : (fun g => lg (io (v g)) + io θ * lg (io (ClassFieldsTheory.LA.ep g))) =o[𝓝 1] (ClassFieldsTheory.LA.ep · - 1) :=
-    (der.lg.add ((Ch.Der.lg (f := ClassFieldsTheory.LA.ep) (θ := 1) (by simp [Ch.Der])).const_mul_left (io θ))).congr_left fun g => by
-      simp only [map_mul, map_neg, map_one]; ring
-  have zero (g) (hg : g ∈ W) : lg (io (v g)) + io θ * lg (io (ClassFieldsTheory.LA.ep g)) = 0 := by
-    refine norm_le_zero_iff.1 (le_of_forall_gt_imp_ge_of_dense fun ε pos => ?_)
-    obtain ⟨V, oV, hV⟩ := ex_open (small.def pos)
-    have := V.quotient_finite_of_isOpen oV
-    obtain ⟨n, n0, -, mem⟩ := V.exists_pow_mem_of_index_ne_zero V.index_ne_zero_of_finite g
-    have := hV _ mem
-    rw [← norm_padicComplexEmbedding_sub_one, ← norm_padicLog₃ (ne _ (pow_mem hg n)), pw nv mul hg n n0, pw ne (fun g _ h _ => by rw [← map_mul]; exact congrArg _ (congrArg Units.val (cyclotomicCharacter_map_mul g h))) hg n n0, mul_left_comm, ← mul_add,
-      norm_mul, norm_mul, mul_left_comm, mul_le_mul_iff_right₀ (by simpa using n0.ne'), norm_padicLog₃ (ne g hg)] at this
-    exact this.trans (mul_le_of_le_one_right pos.le ((ne g hg).trans norm_p_lt).le)
-  obtain ⟨y, hy⟩ := (Per.cob ⟨m, m0, (ev_open oW).mono per⟩).smul (-1)
-  refine ⟨y, ?_⟩
-  filter_upwards [hy, ev_open oW] with g e hg
-  rw [← e, map_div₀, div_eq_mul_inv, padicLog_mul₃ (nv g hg) (nc g hg).inv, padicLog_inv (nc g hg), map_neg, map_one]
-  change lg (io _) + io θ * lg (io (ClassFieldsTheory.LA.ep g)) = _
-  linear_combination zero g hg
-
-open scoped TensorProduct in
-open PadicHodge PadicHodge.W in
-theorem Ch.exists_toPlus (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E] : ∃ G : BmaxPlusWithCoefficients p (OE E) →+* EichlerShimuraIwahori.BQ p,
-    (∀ a, G (rB p _ (aR p _ a)) = algebraMap (Qp p) _ a) ∧ IsUnit (G (tB p _)) ∧
-    (∀ g z, G ((mσ _ g).B z) = algClosureTensorMap (σB g) (G z)) ∧ ∀ z, G z ∈ plus p := by
-  obtain ⟨G, a1, a2, a3, -⟩ := PeriodModule.FrobeniusMatrixComparison.psi_phi (p := p) E
-  obtain ⟨o, ho⟩ : ∃ o : OE E ⊗[ℤ_[p]] Acris p →+* EichlerShimuraIwahori.BQ p, ∀ a b, o (a ⊗ₜ b) = a.1 ⊗ₜ cB b :=
-    ⟨(Algebra.TensorProduct.map (OE E).val cB).toRingHom, fun _ _ => rfl⟩
-  have h1 (g x) : o (coeffTensorMap _ (eA (good_σ g)) x) = algClosureTensorMap (σB g) (o x) ∧ o x ∈ plus p := by
-    induction x using TensorProduct.induction_on with
-    | zero => simp
-    | tmul a b =>
-      refine ⟨by simp [coeffTensorMap, algClosureTensorMap, ho, σB, extendBcris_acrisToBcris], ?_⟩
-      rw [ho, TensorProduct.tmul_eq_smul_one_tmul]
-      exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨b, rfl⟩)
-    | add a b h h' => simp only [map_add, h.1, h'.1, add_mem h.2 h'.2, and_self]
-  obtain ⟨F, hF⟩ : ∃ F : BmaxPlusWithCoefficients p (OE E) →+* EichlerShimuraIwahori.BQ p, ∀ z, F (mB p _ z) = o (G z) :=
-    ⟨IsLocalization.Away.lift (p : AmaxWithCoefficients p (OE E)) (g := o.comp G) (by rw [map_natCast]; exact p_unit_T), IsLocalization.Away.lift_eq _ _⟩
-  refine ⟨F, fun a => (hF (aM p _ (aR p _ a))).trans (by rw [a1, ho, map_one]; rfl), ?_, fun g => RingHom.congr_fun
-    (IsLocalization.ringHom_ext (Submonoid.powers (p : AmaxWithCoefficients p (OE E))) (j := F.comp (mσ _ g).B)
-      (k := (algClosureTensorMap (σB g)).toRingHom.comp F) (RingHom.ext fun z => ?_)), fun z => ?_⟩
-  · rw [((t_mu (A := OE E)).map F).isUnit_iff, show F (rB p _ _) = _ from hF (aM p _ _), a2, ho]
-    exact (mu_unit (good_φ.mu _ ⟨_, untilt_epsilonRoot_pow_eq_one_and_ne_one.1, fun h => eps_ne (sub_eq_zero.2 h), rfl⟩)).map
-      (Algebra.TensorProduct.includeRight (R := ℤ_[p]) (A := Qp p))
-  · simp only [RingHom.comp_apply]
-    rw [Mor.B_alg, hF, hF, a3, (h1 _ _).1]; rfl
-  · obtain ⟨n, y, e⟩ := IsLocalization.Away.surj (p : AmaxWithCoefficients p (OE E)) z
-    have e := (congrArg F e).trans (hF y)
-    simp only [map_mul, map_pow, map_natCast] at e
-    rw [← (plus p).smul_mem_iff (pow_ne_zero n (NeZero.ne (p : Qp p))), Algebra.smul_def, map_pow, map_natCast, mul_comm, e]
-    exact (h1 1 _).2
-
-theorem exists_unit_plus {χ : LRep p 1} {a : Γ p → ℤ} (hχ : Crys H χ) (wt : ∀ γ, HasHT H χ γ {a γ}) (pos : ∀ γ, 0 ≤ a γ) :
-    ∃ y ∈ plus p, IsUnit y ∧ ∀ g ∈ H, (χ g).val 0 0 • algClosureTensorMap (σB g) y = y := by
-  obtain ⟨Y, hY⟩ := exists_lat hχ.1
-  have comm (g) : Y * χ g * Y⁻¹ = χ g := mul_inv_eq_of_eq_mul (by ext i j; simp [Matrix.mul_apply, Fin.eq_zero, mul_comm])
-  simp only [comm] at hY
-  obtain ⟨E, r, -, fd, hr⟩ := (PadicHodge.trans p).fld 1 H χ hχ.1 hY ⊥ inferInstance
-  have L := PadicHodge.local_admissibility_laws p
-  obtain ⟨cr, -, -, ht, -⟩ := L.res 1 H H χ (toL r) 1 1 hχ.1.1 (by simp) (by simpa using hr)
-  have wt' (γ) := ((ht (L.hodgeTateOfDeRham _ _ _ (L.cris_dR _ _ _ hχ))).2 γ _).1 (wt γ)
-  have := H.quotient_finite_of_isOpen hχ.1.1
-  obtain ⟨b, hb⟩ := Finite.exists_le fun τ : Γ p ⧸ H => (a τ.out).toNat
-  obtain ⟨P, Q, inv, PQ⟩ := (BreuilKisin.int' p E 1 b H r fd (cr hχ).1).2 ⟨cr hχ, fun γ i ne => by
-    obtain ⟨g, e⟩ := QuotientGroup.mk_out_eq_mul H γ
-    rw [← L.dep _ _ _ γ g g.2, ← e, ← wt' _ i, Multiset.count_ne_zero, Multiset.mem_singleton] at ne
-    exact ne ▸ ⟨pos _, Int.toNat_le.1 (hb _)⟩⟩
-  obtain ⟨G, alg, t, gal, mem⟩ := Ch.exists_toPlus E
-  refine ⟨G (P 0 0), mem _, isUnit_of_mul_isUnit_left (y := G (Q 0 0)) ?_, fun g hg => ?_⟩
-  · convert t.pow b using 1
-    simpa [Matrix.mul_apply] using congrArg (G <| · 0 0) PQ
-  · rw [← hr g hg, Algebra.smul_def]
-    change algebraMap _ _ ((r g).val 0 0).val * _ = _
-    simpa [Matrix.mul_apply, alg, gal] using congrArg (G <| · 0 0) (inv g hg)
-
 theorem Base.exists_base (hH : IsOpen (H : Set (Γ p))) : ∃ F : Base p, F.H = H := by
   obtain ⟨f, hf⟩ := PeriodModule.ResidueDegreeRestriction.exists_least_residueDegree hH
   obtain ⟨g, hg, d⟩ := SemistableCompatibility.FrobeniusElementResidueDegree.frob_ex hH hf
@@ -229,8 +97,6 @@ theorem Base.dense_weil (F : Base p) : Dense {g : F.H | ∃ (i : F.H) (m : ℕ),
   obtain ⟨s, hs⟩ := PeriodModule.FrobeniusDegreeDescent.genFrob F.isOpen (Ch.base_residueDegree_spec F) F.deg_frob f _ (inv_mem g.2)
   obtain ⟨i, d, m⟩ := Set.mem_iUnion₂.1 (hf _ (F.frob ^ s * g⁻¹).2 hs)
   exact ⟨i * F.frob ^ s, by simpa [mul_assoc] using m, i, s, d, rfl⟩
-
-theorem Base.base_residueDegree_and_dvd (F : Base p) : EichlerShimuraIwahori.ResidueFieldDegreeDivides F.H F.f ∧ ∀ f, EichlerShimuraIwahori.ResidueFieldDegreeDivides F.H f → F.f ∣ f := Ch.base_residueDegree_spec F
 
 theorem Base.exists_degree (F : Base p) : ∃ d : F.H → ℤ_[p], Continuous d ∧ (∀ g h, d (g * h) = d g + d h) ∧ d F.frob = 1 ∧
     ∀ g : F.H, Deg g.val 0 0 → d g = 0 := by
@@ -321,15 +187,5 @@ instance large_neBot : (large p).NeBot := by
   refine Filter.iInf_neBot_of_directed' (fun a b => ⟨(a.1 ⊓ b.1, a.2 ⊔ b.2), ?_, ?_⟩) fun a => Filter.principal_neBot_iff.2 (Ch.exists_large a.1 a.2)
   · exact Filter.principal_mono.2 fun H ⟨o, n, l, c⟩ => ⟨o, n, fun _ h => (l h).1, (Nat.mul_le_mul_right _ le_sup_left).trans c⟩
   · exact Filter.principal_mono.2 fun H ⟨o, n, l, c⟩ => ⟨o, n, fun _ h => (l h).2, (Nat.mul_le_mul_right _ le_sup_right).trans c⟩
-
-theorem exists_discAlgebra : ∃ 𝒜 : Subalgebra (Qp p) ({s : Qp p // ‖s‖ ≤ 1} → ℂ_[p]), IsDomain 𝒜 ∧
-    (∀ f : {s : Qp p // ‖s‖ ≤ 1} → ℂ_[p], (∀ ε > 0, ∃ a ∈ 𝒜, ∀ x, ‖f x - a x‖ ≤ ε) → f ∈ 𝒜) ∧
-    (fun s => ((s.val : Qp p) : ℂ_[p])) ∈ 𝒜 := by
-  rw [show (fun s : Qp p => ‖s‖ ≤ 1) = fun s => ‖s‖ ≤ 1 ∧ ∀ z ∈ (∅ : Finset (Qp p)), 1 ≤ ‖s - z‖ by simp]
-  have hι : ∀ a, ‖algebraMap (Qp p) ℂ_[p] a‖ = ‖a‖ := ClassFieldsTheory.LA.norm_padicComplexEmbedding
-  refine ⟨chA ∅ one_pos hι, isDomain_cheeseAlgebra one_pos hι (Nat.cast_ne_zero.2 (NeZero.ne p)) PeriodModule.PrincipalUnitRoots.norm_p_lt_one₃ ⟨0, by simp⟩, mem_cheeseAlgebra_of_uniform_limit one_pos hι, ?_⟩
-  have := rationalFunctionWithPoles_mem_cheeseAlgebra (Z := ∅) one_pos hι X 0
-  simp only [rationalFunctionWithPoles, pow_zero, div_one, eval_X, Finset.prod_empty] at this
-  exact this
 
 end ArtinAllFields.SL.Loc

@@ -41,6 +41,4 @@ def XBd : Prop := ArtinGalois.SliceCentralCharacter.SysCen → ArtinGalois.BaseC
 def InfinitesimalCharacterOfUniformTheta : Prop := ThU → ThetaHasInfinitesimalCharacter
 def ThetaConvergenceOfInputs : Prop := ArtinGalois.SliceCentralCharacter.SysCen → ArtinGalois.BaseChangeLemmaOfInputs.ConjStd → ArtinGalois.BaseChangeLemmaOfInputs.In → ArtinGalois.AutomorphicAnalyticInputs.Tree → ArtinGalois.AutomorphicAnalyticInputs.SatakeG → ArtinGalois.BaseChangeLemmaOfInputs.FamCount → ThU →
   ArtinGalois.AutomorphicHeckeAnalysis.Sp.ThC ∧ ArtinGalois.AutomorphicHeckeAnalysis.OrbitSumPieces.Conv
-def J : Prop := ArtinGalois.BaseChangeLemmaOfInputs.ConjStd → ArtinGalois.AdelicMeasuresSpectralDensities.Unimod → ThU → Bd → ThetaHasInfinitesimalCharacter → ArtinGalois.AutomorphicHeckeAnalysis.Sp.J
-def ThetaCuspidalOfInputs : Prop := ArtinGalois.BaseChangeLemmaOfInputs.ConjStd → ArtinGalois.AdelicMeasuresSpectralDensities.Unimod → ArtinGalois.SliceCentralCharacter.SysCen → ThU → Bd → ThetaHasInfinitesimalCharacter → ArtinGalois.AutomorphicHeckeAnalysis.Sp.ThetaTranslateAdmissible
 end ArtinGalois.AutomorphicHeckeAnalysis.Sq

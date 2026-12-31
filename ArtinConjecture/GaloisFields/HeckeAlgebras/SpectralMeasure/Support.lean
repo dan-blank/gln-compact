@@ -6,7 +6,7 @@ open NumberField Filter MeasureTheory Topology
 open scoped Classical ENNReal
 noncomputable section
 namespace ArtinGaloisProofs.HeckeSpectralMeasurePair
-open ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities ArtinGalois.AutomorphicHeckeAnalysis
+open ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities
 
 section carrier
 variable {k : Type} [Field k] [NumberField k] {r : ℕ}
@@ -102,12 +102,6 @@ theorem esymm_of_ps {t s : Fin r → ℂ} (h : ps t = ps s) :
     rw [e3, ← e2] at e1
     exact mul_left_cancel₀ (by exact_mod_cast hj.ne') e1
 
-theorem ps_eq_of_map {t s : Fin r → ℂ} (h : Finset.univ.val.map t = Finset.univ.val.map s) : ps t = ps s := by
-  obtain ⟨σ, rfl⟩ := perm_of_map h
-  funext m
-  show ∑ i, t i ^ m = ∑ i, (t ∘ σ) i ^ m
-  exact (Equiv.sum_comp σ (fun i => t i ^ m)).symm
-
 theorem map_of_ps {t s : Fin r → ℂ} (h : ps t = ps s) : Finset.univ.val.map t = Finset.univ.val.map s :=
   RamanujanSelberg.HeckeCosetSatake.vieta (by simp) fun i _ => esymm_of_ps h i
 
@@ -156,31 +150,6 @@ theorem heckeEigenvalue_minuscule₂ [NeZero r] (v : RamanujanSelberg.Pl k) {t :
   have := (ArtinGaloisProofs.a12_satake.isHeckeEigenfunction_sphericalFunction (v := v) ht).2 i hi J hJ 1
   simp only [one_mul] at this
   rw [this, iwasawaSphericalFunction_of_integral (one_mem _), mul_one]
-
-theorem sep [NeZero r] {Sg : Finset (RamanujanSelberg.Pl k)} {x y : Dat k} (hx : x ∈ SpectralCarrier Sg r) (hy : y ∈ SpectralCarrier Sg r)
-    (hne : x ≠ y) : ∃ v ∉ Sg, ∃ g : GL (Fin r) (v.adicCompletion k), evX x v g ≠ evX y v g := by
-  obtain ⟨v, hv⟩ : ∃ v, x v ≠ y v := by
-    by_contra h; push Not at h; exact hne (funext h)
-  have hvS : v ∉ Sg := fun h => hv ((hx.1 v h).trans (hy.1 v h).symm)
-  obtain ⟨t, tA, ex⟩ := hx.2 v hvS
-  obtain ⟨s, sA, ey⟩ := hy.2 v hvS
-  have tn : ∀ i, t i ≠ 0 := ann_ne (v := v) tA
-  have sn : ∀ i, s i ≠ 0 := ann_ne (v := v) sA
-  by_contra hall
-  push Not at hall
-  apply hv
-  have hes : ∀ i ≤ r, (Finset.univ.val.map t).esymm i = (Finset.univ.val.map s).esymm i := by
-    intro i hi
-    have := hall v hvS (tμ r v (ind (UnitarySimilitudeShimura.HeckePolynomialTransfer.Lj r i)))
-    rw [evalDatum_eq_heckeEigenvalue tn ex, evalDatum_eq_heckeEigenvalue sn ey, heckeEigenvalue_minuscule₂ v tn hi, heckeEigenvalue_minuscule₂ v sn hi] at this
-    unfold ArtinGaloisProofs.a12_satake.cc at this
-    rw [Finset.esymm_map_val, Finset.esymm_map_val]
-    exact mul_left_cancel₀ (by exact_mod_cast (δnh_pos _).ne') this
-  have hm : Finset.univ.val.map t = Finset.univ.val.map s :=
-    RamanujanSelberg.HeckeCosetSatake.vieta (by simp) fun i hi => hes i (by simpa using hi)
-  have := ps_eq_of_map hm
-  funext m
-  rw [ex, ey]; exact congrFun this m
 
 end lam
 
@@ -237,77 +206,9 @@ instance cPl : Countable (RamanujanSelberg.Pl k) := SymplecticTransfer.countPl
 example : BorelSpace (Dat k) := inferInstance
 example : TopologicalSpace.PseudoMetrizableSpace (Dat k) := inferInstance
 
-def LL {n : ℕ} (c : Fin n → ℂ) (ν : Fin n → Measure (Dat k)) (d : Fin n → Dat k → ℂ) (G : Dat k → ℂ) : ℂ :=
-  ∑ j, c j * ∫ x, G x * d j x ∂ν j
-
-def Hyp (r : ℕ) (Sg : Finset (RamanujanSelberg.Pl k)) {n : ℕ} (ν : Fin n → Measure (Dat k)) (d : Fin n → Dat k → ℂ) : Prop :=
-  ∀ j, IsFiniteMeasure (ν j) ∧ Measurable (d j) ∧ (∀ x, ‖d j x‖ ≤ 1) ∧ ∀ᵐ x ∂ν j, x ∈ SpectralCarrier Sg r
-
 variable {Sg : Finset (RamanujanSelberg.Pl k)} {n : ℕ} {c : Fin n → ℂ} {ν : Fin n → Measure (Dat k)} {d : Fin n → Dat k → ℂ}
 
 theorem measurableSet_spectralCarrier : MeasurableSet (SpectralCarrier Sg r) := (isCompact_spectralCarrier Sg).isClosed.measurableSet
-
-theorem int_of_bdd (hy : Hyp r Sg ν d) {G : Dat k → ℂ} (j : Fin n) (hm : AEStronglyMeasurable G (ν j)) {B : ℝ}
-    (hB : ∀ x ∈ SpectralCarrier Sg r, ‖G x‖ ≤ B) : Integrable (fun x => G x * d j x) (ν j) := by
-  have := (hy j).1
-  refine ⟨hm.mul (hy j).2.1.aestronglyMeasurable, HasFiniteIntegral.of_bounded (C := B) ?_⟩
-  filter_upwards [(hy j).2.2.2] with x hx
-  rw [norm_mul]
-  have h0 : 0 ≤ B := (norm_nonneg _).trans (hB x hx)
-  calc ‖G x‖ * ‖d j x‖ ≤ B * 1 := mul_le_mul (hB x hx) ((hy j).2.2.1 x) (norm_nonneg _) h0
-    _ = B := mul_one B
-
-theorem aestronglyMeasurable_of_continuousOn_spectralCarrier (hy : Hyp r Sg ν d) {G : Dat k → ℂ} (hG : ContinuousOn G (SpectralCarrier Sg r)) (j : Fin n) :
-    AEStronglyMeasurable G (ν j) := by
-  have e := Measure.restrict_eq_self_of_ae_mem (hy j).2.2.2
-  rw [← e]; exact hG.aestronglyMeasurable measurableSet_spectralCarrier
-
-theorem int_of_cont (hy : Hyp r Sg ν d) {G : Dat k → ℂ} (hG : ContinuousOn G (SpectralCarrier Sg r)) (j : Fin n) :
-    Integrable (fun x => G x * d j x) (ν j) := by
-  obtain ⟨B, hB⟩ := (isCompact_spectralCarrier Sg).exists_bound_of_continuousOn hG
-  exact int_of_bdd hy j (aestronglyMeasurable_of_continuousOn_spectralCarrier hy hG j) hB
-
-theorem LL_add_of_integrable {G₁ G₂ : Dat k → ℂ} (h1 : ∀ j, Integrable (fun x => G₁ x * d j x) (ν j))
-    (h2 : ∀ j, Integrable (fun x => G₂ x * d j x) (ν j)) :
-    LL c ν d (fun x => G₁ x + G₂ x) = LL c ν d G₁ + LL c ν d G₂ := by
-  unfold LL
-  rw [← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [← mul_add, ← integral_add (h1 j) (h2 j)]
-  congr 1; congr 1; funext x; ring
-
-theorem LL_const_mul (a : ℂ) (G : Dat k → ℂ) : LL c ν d (fun x => a * G x) = a * LL c ν d G := by
-  unfold LL
-  rw [Finset.mul_sum]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [mul_left_comm a, ← integral_const_mul a]
-  congr 1
-  exact integral_congr_ae (Eventually.of_forall fun x => by simp only; ring)
-
-theorem integralFunctional_sub {G₁ G₂ : Dat k → ℂ} (h1 : ∀ j, Integrable (fun x => G₁ x * d j x) (ν j))
-    (h2 : ∀ j, Integrable (fun x => G₂ x * d j x) (ν j)) :
-    LL c ν d (fun x => G₁ x - G₂ x) = LL c ν d G₁ - LL c ν d G₂ := by
-  have h2' : ∀ j, Integrable (fun x => ((-1 : ℂ) * G₂ x) * d j x) (ν j) := fun j => by
-    simpa [neg_mul] using (h2 j).neg
-  have := LL_add_of_integrable (c := c) h1 h2'
-  rw [LL_const_mul] at this
-  rw [show (fun x => G₁ x - G₂ x) = fun x => G₁ x + (-1) * G₂ x from funext fun x => by ring, this]; ring
-
-theorem norm_LL_le (hy : Hyp r Sg ν d) {G : Dat k → ℂ} {B : ℝ} (hB : ∀ x ∈ SpectralCarrier Sg r, ‖G x‖ ≤ B) :
-    ‖LL c ν d G‖ ≤ (∑ j, ‖c j‖ * (ν j).real Set.univ) * B := by
-  unfold LL
-  rw [Finset.sum_mul]
-  refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun j _ => ?_)
-  have := (hy j).1
-  rw [norm_mul, mul_assoc]
-  refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
-  rw [mul_comm]
-  refine norm_integral_le_of_norm_le_const ?_
-  filter_upwards [(hy j).2.2.2] with x hx
-  rw [norm_mul]
-  have h0 : 0 ≤ B := (norm_nonneg _).trans (hB x hx)
-  calc ‖G x‖ * ‖d j x‖ ≤ B * 1 := mul_le_mul (hB x hx) ((hy j).2.2.1 x) (norm_nonneg _) h0
-    _ = B := mul_one B
 
 end det
 end ArtinGaloisProofs.HeckeSpectralMeasurePair

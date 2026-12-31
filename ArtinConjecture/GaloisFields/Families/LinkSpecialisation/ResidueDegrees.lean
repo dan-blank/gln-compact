@@ -86,7 +86,4 @@ theorem resDeg_holds : ResDeg := by
 
 end ResidueDegree₂
 
-theorem pointX1_of_hat (hH : IntegralExtensionHeckeMap) : ArtinGalois.BNodes34.PointX1 :=
-  pointX1_of_split resDeg_holds linkSpecialisationAtFirstPoint_holds hH
-
 end ArtinGaloisProofs.IntegralLiftHeckePoint

@@ -26,10 +26,4 @@ theorem kos_smul_isog (A : Kos ι 𝒞) (c : ι → R) : ∃ (f : kos.obj (kosSm
   rw [one_mul, Finset.prod_map_toList] at h₁ h₂
   exact ⟨F, G, h₁, h₂⟩
 
-theorem kos_smul_qIsog {G : Type} [Group G] (A : Kos ι (Rep.{0} R G)) (c : ι → R) :
-    ∃ (f : kos.obj (kosSmul A c) ⟶ kos.obj A) (g : kos.obj A ⟶ kos.obj (kosSmul A c)),
-      f ≫ g = (∏ i, c i) • 𝟙 _ ∧ g ≫ f = (∏ i, c i) • 𝟙 _ ∧ IsIsogenyQuasiIsoUpToScalar (∏ i, c i) f ∧ IsIsogenyQuasiIsoUpToScalar (∏ i, c i) g := by
-  obtain ⟨f, g, fg, gf⟩ := kos_smul_isog A c
-  exact ⟨f, g, fg, gf, PermKosScale.qIsog_of_strict _ f g fg gf, PermKosScale.qIsog_of_strict _ g f gf fg⟩
-
 end ArtinAllFieldsProofs.KoszulPermutation

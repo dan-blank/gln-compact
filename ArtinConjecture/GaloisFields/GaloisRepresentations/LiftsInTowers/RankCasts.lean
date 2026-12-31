@@ -19,14 +19,8 @@ theorem crys_cast {m n : ℕ} (h : m = n) (r : Rep p n) (H : Subgroup (Γ p)) (j
 theorem deRham_castRank_iff {m n : ℕ} (h : m = n) (r : Rep p n) (H : Subgroup (Γ p)) (j : Qb →+* Ql p) :
     IsDeRhamLocalRep H (pullbackToLocalGalois j (castRepDimension h r)) ↔ IsDeRhamLocalRep H (pullbackToLocalGalois j r) := by subst h; rfl
 
-theorem isPotentiallyCrystallineAt_castR_iff {m n : ℕ} (h : m = n) (r : Rep p n) (k : Fld) (P : Ideal Zb) :
-    IsPotentiallyCrystallineAt k P (castRepDimension h r) ↔ IsPotentiallyCrystallineAt k P r := by subst h; rfl
-
 theorem isRep_cast {m n : ℕ} (h : m = n) (r : Rep p n) (k : Fld) : IsRep k (castRepDimension h r) ↔ IsRep k r := by
   subst h; rfl
-
-theorem castRank_mul {m n : ℕ} (h : m = n) (r : Rep p n) (a b c : AbsGaloisRat) (e : r a = r b * r c) :
-    castRepDimension h r a = castRepDimension h r b * castRepDimension h r c := by subst h; exact e
 
 theorem break_iff_of_conj_of_rank_eq (hSR : SlopesRes) {n b κ : ℕ} (hn : n = 2 * b + 1) (hκ : 0 < κ) {H H' Hc : Subgroup (Γ p)}
     (le : H' ≤ H) (o : IsOpen (H' : Set (Γ p))) {U U' : LocalGaloisMatrixFunction p n} (rep : IsContinuousRepOnOpenSubgroup H U) (hc : Hc ≤ H) (crys : IsCrystallineRep Hc U)

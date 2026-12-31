@@ -20,8 +20,6 @@ def PFs : Submodule (Ql p) (G → κ → Ql p) where
   smul_mem' c f hf := ⟨fun δ hδ x => by simp [hf.1 δ hδ x], fun u hu u' hu' x => by
     rw [Pi.smul_apply, Pi.smul_apply, Matrix.mulVec_smul, hf.2 u hu u' hu' x, smul_comm]⟩
 
-theorem mem_padicFormsSubmodule (f : G → κ → Ql p) : f ∈ PFs j Δ U' τ V χ ↔ f ∈ PadicFormsOfLevel j Δ U' τ V χ := Iff.rfl
-
 def OgL (J : Finset G) (s : Ql p) : Module.End (Ql p) (G → κ → Ql p) where
   toFun := Og τ J s
   map_add' f g := by funext x; simp [Og, Matrix.mulVec_add, Finset.sum_add_distrib]

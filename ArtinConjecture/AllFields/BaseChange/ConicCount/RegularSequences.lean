@@ -41,42 +41,6 @@ theorem linearIndependent_of_ker_le {Ω Ω' ι σ : Type} [Field Ω] [Field Ω']
   rw [Near.linearIndependent_iff_minor] at h ⊢
   exact h.imp fun e => mt fun he => (x.map_det (.of fun i j => M i (e j))).symm.trans (hk ((y.map_det _).trans he))
 
-theorem exists_der_det_notMem [IsRegularRing R] {ι σ : Type} [Fintype ι] [DecidableEq ι] (D : σ → Derivation ℤ R R) {B : Matrix ι ι R}
-    (h : LinearIndependent 𝔓.ResidueField fun (i : ι × ι) s => algebraMap R 𝔓.ResidueField (D s (B i.1 i.2)))
-    (hB : B.det ∈ 𝔓) (h𝔓 : 𝔓.height ≤ 3) : ∃ s, D s B.det ∉ 𝔓 := by
-  by_contra! hn
-  have adj (i j) : B.adjugate i j ∈ 𝔓 := Ideal.algebraMap_residueField_eq_zero.1 <|
-    Fintype.linearIndependent_iff.1 h (fun i => algebraMap R _ (B.adjugate i.2 i.1)) (funext fun s => by
-      simpa only [Near.der_det, map_sum, map_mul, Finset.sum_apply, Pi.smul_apply, Pi.zero_apply, smul_eq_mul]
-        using Ideal.algebraMap_residueField_eq_zero.2 (hn s)) (j, i)
-  obtain ⟨b, lb, hb⟩ := Near.exists_two_ker_lift hB adj
-  obtain ⟨c, lc, hc⟩ := Near.exists_two_ker_lift (𝔓 := 𝔓) (B := Bᵀ) (by simpa) fun i j => by rw [← adjugate_transpose]; exact adj j i
-  refine absurd ((card_le_height D (𝔓 := 𝔓) (f := fun a : Fin 2 × Fin 2 => ∑ i, c a.1 i * ∑ j, B i j * b a.2 j)
-    (fun a => sum_mem fun i _ => 𝔓.mul_mem_left _ (hb _ _)) ?_).trans h𝔓) (by decide)
-  simp only [← Ideal.algebraMap_residueField_eq_zero (I := 𝔓), transpose_apply] at hb hc
-  generalize algebraMap R 𝔓.ResidueField = x at *
-  have key (a a' s) : x (D s (∑ i, c a i * ∑ j, B i j * b a' j)) =
-      ∑ i : ι × ι, x (b a' i.2) * x (c a i.1) * x (D s (B i.1 i.2)) := by
-    have : D s (∑ i, c a i * ∑ j, B i j * b a' j) = ∑ j, (∑ i, B i j * c a i) * D s (b a' j) +
-        ∑ i, (∑ j, B i j * b a' j) * D s (c a i) + ∑ i, ∑ j, b a' j * c a i * D s (B i j) := by
-      simp only [Finset.mul_sum, Finset.sum_mul, map_sum]
-      conv_rhs => rw [Finset.sum_comm]
-      simp only [← Finset.sum_add_distrib, Derivation.leibniz, smul_eq_mul]
-      exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
-    rw [this, map_add, map_add, map_sum, map_sum]
-    simp only [map_mul, hb, hc]
-    simp [Fintype.sum_prod_type]
-  simp only [key]
-  rw [Fintype.linearIndependent_iff] at *
-  simp only [funext_iff, Finset.sum_apply, Pi.smul_apply, Pi.zero_apply, smul_eq_mul] at h lb lc ⊢
-  intro g hg a
-  refine lb (fun a' => g (a.1, a')) (fun j => lc (fun a => ∑ a', g (a, a') * x (b a' j)) (fun i =>
-    h (fun i => ∑ a, (∑ a', g (a, a') * x (b a' i.2)) * x (c a i.1)) (fun s => ?_) (i, j)) a.1) a.2
-  rw [← hg s]
-  simp only [Finset.mul_sum, Finset.sum_mul, mul_assoc]
-  conv_rhs => rw [Finset.sum_comm]
-  simp only [Fintype.sum_prod_type]
-
 theorem memAt_of_minimal {A R₀ : Type} [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [IsNoetherianRing R] [Algebra A R]
     [Module.Flat A R] [CommRing R₀] [IsRegularRing R₀] (π : R →+* R₀) (hπ : Function.Surjective π)
     (hk : RingHom.ker π = (maximalIdeal A).map (algebraMap A R)) {r : ℕ} (f : Fin r → R) (x : R) (𝔭 : Ideal R₀) [𝔭.IsPrime]

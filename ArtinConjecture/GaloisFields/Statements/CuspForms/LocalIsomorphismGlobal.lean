@@ -23,5 +23,4 @@ def GlobId : Prop := ArtinGalois.BaseChangeLemmaOfInputs.In → ArtinGalois.Base
     (∀ i, (zOf k l sz i).re = 0) ∧ ∃ U : ∀ i, LocalCorrespondence.WD (lf v) (l.m i), LocalCorrespondence.WD.IsSum U (fun _ => 0) (rec _ r σ') ∧
       ∀ i (τ : LocalCorrespondence.Irr (lf v) (l.m i)), AutomorphicRepresentationsGL.IsIsomorphicRep (⟨τ.V, τ.π⟩ : AutomorphicComparison.Rp (AutomorphicComparison.GLv (Fin (l.m i)) v))
         (((ρ i).loc v).tw (zOf k l sz i)) → LocalCorrespondence.WD.Iso (rec _ _ τ) (U i)
-def InducedEmbedsOfGlobalId : Prop := GlobId → ArtinGalois.AutomorphicHeckeAnalysis.InducedEmbedsInLocalComponent
 end ArtinGalois.AutomorphicHeckeAnalysis.LocalStrongMultiplicityOne

@@ -25,11 +25,6 @@ theorem isCompact_of_bdd (hV : IsClosed V) (h : ∀ i, ∀ᶠ ρ in 𝓝[<] 1, �
   rw [show spec D ∩ V = ball D ρ ∩ V from Set.ext fun x =>
     ⟨fun hx => ⟨(mem_ball_iff D hρ).2 ⟨hx.1, fun i => h i x hx⟩, hx.2⟩, fun hx => ⟨((mem_ball_iff D hρ).1 hx.1).1, hx.2⟩⟩]
   exact (isCompact_ball D hρ.2).inter_right hV
-theorem isCompact_legs {C : J → Set (Pt p (Hol Λ.B1.D))} (hC : ∀ j, C j ⊆ spec _) (hc : ∀ j, IsCompact (C j)) :
-    IsCompact {x ∈ spec (LegDisc Λ J) | ∀ j, x.comap (legAt Λ j) ∈ C j} :=
-  isCompact_of_bdd (V := {x | ∀ j, x.comap (legAt Λ j) ∈ C j})
-    (by rw [Set.setOf_forall]; exact isClosed_iInter fun j => (hc j).isClosed.preimage (Pt.continuous_comap _))
-    fun j => (eventually_ball (hC j) (hc j)).mono fun ρ h x hx => by simpa using coord_le (h (hx.2 j)) 0
 theorem isCompact_pair [Nonempty X] [Nonempty Y] {W} (hV : V ⊆ spec D) (cV : IsCompact V) (hW : W ⊆ spec E) (cW : IsCompact W) :
     IsCompact {z ∈ spec (D.prod E) | z.comap (Hol.pull _ D Prod.fst) ∈ V ∧ z.comap (Hol.pull _ E Prod.snd) ∈ W} := by
   refine isCompact_of_bdd ((cV.isClosed.preimage (Pt.continuous_comap _)).inter (cW.isClosed.preimage (Pt.continuous_comap _))) ?_
@@ -116,8 +111,6 @@ theorem mapsTo_legged : Set.MapsTo (Pt.comap (monomialPullback Λ u w)) (Nonzero
   ⟨mapsTo_comap_actP u w hx.1, fun j e => hx.2 (w j) (by rw [← gap_zero j j] at e; simpa [gap_zero] using gap_eq_zero_of_actP_gap_eq_zero u w hx.1 e)⟩
 theorem mapsTo_apart : Set.MapsTo (Pt.comap (monomialPullback Λ u w)) (Apart Λ _) (Apart Λ _) := fun _ hx =>
   ⟨mapsTo_legged u w hx.1, fun i j ne k e => hx.2 _ _ (w.injective.ne ne) ((u i)⁻¹ * (k * u j)) (gap_eq_zero_of_actP_gap_eq_zero u w hx.1.1 e)⟩
-theorem openIn_legged (J : Type) [Fintype J] : OpenIn (NonzeroLegsLocus Λ J) (spec _) :=
-  ⟨{x | ∀ j, x (Hol.coord _ j 1) ≠ 0}, by rw [Set.setOf_forall]; exact isOpen_iInter_of_finite fun _ => isOpen_ne.preimage (Pt.continuous_val _), rfl⟩
 theorem openIn_invertibleLocus : OpenIn (InvertibleLocus F N) (spec _) :=
   ⟨{x | ∀ σ, x (lY F N σ).det ≠ 0}, by rw [Set.setOf_forall]; exact isOpen_iInter_of_finite fun _ => isOpen_ne.preimage (Pt.continuous_val _), rfl⟩
 theorem isSpace_invertibleLocus : IsSpace (InvertibleLocus F N) := (isSpace_spec _).openIn openIn_invertibleLocus

@@ -32,16 +32,4 @@ def OpPin : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B) (W0 : BasicWeightD
     (φ φ' : Rep.res (gK D γ⁻¹ hγ') (FuR D (LevelSubgroup D n cc) (coefficientModuleRep D c W0 n 𝔞 cc)) ⟶ FuR D (LevelSubgroup D n cc) (coefficientModuleRep D c W0 n 𝔞 cc)),
     IsGalOpI D c W0 n 𝔞 cc γ hγ hγ' φ → IsGalOpI D c W0 n 𝔞 cc γ hγ hγ' φ' → φ = φ')
 
-def SumAlg : Prop := ∀ (R : Type) [CommRing R] [Finite R] (X : CochainComplex (ModuleCat R) ℕ) (rk : ℕ → ℕ)
-  (d : ∀ i, Matrix (Fin (rk (i + 1))) (Fin (rk i)) R) (dd : ∀ i, d (i + 1) * d i = 0),
-  (∃ m, ∀ i, m < i → rk i = 0) → Nonempty (HomotopyEquiv (toCC rk d dd) X) →
-  ∀ (ι κ Ω : Type) (Uops : ι → (X ⟶ X)) (Nops : κ → (X ⟶ X)) (opX : Ω → (X ⟶ X)),
-  (∀ a b : ι ⊕ κ, Sum.elim Uops Nops a ≫ Sum.elim Uops Nops b = Sum.elim Uops Nops b ≫ Sum.elim Uops Nops a) →
-  (∀ ω, ∃ σ : Equiv.Perm (ι ⊕ κ), (∀ a, (σ a).isLeft = a.isLeft) ∧
-    ∀ a, ∃ s : Rˣ, opX ω ≫ Sum.elim Uops Nops (σ a) = (s : R) • (Sum.elim Uops Nops a ≫ opX ω)) →
-  ∃ (rk' : ℕ → ℕ) (d' : ∀ i, Matrix (Fin (rk' (i + 1))) (Fin (rk' i)) R) (dd' : ∀ i, d' (i + 1) * d' i = 0)
-    (_ : ∃ m, ∀ i, m < i → rk' i = 0) (t : Ω → ∀ i, Matrix (Fin (rk' i)) (Fin (rk' i)) R) (ht : ∀ ω, IsChain d' (t ω)),
-    Matches (toCC rk' d' dd') X ι κ Uops Nops Ω (fun ω => toCCHom rk' d' dd' (t ω) (ht ω)) opX
-
-def Sum3N2 : Prop := OpsIn2 → GalStabIn → OpenFin → FinCc → OpPin → SumAlg → Sum3
 end ArtinGalois.Fam

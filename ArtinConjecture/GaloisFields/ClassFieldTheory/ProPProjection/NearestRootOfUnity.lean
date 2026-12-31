@@ -190,8 +190,4 @@ theorem nr_inv {m : ℕ} (hm : Nat.Coprime m p) {y ζ : PadicAlgCl p} (hm0 : 0 <
 theorem nr_one {m : ℕ} (hm : Nat.Coprime m p) {y : PadicAlgCl p} (h : ‖y - 1‖ < 1) : nr m y = 1 :=
   nr_eq hm (one_pow m) h
 
-theorem norm_nr {m : ℕ} (hm0 : 0 < m) {y ζ : PadicAlgCl p} (hζ : ζ ^ m = 1) (h : ‖y - ζ‖ < 1) :
-    ‖nr m y‖ = 1 :=
-  norm_root hm0 (nr_spec hζ h).1
-
 end ArtinGaloisProofs.CharacterProPProjection

@@ -331,9 +331,6 @@ theorem z_fix {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] {n : ℕ} (�
     rw [hc', map_add, map_mul]; rfl
   rw [this]; ring
 
-theorem gl_map_inv_mul {R S : Type} [CommRing R] [CommRing S] {n : ℕ} (f : R →+* S) (a b : GL (Fin n) R) :
-    (Matrix.GeneralLinearGroup.map f (a⁻¹ * b⁻¹)).val = (a⁻¹ * b⁻¹).val.map f := rfl
-
 theorem mkDatZ {A : Type} [CommRing A] [Algebra ℤ_[p] A] (hc : Coef p A) {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E]
     {n : ℕ} {lam : Sg E → Fin n → ℕ} {o : OE E →ₐ[ℤ_[p]] A} (𝒜 : Matrix (Fin n) (Fin n) (AinfWithCoefficients p A))
     (hn : ∀ i j, IsNiceWithCoefficients (𝒜 i j)) (Z Y ℬ : Matrix (Fin n) (Fin n) (AinfWithCoefficients p A)) (h : ℕ)

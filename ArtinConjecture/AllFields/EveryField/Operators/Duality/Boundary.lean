@@ -56,9 +56,6 @@ theorem tw_fn_flagged_rev_inv (lev : IsLev p S) (nil : IsNilpotent (p : R)) (δ 
 variable (p N S) in
 def flipCen (z : (Af K)ˣ × R) : (Af K)ˣ × R := (z.1⁻¹, z.2 * (eps p .univ R ((part S z.1 ^ N) ^ (1 - N : ℤ)) : Rˣ))
 
-theorem flipCen_flipCen (z : (Af K)ˣ × R) : flipCen p N S (flipCen p N S z) = z := by
-  simp only [flipCen, inv_inv, map_inv, inv_pow, _root_.inv_zpow, Units.mul_inv_cancel_right]
-
 theorem hasCen {𝒵} (h : HasCen X S π 𝒵) : HasCen X S (tsub X S (ep p K R (1 - N)) (fn rfl π)) (flipCen p N S '' 𝒵) := by
   rintro _ ⟨z, m, rfl⟩ f k a
   have e := h z m _ ((mem_fn _).1 (mem_tsub.1 k)) (dl rfl a)
@@ -202,37 +199,5 @@ theorem Raw.dual (c : n + n' = n' + n) (h : IsStep X S π σ) (k : IsProd p S σ
 
 theorem tf_ep_natCast_eq (j : ℕ) : tf (N := N) (W := W) X (ep p K R j) = X.twist fun z => (eps p .univ R z : R) ^ j :=
   congrArg X.twist (funext fun z => by rw [ep_apply_eq_eps_pow, zpow_natCast]; rfl)
-
-theorem _root_.ArtinAllFields.EF.Sh.Oper.HasBd.flip {𝒵₁ 𝒵₂} (H : T'.HasBd b (flipCen p n' S '' 𝒵₂) (flipCen p n S '' 𝒵₁) len T₂ T₁) (nil : IsNilpotent (p : R)) (eq : HEq T T') :
-    T.flip.HasBd b 𝒵₁ 𝒵₂ len (fun i => (T₁ i).flip) fun i => (T₂ i).flip := by
-  intro A W W₁ W₂ _ _ _ _ _ _ _ _ φ π σ μ π₀ π₁ π₂ tw h k e bij z₁ z₂
-  obtain rfl := e.trans (tf_ep_natCast_eq n').symm
-  have c := Nat.add_comm n n'
-  have cl := isClassFn_epsPow X h.lev h.nil
-  have t₀ : IsCoeffTwist X S (ep p K A n') π₁ π₀ := ⟨cl _, fun f => (Set.ext_iff.1 bij.image_eq _).symm.trans (LeftInverse.injective twistFun_inv_twistFun).mem_set_image⟩
-  have t := tw_tsub X (fn c π) (cl (1 - (n + n' : ℕ)))
-  have t₂ := tw_tsub X (fn rfl π₂) (cl (1 - (n + n' : ℕ)))
-  have u := tw_tsub X (fn rfl π₂) (cl (1 - n'))
-  have v := t₂.symm.trans u
-  have t₁ := t₀.dual.trans (tw_tsub X _ (cl (1 - n)))
-  have e₁ : (1 - n + -n' : ℤ) = 1 - (n + n' : ℕ) := by omega
-  rw [ep_inv_eq_ep_neg, epsPow_mul] at v t₁
-  rw [e₁] at t₁
-  rw [show (1 - n' + -(1 - (n + n' : ℕ)) : ℤ) = n by omega] at v
-  have z (N 𝒵) : Prod.map id φ '' (flipCen p N S '' 𝒵) = flipCen p N S '' (Prod.map id φ '' 𝒵) :=
-    Set.image_comm fun z => Prod.ext rfl ((φ.map_mul _ _).trans (congrArg (φ z.2 * ·) (EndMap.map_padic h.nil φ _)))
-  have r : Raw (T'.push φ S) len (fun i => (T₂ i).push φ S) (fun i => (T₁ i).push φ S) _ := H A W W₂ W₁ φ _ _ _ _ _ _ _ (isStep_tw (isStep c h) t)
-    (isProd_tw t₂ t₁ (isProd k)) (tf_ep_natCast_eq n) ⟨fun f => (v.mem f).2, (LeftInverse.injective twistFun_inv_twistFun).injOn, fun f m => ⟨_, (v.symm.mem f).2 m, tf_tf_inv_cancel f⟩⟩
-    (by rw [z]; exact hasCen z₂) (by rw [z]; exact hasCen z₁)
-  have m := (map_then X.valid_sys (t₂.sys ∅) (v.sys ∅) (tf X (ep p K A (1 - n'))) fun _ _ f _ => by rw [twistFun_twistFun, epsPow_mul]; congr 2; omega).2
-  simp only [← LinearMap.comp_apply, ← LinearMap.ext_iff] at m
-  replace r := r.pre h.lev t
-  rw [LinearMap.comp_assoc, endMap_twist (isStep c h) (isProd k) t t₂ t₁, ← LinearMap.comp_assoc, LinearMap.rTensor_comp_map, m] at r
-  have q {N N'} (h : N = N') {T : Oper N R X S} {T' : Oper N' R X S} (e : HEq T T') (χ) : HEq (twistBy χ (T.push φ S)) (twistBy χ (T'.push φ S)) := by subst h e; rfl
-  simp only [Oper.push_flip _ h.lev nil φ h.lev le_rfl]
-  simp only [Oper.flip_eq]
-  refine ((r.back u t₁).dual c h k (q c eq _)).post (U₁ := fun i => (twistBy (ep p K A (1 - n)) ((T₁ i).push φ S)).dual) (g := .id)
-    ((t₀.sys ∅).isHom X.valid_sys X.valid_sys) .id (fun i x => ?_) fun _ _ => rfl
-  rw [← lin_twist _ empty_supp t₀, Oper.twistBy_dual _ (cl _), ep_inv_eq_ep_neg, ← Oper.twistBy_mul _ (cl _) (cl _), epsPow_mul, e₁]
 
 end ArtinAllFields.EF.Op.DualOperator

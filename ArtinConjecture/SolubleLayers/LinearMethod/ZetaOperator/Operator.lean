@@ -58,18 +58,6 @@ theorem hasSum_ker (h : IsReg 𝔠 S φ) (hf : IsRay S f) (ht : Null t) (τ a a'
   simp only [𝔈.op_one, ← ZetaOperatorConstruction.coef_def] at H
   exact H.summable.hasSum
 
-theorem map_ker {R' : Type} [CommRing R'] [Algebra (Witt p) R'] [TopologicalSpace R'] [T2Space R'] (j : R →ₐ[Witt p] R') (hj : Continuous j)
-    (h : IsReg 𝔠 S φ) (hf : IsRay S f) (ht : Null t) (τ a a') :
-    Z.ker 𝔠 S (j ∘ f) (j ∘ φ) (fun α => (t α).map j) τ a a' = (Z.ker 𝔠 S f φ t τ a a').map j := by
-  refine .trans (tsum_congr fun α => ?_) ((Z.hasSum_ker h hf ht τ a a').map j.toAddMonoidHom.mapMatrix (continuous_id.matrix_map hj)).tsum_eq
-  rw [ZetaOperatorConstruction.coef_mul Z h hf j 1 (by simp)]; ext; simp
-
-theorem map_op {R' : Type} [CommRing R'] [Algebra (Witt p) R'] [TopologicalSpace R'] [T2Space R'] (j : R →ₐ[Witt p] R') (hj : Continuous j)
-    (h : IsReg 𝔠 S φ) (hf : IsRay S f) (ht : Null t) (U η s a i) :
-    j (Z.op 𝔠 S f φ t U η s a i) = Z.op 𝔠 S (j ∘ f) (j ∘ φ) (fun α => (t α).map j) U (fun s a i => j (η s a i)) s a i := by
-  obtain ⟨n, m, s', τ, a', -, e⟩ := exists_cap_eq (Z.fund U) s
-  simp [op, e, Z.map_ker j hj h hf ht, vecMul, dotProduct]
-
 theorem ker_translate (h : IsReg 𝔠 S φ) (hf : IsRay S f) (ht : Null t) (τ) (a a' g g' : FiniteAdelicGeneralLinear₂ K N) :
     Z.ker 𝔠 S f φ t τ (a * g) (a' * g') =
       Z.ker 𝔠 S (fun y => f (y * part Sᶜ (g'.det / g.det))) (fun x => φ (g⁻¹.val * x * g'.val)) (X.act g⁻¹ g' t) τ a a' := by
@@ -136,27 +124,6 @@ theorem isKer (h : X.IsTest L L' 𝔠 S χ φ t) : IsKer L L' (top K N) (Z.ker �
   rw [← Z.ker_conv h.reg h.twist.ray h.null h.reg h.null (fun _ : Unit => u) (fun _ => u') (fun _ => L'.σ u') (fun _ => L.σ u⁻¹) .univ (by simp)
     (fun x α => (finsum_unique _).trans (h.eqv u⁻¹ u' x α)) τ a a', finsum_unique, Matrix.mul_assoc _ (L.σ _), ← map_mul, inv_mul_cancel, map_one,
     Matrix.mul_one]
-
-theorem isCo_op (h : X.IsTest L L' 𝔠 S χ φ t) (η) : L.IsCo (Z.op 𝔠 S χ φ t L'.U η) := (Z.isKer h).isCo_cap _ _
-
-theorem cob_op (h : X.IsTest L L' 𝔠 S χ φ t) {η} (hη : L'.IsCo η) : cob (Z.op 𝔠 S χ φ t L'.U η) = Z.op 𝔠 S χ φ t L'.U (cob η) :=
-  (Z.isKer h).cob_cap (Z.cob_ker h.reg h.twist.ray h.null) Z.isFund hη
-
-theorem hecke_op {c} {t₁ : Pole p (Idx F N) → Matrix δ' δ'' R} (h : X.IsTest L L' 𝔠 S χ φ t) (hc : IsCor L'' L c) (hφ : IsReg 𝔠 S φ₁) (ht : Null t₁)
-    (e : ∀ x α, ∑ᶠ y : FiniteAdelicGeneralLinear₂ K N ⧸ L.U, (χ (part Sᶜ y.out⁻¹.det) * φ (y.out⁻¹.val * x)) • (X.act y.out⁻¹ 1 t α * c y.out) = φ₁ x • t₁ α) (η) :
-    hecke L.U c (Z.op 𝔠 S χ φ t L'.U η) = Z.op 𝔠 S χ φ₁ t₁ L'.U η := by
-  obtain ⟨T, hT⟩ := ZetaOperatorConstruction.finite_out L.neat.isOpen hc.compact
-  have := Z.ker_conv (I := FiniteAdelicGeneralLinear₂ K N ⧸ L.U) h.reg h.twist.ray h.null hφ ht Quotient.out (fun _ => 1) (fun _ => 1) (c ·.out) T fun y m => .inr (hT y m)
-  simp only [Units.val_one, mul_one, Matrix.one_mul] at this
-  simp only [op, hc.hecke_cap, this e]
-
-theorem op_hecke {c} {t₁ : Pole p (Idx F N) → Matrix δ'' δ R} (h : X.IsTest L L' 𝔠 S χ φ t) (hc : IsCor L' L'' c) (hφ : IsReg 𝔠 S φ₁) (ht : Null t₁)
-    (e : ∀ x α, ∑ᶠ y : FiniteAdelicGeneralLinear₂ K N ⧸ L'.U, (χ (part Sᶜ y.out.det) * φ (x * y.out.val)) • (c y.out⁻¹ * X.act 1 y.out t α) = φ₁ x • t₁ α) :
-    NullHtpy L L'' fun η => Z.op 𝔠 S χ φ t L'.U (hecke L''.U c η) - Z.op 𝔠 S χ φ₁ t₁ L''.U η := by
-  obtain ⟨T, hT⟩ := ZetaOperatorConstruction.finite_out L'.neat.isOpen (hc.compact.comp_homeomorph (.inv _))
-  have := Z.ker_conv (I := FiniteAdelicGeneralLinear₂ K N ⧸ L'.U) h.reg h.twist.ray h.null hφ ht (fun _ => 1) Quotient.out (c ·.out⁻¹) (fun _ => 1) T fun y m => .inl (hT y m)
-  simp only [inv_one, Units.val_one, mul_one, one_mul, Matrix.mul_one] at this
-  simpa only [op, this e] using hc.cap_hecke (Z.isKer h) (Z.cob_ker h.reg h.twist.ray h.null) Z.isFund
 
 end Zeta
 end ArtinSoluble.L.Op

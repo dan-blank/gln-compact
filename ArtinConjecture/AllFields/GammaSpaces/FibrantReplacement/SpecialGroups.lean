@@ -22,13 +22,6 @@ theorem hurewicz {G : SimplicialGammaGroup} (hG : Special (ofGrp.obj G)) (N : �
 theorem bijective_H_pi (p a : ℕ) [Fact p.Prime] {J : Type} (G : J → SimplicialGammaGroup) (hG : ∀ j, Special (ofGrp.obj (G j))) (i : ℕ) :
     Function.Bijective fun x j => (H (ZMod (p ^ a)) i).map (piProj (fun j => ofGrp.obj (G j)) j) x := Moore.bijective_pi p a G hG i
 
-theorem homology_reducedProduct (p a : ℕ) [Fact p.Prime] {J : Type} (l : Filter J) (G : J → SimplicialGammaGroup) (hG : ∀ j, Special (ofGrp.obj (G j))) (i : ℕ) :
-    Function.Surjective ((H (ZMod (p ^ a)) i).map ((toReducedProduct l).app fun j => ofGrp.obj (G j))) ∧
-    ∀ x, (H (ZMod (p ^ a)) i).map ((toReducedProduct l).app fun j => ofGrp.obj (G j)) x = 0 ↔
-      ∀ᶠ j in l, (H (ZMod (p ^ a)) i).map (piProj (fun j => ofGrp.obj (G j)) j) x = 0 :=
-  Moore.map_rprod l (fun j => ofGrp.obj (G j)) (fun j n K => (1 : ((G j).obj n).obj K)) (H (ZMod (p ^ a)) i)
-    fun _ u => bijective_H_pi p a (fun j => G (u j)) (fun _ => hG _) i
-
 theorem exists_loop : ∃ (Q Ω : GSp ⥤ GSp) (q : 𝟭 GSp ⟶ Q) (ε : Ω ⋙ susp 1 ⟶ Q) (η : 𝟭 GSp ⟶ susp 1 ⋙ Ω),
     ∀ X, IsEqv ℤ (q.app X) ∧ IsEqv ℤ (η.app X) ∧ (susp 1).map (η.app X) ≫ ε.app ((susp 1).obj X) = q.app ((susp 1).obj X) ∧
       ∀ p : ℕ, Function.Bijective (fun x : (H ℤ 0).obj X => p • x) → IsEqv (ZMod p) (ε.app X) := by

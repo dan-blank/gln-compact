@@ -106,17 +106,6 @@ theorem auxiliaryPrimeCondition_map (f : A →+* B) (hf : Function.Surjective f)
   ext i j
   simp [Matrix.add_apply, Matrix.one_apply, Matrix.smul_apply]
 
-theorem push_std {D : Type} [CommRing D] {δ : Qb} {F₀ F : Fld} {V : Finset (Ideal Zb)}
-    {ρl : Ideal Zb → Rep n D} {f0 : D →+* A} (f : A →+* B) {ρ : Rep n A}
-    (h : Std δ F₀ F V ρl f0 ρ) : Std δ F₀ F V ρl (f.comp f0) (push f ρ) := by
-  intro P hP g hg
-  obtain ⟨X, hX⟩ := h P hP g hg
-  refine ⟨Matrix.GeneralLinearGroup.map f X, fun h' hh' => ?_⟩
-  have := congrArg (Matrix.GeneralLinearGroup.map f) (hX h' hh')
-  simp only [map_mul, map_inv] at this
-  rw [← push_push]
-  exact this
-
 theorem agree_iff {H : Subgroup G} {R : Type} [CommRing R] {J J' 𝔠 : Ideal R} (hJ : J ≤ 𝔠)
     (hJ' : J' ≤ 𝔠) (ρ : Rep n (R ⧸ J)) (ρ' : Rep n (R ⧸ J')) :
     Agree H J J' 𝔠 ρ ρ' ↔ ∀ g ∈ H, push (Ideal.Quotient.factor hJ) ρ g =

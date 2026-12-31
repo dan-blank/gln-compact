@@ -16,9 +16,5 @@ def CompletedFunctionalEquation : Prop := ∀ (k k' L K : Fld) [NumberField k] [
       (∀ u : ℂ, x₀ < u.re →
         Λ u = ComplexGammaProduct μ u * (∏ i, (1 - α i * (qq i : ℂ) ^ (-u))⁻¹) * TwistedPartialEulerProduct Tw.toTower T.Sig T.φd t u) ∧
       ∀ᶠ u in Filter.codiscrete ℂ, Λ u = W * (Q : ℂ) ^ (-(2 * u)) * (starRingEnd ℂ) (Λ (-(starRingEnd ℂ) u))
-def CompletedFEOfInputs : Prop := ArtinGalois.AutomorphicAnalyticInputs.Tree → ArtinGalois.LocalGlobalCompatibilityInputs.Main → ArtinGalois.AutomorphicAnalyticInputs.GrunwaldWangSoluble → ArtinGalois.AutomorphicAnalyticInputs.MuellerSpehFixedFormBound → ArtinGalois.AutomorphicAnalyticInputs.TensorConductorInequality →
-  ArtinGalois.EllipticWhittakerLocal.EllipticParameterPrimeRank → ArtinGalois.TwistedNonvanishingTowers₂.SumWeakBaseChangeLemma → ArtinGalois.InducedDatumApproximation.TemperedAtUnramifiedPlaces → ArtinGalois.AutomorphicAnalyticInputs.RankinSelbergFunctionalEq → ArtinGalois.DualConjugateEpsilonShape.DualConj → ArtinGalois.DualConjugateEpsilonShape.EpsShape →
-  ArtinGalois.InducedOftenGood.EntMatchT → CompletedFunctionalEquation
 def CodiscreteFEOfCompletedFE : Prop := CompletedFunctionalEquation → ArtinGalois.CodiscreteFunctionalEquation.FEc
-def CodiscreteFEOfCompletedInputs : Prop := CompletedFEOfInputs → ArtinGalois.DualConjugateEpsilonShape.CodiscreteFEOfEpsilonShape
 end ArtinGalois.CompletedLFunctionEquation

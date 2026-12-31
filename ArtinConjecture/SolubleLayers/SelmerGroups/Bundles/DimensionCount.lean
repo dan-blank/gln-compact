@@ -15,20 +15,6 @@ theorem rank_nullity (C : Submodule κ V) [FiniteDimensional κ C] (f : V →ₗ
   rw [← (f ∘ₗ C.subtype).finrank_range_add_finrank_ker, LinearMap.range_comp, Submodule.range_subtype,
     ← Submodule.finrank_map_subtype_eq C, LinearMap.ker_comp, Submodule.map_comap_subtype]
 
-theorem exists_orthogonal (β : Y →ₗ[κ] V →ₗ[κ] κ) [FiniteDimensional κ V] (X : Submodule κ Y) [FiniteDimensional κ X]
-    {V₁ V₀ : Submodule κ V} (h : V₁ ≤ V₀) (h1 : ∀ x ∈ X, ∀ v ∈ V₁, β x v = 0) :
-    ∃ U ≤ X, (∀ x ∈ U, ∀ v ∈ V₀, β x v = 0) ∧ finrank κ X + finrank κ V₁ ≤ finrank κ U + finrank κ V₀ := by
-  let f := V₀.dualRestrict ∘ₗ β
-  refine ⟨X ⊓ LinearMap.ker f, inf_le_left, fun x hx v hv => LinearMap.congr_fun (LinearMap.mem_ker.1 hx.2) ⟨v, hv⟩, ?_⟩
-  have a := rank_nullity X f
-  have b := Subspace.finrank_add_finrank_dualAnnihilator_eq (V₁.comap V₀.subtype)
-  have c := (Submodule.comapSubtypeEquivOfLe h).finrank_eq
-  have d : X.map f ≤ (V₁.comap V₀.subtype).dualAnnihilator := by
-    rintro _ ⟨x, hx, rfl⟩
-    exact (Submodule.mem_dualAnnihilator _).2 fun v hv => h1 x hx v hv
-  have := Submodule.finrank_mono d
-  omega
-
 theorem presents_equiv {A R I ν m n : Type} [CommRing A] [CommRing R] [Algebra A R] [Fintype n] {F : Families A R I ν}
     {D : Matrix m n R} {u} (P : Presents F D u) : Nonempty (LinearMap.ker D.mulVecLin ≃ₗ[R] F R) :=
   ⟨.ofBijective ((LinearMap.pi fun t => (u t).mulVecLin).restrict fun _ hx => (P R).mapsTo hx) (P R).bijective⟩

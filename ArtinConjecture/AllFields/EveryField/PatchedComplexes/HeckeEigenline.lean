@@ -58,15 +58,4 @@ theorem _root_.ArtinAllFields.EF.MC.Simple.isLine {J} (a : MC.Simple 𝔣 𝔫 J
   · exact fun T ⟨v, _, _, h⟩ => Subring.subset_closure (.inr (.inl ⟨v, h⟩))
   · rwa [show 𝔣.theta J = val from on.eq_of_words w (Classical.epsilon_spec ⟨_, on.has⟩)]
 
-open LocalAtP in
-theorem IsBase.isLine (ord : Ordinary) (fin : ∃ f : ArtinSoluble.Z.K.Witt p →+* W, f.Finite) {𝔶 : Ideal (𝒰 (OO W) D.K n)} {𝔭 X} (y : IsBase A 𝔶) (h : IsPBase 0 A 𝔭 X) (hX : DistinguishedWildPrimes D ⊆ X) (l : Lifts 𝔶 𝔭) (b : ℕ) :
-    ∀ᶠ S in high A, ∀ (𝔣 : Frame W n S) 𝔫, 𝔣.IsLine 𝔫 (hecke ((blk D b).locus 𝔶 S)) := by
-  first | have k := MC.simple_sheet ⟨ord⟩ (fin := fin) y h hX l b | have k := MC.simple_sheet ⟨ord⟩ y h hX l b
-  filter_upwards [k, y.eventually_isUnobstructed.filter_mono (inf_le_left : high A ≤ _)] with S s U 𝔣 𝔫
-  have := (U.nice (U.at_of_std (𝔠 := blk D b) (b := b) ⟨fun _ _ _ => rfl, fun _ h => h.elim⟩)).prime
-  exact (s.2 𝔣 𝔫 _ s.1 (Ideal.comap_isPrime _ _)).isLine
-
-theorem _root_.ArtinAllFields.EF.LocalAtP.Bases.Under.isLine {B : LocalAtP.Bases (OO W) A} {𝔜 : Chain (OO W) A} (h : B.Under 𝔜) (ord : Ordinary) (fin : ∃ f : ArtinSoluble.Z.K.Witt p →+* W, f.Finite) (a n b : ℕ) :
-    ∀ᶠ S in high A, ∀ (𝔣 : Frame W n S) 𝔫, 𝔣.IsLine 𝔫 (hecke ((blk D b).locus (𝔜.pt a n) S)) :=
-  (𝔜.base a n).isLine ord fin (B.isBase a n) (fun _ => .inl) (h a n) b
 end ArtinAllFields.EF.RankInduction₂

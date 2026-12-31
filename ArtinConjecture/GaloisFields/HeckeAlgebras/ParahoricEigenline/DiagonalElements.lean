@@ -140,9 +140,3 @@ theorem character_secondBlockDet_doubleCoset_mul {i c : ℕ} {ϖ : x.Kˣ} {χ : 
   rw [e1, secondBlockDet_blockUnipotent_mul, secondBlockDet_levi_mul (mem_integralLevi_iff.1 hm).1, secondBlockDet_levi_mul (isLev_dg i ϖ p), mul_assoc (RamanujanSelberg.uni u), secondBlockDet_blockUnipotent_mul,
     secondBlockDet_levi_mul (mem_integralLevi_iff.1 hm).1, secondBlockDet_of_lower hL, mul_one, map_mul, map_mul, chi_mul hχ hc (mem_parahoricCongruence_of_lower hχ.1 hL') hh,
     secondBlockDet_of_lower hL', map_one, one_mul, mul_assoc]
-
-theorem secondBlockDet_uniformizerDiagonal_ne_zero {i : ℕ} (ϖ : x.Kˣ) (p : Fin n → Prop) : secondBlockDet i (dg ϖ p) ≠ 0 := by
-  intro h
-  have := secondBlockDet_levi_mul (isLev_dg i ϖ p) (dg ϖ p)⁻¹
-  rw [mul_inv_cancel, secondBlockDet_one, h, zero_mul] at this
-  exact one_ne_zero this

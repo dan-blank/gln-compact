@@ -19,8 +19,6 @@ theorem comp_mem_forms (le : O ≤ O') (h : α ∈ forms J O) (π : (J' → F) �
   | add _ _ _ _ a b => exact add_mem a b
   | smul a _ _ b => exact smul_mem_forms (le a.2) b
 
-theorem forms_mono (le : O ≤ O') (h : α ∈ forms J O) : α ∈ forms J O' := comp_mem_forms le h .id proj_mem_forms
-
 theorem apply_mem_of_forms (h : α ∈ forms J O) {c : J → F} (k : ∀ j, c j ∈ O) : α c ∈ O := by
   induction h using Submodule.span_induction with
   | mem _ h => obtain ⟨j, rfl⟩ := h; exact k j

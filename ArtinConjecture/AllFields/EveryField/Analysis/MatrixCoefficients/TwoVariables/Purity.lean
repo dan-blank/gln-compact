@@ -82,12 +82,4 @@ theorem exists_mc {Θ} {θ : ℕ → Two 𝒯.E R} (h : ∀ e, Θ - m.mc (θ e) 
       fun r i => map_nonunit (algebraMap (𝕆 R) (MC.𝔸 R 𝒯.G)) _ (map_nonunit (algebraMap R _) r i)) (h e))
       (map_mem_pow _ (mc_le m) (k e))
 
-variable {F} in
-theorem ext_of_smul [Algebra (Z2 p) R] {s} {φ : GL (Fin N) K → R} {a : R} {Θ} (reg : IsRegular a) (x : 𝒯.Ext F s φ (a • Θ)) : Nonempty (𝒯.Ext F s φ Θ) := by
-  have := mem_of_mc x.m (J := .span {a}) (x := x.θ)
-  simp only [Ideal.map_span, Set.image_singleton, Ideal.mem_span_singleton] at this
-  obtain ⟨θ, e⟩ := this (x.unit.dvd_mul_left.1 ⟨Θ, x.eq.symm.trans (Algebra.smul_def ..)⟩)
-  have : Module.Flat R (MC.𝔸 R 𝒯.G) := .trans R (𝕆 R) _
-  exact ⟨x.m, θ, x.u, x.unit, x.supp, x.vec, Module.Flat.isSMulRegular_of_isRegular reg (x.eq.trans (by rw [e, map_mul, mc_const, mul_left_comm, ← Algebra.smul_def]))⟩
-
 end ArtinAllFields.EF.An.Diag

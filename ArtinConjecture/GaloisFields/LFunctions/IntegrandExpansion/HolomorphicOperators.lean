@@ -70,12 +70,6 @@ theorem IsNarrowContinuousBoundedFamily.fix {Z : Type} [TopologicalSpace Z] {U :
     (h : IsNarrowContinuousBoundedFamily W c i U F b) {z : Z} (hz : z ∈ U) : IsNarrowContinuousBoundedFamily W c i (Set.univ : Set Unit) (fun _ => F z) b :=
   fun Y _ _ V _ L _ _ hL => h Y V (fun _ => z) L continuousOn_const (fun _ _ => hz) hL
 
-theorem IsNarrowContinuousBoundedFamily.sub {Z : Type} [TopologicalSpace Z] {U : Set Z} {F G : Z → List (Ptc B) → ℂ} {a b : ℝ}
-    (h : IsNarrowContinuousBoundedFamily W c i U F a) (h' : IsNarrowContinuousBoundedFamily W c i U G b) : IsNarrowContinuousBoundedFamily W c i U (fun z cf => F z cf - G z cf) (a + b) := by
-  intro Y _ _ V p L hp hm hL
-  exact ⟨(h Y V p L hp hm hL).1.sub (h' Y V p L hp hm hL).1, fun y hy => (norm_sub_le _ _).trans
-    (add_le_add ((h Y V p L hp hm hL).2 y hy) ((h' Y V p L hp hm hL).2 y hy))⟩
-
 variable {O : (List (Ptc B) → ℂ) → ℂ} {M : ℝ}
 
 theorem continuousOn_operator_and_norm_le (hO : IsOp W c i O M) {Z : Type} [TopologicalSpace Z] [FirstCountableTopology Z] {U : Set Z}

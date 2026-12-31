@@ -31,8 +31,6 @@ theorem otMap_aeval (y : Mat n R) (q : R[X]) :
 
 variable {t} {up : Bool}
 
-theorem mem_tri' {y : Mat n R} : y ∈ ArtinAllFields.Gal.tri n R up ↔ ∀ i k, Out up i k → y i k = 0 := Iff.rfl
-
 theorem one_mem_tri : (1 : Mat n R) ∈ ArtinAllFields.Gal.tri n R up := fun i k h =>
   Matrix.one_apply_ne fun e => by subst e; cases up <;> simp [Out] at h
 

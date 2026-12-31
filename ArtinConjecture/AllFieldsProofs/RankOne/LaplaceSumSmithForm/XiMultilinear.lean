@@ -138,12 +138,6 @@ def xiAlt (t : Bool) (j : CompletedUnramifiedIntegers p u.K →+* R) {A : Type} 
     convert xi_update_smul t j x r φ c i s y
   map_eq_zero_of_eq' := fun c a b h hab => xi_eq_zero_of_eq t j x r sm φ reg c hab h
 
-theorem xiAlt_apply (t : Bool) (j : CompletedUnramifiedIntegers p u.K →+* R) {A : Type} [CommRing A] [IsLocalRing A] (x : MatRep F.G Unit R)
-    (r : Retr 𝒯 X T) (sm : Small T x) (φ : Iwasawa (𝕆 R) 𝒯.G →+* A)
-    (reg : Regular (atU φ) (locTw 𝒯.π (cpt x u)) fun g => padicIntHom p _ (fixingCyclotomicCharacter g))
-    (c : Half u × Unit → Form u.K.fixingSubgroup Unit A) :
-    xiAlt t j x r sm φ reg c = r.xi t j x φ c := rfl
-
 omit [Fact (7 ≤ p)] [B.Over F.G] in
 theorem hu_pos [HasQuad u.K] : 0 < hu u := by
   have h2 := CohomologyPosition.BoundarySplittingRank.two_card u.K true

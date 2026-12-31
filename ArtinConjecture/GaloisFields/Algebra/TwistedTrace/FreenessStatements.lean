@@ -49,5 +49,4 @@ def TwistedTraceValue : Prop := TwistedTraceBasisIndependent → ∀ (B' : Type)
       ∑ᶠ y ∈ Φ, y c * Matrix.det (Matrix.of fun k l => e y l (a k))
 
 
-def AbstractTwistedTraceOfLocalized : Prop := EtaleAlgebraLocallyFree → LocalizedTwistedTraceIntegrality → TwistedTraceValue → AbstractTwistedTraceOfSyzygyFree
 end ArtinGalois.FA

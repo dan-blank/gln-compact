@@ -23,11 +23,5 @@ def DescForm : Prop := ∀ [CanP], Up → AutomorphicInputs → CoefficientRingP
       ∀ (w' : PlaceOutsideLevel (D.sub K2 (h1.trans h12) h2) n) (w : PlaceOutsideLevel (D.sub K1 h1 (h12.trans h2)) n) e a',
         LiesOverWithResidueDegree w'.1 w.1 e → SatAt w'.1 Φ a' → ∃ a, SatAt w.1 φ' a ∧ a' = a.map (· ^ e)
 
-def FormHasUniqueHeckePoint : Prop := AutomorphicInputs → WeightRingProperties → ∀ (B : Base) (D : Datum B) (c : Coef B) (n : ℕ) (χ : Arith D)
-  (φ : RamanujanSelberg.G D.K D.N → ℂ), IsForm n χ φ → ArtinGalois.Aut.Sph φ ∧ ∃! f : AbstractLevelHeckeAlgebra D c n →+* Ql B.p, EvF n χ φ f
-
-def SolDown : Prop := ∀ (K1 K2 K : Fld) [NumberField K1] [NumberField K2] (l : ℕ), l.Prime →
-  ArtinGalois.Data.CycExt l K1 K2 → Sol K2 K → Sol K1 K
-
 def N_join : Prop := DescForm → ArtinGalois.Fam.DescentMinimalPrime.LimitOfDescentsAboveSimpleLimit
 end ArtinGalois.Fam.DescendedFormExistence

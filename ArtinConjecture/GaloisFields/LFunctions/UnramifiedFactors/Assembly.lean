@@ -70,6 +70,4 @@ theorem unramifiedFactors_holds : ArtinGalois.AutomorphicHeckeAnalysis.AsaiEuler
   exact ArtinGaloisProofs.MeanTestUnramified.core_alg _ _ _ _ _ _ _ _ _ ρ (h2 κ (by omega) Tw hN S hSW i τ π hm)
     (h3 κ (by omega) Tw hN S hSW i τ π hm) (fun v hv => (hρ v hv).2.2)
 
-theorem kirillovWitnessesOfWeylFormula_of : ArtinGalois.AutomorphicHeckeAnalysis.AsaiEulerFactorisation.KirillovWitnessImplication → ArtinGalois.AutomorphicHeckeAnalysis.AsaiEulerFactorisation.RankinSelbergResiduePos → ArtinGalois.AutomorphicHeckeAnalysis.AsaiEulerFactorisation.AsFac → ArtinGalois.AutomorphicHeckeAnalysis.AsaiEulerFactorisation.RankinSelbergFactorisation → ArtinGalois.AutomorphicHeckeAnalysis.AsaiEulerFactorisation.WtU → ArtinGalois.AutomorphicHeckeAnalysis.Mz.NormalisedWitnessesOfWeylFormula := fun hw hp ha hr hu h1 h2 _ _ =>
-  ⟨hw h1 h2, unramifiedFactors_holds hp ha hr hu⟩
 end ArtinGaloisProofs.MeanTestUnramified

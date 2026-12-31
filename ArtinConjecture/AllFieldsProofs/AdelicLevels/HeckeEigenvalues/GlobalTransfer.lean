@@ -69,13 +69,6 @@ theorem el_component_eq_and_trivial_away (x : GLv (Fin (2 * n + 1)) w) :
   Classical.epsilon_spec (p := fun g : FiniteAdelicUnitaryGroup₃ k 𝔅 => Z.gl hw (prW w g.1) = x ∧ ∀ u, u ≠ w → u ≠ cP w → prW u g.1 = 1)
     (exists_unitary_gl_component_eq Z hw hc x)
 
-theorem splitPlaceElement_mul (x y : GLv (Fin (2 * n + 1)) w) : el Z hw (x * y) = el Z hw x * el Z hw y := by
-  refine unitary_ext_of_components₂ Z (w := w) ?_ fun u h1 h2 => ?_
-  · apply gl_inj Z hw
-    rw [Subgroup.coe_mul, map_mul, map_mul, (el_component_eq_and_trivial_away Z hw hc _).1, (el_component_eq_and_trivial_away Z hw hc x).1, (el_component_eq_and_trivial_away Z hw hc y).1]
-  · rw [Subgroup.coe_mul, map_mul, (el_component_eq_and_trivial_away Z hw hc _).2 u h1 h2, (el_component_eq_and_trivial_away Z hw hc x).2 u h1 h2,
-      (el_component_eq_and_trivial_away Z hw hc y).2 u h1 h2, one_mul]
-
 theorem exists_eq_el_mul_commuting (g : FiniteAdelicUnitaryGroup₃ k 𝔅) : ∃ h : FiniteAdelicUnitaryGroup₃ k 𝔅, g = el Z hw (Z.gl hw (prW w g.1)) * h ∧
     ∀ x, h * el Z hw x = el Z hw x * h := by
   set e := el Z hw (Z.gl hw (prW w g.1)) with he

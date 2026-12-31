@@ -15,8 +15,6 @@ variable {p : ℕ} [Fact p.Prime] {B : Base p} [IsIso B] {W : Basic} {V : Values
 theorem IsLift.isAlg {χ : Ch L} {χ' k} (h : IsLift B χ χ' k) (g : 𝔾 p) : Loc.IsAlg (B.comp g χ) ∧
     ∀ s : PadicAbsoluteGaloisGroup₂ p, Loc.integerWeights (B.comp g χ) (s.toAlgHom.comp (B.fld L g).val) = k (toAbsoluteGalois p (B.dec₀ s * g)) := Scal.isAlg h g
 
-theorem prod_comp_pUnit {χ : Ch L} (h : Z.UnrOut (pPlaces p) χ) : ∏ v : B.PrimesAboveP L, B.comp v.emb χ (Values.pUnit _) = 1 := Scal.al_eq_one_of_unramifiedOutside B h
-
 namespace Values
 open Scal
 

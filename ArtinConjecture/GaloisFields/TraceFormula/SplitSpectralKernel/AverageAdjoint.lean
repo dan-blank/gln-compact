@@ -35,15 +35,6 @@ theorem update_fst_mul_eq_mul_embS (y : GT (ArtinGalois.AutomorphicHeckeAnalysis
   · rw [Function.update_of_ne (i12 g v h).symm, Pi.mul_apply]
     exact ((mul_one _).symm.trans (congrArg _ ((splitEmbed_apply_snd g v h e p 1).trans (map_one _)).symm))
 
-theorem update_snd_mul_map_symm_eq_mul_embS (y : GT (ArtinGalois.AutomorphicHeckeAnalysis.SliceRegularity.PlacesAbove₄ g v) r) (q : (g.Qs v h).x.G r) :
-    Function.update y (i2 g v h) (y (i2 g v h) *
-      (show (LocalCorrespondence.lf (i2 g v h).1).G r from Matrix.GeneralLinearGroup.map e.symm.toRingHom q)) = y * splitPlacePoint g v h e 1 q := by
-  funext t
-  rcases cases_T g v h t with rfl | rfl
-  · rw [Function.update_of_ne (i12 g v h), Pi.mul_apply]
-    exact ((mul_one _).symm.trans (congrArg _ (splitEmbed_apply_fst g v h e 1 q).symm))
-  · rw [Function.update_self, Pi.mul_apply]; exact congrArg _ (splitEmbed_apply_snd g v h e 1 q).symm
-
 theorem continuous_splitEmbed (he : Continuous e) (hes : Continuous e.symm) :
     Continuous (fun p : (g.Qs v h).x.G r × (g.Qs v h).x.G r => splitPlacePoint g v h e p.1 p.2) :=
   Psi_cont g v h r e he hes

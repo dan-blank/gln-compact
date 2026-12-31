@@ -106,10 +106,6 @@ theorem Adm.bound (a : Adm z f) (R : ℝ) (m : ℤ) : ∃ C : ℝ, ∀ h ∈ ort
   push_cast
   simp only [sub_mul, add_mul, Real.exp_sub, Real.exp_add, Real.exp_nat_mul, div_pow, div_div_eq_mul_div]; ring
 
-theorem Adm.summable (a : Adm z f) {h} (pos : h ∈ orth _) : Summable fun x => f x * tm e k h (z x) :=
-  let ⟨R, hR⟩ := Finite.exists_le fun σ => |(h σ).log / 2 - 0|
-  ((a.bound e k R 0).choose_spec h pos 0 hR).1
-
 variable {V : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} (hV : ∀ i σ, 0 < V i σ)
 include hV
 
@@ -144,25 +140,5 @@ theorem Adm.dom (a : Adm z f) (m : ℕ) : ∃ B, Integrable B ∧ ∀ t ∈ orth
   grw [h1, h2, Real.rpow_def_of_pos (by positivity), mul_neg, h3]
   rw [mul_assoc (max _ _), mul_assoc (max _ _), ← Real.exp_add, ← Real.exp_add]
   apply le_of_eq; congr 2; ring
-
-theorem Adm.mellin [Countable A] (a : Adm z f) : IntegrableOn (fun t => theta z e k f (t ᵥ* V)) (orth _) ∧
-    Differentiable ℂ fun s : ℂ => ∫ t in orth _, theta z e k f (t ᵥ* V) * Complex.exp (s * (∑ σ, ((t ᵥ* V) σ).log : ℝ)) := by
-  have m0 : Measurable fun t : Fin (n + 1) → ℝ => t ᵥ* V := Continuous.measurable (by fun_prop)
-  have m1 : Measurable (theta z e k f) := Measurable.tsum fun x => Continuous.measurable (by unfold tm; fun_prop)
-  have le : ∀ (s : ℂ) (l : ℝ), ‖Complex.exp (s * l)‖ ≤ Real.exp (‖s‖ * |l|) := fun s l => by simpa using Complex.norm_exp_le_exp_norm (s * l)
-  have int : ∀ s : ℂ, IntegrableOn (fun t => theta z e k f (t ᵥ* V) * Complex.exp (s * (∑ σ, ((t ᵥ* V) σ).log : ℝ))) (orth _) := fun s => by
-    obtain ⟨m, hm⟩ := exists_nat_ge ‖s‖
-    obtain ⟨B, i, h⟩ := a.dom e k hV m
-    exact i.restrict.mono' (Measurable.aestronglyMeasurable (by fun_prop))
-      (ae_restrict_of_forall_mem measurable_orth fun t ht => by grw [← h t ht, norm_mul, le, hm])
-  refine ⟨by simpa using int 0, fun s => ?_⟩
-  obtain ⟨m, hm⟩ := exists_nat_gt ‖s‖
-  obtain ⟨B, i, h⟩ := a.dom e k hV (m + 1)
-  refine (hasDerivAt_integral_of_dominated_loc_of_deriv_le (isOpen_ball.mem_nhds (mem_ball_zero_iff.2 hm)) (.of_forall fun s => (int s).1) (int s)
-    (Measurable.aestronglyMeasurable ?_) (ae_restrict_of_forall_mem measurable_orth fun t ht s hs => ?_) i.restrict
-    (.of_forall fun t s _ => (hasDerivAt_mul_const _).cexp.const_mul _)).2.differentiableAt
-  · fun_prop
-  grw [← h t ht, norm_mul, norm_mul, le, (mem_ball_zero_iff.1 hs).le, Nat.cast_succ, add_one_mul, Real.exp_add, Complex.norm_real]
-  gcongr; exact (lt_add_one _).le.trans (Real.add_one_le_exp _)
 
 end ArtinSoluble.C.Zeta.Flip.KuhnCycle

@@ -133,37 +133,4 @@ theorem pi_piZero_self (X : Side p K) {B : Blk n M K} (𝔫 : NeatLevel p B) {S 
     (sm : ∃ U ∈ 𝓝 1, ∀ a ∈ 𝔫.fine X S, part S a ∈ U → w a = 1) : pi p S S (piZero X 𝔫 S R F w) = piZero X 𝔫 S R F w :=
   pi_self (piZero_part X 𝔫 sm) (piZero_left X 𝔫) (piZero_smooth X 𝔫)
 
-section
-variable {R' F' : Type} [CommRing R'] [AddCommGroup F'] [Module R' F'] {φ : R →+* R'} (v : F →ₛₗ[φ] F')
-
-omit [Fact p.Prime] [Algebra ℤ_[p] R] in
-theorem coef_map {S : Set (Pl K)} {U : Subgroup (GA K n)} {π : Submodule R (GA K n → F)} {π' : Submodule R' (GA K n → F')}
-    (h : ∀ g ∈ π, v ∘ g ∈ π') {f : GA K n → F} (hf : f ∈ coef S U π) : v ∘ f ∈ coef S U π' := by
-  obtain ⟨h1, h2, h3, C, hC, h4⟩ := hf
-  exact ⟨fun x => h _ (h1 x), fun u hu a => congrArg v (h2 u hu a), h3.mono fun z hz a => congrArg v (hz a), C, hC,
-    fun a ha => by simp [h4 a ha]⟩
-
-omit [Fact p.Prime] [Algebra ℤ_[p] R] in
-theorem pi_map {S T : Set (Pl K)} {π : Submodule R (GA K n → F)} {π' : Submodule R' (GA K n → F')} (h : ∀ g ∈ π, v ∘ g ∈ π')
-    {f : GA K n → F} (hf : f ∈ pi p S T π) : v ∘ f ∈ pi p S T π' := by
-  obtain ⟨g, hg, e⟩ := mem_pi.1 hf
-  exact mem_pi.2 ⟨v ∘ g, coef_map v h hg, fun a => by simp [e]⟩
-
-theorem piZero_map [Algebra ℤ_[p] R'] (X : Side p K) {B : Blk n M K} (𝔫 : NeatLevel p B) {S : Set (Pl K)} {w : GA K n → Rˣ}
-    {w' : GA K n → R'ˣ} (hw : ∀ b ∈ 𝔫.fine X S, (w' b : R') = φ (w b)) : ∀ g ∈ piZero X 𝔫 S R F w, v ∘ g ∈ piZero X 𝔫 S R' F' w' := by
-  rintro g ⟨h1, h2, C, hC, h3⟩
-  refine ⟨fun b hb g0 => ?_, h2.mono fun z hz a => congrArg v (hz a), C, hC, fun g0 hg0 => ?_⟩
-  · have := congrArg v (h1 (b.1, (), (w b.1 : R)) ⟨hb.1, rfl⟩ g0)
-    rw [hb.2, hw _ hb.1]
-    simpa [map_smulₛₗ] using this
-  · have := h3 g0 fun b hb => hg0 (b.1, (), (w' b.1 : R')) ⟨hb.1, rfl⟩
-    simp [this]
-end
-
-theorem exists_pi (X : Side p K) {B : Blk n M K} (𝔫 : NeatLevel p B) {S T : Set (Pl K)} (le : S ⊆ T) {w : GA K n → Rˣ}
-    (sm : ∃ U ∈ 𝓝 1, ∀ a ∈ 𝔫.fine X S, part S a ∈ U → w a = 1) :
-    (T = S → pi p S T (piZero X 𝔫 S R F w) = piZero X 𝔫 S R F w) ∧
-      coef T (cong p K n) (pi p S T (piZero X 𝔫 S R F w)) = coef S (cong p K n) (piZero X 𝔫 S R F w) :=
-  ⟨fun e => by subst e; exact pi_piZero_self X 𝔫 sm, coef_pi le _⟩
-
 end ArtinAllFieldsProofs.FineGroupModule

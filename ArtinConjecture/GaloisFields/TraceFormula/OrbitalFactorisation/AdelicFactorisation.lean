@@ -1,6 +1,7 @@
 import ArtinConjecture.GaloisFields.TraceFormula.OrbitalFactorisation.Assembly
 import ArtinConjecture.GaloisFields.TraceFormula.OrbitalFactorisation.UnipotentPoints
-import ArtinConjecture.GaloisFields.Statements.Orbits.FactorizationFromSupport
+import ArtinConjecture.GaloisFields.Statements.Orbits.LocalConjugation
+import ArtinConjecture.GaloisFields.Statements.Orbits.IntegralSupport
 set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option linter.unusedSectionVars false

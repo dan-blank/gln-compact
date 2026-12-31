@@ -12,8 +12,6 @@ variable {k : Fld} [NumberField k] [IsCMField k]
 
 def mkA (y : InfiniteAdeleRing k) (z : FiniteAdeleRing (𝓞 k) k) : RamanujanSelberg.Ad k := (y, z)
 
-theorem adeleOfParts_fst (y : InfiniteAdeleRing k) (z : FiniteAdeleRing (𝓞 k) k) : (mkA y z).1 = y := rfl
-theorem adeleOfParts_snd (y : InfiniteAdeleRing k) (z : FiniteAdeleRing (𝓞 k) k) : (mkA y z).2 = z := rfl
 theorem adeleOfParts_add_adeleOfParts (y y' : InfiniteAdeleRing k) (z z' : FiniteAdeleRing (𝓞 k) k) :
     mkA y z + mkA y' z' = mkA (y + y') (z + z') := rfl
 theorem adeleOfParts_sub_adeleOfParts (y y' : InfiniteAdeleRing k) (z z' : FiniteAdeleRing (𝓞 k) k) :

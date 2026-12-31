@@ -31,14 +31,6 @@ theorem mul_entry_le {v : RamanujanSelberg.Pl k} (A B : Matrix (Fin r) (Fin r) (
   rw [Valuation.map_mul]
   exact le_trans (mul_le_mul' (hA i l) (hB l j)) (by rw [one_mul])
 
-theorem mul_entry_le' {v : RamanujanSelberg.Pl k} (A B : Matrix (Fin r) (Fin r) (v.adicCompletion k)) (c : WithZero (Multiplicative ℤ))
-    (hA : ∀ i j, Valued.v (A i j) ≤ c) (hB : ∀ i j, Valued.v (B i j) ≤ 1) (i j : Fin r) :
-    Valued.v ((A * B) i j) ≤ c := by
-  rw [Matrix.mul_apply]
-  refine Valuation.map_sum_le _ fun l _ => ?_
-  rw [Valuation.map_mul]
-  exact le_trans (mul_le_mul' (hA i l) (hB l j)) (by rw [mul_one])
-
 def LocalPrincipalCongruenceSubgroup (v : RamanujanSelberg.Pl k) (r L : ℕ) : Subgroup (GL (Fin r) (v.adicCompletion k)) where
   carrier := {g | g ∈ RamanujanSelberg.KO v r ∧ ∀ i j, Valued.v ((g.val - 1) i j) ≤ Valued.v (L : v.adicCompletion k)}
   one_mem' := ⟨(RamanujanSelberg.KO v r).one_mem, fun i j => by simp⟩
@@ -56,8 +48,6 @@ def LocalPrincipalCongruenceSubgroup (v : RamanujanSelberg.Pl k) (r L : ℕ) : S
       rw [Matrix.mul_sub, mul_one, ← Units.val_mul, inv_mul_cancel, Units.val_one]; abel
     rw [e, Matrix.neg_apply, Valuation.map_neg]
     exact mul_entry_le _ _ _ (valuation_entry_le_one_of_mem_maximalCompact ((RamanujanSelberg.KO v r).inv_mem hg)) hg' i j
-
-theorem KL_le (v : RamanujanSelberg.Pl k) (L : ℕ) : LocalPrincipalCongruenceSubgroup v r L ≤ RamanujanSelberg.KO v r := fun g hg => hg.1
 
 theorem ball_clopen (v : RamanujanSelberg.Pl k) (L : ℕ) (hL : 0 < L) :
     IsClopen {z : v.adicCompletion k | Valued.v z ≤ Valued.v (L : v.adicCompletion k)} := by

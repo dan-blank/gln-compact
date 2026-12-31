@@ -12,13 +12,4 @@ theorem SMOUnr_holds : ArtinGalois.HidaTowerFiniteness.SMOUnr := by
   · rw [Multiset.card_eq_zero.1 ha.1, Multiset.card_eq_zero.1 hb.1]
   · exact CyclicBaseChange.PartialLFunctionPoleOrder.sat_uniq ⟨n, pos, φ', c'⟩ (h b hb) ha
 
-theorem SMOInf_holds : ArtinGalois.StrongMultiplicityOneWeights.SMOInf := by
-  rintro K _ n φ φ' - - - - h π π' ⟨_, _, _, _, k, _, e⟩ ⟨_, _, _, _, k', _, e'⟩ g
-  obtain ⟨P, hP⟩ := π.exists_isCusp
-  have inf := @ArtinSoluble.Z.Form.IsCusp.inf π'
-  subst e e'
-  have eq (σ) : k σ = k' σ := Finset.val_injective <| Multiset.map_injective (f := fun k : ℤ => (k : ℂ) - (0 : ℝ)) (fun _ _ => by simp) <|
-    (hP.inf σ).symm.trans (@inf P ⟨hP.unitary, (h.and hP.sat).mono fun _ h => h.1 _ h.2⟩ σ)
-  exact eq _
-
 end ArtinSoluble.X.ZV

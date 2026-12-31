@@ -7,8 +7,3 @@ theorem ArtinGalois.PadicHodgeTateDualityStatements.axSenTateSplitDivisibilityAl
   unfold ArtinGalois.PadicHodgeTateDualityStatements.AxSenTateSplitDivisibilityAllPrimes ArtinGalois.CyclotomicTiltDescent.AxSenTateSplitDivisibility
   intro q _ z hz x hx k hk
   exact ArtinGaloisProofs.AxSenTateTilt.split_k hz (ArtinGaloisProofs.AxSenTateTilt.Fx_of_mem_OE hx) k hk
-
-theorem ArtinGalois.PadicHodgeTateDualityStatements.axSenTateTiltAllPrimes_holds : ArtinGalois.PadicHodgeTateDualityStatements.AxSenTateTiltAllPrimes := by
-  unfold ArtinGalois.PadicHodgeTateDualityStatements.AxSenTateTiltAllPrimes ArtinGalois.CyclotomicTiltDescent.AxSenTateTiltIntegral
-  intro q _ z hz x hx
-  exact ArtinGaloisProofs.AxSenTateTilt.split hz (ArtinGaloisProofs.AxSenTateTilt.Fx_of_mem_OE hx)

@@ -23,9 +23,6 @@ theorem map_one_add (m : MatrixVectorAlgebra n R₀ ⊗[R₀] N) : (1 + ιN N m)
 theorem gmul_one_add_sub_mem_el (t : Fin n → C) (g : El n C) (m : MatrixVectorAlgebra n R₀ ⊗[R₀] N) : groupLaw₂ t g (1 + ιN N m) - g ∈ el N :=
   sub_mem_of_map_quotient_eq N (by rw [map_groupMul, map_one_add, groupMul_one])
 
-theorem one_add_gmul_sub_mem_el (t : Fin n → C) (g : El n C) (m : MatrixVectorAlgebra n R₀ ⊗[R₀] N) : groupLaw₂ t (1 + ιN N m) g - g ∈ el N :=
-  sub_mem_of_map_quotient_eq N (by rw [map_groupMul, map_one_add, one_groupMul])
-
 variable {p : ℕ} [Fact p.Prime] {D : ArtinAllFields.EF.Setting p}
 
 theorem rep_inv (X : D.K.G →* MatrixVectorAlgebra n R₀) (a : D.K.G) (m : MatrixVectorAlgebra n R₀ ⊗[R₀] N) : obstructionRep X N a (obstructionRep X N a⁻¹ m) = m := by

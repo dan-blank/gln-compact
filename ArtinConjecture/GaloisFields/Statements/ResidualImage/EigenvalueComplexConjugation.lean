@@ -1,5 +1,5 @@
 import Mathlib
-import ArtinConjecture.GaloisFields.Statements.ResidualImage.ComplexConjugation
+import ArtinConjecture.GaloisFields.Statements.ResidualImage.AbsoluteIrreducibility
 
 set_option autoImplicit false
 

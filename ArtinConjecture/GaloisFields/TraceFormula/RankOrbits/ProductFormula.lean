@@ -13,12 +13,6 @@ end ArtinGalois.AutomorphicHeckeAnalysis.RankOrbitStatements
 namespace ArtinGaloisProofs.RankOrbits
 open ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities ArtinGalois.AsaiFamilyMasses ArtinGalois.SliceCentralCharacter ArtinGalois.EllipticWhittakerLocal DworkFamily.St ArtinGalois.FieldTowers ArtinGalois.AutomorphicHeckeAnalysis.Vn ArtinGalois.AutomorphicHeckeAnalysis.OrbitSumPieces ArtinGalois.AutomorphicHeckeAnalysis.RankOrbitStatements
 
-theorem chi_of_abOne (hA : AbOne) : ArtinGalois.AutomorphicHeckeAnalysis.RankOrbitStatements.Chi := by
-  intro k _ _ g N r hr hN hcc
-  exact ⟨fun x₁ x₃ c => chi_mul g N r hN x₁ x₃ c, fun x₁ x₃ c => chi_conj g N r hN x₁ x₃ c,
-    fun a x₁ x₃ y => act_rankRepresentative_blockDiagonal g hcc hN a x₁ x₃ y, fun a x₂ x₁ => hA k r a x₂ x₁, fun u => chi_bar g hcc u,
-    fun a h hh => act_rankRepresentative_adelicStabiliser g hN a h hh, fun h hh => unipotentCharacter_adelicStabiliser_eq_one g hcc h hh⟩
-
 theorem abOne_holds : AbOne := by
   intro k _ _ r a x₂ x₁
   have h₁ := unitriangular_coe_of_mem_UA x₁.2
@@ -58,7 +52,5 @@ theorem abOne_holds : AbOne := by
     rw [show w.mult = 2 from InfinitePlace.mult_isComplex ⟨w, IsTotallyComplex.isComplex w⟩]
   rw [Finset.prod_congr rfl (fun w _ => hm w), mul_comm]
   exact prod_abs_eq_one hδ
-
-theorem chi_holds : ArtinGalois.AutomorphicHeckeAnalysis.RankOrbitStatements.Chi := chi_of_abOne abOne_holds
 
 end ArtinGaloisProofs.RankOrbits

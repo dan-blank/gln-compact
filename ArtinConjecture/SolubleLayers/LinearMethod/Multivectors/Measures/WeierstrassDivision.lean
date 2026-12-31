@@ -6,30 +6,6 @@ namespace ArtinSoluble.L.Multivectors
 open Filter Topology Polynomial
 variable {p : ℕ} [Fact p.Prime] {G : Type} [TopologicalSpace G] [CompactSpace G] [TotallyDisconnectedSpace G]
 
-variable (p) in
-theorem exists_proP_part [Group G] [IsTopologicalGroup G] (g : G) : ∃ φ ∈ (Subgroup.zpowers g).topologicalClosure,
-    Tendsto (fun n => φ ^ p ^ n) atTop (𝓝 1) ∧ ∀ ν : G →ₜ* Multiplicative ℤ_[p], ν φ = ν g := by
-  have hp : p.Prime := Fact.out
-  have : ∀ n : ℕ, ∃ m : ℕ, m ≡ 1 [MOD p ^ n] ∧ m ≡ 0 [MOD ordCompl[p] n.factorial] := fun n =>
-    ⟨_, (Nat.chineseRemainder ((Nat.coprime_ordCompl hp n.factorial_ne_zero).pow_left n) 1 0).2⟩
-  choose m m1 m0 using this
-  obtain ⟨φ, -, (h : Tendsto (g ^ m ·) (hyperfilter ℕ) _)⟩ := isCompact_univ.ultrafilter_le_nhds ((hyperfilter ℕ).map (g ^ m ·)) (by simp)
-  refine ⟨φ, mem_closure_of_tendsto h (.of_forall fun n => Subgroup.npow_mem_zpowers g _), tendsto_nhds.2 fun s o k => ?_, fun ν => ?_⟩
-  · obtain ⟨U, l⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one o k
-    obtain ⟨a, d, nd, e⟩ := Nat.exists_eq_pow_mul_and_not_dvd U.toSubgroup.index_ne_zero_of_finite p hp.ne_one
-    refine (eventually_ge_atTop a).mono fun j hj => l (U.toOpenSubgroup.isClosed.mem_of_tendsto (h.pow _)
-      (Nat.hyperfilter_le_atTop ((eventually_ge_atTop d).mono fun n hn => ?_)))
-    obtain ⟨c, hc⟩ := mul_dvd_mul (pow_dvd_pow p hj) ((Nat.dvd_ordCompl_of_dvd_not_dvd
-      (Nat.dvd_factorial (Nat.pos_of_ne_zero fun z : d = 0 => nd (z ▸ dvd_zero p)) hn) nd).trans (Nat.modEq_zero_iff_dvd.1 (m0 n)))
-    change (g ^ m n) ^ p ^ j ∈ U.toSubgroup
-    rw [← pow_mul', hc, ← e, pow_mul]
-    exact pow_mem (U.toSubgroup.pow_index_mem g) c
-  · have t : Tendsto (fun n => (m n : ℤ_[p])) atTop (𝓝 1) := tendsto_sub_nhds_zero_iff.1 (squeeze_zero_norm
-      (fun n => by simpa using (PadicInt.norm_int_le_pow_iff_dvd (p := p) (n := n) (k := m n - 1)).2 (by simpa using (m1 n).symm.dvd))
-      (tendsto_pow_atTop_nhds_zero_of_lt_one (norm_nonneg _) (Padic.norm_p_lt_one (p := p))))
-    refine Multiplicative.toAdd.injective (tendsto_nhds_unique (((continuous_toAdd.comp (map_continuous ν)).tendsto φ).comp h) ?_)
-    simpa [Function.comp_def] using (t.mul_const (ν g).toAdd).mono_left Nat.hyperfilter_le_atTop
-
 theorem Div.exists_multiple (C : Type) {A : Type} [Field C] [IsAlgClosed C] [CommRing A] [Algebra C A] [FiniteDimensional C A] [IsLocalRing A]
     {P : A[X]} (hP : ∃ i, IsUnit (P.coeff i)) : (∃ N : ℕ, ∀ a : A, ¬ IsUnit a → a ^ N = 0) ∧ ∃ Q : C[X], Q ≠ 0 ∧ P ∣ Q.map (algebraMap C A) := by
   have := IsArtinianRing.of_finite C A

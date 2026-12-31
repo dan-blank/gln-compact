@@ -18,15 +18,6 @@ theorem primePowerNorm_pos_of_twist (T : ArtinGalois.TwistedNonvanishingTowers�
   show 0 < Ideal.absNorm _
   exact Nat.pos_of_ne_zero (fun h => (p.1.1.1.ne_bot) (Ideal.absNorm_eq_zero_iff.1 h))
 
-theorem cond_nonneg (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (π : (base T).Form) : 0 ≤ (base T).cond π := by
-  show 0 ≤ ArtinGalois.AutomorphicAnalyticInputs.cond π.out.1
-  unfold ArtinGalois.AutomorphicAnalyticInputs.cond
-  apply mul_nonneg
-  · exact finprod_nonneg fun v => by unfold RamanujanSelberg.q; positivity
-  · exact Finset.prod_nonneg fun τ _ => Multiset.prod_nonneg fun z hz => by
-      obtain ⟨w, _, rfl⟩ := Multiset.mem_map.1 hz
-      positivity
-
 theorem rank_pos (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (π : (base T).Form) : 1 ≤ (base T).rank π := π.out.1.pos
 
 def pairEntireFunction {B : Base} (W : TowerWithFamilies B) (π π' : B.Form) : ℂ → ℂ :=

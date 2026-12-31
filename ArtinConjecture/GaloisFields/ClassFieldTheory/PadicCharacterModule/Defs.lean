@@ -37,8 +37,6 @@ def Lam (p : ℕ) [Fact p.Prime] (H : Subgroup Γ) (c : Γ) (Z : Set Γ) : Submo
 
 variable {H : Subgroup Γ} {c : Γ} {Z : Set Γ}
 
-theorem mem_Lam {l : Γ → ℤ_[p]} : l ∈ Lam p H c Z ↔ Good p H c Z l ∧ Off H c l := Iff.rfl
-
 theorem Good.one {l : Γ → ℤ_[p]} (hl : Good p H c Z l) : l 1 = 0 := by
   have := hl.hom 1 (one_mem _) 1 (one_mem _)
   simpa using this

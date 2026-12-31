@@ -118,7 +118,6 @@ variable (Y : Ideal U) (φ : PlainUniversalRingEmpty O D k →ₐ[O] U)
 def Frac (θ : NormalisedHeckeRing 𝔜 S k) (a b : U) : Prop := ∀ a' b', Val θ a' b' → a * φ b' - b * φ a' ∈ Y
 def Over (h : NormalisedHeckeRing 𝔜 S k →ₐ[O] R) (x : U →ₐ[O] R) : Prop := ∀ θ a b, Frac Y φ θ a b → x b * h θ = x a
 variable {Y φ} {h : NormalisedHeckeRing 𝔜 S k →ₐ[O] R} {x : U →ₐ[O] R}
-theorem Over.mono (o : Over Y φ h x) {Y'} (l : Y' ≤ Y) : Over Y' φ h x := fun θ a b q => o θ a b fun _ _ v => l (q _ _ v)
 theorem Over.map (o : Over Y φ h x) (y : R →ₐ[O] B) : Over Y φ (y.comp h) (y.comp x) := fun θ a b q => (map_mul y _ _).symm.trans (congrArg y (o θ a b q))
 theorem Over.of_above (ab : Above h (x.comp φ)) (l : Y ≤ RingHom.ker x) : Over Y φ h x := fun θ _ _ q =>
   let ⟨a, b, r, e, v⟩ := ab.2 θ; cross_val (l (q a b v)) r e

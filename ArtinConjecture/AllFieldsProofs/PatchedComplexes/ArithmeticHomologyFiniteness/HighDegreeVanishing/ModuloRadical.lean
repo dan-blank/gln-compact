@@ -17,9 +17,6 @@ def quotRep {G : Type} [Group G] (V : Rep.{0} R G) (J : Ideal R) : Rep.{0} R G :
 def quotMap {G : Type} [Group G] (V : Rep.{0} R G) (J : Ideal R) : V ⟶ quotRep V J :=
   Rep.ofHom ⟨(J • ⊤ : Submodule R V).mkQ, fun g => by ext v; rfl⟩
 
-theorem quotMap_apply {G : Type} [Group G] (V : Rep.{0} R G) (J : Ideal R) (v : V) :
-    (quotMap V J).hom v = Submodule.Quotient.mk (p := (J • ⊤ : Submodule R V)) v := rfl
-
 theorem quotMap_surj {G : Type} [Group G] (V : Rep.{0} R G) (J : Ideal R) : Surjective (quotMap V J).hom :=
   Submodule.mkQ_surjective _
 

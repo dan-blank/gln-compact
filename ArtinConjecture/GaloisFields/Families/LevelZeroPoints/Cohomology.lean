@@ -124,9 +124,6 @@ variable (hem : IsLevelZeroEmbedding y f0 C.rk C.d C.opT i ι)
 
 theorem iot_mk_eq_cls (x hx) : iot hem ⟨x, hx⟩ = cls C f0 i (ι x) (hem.1 x hx) := rfl
 
-theorem iot_eq_zero_iff {x : ↥(C.CyclesAtPoint y i)} : iot hem x = 0 ↔ x.1 ∈ C.Bc y i := by
-  refine (Submodule.Quotient.mk_eq_zero _).trans ⟨hem.2.2.1 x.1 x.2, hem.2.1 x.1⟩
-
 theorem iot_mulVec_eq_opQ {u : ∀ i, Matrix (Fin (C.rk 0 i)) (Fin (C.rk 0 i)) (LevelWeightDiamondAlgebra D c 0)} (hu : IsChain (C.d 0) u)
     {M : Matrix (Fin (rankAtPoint y fun n => C.rk n i)) (Fin (rankAtPoint y fun n => C.rk n i)) (Ql B.p)}
     (h : ∀ x ∈ C.CyclesAtPoint y i, ι (M *ᵥ x) - (u i).map f0 *ᵥ ι x ∈ B0 f0 C.rk C.d i) (x : ↥(C.CyclesAtPoint y i)) (hMx : M *ᵥ x.1 ∈ C.CyclesAtPoint y i) :

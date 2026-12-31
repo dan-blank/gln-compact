@@ -32,7 +32,6 @@ theorem IsDir.eq (h : IsDir S f) (a b) : PadicInt.toZMod (f (a * b)) = PadicInt.
 theorem zetaMul_eq (h : S.IsFn f) : x (S.zetaMul f) = dv x f S.zeta := Lev.apply_zetaMul h x
 @[simp] theorem pointDerivative_one (μ) : dv x 1 μ = x μ := by rw [dv, Lev.int_one, Pt.aug_taylor]
 theorem dv_add_right (h : S.IsFn f) (μ ν) : dv x f (μ + ν) = dv x f μ + dv x f ν := by rw [dv, map_add]; exact moment_add_left _ _ h.continuous
-theorem dv_add_left (h : S.IsFn f) (h' : S.IsFn f') (μ) : dv x (f + f') μ = dv x f μ + dv x f' μ := h.int_add _ h'
 theorem dv_smul_left (h : S.IsFn f) (c : ℤ_[p]) (μ) : dv x (c • f) μ = fp R (PadicInt.toZMod c) * dv x f μ := by rw [dv, h.int_smul, eq_fp]; rfl
 theorem derivative_congr (h : S.IsFn f) (h' : S.IsFn f') (e : bar f = bar f') (μ) : dv x f μ = dv x f' μ := eq_of_dvd (h.p_dvd_int_sub _ h' (congrFun e))
 theorem int_of (h : S.IsFn f) (r : R) (g) : S.int (algebraMap R _ r * of R (S.toCl g)) f = r * fp R (bar f g) := by
@@ -54,9 +53,6 @@ theorem IsDir.mul₂ (h : IsDir S f) (h' : IsDir S f') (μ ν) :
     dv x (f * f') (μ * ν) = x μ * dv x (f * f') ν + dv x f μ * dv x f' ν + dv x f' μ * dv x f ν + dv x (f * f') μ * x ν := by
   simpa [Fin.sum_univ_four] using dv_mul_eq_sum x (h.fn.mul h'.fn) ![1, f, f', f * f'] ![f * f', f', f, 1]
     (by simp [Fin.forall_fin_succ, h.fn, h'.fn, h.fn.mul h'.fn, Lev.isFn_one]) (fun a b => by simp [Fin.sum_univ_four, h.eq, h'.eq]; ring) μ ν
-theorem IsDir.dzeta_bar_eq_zetaMul (h : IsDir S f) : x (S.zetaDifferential (bar f)) = x (S.zetaMul f) := by
-  rw [zetaMul_eq x h.fn, ← derivative_congr x (dir_up h.mem).fn h.fn (bar_up _)]; exact zetaMul_eq x (dir_up h.mem).fn
-
 theorem dv_pull_eq_of_subset {S' : F'.Lev} (le : F' ≤ F) (s : S.set ⊆ S'.set) (h : S.IsFn f) (μ) :
     dv (S := S') (Pt.pull x (Cl.map le s)) (f ∘ Fld.res le) μ = dv x f (push ℤ_[p] (Cl.map le s) μ) := by
   obtain ⟨c, rfl⟩ := h
@@ -134,8 +130,6 @@ theorem exists_euler (h : S ≤ T) : ∃ e, down h T.zeta = e * S.zeta ∧ ∀ �
 theorem Spares.euler (hs : Spares S T 𝔭) (k : 𝔭.IsPrime) (h : S ≤ T) : ∃ e ∉ 𝔭, down h T.zeta = e * S.zeta :=
   (exists_euler h).imp fun _ a => ⟨(a.2 _ k).2 hs, a.1⟩
 theorem Spares.up (hs : Spares S V 𝔭) (h : S ≤ T) : Spares T V (𝔭.comap (down h)) := fun w a b => (collides_down h).not.2 (hs w a fun k => b (h k))
-theorem Spares.anti (hs : Spares S V 𝔭) (h : T ≤ V) : Spares S T 𝔭 := fun w a => hs w (h a)
-
 theorem zeta_mem_down [𝔭.IsPrime] (h : S ≤ T) (hs : Spares S T 𝔭) : T.zeta ∈ 𝔭.comap (down h) ↔ S.zeta ∈ 𝔭 := by
   obtain ⟨e, ne, he⟩ := hs.euler ‹_› h
   rw [Ideal.mem_comap, he, Ideal.IsPrime.mul_mem_iff_mem_or_mem ‹_›, or_iff_right ne]

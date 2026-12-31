@@ -142,8 +142,6 @@ def RationalPointsDensity : Prop :=
       (∀ g : ArithmeticGroupCohomology.GLq E a × ArithmeticGroupCohomology.GLq E b, ∀ v ∈ X, f *ᵥ (ρ₁ (tP g) *ᵥ v) = ρ₂ (tP g) *ᵥ (f *ᵥ v)) →
       ∀ z, ∀ v ∈ X, f *ᵥ (ρ₁ z *ᵥ v) = ρ₂ z *ᵥ (f *ᵥ v)
 
-def RationalToComplexTransfer : Prop := NumberFieldZariskiDensity → RationalPointsDensity
-
 def HighestWeightCocycleExists : Prop := RationalPointsDensity → CompleteReducibility → RcPol → TensorRepAlgebraic → RcComm → DerivativeConj →
   ∀ (E : CharactersWithLocalConditions.Fld) [NumberField E] [NumberField.IsTotallyComplex E] (a b : ℕ) (l : ArtinGalois.RCt.WeightWithModels E (a + b)) (i : ℕ)
     (δ'' : Type) [Fintype δ''] [DecidableEq δ''] (W'' : ArithmeticGroupCohomology.GLq E a × ArithmeticGroupCohomology.GLq E b →* Matrix δ'' δ'' ℂ)

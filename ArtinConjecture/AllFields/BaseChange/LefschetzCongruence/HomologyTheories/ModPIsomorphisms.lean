@@ -38,10 +38,4 @@ theorem inj_range (f : X ⟶ Y) (d : ℕ) (hf : ∀ j ≤ d + 2, IsIso (SSet.hom
     (cancel_mono (SSet.Subcomplex.ι _)).1 (((u ≫ g) ≫= H.h₁).trans (hc =≫ s))
   rw [CellularHomologyTheory.mm, e0, Functor.map_comp, CellularHomologyTheory.map_ι₀, ← Functor.map_comp, e1, ← CellularHomologyTheory.mm, hx, map_zero]
 
-theorem isIso_map (f : X ⟶ Y) (hf : ∀ j, IsIso (SSet.homologyMap f (ModuleCat.of (ZMod p) (ZMod p)) j)) (i : ℤ) :
-    IsIso ((h.H i).map f) := by
-  obtain ⟨Z, g, r, _, hr, rfl⟩ := CellularHomologyTheory.factor f
-  rw [Functor.map_comp]
-  exact IsIso.comp_isIso' (CellularHomologyTheory.iso_mono h g fun j => hr.cancel (hf j)) (hr.isIso h i)
-
 end ArtinAllFields.Tr.HomologyTheory

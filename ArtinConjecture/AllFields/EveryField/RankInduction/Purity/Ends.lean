@@ -13,9 +13,6 @@ include e
 theorem not_interior (dp : S.IsDeep) (hS : S.Large) {𝔯 : Ideal (C.𝕋₃ O D.K)} (q : 𝔯.IsPrime) (l : ends₃ O C S ≤ 𝔯)
     (N : IsNoetherianRing (𝕋 O D.K n ⧸ 𝔯.comap (C.in₀ O _))) : ¬ Interior S (𝔯.comap (C.in₀ O _)) := EndLemmas.not_interior e dp hS q l N
 
-theorem ends_finite (dp : S.IsDeep) (hS : S.Large) : ((Ideal.Quotient.mk (ends₃ O C S)).comp (C.in₀ O D.K).toRingHom).Finite :=
-  EndLemmas.finite e dp hS _ Ideal.mk_ker.ge Ideal.Quotient.mk_surjective
-
 theorem ends_onto (y : IsBase A 𝔶) : ∀ᶠ S in high A, ∀ b 𝔰, Clear b 𝔶 S 𝔰 →
     ∃ u ∉ hecke 𝔰, ∀ r, ∃ a, C.in₀ O D.K u * r - C.in₀ O D.K a ∈ ends₃ O C S := by
   filter_upwards [same_of_contributes y, far_isLevel.filter_mono (high_le (A := A)), show ∀ᶠ S in high A, S.Large from mem_inf_of_right (mem_principal_self _)]

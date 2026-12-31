@@ -54,18 +54,6 @@ theorem span_V {κ : Type} [Field κ] {θ : D.W →* κˣ} (hθ : Function.Injec
     · simp [hact, ha, Ne.symm ha]
   · simp [hb, Ne.symm hb]
 
-theorem exists_gram_V₀ : ∃ g : ZMod p × ZMod p → D.GK, (∀ i, eps p (g i) = 1) ∧
-    (Matrix.of fun i k => (D.V₀ (g i * g k)).trace).det ≠ 0 := by
-  have : IsDomain (MvPowerSeries (Fin D.d) (ZMod p)) := NoZeroDivisors.to_isDomain _
-  obtain ⟨κ, _, f, hf⟩ : ∃ (κ : Type) (_ : Field κ) (f : MvPowerSeries (Fin D.d) (ZMod p) →+* κ), Function.Injective f :=
-    ⟨FractionRing (MvPowerSeries (Fin D.d) (ZMod p)), inferInstance, _, IsFractionRing.injective _ _⟩
-  obtain ⟨g, hg⟩ := Gram.exists_det_ne_zero _ (span_V D (θ := (Units.map f.toMonoidHom).comp D.θ₀)
-    ((Units.map_injective (f := f.toMonoidHom) hf).comp D.θ₀_injective))
-  refine ⟨fun i => g i, fun i => (g i).2.1, fun h => hg ?_⟩
-  rw [← f.map_zero, ← h, f.map_det, ← D.V_map]
-  congr 1; ext i k
-  simp [Gram.gram, AddMonoidHom.map_trace, Matrix.map_mul]
-
 theorem exists_separating : ∃ g : D.GK, ↑g ∈ D.K1 ∧ eps p g = 1 ∧ Function.Injective fun j => D.ξ j g := by
   obtain ⟨γ, hγ, h⟩ := exists_ξ_eq_pow D
   obtain ⟨g, h1, h2, h3⟩ := h ZMod.val

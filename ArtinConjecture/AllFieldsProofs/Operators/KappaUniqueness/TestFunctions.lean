@@ -19,8 +19,6 @@ def eps (n : ℕ) : ℝ := (p : ℝ) ^ (-(n : ℤ))
 
 theorem eps_nonneg (n : ℕ) : 0 ≤ eps p n := (zpow_pos (by exact_mod_cast hp.1.pos) _).le
 
-theorem eps_le_one (n : ℕ) : eps p n ≤ 1 := zpow_le_one_of_nonpos₀ (by exact_mod_cast hp.1.one_lt.le) (by omega)
-
 omit [FiniteDimensional ℚ_[p] K] in
 theorem norm_sum_le {ι : Type} (s : Finset ι) (f : ι → K) {C : ℝ} (hC : 0 ≤ C) (h : ∀ i, ‖f i‖ ≤ C) : ‖∑ i ∈ s, f i‖ ≤ C :=
   IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg hC fun i _ => h i
@@ -77,17 +75,6 @@ theorem rad_mul_val_cc (m : Matrix (Fin a) (Fin b) K) (g : GL (Fin (a + b)) K) (
   rw [Units.val_mul, KernelFaces.val_rad, Matrix.mul_apply, Fin.sum_univ_add]
   simp [Matrix.one_apply]
 
-theorem mul_rad_val_cast (m : Matrix (Fin a) (Fin b) K) (g : GL (Fin (a + b)) K) (r) (i : Fin a) :
-    (g * rad m).val r (Fin.castAdd b i) = g.val r (Fin.castAdd b i) := by
-  rw [Units.val_mul, KernelFaces.val_rad, Matrix.mul_apply, Fin.sum_univ_add]
-  simp [Matrix.one_apply]
-
-theorem mul_rad_val_nn (m : Matrix (Fin a) (Fin b) K) (g : GL (Fin (a + b)) K) (j j' : Fin b) :
-    (g * rad m).val (Fin.natAdd a j) (Fin.natAdd a j') =
-      (∑ i : Fin a, g.val (Fin.natAdd a j) (Fin.castAdd b i) * m i j') + g.val (Fin.natAdd a j) (Fin.natAdd a j') := by
-  rw [Units.val_mul, KernelFaces.val_rad, Matrix.mul_apply, Fin.sum_univ_add]
-  simp [Matrix.one_apply]
-
 omit [FiniteDimensional ℚ_[p] K] in
 theorem norm_ofQuadraticIntegers_le_one (t : Z2 p) : ‖ofUnramifiedQuadraticIntegers F t‖ ≤ 1 := t.2.2
 
@@ -112,17 +99,6 @@ theorem rad_mul_mem {m : Matrix (Fin a) (Fin b) K} (hm : m ∈ radInt K a b) (g 
   refine and_congr_right fun _ => and_congr_right fun hC => and_congr_left fun _ => slab_condition_add_iff F w.1 ?_
   exact norm_sum_le _ _ (eps_nonneg n) fun j => by
     rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hm 0 j)).trans (hC 0 j)
-
-theorem mul_rad_mem {m : Matrix (Fin a) (Fin b) K} (hm : m ∈ radInt K a b) (g : GL (Fin (a + b)) K) (n : ℕ) (w : Z2 p × Z2 p) :
-    g * rad m ∈ SlabTestSet p F a b n w ↔ g ∈ SlabTestSet p F a b n w := by
-  simp only [SlabTestSet, Set.mem_ofPred_eq, mul_rad_val_cast, mul_rad_val_nn]
-  have hc : g * rad m ∈ cpt K (a + b) ↔ g ∈ cpt K (a + b) := (OverconvergentVectorExistence.compactSubgroupGL K (a + b)).mul_mem_cancel_right (rad_mem_cpt hm)
-  rw [hc]
-  refine and_congr_right fun _ => and_congr_right fun hC => and_congr_right fun _ => ?_
-  rw [add_comm]
-  exact slab_condition_add_iff F w.2 (norm_sum_le _ _ (eps_nonneg n) fun i => by
-    rw [norm_mul]; exact (mul_le_of_le_one_right (norm_nonneg _) (hm i 0)).trans (hC i 0))
-
 
 theorem isLocallyConstant_ind {X B : Type} [TopologicalSpace X] [Zero B] [One B] {S : Set X} (hS : IsClopen S) :
     IsLocallyConstant fun x => if x ∈ S then (1 : B) else 0 := fun s => by
@@ -161,10 +137,6 @@ theorem isCont_testFunction {B : Type} [CommRing B] (I : Ideal B) (n : ℕ) (w :
 
 theorem radInv_testFunction {B : Type} [Zero B] [One B] (n : ℕ) (w : Z2 p × Z2 p) : RadInv (tf p F a b B n w) := fun m hm g => by
   simp only [tf, rad_mul_mem F hm]
-
-theorem testFunction_mul_rad {B : Type} [Zero B] [One B] (n : ℕ) (w : Z2 p × Z2 p) :
-    ∀ m ∈ radInt K a b, ∀ g, tf p F a b B n w (g * rad m) = tf p F a b B n w g := fun m hm g => by
-  simp only [tf, mul_rad_mem F hm]
 
 theorem support_testFunction_subset_cpt {B : Type} [Zero B] [One B] (n : ℕ) (w : Z2 p × Z2 p) : support (tf p F a b B n w) ⊆ cpt K (a + b) :=
   fun g hg => by

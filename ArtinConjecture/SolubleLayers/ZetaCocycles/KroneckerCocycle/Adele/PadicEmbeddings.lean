@@ -101,14 +101,4 @@ theorem isCompact_inter (P : Set (Pl k)) (x : n → Af k) (m : k) {S C : Set (n 
     · simp [val_eq, ev_idem, hw]
     · simpa [val_eq, ev_idem, hw] using mem_box.1 (h y hy).1 i w hw, add_sub_cancel _ _⟩
 
-theorem continuous_test (X : CMTypeData k p) (x : n → Af k) {m : ℕ} (hm : m ≠ 0) (e : n → (k →+* ℂ) → ℕ) :
-    Continuous (X.test x m e) ∧ HasCompactSupport (X.test x m e) := by
-  have c := (isClopen_box X.mixedᶜ x (Nat.cast_ne_zero.2 hm)).inter (isClopen_box X.mixed 0 one_ne_zero)
-  refine ⟨c.continuous_indicator (continuous_finsetProd _ fun i _ => continuous_finsetProd _ fun σ _ =>
-    ((continuous_padicEmb _ σ).comp (continuous_apply i)).pow _), .intro
-    (isCompact_inter X.mixed x m (isCompact_box 0 1) c.1 fun y h => ⟨h.1, mem_box.2 fun i w _ => ?_⟩) fun _ h => indicator_of_notMem h _⟩
-  by_cases hw : w ∈ X.mixed
-  · simpa [val_eq, ev_idem, hw] using mem_box.1 h.2 i w hw
-  · simp [val_eq, ev_idem, hw]
-
 end ArtinSoluble.Z.K.Ad

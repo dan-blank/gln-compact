@@ -11,9 +11,6 @@ def Ok (w : RamanujanSelberg.Pl D.K) (g : FiniteAdelicGL₁₁ D) : Prop :=
   (∀ w', ¬ D.LiesAbovePlaceSet₂ (↑D.S0 \ D.P) w' → atW D w' g = 1) ∧
     ∀ w', w' ≠ w → D.LiesAbovePlaceSet₂ (↑D.S0 \ D.P) w' → atW D w' g ∈ Ucg (D := D) w'
 
-lemma localCondition_one (w : RamanujanSelberg.Pl D.K) : Ok w (1 : FiniteAdelicGL₁₁ D) :=
-  ⟨fun w' _ => map_one _, fun w' _ _ => by rw [map_one]; exact one_mem_congruenceSubgroup w'⟩
-
 lemma isInLevelAwayFromPlace_mul {w : RamanujanSelberg.Pl D.K} {g g' : FiniteAdelicGL₁₁ D} (h : Ok w g) (h' : Ok w g') : Ok w (g * g') :=
   ⟨fun w' hn => by rw [map_mul, h.1 w' hn, h'.1 w' hn, one_mul],
    fun w' hne hi => by rw [map_mul]; exact congruenceSubgroup_mul_mem (h.2 w' hne hi) (h'.2 w' hne hi)⟩

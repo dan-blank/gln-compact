@@ -14,7 +14,6 @@ set_option genInjectivity false
 set_option genSizeOf false
 variable {B : Base} {D : Datum B} {c : Coef B}
 
-def CoefficientRingImplication : Prop := ∀ [CanP], CoefficientRingProperties
 def WeightRingImplication : Prop := ∀ [CanP], CoefficientRingProperties → WeightRingProperties
 def DensityImplication : Prop := ∀ [CanP], CoefficientRingProperties → FinOrderCharsZariskiDense
 def FamilyThroughAnchorImplication : Prop := ∀ [CanP], Up → AutomorphicInputs → CoefficientRingProperties → WeightRingProperties → FamilyThroughAnchorTheorems
@@ -25,7 +24,6 @@ def HeckeBaseChangeImplication : Prop := ∀ [CanP], CoefficientRingProperties �
 def CyclicBaseChangeImplication : Prop := ∀ [CanP], InTw → StrongMultiplicityOneHypothesis → ArtinGalois.CuspidalCohomologyInputs.L1b → CyclicBaseChangeHypothesis ∧ BaseChangeIsobaricSum
 def N_InRat : Prop := ArtinGalois.RCt.A2i → ArtinGalois.RCt.ParDAll → ArtinGalois.CuspidalCohomologyInputs.L1b → StrongMultiplicityOneHypothesis → InRat
 def EisensteinLocusFirstImplication : Prop := ∀ [CanP], CoefficientRingProperties → WeightRingProperties → Null_ex → L7s ∧ L7a
-def EisensteinLocusSecondImplication : Prop := ∀ [CanP], L7b
 def EisensteinLocusThirdImplication : Prop := ∀ [CanP], CoefficientRingProperties → WeightRingProperties → StrongMultiplicityOneHypothesis → ExistsEisensteinPolynomial → Null_ex → L7c
 def EisensteinLocusFourthImplication : Prop := ∀ [CanP], InHecke2 → StrongMultiplicityOneHypothesis → Null_ex → L8a
 def EisensteinLocusFifthImplication : Prop := ∀ [CanP], CoefficientRingProperties → WeightRingProperties → ExistsEisensteinPolynomial → Null_ex → AxisWeightMapUnique → AxisGaloisImageOpen → L8b
@@ -34,14 +32,12 @@ def TraceRationalImplication : Prop := ∀ [CanP], Up → CoefficientRingPropert
 def FamilyTraceImplication : Prop := ∀ [CanP], Up → CoefficientRingProperties → WeightRingProperties → FamilyThroughAnchorTheorems → UltrapowerFamilyRingProperties → TraceRationalFunction → ScalarOperatorValueTheorem
 def N_F8_2a : Prop := ∀ [CanP], Up → AutomorphicInputs → CoefficientRingProperties → WeightRingProperties → FamilyThroughAnchorTheorems → UltrapowerFamilyRingProperties → ScalarOperatorValueTheorem → BlockPolynomialsStatement
 def N_F8_2b : Prop := ∀ [CanP], Up → AutomorphicInputs → CoefficientRingProperties → WeightRingProperties → FamilyThroughAnchorTheorems → CentralCharacterStatement
-def PolarizationImplication : Prop := ∀ [CanP], Up → AutomorphicInputs → FamilyThroughAnchorTheorems → BaseChangeTowerProperties → FamilyPolarisationStatement
 def LevelIndependenceImplication : Prop := ∀ [CanP], Up → WeightRingProperties → FamilyThroughAnchorTheorems → ApiRec → FamilyLevelIndependence
 def FamilyBaseChangeImplication : Prop := ∀ [CanP], Up → AutomorphicInputs → WeightRingProperties → FamilyThroughAnchorTheorems → ApiRec → BaseChangeTowerProperties → ToralBaseChangeIsForm → HeckeBaseChangeHom → FamilyLevelIndependence → FamilyBaseChangeTheorem
 def ChangeOfDatumImplication : Prop := ∀ [CanP], Up → AutomorphicInputs → CoefficientRingProperties → WeightRingProperties → FinOrderCharsZariskiDense → FamilyThroughAnchorTheorems → ArtinGalois.FA.F_degree → FamilyLevelIndependence → FamilyBaseChangeTheorem → FamilyChangeOfDatum
 def GermAtOriginImplication : Prop := ∀ [CanP], Up → AutomorphicInputs → CoefficientRingProperties → WeightRingProperties → FinOrderCharsZariskiDense → FamilyThroughAnchorTheorems → ApiRec → FamilyLevelIndependence → FamilyGermAtOrigin
 def AxisWeightMapImplication : Prop := ∀ [CanP], LocalCorrespondence.LLC → WeightRingProperties → AxisWeightMapUnique
 def AxisGaloisImageImplication : Prop := ∀ [CanP], CoefficientRingProperties → AxisWeightMapUnique → AxisGaloisImageOpen
-def FamilyDescentImplication : Prop := ∀ [CanP], AutomorphicInputs → BaseChangeTowerProperties → AxisWeightMapUnique → DescentsExistUnique
 def FamilyFormImplication : Prop := ∀ [CanP], AutomorphicInputs → BaseChangeTowerProperties → AxisWeightMapUnique → DescentsExistUnique → DescentsToralLevelZero
 def FamilyRationalityImplication : Prop := ∀ [CanP], AutomorphicInputs → DescentsExistUnique → DescentsToralLevelZero → DescentRationality
 def SecondAxisImplication : Prop := ∀ [CanP], Up → AutomorphicInputs → CoefficientRingProperties → WeightRingProperties → FinOrderCharsZariskiDense → FamilyThroughAnchorTheorems → ApiRec → AxisWeightMapUnique → L8a → DescentsExistUnique → DescentsToralLevelZero → CharFieldExtFamilyAxis
@@ -54,7 +50,6 @@ def AxisCharacterImplication : Prop := ∀ [CanP], WeightRingProperties → Axis
 def AnchorImplication : Prop := ∀ [CanP], AutomorphicInputs → WeightRingProperties → AxisWeightMapUnique → L8a → DescentsExistUnique → DescentsToralLevelZero → TwistedFormsAreAnchors
 def FamilyAxisImplication : Prop := ∀ [CanP], Up → AutomorphicInputs → CoefficientRingProperties → WeightRingProperties → FinOrderCharsZariskiDense → FamilyThroughAnchorTheorems → ApiRec → AxisWeightMapUnique → AxisCharacterTheorem → DescentsToralLevelZero → TwistedFormsAreAnchors → BlockPolynomialsStatement → CentralCharacterStatement → FamilyAxisTheorem
 def AxisGaloisImplication : Prop := ∀ [CanP], AutomorphicInputs → CoefficientRingProperties → WeightRingProperties → AxisWeightMapUnique → AxisGaloisImageOpen → InertPrimeNonzeroTrace
-def AxisOpenLocusImplication : Prop := ∀ [CanP], Up → AutomorphicInputs → WeightRingProperties → FamilyThroughAnchorTheorems → BaseChangeTowerProperties → InertPrimeNonzeroTrace → AxisOpenLocus
 def N_F13_0 : Prop := ∀ [CanP], AutomorphicInputs → WeightRingProperties → BaseChangeTowerProperties → AxisWeightMapUnique → DescentsExistUnique → DescentsToralLevelZero → TwistedFormsAreAnchors → DescendedOldformExists
 def InductionBaseImplication : Prop := ∀ [CanP], Up → AutomorphicInputs → WeightRingProperties → FamilyThroughAnchorTheorems → ApiRec → FamilyLevelIndependence → FamilyGermAtOrigin → FamilyAxisTheorem → DescentsExistUnique → TwistedFormsAreAnchors → FamilyInductionBase
 def InductionStepImplication : Prop := ∀ [CanP], Up → AutomorphicInputs → CoefficientRingProperties → WeightRingProperties → BaseChangeTowerProperties → HeckeBaseChangeHom → DescentsExistUnique → DescentsToralLevelZero → DescendedOldformExists → FamilyInductionStep
@@ -73,12 +68,8 @@ def TwistedEulerPolynomialsAnalytic [CanP] : Prop := AllF fun B D _ _ φ0 𝓕 =
   (∀ ar ε r, LocalCorrespondence.IsLocalLanglandsData ar ε r → ∀ V, ArtinGalois.Aut.HasFiniteLocalParameter r w φ0 V → ∀ u, LocalCorrespondence.LF.deg u = 0 → V.ρ u ^ m = 1) →
   ∃ H : 𝓕.TT[X], ∀ χ x Fs, 𝓕.Appr χ x Fs → ∃ P : ℕ → (Ql B.p)[X],
     (∀ᶠ n in NatHyperfilter₂, EulTw B w (Fs n) η (P n)) ∧ PolynomialTendsto P (H.map x)
-def TwistedEulerAnalyticImplication : Prop := ∀ [CanP], Up → AutomorphicInputs → CoefficientRingProperties → WeightRingProperties → FinOrderCharsZariskiDense → FamilyThroughAnchorTheorems → TwistedEulerPolynomialsAnalytic
 def N_F12_seed : Prop := ∀ [CanP], AutomorphicInputs → BaseChangeTowerProperties → AxisWeightMapUnique → TwistedFormsAreAnchors → L8a → SeedIsBaseChange
 def N_F12_0 : Prop := ∀ [CanP], Up → AutomorphicInputs → CoefficientRingProperties → WeightRingProperties → FamilyThroughAnchorTheorems → ApiRec → CyclicGeneratorAction
 def N_F12_1a : Prop := ∀ [CanP], Up → CoefficientRingProperties → WeightRingProperties → FinOrderCharsZariskiDense → FamilyThroughAnchorTheorems → ExistsEisensteinPolynomial → L8b → CyclicGeneratorAction → ComponentAnchorEtale
 def InvariantDescentImplication : Prop := ∀ [CanP], AutomorphicInputs → BaseChangeTowerProperties → InvariantCyclicDescent
-def FixedComponentDescentImplication : Prop := ∀ [CanP], Up → AutomorphicInputs → CoefficientRingProperties → WeightRingProperties → FinOrderCharsZariskiDense → FamilyThroughAnchorTheorems → BaseChangeTowerProperties → ArtinGalois.FA.F_degree → L7b → FamilyLevelIndependence → FamilyBaseChangeTheorem →
-  FamilyChangeOfDatum → FamilyAxisTheorem → CyclicGeneratorAction → ComponentAnchorEtale → InvariantCyclicDescent → TwistedEulerPolynomialsAnalytic → FixedComponentCyclicDescent
-def N_F12_3 : Prop := ∀ [CanP], Up → AutomorphicInputs → CoefficientRingProperties → WeightRingProperties → FamilyThroughAnchorTheorems → ArtinGalois.FA.CharpolyRootsAtPoint → ApiRec → FamilyLevelIndependence → FamilyBaseChangeTheorem → FamilyChangeOfDatum → FamilyComparisonProposition
 end ArtinGalois.Fam

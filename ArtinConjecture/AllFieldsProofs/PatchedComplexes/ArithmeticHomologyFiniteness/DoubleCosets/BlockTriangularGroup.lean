@@ -101,10 +101,6 @@ theorem blockDiagonalUnit_mem_blockTriangularSubgroup (d : ∀ c : α, GL {i // 
   show ((bdU b R d : GL m R) : Matrix m m R).BlockTriangular b
   rw [coe_blockDiagonalUnit]; exact blockTriangular_bdiag b _
 
-theorem toSquareBlock_blockDiagonalUnit (d : ∀ c : α, GL {i // b i = c} R) (c : α) :
-    ((bdU b R d : GL m R) : Matrix m m R).toSquareBlock b c = d c := by
-  rw [coe_blockDiagonalUnit, toSquareBlock_bdiag]
-
 def lev {q : GL m R} (h : q ∈ blockTriangularUnitsSubgroup b R) (c : α) : GL {i // b i = c} R :=
   ⟨(q : Matrix m m R).toSquareBlock b c, ((q⁻¹ : GL m R) : Matrix m m R).toSquareBlock b c,
     by rw [← toSquareBlock_mul_of_blockTriangular h (blockTriangular_inv_unit h)]; simp [toSquareBlock_one],
@@ -113,8 +109,6 @@ def lev {q : GL m R} (h : q ∈ blockTriangularUnitsSubgroup b R) (c : α) : GL 
 theorem lev_val {q : GL m R} (h : q ∈ blockTriangularUnitsSubgroup b R) (c : α) : ((lev b h c : GL _ R) : Matrix _ _ R) = (q : Matrix m m R).toSquareBlock b c := rfl
 
 def blockUnipotentMatrices (R : Type) [CommRing R] : Set (GL m R) := {q | q ∈ blockTriangularUnitsSubgroup b R ∧ ∀ c, (q : Matrix m m R).toSquareBlock b c = 1}
-
-theorem mem_blockTriangularSubgroup_of_blockUnipotent {q : GL m R} (h : q ∈ blockUnipotentMatrices b R) : q ∈ blockTriangularUnitsSubgroup b R := h.1
 
 theorem inv_levi_mul_mem_blockUnipotentMatrices {q : GL m R} (h : q ∈ blockTriangularUnitsSubgroup b R) : (bdU b R (lev b h))⁻¹ * q ∈ blockUnipotentMatrices b R := by
   refine ⟨mul_mem (inv_mem (blockDiagonalUnit_mem_blockTriangularSubgroup b _)) h, fun c => ?_⟩
@@ -125,10 +119,6 @@ theorem conj_mem_blockUnipotentMatrices {p u : GL m R} (hp : p ∈ blockTriangul
   refine ⟨mul_mem (mul_mem hp hu.1) (inv_mem hp), fun c => ?_⟩
   rw [Units.val_mul, Units.val_mul, toSquareBlock_mul_of_blockTriangular (BlockTriangular.mul hp hu.1) (blockTriangular_inv_unit hp), toSquareBlock_mul_of_blockTriangular hp hu.1, hu.2 c, mul_one,
     ← toSquareBlock_mul_of_blockTriangular hp (blockTriangular_inv_unit hp), ← Units.val_mul, mul_inv_cancel, Units.val_one, toSquareBlock_one]
-
-theorem mul_mem_blockUnipotentMatrices {u v : GL m R} (hu : u ∈ blockUnipotentMatrices b R) (hv : v ∈ blockUnipotentMatrices b R) : u * v ∈ blockUnipotentMatrices b R := by
-  refine ⟨mul_mem hu.1 hv.1, fun c => ?_⟩
-  rw [Units.val_mul, toSquareBlock_mul_of_blockTriangular hu.1 hv.1, hu.2 c, hv.2 c, mul_one]
 
 def blockUnipotentOf (x : m → m → R) : Matrix m m R := 1 + Matrix.of fun i j => if b i < b j then x i j else 0
 
@@ -169,11 +159,6 @@ theorem eq_uni {u : GL m R} (hu : u ∈ blockUnipotentMatrices b R) : u = uni b 
 
 section map
 variable {S : Type} [CommRing S] (f : R →+* S)
-
-theorem map_mem_blockTriangularUnitsSubgroup {q : GL m R} (h : q ∈ blockTriangularUnitsSubgroup b R) : Matrix.GeneralLinearGroup.map f q ∈ blockTriangularUnitsSubgroup b S := by
-  intro i j hij
-  change f ((q : Matrix m m R) i j) = 0
-  rw [h hij, map_zero]
 
 theorem map_uni (y : m → m → R) : Matrix.GeneralLinearGroup.map f (uni b y) = uni b (fun i j => f (y i j)) := by
   ext i j

@@ -114,8 +114,6 @@ instance cntQ : Countable (FiniteAdelicGeneralLinear₂ K N ⧸ X.U) := by
 
 def coneCylinder : Set X.Z := {z | z.1 ∈ X.cone}
 
-theorem measurableSet_coneCylinder : MeasurableSet (coneCylinder X) := measurable_fst (cone_meas X)
-
 def T (g : GL (Fin N) K) (z : X.Z) : X.Z := (X.act g z.1, iK K N g • z.2)
 
 theorem T_mul (g h : GL (Fin N) K) (z : X.Z) : T X (g * h) z = T X g (T X h z) :=

@@ -40,9 +40,6 @@ theorem hol_zero [PComplete p R] (H : IsHolder F h a Ω) {k} (n : k ∉ Vec.cpt 
 
 theorem hol_map (H : IsHolder F h a Ω) (j : R →+* R') : IsHolder F h a (j ∘ Ω) := fun d e k => by simpa [map_finsuppSum] using map_dvd j (H d e k)
 
-theorem hol_mono (H : IsHolder F h a Ω) {a'} (le : a ≤ a') : IsHolder F h a' Ω := fun d e k =>
-  H d e fun g hg => (k g hg).trans (Circ.qle (Nat.mul_le_mul_right e le))
-
 theorem hol_base {Ω : GL (Fin N) K × GL (Fin N) K → NormalClosureIntegers K} (H : algebraMap _ ℂ_[p] ∘ Ω ∈ base N F h) : IsHolder F h 1 Ω := fun d e k =>
   dvd_iff.2 (by simpa only [map_finsuppSum, map_mul, map_intCast, one_mul, Function.comp_apply] using k _ H)
 

@@ -20,7 +20,6 @@ theorem app_smul (Δ : (ι → G) → R) (w : ι → R) (c : ι → G →₀ R) 
   obtain ⟨f, e, -⟩ := exists_multilinear Δ
   rw [e]; exact f.map_smul_univ w c
 
-theorem val_eq (c : G →₀ R) (h : G → R) : val c h = ∑ g ∈ c.support, c g * h g := rfl
 theorem val_single (g : G) (r : R) (h : G → R) : val (.single g r) h = r * h g := Finsupp.linearCombination_single R r g
 theorem val_smul (r : R) (c : G →₀ R) (h : G → R) : val (r • c) h = r * val c h := (Finsupp.linearCombination R h).map_smul r c
 

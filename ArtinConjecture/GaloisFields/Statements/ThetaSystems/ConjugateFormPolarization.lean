@@ -9,7 +9,6 @@ def PolLoc : Prop := ∀ (k : DworkFamily.St.Fld) [NumberField k] [NumberField.I
   ArtinGalois.Aut.Polarised ⟨n, hn, φ', hφ'⟩ → UnitaryTraceFormula.IsConjugatePlace w w' → ArtinGalois.Aut.Loc w φ σ → ArtinGalois.Aut.Loc w φ' σ' → ArtinGalois.Aut.Loc w' φ τ → ArtinGalois.Aut.Loc w' φ' τ' →
   (∀ z : (LocalCorrespondence.lf w).Kˣ, Valued.v (z : (LocalCorrespondence.lf w).K) = 1 → χ z = 1) → σ.IsDetCharacterTwist χ σ' → ∃ χ' : (LocalCorrespondence.lf w').Kˣ →* ℂˣ,
     (∀ z : (LocalCorrespondence.lf w').Kˣ, Valued.v (z : (LocalCorrespondence.lf w').K) = 1 → χ' z = 1) ∧ (χ = 1 → χ' = 1) ∧ τ.IsDetCharacterTwist χ' τ'
-def AConjForm : Prop := ConjStd → ConjForm
 def APolLoc : Prop := ArtinGalois.AutomorphicAnalyticInputs.LocalComponentsExistUnique₂ → LocalCorrespondence.LLC → ArtinGalois.SliceCentralCharacter.GlEx → ConjStd → ConjForm → PolLoc
 def AFamCount : Prop := PolLoc → NFamCount2
 end ArtinGalois.BaseChangeLemmaOfInputs

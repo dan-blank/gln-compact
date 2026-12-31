@@ -68,7 +68,4 @@ def levelSubgroup₂ (Z : Fr k n (UnitaryBaseChange.MatrixAlgebraWithInvolution�
     · show Z.gl h₁ (prW w₁ (a.1⁻¹)) ∈ _
       rw [map_inv, map_inv]; exact inv_mem ha.2
 
-theorem mem_levelSubgroup₃ (Z : Fr k n (UnitaryBaseChange.MatrixAlgebraWithInvolution₂ n k)) (w₁ : Pl k) (h₁ : w₁ ∉ Z.SB) (u : FiniteAdelicUnitaryGroup₃ k (UnitaryBaseChange.MatrixAlgebraWithInvolution₂ n k)) :
-    u ∈ levelSubgroup₂ Z w₁ h₁ ↔ IsInUnitaryLevel Z w₁ h₁ u := Iff.rfl
-
 end ArtinAllFieldsProofs.ResidualEigenfunction.Ops

@@ -219,6 +219,4 @@ theorem Bd.ins : Bd.ConductorBoundInputs := by
   have h_e_l2c_NL2c := n_e_l2c_NL2c h_e_wdb_NWDb h_e_wdc_NWDc h_e_stepchars_NStepChars h_e_conj_GaloisInvarianceReduction h_e_loc_NLoc cMain cBase cOps h_e_fungam_NFunGam h_e_funsum_NFunSum h_e_e22_NE22
   exact ⟨cMain, cBase, cOps, h_e_loc_NLoc, h_e_fungam_NFunGam, h_e_funsum_NFunSum, h_e_e22_NE22, h_e_stepchars_NStepChars, h_e_conj_GaloisInvarianceReduction, h_e_wda_NWDa, h_e_wdb_NWDb, h_e_wdc_NWDc, h_e_ranks_NRanks, h_e_l2c_NL2c⟩
 
-theorem StepBd_holds : ArtinGalois.BoundedStepLemmas.StepBd := Bd.stepBd Bd.ins
-
 end ArtinSoluble.X.ConductorStepBounds

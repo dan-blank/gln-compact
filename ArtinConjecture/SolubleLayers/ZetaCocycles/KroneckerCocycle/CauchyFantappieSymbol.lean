@@ -80,13 +80,6 @@ theorem change (h : HasSymbol (fun s => S s) U c F a) (hF : F ∈ S []) {t : I �
   obtain ⟨v, rfl⟩ := exists_ofFn l
   simp only [cob_add, cob_mul, Pi.add_apply, Pi.mul_apply, this, h4 v z hz, cauchyFantappie_ofFn_eq_det]; ring
 
-theorem add (h : HasSymbol (fun s => S s) U c F a) (h' : HasSymbol (fun s => S s) U c' F' a) (hF' : F' ∈ S []) :
-    HasSymbol (fun s => S s) U (fun s => c s + c' s) (F + F') a := by
-  obtain ⟨t, e, h1, h2, h3, h4⟩ := h
-  obtain ⟨e', h5, h6⟩ := h'.change hS hU hF' h1 h2
-  exact ⟨t, fun s => e s + e' s, h1, h2, fun s l => add_mem (h3 s l) (h5 s l), fun v z hz => by
-    simp only [cob_add, Pi.add_apply, h4 v z hz, h6 _ List.length_ofFn z hz, cauchyFantappie_ofFn_eq_det]; ring⟩
-
 theorem transform (hF : F ∈ S []) (C : Matrix (Fin d) (Fin d) (T → R)) (hC : ∀ i j, C i j ∈ S [])
     (e : ∀ z ∈ U [], ∀ i, a' i z = (C *ᵥ a) i z) {t : I → Fin d → T → R} (t1 : ∀ i j, t i j ∈ S [i])
     (t2 : ∀ i, ∀ z ∈ U [i], ∑ j, t i j z * a' j z = 1) :

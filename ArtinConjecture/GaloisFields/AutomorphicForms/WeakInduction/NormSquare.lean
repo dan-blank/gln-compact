@@ -100,18 +100,5 @@ theorem sqrt_normSq_sub_le {a b : Dat F} (ha : HasFiniteNorm a) (hb : HasFiniteN
   rw [nq_sub_expand ha hb]
   nlinarith [Real.sq_sqrt (nq_nonneg₂ ha), Real.sq_sqrt (nq_nonneg₂ hb), Real.sqrt_nonneg (nq a), Real.sqrt_nonneg (nq b)]
 
-theorem abs_normSq_sub_normSq_le {a c : Dat F} (ha : HasFiniteNorm a) (hc : HasFiniteNorm c) :
-    |nq a - nq c| ≤ √(nq (a - c)) * (√(nq a) + √(nq c)) := by
-  have hac := fin_sub ha hc
-  have e : (nq a - nq c : ℂ) = ip (a - c) a + ip c (a - c) := by
-    rw [dataInner_sub_left ha hc ha, dataInner_sub_right hc ha hc, ip_self_eq_nq ha, ip_self_eq_nq hc]; ring
-  have e' : nq a - nq c = (ip (a - c) a + ip c (a - c)).re := by
-    rw [← e]; simp
-  rw [e']
-  refine (Complex.abs_re_le_norm _).trans ((norm_add_le _ _).trans ?_)
-  have h1 := cs' hac ha
-  have h2 := cs' hc hac
-  nlinarith [Real.sqrt_nonneg (nq (a - c)), Real.sqrt_nonneg (nq a), Real.sqrt_nonneg (nq c)]
-
 end hilb
 end ArtinGaloisProofs.e_core

@@ -80,12 +80,6 @@ lemma exists_conj (φ : Qb →+* ℂ) : ∃ c : G, ∀ x, φ (c x) = (starRingEn
   let ψ : Qb →ₐ[ℚ] ℂ := ((starRingEnd ℂ).comp φ).toRatAlgHom
   exact ⟨ψ.restrictNormal' Qb, fun x => ψ.restrictNormal_commutes Qb x⟩
 
-lemma exists_ext (k : Fld) (ψ : k →+* ℂ) : ∃ φ : Qb →+* ℂ, ∀ x : k, φ x = ψ x := by
-  let _ : Algebra k ℂ := ψ.toAlgebra
-  have : Algebra.IsAlgebraic k Qb := Algebra.IsAlgebraic.tower_top (K := ℚ) k
-  let φ : Qb →ₐ[k] ℂ := IsAlgClosed.lift
-  exact ⟨φ.toRingHom, fun x => φ.commutes x⟩
-
 lemma exists_normal (N : Fld) [FiniteDimensional ℚ N] :
     ∃ N' : Fld, FiniteDimensional ℚ N' ∧ N ≤ N' ∧ ∀ g : G, ∀ h ∈ Gal N', g * h * g⁻¹ ∈ Gal N' := by
   refine ⟨IntermediateField.normalClosure ℚ N Qb, inferInstance,

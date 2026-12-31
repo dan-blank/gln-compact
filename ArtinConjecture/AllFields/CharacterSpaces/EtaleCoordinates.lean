@@ -180,15 +180,6 @@ theorem exists_extend [IsLocalRing A] [PComplete p A] [Fintype ι] [Fintype κ] 
   obtain rfl : D ∘ u = c := Matrix.mulVec_injective_of_isUnit hz (funext fun i => (chain hD.1 _).symm.trans (hD.2 i))
   exact funext (chain hD.1)
 
-theorem tanDim_eq [Fintype ι] (h : IsCoord p u) {K : Type} [Field K] [CharP K p] (z : A →+* K) : tanDim z = Fintype.card ι := by
-  let := z.toAlgebra
-  let L : Derivation ℤ A K →ₗ[K] ι → K := ⟨⟨fun D i => D (u i), fun _ _ => rfl⟩, fun _ _ => rfl⟩
-  refine (LinearEquiv.ofBijective L ⟨fun D D' e => ?_, fun v => ?_⟩).finrank_eq.trans (by simp)
-  · exact DFunLike.coe_injective ((h.der z (L D')).unique ⟨IsDer.iff.2 ⟨D, rfl⟩, congrFun e⟩ ⟨IsDer.iff.2 ⟨D', rfl⟩, fun _ => rfl⟩)
-  · obtain ⟨D, hD, e⟩ := (h.der z v).exists
-    obtain ⟨D, rfl⟩ := IsDer.iff.1 hD
-    exact ⟨D, funext e⟩
-
 variable [Fact p.Prime] [IsLocalRing A]
 
 theorem regular [Finite ι] [IsNoetherianRing A] [FFinite p A] (h : IsCoord p u) (hp : (p : A) ∈ maximalIdeal A) : IsRegularLocalRing A := by

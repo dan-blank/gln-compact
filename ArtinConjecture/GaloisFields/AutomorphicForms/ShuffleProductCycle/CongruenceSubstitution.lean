@@ -47,8 +47,6 @@ def cjE (S : Matrix J J ℂ) (hS : IsUnit S.det) : (J → J → ℂ) ≃L[ℝ] (
       left_inv := fun H => congruence_congruence_of_mul_eq_one S⁻¹ S (Matrix.mul_nonsing_inv S hS) H
       right_inv := fun H => congruence_congruence_of_mul_eq_one S S⁻¹ (Matrix.nonsing_inv_mul S hS) H }
 
-theorem congruenceEquiv_apply (S : Matrix J J ℂ) (hS : IsUnit S.det) (H : J → J → ℂ) : cjE S hS H = cj S H := rfl
-
 theorem conjTranspose_transpose_mulVec_star (S : Matrix J J ℂ) (l : J → ℂ) : (Sᵀ)ᴴ *ᵥ star l = star (S *ᵥ l) := by
   ext i
   simp only [Matrix.mulVec, dotProduct, Matrix.conjTranspose_apply, Matrix.transpose_apply, Pi.star_apply,

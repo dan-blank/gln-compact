@@ -40,8 +40,6 @@ noncomputable def conjUnitAlgHom (P : (SquareMatrixEntries n Ω)ˣ) : SquareMatr
   map_add' x y := by simp [mul_add, add_mul]
   commutes' r := by rw [← Algebra.commutes, mul_assoc, Units.mul_inv, mul_one]
 
-theorem conjUnitAlgHom_apply (P : (SquareMatrixEntries n Ω)ˣ) (y : SquareMatrixEntries n Ω) : conjUnitAlgHom R P y = (P : SquareMatrixEntries n Ω) * y * ↑P⁻¹ := rfl
-
 variable (R) in
 def vanish (p : Fin (n + 1) → Fin (n + 1) → Prop) (p0 : ∀ i, ¬ p i i) (pc : ∀ i m k, p i k → p i m ∨ p m k) :
     Subalgebra R (SquareMatrixEntries n Ω) where

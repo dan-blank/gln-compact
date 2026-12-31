@@ -30,12 +30,7 @@ theorem lowerOffBlockMat_lowerOffBlockVec {Y : Mat n k} (hY : IsLowerOffBlock e 
   ext i l; simp only [matM, lowerOffBlockVec, of_apply]; split_ifs with h
   · rfl
   · exact (hY i l (by omega)).symm
-theorem upperOffBlockVec_add (A B : Mat n k) : upperOffBlockVec e (A + B) = upperOffBlockVec e A + upperOffBlockVec e B := rfl
 theorem upperOffBlockVec_sub (A B : Mat n k) : upperOffBlockVec e (A - B) = upperOffBlockVec e A - upperOffBlockVec e B := rfl
-theorem upperOffBlockVec_smul (c : k) (A : Mat n k) : upperOffBlockVec e (c • A) = c • upperOffBlockVec e A := rfl
-theorem lowerOffBlockVec_add (A B : Mat n k) : lowerOffBlockVec e (A + B) = lowerOffBlockVec e A + lowerOffBlockVec e B := rfl
-theorem lowerOffBlockVec_sub (A B : Mat n k) : lowerOffBlockVec e (A - B) = lowerOffBlockVec e A - lowerOffBlockVec e B := rfl
-theorem lowerOffBlockVec_smul (c : k) (A : Mat n k) : lowerOffBlockVec e (c • A) = c • lowerOffBlockVec e A := rfl
 theorem eq_of_upperOffBlockVec_eq {A B : Mat n k} (hA : IsUpperOffBlock e A) (hB : IsUpperOffBlock e B) (h : upperOffBlockVec e A = upperOffBlockVec e B) : A = B := by
   rw [← upperOffBlockMat_upperOffBlockVec hA, ← upperOffBlockMat_upperOffBlockVec hB, h]
 theorem eq_of_lowerOffBlockVec_eq {A B : Mat n k} (hA : IsLowerOffBlock e A) (hB : IsLowerOffBlock e B) (h : lowerOffBlockVec e A = lowerOffBlockVec e B) : A = B := by

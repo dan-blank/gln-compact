@@ -12,13 +12,6 @@ def HasFiniteFreeResolution₂ (A : Type) [CommRing A] (M : Type) [AddCommGroup 
 
 variable {A : Type} [CommRing A]
 
-theorem HasFiniteFreeResolution₂.zero_iff {M : Type} [AddCommGroup M] [Module A M] :
-    HasFiniteFreeResolution₂ A M 0 ↔ Module.Finite A M ∧ Module.Free A M := Iff.rfl
-
-theorem HasFiniteFreeResolution₂.succ_iff {M : Type} [AddCommGroup M] [Module A M] {n : ℕ} :
-    HasFiniteFreeResolution₂ A M (n + 1) ↔ Module.Finite A M ∧
-      ∃ (r : ℕ) (f : (Fin r → A) →ₗ[A] M), Function.Surjective f ∧ HasFiniteFreeResolution₂ A (LinearMap.ker f) n := Iff.rfl
-
 theorem HasFiniteFreeResolution₂.of_free {M : Type} [AddCommGroup M] [Module A M] [Module.Finite A M] [Module.Free A M] : HasFiniteFreeResolution₂ A M 0 :=
   ⟨inferInstance, inferInstance⟩
 
@@ -55,11 +48,5 @@ theorem FiniteFreeResolutionAux.succ : ∀ {n : ℕ} {M : Type} [AddCommGroup M]
 
 theorem HasFiniteFreeResolution₂.succ {n : ℕ} {M : Type} [AddCommGroup M] [Module A M] (h : HasFiniteFreeResolution₂ A M n) : HasFiniteFreeResolution₂ A M (n + 1) :=
   FiniteFreeResolutionAux.succ h
-
-theorem HasFiniteFreeResolution₂.mono {m n : ℕ} (hmn : m ≤ n) {M : Type} [AddCommGroup M] [Module A M] (h : HasFiniteFreeResolution₂ A M m) :
-    HasFiniteFreeResolution₂ A M n := by
-  induction hmn with
-  | refl => exact h
-  | step _ ih => exact ih.succ
 
 end ArtinAllFieldsProofs.HomStack

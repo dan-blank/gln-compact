@@ -52,10 +52,6 @@ theorem inj [IsDomain D] {w : SquareZeroExtensionRing c hl} (hw : φU (ρ c hl w
   rw [hw', κ_eq_zero, map_mul, map_mul, hx] at h0
   exact κ_eq_zero.2 ((mul_eq_zero.1 h0).resolve_left hw)
 
-theorem cancel [IsDomain D] {w : SquareZeroExtensionRing c hl} (hw : φU (ρ c hl w) ≠ 0) {e e' : SquareZeroExtensionRing c hl} (h1 : ρ c hl e = ρ c hl e')
-    (h2 : w * e = w * e') : e = e' :=
-  sub_eq_zero.1 (inj sφ sπ hw _ (by rw [map_sub, h1, sub_self]) (by rw [mul_sub, h2, sub_self]))
-
 theorem div {w a : SquareZeroExtensionRing c hl} {y : U} (hy : ρ c hl w * y = ρ c hl a) (hd : φU (ρ c hl w) ∣ φU (π d)) :
     ∃ Y, ρ c' hl Y = y ∧ σ c hl d h w * Y = σ c hl d h a := by
   obtain ⟨x, rfl⟩ := sπ y

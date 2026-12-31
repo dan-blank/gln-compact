@@ -67,11 +67,6 @@ abbrev red (I : ℕ → Ideal A) (j : ℕ) {a b : ℕ → ℕ} (F : MatrixFamily
 
 abbrev tr (hc : Cplt I) (j : ℕ) : A ⧸ I (j + 1) →+* A ⧸ I j := Ideal.Quotient.factor (hc.mono j)
 
-theorem mp_mp {R S T : Type} [CommRing R] [CommRing S] [CommRing T] (φ : R →+* S) (ψ : S →+* T) {a b : ℕ → ℕ} (F : MatrixFamily R a b) :
-    mp ψ (mp φ F) = mp (ψ.comp φ) F := rfl
-
-theorem tr_red (hc : Cplt I) (j : ℕ) {a b : ℕ → ℕ} (F : MatrixFamily A a b) : mp (tr hc j) (red I (j + 1) F) = red I j F := rfl
-
 theorem red_surj (j : ℕ) {a b : ℕ → ℕ} (G : MatrixFamily (A ⧸ I j) a b) : ∃ F : MatrixFamily A a b, red I j F = G :=
   ⟨fun i r s => (Ideal.Quotient.mk_surjective (G i r s)).choose,
     funext fun i => Matrix.ext fun r s => (Ideal.Quotient.mk_surjective (G i r s)).choose_spec⟩

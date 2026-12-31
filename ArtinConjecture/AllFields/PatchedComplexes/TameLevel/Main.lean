@@ -210,9 +210,4 @@ theorem isRaise_unit (lev : IsLev p S) (ch : IsChar p (insert v S) δ) (hA : X.I
   isRaise ⟨⟨lev, ch.nil, smooth_part ch (S.subset_insert v)⟩, S.subset_insert v, hA, ker⟩ ⟨ch, le_rfl, fun I m J h => hA I m J fun w k => h w (.inr k), ker⟩ hv
     fun i => by rw [map_mul, Units.val_mul, ← mul_sub_one]; exact Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨u, i, hu, rfl⟩)
 
-omit hv in
-variable (p N) in
-theorem stageLevel : Pat.StageLevel p N (2 * expo N + 3) := fun _ _ _ _ _ _ _ _ _ hv _ _ _ lev ch hA ker => by
-  simpa only [map_one, mul_one, diamondIdeal] using isRaise_unit hv lev ch hA ker (u := 1) fun _ _ => map_one _
-
 end ArtinAllFields.Tm

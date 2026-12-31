@@ -33,13 +33,6 @@ theorem whittakerModel_eq_of_iso₂ {x : LocalCorrespondence.LF} {n : ℕ} {σ �
     σ.Wh ψ = τ.Wh ψ :=
   Set.Subset.antisymm (whittakerModel_subset_of_iso h ψ) (whittakerModel_subset_of_iso (iso_symm h) ψ)
 
-theorem iso_cc {x : LocalCorrespondence.LF} {n : ℕ} {σ τ : LocalCorrespondence.Irr x n} (h : σ.Iso τ) {ω : x.Kˣ →* ℂˣ}
-    (hc : σ.IsCentralCharacter ω) : τ.IsCentralCharacter ω := by
-  obtain ⟨e, he⟩ := iso_eq (iso_symm h)
-  intro z b
-  apply (LinearEquiv.injective e)
-  rw [← he, hc z (e b), LinearEquiv.map_smul]
-
 theorem iso_sc {x : LocalCorrespondence.LF} {n : ℕ} {σ τ : LocalCorrespondence.Irr x n} (h : σ.Iso τ) (hs : σ.SC) : τ.SC := by
   obtain ⟨e, he⟩ := iso_eq h
   intro i hi hin

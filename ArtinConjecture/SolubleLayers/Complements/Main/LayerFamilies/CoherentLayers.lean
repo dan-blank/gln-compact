@@ -1,4 +1,5 @@
-import ArtinConjecture.SolubleLayers.Main.LayerFamilies.Layers
+import ArtinConjecture.SolubleLayers.Main.LayerFamilies.Defs
+import ArtinConjecture.SolubleLayers.Main.LayerFamilies.LayerLemmas
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Assembly.FixedPrimes
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000

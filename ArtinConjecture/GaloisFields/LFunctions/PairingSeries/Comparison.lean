@@ -39,8 +39,6 @@ lemma conv_tw {b : ArtinGalois.Pair.Dat F} (h : ArtinGalois.Pair.Conv b) (t : â„
   funext p
   simp [ArtinGalois.Pair.term, norm_tw]
 
-lemma ae_refl (a : ArtinGalois.Pair.Dat F) : ArtinGalois.Pair.EqAtAlmostAllPlaces a a := Eventually.of_forall fun _ _ _ => rfl
-
 lemma ae_symm {a b : ArtinGalois.Pair.Dat F} (h : ArtinGalois.Pair.EqAtAlmostAllPlaces a b) : ArtinGalois.Pair.EqAtAlmostAllPlaces b a :=
   h.mono fun _ hv m hm => (hv m hm).symm
 

@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.LFunctions.TwistedNonvanishing.MainProposition
+import ArtinConjecture.GaloisFields.LFunctions.TwistedNonvanishing.Statements
 import ArtinConjecture.GaloisFields.PadicGroups.LocalIdentity.Hypotheses
 set_option autoImplicit false
 noncomputable section

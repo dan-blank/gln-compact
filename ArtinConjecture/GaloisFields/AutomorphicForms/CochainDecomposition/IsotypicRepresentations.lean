@@ -31,10 +31,6 @@ theorem intertwiner_asAlgebraHom (f : σ →ₗ[ℂ] V) (hf : ∀ g x, f (π g x
   | add a b ha hb => simp [ha, hb]
   | single g c => simp [Representation.asAlgebraHom_single, hf]
 
-theorem comm_alg (c : Module.End ℂ V) (hc : ∀ g, Commute c (ρ g)) (a : MonoidAlgebra ℂ G) (x : V) :
-    c (ρ.asAlgebraHom a x) = ρ.asAlgebraHom a (c x) :=
-  intertwiner_asAlgebraHom (π := ρ) c (fun g x => LinearMap.congr_fun (hc g) x) a x
-
 theorem dens_ext (h : Good π) {W : Submodule ℂ σ} (f : W →ₗ[ℂ] σ) (s : Finset W) :
     ∃ a : MonoidAlgebra ℂ G, ∀ x ∈ s, π.asAlgebraHom a (x : σ) = f x := by
   obtain ⟨A, hA⟩ := f.exists_extend

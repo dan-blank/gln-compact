@@ -72,8 +72,6 @@ theorem cE_mul_eq_add (g h : F.G) : cE z.pt j (g * h) = cE z.pt j g + cE z.pt j 
   field_simp; ring
 
 omit h0 in
-theorem cR_map_one : cR z.pt j 1 = 1 := by simp [cR, GPt.χ, (Point.isPt z).one]
-omit h0 in
 theorem offDiagonalCocycle_one : cB z.pt j 1 = 0 := by simp [cB, (Point.isPt z).one, j.castSucc_lt_succ.ne]
 
 theorem cR_map_inv (g : F.G) : cR z.pt j g⁻¹ = (cR z.pt j g)⁻¹ := by simp [cR, χ_inv h0]; ring

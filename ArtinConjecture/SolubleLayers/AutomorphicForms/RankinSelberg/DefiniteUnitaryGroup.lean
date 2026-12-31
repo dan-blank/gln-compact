@@ -110,7 +110,4 @@ theorem compactUnitaryTraceFormula_holds : CompactUnitaryTraceFormula := by
   exact H.trace hD (separates N hc) C s j (fun v z => Subtype.ext (by rw [← (hj v).2, z, map_zero]; rfl)) (fun v => (hj v).1) T
     (fun φ m => ⟨⟨_, ran _ ⟨φ, m, rfl⟩⟩, fun g => integral_congr_ae (.of_forall fun u => congrArg (f u * ·) (ex_val φ (g * u)))⟩) fun v g => congrFun (hT v) g
 
-theorem compactUnitaryTraceFormulaClaim_holds : ArtinGalois.BaseChangeLemmaOfInputs.CompactUnitaryTraceFormulaClaim := compactUnitaryTraceFormula_holds
-
-
 end ArtinSoluble.X.A12

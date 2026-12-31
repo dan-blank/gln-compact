@@ -21,8 +21,4 @@ def X3foldSt' : Prop := ∀ (G : Glob F k) (m r' : ℕ), Odd (m + 1) → 2 * (r'
           Q.inertProportionalityFactor c j lam ωP s * ∑ g ∈ A, w g * Q.absDetPow g s *
             Q.dualFlickerIntegral (fun h => W' (h * g)) (Q.InertPartialOrbitalIntegral (m + 1) (r' + 1) Φ g.val) (1 - 2 * s)
 
-def X3fold2 : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k],
-  InertWhittakerPointwiseFormula (F := F) (k := k) → X3foldSt' (F := F) (k := k)
-def InertIdentityOfFoldingCompactSupport : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k],
-  X3foldSt' (F := F) (k := k) → X3contSt (F := F) (k := k) → InertFoldingGammaIdentity (F := F) (k := k)
 end ArtinGalois.EllipticWhittakerLocal

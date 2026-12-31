@@ -281,12 +281,6 @@ theorem coeff_of_mem_Q {j : ℕ} {b : B} (h : b ∈ PrimeVariablePowerIdeal B e 
     exact Finset.dvd_sum fun q hq => Dvd.dvd.mul_left (hx _ (by
       have := Finset.HasAntidiagonal.mem_antidiagonal.1 hq; omega)) _
 
-theorem Q_le_max {j : ℕ} (hj : 1 ≤ j) : PrimeVariablePowerIdeal B e j ≤ maximalIdeal B := by
-  unfold PrimeVariablePowerIdeal
-  refine sup_le ?_ ?_ <;> rw [Ideal.span_le, Set.singleton_subset_iff]
-  · exact Ideal.pow_mem_of_mem _ (p_mem B) _ (by omega)
-  · exact Ideal.pow_mem_of_mem _ (X_mem B e) _ (by omega)
-
 theorem span_X_pow_le_primeVariablePowerIdeal (j : ℕ) : Ideal.span {e PowerSeries.X ^ j} ≤ PrimeVariablePowerIdeal B e j := le_sup_right
 
 theorem inf_le_I {ν j : ℕ} (hj : 7 * ν + 8 ≤ j) :

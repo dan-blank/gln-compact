@@ -58,28 +58,6 @@ theorem eig_basis {V : WD x n} (hV : V.Unr) {Φ : x.W} (hΦ : deg Φ = -1) :
     (deg w : ℂ) * Complex.log (z i)⁻¹ by field_simp, Complex.exp_int_mul, Complex.exp_log (inv_ne_zero (hz i))]
   simp [ArtinGaloisProofs.UnramifiedTensorGaloisPlaces.unramifiedQuasiCharacter]
 
-theorem split {V : WD x n} (hV : V.Unr) {Φ : x.W} (hΦ : deg Φ = -1) :
-    ∃ c : Fin n → ℂ, ∀ (m l : ℕ) (X : WD x m) (U : WD x l), V.IsTensorProductWD X U →
-      WD.IsSum (fun i => twistWeilDeligne₂ X (c i)) 0 U := by
-  obtain ⟨b, c, hb⟩ := eig_basis hV hΦ
-  refine ⟨c, fun m l X U h => ?_⟩
-  obtain ⟨hl, t, hsp, ht⟩ := h
-  refine ⟨by simp [hl], fun i => LinearMap.toMatrix' (t (b i)), eq_top_iff.2 ?_, fun i => ⟨?_, fun w => ?_⟩⟩
-  · rw [← hsp, Submodule.span_le]
-    rintro y ⟨u, v, rfl⟩
-    rw [← b.sum_repr u, map_sum, LinearMap.sum_apply]
-    refine Submodule.sum_mem _ fun i _ => ?_
-    rw [map_smul, LinearMap.smul_apply]
-    exact Submodule.smul_mem _ _ (Submodule.mem_iSup_of_mem i ⟨v, by simp [LinearMap.toMatrix'_mulVec]⟩)
-  · refine Matrix.ext_of_mulVec_single fun j => ?_
-    rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, LinearMap.toMatrix'_mulVec, LinearMap.toMatrix'_mulVec,
-      (ht _ _).1, hV.1, Matrix.zero_mulVec, map_zero, LinearMap.zero_apply, zero_add]
-    rfl
-  · refine Matrix.ext_of_mulVec_single fun j => ?_
-    rw [← Matrix.mulVec_mulVec, LinearMap.toMatrix'_mulVec, ((ht _ _).2 w), hb w i, map_smul, LinearMap.smul_apply]
-    rw [Pi.zero_apply, norm_character_zero, one_smul, rho_norm_twist_apply, ← Matrix.mulVec_mulVec, LinearMap.toMatrix'_mulVec,
-      Matrix.smul_mulVec, map_smul]
-
 theorem detOn_sum {d : Fin k → ℕ} {U : ∀ i, WD x (d i)} {V : WD x n}
     (ψ : (∀ i, Fin (d i) → ℂ) ≃ₗ[ℂ] (Fin n → ℂ)) (A : Mat n) (B : ∀ i, Mat (d i))
     (S : Submodule ℂ (Fin n → ℂ)) (T : ∀ i, Submodule ℂ (Fin (d i) → ℂ))
@@ -151,37 +129,5 @@ theorem twist_local_factors_shift (ε : EpsilonFactorFunction) (D : Ms x) {Φ : 
   refine ⟨?_, ?_⟩
   · simp only [WD.WeilDeligneLFactorInv, hn, hq]
   · simp only [WD.eps, hi, hn, neg_smul, hq, LocalFieldBasicFacts.tr_tw, mul_assoc, nrm_add', add_comm s c]
-
-theorem tensor_unramified_local_factors_eq {a : ArtinMapFamily} {ε : EpsilonFactorFunction} (hE : IsEps a ε) (D : Ms x) {Φ : x.W} (hΦ : deg Φ = -1) {V : WD x n}
-    (hV : V.Unr) {X : WD x m} {Y : WD x m'} {U : WD x l} {U' : WD x l'} (hU : V.IsTensorProductWD X U) (hU' : V.IsTensorProductWD Y U') :
-    ((∀ s, X.WeilDeligneLFactorInv Φ s = Y.WeilDeligneLFactorInv Φ s) → ∀ s, U.WeilDeligneLFactorInv Φ s = U'.WeilDeligneLFactorInv Φ s) ∧
-    ((∀ s, X.eps ε Φ D.ψ s = Y.eps ε Φ D.ψ s) → ∀ s, U.eps ε Φ D.ψ s = U'.eps ε Φ D.ψ s) := by
-  obtain ⟨c, hc⟩ := split hV hΦ
-  have h := hc _ _ _ _ hU
-  have h' := hc _ _ _ _ hU'
-  refine ⟨fun e s => ?_, fun e s => ?_⟩
-  · rw [ArtinGaloisProofs.e_loc3.inverse_lFactor_directSum _ _ h, ArtinGaloisProofs.e_loc3.inverse_lFactor_directSum _ _ h']
-    simp only [(twist_local_factors_shift ε D hΦ _ _ _).1, e]
-  · rw [eps_isSum hE D h ?_ s, eps_isSum hE D h' ?_ s]
-    · simp only [(twist_local_factors_shift ε D hΦ _ _ _).2, e]
-    · exact (ArtinGaloisProofs.e_ranks.tr_sum h').2.trans (Finset.sum_congr rfl fun i _ => funext fun w => by simp [norm_character_zero])
-    · exact (ArtinGaloisProofs.e_ranks.tr_sum h).2.trans (Finset.sum_congr rfl fun i _ => funext fun w => by simp [norm_character_zero])
-
-theorem unr_tr_eq {V : WD x n} {U : WD x m} (hV : V.Unr) (hU : U.Unr) {Φ : x.W} (hΦ : deg Φ = -1)
-    (h : (V.ρ Φ).charpoly.roots = (U.ρ Φ).charpoly.roots) : V.tr = U.tr := by
-  obtain ⟨κ, _, c, -, hc⟩ := ArtinGaloisProofs.ConductorExponentInduction.unr_tr hV.2 hΦ
-  obtain ⟨κ', _, c', -, hc'⟩ := ArtinGaloisProofs.ConductorExponentInduction.unr_tr hU.2 hΦ
-  have key : (Finset.univ.val.map fun i => nrm (c i) Φ) = Finset.univ.val.map fun i => nrm (c' i) Φ := by
-    refine ArtinGaloisProofs.WeakTransferDataEquality.eq_of_ps ?_ ?_ fun j _ => ?_
-    · simp [LocalFieldBasicFacts.nrm_ne]
-    · simp [LocalFieldBasicFacts.nrm_ne]
-    · have hw : deg (Φ ^ j) = -(j : ℤ) := by rw [ArtinGaloisProofs.SmallnessUnderOperations.deg_pow, hΦ]; ring
-      have e := ArtinGaloisProofs.e_comp.unr_tr hV hΦ hw
-      rw [h, ← ArtinGaloisProofs.e_comp.unr_tr hU hΦ hw, hc, hc'] at e
-      simpa [ArtinGalois.Pair.ps, Finset.sum_apply, nrm_frob hΦ _ (Φ ^ j), hw, Function.comp_def] using e
-  funext w
-  rw [hc, hc']
-  have := congrArg (fun M : Multiset ℂ => (M.map fun z => z ^ (-deg w)).sum) key
-  simpa [Finset.sum_apply, Multiset.map_map, Function.comp_def, nrm_frob hΦ _ w] using this
 
 end ArtinGaloisProofs.e_s4

@@ -103,21 +103,6 @@ theorem Univ.der_zero (hp : IsNilpotent (p : R)) (f : Y n b S →+* R) {d} (hd :
   have := H _ _ _ a
   rwa [map_sub, Derivation.eqOn_adjoin (D1 := toDer hd) (D2 := 0) hd.2.2 hz, Derivation.zero_apply, sub_zero, oIdeal_universalPoint,
     ← ringJacobson_eq_maximalIdeal] at this
-theorem Y.lift_ext (hp : IsNilpotent (p : R)) {N : Ideal R} (hN : IsNilpotent N) {f g : Y n b S →+* R} (e : ∀ y, f y - g y ∈ N)
-    (h : (upt n b S).map f = (upt n b S).map g) : f = g := by
-  let I : Ideal R := .span (Set.range fun y => f y - g y)
-  have m (y) : f y - g y ∈ I := Ideal.subset_span ⟨y, rfl⟩
-  obtain ⟨k, hk⟩ := hN
-  refine RingHom.ext fun y => sub_eq_zero.1 ((Univ.eq_bot_of_le_sq (I := I) ((Ideal.pow_right_mono (Ideal.span_le.2 (Set.range_subset_iff.2 e)) k).trans hk.le)
-    (Ideal.span_le.2 (Set.range_subset_iff.2 fun y => Ideal.Quotient.eq_zero_iff_mem.1 ?_))).le (m y))
-  refine Univ.der_zero (hp.map (Ideal.Quotient.mk (I * I))) ((Ideal.Quotient.mk _).comp f) (d := fun y => Ideal.Quotient.mk _ (f y - g y))
-    ⟨fun x y => by simp only [map_add, map_sub]; ring, fun x y => ?_, Set.forall_mem_range.2 fun c => ?_⟩ y
-  · have := Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mul_mem_mul (m x) (m y))
-    simp only [map_mul, map_sub, RingHom.comp_apply] at this ⊢
-    linear_combination -this
-  · have := congrArg (·.coord c) h
-    simp only [GPt.coord_map] at this
-    simp [this]
 theorem Y.der_ext (hp : IsNilpotent (p : R)) (f : Y n b S →+* R) : Der f (Set.range (upt n b S).coord) = ⊥ :=
   eq_bot_iff.2 fun _ h => funext (Univ.der_zero hp f h)
 theorem isCont_der [IsCNL A] [ResFin p A] [Algebra A R] (hp : IsNilpotent (p : R)) {s d} (hd : d ∈ Der (algebraMap A R) s)

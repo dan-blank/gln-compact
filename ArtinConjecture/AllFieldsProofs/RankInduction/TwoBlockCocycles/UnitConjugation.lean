@@ -16,12 +16,6 @@ theorem superdiag_eq_zero_of_isUpperOffBlock {Y : Mat n R} (hY : IsUpperOffBlock
 theorem subdiag_eq_zero_of_isLowerOffBlock {Y : Mat n R} (hY : IsLowerOffBlock C.edge Y) (j : Fin n) (hj : j ≠ j0 C) : Y j.succ j.castSucc = 0 :=
   hY _ _ fun h => hj (Fin.ext (by simp only [Fin.val_succ, Fin.val_castSucc] at h; simp only [j0]; omega))
 
-theorem single_j0 (f : Fin n → R) (hf : ∀ j, j ≠ j0 C → f j = 0) : f = Pi.single (j0 C) (f (j0 C)) := by
-  funext j
-  by_cases hj : j = j0 C
-  · subst hj; simp
-  · rw [hf j hj, Pi.single_apply, if_neg hj]
-
 theorem adP (x' x : MatrixVectorAlgebra n R) {Y : Mat n R} (hY : IsUpperOffBlock C.edge Y) :
     ((x' * (ofX Y).1 * x, (ofX Y).2) : MatrixVectorAlgebra n R × R) =
       ofX (Up x' * Y * Up x) + (x'.y (E1 C) (E0 C) * Y (E0 C) (E1 C) * x.y (E1 C) (E1 C)) • edgeElement C R := by

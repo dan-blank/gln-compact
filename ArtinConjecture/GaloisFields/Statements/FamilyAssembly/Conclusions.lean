@@ -1,6 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.FamilyAssembly.FirstCompositionValuations
 import ArtinConjecture.GaloisFields.Statements.FamilyAssembly.SecondComposition
-import ArtinConjecture.GaloisFields.Statements.FamilyAssembly.BaseComposition
+import ArtinConjecture.GaloisFields.Families.DatumPrimes.Statement
 import ArtinConjecture.GaloisFields.GaloisRepresentations.InducedCharacter.Statement
 import ArtinConjecture.GaloisFields.ClassFieldTheory.ArtinReciprocityRankOne.HeckeCharacterStatements
 set_option autoImplicit false
@@ -10,5 +10,4 @@ open ArtinGalois.Fam
 
 def FirstConclusionOfLocalGlobal : Prop := DescentLocalParameters.InducedLocalGlobalCompatAboveP → F8_cen.N_Units → F8B_hk2.CenParC → Out1
 def FamilySecondConclusion : Prop := FamilySecondComposition.SecondConclusionWithTraces
-def F0F : Prop := FamilyBaseComposition.F0Q
 end ArtinGalois.Fam.FamilyAssemblyConclusions

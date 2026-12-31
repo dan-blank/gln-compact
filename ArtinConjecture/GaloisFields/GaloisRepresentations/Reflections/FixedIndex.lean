@@ -1,4 +1,3 @@
-import ArtinConjecture.GaloisFields.Statements.ResidualImage.ComplexConjugation
 import ArtinConjecture.GaloisFields.GaloisRepresentations.InducedIrreducibility.AbsolutelyIrreducible
 import ArtinConjecture.GaloisFields.GaloisRepresentations.DistinctConjugates.ConjugateValues
 import ArtinConjecture.GaloisFields.GaloisRepresentations.Reflections.AdditiveCharacterPowers
@@ -39,9 +38,6 @@ theorem omega_inv₃ (g : AbsGaloisRat) : d2.ω g⁻¹ = d2.ω g := by
   have w1 : d2.ω (1 : AbsGaloisRat) = 1 := (quad_one_iff _ _).mpr rfl
   rw [inv_mul_cancel, w1] at h
   rcases omega_eq_one_or_neg_one₃ (d2 := d2) g with e | e <;> rcases omega_eq_one_or_neg_one₃ (d2 := d2) g⁻¹ with f | f <;> rw [e, f] at h ⊢ <;> simp at h ⊢
-
-theorem omega_mul_self₃ (g : AbsGaloisRat) : d2.ω g * d2.ω g = 1 := by
-  rcases omega_eq_one_or_neg_one₃ (d2 := d2) g with e | e <;> rw [e] <;> norm_num
 
 theorem two_ne (h7 : 7 ≤ p) : (2 : ZMod p) ≠ 0 := by
   intro h

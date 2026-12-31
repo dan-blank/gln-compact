@@ -142,9 +142,6 @@ theorem charpoly_zero {P : GPt F n A} (h0 : P.t = 0) (g : F.G) : (P.mat g).charp
 theorem isUni_map {up : Bool} {y : Mat n A} (h : IsUni up y) (f : A →+* B) : IsUni up (y.map f) :=
   ⟨fun i k hik => by simp [h.1 i k hik], fun i => by simp [h.2 i]⟩
 
-theorem t_mem [IsCNL A] {P : GPt F n A} (h : IsLocPt b S P) (j : Fin n) : P.t j ∈ maximalIdeal A := by
-  simpa [Frame.o, GPt.coord] using h.mem (.t j)
-
 theorem η_mem [IsCNL A] {P : GPt F n A} (h : IsLocPt b S P) (v : F.Prime) (i) : P.η v i ∈ maximalIdeal A := by
   simpa [Frame.o, GPt.coord] using h.mem (.η v i)
 
@@ -164,9 +161,6 @@ theorem δ_mul [IsCNL A] {P : GPt F n A} (h : IsLocPt b S P) {v : F.Prime} (hv :
   have := (triangularAlgebraMul_mem_triangular P.t (h.tri v hv g hg) (h.tri v hv g' hg')).2 i
   rw [GPt.δ, GPt.loc, h.mul, (h.uni v).uconj_gmul_distrib, groupMul_y_eq_algebraMul]
   exact this
-
-theorem δ_one [IsCNL A] {P : GPt F n A} (h : IsLocPt b S P) (v : F.Prime) (i) : P.δ v i 1 = 1 := by
-  simp [GPt.δ, GPt.loc, h.one, (h.uni v).uconj_one]
 
 theorem δ_eq_one {P : GPt F n B} {v : F.Prime} (hu : IsUni (!up v) (P.k v)) {g : F.G} (hg : (P.x g).y = 1) (i) :
     P.δ v i g = 1 := by

@@ -57,8 +57,6 @@ theorem smul_deg (h : φ ∈ deRhamComplex.deg k) (c : ℂ_[p]) : c • φ ∈ d
 theorem exact_of_germ (h : φ ∈ deRhamComplex.deg k) (h' : ψ ∈ deRhamComplex.deg k) (e : ∀ x ∈ Z, germ x φ = germ x ψ) : deRhamComplex.Exact Z k (φ - ψ) :=
   ⟨sub_mem h h', 0, Cx.Closed.zero.toChain, fun x hx => by rw [map_zero, sub_zero]; exact germ_eq.1 (e x hx)⟩
 theorem exact_trans (h : deRhamComplex.Exact Z k (φ - ψ)) (h' : deRhamComplex.Exact Z k (ψ - κ)) : deRhamComplex.Exact Z k (φ - κ) := by simpa using h.add h'
-theorem exact_symm (h : deRhamComplex.Exact Z k (φ - ψ)) : deRhamComplex.Exact Z k (ψ - φ) := by simpa using h.neg
-
 theorem chain_mul (d : φ ∈ deRhamComplex.deg k) (r : ∀ x ∈ C, φ ∈ deRhamComplex.reg x) (n : deRhamComplex.NullOn (Z \ C) φ) (hC : C ⊆ Z) (h : deRhamComplex.Closed C l κ) :
     deRhamComplex.Chain Z (k + l) (φ * κ) ∧ ∀ x ∈ Z, germ x (AlexanderSpanierDeRhamCochain.D (φ * κ)) = germ x (AlexanderSpanierDeRhamCochain.D φ * κ) := by
   obtain ⟨K, hK, c, h0⟩ := h.supp

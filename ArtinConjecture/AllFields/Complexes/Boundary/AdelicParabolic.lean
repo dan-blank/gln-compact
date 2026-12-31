@@ -283,13 +283,6 @@ theorem blockMat_mem : blockMat X b y z ∈ tri n X b :=
   mem_tri.2 fun v i => by by_cases h : v ∈ X.P <;> cases b <;> simp [h, ArtinSoluble.Z.K.Ad.ev_idem]
 end
 
-theorem blockMat_unblock {y} (hy : y ∈ tri n X b) : blockMat X b (unblock y).1 (unblock y).2 = y := mat_ext fun v => by
-  have := mem_tri.1 hy v
-  by_cases h : v ∈ X.P <;> cases b <;> simp [h, Ent] at this <;> simp [← Matrix.ext_iff, Fin.forall_fin_succ', unblock, h, ArtinSoluble.Z.K.Ad.ev_idem, this]
-
-theorem tri_eq_range : tri n X b = .range fun x : LeviMatrix₅ n K × _ => blockMat X b x.1 x.2 :=
-  subset_antisymm (fun _ h => ⟨_, blockMat_unblock h⟩) (Set.range_subset_iff.2 fun _ => blockMat_mem _ _)
-
 @[fun_prop] theorem continuous_unblock : Continuous (unblock (n := n) (K := K)) :=
   ((continuous_id.matrix_submatrix _ _).prodMk (continuous_id.matrix_submatrix _ _)).prodMk
     (continuous_pi fun _ => (continuous_id.matrix_elem _ _).add (continuous_id.matrix_elem _ _))

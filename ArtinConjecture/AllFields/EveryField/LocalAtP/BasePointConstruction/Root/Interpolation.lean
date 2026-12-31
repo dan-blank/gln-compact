@@ -207,23 +207,6 @@ theorem X_pow_add_sum_nc_mul_eq_zero (x : Fin (m + 1)) :
   rw [e]
   exact this.symm
 
-theorem nc_isHomogeneous (i : Fin (m + 1)) : (nc k m i).IsHomogeneous (m + 1 - i.1) := by
-  have hs : nodePoly k m = ((Finset.univ.val.map fun j : Fin (m + 1) => (MvPolynomial.X j : MvPolynomial _ k)).map
-      fun t => Polynomial.X - Polynomial.C t).prod := by
-    rw [nodePoly, Finset.prod_eq_multiset_prod, Multiset.map_map]; rfl
-  have hc : Multiset.card (Finset.univ.val.map fun j : Fin (m + 1) => (MvPolynomial.X j : MvPolynomial _ k)) = m + 1 := by
-    simp
-  rw [nc, hs, Multiset.prod_X_sub_C_coeff _ (by rw [hc]; omega), hc, ← MvPolynomial.esymm_eq_multiset_esymm]
-  have hE : (MvPolynomial.esymm (Fin (m + 1)) k (m + 1 - i.1)).IsHomogeneous (m + 1 - i.1) := by
-    unfold MvPolynomial.esymm
-    refine MvPolynomial.IsHomogeneous.sum _ _ _ fun t ht => ?_
-    have := MvPolynomial.IsHomogeneous.prod t (fun j => (MvPolynomial.X j : MvPolynomial (Fin (m + 1)) k))
-      (fun _ => 1) fun j _ => MvPolynomial.isHomogeneous_X k j
-    simpa [(Finset.mem_powersetCard.1 ht).2] using this
-  have := (MvPolynomial.isHomogeneous_C (Fin (m + 1)) ((-1 : k) ^ (m + 1 - i.1))).mul hE
-  rw [zero_add] at this
-  simpa using this
-
 def rem (k : Type) [CommRing k] (m : ℕ) : ℕ → Fin (m + 1) → MvPolynomial (Fin (m + 1)) k
   | 0 => fun i => if i.1 = 0 then 1 else 0
   | M + 1 => fun i => (if h : i.1 = 0 then 0 else rem k m M ⟨i.1 - 1, by omega⟩) - rem k m M (Fin.last m) * nc k m i
@@ -251,38 +234,6 @@ theorem rem_eval (M : ℕ) (x : Fin (m + 1)) :
     simp only [Fin.val_castSucc, Fin.val_last] at ih
     rw [h1, h2]
     linear_combination (MvPolynomial.X x) * ih - rem k m M (Fin.last m) * X_pow_add_sum_nc_mul_eq_zero (k := k) x
-
-theorem rem_hom (M : ℕ) (i : Fin (m + 1)) :
-    (rem k m M i).IsHomogeneous (M - i.1) ∧ (M < i.1 → rem k m M i = 0) := by
-  induction M generalizing i with
-  | zero =>
-    by_cases h : i.1 = 0
-    · simp [rem, h, MvPolynomial.isHomogeneous_one]
-    · simp [rem, h, MvPolynomial.isHomogeneous_zero]
-  | succ M ih =>
-    have hlast := ih (Fin.last m)
-    simp only [Fin.val_last] at hlast
-    have hA : (if h : i.1 = 0 then 0 else rem k m M ⟨i.1 - 1, by omega⟩).IsHomogeneous (M + 1 - i.1) ∧
-        (M + 1 < i.1 → (if h : i.1 = 0 then 0 else rem k m M ⟨i.1 - 1, by omega⟩) = 0) := by
-      by_cases h : i.1 = 0
-      · simp [h, MvPolynomial.isHomogeneous_zero]
-      · rw [dif_neg h]
-        have := ih ⟨i.1 - 1, by omega⟩
-        simp only at this
-        by_cases hl : M < i.1 - 1
-        · rw [this.2 hl]; exact ⟨MvPolynomial.isHomogeneous_zero _ _ _, fun _ => rfl⟩
-        · refine ⟨?_, fun h' => absurd h' (by omega)⟩
-          convert this.1 using 1; omega
-    have hB : (rem k m M (Fin.last m) * nc k m i).IsHomogeneous (M + 1 - i.1) ∧
-        (M + 1 < i.1 → rem k m M (Fin.last m) * nc k m i = 0) := by
-      by_cases hl : M < m
-      · rw [hlast.2 hl, zero_mul]; exact ⟨MvPolynomial.isHomogeneous_zero _ _ _, fun _ => rfl⟩
-      · refine ⟨?_, fun h' => absurd h' (by omega)⟩
-        convert hlast.1.mul (nc_isHomogeneous (k := k) i) using 1
-        have := i.2; omega
-    refine ⟨hA.1.sub hB.1, fun h => ?_⟩
-    show (if h : i.1 = 0 then 0 else rem k m M ⟨i.1 - 1, by omega⟩) - rem k m M (Fin.last m) * nc k m i = 0
-    rw [hA.2 h, hB.2 h, sub_zero]
 
 theorem rem_self (M : ℕ) (hM : M ≤ m) (i : Fin (m + 1)) : rem k m M i = if i.1 = M then 1 else 0 := by
   induction M generalizing i with

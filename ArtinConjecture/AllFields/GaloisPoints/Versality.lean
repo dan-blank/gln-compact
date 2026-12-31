@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.GaloisPoints.VersalityProof
 import ArtinConjecture.AllFields.GaloisPoints.RepresentationLemmas
 import ArtinConjecture.SolubleLayers.SelmerGroups.Duality.SelmerAtPoints
-import ArtinConjecture.AllFieldsProofs.GaloisPoints.Versality.Main
 import ArtinConjecture.AllFieldsProofs.GaloisPoints.VersalityExtension.ThickRepresentations
 noncomputable section
 namespace ArtinAllFields.Gal

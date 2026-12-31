@@ -109,10 +109,6 @@ theorem int_cross {B : Base} {c : Consts} {W : TowerWithFamilies B} (hW : W.Ax c
   rw [← int_coord hW v f hf, ← int_coord hW v' g hg]
   exact e
 
-theorem integral_xf_eq_zero₂ (hT : ArtinGaloisProofs.TraceWeightEstimate.TrMean) (hWU : ArtinGalois.BaseChangeLemmaOfInputs.WeylSU) (hWS : ArtinGalois.BaseChangeLemmaOfInputs.WeylIntegrationSymplectic) {B : Base} {c : Consts}
-    {W : TowerWithFamilies B} (hW : W.Ax c) (i : W.Fam) (p : B.P) (h2 : 2 * deg p ≤ W.n) :
-    ∫ h, xf W i p h ∂(W.hμ (pl p)) = 0 := integral_xf_eq_zero hT hWU hWS hW i p h2
-
 theorem cross0 (hT : ArtinGaloisProofs.TraceWeightEstimate.TrMean) (hWU : ArtinGalois.BaseChangeLemmaOfInputs.WeylSU) (hWS : ArtinGalois.BaseChangeLemmaOfInputs.WeylIntegrationSymplectic) {B : Base} {c : Consts}
     {W : TowerWithFamilies B} (hW : W.Ax c) (i : W.Fam) (p q : B.P) (h2 : 2 * deg p ≤ W.n) (hpq : pl p ≠ pl q) :
     ∫ g, W.x i p g * conj (W.x i q g) ∂W.μK = 0 := by

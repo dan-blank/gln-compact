@@ -82,30 +82,11 @@ structure IsRed (U : Filter ι) (F : ι → ChainComplex (ModuleCat.{0} R) ℕ) 
   eq (i x y) : q i x = q i y ↔ ∀ᶠ c in U, x c = y c
   d (i x) : K.d (i + 1) i (q _ x) = q i fun c => (F c).d (i + 1) i (x c)
 
-lemma IsRed.borel₂ {q} (h : IsRed (K := K) U F q) {s : ∀ c, F c ⟶ F c} (hs : ∀ i x, σ.f i (q i x) = q i fun c => (s c).f i (x c)) (n)
-    (x : ∀ i c, (F c).X i) (i) : borel₂ p σ n (fun i => q i (x i)) i = q i fun c => borel₂ p (s c) n (x · c) i := by
-  rw [FiniteProjectiveDimension₂.borel₂, h.d, ← Lim.per_map (q i) (LinearMap.piMap fun c => ((s c).f i).hom) _ fun x => (hs i x).symm, ← map_zsmul, ← map_add]
-  exact congrArg _ (funext fun c => congrArg (_ + ·) (Lim.per_map (LinearMap.proj (φ := fun c => (F c).X i) c)
-    (LinearMap.piMap fun c => ((s c).f i).hom) ((s c).f i).hom (fun _ => rfl) _ _))
-
 lemma IsRed.all {q} (h : IsRed (K := K) U F q) (N : ℕ) (x y : ∀ i c, (F c).X i) :
     (∀ i ≤ N, q i (x i) = q i (y i)) ↔ ∀ᶠ c in U, ∀ i ≤ N, x i c = y i c := by
   simp only [h.eq]; exact (Set.finite_Iic N).eventually_all.symm
 
 lemma IsRed.zero {q} (h : IsRed (K := K) U F q) (N : ℕ) (x : ∀ i c, (F c).X i) :
     (∀ i ≤ N, q i (x i) = 0) ↔ ∀ᶠ c in U, ∀ i ≤ N, x i c = 0 := by simpa only [Pi.zero_apply, map_zero] using h.all N x 0
-
-theorem borel_red {a b} (ha : IsRed (K := K) U F a) (hb : IsRed (K := L) U G b) (s : ∀ c, F c ⟶ F c) (t : ∀ c, G c ⟶ G c) (g : ∀ c, F c ⟶ G c)
-    (hs : ∀ i x, σ.f i (a i x) = a i fun c => (s c).f i (x c)) (ht : ∀ i x, τ.f i (b i x) = b i fun c => (t c).f i (x c))
-    (hg : ∀ i x, f.f i (a i x) = b i fun c => (g c).f i (x c)) (h : ∀ c, BorelHomologyInjective p (s c) (t c) n (g c) ∧ BorelHomologySurjective p (s c) (t c) m (g c)) :
-    BorelHomologyInjective p σ τ n f ∧ BorelHomologySurjective p σ τ m f := by
-  have A : Function.Surjective fun (x : ∀ i c, (F c).X i) i => a i (x i) := Function.Surjective.piMap ha.surj
-  have B : Function.Surjective fun (x : ∀ i c, (G c).X i) i => b i (x i) := Function.Surjective.piMap hb.surj
-  simp only [BorelHomologyInjective, BorelHomologySurjective, A.forall, B.forall, A.exists, B.exists, ha.borel₂ hs, hb.borel₂ ht, hg, ← map_add, ha.all, hb.all, ha.zero, hb.zero]
-  constructor
-  · choose! w hw using fun c => (h c).1
-    exact fun x y hx hy => ⟨fun i c => w c (x · c) (y · c) i, (hx.and hy).mono fun c e => hw c _ _ e.1 e.2⟩
-  · choose! x w hx hw using fun c => (h c).2
-    exact fun y hy => ⟨fun i c => x c (y · c) i, fun i c => w c (y · c) i, hy.mono fun c e => hx c _ e, hy.mono fun c e => hw c _ e⟩
 
 end ArtinAllFields.GammaSpaceModel.Lim

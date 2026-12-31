@@ -9,24 +9,12 @@ noncomputable section
 namespace ArtinSoluble.L.Blk
 variable {p : ℕ} [Fact p.Prime] {K : PField p} [FiniteDimensional ℚ_[p] K] {K' : PField p} [FiniteDimensional ℚ_[p] K'] {R S G C : Type} {c c' : ℕ}
 
-theorem exists_inertiaSubgroupWithElement (h : K ≤ K') : ∃ U : InertiaSubgroupWithElement K, U.L = K' := (StrictBoundaryNorm.exists_tip_recip_eq_gen_pow h).imp fun _ => And.left
-
 section
 variable [NormedCommRing R] [Algebra (Unr p) R] [Coef p R] [NormedCommRing S] [Algebra (Unr p) S] [Coef p S] {δ : Kˣ →ₜ* Rˣ}
 theorem Near.mono (h : Near c' δ) (e : c ≤ c') : Near c δ := StrictBoundaryNorm.near_mono h e
 theorem Near.map {f : R →+* S} {η : Kˣ →ₜ* Sˣ} (h : Near c δ) (hf : Continuous f) (e : ∀ u : Kˣ, ‖(u : K) - 1‖ < 1 → f (δ u) = η u) :
     Near c η := have := Coef.ultra p (R := S); StrictBoundaryNorm.near_map h hf e
 end
-
-variable (K) in
-theorem exists_tip_near_equivalent_norm (hp : p ≠ 2) : ∃ U : InertiaSubgroupWithElement K, ∀ c', ∃ c, ∀ (R : Type) [NormedCommRing R] [Algebra (Unr p) R] [Coef p R] [Nontrivial R] (δ : Kˣ →ₜ* Rˣ),
-    Near c δ → ∃ (S : Type) (_ : NormedCommRing S) (_ : Algebra (Unr p) S) (_ : Coef p S) (e : R ≃+* S) (η : Kˣ →ₜ* Sˣ) (T : S),
-      Spec e.toRingHom δ η ∧ Spec e.symm.toRingHom η δ ∧ U.Near c' T (ofChar η) ∧
-      ∀ n, Level n δ → U.centre T = -n ∧ ∃ M, ∀ x, ‖e x‖ ≤ M * ‖x‖ ∧ ‖x‖ ≤ M * ‖e x‖ := by
-  refine (StrictBoundaryNorm.near_and_centre_eq_of_strict K hp).imp fun U h c' => (h c').elim fun c h => ⟨c + 1, fun R _ _ _ _ δ n => ?_⟩
-  obtain ⟨S, i1, i2, i3, e, η, a, b, s, k⟩ := StrictBoundaryNorm.exists_strict n
-  have := e.injective.nontrivial
-  exact ⟨S, i1, i2, i3, e, η, _, a, b, (h s).1, fun n l => ⟨by rw [(h s).2, StrictBoundaryNorm.ctr, (k l.1).1, l.2], (k l.1).2⟩⟩
 
 theorem Near.avoids [NormedCommRing R] [NormedAlgebra (PadicAlgCl p) R] [NormOneClass R] [IsUltrametricDist R] [CompleteSpace R]
     {δ : Kˣ →ₜ* Rˣ} (h : Near 2 δ) (m) : Avoids δ (Blk.mono m) ∧ Avoids δ (Blk.mono m * absK) := by

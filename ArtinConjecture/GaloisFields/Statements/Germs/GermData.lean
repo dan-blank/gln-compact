@@ -73,21 +73,7 @@ def ImpAt_G : Prop := ∀ (B : ArtinGalois.Fam.Base) (Δ : Data B) (c : ArtinGal
 
 def ImpAt_F1 : Prop := ∀ U : At, Nonempty (GermData U)
 
-def ImpAt_R1 : Prop := ∀ (U : At) (V : GermData U), Jets U V fun A _ _ _ π =>
-  ∃ ρ, IsRhoOf U V π ρ ∧ IsIntegralSeedLift U.S A U.Q U.r₀ (fun i => π ((GermOf U V).δ i)) ρ
-
-def InertiaProjectorForm (U : At) (V : GermData U) {A : Type} [CommRing A] [IsLocalRing A] [Algebra U.S.E A]
-    (π : (GermOf U V).O →ₐ[U.S.E] A) (ρ : (ℕ → G) → GL (Fin U.B.p) A) : Prop :=
-  ∀ i, ∃ e, IsProj (ρ fun n => (U.Q n).φ i) e ∧ (ρ fun n => (U.Q n).τ i).val = 1 + (π ((GermOf U V).δ i) - 1) • e
-
 def ImpAt_ex : Prop := ∀ (U : At) (V : GermData U), Jets U V fun _ _ _ _ π => ∃ ρ, IsRhoOf U V π ρ
-
-def ImpAt_R2 : Prop := ∀ (U : At) (V : GermData U), Jets U V fun _ _ _ _ π => ∀ ρ, IsRhoOf U V π ρ → InertiaProjectorForm U V π ρ
-
-def ImpAt_lattice : Prop := ∀ (U : At) (V : GermData U), Jets U V fun A _ _ _ π => ∀ ρ, IsRhoOf U V π ρ → InertiaProjectorForm U V π ρ →
-  ∃ ρ', IsRhoOf U V π ρ' ∧ IsIntegralSeedLift U.S A U.Q U.r₀ (fun i => π ((GermOf U V).δ i)) ρ'
-
-def JetLiftAssembly : Prop := ImpAt_ex → ImpAt_R2 → ImpAt_lattice → ImpAt_R1
 
 def ImpAt_pol : Prop := ∀ (U : At) (V : GermData U), Jets U V fun A _ _ _ π => ∀ ρ, IsRhoOf U V π ρ →
   ∀ c', RegularReciprocity.St.IsComplexConjugationElement c' → ∃ X : GL (Fin U.B.p) A, ∀ g ∈ EventuallyGaloisSequences (kF U.S.δ U.S.F),
@@ -100,10 +86,5 @@ def JetFrobeniusPolynomialsAgree : Prop := ∀ (U : At) (V : GermData U), Jets U
 
 def ImpAt_D : Prop := ∀ (U : At) (V : GermData U), Jets U V fun A _ _ _ π => ∀ ρ, IsRhoOf U V π ρ →
   ∀ P : Ideal Zb, P.IsMaximal → (U.B.p : Zb) ∈ P → CrysAAt U.S.E A U.Δ.d9.K P fun g => ρ fun _ => g
-
-def ImpAt_F2 : Prop := ∀ (U : At) (V : GermData U) (K0 : DworkFamily.St.Fld) [NumberField ↥(K0 ⊔ U.Δ.d2.k ⊔ U.Δ.d9.F)],
-  U.Δ.d1.Q' ≤ K0 → ArtinGalois.BEnd.Sol K0 U.Δ.d1.L → ImpF2 U.Δ.d8 U.Δ.d9 U.S.E (GermOf U V) K0
-
-def ImpAt_asm : Prop := ImpAt_G → ImpAt_F1 → ImpAt_R1 → ImpAt_pol → JetFrobeniusPolynomialsAgree → ImpAt_D → ImpAt_F2 → ArtinGalois.LargeScalars.ImpAt
 
 end ArtinGalois.JG

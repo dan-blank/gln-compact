@@ -29,13 +29,6 @@ def TateEulerCharacteristicDuality : Prop :=
 def TateWeightUnique : Prop :=
   ∀ (H : Subgroup (Γ p)) (l : Γ p → Qp p), IsOpen (H : Set (Γ p)) → IsHom H l → ∀ s : Γ p, ∃! a, HasWt l s a
 
-def TateSenCharacters : Prop :=
-  ∀ (H : Subgroup (Γ p)) (η : Γ p → (Qp p)ˣ) (s : Γ p), IsOpen (H : Set (Γ p)) → IsChar H η →
-    ((∃ x : ℂ_[p], x ≠ 0 ∧ ∀ g ∈ H, ((s⁻¹ (η g : Qp p) : Qp p) : ℂ_[p]) * σC g x = x) ↔ wt η s = 0) ∧
-    (wt η s ≠ 0 → ∀ c : Γ p → ℂ_[p], ContinuousOn c H →
-      (∀ a ∈ H, ∀ b ∈ H, c (a * b) = c a + ((s⁻¹ (η a : Qp p) : Qp p) : ℂ_[p]) * σC a (c b)) →
-        ∃ x : ℂ_[p], ∀ g ∈ H, c g = ((s⁻¹ (η g : Qp p) : Qp p) : ℂ_[p]) * σC g x - x)
-
 def FundamentalExactSequenceAlgebraic : Prop :=
   (∀ x ∈ BcrisFrobeniusInvariants p, x ∈ Bplus p → ∃ (a : ℤ_[p]) (k : ℕ), (p : BdR p) ^ k * x = algebraMap ℤ_[p] (BdR p) a) ∧
     ∀ x : BdR p, ∃ b ∈ BcrisFrobeniusInvariants p, b - x ∈ Bplus p

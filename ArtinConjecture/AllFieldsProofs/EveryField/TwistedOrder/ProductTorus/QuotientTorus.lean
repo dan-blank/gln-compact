@@ -27,9 +27,6 @@ def cutLift {G : Type} [CommGroup G] [TopologicalSpace G] (φ : T'.LevelClassGro
   { toMonoidHom := QuotientGroup.lift N φ.toMonoidHom (fun c hc => h c hc),
     continuous_toFun := (QuotientGroup.isQuotientMap_mk N).continuous_iff.2 φ.continuous }
 
-theorem cutLift_mk {G : Type} [CommGroup G] [TopologicalSpace G] (φ : T'.LevelClassGroup →ₜ* G) (h : ∀ c ∈ N, φ c = 1) (c : T'.LevelClassGroup) :
-    cutLift N φ h (cutMk N c) = φ c := rfl
-
 def locCl (T' : F.Lev) : u.K.fixingSubgroup →ₜ* T'.LevelClassGroup := T'.toCl.comp (B.loc F.K u.emb)
 
 theorem cut_edge [IsFiniteZpModule p (T'.LevelClassGroup ⧸ N)] [IsMulTorsionFree (T'.LevelClassGroup ⧸ N)] [T2Space (T'.LevelClassGroup ⧸ N)] {X : F.Lev} (r₀ : Retr 𝒯 X T')

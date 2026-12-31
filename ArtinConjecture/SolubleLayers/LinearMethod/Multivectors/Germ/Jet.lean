@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ.AnalyticFunctions
 import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Parameters.GenericLimitForm
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.Scalars.Sharpness
-import ArtinConjecture.SolubleLayers.ZetaCocycles.InducedUnramified
 noncomputable section
 namespace ArtinSoluble.L.Multivectors
 open Filter Topology Loc

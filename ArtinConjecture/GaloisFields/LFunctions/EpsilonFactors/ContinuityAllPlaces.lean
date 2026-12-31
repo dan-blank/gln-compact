@@ -9,7 +9,7 @@ open scoped Classical
 noncomputable section
 namespace ArtinGaloisProofs.EpsilonContinuity
 open ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities ArtinGalois.AsaiFamilyMasses ArtinGalois.SliceCentralCharacter ArtinGalois.EllipticWhittakerLocal DworkFamily.St ArtinGalois.FieldTowers ArtinGalois.AW ArtinGalois.PW ArtinGalois.AW.Places ArtinGalois.BaseChangeLemmaOfInputs ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par
-open ArtinGalois.AutomorphicHeckeAnalysis.L8 ArtinGalois.AutomorphicHeckeAnalysis.LocalMeanUniqueness ArtinGalois.AutomorphicHeckeAnalysis.LocalIdentityAndLimit ArtinGalois.AutomorphicHeckeAnalysis.LocalIdentityInputs ArtinGalois.AutomorphicHeckeAnalysis.FamilyMeanLocalValue ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedGammaFactor
+open ArtinGalois.AutomorphicHeckeAnalysis.L8 ArtinGalois.AutomorphicHeckeAnalysis.LocalMeanUniqueness ArtinGalois.AutomorphicHeckeAnalysis.LocalIdentityAndLimit ArtinGalois.AutomorphicHeckeAnalysis.FamilyMeanLocalValue ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedGammaFactor
 
 theorem epsilonRankinSelberg_eq_of_isL (hG : ArtinGalois.AutomorphicHeckeAnalysis.GenericPointParameter.GenPt) (hP : ArtinGalois.AutomorphicHeckeAnalysis.GammaParameterIsobaric.ParIso) (hW : ArtinGalois.AutomorphicHeckeAnalysis.EpsilonContinuityPieces.GenericOfNonzeroWhittaker)
     (hE : ArtinGalois.AutomorphicHeckeAnalysis.EpsilonContinuityPieces.ExplPt) (hS : ArtinGalois.AutomorphicHeckeAnalysis.EpsilonContinuityPieces.EpsSum) {k : Fld} [NumberField k] [IsCMField k] {k' L K : Fld}

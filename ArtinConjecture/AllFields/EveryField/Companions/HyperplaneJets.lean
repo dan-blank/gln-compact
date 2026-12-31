@@ -20,8 +20,6 @@ theorem far_le {b} (h : ∀ σ ∈ cmType K t, b ≤ m σ) : 𝒯.far 𝔈 t C m
 theorem far_near : Tendsto Prod.snd (𝒯.far 𝔈 t C m) (𝒯.E.near C) := ArtinAllFieldsProofs.LocalTorusFarTwists.far_near 𝒯
 variable (𝒯 𝔈 t C m) in
 theorem far_far : ∃ ζ : Roots p C, Tendsto (fun y => (y.1.n, y.2 / 𝒯.E.θ ζ y.1.n)) (𝒯.far 𝔈 t C m) (𝒯.E.far C) := ArtinAllFieldsProofs.LocalTorusFarTwists.far_far 𝒯
-theorem eventually_far_exists_padicComplex_char {Q : _ → Prop} (h : ∀ᶠ y in 𝒯.S.far 𝔈 ℂ_[p], Q y) :
-    ∀ᶠ y in 𝒯.far 𝔈 t C m, ∃ χ : Chars 𝒯.G ℂ_[p], (∀ g, y.2 g = algebraMap ℂ_[p] C (χ g)) ∧ Q (y.1, χ) := ArtinAllFieldsProofs.LocalTorusFarTwists.eventually_far_exists_character_padicComplex 𝒯 h
 theorem eqOn_of_far (a : HolOn (𝒯.hyp t C m) f) (b : HolOn (𝒯.hyp t C m) g) (h : ∀ᶠ y in 𝒯.far 𝔈 t C m, f y.2 = g y.2) : Set.EqOn f g (𝒯.hyp t C m) := ArtinAllFieldsProofs.LocalTorusFarTwists.eqOn_of_far 𝒯 a b h
 theorem holOn_ev {ι : Λ →+* A} (h : IsPoint ι) (a : Iwasawa Λ 𝒯.G) : HolOn (𝒯.hyp t C m) (ev ι a) := 
   letI := NormedAlgebra.restrictScalars ℚ_[p] (PadicAlgCl p) C

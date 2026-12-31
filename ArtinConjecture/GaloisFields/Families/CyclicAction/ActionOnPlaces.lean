@@ -92,8 +92,6 @@ theorem generator_inv_apply_mem_F : ∀ x ∈ D'.F, Y.γ⁻¹ x ∈ D'.F := appl
 def mv (w : RamanujanSelberg.Pl D'.K) : RamanujanSelberg.Pl D'.K := (exists_movedPlace Y.γ w).choose
 theorem mv_spec (w : RamanujanSelberg.Pl D'.K) : MvP Y.γ w (mv Y w) := (exists_movedPlace Y.γ w).choose_spec
 theorem mv_eq {w w' : RamanujanSelberg.Pl D'.K} (h : MvP Y.γ w w') : mv Y w = w' := movedPlace_unique (generator_inv_apply_mem_K Y) (mv_spec Y w) h
-theorem mv_inj : Function.Injective (mv Y) := fun a b h => movedPlace_injective (generator_apply_mem_K Y) (mv_spec Y a) (h ▸ mv_spec Y b)
-
 theorem mv_surj : Function.Surjective (mv Y) := fun w => by
   obtain ⟨w', h⟩ := exists_movedPlace Y.γ⁻¹ w
   exact ⟨w', mv_eq Y (by simpa using movedPlace_symm h)⟩

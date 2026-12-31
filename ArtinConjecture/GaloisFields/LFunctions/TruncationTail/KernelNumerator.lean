@@ -69,13 +69,6 @@ theorem norm_primeNorm_cpow_neg (p : B.P) (hp : 1 ≤ (nm p : ℝ)) (w : ℂ) : 
 theorem sh_norm (a : B.P → ℂ) (w : ℂ) (p : B.P) (hp : 1 ≤ (nm p : ℝ)) : ‖sh a w p‖ = ‖a p‖ * (nm p : ℝ) ^ (-w.re) := by
   rw [sh, norm_mul, norm_primeNorm_cpow_neg p hp]
 
-theorem sh_sh (a : B.P → ℂ) (u w : ℂ) (hp : ∀ p : B.P, 1 ≤ (nm p : ℝ)) : sh (sh a u) w = sh a (u + w) := by
-  funext p
-  have h0 : ((nm p : ℕ) : ℂ) ≠ 0 := by
-    have := hp p; norm_cast; intro h; rw [h] at this; norm_num at this
-  simp only [sh, mul_assoc]
-  rw [← cpow_add _ _ h0, neg_add]
-
 theorem sh_zero (a : B.P → ℂ) : sh a 0 = a := by
   funext p; simp [sh]
 

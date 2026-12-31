@@ -5,7 +5,7 @@ open NumberField Filter MeasureTheory Topology
 open scoped Classical ENNReal InnerProductSpace
 noncomputable section
 namespace ArtinGaloisProofs.HeckeSpectralMeasurePair
-open ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities ArtinGalois.AutomorphicHeckeAnalysis
+open ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities
 
 def pw (r : ℕ) (e : ℕ → ℂ) (k : ℕ) : ℂ :=
   if h : k = 0 then (r : ℂ) else

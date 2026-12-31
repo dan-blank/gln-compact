@@ -50,8 +50,6 @@ theorem q_mem_conj (v : (places k).V) : ((places k).q v : 𝓞 k) ∈ (conjOf v.
 
 variable {k' L K : Fld} [NumberField K] [NumberField L] {hS : Setting k k' L K}
 
-theorem conjOf_ne_of_split {v : (places k).V} (h : (places k).split v) : conjOf v.1 ≠ v.1 := h
-
 theorem above_card_split {v : (places k).V} (h : (places k).split v) (f : RamanujanSelberg.Pl k → ℝ) :
     ∏ w ∈ ArtinGalois.AutomorphicHeckeAnalysis.Sx.above v, f w = f v.1 * f (conjOf v.1) := by
   unfold ArtinGalois.AutomorphicHeckeAnalysis.Sx.above

@@ -28,10 +28,6 @@ def chiHom (h0 : I0 n b S ≤ z.ker) (i : Fin (n + 1)) : F.G →* z.k where
 theorem chi_ne_zero (h0 : I0 n b S ≤ z.ker) (i : Fin (n + 1)) (g : F.G) : z.pt.χ i g ≠ 0 :=
   ((Group.isUnit g).map (chiHom h0 i)).ne_zero
 
-theorem chi_pow (h0 : I0 n b S ≤ z.ker) (i : Fin (n + 1)) (g : F.G) (m : ℕ) :
-    z.pt.χ i (g ^ m) = z.pt.χ i g ^ m :=
-  map_pow (chiHom h0 i) g m
-
 theorem delta_eq (hw : ¬ Wild w) (i : Fin (n + 1)) (g : F.G) : z.pt.δ w i g = z.pt.χ i g := by
   simp [GPt.δ, GPt.loc, GPt.χ, z.isPt.k_tame w hw]
 

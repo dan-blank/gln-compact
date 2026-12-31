@@ -14,9 +14,6 @@ set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {C : Const p} {k : DworkFamily.St.Fld} [NumberField k] [IsCMField k] {w : ℕ}
   {ι : PadicAlgCl p ≃+* ℂ} {f : RamanujanSelberg.Form k} {r : DworkFamily.St.Rep p C.N}
 
-theorem emb_eq_iff {g h : GQ} : emb k g = emb k h ↔ ∀ x ∈ k, g x = h x :=
-  ⟨fun e x hx => Qb.toC.injective (RingHom.congr_fun e ⟨x, hx⟩), fun e => RingHom.ext fun x => congrArg Qb.toC (e x x.2)⟩
-
 structure Data (C : Const p) (k : DworkFamily.St.Fld) [NumberField k] (r : DworkFamily.St.Rep p C.N) (w : ℕ) where
   j : PadicHodge.Qp p ≃+* ℂ
   η : AutomorphicRepresentationsGL.Hecke k

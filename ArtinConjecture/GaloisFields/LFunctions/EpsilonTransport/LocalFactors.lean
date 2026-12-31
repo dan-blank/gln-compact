@@ -23,15 +23,6 @@ theorem nf_eq {x y : LocalCorrespondence.LF} (hq : x.q = y.q) : ArtinGalois.Elli
 section gen
 variable {x y : LocalCorrespondence.LF} {e : y.K ≃+* x.K}
 
-theorem zetaIntegral_pullback (h : Good e) (D : LocalCorrespondence.Ms x) {n m : ℕ} (j : ℕ) (W : x.G n → ℂ) (W' : x.G m → ℂ) :
-    LocalCorrespondence.RankinSelbergIntegralLowerRank (pD h D) j (fun g => W (mG e n g)) (fun g => W' (mG e m g)) = LocalCorrespondence.RankinSelbergIntegralLowerRank D j W W' :=
-  funext (zetaIntegral_pullback_apply h D j W W')
-
-theorem equalRankZetaIntegral_pullback (h : Good e) (D : LocalCorrespondence.Ms x) {n : ℕ} (W W' : x.G (n + 1) → ℂ) (φ : (Fin (n + 1) → x.K) → ℂ) :
-    LocalCorrespondence.RankinSelbergIntegralEqualRank (pD h D) (fun g => W (mG e _ g)) (fun g => W' (mG e _ g)) (fun v => φ (fun i => e (v i))) =
-      LocalCorrespondence.RankinSelbergIntegralEqualRank D W W' φ :=
-  funext (equalRankZetaIntegral_pullback_apply h D W W' φ)
-
 theorem zetaIntegral_pullback_left (h : Good e) (D : LocalCorrespondence.Ms x) {n m : ℕ} (j : ℕ) (W : x.G n → ℂ) (W' : y.G m → ℂ) :
     LocalCorrespondence.RankinSelbergIntegralLowerRank (pD h D) j (fun g => W (mG e n g)) W' = LocalCorrespondence.RankinSelbergIntegralLowerRank D j W (fun g => W' (mG e.symm m g)) := by
   have := zetaIntegral_pullback_apply h D j W (fun g => W' (mG e.symm m g))

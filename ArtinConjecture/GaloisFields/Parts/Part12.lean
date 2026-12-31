@@ -1,6 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.Families.GoodPointImplications
 import ArtinConjecture.GaloisFields.Families.InvariantFamily.LimitBase
-import ArtinConjecture.GaloisFields.Families.InvariantFamily.OccurrenceFieldMaps
+import ArtinConjecture.GaloisFields.Families.EigenSystemBounds.EigenSystemCount
 import ArtinConjecture.GaloisFields.Families.InvariantFamily.IntegralityCongruence
 import ArtinConjecture.GaloisFields.Families.InvariantFamily.HeckePolynomial
 import ArtinConjecture.GaloisFields.Families.InvariantFamily.InvariantCuspForm
@@ -13,37 +13,6 @@ open ArtinGalois.Fam
 open DworkFamily.St (Ql Qb Zb Gal)
 
 variable {B : Base} {D : Datum B} {c : Coef B} {H : Type}
-
-set_option maxHeartbeats 800000 in
-theorem occ_point_of_occ_generic (C : Cx D c H) (hP : OccurringPointsClosed) (hC : C.FamilyComplexHypotheses) (Z : Cmp D c) {i : ℕ}
-    (h : C.OccursInDegree i ((algebraMap Z.A (FractionRing Z.A)).comp Z.π)) {L : Type} [Field L] (x : Z.A →+* L) :
-    C.OccursInDegree i (x.comp Z.π) := by
-  let P : PrimeSpectrum (bT D c) := ⟨RingHom.ker Z.π, RingHom.ker_isPrime _⟩
-  let q : PrimeSpectrum (bT D c) := ⟨RingHom.ker (x.comp Z.π), RingHom.ker_isPrime _⟩
-  haveI i1 : (RingHom.ker Z.π).IsPrime := RingHom.ker_isPrime _
-  haveI i2 : P.asIdeal.IsPrime := i1
-  haveI i3 : q.asIdeal.IsPrime := RingHom.ker_isPrime _
-  let k : Z.A →+* P.asIdeal.ResidueField := RingHom.liftOfSurjective Z.π Z.surj
-    ⟨algebraMap (bT D c) P.asIdeal.ResidueField, fun t ht => Ideal.algebraMap_residueField_eq_zero.2 ht⟩
-  have hk : ∀ t, k (Z.π t) = algebraMap (bT D c) P.asIdeal.ResidueField t := fun t =>
-    RingHom.liftOfRightInverse_comp_apply _ _ _ _ t
-  have hinj : Function.Injective k := by
-    rw [injective_iff_map_eq_zero]
-    intro a ha
-    obtain ⟨t, rfl⟩ := Z.surj a
-    rw [hk] at ha
-    exact Ideal.algebraMap_residueField_eq_zero.1 ha
-  have h1 : C.OccursInDegree i (algebraMap (bT D c) P.asIdeal.ResidueField) := by
-    have e := occ_comp_of_occ C (IsFractionRing.lift (A := Z.A) (K := FractionRing Z.A) hinj) _ h
-    refine Eq.subst (motive := fun z => C.OccursInDegree i z) (RingHom.ext fun t => ?_) e
-    rw [RingHom.comp_apply, RingHom.comp_apply, IsFractionRing.lift_algebraMap hinj, hk]
-  have h2 : C.OccursInDegree i (algebraMap (bT D c) q.asIdeal.ResidueField) :=
-    ((PrimeSpectrum.le_iff_specializes P q).1 fun t ht => by
-      simp only [P, q, RingHom.mem_ker, RingHom.comp_apply] at ht ⊢
-      rw [ht, map_zero]).mem_closed (hP B D c H C hC i) h1
-  have hu : q.asIdeal.primeCompl ≤ (IsUnit.submonoid L).comap (x.comp Z.π) := fun t ht => isUnit_iff_ne_zero.2 ht
-  have e := occ_comp_of_occ C (Ideal.ResidueField.lift (I := q.asIdeal) (x.comp Z.π) le_rfl hu) _ h2
-  exact Eq.subst (motive := fun z => C.OccursInDegree i z) (RingHom.ext fun t => Ideal.ResidueField.lift_algebraMap q.asIdeal (x.comp Z.π) le_rfl hu t) e
 
 theorem exists_hom (n : ℕ) {R : Type} [CommRing R] (g : LevelWeightDiamondAlgebra D c n →+* R) (v : RamanujanSelberg.Pl D.K → ℕ → R) (vI : RamanujanSelberg.Pl D.K → R)
     (hv : ∀ w, ¬ D.LiesAbovePlaceSet₂ (↑D.S0 ∪ D.AuxiliaryPlaceSet₂ n) w → v w D.N * vI w = 1) :

@@ -15,7 +15,6 @@ theorem lin_apply {V V' : Rep.{0} R H} (f : V →ₗ[R] V') (h : ∀ g v, f (V.�
   have e : ∃ φ : V ⟶ V', ⇑φ.hom = f := ⟨Rep.ofHom ⟨f, fun g => LinearMap.ext (h g)⟩, rfl⟩
   rw [lin, dif_pos e, e.choose_spec]
 theorem IsMod.tensor {V V' : Rep.{0} R (GA K N)} (h : IsMod T V) (h' : IsMod Q V') (le : T ∪ Q ⊆ S) : IsMod S (V ⊗ V') := Par.isMod_tensor h h' le
-theorem isMod_lat (fin : Q.Finite) : IsMod Q (lat N R Q) := Par.isMod_lat
 theorem isSmoothRep_ind (𝔅 : Set (GA K N × H × R)) (V) : IsSmoothRep ((ind 𝔅).obj V) := Par.isSmoothRep_ind_obj
 theorem IsCompactOpenSubgroupAt.isMod {J : Subgroup (GA K N)} (h : IsCompactOpenSubgroupAt T J) {W : Rep.{0} R J} (sm : IsSmoothRep W) [Module.Free R W] : IsMod T ((compactInductionFunctor R T J).obj W) := by
   obtain ⟨C, e⟩ := Par.exists_sum h
@@ -39,11 +38,6 @@ theorem isMod_ps : IsMod T (ps X T δ) := by
 theorem isMod_par (le : B.V ⊆ T) {V} (h : IsMod B.V V) : IsMod T ((par X T δ B).obj V) := have := h.free; Par.isMod_par X fin nil sm le h.smooth
 theorem par_exact (le : B.V ⊆ T) {U V W : Rep.{0} R (GA K M)} (f : U ⟶ V) (g : V ⟶ W) (hU : IsSmoothRep U) (hV : IsSmoothRep V) (e : Exact f.hom g.hom) :
     Exact ((par X T δ B).map f).hom ((par X T δ B).map g).hom := Par.par_exact X fin nil sm le f g hU hV e
-
-theorem ps_split (le : Q ⊆ T) : ∃ e : ps X (T \ Q) δ ⊗ ps X Q δ ≅ ps X T δ, ∀ f g a, (e.hom.hom (f ⊗ₜ g)).1 a = f.1 a * g.1 a := by
-  let i (T) : ps X T δ ≅ (par X T δ (Par.noBlk N K)).obj (.trivial R _ R) := Rep.mkIso (.mk (Par.psEquiv X T δ) fun _ => rfl)
-  obtain ⟨e, h⟩ := Par.split (B := Par.noBlk N K) X (.trivial R _ R) fin nil sm le (Set.empty_subset _)
-  exact ⟨whiskerRightIso (i _) _ ≪≫ e ≪≫ (i T).symm, fun f g a => (h (Par.psEquiv X _ δ f) g a).trans (mul_comm (G := R) _ _)⟩
 
 theorem par_split (le : Q ⊆ T) (hB : B.V ⊆ T \ Q) : ∃ e : par X (T \ Q) δ B ⋙ tensorRight (ps X Q δ) ≅ par X T δ B,
     ∀ V (f : (par X (T \ Q) δ B).obj V) (g : ps X Q δ) a, ((e.hom.app V).hom (f ⊗ₜ g)).1 a = g.1 a • f.1 a := by
@@ -78,10 +72,6 @@ end
 
 theorem Oper.of_apply {T : ∀ C : X.Coef N R S, Module.End R (C.sys (cong p K N)).Ch} (hom : ∀ C, Ch.IsHom 0 (T C)) (nat : IsNat T) (C) :
     (Oper.of X S T).1 C = Ch.IsDifferentialGraded.toHom _ _ (T C) := by rw [← toHom_chainMap, chainMap_of hom nat]
-
-theorem Oper.null_of {T T' : ∀ C : X.Coef N R S, Module.End R (C.sys (cong p K N)).Ch} (hom : ∀ C, Ch.IsHom 0 (T C) ∧ Ch.IsHom 0 (T' C))
-    (nat : IsNat T) (nat' : IsNat T') (h : NatHtpy T T') : (Oper.of X S T - Oper.of X S T').Null := by
-  rwa [null_sub, chainMap_of (fun C => (hom C).1) nat, chainMap_of (fun C => (hom C).2) nat']
 
 theorem Oper.exists_null : ∃ I : TwoSidedIdeal (Oper N R X S), ∀ T, T ∈ I ↔ T.Null := ⟨nulls N R X S, fun _ => TwoSidedIdeal.mem_mk' ..⟩
 

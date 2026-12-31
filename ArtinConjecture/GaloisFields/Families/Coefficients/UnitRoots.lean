@@ -38,15 +38,6 @@ theorem root_norm {p : ℕ} [Fact p.Prime] {n : Type} [Fintype n] [DecidableEq n
       _ ≤ ‖z‖ * ‖v‖ := mul_le_mul_of_nonneg_left (mulVec_norm N hN v) (norm_nonneg _)
   exact le_antisymm (le_of_mul_le_mul_right (by linarith) hp) (le_of_mul_le_mul_right (by linarith) hp)
 
-theorem pow_one_int {p : ℕ} [Fact p.Prime] {n : Type} [Fintype n] [DecidableEq n] (M : Matrix n n (Ql p))
-    (hM : ∀ i j, ‖M i j‖ ≤ 1) : ∀ (e : ℕ) i j, ‖(M ^ e) i j‖ ≤ 1
-  | 0, i, j => by by_cases e : i = j <;> simp [Matrix.one_apply, e]
-  | e + 1, i, j => by
-    rw [pow_succ, Matrix.mul_apply]
-    refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun k _ => ?_
-    rw [norm_mul]
-    exact mul_le_one₀ (pow_one_int M hM e i k) (norm_nonneg _) (hM k j)
-
 variable {B : Base} {D : Datum B} (A : F0 D)
 
 theorem mat_int (hψ : ∀ g ∈ Gal (D.kF ⊔ A.M), ‖(A.ψ g).val 0 0‖ = 1) (g : AbsGaloisRat) (i j : Fin B.p) :

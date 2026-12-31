@@ -56,8 +56,6 @@ theorem forallSupport_mapDomain {β : Type} {Q : β → Prop} (f : α → β) {c
   obtain ⟨t, ht, rfl⟩ := Finset.mem_image.1 (Finsupp.mapDomain_support hs)
   exact hf t ht
 
-theorem forallSupport_mono {Q : α → Prop} (hPQ : ∀ s, P s → Q s) {c : α →₀ ℤ} (h : ForallSupport P c) : ForallSupport Q c :=
-  fun s hs => hPQ s (h s hs)
 end Gen
 
 section Alg

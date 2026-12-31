@@ -10,8 +10,6 @@ variable {k : Fld} [NumberField k] [IsCMField k]
 
 def cc (k : Fld) [NumberField k] [IsCMField k] : k →+* k := (IsCMField.complexConj k : k →+* k)
 theorem cbar_eq_map_cc {N : ℕ} (A : Matrix (Fin N) (Fin N) k) : conjMatrix₂ A = A.map (cc k) := rfl
-theorem cc_apply (x : k) : cc k x = IsCMField.complexConj k x := rfl
-
 theorem orb_refl (g : GlobalChoices k) {N : ℕ} (s : g.RationalSymmetricSpaceModCenter N) : s ∈ Orb g s := by
   refine ⟨1, 1, 1, ⟨fun i => Matrix.one_apply_eq i, fun i j h => Matrix.one_apply_ne (ne_of_lt h).symm⟩,
     mul_one 1, by simp, ?_⟩

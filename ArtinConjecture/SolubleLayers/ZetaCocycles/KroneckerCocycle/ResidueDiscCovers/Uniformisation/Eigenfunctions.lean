@@ -62,11 +62,6 @@ theorem an (h : G ∈ A X n) : AnalyticAt ℂ G 0 := by
   obtain ⟨L, -, s, F, a, rfl⟩ := exists_at h
   exact ((at_fn a).an rfl).const_smul
 
-theorem comp_mem (M : Matrix n n' k) : G ∈ A X n → (fun z => G (CMTypeData.TowerAvatar.mat X M *ᵥ z)) ∈ A X n' := fun ⟨_, t, s, s0, s1, h⟩ =>
-  let ⟨L, l, t, le⟩ := CMTypeData.TowerAvatar.exists_into M t
-  have := ResidueDiscFormalGroup.gd X l t
-  ⟨L, t, s, s0, s1, h.pull (CMTypeData.TowerAvatar.mat X M).mulVecLin le⟩
-
 variable (X) in
 def Eig (N : ℕ) (y : n → k) (G : (n × X.Φ → ℂ) → ℂ) : Prop := ∀ᶠ l in tower X n N, ∀ z, G (z + emb X.Φ l) = chr y l * G z
 

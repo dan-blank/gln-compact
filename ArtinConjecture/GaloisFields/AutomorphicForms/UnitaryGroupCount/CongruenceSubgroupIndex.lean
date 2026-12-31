@@ -113,9 +113,6 @@ theorem bd_pow {r : ℝ} {X : Matrix (Fin N) (Fin N) (Fv E w)} (hr : 0 ≤ r) (h
     · simpa using hX
     · rw [pow_succ, pow_succ]; exact bd_mul (pow_nonneg hr _) hr (ih hn) hX
 
-theorem bd_mono {r s : ℝ} {X : Matrix (Fin N) (Fin N) (Fv E w)} (h : r ≤ s) (hX : Bd w N r X) : Bd w N s X :=
-  fun a b => (hX a b).trans h
-
 theorem norm_nat_le (n : ℕ) : ‖(n : Fv E w)‖ ≤ 1 := by
   have := SymplecticTransfer.norm_toCompletion_integer_le_one (v := w) (n : RingOfIntegers E)
   simpa using this

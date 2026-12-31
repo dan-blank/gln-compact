@@ -47,27 +47,10 @@ theorem IsBrauerQuotient₃.induces (h : IsBrauerQuotient₃ p σ r) {f : M →�
   let ⟨_, a, b, c⟩ := k (r x)
   (h.congr (f := r' ∘ₗ f) e hx a b.symm).trans c
 
-theorem IsSplit.exists_induces (h : IsSplit p σ r) (inv : ∀ y, r' (σ' y) = r' y) (f : M →ₗ[R] N) (e : ∀ x, f (σ x) = σ' (f x)) :
-    ∃ f₀ : M₀ →ₗ[R] N₀, Induces σ r r' f f₀ :=
-  let ⟨j, _, hj, hr, _⟩ := h.split
-  ⟨r' ∘ₗ f ∘ₗ j, h.isBrauerQuotient.induces (by simp [e, inv]) fun y => ⟨j y, LinearMap.congr_fun hj y, LinearMap.congr_fun hr y, rfl⟩⟩
-
 namespace Induces
 variable {f g : M → N} {f₀ g₀ : M₀ → N₀}
 
 protected theorem id : Induces σ r r id id := fun _ _ => rfl
-
-theorem unique (a : Induces σ r r' f f₀) (b : Induces σ r r' f g₀) (h : IsBrauerQuotient₃ p σ r) : f₀ = g₀ := funext fun y => by
-  obtain ⟨x, hx, rfl⟩ := h.surj y
-  rw [← a x hx, b x hx]
-
-theorem add (a : Induces σ r r' f f₀) (b : Induces σ r r' g g₀) : Induces σ r r' (fun x => f x + g x) fun x => f₀ x + g₀ x :=
-  fun x hx => by simp [a x hx, b x hx]
-
-theorem sub (a : Induces σ r r' f f₀) (b : Induces σ r r' g g₀) : Induces σ r r' (fun x => f x - g x) fun x => f₀ x - g₀ x :=
-  fun x hx => by simp [a x hx, b x hx]
-
-theorem smul (a : Induces σ r r' f f₀) (c : R) : Induces σ r r' (c • f ·) (c • f₀ ·) := fun x hx => by simp [a x hx]
 
 theorem sum {ι : Type*} {s : Finset ι} {f : ι → M → N} {f₀ : ι → M₀ → N₀} (a : ∀ i ∈ s, Induces σ r r' (f i) (f₀ i)) :
     Induces σ r r' (∑ i ∈ s, f i ·) (∑ i ∈ s, f₀ i ·) := fun x hx => (map_sum ..).trans (sum_congr rfl fun i hi => a i hi x hx)
@@ -104,12 +87,5 @@ theorem Induces.isHom (a : Induces σ r r' f f₀) (h : IsPerm p σ r) (h' : IsP
   refine ⟨a.deg h h'.deg k.deg, fun y => ?_⟩
   obtain ⟨x, hx, rfl⟩ := h.isBrauerQuotient.surj y
   rw [← a x hx, ← h.comm x hx, ← h'.comm _ (by rw [← eqv, hx]), ← a _ (by rw [← h.hom.comm, hx]), k.comm]
-
-theorem Induces.htpy (a : Induces σ r r' f f₀) (b : Induces σ r r' g g₀) (h : IsPerm p σ r) (h' : IsPerm p σ' r') (H : M →ₗ[R] N)
-    (deg : Deg (e + 1) H) (eqv : ∀ x, H (σ x) = σ' (H x)) (k : ∀ x, f x - g x = d (H x) + H (d x)) : Htpy R e f₀ g₀ := by
-  obtain ⟨H₀, c⟩ := h.exists_induces h'.isBrauerQuotient.inv H eqv
-  refine ⟨H₀, c.deg h h'.deg deg, fun y => ?_⟩
-  obtain ⟨x, hx, rfl⟩ := h.isBrauerQuotient.surj y
-  rw [← a x hx, ← b x hx, ← c x hx, ← h.comm x hx, ← h'.comm _ (by rw [← eqv, hx]), ← c _ (by rw [← h.hom.comm, hx]), ← map_sub, k, map_add]
 
 end ArtinAllFields.SphereSpectrum.SmithTheory

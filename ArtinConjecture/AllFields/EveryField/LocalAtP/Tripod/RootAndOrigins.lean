@@ -21,7 +21,6 @@ end
 namespace IsOrigin
 variable (o : IsOrigin d r a ω)
 include o
-theorem eventually_fl_le_comap_toK : ∀ᶠ S in far A, ∀ Z π, fl O S d Z π ≤ ω.comap (toK O D J n) := (TripodOrigins.org o).eventually_fl_le_comap_toK_of_mem.mono fun _ h Z π => h Z π fun b _ => o.l b
 theorem good : ∀ᶠ S in far A, ∃ u ∉ ω.comap (toK O D J n), ∀ 𝔮 : Ideal _, 𝔮.IsPrime → plainSolutionIdeal O d D.K.G S ≤ 𝔮 → u ∉ 𝔮 → Good S d 𝔮 := (TripodOrigins.org o).good
 theorem across {k'} {e' : Fin (k' + 1) → Fin (n + 1)} (h : IsFigure d Q Z e) (h' : IsFigure d Q Z e') (co : Bijective (Sum.elim e e')) :
     ∀ᶠ S in far A, ∃ u ∉ ω.comap (toK O D J n), ∀ 𝔮 : Ideal _, 𝔮.IsPrime → plainSolutionIdeal O d D.K.G S ≤ 𝔮 → u ∉ 𝔮 →

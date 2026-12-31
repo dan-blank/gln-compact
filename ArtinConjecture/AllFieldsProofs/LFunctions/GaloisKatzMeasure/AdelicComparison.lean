@@ -171,17 +171,4 @@ def KatzMeasureNormRelation : Prop := SExist (p := p) → SUnique (p := p) → B
 def KatzMeasureArtinFormalism : Prop := SExist (p := p) → SUnique (p := p) → BaseIsNumberField (p := p) → StdOfBase (p := p) → ExtensionOfBaseTotallyComplex (p := p) →
   ModulusIsLevel (p := p) → AdelicCharOfGaloisChar (p := p) → CharIntegralEqValue (p := p) → MeasureGivesBoundedForm (p := p) → KatzMeasureTransport (p := p) → SArtin (p := p)
 
-theorem bridge_join (n1 : BaseIsNumberField (p := p)) (n2 : StdOfBase (p := p)) (n3 : ExtensionOfBaseTotallyComplex (p := p)) (n4 : ModulusIsLevel (p := p))
-    (n5 : AdelicCharOfGaloisChar (p := p)) (n6 : CharIntegralEqValue (p := p)) (n7 : MeasureGivesBoundedForm (p := p)) (n8 : CriticalWeightsAgree (p := p))
-    (n9 : EulerFactorsAgree (p := p)) (n10 : GammaFactorsAgree (p := p)) (n11 : CriticalCharFromTwist (p := p)) (n12 : CriticalCharsDetermine (p := p))
-    (n13 : IntPush (p := p)) (n14 : IntDirac (p := p)) (c1 : CriticalValuesReduction (p := p)) (c2 : KatzMeasureReduction (p := p))
-    (c3 : KatzMeasureExists (p := p)) (c4 : KatzMeasureUnique (p := p)) (c5 : KatzMeasureNormRelation (p := p)) (c6 : KatzMeasureArtinFormalism (p := p))
-    (c7 : KatzMeasureIntegral (p := p)) :
-    Bridge (p := p) :=
-  have v := c1 n9 n10
-  have k := c2 n3 n4 n5 n6 n8 v
-  have e := c3 n1 n2 n3 n4 n7 k
-  have u := c4 e n1 n3 n11 n12
-  bridge_holds e u (c7 e u n1 n3 n4 n7 k) (c5 e u n1 n2 n3 n4 n7 k n13 n14) (c6 e u n1 n2 n3 n4 n5 n6 n7 k)
-
 end ArtinAllFieldsProofs.Z.G

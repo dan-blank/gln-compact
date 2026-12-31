@@ -75,27 +75,6 @@ theorem rd_intCast_eq (m : ℤ) : rd (m : Ql p) = m := by
   have := rd_coe₂ (p := p) (m : Ol p)
   simpa using this
 
-theorem nr_iff {M : Matrix (Fin n) (Fin n) (Ql p)} (h : Int M) : IsNearIdentity M ↔ rdM M = 1 := by
-  constructor
-  · intro hM
-    ext i j
-    simp only [rdM, Matrix.map_apply]
-    have h1 : ‖(1 : Matrix (Fin n) (Fin n) (Ql p)) i j‖ ≤ 1 := Int.one i j
-    have := (residue_eq_iff_norm_sub_lt_one₂ (h i j) h1).2 (by simpa [Matrix.sub_apply] using hM i j)
-    rw [this]
-    by_cases hij : i = j
-    · subst hij; simp only [Matrix.one_apply_eq]; exact_mod_cast padicResidue_natCast₂ 1
-    · simp only [Matrix.one_apply_ne hij]; exact_mod_cast padicResidue_natCast₂ 0
-  · intro hM i j
-    have h1 : ‖(1 : Matrix (Fin n) (Fin n) (Ql p)) i j‖ ≤ 1 := Int.one i j
-    rw [Matrix.sub_apply, ← residue_eq_iff_norm_sub_lt_one₂ (h i j) h1]
-    have e := congrFun (congrFun hM i) j
-    simp only [rdM, Matrix.map_apply] at e
-    rw [e]
-    by_cases hij : i = j
-    · subst hij; simp only [Matrix.one_apply_eq]; exact_mod_cast (padicResidue_natCast₂ 1).symm
-    · simp only [Matrix.one_apply_ne hij]; exact_mod_cast (padicResidue_natCast₂ 0).symm
-
 theorem rd_det_eq_det_rdM {M : Matrix (Fin n) (Fin n) (Ql p)} (h : Int M) : rd M.det = (rdM M).det := by
   rw [rdM_eq_map_residue _ h, ← RingHom.mapMatrix_apply, ← RingHom.map_det]
   conv_lhs => rw [← toO_map_subtype M h, ← RingHom.mapMatrix_apply, ← RingHom.map_det]

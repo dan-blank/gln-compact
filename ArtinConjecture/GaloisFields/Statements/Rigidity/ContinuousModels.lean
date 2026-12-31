@@ -88,11 +88,5 @@ def ImpLargeC (C : Cond) : Prop := ∀ (p : ℕ) [Fact p.Prime] (d1 : I1) (d2 : 
     ∀ (K0 : DworkFamily.St.Fld) [NumberField ↥(K0 ⊔ d2.k ⊔ d9.F)], d1.Q' ≤ K0 → ArtinGalois.BEnd.Sol K0 d1.L → ImpF2 d8 d9 S.E Gm K0
 
 
-def ContinuousPolarizedExtension : Prop := PolExt → ArtinGalois.BNodes.ForAllGlobalDataTen (fun _ _ _ _ _ _ _ _ _ _ d9 d10 => PropB2_4 d9 d10) →
-  ArtinGalois.BNodes.ForAllGlobalDataNine (fun _ _ _ _ _ _ _ _ _ _ d9 => CExists d9 ∧ AxisExist d9) →
-  ArtinGalois.BNodes.ForAllGlobalDataTen fun _ _ _ _ _ _ _ _ _ _ _ d10 => PropB8_2c d10
-def LinkOfContinuousRigidity : Prop := ∀ C : Cond, LinkedTempered → ImpLargeC C → LemmaB8_1Lc C →
-  ArtinGalois.BNodes.ForAllGlobalDataTen (fun _ _ _ _ _ _ _ _ _ _ _ d10 => PropB8_2c d10) → ArtinGalois.Newton.TheoremB7_4 → ArtinGalois.BMid.FullAll → DataExist →
-  RegularReciprocity.St.LocalComponentsWellDefined → ArtinGalois.BEnd.StrongMultiplicityOneUnitarySums₂ → ArtinGalois.BEnd.InCycBC → PropB8_3L C
 def ImpWeak : Prop := ∀ C : Cond, ImpLargeC C → ArtinSoluble.Main.ImpLarge C
 end ArtinGalois.BNodes33

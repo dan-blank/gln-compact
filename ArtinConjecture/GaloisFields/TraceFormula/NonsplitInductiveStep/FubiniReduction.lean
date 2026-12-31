@@ -1,4 +1,5 @@
-import ArtinConjecture.GaloisFields.TraceFormula.NonsplitInductiveStep.FourierInversion
+import ArtinConjecture.GaloisFields.TraceFormula.NonsplitInductiveStep.LastColumnSplitting
+import ArtinConjecture.GaloisFields.PadicGroups.WhittakerInversion.FourierInversion
 import ArtinConjecture.GaloisFields.LFunctions.RankinSelbergSmoothing.TestFunctionAverage
 import ArtinConjecture.GaloisFields.TraceFormula.InertOrbitalIntegrals.JointIntegrability
 set_option autoImplicit false

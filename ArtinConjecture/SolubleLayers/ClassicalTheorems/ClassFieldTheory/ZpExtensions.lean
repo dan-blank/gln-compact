@@ -1,5 +1,6 @@
 import ArtinConjecture.SolubleLayers.ClassicalTheorems.ClassFieldTheory.Logarithm
-import Functoriality.SmallRank.Assembly.EndTheorems.ImplicationsPart03
+import Functoriality.SmallRank.Assembly.BundledImplications.Part27
+import Functoriality.SmallRank.Assembly.BundledImplications.Part33
 import Reciprocity.RegularWeight.HeckeAlgebras.TaylorWilesLevel.TameSums
 open scoped NumberField Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.A WeilDeligneTheory.R IsDedekindDomain NumberField Filter Topology
@@ -124,100 +125,5 @@ theorem exists_char [CompactSpace Z] [TotallyDisconnectedSpace Z] {ι : Type} [F
   · obtain ⟨w, ho⟩ : ∃ w : HeightOneSpectrum (𝓞 k), P.under (𝓞 k) = w.asIdeal := ⟨(ptP k inferInstance P hP).v, rfl⟩
     obtain ⟨u, -, b, e⟩ := key w P hP ho g hg
     rw [e, Finset.prod_eq_one fun j _ => by rw [b (v j) fun e => ne j (by rw [e, ho]), map_one], one_pow]
-
-theorem exists_complexConjugation₄ (j : Qb →+* ℂ) : ∃ c : G, ∀ z, j (c z) = starRingEnd ℂ (j z) := by
-  let _ := j.toAlgebra
-  have : IsScalarTower ℚ Qb ℂ := .of_algebraMap_eq' (Subsingleton.elim _ _)
-  exact ⟨(Complex.conjAe.restrictScalars ℚ).restrictNormal Qb, AlgEquiv.restrictNormal_commutes _ Qb⟩
-
-theorem exists_pair {σ : k ≃+* k} {c : G} (hc : ∀ a, (σ a : Qb) = c a) (cm : ∀ (φ : k →+* ℂ) x, ‖φ (σ x)‖ = ‖φ x‖)
-    (v : HeightOneSpectrum (𝓞 k)) (P : Ideal Zb) (hP ho) (ne : (c • P).under (𝓞 k) ≠ P.under (𝓞 k))
-    (l : CompletionUnits v →* Multiplicative ℤ_[p]) (hl : Continuous l) :
-    ∃ θ : Gal k →* Multiplicative ℤ_[p], Continuous θ ∧
-      (∀ (g : Gal k) hg (g' : Gal k), g'.1 = c * g.1 * c⁻¹ → θ g / θ g' = l (recI v P hP ho g hg) ^ (classNo k * 2)) ∧
-      ∀ Q : Ideal Zb, Q.IsMaximal → Q.under (𝓞 k) ≠ P.under (𝓞 k) → Q.under (𝓞 k) ≠ (c • P).under (𝓞 k) →
-        ∀ g : Gal k, g.1 ∈ Ine Q → θ g = 1 := by
-  have hP' := WeilDeligneTheory.A.max_smul hP c
-  obtain ⟨v', ho'⟩ : ∃ w : HeightOneSpectrum (𝓞 k), (c • P).under (𝓞 k) = w.asIdeal := ⟨(ptP k inferInstance _ hP').v, rfl⟩
-  obtain ⟨F, t⟩ : ∃ F : FinitePlaceCompletion v ≃+* FinitePlaceCompletion v', _ := exists_localTransport (x := ⟨k, inferInstance, v, P, hP, ho⟩) (x' := ⟨k, inferInstance, v', c • P, hP', ho'⟩) (σ := σ) hc rfl
-  have val : ∀ a : FinitePlaceCompletion v, Valued.v (F a) = Valued.v a := t.val
-  let e : CompletionUnits v ≃* CompletionUnits v' := ⟨(Units.mapEquiv F.toMulEquiv).toEquiv.subtypeEquiv fun a => by
-    rw [mem_completionUnits_iff_valued, mem_completionUnits_iff_valued, ← val]; rfl, fun a b => Subtype.ext (Units.ext (F.map_mul _ _))⟩
-  have he : ∀ a, (e a).1.1 = F a.1.1 := fun _ => rfl
-  have : CompactSpace (CompletionUnits v) := isCompact_iff_compactSpace.1 (isCompact_completionUnits v)
-  have ce : Continuous e.symm := Continuous.continuous_symm_of_equiv_compact_to_t2 (f := e.toEquiv)
-    (((Continuous.units_map F.toRingHom.toMonoidHom t.ex.1).comp continuous_subtype_val).subtype_mk _)
-  clear_value e
-  have ne' : v' ≠ v := fun e => ne (by rw [ho, ho', e])
-  have tors : ∀ (x : kˣ) (a : CompletionUnits v) (b : CompletionUnits v'), IsIntegral ℤ x.1 → IsIntegral ℤ x⁻¹.1 → a.1.1 = algebraMap k _ x.1 →
-      b.1.1 = algebraMap k _ x.1 → l a / l (e.symm b) = 1 := fun x a b i1 i2 ha hb => by
-    have hb' : (e.symm b).1.1 = algebraMap k _ (σ.symm x.1) := F.injective (by
-      rw [← he, e.apply_symm_apply, hb]
-      exact ((t.ex.2 _).trans (congrArg (algebraMap k (FinitePlaceCompletion v')) (σ.apply_symm_apply _))).symm)
-    obtain ⟨n, n0, hn⟩ := Embeddings.pow_eq_one_of_norm_eq_one k ℂ (i1.mul (map_isIntegral_int σ.symm i2)) fun φ => by
-      rw [map_mul, norm_mul, ← cm φ (σ.symm _)]; simp
-    rw [← map_div, ← pow_eq_one_iff_left n0.ne', ← map_pow, ← l.map_one]
-    refine congrArg l (Subtype.ext (Units.ext ?_))
-    simpa only [map_pow, map_mul, map_one, map_inv₀, Units.val_inv_eq_inv_val, ← ha, ← hb', Subgroup.coe_pow, Subgroup.coe_mul, Subgroup.coe_inv,
-      div_eq_mul_inv, Units.val_pow_eq_pow_val, Units.val_mul, Subgroup.coe_one, Units.val_one] using congrArg (algebraMap k (FinitePlaceCompletion v)) hn
-  obtain ⟨θ, hθ, h1, h2⟩ := exists_char (Z := Multiplicative ℤ_[p]) (v := fun b : Bool => b.rec v' v) (Bool.injective_iff.2 ne')
-    (fun b => match b with | true => l | false => (l.comp e.symm.toMonoidHom)⁻¹)
-    (by rintro (_ | _); exacts [(hl.comp ce).inv, hl])
-    fun x u i1 i2 hu => by rw [Fintype.prod_bool]; exact (div_eq_mul_inv _ _).symm.trans (tors x _ _ i1 i2 (hu true) (hu false))
-  refine ⟨θ, hθ, fun g hg g' eg => ?_, fun Q hQ a b => h2 Q hQ (by rintro (_ | _); exacts [b.trans_eq ho', a.trans_eq ho])⟩
-  have hg' : g'.1 ∈ Ine (c • P) := fun x => by
-    show g'.1 • x - x ∈ c • P
-    simpa [Ideal.mem_pointwise_smul_iff_inv_smul_mem, eg, mul_smul, smul_sub] using hg (c⁻¹ • x)
-  have r : recI v' _ hP' ho' g' hg' = e (recI v P hP ho g hg) := by
-    obtain ⟨⟨w, hw⟩, a, b⟩ := t.rc ClassFieldsTheory.classFieldTheory_of_reciprocity ⟨g, localInertiaGroup_le_weilGroup ⟨hg, g.2⟩⟩
-    obtain rfl : w = g'.1 := a.trans eg.symm
-    refine Subtype.ext (Units.ext ?_)
-    rw [he]; exact congrArg Units.val b
-  have a : θ g = l (recI v P hP ho g hg) ^ classNo k := h1 true P hP ho g hg
-  have b : θ g' = (l (e.symm (recI v' _ hP' ho' g' hg')))⁻¹ ^ classNo k := h1 false _ hP' ho' g' hg'
-  rw [a, b, r, e.symm_apply_apply, inv_pow, div_inv_eq_mul, pow_mul, pow_two]
-
-theorem exists_anticyclotomic_characters {F : Fld} [NumberField F] (hle : Gal k ≤ Gal F) (h2 : (Gal k).relIndex (Gal F) = 2)
-    (hc : ∀ c : G, IsComplexConjugation₆ c → c ∈ Gal F ∧ c ∉ Gal k) {P : Ideal Zb} (hP : P.IsMaximal) (hv : (p : Zb) ∈ P)
-    (hs : Dec P ⊓ Gal F ≤ Gal k) {n : ℕ} (hn : n ≤ (Gal k).relIndex (Dec P)) :
-    ∃ (g : Fin n → Gal k) (a : Fin n → Gal k →ₜ* Multiplicative ℤ_[p]), (∀ i, (g i).1 ∈ Ine P) ∧
-      (∀ i j, a i (g j) = 1 ↔ i ≠ j) ∧
-      (∀ i, ∀ c ∈ Gal F, c ∉ Gal k → ∀ x y : Gal k, y.1 = c * x * c⁻¹ → a i y = (a i x)⁻¹) ∧
-      ∀ i (Q : Ideal Zb), Q.IsMaximal → (∀ s ∈ Gal F, s • P ≠ Q) → ∀ x : Gal k, x.1 ∈ Ine Q → a i x = 1 := by
-  have le : F ≤ k := by
-    rw [← InfiniteGalois.fixedField_fixingSubgroup k]; exact (IntermediateField.le_iff_le _ _).2 hle
-  obtain ⟨σ, q⟩ := exists_isQuadraticWithConj le h2
-  obtain ⟨c, c1, c2⟩ := q.ex
-  have cm : ∀ (φ : k →+* ℂ) x, ‖φ (σ x)‖ = ‖φ x‖ := fun φ x => by
-    obtain ⟨j, hj⟩ := WeilDeligneTheory.R.ext_emb (algebraMap k Qb) φ
-    obtain ⟨s, e⟩ := exists_complexConjugation₄ j
-    simp [← hj, q.res s (hc s ⟨j, e⟩).1 (hc s ⟨j, e⟩).2, e]
-  obtain ⟨v, ho⟩ : ∃ w : HeightOneSpectrum (𝓞 k), P.under (𝓞 k) = w.asIdeal := ⟨(ptP k inferInstance P hP).v, rfl⟩
-  have hp := (WeilDeligneTheory.R.mem_over ho).1 hv
-  obtain ⟨u, l, hl, d⟩ := local_rank hp (hn.trans ((NormFunctor.RationalBaseGalois.degree_eq₂ hp hP ho).trans (Subgroup.inf_relIndex_left _ _)).ge)
-  choose g hg eg using fun i => inertiaReciprocity_surjective v P hP ho (u i)
-  have hP' := WeilDeligneTheory.A.max_smul hP c
-  choose θ hθ θ1 θ2 using fun i => exists_pair (q.res c c1 c2) cm v P hP ho (fun e => by
-    obtain ⟨t, ht, e⟩ := trans_primes k (c • P) P e
-    exact c2 ((mul_mem_cancel_left ht).1 (hs ⟨(mul_smul t c P).trans e.symm, mul_mem (hle ht) c1⟩))) (l i) (hl i)
-  let C : Gal k →* Gal k := ((MulAut.conj c).toMonoidHom.comp (Gal k).subtype).codRestrict _ fun x => conj_mem_gal_of_relIndex_two h2 le c1 x.2
-  have hC : ∀ x, (C x).1 = c * x * c⁻¹ := fun _ => rfl
-  have cC : Continuous C := Continuous.subtype_mk (f := fun x : Gal k => c * x * c⁻¹) (by fun_prop) _
-  have inner : ∀ i, ∀ t ∈ Gal k, ∀ x y : Gal k, y.1 = t * x * t⁻¹ → θ i y = θ i x := fun i t ht x y e => by
-    rw [show y = ⟨t, ht⟩ * x * ⟨t, ht⟩⁻¹ from Subtype.ext e]; simp
-  have unr : ∀ i (Q : Ideal Zb), Q.IsMaximal → (∀ s ∈ Gal F, s • P ≠ Q) → ∀ x : Gal k, x.1 ∈ Ine Q → θ i x = 1 := fun i Q hQ h =>
-    θ2 i Q hQ (fun e => let ⟨t, ht, e⟩ := trans_primes k P Q e.symm; h t (hle ht) e.symm)
-      fun e => let ⟨t, ht, e⟩ := trans_primes k (c • P) Q e.symm; h (t * c) (mul_mem (hle ht) c1) (by rw [mul_smul, e])
-  refine ⟨g, fun i => ⟨θ i / (θ i).comp C, (hθ i).div' ((hθ i).comp cC)⟩, hg, fun i j => ?_, fun i s s1 s2 x y e => ?_, fun i Q hQ h x hx => ?_⟩
-  · show θ i (g j) / θ i (C (g j)) = 1 ↔ _
-    rw [θ1 i _ (hg j) _ (hC _), eg, pow_eq_one_iff_left (mul_ne_zero classNo_ne two_ne_zero), d]
-  · show θ i y / θ i (C y) = (θ i x / θ i (C x))⁻¹
-    rw [inv_div, inner i (s * c⁻¹) ((WeilDeligneTheory.A.mul_iff h2 s1 (inv_mem c1)).2 (by simp [s2, c2])) (C x) y (by rw [e, hC]; group),
-      inner i (c * s) ((WeilDeligneTheory.A.mul_iff h2 c1 s1).2 (by simp [s2, c2])) x (C y) (by rw [hC, e]; group)]
-  · show θ i x / θ i (C x) = 1
-    rw [unr i Q hQ h x hx, unr i (c • Q) (WeilDeligneTheory.A.max_smul hQ c) (fun s hs e => h (c⁻¹ * s) (mul_mem (inv_mem c1) hs) (by
-      rw [mul_smul, e, inv_smul_smul])) (C x) fun z => ?_, div_one]
-    show (C x).1 • z - z ∈ c • Q
-    simpa [Ideal.mem_pointwise_smul_iff_inv_smul_mem, hC, mul_smul, smul_sub] using hx (c⁻¹ • z)
 
 end ArtinSoluble.CFT

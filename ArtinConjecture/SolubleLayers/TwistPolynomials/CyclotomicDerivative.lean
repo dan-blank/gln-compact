@@ -14,9 +14,6 @@ theorem Sees.up [Fintype σ] {η : σ → C.UnitValuedFunctions} (h : C.Sees L Z
   have U (e) := CyclotomicDerivative.up hL hi r d (fun x a => u x (.inl a)) (u _ (.inr (hz e))) hq (gz e) (P e) (an e) (dv e)
   exact ⟨fun a b => ⟨fun e => ⟨_, hz e, (U e).1 (.inl ⟨a, b _ (hz e)⟩)⟩, fun e => (U e).2 a (b _ (hz e))⟩,
     fun a b e => ⟨_, hz e, (U e).1 (.inr ⟨a, b _ (hz e)⟩)⟩⟩
-theorem sees_layer (C : Ctx D) (hL : IsLayer D L) (l : Line D v) (hi : Inert D L v) (sv : v.Split D.K L) {z} (lz : Line D z) (gz : D.Good z)
-    (sz : z.Split D.K L) : C.Sees L (z.prime D.K) v :=
-  CyclotomicDerivative.sees_layer C hL l hi sv lz gz sz
 theorem exists_seesAll (C : Ctx D) (hL : IsLayer D L) (hw : Lines D L w c) (sp : ∀ i, c i = i → (w i).Split D.K L) (hF : Bdd F) :
     ∃ Z, C.SeesAll L Z w ∧ ∀ z ∈ Z, New F z ∧ z.Split D.K L :=
   CyclotomicDerivative.exists_seesAll C hL hw sp hF

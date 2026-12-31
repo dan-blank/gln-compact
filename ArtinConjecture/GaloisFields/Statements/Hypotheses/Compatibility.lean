@@ -23,9 +23,6 @@ def CompOne : Prop := AllL fun a _ r => AllF fun F _ _ => ∀ (χ : RamanujanSel
     (∀ y : F, e (algebraMap F _ y) = w.embedding y) → ∀ (z : ℂˣ) g,
       χ.φ (g * RamanujanSelberg.infinitePlaceEmbedding w e (RamanujanSelberg.blockScalarDiagonal χ.n z)) = ArchimedeanLanglandsParameter.complexQuasiCharacter k (t * I) z * χ.φ g
 def SmallSum : Prop := AllL fun _ _ r => AllF fun F _ _ => ∀ (S : RamanujanSelberg.RealIsobaricSum F) φ, IsSum S → OfSum r S φ → Small φ
-def RankinSelbergNice : Prop := AllL fun _ ε r => AllF fun F _ _ => ∀ (f g : RamanujanSelberg.Form F) φ ψ η, Sph f.φ → Sph g.φ →
-  OfForm r f φ → OfForm r g ψ → IsTensorFamily₃ φ ψ η → FamilySelfFunctionalEquation ε η ∧
-    ((∀ t : ℝ, ¬ EqAtAlmostAllPlaces (cuspFormDatum g) fun v m => star (cuspFormDatum f v m) * ((RamanujanSelberg.q v : ℝ) : ℂ) ^ (t * I * m)) → Nice ε η)
 def PartialRankinSelbergContinuation : Prop := AllF fun F _ _ => ∀ f g : RamanujanSelberg.Form F, Sph f.φ → Sph g.φ → ∃ G : ℂ → ℂ, MeromorphicOn G Set.univ ∧
   (∀ z : ℂ, 0 < z.re → G z = exp (Z (cuspFormDatum f) (cuspFormDatum g) z)) ∧ ∀ z : ℂ, z.re ≠ 0 → AnalyticAt ℂ G z
 def One : Prop := AllExt fun F K _ _ _ _ _ => Module.finrank F K = 1 →
@@ -55,14 +52,6 @@ def Dens : Prop := AllF fun F _ _ => ∀ (S : Finset (RamanujanSelberg.Pl F)) (B
   ((B : Set (RamanujanSelberg.Ad F)ˣ) = IdelesSupportedOn S → ∀ (C : Set B) (δ : ℝ), IsCompact C → 0 < δ →
     ∃ χ, IsUnitaryHeckeCharacter₇ χ ∧ ∀ y ∈ C, dist (χ y.1) (ξ y) < δ) ∧
   (IsCompact (B : Set (RamanujanSelberg.Ad F)ˣ) → ∃ χ, IsUnitaryHeckeCharacter₇ χ ∧ ∀ y : B, χ y.1 = ξ y)
-def Conv (tw : ℕ → ℕ) : Prop := AllL fun _ ε r => AllF fun F _ _ => ∀ (φ : Fam F) (S : Finset (RamanujanSelberg.Pl F)) (a : Dat F),
-  2 ≤ φ.n → Small φ → HasAutomorphicDeterminant r φ → HasDat φ a →
-  (∀ (σ : RamanujanSelberg.Form F) (ψ η : Fam F), Sph σ.φ → σ.n ≤ tw φ.n → OfForm r σ ψ → (∀ v ∈ S, (ψ.fin v).Unr) → IsTensorFamily₃ φ ψ η → Nice ε η) →
-  ∃ T : RamanujanSelberg.RealIsobaricSum F, (∀ i, Sph (T.f i).φ) ∧ EqAtAlmostAllPlaces a (isobaricSumDatum T) ∧ (S = ∅ → T.r = 1) ∧
-    (T.Unitary → ∃ θ, OfSum r T θ ∧ InfEq θ φ ∧ ∃ h : θ.n = φ.n, ∀ v ∉ S, (h ▸ θ.fin v : WD (lf v) φ.n).Iso (φ.fin v))
-def CogdellPiatetskiShapiroConverse₂ : Prop := Conv fun n => max 1 (n - 2)
-def CogdellPiatetskiShapiroConverseRankPred : Prop := Conv fun n => n - 1
-def ArthurClozelBaseChange : Prop := CyclicBaseChange.BaseChangeAny
 def ArthurClozelCompatibility : Prop := CyclicBaseChange.CyclicBaseChangeTotallyComplex ∧ SolubleTowers.BaseChange
 def CycAdm : Prop := AllExt fun F K _ _ _ _ _ => SolubleTowers.Admissible F → SolubleTowers.Admissible K → IsGalois F K → IsCyclic (K ≃ₐ[F] K) →
   (∀ f : RamanujanSelberg.Form F, Sph f.φ → ∃ S : RamanujanSelberg.RealIsobaricSum K, ExB f S) ∧ ∀ f : RamanujanSelberg.Form K, Sph f.φ → ∃ S : RamanujanSelberg.RealIsobaricSum F, ExI f S
@@ -74,17 +63,6 @@ def ConjTw {F K : Type} [Field F] [Field K] [NumberField K] [Algebra F K] (s : K
   ∀ᶠ w : RamanujanSelberg.Pl K in cofinite, ∀ w' : RamanujanSelberg.Pl K, w'.asIdeal = s • w.asIdeal → ∀ m, 0 < m → b w' m = c w m
 def Inv (F : Type) {K : Type} [Field F] [Field K] [NumberField K] [Algebra F K] (b : Dat K) : Prop :=
   ∀ s : K ≃ₐ[F] K, ConjTw s b b
-def CycDesc : Prop := AllExt fun F K _ _ _ _ _ => IsGalois F K → IsCyclic (K ≃ₐ[F] K) →
-  ∀ P : RamanujanSelberg.Form K, Sph P.φ → Inv F (cuspFormDatum P) → ∃ π : RamanujanSelberg.Form F, Sph π.φ ∧ EqAtAlmostAllPlaces (res K (cuspFormDatum π)) (cuspFormDatum P)
-def Desc (F : Type) {L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L] (P : RamanujanSelberg.Form L)
-    (π : RamanujanSelberg.Form F) (χ : RamanujanSelberg.Form L) : Prop :=
-  Sph π.φ ∧ Sph χ.φ ∧ χ.n = 1 ∧ Inv F (cuspFormDatum χ) ∧ EqAtAlmostAllPlaces (res L (cuspFormDatum π)) (cuspFormDatum P * cuspFormDatum χ)
-def ClozelRajanSolubleTorsor : Prop := AllExt fun F L _ _ _ _ _ => IsGalois F L → Group.IsSolvable (L ≃ₐ[F] L) →
-  ∀ P : RamanujanSelberg.Form L, Sph P.φ → Inv F (cuspFormDatum P) → (∃ π χ, Desc F P π χ) ∧
-    ∀ π χ π' χ', Desc F P π χ → Desc F P π' χ' → ∃ ψ : RamanujanSelberg.Form F, ψ.n = 1 ∧ Sph ψ.φ ∧
-      EqAtAlmostAllPlaces (cuspFormDatum π') (cuspFormDatum π * cuspFormDatum ψ) ∧ EqAtAlmostAllPlaces (cuspFormDatum χ') (cuspFormDatum χ * res L (cuspFormDatum ψ)) ∧
-      ∀ ψ' : RamanujanSelberg.Form F, ψ'.n = 1 → Sph ψ'.φ → EqAtAlmostAllPlaces (cuspFormDatum π') (cuspFormDatum π * cuspFormDatum ψ') →
-        EqAtAlmostAllPlaces (cuspFormDatum χ') (cuspFormDatum χ * res L (cuspFormDatum ψ')) → Pair.Near ψ ψ'
 def LocConv : Prop := AllL fun _ ε _ => ∀ (x : LocalCorrespondence.LF) (D : LocalCorrespondence.Ms x) (n : ℕ) (V V' : WD x n) Φ, 2 ≤ n → V.Irr → V'.Irr →
   LocalCorrespondence.LF.deg Φ = -1 → (∀ w, (V.ρ w).det = (V'.ρ w).det) →
   (∀ (m : ℕ) (W : WD x m) (U U' Ud Ud' : WD x (n * m)), m < n → W.Irr → V.IsTensorProductWD W U → V'.IsTensorProductWD W U' → U.IsDual Ud → U'.IsDual Ud' →

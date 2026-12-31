@@ -49,34 +49,4 @@ theorem exists_contraction [Module.Projective R₀ M] (dg : IsDifferentialGraded
   simp only [Module.End.mul_apply, hD] at c
   simp only [pow_succ', Module.End.mul_apply, hν, c]; abel
 
-theorem htpy_of_exact {p N : ℕ} [Fact p.Prime] {K : Type} [Field K] [NumberField K] [CommRing R] [Algebra ℤ_[p] R] [Algebra R₀ R] [Module.Free R₀ R]
-    (X : Side p K) {S A} {δ : Fin N → (Af K)ˣ →* Rˣ} (hδ : IsChar p S δ) (hA : X.IsSupp S A)
-    (ex : ∀ n > B, ExactAt (X.ord S δ A (R ⊗[R₀] (R₀ ⧸ Ring.jacobson R₀))).Ch n) :
-    ∃ h : (X.ord S δ A R).Ch →+ (X.ord S δ A R).Ch, Deg 1 h ∧ (∀ (r : R₀) x, h (algebraMap R₀ R r • x) = algebraMap R₀ R r • h x) ∧
-      ∀ n > B, ∀ x ∈ DifferentialGrading.X n, x = d (h x) + h (d x) := by
-  let _ := Module.compHom (X.ord S δ A R).Ch (algebraMap R₀ R)
-  have : IsScalarTower R₀ R (X.ord S δ A R).Ch := .of_algebraMap_smul fun _ _ => rfl
-  have v : (X.ord S δ A R).Valid := X.valid_sys
-  obtain ⟨s, hs⟩ := (v.projective fun s _ => have := (X.free_stalk hδ hA hA s).1; inferInstance).out
-  have : Module.Projective R₀ (X.ord S δ A R).Ch := .of_split (s.restrictScalars R₀) ((Finsupp.linearCombination R id).restrictScalars R₀) (LinearMap.ext hs)
-  refine (exists_contraction (R₀ := R₀) (B := B) { v.isDifferentialGraded₂ with
-    d_smul := fun r => v.isDifferentialGraded₂.d_smul (algebraMap R₀ R r), smul_mem := fun r => v.isDifferentialGraded₂.smul_mem (algebraMap R₀ R r) } ?_).elim
-    fun h u => ⟨h.toAddMonoidHom, u.1, h.map_smul, u.2⟩
-  generalize Ring.jacobson R₀ = J at *
-  obtain ⟨E, hE⟩ := X.exists_tensor (W := R ⊗[R₀] (R₀ ⧸ J)) hδ hA
-  have m : (X.ord S δ A R).IsMap (X.ord S δ A (R ⊗[R₀] (R₀ ⧸ J))) id id fun f a => f a • 1 ⊗ₜ 1 :=
-    ⟨fun _ _ => rfl, fun _ _ => ⟨fun _ _ _ _ => funext fun _ => add_smul .., fun _ _ _ => funext fun _ => mul_smul ..⟩, fun _ _ _ _ _ => rfl,
-      fun _ _ _ m => BorelIwasawa.smul_mem_ps X m _, fun _ _ _ _ z a m => smul_eq_zero_of_left (z a (by simpa using m)) _⟩
-  have hom := m.isHom v X.valid_sys
-  rw [show Sys.map _ _ _ _ = E.toLinearMap ∘ₗ TensorProduct.mk R _ _ ((1 : R) ⊗ₜ[R₀] (1 : R₀ ⧸ J)) from
-    Sys.hom_ext fun s _ f hf => (m.map_of hf).trans (by rw [List.map_id]; exact (hE _ s f hf).symm)] at hom
-  obtain ⟨L, hom⟩ : ∃ L : (X.ord S δ A R).Ch ⧸ (J • ⊤ : Submodule R₀ (X.ord S δ A R).Ch) ≃+ (X.ord S δ A (R ⊗[R₀] (R₀ ⧸ J))).Ch,
-      IsHom 0 fun x => L (Submodule.Quotient.mk x) :=
-    ⟨(TensorProduct.tensorQuotEquivQuotSMul _ J).symm.toAddEquiv.trans ((TensorProduct.AlgebraTensorModule.cancelBaseChange R₀ R R _ _).symm ≪≫ₗ
-      TensorProduct.comm R _ _ ≪≫ₗ E).toAddEquiv, hom⟩
-  intro n lt x mx c
-  obtain ⟨y, hy⟩ := ex n lt _ (add_zero n ▸ hom.deg mx) (by rw [hom.comm, (Submodule.Quotient.mk_eq_zero _).2 c, map_zero])
-  obtain ⟨y, rfl⟩ := L.surjective.comp (Submodule.Quotient.mk_surjective _) y
-  exact ⟨y, (Submodule.Quotient.eq _).1 (L.injective (hy.symm.trans (hom.comm y)))⟩
-
 end ArtinAllFields.Cx.Bd

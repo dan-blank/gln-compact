@@ -65,13 +65,6 @@ theorem gauss_degenerate {U : J → Submodule k (J → k)} {H : J → Matrix J J
 variable (hk : Module.finrank ℚ k = 2) (hσ : ¬ ComplexEmbedding.IsReal σ)
 include hk hσ
 
-theorem theta_le [Fintype I] {U : I → Submodule k (J → k)} {H : I → Matrix J J ℂ} (hH : ∀ i, IsForm σ (U i) (H i)) (h : iInf U = ⊥)
-    (hϕ : IsThetaAdmissible 1 (Set.range U) ϕ) (R : MvPolynomial (J ⊕ J) ℂ) (n : ℕ) : ∃ C : ℝ, ∃ ε > 0, ∀ t : I → ℝ, (∀ i, 0 < t i) →
-      ‖∑' l : J → k, ϕ l * R.eval (Sum.elim (σ ∘ l) (star (σ ∘ l))) * Complex.exp (-herm (∑ i, (t i : ℂ) • H i) (σ ∘ l) (σ ∘ l))‖ ≤
-        C * ‖(∑ i, (t i : ℂ) • H i).det‖ ^ n * Real.exp (-ε * ∑ i, t i) := by
-  obtain ⟨C, ε, e0, h⟩ := Th.theta hk hσ hH h hϕ R n
-  exact ⟨C, ε, e0, fun t ht => (h t ht).elim fun x h => h.1.tsum_eq ▸ h.2⟩
-
 theorem Th.decays [Fintype I] {U : I → Submodule k (J → k)} {H : I → Matrix J J ℂ} (hH : ∀ i, IsForm σ (U i) (H i)) (h : iInf U = ⊥)
     (hϕ : IsThetaAdmissible 1 (Set.range U) ϕ) : Decays (σ ∘ ·) ϕ H := fun R => by
   have := theta hk hσ hH h hϕ R 0

@@ -46,20 +46,6 @@ def hp (Tw : Tower k) (Δ : Dat k) (Y₀ Y : ℝ) (t : Tw.Dat) (u : ℂ) : ℂ :
 end moments
 def Vol {k : DworkFamily.St.Fld} [NumberField k] [IsCMField k] (Tw : FieldTowers.Tower2 k) (e : ℕ) : ℝ :=
   Tw.T e ^ (((Tw.N * (Tw.N + 1) : ℕ) : ℝ) / 4)
-def High : Prop := ∀ (k : DworkFamily.St.Fld) [NumberField k] [IsCMField k], FieldTowers.BaseField' k →
-  ∀ (Δ : Dat k) (ϑ β : ℝ) (A : ℕ), 0 < β → 8 * β ≤ ϑ → Bd ϑ Δ → (Summable fun p => ‖term Δ Δ (-(8 * β : ℝ)) p‖) → 1 ≤ A →
-  ∃ N₀ : ℕ, ∀ N ≥ N₀, ∃ g₀ : ℕ, ∀ Tw : FieldTowers.Tower2 k, Tw.N = N → g₀ ≤ Tw.Gap → ∀ η : ℝ, 0 < η → ∃ e₀ : ℕ, ∀ e ≥ e₀,
-    ∀ 𝒢 : Finset Tw.Dat, (𝒢 : Set Tw.Dat) ⊆ Tw.Floor e → ∀ u : ℂ, u.re = -β →
-      ∑ t ∈ 𝒢, ‖hp Tw.toTower Δ (Tw.T e ^ (1 / 4 : ℝ)) (Tw.X e ^ ((A : ℝ) / 2)) t u‖ ^ 2 ≤ η * Vol Tw e
-def Low : Prop := ∀ (k : DworkFamily.St.Fld) [NumberField k] [IsCMField k], FieldTowers.BaseField' k → ∀ Tw : FieldTowers.Tower2 k, 3 ≤ Tw.N →
-  ∃ (C : ℝ) (M : PS Tw.toTower → ℂ) (e₀ : ℕ), ∀ e ≥ e₀, ∀ 𝒢 : Finset Tw.Dat, (𝒢 : Set Tw.Dat) ⊆ Tw.Floor e →
-    ∀ (s : Finset (PS Tw.toTower)) (b : PS Tw.toTower → ℂ), (∀ p ∈ s, 0 < p.2 ∧ RamanujanSelberg.q p.1.1 ^ p.2 ≤ Tw.T e ^ (1 / 4 : ℝ)) →
-    ∑ t ∈ 𝒢, ‖∑ p ∈ s, b p * (ps (t p.1) p.2 - M p)‖ ^ 2 ≤
-      C * Vol Tw e * ∑ᶠ w : {w : RamanujanSelberg.Pl k // w ∉ Tw.S}, (∑ p ∈ s with p.1 = w, ‖b p‖) ^ 2
-def Dom : Prop := ∀ (k : DworkFamily.St.Fld) [NumberField k] [IsCMField k], FieldTowers.BaseField' k → ∀ Tw : FieldTowers.Tower2 k, 3 ≤ Tw.N →
-  ∀ (s : Finset (PS Tw.toTower)) (b : PS Tw.toTower → ℂ) (M δ : ℝ), (∀ p ∈ s, 0 < p.2 ∧ RamanujanSelberg.q p.1.1 ^ p.2 = M) →
-  (∃ p ∈ s, b p ≠ 0) → 0 < δ → ∃ c : ℝ, 0 < c ∧ ∃ e₀ : ℕ, ∀ e ≥ e₀, ∀ 𝒢 : Finset Tw.Dat, (𝒢 : Set Tw.Dat) ⊆ Tw.Floor e →
-    ∀ z : ℂ, (∀ t ∈ 𝒢, ‖∑ p ∈ s, b p * ps (t p.1) p.2 - z‖ ≤ c) → (𝒢.card : ℝ) ≤ δ * Vol Tw e
 def Moments : Prop := ∀ (k : DworkFamily.St.Fld) [NumberField k] [IsCMField k], FieldTowers.BaseField' k →
   ∀ (Δ : Dat k) (ϑ β : ℝ) (A : ℕ), 0 < β → 8 * β ≤ ϑ → Bd ϑ Δ → (Summable fun p => ‖term Δ Δ (-(8 * β : ℝ)) p‖) → 1 ≤ A →
   ∃ N₀ : ℕ, ∀ N ≥ N₀, ∃ g₀ : ℕ, ∀ Tw : FieldTowers.Tower2 k, Tw.N = N → g₀ ≤ Tw.Gap → ∀ δ : ℝ, 0 < δ →

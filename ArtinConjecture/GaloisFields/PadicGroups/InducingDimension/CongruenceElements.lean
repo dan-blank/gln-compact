@@ -23,8 +23,6 @@ def IntegralCongruenceSubgroup (π : O) (m : ℕ) : Subgroup (GL (Fin n) O) wher
     rw [smul_neg, ← smul_mul_assoc, ← h]
     abel
 
-theorem mem_Kl {π : O} {m : ℕ} {g : GL (Fin n) O} : g ∈ IntegralCongruenceSubgroup π m ↔ ∃ X, g.val = 1 + π ^ m • X := Iff.rfl
-
 theorem Kl_mono {π : O} {m m' : ℕ} (h : m ≤ m') : IntegralCongruenceSubgroup (n := n) π m' ≤ IntegralCongruenceSubgroup π m := by
   rintro g ⟨X, hX⟩
   refine ⟨π ^ (m' - m) • X, ?_⟩

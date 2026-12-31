@@ -9,10 +9,6 @@ variable {I A B : Type} [Fintype I] [DecidableEq I] [CommRing B]
 section Alg
 variable {R : I → Subring B} {u v : I → B} {c c' : Matrix I I B}
 
-theorem dot_mul_det (h : IsCof R u c) {a : I → B} (ha : ∀ i k, a i ∈ R k) : (a ⬝ᵥ u) * c.det ∈ triv R := by
-  rw [mul_comm, ← cramer_one h.one]
-  exact sum_mem fun k _ => h.update_mem fun j => ha j k
-
 variable {H : Type} [CommRing H] (φ : H →+* B) (hφ : ∀ h k, φ h ∈ R k)
 
 def ann (b : B) : Ideal H where

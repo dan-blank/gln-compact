@@ -112,13 +112,4 @@ theorem contDiffAt_Psi (s : ℂ) (b c : X.δ) {ζ₀ : X.ι → ℂ} (h0 : ζ₀
     exact (((Complex.contDiffAt_log h0.2).comp ζ₀ hpd.contDiffAt).mul contDiffAt_const).cexp
   exact (hcp.mul ((contDiff_sum_trace_mat X).contDiffAt.neg.cexp)).mul (contDiffAt_Qt_entry X b c h0)
 
-theorem isOpen_Og : IsOpen (Og X) := by
-  have hpd : Continuous (pd X) := (contDiff_prod fun σ _ => contDiff_det_mat X σ).continuous
-  refine IsOpen.inter ?_ (Complex.isOpen_slitPlane.preimage hpd)
-  have he : {ζ : X.ι → ℂ | ∀ σ, (mat X ζ σ).det ≠ 0} = ⋂ σ, {ζ | (mat X ζ σ).det ≠ 0} := by
-    ext; simp
-  change IsOpen {ζ : X.ι → ℂ | ∀ σ, (mat X ζ σ).det ≠ 0}
-  rw [he]
-  exact isOpen_iInter_of_finite fun σ => (contDiff_det_mat X σ).continuous.isOpen_preimage _ isOpen_ne
-
 end ArtinGaloisProofs.FiberIntegralDerivative

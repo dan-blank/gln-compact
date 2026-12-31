@@ -84,8 +84,6 @@ abbrev Abs := T.H (∅ : Set X)
 
 abbrev out (f : C(X, Y)) {B : Set Y} : T.H B →+ T.Abs X := T.map f ∅ B (mapsTo_empty _ _)
 
-theorem out_map (f : C(X, Y)) (g : C(Y, Z)) {B C h} (z) : T.out f (T.map g B C h z) = T.out (g.comp f) z := T.map_map z
-
 theorem map_congr {f g : C(X, Y)} {A B hf hg y} (h : ∀ x, f x = g x) : T.map f A B hf y = T.map g A B hg y := by
   obtain rfl := ContinuousMap.ext h; rfl
 

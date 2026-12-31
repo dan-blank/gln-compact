@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Purity.Lemmas
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.BaseChange.FormComparison
 import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Parameters.BaseChangeEulerRoots
 import ArtinConjecture.SolubleLayers.ZetaCocycles.CentralWeil
-import ArtinConjecture.SolubleLayers.ZetaCocycles.InducedUnramified
 import ArtinConjecture.SolubleLayers.ZetaCocycles.Schmidt
 set_option synthInstance.maxHeartbeats 200000
 set_option maxHeartbeats 400000

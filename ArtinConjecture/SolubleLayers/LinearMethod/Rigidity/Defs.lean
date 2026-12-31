@@ -46,14 +46,6 @@ structure Step (φ : H' →* H) (a : Finset Q → K) (A : Finset (Q × H) → K)
   linked : (∃ V : ValuationSubring K, (∀ J, a J ∈ V) ∧ (∀ J, A J ∈ V) ∧ (∀ J, A' J ∈ V) ∧ V.valuation (Nat.card φ.ker) < 1 ∧
       ∀ q q', q ≠ q' → 1 ≤ V.valuation (br a q q')) ∨ ∀ x y, x.1 ≠ y.1 → ∑ s, br (b s) x y ≠ 0
 
-structure PassesThroughSplitInertPrimes (φ : H' →* H) (A : Finset ((Q ⊕ Z) × H) → K) (A' : Finset (Q × H' ⊕ Z × H) → K)
-    (b : σ → Finset (Q × H) → K) : Prop where
-  large : large (Fintype.card H) ≤ Fintype.card Z
-  matrix : ∃ M : Matrix _ _ K, pminor M = A'
-  inv : ∀ δ : φ.ker, part (Sum.map (Prod.map id (δ.1 * ·)) id) A' = A'
-  artin : ∀ (t : Q × H → K) (u : Z × H → K), ev A' (Sum.elim (t ∘ Prod.map id φ) u) =
-    ev A (Sum.elim t (fun z => Nat.card φ.ker * u z) ∘ Equiv.sumProdDistrib Q Z H) * ∏ s, ev (b s) t
-
 def branch (ω : H →* ℤˣ) : Matrix Q Q K := of fun q q' => ∑ y, G (q, 1) (q', y) * (ω y : ℤ)
 
 end ArtinSoluble.L.GaugeRigidity

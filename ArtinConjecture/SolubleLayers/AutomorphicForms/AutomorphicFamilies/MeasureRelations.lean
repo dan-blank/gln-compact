@@ -21,15 +21,6 @@ theorem norm_le {M B : ℝ} (l : ∀ x, ‖F x‖ ≤ M) (k : ∀ x, ‖d x‖ �
   (norm_integral_le_of_norm_le_const (.of_forall fun x => (norm_mul_le_of_le (l x) (k x)).trans ((mul_one M).trans_le (le_abs_self M)))).trans
     (mul_le_mul_of_nonneg_left (ENNReal.toReal_le_of_le_ofReal (abs_nonneg _) (h.trans (ENNReal.ofReal_le_ofReal (le_abs_self _)))) (abs_nonneg _))
 
-theorem re_eq_one (m : Measurable d) (k : ∀ x, ‖d x‖ ≤ 1) {G : Type} [MeasurableSpace G] {μ : Measure G} {w : G → ℂ} (hw : MemLp w 2 μ)
-    (e : ∫ x, d x ∂ν = ∫ g, w g * star (w g) ∂μ) (l : ν .univ ≤ eLpNorm w 2 μ * eLpNorm w 2 μ) : ∀ᵐ x ∂ν, (d x).re = 1 := by
-  have I := boundedMeasurable_integrable₂ ν f ⟨m, _, k⟩
-  have k (x) : RCLike.re (d x) ≤ 1 := (RCLike.re_le_norm _).trans (k x)
-  refine (integral_eq_iff_of_ae_le I.re (integrable_const 1) (.of_forall k)).1 ((integral_mono I.re (integrable_const 1) k).antisymm ?_)
-  have : inner ℂ hw.toLp hw.toLp = ∫ g, w g * star (w g) ∂μ := integral_congr_ae (hw.coeFn_toLp.mono fun _ e => congrArg (fun z => z * star z) e)
-  rw [integral_re I, e, ← this, inner_self_eq_norm_mul_norm]
-  simpa [Measure.real] using ENNReal.toReal_mono (ENNReal.mul_lt_top hw.eLpNorm_lt_top hw.eLpNorm_lt_top).ne l
-
 include f'
 theorem exists_add (m : Measurable d) (k : ∀ x, ‖d x‖ ≤ 1) (m' : Measurable d') (k' : ∀ x, ‖d' x‖ ≤ 1) : ∃ e : X → ℂ, Measurable e ∧ (∀ x, ‖e x‖ ≤ 1) ∧
     ∀ F, Integrable F ν → Integrable F ν' → ∫ x, F x * e x ∂(ν + ν') = ∫ x, F x * d x ∂ν + ∫ x, F x * d' x ∂ν' := by

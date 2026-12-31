@@ -29,6 +29,5 @@ def UnitImageFiniteIndex : Prop := ∀ (B : Base) (D : Datum B) (A : F0 D), ∀ 
   (Subgroup.closure {y : A.Wax | ∃ (v : D.P) (x : (v.1.adicCompletionIntegers D.F)ˣ), Rel A ar v x y}).FiniteIndex
 
 def N_join : Prop := LocWd → LocTot → UnitImageInjectiveModTorsion → UnitImageFiniteIndex → AxisWeightMapImplication
-def InjectiveModTorsionOfLocalLanglands : Prop := LocalCorrespondence.LLC → UnitImageInjectiveModTorsion
 def FiniteIndexOfLocalLanglands : Prop := LocalCorrespondence.LLC → UnitImageFiniteIndex
 end ArtinGalois.Fam.AxisClassFieldTheory

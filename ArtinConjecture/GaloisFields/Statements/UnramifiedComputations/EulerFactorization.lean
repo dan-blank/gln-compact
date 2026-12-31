@@ -32,9 +32,5 @@ def WtU : Prop := Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O 
 
 def XWt : Prop := ArtinGalois.PW.A4true → ArtinGalois.AsaiFamilyMasses.L1D → ArtinGalois.PW.PlAx → ArtinGalois.BaseChangeLemmaOfInputs.EllPar → ArtinGalois.BaseChangeLemmaOfInputs.SphericalCuspFormTranslate → ArtinGalois.BaseChangeLemmaOfInputs.WeylSU →
   ArtinGalois.BaseChangeLemmaOfInputs.WeylIntegrationSymplectic → WtU
-def KirillovWitnessesOfInputs : Prop := ArtinGalois.PW.A4true → ArtinGalois.AsaiFamilyMasses.L1D → ArtinGalois.PW.PlAx → ArtinGalois.BaseChangeLemmaOfInputs.EllPar → ArtinGalois.BaseChangeLemmaOfInputs.SphericalCuspFormTranslate → ArtinGalois.BaseChangeLemmaOfInputs.WeylSU →
-  ArtinGalois.BaseChangeLemmaOfInputs.WeylIntegrationSymplectic → KirillovWitnessesNormalised
-
 def UnramifiedComputationOfFactors : Prop := RankinSelbergResiduePos → AsFac → RankinSelbergFactorisation → WtU → Unr2Y
-def KirillovWitnessImplication : Prop := ArtinGalois.BaseChangeLemmaOfInputs.EllPar → ArtinGalois.BaseChangeLemmaOfInputs.SphericalCuspFormTranslate → KirillovWitnessesNormalised
 end ArtinGalois.AutomorphicHeckeAnalysis.AsaiEulerFactorisation

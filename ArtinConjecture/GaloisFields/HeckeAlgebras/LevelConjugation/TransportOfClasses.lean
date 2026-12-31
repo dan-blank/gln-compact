@@ -22,16 +22,6 @@ def trI : AdelicCochain K N ℂ δ →ₗ[ℂ] AdelicCochain K N ℂ δ where
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-theorem transportInv_transport₂ (θ : AdelicCochain K N ℂ δ) : trI a (tr a θ) = θ := by
-  funext s b
-  show θ s (b * a * a⁻¹) = θ s b
-  rw [mul_inv_cancel_right]
-
-theorem transport_transportInv₂ (θ : AdelicCochain K N ℂ δ) : tr a (trI a θ) = θ := by
-  funext s b
-  show θ s (b * a⁻¹ * a) = θ s b
-  rw [inv_mul_cancel_right]
-
 theorem cob_tr (θ : AdelicCochain K N ℂ δ) : cob (tr a θ) = tr a (cob θ) := by
   funext s b
   show cob (fun t b => θ t (b * a⁻¹)) s b = cob θ s (b * a⁻¹)

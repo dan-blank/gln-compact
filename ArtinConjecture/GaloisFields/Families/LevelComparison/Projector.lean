@@ -55,11 +55,6 @@ theorem listComposition_split (S : Set (X ⟶ X)) (hS : ∀ a ∈ S, ∀ b ∈ S
   refine (lprod_comm a _ fun b hb => ?_).symm
   exact hS b (hl b (List.mem_of_mem_erase hb)) a (hl a ha)
 
-theorem compPow_smul (φ : X ⟶ X) (s : R) : ∀ r, pw (s • φ) r = s ^ r • pw φ r
-  | 0 => by simp [pw]
-  | r + 1 => by
-    rw [pw, pw, compPow_smul φ s r, Linear.smul_comp, Linear.comp_smul, smul_smul, pow_succ]
-
 theorem compPow_comm_of_smul_comm (g a a' : X ⟶ X) (s : R) (h : g ≫ a' = s • (a ≫ g)) :
     ∀ r, g ≫ pw a' r = s ^ r • (pw a r ≫ g)
   | 0 => by simp [pw]

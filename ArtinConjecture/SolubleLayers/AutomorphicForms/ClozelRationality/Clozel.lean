@@ -104,5 +104,4 @@ theorem twistedRegAlgConjugateExists_holds (L : NumberFieldOddRank) [IsTotallyCo
   rw [e, ArtinGalois.ZCoh.ev, ArtinGalois.ZCoh.ev, esymm_map, map_mul, hd, pow_add, ← mul_pow, ← Complex.ofReal_mul, RamanujanSelberg.q, Real.mul_self_sqrt (Nat.cast_nonneg _),
     Complex.ofReal_natCast, map_pow, map_natCast]
 
-theorem twistedConjugateTotallyComplex_holds : ArtinGalois.ZCoh.TwistedConjugateTotallyComplex := fun L _ _ _ _ => twistedRegAlgConjugateExists_holds L
 end ArtinSoluble.X.Clozel

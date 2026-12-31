@@ -18,7 +18,6 @@ def FamilyRankConstancy : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B) (H :
     ((∃ v ∈ C.GeneralizedEigenvectorsAtPoint (f.comp (prT D c n)) D.β, C.hY (f.comp (prT D c n)) h D.β *ᵥ v ∉ C.Bc (f.comp (prT D c n)) D.β) ↔
       (∃ v ∈ C.GeneralizedEigenvectorsAtPoint (f0.comp (prT D c n)) D.β, C.hY (f0.comp (prT D c n)) h D.β *ᵥ v ∉ C.Bc (f0.comp (prT D c n)) D.β)) ∧
     C.hdim (f.comp (prT D c n)) D.β = C.hdim (f0.comp (prT D c n)) D.β
-def RankConstancyOfInputs : Prop := StrongMultiplicityOneHypothesis → OccurringPointsClosed → SimplePointLifting → SimplePointIdealCorollary → FiniteOrderSimplePointStructure → BoundedSeqSimpleRootLift → FamilyRankConstancy
 def FamilyToralOfRankConstancy : Prop := StrongMultiplicityOneHypothesis → SimplePointLifting → FormsAreSimplePoints → FiniteOrderSimplePointStructure → FamilyRankConstancy → ToralClassicalOfDense
 
 def AnchorFamilyExistsUnique : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B) (H : Type) (C : Cx D c H), C.FamilyComplexHypotheses → D.SatisfiesStandingConditions → D.IsGal →

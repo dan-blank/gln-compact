@@ -169,19 +169,6 @@ theorem exists_carries_oop_isog (nb : y.Numbered) (hu : IsUnit (x (sqMap φ y.di
   refine (this be hu).imp fun c k => ?_
   exact ⟨0, k.2, isogeny_of_isHomotopyEquivalence k.1 _⟩
 
-theorem exists_carries_bop_isog (nb : y.Numbered) (le : B.V ⊆ wild p _) {π π'} (h : IsTower B.V π) {e : ℕ} (sl : IsSlope p B.V (p ^ e) π) (b : ∀ i, ComplexBaseChangeData (φ i) (π i) (π' i))
-    (hu : IsUnit (p * x (sqMap φ y.disc))) :
-    ∃ (c : (D.bcx (x.comp (sqMap φ)) 𝒜 y B).obj π ⟶ (D.bcx x 𝒜 (y.map (sqMap φ)) B).obj π') (k : ℕ),
-      (Carries c (fun T => (D.blockPatchedOperator _ 𝒜 T y B).app π) fun T => (D.blockPatchedOperator x 𝒜 (D.push S φ T) _ B).app π') ∧ Isog ((p * x (sqMap φ y.disc)) ^ k) c := by
-  obtain ⟨r, be⟩ := D.perf_bcx_of_isSlope ok isAE_ultra h𝒜 nb le h sl
-  obtain ⟨top, w⟩ := h.within
-  obtain ⟨c, he, k, -⟩ := change_patch φ D.X (D.lev S) ok.ring ae h𝒜 (fun i => ExactFreeChains.off_par D.X (D.stageCharacter₂ y i) B) (fun i => ExactFreeChains.off_par D.X (D.stageCharacter₂ (y.map (sqMap φ)) i) B)
-    (fun _ _ ⟨_, _, e⟩ => ⟨_, e.symm⟩) π π' Empty.elim Empty.elim (p * y.disc) top be (by simpa only [map_mul, map_natCast] using hu) <| by
-    refine (eventually_chrs_map D φ ok).mono fun i e => ⟨b i, fun a => ?_, fun a l => w i a (by omega), (·.elim)⟩
-    have c := D.isChar ok i
-    obtain ⟨w, k, e⟩ := parabolicInduction_baseChange D.X c.lev.1 c.nil c.smooth (φ i) (fun k _ => e k _) (le.trans c.lev.wild) (h.mod i a).smooth ((b i).η a)
-    exact ⟨w.f, k ((b i).bc a), e⟩
-  exact ⟨c, 0, k, isogeny_of_isHomotopyEquivalence he _⟩
 end
 
 set_option maxHeartbeats 1600000 in

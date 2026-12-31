@@ -76,10 +76,6 @@ theorem ofSeq_mem (s) : ofSeq p s ∈ F.K ↔ ∀ᶠ m in NatHyperfilter, s m �
 
 theorem _root_.ArtinAllFields.StageFunctoriality.fieldSeq : Z.IsFieldSeq F.K.toSubgroup fun m => grp (F.field m) := F.ofSeq_mem
 
-theorem field_mono {F' : Fld E} (h : F' ≤ F) : ∀ᶠ m in NatHyperfilter, F.field m ≤ F'.field m :=
-  ((fieldSeq F).le (fieldSeq F') h).mono fun m k => by
-    rw [← InfiniteGalois.fixedField_fixingSubgroup (F'.field m)]; exact (IntermediateField.le_iff_le _ _).2 k
-
 theorem field_const {K : IntermediateField ℚ Qb} [FiniteDimensional ℚ K] (h : F.K = .ofField p K) : ∀ᶠ m in NatHyperfilter, F.field m = K :=
   ((fieldSeq F).unique (G₁ := fun _ => K.fixingSubgroup) (by rw [h]; exact Z.toGQ_ofSeq_mem_iff_eventually ⟨_, K.fixingSubgroup_isOpen⟩)).mono fun m k => by
     rw [← InfiniteGalois.fixedField_fixingSubgroup K, k, InfiniteGalois.fixedField_fixingSubgroup]

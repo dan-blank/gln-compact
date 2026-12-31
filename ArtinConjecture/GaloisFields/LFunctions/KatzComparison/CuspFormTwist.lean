@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.LFunctions.KatzComparison.ValueComparison
+import ArtinConjecture.SolubleLayers.ZetaCocycles.Form
 import ArtinConjecture.GaloisFields.Adeles.HeckeCharacters.FormOfCharacter
 import ArtinConjecture.GaloisFields.AutomorphicForms.Twists.SatakeParameters
 import ArtinConjecture.GaloisFields.AutomorphicForms.TwistConjugateDual.Twist
@@ -15,27 +15,6 @@ noncomputable section
 namespace ArtinGaloisProofs.CuspFormCharacterTwist
 variable {K : Type} [Field K] [NumberField K]
 open ArtinGaloisProofs.HeckeCharacterOfForm (uF toG isCuspForm_formOfCharacter spherical_formOfCharacter formOfCharacter_mul)
-
-theorem split (ξ : HeckeCharacter₂ K) : ∃ (t : ℝ) (χ : (RamanujanSelberg.Ad K)ˣ →* Circle), ArtinGalois.LocalGlobalCompatibilityInputs.IsUnitaryHeckeCharacter₇ χ ∧
-    ∀ (w : RamanujanSelberg.Pl K) (y : (w.adicCompletion K)ˣ),
-      (ξ.χ (locId w y) : ℂ) = (χ (uF w y) : ℂ) * ((‖(y : w.adicCompletion K)‖ : ℝ) : ℂ) ^ (t : ℂ) := by
-  obtain ⟨t, ht⟩ := ((AutomorphicRepresentationsGL.heckeAbs K).2 (ArtinGaloisProofs.CharacterNormComposite.toH ξ)).1
-  have hc : Continuous fun z => (ξ.χ z : ℂ) := Units.continuous_val.comp ξ.cont
-  have hn : ∀ z, ‖(ξ.χ z : ℂ)‖ ≠ 0 := fun z => norm_ne_zero_iff.2 (ξ.χ z).ne_zero
-  let χ : (RamanujanSelberg.Ad K)ˣ →* Circle :=
-    MonoidHom.mk' (fun z => ⟨(ξ.χ z : ℂ) / (‖(ξ.χ z : ℂ)‖ : ℂ), mem_sphere_zero_iff_norm.2 (by simp [hn z])⟩)
-      fun a b => Circle.ext (by simp [mul_div_mul_comm])
-  refine ⟨t, χ, ⟨(hc.div (Complex.continuous_ofReal.comp hc.norm)
-    fun z => Complex.ofReal_ne_zero.2 (hn z)).subtype_mk _, fun γ => Circle.ext ?_⟩, fun w y => ?_⟩
-  · show (ξ.χ _ : ℂ) / _ = 1
-    erw [ξ.triv γ]
-    simp
-  · have h := ht (AutomorphicRepresentationsGL.localIdeleEmbedding₂ w y)
-    rw [AutomorphicRepresentationsGL.ideleNorm_localIdeleInclusion, ← ArtinGaloisProofs.CharacterNormComposite.toIdeleModel_localIdele] at h
-    change ‖(ξ.χ (ArtinGaloisProofs.CharacterNormComposite.ofI K (ArtinGaloisProofs.CharacterNormComposite.toI K (locId w y))) : ℂ)‖ = _ at h
-    rw [ArtinGaloisProofs.CharacterNormComposite.ofIdeleModel_toIdeleModel] at h
-    show (ξ.χ (locId w y) : ℂ) = (ξ.χ (locId w y) : ℂ) / (‖(ξ.χ (locId w y) : ℂ)‖ : ℂ) * _
-    rw [← Complex.ofReal_cpow (norm_nonneg _) t, ← h, div_mul_cancel₀ _ (by exact_mod_cast hn _)]
 
 variable {χ : (RamanujanSelberg.Ad K)ˣ →* Circle} (hk : ArtinGalois.LocalGlobalCompatibilityInputs.IsUnitaryHeckeCharacter₇ χ)
 
@@ -55,21 +34,6 @@ def cw (w : RamanujanSelberg.Pl K) : (LocalCorrespondence.lf w).Kˣ →* ℂˣ :
 theorem coe_localCharacter_apply (w : RamanujanSelberg.Pl K) (y : (w.adicCompletion K)ˣ) : (cw hk w y : ℂ) = (χ (uF w y) : ℂ) := rfl
 
 theorem continuous_localCharacter₂ (w : RamanujanSelberg.Pl K) : Continuous (cw hk w) := ArtinGaloisProofs.SplitTateLocalConstantDuality.continuous_heckeCharacterLocalComponent _ w
-
-theorem eventually_cw_eq_one_on_units : ∀ᶠ w : RamanujanSelberg.Pl K in cofinite, ∀ y : (w.adicCompletion K)ˣ,
-    ‖(y : w.adicCompletion K)‖ = 1 → cw hk w y = 1 := by
-  filter_upwards [ArtinGaloisProofs.HeckeCharacterOfForm.ae_triv hk.1] with w hw y hy
-  have hv : Valued.v (y : w.adicCompletion K) = 1 := by
-    rw [FinitePlace.norm_def] at hy
-    exact (WithZeroMulInt.toNNReal_eq_one_iff _ (zero_lt_one.trans (NumberField.HeightOneSpectrum.one_lt_absNorm_nnreal w)).ne'
-      (ne_of_gt (NumberField.HeightOneSpectrum.one_lt_absNorm_nnreal w))).1 (NNReal.eq hy)
-  obtain ⟨u, hu⟩ := ArtinGaloisProofs.HeckeCharacterOfForm.sub_unit (w.adicCompletionIntegers K).toSubring y
-    ((HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).2 hv.le)
-    ((HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).2 (by rw [Units.val_inv_eq_inv_val, map_inv₀, hv, inv_one]))
-  refine Units.ext ?_
-  rw [coe_localCharacter_apply, ← hu]
-  erw [hw u]
-  rfl
 
 theorem chr_val (d : (RamanujanSelberg.Ad K)ˣ) : ArtinGaloisProofs.e_tw.chr (isCuspForm_formOfCharacter hk) d = (χ d : ℂ) := by
   rw [← ArtinGaloisProofs.e_tw.det_diagonal_embedding d, ArtinGaloisProofs.e_tw.chr_det]

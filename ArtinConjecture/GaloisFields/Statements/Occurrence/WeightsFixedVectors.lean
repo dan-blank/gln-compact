@@ -21,8 +21,6 @@ def FixLoc : Prop := ∀ {B : Base} (D : Datum B) U Uw S (f : RamanujanSelberg.F
     (w ∉ S → ∀ j : ℕ, 1 ≤ j → j ≤ D.N →
       (Pi.loc w).π.asAlgebraHom (ArithmeticGroupCohomology.dbl ℂ (MonoidHom.id _) (SymplecticTransfer.IntegralGLSubgroup w (Fin D.N)) (UnitaryTraceFormula.tk w D.N j)) y = ev D w j (A w) • y)
 
-def OccurrenceOfLocalFixedVectors : Prop := CoefficientModuleIsAlgebraic → CuspFormWeightCompatibility → FixLoc → OccurrenceInSomeDegree
-
 end ArtinGalois.CuspidalOccurrence
 
 namespace ArtinGalois.CuspidalOccurrence
@@ -30,5 +28,4 @@ open ArtinGalois.Fam ArtinGalois.CohomologicalHeckeSystems ArtinGalois.Aut Artin
 def FixLocX : Prop := ∀ {B : Base} (D : Datum B) U Uw S (f : RamanujanSelberg.Form D.K) (hn : f.n = D.N)
   (σw : ∀ w : RamanujanSelberg.Pl D.K, LocalCorrespondence.Irr (LocalCorrespondence.lf w) D.N), Lev D U Uw S → Sph f.φ → (∀ w, Loc w (hn ▸ f.φ) (σw w)) →
   (∃ ψ ∈ SatakeSpan (hn ▸ f.φ), ψ ≠ 0 ∧ ∀ u ∈ U, ∀ h g, IsFinPartA D u h → ψ (g * h) = ψ g) → ∀ w, Fix (σw w) (Uw w) ≠ ⊥
-def OccurrenceOfSomeDegree : Prop := OccurrenceInSomeDegree → OccurrenceForSatakeEquivalentForm → LocEx → FixLocX → OccurrenceInDegreeBeta
 end ArtinGalois.CuspidalOccurrence

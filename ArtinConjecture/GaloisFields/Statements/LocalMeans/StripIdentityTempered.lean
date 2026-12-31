@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.LocalMeans.StripIdentityRank
+import ArtinConjecture.GaloisFields.Statements.LocalMeans.LocalValuesStrip
 import ArtinConjecture.GaloisFields.Statements.GammaFactors.UnramifiedGamma
 import ArtinConjecture.GaloisFields.Statements.EpsilonFactors.Unramified
 set_option autoImplicit false

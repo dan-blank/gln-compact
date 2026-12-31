@@ -41,8 +41,6 @@ def ToralClassicalOfDense : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B) (H
   (∀ w : RamanujanSelberg.Pl D.K, D.LiesAbovePlaceSet₂ (↑D.S0 \ D.P) w → ¬ UnrAt w φ0 → SmallU w φ0) →
   (∀ w : RamanujanSelberg.Pl D.K, D.LiesAbovePlaceSet₂ (↑D.S0 \ D.P) w → IcO c w φ0) →
   ∀ Z : Cmp D c, IsLocalFiniteAnchorFamily C χ0 φ0 Z → HasDenseClassicalPoints C Z → HasToralClassicalPoints C χ0 φ0 Z
-def FamilyNormalisationOfLifting : Prop := StrongMultiplicityOneHypothesis → OccurringPointsClosed → SimplePointLifting → SimplePointIdealCorollary → FamilyRecognition → FormsAreSimplePoints → FiniteOrderPointLemma → AnchorFamilyWithNormalisation
 def DenseClassicalOfInputs : Prop := StrongMultiplicityOneHypothesis → OccurringPointsClosed → SimplePointLifting → SimplePointIdealCorollary → FiniteOrderSimplePointStructure → DenseClassicalOfLocalFinite
-def ToralClassicalOfInputs : Prop := StrongMultiplicityOneHypothesis → SimplePointLifting → FormsAreSimplePoints → FiniteOrderSimplePointStructure → ToralClassicalOfDense
 def AnchorFamilyTheoremOfParts : Prop := AnchorFamilyWithNormalisation → DenseClassicalOfLocalFinite → ToralClassicalOfDense → FamilyThroughBasePointExists
 end ArtinGalois.Fam

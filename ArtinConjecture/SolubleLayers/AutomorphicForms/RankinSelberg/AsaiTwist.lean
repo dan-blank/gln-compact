@@ -38,6 +38,4 @@ theorem twA (cd : ConductorInfCharCompat) (ct : TensorConductorInequality) : Art
   split_ifs with sp
   exacts [rfl, i (not_not.1 sp)]
 
-theorem asai_twist_exchange : ArtinGalois.BaseChangeLemmaOfInputs.NTwA := fun _ t => twA t.conductorInfCharCompat₂
-
 end ArtinSoluble.X.A12

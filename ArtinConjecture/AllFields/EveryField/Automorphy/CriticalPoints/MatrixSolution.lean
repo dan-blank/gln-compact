@@ -10,9 +10,6 @@ variable {p : ℕ} [Fact p.Prime] {O W C : Type} [CommRing O] [IsScal p O] [Comm
   [NormedField C] [NormedAlgebra (PadicAlgCl p) C] [NormedAlgebra ℂ_[p] C] [IsScalarTower (PadicAlgCl p) ℂ_[p] C] [IsUltrametricDist C] [CompleteSpace C]
   [CharZero C] [IsAlgClosed C] [Algebra O C] {n : ℕ} {E 𝒦 : PField p} [FiniteDimensional ℚ_[p] 𝒦]
 
-theorem sym_mul {R : Type} [CommRing R] (s : Fin n → R) {a b c : El n R} (h : c.y = triangularAlgebraMul (s ^ 2) a.y b.y) : sym s c = sym s a * sym s b := by
-  simp only [CriticalJets.sym_eq, h, CriticalJets.symLinearMap_mul]
-
 theorem exists_carried {Y} (U : Pins D Y 𝒦) : ∃ U : Pins D Y 𝒦, Carried U := CriticalJets.carried U
 
 theorem model_good (hC : Bounded O C) (B : Bases O A) : ∀ᶠ S in far A, ∃ X : Set _, X.Countable ∧ ∀ z : _ →ₐ[O] C, General (B.P 0 (2 * D.b) 0 S) X z →

@@ -14,8 +14,6 @@ def lieBracketBilin : ComplexLieAlgebraCoordinates D →ₗ[ℂ] ComplexLieAlgeb
     (fun a b c => by funext ι; simp only [complexLieBracket, Pi.add_apply, add_mul, mul_add]; abel)
     (fun r a b => by funext ι; simp only [complexLieBracket, Pi.smul_apply, Matrix.smul_mul, Matrix.mul_smul, smul_sub])
 
-theorem lieBracketBilin_apply (a b : ComplexLieAlgebraCoordinates D) : lieBracketBilin D a b = complexLieBracket D a b := rfl
-
 theorem bracket_swap_eq_neg (a b : ComplexLieAlgebraCoordinates D) : complexLieBracket D b a = -complexLieBracket D a b := by
   funext ι; simp only [complexLieBracket, Pi.neg_apply, neg_sub]
 

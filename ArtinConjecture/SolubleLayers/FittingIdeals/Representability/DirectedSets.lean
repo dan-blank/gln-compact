@@ -48,12 +48,6 @@ def restrict (R : X.Represents T' 𝔫 V) (l : T.set ⊆ T'.set)
       LinearEquiv.apply_ofBijective_symm_apply, LinearEquiv.apply_ofBijective_symm_apply]
     exact R.act k g x
 
-theorem trivial (R : X.Represents T 𝔫 V) {n : ℕ} {g : G} (h : ∀ i j, (V g - 1) i j ∈ 𝔫 ^ n)
-    (k : Kills (𝔫 ^ n) E) (v) : (X.tensor E).ρV T g v = v := by
-  obtain ⟨x, rfl⟩ := (R.iso ⟨n, k⟩).surjective v
-  refine (R.act _ g x).trans (congrArg _ (Eq.trans (funext fun i => ?_) (matAct_one (C := A) x)))
-  exact Finset.sum_congr rfl fun j _ => by rw [← sub_eq_zero, ← sub_smul]; exact k _ (h i j) _
-
 theorem exists_layer (R : X.Represents T 𝔫 V) (n : ℕ) :
     ∃ L ∈ T.set, ∀ g, (∀ x, X.C0.ρ L g x = x) → ∀ i j, (V g - 1) i j ∈ 𝔫 ^ n := by
   classical

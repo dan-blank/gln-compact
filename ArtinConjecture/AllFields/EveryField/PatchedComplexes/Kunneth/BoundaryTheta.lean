@@ -17,24 +17,6 @@ def PatchedKunneth.BdRule (b : Bool) (T : Set (Pl K)) (c : ∀ N, [NeZero N] →
       r * ∑ a ∈ .range len, la₁ a x * la₂ a y) →
     (Oper.zeta X S T (c (n + n')) (la * ψ)).HasBd b 𝒵₁ 𝒵₂ len (fun a => (u * r) • Oper.zeta X S T (c n) (la₁ a * ψ)) fun a => Oper.zeta X S T (c n') (la₂ a * ψ)
 
-variable {n n' X} in
-theorem PatchedKunneth.BdRule.char [CompactSpace Z] {b S T ψ m} {c : ∀ N, [NeZero N] → Ker N N K R} {ι : (P → Z) → _} {u : R} (h : BdRule n n' X b T c ψ ι m u) (d : Kron.IsDist .univ m) (le : S ⊆ T)
-    {la ω₁ ω₂ : (Af K)ˣ →* Rˣ} {𝒵₁ 𝒵₂ : Set ((Af K)ˣ × R)} (l₁ : IsLocallyConstant (ω₁ ∘ ι)) (l₂ : IsLocallyConstant (ω₂ ∘ ι)) (ct : Continuous ι)
-    (mem : ∀ z, (ι z, (ω₁ (ι z))⁻¹.val) ∈ 𝒵₁ ∧ (ι z, (ω₂ (ι z))⁻¹.val) ∈ 𝒵₂) (cl : IsClassFn T la) :
-    (Oper.zeta X S T (c (n + n')) fun x => la x * ψ x).HasBd b 𝒵₁ 𝒵₂ 1
-      (fun _ => (u * integ m fun z => ((ω₁ / la ^ n) (ι (Prod.fst ∘ z))).val * ((ω₂ / la ^ n') (ι (Prod.snd ∘ z))).val) • Oper.zeta X S T (c n) fun x => la x * ψ x)
-      fun _ => Oper.zeta X S T (c n') fun x => la x * ψ x := by
-  have k := classFn_val cl
-  refine h S le ω₁ ω₂ _ _ l₁ l₂ mem (fun x => la x) 1 (fun _ x => la x) (fun _ x => la x) k (fun _ => ⟨k, k⟩) _ fun x y => ?_
-  have s := isSchwartz_of_isLocallyConstant_compact (smooth_pair (f := fun z => (ω₁ / la ^ n) (ι z)) (g := fun z => (ω₂ / la ^ n') (ι z))
-    (l₁.div ((cl.1.comp_continuous ct).comp (· ^ n))) (l₂.div ((cl.1.comp_continuous ct).comp (· ^ n'))))
-  rw [Finset.sum_range_one, mul_comm, ← smul_eq_mul, ← integ_smul d s]
-  have key (z z') : ω₁ z * ω₂ z' * la (x / z ^ n * (y / z' ^ n')) = la x * la y * ((ω₁ / la ^ n) z * (ω₂ / la ^ n') z') := by
-    apply Additive.ofMul.injective
-    simp only [MonoidHom.div_apply, MonoidHom.pow_apply, map_mul, map_div, map_pow, ofMul_mul, ofMul_div, ofMul_pow]
-    module
-  exact congrArg (integ m) (funext fun _ => congrArg Units.val (key _ _))
-
 theorem PatchedKunneth.bdRule_tame (b) : ∃ u : ℤ_[p]ˣ, ∀ (A R P Z : Type) [CommRing A] [Algebra ℤ_[p] A] [CommRing R] [Algebra ℤ_[p] R] [TopologicalSpace Z] [CompactSpace Z] [T2Space Z]
     (φ : A →+* R) T χ (c : ∀ N, [NeZero N] → Ker N N K A) (ψ : (Af K)ˣ →* Aˣ) (ι : (P → Z) → (Af K)ˣ) (m m₀ : Set (P → Z × Z) → A) (r : A), Continuous ι →
     (∀ z, part (wild p K)ᶜ (ι z) = 1) → Kron.IsDist .univ m₀ → (∀ U, IsClopen U → m U = r * m₀ U) →

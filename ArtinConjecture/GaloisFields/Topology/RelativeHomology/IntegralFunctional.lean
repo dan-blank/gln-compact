@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Topology.RelativeHomology.Reduction
+import ArtinConjecture.GaloisFields.Statements.RelativeHomology.TopDegree
 import ArtinConjecture.GaloisFields.Topology.CapProduct.CycleGeometry
 import ArtinConjecture.GaloisFields.Assembly.FundamentalChain.FineChain
 import ArtinConjecture.GaloisFields.Topology.CupProduct.FundamentalChainIntegral
@@ -47,8 +47,5 @@ theorem intFun_of (h1 : IntInv) (h2 : ConeIntegralCocycle) : IntFun := by
     fun σ h h' hb => integral_boundarySimplex_eq_zero X o hS hfs σ h h' hb⟩
   unfold SimplexConeIntegral
   rw [if_pos ⟨h, h'⟩]
-
-theorem relativeBoundaryDecomposition_of_integralFunctional (h1 : IntInv) (h2 : ConeIntegralCocycle) (h3 : FundAll) (h4 : RelDeg) (h5 : IntDet) : ArtinGalois.RelativeBoundaryRefinement.RelativeBoundaryDecomposition :=
-  join (intFun_of h1 h2) h3 h4 h5
 
 end ArtinGaloisProofs.RelativeBoundarySplit

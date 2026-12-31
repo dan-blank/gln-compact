@@ -75,10 +75,6 @@ def twist (ξ : P.Chars p (Fin 𝒯.k)) : L.G →* (Qp p)ˣ := L.half zq * (ξ.c
 
 def X (τ : ZMod D.f) : Set (P.Chars p (Fin 𝒯.k)) := {ξ | L.HasWt τ (Y.vert.k τ) (𝒯.twist ξ)}
 
-def Spans : Prop := ∀ w ∈ D.E.P, ∀ f : ↥(w.D ⊓ L.K) →ₜ* Multiplicative ℚ_[p], ∃ c : Fin 𝒯.k → ℚ_[p], ∀ g : L.G,
-  (∀ h : ↑g ∈ w.D, ∑ i, c i * 𝒯.l i g = (f ⟨g, h, g.2⟩).toAdd) ∧
-    ∀ v ∈ D.E.P \ w.prime L.F, ↑g ∈ v.D → ∑ i, c i * 𝒯.l i g = 0
-
 structure _root_.ArtinSoluble.D.Data.Probes (Y : Data D) (L : D.TotallyRealLayer) (J : Finset (Marked p)) : Prop where
   probe : ∀ q ∈ J, Y.IsTestPrime q
   distinct : Distinct L.K J
@@ -99,8 +95,6 @@ structure IsTorusEnlargement (𝒯' : Torus Y L) : Prop where
 def TorusEnlargement : Torus Y L → Torus Y L → Prop := Relation.ReflTransGen fun 𝒯 𝒯' => 𝒯.IsTorusEnlargement 𝒯' ∧ (𝒯.S = 𝒯'.S ∨ 𝒯.k = 𝒯'.k)
 
 abbrev Λ : Type := Iwasawa Y.𝕋 (Multiplicative (Fin 𝒯.k → ℤ_[p]))
-
-def 𝔔 : Ideal 𝒯.Λ := RingHom.ker (Iwasawa.mapCoeff _ (Ideal.Quotient.mk Y.𝔓))
 
 variable {R : Type} [CommRing R] (f : 𝒯.Λ →+* R)
 

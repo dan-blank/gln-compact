@@ -10,8 +10,6 @@ variable {B : Base} {W : TowerWithFamilies B} {c : Consts} {i : W.Fam} {h : ℕ}
 variable {CL CR : BracketCopyData B.toPlaces h} {M M1 L ι Y : ℝ} {F : W.K → ℂ} {l nF Kb K3 j Z : ℝ} {G : ℂ → ℂ} {KG y' : ℝ}
   (x : Ctx W c i CL CR M M1 L ι Y F l nF Kb K3 j Z G KG y') (vdm : Bool)
 
-lemma σl_z (zv aL aR : ℝ) (a : Fin h) : σl (h := h) zv aL aR (Sum.inl (Sum.inl a)) = zv ∧
-    σl (h := h) zv aL aR (Sum.inr (Sum.inl a)) = zv := ⟨rfl, rfl⟩
 lemma σl_a (zv aL aR : ℝ) : σl (h := h) zv aL aR (Sum.inl (Sum.inr 0)) = aL ∧
     σl (h := h) zv aL aR (Sum.inr (Sum.inr 0)) = aR := ⟨rfl, rfl⟩
 
@@ -63,33 +61,6 @@ lemma differentiableAt_div_comp_update {q : K2 h → ℂ} (k k' : K2 h) (hk : q 
   by_cases hm : k' = k
   · subst hm; simp
   · simp [hm]
-
-lemma shift_z {a : ℝ} (ha : 0 < a) (ha' : a ≤ c.ϑ) (ha3 : y' = 0 ∨ 3 * y' ≤ a) {z₁ : ℝ} (hz : 2 * ι ≤ z₁) :
-    ∫ s, I0 W i CL CR vdm j Z Y F G (ln (σl (h := h) (2 * ι) a a) s) =
-      ∫ s, I0 W i CL CR vdm j Z Y F G (ln (σl z₁ a a) s) := by
-  obtain ⟨-, -, hι, hιy, hϑ⟩ := x_le x
-  have hl : Reg c ι y' z₁ (σl (h := h) (2 * ι) a a) := reg_σl le_rfl hz (by linarith) ha' ha3 (by linarith) ha' ha3
-  have hh : Reg c ι y' z₁ (σl (h := h) z₁ a a) := reg_σl hz le_rfl (by linarith) ha' ha3 (by linarith) ha' ha3
-  have hal : ∀ σ ∈ Icc (σl (h := h) (2 * ι) a a) (σl z₁ a a),
-      σ (Sum.inl (Sum.inr 0)) = a ∧ σ (Sum.inr (Sum.inr 0)) = a := fun σ hσ =>
-    ⟨le_antisymm (hσ.2 (Sum.inl (Sum.inr 0))) (hσ.1 (Sum.inl (Sum.inr 0))),
-      le_antisymm (hσ.2 (Sum.inr (Sum.inr 0))) (hσ.1 (Sum.inr (Sum.inr 0)))⟩
-  refine Box.shift (F := I0 W i CL CR vdm j Z Y F G) ⟨fun σ hσ _ => ?_, fun q hq k _ => ?_, ⟨PBd h j L Z z₁ a a * (KG * KG * (|a|⁻¹ * |a|⁻¹)) *
-      BBd h c L l nF Kb K3 Y, fun σ hσ s => ?_⟩⟩ ?_
-  · obtain ⟨e1, e2⟩ := hal σ hσ
-    exact (I0_cont x vdm (reg_between hl hh hσ) (e1 ▸ ha.ne') (e2 ▸ ha.ne')).aestronglyMeasurable
-  · obtain ⟨e1, e2⟩ := hal _ hq
-    have hr := reg_between hl hh hq
-    have n1 : q (Sum.inl (Sum.inr 0)) ≠ 0 := fun h => ha.ne' (by rw [← e1]; simp [reP, h])
-    have n2 : q (Sum.inr (Sum.inr 0)) ≠ 0 := fun h => ha.ne' (by rw [← e2]; simp [reP, h])
-    simp only [I0, qα, qL, qR]
-    refine DifferentiableAt.congr_of_eventuallyEq ((((differentiableAt_comp_update₂ (differentiableAt_Pk x vdm hr) k).mul (differentiableAt_div_comp_update x k (Sum.inl (Sum.inr 0)) n1)).mul
-      (differentiableAt_div_comp_update x k (Sum.inr (Sum.inr 0)) n2)).mul (differentiableAt_Br_update_of_reg x hr k)) (Eventually.of_forall fun z => ?_)
-    simp only [Pi.mul_apply]
-    congr!
-  · obtain ⟨e1, e2⟩ := hal σ hσ
-    simpa [e1, e2] using I0_bd x vdm (reg_between hl hh hσ) (e1 ▸ ha.ne') (e2 ▸ ha.ne') s
-  · rintro ((a | a) | (a | a)) <;> simp [σl, hz]
 
 set_option maxHeartbeats 800000 in
 lemma shift_gen (hy : y' = 0) (k k' : K2 h)
@@ -171,27 +142,6 @@ lemma I0_int {σ : K2 h → ℝ} {zmax : ℝ} (hσ : Reg c ι y' zmax σ) (hl : 
   refine (norm_integral_le_of_norm_le (integrable_productWeight.const_mul _)
     (Eventually.of_forall (I0_bd x vdm hσ hl hr))).trans (le_of_eq ?_)
   rw [integral_const_mul]
-
-theorem main_b (hy : y' = c.ϑ / 20) :
-    ‖∫ s, I0 W i CL CR vdm j Z Y F G (ln (σl (h := h) (2 * y' + 2 * ι) (3 * y' + ι) (3 * y' + ι)) s)‖ ≤
-      PBd h j L Z (2 * ι) (3 * y' + ι) (3 * y' + ι) * (KG * KG * ((3 * y')⁻¹ * (3 * y')⁻¹)) *
-        BBd h c L l nF Kb K3 Y * ∫ s : K2 h → ℝ, wP s := by
-  obtain ⟨hyy, hy0, hι, hιy, hϑ⟩ := x_le x
-  have ha : 0 < 3 * y' + ι := by linarith
-  rw [← shift_z x vdm ha (by linarith) (Or.inr (by linarith)) (by linarith : 2 * ι ≤ 2 * y' + 2 * ι)]
-  have hr : Reg c ι y' (2 * ι) (σl (h := h) (2 * ι) (3 * y' + ι) (3 * y' + ι)) :=
-    reg_σl le_rfl le_rfl (by linarith) (by linarith) (Or.inr (by linarith)) (by linarith) (by linarith) (Or.inr (by linarith))
-  refine (I0_int x vdm hr ha.ne' ha.ne').trans ?_
-  simp only [σl_a, abs_of_pos ha]
-  have hi : (3 * y' + ι)⁻¹ ≤ (3 * y')⁻¹ := inv_anti₀ (by linarith) (by linarith)
-  have hw := exponentsAtLeast_of_region x (q := ln (σl (h := h) (2 * ι) (3 * y' + ι) (3 * y' + ι)) 0) (zmax := 2 * ι) (by rwa [realPart_verticalLine])
-  have hB : 0 ≤ BBd h c L l nF Kb K3 Y := le_trans (norm_nonneg _) (norm_Br_le_BBd x.env hw.1 hw.2)
-  have hP : 0 ≤ PBd h j L Z (2 * ι) (3 * y' + ι) (3 * y' + ι) := by
-    have := x.Z0; unfold PBd; positivity
-  have hW : 0 ≤ ∫ s : K2 h → ℝ, wP s := integral_nonneg productWeight_nonneg
-  refine mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
-    (mul_le_mul_of_nonneg_left (mul_le_mul hi hi (inv_nonneg.2 ha.le) (inv_nonneg.2 (by linarith))) ?_) hP) hB) hW
-  exact mul_self_nonneg _
 
 theorem main_0 (hy : y' = 0) :
     ‖∫ s, I0 W i CL CR vdm j Z Y F G (ln (σl (h := h) (2 * y' + 2 * ι) (3 * y' + ι) (3 * y' + ι)) s)‖ ≤

@@ -96,6 +96,4 @@ theorem AsPos'_holds (cen : ArtinGalois.BaseChangeLemmaOfInputs.CenInf) (b41 : S
   simp only [neg_one_mul, Multiset.prod_map_neg, card] at p1
   norm_num [hl, Multiset.prod_sum, l0, pow_succ] at p1
 
-theorem asaiValue_pos : ArtinGalois.AutomorphicHeckeAnalysis.SpectralMassPieces.AsaiPositivityForLocalData := fun _ _ _ _ c _ b t _ => AsPos'_holds c b t
-
 end ArtinSoluble.X.Fr

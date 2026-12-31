@@ -19,9 +19,6 @@ def ProductMajorant (g : GlobalChoices k) (N r D : ℕ) (b : SliceIntegrationDom
 
 def abI {r : ℕ} (a : RamanujanSelberg.G k r) : ℝ := ∏ w : InfinitePlace k, ‖(cI w a).det‖ ^ 2
 
-def SliceAbsEqArchimedeanAbs : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (r : ℕ) (t : ValuationSlice k) (a : RamanujanSelberg.G k r),
-  cnd t a → ab a = t.Q⁻¹ * abI a
-
 def MajorantArchimedeanFactor : Prop := ArtinGalois.AutomorphicHeckeAnalysis.Th.ArchReg → ArtinGalois.AdelicMeasuresSpectralDensities.Unimod → ArtinGalois.BaseChangeLemmaOfInputs.ConjStd →
   ∀ (k : Fld) [NumberField k] [IsCMField k] (g : GlobalChoices k) (n : ℕ), BaseField k → ∀ K : ℝ,
   ∃ M₁ : ℝ, ∀ M₀ ≥ M₁, ∃ κ₀ : ℝ, ∀ κ ≥ κ₀, ∀ M, M₀ < M → M < 2 * M₀ → ∀ j : ℕ, (j : ℝ) ≤ M → ∃ C : ℝ,

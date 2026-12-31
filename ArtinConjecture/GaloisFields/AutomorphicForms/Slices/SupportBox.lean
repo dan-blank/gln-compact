@@ -1,5 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.Slices.AdditiveCharacterTrivial
-import ArtinConjecture.GaloisFields.Statements.Slices.SliceAssembly
+import ArtinConjecture.GaloisFields.Statements.Slices.PointwiseMajorant
 set_option autoImplicit false
 set_option linter.unusedVariables false
 set_option linter.unusedSectionVars false

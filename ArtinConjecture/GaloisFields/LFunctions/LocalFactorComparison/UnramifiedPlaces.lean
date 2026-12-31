@@ -7,12 +7,6 @@ open scoped Matrix
 
 variable {x : LF}
 
-lemma inverse_lFactor_cast {m n : ℕ} (h : m = n) (V : WD x m) (Φ : x.W) (s : ℂ) : (h ▸ V : WD x n).WeilDeligneLFactorInv Φ s = V.WeilDeligneLFactorInv Φ s := by
-  subst h; rfl
-lemma cast_eps {m n : ℕ} (h : m = n) (V : WD x m) (ε : EpsilonFactorFunction) (Φ : x.W) (ψ : AddChar x.K Circle) (s : ℂ) :
-    (h ▸ V : WD x n).eps ε Φ ψ s = V.eps ε Φ ψ s := by
-  subst h; rfl
-
 lemma nrm_inv (z : ℂ) (w : x.W) : (LF.nrm (-z) w)⁻¹ = LF.nrm z w := by
   unfold LF.nrm
   rw [← Complex.cpow_neg]; ring_nf

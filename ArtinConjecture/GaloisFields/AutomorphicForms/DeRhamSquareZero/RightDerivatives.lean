@@ -116,11 +116,6 @@ theorem complexDeriv_smul_direction (F : RamanujanSelberg.G D.K D.N → ℂ) (c 
 
 end ArtinGaloisProofs.DerivationBracketCommutator
 
-theorem ArtinGalois.HarmonicFormComparison.lieDerivativeCommutator_holds : ArtinGalois.HarmonicFormComparison.LieDerivativeCommutator := by
-  unfold ArtinGalois.HarmonicFormComparison.LieDerivativeCommutator
-  intro B D j F hF Z Z'
-  exact ⟨ArtinGaloisProofs.DerivationBracketCommutator.smooth_complexDeriv D j hF Z, fun x => ArtinGaloisProofs.DerivationBracketCommutator.dC_commutator_eq_dC_brk D j hF Z Z' x⟩
-
 theorem ArtinGalois.HarmonicFormComparison.lieDerivativeLinearCommutator_holds : ArtinGalois.HarmonicFormComparison.LieDerivativeLinearCommutator := by
   unfold ArtinGalois.HarmonicFormComparison.LieDerivativeLinearCommutator
   intro B D j F hF Z Z'

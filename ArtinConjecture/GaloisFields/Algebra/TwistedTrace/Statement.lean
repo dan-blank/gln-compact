@@ -21,40 +21,6 @@ def LocalizedDiagonalIdeal₂ (q : Ideal (B0 O m f)) [q.IsPrime] : Ideal (BB O m
 abbrev LocalizedBaseQuotient (q : Ideal (B0 O m f)) [q.IsPrime] := BB O m f q ⧸ LocalizedDiagonalIdeal₂ O m f q
 end TT
 
-def TwistedTraceLemma : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (O : Type) [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [CharZero O]
-    [Algebra ℤ_[p] O] [Module.Finite ℤ_[p] O]
-    (m f : ℕ) [NeZero f] (q : Ideal (B0 O m f)) [q.IsPrime], RingHom.ker (diag O m f) ≤ q →
-  ∀ (γB : BB O m f q ≃+* BB O m f q), (∀ x, γB (toB O m f q x) = toB O m f q (cyclicVariableShift O m f x)) →
-  ∀ (𝕂 : Type) [Field 𝕂] [IsAlgClosed 𝕂] [Algebra (LocalizedBaseQuotient O m f q) 𝕂] [FaithfulSMul (LocalizedBaseQuotient O m f q) 𝕂]
-    [Algebra.IsAlgebraic (LocalizedBaseQuotient O m f q) 𝕂]
-    (D : Fin m → Derivation ℤ 𝕂 𝕂),
-    (∀ i (z : LocalizedBaseQuotient O m f q), D i (algebraMap _ 𝕂 z) ∈ (algebraMap (LocalizedBaseQuotient O m f q) 𝕂).range) →
-    (∀ i (x x' : B0 O m f), diag O m f x' = CompatibilityTheory.MvPowerSeries.pderiv O i (diag O m f x) →
-      D i (algebraMap (LocalizedBaseQuotient O m f q) 𝕂 (Ideal.Quotient.mk _ (toB O m f q x))) =
-        algebraMap (LocalizedBaseQuotient O m f q) 𝕂 (Ideal.Quotient.mk _ (toB O m f q x'))) →
-  ∀ (𝒜 : Type) [CommRing 𝒜] [Algebra (BB O m f q) 𝒜] [Module.Finite (BB O m f q) 𝒜]
-    (γ : 𝒜 ≃+* 𝒜), (∀ x, γ (algebraMap _ 𝒜 x) = algebraMap _ 𝒜 (γB x)) →
-    (∀ (Q : Ideal 𝒜) [Q.IsPrime], Q.comap (algebraMap (BB O m f q) 𝒜) = LocalizedDiagonalIdeal₂ O m f q →
-      Algebra.IsEtaleAt (BB O m f q) Q) →
-  ∀ (j : ℕ) (a : Fin j → 𝒜), (∀ k, γ (a k) = a k) → ∀ (c : 𝒜) (i : Fin j → Fin m),
-    let Φ : Set (𝒜 →+* 𝕂) := {y | (∀ x, y (algebraMap _ 𝒜 x) =
-        algebraMap (LocalizedBaseQuotient O m f q) 𝕂 (Ideal.Quotient.mk _ x)) ∧ ∀ x, y (γ x) = y x}
-    Φ.Finite ∧ ∃ z : LocalizedBaseQuotient O m f q,
-      ∑ᶠ y ∈ Φ, y c * Matrix.det (Matrix.of fun k l => D (i l) (y (a k))) =
-        (f : 𝕂) ^ j * algebraMap (LocalizedBaseQuotient O m f q) 𝕂 z
-
-def TwistedTraceHypotheses : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (O : Type) [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [CharZero O]
-    [Algebra ℤ_[p] O] [Module.Finite ℤ_[p] O]
-    (m f : ℕ) [NeZero f] (q : Ideal (B0 O m f)) [q.IsPrime], RingHom.ker (diag O m f) ≤ q →
-    IsRegularLocalRing (BB O m f q) ∧ IsRegularLocalRing (LocalizedBaseQuotient O m f q) ∧ IsDomain (LocalizedBaseQuotient O m f q) ∧
-    CharZero (LocalizedBaseQuotient O m f q) ∧
-    (∃! γB : BB O m f q ≃+* BB O m f q, ∀ x, γB (toB O m f q x) = toB O m f q (cyclicVariableShift O m f x)) ∧
-    ∀ i, ∃! D : Derivation ℤ (LocalizedBaseQuotient O m f q) (LocalizedBaseQuotient O m f q), ∀ (x x' : B0 O m f),
-      diag O m f x' = CompatibilityTheory.MvPowerSeries.pderiv O i (diag O m f x) →
-      D (Ideal.Quotient.mk _ (toB O m f q x)) = Ideal.Quotient.mk _ (toB O m f q x')
-
 open Filter Topology
 
 def valAt (p : ℕ) {Λ : Type} [CommRing Λ] (Q : Ideal Λ) [Q.IsPrime] (x : Λ) : ℝ :=
@@ -78,27 +44,9 @@ def PointsOverMixedCharacteristicDVR : Prop :=
 
 section step1
 variable {R : Type} [CommRing R] {a b e : ℕ}
-def act {m n : ℕ} (d : Matrix (Fin m) (Fin n) R) (M : Type) [AddCommGroup M] [Module R M] :
-    (Fin n → M) →ₗ[R] (Fin m → M) := LinearMap.pi fun i => ∑ j, d i j • LinearMap.proj j
-abbrev MiddleCohomologyWithCoeffs (d0 : Matrix (Fin b) (Fin a) R) (d1 : Matrix (Fin e) (Fin b) R) (M : Type) [AddCommGroup M] [Module R M] :
-    Type := LinearMap.ker (act d1 M) ⧸ (LinearMap.range (act d0 M)).comap (LinearMap.ker (act d1 M)).subtype
-structure NatEnd (d0 : Matrix (Fin b) (Fin a) R) (d1 : Matrix (Fin e) (Fin b) R) where
-  Z : ∀ (M : Type) [AddCommGroup M] [Module R M], IsFiniteLength R M → (MiddleCohomologyWithCoeffs d0 d1 M →ₗ[R] MiddleCohomologyWithCoeffs d0 d1 M)
-  nat : ∀ (M M' : Type) [AddCommGroup M] [Module R M] [AddCommGroup M'] [Module R M'] (h : IsFiniteLength R M)
-    (h' : IsFiniteLength R M') (φ : M →ₗ[R] M') (x y : LinearMap.ker (act d1 M)) (x' y' : LinearMap.ker (act d1 M')),
-    x'.1 = φ ∘ x.1 → y'.1 = φ ∘ y.1 → Z M h (Submodule.Quotient.mk x) = Submodule.Quotient.mk y →
-    Z M' h' (Submodule.Quotient.mk x') = Submodule.Quotient.mk y'
 def IsMid (d0 : Matrix (Fin b) (Fin a) R) (d1 : Matrix (Fin e) (Fin b) R) (u : Matrix (Fin b) (Fin b) R) : Prop :=
   (∃ u0, u * d0 = d0 * u0) ∧ ∃ u2, d1 * u = u2 * d1
-def NatEnd.IsInducedByMatrix {d0 : Matrix (Fin b) (Fin a) R} {d1 : Matrix (Fin e) (Fin b) R} (Z : NatEnd d0 d1)
-    (u : Matrix (Fin b) (Fin b) R) : Prop :=
-  ∀ (M : Type) [AddCommGroup M] [Module R M] (h : IsFiniteLength R M) (x y : LinearMap.ker (act d1 M)),
-    y.1 = act u M x.1 → Z.Z M h (Submodule.Quotient.mk x) = Submodule.Quotient.mk y
 end step1
-def F8_step1 : Prop := ∀ (R : Type) [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
-  [IsAdicComplete (IsLocalRing.maximalIdeal R) R] (a b e : ℕ) (d0 : Matrix (Fin b) (Fin a) R)
-  (d1 : Matrix (Fin e) (Fin b) R), d1 * d0 = 0 → ∀ Z : NatEnd d0 d1, ∃ u, IsMid d0 d1 u ∧ Z.IsInducedByMatrix u
-
 open scoped TensorProduct in
 def UnramifiedExtensionNormality : Prop := ∀ (O W : Type) [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [CharZero O]
   [IsAdicComplete (IsLocalRing.maximalIdeal O) O] [Finite (IsLocalRing.ResidueField O)]

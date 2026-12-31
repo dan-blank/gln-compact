@@ -41,11 +41,6 @@ structure Data.Large : Prop where
   ψ : ∀ (D : Datum B) (A : ArtinGalois.Fam.F0 D), ArtinGalois.Fam.DatumOf Δ.d11 D → ArtinGalois.Fam.ArisesFromData D Δ.d8 A → A.ValIn c
   K : ∀ τ : Qb →+* Ql B.p, ∀ x ∈ Δ.d9.K, τ x ∈ c.Ep
 
-variable (Δ) in
-structure Data.IsFlip {Bz : Z.Base B.p} (F : Z.Flip Bz) : Prop where
-  k : ∀ g, g ∈ F.k ↔ g ∈ Gal Δ.d7.kk
-  ne : ¬ ArtinGalois.Data.LieOverSamePlace Δ.d7.kk F.v.ideal Δ.d7.fv
-
 open ArtinGalois.Fam in
 structure FamilyTheorems : Prop where
   complexes : ∀ (B : ArtinGalois.Fam.Base) (D : Datum B) (c : Coef B), D.SatisfiesStandingConditions → ∃ 𝔊 : Loci D c, Canon 𝔊
@@ -150,8 +145,6 @@ structure Model (Bz : Z.Base B.p) where
 
 variable {G} {Bz : Z.Base B.p} (M : G.Model Bz) {b : ArtinGalois.Fam.FiniteOrderDiamondBase G.D c} (Sl : ArtinGalois.Fam.Slice G.axis b)
 
-def Model.IsTower (T : Z.Tower Bz M.S Sl.Λ) : Prop := G.IsPushedForwardFamily (T.fam _ (Z.reached_K M.S)) Sl.s {x | Sl.IsFiniteOrderSlicePoint x}
-
 structure Model.Slice where
   X : R.Slice M.S
   e : Sl.Λ ≃+* X.Λ
@@ -186,8 +179,6 @@ def MiddleAt : Prop := ∀ c : Coef B, Δ.Large c → ∀ G : Ground Δ c, G.D.F
 
 def Cond := ∀ (p : ℕ) [Fact p.Prime] (d1 : I1) (d2 : I2 d1) (d3 : I3 p d1 d2) (d4 : I4 d3) (d5 : I5 d4) (d6 : I6 d5) (d7 : I7 d6),
   I8 d7 → Prop
-
-def Cond.spread : Cond := fun _ _ _ _ _ _ _ _ _ d8 => d8.Spread
 
 def Middle (C : Cond) : Prop := ∀ (B : ArtinGalois.Fam.Base) (Δ : Data B), C _ _ _ _ _ _ _ _ Δ.d8 → MiddleAt Δ
 

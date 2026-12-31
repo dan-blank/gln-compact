@@ -142,9 +142,6 @@ def barBasis (X : GammaSet₂) (n : SimplexCategoryᵒᵖ) : Module.Basis (BarCe
 @[simp] lemma barBasis_apply (c : BarCell X n.unop.len) : barBasis R X n c = barMk R c :=
   (Finsupp.linearCombination_single R (v := barMk R) 1 c).trans (one_smul _ _)
 
-lemma bar_map_mk (f : X ⟶ Y) (c : BarCell X n.unop.len) : (lin R).map ((bar.map f).app n) (barMk R c) = barMk R (c.map f) :=
-  lin_map_mk R _ _
-
 lemma barMap_mk (θ : n ⟶ m) (c : BarCell X n.unop.len) :
     (lin R).map (barMap X θ) (barMk R c) = ∑ k ∈ c.fibre θ, barMk R (c.face θ k) :=
   (lin_map_mk R _ _).trans <| linMk_map_ind R (X := barObj X m) (K := Gam.ι.obj (c.1.obj (θ.unop.toOrderHom (Fin.last _))))
@@ -161,7 +158,6 @@ def stableChainDesc (g : BarCell (X.obj n) n.unop.len → V) : ((stableSimplicia
 def stableChainBasis (X : GSp) (n : SimplexCategoryᵒᵖ) : Module.Basis (BarCell (X.obj n) n.unop.len) R (((stableSimplicialChains R).obj X).obj n) :=
   barBasis R _ n
 
-lemma stableChainMk_eq (c : BarCell (X.obj n) n.unop.len) : stableChainMk R c = stableChainGenerator R ⟨c.1, c.2.1, FinPt.ind {c.2.2}⟩ := rfl
 lemma stableChainGenerator_eq (b : Bar (X.obj n) n.unop.len .one) :
     stableChainGenerator R b = ∑ k with b.2.2.fn k = some (), stableChainMk R (X := X) (n := n) ⟨b.1, b.2.1, k⟩ := linMk_bar R b
 @[simp] lemma stableChainDesc_mk (g : BarCell (X.obj n) n.unop.len → V) (c) : stableChainDesc R g (stableChainMk R c) = g c := barDesc_mk R g c

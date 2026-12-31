@@ -83,9 +83,5 @@ theorem iM_map {S : Type*} [CommRing S] (f : R →+* S) (q : Matrix (Fin (N - 2 
   simp only [iM, of_apply, Matrix.map_apply]
   split_ifs <;> simp
 
-theorem blk_map {S : Type*} [CommRing S] (f : R →+* S) (M : Matrix (Fin N) (Fin N) R) :
-    (blk N r M).map f = blk N r (M.map f) := by
-  ext a b; simp [blk]
-
 end gen
 end ArtinGaloisProofs.UnipotentBlockFibration

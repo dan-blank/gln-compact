@@ -27,16 +27,12 @@ theorem comp_assoc (h : Mat Z T) (e : n + m = k) : h ∘[m] g ∘[n] f = h ∘[k
   funext i j; rw [comp_at h (g ∘[n] f) (i + n + m) _ (by omega)]; rfl
 theorem add_comp : (g + g') ∘[n] f = g ∘[n] f + g' ∘[n] f := rfl
 theorem sub_comp : (g - g') ∘[n] f = g ∘[n] f - g' ∘[n] f := rfl
-theorem neg_comp : (-g) ∘[n] f = -(g ∘[n] f) := rfl
 theorem smul_comp (a : A) : (a • g) ∘[n] f = a • g ∘[n] f := rfl
-theorem zsmul_comp (a : ℤ) : (a • g) ∘[n] f = a • g ∘[n] f := rfl
 @[simp] theorem zero_comp : (0 : Mat Y Z) ∘[n] f = 0 := rfl
 theorem sum_comp {α : Type} (s : Finset α) (g : α → Mat Y Z) : (∑ a ∈ s, g a) ∘[n] f = ∑ a ∈ s, g a ∘[n] f := by ext; simp [comp]
 theorem comp_add : g ∘[n] (f + f') = g ∘[n] f + g ∘[n] f' := by ext; simp [comp]
 theorem comp_sub : g ∘[n] (f - f') = g ∘[n] f - g ∘[n] f' := by ext; simp [comp]
-theorem comp_neg : g ∘[n] (-f) = -(g ∘[n] f) := by ext; simp [comp]
 theorem comp_smul (a : A) : g ∘[n] (a • f) = a • g ∘[n] f := by ext; simp [comp]
-theorem comp_zsmul (a : ℤ) : g ∘[n] (a • f) = a • g ∘[n] f := by ext; simp [comp]
 @[simp] theorem comp_zero : g ∘[n] (0 : Mat X Y) = 0 := by ext; simp [comp]
 theorem comp_sum {α : Type} (s : Finset α) (f : α → Mat X Y) : g ∘[n] (∑ a ∈ s, f a) = ∑ a ∈ s, g ∘[n] f a := by ext; simp [comp]
 
@@ -78,7 +74,6 @@ theorem IsChainMapMod.smul (h : IsChainMapMod 𝔟 n f) (a : A) : IsChainMapMod 
   convert Submodule.smul_mem _ a (h i j c) using 1; simp [comm, smul_comp, comp_smul, smul_sub, smul_comm a]
 theorem IsChainMapMod.neg (h : IsChainMapMod 𝔟 n f) : IsChainMapMod 𝔟 n (-f) := (h.smul (-1)).congr (by simp)
 theorem IsChainMapMod.sub (h : IsChainMapMod 𝔟 n f) (h' : IsChainMapMod 𝔟 n f') : IsChainMapMod 𝔟 n (f - f') := sub_eq_add_neg f f' ▸ h.add h'.neg
-theorem IsChainMapMod.zsmul (h : IsChainMapMod 𝔟 n f) (a : ℤ) : IsChainMapMod 𝔟 n (a • f) := (h.smul a).congr fun i j _ => (Int.cast_smul_eq_zsmul A a (f i j)).symm
 theorem IsChainMapMod.sum {α : Type} {s : Finset α} {f : α → Mat X Y} (h : ∀ a ∈ s, IsChainMapMod 𝔟 n (f a)) : IsChainMapMod 𝔟 n (∑ a ∈ s, f a) :=
   Finset.sum_induction f _ (fun _ _ => IsChainMapMod.add) IsChainMapMod.zero h
 theorem IsChainMapMod.comp (hg : IsChainMapMod 𝔟 m g) (hf : IsChainMapMod 𝔟 n f) (e : n + m = k := by omega) : IsChainMapMod 𝔟 k (g ∘[n] f) := .of_entry fun i j c => by
@@ -103,12 +98,8 @@ theorem Null.add (h : Null 𝔟 n f) (h' : Null 𝔟 n f') : Null 𝔟 n (f + f'
 theorem Null.sub (h : Null 𝔟 n f) (h' : Null 𝔟 n f') : Null 𝔟 n (f - f') := fun i j _ => sub_mem (h.entry i j) (h'.entry i j)
 theorem Null.neg (h : Null 𝔟 n f) : Null 𝔟 n (-f) := fun i j _ => neg_mem (h.entry i j)
 theorem Null.smul (h : Null 𝔟 n f) (a : A) : Null 𝔟 n (a • f) := fun i j _ => Submodule.smul_mem _ a (h.entry i j)
-theorem Null.zsmul (h : Null 𝔟 n f) (a : ℤ) : Null 𝔟 n (a • f) := fun i j _ => zsmul_mem (h.entry i j) a
 theorem Null.sum {α : Type} {s : Finset α} {f : α → Mat X Y} (h : ∀ a ∈ s, Null 𝔟 n (f a)) : Null 𝔟 n (∑ a ∈ s, f a) :=
   Finset.sum_induction f _ (fun _ _ => Null.add) Null.zero h
-theorem Null.sum_deg {α : Type} (s : ℤ → Finset α) {f : α → Mat X Y} (h : ∀ a, Null 𝔟 n (f a)) :
-    Null 𝔟 n fun i => ∑ a ∈ s i, f a i := null_iff.2 fun i j _ => by
-  rw [Finset.sum_apply]; exact sum_mem fun a _ => (h a).entry i j
 theorem Null.refl (f : Mat X Y) : Null 𝔟 n (f - f) := Null.zero.congr (by simp)
 theorem Null.symm (h : Null 𝔟 n (f - f')) : Null 𝔟 n (f' - f) := h.neg.congr (by simp)
 theorem Null.trans (h : Null 𝔟 n (f - f')) (h' : Null 𝔟 n (f' - f'')) : Null 𝔟 n (f - f'') := (h.add h').congr (by simp)

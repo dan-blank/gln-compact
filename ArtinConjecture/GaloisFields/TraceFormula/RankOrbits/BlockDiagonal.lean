@@ -38,11 +38,6 @@ theorem blockDiagonalMatrix_middle_row (hN : 2 * r < N) (U V : Matrix (Fin r) (F
   simp only [dgM, of_apply]
   rw [dif_neg (by omega), dif_neg (by omega)]
 
-theorem blockDiagonalMatrix_middle_col (hN : 2 * r < N) (U V : Matrix (Fin r) (Fin r) R) (l j : Fin N) (hj1 : r ≤ j.val) (hj2 : j.val < N - r) :
-    dgM N U V l j = if l = j then 1 else 0 := by
-  simp only [dgM, of_apply]
-  rw [dif_neg (by omega), dif_neg (by omega)]
-
 theorem blockAntidiagonal_top_row (hN : 2 * r < N) (P Q : Matrix (Fin r) (Fin r) R) (i l : Fin N) (hi : i.val < r) :
     adb N P Q i l = if h : N - r ≤ l.val then P ⟨i.val, hi⟩ ⟨l.val - (N - r), by omega⟩ else 0 := by
   simp only [adb, of_apply]

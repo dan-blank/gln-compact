@@ -132,46 +132,10 @@ theorem overFun_val (hx : x.IsOver) : E.OverFun (E.val (C := C) ι x) := by
 
 variable [NormMulClass A] [NormOneClass A]
 
-theorem norm_val_of_mem (hx : x.IsOver) (h : x ∈ E.𝕀 Λ) (k : ℕ) : ∀ᶠ χ in E.near C, ‖E.val ι x χ‖ ≤ ‖E.t χ‖ ^ k := by
-  obtain ⟨c, m, hx⟩ := hx
-  filter_upwards [E.eventually_conv hι (c + (k + m))] with χ (H : Bdry.Conv ..)
-  have := H.norm_le (((Bdry.over_inv_pow k).mul hx).of_mem (Ideal.mul_mem_left _ _ h))
-  rwa [H.val_inv_pow_mul (hx.mono (by simp) le_rfl), norm_smul, norm_inv, norm_pow, pow_zero, inv_one,
-    inv_mul_le_one₀ (pow_pos H.pos _)] at this
-
-theorem norm_val_of_orderZero (hx : x.IsOver) (h : x.OrderZero) : ∀ᶠ χ in E.near C, ‖E.val ι x χ‖ = 1 := by
-  obtain ⟨u, hu⟩ := h
-  filter_upwards [E.norm_val_of_mem hι (hx.sub (Bdry.isOver_algebraMap _)) hu 1, E.val_sub hι hx (Bdry.isOver_algebraMap u.1),
-    E.val_algebraMap hι, E.eventually_conv hι 0] with χ a b c (H : Bdry.Conv ..)
-  have h1 a : ‖hι.evHom χ a‖ ≤ 1 := by simpa using H.norm_e_le (k := 0) (a := a) (by simp)
-  have h2 : ‖hι.evHom χ u‖ * ‖hι.evHom χ ↑u⁻¹‖ = 1 := by rw [← norm_mul, ← map_mul, u.mul_inv, map_one, norm_one]
-  have h3 : ‖ev ι u.1 χ‖ = 1 := (h1 u).antisymm (h2.ge.trans (mul_le_of_le_one_right (norm_nonneg _) (h1 _)))
-  rw [b, c, pow_one] at a
-  have h4 := (a.trans_lt H.norm_lt).trans_eq h3.symm
-  rw [← sub_add_cancel (E.val ι x χ) (ev ι u.1 χ), IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm h4.ne, max_eq_right h4.le, h3]
-
 omit hι in
 theorem unit_T_zpow (k : ℤ) : (↑((Bdry.isUnit_T (E.I Λ) (E.T Λ)).unit ^ k) : E.𝔸 Λ) =
     algebraMap _ _ (E.T Λ ^ k.toNat) * Bdry.inv _ _ ^ (-k).toNat := by
   conv_lhs => rw [← k.toNat_sub_toNat_neg, zpow_sub, zpow_natCast, zpow_natCast, ← inv_pow]
   rw [map_pow]; rfl
-
-theorem exists_norm_val (hD : E.D = ⊤) (hx : x.IsOver) (h : x ∉ E.𝕀 Λ) :
-    ∃ k : ℤ, (k = 0 → x.OrderZero) ∧ ∀ᶠ χ in E.near C, ‖E.val ι x χ‖ = ‖E.t χ‖ ^ k := by
-  obtain ⟨k, u, hu, rfl⟩ := E.exists_order hD h
-  have h1 (k : ℤ) : Bdry.IsOver (↑((Bdry.isUnit_T (E.I Λ) (E.T Λ)).unit ^ k) : E.𝔸 Λ) := by
-    rw [unit_T_zpow]; exact ((Bdry.over_inv_pow (c := 0) _).smul _).isOver
-  have h2 : u.IsOver := by simpa only [zpow_neg, Units.inv_mul_cancel_left] using (h1 (-k)).mul hx
-  refine ⟨k, fun e => by simpa [e] using hu, ?_⟩
-  filter_upwards [E.val_mul hι (h1 k) h2, E.norm_val_of_orderZero hι h2 hu, E.eventually_conv hι 0] with χ a b (H : Bdry.Conv ..)
-  rw [a, norm_mul, b, mul_one, unit_T_zpow, val, H.val_term, ← hι.evHom_apply, map_pow, hι.evHom_apply, H.e_T, norm_smul, norm_inv,
-    norm_pow, norm_pow, norm_algebraMap', inv_mul_eq_div, ← zpow_natCast_sub_natCast₀ H.pos.ne', Int.toNat_sub_toNat_neg]
-
-theorem orderZero_of_norm_val (hD : E.D = ⊤) (hx : x.IsOver) (h : ∃ᶠ χ in E.near C, ‖E.val ι x χ‖ = 1) : x.OrderZero := by
-  obtain ⟨k, hk, H⟩ := E.exists_norm_val (C := C) hι hD hx fun k => by
-    obtain ⟨χ, a, b⟩ := (h.and_eventually (E.norm_val_of_mem hι hx k 1)).exists
-    linarith [E.norm_t_lt χ]
-  obtain ⟨χ, a, b⟩ := (h.and_eventually H).exists
-  exact hk ((zpow_eq_one_iff_right₀ (norm_nonneg _) (E.norm_t_lt χ).ne).1 (b.symm.trans a))
 
 end ArtinSoluble.L.Edge

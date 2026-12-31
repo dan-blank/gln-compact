@@ -4,13 +4,6 @@ open Polynomial IsLocalRing
 
 variable {A : Type} [CommRing A]
 
-theorem dvd_of_C_dvd_C_mul {f g : A} {F : PowerSeries A} {k : ℕ} (hF : IsUnit (PowerSeries.coeff k F))
-    (h : PowerSeries.C g ∣ PowerSeries.C f * F) : g ∣ f := by
-  obtain ⟨G, hG⟩ := h
-  have := congrArg (PowerSeries.coeff k) hG
-  rw [PowerSeries.coeff_C_mul, PowerSeries.coeff_C_mul] at this
-  exact hF.dvd_mul_right.mp ⟨_, this⟩
-
 theorem mem_span_of_dvd_aeval {f g : A[X]} {e : A} (he : e * e = 1)
     (h : aeval (PowerSeries.C e * (1 + PowerSeries.X) : PowerSeries A) f ∣
       aeval (PowerSeries.C e * (1 + PowerSeries.X) : PowerSeries A) g) (k : ℕ) :

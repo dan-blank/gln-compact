@@ -66,9 +66,6 @@ def twistLinearEquiv (hT : TwistIntertwiner D U ρM a ψ) : Fu D U ρM ≃ₗ[k]
     show a g (ψ (ψ.symm (a g⁻¹ ((F : FiniteAdelicGL₁₁ D → V) g)))) = (F : FiniteAdelicGL₁₁ D → V) g
     rw [LinearEquiv.apply_symm_apply, hT.inv_r])
 
-theorem twistLinearEquiv_apply (hT : TwistIntertwiner D U ρM a ψ) (f : Fu D U ρM) (g : FiniteAdelicGL₁₁ D) :
-    ((twistLinearEquiv hT f : LevelInvariantFunctions₂ D (R := k) (M := V) U) : FiniteAdelicGL₁₁ D → V) g = a g (ψ ((f : FiniteAdelicGL₁₁ D → M) g)) := rfl
-
 def twistRepIso (hT : TwistIntertwiner D U ρM a ψ) :
     Rep.of (EquivariantFunctionsRep D U ρM) ≅ Rep.of (DiagonalInvariantFunctionsRep D U (rhoOf D a hT.one hT.mul)) :=
   Rep.mkIso (Representation.Equiv.mk (twistLinearEquiv hT) fun γ => LinearMap.ext fun f => Subtype.ext (funext fun g => by

@@ -1,4 +1,4 @@
-import ArtinConjecture.AllFieldsProofs.HeckeAlgebras.SchwartzHomology.FinitenessStatement
+import ArtinConjecture.AllFieldsProofs.PadicGroups.TriangularLevelData.Defs
 set_option autoImplicit false
 open scoped NumberField
 open NumberField IsDedekindDomain
@@ -114,80 +114,5 @@ def lowerUnitriangular (F : Type) [Field F] (N : ℕ) : Subgroup (GL (Fin N) F) 
       · rw [show (g⁻¹ : GL (Fin N) F).val l j = 0 from hi h, mul_zero]
       · rw [hg.1 j l h, zero_mul]
     · simp
-
-open Classical in
-def principalCongruenceLevel (p b : ℕ) (Kt : ∀ w : AdelicSymplecticBasics.Pl E, Subgroup (GL (Fin N) (AdelicSymplecticBasics.Fv E w))) : Subgroup (ArithmeticGroupCohomology.GLa E N) :=
-  ArithmeticGroupCohomology.prodGL fun w => if (p : 𝓞 E) ∈ w.asIdeal then cong N w ((p : w.adicCompletionIntegers E) ^ b) else Kt w
-
-open Classical in
-def lowerUnipotentCongruence (E : Type) [Field E] [NumberField E] (N p b : ℕ) : Subgroup (ArithmeticGroupCohomology.GLa E N) :=
-  ArithmeticGroupCohomology.prodGL fun w => if (p : 𝓞 E) ∈ w.asIdeal then
-    lowerUnitriangular (AdelicSymplecticBasics.Fv E w) N ⊓ cong N w ((p : w.adicCompletionIntegers E) ^ b) else ⊥
-
-theorem finite_above (p : ℕ) (hp : p ≠ 0) : {w : AdelicSymplecticBasics.Pl E | (p : 𝓞 E) ∈ w.asIdeal}.Finite := by
-  have h := Ideal.finite_factors (R := 𝓞 E) (I := Ideal.span {(p : 𝓞 E)})
-    (by simpa [Ideal.span_singleton_eq_bot] using hp)
-  exact h.subset fun v hv => by simpa [Ideal.dvd_span_singleton] using hv
-
-open Classical in
-theorem exists_scalar (p : ℕ) (hp : p ≠ 0) (m : ℕ) : ∃ u : (AutomorphicRepresentationsGL.FiniteAdeles₄ E)ˣ, ∀ w : AdelicSymplecticBasics.Pl E,
-    AutomorphicRepresentationsGL.ev w (u : AutomorphicRepresentationsGL.FiniteAdeles₄ E) = if (p : 𝓞 E) ∈ w.asIdeal then (p : AdelicSymplecticBasics.Fv E w) ^ m else 1 := by
-  let a : AutomorphicRepresentationsGL.FiniteAdeles₄ E := ⟨fun w => if (p : 𝓞 E) ∈ w.asIdeal then (p : AdelicSymplecticBasics.Fv E w) ^ m else 1, by
-    filter_upwards [(finite_above (E := E) p hp).eventually_cofinite_notMem] with w hw
-    have hw' : ¬ (p : 𝓞 E) ∈ w.asIdeal := hw
-    simp only [if_neg hw']
-    exact one_mem _⟩
-  let c : AutomorphicRepresentationsGL.FiniteAdeles₄ E := ⟨fun w => if (p : 𝓞 E) ∈ w.asIdeal then ((p : AdelicSymplecticBasics.Fv E w) ^ m)⁻¹ else 1, by
-    filter_upwards [(finite_above (E := E) p hp).eventually_cofinite_notMem] with w hw
-    have hw' : ¬ (p : 𝓞 E) ∈ w.asIdeal := hw
-    simp only [if_neg hw']
-    exact one_mem _⟩
-  have hac : a * c = 1 := AutomorphicRepresentationsGL.ext_ev fun w => by
-    rw [map_mul, map_one]
-    show (if (p : 𝓞 E) ∈ w.asIdeal then (p : AdelicSymplecticBasics.Fv E w) ^ m else 1) *
-      (if (p : 𝓞 E) ∈ w.asIdeal then ((p : AdelicSymplecticBasics.Fv E w) ^ m)⁻¹ else 1) = 1
-    split_ifs
-    · refine mul_inv_cancel₀ (pow_ne_zero _ ?_)
-      rw [← map_natCast (algebraMap E (AdelicSymplecticBasics.Fv E w)), map_ne_zero]
-      exact Nat.cast_ne_zero.2 hp
-    · exact one_mul 1
-  exact ⟨⟨a, c, hac, (mul_comm c a).trans hac⟩, fun w => rfl⟩
-
-theorem mem_principalCongruenceLevel (p b : ℕ) (hb : 0 < b) (Kt : ∀ w : AdelicSymplecticBasics.Pl E, Subgroup (GL (Fin N) (AdelicSymplecticBasics.Fv E w)))
-    (g : ArithmeticGroupCohomology.GLa E N) : g ∈ principalCongruenceLevel p b Kt ↔ ∀ w : AdelicSymplecticBasics.Pl E, ((p : 𝓞 E) ∈ w.asIdeal → ∀ i j,
-      ∃ y ∈ w.adicCompletionIntegers E,
-        (ArithmeticGroupCohomology.localComponentGL w g).val i j = (if i = j then 1 else 0) + (p : AdelicSymplecticBasics.Fv E w) ^ b * y) ∧
-      ((p : 𝓞 E) ∉ w.asIdeal → ArithmeticGroupCohomology.localComponentGL w g ∈ Kt w) := by
-  simp only [principalCongruenceLevel, ArithmeticGroupCohomology.prodGL, Subgroup.mem_iInf, Subgroup.mem_comap]
-  refine forall_congr' fun w => ?_
-  by_cases h : (p : 𝓞 E) ∈ w.asIdeal
-  · simp [h, mem_cong p b hb w h]
-  · simp [h]
-
-theorem mem_lowerUnipotentCongruence (p b : ℕ) (hb : 0 < b) (g : ArithmeticGroupCohomology.GLa E N) : g ∈ lowerUnipotentCongruence E N p b ↔
-    ∀ w : AdelicSymplecticBasics.Pl E, ((p : 𝓞 E) ∈ w.asIdeal → (∀ i j : Fin N, i < j → (ArithmeticGroupCohomology.localComponentGL w g).val i j = 0) ∧
-      (∀ j, (ArithmeticGroupCohomology.localComponentGL w g).val j j = 1) ∧ ∀ i j, ∃ y ∈ w.adicCompletionIntegers E,
-        (ArithmeticGroupCohomology.localComponentGL w g).val i j = (if i = j then 1 else 0) + (p : AdelicSymplecticBasics.Fv E w) ^ b * y) ∧
-      ((p : 𝓞 E) ∉ w.asIdeal → ArithmeticGroupCohomology.localComponentGL w g = 1) := by
-  simp only [lowerUnipotentCongruence, ArithmeticGroupCohomology.prodGL, Subgroup.mem_iInf, Subgroup.mem_comap]
-  refine forall_congr' fun w => ?_
-  by_cases h : (p : 𝓞 E) ∈ w.asIdeal
-  · simp [h, mem_cong p b hb w h, lowerUnitriangular, and_assoc]
-  · simp [h]
-
-theorem exists_diagonal_prime_pow_adele (p : ℕ) (hp : p ≠ 0) : ∃ t : ArithmeticGroupCohomology.GLa E N, ∀ w : AdelicSymplecticBasics.Pl E,
-    ((p : 𝓞 E) ∈ w.asIdeal →
-      (ArithmeticGroupCohomology.localComponentGL w t).val = Matrix.diagonal (fun j : Fin N => (p : AdelicSymplecticBasics.Fv E w) ^ ((j : ℕ) + 1))) ∧
-    ((p : 𝓞 E) ∉ w.asIdeal → ArithmeticGroupCohomology.localComponentGL w t = 1) := by
-  classical
-  choose u hu using fun j : Fin N => exists_scalar (E := E) p hp ((j : ℕ) + 1)
-  refine ⟨Units.map (Matrix.diagonalRingHom (Fin N) (AutomorphicRepresentationsGL.FiniteAdeles₄ E)).toMonoidHom (MulEquiv.piUnits.symm u), fun w => ?_⟩
-  have key : (ArithmeticGroupCohomology.localComponentGL w (Units.map (Matrix.diagonalRingHom (Fin N) (AutomorphicRepresentationsGL.FiniteAdeles₄ E)).toMonoidHom
-      (MulEquiv.piUnits.symm u))).val = Matrix.diagonal (fun j => AutomorphicRepresentationsGL.ev w (u j : AutomorphicRepresentationsGL.FiniteAdeles₄ E)) := by
-    show (Matrix.diagonal fun j => (u j : AutomorphicRepresentationsGL.FiniteAdeles₄ E)).map (AutomorphicRepresentationsGL.ev w) = _
-    rw [Matrix.diagonal_map (map_zero _)]
-  refine ⟨fun h => ?_, fun h => Units.ext ?_⟩
-  · rw [key]; simp only [hu, if_pos h]
-  · rw [key]; simp only [hu, if_neg h]; exact Matrix.diagonal_one
 
 end ArtinAllFieldsLemmas.SchwartzCongruenceSubgroups

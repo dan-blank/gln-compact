@@ -26,8 +26,4 @@ def HeadModulusSubAll : Prop := ∀ (p : ℕ) [Fact p.Prime], HeadModulusSub (p 
 
 def HeadPullNormAll : Prop := ∀ (p : ℕ) [Fact p.Prime], HeadPullNorm (p := p)
 
-def NormRelationReductionAllPrimes : Prop := ∀ (p : ℕ) [Fact p.Prime], NormRelationReduction (p := p)
-
-def ArtinFormalismReductionAllPrimes : Prop := ∀ (p : ℕ) [Fact p.Prime], ArtinFormalismReduction (p := p)
-
 end ArtinAllFieldsProofs.Z.G

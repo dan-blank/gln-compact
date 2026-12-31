@@ -128,9 +128,4 @@ theorem ent_mem {𝔠 : Cond F} {𝔭 : Ideal (𝕃 O F n)} (hcl : conditionLoca
     δ (Ideal.Quotient.mk (conditionLocalIdeal O 𝔠) r) = 0 := by
   rw [Ideal.Quotient.eq_zero_iff_mem.2 h]; exact der_zero hδ
 
-theorem ent_twin {𝔠 : Cond F} {𝔭 : Ideal (𝕃 O F n)} (hcl : conditionLocalIdeal O 𝔠 ≤ 𝔭) {δ : 𝕃 O F n ⧸ conditionLocalIdeal O 𝔠 → 𝕃 O F n ⧸ 𝔭}
-    {r r' : 𝕃 O F n} (h : r - r' ∈ conditionLocalIdeal O 𝔠) :
-    δ (Ideal.Quotient.mk (conditionLocalIdeal O 𝔠) r) = δ (Ideal.Quotient.mk (conditionLocalIdeal O 𝔠) r') := by
-  rw [Ideal.Quotient.eq.2 h]
-
 end ArtinAllFieldsProofs.ErasingExistenceDerivation

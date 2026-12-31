@@ -22,9 +22,6 @@ theorem block_apply {a b : ν → Type} [∀ v, Fintype (b v)] (M : ∀ v, Matri
     ((blockDiagonal' M).map ψ *ᵥ x) ⟨v, i⟩ = ((M v).map ψ *ᵥ (x ⟨v, ·⟩)) i := by
   rw [mulVec, dotProduct, Fintype.sum_sigma, Fintype.sum_eq_single v fun w n => by simp [blockDiagonal'_apply_ne _ _ _ n.symm]]; simp; rfl
 
-theorem mem_universalCocycles_iff {h} : h ∈ universalCocycles ρ ψ J ↔ (∀ a b, h (a * b) = h a + ρ.map ψ a *ᵥ h b) ∧ (letI := ψ.toAlgebra; IsCont Λ h) ∧ ∀ g ∈ J, h g = 0 :=
-  letI := ψ.toAlgebra; ⟨fun h => ⟨h.1, h.2, h.3⟩, fun h => ⟨h.1, h.2.1, h.2.2⟩⟩
-
 variable {ρ J}
 
 theorem bijOn_param {D : Matrix m N Λ} {u} (P : Presents (ρ.cocycleFam Λ J) D u) (b) :

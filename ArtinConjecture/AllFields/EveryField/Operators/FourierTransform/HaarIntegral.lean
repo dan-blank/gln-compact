@@ -45,7 +45,6 @@ theorem modulus_neg₂ : md j C (-r) = md j C r := by simp [md]
 theorem mem_O : x ∈ O j B ↔ ∀ i, B.repr x i ∈ IntegralAtPrimeSubring j := Set.mem_univ_pi
 theorem mem_integralAtPrimeSubring_iff : r ∈ IntegralAtPrimeSubring j ↔ ¬ j ∣ r.den := ⟨fun h d => PadicInt.prime_p.not_unit (isUnit_of_dvd_unit (Nat.cast_dvd_cast d) (PadicInt.isUnit_den r h)), Padic.norm_rat_le_one⟩
 theorem smul_O (h : r ∈ IntegralAtPrimeSubring j) (m : x ∈ O j B) : r • x ∈ O j B := mem_O.2 fun i => by simpa using mul_mem h (mem_O.1 m i)
-theorem basis_O (i) : B i ∈ O j B := mem_O.2 fun k => by simp [Finsupp.single_apply, ite_mem]
 theorem repr_node (c i) : B.repr (node j B m c) i = (c i : ℕ) / (j : ℚ) ^ m := by rw [node, B.repr_sum_self]
 
 variable (j B) in

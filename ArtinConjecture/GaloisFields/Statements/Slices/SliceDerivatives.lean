@@ -78,9 +78,5 @@ def MajorantIntegralBound : Prop := ArtinGalois.AutomorphicHeckeAnalysis.Th.Arch
         (∀ (x : LieAlgebraBasisIndex k r) (s : ℝ), |s| ≤ 1 → ∀ b, IntegrandDerivativeMajorant g (2 * n + 1) r Φf M κ j t (eT a x s) b ≤ Bd b) ∧
         ∫ b, Bd b ∂(meas g (2 * n + 1) r) ≤ C * B * (Lv * max 1 t.Q) ^ O' * t.Q ^ (-M) * ArtinGalois.AutomorphicHeckeAnalysis.Sv.SliceArchWeight K a
 
-def MajorantIntegralOfFubini : Prop := ArtinGalois.AutomorphicHeckeAnalysis.Wl.AdelicFubini → MajorantIntegralBound
-def PointwiseIntegrandStatement : Prop := IntegrandPointwiseDifferentiable
 def J : Prop := IntegrandPointwiseDifferentiable → MajorantIntegralBound → ArtinGalois.AutomorphicHeckeAnalysis.Sv.SliceDecayOfArchimedeanRegularity
-def DifferentiationUnderIntegralClaim : Prop := DifferentiationUnderIntegral₂
-def SliceDerivativeOfDomination : Prop := DifferentiationUnderIntegral₂ → IntegrandPointwiseDifferentiable → MajorantIntegralBound → ArtinGalois.AutomorphicHeckeAnalysis.Sv.SliceDerivativeConjunction
 end ArtinGalois.AutomorphicHeckeAnalysis.SD

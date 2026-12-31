@@ -44,13 +44,6 @@ def RelevantOrbitMinorIndex : Prop := ∀ (F k : Type) [Field F] [Field k] [Alge
       let s := z • (v * sCirc c N r a * bar c u)
       lowMinor s r (by omega) ≠ 0 ∧ ∀ r' (_ : r < r') (h' : 2 * r' < N), lowMinor s r' (by omega) = 0
 
-def TwistedStabiliserDescription : Prop := ∀ (F k : Type) [Field F] [Field k] [Algebra F k] (c : Conj F k) (N : ℕ) (δ : k)
-  (e : Matrix (Fin N) (Fin N) F), c.σ δ = -δ → δ ≠ 0 → e * e = 0 →
-  ∀ m : Matrix (Fin N) (Fin N) k, IsUnit m.det →
-    ((1 + (2 * δ) • e.map (algebraMap F k)) * bar c m = m * (1 + (2 * δ) • e.map (algebraMap F k)) ↔
-      ∃ g : Matrix (Fin N) (Fin N) F, m = g.map (algebraMap F k) +
-        δ • (e.map (algebraMap F k) * g.map (algebraMap F k) - g.map (algebraMap F k) * e.map (algebraMap F k)))
-
 section arch
 instance instMeasurableSpaceSubtypeMatrixFinRealMemSubmonoidOrthogonalGroup (N : ℕ) : MeasurableSpace (Matrix.orthogonalGroup (Fin N) ℝ) := borel _
 open scoped ComplexConjugate
@@ -78,24 +71,10 @@ end arch
 section hv
 instance instMeasurableSpaceSubtypeMatrixFinComplexMemSubmonoidSpecialUnitaryGroup (N : ℕ) : MeasurableSpace (Matrix.specialUnitaryGroup (Fin N) ℂ) := borel _
 variable {N r : ℕ}
-def tz (ζ : Circle) (g : Matrix.specialUnitaryGroup (Fin N) ℂ) : Matrix (Fin N) (Fin N) ℂ := (ζ : ℂ) • (g : Matrix (Fin N) (Fin N) ℂ)
 def gam (q : ℝ) (β β' : Fin r → ℂ) (s : ℂ) (t : Matrix (Fin N) (Fin N) ℂ) : ℂ :=
   let X : ℂ := (q : ℂ) ^ (-(1 / 2 + s))
   let Y : ℂ := (q : ℂ) ^ (-(1 / 2 - s))
   ∏ j, ((1 - (β j * X) • t).det * (1 - (β' j * X) • t.conjTranspose).det /
     ((1 - ((β j)⁻¹ * Y) • t.conjTranspose).det * (1 - ((β' j)⁻¹ * Y) • t).det))
-def SplitRankinSelbergAsaiRatio (μ : MeasureTheory.Measure (Matrix.specialUnitaryGroup (Fin N) ℂ)) (ζ : Circle) (q : ℝ) (β β' : Fin r → ℂ)
-    (s : ℂ) : ℂ :=
-  (∏ j, ∏ j', (1 - β j * (β j')⁻¹ * (q : ℂ)⁻¹)⁻¹ * (1 - β' j * (β' j')⁻¹ * (q : ℂ)⁻¹)⁻¹) *
-    (∫ g, gam q β β' s (tz ζ g) ∂μ) *
-    ∏ j, ∏ j', (1 - (β j)⁻¹ * (β' j')⁻¹ * (q : ℂ) ^ (-(1 - 2 * s))) * (1 - β j * β' j' * (q : ℂ) ^ (-(1 + 2 * s)))
-
-def SplitPlaceLargeRankBound : Prop := ∀ R : ℕ, ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ r ≤ R, ∃ C : ℝ, ∀ (μ : MeasureTheory.Measure
-    (Matrix.specialUnitaryGroup (Fin N) ℂ)), MeasureTheory.IsProbabilityMeasure μ → μ.IsMulLeftInvariant →
-  ∀ (ζ : Circle) (q : ℝ) (β β' : Fin r → ℂ), 2 ≤ q →
-    (∀ j, ‖β j‖ ≤ q ^ (1 / 2 - 1 / ((R : ℝ) ^ 2 + 1)) ∧ ‖(β j)⁻¹‖ ≤ q ^ (1 / 2 - 1 / ((R : ℝ) ^ 2 + 1)) ∧
-      ‖β' j‖ ≤ q ^ (1 / 2 - 1 / ((R : ℝ) ^ 2 + 1)) ∧ ‖(β' j)⁻¹‖ ≤ q ^ (1 / 2 - 1 / ((R : ℝ) ^ 2 + 1))) →
-    ∃ P : Polynomial ℂ, (∀ s : ℂ, |s.re| < 1 / ((R : ℝ) ^ 2 + 1) → SplitRankinSelbergAsaiRatio μ ζ q β β' s = P.eval ((q : ℂ) ^ (-s))) ∧
-      ∀ s : ℂ, 0 ≤ s.re → ‖P.eval ((q : ℂ) ^ (-s)) - 1‖ ≤ C * q ^ (-2 : ℝ)
 end hv
 end ArtinGalois.KA

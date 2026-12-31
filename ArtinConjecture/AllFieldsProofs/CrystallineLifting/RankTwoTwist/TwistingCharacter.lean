@@ -12,13 +12,6 @@ namespace ArtinAllFieldsProofs.RankTwoTwistBlock
 
 variable {p : ℕ} [Fact p.Prime]
 
-theorem R0_open : IsOpen ((R0 p).fixingSubgroup : Set (Γ p)) := by
-  obtain ⟨y, b, c, hy, sp⟩ := ArtinSoluble.L.Loc.Quad.exists_gen p
-  have : FiniteDimensional ℚ_[p] (R0 p) := by
-    rw [R0_eq]
-    exact Module.finite_of_finrank_pos (by rw [hy.finrank sp]; exact two_pos)
-  exact IntermediateField.fixingSubgroup_isOpen _
-
 theorem twistingCharacter_crystalline_weight {χ u : Γ p → (Qp p)ˣ}
     (hc : Crys (R0 p).fixingSubgroup (c1 χ))
     (hw : ∀ γ, HasHT (R0 p).fixingSubgroup (c1 χ) γ {if γ ∈ (R0 p).fixingSubgroup then -1 else 0})

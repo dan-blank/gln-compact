@@ -90,10 +90,6 @@ theorem lift_q (y : C⟦X⟧) : lift qs qk (q y) = tr n y := by
   change tr n (Function.surjInv qs (q y)) = tr n y
   exact tr_eq_of_dvd (dvd_of_eq qk (Function.surjInv_eq qs _))
 
-theorem coeff_lift_of_le (z : A) {i : ℕ} (hi : n ≤ i) : coeff i (lift qs qk z) = 0 := by
-  change coeff i (tr n _) = 0
-  rw [coeff_tr, if_neg (by omega)]
-
 def induced {A' : Type} [CommRing A'] [Algebra C A'] (q' : C⟦X⟧ →ₐ[C] A') (h' : q' (X ^ n) = 0) : A →ₐ[C] A' :=
   have key : ∀ y y', q y = q y' → q' y = q' y' := fun y y' e => by
     obtain ⟨t, ht⟩ := dvd_of_eq qk e

@@ -104,6 +104,4 @@ theorem basicWeightGaloisActionExists_holds {B : Base} : BasicWeightGaloisAction
     obtain ⟨w, σ⟩ := i
     exact (h w σ _ (RingHom.ext fun x => s.apply_symm_apply _)).symm
 
-theorem basicWeightGaloisActionExistsAllBases_holds : BasicWeightGaloisActionExistsAllBases := fun B => basicWeightGaloisActionExists_holds (B := B)
-
 end ArtinGalois.Fam

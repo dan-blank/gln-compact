@@ -11,5 +11,4 @@ def R0Crys : Prop := ∀ (p : ℕ) [Fact p.Prime] (d1 : I1) (d2 : I2 d1) (d3 : I
     CrysAt d9.F P (push (toPadicAlgClosure S.E) r₀) ∧
     ∀ j, DworkFamily.St.Ind j P → ∀ γ, DworkFamily.St.HasHodgeTateWeightMultiset (DworkFamily.St.localGaloisSubgroup j d9.F P) (DworkFamily.St.pullbackToLocalGalois j (push (toPadicAlgClosure S.E) r₀)) γ (stepWeights d3.b d4.κ)
 
-def SelmerVanishingOfCrystalline : Prop := R0Crys → S_zero2
 end ArtinGalois.Sel

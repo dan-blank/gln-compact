@@ -41,8 +41,6 @@ theorem htpy_ap {a b} {f : A ⟶ B} (h : ArtinAllFields.OperatorCalculus.Htpy (a
 theorem Has.eqv : Has t b → Eqv a b → Has t a := fun ⟨k, o⟩ ⟨e, h, _⟩ =>
   ⟨k, o.of_surjective ((ModuleCat.epi_iff_surjective (homologyMap e.hom k)).1 inferInstance) fun i => htpy_ap (h i) k⟩
 
-theorem has_iff (e : Eqv a b) : Has t a ↔ Has t b := ⟨(·.eqv e.symm), (·.eqv e)⟩
-
 theorem eqv_comp {κ : Type*} {a' : κ → (A ⟶ A)} {b' : κ → (B ⟶ B)} (e : Eqv a' b') (T : ι → κ) (ha : ∀ i, a' (T i) = a i) (hb : ∀ i, b' (T i) = b i) : Eqv a b := by
   rw [← funext ha, ← funext hb]; exact e.imp fun _ h => ⟨fun _ => h.1 _, fun _ => h.2 _⟩
 

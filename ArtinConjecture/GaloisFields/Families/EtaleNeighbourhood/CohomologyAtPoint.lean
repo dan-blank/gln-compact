@@ -110,10 +110,6 @@ theorem occurs_map_iff (i : ℕ) : (D.map ι).OccursInDegree₂ i ↔ D.OccursIn
   · rintro ⟨x, hx, hn⟩
     exact ⟨_, GE_map C D hx, fun h => hn ((B_map_iff C D i x).1 h)⟩
 
-theorem sum_mem_B {i : ℕ} (S : Finset C.J) (w : C.J → Fin (rk i) → L) (hw : ∀ j ∈ S, w j ∈ D.B i) :
-    ∑ j ∈ S, C.b j • (fun a => ι (w j a)) ∈ (D.map ι).B i :=
-  Submodule.sum_mem _ fun j hj => Submodule.smul_mem _ _ ((B_map_iff C D i _).2 (hw j hj))
-
 theorem pow_pres {i : ℕ} (hp : D.Pres i) (t : T) (k : ℕ) {x : Fin (rk i) → L} (hx : x ∈ D.B i) :
     (D.op t i - D.ev t • (1 : Matrix _ _ L)) ^ k *ᵥ x ∈ D.B i := by
   induction k with

@@ -33,8 +33,4 @@ def SpectralFunctionsAnalytic : Prop := B.toZ.Fits → ∀ (D : ArtinGalois.Fam.
 def ToralOfBC : Prop := ∀ (π π₁ : Z.Form) (n : ℕ) (χ : π.G →* Multiplicative (ZMod n)), π.G ≤ B.E → π.IsBC π₁ →
   (∀ g, χ g = 1 ↔ g.1 ∈ π₁.G) → ∀ v, π₁.Unr v → ToralAt π v n
 
-def SliceLin : Prop := ∀ (Δ : Main.Data J) c (G : Main.Ground Δ c) (M : Model G B), ∃ h : G.fam.HeckeRingScalarExtension, h ≠ 0 ∧
-  ∀ b (Sl : ArtinGalois.Fam.Slice G.axis b) [IsLocalRing Sl.Λ], Sl.s h ≠ 0 →
-    ∃ T : Tower M.setting Sl.Λ, G.IsPushedForwardFamily (S := M.S) (T.fam _ (reached_K _)) Sl.s {x | Sl.IsFiniteOrderSlicePoint x}
-
 end ArtinSoluble.L.Fam

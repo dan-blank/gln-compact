@@ -1,4 +1,4 @@
-import ArtinConjecture.AllFields.EveryField.BlockStep.BasicTestHypotheses
+import ArtinConjecture.AllFieldsProofs.Finiteness.FineGroupModule.Deformation.TwistedModule
 import ArtinConjecture.AllFields.EveryField.BlockStep.PatchedLaws.BoundedFibre
 import ArtinConjecture.AllFieldsProofs.BlockStep.BasicTestFiniteness.FibreContraction
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ChainsExact

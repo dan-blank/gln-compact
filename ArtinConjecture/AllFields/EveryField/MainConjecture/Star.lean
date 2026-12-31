@@ -24,9 +24,6 @@ theorem BoundaryRing₂.exists_measureNorm_eq_of_sim (h : Sim N θ Ξ) (l : N �
   obtain ⟨u, b, hu, -, s, e⟩ := h
   obtain ⟨v, q⟩ := (hu.pow U.index).dvd (a := nm U u)
   exact ⟨_, v, e, by rw [measureNorm_mul₂, nm_eq_pow_index_of_supp U b (BoundaryRing₂.supp_mono s l), inc, ← mapCoeff_measureNorm₂, q, map_mul, map_pow]; ring⟩
-theorem Sim.star (h : Sim N θ Ξ) (l : N ≤ U) : Star J U θ Ξ := by
-  obtain ⟨c, u, rfl, e⟩ := BoundaryRing₂.exists_measureNorm_eq_of_sim h l
-  exact ⟨u, by convert Ideal.zero_mem _; rw [measureNorm_mul₂, e]; ring⟩
 theorem Star.congr (h : Star J U θ Ξ) (l : N ≤ U) (a : Sim N θ' θ) (b : Sim N Ξ' Ξ) : Star J U θ' Ξ' := by
   obtain ⟨c, u, rfl, e⟩ := BoundaryRing₂.exists_measureNorm_eq_of_sim a l
   obtain ⟨v, d, hv, hd, s, rfl⟩ := (sim_equivalence N).symm b

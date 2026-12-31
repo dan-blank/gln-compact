@@ -31,8 +31,6 @@ protected structure Finite : Prop where
   finite : ∀ i, Module.Finite B (M.H i)
   bounded : ∃ b : ℤ, ∀ i, b < |i| → Subsingleton (M.H i)
 
-abbrev comap (a : α' → α) : Mod B α' β := ⟨M.H, M.Z ∘ a, M.T⟩
-
 def map (g : B →+* R) : Mod R α β :=
   letI := g.toAlgebra; ⟨fun i => .of R (TensorProduct B R (M.H i)), fun a i => (M.Z a i).baseChange R, fun b i => (M.T b i).baseChange R⟩
 
@@ -54,12 +52,6 @@ variable {𝔼 : Type} [Ring 𝔼] [Algebra R 𝔼]
 
 def Val (ε f : 𝔼) (r : R) : Prop := ε * f * ε = r • ε
 
-structure IsCorner (z ε : 𝔼) : Prop where
-  idem : ε * ε = ε
-  left : ε * z = z
-  right : z * ε = z
-  inv : ∃ u, z * u = ε ∧ u * z = ε
-
 variable (R) [IsLocalRing R]
 
 def Small (z : 𝔼) : Prop := ∃ n : ℕ, z ^ n ∈ maximalIdeal R • (⊤ : Submodule R 𝔼)
@@ -77,16 +69,6 @@ inductive Lim (y : (ℕ → B) →+* R) (K : Submodule B (FreeAlgebra B α)) : (
   | term (c : ℕ → B) (b) : Lim y K (fun m => c m • b) (y c • chg (cst y) b)
   | null {f} : (∀ m, f m ∈ K) → Lim y K f 0
   | add {f f' F F'} : Lim y K f F → Lim y K f' F' → Lim y K (f + f') (F + F')
-
-def andThen {R' : Type} [CommRing R'] (y : (ℕ → B) →+* R) (s : (ℕ → R) →+* R') : (ℕ → B) →+* R' :=
-  s.comp (RingHom.pi fun n => y.comp (RingHom.pi fun m => Pi.evalRingHom _ (Nat.pair n m)))
-
-def keep {G : Type*} (f : ℕ → G) (k : ℕ) : G := f k.unpair.2
-
-def sharp {G : Type*} [Monoid G] (f : ℕ → G) (k : ℕ) : G := f k.unpair.2 ^ k.unpair.1
-
-def Near [IsLocalRing B] (s : (ℕ → B) →+* R) : Prop :=
-  ∀ a : ℕ → B, (∀ k : ℕ, ∀ᶠ n in ArtinSoluble.NatHyperfilter, a n ∈ maximalIdeal B ^ k) → s a = 0
 
 def Perf (x : B →+* R) (Y : OperatorCalculus.Cx B) : Prop := ∀ i, ∃ r, OperatorCalculus.RankAt x (𝟙 Y) i r
 

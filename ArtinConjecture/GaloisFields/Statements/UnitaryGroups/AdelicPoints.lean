@@ -121,7 +121,4 @@ structure Ext (K : Type) [Field K] [NumberField K] [Algebra Kp K] where
   c : K ≃ₐ[Kp] K
   cδ : c δ = -δ
 
-def Ext.toK {K : Type} [Field K] [NumberField K] [Algebra Kp K] (E : Ext D K) (z : Q Kp D.d) : K :=
-  algebraMap Kp K z.re + algebraMap Kp K z.im * E.δ
-
 end ArtinGalois.UGrp

@@ -4,10 +4,6 @@ namespace ArtinSoluble.C.Rec
 variable {p : ℕ} [Fact p.Prime] {K : IntermediateField ℚ_[p] (PadicAlgCl p)} [FiniteDimensional ℚ_[p] K]
   {𝒢 : Type} [CommGroup 𝒢] [TopologicalSpace 𝒢] [IsFiniteZpModule p 𝒢]
 
-theorem exists_isSymbol (U : Unif p K) : ∃ g, IsSymbol U g :=
-  have X : Model K := Classical.ofNonempty
-  (X.surj _).imp fun _ => X.isSymbol U
-
 variable (K) in
 theorem exists_ab (hp : p ≠ 2) (h : ∃ ζ : K, IsPrimitiveRoot ζ p) :
     ∃ (𝒢 : Type) (_ : CommGroup 𝒢) (_ : TopologicalSpace 𝒢) (_ : IsFiniteZpModule p 𝒢), Nonempty (Ab K 𝒢) :=

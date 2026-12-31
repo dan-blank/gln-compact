@@ -65,10 +65,6 @@ theorem twBy_zero (P : Sol F m R) : twBy P (Sol.of fun _ => 0) = P := by
     Ring.inverse_one, twChartBy_one]
 end
 
-theorem max_map {B B' : Type} [CommRing B] [CommRing B'] [IsLocalRing B] [IsLocalRing B'] (f : B →+* B') [IsLocalHom f] {x : B}
-    (h : x ∈ maximalIdeal B) : f x ∈ maximalIdeal B' :=
-  (mem_maximalIdeal _).2 fun hu => (mem_maximalIdeal _).1 h (isUnit_of_map_unit f _ hu)
-
 variable {p : ℕ} [Fact p.Prime] {O : Type} [CommRing O] [IsScal p O] {D : Setting p} {n : ℕ}
 theorem map_max [IsCNL O] {σ B : Type} [CommRing B] [Algebra O B] [IsLocalRing B] (f : Ser O σ →ₐ[O] B) [IsLocalHom f] (a : σ) :
     f (Ser.X O a) ∈ maximalIdeal B :=

@@ -33,9 +33,6 @@ theorem d_koszulTerm_congr {n : ℤ} (v : KX r E g n) (J : Finset (Fin r)) {k k'
 theorem degree_insert_eq {n n' m : ℤ} (h : n' = n + 1) {J : Finset (Fin r)} {a : Fin r} (ha : a ∉ J) (hm : m = n' + 1 + g + J.card) :
     m = n + 1 + g + (insert a J).card := by rw [hm, card_insert_intCast_of_notMem ha, h]; ring
 
-def koszulInsertComponent {n : ℤ} (v : KX r E g n) (J : Finset (Fin r)) (a : Fin r) (m : ℤ) (hm : m = n + 1 + 1 + g + J.card) : E.X m :=
-  if ha : a ∈ J then 0 else v (insert a J) ⟨m, degree_insert_eq g rfl ha hm⟩
-
 def koszulTensorDifferential (n n' : ℤ) (h : n' = n + 1) : KX r E g n →ₗ[A] KX r E g n' where
   toFun v J m := koszulSign₃ g J • (E.d (n + 1 + g + J.card) m.1).hom (v J ⟨_, rfl⟩) +
     ∑ a, kc t J a • (if ha : a ∈ J then 0 else v (insert a J) ⟨m.1, degree_insert_eq g h ha m.2⟩)
@@ -138,9 +135,6 @@ def kos : Cx A where
     exact ModuleCat.hom_ext (LinearMap.ext fun v => funext fun J => funext fun m => koszulTensorDifferential_sq_eq_zero E g t n v J m)
 
 theorem kos_d' (n : ℤ) : (kos E g t).d n (n + 1) = ModuleCat.ofHom (koszulTensorDifferential E g t n (n + 1) rfl) := dif_pos rfl
-
-theorem kos_d_ap (n : ℤ) (v : KX r E g n) : ((kos E g t).d n (n + 1)).hom v = koszulTensorDifferential E g t n (n + 1) rfl v := by
-  rw [kos_d']; rfl
 
 theorem kos_d_ne {n n' : ℤ} (h : n' ≠ n + 1) : (kos E g t).d n n' = 0 := dif_neg h
 

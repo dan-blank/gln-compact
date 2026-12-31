@@ -11,11 +11,6 @@ theorem finsupp_linearMap_ext_single_one {α : Type} {M : Type} [AddCommGroup M]
     (h : ∀ a, f (single a 1) = g (single a 1)) : f = g :=
   Finsupp.lhom_ext' fun a => LinearMap.ext_ring (h a)
 
-theorem linearMap_apply_eq_of_single_one {α : Type} {M : Type} [AddCommGroup M] [Module ℤ M]
-    {f g : (α →₀ ℤ) →ₗ[ℤ] M} (h : ∀ a, f (single a 1) = g (single a 1)) (c : α →₀ ℤ) :
-    f c = g c := by
-  rw [finsupp_linearMap_ext_single_one h]
-
 noncomputable def onB {α : Type} {M : Type} [AddCommGroup M] [Module ℤ M] (v : α → M) :
     (α →₀ ℤ) →ₗ[ℤ] M :=
   Finsupp.linearCombination ℤ v
@@ -165,10 +160,6 @@ theorem tensorPowAug_tensorPowD : ∀ (k : ℕ) (m : TM Y k), ek C k (dk C k m) 
         C.ed]
       simp
     exact LinearMap.congr_fun h m
-
-theorem tensorPowD_unit : ∀ k, dk C k (uk C k) = 0
-  | 0 => by simp [dk, uk, extendOnBasis_single]
-  | k + 1 => by rw [uk, tensorPowD_tens, C.du, C.ju, tensorPowD_unit k]; simp
 
 theorem tensorPowHomotopy_contraction : ∀ (k : ℕ) (m : TM Y k),
     dk C k (hk C k m) + hk C k (dk C k m) + ek C k m • uk C k = m

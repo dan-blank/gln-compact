@@ -13,14 +13,6 @@ open ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L
 variable {p : ℕ} [Fact p.Prime]
 
 variable (p) in
-def Lemma3P : Prop :=
-  ∀ (n : ℕ) (h : Fin (n + 1) → ℤ) (w : ℕ), Odd p → 1 ≤ n → (∀ i j : Fin (n + 1), j.val = i.val + 1 → h j + 2 ≤ h i) →
-    ∀ 𝒦 : PField p, KPlain 𝒦 → K0 p ≤ 𝒦 →
-      ∃ 𝒦₁ : PField p, IsGaloisTower₂ 𝒦 𝒦₁ ∧ Plain 𝒦₁ ∧
-        ∀ (E : PField p) (a : Fin (n + 1) → PadicAlgCl p), IsTotallyRamifiedCoefficientField₂ E → IsDistinguishedParameter E a →
-          ∃ V : PadicHodge.LRep p (n + 1), IsCompanionCrystallineRep 𝒦₁ E h w a V
-
-variable (p) in
 def PlainFieldFrobeniusFamily : Prop :=
   ∀ (n : ℕ) (h : Fin (n + 1) → ℤ) (w : ℕ), Odd p → 1 ≤ n → (∀ i j : Fin (n + 1), j.val = i.val + 1 → h j + 2 ≤ h i) →
     ∀ 𝒦 : PField p, KPlain 𝒦 → K0 p ≤ 𝒦 →
@@ -73,15 +65,6 @@ theorem nTame : TameTowerPlainField p := by
   exact ⟨𝒦₂, hT, h2, fun E a e₀ e₁ P P' M ρ hE _ _ _ _ hρ hval _ _ => hk E ρ hE.1 hE.2.2 hρ hval⟩
 theorem nComp : CrystallineLiftComponentExists p := fun n 𝒦₂ m _ U h hU =>
   ArtinAllFieldsProofs.GenericFibreComponents.exists_classes n 𝒦₂ h.fd m U hU
-theorem lemma3P_of (h1 : Lemma3 p) (h2 : NApproxPlain p) : Lemma3P p := by
-  intro n h w hp hn hh 𝒦 hK h0
-  obtain ⟨κ, m₀, hL⟩ := h1 n h w hp hn hh
-  obtain ⟨𝒦₁, hT, hP, hA⟩ := h2 𝒦 hK κ m₀
-  refine ⟨𝒦₁, hT, hP, fun E a hE ha => hL 𝒦₁ hP.fd (h0.trans ?_) hA E a hE ha⟩
-  clear hP hA ha
-  induction hT with
-  | refl => exact le_rfl
-  | tail _ hstep ih => exact ih.trans hstep.1
 theorem plainFieldFrobeniusFamily_of_reduction_tame_component (h0 : Lemma1 p) (h1 : ExistsEmbeddingIdempotentPair p) (h2 : NPeriods p) (h3 : NDwork p) (h4 : NFrobBasis p)
     (h5 : NPerturb p) (h6 : NAction p) (h7 : ActionRepIsCrystalline p) (h8 : NCharpoly p) (h9 : TwistStep p) (h10 : UnbrokenOfPoly p)
     (h11 : NApproxPlain p) (h12 : LatticeReductionOfRepresentation p) (h13 : TameTowerPlainField p) (h14 : CrystallineLiftComponentExists p) : PlainFieldFrobeniusFamily p := by

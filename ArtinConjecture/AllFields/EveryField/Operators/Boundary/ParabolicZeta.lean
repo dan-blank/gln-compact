@@ -107,11 +107,6 @@ theorem right (m : f ∈ Ψ.sub []) : ∀ u ∈ cong p K _, ∀ a, f (a * part S
   obtain ⟨f, hf, rfl⟩ := ex f m
   simp [part_part, hf.2.1 u hu]
 
-theorem lattices (m : f ∈ Ψ.sub []) : ∃ T : Finset (GA K (n + n') ⧸ lat p _ S'), ∀ a : GA K (n + n'), ↑a ∉ T → f a = 0 := by
-  obtain ⟨D, -, ex⟩ := h.exists_ext
-  obtain ⟨f, hf, rfl⟩ := ex f m
-  exact (coef_lattices subset_rfl hf).imp fun T e a k => by simp [e a k]
-
 variable (hl : IsTwFn S' χ la)
 include hl
 
@@ -223,12 +218,6 @@ theorem desc_eq {M : Type} [AddCommGroup M] [Module R M] (hc : (parSite n n' X S
   rw [h.eq_comp hl hc, ← LinearMap.comp_assoc]
   exact ((h.isPull hl).isCo (isFund_par n n' X b).1 co).2.trans (congrArg (· ∘ₗ parPull X b S' χ la Ψ)
     (Sys.hom_ext fun r _ x m => (co.desc_of m).trans ((h.isCap hc).desc_cap h.parabolicCorrespondence_valid h.valid hη m).symm))
-
-theorem isHom (hc : (parSite n n' X S' b χ).IsCocycle (dimX K (n + n')) c) : IsHom 0 (parZeta X S' b c la Ψ) := by
-  rw [h.eq_comp hl hc.1]
-  have a := h.isHom_pull hl
-  have k := (h.isCocycle hc).isHom h.parabolicCorrespondence_valid h.valid
-  exact ⟨fun i x m => by simpa using k.deg (a.deg m), fun x => by simp [k.comm, a.comm]⟩
 
 theorem htpy (hc : (parSite n n' X S' b χ).IsCochain c) (ex : (parSite n n' X S' b χ).IsExact (c - c')) :
     Htpy R 0 (parZeta X S' b c la Ψ) (parZeta X S' b c' la Ψ) := by

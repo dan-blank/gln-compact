@@ -21,8 +21,6 @@ theorem continuous_toMatrix₂ : Continuous (toM : V N → M N) := continuous_ma
 theorem continuous_toTriangular : Continuous (toT : (P N → ℝ) → M N) := continuous_matrix fun i j => by
   by_cases h : i ≤ j <;> simp [toT, h] <;> fun_prop
 
-theorem toMatrix_entries (X : M N) : toM (fun p => X p.1 p.2) = X := rfl
-
 theorem det_tri {ι α : Type} [Fintype ι] [DecidableEq ι] [LinearOrder α] (A : Matrix ι ι ℝ) (β : ι → α)
     (hβ : Function.Injective β) (h : A.BlockTriangular β) : A.det = ∏ i, A i i := by
   letI : LinearOrder ι := LinearOrder.lift' β hβ

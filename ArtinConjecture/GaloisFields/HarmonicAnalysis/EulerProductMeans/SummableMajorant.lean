@@ -12,8 +12,6 @@ variable {B : Base}
 theorem primePowerNorm_bar (p : B.P) : nm (bar p) = nm p := by
   unfold nm bar pl deg; by_cases h : B.split p.1.1 <;> simp [h]
 
-theorem deg_pos (p : B.P) : 1 ≤ deg p := p.1.2.2.pos
-
 def om (v : B.V) (M ϑ : ℝ) (p : B.P) : ℝ := if pl p = v then M * (nm p : ℝ) ^ (-ϑ / 2) else 0
 
 theorem om_nonneg_of_nonneg (v : B.V) {M ϑ : ℝ} (hM : 0 ≤ M) (p : B.P) : 0 ≤ om v M ϑ p := by

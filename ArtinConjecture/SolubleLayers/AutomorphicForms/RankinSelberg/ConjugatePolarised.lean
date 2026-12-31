@@ -57,8 +57,6 @@ theorem ConjForm_holds : ArtinGalois.BaseChangeLemmaOfInputs.ConjForm := by
   rw [show φ' = star (mv (cjM (cc k)) 1 φ) from funext fun g => congrArg star ((congrArg φ (map_eq hc g)).trans (mul_one _).symm)]
   exact ⟨ArtinGaloisProofs.e_tw.cusp_star ((good_conjugateMap _).cusp _ h), fun w a s => ArtinGaloisProofs.e_tw.sat_star (v := w) (conjOf_eq w ▸ satake_conjugate (cc k) _ s)⟩
 
-theorem AConjForm_holds : ArtinGalois.BaseChangeLemmaOfInputs.AConjForm := fun _ => ConjForm_holds
-
 theorem APolLoc_holds : ArtinGalois.BaseChangeLemmaOfInputs.APolLoc := by
   intro comp llc _ _ _ k _ _ n hn φ φ' hφ hφ' w w' σ σ' τ τ' χ P P' c s s' t t' un ⟨e, he⟩
   obtain rfl := conjPl_iff.1 c

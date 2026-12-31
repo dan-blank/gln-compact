@@ -52,12 +52,6 @@ def H1 (Pa : Patched E O) (I : ∀ k, Ideal (Stalk p κ (TorOf le S N k))) : Pro
       ∀ k ≤ n', ∀ c j, φ (downCl le S n' k c) j = (W.a k c j ^ p ^ (n' - k), layerTorusNorm le S N n' k (W.t k c j))) ∧
     ∀ k ≤ n, IsPart (movedPointPullback y ((S.above (le k)).toTor S N (le k))) Pa (fun m => (z m).map (W.letter k)) (I k)
 
-variable {le S N n} in
-theorem H1.mono {Pa : Patched E O} {I : ∀ k, Ideal (Stalk p κ (TorOf le S N k))} (h : H1 n Pa I) {n'} (l : n' ≤ n) : H1 n' Pa I := by
-  obtain ⟨s, W, z, y, d, h⟩ := h
-  obtain ⟨φ, down⟩ := d n' l
-  exact ⟨s, { W with φ, down }, z, y, fun m k => d m (k.trans l), fun m k => h m (k.trans l)⟩
-
 variable {le S N} in
 def LettersDescendFromTopLayer (Pa : Patched E O) (I : ∀ k, Ideal (Stalk p κ (TorOf le S N k))) : Prop :=
   ∃ (s : ℕ) (W : Probes O le S N n s) (z : ℕ → List (Fin s)) (y : (ℕ → S.𝔸 O N) →+* κ),

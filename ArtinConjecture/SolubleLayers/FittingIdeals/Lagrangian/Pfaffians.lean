@@ -22,32 +22,6 @@ structure Exchange (ok base : Finset P → Prop) : Prop where
   step : ∀ Q, ok Q → ∃ q ∉ Q, ok (insert q Q) ∧
     ∀ I ⊆ Q, ∀ i ∈ Q, base I → ¬ base (I ∆ {i}) → base (insert q (I ∆ {i}))
 
-theorem Exchange.of_dim {ok base : Finset P → Prop} (n : Finset P → ℕ)
-    (zero : ∀ Q, ok Q → ∀ I ⊆ Q, (base I ↔ n I = 0))
-    (lip : ∀ Q, ok Q → ∀ I ⊆ Q, ∀ i ∈ Q, n (I ∆ {i}) ≤ n I + 1)
-    (low : ∀ Q, ok Q → ∃ q ∉ Q, ok (insert q Q) ∧ ∀ I ⊆ Q, n I ≠ 0 → n (insert q I) < n I) :
-    Exchange ok base where
-  start Q hQ := by
-    suffices H : ∀ m, ∀ Q, ok Q → ∀ I ⊆ Q, n I = m → ∃ Q', Q ⊆ Q' ∧ ok Q' ∧ ∃ J ⊆ Q', base J from
-      H _ Q hQ Q subset_rfl rfl
-    intro m
-    induction m using Nat.strong_induction_on with | _ m ih => ?_
-    rintro Q hQ I hI rfl
-    by_cases h : n I = 0
-    · exact ⟨Q, subset_rfl, hQ, I, hI, (zero Q hQ I hI).2 h⟩
-    obtain ⟨q, -, hq, hl⟩ := low Q hQ
-    obtain ⟨Q', h1, h2⟩ := ih _ (hl I hI h) _ hq _ (insert_subset_insert q hI) rfl
-    exact ⟨Q', (subset_insert _ _).trans h1, h2⟩
-  step Q hQ := by
-    obtain ⟨q, hn, hq, hl⟩ := low Q hQ
-    refine ⟨q, hn, hq, fun I hI i hi h1 h2 => ?_⟩
-    have hs : I ∆ {i} ⊆ Q := symmDiff_subset_union.trans (union_subset hI (by simpa))
-    rw [zero _ hq _ (insert_subset_insert q hs)]
-    rw [zero Q hQ _ ‹_›] at h1 h2
-    have := hl _ hs h2
-    have := lip Q hQ I hI i hi
-    omega
-
 variable [IsDomain 𝔬] {e : O →+* 𝔬} {ok : Finset P → Prop} {G : Matrix P P 𝔬} {D : Finset P → O}
   (h2 : (2 : 𝔬) ≠ 0) (alt : ∀ Q, ok Q → ∀ a ∈ Q, ∀ b ∈ Q, G b a = -G a b)
   (hD : ∀ Q, ok Q → ∀ I ⊆ Q, e (D I) = e (D ∅) * pminor G I)

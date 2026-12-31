@@ -83,8 +83,6 @@ variable {κ : Type} [Fintype κ] {G : Type} [Group G] {L : κ → Type} [∀ i,
   {j : κ → Matrix (Fin n) (Fin m) ℂ} (χ : G →* Matrix (Fin p) (Fin p) ℂ)
 
 theorem hom_inv_mul (g : G) : χ g⁻¹ * χ g = 1 := by rw [← map_mul, inv_mul_cancel, map_one]
-theorem hom_mul_inv (g : G) : χ g * χ g⁻¹ = 1 := by rw [← map_mul, mul_inv_cancel, map_one]
-
 def avg (i : κ) (ψ : Matrix (Fin m) (Fin p) ℂ) (g : G) : Matrix (Fin n) (Fin p) ℂ := ρ g * j i * ψ * χ g⁻¹
 
 def averagedIntertwiner (ψ : κ → Matrix (Fin m) (Fin p) ℂ) : Matrix (Fin n) (Fin p) ℂ :=

@@ -16,8 +16,6 @@ def IsCycle : G.obj (op ⦋n⦌) → Prop :=
   Nat.casesOn (motive := fun n => G.obj (op ⦋n⦌) → Prop) n (fun _ => True) fun _ x => ∀ i, G.δ i x = 1
 
 @[simp] lemma isCycle_zero (x : G.obj (op ⦋0⦌)) : IsCycle x := trivial
-lemma isCycle_succ {x : G.obj (op ⦋n + 1⦌)} : IsCycle x ↔ ∀ i, G.δ i x = 1 := Iff.rfl
-
 def Bounds (y : G.obj (op ⦋n + 1⦌)) (x : G.obj (op ⦋n⦌)) : Prop := G.δ 0 y = x ∧ ∀ i : Fin (n + 1), G.δ i.succ y = 1
 
 def ExactAt (G : SimplicialGroup) (n : ℕ) : Prop := ∀ x : G.obj (op ⦋n⦌), IsCycle x → ∃ y, Bounds y x

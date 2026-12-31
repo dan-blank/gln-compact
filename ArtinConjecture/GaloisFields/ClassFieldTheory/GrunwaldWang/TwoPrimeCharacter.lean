@@ -1,5 +1,5 @@
 import ArtinConjecture.GaloisFields.ClassFieldTheory.GrunwaldWang.UnitNotPower
-import ArtinConjecture.GaloisFields.ClassFieldTheory.GrunwaldWang.CharacterConstruction
+import ArtinConjecture.GaloisFields.ClassFieldTheory.GrunwaldWang.NonPowerCriterion
 set_option autoImplicit false
 noncomputable section
 open ArtinSoluble

@@ -106,9 +106,6 @@ theorem kernelSplittingData_of {R : Type} [CommRing R] {U Nb Bb Z Z' : ModuleCat
     have : P₀.codRestrict K₀ P₀mem (rb.hom (z - t₁.section_.hom (r₁.hom z))) = e ⟨_, hz⟩ := Subtype.ext hP
     simp only [θ, LinearMap.comp_apply, this, LinearEquiv.coe_coe, e.symm_apply_apply, Submodule.subtype_apply]
 
-theorem piMod_apply {I : Type} {R : I → Type} [∀ i, CommRing (R i)] {M N : ∀ i, ModuleCat (R i)} (f : ∀ i, M i ⟶ N i) (y : ArtinAllFields.OperatorCalculus.piMod.obj M) (i : I) :
-    (ArtinAllFields.OperatorCalculus.piMod.map f).hom y i = (f i).hom (y i) := rfl
-
 def KernelSplittingData.pi {I : Type} {R : I → Type} [∀ i, CommRing (R i)] {U Nb Bb Z : ∀ i, ModuleCat (R i)} {r₁ : ∀ i, U i ⟶ Nb i}
     {rb : ∀ i, U i ⟶ Bb i} {r₀ : ∀ i, Bb i ⟶ Z i} (d : ∀ i, KernelSplittingData (r₁ i) (rb i) (r₀ i)) :
     KernelSplittingData (ArtinAllFields.OperatorCalculus.piMod.map r₁ : ArtinAllFields.OperatorCalculus.piMod.obj U ⟶ ArtinAllFields.OperatorCalculus.piMod.obj Nb) (ArtinAllFields.OperatorCalculus.piMod.map rb) (ArtinAllFields.OperatorCalculus.piMod.map r₀) where

@@ -5,11 +5,6 @@ open ArtinSoluble Iwasawa Fld.Lev IsLocalRing
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {S : F.Lev} {O R : Type} [CommRing O] [IsCoef p O]
   [CommRing R] [IsLocalRing R] {n : ℕ} {D : Ends E O}
 
-theorem sat_regular (P : D.PartI) (hS : S.Large) {x : Pt O (S.Tor (n + 1)) R} (hx : S.IsStalkPt x) {X : Ideal R}
-    (hX : ∀ r, r ∈ X ↔ ∃ k : ℕ, ∀ b ∈ S.bdry O (n + 1) ^ k, x b * r ∈ D.hat₀ D.e₀ x) : IsRegularLocalRing (R ⧸ X) := by
-  obtain ⟨Y, h⟩ := Common.exists_sh P hS hx
-  exact h.eq hX ▸ h.regular
-
 theorem saturation_sup_globalCharacterIdeal (P : D.PartI) (hS : S.Large) {x : Pt O (S.Tor (n + 2)) R} (hx : S.IsStalkPt x) :
     ∃ (A : Type) (_ : CommRing A) (_ : IsLocalRing A) (y : Pt O (S.Tor (n + 1)) A) (g : A →+* R),
       S.IsStalkPt y ∧ IsLocalHom g ∧ x.pull (S.trunc (n + 1)) = y.map g ∧ ∀ (X : Ideal R) (Y : Ideal A),

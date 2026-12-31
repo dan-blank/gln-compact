@@ -21,10 +21,6 @@ theorem mulVec_inv_cancel {F : CoordSubspace K N} (a : par F) (x : Fin N → K) 
     (a : GeneralLinearOver K N).1.mulVec (((a⁻¹ : par F) : GeneralLinearOver K N).1.mulVec x) = x := by
   rw [← mulVec_mul']; simp
 
-theorem mulVec_cancel_inv {F : CoordSubspace K N} (a : par F) (x : Fin N → K) :
-    ((a⁻¹ : par F) : GeneralLinearOver K N).1.mulVec ((a : GeneralLinearOver K N).1.mulVec x) = x := by
-  rw [← mulVec_mul']; simp
-
 theorem rad_normal (F : CoordSubspace K N) : (rad F).Normal where
   conj_mem n hn g := by
     obtain ⟨n1, n2⟩ := hn

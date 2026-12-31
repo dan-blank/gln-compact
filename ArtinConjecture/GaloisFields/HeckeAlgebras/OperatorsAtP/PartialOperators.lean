@@ -64,15 +64,5 @@ lemma unif_ne {w : RamanujanSelberg.Pl D.K} {π : w.adicCompletion D.K} (hπ : I
   simp only [map_zero] at hπ
   exact WithZero.exp_ne_zero hπ.symm
 
-theorem exists_isPartialUpOperator (c : Coef B) (W0 : BasicWeightData D) (n : ℕ) (𝔞 : Ideal (LevelWeightDiamondAlgebra D c n)) (cc : ℕ) (hop : OpHyp D c W0 n 𝔞 cc)
-    (w : RamanujanSelberg.Pl D.K) (i : ℕ) (π : w.adicCompletion D.K) (hπ : IsUnif π) :
-    ∃ ψ, IsPartialUpOperator D (LevelSubgroup D n cc) (coefficientModuleRep D c W0 n 𝔞 cc) w i π (normalisedDiagonalAction D c W0 n 𝔞 w i π) ψ := by
-  by_cases ht : ∃ t, IsLocAt D w (Matrix.diagonal (partialOperatorDiagonal w i π)) t
-  · refine ⟨doubleCosetOperatorBy D _ _ ht.choose (normalisedDiagonalAction D c W0 n 𝔞 w i π), hπ, fun t ht' => ?_⟩
-    have e : t = ht.choose := locAt_unique ht' ht.choose_spec
-    rw [e]
-    exact isDoubleCosetOperatorOnReps_dop (comm_normalisedDiagonalAction_partialOperatorDiagonal c W0 n 𝔞 cc hop.2.2 w i π (unif_ne hπ) _ ht.choose_spec)
-  · exact ⟨0, hπ, fun t ht' => absurd ⟨t, ht'⟩ ht⟩
-
 end exist
 end ArtinGaloisProofs.PartialUOperatorExistence

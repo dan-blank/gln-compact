@@ -72,10 +72,6 @@ theorem hasCompactSupport_combinedKernel {Sg : Finset (RamanujanSelberg.Pl k)} {
     (fun j => ((hβ j).2.2.1.comp_left (g := star) (star_zero _)).mul_left)
   exact h.mul_left
 
-theorem continuous_combinedKernel {Sg : Finset (RamanujanSelberg.Pl k)} {n : ℕ} (m : Fin n → Dat k → ℂ) {β : Fin n → RamanujanSelberg.G k r → ℂ}
-    (hβ : ∀ i, IsAdelicTestFunction₂ Sg (β i)) (x : Dat k) (τ : ℂ) : Continuous (PS m β x τ) :=
-  continuous_const.mul (continuous_finset_sum _ fun j _ => continuous_const.mul (testFunction_continuous (hβ j)).star)
-
 set_option synthInstance.maxHeartbeats 200000 in
 set_option maxHeartbeats 1600000 in
 theorem aSmo_PS {Sg : Finset (RamanujanSelberg.Pl k)} {n : ℕ} (m : Fin n → Dat k → ℂ) {β : Fin n → RamanujanSelberg.G k r → ℂ}

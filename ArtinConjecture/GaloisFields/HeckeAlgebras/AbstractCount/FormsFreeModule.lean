@@ -92,11 +92,6 @@ theorem act_mul {a b : Γ₁} (ha : a ∈ K₁) (hb : b ∈ K₁) (f : Fn p Γ�
   show up (τ₁ a) *ᵥ up (τ₁ b) *ᵥ f (x * (a, 1) * (b, 1)) = up (τ₁ (a * b)) *ᵥ f (x * (a * b, 1))
   rw [up_mv, C.tm a ha b hb, show (a * b, (1 : Γ')) = (a, 1) * (b, 1) by simp, mul_assoc]
 
-theorem act_one (f : Fn p Γ₁ Γ' κ) : act τ₁ 1 f = f := by
-  funext x
-  show up (τ₁ 1) *ᵥ f (x * (1, 1)) = f x
-  rw [C.t1, up_one, Matrix.one_mulVec, Prod.mk_one_one, mul_one]
-
 theorem act_mem {a : Γ₁} (ha : a ∈ K₁) {f : Fn p Γ₁ Γ' κ} (hf : f ∈ M Δ K U' τ₁ τ') :
     act τ₁ a f ∈ M Δ K U' τ₁ τ' := by
   refine ⟨fun δ hδ x => ?_, fun u hu v hv x => ?_⟩

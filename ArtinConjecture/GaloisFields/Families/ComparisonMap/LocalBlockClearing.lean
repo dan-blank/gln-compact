@@ -14,16 +14,6 @@ open ArtinGalois.CohomologicalHeckeSystems (comp IsProd)
 
 variable {B : Base} {D : Datum B}
 
-theorem lt1 {x : WithZero (Multiplicative ℤ)} (h : x < 1) : x ≤ WithZero.exp (-1 : ℤ) := by
-  rcases eq_or_ne x 0 with rfl | h0
-  · exact zero_le'
-  · obtain ⟨a, rfl⟩ : ∃ a, WithZero.exp a = x := ⟨_, WithZero.exp_log h0⟩
-    rw [← WithZero.exp_zero, WithZero.exp_lt_exp] at h
-    rw [WithZero.exp_le_exp]; omega
-
-theorem exp_cc_le (cc : ℕ) : WithZero.exp (-(cc : ℤ)) ≤ (1 : WithZero (Multiplicative ℤ)) := by
-  rw [← WithZero.exp_zero, WithZero.exp_le_exp]; omega
-
 theorem cc_zero {cc : ℕ} (h : (1 : WithZero (Multiplicative ℤ)) ≤ WithZero.exp (-(cc : ℤ))) : cc = 0 := by
   rw [← WithZero.exp_zero, WithZero.exp_le_exp] at h; omega
 

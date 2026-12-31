@@ -71,10 +71,4 @@ theorem grpFree_of (X : Side p K) {B : Blk n M K} (𝔫 : NeatLevel p B) {S : Se
     obtain ⟨i, hi, hm⟩ := Set.mem_iUnion₂.1 (ht (Set.mem_iUnion₂.2 ⟨f, ‹f ∈ s›, hab⟩))
     exact ha ((sO a b (Subgroup.le_topologicalClosure _ hb)).1 (UO i hi hm))
 
-theorem grpFree (X : Side p K) {B : Blk n M K} (𝔫 : NeatLevel p B) {S : Set (Pl K)} (lS : IsLev p S) {Z : Set (Pl K)}
-    (hZ : Z ⊆ wild p K) (w : GA K n → Rˣ) : GrpFree p Z (coef S (cong p K n) (piZero X 𝔫 S R F w)) := by
-  have : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
-  have fin : B.V.Finite := (finite_wild p K).subset 𝔫.wild
-  exact grpFree_of X 𝔫 lS fin hZ (fun f hf => cpt X 𝔫 fin hf) fun D cD sD f hf => cut X 𝔫 fin cD sD hf
-
 end ArtinAllFieldsProofs.FineGroupModule

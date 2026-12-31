@@ -19,56 +19,6 @@ theorem galK_inv {γ : DworkFamily.St.AbsGaloisRat} (h : GalK D γ) : GalK D γ�
 
 variable {n : ℕ} {W0 : BasicWeightData D}
 
-theorem interT (C C' : Cx D c (RamifiedHeckeFunction D c W0)) (G : GradedMatrixMaps (C'.rk n) (C.rk n) (LevelWeightDiamondAlgebra D c n)) (hG : IsMatrixChainMap₂ (C'.d n) (C.d n) G)
-    (hω : ∀ ω, MatrixHomotopic (C'.d n) (C.d n) (fun i => G i * opM C' n ω i) (fun i => opM C n ω i * G i)) (t : AbstractLevelHeckeAlgebra D c n) :
-    MatrixHomotopic (C'.d n) (C.d n) (fun i => G i * C'.opT n t i) (fun i => C.opT n t i * G i) := by
-  obtain ⟨P, rfl⟩ : ∃ P, AbstractLevelHeckeAlgebra.mk D c P = t := Ideal.Quotient.mk_surjective t
-  have L : ∀ {u v : GradedMatrixMaps (C'.rk n) (C'.rk n) (LevelWeightDiamondAlgebra D c n)}, ChainHomotopic (C'.d n) u v →
-      MatrixHomotopic (C'.d n) (C.d n) (fun i => G i * u i) (fun i => G i * v i) := fun h => MatrixHomotopic.mul_left G hG h
-  have R : ∀ {u v : GradedMatrixMaps (C.rk n) (C.rk n) (LevelWeightDiamondAlgebra D c n)}, ChainHomotopic (C.d n) u v →
-      MatrixHomotopic (C'.d n) (C.d n) (fun i => u i * G i) (fun i => v i * G i) := fun h => MatrixHomotopic.mul_right G hG h
-  induction P using MvPolynomial.induction_on with
-  | C s =>
-    have e : AbstractLevelHeckeAlgebra.mk D c (MvPolynomial.C s) = algebraMap (LevelWeightDiamondAlgebra D c n) (AbstractLevelHeckeAlgebra D c n) s := rfl
-    rw [e]
-    refine (L (C'.opT_algebraMap n s)).trans (MatrixHomotopic.trans ?_ (R (C.opT_algebraMap n s)).symm)
-    exact matrixHomotopic_congr (MatrixHomotopic.refl fun i => s • G i) (fun i => by simp) (fun i => by simp)
-  | add P Q hP hQ =>
-    have e : AbstractLevelHeckeAlgebra.mk D c (P + Q) = AbstractLevelHeckeAlgebra.mk D c P + AbstractLevelHeckeAlgebra.mk D c Q := map_add _ P Q
-    rw [e]
-    refine (L (C'.opT_add n _ _)).trans (MatrixHomotopic.trans ?_ (R (C.opT_add n _ _)).symm)
-    exact matrixHomotopic_congr (hP.add hQ) (fun i => by rw [Matrix.mul_add]) (fun i => by rw [Matrix.add_mul])
-  | mul_X P x hP =>
-    have e : AbstractLevelHeckeAlgebra.mk D c (P * MvPolynomial.X x) = AbstractLevelHeckeAlgebra.mk D c P * AbstractLevelHeckeAlgebra.mk D c (MvPolynomial.X x) := map_mul _ P _
-    rw [e]
-    have hX : MatrixHomotopic (C'.d n) (C.d n) (fun i => G i * C'.opT n (AbstractLevelHeckeAlgebra.mk D c (MvPolynomial.X x)) i)
-        (fun i => C.opT n (AbstractLevelHeckeAlgebra.mk D c (MvPolynomial.X x)) i * G i) := by
-      rcases x with ⟨w, i⟩ | w
-      · have e' : T D c n w (i.val + 1) = AbstractLevelHeckeAlgebra.mk D c (MvPolynomial.X (Sum.inl (w, i))) := by
-          unfold T
-          rw [dif_pos ⟨Nat.succ_pos _, i.2⟩]
-          rfl
-        have := hω (Sum.inl (w, i))
-        simp only [opM, e'] at this
-        exact this
-      · exact hω (Sum.inr (Sum.inl w))
-    refine (L (C'.opT_mul n _ _)).trans (MatrixHomotopic.trans ?_ (R (C.opT_mul n _ _)).symm)
-    refine MatrixHomotopic.trans (v := fun i => C.opT n (AbstractLevelHeckeAlgebra.mk D c P) i * G i * C'.opT n (AbstractLevelHeckeAlgebra.mk D c (MvPolynomial.X x)) i) ?_ ?_
-    · exact matrixHomotopic_congr (MatrixHomotopic.mul_right _ (C'.opT_isChain n _) hP) (fun i => by rw [Matrix.mul_assoc]) fun i => rfl
-    · exact matrixHomotopic_congr (MatrixHomotopic.mul_left _ (C.opT_isChain n _) hX) (fun i => by rw [Matrix.mul_assoc]) fun i => by rw [Matrix.mul_assoc]
-
-theorem inter_symm {a b : ℕ → ℕ} {A : Type} [CommRing A] {d : MatrixDifferentials a A} {d' : MatrixDifferentials b A} {G : GradedMatrixMaps a b A} {H : GradedMatrixMaps b a A}
-    (hH : IsMatrixChainMap₂ d' d H) (e : ∀ i, G i * H i = 1 ∧ H i * G i = 1) {u : GradedMatrixMaps a a A} {v : GradedMatrixMaps b b A}
-    (h : MatrixHomotopic d d' (fun i => G i * u i) (fun i => v i * G i)) : MatrixHomotopic d' d (fun i => H i * v i) (fun i => u i * H i) := by
-  refine matrixHomotopic_congr (MatrixHomotopic.mul_left H hH (MatrixHomotopic.mul_right H hH h)).symm (fun i => ?_) fun i => ?_
-  · rw [Matrix.mul_assoc (v i), (e i).1, Matrix.mul_one]
-  · rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, (e i).2, Matrix.one_mul]
-
-theorem chain_symm {a b : ℕ → ℕ} {A : Type} [CommRing A] {d : MatrixDifferentials a A} {d' : MatrixDifferentials b A} {G : GradedMatrixMaps a b A} {H : GradedMatrixMaps b a A}
-    (hG : IsMatrixChainMap₂ d d' G) (e : ∀ i, G i * H i = 1 ∧ H i * G i = 1) : IsMatrixChainMap₂ d' d H := fun i => by
-  calc d i * H i = H (i + 1) * (G (i + 1) * d i) * H i := by rw [← Matrix.mul_assoc, (e (i + 1)).2, Matrix.one_mul]
-    _ = H (i + 1) * d' i := by rw [← hG i, Matrix.mul_assoc, Matrix.mul_assoc, (e i).1, Matrix.mul_one]
-
 variable {L : Type} [Field L] (y : bT D c →+* L)
 
 theorem at_ext {f g : bT D c} (h : ∀ n, f.at n = g.at n) : f = g := funext h
@@ -142,20 +92,6 @@ theorem matrixAtPoint_apply₃ {rk rk' : ℕ → ℕ} (M : ∀ n, Matrix (Fin (r
 def Bd (rk : ℕ → ℕ) : Prop := y (ind {n | rk n = rankAtPoint y rk}) = 1
 
 variable {rk rk' rk'' : ℕ → ℕ}
-
-theorem matrixAtPoint_add (hr : Bd y rk) (hr' : Bd y rk') (M N : ∀ n, Matrix (Fin (rk' n)) (Fin (rk n)) (LevelWeightDiamondAlgebra D c n)) :
-    (matrixFamilyAtPoint y fun n => M n + N n) = matrixFamilyAtPoint y M + matrixFamilyAtPoint y N := by
-  ext a b
-  rw [Matrix.add_apply, matrixAtPoint_apply₃, matrixAtPoint_apply₃, matrixAtPoint_apply₃, ← map_add]
-  refine y_congr y (ind_inter y hr' hr) fun n hn => ?_
-  have ha : a.val < rk' n := lt_of_lt_of_eq a.2 hn.1.symm
-  have hb : b.val < rk n := lt_of_lt_of_eq b.2 hn.2.symm
-  rw [at_add, entry_at _ _ _ n ha hb, entry_at _ _ _ n ha hb, entry_at _ _ _ n ha hb, Matrix.add_apply, map_add]
-
-theorem matrixAtPoint_sub (hr : Bd y rk) (hr' : Bd y rk') (M N : ∀ n, Matrix (Fin (rk' n)) (Fin (rk n)) (LevelWeightDiamondAlgebra D c n)) :
-    (matrixFamilyAtPoint y fun n => M n - N n) = matrixFamilyAtPoint y M - matrixFamilyAtPoint y N := by
-  rw [eq_sub_iff_add_eq, ← matrixAtPoint_add y hr hr']
-  simp
 
 theorem matrixAtPoint_one₂ (hr : Bd y rk) : (matrixFamilyAtPoint y fun n => (1 : Matrix (Fin (rk n)) (Fin (rk n)) (LevelWeightDiamondAlgebra D c n))) = 1 := by
   ext a b

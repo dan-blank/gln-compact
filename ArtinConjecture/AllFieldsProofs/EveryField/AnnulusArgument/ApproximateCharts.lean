@@ -27,9 +27,6 @@ theorem EntIn.pow_sub {I : Ideal R} {A A' : Matrix (Fin (n + 1)) (Fin (n + 1)) R
     rw [show A ^ (l + 1) - A' ^ (l + 1) = A ^ l * (A - A') + (A ^ l - A' ^ l) * A' by noncomm_ring]
     exact (h.mul_left _).add (ih.mul_right _)
 
-theorem EntIn.smul' {I J : Ideal R} {A : Matrix (Fin (n + 1)) (Fin (n + 1)) R} (h : EntIn I A) {c : R} (hc : c ∈ J) :
-    EntIn (J * I) (c • A) := h.smul hc
-
 theorem EntIn.sum {ι : Type} (s : Finset ι) {I : Ideal R} {A : ι → Matrix (Fin (n + 1)) (Fin (n + 1)) R}
     (h : ∀ i ∈ s, EntIn I (A i)) : EntIn I (∑ i ∈ s, A i) := by
   intro a b

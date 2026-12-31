@@ -55,10 +55,6 @@ theorem IsKilledAway.sum {I : Type} {φ : I → V → R} (h : ∀ i, IsKilledAwa
   obtain ⟨m, b⟩ := b.1 h
   exact ⟨n + m, Function.Periodic.add (Tm.mem_of_dvd a (pow_dvd_pow c le_self_add)) (Tm.mem_of_dvd b (pow_dvd_pow c le_add_self))⟩
 
-theorem IsKilledAway.left {V : Type} [Ring V] {H : AddSubgroup V} {φ : V → R} (h : IsKilledAway c H φ) (m : ∀ a, ∀ v ∈ H, a * v ∈ H) (r : R) (a : Vˣ) : IsKilledAway c H fun x => r * φ (a * x) := by
-  obtain ⟨per, I, _, v, n, d, hv, z⟩ := h
-  refine ⟨fun v h => (per (m a v h)).imp fun n h x => ?_, I, _, fun i => a⁻¹.val * v i, n, d, fun i => m _ _ (hv i), by simp [← Finset.mul_sum, mul_add, z]⟩
-  simp only [mul_add, mul_smul_comm]; exact congrArg _ (h _)
 end
 
 variable {p : ℕ} [hp : Fact p.Prime] {K : IntermediateField ℚ Qb} [NumberField K] {N : ℕ} {S : Set (RamanujanSelberg.Pl K)} {v w : RamanujanSelberg.Pl K}

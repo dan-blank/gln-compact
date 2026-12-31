@@ -86,8 +86,6 @@ def onRad : par (endSub n n' K b) →* Equiv.Perm (Fin n × Fin n' → Af K) :=
         obtain ⟨z, l, k⟩ := key γ y
         rw [Subgroup.coe_mul, map_mul, mul_assoc, e, split_eq, ← mul_assoc, k, mul_assoc, ← map_mul, split_eq, split_eq] }
 
-theorem onRad_apply (γ : par (endSub n n' K b)) (w) : onRad b γ w = (split b (rat γ.1 * rad b w)).1 := rfl
-
 theorem onRad_mk (w : Fin n × Fin n' → K) (m x) : onRad b (mk b w m) x = algebraMap K _ ∘ w + (Sh.Face.rationalToAdelicGLProd (Sh.Face.ad b m)).val *ᵥ x := congrArg Prod.fst (Sh.Face.split_rat w m x)
 
 theorem continuous_onRad (γ : par (endSub n n' K b)) : Continuous (onRad b γ) := by
@@ -135,9 +133,5 @@ theorem lab_parabolic (x : GA K (n + n')) : IsProperLabelling (tot (toLevi b) (o
   · obtain ⟨m, i⟩ := k z.1
     obtain ⟨w, j⟩ := ((add_right_surjective ((Sh.Face.rationalToAdelicGLProd (Sh.Face.ad b m)).val *ᵥ z.2)).denseRange.comp dense_vec (by fun_prop)).mem_nhds nW
     exact ⟨mk b w m, show onLevi X (toLevi b _) _ ∈ C by rwa [toLevi_mk], mem_of_eq_of_mem (onRad_mk b w m z.2) j⟩
-
-theorem finite_lattices (x : GA K (n + n')) : ∃ T : Finset (Set (GA K (n + n'))), ∀ w m, ∃ γ : par (endSub n n' K b),
-    X.latAct γ.1 ((cell X b w m * x) • (cong p K (n + n') : Set (GA K (n + n')))) ∈ T :=
-  ((lab_parabolic X b x).const (1 : ℤ)).fin.imp fun _ k w m => k (m, w) one_ne_zero
 
 end ArtinAllFields.EF.Op.Bd.Sol

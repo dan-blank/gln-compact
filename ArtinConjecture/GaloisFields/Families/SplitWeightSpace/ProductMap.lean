@@ -112,8 +112,6 @@ theorem bijective_tf : Function.Bijective (tf Y hS hT) := by
 
 def eqv : ZMod f × D.P ≃ D'.P := Equiv.ofBijective _ (bijective_tf Y hS hT)
 
-theorem eqv_val (p : ZMod f × D.P) : (eqv Y hS hT p).1 = tt Y hS hT p.2 p.1 := rfl
-
 theorem eqv_lies_over_snd (p : ZMod f × D.P) : PlaceLiesAbove (eqv Y hS hT p).1 p.2.1 := tt_lies_over Y hS hT p.2 p.1
 
 theorem eqv_ov' (v' : D'.P) : PlaceLiesAbove v'.1 ((eqv Y hS hT).symm v').2.1 := by

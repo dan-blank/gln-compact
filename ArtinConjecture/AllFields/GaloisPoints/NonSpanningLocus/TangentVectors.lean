@@ -22,10 +22,6 @@ theorem ent_ev (d : R → k) (y : Mat n R) (i l) : ent (ev d y) i l = d (y i l) 
 section Leibniz
 variable {f : R →+* k} {t : Fin n → R} {d : R → k} (ht : f ∘ t = 0) (hd : d ∈ Der f (Set.range t))
 
-theorem ev_one : ev f (1 : Mat n R) = 1 := by simp [ev]
-include ht in
-theorem ev_orderMul (x y) : ev f (triangularAlgebraMul t x y) = ev f x * ev f y := by rw [ev, map_orderMul, ht]; rfl
-
 def derivationConstants : Subring R :=
   { (AddMonoidHom.mk' d hd.1).ker with
     one_mem' := by simpa using hd.2.1 1 1

@@ -130,5 +130,4 @@ def FiniteModelOperators : Prop := OpsIn2 → GalStabIn → IwasawaCompleteForOp
             ∀ (w : PlaceOutsideLevel D n) (j : Fin D.N) (z : MatrixComplexCohomology (fun i => (dZ i).map (chS f).range.subtype) i),
               e i (cohomologyMapOfChainMap ((htZ (w, j)).map (chS f).range.subtype) i z) = cohomologyEndomorphism i (cochainMapOfHom D (o.T w j)) (e i z)
 
-def FiniteModelOfOperators : Prop := FiniteModelOperators → NaturalFiniteModelFibres
 end ArtinGalois.Fam

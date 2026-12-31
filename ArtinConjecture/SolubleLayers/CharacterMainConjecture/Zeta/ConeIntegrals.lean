@@ -108,16 +108,6 @@ theorem exists_unfolds (hu : LinearIndependent ℝ (vecCons 1 u)) (one : ∀ m, 
 
 variable {s : ℤˣ}
 
-theorem Unfolds.domain (H : Unfolds u s) {F} (hF : MeasurableSet F) (sub : F ⊆ orth _)
-    (un : ∀ᵐ h ∂volume.restrict (orth _), ∃! m, unit u m * h ∈ F) {f : _ → ℂ} (inv : ∀ m, ∀ h ∈ orth _, f (unit u m * h) = f h)
-    (int : IntegrableOn f F) : kuhnInt u f = (s : ℤ) * ∫ h in F, f h := by
-  refine Eq.trans ?_ ((H (fun _ : Unit => F.indicator f) (fun _ => (int.integrable_indicator hF).integrableOn) .of_finite).trans
-    (by simp [setIntegral_indicator hF, Set.inter_eq_right.2 sub]))
-  rw [kuhnInt_eq, kuhnInt_eq]
-  refine Finset.sum_congr rfl fun π _ => integral_congr_ae ?_
-  filter_upwards [un, ae_restrict_mem measurable_orth] with h ⟨m, a, b⟩ h0
-  rw [tsum_eq_single ((), m) fun x k => Set.indicator_of_notMem (fun e => k (Prod.ext rfl (b _ e))) _, Set.indicator_of_mem a, inv m h h0]
-
 def term (w : ℕ) (z : Fin n → ℂ) (h : Fin n → ℝ) : ℂ :=
   star (∏ σ, z σ) ^ (w + 1) * (∏ σ, h σ ^ w * Real.exp (-(‖z σ‖ ^ 2 * h σ)) : ℝ)
 

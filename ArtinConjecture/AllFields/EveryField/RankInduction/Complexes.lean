@@ -43,10 +43,6 @@ theorem exists_iso (φ : R →+* R') : ∃ e : (ArtinAllFields.OperatorCalculus.
     Sh.Carries e.hom (fun T => (ArtinAllFields.OperatorCalculus.tens φ).cx.map (𝔣.op τ g T)) (𝔣.op τ _) := InductionComplexes.point _ _ _ _ φ _ (RingHom.comp_assoc ..)
 variable {𝔣 τ g} {e : 𝔣.Ops 𝔫 →₀ R} {val val' : 𝔣.Ops 𝔫 → R}
 theorem CutsOutRankOneEigenmodule.has (h : 𝔣.CutsOutRankOneEigenmodule τ g e val) : 𝔣.Has τ g val := ⟨h.1, h.2.imp fun _ => And.right⟩
-theorem CutsOutRankOneEigenmodule.unique (h : 𝔣.CutsOutRankOneEigenmodule τ g e val) (h' : 𝔣.CutsOutRankOneEigenmodule τ g e val') : val = val' := by
-  obtain ⟨-, c, h, k⟩ := h
-  obtain ⟨-, c', h', k'⟩ := h'
-  funext T; rw [← k, ← k', InductionComplexes.val_eq h h']
 theorem _root_.ArtinAllFields.EF.RankInduction₂.InductionComplexes.eigen (h : 𝔣.Eigen g val) (φ : R →+* R') : 𝔣.Eigen (φ.comp g) (φ ∘ val) := fun v m i T =>
   (h v m i T).imp (fun e => (congrArg φ e).trans (φ.map_mul ..)) fun e => (congrArg φ e).trans (φ.map_mul ..)
 theorem Has.map (h : 𝔣.Has τ g val) (φ : R →+* R') : 𝔣.Has τ (φ.comp g) (φ ∘ val) := by

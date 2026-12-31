@@ -87,14 +87,6 @@ lemma eg_add_eq_mul {X : OddComplexMatrix n} (hX : IsLie X) (s t : ℝ) : eg hX 
 lemma ex_zero (X : OddComplexMatrix n) : ex X 0 = 1 := by unfold ex; rw [zero_smul, exp_zero]
 
 set_option backward.isDefEq.respectTransparency false in
-lemma continuous_ex (X : OddComplexMatrix n) : Continuous (ex X) := by
-  open scoped Matrix.Norms.Operator in
-  exact exp_continuous.comp (continuous_id.smul continuous_const)
-
-lemma continuous_oneParameterSubgroup {X : OddComplexMatrix n} (hX : IsLie X) : Continuous (eg hX) :=
-  Continuous.subtype_mk (Continuous.subtype_mk (continuous_ex X) _) _
-
-set_option backward.isDefEq.respectTransparency false in
 theorem hasDerivAt_tr (X A g : OddComplexMatrix n) (m : ℕ) :
     HasDerivAt (fun t : ℝ => trace (A * (ex X t * g) ^ m))
       (∑ k ∈ Finset.range m, trace (A * (g ^ k * (X * g) * g ^ (m - 1 - k)))) 0 := by

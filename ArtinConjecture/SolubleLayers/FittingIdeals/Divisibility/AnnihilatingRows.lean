@@ -57,51 +57,9 @@ end
 
 variable {ι κ Δ A O : Type} [Fintype ι] [DecidableEq ι] [CommRing A] [CommRing O]
 
-theorem mul_frame (X : Matrix κ (ι ⊕ ι) A) (J : Finset ι) (C : Matrix ι ι A) :
-    X * frame J C = X.submatrix id (sel J) + X.submatrix id (complementCoordinate J) * C := by
-  rw [← Matrix.mul_one (X.submatrix id (sel J))]
-  ext i j
-  simp only [Matrix.mul_apply, Matrix.add_apply, Fintype.sum_sum_type, ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  by_cases hk : k ∈ J <;> simp [frame, sel, complementCoordinate, hk, add_comm]
-
-theorem exists_lift_chart {π : A →+* O} (hπ : Function.Surjective π) {J : Finset ι} {C : Matrix ι ι A}
-    {X : Matrix κ (ι ⊕ ι) O} (h : X * frame J (C.map π) = 0) :
-    ∃ Y : Matrix κ (ι ⊕ ι) A, Y * frame J C = 0 ∧ Y.map π = X := by
-  obtain ⟨Y, rfl⟩ : ∃ Y : Matrix κ (ι ⊕ ι) A, Y.map π = X :=
-    ⟨X.map (Function.surjInv hπ), by ext; simp [Function.surjInv_eq]⟩
-  have h1 : (1 : Matrix (ι ⊕ ι) (ι ⊕ ι) A).submatrix (sel J) id * frame J C = 1 := by
-    ext i j; simp [Matrix.mul_apply, one_apply, -Fintype.sum_sum_type]
-  refine ⟨Y - Y * frame J C * (1 : Matrix (ι ⊕ ι) (ι ⊕ ι) A).submatrix (sel J) id, ?_, ?_⟩
-  · rw [Matrix.sub_mul, Matrix.mul_assoc, h1, Matrix.mul_one, sub_self]
-  · rw [Matrix.map_sub _ (map_sub π), Matrix.map_mul, Matrix.map_mul, frame_map, h, Matrix.zero_mul, sub_zero]
-
 variable [Fintype Δ]
 
 def rowBlock (j : A →+* O) (η : Δ → O) (X : Matrix ι (ι × Δ ⊕ ι × Δ) A) : Matrix ι (ι ⊕ ι) O :=
   .of fun i k => ∑ g, j (X i (k.map (·, g) (·, g))) * η g
-
-theorem complementaryMinor_rowBlock [Group Δ] [DecidableEq Δ] (j : A →+* O) (η : Δ →* O)
-    {X : Matrix ι (ι × Δ ⊕ ι × Δ) A} {G C : Matrix (ι × Δ) (ι × Δ) A} {J} (hC : graph ∅ G = graph J C)
-    (hX : X * frame J C = 0) (hG : ∀ q q' h g, G (q, h) (q', h * g) = G (q, 1) (q', g)) (I : Finset ι) :
-    complementaryMinor (rowBlock j η X) (sel I) =
-      complementaryMinor (rowBlock j η X) (sel ∅) * pminor (.of fun q q' => ∑ g, j (G (q, 1) (q', g)) * η g) I := by
-  obtain ⟨P, hP⟩ := colSpan_le_iff.1 (show colSpan (frame ∅ G) ≤ colSpan (frame J C) by
-    rw [colSpan_frame, colSpan_frame, hC])
-  have h1 : X * frame ∅ G = 0 := by rw [hP, ← Matrix.mul_assoc, hX, Matrix.zero_mul]
-  obtain ⟨c, hc⟩ := complementaryMinor_eq (X := rowBlock j η X) (J := ∅)
-    (C := .of fun q q' => ∑ g, j (G (q, 1) (q', g)) * η g) (by
-    ext i k
-    refine Eq.trans (b := ∑ g : Δ, j ((X * frame ∅ G) i (k, g)) * η g) ?_ ?_
-    · rw [mul_frame, mul_frame]
-      simp only [Matrix.add_apply, map_add, add_mul, Finset.sum_add_distrib, chartCoordinate_empty, complementCoordinate_empty,
-        Matrix.mul_apply, map_sum, Finset.sum_mul, submatrix_apply, rowBlock, of_apply]
-      refine congrArg₂ (fun a b : O => a + b) rfl ?_
-      conv_rhs => rw [Finset.sum_comm, Fintype.sum_prod_type]
-      refine Finset.sum_congr rfl fun q _ => Finset.sum_congr rfl fun h _ => ?_
-      rw [Finset.mul_sum]
-      exact Fintype.sum_equiv (Equiv.mulLeft h) _ _ fun g => by simp [hG]; ring
-    · simp [h1])
-  rw [hc, hc, pluckerVector₂_frame_self, mul_one, pluckerVector₂_frame_empty]
 
 end ArtinSoluble.R.Divides

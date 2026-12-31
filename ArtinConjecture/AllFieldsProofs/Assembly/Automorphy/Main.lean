@@ -19,7 +19,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.AlgebraicModule.Sta
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.AlgebraicModule.SmoothFreeRepresentation
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.Devissage.ParabolicSystem
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.Devissage.CoefficientSystem
-import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.DualTwist.PolynomialDensity
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.LatticeReduction.InducedTower
 import ArtinConjecture.AllFieldsProofs.HomologicalAlgebra.CharacteristicZeroChains.Patching
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.LatticeReduction.DeepPrimes
@@ -29,7 +28,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.Assembly.Main
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.LatticeReduction.Defs
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.LatticeReduction.Statements
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.LatticeReduction.DeepPrimesStatements
-import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.TensorLattice.CompactInductionStatements
 import ArtinConjecture.AllFieldsProofs.HomologicalAlgebra.CharacteristicZeroChains.Statement
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.StageComplexes.Statements
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.Devissage.CohomologyStatement
@@ -37,8 +35,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.Devissage.Statement
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.CohomologyComparison.Statements
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.CohomologyComparison.LevelStatements
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.ArithmeticHypotheses.Statements
-import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.Devissage.ParabolicSystemStatements
-import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.DualTwist.Statements
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.Averaging.Statements
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.SatakeParameters.IsobaricSumStatement
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.Assembly.PatchedAbsence
@@ -54,7 +50,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.Assembly.DevissageT
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.Devissage.Main
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.Devissage.ExactSequences
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.Devissage.AbsenceExactSequence
-import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.Devissage.FlagTransitivity
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.Devissage.BarResolutionKilling
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.CohomologyComparison.ChainCochainPairing
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.CohomologyComparison.Main

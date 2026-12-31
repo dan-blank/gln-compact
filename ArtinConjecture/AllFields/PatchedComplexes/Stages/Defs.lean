@@ -43,12 +43,6 @@ def IsRaise {v : Pl K} (hv : v ∉ S) (x : Fin N → R) (𝔡 : Ideal R) (k : �
     IsChainMapMod 𝔡 0 α ∧ (∀ a, (∀ i, a ≠ .hecke v hv i) → Inter 𝔡 0 α (L.op a) (C'.op a)) ∧
     IsChainMapMod 𝔟 0 β ∧ Null 𝔟 0 (β ∘[0] α - Δ ^ k • mat (𝟙 L.X)) ∧ Null 𝔟 0 (α ∘[0] β - Δ ^ k • mat (𝟙 C'.Y))
 
-def StageLevel (N k : ℕ) : Prop :=
-  ∀ (K R : Type) [Field K] [NumberField K] [CommRing R] [Algebra ℤ_[p] R] (X : Side p K) (S : Set (Pl K)) (v : Pl K) (hv : v ∉ S)
-    (δ : Fin N → (Af K)ˣ →* Rˣ) (A : Set (Pos K)) (c : Ker N N K R), IsLev p S → IsChar p (insert v S) δ → X.IsSupp S A → X.IsKernel c →
-    IsRaise p hv (fun i => (δ i (unif v) : R)) (.span {r | ∃ x i, IsSUnit ∅ x ∧ r = (δ i (part {v} x) : R) - 1}) k
-      (ord X S δ A c) (ord X (insert v S) δ A c)
-
 def IsSame (C' C : StChains K R) : Prop := ∃ f : HomotopyEquiv C'.Y C.Y, ∀ a : StName p R S S, Inter ⊥ 0 (mat f.hom) (C'.op a) (C.op a)
 
 def StageSwap (N a b : ℕ) : Prop :=

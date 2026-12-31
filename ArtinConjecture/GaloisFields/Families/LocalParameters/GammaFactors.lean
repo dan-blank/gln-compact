@@ -19,7 +19,6 @@ def SmallC (P : ComplexParameter₅) : Prop := (∀ c ∈ P, |c.2.re| < 1 / 2) �
 def mult (V : WD x n) (μ : x.W →* ℂˣ) : ℕ :=
   Module.finrank ℂ (⨅ w, LinearMap.ker (V.ρ w - (μ w : ℂ) • (1 : LocalCorrespondence.Mat n)).mulVecLin : Submodule ℂ (Fin n → ℂ))
 def Abel (V : WD x n) : Prop := ∀ w w', V.ρ w * V.ρ w' = V.ρ w' * V.ρ w
-def IsWeilUnramified (V : WD x n) : Prop := V.inv = ⊤
 def invLFactorReal (P : RealParameter₄) (s : ℂ) : ℂ := SymmetricPowerDeduction.Loc.ParameterLFactorInv (l := WeilDeligneTheory.locR) P s
 def epsilonReal (P : RealParameter₄) : ℂ := SymmetricPowerDeduction.Loc.parameterEpsilon (l := WeilDeligneTheory.locR) P 0
 def dualReal (P : RealParameter₄) : RealParameter₄ := SymmetricPowerDeduction.Loc.dualP (l := WeilDeligneTheory.locR) P

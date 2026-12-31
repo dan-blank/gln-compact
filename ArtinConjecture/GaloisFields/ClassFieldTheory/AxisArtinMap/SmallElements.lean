@@ -31,8 +31,6 @@ theorem img_inv {w : (LocalCorrespondence.lf v).W} {g : AbsGaloisRat} (h : Regul
   show _ = (w.1.1)⁻¹ (w.1.1 _)
   rw [← AlgEquiv.mul_apply, inv_mul_cancel, AlgEquiv.one_apply]
 
-theorem img_one : RegularReciprocity.St.IsWeilGroupImage i (1 : (LocalCorrespondence.lf v).W) (1 : AbsGaloisRat) := fun _ => rfl
-
 theorem gi_gal (hi : RegularReciprocity.St.Over v i) {g : AbsGaloisRat} (hg : g ∈ LocalGaloisImage i) : g ∈ Gal F := by
   obtain ⟨α, hα⟩ := hg
   rw [gal_iff]

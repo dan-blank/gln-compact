@@ -149,17 +149,6 @@ theorem end_ext {M : Type} [AddCommGroup M] [Module R M] {F G : (ends X S π {b}
   (LinearMap.cancel_right (h.bijective_endPart b).2).1 <| Sys.hom_ext fun s ne f hf => by
     simpa only [LinearMap.comp_apply, isMap_ends.map_of hf, List.map_id, id] using e s ne f hf
 
-theorem map_endIn (m : (endPart X S b π).IsMap Ψ id id id) (m' : (endPart X S b π).IsMap Ψ' id id id) (k : Ψ.IsMap Ψ' id id id) :
-    Ψ.map Ψ' id id ∘ₗ endIn X S b π Ψ = endIn X S b π Ψ' := h.end_ext fun s ne f hf => by
-  rw [LinearMap.comp_apply, h.endIn_of m hf, h.endIn_of m' hf, k.map_of (by simpa using m.sub s ne f hf), List.map_id, id]
-
-theorem endIn_self : endIn X S b π (ends X S π {b}) = .id := h.end_ext fun _ _ _ => h.endIn_of isMap_ends
-
-theorem endIn_eq_zero (hb : b ∉ E) : endIn X S b π (ends X S π E) = 0 ∧ endIn X S b π (high X S π E) = 0 :=
-  have le : E ⊆ {!b} := fun _ m => Bool.eq_not_iff.2 (ne_of_mem_of_not_mem m hb)
-  ⟨h.end_ext fun _ _ _ m => (h.endIn_of isMap_ends m).trans (Sys.of_null fun a ha => m.2 a (survivingSet_mono le ha)),
-    h.end_ext fun _ _ _ m => (h.endIn_of isMap_high m).trans (Sys.of_null fun a ha => m.2 a (survivingSet_mono le ha))⟩
-
 theorem isHom_endIn (m : (endPart X S b π).IsMap Ψ id id id) (v : Ψ.Valid) : IsHom 0 (endIn X S b π Ψ) := by
   have i := m.isHom X.valid_rel v
   have j : IsHom 0 ((endPart X S b π).map (ends X S π {b}) id id) := isMap_ends.isHom X.valid_rel X.valid_rel
@@ -168,24 +157,6 @@ theorem isHom_endIn (m : (endPart X S b π).IsMap Ψ id id id) (v : Ψ.Valid) : 
     rw [add_zero, IsDifferentialGraded.part_self _ hx] at e
     rw [← e, h.endIn_map]; exact i.deg (IsDifferentialGraded.part_mem ..)
   · rw [j.comm, h.endIn_map, h.endIn_map, i.comm]
-
-theorem bijective_ends : Bijective ((endIn X S true π (ends X S π .univ)).coprod (endIn X S false π _)) := by
-  refine ⟨(injective_iff_map_eq_zero _).2 fun x e => ?_, fun x => LinearMap.mem_range.1 ?_⟩
-  · have k (b) := congrArg ((ends X S π .univ).map (ends X S π {b}) id id) e
-    have r (b E x) := LinearMap.congr_fun (h.map_endIn (b := b) isMap_ends isMap_ends (isMap_res (Set.subset_univ E))) x
-    simp only [LinearMap.comp_apply] at r
-    simp only [LinearMap.coprod_apply, map_add, r, map_zero] at k
-    exact Prod.ext (by simpa [h.endIn_self, (h.endIn_eq_zero (b := false) (E := {true}) (by simp)).1] using k true)
-      (by simpa [h.endIn_self, (h.endIn_eq_zero (b := true) (E := {false}) (by simp)).1] using k false)
-  · refine Sys.Ch.ind' (zero_mem _) (fun s ne f hf => ?_) (fun _ _ => add_mem) x
-    choose g m e using fun b => h.exists_endPart b ne hf
-    have k (b) : g b ∈ (ends X S π .univ).sub s := by simpa only [List.map_id, id] using (isMap_ends (E := .univ)).sub s ne _ (m b)
-    refine ⟨(Sys.of _ s (g true), Sys.of _ s (g false)), ?_⟩
-    rw [LinearMap.coprod_apply, h.endIn_of isMap_ends (m _), h.endIn_of isMap_ends (m _), ← ((Sys.isCo_of _).lin s).add _ (k _) _ (k _)]
-    refine of_congr (add_mem (k _) (k _)) hf fun a ha => ?_
-    obtain ha | ha := h.mem_alive_or_mem_alive_not true ne ha
-    · simp [e true a ha, mem_vanish.1 (m false).2 a ha]
-    · simp [e false a ha, mem_vanish.1 (m true).2 a ha]
 
 theorem exact_end (b) : IsHom 0 (endIn X S b π (high X S π .univ)) ∧ Injective (endIn X S b π (high X S π .univ)) ∧
     Exact (endIn X S b π (high X S π .univ)) ((high X S π .univ).map (high X S π {!b}) id id) := by

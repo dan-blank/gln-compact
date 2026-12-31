@@ -194,12 +194,4 @@ theorem atom (k0 : k [] = 0) (M : Matrix δ'' δ' R) (t a' a'') : (fun η s a =>
     (show Odd (s.length + (s.length + 1)) from ⟨s.length, by omega⟩).neg_one_pow]
   module
 
-theorem nullHtpy [NeZero N] (hf : IsFund f) : NullHtpy L L' (cap (f L'.U) (cob k)) := by
-  have k0 : k [] = 0 := hk.rel _ fun h => one_ne_zero (h 1 (by simp))
-  refine null_congr (neg_mem (sum_mem (t := (f L'.U).support) fun x _ => zsmul_mem (atom hk k0 1 x.1 x.2 x.2) (f L'.U x))) fun η hη s a => ?_
-  have st := stokes hk hf hη (s.length - 1) s a
-  simp only [cap_eq, integ, Finsupp.sum, Finset.sum_apply, Pi.smul_apply, Pi.neg_apply, ← Finset.smul_sum, smul_comm (f _ _), vecMul_one,
-    smul_sub, Finset.sum_sub_distrib] at st ⊢
-  rw [st]; module
-
 end ArtinSoluble.L.Op.Slant

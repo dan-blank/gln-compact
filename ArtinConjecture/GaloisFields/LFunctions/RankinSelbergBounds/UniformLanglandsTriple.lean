@@ -24,9 +24,4 @@ def FirstEstimateOfUniformBridge : Prop := UniformLocalLanglandsBridge → Artin
     let c : Consts := ⟨A, C₁, C⟩
     ∀ ε > (0 : ℝ), ∃ K, ∀ π π', (base T).rank π ≤ c.R → (base T).rank π' ≤ c.R → ∀ z : ℂ, -c.ϑ ≤ z.re →
       ‖W.DD π π' z‖ ≤ K * ((base T).cond π * (base T).cond π' * (1 + ‖z‖)) ^ (c.C * max (-z.re) 0 + ε)
-def SecondEstimateOfUniformBridge : Prop := FirstEstimateOfUniformBridge → MajorantBound → SecondEstimateOfMajorant
-def UniformBridgeOfInputs : Prop := ArtinGalois.AutomorphicAnalyticInputs.Tree → ArtinGalois.AsaiFamilyMasses.L1D → UniformLocalLanglandsBridge
-def RankinSelbergAssemblyUniformBridge : Prop := RankStarCountOfInput → ContinuationOfExponentData → FirstEstimateOfUniformBridge → SecondEstimateOfMajorant → MajorantOfRankinSelberg → FirstPartOfContinuation → SecondPartOfFirstPart → BrumleyBoundOfComparison → UniformLocalLanglandsBridge → RankinSelbergPolynomialGrowth → L1E → ArtinGalois.AsaiFamilyMasses.SatakeBoundAndDual → MSd →
-  SatakeExponentBelowHalf → ArtinGalois.AutomorphicAnalyticInputs.MuellerSpehBound → ArtinGalois.AutomorphicAnalyticInputs.Tree → ArtinGalois.AutomorphicAnalyticInputs.MuellerSpehFixedFormBound → ArtinGalois.AutomorphicAnalyticInputs.BrumleyThornerZaman → ArtinGalois.AutomorphicAnalyticInputs.HarcosThornerConvexityBound → ArtinGalois.AutomorphicAnalyticInputs.Br → ArtinGalois.AsaiFamilyMasses.L1D →
-  ArtinGalois.LocalGlobalCompatibilityInputs.One → ArtinGalois.LocalGlobalCompatibilityInputs.CompTw → ArtinGalois.AutomorphicAnalyticInputs.ConductorInfCharCompat → ArtinGalois.PW.A4true
 end ArtinGalois.PW

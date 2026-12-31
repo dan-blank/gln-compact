@@ -15,14 +15,6 @@ def SameCen {k : Fld} [NumberField k] {N : ℕ} (φ ψ : RamanujanSelberg.G k N 
 def PeterssonNormNeZero : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (g : GlobalChoices k) (N : ℕ) (φ : RamanujanSelberg.G k N → ℂ), 0 < N →
   RamanujanSelberg.IsCuspForm φ → peterssonProduct g φ φ ≠ 0
 
-def PeterssonOrthogonalOfSatakeNe : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (g : GlobalChoices k) (N : ℕ) (Sg : Finset (RamanujanSelberg.Pl k))
-  (φ ψ : RamanujanSelberg.G k N → ℂ) (a b : RamanujanSelberg.Pl k → Multiset ℂ), 0 < N → RamanujanSelberg.IsCuspForm φ → RamanujanSelberg.IsCuspForm ψ →
-  (∀ w ∉ Sg, RamanujanSelberg.Sat w φ (a w)) → (∀ w ∉ Sg, RamanujanSelberg.Sat w ψ (b w)) → (∃ w ∉ Sg, a w ≠ b w) → SameCen φ ψ → peterssonProduct g φ ψ = 0
-
-def PeterssonRightInvariant₂ : Prop := ArtinGalois.AdelicMeasuresSpectralDensities.Unimod → ∀ (k : Fld) [NumberField k] [IsCMField k] (g : GlobalChoices k) (N : ℕ) (φ ψ : RamanujanSelberg.G k N → ℂ),
-  0 < N → RamanujanSelberg.IsCuspForm φ → RamanujanSelberg.IsCuspForm ψ → SameCen φ ψ → ∀ t : RamanujanSelberg.G k N,
-  peterssonProduct g (fun x => φ (x * t)) (fun x => ψ (x * t)) = peterssonProduct g φ ψ
-
 def PeriodSlabVanishing : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (g : GlobalChoices k) (N : ℕ) (d : UnfoldingMeasureData g N) (ψ : RamanujanSelberg.G k N → ℂ),
   0 < N → d.IsAdmissibleMeasureData → RamanujanSelberg.IsCuspForm ψ → (∀ y, ¬ Per g.c N fun x => ψ (x * y)) →
   ∀ y (a b : ℝ), 0 < a → ∫ h in d.DF ∩ {h | a ≤ ab h ∧ ab h ≤ b}, ψ (h * y) ∂d.μF = 0

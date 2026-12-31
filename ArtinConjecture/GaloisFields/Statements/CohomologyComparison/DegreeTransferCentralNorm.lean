@@ -16,5 +16,4 @@ def CenNorm : Prop := ∀ {B : Base} (D : Datum B) {V : Type} [AddCommGroup V] [
   (σ : Representation ℂ (GL (Fin D.N) D.K) V), ArtinGalois.CuspidalCohomologyInputs.SigOfV D (basic D) σ →
   ∀ U Uw S (A : RamanujanSelberg.Pl D.K → Multiset ℂ) (i : ℕ), ArtinGalois.CuspidalCohomologyInputs.Lev D U Uw S → (∀ w ∉ S, (A w).card = D.N) →
     GeneralisedHeckeEigenspace₂ D U σ S A i ≠ ⊥ → ∀ w ∉ S, ‖(A w).prod‖ = 1
-def PtCuspN4 : Prop := DegTr → CenNorm → PtCuspN3
 end ArtinGalois.Fam

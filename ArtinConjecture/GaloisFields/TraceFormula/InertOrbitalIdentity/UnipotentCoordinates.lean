@@ -20,9 +20,6 @@ theorem σf (a : Q.y.K) : Q.σ (Q.e.f a) = Q.e.f a := (Q.fix _).2 ⟨a, rfl⟩
 theorem σδ : Q.σ Q.δv = -Q.δv := by
   unfold QL.δv; rw [Q.ext, G.δσ, map_neg]
 
-theorem conjMatrix_map_base {a b : Type} (A : Matrix a b Q.y.K) : Q.entrywiseConjugate (A.map Q.e.f) = A.map Q.e.f := by
-  ext i j; simp [QL.entrywiseConjugate, σf]
-
 theorem act_one_fix {n : ℕ} (C M : Matrix (Fin n) (Fin n) Q.x.K) (hC : Q.entrywiseConjugate C = C) (hu : IsUnit C.det) :
     Q.act 1 (C * M) = Q.act 1 M := by
   rw [act_mul]

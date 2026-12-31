@@ -75,21 +75,6 @@ def SplitFubiniUnitary : Prop := ∀ (G : Glob F k) (m r' : ℕ), 2 * (r' + 1) <
       Q.SplitOrbitalZetaIntegral (m + 1) (r' + 1) (Q.latAvg (m + 1) r' L Φ) W₁ W₂ s =
         ∫ z in {z : (Fin (r' + 1) → Q.x.K) × (Fin (r' + 1) → Q.x.K) | ∀ i, ‖z.1 i‖ ≤ (Q.x.q : ℝ) ^ L ∧ ‖z.2 i‖ ≤ (Q.x.q : ℝ) ^ L}, Q.SplitOrbitalZetaIntegral (m + 1) (r' + 1) (Q.twoSidedTranslate (Q.nUp (m + 1) (r' + 1) (r' + 1) z.1) (Q.nUp (m + 1) (r' + 1) (r' + 1) z.2) Φ) W₁ W₂ s * (Q.D.ψ (z.2 (Fin.last r') - z.1 (Fin.last r')) : ℂ) ∂((Measure.pi fun _ => Q.D.dx).prod (Measure.pi fun _ => Q.D.dx))
 
-def SplitAbsConvergenceUnitary : Prop := ∀ (G : Glob F k) (m r' : ℕ), 2 * (r' + 1) < m + 1 → ∀ (Q : QS G), IsCompactMeasureNormalized Q.D → IsCompactMeasureNormalized Q.Dy →
-  ∃ M₀ : ℝ, ∀ (ω : Q.x.Kˣ →* ℂˣ) (Φ : Matrix (Fin (m + 1)) (Fin (m + 1)) Q.x.K → ℂ), Q.Test ω Φ → IsUnitaryCharacter₂ ω →
-    ∀ (σ₁ σ₂ : LocalCorrespondence.Irr Q.x (r' + 1)), σ₁.Generic → σ₂.Generic → HasExponentsBelowHalf σ₁ → HasExponentsBelowHalf σ₂ →
-    ∀ W₁ ∈ σ₁.Wh Q.D.ψ⁻¹, ∀ W₂ ∈ σ₂.Wh Q.D.ψ, ∀ s : ℂ, M₀ ≤ s.re →
-      (∫⁻ z : (Fin (r' + 1) → Q.x.K) × (Fin (r' + 1) → Q.x.K), ∑' μ₁ : Fin (r' + 1) → ℤ, ∑' μ₂ : Fin (r' + 1) → ℤ,
-        ∫⁻ k₁ : RamanujanSelberg.KO Q.x.v (r' + 1), ∫⁻ k₂ : RamanujanSelberg.KO Q.x.v (r' + 1),
-          (‖∏ i : Fin (r' + 1), ((Q.x.q : ℂ)) ^ ((((r' + 1 : ℕ) : ℤ) - 1 - 2 * i.val) * μ₁ i) * ∏ i : Fin (r' + 1), ((Q.x.q : ℂ)) ^ ((((r' + 1 : ℕ) : ℤ) - 1 - 2 * i.val) * μ₂ i)‖₊ : ENNReal) *
-          (∫⁻ p, (‖Q.SplitOrbitalIntegrand (m + 1) (r' + 1)
-            (Q.twoSidedTranslate (Q.nUp (m + 1) (r' + 1) (r' + 1) z.1) (Q.nUp (m + 1) (r' + 1) (r' + 1) z.2) Φ) (diagonal (fun i => (Q.D.ϖ ^ μ₁ i).val) * k₁.1.val) (diagonal (fun i => (Q.D.ϖ ^ μ₂ i).val) * k₂.1.val) p‖₊ : ENNReal)
-            ∂Q.SplitOrbitalMeasure (m + 1) (r' + 1)) *
-          (‖LocalCorrespondence.ev W₁ (diagonal (fun i => (Q.D.ϖ ^ μ₁ i).val) * k₁.1.val)‖₊ : ENNReal) * (‖LocalCorrespondence.ev W₂ (diagonal (fun i => (Q.D.ϖ ^ μ₂ i).val) * k₂.1.val)‖₊ : ENNReal) *
-          ENNReal.ofReal ((‖(diagonal (fun i => (Q.D.ϖ ^ μ₁ i).val) * k₁.1.val).det‖ * ‖(diagonal (fun i => (Q.D.ϖ ^ μ₂ i).val) * k₂.1.val).det‖) ^ (s.re - ((m + 1 : ℝ) - (r' + 1) - 1) / 2))
-          ∂Q.D.dk (r' + 1) ∂Q.D.dk (r' + 1)
-        ∂((Measure.pi fun _ => Q.D.dx).prod (Measure.pi fun _ => Q.D.dx))) < ⊤
-
 def InertLocalIdentityUnitary (G : Glob F k) (m r' : ℕ) : Prop :=
   ∀ (Q : QL G) (a : LocalCorrespondence.ArtinMapFamily) (εf : LocalCorrespondence.EpsilonFactorFunction) (rr : LocalCorrespondence.Rec) (lam : ℂ),
     LocalCorrespondence.IsLocalLanglandsData a εf rr → Q.Lam εf lam → IsCompactMeasureNormalized Q.Dx → IsCompactMeasureNormalized Q.Dy → ∃ (c : Fin 3 → kˣ) (j : ℤ) (M₀ : ℝ),
@@ -134,9 +119,6 @@ def SplitLocalIdentityUnitary (G : Glob F k) (m r' : ℕ) : Prop :=
           pa.eval ((Q.y.q : ℂ) ^ (-(2 * s))) * J * hb.eval ((Q.x.q : ℂ) ^ (-s)) =
             Q.splitProportionalityFactor c ω₁ ω₂ s * ha.eval ((Q.x.q : ℂ) ^ (-s)) * pb.eval ((Q.y.q : ℂ) ^ (-(2 * s)))
 
-def SplitAbsConvergenceOfGaugeBound : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], WGaugeUSt → SplitAbsConvergenceUnitary (F := F) (k := k)
-def SplitFubiniOfAbsConvergence : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], SplitAbsConvergenceUnitary (F := F) (k := k) → SplitFubiniUnitary (F := F) (k := k)
-def SplitUnfoldingOfAbsConvergence : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], SplitAbsConvergenceUnitary (F := F) (k := k) → SplitPointwiseUnfolding (F := F) (k := k) → SplitUnfoldingUnitary (F := F) (k := k)
 def SplitUnfoldingQuadraticGrowthOfParts : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], SplitIterationQuadraticLatticeGrowth (F := F) (k := k) → SplitUnfoldingUnitary (F := F) (k := k) → SplitFubiniUnitary (F := F) (k := k) →
   SplitUnfoldingQuadraticLatticeGrowth (F := F) (k := k)
 def LocalIdentitiesUnitaryOfParts : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k],

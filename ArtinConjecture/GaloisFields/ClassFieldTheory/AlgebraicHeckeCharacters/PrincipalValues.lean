@@ -12,9 +12,6 @@ variable {K : Type} [Field K] [NumberField K]
 def cpt (w : InfinitePlace K) : (InfiniteAdeles₂ K)ˣ →* (w.Completion)ˣ :=
   Units.map (Pi.evalMonoidHom (fun v : InfinitePlace K => v.Completion) w)
 
-omit [NumberField K] in
-theorem cpt_val (w : InfinitePlace K) (u : (InfiniteAdeles₂ K)ˣ) : ((cpt w u : (w.Completion)ˣ) : w.Completion) = (u : InfiniteAdeles₂ K) w := rfl
-
 def evH (w : InfinitePlace K) : (RamanujanSelberg.Ad K)ˣ →* w.Completion where
   toFun y := (y : RamanujanSelberg.Ad K).1 w
   map_one' := rfl

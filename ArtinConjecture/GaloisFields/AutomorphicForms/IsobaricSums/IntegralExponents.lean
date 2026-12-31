@@ -83,14 +83,6 @@ theorem re_zero {F : Type} [Field F] {τ : F →+* ℂ} {n : ℕ} (a : Represent
   simp [h0 j] at this
   exact this
 
-theorem infinitesimalCharacter_eq_of_inf {F : Type} [Field F] [NumberField F] (f : RamanujanSelberg.Form F) (hS : Sph f.φ)
-    (hu : ∀ τ, ∃! l, HasFormInfinitesimalCharacter f τ l) (τ : F →+* ℂ) (l : Multiset ℂ) (hl : RamanujanSelberg.HasInfinitesimalCharacter τ f.φ l) : formInfinitesimalCharacter f τ = l := by
-  have h1 : HasFormInfinitesimalCharacter f τ l :=
-    ⟨f.φ, Submodule.subset_span ⟨hS, f.cusp, Filter.Eventually.of_forall fun _ _ h => h⟩, f.cusp.ne, hl⟩
-  have hex : ∃ l, HasFormInfinitesimalCharacter f τ l := ⟨l, h1⟩
-  unfold formInfinitesimalCharacter; rw [dif_pos hex]
-  exact (hu τ).unique hex.choose_spec h1
-
 theorem inf_int {k : Type} [Field k] [NumberField k] [IsCMField k] (f : RamanujanSelberg.Form k) (hPol : Polarised f)
     (hOdd : Odd f.n) (hCD : ConductorInfCharCompat) (π : AutomorphicRepresentation.Rep k f.n) (hC : π.Cuspidal) (hU : π.Unitary)
     (hS : ∀ᶠ v in cofinite, ∃ a, RamanujanSelberg.Sat v f.φ a ∧ π.HasSatakeParameters v a) (τ : k →+* ℂ) (a : ArchimedeanLanglandsParameter.Param τ f.n)

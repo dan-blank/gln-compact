@@ -243,10 +243,4 @@ theorem midCap_eq : ∃ T, X.IsParTrace (n := n) S b T ∧ midCap (W := H.W) R X
   have e (s) : X.cellTr n R S b s = red R T (s.map (X.cellFr b)) := funext (e s)
   exact ⟨T, hT, by funext s f a; simp only [midCap, middleCapLocal, Side.endCap, e, onLat]⟩
 
-variable (b) in
-include h in
-theorem isCocycle_midCap : (EndSystem b H χ).IsCocycle (MiddleSystem₂ b H χ S') id id (deg K * n) (midCap R X S S' b) := by
-  obtain ⟨T, hT, e⟩ := midCap_eq b h
-  rw [e]; exact isCocycle h hT
-
 end ArtinAllFields.Bd.Two

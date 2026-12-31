@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.ThetaSpectralDecomposition.Continuity
 import ArtinConjecture.GaloisFields.AutomorphicForms.ThetaSpectralDecomposition.UnipotentAverageStatement
-import ArtinConjecture.GaloisFields.Statements.ConditionalForms.Part03
 set_option autoImplicit false
 open scoped Classical
 noncomputable section
@@ -177,13 +176,5 @@ theorem cc_of (hSC : ArtinGalois.SliceCentralCharacter.SysCen) (hT : ArtinGalois
     show ∑ x ∈ s, g.θ (S.Φ i 0) (z * RamanujanSelberg.finitePlaceEmbedding w (RamanujanSelberg.uni x * h) * t⁻¹) = 0
     simp only [e2]
     exact hsum _
-
-theorem spectralAssembly_and_cuspidality_of_unipotentAverage (hT : ArtinGalois.EllipticWhittakerLocal.SupercuspidalWhittakerMirabolicSupport → ArtinGalois.AutomorphicHeckeAnalysis.SpectralMassPieces.SchurS → ArtinGalois.BaseChangeLemmaOfInputs.EllPar → ArtinGalois.BaseChangeLemmaOfInputs.SpanLoc → ArtinGalois.BaseChangeLemmaOfInputs.SphericalCuspFormTranslate →
-    ArtinGalois.BaseChangeLemmaOfInputs.ConjStd → ArtinGalois.AutomorphicHeckeAnalysis.Sq.ThU → ArtinGaloisProofs.ThetaSpectralExpansion.ThetaUnipotentAverageVanishing) :
-    ArtinGalois.ConditionalImplications.SpectralAssemblyOfSupercuspSupport ∧ ArtinGalois.ConditionalImplications.CuspidalityOfSupercuspSupport := by
-  refine ⟨fun h1 h2 h3 h4 h5 hCS hUn hU hB hI hFin hMem hC hSC hSp => ?_,
-    fun h1 h2 h3 h4 h5 hCS hUn hSC hU hB hI => ?_⟩
-  · exact reducedF hC (thetaTranslateCuspidal_of (thetaCuspidalityAnalytic_of hU hB (cc_of hSC (hT h1 h2 h3 h4 h5 hCS hU)) hI) hSC) (spectralFinitenessCM_of hFin) hMem hSC hSp
-  · exact thetaTranslateAdmissible_of (thetaTranslateCuspidal_of (thetaCuspidalityAnalytic_of hU hB (cc_of hSC (hT h1 h2 h3 h4 h5 hCS hU)) hI) hSC)
 
 end ArtinGaloisProofs.ThetaSpectralExpansion

@@ -132,14 +132,6 @@ theorem radical_induction (Q : Ideal Λ → Prop) (hJ : J.IsRadical) (hI : I.IsR
 
 theorem Acyc.refl : Acyc J J f g := fun x hx _ => ⟨0, zero_mem _, by simpa using hx⟩
 
-theorem Kills.acyc {d : A →ₗ[Λ] A} (k : Kills I J d d) (h : Perf p J) (hI : I.IsRadical) (le : J ≤ I) (hA : Red Λ A)
-    (dd : ∀ x, d (d x) = 0) : Acyc I J d d := by
-  intro x hx gx
-  obtain ⟨K, l, q, m⟩ := radical_induction (fun K => Acyc K J d d) h.rad hI le .refl (fun K r l l' q a ha =>
-    ((k.transfer q l dd).step (h.mono l r) hI l' hA ha).trans q (le_sup_left.trans Ideal.le_radical) l dd) hx
-  obtain ⟨y, hy, e⟩ := q x m gx
-  exact ⟨y, mem_mono l hy, e⟩
-
 theorem acyc_of_kills {L : ℕ → Type} [∀ n, AddCommGroup (L n)] [∀ n, Module Λ (L n)] (d : ∀ n, L (n + 1) →ₗ[Λ] L n)
     (h : Perf p J) (hI : I.IsRadical) (le : J ≤ I) (hL : ∀ n, Red Λ (L n)) (dd : ∀ n x, d n (d (n + 1) x) = 0)
     (k0 : Kills I J (d 0) (0 : L 0 →ₗ[Λ] L 0)) (k : ∀ n, Kills I J (d (n + 1)) (d n)) :

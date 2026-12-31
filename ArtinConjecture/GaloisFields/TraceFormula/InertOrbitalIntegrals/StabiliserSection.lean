@@ -58,11 +58,5 @@ def InertOrbitalIntegrable : Prop := ∀ (G : Glob F k) (m r' : ℕ), 2 * (r' + 
           ((Measure.pi fun _ => Q.Dx.dx).prod (Measure.pi fun _ => Q.Dx.dx))))) * conj (Q.inertBaseUnipotentCharacter U))
       (Measure.pi fun _ => Q.Dy.dx)
 
-def InertStepZeroOfIntegrable : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k],
-  InertOrbitalIntegrable (F := F) (k := k) → InertFactoredStepZero (F := F) (k := k)
-def InertStepPosOfIntegrable : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k],
-  InertOrbitalIntegrable (F := F) (k := k) → InertFactoredStepPos (F := F) (k := k)
 def InertOrbitalIntegrableAllFields : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], InertOrbitalIntegrable (F := F) (k := k)
-def InertIterationOfFactoredSteps : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k],
-  InertFactoredStepZero (F := F) (k := k) → InertFactoredStepPos (F := F) (k := k) → InertLastOrbitUnfolding (F := F) (k := k) → InertOrbitalIteration (F := F) (k := k)
 end ArtinGalois.EllipticWhittakerLocal

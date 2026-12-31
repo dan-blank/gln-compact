@@ -22,9 +22,6 @@ theorem galois_sqrt_eq_or_eq_neg₂ (a : ℚ) (g : AbsGaloisRat) : g (ArtinGaloi
   have h : g (ArtinGalois.Data.sq a) ^ 2 = ArtinGalois.Data.sq a ^ 2 := by rw [← map_pow, sq_spec, AlgEquiv.commutes]
   exact sq_eq_sq_iff_eq_or_eq_neg.mp h
 
-theorem sq_neg_of_ne {a : ℚ} {g : AbsGaloisRat} (h : g (ArtinGalois.Data.sq a) ≠ ArtinGalois.Data.sq a) : g (ArtinGalois.Data.sq a) = -ArtinGalois.Data.sq a :=
-  (galois_sqrt_eq_or_eq_neg₂ a g).resolve_left h
-
 theorem phi_sq (φ : Qb →+* ℂ) (a : ℚ) : φ (ArtinGalois.Data.sq a) ^ 2 = (a : ℂ) := by
   rw [← map_pow, sq_spec, eq_ratCast, map_ratCast]
 
@@ -80,11 +77,5 @@ theorem stab_of_conj {k : Fld} {σ : AbsGaloisRat} (hn : ∀ h ∈ Gal k, σ⁻�
       show h (σ x) = σ (σ⁻¹ (h (σ x)))
       exact (σ.apply_symm_apply _).symm
     rw [e, this]
-
-theorem k_stab (σ : AbsGaloisRat) {x : Qb} (hx : x ∈ d2.k) : σ x ∈ d2.k :=
-  stab_of_conj (fun h hh => by simpa using k_conj (g := σ⁻¹) hh) hx
-
-theorem A_stab (d9 : I9 d8) {σ : AbsGaloisRat} (hσ : σ ∈ Gal d9.F) {x : Qb} (hx : x ∈ d9.K ⊔ d6.Mt) : σ x ∈ d9.K ⊔ d6.Mt :=
-  stab_of_conj (fun h hh => by simpa using conj_mem_gal_sup_dihedralField d9 (inv_mem hσ) hh) hx
 
 end ArtinGaloisProofs.ReflectionExistence

@@ -73,15 +73,6 @@ theorem mem_span_range_wit (u : O.tens) : u ∈ Submodule.span T (Set.range O.wi
   rw [← Submodule.apply_mem_span_image_iff_mem_span (f := O.tens.val.toLinearMap) Subtype.val_injective, ← Set.range_comp]
   exact this
 
-theorem exists_const {b : B.F} (h : b ∈ B.O O.W) : ∃ u : O.tens, ∀ x : O.Pt, x.app u = b := by
-  refine ⟨⟨fun _ => b, (Subring.closure_le (t := O.tens.toSubring.comap (Pi.constRingHom O.Pt B.F))).2 ?_ h⟩, fun _ => rfl⟩
-  rintro _ (⟨w, rfl⟩ | ⟨w, hw, rfl⟩)
-  · exact (O.wit w).2
-  have e : algebraMap T (O.Pt → B.F) (O.str (.C ⟨w, hw⟩)) = fun _ => algebraMap C _ w :=
-    funext fun x => congrArg (algebraMap C B.F) (x.lin _)
-  have := O.tens.algebraMap_mem (O.str (.C ⟨w, hw⟩))
-  rwa [e] at this
-
 variable [CA.IsCNL T]
 
 variable (O) in
@@ -218,39 +209,11 @@ theorem content (hf : f ∈ O.ring σ) : O.HasContent fun x => gauss (f x) := by
 theorem tendsto_val (hf : f ∈ O.ring σ) (x : ℕ → O.Pt) : Tendsto (fun j => gauss (f (x j))) (hyperfilter ℕ) (𝓝 (val x f)) :=
   let ⟨_, _, _, h⟩ := content hf; (val_spec h x).1
 
-theorem val_le_one (hf : f ∈ O.ring σ) (x : ℕ → O.Pt) : val x f ≤ 1 :=
-  le_of_tendsto' (tendsto_val hf x) fun _ => (content hf).le_one _
-
 theorem gauss_mul (hf : f ∈ O.ring σ) (hg : g ∈ O.ring σ) (x) : gauss ((f * g) x) = gauss (f x) * gauss (g x) :=
   have h := isSteep_xi B.toRoots (exists_injective_nat σ).choose_spec
   tendsto_nhds_unique (tendsto_gauss (mul_mem hf hg) x h) (by simpa using (tendsto_gauss hf x h).mul (tendsto_gauss hg x h))
 
 theorem val_mul (hf : f ∈ O.ring σ) (hg : g ∈ O.ring σ) (x : ℕ → O.Pt) : val x (f * g) = val x f * val x g :=
   (((tendsto_val hf x).mul (tendsto_val hg x)).congr fun _ => (gauss_mul hf hg _).symm).limUnder_eq
-
-theorem Over.Pt.summable (x : O.Pt) {e : ℕ → T} (he : ∀ n : ℕ, ∀ᶠ i in atTop, e i ∈ maximalIdeal T ^ n) {b : ℕ → B.F} {M : ℝ}
-    (hb : ∀ i, ‖b i‖ ≤ M) : Summable fun i => x (e i) • b i := by
-  refine NonarchimedeanAddGroup.summable_of_tendsto_cofinite_zero (Tendsto.zero_smul_isBoundedUnder_le ?_ (isBoundedUnder_of ⟨M, hb⟩))
-  rw [Nat.cofinite_eq_atTop, Metric.nhds_basis_closedBall.tendsto_right_iff]
-  exact fun r hr => let ⟨n, h⟩ := x.cont hr; (he n).mono fun _ k => mem_closedBall_zero_iff.2 (h _ k)
-
-theorem measure_mem {e : ℕ → T} (he : ∀ n : ℕ, ∀ᶠ i in atTop, e i ∈ maximalIdeal T ^ n)
-    {μ : ℕ → (Multiplicative (σ → ℤ_[p]) → PadicAlgCl p) →ₗ[PadicAlgCl p] B.F} (h : ∀ i, IsMeasure (μ i))
-    (hO : ∀ i m, μ i (mahler m) ∈ B.O O.W) : (fun x χ => ∑' i, x (e i) • μ i fun g => χ g) ∈ O.ring σ := by
-  obtain ⟨a, ha⟩ : ∃ a : O.Pt → MvPowerSeries σ B.F, ∀ x m, HasSum (fun i => x.hom (e i) • μ i (mahler m)) ((a x).coeff m) :=
-    ⟨fun x m => ∑' i, x (e i) • μ i (mahler m), fun x m => (x.summable he fun i => (h i).norm_coeff m).hasSum⟩
-  refine mem_ring.2 ⟨a, fun m => ?_, funext₂ fun x χ => HasSum.tsum_eq ?_⟩
-  · choose u hu using fun i => exists_const (hO i m)
-    obtain ⟨N, mono, hN⟩ := extraction_forall_of_eventually fun n => eventually_forall_ge_atTop.2 (he n)
-    refine ⟨fun n => ∑ i ∈ .range (N n), e i • u i, fun n => ?_, fun x =>
-      ((ha x m).tendsto_sum_nat.comp mono.tendsto_atTop).congr fun n => ?_⟩
-    · rw [← Finset.sum_Ico_eq_sub _ (mono n.lt_succ_self).le]
-      exact sum_mem fun i hi => Submodule.smul_mem_smul (hN n i (Finset.mem_Ico.1 hi).1) trivial
-    · change _ = x.app _
-      simp [hu]
-  refine (hasSum_ev_of_coeff (a := fun i => algebraMap C B.F (x (e i)) • series (μ i)) (M := 1 * 1) (by simp)
-    (fun i m => norm_mul_le_of_le (by simpa using x.norm_le _) ((h i).norm_coeff m))
-    (fun m => (ha x m).congr_fun fun _ => (Algebra.smul_def _ _).symm) χ).congr_fun fun i => ?_
-  rw [ev_smul, (h i).ev_series, Algebra.smul_def]
 
 end ArtinSoluble.D.BoundaryPointRing

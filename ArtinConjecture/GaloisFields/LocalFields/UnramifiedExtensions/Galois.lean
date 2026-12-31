@@ -38,9 +38,6 @@ theorem f_lt_rev {a : x.K} (h : ‖j.f a‖ < 1) : ‖a‖ < 1 := by
   rw [map_inv₀, norm_inv, inv_le_one₀ (norm_pos_iff.2 ((map_ne_zero j.f).2 ha))] at h1
   linarith
 
-theorem f_one {a : x.K} (h : ‖a‖ = 1) : ‖j.f a‖ = 1 :=
-  le_antisymm (f_le h.le) (not_lt.1 fun h' => (f_lt_rev h').ne h)
-
 def intMap (j : LocalCorrespondence.Ext x y) : x.v.adicCompletionIntegers x.F →+* y.v.adicCompletionIntegers y.F where
   toFun r := ⟨j.f r, (SymplecticTransfer.mem_int_iff _).2 (f_le ((SymplecticTransfer.mem_int_iff _).1 r.2))⟩
   map_one' := Subtype.ext (map_one j.f)

@@ -140,17 +140,4 @@ theorem sat_vec {k : Fld} [NumberField k] {N : ℕ} (π : AutomorphicRepresentat
     simp only [he]
     exact this
 
-theorem satForm {k : Fld} [NumberField k] {N : ℕ} (Sg : Finset (RamanujanSelberg.Pl k)) (F : RamanujanSelberg.G k N → ℂ) (hN : 0 < N)
-    (hA : ArtinGalois.AutomorphicHeckeAnalysis.Sp.Adm Sg F) (hF : RamanujanSelberg.IsCuspForm F) (π : AutomorphicRepresentationsGL.Cusp k (Fin N)) (hP : ArtinGalois.AutomorphicHeckeAnalysis.PairingFormFiniteness.PairsW F π) :
-    ∃ (e : RamanujanSelberg.G k N ≃ₜ* RamanujanSelberg.GK k N) (ψ : RamanujanSelberg.GK k N → ℂ) (_hC : RamanujanSelberg.IsCuspForm fun g => ψ (e g)), RamanujanSelberg.IsAdelicModelComparison e ∧
-      ψ ∈ π.fin ∧ ψ ≠ 0 ∧ ∀ w ∉ Sg, RamanujanSelberg.Sat w (fun g => ψ (e g)) (RamanujanSelberg.satR π w) := by
-  have hsph := sph_off Sg F hN hA hF π hP
-  obtain ⟨e, μ, D, hE, hPr, -⟩ := hP
-  obtain ⟨ψ, hψ, hψ0, hfix⟩ := RamanujanSelberg.upV k N π
-  have hU : π.Unitary := by
-    obtain ⟨-, -, -, s, hs, hc, -⟩ := hPr
-    exact ⟨s, hs, hc⟩
-  have hCb : RamanujanSelberg.Cb ψ := RamanujanSelberg.bdd k N π hN hU ψ hψ hψ0
-  have hC : RamanujanSelberg.IsCuspForm fun g => ψ (e g) := RamanujanSelberg.isoD RamanujanSelberg.isoB RamanujanSelberg.sanDom k N e ψ hE hCb
-  exact ⟨e, ψ, hC, hE, hψ, hψ0, fun w hw => sat_vec π e hE ψ hψ hfix w (hsph w hw)⟩
 end ArtinGaloisProofs.FixedVectorLift

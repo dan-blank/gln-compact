@@ -24,9 +24,6 @@ theorem isPadicAvatar_triv {ι : ℂ →+* ℂ_[p]} {π : Form} (h : ArtinAllFie
   char := ⟨continuousOn_const, rfl, by simp, by simp⟩
   frob := Filter.Eventually.of_forall fun v φ _ => by simp [Form.H, h.2 v]
 
-theorem eventually_H_eq_of_isPadicAvatar {ι : ℂ →+* ℂ_[p]} {π : Form} {χ : GQ → ℂ_[p]} (a : π.IsPadicAvatar ι χ) :
-    ∀ᶠ v in almostAll, ∀ φ, IsFrob π.G v φ → π.H ι v = 1 - C (χ φ) * X := a.frob
-
 theorem twist_rank {ι : ℂ →+* ℂ_[p]} {γ π' : Form} (t : γ.IsTwist ι 1 π') : π'.N = γ.N := by
   obtain ⟨P, hP⟩ := γ.exists_isCusp
   obtain ⟨Q, hQ⟩ := π'.exists_isCusp

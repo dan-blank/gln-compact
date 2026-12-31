@@ -185,5 +185,3 @@ theorem main (hO : CoefficientRingProperties) (hI : AutomorphicInputs) (hG : Ine
   exact ⟨h₁, h₂, n₁, n₂, fun χ x Fs ap ne => (ne.elim (k₁ χ x Fs ap) (k₂ χ x Fs ap)).mono fun n s => s.2.2⟩
 
 end ArtinSoluble.X.Fr.CuspidalAlongTower
-
-theorem ArtinSoluble.X.Fr.cuspidal_along_tower : ArtinGalois.Fam.AxisOpenLocusImplication := fun _ i _ _ _ => CuspidalAlongTower.main ArtinGalois.Fam.coefficientRingProperties_holds i

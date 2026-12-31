@@ -23,29 +23,6 @@ theorem quasiIso_truncMap {C D : Cx S} {φ : Hom C D} (hC : ∀ x : C.X 0, x = 0
     obtain ⟨c, e⟩ := D.cls_eq_cls.1 hw
     exact ⟨⟨w, dw⟩, c, Subtype.ext (eq_add_of_sub_eq' e.symm)⟩
 
-theorem quasiIso_res_quotient {A X Y : Two S G ι} {i : A.Hom X} {q : X.Hom Y} (hC : Sys.Exact i.c q.c) (hZ : Sys.Exact i.z q.z)
-    {a b} {h : a ≤ b} (hA : (A.res h).IsQuasiIso) (hX : (X.res h).IsQuasiIso) : (Y.res h).IsQuasiIso := by
-  obtain ⟨-, A2, A3⟩ := hA
-  obtain ⟨X1, X2, X3⟩ := hX
-  have c0 a := (hC.exact a).apply_apply_eq_zero
-  have z0 a := (hZ.exact a).apply_apply_eq_zero
-  refine ⟨fun c e e' => ?_, fun z c e => ?_, fun z => ?_⟩
-  all_goals dsimp only at *
-  · obtain ⟨x, rfl⟩ := hC.surj _ c
-    obtain ⟨z, hz⟩ := (hZ.exact _ _).1 ((q.comm x).trans e)
-    obtain ⟨c, hc⟩ := (hC.exact _ _).1 ((q.c.app_res h x).trans e')
-    obtain ⟨s, rfl, rfl⟩ := A2 z c (hZ.inj _ (by rw [i.z.app_res, hz, i.comm, hc, X.d.app_res]))
-    rw [sub_eq_zero.1 (X1 (x - i.c.app _ s) (by simp [← hz, i.comm]) (by simp [← hc, i.c.app_res])), c0]
-  · obtain ⟨z, rfl⟩ := hZ.surj _ z
-    obtain ⟨c, rfl⟩ := hC.surj _ c
-    obtain ⟨w, hw⟩ := (hZ.exact _ (X.Z.res h z - X.d.app _ c)).1 (by simp [q.z.app_res, q.comm, e])
-    obtain ⟨z', c', e⟩ := A3 w
-    obtain ⟨x, e1, e2⟩ := X2 (z - i.z.app _ z') (c - i.c.app _ c') (by simp [← i.z.app_res, e, hw, i.comm]; abel)
-    exact ⟨q.c.app _ x, by simp [← q.comm, e1, z0], by simp [← q.c.app_res, e2, c0]⟩
-  · obtain ⟨z, rfl⟩ := hZ.surj _ z
-    obtain ⟨z', c, e⟩ := X3 z
-    exact ⟨q.z.app _ z', q.c.app _ c, by simp [← q.z.app_res, e, q.comm]⟩
-
 theorem red_cech {X Y : Cube S Face} {φ : Map X Y} (h : ∀ I n, Red v ((φ.app I).f n)) (n) : Red v (φ.cech.f n) := by
   refine .mk' (fun y => Map.cech_range fun _ => (h _ _).surj _) (fun y => cech_ext fun k => by simp [(h _ _).kill]) fun x e => ?_
   choose y hy using fun k => ((h _ _).ker (cechEquiv X n x k)).1 (by rw [← cechEquiv_cech, e]; simp)
@@ -149,20 +126,6 @@ theorem Over.desc_cech (H : X.Over v h B N) (n) :
     Desc (fun g : B => (X.map (le_refl a) g.1).cech.f n) ((X.map h 1).cech.f n) :=
   ⟨Map.cech_injective (fun I n => (H.desc I n).inj) n, fun x hx => Map.cech_range fun k =>
     (H.desc _ _).inv _ fun g => by rw [← cechEquiv_cech, hx]⟩
-
-theorem exact_two {i : X.Hom Y} {q : Y.Hom Z} (ses : ∀ a I, ShortExactComplexes ((i.app a).app I) ((q.app a).app I))
-    (h3 : ∀ a x, (cech (X.obj a)).d 3 x = 0 → ∃ y, (cech (X.obj a)).d 2 y = x) :
-    Sys.Exact i.two.c q.two.c ∧ Sys.Exact i.two.z q.two.z := by
-  have E a := cech_shortExact (ses a)
-  refine ⟨⟨fun a => (E a).inj 1, fun a => (E a).exact 1, fun a => (E a).surj 1⟩,
-    fun a x y e => Subtype.ext ((E a).inj 2 (congrArg Subtype.val e)), fun a y => ⟨fun e => ?_, ?_⟩, fun a z => ?_⟩
-  · obtain ⟨x, hx⟩ := ((E a).exact 2 y.1).1 (congrArg Subtype.val e)
-    exact ⟨⟨x, (E a).inj 3 (by rw [← Cx.Hom.comm, hx, map_zero]; exact y.2)⟩, Subtype.ext hx⟩
-  · rintro ⟨x, rfl⟩; exact Subtype.ext (((E a).exact 2).apply_apply_eq_zero x.1)
-  · obtain ⟨y, x, e, e'⟩ := (E a).lift z.2
-    obtain ⟨x, rfl⟩ := h3 a x ((E a).closed e')
-    exact ⟨⟨y - (i.app a).cech.f 2 x, by rw [LinearMap.mem_ker, map_sub, Cx.Hom.comm, e', sub_self]⟩,
-      Subtype.ext ((map_sub ((q.app a).cech.f 2) _ _).trans (by rw [e, ((E a).exact 2).apply_apply_eq_zero, sub_zero]))⟩
 
 end CubeSys
 

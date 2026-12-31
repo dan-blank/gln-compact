@@ -1,4 +1,3 @@
-import ArtinConjecture.AllFieldsProofs.HeckeAlgebras.SchwartzHomology.AnnihilationLemmaStatements
 import ArtinConjecture.AllFieldsProofs.HeckeAlgebras.SchwartzLifting.SchwartzImageLemmas
 import ArtinConjecture.AllFieldsProofs.HeckeAlgebras.SchwartzHomology.PlacesAbovePrime
 set_option autoImplicit false
@@ -54,29 +53,6 @@ theorem transl_cpt (x : MonoidAlgebra O G) {f : G → W} (hf : HasCompactSupport
 
 variable {V M : Type} [AddCommGroup V] [Module O V] [AddCommGroup M] [Module O M]
 
-theorem e_comm {N J : Subgroup G} (hN : IsClosed (N : Set G)) (hJ : IsOpen (J : Set G)) (σ : Representation O J V)
-    (t : G) (l : ℕ) (ell : V →ₗ[O] O) (x : MonoidAlgebra O G)
-    (hc : ∀ h ∈ x.coeff.support, Commute t h ∧ ∀ n ∈ N, n * h = h * n)
-    {F : G → V ⊗[O] M} (hF : F ∈ SchwartzLifting.A M J σ) :
-    SchwartzLifting.e N J t l ell (ArithmeticGroupCohomology.transl (V ⊗[O] M) x F) = ArithmeticGroupCohomology.transl M x (SchwartzLifting.e N J t l ell F) := by
-  funext g
-  rw [transl_sum]
-  simp only [SchwartzLifting.e, transl_sum, map_sum, map_smul]
-  have fin := fun y : G => ArtinAllFieldsLemmas.ProjectionSchwartzTorsion.finite_terms (ell := ell) (σ := σ) hN hJ hF y
-  have fin' : ∀ h ∈ x.coeff.support, (Function.support fun c : N ⧸ J.subgroupOf N =>
-      x.coeff h • SchwartzLifting.ellTensorId ell (F (g * t ^ l * ((Quotient.out c : N) : G) * h))).Finite := by
-    intro h hh
-    refine ((fin (g * h * t ^ l)).subset (Function.support_const_smul_subset (x.coeff h) _)).subset fun c hc' => ?_
-    simp only [Function.mem_support, ne_eq, Pi.smul_apply] at hc' ⊢
-    rwa [mul_assoc _ _ h, (hc h hh).2 _ (Quotient.out c).2, ← mul_assoc, mul_assoc g,
-      ((hc h hh).1.pow_left l).eq, ← mul_assoc g] at hc'
-  rw [finsum_sum_comm _ _ fin']
-  refine Finset.sum_congr rfl fun h hh => ?_
-  rw [smul_finsum' _ (fin (g * h * t ^ l))]
-  refine finsum_congr fun c => ?_
-  rw [mul_assoc _ _ h, (hc h hh).2 _ (Quotient.out c).2, ← mul_assoc, mul_assoc g,
-    ((hc h hh).1.pow_left l).eq, ← mul_assoc g]
-
 end gen
 
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] {N : ℕ}
@@ -115,13 +91,3 @@ theorem main (p b : ℕ) (hp : p ≠ 0) (Kt : ∀ w : AdelicSymplecticBasics.Pl 
   rw [map_smul, mul_assoc, comm_of p ha' (hx h hh), ← mul_assoc, hF.2 (g * h) ⟨a, haJ⟩]
 
 end ArtinAllFieldsLemmas.HeckeInducedModuleConv
-
-open ArtinAllFieldsLemmas.HeckeInducedModuleConv in
-theorem ArtinAllFieldsProofs.P3_11.heckePreservesInducedModule_holds : ArtinAllFieldsProofs.P3_11.HeckePreservesInducedModule := by
-  unfold ArtinAllFieldsProofs.P3_11.HeckePreservesInducedModule
-  intro E _ N _ p b hp _ Kt hKt Np T₁ J Jt t hNp _ hJ hJt ht O _ V _ _ σ hσ x hx hxH M _ _ F hF
-  have hp0 : p ≠ 0 := hp.out.ne_zero
-  refine ⟨main p b hp0 Kt J Jt hJ hJt σ hσ x hx hxH hF, fun ell l => ?_⟩
-  refine e_comm (isClosed_unipotentAboveP p Np hNp) (J_open p b hp0 Kt hKt J hJ) σ t l ell x (fun h hh => ⟨?_, fun n hn => ?_⟩) hF
-  · exact comm_of p (fun w hw => (ht w).2 hw) (hx h hh)
-  · exact comm_of p (fun w hw => (((hNp n).1 hn) w).2 hw) (hx h hh)

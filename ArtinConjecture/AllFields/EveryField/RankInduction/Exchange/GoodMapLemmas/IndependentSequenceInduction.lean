@@ -6,42 +6,8 @@ open ArtinAllFields.CyclicPatchedModules.CommonCurve (IsRes mem_boundaries_bot_i
 open Ideal (span mem_sup_left mem_sup_right)
 variable {B B' : Type} [CommRing B] [CommRing B'] {P P' : CyclicPatchedModules.Cx B} {I I' J K : Ideal B} {i j l : ℤ} {n : ℕ} {t : B} {g : Mat P P'}
 
-theorem flat_cancel {ψ : B →+* B'} (fl : ψ.Flat) [IsRegularLocalRing (B ⧸ J)] (ht : t ∉ J) {s : B'} (h : ψ t * s ∈ J.map ψ) : s ∈ J.map ψ := by
-  let _ := ψ.toAlgebra
-  have : Module.Flat B B' := fl
-  have := RegularLocalRings.isDomain (B ⧸ J)
-  have r : IsSMulRegular (B ⧸ J) t := fun x y e =>
-    mul_left_cancel₀ (a := algebraMap B (B ⧸ J) t) (mt Ideal.Quotient.eq_zero_iff_mem.1 ht) (by simpa only [Algebra.smul_def] using e)
-  have r := (((Algebra.TensorProduct.quotIdealMapEquivTensorQuot B' J).restrictScalars B).toLinearEquiv.isSMulRegular_congr t).2 (r.lTensor B')
-  exact Ideal.Quotient.eq_zero_iff_mem.1 (r.right_eq_zero_of_smul (Ideal.Quotient.eq_zero_iff_mem.2 h))
-
 variable [IsLocalRing B]
 local notation "𝔪" => maximalIdeal B
-
-theorem rees {ψ : B →+* B'} (fl : ψ.Flat) {Q : CyclicPatchedModules.Cx B'} (R : IsRes Q j (I.map ψ)) (reg : IsRegularLocalRing (B ⧸ J)) {x : Fin n → B}
-    (m : ∀ k, x k ∈ I) (ind : Indep J x) (e : i + n = j) {u : Q.X i →ₗ[B'] B'} (c : IsCocycleModIdeal (J.map ψ) u) {b : B} (hb : b ∉ J ⊔ span (range x))
-    (w : Q.X (i + 1) →ₗ[B'] B') (hw : ∀ p, ψ b * u p - w (dif Q i (i + 1) p) ∈ J.map ψ) :
-    ∃ w : Q.X (i + 1) →ₗ[B'] B', ∀ p, u p - w (dif Q i (i + 1) p) ∈ J.map ψ := by
-  induction n generalizing J i with
-  | zero =>
-    refine ⟨0, fun p => flat_cancel fl (mt mem_sup_left hb) ?_⟩
-    simpa [(R.bd (i + 1) (by omega)).elim (dif Q i (i + 1) p) 0] using hw p
-  | succ n ih =>
-    obtain ⟨h, H, k, hk⟩ := exists_hom R (Ideal.mem_map_of_mem ψ (m 0)) i
-    obtain ⟨c1, c2⟩ := c.step H
-    have E : (J ⊔ span {x 0}).map ψ = J.map ψ ⊔ span {ψ (x 0)} := by simp [Ideal.map_sup, Ideal.map_span]
-    obtain ⟨w', hw'⟩ := ih (regular_sup (ind.mem 0) ind.head') (fun _ => m _) ind.tail (i := i + 1) (by omega) (E ▸ c2)
-      (by rwa [span_succ, ← sup_assoc] at hb) (-w ∘ₗ k) fun p => by
-        rw [E, mem_sup]
-        refine ⟨w p, ?_⟩
-        convert hw (h p) using 1
-        simp [hk]; ring
-    simp only [E, mem_sup] at hw'
-    obtain ⟨s, hs⟩ := R.lift ((J.map ψ).mkQ ∘ₗ LinearMap.mulRight B' (ψ (x 0))) ((J.map ψ).mkQ ∘ₗ (u ∘ₗ h - w' ∘ₗ dif Q _ _)) fun p =>
-      (hw' p).imp fun a h => ((Submodule.Quotient.eq _).2 h).symm
-    refine ⟨s, fun p => flat_cancel fl (mt mem_sup_left ind.head') ?_⟩
-    convert sub_mem (c1 p) ((Submodule.Quotient.eq _).1 (hs (dif Q i (i + 1) p))) using 1
-    simp; ring
 
 def NonzeroOnFibreCohomology (u : P.X i →ₗ[B] B) : Prop := ∃ z ∈ cyc P 𝔪 i, u z ∉ 𝔪
 

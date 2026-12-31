@@ -79,15 +79,6 @@ theorem eventually_push_sub_mem {p : ℕ} [IsFiniteZpModule p G] [IsFiniteZpModu
   filter_upwards [eventually_mod Φ hΦ U y₀] with y hy
   exact hU _ (by rw [map_sub, proj_push_eq U (Φ y₀) (Φ y) hy x, sub_self])
 
-theorem isCont_push {p : ℕ} [IsFiniteZpModule p G] [IsFiniteZpModule p H] [PComplete p A] [IsLocalRing A] {Y : Type}
-    [TopologicalSpace Y] (Φ : Y → G →ₜ* H) (hΦ : ∀ g, Continuous fun y => Φ y g) (x : Iwasawa A G) :
-    IsCont (Iwasawa A H) fun y => Iwasawa.push A (Φ y) x := by
-  have hJ : Ring.jacobson (Iwasawa A H) = maximalIdeal (Iwasawa A H) := by
-    exact Ideal.jacobson_bot.symm.trans (IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top)
-  refine ⟨⊤, Module.Finite.fg_top, fun _ => Submodule.mem_top, fun n y₀ => ?_⟩
-  filter_upwards [eventually_push_sub_mem Φ hΦ x n y₀] with y hy
-  rw [hJ, Ideal.smul_eq_mul, Ideal.mul_top]
-  exact hy
 end General
 
 section Retr
@@ -98,30 +89,11 @@ variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {B : Base p} {F : Fld E} {u :
 theorem continuous_apply_retr (g : T.LevelClassGroup) : Continuous fun r : Retr 𝒯 X T => r.φ g :=
   (continuous_apply g).comp continuous_induced_dom
 
-theorem eventually_pushforward_sub_mem (l : 𝕀 R T.LevelClassGroup) (n : ℕ) (r : Retr 𝒯 X T) :
-    ∀ᶠ r' in 𝓝 r, Det.pu (PowerSeries R) r'.φ l - Det.pu (PowerSeries R) r.φ l ∈ maximalIdeal (𝕀 R 𝒯.G) ^ n :=
-  eventually_push_sub_mem (A := PowerSeries R) (fun r : Retr 𝒯 X T => r.φ) continuous_apply_retr l n r
-
 theorem eventually_pushforward_sub_mem_uRetr (l : 𝕀 R T.LevelClassGroup) (n : ℕ) (r : TameUnramifiedRetraction 𝒯 X S T) :
     ∀ᶠ r' in 𝓝 r, Det.pu (PowerSeries R) r'.1.φ l - Det.pu (PowerSeries R) r.1.φ l ∈ maximalIdeal (𝕀 R 𝒯.G) ^ n :=
   eventually_push_sub_mem (A := PowerSeries R) (fun r : TameUnramifiedRetraction 𝒯 X S T => r.1.φ)
     (fun g => (continuous_apply_retr g).comp continuous_subtype_val) l n r
 
-theorem eventually_pushforward_sub_mem_dRetr (l : 𝕀 R T.LevelClassGroup) (n : ℕ) (r : CyclotomicRetraction 𝒯 X S T) :
-    ∀ᶠ r' in 𝓝 r, Det.pu (PowerSeries R) r'.1.φ l - Det.pu (PowerSeries R) r.1.φ l ∈ maximalIdeal (𝕀 R 𝒯.G) ^ n :=
-  eventually_push_sub_mem (A := PowerSeries R) (fun r : CyclotomicRetraction 𝒯 X S T => r.1.φ)
-    (fun g => (continuous_apply_retr g).comp continuous_subtype_val) l n r
-
-theorem isCont_pushforward (l : 𝕀 R T.LevelClassGroup) : IsCont (𝕀 R 𝒯.G) fun r : Retr 𝒯 X T => Det.pu (PowerSeries R) r.φ l :=
-  isCont_push (A := PowerSeries R) (fun r : Retr 𝒯 X T => r.φ) continuous_apply_retr l
-
-theorem isCont_pushforward_uRetr (l : 𝕀 R T.LevelClassGroup) : IsCont (𝕀 R 𝒯.G) fun r : TameUnramifiedRetraction 𝒯 X S T => Det.pu (PowerSeries R) r.1.φ l :=
-  isCont_push (A := PowerSeries R) (fun r : TameUnramifiedRetraction 𝒯 X S T => r.1.φ)
-    (fun g => (continuous_apply_retr g).comp continuous_subtype_val) l
-
-theorem isCont_pushforward_dRetr (l : 𝕀 R T.LevelClassGroup) : IsCont (𝕀 R 𝒯.G) fun r : CyclotomicRetraction 𝒯 X S T => Det.pu (PowerSeries R) r.1.φ l :=
-  isCont_push (A := PowerSeries R) (fun r : CyclotomicRetraction 𝒯 X S T => r.1.φ)
-    (fun g => (continuous_apply_retr g).comp continuous_subtype_val) l
 theorem eventually_inc_pushforward_sub_mem {Y : Type} [TopologicalSpace Y] (Φ : Y → T.LevelClassGroup →ₜ* 𝒯.G)
     (hΦ : ∀ g, Continuous fun y => Φ y g) (l : 𝕀 R T.LevelClassGroup) (n : ℕ) (y : Y) :
     ∀ᶠ y' in 𝓝 y, inc R _ (Det.pu (PowerSeries R) (Φ y') l) - inc R _ (Det.pu (PowerSeries R) (Φ y) l) ∈
@@ -130,17 +102,6 @@ theorem eventually_inc_pushforward_sub_mem {Y : Type} [TopologicalSpace Y] (Φ :
     (RingHom.congr_fun (Det.pu_comp_inc_eq_inc_comp_pu ψ) l).symm
   simp only [e]
   exact eventually_push_sub_mem (A := 𝕆 R) Φ hΦ (inc R _ l) n y
-
-theorem eventually_inc_pushforward_sub_mem_retr (l : 𝕀 R T.LevelClassGroup) (n : ℕ) (r : Retr 𝒯 X T) :
-    ∀ᶠ r' in 𝓝 r, inc R _ (Det.pu (PowerSeries R) r'.φ l) - inc R _ (Det.pu (PowerSeries R) r.φ l) ∈
-      maximalIdeal (Iwasawa (𝕆 R) 𝒯.G) ^ n :=
-  eventually_inc_pushforward_sub_mem (fun r : Retr 𝒯 X T => r.φ) continuous_apply_retr l n r
-
-theorem eventually_inc_pushforward_sub_mem_uRetr (l : 𝕀 R T.LevelClassGroup) (n : ℕ) (r : TameUnramifiedRetraction 𝒯 X S T) :
-    ∀ᶠ r' in 𝓝 r, inc R _ (Det.pu (PowerSeries R) r'.1.φ l) - inc R _ (Det.pu (PowerSeries R) r.1.φ l) ∈
-      maximalIdeal (Iwasawa (𝕆 R) 𝒯.G) ^ n :=
-  eventually_inc_pushforward_sub_mem (fun r : TameUnramifiedRetraction 𝒯 X S T => r.1.φ)
-    (fun g => (continuous_apply_retr g).comp continuous_subtype_val) l n r
 
 theorem eventually_inc_pushforward_sub_mem_dRetr (l : 𝕀 R T.LevelClassGroup) (n : ℕ) (r : CyclotomicRetraction 𝒯 X S T) :
     ∀ᶠ r' in 𝓝 r, inc R _ (Det.pu (PowerSeries R) r'.1.φ l) - inc R _ (Det.pu (PowerSeries R) r.1.φ l) ∈

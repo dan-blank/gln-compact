@@ -139,10 +139,6 @@ theorem above (le : L.U ≤ B.U) : Over B.U L.U (B.pl Q) (L.pl Q) (Prod.map id (
 
 end Splits
 
-variable (L Q) in
-theorem card_le : Q.card ≤ Fintype.card {z : Q × L.Gal // Prod.map id L.cGal z = z} :=
-  Fintype.card_coe Q ▸ Fintype.card_le_of_injective (fun q => ⟨(q, 1), by simp⟩) fun _ _ e => congrArg (·.1.1) e
-
 variable {ι : Type} [Fintype ι] [DecidableEq ι] {w : ι → Place p} {c : ι → ι} {M : BundledLayer D}
 
 omit [Fintype ι] [DecidableEq ι] in
@@ -208,12 +204,6 @@ theorem Up.reg (u : M.Up χ) (le : M.U ≤ L.U) : C.Reg L.U χ :=
 
 theorem Up.through (u : M.Up χ) (h : L.Splits Q) (hv : v ∈ primesUnderProbes Q) : C.Through L.U χ v :=
   (through_K u.nice hv).mono le_rfl u.nice.reg.isChar' L.le_K (h.I_le hv)
-
-theorem Up.dual {σ : Type} [Fintype σ] {η : σ → C.UnitValuedFunctions} (u : M.Up χ) (le : M.U ≤ L.U) (h : L.Splits Q)
-    (d : C.Dual B.U L.U η) (s) : C.Reg B.U (χ * η s) ∧ ∀ z, C.Through B.U (χ * η s) (B.pl Q z) :=
-  ⟨(d.reg_iff (u.nice.twist.isChar.mono B.le_K) (u.movesOn le B)).1 (u.reg le) s, fun z =>
-    ((u.through (h.mono d.le) (B.place_mem_primesUnderProbes z)).mul_iff B.le_K (d.isFin s).1).2 fun g h1 h2 =>
-      d.triv s g (h.split' (B.place_mem_primesUnderProbes z) ⟨h1, B.le_K h2⟩)⟩
 
 end BundledLayer
 end ArtinSoluble.G.Can

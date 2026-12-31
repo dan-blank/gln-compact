@@ -1,5 +1,3 @@
-import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.IndicatorFunction
-import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.MahlerCoefficients
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.LocalGluing
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.VariableSwap
 set_option autoImplicit false

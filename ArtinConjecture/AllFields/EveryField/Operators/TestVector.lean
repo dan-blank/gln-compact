@@ -15,12 +15,6 @@ variable {p : ℕ} [Fact p.Prime] {𝔈 : Curve p} {k : Type} [Field k] [NumberF
   [Fact (7 ≤ p)] {Λ : Type} [CommRing Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [IsAdicComplete (maximalIdeal Λ) Λ] [ArtinSoluble.PComplete p Λ] [Algebra (Witt p) Λ]
   {𝔰 : Stage Q K F} {A : Type} [CommRing A] [Algebra Λ A] [Algebra ℤ_[p] A] {u : P} (τ : 𝔰.Twist Λ A) (X : Side p K)
 
-include X in
-theorem isVec_mu {R B : Type} [CommRing R] [Ring B] [Algebra R B] {j : Z2 p →+* R} {J : Subgroup (GL (Fin N) (𝒦 u))} {σ : _ → B} (ty : IsType J σ) {S M}
-    {la : (Af K)ˣ → A} (cls : IsClassFn S la) (cond : Cond N 𝔰 u M la) {ℓ : A →+ R} (cts : ContinuousOnFG Λ ℓ)
-    (lin : ∀ (z : Z2 p) a, ℓ (algebraMap _ Λ (toW ((z : PadicAlgCl p) : ℂ_[p])) • a) = j z * ℓ a) {C : Submodule Λ A} (fg : C.FG) :
-    IsVec τ S M C j J σ (muTest τ J σ la ℓ) := isVec_muTest X ty cls cts cond lin fg
-
 set_option maxHeartbeats 800000 in
 theorem exists_vecOp (int : ∀ x, ∃ z : Λ, τ.ψ x = algebraMap Λ A z) (L : At N (GL (Fin N) (𝒦 u)) {𝔰.X.pl u}) (hL : L.loc = GeneralLinearGroup.map (𝔰.X.π u))
     (M : ℕ) [NeZero M] : ∃ C₀ : Submodule Λ A, C₀.FG ∧ ∀ C ≥ C₀, C.FG → (∃ pr : A →+ C, ∀ a : C, pr a = a) → ∀ S₀ S, wild p K ⊆ S₀ → S₀ ⊆ S → τ.IsGlobal S →

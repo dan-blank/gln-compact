@@ -39,24 +39,6 @@ theorem Positive.isLaw (site : S.Site 𝔶 ψ) (h : S.Positive 𝔶 ψ γ) : S.I
   obtain ⟨_, _, _, h⟩ := h
   exact ContinuationLaws.isLaw site h
 
-theorem Positive.two (site : S.Site 𝔶 ψ) (h : S.Positive 𝔶 ψ γ) (bad : ¬ S.Good 𝔶) :
-    ∃ C C' : Matrix (Fin 2) (Fin 2) Λ, S.PositiveFor 𝔶 ψ C C' γ ∧ ∀ i j, C i j ∈ 𝔶 := by
-  obtain ⟨_, _, _, h⟩ := h
-  exact ContinuationLaws.two h bad
-
-theorem PositiveFor.span (site : S.Site 𝔶 ψ) {C C' : Matrix (Fin 2) (Fin 2) Λ}
-    (h : S.PositiveFor 𝔶 ψ C C' γ) (mem : ∀ i j, C i j ∈ 𝔶) :
-    ∃ b c : Fin 2 → D, C.map ψ *ᵥ b = 0 ∧ c ᵥ* (C + S.q • C').map ψ = 0 ∧
-      (∀ a, ∃ s ∉ 𝔶, ∃ P : Matrix (Fin 2) (Fin 2) Λ, ψ s * γ a = c ⬝ᵥ (P.map ψ *ᵥ b)) ∧
-      ∀ i j, ∃ s ∉ 𝔶, ∃ r : U →₀ Λ, ψ s * (b i * c j) = r.sum fun a x => ψ x * γ a := by
-  let := ψ.toAlgebra
-  have := site.isPrime
-  obtain ⟨b, c, hb, hc, hγ, hT⟩ := ContinuationLaws.exists_span site h mem
-  refine ⟨b, c, hb, hc, hγ, fun i j => ?_⟩
-  obtain ⟨s, hs, n, hn, e⟩ := hT i j
-  obtain ⟨r, rfl⟩ := ContinuationLaws.mem_span_iff.1 hn
-  exact ⟨s, hs, r, sub_eq_zero.1 (zero_dvd_iff.1 e)⟩
-
 theorem Iso.symm (h : S.Iso 𝔶 ψ x y) : S.Iso 𝔶 ψ y x := by
   intro k
   obtain ⟨c, c', hc, hc', h⟩ := h k

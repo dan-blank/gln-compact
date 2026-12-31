@@ -152,22 +152,4 @@ theorem critical_tw {Q : Type} [CommRing Q] [Algebra R Q] [IsFractionRing R Q] [
   · rwa [← Fin.last_add_one, Ne, add_left_inj, Fin.rev_eq_iff, Fin.rev_last]
   · rw [InRange, if_pos ⟨rfl, by omega⟩]; exact (neg · · 0)
 
-theorem critical {Q : Type} [CommRing Q] [Algebra R Q] [IsFractionRing R Q] [IsLocalRing Q] [IsArtinianRing Q] {m : ℕ}
-    (flat : ∀ a : Q, g (RankInduction₂.uT _ _ _).w ^ m • a = 0 ↔ ∃ b, a = g (RankInduction₂.uT _ _ _).w • b) {word val}
-    (on : (𝔱.fr _ S).CutsOutRankOneEigenmodule (𝔱.crit _ 0 S) ((algebraMap R Q).comp g) word val) (hθ : ∀ T, algebraMap R Q (θ T) = θ 1 • val T)
-    {𝔬 : MC.FieldChoices 𝔨 𝔱.𝔫} {𝔷} (kind : IsKind 𝔬 dual 𝔷) (sys : 𝔷.IsSys _ θ Θ) (hv : D.B.place v.emb ∈ D.V) (hs : 𝔨.s = inP v) :
-    ∃ (a : R) (ω : Rˣ) (φ : GL (Fin D.N) v.K → R), IsRegular a ∧ EF.Op.IsCont (maximalIdeal R) φ ∧
-      (∀ w, (Blk.recip w).val = p → g (RankInduction₂.uT _ _ _).w ∣ ω - ∏ i, chars (𝔱.fr _ S) g v dual i (Blk.weilToGalois w)) ∧
-      ∀ T ≥ 𝔷.X ⊔ S, ∀ (𝒯 : Torus v.K) π, 𝒯.IsGlobalTwistAt T π → ∀ x : BanachAlgebraPoint p R C, x.Fits g e →
-        ∃ f, 𝒯.Continues (𝔬.M v) 𝔨.s (bound D.h) φ ω (a • push _ π (Θ T)) x f ∧
-          (dual = inP v → ∀ i ≠ 0, ∀ χ, 𝒯.Collides 𝔨.s D.h (D.h i) (chars (𝔱.fr _ S) g v dual i) x χ → f χ = 0) ∧
-          ∀ (R' : Type) [CommRing R'] [IsCNL R'] [PComplete p R'] [Algebra (Z2 p) R'] (j : R →+* R') [IsLocalHom j],
-            (∀ z : Z2 p, j (algebraMap _ R z) = algebraMap _ R' z) → j (g (RankInduction₂.uT _ _ _).w) = 0 → ∀ (x' : BanachAlgebraPoint p R' C) (r : x.A →A[C] x'.A),
-            (∀ b, r (x.ι b) = x'.ι (MC.𝕆.map j b)) →
-            𝒯.Continues (𝔬.M v) 𝔨.s (bound D.h) (ref R' D.h) (ω.map j) (MC.measureRingMap j (a • push _ π (Θ T))) x' (r ∘ f) := open Find in by
-  obtain ⟨a, ω, φ, ra, ct, hω, k⟩ := critical_tw C deep 𝔱 cs hj rel flat on hθ kind sys hv hs
-  refine ⟨a, ω, φ, ra, ct, hω, fun T le 𝒯 π at_ x fit => (k T le 𝒯 π at_ x fit 1 isTw_one _ (exists_p v.K).choose_spec).imp fun f h => ?_⟩
-  simp only [MonoidHom.one_apply, one_pow, mul_one, tw_one, Units.val_one, one_mul] at h
-  exact ⟨h.1, fun d i n χ => h.2.1 d i n χ _ fun _ => rfl, h.2.2⟩
-
 end ArtinAllFields.EF.An

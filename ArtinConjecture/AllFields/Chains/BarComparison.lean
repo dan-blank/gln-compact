@@ -87,10 +87,6 @@ theorem toBar_of (s b) : toBar ρ Φ e fr n (Φ.of s (e b)) = barClassOfList ρ 
   · rw [h.eqv, h.inv, h.inv]
     by_cases l : s.length = n + 1 <;> simp [barClassOfList, l, h.fr_act, cls_mul]
 
-theorem toBar_eq_zero {m : ℤ} {x : Φ.Ch} (hx : x ∈ DifferentialGrading.X m) (ne : m ≠ n) : toBar ρ Φ e fr n x = 0 :=
-  mem_of_deg (toBar ρ Φ e fr n) (S := ⊥) (fun s => h.all.2 fun b l => by
-    rw [h.toBar_of, barClassOfList, dif_neg (by omega)]; rfl) hx
-
 theorem ext_deg {M : Type} [AddCommGroup M] [Module R M] (f g : Φ.Ch →ₗ[R] M)
     (k : ∀ (x : Fin (n + 1) → I) b, f (Φ.of (.ofFn x) (e b)) = g (Φ.of (.ofFn x) (e b))) {x} (hx : x ∈ DifferentialGrading.X (n : ℤ)) : f x = g x :=
   sub_eq_zero.1 <| mem_of_deg (f - g) (S := ⊥) (fun s => h.all.2 fun b l => by
@@ -143,11 +139,6 @@ theorem exists_htpy (i : I) : ∃ H : Module.End R Φ.Ch, Deg 1 H ∧
 
 end IsConst
 
-omit [Group Γ] in
-theorem desc_congr {M : Type} [AddCommGroup M] [Module R M] {η θ : List I → A → M} (h : ∀ s, ∀ a ∈ Φ.sub s, η s a = θ s a) :
-    Φ.desc η = Φ.desc θ := by
-  simp +contextual only [desc, h]
-
 namespace IsConst
 variable {P : Rep.{0} R Γ} {e : P.V →ₗ[R] A} (h : IsConst Φ P.ρ e fr)
 include h
@@ -173,41 +164,5 @@ def act : End P →ₐ[R] Module.End R Φ.Ch :=
     (hom_ext fun s _ => h.all.2 fun b => h.map_of _ s b)
     fun φ ψ => hom_ext fun s _ => h.all.2 fun b =>
       (h.map_of _ s b).trans ((congrArg _ (h.map_of ψ s b)).trans (h.map_of φ s _)).symm
-
-theorem act_of (φ : End P) (s b) : h.act φ (Φ.of s (e b)) = Φ.of s (e (φ.hom b)) := h.map_of φ s b
-
-theorem act_eq {φ : End P} {f : A → A} (k : ∀ b, e (φ.hom b) = f (e b)) : h.act φ = Φ.map Φ id f :=
-  desc_congr fun _ => h.all.2 fun b => by simp only [h.inv, k]
-
-theorem exists_null (i : I) {φ : End P} {k : ℕ} (hφ : Top.Null φ k) :
-    ∃ H : Module.End R Φ.Ch, Deg 1 H ∧ ∀ x ∈ DifferentialGrading.X (k : ℤ), h.act φ x = d (H x) + H (d x) := by
-  have hom : IsHom 0 (h.act φ) := (h.isMap φ).isHom h.valid h.valid
-  have nat (c) : h.act φ (h.ofBar i k c) = h.ofBar i k (cm φ k c) := by
-    induction c using Finsupp.induction_linear with
-    | zero => simp
-    | add a b x y => simp only [map_add, x, y]
-    | single g b => simp [-List.ofFn_succ, cm, ofBar_single, act_of]
-  have dg (n) (f : ((Fin n → Γ) →₀ P.V) →ₗ[R] (Fin (n + 1) → Γ) →₀ P.V) : Deg 1 (h.ofBar i (n + 1) ∘ₗ f ∘ₗ toBar P.ρ Φ e fr n) := by
-    intro m x hx
-    by_cases c : m = n
-    · exact c ▸ h.ofBar_mem i _
-    · simp [h.toBar_eq_zero hx c]
-  obtain ⟨G, dG, eG⟩ : ∃ G : Module.End R Φ.Ch, Deg 1 G ∧
-      ∀ x ∈ DifferentialGrading.X (k : ℤ), h.ofBar i k (cm φ k (toBar P.ρ Φ e fr k x)) = d (G x) + G (d x) := by
-    obtain ⟨f, g, eq⟩ := null_iff.1 hφ
-    have z {x : Φ.Ch} (hx : x ∈ DifferentialGrading.X (k : ℤ)) := h.toBar_eq_zero (n := k) (h.valid.isDifferentialGraded₂.d_mem hx) (by omega)
-    cases k with
-    | zero => exact ⟨_, dg 0 g, fun x hx => by simp [eq, z hx, h.d_ofBar, dd_eq_zero_of_ne P.ρ (i := 0) (j := 0 - 1) (by omega)]⟩
-    | succ k =>
-      refine ⟨h.ofBar i _ ∘ₗ f ∘ₗ toBar P.ρ Φ e fr k + h.ofBar i _ ∘ₗ g ∘ₗ toBar P.ρ Φ e fr (k + 1),
-        fun m x hx => add_mem (dg k f hx) (dg _ g hx), fun x hx => ?_⟩
-      simp only [LinearMap.add_apply, LinearMap.comp_apply, eq, z hx, h.toBar_eq_zero (n := k) hx (by omega), map_zero, zero_add, add_zero,
-        h.d_ofBar, h.toBar_d hx, map_add]
-      exact add_comm _ _
-  obtain ⟨H, dH, eH⟩ := h.exists_htpy i
-  refine ⟨G + h.act φ * H, fun m x hx => add_mem (dG hx) (by simpa using hom.deg (dH hx)), fun x hx => ?_⟩
-  conv_lhs => rw [eH k x hx]
-  simp only [map_add, nat, eG x hx, LinearMap.add_apply, Module.End.mul_apply, hom.comm]
-  abel
 
 end ArtinAllFields.Ch.Bar.IsConst

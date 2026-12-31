@@ -24,10 +24,6 @@ theorem trivialInfinitePart_mul {N : ℕ} {x y : RamanujanSelberg.G k N} (hx : P
 theorem cst_cst {a b : RamanujanSelberg.Pl k} (h : a = b) (h' : b = a) (q : b.adicCompletion k) : cst h (cst h' q) = q := by
   subst h; rfl
 
-theorem single_cast {a b : RamanujanSelberg.Pl k} (h : a = b) (q : a.adicCompletion k) :
-    (RestrictedProduct.single (fun w : RamanujanSelberg.Pl k => w.adicCompletionIntegers k) a q) b = cst h q := by
-  subst h; exact RestrictedProduct.single_eq_same _ _ _
-
 theorem finiteAdele_apply_eq_cast {a b : RamanujanSelberg.Pl k} (h : a = b) (x : FiniteAdeleRing (𝓞 k) k) : x b = cst h (x a) := by
   subst h; rfl
 

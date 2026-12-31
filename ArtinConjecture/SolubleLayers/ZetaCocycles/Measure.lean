@@ -25,8 +25,6 @@ variable (ψ : FiniteOrderCharacter p G) (x : A →+* Ultra ℂ_[p])
 
 def u : G →* (Ultra ℂ_[p])ˣ := (Units.map (algebraMap ℂ_[p] (Ultra ℂ_[p])).toMonoidHom).comp ψ.hom
 
-theorem coe_u (g : G) : (ψ.u g : Ultra ℂ_[p]) = algebraMap ℂ_[p] _ (ψ.hom g) := rfl
-
 theorem adicCont : AdicCont ⊥ ψ.u := adicCont_bot.2 <| ψ.ker.imp fun U h g hg => by simp [u, h g hg]
 
 def ev : Iwasawa A G →+* Ultra ℂ_[p] := eval x ⊥ ψ.u ψ.adicCont

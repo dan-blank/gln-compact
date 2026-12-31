@@ -35,9 +35,6 @@ end places
 section lifts
 variable {p : ℕ} [Fact p.Prime] (S : NewtonLiftingData p) (𝔟 : Ideal S.B.R)
 
-theorem quotient_factor_comp_mk {I K : Ideal S.B.R} (h : I ≤ K) :
-    (Ideal.Quotient.factor h).comp (Ideal.Quotient.mk I) = Ideal.Quotient.mk K := by ext; simp
-
 def LL {k l : ℕ} (hkl : k ≤ l) (H : Subgroup G) (σ : Rep p (S.B.R ⧸ FiltrationIdeal₂ S 𝔟 l))
     (ρ : Rep p (S.B.R ⧸ FiltrationIdeal₂ S 𝔟 k)) : Prop :=
   LocHom S.δ H σ ∧ ∀ g ∈ H, push (Ideal.Quotient.factor (filtrationIdeal_antitone S 𝔟 hkl)) σ g = ρ g

@@ -55,11 +55,6 @@ theorem val_adjugate_le_one (M : Matrix n n K) (hM : ∀ a b, v (M a b) ≤ 1) (
 theorem val_smul_entry (r : K) (M : Matrix n n K) (a b : n) : v ((r • M) a b) = v r * v (M a b) := by
   rw [Matrix.smul_apply, smul_eq_mul, map_mul]
 
-theorem val_matrix_mul_le (A B : Matrix n n K) {x y : Γ} (hA : ∀ a b, v (A a b) ≤ x) (hB : ∀ a b, v (B a b) ≤ y) (a b : n) :
-    v ((A * B) a b) ≤ x * y := by
-  rw [Matrix.mul_apply]
-  exact v.map_sum_le fun k _ => by rw [map_mul]; exact mul_le_mul' (hA _ _) (hB _ _)
-
 theorem local_bounds (c : K) (hc0 : c ≠ 0) (hc1 : v c < 1) (ξ : Matrix n n K) (hdet : ξ.det ≠ 0) (e₀ E : ℕ)
     (hX : ∀ a b, v (ξ⁻¹ a b) * v c ^ e₀ ≤ 1) (hD : v c ^ E ≤ v ξ⁻¹.det) :
     (∀ a b, v (ξ a b) * v c ^ (e₀ * Fintype.card n + E) ≤ 1) ∧

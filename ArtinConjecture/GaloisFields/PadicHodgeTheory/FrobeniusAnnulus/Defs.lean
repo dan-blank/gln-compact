@@ -115,17 +115,8 @@ def annulusActionPolynomial (g : Γ p) : Q p →ₐ[Polynomial ℤ_[p]] Q p :=
       change annulusActionPadicInt p g (Polynomial.aeval (X p) r) = Polynomial.aeval (X p) r
       rw [← Polynomial.aeval_algHom_apply, show annulusActionPadicInt p g (X p) = X p from annulusGaloisAction_X p g] }
 
-def annulusCokernelAction (g : Γ p) : N p →ₗ[Polynomial ℤ_[p]] N p :=
-  Submodule.mapQ _ _ (annulusActionPolynomial p g).toLinearMap (by
-    rintro _ ⟨r, rfl⟩
-    exact ⟨r, by simp⟩)
-
 def thetaTr {S : Type} [CommRing S] (x : S) (g : Γ p) (c : ℕ) : S := (1 + x) ^ (ArtinGalois.CyclotomicKernelCohomology.logCyclotomicInt₂ g).appr c
 
-def theta {S : Type} [CommRing S] (x : S) (g : Γ p) : AdicCompletion (Ideal.span {x}) S :=
-  open Classical in
-  if h : AdicCompletion.IsAdicCauchy (Ideal.span {x}) S (thetaTr p x g) then
-    AdicCompletion.mk _ S ⟨thetaTr p x g, h⟩ else 1
 end Action
 
 

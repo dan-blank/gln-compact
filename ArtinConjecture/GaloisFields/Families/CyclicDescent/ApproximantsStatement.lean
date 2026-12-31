@@ -37,5 +37,4 @@ def FixedComponentDescentBaseChange [CanP] : Prop := ForallCyclicExtensionSettin
             (∀ᶠ n in NatHyperfilter₂, EulTw B w (Fs n) η.1 (P n)) ∧ PolynomialTendsto P ((H η).map x)) ∧
           ∀ P, EulTw B w φ η.1 P → (H η).natDegree = P.natDegree)
 def FixedComponentBaseChangeOfParts : Prop := FixedComponentDescentParts.AnchorFixedByGenerator → FixedComponentDescentParts.DescentBaseChangeMap → FixedComponentDescentParts.DescentParameterTotallyRamified → FixedComponentDescentParts.PProd → ∀ [CanP], FixedComponentDescentParts.Hyp → FixedComponentDescentBaseChange
-def DescentBaseChangeOfParts : Prop := ∀ [CanP], Up → AutomorphicInputs → TwistedEulerPolynomialRational → ComponentAnchorEtale → CyclicGeneratorAction → InvariantCyclicDescent → FixedComponentDescentParts.Hyp → FixedComponentDescentBaseChange
 end ArtinGalois.Fam

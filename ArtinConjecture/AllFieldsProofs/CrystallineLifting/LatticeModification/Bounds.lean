@@ -14,9 +14,6 @@ variable {p : ℕ} [Fact p.Prime] {K : ArtinSoluble.L.PField p} {s₁ : Γ p}
 
 theorem ai_mem (r : Ainf p) : ai r ∈ Fil p 0 := (Ld_zero_ai_theta r).mem
 
-theorem p_mem : (p : BdR p) ∈ Fil p 0 := by
-  simpa using algebraic_mem_fil_zero ((p : Qp p))
-
 theorem p_pow_mem (γ : ℕ) : (p : BdR p) ^ γ ∈ Fil p 0 := by
   simpa using algebraic_mem_fil_zero ((p : Qp p) ^ γ)
 

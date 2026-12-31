@@ -26,15 +26,6 @@ theorem scalar_mem_maximalCompact {v : RamanujanSelberg.Pl F} (u : (v.adicComple
   rw [ArtinGaloisProofs.F8B_cen.val_scalarGL, ArtinGaloisProofs.F8B_cen.val_scalarGL, RingHom.mapMatrix_apply, Matrix.diagonal_map (map_zero _)]
   rfl
 
-theorem centralCharacter_unit_eq_one_of_unramified {φ : RamanujanSelberg.G F n → ℂ} (h : RamanujanSelberg.IsCuspForm φ) {v : RamanujanSelberg.Pl F} {a : Multiset ℂ} (hs : RamanujanSelberg.Sat v φ a)
-    (u : (v.adicCompletion F)ˣ) (hu : Valued.v (u : v.adicCompletion F) = 1) :
-    ccU h (ArtinGaloisProofs.F8B_cen.loc v u) = 1 := by
-  have h1 := hs.2.1 _ (scalar_mem_maximalCompact u hu) (pt h)
-  rw [ArtinGaloisProofs.F8B_cen.localEmbedding_scalarGL, ArtinGaloisProofs.F8B_cen.mul_scalarMatrix_comm, cuspForm_scalar_mul_eq_centralCharacter_mul h (ArtinGaloisProofs.F8B_cen.loc v u) (pt h)] at h1
-  apply Units.ext
-  rw [Units.val_one]
-  exact mul_right_cancel₀ (pt_ne h) (h1.trans (one_mul _).symm)
-
 theorem span_cc {φ φ' : RamanujanSelberg.G F n → ℂ} (h : RamanujanSelberg.IsCuspForm φ) (s : Finset (RamanujanSelberg.G F n)) (c : RamanujanSelberg.G F n → ℂ)
     (hφ' : φ' = fun g => ∑ x ∈ s, c x * φ (g * x)) (Z : (RamanujanSelberg.Ad F)ˣ) (g : RamanujanSelberg.G F n) :
     φ' (RamanujanSelberg.blockScalarDiagonal n Z * g) = (ccU h Z : ℂ) * φ' g := by

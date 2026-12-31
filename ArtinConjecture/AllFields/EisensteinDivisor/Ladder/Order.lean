@@ -10,9 +10,6 @@ namespace ArtinAllFields.EisensteinLadder
 open Gal IsLocalRing Polynomial
 variable {n : ℕ} {R Ω D Γ : Type} [CommRing R] [Field Ω] [Group D] [Group Γ] {up : Bool}
 
-theorem hasFlag_of_tri {D : Type} (t : Fin n → R) (y : D → Mat n R) (h : ∀ g, y g ∈ tri n R up) :
-    HasFlag (fun g => Ot.of t (y g)) fun i g => y g (side up i) (side up i) := ArtinAllFieldsProofs.MatrixOrderBasic.hasFlag_tri t up y h
-
 theorem exists_hasFlag [CharZero Ω] (ρ : D →* Mat n Ω) (δ : Fin (n + 1) → D →* Ω) (h : ∀ g, (ρ g).trace = ∑ i, δ i g)
     (h0 : ∃ g, Function.Injective fun i => δ i g) : ∃ π : Equiv.Perm (Fin (n + 1)), HasFlag ρ fun i => δ (π i) := ArtinAllFieldsProofs.MatrixOrderBasic.exists_hasFlag' ρ δ h h0
 

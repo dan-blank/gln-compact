@@ -47,11 +47,6 @@ theorem small_map (c : ℕ) : ∃ c' e : ℕ, ∀ j (x : E.𝔸 Λ), Bdry.Over c
     Bdry.Over c' 0 (Bdry.inv _ _ ^ j * map h f x) :=
   (extends_map f h).small (Ideal.le_radical (by simpa [T] using E'.of_sub_one_mem_sup Λ' (h.mem _ E.γ_mem))) c
 
-theorem tends_map {c : ℕ} {l : Filter α} {y : α → E.𝔸 Λ} (k : Bdry.Tends c y l x) :
-    ∃ c', Bdry.Tends c' (fun i => map h f (y i)) l (map h f x) := by
-  obtain ⟨c', e, H⟩ := small_map f h c
-  exact ⟨c', fun j => (k (e * j)).mono fun i hi => by simpa only [map_sub] using H j _ hi⟩
-
 theorem null_map {c : ℕ} {y : α → E.𝔸 Λ} (k : Bdry.Null c y) : ∃ c', Bdry.Null c' fun i => map h f (y i) := by
   obtain ⟨c', e, H⟩ := small_map f h c
   obtain ⟨n, hn⟩ := over_map f h

@@ -217,37 +217,5 @@ theorem seq_flat (hB : (maximalIdeal A).map (algebraMap A B) ≤ Ideal.jacobson 
   have := key i hi.le
   exact (step hB (h i hi)).1
 
-theorem eq_zero_of_colon (hB : (maximalIdeal A).map (algebraMap A B) ≤ Ideal.jacobson ⊥) {b : B}
-    (h : ∀ z, (∀ s, s * b = 0 → s * z ∈ (maximalIdeal A).map (algebraMap A B)) →
-      z ∈ (maximalIdeal A).map (algebraMap A B)) : b = 0 := by
-  have key : ∀ (J : Ideal A) (k : ℕ), maximalIdeal A ^ k ≤ J → b ∈ J.map (algebraMap A B) := by
-    intro J
-    induction J using IsNoetherian.induction with | hgt J ih
-    intro k hk
-    by_cases top : J = ⊤
-    · simp [top, Ideal.map_top]
-    obtain ⟨a, ha, hm⟩ : ∃ a ∉ J, ∀ r ∈ maximalIdeal A, a * r ∈ J := by
-      clear ih
-      induction k with
-      | zero => exact (top (by simpa using hk)).elim
-      | succ k ihk =>
-        by_cases h' : maximalIdeal A ^ k ≤ J
-        · exact ihk h'
-        obtain ⟨a, ha, h'⟩ := SetLike.not_le_iff_exists.1 h'
-        exact ⟨a, h', fun r hr => hk (pow_succ (maximalIdeal A) k ▸ Ideal.mul_mem_mul ha hr)⟩
-    have := ih (Ideal.span {a} ⊔ J) (right_lt_sup.2 (by rwa [Ideal.span_singleton_le_iff_mem])) k (hk.trans le_sup_right)
-    rw [Ideal.map_sup, Ideal.map_span, Set.image_singleton, Ideal.mem_span_singleton_sup] at this
-    obtain ⟨z, j, hj, rfl⟩ := this
-    have hz := h z fun s hs => ArtinSoluble.FlatRegular.mem_map_of_mul_mem (I := maximalIdeal A) (J := J) (a := a)
-      (fun r => ⟨fun h u => ha ((Ideal.mul_unit_mem_iff_mem J u).1 h), hm r⟩)
-      (by rw [show algebraMap A B a * (s * z) = -(s * j) by linear_combination hs]
-          exact neg_mem (Ideal.mul_mem_left _ s hj))
-    refine add_mem (Ideal.map_mono (Ideal.span_singleton_mul_le_iff.2 hm) ?_) hj
-    rw [Ideal.map_mul]
-    exact Ideal.mul_mem_mul_rev (Ideal.mem_map_of_mem _ (Ideal.mem_span_singleton_self a)) hz
-  refine (Ideal.iInf_pow_smul_eq_bot_of_le_jacobson (M := B) _ hB).le ((Submodule.mem_iInf _).2 fun k => ?_)
-  rw [smul_eq_mul, Ideal.mul_top, ← Ideal.map_pow]
-  exact key _ k le_rfl
-
 end flat
 end ArtinAllFieldsProofs.RCm3

@@ -70,55 +70,7 @@ theorem exists_isFunctions : ∃ E : ModuleCat.{0} (Iwasawa W Γ), IsFunctions �
       rw [hg, mul_comm]; exact g.2 x
   · exact (congrArg f.1 (by rw [map_mul]; exact mul_assoc ..)).trans (f.2.1 w (of W (γ * x)))
 
-theorem exists_embedding (h : IsFunctions φ L E) (h' : IsFunctions φ L' E') (le : augIdeal W L ≤ augIdeal W L') :
-    ∃ u : E' ⟶ E, Function.Injective u ∧ ∀ v, augIdeal W L' ≤ Ideal.torsionOf _ E v ↔ ∃ w, u w = v := by
-  obtain ⟨e, m⟩ := IwasawaLayers.exists_model h
-  obtain ⟨e', m'⟩ := IwasawaLayers.exists_model h'
-  have k {L s : Set Γ} {E : ModuleCat.{0} (Iwasawa W Γ)} {e : E →+ _} (m : IwasawaLayers.Model φ L e) {v} :
-      augIdeal W s ≤ Ideal.torsionOf _ _ v ↔ ∀ g ∈ s, ∀ x, e v (g * x) = e v x := by
-    simp only [aug_kills, sub_smul, one_smul, sub_eq_zero]; simp only [← m.inj.eq_iff, funext_iff, m.of]
-  have mv {L L' : Set Γ} {E E' : ModuleCat.{0} (Iwasawa W Γ)} {e : E →+ _} {e' : E' →+ _} (m : IwasawaLayers.Model φ L e) (m' : IwasawaLayers.Model φ L' e') (v) :
-      augIdeal W L' ≤ Ideal.torsionOf _ _ v ↔ ∃ w, e' w = e v := by
-    obtain ⟨U, -, hU⟩ := (m.range _).1 ⟨v, rfl⟩
-    rw [k m, ← Set.mem_range, m'.range]
-    exact ⟨fun h => ⟨⟨IwasawaLayers.periods (e v), Subgroup.isOpen_mono (H₁ := U.1) hU U.isOpen⟩, h, fun _ => id⟩, fun ⟨V, l, h⟩ g hg => h g (l hg)⟩
-  choose u hu using fun v => (mv m' m v).1 (le.trans ((mv m' m' v).2 ⟨v, rfl⟩))
-  refine ⟨ModuleCat.ofHom ⟨⟨u, fun _ _ => m.inj (by simp [hu])⟩, fun a v => m.inj (funext fun x => ?_)⟩,
-    fun a b h => m'.inj ((hu a).symm.trans ((congrArg e h).trans (hu b))), fun v => (mv m m' v).trans (exists_congr fun w => by rw [← hu]; exact m.inj.eq_iff)⟩
-  obtain ⟨U, -, hU⟩ := (m'.range _).1 ⟨v, rfl⟩
-  refine (congrFun (hu _) x).trans (semi_ext (φ := φ) (f := .mk' (fun a => e' (a • v) x) (by simp [add_smul])) (g := .mk' (fun a => e (a • u v) x) (by simp [add_smul]))
-    (U := U) (V := U) (fun w a => ?_) (fun w a => ?_) (fun a h => ?_) (fun a h => ?_) (fun g => ?_) a) <;> simp only [AddMonoidHom.mk'_apply]
-  · rw [smul_assoc, m'.alg]
-  · rw [smul_assoc, m.alg]
-  · rw [show a • v = 0 from (k m').2 hU h, map_zero]; rfl
-  · rw [show a • u v = 0 from (k m).2 (hu v ▸ hU) h, map_zero]; rfl
-  · rw [m.of, m'.of, hu]
-
 variable [IsDomain W] [IsDiscreteValuationRing W] (hφ : IsTrunc φ p j)
 include hφ
-
-theorem range_of_injective (h : IsFunctions φ L E) (h' : IsFunctions φ L' E') (le : augIdeal W L ≤ augIdeal W L') (f : E' ⟶ E) (hf : Function.Injective f) (v) :
-    augIdeal W L' ≤ Ideal.torsionOf _ E v ↔ ∃ w, f w = v := by
-  obtain ⟨u, inj, ran⟩ := exists_embedding h h' le
-  have := (IwasawaLayers.exists_model h').choose_spec.artinian hφ hφ.irreducible.maximalIdeal_eq
-  choose r hr using fun w => (ran (f w)).1 fun a ha => by
-    have : a • w = 0 := inj (by rw [map_smul, map_zero]; exact (ran _).2 ⟨w, rfl⟩ ha)
-    rw [Ideal.mem_torsionOf_iff, ← map_smul, this, map_zero]
-  have su : Function.Surjective r := IsArtinian.surjective_of_injective_endomorphism (R := Iwasawa W Γ) ⟨⟨r, fun _ _ => inj (by simp [hr])⟩, fun _ _ => inj (by simp [hr])⟩
-    fun a b h => hf ((hr a).symm.trans ((congrArg u h).trans (hr b)))
-  rw [ran, su.exists]; simp only [hr]
-
-theorem exists_cocone (h : IsFunctions φ L E) (F : ℕ ⥤ ModuleCat.{0} (Iwasawa W Γ)) {Λ : ℕ → Set Γ} (hF : ∀ c, IsFunctions φ (Λ c) (F.obj c))
-    (inj : ∀ {c c'} (f : c ⟶ c'), Function.Injective (F.map f)) (M : ℕ) (le : augIdeal W L ≤ augIdeal W (Λ M)) (const : ∀ c ≥ M, augIdeal W (Λ c) = augIdeal W (Λ M)) :
-    ∃ u : ∀ c, F.obj c ⟶ E, (∀ c, Function.Injective (u c)) ∧ ∀ c c' (f : c ⟶ c'), F.map f ≫ u c' = u c := by
-  obtain ⟨u, hu, -⟩ := exists_embedding h (hF M) le
-  have (c) (f : M ⟶ c) : IsIso (F.map f) := (ConcreteCategory.isIso_iff_bijective _).2 ⟨inj f, fun v =>
-    (range_of_injective hφ (hF c) (hF M) (const c f.le).le _ (inj f) v).1
-      (const c f.le ▸ (range_of_injective hφ (hF c) (hF c) le_rfl (𝟙 _) (fun _ _ => id) v).2 ⟨v, rfl⟩)⟩
-  refine ⟨fun c => F.map (homOfLE (le_max_left c M)) ≫ inv (F.map (homOfLE (le_max_right c M))) ≫ u,
-    fun c => hu.comp ((ConcreteCategory.bijective_of_isIso (inv (F.map (homOfLE (le_max_right c M))))).1.comp (inj _)), fun c c' f => ?_⟩
-  have e : inv (F.map (homOfLE (le_max_right c M))) = F.map (homOfLE (max_le_max_right M f.le)) ≫ inv (F.map (homOfLE (le_max_right c' M))) := by
-    rw [IsIso.eq_comp_inv, IsIso.inv_comp_eq, ← F.map_comp]; rfl
-  simp only [e, Category.assoc, ← F.map_comp_assoc]; rfl
 
 end ArtinAllFields.GammaSpaceModel.Lim

@@ -1,4 +1,5 @@
-import ArtinConjecture.SolubleLayers.SelmerGroups.PoitouTate.GreenbergWiles.Restatements
+import ArtinConjecture.SolubleLayers.ClassicalTheorems.BrauerClassFieldTheory
+import ArtinConjecture.SolubleLayers.ClassicalTheorems.PoitouTate
 namespace ArtinSoluble.PoitouTate₃.GreenbergWiles₃
 variable {p : ℕ} [hp : Fact p.Prime] {M M' A ι : Type} [AddCommGroup M] [AddCommGroup M'] [AddCommGroup A] {U : Subgroup GQ}
   {ρ : GQ → M →+ M} {ρ' : GQ → M' →+ M'} {B : M →+ M' →+ A}

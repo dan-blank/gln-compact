@@ -24,21 +24,6 @@ theorem exact_of_closed (hV : ClosedIn V Z) (v : 𝒞.Vanishes (Z \ V) k) (h : �
   obtain ⟨b, c, z, e⟩ := exists_open h𝒞 hZ hV h e
   simpa using e.add (h𝒞.exact_extend (open_diff hV) (v b c) fun x m => z x (by grind))
 
-theorem exact_diff (hV : ClosedIn V Z) (v : 𝒞.Vanishes V (k - 1)) (h : 𝒞.Exact Z k a) (z : 𝒞.NullOn V a) : 𝒞.Exact (Z \ V) k a := by
-  obtain ⟨d, b, c, e⟩ := h
-  obtain ⟨f, hf, z⟩ := exists_prim h𝒞 hZ (subset_of hV) (v b ⟨chain_res c hV, fun x m => meq (sub_mem (z x m) (e x (subset_of hV m)))⟩)
-  exact ⟨d, _, h𝒞.chain_open (open_diff hV) (chain_sub c (closed_d h𝒞 hf).1) fun x m => z x (by grind), fun x m => by simpa [h𝒞.d_d] using e x m.1⟩
-
-theorem exists_closed (hV : ClosedIn V Z) (v : 𝒞.Vanishes (Z \ V) (k + 1)) (h : 𝒞.Closed V k a) : ∃ b, 𝒞.Closed Z k b ∧ 𝒞.NullOn V (a - b) := by
-  obtain ⟨b, c, e⟩ := h𝒞.exists_lift hZ hV h.1
-  have z : 𝒞.NullOn V (𝒞.d b) := fun x m => meq (sub_mem (h.2 x m) (h𝒞.d_null _ _ (e x m)))
-  obtain ⟨-, f, hf, e1⟩ := v _ (closed_diff h𝒞 hV (closed_d h𝒞 (by simpa)) z)
-  obtain ⟨g, hg, e2, e3⟩ := h𝒞.exists_extend (open_diff hV) hf
-  have e4 : 𝒞.NullOn V g := fun x m => e3 x ⟨subset_of hV m, (·.2 m)⟩
-  refine ⟨b - g, ⟨chain_sub c (chain_extend h𝒞 sdiff_le (by simpa using hg) e3), fun x m => ?_⟩, fun x m => meq (add_mem (e x m) (e4 x m))⟩
-  by_cases n : x ∈ V
-  exacts [meq (sub_mem (z x n) (h𝒞.d_null _ _ (e4 x n))), meq (add_mem (e1 x ⟨m, n⟩) (h𝒞.d_null _ _ (e2 x ⟨m, n⟩)))]
-
 theorem closed_of_iInter {ι : Type} [Nonempty ι] {V : ι → Set X} (hV : ∀ i, ClosedIn (V i) Z) (hd : Directed (· ⊇ ·) V)
     (h : 𝒞.Closed (⋂ i, V i) k a) : ∃ i b, 𝒞.Closed (V i) k b ∧ 𝒞.NullOn (⋂ i, V i) (a - b) := by
   obtain ⟨b, c, e⟩ := lift h𝒞 hZ (iInter_subset_of_subset (Classical.arbitrary ι) (subset_of (hV _))) h.1

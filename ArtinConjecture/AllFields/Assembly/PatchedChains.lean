@@ -4,9 +4,15 @@ import ArtinConjecture.AllFields.SphereSpectrum.PatchedLimit.Main
 import ArtinConjecture.AllFields.SphereSpectrum.Towers
 import ArtinConjecture.AllFields.GammaSpaces.Equivariant.Trace
 import ArtinConjecture.AllFields.BaseChange.LefschetzCongruence.Lefschetz.Main
-import ArtinConjecture.AllFields.Assembly.OrdinarySupport
-import ArtinConjecture.AllFields.Assembly.Support.Main
-import ArtinConjecture.AllFields.Assembly.OrdinaryHomologyPatched
+import ArtinConjecture.AllFields.Assembly.OrdinaryHomologyTameLevel
+import ArtinConjecture.AllFields.Assembly.Generic
+import ArtinConjecture.AllFields.GaloisPoints.FramedLifting.Main
+import ArtinConjecture.AllFields.GaloisPoints.FlagPaths.PointLift
+import ArtinConjecture.AllFields.Assembly.UnitRank
+import ArtinConjecture.AllFields.Assembly.Support.CohenMacaulayPoint
+import ArtinConjecture.AllFieldsProofs.Statements.SatoTate.Lemmas
+import ArtinConjecture.AllFieldsProofs.Statements.MainTheorem.Defs
+import ArtinConjecture.AllFields.Assembly.ConstantLimitField
 namespace ArtinAllFields.Top
 open ArtinSoluble
 section
@@ -21,8 +27,4 @@ theorem isReal (s : κ.Std) : CyclicPatchedModules.IsReal (Pat.real κ) (Pat.rea
 theorem partIII (s : κ.Std) : (Pat.real κ).toEnds.theory.EisensteinDivisorTheorem := Theory.partIII (isReal s).partI (isReal s).partII (isReal s).moves
 end
 
-theorem supported : Supported := supported_of fun p _ E odd => by
-  obtain ⟨W, _, _, _, κ, ⟨s⟩⟩ := Pat.exists_std (E := E) odd
-  have R := isReal s
-  exact ⟨Pat.OO W, inferInstance, inferInstance, Pat.real κ, _, R.partI, partIII s, sees R.imports R.partI R.gives, enters κ⟩
 end ArtinAllFields.Top

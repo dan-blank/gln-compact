@@ -9,15 +9,6 @@ open G.Can (BundledLayer Case Ker)
 variable {p : ℕ} [Fact p.Prime] {D : Setting p} {X : R.Slice D.toR} {O O' ι κ σ : Type} [CommRing O] [CommRing O']
   [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] [Fintype σ] [DecidableEq σ] {M : Meas X} {Q : Finset D.Probe}
 
-theorem exists_full (T : SliceModulus D) (Q : Finset D.Probe) : ∃ (G : Type) (_ : CommGroup G) (_ : TopologicalSpace G) (_ : IsFiniteZpModule p G)
-    (_ : IsMulTorsionFree G) (E : Edge p G) (γ : _) (h : (Fam.edge D.B D.K T.S).IsHom E γ), Surjective γ ∧
-    (∀ g, E.ℓ (γ g) = (Fam.edge D.B D.K T.S).ℓ g) ∧ E.D = (Fam.edge D.B D.K T.S).D.map γ.toMonoidHom ∧
-    (∀ q ∈ Q, γ (cl D.K T.S q.φ) = 1) ∧ Pt.IsFull (X := X) ⟨T, Edge.map h (.id X.Λ)⟩ Q := by
-  obtain ⟨Z⟩ := Diag.nonempty_tor Q T.lv
-  refine ⟨Z.G, _, _, Z.fin, Z.free, Z.E, Z.γ, Z.hom, Z.surj, Z.ell, Z.units, Z.kills, fun _ => Z.thru, fun G _ _ _ _ E γ h k a z => ?_⟩
-  obtain ⟨j, -, e⟩ := Z.factor (X := X) h k
-  exact (e a).symm.trans ((congrArg j z).trans j.map_zero)
-
 theorem Diag.finish (hM : M.Laws) (s : (⊤ : D.Layer).Splits Q) {Ω : Type} [Field Ω] (V : Val p Ω) {x : Pt X V.O} (n : x.Near) (r : M.Reg x) (thru : x.Thru Q)
     {y : KuriharaNumbers.BoundaryTwist D.B D.K X.Λ O} (good : Good M Q y) (l : y.T ≤ x.T.lv) (u : ∀ a, IsUnit ((y.raise l).f a) ↔ IsUnit (x.f a)) (q) :
     letI d t := V.red (∑ b, M.BaseFieldPolynomials b x Q t {q}); d true ≠ 0 ∧ d true ≠ d false := by

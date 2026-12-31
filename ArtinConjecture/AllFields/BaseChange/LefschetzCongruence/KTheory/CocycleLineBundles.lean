@@ -54,20 +54,4 @@ theorem line_mul' (χ ψ : Γ →* ℂ) : c.line (χ * ψ) = c.line χ * c.line 
     simp only [ContinuousMap.coe_mk, hw _ _ hi h1, hw _ _ hi h2, hw _ _ h1 hi, hw _ _ h2 hi, map_mul, MonoidHom.mul_apply]
     constructor <;> ring
 
-theorem pull_line' {f : C(Y, X)} {c' : Cocycle Γ Y} (h : c'.IsPull f c) (χ : Γ →* ℂ) : pull f (c.line χ) = c'.line χ := by
-  obtain ⟨b, hb⟩ := h
-  refine (map_toK _ (IdempotentMatrix.mk _ (c.matrix_idem χ)).v).trans ?_
-  rw [map_v, toK_v]
-  refine cls_eq_of_rankOne (fun i k => ⟨fun y => c.φ i (f y) * c'.φ k y * χ (b k i)⁻¹, by fun_prop⟩)
-    (fun i k => ⟨fun y => c.φ i (f y) * c'.φ k y * χ (b k i), by fun_prop⟩) fun y => ?_
-  obtain ⟨o, ho⟩ := exists_index c (f y)
-  refine ⟨_, _, _, _, sum_frame c χ (c.z · o) (f y), sum_frame c' χ (b · o) y, matrix_frame c χ (z_frame c ho),
-    matrix_frame c' χ fun k l hk hl => eq_mul_inv_of_mul_eq ?_, fun i k => ?_⟩
-  · rw [hb y k l o o hk hl ho ho]; simpa using c.mul _ o o o ho ho ho
-  · by_cases hi : c.φ i (f y) = 0; · simp [hi]
-    by_cases hk : c'.φ k y = 0; · simp [hk]
-    have : b k i = b k o * (c.z i o)⁻¹ := eq_mul_inv_of_mul_eq (by rw [← hb y k k i o hk hk hi ho]; simpa using c'.mul _ k k k hk hk hk)
-    simp only [ContinuousMap.coe_mk, this, mul_inv_rev, inv_inv, map_mul]
-    constructor <;> ring
-
 end ArtinAllFields.ComplexKTheory.KTheoryExactness

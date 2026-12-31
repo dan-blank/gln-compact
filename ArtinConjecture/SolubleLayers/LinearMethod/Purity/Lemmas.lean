@@ -13,7 +13,6 @@ theorem IsChar.map_inv (h : IsChar L χ) (m : l ∈ L) : χ l⁻¹ = (χ l)⁻¹
 theorem IsChar.conj (h : IsChar L χ) (a : g ∈ L) (b : l ∈ L) : χ (g * l * g⁻¹) = χ l := by simp [h _ (mul_mem a b) _ (inv_mem a), h g a l b, h.map_inv a]
 theorem CharOf.one : CharOf N L (1 : Γ → kˣ) := ⟨.one, fun _ _ => rfl⟩
 theorem CharOf.mul (h : CharOf N L χ) (h' : CharOf N L χ') : CharOf N L (χ * χ') := ⟨h.1.mul h'.1, fun g m => by simp [h.2 g m, h'.2 g m]⟩
-theorem CharOf.inv (h : CharOf N L χ) : CharOf N L χ⁻¹ := ⟨h.1.inv, fun g m => by simp [h.2 g m]⟩
 theorem Reach.le (h : Reach L N) : N ≤ L := by
   induction h with | refl => rfl | tail _ a b => exact a.1.trans b
 

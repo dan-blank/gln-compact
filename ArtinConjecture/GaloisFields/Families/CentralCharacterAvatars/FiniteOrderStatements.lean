@@ -17,8 +17,6 @@ def ChebotarevFiniteOrderChar : Prop := ∀ (B : Base) (D : Datum B) (ρ : Rep B
   (∃ m : ℕ, 0 < m ∧ ∀ g ∈ Gal D.K, ρ g ^ m = 1) → ∀ Z : Set (RamanujanSelberg.Pl D.F), Z.Finite → ∀ g ∈ N,
   ∃ (w : RamanujanSelberg.Pl D.K) (P : Ideal Zb) (f : AbsGaloisRat), ¬ D.LiesAbovePlaceSet₂ Z w ∧ Lies P w ∧ IsFrob D.K P f ∧ f ∈ N ∧ ρ f = ρ g
 
-def AnchorIsClassicalPoint : Prop := ArtinGalois.Fam.TwistedEulerPolynomials₂.AnchorIsClassical
-
 def N_fin : Prop := PAv → ArtinGalois.Fam.F8c_lim.AvatarsBoundedOrder
 def N_cong : Prop := PAv → ArtinGalois.Fam.F8c_lim.AvatarsCongruentOne
 end ArtinGalois.Fam.AvatarFiniteOrderLimit

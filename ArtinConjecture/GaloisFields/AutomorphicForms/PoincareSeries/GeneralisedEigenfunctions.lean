@@ -72,19 +72,6 @@ def Key : Prop := ForallCMFieldData fun k _ _ _ r Z => ∀ (Sg : Finset (Ramanuj
     (∑ j, star (m j x) • Z.R (fun g => star (β j g⁻¹)) (∑ i, m i x • Z.R (β i) f)) = τ • f → τ = 0) →
   ∀ (w w' : RamanujanSelberg.G k r → ℂ) (ν : Fin n → Measure (Dat k)) (d : Fin n → Dat k → ℂ), Z.L2 Sg w → Z.L2 Sg w' →
     (∀ i, Z.IsMixedSpectralMeasure Sg (Z.R (β i) w) w' (ν i) (d i)) → ∑ i, ∫ x, F x * m i x * d i x ∂ν i = 0
-def EigenfunctionCuspidalSupport₂ : Prop := ForallCMFieldData fun k _ _ _ r Z => ∀ (Sg : Finset (RamanujanSelberg.Pl k)) x (f : RamanujanSelberg.G k r → ℂ), IsSmoothAutomorphicModerateGrowth f → IsHeckeEigenfunctionAt Sg x f → f ≠ 0 →
-  ∃ S : RamanujanSelberg.RealIsobaricSum k, (∀ i, Sph (S.f i).φ) ∧ S.rank = r ∧ ∀ v ∉ Sg, ∃ a, IsobaricHasSatakeParameter S v a ∧ ∀ m, x v m = ps a m
-def EigenfunctionFinitePlace : Prop := AllL fun _ _ rec => ForallCMFieldData fun k _ _ _ r Z => ∀ (Sg : Finset (RamanujanSelberg.Pl k)) x S (f β : RamanujanSelberg.G k r → ℂ) (v : RamanujanSelberg.Pl k)
-  (U : Subgroup ((lf v).G r)) (σ σ' : LocalCorrespondence.Irr (lf v) r) (s : Finset ((lf v).G r)) (c : (lf v).G r → ℂ) (τ : ℂ),
-  IsSmoothAutomorphicModerateGrowth f → IsHeckeEigenfunctionAt Sg x f → f ≠ 0 → IsDatumOfIsobaricSum Sg r S x → v ∈ Sg → IsobaricHasFiniteParameter rec v S (rec _ r σ) → σ.IsDual σ' → IsAdelicTestFunction₂ Sg β →
-  IsOpen (U : Set ((lf v).G r)) → IsCompact (U : Set ((lf v).G r)) → (∀ y : σ'.V, (∀ u ∈ U, σ'.π u y = y) → ∑ g ∈ s, c g • σ'.π g y = 0) →
-  ∀ β' : RamanujanSelberg.G k r → ℂ, IsAdelicTestFunction₂ Sg β' → (∀ u ∈ U, ∀ g, β' (RamanujanSelberg.finitePlaceEmbedding v u * g) = β' g) →
-  Z.R β (fun g => ∑ y ∈ s, c y * Z.R β' f (g * RamanujanSelberg.finitePlaceEmbedding v y)) = τ • f → τ = 0
-def EigenfunctionInfiniteCenter : Prop := ForallCMFieldData fun k _ _ _ r Z => ∀ (Sg : Finset (RamanujanSelberg.Pl k)) x S (f β : RamanujanSelberg.G k r → ℂ) (p : InfinitePlace k) (cj : Bool) (u τ : ℂ),
-  IsSmoothAutomorphicModerateGrowth f → IsHeckeEigenfunctionAt Sg x f → f ≠ 0 → IsDatumOfIsobaricSum Sg r S x → IsAdelicTestFunction₂ Sg β →
-  let J : GL (Fin r) ℂ →* RamanujanSelberg.G k r := if cj then (complexPlaceInclusion₂ p).comp (GeneralLinearGroup.map (starRingEnd ℂ)) else complexPlaceInclusion₂ p
-  let e := ∏ i, ((formInfinitesimalCharacter (S.f i) (if cj then ComplexEmbedding.conjugate p.embedding else p.embedding)).map (u - ·)).prod
-  Z.R β (RamanujanSelberg.capelli J u f - e • f) = τ • f → τ = 0
 def ModOf : Prop := ForallCMFieldData fun k _ _ _ r Z => ∀ (Sg : Finset (RamanujanSelberg.Pl k)) x (f : RamanujanSelberg.G k r → ℂ) (e : RamanujanSelberg.G k r ≃ₜ* UnitaryConverseTheorem.GLAdeles k r),
   RamanujanSelberg.IsAdelicModelComparison e → IsSmoothAutomorphicModerateGrowth f → IsHeckeEigenfunctionAt Sg x f → f ≠ 0 → ∃ (t : RamanujanSelberg.Pl k → Fin r → ℂ) (V : Submodule ℂ (RamanujanSelberg.G k r → ℂ)),
     (∀ v i, t v i ≠ 0) ∧ (∀ v ∉ Sg, ∀ m, x v m = ∑ i, (t v i)⁻¹ ^ m) ∧ f ∈ V ∧
@@ -108,7 +95,4 @@ def Ker : Prop := ForallCMFieldData fun k _ _ _ r Z => ∀ (Sg : Finset (Ramanuj
     ∀ Ω : Set (RamanujanSelberg.G k r), IsCompact Ω → ∃ A C : ℝ, ∀ a ∈ Ω, ∀ b ∈ Ω, ∀ g, IsArchimedeanElement g → ‖κ (a * g * b)‖ ≤ C * htI g ^ A
 def SpaceStableUnderDerivatives : Prop := ForallCMFieldData fun k _ _ _ r Z => ∀ (Sg : Finset (RamanujanSelberg.Pl k)) (w : RamanujanSelberg.G k r → ℂ) (l : List (LieAlgebraBasisIndex k r)) (B : ℝ),
   Z.InPoincareClosure Sg w → Z.Sob l.length B w → Z.InPoincareClosure Sg (der l w)
-def Step3P : Prop := ForallCMFieldData fun k _ _ _ r Z => ∀ (Sg : Finset (RamanujanSelberg.Pl k)) (h : RamanujanSelberg.G k r → ℂ) ν, Z.Unr Sg → Continuous h →
-  HasCompactSupport h → (∀ v ∉ Sg, (∀ x ∈ RamanujanSelberg.KO v r, ∀ g, h (g * RamanujanSelberg.finitePlaceEmbedding v x) = h g ∧ h (RamanujanSelberg.finitePlaceEmbedding v x * g) = h g) ∧
-    ∀ g, h g ≠ 0 → cpt v g ∈ RamanujanSelberg.KO v r) → Z.L2 Sg (Z.P h) ∧ (Z.IsSphericalSpectralMeasure Sg (Z.P h) ν → ∀ᵐ x ∂ν, ∃ S, IsDatumOfIsobaricSum Sg r S x)
 end ArtinGalois.AdelicMeasuresSpectralDensities

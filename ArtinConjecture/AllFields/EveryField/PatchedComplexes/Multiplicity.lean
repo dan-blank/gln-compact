@@ -7,11 +7,6 @@ variable {p N M : ℕ} [Fact p.Prime] {E : ArtinSoluble.ImagQuad p} {F : Fld E} 
   {R : ℕ → Type} [∀ j, CommRing (R j)] [∀ j, Algebra ℤ_[p] (R j)]
   {Λ L : Type} [CommRing Λ] [ArtinSoluble.CA.IsCNL Λ] [Algebra ℤ_[p] Λ] [Field L]
 
-theorem finrank_genEig_le [IsNoetherianRing A] {ι L' : Type} [Field L'] {Y : ArtinAllFields.OperatorCalculus.Cx A} {u r} (h : Betti u Y r) (bd : ∃ b, ∀ i > b, Subsingleton (Y.X i))
-    {T : ι → (Y ⟶ Y)} (c : ∀ a b, ArtinAllFields.OperatorCalculus.Htpy (T a ≫ T b) (T b ≫ T a)) (t : ι → A) {f : A →+* L} {g : A →+* L'} (hu : g u ≠ 0) (le : RingHom.ker f ≤ RingHom.ker g) (k) :
-    Module.finrank L (genEig _ ((ArtinAllFields.OperatorCalculus.tens f).cx.map ∘ T) (f ∘ t) k) ≤ Module.finrank L' (genEig _ ((ArtinAllFields.OperatorCalculus.tens g).cx.map ∘ T) (g ∘ t) k) :=
-  HomotopyMultiplicities.muAt_le (T := T) h bd (fun a b => HomotopyCategory.eq_of_homotopy _ _ (c a b).some) t hu le k
-
 theorem HomotopyMultiplicities.exists_field (𝔭 : Ideal A) [𝔭.IsPrime] : ∃ (L : Type) (_ : Field L) (f : A →+* L), RingHom.ker f = 𝔭 :=
   ⟨𝔭.ResidueField, inferInstance, _, 𝔭.ker_algebraMap_residueField⟩
 

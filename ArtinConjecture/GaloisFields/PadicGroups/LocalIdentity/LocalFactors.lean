@@ -19,7 +19,5 @@ def FacSt : Prop := ∀ (a : LocalCorrespondence.ArtinMapFamily) (εf : LocalCor
   ∀ (x : LocalCorrespondence.LF) (D : LocalCorrespondence.Ms x) (n m : ℕ) (σ : LocalCorrespondence.Irr x n) (τ : LocalCorrespondence.Irr x m), 0 < m → m < n → σ.Generic → τ.Generic →
     ∃ P Pd ε : ℂ → ℂ, LocalCorrespondence.HasLocalLAndEpsilonFactors D σ τ P Pd ε ∧ IsNormalizedLocalFactors x P Pd ε
 def Fac : Prop := FacSt
-def FormalDegreeOfLocalFactors : Prop := OnlyCenterCompactIntertwines → EllipticLevelIsSupercuspidal → WhittakerFunctionalUnique → SupercuspidalWhittakerMirabolicSupport → GelfandKazhdanSupercuspidalGeneric → KirillovContainsFiniteDoubleCosetSupport → DeepFormalDegreeBound
-def EpsilonConductorOfKirillov : Prop := RankinSelbergFunctionalEquationOddRank → WhittakerOrbitalStep → WhittakerFunctionalUnique → EllipticLevelIsSupercuspidal → LocalCorrespondence.LocalDataNonempty → EllipticIsCompactInduction → MackeyDiagonalEigenvector → GelfandKazhdanSupercuspidalGeneric → FacSt → KirillovContainsFiniteDoubleCosetSupport → OnlyCenterCompactIntertwines → EllipticEpsilonConductor
 def Kir : Prop := KirillovContainsFiniteDoubleCosetSupport
 end ArtinGalois.EllipticWhittakerLocal

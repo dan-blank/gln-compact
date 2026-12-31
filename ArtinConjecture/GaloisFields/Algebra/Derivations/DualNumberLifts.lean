@@ -51,9 +51,6 @@ def derOf {K : Type} [CommRing K] (L : K →+* DualNumber K) (hL : ∀ x, (L x).
     show (L (a * b)).snd = a • (L b).snd + b • (L a).snd
     rw [L.map_mul, DualNumber.snd_mul, hL, hL, smul_eq_mul, smul_eq_mul]; ring
 
-theorem derOf_apply {K : Type} [CommRing K] (L : K →+* DualNumber K) (hL : ∀ x, (L x).fst = x) (x : K) :
-    derOf L hL x = (L x).snd := rfl
-
 theorem ext_deriv {A K : Type} [CommRing A] [IsDomain A] [Field K] [CharZero K] (φ : A →+* K)
     (hφ : Function.Injective φ) (halg : ∀ x : K, IsAlgebraic φ.range x) (ψ : A →+* DualNumber K)
     (hψ : ∀ a, (ψ a).fst = φ a) : ∃ D : Derivation ℤ K K, ∀ a, D (φ a) = (ψ a).snd := by

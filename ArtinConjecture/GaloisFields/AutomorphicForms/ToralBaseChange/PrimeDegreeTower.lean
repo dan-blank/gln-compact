@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Families.TowerBaseChange.Statement
+import ArtinConjecture.GaloisFields.Families.TowerBaseChange.Defs
 set_option autoImplicit false
 open NumberField IntermediateField
 noncomputable section

@@ -78,8 +78,6 @@ def matrixOfUncurried (l : Fin b × Fin a → K) : Matrix (Fin b) (Fin a) K := M
 def uncurryMatrix (y : Matrix (Fin b) (Fin a) K) : Fin b × Fin a → K := fun i => y i.1 i.2
 variable [Fact p.Prime] {k : Type} [Field k] [NumberField k] [Algebra k K] {X : CMTypeData k p} {n : Type} [Fintype n] [DecidableEq n]
   {W : ArtinGalois.T.Herm n X} (V : Sp W B.X (Fin b × Fin a))
-def IsHomR (A : Matrix (Fin a) (Fin a) K) (A' : Matrix (Fin b) (Fin b) K) : Prop :=
-  ∀ x y, hG B.X V.G x y = (matrixOfUncurried x * ((A.map B.X.c)⁻¹ * ((matrixOfUncurried y).map B.X.c)ᵀ * A'.map B.X.c)).trace
 def homFromOrthogonalQuotient (A : Matrix (Fin a) (Fin a) K) (X₀ : Submodule K (Fin a → K)) : Submodule k (n → k) :=
   Submodule.span k (V.e '' {l | ∀ y, (∀ x ∈ X₀, h B.X A y x = 0) → matrixOfUncurried l *ᵥ y = 0})
 end Rect
@@ -94,11 +92,6 @@ def bd (y : Z.Ct) : Z.Ct →₀ ℤ := ∑ τ ∈ (Xc.fin_faces (Z.proj y)).toFi
 def sd : ℕ → Z.Ct → VertexList Z.Ct →₀ ℤ
   | 0, y => Finsupp.single [y] 1
   | e + 1, y => (-1 : ℤ) ^ (e + 1) • (Z.bd y).sum fun x c => c • (sd e x).mapDomain (· ++ [y])
-structure IsSysOf {R M : Type} [CommRing R] [AddCommGroup M] [Module R M] (F : Sys Xc R M) (ρ : EqualDetSubgroup 𝒰 Cg kk → M →ₗ[R] M) :
-    Prop where
-  top : ∀ σ, F.stalk σ = ⊤
-  res : ∀ τ σ (g : EqualDetSubgroup 𝒰 Cg kk), Z.π g = 1 → Z.face (g • Z.rep τ) (Z.rep σ) → F.res σ τ = ρ g
-  tr : ∀ σ (g : EqualDetSubgroup 𝒰 Cg kk), g • Z.rep σ = Z.rep (Z.π g • σ) → F.tr (Z.π g) σ = ρ g
 def S (A : Matrix (Fin N) (Fin N) K) : Type := VertexList (SubdivisionVertex B N A) × VertexList C × VertexList Z.Ct
 abbrev G (_Z : Cov C Xc ofC 𝒰 Cg kk Q₀ good₂) (A : Matrix (Fin N) (Fin N) K) : Type := (U B.X A × 𝒰) × EqualDetSubgroup 𝒰 Cg kk
 instance (A : Matrix (Fin N) (Fin N) K) : MulAction (Z.G A) (Z.S A) where
@@ -188,12 +181,6 @@ abbrev Big : Type := ((R ⊗[O X₁] D.B₁) ⊗[R] (R ⊗[O X₂] D.B₂)) ⊗[
 def Inv : Submodule R (D.Big M) := ⨅ u : 𝒰 × 𝒰, LinearMap.eqLocus (TensorProduct.map
   (TensorProduct.map ((D.r₁ (u.1, 1)).baseChange R) ((D.r₂ (u.2, 1)).baseChange R))
   (LinearMap.mulLeft R (ρ u.2) ∘ₗ LinearMap.mulRight R (ρ u.1⁻¹))) LinearMap.id
-def actBig (g : EqualDetSubgroup 𝒰 Cg kk) : D.Big M →ₗ[R] D.Big M :=
-  (TensorProduct.map ((D.r₁ (1, g)).baseChange R) ((D.r₂ (1, g)).baseChange R)).rTensor _
-def actInv (g : EqualDetSubgroup 𝒰 Cg kk) : D.Inv ρ →ₗ[R] D.Inv ρ :=
-  if hg : ∀ x ∈ D.Inv ρ, D.actBig g x ∈ D.Inv ρ then (D.actBig g).restrict hg else 0
-def actDual (g : EqualDetSubgroup 𝒰 Cg kk) : Module.Dual R (D.Inv ρ) →ₗ[R] Module.Dual R (D.Inv ρ) := (D.actInv ρ g⁻¹).dualMap
-
 variable {ρ} (ch : Chain B N) (t : Test A' ρ) (β₁ : Z.S 1 → D.B₁ →ₗ[O X₁] R) (β₂ : Z.S A' → D.B₂ →ₗ[O X₂] R)
 def slant₁ (c : VertexList C × VertexList Z.Ct) : R ⊗[O X₁] D.B₁ →ₗ[R] M :=
   ch.sum fun σ e => e • (straightSimplexSubdivision 1 σ.1 fun j : Fin (dimY B N - t.i + 1) =>
@@ -215,17 +202,6 @@ def ker (F₂ : Sys Xc R (Module.Dual R (D.Inv ρ))) : EquivariantCochain F₂ :
 
 def IsTheta : Prop := (setup₁ Z V₁ R l).LTheta D.R₁ 0 D.sec₁ β₁ ∧ (setup₂ Z V₂ A' R l).LTheta D.R₂ 0 D.sec₂ β₂
 
-def RealKer (F₂ : Sys Xc R (Module.Dual R (D.Inv ρ))) {T : Type} (test : T → Test A' ρ) (Ker : T → EquivariantCochain F₂) : Prop :=
-  Z.IsSysOf F₂ (D.actDual ρ) ∧ ∃ β₁ β₂, D.IsTheta β₁ β₂ ∧ ∀ τ, Ker τ = D.ker ch (test τ) β₁ β₂ F₂
 end KerData
-
-structure KernelStandingHypotheses : Prop where
-  odd : p ≠ 2
-  level : IsLevel B N 𝒰
-  pos : Positive B.X (1 : Matrix (Fin N) (Fin N) K)
-  pos' : Positive B.X A'
-  hom₁ : IsHomR V₁ 1 1
-  hom₂ : IsHomR V₂ 1 A'
-  prime : ¬ p ∣ l
 
 end ArtinGalois.KernelFactor

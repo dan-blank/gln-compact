@@ -143,60 +143,6 @@ theorem tanDim_comp {f : A →+* B} (h : PEtale p f) (x : B →+* K) (p0 : (p : 
   refine (LinearEquiv.finrank_eq (LinearEquiv.ofBijective e ((Function.bijective_iff_existsUnique _).2 fun D => ?_))).symm
   exact (existsUnique_congr fun _ => Derivation.ext_iff).2 (h.derivation D)
 
-theorem tanDim_le_comp [FFinite p A] (f : A →+* B) (x : B →+* K) (p0 : (p : K) = 0)
-    (gen : ∀ b : B, ∃ a c : A, IsUnit (f c) ∧ b * f c = f a) : tanDim x ≤ tanDim (x.comp f) := by
-  let _ := f.toAlgebra
-  let _ := x.toAlgebra
-  let _ := (x.comp f).toAlgebra
-  have : IsScalarTower A B K := .of_algebraMap_eq' rfl
-  have := finite_derivation p A K p0
-  let e : Derivation ℤ B K →ₗ[K] Derivation ℤ A K :=
-    { toFun := fun D => D.compAlgebraMap A, map_add' := fun _ _ => rfl, map_smul' := fun _ _ => rfl }
-  refine LinearMap.finrank_le_finrank_of_injective (f := e) ((injective_iff_map_eq_zero e).2 fun D h => Derivation.ext fun b => ?_)
-  obtain ⟨a, c, u, e'⟩ := gen b
-  have z (r : A) : D (f r) = 0 := DFunLike.congr_fun h r
-  have := z a
-  rw [← e', D.leibniz, z, smul_zero, zero_add] at this
-  exact u.smul_eq_zero.1 this
-
-theorem primeClosureDim_le [FFinite p A] {P : Ideal A} [P.IsPrime] (hp : (p : A) ∈ P) {x : A →+* K} (h : P ≤ RingHom.ker x) :
-    primeClosureDim P ≤ tanDim x := by
-  let y := algebraMap A P.ResidueField
-  have ky : RingHom.ker y = P := P.ker_algebraMap_residueField
-  have p0 : (p : P.ResidueField) = 0 := (map_natCast y p).symm.trans (ky.ge hp)
-  refine le_trans ?_ (tanDim_mono (p := p) (x := y) p0 (ky.le.trans h))
-  refine tanDim_le_comp (p := p) y (RingHom.id _) p0 fun q => ?_
-  obtain ⟨a, b, hb, e'⟩ := IsFractionRing.div_surjective (A := A ⧸ P) q
-  obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective a
-  obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective b
-  have nz : y b ≠ 0 := fun z => nonZeroDivisors.ne_zero hb (Ideal.Quotient.eq_zero_iff_mem.2 (ky.le z))
-  exact ⟨a, b, nz.isUnit, by rw [← e']; exact div_mul_cancel₀ _ nz⟩
-
-omit [Fact p.Prime] in
-theorem tanDim_eq_zero (x : B →+* K) (p0 : (p : K) = 0) (h : ∀ q : B, ∃ r, r ^ p = q) : tanDim x = 0 := by
-  let _ := x.toAlgebra
-  have : Subsingleton (Derivation ℤ B K) := subsingleton_of_forall_eq 0 fun D => Derivation.ext fun q => by
-    obtain ⟨r, rfl⟩ := h q
-    simp [Derivation.leibniz_pow, p0]
-  exact Module.finrank_zero_of_subsingleton
-
-theorem primeClosureDim_maximalIdeal [IsLocalRing A] [PerfectField (ResidueField A)] (hp : (p : A) ∈ maximalIdeal A) :
-    primeClosureDim (maximalIdeal A) = 0 := by
-  let y := algebraMap A (maximalIdeal A).ResidueField
-  have ky : RingHom.ker y = maximalIdeal A := Ideal.ker_algebraMap_residueField _
-  refine tanDim_eq_zero _ ((map_natCast y p).symm.trans (ky.ge hp)) fun q => ?_
-  obtain ⟨a, rfl⟩ := (maximalIdeal A).bijective_algebraMap_quotient_residueField.surjective q
-  obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective a
-  have : CharP (ResidueField A) p :=
-    (CharP.charP_iff_prime_eq_zero Fact.out).2 ((map_natCast (residue A) p).symm.trans (residue_eq_zero_iff _ |>.2 hp))
-  obtain ⟨b, hb⟩ := surjective_frobenius (ResidueField A) p (residue A a)
-  obtain ⟨b, rfl⟩ := residue_surjective b
-  refine ⟨y b, sub_eq_zero.1 ?_⟩
-  change y b ^ p - y a = 0
-  rw [← map_pow, ← map_sub]
-  refine RingHom.mem_ker.1 (ky.ge ((residue_eq_zero_iff _).1 ?_))
-  simpa [frobenius_def, sub_eq_zero] using hb
-
 theorem tanDim_local {R k : Type} [CommRing R] [Field k] [IsLocalRing R] [IsNoetherianRing R] [FFinite p R] (p0 : (p : R) = 0)
     (r : R →+* k) (su : Function.Surjective r) : tanDim r = tanDim (RingHom.id k) + (maximalIdeal R).spanFinrank := by
   let _ := r.toAlgebra
@@ -345,22 +291,5 @@ theorem regular_iff_height [IsNoetherianRing A] (P : Ideal A) [P.IsPrime] :
   · exact (WithBot.coe_eq_coe.1 (h.spanFinrank_maximalIdeal.trans d)).le
   · rw [d]
     exact WithBot.coe_le_coe.2 h
-
-theorem exists_kernel [IsNoetherianRing A] (P : Ideal A) [P.IsPrime] :
-    ∃ h ∉ P, (∀ q : Ideal A, q.IsPrime → q ≤ P → RingHom.ker (algebraMap A (Localization.AtPrime P)) ≤ q) ∧
-      ∀ q : Ideal A, q.IsPrime → h ∉ q → RingHom.ker (algebraMap A (Localization.AtPrime P)) ≤ q := by
-  classical
-  obtain ⟨s, hs⟩ := IsNoetherian.noetherian (RingHom.ker (algebraMap A (Localization.AtPrime P)))
-  have ann {a : A} (ha : a ∈ RingHom.ker (algebraMap A (Localization.AtPrime P))) : ∃ c ∉ P, c * a = 0 := by
-    obtain ⟨⟨c, hc⟩, e⟩ := (IsLocalization.map_eq_zero_iff P.primeCompl _ _).1 ha
-    exact ⟨c, hc, e⟩
-  choose c cP hc using fun a : s => ann (hs.le (Submodule.subset_span a.2))
-  refine ⟨∏ a, c a, fun m => ?_, fun q hq le a ha => ?_, fun q hq hn => hs.ge.trans (Submodule.span_le.2 fun a ha => ?_)⟩
-  · obtain ⟨a, -, ha⟩ := (Ideal.IsPrime.prod_mem_iff).1 m
-    exact cP a ha
-  · obtain ⟨u, uP, e⟩ := ann ha
-    exact (hq.mem_or_mem (e ▸ q.zero_mem : u * a ∈ q)).resolve_left fun m => uP (le m)
-  · exact (hq.mem_or_mem ((hc ⟨a, ha⟩).symm ▸ q.zero_mem : c ⟨a, ha⟩ * a ∈ q)).resolve_left fun m =>
-      hn (hq.prod_mem_iff.2 ⟨_, Finset.mem_univ _, m⟩)
 
 end ArtinAllFieldsProofs.RTangent2

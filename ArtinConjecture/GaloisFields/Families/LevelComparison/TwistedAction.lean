@@ -17,8 +17,6 @@ abbrev IsNebentypusTwistedAction (W0 : BasicWeightData D) (f : AbstractLevelHeck
 
 theorem pPart_mul (x y : FiniteAdelicGL₁₁ D) : pPart D (x * y) = pPart D x * pPart D y := funext fun _ => map_mul _ _ _
 
-theorem pPart_one : pPart D (1 : FiniteAdelicGL₁₁ D) = 1 := funext fun _ => map_one _
-
 theorem pPart_inv (x : FiniteAdelicGL₁₁ D) : pPart D x⁻¹ = (pPart D x)⁻¹ := funext fun _ => map_inv _ _
 
 theorem pPart_diagonalEmbedding (γ : GL (Fin D.N) D.K) : pPart D (iK D γ) = diagonalPadicEmbedding D γ :=

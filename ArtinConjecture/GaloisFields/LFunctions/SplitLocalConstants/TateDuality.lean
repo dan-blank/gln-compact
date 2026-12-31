@@ -30,9 +30,6 @@ theorem sdInv (ψ : AddChar x.K Circle) : WeilDeligneTheory.sd x ψ⁻¹ = WeilD
   unfold WeilDeligneTheory.sd
   rw [nPsiInv]
 
-theorem phiVal (χ : x.Kˣ →* ℂˣ) (a : x.Kˣ) : phi χ ((a⁻¹ * a : x.Kˣ) : x.K) = 1 := by
-  simp [phi_one]
-
 theorem gauss [dx.IsAddHaarMeasure] (g : GoodPsi x ψ) (hχ : Continuous χ) :
     tate x χ ψ dx * tate x χ⁻¹ ψ⁻¹ dx =
       (x.q : ℂ) ^ ((cond x χ : ℤ) + nPsi x ψ) * ((x.q : ℂ) ^ nPsi x ψ * ((dx.real x.O : ℝ) : ℂ) ^ 2) := by

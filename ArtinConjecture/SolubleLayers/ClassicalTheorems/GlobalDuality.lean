@@ -1,5 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.Selmer.TamePoitouTateDuality
-import ArtinConjecture.SolubleLayers.SelmerGroups.PoitouTate.GreenbergWiles.Restatements
+import ArtinConjecture.SolubleLayers.ClassicalTheorems.BrauerClassFieldTheory
+import ArtinConjecture.SolubleLayers.ClassicalTheorems.PoitouTate
 namespace ArtinSoluble.ClassicalResults
 open PoitouTate₃ GreenbergWiles₃
 

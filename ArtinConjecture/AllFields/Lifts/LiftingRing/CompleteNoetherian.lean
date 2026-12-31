@@ -11,9 +11,6 @@ variable {A' : Type} [CommRing A'] {P : GPt F n R}
 theorem nil_o (h : IsNilpotent (p : R)) : IsNilLift b S (b.frame.o n R) :=
   ⟨.of_isPt' (Univ.nil_o (S := wildLev F) h).1 (fun _ => .inl) S.isLevel.2 fun _ _ => rfl, h, by simp⟩
 
-theorem nil_map (h : IsNilLift b S P) (f : R →+* R') : IsNilLift b S (P.map f) :=
-  ⟨h.1.map' (.id _) le_rfl f (by simp), by simpa using h.2.map f, fun c => by simpa [map_o] using (h.3 c).map f⟩
-
 theorem pt_of_sep [Algebra A R] {ι : Type} {B : ι → Type} [∀ i, CommRing (B i)] {_ : ∀ i, Algebra A' (B i)} (f : ∀ i, R →+* B i)
     (s : ∀ x y, (∀ i, f i x = f i y) → x = y) (h : ∀ i, IsLift b S A' (P.map (f i)))
     (c : ∀ u : F.G → R, (∀ i, IsCont A' fun g => f i (u g)) → IsCont A u) : IsLift b S A P := by
@@ -234,54 +231,5 @@ theorem nil_of_loc [IsLocalRing R] (h : IsLocLift b S P) (f : R →+* R') {m : �
     cont_y := fun i k => C (h.cont_y i k), cont_e := fun j => C (h.cont_e j)
     nil_p := by simpa using N h.2
     nil := fun c => by simpa [map_o] using N (h.3 c) }
-
-theorem Good.dense (h : Good b S P) (B : Subring R) (hB : ∀ c, P.coord c ∈ B) (m : ℕ) (y : R) : ∃ z ∈ B, y - z ∈ oIdeal b.frame P ^ m := by
-  induction m generalizing y with
-  | zero => exact ⟨0, B.zero_mem, by simp⟩
-  | succ m ih =>
-    choose z hz H using ih
-    obtain ⟨a, ha⟩ := h.nat y
-    obtain ⟨r, c, u, e⟩ := Submodule.mem_span_set'.1 ha
-    refine ⟨a.1 + ∑ i, z (c i) * u i, add_mem (natCast_mem _ _) (sum_mem fun i _ => mul_mem (hz _) ?_), ?_⟩
-    · obtain ⟨_, rfl | ⟨c, rfl⟩⟩ := u i
-      exacts [natCast_mem _ _, sub_mem (hB c) (o_mem _ _)]
-    · simp only [← sub_sub, ← e, ← Finset.sum_sub_distrib, smul_eq_mul, ← sub_mul, pow_succ]
-      exact sum_mem fun i _ => Ideal.mul_mem_mul (H _) (Ideal.subset_span (u i).2)
-
-theorem exists_fg [Algebra A R] (h : IsLift b S A P) : ∃ N : Submodule A R, N.FG ∧ 1 ∈ N ∧ ∀ c, P.coord c ∈ N := by
-  have m (x : R) : ∀ᶠ s : Finset R in atTop, x ∈ Submodule.span A (s : Set R) := (ev_mem x).mono fun _ a => Submodule.subset_span a
-  have c {u : F.G → R} (c : IsCont A u) : ∀ᶠ s : Finset R in atTop, ∀ g, u g ∈ Submodule.span A (s : Set R) := by
-    obtain ⟨_, ⟨s, rfl⟩, a, -⟩ := c
-    exact (eventually_ge_atTop s).mono fun t l g => Submodule.span_mono (Finset.coe_subset.2 l) (a g)
-  obtain ⟨s, o, t, y, e, k, η⟩ := ((m 1).and <| (eventually_all.2 fun j => m (P.t j)).and <|
-    (eventually_all.2 fun i => eventually_all.2 fun k => c (h.cont_y i k)).and <| (eventually_all.2 fun j => c (h.cont_e j)).and <|
-    ((eventually_all_finset S.primes).2 fun v _ => eventually_all.2 fun i => eventually_all.2 fun k => m (P.k v i k)).and <|
-    (eventually_all_finset S.primes).2 fun v _ => eventually_all.2 fun i => m (P.η v i)).exists
-  exact ⟨_, ⟨s, rfl⟩, o, coord_mem h (Submodule.zero_mem _) o t y e k η⟩
-
-theorem exists_local [IsCNL A] [Algebra A R] [Nontrivial R] (h : IsLift b S A P) {N : Ideal R} (hN : N ≤ nilradical R) {u : Coord F n → A}
-    (e : ∀ c, P.coord c - algebraMap A R (u c) ∈ N) : ∃ (B : Type) (_ : CommRing B) (_ : IsCNL B) (i : A →+* B) (j : B →+* R) (Q : GPt F n B),
-      IsLocalHom i ∧ (∀ a, j (i a) = algebraMap A R a) ∧ IsLift b S B Q ∧ Q.map j = P := by
-  obtain ⟨M, fg, o, hM⟩ := exists_fg h
-  obtain ⟨s, hs, sp⟩ := (Submodule.fg_span_iff_fg_span_finset_subset (R := A) (Set.range fun c => P.coord c - algebraMap A R (u c))).1
-    (fg.of_le (Submodule.span_le.2 (Set.range_subset_iff.2 fun c => M.sub_mem (hM c) (Algebra.algebraMap_eq_smul_one (A := R) (u c) ▸ M.smul_mem _ o))))
-  have sN : (s : Set R) ⊆ N := hs.trans (Set.range_subset_iff.2 e)
-  let B := Algebra.adjoin A (s : Set R)
-  have fin : Module.Finite A B := Algebra.finite_adjoin_of_finite_of_isIntegral s.finite_toSet fun x m => integral_of_nil (hN (sN m))
-  have mem (c) : P.coord c ∈ B := by
-    simpa using B.add_mem (Algebra.span_le_adjoin A _ (sp.le (Submodule.subset_span ⟨c, rfl⟩))) (B.algebraMap_mem (u c))
-  have le : B ≤ (⊥ : Subalgebra A (R ⧸ N)).comap (Ideal.Quotient.mkₐ A N) := Algebra.adjoin_le fun x m => by
-    rw [SetLike.mem_coe, Subalgebra.mem_comap, Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq_zero_iff_mem.2 (sN m)]; exact zero_mem _
-  have : IsLocalRing B := .of_isUnit_or_isUnit_one_sub_self fun x => by
-    obtain ⟨a, e⟩ := Algebra.mem_bot.1 ((Subalgebra.mem_comap ..).1 (le x.2))
-    have nl : IsNilpotent (x - algebraMap A B a) := (IsNilpotent.map_iff (f := B.val) Subtype.val_injective).1 (hN (Ideal.Quotient.eq.1 e.symm))
-    refine (isUnit_or_isUnit_one_sub_self a).imp (fun u => ?_) fun u => ?_
-    · simpa using nl.isUnit_add_left_of_commute (u.map (algebraMap A B)) (.all _ _)
-    · simpa using nl.neg.isUnit_add_left_of_commute (u.map (algebraMap A B)) (.all _ _)
-  have fi := RingHom.finite_algebraMap.2 fin
-  have lo : IsLocalHom (algebraMap A B) := ((local_hom_TFAE _).out 1 3).2 (Ideal.le_radical.trans (radical_map_maximalIdeal fi.to_isIntegral).le)
-  have q : IsLift b S A (.ofCoord fun c => (⟨_, mem c⟩ : B)) := pt_of_sep (fun _ : Unit => B.val.toRingHom) (fun _ _ e => Subtype.ext (e ())) (fun _ => h)
-    fun _ c => .of_injective B.val.toLinearMap Subtype.val_injective (c ())
-  exact ⟨B, _, isCNL_of_finite_of_isLocalRing _ fi, _, B.val, _, lo, fun _ => rfl, q.map' (algebraMap A B) (IsCont.jacobson_le _) (.id _) fun _ => rfl, rfl⟩
 
 end ArtinAllFields.GaloisLifts.LiftingRing.Nil

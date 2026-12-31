@@ -48,8 +48,6 @@ theorem psi_mul (χ : (RamanujanSelberg.Ad K)ˣ →* Circle) {I J : Ideal (𝓞 
     psi χ (I * J) = psi χ I * psi χ J := by
   simp [psi, normalizedFactors_mul hI hJ]
 
-theorem psi_one (χ : (RamanujanSelberg.Ad K)ˣ →* Circle) : psi χ 1 = 1 := by rw [psi, normalizedFactors_one]; rfl
-
 theorem psi_pow (χ : (RamanujanSelberg.Ad K)ˣ →* Circle) (u : RamanujanSelberg.Pl K) (n : ℕ) : psi χ (u.asIdeal ^ n) = χ (uF u (unif u)) ^ n := by
   rw [psi, normalizedFactors_pow, normalizedFactors_irreducible u.irreducible, normalize_eq, Multiset.nsmul_singleton,
     Multiset.map_replicate, Multiset.prod_replicate, idealValue_asIdeal_eq_apply_uniformizer]

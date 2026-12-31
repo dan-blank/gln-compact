@@ -84,8 +84,6 @@ theorem relPhi_mu (g : A) (τ : B ⊗[A] Fr p A) :
   | tmul w m => obtain ⟨m, rfl⟩ := (toFr p).surjective m; simp [mul_left_comm]
   | add x y hx hy => simp [hx, hy, mul_add]
 
-theorem smul_toFr' (x : B) (m : Fr p B) : (toFr p).symm (x • m) = x ^ p * (toFr p).symm m := rfl
-
 end
 
 section

@@ -43,8 +43,6 @@ theorem toHat_sub (x y : Circ p) : toHat (x - y) = toHat x - toHat y := by
 theorem completedCong_toHat_iff {z : Fl p} {c : ℕ} {x y : Circ p} : CongrModVarpiPow z c (toHat x) (toHat y) ↔ Cong z c x y := by
   unfold CongrModVarpiPow Cong toHat; simp
 
-theorem completedCong_refl (z : Fl p) (c : ℕ) (f : ℤ → Fl p) : CongrModVarpiPow z c f f := fun n => by simp
-
 theorem completedCong_symm {z : Fl p} {c : ℕ} {f g : ℤ → Fl p} (h : CongrModVarpiPow z c f g) : CongrModVarpiPow z c g f := fun n => by
   have := (h n).neg_right; rwa [neg_sub] at this
 

@@ -21,11 +21,6 @@ theorem rank_one_semisimple (F : Fld) (ρ : Rep p 1) : RegularReciprocity.St.IsS
     · rw [Submodule.mem_bot] at hv ⊢; rw [hv]; simp
     · rw [h]; exact isCompl_top_bot
 
-def dt (ρ : Rep p 1) (g : AbsGaloisRat) : Ql p := (ρ g).val.det
-
-theorem det_eq_entry_rank_one (ρ : Rep p 1) (g : AbsGaloisRat) : dt ρ g = (ρ g).val 0 0 := by
-  simp [dt]
-
 def etaOf (ι : Ql p ≃+* ℂ) (K : Fld) (ρ : Rep p 1) (hρ : DworkFamily.St.IsRep K ρ) : Gal K →* ℂˣ where
   toFun g := Units.map ι.toRingHom.toMonoidHom (Matrix.GeneralLinearGroup.det (ρ g))
   map_one' := by

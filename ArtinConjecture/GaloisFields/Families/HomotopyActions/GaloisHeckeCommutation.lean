@@ -17,9 +17,6 @@ theorem mk_add {n : ℕ} (P Q : MvPolynomial (Gen D n) (LevelWeightDiamondAlgebr
 theorem mk_mul {n : ℕ} (P Q : MvPolynomial (Gen D n) (LevelWeightDiamondAlgebra D c n)) : AbstractLevelHeckeAlgebra.mk D c (P * Q) = AbstractLevelHeckeAlgebra.mk D c P * AbstractLevelHeckeAlgebra.mk D c Q :=
   map_mul (Ideal.Quotient.mk (heckeRelationIdeal D c n)) P Q
 
-theorem mk_one {n : ℕ} : AbstractLevelHeckeAlgebra.mk D c (1 : MvPolynomial (Gen D n) (LevelWeightDiamondAlgebra D c n)) = 1 :=
-  map_one (Ideal.Quotient.mk (heckeRelationIdeal D c n))
-
 theorem T_eq {n : ℕ} (w : PlaceOutsideLevel D n) (i : Fin D.N) :
     T D c n w (i.val + 1) = AbstractLevelHeckeAlgebra.mk D c (MvPolynomial.X (Sum.inl (w, i))) := by
   have := i.isLt
@@ -88,10 +85,6 @@ theorem galoisCommutesUpToHomotopy_of_homotopic (hI : LiftIn) (C : Cx D c (Ramif
     (mx_comp_eq_map_mul (opB C n 𝔞 (om D c W0 n g h)) ψ (C.opG n g) a' (mx_opB_eq_map_opM C n 𝔞 _) hψ))
 
 variable {C : Cx D c (RamifiedHeckeFunction D c W0)} {n : ℕ} {g : DworkFamily.St.AbsGaloisRat}
-
-theorem isCh_pointwise_mul {u v : GradedMatrixMaps (C.rk n) (C.rk n) (LevelWeightDiamondAlgebra D c n)} (hu : IsMatrixChainMap₂ (C.d n) (C.d n) u) (hv : IsMatrixChainMap₂ (C.d n) (C.d n) v) :
-    IsMatrixChainMap₂ (C.d n) (C.d n) (fun i => u i * v i) := fun i => by
-  rw [← Matrix.mul_assoc, hu, Matrix.mul_assoc, hv, ← Matrix.mul_assoc]
 
 def CmT (C : Cx D c (RamifiedHeckeFunction D c W0)) (n : ℕ) (g : DworkFamily.St.AbsGaloisRat) (s s' : AbstractLevelHeckeAlgebra D c n) : Prop := GaloisCommutesUpToHomotopy C n g (C.opT n s) (C.opT n s')
 

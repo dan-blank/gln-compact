@@ -127,16 +127,6 @@ theorem laurent_eval_cpow_neg_sub (p : Polynomial ℂ) (a : ℂ) : IsLaurentPoly
   rw [pow_zero, mul_one, Polynomial.eval_comp, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_X, this,
     Complex.cpow_add _ _ (q_ne x)]
 
-theorem laurent_eval_cpow_neg_add (p : Polynomial ℂ) (a : ℂ) : IsLaurentPolynomialInCpow x (fun s => p.eval ((x.q : ℂ) ^ (-(a + s)))) := by
-  have h := IsLaurentPolynomialInCpow.isLaurentPolynomialInCpow_mul_polynomial (x := x) (IsLaurentPolynomialInCpow.const (x := x) 1)
-    ⟨p.comp (Polynomial.C ((x.q : ℂ) ^ (-a)) * Polynomial.X), fun s => rfl⟩
-  obtain ⟨r, N, hr⟩ := h
-  refine ⟨r, N, fun s => ?_⟩
-  rw [← hr s]
-  have : -(a + s) = -a + -s := by ring
-  simp only [Pi.mul_apply, one_mul, Polynomial.eval_comp, Polynomial.eval_mul, Polynomial.eval_C,
-    Polynomial.eval_X, this, Complex.cpow_add _ _ (q_ne x)]
-
 theorem exists_cpow_eq {y : ℂ} (hy : y ≠ 0) : ∃ s : ℂ, (x.q : ℂ) ^ (-s) = y := by
   have hq1 : (1 : ℝ) < x.q := by exact_mod_cast q_gt x
   have hl : Complex.log (x.q : ℂ) ≠ 0 := by

@@ -10,7 +10,6 @@ import ArtinConjecture.SolubleLayers.Main.Defs
 set_option autoImplicit false
 namespace ArtinGalois.Fam.FPart
 open ArtinSoluble.Main
-def UpOf : Prop := ∀ [CanP], CanHyp → CanonEx → MatrixComplexFactorLocusClosed → OccurringPointsClosed → SimplePointLifting → SimplePointEtaleOverBase → SimplePointIdealCorollary → FamilyRecognition → FormsAreSimplePoints → FiniteOrderPointLemma → FiniteOrderSimplePointStructure → FamilyThroughBasePointExists → NonAbelianFiniteOrderPointTheorem → UniqueHidaFamilyThroughForm → Up
 structure All : Prop where
   partF : FamilyTheorems
   out0 : ComplexFreeFamilyTheorems
@@ -19,5 +18,4 @@ structure All : Prop where
   fixedComponentBaseChange : @FixedComponentDescentBaseChange trueLoci
   frob : @F8_cen.Frob trueLoci
 def FamilyTheoremsOfFirstConclusion : Prop := FamilyAssemblyConclusions.FirstConclusionOfLocalGlobal → @Up trueLoci → @CanHypTr trueLoci → AutomorphicInputs → F8_cen.N_Units → F8B_hk2.CenParC → All
-def FamilyTheoremsOfHypotheses : Prop := @Up trueLoci → @CanHypTr trueLoci → AutomorphicInputs → F8_cen.N_Units → F8B_hk2.CenParC → All
 end ArtinGalois.Fam.FPart

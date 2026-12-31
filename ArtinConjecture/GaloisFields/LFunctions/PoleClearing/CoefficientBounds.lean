@@ -13,8 +13,6 @@ def U (x : B.P → ℂ) (ι : ℝ) (p : B.P) : ℝ := ‖x p‖ * (nm p : ℝ) ^
 def SquareSumMajorant (cc : Fin h → B.P → ℂ) (ee : B.P → ℂ) (dm dp : Fin m → B.P → ℂ) (ι : ℝ) (p : B.P) : ℝ :=
   ∑ k, U (cc k) ι p ^ 2 + U ee ι p ^ 2 + ∑ j, (U (dm j) ι p ^ 2 + U (dp j) ι p ^ 2)
 
-theorem U_nn (x : B.P → ℂ) (ι : ℝ) (p : B.P) : 0 ≤ U x ι p := by unfold U; positivity
-
 theorem xy_le {x y S : ℝ} (h1 : x ^ 2 ≤ S) (h2 : y ^ 2 ≤ S) : x * y ≤ S := by
   nlinarith [sq_nonneg (x - y)]
 

@@ -12,9 +12,6 @@ structure Over : Prop where
   d : ∀ {k a}, 𝒞.Chain Z k a → 𝒟.NullOn Z' (𝒟.d (T a) - T (𝒞.d a))
 
 theorem Over.id : Over 𝒞 𝒞 Z Z g g 0 (.id A) := ⟨by simp, by simp, by simp [Cx.NullOn]⟩
-theorem Over.sub {T'} (t : Over 𝒞 𝒟 Z Z' g g' n T) (s : Over 𝒞 𝒟 Z Z' g g' n T') : Over 𝒞 𝒟 Z Z' g g' n (T - T') :=
-  ⟨fun c => chain_sub (t.chain c) (s.chain c), fun c n x m => sub_mem (t.null c n x m) (s.null c n x m), fun c x m => meq (sub_mem (t.d c x m) (s.d c x m)) (by simp; abel)⟩
-
 variable [T3Space X] [T3Space X'] [T3Space Y] (h𝒞 : 𝒞.IsSoft) (h𝒟 : 𝒟.IsSoft) (hZ : IsSpace Z) (hZ' : IsSpace Z') (hg : Continuous g) (hg' : Continuous g')
 include h𝒞
 
@@ -28,13 +25,6 @@ theorem exact_foldr {ι : Type} [Preorder ι] [IsDirectedOrder ι] [Nonempty ι]
     (fun y j c h => ?_) (fun y j l c h => ?_) m (by omega) h.1 fun y => ⟨h.1, null_fibres.2 h.2 y⟩).imp
       fun l => And.imp_right (of_ex h𝒞 hg (Cx.Chain.deg (Z := Z) (l.rec h.1 fun i _ => ch i))) <;> simp only [bd_iff h𝒞 hg hZ (ch _ h.1)]
   exacts [mono y j c h.1 (of_cyc h), kill y j l c h.1 (of_cyc h)]
-
-include hZ hg in
-theorem exact_iterate {T : A →+ A} (t : Over 𝒞 𝒞 Z Z g g 0 T)
-    (kill : ∀ y, ∀ j ≤ k, ∀ c, 𝒞.Chain Z j c → 𝒞.Closed (Z ∩ g ⁻¹' {y}) j c → 𝒞.Exact (Z ∩ g ⁻¹' {y}) j (T c))
-    {m : ℕ} (hm : k < m) (h : 𝒞.Closed Z k a) : 𝒞.Exact Z k (T^[m] a) := by
-  obtain ⟨l, rfl, e⟩ := exact_foldr h𝒞 hZ hg (fun _ : ℕ => t) (fun _ _ _ _ _ => monotone_const) (by simpa using kill) hm h
-  rwa [List.foldr_const] at e
 
 namespace Over
 variable (t : Over 𝒞 𝒟 Z Z' g g' n T)

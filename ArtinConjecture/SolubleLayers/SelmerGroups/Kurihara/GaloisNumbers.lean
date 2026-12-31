@@ -169,22 +169,6 @@ theorem IsChart.hasExpansion {k : S ⊆ T} {F} (hF : IsChart Q f k F) (hT : IsLe
     (by rw [e1, e2]; exact hr)
   exact ⟨u4 * (u2 * u3), by simpa only [hu2, hu3, Units.val_mul, mul_assoc] using ex⟩
 
-theorem IsFree.galVec_eq_galVec {ν' : Type} [Fintype ν'] [DecidableEq ν'] {V' : MatRep K.toSubgroup ν' A}
-    {W' : MatRep K.toSubgroup ν' B} {ℓ' : ι → ν' → B} (free : IsFree K T Q) (hT : IsLevel K T)
-    (k0 : S ∪ primes K Q ⊆ T) (hV : V.IsRep A S) (hV' : V'.IsRep A S) (hW : (univRep V S).map f = W)
-    (hW' : (univRep V' S).map f = W') (j : Iwasawa A (Cl K.toSubgroup S) →+* A') [IsLocalHom j]
-    (hf : ∀ r, f r = algebraMap A' B (j r)) (hl : W.Lined A' E S (S \ E.P) Q ℓ) (hl' : W'.Lined A' E S (S \ E.P) Q ℓ')
-    (un : ∀ w ∈ T \ (S ∪ primes K Q), ∃ φ : K.toSubgroup, w.IsFrob K φ ∧ IsUnit (1 - W φ).det ∧ IsUnit (1 - W' φ).det)
-    (h : Associated ((univRep V T).SelmerDeterminant (Iwasawa A (Cl K.toSubgroup T)) E T)
-      ((univRep V' T).SelmerDeterminant (Iwasawa A (Cl K.toSubgroup T)) E T)) :
-    ∃ u : Bˣ, ∀ J, W.galVec A' S (S \ E.P) Q ℓ (Charts.sel J) = u * W'.galVec A' S (S \ E.P) Q ℓ' (Charts.sel J) := by
-  have : PComplete p A := .of_mem (maximalIdeal A) hV.p_mem
-  obtain ⟨F, hF⟩ := free.exists_chart f hT (Set.subset_union_left.trans k0)
-  obtain ⟨u, a⟩ := hF.hasExpansion hT k0 hV hW j hf hl (fun w hw => (un w hw).imp fun _ h => ⟨h.1, h.2.1⟩) (.refl _)
-  obtain ⟨v, b⟩ := hF.hasExpansion hT k0 hV' hW' j hf hl' (fun w hw => (un w hw).imp fun _ h => ⟨h.1, h.2.2⟩) (h.map F)
-  have := form_injective fun x y : ι → B => (exists_ray x y).elim fun _ h => (h.2.2.2 _ _ a).unique (h.2.2.2 _ _ b)
-  exact ⟨u⁻¹ * v, fun J => by rw [Units.val_mul, mul_assoc, Units.eq_inv_mul_iff_mul_eq]; exact congrFun this J⟩
-
 theorem Through.kurihara_eq_galVec_of_class (t : θ.Through S Q f) (hV : V.IsRep A S) (hW : (univRep V S).map f = W)
     (j : Iwasawa A (Cl K.toSubgroup S) →+* A') [IsLocalHom j] (hf : ∀ r, f r = algebraMap A' B (j r))
     (hl : W.Lined A' E S (S \ E.P) Q ℓ) (Z : Set (Place p))

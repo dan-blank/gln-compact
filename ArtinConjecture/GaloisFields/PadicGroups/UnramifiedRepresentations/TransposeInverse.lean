@@ -21,8 +21,6 @@ def th (x : GL (Fin n) R) : GL (Fin n) R where
       Matrix.submatrix_one_equiv]
 
 theorem th_val (x : GL (Fin n) R) (i j : Fin n) : (th x).val i j = (x⁻¹ : GL (Fin n) R).val (Fin.rev j) (Fin.rev i) := rfl
-theorem th_inv_val (x : GL (Fin n) R) (i j : Fin n) : ((th x)⁻¹ : GL (Fin n) R).val i j = x.val (Fin.rev j) (Fin.rev i) := rfl
-
 theorem th_mul (x y : GL (Fin n) R) : th (x * y) = th x * th y := by
   apply Units.ext
   show ((x * y)⁻¹ : GL (Fin n) R).valᵀ.submatrix Fin.revPerm Fin.revPerm =

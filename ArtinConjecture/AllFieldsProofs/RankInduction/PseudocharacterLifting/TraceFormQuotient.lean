@@ -117,8 +117,6 @@ def con : RingCon A where
       _ = D (b * d * x) := by rw [mul_assoc]
       _ = D (x * (b * d)) := hD _ _
 
-theorem con_apply (a b : A) : con D hD a b ↔ ∀ x, D (x * a) = D (x * b) := Iff.rfl
-
 theorem mk_eq_iff (a b : A) : (con D hD).mkₐ R a = (con D hD).mkₐ R b ↔ ∀ x, D (x * a) = D (x * b) := by
   rw [RingCon.mkₐ_apply, RingCon.mkₐ_apply, RingCon.eq]; rfl
 

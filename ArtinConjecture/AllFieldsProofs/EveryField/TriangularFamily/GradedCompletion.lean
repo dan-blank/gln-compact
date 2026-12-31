@@ -278,9 +278,6 @@ theorem isUnit_of_powerSeriesToGradedCompletion {y : PowerSeries (IntegerSubring
 theorem rho_diag (a : ι) (g : Dec (v a).1) (i : Fin (n + 1)) : rho L v h hh a g i i = powerSeriesToGradedCompletion L v h hh (h a g i i) := by
   rw [rho, Matrix.of_apply, dif_pos rfl]; rfl
 
-theorem phiKerLift_powerSeriesToGradedCompletion (y : PowerSeries (IntegerSubring₂ E)) : PhiKerLift L v h hh (powerSeriesToGradedCompletion L v h hh y) = PowerSeries.C (ιL L y) := by
-  simp only [powerSeriesToGradedCompletion, RingHom.comp_apply, phiKerLift_mk, Phi_C]
-
 theorem tri_dist (ht : ∀ a, IsTri (h a)) (a : ι) (g g' : Dec (v a).1) (i j k : Fin (n + 1))
     (hne : h a g i j * h a g' j k ≠ 0) : Nat.dist i j + Nat.dist j k = Nat.dist i k := by
   have h1 : ¬ Out (up (v a).1) i j := fun o => hne (by rw [(ht a).tri g i j o, zero_mul])

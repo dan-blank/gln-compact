@@ -27,9 +27,6 @@ theorem char_eq {ϖ : x.Kˣ} (hϖ : RamanujanSelberg.Unif x.v ϖ) {ω ω' : x.K�
   have e : a = (a * ϖ ^ (-k)) * ϖ ^ k := by group
   rw [e, map_mul ω (a * ϖ ^ (-k)) (ϖ ^ k), map_mul ω' (a * ϖ ^ (-k)) (ϖ ^ k), map_zpow, map_zpow, h2 _ hu, h1]
 
-theorem unr1_of_unrC {χ : x.Kˣ →* ℂˣ} (h : ArtinGalois.EllipticWhittakerLocal.IsUnramifiedLocalCharacter χ) : ArtinGalois.AutomorphicHeckeAnalysis.IsUnramifiedCharacter₂ χ :=
-  fun z hz => h z (ArtinGaloisProofs.f43.norm_one_iff.2 hz)
-
 theorem unrC_of_unr1 {χ : x.Kˣ →* ℂˣ} (h : ArtinGalois.AutomorphicHeckeAnalysis.IsUnramifiedCharacter₂ χ) : ArtinGalois.EllipticWhittakerLocal.IsUnramifiedLocalCharacter χ :=
   fun z hz => h z (ArtinGaloisProofs.f43.norm_one_iff.1 hz)
 

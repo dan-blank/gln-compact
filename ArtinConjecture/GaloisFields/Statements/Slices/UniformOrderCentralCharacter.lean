@@ -28,8 +28,5 @@ open ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDen
 def KSlice : Prop := SliceN'
 def KSysCen : Prop := Tree → ArtinGalois.BaseChangeIntermediate.NearPar → ArtinGalois.PW.MemShape → SpanLoc → SysCen
 def SliceMeasureOfUniformSlices : Prop := Tree → ArtinGalois.BaseChangeIntermediate.NearPar → SliceN' → SMa' → LamN
-def LevelConductorOfSlices : Prop := Tree → ArtinGalois.BaseChangeIntermediate.NearPar → TrMeas → SliceN' → SMa' → SMb' → SMc' → L4N
-def SpectralMeasureLemmaOfSlices : Prop := Tree → ArtinGalois.BaseChangeIntermediate.NearPar → SatakeBoundAndDual → LocalWhittakerBounds → SliceN' → SMa' → SMk → TrMeas → WeylSU → WeylIntegrationSymplectic → ArtinGalois.PW.MemShape → L6 → L7N
 def SpectralSideOfCentralCharacter : Prop := SysCen → SpanLoc → GSpecN
-def OrbitSideOfCentralCharacter : Prop := SysCen → OrbitSumOfRelevantOrbits
 end ArtinGalois.BaseChangeLemmaOfInputs

@@ -32,35 +32,6 @@ theorem rep_sat (f : RamanujanSelberg.Form F) {π : AutomorphicRepresentation.Re
     exact ⟨b, hb', hs u b hb⟩
   exact e ▸ hs v a ha
 
-theorem sat_roots {a : LocalCorrespondence.ArtinMapFamily} {ε : LocalCorrespondence.EpsilonFactorFunction} {r : LocalCorrespondence.Rec} (hL : LocalCorrespondence.IsLocalLanglandsData a ε r) {n : ℕ} {π : AutomorphicRepresentation.Rep F n}
-    {ψ : AutomorphicRepresentation.Fam F n} (h : π.Rec r ψ) (v : RamanujanSelberg.Pl F) :
-    ((ψ.fin v).Unr ↔ ∃ b, π.HasSatakeParameters v b) ∧ ∀ b, π.HasSatakeParameters v b → ArtinGaloisProofs.InducedSatakeParameters.UnrAt (ψ.fin v) b := by
-  obtain ⟨h1, h2⟩ := AutomorphicRepMainTheorems.checks.2.1.2.2.1 a ε r hL F n π ψ h.1 v
-  exact ⟨h1, fun b hb => ⟨h1.2 ⟨b, hb⟩, h2 b hb⟩⟩
-
-theorem unr_iso {x : LocalCorrespondence.LF} {n : ℕ} {U V : LocalCorrespondence.WD x n} (h : U.Iso V) {b : Multiset ℂ}
-    (hV : ArtinGaloisProofs.InducedSatakeParameters.UnrAt V b) : ArtinGaloisProofs.InducedSatakeParameters.UnrAt U b := by
-  obtain ⟨X, hN, hX⟩ := h
-  have key : ∀ A B : Matrix (Fin n) (Fin n) ℂ, A * X.val = X.val * B → B = X⁻¹.val * A * X.val :=
-    fun A B h => by rw [mul_assoc, h, ← mul_assoc, X.inv_mul, one_mul]
-  refine ⟨⟨?_, (WeilDeligneDictionary.WeilDeligneTempered.inv_top U).2 fun w hw => ?_⟩, fun Φ hΦ => ?_⟩
-  · rw [key _ _ hN, hV.1.1, mul_zero, zero_mul]
-  · rw [key _ _ (hX w), (WeilDeligneDictionary.WeilDeligneTempered.inv_top V).1 hV.1.2 w hw, mul_one, X.inv_mul]
-  · rw [key _ _ (hX Φ)]
-    have e := Matrix.charpoly_units_conj' X (V.ρ Φ)
-    simp only [Matrix.coe_units_inv] at e ⊢
-    rw [e]
-    exact hV.2 Φ hΦ
-
-theorem form_unr {a : LocalCorrespondence.ArtinMapFamily} {ε : LocalCorrespondence.EpsilonFactorFunction} {r : LocalCorrespondence.Rec} (hL : LocalCorrespondence.IsLocalLanglandsData a ε r) {f : RamanujanSelberg.Form F} {φ : Fam F}
-    (h : OfForm r f φ) {v : RamanujanSelberg.Pl F} {b : Multiset ℂ} (hb : RamanujanSelberg.Sat v f.φ b) :
-    ArtinGaloisProofs.InducedSatakeParameters.UnrAt (φ.fin v) b := by
-  obtain ⟨m, fin, re, co, dR, dC, un⟩ := φ
-  obtain ⟨hn, π, ψ, hπ, hrec, hX⟩ := h
-  simp only at hn
-  subst hn
-  exact unr_iso (hX.1 v) ((sat_roots hL hrec v).2 b (rep_sat f hπ hb))
-
 theorem regular_norm (hT : ArtinGalois.AutomorphicAnalyticInputs.Tree) (hM : ArtinGalois.LocalGlobalCompatibilityInputs.Main) {k : Type} [Field k] [NumberField k]
     [IsCMField k] (f : RamanujanSelberg.Form k) (hf : Sph f.φ) (τ : InfinitePlace k) (l : Multiset ℤ)
     (hl : RamanujanSelberg.HasInfinitesimalCharacter τ.embedding f.φ (l.map fun m : ℤ => (m : ℂ))) {v : RamanujanSelberg.Pl k} {b : Multiset ℂ}

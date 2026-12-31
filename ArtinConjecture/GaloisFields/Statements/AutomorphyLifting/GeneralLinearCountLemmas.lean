@@ -85,7 +85,6 @@ def Group : Prop := ∀ (p : ℕ) [Fact p.Prime] (d1 : I1) (d2 : I2 d1) (d3 : I3
       AutomorphicTensorProduct.sat ((Pi y).loc w) = AutomorphicTensorProduct.sat ((Pi y₀).loc w)).card ≤ c
 
 def H_setup : Prop := BaseFieldDataClaims → AutomorphicFormsCorrespondence → StepInf → NewVec → UnitaryBaseChange.UnitaryBaseChangeDescent → UnitaryBaseChange.UnitaryBasicFacts → UnitaryBaseChange.ExB → Setup
-def H_transfer : Prop := AutomorphicFormsCorrespondence → StepInf → RecLoc → UnitaryBaseChange.UnitaryBaseChangeAscent → Transfer
 def H_group : Prop := ArtinGalois.UnitaryFormCount.BoundedBaseChangeMultiplicity → Group
 def H_gl : Prop := Setup → Transfer → Group → ArtinGalois.UnitaryFormCount.DCount → GLCount2
 end ArtinGalois.GL

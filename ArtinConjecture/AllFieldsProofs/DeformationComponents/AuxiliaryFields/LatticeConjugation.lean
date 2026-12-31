@@ -102,10 +102,6 @@ def lat : Submodule (IntegerSubring₂ E) (Fin N → IntegerSubring₂ E) where
     rw [this, norm_mul]
     exact mul_le_one₀ (ints_norm_le_one c) (norm_nonneg _) (hv g hg i)
 
-omit [FiniteDimensional ℚ_[p] E] in
-theorem mem_lat {v : Fin N → IntegerSubring₂ E} : v ∈ lat (E := E) H ρ ↔
-    ∀ g ∈ H, ∀ i, ‖∑ j, (ρ g).val i j * (v j : PadicAlgCl p)‖ ≤ 1 := Iff.rfl
-
 variable {H ρ}
 
 omit [FiniteDimensional ℚ_[p] E] in

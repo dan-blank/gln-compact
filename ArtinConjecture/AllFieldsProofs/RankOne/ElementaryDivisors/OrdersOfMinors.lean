@@ -52,51 +52,6 @@ theorem pow_dvd_det_of_ker {n r : ℕ} (A : Matrix (Fin n) (Fin n) K⟦X⟧) (v 
   rw [← hu] at hcols
   exact (Units.dvd_mul_right).1 hcols
 
-theorem pow_dvd_det_of_vec {n q : ℕ} (A : Matrix (Fin n) (Fin n) K⟦X⟧) (c : Fin n → K⟦X⟧) (a : Fin n)
-    (hc : ¬ X ∣ c a) (h : ∀ i, X ^ q ∣ (A *ᵥ c) i) : X ^ q ∣ A.det := by
-  have e : A.det • c = A.adjugate *ᵥ (A *ᵥ c) := by
-    rw [Matrix.mulVec_mulVec, Matrix.adjugate_mul, Matrix.smul_mulVec, Matrix.one_mulVec]
-  have h1 : X ^ q ∣ A.det * c a := by
-    have := congrFun e a
-    rw [Pi.smul_apply, smul_eq_mul] at this
-    rw [this]
-    simp only [Matrix.mulVec, dotProduct]
-    exact Finset.dvd_sum fun i _ => dvd_mul_of_dvd_right (h i) _
-  have hu : IsUnit (c a) := by
-    rw [isUnit_iff_constantCoeff]
-    exact isUnit_iff_ne_zero.2 fun e => hc (X_dvd_iff.2 e)
-  exact (hu.dvd_mul_right).1 h1
-
-theorem conds_of_minor {h n : ℕ} (hn : n ≤ 1) (M : Matrix (Fin (2 * h)) (Fin h) K⟦X⟧)
-    (hm : ∃ I : Fin h → Fin (2 * h), ¬ X ^ (n + 1) ∣ (M.submatrix I id).det) :
-    Module.finrank K (LinearMap.ker (M.map constantCoeff).mulVecLin) ≤ n ∧
-      ∀ c : Fin h → K⟦X⟧, (∀ i, X ^ 2 ∣ (M *ᵥ c) i) → ∀ a, X ∣ c a := by
-  classical
-  obtain ⟨I, hI⟩ := hm
-  have sub : ∀ c, (M.submatrix I id) *ᵥ c = fun i => (M *ᵥ c) (I i) := fun c => by
-    funext i; simp [Matrix.mulVec, dotProduct, Matrix.submatrix_apply]
-  have sub0 : ∀ c, ((M.submatrix I id).map constantCoeff) *ᵥ c = fun i => ((M.map constantCoeff) *ᵥ c) (I i) := fun c => by
-    funext i; simp [Matrix.mulVec, dotProduct, Matrix.submatrix_apply]
-  refine ⟨?_, fun c hc a => ?_⟩
-  · by_contra hlt
-    have hlt' : n + 1 ≤ Module.finrank K (LinearMap.ker (M.map constantCoeff).mulVecLin) := by omega
-    set W := LinearMap.ker (M.map constantCoeff).mulVecLin
-    let bW := Module.finBasis K W
-    let v : Fin (n + 1) → Fin h → K := fun l => (bW (Fin.castLE hlt' l) : Fin h → K)
-    have hv : LinearIndependent K v := by
-      have h1 := bW.linearIndependent.comp _ (Fin.castLE_injective hlt')
-      exact h1.map' W.subtype (Submodule.ker_subtype W)
-    have hk : ∀ l, ((M.submatrix I id).map constantCoeff) *ᵥ v l = 0 := by
-      intro l
-      rw [sub0]
-      have := (bW (Fin.castLE hlt' l)).2
-      rw [LinearMap.mem_ker, Matrix.mulVecLin_apply] at this
-      simp only [v, this, Pi.zero_apply]; rfl
-    exact hI (pow_dvd_det_of_ker _ v hv hk)
-  · by_contra ha
-    have := pow_dvd_det_of_vec (M.submatrix I id) c a ha fun i => by rw [sub]; exact hc (I i)
-    exact hI ((pow_dvd_pow X (by omega)).trans this)
-
 theorem pow_dvd_det_of_ker' {ι : Type} [Fintype ι] [DecidableEq ι] {r : ℕ} (A : Matrix ι ι K⟦X⟧) (v : Fin r → ι → K)
     (hv : LinearIndependent K v) (hk : ∀ l, (A.map constantCoeff) *ᵥ v l = 0) : X ^ r ∣ A.det := by
   classical

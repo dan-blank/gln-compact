@@ -123,30 +123,6 @@ theorem pair_deep (hh : IsContCocycle A (r.tensor M) ∅ h) (hh' : IsContCocycle
     ψ (w.tame τ) • pair A h h' = md A (h τ) (r'.lin τ (h' φ)) - md A (h φ) (r'.lin φ (h' τ)) := by
   rw [pair, (t.isC2_cup hh hh').localInvariantCoeff_of_isDeep hq hu, cup_eq hh', cup_eq hh']
 
-theorem pair_res (hh : IsContCocycle A (r.tensor M) ∅ h) (hh' : IsContCocycle A r'.lin ∅ h') {L : LimitField p}
-    (hL : L.toSubgroup ≤ K) : pair A (h ∘ Subgroup.inclusion (inf_le_inf_left w.D hL))
-      (h' ∘ Subgroup.inclusion (inf_le_inf_left w.D hL)) = L.toSubgroup.relIndex (w.D ⊓ K) • pair A h h' :=
-  (t.isC2_cup hh hh').localInvariant_res hL
-
-theorem pair_extend (hh : IsContCocycle A (r.tensor M) ∅ h) (hh' : IsContCocycle A r'.lin ∅ h') (B : Type) [CommRing B]
-    [CA.IsCNL B] [Algebra A B] [IsLocalHom (algebraMap A B)] [Module B M] [IsScalarTower A B M] : pair B h h' = pair A h h' := by
-  have hc := t.isC2_cup hh hh'
-  obtain ⟨ψ⟩ := padicHom_nonempty (A := A) t.p_mem
-  have hp : (p : B) ∈ nonunits B := by simpa using (map_mem_nonunits_iff (algebraMap A B) _).2 t.p_mem
-  have hB : IsTateTwistTwoCocycle B (cup h h') := ⟨hp, hc.cont.extend (IsCont.jacobson_le _), fun a b d => by
-    rw [hc.eq, ep_eq_map_eps t.p_mem ψ, ep_eq_map_eps hp ((algebraMap A B).comp ψ), RingHom.comp_apply, algebraMap_smul]⟩
-  obtain ⟨x, e, hx⟩ := hc.spec
-  obtain ⟨y, e', hy⟩ := hB.spec
-  have := Module.Finite.iff_fg.2 hB.cont.fg_span
-  let j : Submodule.span A (Set.range (uncurry (cup h h'))) →ₗ[A] Submodule.span B (Set.range (uncurry (cup h h'))) :=
-    ⟨⟨fun x => ⟨x, Submodule.span_subset_span A B _ x.2⟩, fun _ _ => rfl⟩, fun _ _ => rfl⟩
-  refine e'.symm.trans ((congrArg Subtype.val (hy.unique (y := j x) fun Y _ _ f n hY => ?_)).trans e)
-  let _ := Module.compHom Y (algebraMap A B)
-  have : IsScalarTower A B Y := .of_algebraMap_smul fun _ _ => rfl
-  refine hx Y (f.restrictScalars A ∘ₗ j) n fun a ha => hY (algebraMap A B a) ?_
-  rw [IsLocalRing.ringJacobson_eq_maximalIdeal] at ha ⊢
-  exact Ideal.le_comap_pow (algebraMap A B) n (by rwa [IsLocalRing.maximalIdeal_comap])
-
 end
 
 variable {r r' : MatRep (Loc K.toSubgroup w) ι κ} (t : IsTate A r r')

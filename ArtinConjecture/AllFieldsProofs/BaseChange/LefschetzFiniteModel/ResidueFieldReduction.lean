@@ -129,8 +129,6 @@ def ρl (r : W →+* k) : W →ₗ[W] ResidueFieldModule₂ r where
 def ρ (r : W →+* k) : ModuleCat.of W W ⟶ ResidueFieldModule₂ r :=
   (ModuleCat.ofHom (X := W) (Y := ResidueFieldModule₂ r) (ρl r) : ModuleCat.of W W ⟶ ModuleCat.of W (ResidueFieldModule₂ r))
 
-theorem ρ_apply (a : W) : ((ρ r).hom a : k) = r a := rfl
-
 theorem ker_r (hr : Function.Surjective r) (a : W) : r a = 0 ↔ a ∈ IsLocalRing.maximalIdeal W := by
   have hmax : (RingHom.ker r).IsMaximal := RingHom.ker_isMaximal_of_surjective r hr
   rw [← IsLocalRing.eq_maximalIdeal hmax]

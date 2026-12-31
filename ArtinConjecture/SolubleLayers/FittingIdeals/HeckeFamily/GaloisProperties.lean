@@ -21,9 +21,6 @@ structure HasRho : Prop where
   d : ∀ ρ, IsRho Y ρ → ArtinianLocalPointsProperty Y ρ
   e : ∀ ρ, IsRho Y ρ → IrreducibleAndUniqueUpToConjugacy Y ρ
 
-variable {Y} in
-theorem Statement.hasRho (h : Statement Y) : HasRho Y := ⟨h.1, h.a, h.b, h.d, h.e⟩
-
 structure RepAt where
   A : Type
   [commRing : CommRing A]

@@ -15,5 +15,4 @@ def EllipticWhittakerZetaIntegrals : Prop := ∀ (x : LocalCorrespondence.LF) (D
     ∀ s : ℂ, LocalCorrespondence.iwasawaIntegral₂ D (fun a : x.G 1 => LocalCorrespondence.ev V (blockShiftPermMatrix n 1 * upperLeftBlockEmbed n a.val) * absDetCpow a (s + ((n : ℂ) - 1 - 1) / 2)) =
       Z₀ * ((x.q : ℂ) ^ (-s)) ^ (k + ((e * n : ℕ) : ℤ))
 
-def EpsilonConductorOfZetaIntegrals : Prop := RankinSelbergFunctionalEquationOddRank → FacSt → GelfandKazhdanSupercuspidalGeneric → EllipticLevelIsSupercuspidal → EllipticWhittakerZetaIntegrals → EllipticEpsilonConductor
 end ArtinGalois.EllipticWhittakerLocal

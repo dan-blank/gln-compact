@@ -17,11 +17,6 @@ def Huge (v : Valuation K Γ) (g : Matrix Q Q K) : Prop :=
 variable {v : Valuation K Γ} {g : Matrix Q Q K} {G B : Matrix (Q × H) (Q × H) K}
   {G' : Matrix (Q × H') (Q × H') K} {φ : H' →* H} {s : H → H'}
 
-theorem Huge.one_lt (h : Huge v g) (a b) (n : a ≠ b) : 1 < v (g a b) := not_le.1 fun le =>
-  h 1 (Sum.elim (fun _ => b) fun _ => a)
-    ((Function.injective_of_subsingleton _).sumElim (Function.injective_of_subsingleton _) fun _ _ => n.symm)
-    0 (by simpa) (by simp)
-
 theorem Huge.not_mem (h : Huge v g) (hB : Bounded v B) {k : ℕ} (e : Fin (k + 1 + (k + 1)) ↪ Q)
     {W : Submodule K (Fin (k + 1 + (k + 1)) → K)} (hW : Module.finrank K W ≤ k) :
     ¬ ∀ i x, (fun j => g (e i) (e j) - ∑ y, B (e i, x) (e j, y)) ∈ W := fun mem => by
@@ -38,18 +33,6 @@ theorem Huge.not_mem (h : Huge v g) (hB : Bounded v B) {k : ℕ} (e : Fin (k + 1
   have li : LinearIndependent K r :=
     .of_comp (LinearMap.funLeft K K (f ∘ .inl) ∘ₗ W.subtype) (linearIndependent_rows_of_det_ne_zero this)
   simpa using li.fintype_card_le_finrank.trans hW
-
-theorem Bounded.eq_zero [Nontrivial Q] (hB : Bounded v B) (hg : ∀ a b, a ≠ b → 1 < v (g a b)) (f : Q × H → K)
-    (hf : ∀ a q, ∑ y, B a (q, y) * f (q, y) = f a * g a.1 q) (b) : f b = 0 := by
-  obtain ⟨w, w0, hw⟩ := hB
-  obtain ⟨a, ha⟩ := Finite.exists_max fun a => w a * v (f a)
-  suffices f a = 0 by simpa [this, w0 b] using ha b
-  by_contra n
-  obtain ⟨q, hq⟩ := exists_ne a.1
-  refine (hg _ _ hq.symm).not_ge ((mul_le_iff_le_one_right (v.pos_iff.2 n)).1 ?_)
-  rw [← map_mul, ← hf]
-  refine v.map_sum_le fun y _ => le_of_mul_le_mul_left (le_trans ?_ (ha (q, y))) (zero_lt_iff.2 (w0 a))
-  rw [map_mul, ← mul_assoc]; gcongr; exact hw _ _
 
 variable (φ G' G) in
 structure Cover : Prop where
@@ -156,20 +139,6 @@ theorem exists_char : ∃ θ : φ.ker →* K, θ ≠ 1 := by
   obtain ⟨δ, n⟩ := exists_ne (1 : φ.ker)
   exact ⟨η δ, h1 ▸ inj.ne n⟩
 
-theorem exists_section (x : H') : ∃ s : H → H', (∀ y, φ (s y) = y) ∧ s (φ x) = x := by
-  choose s hs using h.surj
-  exact ⟨fun y => s y * (s (φ x))⁻¹ * x, by simp [hs], by simp⟩
-
-theorem sep_of_bracket_principalMinor_ne_zero (hG : Sep G)
-    (hb : ∀ s, (∀ x, φ (s x) = x) → ∀ (θ : φ.ker →* K) a b, a ≠ b → br (pminor (blk G' s θ)) a b ≠ 0) : Sep G' := by
-  refine h.sep hG fun q q' x n e => ?_
-  obtain ⟨θ, hθ⟩ := h.exists_char
-  obtain ⟨s, hs, hx⟩ := h.exists_section x
-  have ne : (q, φ x) ≠ (q', φ x) := by simpa
-  refine hb s hs θ _ _ ne ?_
-  rw [bracket_principalMinor _ ne]
-  simp [blk, hx, e, ← Finset.mul_sum, sum_hom_units_eq_zero θ hθ]
-
 variable (hB : ∀ s, (∀ x, φ (s x) = x) → ∀ θ : φ.ker →* K, θ ≠ 1 → Bounded v (blk G' s θ))
 include hB
 
@@ -203,41 +172,6 @@ theorem spread (hg : Huge v g) (hs : Sums g G) (hG : Spread G) : Spread G' := by
     refine this ▸ W.sum_mem fun y _ => W.sum_mem fun δ _ => ?_
     obtain rfl | n := eq_or_ne δ 1
     exacts [by simp, W.smul_mem _ (cl _ (sY x) _ (two δ n _ (sY y)) i)]
-
-theorem once [Nontrivial Q] (hg : ∀ a b, a ≠ b → 1 < v (g a b)) (hG : Once g G) : Once g G' := fun f hf => by
-  let F (θ : φ.ker →* K) (q : Q) (y : H') : K := ∑ ε : φ.ker, θ ε * f (q, ε.1⁻¹ * y)
-  have eqv (θ q y) (γ : φ.ker) : F θ q (γ * y) = θ γ * F θ q y := by
-    simp only [F, Finset.mul_sum]
-    exact (Fintype.sum_equiv (.mulLeft γ) _ _ fun ε => by simp [mul_assoc]).symm
-  have int (θ q x q') : ∑ y, G' (q, x) (q', y) * F θ q' y = F θ q x * g q q' := by
-    simp only [F, Finset.mul_sum, Finset.sum_mul]
-    refine sum_comm.trans (sum_congr rfl fun ε _ => ?_)
-    rw [mul_assoc, ← hf (q, _), Finset.mul_sum]
-    exact Fintype.sum_equiv (.mulLeft ε.1⁻¹) _ _ fun y => by rw [← h.inv ε⁻¹]; exact mul_left_comm _ _ _
-  have zero (θ) (hθ : θ ≠ 1) (q x) : F θ q x = 0 := by
-    obtain ⟨s, hs, hx⟩ := h.exists_section x
-    rw [← hx]
-    refine (hB s hs θ hθ).eq_zero hg (fun a => F θ a.1 (s a.2)) (fun a q' => ?_) (q, φ x)
-    rw [← int, sum_section hs]
-    simp only [blk, of_apply, eqv, Finset.sum_mul, mul_assoc]
-  have inv (q x) (γ : φ.ker) : f (q, γ * x) = f (q, x) := by
-    obtain ⟨η, ⟨inj, -⟩, -⟩ := exists_chars K h.prime
-    have u : IsUnit (of fun i ε => η i ε) :=
-      linearIndependent_rows_iff_isUnit.1 ((linearIndependent_monoidHom φ.ker K).comp η inj)
-    have := mulVec_injective_iff_isUnit.2 u (a₁ := fun ε => f (q, ε.1⁻¹ * (γ * x))) (a₂ := fun ε => f (q, ε.1⁻¹ * x))
-      (funext fun i => (eqv (η i) q x γ).trans (show _ = F (η i) q x by
-        by_cases k : η i = 1
-        exacts [by simp [k], by simp [zero _ k]]))
-    simpa using congrFun this 1
-  choose s hs using h.surj
-  have desc (q x) : f (q, s (φ x)) = f (q, x) := by
-    obtain ⟨γ, hγ⟩ := exists_ker (hs (φ x))
-    rw [← inv _ _ γ, hγ]
-  intro q x x'
-  rw [← desc q x, ← desc q x']
-  refine hG (fun a => f (a.1, s a.2)) (fun a q' => ?_) q _ _
-  rw [← hf (a.1, s a.2), sum_section hs]
-  simp only [inv, ← Finset.sum_mul, h.push, hs]
 
 end Cover
 end ArtinSoluble.G.Can

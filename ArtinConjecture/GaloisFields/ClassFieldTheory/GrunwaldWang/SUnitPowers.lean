@@ -27,8 +27,6 @@ def Z2 (S : Set (HeightOneSpectrum (𝓞 k))) (u l : HeightOneSpectrum (𝓞 k))
 
 variable {S : Set (HeightOneSpectrum (𝓞 k))} {u l : HeightOneSpectrum (𝓞 k)} {m : ℕ}
 
-theorem mem_twoPrimeIdeles_iff {a : IdeleGroup₄ k} : a ∈ W2 S u l m ↔ a ∈ IdelesUnitOutside₂ S ∧ (evI u a, evI l a) ∈ LocalPowersSupSUnits S u l m := Iff.rfl
-
 theorem pow_pair_mem_Bsub (x : (u.adicCompletion k)ˣ) (y : (l.adicCompletion k)ˣ) :
     (x ^ m, y ^ m) ∈ LocalPowersSupSUnits S u l m :=
   Subgroup.mem_sup_left ⟨pow_mem_completionPowers u m x, pow_mem_completionPowers l m y⟩
@@ -51,16 +49,6 @@ theorem ideleAt_mem_twoPrimeSubgroup_of_mem (hu : u ∉ S) (hl : l ∉ S) {v : H
     rw [ClassFieldsTheory.B.finiteComponent_localIdele_of_ne this]; simp
   · show (evI u (F.atI v b), evI l (F.atI v b)) ∈ LocalPowersSupSUnits S u l m
     rw [ClassFieldsTheory.B.finiteComponent_localIdele_of_ne hvu, ClassFieldsTheory.B.finiteComponent_localIdele_of_ne hvl]
-    exact one_mem _
-
-theorem ideleAt_mem_twoPrimeSubgroup_of_unit {v : HeightOneSpectrum (𝓞 k)} (hv : v ∉ S) (hvu : v ≠ u) (hvl : v ≠ l)
-    (b : (v.adicCompletion k)ˣ) (hb : Valued.v (b : v.adicCompletion k) = 1) : F.atI v b ∈ Z2 S u l m := by
-  refine Subgroup.mem_sup_left ⟨mem_idelesUnitOutside₂.2 fun w _ => ?_, ?_⟩
-  · by_cases e : w = v
-    · subst e; rw [ClassFieldsTheory.B.finiteComponent_localIdele]; exact hb
-    · rw [ClassFieldsTheory.B.finiteComponent_localIdele_of_ne e]; simp
-  · show (evI u (F.atI v b), evI l (F.atI v b)) ∈ LocalPowersSupSUnits S u l m
-    rw [ClassFieldsTheory.B.finiteComponent_localIdele_of_ne (Ne.symm hvu), ClassFieldsTheory.B.finiteComponent_localIdele_of_ne (Ne.symm hvl)]
     exact one_mem _
 
 theorem pow_mem_Z2 (hgen : ∀ q, q ∉ S → ∃ y, IsGenAt S q y) (a : IdeleGroup₄ k) : a ^ m ∈ Z2 S u l m := by

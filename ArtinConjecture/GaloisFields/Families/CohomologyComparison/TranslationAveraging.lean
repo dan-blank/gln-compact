@@ -95,9 +95,6 @@ def NormaliserRightTranslation (σ : Representation R (GL (Fin D.N) D.K) M) (u :
       show σ γ (F.1 ((iK D γ)⁻¹ * (g * u))) = σ γ (F.1 ((iK D γ)⁻¹ * g * u))
       rw [mul_assoc])⟩
 
-theorem rightTranslation_apply₉ (u : FiniteAdelicGL₁₁ D) (hu : ∀ v ∈ U0, u⁻¹ * v * u ∈ U0) (F : LevelInvariantFunctions₂ D (R := R) (M := M) U0) (g : FiniteAdelicGL₁₁ D) :
-    (((NormaliserRightTranslation σ u hu).hom F : LevelInvariantFunctions₂ D (R := R) (M := M) U0) : FiniteAdelicGL₁₁ D → M) g = (F : FiniteAdelicGL₁₁ D → M) (g * u) := rfl
-
 theorem FvRep_hom_ext {φ ψ : Rep.of (DiagonalInvariantFunctionsRep D U0 σ) ⟶ Rep.of (DiagonalInvariantFunctionsRep D U0 σ)}
     (h : ∀ (F : LevelInvariantFunctions₂ D (R := R) (M := M) U0) (g : FiniteAdelicGL₁₁ D), ((φ.hom F : LevelInvariantFunctions₂ D (R := R) (M := M) U0) : FiniteAdelicGL₁₁ D → M) g =
       ((ψ.hom F : LevelInvariantFunctions₂ D (R := R) (M := M) U0) : FiniteAdelicGL₁₁ D → M) g) : φ = ψ :=

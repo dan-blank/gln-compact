@@ -11,7 +11,6 @@ variable {p : ℕ} [Fact p.Prime] {G H A A₁ I : Type} [CommGroup G] [Topologic
   [CommRing A₁] [IsLocalRing A₁] [IsNoetherianRing A₁] [PComplete p A₁]
   {E : Edge p G} {E' : Edge p H} {φ : G →ₜ* H} {x : A →+* Ultra ℂ_[p]} {Θ F : E.𝔸 A}
 
-theorem regular_of_primitive (h : Θ.Primitive) : Regular E Θ := fun _ => E.mem_of_primitive_mul _ h
 theorem regular_algebraMap {a : Iwasawa A G} (h : Iwasawa.IsPrimitive a) : Regular E (algebraMap _ (E.𝔸 A) a) := fun F => by
   rw [IsScalarTower.algebraMap_eq A (Iwasawa A G), ← Ideal.map_map]
   refine FlatRegular.mem_map_of_mul_mem fun r => ?_
@@ -61,8 +60,6 @@ theorem Sim.mul (h : Sim E P Q) (k : Sim E P' Q') : Sim E (P * P') (Q * Q') :=
 
 theorem FamilyDivisibility.map_const (k : E.IsHom E' φ) (j : A →+* A₁) [IsLocalHom j] (a : A) : Edge.map k j (algebraMap A _ a) = algebraMap A₁ _ (j a) := by
   rw [IsScalarTower.algebraMap_apply A (Iwasawa A G), Edge.map_algebraMap, Iwasawa.mapCoeff_algebraMap, AlgHom.commutes]; rfl
-theorem sim_unit (u : Bool → Aˣ) : Sim E P fun t => algebraMap A _ (u t) * P t := 
-  ⟨fun t => algebraMap A _ (u t), u true * u false, by simp, fun t => by rw [FamilyDivisibility.map_const]; rfl⟩
 theorem Sim.associated (h : Sim E P Q) (t : Bool) : Associated (P t) (Q t) := by
   obtain ⟨b, u, e, h⟩ := h
   have un := IsUnit.mul_iff.1 (e ▸ u.isUnit.map (algebraMap A (E.units.𝔸 A)))
@@ -76,9 +73,6 @@ theorem Sim.map (h : Sim E P Q) (k : E.IsHom E' φ) (j : A →+* A₁) [IsLocalH
   refine ⟨fun t => Edge.map k' j (b t), u.map j, by rw [← map_mul, e, FamilyDivisibility.map_const]; rfl, fun t => ?_⟩
   beta_reduce
   rw [h, map_mul, Edge.map_map _ _ _ _ (k.comp E.isHom_incl), Edge.map_map _ _ _ _ (E'.isHom_incl.comp k')]; rfl
-theorem Sim.cancel (k : Θ ∈ nonZeroDivisors _) (h : Sim E (fun t => Θ * P t) fun t => Θ * Q t) : Sim E P Q := 
-  let ⟨b, u, e, h⟩ := h; ⟨b, u, e, fun t => (mul_cancel_left_mem_nonZeroDivisors k).1 ((h t).trans (mul_left_comm _ _ _))⟩
-
 variable [IsAdicComplete (maximalIdeal A) A]
 
 theorem Sim.twist (h : Sim E P Q) (η : G →* Aˣ) (hη : ∀ g, (η g : A) - 1 ∈ maximalIdeal A) :

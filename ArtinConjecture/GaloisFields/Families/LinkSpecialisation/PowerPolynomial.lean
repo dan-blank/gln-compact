@@ -127,11 +127,6 @@ theorem coeff_pow (A : Type) [CommRing A] {n : ℕ} (M : Matrix (Fin n) (Fin n) 
   · exact RingHom.ext_int _ _
   · funext i; simp only [coeff_map, Function.comp_apply]
 
-theorem charpoly_pow_eq_ring {A : Type} [CommRing A] {n : ℕ} (M N : Matrix (Fin n) (Fin n) A)
-    (h : M.charpoly = N.charpoly) (f : ℕ) : (M ^ f).charpoly = (N ^ f).charpoly := by
-  ext k
-  rw [coeff_pow, coeff_pow, h]
-
 theorem exists_matrix_charpoly {R : Type} [CommRing R] (g : R[X]) (hg : g.Monic) :
     ∃ (d : ℕ) (M : Matrix (Fin d) (Fin d) R), M.charpoly = g := by
   rcases subsingleton_or_nontrivial R with hR | hR
@@ -163,18 +158,6 @@ theorem exists_matrix_charpoly {R : Type} [CommRing R] (g : R[X]) (hg : g.Monic)
     calc g.degree = 0 + g.degree := (zero_add _).symm
       _ ≤ c.degree + g.degree := add_le_add_left this _
   exact absurd hlt (not_lt.mpr this)
-
-theorem powerRootRelation_trans_commRing {A : Type} [CommRing A] {a b : ℕ} {H H' G : A[X]}
-    (h1 : ArtinGalois.BImp.IsRootPowerPolynomial a H H') (h2 : ArtinGalois.BImp.IsRootPowerPolynomial b H' G) : ArtinGalois.BImp.IsRootPowerPolynomial (a * b) H G := by
-  obtain ⟨n, M, hM1, hM2⟩ := h1
-  obtain ⟨m, N, hN1, hN2⟩ := h2
-  rcases subsingleton_or_nontrivial A with hA | hA
-  · exact ⟨n, M, hM1, Subsingleton.elim _ _⟩
-  have hnm : n = m := by
-    have := congrArg natDegree (hM2.trans hN1.symm)
-    simpa [Matrix.charpoly_natDegree_eq_dim] using this
-  subst hnm
-  exact ⟨n, M, hM1, by rw [pow_mul, charpoly_pow_eq_ring (M ^ a) N (hM2.trans hN1.symm) b, hN2]⟩
 
 def PwP {A : Type} [CommRing A] (n f : ℕ) (H : A[X]) : A[X] :=
   ∑ k ∈ Finset.range (n + 1), C (MvPolynomial.eval₂ (Int.castRingHom A) (fun i : Fin n => H.coeff i) (Phi n f k)) * X ^ k

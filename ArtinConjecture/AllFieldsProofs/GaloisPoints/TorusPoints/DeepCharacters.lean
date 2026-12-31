@@ -56,15 +56,6 @@ theorem isOpen_modKer_of_zpFinite {G B : Type} [CommGroup G] [TopologicalSpace G
     IsOpen (modKer η (I ^ k) : Set G) :=
   Subgroup.isOpen_mono (by rintro _ ⟨g, rfl⟩; exact pow_mem_modKer hp h1 k g) (IsFiniteZpModule.isOpen_range_pow G k)
 
-theorem isOpen_modKer_of_isCont {G B : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CommRing B] [IsLocalRing B]
-    (χ : G →* Bˣ) (hc : IsCont B fun g => (χ g : B)) (k : ℕ) : IsOpen (modKer χ (maximalIdeal B ^ k) : Set G) := by
-  obtain ⟨N, -, -, c⟩ := hc
-  refine Subgroup.isOpen_of_mem_nhds _ (g := 1) ?_
-  filter_upwards [c k 1] with g hg
-  rw [SetLike.mem_coe, mem_modKer]
-  rw [map_one, Units.val_one, IsLocalRing.ringJacobson_eq_maximalIdeal] at hg
-  exact (Submodule.smul_le.2 fun a ha b _ => Ideal.mul_mem_right b _ ha) hg
-
 variable [Fact p.Prime] {E : ImagQuad p} {F : Fld E}
 
 theorem loc_place (S : F.Lev) (v : F.Prime) {g : 𝔾 p} (hg : g ∈ v.D) : S.loc v.place g = S.incl v (cl v.D Set.univ g) := by

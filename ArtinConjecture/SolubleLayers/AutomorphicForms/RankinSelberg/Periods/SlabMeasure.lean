@@ -22,11 +22,6 @@ theorem exists_emb_chi (_ : Hyps) (g : GlobalChoices k) : ∃ E : _root_.CMBaseC
     rw [← eχ 1, ← hy, ArtinSoluble.X.A12.Norm.chi_psi, g.hψ.1, g.hψ.2 y (((ConjugationFixedPoints.fixed g E).2 y).2 ⟨x, hy.symm⟩)]; rfl
   exact ⟨E', h ▸ eχ⟩
 
-theorem exists_emb (H : Hyps) (g : GlobalChoices k) : ∃ E : _root_.CMBaseChange.Emb F k, ∀ (n : ℕ) (φ : RankinSelbergTheory.G k (n + 1) → ℂ), RankinSelbergTheory.Au φ → ∀ x,
-    (g.Z (n + 1)).WhittakerCoefficientAt (fun y => φ (RamanujanSelberg.AdelicModelIsomorphism.e y)) x = RankinSelbergTheory.PartialWhittakerCoefficient (_root_.CMBaseChange.χa E.δ) 1 φ (RamanujanSelberg.AdelicModelIsomorphism.e x) := by
-  obtain ⟨E, eχ⟩ := exists_emb_chi H g
-  exact ⟨E, fun n φ au x => by rw [← eχ (n + 1)]; exact ArtinSoluble.X.A12.Norm.whittakerCoefficient_eq _ au.inv x⟩
-
 theorem slabPeriod_eq_normOne_period (H : Hyps) {g : GlobalChoices k} (E : _root_.CMBaseChange.Emb F k) {n : ℕ} {d : UnfoldingMeasureData g (n + 1)} (hd : d.IsAdmissibleMeasureData) :
     ∃ (μ : Measure (AutomorphicRepresentationsGL.G1 F (Fin (n + 1)))) (D : Set _) (c : ℂ), μ.IsHaarMeasure ∧ SymplecticTransfer.IsSubgroupFundamentalDomain (AutomorphicRepresentationsGL.Γ1 F (Fin (n + 1))) D μ ∧
       ∀ φ : RankinSelbergTheory.G k (n + 1) → ℂ, RamanujanSelberg.Cb φ → (∀ (t : ℝ) x, φ (AutomorphicRepresentationsGL.scA (AutomorphicRepresentationsGL.aI t) * x) = φ x) →

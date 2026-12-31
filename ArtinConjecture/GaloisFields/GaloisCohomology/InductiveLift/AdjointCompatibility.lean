@@ -32,8 +32,6 @@ instance modA0 : Module (A0 S) (GradedQuotientModule S 𝔟) := (torsA0 S 𝔟).
 theorem quotient_mk_smul_gradedQuotientModule (b : S.B.R) (x : GradedQuotientModule S 𝔟) : (Ideal.Quotient.mk _ b : A0 S) • x = b • x :=
   Module.IsTorsionBySet.mk_smul (torsA0 S 𝔟) b x
 
-theorem finite_gradedQuotientModule (hfin : Module.Finite (OE S.E) (S.B.R ⧸ 𝔟)) : Finite (GradedQuotientModule S 𝔟) := finM S 𝔟 hfin
-
 theorem finite_transitionKernel (hfin : Module.Finite (OE S.E) (S.B.R ⧸ 𝔟)) (hfree : Module.Free (OE S.E) (S.B.R ⧸ 𝔟))
     (k : ℕ) : Finite (TransitionKernel S 𝔟 k (k + S.m)) :=
   have := finM S 𝔟 hfin

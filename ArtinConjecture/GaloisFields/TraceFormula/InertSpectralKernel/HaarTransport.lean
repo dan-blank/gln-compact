@@ -19,9 +19,6 @@ theorem update_eq_inertEquiv (g : GlobalChoices k) (v : (places k).V) (h : ¬ (p
   obtain rfl := idx_eq g v h i
   simp [E_apply, inertPlacePoint]
 
-theorem E_symm_apply (g : GlobalChoices k) (v : (places k).V) (h : ¬ (places k).split v) (n : ℕ)
-    (y : GT (ArtinGalois.AutomorphicHeckeAnalysis.SliceRegularity.PlacesAbove₄ g v) n) : (E g v h n).symm y = y ⟨_, inert_place_mem_placesAbove g v h⟩ := rfl
-
 theorem update_mul_eq_mul_inertEmbed (g : GlobalChoices k) (v : (places k).V) (h : ¬ (places k).split v) (n : ℕ) (y : GT (ArtinGalois.AutomorphicHeckeAnalysis.SliceRegularity.PlacesAbove₄ g v) n)
     (κ : (g.Qi v h).x.G n) :
     Function.update y ⟨_, inert_place_mem_placesAbove g v h⟩ (y ⟨_, inert_place_mem_placesAbove g v h⟩ * κ) = y * inertPlacePoint g v h κ := by

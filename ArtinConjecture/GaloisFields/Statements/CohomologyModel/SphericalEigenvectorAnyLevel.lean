@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.CohomologyModel.SphericalEigenvector
+import ArtinConjecture.GaloisFields.Statements.CohomologyModel.LevelConjugation
 set_option autoImplicit false
 noncomputable section
 namespace ArtinGalois.HarmonicCochainModel

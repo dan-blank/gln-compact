@@ -34,11 +34,6 @@ theorem cont_zero (h : f ∈ 𝔾.D.hol) : Tendsto f ((𝓝 0).comap 𝔾.D.rad)
     exact squeeze_zero_norm le (by
       simpa only [Real.zero_rpow a0] using (tendsto_comap (f := 𝔾.D.rad) (x := 𝓝 0)).rpow_const (.inr (C.Rec.Ser.exponent_nonneg₂ a)))
 
-theorem cont_proj (h : f ∈ 𝔾.D.hol) (i : n) : Tendsto (fun x => f (x i)) (𝔾.nhd n) (𝓝 (f 0)) :=
-  (cont_zero h).comp (tendsto_comap_iff.2 (squeeze_zero (fun _ => norm_nonneg _) (rad_le · i) tendsto_comap))
-
-theorem hol_E (a : Af k) : (fun g => Y.E (a • g)) ∈ 𝔾.D.hol := ((𝔾.smul_mor a).mono le_top).comp_mem (C.Rec.Disc.mem_hol Y.E_mem)
-
 theorem zCoord_mem_hol (b : n × X.Φ) : (zco X Y · b) ∈ (𝔾.ProductDisc n).hol :=
   (𝔾.ProductDisc n).hol.mul_mem (C.Rec.Disc.const_mem trivial) (hol_proj (Y.q_mem b.2) b.1)
 
@@ -181,58 +176,10 @@ def val : ((n × X.Φ → ℂ) → ℂ) →+ ℂ_[p] := (exists_val Y x).choose
 
 theorem Good.val (g : Good Y x N) (m : G ∈ A X n) (e : Eig X N y G) : Val Y x y G (val Y x G) := (exists_val Y x).choose_spec g m e
 
-theorem val_C (a : ℂ) : val Y x (fun _ => a) = X.ι a :=
-  let ⟨_, g⟩ := (good_at Y x).exists; (g.val (G := fun _ => a) ((A X n).algebraMap_mem a) (eig_const a)).uniq (val_const a)
-
 theorem val_mul (a : F ∈ A X n) (b : G ∈ A X n) : val Y x (F * G) = val Y x F * val Y x G := by
   obtain ⟨N, g⟩ := (good_at Y x).exists
   refine eig_ind N a (fun y F a e => ?_) (by simp +contextual [add_mul])
   refine eig_ind N b (fun y' G b e' => ?_) (by simp +contextual [mul_add])
   exact (g.val (mul_mem a b) (e.mul e')).uniq ((g.val a e).mul (g.val b e') a b)
-
-theorem val_smul (m : G ∈ A X n) (a : ℂ) : val Y x (a • G) = X.ι a * val Y x G :=
-  (val_mul (F := fun _ => a) ((A X n).algebraMap_mem a) m).trans (by rw [val_C])
-
-theorem val_le (t : tors L = X.M n) (h : At X.ι L 0 G) : ‖val Y x G‖ ≤ 1 := not_lt.1 fun l => by
-  obtain ⟨N, gd⟩ := (good_at Y x).exists
-  obtain ⟨s, H⟩ := fourier t N
-  have pow (m : ℕ) : ∃ F, At X.ι L 0 F ∧ val Y x G ^ m = val Y x F := by
-    induction m with
-    | zero => exact ⟨_, h.const (δ := 1) (by simp), by simp [val_C]⟩
-    | succ m ih => obtain ⟨F, a, e⟩ := ih; exact ⟨F * G, a.mul h, by rw [pow_succ, e, val_mul (mem_A t a) (mem_A t h)]⟩
-  obtain ⟨m, hm⟩ := pow_unbounded_of_one_lt ‖X.ι s‖ l
-  obtain ⟨F, a, e⟩ := pow m
-  obtain ⟨I, _, y, g, hg, rfl⟩ := H F a
-  rw [← norm_pow, e, map_sum] at hm
-  refine hm.not_ge (IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (norm_nonneg _) fun i _ => ?_)
-  obtain ⟨a, e⟩ := hg i
-  have c : ‖ch Y (-y i) x‖ ≤ 1 := (C.Rec.padicComplexIntegers₄ p).prod_mem fun _ _ => (C.Rec.Disc.mem_int.1 Y.E_mem).2 _
-  rw [val_smul (mem_A t a), norm_mul]
-  refine mul_le_of_le_one_right (norm_nonneg _) ?_
-  simpa [-norm_mul, mul_assoc, coverCharacter_mul_neg] using norm_mul_le_of_le ((gd.1 t a e).tail (by norm_num) (by norm_num) (gd.val (mem_A t a) e) 0) c
-
-theorem val_hol (m : G ∈ A X n) : (val Y · G) ∈ (𝔾.ProductDisc n).hol := C.Rec.Disc.Approx.mem fun ρ h ε ε0 => by
-  obtain ⟨N, gd⟩ := (good n Y h).exists
-  have sum {I : Type} {s : Finset I} {f : I → (n → 𝔾.G) → ℂ_[p]} (h : ∀ i, f i ∈ (𝔾.ProductDisc n).hol) : (fun x => ∑ i ∈ s, f i x) ∈ (𝔾.ProductDisc n).hol :=
-    Finset.sum_fn s f ▸ sum_mem fun i _ => h i
-  have mul {f g} (h : f ∈ (𝔾.ProductDisc n).hol) (k : g ∈ (𝔾.ProductDisc n).hol) : (fun x => f x * g x) ∈ (𝔾.ProductDisc n).hol := mul_mem h k
-  have const {c} : (fun _ => c) ∈ (𝔾.ProductDisc n).hol := C.Rec.Disc.const_mem trivial
-  have hj (r G) : (fun x => jet X.ι (zco X Y x) r G) ∈ (𝔾.ProductDisc n).hol := by
-    induction r generalizing G with
-    | zero => simp only [jet]; exact const
-    | succ r ih => simp only [jet]; exact mul const (sum fun b => mul (zCoord_mem_hol Y b) (ih _))
-  refine eig_ind N m (fun y G m e => ?_) fun F _ G _ ⟨f, a, h⟩ ⟨g, b, k⟩ =>
-    ⟨f + g, (𝔾.ProductDisc n).hol.add_mem a b, fun x l => CMTypeData.TowerAvatar.add_le (h x l) (k x l) _ (by simp; ring)⟩
-  obtain ⟨B, hB⟩ := exists_coeffBound_twist_of_eigen m e
-  obtain ⟨r, hr⟩ := (((tendsto_pow_atTop_nhds_zero_of_lt_one (r := (2⁻¹ : ℝ)) (by norm_num) (by norm_num)).const_mul B).eventually
-    (ge_mem_nhds ((mul_zero B).trans_lt ε0))).exists
-  refine ⟨fun x => (∑ m ∈ .range r, coeff m (tw y (zco X Y x) G)) * ch Y (-y) x, mul (sum fun m => ?_) ?_, fun x l => ?_⟩
-  · simp only [tw, PowerSeries.coeff_mul, coeff_expSeries₃, ser, PowerSeries.coeff_mk]
-    have : (fun x => zco X Y x ⬝ᵥ om X y) ∈ (𝔾.ProductDisc n).hol := sum fun b => mul (zCoord_mem_hol Y b) const
-    exact sum fun i => mul (hj _ _) (mul const (pow_mem (neg_mem this) i.2))
-  · unfold ch; rw [← Finset.prod_fn]; exact prod_mem fun i _ => hol_proj (hol_E Y _) i
-  have c : ‖ch Y (-y) x‖ ≤ 1 := (C.Rec.padicComplexIntegers₄ p).prod_mem fun _ _ => (C.Rec.Disc.mem_int.1 Y.E_mem).2 _
-  simpa only [sub_mul, mul_assoc, coverCharacter_mul_neg, mul_one] using
-    norm_mul_le_of_le (((hB (gd x l).1).tail (by norm_num) (by norm_num) ((gd x l).val m e) r).trans hr) c
 
 end ArtinSoluble.Z.K.ResidueDiscCover.FT

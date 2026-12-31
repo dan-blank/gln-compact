@@ -172,6 +172,4 @@ end ArtinSoluble.X.A12.SupercuspidalFiniteness
 
 namespace ArtinSoluble.X.A12
 theorem supercuspidalFinitenessUniform_holds : ArtinGalois.BaseChangeLemmaOfInputs.SupercuspidalFinitenessUniform := SupercuspidalFiniteness.scFinU
-theorem supercuspidalFiniteness_holds : ArtinGalois.BaseChangeLemmaOfInputs.SupercuspidalFiniteness := fun x n e ω => (supercuspidalFinitenessUniform_holds x n e).imp fun _ h => h ω
-theorem supercuspidalFinitenessOfLLC_holds : ArtinGalois.BaseChangeLemmaOfInputs.SupercuspidalFinitenessOfLLC := fun _ _ => supercuspidalFinitenessUniform_holds
 end ArtinSoluble.X.A12

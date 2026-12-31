@@ -54,10 +54,6 @@ theorem ae_unit : ∀ᶠ w : Pl L in cofinite, SymplecticTransfer.Unram w (psi w
   rw [Units.val_inv_eq_inv_val, map_inv₀, norm_inv] at b
   exact ⟨c, le_antisymm a ((inv_le_one₀ (by simp)).1 b)⟩
 
-theorem ae_unram : ∀ᶠ w in cofinite, Unram E w := (ae_unit E).mono fun w ⟨⟨a, x, b, c⟩, d⟩ =>
-  ⟨fun y h => a (_ * y) (by rwa [norm_mul, d, one_mul]), x / algebraMap L _ E.δ, by rwa [norm_div, d, div_one],
-    by rwa [ψd, AddChar.mulShift_apply, mul_div_cancel₀ _ (E.δ.isUnit.map _).ne_zero]⟩
-
 theorem unramified_integral_eq_asai {v : Pl K} (hv : Spl L v ∨ Ine L v) {W : ∀ w : Pl L, GLv (Fin n) w → ℂ} {α : Pl L → Fin n → ℂ} {ψ : ∀ w : Pl L, AddChar (Fv L w) Circle}
     (cs : ∀ w ∈ placesOver₃ L v, SymplecticTransfer.IsCasselmanShalika (ψ w) (α w) (W w)) (un : ∀ w ∈ placesOver₃ L v, ∀ i, ‖α w i‖ = 1) {s : ℂ} (hs : 0 < s.re) :
     PsiE (rs W v) (fun _ => 1) (SymplecticTransfer.integralVectorIndicator _ v) s = asai α s v := by

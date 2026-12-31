@@ -61,10 +61,6 @@ theorem mem_span_of_mem_closedCone {F : Finset E} {x : E} (h : x ∈ ClosedCone 
   obtain ⟨w, _, rfl⟩ := h
   exact Submodule.sum_mem _ fun v hv => Submodule.smul_mem _ _ (Submodule.subset_span hv)
 
-theorem convex_positiveCone (F : Finset E) : Convex ℝ (PositiveCone₂ F) := by
-  refine convex_iff_forall_pos.2 fun x hx y hy a b ha hb _ => ?_
-  exact add_mem_positiveCone_of_mem_closedCone (smul_mem_positiveCone ha hx) (mem_Cn_of_mem_PC (smul_mem_positiveCone hb hy))
-
 theorem exists_phi {F : Finset E} (h : (0 : E) ∉ affineSpan ℝ (↑F : Set E)) (hn : F.Nonempty) :
     ∃ φ : E →ₗ[ℝ] ℝ, ∀ v ∈ F, φ v = 1 := by
   obtain ⟨v₀, hv₀⟩ := hn
@@ -90,14 +86,6 @@ theorem pos_of_mem_positiveCone {F : Finset E} {φ : E →ₗ[ℝ] ℝ} (hφ : �
     (hx : x ∈ PositiveCone₂ F) : 0 < φ x := by
   obtain ⟨w, hw, rfl⟩ := hx
   rw [phi_sum hφ]; exact Finset.sum_pos hw hn
-
-theorem pos_of_mem_closedCone_of_ne_zero {F : Finset E} {φ : E →ₗ[ℝ] ℝ} (hφ : ∀ v ∈ F, φ v = 1) {x : E}
-    (hx : x ∈ ClosedCone F) (h0 : x ≠ 0) : 0 < φ x := by
-  obtain ⟨w, hw, rfl⟩ := hx
-  rw [phi_sum hφ]
-  refine (Finset.sum_nonneg hw).lt_of_ne' fun he => h0 ?_
-  refine Finset.sum_eq_zero fun v hv => ?_
-  rw [(Finset.sum_eq_zero_iff_of_nonneg hw).1 he v hv, zero_smul]
 
 theorem exists_smul_mem_convexHull_of_mem_closedCone {F : Finset E} {x : E} (hx : x ∈ ClosedCone F) (h0 : x ≠ 0) :
     ∃ t : ℝ, 0 < t ∧ t • x ∈ convexHull ℝ (↑F : Set E) := by

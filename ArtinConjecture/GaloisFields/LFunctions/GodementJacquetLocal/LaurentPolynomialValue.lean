@@ -62,8 +62,6 @@ theorem ev_uniq {e e' : ℤ →₀ ℂ} (h : Far (ev x e) (ev x e')) : e = e' :=
   by_contra hk
   exact mul_ne_zero hk (by simp [w, cpow_eq_zero_iff, q_ne x]) (z k (Finsupp.mem_support_iff.2 hk))
 
-theorem ev_ext {e e' : ℤ →₀ ℂ} (h : ∀ s, ev x e s = ev x e' s) : e = e' := ev_uniq ⟨0, fun s _ => h s⟩
-
 theorem of_quot {P Ψ e : ℂ → ℂ} (h : Quot x P Ψ e) :
     ∃ E : ℤ →₀ ℂ, (∀ s, ev x E s = e s) ∧ Far (fun s => Ψ s * P s) (ev x E) := by
   obtain ⟨⟨p, N, hp⟩, c, hc⟩ := h
@@ -122,24 +120,5 @@ theorem Hyp.exI (H : Hyp L x n σ τ B μ Φ) {φ : Fn x n} (hφ : IsSchwartzVan
   obtain ⟨D⟩ := H.ms
   obtain ⟨E, -, h, -⟩ := H.fe D hφ a b
   exact ⟨E, h, fun e he => isI_unique₂ he h⟩
-
-theorem iOp : IOp := by
-  intro llc gj sph L x n σ τ B μ Φ pos gen haar ne inv dg
-  have H : Hyp L x n σ τ B μ Φ := ⟨llc, gj, pos, gen, haar, ne, inv, dg⟩
-  refine ⟨fun φ a b hφ => H.exI hφ a b, fun hK a b ha hb => ?_, fun D φ a b e e' hφ he he' s => ?_⟩
-  · obtain ⟨c, hc⟩ := sph L x n σ τ B μ Φ a b haar hK inv dg ha hb
-    refine ⟨c, fun s hs => ?_⟩
-    rw [Finsupp.sum_single_index (by simp)]
-    rw [Int.cast_zero, zero_mul, neg_zero, cpow_zero, mul_one]
-    convert hc s hs using 2
-    unfold godementJacquetZeta₂
-    refine integral_congr_ae (Filter.Eventually.of_forall fun g => ?_)
-    beta_reduce
-    by_cases hl : ∀ i j, ‖g.val i j‖ ≤ 1
-    · rw [if_pos hl]
-    · rw [if_neg hl]
-  · obtain ⟨E, E', h, h', hh⟩ := H.fe D hφ a b
-    rw [isI_unique₂ he h, isI_unique₂ he' h']
-    exact hh s
 
 end ArtinGaloisProofs.LaurentPolynomialValue

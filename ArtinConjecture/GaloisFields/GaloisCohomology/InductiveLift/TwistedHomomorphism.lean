@@ -90,12 +90,6 @@ theorem th_mul (u : ℤˣ) (X Y : GL (Fin n) R) : th u (X * Y) = th u X * th u Y
   · rfl
   · exact invTranspose_mul₇ X Y
 
-theorem th_inv (u : ℤˣ) (X : GL (Fin n) R) : th u X⁻¹ = (th u X)⁻¹ := by
-  rw [eq_inv_iff_mul_eq_one, ← th_mul, inv_mul_cancel]
-  unfold th; split_ifs
-  · rfl
-  · ext i j; simp [inverseTranspose₆]
-
 theorem twistedHom_map_one {δ : Qb} {H : Subgroup G} {ρ : Rep n R} (h : IsTwistedGroupHom (chi δ) H ρ) : ρ 1 = 1 := by
   have := h 1 (one_mem _) 1 (one_mem _)
   rw [mul_one, chi_one (by rfl), th_one] at this

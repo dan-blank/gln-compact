@@ -130,11 +130,6 @@ theorem exists_blocks : ∃ (n : ℕ) (v : Fin n → Place p) (a : Fin (2 * half
   refine ⟨n, v, a, hv, fun j => ⟨x j, hc j, hx j, (H j).2 ((Finset.sum_eq_sum_iff_of_le fun j _ => (H j).1).1 ?_ j (Finset.mem_univ j))⟩⟩
   rw [sum_deg hK hv, ← Fintype.card_sigma, Fintype.card_congr (Equiv.sigmaFiberEquiv a), Fintype.card_fin]
 
-theorem detects {h} (hh : h ∈ W.cocycles A T) (h0 : ∀ i, ev (e i) h = 0) : h ∈ trivialOn W.lin (pPlaces p) := by
-  obtain ⟨n, v, a, hv, H⟩ := exists_blocks hK hW inv he
-  choose x hc _ H using H
-  exact (mem_trivialOn_iff hh hv).2 fun j => H j ⟨_, loc_mem hh _⟩ fun i => (lev_loc (hc j i).mem h rfl).trans (h0 i)
-
 theorem exists_dual : ∃ (e' : Fin (2 * half K ν) → Chain K k ν) (n : ℕ) (v : Fin n → Place p), Indep A (W.tate A) e' ∧
     IsReps K (pPlaces p) v ∧ ∀ T, ∀ h ∈ W.cocycles A T, ∀ b ∈ (W.tate A).cocycles A T,
       ∑ j, pair A (loc (v j) h) (loc (v j) b) = ∑ i, ev (e i) h * ev (e' i) b := by

@@ -116,17 +116,6 @@ theorem mem_of_roots {H : Subgroup (FiniteAdeles₈ K)ˣ} (cl : IsClosed (H : Se
       ne (HeightOneSpectrum.ext (w.isMaximal.eq_of_le v.isPrime.ne_top ((lt v).1 l)).symm)
     simp [AdelicRules.ev_idele_ne ne, this]
 
-theorem norm_char {A : Type} [NormedField A] (z : (FiniteAdeles₈ K)ˣ →ₜ* Aˣ) (gl : ∀ x : Kˣ, z (x.map (algebraMap K (FiniteAdeles₈ K)).toMonoidHom) = 1) (y) :
-    ‖(z y : A)‖ = 1 := by
-  let f : (FiniteAdeles₈ K)ˣ →* ℝ := ⟨⟨fun y => ‖(z y : A)‖, by simp⟩, by simp⟩
-  have c : Continuous f := (Units.continuous_val.comp z.continuous).norm
-  obtain ⟨B, hB⟩ := (isCompact_units.image c).bddAbove
-  have le (y) (h : y ∈ units K) : f y ≤ 1 := not_lt.1 fun l =>
-    (pow_unbounded_of_one_lt B l).elim fun n k => k.not_ge (hB ⟨_, pow_mem h n, map_pow _ _ _⟩)
-  exact mem_of_roots (H := f.ker) (isClosed_singleton.preimage c) (fun x => show ‖(z _ : A)‖ = 1 by rw [gl]; simp)
-    (fun y h => (le y h).antisymm ((inv_le_one₀ (z y).norm_pos).1 ((map_inv f y).ge.trans (le _ (inv_mem h)))))
-    (fun y n n0 h => (pow_eq_one_iff_of_nonneg (norm_nonneg (z y : A)) n0).1 ((map_pow f y n).symm.trans h)) y
-
 theorem finite_quot {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {C V : Subgroup G} (c : IsCompact (C : Set G))
     (o : IsOpen (V : Set G)) : Finite (C ⧸ V.subgroupOf C) :=
   have : CompactSpace C := isCompact_iff_compactSpace.1 c

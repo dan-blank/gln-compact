@@ -12,35 +12,6 @@ theorem der_natCast {A R : Type} [CommRing A] [CommRing R] (f : A →+* R) (δ :
   rw [map_one, one_mul, one_mul, left_eq_add] at h
   simpa [h] using map_nsmul δ n 1
 
-theorem der_coef {p : ℕ} [Fact p.Prime] {O R : Type} [CommRing O] [IsCoef p O] [CommRing R] [IsLocalRing R] [IsHausdorff (maximalIdeal R) R]
-    (hp : (p : R) ∈ maximalIdeal R) (f : O →+* R) (δ : O →+ R) (hδ : ∀ a b, δ (a * b) = f a * δ b + f b * δ a) : δ = 0 := by
-  have pw (b : O) : ∀ k : ℕ, δ (b ^ k) = (k : R) * f b ^ (k - 1) * δ b := by
-    intro k
-    induction k with
-    | zero => simpa using der_natCast f δ hδ 1
-    | succ k ih =>
-      rw [pow_succ, hδ, ih, map_pow]
-      obtain _ | k := k
-      · simp
-      · simp only [Nat.add_sub_cancel, pow_succ, Nat.cast_add, Nat.cast_one]; ring
-  have key : ∀ k a, δ a ∈ maximalIdeal R ^ k := by
-    intro k
-    induction k with
-    | zero => simp
-    | succ k ih =>
-      intro a
-      obtain ⟨c, hc⟩ := IsAlgClosed.exists_pow_nat_eq (residue O a) (Fact.out : p.Prime).pos
-      obtain ⟨b, rfl⟩ := residue_surjective c
-      obtain ⟨a₁, ha₁⟩ : (p : O) ∣ a - b ^ p := by
-        rw [← Ideal.mem_span_singleton, ← IsCoef.maximalIdeal_eq, ← residue_eq_zero_iff, map_sub, map_pow, hc, sub_self]
-      have e : δ a = (p : R) * (f b ^ (p - 1) * δ b + δ a₁) := by
-        rw [eq_add_of_sub_eq' ha₁, map_add, pw, hδ, der_natCast f δ hδ, map_natCast]; ring
-      rw [e, pow_succ']
-      exact Ideal.mul_mem_mul hp (Ideal.add_mem _ (Ideal.mul_mem_left _ _ (ih b)) (ih a₁))
-  ext a
-  exact IsHausdorff.haus (I := maximalIdeal R) inferInstance _ fun k => by
-    rw [SModEq.zero, smul_eq_mul, Ideal.mul_top]; exact key k a
-
 theorem exists_isClosed_kills {p : ℕ} [Fact p.Prime] {A B R Γ : Type} [CommRing A] [CA.IsCNL A] [CommRing B] [IsLocalRing B] [CommRing R]
     [CommGroup Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ] [IsFiniteZpModule p Γ]
     (ξ : Derivation ℤ A A) (f : A →+* R) (j : A →+* B) (hj : j.Finite) (hp : (p : B) ∈ maximalIdeal B) (g : B →+* R) (hg : g.comp j = f)

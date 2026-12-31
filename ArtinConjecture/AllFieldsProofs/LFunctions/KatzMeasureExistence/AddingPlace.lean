@@ -46,11 +46,6 @@ theorem gamma_eq {π : Form} {η : AutomorphicRepresentationsGL.Hecke π.K} {k :
   rw [heq s, ← a3]
   exact a2.symm
 
-theorem exists_psi_cond {K : Type} [Field K] [NumberField K] (w : ArtinAllFieldsProofs.Z.FinitePlaceType K) :
-    ∃ d : ℤ, (∀ x ∈ ArtinAllFieldsLemmas.TateLocalFunctionalEquation.B w d, ArtinAllFieldsProofs.Z.localAdditiveCharacter w x = 1) ∧
-      ∃ x ∈ ArtinAllFieldsLemmas.TateLocalFunctionalEquation.B w (d - 1), ArtinAllFieldsProofs.Z.localAdditiveCharacter w x ≠ 1 :=
-  ArtinAllFieldsLemmas.TateLocalFunctionalEquation.exists_cond w
-
 variable {π : Form} {η : AutomorphicRepresentationsGL.Hecke π.K} {k : (π.K →+* ℂ) → ℤ}
 
 theorem image_primeOf (v : QPlace) : π.pl '' primeOf π.G v = {π.pl v} :=

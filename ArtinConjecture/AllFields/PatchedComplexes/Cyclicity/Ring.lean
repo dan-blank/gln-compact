@@ -95,20 +95,6 @@ theorem coinv : IsCM (A ⧸ 𝔞 ⊔ span {u σ}) ∧ Reg (𝔞 ⊔ span {u σ})
   have N := nu_pair hr h.reg_p h.free
   ⟨(cm_half N h.cm).1, reg_col N.2 h.reg_p⟩
 
-theorem cusp (un : IsUnit (dL a)) (hγ : u σ - u a * γ ∈ 𝔞) : IsCM (A ⧸ 𝔞 ⊔ span {γ}) ∧ Reg (𝔞 ⊔ span {γ}) (p : A) ∧
-    (Reg (𝔯 ⊔ span {(p : A), L}) L' → Reg (𝔞 ⊔ span {γ, (p : A)}) (u a)) := by
-  obtain ⟨cm, reg⟩ := h.coinv hr d
-  have P := h.pair a γ un hγ
-  have e : 𝔞 ⊔ span {u σ} ⊔ span {γ} = 𝔞 ⊔ span {γ} := by rw [sup_right_comm, sup_of_mem (OneModule₂.mem_sup.2 ⟨u a, by by_mem hγ⟩)]
-  refine ⟨e ▸ (cm_half P.symm cm).1, e ▸ reg_col P.1 reg, fun r => ?_⟩
-  rw [sup_span_insert, ← e, sup_right_comm]
-  intro z hz
-  obtain ⟨w, hw⟩ := OneModule₂.mem_sup.1 hz
-  have k : 𝔞 ⊔ span {u σ} ⊔ span {(p : A)} ⊔ span {u a} = 𝔯 ⊔ span {(p : A), L} := by rw [sup_right_comm, first_sup h.1 un, sup_span_pair_eq_sup_sup]
-  have := (ann_mod P.2 (reg_col P.1 reg) w).2 (k.ge (r w (mul_mem_of_sup ((first_gamma h.1 un d hγ).le self_mem)
-    (k.le (OneModule₂.mem_sup.2 ⟨z, by by_mem neg_mem hw⟩)))))
-  exact (ann_mod P.1 (reg_col P.2 reg) z).1 (by by_mem add_mem hw this)
-
 theorem flat {G : Type} [CommGroup G] [Finite G] (pg : IsPGroup p G) (χ : G × Multiplicative (ZMod q) →* A)
     (hχ : χ (1, .ofAdd 1) = 1 + u σ) (fl : FlatOver 𝔯 (χ.comp (.inl _ _))) : FlatOver 𝔞 χ := by
   have := Fintype.ofFinite G
@@ -218,10 +204,6 @@ theorem isSimple_map (fl : f.Flat) : IsSimple p σ (𝔯.map f) (f L) (f L') (f 
     simp only [Function.comp_apply, hp, sup_span_insert, map_sup', mem_map_iff_of_faithfullyFlat fl, map_eq_map_iff_of_faithfullyFlat fl, reg_map_iff fl, isCohenMacaulay_quotient_map_iff_of_faithfullyFlat fl, isUnit_map_iff] at h1 h2 h3 h4 h5 h6 ⊢ <;> assumption
 omit [IsCM B] in
 theorem reg_map (fl : f.Flat) : Reg (𝔯.map f) (f L) ↔ Reg 𝔯 L := reg_map_iff fl
-omit [IsCM B] in
-theorem flatOver_map (fl : f.Flat) {G : Type} [CommGroup G] (χ : G →* A) :
-    FlatOver (𝔞.map f) (f.toMonoidHom.comp χ) ↔ FlatOver 𝔞 χ := by
-  rw [FlatOver, FlatOver, RelPerf.lift_comp, ← flat_quotientMap_comp_iff fl]; rfl
 end map
 
 end ArtinAllFields.CyclicPatchedModules

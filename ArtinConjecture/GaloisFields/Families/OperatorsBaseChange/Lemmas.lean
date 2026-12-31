@@ -94,19 +94,6 @@ theorem linear_smul_sub_smul_comp_intertwines {A : Type} [CommRing A] {C : Type*
     (a • U - b • V) ≫ g = g ≫ (a • U' - b • V') := by
   simp only [Preadditive.comp_sub, Preadditive.sub_comp, Linear.comp_smul, Linear.smul_comp, h, h2]
 
-theorem n_perms {A : Type} [CommRing A] {κ : Type} {C : Type*} [Category C] [Preadditive C] [Linear A C] {X : C}
-    (g : X ⟶ X) {b : ℕ} (eR : Equiv.Perm κ) (sP : κ × Fin (b + 2) → A) (sM : κ × Fin (b + 1) → A)
-    (kP : κ × Fin (b + 2) → A) (kM : κ × Fin (b + 1) → A) (P : κ → Fin (b + 2) → (X ⟶ X)) (M : κ → Fin (b + 1) → (X ⟶ X))
-    (hsP : ∀ w i, sP (eR w, i) = sP (w, i)) (hsM : ∀ w i, sM (eR w, i) = sM (w, i))
-    (hkP : ∀ w i, kP (eR w, i) = kP (w, i)) (hkM : ∀ w i, kM (eR w, i) = kM (w, i))
-    (cP : ∀ w i, g ≫ P (eR w) i = P w i ≫ g) (cM : ∀ w i, g ≫ M (eR w) i = M w i ≫ g) :
-    (∀ w i, (sP (w, i) • P w i - kP (w, i) • 𝟙 X) ≫ g = g ≫ (sP (eR w, i) • P (eR w) i - kP (eR w, i) • 𝟙 X)) ∧
-      ∀ w i, (sM (w, i) • M w i - kM (w, i) • P w ⟨b + 1, Nat.lt_succ_self _⟩) ≫ g =
-        g ≫ (sM (eR w, i) • M (eR w) i - kM (eR w, i) • P (eR w) ⟨b + 1, Nat.lt_succ_self _⟩) := by
-  refine ⟨fun w i => ?_, fun w i => ?_⟩
-  · rw [hsP, hkP]; exact linear_smul_sub_id_comp_intertwines g _ _ _ _ (cP w i)
-  · rw [hsM, hkM]; exact linear_smul_sub_smul_comp_intertwines g _ _ _ _ _ _ (cM w i) (cP w _)
-
 theorem cochain_smul_sub_id_comp_intertwines {A : Type} [CommRing A] {X : CochainComplex (ModuleCat.{0} A) ℕ}
     (g U U' : X ⟶ X) (a b : A) (h : g ≫ U' = U ≫ g) :
     (a • U - b • 𝟙 X) ≫ g = g ≫ (a • U' - b • 𝟙 X) :=

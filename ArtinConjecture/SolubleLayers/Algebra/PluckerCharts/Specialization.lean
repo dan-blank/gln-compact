@@ -15,9 +15,6 @@ def fracRange (e : A →+* 𝔬) : Subring 𝔬 where
   add_mem' := fun ⟨d, hd, a, h⟩ ⟨d', hd', a', h'⟩ => ⟨d * d', mul_mem hd hd', d' * a + d * a', by
     simp only [map_mul, map_add, ← h, ← h']; ring⟩
 
-lemma specialize_mono {𝓖 𝓖' : Submodule 𝔬 (κ → 𝔬)} (h : 𝓖 ≤ 𝓖') : specialize e π 𝓖 ≤ specialize e π 𝓖' :=
-  Submodule.span_mono fun _ ⟨v, hv, hx⟩ => ⟨v, h hv, hx⟩
-
 lemma comp_mem_specialize {𝓖 : Submodule 𝔬 (κ → 𝔬)} {𝓖' : Submodule 𝔬 (κ' → 𝔬)} (φ : κ' → κ)
     (h : ∀ v ∈ 𝓖, v ∘ φ ∈ 𝓖') {x : κ → O} (hx : x ∈ specialize e π 𝓖) : x ∘ φ ∈ specialize e π 𝓖' := by
   refine (Submodule.span_le (p := (specialize e π 𝓖').comap (LinearMap.funLeft O O φ))).2 ?_ hx

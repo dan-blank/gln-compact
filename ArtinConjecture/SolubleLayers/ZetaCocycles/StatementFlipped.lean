@@ -161,46 +161,4 @@ structure Boundary where
 
 end Flipped
 
-def Family.HasFlipped (X : Family B L A) (𝒞 : Coeffs B) (F : Flip B) (k : GQ → Finset ℤ) : Prop :=
-  ∃ Θ : Flipped X 𝒞 F k, Nonempty Θ.Boundary
-
-structure FlippedJetIdentities (𝒞 : Coeffs B) (F : Flip B) : Prop where
-  one : ∀ (L : LimitField p) (A : Type) [CommRing A] (X : Family B L A) k x (E : IntermediateField ℚ_[p] ℂ_[p]),
-    FiniteDimensional ℚ_[p] E → X.Flippable 𝒞 F k → X.pts = {x} →
-    (∀ᶠ m in NatHyperfilter, ∀ᶠ v in almostAll, ∀ i, ((X.π x m).H B.ι v).coeff i ∈ E) →
-    (∀ z, z ∈ x.range ↔ ∃ c, HasLim c z ∧ ∀ m, c m ∈ WittSubring p ⊔ Subring.closure {a | a ∈ E ∧ ‖a‖ ≤ 1}) →
-    X.HasFlipped 𝒞 F k
-  unique : ∀ (L : LimitField p) (A A' : Type) [CommRing A] [CommRing A'] (X : Family B L A) (X' : Family B L A') k
-    (Θ : Flipped X 𝒞 F k) (Θ' : Flipped X' 𝒞 F k) (y : A →+* 𝒞.C) (y' : A' →+* 𝒞.C),
-    𝒞.emb.comp y ∈ X.pts → 𝒞.emb.comp y' ∈ X'.pts →
-    (∀ᶠ m in NatHyperfilter, (X.π (𝒞.emb.comp y) m).IsConj 1 (X'.π (𝒞.emb.comp y') m)) →
-    ∀ τ S χ, IsLevel L S → X.S₀ ⊆ S → X'.S₀ ⊆ S → F.MemTwistComponent k τ S χ →
-    ∀ f : Cl L.toSubgroup (S \ F.mix) → PadicAlgCl p, Continuous f →
-      Θ.val y τ S χ (f ∘ toCl _ _) = Θ'.val y' τ S χ (f ∘ toCl _ _)
-  norm : ∀ (L : LimitField p) (A : Type) [CommRing A] (X : Family B L A) k (Θ : Flipped X 𝒞 F k) τ S χ,
-    IsLevel L S → X.S₀ ⊆ S → F.MemTwistComponent k τ S χ → ∀ w ∉ S, ∀ φ : L.toSubgroup, w.IsFrob L φ →
-    ∀ f : Cl L.toSubgroup (S \ F.mix) → PadicAlgCl p, Continuous f → ∀ y : A → 𝒞.C, X.IsLin 𝒞 y →
-      Θ.val y τ (S ∪ w.prime L) χ (f ∘ toCl _ _) = ∑ j ∈ Finset.range (X.N + 1), (χ φ : PadicAlgCl p) ^ j •
-        Θ.val (fun a => y ((X.H w).coeff j * a)) τ S χ fun g => f (toCl _ _ (φ ^ j * g))
-  artin : ∀ (L L₁ : LimitField p) (ι : L₁.toSubgroup →ₜ* L.toSubgroup), (∀ g, (ι g : 𝔾 p) = g) →
-    ∀ (A A₁ : Type) [CommRing A] [CommRing A₁] (X : Family B L A) (X₁ : Family B L₁ A₁) k (Θ : Flipped X 𝒞 F k)
-    (Θ₁ : Flipped X₁ 𝒞 F k) (j : A₁ →+* A), X.OnOpen X₁ j Form.IsBC →
-    ∀ (I : Type) [Fintype I] (α : I → Twist L), Fintype.card I = L₁.toSubgroup.relIndex L → (∀ i g, α i (ι g) = 1) →
-    Function.Injective α → ∃ u : 𝒞.C, u ^ 4 = 1 ∧ (Odd (Fintype.card I) → u = 1) ∧
-    ∀ τ S χ, IsLevel L S → X.S₀ ⊆ S → X₁.S₀ ⊆ S → UnramOutside L L₁ S ∨ (Fintype.card I).Prime → F.MemTwistComponent k τ S χ →
-    ∀ (σ : Type) [Fintype σ] (t : Coords L σ), UnrOut (S \ F.mix) t →
-    ∀ (J : Type) [NormedCommRing J] [NormedAlgebra 𝒞.C J] (y : A →+* J), X.IsLin 𝒞 y →
-      Θ₁.series (y.comp j) τ S (χ.comp ι) (t.comp ι) =
-        u • ∏ i, Θ.series y τ (S ∪ {w | ∃ g : L.toSubgroup, ↑g ∈ w.I ∧ α i g ≠ 1}) (χ * α i) t
-  invariant : ∀ (L L₁ : LimitField p) (a : 𝔾 p) (ι : L₁.toSubgroup →ₜ* L₁.toSubgroup), toAbsoluteGalois p a ∈ F.k →
-    (∀ g, (ι g : 𝔾 p) = a * g * a⁻¹) →
-    ∀ (A A₁ : Type) [CommRing A] [CommRing A₁] (X : Family B L A) (X₁ : Family B L₁ A₁) k (Θ₁ : Flipped X₁ 𝒞 F k)
-    (j : A₁ →+* A), X.Flippable 𝒞 F k → X.OnOpen X₁ j (fun _ π => π.IsConj (toAbsoluteGalois p a) π) →
-    ∀ τ S χ, IsLevel L₁ S → X₁.S₀ ⊆ S → (∀ w, a • w ∈ S ↔ w ∈ S) → F.MemTwistComponent k τ S χ →
-    ∀ f : Cl L₁.toSubgroup (S \ F.mix) → PadicAlgCl p, Continuous f → ∀ y : A → 𝒞.C, X.IsLin 𝒞 y →
-      Θ₁.val (y ∘ j) τ S (χ.comp ι) (f ∘ toCl _ _ ∘ ι) = Θ₁.val (y ∘ j) τ S χ (f ∘ toCl _ _)
-  val_ind : ∀ G G₁ : Subgroup GQ, G ≤ F.k → ∃ u : ℂ_[p], u ^ 4 = 1 ∧ ∀ τ (π π₁ : Form) S, F.Induces τ → π.G = G →
-    π₁.G = G₁ → π.IsInd π₁ → π.Critical (F.type τ) → B.IsModulus false G S (B.P false) →
-      F.Val τ π₁ S = u ^ π₁.N * F.Val τ π S
-
 end ArtinSoluble.Z

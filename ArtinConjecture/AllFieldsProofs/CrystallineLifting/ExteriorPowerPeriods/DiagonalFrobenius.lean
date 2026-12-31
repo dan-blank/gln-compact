@@ -15,8 +15,6 @@ theorem frobenius_iterate_mul (f : ℕ) (a b : EichlerShimuraIwahori.BQ p) : Ten
 
 theorem frobenius_iterate_algebraMap₃ (f : ℕ) (a : Qp p) : TensorFrobenius₂^[f] (aQ a) = aQ a := Function.iterate_fixed (AlgHom.commutes _ a) f
 
-theorem galois_algebraMap_period (g : Γ p) (a : Qp p) : TensorGaloisAction₂ g (aQ a) = aQ a := AlgHom.commutes _ a
-
 theorem Sg_Ph_comm (g : Γ p) (x : EichlerShimuraIwahori.BQ p) (hc : ∀ y : Bcris p, σB g (φB y) = φB (σB g y)) :
     TensorGaloisAction₂ g (TensorFrobenius₂ x) = TensorFrobenius₂ (TensorGaloisAction₂ g x) := by
   induction x using TensorProduct.induction_on with

@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.HeckeAlgebras.BernsteinTypes.ToralTypeStatements
+import ArtinConjecture.GaloisFields.HeckeAlgebras.BernsteinTypes.PrincipalCongruenceTypes
 import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.CountOperators
 set_option autoImplicit false
 open CategoryTheory Matrix

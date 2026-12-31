@@ -19,6 +19,4 @@ def S1DeepIso : Prop := ChartZeroIn → ∀ (p : ℕ) [Fact p.Prime] (D : Settin
     ∀ k : FixedTameHeckeIndex S, heckeW 𝔫 S (L.f.comp (Sh.lim L.B)) Tw k ≫ e.hom =
       e.hom ≫ towerHeckeOperator 𝔫 S (L.f.comp (Sh.lim L.B)) ((𝔫.charted L.y.st).obj Tw) k
 
-def S1DeepJ : Prop := S1DeepTransfer → S1DeepIso → S1Deep
-
 end ArtinAllFieldsProofs.EfAuto.AlgebraicModule.DeepPrimesStatements

@@ -13,11 +13,6 @@ theorem mem_integerRing_of_norm_le_one {c : ArtinGalois.Fam.Coef B} {x : DworkFa
     show (Valued.v : Valuation (DworkFamily.St.Ql B.p) NNReal) x ≤ 1
     exact_mod_cast h2⟩
 
-theorem norm_coe_integer_le_one₄ {c : ArtinGalois.Fam.Coef B} (o : c.O) : ‖(o : DworkFamily.St.Ql B.p)‖ ≤ 1 := by
-  have h := Subring.mem_inf.1 o.2
-  have h2 : (Valued.v : Valuation (DworkFamily.St.Ql B.p) NNReal) o ≤ 1 := h.2
-  exact_mod_cast h2
-
 theorem coe_integer_mem_coefficientField {c : ArtinGalois.Fam.Coef B} (o : c.O) : (o : DworkFamily.St.Ql B.p) ∈ c.Ep := by
   exact (Subring.mem_inf.1 o.2).1
 

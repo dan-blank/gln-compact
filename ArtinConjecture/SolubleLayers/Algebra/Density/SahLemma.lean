@@ -122,25 +122,6 @@ theorem SahLemmaHypotheses.exists_two_ne_zero (h2 : (2 : κ) ≠ 0) (S : SahLemm
   simp only [one_mul, mul_assoc, S.cocycle_mul hh hγ, S'.cocycle_mul hh' hγ, map_add] at e0 e1 e2
   exact mul_ne_zero h2 (mul_ne_zero ha hb) (by linear_combination e0 - 2 * e1 + e2)
 
-theorem SahLemmaHypotheses.exists_pairing_ne_zero (S : SahLemmaHypotheses ρ H) (S' : SahLemmaHypotheses ρ' H) {z : G} {ζ ζ' : κ}
-    (hz : ∀ v, ρ z v = ζ • v) (hz' : ∀ v, ρ' z v = ζ' • v) (hζ : ζ ≠ ζ')
-    (hh : ∀ a b, h (a * b) = h a + ρ a (h b)) (hh' : ∀ a b, h' (a * b) = h' a + ρ' a (h' b))
-    (h0 : ¬ ∃ v, ∀ g, h g = ρ g v - v) (h0' : ¬ ∃ v, ∀ g, h' g = ρ' g v - v)
-    {B : V →ₗ[κ] V' →ₗ[κ] κ} (hB : B ≠ 0) : ∃ γ ∈ H, B (h γ) (h' γ) ≠ 0 := by
-  obtain ⟨v, hv⟩ : ∃ v, B v ≠ 0 := DFunLike.ne_iff.1 hB
-  obtain ⟨y, hy, ay⟩ := S'.exists_ne_zero hh' h0' hv
-  obtain ⟨x, hx, ax⟩ := S.exists_ne_zero hh h0 (ℓ := B.flip (h' y)) (DFunLike.ne_iff.2 ⟨v, ay⟩)
-  by_contra! hc
-  have key : ∀ x ∈ H, B (h x) (h' y) + B (h y) (h' x) = 0 := fun x hx => by
-    have := hc _ (mul_mem hx hy)
-    simp only [S.cocycle_mul hh hx, S'.cocycle_mul hh' hx, map_add, LinearMap.add_apply] at this
-    linear_combination this - hc x hx - hc y hy
-  have e := key _ (S.normal.conj_mem x hx z)
-  simp only [cocycle_conj hh (S.trivial x hx), cocycle_conj hh' (S'.trivial x hx), hz, hz', map_smul,
-    LinearMap.smul_apply, smul_eq_mul] at e
-  exact mul_ne_zero (sub_ne_zero.2 hζ) ax (by
-    rw [LinearMap.flip_apply]; linear_combination e - ζ' * key x hx)
-
 theorem scalar_pow {z : G} {ζ : κ} (hz : ∀ v, ρ z v = ζ • v) (n : ℕ) (v : V) :
     ρ (z ^ n) v = ζ ^ n • v := by
   induction n with
@@ -157,21 +138,6 @@ theorem scalar_pow_injective {z : G} {ζ : κ} (hz : ∀ v, ρ z v = ζ • v) (
   intro a b hab
   exact injective_pow_iff_not_isOfFinOrder.2 (fun h => hζ ((Units.coeHom κ).isOfFinOrder h))
     (Units.ext (by simpa using hab))
-
-theorem SahLemmaHypotheses.moves_split (S : SahLemmaHypotheses ρ H) {z : G} {ζ : κ} (hz : ∀ v, ρ z v = ζ • v)
-    (hζ : ¬ IsOfFinOrder ζ) (hh : ∀ a b, h (a * b) = h a + ρ a (h b))
-    (h0 : ¬ ∃ v, ∀ g, h g = ρ g v - v) {ℓ : V →ₗ[κ] κ} (hℓ : ℓ ≠ 0) (g : G) :
-    Moves H fun γ => ℓ (h (γ * g)) := by
-  constructor
-  · intro γ hγ δ hδ
-    simp only [mul_assoc, one_mul, S.cocycle_mul hh hγ, S.cocycle_mul hh hδ, map_add]; ring
-  obtain ⟨x, hx, ax⟩ := S.exists_ne_zero hh h0 hℓ
-  refine Set.infinite_of_injective_forall_mem (f := fun n : ℕ => ζ ^ n * ℓ (h x) + ℓ (h g))
-    (fun a b hab => scalar_pow_injective hz hζ hℓ (by simpa [ax] using hab)) fun n => ?_
-  have hm := S.normal.conj_mem x hx (z ^ n)
-  refine ⟨_, hm, ?_⟩
-  simp only [S.cocycle_mul hh hm, cocycle_conj hh (S.trivial x hx), scalar_pow hz, map_add, map_smul,
-    smul_eq_mul]
 
 theorem SahLemmaHypotheses.moves_inert (S : SahLemmaHypotheses ρ H) (θ : G →* G) (hθ : ∀ γ ∈ H, θ γ ∈ H) {z : G} {ζ ζ' : κ}
     (hz : ∀ v, ρ z v = ζ • v) (hz' : ∀ v, ρ (θ z) v = ζ' • v) (hζ : ¬ IsOfFinOrder ζ) (hne : ζ ≠ ζ')

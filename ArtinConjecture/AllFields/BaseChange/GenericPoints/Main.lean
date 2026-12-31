@@ -83,16 +83,6 @@ theorem Gen.link_above (P : Th.ComplexesTheorems) (h : IsTowerSeed S ψ ξ x.cen
 variable (P : Th.ComplexesTheorems) (hx : S.IsChart x) (hy : RingHom.ker y = Th.sheet x ⊔ Ideal.span {(p : R)})
 include P hx hy
 
-theorem cuts_generic (le : F' ≤ F) (hS : S.Large) (hS' : (S.above le).Large) (hs : (S.above le).IsSeedPt (bc x le).centre)
-    (hU : ∀ a ∈ S.U, ∃ b ∈ (S.above le).U, (S.above le).mapH S le b = a ^ p ^ n)
-    (A : Fin (N + 1) → Set (S.above le).H) (m r : Fin (N + 1) → ℕ) (h0 : CutsCl _ (A 0) (m 0) (r 0))
-    (h : ∀ i j, i < j → ∀ 𝔭, 𝔭 = (S.above le).ratios (bc x le).centre i j → (S.above le).zeta ∈ 𝔭 →
-      (∃ a ∈ (S.above le).U, a ∈ A j ∧ (S.above le).zetaDifferential ((S.above le).kummerClass a) ∉ 𝔭) ∧
-      ∃ a ∈ (S.above le).U, a ∈ A j ∧ IsOfFinOrder ((S.above le).mapH S le a) ∧ CutsLink _ 𝔭 a (A j) (m j) (r j)) :
-    Cuts ((Th.sheet (bc x le).taylor).map (mapCoeff _ y) ⊔ augIdeal Ω (⋃ j, (S.above le).emb j '' A j)) (∑ j, m j) (∏ j, r j) :=
-  Gen.bounds P hx hy hS hS' _ hs (fun _ => Gen.norm_U le) hU (⋃ j, (S.above le).emb j '' A j) A
-    (fun j b hb => Set.mem_iUnion.2 ⟨j, b, hb, rfl⟩) m r h0 h
-
 variable (h : IsTowerSeed S ψ ξ x.centre)
 include h
 

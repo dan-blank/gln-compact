@@ -139,9 +139,6 @@ theorem Coords.T_add (x y : MC.𝕆 B) : C.T (x + y) = C.T x + C.T y := by
 
 theorem Coords.T_zero : C.T 0 = 0 := by simp [Coords.T]
 
-theorem Coords.T_mem (x : MC.𝕆 B) : C.T x ∈ PureTensorSpan₃ (Submodule.span E.Λ (Set.range C.r)) :=
-  Submodule.sum_mem _ fun j _ => Submodule.subset_span ⟨C.r j, Submodule.subset_span ⟨j, rfl⟩, _, rfl⟩
-
 theorem exists_trunc {A : Type} [CommRing A] [IsCNL A] (x : MC.𝕆 A) (N : ℕ) : ∃ a : ℤ, ∀ i < a, MC.𝕆.coeff i x ∈ maximalIdeal A ^ N := by
   obtain ⟨a, ha⟩ := Filter.eventually_atBot.1 (MC.𝕆.exists_iff.1 ⟨x, fun _ => rfl⟩ N)
   exact ⟨a, fun i hi => ha i hi.le⟩
@@ -233,53 +230,12 @@ theorem Coords.Co_S (Fq : Q → R) (z : MonoidAlgebra (MC.𝕆 B) Q) (k : ℤ) :
   refine Finset.sum_congr rfl fun q _ => ?_
   rw [Co_mul_left, C.Co_T]
 
-theorem Coords.Co_S_mul [CommGroup Q] (Fq : Q → R) {I : Ideal E.Λ} {N : Submodule E.Λ R}
-    (h : ∀ q q', Fq (q * q') - Fq q * Fq q' ∈ I • N) (z z' : MonoidAlgebra (MC.𝕆 B) Q) (k : ℤ) :
-    TensorCoefficients (C.S Fq (z * z')) k - TensorCoefficients (C.S Fq z * C.S Fq z') k ∈ I • (N * C.M) := by
-  induction z using MonoidAlgebra.induction_linear with
-  | zero => simp [C.S_zero]
-  | add x y hx hy =>
-    rw [add_mul, C.S_add, C.S_add, add_mul, map_add, map_add, Pi.add_apply, Pi.add_apply, add_sub_add_comm]
-    exact Submodule.add_mem _ hx hy
-  | single q r =>
-    induction z' using MonoidAlgebra.induction_linear with
-    | zero => simp [C.S_zero]
-    | add x y hx hy =>
-      rw [mul_add, C.S_add, C.S_add, mul_add, map_add, map_add, Pi.add_apply, Pi.add_apply, add_sub_add_comm]
-      exact Submodule.add_mem _ hx hy
-    | single q' r' =>
-      rw [MonoidAlgebra.single_mul_single, C.S_single, C.S_single, C.S_single]
-      have e : (Fq q ⊗ₜ (1 : MC.𝕆 E.Λ)) * C.T r * ((Fq q' ⊗ₜ (1 : MC.𝕆 E.Λ)) * C.T r') =
-          ((Fq q * Fq q') ⊗ₜ (1 : MC.𝕆 E.Λ)) * (C.T r * C.T r') := by
-        rw [show ((Fq q * Fq q') ⊗ₜ[E.Λ] (1 : MC.𝕆 E.Λ)) = (Fq q ⊗ₜ[E.Λ] (1 : MC.𝕆 E.Λ)) * (Fq q' ⊗ₜ[E.Λ] (1 : MC.𝕆 E.Λ)) by
-          rw [Algebra.TensorProduct.tmul_mul_tmul, one_mul]]
-        ring
-      rw [e, Co_mul_left, Co_mul_left, C.Co_T_mul, ← C.Co_T, ← sub_mul]
-      have hm := C.mem (MC.𝕆.coeff k (r * r'))
-      rw [← C.Co_T] at hm
-      have hx := h q q'
-      generalize Fq (q * q') - Fq q * Fq q' = x at hx
-      generalize TensorCoefficients (C.T (r * r')) k = m at hm
-      exact Submodule.smul_induction_on (p := fun z => z * m ∈ I • (N * C.M)) hx
-        (fun a ha n hn => by rw [smul_mul_assoc]; exact Submodule.smul_mem_smul ha (Submodule.mul_mem_mul hn hm))
-        (fun z z' hz hz' => by rw [add_mul]; exact Submodule.add_mem _ hz hz')
 end S
 
 section Lim
 attribute [local instance] Coords.fin
 variable {O : Type} [CommRing O] {E : Scal O} {R : ArtinLocalAlgebra E.κ} {B : Type} [CommRing B] [IsCNL B]
 variable {φ : B →+* R} (C : Coords φ) {G : Type} [CommGroup G] [TopologicalSpace G]
-
-theorem Coords.S_mem {Q : Type} (Fq : Q → R) {N : Submodule E.Λ R} (hF : ∀ q, Fq q ∈ N) (z : MonoidAlgebra (MC.𝕆 B) Q) :
-    C.S Fq z ∈ PureTensorSpan₃ (N * Submodule.span E.Λ (Set.range C.r)) := by
-  unfold Coords.S
-  refine Submodule.sum_mem _ fun q _ => ?_
-  unfold Coords.T
-  beta_reduce
-  rw [Finset.mul_sum]
-  refine Submodule.sum_mem _ fun j _ => ?_
-  rw [Algebra.TensorProduct.tmul_mul_tmul, one_mul]
-  exact Submodule.subset_span ⟨_, Submodule.mul_mem_mul (hF q) (Submodule.subset_span ⟨j, rfl⟩), _, rfl⟩
 
 theorem riemannSum_aMap_eq_sum (h : G → E.Λ) (ψ : B →+ E.Λ) (hψ : IsAdicContinuousAdd ψ) (θ : MC.𝔸 B G) (U : OpenSubgroup G) :
     rs h (aMap (oMap ψ hψ) θ) U = (Iwasawa.proj U θ).coeff.sum fun q x => h q.out • oMap ψ hψ x := by

@@ -39,11 +39,6 @@ theorem eps_small {g : PadicHodge.Γ p} (h : (p : ℤ_[p]) ∣ (epsL g : ℤ_[p]
   · rw [zpow_neg, zpow_natCast, Units.val_inv_eq_inv_val, Units.val_pow_eq_pow_val]
     exact norm_inv_sub_one norm_p_lt.1 (norm_pow_sub_one norm_p_lt.1 (norm_nonneg _) b k)
 
-theorem norm_le_one_of_small {a : PadicHodge.Qp p} (h : ‖a - 1‖ ≤ ‖(p : PadicHodge.Qp p)‖) : ‖a‖ ≤ 1 := by
-  have := IsUltrametricDist.norm_add_le_max (a - 1) 1
-  simp only [sub_add_cancel, norm_one] at this
-  exact this.trans (max_le (h.trans norm_p_lt.1.le) le_rfl)
-
 theorem bounded {V : PadicHodge.LRep p (n + 1)} (h : PadicHodge.IsRepL (H0 p) V) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ g ∈ H0 p, ∀ i j, ‖(V g).val i j‖ ≤ B := by
   have hc : IsCompact (H0 p : Set (PadicHodge.Γ p)) := ((H0 p).isClosed_of_isOpen isOpen_H0).isCompact

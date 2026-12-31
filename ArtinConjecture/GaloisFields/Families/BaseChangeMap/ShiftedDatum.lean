@@ -75,8 +75,6 @@ theorem shiftedDatumLiesOver_sm (hev : ∀ᶠ n in NatHyperfilter₂, σ n = n) 
   simp only [RingHom.coe_comp, Function.comp_apply, ArtinSoluble.Iwasawa.mapCoeff_id]
   exact ArtinSoluble.Iwasawa.push_id s
 
-theorem shiftedDatumLiesOver_norm_fst (hev : ∀ᶠ n in NatHyperfilter₂, σ n = n) (g : WeightGroup D) : ((shiftedDatumLiesOver D S'' h'' σ hσ hle hq'' hev).ν (g, 1)).1 = g := rfl
-
 theorem badPrimes_le_subsequence : ContainsBadPlacesAbove D (sq D S'' h'' σ hσ hle hq'') := fun v' v ho hv => by
   obtain rfl := ArtinGaloisProofs.DescentQuadraticField.eq_of_over_self (F := D.F) ho
   exact h'' hv

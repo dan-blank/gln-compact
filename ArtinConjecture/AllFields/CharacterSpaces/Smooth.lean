@@ -230,12 +230,6 @@ theorem exists_lift (h : Th.IsPointOfSheet x) (ha : ∀ j, S.IsChartUnit x.centr
   exact ⟨_, ⟨near, by rw [P.sheet_map c.near near, ← Ideal.map_map, Ideal.map_quotient_self, Ideal.map_bot]⟩, eq,
     fun j => by rw [← h₂, map_sub, map_sub, map_one, map_one]; rfl⟩
 
-theorem tanDim_eq (h : S.IsChart x) {K : Type} [Field K] [CharP K p] (z : R ⧸ Th.sheet x →+* K) :
-    tanDim z + n = (n + 1) * Module.finrank ℤ_[p] (S.homs ℤ_[p]) := by
-  choose a _ ha using fun j : Fin n => exists_isT P.hasSplitArtinAndInjectiveUnits₂ h.near.seed j.succ
-  obtain ⟨m, y, hm, hy⟩ := P.exists_coord h ha
-  rw [hy.tanDim_eq, ← hm, Fintype.card_sum, Fintype.card_fin, Fintype.card_fin]; omega
-
 theorem exists_powerSeries (h : S.IsChart x) [CA.IsCNL R] (ha : ∀ j, S.IsChartUnit x.centre j.succ (a j)) (W : Type) [CommRing W] [IsCoef p W]
     [Algebra W R] (hW : Function.Surjective ((residue R).comp (algebraMap W R))) :
     ∃ (m : ℕ) (e : (R ⧸ Th.sheet x) ≃ₐ[W] MvPowerSeries (Fin n ⊕ Fin m) W), m + 2 * n = (n + 1) * Module.finrank ℤ_[p] (S.homs ℤ_[p]) ∧

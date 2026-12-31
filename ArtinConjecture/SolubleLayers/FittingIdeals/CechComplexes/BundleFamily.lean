@@ -81,7 +81,5 @@ noncomputable abbrev bundles : X.Bundles := ⟨C.W, C.W_le, C.splitOn, C.enlarge
 
 noncomputable abbrev glue := C.bundles.glue K
 
-theorem glue_hyp (lam : ℤ_[p]ˣ) : Glue.Family.Hyp (F := D.frame X.n lam) (C.glue K) p := C.bundles.glue_hyp K lam
-
 end Slice.LagrangianModules
 end ArtinSoluble.R

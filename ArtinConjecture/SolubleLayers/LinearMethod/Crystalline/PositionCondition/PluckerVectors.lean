@@ -19,10 +19,6 @@ theorem map_plucker₂ (f : R →+* R') : f (pl y I) = pl (fun k ω => f (y k ω
 theorem plucker_linearCombination (c : Matrix σ σ R) : pl (fun k => ∑ j, c k j • y j) I = c.det * pl y I := by
   rw [pl, pl, mul_comm, ← c.det_transpose, ← det_mul]; congr 1; ext; simp [Matrix.mul_apply, mul_comm]
 
-theorem exists_pl_eq_mul_of_mem_span (h : ∀ k, y' k ∈ Submodule.span R (.range y)) : ∃ u, ∀ I, pl y' I = u * pl y I := by
-  choose c e using fun k => (Submodule.mem_span_range_iff_exists_fun R).1 (h k)
-  exact ⟨_, fun I => funext e ▸ plucker_linearCombination (of c)⟩
-
 theorem plucker_smul₂ (c : R) : pl (fun k => c • y k) I = c ^ Fintype.card σ * pl y I := det_smul (of fun l k => y k (I l)) c
 
 theorem plucker_mulVec [Fintype Ω] (M : Matrix ι Ω R) (I) : pl (fun k => M *ᵥ y k) I = ∑ J, (∏ l, M (I l) (J l)) * pl y J := by

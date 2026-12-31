@@ -86,13 +86,6 @@ def wt (w : Shuffle₂ n i) : ℕ := ∑ a : {a : Fin n // a.val < i}, (w.1 a.1)
 def mu (w : Shuffle₂ n i) (g : GL (Fin n) x.K) : x.K :=
   (g.val.submatrix (fun a : {a : Fin n // a.val < i} => w.1 a.1) (fun a => a.1)).det
 
-theorem mu_self (w : Shuffle₂ n i) : mu (x := x) w (P0 w.1) = 1 := by
-  unfold mu
-  rw [← Matrix.det_one (R := x.K) (n := {a : Fin n // a.val < i})]
-  congr 1
-  ext a c
-  simp [P0, SymplecticTransfer.permGL, Matrix.one_apply, Subtype.ext_iff]
-
 theorem uni_col (u : RamanujanSelberg.Blk n i → x.K) (d c : Fin n) (hc : c.val < i) :
     (RamanujanSelberg.uni u).val d c = if d = c then 1 else 0 := by
   rw [ArtinGaloisProofs.f43.uni_val u, Matrix.add_apply, Matrix.one_apply]

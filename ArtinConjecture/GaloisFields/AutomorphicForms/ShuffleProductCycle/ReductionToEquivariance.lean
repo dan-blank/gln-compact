@@ -14,9 +14,4 @@ theorem cyc2H_of2 (hC : ConeVar) (he : PrismEquivariant) : ArtinGalois.QuotientS
   cyc2H_of (gaussRay_of hC gaussInt_holds) he
 
 
-theorem cyc2H_of3 (hC : ConeVar) (he : SideEqv) : ArtinGalois.QuotientStokesForms.LinearConeReplacementOfHolomorphic := by
-  unfold ArtinGalois.QuotientStokesForms.LinearConeReplacementOfHolomorphic
-  intro hH0
-  exact cyc2P_of4 (smoothClosedRayForm_of_holomorphic_smooth hH0) (gaussRay_of hC gaussInt_holds) (sideLin_of prismLinear_holds) he
-
 end ArtinGaloisProofs.z6cyc2

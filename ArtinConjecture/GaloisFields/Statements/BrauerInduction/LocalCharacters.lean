@@ -21,6 +21,4 @@ def CharExt : Prop := ∀ (F L : DworkFamily.St.Fld) [NumberField F] [NumberFiel
     (letI := ArtinGalois.alg hFE; w.under (𝓞 F) = u ∧ e₁.Over) → (letI := ArtinGalois.alg hEE'; w'.under (𝓞 E) = w ∧ e₂.Over) →
     ∀ α : (lf w).W →* ℂˣ, IsOpen {g | α g = 1} → (∀ g' g, e₂.Im g' g → α g = 1) →
       ∃ α' : (lf u).W →* ℂˣ, IsOpen {g | α' g = 1} ∧ ∀ g' g, e₁.Im g' g → α g' = α' g
-def LayerMultJ : Prop := ExtMid → ParameterTransportDegreeOne → DecLayer → Lift → EmbUp → EmbConj → RankEq → ConjMult → ResChar → DecComm →
-  CharExt → ArtinGalois.CharacterMultiplicity.LayerMultN
 end ArtinGalois.CharacterRestrictionTraces

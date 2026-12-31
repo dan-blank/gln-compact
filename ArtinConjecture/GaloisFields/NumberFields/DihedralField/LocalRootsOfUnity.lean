@@ -9,9 +9,6 @@ variable {p : ℕ} [Fact p.Prime]
 theorem nlt_add {a b : Ql p} (ha : ‖a‖ < 1) (hb : ‖b‖ < 1) : ‖a + b‖ < 1 :=
   (IsUltrametricDist.norm_add_le_max a b).trans_lt (max_lt ha hb)
 
-theorem norm_sub_lt_one₃ {a b : Ql p} (ha : ‖a‖ < 1) (hb : ‖b‖ < 1) : ‖a - b‖ < 1 := by
-  rw [sub_eq_add_neg]; exact nlt_add ha (by rwa [norm_neg])
-
 theorem norm_rootOfUnity₃ {ζ : Ql p} {m : ℕ} (hm : 0 < m) (hζ : ζ ^ m = 1) : ‖ζ‖ = 1 := by
   have e : ‖ζ‖ ^ m = 1 := by rw [← norm_pow, hζ, norm_one]
   exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) hm.ne').1 e

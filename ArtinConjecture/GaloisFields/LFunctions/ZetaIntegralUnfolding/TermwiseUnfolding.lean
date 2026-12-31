@@ -160,5 +160,4 @@ theorem unfI_of_adelicDetProperties_of_quo (hC : Cnt) (hD : Dens) (hM : ConeModu
   rw [termIntegrand_eq]
   exact tsum_congr fun g => (termA hD hM X (φ := φ) (η' := η') hη s z hz1 z' (hFD.2.1 z' hz') g).symm
 
-theorem unfoldingIntegralSplit_of (hMT : ZetaTermsMeasurable) : UnfoldingIntegralSplit := fun hC hD hM hA hQ hQL => unfI_of_adelicDetProperties_of_quo hC hD hM hA hQ hQL hMT
 end ArtinGaloisProofs.ThetaIntegralUnfolding

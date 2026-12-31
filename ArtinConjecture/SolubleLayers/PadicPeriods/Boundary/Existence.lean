@@ -167,9 +167,4 @@ theorem exists_boundary [NormedAlgebra (PadicAlgCl p) C] [CompleteSpace C] [IsAl
     sharp_fr := fun x => by simp [hf, frobenius_def]
     F, wit := w, norm_witt_le_one := nw, witt_map_eq_algebraMap := fun x => (e x).symm }, rfl, rfl, .refl k, fun _ => rfl⟩
 
-theorem nonempty_boundary (z : Roots p) :
-    ∃ (C : Type) (_ : NormedField C) (_ : NormedAlgebra (PadicAlgCl p) C) (B : Boundary p C), B.toRoots = z :=
-  let ⟨C, _, a, j, _, _, n, d⟩ := exists_C p (AlgebraicClosure (ZMod p))
-  ⟨C, _, a, (exists_boundary z j n d).imp fun _ h => h.1⟩
-
 end ArtinSoluble.P.Bdry.Closure

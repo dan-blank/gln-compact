@@ -47,9 +47,6 @@ def InertOrbitalStepOn (P : ℕ → ℕ → ℕ → Prop) : Prop := ∀ (G : Glo
         ((‖algebraMap k Q.x.K c‖ : ℝ) : ℂ) ^ (1 / 2 : ℂ) * lam ^ j' * ((‖g.val.det‖ : ℝ) : ℂ) *
         Q.IteratedOrbitalIntegral (m + 1) (r' + 1) j (fun s => ∫ z, (∫ x, η x * (Q.Dx.ψ (-(∑ i, x i * z i)) : ℂ) ∂Measure.pi fun _ => Q.Dx.dx) *
           Φ (Q.act s (Q.nCol (m + 1) (r' + 1) j z)) ∂Measure.pi fun _ => Q.Dx.dx) g.val
-def InertOrbitalStepZero : Prop := InertOrbitalStepOn (F := F) (k := k) fun n r j => j + r ≤ n
-def InertOrbitalStepPos : Prop := InertOrbitalStepOn (F := F) (k := k) fun n r j => n < j + r
-
 def InertLastOrbitUnfolding : Prop := ∀ (G : Glob F k) (m r' : ℕ), 2 * (r' + 1) < m + 1 →
   ∀ (Q : QL G) (a : LocalCorrespondence.ArtinMapFamily) (εf : LocalCorrespondence.EpsilonFactorFunction) (rr : LocalCorrespondence.Rec) (lam : ℂ),
     LocalCorrespondence.IsLocalLanglandsData a εf rr → Q.Lam εf lam → IsCompactMeasureNormalized Q.Dx → IsCompactMeasureNormalized Q.Dy → ∃ (c : kˣ) (j' : ℤ),
@@ -58,10 +55,5 @@ def InertLastOrbitUnfolding : Prop := ∀ (G : Glob F k) (m r' : ℕ), 2 * (r' +
         ((‖algebraMap k Q.x.K c‖ : ℝ) : ℂ) ^ (1 / 2 : ℂ) * lam ^ j' * ∫ b : Tri (r' + 1) → Q.y.K,
           Q.InertPartialOrbitalIntegral (m + 1) (r' + 1) Φ (Q.unipotentQuotientRepresentative b * g.val) (Q.eLast (r' + 1)) * conj (Q.inertBaseUnipotentCharacter b) ∂Measure.pi fun _ => Q.Dy.dx
 
-def InertOrbitalStepZeroAllFields : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], InertOrbitalStepZero (F := F) (k := k)
-def InertOrbitalStepPosAllFields : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], InertOrbitalStepPos (F := F) (k := k)
 def InertLastOrbitUnfoldingAllFields : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], InertLastOrbitUnfolding (F := F) (k := k)
-def InertIterationOfSteps : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k],
-  InertOrbitalStepZero (F := F) (k := k) → InertOrbitalStepPos (F := F) (k := k) → InertLastOrbitUnfolding (F := F) (k := k) → InertOrbitalIteration (F := F) (k := k)
-
 end ArtinGalois.EllipticWhittakerLocal

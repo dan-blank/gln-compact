@@ -20,7 +20,6 @@ lemma sq_ne {a : ℚ} (ha : a ≠ 0) : ArtinGalois.Data.sq a ≠ 0 := fun h => b
   rw [h, zero_pow two_ne_zero] at e
   exact ha ((algebraMap ℚ Qb).injective (by rw [← e, map_zero]))
 
-lemma hkE (d2 : I2 d1) : sqrtF (-(d2.q1 : ℚ)) ≤ d2.k := le_sup_left.trans le_sup_left
 lemma hk2 (d2 : I2 d1) : sqrtF (-(d2.q2 : ℚ)) ≤ d2.k := le_sup_right.trans le_sup_left
 lemma hk3 (d2 : I2 d1) : sqrtF ((d2.l1 : ℚ) * d2.l2) ≤ d2.k := le_sup_right
 lemma hk' (d2 : I2 d1) : d2.k ≤ d1.L ⊔ d2.k' := le_sup_left.trans le_sup_right

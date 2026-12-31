@@ -13,7 +13,4 @@ theorem FanExP_holds : ArtinGalois.TFan.FanExP := fun E _ _ _ Ω G _ _ 𝒱 o pr
   obtain ⟨F', f', i', s, -⟩ := refine_holds E Ω G a F 𝒱 o pr f i adm
   exact ⟨F', f', i', s⟩
 
-theorem PFanRaysU_holds : ArtinGalois.TFanR.PFanRaysU := fun _ _ _ _ _ _ _ _ o pr det =>
-  (exists_net o (ArtinGaloisProofs.FanProperOfRays.proper_of_rays pr) det).elim fun _ h => ⟨_, h.1.polyhedralFan_boundedFaces o, faces_invariant h.2⟩
-
 end ArtinSoluble.X.SimplicialFan

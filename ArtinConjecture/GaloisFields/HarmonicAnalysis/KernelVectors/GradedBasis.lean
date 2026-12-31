@@ -32,15 +32,6 @@ lemma IsGradedOrthonormalBasis.sum_weight_mul_norm_sq_basis (h : IsGradedOrthono
     Finset.sum_congr rfl fun a ha => by rw [(Finset.mem_filter.mp ha).2]
   rw [e1, e2, ← Finset.mul_sum, h.sq k x, Finset.sum_const, nsmul_eq_mul, mul_comm]
 
-lemma IsGradedOrthonormalBasis.nsq (h : IsGradedOrthonormalBasis μ E L d e j) (a : Fin d) (x : G) : ‖e a x‖ ^ 2 ≤ d := by
-  have h1 := h.sq (j a) x
-  have h2 : ‖e a x‖ ^ 2 ≤ ∑ b ∈ Finset.univ.filter (j · = j a), ‖e b x‖ ^ 2 :=
-    Finset.single_le_sum (f := fun b => ‖e b x‖ ^ 2) (fun b _ => by positivity) (by simp)
-  have h3 : ((Finset.univ.filter (j · = j a)).card : ℝ) ≤ d := by
-    have := Finset.card_filter_le (Finset.univ : Finset (Fin d)) (j · = j a)
-    rw [Finset.card_univ, Fintype.card_fin] at this; exact_mod_cast this
-  linarith
-
 lemma IsGradedOrthonormalBasis.coef (h : IsGradedOrthonormalBasis μ E L d e j) (c : Fin d → ℂ) (b : Fin d) :
     ∫ x, (∑ a, c a • e a) x * conj (e b x) ∂μ = c b := by
   have : ∀ x, (∑ a, c a • e a) x * conj (e b x) = ∑ a, c a * (e a x * conj (e b x)) := by

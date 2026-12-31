@@ -25,9 +25,6 @@ theorem mem_pi_iff {ι : Type} {P : ι → Type} [∀ i, AddCommGroup (P i)] [�
 def sx {B : Cx A} {n : ℤ} (y : B.X (n + 1)) : ShiftedTerm B n := fun m => m.2.symm ▸ y
 @[simp] theorem toShiftedTerm_apply {B : Cx A} {n : ℤ} (y : B.X (n + 1)) : sx y ⟨n + 1, rfl⟩ = y := rfl
 
-theorem eq_sx_apply {B : Cx A} {n : ℤ} (c : ShiftedTerm B n) : c = sx (c ⟨n + 1, rfl⟩) := by
-  funext ⟨m, hm⟩; subst hm; rfl
-
 theorem shiftedTerm_mem_pow_smul_top_iff {B : Cx A} {n : ℤ} (c : ShiftedTerm B n) :
     c ∈ (Ideal.span {ϖ} ^ j) • (⊤ : Submodule A (ShiftedTerm B n)) ↔ c ⟨n + 1, rfl⟩ ∈ (Ideal.span {ϖ} ^ j) • (⊤ : Submodule A (B.X (n + 1))) := by
   rw [mem_pi_iff]
@@ -189,9 +186,6 @@ theorem split_ap (split : IsSplit i p) (n : ℤ) : ∃ (ρ : W.X n →ₗ[A] B.X
   · simpa using congr(($h₂).hom x)
   · simpa using congr(($h₃).hom w)
 
-theorem proj_incl_eq_zero_of_isSplit (split : IsSplit i p) (n : ℤ) (b : B.X n) : (p.f n).hom ((i.f n).hom b) = 0 := by
-  simpa using congr((($(split.1)).f n).hom b)
-
 variable {ϖ}
 
 theorem kill_cone (split : IsSplit i p) (zW : W ⟶ W) (zX : X ⟶ X) (hzp : zW ≫ p = p ≫ zX)
@@ -289,19 +283,6 @@ theorem Comp.pow {f : End (cone i)} {fb : End B} {fw : End W} (h : Comp f fb fw)
 theorem Comp.fst {f : End (cone i)} {fb : End B} {fw : End W} (h : Comp f fb fw) (n : ℤ) (c : ConeTerm₂ B W n) :
     ((f.f n).hom c).1 ⟨n + 1, rfl⟩ = (fb.f (n + 1)).hom (c.1 ⟨n + 1, rfl⟩) := by rw [h]
 end Comp
-
-theorem koszulTensorEnd_pow_apply {E : Cx A} {g : ℤ} {t : Fin r → A} {ϖ : A} (ε : Finset (Fin r) → ArtinAllFields.EF.BlockStep₂.DegreewiseAddEnd E) (hch) (hlin) (hkos) (j : ℕ) (n : ℤ)
-    (K : ℕ) (v : KX r E g n) :
-    (((koszulTensorEnd (g := g) (t := t) ε hch ϖ hlin hkos j).e n) ^ K) v = fun J m => ((ε J m.1) ^ K) (v J m) := by
-  induction K with
-  | zero => rfl
-  | succ K ih =>
-    rw [pow_succ']
-    show (koszulTensorEnd (g := g) (t := t) ε hch ϖ hlin hkos j).e n ((((koszulTensorEnd (g := g) (t := t) ε hch ϖ hlin hkos j).e n) ^ K) v) = _
-    rw [ih]
-    funext J m
-    show ε J m.1 ((ε J m.1 ^ K) (v J m)) = _
-    rw [pow_succ', end_mul_apply]
 
 structure BlockDescentData (A : Type) [CommRing A] (r : ℕ) where
   (E B W X : Cx A)

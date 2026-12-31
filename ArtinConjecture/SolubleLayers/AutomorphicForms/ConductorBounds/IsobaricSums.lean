@@ -10,26 +10,8 @@ namespace ArtinSoluble.X.ConductorStepBounds.Bridge
 
 theorem dict : WeilDeligneDictionary.WeilDeligneDictionary₂ := (AutomorphicRepComparison.automorphicHypotheses_of_assumption ModusPonensForm.ga1).df
 
-theorem conj_of_tr {x n} {V U : WD x n} (h : V.tr = U.tr) : ∃ X : GL (Fin n) ℂ, ∀ w, U.ρ w * X.val = X.val * V.ρ w := by
-  obtain ⟨M⟩ := LocalCorrespondence.Fin0.modelNonempty_holds x
-  let z (V : WD x n) : WD x n := { V with N := 0, nil := .zero, rel := by simp }
-  have c (V) := (((WeilDeligneDictionary.flat x M).2 n).1 (z V)).2.2.1
-  have := (LocalLanglandsCorrespondence.recs.paramChar_eq_iff_support_eq _ _).1 ((c V).trans ((congrArg M.ch h).trans (c U).symm))
-  rw [WeilDeligneDictionary.support_par_of_monodromy_eq_zero M _ rfl, WeilDeligneDictionary.support_par_of_monodromy_eq_zero M _ rfl] at this
-  exact (((WeilDeligneDictionary.pIso x M n).1 _ _).2 this).imp fun _ h => h.2
-
 variable {f k : CharactersWithLocalConditions.Fld} [NumberField f] [NumberField k] {F K : Type} [Field F] [NumberField F] [Field K] [NumberField K] (s : f ≃+* F) {σ : k ≃+* K}
   {a ε r} (L : LocalCorrespondence.IsLocalLanglandsData a ε r)
-
-theorem tr_of_sup {w n m} {V : WD (lf w) n} {U : WD (lf w) m} {φ ψ} (hV : FinPar σ w V φ) (hU : FinPar σ w U ψ) (e : SymmetricPowerDeduction.Loc.sup φ = SymmetricPowerDeduction.Loc.sup ψ) :
-    V.tr = U.tr := by
-  obtain ⟨M, h, E⟩ := WeilDeligneDictionary.gMod LocalCorrespondence.Fin0.modelExistsAtPoint_holds k K σ w
-  rw [← hV M h E, ← hU M h E] at e
-  refine (?_ : ∀ y (h : M.pt = y), SymmetricPowerDeduction.Loc.sup (h ▸ M.par V : WeilDeligneTheory.Par y) = SymmetricPowerDeduction.Loc.sup (h ▸ M.par U : WeilDeligneTheory.Par y) → V.tr = U.tr) _ h e
-  rintro _ rfl e
-  have c {n} (V) := (((WeilDeligneDictionary.flat _ M).2 n).1 V).2.2.1
-  ext u
-  simpa [LocalCorrespondence.LocalFieldModel.ch, WeilDeligneTheory.subgroupExtendByZero₃] using congrFun ((c V).symm.trans (((LocalLanglandsCorrespondence.recs.paramChar_eq_iff_support_eq _ _).2 e).trans (c U))) (M.θ u)
 
 variable (r) in
 structure OfForm (φ : RamanujanSelberg.Form F) (ρ : AutomorphicRepresentationsGL.Cusp f (Fin φ.n)) : Prop where
@@ -105,21 +87,5 @@ theorem wbc {S S' A A'} (o : OfSum s r S A) (o' : OfSum σ r S' A') (e : EqAtAlm
 
 variable {w : RamanujanSelberg.Pl K} {j : LocalCorrespondence.Ext (lf (w.under (𝓞 F))) (lf w)} (ov : j.Over) {m : ℕ} {V : WD (lf (w.under (𝓞 F))) m} {φ} (hV : FinPar s _ V φ)
 include ov hV
-
-theorem exists_res : ∃ U, WD.IsRes j V U ∧ FinPar σ w U (AutomorphicRepresentationsGL.resP _ _ (WeilDeligneTheory.mv (ptOf s (w.under (𝓞 F))) (ptOf σ w)) φ) := by
-  obtain ⟨U, hU⟩ := (dict.ex k K σ w m).1 _ (((dict.dim.2.2 f k F K h s σ sq).2 _ _ φ (liesOver_placeEquiv sq w)).trans (((dict.ex f F s _ m).2 V).2 _ hV).1)
-  obtain ⟨P, rfl⟩ := Function.surjective_eval (β := fun u => WeilDeligneTheory.Par (WeilDeligneTheory.ptV f u)) _ φ
-  refine ⟨U, dict.res f k F K h s σ sq P (fun u => AutomorphicRepresentationsGL.resP _ _ (WeilDeligneTheory.mv (WeilDeligneTheory.ptV f (AutomorphicTensorProduct.und h u)) (WeilDeligneTheory.ptV k u)) (P (AutomorphicTensorProduct.und h u))) (fun u u' o => ?_) _ w j m V U ov hV ?_, hU⟩
-  · obtain rfl := (AutomorphicTensorProduct.placeBelow_eq_iff₃ h _ _).2 o; rfl
-  · rw [under_placeEquiv sq]; exact hU
-
-theorem exists_restricted_finiteParameter {ψ : WeilDeligneTheory.Par (ptOf σ w)} (e : SymmetricPowerDeduction.Loc.sup ψ = SymmetricPowerDeduction.Loc.sup (AutomorphicRepresentationsGL.resP _ _ (WeilDeligneTheory.mv (ptOf s (w.under (𝓞 F))) (ptOf σ w)) φ)) :
-    ∃ V', ArtinGalois.SupportRestrictionCharacters.IsResS j V V' ∧ FinPar σ w V' ψ := by
-  obtain ⟨U, ⟨X, -, x⟩, hU⟩ := exists_res sq ov hV
-  obtain ⟨n, V', p⟩ : ∃ n, ∃ V' : WD _ n, FinPar σ w V' ψ := ⟨_, (dict.ex k K σ w _).1 ψ rfl⟩
-  have t := tr_of_sup hU p e.symm
-  obtain rfl : m = n := by simpa [WD.tr] using congrFun t 1
-  obtain ⟨Y, y⟩ := conj_of_tr t
-  exact ⟨V', ⟨Y * X, fun u' u i => (SemiconjBy.mul_left (y u').symm (x u' u i).symm).symm⟩, p⟩
 
 end ArtinSoluble.X.ConductorStepBounds.Bridge

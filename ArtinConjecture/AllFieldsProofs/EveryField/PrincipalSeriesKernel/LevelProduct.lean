@@ -46,8 +46,6 @@ theorem ui_evU_eq_part_singleton (v : Pl K) (x : (Af K)ˣ) : ui v (evU v x) = pa
   · simp
   · simp [localComponent_singleIdele_of_ne n, n]
 
-theorem eq_singleIdele_of_part_eq {v : Pl K} {x : (Af K)ˣ} (h : part {v} x = x) : x = ui v (evU v x) := by rw [ui_evU_eq_part_singleton, h]
-
 variable [Fintype ι]
 
 theorem exists_puts (inj : Function.Injective fun j => (g j).w) {N : ℕ} (f : ∀ j, GL (Fin N) (LF g j)) :

@@ -1,4 +1,8 @@
-import ArtinConjecture.GaloisFields.TraceFormula.LocalMeans.FactorisedContinuation
+import ArtinConjecture.GaloisFields.Statements.LocalMeans.LocalIdentityProductLimit
+import ArtinConjecture.GaloisFields.Statements.ThetaSystems.LocalPolynomialMean
+import ArtinConjecture.GaloisFields.TraceFormula.LocalMeans.Existence
+import ArtinConjecture.GaloisFields.TraceFormula.LocalMeans.ReducedDenominator
+import ArtinConjecture.GaloisFields.Statements.LocalMeans.UniquenessFixedParameters
 set_option autoImplicit false
 set_option linter.unusedVariables false
 open NumberField MeasureTheory Complex Filter Topology
@@ -23,15 +27,6 @@ theorem hp_unique {a : ℝ} (ha : 0 < a) {F G : ℂ → ℂ} (hF : Differentiabl
   have := han.eqOn_zero_of_preconnected_of_eventuallyEq_zero (hp_conn a) h0 hev
   intro u hu
   exact sub_eq_zero.mp (this hu)
-
-theorem choose_cont {a : ℝ} (ha : 0 < a) (P : ℂ → ℂ) (F : ℂ → ℂ) (hF : DifferentiableOn ℂ F {u : ℂ | -a < u.re})
-    (hFP : ∀ u : ℂ, |u.re| < a → F u = P u) (M : ℝ) (hM : -a < M) :
-    (if h : ∃ G : ℂ → ℂ, DifferentiableOn ℂ G {u : ℂ | -a < u.re} ∧ ∀ u : ℂ, |u.re| < a → G u = P u
-      then h.choose M else 0) = F M := by
-  have hex : ∃ G : ℂ → ℂ, DifferentiableOn ℂ G {u : ℂ | -a < u.re} ∧ ∀ u : ℂ, |u.re| < a → G u = P u := ⟨F, hF, hFP⟩
-  rw [dif_pos hex]
-  have hs := hex.choose_spec
-  exact hp_unique ha hs.1 hF (fun u hu => (hs.2 u hu).trans (hFP u hu).symm) M (by simpa using hM)
 
 end ArtinGaloisProofs.a12_l7n_norm7
 

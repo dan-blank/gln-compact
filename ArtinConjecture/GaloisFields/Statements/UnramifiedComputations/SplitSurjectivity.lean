@@ -10,5 +10,4 @@ open ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDen
 def SplitComponentSurjective : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (g : GlobalChoices k) (N : ℕ) (v : (places k).V), (places k).split v →
   ∀ y : GL (Fin N) (v.1.adicCompletion k), ∃ s : RamanujanSelberg.G k N, g.InAdelicSymmetricSpace s ∧ cpt v.1 s = y
 
-def SplitWeightOfSurjectivity : Prop := SplitComponentSurjective → SplitWeightOfDistributionFormula
 end ArtinGalois.AutomorphicHeckeAnalysis.SplitWeightDensity

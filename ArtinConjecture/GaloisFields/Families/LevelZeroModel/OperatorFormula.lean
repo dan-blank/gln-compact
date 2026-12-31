@@ -298,13 +298,9 @@ theorem coeffChangeModule_monoidActionOverRange (mact : FiniteAdelicGL₁₁ D �
   rw [coeffChangeModule_smul, coeffChangeModule_scAct]
 end bc
 
-theorem zMa_eq (W0 : BasicWeightData D) (𝔞 : Ideal (LevelWeightDiamondAlgebra D c n)) (w : RamanujanSelberg.Pl D.K) (π : w.adicCompletion D.K) :
-    normalizedActionOnCoefficients D c W0 n 𝔞 w π = zRg D c W0 (LevelWeightDiamondAlgebra D c n ⧸ 𝔞) w π := rfl
-
 theorem positiveMonoidAction_eq (W0 : BasicWeightData D) (f : LevelWeightDiamondAlgebra D c n →+* Ql B.p) (I : ℕ → Ideal f.range) (m : ℕ) (x : FiniteAdelicGL₁₁ D) :
     positiveMonoidAction D c W0 n (aG f I m) x =
       rangeToQuotientHom f I m (f.rangeRestrict (monoidActionScalar D c n x)) • scAct D (DescendedBasicLattice c W0) (LevelWeightDiamondAlgebra D c n ⧸ aG f I m) 1 (pPart D x) := by
   rw [rangeToQuotientHom_rangeRestrict]; rfl
 
 end ArtinGaloisProofs.FiniteModelCoefficientChange.OperatorBaseChange
-

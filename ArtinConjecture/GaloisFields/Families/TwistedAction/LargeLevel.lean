@@ -117,12 +117,3 @@ theorem act_bas (c : Coef B) (W0 : BasicWeightData D) (χ : Arith D) (f0 : Level
     exact congrArg _ (hm u.1 u.2 v.1 v.2)
 
 end ArtinGaloisProofs.TwistedActionLargeLevel
-
-set_option maxHeartbeats 800000 in
-theorem ArtinGalois.Fam.twistedAction_large_level : ArtinGalois.Fam.TwistedFormulasAreActions := by
-  unfold ArtinGalois.Fam.TwistedFormulasAreActions
-  intro _ _ _ _ B D c W0 C _ _ χ f0 _ _ hev _ _ I hI _ _ W ε εA cc U Uw hD _ m R _ _ φR hφ
-  obtain ⟨htw, -, -, -, hval, -⟩ := hD
-  obtain ⟨c0, hc0⟩ := ArtinGaloisProofs.TwistedActionLargeLevel.act_bas c W0 χ f0 hev hI hφ
-  exact ⟨max cc c0, le_max_left _ _, fun c' hc' =>
-    ⟨ArtinGaloisProofs.TwistedActionLargeLevel.act_lam W (le_of_max_le_left hc') htw hval R φR, hc0 c' (le_of_max_le_right hc')⟩⟩

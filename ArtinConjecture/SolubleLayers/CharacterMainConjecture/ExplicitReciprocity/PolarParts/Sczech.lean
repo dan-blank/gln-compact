@@ -11,10 +11,6 @@ theorem borderedDet_eq_curryLeft (c) (s : Fin n → Fin (n + 1) → F) : dt c s 
 
 theorem sczechDet_smul (r : F) : dt (r • c) s = r * dt c s := by rw [borderedDet_eq_curryLeft, map_smul]; rfl
 
-theorem sczechDet_eq_sum_single (c : Fin (n + 1) → F) : dt c s = ∑ k, c k * dt (Pi.single k 1) s := by
-  simp [dt, det_succ_row_zero, Pi.single_apply, submatrix]
-  exact Finset.sum_congr rfl fun _ _ => by ring
-
 theorem sczechDet_perm (σ : Equiv.Perm (Fin n)) : dt c (s ∘ σ) = Equiv.Perm.sign σ • dt c s :=
   (detRowAlternating.curryLeft c).map_perm s σ
 

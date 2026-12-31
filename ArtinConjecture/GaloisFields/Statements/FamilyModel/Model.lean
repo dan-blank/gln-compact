@@ -1,4 +1,17 @@
-import ArtinConjecture.SolubleLayers.Main.Hypotheses
+import ArtinConjecture.SolubleLayers.Main.AxisData
+import ArtinConjecture.SolubleLayers.Lagrangians.SecondIdentityFromFirst
+import ArtinConjecture.SolubleLayers.Main.BoundaryData.InvolutionAxis
+import ArtinConjecture.GaloisFields.Statements.Rigidity.ContinuousModels
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.DeepCyclotomicTwists.UpperBound
+import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryVectors.PrincipalUnits
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Hadamard
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.DeepCyclotomicTwists.GaussIntegral
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.KatzFunctionalEquation
+import ArtinConjecture.SolubleLayers.PadicPeriods.StationaryPhase.Values
+import ArtinConjecture.SolubleLayers.PadicPeriods.StationaryPhase.Transport
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.HolomorphicIdentity.Value
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.HolomorphicIdentity.ConjugatePlaceForms
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.HolomorphicIdentity.Epsilon.LocalIntegrality
 import ArtinConjecture.SolubleLayers.Main.HeckeAlgebraModel
 import ArtinConjecture.SolubleLayers.Main.FamilySlice
 import ArtinConjecture.SolubleLayers.Main.LargeScalars
@@ -46,33 +59,6 @@ def F_R_hecke_ψ : Prop := ∀ {B : ArtinGalois.Fam.Base} {Δ : Data B} {c : Art
     (∀ j, ∀ g ∈ M.S.kF, M.S.act g j = j → M.Y.ψ (-j) (M.S.c * g * M.S.c⁻¹) = (M.Y.ψ j g)⁻¹) ∧
     (∀ i j, i ≠ j → ∃ g ∈ M.S.K1, M.Y.ψ i g ≠ M.Y.ψ j g)
 
-def LargeFieldHypothesesOfFamilies : Prop := ∀ {C : Cond}, FamilyTheorems → Middle C → ImpLarge C
-
-def PartnerF : Prop := FamilyTheorems
-
 def PartnerB2 : Prop := ∀ {B : ArtinGalois.Fam.Base} (Δ : Data B), PartB2 Δ
-
-def PartnerB : Prop := ImpLarge .spread → ArtinGalois.BEnd.TheoremB0_3'
-
-def PartnerA : Prop := ArtinGalois.BEnd.TheoremB0_3' → ArtinGalois.Top.W
-
-def PartnerE : Prop := ArtinGalois.Top.W → ArtinGalois.TopX.MainTheoremsAbstractFields
-
-def PartnerE_artin : Prop := ArtinGalois.Top.W → ArtinGalois.Top.ArtinAll ∧ ArtinGalois.Top.DedekindAll
-
-def FamilyModelStatement : Prop := ∀ {B : ArtinGalois.Fam.Base} {Δ : Data B} {c : ArtinGalois.Fam.Coef B} {G : Ground Δ c} {Bz : ArtinSoluble.Z.Base B.p},
-  FamilyTheorems → ArtinSoluble.Z.FamilyHasMeasures Bz → ∀ M : G.Model Bz, M.X.HasMeasures
-
-def F_R_imports : Prop := ∀ {B : ArtinGalois.Fam.Base} {Δ : Data B} {c : ArtinGalois.Fam.Coef B} {G : Ground Δ c} {Bz : ArtinSoluble.Z.Base B.p},
-  FamilyTheorems → ∀ M : G.Model Bz, ArtinSoluble.R.Hecke M.Y →
-  (∀ b (Sl : ArtinGalois.Fam.Slice G.axis b), ∃ s : ArtinSoluble.R.SliceOf M.Y, ∀ a, s.f a = 0 ↔ Sl.s (M.eW a) = 0) → ArtinSoluble.R.Imports M.Y
-
-def F_slice : Prop := ∀ {B : ArtinGalois.Fam.Base} {Δ : Data B} {c : ArtinGalois.Fam.Coef B} {G : Ground Δ c} {Bz : ArtinSoluble.Z.Base B.p}
-  {b : ArtinGalois.Fam.FiniteOrderDiamondBase G.D c} {M : G.Model Bz} {Sl : ArtinGalois.Fam.Slice G.axis b},
-  FamilyTheorems → ArtinSoluble.Z.OneFormMeasureTheorem Bz → ArtinSoluble.C.KatzTypeMainConjecture Bz → M.X.HasMeasures → ∀ {T}, M.IsTower Sl T → ∃ s : M.Slice Sl, Truth s.X
-
-def PartnerAuxiliaryStatement : Prop := ∀ {B : ArtinGalois.Fam.Base} {Bz : ArtinSoluble.Z.Base B.p} {Δ : Data B}, ArtinSoluble.Z.OneFormMeasureTheorem Bz → ArtinSoluble.Z.FamilyHasMeasures Bz → ArtinSoluble.Z.KatzThetaProperties Bz →
-  (∀ c (G : Ground Δ c), Nonempty (G.Model Bz)) → (∀ c (G : Ground Δ c) (M : G.Model Bz), M.Reciprocity) →
-  ∀ {c}, Δ.Large c → ∀ {G : Ground Δ c}, G.D.F = Δ.d9.F → ∀ M : G.Model Bz, ArtinSoluble.R.FixedPrimes M.Y
 
 end ArtinGalois.J3

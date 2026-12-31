@@ -1,4 +1,3 @@
-import ArtinConjecture.SolubleLayers.CharacterMainConjecture.OrdinaryMainConjecture
 import ArtinConjecture.AllFieldsProofs.LFunctions.RankOneKatzMeasure.FunctionalEquationInterpolation
 set_option autoImplicit false
 

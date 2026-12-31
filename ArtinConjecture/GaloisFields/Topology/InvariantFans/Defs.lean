@@ -29,9 +29,6 @@ variable {G : Type} [Group G]
 def ProperOn (act : G →* (E ≃L[ℝ] E)) (Ω : Set E) : Prop :=
   (∀ γ, ∀ x ∈ Ω, act γ x ∈ Ω) ∧ ∀ K ⊆ Ω, IsCompact K → {γ | (act γ '' K ∩ K).Nonempty}.Finite
 
-def PresLattice (act : G →* (E ≃L[ℝ] E)) (L : Submodule ℤ E) : Prop :=
-  DiscreteTopology L ∧ Submodule.span ℝ (L : Set E) = ⊤ ∧ ∀ γ, ∀ v ∈ L, act γ v ∈ L
-
 def Inv (act : G →* (E ≃L[ℝ] E)) (F : Set (List E)) : Prop :=
   (∀ γ, ∀ g ∈ F, ∃ g' ∈ F, g'.Perm (g.map (act γ))) ∧
   ∀ γ, ∀ g ∈ F, (g.map (act γ)).Perm g → ∀ v ∈ g, act γ v = v

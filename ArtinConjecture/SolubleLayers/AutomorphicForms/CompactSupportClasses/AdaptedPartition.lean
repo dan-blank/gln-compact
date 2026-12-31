@@ -1,4 +1,6 @@
-import ArtinConjecture.GaloisFields.Analysis.WhitneyForms.Main
+import ArtinConjecture.GaloisFields.Analysis.WhitneyForms.KernelLiftsIdentity
+import ArtinConjecture.GaloisFields.Analysis.WhitneyForms.LocallyFiniteSums
+import ArtinConjecture.GaloisFields.Analysis.WhitneyForms.ExteriorDerivative
 import ArtinConjecture.GaloisFields.Analysis.EquivariantPartitionOfUnity.Main
 import ArtinConjecture.GaloisFields.Lattices.ShortVectors.ShortLatticeVectorsNearPoint
 import ArtinConjecture.GaloisFields.Assembly.FundamentalChain.FineChain

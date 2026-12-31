@@ -35,10 +35,6 @@ theorem norm_g (h : B.HasBoundedNormMultiplicity) (a a' : B.P → ℂ) {x : ℝ}
   rw [show (-x) = -(x / 2) + -(x / 2) by ring, Real.rpow_add (by linarith)]
   linear_combination (1 / 2 : ℝ) * two_mul_le_add_sq (‖a p‖ * (nm p : ℝ) ^ (-(x / 2))) (‖a' p‖ * (nm p : ℝ) ^ (-(x / 2)))
 
-theorem summable_g (h : B.HasBoundedNormMultiplicity) {a a' : B.P → ℂ} (ha : SumAt a) (ha' : SumAt a') {z : ℂ} (hz : 0 < z.re) :
-    Summable (g a a' z) :=
-  Summable.of_norm_bounded (((ha.sq2 hz).add (ha'.sq2 hz)).div_const 2) fun p => norm_g h a a' le_rfl p
-
 theorem analytic_D (h : B.HasBoundedNormMultiplicity) (hb : ∀ p : B.P, bar (bar p) = p) {a a' : B.P → ℂ} (ha : SumAt a) (ha' : SumAt a')
     {z : ℂ} (hz : 0 < z.re) : AnalyticAt ℂ (fun w => D (sh a w) (st a')) z := by
   have ho : IsOpen {w : ℂ | z.re / 2 < w.re} := isOpen_lt continuous_const Complex.continuous_re

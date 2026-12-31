@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.LocalMeans.AdmissibleConfigurations
+import ArtinConjecture.GaloisFields.Statements.LocalMeans.LocalIdentityProductLimit
 import ArtinConjecture.GaloisFields.Statements.LocalMeans.UniquenessFixedParameters
 set_option autoImplicit false
 set_option linter.unusedVariables false
@@ -7,7 +7,7 @@ open scoped Classical
 noncomputable section
 namespace ArtinGalois.AutomorphicHeckeAnalysis.FamilyMeanLocalValue
 open ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities ArtinGalois.AsaiFamilyMasses ArtinGalois.SliceCentralCharacter ArtinGalois.EllipticWhittakerLocal DworkFamily.St ArtinGalois.FieldTowers ArtinGalois.AW ArtinGalois.PW ArtinGalois.AW.Places ArtinGalois.BaseChangeLemmaOfInputs ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par
-open ArtinGalois.AutomorphicHeckeAnalysis.L8 ArtinGalois.AutomorphicHeckeAnalysis.LocalMeanUniqueness ArtinGalois.AutomorphicHeckeAnalysis.LocalIdentityAndLimit ArtinGalois.AutomorphicHeckeAnalysis.LocalIdentityInputs
+open ArtinGalois.AutomorphicHeckeAnalysis.L8 ArtinGalois.AutomorphicHeckeAnalysis.LocalMeanUniqueness ArtinGalois.AutomorphicHeckeAnalysis.LocalIdentityAndLimit
 
 def ParEx : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (k' L K : Fld) [NumberField K] [NumberField L]
     (hS : Setting k k' L K) (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (r : ℕ) (c : Cf (base T) r) (t : Fin c.1 → ℝ)
@@ -63,57 +63,25 @@ def FamilyLocalValueIdentity (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist
 end body
 
 def LocVal9N : Prop := ArtinGalois.AutomorphicHeckeAnalysis.L10.ForLargeStandardSystems fun k _ _ k' L K _ _ hS T gc g R n O κ Tw S M r => FamilyLocalValueIdentity T gc g R n O κ Tw S M r
-def XLocId9N : Prop := LocalCorrespondence.LLC → ParEx → StandardSystemCentralCharactersUnitary → LocVal9N → ArtinGalois.AutomorphicHeckeAnalysis.LocalIdentityAndLimit.LocId9
 end ArtinGalois.AutomorphicHeckeAnalysis.FamilyMeanLocalValue
 
 namespace ArtinGalois.AutomorphicHeckeAnalysis.FamilyMeanLocalValue
 open ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities ArtinGalois.AsaiFamilyMasses ArtinGalois.SliceCentralCharacter ArtinGalois.EllipticWhittakerLocal DworkFamily.St ArtinGalois.FieldTowers ArtinGalois.AW ArtinGalois.PW ArtinGalois.AW.Places ArtinGalois.BaseChangeLemmaOfInputs ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par
-open ArtinGalois.AutomorphicHeckeAnalysis.L8 ArtinGalois.AutomorphicHeckeAnalysis.LocalMeanUniqueness ArtinGalois.AutomorphicHeckeAnalysis.LocalIdentityAndLimit ArtinGalois.AutomorphicHeckeAnalysis.LocalIdentityInputs
+open ArtinGalois.AutomorphicHeckeAnalysis.L8 ArtinGalois.AutomorphicHeckeAnalysis.LocalMeanUniqueness ArtinGalois.AutomorphicHeckeAnalysis.LocalIdentityAndLimit
 section unit
 variable {k : Fld} [NumberField k] [IsCMField k] {k' L K : Fld} [NumberField K] [NumberField L] {hS : Setting k k' L K}
-def IsAdmissibleSplitMeanUnitary (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (g : GlobalChoices k) (n r : ℕ) (v : (places k).V) (h : (places k).split v)
-    (Φ : Matrix (Fin (2 * n + 1)) (Fin (2 * n + 1)) (g.Qs v h).x.K → ℂ) (c : Cf (base T) r) (t : Fin c.1 → ℝ)
-    (I : ℂ → ℂ) : Prop :=
-  ∃ S, IsPt c t S ∧ ∃ (a : LocalCorrespondence.ArtinMapFamily) (ε : LocalCorrespondence.EpsilonFactorFunction) (rr : LocalCorrespondence.Rec), LocalCorrespondence.IsLocalLanglandsData a ε rr ∧
-    ∃ (σ₁ : LocalCorrespondence.Irr (g.Qs v h).x r) (σb : LocalCorrespondence.Irr (LocalCorrespondence.lf (conjOf (g.Qs v h).w)) r) (σ₂ : LocalCorrespondence.Irr (g.Qs v h).x r),
-    IsobaricHasFiniteParameter rr (g.Qs v h).w S (rr (g.Qs v h).x r σ₁) ∧ IsobaricHasFiniteParameter rr (conjOf (g.Qs v h).w) S (rr _ r σb) ∧ IsConjugateTransport₂ σb σ₂ ∧
-    ∃ (ω : (g.Qs v h).x.Kˣ →* ℂˣ) (E : SplitWhittakerFamily (g.Qs v h) (2 * n) Φ), (g.Qs v h).Test ω Φ ∧ IsUnitaryCharacter₂ ω ∧ IsUniformSplitFamily E ∧
-    I = fun s => ∫ o, E.f o * (rankinSelbergGamma (g.Qs v h).D (E.τ₁ o) σ₁ (1 / 2 + s) * rankinSelbergGamma (g.Qs v h).Dm (E.τ₂ o) σ₂ (1 / 2 + s)) ∂E.μ
-def InertAdmissibleMeanUnitary (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (g : GlobalChoices k) (n r : ℕ) (v : (places k).V) (h : ¬ (places k).split v)
-    (Φ : Matrix (Fin (2 * n + 1)) (Fin (2 * n + 1)) (g.Qi v h).x.K → ℂ) (c : Cf (base T) r) (t : Fin c.1 → ℝ)
-    (I : ℂ → ℂ) : Prop :=
-  ∃ S, IsPt c t S ∧ ∃ (a : LocalCorrespondence.ArtinMapFamily) (ε : LocalCorrespondence.EpsilonFactorFunction) (rr : LocalCorrespondence.Rec), LocalCorrespondence.IsLocalLanglandsData a ε rr ∧
-    ∃ σ' : LocalCorrespondence.Irr (g.Qi v h).x r, IsobaricHasFiniteParameter rr (g.Qi v h).w S (rr (g.Qi v h).x r σ') ∧
-    ∃ (ω : (g.Qi v h).x.Kˣ →* ℂˣ) (E : EllipticWhittakerLocal.Fam (g.Qi v h) (2 * n) Φ), (g.Qi v h).Test ω Φ ∧ IsUnitaryCharacter₂ ω ∧ IsUniformInertFamily E ∧
-    I = fun s => ∫ o, E.f o * rankinSelbergGamma (g.Qi v h).Dx (E.τ o) σ' (1 / 2 + s) ∂E.μ
-def LocalIdentityUnitaryMean (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants) (g : GlobalChoices k) (R n : ℕ) (O : ℝ) (κ : ℕ) (Tw : Tower2 k)
-    (S : Sys T Tw n gc g κ O) (M : ℝ) (r : ℕ) : Prop :=
-  ∃ (Av : (places k).V → ∀ c : Cf (base T) r, (Fin c.1 → ℝ) → ℂ)
-    (εv : ArtinGalois.PW.Fam Tw → (places k).V → ∀ c : Cf (base T) r, (Fin c.1 → ℝ) → ℂ),
-    (∀ v c t, Av v c t ≠ 0) ∧ (∀ v c, Continuous (Av v c)) ∧ (∀ i v c, Continuous (εv i v c)) ∧
-    (∀ i (c : Cf (base T) r), ∃ Z : Finset (places k).V, (∀ v ∉ Z, ∀ t, εv i v c t = 1) ∧
-      ∀ t, ∏ v ∈ Z, εv i v c t = ∏ a, eps Tw i (c.2.1 a) (line M t a)) ∧
-    ∀ i μ, IsSupportedOffS T Tw n gc μ →
-      ∃ f : ∀ v : (places k).V, grp n ((places k).split v) → ℂ,
-      (∀ x, ∏ᶠ v, f v (x v) = mono (fun p => (W0 T Tw n gc).x i p x) μ) ∧ (∀ v, (∀ p ∈ μ.support, pl p ≠ v) → f v = 1) ∧
-      ∀ v c t, (∀ h, ∃ I, IsAdmissibleSplitMeanUnitary T g n r v h ((ArtinGalois.AutomorphicHeckeAnalysis.L10.DsW S i μ).Φs v h) c t I ∧
-          ContAt I M (Av v c t * εv i v c t * HvC (W0 T Tw n gc) (th R) i v (f v) c.2.1 t M)) ∧
-        ∀ h, ∃ I, InertAdmissibleMeanUnitary T g n r v h ((ArtinGalois.AutomorphicHeckeAnalysis.L10.DsW S i μ).Φi v h) c t I ∧
-          ContAt I M (Av v c t * εv i v c t * HvC (W0 T Tw n gc) (th R) i v (f v) c.2.1 t M)
 def UnitExB (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants) (g : GlobalChoices k) (n : ℕ) (O : ℝ) (κ : ℕ) (Tw : Tower2 k)
     (S : Sys T Tw n gc g κ O) : Prop :=
   ∀ i μ, IsSupportedOffS T Tw n gc μ → ∀ v,
     (∀ h, ∃ ω, (g.Qs v h).Test ω ((ArtinGalois.AutomorphicHeckeAnalysis.L10.DsW S i μ).Φs v h) ∧ IsUnitaryCharacter₂ ω) ∧
     ∀ h, ∃ ω, (g.Qi v h).Test ω ((ArtinGalois.AutomorphicHeckeAnalysis.L10.DsW S i μ).Φi v h) ∧ IsUnitaryCharacter₂ ω
 end unit
-def LocId9U : Prop := ArtinGalois.AutomorphicHeckeAnalysis.L10.ForLargeStandardSystems fun k _ _ k' L K _ _ hS T gc g R n O κ Tw S M r => LocalIdentityUnitaryMean T gc g R n O κ Tw S M r
 def UnitEx9 : Prop := ArtinGalois.AutomorphicHeckeAnalysis.L10.ForLargeStandardSystems fun k _ _ k' L K _ _ hS T gc g R n O κ Tw S M r => UnitExB T gc g n O κ Tw S
-def UnitaryLocalIdentityOfLocalValue : Prop := LocalCorrespondence.LLC → ParEx → UnitEx9 → LocVal9N → LocId9U
 end ArtinGalois.AutomorphicHeckeAnalysis.FamilyMeanLocalValue
 
 namespace ArtinGalois.AutomorphicHeckeAnalysis.FamilyMeanLocalValue
 open ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities ArtinGalois.AsaiFamilyMasses ArtinGalois.SliceCentralCharacter ArtinGalois.EllipticWhittakerLocal DworkFamily.St ArtinGalois.FieldTowers ArtinGalois.AW ArtinGalois.PW ArtinGalois.AW.Places ArtinGalois.BaseChangeLemmaOfInputs ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par
-open ArtinGalois.AutomorphicHeckeAnalysis.L8 ArtinGalois.AutomorphicHeckeAnalysis.LocalMeanUniqueness ArtinGalois.AutomorphicHeckeAnalysis.LocalIdentityAndLimit ArtinGalois.AutomorphicHeckeAnalysis.LocalIdentityInputs
+open ArtinGalois.AutomorphicHeckeAnalysis.L8 ArtinGalois.AutomorphicHeckeAnalysis.LocalMeanUniqueness ArtinGalois.AutomorphicHeckeAnalysis.LocalIdentityAndLimit
 
 def rankinSelbergEpsilon {x : LocalCorrespondence.LF} (D : LocalCorrespondence.Ms x) {n m : ℕ} (σ : LocalCorrespondence.Irr x n) (τ : LocalCorrespondence.Irr x m) (s : ℂ) : ℂ :=
   if h : ∃ P Pd ε : ℂ → ℂ, LocalCorrespondence.HasLocalLAndEpsilonFactors D σ τ P Pd ε ∧ IsNormalizedLocalFactors x P Pd ε then h.choose_spec.choose_spec.choose s else 0
@@ -122,14 +90,6 @@ def frobeniusDetProduct {x : LocalCorrespondence.LF} {m : ℕ} (V : LocalCorresp
 def dualFrobeniusDetProduct {x : LocalCorrespondence.LF} {m : ℕ} (Vd : LocalCorrespondence.WD x m) (Φ : x.W) (ts : Multiset ℂ) (s : ℂ) : ℂ :=
   (ts.map fun t => LocalCorrespondence.detOn (1 - (t⁻¹ * (x.q : ℂ) ^ (-(1 - s))) • Vd.ρ Φ) Vd.inertiaInvariantsKerMonodromy).prod
 def psum (ts : Multiset ℂ) (j : ℕ) : ℂ := (ts.map (· ^ j)).sum
-
-def GamUnr : Prop := ∀ (a : LocalCorrespondence.ArtinMapFamily) (ε : LocalCorrespondence.EpsilonFactorFunction) (rr : LocalCorrespondence.Rec), LocalCorrespondence.IsLocalLanglandsData a ε rr → ∀ (x : LocalCorrespondence.LF) (D : LocalCorrespondence.Ms x) (m : ℕ)
-    (σ : LocalCorrespondence.Irr x m), σ.Generic → ∃ (c₀ : ℂ) (e f : ℤ), ∀ (N : ℕ) (τ : LocalCorrespondence.Irr x N) (ts : Multiset ℂ), m ≤ N →
-    ts.card = N → (∀ t ∈ ts, t ≠ 0) → (rr x N τ).IsTemperedParameter → IsUnramifiedWithPowerSums τ (psum ts) →
-    (∀ s, rankinSelbergEpsilon D τ σ s = c₀ ^ N * ts.prod ^ e * (x.q : ℂ) ^ (((N : ℤ) * f : ℤ) * s)) ∧
-    (∀ Φ : x.W, LocalCorrespondence.LF.deg Φ = -1 → ∀ Vd : LocalCorrespondence.WD x m, (rr x m σ).IsDual Vd →
-      ∀ s, rankinSelbergGamma D τ σ s = rankinSelbergEpsilon D τ σ s * frobeniusDetProduct (rr x m σ) Φ ts s / dualFrobeniusDetProduct Vd Φ ts s) ∧
-    ∀ τ' : LocalCorrespondence.Irr x N, τ.IsDual τ' → IsUnramifiedWithPowerSums τ' (psum (ts.map (·⁻¹)))
 
 def RootsPt : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (k' L K : Fld) [NumberField K] [NumberField L]
     (hS : Setting k k' L K) (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (r : ℕ) (c : Cf (base T) r) (t : Fin c.1 → ℝ) (S : RamanujanSelberg.RealIsobaricSum k),
@@ -214,13 +174,6 @@ def familyEpsilonPart (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L
   if h : (places k).split v then (if hy : ∃ y, EpsPartS T gc g n r Tw i M v h c t y then hy.choose else 1)
   else (if hy : ∃ y, EpsPartI T g n r M v h c t y then hy.choose else 1)
 
-def EpsProdB (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants) (g : GlobalChoices k) (n : ℕ) (Tw : Tower2 k) (M : ℝ) (r : ℕ) :
-    Prop :=
-  (∀ i v (c : Cf (base T) r) t, (∀ h, ∃ y, EpsPartS T gc g n r Tw i M v h c t y) ∧ ∀ h, ∃ y, EpsPartI T g n r M v h c t y) ∧
-  (∀ i v (c : Cf (base T) r), Continuous (familyEpsilonPart T gc g n r Tw M i v c)) ∧
-  ∀ i (c : Cf (base T) r), ∃ Z : Finset (places k).V, (∀ v ∉ Z, ∀ t, familyEpsilonPart T gc g n r Tw M i v c t = 1) ∧
-    ∀ t, ∏ v ∈ Z, familyEpsilonPart T gc g n r Tw M i v c t = ∏ a, eps Tw i (c.2.1 a) (line M t a)
-
 def LocalMeanContinuation (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants) (g : GlobalChoices k) (R n : ℕ) (O : ℝ) (κ : ℕ) (Tw : Tower2 k)
     (S : Sys T Tw n gc g κ O) (M : ℝ) (r : ℕ) : Prop := let W := W0 T Tw n gc
   (∀ v (c : Cf (base T) r) t, (∃ U G, IsStripContinuation W (th R) v c.2.1 t M U G) ∧ AvC W (th R) v c.2.1 t M ≠ 0) ∧
@@ -250,18 +203,7 @@ def LocalMeanContinuation (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k 
         DifferentiableOn ℂ (fun s => ∫ o, E.f o * rankinSelbergGamma (g.Qi v h).Dx (E.τ o) σ' (1 / 2 + s) ∂E.μ)
           {s : ℂ | s.re < th R / 8})
 
-def FamilyMeanEqEpsilonOnS (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants) (g : GlobalChoices k) (n : ℕ) (O : ℝ) (κ : ℕ) (Tw : Tower2 k)
-    (S : Sys T Tw n gc g κ O) (M : ℝ) (r : ℕ) : Prop := let W := W0 T Tw n gc
-  ∀ i μ, IsSupportedOffS T Tw n gc μ → ∀ f : ∀ v : (places k).V, grp n ((places k).split v) → ℂ,
-    (∀ x, ∏ᶠ v, f v (x v) = mono (fun p => W.x i p x) μ) → (∀ v, (∀ p ∈ μ.support, pl p ≠ v) → f v = 1) →
-    IsUniformPureDatum T Tw n gc g i f (S.Φf i μ) (ArtinGalois.AutomorphicHeckeAnalysis.L10.DsW S i μ).Φs (ArtinGalois.AutomorphicHeckeAnalysis.L10.DsW S i μ).Φi →
-    ∀ v ∈ W.S, ∀ (c : Cf (base T) r) t,
-      (∀ h, SplitFamilyMeanContinues T gc g n r Tw i f M v h ((ArtinGalois.AutomorphicHeckeAnalysis.L10.DsW S i μ).Φs v h) c t (familyEpsilonPart T gc g n r Tw M i v c t)) ∧
-      ∀ h, InertFamilyMeanContinues T gc g n r Tw f M v h ((ArtinGalois.AutomorphicHeckeAnalysis.L10.DsW S i μ).Φi v h) c t (familyEpsilonPart T gc g n r Tw M i v c t)
 end named
 
 def StandardSystemMeanContinuation : Prop := ArtinGalois.AutomorphicHeckeAnalysis.L10.ForLargeStandardSystems fun k _ _ k' L K _ _ hS T gc g R n O κ Tw S M r => LocalMeanContinuation T gc g R n O κ Tw S M r
-def StandardSystemMeanEqEpsilon : Prop := ArtinGalois.AutomorphicHeckeAnalysis.L10.ForLargeStandardSystems fun k _ _ k' L K _ _ hS T gc g R n O κ Tw S M r => FamilyMeanEqEpsilonOnS T gc g n O κ Tw S M r
-def EpsProd9 : Prop := ArtinGalois.AutomorphicHeckeAnalysis.L10.ForLargeStandardSystems fun k _ _ k' L K _ _ hS T gc g R n O κ Tw S M r => EpsProdB T gc g n Tw M r
-def XLocVal9N : Prop := ArtinGalois.AutomorphicHeckeAnalysis.LocalMeanUniquenessFixedData.ParGen → GamUnr → RootsPt → RootBd → ExpId → StandardSystemMeanContinuation → StandardSystemMeanEqEpsilon → EpsProd9 → LocVal9N
 end ArtinGalois.AutomorphicHeckeAnalysis.FamilyMeanLocalValue

@@ -1,10 +1,27 @@
-import ArtinConjecture.GaloisFields.Statements.FamilyAssembly.FromComplexes
-import ArtinConjecture.GaloisFields.Families.HidaControl.AdmissibleLoci
+import ArtinConjecture.GaloisFields.Statements.FamilyAssembly.FromHypotheses
+import ArtinConjecture.GaloisFields.Statements.FamilyHypotheses.TraceConstant
+import ArtinConjecture.GaloisFields.Statements.LevelComparison.HeckeProductConvolution
+import ArtinConjecture.GaloisFields.Statements.FiniteModel.Shapiro
+import ArtinConjecture.GaloisFields.Statements.PrincipalSeries.Main
+import ArtinConjecture.GaloisFields.Statements.Whittaker.GlobalIntegrals
+import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.UniformLevel
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.AlgebraicCentralCharacter
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.HypothesesConjunction
+import ArtinConjecture.GaloisFields.Statements.CohomologyModel.WeightSumZeroFixedRank
+import ArtinConjecture.GaloisFields.Statements.CohomologyModel.CompactRepresentatives
+import ArtinConjecture.GaloisFields.Statements.CohomologyModel.PairingHeckeAdjoint
+import ArtinConjecture.GaloisFields.Statements.FamilyHypotheses.BiinvariantBlockIdempotent
+import ArtinConjecture.GaloisFields.Families.HidaControl.LocalOperatorCount
+import ArtinConjecture.GaloisFields.Statements.FamilyHypotheses.SphericalAndToral
+import ArtinConjecture.GaloisFields.Statements.FamilyHypotheses.FiniteModelWithOperators
+import ArtinConjecture.GaloisFields.Statements.FamilyHypotheses.HeckeOperatorsLocalGlobal
+import ArtinConjecture.GaloisFields.Families.HidaControl.QuotientFibres
+import ArtinConjecture.GaloisFields.Families.HidaControl.NaturalModel
+import ArtinConjecture.GaloisFields.Families.HidaControl.WeightComparison
+import ArtinConjecture.GaloisFields.Statements.LocalModels.SummandOverLocalRing
+import ArtinConjecture.GaloisFields.Statements.LocalModels.LimitAndHecke
 set_option autoImplicit false
 namespace ArtinGalois.Fam.FFin
 open ArtinSoluble.Main
 def AutomorphicInputsUnconditional : Prop := AutomorphicInputs
-def FromCan : Prop := @CanHypTr trueLoci → @CanonEx trueLoci → FPart.All
-def FromLeaves : Prop := (∀ {B : Base} (D : Datum B), ArtinGalois.CuspidalCohomologyInputs.P2c D ∧ ArtinGalois.CuspidalCohomologyInputs.BottomDegreeDescription D) → (∀ (B : Base) (D : Datum B), ArtinGalois.CuspidalCohomologyInputs.GaloisSignOnCohomology D) →
-  BernIdemW → NaturalFiniteModelLeviOperators → NebentypusDataPinned → ContrB → UpNilpotentOnCochains → NaturalFiniteCochainModel → FPart.All
 end ArtinGalois.Fam.FFin

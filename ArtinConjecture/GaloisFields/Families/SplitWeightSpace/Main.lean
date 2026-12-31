@@ -4,8 +4,6 @@ import ArtinConjecture.GaloisFields.Families.SplitWeightSpace.Coordinates
 set_option autoImplicit false
 namespace ArtinGalois.Fam.WeightGaloisAction
 
-theorem pDense_holds : ArtinGalois.Fam.WeightGaloisAction.PDense := ArtinGaloisProofs.WeightGaloisAction.pDense
-
 theorem n_sig_holds : ArtinGalois.Fam.WeightGaloisAction.N_sig := by
   unfold ArtinGalois.Fam.WeightGaloisAction.N_sig
   intro hN

@@ -18,12 +18,6 @@ def mHom (g : ∀ i, Matrix (Fin (rk i)) (Fin (rk' i)) A) (hc : ∀ i, d i * g i
       simp only [toCC, CochainComplex.of_d]
       rw [← ModuleCat.ofHom_comp, ← ModuleCat.ofHom_comp, ← Matrix.mulVecLin_mul, ← Matrix.mulVecLin_mul, hc i])
 
-theorem mHom_f (g : ∀ i, Matrix (Fin (rk i)) (Fin (rk' i)) A) (hc : ∀ i, d i * g i = g (i + 1) * d' i) (i : ℕ)
-    (x : Fin (rk' i) → A) : ((mHom (dd := dd) (dd' := dd') g hc).f i).hom x = g i *ᵥ x := rfl
-
-theorem toCCHom_f (t : ∀ i, Matrix (Fin (rk i)) (Fin (rk i)) A) (ht : IsChain d t) (i : ℕ) (x : Fin (rk i) → A) :
-    ((toCCHom rk d dd t ht).f i).hom x = t i *ᵥ x := rfl
-
 theorem nonempty_homotopy_of_chainHomotopic {t t' : ∀ i, Matrix (Fin (rk i)) (Fin (rk i)) A} (ht : IsChain d t) (ht' : IsChain d t')
     (h : ChainHomotopic d t t') : Nonempty (Homotopy (toCCHom rk d dd t ht) (toCCHom rk d dd t' ht')) :=
   ArtinGaloisProofs.ResCorHomologicalComparison.ScalarRestrictionHomotopy.homotopy (ArtinGaloisProofs.ResCorHomologicalComparison.elementHomotopy_of_chainHomotopic (RingHom.id A) dd ht ht' h)

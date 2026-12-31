@@ -30,19 +30,6 @@ def RedTo {W0 : BasicWeightData D} {C : Cx D c (RamifiedHeckeFunction D c W0)} {
     ∀ q q' x' x, IsChainReduction C h q x' x →
       IsCochainReduction W0 cc h q' (((d.t w kk ψ hψ).hom q q').hom x') (((d'.t w kk ψ' hψ').hom q q').hom x)
 
-def SpecOpenC : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B) (W0 : BasicWeightData D) (C : Cx D c (RamifiedHeckeFunction D c W0)),
-  D.Neat → D.LevelSupportedAwayFromP → C.Spec2 W0 → ∀ (n j : ℕ), ∃ cc : ℕ, CompSys D c W0 C n j cc
-
-def SpecOpenD : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B) (W0 : BasicWeightData D) (C : Cx D c (RamifiedHeckeFunction D c W0)),
-  D.Neat → D.LevelSupportedAwayFromP → C.Spec2 W0 → ∀ (n j : ℕ), ∃ cc : ℕ, ∀ k, Nonempty (HomotopyRetractData D c W0 C n (aK D c n j k) cc)
-
-def LiftStep : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B) (W0 : BasicWeightData D) (C : Cx D c (RamifiedHeckeFunction D c W0)),
-  D.Neat → D.LevelSupportedAwayFromP → C.Spec2 W0 → ∀ (n j cc k : ℕ) (d : HomotopyRetractData D c W0 C n (aK D c n j k) cc),
-    Nonempty (HomotopyRetractData D c W0 C n (aK D c n j (k + 1)) cc) →
-    ∃ d' : HomotopyRetractData D c W0 C n (aK D c n j (k + 1)) cc, RedTo (aK_succ_le_aK D c n j k) d d'
-
-
-
 variable {B : Base} {D : Datum B} {c : Coef B}
 set_option maxHeartbeats 1000000 in
 def Cx.MatchAt (W0 : BasicWeightData D) (C : Cx D c (RamifiedHeckeFunction D c W0)) (πU : ∀ w : {w : RamanujanSelberg.Pl D.K // D.LiesAbovePlaceSet₂ D.P w}, w.1.adicCompletion D.K)
@@ -110,14 +97,4 @@ theorem Cx.spec2_iff (W0 : BasicWeightData D) (C : Cx D c (RamifiedHeckeFunction
 def AugmentedPowerIdealsOpen : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B) (n j k : ℕ), IsOpenLevelIdeal n (aK D c n j k)
 def OpUnif : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B) (W0 : BasicWeightData D) (n j : ℕ),
   ∃ c1 : ℕ, ∀ k cc, c1 ≤ cc → OpHyp D c W0 n (aK D c n j k) cc
-def RetOfMatch : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B) (W0 : BasicWeightData D) (C : Cx D c (RamifiedHeckeFunction D c W0))
-  (πU : ∀ w : {w : RamanujanSelberg.Pl D.K // D.LiesAbovePlaceSet₂ D.P w}, w.1.adicCompletion D.K), (∀ w, IsUnif (D := D) (πU w)) →
-  D.Neat → D.LevelSupportedAwayFromP → ∀ (n : ℕ) (𝔞 : Ideal (LevelWeightDiamondAlgebra D c n)) (cc : ℕ), IsOpenLevelIdeal n 𝔞 → OpHyp D c W0 n 𝔞 cc →
-    C.MatchAt W0 πU n 𝔞 cc → Nonempty (HomotopyRetractData D c W0 C n 𝔞 cc)
-
-def CompatibleRetractsOfLifting : Prop := SpecOpenD → LiftStep → SpecOpenC
-def RetractDataOfMatching : Prop := RetOfMatch → LevMatch → AugmentedPowerIdealsOpen → OpUnif → SpecOpenD
-def SpecFreeN3 : Prop := SpecOpenC → FreeLimC → SpecFree
-def RetOfMatchN : Prop := OpsIn2 → (∀ B : Base, DescendedLatticeFreeSpanning (B := B)) → IwasawaCompleteForOpenIdeals → OpenFin → GalStabIn → UOperatorUniformizerChange → RnComm → RetOfMatch
-def LiftStepN : Prop := OpsIn2 → OpenFin → LiftStep
 end ArtinGalois.Fam

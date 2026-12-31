@@ -103,8 +103,6 @@ def cc (b : Bool) : 𝔾 p := bif b then complexConjugation p else 1
 
 theorem cc_mul_cc (b : Bool) : cc (p := p) b * cc b = 1 := by cases b <;> simp [cc, complexConjugation_sq₂]
 
-theorem cc_inv (b : Bool) : (cc (p := p) b)⁻¹ = cc b := inv_eq_of_mul_eq_one_left (cc_mul_cc b)
-
 variable {D : Setting p}
 
 theorem cc_mem (b : Bool) : cc b ∈ D.F := by cases b; exacts [one_mem _, D.c_mem]

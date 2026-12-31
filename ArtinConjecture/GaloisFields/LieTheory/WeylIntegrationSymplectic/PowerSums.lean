@@ -17,9 +17,6 @@ lemma symplecticFormMatrix_mul_self : DegenerateAlternatingMatrix n * Degenerate
 lemma transpose_Pmat : (ProjectionOffZeroMatrix n)ᵀ = ProjectionOffZeroMatrix n := by
   ext i j; simp only [transpose_apply, ProjectionOffZeroMatrix, of_apply]; exact Pm_apply_comm i j
 
-lemma transpose_Jm_eq_neg : (DegenerateAlternatingMatrix n)ᵀ = -DegenerateAlternatingMatrix n := by
-  ext i j; simp only [transpose_apply, Matrix.neg_apply]; exact Jm_apply_swap_eq_neg i j
-
 section grp
 variable (g : grp n False)
 

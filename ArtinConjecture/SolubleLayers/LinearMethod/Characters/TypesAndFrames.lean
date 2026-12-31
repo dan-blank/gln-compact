@@ -81,9 +81,6 @@ end TypesAndFrames
 variable (B t) in
 theorem good : (halfSystemType B t).Good := have h := TypesAndFrames.good' B t; ⟨h.1, h.2, h.3, h.4, h.5, h.6, h.7⟩
 
-variable (B t) in
-theorem isStd : (halfSystemType B t).IsStd := fun _ _ => rfl
-
 theorem typ_bar_eq_typ_not : (halfSystemType B t).bar = halfSystemType B (!t) := by
   have off : ∀ t, ∀ g ∉ half B t, Z.periodOf B.ι (biquadraticSubgroup B) (half B t) g = 1 := fun t g n => by
     have h := TypesAndFrames.isType B t
@@ -144,22 +141,6 @@ theorem exists_isStd : ∃! z, IsStd B z := by
   have e := congrFun (PadicInt.denseRange_natCast.equalizer ((map_continuous y.e).comp c) ((map_continuous z.e).comp c) (funext fun m => by
     simp only [Function.comp_apply, PadicInt.coe_natCast, ← nsmul_eq_mul, ofAdd_nsmul, map_pow]; exact congrArg (· ^ m) (Units.ext (congrFun this n)))) ⟨_, l⟩
   rw [show x = x * p ^ n * (1 / (p : ℚ_[p]) ^ n) by simp [p0]]; exact e
-
-theorem exists_isList {F : PField p} [FiniteDimensional ℚ_[p] F] (h : HasQuad F) : ∃ (a : ℕ) (s : Bool → Fin a → PadicAbsoluteGaloisGroup₂ p), IsList F s := open ArtinSoluble.L.Loc ArtinSoluble.L.Loc.LocalModelProperties in by
-  have le : Q2 p ≤ F := unramifiedQuadratic_le_iff_hasQuad.2 h
-  obtain ⟨m, b, r, hr, rank⟩ := exists_repr (IntermediateField.inclusion le)
-  have h (s) : Fintype.card {σ : Emb p F // side σ = s} ≤ m + 1 := by
-    simpa using (indep (V := {σ : Emb p F // side σ = s}) le (fun k => ⟨_, hr k⟩) Subtype.val_injective
-      Subtype.prop).fintype_card_le_finrank
-  have tot := Fintype.card_congr (Equiv.sigmaFiberEquiv fun σ : Emb p F => side σ)
-  rw [Fintype.card_sigma, Fintype.sum_bool, AlgHom.card, rank, finrank_unramifiedQuadratic] at tot
-  have e (s) : Fin (m + 1) ≃ {σ : Emb p F // side σ = s} :=
-    (Fintype.equivFinOfCardEq (by have := h true; have := h false; cases s <;> omega)).symm
-  have : ∀ σ : Emb p F, ∃ s : PadicAbsoluteGaloisGroup₂ p, s.toAlgHom.comp F.val = σ := fun σ =>
-    ⟨.ofBijective (σ.liftNormal (Qp p)) (AlgHom.normal_bijective _ _ _ _), AlgHom.ext (σ.liftNormal_commutes (Qp p))⟩
-  choose s k using this
-  refine ⟨_, fun b i => s (e b i), ‹_›, ?_, ?_⟩ <;> simp only [k]
-  exacts [((Equiv.sigmaEquivProd _ _).symm.trans ((Equiv.sigmaCongrRight e).trans (.sigmaFiberEquiv _))).bijective, fun s i => (e s i).2]
 
 variable (P t) in
 theorem Places.exists_frame (h : Ground B K) : ∃ fr e, P.IsFrame t fr e := by

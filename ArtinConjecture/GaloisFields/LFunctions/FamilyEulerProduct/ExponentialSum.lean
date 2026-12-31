@@ -1,5 +1,4 @@
 import ArtinConjecture.GaloisFields.LFunctions.FamilyEulerProduct.RootBounds
-import ArtinConjecture.GaloisFields.Statements.ConditionalForms.Part04
 set_option autoImplicit false
 set_option linter.unusedVariables false
 set_option maxHeartbeats 800000

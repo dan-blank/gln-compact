@@ -7,8 +7,6 @@ variable {p n : ℕ} [Fact p.Prime] {K R W : Type} [Field K] [NumberField K] [Co
   {S : Set (Pl K)}
 variable (κ : X.KroneckerData R) [NeZero n]
 
-theorem bigKer_eq {x : ShearedFramedSubspace n K} {r U} (h : Allowed (x :: r.map Prod.snd)) (t : Kron.IsTest .univ U) : bigKer κ r U = kerAt κ x.2 x.1.τ r U := BlockSchwartzKernel.bigKer_eq κ h t
-
 theorem isCocycle_bigKer : ((big n R X).site X).IsCocycle (deg K * n * (n + 1)) (bigKer κ) := BlockSchwartzKernel.isCocycle_bigKer κ
 
 theorem isCocycle_rowCap : ((small n R X).sys X S).IsCocycle ((flat n R X).sys X S) (small n R X).q (·.1, ()) (deg K * n) (rowCap S κ) := BlockSchwartzKernel.isCocycle_rowCap κ

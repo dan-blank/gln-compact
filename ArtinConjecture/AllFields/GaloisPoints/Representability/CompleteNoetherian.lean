@@ -41,9 +41,6 @@ theorem map_o (f : R →+* R') (c) : f ((b.o n R).coord c) = (b.o n R').coord c 
   cases c <;> simp [GPt.coord, Frame.o, Matrix.one_apply]
 theorem o_mem (B : Subring R) (c) : (b.o n R).coord c ∈ B := map_o (b := b) B.subtype c ▸ Subtype.prop _
 
-theorem nil_map (h : IsNilPt b S P) (f : R →+* R') : IsNilPt b S (P.map f) :=
-  ⟨h.1.map (.id _) le_rfl f (by simp), by simpa using h.2.map f, fun c => by simpa [map_o] using (h.3 c).map f⟩
-
 theorem nil_o (h : IsNilpotent (p : R)) : IsNilPt b S (b.o n R) := by
   have u (v) : IsUni (!up v) ((b.o n R).k v) := by
     refine ⟨fun i k o => if_neg ?_, fun i => if_pos (.inl rfl)⟩

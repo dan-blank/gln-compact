@@ -11,9 +11,6 @@ open AutomorphicComparison (GLv)
 open LocalLiftingRing (Cf OE)
 open ArtinGaloisProofs.UnitaryCountDimensionReduction
 
-theorem mem_integers_mono₃ {p : ℕ} [Fact p.Prime] {E E' : Cf p} (h : E ≤ E') {x : AutomorphyLiftingStatement.Ql p} (hx : x ∈ OE E) : x ∈ OE E' :=
-  LocalLiftingRing.mem_coefficientRing_iff.2 ⟨h (LocalLiftingRing.mem_coefficientRing_iff.1 hx).1, (LocalLiftingRing.mem_coefficientRing_iff.1 hx).2⟩
-
 theorem chi_vals {K : Type} [Field K] [NumberField K] (w : Pl K) (N : ℕ) {p : ℕ} [Fact p.Prime]
     (hp : (p : RingOfIntegers K) ∈ w.asIdeal) (ι : AutomorphyLiftingStatement.Ql p ≃+* ℂ) (θ : GLv (Fin N) w → ℂ) (m m' : ℕ)
     (hm : 1 ≤ m) (hmm : m ≤ m')

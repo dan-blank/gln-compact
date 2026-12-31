@@ -199,7 +199,6 @@ structure A3 : Prop where
       ∀ a ∈ ball, ∀ x ≥ (0 : ℝ), Summable (fun p => ‖sh a x p‖ ^ 2) →
         ‖W.placewiseMean i f a‖ ≤ K * W.integralLpNorm 2 f * l ^ x * Real.exp (nsq (sh a x) / 2)
 
-def HasBoundedRank (π : B.Form) : Prop := B.rank π ≤ c.R
 structure A4 : Prop where
   rank : ∀ π, 1 ≤ B.rank π ∧ 1 ≤ B.cond π
   star : ∀ π, B.star (B.star π) = π ∧ B.rank (B.star π) = B.rank π ∧ B.cond (B.star π) = B.cond π ∧

@@ -38,16 +38,6 @@ lemma Contr.pi {G : J → SimplicialGammaGroup} (h : ∀ j, Contr (G j)) : Contr
   choose y hy using fun j => h j K n (x j) (isCycle_pi hx j)
   exact ⟨y, funext fun j => (hy j).1, fun i => funext fun j => (hy j).2 i⟩
 
-lemma special_pi {G : J → SimplicialGammaGroup} (h : ∀ j, Special (ofGrp.obj (G j))) : Special (ofGrp.obj (gammaGroupProduct.obj G)) := by
-  simp only [special_iff] at h ⊢
-  refine ⟨fun n _ => funext fun j => (h j).1 n _, fun K L => ⟨fun n x => ?_, fun n x h1 hx => ?_⟩⟩
-  · choose y hy using fun j => ((h j).2 K L).1 n (x.1 j, x.2 j)
-    exact ⟨y, Prod.ext (funext fun j => congrArg Prod.fst (hy j)) (funext fun j => congrArg Prod.snd (hy j))⟩
-  · choose y e hy using fun j => ((h j).2 K L).2 n (x j)
-      (Prod.ext (congrFun (congrArg Prod.fst h1) j) (congrFun (congrArg Prod.snd h1) j)) (isCycle_pi hx j)
-    exact ⟨y, Prod.ext (funext fun j => congrArg Prod.fst (e j)) (funext fun j => congrArg Prod.snd (e j)),
-      funext fun j => (hy j).1, fun i => funext fun j => (hy j).2 i⟩
-
 lemma ex_em {A B C : Type} [AddCommGroup A] [AddCommGroup B] [AddCommGroup C] (f : A →+ B) (g : B →+ C) (hf : Injective f)
     (hg : Surjective g) (h : Exact f g) : IsShortExactGammaGroups (emMap f) (emMap g) where
   red _ _ := Finsupp.ext fun k => k.elim

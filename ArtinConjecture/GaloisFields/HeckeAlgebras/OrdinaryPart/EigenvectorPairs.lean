@@ -32,9 +32,6 @@ theorem sq_ne : sq x ≠ 0 := by
   simp only [sq, ne_eq, Complex.ofReal_eq_zero]
   exact (Real.sqrt_pos.2 (Nat.cast_pos.2 q_pos)).ne'
 
-theorem sq_sq : sq x * sq x = (x.q : ℂ) := by
-  rw [sq, ← Complex.ofReal_mul, Real.mul_self_sqrt (by positivity)]; simp
-
 theorem chP_eq (A : Fin m → x.K →*₀ ℂ) (j : ℕ) : chP (n := m + 1) ϖ m A j =
     sq x ^ (j * (m - j)) / sq x ^ j * (Finset.univ.val.map fun k => A k ϖ).esymm j := by
   rw [chP, show m + 1 - m = 1 by omega, mul_one]

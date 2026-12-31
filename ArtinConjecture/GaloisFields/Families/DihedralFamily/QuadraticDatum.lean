@@ -82,8 +82,6 @@ theorem nf_K2 : NumberField (K2 A) := by
           to_finiteDimensional := Module.Finite.of_injective (IntermediateField.inclusion (K2_le A)).toLinearMap
             (IntermediateField.inclusion_injective (K2_le A)) }
 
-theorem kF_le_K_of_datum : D.kF ≤ D.K := kF_le D
-
 theorem mid_K : A.Mid D.K := by
   obtain ⟨g, hg, h1, h2⟩ := A.onto 1 1 (Or.inl rfl)
   exact ⟨⟨kF_le D, g, hg, h1, h2⟩, by unfold F0.TildeCompositumField; exact le_sup_left⟩

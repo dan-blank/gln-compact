@@ -18,13 +18,6 @@ lemma rg_subset_rg_univ {h : ℕ} {A : Finset (Fin h)} {a b : ℝ} (hab : a ≤ 
   · simp only [h', if_false] at hk
     exact ⟨hk ▸ hab, hk.le⟩
 
-lemma line_mem {h : ℕ} (A : Finset (Fin h)) {a b : ℝ} (hab : a ≤ b) {z : Fin h → ℂ} (hz : ∀ k, (z k).re = b) :
-    z ∈ StripLineRegion A a b := by
-  intro k
-  by_cases h' : k ∈ A
-  · simp only [h', if_true]; exact ⟨(hz k).symm ▸ hab, (hz k).le⟩
-  · simp only [h', if_false]; exact hz k
-
 lemma re_le {h : ℕ} {A : Finset (Fin h)} {a b : ℝ} (hab : a ≤ b) {z : Fin h → ℂ} (hz : z ∈ StripLineRegion A a b) (k : Fin h) :
     (z k).re ≤ b := by
   have hk := rg_subset_rg_univ hab hz k

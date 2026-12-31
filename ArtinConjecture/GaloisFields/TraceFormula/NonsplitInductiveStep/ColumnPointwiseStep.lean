@@ -43,10 +43,4 @@ theorem mergedPointwiseStep_of_columnPointwiseStep (hP : ColumnPointwiseStepIden
   refine congrArg (_ * ·) (integral_congr_ae (Filter.Eventually.of_forall fun cc => ?_))
   rw [nonsplit_upperLeft_mul Q (by omega), colMove Q (L := l + 1) (by omega) (by omega) hj2 (by omega) hj1 cc]
 
-theorem inductiveStep_of_columnPointwiseStep (h : ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k],
-    ColumnPointwiseStepIdentity (F := F) (k := k)) : ArtinGalois.EllipticWhittakerLocal.InertStepPosOfJointIntegrable := by
-  unfold ArtinGalois.EllipticWhittakerLocal.InertStepPosOfJointIntegrable
-  intro F k _ _ _ _ _ hI _
-  exact reduce (pointwiseStep_of_mergedPointwiseStepIdentity (mergedPointwiseStep_of_columnPointwiseStep (h F k))) hI
-
 end ArtinGaloisProofs.InertOrbitStepPositive

@@ -48,8 +48,6 @@ def InverseCharacterMeasureDatum (D : LocalCorrespondence.Ms x) : LocalCorrespon
   dk := D.dk
   haarK := D.haarK
 
-theorem Dinv_psi_eq_inv (D : LocalCorrespondence.Ms x) : (InverseCharacterMeasureDatum D).ψ = D.ψ⁻¹ := rfl
-
 theorem wt_mem (D : LocalCorrespondence.Ms x) {m : ℕ} (hm : m < n) (σ : LocalCorrespondence.Irr x n) {V : x.G n → ℂ} (hV : V ∈ σ.Wh D.ψ) :
     LocalCorrespondence.partialLongWeylTranslate m (LocalCorrespondence.tilde V) ∈ (tIrr σ).Wh (InverseCharacterMeasureDatum D).ψ ∧
       ∃ V₀ ∈ 𝓝 (1 : Matrix (Fin n) (Fin n) x.K), ∀ g h : x.G n, h.val ∈ V₀ →

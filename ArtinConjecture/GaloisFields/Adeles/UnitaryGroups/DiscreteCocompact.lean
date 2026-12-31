@@ -1,4 +1,5 @@
-import ArtinConjecture.GaloisFields.Statements.UnitaryGroups.HeightProperties
+import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroups.SiegelSets
+import ArtinConjecture.GaloisFields.AutomorphicForms.SiegelEisenstein.DegeneratePrincipalSeries
 import Functoriality.SmallRank.Adeles.UnitaryGroups.UnimodularityFromLattice
 import Functoriality.SmallRank.AutomorphicForms.AdelicDefinitionsGL2.FundamentalDomain
 set_option autoImplicit false
@@ -33,11 +34,6 @@ variable {Kp : Type} [Field Kp] [NumberField Kp]
 instance countable_quadraticExtension (d : Kp) : Countable (Q Kp d) :=
   Function.Injective.countable (f := fun z : Q Kp d => (z.re, z.im)) fun x y h => QuadraticAlgebra.ext
     (congrArg Prod.fst h) (congrArg Prod.snd h)
-
-theorem φd_re (d : Kp) (q : Q Kp d) : (φd d q).re = algebraMap Kp (A Kp) q.re := rfl
-theorem φd_im (d : Kp) (q : Q Kp d) : (φd d q).im = algebraMap Kp (A Kp) q.im := rfl
-
-theorem φd_star (d : Kp) (q : Q Kp d) : φd d (star q) = star (φd d q) := quadraticRingMap_star _ _ q
 
 theorem zero_of_small {c : Kp} (h2 : (algebraMap Kp (A Kp) c).2 ∈ AutomorphicRepresentationsGL.IntegralFiniteAdeles₃ Kp)
     (h1 : ∀ i, |(mixedEmbedding.latticeBasis Kp).repr (GT.San.Xi (algebraMap Kp (A Kp) c)).1 i| < 1) : c = 0 := by
@@ -90,16 +86,5 @@ theorem fin_rat (d : Kp) {C : Set (AKd d)} (hC : IsCompact C) : {q : Q Kp d | φ
     fun x _ y _ e => QuadraticAlgebra.ext (congrArg Prod.fst e) (congrArg Prod.snd e)
   rintro _ ⟨q, hq, rfl⟩
   exact ⟨⟨_, hq, rfl⟩, ⟨_, hq, rfl⟩⟩
-
-theorem cocpt (d : Kp) : ∃ C : Set (AKd d), IsCompact C ∧ ∀ x, ∃ q, x + φd d q ∈ C := by
-  obtain ⟨C, c1, c2⟩ := GT.San.D0_compact (K := Kp)
-  refine ⟨hQ ⁻¹' (C ×ˢ C), hQ.isCompact_preimage.2 (c1.prod c1), fun x => ?_⟩
-  obtain ⟨a, ha⟩ := GT.San.exists_rep x.re
-  obtain ⟨b, hb⟩ := GT.San.exists_rep x.im
-  refine ⟨⟨a, b⟩, ?_, ?_⟩
-  · show x.re + algebraMap Kp (A Kp) a ∈ C
-    rw [add_comm]; exact c2 ha
-  · show x.im + algebraMap Kp (A Kp) b ∈ C
-    rw [add_comm]; exact c2 hb
 
 end ArtinGaloisProofs.QuadraticAdeleCocompact

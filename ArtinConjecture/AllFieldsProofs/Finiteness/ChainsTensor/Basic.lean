@@ -31,10 +31,6 @@ theorem tmulRightHom_smul (V : Rep.{0} R (GA K N)) (r : R) (m : M) : io M V (r �
 theorem io_comp_wr (V : Rep.{0} R (GA K N)) (g : M →ₗ[R] M') (m : M) : io M V m ≫ wr V g = io M' V (g m) := by
   ext v; rfl
 
-theorem io_comp_whiskerRight {V V' : Rep.{0} R (GA K N)} (f : V ⟶ V') (m : M) :
-    io M V m ≫ (f ▷ Rep.trivial R (GA K N) M) = f ≫ io M V' m := by
-  ext v; rfl
-
 abbrev C : Rep.{0} R (GA K N) ⥤ ArtinAllFields.OperatorCalculus.Cx R := chains X S (idRel N R S) A
 
 variable (M) in
@@ -165,11 +161,6 @@ def thIso [IsSt p R] (M : ModuleCat.{0} R) {V : Rep.{0} R (GA K N)} (h : IsAt S 
 
 theorem thIso_hom [IsSt p R] (M : ModuleCat.{0} R) {V : Rep.{0} R (GA K N)} (h : IsAt S V) :
     (thIso X S A M h).hom = thHom X S A M V := by ext i; rfl
-
-theorem thHom_nat (M : ModuleCat.{0} R) {V V' : Rep.{0} R (GA K N)} (f : V ⟶ V') :
-    thHom X S A M V ≫ (C X S A).map (f ▷ Rep.trivial R (GA K N) M) = (TM M).map ((C X S A).map f) ≫ thHom X S A M V' := by
-  refine HomologicalComplex.hom_ext _ _ fun i => ModuleCat.hom_ext (TensorProduct.ext' fun x m => ?_)
-  exact (comp_apply X S A _ _ i x).symm.trans (.trans (congrArg (fun g => (((C X S A).map g).f i).hom x) (io_comp_whiskerRight f m)) (comp_apply X S A _ _ i x))
 
 theorem thHom_carries (M : ModuleCat.{0} R) (V : Rep.{0} R (GA K N)) (Z : Oper N R X S) :
     thHom X S A M V ≫ (Z.nat (idRel N R S) A).app (TensorTrivialRep M V) = (TM M).map ((Z.nat (idRel N R S) A).app V) ≫ thHom X S A M V := by

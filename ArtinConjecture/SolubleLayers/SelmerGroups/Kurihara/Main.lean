@@ -140,29 +140,6 @@ theorem isKurihara_conj {Q' : ι → Marked p} (hθ : θ.NormRel S) (hS : ∀ i,
   simp only [e, euler, cofactor, Marked.smul_w, Marked.smul_τ, Marked.smul_φ, cl_conj (hg _), e1,
     hθ.H_smul _ (hS _) _ (hg _), hT.stable.smul_mem_iff (hg _)]
 
-theorem kurihara_conj {Q' : ι → Marked p} (hθ : θ.NormRel S) (hS : ∀ i, (Q i).w ∉ S)
-    (hQ : ∀ i, ∃ g ∈ K.toSubgroup, Q' i = g • Q i) : θ.kurihara S Q' f = θ.kurihara S Q f := by
-  unfold kurihara; rw [isKurihara_conj hθ hS hQ]
-
-open Polynomial in
-theorem IsKurihara.of_root (h : θ.IsKurihara S Q f D) {α : ι → A} {H' : ι → A[X]}
-    (hH : ∀ i, θ.H (Q i).w = (1 - C (α i) * X) * H' i)
-    (hf : ∀ i, f (algebraMap A _ (α i)) * f (of A (cl K S (Q i).φ)) = 1) (k : S ⊆ T) (hT : IsLevel K T)
-    (hQ : ∀ i, (Q i).w ∈ T) :
-    HasExpansion (f.comp (lower K A k).toRingHom) (θ.meas T) (fun i => of A (cl K T (Q i).τ) - 1)
-      (fun i => 1 - algebraMap A _ (α i) * of A (cl K T (Q i).φ))
-      fun J => (∏ i, f (aeval (of A (cl K S (Q i).φ)) (H' i))) *
-        (f (θ.eul S (T \ (S ∪ ⋃ i, (Q i).w.prime K))) * D J) := by
-  have := h T k hT hQ
-  rw [show (fun i => θ.euler T (Q i).w (Q i).φ) = fun i => (1 - algebraMap A _ (α i) * of A (cl K T (Q i).φ)) *
-      aeval (of A (cl K T (Q i).φ)) (H' i) by simp [euler, hH],
-    show (fun i => of A (cl K T (Q i).τ) - 1) = fun i => (of A (cl K T (Q i).τ) - 1) * 1 by simp] at this
-  convert this.factor using 2 with J
-  rw [← Finset.prod_mul_prod_compl J]
-  simp only [fun i => (of_factor (hH i) (hf i)).2, Expansion.mono, Finset.prod_const_one, one_mul, map_prod,
-    RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, ← aeval_algHom_apply, lower_of]
-  ring
-
 theorem IsKurihara.lead (h : θ.IsKurihara S Q f D) (t : θ.Through S Q f) {k : S ⊆ T} (hT : IsLevel K T)
     (hQ : ∀ i, (Q i).w ∈ T) {F x y} (hF : IsArc Q f k F x y) : Lead (Fintype.card ι) (F (θ.meas T))
       ((∏ i, f (θ.cofactor S (Q i))) * f (θ.eul S (T \ (S ∪ ⋃ i, (Q i).w.prime K))) * form D x y) := by

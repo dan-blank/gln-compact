@@ -65,7 +65,6 @@ def Quo : Prop := ForallSetupsDomainsForms fun K _ _ N X D η' η => (∀ A : X.
 def QuotientUnfoldingLintegral : Prop := ForallSetups fun K _ _ N X => ∀ D, X.IsStrictFundamentalDomain D → ∀ F : X.Z → ENNReal, Measurable F →
   ∫⁻ z in {z : X.Z | z.1 ∈ X.cone}, F z ∂X.μ = ∫⁻ z in D, ∑' g : GL (Fin N) K,
     ENNReal.ofReal (|(Algebra.norm ℚ g.val.det : ℚ)| ^ N) * F (X.act g z.1, iK K N g • z.2) ∂X.μ
-def S1N : Prop := T1a → ThetaDecayAtZero → Pull → Quo → QuotientUnfoldingLintegral → S1
 def S2N : Prop := S0 → Quo → QuotientUnfoldingLintegral → S2
 def StY : Prop := Quo → QuotientUnfoldingLintegral → ForallSetupsDomainsForms fun _ _ _ _ X D η' η => (∀ A : X.ValuedDifferentialForm X.q, X.Eqv false A → X.Exact false A → X.pair D η' A = 0) ∧
   ∀ A : X.ValuedDifferentialForm X.q', X.Eqv true A → X.Exact true A → X.pair D A η = 0
@@ -78,6 +77,4 @@ def S3a : Prop := Quo → QuotientUnfoldingLintegral → ∀ (K : Type) [Field K
 def S3b : Prop := SchurLemmaGindikinIntegral → AutZ.ArchimedeanIntegralFormula → ForallSetups fun _ _ _ _ X => ∃ r : ℝ, ∀ η, X.Closed false η → ∀ s : ℂ, r < s.re → ∀ A,
   X.Eqv false A → X.IsKernelOperatorImage η s A → X.Exact false fun x a => A x a - X.gam s • η x a
 def S3N : Prop := Quo → QuotientUnfoldingLintegral → StY → SchurLemmaGindikinIntegral → S3a → S3b → S3
-def DualCycleIntegralOfTheta : Prop := T1a → ThetaDecayAtZero → T2 → Pull → Quo → QuotientUnfoldingLintegral → StY → DualCycleIntegral
-def LinearConeReplacementOfTheta : Prop := T1a → ThetaDecayAtZero → T2 → Pull → LinearConeReplacement
 end ArtinGalois.Z

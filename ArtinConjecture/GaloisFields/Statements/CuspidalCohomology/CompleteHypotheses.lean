@@ -12,6 +12,4 @@ def SphEx' : Prop := ∀ (E : CharactersWithLocalConditions.Fld) [NumberField E]
   ArtinGalois.RCt.IsLevelOutsideGL L S → (∃ a : L.Act (TS S N), IsSph a) ∧ ∃ m : Pl E → ℕ, (∀ v ∉ S, m v = 0) ∧ ArtinGalois.RCt.IsLevelOutsideGL (principalLevel₂ N m) S ∧
     ∃ h : (principalLevel₂ N m).K ≤ L.K, ∀ u : (principalLevel₂ N m).K, L.χ ⟨u, h u.2⟩ = 1
 def CuspidalCohomologyHypothesesCM : Prop := CuspidalCohomologyHypotheses ∧ ArtinGalois.RCt.HighestWeightDataExist ∧ ArtinGalois.ArchimedeanStandardDatum.CuspidalityStatementTotallyComplex ∧ ArtinGalois.ArchimedeanStandardDatum.VectorStatementTotallyComplex ∧ ArtinGalois.ArchimedeanStandardDatum.WtN ∧ SphEx'
-def CuspidalCohomologyOfCMHypotheses : Prop := CuspidalCohomologyHypothesesCM → ∀ {B : Base} (D : Datum B), P2c D ∧ BottomDegreeDescription D
-def GaloisSignOfCMHypotheses : Prop := CuspidalCohomologyHypothesesCM → ∀ {B : Base} (D : Datum B), GaloisSignOnCohomology D
 end ArtinGalois.CuspidalCohomologyInputs

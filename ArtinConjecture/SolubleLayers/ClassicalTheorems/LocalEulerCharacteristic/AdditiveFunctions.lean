@@ -45,12 +45,6 @@ theorem fin_mid {U V W : Type} [AddCommGroup U] [AddCommGroup V] [AddCommGroup W
   rw [card_mid g]
   exact mul_ne_zero Nat.card_pos.ne' Nat.card_pos.ne'
 
-theorem card_eq_mul_of_shortExact₂ {U V W : Type} [AddCommGroup U] [AddCommGroup V] [AddCommGroup W] (f : U →+ V)
-    (g : V →+ W) (hf : Injective f) (h : Exact f g) (hg : Surjective g) :
-    Nat.card V = Nat.card U * Nat.card W := by
-  rw [card_mid g, AddMonoidHom.range_eq_top.2 hg, AddSubgroup.card_top, h.addMonoidHom_ker_eq,
-    mul_comm, ← Nat.card_congr (AddMonoidHom.ofInjective hf).toEquiv]
-
 variable {Γ : Type} [Group Γ]
 
 abbrev ModuleInvariant₂ (Γ : Type) [Group Γ] : Type 1 := ∀ (Y : Type) [AddCommGroup Y] [Module (IntegralGroupRing Γ) Y], ℤ

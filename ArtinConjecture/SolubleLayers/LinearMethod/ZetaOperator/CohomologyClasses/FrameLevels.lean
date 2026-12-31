@@ -136,22 +136,6 @@ include wt
 
 theorem nonempty_cuspClassData_zero : Nonempty (Cu (complexTwistedRep X.emb 𝒱 0) f) := have := X.totallyComplex; nonempty_cuspClassData_of_hasWts X.emb 0 (by simpa)
 
-theorem exists_class (unr : ∀ v ∉ above p S, f.Unr v) : ∃ (U : Subgroup (FiniteAdelicGeneralLinear₂ K N)) (hU : IsNeat U) (η : _), (X.level 𝒱 hU 1).IsStd p S 1 ∧
-    IsClass (X.level 𝒱 hU 1).IsCo (fun w => (eulerAt K f w).map Q.ι) η ∧ ¬ Exact (X.level 𝒱 hU 1).IsCo η := by
-  obtain ⟨C⟩ := nonempty_cuspClassData_zero X wt
-  obtain ⟨x, x0, hx⟩ := exists_sph C.irr C.smooth
-  obtain ⟨U, le, hU, J, m, l, full⟩ := exists_neat_product_subgroup (C.smooth x) (X.pl (X.emb.symm (Classical.arbitrary _)).1)
-  obtain ⟨η, h⟩ := C.exists_class (fits_one X 𝒱 hU) (twists_one X 𝒱 _) x0 le
-  have M {T : Set (RamanujanSelberg.Pl K)} {a} (h : ∀ w ∈ T, cpt w a ∈ J w) : part T a ∈ U := (m _).2 fun w => by
-    rw [AdelicRules.cpt_part]; split_ifs with k; exacts [h w k, one_mem _]
-  refine ⟨U, hU, η, ⟨fun u k w => l w ((m u).1 k w), fun T u k => M fun w _ => (m u).1 k w, fun a k => ⟨⟨_, M fun w t => ?_⟩, rfl, rfl⟩, .const 1,
-    fun u e => congrArg ((1 : ℂ_[p]) • ·) (rep_tame X 𝒱 fun v => by rw [← e, AdelicRules.cpt_part, if_neg (pl_notMem_tame X v)])⟩, h⟩
-  obtain ⟨v, u, e⟩ := C.unr w
-  refine (full w (pl_ne_of_mem_tame X t.1 _).symm (hx w (e.1 (unr v ?_)))).ge (k w)
-  rintro (c | ⟨w', s, u'⟩)
-  · exact t.1 (by rw [u]; simpa [c] using v.char_mem)
-  · exact t.2 (HeightOneSpectrum.ext (u'.trans u.symm) ▸ s)
-
 theorem sph_class (std : (X.level 𝒱 hU ϰ).IsStd p S ϰ) (hη : IsClass (X.level 𝒱 hU ϰ).IsCo (fun w => (eulerAt K f w).map Q.ι) η)
     (hw : w ∈ tame p K \ S) {ϖ} (hϖ : RamanujanSelberg.Unif w ϖ) {j} (hj : j ≤ N) :
     Exact (X.level 𝒱 hU ϰ).IsCo (sph w (RamanujanSelberg.blockScalarDiagonal j ϖ) η - Q.ι (eigen w (eulerAt K f w) j) • η) := by

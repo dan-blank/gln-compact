@@ -31,9 +31,6 @@ theorem _root_.ArtinAllFields.EF.MC.ParallelDensity.IsResiduallyTrivialRep.resid
   have h2 := congrArg (triangularAlgebraMul t (oinv t (x 1))) h
   rwa [omul_omul_cancel_left (oinv_omul_eq_one_of_near (hx.near 1 (one_mem H))), oinv_omul_eq_one_of_near (hx.near 1 (one_mem H)), eq_comm] at h2
 
-theorem _root_.ArtinAllFields.EF.MC.ParallelDensity.IsResiduallyTrivialRep.residuallyTrivialRep_inv (hx : IsResiduallyTrivialRep H T t x) {g : 𝔾 p} (hg : g ∈ H) : x g⁻¹ = oinv t (x g) :=
-  (oinv_eq_of_omul_right_eq_one (hx.near g hg) (by rw [← hx.mul g hg _ (inv_mem hg), mul_inv_cancel, hx.residuallyTrivialRep_one])).symm
-
 theorem opow_zero (y : Mat n B) : opow t y 0 = 1 := by
   rw [Gal.opow, pow_zero, ← Ot.of_one (t := t), LinearEquiv.symm_apply_apply]
 

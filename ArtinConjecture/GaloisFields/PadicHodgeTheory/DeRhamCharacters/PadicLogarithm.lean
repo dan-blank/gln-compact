@@ -175,11 +175,6 @@ theorem HasPadicLogarithm.mul {x y L M : K} (hx : HasPadicLogarithm x L) (hy : H
     field_simp [fac_ne p n]
     ring
 
-theorem isPadicLog_one_zero : HasPadicLogarithm (1 : K) 0 := by
-  refine ⟨⟨0, by simp⟩, ?_⟩
-  have : app (1 : K) = fun _ => 0 := funext fun n => by simp [app]
-  rw [this]; exact tendsto_const_nhds
-
 theorem HasPadicLogarithm.zero {x : K} (h : HasPadicLogarithm x 0) : ∃ n, 0 < n ∧ x ^ n = 1 := by
   obtain ⟨N, hN⟩ := h.1
   refine ⟨N !, N.factorial_pos, sub_eq_zero.1 ?_⟩
@@ -188,8 +183,6 @@ theorem HasPadicLogarithm.zero {x : K} (h : HasPadicLogarithm x 0) : ∃ n, 0 < 
   exact this.resolve_right (fac_ne p N)
 
 end gen
-
-theorem norm_natCast_algClosure_eq_padic_norm (n : ℕ) : ‖(n : Qp p)‖ = ‖(n : ℚ_[p])‖ := norm_natCast_eq_padic_norm₂ p n
 
 theorem unit_small {x : Qp p} (hx : ‖x‖ = 1) : ∃ N : ℕ, ‖x ^ (N !) - 1‖ < 1 / 2 := by
   let E := IntermediateField.adjoin ℚ_[p] ({x} : Set (Qp p))
@@ -230,38 +223,8 @@ theorem lg {x : Qp p} (hx : ‖x‖ = 1) : HasPadicLogarithm x (padicLogarithm x
   obtain ⟨L, -, h⟩ := exists_isPadicLog_mem_intermediateField hx (IntermediateField.mem_adjoin_simple_self ℚ_[p] x)
   rwa [h.eq p]
 
-theorem padicLog_mem_intermediateField {x : Qp p} (hx : ‖x‖ = 1) {E : IntermediateField ℚ_[p] (Qp p)} [FiniteDimensional ℚ_[p] E] (hE : x ∈ E) : padicLogarithm x ∈ E := by
-  obtain ⟨L, hL, h⟩ := exists_isPadicLog_mem_intermediateField hx hE
-  rwa [h.eq p]
-
 theorem padicLog_mul₄ {x y : Qp p} (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) : padicLogarithm (x * y) = padicLogarithm x + padicLogarithm y :=
   ((lg hx).mul p (lg hy)).eq p
-
-theorem padicLog_one₅ : padicLogarithm (1 : Qp p) = 0 := (isPadicLog_one_zero p (K := Qp p)).eq p
-
-theorem exists_pow_eq_one_of_plog_eq_zero {x : Qp p} (hx : ‖x‖ = 1) (h : padicLogarithm x = 0) : ∃ n, 0 < n ∧ x ^ n = 1 :=
-  (h ▸ lg hx).zero p
-
-theorem padicLog_pow₂ {x : Qp p} (hx : ‖x‖ = 1) (n : ℕ) : padicLogarithm (x ^ n) = n * padicLogarithm x := by
-  induction n with
-  | zero => simpa using padicLog_one₅
-  | succ n ih => rw [pow_succ, padicLog_mul₄ (by rw [norm_pow, hx, one_pow]) hx, ih]; push_cast; ring
-
-theorem norm_near {x : Qp p} (h : ‖x - 1‖ < 1) : ‖x‖ = 1 := by
-  have := IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm (x := x - 1) (y := 1) (by rw [norm_one]; exact h.ne)
-  rwa [sub_add_cancel, norm_one, max_eq_right h.le] at this
-
-theorem norm_plog_eq_norm_sub_one {x : Qp p} (h : ‖x - 1‖ < 1 / 2) :
-    ‖padicLogarithm x‖ = ‖x - 1‖ ∧ ‖padicLogarithm x - (x - 1)‖ ≤ 2 * ‖x - 1‖ ^ 2 := by
-  have hx := norm_near (h.trans (by norm_num))
-  have := (lg hx).norm_eq p (N := 1) (by simpa using h)
-  simpa [app, pow_two, mul_assoc] using this
-
-theorem padicLog_galois_apply (g : Γ p) {x : Qp p} (hx : ‖x‖ = 1) : padicLogarithm (g x) = g (padicLogarithm x) := by
-  obtain ⟨⟨N, hN⟩, t⟩ := lg hx
-  have iso : Isometry g := AddMonoidHomClass.isometry_of_norm g fun y => norm_gal g y
-  refine Filter.Tendsto.limUnder_eq ((((iso.continuous.tendsto _).comp t)).congr fun n => ?_)
-  simp [app, map_div₀]
 
 end
 end ArtinGaloisProofs.p82

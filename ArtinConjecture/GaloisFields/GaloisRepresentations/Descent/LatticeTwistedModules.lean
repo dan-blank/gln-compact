@@ -193,21 +193,4 @@ theorem Vlam_eq_descendedBasicLattice (W0 : BasicWeightData D) (hK : ∀ (σ : D
     rw [bV_eq_tprod_bT]
     exact PiTensorProduct.map_tprod _ _
 
-lemma tw_congr {lam : RegularWeightTuple D} {W : LowestWeightDataChoice D lam} {L1 L2 : Submodule c.O (AmbientWeightTensorSpace W)} (h : L1 = L2) (R : Type) [CommRing R]
-    [Algebra c.O R] :
-    ∃ e : MaW D c L1 R ≃ₗ[R] MaW D c L2 R, ∀ (c' : ℕ) (u : LevelSubgroup D 0 c'),
-      e.toLinearMap ∘ₗ twAct L1 R (fun u : LevelSubgroup D 0 c' => pPart D u.1) (fun _ => 1) u =
-        twAct L2 R (fun u : LevelSubgroup D 0 c' => pPart D u.1) (fun _ => 1) u ∘ₗ e.toLinearMap := by
-  subst h
-  exact ⟨LinearEquiv.refl R _, fun c' u => rfl⟩
-
 end ArtinGaloisProofs.LatticeProjectionDescent
-
-namespace ArtinGalois.Fam
-
-theorem descA_holds : DescendedLatticeAgrees := by
-  unfold DescendedLatticeAgrees
-  intro _ _ _ _ B D c W0 C _ _ χ f0 _ hK _ _ _ I _ _ _ W ε εA cc U Uw _ _ m R _ _ φR _
-  exact ArtinGaloisProofs.LatticeProjectionDescent.tw_congr (ArtinGaloisProofs.LatticeProjectionDescent.Vlam_eq_descendedBasicLattice W0 hK.2) R
-
-end ArtinGalois.Fam

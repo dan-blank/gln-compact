@@ -13,9 +13,6 @@ theorem not_across_self (Z : Set ℕ) (i : ℕ) : ¬ Across Z i i := by
   · exact absurd (h.1 hj) (by omega)
   · exact hj (h.2 (by omega))
 
-theorem across_comm {Z : Set ℕ} {i k : ℕ} : Across Z i k ↔ Across Z k i := by
-  constructor <;> rintro ⟨j, hj, h⟩ <;> refine ⟨j, hj, ?_⟩ <;> by_cases a : i ≤ j <;> by_cases b : k ≤ j <;> simp_all <;> omega
-
 theorem across_univ (i k : ℕ) : Across Set.univ i k ↔ i ≠ k := by
   refine ⟨fun h e => by subst e; exact not_across_self _ _ h, fun h => ?_⟩
   rcases lt_or_gt_of_ne h with h | h
@@ -36,8 +33,6 @@ theorem across_singleton {j i k : ℕ} : Across {j} i k ↔ (i ≤ j ↔ j < k) 
   simp [Across]
 
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {n : ℕ}
-
-theorem diag_cut (𝔠 : Cond F) (v : WildPrime F) : 𝔠.diag.cut v = Set.univ := rfl
 
 theorem sh_sh (hn : Odd n) (i : Fin (n + 1)) : sh (n := n) (n / 2 + 1) (sh (n := n) (n / 2 + 1) i) = i := by
   obtain ⟨m, rfl⟩ := hn

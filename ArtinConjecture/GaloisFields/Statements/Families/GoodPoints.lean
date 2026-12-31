@@ -111,7 +111,5 @@ def UniqueHidaFamilyThroughForm : Prop := ∀ (B : Base) (D : Datum B) (c : Coef
         C.Good ((y.comp Z.π).comp b.incl) → (y.comp Z.π).comp b.incl = f.comp (prT D c n) → UnrAt w φ
 
 def SimplePointsOfStrongMultiplicityOne : Prop := StrongMultiplicityOneHypothesis → InTw → ArtinGalois.CuspidalCohomologyInputs.L1b → FormsAreSimplePoints
-def FiniteOrderPointStructureReduction : Prop := OccurringPointsClosed → SimplePointLifting → FormsAreSimplePoints → FiniteOrderSimplePointStructure
-def MainFamilyTheoremReduction : Prop := StrongMultiplicityOneHypothesis → OccurringPointsClosed → SimplePointLifting → SimplePointIdealCorollary → FamilyRecognition → FormsAreSimplePoints → FiniteOrderPointLemma → FiniteOrderSimplePointStructure → FamilyThroughBasePointExists
 def GoodPointFamilyImplication : Prop := SimplePointLifting → SimplePointIdealCorollary → FormsAreSimplePoints → FiniteOrderSimplePointStructure → UniqueHidaFamilyThroughForm
 end ArtinGalois.Fam

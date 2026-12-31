@@ -46,8 +46,6 @@ def ψJ : LevelProdTorus (T := T) κ J →* J where
   map_one' := Subtype.ext (map_one κ)
   map_mul' a b := Subtype.ext (map_mul κ _ _)
 
-theorem ψJ_apply (l : LevelProdTorus (T := T) κ J) : ((ψJ κ J l : J) : G₁) = κ l.1.1 := rfl
-
 variable (p : ℕ)
 
 def pW (W : Type) [AddCommGroup W] [Module R W] : Submodule R W := LinearMap.range ((p : R) • LinearMap.id)
@@ -250,13 +248,6 @@ theorem phiHom_surjective (oL : IsOpen (PreimageLevelSubgroup κ J : Set G₁)) 
 
 section iso
 variable {π : Rep.{0} R G₁} {W : Rep.{0} R J}
-
-def repIsoLinearEquiv {H : Type} [Group H] {A B : Rep.{0} R H} (e : A ≅ B) : A ≃ₗ[R] B :=
-  LinearEquiv.ofLinearMap e.hom.hom.toLinearMap e.inv.hom.toLinearMap
-    (LinearMap.ext fun x => congrArg (fun f : B ⟶ B => f.hom x) e.inv_hom_id)
-    (LinearMap.ext fun x => congrArg (fun f : A ⟶ A => f.hom x) e.hom_inv_id)
-
-theorem repIsoLinearEquiv_apply {H : Type} [Group H] {A B : Rep.{0} R H} (e : A ≅ B) (x : A) : repIsoLinearEquiv e x = e.hom.hom x := rfl
 
 theorem modP_inflateFst (oL : IsOpen (PreimageLevelSubgroup κ J : Set G₁)) (cκ : Continuous κ) (sm : IsSmoothRep W) [Module.Free R W]
     (e : π ≅ compactInductionAlong κ J W) : ModP' p (inflateFst (T := T) π) (indP (LevelProdTorus (T := T) κ J) (U₀ κ J p W)) := by

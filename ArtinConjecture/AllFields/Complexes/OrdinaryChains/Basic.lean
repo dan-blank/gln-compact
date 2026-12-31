@@ -69,17 +69,6 @@ theorem exists_chart (lev : IsLev p S) : ∃ C L : Set (GA K N), IsCompact C ∧
     ∀ (R W : Type) [CommRing R] [Algebra ℤ_[p] R] [AddCommGroup W] [Module R W] (δ : Fin N → _ →* Rˣ), IsChar p S δ →
       ∃ E : X.ps W S δ ≃ₗ[R] L →₀ LocallyConstant C W, ∀ f l c, E f l c = f.1 (l * c) := BorelIwasawa.exists_chart X
 
-theorem vanish_inter (h : IsChar p S δ) {Z : Bool → Set (GA K N)} (cl : ∀ i, IsClosed (Z i))
-    (st : ∀ i, ∀ a ∈ Z i, ∀ b t, X.IsTri (part S b) t → a * b ∈ Z i) :
-    X.ps W S δ ⊓ vanish R W (⋂ i, Z i) = ⨆ i, X.ps W S δ ⊓ vanish R W (Z i) := by
-  refine le_antisymm (fun f m => ?_) (iSup_le fun i f m => ⟨m.1, fun a k => m.2 a (Set.mem_iInter.1 k i)⟩)
-  have s (i a) (k : a ∈ Z i) (b : BorelIwasawa.standardFlagStabilizer p N S) := st i a k b _ (BorelIwasawa.isTri_tor X ⟨_, b.2.1⟩)
-  obtain ⟨g, i, z, e⟩ := ((BorelIwasawa.mem_ps X).1 m.1).split BorelIwasawa.tower (cl false) (cl true) (s _) (s _) fun a k l =>
-    m.2 a (Set.mem_iInter.2 (Bool.forall_bool.2 ⟨k, l⟩))
-  rw [← BorelIwasawa.mem_ps] at i
-  rw [iSup_bool_eq, ← sub_add_cancel f g]
-  exact Submodule.add_mem_sup ⟨sub_mem m.1 i, fun a k => sub_eq_zero.2 (e a k).symm⟩ ⟨i, z⟩
-
 theorem free_stalk (h : IsChar p S δ) (hA : X.IsSupp S A) (h₀ : X.IsSupp S A₀) (s) :
     Module.Free R ((X.ord S δ A R).Stalk s) ∧ Module.Free R ((X.rel (X.ps R S δ) A₀ A).Stalk s) :=
   let ⟨_, _, m, b, _⟩ := BorelIwasawa.bas_sys R X h (δ' := δ) (fun _ _ => rfl) (X.alive A s)
@@ -96,12 +85,6 @@ theorem exists_baseChange [Algebra R R'] (h : IsChar p S δ) (hA : X.IsSupp S A)
     (e : ∀ i x, δ' i (part S x) = algebraMap R R' (δ i (part S x))) : ∃ E : R' ⊗[R] (X.ord S δ A R).Ch ≃ₗ[R'] (X.ord S δ' A R').Ch,
     ∀ s, ∀ f ∈ X.ps R S δ, E (1 ⊗ₜ Sys.of _ s f) = Sys.of _ s (algebraMap R R' ∘ f) :=
   (BorelIwasawa.tensor_sys R' X h e A).imp fun _ k s f m => (k 1 s f m).trans (congrArg _ (funext fun _ => (Algebra.algebraMap_eq_smul_one _).symm))
-
-theorem exists_baseChange_rel [Algebra R R'] (h : IsChar p S δ) {δ' : Fin N → (Af K)ˣ →* R'ˣ}
-    (e : ∀ i x, δ' i (part S x) = algebraMap R R' (δ i (part S x))) :
-    ∃ E : R' ⊗[R] (X.rel (X.ps R S δ) A₀ A).Ch ≃ₗ[R'] (X.rel (X.ps R' S δ') A₀ A).Ch,
-      ∀ s, ∀ f ∈ (X.rel (X.ps R S δ) A₀ A).sub s, E (1 ⊗ₜ Sys.of _ s f) = Sys.of _ s (algebraMap R R' ∘ f) :=
-  (BorelIwasawa.tensor_rel R' X h e A₀ A).imp fun _ k s f m => (k 1 s f m).trans (congrArg _ (funext fun _ => (Algebra.algebraMap_eq_smul_one _).symm))
 
 end Side
 

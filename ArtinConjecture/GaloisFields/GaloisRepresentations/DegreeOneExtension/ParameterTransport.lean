@@ -16,8 +16,6 @@ def tp {n : ℕ} (V : WD y n) : WD x n where
 
 theorem tp_rho_apply {n : ℕ} (V : WD y n) (w : x.W) : (tp hc hn V).ρ w = V.ρ (φ w) := rfl
 
-theorem tp_N_eq {n : ℕ} (V : WD y n) : (tp hc hn V).N = V.N := rfl
-
 theorem tp_irreducible_of_surjective (hs : Function.Surjective φ) {n : ℕ} {V : WD y n} (h : V.Irr) : (tp hc hn V).Irr := by
   refine ⟨h.1, fun S hS => h.2 S fun w' a ha => ?_⟩
   obtain ⟨w, rfl⟩ := hs w'

@@ -14,9 +14,6 @@ omit [Fact p.Prime] in
 @[simp] theorem face_univ : face p t .univ = fibre p t := by
   simp [face, fibre, Option.range_eq, Function.comp_def]
 
-theorem IsCut.le_dim {d : ℕ} (h : IsCut p I d) (s : Finset R) {z : Point R} (hz : z.ker ∈ (I ⊔ .span s).minimalPrimes) :
-    d + 1 ≤ z.dim + s.card := ArtinAllFieldsProofs.YNice.le_dim h s hz
-
 variable (h : IsNice p I t e) (c : Finset (Option (Fin n)))
 include h
 theorem IsNice.isPrime : (I ⊔ face p t c).IsPrime :=

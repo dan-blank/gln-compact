@@ -58,10 +58,6 @@ theorem mirabolicMatrix_unitriangular {v : Matrix (Fin m) (Fin m) x.K}
       rw [mirab_cs_cs, hv i j (Fin.castSucc_le_castSucc_iff.1 hij)]
       simp [Matrix.one_apply]
 
-theorem det_mirab (a : Matrix (Fin m) (Fin m) x.K) (c : Fin m → x.K) : (mirabolicMatrix a c).det = a.det := by
-  have e : mirabolicMatrix a c = mirabolicMatrix 1 c * mirabolicMatrix a 0 := by rw [mirab_mul]; simp
-  rw [e, det_mul, det_mirabolicMatrix_zero, det_eq_one_of_unitriangular_entries (mirabolicMatrix_unitriangular (fun i j _ => rfl) c), one_mul]
-
 def uG {n : ℕ} (M : Matrix (Fin n) (Fin n) x.K)
     (h : ∀ i j, j ≤ i → M i j = (1 : Matrix (Fin n) (Fin n) x.K) i j) : x.G n :=
   GeneralLinearGroup.mkOfDetNeZero M (by rw [det_eq_one_of_unitriangular_entries h]; exact one_ne_zero)

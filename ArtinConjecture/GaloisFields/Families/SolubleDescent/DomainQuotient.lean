@@ -135,29 +135,4 @@ theorem ker_eq_ker_domainQuotient (h61 : OccurringPointsClosed) (hC : C.FamilyCo
   ext t
   rw [RingHom.mem_ker, RingHom.mem_ker, domainQuotient_apply_eq_zero_iff, hPm]
 
-theorem exists_local_finite_component (h63u : SimplePointUniqueComponent) (hC : C.FamilyComplexHypotheses) (Q : Ideal ((ArtinGaloisProofs.F8F_rec.base lm hlm).X C))
-    (y : (ArtinGaloisProofs.F8F_rec.base lm hlm).X C →+* Ql B.p) (hsimp : C.Simple D.β ((ArtinGaloisProofs.F8F_rec.base lm hlm).pt C y))
-    (hQmin : Q ∈ minimalPrimes ((ArtinGaloisProofs.F8F_rec.base lm hlm).X C)) (hQy : Q ≤ RingHom.ker y)
-    (hQinj' : ∀ a b, Ideal.Quotient.mk Q (algebraMap (ArtinGaloisProofs.F8F_rec.base lm hlm).A ((ArtinGaloisProofs.F8F_rec.base lm hlm).X C) a) =
-      Ideal.Quotient.mk Q (algebraMap (ArtinGaloisProofs.F8F_rec.base lm hlm).A ((ArtinGaloisProofs.F8F_rec.base lm hlm).X C) b) → a = b) :
-    (∀ Q' ∈ minimalPrimes ((ArtinGaloisProofs.F8F_rec.base lm hlm).X C), Q' ≤ RingHom.ker y → Q' = Q) ∧
-      IsLocalRing ((ArtinGaloisProofs.F8F_rec.base lm hlm).X C ⧸ Q) ∧
-      Module.Finite (ArtinGaloisProofs.F8F_rec.base lm hlm).A ((ArtinGaloisProofs.F8F_rec.base lm hlm).X C ⧸ Q) := by
-  have hQinj : Function.Injective ((Ideal.Quotient.mk Q).comp
-      (algebraMap (ArtinGaloisProofs.F8F_rec.base lm hlm).A ((ArtinGaloisProofs.F8F_rec.base lm hlm).X C))) := fun a b h => hQinj' a b h
-  obtain ⟨a, b, d, -⟩ := h63u B D c H C hC (ArtinGaloisProofs.F8F_rec.base lm hlm) (Ql B.p) y hsimp Q hQmin hQy hQinj
-  exact ⟨a, b, d⟩
-
-theorem isEtaleAt_of_unique_point [CanP] (hUp : Up) (hC : C.FamilyComplexHypotheses) (Q : Ideal ((ArtinGaloisProofs.F8F_rec.base lm hlm).X C))
-    (y : (ArtinGaloisProofs.F8F_rec.base lm hlm).X C →+* Ql B.p) (hsimp : C.Simple D.β ((ArtinGaloisProofs.F8F_rec.base lm hlm).pt C y))
-    (hQmin : Q ∈ minimalPrimes ((ArtinGaloisProofs.F8F_rec.base lm hlm).X C)) (hQy : Q ≤ RingHom.ker y)
-    (hQinj' : ∀ a b, Ideal.Quotient.mk Q (algebraMap (ArtinGaloisProofs.F8F_rec.base lm hlm).A ((ArtinGaloisProofs.F8F_rec.base lm hlm).X C) a) =
-      Ideal.Quotient.mk Q (algebraMap (ArtinGaloisProofs.F8F_rec.base lm hlm).A ((ArtinGaloisProofs.F8F_rec.base lm hlm).X C) b) → a = b) :
-    @Algebra.IsEtaleAt (ArtinGaloisProofs.F8F_rec.base lm hlm).A _ _ _ _ (RingHom.ker y) (RingHom.ker_isPrime y) := by
-  have hQinj : Function.Injective ((Ideal.Quotient.mk Q).comp
-      (algebraMap (ArtinGaloisProofs.F8F_rec.base lm hlm).A ((ArtinGaloisProofs.F8F_rec.base lm hlm).X C))) := fun a b h => hQinj' a b h
-  obtain ⟨g, hg, hgEt, -⟩ := hUp.f63 B D c H C hC (ArtinGaloisProofs.F8F_rec.base lm hlm) (Ql B.p) y hsimp
-    (Or.inr ⟨Q, hQmin, hQy, hQinj⟩)
-  have := RingHom.ker_isPrime y
-  exact ArtinGaloisProofs.FamilyInductionBase.isEtaleAt_of_away g hgEt (RingHom.ker y) (by rw [RingHom.mem_ker]; exact hg)
 end ArtinGaloisProofs.FamilyInductionStep

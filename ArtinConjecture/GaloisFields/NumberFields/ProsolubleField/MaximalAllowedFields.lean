@@ -95,15 +95,4 @@ theorem Allowed_sSup {F W : Fld} {c : Set Fld} (hc : IsChain (· ≤ ·) c) (hs 
   · have h1 := (hs y hy).2.2.2.2
     exact le_inf ((hs y hy).1.trans (le_sSup hy)) (h1 ▸ inf_le_right)
 
-theorem exists_max {F W : Fld} (h0 : Allowed F W F) :
-    ∃ Ω, Allowed F W Ω ∧ ∀ Ω', Allowed F W Ω' → Ω ≤ Ω' → Ω' ≤ Ω := by
-  obtain ⟨m, -, hm⟩ := zorn_le_nonempty₀ {Ω | Allowed F W Ω}
-    (fun c hcs hc y hy => ⟨sSup c, Allowed_sSup hc hcs hy, fun z hz => le_sSup hz⟩) F h0
-  exact ⟨m, hm.1, fun Ω' h' hle => hm.2 h' hle⟩
-
-theorem absorb {F W Ω E : Fld} (hΩ : Allowed F W Ω) (hmax : ∀ Ω', Allowed F W Ω' → Ω ≤ Ω' → Ω' ≤ Ω)
-    (hS : Stab F E) (hT : TotReal E) (hP : PS F E) (hW : (Ω ⊔ E) ⊓ W = F) : E ≤ Ω :=
-  le_sup_right.trans (hmax _ ⟨hΩ.1.trans le_sup_left, Stab_sup hΩ.2.1 hS, TotReal_sup hΩ.2.2.1 hT,
-    sup_le hΩ.2.2.2.1 hP, hW⟩ le_sup_left)
-
 end ArtinGaloisProofs.b1_omega

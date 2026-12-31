@@ -69,13 +69,6 @@ theorem isog_cone {a b} (e : f ≫ b = a ≫ f') (ha : Isog u a) (hb : Isog u b)
   isog_iff.2 (five ((quotient _ _).mapTriangle.map (mappingCone.triangleMap f f' a b e)) (mappingCone_triangleh_distinguished f)
     (mappingCone_triangleh_distinguished f') (isog_iff.1 ha) (isog_iff.1 hb))
 
-theorem isog_kos [Fintype ι] {Z Z' : Kos ι (ModuleCat.{0} R)} (f : Z ⟶ Z') (h : Isog u f.1) : Isog (u ^ 6 ^ Fintype.card ι) (kos.map f) := by
-  have (l : List ι) : Isog (u ^ 6 ^ l.length) ((Kos.cones l).map f).1 := by
-    induction l with
-    | nil => rw [List.length_nil, pow_zero, pow_one]; exact h
-    | cons k l ih => rw [List.length_cons, pow_succ, pow_mul]; exact isog_cone (((Kos.cones l).map f).2 k) ih ih
-  rw [← Finset.card_univ, ← Finset.length_toList]
-  exact this _
 end
 
 abbrev Aug (Z : Kos ι 𝒞) (W : CochainComplex 𝒞 ℤ) := {g : Z.C ⟶ W // ∀ a, Z.U a ≫ g = 0}

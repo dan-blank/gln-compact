@@ -61,9 +61,6 @@ theorem exists_lift (h : Th.IsPointOfSheet x) (ha : ∀ j, S.IsChartUnit x.centr
     (t : Fin n → R') (ht : ∀ j, g (t j) = x.chr (S.emb j.succ (a j)) - 1) :
     ∃ x' : Pt O (S.Tor (n + 1)) R', Th.IsPointOfSheet x' ∧ x'.map g = x ∧ ∀ j, t j = x'.chr (S.emb j.succ (a j)) - 1 :=
   (P.upTo hS).exists_lift h ha hg t ht
-theorem tanDim_eq (h : S.IsChart x) {K : Type} [Field K] [CharP K p] (z : R ⧸ Th.sheet x →+* K) :
-    tanDim z + n = (n + 1) * Module.finrank ℤ_[p] (S.homs ℤ_[p]) :=
-  (P.upTo hS).tanDim_eq h z
 theorem exists_powerSeries (h : S.IsChart x) [CA.IsCNL R] (ha : ∀ j, S.IsChartUnit x.centre j.succ (a j)) (W : Type) [CommRing W] [IsCoef p W]
     [Algebra W R] (hW : Function.Surjective ((residue R).comp (algebraMap W R))) :
     ∃ (m : ℕ) (e : (R ⧸ Th.sheet x) ≃ₐ[W] MvPowerSeries (Fin n ⊕ Fin m) W), m + 2 * n = (n + 1) * Module.finrank ℤ_[p] (S.homs ℤ_[p]) ∧
@@ -77,11 +74,6 @@ theorem sheet_sup_globalCharacterIdeal (h : S.Near x) (hθ : Th.IsKatz θ) (le :
     Th.sheet x ⊔ (S.GlobalCharacterIdeal O (Fin.last _)).map x =
       Th.sheet (x.pull (S.trunc _)) ⊔ (S.GlobalCharacterIdeal O (Fin.last _) ⊔ tors O _).map x ⊔ Ideal.span {aug R _ (θ.L x), S.int (θ.L x) F.dε} :=
   (P.upTo hS).sheet_sup_globalCharacterIdeal_eq h hθ le
-omit P hS in
-theorem _root_.ArtinAllFields.Theory.IsKatz.exists_L_eq (hθ : Th.IsKatz θ) (h : S.Near x) (le : (x.pull (S.trunc _)).centre ≤ 𝔰) {i}
-    (hi : i < Fin.last _) (hz : S.zeta ∈ S.ratios x.centre i (Fin.last _)) : ∃ c : (Iwasawa R S.LevelClassGroup)ˣ,
-    θ.L x - c * (x.pull (S.glob i / S.glob (Fin.last _))).zp.taylor S.zeta ∈ ((S.eis O _).map (x.pull (S.trunc _))).map (algebraMap R _) :=
-  Sheet.exists_L_eq hθ h le hi hz fun j => (Sheet.map_globalCharacterIdeal_trunc x j).ge.trans (Ideal.map_mono (IU_le_eis_ideal j))
 theorem isUnit_der_iff (h : S.Near x) (hθ : Th.IsKatz θ) (le : (x.pull (S.trunc _)).centre ≤ 𝔰) (ha : a ∈ S.U) :
     IsUnit (S.der (θ.L x) (S.kummerClass a)) ↔ S.IsChartUnit x.centre (Fin.last _) a :=
   Sheet.isUnit_der_iff (P.upTo hS).hasSplitArtinAndInjectiveUnits₂ h hθ le ha

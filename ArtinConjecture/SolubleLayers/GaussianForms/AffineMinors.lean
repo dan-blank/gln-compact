@@ -4,21 +4,6 @@ open Function
 set_option linter.unusedSectionVars false
 variable {K : Type} [Field K] {ι m n : Type} [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n] {r : m → ι} {c : n → ι}
 
-theorem hess_det [Infinite K] (a : K) (G : Matrix n m K) (w x₁ x₂ y₁ y₂) : let g := fun w : Matrix m n K => a * (1 + w * G).det
-    g w * der x₁ y₂ (der x₂ y₁ g) w - der x₁ y₂ g w * der x₂ y₁ g w = -(der x₁ y₁ g w * der x₂ y₂ g w) := by
-  rcases eq_or_ne a 0 with rfl | ne
-  · simp [der]
-  intro g
-  have g0 : g 0 ≠ 0 := by simpa [g]
-  have h : HessEq g := hessEq_det a G
-  choose P e using fun v => (show IsForm g from .det a G).line v w
-  clear_value g
-  let d := fun x y => P (.vecMulVec x y) - P 0
-  have := poly_eq (f := P 0) (P := P 0 * (P (.vecMulVec x₁ y₂ + .vecMulVec x₂ y₁) - P (.vecMulVec x₁ y₂) - d x₂ y₁) - d x₁ y₂ * d x₂ y₁) (Q := -(d x₁ y₁ * d x₂ y₂))
-    (fun z => g0 (by simpa [z] using (e 0 0).symm)) fun t n => by
-      simpa [d, e, der, add_comm _ (t • w), add_assoc (t • w)] using h (t • w) (by simpa [e] using n) x₁ x₂ y₁ y₂
-  simpa [d, e, der, add_comm _ w, add_assoc w] using congrArg (Polynomial.eval 1) this
-
 namespace Affine
 variable [CharZero K] {g f : (m → n → K) → K} {S : Finset (m ⊕ n)} {w : m → n → K} {u v : n → K} {i l : m}
 

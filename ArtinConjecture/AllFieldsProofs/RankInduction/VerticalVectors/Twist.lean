@@ -13,9 +13,6 @@ variable {O L U : Type} [CommRing O] [CommRing L] [CommRing U] [Algebra O L] [Al
 theorem tan_one (hd : d ∈ Tan f s) : d 1 = 0 := by
   simpa using hd.1 1 1
 
-theorem tan_algebraMap (hd : d ∈ Tan f s) (c : O) : d (algebraMap O L c) = 0 := by
-  rw [Algebra.algebraMap_eq_smul_one, map_smul, tan_one hd, smul_zero]
-
 theorem tan_pow (hd : d ∈ Tan f s) {a : L} (h : d a = 0) (m : ℕ) : d (a ^ m) = 0 := by
   induction m with
   | zero => simpa using tan_one hd

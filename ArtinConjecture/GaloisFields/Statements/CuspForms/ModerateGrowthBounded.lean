@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.ConditionalForms.Part12
+import ArtinConjecture.GaloisFields.Statements.ThetaSystems.ArchimedeanRegularity
 set_option autoImplicit false
 open NumberField
 open scoped Classical

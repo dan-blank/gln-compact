@@ -122,20 +122,6 @@ theorem act_tprod (h : ∀ v, Null (t v)) (a a' : FiniteAdelicGeneralLinear₂ K
   rw [mulMat, 𝔈.mat_blockDiagonal]
   exacts [Finset.prod_smul _ _ _, fun v => (F v).isUnit_mulMat (a.map (X.π v)) (a'.map (X.π v))]
 
-set_option maxHeartbeats 600000 in
-theorem isVec_tprod {U : ∀ v, Subgroup (GL (Fin N) (𝒦 v))} {σ : ∀ v, U v →* 𝒱.End (𝒦 v) R} (h : ∀ v, (F v).IsTest (U v) (σ v) (t v))
-    {L : Level K N R (AllEmbeddings 𝒦 → 𝒱.d)} {χ : (FiniteAdeles₈ K)ˣ →* R} (hU : ∀ (u : L.U) v, u.1.map (X.π v) ∈ U v)
-    (hσ : ∀ u : L.U, part (tame p K) u.1 = 1 → ∀ x y,
-      χ u.1.det * L.σ u x y = ∏ v, σ v ⟨_, hU u v⟩ (fun τ => x ⟨v, τ⟩) fun τ => y ⟨v, τ⟩) : X.IsVec L L χ (Op.tprod t) := by
-  refine ⟨null_tprod fun v => (h v).null, fun u u' a b α => ?_⟩
-  have e (u : L.U) (h) : χ u.1.det • L.σ u = ZetaOperatorExistence.sigmaTensorMatrix fun v => σ v ⟨_, hU u v⟩ := Matrix.ext (hσ u h)
-  rw [X.act_tprod fun v => (h v).null, MonoidHom.map_mul, χ.map_mul, mul_smul, ← Matrix.smul_mul, ← Matrix.mul_smul, ← Matrix.smul_mul, e u a, e u' b]
-  have T (t : ∀ v, Pole p ((F v).Idx N) → 𝒱.End (𝒦 v) R) : Op.tprod t α = ZetaOperatorExistence.sigmaTensorMatrix fun v => t v (ZetaOperatorExistence.poles α v) := rfl
-  rw [T, T, ZetaOperatorExistence.sigmaTensorMatrix_mul, ZetaOperatorExistence.sigmaTensorMatrix_mul]
-  refine congrArg _ (funext fun v => ?_)
-  have m (a : FiniteAdelicGeneralLinear₂ K N) : a.val.map (X.π v) = (a.map (X.π v)).val := rfl
-  rw [m, m, ← (h v).act ⟨_, hU u v⟩ ⟨_, hU u' v⟩ (ZetaOperatorExistence.poles α v), Model.act]
-
 end Frame
 
 variable {𝔭 : Periods Q} {X : Frame Q K 𝒦} (Z : Zeta F N 𝔭 X)

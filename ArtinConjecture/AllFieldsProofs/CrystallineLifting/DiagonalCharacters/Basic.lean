@@ -135,8 +135,6 @@ def phi (E : PField p) : ℤ_[p] →+* IntegerSubring₂ E :=
   RingHom.codRestrict ((algebraMap ℚ_[p] (PadicAlgCl p)).comp PadicInt.Coe.ringHom) (IntegerSubring₂ E) fun x =>
     ⟨IntermediateField.algebraMap_mem E _, (norm_algebraMap' (PadicAlgCl p) (x : ℚ_[p])).trans_le x.2⟩
 
-theorem phi_val (x : ℤ_[p]) : (phi E x : PadicAlgCl p) = algebraMap ℚ_[p] (PadicAlgCl p) x := rfl
-
 section Unif
 variable {ϖ : IntegerSubring₂ E}
 

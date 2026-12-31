@@ -34,9 +34,6 @@ def eT (h : ℕ) : (ArtinGalois.A9.LineParameters h × ArtinGalois.A9.LineParame
 theorem eT_mp (h : ℕ) : MeasurePreserving (eT h) volume volume :=
   (e2_mp _ _ volume volume).comp ((e1_mp h).prod (e1_mp h))
 
-theorem eT_apply {h : ℕ} (t : ArtinGalois.A9.LineParameters h × ArtinGalois.A9.LineParameters h) :
-    eT h t = ((t.1.2.1, t.2.2.1), ((t.1.1, t.1.2.2), (t.2.1, t.2.2.2))) := rfl
-
 theorem split_bound {h : ℕ} (F : ArtinGalois.A9.LineParameters h × ArtinGalois.A9.LineParameters h → ℂ) (O : (ℝ × ℝ) × (ℝ × ℝ) → ℂ)
     (Q : (ℝ × ℝ) × (ℝ × ℝ) → (Fin h → ℝ) × (Fin h → ℝ) → ℂ) (B : (ℝ × ℝ) × (ℝ × ℝ) → ℝ)
     (hF : ∀ t : ArtinGalois.A9.LineParameters h × ArtinGalois.A9.LineParameters h, F t = O ((t.1.1, t.1.2.2), (t.2.1, t.2.2.2)) *

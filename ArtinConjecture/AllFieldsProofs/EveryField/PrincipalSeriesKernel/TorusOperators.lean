@@ -85,14 +85,6 @@ theorem localComponent_mem_units {v : Pl K} {x : (Af K)ˣ} (hx : IsSUnit ∅ x) 
   refine le_antisymm (Valued.toNormedField.norm_le_one_iff.2 h1.le) (Valued.toNormedField.one_le_norm_iff.2 ?_)
   exact h1.ge
 
-theorem isSUnit_singleIdele {v : Pl K} {u : (v.adicCompletion K)ˣ} (hu : u ∈ ArtinAllFields.Loc.units (v.adicCompletion K)) : IsSUnit ∅ (ui v u) := fun w _ => by
-  rw [val_eq, ← val_evalUnits]
-  rcases eq_or_ne w v with rfl | n
-  · rw [localComponent_singleIdele]
-    rw [ArtinAllFields.Loc.IwahoriGroup₂.mem_units] at hu
-    exact le_antisymm (Valued.toNormedField.norm_le_one_iff.1 hu.le) (Valued.toNormedField.one_le_norm_iff.1 hu.ge)
-  · rw [localComponent_singleIdele_of_ne n]; simp
-
 variable {η : ι → Polynomial R} {I : Ideal R}
 
 theorem pow_sub_one_mem (hp : (p : R) ∈ I) {z : R} (hz : z - 1 ∈ I) : ∀ d : ℕ, z ^ p ^ d - 1 ∈ I ^ (d + 1)

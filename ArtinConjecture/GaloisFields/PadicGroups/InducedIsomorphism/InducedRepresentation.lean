@@ -77,9 +77,6 @@ theorem ne_back (h : AutomorphicRepresentationsGL.Ld.IsNormPreservingLocalIso c)
 abbrev rep (β : SymplecticTransfer.Blocks n) (π : ∀ i, Rp (GLv (β.B i) v)) (z : Fin β.r → ℂ) : Rp (GLv (Fin n) v) :=
   AutomorphicComparison.invariantSubrepresentation (ParabolicInducedSpace β π z) (AutomorphicComparison.rightInvariant_parabolicInducedSpace β π z)
 
-theorem rep_apply (g : GLv (Fin n) v) (f : ParabolicInducedSpace β π z) :
-    @Subtype.val _ (· ∈ ParabolicInducedSpace β π z) ((rep β π z).π g f) = SymplecticTransfer.rt g f.1 := rfl
-
 theorem quo_pull (h : AutomorphicRepresentationsGL.Ld.IsNormPreservingLocalIso c) : Quo (ParabolicInducedSpace β (fun i => AutomorphicRepresentationsGL.Ld.pull c (π i)) z) (AutomorphicRepresentationsGL.Ld.pull c (rep β π z)) := by
   obtain ⟨C, hC⟩ := Submodule.exists_isCompl (ParabolicInducedSpace β π z)
   let pr := Submodule.linearProjOfIsCompl _ C hC

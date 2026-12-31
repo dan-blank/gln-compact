@@ -187,6 +187,4 @@ theorem _root_.ArtinSoluble.X.A12.single_exponent_of_module : ArtinGalois.Adelic
   exact (integral_finsetSum _ fun t _ =>
     (cβ.smul ((c.comp (continuous_const.mul continuous_id)).const_smul (D t))).integrable_of_hasCompactSupport sβ.smul_right).symm
 
-theorem _root_.ArtinSoluble.X.A12.oneExponent_holds : ArtinGalois.BaseChangeLemmaOfInputs.AutomorphicFormClaimBOfSatake := fun _ => single_exponent_of_module
-
 end ArtinSoluble.X.A12.P3.OneExponent

@@ -36,12 +36,6 @@ noncomputable def LocalExt.quot [Nontrivial Λ] (E : LocalExt Λ) (J : Ideal E.A
       obtain ⟨l, hl⟩ := E.residue a
       exact ⟨l, map_nonunit (Ideal.Quotient.mk J) _ hl⟩ }
 
-theorem LocalExt.exists_domain [IsDomain Λ] (E : LocalExt Λ) :
-    ∃ (D : LocalExt Λ) (q : E.A →ₐ[Λ] D.A), IsDomain D.A ∧ Function.Surjective q := by
-  obtain ⟨P, hP, h⟩ := Ideal.exists_comap_eq_of_mem_minimalPrimes_of_injective E.injective ⊥
-    (by simp [IsDomain.minimalPrimes_eq_singleton_bot])
-  exact ⟨E.quot P h, Ideal.Quotient.mkₐ Λ P, Ideal.Quotient.isDomain P, Ideal.Quotient.mk_surjective⟩
-
 theorem exists_eval {σ : Type} [Finite σ] (I : Ideal B) [IsAdicComplete I B] (a : σ → B) (ha : ∀ i, a i ∈ I) :
     ∃ e : MvPowerSeries σ Λ →ₐ[Λ] B, (∀ i, e (.X i) = a i) ∧
       ∀ f, e f - algebraMap Λ B (MvPowerSeries.constantCoeff f) ∈ I := by

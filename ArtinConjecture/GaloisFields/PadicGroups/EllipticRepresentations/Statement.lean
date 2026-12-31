@@ -33,18 +33,4 @@ def E1 : Prop := ∀ n : ℕ, 1 ≤ n → ∀ x : LocalCorrespondence.LF, ∃ c 
 
 def Congr (y : LocalCorrespondence.LF) (ϖ : y.Kˣ) (m : ℕ) (z : y.K) : Prop := ‖z - 1‖ ≤ ‖ϖ.val ^ m‖
 
-def E2 : Prop := ∀ (a : ArtinMapFamily) (ε : EpsilonFactorFunction) (r : Rec), IsLocalLanglandsData a ε r → ∀ (x : LocalCorrespondence.LF) (n e : ℕ) (σ : Irr x n), 2 ≤ n →
-  Ell e σ → ∃ (y : LocalCorrespondence.LF) (j : Ext x y) (χ : WD y 1) (ϖ : x.Kˣ), j.deg = n ∧ RamanujanSelberg.Unif x.v ϖ ∧
-    (∃ ϖ' : y.Kˣ, (ϖ' : y.K) = j.f ϖ ∧ RamanujanSelberg.Unif y.v ϖ') ∧
-    WD.IsInd (fun _ : Fin 1 => j) (fun _ => χ) (r x n σ) ∧
-    (∀ ϖ' : y.Kˣ, RamanujanSelberg.Unif y.v ϖ' →
-      (∀ w : y.W, Congr y ϖ' e (a y w : y.K) → deg w = 0 → χ.ρ w = 1) ∧
-      (∃ w : y.W, Congr y ϖ' (e - 1) (a y w : y.K) ∧ deg w = 0 ∧ χ.ρ w ≠ 1) ∧
-      ∀ t : y.K ≃+* y.K, (∀ b, t (j.f b) = j.f b) → t ≠ RingEquiv.refl _ →
-        ∃ w w' : y.W, Congr y ϖ' (e - 1) (a y w : y.K) ∧ deg w = 0 ∧ (a y w' : y.K) = t (a y w) ∧ χ.ρ w ≠ χ.ρ w')
-
-def FloorCountTwoSidedBound : Prop := ∀ (k : DworkFamily.St.Fld) [NumberField k] [IsCMField k], ArtinGalois.FieldTowers.BaseField k →
-  ∀ Tw : ArtinGalois.FieldTowers.Tower k, ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∃ e₁ : ℕ, ∀ e ≥ e₁, (Tw.Floor e).Finite ∧
-    c * Tw.T e ^ ((Tw.N * (Tw.N + 1) : ℕ) / 4 : ℝ) ≤ (Tw.Floor e).ncard ∧
-    ((Tw.Floor e).ncard : ℝ) ≤ C * Tw.T e ^ ((Tw.N * (Tw.N + 1) : ℕ) / 4 : ℝ)
 end ArtinGalois.EllipticPrimeRank

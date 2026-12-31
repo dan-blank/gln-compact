@@ -11,9 +11,6 @@ open DworkFamily.St (Ql)
 
 variable {B : Base} {D : Datum B} {c : Coef B}
 
-theorem exists_prime_inv_pow_lt {ε : ℝ} (hε : 0 < ε) : ∃ k : ℕ, ((B.p : ℝ)⁻¹) ^ k < ε :=
-  exists_pow_lt_of_lt_one hε (inv_lt_one_of_one_lt₀ (by exact_mod_cast B.fp.out.one_lt))
-
 theorem norm_units {G : Type} [Monoid G] (μ : G →* (Ql B.p)ˣ) (h : IsOfFinOrder μ) (g : G) : ‖(μ g : Ql B.p)‖ = 1 := by
   obtain ⟨m, hm, hμ⟩ := isOfFinOrder_iff_pow_eq_one.1 h
   have e : (μ g : Ql B.p) ^ m = 1 := by

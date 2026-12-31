@@ -54,8 +54,6 @@ def FmE (g : GlobalChoices k) (N r : ℕ) :
   measurable_invFun := ((measurable_pi_iff.2 fun q => (measurable_pi_apply _).comp measurable_fst).prodMk
     (measurable_pi_iff.2 fun p => ((isEmpty_YF_zero _).false p).elim)).prodMk measurable_snd
 
-theorem sectionEquiv_apply_eq_reindexedSectionCoords (g : GlobalChoices k) (y : SectionCoordinates₂ g (N - 2 * r) × (QL.OffBlockIndex N r → RamanujanSelberg.Ad k)) : FmE g N r y = ReindexedSectionCoords g N r y := rfl
-
 theorem measurePreserving_sectionEquiv (g : GlobalChoices k) :
     MeasurePreserving (FmE g N r) ((μY g (N - 2 * r) 0).prod (Measure.pi fun _ : QL.OffBlockIndex N r => g.μ)) (bM g N r) := by
   haveI := sigmaFinite_minusMeasure g

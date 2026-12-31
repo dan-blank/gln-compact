@@ -28,7 +28,6 @@ import ArtinConjecture.AllFieldsProofs.Lattices.LatticeChainComplex.BoundarySqua
 import ArtinConjecture.AllFieldsProofs.Lattices.LatticeChainComplex.PrismHomotopyBelow
 import ArtinConjecture.AllFieldsProofs.Lattices.LatticeChainComplex.PrismHomotopyAbove
 import ArtinConjecture.AllFieldsProofs.HomologicalAlgebra.PermutationResolutions.Finiteness
-import ArtinConjecture.AllFieldsProofs.HomologicalAlgebra.PermutationResolutions.HomologicalDimension
 import ArtinConjecture.AllFieldsProofs.Lattices.LatticeChainComplex.Acyclicity
 import ArtinConjecture.AllFieldsProofs.Lattices.LatticeChainComplex.LatticeClosure
 import ArtinConjecture.AllFieldsProofs.Lattices.LatticeChainComplex.ChainLength
@@ -60,7 +59,6 @@ theorem homologicalDimension_bounds : OfInjective ∧ OfFiniteIndex ∧ Rat ∧ 
 
 theorem ofInjective_closed : OfInjective := homologicalDimension_bounds.1
 theorem ofFiniteIndex_closed : OfFiniteIndex := homologicalDimension_bounds.2.1
-theorem rat_closed : Rat := homologicalDimension_bounds.2.2.1
 theorem arith_closed : Arith := homologicalDimension_bounds.2.2.2
 
 end ArtinAllFieldsProofs.Dim

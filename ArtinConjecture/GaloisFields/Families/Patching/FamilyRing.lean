@@ -13,17 +13,6 @@ def FamilyHeckeRingLocalNoetherian : Prop := ArtinGalois.ZZ.FIn → ArtinGalois.
     (∀ c : ℕ → WittSubring J.p, ∃ b, ∀ y, 𝓕.ClW y → HasLim (fun m => (c m : ℂ_[J.p])) (y b)) ∧
     ∀ a, ∃ (c : ℕ → WittSubring J.p) (b : 𝓕.HeckeRingScalarExtension), (∀ y, 𝓕.ClW y → HasLim (fun m => (c m : ℂ_[J.p])) (y b)) ∧ ¬ IsUnit (a - b)
 
-def PComplete : Prop := ArtinGalois.ZZ.FIn → ArtinGalois.ZZ.AllFake fun _ _ _ _ _ _ 𝓕 _ =>
-  ∃ _ : IsLocalRing 𝓕.HeckeRingScalarExtension, IsAdicComplete (IsLocalRing.maximalIdeal 𝓕.HeckeRingScalarExtension) 𝓕.HeckeRingScalarExtension
-
-def PCount : Prop := ArtinGalois.ZZ.FIn → ArtinGalois.ZZ.AllFake fun _ _ _ _ _ _ 𝓕 _ => {y | 𝓕.ClW y}.Countable
-
-def ClassicalPointsContinuous : Prop := ArtinGalois.ZZ.FIn → ArtinGalois.ZZ.AllFake fun _ _ _ _ _ _ 𝓕 _ =>
-  ∀ y, 𝓕.ClW y → ∀ a : 𝓕.HeckeRingScalarExtension, ¬ IsUnit a → ‖y a‖ < 1
-
-def PResidue : Prop := ArtinGalois.ZZ.FIn → ArtinGalois.ZZ.AllFake fun J _ _ _ _ _ 𝓕 _ =>
-  ∀ a, ∃ (c : ℕ → WittSubring J.p) (b : 𝓕.HeckeRingScalarExtension), (∀ y, 𝓕.ClW y → HasLim (fun m => (c m : ℂ_[J.p])) (y b)) ∧ ¬ IsUnit (a - b)
-
 def PLevel : Prop := ArtinGalois.ZZ.FIn → ArtinGalois.ZZ.AllFake fun J _ D _ _ _ 𝓕 L =>
   ∃ (S₀ : Set (Place J.p)) (H : Place J.p → Polynomial 𝓕.HeckeRingScalarExtension), IsLevel L S₀ ∧ (∀ w, ∀ g ∈ L, H (g • w) = H w) ∧
     ∀ (v : ℕ → QPlace) (w : ℕ → RamanujanSelberg.Pl D.K), (∀ m, (v m).ideal.under _ = (w m).asIdeal) →

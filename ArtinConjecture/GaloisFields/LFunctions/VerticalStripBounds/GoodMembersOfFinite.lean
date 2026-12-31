@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.LFunctions.TwistedNonvanishing.OftenGoodOfTowers
+import ArtinConjecture.GaloisFields.LFunctions.TwistedNonvanishing.OftenGood
 set_option autoImplicit false
 open NumberField IsDedekindDomain Filter
 open scoped Classical

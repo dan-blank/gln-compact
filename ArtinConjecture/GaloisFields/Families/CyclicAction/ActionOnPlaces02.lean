@@ -73,9 +73,6 @@ def restrictToStableField (L : Fld) (σ : AbsGaloisRat) (h1 : ∀ x ∈ L, σ x 
   map_mul' x y := Subtype.ext (map_mul σ (x : Qb) (y : Qb))
   map_add' x y := Subtype.ext (map_add σ (x : Qb) (y : Qb))
 
-theorem coe_gres_apply (L : Fld) (σ : AbsGaloisRat) (h1 : ∀ x ∈ L, σ x ∈ L) (h2 : ∀ x ∈ L, σ⁻¹ x ∈ L) (x : L) :
-    ((restrictToStableField L σ h1 h2 x : L) : Qb) = σ (x : Qb) := rfl
-
 theorem coe_mapRingEquiv_restrictToStableField (L : Fld) (σ : AbsGaloisRat) (h1 : ∀ x ∈ L, σ x ∈ L) (h2 : ∀ x ∈ L, σ⁻¹ x ∈ L) (x : 𝓞 L) :
     ((RingOfIntegers.mapRingEquiv (restrictToStableField L σ h1 h2) x : L) : Qb) = σ ((x : L) : Qb) := rfl
 

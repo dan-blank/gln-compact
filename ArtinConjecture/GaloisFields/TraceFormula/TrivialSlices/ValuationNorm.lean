@@ -16,12 +16,6 @@ variable {k : Fld} [NumberField k] [IsCMField k] (g : GlobalChoices k)
 theorem norm_pw_c_eq_norm_pw_conjOf (hC : ConjStd) (x : RamanujanSelberg.Ad k) (w : RamanujanSelberg.Pl k) : ‖pw w (g.c x)‖ = ‖pw (conjOf w) x‖ :=
   (hC k g.c g.hc).2 x w
 
-theorem pw_c_eq_of_pw_conjOf_eq (hC : ConjStd) {x y : RamanujanSelberg.Ad k} (w : RamanujanSelberg.Pl k) (h : pw (conjOf w) x = pw (conjOf w) y) :
-    pw w (g.c x) = pw w (g.c y) := by
-  have := norm_pw_c_eq_norm_pw_conjOf g hC (x - y) w
-  rw [map_sub, map_sub, map_sub, h, sub_self, norm_zero, norm_eq_zero, sub_eq_zero] at this
-  exact this
-
 theorem cpt_bar_entry {N : ℕ} (w : RamanujanSelberg.Pl k) (u : RamanujanSelberg.G k N) (a b : Fin N) :
     (cpt w (g.bar u)).val a b = pw w (g.c (u.val a b)) := rfl
 

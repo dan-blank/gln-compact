@@ -13,9 +13,6 @@ def Sop (h : Lr n) : Lr n := D (h * SymplecticWeylDenominator) - symplecticRhoNo
 
 lemma D_Dl' : D (SymplecticWeylDenominator : Lr n) = symplecticRhoNormSq n • SymplecticWeylDenominator := D_symplecticWeylDenominator_eq_smul
 
-lemma B_mul_left (a b c : Lr n) : B (a * b) c = a * B b c + b * B a c := by
-  rw [B_comm, B_mul_right, B_comm c b, B_comm c a]
-
 lemma Sop_mul (h1 h2 : Lr n) : Sop (h1 * h2) = h2 * Sop h1 + h1 * Sop h2 + 2 * SymplecticWeylDenominator * B h1 h2 := by
   simp only [Sop]
   rw [mul_assoc, D_mul, D_mul h2, D_mul h1, B_mul_right, D_Dl']

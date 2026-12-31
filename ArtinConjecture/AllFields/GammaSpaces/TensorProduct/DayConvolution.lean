@@ -79,9 +79,6 @@ theorem isChainMapOverId_flat_chain_map (φ : A ⟶ B) : IsChainMapOverId _ _ 0 
 @[simp] theorem lf_id_apply (i x) : lf p (𝟙 A) i x = x :=
   (congrArg (Tot.map · x) ((sl (ZMod p) ⋙ AlgebraicTopology.alternatingFaceMapComplex _).map_id (A.obj i))).trans (Tot.map_id x)
 
-theorem lf_comp_apply (φ : A ⟶ B) (ψ : B ⟶ C) (i x) : lf p (φ ≫ ψ) i x = lf p ψ i (lf p φ i x) :=
-  (congrArg (Tot.map · x) ((sl (ZMod p) ⋙ AlgebraicTopology.alternatingFaceMapComplex _).map_comp (φ.app i) (ψ.app i))).trans (Tot.map_comp _ _ x)
-
 def sh (A B : FlatGammaDiagram I) (i) : (auxComplex (lc p A) (lc p B)).M i → (lc p (A ⊗ B)).M i := TensorProduct.lift (dayPair (ZMod p) (A.obj i) (B.obj i)).shuffle
 
 theorem dayPair_nat {R : Type} [CommRing R] {A B A' B' : SimplexCategoryᵒᵖ ⥤ FlatGammaSet} (f : A ⟶ A') (g : B ⟶ B') (x y) :

@@ -83,4 +83,3 @@ theorem exBot : ExBot := by
 end ArtinSoluble.X.PoincareLemmaSymmetricSpace
 
 theorem ArtinSoluble.X.f3.ExBot_holds : ArtinGalois.HarmonicFormComparison.ExBot := @ArtinSoluble.X.PoincareLemmaSymmetricSpace.exBot
-theorem ArtinSoluble.X.f3.ExBotOf_holds : ArtinGalois.HarmonicFormComparison.ExBotOf := fun _ => @ExBot_holds

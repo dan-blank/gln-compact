@@ -1,4 +1,5 @@
-import ArtinConjecture.GaloisFields.Statements.LocalParameters.RootsAtPoint
+import ArtinConjecture.GaloisFields.Statements.LocalMeans.LocalValues
+import ArtinConjecture.GaloisFields.Statements.MainTheorems.LocalComponents
 import ArtinConjecture.GaloisFields.Statements.MainTheorems.SmoothInfinitesimalParameter
 set_option autoImplicit false
 noncomputable section

@@ -65,14 +65,6 @@ theorem io_plog_eq_lg {x : Qp p} (h : Nr (io x)) : io (padicLogarithm x) = lg (i
   obtain ⟨l, hl⟩ := alg_of (c := lg (io x)) ((ev_fix x).mono fun g hg => by rw [sigmaC_lg_eq_lg_sigmaC h, galois_action_embedding_comm, hg])
   rw [plog_eq_of_map_eq_lg io norm_padicComplexEmbedding h hl, hl]
 
-theorem padicLog_mul₅ {x y : Qp p} (hx : Nr (io x)) (hy : Nr (io y)) : padicLogarithm (x * y) = padicLogarithm x + padicLogarithm y :=
-  io.injective (by rw [map_add, io_plog_eq_lg (by rw [map_mul]; exact hx.mul hy), io_plog_eq_lg hx, io_plog_eq_lg hy,
-    map_mul, padicLog_mul₃ hx hy])
-
-theorem padicLog_zpow₅ {x : Qp p} (hx : Nr (io x)) (k : ℤ) : padicLogarithm (x ^ k) = k * padicLogarithm x :=
-  io.injective (by rw [map_mul, map_intCast, io_plog_eq_lg (by rw [map_zpow₀]; exact (padicLog_zpow₃ hx k).1),
-    io_plog_eq_lg hx, map_zpow₀, (padicLog_zpow₃ hx k).2])
-
 theorem io_algebraMap_plog_eq_lg {x : ℚ_[p]} (h : Nr (io (algebraMap ℚ_[p] (Qp p) x))) :
     io (algebraMap ℚ_[p] (Qp p) (padicLogarithm x)) = lg (io (algebraMap ℚ_[p] (Qp p) x)) := by
   let ψ : ℚ_[p] →+* ℂ_[p] := io.comp (algebraMap ℚ_[p] (Qp p))
@@ -117,48 +109,6 @@ theorem hasWt_unique {l : Γ p → Qp p} {s : Γ p} {a b : Qp p} (ha : HasWt l s
     refine Eq.trans ?_ (map_sub (s⁻¹ : Γ p) _ _)
     rw [sub_sub_sub_cancel_left, ← smul_sub, Algebra.smul_def, map_mul, AlgEquiv.commutes, mul_comm]
   exact sub_eq_zero.1 ((map_eq_zero_iff (s⁻¹ : Γ p) (s⁻¹ : Γ p).injective).1 (not_cob this))
-
-include hH hη in
-theorem wt_shift (hT2 : @ArtinGalois.TateSenFontaineInputs.TateWeightUnique p _) (s : Γ p) (e k : ℤ) (μ : Γ p → (Qp p)ˣ)
-    (hμ : ∀ᶠ g in 𝓝 1, μ g = η g ^ e * epsL g ^ k) :
-    wt μ s = e * wt η s + k := by
-  obtain ⟨V, hV, hVn⟩ := ex_open (nr_char hH hη)
-  let U := H ⊓ V
-  have hU : IsOpen (U : Set (Γ p)) := hH.inter hV
-  let L : Γ p → Qp p := fun g => padicLogarithm (η g : Qp p)
-  have hhom : IsHom U L := by
-    refine ⟨fun a ha b hb => by
-      show padicLogarithm _ = padicLogarithm _ + padicLogarithm _
-      rw [hη.1 a ha.1 b hb.1, Units.val_mul]; exact padicLog_mul₅ (hVn a ha.2) (hVn b hb.2), ?_⟩
-    intro g hg
-    refine Metric.continuousWithinAt_iff'.2 fun ε hε => ?_
-    filter_upwards [Metric.continuousWithinAt_iff'.1 ((hη.2.mono fun _ h => h.1) g hg) ε hε,
-      self_mem_nhdsWithin] with x hx hxU
-    rw [dist_eq_norm] at hx ⊢
-    rwa [← norm_padicComplexEmbedding, map_sub, io_plog_eq_lg (hVn x hxU.2), io_plog_eq_lg (hVn g hg.2), norm_padicLog_sub_padicLog₂ (hVn x hxU.2) (hVn g hg.2),
-      ← map_sub, norm_padicComplexEmbedding]
-  obtain ⟨a, ha, -⟩ := hT2 U L hU hhom s
-  have w0 : wt η s = a := hasWt_unique (Classical.epsilon_spec (p := HasWt L s) ⟨a, ha⟩) ha
-  obtain ⟨β, hβ⟩ := ha
-  have hw : HasWt (fun g => padicLogarithm (μ g : Qp p)) s (e * a + k) := by
-    refine ⟨(e : ℂ_[p]) * β, ((((hβ.and hμ).and (nr_char hH hη)).and eventually_near_one_padicCyclotomicChar).and eventually_io_logEps_eq_lg).mono
-      fun g ⟨⟨⟨⟨e1, e2⟩, e3⟩, e4⟩, e5⟩ => ?_⟩
-    have h1 : Nr (io ((η g : Qp p) ^ e)) := by rw [map_zpow₀]; exact (padicLog_zpow₃ e3 e).1
-    have h2 : Nr (io (ep g ^ k)) := by rw [map_zpow₀]; exact (padicLog_zpow₃ e4 k).1
-    have h3 : padicLogarithm (ep g) = algebraMap ℚ_[p] (Qp p) (logEps g) :=
-      io.injective (by rw [io_plog_eq_lg e4, e5])
-    have h4 : padicLogarithm (μ g : Qp p) - logEps g • ((e : Qp p) * a + k) =
-        (e : Qp p) * (L g - logEps g • a) := by
-      rw [e2, Units.val_mul, Units.val_zpow_eq_zpow_val, Units.val_zpow_eq_zpow_val, padicLog_mul₅ h1 h2,
-        padicLog_zpow₅ e3, padicLog_zpow₅ e4, h3, Algebra.smul_def, Algebra.smul_def]
-      ring
-    rw [h4, map_mul, map_intCast]
-    change io ((e : Qp p) * _) = _
-    rw [map_mul io, map_intCast]
-    change (e : ℂ_[p]) * ((s⁻¹ (L g - logEps g • a) : Qp p) : ℂ_[p]) = _
-    rw [e1, map_mul, map_intCast]; ring
-  rw [w0]
-  exact hasWt_unique (Classical.epsilon_spec (p := HasWt _ s) ⟨_, hw⟩) hw
 
 end
 end ArtinGaloisProofs.expr

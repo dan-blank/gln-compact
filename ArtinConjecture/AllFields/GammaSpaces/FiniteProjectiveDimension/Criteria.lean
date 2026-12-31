@@ -6,15 +6,10 @@ namespace ArtinAllFields.GammaSpaceModel
 section
 variable {A : Type 1} [Category.{0} A] [Abelian A]
 
-theorem FiniteProjectiveDimension₂.exists_isCone {K L : ChainComplex A ℕ} (f : K ⟶ L) : ∃ N, FiniteProjectiveDimension₂.IsCone f N :=
-  FiniteProjectiveDimension.exists_isCone f
-
 variable [HasDerivedCategory.{1} A] {X Y Z X' Y' : DerivedCategory A} {φ : X ⟶ Y} {ψ : Y ⟶ Z}
 
 theorem derivedConeFiniteProjDim_of_isIso (φ : X ⟶ Y) [IsIso φ] : DerivedConeFiniteProjDim φ :=
   FiniteProjectiveDimension.derivedConeFiniteProjDim_of_isIso φ
-theorem DerivedConeFiniteProjDim.comp_iff_right (h : DerivedConeFiniteProjDim φ) : DerivedConeFiniteProjDim (φ ≫ ψ) ↔ DerivedConeFiniteProjDim ψ :=
-  FiniteProjectiveDimension.comp_iff_right h
 theorem DerivedConeFiniteProjDim.comp_iff_left (h : DerivedConeFiniteProjDim ψ) : DerivedConeFiniteProjDim (φ ≫ ψ) ↔ DerivedConeFiniteProjDim φ :=
   FiniteProjectiveDimension.comp_iff_left h
 theorem derivedConeFiniteProjDim_congr {φ' : X' ⟶ Y'} (a : X ≅ X') (b : Y ≅ Y') (w : φ ≫ b.hom = a.hom ≫ φ') : DerivedConeFiniteProjDim φ ↔ DerivedConeFiniteProjDim φ' :=
@@ -22,45 +17,14 @@ theorem derivedConeFiniteProjDim_congr {φ' : X' ⟶ Y'} (a : X ≅ X') (b : Y �
 theorem derivedConeFiniteProjDim_shift (φ : X ⟶ Y) (n : ℤ) : DerivedConeFiniteProjDim (φ⟦n⟧') ↔ DerivedConeFiniteProjDim φ :=
   FiniteProjectiveDimension.derivedConeFiniteProjDim_shift φ n
 
-theorem derivedConeFiniteProjDim_iff_cone {T : Triangle (DerivedCategory A)} (hT : T ∈ distTriang _) :
-    DerivedConeFiniteProjDim T.mor₁ ↔ ∃ d : ℤ, ∀ j ≤ d, ∀ M, ∀ g : T.obj₃ ⟶ (DerivedCategory.singleFunctor A j).obj M, g = 0 :=
-  (FiniteProjectiveDimension.derivedConeFiniteProjDim_iff_orth hT).trans Filter.eventually_atBot
-
-theorem derivedConeFiniteProjDim_triangle {T T' : Triangle (DerivedCategory A)} (hT : T ∈ distTriang _) (hT' : T' ∈ distTriang _) (u : T ⟶ T') :
-    (DerivedConeFiniteProjDim u.hom₂ → DerivedConeFiniteProjDim u.hom₃ → DerivedConeFiniteProjDim u.hom₁) ∧ (DerivedConeFiniteProjDim u.hom₁ → DerivedConeFiniteProjDim u.hom₃ → DerivedConeFiniteProjDim u.hom₂) ∧
-      (DerivedConeFiniteProjDim u.hom₁ → DerivedConeFiniteProjDim u.hom₂ → DerivedConeFiniteProjDim u.hom₃) :=
-  FiniteProjectiveDimension.derivedConeFiniteProjDim_triangle hT hT' u
-
-theorem FiniteProjectiveDimension₂.IsCone.derivedConeFiniteProjDim_iff {K L N : ChainComplex A ℕ} {f : K ⟶ L} (h : FiniteProjectiveDimension₂.IsCone f N) :
-    DerivedConeFiniteProjDim (FiniteProjectiveDimension₂.der.map f) ↔ ∃ d, FiniteProjectiveDimension₂.ProjectiveDimensionLE₂ N d :=
-  FiniteProjectiveDimension.cone_derivedConeFiniteProjDim_iff h
-
-theorem FiniteProjectiveDimension₂.extZero_congr {K L : ChainComplex A ℕ} (f : K ⟶ L) (h : QuasiIso f) (n : ℕ) (M : A) :
-    FiniteProjectiveDimension₂.ExtZero K n M ↔ FiniteProjectiveDimension₂.ExtZero L n M :=
-  FiniteProjectiveDimension.extZero_congr f h n M
-
-theorem FiniteProjectiveDimension₂.exactAt_of_extZero {K : ChainComplex A ℕ} {n : ℕ} (h : ∀ M, FiniteProjectiveDimension₂.ExtZero K n M) : K.ExactAt n :=
-  FiniteProjectiveDimension.exactAt_of_extZero h
-
 theorem FiniteProjectiveDimension₂.extZero_iff {K : ChainComplex A ℕ} [∀ i, Projective (K.X i)] (n : ℕ) (M : A) :
     FiniteProjectiveDimension₂.ExtZero K (n + 1) M ↔ ∀ a : K.X (n + 1) ⟶ M, K.d (n + 2) (n + 1) ≫ a = 0 → ∃ b, K.d (n + 1) n ≫ b = a :=
   FiniteProjectiveDimension.extZero_iff n M
 
-theorem FiniteProjectiveDimension₂.projective_cycles {K : ChainComplex A ℕ} [∀ i, Projective (K.X i)] {n : ℕ} (h : ∀ M, FiniteProjectiveDimension₂.ExtZero K (n + 1) M) :
-    Projective (K.cycles (n + 1)) :=
-  FiniteProjectiveDimension.projective_cycles h
-
-theorem FiniteProjectiveDimension₂.projectiveDimensionLE_of_projective_opcycles {K : ChainComplex A ℕ} [∀ i, Projective (K.X i)] {d : ℕ} (h : ∀ n, d < n → K.ExactAt n)
-    (h' : ∀ n, d ≤ n → Projective (K.opcycles n)) : FiniteProjectiveDimension₂.ProjectiveDimensionLE₂ K d :=
-  FiniteProjectiveDimension.projectiveDimension_le_of_projective_opcycles h h'
 end
 
 section
 variable {R I : Type} [CommRing R] [SmallCategory I] {S T : ShortComplex (I ⥤ ChainComplex (ModuleCat.{0} R) ℕ)}
-
-theorem FiniteProjectiveDimension₂.shortExact_pack (hS : ∀ i, (S.map ((evaluation _ _).obj i)).ShortExact) :
-    ∃ w, (ShortComplex.mk ((pack R I _).map S.f) ((pack R I _).map S.g) w).ShortExact :=
-  ⟨_, FiniteProjectiveDimension.shortExact_pack hS⟩
 
 theorem finPd_iff_coker (hS : ∀ i, (S.map ((evaluation _ _).obj i)).ShortExact) :
     ConeFiniteProjDim S.f ↔ ∃ d, FiniteProjectiveDimension₂.ProjectiveDimensionLE₂ ((pack R I _).obj S.X₃) d :=

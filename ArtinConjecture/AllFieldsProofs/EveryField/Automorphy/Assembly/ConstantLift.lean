@@ -63,8 +63,6 @@ def ultralimitHom₂ : (ℕ → IntegerSubring₂ E) →+* IntegerSubring₂ E w
   map_zero' := ultralimit_eq_of_tendsto₃ (by simp)
   map_add' a b := ultralimit_eq_of_tendsto₃ (by simpa using (tendsto_ultralimit_ints a).add (tendsto_ultralimit_ints b))
 
-theorem ultralimitHom₂_apply (a : ℕ → IntegerSubring₂ E) : ultralimitHom₂ a = ulim a := rfl
-
 theorem ultralimit_eq_zero_of_mem_pow_maximalIdeal {a : ℕ → IntegerSubring₂ E} (h : ∀ n : ℕ, ∀ᶠ m in (ArtinSoluble.NatHyperfilter : Filter ℕ), a m ∈ IsLocalRing.maximalIdeal (IntegerSubring₂ E) ^ n) :
     ulim a = 0 := by
   obtain ⟨r, r0, r1, hr⟩ := exists_unif E

@@ -12,56 +12,9 @@ variable {p : ℕ} [Fact p.Prime] {A A' R R' ι ι' ν : Type} [CommRing A] [IsL
   {E : ImagQuad p} {K : LimitField p} {ρ : MatRep K.toSubgroup ν R} {S Z : Set (Place p)} {Q : ι → Marked p}
   {ℓ : ι → ν → R} {e : ι → ν → R}
 
-theorem exists_green_slope (h : ρ.Lined A E S Z Q ℓ) (t₀ : ι → R)
-    (hu : IsUnit (∑ J, ρ.galVec A S Z Q ℓ (sel J) * ∏ i ∈ J, t₀ i)) :
-    ∃ G : Matrix ι ι R, (∀ v, v ∈ ρ.lineSpace A S Z Q ℓ ↔ v ∘ .inr = G *ᵥ (t₀ * v ∘ .inr + v ∘ .inl)) ∧
-      ∀ t : ι → R, ∑ J, ρ.galVec A S Z Q ℓ (sel J) * ∏ i ∈ J, t i =
-        (∑ J, ρ.galVec A S Z Q ℓ (sel J) * ∏ i ∈ J, t₀ i) * (1 + diagonal (t - t₀) * G).det := by
-  obtain ⟨M, -, e, e'⟩ := h.exists_galMat
-  have k : ∀ t : ι → R, ∑ J, ρ.galVec A S Z Q ℓ (sel J) * ∏ i ∈ J, t i = M.form t 1 := by simp [M.form_eq, e]
-  simp only [k, ← e'] at hu ⊢
-  obtain ⟨H, h1, h2, h3, h4⟩ := M.exists_basis _ hu
-  have r : ∀ x, M.rows t₀ 1 *ᵥ x = t₀ * (M.C *ᵥ x) ∘ .inr + (M.C *ᵥ x) ∘ .inl := fun x =>
-    funext fun i => (mvec_rows_apply t₀ 1 x i).trans (by simp)
-  refine ⟨M.C.submatrix .inr id * H, fun v => ⟨?_, fun hv => ⟨H *ᵥ (t₀ * v ∘ .inr + v ∘ .inl), by simp [h1], ?_⟩⟩,
-    fun t => (h4 _).trans ?_⟩
-  · rintro ⟨x, hx, rfl⟩
-    rw [mulVecLin_apply, ← r, ← mulVec_mulVec, h3 x hx]; rfl
-  · rw [← mulVec_mulVec] at hv
-    have a := r (H *ᵥ (t₀ * v ∘ .inr + v ∘ .inl))
-    rw [show (M.C *ᵥ H *ᵥ (t₀ * v ∘ .inr + v ∘ .inl)) ∘ Sum.inr = v ∘ .inr from hv.symm, mulVec_mulVec, h2, one_mulVec,
-      add_right_inj] at a
-    ext (i | i)
-    exacts [congrFun a.symm i, congrFun hv.symm i]
-  · rw [← h2, ← Matrix.mul_assoc, ← Matrix.add_mul]
-    congr 3
-    ext i j; simp [GalMat.rows]; ring
-
-theorem form_eq_det (h : ρ.Lined A E S Z Q ℓ) (hΞ : IsUnit (ρ.selmerDetGenerator A S Z)) (t : ι → R) :
-    ∑ J, ρ.galVec A S Z Q ℓ (sel J) * ∏ i ∈ J, t i =
-      ρ.galVec A S Z Q ℓ Sum.inl * (1 + diagonal t * ρ.green A S Z Q ℓ).det := by
-  have k : ∑ J, ρ.galVec A S Z Q ℓ (sel J) * ∏ i ∈ J, (0 : ι → R) i = ρ.galVec A S Z Q ℓ Sum.inl := by
-    rw [Fintype.sum_eq_single ∅ fun J hJ => by simp [hJ]]; simp
-  obtain ⟨G, a, b⟩ := h.exists_green_slope 0 (by rwa [k, h.isUnit_galVec_inl])
-  rw [b, k, sub_zero, green_eq (G := G) (by ext v; simp [a, mem_graph])]
-
-theorem green_smul (h : ρ.Lined A E S Z Q ℓ) (hΞ : IsUnit (ρ.selmerDetGenerator A S Z)) (a : ι → Rˣ) (z w : ι) :
-    ρ.green A S Z Q (fun i => (a i : R) • ℓ i) z w = ↑(a w)⁻¹ * (a z * ρ.green A S Z Q ℓ z w) := by
-  have h' : ρ.Lined A E S Z Q fun i => (a i : R) • ℓ i := { h with line := fun i => (h.line i).smul (a i).isUnit }
-  obtain ⟨k, hk, h1⟩ := h.exists_greenClass hΞ w
-  rw [h.green_apply hΞ hk h1, h'.green_apply hΞ (Submodule.smul_mem _ (↑(a w)⁻¹ : R) hk) (by simp [h1])]
-  simp
-
 theorem selmerDetGenerator_tate (h : ρ.Lined A E S Z Q ℓ) : (ρ.tate A).selmerDetGenerator A S (S \ Z) = ρ.selmerDetGenerator A S Z := by
   have : CA.IsCNL A := {}
   rw [selmerDetGenerator, selmerDetGenerator, Selmer.selIdeal_tate h.odd h.bal h.rep]
-
-theorem green_tate (h : ρ.Lined A E S Z Q ℓ) (hΞ : IsUnit (ρ.selmerDetGenerator A S Z)) (he : ρ.IsDualLines A Q ℓ e) :
-    (ρ.tate A).green A S (S \ Z) Q e = (ρ.green A S Z Q ℓ)ᵀ := by
-  ext w z
-  have := h.reciprocity he (by simp) ((h.lineSpace_eq_green hΞ).ge (frame_mulVec_mem _ _ (Pi.single w 1)))
-    (((h.tate he).lineSpace_eq_green (h.selmerDetGenerator_tate ▸ hΞ)).ge (frame_mulVec_mem _ _ (Pi.single z 1)))
-  simpa [Matrix.one_apply, sub_eq_zero] using this
 
 theorem green_dagger {ρ' : MatRep K.toSubgroup ν R} {ℓ' : ι → ν → R} (h : ρ.Lined A E S Z Q ℓ) (h' : ρ'.Lined A E S Z Q ℓ')
     (hΞ : IsUnit (ρ.selmerDetGenerator A S Z)) (hΞ' : IsUnit (ρ'.selmerDetGenerator A S Z)) (he : ρ'.IsDualLines A Q ℓ' e) {c : 𝔾 p}

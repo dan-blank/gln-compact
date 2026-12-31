@@ -28,5 +28,4 @@ def FlathFactorisationOpenLevel : Prop := ∀ (K : Type) [Field K] [NumberField 
   RamanujanSelberg.IsCuspForm φ → Sph φ → (∀ w, Loc w φ (σw w)) → (∀ w, IsOpen (Uw w : Set (GL (Fin n) (w.adicCompletion K)))) →
   (∀ᶠ w in cofinite, Uw w = RamanujanSelberg.KO w n) →
   (∀ᶠ w in cofinite, Module.finrank ℂ (Fix (σw w) (Uw w)) = 1) ∧ ∀ w, FiniteDimensional ℂ (Fix (σw w) (Uw w))
-def CohomologyUpToBottomDegree : Prop := CuspidalCohomologyHypotheses → ∀ {B : Base} (D : Datum B), P2c D ∧ BottomDegreeDescription D
 end ArtinGalois.CuspidalCohomologyInputs

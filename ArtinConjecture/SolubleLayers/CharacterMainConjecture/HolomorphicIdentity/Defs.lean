@@ -22,24 +22,6 @@ def IsAlgPt (χ : Z.Twist K) (k : GQ → ℤ) : Prop := ∃ S χ', IsAlgSeq B T 
 variable (F τ) in
 def both : Set GQ := F.embeddingsOver₂ τ ∪ F.embeddingsOver₂ (Qb.conj * τ)
 
-variable (F τ) in
-def Dominant (n : ℤ) (k : GQ → ℤ) : Prop := ∀ g ∉ both F τ, (g ∈ B.E → n ≤ k g) ∧ (g ∉ B.E → k g ≤ -n)
-
-structure IsNum {ν ι : Type} [Fintype ν] [DecidableEq ν] [Fintype ι] [DecidableEq ι] (V : MatRep K.toSubgroup ν (Qp p))
-    (C : Set (K.toSubgroup → ν → Qp p)) (Q : ι → Marked p) (ℓ : ι → ν → Qp p) (D : Finset ι → 𝕌 p) : Prop where
-  zero : ∀ J, D J ≠ 0 ↔ ∀ h ∈ C, (∀ i, sf K Q ℓ h (Charts.sel J i) = 0) → h ∈ LinearMap.range (cobd V.lin)
-  ratio : ∀ h : ι → K.toSubgroup → ν → Qp p, (∀ j, h j ∈ C) → ∀ J J',
-    emb (Matrix.of fun i j => sf K Q ℓ (h j) (Charts.sel J' i)).det * D J = emb (Matrix.of fun i j => sf K Q ℓ (h j) (Charts.sel J i)).det * D J'
-
 variable (fr : Frame t K) (S T) (χ : Z.Twist K)
-
-def rankOneFlipCocycles : Set (K.toSubgroup → Unit → Qp p) := {h | h ∈ (MatRep.ofChar χ.toMonoidHom).selmerCocyclesTrivialOn ℤ_[p] T (etale t S) ∧
-  ∀ i, (fun s => h (inK _ (decAt B (fr.base i) s)) ()) ∈ fr.sub (B.P false) χ i}
-
-structure Reg : Prop where
-  strict : ∀ w ∈ etale t S, ∃ g : K.toSubgroup, ↑g ∈ w.D ∧ χ g ≠ 1
-  relaxed : ∀ w ∈ above p (B.P false), ∃ g : K.toSubgroup, ↑g ∈ w.D ∧ (χ g : Qp p) ≠ algebraMap ℤ_[p] _ (ArtinSoluble.eps p g)
-  atP : ∀ i, fr.place i ∈ above p (B.P false) → ¬ P.HasBePeriod (fr.H i) (P.ofChar (epsL / fr.loc χ i))
-  atPbar : ∀ i, fr.place i ∉ above p (B.P false) → ¬ P.HasBePeriod (fr.H i) (P.ofChar (fr.loc χ i))
 
 end ArtinSoluble.C.Mix.HolomorphicIdentity

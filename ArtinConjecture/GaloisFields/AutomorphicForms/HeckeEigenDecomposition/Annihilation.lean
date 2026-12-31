@@ -102,7 +102,4 @@ theorem cuspFormHeckeDecomposition_of (hK : HeckeSystemsFiniteOrthogonal) : Cusp
         · ring) g
       simpa [sub_eq_zero] using h1
 
-theorem spectralFiniteness_of_heckeOrthogonality (h : HeckeOrthogonalityOfPremises) : Sp.FinitenessOfBrumleyThornerZaman :=
-  spectralFiniteness_of_heckeDecomposition fun hB hNP hSL hST hAC hCo hFO hCI => cuspFormHeckeDecomposition_of (h hB hNP hSL hST hAC hCo hFO hCI)
-
 end ArtinGaloisProofs.HeckeFiniteDecomposition

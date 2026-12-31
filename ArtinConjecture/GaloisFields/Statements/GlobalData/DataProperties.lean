@@ -28,8 +28,6 @@ def AuxiliaryDataOfLocalClasses : Prop := LemmaB1_1 → CharactersWithLocalCondi
   LemmaB2_1 p T T' Fs
 def GlobalDataAuxiliaryProperty : Prop := ∀ (p : ℕ) [Fact p.Prime] (d1 : I1) (d2 : I2 d1) (d3 : I3 p d1 d2) (d4 : I4 d3) (d5 : I5 d4) (d6 : I6 d5)
   (d7 : I7 d6) (d8 : I8 d7) (d9 : I9 d8) (d10 : AuxiliaryFieldDatum d9), LemmaB2_3 d10
-def CAx : Prop := ∀ (p : ℕ) [Fact p.Prime] (d1 : I1) (d2 : I2 d1) (d3 : I3 p d1 d2) (d4 : I4 d3) (d5 : I5 d4) (d6 : I6 d5)
-  (d7 : I7 d6) (d8 : I8 d7) (d9 : I9 d8), CExists d9 ∧ AxisExist d9 ∧ ∀ d10 : AuxiliaryFieldDatum d9, ReflGood d9 d10
 def LargeFieldClaims : Prop := (∀ (p : ℕ) [Fact p.Prime] (T T' : Finset ℕ) (Fs : Fld), (∀ l ∈ T, l.Prime) → LemmaB2_1 p T T' Fs) →
   ∀ (p : ℕ) [Fact p.Prime] (d1 : I1) (d2 : I2 d1) (d3 : I3 p d1 d2) (d4 : I4 d3) (d5 : I5 d4) (d6 : I6 d5) (d7 : I7 d6)
   (d8 : I8 d7), LargeExist d8 ∧ ∀ d9 : I9 d8, d9.Claims

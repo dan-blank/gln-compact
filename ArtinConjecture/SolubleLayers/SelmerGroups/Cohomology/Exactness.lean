@@ -109,29 +109,6 @@ theorem exists_cochain_lift₂ (e : EquivOn ρ ρ' H q) (hρ : Smooth ρ) (t : T
   obtain ⟨a, b, d⟩ := hΛ Unit _ (.const c.2) fun _ x => ⟨x, rfl⟩
   exact ⟨⟨Λ c.1, a.single.of_through (d () N t c.2.through)⟩, Subtype.ext (funext (b ()))⟩
 
-theorem semi_lift (e : EquivOn ρ ρ' H q) (hρ : Smooth ρ) (t : Unram ρ H S) (c : (semi ρ' H S T).X n)
-    (h : ∀ w x, c.1 w x ∈ Set.range q) : ∃ b, (semiMap e S T).f n b = c := by
-  obtain ⟨s, hs, val⟩ := IsSemi.finite_range c.2
-  obtain ⟨Λ, z, hΛ⟩ := exists_lifter e hρ (hs.inter_of_left _) Set.inter_subset_right (n + 1)
-  obtain ⟨a, b, d⟩ := hΛ P _ c.2.fam fun w x => ⟨val w x, h w x⟩
-  exact ⟨⟨fun w => Λ (c.1 w), a, c.2.almost.mono fun w e => by simp [e, z], fun w e => by simp [c.2.supp w e, z],
-    fun w e => d w _ (t w e) (c.2.unram w e)⟩, Subtype.ext (funext₂ b)⟩
-
-theorem exists_selmerCochain_lift (e : EquivOn ρ ρ' H q) (hρ : Smooth ρ) (t : Unram ρ H (S ∪ Z)) (c : (sel ρ' H S Z).X n)
-    (h₁ : ∀ x, c.1.1 x ∈ Set.range q) (h₂ : ∀ w x, c.1.2.1 w x ∈ Set.range q) (h₃ : ∀ w x, c.1.2.2 w x ∈ Set.range q) :
-    ∃ b, (selmerMap e S Z).f n b = c := by
-  obtain ⟨s, hs, v₁, v₂, v₃⟩ := IsSel.finite_range c.2
-  choose Λ z hΛ using exists_lifter e hρ (hs.inter_of_left _) Set.inter_subset_right
-  obtain ⟨a₁, b₁, -⟩ := hΛ _ Unit _ (.const c.2.glob) fun _ x => ⟨v₁ x, h₁ x⟩
-  obtain ⟨a₂, b₂, d⟩ := hΛ _ P _ c.2.fam fun w x => ⟨v₂ w x, h₂ w x⟩
-  obtain ⟨a₃, b₃, -⟩ := hΛ _ P _ c.2.hom fun w x => ⟨v₃ w x, h₃ w x⟩
-  refine ⟨⟨(Λ _ c.1.1, fun w => Λ _ (c.1.2.1 w), fun w => Λ _ (c.1.2.2 w)), a₁.single, a₂, a₃,
-    c.2.almost.mono fun w e => by simp [e, z], fun w e => by simp [c.2.strict w e, z], fun w e => ?_⟩,
-    selmerCochains_ext (funext (b₁ ())) (fun w => funext (b₂ w)) fun w => funext (b₃ w)⟩
-  by_cases hz : w ∈ Z
-  · simp only [c.2.strict w hz, z]; exact .zero
-  · exact d w _ (t w (by simp [e, hz])) (c.2.unram w e)
-
 theorem Unram.mono (t : Unram ρ H S) (lH : H' ≤ H) (lS : S ⊆ S') : Unram ρ H' S' :=
   fun w hw g hg => t w (fun e => hw (lS e)) g ⟨lH hg.1, hg.2⟩
 
@@ -144,9 +121,6 @@ theorem IsFam.pull {Y : Type} [MulAction G Y] {u : Y → Fn G M k} (h : IsFam ρ
     fun g hg w x => inj (by rw [e g hg, invFun_eq (val _ _), invFun_eq (val _ _), h.equiv g hg]),
     fun z => funext₂ fun w x => inj (by rw [invFun_eq (val _ _), h.nil z]; simp)⟩
 
-theorem ModSES.invFun_zero (s : ModSES ρ₁ ρ ρ' H i q) : invFun i 0 = 0 := by
-  simpa using leftInverse_invFun s.inj 0
-
 theorem cochainComplex_shortExact (s : ModSES ρ₁ ρ ρ' H i q) (t : TrivialOn ρ (H ⊓ N)) : Cx.ShortExactComplexes (cxMap s.ei N) (cxMap s.eq N) := by
   refine ⟨fun n a b e => Subtype.ext (funext fun x => s.inj congr(($e).1 x)), fun n c => ⟨fun e => ?_, ?_⟩,
     fun n c => exists_cochain_lift₂ _ s.smooth t c fun _ => s.surj _⟩
@@ -154,50 +128,5 @@ theorem cochainComplex_shortExact (s : ModSES ρ₁ ρ ρ' H i q) (t : TrivialOn
     exact ⟨⟨fun x => invFun i (c.1 x), ((IsFam.const c.2).pull s.ei s.inj fun _ : Unit => val).single.of_through
       (c.2.through.comp _)⟩, Subtype.ext (funext fun x => invFun_eq (val x))⟩
   · rintro ⟨a, rfl⟩; ext; exact s.exact.apply_apply_eq_zero _
-
-theorem semiMap_shortExact (s : ModSES ρ₁ ρ ρ' H i q) (t : Unram ρ H S) (T : Set P) :
-    Cx.ShortExactComplexes (semiMap s.ei S T) (semiMap s.eq S T) := by
-  refine ⟨fun n a b e => Subtype.ext (funext₂ fun w x => s.inj congr(($e).1 w x)), fun n c => ⟨fun e => ?_, ?_⟩,
-    fun n c => semi_lift _ s.smooth t c fun _ _ => s.surj _⟩
-  · have val : ∀ w x, c.1 w x ∈ Set.range i := fun w x => (s.exact _).1 congr(($e).1 w x)
-    exact ⟨⟨fun w x => invFun i (c.1 w x), c.2.fam.pull s.ei s.inj val,
-      c.2.almost.mono fun w e => by simp [e, s.invFun_zero, Pi.zero_def],
-      fun w e => by simp [c.2.supp w e, s.invFun_zero, Pi.zero_def], fun w e => (c.2.unram w e).comp _⟩,
-      Subtype.ext (funext₂ fun w x => invFun_eq (val w x))⟩
-  · rintro ⟨a, rfl⟩; ext; exact s.exact.apply_apply_eq_zero _
-
-theorem selmerComplex_shortExact (s : ModSES ρ₁ ρ ρ' H i q) (t : Unram ρ H (S ∪ Z)) : Cx.ShortExactComplexes (selmerMap s.ei S Z) (selmerMap s.eq S Z) := by
-  refine ⟨fun n a b e => selmerCochains_ext (funext fun x => s.inj congr(($e).1.1 x))
-    (fun w => funext fun x => s.inj congr(($e).1.2.1 w x)) fun w => funext fun x => s.inj congr(($e).1.2.2 w x),
-    fun n c => ⟨fun e => ?_, ?_⟩,
-    fun n c => exists_selmerCochain_lift _ s.smooth t c (fun _ => s.surj _) (fun _ _ => s.surj _) fun _ _ => s.surj _⟩
-  · have v₁ : ∀ x, c.1.1 x ∈ Set.range i := fun x => (s.exact _).1 congr(($e).1.1 x)
-    have v₂ : ∀ w x, c.1.2.1 w x ∈ Set.range i := fun w x => (s.exact _).1 congr(($e).1.2.1 w x)
-    have v₃ : ∀ w x, c.1.2.2 w x ∈ Set.range i := fun w x => (s.exact _).1 congr(($e).1.2.2 w x)
-    exact ⟨⟨(fun x => invFun i (c.1.1 x), fun w x => invFun i (c.1.2.1 w x), fun w x => invFun i (c.1.2.2 w x)),
-      ((IsFam.const c.2.glob).pull s.ei s.inj fun _ : Unit => v₁).single, c.2.fam.pull s.ei s.inj v₂,
-      c.2.hom.pull s.ei s.inj v₃, c.2.almost.mono fun w e => by simp [e, s.invFun_zero, Pi.zero_def],
-      fun w e => by simp [c.2.strict w e, s.invFun_zero, Pi.zero_def], fun w e => (c.2.unram w e).comp (invFun i)⟩,
-      selmerCochains_ext (funext fun x => invFun_eq (v₁ x)) (fun w => funext fun x => invFun_eq (v₂ w x))
-        fun w => funext fun x => invFun_eq (v₃ w x)⟩
-  · rintro ⟨a, rfl⟩; ext <;> exact s.exact.apply_apply_eq_zero _
-
-theorem IsCochain.spread {f : Fn G M k} (h : IsCochain ρ H N f) (hρ : Smooth ρ) : ∃ U : OpenNormalSubgroup G,
-    IsCochain ρ (K ⊓ H ⊔ U.toSubgroup) (K ⊓ H ⊓ N ⊔ U.toSubgroup) f := by
-  obtain ⟨U, hU⟩ := h.smooth
-  obtain ⟨V, hV⟩ := hρ.finite h.finite_range
-  have dec : ∀ (L : Subgroup G) g, g ∈ L ⊔ (U ⊓ V).toSubgroup → ∃ l ∈ L, g * l⁻¹ ∈ (U ⊓ V).toSubgroup := by
-    intro L g hg
-    rw [sup_comm] at hg
-    obtain ⟨u, hu, l, hl, rfl⟩ := Subgroup.mem_sup_of_normal_left.1 hg
-    exact ⟨l, hl, by rwa [mul_inv_cancel_right]⟩
-  refine ⟨U ⊓ V, h.smooth, fun g hg x => ?_, fun x y e => ?_, h.nil⟩
-  · obtain ⟨l, hl, e⟩ := dec _ _ hg
-    rw [hU (fun i => l * x i) (fun i => g * x i) fun i => by simpa [mul_assoc] using e.1,
-      ← hV (g * (⟨l, hl.1⟩ : K)⁻¹) e.2 _ ⟨fun i => l * x i, rfl⟩, h.equiv ⟨l, hl.1⟩ hl.2]
-    simp
-  · choose l hl e using fun i => dec _ _ (e i).2
-    rw [hU (fun i => l i * x i) y fun i => by simpa [mul_assoc] using (e i).1]
-    exact h.through _ _ fun i => by rw [mul_inv_cancel_right]; exact hl i
 
 end ArtinSoluble.DiscreteCohomology

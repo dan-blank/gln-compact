@@ -27,7 +27,4 @@ theorem l_dvd (hp : p ≠ 2) (F F' : Frame K) [F.IsStd] (σ : Emb p K) : F.l σ 
 instance (priority := low) isStd (F : Frame K) : F.IsStd :=
   ⟨fun hp => (exists_isStd K hp).elim fun F₀ _ => (F₀.isStd_of_dvd hp F (l_dvd hp F₀ F)).out hp⟩
 
-theorem l_unique (hp : p ≠ 2) (F : Frame K) (σ : Emb p K) (F' : Frame K) : ∃ c : ℂ_[p], c ≠ 0 ∧ F'.l σ = c • F.l σ :=
-  F.l_of_dvd hp σ F' (l_dvd hp F F' σ)
-
 end ArtinSoluble.L.Blk.Frame

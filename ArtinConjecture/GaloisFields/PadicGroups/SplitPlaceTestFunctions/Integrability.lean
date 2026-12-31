@@ -13,12 +13,6 @@ variable {Q : QS G} {n : ℕ} {t : GL (Fin (2 * n + 1)) Q.x.K} {c : ℂ} {ω : Q
 
 def EntryNormSum (A : Matrix (Fin (2 * n + 1)) (Fin (2 * n + 1)) Q.x.K) : ℝ := ∑ i, ∑ j, ‖A i j‖
 
-theorem norm_entry_le_Esum (A : Matrix (Fin (2 * n + 1)) (Fin (2 * n + 1)) Q.x.K) (i j : Fin (2 * n + 1)) :
-    ‖A i j‖ ≤ EntryNormSum A :=
-  (Finset.single_le_sum (f := fun j => ‖A i j‖) (fun _ _ => norm_nonneg _) (Finset.mem_univ j)).trans
-    (Finset.single_le_sum (f := fun i => ∑ j, ‖A i j‖) (fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _)
-      (Finset.mem_univ i))
-
 theorem entry3 (A B C : Matrix (Fin (2 * n + 1)) (Fin (2 * n + 1)) Q.x.K) (hB : ∀ i j, ‖B i j‖ ≤ 1)
     (i j : Fin (2 * n + 1)) : ‖(A * B * C) i j‖ ≤ EntryNormSum A * EntryNormSum C := by
   rw [Matrix.mul_apply]

@@ -42,33 +42,6 @@ theorem Sol.integral [Algebra R K] {M} (h : Sol (fun J => algebraMap R K (m J)) 
       rw [show g n b = -g b n from Subtype.ext (h.alt b n)]; exact (hu b fun e => hb (e ▸ hn)).neg
     · exact ⟨a, ha, n, hn, ((hu a fun e => hn (e ▸ ha)).map (IsLocalRing.residue V)).ne_zero⟩
 
-theorem Sol.eventually [IsAlgClosed K] {α : Type} {l : Ultrafilter α} {m : Finset (ι × Γ) → K} {s} {M : α → Matrix _ _ K}
-    (h : ∀ᶠ i in l, Sol m s (M i)) (u : ∀ a ≠ n, IsUnit (s a n)) (z w) : ∃ c, ∀ᶠ i in l, M i z w = c := by
-  obtain ⟨F, _, f, hf⟩ : ∃ (F : Type) (_ : Field F) (f : (α → K) →+* F), ∀ a b, f a = f b ↔ ∀ᶠ i in l, a i = b i :=
-    ⟨Filter.Germ l.toFilter K, inferInstance, Filter.Germ.coeRingHom _, fun _ _ => Filter.Germ.coe_eq⟩
-  let _ := (f.comp (Pi.constRingHom α K)).toAlgebra
-  let N : Matrix _ _ (α → K) := .of fun z w i => M i z w
-  have : Sol (fun J => algebraMap K F (m J)) (fun a b => algebraMap K F (s a b)) (N.map f) := by
-    refine ⟨fun _ _ _ _ _ => ?_, fun J => ?_, fun a b => ?_, fun a b => ?_⟩ <;>
-      simp only [map_pminor, Matrix.map_apply, ← map_sum, ← map_neg, ← map_pow] <;> refine (hf _ _).2 (h.mono fun i h => ?_)
-    · exact h.inv ..
-    · exact (map_pminor (Pi.evalRingHom (fun _ => K) i) N J).symm.trans (h.minor J)
-    · simpa [N] using h.alt a b
-    · simpa [N] using h.sq a b
-  obtain ⟨c, e⟩ := minpoly.mem_range_of_degree_eq_one K _ (IsAlgClosed.degree_eq_one_of_irreducible K (minpoly.irreducible (this.integral u z w)))
-  exact ⟨c, (hf _ _).1 e.symm⟩
-
-theorem pminor_pair [CharZero K] {g : Matrix ι ι K} (h : ∀ a b, g b a = -g a b) (a b) : pminor g {a, b} = g a b ^ 2 := by
-  have d (a) : g a a = 0 := CharZero.eq_neg_self_iff.1 (h a a)
-  obtain rfl | k := eq_or_ne a b
-  · rw [d, zero_pow two_ne_zero]
-    exact Matrix.det_eq_zero_of_row_eq_zero ⟨a, by simp⟩ fun ⟨j, hj⟩ => by obtain rfl : j = a := (by simpa using hj); exact d _
-  let e : Fin 2 ≃ ({a, b} : Finset ι) := .ofBijective ![⟨a, by simp⟩, ⟨b, by simp⟩] (by
-    simp [Function.Bijective, Function.Injective, Function.Surjective, k, k.symm])
-  rw [pminor, ← Matrix.det_submatrix_equiv_self e, Matrix.det_fin_two]
-  change g a a * g b b - g a b * g b a = _
-  simp [d, h a b, pow_two]
-
 set_option synthInstance.maxHeartbeats 200000 in
 set_option maxHeartbeats 800000 in
 theorem exists_closure [IsDomain R] [IsIntegrallyClosed R] [Algebra R K] [FaithfulSMul R K] [IsAlgClosed K] [IsAlgClosed K']

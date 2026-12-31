@@ -19,8 +19,6 @@ def hkL (t : MonoidAlgebra ℂ 𝒢) (h : HeckeActionCommutes a t N) : Arithmeti
   map_smul' s f := ArithmeticGroupCohomology.Fn.ext fun g => by
     show ArithmeticGroupCohomology.transl N t (ArithmeticGroupCohomology.transl N (a.op s) f.val) g = ArithmeticGroupCohomology.transl N (a.op s) (ArithmeticGroupCohomology.transl N t f.val) g
     rw [h.comm s f.val f.2]
-theorem heckeLinearMap_val (t : MonoidAlgebra ℂ 𝒢) (h : HeckeActionCommutes a t N) (f : ArithmeticGroupCohomology.Fn a N) :
-    (hkL a t h f).val = ArithmeticGroupCohomology.transl N t f.val := rfl
 def hkM (t : MonoidAlgebra ℂ 𝒢) (h : HeckeActionCommutes a t N) : AutomorphicCohomology.coefficientModule a ρ ι ⟶ AutomorphicCohomology.coefficientModule a ρ ι :=
   Rep.ofHom ⟨hkL a t h, fun γ => LinearMap.ext fun f => ArithmeticGroupCohomology.Fn.ext fun g => by
     show ArithmeticGroupCohomology.transl N t (fun y => ρ γ (f.val ((ι γ)⁻¹ * y))) g = ρ γ (ArithmeticGroupCohomology.transl N t f.val ((ι γ)⁻¹ * g))

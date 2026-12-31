@@ -91,10 +91,6 @@ theorem cmp_tor (v : S) (t : Tor N S) : localComponentGL v.1 (tor t) = Loc.diag 
 
 theorem tor_off (h : v ∉ S) (t : Tor N S) : localComponentGL v (tor t) = 1 := cmp_off h _
 
-variable (S) in
-theorem ext_at {g h : GLa K N} (a : ∀ v : S, localComponentGL v.1 g = localComponentGL v.1 h) (b : ∀ v ∉ S, localComponentGL v g = localComponentGL v h) : g = h :=
-  gl_ext fun v => if m : v ∈ S then a ⟨v, m⟩ else b v m
-
 theorem tor_single (v : S) (t : Fin N → (Fv K v)ˣ) : tor (Pi.mulSingle v t) = localToAdelicGL v.1 (Loc.diag t) := by
   refine (congrArg incl (funext fun w => ?_)).trans (incl_single v _)
   obtain rfl | ne := eq_or_ne w v <;> simp [*]

@@ -131,11 +131,6 @@ theorem Sums.perm (h : Sums g G) (σ : Equiv.Perm H) : Sums g (G.submatrix (Prod
   ⟨fun z q => (Equiv.sum_comp σ fun y => G _ (q, y)).trans (h.row (Prod.map id σ z) q),
     fun z q => (Equiv.sum_comp σ fun y => G (q, y) _).trans (h.col (Prod.map id σ z) q)⟩
 
-theorem RigidityCriterion.invariant (h : RigidityCriterion g G) (σ : Equiv.Perm H) (hp : part (Prod.map id σ) (pminor G) = pminor G)
-    (q q' x y) : G (q, σ x) (q', σ y) = G (q, x) (q', y) := by
-  rw [part_pminor_eq_pminor_submatrix (Function.injective_id.prodMap σ.injective)] at hp
-  exact congrFun₂ (h.unique hp (h.toSums.perm σ)) (q, x) (q', y)
-
 theorem RigidityCriterion.skew (h : RigidityCriterion g G) (σ : Equiv.Perm H)
     (hp : ∀ J : Finset (Q × H), pminor G (J.image (Prod.map id σ)) = (-1) ^ J.card * pminor G J) :
     IsSkew (Prod.map id σ) G := by

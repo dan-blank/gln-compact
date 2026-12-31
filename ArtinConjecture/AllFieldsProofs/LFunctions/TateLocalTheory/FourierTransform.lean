@@ -47,11 +47,6 @@ theorem localAdditiveCharacter_zero : localAdditiveCharacter w 0 = 1 := by
   obtain ⟨m, -, h⟩ := localAdditiveCharacter_eq_of_near w
   rw [h 0 0 (by simp)]; simp
 
-theorem localAdditiveCharacter_ne_zero (x : (w.adicCompletion K)) : localAdditiveCharacter w x ≠ 0 := fun h => by
-  have := localAdditiveCharacter_add (w := w) x (-x)
-  rw [add_neg_cancel, localAdditiveCharacter_zero, h, zero_mul] at this
-  exact one_ne_zero this
-
 theorem localAdditiveCharacter_nontrivial (w : ArtinAllFieldsProofs.Z.FinitePlaceType K) : ∃ x, localAdditiveCharacter w x ≠ 1 := by
   by_contra! h
   obtain ⟨m, -, hn⟩ := localAdditiveCharacter_eq_of_near w
@@ -164,8 +159,6 @@ theorem fourier_smul {f : (w.adicCompletion K) → ℂ} (a : ℂ) (hf : IsSchwar
 variable (c : (HeightOneSpectrum.adicCompletion K w)ˣ →* ℂˣ)
 
 theorem quasiCharacterFun_zero : quasiCharacterFun c (0 : (w.adicCompletion K)) = 0 := dif_pos rfl
-
-theorem cfun_ne_zero {x : (w.adicCompletion K)} (h : x ≠ 0) : quasiCharacterFun c x ≠ 0 := by rw [quasiCharacterFun, dif_neg h]; exact Units.ne_zero _
 
 theorem quasiCharacterFun_mul (x y : (w.adicCompletion K)) : quasiCharacterFun c (x * y) = quasiCharacterFun c x * quasiCharacterFun c y := by
   rcases eq_or_ne x 0 with rfl | hx

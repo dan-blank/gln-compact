@@ -65,8 +65,6 @@ theorem isFundamentalDomain_unipotentFundamentalDomain (N : ℕ) (μ : Measure (
       show γ' = UnipotentEntryMeasurableEquiv k N γc
       rw [← h', MeasurableEquiv.apply_symm_apply]
 
-lemma count_k : Countable (kS k) := Set.countable_range _ |>.to_subtype
-
 theorem mu_D0 (g : GlobalChoices k) : g.μ (GT.San.D0 k) = 1 := by
   obtain ⟨D, hD, hD1⟩ := g.hμ.2
   have : g.μ.IsAddHaarMeasure := g.hμ.1

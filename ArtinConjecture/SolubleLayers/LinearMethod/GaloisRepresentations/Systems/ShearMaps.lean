@@ -38,9 +38,6 @@ theorem inv_root_mem (g) : ((root Λ S)⁻¹ g).1 - 1 ∈ maximalIdeal Λ := by 
 
 abbrev centre : 𝔸 D.B Λ S →+* 𝔸 D.B Λ S := (S.edge D.B).twist (root Λ S) (root_mem Λ S)
 
-theorem centre_eq (h : (p : Λ) = 0) (x) : centre Λ S x = x :=
-  twist_one _ (fun g => by simpa [h, sub_eq_zero] using dvd_root Λ S g) x
-
 def toΓ : Torus D.K.toSubgroup S.S →ₜ* D.Γ := Torus.lift (D.clToΓ S.level.pPlaces_subset)
 @[simp] theorem toΓ_apply (g) : toΓ S (toTorus _ _ g) = D.toΓ g := rfl
 
@@ -110,8 +107,6 @@ theorem shear_meas (a : Iwasawa Λ (Torus D.K.toSubgroup S.S)) : shear Λ S (alg
     Iwasawa.mapCoeff _ (algebraMap _ (BoundaryRing D Λ)) (R.Divides.shear Λ (Shear.toΓ S) (Edge.twist₀ _ (Shear.root_mem Λ S) a)) := by
   rw [shear, RingHom.comp_apply, Edge.twist_algebraMap, Shear.hom_meas]; rfl
 
-theorem aug_shear (x) : Iwasawa.aug _ _ (shear Λ S x) = Edge.map (Shear.isHom S) (.id Λ) (Shear.centre Λ S x) := Shear.aug_hom _ _
-
 theorem shear_push (h : S.S ⊆ T.S) (f : Λ →+* Λ') [IsLocalHom f] (e : ∀ a : ℤ_[p], f (algebraMap _ _ a) = algebraMap _ _ a) (x) :
     shear Λ' S (Fix.push D.B T S le_rfl h f x) =
       Iwasawa.push _ (Torus.map (Cl.map le_rfl h)) (Iwasawa.mapCoeff _ ((edgeΓ D).spec f) (shear Λ T x)) := by
@@ -126,8 +121,6 @@ variable (hc : D.CStable S.S)
 theorem flip_apply (x) : flip Λ S hc x =
     (S.edge D.B).twist _ (Shear.inv_root_mem Λ S) (Edge.map (Shear.isHom_inv S hc) (.id Λ) (Shear.centre Λ S x)) := rfl
 
-@[simp] theorem flip_flip (x) : flip Λ S hc (flip Λ S hc x) = x := Shear.flipHom_flipHom Λ S hc x
-
 theorem flip_univ (g : D.GK) : flip Λ S hc (univ D.B Λ S g) = algebraMap ℤ_[p] Λ (eps p g) • (univ D.B Λ S (D.cK g)⁻¹).1 := by
   change _ = _ • ((S.edge D.B).univ Λ (toTorus _ _ _)).1
   rw [flip_apply, show univ D.B Λ S g = (S.edge D.B).univ Λ (toTorus _ _ g) from rfl, Shear.twist_univ, map_mul, map_mul, Shear.map_const,
@@ -139,15 +132,5 @@ theorem exists_flip_meas : ∃ f : Iwasawa Λ (Torus D.K.toSubgroup S.S) →+* I
     IsLocalHom f ∧ ∀ a, flip Λ S hc (algebraMap _ _ a) = algebraMap _ _ (f a) :=
   ⟨(Edge.twist₀ _ (Shear.inv_root_mem Λ S)).comp ((Iwasawa.push Λ (Shear.inv S hc)).toRingHom.comp (Edge.twist₀ _ (Shear.root_mem Λ S))),
     ⟨fun a u => by simpa using u⟩, fun a => by simp [flip_apply]⟩
-
-theorem lower_flip (hT : D.CStable T.S) (h : S.S ⊆ T.S) (x) : lower D.B h (flip Λ T hT x) = flip Λ S hc (lower D.B h x) := by
-  rw [flip_apply, flip_apply, Shear.centre_push h (.id Λ) fun _ => rfl, lower, Fix.push]
-  refine (Shear.twist_map _ (.id Λ) _ (Shear.inv_root_mem Λ S) (toTorus_surjective.forall.2 fun g => ?_) _).symm.trans (congrArg _ ?_)
-  · simp only [Shear.map_toTorus, MonoidHom.inv_apply, ← map_inv, Shear.root_apply, RingHom.id_apply]
-  have l := Fix.isHom D.B (le_refl D.K) h
-  have k : (T.edge D.B).IsHom (S.edge D.B) ((Shear.inv S hc).comp (Torus.map (Cl.map le_rfl h))) :=
-    ⟨fun d m => (Shear.isHom_inv S hc).mem _ (l.mem d m), fun d m => ((Shear.isHom_inv S hc).ker _ (l.mem d m)).trans (l.ker d m)⟩
-  refine (Lead.map_map _ _ k (toTorus_surjective.forall.2 fun g => ?_) _).trans (Lead.map_map _ _ k (fun _ => rfl) _).symm
-  simp only [ContinuousMonoidHom.comp_toFun, Shear.inv_apply, Shear.map_toTorus]
 
 end ArtinSoluble.L.Rep

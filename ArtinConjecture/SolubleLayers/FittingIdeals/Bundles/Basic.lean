@@ -29,11 +29,6 @@ theorem cut_tens (w : I → G → R) (x : M) : cut Q (tens w x) = tens (cut Q w)
 theorem cut_act (g : G) : cut Q (act g v) = act g (cut Q v) := rfl
 theorem cut_push {φ : M → M'} (h0 : φ 0 = 0) : cut Q (push φ v) = push φ (cut Q v) := by
   funext i g; by_cases h : i ∈ Q <;> simp [cut, h, h0]
-theorem cut_cut (hQ : Q ⊆ Q') : cut Q (cut Q' v) = cut Q v := by
-  funext i g; by_cases h : i ∈ Q
-  · simp [cut, h, hQ h]
-  · simp [cut, h]
-
 theorem IsFn.zero : IsFn N Q (0 : I → G → M) := (fn ℤ N Q M).zero_mem
 theorem IsFn.add (h : IsFn N Q v) (h' : IsFn N Q v') : IsFn N Q (v + v') := (fn ℤ N Q M).add_mem h h'
 theorem IsFn.sub (h : IsFn N Q v) (h' : IsFn N Q v') : IsFn N Q (v - v') := (fn ℤ N Q M).sub_mem h h'

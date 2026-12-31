@@ -51,8 +51,6 @@ def eH : H ≃ₜ Lie g.c s.val where
     · show Continuous fun X : Lie g.c s.val => ∑ i ∈ Finset.range N, (-X.1) ^ i
       exact continuous_finsetSum _ fun i _ => (continuous_subtype_val.neg).pow i
 
-theorem coe_stabilizerEquivLie_eq_sub_one (h : H) : ((eH g s H hH h : Lie g.c s.val) : AdelicMatrix₄ k N) = h.1.1.val - 1 := rfl
-
 end main
 
 theorem stab_inv (hcs : ArtinGalois.BaseChangeLemmaOfInputs.ConjStd) (g : ArtinGalois.SliceCentralCharacter.GlobalChoices k) (s : RamanujanSelberg.G k N) (H : Subgroup (ArtinGalois.AdelicMeasuresSpectralDensities.AdelicUpperUnipotent k N))

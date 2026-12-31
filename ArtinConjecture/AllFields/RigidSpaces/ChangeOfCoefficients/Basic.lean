@@ -79,29 +79,6 @@ def free (r : ℕ) : C.F.obj (.of A (Fin r → A)) ≅ .of B (Fin r → B) where
     dsimp only at this
     simp [this, Pi.single_apply]
 
-open CochainComplex HomComplex in
-theorem exists_fibre {Y Y₂ : Cx A} (g : Y ⟶ Y₂) : ∃ (V : Cx A) (p : V ⟶ Y), Htpy (p ≫ g) 0 ∧
-    ∀ (W : Cx B) (k : W ⟶ C.cx.obj Y), Htpy (k ≫ C.cx.map g) 0 → ∃ l, k = l ≫ C.cx.map p := by
-  refine ⟨_, mappingCocone.fst g, ⟨(Cochain.equivHomotopy _ _).symm
-    ⟨-mappingCocone.descCochain g (0 : Cochain Y Y₂ (-1)) (.ofHom (𝟙 _)) (by simp), ?_⟩⟩, fun W k ⟨h⟩ => ?_⟩
-  · rw [δ_neg, mappingCocone.δ_descCochain _ _ _ _ 1 (by simp)]
-    simp [Cochain.ofHom_comp]
-  obtain ⟨i, h1, h2⟩ : ∃ i : Cochain Y (mappingCocone g) 0, i.comp (.ofHom (mappingCocone.fst g)) (add_zero _) = .ofHom (𝟙 _) ∧
-      δ 0 1 i = -(Cochain.ofHom g).comp (mappingCocone.inr g).1 (zero_add _) := by
-    refine ⟨mappingCocone.liftCochain g (.ofHom (𝟙 _)) (0 : Cochain Y Y₂ (-1)) (by simp), by simp, ?_⟩
-    rw [mappingCocone.δ_liftCochain _ _ _ _ 1 (by simp)]
-    simp
-  have h3 : (mappingCocone.inr g).1.comp (.ofHom (mappingCocone.fst g)) (add_zero _) = 0 := by
-    ext1; simp
-  refine ⟨(Cocycle.mk ((Cochain.ofHom k).comp (i.map C.F) (zero_add _) -
-    (Cochain.ofHomotopy h).comp ((mappingCocone.inr g).1.map C.F) (by simp)) 1 (by simp) ?_).homOf, Cochain.ofHom_injective ?_⟩
-  · rw [δ_sub, δ_ofHom_comp, δ_comp _ _ _ 0 2 1 (by simp) (by simp) (by simp), δ_map, δ_map, h2]
-    simp [Cochain.ofHom_comp]
-  · rw [Cochain.ofHom_comp, Cocycle.cochain_ofHom_homOf_eq_coe, Cocycle.mk_coe, Cochain.sub_comp,
-      Cochain.comp_assoc_of_third_is_zero_cochain, Cochain.comp_assoc_of_third_is_zero_cochain, ← Cochain.map_ofHom,
-      ← Cochain.map_comp, ← Cochain.map_comp, h1, h3]
-    simp
-
 open TensorProduct in
 theorem tens_surjective (s : Function.Surjective φ) [Module.Projective A M] : Function.Surjective ((tens φ).F.map (X := M) (Y := N)) := by
   letI := φ.toAlgebra
@@ -201,17 +178,6 @@ theorem one_bijective {A B : Type} [CommRing A] [CommRing B] (φ : A →+* B) (W
   letI := Module.compHom P φ
   have : IsScalarTower A B P := .of_algebraMap_smul fun _ _ => rfl
   exact ⟨ModuleCat.ofHom (LinearMap.liftBaseChange B (⟨g.toAddHom, g.map_smulₛₗ⟩ : W →ₗ[A] P)), LinearMap.ext fun y => one_smul B (g y)⟩
-
-def unit (W : ModuleCat.{0} (∀ i, A i)) : W ⟶ piMod.obj fun i => (tens (Pi.evalRingHom A i)).F.obj W :=
-  ModuleCat.ofHom (Y := ∀ i, (tens (Pi.evalRingHom A i)).F.obj W)
-    ⟨⟨fun w i => one (Pi.evalRingHom A i) W w, fun _ _ => funext fun _ => map_add _ _ _⟩,
-      fun a w => funext fun i => (one (Pi.evalRingHom A i) W).map_smulₛₗ a w⟩
-
-theorem unit_bijective (W : ModuleCat.{0} (∀ i, A i)) (M : ∀ i, ModuleCat.{0} (A i)) : Function.Bijective fun g => unit W ≫ piHom _ M g := by
-  refine ⟨fun f g h => funext fun i => (one_bijective _ W _).1 (LinearMap.ext fun w => congr(($h).hom w i)), fun f => ?_⟩
-  choose g hg using fun i => (one_bijective (Pi.evalRingHom A i) W (M i)).2
-    ⟨⟨fun w => f.hom w i, fun v w => congrFun (f.hom.map_add v w) i⟩, fun a w => congrFun (f.hom.map_smul a w) i⟩
-  exact ⟨g, ModuleCat.hom_ext (LinearMap.ext fun w => funext fun i => LinearMap.congr_fun (hg i) w)⟩
 
 theorem pi_mem {M : I → Type} [∀ i, AddCommGroup (M i)] [∀ i, Module (A i) (M i)] {𝔞 : Ideal (∀ i, A i)} (fg : 𝔞.FG) (m : ∀ i, M i)
     (h : ∀ i, m i ∈ 𝔞.map (Pi.evalRingHom A i) • (⊤ : Submodule (A i) (M i))) : m ∈ 𝔞 • (⊤ : Submodule (∀ i, A i) (∀ i, M i)) := by

@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.HeckeAlgebras.CommutingOperators.LinearCombinations
+import ArtinConjecture.GaloisFields.Statements.LocalModels.SummandComplex
 import ArtinConjecture.GaloisFields.Families.ComplexIndependence.FiniteLevel
 set_option autoImplicit false
 set_option maxHeartbeats 800000

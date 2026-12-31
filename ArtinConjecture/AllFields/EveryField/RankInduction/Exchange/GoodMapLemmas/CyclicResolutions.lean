@@ -88,27 +88,6 @@ theorem null_val {Φ : P ⟶ P} {φ : B} (v : HasVal ⊥ j Φ φ) (i) : (Φ.f i)
   let ⟨b, h⟩ := R.htpy v i
   mem_nulls R b h
 
-theorem null_of_top (R' : IsRes P' j I') (ch : IsChainMapMod ⊥ n g) {ε : P'.X j →ₗ[B] B} {v} (a : IsAug I' ε v) (e : i + n = j) (w : P.X (i + 1) →ₗ[B] B)
-    (h : ∀ p, ε (g i j p) - w (dif P i (i + 1) p) ∈ I') : Null ⊥ n g := by
-  suffices ∀ (m : ℕ) (k l : ℤ), k + n = l → l + m = j → ∃ b : P.X (k + 1) →ₗ[B] P'.X l, ∀ p, g k l p - b (dif P k (k + 1) p) ∈ boundary₂ P' ⊥ l by
-    intro k l e
-    rcases lt_or_ge j l with h | h
-    · exact mem_nulls R 0 fun p => by simp [(R'.bd l h).elim (g k l p) 0]
-    obtain ⟨b, h⟩ := this (j - l).toNat k l e (by omega)
-    exact mem_nulls R b h
-  intro m
-  induction m with
-  | zero =>
-    intro k l _ _
-    obtain ⟨rfl, rfl⟩ : k = i ∧ l = j := by omega
-    exact ⟨w.smulRight v, fun p => by simpa [sub_smul] using add_mem (a.gen (g k l p)) ((a.ann _).2 (h p))⟩
-  | succ m ih =>
-    intro k l _ _
-    obtain ⟨b, h⟩ := ih (k + 1) (l + 1) (by omega) (by omega)
-    obtain ⟨a, e⟩ := R.lift (dif P' l (l + 1)) (g (k + 1) (l + 1) - b ∘ₗ dif P _ _) fun p => (mem_boundaries_bot_iff₃ rfl).1 (h p)
-    refine ⟨n.negOnePow • a, fun p => R'.line.below l (by omega) ?_⟩
-    simp [cyc, e, isCh_comm_differential ch k (k + 1) l (l + 1) (by omega), smul_smul]
-
 open TensorProduct in
 theorem isRes_tens {ψ : B →+* B'} (fl : ψ.Flat) : IsRes ((ArtinAllFields.OperatorCalculus.tens ψ).cx.obj P) j (I.map ψ) := by
   let _ := ψ.toAlgebra

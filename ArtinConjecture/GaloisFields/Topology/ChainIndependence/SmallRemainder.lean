@@ -40,18 +40,3 @@ theorem chain_eq4 (hH : ArtinGalois.HomologousChainsHadamardShortVectors.Hadamar
   rw [key, map_add, hR0, add_zero]
 
 end ArtinGaloisProofs.z4ind5
-
-open ArtinGaloisProofs.z4ind5 ArtinGaloisProofs.IntegralChainIndependence ArtinGalois.Z ArtinGalois.FundamentalChainEigenclass ArtinGalois.FundamentalChainRealization ArtinSoluble in
-theorem ArtinGalois.FactorFourHomologousChains.independenceOfFactorFour_holds : ArtinGalois.FactorFourHomologousChains.IndependenceOfFactorFour := by
-  unfold ArtinGalois.FactorFourHomologousChains.IndependenceOfFactorFour
-  intro hZ hH K _ _ N X o c c' ch ch' L L' hS hp hp' A _ d hcob hns hinv
-  obtain ⟨hc0, hc1, hF, hsm, hL⟩ := hp
-  obtain ⟨hc0', hc1', hF', hsm', hL'⟩ := hp'
-  rw [integ_labelSimplexChain_eq_ev L' ch' (fun σ h => hF'.1 σ h), integ_labelSimplexChain_eq_ev L ch (fun σ h => hF.1 σ h)]
-  rcases le_total c' c with hle | hle
-  · obtain ⟨P, R, hP, hR, hid⟩ := hZ K N X o c ch c' ch' hS hc0 hc1 hF hsm hc0' hle hF' hsm'
-    rw [chain_eq4 hinv hns hcob hH hS hc1 hL ch ch' P R hP hR hid]
-    exact label_eq hinv hns hcob hH hS hL hL' o c' hc1' ch' hF' hsm'
-  · obtain ⟨P, R, hP, hR, hid⟩ := hZ K N X o c' ch' c ch hS hc0' hc1' hF' hsm' hc0 hle hF hsm
-    rw [chain_eq4 hinv hns hcob hH hS hc1' hL' ch' ch P R hP hR hid]
-    exact label_eq hinv hns hcob hH hS hL hL' o c hc1 ch hF hsm

@@ -14,11 +14,6 @@ theorem comm_cl {h : F.G} (hh : h ∈ comm₂ S) : S.toCl h = 1 :=
 
 theorem le_add (S : F.Lev) (w : Place p) : S ≤ S.add w := fun _ h => .inl h
 
-theorem add_le {w : Place p} (h : S ≤ T) (hw : w ∈ T) : S.add w ≤ T := by
-  rintro v (hv | ⟨g, hg, rfl⟩)
-  · exact h hv
-  · exact (T.smul_mem_iff hg).2 hw
-
 theorem mem_add₂ {q q' : Place p} {w : Place p} (hw : w ∈ (S.add q).add q') (hn : w ∉ S) :
     (∃ g ∈ F.G, g • q = w) ∨ ∃ g ∈ F.G, g • q' = w := by
   rcases hw with (hw | hw) | hw
@@ -28,9 +23,6 @@ theorem new_of_mem {q : Place p} {w : Place p} (hw : w ∈ S.add q) (hn : w ∉ 
   hw.resolve_left hn
 
 theorem IsNew.mono {q : Marked p} (h : IsNew T q) (hS : S ≤ T) : IsNew S q := ⟨h.deep, h.one, h.tame, fun m => h.notMem (hS m)⟩
-
-theorem toCl_congr_of_le {g x : F.G} (hS : S ≤ T) (h : (g : 𝔾 p)⁻¹ * x ∈ ramKer F.G T.set) : S.toCl x = S.toCl g :=
-  toCl_congr (ramKer_mono le_rfl hS h)
 
 theorem collides_smul {𝔭 : Ideal S.Λ} {g : 𝔾 p} (hg : g ∈ F.G) {w : Place p} (h : S.Collides 𝔭 (g • w)) : S.Collides 𝔭 w := by
   intro x hx
@@ -46,19 +38,10 @@ theorem OntoAt.smul {ψ ξ : F.G → ℤ_[p]} (hψ : ∀ a b, ψ (a * b) = ψ a 
   let g' : F.G := ⟨g, hg⟩
   exact ⟨g' * x * g'⁻¹, by simpa [g'] using hx, by rw [hom_conj hψ, ha], by rw [hom_conj hξ, hb]⟩
 
-theorem OntoAt.not_van {ψ ξ : F.G → ℤ_[p]} {w : Place p} (h : OntoAt ψ ξ w) : ¬ Van (bar ψ) w := fun v => by
-  obtain ⟨g, hg, ha, -⟩ := h 1 0
-  have := v g hg
-  simp [bar, ha] at this
-
 theorem continuous_bar {η : F.G → ℤ_[p]} (h : η ∈ T.homs ℤ_[p]) : Continuous (bar η) :=
   (T.mem_homs_zmod.1 (show bar η ∈ T.homs (ZMod p) from ⟨bar_add h, fun g hg => by simp [bar, h.2 g hg]⟩)).2.1
 
 theorem bar_mem {η : F.G → ℤ_[p]} (h : η ∈ T.homs ℤ_[p]) : bar η ∈ T.homs (ZMod p) := ⟨bar_add h, fun g hg => by simp [bar, h.2 g hg]⟩
-
-theorem isUnit_phi {ψ : F.G → ℤ_[p]} (hψ : ψ ∈ T.homs ℤ_[p]) {q : Marked p} (hd : q.IsDeep F.G) (hq : q.w ∉ T)
-    (hn : bar ψ (deepPrimeFrobenius hd) ≠ 0) : ψ (deepPrimeTameGenerator hd) = 0 ∧ IsUnit (ψ (deepPrimeFrobenius hd)) :=
-  ⟨tau_eq_zero hψ hd hq, isUnit_of_toZMod hn⟩
 
 theorem exists_new_inert (T₁ : F.Lev) {ψ : F.G → ℤ_[p]} (hψ : ψ ∈ T₁.homs ℤ_[p]) {𝒬 : Set (Place p)} (h𝒬 : 𝒬 ∈ fresh F)
     (Φ : Finset (F.G → ZMod p)) (hΦ : ∀ η ∈ Φ, η ∈ T₁.homs (ZMod p) ∧ ∃ g : F.G, F.ε g = 1 ∧ η g ≠ 0 ∧ bar ψ g ≠ 0) :

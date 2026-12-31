@@ -1,5 +1,7 @@
 import Mathlib
-import ArtinConjecture.GaloisFields.Statements.GlobalData.LinearData
+import ArtinConjecture.GaloisFields.Statements.GlobalData.HassePrinciple
+import ArtinConjecture.SolubleLayers.LinearMethod.LinearConditions
+import ArtinConjecture.GaloisFields.Statements.GlobalData.CharacterAtPrimes
 
 set_option autoImplicit false
 

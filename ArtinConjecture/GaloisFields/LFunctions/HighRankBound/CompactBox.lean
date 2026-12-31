@@ -141,16 +141,4 @@ lemma nu_smul (X : MeasureLineHypotheses W c i σ Kν) (s : ℂ) (Φ : List (Ptc
   simp only [add_zero, nu_zero] at this
   exact this
 
-lemma cut_eq (X : MeasureLineHypotheses W c i σ Kν) (Ψ : List (Ptc B) → ℂ) (cf : List (Ptc B))
-    (hcf : ∀ ξ ∈ cf, W.Pool c i ξ.1) :
-    rankCutClamp W c i σ Ψ cf = 0 ∨ ∃ (k : ℕ) (π : Fin k → B.Form), (∀ a, W.Pool c i (π a)) ∧ k ≤ c.R ∧
-      ∃ t ∈ box W c i k, ∀ Ψ' : List (Ptc B) → ℂ, rankCutClamp W c i σ Ψ' cf = Ψ' (lineConfiguration σ π t) := by
-  by_cases h : rkL cf ≤ c.R
-  · right
-    refine ⟨cf.length, fun a => (cf.get a).1, fun a => hcf _ (List.get_mem _ _), ?_,
-      fun a => clampHeight (W.H c i) (cf.get a).2.im, clampHeight_mem_box X.hH _, ?_⟩
-    · exact (length_le_listRank fun ξ _ => X.rk1 ξ.1).trans h
-    · intro Ψ'; simp only [rankCutClamp, h, if_true, cl_any]
-  · left; simp [rankCutClamp, h]
-
 end ArtinGaloisProofs.A6High

@@ -50,13 +50,6 @@ theorem coord_smul_ξ (k : Q2 p) : 𝔈.coord s t (k • 𝔈.ξ s) = if t = s t
   · have := mt (𝔈.q_ξ_eq_zero s t).1 h; field_simp
 theorem padicLog_E_eq_sum_coord_mul_coord (x y : 𝔈.X) : P.padicLogarithm (𝔈.E x y) = ∑ t, 𝔈.coord s t x * 𝔈.coord (!s) t y :=
   (𝔈.log_E x y).trans (Finset.sum_congr rfl fun t _ => by rw [div_eq_mul_inv, ← 𝔈.per_mul_per s, coord, coord]; ring)
-theorem T_teich {k : Q2 p} (h : k ^ p ^ 2 = k) (x : 𝔈.X) : 𝔈.D.T (k • x) () 1 = unramifiedQuadraticInclusion k * 𝔈.D.T x () 1 := by
-  obtain ⟨a, rfl⟩ := exists_zq_eq_of_norm_le_one (digit_le h)
-  have ha : a ^ p ^ 2 = a := zq_injective (by rwa [map_pow])
-  rw [show (1 : PInvertedNaturals p) = ppow p 0 from Subtype.ext (zpow_zero _).symm, T_eq, T_eq, ← c_toPt, ← c_toPt, map_smul, cast_smul_compat,
-    IntegralType.Pt.c_teich _ _ ha, map_mul, map_mul]
-  exact congrArg (· * _) ((red_spec a true 0).2.2 ha)
-
 structure IsHondaProjection (y : 𝔈.X → ℂ_[p]) : Prop where
   mem : y ∈ 𝔈.D.holIn (W2 p)
   near : ∀ x, ‖y x - 𝔈.D.T x () (ppow p (rot s))‖ ≤ (p : ℝ)⁻¹

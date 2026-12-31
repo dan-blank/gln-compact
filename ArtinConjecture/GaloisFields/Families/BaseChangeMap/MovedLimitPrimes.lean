@@ -47,22 +47,11 @@ def up {D D' : Datum B} (L : DatumLiesOver D D') (S : Finset (RamanujanSelberg.P
     (nn : Ideal (𝓞 D.F)) (hnn : nn ≠ ⊥) : DatumLiesOver (D.lev S h hq nn hnn) D' :=
   ⟨L.hF, L.reach, L.hP, L.ρ, L.hR, L.ν, L.cont, L.νW, L.νD⟩
 
-def liesUnderMovedDatum (D : Datum B) (S'' : Finset (RamanujanSelberg.Pl D.F)) (h'' : D.S0 ⊆ S'') (σ : ℕ → ℕ)
-    (hσ : Function.Injective σ) (hle : ∀ n, n ≤ σ n) (hq'' : ∀ i n, D.q i (σ n) ∉ S'')
-    (hσe : ∀ᶠ n in NatHyperfilter₂, σ n = n) : DatumLiesOver D (sq D S'' h'' σ hσ hle hq'') :=
-  mv (ArtinGaloisProofs.UnramifiedAnchorFamily.lid D D.S0 le_rfl D.qS D.nn D.hnn) S'' h'' σ hσ hle hq'' hσe
-
 theorem shiftedDatum_ok {D : Datum B} (hD : D.SatisfiesStandingConditions) (S'' : Finset (RamanujanSelberg.Pl D.F)) (h'' : D.S0 ⊆ S'') (σ : ℕ → ℕ)
     (hσ : Function.Injective σ) (hle : ∀ n, n ≤ σ n) (hq'' : ∀ i n, D.q i (σ n) ∉ S'') :
     (sq D S'' h'' σ hσ hle hq'').SatisfiesStandingConditions := by
   refine ⟨fun v hv => ⟨h'' (hD.1 v hv).1, (hD.1 v hv).2⟩, ?_⟩
   obtain ⟨w, ⟨v, hv, ho⟩, hw⟩ := hD.2
   exact ⟨w, ⟨v, ⟨h'' hv.1, hv.2⟩, ho⟩, hw⟩
-
-theorem containsBadPlacesAbove_sq (D : Datum B) (S'' : Finset (RamanujanSelberg.Pl D.F)) (h'' : D.S0 ⊆ S'') (σ : ℕ → ℕ)
-    (hσ : Function.Injective σ) (hle : ∀ n, n ≤ σ n) (hq'' : ∀ i n, D.q i (σ n) ∉ S'') :
-    ContainsBadPlacesAbove D (sq D S'' h'' σ hσ hle hq'') := fun v' v ho hv => by
-  obtain rfl := ArtinGaloisProofs.DescentQuadraticField.eq_of_over_self (F := D.F) ho
-  exact h'' hv
 
 end ArtinGaloisProofs.ShiftedDatumTransfer

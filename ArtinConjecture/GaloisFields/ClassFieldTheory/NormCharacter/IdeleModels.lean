@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.WeilRepresentation.SplittingCharacter
+import ArtinConjecture.GaloisFields.Statements.AutomorphicForms.FormsAndMeasures
 import Functoriality.SmallRank.ClassFieldTheory.HeckeCharacters.IdeleNorm
 
 open NumberField IsDedekindDomain ArtinGalois.AutZ
@@ -89,17 +89,6 @@ theorem ofIdeleModel_toIdeleModel (z : (RamanujanSelberg.Ad K)ˣ) : ofI K (toI K
   · exact (InfinitePlace.Completion.ringEquivComplexOfIsComplex
       (InfinitePlace.not_isReal_iff_isComplex.1 h)).symm_apply_apply _
 
-theorem toIdeleModel_ofIdeleModel (x : AutomorphicRepresentationsGL.IdeleGroup₃ K) : toI K (ofI K x) = x := by
-  refine Prod.ext (Prod.ext (funext fun w => Units.ext ?_) (funext fun w => Units.ext ?_)) (Units.ext rfl)
-  · show InfinitePlace.Completion.extensionEmbeddingOfIsReal w.2 ((ideleModelToAdele K x).1 w.1) = _
-    rw [show (ideleModelToAdele K x).1 w.1 = dite _ _ _ from rfl, dif_pos w.2]
-    exact (InfinitePlace.Completion.ringEquivRealOfIsReal w.2).apply_symm_apply _
-  · show InfinitePlace.Completion.extensionEmbedding w.1 ((ideleModelToAdele K x).1 w.1) = _
-    rw [show (ideleModelToAdele K x).1 w.1 = dite _ _ _ from rfl, dif_neg (InfinitePlace.not_isReal_iff_isComplex.2 w.2)]
-    exact (InfinitePlace.Completion.ringEquivComplexOfIsComplex w.2).apply_symm_apply _
-
-theorem toIdeleModel_injective : Function.Injective (toI K) := Function.LeftInverse.injective ofIdeleModel_toIdeleModel
-
 theorem toIdeleModel_algebraMap (a : Kˣ) :
     toI K (Units.map (algebraMap K (RamanujanSelberg.Ad K)).toMonoidHom a) = AutomorphicRepresentationsGL.principalIdele₂ K a := by
   refine Prod.ext (Prod.ext (funext fun w => Units.ext ?_) (funext fun w => Units.ext ?_)) (Units.ext rfl)
@@ -107,13 +96,6 @@ theorem toIdeleModel_algebraMap (a : Kˣ) :
     exact (InfinitePlace.Completion.extensionEmbeddingOfIsReal_coe w.2 _).trans rfl
   · show InfinitePlace.Completion.extensionEmbedding w.1 _ = _
     exact (InfinitePlace.Completion.extensionEmbedding_coe _ _).trans rfl
-
-theorem toIdeleModel_ofInfinite_snd (u : (InfiniteAdeles₂ K)ˣ) : (toI K (ofInf u)).2 = 1 := Units.ext rfl
-
-theorem exists_ofIdeleModel_eq_ofInfinite (x : AutomorphicRepresentationsGL.IdeleGroup₃ K) (h : x.2 = 1) : ∃ u : (InfiniteAdeles₂ K)ˣ, ofI K x = ofInf u := by
-  refine ⟨Units.map (MonoidHom.fst (InfiniteAdeles₂ K) (FiniteAdeles₇ K)) (ofI K x), Units.ext (Prod.ext rfl ?_)⟩
-  show (ideleModelToAdele K x).2 = 1
-  exact congrArg Units.val h
 
 def evA (v : InfinitePlace K) : InfiniteAdeles₂ K →+* v.Completion where
   toFun z := z v
@@ -157,12 +139,6 @@ theorem infiniteAdeleEmbedding_algebraMap (σ : Emb K) (x : K) : infiniteAdeleEm
       (algebraMap K (InfiniteAdeles₂ K) x (InfinitePlace.mk σ))) = σ x
     rw [hx, ← e', ComplexEmbedding.conjugate_coe_eq, Complex.conj_conj]
 
-theorem infiniteExtension_infiniteAdeleEmbedding : InfExt (infiniteAdeleEmbedding (K := K)) := fun σ => ⟨continuous_infiniteAdeleEmbedding σ, infiniteAdeleEmbedding_algebraMap σ⟩
-
-theorem infExt_eq {e : Emb K → InfiniteAdeles₂ K →+* ℂ} (he : InfExt e) (σ : Emb K) : e σ = infiniteAdeleEmbedding σ :=
-  RingHom.ext fun z => (congrFun ((InfiniteAdeleRing.denseRange_algebraMap K).equalizer (he σ).1
-    (continuous_infiniteAdeleEmbedding σ) (funext fun x => ((he σ).2 x).trans (infiniteAdeleEmbedding_algebraMap σ x).symm)) z)
-
 theorem embeddingComponent_toIdeleModel (z : (RamanujanSelberg.Ad K)ˣ) (σ : Emb K) : (AutomorphicRepresentationsGL.embeddingComponent (toI K z) σ : ℂ) = infiniteAdeleEmbedding σ (z : RamanujanSelberg.Ad K).1 := by
   rcases AutomorphicRepresentationsGL.emb_tri σ with ⟨w, rfl⟩ | ⟨w, rfl⟩ | ⟨w, rfl⟩
   · rw [AutomorphicRepresentationsGL.embeddingComponent_real, infiniteAdeleEmbedding_apply_of_mk_eq _ w.1 (InfinitePlace.mk_embedding _), if_pos rfl]
@@ -171,10 +147,6 @@ theorem embeddingComponent_toIdeleModel (z : (RamanujanSelberg.Ad K)ˣ) (σ : Em
     rfl
   · rw [AutomorphicRepresentationsGL.embeddingComponent_complex_conj, infiniteAdeleEmbedding_apply_of_mk_eq _ w.1 ((AutomorphicRepresentationsGL.mk_embeddingConj _).trans (InfinitePlace.mk_embedding _)), if_neg (AutomorphicRepresentationsGL.embeddingConj_complex_ne w)]
     rfl
-
-theorem embeddingComponent_ofInfinite {e : Emb K → InfiniteAdeles₂ K →+* ℂ} (he : InfExt e) (u : (InfiniteAdeles₂ K)ˣ) (σ : Emb K) :
-    e σ u = (AutomorphicRepresentationsGL.embeddingComponent (toI K (ofInf u)) σ : ℂ) := by
-  rw [embeddingComponent_toIdeleModel, infExt_eq he]; rfl
 
 theorem toIdeleModel_localIdele (w : RamanujanSelberg.Pl K) (y : (w.adicCompletion K)ˣ) : toI K (locId w y) = AutomorphicRepresentationsGL.localIdeleEmbedding₂ w y := by
   let z0 : RamanujanSelberg.Ad K := ((0 : InfiniteAdeles₂ K), RestrictedProduct.single

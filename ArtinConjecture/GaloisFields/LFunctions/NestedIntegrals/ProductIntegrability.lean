@@ -21,15 +21,6 @@ theorem int_pi_cons {n : ℕ} {E : Fin (n + 1) → Type*} {mE : ∀ i, Measurabl
   simp_rw [MeasurableEquiv.piFinSuccAbove_symm_apply, Fin.insertNthEquiv, Fin.insertNth_zero,
     Equiv.coe_fn_mk, Fin.zero_succAbove, cast_eq]
 
-set_option backward.isDefEq.respectTransparency false in
-theorem integrable_pi_cons {n : ℕ} {E : Fin (n + 1) → Type*} {mE : ∀ i, MeasurableSpace (E i)}
-    (μ : (i : Fin (n + 1)) → Measure (E i)) [∀ i, SigmaFinite (μ i)] (f : ((i : Fin (n + 1)) → E i) → ℂ) :
-    Integrable f (Measure.pi μ) ↔
-      Integrable (fun p : E 0 × ((i : Fin n) → E i.succ) => f (Fin.cons p.1 p.2)) ((μ 0).prod (Measure.pi fun i => μ i.succ)) := by
-  rw [← ((measurePreserving_piFinSuccAbove μ 0).symm).integrable_comp_emb (MeasurableEquiv.measurableEmbedding _)]
-  simp_rw [Function.comp_def, MeasurableEquiv.piFinSuccAbove_symm_apply, Fin.insertNthEquiv, Fin.insertNth_zero,
-    Equiv.coe_fn_mk, Fin.zero_succAbove, cast_eq]
-
 theorem merge {X Y Z : Type*} [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpace Z]
     {μ : Measure X} {ν : Measure Y} {ρ : Measure Z} [IsFiniteMeasure μ] [SigmaFinite ν] [IsFiniteMeasure ρ]
     {g : Y → ℂ} (hg : Integrable g ν) {H : X → Y → Z → ℂ}

@@ -108,8 +108,4 @@ def cay {K : Type} [Field K] {N : ℕ} (y : QL.Tri N → K) : QL.Tri N → K :=
 def Cayley : Prop := ∀ (x : LocalCorrespondence.LF) (N : ℕ) (μ : Measure x.K), μ.IsAddHaarMeasure → ∃ c : ℝ, 0 < c ∧
   ∀ F : (QL.Tri N → x.K) → ℂ, ∫ y, F (cay y) ∂Measure.pi (fun _ => μ) = c * ∫ b, F b ∂Measure.pi fun _ => μ
 
-def Supp : Prop := ∀ (x : LocalCorrespondence.LF) (N : ℕ) (y : QL.Tri N → x.K) (z : x.K), ‖(2 : x.K)‖ = 1 →
-  (∀ i j, ‖(z • ((QL.uT0 y)⁻¹ * QL.uT0 (-y))) i j‖ ≤ 1) → (∀ i j, ‖(z • ((QL.uT0 y)⁻¹ * QL.uT0 (-y)))⁻¹ i j‖ ≤ 1) →
-  ∀ p, ‖y p‖ ≤ 1
-
 end ArtinGalois.AutomorphicHeckeAnalysis.Fg

@@ -66,9 +66,6 @@ theorem semi_inv (x) : (r γ⁻¹).1 ((r γ).1 x) = x := congrArg (·.1 x) (map_
 
 theorem ev_hfRep' (x Q) : ev ((r γ).1 x) (hfRep r γ Q) = ev x Q := by rw [ev_hfRep, semi_inv]
 
-theorem hfRep_comp {Δ : Type} [Group Δ] (q : Δ →* Γ) : hfRep (r.comp q) = (hfRep r).comp q :=
-  MonoidHom.ext fun _ => LinearMap.ext fun _ => ev_ext _ _ (by simp [ev_hfRep])
-
 theorem hfRep_pos {Q} (h : Q ∈ pos K N) : hfRep r γ Q ∈ pos K N := fun z ne => by
   have : ∀ᶠ t : ℝ in nhds 0, Q - t • hfRep r γ⁻¹ 1 ∈ pos K N :=
     (Continuous.continuousAt (by fun_prop)).eventually_mem (isOpen_pos.mem_nhds (by simpa))

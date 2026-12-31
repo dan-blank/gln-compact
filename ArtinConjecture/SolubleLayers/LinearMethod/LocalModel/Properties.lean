@@ -179,12 +179,6 @@ theorem t_ne_zero (hΦ : IsCc Φ) (h : Φ ≠ 0) : F.t s 𝒱 χ Φ ≠ 0 := fun
     rw [coord_pt, if_neg (by simp), eval_poly]
     exact mul_ne_zero (hv _) (zpow_ne_zero _ (det_at_ne _ g))
 
-theorem t_mul_smooth (h : IsLocallyConstant χ') : F.t s 𝒱 (χ * χ') Φ = F.t s 𝒱 χ fun g => Φ g / χ' g.det := by
-  have w : integerWeights (χ * χ') = integerWeights χ := by rw [(hχ.isAlg.mul (isAlg_of_smooth h).1).2, (isAlg_of_smooth h).2, add_zero]
-  have e (u) : sm (χ * χ') u = χ' u * sm χ u := by rw [sm, w, mul_comm χ χ', mul_div_assoc χ' χ]; rfl
-  unfold t tM
-  simp only [w, e, Units.val_mul, div_div]
-
 theorem act_t (hΦ : IsCc Φ) (g h : GL (Fin N) K) (a) :
     𝒱.loc χ h * F.act g h (F.t s 𝒱 χ Φ) a * 𝒱.loc χ g = F.t s 𝒱 χ (fun k => Φ (g * k * h)) a := by
   suffices F.act g h (F.t s 𝒱 χ Φ) a = 𝒱.loc χ h⁻¹ * F.t s 𝒱 χ (fun k => Φ (g * k * h)) a * 𝒱.loc χ g⁻¹ by
@@ -253,38 +247,6 @@ theorem tendsto_vectorEntries (hΦ : IsCc Φ) (h1 : ∀ g, Φ g ≠ 0 → ‖(g.
 
 
 variable {R R' : Type} [CommRing R] [Algebra ℂ_[p] R] [CommRing R'] [Algebra ℂ_[p] R']
-
-theorem linearForm_algebraVector {Φ : GL (Fin N) K → R} (hΦ : IsCc Φ) (f : R →ₗ[ℂ_[p]] ℂ_[p]) (a u v) :
-    f (F.tA s 𝒱 χ Φ a u v) = F.t s 𝒱 χ (f ∘ Φ) a u v := by
-  classical
-  obtain ⟨S, hS⟩ : ∃ S : Finset R, ∀ g, Φ g ∈ S := by
-    let _ : TopologicalSpace R := ⊥
-    have := discreteTopology_bot R
-    exact ⟨(hΦ.compact.isCompact_range hΦ.smooth.continuous).finite_of_discrete.toFinset, by simp⟩
-  have cc (k : R → ℂ_[p]) (h : k 0 = 0) : IsCc (k ∘ Φ) := ⟨hΦ.1.comp k, hΦ.2.comp_left h⟩
-  have ind (r) : (Set.indicator (Φ ⁻¹' {r}) 1 : _ → ℂ_[p]) = (fun x => if x = r then 1 else 0) ∘ Φ := by
-    ext; simp [Set.indicator_apply]
-  have e : f ∘ Φ = ∑ r ∈ S.erase 0, f r • (fun x => if x = r then (1 : ℂ_[p]) else 0) ∘ Φ := by
-    rw [Finset.sum_erase _ (by simp)]; ext; simp [hS]
-  have c {r} (hr : r ∈ S.erase 0) := cc (fun x => if x = r then 1 else 0) (if_neg (Finset.ne_of_mem_erase hr).symm)
-  rw [e, (hχ.t_sum _ fun r hr => ?_).2, tA, finsum_eq_sum_of_support_subset (s := S.erase 0)]
-  · simp only [Finset.sum_apply, Matrix.sum_apply, map_sum]
-    refine Finset.sum_congr rfl fun r hr => ?_
-    rw [hχ.t_smul (c hr), Matrix.map_apply, map_smul, ind]; exact mul_comm _ _
-  · refine support_subset_iff'.2 fun r hr => ?_
-    obtain rfl | n := eq_or_ne r 0
-    · ext; simp
-    have z : F.t s 𝒱 χ 0 = 0 := (hχ.t_sum (∅ : Finset R) (Φ := 0) (by simp)).2
-    rw [show Φ ⁻¹' {r} = ∅ from Set.eq_empty_of_forall_notMem fun g (k : Φ g = r) => hr (Finset.mem_erase.2 ⟨n, k ▸ hS g⟩),
-      Set.indicator_empty', z]
-    ext; simp
-  · exact ⟨(c hr).1.comp (f r • ·), (c hr).2.comp_left (smul_zero (f r))⟩
-
-theorem algebraVector_eq (hΦ : IsCc Φ) : F.tA s 𝒱 χ Φ = F.t s 𝒱 χ Φ := funext fun a => Matrix.ext (hχ.linearForm_algebraVector hΦ .id a)
-
-theorem map_algebraVector {Φ : GL (Fin N) K → R} (hΦ : IsCc Φ) (f : R →ₗ[ℂ_[p]] R') (a) : (F.tA s 𝒱 χ Φ a).map f = F.tA s 𝒱 χ (f ∘ Φ) a := 
-  Matrix.ext fun u v => Module.eval_apply_injective ℂ_[p] <| LinearMap.ext fun k =>
-    (hχ.linearForm_algebraVector hΦ (k ∘ₗ f) a u v).trans (hχ.linearForm_algebraVector ⟨hΦ.1.comp f, hΦ.2.comp_left f.map_zero⟩ k a u v).symm
 
 theorem isTest_t {J : Subgroup (GL (Fin N) K)} {ϰ : J →* ℂ_[p]ˣ} (h : IsCc (nebentypusIndicator J ϰ)) :
     F.IsTest J (fun g => (ϰ g : ℂ_[p]) • 𝒱.loc χ g) (F.t s 𝒱 χ (nebentypusIndicator J ϰ)) := by

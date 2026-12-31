@@ -31,13 +31,6 @@ namespace Lined
 theorem τ_eq (h : ρ.Lined A E S Z Q ℓ) (i : ι) : ρ (inK K (Q i).τ) = 1 :=
   h.rep.unr _ (τ_mem_inertiaOff (h.new.deep i) (h.new.not_mem i))
 
-theorem exists_dualLines (h : ρ.Lined A E S Z Q ℓ) (hu : ∀ i, (Q i).w.I ≤ K) : ∃ e, ρ.IsDualLines A Q ℓ e := by
-  obtain ⟨ψ⟩ := padicHom_nonempty (A := A) h.rep.p_mem
-  choose e he hf using fun i => (h.line i).exists_fixed
-  choose c hc using fun i => (isUnit_tame (h.new.deep i) (hu i)).exists_right_inv
-  exact ⟨fun i => ψ (c i) • e i, hu, fun i => by rw [mulVec_smul, hf], fun i ψ' => by
-    rw [padicHom_unique h.rep.p_mem ψ' ψ, dotProduct_smul, he, smul_smul, ← map_mul, hc]; simp⟩
-
 theorem tate (h : ρ.Lined A E S Z Q ℓ) (he : ρ.IsDualLines A Q ℓ e) : (ρ.tate A).Lined A E.star S (S \ Z) Q e := by
   refine ⟨h.odd, Selmer.balanced_compl h.bal, h.rep.tate h.bal.level.pPlaces_subset, h.new, fun i => ?_⟩
   obtain ⟨ψ⟩ := padicHom_nonempty (A := A) h.rep.p_mem

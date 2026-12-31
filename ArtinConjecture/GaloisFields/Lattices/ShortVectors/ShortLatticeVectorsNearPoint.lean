@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.LocallySymmetricSpaces.BorelVanishingNearCusps
+import ArtinConjecture.GaloisFields.Statements.LocallySymmetricSpaces.CompactRepresentatives
 import ArtinConjecture.GaloisFields.Assembly.FundamentalChain.FineChain
 import ArtinConjecture.GaloisFields.Lattices.ShortVectors.ShortLatticeVectorsFreeness
 set_option autoImplicit false

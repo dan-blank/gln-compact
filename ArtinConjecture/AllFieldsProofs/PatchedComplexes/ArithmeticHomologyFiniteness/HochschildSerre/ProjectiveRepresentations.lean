@@ -57,10 +57,6 @@ def desc {X : Rep.{0} R G} {Y : Rep.{0} R (G ⧸ K)}
         have h := Rep.hom_comm_apply ψ g x
         simpa using h⟩
 
-theorem desc_mk {X : Rep.{0} R G} {Y : Rep.{0} R (G ⧸ K)}
-    (ψ : X ⟶ (Rep.resFunctor (QuotientGroup.mk' K)).obj Y) (x : X) :
-    (desc K ψ).hom (Representation.Coinvariants.mk _ x) = ψ.hom x := rfl
-
 end ProjAux
 
 theorem projective_quotientToCoinvariants (P : Rep.{0} R G) [Projective P] :

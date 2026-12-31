@@ -32,7 +32,3 @@ theorem trace_constant_of_inputs : MuZero → CmpHIn → ArtinGalois.CuspidalCoh
   ring
 
 end ArtinGaloisProofs.TraceConstantInCoefficients
-
-theorem ArtinGalois.Fam.trace_constant_holds : ArtinGalois.Fam.TracePropertyOfLocalTrace := by
-  unfold ArtinGalois.Fam.TracePropertyOfLocalTrace
-  exact ArtinGaloisProofs.TraceConstantInCoefficients.trace_constant_of_inputs

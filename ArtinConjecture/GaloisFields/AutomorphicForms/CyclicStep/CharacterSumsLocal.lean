@@ -21,8 +21,6 @@ def zN (V : WD x n) : WD x n where
   rel := fun w => by simp
   ss := V.ss
 
-theorem mult_forgetMonodromy (V : WD x n) (μ : x.W →* ℂˣ) : mult (zN V) μ = mult V μ := rfl
-
 theorem chr_open (V : WD x n) (χ : Fin n → (x.W →* ℂˣ)) (Y : GL (Fin n) ℂ)
     (hY : ∀ w, V.ρ w * Y.val = Y.val * Matrix.diagonal fun a => ((χ a w : ℂˣ) : ℂ)) (a : Fin n) :
     IsOpen {g | χ a g = 1} := by

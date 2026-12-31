@@ -192,13 +192,6 @@ structure ModSES {M₁ : Type} [AddCommGroup M₁] [Module R M₁] (ρ₁ : Repr
   surj : Function.Surjective q
   smooth : Smooth ρ
 
-structure IsCoind (ρ : Representation R K M) (H : Subgroup G) (ρ' : Representation R K' M') (H' : Subgroup G)
-    (π : M →ₗ[R] M') : Prop where
-  compat : Compat ρ H ρ' H' 1 π
-  inj : ∀ m, (∀ h : K, (h : G) ∈ H → π (ρ h m) = 0) → m = 0
-  surj : ∀ F : G → M', (∃ U : OpenNormalSubgroup G, ∀ u ∈ U, ∀ x, F (u * x) = F x) →
-    (∀ l : K', (l : G) ∈ H' → ∀ x, F (l * x) = ρ' l (F x)) → ∃ m, ∀ h : K, (h : G) ∈ H → π (ρ h m) = F h
-
 variable (K) in
 def inhomogeneousOneCochain (f : Fn G M 2) (a : K) : M := f ![1, a]
 variable (K) in

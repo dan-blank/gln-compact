@@ -6,7 +6,6 @@ import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.BottomDegree
 import ArtinConjecture.GaloisFields.Statements.TotallyComplexFields.WeightsAndLevels
 import ArtinConjecture.GaloisFields.Statements.Hypotheses.HeckeCohomology
 import ArtinConjecture.GaloisFields.Statements.LocalLemmas.JacquetModules
-import ArtinConjecture.GaloisFields.Statements.HidaComplexes.BorelSerreBoundary
 import ArtinConjecture.GaloisFields.Statements.Families.SimplePoints
 set_option autoImplicit false
 open CategoryTheory Matrix
@@ -168,7 +167,6 @@ def LocTrIn : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B), D.SatisfiesStan
             κ * (Module.finrank ℂ (ArtinGalois.Fam.FixedVectorsOfSet σ (Ucg (D := D) w)) : Ql B.p) *
               ∑ s : Equiv.Perm (Fin D.N) with (∀ j u, LocalCorrespondence.LF.deg u = 0 → θ (s j) u = θ j u),
                 ∏ j, B.iC.symm ((U (s j)).ρ Φ 0 0) ^ m j
-def H9_tr_N2 : Prop := MuZero → CmpHIn → ArtinGalois.CuspidalCohomologyInputs.GenIn → FormPartLocalFixedVectors → LocTrIn → H9_tr
 def ArithmeticLevelZeroEmbedding : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B) (W0 : BasicWeightData D) (C : Cx D c (RamifiedHeckeFunction D c W0)), D.SatisfiesStandingConditions → C.Spec2 W0 →
   ∀ (χ : Arith D) (y : bT D c →+* Ql B.p), χ.δ = 1 →
     (IsOfFinOrder χ.μ ∨ (D.r = 0 ∧ ∀ (σ : D.K →+* Ql B.p) x, σ x ∈ c.Ep)) → LiesOverCharacter χ y →
@@ -192,7 +190,6 @@ def LevelZeroFibreComplexComparison : Prop := ∀ (B : Base) (D : Datum B) (c : 
 variable {B : Base} {D : Datum B} {c : Coef B}
 def H9_iso_N2 : Prop := ArithmeticLevelZeroEmbedding → LevelZeroFibreComplexComparison → (∀ (B : Base) (D : Datum B), ArtinGalois.CuspidalCohomologyInputs.EigensystemIsIsobaric D) → H9_iso
 def H9LvlN : Prop := LiftIn → LevelZeroDirectSummand → ArithmeticLevelZeroEmbedding
-def H9CmpN : Prop := LiftIn → IntegralSymmetricPowerStability → LevelZeroFibreComplexComparison
 section tor
 open LocalCorrespondence (WD)
 def PrincipalCongruenceSet₂ {x : LocalCorrespondence.LF} (N : ℕ) (I : Set x.K) : Set (GL (Fin N) x.K) :=

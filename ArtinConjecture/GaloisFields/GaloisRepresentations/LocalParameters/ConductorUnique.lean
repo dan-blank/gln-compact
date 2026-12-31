@@ -38,36 +38,4 @@ theorem unr_q {a : LocalCorrespondence.ArtinMapFamily} {ε : LocalCorrespondence
   congr 1
   omega
 
-theorem mono_eq {q : ℕ} (hq : 1 < q) {c c' : ℂ} {a b : ℕ} (hc : c ≠ 0)
-    (h : ∀ s : ℂ, c * (q : ℂ) ^ (-((a : ℂ) * s)) = c' * ((q : ℂ) ^ (-s)) ^ b) : a = b := by
-  have h0 := h 0
-  simp only [mul_zero, neg_zero, cpow_zero, mul_one, one_pow] at h0
-  have h1 := h 1
-  rw [← h0, mul_one] at h1
-  have h2 := mul_left_cancel₀ hc h1
-  rw [cpow_neg, cpow_natCast, cpow_neg_one, inv_pow] at h2
-  have h3 : ((q ^ a : ℕ) : ℂ) = ((q ^ b : ℕ) : ℂ) := by
-    push_cast
-    exact inv_injective h2
-  exact Nat.pow_right_injective hq (by exact_mod_cast h3)
-
-theorem cond_uniq {x : LocalCorrespondence.LF} {n : ℕ} {V : LocalCorrespondence.WD x n} {f g : ℕ} (hf : WeilDeligneDictionary.IsCond V f) (hg : WeilDeligneDictionary.IsCond V g) :
-    f = g := by
-  obtain ⟨L, hL⟩ := hf.1
-  have := (hf.2 L hL).symm.trans (hg.2 L hL)
-  exact_mod_cast this
-
-theorem level0 {x : LocalCorrespondence.LF} {D : LocalCorrespondence.Ms x} (h : ArtinGalois.EllipticWhittakerLocal.PsiUnr D.ψ) :
-    IsGreatest {d : ℤ | ∀ a : x.K, ‖a‖ ≤ (x.q : ℝ) ^ d → D.ψ a = 1} 0 := by
-  refine ⟨fun a ha => h.1 a (by simpa using ha), fun d hd => ?_⟩
-  by_contra hlt
-  push Not at hlt
-  obtain ⟨b, hb, hb1⟩ := h.2
-  apply hb1
-  apply hd b
-  have hx1 : (1 : ℝ) ≤ x.q := by exact_mod_cast (ArtinGaloisProofs.a5e_cond.one_lt_q x).le
-  calc ‖b‖ ≤ x.q := hb
-    _ = (x.q : ℝ) ^ (1 : ℤ) := (zpow_one _).symm
-    _ ≤ (x.q : ℝ) ^ d := zpow_le_zpow_right₀ hx1 (by omega)
-
 end ArtinGaloisProofs.WeilGroupCharacters

@@ -88,5 +88,3 @@ theorem ArtinGalois.Fam.unramifiedHeckeOfSpherical_holds : ArtinGalois.Fam.Unram
   unfold ArtinGalois.Fam.UnramifiedHeckeOfSpherical
   intro hCO hL hNZ _
   exact ArtinGaloisProofs.UnramifiedHeckeOperator.unramifiedHeckeAction_of hCO hL hNZ
-
-theorem ArtinGalois.Fam.unramifiedHeckeOfSpherical_holds₂ : ArtinGalois.Fam.UnramifiedHeckeOfSpherical := ArtinGalois.Fam.unramifiedHeckeOfSpherical_holds

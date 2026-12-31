@@ -33,13 +33,7 @@ namespace Fld
 variable (F : Fld k ι)
 def ball (x : Af k) (m : ℕ) : F.K → ℂ_[p] := Set.indicator {y | ‖y - F.j x‖ ≤ ‖(m : F.K)‖} 1
 def test (x : Af k) (m : ℕ) (e : (k →+* ℂ) → ℕ) (y : F.K) : ℂ_[p] := F.ball x m y * ∏ τ : Emb p F.K, τ y ^ e (F.σ τ)
-open Classical in
-def localSchwartzFactor (z : P.Roots p) (dual : Prop) (x : Af k) (m : ℕ) : F.K → ℂ_[p] := if dual then C.Rec.fourier z (F.ball x m) else F.ball x m
 end Fld
-
-variable (ι) in open Classical in
-def etale (Q P : Set (Pl k)) (x : n → Af k) (m : ℕ) (e : n → (k →+* ℂ) → ℕ) (y : n → Af k) : ℂ_[p] :=
-  ι (schwartz (P \ Q) (idem Qᶜ • x) m y) * ∏ i, ∏ σ with ∀ w ∈ Q, ¬ Induces ι σ w, padicEmb ι σ (y i) ^ e i σ
 
 variable (k ι) in
 structure Leg extends Fld k ι where
@@ -63,14 +57,8 @@ structure LocalFactorType where
   E_log : ∀ x, P.padicLogarithm (E x) = ∑ i, l.G.q (I i) x / l.G.per z v (I i)
   dense : Dense {α | ∃ Ψ, C.Rec.IsSchwartz Ψ ∧ α = l.G.D.frac (fun i => l.G.q (I i)) (fun a : l.K => a • v) Ψ 1 1}
 
-structure IsMeas (μ : (l.K → ℂ_[p]) →ₗ[ℂ_[p]] M p (Fin l.d)) : Prop where
-  bound : ∀ g, Continuous g → HasCompactSupport g → ∀ r : ℝ, (∀ y, ‖g y‖ ≤ r) → ‖μ g‖ ≤ r
-  witt : ∀ g, Continuous g → HasCompactSupport g → (∀ y, g y ∈ Witt p) → ∀ b, μ g b ∈ Witt p
-
 variable {l z} (t : l.LocalFactorType z)
 def LocalFactorType.Fits (Φ : Finset (k →+* ℂ)) : Prop := ∀ τ, l.σ τ ∈ Φ ↔ ∃ i, t.I i = τ
-def LocalFactorType.vec (Ψ : l.K → ℂ_[p]) (e : (k →+* ℂ) → ℕ) : M p (Fin l.d) :=
-  l.G.bracket z t.I t.v Ψ fun τ => if ∃ i, t.I i = τ then e (l.σ τ) + 1 else -e (l.σ τ)
 end Leg
 
 end ArtinSoluble.Z.K.ResidueDiscCover.StandardCover

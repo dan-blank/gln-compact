@@ -17,10 +17,6 @@ theorem fromBlocks_mul_stackedColumnBlock (A : Matrix (Fin r) (Fin r) K) (B : Ma
     fromBlocks A B 0 D * stackedColumnBlock C₁ C₂ = stackedColumnBlock (A * C₁ + B * C₂) (D * C₂) := by
   ext p c; rcases p with i | i <;> simp [Matrix.mul_apply, stackedColumnBlock, Fintype.sum_sum_type]
 
-theorem stackedColumnBlock_mul (C₁ : Matrix (Fin r) (Fin r) K) (C₂ : Matrix (Fin m) (Fin r) K) (Y : Matrix (Fin r) (Fin r) K) :
-    stackedColumnBlock C₁ C₂ * Y = stackedColumnBlock (C₁ * Y) (C₂ * Y) := by
-  ext p c; rcases p with i | i <;> simp [Matrix.mul_apply, stackedColumnBlock]
-
 theorem stackedColumnBlock_add_zeroPaddedColumnBlock (X C₁ : Matrix (Fin r) (Fin r) K) (C₂ : Matrix (Fin m) (Fin r) K) :
     stackedColumnBlock C₁ C₂ + zeroPaddedColumnBlock X = stackedColumnBlock (C₁ + X) C₂ := by
   ext p c; rcases p with i | i <;> simp [stackedColumnBlock, zeroPaddedColumnBlock]

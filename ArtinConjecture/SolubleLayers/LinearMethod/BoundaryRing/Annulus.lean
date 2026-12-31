@@ -15,10 +15,6 @@ def lcoeff (f : Chars G C → C) (m : ℤ) (δ : Chars G C) : C :=
 theorem lcoeff_congr (h : ∀ g, E.ℓ g = 1 → χ g = δ g) (f m) : E.lcoeff f m χ = E.lcoeff f m δ := by
   rw [lcoeff, lcoeff, show E.along χ = E.along δ by simp +contextual [along, h]]
 
-variable (E) in
-theorem seesOnly_lcoeff (f : Chars G C → C) (m : ℤ) : SeesOnly {g | E.ℓ g = 1} (E.lcoeff f m) :=
-  seesOnly_iff.2 fun _ _ h => lcoeff_congr h f m
-
 variable [IsFiniteZpModule p G] [NormedAlgebra ℚ_[p] C] [IsUltrametricDist C]
 
 variable (E) in
@@ -190,20 +186,11 @@ theorem HolNear.eq_zero (hf : E.HolNear f) (h : ∃ᶠ χ in E.near C, GermDense
     (fun η k => hf.along_iff.1 ((b η (ball_anti (Set.subset_univ _) k)).2 fun ν l => by
       rw [mul_assoc]; exact z _ (mul_mem_ball h1 k l)) m) δ
 
-theorem HolNear.eq_zero_of_far (hf : E.HolNear f) (hX : GermDense X) (z : Roots p C) (χ₀ : Chars G C)
-    (h : E.Far fun n δ => δ ∈ X → f (E.θ z n * (χ₀ * δ)) = 0) : ∀ᶠ χ in E.near C, f χ = 0 :=
-  hf.eq_zero ((E.tendsto_θ_mul z χ₀).frequently (Nat.frequently_even.mp ((h _ one_half_lt_one).mono fun n h e =>
-    (hX.inter_ball one_half_pos).mono fun η k => by simpa [mul_assoc] using h e η (ball_anti (Set.subset_univ _) k.2) k.1)))
-
 theorem HolNear.eq_zero_of_mul (hf : E.HolNear f) (hg : E.HolNear g) (ne : ∃ᶠ χ in E.near C, g χ ≠ 0)
     (h : ∀ᶠ χ in E.near C, g χ ≠ 0 → f χ = 0) : ∀ᶠ χ in E.near C, f χ = 0 := hf.eq_zero <| ne.mp <| by
   filter_upwards [hg.approx (affinoid_ball one_half_lt_one), E.eventually_mul_ball h one_half_lt_one] with χ a b ne
   exact ((GermDense.of_mem ((a.tendsto_tiny one_half_pos).eventually_ne (b₂ := 0) (by simpa))).inter_ball one_half_pos).mono
     fun η k => b η (ball_anti (Set.subset_univ _) k.2) k.1
-
-theorem HolNear.mul_eq_zero (hf : E.HolNear f) (hg : E.HolNear g) (h : ∀ᶠ χ in E.near C, f χ * g χ = 0) :
-    (∀ᶠ χ in E.near C, f χ = 0) ∨ ∀ᶠ χ in E.near C, g χ = 0 :=
-  or_iff_not_imp_right.2 fun k => hf.eq_zero_of_mul hg (not_eventually.1 k) (h.mono fun _ h => (_root_.mul_eq_zero.1 h).resolve_right)
 
 end Torus
 
@@ -226,19 +213,8 @@ theorem max_along (hf : Hol f) (h : ∀ᶠ χ in E.along δ, ‖f χ‖ ≤ M) :
 
 theorem _root_.ArtinSoluble.L.Chars.Hol.norm_le_of_along (hf : Hol f) (h : ∀ᶠ χ in E.along δ, ‖f χ‖ ≤ M) : ‖f δ‖ ≤ M := (max_along hf h).1
 
-theorem _root_.ArtinSoluble.L.Chars.Hol.norm_eq_of_along (hf : Hol f) (h : ∀ᶠ χ in E.along δ, ‖f χ‖ = M) : ‖f δ‖ = M := by
-  have := rim_neBot_of_pos p C one_pos
-  obtain ⟨a, b⟩ := max_along hf (h.mono fun _ h => h.le)
-  refine a.eq_or_lt.elim id fun a => ?_
-  rw [← top_along, eventually_along E.top_D] at h
-  obtain ⟨x, rfl, -, h1⟩ := (h.and (eventually_rim_lt_norm C one_pos)).exists
-  exact eq_of_lt (((norm_sub_rev _ _).trans_le (b x h1)).trans_lt (mul_lt_of_lt_one_right ((norm_nonneg _).trans_lt a) h1))
-
 theorem _root_.ArtinSoluble.L.Chars.Hol.norm_le_of_near (hf : Hol f) (h : ∀ᶠ χ in E.near C, ‖f χ‖ ≤ M) (δ) : ‖f δ‖ ≤ M :=
   hf.norm_le_of_along (h.filter_mono (E.along_le δ))
-
-theorem _root_.ArtinSoluble.L.Chars.Hol.norm_eq_of_near (hf : Hol f) (h : ∀ᶠ χ in E.near C, ‖f χ‖ = M) (δ) : ‖f δ‖ = M :=
-  hf.norm_eq_of_along (h.filter_mono (E.along_le δ))
 
 theorem _root_.ArtinSoluble.L.Chars.Hol.eq_of_near (hf : Hol f) (hg : Hol g) (h : ∀ᶠ χ in E.near C, f χ = g χ) (δ) : f δ = g δ :=
   sub_eq_zero.1 (norm_le_zero_iff.1 ((hf.sub hg).norm_le_of_near (h.mono fun _ h => by simp [h]) δ))

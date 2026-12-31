@@ -1,4 +1,3 @@
-import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.SignGaloisHecke
 import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.NaturalModelGalois
 import ArtinConjecture.GaloisFields.Statements.FiniteModel.NaturalCoefficients
 set_option autoImplicit false

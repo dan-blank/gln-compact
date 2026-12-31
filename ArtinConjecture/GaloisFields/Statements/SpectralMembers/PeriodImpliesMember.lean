@@ -46,8 +46,6 @@ def ThetaComponentsEllipticAtS : Prop := ArtinGalois.BaseChangeLemmaOfInputs.In 
 
 def ComponentsConjugateSelfDualOfInputs : Prop := ArtinGalois.SliceCentralCharacter.SysCen → ArtinGalois.BaseChangeLemmaOfInputs.ConjStd → ArtinGalois.BaseChangeLemmaOfInputs.CenInf → ArtinGalois.AdelicMeasuresSpectralDensities.Unimod → ArtinGalois.AutomorphicHeckeAnalysis.Sq.ThU → ArtinGalois.AutomorphicHeckeAnalysis.Sq.Bd → ArtinGalois.AutomorphicHeckeAnalysis.Sq.ThetaCuspidality → ThetaComponentConjugateSelfDual
 
-def XWt : Prop := ComponentWeightMatches
-def CentralCharacterOfSystem : Prop := ArtinGalois.SliceCentralCharacter.SysCen → Cen
 def ThetaComponentsAtSOfInputs : Prop := ArtinGalois.SliceCentralCharacter.SysCen → ArtinGalois.BaseChangeLemmaOfInputs.SpanLoc → ArtinGalois.BaseChangeLemmaOfInputs.SphericalCuspFormTranslate → ArtinGalois.AdelicMeasuresSpectralDensities.Unimod → ArtinGalois.AutomorphicHeckeAnalysis.Sq.ThU → ThetaComponentsEllipticAtS
 def J : Prop := ComponentWeightMatches → Cen → ThetaComponentsEllipticAtS → ThetaComponentConjugateSelfDual → ArtinGalois.AutomorphicHeckeAnalysis.Sp.ComponentMemFamilyInput
 end ArtinGalois.AutomorphicHeckeAnalysis.HasSobolevSmoothness

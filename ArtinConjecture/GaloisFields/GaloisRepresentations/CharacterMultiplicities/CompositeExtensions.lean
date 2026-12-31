@@ -72,11 +72,6 @@ def extComp {x y z : LocalCorrespondence.LF} (j : LocalCorrespondence.Ext x y) (
     show e.b (j.b (algebraMap _ _ a)) = algebraMap _ _ (e.f (j.f a))
     rw [j.comm, e.comm]
 
-theorem extComp_im {x y z : LocalCorrespondence.LF} (j : LocalCorrespondence.Ext x y) (e : LocalCorrespondence.Ext y z) {g'' : z.W} {g' : y.W} {g : x.W}
-    (h1 : e.Im g'' g') (h2 : j.Im g' g) : (extComp j e).Im g'' g := fun c => by
-  show e.b (j.b (g.1.1 c)) = g''.1.1 (e.b (j.b c))
-  rw [h2 c, h1 (j.b c)]
-
 theorem extComp_over {k K M : DworkFamily.St.Fld} [NumberField k] [NumberField K] [NumberField M] (h1 : k ≤ K) (h2 : K ≤ M)
     {v : RamanujanSelberg.Pl k} {u : RamanujanSelberg.Pl K} {w : RamanujanSelberg.Pl M} (j : LocalCorrespondence.Ext (lf v) (lf u)) (e : LocalCorrespondence.Ext (lf u) (lf w))
     (hj : letI := ArtinGalois.alg h1; j.Over) (he : letI := ArtinGalois.alg h2; e.Over) :

@@ -1,6 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.UnramifiedComputations.SplitFunctionalPieces
-import ArtinConjecture.GaloisFields.Statements.UnramifiedComputations.SplitFunctionalHypotheses
-set_option autoImplicit false
-namespace ArtinGalois.AutomorphicHeckeAnalysis.SatakeBoundLuoRudnickSarnak
-def SatBd2 : Prop := ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedSplitDistribution.LuoRudnickSarnakBound → ArtinGalois.AutomorphicHeckeAnalysis.SplitDistributionPieces.SatBd
-end ArtinGalois.AutomorphicHeckeAnalysis.SatakeBoundLuoRudnickSarnak

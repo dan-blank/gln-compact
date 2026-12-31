@@ -51,9 +51,6 @@ theorem backports_forall {σ : Type} [Finite σ] {𝒬 : Set (Place p)} (h𝒬 :
     · exact k₁ V (le_sup_left.trans hV) n
     · exact k₂ V (le_sup_right.trans hV) n s hs
 
-theorem full_of_new {V : F.Lev} (hS : S.Full) (h : S ≤ V) (n : ∀ w ∈ V, w ∉ S → w.IsDeep F.G) : V.Full :=
-  full_mono hS ⟨h, n⟩
-
 theorem unramOutside_of_ker (le : F' ≤ F) {A : Type} [CommRing A] {η : F.G → A} (hη : η ∈ S.homs A)
     (hk : ∀ g : F.G, η g = 0 → ↑g ∈ F'.G) : UnramOutside F.G F'.G S.set := fun w hw x hx =>
   hk ⟨x, hx.2⟩ (hη.2 _ ((le_sInf fun U hU => hU.2.2.2 w hw : w.I.subgroupOf F.G ≤ clKer F.G S.set) (Subgroup.mem_subgroupOf.2 hx.1)))

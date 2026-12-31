@@ -8,7 +8,6 @@ import ArtinConjecture.AllFieldsProofs.CrystallineLifting.DworkLimit.Main
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.PeriodRingIdempotents.Idempotents
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.Perturbation.Bound
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.PeriodExistence.Periods
-import ArtinConjecture.AllFieldsProofs.CrystallineLifting.CrystallineRepresentationAssembly.Main
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.UnbrokenSlopes.Slopes
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.GaloisActionOnPeriods.Main
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.CrystallinityFromPeriods.Main
@@ -59,14 +58,6 @@ def IsCompanionCrystallineRep {N : ℕ} (𝒦₁ E : PField p) (h : Fin N → �
 def HasApprox (𝒦 : PField p) (κ m : ℕ) : Prop :=
   ∃ u ∈ 𝒦, ∃ r d, PadicHodge.aD p (PadicHodge.tm (PadicHodge.pb p)) - PadicHodge.G.fD p u = (p : PadicHodge.BdRPlus p) ^ m * PadicHodge.aD p r + PadicHodge.G.xiBdRPlus p ^ κ * d
 
-variable (p) in
-def Lemma3 : Prop :=
-  ∀ (n : ℕ) (h : Fin (n + 1) → ℤ) (w : ℕ), Odd p → 1 ≤ n → (∀ i j : Fin (n + 1), j.val = i.val + 1 → h j + 2 ≤ h i) →
-    ∃ κ m₀ : ℕ, ∀ 𝒦₁ : PField p, FiniteDimensional ℚ_[p] 𝒦₁ → K0 p ≤ 𝒦₁ → HasApprox 𝒦₁ κ m₀ →
-      ∀ (E : PField p) (a : Fin (n + 1) → PadicAlgCl p), IsTotallyRamifiedCoefficientField₂ E → IsDistinguishedParameter E a →
-        ∃ V : PadicHodge.LRep p (n + 1), IsCompanionCrystallineRep 𝒦₁ E h w a V
-
-
 def twE {N : ℕ} (V : PadicHodge.LRep p N) (k : ℤ) : PadicHodge.LRep p N := fun g =>
   Units.map (algebraMap (PadicAlgCl p) (Matrix (Fin N) (Fin N) (PadicAlgCl p))).toMonoidHom (PadicHodge.epsL g ^ k) * V g
 
@@ -108,54 +99,6 @@ theorem twistStep : TwistStep p := by
     fun f A hF => ArtinAllFieldsProofs.CompanionTwistCharpoly.frobeniusMatrix_cyclotomicTwist h.1.1.1 k hF⟩
 theorem unbrokenOfPoly : UnbrokenOfPoly p := fun _ _ w _ hh 𝒦₁ _ _ V A₀ hfin _ _ ha _ hP hF =>
   ArtinAllFieldsProofs.FrobeniusSlopeUnbroken.unbroken w hh 𝒦₁ hfin (fun i => (ha.1 i).2) ha.2.1 V A₀ hP hF
-theorem lemma3_of (h1 : Lemma3Core p) (h2 : TwistStep p) (h3 : UnbrokenOfPoly p) : Lemma3 p := by
-  intro n h w hp hn hh
-  obtain ⟨κ, m₀, H⟩ := h1 n h w hp hn hh
-  refine ⟨κ, m₀, fun 𝒦₁ hfd hK0 hap E a hE ha => ?_⟩
-  obtain ⟨V, hV, hcr, A₀, hA₀, hcp, hFm⟩ := H 𝒦₁ hfd hK0 hap E a hE ha
-  have hp0 : (p : PadicAlgCl p) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero
-  obtain ⟨hcr', hFm'⟩ := h2 𝒦₁ _ V _ (h 0 + w) hfd hcr
-  obtain ⟨c, hc⟩ : ∃ c : PadicAlgCl p, c = (p : PadicAlgCl p) ^ (-(2 * (h 0 + w))) := ⟨_, rfl⟩
-  have hc0 : c ≠ 0 := hc ▸ zpow_ne_zero _ hp0
-  obtain ⟨z, hz⟩ := ArtinAllFieldsProofs.FrobeniusIterateEval.exists_prim (p := p)
-  have hpoly : (c • A₀).charpoly = frobPoly p h w a := by
-    rw [ArtinAllFieldsProofs.FrobeniusIterateEval.charpoly_scale A₀ _ c hc0 hcp]
-    unfold frobPoly
-    congr 1
-    refine Finset.sum_congr rfl fun i _ => ?_
-    congr 2
-    rw [hc, ← zpow_natCast, ← zpow_mul, mul_left_comm, ← zpow_add₀ hp0]
-    congr 2
-    push_cast
-    ring
-  have hE' : ∀ i j, (c • A₀) i j ∈ E := fun i j =>
-    mul_mem (hc ▸ zpow_mem (natCast_mem E p) _) (hA₀ i j)
-  have hFm2 : ∀ f, EichlerShimuraIwahori.ResidueFieldDegreeDivides 𝒦₁.fixingSubgroup f →
-      EichlerShimuraIwahori.HasFrobeniusMatrix 𝒦₁.fixingSubgroup (twE V (h 0 + w)) f ((c • A₀) ^ (f / 2)) := by
-    intro f hf
-    obtain ⟨t, rfl⟩ := ArtinAllFieldsProofs.FrobeniusIterateEval.f_even hz (fun g hg =>
-      (IntermediateField.mem_fixingSubgroup_iff _ _).1 hg z
-        (hK0 (IntermediateField.subset_adjoin _ _ hz.pow_eq_one))) hf
-    have := hFm' _ _ (hFm _ hf)
-    rw [_root_.smul_pow, hc, ← zpow_natCast, ← zpow_mul]
-    convert this using 3
-    rw [show (t + t) / 2 = t by omega]
-    push_cast
-    ring
-  refine ⟨twE V (h 0 + w), fun g hg i j => ?_, ?_, ⟨c • A₀, hE', hpoly, hFm2⟩,
-    h3 n h w hn hh 𝒦₁ E a _ (c • A₀) hfd hK0 hE ha hE' hpoly hFm2⟩
-  · have he : ((PadicHodge.epsL g ^ (h 0 + w) : (PadicAlgCl p)ˣ) : PadicAlgCl p) ∈ E := by
-      rw [Units.val_zpow_eq_zpow_val]
-      refine zpow_mem ?_ _
-      show algebraMap ℤ_[p] (PadicAlgCl p) _ ∈ E
-      rw [IsScalarTower.algebraMap_apply ℤ_[p] ℚ_[p] (PadicAlgCl p)]
-      exact E.algebraMap_mem _
-    have e : (twE V (h 0 + w) g).val = ((PadicHodge.epsL g ^ (h 0 + w) : (PadicAlgCl p)ˣ) : PadicAlgCl p) • (V g).val :=
-      (Algebra.smul_def _ _).symm
-    rw [e, Matrix.smul_apply, smul_eq_mul]
-    exact mul_mem he (hV g hg i j)
-  · simpa only [add_sub_cancel_right] using hcr'
-
 section proof
 variable {n : ℕ}
 
@@ -202,9 +145,6 @@ def XnT (E : PField p) (e₀ e₁ : PadicHodge.AinfWithCoefficients p (PadicHodg
     ((((List.range k).map fun j => (IdempotentGluedFrobeniusMatrix E e₀ e₁ h w a).map (⇑(((PadicHodge.mφ p (PadicHodge.OE E)).B ^ j : PadicHodge.BmaxPlusWithCoefficients p (PadicHodge.OE E) →+* PadicHodge.BmaxPlusWithCoefficients p (PadicHodge.OE E))))).prod)⁻¹).map C
 
 def uB (E : PField p) : PadicHodge.BmaxPlusWithCoefficients p (PadicHodge.OE E) := PadicHodge.rB p _ (PadicHodge.iR p _ (PadicHodge.tm (PadicHodge.pb p)))
-
-def aO (E : PField p) (a : Fin (n + 1) → PadicAlgCl p) (ha : ∀ i, a i ∈ PadicHodge.OE E) : Fin (n + 1) → PadicHodge.OE E :=
-  fun i => ⟨a i, ha i⟩
 
 def ActOn (E : PField p) {N : ℕ} (H : Subgroup (PadicHodge.Γ p)) (m : ℕ) (ρ : PadicHodge.Γ p → GL (Fin N) (PadicAlgCl p))
     (M : Matrix (Fin N) (Fin N) (PadicHodge.BmaxPlusWithCoefficients p (PadicHodge.OE E))) : Prop :=
@@ -626,152 +566,5 @@ theorem nCharpoly : NCharpoly p := by
     ring
   rw [CompanionMatrixFirstRow, ArtinAllFieldsProofs.CompanionTwistCharpoly.comp_charpoly a _ (fun i => pow_ne_zero _ hp), frobPolyC]
   simp only [key]
-theorem lemma3Core_of (h0 : Lemma1 p) (h1 : ExistsEmbeddingIdempotentPair p) (h2 : NPeriods p) (h3 : NDwork p) (h4 : NFrobBasis p)
-    (h5 : NPerturb p) (h6 : NAction p) (h7 : ActionRepIsCrystalline p) (h8 : NCharpoly p) : Lemma3Core p := by
-  intro n h w _ hn hh
-  have hdec : ∀ (j : ℕ) (hj : j < n + 1), 0 < j → h ⟨j, hj⟩ + 2 ≤ h 0 := by
-    intro j
-    induction j with
-    | zero => intro _ h'; omega
-    | succ j ih =>
-      intro hj _
-      have := hh ⟨j, by omega⟩ ⟨j + 1, hj⟩ rfl
-      rcases Nat.eq_zero_or_pos j with rfl | hj0
-      · exact this
-      · have := ih (by omega) hj0; omega
-  have hm : 1 ≤ mTop h w := by
-    have := hdec n (by omega) (by omega)
-    rw [mTop]
-    show 1 ≤ (h 0 + (w : ℤ) - h (Fin.last n)).toNat
-    have e : (Fin.last n) = ⟨n, by omega⟩ := rfl
-    rw [e]
-    omega
-  obtain ⟨c, b₀, hc, hD⟩ := h3 n h w hn hh
-  obtain ⟨b, hB⟩ := h4 n h w hn hh b₀
-  obtain ⟨C₁, hL⟩ := h0 (n + 1) (mTop h w) hm (b + 3 * mTop h w)
-  obtain ⟨κ, m₀, k, hP⟩ := h5 n h w hn hh c b₀ C₁ hc
-  refine ⟨κ, m₀, fun 𝒦₁ hfd hK0 hap E a hE ha => ?_⟩
-  obtain ⟨u', hu', r, d, hap⟩ := hap
-  have := hE.1
-  obtain ⟨ao, hao⟩ : ∃ ao : Fin (n + 1) → PadicHodge.OE E, ∀ i, (ao i : PadicAlgCl p) = a i :=
-    ⟨fun i => ⟨a i, ha.1 i⟩, fun _ => rfl⟩
-  obtain rfl : a = fun i => (ao i : PadicAlgCl p) := funext fun i => (hao i).symm
-  have hCo := PadicHodge.integers_isCoefficientRing E
-  have hR := PadicHodge.drs (p := p) (PadicHodge.OE E) hCo
-  obtain ⟨ι, hI, hι⟩ := hR.iota
-  obtain ⟨e₀, e₁, he⟩ := h1 E hE
-  obtain ⟨Z, Y, hZ, hZY⟩ := h2 n h w hn hh E ao e₀ e₁ hE ha he
-  obtain ⟨Xm, hX1, hX2, hX3, hX4⟩ := hD E ao e₀ e₁ hE ha he
-  obtain ⟨hPphi, ⟨P', hP'P, hbP, hbP'⟩, W, hW⟩ := hB E ao e₀ e₁ Z Y Xm hE ha he hZ hZY hX2 hX3 hX4
-  obtain ⟨P, hPdef⟩ : ∃ P, P = (Z.map (PadicHodge.mφ p (PadicHodge.OE E)).R).map (PadicHodge.rB p _) * Xm.val := ⟨_, rfl⟩
-  rw [← hPdef] at hPphi hP'P hbP hW
-  obtain ⟨X', hX'⟩ : ∃ X' : Matrix (Fin (n + 1)) (Fin (n + 1)) (PadicHodge.BdRPlusWithCoefficients p (PadicHodge.OE E)),
-      X' = (XnT E e₀ e₁ h w ao k).map (Polynomial.eval₂ ι (PadicHodge.jD p _ (PadicHodge.G.fD p u'))) := ⟨_, rfl⟩
-  have hη : ∀ i j, PadicHodge.IsSmallInDeRham p _ (3 * mTop h w) C₁ ((Xm⁻¹.val.map ι * X' - 1) i j) :=
-    hX' ▸ hP u' r d hap E ao e₀ e₁ Xm ι hE ha he hι hX1 hX4
-  have hPP : P'.map ι * P.map ι =
-      PadicHodge.iota p (PadicHodge.OE E) (PadicHodge.tB p (PadicHodge.OE E)) ^ mTop h w • (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) (PadicHodge.BdRPlusWithCoefficients p (PadicHodge.OE E))) := by
-    rw [← Matrix.map_mul, hP'P, ← hι]
-    ext i j
-    by_cases hij : i = j <;> simp [hij]
-  obtain ⟨Xl, hXl, -, ⟨W₁, hW₁⟩, -⟩ := hL E hE.1 (P.map ι) (P'.map ι) (Xm⁻¹.val.map ι * X' - 1) hPP
-    (fun i j => ArtinAllFieldsProofs.FrobeniusIterateEval.iota_bound ι hι hR _ _ _ (hbP i j))
-    (fun i j => ArtinAllFieldsProofs.FrobeniusIterateEval.iota_bound ι hι hR _ _ _ (hbP' i j)) hη
-  rw [add_sub_cancel, ← hι] at hW₁
-  obtain ⟨ρ, hρ, hρE, hact⟩ := h6 n h w k 𝒦₁ u' hn hh hfd hK0 hu' E ao e₀ e₁ P P' Xl Xm W W₁ ι hE ha he hι
-    hPphi hP'P hW hXl (by rw [← hι, ← hX']; exact hW₁)
-  have hfix : ∀ g ∈ 𝒦₁.fixingSubgroup, X'.map (PadicHodge.gD _ g) = X' := by
-    intro g hg
-    have hgK := (IntermediateField.mem_fixingSubgroup_iff _ _).1 hg
-    obtain ⟨z, hz⟩ := ArtinAllFieldsProofs.FrobeniusIterateEval.exists_prim (p := p)
-    have hzK : z ∈ K0 p := IntermediateField.subset_adjoin _ _ hz.pow_eq_one
-    have hzn : ‖z‖ ≤ 1 := by
-      have hq := ArtinAllFieldsProofs.FrobeniusIterateEval.one_lt_sq (p := p)
-      exact ((pow_eq_one_iff_of_nonneg (norm_nonneg z) (show p ^ 2 - 1 ≠ 0 by omega)).1
-        (by rw [← norm_pow, hz.pow_eq_one, norm_one])).le
-    have f0 : (PadicHodge.mσ (PadicHodge.OE E) g).R e₀ = e₀ :=
-      ArtinAllFieldsProofs.FrobeniusIterateEval.idem_fixed E g ⟨z, hE.2.1 hzK, hzn⟩ hz (hgK z (hK0 hzK)) e₀ e₁ he.idem he.sum he.phi
-        (fun ζ => he.s0 _ ζ hz.pow_eq_one)
-    have f1 : (PadicHodge.mσ (PadicHodge.OE E) g).R e₁ = e₁ := by
-      rw [← he.phi, PadicHodge.σR_φR, f0]
-    have fa : ∀ i, (PadicHodge.mσ (PadicHodge.OE E) g).R (PadicHodge.aR p _ (ao i)) = PadicHodge.aR p _ (ao i) := fun i =>
-      (PadicHodge.Mor.morphism_map_coeff _ _).trans rfl
-    obtain ⟨σ, hσ⟩ : ∃ σ, σ = (PadicHodge.mσ (PadicHodge.OE E) g).B := ⟨_, rfl⟩
-    have g0 : σ (PadicHodge.rB p _ e₀) = PadicHodge.rB p _ e₀ := by rw [hσ, PadicHodge.Mor.morphism_map_toBmax, f0]
-    have g1 : σ (PadicHodge.rB p _ e₁) = PadicHodge.rB p _ e₁ := by rw [hσ, PadicHodge.Mor.morphism_map_toBmax, f1]
-    have ga : ∀ i, σ (PadicHodge.rB p _ (PadicHodge.aR p _ (ao i))) = PadicHodge.rB p _ (PadicHodge.aR p _ (ao i)) := fun i => by
-      rw [hσ, PadicHodge.Mor.morphism_map_toBmax, fa]
-    have companionDiagonalMatrix_eq_add_smul : ∀ {T : Type} [CommRing T] (s : T →+* T) (x y v : T) (b : Fin (n + 1) → T) (l l' : Fin (n + 1) → ℕ),
-        s x = x → s y = y → s v = v → (∀ i, s (b i) = b i) → (MixedCompanionMatrix x y v b l l').map s = MixedCompanionMatrix x y v b l l' := by
-      intro T _ s x y v b l l' hx hy hv hb
-      unfold MixedCompanionMatrix DiagonalPowerCombination
-      rw [Matrix.map_mul]
-      congr 1
-      · ext i j
-        simp only [CompanionMatrixFirstRow, Matrix.map_apply, Matrix.add_apply, Matrix.smul_apply, Matrix.of_apply, Matrix.one_apply,
-          smul_eq_mul, map_add, map_mul, hx, hy, apply_ite s, map_zero, map_one, hb]
-      · ext i j
-        simp only [Matrix.map_apply, Matrix.add_apply, Matrix.smul_apply, Matrix.diagonal_apply,
-          smul_eq_mul, map_add, map_mul, hx, hy, apply_ite s, map_zero, map_pow, hv]
-    have hAB : (IdempotentGluedFrobeniusMatrix E e₀ e₁ h w ao).map σ = IdempotentGluedFrobeniusMatrix E e₀ e₁ h w ao :=
-      companionDiagonalMatrix_eq_add_smul σ _ _ _ _ _ _ g1 g0 (map_natCast σ p) ga
-    have hphi : ∀ (j : ℕ) (q : (PadicHodge.BmaxPlusWithCoefficients p (PadicHodge.OE E))[X]), (frobeniusPowPolynomial E j q).map σ = frobeniusPowPolynomial E j (q.map σ) := by
-      intro j q
-      rw [frobeniusPowPolynomial, frobeniusPowPolynomial, Polynomial.map_expand, Polynomial.map_map, Polynomial.map_map]
-      congr 2
-      exact RingHom.ext fun y => hσ ▸ ArtinAllFieldsProofs.FrobeniusIterateEval.galois_frobenius_pow_comm g j y
-    obtain ⟨F, hF⟩ : ∃ F, F = Polynomial.mapRingHom σ := ⟨_, rfl⟩
-    have hT : (XnT E e₀ e₁ h w ao k).map F = XnT E e₀ e₁ h w ao k := by
-      rw [XnT, Matrix.map_mul]
-      congr 1
-      · refine ArtinAllFieldsProofs.FrobeniusIterateEval.list_prod_fixed F _ k fun j => ?_
-        rw [Matrix.map_map]
-        ext1 i l
-        rw [Matrix.map_apply, Matrix.map_apply, Function.comp_apply, hF, Polynomial.coe_mapRingHom, hphi]
-        congr 1
-        refine congrFun (congrFun (companionDiagonalMatrix_eq_add_smul (Polynomial.mapRingHom σ) _ _ _ _ _ _ ?_ ?_ ?_ ?_) i) l <;>
-          simp [g0, g1, ga]
-      · rw [Matrix.map_map]
-        ext1 i l
-        rw [Matrix.map_apply, Matrix.map_apply, Function.comp_apply, hF, Polynomial.coe_mapRingHom, Polynomial.map_C]
-        congr 1
-        refine congrFun (congrFun (ArtinAllFieldsProofs.FrobeniusIterateEval.inv_fixed σ _ (ArtinAllFieldsProofs.FrobeniusIterateEval.list_prod_fixed σ _ k fun j => ?_)) i) l
-        ext1 a b
-        rw [Matrix.map_apply, Matrix.map_apply, hσ, ArtinAllFieldsProofs.FrobeniusIterateEval.galois_frobenius_pow_comm, ← hσ]
-        exact congrArg _ (congrFun (congrFun hAB a) b)
-    rw [hX']
-    ext1 i l
-    rw [Matrix.map_apply, Matrix.map_apply]
-    refine ArtinAllFieldsProofs.FrobeniusIterateEval.gD_eval_fixed_polynomial ι hι hR g u' (hgK u' hu') _ ?_
-    have := congrFun (congrFun hT i) l
-    rw [Matrix.map_apply, hF, Polynomial.coe_mapRingHom, hσ] at this
-    exact this
-  obtain ⟨M, hM⟩ : ∃ M, M = PadicHodge.tB p (PadicHodge.OE E) ^ mTop h w •
-      (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) (PadicHodge.BmaxPlusWithCoefficients p (PadicHodge.OE E))) + Xl := ⟨_, rfl⟩
-  have hMphi : M.map (PadicHodge.mφ p _).B = (p : PadicHodge.BmaxPlusWithCoefficients p (PadicHodge.OE E)) ^ mTop h w • M := by
-    rw [hM, Matrix.map_add _ (map_add _), hXl, smul_add]
-    congr 1
-    have ht := (PadicHodge.max (p := p) (PadicHodge.OE E) hCo).t_phi
-    ext i j
-    by_cases hij : i = j <;> simp [hij, ht, mul_pow]
-  rw [← hι, Matrix.map_mul] at hW
-  have hW₂ : DiagonalPowerCombination (PadicHodge.coeffAinfToBdRPlus p _ e₀) (PadicHodge.coeffAinfToBdRPlus p _ e₁) (PadicHodge.xiD p (PadicHodge.OE E)) (weightGapFirstEmbedding h w) (weightGapSecondEmbedding h w) * X' * P'.map ι * M.map ι =
-      PadicHodge.iota p (PadicHodge.OE E) (PadicHodge.tB p (PadicHodge.OE E)) ^ (2 * mTop h w) • (W⁻¹ * W₁).val := by
-    rw [Units.val_mul, ← Matrix.mul_smul, ← hι, ← hW₁, hM, ← Matrix.mul_assoc (P.map ι), hW]
-    simp only [← Matrix.mul_assoc, Units.inv_mul, Matrix.one_mul]
-  obtain ⟨hcr, hFm⟩ := h7 n h w 𝒦₁ hn hh hfd hK0 E ao e₀ e₁ P P' M X' (W⁻¹ * W₁) ρ hE ha he hPphi hP'P hMphi hfix
-    (by rw [← hι]; rw [← hι] at hW₂; exact hW₂) hρ hρE (hM ▸ hact)
-  refine ⟨ρ, hρE, hcr, _, fun i j => ?_, h8 n h w _ hn hh, hFm⟩
-  rw [Matrix.mul_diagonal]
-  refine mul_mem ?_ (pow_mem (natCast_mem E p) _)
-  rw [CompanionMatrixFirstRow, Matrix.of_apply]
-  split_ifs
-  exacts [(ha.1 j).1, one_mem _, zero_mem _]
-
 example : OverS0 (1 : PadicHodge.Γ p) := fun _ _ => rfl
-theorem lemma3Core : Lemma3Core p :=
-  lemma3Core_of lemma1 nIdem nPeriods nDwork nFrobBasis nPerturb nAction nCrys nCharpoly
-
-theorem lemma3 : Lemma3 p := lemma3_of lemma3Core twistStep unbrokenOfPoly
-
 end ThetaMeasures.CrystallinePath

@@ -49,30 +49,6 @@ theorem IsSum.box (hY : IsFin Y) (hZ : IsFin Z) (h : IsSum Y x a s) (k : IsSum Z
     IsSum (boxOp Y Z) (x ⊗ₜ y) (fun i : ι × J => a i.1 * b i.2) fun i => s i.1 ⊗ₜ t i.2 := fun ℓ => by
   simp [box_left hY hZ h, k _, Fintype.sum_prod_type, TensorProduct.tmul_sum]
 
-theorem box_algHom (hY : IsFin Y) (hZ : IsFin Z) (ℓ : B →ₐ[R] R) : boxOp Y Z ℓ.toLinearMap = TensorProduct.map (Y ℓ.toLinearMap) (Z ℓ.toLinearMap) :=
-  TensorProduct.ext' fun x y => by
-    obtain ⟨⟨_, _, _, _, h⟩, _, _, _, _, k⟩ := hY x, hZ y
-    rw [box_left hY hZ h, TensorProduct.map_tmul, h, TensorProduct.sum_tmul]
-    simp [k _, TensorProduct.smul_tmul, smul_sum, mul_smul]
-
-theorem box_nat [Module R M'] [Module R N'] [Module R P'] [Module R Q'] {Y' : (B →ₗ[R] R) → M' →ₗ[R] N'} {Z' : (B →ₗ[R] R) → P' →ₗ[R] Q'} (hY : IsFin Y)
-    (hZ : IsFin Z) (hY' : IsFin Y') (hZ' : IsFin Z') {f : M →ₗ[R] M'} {f' : N →ₗ[R] N'} {g : P →ₗ[R] P'} {g' : Q →ₗ[R] Q'} (hf : ∀ ℓ x, Y' ℓ (f x) = f' (Y ℓ x))
-    (hg : ∀ ℓ x, Z' ℓ (g x) = g' (Z ℓ x)) (ℓ) : boxOp Y' Z' ℓ ∘ₗ TensorProduct.map f g = TensorProduct.map f' g' ∘ₗ boxOp Y Z ℓ := TensorProduct.ext' fun x y => by
-  obtain ⟨_, _, a, s, h⟩ := hY x
-  simp [box_left hY hZ h, box_left hY' hZ' (x := f x) (a := a) (s := f' ∘ s) fun ℓ => by simp [hf, h ℓ], hg]
-
-theorem isHom_box [DifferentialGrading M] [DifferentialGrading N] [DifferentialGrading P] [DifferentialGrading Q] (hM : IsDifferentialGraded R M) (hN : IsDifferentialGraded R N) (hP : IsDifferentialGraded R P) (hQ : IsDifferentialGraded R Q) (hY : IsFin Y) (hZ : IsFin Z)
-    (cY : ∀ ℓ, IsHom 0 (Y ℓ)) (cZ : ∀ ℓ, IsHom 0 (Z ℓ)) (ℓ) : IsHom 0 (boxOp Y Z ℓ) := by
-  have hom {n x} (m : x ∈ DifferentialGrading.X n) : ∃ (ι : Type) (_ : Fintype ι) (a : ι → B) (y : _), IsSum Y x a y ∧ ∀ i, y i ∈ DifferentialGrading.X n := by
-    obtain ⟨ι, _, a, s, h⟩ := hY x
-    exact ⟨ι, ‹_›, a, hN.part n ∘ s, fun ℓ => by rw [← hN.part_self ((cY ℓ).deg m), h]; simp, fun _ => hN.part_mem _ _⟩
-  refine ⟨fun n z m => KunnethModels.X_le hM hP ((DifferentialGrading.X (n + 0)).comap (boxOp Y Z ℓ).toAddMonoidHom) (fun i j e x mx y my => ?_) m,
-    KunnethModels.ind₂ hM hP (fun i j x mx y _ => ?_) fun _ _ a b => by simp [a, b]⟩ <;> obtain ⟨ι, _, a, s, h, ms⟩ := hom mx
-  · rw [AddSubgroup.mem_comap, LinearMap.toAddMonoidHom_coe, box_left hY hZ h]
-    exact sum_mem fun k _ => KunnethModels.tmul_mem (ms k) ((cZ _).deg my) (by omega)
-  · simp [d_tmul hM hP mx, box_left hY hZ h, box_left hY hZ (x := d x) (a := a) (s := d ∘ s) fun ℓ => by simp [← (cY ℓ).comm, h ℓ, hN.d_smul],
-      fun k => d_tmul hN hQ (ms k), sum_add_distrib, smul_sum, fun ℓ => (cZ ℓ).comm]
-
 namespace Lifts
 variable {φ : B →ₐ[R] B'} {u : M →ₛₗ[algebraMap R B'] M'} {v : N →ₛₗ[algebraMap R B'] N'} {u' : P →ₛₗ[algebraMap R B'] P'} {v' : Q →ₛₗ[algebraMap R B'] Q'}
   {Y' : M' →ₗ[B'] N'}
@@ -84,9 +60,6 @@ theorem pre (h : Lifts φ u v Y Y') (f : P →ₗ[R] M) (f' : P' →ₗ[B'] M') 
 
 theorem post (h : Lifts φ u v Y Y') (f : N →ₗ[R] Q) (f' : N' →ₗ[B'] Q') (e : ∀ x, f' (v x) = v' (f x)) : Lifts φ u v' (f ∘ₗ Y ·) (f' ∘ₗ Y') := fun x =>
   let ⟨ι, i, a, y, k, l⟩ := h x; ⟨ι, i, a, f ∘ y, fun ℓ => by simp [k ℓ], by simp [l, e]⟩
-
-theorem smul (h : Lifts φ u v Y Y') (r : R) : Lifts φ u v (r • Y ·) (algebraMap R B' r • Y') :=
-  h.post (r • 1) (algebraMap R B' r • 1) fun x => (v.map_smulₛₗ r x).symm
 
 theorem sum {Y : ι → _} {Y' : ι → _} (h : ∀ i, Lifts φ u v (Y i) (Y' i)) : Lifts φ u v (∑ i, Y i ·) (∑ i, Y' i) := fun x => by
   choose I _ a y k l using fun i => h i x

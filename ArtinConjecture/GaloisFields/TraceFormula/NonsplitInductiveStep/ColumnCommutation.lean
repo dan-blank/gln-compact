@@ -1,4 +1,3 @@
-import ArtinConjecture.GaloisFields.TraceFormula.NonsplitInductiveStep.OrbitPointShift
 import ArtinConjecture.GaloisFields.TraceFormula.NonsplitInductiveStep.FubiniReduction
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

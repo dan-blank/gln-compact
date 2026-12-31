@@ -12,8 +12,6 @@ variable {K : Type} [Field K] [NumberField K] {N : ℕ}
 
 section grp
 variable {G : Type} [Group G]
-theorem g1 (b x y : G) : b * x * b⁻¹ * (b * y * b⁻¹) = b * (x * y) * b⁻¹ := by group
-theorem g2 (b x : G) : (b * x * b⁻¹)⁻¹ = b * x⁻¹ * b⁻¹ := by group
 theorem g3 (a b x : G) : b * (a⁻¹ * x * a) * b⁻¹ = (a * b⁻¹)⁻¹ * x * (a * b⁻¹) := by group
 theorem g4 (b u : G) : b * (b⁻¹ * u * b) * b⁻¹ = u := by group
 theorem g5 (b u : G) : b⁻¹ * (b * u * b⁻¹) * b = u := by group

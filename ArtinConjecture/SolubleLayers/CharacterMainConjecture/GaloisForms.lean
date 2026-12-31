@@ -186,13 +186,6 @@ theorem Defect.exists_reps {r} (h : Defect K S Z z r) : (S \ Z).Nonempty ∧
   have := K.finiteIndex.1
   rw [Selmer.sum_pDeg_level h.level reps] at sum; omega
 
-theorem Defect.of_balanced {E : ImagQuad p} (h : IsBalanced E K S Z) (hz : z ∈ Z) : Defect K S Z z 0 := by
-  have b := IsBalanced.tilde h.le h.level
-  obtain ⟨n, v, hv⟩ := b.isPrimeSet.exists_reps
-  have e : Z ∩ pPlaces p = E.ConjugatePlaces := Set.ext fun w => ⟨fun k => ⟨k.2, (h.upper k.1).2⟩, fun k => ⟨h.lower k, k.1⟩⟩
-  exact ⟨E.complex.mono h.le, h.level, h.stable, fun w k => (h.upper k).1, hz, n, v, e ▸ hv,
-    by simpa [Dual.pDeg, (hv.mem _).1] using Selmer.sum_pDeg_balanced b hv⟩
-
 theorem Defect.mono {r} (h : Defect K S Z z r) (hT : IsLevel K T) (hST : S ⊆ T) : Defect K T (Z ∪ T \ S) z r :=
   have e : Z ∩ pPlaces p = (Z ∪ T \ S) ∩ pPlaces p :=
     Set.ext fun _ => and_congr_left fun k => (or_iff_left fun a => a.2 (h.level.pPlaces_subset k)).symm
@@ -204,18 +197,7 @@ theorem exists_isGal (h : Defect K S Z z (Fintype.card ι)) (hρ : ρ.IsRep A S)
   obtain ⟨m, n, D, u, -, P, -, k⟩ := hρ.exists_presents_dual h.complex h.level h.stable h.subset ⟨z, h.mem⟩ ne hv
   exact exists_isDet P (by simp only [Fintype.card_unique] at k; omega)
 
-theorem exists_isLocDet (hρ : ρ.IsRep A S) {w : Place p} (h : Fintype.card ι = Dual.pDeg K w) :
-    ∃ d : (Option ι → _) → R, IsLocDet A (ρ.loc w) d := by
-  obtain ⟨m, n, D, u, -, P, -, k⟩ := hρ.exists_presents_local w
-  exact exists_isDet P (by simp [k, h, add_comm])
-
 namespace IsDet
-
-theorem selIdeal_eq [IsEmpty ι] (h : IsGal A ρ S Z z Δ) (g) : ρ.selmerDetIdeal A S Z = Ideal.span {Δ g} := by
-  obtain ⟨n, _, _, D, u, P, h⟩ := h
-  refine (P.reindex (.sumEmpty n ι) (.refl _)).symbolIdeal_eq.trans ?_
-  rw [h]; congr 3; ext (i | i) j
-  exacts [rfl, isEmptyElim i]
 
 theorem map {A' R' : Type} [CommRing A'] [CA.IsCNL A'] [CommRing R'] [Algebra A' R'] (h : IsGal A ρ S Z z Δ)
     (hS : IsPrimeSet K S) (hZ : IsStable K Z) (hρ : ρ.IsRep A S) (f : R →+* R') (j : A →+* A') [IsLocalHom j]
@@ -235,28 +217,6 @@ theorem level (h : IsGal A ρ S Z z Δ) (hS : IsStable K S) (hT : IsStable K T) 
   trans (fromBlocks (fromRows D (.of fun i => u (z, inK K.toSubgroup (g i) • z) ())) 0 N (blockDiagonal fun i => 1 - ρ (φ i))).det
   · simp [h, mul_comm]
   · congr 1; ext ((i | i) | i) (j | j) <;> rfl
-
-theorem shrink {ι' : Type} [Fintype ι'] [DecidableEq ι'] (h : IsGal A ρ (S ∪ primes K Q) Z z Δ) (hZ : IsStable K Z) (hz : z ∈ Z)
-    (hρ : ρ.IsRep A S) (hQ : IsNew K S Q) (k : ι ≃ ι' ⊕ σ) :
-    IsGal A ρ S Z z fun g => Δ (Sum.elim g (fun w => (Q w).τ) ∘ k) := by
-  obtain ⟨n, _, _, D, u, P, h⟩ := h
-  have st := Lines.stable hZ
-  refine isDet_of (D := fromRows D (.of fun w => u (z, inK K.toSubgroup (Q w).τ • z) ())) (u := u) (fun N _ _ _ _ => ?_)
-    ((Equiv.sumAssoc ..).trans ((Equiv.refl n).sumCongr ((Equiv.sumComm ..).trans k.symm))) fun g => ?_
-  swap
-  · rw [h]; congr 1; ext (i | i) j
-    · rfl
-    · obtain ⟨i | i, rfl⟩ := k.symm.surjective i <;> simp
-  simp only [rows_eq_zero]
-  refine ⟨fun x hx => ?_, (P N).injOn.mono fun _ a => a.1, fun b (a : IsSymbol ..) => ?_⟩
-  · have a : IsSymbol A (ρ.tensor N) _ Z fun t => mvec (u t) x := (P N).mapsTo hx.1
-    have hπ : ∀ g ∈ inertiaOff K.toSubgroup S, ∀ x, ρ.tensor N g x = x := fun g hg x => by simp [hρ.unr g hg]
-    have c := Lines.lower (a.cocycle st hz) hπ fun w hw hwS => (Set.mem_iUnion.1 (hw.resolve_left hwS)).elim fun i hi =>
-      ⟨_, hQ.deep i, hQ.not_mem i, hi, funext fun _ => hx.2 i⟩
-    refine ⟨a.zero, a.add, a.equiv, fun z' hz' g hg => (a.cocycle_eq st hz' hz g).trans ?_, a.cont⟩
-    rw [hπ g hg, ← a.eq_sub hz' hz (st g z hz), c.unr g hg]
-  · obtain ⟨x, hx, rfl⟩ := (P N).surjOn (a.anti (inertiaOff_anti Set.subset_union_left))
-    exact ⟨x, ⟨hx, fun i => congrFun (a.unr z hz _ (τ_mem_inertiaOff (hQ.deep i) (hQ.not_mem i))) ()⟩, rfl⟩
 
 end IsDet
 
@@ -294,14 +254,5 @@ theorem IsDet.ne_zero_iff_selmer_trivial [IsDomain R] (h : IsGal A ρ S Z z Δ) 
     exact ((congrFun hy g).trans this).symm)
   obtain rfl := (key z hz).symm.trans (a.self z)
   exact a.ext (ρ.H1 A S Z R).zero_mem st hz (congrFun (hy.symm.trans (map_zero _))) fun w hw => ⟨1, by simpa using key w hw⟩
-
-theorem IsDet.app_mul_det_cocycle_ratio [IsDomain R] (h : IsGal A ρ S Z z Δ) (hZ : IsPrimeSet K Z) (hz : z ∈ Z) (hρ : ρ.IsRep A S)
-    {c c' : ι → _} {D D' : ι → _} (hc : ∀ i, IsCycle ρ (D i) (c i)) (hc' : ∀ i, IsCycle ρ (D' i) (c' i)) (hu : IsUnit (app Δ c))
-    {k : ι → _} (hk : ∀ j, k j ∈ ρ.selmerCocyclesTrivialOn A S Z) :
-    app Δ c' * (Matrix.of fun i j => evalChainOnCocycle (c i) (k j)).det = app Δ c * (Matrix.of fun i j => evalChainOnCocycle (c' i) (k j)).det := by
-  choose b hb x e using fun j => exists_symbol hZ hz hρ (hk j)
-  have v {D c} (hc : IsCycle ρ D c) (j) : val c (fun g => b j (z, inK K.toSubgroup g • z) ()) = evalChainOnCocycle c (k j) := by
-    simp only [e]; exact hc.evalChainOnCocycle_sub _ _
-  simpa only [v (hc _), v (hc' _)] using h.ratio hb hu c'
 
 end ArtinSoluble.C.Gal

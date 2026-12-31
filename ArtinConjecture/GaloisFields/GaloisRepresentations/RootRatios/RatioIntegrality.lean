@@ -73,16 +73,6 @@ theorem natDegree_prod_le {R ι : Type} [CommRing R] [Fintype ι] (v : ι → R)
   refine (Polynomial.natDegree_sub_le _ _).trans (max_le (by simp) ?_)
   exact (Polynomial.natDegree_C_mul_le _ _).trans Polynomial.natDegree_X_le
 
-theorem isUnit_coeff_prod {R ι : Type} [CommRing R] [Fintype ι] (v : ι → R) (hv : ∀ j, IsUnit (v j)) :
-    IsUnit ((∏ j, (1 - C (v j) * Polynomial.X)).coeff (Fintype.card ι)) := by
-  have h := Polynomial.coeff_prod_of_natDegree_le (s := Finset.univ) (f := fun j => 1 - C (v j) * Polynomial.X) 1
-    (fun j _ => (Polynomial.natDegree_sub_le _ _).trans (max_le (by simp)
-      ((Polynomial.natDegree_C_mul_le _ _).trans Polynomial.natDegree_X_le)))
-  rw [mul_one, Finset.card_univ] at h
-  rw [h, IsUnit.prod_univ_iff]
-  intro j
-  simp [coeff_one, hv j]
-
 variable {D₀ D : Setting p} {k : PadicCoefficientRing₂ p} {m : ℕ} {X : Fam D k m} {ρ : Det D.GK (ZMod p) X.T} (a : AxOn D₀ X ρ)
 
 include a in

@@ -221,8 +221,6 @@ def compactIndDirectSumEquiv (hJ : ArtinAllFields.EF.Sh.IsCompactOpenSubgroupAt 
     have e : jOf (hOf q.out : H p T J) = 1 := by rw [hOf_out]; exact Subtype.ext (map_one (part T))
     simp [Finsupp.ofSupportFinite_coe, fn, e]
 
-theorem compactIndDirectSumEquiv_symm_apply (hJ : ArtinAllFields.EF.Sh.IsCompactOpenSubgroupAt T J) (z : GA K N ⧸ H p T J →₀ W) : ((compactIndDirectSumEquiv W hJ).symm z).1 = fn z := rfl
-
 end basis
 theorem dfinsupp_basis_apply {ι R : Type} [CommRing R] {M : ι → Type} [∀ i, AddCommGroup (M i)] [∀ i, Module R (M i)]
     {η : ι → Type} (b : ∀ i, Module.Basis (η i) R (M i)) (x : (i : ι) × η i) :
@@ -404,5 +402,3 @@ theorem chainsFreeAndBaseChange_holds : ThetaMeasures.EfAuto.CharacteristicZeroC
   · exact hecke_eta 𝔫.X (hv i) (hv i) i.2 F w hF z
 
 end ThetaMeasures.EfAuto.CharacteristicZeroChains.ChainBaseChange
-
-theorem ThetaMeasures.EfAuto.CharacteristicZeroChains.chainsFreeAndBaseChange_holds : ThetaMeasures.EfAuto.CharacteristicZeroChains.ChainsFreeAndBaseChange := ThetaMeasures.EfAuto.CharacteristicZeroChains.ChainBaseChange.chainsFreeAndBaseChange_holds

@@ -24,8 +24,6 @@ def setSub : Subgroup (GroupTimesTorus n M K) where
     · obtain ⟨t, ht⟩ := ha.2
       exact ⟨t⁻¹, by rw [cut_inv, Prod.snd_inv, ht, inv_pow]⟩
 
-theorem mem_setSub {a : GroupTimesTorus n M K} : a ∈ setSub S 𝔫 ↔ a ∈ 𝔫.set S := Iff.rfl
-
 theorem neZero_Q : NeZero 𝔫.Q :=
   ⟨by obtain ⟨e, he⟩ := 𝔫.pow; rw [he]; exact pow_ne_zero _ (Fact.out : p.Prime).ne_zero⟩
 

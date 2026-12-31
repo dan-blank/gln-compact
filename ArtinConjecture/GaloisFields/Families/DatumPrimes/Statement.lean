@@ -23,5 +23,4 @@ def CongruenceSubgroupTorsionFree₂ : Prop := ∀ (B : ArtinGalois.Fam.Base) (D
 def PlaceNormIsPower : Prop := ∀ (F F' : Fld) [NumberField F'], F ≤ F' → ∀ (Q : Ideal Zb), Q.IsMaximal → ∀ n : ℕ,
   (qN F Q : ZMod n) = 1 → (Ideal.absNorm (Q.under (𝓞 F')) : ZMod n) = 1
 
-def N_join : Prop := FieldDisjointnessProperties → ExistsPlaceAbovePOutside → CongruenceSubgroupTorsionFree₂ → PlaceNormIsPower → ArtinGalois.Fam.F0_join.DatumExists
 end ArtinGalois.Fam.F0K_dat

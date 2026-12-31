@@ -13,9 +13,4 @@ def InertiaProjectorFormConjugate (U : At) (V : GermData U) {A : Type} [CommRing
 
 def JetProjectorUpToConjugation : Prop := ∀ (U : At) (V : GermData U), Jets U V fun _ _ _ _ π => ∀ ρ, IsRhoOf U V π ρ → InertiaProjectorFormConjugate U V π ρ
 
-def ImpAt_latticeb : Prop := ∀ (U : At) (V : GermData U), Jets U V fun A _ _ _ π => ∀ ρ, IsRhoOf U V π ρ →
-  InertiaProjectorFormConjugate U V π ρ → ∃ ρ', IsRhoOf U V π ρ' ∧ IsIntegralSeedLift U.S A U.Q U.r₀ (fun i => π ((GermOf U V).δ i)) ρ'
-
-def IntegralRepOfConjugateLattice : Prop := ImpAt_ex → JetProjectorUpToConjugation → ImpAt_latticeb → ImpAt_R1
-
 end ArtinGalois.InertiaProjectorUpToConjugation

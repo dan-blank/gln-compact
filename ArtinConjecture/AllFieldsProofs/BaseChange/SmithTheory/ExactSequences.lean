@@ -66,9 +66,6 @@ def imObj (f : M ⟶ M) : SimplicialObject (ModuleCat.{0} κ) where
     ext ⟨x, hx⟩
     simp
 
-theorem imObj_map_apply (f : M ⟶ M) {m n : SimplexCategoryᵒᵖ} (φ : m ⟶ n) (x : (imObj f).obj m) :
-    (((imObj f).map φ).hom x).1 = (M.map φ).hom x.1 := rfl
-
 def toIm (f : M ⟶ M) : M ⟶ imObj f where
   app n := ModuleCat.ofHom (f.app n).hom.rangeRestrict
   naturality m n φ := by
@@ -81,12 +78,6 @@ def fromIm (f : M ⟶ M) : imObj f ⟶ M where
   naturality m n φ := by
     ext x
     rfl
-
-theorem toIm_app_apply (f : M ⟶ M) (n : SimplexCategoryᵒᵖ) (x : M.obj n) :
-    (((toIm f).app n).hom x).1 = (f.app n).hom x := rfl
-
-theorem fromIm_app_apply (f : M ⟶ M) (n : SimplexCategoryᵒᵖ) (x : (imObj f).obj n) :
-    ((fromIm f).app n).hom x = x.1 := rfl
 
 theorem toIm_surjective (f : M ⟶ M) (n : SimplexCategoryᵒᵖ) : Function.Surjective ((toIm f).app n).hom := by
   rintro ⟨x, y, rfl⟩
@@ -161,9 +152,6 @@ theorem shortExact_of_elements {T D C S : ChainComplex (ModuleCat.{0} κ) ℕ} (
 
 section Main
 variable {p : ℕ} {M : SimplicialObject (ModuleCat.{0} κ)} {g : M ⟶ M}
-
-theorem K_map_f {N N' : SimplicialObject (ModuleCat.{0} κ)} (φ : N ⟶ N') (n : ℕ) :
-    ((K κ).map φ).f n = φ.app (op ⦋n⦌) := rfl
 
 theorem tau_comp_sig (hp : End.of g ^ p = (1 : End M)) : tau p g ≫ sig g = 0 := by
   change End.of (sig g) * End.of (tau p g) = 0

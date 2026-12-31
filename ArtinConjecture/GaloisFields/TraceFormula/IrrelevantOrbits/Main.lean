@@ -1,5 +1,4 @@
 import ArtinConjecture.GaloisFields.Statements.SpectralDecomposition.HeckeOperatorsL2
-import ArtinConjecture.GaloisFields.Statements.Orbits.Vanishing
 import ArtinConjecture.GaloisFields.TraceFormula.IrrelevantOrbits.Stability
 import ArtinConjecture.GaloisFields.TraceFormula.IrrelevantOrbits.Vanishing
 set_option autoImplicit false
@@ -28,10 +27,6 @@ theorem xVan_of_orb (hO : ArtinGalois.AutomorphicHeckeAnalysis.OBad.OrbVan) : Ar
 
 theorem xVan_of_hVan (hH : ArtinGalois.AutomorphicHeckeAnalysis.OBad.NoncontributingOrbitVanishing₂) : ArtinGalois.AutomorphicHeckeAnalysis.Vn.OrbitVanishingOfUnimodular := xVan_of_orb (orbVan_of hH)
 end ArtinGaloisProofs.NoncontributingOrbits
-
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Vn.yVan_holds : ArtinGalois.AutomorphicHeckeAnalysis.Vn.IrrelevantOrbitVanishingReduction := by
-  unfold ArtinGalois.AutomorphicHeckeAnalysis.Vn.IrrelevantOrbitVanishingReduction
-  exact ArtinGaloisProofs.NoncontributingOrbits.xVan_of_hVan
 
 open ArtinGaloisProofs.NoncontributingOrbits in
 theorem ArtinGalois.AutomorphicHeckeAnalysis.Vn.xBad_holds : ArtinGalois.AutomorphicHeckeAnalysis.Vn.BadOrbitsOfVanishing := by

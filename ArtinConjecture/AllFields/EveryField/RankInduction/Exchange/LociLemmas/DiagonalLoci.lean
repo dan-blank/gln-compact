@@ -79,11 +79,6 @@ theorem hecke_diag {𝔷 : Ideal (𝒰 O D.K (k + k + 1))} (U : IsUnobstructed�
 
 theorem ok_block_weight (U : IsUnobstructed₃ 𝔶 S) (b) : Ok S (RankInduction₂.blk D b).wt 𝔶 := ⟨U, fun _ => U.at_of_std (b := b) ⟨fun _ _ _ => rfl, fun _ h => h.elim⟩⟩
 
-theorem noeth_of_sheet (U : IsUnobstructed₃ 𝔶 S) {𝔠 : Cond D.K} (a : 𝔠.At 𝔶) (N : IsNoetherianRing (_ ⧸ hecke (Cond.locus {} 𝔶 S))) : IsNoetherianRing (_ ⧸ hecke (𝔠.locus 𝔶 S)) := by
-  have e {r} (h : 𝔠.Eqn O (uS O D.K n).toLoc r) : mkₐ O (𝔠.ideal O (uS O D.K n).toLoc) r = 0 := eq_zero_iff_mem.2 h.mem
-  exact FlaggedLoci.noeth (Ideal.comap_mono (locus_mono (𝔠 := cnd (fun _ _ => none) fun _ => ∅) ((ideal_le.2 ⟨e .w, fun v g i k o => e (.tri v g i k o), fun v g i => sub_eq_zero.1 (e (.chr v g i)),
-    fun v g j h => e (.tors v g j h), by simp, by simp [Across]⟩).trans (ker_mk (O := O) _).le) le_rfl U U ⟨by simp [cnd], fun _ h => h.elim⟩ a)) N
-
 theorem distant_up {J : Ideal (𝕋 O D.K n)} {Y} [N : IsNoetherianRing (_ ⧸ hecke Y)] (q : Nice Y 𝔭 𝔶) (hp : (p : 𝒰 O D.K n) ∉ 𝔭) {π : CharacterOrdering D n} (sq : π * π = 1)
     (l : J ≤ (hecke 𝔭).comap (permuteCharacters O π)) {ι : Type} [Fintype ι] (d : ι → _) (t : ∀ i, d i ∈ Tan (mkₐ O 𝔭) Y)
     (H : ∀ (a : ι → _ ⧸ 𝔭) (φ : 𝒰 O D.K n →ₐ[O] DualNumber (_ ⧸ 𝔭)), (∀ r, (φ r).fst = mkₐ O 𝔭 r) → (∀ r, (φ r).snd = ∑ i, a i * d i r) → Y ≤ RingHom.ker φ →

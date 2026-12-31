@@ -16,9 +16,6 @@ instance (A : Type) [CommRing A] (p : ℕ) [Fact p.Prime] [CharP A p] : Algebra 
 
 def toF {A : Type} (p : ℕ) (a : A) : FrobeniusAlgebra₂ A p := a
 
-theorem algebraMap_frobeniusAlgebra (A : Type) [CommRing A] (p : ℕ) [Fact p.Prime] [CharP A p] (a : A) :
-    (algebraMap A (FrobeniusAlgebra₂ A p) a : A) = a ^ p := rfl
-
 theorem key {A : Type} [CommRing A] [IsNoetherianRing A] [IsReduced A] (p : ℕ) [Fact p.Prime]
     [CharP A p] (hF : IsFrobeniusFinite A p) (I : Ideal A) (n : ℕ) :
     ∃ N, ∀ a : A, a ^ p ∈ I ^ N → a ∈ I ^ n := by

@@ -15,8 +15,6 @@ variable {p : ℕ} [Fact p.Prime] {O : Type} [CommRing O] [IsScal p O] {D : Sett
 def turnLoc {R : Type} [CommRing R] (ζ : R) (P : Loc D.K n R) : Loc D.K n R :=
   ⟨P.toPar.swap D, P.t, fun v g => unipotentConj P.t (turnMat D ζ P.t v) (P.c v g)⟩
 
-theorem turnLoc_toLoc {R : Type} [CommRing R] (ζ : R) (P : Sol D.K n R) : (P.turn D ζ).toLoc = turnLoc ζ P.toLoc := rfl
-
 section maps
 variable {R R' : Type} [CommRing R] [CommRing R'] (f : R →+* R')
 
@@ -42,12 +40,6 @@ theorem turnLoc_map (ζ : R) (P : Loc D.K n R) : (turnLoc ζ P).map f = turnLoc 
   · funext v g; simp only [turnLoc, Loc.map_c, Loc.map_t]
     rw [map_uconj P.t f, turnMat_map]; rfl
 
-theorem Loc.co_map' (P : Loc D.K n R) (a) : (P.map f).co a = f (P.co a) := by
-  rcases a with (_ | ⟨v, g, i⟩) | j | ⟨v, g, a⟩
-  · rfl
-  · simp [Loc.co, Par.co]
-  · rfl
-  · simp only [Loc.co, Loc.map_c]; exact val_map f _ a
 end maps
 
 section local_
@@ -87,14 +79,6 @@ theorem turn_co_mem (P : Sol D.K n B) (hP : ∀ a, P.co a ∈ maximalIdeal B) {�
       simp only [El.map_y]; rw [turnMat_map, (residue_eq_zero_iff _).2 hζ, turnMat_zero]; rfl
     rw [← val_map, map_groupMul P.t, h0, map_residue_eq_one_of_coord_mem _ fun a => hP (.j v a), one_groupMul, val_one]
 end local_
-
-theorem coord_universalLocal (a) : (uL O D.K n).co a = Ser.X O a := by
-  rcases a with (_ | ⟨v, g, i⟩) | j | ⟨v, g, (⟨i, k⟩ | j)⟩
-  · rfl
-  · simp [uL, Loc.co, Par.co, Loc.of, Par.of]
-  · rfl
-  · simp [uL, Loc.co, Loc.of, ElementCoordinate.val, ElementCoordinate.of]
-  · rfl
 
 theorem coord_universalSolution (a) : (uS O D.K n).co a = Ser.X O a := by
   rcases a with ((_ | ⟨v, g, i⟩) | j | ⟨v, g, (⟨i, k⟩ | j)⟩) | ⟨g, (⟨i, k⟩ | j)⟩ | ⟨v, i⟩ | ⟨v, (⟨i, k⟩ | j)⟩

@@ -74,19 +74,4 @@ def hol : Subalgebra C (Chars p σ → C) where
     rw [MvPowerSeries.coeff_mul]
     exact IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (abs_nonneg _) fun _ _ => (norm_mul_le_of_le (a1 _) (b1 _)).trans (le_abs_self _)
 
-theorem holOn_tsum {c : ι → C} (c1 : ∀ i, ‖c i‖ ≤ 1) (c0 : Tendsto c cofinite (𝓝 0)) {y : ι → Chars p σ → C}
-    (h : ∀ r : ℝ, 0 < r → r < 1 → ∃ M : ℝ, ∀ i, ∃ a : MvPowerSeries σ C, (∀ n, ‖a.coeff n‖ * r ^ n.degree ≤ M) ∧
-      ∀ ξ ∈ X, (∀ j, ‖coord ξ j‖ ≤ r) → y i ξ = ev a ξ) : HolOn X fun ξ => ∑' i, c i * y i ξ := holOn_iff.2 fun u u0 u1 => by
-  have : IsUltrametricDist C := .of_normedAlgebra (PadicAlgCl p)
-  choose M a a1 a2 using h _ u0 u1
-  choose b b1 b2 using fun i => exists_rescale u (a i)
-  simp only [← b1] at a1
-  have le (i m) : ‖c i * (b i).coeff m‖ ≤ |1 * M| := (norm_mul_le_of_le (c1 i) (a1 i m)).trans (le_abs_self _)
-  have hs (m) : Summable fun i => c i * (b i).coeff m :=
-    NonarchimedeanAddGroup.summable_of_tendsto_cofinite_zero (c0.zero_mul_isBoundedUnder_le (isBoundedUnder_of ⟨M, (a1 · m)⟩))
-  obtain ⟨s, hs⟩ : ∃ s : MvPowerSeries σ C, ∀ m, HasSum (fun i => c i * (b i).coeff m) (s.coeff m) := Classical.skolem.1 hs
-  refine ⟨s, ⟨_, fun m => norm_hasSum_le (hs m) (abs_nonneg _) (le · m)⟩, fun χ hχ χ' e =>
-    ((hasSum_ev_of_coeff (a := fun i => c i • b i) (abs_nonneg _) le hs χ').congr_fun fun i => ?_).tsum_eq⟩
-  rw [ev_smul, ← b2 i _ _ e, a2 i χ hχ fun s => by simpa [e] using mul_le_of_le_one_right u0.le (coord_lt χ' s).le]
-
 end ArtinSoluble.P.Disc

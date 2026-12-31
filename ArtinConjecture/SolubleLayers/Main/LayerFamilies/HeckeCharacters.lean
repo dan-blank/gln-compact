@@ -93,13 +93,6 @@ theorem psiEta_char : Z.IsChar (grpM G) .univ (psiEta η) := Z.PadicHeckeCharact
   ⟨fun g hg => (continuousAt_const.congr ((eta_loc hη hg).mono fun _ e => congrArg Units.val e.symm)).continuousWithinAt, by simp [xi_one],
     fun a x b y => by simp [ArtinGalois.Fam.F0.xi, G.A.isW.hom a x b y], by simp⟩
 
-theorem psiEta_small {g} (hg : g ∈ grpM G) : ‖psiEta η g - 1‖ < 1 := by
-  rw [show psiEta η g - 1 = psi G g * (η (G.A.xi g) - 1) + (psi G g - 1) by rw [psiEta]; ring]
-  refine (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt ?_ (G.A.prop g hg))
-  rw [norm_mul, Z.PadicHeckeCharacter.char_norm (open_M G) (psi_char G) hg, one_mul]
-  exact C.GaussSum.norm_sub_one_lt (p := B.p) (n := n) (by rw [← map_natCast (algebraMap ℚ_[B.p] _), norm_algebraMap']; exact Padic.norm_p_lt_one)
-    (congrArg Units.val (hη _))
-
 omit hη in
 theorem mem_M_iff (le : G.D.K ≤ G'.D.K) {g} (hg : g ∈ Gal G'.D.K) : g ∈ Gal (G'.D.K ⊔ G'.A.M) ↔ g ∈ grpM G :=
   (mem_M G' hg le_rfl).trans (mem_galois_sup_iff G (FrobeniusInertiaGalois₂.Gal_anti le hg)).symm

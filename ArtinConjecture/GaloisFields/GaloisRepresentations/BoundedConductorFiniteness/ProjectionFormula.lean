@@ -23,10 +23,6 @@ theorem hom_tr (hA : WDa) {x : LocalCorrespondence.LF} {n n' m : ℕ} {V : WD x 
 theorem hom_symm (hA : WDa) {x : LocalCorrespondence.LF} {n m : ℕ} (V : WD x n) (U : WD x m) : hom V U = hom U V :=
   ((hA x).2.2.1 n m V U).1
 
-theorem hom_tr' (hA : WDa) {x : LocalCorrespondence.LF} {n m m' : ℕ} (V : WD x n) {U : WD x m} {U' : WD x m'} (h : U.tr = U'.tr) :
-    hom V U = hom V U' := by
-  rw [hom_symm hA, hom_tr hA h, hom_symm hA]
-
 theorem hom_one (hA : WDa) (hB : WDb) {x : LocalCorrespondence.LF} {n m l : ℕ} (V : WD x n) (U : WD x m) (T : WD x l)
     (hT : T.tr = fun w => V.tr w * U.tr w⁻¹) (o : WD x 1) (ho : o.tr = 1) : hom V U = hom T o := by
   obtain ⟨U', hU'⟩ := exists_of_oneClass ((WeilDeligneDictionary.ops x).2.2.2.1 m U)

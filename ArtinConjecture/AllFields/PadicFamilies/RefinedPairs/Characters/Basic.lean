@@ -29,13 +29,6 @@ instance nontrivial_periodRing₂ : Nontrivial (EichlerShimuraIwahori.BQ p) := b
 def mkChar (χ : F.H →* (Qp p)ˣ) (c : Continuous fun g => (χ g).val) : F.H →ₜ* (Qp p)ˣ :=
   ⟨χ, Units.continuous_iff.2 ⟨c, (c.comp continuous_inv).congr fun g => by simp⟩⟩
 
-theorem isRepL_extend (ρ : F.H →ₜ* GL (Fin n) (Qp p)) : IsRepL F.H (F.extend ρ) := by
-  refine ⟨F.isOpen, fun a ha b hb => ?_, continuousOn_iff_continuous_restrict.2 ?_⟩
-  · lift a to F.H using ha
-    lift b to F.H using hb
-    simp only [← Subgroup.coe_mul, extend_coe, map_mul]
-  · exact (Units.continuous_val.comp ρ.continuous).congr fun g => congrArg Units.val (extend_coe ρ g).symm
-
 theorem isRepL_charRep (χ : F.H →ₜ* (Qp p)ˣ) : IsRepL F.H (F.charRep χ) := by
   refine isLocalRep_diagonal_iff.2 ⟨F.isOpen, fun _ => ⟨fun a ha b hb => ?_, continuousOn_iff_continuous_restrict.2 ?_⟩⟩
   · lift a to F.H using ha
@@ -46,12 +39,6 @@ theorem isRepL_charRep (χ : F.H →ₜ* (Qp p)ˣ) : IsRepL F.H (F.charRep χ) :
 theorem rd (F : Base p) : EichlerShimuraIwahori.ResidueFieldDegreeDivides F.H F.f := PeriodModule.UnitValueMap.residueDegree_of_frobenius F.frob.2 F.f_pos F.deg_frob
 
 instance finite_quotient (F : Base p) : Finite (Γ p ⧸ F.H) := F.H.quotient_finite_of_isOpen F.isOpen
-
-theorem sameK_iff (γ δ : Γ p) : Classicality.SameFixedFieldEmbedding F.H γ δ ↔ (γ : Γ p ⧸ F.H) = δ := by
-  rw [QuotientGroup.eq]
-  conv_rhs => rw [← PeriodModule.FrobeniusSlopePoint.fix_eq F.isOpen]
-  simp only [IntermediateField.mem_fixingSubgroup_iff, IntermediateField.mem_fixedField_iff]
-  exact forall₂_congr fun a _ => eq_comm.trans γ.symm_apply_eq.symm
 
 theorem exists_weight {χ : LRep p 1} (hc : Crys H χ) (γ : Γ p) :
     ∃ k : ℤ, PhiModuleTheory.T.DBs χ γ ![k] ∧ HasHT H χ γ {k} ∧ IsSen χ γ (X - C (k : Qp p)) := by
@@ -97,9 +84,6 @@ theorem weight_mul (χ ψ : F.H →ₜ* (Qp p)ˣ) (γ : Γ p) : F.weight (χ * �
 theorem weight_inv (χ : F.H →ₜ* (Qp p)ˣ) (γ : Γ p) : F.weight χ⁻¹ γ = -F.weight χ γ := by
   rw [eq_neg_iff_add_eq_zero, ← weight_mul, inv_mul_cancel, weight_one]
 
-theorem weight_coset (χ : F.H →ₜ* (Qp p)ˣ) (γ : Γ p) (g : F.H) : F.weight χ (γ * g) = F.weight χ γ :=
-  weight_eq (((lawSMain p).dep _ _ _ _ _ (isRepL_charRep χ) g g.2).2 (isSen_weight χ γ))
-
 theorem exists_of_crys {θ : Γ p → (Qp p)ˣ} (le : F.H ≤ H) (hc : Crys H (dgL fun _ : Fin 1 => θ))
     (wt : ∀ γ, HasHT H (dgL fun _ : Fin 1 => θ) γ {a γ}) : ∃ χ x, F.IsCrysChar χ a x ∧ ∀ g, χ g = θ g := by
   obtain ⟨m, c⟩ := (isLocalRep_diagonal_iff.1 hc.1).2 0
@@ -138,9 +122,6 @@ theorem weights_charRep_of_isCrysChar (h : F.IsCrysChar χ a x) (γ : Γ p) : Ph
 
 theorem hasHodgeTateWeights_charRep_of_isCrysChar (h : F.IsCrysChar χ a x) (γ : Γ p) : HasHT F.H (F.charRep χ) γ {a γ} := by
   simpa using ((PhiModuleTheory.T.deRhamBasis_laws p).hb _ _ _ _ (h.weights_charRep_of_isCrysChar γ)).has h.crys.1
-
-theorem coset (h : F.IsCrysChar χ a x) (γ : Γ p) (g : F.H) : a (γ * g) = a γ := by
-  simpa [h.weight] using weight_coset χ γ g
 
 theorem ne_zero (h : F.IsCrysChar χ a x) : x ≠ 0 := fun e => ((EichlerShimuraIwahori.laws_holds p).unit _ _ _ _ _ h.root).ne_zero (by rw [e, map_zero])
 
@@ -187,81 +168,7 @@ theorem unramified (h : F.IsCrysChar χ 0 x) (g : F.H) (d : Deg g.val 0 0) : χ 
 
 theorem apply_frob (h : F.IsCrysChar χ 0 x) : (χ F.frob).val = x := ((isCrysChar_of_unramified h.unramified).unique h).2
 
-theorem eq_of_frob (hχ : F.IsCrysChar χ a x) (hψ : F.IsCrysChar ψ a y) (e : χ F.frob = ψ F.frob) : χ = ψ := by
-  have h := hχ.mul hψ.inv
-  rw [add_neg_cancel] at h
-  refine DFunLike.coe_injective ((map_continuous χ).ext_on F.dense_weil (map_continuous ψ) ?_)
-  rintro _ ⟨i, m, d, rfl⟩
-  simp only [map_mul, map_pow, e, show χ i = ψ i from mul_inv_eq_one.1 (h.unramified i d)]
-
-theorem eq_iff (hχ : F.IsCrysChar χ a x) (hψ : F.IsCrysChar ψ b y) : χ = ψ ↔ a = b ∧ x = y := by
-  refine ⟨fun e => hχ.unique (e ▸ hψ), ?_⟩
-  rintro ⟨rfl, rfl⟩
-  have h := hχ.mul hψ.inv
-  rw [add_neg_cancel, mul_inv_cancel₀ hχ.ne_zero] at h
-  exact hχ.eq_of_frob hψ (mul_inv_eq_one.1 (Units.ext h.apply_frob))
-
-theorem norm (hχ : F.IsCrysChar χ a x) : ‖x‖ ^ F.d = ‖(p : Qp p)‖ ^ (F.f * ∑ᶠ τ : Γ p ⧸ F.H, a τ.out) := by
-  let := Fintype.ofFinite (Γ p ⧸ F.H)
-  have := PeriodModule.CharacterWeightSlope.slope_w (EichlerShimuraIwahori.slope1T p) F.isOpen (rd F) hχ.crys hχ.root
-    (T := Finset.univ.map ⟨fun τ : Γ p ⧸ F.H => τ.out, Quotient.out_injective⟩) (fun δ => ?_) a (fun δ δ' e => ?_) hχ.weights_charRep_of_isCrysChar
-  · rw [Finset.card_map, Finset.sum_map] at this
-    rwa [finsum_eq_sum_of_fintype, d, Subgroup.index, Nat.card_eq_fintype_card]
-  · refine ⟨(δ : Γ p ⧸ F.H).out, ⟨Finset.mem_map.2 ⟨δ, Finset.mem_univ _, rfl⟩, by simp [sameK_iff]⟩, fun γ ⟨h, e⟩ => ?_⟩
-    obtain ⟨τ, -, rfl⟩ := Finset.mem_map.1 h
-    simp [(sameK_iff _ _).1 e]
-  · simpa using (hχ.coset δ ⟨_, QuotientGroup.eq.1 ((sameK_iff _ _).1 e)⟩).symm
-
-theorem exists_period (h : F.IsCrysChar χ a x) : ∃ y : EichlerShimuraIwahori.BQ p, IsUnit y ∧ (∀ g : F.H, (χ g).val • algClosureTensorMap (σB g.val) y = y) ∧
-    (algClosureTensorMap (φB (p := p)))^[F.f] y = x • y := by
-  obtain ⟨W, h1, h2⟩ := h.root
-  refine ⟨W.val 0 0, Matrix.det_fin_one W.val ▸ Matrix.isUnits_det_units W, fun g => ?_, ?_⟩
-  · have := congrFun₂ (h1 g g.2) 0 0
-    rwa [act, Matrix.mul_apply, Fin.sum_univ_one, Matrix.map_apply, charRep_apply, ← Algebra.smul_def] at this
-  · have := congrFun₂ h2 0 0
-    rwa [Matrix.mul_apply, Fin.sum_univ_one, Matrix.map_apply, Matrix.map_apply, mul_comm, ← Algebra.smul_def] at this
-
-theorem phi_period (h : F.IsCrysChar χ a x) {y : EichlerShimuraIwahori.BQ p} (gal : ∀ g : F.H, (χ g).val • algClosureTensorMap (σB g.val) y = y) :
-    (algClosureTensorMap (φB (p := p)))^[F.f] y = x • y := by
-  obtain ⟨v, u, h1, h2⟩ := h.exists_period
-  obtain ⟨c, rfl⟩ : v ∣ y := u.dvd
-  have : (algClosureTensorMap (φB (p := p)))^[F.f] c = c := (EichlerShimuraIwahori.fixPhi p _ _ F.isOpen (rd F)).1 c fun g hg => u.mul_left_cancel (by
-    have := gal ⟨g, hg⟩
-    rwa [map_mul, ← smul_mul_assoc, h1] at this)
-  rw [iterate_map_mul, h2, this, smul_mul_assoc]
-
-theorem exists_period_plus (h : F.IsCrysChar χ a x) (pos : ∀ γ, 0 ≤ a γ) : ∃ y ∈ plus p, IsUnit y ∧
-    (∀ g : F.H, (χ g).val • algClosureTensorMap (σB g.val) y = y) ∧ (algClosureTensorMap (φB (p := p)))^[F.f] y = x • y := by
-  obtain ⟨y, m, u, gal⟩ := exists_unit_plus h.crys h.hasHodgeTateWeights_charRep_of_isCrysChar pos
-  have gal (g : F.H) : (χ g).val • algClosureTensorMap (σB g.val) y = y := charRep_apply χ g 0 0 ▸ gal g g.2
-  exact ⟨y, m, u, gal, h.phi_period gal⟩
-
 end IsCrysChar
-
-theorem exists_single (τ : Γ p ⧸ F.H) : ∃ χ x, F.IsCrysChar χ (fun γ => if (γ : Γ p ⧸ F.H) = τ then 1 else 0) x := by
-  obtain ⟨δ, rfl⟩ := QuotientGroup.mk_surjective τ
-  let K := IntermediateField.fixedField F.H
-  have : FiniteDimensional ℚ_[p] K := (InfiniteGalois.isOpen_iff_finite K).1 (by rw [PeriodModule.FrobeniusSlopePoint.fix_eq F.isOpen]; exact F.isOpen)
-  obtain ⟨θ, c, -, w⟩ := PeriodModule.CharacterWeightSlope.wt1 (IntermediateField.normalClosure ℚ_[p] K (Qp p)) F.H F.isOpen
-    (fun x hx γ => (γ.toAlgHom.comp K.val).fieldRange_le_normalClosure ⟨⟨x, fun g => hx g g.2⟩, rfl⟩) δ
-  refine (exists_of_crys le_rfl c fun γ => ?_).imp fun _ => Exists.imp fun _ => And.left
-  have := ((PhiModuleTheory.T.deRhamBasis_laws p).hb _ _ _ _ (w γ)).has c.1
-  have e := sameK_iff (F := F) γ δ
-  unfold Classicality.SameFixedFieldEmbedding at e
-  simp only [e] at this
-  simpa [PeriodModule.chL] using this
-
-theorem eq_sum_single [Fintype (Γ p ⧸ F.H)] (ha : ∀ γ, ∀ g ∈ F.H, a (γ * g) = a γ) :
-    a = ∑ τ : Γ p ⧸ F.H, a τ.out • fun γ : Γ p => if (γ : Γ p ⧸ F.H) = τ then (1 : ℤ) else 0 := by
-  ext γ
-  obtain ⟨g, e⟩ := QuotientGroup.mk_out_eq_mul F.H γ
-  simp [e, ha]
-
-theorem exists_isCrysChar (ha : ∀ γ, ∀ g ∈ F.H, a (γ * g) = a γ) : ∃ χ x, F.IsCrysChar χ a x := by
-  let := Fintype.ofFinite (Γ p ⧸ F.H)
-  choose χ x h using F.exists_single
-  rw [eq_sum_single ha]
-  exact ⟨_, _, .prod _ fun τ => (h τ).zpow _⟩
 
 end Base
 end ArtinAllFields.SL.Loc

@@ -75,9 +75,6 @@ theorem deg_ne (e : LocalCorrespondence.Ext x y) {k : ℕ} (hq : y.q = x.q ^ k) 
   have : y.q < y.q ^ 2 := by nlinarith
   omega
 
-theorem deg_open : IsOpen {w : x.W | LocalCorrespondence.LF.deg w = 0} :=
-  (isOpen_discrete {d : Multiplicative ℤ | d.toAdd = 0}).preimage (continuous_snd.comp continuous_subtype_val)
-
 def uW (z : ℂˣ) : WD x 1 where
   ρ := { toFun := fun w => (BaseChangeFibres.unramifiedCharacter z w : ℂ) • (1 : LocalCorrespondence.Mat 1)
          map_one' := by simp

@@ -65,16 +65,4 @@ theorem Cover.blk_mem {V : ValuationSubring K} {s₀} (e : pminor G = a s₀) (h
     (i := i) (by rintro rfl; exact hθ h1) J
   rw [← e, h1]; congr 1; ext a b; simp [blk, h.push, hs]
 
-theorem Cover.bracket_principalMinor_block_ne_zero (ha : ∀ s x y, x ≠ y → br (a s) x y ≠ 0) (hσ : Fintype.card σ = Nat.card φ.ker)
-    (θ : φ.ker →* K) (x y) (n : x ≠ y) : br (pminor (blk G' s θ)) x y ≠ 0 := by
-  have : Nontrivial (Q × H) := ⟨x, y, n⟩
-  obtain ⟨η, bij, -⟩ := exists_chars K h.prime
-  have e : φ.ker ≃ σ := Fintype.equivOfCardEq (by rw [hσ, Nat.card_eq_fintype_card])
-  obtain ⟨f, hf⟩ := Connected.perm (a := fun i => a (e i)) (b := fun i => pminor (blk G' s (η i))) (fun _ => a1 _)
-    (fun _ => pminor_empty _) (fun t => by rw [h.prod_blk hs bij.1, artin, ← e.prod_comp]) fun i =>
-      connected_of_bracket_ne_zero (a1 _) fun X ⟨u, hu⟩ ⟨v, hv⟩ =>
-        ⟨u, hu, v, mem_compl.1 hv, ha _ _ _ (ne_of_mem_of_not_mem hu (mem_compl.1 hv))⟩
-  obtain ⟨i, rfl⟩ := bij.2.comp f.surjective θ
-  rw [Function.comp_apply, hf]; exact ha _ x y n
-
 end ArtinSoluble.G.Can

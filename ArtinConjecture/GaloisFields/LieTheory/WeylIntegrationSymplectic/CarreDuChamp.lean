@@ -63,9 +63,6 @@ lemma eulerOperator_antisymmetrizedPower (j i : Fin n) (k : ℤ) : E j (aa i k) 
   rw [cc, aa, map_sub, eulerOperator_variablePow, eulerOperator_variablePow, smul_add]
   by_cases h : j = i <;> simp [h, sub_eq_add_neg, neg_smul]
 
-lemma Qm_zero_eq_two_mul : (SymmetrizedPowerSum 0 : Lr n) = 2 * n := by
-  simp only [SymmetrizedPowerSum, cc_zero, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]; ring
-
 lemma Qm_neg_eq (k : ℤ) : (SymmetrizedPowerSum (-k) : Lr n) = SymmetrizedPowerSum k := by simp only [SymmetrizedPowerSum, cc_neg]
 
 lemma carreDuChamp_symmetrizedPowerSum (m l : ℤ) : B (SymmetrizedPowerSum m : Lr n) (SymmetrizedPowerSum l) = ((m * l : ℤ) : ℂ) • (SymmetrizedPowerSum (m + l) - SymmetrizedPowerSum (m - l)) := by

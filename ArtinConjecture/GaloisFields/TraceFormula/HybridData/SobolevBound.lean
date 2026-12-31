@@ -7,24 +7,6 @@ noncomputable section
 namespace ArtinGaloisProofs.a12_l7n_exp7
 open ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities ArtinGalois.AsaiFamilyMasses ArtinGalois.SliceCentralCharacter ArtinGalois.EllipticWhittakerLocal DworkFamily.St ArtinGalois.FieldTowers ArtinGalois.AW ArtinGalois.PW ArtinGalois.AW.Places ArtinGalois.BaseChangeLemmaOfInputs ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par ArtinGalois.AutomorphicHeckeAnalysis.L8
 
-section
-variable {k : Fld} [NumberField k] [IsCMField k] {k' L K : Fld} [NumberField K] [NumberField L] {hS : Setting k k' L K}
-  {T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS} {gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants} {g : GlobalChoices k} {n : ℕ} {O : ℝ} {κ : ℕ} {Tw : Tower2 k}
-
-theorem datum_testFunction_eq (S : Sys T Tw n gc g κ O) (hW : ArtinGalois.AutomorphicHeckeAnalysis.L9.SysW S) (i : ArtinGalois.PW.Fam Tw) (μ : (places k).P →₀ ℕ)
-    (hμ : IsSupportedOffS T Tw n gc μ) (s : RamanujanSelberg.G k (2 * n + 1)) (hs : g.InAdelicSymmetricSpace s) : (ArtinGalois.AutomorphicHeckeAnalysis.L9.DsW S i μ).Φ s = S.Φf i μ s := by
-  obtain ⟨-, E, hE⟩ := hW
-  have hx : ∃ x, ArtinGalois.AutomorphicHeckeAnalysis.L9.EOk S x := ⟨E, hE⟩
-  have h1 : ArtinGalois.AutomorphicHeckeAnalysis.L9.E0 S = hx.choose.1 := by unfold ArtinGalois.AutomorphicHeckeAnalysis.L9.E0; rw [dif_pos hx]
-  have h2 : ArtinGalois.AutomorphicHeckeAnalysis.L9.T0 S = hx.choose.2 := by unfold ArtinGalois.AutomorphicHeckeAnalysis.L9.T0; rw [dif_pos hx]
-  have hex : ∃ D, ArtinGalois.AutomorphicHeckeAnalysis.L9.IsStandardLocalDatum S (ArtinGalois.AutomorphicHeckeAnalysis.L9.E0 S) (ArtinGalois.AutomorphicHeckeAnalysis.L9.T0 S) i μ D := by
-    rw [h1, h2]; exact hx.choose_spec.2.2.2.2.2.2 i μ hμ
-  unfold ArtinGalois.AutomorphicHeckeAnalysis.L9.DsW
-  rw [dif_pos hex]
-  obtain ⟨f, -, -, hP, -⟩ := hex.choose_spec
-  exact (hP.1 s hs).symm
-end
-
 section conj
 variable {k : Fld} [NumberField k] [IsCMField k] (g : GlobalChoices k) {N : ℕ}
 

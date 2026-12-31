@@ -157,17 +157,5 @@ structure IsGraded {U : Type} [AddCommGroup U] [Module (Qp p) U] {r : ℕ} (H : 
   exp : ∀ c ∈ Z1 H ρ, ∀ ν, ImExp H ρ (idem p f (ν + n)) c → ∀ ν' ≠ ν, κ c ν' = 0
   expStar : ∀ c ∈ Z1 H ρ, ∀ ν, κ c ν = 0 → KerExpStar H ρ (idem p f (ν + n)) c
 
-def PadicPeriodTheorem : Prop :=
-  7 ≤ p → ∀ f, 0 < f → ∀ (C : Type) [NormedField C] [NormedAlgebra (Qp p) C] (B : Boundary p C)
-    (H : Subgroup (Γ p)) (σ : Type) [Fintype σ] (π : Γ p → σ → ℤ_[p]) (ℓ : σ → ℚ_[p])
-    (U : Type) [AddCommGroup U] [Module (Qp p) U] [Module.Finite (Qp p) U] (ρ : Γ p → Module.End (Qp p) U)
-    (r : ℕ), IsExt f H → IsHom H π → (∀ g ∈ H, ∑ i, ℓ i * π g i = logEps g) → IsRep H ρ →
-    f * r = H.index * Module.finrank (Qp p) U →
-    ∃ h : (Chars p σ → Γ p → U) → ZMod f → Fin r → MvPowerSeries σ B.F, (∀ c ν i, Bdd (h c ν i)) ∧
-      ∀ χ, ∃ (g : ZMod f → GL (Fin r) B.F) (κ : ℕ → (Γ p → U) →ₗ[Qp p] ZMod f → Fin r → Qp p),
-        (∀ᶠ n in atTop, IsGraded H (twist ρ (along π (B.θ ℓ n * χ))) n (κ n)) ∧
-        ∀ c, IsFamily H π ρ c → ∀ ν i, B.Takes atTop (∑ j, g ν i j * ev (h c ν j) χ) fun n =>
-          algebraMap _ C (κ n (c (B.θ ℓ n * χ)) ν i)
-
 end
 end ArtinSoluble.P

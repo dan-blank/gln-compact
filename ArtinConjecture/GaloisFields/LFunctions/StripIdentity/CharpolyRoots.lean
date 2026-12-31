@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.LocalMeans.StripIdentity
+import ArtinConjecture.GaloisFields.Statements.LocalMeans.LocalValuesStrip
 import ArtinConjecture.GaloisFields.PadicHodgeTheory.Slopes.PowersInOpenSubgroup
 set_option autoImplicit false
 open Complex Polynomial Matrix

@@ -66,7 +66,6 @@ variable (g h g' h' : GL (Fin N) K) (u u' : J → Kˣ) (w w' : Equiv.Perm J) (σ
 
 @[simp] theorem entry_coord (i j : Fin N) (b a) : entry F i j (Hol.coord _ b a) = Hol.coord _ (b, i, j) a := pull_coord (mor_entry i j) (fun _ => rfl) a
 @[simp] theorem legAt_coord (j : J) (a) : legAt Λ j (Hol.coord _ 0 a) = Hol.coord _ j a := pull_coord (mor_legAt j) (fun _ => rfl) a
-theorem prY_coord (i a) : prY Λ N (Hol.coord _ i a) = Hol.coord _ (.inl i) a := pull_coord Disc.isMor_fst (fun _ => rfl) a
 theorem prP_coord (j a) : prP Λ N (Hol.coord _ j a) = Hol.coord _ (.inr j) a := pull_coord Disc.isMor_snd (fun _ => rfl) a
 
 theorem mapsTo_entry (i j : Fin N) : Set.MapsTo (Pt.comap (entry F i j)) (spec _) (spec _) := Hol.mapsTo_pull (mor_entry i j)

@@ -91,8 +91,6 @@ theorem img_norm_eq {l : Ql B.p} (hl : l ≠ 0) :
 theorem img_norm_one : (fun a => (1 : ℂ) * B.iC a) '' {a : Ql B.p | ‖a‖ = 1} = {b : ℂ | ‖B.iC.symm b‖ = 1} := by
   simpa using img_norm_eq (B := B) (l := 1) one_ne_zero
 
-theorem gE_eq {V : Type} [AddCommGroup V] [Module ℂ V] (T : Module.End ℂ V) (P : Set ℂ) : gE T P = gp T P := rfl
-
 theorem unitPart_eq {V : Type} [AddCommGroup V] [Module (Ql B.p) V] (T : Module.End (Ql B.p) V) :
     unitPart T = gp T {a : Ql B.p | ‖a‖ = 1} := by
   rw [unitPart, gp, iSup_subtype]

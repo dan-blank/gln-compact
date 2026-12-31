@@ -71,12 +71,6 @@ def pF : RamanujanSelberg.G k r →* GL (Fin r) (FiniteAdelesOfField₂ k) := Ge
 def gI : GL (Fin r) (InfiniteAdeles k) →* RamanujanSelberg.G k r := Units.map eI
 def gF : GL (Fin r) (FiniteAdelesOfField₂ k) →* RamanujanSelberg.G k r := Units.map eF
 
-theorem infinitePart_val (g : RamanujanSelberg.G k r) : (pI g).val = g.val.map adeleInfiniteProjection := rfl
-theorem finitePart_val (g : RamanujanSelberg.G k r) : (pF g).val = g.val.map adeleFiniteProjection := rfl
-
-theorem infinitePart_infiniteEmbed (x : GL (Fin r) (InfiniteAdeles k)) : pI (gI x) = x := Units.ext (infiniteMatrixEmbed_map_infinite _)
-theorem pF_gI_eq_one (x : GL (Fin r) (InfiniteAdeles k)) : pF (gI x) = 1 := Units.ext (infiniteMatrixEmbed_map_finite _)
-
 theorem decomp (g : RamanujanSelberg.G k r) : g = gI (pI g) * gF (pF g) := by
   apply Units.ext
   apply mat_ext

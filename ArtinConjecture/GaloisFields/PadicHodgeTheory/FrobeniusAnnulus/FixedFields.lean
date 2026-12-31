@@ -29,8 +29,6 @@ def piT (z : Fl p) : Fl p := z - 1
 
 def zr (z : Fl p) (j : ℕ) : Fl p := (iterateFrobeniusEquiv (Fl p) p j).symm z
 
-def VGe (z : Fl p) (k j : ℕ) (x : Fl p) : Prop := piT z ^ k ∣ x ^ p ^ j
-
 def InV (z : Fl p) (x : Fl p) : Prop :=
   ∃ c : ℕ → ℕ, ∀ N : ℕ, piT z ^ N ∣ x - ∑ n ∈ Finset.range N, ((c n : ℕ) : Fl p) * piT z ^ n
 
@@ -120,5 +118,4 @@ end ArtinGalois.CyclotomicTiltDescent
 namespace ArtinGalois.PadicHodgeTateDualityStatements
 def CircleCohomologyKilledByXAllPrimes : Prop := ∀ (q : ℕ) [Fact q.Prime], @ArtinGalois.CyclotomicTiltDescent.CircleCohomologyKilledByX q _
 def GammaSubOneOrderInverseAllPrimes : Prop := ∀ (q : ℕ) [Fact q.Prime], @ArtinGalois.CyclotomicTiltDescent.GammaSubOneOrderAndInverse q _
-def Gap178C : Prop := ∀ (q : ℕ) [Fact q.Prime], @ArtinGalois.CyclotomicTiltDescent.Gap178 q _
 end ArtinGalois.PadicHodgeTateDualityStatements

@@ -131,8 +131,6 @@ theorem identity_theorem_on_coset (p : ℕ) [Fact p.Prime] : @WeightSpaceBallCon
   ext x
   simpa [form_apply, logs, coord, mul_comm] using L.Chars.padicLog_char_pi χ x.toAdd
 
-theorem connectednessOfWeightLog_holds : ConnectednessOfWeightLog := fun _ => identity_theorem_on_coset
-
 theorem Conn.p92 (p : ℕ) [Fact p.Prime] : P9_2 p :=
   ArtinGaloisProofs.TranslateSeries.p92 (ArtinGaloisProofs.IdentityTheoremBalls.identity_theorem_of_connY (identity_theorem_on_coset p)) fun _ _ o h s => ⟨_, h.hasWt o s, fun _ k => (HasWt.wtHom_eq k).symm⟩
 end ArtinSoluble.X.CohomologyInFamilies

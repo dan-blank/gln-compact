@@ -65,9 +65,4 @@ def InertLatticeMeanOfParts : Prop := ∀ (F k : Type) [Field F] [NumberField F]
 def SplitLatticeMeanOfParts : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k],
   FacSt → LocalCorrespondence.LocalDataNonempty → WGauge1St → UniformGaugeCompactTranslate → X4avgSt → SplitZetaMeanExchange → X4gam2St → X4contSt → X4genSt → GammaIndependentOfMeasureDatum →
   SplitMeanCommutesAverage (F := F) (k := k) → SplitWhittakerOfAverage (F := F) (k := k) → SplitMeanIdentityLatticeLevels (F := F) (k := k)
-def LocalIdentityOfLatticeMeans : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k],
-  InertRootExchangeUnfolding (F := F) (k := k) → InertFoldingCoprime (F := F) (k := k) → InertMeanIdentityLatticeLevels (F := F) (k := k) →
-  SplitRootExchangeUnfolding (F := F) (k := k) → SplitFoldingCoprime (F := F) (k := k) → SplitMeanIdentityLatticeLevels (F := F) (k := k) →
-  TestAvgISt (F := F) (k := k) → TestAvgSSt (F := F) (k := k) →
-  ∀ (G : Glob F k) (m r' : ℕ), Odd (m + 1) → 2 * (r' + 1) < m + 1 → InertLocalIdentityUniform G m r' ∧ SplitLocalIdentityUniform G m r'
 end ArtinGalois.EllipticWhittakerLocal

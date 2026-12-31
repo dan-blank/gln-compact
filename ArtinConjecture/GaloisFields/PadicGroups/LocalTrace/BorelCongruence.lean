@@ -51,9 +51,6 @@ theorem mul_permutationMatrix_apply (w : Equiv.Perm (Fin n)) (g : GL (Fin n) x.K
   SymplecticTransfer.mul_permGL w g i j
 theorem Pm_inv_mul_apply₂ (w : Equiv.Perm (Fin n)) (g : GL (Fin n) x.K) (i j : Fin n) :
     ((PermutationMatrix₃ w)⁻¹ * g).val i j = g.val (w i) j := SymplecticTransfer.permGL_inv_mul w g i j
-theorem permutationMatrix_val₂ (w : Equiv.Perm (Fin n)) (i j : Fin n) : (PermutationMatrix₃ w : GL (Fin n) x.K).val i j = if i = w j then 1 else 0 := by
-  have := mul_permutationMatrix_apply w (1 : GL (Fin n) x.K) i j
-  rwa [one_mul, Units.val_one, Matrix.one_apply] at this
 theorem permutationMatrix_conj_apply (w : Equiv.Perm (Fin n)) (g : GL (Fin n) x.K) (i j : Fin n) :
     (PermutationMatrix₃ w * g * (PermutationMatrix₃ w)⁻¹).val i j = g.val (w.symm i) (w.symm j) := by
   have h : ((PermutationMatrix₃ w)⁻¹ * (PermutationMatrix₃ w * g * (PermutationMatrix₃ w)⁻¹) * PermutationMatrix₃ w).val (w.symm i) (w.symm j) = g.val (w.symm i) (w.symm j) := by

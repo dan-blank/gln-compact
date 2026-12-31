@@ -76,16 +76,6 @@ end sp
 abbrev Frm' {B : Base} {D : Datum B} {Uw : ∀ w : RamanujanSelberg.Pl D.K, Subgroup (GL (Fin D.N) (w.adicCompletion D.K))}
   {S : Set (RamanujanSelberg.Pl D.K)} {A : RamanujanSelberg.Pl D.K → Multiset ℂ} (M : CohomologyModelData D Uw S A) : Type :=
   AutomorphicCohomology.Frm (ArtinGalois.ArchimedeanStandardDatum.GiN D.K M.n) (AutomorphicCohomology.GfN D.K M.n) (ArtinGalois.ArchimedeanStandardDatum.ιN D.K M.n) (ArtinGalois.ArchimedeanStandardDatum.δN M.l)
-def C1 : Prop := CuspidalCohomologyHypothesesFlath → ∀ {B : Base} (D : Datum B) (wt : (D.K →+* ℂ) → Fin D.N → ℤ) {V : Type} [AddCommGroup V]
-  [Module ℂ V] (σ : Representation ℂ (GL (Fin D.N) D.K) V), ArtinGalois.RCt.IsWt wt σ →
-  ∀ U Uw S (f : RamanujanSelberg.Form D.K) (A : RamanujanSelberg.Pl D.K → Multiset ℂ) (hn : f.n = D.N), Lev D U Uw S → Sph f.φ →
-  (∀ w ∉ S, RamanujanSelberg.Sat w f.φ (A w)) → (∃ i, GeneralisedHeckeEigenspace₂ D U σ S A i ≠ ⊥) →
-  ∃ M : CohomologyModelData D Uw S A, ∀ i, ∃ E : HcV D U σ i →+ AutomorphicCohomology.coefficientCohomology M.a (AutomorphicCohomology.matRep M.Wl) (ArithmeticGroupCohomology.rationalToAdelicGL₅ D.K (M.n + 1)) i,
-    Function.Injective E ∧ (∀ (c : ℂ) x, E (c • x) = algebraMap ℂ M.T c • E x) ∧
-    (∀ x, x ∈ GeneralisedHeckeEigenspace₂ D U σ S A i ↔ E x ∈ X1 M i) ∧ (∀ y ∈ X1 M i, ∃ x, E x = y) ∧
-    ∀ w ∈ S, ∀ (t : FiniteAdelicGL₁₁ D) (tw : GL (Fin D.N) (w.adicCompletion D.K)) (φ : Rep.of (DiagonalInvariantFunctionsRep D U σ) ⟶ Rep.of (DiagonalInvariantFunctionsRep D U σ)),
-      (∀ w' : RamanujanSelberg.Pl D.K, w' ≠ w → comp D t w' = 1) → comp D t w = tw.val → IsDoubleCosetHeckeOperator₃ D U σ t φ →
-      ∃ ψ, IsLocalHeckeOperatorOnCoefficients M w tw ψ ∧ ∀ x, E (CohomologyEndomorphism₂ D U σ φ i x) = opW M ψ i (E x)
 def C4 : Prop := CuspidalCohomologyHypothesesFlath → ∀ {B : Base} (D : Datum B) Uw S A (M : CohomologyModelData D Uw S A) (i : ℕ),
   ∃ infl : AutomorphicCohomology.coefficientCohomology M.a (AutomorphicCohomology.matRep M.Wl) (ArithmeticGroupCohomology.rationalToAdelicGL₅ D.K (M.n + 1)) i →ₗ[M.T] AutomorphicCohomology.latticeCoefficientCohomology M.u.w M.u.Γ M.a' i,
     Set.InjOn infl (X1 M i) ∧ (∀ x ∈ X1 M i, infl x ∈ X2 M i) ∧
@@ -101,13 +91,4 @@ def C2a : Prop := CuspidalCohomologyHypothesesFlath → ∀ {B : Base} (D : Datu
 def C2b : Prop := CuspidalCohomologyHypothesesFlath → ∀ {B : Base} (D : Datum B) Uw S A (M : CohomologyModelData D Uw S A) (i : ℕ) (cl : Frm' M → AutomorphicCohomology.latticeCoefficientCohomology M.u.w M.u.Γ M.a' i)
   (hr : M.u.M.Y →ₗ[ℂ] Frm' M), AutomorphicCohomology.ClMap M.u.w M.u.Γ M.a' i cl → AutomorphicCohomology.HarmonicRepresentatives M.u.w M.u.d.g M.u.i hr →
   ∀ x ∈ X2 M i, ∃ y ∈ X3 M i, cl (hr y) = x
-def C3 : Prop := CuspidalCohomologyHypothesesFlath → ∀ {B : Base} (D : Datum B) U Uw S A (M : CohomologyModelData D Uw S A) (f : RamanujanSelberg.Form D.K) (hn : f.n = D.N)
-  (hS : S.Finite), Lev D U Uw S → Sph f.φ → (∀ w ∉ S, RamanujanSelberg.Sat w f.φ (A w)) →
-  (∀ i < D.β, X3 M i = ⊥) ∧ (∀ w ∈ S, ∀ tw, ∀ y ∈ X3 M D.β, M.u.M.π.asAlgebraHom (hkG M w tw) y ∈ X3 M D.β) ∧
-  ∀ σw : ∀ w : RamanujanSelberg.Pl D.K, LocalCorrespondence.Irr (LocalCorrespondence.lf w) D.N, (∀ w, Loc w (hn ▸ f.φ) (σw w)) →
-    ∃ e3 : X3 M D.β ≃ₗ[ℂ] (⨂[ℂ] w : hS.toFinset, Fix (σw w) (Uw w)),
-      ∀ (w : hS.toFinset) tw (Tw : Fix (σw w) (Uw w) →ₗ[ℂ] Fix (σw w) (Uw w)), IsLocalHeckeOperator (σw w) (Uw w) tw Tw →
-        ∀ y y' : X3 M D.β, (y' : M.u.M.Y) = M.u.M.π.asAlgebraHom (hkG M w.1 tw) y →
-          e3 y' = PiTensorProduct.map (Function.update (fun _ => LinearMap.id) w Tw) (e3 y)
-def Core2Of : Prop := C1 → C2a → C2b → C3 → C4 → ArtinGalois.CuspidalOccurrence.OccurrenceForSatakeEquivalentForm
 end ArtinGalois.HarmonicCochainModel

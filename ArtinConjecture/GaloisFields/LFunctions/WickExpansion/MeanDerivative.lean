@@ -94,10 +94,6 @@ lemma MB_lf_of_finite_support {a : B.P → ℂ} (ha : Fin' a) : IsMeasurableBoun
 lemma MB_Vf_of_finite_support {a : B.P → ℂ} (ha : Fin' a) : IsMeasurableBounded (W.NormalizedExponentialFunction i a) :=
   MB_cexp_comp ((MB_lf_of_finite_support W i ha).add (IsMeasurableBounded.const (-(pr a a / 2))))
 
-lemma integrable_of_MB {f : W.K → ℂ} [IsFiniteMeasure W.μK] (hf : IsMeasurableBounded f) : Integrable f W.μK := by
-  obtain ⟨h, M, hM⟩ := hf
-  exact Integrable.of_bound h.aestronglyMeasurable M (Eventually.of_forall hM)
-
 lemma fin_part (hM : MeanValueSeriesProperties.Mono) (hB : B.toPlaces.HasBoundedNormMultiplicity) (t : ℝ) (a : B.P → ℂ) : Fin' (part 0 t a) :=
   ((hM B.toPlaces hB).2.1 t).1.subset fun p hp => by
     simp only [Function.mem_support, part, ne_eq, ite_eq_right_iff, Classical.not_imp] at hp

@@ -1,6 +1,5 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.GaloisRepresentations.SelmerVanishing.AxisExpansion
 import ArtinConjecture.SolubleLayers.LinearMethod.GaloisRepresentations.SelmerVanishing.FreeLevel
-import ArtinConjecture.SolubleLayers.FittingIdeals.LargeModuli.RegularVanishing
 noncomputable section
 namespace ArtinSoluble.L.Rep
 open Lines Polynomial IsLocalRing

@@ -37,13 +37,4 @@ theorem flag_lemma {l : ℕ} (𝔮 : Fin (l + 1) → Ideal A) (hq : ∀ i, (𝔮
   exact ⟨⟨.mk' ⟨⟨f, by ext <;> simp [f1, f2, der.one]⟩, fun a b => by ext <;> simp [f1, f2, der a b, mul_comm]⟩ fun a b => by ext <;> simp [f1, f2],
     fun x => TrivSqZeroExt.ext (f1 _) ((f2 _).trans (Z x))⟩, f1, fun k => show (f _).snd = 0 ↔ _ by simp [f2, e, c0, Pi.single_apply]⟩
 
-theorem exists_flag {R : Type} [CommRing R] [IsNoetherianRing R] {𝔭 : Ideal R} [𝔭.IsPrime] {l k : ℕ} (X : Fin l → R) (Y : Fin k → R)
-    (min : 𝔭 ∈ (Ideal.span (Set.range X ∪ Set.range Y)).minimalPrimes) (ht : ↑(l + k) ≤ 𝔭.height) :
-    ∃ 𝔮 : Fin (l + 1) → Ideal R, Monotone 𝔮 ∧ (∀ i, (𝔮 i).IsPrime ∧ 𝔮 i ≤ 𝔭) ∧ ∀ i, X i ∈ 𝔮 i.succ ∧ X i ∉ 𝔮 i.castSucc := by
-  obtain ⟨s, e, len⟩ := Order.exists_series_of_le_height _ (ht.trans_eq (PrimeSpectrum.height_eq_orderHeight ⟨𝔭, ‹_›⟩))
-  have L {I : Ideal R} : Ideal.span (Set.range X ∪ Set.range Y) ≤ I ↔ (∀ i, X i ∈ I) ∧ ∀ i, Y i ∈ I := by simp [Ideal.span_le, Set.range_subset_iff]
-  obtain ⟨q, -, le, h⟩ := Flag.HasPrimeChain.flag ⟨s, rfl, e, len.trans (add_comm ..)⟩ X Y (L.1 min.1.2).1 (L.1 min.1.2).2
-    fun P _ a b l => l.not_ge (min.2 ⟨P.2, L.2 ⟨a, b⟩⟩ l.le)
-  exact ⟨fun i => (q i).1, Fin.monotone_iff_le_succ.2 fun i => (h i).2, fun i => ⟨(q i).2, le i⟩, fun i => (h i).1⟩
-
 end ArtinAllFields.EF.MC

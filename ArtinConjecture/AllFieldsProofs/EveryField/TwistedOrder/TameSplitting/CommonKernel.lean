@@ -48,19 +48,6 @@ def Extends (T : F.Lev) : Prop := ∀ (v : F.Prime), Gal.Wild v → ∀ f : v.D 
   ∃ l : T.LevelClassGroup →ₜ* Multiplicative ℤ_[p], (∀ (g : F.G) (hg : ↑g ∈ v.place.D), l (T.toCl g) = f ⟨g, hg, g.2⟩) ∧
     ∀ w ∈ pPlaces p, w ∉ v.place.prime F.G → ∀ g : F.G, ↑g ∈ w.D → l (T.toCl g) = 1
 
-theorem mem_pPlaces_of_prime {v w : Place p} (hv : v ∈ pPlaces p) (m : w ∈ v.prime F.G) : w ∈ pPlaces p := by
-  obtain ⟨k, -, rfl⟩ := m
-  exact Place.smul_mem_pPlaces.2 hv
-
-theorem extends_of_onto {T : F.Lev} {R : Set (Place p)} (le : pPlaces p ⊆ T.set) (hR : R ⊆ T.set)
-    (o : Aux.Onto F.G ℤ_[p] (pPlaces p) R) : Extends T := fun v hv f => by
-  obtain ⟨G, a, b, c⟩ := Aux.Onto.exists_char (K := F.K) o (fun _ : Unit => v.place) (fun _ => hv) (fun _ _ _ _ _ => rfl) fun _ => f
-  obtain ⟨l, hl⟩ := Annihilation.exists_cl (S := T) (γ := fun g => (G g).toAdd) ⟨map_mul G, G.continuous, fun w hw g hg => congrArg Multiplicative.toAdd
-    (c w (fun m => hw (hR m)) (fun _ m => hw (le (mem_pPlaces_of_prime hv m))) g hg)⟩
-  · have e g : l (T.toCl g) = G g := Multiplicative.toAdd.injective (congrFun hl g).symm
-    exact ⟨l, fun g hg => (e g).trans (a () g hg), fun w hw n g hg => (e g).trans (b w hw (fun _ => n) g hg)⟩
-
-
 theorem Extends.sat {T : F.Lev} (ext : Extends T) {c : T.LevelClassGroup} (hc : c ∈ tameKer (Gal.wildLev F).set ∅ T) :
     ∃ d ∈ Subgroup.closure {y : T.LevelClassGroup | ∃ w ∈ pPlaces p, ∃ g : F.G, ↑g ∈ w.D ∧ T.toCl g = y}, IsOfFinOrder (c / d) := by
   classical

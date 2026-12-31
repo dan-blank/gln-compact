@@ -49,82 +49,12 @@ def localKirillovProductSameMeasure (g : GlobalChoices k) {n : ℕ} (v : (places
   else (g.Qi v h).kirillovProduct₂ (Wf (g.Qi v h).w) (Wf' (g.Qi v h).w)
 end defs
 
-def MassChainProjection : Prop := Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∃ κ₀ : ℕ, ∀ κ ≥ κ₀, ∀ Tw : Tower2 k, Tw.N = 2 * n + 1 →
-  ∀ S : Sys T Tw n gc g κ O, SysW S → ∀ i, ∃ ψ : ArtinGalois.PW.Mem Tw i → RamanujanSelberg.G k (2 * n + 1) → ℂ,
-    (∀ τ, IsVectorOfMember τ (ψ τ) ∧ IsKFiniteUnramifiedOff (E0 S) (ψ τ)) ∧ (∀ x, g.θ (S.Φ i 0) x = ∑ᶠ τ, ψ τ x) ∧
-    ∀ μ, IsSupportedOffS T Tw n gc μ → (g.Z _).WhittakerCoefficientAt (g.θ (S.Φ i μ)) 1 =
-      ∑ᶠ τ : ArtinGalois.PW.Mem Tw i, (g.Z _).WhittakerCoefficientAt (ψ τ) 1 * mon T Tw n gc i μ ((W0 T Tw n gc).ev i τ).2
-
 def HeckeOrth2 : Prop := Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∀ (Tw : Tower2 k), Tw.N = 2 * n + 1 →
   ∀ i (τ τ' : ArtinGalois.PW.Mem Tw i) (ψ φ : RamanujanSelberg.G k (2 * n + 1) → ℂ), τ' ≠ τ → IsVectorOfMember τ' ψ → IsVectorOfMember τ φ → peterssonProduct g ψ φ = 0
-
-def Tensor : Prop := Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∀ κ (Tw : Tower2 k), Tw.N = 2 * n + 1 →
-  ∀ S : Sys T Tw n gc g κ O, SysW S → ∃ V : Submodule ℂ (ArF k (2 * n + 1)), ∀ i (τ : ArtinGalois.PW.Mem Tw i),
-    (∀ Wi ∈ V, ∀ Wf, InMod g (E0 S) τ Wf → ∃ φ, IsVectorOfMember τ φ ∧ IsKFiniteUnramifiedOff (E0 S) φ ∧ WhittakerFactorsOverFinitePlaces g φ Wi Wf) ∧
-    (∀ φ : RamanujanSelberg.G k (2 * n + 1) → ℂ, IsVectorOfMember τ φ → IsKFiniteUnramifiedOff (E0 S) φ → ∃ (m : ℕ) (φs : Fin m → RamanujanSelberg.G k (2 * n + 1) → ℂ) (Ws : Fin m → ArF k (2 * n + 1))
-      (Wfs : Fin m → ∀ w : RamanujanSelberg.Pl k, GL (Fin (2 * n + 1)) (w.adicCompletion k) → ℂ), φ = ∑ j, φs j ∧
-      ∀ j, IsVectorOfMember τ (φs j) ∧ IsKFiniteUnramifiedOff (E0 S) (φs j) ∧ Ws j ∈ V ∧ InMod g (E0 S) τ (Wfs j) ∧ WhittakerFactorsOverFinitePlaces g (φs j) (Ws j) (Wfs j)) ∧
-    (∀ φ : RamanujanSelberg.G k (2 * n + 1) → ℂ, IsVectorOfMember τ φ → (∀ x, (g.Z _).WhittakerCoefficientAt φ x = 0) → φ = 0) ∧
-    (∀ φ : RamanujanSelberg.G k (2 * n + 1) → ℂ, IsVectorOfMember τ φ → peterssonProduct g φ φ = 0 → φ = 0) ∧
-    (∀ (φ φ' : RamanujanSelberg.G k (2 * n + 1) → ℂ) (a : ℂ), IsVectorOfMember τ φ → IsVectorOfMember τ φ' → IsVectorOfMember τ (φ - a • φ'))
 
 def EventualUnfoldingIdentity : Prop := Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∃ d : UnfoldingMeasureData g (2 * n + 1), d.IsAdmissibleMeasureData ∧ ∃ c : ℂ, ∃ κ₀ : ℕ,
   ∀ κ ≥ κ₀, ∀ (Tw : Tower2 k), Tw.N = 2 * n + 1 → ∀ (S : Sys T Tw n gc g κ O) i (τ : ArtinGalois.PW.Mem Tw i)
     (φ : RamanujanSelberg.G k (2 * n + 1) → ℂ), IsVectorOfMember τ φ → peterssonProduct g (g.θ (S.Φ i 0)) φ = c * unfoldedIntegral d (S.Φ i 0) φ
-
-def MassChainPeriod : Prop := Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∀ κ (Tw : Tower2 k), Tw.N = 2 * n + 1 →
-  ∀ S : Sys T Tw n gc g κ O, SysW S → ∀ d : UnfoldingMeasureData g (2 * n + 1), d.IsAdmissibleMeasureData → ∃ c : ArF k (2 * n + 1) → ℂ,
-  ∀ i (τ : ArtinGalois.PW.Mem Tw i) (π : Form k) φ Wi Wf, Match T gc Tw n i τ π → IsVectorOfMember τ φ → TrK τ φ → WhittakerFactorsOverFinitePlaces g φ Wi Wf →
-    InMod g (E0 S) τ Wf → globalPeriod d φ = c Wi * PartialAsaiContinuation (base T) (E0 S) 1 π 0 * ∏ v ∈ E0 S, locPer g v Wf
-
-def MassChainNorm : Prop := Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∀ κ (Tw : Tower2 k), Tw.N = 2 * n + 1 →
-  ∀ S : Sys T Tw n gc g κ O, SysW S → ∃ c : ArF k (2 * n + 1) → ArF k (2 * n + 1) → ℂ,
-  ∀ i (τ : ArtinGalois.PW.Mem Tw i) (π : Form k) φ φ' Wi Wi' Wf Wf', Match T gc Tw n i τ π → IsVectorOfMember τ φ → IsVectorOfMember τ φ' →
-    TrK τ φ → TrK τ φ' → WhittakerFactorsOverFinitePlaces g φ Wi Wf → WhittakerFactorsOverFinitePlaces g φ' Wi' Wf' → InMod g (E0 S) τ Wf → InMod g (E0 S) τ Wf' →
-    peterssonProduct g φ φ' = c Wi Wi' * (PartialRankinSelbergResidue (base T) (E0 S) π : ℂ) * ∏ v ∈ E0 S, localKirillovProductSameMeasure g v Wf Wf'
-
-def MassChainLocalIdentity : Prop := EventualUnfoldingIdentity → MassChainPeriod → Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∃ κ₀ : ℕ, ∀ κ ≥ κ₀, ∀ Tw : Tower2 k,
-  Tw.N = 2 * n + 1 → ∀ S : Sys T Tw n gc g κ O, SysW S → ∃ (C : ℂ) (I : ArF k (2 * n + 1) → ℂ),
-  ∀ i (τ : ArtinGalois.PW.Mem Tw i) (π : Form k) φ Wi Wf, Match T gc Tw n i τ π → IsVectorOfMember τ φ → IsKFiniteUnramifiedOff (E0 S) φ → WhittakerFactorsOverFinitePlaces g φ Wi Wf →
-    InMod g (E0 S) τ Wf →
-    peterssonProduct g (g.θ (S.Φ i 0)) φ = C * conj (PartialAsaiContinuation (base T) (E0 S) 1 π 0) * I Wi *
-      ∏ v ∈ E0 S, locInt g v (DsW S i 0).Φs (DsW S i 0).Φi Wf
-
-def ArchimedeanFunctionalRepresented : Prop := Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∀ κ (Tw : Tower2 k), Tw.N = 2 * n + 1 →
-  ∀ S : Sys T Tw n gc g κ O, SysW S → ∀ (V : Submodule ℂ (ArF k (2 * n + 1))) (c : ArF k (2 * n + 1) → ArF k (2 * n + 1) → ℂ)
-    (C : ℂ) (I : ArF k (2 * n + 1) → ℂ),
-    (∀ i (τ : ArtinGalois.PW.Mem Tw i),
-      (∀ Wi ∈ V, ∀ Wf, InMod g (E0 S) τ Wf → ∃ φ, IsVectorOfMember τ φ ∧ IsKFiniteUnramifiedOff (E0 S) φ ∧ WhittakerFactorsOverFinitePlaces g φ Wi Wf) ∧
-      (∀ φ : RamanujanSelberg.G k (2 * n + 1) → ℂ, IsVectorOfMember τ φ → IsKFiniteUnramifiedOff (E0 S) φ → ∃ (m : ℕ) (φs : Fin m → RamanujanSelberg.G k (2 * n + 1) → ℂ)
-        (Ws : Fin m → ArF k (2 * n + 1)) (Wfs : Fin m → ∀ w : RamanujanSelberg.Pl k, GL (Fin (2 * n + 1)) (w.adicCompletion k) → ℂ),
-        φ = ∑ j, φs j ∧ ∀ j, IsVectorOfMember τ (φs j) ∧ IsKFiniteUnramifiedOff (E0 S) (φs j) ∧ Ws j ∈ V ∧ InMod g (E0 S) τ (Wfs j) ∧
-          WhittakerFactorsOverFinitePlaces g (φs j) (Ws j) (Wfs j)) ∧
-      (∀ φ : RamanujanSelberg.G k (2 * n + 1) → ℂ, IsVectorOfMember τ φ → (∀ x, (g.Z _).WhittakerCoefficientAt φ x = 0) → φ = 0) ∧
-      (∀ φ : RamanujanSelberg.G k (2 * n + 1) → ℂ, IsVectorOfMember τ φ → peterssonProduct g φ φ = 0 → φ = 0) ∧
-      (∀ (φ φ' : RamanujanSelberg.G k (2 * n + 1) → ℂ) (a : ℂ), IsVectorOfMember τ φ → IsVectorOfMember τ φ' → IsVectorOfMember τ (φ - a • φ'))) →
-    (∀ i (τ : ArtinGalois.PW.Mem Tw i) (π : Form k) φ φ' Wi Wi' Wf Wf', Match T gc Tw n i τ π → IsVectorOfMember τ φ → IsVectorOfMember τ φ' →
-      TrK τ φ → TrK τ φ' → WhittakerFactorsOverFinitePlaces g φ Wi Wf → WhittakerFactorsOverFinitePlaces g φ' Wi' Wf' → InMod g (E0 S) τ Wf → InMod g (E0 S) τ Wf' →
-      peterssonProduct g φ φ' = c Wi Wi' * (PartialRankinSelbergResidue (base T) (E0 S) π : ℂ) * ∏ v ∈ E0 S, localKirillovProductSameMeasure g v Wf Wf') →
-    (∀ i (τ : ArtinGalois.PW.Mem Tw i) (π : Form k) φ Wi Wf, Match T gc Tw n i τ π → IsVectorOfMember τ φ → IsKFiniteUnramifiedOff (E0 S) φ →
-      WhittakerFactorsOverFinitePlaces g φ Wi Wf → InMod g (E0 S) τ Wf →
-      peterssonProduct g (g.θ (S.Φ i 0)) φ = C * conj (PartialAsaiContinuation (base T) (E0 S) 1 π 0) * I Wi *
-        ∏ v ∈ E0 S, locInt g v (DsW S i 0).Φs (DsW S i 0).Φi Wf) →
-    (∃ W₀ ∈ V, ∀ Wi ∈ V, c W₀ Wi = I Wi) ∨
-      ∀ i (τ : ArtinGalois.PW.Mem Tw i) (φ : RamanujanSelberg.G k (2 * n + 1) → ℂ), IsVectorOfMember τ φ → IsKFiniteUnramifiedOff (E0 S) φ → peterssonProduct g (g.θ (S.Φ i 0)) φ = 0
-
-def KirillovWitnessesExist : Prop := Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∀ κ (Tw : Tower2 k), Tw.N = 2 * n + 1 →
-  ∀ S : Sys T Tw n gc g κ O, SysW S → ∀ i (τ : ArtinGalois.PW.Mem Tw i), ∃ Wf, CarriesBesselWhittakerWitnesses g (DsW S i 0).Φs (DsW S i 0).Φi τ (E0 S) Wf ∧
-    InMod g (E0 S) τ Wf
-
-def MassChainUnramifiedUpToFactor : Prop := Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∃ κ₀ : ℕ, ∀ κ ≥ κ₀, ∀ Tw : Tower2 k, Tw.N = 2 * n + 1 →
-  ∀ S : Sys T Tw n gc g κ O, SysW S → ∃ (c : ℂ) (C : ℝ), 0 < C ∧ ∀ i (τ : ArtinGalois.PW.Mem Tw i) (π : Form k), Match T gc Tw n i τ π →
-    ∃ ρ : ℝ, C⁻¹ ≤ ρ ∧ ρ ≤ C ∧ 0 < PartialRankinSelbergResidue (base T) (E0 S) π ∧
-      PartialAsaiContinuation (base T) (E0 S) 1 π 0 * (∏ v ∈ E0 S \ (W0 T Tw n gc).S, weightAtPlace T Tw n gc g (DsW S i 0).Φs (DsW S i 0).Φi τ v) *
-        (((W0 T Tw n gc).Res π : ℝ) : ℂ) = c * ρ * AsC (W0 T Tw n gc) 1 π 0 * (PartialRankinSelbergResidue (base T) (E0 S) π : ℂ)
-
-def AsRe : Prop := Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∀ κ (Tw : Tower2 k), Tw.N = 2 * n + 1 →
-  ∀ S : Sys T Tw n gc g κ O, SysW S → ∀ i (τ : ArtinGalois.PW.Mem Tw i) (π : Form k), Match T gc Tw n i τ π →
-    conj (PartialAsaiContinuation (base T) (E0 S) 1 π 0) = PartialAsaiContinuation (base T) (E0 S) 1 π 0
 
 def MassChainOrthogonality : Prop := Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∀ κ (Tw : Tower2 k), Tw.N = 2 * n + 1 →
   ∀ (S : Sys T Tw n gc g κ O) i (ψ : ArtinGalois.PW.Mem Tw i → RamanujanSelberg.G k (2 * n + 1) → ℂ), (∀ τ, IsVectorOfMember τ (ψ τ)) →
@@ -157,25 +87,6 @@ def TiedLocalFactorProductBound : Prop := SchurS → ArtinGalois.PW.MemShape →
       (∀ i, ∃ B, IsTiedLocalFactorProduct S i B) ∧ ∃ C : ℝ, 0 < C ∧ ∀ i B, IsTiedLocalFactorProduct S i B →
         C⁻¹ * W.T i ^ (-(W.N * (W.N - 1) / 4 : ℝ)) ≤ B ∧ B ≤ C * W.T i ^ (-(W.N * (W.N - 1) / 4 : ℝ))
 
-def MassChainBesselValuesAtS : Prop := Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∃ κ₀ : ℕ, ∀ κ ≥ κ₀, ∀ Tw : Tower2 k, Tw.N = 2 * n + 1 →
-  ∀ S : Sys T Tw n gc g κ O, SysW S → ∀ i (B : ℝ), IsTiedLocalFactorProduct S i B → ∀ τ : ArtinGalois.PW.Mem Tw i,
-    wtP (T := T) (gc := gc) g (DsW S i 0).Φs τ = B
-
-def J9 : Prop := ResId → ResPos → MassUniq → MassChainProjection → MassChainBesselValuesAtS → TiedLocalFactorProductBound → Lift' → EventualUnfoldingIdentity → MassChainPeriod → MassChainNorm → Tensor → MassChainLocalIdentity → ArchimedeanFunctionalRepresented →
-  KirillovWitnessesExist → MassChainUnramifiedUpToFactor → AsRe → FinVol → HeckeOrth2 → LocalValueUnique →
-  AsPos' → FiniteCentralCharacterProperty → CenInf → ConjStd → SatakeBoundAndDual → SysCen → SpanLoc → SchurS → ArtinGalois.PW.MemShape → ArtinGalois.SliceCentralCharacter.SpectralSideExpansion → ArtinGalois.BaseChangeIntermediate.NearPar →
-  In → Tree → SatakeG → LocalWhittakerBounds₂ → TensorConductorInequality → EllipticParameterPrimeRank → FamCount → AsaiContinuation → MassN3
-
-def MassChainProjectionOfAdmissible : Prop := ArtinGalois.AutomorphicHeckeAnalysis.Sp.ThC → ArtinGalois.AutomorphicHeckeAnalysis.Sp.ThetaTranslateAdmissible → ArtinGalois.AutomorphicHeckeAnalysis.Sp.SpectralFinitenessCM → ArtinGalois.AutomorphicHeckeAnalysis.Sp.ThetaComponentMemFamily → ArtinGalois.BaseChangeLemmaOfInputs.SphericalCuspFormTranslate → MassChainProjection
-def MassChainBesselValuesOfElliptic : Prop := ArtinGalois.BaseChangeLemmaOfInputs.EllPar → ArtinGalois.BaseChangeLemmaOfInputs.SphericalCuspFormTranslate → MassChainBesselValuesAtS
 def XBv : Prop := ArtinGalois.BaseChangeLemmaOfInputs.SpanLoc → ArtinGalois.BaseChangeLemmaOfInputs.SupercuspidalFinitenessUniform → ArtinGalois.BaseChangeLemmaOfInputs.EllPar → ArtinGalois.BaseChangeLemmaOfInputs.SphericalCuspFormTranslate → TiedLocalFactorProductBound
-def UnfoldingOfWeilFormula : Prop := ArtinGalois.AdelicMeasuresSpectralDensities.Unimod → ArtinGalois.AutomorphicHeckeAnalysis.Wl.WeilCut → ArtinGalois.AutomorphicHeckeAnalysis.Wl.FixIso → ArtinGalois.AutomorphicHeckeAnalysis.Wl.AdelicFubini → ArtinGalois.AutomorphicHeckeAnalysis.Sq.ThU → ArtinGalois.AutomorphicHeckeAnalysis.Sq.Bd → ArtinGalois.AutomorphicHeckeAnalysis.Sq.ThetaCuspidality → ArtinGalois.AutomorphicHeckeAnalysis.Th.ArchReg → FinVol → EventualUnfoldingIdentity
-def MassChainPeriodOfWeilFormula : Prop := ArtinGalois.AdelicMeasuresSpectralDensities.Unimod → ArtinGalois.AutomorphicHeckeAnalysis.Wl.WeilCut → ArtinGalois.AutomorphicHeckeAnalysis.Wl.FixIso → ArtinGalois.AutomorphicHeckeAnalysis.Wl.AdelicFubini → MassChainPeriod
-def MassChainNormOfWeilFormula : Prop := ArtinGalois.AdelicMeasuresSpectralDensities.Unimod → ArtinGalois.AutomorphicHeckeAnalysis.Wl.WeilCut → ArtinGalois.AutomorphicHeckeAnalysis.Wl.FixIso → ArtinGalois.AutomorphicHeckeAnalysis.Wl.AdelicFubini → MassChainNorm
-def XTensor : Prop := ArtinGalois.AdelicMeasuresSpectralDensities.Unimod → ArtinGalois.BaseChangeLemmaOfInputs.SphericalCuspFormTranslate → FinVol → Tensor
-def MassChainLocalOfWeilFormula : Prop := ArtinGalois.AdelicMeasuresSpectralDensities.Unimod → ArtinGalois.AutomorphicHeckeAnalysis.Wl.WeilCut → ArtinGalois.AutomorphicHeckeAnalysis.Wl.FixIso → ArtinGalois.AutomorphicHeckeAnalysis.Wl.AdelicFubini → FinVol → ArtinGalois.BaseChangeLemmaOfInputs.SphericalCuspFormTranslate → MassChainLocalIdentity
-def XArchR : Prop := ArtinGalois.AdelicMeasuresSpectralDensities.Unimod → ArtinGalois.BaseChangeLemmaOfInputs.SphericalCuspFormTranslate → FinVol → HeckeOrth2 → MassChainProjection → ArchimedeanFunctionalRepresented
-def KirillovWitnessesOfWeylFormula : Prop := ArtinGalois.BaseChangeLemmaOfInputs.EllPar → ArtinGalois.BaseChangeLemmaOfInputs.SphericalCuspFormTranslate → ArtinGalois.BaseChangeLemmaOfInputs.WeylSU → ArtinGalois.BaseChangeLemmaOfInputs.WeylIntegrationSymplectic → KirillovWitnessesExist ∧ MassChainUnramifiedUpToFactor
 def MassChainVolumeHeckeOrthogonality : Prop := ArtinGalois.AdelicMeasuresSpectralDensities.Unimod → ArtinGalois.BaseChangeLemmaOfInputs.SphericalCuspFormTranslate → FinVol ∧ HeckeOrth2
-def XAsRe : Prop := AsRe
 end ArtinGalois.AutomorphicHeckeAnalysis.Mz

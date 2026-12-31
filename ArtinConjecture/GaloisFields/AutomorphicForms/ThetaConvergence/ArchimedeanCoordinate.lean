@@ -35,9 +35,6 @@ theorem wordDerivAt_eq (m : List (LieAlgebraBasisIndex k N)) (w : InfinitePlace 
     · rw [ih]; rfl
     · exact ih
 
-theorem extensionEmbedding_completionEquiv_symm (w : InfinitePlace k) (z : ℂ) :
-    InfinitePlace.Completion.extensionEmbedding w ((arE w).symm z) = z := (arE w).apply_symm_apply z
-theorem fst_sub_apply (x y : RamanujanSelberg.Ad k) (w : InfinitePlace k) : (x - y).1 w = x.1 w - y.1 w := rfl
 theorem archComponent_eq_map_archimedeanCoordinateHom (w : InfinitePlace k) (s : RamanujanSelberg.G k N) : cI w s = s.val.map (archimedeanCoordinateHom w) := rfl
 theorem archComponent_map_mul (w : InfinitePlace k) (x y : RamanujanSelberg.G k N) : cI w (x * y) = cI w x * cI w y := by
   rw [archComponent_eq_map_archimedeanCoordinateHom, archComponent_eq_map_archimedeanCoordinateHom, archComponent_eq_map_archimedeanCoordinateHom, Units.val_mul, Matrix.map_mul]

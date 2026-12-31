@@ -72,25 +72,11 @@ def CrisBound : Prop := ∀ (p : ℕ) [Fact p.Prime] (δ : Qb) (F : Fld) (E : Cf
     (∀ i, IsContinuousIntegralCocycle E δ r₀ (loc F P) (w i) ∧ cut (loc F P) (w i) = w i) ∧
     (∀ x, cut (loc F P) (fun g => aO E δ r₀ g x - x) ∈ Submodule.span (OE E) (Set.range w)) ∧
     ∀ z, IsContinuousIntegralCocycle E δ r₀ (loc F P) z → IsCrystallineCocycle E r₀ F P z → cut (loc F P) z ∈ Submodule.span (OE E) (Set.range w)
-def JetCocyclesModPow : Prop := ∀ (p : ℕ) [Fact p.Prime] (δ s : Qb) (F : Fld) (E : Cf p) (r₀ : Rep p (OE E)) (ι : Type) [Finite ι]
-  (Q : ℕ → FrobeniusTameData ι) (i : ι) (V : Finset (Ideal Zb)) ρ, 7 ≤ p → Ok δ s F → FiniteDimensional ℚ F → FiniteDimensional ℚ_[p] E →
-  IsLift δ s F r₀ → UnrOff δ F (fun P => (p : Zb) ∈ P) r₀ → PlP p F V → (∀ P ∈ V, loc F P ≤ Gal (kF δ F)) →
-  (∀ n, (Q n).Ok p n F ∧ ∀ j, (Q n).φ j δ = δ ∧ (Q n).φ j s ≠ s) →
-  DeformationOfType E (DualNumber E) δ s F Q r₀ (fun j => if j = i then 1 + DualNumber.eps else 1) ρ →
-  ∃ (c : ℕ) (z₀ : G → Matrix (Fin p) (Fin p) (OE E)), (∀ P ∈ V, IsContinuousIntegralCocycle E δ r₀ (loc F P) z₀ ∧ IsCrystallineCocycle E r₀ F P z₀) ∧
-    ∀ m, ∀ᶠ n in (Filter.hyperfilter ℕ : Filter ℕ), ∃ z e, Z1 (Gal F) (fun g => am E δ r₀ m g) z ∧
-      C1S F (fun P => (p : Zb) ∈ P ∨ Same F P ((Q n).P i)) z ∧ IsProj (push (Ideal.Quotient.mk _) r₀ ((Q n).φ i)) e ∧
-      z ((Q n).τ i) = (p : IntegersModPrimePow₃ E m) ^ c • e ∧ ∀ P ∈ V, ∀ g ∈ loc F P, z g = red E m z₀ g
 def DualBd : Prop := ForAllGlobalDataTen fun p _ _ _ _ _ _ _ _ _ d9 d10 => ∀ (S : NewtonLiftingData p) x₀ x₁ r₀ r₁, ArtinGalois.BMid.AtData d10 S x₀ x₁ r₀ r₁ →
   ∀ c : ℕ, ∃ C : ℕ, ∀ (m : ℕ) (ι : Type) (φ : ι → G), (∀ i, φ i ∈ Gal (cyc (p ^ m))) → S.Full φ →
     {y : G → Matrix (Fin p) (Fin p) (IntegersModPrimePow₃ S.E m) →+ ZMod (p ^ m) | Z1d p m (Gal d9.F) (fun g => am S.E S.δ r₀ m g) y ∧
       C1S d9.F (fun P => (p : Zb) ∈ P) y ∧ cut (Gal d9.F) y = y ∧ ∀ i e, IsProj (push (Ideal.Quotient.mk _) r₀ (φ i)) e →
         ∀ x : IntegersModPrimePow₃ S.E m, y (φ i) (((p : IntegersModPrimePow₃ S.E m) ^ c * x) • e) = 0}.ncard ≤ C * Nat.card (Matrix (Fin p) (Fin p) (IntegersModPrimePow₃ S.E m))
 def S_dual : Prop := ProjFacts → LemmaB7_1 → DualBd
-def S_count : Prop := InvEx → GreenbergWilesTotallyReal → GreenbergWilesSelmerCount
 def S_rec : Prop := InvEx → AuxiliaryPlaceReciprocity
-def S_jet : Prop := ProjFacts → JetCocyclesModPow
-def S_zero : Prop := GreenbergWilesSelmerCount → AuxiliaryPlaceReciprocity → CrisBound → JetCocyclesModPow → DualBd → ProjFacts → SeedStep →
-  ForAllGlobalDataTen (fun _ _ _ _ _ _ _ _ _ _ _ d10 => PropB8_2 d10) → ArtinGaloisProofs.SelmerVanishingRigidity.Claims8 →
-  ∀ C : ArtinSoluble.Main.Cond, ArtinSoluble.Main.ImpLarge C → ArtinGaloisProofs.SelmerVanishingRigidity.AdjointSelmerVanishes C
 end ArtinGalois.Sel

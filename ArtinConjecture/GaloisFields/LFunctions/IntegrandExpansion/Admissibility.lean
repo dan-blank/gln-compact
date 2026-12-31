@@ -39,9 +39,6 @@ theorem re_alpha_eq_four_mul_iota (θ : ℝ) : (al W i θ).re = 4 * W.ι i := by
 theorem evalGroup_cg {Y : Type} (y : Y) (g : Grp B) : evalParametricGroup y (cg Y g) = g := by
   simp [evalParametricGroup, cg, ev_const]
 
-theorem map_cg {Y : Type} (y : Y) (pre : List (Grp B)) : (pre.map (cg Y)).map (evalParametricGroup y) = pre := by
-  simp [Function.comp_def, evalGroup_cg]
-
 theorem sm_cg {Y : Type} {V : Set Y} {g : Grp B} (h : Nar W c i g.2) : Sm' W i V (cg Y g) := by
   intro a ha y _
   obtain ⟨ξ, hξ, rfl⟩ := List.mem_map.1 ha

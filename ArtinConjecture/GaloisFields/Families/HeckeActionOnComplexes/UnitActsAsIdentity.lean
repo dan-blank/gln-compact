@@ -50,7 +50,3 @@ theorem hone (hI : LiftIn) : ComplexHeckeOneProperty := by
     exact (hs 𝔞).2 i
 
 end ArtinGaloisProofs.HeckeUnitHomotopy
-
-theorem ArtinGalois.Fam.heckeOneOfLift_holds : ArtinGalois.Fam.HeckeOneOfLift := by
-  unfold ArtinGalois.Fam.HeckeOneOfLift
-  exact fun h => ArtinGaloisProofs.HeckeUnitHomotopy.hone h

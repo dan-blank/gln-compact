@@ -156,10 +156,6 @@ theorem signedPermutationSum_prod_zero_left {i j : ℕ} (P : F →L[ℝ] G →L[
     signedPermutationSum (pr P (0 : E [⋀^Fin i]→L[ℝ] F) β) v = 0 := by
   simp [signedPermutationSum, pr]
 
-theorem signedPermutationSum_prod_zero_right {i j : ℕ} (P : F →L[ℝ] G →L[ℝ] ℂ) (α : E [⋀^Fin i]→L[ℝ] F) (v : Fin (i + j) → E) :
-    signedPermutationSum (pr P α (0 : E [⋀^Fin j]→L[ℝ] G)) v = 0 := by
-  simp [signedPermutationSum, pr]
-
 theorem fderiv_alternatingSum_product {i j : ℕ} (P : F →L[ℝ] G →L[ℝ] ℂ) {f : E → E [⋀^Fin i]→L[ℝ] F} {g : E → E [⋀^Fin j]→L[ℝ] G}
     {x : E} (hf : DifferentiableAt ℝ f x) (hg : DifferentiableAt ℝ g x) (v : Fin (i + j) → E) (h : E) :
     fderiv ℝ (fun y => signedPermutationSum (pr P (f y) (g y)) v) x h =

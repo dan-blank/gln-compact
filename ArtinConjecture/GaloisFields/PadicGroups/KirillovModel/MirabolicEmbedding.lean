@@ -95,9 +95,6 @@ theorem mem_mirabolic_of_last_row {g : x.G (m + 1)} (h : ∀ j, g.val (Fin.last 
   rw [h, Matrix.one_apply]
   simp [eq_comm]
 
-theorem mem_mirabolic_of_uniT {w : x.G (m + 1)} (hw : UniT w) : w ∈ WhittakerFunctionals.Mirabolic₂ (m + 1) x.v :=
-  mem_mirabolic_of_last_row fun j => hw _ _ (Fin.le_last j)
-
 theorem embedding_mem_mirabolic (g : x.G m) : E x m g ∈ WhittakerFunctionals.Mirabolic₂ (m + 1) x.v :=
   mem_mirabolic_of_last_row fun j => by
     rw [emb_val, upperLeftEmbedMatrix_apply, dif_neg (by simp)]

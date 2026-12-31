@@ -65,10 +65,6 @@ theorem twBy_zero (P : Sol F m R) : twBy P (Sol.of fun _ => 0) = P := by
     Ring.inverse_one, twChartBy_one]
 end
 
-theorem max_map {B B' : Type} [CommRing B] [CommRing B'] [IsLocalRing B] [IsLocalRing B'] (f : B →+* B') [IsLocalHom f] {x : B}
-    (h : x ∈ maximalIdeal B) : f x ∈ maximalIdeal B' :=
-  (mem_maximalIdeal _).2 fun hu => (mem_maximalIdeal _).1 h (isUnit_of_map_unit f _ hu)
-
 variable {p : ℕ} [Fact p.Prime] {O : Type} [CommRing O] [IsScal p O] {D : Setting p} {n : ℕ}
 theorem map_max [IsCNL O] {σ B : Type} [CommRing B] [Algebra O B] [IsLocalRing B] (f : Ser O σ →ₐ[O] B) [IsLocalHom f] (a : σ) :
     f (Ser.X O a) ∈ maximalIdeal B :=
@@ -116,11 +112,6 @@ theorem phi_comp_inA_eq : (Φ O D C).comp (inA O D C) = (inS O D).comp (C.consti
 theorem phi_comp_inB_eq : (Φ O D C).comp (inB O D C) = otherTw O D C :=
   Ser.hom_ext _ _ fun a => by rw [AlgHom.comp_apply, inB_X, Φ_X]; rfl
 end
-
-theorem local_triv (𝔭 : Ideal (𝒰 O D.K n)) [h : 𝔭.IsPrime] : IsLocalHom ((mkₐ O 𝔭).comp (triv O D)) :=
-  haveI := Summands₂.mk_local (O := O) (D := D) h.ne_top
-  Rep.local_comp _ _
-
 
 variable (C : Cut n)
 

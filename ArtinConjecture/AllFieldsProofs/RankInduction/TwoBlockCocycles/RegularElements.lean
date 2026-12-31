@@ -29,12 +29,6 @@ theorem y_pow (γ : Γ) (hyγ : ∀ a ∈ hMod' C k, y γ a = 0) (h : Γ) (m : �
   | zero => simp
   | succ m ih => rw [pow_succ, ← mul_assoc, hy _ _ a ha, ih, hyγ _ (act_mem X _ ha), add_zero]
 
-theorem y_pow_left (γ : Γ) (hyγ : ∀ a ∈ hMod' C k, y γ a = 0) (h : Γ) (m : ℕ) {a : MatrixVectorAlgebra n k × k} (ha : a ∈ hMod' C k) :
-    y (γ ^ m * h) a = y h (act X (γ ^ m) a) := by
-  have hγm : ∀ m : ℕ, ∀ a ∈ hMod' C k, y (γ ^ m) a = 0 := fun m a ha => by
-    rw [← one_mul (γ ^ m), y_pow X y hy γ hyγ 1 m ha, y_one X y hy ha]
-  rw [hy _ _ a ha, hγm m a ha, zero_add]
-
 end cocycle
 
 section regular

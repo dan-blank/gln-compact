@@ -53,12 +53,6 @@ theorem Model.exists_isLim (hρ : ρ.Cont A) (hp : (p : A) ∈ maximalIdeal A) (
   simp only [AlgHom.toLinearMap_apply, hf] at this
   exact this
 
-theorem MatRep.Cont.lim_congr (hρ : ρ.Cont A) (hp : (p : A) ∈ maximalIdeal A) (hH : H ≤ MonoidHom.ker ρ)
-    {x y : Stage H → MonoidAlgebra ℤ G} (h : ∀ (s : Stage H) (X : Type) [AddCommGroup X] (π : Representation ℤ G X),
-      s.Mod p π → π.asAlgebraHom (x s) = π.asAlgebraHom (y s)) : ρ.lim A (stages H) x = ρ.lim A (stages H) y := by
-  obtain ⟨F, _, _, _, r, f, φ, L, -, k⟩ := Model.exists_isLim hρ hp hH
-  rw [k, k, L.congr h]
-
 theorem MatRep.Cont.virtProP (hρ : ρ.Cont A) (hp : (p : A) ∈ maximalIdeal A) : QuotientIsVirtuallyProP p (MonoidHom.ker ρ) := by
   obtain ⟨F, _, _, _, r, f, hr, hk, -⟩ := exists_finite_alg hρ.isCont
   exact hk ▸ virtProP_ker hp hr

@@ -136,18 +136,8 @@ def MassFormulaOfPieces : Prop := ResId → ResPos → MassUniq → Proj2Y → R
 
 def XProjY : Prop := ArtinGalois.AutomorphicHeckeAnalysis.Sp.ThC → ArtinGalois.AutomorphicHeckeAnalysis.Sp.ThetaTranslateAdmissible → ArtinGalois.AutomorphicHeckeAnalysis.Sp.SpectralFinitenessCM → ArtinGalois.AutomorphicHeckeAnalysis.Sp.ThetaComponentMemFamily → ArtinGalois.BaseChangeLemmaOfInputs.SphericalCuspFormTranslate → Proj2Y
 def RamifiedPlacesOfEllipticParameter : Prop := ArtinGalois.BaseChangeLemmaOfInputs.EllPar → ArtinGalois.BaseChangeLemmaOfInputs.SphericalCuspFormTranslate → RamifiedPlacesNormalised
-def XPerY : Prop := ArtinGalois.AdelicMeasuresSpectralDensities.Unimod → ArtinGalois.AutomorphicHeckeAnalysis.Wl.WeilCut → ArtinGalois.AutomorphicHeckeAnalysis.Wl.FixIso → ArtinGalois.AutomorphicHeckeAnalysis.Wl.AdelicFubini → Per2Y
-def XNormY : Prop := ArtinGalois.AdelicMeasuresSpectralDensities.Unimod → ArtinGalois.AutomorphicHeckeAnalysis.Wl.WeilCut → ArtinGalois.AutomorphicHeckeAnalysis.Wl.FixIso → ArtinGalois.AutomorphicHeckeAnalysis.Wl.AdelicFubini → Norm2Y
 def XTensorY : Prop := ArtinGalois.AdelicMeasuresSpectralDensities.Unimod → ArtinGalois.BaseChangeLemmaOfInputs.SphericalCuspFormTranslate → FinVol → TensorY
 def XLocY : Prop := ArtinGalois.AdelicMeasuresSpectralDensities.Unimod → ArtinGalois.AutomorphicHeckeAnalysis.Wl.WeilCut → ArtinGalois.AutomorphicHeckeAnalysis.Wl.FixIso → ArtinGalois.AutomorphicHeckeAnalysis.Wl.AdelicFubini → FinVol → ArtinGalois.BaseChangeLemmaOfInputs.SphericalCuspFormTranslate → Loc9Y
 def ArchimedeanRatioOfHeckeOrthogonal : Prop := ArtinGalois.AdelicMeasuresSpectralDensities.Unimod → ArtinGalois.BaseChangeLemmaOfInputs.SphericalCuspFormTranslate → FinVol → HeckeOrth2 → Proj2Y → ArchimedeanRatioNormalised
-def NormalisedWitnessesOfWeylFormula : Prop := ArtinGalois.BaseChangeLemmaOfInputs.EllPar → ArtinGalois.BaseChangeLemmaOfInputs.SphericalCuspFormTranslate → ArtinGalois.BaseChangeLemmaOfInputs.WeylSU → ArtinGalois.BaseChangeLemmaOfInputs.WeylIntegrationSymplectic → KirillovWitnessesNormalised ∧ Unr2Y
 def XAsReY : Prop := AsReY
 end ArtinGalois.AutomorphicHeckeAnalysis.Mz
-
-namespace ArtinGalois.AutomorphicHeckeAnalysis.Sx
-def YSys5 : Prop := LocalOutsideSplitCentral → SphericalTranslateInertOutsideS → LocTestSdP2 → DeepS4 → LocalTestFunctionFinitePlaces → MemberLocalComponents → GFactP → ArtinGalois.BaseChangeLemmaOfInputs.ConjStd → ArtinGalois.AdelicMeasuresSpectralDensities.Unimod →
-  ArtinGalois.AdelicMeasuresSpectralDensities.PsiLoc → ArtinGalois.BaseChangeLemmaOfInputs.SpanLoc → ArtinGalois.BaseChangeIntermediate.NearPar → ArtinGalois.LocalGlobalCompatibilityInputs.One → ArtinGalois.BaseChangeLemmaOfInputs.WeylSU → ArtinGalois.BaseChangeLemmaOfInputs.WeylIntegrationSymplectic → ArtinGalois.PW.MemShape → ArtinGalois.BaseChangeLemmaOfInputs.EllPar →
-  ArtinGalois.BaseChangeLemmaOfInputs.SphericalCuspFormTranslate → ArtinGalois.BaseChangeLemmaOfInputs.SupercuspidalFinitenessUniform → ArtinGalois.AutomorphicHeckeAnalysis.SpectralMassPieces.SchurS → ArtinGalois.BaseChangeLemmaOfInputs.In → ArtinGalois.AutomorphicAnalyticInputs.Tree → ArtinGalois.AutomorphicAnalyticInputs.SatakeG → ArtinGalois.BaseChangeLemmaOfInputs.LocalWhittakerBounds₂ → ArtinGalois.EllipticPrimeRank.E1 →
-  ArtinGalois.AsaiFamilyMasses.AsaiContinuation → ArtinGalois.AutomorphicHeckeAnalysis.L12.SysEx5
-end ArtinGalois.AutomorphicHeckeAnalysis.Sx

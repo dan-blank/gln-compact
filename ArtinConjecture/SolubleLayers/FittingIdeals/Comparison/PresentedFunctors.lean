@@ -82,13 +82,6 @@ theorem ev_inj {x y : Fin P.n → M} (hx : mvec P.B x = 0) (hy : mvec P.B y = 0)
   (P.bij M).injOn hx hy h
 theorem ev_surj {b} (h : b ∈ F M) : ∃ x, mvec P.B x = 0 ∧ P.ev x = b := (P.bij M).surjOn h
 
-include P in
-theorem map_mem {M' : Type} [AddCommGroup M'] [Module R M'] (φ : M →ₗ[R] M') {b} (h : b ∈ F M) :
-    (fun t i => φ (b t i)) ∈ F M' := by
-  obtain ⟨x, hx, rfl⟩ := P.ev_surj h
-  convert P.ev_mem (x := fun j => φ (x j)) (by rw [mulVec_comp₂, hx]; ext; simp) using 1
-  exact funext fun t => (mulVec_comp₂ φ (P.u t) x).symm
-
 theorem exists_lift (B : Matrix m n R) (w : I → Matrix ν n R)
     (h : ∀ (M : Type) [AddCommGroup M] [Module R M] (x : n → M), mvec B x = 0 → (fun t => mvec (w t) x) ∈ F M) :
     ∃ φ : Matrix (Fin P.n) n R, ∀ (M : Type) [AddCommGroup M] [Module R M] (x : n → M), mvec B x = 0 →

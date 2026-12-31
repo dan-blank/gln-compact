@@ -15,9 +15,6 @@ theorem Rho.sh (p : ℕ) : IsHomologyShift p N (CategoryTheory.Prod.fst _ _) ρ.
 
 theorem Rho.sh_tw (p : ℕ) (X : I ⥤ GSp) : IsHomologyShift p N X ((tw ρ.E q).obj X) := (ρ.sh p).res (X.prod' q)
 
-theorem Rho.mover (p : ℕ) : Mover p N (und ρ.E) :=
-  ⟨(ρ.sh p).res (Prod.sectL GSp (SingleObj.star G)), fun f _ => (ρ.equivalence_map p (Functor.whiskerRight f (Prod.sectL GSp (SingleObj.star G)))).2⟩
-
 theorem Rho.isMod {X : KSp κ I} (h : IsMod p X) : IsMod p ((twistAlong ρ.E q).obj X) := (ρ.sh_tw _ p X).isMod_iff.1 h
 
 theorem Rho.tateEqv_map (u : J ⥤ I) {X Y : KSp κ I} (f : X ⟶ Y) : TateEqv p u ((twistAlong ρ.E q).map f) ↔ TateEqv p u f := by

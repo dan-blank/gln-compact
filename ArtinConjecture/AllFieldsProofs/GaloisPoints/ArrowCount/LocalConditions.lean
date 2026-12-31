@@ -20,9 +20,6 @@ theorem localToGlobal_mem_decomposition (v : F.Prime) (g : Loc F.K.toSubgroup v.
 
 theorem coe_mem {v : F.Prime} {g : F.G} (h : g ∈ Dec v) : (g : 𝔾 p) ∈ v.place.D := Subgroup.mem_subgroupOf.1 h
 
-theorem localToGlobal_mk {v : F.Prime} {g : F.G} (h : g ∈ Dec v) :
-    toK (⟨g, coe_mem h, g.2⟩ : Loc F.K.toSubgroup v.place) = g := rfl
-
 abbrev localTau (v : F.Prime) : Loc F.K.toSubgroup v.place := toD (tau v)
 abbrev frobL (v : F.Prime) : Loc F.K.toSubgroup v.place := toD (frob v)
 

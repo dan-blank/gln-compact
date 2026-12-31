@@ -29,11 +29,6 @@ lemma mem_OU_of_mem_UW (w : TT p K) {u : (FinitePlaceCompletion w.1)ˣ} (hu : u 
     simpa using ClassFieldsTheory.LA.norm_of_sub (x := (u : FinitePlaceCompletion w.1)) (y := 1) (by simpa using (mem_unitsNearOne_iff p).1 hu |>.trans (p1w w))
   exact mem_completionUnits_iff_valued.2 (le_antisymm (Valued.toNormedField.norm_le_one_iff.1 n1.le) (Valued.toNormedField.one_le_norm_iff.1 n1.ge))
 
-lemma val_inv_K (x : (𝓞 K)ˣ) : (((x⁻¹ : (𝓞 K)ˣ) : 𝓞 K) : K) = (((x : (𝓞 K)ˣ) : 𝓞 K) : K)⁻¹ := by
-  refine (eq_inv_of_mul_eq_one_right ?_)
-  have := congrArg (algebraMap (𝓞 K) K) x.mul_inv
-  rwa [map_mul, map_one] at this
-
 lemma ne_zero_K (x : (𝓞 K)ˣ) : (((x : (𝓞 K)ˣ) : 𝓞 K) : K) ≠ 0 := fun h => by
   have := congrArg (algebraMap (𝓞 K) K) x.mul_inv
   rw [map_mul, map_one] at this

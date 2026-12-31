@@ -16,9 +16,6 @@ theorem isPar_z (s : IsSeg D a n b) : IsPar (Bases.zCond D a n b) (n + n + 1) :=
 
 theorem IsPBase.smoothAt (o : d.Ok) (h : IsPBase d A 𝔭 X) : ∀ᶠ S in far A, SmoothAt (plainLocalToUniversal O D J n) (plainLocalIdeal O D d D.F) (plainSolutionIdeal O d D.F S) 𝔭 := Lo.far_smooth o h
 
-theorem IsPar.smooth (h : IsPar 𝔠 n) {𝔮 : Ideal (PlainLocalUniversalRing O D Empty n)} (q : 𝔮.IsPrime) (l : conditionLocalIdeal₂ O n 𝔠 ≤ 𝔮) (av : (uQ O D Empty n).Avoids O 1 𝔮) :
-    SmoothAt (Algebra.ofId O _) (𝔠.coef O) (conditionLocalIdeal₂ O n 𝔠) 𝔮 := Lo.smooth h q l av
-
 theorem IsPBase.isLocus {𝔶 : Ideal (PlainUniversalRing O D Empty n)} (h : IsPBase 0 A 𝔶 X) :
     ∀ᶠ S in far A, ∀ 𝔠, IsPar 𝔠 n → 𝔠.ideal O (uP O D Empty n).toLoc ≤ 𝔶 → IsLocus 𝔶 𝔠 S (parallelLocus 0 𝔶 𝔠 S) := (Lo.eventually_far_un h).mono fun _ U _ => U.isLocus
 

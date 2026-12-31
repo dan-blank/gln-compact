@@ -107,35 +107,6 @@ theorem index_smul (h : Conj s ρ ρ') {x} (e : h.pull x = 0) : (Fintype.card (w
   rw [← cls_smul _ z, cls_eq_zero (Submodule.smul_mem _ _ z)]
   exact ⟨y, funext fun w => (k w).trans (by simp [Nat.cast_smul_eq_nsmul])⟩
 
-theorem shapiro (h : Conj 1 ρ ρ') {τ : ContinuousWeilRep K' R m} {Y : Matrix m n R} (a : IsPeriod (Y.map (algebraMap R _)) ρ' τ) {U}
-    (hU : (hom h).range = U) (b : Bijective fun (v : n → R) (g : weil K ⧸ U) => Y *ᵥ ρ g.out⁻¹ *ᵥ v) : Bijective (a.mul ∘ₗ h.pull) := by
-  classical
-  subst hU
-  let B : Matrix ((weil K ⧸ (hom h).range) × m) n R := .of fun x => (Y * ρ x.1.out⁻¹) x.2
-  simp only [Matrix.mulVec_mulVec] at b
-  have b : Bijective B.mulVec := (Equiv.curry _ _ _).symm.bijective.comp b
-  obtain ⟨C, BC⟩ := Matrix.mulVec_surjective_iff_exists_right_inverse.1 b.2
-  have CB : C * B = 1 := Matrix.ext_iff_mulVec.2 fun v => b.1 (by simp [← Matrix.mul_assoc, BC])
-  have key : ∀ x (q : weil K ⧸ (hom h).range) i, mv p Y (rep ρ q.out⁻¹ x) i = q.out.1⁻¹ • mv p B x (q, i) := fun x q i => by
-    show mv p Y (tw ρ _ x) i = _
-    rw [tw_eq, mv_mv, mv_smul]; rfl
-  obtain ⟨inj, surj⟩ := Corestriction₃.shapiro (rep ρ) (hom h) (isOpen_hom h) (fun w => (tw ρ w).continuous) (rep τ) (mv p Y)
-    (fun u x => by have := smul_rep h u x; rw [one_smul, one_smul] at this; rw [this]; exact a.mor.comm u x)
-    (fun x e => by
-      rw [← mv_one (R := R) x, ← CB, ← mv_mv, show mv p B x = 0 from funext fun y =>
-        (smul_eq_zero_iff_eq _).1 ((key x y.1 y.2).symm.trans (congrFun (e _) _)), map_zero])
-    (fun y => mv p C fun x => x.1.out.1 • y x.1 x.2) ((mv_cont C).comp (continuous_pi fun x => (continuous_apply_apply x.1 x.2).const_smul x.1.out.1))
-    fun y q => funext fun i => by rw [key, mv_mv, BC, mv_one, inv_smul_smul]
-  have val : ∀ c ∈ Z1 ρ, (fun u => mv p Y (c (hom h u))) ∈ Z1 τ ∧ (a.mul ∘ₗ h.pull) (cls ρ c) = cls τ fun u => mv p Y (c (hom h u)) := fun c z => by
-    have := And.intro (a.mem (h.mem z)) (a.mul_cls (h.mem z))
-    rw [← h.pull_cls z] at this
-    simp only [one_smul] at this; exact this
-  refine ⟨(injective_iff_map_eq_zero _).2 fun x e => ?_, fun x => ?_⟩ <;> obtain ⟨c, z, rfl⟩ := x.exists_cls
-  · obtain ⟨n, e⟩ := (cls_eq_zero (val c z).1).1 ((val c z).2.symm.trans e)
-    exact (cls_eq_zero z).2 ((inj c z.2 n (congrFun e)).imp fun _ => funext)
-  · obtain ⟨d, n, zd, e⟩ := surj c z.1 z.2
-    exact ⟨_, (val d zd).2.trans ((cls_eq_iff (val d zd).1 z).2 ⟨n, funext e⟩)⟩
-
 variable {δ : Kˣ →ₜ* Rˣ} {δ' : K'ˣ →ₜ* Rˣ}
 
 theorem char_hom (h : Conj s (ofChar δ) (ofChar δ')) (u) : δ (recip (hom h u)) = δ' (recip u) := Units.ext (congrFun₂ (h.eq u) () ())

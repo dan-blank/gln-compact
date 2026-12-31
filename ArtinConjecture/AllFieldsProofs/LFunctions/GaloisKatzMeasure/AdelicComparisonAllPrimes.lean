@@ -18,9 +18,4 @@ def KatzMeasureReductionAllPrimes : Prop := ∀ (p : ℕ) [Fact p.Prime], KatzMe
 def KatzMeasureExistsAllPrimes : Prop := ∀ (p : ℕ) [Fact p.Prime], KatzMeasureExists (p := p)
 def KatzMeasureUniqueAllPrimes : Prop := ∀ (p : ℕ) [Fact p.Prime], KatzMeasureUnique (p := p)
 def KatzMeasureIntegralAllPrimes : Prop := ∀ (p : ℕ) [Fact p.Prime], KatzMeasureIntegral (p := p)
-def KatzMeasureNormRelationAllPrimes : Prop := ∀ (p : ℕ) [Fact p.Prime], KatzMeasureNormRelation (p := p)
-def KatzMeasureArtinFormalismAllPrimes : Prop := ∀ (p : ℕ) [Fact p.Prime], KatzMeasureArtinFormalism (p := p)
-def CriticalWeightsAgreeAllPrimes : Prop := ∀ (p : ℕ) [Fact p.Prime], CriticalWeightsAgree (p := p)
-def GammaFactorsAgreeAllPrimes : Prop := ∀ (p : ℕ) [Fact p.Prime], GammaFactorsAgree (p := p)
-def CriticalCharFromTwistAllPrimes : Prop := ∀ (p : ℕ) [Fact p.Prime], CriticalCharFromTwist (p := p)
 end ArtinAllFieldsProofs.Z.G

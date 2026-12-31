@@ -39,10 +39,4 @@ structure Off.IsVec : Prop where
   cts : ContinuousOnFG Λ t
   null : ∀ C : Submodule Λ A₀, C.FG → ∀ᶠ α in .cofinite, ∀ a ∈ C, t a α = 0
 
-abbrev Off.conv (H : GL (Fin N) (𝒦 u) → B) := An.conv (F u) ((algebraMap R B).comp j) (fun x => (τ₀.ψ (𝔰.X.inc u x)).val) J H t
-
-variable (A₀) in
-def muVec {A : Type} [CommRing A] [Algebra Λ A] [Algebra A₀ A] (τ : 𝔰.Twist Λ A) (ℓ : A →+ R) (a : A₀) (α : Pole p ((F u).Idx N)) : B :=
-  integ (fun U => ℓ (a • (τ.𝔟 u).mu (F u) τ.s (τ.ψ ∘ 𝔰.X.inc u) (U.indicator fun _ => (1 : A)) α)) (Set.indicator J σ)
-
 end ArtinAllFields.EF.Op.TestVectors₂

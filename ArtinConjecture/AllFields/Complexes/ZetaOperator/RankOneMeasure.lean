@@ -17,10 +17,6 @@ section
 variable {τ : Chr q K} (hτ : IsRetr p S τ)
 include hτ
 
-theorem exact_above : ∀ m > (rk S : ℤ), ExactAt (X.one S (univ R τ)).Ch m := by
-  obtain ⟨_⟩ := RankOneCoordinates.nonempty_algebra ch
-  exact RankOneCoordinates.exact_above X lev hτ
-
 theorem exists_coord : ∃ ε : (X.one S (univ R τ)).Ch →ₛₗ[(Cyc.aug R q).toRingHom] Pic X S → R, (∀ x, ε (d x) = 0) ∧
     (∀ x ∈ DifferentialGrading.X (rk S), d x = 0 → ε x = 0 → ∃ y, d y = x) ∧ (∀ f, ∃ x ∈ DifferentialGrading.X (rk S), d x = 0 ∧ ε x = f) ∧
     (∀ g c x, d x = 0 → ε (tr X S _ g x) c = ε x (g • c)) ∧ ∀ ω : Fix R q _, ω ∈ DifferentialGrading.X (rk S) → d ω = 0 →
@@ -30,12 +26,6 @@ theorem exists_coord : ∃ ε : (X.one S (univ R τ)).Ch →ₛₗ[(Cyc.aug R q)
   exact ⟨⟨(RankOneCoordinates.top X t).toAddHom, fun a x => by simp [RankOneCoordinates.top, RankOneCoordinates.red_smul]⟩, RankOneCoordinates.top_d X lev hτ du, RankOneCoordinates.top_inj X lev hτ du, RankOneCoordinates.top_surj X lev hτ du,
     fun g c x _ => RankOneCoordinates.top_tr X lev hτ g c x, fun ω m c => ⟨RankOneCoordinates.isInv_iff X lev hτ du m c, RankOneCoordinates.isTop_iff X lev hτ du m c⟩⟩
 
-theorem exists_top : ∃ ω, IsTop (R := R) X S τ ω := by
-  obtain ⟨_⟩ := RankOneCoordinates.nonempty_algebra ch
-  obtain ⟨u, t, du⟩ := exists_dual lev.finite hτ
-  obtain ⟨x, mx, cx, e⟩ := RankOneCoordinates.top_surj X lev hτ du fun _ => (1 : R)
-  obtain ⟨ω, m, c, rfl⟩ := RankOneCoordinates.exists_fix X lev hτ mx cx
-  exact ⟨ω, (RankOneCoordinates.isTop_iff X lev hτ du m c).2 ⟨1, e⟩⟩
 end
 
 variable {u : Fin (r + 1) → Kˣ} {σ : Fin (r + 1)} {τ : Fin (r + 1) → Chr q K} {ψ : Fin (r + 1) → Chr p K} (hτ : IsBasis S u σ τ ψ)

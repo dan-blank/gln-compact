@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.AutomorphicForms.HarmonicCochains.HeckeEigenvector
+import ArtinConjecture.GaloisFields.Statements.CohomologyModel.EigenclassPairing
 import ArtinConjecture.GaloisFields.AutomorphicForms.TotallyComplexCohomology.DegreeBound
 import Reciprocity.RegularWeight.AutomorphicForms.DeRhamCohomology.InvariantExtension
 set_option autoImplicit false

@@ -117,34 +117,4 @@ theorem exists_comul (hT : IsLevel K T) (u : Z.UnrOut T γ) :
     simp [MvPowerSeries.mapAlgHom_apply, hs, pt.ev_of hT, Coef.zp, show ∀ a, algebraMap ℤ_[p] (𝕌 p) a = Z.ofZp p a from Coef.zp (W := ℤ_[p]), mul_assoc])).trans (by simp [up])]
   exact hf
 
-theorem integersEmbedding_injective : Function.Injective (integersEmbedding (p := p)) := emb.injective.comp Subtype.val_injective
-
-theorem exists_point (hT : IsLevel K T) (h : IsPt T χ) : ∃ f : Iwasawa ℤ_[p] (Cl K.toSubgroup T) →ₐ[ℤ_[p]] IntegersOfPadicAlgCl p,
-    (∀ x, integersEmbedding (f x) = ev T ℤ_[p] χ x) ∧ ∀ g, (f (of _ (toCl _ T g))).1 = χ g := by
-  obtain ⟨A, e⟩ := SpreadingBranches.Chart.exists_of_pt hT h
-  obtain ⟨ξ, rfl⟩ := (e χ).1 ⟨h, fun _ _ => rfl⟩
-  obtain ⟨y, e, -⟩ := A.exists_isIwasawa_ringHom
-  exact ⟨AlgHom.codRestrict ⟨y ξ, fun a => emb.injective ((e _ _).trans (AlgHom.commutes _ a))⟩ _ fun x =>
-    PointsOnArcs.isIntegral_of_norm_le (z := y ξ x) (by rw [← PointsOnArcs.norm_emb, e]; exact h.norm_le hT x), e ξ, fun g => emb.injective ((e _ _).trans (h.ev_of hT g))⟩
-
-theorem isRep_point (hT : IsLevel K T) (f : Iwasawa ℤ_[p] (Cl K.toSubgroup T) →ₐ[ℤ_[p]] IntegersOfPadicAlgCl p) (e : ∀ g, (f (of _ (toCl _ T g))).1 = χ g) :
-    ((univ K T).map f.toRingHom).IsRep ℤ_[p] T :=
-  ⟨PadicInt.p_nonunit, fun _ _ => .of_injective (integralClosure ℤ_[p] (Qp p)).val.toLinearMap Subtype.val_injective (by simpa [e] using P.isCont_char χ),
-    fun g h => (congrArg f.toRingHom.mapMatrix ((isRep_universalChar ℤ_[p] hT).unr g h)).trans (map_one _)⟩
-
-theorem dvd_of_map {A A' : Type} [Field A] [Field A'] (f : A →+* A') {a b : MvPowerSeries σ A} {u} (h : a.map f = u * b.map f) :
-    ∃ v, a = v * b ∧ (v = 1 ∨ v.map f = u) := by
-  classical
-  algebraize [f]
-  obtain ⟨r, hr⟩ := (Algebra.linearMap A A').exists_leftInverse_of_injective (LinearMap.ker_eq_bot.2 f.injective)
-  replace hr : ∀ x, r (f x) = x := DFunLike.congr_fun hr
-  obtain ⟨v, hv⟩ : ∃ v : MvPowerSeries σ A, ∀ m, v.coeff m = r (u.coeff m) := ⟨fun m => r (u.coeff m), fun _ => rfl⟩
-  obtain ⟨v, rfl⟩ : ∃ v : MvPowerSeries σ A, a = v * b := ⟨v, MvPowerSeries.ext fun m => by
-    rw [← hr (a.coeff m), ← MvPowerSeries.coeff_map, h, MvPowerSeries.coeff_mul, MvPowerSeries.coeff_mul, map_sum]
-    exact Finset.sum_congr rfl fun i _ => by rw [MvPowerSeries.coeff_map, mul_comm, hv]; exact (r.map_smul (b.coeff i.2) _).trans (mul_comm _ _)⟩
-  by_cases z : b = 0
-  · exact ⟨1, by simp [z], .inl rfl⟩
-  rw [map_mul] at h
-  exact ⟨v, rfl, .inr (mul_right_cancel₀ (by simpa using z) h)⟩
-
 end ArtinSoluble.C.Crit

@@ -16,7 +16,6 @@ theorem test_mono (t : IsTest O U) (h : O ⊆ O') : IsTest O' U := ⟨t.1, t.2, 
 theorem test_self (t : IsTest O U) : IsTest U U := ⟨t.1, t.2, le_rfl⟩
 theorem test_image (t : IsTest O U) (h : X ≃ₜ Y) {O'} (s : Set.MapsTo h O O') : IsTest O' (h '' U) :=
   ⟨t.1.image h.continuous, h.isOpenMap _ t.2, (s.mono_left t.3).image_subset⟩
-theorem dist_mono (d : IsDist O' m) (h : O ⊆ O') : IsDist O m := fun _ _ a b => d _ _ (test_mono a h) (test_mono b h)
 theorem dist_empty (d : IsDist O m) : m ∅ = 0 := by simpa using d ∅ ∅ test_empty test_empty (by simp)
 theorem dist_image (d : IsDist O m) (h : Y ≃ₜ X) {O'} (s : Set.MapsTo h O' O) : IsDist O' fun U => m (h '' U) := fun _ _ a b e =>
   (congrArg m (Set.image_union ..)).trans (d _ _ (test_image a h s) (test_image b h s) ((Set.disjoint_image_iff h.injective).2 e))

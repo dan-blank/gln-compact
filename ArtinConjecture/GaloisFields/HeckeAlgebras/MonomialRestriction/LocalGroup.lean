@@ -21,28 +21,6 @@ open DworkFamily.St (Fld Qb Zb AbsGaloisRat Gal DecompositionGroupAt)
 open ArtinGalois.Fam
 open LocalCorrespondence (lf)
 
-theorem under_eq_of_under_eq_of_liesOver {A A' : Fld} [NumberField A] [NumberField A'] (h : A ≤ A') {w : RamanujanSelberg.Pl A'} {v : RamanujanSelberg.Pl A}
-    (h2 : PlaceLiesAbove w v) : ∀ P : Ideal Zb, P.IsMaximal →
-      P.under (𝓞 A') = w.asIdeal → P.under (𝓞 A) = v.asIdeal := by
-  intro P _ hP
-  obtain ⟨Q, _, hQ, hQ'⟩ := h2
-  letI : Algebra A A' := (IntermediateField.inclusion h).toRingHom.toAlgebra
-  haveI : IsScalarTower A A' Qb := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  rw [← Ideal.under_under (B := 𝓞 A') P, hP, ← hQ, Ideal.under_under]
-  exact hQ'
-
-theorem lies_ex {A : Fld} [NumberField A] (w : RamanujanSelberg.Pl A) : ∃ P : Ideal Zb, P.IsMaximal ∧ P.under (𝓞 A) = w.asIdeal := by
-  have : w.asIdeal.IsMaximal := w.isMaximal
-  obtain ⟨P, hP, hP'⟩ := Ideal.exists_maximal_ideal_liesOver_of_isIntegral (S := Zb) w.asIdeal
-  exact ⟨P, hP, hP'.over.symm⟩
-
-theorem exists_place_under_eq {A A' : Fld} [NumberField A] [NumberField A'] (h : A ≤ A') (v : RamanujanSelberg.Pl A) (P : Ideal Zb) (hP : P.IsMaximal)
-    (hv : P.under (𝓞 A) = v.asIdeal) : ∃ w : RamanujanSelberg.Pl A', P.under (𝓞 A') = w.asIdeal := by
-  letI : Algebra A A' := (IntermediateField.inclusion h).toRingHom.toAlgebra
-  haveI : IsScalarTower A A' Qb := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  refine ⟨⟨P.under (𝓞 A'), inferInstance, fun hb => v.ne_bot ?_⟩, rfl⟩
-  rw [← hv, ← Ideal.under_under (B := 𝓞 A') P, hb, Ideal.under_bot]
-
 theorem deg_one {A A' : Fld} [NumberField A] [NumberField A'] (h : A ≤ A') {w : RamanujanSelberg.Pl A'} {v : RamanujanSelberg.Pl A}
     (P : Ideal Zb) [P.IsMaximal] (hw : P.under (𝓞 A') = w.asIdeal) (hv : P.under (𝓞 A) = v.asIdeal)
     (hD : DecompositionGroupAt P ⊓ Gal A ≤ Gal A') :

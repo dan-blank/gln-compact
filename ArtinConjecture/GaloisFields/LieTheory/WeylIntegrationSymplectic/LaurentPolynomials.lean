@@ -14,8 +14,6 @@ def mon (μ : Fin n → ℤ) : Lr n := single μ 1
 lemma mon_mul (μ ν : Fin n → ℤ) : mon μ * mon ν = mon (μ + ν) := by
   simp [mon, single_mul_single]
 
-lemma mon_zero : (mon 0 : Lr n) = 1 := rfl
-
 def EulerOperatorLinearMap (k : Fin n) : ((Fin n → ℤ) →₀ ℂ) →ₗ[ℂ] ((Fin n → ℤ) →₀ ℂ) :=
   Finsupp.lsum ℂ fun μ : Fin n → ℤ => ((μ k : ℤ) : ℂ) • Finsupp.lsingle μ
 
@@ -71,14 +69,8 @@ lemma D_smul (c : ℂ) (a : Lr n) : D (c • a) = c • D a := by
 lemma D_mon (μ : Fin n → ℤ) : D (mon μ) = ((∑ k, ((μ k : ℤ) : ℂ) ^ 2)) • mon μ := by
   simp only [D, E_mon, Derivation.map_smul, smul_smul, ← Finset.sum_smul, sq]
 
-lemma B_comm (a b : Lr n) : B a b = B b a := by
-  simp only [B]; exact Finset.sum_congr rfl fun k _ => mul_comm _ _
-
 lemma B_mul_right (a b c : Lr n) : B a (b * c) = b * B a c + c * B a b := by
   simp only [B, Derivation.leibniz, smul_eq_mul, mul_add, Finset.sum_add_distrib, Finset.mul_sum]
   congr 1 <;> refine Finset.sum_congr rfl fun k _ => ?_ <;> ring
-
-lemma B_add_right (a b c : Lr n) : B a (b + c) = B a b + B a c := by
-  simp only [B, map_add, mul_add, Finset.sum_add_distrib]
 
 end ArtinGaloisProofs.SymplecticWeylMoments

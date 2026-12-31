@@ -157,9 +157,6 @@ theorem continuous_genericCharacter₂ (ψ : AddChar x.K Circle) (hψ : Continuo
 
 theorem norm_genericCharacter (ψ : AddChar x.K Circle) {n : ℕ} (g : x.G n) : ‖superdiagonalCharacterValue ψ g‖ = 1 := Circle.norm_coe _
 
-theorem genericCharacter_ne_zero (ψ : AddChar x.K Circle) {n : ℕ} (g : x.G n) : superdiagonalCharacterValue ψ g ≠ 0 := by
-  intro h; have := norm_genericCharacter ψ g; rw [h, norm_zero] at this; exact zero_ne_one this
-
 theorem sd_bound {n : ℕ} {c : ℤ} (A : Matrix (Fin n) (Fin n) x.K)
     (h : ∀ a b : Fin n, a.val + 1 = b.val → ‖A a b‖ ≤ qq x ^ c) : ‖sd A‖ ≤ qq x ^ c := by
   have hc := zpow_pos (residueCard_pos₁₀ x) c

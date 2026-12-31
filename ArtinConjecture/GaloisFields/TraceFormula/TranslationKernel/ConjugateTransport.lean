@@ -86,9 +86,6 @@ def sb (w : RamanujanSelberg.Pl k) {r : ℕ} (τ : LocalCorrespondence.Irr (Loca
   smooth a := (τ.smooth a).preimage (continuous_mT g w r)
   irr := ArtinGaloisProofs.ConjugateCompletionIso.irr_comp τ.π (mT g w r) (surjective_mT g w r) τ.irr
 
-theorem conjugateTransportRep_apply (w : RamanujanSelberg.Pl k) {r : ℕ} (τ : LocalCorrespondence.Irr (LocalCorrespondence.lf w) r) (x : (LocalCorrespondence.lf (conjOf w)).G r) (a : τ.V) :
-    (sb g w τ).π x a = τ.π (mT g w r x) a := rfl
-
 theorem trp_sb_self (w : RamanujanSelberg.Pl k) {r : ℕ} (τ : LocalCorrespondence.Irr (LocalCorrespondence.lf w) r) : ArtinGalois.AutomorphicHeckeAnalysis.DensityFactorLocalData.IsConjugateTransport (sb g w τ) τ :=
   ⟨conjugationCompletionEquiv g w, LinearEquiv.refl ℂ _, continuous_conjugationCompletionEquiv g w, conjugationCompletionEquiv_algebraMap g w, fun _ _ => rfl⟩
 

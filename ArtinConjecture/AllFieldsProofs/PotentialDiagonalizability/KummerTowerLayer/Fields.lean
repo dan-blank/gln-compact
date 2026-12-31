@@ -80,7 +80,4 @@ def InertiaStabilizer (L : PField p) (x : PadicHodge.Fl p) : Subgroup (PadicAbso
     conv_lhs => rw [← hs.2.2]
     rw [← PadicHodge.σF_mul, inv_mul_cancel, PadicHodge.σF_one]⟩
 
-theorem mem_inertiaStabilizer {L : PField p} {x : PadicHodge.Fl p} {s : PadicAbsoluteGaloisGroup₂ p} :
-    s ∈ InertiaStabilizer L x ↔ s ∈ L.fixingSubgroup ∧ HasDeg s 0 ∧ PadicHodge.σF s x = x := Iff.rfl
-
 end ArtinAllFieldsProofs.CyclotomicCharacterModPSquared

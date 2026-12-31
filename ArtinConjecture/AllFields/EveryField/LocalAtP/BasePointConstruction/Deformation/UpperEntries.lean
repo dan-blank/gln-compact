@@ -244,9 +244,6 @@ theorem pi0_map {A : Type} [CommRing A] (f : A →+* Q) (x : MvPowerSeries σ A)
     pi0 (MvPowerSeries.map ((MvPowerSeries.C (σ := Unit)).comp f) x) = MvPowerSeries.map ((MvPowerSeries.C (σ := Unit)).comp f) x := by
   ext d; simp [pi0, MvPowerSeries.coeff_map]
 
-theorem pi0_C (q : Q) : pi0 (MvPowerSeries.C (σ := σ) (MvPowerSeries.X () * MvPowerSeries.C q)) = 0 := by
-  simp [pi0]
-
 theorem map_C_injective {A : Type} [CommRing A] {f : A →+* Q} (hf : Function.Injective f) :
     Function.Injective (MvPowerSeries.map (σ := σ) ((MvPowerSeries.C (σ := Unit)).comp f)) := by
   intro x y e

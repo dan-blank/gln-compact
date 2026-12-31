@@ -13,10 +13,6 @@ variable {p : ℕ} [Fact p.Prime]
 section Alg
 variable {R : Type} [CommRing R] {ι : Type} [Fintype ι] [DecidableEq ι]
 
-omit [DecidableEq ι] in
-theorem map_mulVec' (σ : R →+* R) (M : Matrix ι ι R) (v : ι → R) : σ ∘ (M *ᵥ v) = M.map σ *ᵥ (σ ∘ v) :=
-  funext fun i => RingHom.map_mulVec σ M v i
-
 theorem inv_lemma (σ : R →+* R) (Cm Ci Vm : Matrix ι ι R) (e η ηi : R) (v : ι → R)
     (hCi : Ci * Cm = 1) (hCm : Cm * Ci = 1) (hW : Vm * Cm.map σ = Cm) (hη : η * σ e = e) (hηi : ηi * η = 1)
     (hv : ηi • (Vm *ᵥ (σ ∘ v)) = v) :

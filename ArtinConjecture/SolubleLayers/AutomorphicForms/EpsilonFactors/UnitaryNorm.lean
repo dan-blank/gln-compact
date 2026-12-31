@@ -9,7 +9,7 @@ set_option maxHeartbeats 800000
 open NumberField MeasureTheory Complex
 open scoped Classical
 open ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities ArtinGalois.AsaiFamilyMasses ArtinGalois.SliceCentralCharacter ArtinGalois.EllipticWhittakerLocal DworkFamily.St ArtinGalois.FieldTowers ArtinGalois.AW ArtinGalois.PW ArtinGalois.AW.Places ArtinGalois.BaseChangeLemmaOfInputs ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par
-open ArtinGalois.AutomorphicHeckeAnalysis.L8 ArtinGalois.AutomorphicHeckeAnalysis.LocalMeanUniqueness ArtinGalois.AutomorphicHeckeAnalysis.LocalIdentityAndLimit ArtinGalois.AutomorphicHeckeAnalysis.LocalIdentityInputs ArtinGalois.AutomorphicHeckeAnalysis.FamilyMeanLocalValue
+open ArtinGalois.AutomorphicHeckeAnalysis.L8 ArtinGalois.AutomorphicHeckeAnalysis.LocalMeanUniqueness ArtinGalois.AutomorphicHeckeAnalysis.LocalIdentityAndLimit ArtinGalois.AutomorphicHeckeAnalysis.FamilyMeanLocalValue
 
 theorem standard_auxData {k : Fld} [NumberField k] [IsCMField k] {k' L K : Fld} [NumberField K] [NumberField L]
     {hS : Setting k k' L K} {T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS} {Tw : Tower2 k} {n : ℕ} {gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants} {g : GlobalChoices k}
@@ -242,11 +242,6 @@ theorem norm_of_commonMeanContinuationExists (hLU : LocUniq') (hLo : ArtinGalois
     exact norm_of_hasCommonMeanContinuation hLU hLo hLB hLam hPG hGP T gc g R n Tw M r (by omega) (by omega) _
       (H κ hκ Tw hTw S M hSU hM hM' r hr)⟩
 
-theorem unitaryNorm_of_commonMeanContinuation (hLU : LocUniq') (hLam : LamEx) (hPG : ParGen) (hGP : GamPar) (h : NormalizationHypotheses CommonMeanContinuationExists) :
-    ArtinGalois.AutomorphicHeckeAnalysis.BoundedLocalFactor.MeanLimitOfUnitaryLocalIdentity := by
-  unfold ArtinGalois.AutomorphicHeckeAnalysis.BoundedLocalFactor.MeanLimitOfUnitaryLocalIdentity
-  intro a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14
-  exact norm_of_commonMeanContinuationExists hLU a5 a4 hLam hPG hGP (h a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14)
 end
 section
 open NumberField MeasureTheory Complex

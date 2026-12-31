@@ -41,8 +41,6 @@ def parabSub (F : CoordSubspace K N × CoordSubspace K N) : Submodule k (SquareM
 theorem IsDegenerateHomSimplex.anti {r t : List (MatrixSiteVertex k K N)} (h : IsDegenerateHomSimplex r) (le : t ⊆ r) : IsDegenerateHomSimplex t :=
   h.imp fun _ => .imp (.imp_right fun h v m => h v (le m)) (.imp_right fun h v m => h v (le m))
 
-theorem dead_empty_list [NeZero N] : IsDegenerateHomSimplex ([] : List (MatrixSiteVertex k K N)) := ⟨⊥, .inl ⟨bot_ne_top, by simp⟩⟩
-
 theorem IsDegenerateHomSimplex.disjoint {r : List (MatrixSiteVertex k K N)} (h : IsDegenerateHomSimplex r) {j : ℕ} (hj : j.Prime) : Disjoint (dom p j K N) (supp p j T r) := by
   refine Set.disjoint_left.2 fun y ⟨inv, v, hv, ne⟩ ⟨a, b, _⟩ => ?_
   obtain ⟨F, ⟨n, h⟩ | ⟨n, h⟩⟩ := h

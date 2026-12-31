@@ -24,10 +24,3 @@ def MeasurableDensitySpectralMeasure : Prop := AllL fun _ _ rec => ForallEmbedde
       ∀ F, IsBoundedMeasurable₃ F → ∫ x, F x * d x ∂ν = ∫ x, F x * ∫ y, h y * W x y ∂μ ∂ν₀
 def MeasurableDensityOfSpectralMeasure : Prop := Tree → SMa' → SMb' → TrMeas → MeasurableDensitySpectralMeasure
 end ArtinGalois.AdelicMeasuresSpectralDensities
-namespace ArtinGalois.AutomorphicHeckeAnalysis.DensityFactorLocalData
-open ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities ArtinGalois.AsaiFamilyMasses ArtinGalois.SliceCentralCharacter ArtinGalois.BaseChangeLemmaOfInputs
-def DensityChangeOfMeasurableSlices : Prop := Tree → ArtinGalois.BaseChangeIntermediate.NearPar → SatakeBoundAndDual → LocalWhittakerBounds → SliceN' → SMa' → MeasurableDensitySpectralMeasure → TrMeas → TrEx → DensityChangeOfMeasureHolds
-def YTrivS : Prop := Tree → ArtinGalois.BaseChangeIntermediate.NearPar → SliceN' → SMa' → MeasurableDensitySpectralMeasure → TrMeas → TrivS7
-def UniquenessOfMeasurableDensity : Prop := Tree → ArtinGalois.BaseChangeIntermediate.NearPar → SliceN' → SMa' → MeasurableDensitySpectralMeasure → TrMeas → TruncatedMeasureUniqueClaim
-def J2 : Prop := TrEx → DensityChangeOfMeasureHolds → LocalMeanProductLimitClaim → TruncatedMeasuresExistClaim → TruncatedMeasuresConvergeClaim → TrivS7 → TruncatedMeasureUniqueClaim → L7N
-end ArtinGalois.AutomorphicHeckeAnalysis.DensityFactorLocalData

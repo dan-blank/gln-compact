@@ -28,13 +28,6 @@ theorem evalLevel_sum (f : A →+* R) (χ : G →* Rˣ) (U : OpenSubgroup G) (h 
     refine Finset.sum_congr rfl fun q _ => ?_
     rw [MonoidAlgebra.coeff_add, Finsupp.add_apply, map_add, add_mul]
 
-theorem evalLevel_map {B' : Type} [CommRing B'] (f : A →+* B') (g : B' →+* R) (χ : G →* Rˣ) (U : OpenSubgroup G)
-    (h : ∀ x ∈ U, χ x = 1) (w : ArtinSoluble.Iwasawa.Level A U) :
-    ArtinSoluble.Iwasawa.evalLevel g χ U h (MonoidAlgebra.mapRingHom _ f w) = ArtinSoluble.Iwasawa.evalLevel (g.comp f) χ U h w := by
-  induction w using ArtinSoluble.Iwasawa.Level.induction with
-  | single x a => simp [MonoidAlgebra.mapRingHom_single]
-  | add x y hx hy => rw [map_add, map_add, hx, hy, map_add]
-
 def botOpenSubgroup (hb : IsOpen ((⊥ : Subgroup G) : Set G)) : OpenSubgroup G := ⟨⊥, hb⟩
 
 theorem proj_bot_inj (hb : IsOpen ((⊥ : Subgroup G) : Set G)) (y : ArtinSoluble.Iwasawa A G)

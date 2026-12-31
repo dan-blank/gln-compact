@@ -38,39 +38,3 @@ theorem base_eq (B B₀ : ArtinGalois.Fam.Base) (Δ : Data B) (Δ₀ : Data B₀
     (a5.trans (hE.trans c5.symm))
 
 end ArtinGaloisProofs.BaseDataAssembly
-
-namespace ArtinGalois.LargeScalars
-
-theorem largeScalars_assembly_holds : ArtinGalois.LargeScalars.LargeScalarsImplication := by
-  unfold ArtinGalois.LargeScalars.LargeScalarsImplication
-  intro hD hL hI C hF hM p _ d1 d2 d3 d4 d5 d6 d7 d8 d9 hC hι
-  by_cases hex : ∃ (B : ArtinGalois.Fam.Base) (Δ : Data B), B.p = p ∧ Δ.d1 = d1 ∧ HEq Δ.d2 d2 ∧ HEq Δ.d3 d3 ∧ HEq Δ.d4 d4
-  · obtain ⟨B₀, Δ₀, hp, k1, k2, k3, k4⟩ := hex
-    subst hp
-    obtain ⟨E₀, hfin, hlarge⟩ := hL hF B₀ d1 d2 d3 d4 d5 d6 d7 d8 d9 hι
-    refine ⟨E₀, hfin, ?_⟩
-    intro d10 S x₀ x₁ r₀ r₁ hE hAt d11 Q hQP auxDataAdmissible
-    obtain ⟨B, Δ, hp, g1, g2, g3, g4, g5, g6, g7, g8, g9, g10, g11⟩ :=
-      hD B₀.p d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 hι
-    have hB : B = B₀ := ArtinGaloisProofs.BaseDataAssembly.base_eq B B₀ Δ Δ₀ hp (g1.trans k1.symm) (g2.trans k2.symm) (g3.trans k3.symm)
-      (g4.trans k4.symm)
-    subst hB
-    subst g1
-    cases eq_of_heq g2
-    cases eq_of_heq g3
-    cases eq_of_heq g4
-    cases eq_of_heq g5
-    cases eq_of_heq g6
-    cases eq_of_heq g7
-    cases eq_of_heq g8
-    cases eq_of_heq g9
-    cases eq_of_heq g10
-    cases eq_of_heq g11
-    exact hI B Δ hF (hM B Δ hC) ⟨E₀, hfin⟩ (hlarge Δ rfl .rfl .rfl .rfl .rfl .rfl .rfl .rfl .rfl ⟨E₀, hfin⟩ le_rfl)
-      S x₀ x₁ r₀ r₁ hE hAt Q hQP auxDataAdmissible
-  · refine ⟨⊥, inferInstance, ?_⟩
-    intro d10 S x₀ x₁ r₀ r₁ hE hAt d11 Q hQP auxDataAdmissible
-    obtain ⟨B, Δ, hp, g1, g2, g3, g4, -⟩ := hD p d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 hι
-    exact absurd ⟨B, Δ, hp, g1, g2, g3, g4⟩ hex
-
-end ArtinGalois.LargeScalars

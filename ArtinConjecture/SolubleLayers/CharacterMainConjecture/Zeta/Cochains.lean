@@ -56,6 +56,4 @@ theorem Typ.isStd_katz (hB : B.IsStd) (star : Bool) : (katz B star).IsStd := by
   convert s.bar hB (good_katz B _)
   simp [katz, bar, Base.type, Set.compl_def]
 
-theorem Typ.isStd_flip {F : Flip B} (h : F.IsStd) (τ : GQ) : (flip F τ).IsStd := h τ
-
 end ArtinSoluble.C

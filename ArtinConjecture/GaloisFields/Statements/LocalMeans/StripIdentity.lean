@@ -1,7 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.LocalMeans.LocalValuesStrip
-import ArtinConjecture.GaloisFields.Statements.LocalMeans.UniquenessFixedParameters
-set_option autoImplicit false
-namespace ArtinGalois.AutomorphicHeckeAnalysis.StripIdentityInputs
-def XStripId9 : Prop := ArtinGalois.AutomorphicHeckeAnalysis.LocalMeanUniquenessFixedData.ParGen → ArtinGalois.AutomorphicHeckeAnalysis.FamilyMeanLocalValue.GamUnr → ArtinGalois.AutomorphicHeckeAnalysis.FamilyMeanLocalValue.RootsPt → ArtinGalois.AutomorphicHeckeAnalysis.FamilyMeanLocalValue.RootBd →
-  ArtinGalois.AutomorphicHeckeAnalysis.FamilyMeanLocalValue.ExpId → ArtinGalois.AutomorphicHeckeAnalysis.LocalValueStripIdentity.StripId9
-end ArtinGalois.AutomorphicHeckeAnalysis.StripIdentityInputs

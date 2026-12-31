@@ -56,39 +56,4 @@ theorem map_inf_equiv (e : V ≃ₗ[K] W) (P Q : Submodule K V) :
 
 end conj
 
-section p3
-variable {B : Base} {D : Datum B} {c : Coef B} {W0 : BasicWeightData D} {n : ℕ} {f : AbstractLevelHeckeAlgebra D c n →+* Ql B.p} {cc : ℕ}
-  {πU : ∀ w : {w : RamanujanSelberg.Pl D.K // D.LiesAbovePlaceSet₂ D.P w}, w.1.adicCompletion D.K}
-
-abbrev InvertibleOperatorIndex₂ (D : Datum B) (n : ℕ) : Type := {w : RamanujanSelberg.Pl D.K // D.LiesAbovePlaceSet₂ D.P w} ⊕ {w : RamanujanSelberg.Pl D.K // D.LiesAbovePlaceSet₂ (D.AuxiliaryPlaceSet₂ n) w}
-abbrev NilpotentOperatorIndex₂ (D : Datum B) (n : ℕ) : Type :=
-  ({w : RamanujanSelberg.Pl D.K // D.LiesAbovePlaceSet₂ (D.AuxiliaryPlaceSet₂ n) w} × Fin (B.b + 2)) ⊕ ({w : RamanujanSelberg.Pl D.K // D.LiesAbovePlaceSet₂ (D.AuxiliaryPlaceSet₂ n) w} × Fin (B.b + 1))
-
-def Uop (o : LevelOperatorChoice W0 f cc πU) (i : ℕ) : InvertibleOperatorIndex₂ D n → Module.End (Ql B.p) (TwistedPadicCohomology W0 f cc i)
-  | Sum.inl w => cohomologyEndomorphism i (cochainMapOfHom D (o.U w))
-  | Sum.inr w => cohomologyEndomorphism i (cochainMapOfHom D (o.P w (B.b + 1)))
-
-def Nop (o : LevelOperatorChoice W0 f cc πU) (i : ℕ) : NilpotentOperatorIndex₂ D n → Module.End (Ql B.p) (TwistedPadicCohomology W0 f cc i)
-  | Sum.inl (w, j) => ((-1 : Ql B.p) ^ j.val * ringZPow ((Ideal.absNorm w.1.asIdeal : ℕ) : Ql B.p)
-          (((j.val * (j.val - 1) / 2 : ℕ) : ℤ) - ((j.val * B.b : ℕ) : ℤ))) • cohomologyEndomorphism i (cochainMapOfHom D (o.P w j.val)) -
-        ((-1 : Ql B.p) ^ j.val * (Nat.choose (B.b + 1) j.val : Ql B.p)) • 1
-  | Sum.inr (w, j) => ((-1 : Ql B.p) ^ j.val * ringZPow ((Ideal.absNorm w.1.asIdeal : ℕ) : Ql B.p)
-          ((j.val * (j.val + 1) / 2 : ℕ) : ℤ)) • cohomologyEndomorphism i (cochainMapOfHom D (o.M w j.val)) -
-        (Nat.choose B.b j.val : Ql B.p) • cohomologyEndomorphism i (cochainMapOfHom D (o.P w (B.b + 1)))
-
-theorem p3_eq (o : LevelOperatorChoice W0 f cc πU) (i : ℕ) :
-    P3 o i = (⨅ j, unitPart (B := B) (Uop o i j)) ⊓ ⨅ k, nilPart (B := B) (Nop o i k) := by
-  unfold P3
-  simp only [iInf_sum, iInf_prod]
-  rfl
-
-theorem p3_of_conj {V : Type} [AddCommGroup V] [Module (Ql B.p) V] (o : LevelOperatorChoice W0 f cc πU) (i : ℕ)
-    (e : V ≃ₗ[Ql B.p] TwistedPadicCohomology W0 f cc i) (uV : InvertibleOperatorIndex₂ D n → Module.End (Ql B.p) V) (nV : NilpotentOperatorIndex₂ D n → Module.End (Ql B.p) V)
-    (hu : ∀ j z, e (uV j z) = Uop o i j (e z)) (hn : ∀ k z, e (nV k z) = Nop o i k (e z)) :
-    ((⨅ j, unitPart (B := B) (uV j)) ⊓ ⨅ k, nilPart (B := B) (nV k)).map e.toLinearMap = P3 o i := by
-  rw [p3_eq, map_inf_equiv, map_iInf_equiv, map_iInf_equiv]
-  congr 1
-  · exact iInf_congr fun j => unitPart_map e _ _ (hu j)
-  · exact iInf_congr fun k => nilPart_map e _ _ (hn k)
-end p3
 end ArtinGaloisProofs.FiniteModelConjugation

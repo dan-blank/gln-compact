@@ -128,10 +128,6 @@ lemma lenG_mono {l l' : ℝ} (h : l ≤ l') : BoundedLengthSpan q E l ≤ Bounde
   unfold BoundedLengthSpan; refine Submodule.span_mono ?_
   rintro F ⟨j, f, hf, hl, rfl⟩; exact ⟨j, f, hf, hl.trans h, rfl⟩
 
-lemma tensorBasis_mem_lenG {e : ∀ v, Fin (d v) → G v → ℂ} {j : ∀ v, Fin (d v) → ℕ} (hdeg : ∀ v a, e v a ∈ E v (j v a))
-    (α : ∀ v, Fin (d v)) : tb e α ∈ BoundedLengthSpan q E (len q j α) :=
-  Submodule.subset_span ⟨fun v => j v (α v), fun v => e v (α v), fun v => hdeg v (α v), le_refl _, rfl⟩
-
 lemma conj_tensorBasis_mem_lenG {e : ∀ v, Fin (d v) → G v → ℂ} {j : ∀ v, Fin (d v) → ℕ} (hdeg : ∀ v a, e v a ∈ E v (j v a))
     (hcj : ∀ v k, ∀ f ∈ E v k, star f ∈ E v k) (α : ∀ v, Fin (d v)) :
     (fun x => conj (tb e α x)) ∈ BoundedLengthSpan q E (len q j α) :=

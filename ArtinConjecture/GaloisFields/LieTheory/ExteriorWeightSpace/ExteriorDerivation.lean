@@ -65,12 +65,6 @@ theorem der_ιMulti (n : ℕ) (A : M →ₗ[ℂ] M) (X : Fin n → M) :
   rw [der, alternatingMapLinearEquiv_apply_ιMulti]
   exact exteriorDerivationMultilinear_apply n A X
 
-theorem der_add (n : ℕ) (A A' : M →ₗ[ℂ] M) : der n (A + A') = der n A + der n A' := by
-  apply exteriorPower.linearMap_ext
-  refine AlternatingMap.ext fun X => ?_
-  simp only [LinearMap.compAlternatingMap_apply, LinearMap.add_apply, der_ιMulti,
-    AlternatingMap.map_update_add, Finset.sum_add_distrib]
-
 theorem der_smul (n : ℕ) (c : ℂ) (A : M →ₗ[ℂ] M) : der n (c • A) = c • der n A := by
   apply exteriorPower.linearMap_ext
   refine AlternatingMap.ext fun X => ?_

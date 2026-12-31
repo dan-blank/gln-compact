@@ -18,10 +18,6 @@ theorem pow_sub_mem {a b : Zb} (h : a - b ∈ Q) (N : ℕ) : a ^ N - b ^ N ∈ Q
   obtain ⟨c, hc⟩ := sub_dvd_pow_sub_pow a b N
   rw [hc]; exact Q.mul_mem_right _ h
 
-theorem act_mem {g : AbsGaloisRat} {N : ℕ} (h : Act Q g N) (hN : 0 < N) {x : Zb} (hx : x ∈ Q) : g • x ∈ Q := by
-  have := Q.add_mem (h x) (Q.pow_mem_of_mem hx N hN)
-  simpa using this
-
 theorem act_inv_mem [Q.IsPrime] {g : AbsGaloisRat} {N : ℕ} (h : Act Q g N) {y : Zb} (hy : y ∈ Q) : g⁻¹ • y ∈ Q := by
   have h1 := h (g⁻¹ • y)
   rw [smul_inv_smul] at h1
@@ -46,9 +42,6 @@ theorem act_pow {g : AbsGaloisRat} {N : ℕ} (hg : Act Q g N) (n : ℕ) : Act Q 
     exact act_mul ih hg
 
 theorem mem_inertia_of_act_one {g : AbsGaloisRat} (h : Act Q g 1) : g ∈ Ine Q := by
-  intro x; simpa using h x
-
-theorem act_one_of_mem_inertia {g : AbsGaloisRat} (h : g ∈ Ine Q) : Act Q g 1 := by
   intro x; simpa using h x
 
 theorem inv_mul_mem_inertia_of_act [Q.IsPrime] {g h : AbsGaloisRat} {N : ℕ} (hg : Act Q g N) (hh : Act Q h N) : h⁻¹ * g ∈ Ine Q := by
@@ -120,9 +113,6 @@ theorem gal_M_of_L {g : AbsGaloisRat} (h : g ∈ Gal (D.kF ⊔ A.M)) : g ∈ Gal
 theorem c0_mem_gal : A.c0 ∈ Gal A.Mt := CharactersWithLocalConditions.mem_Gal.2 fun x hx => A.real A.c0 A.hc0 x hx
 
 theorem c0_F : A.c0 ∈ Gal D.F := ((A.hMt _).1 (c0_mem_gal A)).1
-theorem c0_cc : A.cc A.c0 = 0 := ((A.hMt _).1 (c0_mem_gal A)).2.1
-theorem omega_c0 : A.ω A.c0 = 1 := ((A.hMt _).1 (c0_mem_gal A)).2.2
-
 theorem omega_eq_one_and_cc_eq_zero_of_mem_inertia₂ {P : Ideal Zb} (hP : P.IsMaximal) {g : AbsGaloisRat} (hi : g ∈ Ine P) (hg : g ∈ Gal D.F) :
     A.ω g = 1 ∧ A.cc g = 0 := by
   have h := A.unr P hP ⟨hi, hg⟩

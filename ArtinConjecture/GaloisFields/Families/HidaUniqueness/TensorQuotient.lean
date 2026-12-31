@@ -32,11 +32,6 @@ def bN {n : ℕ} (σ : LevelWeightDiamondAlgebra D c n →+* WeightIwasawaAlgebr
   s := σ.comp (Pi.evalRingHom (fun n => LevelWeightDiamondAlgebra D c n) n)
   kind := Or.inr ⟨b, RingEquiv.refl _, f, hf, Or.inr ⟨n, hn, hδ, fun _ => hσ _⟩⟩
 
-theorem bN_s_eq_sigma {n : ℕ} (σ : LevelWeightDiamondAlgebra D c n →+* WeightIwasawaAlgebra D b.c') (f : WeightDiamondIwasawaAlgebra D c →+* WeightIwasawaAlgebra D b.c') (hf : b.IsTo f) (hn : 1 ≤ n)
-    (hδ : ∀ e : Fin D.r → ℤ_[B.p], b.δ (Multiplicative.ofAdd ((B.p : ℤ_[B.p]) ^ n • e)) = 1)
-    (hσ : ∀ s, σ s = f (liftLevelToIwasawa D c s)) (x : bS D c) :
-    (bN σ f hf hn hδ hσ).s x = σ ((show ∀ n, LevelWeightDiamondAlgebra D c n from x) n) := rfl
-
 theorem exists_Phi {n : ℕ} (σ : LevelWeightDiamondAlgebra D c n →+* WeightIwasawaAlgebra D b.c') (f : WeightDiamondIwasawaAlgebra D c →+* WeightIwasawaAlgebra D b.c') (hf : b.IsTo f) (hn : 1 ≤ n)
     (hδ : ∀ e : Fin D.r → ℤ_[B.p], b.δ (Multiplicative.ofAdd ((B.p : ℤ_[B.p]) ^ n • e)) = 1)
     (hσ : ∀ s, σ s = f (liftLevelToIwasawa D c s)) (Z : Over b (AbstractLevelHeckeAlgebra D c n))

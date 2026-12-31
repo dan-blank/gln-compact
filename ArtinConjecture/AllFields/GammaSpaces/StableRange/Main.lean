@@ -48,17 +48,6 @@ lemma isIso {X Y : GSp} (hX : Reduced X) (hY : Reduced Y) (f : X ⟶ Y) (h : IsI
   · rw [Preadditive.comp_add, reassoc_of% r.q_nat f, reassoc_of% k, IsIso.hom_inv_id_assoc, IsIso.hom_inv_id_assoc, r.total]
   · simp only [Preadditive.add_comp, Category.assoc, r.s_nat, ← k, IsIso.inv_hom_id_assoc, r.total]
 
-lemma isIso_map_assembly_of_isZero_point {X : GSp} (hX : Reduced X) (h : IsZero (U.obj ((Functor.const _).obj Unit))) : IsIso (V.map (assembly.app X)) := by
-  have e : (level .nil).obj X ≅ (Functor.const _).obj Unit := NatIso.ofComponents (fun n => (@Equiv.equivPUnit _ (hX n).some).toIso) fun _ => rfl
-  have t := r.total X
-  rw [(h.of_iso (U.mapIso e)).eq_of_tgt (U.map _) 0, zero_comp, add_zero] at t
-  have : IsIso (r.q X) := ⟨_, t, r.s_q X⟩
-  have := r.free ((level .one).obj X)
-  have k (a : GammaSpaceModel.free.obj ((level .one).obj X) ⟶ X) (ha : copy (some ()) _ ≫ (level .one).map a = 𝟙 _) : IsIso (V.map a) := by
-    rw [← isIso_comp_left_iff (U.map (copy (some ()) _) ≫ r.q _), Category.assoc, ← r.q_nat, ← U.map_comp_assoc, ha]
-    infer_instance
-  exact k _ (copy_comp_level_map_assembly X)
-
 omit r in
 lemma of_terms {F : Type ⥤ C} {L : GammaSet₂ ⥤ C} (q : ∀ G : GammaSet₂, F.obj (G.obj .one) ⟶ L.obj G) (s : ∀ G : GammaSet₂, L.obj G ⟶ F.obj (G.obj .one))
     (hq : ∀ (G G' : GammaSet₂) (f : G ⟶ G'), F.map (f.app _) ≫ q G' = q G ≫ L.map f) (hs : ∀ (G G' : GammaSet₂) (f : G ⟶ G'), s G ≫ F.map (f.app _) = L.map f ≫ s G')
@@ -76,12 +65,6 @@ lemma redPart (j : ℕ) : Nonempty (RedPart (SimplicialSetHomology R j) (Reduced
     fun B n => isIso_free_map_comp_toReducedLinear R _ (fun x => Option.elim x.2 0 fun _ => ModuleCat.freeMk x.1) (fun _ => rfl) (fun _ => rfl)
       (by rintro ⟨b, _ | _⟩; exacts [⟨b, .inr rfl⟩, ⟨b, .inl rfl⟩])
   exact ⟨r.map (SimplicialModuleHomology R j)⟩
-
-theorem AddBelow.isIso_homology_assembly_of_additive_below {X : GSp} {c i : ℕ} (h : AddBelow R c X) (hX : Reduced X) (h0 : i ≠ 0) (hi : i + 1 < c) :
-    IsIso ((H R i).map (assembly.app X)) :=
-  (isIso_homology_map_iff_reducedLevelOne R (X := (level .one ⋙ free).obj X) (Y := (𝟭 _).obj X) 
-    (addBelow_of_lin R (X := free.obj ((level .one).obj X)) (fun _ _ x => ⟨pnt x.2, (x.1, some ()), rfl⟩) c) h hi _).2 <|
-    (redPart R i).some.isIso_map_assembly_of_isZero_point hX ((isZero_const _ i h0).of_iso ((SimplicialModuleHomology R i).mapIso (Functor.constComp _ Unit (ModuleCat.free R))))
 
 def HsIso (j : ℕ) : SSet.homologyFunctor.{0} (ModuleCat.of R R) j ≅ SimplicialSetHomology R j :=
   have e : coyoneda.obj (op (ModuleCat.of R R)) ≅ forget _ :=
@@ -108,15 +91,5 @@ lemma isEqv_glue {A B C D B' C' D' : GSp} {f : A ⟶ B} {g : A ⟶ C} {u : B ⟶
     (hB : Acyclic R B) (hC : Acyclic R C) (hB' : Acyclic R B') (hC' : Acyclic R C') : IsEqv R d :=
   quasiIso_glue R (s.map (ch R)) (s'.map (ch R)) (by rw [← h₁, Functor.map_comp]) (by rw [← h₂, Functor.map_comp]) (map_sq _ h₃) (map_sq _ h₄)
     (fun i => isZero_biprod (hB i) (hC i)) fun i => isZero_biprod (hB' i) (hC' i)
-
-lemma exists_raises (C : GSp ⥤ ChainComplex (ModuleCat.{0} R) ℕ) (h : ∃ τ : C ⋙ raise R ⟶ deloop ⋙ C, ∀ X, QuasiIso (τ.app X)) (N : ℕ) :
-    ∃ τ : C ⋙ raises R N ⟶ iteratedDeloop N ⋙ C, ∀ X, QuasiIso (τ.app X) := by
-  obtain ⟨τ, h⟩ := h
-  induction N with
-  | zero => exact ⟨𝟙 C, fun X => inferInstanceAs (QuasiIso (𝟙 (C.obj X)))⟩
-  | succ N ih =>
-    obtain ⟨σ, h'⟩ := ih
-    exact ⟨Functor.whiskerRight σ (raise R) ≫ Functor.whiskerLeft (iteratedDeloop N) τ, fun X =>
-      quasiIso_comp ((raise R).map (σ.app X)) (τ.app _) (hφ := quasiIso_raise _ (h' X)) (hφ' := h _)⟩
 
 end ArtinAllFields.GammaSpaceModel.StableRange

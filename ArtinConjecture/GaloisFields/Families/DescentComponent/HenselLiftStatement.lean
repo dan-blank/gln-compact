@@ -23,8 +23,4 @@ def SatPow : Prop := ∀ (B : Base) (R : Subring (Ql B.p)) (a : Multiset ℂ) (f
 
 
 
-def OccurrenceFieldIndependent : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B) (H : Type) (C : Cx D c H) (K L : Type) [Field K] [Field L]
-  (ι : K →+* L) (y : bT D c →+* K) (i : ℕ), C.FamilyComplexHypotheses → (C.OccursInDegree i (ι.comp y) ↔ C.OccursInDegree i y)
-
-
 end ArtinGalois.Fam.SubfieldDescentStep

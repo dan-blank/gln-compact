@@ -43,10 +43,6 @@ theorem level_eq_triv_map_levelSubgroup (hJ : ArtinAllFields.EF.Sh.IsCompactOpen
 
 variable (D : Ext p N d T J W)
 
-theorem Ext.phi_mem {h : GA E N} (hh : h ∈ StabilisingGroup p T J) :
-    D.Φ h = LinearMap.toMatrix D.b D.b (W.ρ ⟨part T h, (mem_Hs.1 hh).1⟩) := by
-  rw [← D.hj, D.hpart]
-
 theorem Ext.coord {j : J} (w : W) : D.b.equivFun (W.ρ j w) = D.Φ j *ᵥ D.b.equivFun w := by
   rw [D.hj]
   exact (LinearMap.toMatrix_mulVec_repr D.b D.b (W.ρ j) w).symm

@@ -39,8 +39,6 @@ def fam (e : ℕ → Bool) : ℕ → Types
 
 def IsProper (n : ℕ) (𝓘 : Types) : Prop := ∅ ∉ 𝓘.std ∧ .range n ∉ 𝓘.std
 
-def Side.lines (n : ℕ) : Set (Pos K) := {I | X.HasType X.P I {n}}
-
 def Side.Allows (A : Set (Pos K)) (F : CoordSubspace K N) (a : GA K N) : Prop := F = ⊥ ∨ F = ⊤ ∨ X.pos F a ∈ A
 
 def Side.alive (A : Set (Pos K)) (s : List (SubspaceFlagVertex K N)) : Set (GA K N) := {a | ∀ F, Shares s F → X.Allows A F a}
@@ -53,12 +51,6 @@ def coef (U : Subgroup (GA K N)) (π : Submodule R (GA K N → W)) : Submodule R
     (c.and c').mono fun _ h _ => by simp [h.1, h.2], _, k.union k', by simp +contextual [e, e']⟩
   smul_mem' := fun r _ ⟨a, b, c, C, k, e⟩ => ⟨fun x => π.smul_mem r (a x), fun u h _ => by simp [b u h],
     c.mono fun _ h _ => by simp [h], _, k, by simp +contextual [e]⟩
-
-def typed (σ : Representation R (GA K N) W) : Submodule R (GA K N → W) where
-  carrier := {f | ∀ a x, σ (part S x) (f (a * part S x)) = f a}
-  zero_mem' := by simp
-  add_mem' := by simp +contextual
-  smul_mem' := by simp +contextual
 
 def locOp (φ : (GA K N → W) → W') (f : GA K N → W) (x : GA K N) : W' := φ fun a => f (x * part S a)
 

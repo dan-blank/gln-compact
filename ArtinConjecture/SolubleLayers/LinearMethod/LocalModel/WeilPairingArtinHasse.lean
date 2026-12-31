@@ -43,20 +43,6 @@ theorem norm_E_sub_sum (S : Finset ℤ) {B ε : ℝ} (h : ∀ r ∈ S, ‖𝔈.D
       ((norm_artinHasse_sub_one_add_le (l r)).trans (by gcongr)) (ih b)) ?_
     exact le_of_eq_of_le (congrArg _ (by ring)) ((norm_mul_le_of_le a (norm_sum_le_of_le_ultrametric ((norm_nonneg _).trans a) b)).trans (sq B).ge)
 
-theorem norm_E_sub_tsum {B : ℝ} (h : ∀ r : ℤ, ‖𝔈.D.T x () (ppow p r) * 𝔈.D.T y () (ppow p (-r))‖ ≤ B) :
-    ‖𝔈.E x y - 1 - ∑' r : ℤ, 𝔈.D.T x () (ppow p r) * 𝔈.D.T y () (ppow p (-r))‖ ≤ max (p : ℝ)⁻¹ (B ^ 2) := by
-  have S : Summable fun r : ℤ => 𝔈.D.T x () (ppow p r) * 𝔈.D.T y () (ppow p (-r)) := by
-    simp only [sharp_cross]
-    have r1 : max ‖𝔈.toPt x‖ ‖𝔈.toPt y‖ < 1 := max_lt (𝔈.toPt x).lt (𝔈.toPt y).lt
-    apply Summable.of_nat_of_neg <;> exact (summable_geometric_of_lt_one (by positivity) r1).of_norm_bounded fun n =>
-      (norm_sharp _).trans_le (cross_le _ _ (le_max_left _ _) (le_max_right _ _) r1 _ (by omega))
-  have e0 : 0 < max (p : ℝ)⁻¹ (B ^ 2) := lt_max_of_lt_left (inv_pos.2 pR0)
-  have F := eventually_cofinite.1 ((tendsto_zero_iff_norm_tendsto_zero.1 S.tendsto_cofinite_zero).eventually_le_const e0)
-  have k r (hr : r ∉ F.toFinset) := not_not.1 (mt F.mem_toFinset.2 hr)
-  rw [← S.sum_add_tsum_subtype_compl F.toFinset, ← sub_sub]
-  exact norm_sub_le_of_le_ultrametric₂ (𝔈.norm_E_sub_sum x y _ (fun r _ => h r) k (le_max_left _ _) (le_max_right _ _))
-    (IsUltrametricDist.norm_tsum_le_of_forall_le_of_nonneg e0.le fun r => k r r.2)
-
 theorem T_teich_ppow {k : Q2 p} (h : k ^ p ^ 2 = k) (s : Bool) (i : ℤ) :
     𝔈.D.T (k • x) () (ppow p (rot s + 2 * i)) = e2 s k * 𝔈.D.T x () (ppow p (rot s + 2 * i)) := by
   obtain ⟨a, rfl⟩ := exists_zq_eq_of_norm_le_one (digit_le h)

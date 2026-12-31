@@ -28,9 +28,6 @@ theorem Cn_finset_sum {ι : Type} (u : Finset ι) (ℓ : ι → ℝ) (w : ι →
     rw [Finset.sum_insert ha, Finset.sum_insert ha]
     exact inFrequencyCone_add (hw a (Finset.mem_insert_self _ _)) (ih fun x hx => hw x (Finset.mem_insert_of_mem hx))
 
-theorem Cn_of_le {ℓ ℓ' : ℝ} {w : LineParameters h} (hw : InFrequencyCone ℓ w) (hl : ℓ' ≤ ℓ) : InFrequencyCone ℓ' w :=
-  ⟨hw.1, hw.2.1, hw.2.2.1, hl.trans hw.2.2.2⟩
-
 theorem norm_cpow_eq_exp_log_mul {B : Places} (p : B.P) (hp : nm p ≠ 0) (z : ℂ) :
     (nm p : ℂ) ^ z = exp ((Real.log (nm p) : ℂ) * z) := by
   rw [Complex.cpow_def_of_ne_zero (by exact_mod_cast hp)]

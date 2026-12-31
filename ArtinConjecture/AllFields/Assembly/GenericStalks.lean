@@ -20,24 +20,6 @@ theorem etale_coef [IsCoef p O] : PEtale p (Int.castRingHom O) := by
     obtain ⟨b, rfl⟩ := residue_surjective b
     exact ⟨b, by rw [k, map_sub, map_pow, h, sub_self]⟩
 
-variable (O) in
-theorem exists_over [IsCoef p O] [IsCNL A] [Finite (ResidueField A)] (hp : (p : A) ∈ maximalIdeal A) :
-    ∃ (B : Type) (_ : CommRing B) (_ : IsCNL B) (_ : FFinite p B) (φ : A →+* B) (ι : O →+* B),
-      IsLocalHom φ ∧ IsLocalHom ι ∧ φ.Flat ∧ PEtale p φ := by
-  have := charP_residue hp
-  have := charP_residue (R := O) (IsCoef.maximalIdeal_eq.ge (Ideal.mem_span_singleton_self _))
-  have := FFinite.of_completeNoetherianLocal p A
-  have c : ResidueField A →+* ResidueField O :=
-    let _ := ZMod.algebra (ResidueField A) p
-    let _ := ZMod.algebra (ResidueField O) p
-    (IsAlgClosed.lift (R := ZMod p)).toRingHom
-  obtain ⟨B, _, φ, r, h, e⟩ := exists_isStalk p (c.comp (residue A))
-  have := h.cnl
-  obtain ⟨ι, ⟨-, e'⟩, -⟩ := Stalk.lift (etale_coef O) h.surj (Int.castRingHom B) (residue O) (Subsingleton.elim _ _)
-  have : IsLocalHom (r.comp φ) := e ▸ RingHom.isLocalHom_comp _ _
-  have : IsLocalHom (r.comp ι) := e' ▸ inferInstance
-  exact ⟨B, _, h.cnl, Stalk.isFFinite p h.surj, φ, ι, isLocalHom_of_comp _ r, isLocalHom_of_comp _ r, h.flat, h.etale⟩
-
 theorem exists_at [IsNoetherianRing A] [FFinite p A] (P : Ideal A) [P.IsPrime] (hp : (p : A) ∈ P) :
     ∃ (R : Type) (_ : CommRing R) (_ : IsCNL R) (_ : FFinite p R) (f : A →+* R), f.Flat ∧ PEtale p f ∧ (maximalIdeal R).comap f = P := by
   obtain ⟨K, _, _, x, rfl⟩ : ∃ (K : Type) (_ : Field K) (_ : IsAlgClosed K) (x : A →+* K), RingHom.ker x = P :=
@@ -47,38 +29,6 @@ theorem exists_at [IsNoetherianRing A] [FFinite p A] (P : Ideal A) [P.IsPrime] (
   obtain ⟨R, _, f, r, h, rfl⟩ := exists_isStalk p x
   have := h.cnl
   exact ⟨R, _, h.cnl, Stalk.isFFinite p h.surj, f, h.flat, h.etale, by rw [← ker_eq_maximalIdeal r h.surj]; rfl⟩
-
-theorem exists_below {f : A →+* R} (h : f.Flat) (Q : Ideal R) [Q.IsPrime] (J : Ideal A) [J.IsPrime] (le : J ≤ Q.comap f) :
-    ∃ Q' : Ideal R, Q'.comap f = J := by
-  algebraize [f]
-  obtain ⟨Q', -, -, e⟩ := Ideal.exists_ideal_le_liesOver_of_le (p := J) (q := Q.under A) Q le
-  exact ⟨Q', e.over.symm⟩
-
-variable (O) in
-theorem exists_stalk [IsCoef p O] [IsCNL A] [Finite (ResidueField A)] (P : Ideal A) [hP : P.IsPrime] (hp : (p : A) ∈ P)
-    (s : Finset A) (hs : Ideal.span s = P) (ht : s.card ≤ P.height) :
-    ∃ (B R : Type) (_ : CommRing B) (_ : IsCNL B) (_ : CommRing R) (_ : IsCNL R) (_ : IsDomain R) (φ : A →+* B) (ι : O →+* B) (f : B →+* R),
-      IsLocalHom φ ∧ IsLocalHom ι ∧ (f.comp φ).Flat ∧ (maximalIdeal R).comap (f.comp φ) = P := by
-  obtain ⟨B, _, _, _, φ, ι, lφ, lι, fl, et⟩ := exists_over O (le_maximalIdeal hP.ne_top hp)
-  obtain ⟨Q, _, hQ⟩ : ∃ Q : Ideal B, Q.IsPrime ∧ Q.comap φ = P := by
-    algebraize [φ]
-    have : IsLocalHom (algebraMap A B) := lφ
-    have : Module.FaithfullyFlat A B := .of_flat_of_isLocalHom
-    obtain ⟨Q, h, e⟩ := P.exists_isPrime_liesOver_of_faithfullyFlat (B := B)
-    exact ⟨Q, h, e.over.symm⟩
-  obtain ⟨R, _, _, _, f, fl', et', rfl⟩ := exists_at (p := p) Q (by simpa [← hQ] using hp)
-  refine ⟨B, R, _, ‹_›, _, ‹_›, ?_, φ, ι, f, lφ, lι, fl.comp fl', hQ⟩
-  have := FFinite.of_completeNoetherianLocal p A
-  have u (a : P.primeCompl) : IsUnit (f.comp φ a) := not_not.1 fun h => a.2 (hQ.le h)
-  obtain ⟨g, e⟩ : ∃ g : Localization.AtPrime P →+* R, g.comp (algebraMap A _) = f.comp φ := ⟨_, IsLocalization.lift_comp u⟩
-  have : IsLocalHom g := ((local_hom_TFAE g).out 4 1).1 (by
-    rw [← Localization.AtPrime.map_eq_maximalIdeal, Ideal.map_le_iff_le_comap, Ideal.comap_comap, e]; exact hQ.ge)
-  have eg : PEtale p g := .of_comp (e ▸ et'.comp et) (Stalk.etale_loc P.primeCompl)
-  have : IsRegularLocalRing R := (eg.regular_iff (by simpa using hQ.ge hp)).2 <| .of_spanFinrank_maximalIdeal_le _ <| by
-    rw [IsLocalization.AtPrime.ringKrullDim_eq_height P, ← Localization.AtPrime.map_eq_maximalIdeal]
-    have h : P.spanFinrank ≤ s.card := hs ▸ (Submodule.spanFinrank_span_le_ncard_of_finite s.finite_toSet).trans (by simp)
-    exact WithBot.coe_le_coe.2 (le_trans (Nat.cast_le.2 ((Ideal.spanFinrank_map_le_of_fg _ ⟨s, hs⟩).trans h)) ht)
-  exact RegularLocalRings.isDomain R
 
 theorem local_of_finite [IsLocalRing A] [IsLocalRing R] {j : A →+* R} (h : j.Finite) : IsLocalHom j :=
   ((local_hom_TFAE j).out 5 1).1 (eq_maximalIdeal (Ideal.isMaximal_comap_of_isIntegral_of_isMaximal' j h.to_isIntegral _))

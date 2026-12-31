@@ -43,29 +43,8 @@ def AnticyclotomicCharacterExists : Prop := ∀ (p : ℕ) [Fact p.Prime] (d1 : I
     (∀ c', RegularReciprocity.St.IsComplexConjugationElement c' → ∀ g ∈ Gal (d2.k ⊔ M₀), χ (c' * g * c') = (χ g)⁻¹) ∧
     ∀ P : Ideal Zb, P.IsMaximal → ((∀ P₀ ∈ B, ¬ LieOverSamePlace d2.kp P P₀) → ∀ g ∈ Ine P ⊓ Gal (d2.k ⊔ M₀), χ g = 1) ∧
       ((∃ P₀ ∈ B, LieOverSamePlace d2.kp P P₀) → ∃ g ∈ DecompositionGroupAt P ⊓ Gal d2.k, ∃ h ∈ DecompositionGroupAt P ⊓ Gal (d2.k ⊔ M₀), χ (g * h * g⁻¹) ≠ χ h)
-def B12' : Prop := ∀ (p : ℕ) [Fact p.Prime] (E : Fld) (j : Qb →+* Ql p), LemmaB1_2' E j
-
 def SatOf {k : Type} [Field k] [NumberField k] {n : ℕ} (w : RamanujanSelberg.Pl k) (φ : RamanujanSelberg.G k n → ℂ) (a : Multiset ℂ) : Prop :=
   ∃ ψ ∈ ArtinGalois.Aut.SatakeSpan φ, ψ ≠ 0 ∧ RamanujanSelberg.Sat w ψ a
-def GLCount : Prop := ∀ (p : ℕ) [Fact p.Prime] (d1 : I1) (d2 : I2 d1) (d3 : I3 p d1 d2) (κ : ℕ) [IsCMField d2.k] Sf f₀ r₀
-  (w₀ w₁ w₁' : RamanujanSelberg.Pl d2.k) (e₀ : ℕ), 0 < κ → Base d3 κ Sf f₀ r₀ → w₀.asIdeal = d3.v0.under (𝓞 d2.k) →
-  w₁.asIdeal = d3.v1.under (𝓞 d2.k) → UnitaryTraceFormula.IsConjugatePlace w₁ w₁' → (∀ w ∈ Sf, ArtinGalois.FieldTowers.CondLe e₀ w f₀) →
-  ∃ C : ℕ, ∀ (e : ℕ) (ϖ : (LocalCorrespondence.lf w₁).Kˣ) (ψ₀ : AddChar (ArtinGalois.EllipticPrimeRank.LocalResidueField₂ (LocalCorrespondence.lf w₁)) ℂ)
-  (β : Matrix (Fin p) (Fin p) (ArtinGalois.EllipticPrimeRank.LocalResidueField₂ (LocalCorrespondence.lf w₁))), 2 ≤ e → RamanujanSelberg.Unif w₁ ϖ → ψ₀ ≠ 1 →
-  Irreducible β.charpoly →
-  ∃ (ι : Type) (_ : Fintype ι) (φ : ι → RamanujanSelberg.G d2.k p → ℂ) (hφ : ∀ y, RamanujanSelberg.IsCuspForm (φ y)) (σ : ι → LocalCorrespondence.Irr (LocalCorrespondence.lf w₁) p)
-    (t : ι → RamanujanSelberg.Pl d2.k → Multiset ℂ),
-    let f : ι → RamanujanSelberg.Form d2.k := fun y => ⟨p, (Fact.out : p.Prime).pos, φ y, hφ y⟩
-    (∀ y, ArtinGalois.Aut.Polarised (f y) ∧ ArtinGalois.Aut.Step (κ : ℤ) (f y) ∧ ArtinGalois.Aut.Loc w₁ (φ y) (σ y) ∧ ArtinGalois.EllipticPrimeRank.mult e ϖ ψ₀ β (σ y) ≠ 0 ∧
-      ArtinGalois.FieldTowers.Elliptic e w₁ (f y) ∧ ArtinGalois.FieldTowers.Elliptic e w₁' (f y) ∧ ArtinGalois.FieldTowers.HasWeight (fun _ => stepWeights d3.b κ) (f y) ∧
-      (∀ w ∈ Sf, ArtinGalois.Aut.IsSupercuspidalAt w (φ y) ∧ ArtinGalois.FieldTowers.CondLe e₀ w (f y)) ∧
-      (∀ w ∉ Sf, w ≠ w₁ → w ≠ w₁' → RamanujanSelberg.Sat w (φ y) (t y w) ∧ ∀ a₀, SatOf w f₀.φ a₀ →
-        ((p : 𝓞 d2.k) ∉ w.asIdeal → ArtinGalois.FieldTowers.IsSplitPlace d2.k w → ∀ i, ‖d3.ι.symm ((t y w).esymm i - a₀.esymm i)‖ < 1) ∧
-        (w = w₀ → ∀ i ≤ p, ‖(p : Ql p) ^ (2 * (κ * i * (p - i) / 2)) *
-          d3.ι.symm (((t y w).map (·⁻¹)).esymm i - (a₀.map (·⁻¹)).esymm i)‖ < 1))) ∧
-    (∀ y y', (∀ w ∉ Sf, w ≠ w₁ → w ≠ w₁' → t y w = t y' w) → y = y') ∧
-    (p ^ 2) ^ (p ^ 2 * (e - 2)) ≤ C * ∑ y, ArtinGalois.EllipticPrimeRank.mult e ϖ ψ₀ β (σ y)
-
 def FloorFin : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (Tw : ArtinGalois.FieldTowers.Tower2 k) (e : ℕ), (Tw.Floor e).Finite
 
 section
@@ -90,23 +69,10 @@ def Claims : Prop := LemmaB1_3 ∧ AuxiliaryDataForAllPrimeSets ∧ (∀ d : I1,
   AllData fun _ _ _ _ _ d4 _ d6 d7 d8 => d4.Claims ∧ d6.Claims ∧ d7.Claims ∧ d8.Claims ∧ LargeExist d8 ∧ ∀ d9 : I9 d8, d9.Claims ∧ AxisExist d9 ∧
     ∀ d10 : AuxiliaryFieldDatum d9, PropB2_4 d9 d10 ∧ CExists d9
 
-def N_b52 : Prop := KisinCrystallineLiftingRings → LemmaB1_4 → SlopesRes → LemmaB5_2
-def N_b53 : Prop := PotentialDiagonalisability₂ → ApproxFacts → LemmaB5_2 → ArtinGalois.BEnd.CharacterSumsConnected → SlopesRes → PropB5_3
 def OneLayerAnnihilationReduction : Prop := CharactersWithLocalConditions.Chebotarev → LemmaB1_1 → ObstructionCocycleExists → LiftOfCoboundaryDefect → LiftsDifferByCocycle → LocUnr → OneLayerAnnihilation
 def RamificationRemovalReduction : Prop := AuxiliaryDataForAllPrimeSets → RamificationRemoval
 def N_b61 : Prop := OneLayerAnnihilation → RamificationRemoval → PropB6_1
-def LargeFieldPreliminaryStep : Prop := Claims → LemmaB4_1 → ProjFacts → PropB4_2form → PropB4_2seed → LargeFieldPreliminary
-def LargeFieldChoiceStep : Prop := Claims → SlopesRes → ProjFacts → ApproxFacts → PropB5_3 → LargeFieldPreliminary → LargeFieldChoice
 def N_setup : Prop := Claims → ProjFacts → LargeFieldChoice → B4_3 → PropB5_4 → LemmaB5_5 → PropB6_1 → LemmaB6_2 → SetupAll
 def N_full : Prop := Claims → FullAll
-def N_link : Prop := SetupAll → FullAll → TheoremB7_4 → LinkAll
-def InducedAutomorphyStep : Prop := RegularReciprocity.St.ReciprocityCompatibleEverywhere → LemmaB3_1
-def AuxiliaryFieldReduction : Prop := Claims → CharactersWithLocalConditions.Chebotarev → CharactersWithLocalConditions.PoitouTate → AuxiliaryFieldExists
-def AnticyclotomicCharacterReduction : Prop := Claims → AnticyclotomicCharacterExists
-def DihedralAutomorphyStep : Prop := Claims → B12' → B1_1 → LemmaB3_1 → AuxiliaryFieldExists → AnticyclotomicCharacterExists → LemmaB3_2
-def N_break : Prop := LemmaB1_4 → BreakUnit
 def N_abs : Prop := CountAlg → ArtinGalois.UnitaryFormCount.AbsCount
-def N_gl : Prop := Claims → UnitaryBaseChange.UnitaryBaseChangeAscent → UnitaryBaseChange.UnitaryBaseChangeDescent → UnitaryBaseChange.UnitaryBasicFacts → UnitaryBaseChange.ExB → ArtinGalois.UnitaryFormCount.BoundedBaseChangeMultiplicity → ArtinGalois.UnitaryFormCount.DCount → GLCount
-def N_low : Prop := Claims → RegularReciprocity.St.ReciprocityCompatibleEverywhere → CharactersWithLocalConditions.Chebotarev → ArtinGalois.EllipticPrimeRank.E1 → BreakUnit → LemmaB3_2 → GLCount → FloorFin →
-  ArtinGalois.BEnd.TheoremB0_2'
 end ArtinGalois.AutomorphyLiftingGlobalData

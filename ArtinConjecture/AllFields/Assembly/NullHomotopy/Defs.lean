@@ -14,8 +14,6 @@ structure Small [IsLocalRing Λ] (I : Ideal Λ) (P : Rep.{0} Λ Γ) (T : P ⟶ P
   kills : ∀ (M : Type) [AddCommGroup M] [Module Λ M] [Finite M], (∀ a ∈ I, ∀ m : M, a • m = 0) →
     (groupHomology.functor Λ Γ k).map (T ▷ Rep.trivial Λ Γ M) = 0
 
-def Distinguished (I : Ideal Λ) (g : ℕ) (f : Polynomial Λ) : Prop := f.natDegree ≤ g ∧ ∀ i, (f - Polynomial.X ^ g).coeff i ∈ I
-
 variable {B S : Type} [CommRing B] [Algebra Λ B] [AddCommGroup S] [Module Λ S] [Module B S] [IsScalarTower Λ B S] {Δ : Type}
 
 variable (S) in
@@ -28,10 +26,6 @@ def eqRep (ρ : Representation B Γ S) (δ e : Δ → B) : Representation Λ Γ 
   toFun γ := ((ρ γ).restrict fun s hs => mem_eqOn.2 fun x => by rw [← map_smul, mem_eqOn.1 hs, map_smul]).restrictScalars Λ
   map_one' := by ext; simp
   map_mul' a b := by ext; simp
-
-variable (Λ) in
-def eqEnd (ρ : Representation B Γ S) (δ e : Δ → B) (b : B) : Rep.of (eqRep Λ ρ δ e) ⟶ Rep.of (eqRep Λ ρ δ e) :=
-  Rep.ofHom ⟨b • LinearMap.id, fun γ => by ext; simp [eqRep]⟩
 
 variable (Λ S) in
 def Higman [Group Δ] [Fintype Δ] (δ : Δ → B) : Prop := ∃ ψ : S →ₗ[Λ] S, ∀ s, ∑ x, δ x • ψ (δ x⁻¹ • s) = s

@@ -125,8 +125,6 @@ theorem cayley (u v : ι → n) (s : ℕ) {F : Pol} (hF : ∀ i j, 𝔻 * pderiv
 
 def gam (r s : ℕ) : ℕ := ∏ i ∈ range r, (s + i).factorial
 
-theorem gam_ne (r s : ℕ) : gam r s ≠ 0 := prod_ne_zero_iff.2 fun _ _ => Nat.factorial_ne_zero _
-
 theorem gam_succ (r s : ℕ) : gam r (s + 1) = (s + 1).ascFactorial r * gam r s := by
   rw [gam, gam, Nat.ascFactorial_eq_prod_range, ← prod_mul_distrib]
   exact prod_congr rfl fun i _ => by rw [add_right_comm, Nat.factorial_succ]

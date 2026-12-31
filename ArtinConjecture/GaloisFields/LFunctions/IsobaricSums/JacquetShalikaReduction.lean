@@ -1,7 +1,0 @@
-import ArtinConjecture.GaloisFields.LFunctions.IsobaricSums.DirichletSeriesPole
-import Functoriality.SmallRank.LFunctions.RankinSelberg.Statements
-set_option autoImplicit false
-noncomputable section
-namespace ArtinGalois.VirtualIsobaricSum
-def RankinSelbergOfJacquetShalika : Prop := RankinSelbergTheory.JacquetShalikaBound₂ → RankinSelbergTheory.Part → RankinSelbergDirichletTwists
-end ArtinGalois.VirtualIsobaricSum

@@ -15,9 +15,6 @@ def resUnits (h : IsChar K.fixingSubgroup S χ') : K.fixingSubgroup →* ℂ_[p]
       map_one' := h.one
       map_mul' := fun a b => h.mul a a.2 b b.2 }
 
-theorem resUnits_val (h : IsChar K.fixingSubgroup S χ') (g : K.fixingSubgroup) :
-    (resUnits h g : ℂ_[p]) = χ' (g : GQ) := rfl
-
 theorem resUnits_continuous (h : IsChar K.fixingSubgroup S χ') :
     Continuous fun g => (resUnits h g : ℂ_[p]) :=
   h.cont.domRestrict

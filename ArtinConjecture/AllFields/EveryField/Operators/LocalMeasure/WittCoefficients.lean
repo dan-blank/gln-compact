@@ -16,8 +16,6 @@ theorem irreducible : Irreducible (p : Witt p) := ArtinSoluble.Z.WittSubring.irr
 theorem max_eq : maximalIdeal (Witt p) = .span {(p : Witt p)} := irreducible.maximalIdeal_eq
 theorem norm_le (x : Witt p) : ‖x.1‖ ≤ 1 := ArtinSoluble.Z.K.Witt.norm_le x
 theorem dvd_iff {x : Witt p} : (p : Witt p) ∣ x ↔ ‖x.1‖ < 1 := ArtinSoluble.Z.WittSubring.dvd_iff
-theorem mem_max {x : Witt p} : x ∈ maximalIdeal (Witt p) ↔ ‖x.1‖ < 1 := by rw [max_eq, Ideal.mem_span_singleton, dvd_iff]
-
 theorem pow_dvd_iff {n : ℕ} {x : Witt p} : (p : Witt p) ^ n ∣ x ↔ ‖x.1‖ ≤ ‖(p : ℂ_[p])‖ ^ n := by
   have lt := ArtinSoluble.Z.WittSubring.norm_p (p := p)
   refine ⟨fun h => (ArtinSoluble.Z.WittSubring.norm_le_of_dvd h).trans (norm_pow (p : ℂ_[p]) n).le, fun h => ?_⟩

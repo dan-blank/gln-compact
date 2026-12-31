@@ -60,17 +60,9 @@ def StepHodgeTateWeights : Prop := ∀ (p b κ : ℕ) [Fact p.Prime] (F : Fld) [
   (ρ : Rep p f.n), f.n = 2 * b + 1 → ArtinGalois.Aut.Polarised f → ArtinGalois.Aut.Step (κ : ℤ) f → ArtinGalois.Aut.Belongs ι f ρ → HasStepHodgeTateWeights F b κ ρ
 def EllipticSupercuspidalOfDictionary : Prop := AutomorphicFormsCorrespondence → ArtinGalois.EllipticPrimeRank.E1 → EllipticIsSupercuspidal
 def SatakeCompatibilityOfDictionary : Prop := AutomorphicFormsCorrespondence → UnramifiedSatakeCompatibility
-def StepHodgeTateOfInfinitesimal : Prop := AutomorphicFormsCorrespondence → StepInf → StepHodgeTateWeights
 def LocalPropertiesOfChebotarev : Prop := BaseFieldDataClaims → AutomorphicFormsCorrespondence → RecLoc → UnramifiedSatakeCompatibility → StepHodgeTateWeights → CharactersWithLocalConditions.Chebotarev → PiLoc
-def LargeFieldPreliminaryOfData : Prop := Claims → DataExist → PiLoc → ArtinGalois.Lift.LemmaB4_1 → ArtinGalois.Lift.ProjFacts → ArtinGalois.Lift.PropB4_2form → ArtinGalois.Lift.PropB4_2seed → LargeFieldPreliminary
-def LargeFieldChoiceOfSlopes : Prop := Claims → PiLoc → SlopesRes → ArtinGalois.Lift.ProjFacts → ArtinGalois.Loc.ApproxFacts → PropB5_3 → LargeFieldPreliminary → LargeFieldChoice
 def StepInfinitesimalOfCuspidal : Prop := ToCusp → StepInf
-def LocalReciprocityOfDictionary : Prop := AutomorphicFormsCorrespondence → RecLoc
 def InducedAutomorphyOfReciprocity : Prop := RegularReciprocity.St.ReciprocityCompatibleEverywhere → StepInf → LemmaB3_1
 def R_fld : Prop := BaseFieldDataClaims → DihedralCocycleField
-def R_tau : Prop := BaseFieldDataClaims → B12' → B1_1 → AuxiliaryFieldExists → DihedralCocycleField → AnticyclotomicCharacterExists → TauEx
 def DihedralAutomorphyOfInduced : Prop := BaseFieldDataClaims → AutomorphicFormsCorrespondence → RecLoc → UnramifiedSatakeCompatibility → LemmaB3_1 → TauEx → LemmaB3_2
-def R_gl : Prop := BaseFieldDataClaims → AutomorphicFormsCorrespondence → StepInf → RecLoc → UnitaryBaseChange.UnitaryBaseChangeAscent → UnitaryBaseChange.UnitaryBaseChangeDescent → UnitaryBaseChange.UnitaryBasicFacts → UnitaryBaseChange.ExB → ArtinGalois.UnitaryFormCount.BoundedBaseChangeMultiplicity → ArtinGalois.UnitaryFormCount.DCount → GLCount
-def R_low : Prop := BaseFieldDataClaims → AutomorphicFormsCorrespondence → RecLoc → EllipticIsSupercuspidal → UnramifiedSatakeCompatibility → StepHodgeTateWeights → RegularReciprocity.St.ReciprocityCompatibleEverywhere → CharactersWithLocalConditions.Chebotarev → ArtinGalois.EllipticPrimeRank.E1 → BreakUnit → LemmaB3_2 →
-  GLCount → FloorFin → ArtinGalois.BEx.TheoremB0_2V
 end ArtinGalois.AutomorphyLiftingGlobalData

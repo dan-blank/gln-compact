@@ -81,15 +81,6 @@ variable {B : Base} {D : Datum B} (A : F0 D)
 theorem mem_gal_base_of_mem_gal₂ {g : AbsGaloisRat} (hg : g ∈ Gal D.K) : g ∈ Gal D.F :=
   IntermediateField.fixingSubgroup_antitone D.hFK hg
 
-theorem cc_one : A.cc 1 = 0 := ((A.hM 1).1 (one_mem _)).2
-
-theorem omega_one : A.ω 1 = 1 := by
-  have h := A.ωmul 1 (one_mem _) 1 (one_mem _)
-  rw [mul_one] at h
-  rcases A.ωpm 1 with e | e
-  · exact e
-  · rw [e] at h; norm_num at h
-
 theorem cc_eq {x y : AbsGaloisRat} (hx : x ∈ Gal D.K) (hy : y ∈ Gal D.K) :
     x⁻¹ * y ∈ Gal (D.kF ⊔ A.M) ↔ A.cc x = A.cc y := by
   have hz : x⁻¹ * y ∈ Gal D.K := mul_mem (inv_mem hx) hy

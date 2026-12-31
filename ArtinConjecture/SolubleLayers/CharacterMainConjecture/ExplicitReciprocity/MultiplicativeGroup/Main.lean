@@ -4,15 +4,7 @@ namespace ArtinSoluble.C.Rec
 variable {p : ℕ} [Fact p.Prime] {K : Type} [NormedField K] [NormedAlgebra ℚ_[p] K] [FiniteDimensional ℚ_[p] K]
   {ι κ Y : Type} [Fintype ι] [Fintype κ] {G : Cover p K ι} {w : AddChar G.X ℂ_[p]} {c : Emb p K → ℂ_[p]}
 
-theorem exists_isMult (h : Fintype.card ι = Module.finrank ℚ_[p] K) (hc : ∀ τ, c τ ∈ CompletedUnramifiedField p K) (h0 : ∀ τ, c τ ≠ 0) :
-    ∃ (G : Cover p K ι) (w : AddChar G.X ℂ_[p]), G.IsMult w c :=
-  MultiplicativeGroup.exists_isMult h hc h0
-
 namespace Cover.IsMult
-
-theorem isMor (h : G.IsMult w c) {R : Subring ℂ_[p]} {E : Disc p κ Y} {φ : Y → G.X}
-    (hφ : ∀ a : K, (fun y => w (a • φ y)) ∈ E.holIn R) : E.IsMor G.D R φ :=
-  (MultiplicativeGroup.pre h).choose_spec.isMor hφ
 
 theorem size_smul (h : G.IsMult w c) : ∃ B, ∀ (a : K) x, G.size (a • x) ≤ B * ‖a‖ * G.size x :=
   MultiplicativeGroup.size_smul h

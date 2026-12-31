@@ -63,10 +63,6 @@ theorem mem_smul_top_iff {p : ℕ} [hp : Fact p.Prime] (j : ℕ) (z : ℤ_[p]) :
       z ∈ Ideal.span {(p : ℤ_[p]) ^ j} := by
   rw [Ideal.smul_eq_mul, Ideal.mul_top, PadicInt.maximalIdeal_eq_span_p, Ideal.span_singleton_pow]
 
-theorem toZModPow_natCast_val {p : ℕ} [hp : Fact p.Prime] (j : ℕ) (c : ZMod (p ^ j)) :
-    PadicInt.toZModPow j ((c.val : ℕ) : ℤ_[p]) = c := by
-  rw [map_natCast, ZMod.natCast_zmod_val]
-
 theorem lift {p : ℕ} [hp : Fact p.Prime] {M : Type} [AddCommGroup M]
     (hM : ∀ x : M, p • x = 0 → x = 0) (ψ : M →+ ZMod p) :
     ∃ ℓ : M →+ ℤ_[p], ∀ x, PadicInt.toZMod (ℓ x) = ψ x := by

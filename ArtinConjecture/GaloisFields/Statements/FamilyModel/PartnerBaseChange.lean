@@ -1,4 +1,16 @@
-import ArtinConjecture.SolubleLayers.Main.Hypotheses
+import ArtinConjecture.SolubleLayers.Main.AxisData
+import ArtinConjecture.SolubleLayers.Lagrangians.SecondIdentityFromFirst
+import ArtinConjecture.SolubleLayers.Main.BoundaryData.InvolutionAxis
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.DeepCyclotomicTwists.UpperBound
+import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryVectors.PrincipalUnits
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Hadamard
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.DeepCyclotomicTwists.GaussIntegral
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.KatzFunctionalEquation
+import ArtinConjecture.SolubleLayers.PadicPeriods.StationaryPhase.Values
+import ArtinConjecture.SolubleLayers.PadicPeriods.StationaryPhase.Transport
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.HolomorphicIdentity.Value
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.HolomorphicIdentity.ConjugatePlaceForms
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.HolomorphicIdentity.Epsilon.LocalIntegrality
 import ArtinConjecture.SolubleLayers.Main.LayerFamilies.Weights
 import ArtinConjecture.GaloisFields.Statements.Automorphy.QuadraticExtensionCase
 import ArtinConjecture.GaloisFields.Statements.AutomorphyLifting.AuxiliaryPrimes
@@ -11,7 +23,5 @@ set_option autoImplicit false
 namespace ArtinGalois.J6
 
 def PartnerArch : Prop := ArtinSoluble.Main.LayerFamilies.Arch
-
-def PartnerBC : Prop := ∀ {k₀ : ∀ (p : ℕ) [Fact p.Prime], ℕ}, ArtinGalois.BNodes33.ImpLargeC (ArtinSoluble.Main.Cond.steep k₀) → ArtinGalois.BEnd.TheoremB0_3'
 
 end ArtinGalois.J6

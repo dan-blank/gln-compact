@@ -45,29 +45,10 @@ lemma isMod_sequentialColimit {X : KSp κ (ℕ × I)} (h : IsMod p X) : IsMod p 
   · exact (IsZero.iff_id_eq_zero _).2 <|
       (isColimitOfPreserves (H (ZMod p) n) (colimit.isColimit ((tower.obj X).obj i))).hom_ext fun m => (hd n hn _).eq_of_src _ _
 
-lemma linked_sequentialColimit {C : Type} [Group C] (hC : Nat.card C = p) (u : SingleObj C ⥤ I) {X Y : KSp κ (ℕ × I)}
-    (h : Linked p (fun c : ℕ => u ⋙ Prod.sectR c I) X Y) : Linked p (fun _ : Unit => u) (sequentialColimit.obj X) (sequentialColimit.obj Y) := by
-  refine link_map sequentialColimit (fun _ => isMod_sequentialColimit) ?_ h
-  rintro X Y f ⟨-, d, hd⟩ ⟨-, d', hd'⟩ t -
-  exact (tateEqv_def _ _).2 <| IsTateEquivalence.colim hC (Functor.whiskerLeft (u ⋙ Prod.sectL I (SingleObj.star κˣ)) (tower.map f)) (d + d')
-    (fun i _ _ => hd i (by omega) _) (fun i _ _ => hd' i (by omega) _) fun c => (tateEqv_def _ _).1 (t c)
-
 lemma map_colim (X : I × ℕ ⥤ GSp) {i j : I} (f : i ⟶ j) {c c' : ℕ} (h : c ⟶ c') :
     X.map (X := (i, c)) (Y := (j, c')) (f, h) ≫ colimit.ι ((Functor.curry.obj X).obj j) c' =
       colimit.ι ((Functor.curry.obj X).obj i) c ≫ colimMap ((Functor.curry.obj X).map f) := by
   rw [ι_colimMap, ← colimit.w _ h, ← Category.assoc]
   simp
-
-theorem exists_colim (L : Ladders S p κ n) : ∃ (L' : Ladder S p κ n) (u : ∀ k c, L.obj k c ⟶ L'.obj k), ∀ k,
-    (∀ {c c'} (hc : c ≤ c') t a, L.map hc t a ≫ u k c' = u k c ≫ L'.map t a) ∧ ∀ (R : Type) [CommRing R] i,
-      (∀ y, ∃ c x, (H R i).map (u k c) x = y) ∧
-      ∀ c x, (H R i).map (u k c) x = 0 → ∃ (c' : ℕ) (hc : c ≤ c'), (H R i).map (L.map hc 1 1) x = 0 := by
-  refine ⟨⟨fun k => sequentialColimit.obj (L.X k), fun k hk => isMod_sequentialColimit (L.isMod k hk), fun k hk => ?_⟩,
-    fun k => colimit.ι ((tower.obj (L.X k)).obj (.star _, .star _)), fun k => ⟨fun hc t a => ?_, fun R _ i => ?_⟩⟩
-  · exact link_trans (link_symm (link_of_iso (isMod_sequentialColimit (isMod_restriction _ (L.isMod k hk.le))) (sequentialColimitRestrict _ _))) <|
-      link_trans (linked_sequentialColimit (card_gal S p k) _ (L.linked k hk)) (link_of_iso (isMod_sequentialColimit (isMod_restriction _ (L.isMod _ hk))) (sequentialColimitRestrict _ _))
-  · exact map_colim (shuffle κ _ ⋙ L.X k) (i := (.star _, .star _)) (j := (.star _, .star _))
-      ((SemidirectProduct.inl t : LayerGroup S (p ^ k)), a) (homOfLE hc)
-  · exact H_colim R i ((tower.obj (L.X k)).obj (.star _, .star _))
 
 end ArtinAllFields.GammaSpaceModel.Lim

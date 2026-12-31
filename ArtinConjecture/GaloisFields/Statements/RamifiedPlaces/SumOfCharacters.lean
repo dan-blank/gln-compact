@@ -25,5 +25,4 @@ def Step2c : Prop := AllL fun _ _ r => AllExt fun F K _ _ _ _ _ => IsTotallyComp
   ∀ (m : ℕ) (V : LocalCorrespondence.WD (LocalCorrespondence.lf (w.under (𝓞 F))) m), IsobaricHasFiniteParameter r (w.under (𝓞 F)) A V → IsSumOfCharacters V →
   ∃ V' : LocalCorrespondence.WD (LocalCorrespondence.lf w) m, IsResS j V V' ∧ IsobaricHasFiniteParameter r w A' V'
 
-def TopSuppR : Prop := SupportRestrictsAtFinitePlaces → Step2c → ArtinGalois.BoundedStepLemmas.TopSupp
 end ArtinGalois.SupportRestrictionCharacters

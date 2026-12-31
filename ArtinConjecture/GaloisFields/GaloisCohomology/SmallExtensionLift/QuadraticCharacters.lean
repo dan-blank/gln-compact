@@ -61,17 +61,6 @@ lemma oneAddUnit_add (hJ : J * J = ⊥) {n : ℕ} (x y : Matrix (Fin n) (Fin n) 
 
 lemma oneAddUnit_zero (hJ : J * J = ⊥) {n : ℕ} : opU J hJ (0 : Matrix (Fin n) (Fin n) J) = 1 := Units.ext op_zero
 
-lemma oneAddUnit_nsmul (hJ : J * J = ⊥) {n : ℕ} (x : Matrix (Fin n) (Fin n) J) (k : ℕ) :
-    opU J hJ (k • x) = opU J hJ x ^ k := by
-  induction k with
-  | zero => simp [oneAddUnit_zero]
-  | succ k ih => rw [succ_nsmul, oneAddUnit_add, ih, pow_succ]
-
-lemma op_inj {n : ℕ} {x y : Matrix (Fin n) (Fin n) J} (h : op J x = op J y) : x = y := by
-  ext i j; have := congrFun (congrFun h i) j
-  simp only [op, Matrix.add_apply, Matrix.map_apply, add_right_inj] at this
-  exact this
-
 lemma mk_op {n : ℕ} (x : Matrix (Fin n) (Fin n) J) :
     (op J x).map (Ideal.Quotient.mk J) = 1 := by
   ext i j; simp only [op, Matrix.map_apply, Matrix.add_apply, map_add, Ideal.Quotient.eq_zero_iff_mem.2 (x i j).2, add_zero]
@@ -91,18 +80,11 @@ lemma th_one' (u : ℤˣ) {n : ℕ} : th u (1 : GL (Fin n) A) = 1 := by
   · rfl
   · exact Units.ext (by simp [inverseTranspose₆])
 
-lemma th_inv (u : ℤˣ) {n : ℕ} (X : GL (Fin n) A) : th u X⁻¹ = (th u X)⁻¹ := by
-  rw [eq_inv_iff_mul_eq_one, ← th_mul, inv_mul_cancel, th_one']
-
 lemma th_map {B : Type} [CommRing B] (f : A →+* B) (u : ℤˣ) {n : ℕ} (X : GL (Fin n) A) :
     Matrix.GeneralLinearGroup.map f (th u X) = th u (Matrix.GeneralLinearGroup.map f X) := by
   unfold th; split_ifs
   · rfl
   · exact Units.ext (by ext i j; simp [inverseTranspose₆, Matrix.GeneralLinearGroup.map])
-
-lemma push_mul {B : Type} [CommRing B] (f : A →+* B) {n : ℕ} (X Y : GL (Fin n) A) :
-    Matrix.GeneralLinearGroup.map f (X * Y) = Matrix.GeneralLinearGroup.map f X * Matrix.GeneralLinearGroup.map f Y :=
-  map_mul _ _ _
 
 lemma mul_mem_ideal {n : ℕ} (I : Ideal A) (X Y Z : Matrix (Fin n) (Fin n) A) (h : ∀ i j, Y i j ∈ I) (i j : Fin n) :
     (X * Y * Z) i j ∈ I := by

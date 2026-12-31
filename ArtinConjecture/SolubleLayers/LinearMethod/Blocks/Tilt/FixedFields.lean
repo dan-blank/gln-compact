@@ -78,26 +78,6 @@ theorem pow_surj (n : ℕ) (x : Cfl p) : ∃ y, y ^ p ^ n = x := IsAlgClosed.exi
 theorem exists_pow_pow_lt {a ε : ℝ} (a0 : 0 ≤ a) (a1 : a < 1) (e0 : 0 < ε) : ∃ n, a ^ p ^ n < ε :=
   (exists_pow_lt_of_lt_one e0 a1).imp fun n h => (pow_le_pow_of_le_one a0 a1.le (self_le_prime_pow n)).trans_lt h
 
-theorem mem_fbar_of_inertia_fixed {x : Cfl p} (h : ∀ w : Weil p, deg w = 0 → w • x = x) : x ∈ algClosurePrimeField p := by
-  have k (x : Cfl p) (h : ∀ w : Weil p, deg w = 0 → w • x = x) (x1 : ‖x‖ < 1) : x = 0 := by
-    by_contra x0
-    obtain ⟨n, hn⟩ := exists_pow_pow_lt (p := p) (prime_inv_pos (p := p)).le prime_inv_lt_one (norm_pos_iff.2 x0)
-    obtain ⟨x, rfl⟩ := pow_surj n x
-    simp only [smul_pow', pow_inj, norm_pow] at h hn x1
-    have x1 := (pow_lt_one_iff_of_nonneg (norm_nonneg _) (NeZero.ne _)).1 x1
-    have hn := lt_of_pow_lt_pow_left₀ _ (norm_nonneg _) hn
-    obtain ⟨y, a, b⟩ := graph_right x1.le
-    exact hn.not_ge ((graph_norm a le_rfl).2 (norm_le_of_unramified (fun g hg => b hg.weil rfl (h _ rfl))
-      (((graph_norm a hn.le).1 le_rfl).trans_lt x1)))
-  rcases le_or_gt ‖x‖ 1 with x1 | x1
-  · obtain ⟨X, rfl⟩ := exists_algebraMap_eq_of_norm_le_one₂ x1
-    obtain ⟨r, a, b⟩ := exists_residue_rep_tiltNorm_sub_lt_one X
-    have m : algebraMap _ _ r ∈ algClosurePrimeField p := per_map (algebraMap (Fl p) (Cfl p)) a
-    rw [← norm_algebraMap_tilt, map_sub] at b
-    rwa [sub_eq_zero.1 (k _ (fun w e => by rw [smul_sub, h w e, smul_eq_of_mem_fbar_of_deg_zero e m]) b)]
-  · rw [inv_eq_zero.1 (k x⁻¹ (fun w e => by rw [smul_inv'', h w e]) (by rw [norm_inv]; exact inv_lt_one_of_one_lt₀ x1))]
-    exact zero_mem _
-
 variable (p) in
 def cycKer : Subgroup (Weil p) := degHom.toMonoidHom.ker ⊓ cyc.ker
 

@@ -50,8 +50,6 @@ def fineGrp (lS : IsLev p S) : Subgroup (GA K n) where
     obtain rfl : u = a.2⁻¹ := eq_inv_of_mul_eq_one_right k.2
     exact t'
 
-theorem mem_fineGrp {lS : IsLev p S} {b : GA K n} : b ∈ fineGrp X lS (𝔫 := 𝔫) ↔ b ∈ 𝔫.fine X S := .rfl
-
 theorem fine_part_iff {b : GA K n} : part S b ∈ 𝔫.fine X S ↔ b ∈ 𝔫.fine X S := by
   simp only [NeatLevel.fine, Set.mem_setOf_eq, part_part, Set.inter_self]
 

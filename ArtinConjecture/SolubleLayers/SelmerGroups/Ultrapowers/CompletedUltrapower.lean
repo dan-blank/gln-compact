@@ -176,8 +176,6 @@ def limMeasure (F : ∀ (U : OpenSubgroup G) m, B m →+* Iwasawa.Level A U)
   Iwasawa.limitHom (fun U => mkGroupRing.comp (RingHom.pi fun m => (F U m).comp (Pi.evalRingHom B m)))
     fun θ U V h => mkGroupRing_push _ ((hF U V h).mono fun m hm => hm (θ m))
 
-theorem proj_limMeasure (F : ∀ (U : OpenSubgroup G) m, B m →+* Iwasawa.Level A U) (hF) (θ : ∀ m, B m) (U) :
-    Iwasawa.proj U (limMeasure F hF θ) = mkGroupRing fun m => F U m (θ m) := rfl
 end Measure
 end UltraRing
 end ArtinSoluble

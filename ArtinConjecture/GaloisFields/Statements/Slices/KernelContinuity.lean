@@ -26,5 +26,4 @@ def NeighbourhoodMajorantIntegral : Prop := ArtinGalois.AutomorphicHeckeAnalysis
 
 def IntegrandDifferentiableContinuous : Prop := IntegrandPointwiseDifferentiable ∧ IntegrandPointwiseContinuous
 def MajorantIntegralsOfFubini : Prop := ArtinGalois.AutomorphicHeckeAnalysis.Wl.AdelicFubini → MajorantIntegralBound ∧ NeighbourhoodMajorantIntegral
-def SliceDerivativeOfContinuity : Prop := IntegrandPointwiseContinuous → NeighbourhoodMajorantIntegral → SliceDerivativeOfDomination
 end ArtinGalois.AutomorphicHeckeAnalysis.SD

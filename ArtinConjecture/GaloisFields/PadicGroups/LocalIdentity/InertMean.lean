@@ -50,12 +50,6 @@ def ZetaMeanExchange : Prop := ∀ (x : LocalCorrespondence.LF) (D : LocalCorres
     DualZetaIntegral D n (r' + 1) (fun g => ∫ o, f o * W o g ∂μ) W' s = ∫ o, f o * DualZetaIntegral D n (r' + 1) (W o) W' s ∂μ
 def WhittakerAverageMemModel : Prop := ∀ (x : LocalCorrespondence.LF) (D : LocalCorrespondence.Ms x) (n : ℕ) (σ : LocalCorrespondence.Irr x n), ∀ W ∈ σ.Wh D.ψ,
   (∀ r c l : ℕ, columnAverage D n r c l W ∈ σ.Wh D.ψ) ∧ ∀ r' L : ℕ, twistedColumnAverage D n r' L W ∈ σ.Wh D.ψ
-def X4iterSt : Prop := ∀ (x : LocalCorrespondence.LF) (D : LocalCorrespondence.Ms x) (n r' : ℕ), 2 * (r' + 1) < n → ∀ V₀ ∈ 𝓝 (1 : Matrix (Fin n) (Fin n) x.K), ∃ L₀ : ℕ,
-  ∀ (σ : LocalCorrespondence.Irr x n), ∀ W ∈ σ.Wh D.ψ, (∀ g h : x.G n, h.val ∈ V₀ → W (g * h) = W g) →
-  ∀ (L : ℕ) (lv : ℕ → ℕ), L₀ ≤ L → L + L₀ ≤ lv 0 → (∀ i, lv i + L₀ ≤ lv (i + 1)) → ∀ a : x.G (r' + 1),
-    WhittakerUnipotentIntegral D n (r' + 1) (n - 1) (fun g => LocalCorrespondence.ev (iteratedColumnAverage D n (r' + 1) lv (twistedColumnAverage D n r' L W)) (g.val * upperLeftBlockEmbed n a.val)) =
-      ((‖a.val.det‖ : ℝ) : ℂ) ^ (-((n : ℂ) - (r' + 1) - 1)) *
-        WhittakerUnipotentIntegral D n (r' + 1) (r' + 1) (fun g => LocalCorrespondence.ev (twistedColumnAverage D n r' L W) (g.val * upperLeftBlockEmbed n a.val))
 def X4oneSt : Prop := ∀ (x : LocalCorrespondence.LF) (D : LocalCorrespondence.Ms x) (n r' : ℕ), 2 * (r' + 1) < n → IsCompactMeasureNormalized D →
   ∀ V : Set (Matrix (Fin (r' + 1)) (Fin (r' + 1)) x.K), V ∈ 𝓝 1 → IsCompact V → (∀ p ∈ V, ∀ q ∈ V, p * q ∈ V) →
   ∀ (σ' : LocalCorrespondence.Irr x (r' + 1)), ∀ W' ∈ σ'.Wh D.ψ⁻¹, SpecialD D V W' → ∀ V₀ ∈ 𝓝 (1 : Matrix (Fin n) (Fin n) x.K), ∃ L₀ : ℕ,
@@ -66,16 +60,6 @@ def X4oneSt : Prop := ∀ (x : LocalCorrespondence.LF) (D : LocalCorrespondence.
     LocalCorrespondence.iwasawaIntegral₂ D (fun a : x.G (r' + 1) =>
       WhittakerUnipotentIntegral D n (r' + 1) (r' + 1) (fun g => LocalCorrespondence.ev (twistedColumnAverage D n r' L W) (g.val * upperLeftBlockEmbed n a.val)) * W' a *
         absDetCpow a (s - ((n : ℂ) - (r' + 1) - 1) / 2)) = 1
-def X4gamSt : Prop := ∀ (x : LocalCorrespondence.LF) (D : LocalCorrespondence.Ms x) (n r' : ℕ), Odd n → 2 * (r' + 1) < n → IsCompactMeasureNormalized D →
-  ∀ V : Set (Matrix (Fin (r' + 1)) (Fin (r' + 1)) x.K), V ∈ 𝓝 1 → IsCompact V → (∀ p ∈ V, ∀ q ∈ V, p * q ∈ V) →
-  ∀ (σ' : LocalCorrespondence.Irr x (r' + 1)), σ'.Generic → ∀ W' ∈ σ'.Wh D.ψ⁻¹, SpecialD D V W' → ∀ V₀ ∈ 𝓝 (1 : Matrix (Fin n) (Fin n) x.K), ∃ L₀ : ℕ,
-  ∀ (σ : LocalCorrespondence.Irr x n), σ.Generic → (∃ P Pd ε : ℂ → ℂ, LocalCorrespondence.HasLocalLAndEpsilonFactors D σ σ' P Pd ε ∧ IsNormalizedLocalFactors x P Pd ε) →
-  ∀ W ∈ σ.Wh D.ψ, W 1 = 1 → (∀ g h : x.G n, h.val ∈ V₀ → W (g * h) = W g) →
-  (∀ (g p : x.G n), (∃ p' : x.G (r' + 1), p'.val ∈ V ∧
-      (∀ i, p'.val (Fin.last r') i = if i = Fin.last r' then 1 else 0) ∧ p.val = upperLeftBlockEmbed n p'.val) → W (g * p) = W g) →
-  ∀ (L : ℕ) (lv : ℕ → ℕ), L₀ ≤ L → L + L₀ ≤ lv 0 → (∀ i, lv i + L₀ ≤ lv (i + 1)) →
-  ∃ C : ℝ, ∀ s : ℂ, s.re < C →
-    DualZetaIntegral D n (r' + 1) (iteratedColumnAverage D n (r' + 1) lv (twistedColumnAverage D n r' L W)) W' s = rankinSelbergGamma D σ σ' (1 / 2 + s)
 def X4poleSt : Prop := ∀ (a : LocalCorrespondence.ArtinMapFamily) (εf : LocalCorrespondence.EpsilonFactorFunction) (rr : LocalCorrespondence.Rec), LocalCorrespondence.IsLocalLanglandsData a εf rr → ∀ (x : LocalCorrespondence.LF) (D : LocalCorrespondence.Ms x)
   (n r : ℕ) (σ : LocalCorrespondence.Irr x n) (σ' : LocalCorrespondence.Irr x r), 0 < r → r < n → (rr x n σ).IsTemperedParameter → HasExponentsBelowHalf σ' →
   ∀ P Pd ε : ℂ → ℂ, LocalCorrespondence.HasLocalLAndEpsilonFactors D σ σ' P Pd ε → IsNormalizedLocalFactors x P Pd ε → ∀ w : ℂ, 1 / 2 ≤ w.re → Pd w ≠ 0
@@ -97,36 +81,15 @@ def InertWhittakerOfAverage : Prop := ∀ (G : Glob F k) (m r' : ℕ), 2 * (r' +
       (Q.Dx.ψ (-(z (Fin.last r'))) : ℂ) * Φ (Q.act s' (Q.nUp (m + 1) (r' + 1) (r' + 1) z)) ∂Measure.pi fun _ => Q.Dx.dx)) g =
     iteratedColumnAverage Q.Dx (m + 1) (r' + 1) lv (twistedColumnAverage Q.Dx (m + 1) r' L (Q.InertWhittakerOfTestFunction Φ)) g
 
-def InertUniformMeanIdentity : Prop := ∀ (G : Glob F k) (m r' : ℕ), Odd (m + 1) → 2 * (r' + 1) < m + 1 →
-  ∀ (Q : QL G) (a : LocalCorrespondence.ArtinMapFamily) (εf : LocalCorrespondence.EpsilonFactorFunction) (rr : LocalCorrespondence.Rec), LocalCorrespondence.IsLocalLanglandsData a εf rr → IsCompactMeasureNormalized Q.Dx → IsCompactMeasureNormalized Q.Dy →
-    ∀ (ω : Q.x.Kˣ →* ℂˣ) (Φ : Matrix (Fin (m + 1)) (Fin (m + 1)) Q.x.K → ℂ) (E : Fam Q m Φ), Q.Test ω Φ → IsUniformInertFamily E →
-    ∀ (σ' : LocalCorrespondence.Irr Q.x (r' + 1)), σ'.Generic → HasExponentsBelowHalf σ' →
-    ∀ V : Set (Matrix (Fin (r' + 1)) (Fin (r' + 1)) Q.x.K), V ∈ 𝓝 1 → IsCompact V → (∀ p ∈ V, ∀ q ∈ V, p * q ∈ V) →
-    (∀ o (g p : Q.x.G (m + 1)), (∃ p' : Q.x.G (r' + 1), p'.val ∈ V ∧ (∀ i, p'.val (Fin.last r') i = if i = Fin.last r' then 1 else 0) ∧
-        p.val = Q.ul (m + 1) p'.val) → E.W o (g * p) = E.W o g ∧ ∀ s, Φ (Q.act s p.val) = Φ s) →
-    ∀ W' ∈ σ'.Wh Q.Dx.ψ⁻¹, SpecialD Q.Dx V W' →
-      ∃ L₀ : ℕ, ∀ (L : ℕ) (lv : ℕ → ℕ), L₀ ≤ L → L + L₀ ≤ lv 0 → (∀ i, lv i + L₀ ≤ lv (i + 1)) →
-        ∃ C : ℝ, ∀ s : ℂ, s.re < C →
-        Q.InertDualZetaIntegral (m + 1) (r' + 1) (Q.InertWhittakerOfTestFunction (Q.natPhi (m + 1) (r' + 1) lv
-            (fun s' => ∫ z in {z : Fin (r' + 1) → Q.x.K | ∀ i, ‖z i‖ ≤ (Q.x.q : ℝ) ^ L},
-              (Q.Dx.ψ (-(z (Fin.last r'))) : ℂ) * Φ (Q.act s' (Q.nUp (m + 1) (r' + 1) (r' + 1) z))
-              ∂Measure.pi fun _ => Q.Dx.dx))) W' s =
-          ∫ o, E.f o * rankinSelbergGamma Q.Dx (E.τ o) σ' (1 / 2 + s) ∂E.μ
-
 def UniformGaugeTranslateClaim : Prop := UniformGaugeCompactTranslate
 def MeanAverageOfUniformGauge : Prop := UniformGaugeCompactTranslate → X4avgSt
 def ZetaMeanExchangeClaim : Prop := ZetaMeanExchange
 def WhittakerAverageMemModelClaim : Prop := WhittakerAverageMemModel
-def X4iter : Prop := WhittakerOrbitalStep → WhittakerAverageMemModel → X4iterSt
 def X4one : Prop := X4oneSt
-def MeanGammaFactorOfFunctionalEquation : Prop := RankinSelbergFunctionalEquationOddRank → WhittakerAverageMemModel → X4iterSt → X4oneSt → X4gamSt
 def X4pole : Prop := X4poleSt
 def X4cont : Prop := X4poleSt → X4contSt
 def X4gen : Prop := X4genSt
 def WhittakerGaugeClaim : Prop := WGauge1St
 def X4mean : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], UniformGaugeCompactTranslate → X4meanSt (F := F) (k := k)
 def InertWhittakerOfAverageAllFields : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], InertWhittakerOfAverage (F := F) (k := k)
-def X4g : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k],
-  FacSt → LocalCorrespondence.LocalDataNonempty → WGauge1St → UniformGaugeCompactTranslate → X4avgSt → ZetaMeanExchange → X4gamSt → X4contSt → X4genSt →
-  X4meanSt (F := F) (k := k) → InertWhittakerOfAverage (F := F) (k := k) → InertUniformMeanIdentity (F := F) (k := k)
 end ArtinGalois.EllipticWhittakerLocal

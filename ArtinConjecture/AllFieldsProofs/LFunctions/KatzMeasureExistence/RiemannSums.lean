@@ -144,8 +144,6 @@ theorem R_app {n j : ℕ} (nj : n ≤ j) (hh : Good h) : R ι w j (app n h) = R 
     have : q.out ∉ B w n := fun k => hq (by rw [← QuotientAddGroup.out_eq' q]; exact (QuotientAddGroup.eq_zero_iff _).2 k)
     simp [e, this]
 
-theorem app_bound (n : ℕ) {r : ℝ} (hr : ∀ x, ‖h x‖ ≤ r) (x) : ‖app n h x‖ ≤ r := hr _
-
 section limit
 variable (hι : ∀ n : ℕ, ‖ι (idx w n)‖ = 1)
 include hι

@@ -12,8 +12,6 @@ theorem exists_stMap (ψ : Λ →+* O) [IsLocalHom ψ] (j) : ∃ φ : TruncatedS
 theorem numbered_map {A B : Type} [CommRing A] [CommRing B] {z : Datum N A S} (h : z.Numbered) (q : A →+* B) : (z.map q).Numbered :=
   ⟨fun v => funext fun i => by simp [Datum.map, h.s, esym], fun v i => by simp [Datum.map, Datum.poly, h.τ, Polynomial.eval_finset_sum]⟩
 
-theorem disc_map {A B : Type} [CommRing A] [CommRing B] (z : Datum N A S) (q : A →+* B) : (z.map q).disc = q z.disc := by simp [Datum.disc, Sh.disc, Datum.map]
-
 variable [IsNoetherianRing Λ] [IsNoetherianRing O]
 
 theorem ae_comp (g : OO Λ →+* k) : FactorsThroughGerm (g.comp (Sh.lim Λ)) := fun a h =>

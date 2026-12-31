@@ -129,9 +129,6 @@ def ComesFromRoof (a : GammaLift X) (b : GammaLift Y) (f : X ⟶ Y) : Prop := Sp
 theorem roof_ofIso_left_iff (A ε) (f : X ⟶ Y) : ComesFromRoof (.ofIso A ε) b f ↔ Spherical A b.sp (ε.inv ≫ (cxD p I).map f ≫ b.iso.hom) := by
   rw [ComesFromRoof, GammaLift.ofIso_iso]; rfl
 
-theorem roof_ofIso_right_iff (B ε) (f : X ⟶ Y) : ComesFromRoof a (.ofIso B ε) f ↔ Spherical a.sp B (a.iso.inv ≫ (cxD p I).map f ≫ ε.hom) := by
-  rw [ComesFromRoof, GammaLift.ofIso_iso]; rfl
-
 theorem roof_ofIso_ofIso_iff (A B ε η) (f : X ⟶ Y) : ComesFromRoof (.ofIso A ε) (.ofIso B η) f ↔ Spherical A B (ε.inv ≫ (cxD p I).map f ≫ η.hom) := by
   rw [roof_ofIso_left_iff, GammaLift.ofIso_iso]; rfl
 

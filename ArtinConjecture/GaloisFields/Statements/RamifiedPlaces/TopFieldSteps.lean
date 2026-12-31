@@ -44,13 +44,6 @@ def SuppK1 : Prop := ArtinGalois.RamifiedPlaceBounds.RamifiedBaseChangeInputs �
   ∀ (w : RamanujanSelberg.Pl k) (v1 : RamanujanSelberg.Pl k1), v1.under (𝓞 k) = w → ∀ j1 : LocalCorrespondence.Ext (LocalCorrespondence.lf w) (LocalCorrespondence.lf v1), j1.Over →
   ∀ σ : LocalCorrespondence.Irr (LocalCorrespondence.lf w) f.n, Loc w f.φ σ → ∃ V1 : LocalCorrespondence.WD (LocalCorrespondence.lf v1) f.n, IsResS j1 (r _ f.n σ) V1 ∧ IsobaricHasFiniteParameter r v1 A1 V1
 
-def Up : Prop := ArtinGalois.BoundedStepLemmas.StepEx → Step2c → LocalCorrespondence.LLC →
-  ∀ (E E' : Fld) [NumberField E] [NumberField E'] (h : E ≤ E'), StepsTC E E' →
-  ∀ A : RamanujanSelberg.RealIsobaricSum E, IsSum A → ∃ A' : RamanujanSelberg.RealIsobaricSum E', IsSum A' ∧ (letI := ArtinGalois.alg h; EqAtAlmostAllPlaces (isobaricSumDatum A') (res E' (isobaricSumDatum A))) ∧
-  ∀ (a : LocalCorrespondence.ArtinMapFamily) (ε : LocalCorrespondence.EpsilonFactorFunction) (r : LocalCorrespondence.Rec), LocalCorrespondence.IsLocalLanglandsData a ε r → letI := ArtinGalois.alg h;
-  ∀ (v : RamanujanSelberg.Pl E) (w : RamanujanSelberg.Pl E'), w.under (𝓞 E) = v → ∀ j : LocalCorrespondence.Ext (LocalCorrespondence.lf v) (LocalCorrespondence.lf w), j.Over →
-  ∀ (m : ℕ) (V : LocalCorrespondence.WD (LocalCorrespondence.lf v) m), IsobaricHasFiniteParameter r v A V → IsSumOfCharacters V → ∃ V' : LocalCorrespondence.WD (LocalCorrespondence.lf w) m, IsResS j V V' ∧ IsobaricHasFiniteParameter r w A' V'
-
 def WeakBaseChangeSatakeData : Prop := ArtinGalois.InducedDatumApproximation.TemperedAtUnramifiedPlaces → ∀ (k : Fld) [NumberField k] [IsCMField k] (Tw : ArtinGalois.FieldTowers.Tower2 k) (e : ℕ) (t : Tw.Dat),
   t ∈ Tw.Floor e → ∀ (E E' : Fld) [NumberField E] [NumberField E'] (hE : k ≤ E) (h : E ≤ E'),
   (∀ A : RamanujanSelberg.RealIsobaricSum E, ∀ B : RamanujanSelberg.RealIsobaricSum E', IsSum A → IsSum B → ArtinGalois.EntirenessBoundedConductor.IsBC hE t A →
@@ -66,5 +59,4 @@ def IsobaricSumLocalParameter : Prop := LocalCorrespondence.LLC → ArtinGalois.
   (∀ (x : LocalCorrespondence.LF) (m : ℕ) (V : LocalCorrespondence.WD x m), IsSumOfCharacters V → V.N = 0 → ∃ χ : Fin m → LocalCorrespondence.WD x 1, LocalCorrespondence.WD.IsSum χ 0 V) ∧
   (∀ (F : Fld) [NumberField F] (f : RamanujanSelberg.Form F) (v : RamanujanSelberg.Pl F), Sph f.φ → ∃ σ : LocalCorrespondence.Irr (LocalCorrespondence.lf v) f.n, Loc v f.φ σ)
 
-def TopFieldT2 : Prop := UniformLocalGaloisExtension → Fields → SuppK1 → Up → WeakBaseChangeSatakeData → IsobaricSumLocalParameter → ArtinGalois.TopFieldLocalInputs.TopFieldT
 end ArtinGalois.TopFieldSteps

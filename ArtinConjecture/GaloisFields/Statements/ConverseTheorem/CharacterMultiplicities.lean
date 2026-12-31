@@ -1,17 +1,10 @@
-import ArtinConjecture.GaloisFields.Statements.BrauerInduction.TraceForm
-import ArtinConjecture.GaloisFields.Statements.BrauerInduction.CyclicRestriction
+import ArtinConjecture.GaloisFields.Statements.BrauerInduction.GeometricFrobenius
 set_option autoImplicit false
 open NumberField
 noncomputable section
 namespace ArtinGalois.CharacterMultiplicity
 open ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par ArtinGalois.LocalGlobalCompatibilityInputs
 open LocalCorrespondence (lf)
-
-def CycMult : Prop := AllL fun _ _ r => ArtinGalois.Pair.AllExt fun F K _ _ _ _ _ => IsGalois F K →
-  (Module.finrank F K).Prime → ∀ (S : RamanujanSelberg.RealIsobaricSum F) (S' : RamanujanSelberg.RealIsobaricSum K), IsSum S → IsSum S' → EqAtAlmostAllPlaces (isobaricSumDatum S') (res K (isobaricSumDatum S)) →
-  ∀ (φ : Fam F) (θ X : Fam K), OfSum r S φ → Res φ θ → OfSum r S' X →
-  ∀ w : RamanujanSelberg.Pl K, w.asIdeal.ramificationIdx (𝓞 F) = 1 → ∃ h : X.n = θ.n, ∀ μ : (lf w).W →* ℂˣ, IsOpen {g | μ g = 1} →
-    mult (h ▸ X.fin w : LocalCorrespondence.WD (lf w) θ.n) μ = mult (θ.fin w) μ
 
 def ResMult : Prop := ∀ (x y : LocalCorrespondence.LF) (e : LocalCorrespondence.Ext x y) (n : ℕ) (V : LocalCorrespondence.WD x n) (U : LocalCorrespondence.WD y n), LocalCorrespondence.WD.IsRes e V U →
   (∀ g h : x.W, ∃ g' : y.W, e.Im g' (g * h * g⁻¹ * h⁻¹)) →
@@ -36,10 +29,4 @@ def LayerMult : Prop := AllL fun _ _ r => ∀ (F L : DworkFamily.St.Fld) [Number
   FiniteDimensional ℚ L → (letI := ArtinGalois.alg h; IsGalois F L) → ∀ A : RamanujanSelberg.RealIsobaricSum F, IsSum A → ArtinGalois.BrauerParameterFamilies.Layers F L A →
   ∀ u : RamanujanSelberg.Pl F, ArtinGalois.BrauerParameterFamilies.UnrIn F L h u → ∀ m : ℕ, A.rank = m → ∃ X : LocalCorrespondence.WD (lf u) m, SmallF X ∧ MultOf r F L A u X
 
-def CycMultN : Prop := ArtinGalois.AutomorphicAnalyticInputs.Tree → ArtinGalois.LocalGlobalCompatibilityInputs.Main → ArtinGalois.E.Ops → ArtinGalois.E.FunGam → ArtinGalois.E.ParameterEqOfGammaFactorEq → ArtinGalois.CyclicTraceRestriction.FunRes → CycMult
-def BrauerMultiplicityCore : Prop := ArtinGalois.AutomorphicAnalyticInputs.Tree → ArtinGalois.LocalGlobalCompatibilityInputs.Main → ArtinGalois.E.Ops → ArtinGalois.E.FunGam → ArtinGalois.E.ParameterEqOfGammaFactorEq → ArtinGalois.BaseChangeIntermediate.FunSum →
-  ArtinGalois.BaseChangeIntermediate.BrauerD → ArtinGalois.InducedFamilyCharacter.IndTr → ArtinGalois.DeligneLocalConstants.Loc → ResMult → BrauerCoreM
-def LayerMultN : Prop := ArtinGalois.AutomorphicAnalyticInputs.Tree → ArtinGalois.LocalGlobalCompatibilityInputs.Main → ArtinGalois.E.Ops → CycMult → ResMult → LayerMult
-def BrauerLemmaOfMultiplicities : Prop := ArtinGalois.AutomorphicAnalyticInputs.Tree → ArtinGalois.LocalGlobalCompatibilityInputs.Main → ArtinGalois.E.Ops → BrauerCoreM → LayerMult → ArtinGalois.AutomorphicHeckeAnalysis.LocFinF →
-  ArtinGalois.BrauerLocalParameter.ImSurj → ArtinGalois.BrauerParameterFamilies.SumParameterFiniteComponent → ResMult → ArtinGalois.TwistedNonvanishingTowers₂.SumWeakBaseChangeLemma
 end ArtinGalois.CharacterMultiplicity

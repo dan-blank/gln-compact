@@ -91,36 +91,4 @@ theorem off_place {w : Pl E} (s : Fv E w) (T c : GL (Fin N) (Fv E w)) (hT : T = 
   subst hT hc
   by_cases h : i = j <;> simp [h, one_apply]
 
-theorem conj_global_up [Fact p.Prime] (x : AutomorphicRepresentationsGL.FiniteAdeles₄ E) (hx : ∀ w : Pl E, ((p : 𝓞 E) ∈ w.asIdeal → AutomorphicRepresentationsGL.ev w x = (p : Fv E w)))
-    (t c : GL (Fin N) (AutomorphicRepresentationsGL.FiniteAdeles₄ E))
-    (ht : ∀ w : Pl E, ((p : 𝓞 E) ∈ w.asIdeal →
-        (ArithmeticGroupCohomology.localComponentGL w t).val = diagonal (fun j : Fin N => (p : Fv E w) ^ ((j : ℕ) + 1))) ∧
-      ((p : 𝓞 E) ∉ w.asIdeal → ArithmeticGroupCohomology.localComponentGL w t = 1))
-    (hc : ∀ w : Pl E,
-      ((p : 𝓞 E) ∈ w.asIdeal → (ArithmeticGroupCohomology.localComponentGL w c).val.BlockTriangular id ∧ ∀ j, (ArithmeticGroupCohomology.localComponentGL w c).val j j = 1) ∧
-      ((p : 𝓞 E) ∉ w.asIdeal → ArithmeticGroupCohomology.localComponentGL w c = 1)) (l : ℕ) :
-    ((t ^ l)⁻¹ * c * t ^ l).val = scale₃ (x ^ l) c.val := by
-  refine eq_offDiagScaling_of_components _ _ _ fun w i j => ?_
-  rw [map_mul, map_mul, map_inv, map_pow, map_pow]
-  by_cases h : (p : 𝓞 E) ∈ w.asIdeal
-  · rw [hx w h]
-    exact conj_up _ _ _ (p_ne w) ((ht w).1 h) ((hc w).1 h).1 ((hc w).1 h).2 l i j
-  · exact (off_place _ _ _ (by rw [(ht w).2 h, one_pow]) ((hc w).2 h) i j).2
-
-theorem conj_global_low [Fact p.Prime] (x : AutomorphicRepresentationsGL.FiniteAdeles₄ E) (hx : ∀ w : Pl E, ((p : 𝓞 E) ∈ w.asIdeal → AutomorphicRepresentationsGL.ev w x = (p : Fv E w)))
-    (t c : GL (Fin N) (AutomorphicRepresentationsGL.FiniteAdeles₄ E))
-    (ht : ∀ w : Pl E, ((p : 𝓞 E) ∈ w.asIdeal →
-        (ArithmeticGroupCohomology.localComponentGL w t).val = diagonal (fun j : Fin N => (p : Fv E w) ^ ((j : ℕ) + 1))) ∧
-      ((p : 𝓞 E) ∉ w.asIdeal → ArithmeticGroupCohomology.localComponentGL w t = 1))
-    (hc : ∀ w : Pl E, ((p : 𝓞 E) ∈ w.asIdeal →
-        (∀ i j : Fin N, i < j → (ArithmeticGroupCohomology.localComponentGL w c).val i j = 0) ∧ ∀ j, (ArithmeticGroupCohomology.localComponentGL w c).val j j = 1) ∧
-      ((p : 𝓞 E) ∉ w.asIdeal → ArithmeticGroupCohomology.localComponentGL w c = 1)) (l : ℕ) :
-    (t ^ l * c * (t ^ l)⁻¹).val = scale₃ (x ^ l) c.val := by
-  refine eq_offDiagScaling_of_components _ _ _ fun w i j => ?_
-  rw [map_mul, map_mul, map_inv, map_pow, map_pow]
-  by_cases h : (p : 𝓞 E) ∈ w.asIdeal
-  · rw [hx w h]
-    exact conj_low _ _ _ (p_ne w) ((ht w).1 h) ((hc w).1 h).1 ((hc w).1 h).2 l i j
-  · exact (off_place _ _ _ (by rw [(ht w).2 h, one_pow]) ((hc w).2 h) i j).1
-
 end ArtinAllFieldsLemmas.TriangularLevelData

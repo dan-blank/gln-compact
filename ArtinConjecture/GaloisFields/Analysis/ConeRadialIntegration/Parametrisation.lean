@@ -34,7 +34,6 @@ def γ : J X ≃ Fin (Fintype.card X.ι) :=
   ((Equiv.sumCongr (Equiv.ofUnique Unit (Fin 1)) (finSumFinEquiv (m := X.q') (n := X.q))).trans
     finSumFinEquiv).trans ((finCongr (by omega : 1 + (X.q' + X.q) = X.q + X.q' + 1)).trans (finCongr hq))
 
-theorem γ_inl : ((γ X hq (.inl ())) : ℕ) = 0 := by simp [γ]
 theorem γ_inr (k : Fin X.q' ⊕ Fin X.q) : ((γ X hq (.inr k)) : ℕ) = (finSumFinEquiv k : ℕ) + 1 := by
   simp [γ]; omega
 

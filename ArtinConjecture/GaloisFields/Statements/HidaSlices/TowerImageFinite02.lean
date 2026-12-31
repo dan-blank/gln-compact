@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.HidaSlices.PrimePowerDiamonds
+import ArtinConjecture.GaloisFields.Statements.HidaSlices.LevelPoints
 set_option autoImplicit false
 open NumberField Filter Topology
 open ArtinSoluble ArtinSoluble.Z ArtinGalois.Z
@@ -9,11 +9,6 @@ open ArtinGalois.StrongMultiplicityOneWeights (SMOInf)
 open scoped Classical TensorProduct
 noncomputable section
 namespace ArtinGalois.ReachedDataRamification
-def DatReach : Prop := ∀ [CanP] (J : ArtinGalois.Fam.Base) (D : Datum J) (A : ArtinGalois.Fam.F0 D) (R : ArtinGalois.ZW.Reached D A), D.SatisfiesStandingConditions →
-  ∀ᶠ m in ArtinSoluble.NatHyperfilter, ∃ (D' : Datum J) (L : ArtinGalois.ChainDataNoPatchingPrimes.LiesOverAwayFromR D D'), D'.K = R.F R.m m ∧ D'.r = 0 ∧ ContainsBadPlacesAbove D D' ∧ D'.SatisfiesStandingConditions ∧
-    L.ν.range.FiniteIndex ∧ (∀ v' i, ArtinGalois.Fam.PlaceLiesAbove v' (D.q i m) → v' ∈ D'.S0) ∧
-    ∀ S : Set ArtinSoluble.QPlace, (∀ v ∉ S, ∀ w, Under D.K v w → ¬ D.LiesAbovePlaceSet₂ (↑D.S0 ∪ D.P ∪ D.AuxiliaryPlaceSet₂ m) w) →
-      ∀ v ∉ S, ∀ w, Under D'.K v w → ¬ D'.LiesAbovePlaceSet₂ (↑D'.S0 ∪ D'.P) w
 def TowImFin : Prop := ∀ (p : ℕ) [Fact p.Prime] (B : ArtinSoluble.Z.Base p) (star : Bool) (Mx : Set QPlace)
   (G : ArtinGalois.Z.Geo B star Mx) (𝒯 : ArtinGalois.ZZ.Tower G) (W' W : Type) [CommGroup W'] [TopologicalSpace W'] [ArtinSoluble.IsFiniteZpModule p W']
   [CommGroup W] [TopologicalSpace W] [ArtinSoluble.IsFiniteZpModule p W] (ν : W' →ₜ* W) (Bc : Subring ℂ_[p]) (hB : ArtinGalois.Z.WittExtendedSubring G.O ≤ Bc)
@@ -51,10 +46,4 @@ def TowImFinD : Prop := ∀ (p : ℕ) [Fact p.Prime] (B : ArtinSoluble.Z.Base p)
           algebraMap Bc (ArtinSoluble.Iwasawa.Level Bc U) ⟨o, hB o.2⟩ * MonoidAlgebra.single ((ν g : W) : W ⧸ U.toSubgroup) (δ d : Bc)) ∧
         ∀ a : 𝒯.Lim, ArtinSoluble.Iwasawa.proj U (Φ a) = T (a.1 j)) →
     Φ.Finite
-def HidaTowerBaseFieldOfInputs : Prop := ∀ [CanP], TowImFinD → ArtinGalois.IwasawaAlgebraFiniteness.IwasawaFiniteOverFiniteIndex → ArtinGalois.IwasawaAlgebraFiniteness.CoefficientExtensionFinite → TowImFin → SMOInf → ArtinGalois.HidaTowerFiniteness.DimPos → ArtinGalois.HidaTowerFiniteness.NormFin → ArtinGalois.HidaTowerFiniteness.SMOUnr → ArtinGalois.Fam.WeightRingProperties → ArtinGalois.ZZ.TensoredComplexIsLevel →
-  ArtinGalois.ZZ.CommensurableTensorLatticeExists → ArtinGalois.Fam.CanHyp → ArtinGalois.Fam.InterpolatingComplexExists → ArtinGalois.Fam.SpecializedCohomologyLowDegrees → ArtinGalois.Fam.CmpIn → ArtinGalois.Fam.CountIn → ArtinGalois.Fam.HidaFamilyLimitTheorem → ArtinGalois.ZV.ApproximantEulerConvergence →
-  ArtinGalois.FiniteOrderLevelPoints.TowHidaK
-def TowHidaN : Prop := ∀ [CanP], ArtinGalois.IwasawaAlgebraFiniteness.IwasawaFiniteOverFiniteIndex → ArtinGalois.IwasawaAlgebraFiniteness.CoefficientExtensionFinite → TowImFin → SMOInf → DatReach → ArtinGalois.HidaTowerFiniteness.DimPos → ArtinGalois.HidaTowerFiniteness.NormFin → ArtinGalois.HidaTowerFiniteness.SMOUnr → ArtinGalois.Fam.WeightRingProperties →
-  ArtinGalois.FiniteOrderLevelPoints.TowHidaK → ArtinGalois.ZZ.TensoredComplexIsLevel → ArtinGalois.ZZ.CommensurableTensorLatticeExists → ArtinGalois.Fam.CanHyp → ArtinGalois.Fam.InterpolatingComplexExists → ArtinGalois.Fam.SpecializedCohomologyLowDegrees → ArtinGalois.Fam.CmpIn → ArtinGalois.Fam.CountIn →
-  ArtinGalois.ChainDataNoPatchingPrimes.BaseChangeFormOfDatum → ArtinGalois.Fam.HidaFamilyLimitTheorem → ArtinGalois.ZV.ApproximantEulerConvergence → ArtinGalois.ZV.CuspidalBaseChangeIsForm → ArtinGalois.BaseChangeFormConverse.BaseChangeConverse → ArtinGalois.FiniteOrderLevelPoints.TowHida
 end ArtinGalois.ReachedDataRamification

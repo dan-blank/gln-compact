@@ -83,7 +83,6 @@ theorem gradingSign_map {i j} (φ : i ⟶ j) (x : X.M i) : sg X j (X.map φ x) =
 section
 variable {e : ℤ} {f l : ∀ i, X.M i → Y.M i}
 theorem nat_add (h : IsNat (𝟭 I) X Y e f) (i x y) : f i (x + y) = f i x + f i y := h.add i x y
-theorem nat_neg (h : IsNat (𝟭 I) X Y e f) (i x) : f i (-x) = -f i x := (lm h i).map_neg x
 theorem nat_zero (h : IsNat (𝟭 I) X Y e f) (i) : f i 0 = 0 := (lm h i).map_zero
 @[simp] theorem fn_add (f : X ⟶ Y) (i x y) : f.fn i (x + y) = f.fn i x + f.fn i y := f.2.add i x y
 @[simp] theorem fn_sub (f : X ⟶ Y) (i x y) : f.fn i (x - y) = f.fn i x - f.fn i y := (lm f.2.1 i).map_sub x y

@@ -1,6 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.SpectralMembers.LocalConjugateSelfDual
-import ArtinConjecture.GaloisFields.Statements.SpectralMembers.FiniteProductFactorization
-set_option autoImplicit false
-namespace ArtinGalois.AutomorphicHeckeAnalysis.ThetaComponentFiniteFactor
-def ThetaComponentIsoOfFiniteFactor : Prop := ArtinGalois.AutomorphicHeckeAnalysis.LocalConjSelfDuality.LocalConjSelfDual → ArtinGalois.AutomorphicHeckeAnalysis.ThetaLocalFiniteFactorisation.ThLoc3 → ArtinGalois.AutomorphicHeckeAnalysis.ThetaLocalComponents.ThetaComponentIso
-end ArtinGalois.AutomorphicHeckeAnalysis.ThetaComponentFiniteFactor

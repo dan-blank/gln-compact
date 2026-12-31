@@ -153,8 +153,6 @@ def RetOfMatchT : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B) (W0 : BasicW
   D.Neat → D.LevelSupportedAwayFromP → ∀ (n : ℕ) (𝔞 : Ideal (LevelWeightDiamondAlgebra D c n)) (cc : ℕ), 1 ≤ cc → IsOpenLevelIdeal n 𝔞 → OpHyp D c W0 n 𝔞 cc →
     MatchT W0 C πU n 𝔞 cc → Nonempty (HomotopyRetractData D c W0 C n 𝔞 cc)
 
-def SpecFreeN5 : Prop := CcModelIn → RetractsAtAllLargeLevels → OpsIn2 → OpUnif → TwLim → ToFin → KonigRet → LimRetF → KonigTop →
-  SpecFree
 def RetractsAtLargeLevelsOfMatching : Prop := HeckeMatchingAtPowerIdeals → RetOfMatchT → OpUnif → AugmentedPowerIdealsOpen → RetractsAtAllLargeLevels
 def HeckeMatchingOfLevelLowering : Prop := LevDownM2 → OpUnif → AugmentedPowerIdealsOpen → OpsIn2 → GalStabIn → IwasawaCompleteForOpenIdeals → OpenFin → HeckeMatchingAtPowerIdeals
 def RetractOfHeckeMatchingCriterion : Prop := OpsIn2 → (∀ B : Base, DescendedLatticeFreeSpanning (B := B)) → IwasawaCompleteForOpenIdeals → OpenFin → GalStabIn → UOperatorUniformizerChange → RnComm → RetOfMatchT

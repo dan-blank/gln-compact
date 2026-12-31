@@ -32,8 +32,6 @@ theorem galois_teichmuller₂ (g : Γ p) (x : Fl p) : σA g (tm x) = tm (σF g x
   change WittVector.map (σF g) (WittVector.teichmuller p x) = _
   rw [WittVector.map_teichmuller]
 
-theorem teichmuller_mul_tilt₂ (x y : Fl p) : tm (x * y) = tm x * tm y := map_mul (WittVector.teichmuller p) x y
-
 theorem actPre_mul (g h : Γ p) (x : Pre p) : actPre p (g * h) x = actPre p g (actPre p h x) := by
   have key : actPre p (g * h) = (actPre p g).comp (actPre p h) := by
     refine MvPolynomial.ringHom_ext (fun a => ?_) (fun i => ?_)

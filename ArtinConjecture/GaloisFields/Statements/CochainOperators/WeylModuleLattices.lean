@@ -180,12 +180,6 @@ abbrev LatticeCoefficientModule (c : Coef B) (W0 : BasicWeightData D) (n : ℕ) 
 def coefficientModuleRep (c : Coef B) (W0 : BasicWeightData D) (n : ℕ) (𝔞 : Ideal (LevelWeightDiamondAlgebra D c n)) (cc : ℕ) :
     Representation (LevelWeightDiamondAlgebra D c n ⧸ 𝔞) (LevelSubgroup D n cc) (LatticeCoefficientModule D c W0 n 𝔞) :=
   twRep (DescendedBasicLattice c W0) (LevelWeightDiamondAlgebra D c n ⧸ 𝔞) (fun u : LevelSubgroup D n cc => pPart D u.1) (fun u => inverseNebentypus D c n 𝔞 u.1)
-def IsInverseNebentypus (c : Coef B) (n : ℕ) {A : Type} [CommRing A] [Algebra c.O A] (ψ : LevelWeightDiamondAlgebra D c n →+* A)
-    (m : (D.F →+* Ql B.p) → ℕ) (ε : FiniteAdelicGL₁₁ D → Aˣ) : Prop :=
-  ∀ u : FiniteAdelicGL₁₁ D, ∃ o : c.O, (o : Ql B.p) = ∏ᶠ (i : Fac D) (_ : D.LiesAbovePlaceSet₂ D.P i.1.1),
-      i.2.1 (lowerBlockDet D (D.N - 1) (atW D i.1.1 u)) ^ ((m i.tau : ℤ) * if Str D i.1.1 then 1 else -1) ∧
-    (((ε u)⁻¹ : Aˣ) : A) * algebraMap c.O A o =
-      ψ (algebraMap (WeightIwasawaAlgebra D c) (LevelWeightDiamondAlgebra D c n) ((ArtinSoluble.Iwasawa.of (A := c.O)) (normDetCharacter D u)) * LevelWeightDiamondAlgebra.of D c (logLowerBlockDet D n u))
 abbrev MaW (c : Coef B) {lam : RegularWeightTuple D} {W : LowestWeightDataChoice D lam} (Lt : Submodule c.O (AmbientWeightTensorSpace W)) (A : Type) [CommRing A] [Algebra c.O A] : Type :=
   TensorProduct c.O A Lt
 def twistedWeightModuleRep (c : Coef B) {lam : RegularWeightTuple D} {W : LowestWeightDataChoice D lam} (Lt : Submodule c.O (AmbientWeightTensorSpace W)) (A : Type) [CommRing A] [Algebra c.O A]
@@ -228,14 +222,6 @@ def IsUpOperator (U : Subgroup (FiniteAdelicGL₁₁ D)) (ρ : Representation R 
     (A : M →ₗ[R] M) (ψ : Rep.of (EquivariantFunctionsRep D U ρ) ⟶ Rep.of (EquivariantFunctionsRep D U ρ)) : Prop :=
   IsUnif π ∧ ∀ t, IsLocAt D w (Matrix.diagonal fun j => if j = lastIndex₂ D then 1 else if Str D w then π else π⁻¹) t →
     IsDoubleCosetOperatorOnReps D U ρ t A ψ
-def blockDiagonalUniformizerMatrix (w : RamanujanSelberg.Pl D.K) (plus : Bool) (i : ℕ) (π : w.adicCompletion D.K) : Matrix (Fin D.N) (Fin D.N) (w.adicCompletion D.K) :=
-  Matrix.diagonal fun j => if (if plus then j.val < i else B.b + 1 ≤ j.val ∧ j.val < B.b + 1 + i) then
-    (if Str D w then π else π⁻¹) else 1
-def IsAuxiliaryDiagonalOperator (U : Subgroup (FiniteAdelicGL₁₁ D)) (ρ : Representation R U M) (w : RamanujanSelberg.Pl D.K) (plus : Bool) (i : ℕ) (mact : FiniteAdelicGL₁₁ D → M →ₗ[R] M)
-    (ψ : Rep.of (EquivariantFunctionsRep D U ρ) ⟶ Rep.of (EquivariantFunctionsRep D U ρ)) : Prop :=
-  ∀ (n : ℕ) (j : Fin D.r), PlaceLiesAbove w (D.q j n) → ∀ (e : (D.q j n).adicCompletion D.F →+* w.adicCompletion D.K),
-    (∀ x : D.F, e (algebraMap D.F _ x) = baseToCompletion (D := D) w x) → ∀ t, IsLocAt D w (blockDiagonalUniformizerMatrix D w plus i (e (D.unif j n))) t →
-    IsDoubleCosetOperator D U ρ t mact ψ
 def cochainMapOfHom {U : Subgroup (FiniteAdelicGL₁₁ D)} {ρ : Representation R U M} (ψ : Rep.of (EquivariantFunctionsRep D U ρ) ⟶ Rep.of (EquivariantFunctionsRep D U ρ)) :
     LevelCochainComplex₃ D U ρ ⟶ LevelCochainComplex₃ D U ρ :=
   (groupCohomology.cochainsFunctor R (GL (Fin D.N) D.K)).map ψ
@@ -291,14 +277,6 @@ def gA (a : FiniteAdeleRing (𝓞 D.K) D.K ≃+* FiniteAdeleRing (𝓞 D.K) D.K)
 def IsPermV (W0 : BasicWeightData D) (γ : AbsGaloisRat) (hγ : GalK D γ) (P : AmbientWeightTensorSpace (WFb W0) →ₗ[Ql B.p] AmbientWeightTensorSpace (WFb W0)) : Prop :=
   ∀ m m' : Fac D → TensorPowerDetModel (Ql B.p) D.N W0.m, (∀ i j : Fac D, j.res = i.res.comp (gRes D γ hγ) → m' i = m j) →
     P (PiTensorProduct.tprod (Ql B.p) m) = PiTensorProduct.tprod (Ql B.p) m'
-def IsGalOp (c : Coef B) (W0 : BasicWeightData D) (n : ℕ) (𝔞 : Ideal (LevelWeightDiamondAlgebra D c n)) (cc : ℕ) (γ : AbsGaloisRat) (hγ : GalK D γ)
-    (φ : Rep.res (gK D γ hγ) (FuR D (LevelSubgroup D n cc) (coefficientModuleRep D c W0 n 𝔞 cc)) ⟶
-      FuR D (LevelSubgroup D n cc) (coefficientModuleRep D c W0 n 𝔞 cc)) : Prop :=
-  ∀ (a : FiniteAdeleRing (𝓞 D.K) D.K ≃+* FiniteAdeleRing (𝓞 D.K) D.K) (P : AmbientWeightTensorSpace (WFb W0) →ₗ[Ql B.p] AmbientWeightTensorSpace (WFb W0))
-    (hP : ∀ x ∈ DescendedBasicLattice c W0, P x ∈ DescendedBasicLattice c W0),
-    (∀ x : D.K, a (algebraMap D.K _ x) = algebraMap D.K _ (gRes D γ hγ x)) → Continuous a → IsPermV D W0 γ hγ P →
-    ∀ f g, (φ.hom.toLinearMap f).1 (gA D a γ g) =
-      LinearMap.baseChange (LevelWeightDiamondAlgebra D c n ⧸ 𝔞) ((P.restrictScalars c.O).restrict hP) (f.1 g)
 def galMap (c : Coef B) (W0 : BasicWeightData D) (n : ℕ) (𝔞 : Ideal (LevelWeightDiamondAlgebra D c n)) (cc : ℕ) (γ : AbsGaloisRat) (hγ : GalK D γ)
     (φ : Rep.res (gK D γ hγ) (FuR D (LevelSubgroup D n cc) (coefficientModuleRep D c W0 n 𝔞 cc)) ⟶
       FuR D (LevelSubgroup D n cc) (coefficientModuleRep D c W0 n 𝔞 cc)) :
@@ -313,14 +291,6 @@ end ArtinGalois.Fam
 namespace ArtinGalois.Fam
 open DworkFamily.St (Fld Qb Zb Ql AbsGaloisRat)
 open CategoryTheory
-section sym
-def symAct {L : Type} [CommRing L] {N : ℕ} (g : Matrix (Fin N) (Fin N) L) : MvPolynomial (Fin N) L →ₐ[L] MvPolynomial (Fin N) L :=
-  MvPolynomial.aeval fun j => ∑ i, MvPolynomial.C (g i j) * MvPolynomial.X i
-def IntegralHomogeneousPolynomials {L : Type} [CommRing L] (N m : ℕ) (O : Subring L) : Set (MvPolynomial (Fin N) L) :=
-  {P | P.IsHomogeneous m ∧ ∀ d, P.coeff d ∈ O}
-def IntegralHomogeneousNoLastPower {L : Type} [CommRing L] (N m : ℕ) (hN : 0 < N) (O : Subring L) : Set (MvPolynomial (Fin N) L) :=
-  {P | P ∈ IntegralHomogeneousPolynomials N m O ∧ P.coeff (Finsupp.single ⟨N - 1, by omega⟩ m) = 0}
-end sym
 
 section nodes
 variable {B : Base}
@@ -345,33 +315,10 @@ def LevelSubgroupOpenCompact : Prop := ∀ (D : Datum B) (n cc : ℕ), 1 ≤ cc 
   IsOpen (LevelSubgroup D n cc : Set (FiniteAdelicGL₁₁ D)) ∧ IsCompact (LevelSubgroup D n cc : Set (FiniteAdelicGL₁₁ D)))
 def LevelActionOnCoefficientsExists : Prop := ∀ (D : Datum B) (c : Coef B) (W0 : BasicWeightData D) (n : ℕ) (𝔞 : Ideal (LevelWeightDiamondAlgebra D c n)), OpenId 𝔞 →
   ∃ c0, ∀ cc ≥ c0, TwIsAct (DescendedBasicLattice c W0) (LevelWeightDiamondAlgebra D c n ⧸ 𝔞) (fun u : LevelSubgroup D n cc => pPart D u.1) (fun u => inverseNebentypus D c n 𝔞 u.1)
-def CochainOperatorsExist : Prop := ∀ (D : Datum B) (c : Coef B) (W0 : BasicWeightData D) (n : ℕ) (𝔞 : Ideal (LevelWeightDiamondAlgebra D c n)) (cc : ℕ), OpenId 𝔞 → 1 ≤ cc →
-  TwIsAct (DescendedBasicLattice c W0) (LevelWeightDiamondAlgebra D c n ⧸ 𝔞) (fun u : LevelSubgroup D n cc => pPart D u.1) (fun u => inverseNebentypus D c n 𝔞 u.1) →
-  let U := LevelSubgroup D n cc; let ρ := coefficientModuleRep D c W0 n 𝔞 cc
-  (∀ w : RamanujanSelberg.Pl D.K, ¬ D.LiesAbovePlaceSet₂ (↑D.S0 ∪ D.AuxiliaryPlaceSet₂ n) w → (∀ i, 1 ≤ i → i ≤ D.N → ∃ ψ, IsTop D U ρ w i ψ) ∧ ∃ ψ, IsInverseCentralHeckeOperator D U ρ w ψ) ∧
-  (∀ w : RamanujanSelberg.Pl D.K, D.LiesAbovePlaceSet₂ D.P w → ∀ π, IsUnif π → ∃ ψ, IsUpOperator D U ρ w π (normalizedActionOnCoefficients D c W0 n 𝔞 w π) ψ) ∧
-  (∀ w : RamanujanSelberg.Pl D.K, D.LiesAbovePlaceSet₂ (D.AuxiliaryPlaceSet₂ n) w → (∀ i ≤ B.b + 1, ∃ ψ, IsAuxiliaryDiagonalOperator D U ρ w true i (auxiliaryMonoidAction D c W0 n 𝔞) ψ) ∧
-    ∀ i ≤ B.b, ∃ ψ, IsAuxiliaryDiagonalOperator D U ρ w false i (auxiliaryMonoidAction D c W0 n 𝔞) ψ) ∧
-  (∀ hh : RamifiedHeckeFunction D c W0, ∃ ψ, IsHeckeAlgebraOperator D c W0 n 𝔞 cc hh ψ) ∧
-  (∀ γ (hγ : GalK D γ), (∀ u ∈ U, ∀ a : FiniteAdeleRing (𝓞 D.K) D.K ≃+* FiniteAdeleRing (𝓞 D.K) D.K,
-      (∀ x : D.K, a (algebraMap D.K _ x) = algebraMap D.K _ (gRes D γ hγ x)) → gA D a γ u ∈ U) → ∃ φ, IsGalOp D c W0 n 𝔞 cc γ hγ φ)
-def CochainOperatorsCommute : Prop := ∀ (D : Datum B) (c : Coef B) (W0 : BasicWeightData D) (n : ℕ) (𝔞 : Ideal (LevelWeightDiamondAlgebra D c n)) (cc : ℕ)
-  (ψ ψ' : FuR D (LevelSubgroup D n cc) (coefficientModuleRep D c W0 n 𝔞 cc) ⟶ FuR D (LevelSubgroup D n cc) (coefficientModuleRep D c W0 n 𝔞 cc)) (w w' : RamanujanSelberg.Pl D.K),
-  w ≠ w' →
-  ((∃ i, IsTop D _ _ w i ψ) ∨ IsInverseCentralHeckeOperator D _ _ w ψ ∨ (∃ π, IsUpOperator D _ _ w π (normalizedActionOnCoefficients D c W0 n 𝔞 w π) ψ) ∨ ∃ b i, IsAuxiliaryDiagonalOperator D _ _ w b i (auxiliaryMonoidAction D c W0 n 𝔞) ψ) →
-  ((∃ i, IsTop D _ _ w' i ψ') ∨ IsInverseCentralHeckeOperator D _ _ w' ψ' ∨ (∃ π, IsUpOperator D _ _ w' π (normalizedActionOnCoefficients D c W0 n 𝔞 w' π) ψ') ∨ ∃ b i, IsAuxiliaryDiagonalOperator D _ _ w' b i (auxiliaryMonoidAction D c W0 n 𝔞) ψ') →
-  ψ ≫ ψ' = ψ' ≫ ψ
 def Lem5 : Prop := ∀ (D : Datum B) (U : Subgroup (FiniteAdelicGL₁₁ D)) {R M : Type} [CommRing R] [AddCommGroup M] [Module R M]
   (ρ : Representation R U M), HasTorsionFreeLocalFactor U → IsOpen (U : Set (FiniteAdelicGL₁₁ D)) → IsCompact (U : Set (FiniteAdelicGL₁₁ D)) →
   ∃ (C : CochainComplex (ModuleCat R) ℕ) (top : ℕ), (∀ i, top < i → Limits.IsZero (C.X i)) ∧
     (∀ i, ∃ (r : ℕ) (s : C.X i →ₗ[R] (Fin r → M)) (t : (Fin r → M) →ₗ[R] C.X i), t ∘ₗ s = LinearMap.id) ∧
     Nonempty (HomotopyEquiv (LevelCochainComplex₃ D U ρ) C)
-def IntegralSymmetricPowerStability : Prop := ∀ (L : Type) [Field L] (O : Subring L) (N m : ℕ) (hN : 0 < N) (g : Matrix (Fin N) (Fin N) L),
-  (∀ i j, g i j ∈ O) → (∀ j : Fin N, j.val < N - 1 → g ⟨N - 1, by omega⟩ j = 0) →
-  (∀ P ∈ IntegralHomogeneousNoLastPower N m hN O, symAct g P ∈ IntegralHomogeneousNoLastPower N m hN O) ∧
-  (∀ P ∈ IntegralHomogeneousPolynomials N m O, (symAct g P).coeff (Finsupp.single ⟨N - 1, by omega⟩ m) =
-      g ⟨N - 1, by omega⟩ ⟨N - 1, by omega⟩ ^ m * P.coeff (Finsupp.single ⟨N - 1, by omega⟩ m)) ∧
-  ∀ π : L, π ∈ O → ∀ P ∈ IntegralHomogeneousNoLastPower N m hN O, ∃ Q ∈ IntegralHomogeneousNoLastPower N m hN O,
-    symAct (Matrix.diagonal fun j : Fin N => if j.val = N - 1 then 1 else π) P = π • Q
 end nodes
 end ArtinGalois.Fam

@@ -35,11 +35,6 @@ def HeadPsi : Prop :=
     ∀ (w : FinitePlaceType K) (x : w.adicCompletion K), Tendsto (fun y : K => ArtinSoluble.Z.K.psi K (ArtinSoluble.Z.K.idem {w} * algebraMap K (FiniteAdeles₆ K) y))
       ((𝓝 x).comap (algebraMap K (w.adicCompletion K))) (𝓝 (localAdditiveCharacter w x))
 
-def HeadPadicEmb : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (ι : ℂ →+* ℂ_[p]), (∃ j : ℂ ≃+* PadicAlgCl p, ι = (algebraMap (PadicAlgCl p) ℂ_[p]).comp j.toRingHom) →
-    ∀ (K : Type) [Field K] [NumberField K] (σ : K →+* ℂ) (x : FiniteAdeles₆ K),
-      Tendsto (fun y : K => ι (σ y)) ((𝓝 x).comap (algebraMap K (FiniteAdeles₆ K))) (𝓝 (ArtinSoluble.Z.K.padicEmb ι σ x))
-
 def HeadLocNorm : Prop :=
   ∀ (K : Type) [Field K] [NumberField K] (K₁ : Type) [Field K₁] [NumberField K₁] [Algebra K K₁] (Q : FinitePlaceType K₁) (w : FinitePlaceType K),
     Over K K₁ Q w → ∀ x : Q.adicCompletion K₁,

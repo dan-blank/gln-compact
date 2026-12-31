@@ -1,5 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.TwistedChains.Defs
-import ArtinConjecture.GaloisFields.Statements.ChainIndependence.ShortRemainder
+import ArtinConjecture.GaloisFields.Statements.ChainIndependence.SmallRemainder
 import ArtinConjecture.GaloisFields.Statements.ChainIndependence.Independence
 set_option autoImplicit false
 open NumberField Matrix MeasureTheory
@@ -36,5 +36,4 @@ def TwistedCoverLabelSmallConst : Prop := ∀ (K : Type) [Field K] [NumberField 
 def TwistedCoverLabelOfIndependence : Prop := ArtinGalois.OneLevelIndependence.Indep → ArtinGalois.FundamentalChainRealization.SmallFund → ArtinGalois.FundamentalChainRealization.ShortestVectorLabellingExists → IndepT → FundExT → TwistedCoverLabelSmallConst →
   ArtinGalois.TwistedCoverLabel.TwistedLabellingIndependence
 
-def TwistedCoverLabelOfFactorFour : Prop := ArtinGalois.FactorFourHomologousChains.HomChgZ4 → ArtinGalois.FundamentalChainRealization.SmallFund → TwistedCoverLabelSmallConst → ArtinGalois.TwistedCoverLabel.TwistedLabellingIndependence
 end ArtinGalois.TwistedCoverLabelling

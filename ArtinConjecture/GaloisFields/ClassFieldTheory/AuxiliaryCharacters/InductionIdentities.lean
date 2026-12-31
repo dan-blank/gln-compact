@@ -31,15 +31,6 @@ theorem ind_sum' {ι : Type} [Fintype ι] (b : ι → Dat K) :
   · rw [Finset.mul_sum]
   · simp
 
-theorem ind_sub (b b' : Dat K) : ind F (b - b') = ind F b - ind F b' := by
-  funext v m
-  simp only [Pi.sub_apply, ind, finsum_mem_eq_finite_toFinset_sum _ (RamanujanSelberg.CuspFormVectorClauses.finite_setOf_under_eq₂ (K := K) v),
-    ← Finset.sum_sub_distrib]
-  refine Finset.sum_congr rfl fun w _ => ?_
-  split_ifs
-  · rw [mul_sub]
-  · simp
-
 variable [Field M] [NumberField M] [Algebra K M] [Algebra F M] [IsScalarTower F K M]
 
 theorem deg_mul_tower (w : RamanujanSelberg.Pl M) :

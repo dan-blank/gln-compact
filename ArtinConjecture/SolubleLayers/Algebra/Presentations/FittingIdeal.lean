@@ -58,11 +58,6 @@ theorem fitt_le_iff {y : ι → M} (hy : Submodule.span R (Set.range y) = ⊤) {
   · simpa [Matrix.mul_apply, hv] using hA k
   · simp [Matrix.mul_apply, add_smul, Finset.sum_add_distrib, hv, hQ, Matrix.one_apply]
 
-theorem fitt_eq_span {y : ι → M} (hy : Submodule.span R (Set.range y) = ⊤) :
-    fitt R M = Ideal.span {d | ∃ A : Matrix ι ι R, (∀ i, ∑ j, A i j • y j = 0) ∧ A.det = d} :=
-  le_antisymm ((fitt_le_iff hy).2 fun A hA => Ideal.subset_span ⟨A, hA, rfl⟩)
-    (Ideal.span_le.2 fun _ ⟨A, hA, h⟩ => h ▸ det_mem_fitt hy A hA)
-
 theorem fitt_le_iff_of_surjective {π : (ι → R) →ₗ[R] M} (hπ : Function.Surjective π) {I : Ideal R} :
     fitt R M ≤ I ↔ ∀ A : Matrix ι ι R, (∀ i, π (A i) = 0) → A.det ∈ I := by
   have h := fun v => (π.pi_apply_eq_sum_univ v).symm
@@ -118,40 +113,6 @@ theorem fitt_eq_top_iff : fitt R M = ⊤ ↔ Subsingleton M := by
   rw [Ideal.eq_top_iff_one]
   exact Ideal.subset_span ⟨0, 0, 1, Subsingleton.elim _ _, fun _ => Subsingleton.elim _ _, det_one⟩
 
-variable (R S M) in
-theorem fitt_baseChange [Algebra R S] [Module.Finite R M] :
-    fitt S (S ⊗[R] M) = (fitt R M).map (algebraMap R S) := by
-  obtain ⟨n, π, hπ⟩ := Module.Finite.exists_fin' R M
-  let e := TensorProduct.piScalarRight R S S (Fin n)
-  have he : ∀ v : Fin n → R, e (1 ⊗ₜ v) = algebraMap R S ∘ v := fun v => by
-    ext; simp [e, Algebra.smul_def]
-  have hs : Function.Surjective (π.baseChange S ∘ₗ e.symm.toLinearMap) :=
-    (LinearMap.lTensor_surjective S hπ).comp e.symm.surjective
-  refine eq_of_forall_ge_iff fun I => ?_
-  rw [Ideal.map_le_iff_le_comap, fitt_le_iff_of_surjective hπ, fitt_le_iff_of_surjective hs]
-  refine ⟨fun h A hA => ?_, fun h A hA => ?_⟩
-  · rw [Ideal.mem_comap, RingHom.map_det]
-    refine h _ fun i => ?_
-    rw [show (algebraMap R S).mapMatrix A i = e (1 ⊗ₜ A i) from (he _).symm]
-    simp [hA]
-  refine Fitting.det_mem_of_span (L := {w | ∃ v, π v = 0 ∧ algebraMap R S ∘ v = w}) (fun B hB => ?_) A fun i => ?_
-  · choose C hC hB using hB
-    have := h (of C) hC
-    rwa [Ideal.mem_comap, RingHom.map_det, show (algebraMap R S).mapMatrix (of C) = B from funext hB] at this
-  obtain ⟨t, ht⟩ := (lTensor_exact S π.exact_subtype_ker_map hπ (e.symm (A i))).1 (hA i)
-  rw [← e.apply_symm_apply (A i), ← ht]
-  clear ht
-  induction t with
-  | zero => simp
-  | add a b ha hb => simpa only [map_add] using add_mem ha hb
-  | tmul s v =>
-    rw [LinearMap.lTensor_tmul, tmul_eq_smul_one_tmul, map_smul, he]
-    exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨v, v.2, rfl⟩)
-
-theorem fitt_of_isBaseChange [Algebra R S] [Module.Finite R M] [Module R N] [Module S N] [IsScalarTower R S N]
-    {f : M →ₗ[R] N} (hf : IsBaseChange S f) : fitt S N = (fitt R M).map (algebraMap R S) :=
-  (fitt_congr hf.equiv.symm).trans (fitt_baseChange R S M)
-
 theorem fitt_of_exact_matrix (A : Matrix ι ι R) {π : (ι → R) →ₗ[R] M} (hπ : Function.Surjective π)
     (h : Function.Exact A.mulVec π) : fitt R M = Ideal.span {A.det} := by
   refine eq_of_forall_ge_iff fun I => ?_
@@ -161,28 +122,6 @@ theorem fitt_of_exact_matrix (A : Matrix ι ι R) {π : (ι → R) →ₗ[R] M} 
   have : Bᵀ = A * (of C)ᵀ := by ext i j; exact (congrFun (hC j) i).symm
   rw [← det_transpose, this, det_mul]
   exact I.mul_mem_right _ H
-
-theorem fitt_of_exact_toMatrix {F F' : Type*} [AddCommGroup F] [Module R F] [AddCommGroup F'] [Module R F']
-    (b : Module.Basis ι R F) (b' : Module.Basis ι R F') (f : F →ₗ[R] F') {π : F' →ₗ[R] M}
-    (hπ : Function.Surjective π) (h : Function.Exact f π) :
-    fitt R M = Ideal.span {(LinearMap.toMatrix b b' f).det} := by
-  refine fitt_of_exact_matrix _ (π := π ∘ₗ b'.equivFun.symm.toLinearMap) (hπ.comp b'.equivFun.symm.surjective) ?_
-  intro v
-  obtain ⟨y, rfl⟩ := b'.equivFun.surjective v
-  have hm : ∀ x, LinearMap.toMatrix b b' f *ᵥ b.equivFun x = b'.equivFun (f x) := f.toMatrix_mulVec_repr b b'
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply, h y, Set.mem_range,
-    b.equivFun.surjective.exists, hm, EmbeddingLike.apply_eq_iff_eq]
-
-theorem fitt_of_exact {F : Type*} [AddCommGroup F] [Module R F] [Module.Free R F] [Module.Finite R F]
-    (f : F →ₗ[R] F) {π : F →ₗ[R] M} (hπ : Function.Surjective π) (h : Function.Exact f π) :
-    fitt R M = Ideal.span {LinearMap.det f} := by
-  classical
-  let b := Module.Free.chooseBasis R F
-  rw [fitt_of_exact_toMatrix b b f hπ h, LinearMap.det_toMatrix]
-
-theorem fitt_coker {F : Type*} [AddCommGroup F] [Module R F] [Module.Free R F] [Module.Finite R F]
-    (f : F →ₗ[R] F) : fitt R (F ⧸ LinearMap.range f) = Ideal.span {LinearMap.det f} :=
-  fitt_of_exact f (Submodule.mkQ_surjective _) f.exact_map_mkQ_range
 
 theorem fitt_coker_matrix (A : Matrix ι ι R) :
     fitt R ((ι → R) ⧸ LinearMap.range A.mulVecLin) = Ideal.span {A.det} :=

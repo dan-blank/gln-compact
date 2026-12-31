@@ -30,7 +30,6 @@ def TowerBaseChangeInduction : Prop := AllExt fun F K _ _ _ _ _ => IsTotallyComp
   (SolubleTowers.IsTower F K → (∀ a : Dat F, Auto a → Auto (res K a)) ∧ ∀ b : Dat K, Auto b → Auto (ind F b)) ∧
   ∀ σ : RamanujanSelberg.Form F, Sph σ.φ → HasTowerBaseChanges σ
 def TowOne : Prop := AllF fun F _ _ => ∀ σ : RamanujanSelberg.Form F, Sph σ.φ → σ.n = 1 → HasTowerBaseChanges σ
-def TowAll : Prop := AllF fun F _ _ => ∀ σ : RamanujanSelberg.Form F, Sph σ.φ → HasTowerBaseChanges σ
 def Towers : Prop := ∀ (F K L : Type) [Field F] [NumberField F] [Field K] [NumberField K] [Field L] [NumberField L]
   [Algebra F K] [Algebra K L] [Algebra F L] [IsScalarTower F K L] [IsGalois F L],
   (Group.IsNilpotent (L ≃ₐ[F] L) → SolubleTowers.IsTower F K) ∧ (Group.IsSolvable (L ≃ₐ[F] L) → SolubleTowers.IsTower F L)
@@ -79,22 +78,10 @@ def DetEq : Prop := AllL fun _ _ r => AllF fun F _ _ => ∀ φ ψ : Fam F, Par.N
 def FunSum : Prop := AllL fun _ ε r => AllExt fun F K _ _ _ _ _ => ∀ (S T : RamanujanSelberg.RealIsobaricSum K) (φ ψ η : Fam K), IsSum S → IsSum T →
   OfSum r S φ → OfSum r T ψ → Functional ε r φ ∧ (IsTensorFamily₃ φ ψ η → Functional ε r η ∧ ∀ θ : Fam F, Ind η θ → Functional ε r θ) ∧
     ∀ θ : Fam F, Ind φ θ → Functional ε r θ
-def Swap : Prop := AllL fun _ ε r => AllF fun F _ _ => ∀ (τ : RamanujanSelberg.Form F) (φ : Fam F) (S : Finset (RamanujanSelberg.Pl F))
-  (D : ∀ v : RamanujanSelberg.Pl F, LocalCorrespondence.Ms (lf v)) (m c : ℕ), OfForm r τ φ → S.Nonempty → (∀ v ∉ S, (φ.fin v).Unr) →
-  ∃ (τ' η : RamanujanSelberg.Form F) (φ' : Fam F), η.n = 1 ∧ Sph η.φ ∧ EqAtAlmostAllPlaces (cuspFormDatum τ') (cuspFormDatum τ * cuspFormDatum η) ∧ OfForm r τ' φ' ∧
-    ∀ (A : RamanujanSelberg.RealIsobaricSum F) (X θ ζ : Fam F), IsSum A → OfSum r A X → Par.Near X θ → Small θ → HasAutomorphicDeterminant r θ → Functional ε r θ →
-      θ.n ≤ m → (∀ v ∈ S, CondLe ε (D v) (θ.fin v) c) → IsTensorFamily₃ φ' θ ζ → Nice ε ζ
-def CondInd : Prop := AllL fun _ ε _ => AllExt fun F K _ _ _ _ _ => ∀ (c₀ : Fam K) (v : RamanujanSelberg.Pl F) (D : LocalCorrespondence.Ms (lf v)) (m : ℕ),
-  ∃ c : ℕ, ∀ (ψ ψ' : Fam K) (θ : Fam F), ψ.n ≤ m → (∀ w : RamanujanSelberg.Pl K, w.under (𝓞 F) = v → (ψ.fin w).Unr) → IsTensorFamily₃ c₀ ψ ψ' →
-    Ind ψ' θ → CondLe ε D (θ.fin v) c
 def L2c : Prop := AllL fun _ _ r => AllExt fun F K _ _ _ _ _ => IsGalois F K → (Module.finrank F K).Prime →
   ∀ (A : RamanujanSelberg.RealIsobaricSum F) (A' : RamanujanSelberg.RealIsobaricSum K) (φ : Fam F) (θ X : Fam K) (w : RamanujanSelberg.Pl K), IsSum A → IsSum A' →
     EqAtAlmostAllPlaces (isobaricSumDatum A') (res K (isobaricSumDatum A)) → OfSum r A φ → Res φ θ → OfSum r A' X → Abel (φ.fin (w.under (𝓞 F))) →
     (X.fin w).tr = (θ.fin w).tr
-def WeakInductionBaseChangeOfTwists (tw : ℕ → ℕ) : Prop := AllExt fun F K _ _ _ _ _ => ∀ τ : RamanujanSelberg.Form F, Sph τ.φ →
-  (∀ σ : RamanujanSelberg.Form K, Sph σ.φ → σ.n ≤ tw τ.n → ∃ S : RamanujanSelberg.RealIsobaricSum F, WeakInd σ S) → ∃ S : RamanujanSelberg.RealIsobaricSum K, WeakBC τ S
-def ExactInductionBaseChangeOfTwists (tw : ℕ → ℕ) : Prop := AllExt fun F K _ _ _ _ _ => ∀ τ : RamanujanSelberg.Form F, Sph τ.φ →
-  (∀ σ : RamanujanSelberg.Form K, Sph σ.φ → σ.n ≤ tw τ.n → ∃ S : RamanujanSelberg.RealIsobaricSum F, ExI σ S) → ∃ S : RamanujanSelberg.RealIsobaricSum K, ExB τ S
 def CuspidalAlmostEverywhere : Prop := AllL fun _ _ r => ∀ (F : Fld) [NumberField F], CharacterInductionHypothesis F → ∀ V : Fam F, MonoIrr r V →
   ∃ (f : RamanujanSelberg.Form F) (X : Fam F), OfForm r f X ∧ Par.Near X V ∧ InfEq X V
 def UnramifiedConstituentsMatch : Prop := AllL fun _ _ r => ForAllSubfieldExtensionPairs fun K K' M _ _ _ _ _ _ _ _ => ∀ (σ : RamanujanSelberg.Form K'), Sph σ.φ → Gd σ →
@@ -114,12 +101,6 @@ def BrauerD : Prop := AllL fun _ _ r => ∀ (F L : Fld) [NumberField F] [NumberF
     EqAtAlmostAllPlaces (fun v m => ∑ i, (n i : ℂ) * inductionAlongInclusion (h i) (cuspFormDatum (ξ i)) v m) 1 ∧
     ∀ (c : ∀ i, Fam (M i)) (θ : Fin k → Fam F), (∀ i, OfForm r (ξ i) (c i) ∧ letI := Top.alg (h i); Ind (c i) (θ i)) →
       ∀ v w, ∑ i, (n i : ℂ) * ((θ i).fin v).tr w = 1
-def S4l : Prop := AllL fun _ ε r => AllK fun k _ L K' _ _ _ h => letI := ArtinGalois.alg h
-  ∀ (π : RamanujanSelberg.Form k) (S : RamanujanSelberg.RealIsobaricSum K') (φ : Fam k) (θ X θ' X' : Fam K') (w : RamanujanSelberg.Pl K') (D : LocalCorrespondence.Ms (lf w)) Φ (hL : k ≤ L),
-    WeakBC π S → OfForm r π φ → Res φ θ → OfSum r S X → Dual θ θ' → Dual X X' → LocalCorrespondence.LF.deg Φ = -1 →
-    (letI := ArtinGalois.alg hL; ∀ P : RamanujanSelberg.Pl L, P.under (𝓞 k) = w.under (𝓞 k) → P.asIdeal.ramificationIdx (𝓞 k) = 1) →
-    ∀ s, (X.fin w).WeilDeligneLFactorInv Φ s = (θ.fin w).WeilDeligneLFactorInv Φ s ∧ (X'.fin w).WeilDeligneLFactorInv Φ s = (θ'.fin w).WeilDeligneLFactorInv Φ s ∧
-      (X.fin w).eps ε Φ D.ψ s = (θ.fin w).eps ε Φ D.ψ s
 structure Base : Prop where
   dict : WeakTransferIffDataEq
   adj : Adj

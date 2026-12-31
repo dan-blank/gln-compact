@@ -92,9 +92,6 @@ def GrunwaldWangSoluble : Prop := ∀ (F : DworkFamily.St.Fld) [NumberField F] (
     IsGalois F M ∧ Group.IsSolvable (M ≃ₐ[F] M) ∧ ∀ v ∈ S, ∀ w : RamanujanSelberg.Pl M, w.under (𝓞 F) = v →
       ∃ c : (lf w).K ≃+* (y v).K, Continuous c ∧
         ∀ a : F, c (algebraMap M (lf w).K (algebraMap F M a)) = (e v).f (algebraMap F (lf v).K a)
-def ArthurClozelSoluble : Prop := AllExt fun F K _ _ _ _ _ => IsGalois F K → Group.IsSolvable (K ≃ₐ[F] K) →
-  (∀ f : RamanujanSelberg.Form F, Sph f.φ → ∃ S : RamanujanSelberg.RealIsobaricSum K, IsExactBaseChange f S) ∧ ∀ f : RamanujanSelberg.Form K, Sph f.φ → ∃ S : RamanujanSelberg.RealIsobaricSum F, WeakInd f S
-
 def AsLoc {x y : LocalCorrespondence.LF} {n l : ℕ} (c : ℤˣ) (e : LocalCorrespondence.Ext x y) (V : WD y n) (U : WD x l) : Prop := l = n * n ∧
   ∃ (s : x.W) (s2 : y.W) (t : (Fin n → ℂ) →ₗ[ℂ] (Fin n → ℂ) →ₗ[ℂ] Fin l → ℂ), (∀ w', ¬ e.Im w' s) ∧ e.Im s2 (s * s) ∧
     Submodule.span ℂ {z | ∃ a b, z = t a b} = ⊤ ∧ ∀ a b,
@@ -120,9 +117,6 @@ def CenTriv (j : RamanujanSelberg.Ad F →+* RamanujanSelberg.Ad K) {n : ℕ} (�
 end two
 def ForallCMExtensions (P : ∀ (F K : Type) [Field F] [NumberField F] [Field K] [NumberField K] [Algebra F K], Prop) : Prop :=
   AllExt fun F K _ _ _ _ _ => IsTotallyReal F → IsTotallyComplex K → Module.finrank F K = 2 → P F K
-def AsaiExistsUnique : Prop := ForallCMExtensions fun F K _ _ _ _ _ => (∃! j : RamanujanSelberg.Ad F →+* RamanujanSelberg.Ad K, IsBC j) ∧ ∀ (c : ℤˣ) (φ : Fam K),
-  (∃ η : Fam F, IsAs c φ η) ∧ ∀ η η' : Fam F, IsAs c φ η → IsAs c φ η' →
-    InfEq η η' ∧ ∃ h : η.n = η'.n, ∀ v, (h ▸ η.fin v : WD (lf v) η'.n).Iso (η'.fin v)
 def Asai : Prop := AllL fun _ ε r => ForallCMExtensions fun F K _ _ _ _ _ => ∀ (c : ℤˣ) (f : RamanujanSelberg.Form K) φ (η : Fam F), IsNormalizedForm f →
   OfForm r f φ → IsAs c φ η → FamilySelfFunctionalEquation ε η ∧ (∃ E, IsFin η (fun s => s * (s - 1)) E ∧ FinOrd E) ∧
     ∀ j : RamanujanSelberg.Ad F →+* RamanujanSelberg.Ad K, IsBC j → c = 1 → ¬ CenTriv j f.φ → ∃ E, IsFin η 1 E

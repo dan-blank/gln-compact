@@ -1,4 +1,5 @@
-import ArtinConjecture.AllFieldsProofs.GaloisRepresentations.BalancedRepresentations.EigenvalueProductStatements
+import ArtinConjecture.AllFieldsProofs.Statements.MainTheorem.Defs
+import ArtinConjecture.GaloisFields.Statements.TotallyComplexFields.WeightsAndLevels
 set_option autoImplicit false
 open Filter NumberField Matrix
 noncomputable section
@@ -22,31 +23,5 @@ def WeightBalancedTopDegreeCuspidal : Prop :=
     ¬ArithmeticGroupCohomology.LocalisationVanishes (RingHom.ker θ) (AutomorphicCohomology.coefficientCohomology a ρ (ArithmeticGroupCohomology.rationalToAdelicGL₅ E N) k) →
     (∃ w : ℝ, IsBalancedOfWeight w N (fun v j => θ (s v j))) → AutomorphicCohomology.cohomologyBottomDegree E N + AutomorphicCohomology.lz E N ≤ k →
     k = AutomorphicCohomology.cohomologyBottomDegree E N + AutomorphicCohomology.lz E N ∧ ∃ Pi : AutomorphicRepresentationsGL.Cusp E (Fin N), Pi.Wt wt ∧ ArtinGalois.RCt.LocEig a θ Pi
-
-def IrreducibleEigensystemBalanced : Prop := ∀ (p : ℕ) [Fact p.Prime], p ≠ 2 → ∀ (ι : Ql p ≃+* ℂ) (K : Fld) [NumberField K] (N : ℕ)
-  (r : Rep p N), IsRep K r → RegularReciprocity.St.Irr K r →
-  (∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∉ P → RegularReciprocity.St.UnrAt K P r) →
-  ∀ c : RamanujanSelberg.Pl K → ℕ → ℂ,
-    (∀ᶠ v in cofinite, ∃ (P : Ideal Zb) (A : Multiset ℂ), P.IsMaximal ∧ (p : Zb) ∉ P ∧
-      v.asIdeal = P.under (𝓞 K) ∧ RegularReciprocity.St.MatchAt ι 0 r P v A ∧ ∀ j ∈ Finset.Icc 1 N, c v j = UnitaryTraceFormula.ev v N j A) →
-    ∃ w : ℝ, IsBalancedOfWeight w N c
-
-def IrreducibleProductFiniteOrder : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Fld) [NumberField K] (N : ℕ) (r : Rep p N), IsRep K r →
-  RegularReciprocity.St.Irr K r → ∀ (a : ℕ) (ψ : AbsGaloisRat →* (Ql p)ˣ), Continuous (fun g => (ψ g : Ql p)) →
-  (∀ g ∈ Gal K, EigProd r ψ a g) →
-  ∃ m : ℕ, 0 < m ∧ ∀ g ∈ Gal K,
-    (ψ g : Ql p) ^ (N * m) = (r g : Matrix (Fin N) (Fin N) (Ql p)).det ^ (a * m)
-
-def WeightBalancedOfFiniteOrder : Prop := ∀ (p : ℕ) [Fact p.Prime], p ≠ 2 → ∀ (ι : Ql p ≃+* ℂ) (K : Fld) [NumberField K] (N : ℕ)
-  (r : Rep p N), IsRep K r → (∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∉ P → RegularReciprocity.St.UnrAt K P r) →
-  (∀ (a : ℕ) (ψ : AbsGaloisRat →* (Ql p)ˣ), Continuous (fun g => (ψ g : Ql p)) →
-    (∀ᶠ v : RamanujanSelberg.Pl K in cofinite, ∃ P : Ideal Zb, P.IsMaximal ∧ (p : Zb) ∉ P ∧ v.asIdeal = P.under (𝓞 K) ∧
-      ∀ f : AbsGaloisRat, IsFrob K P f → EigProd r ψ a f) →
-    ∃ m : ℕ, 0 < m ∧ ∀ g ∈ Gal K,
-      (ψ g : Ql p) ^ (N * m) = (r g : Matrix (Fin N) (Fin N) (Ql p)).det ^ (a * m)) →
-  ∀ c : RamanujanSelberg.Pl K → ℕ → ℂ,
-    (∀ᶠ v in cofinite, ∃ (P : Ideal Zb) (A : Multiset ℂ), P.IsMaximal ∧ (p : Zb) ∉ P ∧
-      v.asIdeal = P.under (𝓞 K) ∧ RegularReciprocity.St.MatchAt ι 0 r P v A ∧ ∀ j ∈ Finset.Icc 1 N, c v j = UnitaryTraceFormula.ev v N j A) →
-    ∃ w : ℝ, IsBalancedOfWeight w N c
 
 end ArtinAllFieldsProofs.P3_11

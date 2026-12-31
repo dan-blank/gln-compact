@@ -21,6 +21,5 @@ def ResExp2 : Prop := ∀ (m k₀ : ℕ) (E : Fin m → Fin k₀ → Prop) (p : 
 def RestrictedResidueExpansionClaim : Prop := ResExp2
 def J4 : Prop := MeanTest2 → ContPsi2 → MultivariableMaximumPrinciple → TestPolynomialLengthBound → ResExp2 → TestPolynomialLowRankTerms
 def ExpansionOfRestrictedResidue : Prop := ArtinGalois.BaseChangeLemmaOfInputs.MeanOne → ArtinGalois.SliceCentralCharacter.Coef → TestPolynomialLengthBound → MeanTest → MeanTest2 → ResExp2 → ContPsi2 → MultivariableMaximumPrinciple → TermEqMatchedResidues
-def YZero3 : Prop := ArtinGalois.SliceCentralCharacter.Coef → TestPolynomialLengthBound → MeanTest → ResExp2 → ContPsi2 → TestPolynomialRankZeroTerm
 def JMain : Prop := TestPolynomialLengthBound → TermEqMatchedResidues → TestPolynomialMainTerm
 end ArtinGalois.AutomorphicHeckeAnalysis.Pl

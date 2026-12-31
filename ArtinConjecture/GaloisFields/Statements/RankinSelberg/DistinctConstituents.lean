@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.RankinSelberg.FixedDualForm
+import ArtinConjecture.GaloisFields.Statements.RankinSelberg.CompletedLFunction
 set_option autoImplicit false
 open NumberField
 noncomputable section

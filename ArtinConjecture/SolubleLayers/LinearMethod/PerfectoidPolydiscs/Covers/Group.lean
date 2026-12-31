@@ -51,9 +51,6 @@ def homeo : LegGrp K J ≃ₜ (J → Kˣ) × Equiv.Perm J :=
 @[fun_prop] theorem continuous_u : Continuous (u : LegGrp K J → _) := homeo.continuous.fst
 theorem continuous_w : Continuous (w : LegGrp K J → _) := homeo.continuous.snd
 theorem isLocallyConstant_w : IsLocallyConstant (w : LegGrp K J → _) := (IsLocallyConstant.iff_continuous _).2 continuous_w
-theorem isClosedEmbedding_inl : IsClosedEmbedding (inl : _ →* LegGrp K J) :=
-  haveI := (homeo (K := K) (J := J)).symm.t2Space
-  Function.LeftInverse.isClosedEmbedding (f := u) (fun _ => rfl) continuous_u (homeo.symm.continuous.comp (Continuous.prodMk_left 1))
 instance instT2Space : T2Space (LegGrp K J) := homeo.symm.t2Space
 instance instIsTopologicalGroup : IsTopologicalGroup (LegGrp K J) :=
   have c : Continuous fun a : (J → Kˣ) × Equiv.Perm J => a.1 ∘ a.2 :=

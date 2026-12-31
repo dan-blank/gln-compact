@@ -46,9 +46,6 @@ def down {V : Rep.{0} R G} (f : V →ₗ[R] V) (A B : Set V) (eq : ∀ a v, f (V
       exact gen_stable V B b (hm y hy)),
     fun a => Submodule.linearMap_qext _ (LinearMap.ext fun v => congrArg Submodule.Quotient.mk (eq a v))⟩
 
-theorem down_mk {V : Rep.{0} R G} (f : V →ₗ[R] V) (A B : Set V) (eq : ∀ a v, f (V.ρ a v) = V.ρ a (f v))
-    (hm : ∀ x ∈ A, f x ∈ gen V B) (x : V) : (down f A B eq hm).hom (Submodule.Quotient.mk x) = Submodule.Quotient.mk (f x) := rfl
-
 theorem lin_eq {V V' : Rep.{0} R G} {f : V → V'} (φ : V ⟶ V') (e : ∀ x, φ.hom x = f x) : lin V V' f = φ := by
   have ex : ∃ ψ : V ⟶ V', ⇑ψ.hom = f := ⟨φ, funext e⟩
   rw [lin, dif_pos ex]

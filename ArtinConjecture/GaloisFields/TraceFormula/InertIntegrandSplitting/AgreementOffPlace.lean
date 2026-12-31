@@ -25,9 +25,6 @@ theorem GroupAgreeOffPlace.refl (y : RamanujanSelberg.G k N) : GroupAgreeOffPlac
 theorem GroupAgreeOffPlace.symm {y y' : RamanujanSelberg.G k N} (h : GroupAgreeOffPlace w0 y y') : GroupAgreeOffPlace w0 y' y :=
   ⟨fun u => (h.1 u).symm, fun w hw => (h.2 w hw).symm⟩
 
-theorem GroupAgreeOffPlace.trans {y y' y'' : RamanujanSelberg.G k N} (h : GroupAgreeOffPlace w0 y y') (h' : GroupAgreeOffPlace w0 y' y'') : GroupAgreeOffPlace w0 y y'' :=
-  ⟨fun u => (h.1 u).trans (h'.1 u), fun w hw => (h.2 w hw).trans (h'.2 w hw)⟩
-
 theorem GroupAgreeOffPlace.mul {y y' z z' : RamanujanSelberg.G k N} (h : GroupAgreeOffPlace w0 y y') (h' : GroupAgreeOffPlace w0 z z') : GroupAgreeOffPlace w0 (y * z) (y' * z') :=
   ⟨fun u => by rw [ArtinGaloisProofs.ArchimedeanLieRegularity.archComponent_map_mul, ArtinGaloisProofs.ArchimedeanLieRegularity.archComponent_map_mul, h.1 u, h'.1 u],
    fun w hw => by rw [map_mul, map_mul, h.2 w hw, h'.2 w hw]⟩

@@ -22,20 +22,11 @@ theorem witt_div (h : x ∈ Witt p) (l : ‖x‖ < 1) : (p : ℂ_[p])⁻¹ * x �
   obtain ⟨y, e⟩ := (WittSubring.dvd_iff (x := ⟨x, h⟩)).2 l
   rw [show x = p * y.1 from congrArg Subtype.val e, inv_mul_cancel_left₀ (NeZero.ne _)]; exact y.2
 
-theorem witt_le_p (h : x ∈ Witt p) (l : ‖x‖ < 1) : ‖x‖ ≤ ‖(p : ℂ_[p])‖ :=
-  WittSubring.norm_le_of_dvd ((WittSubring.dvd_iff (x := ⟨x, h⟩)).2 l)
-
 theorem witt_inv {m : ℕ} (h : ¬ p ∣ m) : (m : ℂ_[p])⁻¹ ∈ Witt p := by
   obtain ⟨y, e⟩ := (WittSubring.isUnit (p := p) (x := m) (by
     rwa [WittSubring.dvd_iff, Subring.coe_natCast, ← map_natCast (algebraMap ℚ_[p] ℂ_[p]), norm_algebraMap',
       Padic.norm_natCast_lt_one_iff])).exists_right_inv
   rw [inv_eq_of_mul_eq_one_right (a := (m : ℂ_[p])) (congrArg Subtype.val e)]; exact y.2
-
-theorem witt_map (s : ℂ_[p] ≃+* ℂ_[p]) (hs : ∀ x, ‖s x‖ = ‖x‖) (h : x ∈ Witt p) : s x ∈ Witt p := by
-  refine Subring.topologicalClosure_minimal _ (t := (Witt p).comap s.toRingHom) (Subring.closure_le.2 ?_)
-    (witt_closed.preimage (AddMonoidHomClass.isometry_of_norm s hs).continuous) h
-  rintro z ⟨m, hm, h⟩
-  exact root_mem_witt hm (by rw [← map_pow, h, map_one])
 
 variable (A R) in
 def mons : Submonoid (A → ℂ_[p]) where

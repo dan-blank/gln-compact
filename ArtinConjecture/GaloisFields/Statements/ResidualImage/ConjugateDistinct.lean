@@ -28,9 +28,4 @@ def ConjDistinctW : Prop := ∀ (p : ℕ) [Fact p.Prime] (d1 : I1) (d2 : I2 d1) 
   ∀ a b, a ≠ b → ∀ F' : Fld, FiniteDimensional ℚ F' →
   ∃ h ∈ Gal F' ⊓ Gal (d9.K ⊔ d6.Mt ⊔ d10.Ω), aw ((tt a)⁻¹ * h * tt a) ≠ aw ((tt b)⁻¹ * h * tt b)
 
-def LargeImageOfConjugatesDistinct : Prop := ArtinGalois.BNodes16.AntiCyc → AntiCycRank1 → ConjDistinctR0 → ConjDistinctW → ArtinGalois.BNodes2.GlobalDataAuxiliaryProperty →
-  ∀ (p : ℕ) [Fact p.Prime] (d1 : I1) (d2 : I2 d1) (d3 : I3 p d1 d2) (d4 : I4 d3) (d5 : I5 d4) (d6 : I6 d5) (d7 : I7 d6)
-  (d8 : I8 d7) (d9 : I9 d8) (d10 : AuxiliaryFieldDatum d9) (L1 : Fld) (l3 : ℕ), ArtinGalois.BNodes16.L3 d1 L1 l3 →
-  ArtinGalois.BNodes16.PropB2_4pp d9 d10 L1 l3
-
 end ArtinGalois.BNodes18

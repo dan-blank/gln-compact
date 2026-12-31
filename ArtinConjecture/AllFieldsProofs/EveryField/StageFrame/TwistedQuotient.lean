@@ -5,7 +5,7 @@ import ArtinConjecture.AllFieldsProofs.EveryField.StageFrame.WeightCharacter
 import ArtinConjecture.AllFieldsProofs.EveryField.StageFrame.InducedQuotient
 import ArtinConjecture.AllFieldsProofs.Finiteness.FineGroupModule.Deformation.Basic
 import ArtinConjecture.AllFieldsProofs.Finiteness.FineGroupModule.Deformation.CharacterTwist
-import ArtinConjecture.AllFieldsProofs.Finiteness.FineGroupModule.Deformation.Statement
+import ArtinConjecture.AllFieldsProofs.Finiteness.FineGroupModule.Deformation.ParabolicInduction
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 noncomputable section

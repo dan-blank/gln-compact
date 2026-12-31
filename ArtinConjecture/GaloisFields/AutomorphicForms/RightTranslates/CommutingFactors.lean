@@ -11,8 +11,6 @@ variable {k : Type} [Field k] [NumberField k] {r : ℕ}
 
 theorem ad_fst_mul (a b : RamanujanSelberg.Ad k) : (a * b).1 = a.1 * b.1 := rfl
 theorem ad_fst_add (a b : RamanujanSelberg.Ad k) : (a + b).1 = a.1 + b.1 := rfl
-theorem ad_fst_zero : (0 : RamanujanSelberg.Ad k).1 = 0 := rfl
-
 theorem emb_val {A : Type} [CommRing A] (ι : A →ₙ+* RamanujanSelberg.Ad k) (g : GL (Fin r) A) :
     (RamanujanSelberg.emb ι g : RamanujanSelberg.G k r).val = 1 + (g.val - 1).map ι := rfl
 

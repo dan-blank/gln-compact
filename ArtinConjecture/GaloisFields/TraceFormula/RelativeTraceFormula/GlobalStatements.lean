@@ -165,5 +165,4 @@ structure Ana : Prop where
   a3 : CompactGroupMomentBounds
 def P8step : Prop := Ana → ∀ R r : ℕ, r < R → P8 R r → P8 R (r + 1)
 def P8zero : Prop := Ana → ∀ R : ℕ, P8 R 0
-def Fin5 : Prop := Ana → (∀ R r, r ≤ R → P8 R r) → PrimeRankSupercuspidalTowerBound
 end ArtinGalois.AsaiFamilyMasses

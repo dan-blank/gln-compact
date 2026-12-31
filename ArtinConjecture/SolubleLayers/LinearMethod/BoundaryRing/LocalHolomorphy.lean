@@ -27,32 +27,13 @@ theorem seesOnly_iff {f : Chars G C → α} : SeesOnly D f ↔ ∀ χ ψ : Chars
 
 namespace LocalScalar
 variable {s t : Chars G C → C}
-theorem seesOnly (h : LocalScalar D Dp s) (hD : D ⊆ Dp) : SeesOnly Dp s := fun χ ν k => by
-  simpa using h.pow_eq χ ν 1 (fun d hd => k d (hD hd)) (by simpa)
 theorem of_seesOnly (h : SeesOnly D s) (k : ∀ χ, s χ ≠ 0) : LocalScalar D Dp s := ⟨k, fun χ ν _ a _ => by rw [h χ ν a]⟩
 theorem const {a : C} (h : a ≠ 0) : LocalScalar D Dp fun _ => a := of_seesOnly (fun _ _ _ => rfl) fun _ => h
-theorem apply {g : G} (h : g ∈ Dp) : LocalScalar D Dp fun χ => (χ g : C) :=
-  ⟨by simp, fun χ ν m _ k => by simp [mul_pow, ← Units.val_pow_eq_pow_val (ν g), k g h]⟩
 theorem mul (h : LocalScalar D Dp s) (k : LocalScalar D Dp t) : LocalScalar D Dp fun χ => s χ * t χ :=
   ⟨fun χ => mul_ne_zero (h.1 χ) (k.1 χ), fun χ ν m a b => by rw [mul_pow, mul_pow, h.2 χ ν m a b, k.2 χ ν m a b]⟩
-theorem zpow (h : LocalScalar D Dp s) {n : Chars G C → ℤ} (k : SeesOnly D n) : LocalScalar D Dp fun χ => s χ ^ n χ :=
-  ⟨fun χ => zpow_ne_zero _ (h.1 χ), fun χ ν m a b => by
-    have := h.2 χ ν m a b
-    simp only [← zpow_natCast] at this ⊢
-    rw [zpow_comm, this, k χ ν a, zpow_comm]⟩
-theorem inv (h : LocalScalar D Dp s) : LocalScalar D Dp fun χ => (s χ)⁻¹ := by simpa using h.zpow (n := fun _ => -1) fun _ _ _ => rfl
-theorem div (h : LocalScalar D Dp s) (k : LocalScalar D Dp t) : LocalScalar D Dp fun χ => s χ / t χ := by
-  simpa only [div_eq_mul_inv] using h.mul k.inv
 theorem prod (I : Finset α) {s : α → Chars G C → C} (h : ∀ i ∈ I, LocalScalar D Dp (s i)) :
     LocalScalar D Dp fun χ => ∏ i ∈ I, s i χ := by
   rw [← Finset.prod_fn]; exact Finset.prod_induction s _ (fun _ _ => mul) (const one_ne_zero) h
-theorem select {s : α → Chars G C → C} (h : ∀ i, LocalScalar D Dp (s i)) {n : Chars G C → α} (k : SeesOnly D n) :
-    LocalScalar D Dp fun χ => s (n χ) χ := ⟨fun χ => (h _).1 χ, fun χ ν m a b => by rw [k χ ν a, (h _).2 χ ν m a b]⟩
-theorem affine (h : LocalScalar D Dp s) (χ₀ : Chars G C) {φ : G →ₜ* H} {D' Dp' : Set H} (k : ∀ d ∈ D, φ d ∈ D')
-    (kp : ∀ d ∈ Dp, φ d ∈ Dp') : LocalScalar D' Dp' fun χ => s (χ₀ * χ.comp φ) :=
-  ⟨fun _ => h.1 _, fun χ ν m a b => by
-    rw [← h.2 (χ₀ * χ.comp φ) (ν.comp φ) m (fun d hd => a _ (k d hd)) fun d hd => b _ (kp d hd), mul_assoc]
-    simp only [← pull_apply, map_mul]⟩
 end LocalScalar
 
 namespace HolOn
@@ -117,8 +98,6 @@ theorem smul {f : Chars G C → C} (h : BddOver D f) (k : BddOver D g) : BddOver
   bilin (LinearMap.lsmul C V) norm_smul_le h k
 theorem mul {f g : Chars G C → R} (h : BddOver D f) (k : BddOver D g) : BddOver D fun χ => f χ * g χ :=
   bilin (LinearMap.mul C R) norm_mul_le h k
-theorem neg (h : BddOver D f) : BddOver D fun χ => -f χ := by simpa using (const (-1 : C)).smul h
-theorem sub (h : BddOver D f) (k : BddOver D g) : BddOver D fun χ => f χ - g χ := by simpa only [sub_eq_add_neg] using h.add k.neg
 theorem sum (s : Finset α) {f : α → Chars G C → V} (h : ∀ i ∈ s, BddOver D (f i)) : BddOver D fun χ => ∑ i ∈ s, f i χ := by
   rw [← Finset.sum_fn]; exact Finset.sum_induction f _ (fun _ _ => add) (const 0) h
 theorem prod (s : Finset α) {f : α → Chars G C → A} (h : ∀ i ∈ s, BddOver D (f i)) : BddOver D fun χ => ∏ i ∈ s, f i χ := by
@@ -127,21 +106,7 @@ theorem pow {f : Chars G C → A} (h : BddOver D f) (n : ℕ) : BddOver D fun χ
 theorem det [Fintype α] [DecidableEq α] {f : Chars G C → Matrix α α A} (h : ∀ i j, BddOver D fun χ => f χ i j) :
     BddOver D fun χ => (f χ).det := by
   simp only [Matrix.det_apply']; exact sum _ fun _ _ => (const _).mul (prod _ fun _ _ => h _ _)
-theorem apply [CompactSpace G] (g : G) : BddOver D fun χ : Chars G C => (χ g : C) := fun _ _ => ⟨1, fun χ _ => (norm_eq_one χ g).le⟩
-theorem affine [IsUltrametricDist C] {D : Subgroup G} [IsFiniteZpModule p D] [NormedAlgebra ℚ_[p] C] (h : BddOver (D : Set G) f)
-    (χ₀ : Chars G C) {φ : G →ₜ* H} {D' : Set H} (k : ∀ d ∈ D, φ d ∈ D') : BddOver D' fun χ => f (χ₀ * χ.comp φ) := fun r hr =>
-  let ⟨s, _, a, b⟩ := exists_ball_on χ₀ D
-  (h _ (max_lt hr a)).imp fun _ h _ hχ =>
-    h _ (mul_mem_ball (max_lt hr a) (ball_mono (le_max_right r s) b) (ball_mono (le_max_left r s) (comp_mem_ball k hχ)))
 end BddOver
-theorem Hol.bddOver [IsUltrametricDist C] [CompactSpace H] (h : Hol f) {D : Subgroup G} [IsFiniteZpModule p D] [NormedAlgebra ℚ_[p] C]
-    (hD : IsOpen (D : Set G)) {φ : G →ₜ* H} {D' : Set H} (k : ∀ d ∈ D, φ d ∈ D') : BddOver D' fun χ => f (χ.comp φ) := by
-  intro r hr
-  have : Affinoid ((·.comp φ) '' ball C D' r) := by
-    refine ⟨fun g => ⟨1, Set.forall_mem_image.2 fun χ _ => (norm_eq_one χ (φ g)).le⟩, fun ε hε => ?_⟩
-    exact hD.isOpenMap_subtype_val.nhds_le (1 : D) (((affinoid_ball (G := D) (C := C) hr).equi ε hε).mono fun d h =>
-      Set.forall_mem_image.2 fun χ hχ => h (χ.comp (φ.comp ⟨D.subtype, continuous_subtype_val⟩)) fun d _ => hχ _ (k d d.2))
-  exact (h.bdd this).imp fun _ h χ hχ => h _ ⟨χ, hχ, rfl⟩
 end Chars
 
 namespace Edge
@@ -216,12 +181,6 @@ theorem det [Fintype α] [DecidableEq α] {f : Chars G C → Matrix α α A} (h 
   simp only [Matrix.det_apply']; exact sum _ fun _ _ => (const _).mul (prod _ fun _ _ => h _ _)
 theorem pi [Fintype α] {f : Chars G C → α → V} (h : ∀ i, E.HolAt c fun χ => f χ i) : E.HolAt c f := by
   classical simpa [Finset.univ_sum_single] using sum Finset.univ fun i _ => (h i).map (.single C (fun _ => V) i)
-theorem of_tendsto {l : Filter α} [l.NeBot] {F : α → Chars G C → V} (h : ∀ᶠ i in l, E.HolAt c (F i))
-    (k : ∀ U, Affinoid U → TendstoUniformlyOn F f l (U ∩ E.nearSet C c)) : E.HolAt c f :=
-  E.holAt_iff.2 fun U hU => .of_tendsto (h.mono fun _ h => h.unif hU) (k U hU)
-theorem tsum [CompleteSpace V] [IsUltrametricDist V] {F : α → Chars G C → V} (h : ∀ i, E.HolAt c (F i))
-    (k : ∀ U, Affinoid U → ∀ ε : ℝ, 0 < ε → ∀ᶠ i in cofinite, ∀ χ ∈ U ∩ E.nearSet C c, ‖F i χ‖ ≤ ε) :
-    E.HolAt c fun χ => ∑' i, F i χ := E.holAt_iff.2 fun U hU => .tsum (fun i => (h i).unif hU) (k U hU)
 theorem of_pow (M : ℝ) (h : ∀ k : ℕ, ∃ g, E.HolAt c g ∧ ∀ χ ∈ E.nearSet C c, ‖f χ - g χ‖ ≤ M * ‖E.t χ‖ ^ k) : E.HolAt c f := by
   refine E.holAt_iff.2 fun U hU => .of_approx |M| fun ε hε => ?_
   obtain ⟨r, -, h1, hr⟩ := hU.subset_ball_on E.D
@@ -302,8 +261,6 @@ end HolNear
 namespace OverFun
 theorem congr (h : E.OverFun f) (k : ∀ᶠ χ in E.near C, f χ = g χ) : E.OverFun g :=
   ⟨h.1.congr k, h.2.imp fun _ h => (h.and k).mono fun _ h => h.2 ▸ h.1⟩
-theorem t_inv : E.OverFun fun χ : Chars G C => (E.t χ)⁻¹ :=
-  ⟨.t_inv, p, (E.eventually_nearSet C 1).mono fun _ h => (norm_inv _).trans_le (inv_le_of_inv_le₀ (mod_cast hp.out.pos) (E.le_norm_t h))⟩
 theorem apply [CompactSpace G] (g : G) : E.OverFun fun χ : Chars G C => (χ g : C) :=
   ⟨(Hol.apply g).holNear E, 1, .of_forall fun χ => (norm_eq_one χ g).le⟩
 theorem const (v : V) : E.OverFun fun _ : Chars G C => v := ⟨.const v, ‖v‖, by simp⟩
@@ -334,8 +291,6 @@ theorem pi [Fintype α] {f : Chars G C → α → V} (h : ∀ i, E.OverFun fun �
 theorem affine (h : E.OverFun f) (χ₀ : Chars G C) (k : E.IsHom E' φ) : E'.OverFun fun χ => f (χ₀ * χ.comp φ) :=
   ⟨h.1.affine χ₀ k, h.2.imp fun _ h => (k.tendsto_affine χ₀).eventually h⟩
 theorem comp (h : E.OverFun f) (k : E.IsHom E' φ) : E'.OverFun fun χ => f (χ.comp φ) := by simpa using h.affine 1 k
-theorem translate (h : E.OverFun f) (χ₀ : Chars G C) : E.OverFun fun χ => f (χ₀ * χ) := by
-  simpa only [show ∀ χ : Chars G C, χ.comp (.id G) = χ from fun _ => rfl] using h.affine χ₀ E.isHom_id
 end OverFun
 end Edge
 end ArtinSoluble.L

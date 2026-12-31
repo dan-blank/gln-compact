@@ -35,11 +35,6 @@ def cochainModelCoords (𝔞 : Ideal (LevelWeightDiamondAlgebra D c n)) (q : ℕ
       (fun (i : Fin r) (_ : Fin ((Fr i).m q) × Fin (Module.finrank c.O (DescendedBasicLattice c W0))) => LevelWeightDiamondAlgebra D c n ⧸ 𝔞)).symm).trans
     (LinearEquiv.funCongrLeft (LevelWeightDiamondAlgebra D c n ⧸ 𝔞) (LevelWeightDiamondAlgebra D c n ⧸ 𝔞) (eI c W0 Fr q))
 
-theorem cochainModelCoords_apply (𝔞 : Ideal (LevelWeightDiamondAlgebra D c n)) (q : ℕ) (x : (K3 (W0 := W0) Fr 𝔞).X q) (k : Fin (cochainModelRank c W0 Fr q)) :
-    cochainModelCoords Fr 𝔞 q x k = (bA W0 𝔞).repr
-      (((x (eI c W0 Fr q k).1 : (freeResolutionComplex (Fr (eI c W0 Fr q k).1)).X q ⟶ intRep₂ (sig (W0 := W0) (cc := cc) (g := g) 𝔞 _)).hom
-        (Finsupp.single (eI c W0 Fr q k).2.1 (MonoidAlgebra.single 1 1)))) (eI c W0 Fr q k).2.2 := rfl
-
 end model
 
 section nat2

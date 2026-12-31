@@ -1,5 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.CuspForms.Defs
-import ArtinConjecture.AllFields.EveryField.PatchedComplexes.UnramifiedFactorization
+import ArtinConjecture.AllFields.EveryField.PatchedComplexes.CuspLineDefs
 import ArtinConjecture.AllFields.EveryField.Operators.EulerCycles.ArtinMap
 import ArtinConjecture.AllFields.Assembly.ConstantLimitField
 import ArtinConjecture.AllFields.Lifts.Classicality.CuspForm

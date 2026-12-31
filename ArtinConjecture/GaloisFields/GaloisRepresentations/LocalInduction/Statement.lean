@@ -41,11 +41,6 @@ def FrobInv : Prop := ∀ (B : Base) (D : Datum B) (A : F0 D) (η : A.Wax →* (
     (ArtinGalois.Data.IndRep A.t (D.kF ⊔ A.M) (A.psiEta η) f⁻¹).val.charpoly =
       (ArtinGalois.Data.IndRep A.t (D.kF ⊔ A.M) (A.psiEta η) g).val.charpoly
 
-def CompositumDegreeEqP₂ : Prop := ∀ (B : Base) (D : Datum B) (A : F0 D) (K : Fld) [NumberField K], A.Mid K →
-  ∀ (L : Fld) [NumberField L] (h : K ≤ L), L = K ⊔ A.Mt →
-    letI := (IntermediateField.inclusion h).toRingHom.toAlgebra
-    FiniteDimensional K L ∧ Module.finrank K L = B.p
-
 def N_join : Prop := ArtinGalois.Fam.CuspidalInduction.CompositumCyclicOfDegreeP → WeakInductionComparison → UnrSplit → LocInd → FrobInv → ArtinGalois.Fam.CuspidalInduction.InducedFormUnramifiedAwayFromP
 def InducedLocalGlobalOffPReduction : Prop := UnrSplit → LocInd → FrobInv → ArtinGalois.Fam.DescentLocalParameters.InducedLocalGlobalCompatOffP
 end ArtinGalois.Fam.InductionLocalCompatibility

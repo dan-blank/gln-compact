@@ -94,42 +94,6 @@ theorem fiber_summable {P : Finset (places k).V} {v : (places k).V} (hv : v ∈ 
     ENNReal.tsum_comp_le_tsum_of_injective hf (fun t => ν t.1 Set.univ)
   exact ENNReal.summable_toReal (lt_of_le_of_lt h1 hsum).ne
 
-theorem slicePeriodAtClass_of_factorisation {r' : ℕ} (g : GlobalChoices k) (Gf : GlobalRankProperties (g.Z (r' + 1))) {N : ℕ} (Φ : RamanujanSelberg.G k N → ℂ) (M : ℝ)
-    (c : Cf (base T) (r' + 1)) {P : Finset (places k).V} {v : (places k).V} (hv : v ∈ P) {u : ValuationSlice k}
-    (hu : ∀ w ∈ u.support, w ∈ P) (Sg : ValuationSlice k → Finset (RamanujanSelberg.Pl k))
-    (ν : ValuationSlice k → Measure (ArtinGalois.Pair.Dat k)) (d : ValuationSlice k → ArtinGalois.Pair.Dat k → ℂ)
-    (hsl : ∀ t, (g.Z (r' + 1)).Unr (Sg t) ∧ (g.Z (r' + 1)).InPoincareClosure (Sg t) ((g.Z (r' + 1)).P (slice g N (r' + 1) Φ M t)) ∧
-      (g.Z (r' + 1)).IsWhittakerSpectralMeasure (Sg t) ((g.Z (r' + 1)).P (slice g N (r' + 1) Φ M t)) (ν t) (d t))
-    (hsum : ∑' t : {t : ValuationSlice k // ∀ v ∈ t.support, v ∈ P}, ν t.1 Set.univ < ⊤)
-    {T₀ : Finset (RamanujanSelberg.Pl k)} (h₀ : RamanujanSelberg.G k (r' + 1) → ℂ) (hD : ℤ → GT T₀ (r' + 1) → ℂ)
-    (hprod : ∀ j, slice g N (r' + 1) Φ M (u + Finsupp.single v j) = fun a => h₀ a * hD j (prT T₀ a))
-    (hlc : ∀ j, IsLocallyConstant (hD j)) (hcs : ∀ j, HasCompactSupport (hD j))
-    {S₀ : Finset (RamanujanSelberg.Pl k)} (hreg : ArtinGalois.AutomorphicHeckeAnalysis.SliceRegularity.IsRegularSliceOffPlace (g.Z (r' + 1)) S₀ T₀ h₀) {ν₀ : Measure (ArtinGalois.Pair.Dat k)}
-    {Kx : ArtinGalois.Pair.Dat k → (GT T₀ (r' + 1) → ℂ) →ₗ[ℂ] ℂ} (hX0 : ∀ᵐ x ∂ν₀, ∃ S, IsDatumOfIsobaricSum S₀ (r' + 1) S x)
-    (hKm : ∀ f : GT T₀ (r' + 1) → ℂ, IsLocallyConstant f → HasCompactSupport f → Measurable fun x => Kx x f)
-    (hK : ArtinGalois.AutomorphicHeckeAnalysis.SpectralMeasureDensities.IsSpectralMeasureDensity (g.Z (r' + 1)) S₀ T₀ h₀ ν₀ Kx) :
-    SlicePeriodAtClass c v u Sg ν d S₀ ν₀ (fun j x => Kx x (hD j)) ∧
-      ∀ᵐ x ∂ν₀, Summable fun j => ‖Kx x (hD j)‖ := by
-  have hdata : ∀ j, (g.Z (r' + 1)).Unr (Sg (u + Finsupp.single v j)) ∧
-      (g.Z (r' + 1)).InPoincareClosure (Sg (u + Finsupp.single v j)) ((g.Z (r' + 1)).P fun a => h₀ a * hD j (prT T₀ a)) ∧
-      (g.Z (r' + 1)).IsWhittakerSpectralMeasure (Sg (u + Finsupp.single v j)) ((g.Z (r' + 1)).P fun a => h₀ a * hD j (prT T₀ a))
-        (ν (u + Finsupp.single v j)) (d (u + Finsupp.single v j)) := by
-    intro j
-    have := hsl (u + Finsupp.single v j)
-    rw [hprod j] at this
-    exact this
-  have hfs := fiber_summable hv hu ν hsum
-  have hm : c.1.val ≤ r' + 1 := Nat.lt_succ_iff.mp c.1.isLt
-  refine ⟨fun G hG hGc => slice_per (g.Z (r' + 1)) hreg hX0 hK hKm Gf.jS Gf.hSg Gf.jA
-    (fun Sg w L B hU hI hL hLev hB hSob => (Gf.uniformSliceProperty Sg w L B hU hI hL hLev hB hSob).1.imp fun ν hν => hν.imp fun d hd => hd.1)
-    Gf.CL Gf.hLB Gf.hLM Gf.jT Gf.hTV hD hlc hcs (fun j => Sg (u + Finsupp.single v j))
-    (fun j => ν (u + Finsupp.single v j)) (fun j => d (u + Finsupp.single v j)) hdata hfs c.2.1 hm G hG hGc, ?_⟩
-  have hb : ∀ j, Integrable (fun x => Kx x (hD j)) ν₀ ∧ ∫ x, ‖Kx x (hD j)‖ ∂ν₀ ≤ (ν (u + Finsupp.single v j) Set.univ).toReal :=
-    fun j => tvK (g.Z (r' + 1)) hreg hK hKm Gf.jA
-      (fun Sg w L B hU hI hL hLev hB hSob => (Gf.uniformSliceProperty Sg w L B hU hI hL hLev hB hSob).1.imp fun ν hν => hν.imp fun d hd => hd.1)
-      Gf.jT Gf.hTV (hD j) (hlc j) (hcs j) _ _ _ (hdata j).1 (hdata j).2.1 (hdata j).2.2
-  exact ae_summable_of (fun j x => Kx x (hD j)) (fun j => (hb j).1)
-    (Summable.of_nonneg_of_le (fun j => integral_nonneg fun x => norm_nonneg _) (fun j => (hb j).2) hfs)
 end spunz
 
 section apk

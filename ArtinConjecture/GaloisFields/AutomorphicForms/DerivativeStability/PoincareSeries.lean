@@ -83,13 +83,6 @@ theorem continuous_rationalSum_left {h : RamanujanSelberg.G k r → ℂ} (hc : C
   rw [e]
   exact continuous_Sf (finite_GQ_mem_of_isCompact (k := k) (r := r)) (hc.comp continuous_inv) (hs.comp_homeomorph (Homeomorph.inv _)) g
 
-theorem continuous_rationalSum_right {h : RamanujanSelberg.G k r → ℂ} (hc : Continuous h) (hs : HasCompactSupport h) (u : RamanujanSelberg.G k r) :
-    Continuous (fun g : RamanujanSelberg.G k r => ∑' a : RationalGeneralLinear k r, h (u⁻¹ * a.1 * g)) := by
-  have e : (fun g : RamanujanSelberg.G k r => ∑' a : RationalGeneralLinear k r, h (u⁻¹ * a.1 * g)) = LatticeKernelSum (RationalGeneralLinear k r) h u := by
-    funext g; simp only [LatticeKernelSum, mul_assoc]
-  rw [e]
-  exact continuous_Sf (finite_GQ_mem_of_isCompact (k := k) (r := r)) hc hs u
-
 theorem bdU {h : RamanujanSelberg.G k r → ℂ} (hc : Continuous h) (hs : HasCompactSupport h) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ u g : RamanujanSelberg.G k r,
       ‖∑' a : RationalGeneralLinear k r, h (u⁻¹ * a.1 * g)‖ ≤ cnt (RationalGeneralLinear k r) (ConjugatedQuotientSet g (tsupport (fun y => h y⁻¹))) * C := by

@@ -63,10 +63,6 @@ theorem aug_mem_iff (μ : Iwasawa Ω Γ) : aug Ω Γ μ = 0 ↔ μ ∈ maximalId
   rw [mem_maximalIdeal, mem_nonunits_iff, Iwasawa.isUnit_iff (p := p), isUnit_iff_ne_zero, not_not]
 
 include p in
-theorem augIdeal_univ : augIdeal Ω (Set.univ : Set Γ) = maximalIdeal (Iwasawa Ω Γ) :=
-  (ker_aug (p := p)).symm.trans (Ideal.ext fun μ => RingHom.mem_ker.trans (aug_mem_iff (p := p) μ))
-
-include p in
 theorem der_eq_zero (D : Iwasawa Ω Γ → Ω) (hadd : ∀ μ ν, D (μ + ν) = D μ + D ν)
     (hmul : ∀ μ ν, D (μ * ν) = D μ * aug Ω Γ ν + aug Ω Γ μ * D ν) (hof : ∀ a, D (of Ω a) = 0)
     (halg : ∀ r, D (algebraMap Ω _ r) = 0) (μ : Iwasawa Ω Γ) : D μ = 0 := by

@@ -110,8 +110,6 @@ def mk (x : R) : Fr p R := x
 
 def val (x : Fr p R) : R := x
 
-theorem mk_val (x : Fr p R) : mk p R (val p R x) = x := rfl
-
 theorem val_mul (x y : Fr p R) : val p R (x * y) = val p R x * val p R y := rfl
 
 theorem val_injective : Function.Injective (val p R) := fun _ _ h => h

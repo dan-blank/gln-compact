@@ -10,8 +10,6 @@ variable {K : Type} [Field K] [NumberField K] {N : ℕ}
 
 def TermNormSumIntegrable : Prop := ForallSetupsDomainsForms fun _ _ _ _ X D η' η => ∀ φ, X.IsTest φ → ∃ r : ℝ, ∀ s : ℂ, r < s.re →
   ∫⁻ w in X.slab D ×ˢ D, ∑' l, ‖term X φ η' η s l w‖ₑ ∂(X.μ.prod X.μ) < ⊤
-def AbsoluteConvergenceSplit : Prop := Quo → QuotientUnfoldingLintegral → TermNormSumIntegrable
-
 lemma f_eq_ind (X : Setup K N) (D : Set X.Z) (hFD : X.IsStrictFundamentalDomain D) (φ : Setup.Test (K := K) (N := N))
     (η' : X.ValuedDifferentialForm X.q') (η : X.ValuedDifferentialForm X.q) (s : ℂ) :
     f X D φ η' η s = (X.slab D ×ˢ Set.univ).indicator ((Ccc X).indicator (term X φ η' η s 1)) := by
@@ -93,5 +91,4 @@ theorem abs_of (hC : Cnt) (hD : Dens) (hM : ConeModulusInvariance) (hA : AdelicD
         rw [lintegral_prod _ hmS]
     _ < ⊤ := hr s hs
 
-theorem absoluteConvergence_of_termNormSumIntegrable (hT : TermNormSumIntegrable) : AbsoluteConvergenceImplication := fun hC hD hM hA hQL => abs_of hC hD hM hA hQL kerCont hT
 end ArtinGaloisProofs.ThetaIntegralUnfolding

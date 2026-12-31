@@ -18,9 +18,6 @@ def itg (W : TowerWithFamilies B) (c : Consts) (i : W.Fam) {k : ℕ} (π : Fin k
     (w : ℂ) (t : Fin k → ℝ) : ℂ :=
   dc W c i π (fun a => w + t a * I) * Φ (List.ofFn fun a => (π a, w + t a * I))
 
-lemma contourIntegrand_eq_density_mul (i : W.Fam) {k : ℕ} (π : Fin k → B.Form) (Φ : List (Ptc B) → ℂ) (σ : ℝ) (t : Fin k → ℝ) :
-    itg W c i π Φ σ t = ArtinGaloisProofs.ConfigMeasureFubini.dens W c i σ π t * Φ (List.ofFn fun a => (π a, σ + t a * I)) := rfl
-
 lemma differentiableAt_DL (ax : W.Ax c) {π π' : B.Form} (h : B.rank π ≤ c.R) (h' : B.rank π' ≤ c.R) {z : ℂ}
     (h1 : -c.ϑ ≤ z.re) (h0 : z.re ≠ 0) : DifferentiableAt ℂ (W.DL π π') z := by
   have hd := (ax.a4.hol π π' h h' z h1).differentiableAt

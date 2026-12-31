@@ -22,10 +22,6 @@ theorem weier_associated (hz : S.Over 𝔰 z.fst.fst) :
     Associated (θ.val T (z.along c)) ((θ.weier c z.fst).eval (z.snd.chr (.ofAdd 1) : R)) := by
   rw [WeierstrassPreparation₂.snd_chr]; exact WeierstrassPreparation₂.associated_weierstrass_eval hθ le hc hz
 
-theorem weier_along (hz : S.Over 𝔰 z.fst.fst) :
-    (θ.weier c (z.along c)).scaleRoots (z.snd.chr (.ofAdd 1) : R) = θ.weier c z.fst := by
-  rw [WeierstrassPreparation₂.snd_chr]; exact WeierstrassPreparation₂.w_along hθ le hc hz
-
 omit hθ in
 variable (O n) in
 theorem weier_reduce : ∃ W₀ : (Iwasawa O (S.Tor (n + 1) × T.LevelClassGroup))[X], W₀.Monic ∧

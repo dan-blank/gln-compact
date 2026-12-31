@@ -80,20 +80,4 @@ theorem C2_2 (h : P9_2 p) [Finite V] {f : ℕ} [NeZero f] {G : V → Subgroup (�
   exact h f (NeZero.pos f) 𝕂 σ L {0}ᶜ (by simp) χ y (fun r a b => (hy r a b).imp fun _ k => ⟨k.1, fun ξ x => k.2 ξ (sub x)⟩)
     (fun ξ x => h0 ξ (sub x)) χ fun _ _ _ _ _ => rfl
 
-theorem Irred.spread (hX : Irred 𝕂 X) {Λ α : Type} [CommRing Λ] [Finite α] {N r : α → Type} [∀ a, Fintype (r a)]
-    {B : Boundary p 𝕂} {ℓ} {𝓕 : Filter ℕ} [𝓕.NeBot] (h𝓕 : 𝓕 ≤ atTop) {y : Chars p σ → Λ →+* 𝕂}
-    {tw : Λ →+* MvPowerSeries σ B.F} (ht : ∀ c, B.IsTw ℓ (y · c) (tw c)) (hy : ∀ c, HolOn X (y · c))
-    {W : ∀ a, Chars p σ → Submodule 𝕂 (N a → 𝕂)} {𝔟 : ∀ a, r a → N a → _} (hb : ∀ χ ∈ X, ∀ a, HasBoundaryValue B ℓ 𝓕 (W a) (𝔟 a) χ)
-    {Φ} (h : Van Φ tw fun a => rows (𝔟 a)) {x : Chars p σ → ∀ a, N a → 𝕂} (hx : ∀ a j, HolOn X (x · a j))
-    (mem : ∀ χ ∈ X, ∀ᶠ n in 𝓕, ∀ a, x (B.θ ℓ n * χ) a ∈ W a (B.θ ℓ n * χ)) :
-    ∀ χ ∈ X, Φ.eval₂ (y χ) (fun j => x χ j.1 j.2) = 0 := by
-  refine hX _ ?_ fun χ hχ => ?_
-  · clear h
-    simp only [MvPolynomial.eval₂_eq, ← Finset.sum_fn]
-    refine Subalgebra.sum_mem _ fun d _ => (hol 𝕂 X).mul_mem (x := (y · (Φ.coeff d))) (hy _) ?_
-    rw [← Finset.prod_fn]
-    exact Subalgebra.prod_mem _ fun j _ => (hol 𝕂 X).pow_mem (x := (x · j.1 j.2)) (hx j.1 j.2) _
-  · obtain ⟨n, a, b⟩ := ((C3_1b h𝓕 ht (hb χ hχ) h).and (mem χ hχ)).exists
-    exact ⟨_, B.isOfFinOrder_θ ℓ n, a _ b⟩
-
 end ArtinSoluble.C.Spread

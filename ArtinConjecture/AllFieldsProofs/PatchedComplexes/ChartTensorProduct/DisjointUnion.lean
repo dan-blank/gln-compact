@@ -103,8 +103,6 @@ def Cut.iso (c : Cut J J₁ J₂) : perm R J ≅ perm R J₁ ⊗ perm R J₂ := 
     change _ = ((Finsupp.single (c.fst q) (1 : R)).mapDomain (g • ·)) ⊗ₜ[R] ((Finsupp.single (c.snd q) (1 : R)).mapDomain (g • ·))
     rw [Finsupp.mapDomain_single, Finsupp.mapDomain_single]
 
-theorem Cut.iso_hom_apply (c : Cut J J₁ J₂) (v : perm R J) : (c.iso R).hom.hom v = c.lequiv R v := rfl
-
 theorem Cut.lequiv_hecke_eq_rTensor (c : Cut J J₁ J₂) {g : G} (hg : g ∈ J₂) (v : G ⧸ J →₀ R) :
     c.lequiv R (ArtinAllFields.Loc.hk R J J g v) = (ArtinAllFields.Loc.hk R J₁ J₁ g).rTensor _ (c.lequiv R v) := by
   induction v using Finsupp.induction_linear with
@@ -319,9 +317,6 @@ theorem atPlace_part_eq_ite (v : Pl K) (T : Set (Pl K)) (x : GA K N) : atPlace�
     simp [part, val_mix, ArtinSoluble.Z.K.Ad.ev_idem, h]
   · simp only [if_neg h]
     by_cases e : i = j <;> simp [part, val_mix, ArtinSoluble.Z.K.Ad.ev_idem, h, e]
-
-theorem localComponent_eq_one_of_part_eq {v : Pl K} {T : Set (Pl K)} {x : GA K N} (hx : part T x = x) (hv : v ∉ T) : atPlace₂ v x = 1 := by
-  rw [← hx, atPlace_part_eq_ite, if_neg hv]
 
 theorem ev_of_part {v : Pl K} {T : Set (Pl K)} {a : (Af K)ˣ} (ha : part T a = a) (hv : v ∉ T) : ev v a.val = 1 := by
   rw [← ha]

@@ -24,9 +24,6 @@ abbrev Meas [NormedAddCommGroup A] [NormedSpace ℂ_[p] A] : Type := C(H, ℂ_[p
 variable (p) in
 abbrev FinMeas : Type := (GQ → ℂ_[p]) →ₗ[ℂ_[p]] ℂ_[p]
 
-def IsInt (G : Subgroup GQ) (S : Set QPlace) (μ : FinMeas p) : Prop :=
-  ∀ f, Z.IsFn G S f → ∀ r : ℝ, (∀ g ∈ G, ‖f g‖ ≤ r) → ‖μ f‖ ≤ r
-
 variable {L : LimitField p}
 
 def Tends (f' : ℕ → GQ → ℂ_[p]) (f : L.toSubgroup → ℂ_[p]) : Prop :=

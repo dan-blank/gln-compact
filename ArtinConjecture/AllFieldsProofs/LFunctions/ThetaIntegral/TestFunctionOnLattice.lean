@@ -11,10 +11,6 @@ namespace ArtinAllFieldsLemmas.DeformedThetaSumEntire
 
 variable {K : Type} [Field K] [NumberField K] {T : Set (Pl K)} {h : SquareMatrix₂ 1 (Af K) → ℂ}
 
-theorem psi_ne_zero (a : Af K) : psi K a ≠ 0 := fun e => by
-  have := AddChar.map_add_eq_mul (psi K) a (-a)
-  simp [e] at this
-
 theorem J_smul (c : ℂ) {f : SquareMatrix₂ 1 (Af K) → ℂ} (hf : IsSchwartzBruhat₂ f) : J (fun u => c * f u) = c * J f :=
   isInt_J.smul c f hf
 

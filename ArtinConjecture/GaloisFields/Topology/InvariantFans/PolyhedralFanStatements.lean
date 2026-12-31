@@ -1,5 +1,4 @@
 import ArtinConjecture.GaloisFields.Topology.InvariantFans.ProperOnRays
-import ArtinConjecture.GaloisFields.Topology.EquivariantCells.OddPrimeTriangulation
 
 set_option autoImplicit false
 
@@ -14,9 +13,3 @@ def PFanRays : Prop :=
 def FanJoinP : Prop := PFanRays → BarySub → Refine → FanExP
 
 end ArtinGalois.TFan
-
-namespace ArtinGalois.TSpace
-
-def YFromFanP : Prop := ArtinGalois.TFan.FanExP → TriExists3
-
-end ArtinGalois.TSpace

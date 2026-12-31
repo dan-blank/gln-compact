@@ -108,49 +108,6 @@ theorem memAt_J {𝔭 : Ideal S.Λ} (h : IsPlain S 𝔭) : MemAt 𝔭 (Ideal.spa
   have hv := S.mem_primes.1 hv
   exact mem_aug ⟨a, by simp only [k, S.artin_loc hv g hg, T.artin_loc (le hv) g hg, Lev.Sd.lower_toCl]⟩
 
-theorem large_mono (hS : S.Large) (le : S.DeepLE T) (h : ∀ w ∈ T, w ∉ S → ∃ η ∈ S.homs ℤ_[p], ¬ Van (bar η) w) : T.Large := by
-  obtain ⟨n, κ, -, hκ, -⟩ := exists_isCoords (p := p) S.LevelClassGroup
-  obtain ⟨Φ, hΦ⟩ := hκ.exists_series
-  have key := S.induction_add (P := fun V => ∀ l : S ≤ V, ∃ m : ℕ, (Φ (down l V.zeta)).order ≤ m ∧ m < V.primes.card - 1) le.le ?_ ?_
-  · obtain ⟨m, a, b⟩ := key le.le
-    refine ⟨full_mono hS.toFull le, fun k => b.not_ge (Nat.cast_le.1 (((hΦ.order _ _).1 ?_).trans a))⟩
-    refine push_mem (Lev.lower le.le) k ?_
-    rw [Ideal.map_pow, Lev.Sd.map_augIdeal]
-    exact Ideal.pow_right_mono (aug_le.2 fun _ _ => mem_aug (Set.mem_univ _)) _
-  · intro _
-    have := not_le.1 (mt (hΦ.order _ _).2 hS.l2)
-    obtain ⟨m, e⟩ := ENat.ne_top_iff_exists.1 this.ne_top
-    exact ⟨m, by rw [down_self]; exact e.ge, Nat.cast_lt.1 (e.trans_lt this)⟩
-  intro V l _ w hT hV ih l'
-  obtain ⟨m, a, b⟩ := ih l
-  refine ⟨1 + m, ?_, by rw [V.primes_add, Finset.card_insert_of_notMem (by simpa)]; omega⟩
-  obtain ⟨φ, hφ⟩ : ∃ φ : F.G, w.IsFrob F.G φ := let ⟨φ, h⟩ := Place.exists_isFrob F.K w; ⟨⟨φ, h.mem⟩, h⟩
-  obtain ⟨η, hη, nv⟩ := h w hT fun k => hV (l k)
-  obtain ⟨f, hf⟩ := S.mem_homs_iff.1 hη
-  obtain ⟨i, hi⟩ : ∃ i, PadicInt.toZMod (κ (S.toCl φ) i) ≠ 0 := by
-    by_contra! z
-    have z : bar η φ = 0 := by
-      simpa [bar, hf] using hκ.bar_eq f (a := S.toCl φ) (b := 1) (by simp [z, show κ 1 = 0 from hκ.hom.map_one])
-    obtain ⟨mul, c, u⟩ := (S.mem_homs_zmod (η := bar η)).1 ⟨by simp only [bar, hη.1, map_add, implies_true],
-      fun g hg => by simp [bar, hη.2 g hg]⟩
-    let χ : F.G →* Multiplicative (ZMod p) := .mk' (fun g => .ofAdd (bar η g)) mul
-    refine nv fun g hg => (Subgroup.mem_map_iff_mem (K := χ.ker) F.G.subtype_injective).1 ?_
-    exact hφ.D_le (K := F.K) (H := χ.ker.map F.G.subtype)
-      (F.K.isClosed.isClosedMap_subtype_val _ (isClosed_singleton.preimage c))
-      (fun x hx => ⟨⟨x, hx.2⟩, u w (fun k => hV (l k)) _ hx.1, rfl⟩) ⟨φ, z, rfl⟩ ⟨hg, g.2⟩
-  have o : (Φ (of ℤ_[p] (S.toCl φ) - 1)).order ≤ 1 :=
-    (MvPowerSeries.order_le ((hΦ.lin _ i).trans_ne hi)).trans (by simp)
-  obtain ⟨u, e⟩ : down (V.le_add w) (V.add w).zeta ∣ (of ℤ_[p] (V.toCl φ) - 1) * V.zeta := by
-    rw [← neg_sub, neg_mul, dvd_neg]
-    have : CA.IsCNL ℤ_[p] := {}
-    exact (C.isSys_xi (W := ℤ_[p]) F.odd F.le V.set V.isLevel w hV φ hφ).dvd
-  have e := congrArg (fun x => (Φ (down l x)).order) e
-  have d : down l (of ℤ_[p] (V.toCl φ) - 1) = of ℤ_[p] (S.toCl φ) - 1 := by
-    rw [map_sub, map_one, ← Lev.Sd.lower_toCl l, ← push_of (Lev.lower l)]; rfl
-  simp only [map_mul, MvPowerSeries.order_mul, d] at e
-  rw [← down_down l (V.le_add w)]
-  exact le_self_add.trans (e.ge.trans (add_le_add o a))
-
 namespace ZetaIdealMembership
 variable {ι : Type} [Fintype ι] {κ : S.LevelClassGroup → ι → ℤ_[p]} {Φ : S.Λ →+* MvPowerSeries ι (ZMod p)}
 

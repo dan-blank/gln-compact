@@ -19,8 +19,6 @@ def Lim.mk : (Idx → C) →+* Lim C := Germ.coeRingHom _
 
 theorem Lim.mk_surjective : Function.Surjective (Lim.mk (C := C)) := Quot.mk_surjective
 theorem Lim.mk_eq {a b : Idx → C} : Lim.mk a = Lim.mk b ↔ ∀ᶠ t in U3, a t = b t := Germ.coe_eq
-theorem Lim.mk_inv (a : Idx → C) : Lim.mk a⁻¹ = (Lim.mk a)⁻¹ := rfl
-
 instance : Algebra (PadicAlgCl p) (Lim C) := (Lim.mk.comp (algebraMap _ _)).toAlgebra
 
 variable (p) in

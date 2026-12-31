@@ -73,7 +73,4 @@ def ComplexGaloisComparisonAtPoint : Prop := ∀ (B : Base) (D : Datum B) (c : C
             ∀ (i : ℕ) x, E i ((groupCohomology.map (gK D γ⁻¹ hγ') φp i).hom x) = (groupCohomology.map α ψ i).hom (E i x)
 def PadicGaloisComparisonOfOperators : Prop := OpsIn2 → GalStabIn → IwasawaCompleteForOpenIdeals → OpenFin → PadicGaloisComparisonAtPoint
 def ComplexGaloisComparisonOfHecke : Prop := ComplexHeckeComparisonAtPoint → ProductLevelAtPoint → CoefficientModuleStable → PhiModA → IotaTrH → GalStabIn → ComplexGaloisComparisonAtPoint
-def SgnCmpN : Prop := OpsIn2 → OpsPMF → MuZero → PadicGaloisComparisonAtPoint → ComplexGaloisComparisonAtPoint → TwistedLocalIntegrality → GelfandKazhdanDuality →
-  (∀ {B : Base} (D : Datum B), ArtinGalois.CuspidalCohomologyInputs.P2c D ∧ ArtinGalois.CuspidalCohomologyInputs.BottomDegreeDescription D) → ArtinGalois.ParahoricJacquetModule.OrdinaryEigenspaceLine → ArtinGalois.ParahoricJacquetModule.TwoBlockEigenspaceLine → ArtinGalois.CuspidalCohomologyInputs.GenIn →
-  ArtinGalois.CuspidalCohomologyInputs.FlathFactorisationOpenLevel → StrongMultiplicityOneHypothesis → LocalCorrespondence.LLC → GalStabIn → SgnCmp
 end ArtinGalois.Fam

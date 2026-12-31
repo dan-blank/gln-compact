@@ -39,15 +39,6 @@ theorem IsGaussian.mul {r' : m' → ι'} {s' : n' → ι'} {F' : Matrix m' n' K 
   simp [h w.toBlocks₁₁ fun i j e => b _ _ (by simpa), h' w.toBlocks₂₂ fun i j e => b _ _ (by simpa), z, fromBlocks_multiply, fromBlocks_add]
   ring
 
-theorem IsGaussian.restrict {r' : m' → ι'} {s' : n' → ι'} (h : IsGaussian r s F) {u} (hu : Blk r s u) (P : Matrix m m' K) (Q : Matrix n' n K)
-    (hb : ∀ w : Matrix m' n' K, Blk r' s' w → Blk r s (P * w * Q)) : IsGaussian r' s' fun w : Matrix m' n' K => F (u + P * w * Q) := by
-  rw [isGaussian_iff] at h ⊢
-  intro x b e
-  obtain ⟨G, hG⟩ := h _ (hu.add (hb x b)) e
-  refine ⟨Q * G * P, fun w b' => ?_⟩
-  rw [Matrix.mul_add, Matrix.add_mul, ← add_assoc, hG _ (hb w b')]
-  simp only [Matrix.mul_assoc]; rw [det_one_add_mul_comm]; simp only [Matrix.mul_assoc]
-
 theorem map_det_add {R S : Type} [CommRing R] [CommRing S] (f : R →+* S) (A : Matrix m m R) (w : Matrix m n R) (B : Matrix n m R) :
     f (A + w * B).det = (A.map f + w.map f * B.map f).det := by
   rw [f.map_det, map_add]; simp

@@ -78,9 +78,4 @@ theorem IsReductionOfChainMap.hom {φ φ' : P' ⟶ X'} {ψ ψ' : P ⟶ X} (h : I
     rw [← ρ.comm]; exact hg (j + 1) _
   rw [← h, ← h', ← map_sub, hk, map_add, σ.comm, hg, h2]
 
-theorem Red.bounded (ρ : Red q P' P) (m : ℕ) (h : ∀ j, m < j → ∀ x : P'.X j, x = 0) : ∀ j, m < j → ∀ x : P.X j, x = 0 :=
-  fun j hj y => by
-    obtain ⟨x, rfl⟩ := ρ.surj j y
-    rw [h j hj x, map_zero]
-
 end ArtinGaloisProofs.MinimalComplexReduction

@@ -72,7 +72,6 @@ def pull (A : Matrix (Fin M) (Fin N) K) : HermitianFamily K M →ₗ[ℝ] Hermit
 theorem ev_pull (A : Matrix (Fin M) (Fin N) K) (x Q) : ev x (pull A Q) = ev (A *ᵥ x) Q := by
   rw [ev, pull, evalComplex_hermitianPullback, ev]; congr 2; ext w i; exact (w.embedding.map_mulVec A x i).symm
 
-theorem coe_smul_eq_hermitianPullback (g : InfinitePlaceGeneralLinear K N) (Q : pos K N) : (g • Q).1 = hermitianPullback (fun w => (g w)⁻¹.1) Q.1 := rfl
 theorem coe_smul (g : GL (Fin N) K) (Q : pos K N) : (g • Q).1 = pull g⁻¹.1 Q.1 := rfl
 theorem ev_smul (g : GL (Fin N) K) (x) (Q : pos K N) : ev x (g • Q).1 = ev (g⁻¹ • x) Q.1 := ev_pull g⁻¹.1 x Q.1
 

@@ -28,10 +28,6 @@ theorem exists_coef (C : Coef p) (f : IsOfFinOrder χ) : ∃ C', C ≤ C' ∧ �
 
 theorem tw_apply (ξ : Chars (Cl L.toSubgroup S) ℂ_[p]) (g) : tw ν ξ g = ν g * ξ (toCl _ S g) := rfl
 
-theorem conj_toCl (h : ∀ g ∈ L, c * g * c⁻¹ ∈ L) (k : ∀ w, c • w ∈ S → w ∈ T) (g : L.toSubgroup) :
-    Cl.conj c h k (toCl _ T g) = toCl L.toSubgroup S ⟨_, h g g.2⟩ := by
-  simpa only [cl, dif_pos g.2, dif_pos (show _ ∈ L.toSubgroup from h g g.2)] using Cl.conj_cl (K := L.toSubgroup) h k g.2
-
 theorem tw_mul (ξ μ : Chars (Cl L.toSubgroup S) ℂ_[p]) : tw ν (ξ * μ) = tw (tw ν ξ) μ := ContinuousMonoidHom.ext fun _ => (mul_assoc ..).symm
 
 theorem comp_fin {ξ : Chars (Cl L.toSubgroup S) ℂ_[p]} (f : IsOfFinOrder ξ) : IsOfFinOrder (ξ.comp (toCl _ S)) := by

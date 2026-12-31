@@ -1,6 +1,9 @@
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.RankOneMeasure.EulerFactors
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.KroneckerKernelDefs
-import ArtinConjecture.AllFields.Complexes.KroneckerClass.Main
+import ArtinConjecture.AllFields.Complexes.KroneckerClass.Affine
+import ArtinConjecture.AllFields.Complexes.KroneckerClass.KatzMeasure
+import ArtinConjecture.AllFields.Complexes.KroneckerClass.RestrictionOfScalars
+import ArtinConjecture.AllFields.Complexes.KroneckerClass.Euler
 noncomputable section
 open scoped Classical
 namespace ArtinAllFields.Zeta

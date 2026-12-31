@@ -13,8 +13,6 @@ def generatorFunction (u : Emb p K → 𝒱.d) : Fn K N := fun ω => gen s 𝒱 
 variable (K s 𝒱) in
 def rows : Submodule (NormalClosureIntegers K)[X] (Fn K N) := .span _ (.range (generatorFunction s 𝒱))
 
-theorem rows_le : rows K s 𝒱 ≤ polys s 𝒱 S := Submodule.span_mono <| Set.range_subset_iff.2 fun u => ⟨0, u, 0, fun _ _ => rfl, fun _ => by rw [pow_zero, div_one]; rfl⟩
-
 variable (s 𝒱) in
 theorem exists_low (u) : ∃ g ∈ rows K s 𝒱, ∀ ω : AffinoidPoint K N, g ω = gen s 𝒱 u 0 ω.w (clear .univ ω.y) := by
   refine ⟨∑ v : Emb p K → 𝒱.d, ((∏ σ, proj 𝒱 (u σ) (v σ) : ℤ) : (NormalClosureIntegers K)[X]) • generatorFunction s 𝒱 v,
@@ -111,36 +109,6 @@ theorem near_fg (hz : ‖(z : K)‖ ≤ (p : ℝ)⁻¹) (e : ℕ) : ∃ W : Subm
   simp only [fn_sum, fn_smul, map_natCast]
   simp only [Nat.cast_pow, show ∀ m, (B m * a m) ω = B m ω * a m ω from fun _ => rfl, add_sub_cancel_left]
   exact tail_le d (fun x hx => (exists_sc y1 hx.le ω).elim fun ω' h => by rw [← eq x ω ω' h]; exact le ω') e
-
-theorem near_alg : ∃ C : ℝ, ∀ (z : Kˣ) (r : ℝ), ‖(z : K)‖ ≤ 1 → C * ‖(z : K)‖ ^ (Module.finrank ℚ_[p] K * ∑ i with i ≠ 0, 𝒱.hw i + 1) ≤ r → r ≤ 1 →
-    ∀ f : Crit K s 𝒱, ∃ φ : AffinoidPoint K N → ℂ_[p], (∀ S D, IsUniformLimitOn s 𝒱 S D φ) ∧ ∀ ω : AffinoidPoint K N, ‖f (ω.mul (dg N 1 z)) - φ ω‖ ≤ r := by
-  obtain ⟨k, H⟩ := series_sc K s 𝒱 hp
-  generalize ∑ i with i ≠ 0, 𝒱.hw i = h at H ⊢
-  obtain ⟨P, P1, hP⟩ : ∃ P : ℝ, 1 ≤ P ∧ ∀ a : ℂ_[p], ‖a / (p : ℂ_[p]) ^ k‖ = P * ‖a‖ :=
-    ⟨_, (one_le_inv₀ (inv_prime_pow_pos₂ p k)).2 (inv_prime_pow_le_one₂ p k), fun a => by rw [norm_div, norm_prime_pow_padicComplex₂, inv_mul_eq_div]⟩
-  generalize hE : Module.finrank ℚ_[p] K * h = E
-  refine ⟨P * P ^ (E + 1), fun z r hz hr r1 f => ?_⟩
-  rw [mul_assoc, ← mul_pow] at hr
-  have z0 : 0 < ‖(z : K)‖ := norm_pos_iff.2 z.ne_zero
-  have r0 : 0 < r := lt_of_lt_of_le (by positivity) hr
-  have z1 : P * ‖(z : K)‖ ≤ 1 := (pow_le_one_iff_of_nonneg (by positivity) E.succ_ne_zero).1 ((le_mul_of_one_le_left (by positivity) P1).trans (hr.trans r1))
-  obtain ⟨g, hg, le, l⟩ := approx f r0
-  obtain ⟨t, a, t0, mem, eq⟩ := H _ g hg le
-  refine ⟨fun ω => (∏ σ, embIn ℂ_[p] σ (z : K)) ^ h / (p : ℂ_[p]) ^ k * a 0 ω, fun S D =>
-    const_mem (div_mem (pow_mem (prod_mem fun σ _ => emb_mem σ (z : K)) h) (pow_mem (natCast_mem _ p) k)) _ (IsUniformLimitOn.of (rows_le (mem 0))), fun ω => norm_sub_le_trans₂ (l _) ?_⟩
-  rw [eq _ _ _ (isDiagonalScaling_mul_stepDiagonal hz ω), ← Finset.add_sum_erase _ _ t0]
-  simp only [Finsupp.zero_apply, pow_zero, Finset.prod_const_one, mul_one, add_sub_cancel_left]
-  refine norm_sum_le_of_forall_le₇ r0.le fun m hm => nmul (le_trans ?_ hr) (rows_norm hp (mem m) ω)
-  rw [pow_succ, ← mul_assoc]
-  refine norm_mul_le_of_le ?_ ?_
-  · simp only [hP, norm_pow, norm_prod, norm_embedding₂, Finset.prod_const, Finset.card_univ, AlgHom.card, ← pow_mul, hE]
-    gcongr
-    exact le_mul_of_one_le_left z0.le P1
-  · refine le_trans ?_ (pow_le_of_le_one (n := ∑ i, m i) (by positivity) z1 fun c =>
-      Finset.ne_of_mem_erase hm (Finsupp.ext fun i => Finset.sum_eq_zero_iff.1 c i (Finset.mem_univ _)))
-    simp only [norm_prod, norm_pow, hP, ← Finset.prod_pow_eq_pow_sum]
-    gcongr with i
-    exact nmul (norm_embedding₂ _ _).le (cc_le i.1.1 i.1.2 ω)
 
 theorem fil_row : ∃ k : ℕ, ∀ f ∈ Crit.fil (K := K) s 𝒱 ∅, ∃ r, ∀ ω : AffinoidPoint K N, ω.w = 0 → (p : ℂ_[p]) ^ k * f ω = Crit.ofRow s 𝒱 r ω := by
   refine (series K s 𝒱 hp).imp fun k H f hf => ?_

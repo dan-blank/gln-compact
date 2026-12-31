@@ -1,8 +1,0 @@
-import ArtinConjecture.GaloisFields.PadicGroups.ShintaniFormula.SphericalParameters
-set_option autoImplicit false
-
-theorem ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedAsaiPeriodPieces.shintaniFormulaUnramified_holds : ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedAsaiPeriodPieces.ShintaniFormulaUnramified := ArtinGaloisProofs.CasselmanShalikaJacobiTrudi.csin
-
-theorem ArtinGalois.AutomorphicHeckeAnalysis.CasselmanShalikaUnderLanglands.shintaniFormulaOfLanglands_holds : ArtinGalois.AutomorphicHeckeAnalysis.CasselmanShalikaUnderLanglands.CasselmanShalikaInertOfLocalLanglands := by
-  unfold ArtinGalois.AutomorphicHeckeAnalysis.CasselmanShalikaUnderLanglands.CasselmanShalikaInertOfLocalLanglands
-  exact fun _ => ArtinGaloisProofs.CasselmanShalikaJacobiTrudi.csin

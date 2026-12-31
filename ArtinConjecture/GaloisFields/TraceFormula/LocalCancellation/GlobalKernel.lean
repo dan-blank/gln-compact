@@ -76,20 +76,6 @@ def InertLocalIdentityData (g : GlobalChoices k) (n r' : ℕ) (M : ℝ) (v : (pl
     L = ∑ i, cf i * Li i ∧ L' = ∑ i, cf i * Li' i
 end pkg
 
-def SliceClassGlobalKernel {k : Fld} [NumberField k] [IsCMField k] {k' L K : Fld} [NumberField K] [NumberField L] {hS : Setting k k' L K}
-    (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants) (g : GlobalChoices k) (n : ℕ) (O : ℝ) (κ : ℕ) (Tw : Tower2 k)
-    (S : Sys T Tw n gc g κ O) (M : ℝ) (r' : ℕ) : Prop :=
-  ∀ (P : Finset (places k).V) v (D D' : FiniteLocalData g n), v ∈ P → D.IsAdmissibleLocalData₂ → D'.IsAdmissibleLocalData₂ → (∀ w ≠ v, D.AgreeAtPlace₂ D' w) →
-    ArtinGalois.AutomorphicHeckeAnalysis.BoundedLocalFactor.Bdd v D → ArtinGalois.AutomorphicHeckeAnalysis.BoundedLocalFactor.Bdd v D' → ∀ c : Cf (base T) (r' + 1),
-    ∀ (Sg Sg' : ValuationSlice k → Finset (RamanujanSelberg.Pl k)) (ν ν' : ValuationSlice k → Measure (ArtinGalois.Pair.Dat k)) (d d' : ValuationSlice k → ArtinGalois.Pair.Dat k → ℂ),
-    HasSummableSliceSpectralData g (r' + 1) (S.Φa * D.Φ) M P Sg ν d → HasSummableSliceSpectralData g (r' + 1) (S.Φa * D'.Φ) M P Sg' ν' d' →
-    ∃ (Sg₀ : ValuationSlice k → Finset (RamanujanSelberg.Pl k)) (ν₀ : ValuationSlice k → Measure (ArtinGalois.Pair.Dat k)) (κ₀ LD LD' : ValuationSlice k → ArtinGalois.Pair.Dat k → ℂ),
-      SliceSum T P v c Sg ν d Sg₀ ν₀ (fun u x => κ₀ u x * LD u x) ∧
-      SliceSum T P v c Sg' ν' d' Sg₀ ν₀ (fun u x => κ₀ u x * LD' u x) ∧
-      ∀ u, ∀ᵐ x ∂ν₀ u, ∃ St : RamanujanSelberg.RealIsobaricSum k, IsDatumOfIsobaricSum (Sg₀ u) (r' + 1) St x ∧
-        (∀ h : (places k).split v, SplitLocalIdentityData g n r' M v h D D' St (LD u x) (LD' u x)) ∧
-        (∀ h : ¬ (places k).split v, InertLocalIdentityData g n r' M v h D D' St (LD u x) (LD' u x))
-
 section lem
 variable {k : Fld} [NumberField k] [IsCMField k]
 
@@ -118,70 +104,6 @@ theorem isPt_of {k' L K : Fld} [NumberField K] [NumberField L] {hS : Setting k k
   exact (ht w hw).2 j hj
 end lem
 
-
-theorem crossIdentity_of_globalKernel {k : Fld} [NumberField k] [IsCMField k] {k' L K : Fld} [NumberField K] [NumberField L]
-    {hS : Setting k k' L K} {T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS} {gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants} {g : GlobalChoices k} {n : ℕ} {O : ℝ} {κ : ℕ}
-    {Tw : Tower2 k} {S : Sys T Tw n gc g κ O} {M : ℝ} {r' : ℕ} (hB : ArtinGalois.BaseChangeLemmaOfInputs.LocalWhittakerBounds₂) (hW : ArtinGalois.AutomorphicHeckeAnalysis.BoundedLocalFactor.PerPlaceLocalIdentityUnitary)
-    (hr : 2 * (r' + 1) < 2 * n + 1) (hK : SliceClassGlobalKernel T gc g n O κ Tw S M r') : SliceClassCrossIdentity T gc g n O κ Tw S M (r' + 1) := by
-  intro P v D D' hv hD hD' hA hb hb' hM hM' c Sg Sg' ν ν' d d' hok hok'
-  obtain ⟨Sg₀, ν₀, κ₀, LD, LD', hs, hs', hloc⟩ := hK P v D D' hv hD hD' hA hb hb' c Sg Sg' ν ν' d d' hok hok'
-  refine ⟨Sg₀, ν₀, fun u x => κ₀ u x * LD u x, fun u x => κ₀ u x * LD' u x, hs, hs', fun u => ?_⟩
-  filter_upwards [hloc u] with x hx
-  obtain ⟨St, hX, hSp, hIn⟩ := hx
-  intro G
-  apply lift_cross
-  intro t ht
-  have hpt : IsPt c t St := isPt_of hX ht
-  suffices key : MvC T g n (r' + 1) M v D' c t * LD u x = MvC T g n (r' + 1) M v D c t * LD' u x by
-    linear_combination κ₀ u x * key
-  have hodd : Odd (2 * n + 1) := odd_two_mul_add_one n
-  by_cases h : (places k).split v
-  · obtain ⟨a, ε, rr, σ₁, σ₂, σb, ω₁, ω₂, V, Nn, cf, W₁, W₂, Li, Li', ω, ω', E, E', hL, hP1, hP2, hTr, hg1, hg2, hx1,
-      hx2, hc1, hc2, hV, hVc, hVm, hH, hH', hT, hU, hlev, hu, hT', hU', hlev', hu', hWs, hLD, hLD'⟩ := hSp h
-    have e1 : MvC T g n (r' + 1) M v D c t = Classical.choose ((hM c t).1 h) := by
-      unfold MvC; rw [dif_pos h, dif_pos ((hM c t).1 h)]
-    have e2 : MvC T g n (r' + 1) M v D' c t = Classical.choose ((hM' c t).1 h) := by
-      unfold MvC; rw [dif_pos h, dif_pos ((hM' c t).1 h)]
-    have sp1 := Classical.choose_spec ((hM c t).1 h) St hpt a ε rr hL σ₁ σb σ₂ hP1 hP2 hTr ω E hT hU
-    have sp2 := Classical.choose_spec ((hM' c t).1 h) St hpt a ε rr hL σ₁ σb σ₂ hP1 hP2 hTr ω' E' hT' hU'
-    obtain ⟨-, hNK, hNKy, -⟩ := g.hs v h
-    obtain ⟨cc, M₀, hA55⟩ := (hW _ _ g.G (2 * n) r' hodd hr).2 (g.Qs v h) a ε rr hL hNK hNKy
-    obtain ⟨pa, pb, hγ⟩ := hB.l5s _ _ g.G (g.Qs v h) r' σ₁ σ₂ hg1 hg2
-    have hci : ∀ i, Li i * Classical.choose ((hM' c t).1 h) = Li' i * Classical.choose ((hM c t).1 h) := by
-      intro i
-      obtain ⟨hW1, hW2, hsp1, hsp2, hJ, hJ'⟩ := hWs i
-      have h1 := hA55 ω (D.Φs v h) E hT hU hu σ₁ σ₂ ω₁ ω₂ hg1 hg2 hx1 hx2 hc1 hc2 V hV hVc hVm hH pa pb hγ hlev
-        (W₁ i) hW1 (W₂ i) hW2 hsp1 hsp2
-      have h2 := hA55 ω' (D'.Φs v h) E' hT' hU' hu' σ₁ σ₂ ω₁ ω₂ hg1 hg2 hx1 hx2 hc1 hc2 V hV hVc hVm hH' pa pb hγ hlev'
-        (W₁ i) hW1 (W₂ i) hW2 hsp1 hsp2
-      have hc := cross_split (g.Qs v h) hγ.1 h1 h2 hJ.summable hJ'.summable sp1 sp2
-      rw [hJ.tsum_eq, hJ'.tsum_eq] at hc
-      exact hc
-    rw [e1, e2, hLD, hLD', Finset.mul_sum, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    linear_combination cf i * hci i
-  · obtain ⟨a, ε, rr, lam, σ', ωP, V, Nn, cf, W', Li, Li', ω, ω', E, E', hL, hlam, hlam0, hP, hg, hx, hc, hV, hVc,
-      hVm, hH, hH', hT, hU, hlev, hu, hT', hU', hlev', hu', hWs, hLD, hLD'⟩ := hIn h
-    have e1 : MvC T g n (r' + 1) M v D c t = Classical.choose ((hM c t).2 h) := by
-      unfold MvC; rw [dif_neg h, dif_pos ((hM c t).2 h)]
-    have e2 : MvC T g n (r' + 1) M v D' c t = Classical.choose ((hM' c t).2 h) := by
-      unfold MvC; rw [dif_neg h, dif_pos ((hM' c t).2 h)]
-    have sp1 := Classical.choose_spec ((hM c t).2 h) St hpt a ε rr hL σ' hP ω E hT hU
-    have sp2 := Classical.choose_spec ((hM' c t).2 h) St hpt a ε rr hL σ' hP ω' E' hT' hU'
-    obtain ⟨-, hNK, hNKy, -⟩ := g.hi v h
-    obtain ⟨cc, j, M₀, hA55⟩ := (hW _ _ g.G (2 * n) r' hodd hr).1 (g.Qi v h) a ε rr lam hL hlam hNK hNKy
-    obtain ⟨pa, pb, hγ⟩ := hB.l5 _ _ g.G (g.Qi v h) r' σ' hg
-    have hci : ∀ i, Li i * Classical.choose ((hM' c t).2 h) = Li' i * Classical.choose ((hM c t).2 h) := by
-      intro i
-      obtain ⟨hWm, hsp, hJ, hJ'⟩ := hWs i
-      have h1 := hA55 ω (D.Φi v h) E hT hU hu σ' ωP hg hx hc pa pb hγ V hV hVc hVm hH hlev (W' i) hWm hsp
-      have h2 := hA55 ω' (D'.Φi v h) E' hT' hU' hu' σ' ωP hg hx hc pa pb hγ V hV hVc hVm hH' hlev' (W' i) hWm hsp
-      have hc' := cross_inert (g.Qi v h) hlam0 hγ.1 h1 h2 hJ.summable hJ'.summable sp1 sp2
-      rw [hJ.tsum_eq, hJ'.tsum_eq] at hc'
-      exact hc'
-    rw [e1, e2, hLD, hLD', Finset.mul_sum, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    linear_combination cf i * hci i
 
 theorem pre7_big (B₁ B₂ : B7)
     (h : ∀ (k : Fld) [NumberField k] [IsCMField k] (k' L K : Fld) [NumberField K] [NumberField L]

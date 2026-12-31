@@ -144,15 +144,10 @@ abbrev Tor (N : ℕ) : Type := Fin N → S.H
 
 def sum (χ : Fin N → F.G →* M) : S.Tor N →* M :=
   ∏ i, (S.desc (χ i)).comp (S.art.toMonoidHom.comp (Pi.evalMonoidHom _ i))
-def snoc (ρ : S.Tor N →* M) (χ : F.G →* M) : S.Tor (N + 1) →* M :=
-  ρ.comp (MonoidHom.pi fun i => Pi.evalMonoidHom _ i.castSucc) *
-    (S.desc χ).comp (S.art.toMonoidHom.comp (Pi.evalMonoidHom _ (Fin.last N)))
-
 def IsFamily (I : S.primes → Finset (Fin N)) : Prop := ∃ r, 0 < r ∧ r < N ∧ ∀ v, (I v).card = r
 def torusElementOfFamily (I : S.primes → Finset (Fin N)) : S.H →* S.Tor N := MonoidHom.pi fun i => (S.part {v | i ∈ I v}).toMonoidHom
 def Contributes (δ : S.Tor N → M) (I : S.primes → Finset (Fin N)) : Prop := S.IsFamily I ∧ ∀ a ∈ S.U, δ (S.torusElementOfFamily I a) = 1
 def IsInterior (δ : S.Tor N → M) : Prop := ∀ I, ¬ S.Contributes δ I
-def IsRegular (δ : S.Tor N → M) : Prop := ∀ I, S.Contributes δ I → ∀ u v, I u = I v
 def perm (v : S.primes) (s : Equiv.Perm (Fin N)) : S.Tor N →ₜ* S.Tor N where
   toFun t i := S.part {v}ᶜ (t i) * S.part {v} (t (s⁻¹ i))
   map_one' := funext fun _ => by simp

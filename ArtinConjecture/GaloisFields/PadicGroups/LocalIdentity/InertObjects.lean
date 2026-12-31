@@ -77,7 +77,4 @@ end QL
 
 open QL
 
-def absMinor {G : Glob F k} (Q : QL G) {n : ℕ} (s : Matrix (Fin n) (Fin n) Q.x.K) (r : ℕ) (hr : r ≤ n) : ℝ :=
-  ‖ArtinGalois.KA.lowMinor s r hr‖
-
 end ArtinGalois.EllipticWhittakerLocal

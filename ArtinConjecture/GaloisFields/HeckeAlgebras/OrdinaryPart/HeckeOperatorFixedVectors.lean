@@ -74,15 +74,6 @@ theorem star_smul {g : GeneralLinearSucc x m} (hf : Finite (ConjugateSubgroupQuo
   rw [star_eq_cosetSum, star_eq_cosetSum, ConjugateQuotientSum, ConjugateQuotientSum, smul_finsum]
   simp
 
-def HeckeLinearMap : σ.V →ₗ[ℂ] σ.V where
-  toFun := hkJ σ m χ (lp j ϖ : GeneralLinearSucc x m)
-  map_add' v w := by
-    rw [heckeOperator_eq_sum_orbit hχ hj, heckeOperator_eq_sum_orbit hχ hj, heckeOperator_eq_sum_orbit hχ hj, ← Finset.sum_add_distrib]
-    exact Finset.sum_congr rfl fun δ hδ => by rw [star_add (finite_QN_of_mem_Ob hχ hj hδ), smul_add]
-  map_smul' a v := by
-    rw [heckeOperator_eq_sum_orbit hχ hj, heckeOperator_eq_sum_orbit hχ hj, Finset.smul_sum]
-    exact Finset.sum_congr rfl fun δ hδ => by rw [star_smul (finite_QN_of_mem_Ob hχ hj hδ), smul_comm]; rfl
-
 theorem heckeOperator_eq_sum_pairs (v : σ.V) [∀ δ : ↥(LeviElementOrbit hχ hj), Fintype (ConjugateSubgroupQuotient (NN x m) δ.1.out)] :
     hkJ σ m χ (lp j ϖ : GeneralLinearSucc x m) v = ∑ p : (Σ δ : ↥(LeviElementOrbit hχ hj), ConjugateSubgroupQuotient (NN x m) δ.1.out), F1 σ χ v ⟨p.1.1, p.2⟩ := by
   rw [heckeOperator_eq_sum_orbit hχ hj, Fintype.sum_sigma, ← Finset.sum_coe_sort]

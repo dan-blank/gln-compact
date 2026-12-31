@@ -22,5 +22,4 @@ def HeckeFaithfulPolynomialAction : Prop := ForAllLevelComparisonData fun {B} D 
     (∀ y, IsBlockWeylInvariant y → ρ (setIndicatorFun (LevelSubgroup D 0 cc : Set (FiniteAdelicGL₁₁ D))) y = ∑ τ ∈ T, rename (placewisePermutation τ) y) ∧
     (∀ f, InGeneratedHeckeAlgebra (LevelSubgroup D n cc) (convolutionAlgebraGenerators D c n 𝔞 cc) f → (∀ y, IsBlockWeylInvariant y → ρ f y = 0) → f = 0)
 def ConvolutionIdentityOfFaithful : Prop := LocPosEx → HeckeFaithfulPolynomialAction → ConvolutionIdentityAtQOne
-def FaithfulActionOfLocalBijection : Prop := ArtinGalois.ParahoricJacquetModule.ParahoricHeckeRestrictionBijective → LocPosEx → HeckeFaithfulPolynomialAction
 end ArtinGalois.Fam

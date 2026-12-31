@@ -1,5 +1,4 @@
 import ArtinConjecture.GaloisFields.LFunctions.StripIdentity.Measurability
-import ArtinConjecture.GaloisFields.Statements.LocalMeans.StripIdentity
 import ArtinConjecture.GaloisFields.GaloisRepresentations.Determinants.LocalEquality
 import ArtinConjecture.GaloisFields.LFunctions.EpsilonFactors.ContragredientParameter
 import ArtinConjecture.GaloisFields.AutomorphicForms.SystemCentralCharacter.DeterminantOne
@@ -11,7 +10,7 @@ open scoped Classical
 noncomputable section
 namespace ArtinGaloisProofs.StripRatioFactors
 open ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities ArtinGalois.AsaiFamilyMasses ArtinGalois.SliceCentralCharacter ArtinGalois.EllipticWhittakerLocal DworkFamily.St ArtinGalois.FieldTowers ArtinGalois.AW ArtinGalois.PW ArtinGalois.AW.Places ArtinGalois.BaseChangeLemmaOfInputs ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par
-open ArtinGalois.AutomorphicHeckeAnalysis.L8 ArtinGalois.AutomorphicHeckeAnalysis.LocalMeanUniqueness ArtinGalois.AutomorphicHeckeAnalysis.LocalIdentityAndLimit ArtinGalois.AutomorphicHeckeAnalysis.LocalIdentityInputs ArtinGalois.AutomorphicHeckeAnalysis.FamilyMeanLocalValue ArtinGalois.AutomorphicHeckeAnalysis.LocalValueStripIdentity
+open ArtinGalois.AutomorphicHeckeAnalysis.L8 ArtinGalois.AutomorphicHeckeAnalysis.LocalMeanUniqueness ArtinGalois.AutomorphicHeckeAnalysis.LocalIdentityAndLimit ArtinGalois.AutomorphicHeckeAnalysis.FamilyMeanLocalValue ArtinGalois.AutomorphicHeckeAnalysis.LocalValueStripIdentity
 
 theorem smul_unitary {N : ℕ} (z : ℂ) (hz : ‖z‖ = 1) (U : Matrix (Fin N) (Fin N) ℂ)
     (hU : U ∈ Matrix.unitaryGroup (Fin N) ℂ) : z • U ∈ Matrix.unitaryGroup (Fin N) ℂ := by

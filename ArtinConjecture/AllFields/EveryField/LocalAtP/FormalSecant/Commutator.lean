@@ -73,21 +73,4 @@ theorem commutator (Φ : ∀ S : ArtinLocalAlgebra κ, (Fin 9 → S) → S) (nat
   simp only [comp_vec, comp_nil, map_zero, pow_one]
   rw [key (J hr) (J hs) ht (J ha) hb (J hy), key (J hr) (J hs) ht z hb (J hy)]
 
-theorem of_product (D : ∀ S : ArtinLocalAlgebra κ, S → S → S → S)
-    (nat : ∀ (S R : ArtinLocalAlgebra κ) (f : S →ₐ[κ] R) (t ζ y : S), t ^ 2 = 0 → ζ ^ 2 = 0 → y ^ 2 = 0 → D R (f t) (f ζ) (f y) = f (D S t ζ y))
-    (van : ∀ (S : ArtinLocalAlgebra κ) (a b ζ y : S), a ^ 2 = 0 → b ^ 2 = 0 → ζ ^ 2 = 0 → y ^ 2 = 0 → D S (a * b) ζ y = 0)
-    {t ζ y : S} (ht : t ^ 2 = 0) (hζ : ζ ^ 2 = 0) (hy : y ^ 2 = 0) : D S t ζ y = 0 := by
-  obtain ⟨p, _, H⟩ := exists_poly (IsSquareZeroFamily.rep κ fun _ : Fin 3 => False) (fun S v => D S (v 0) (v 1) (v 2))
-    (fun S R f v h => nat S R f _ _ _ (h.1 _) (h.1 _) (h.1 _)) (X 0) 0 fun S R f v h e _ => by
-      rw [aeval_X] at e
-      simpa only [e, mul_zero] using van R 0 0 _ _ (by simp) (by simp) ((h.map f).1 1) ((h.map f).1 2)
-  have B {S : ArtinLocalAlgebra κ} {t ζ y : S} (ht : t ^ 2 = 0) (hζ : ζ ^ 2 = 0) (hy : y ^ 2 = 0) : D S t ζ y = t * aeval ![0, ζ, y] p := by
-    rw [mul_aeval p t _ ![t, ζ, y] (by entries)]
-    simpa using H S ![t, ζ, y] (by simp [IsSquareZeroFamily, Fin.forall_fin_succ, ht, hζ, hy])
-  rw [B ht hζ hy]
-  refine mul_eq_zero_of_right _ (cancel₂ 1 fun R j a b (ha : a ^ 2 = 0) hb => ?_)
-  have J {a : S} (h : a ^ 2 = 0) : j a ^ 2 = 0 := by rw [← map_pow, h, map_zero]
-  simp only [hom_aeval, comp_vec, comp_nil, map_zero, pow_one, mul_zero]
-  rw [← B (by simp [mul_pow, ha]) (J hζ) (J hy), van _ _ _ _ _ ha hb (J hζ) (J hy)]
-
 end ArtinAllFields.EF.LocalAtP.Form

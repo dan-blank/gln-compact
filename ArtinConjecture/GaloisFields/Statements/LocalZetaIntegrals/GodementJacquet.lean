@@ -26,26 +26,9 @@ def GodementJacquetInJPSSSpan : Prop := AllL fun _ x n σ _ B μ _ => 2 ≤ n �
 def JPSSInGodementJacquetSpan : Prop := AllL fun _ x n σ _ B μ _ => 2 ≤ n → ∀ D : Ms x, ∀ W ∈ σ.Wh D.ψ,
   ∃ Z ∈ Submodule.span ℂ (Prod.fst '' godementJacquetPairs D μ B), Far Z (RankinSelbergIntegralLowerRank D 0 W fun _ : x.G 1 => 1)
 def GodementJacquetGenericOfJPSS : Prop := LocalCorrespondence.LLC → GodementJacquetInJPSSSpan → JPSSInGodementJacquetSpan → GodementJacquetGeneric
-def LocalBiequivariantFactorisation : Prop := L5 → GodementJacquetGeneric → AllL fun L x n σ τ B μ Φ => ∀ (R : Type) [CommRing R] [Algebra ℂ R] (X : Type)
-  [AddCommGroup X] [Module R X] [Module ℂ X] [IsScalarTower ℂ R X] (ψ : x.Kˣ →* Rˣ) (T : Rˣ) (ϖ : x.Kˣ)
-  (Λ : Fn x n →ₗ[ℂ] σ.V →ₗ[ℂ] σ.V ⊗[ℂ] X) (z : Bool) (H : Polynomial ℂ), Gen R X ψ → (∀ u : x.Kˣ, ‖u.val‖ = 1 → ψ u = 1) →
-  RamanujanSelberg.Unif x.v ϖ → (T : R) = (x.q : ℂ) ^ (((n : ℂ) - 1) / 2) • (ψ ϖ : R) →
-  (∀ s : ℂ, H.eval ((x.q : ℂ) ^ (-s)) = (L.r x n σ).WeilDeligneLFactorInv Φ s) →
-  (∀ φ g a, IsSchwartzVanishingIf z φ → Λ (lt g φ) a = act σ ψ g (Λ φ a) ∧ Λ (rt g φ) a = TensorProduct.map .id
-    ((LinearMap.lsmul R X ((ψ (GeneralLinearGroup.det g) : Rˣ) : R)).restrictScalars ℂ) (Λ φ (σ.π g a))) →
-  ∃ m : X, ∀ φ a b e, IsSchwartzVanishingIf z φ → IsZetaMatrixCoefficient L μ Φ B φ a b e →
-    aeval (T : R) H • TensorProduct.lift ((LinearMap.lsmul ℂ X).comp (B.flip b)) (Λ φ a) =
-      e.sum fun k r => r • ((T ^ k : Rˣ) : R) • m
-def IOp : Prop := LocalCorrespondence.LLC → GodementJacquetGeneric → GodementJacquetUnramified → AllL fun L x n σ τ B μ Φ => (∀ φ a b, IsSchwartzVanishingIf false φ → ∃! e, IsZetaMatrixCoefficient L μ Φ B φ a b e) ∧
-  (μ (RamanujanSelberg.KO x.v n) = 1 → ∀ a b, (∀ k ∈ RamanujanSelberg.KO x.v n, σ.π k a = a) → (∀ k ∈ RamanujanSelberg.KO x.v n, τ.π k b = b) →
-    IsZetaMatrixCoefficient L μ Φ B (fun l => if ∀ i j, ‖l i j‖ ≤ 1 then 1 else 0) a b (Finsupp.single 0 (B a b))) ∧
-  ∀ (D : Ms x) φ a b e e', IsSchwartzVanishingIf false φ → IsZetaMatrixCoefficient L μ Φ B φ a b e → IsZetaMatrixCoefficient L μ Φ B.flip (godementJacquetFourier D φ) b a e' → ∀ s : ℂ,
-    (e'.sum fun k r => r * (x.q : ℂ) ^ (-(k * (1 - s)))) =
-      (L.r x n σ).eps L.ε Φ D.ψ s * e.sum fun k r => r * (x.q : ℂ) ^ (-(k * s))
 def Weak : Prop := LocalCorrespondence.LLC → GodementJacquetGeneric → AllL fun L x n σ τ B μ Φ => Module.finrank ℂ σ.V ≠ 1 → ∀ D : Ms x,
   (∃ (r : ℕ) (φ : Fin r → Fn x n) (a : Fin r → σ.V) (b : Fin r → τ.V) (e : Fin r → ℤ →₀ ℂ),
     (∀ i, IsSchwartzVanishingIf true (φ i) ∧ IsZetaMatrixCoefficient L μ Φ B (φ i) (a i) (b i) (e i)) ∧ ∑ i, e i = Finsupp.single 0 1) ∧
   ∃ (r : ℕ) (φ : Fin r → Fn x n) (a : Fin r → σ.V) (b : Fin r → τ.V) (e : Fin r → ℤ →₀ ℂ),
     (∀ i, IsSchwartzVanishingIf false (φ i) ∧ godementJacquetFourier D (φ i) 0 = 0 ∧ IsZetaMatrixCoefficient L μ Φ B (φ i) (a i) (b i) (e i)) ∧ ∑ i, e i = Finsupp.single 0 1
-def GodementJacquetSphericalOfLLC : Prop := LocalCorrespondence.LLC → GodementJacquetUnramified
 end ArtinGalois.Z

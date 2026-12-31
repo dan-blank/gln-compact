@@ -9,8 +9,6 @@ namespace ArtinGaloisProofs.InducedCharacterIsobaricSum
 open ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par
 open LocalCorrespondence (lf WD)
 
-theorem nrm_zero {x : LocalCorrespondence.LF} (w : x.W) : LocalCorrespondence.LF.nrm 0 w = 1 := by simp [LocalCorrespondence.LF.nrm]
-
 theorem nrm_ne {x : LocalCorrespondence.LF} (s : ℂ) (w : x.W) : LocalCorrespondence.LF.nrm s w ≠ 0 := by
   have hq : (x.q : ℂ) ≠ 0 := by
     simp only [ne_eq, Nat.cast_eq_zero]

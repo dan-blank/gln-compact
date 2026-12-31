@@ -39,9 +39,6 @@ theorem exists_realParameter_of_recAt {π : AutomorphicRepresentation.Rep F n} {
   obtain ⟨b, l, u, e, x, hx, hW, hab, -⟩ := h.1 (InfinitePlace.Completion.ringEquivRealOfIsReal (InfinitePlace.isReal_mk_iff.2 hr))
   exact ⟨_, b, l, u, e, x, hx, hW, fun i hi => (hab i).1 hi, rfl⟩
 
-theorem fin_cast {n m : ℕ} (h : n = m) (ψ : AutomorphicRepresentation.Fam F n) (v : RamanujanSelberg.Pl F) : (h ▸ ψ).fin v = h ▸ ψ.fin v := by
-  subst h; rfl
-
 theorem mkFam (hE : ArtinGalois.AutomorphicParameterComparison.FamilyExistenceComparison) (ψ : AutomorphicRepresentation.Fam F n) (π : AutomorphicRepresentation.Rep F n) (hR : ∀ τ, π.RecAt τ (ψ.inf τ))
     (hu : ∀ᶠ v in cofinite, (ψ.fin v).Unr)
     (hc : ∀ τ P, HasComplexParameter₂ (ψ.inf τ) P → HasComplexParameter₂ (ψ.inf ((starRingEnd ℂ).comp τ)) (P.map fun c => (-c.1, c.2))) :
@@ -59,9 +56,6 @@ theorem family_archimedean_classes {φ : Fam F} {ψ : AutomorphicRepresentation.
 theorem family_finite_iso {φ : Fam F} {ψ : AutomorphicRepresentation.Fam F n} (h : n = φ.n) (hX : IsSameParameterFamily φ (h ▸ ψ)) (v : RamanujanSelberg.Pl F) :
     (φ.fin v).Iso (h ▸ ψ.fin v) := by
   subst h; exact hX.1 v
-
-theorem class_of_complexParameter {τ : F →+* ℂ} (hτ : ¬ ArchimedeanWeilGroup.IsRealEmbedding τ) {a : Representation ℂ (ArchimedeanLanglandsParameter.W τ) (Fin n → ℂ)} {P : Multiset (ℤ × ℂ)}
-    (h : HasComplexParameter₂ a P) : Cls a (trC P) := class_traceComplex_of_isC hτ h
 
 theorem exC {τ : F →+* ℂ} {a : Representation ℂ (ArchimedeanLanglandsParameter.W τ) (Fin n → ℂ)} {b l u} (h : ArchimedeanLanglandsParameter.IsOrderedWeightBasis (n := n) a b l u) :
     HasComplexParameter₂ a (Finset.univ.val.map fun i => (l i, u i)) :=

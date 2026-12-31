@@ -97,23 +97,4 @@ theorem complementaryMinor_empty (X : Matrix ι (ι ⊕ ι) A) : complementaryMi
   congr 1
   ext (i | i) (j | j) <;> simp [one_apply, sel]
 
-theorem complementaryMinor_eq {X : Matrix ι (ι ⊕ ι) A} {J : Finset ι} {C : Matrix ι ι A} (h : X * frame J C = 0) :
-    ∃ c, ∀ a, complementaryMinor X a = c * pluckerVector₂ (frame J C) a := by
-  let M := (1 : Matrix (ι ⊕ ι) (ι ⊕ ι) A).submatrix id (complementCoordinate J)
-  have h1 : ∀ (a : ι → ι ⊕ ι) (Y : Matrix (ι ⊕ ι) ι A),
-      (1 : Matrix (ι ⊕ ι) (ι ⊕ ι) A).submatrix a id * Y = Y.submatrix a id := fun a Y => by
-    ext i j; simp only [mul_apply, submatrix_apply, one_apply]; simp [-Fintype.sum_sum_type]
-  obtain ⟨v, hv⟩ : ∃ v, v * (fromCols (frame J C) M).det = 1 := by
-    refine ⟨complementaryMinor ((1 : Matrix (ι ⊕ ι) (ι ⊕ ι) A).submatrix (complementCoordinate J) id) (sel J), ?_⟩
-    rw [complementaryMinor, ← det_mul, fromRows_mul_fromCols]
-    simp only [h1]
-    trans (fromBlocks 1 0 C 1).det
-    · congr 2 <;> ext i j <;> by_cases hi : i ∈ J <;> by_cases hj : j ∈ J <;>
-        simp [M, frame, sel, complementCoordinate, hi, hj, one_apply] <;> grind
-    · simp
-  refine ⟨v * (X * M).det, fun a => ?_⟩
-  have : complementaryMinor X a * (fromCols (frame J C) M).det = pluckerVector₂ (frame J C) a * (X * M).det := by
-    rw [complementaryMinor, ← det_mul, fromRows_mul_fromCols, h, det_fromBlocks_zero₂₁, h1, pluckerVector₂]
-  linear_combination v * this - complementaryMinor X a * hv
-
 end ArtinSoluble.R.Divides

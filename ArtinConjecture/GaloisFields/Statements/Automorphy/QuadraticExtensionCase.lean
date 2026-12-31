@@ -1,5 +1,6 @@
 import Mathlib
-import ArtinConjecture.GaloisFields.Statements.Automorphy.UnramifiedCompatibility
+import ArtinConjecture.GaloisFields.Statements.GlobalData.WeightBound
+import ArtinConjecture.GaloisFields.Statements.MainTheorems.ExactToClassical
 import ArtinConjecture.GaloisFields.Statements.ResidualImage.AnticyclotomicExtension
 
 set_option autoImplicit false

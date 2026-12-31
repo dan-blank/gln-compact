@@ -83,8 +83,6 @@ def logLengthCutoffWeight (L : ℝ) (μ : B.P →₀ ℕ) : ℝ := η₀ (Real.l
 def GBd (G : ℂ → ℂ) : Prop := Differentiable ℂ G ∧ (∀ α : ℂ, 0 < α.re → kk α = G α / α) ∧
   ∀ (r : ℕ) (b : ℝ), ∃ K, ∀ α : ℂ, |α.re| ≤ b → ‖G α‖ ≤ K * (1 + ‖α‖) ^ (-(r : ℝ))
 
-lemma norm_line (a t : ℝ) : |t| ≤ ‖(a : ℂ) + t * I‖ := by simpa using Complex.abs_im_le_norm ((a : ℂ) + t * I)
-
 lemma int_G {G : ℂ → ℂ} (hG : GBd G) (σ : ℝ) (hσ : σ ≠ 0) :
     Integrable fun t : ℝ => G (σ + t * I) / ((σ : ℂ) + t * I) := by
   obtain ⟨K, hK⟩ := hG.2.2 2 |σ|

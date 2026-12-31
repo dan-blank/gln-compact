@@ -22,10 +22,6 @@ def CoeffTensorSubmodule (E : IntermediateField ℚ_[p] (Qp p)) (M : Type) [AddC
     Submodule ℤ_[p] (Qp p ⊗[ℤ_[p]] M) :=
   Submodule.span ℤ_[p] {x | ∃ e ∈ E, ∃ m : M, x = e ⊗ₜ[ℤ_[p]] m}
 
-def Lat178 : Prop := ∀ k : ℕ, IsAdicComplete (Ideal.span {(p : AinfTruncation p k)}) (AinfTruncation p k) ∧
-  (∀ a : AinfTruncation p k, (p : AinfTruncation p k) * a = 0 → a = 0) ∧
-  ∀ b : BdRPlus p, ∃ (m : ℕ) (a : Ainf p), (p : BdRPlus p) ^ m * b - ainfToBdRPlus p a ∈ ThetaKernelPower p k
-
 def Eis178 : Prop :=
   7 ≤ p → ∀ (f n : ℕ) (zr : Roots p) (O : Type) [CommRing O] [Algebra (Polynomial ℤ_[p]) O]
     (ιO : O →+* Qp p), IsLayer p O f n zr ιO → 1 ≤ n →
@@ -59,8 +55,6 @@ def Lim178 : Prop := ∀ (E : IntermediateField ℚ_[p] (Qp p)), FiniteDimension
 end
 end ArtinGalois.BdRPlusMapByLevels
 namespace ArtinGalois.PadicHodgeTateDualityStatements
-def Lat178C : Prop := ∀ (q : ℕ) [Fact q.Prime], ArtinGalois.BdRPlusMapByLevels.Lat178 q
-def Eis178C : Prop := ∀ (q : ℕ) [Fact q.Prime], ArtinGalois.BdRPlusMapByLevels.Eis178 q
 def Lvl178C : Prop := ∀ (q : ℕ) [Fact q.Prime], ArtinGalois.BdRPlusMapByLevels.Lvl178 q
 def Lim178C : Prop := ∀ (q : ℕ) [Fact q.Prime], ArtinGalois.BdRPlusMapByLevels.Lim178 q
 def AnnulusLayerToBdRPlusOfLevelsLimit : Prop := Lvl178C → Lim178C → AnnulusLayerToBdRPlusAllPrimes

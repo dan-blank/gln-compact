@@ -39,8 +39,6 @@ def oEp (c : Coef B) : c.O →+* c.Ep where
 theorem oEp_inj (c : Coef B) : Function.Injective (oEp c) := fun a b h => by
   exact Subtype.ext (congrArg (fun z : c.Ep => (z : Ql B.p)) h)
 
-abbrev iE (c : Coef B) : c.Ep →+* Ql B.p := (c.Ep.val : c.Ep →+* Ql B.p)
-
 open ArtinSoluble ArtinSoluble.Iwasawa
 
 section sig

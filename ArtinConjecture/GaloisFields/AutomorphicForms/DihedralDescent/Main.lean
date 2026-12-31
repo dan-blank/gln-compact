@@ -20,11 +20,4 @@ theorem n_join_holds : N_join := by
   obtain ⟨ψ, hψ, hne, hs⟩ := ha
   exact ⟨ψ, hu B D A η hη K1 hK φ1 φ0 h1 d0 ▸ hψ, hne, hs⟩
 
-theorem n_all_holds : N_all := by
-  intro hw hi hd hb hj _ hI hT h0
-  have w := hw hI h0
-  have i := hi hI hT w
-  have d := hd hI hT i
-  exact hj hI hT h0 d fun u => hb hI hT d u
-
 end ArtinGalois.Fam.DescentsExistUnique

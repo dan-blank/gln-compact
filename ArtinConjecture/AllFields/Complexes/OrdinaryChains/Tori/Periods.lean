@@ -171,9 +171,6 @@ theorem IsTr.descend (h : IsTr π c) (e : Q →+ Fin g → ℚ_[p]) (l : Lat L) 
 def ball (X : Type) [NormedAddCommGroup X] [IsUltrametricDist X] {r : ℚ_[p]} (h : r ≠ 0) : OpenAddSubgroup X :=
   IsUltrametricDist.closedBall_openAddSubgroup X (norm_pos_iff.2 h)
 
-theorem mem_ball {X : Type} [NormedAddCommGroup X] [IsUltrametricDist X] {r : ℚ_[p]} {h : r ≠ 0} {x : X} : x ∈ ball X h ↔ ‖x‖ ≤ ‖r‖ :=
-  mem_closedBall_zero_iff
-
 theorem pow_ne (n : ℕ) : (p : ℚ_[p]) ^ n ≠ 0 := pow_ne_zero _ (Nat.cast_ne_zero.2 hp.1.ne_zero)
 
 theorem toZModPow_eq_zero {z : ℤ_[p]} : PadicInt.toZModPow n z = 0 ↔ ‖(z : ℚ_[p])‖ ≤ ‖(p : ℚ_[p]) ^ n‖ := by

@@ -12,6 +12,4 @@ structure IsCyc (H : Subgroup (Γ p)) (n : ℕ) (θ : Γ p → (Qp p)ˣ) : Prop 
   finite : ∃ k : ℕ, ∀ g ∈ H, θ g ^ p ^ k = 1
   cyc : ∃ c, HasCond n c ∧ ∀ g ∈ H, Deg g 0 0 → θ g = c (cyclotomicCharacter (Qp p) p g.toRingEquiv)
 
-noncomputable def size (p n : ℕ) (k : ℤ) : ℝ := √p ^ (n * (1 - 2 * k))
-
 end ArtinSoluble.C.Deep

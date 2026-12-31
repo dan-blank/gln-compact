@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.GammaSpaces.SphericalWittVectors.MooreSpace
 import ArtinConjecture.AllFields.GammaSpaces.SphericalWittVectors.WittLaws
-import ArtinConjecture.AllFields.GammaSpaces.SphericalWittVectors.IdempotentAlgebra
 noncomputable section
 open CategoryTheory
 namespace ArtinAllFields.GammaSpaceModel

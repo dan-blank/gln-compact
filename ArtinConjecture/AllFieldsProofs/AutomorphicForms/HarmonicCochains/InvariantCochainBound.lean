@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.AutomorphicForms.HarmonicCochains.InvariantCochainBoundStatement
 import ArtinConjecture.GaloisFields.GaloisRepresentations.Frobenius.InertiaFrobenius
-import ArtinConjecture.GaloisFields.AutomorphicForms.Weights.WeightLine
 set_option autoImplicit false
 open Matrix Complex
 open scoped Kronecker Matrix.Norms.Operator

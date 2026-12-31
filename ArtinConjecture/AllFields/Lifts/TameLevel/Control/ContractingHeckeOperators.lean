@@ -56,18 +56,6 @@ theorem Pos.exists_reps (h : Pos J U s) : ∃ (I : Type) (_ : Fintype I) (r : I 
 theorem Reps.sum_eq [Fintype I] [Fintype I'] (h : Reps J H s r) (k : Reps J H s r') {F : G → M} (hF : ∀ x, ∀ k ∈ J, F (x * k) = F x) : ∑ i, F (r i * s) = ∑ i, F (r' i * s) :=
   let ⟨e, m⟩ := h.equiv k; Fintype.sum_equiv e _ _ fun i => by rw [← hF (r' _ * s) _ (m i), mul_inv_cancel_left]
 
-theorem Pos.comm (h : Pos J U a) (k : Pos J U s) (c : a * s = s * a) {F : G → M} (hF : ∀ x, ∀ k ∈ J, F (x * k) = F x) :
-    hs J a (fun x => hs J s fun y => F (x * y)) = hs J s fun x => hs J a fun y => F (x * y) := by
-  have i₁ (z x k) (m : k ∈ J) : F (z * (x * k)) = F (z * x) := by rw [← mul_assoc, hF _ k m]
-  have i₂ (s x k) (m : k ∈ J) : (hs J s fun y => F (x * k * y)) = hs J s fun y => F (x * y) := by simpa only [mul_assoc] using hs_left (F := fun y => F (x * y)) (i₁ x) s m
-  obtain ⟨I, _, r, R, e⟩ := h.exists_reps
-  obtain ⟨I', _, r', R', e'⟩ := k.exists_reps
-  rw [e _ (i₂ s), e' _ (i₂ a)]
-  simp only [fun z => e (fun y => F (z * y)) (i₁ z), fun z => e' (fun y => F (z * y)) (i₁ z)]
-  have := (R.mul R' inf_le_right h.1 k.1 h.1.inf).sum_eq (c ▸ R'.mul R inf_le_right k.1 h.1 k.1.inf) hF
-  conv_rhs at this => rw [c]
-  simpa [Fintype.sum_prod_type, mul_assoc] using this
-
 theorem Reps.integral [Fintype I] (R : Reps J (J ⊓ U) s r) (c : IsContracting₂ J U s) {F : G → M} (hF : ∀ x, ∀ k ∈ J, k ∈ U → F (x * k) = F x)
     (fin : (Function.support fun n : U ⧸ J.subgroupOf U => F (s * n.out)).Finite) :
     ∑ᶠ n : U ⧸ J.subgroupOf U, ∑ i, F (n.out * (r i * s)) = ∑ᶠ n : U ⧸ J.subgroupOf U, F (s * n.out) := by

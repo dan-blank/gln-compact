@@ -19,9 +19,6 @@ theorem map_max (hf : Function.Surjective f) : (maximalIdeal B).map f = maximalI
   refine Ideal.mem_map_of_mem f ?_
   exact fun h => hu (h.map f)
 
-theorem max_map_mem (hf : Function.Surjective f) {x : B} (hx : x ∈ maximalIdeal B) : f x ∈ maximalIdeal T :=
-  map_max hf ▸ Ideal.mem_map_of_mem f hx
-
 theorem pow_map (hf : Function.Surjective f) (j : ℕ) : (maximalIdeal B ^ j).map f = maximalIdeal T ^ j := by
   rw [Ideal.map_pow, map_max hf]
 

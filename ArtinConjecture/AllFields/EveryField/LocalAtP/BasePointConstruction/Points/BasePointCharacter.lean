@@ -56,13 +56,6 @@ theorem atP_ker_l_eq_zero (P : Pl D Unit n R') (hev : ∀ i, P.hom O (Ser.X O i)
     ιq_mk P _
   rw [this, hom_uP_l P hev, hl, map_zero, map_zero]
 
-theorem atP_ker_t_eq_zero (P : Pl D Unit n R') (hev : ∀ i, P.hom O (Ser.X O i) = P.co i) (ht : P.t = 0) :
-    (atP (RingHom.ker (P.hom O))).t = 0 := by
-  funext j
-  apply ιq_injective P
-  have : ιq O P ((atP (RingHom.ker (P.hom O))).t j) = algebraMap R' (FractionRing R') (P.hom O ((uP O D Unit n).t j)) :=
-    ιq_mk P _
-  rw [this, hom_uP_t P hev, ht, Pi.zero_apply, Pi.zero_apply, map_zero, map_zero]
 end
 
 theorem charpoly_disc {n : ℕ} {K : Type} [CommRing K] (Q : Pl D Unit n K) (hl : Q.l () = 0) (g : 𝔾 p) :

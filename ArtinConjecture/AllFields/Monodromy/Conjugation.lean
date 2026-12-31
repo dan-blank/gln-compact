@@ -120,9 +120,6 @@ theorem isLink (l : S.IsLink 𝔭) : S'.IsLink (𝔭.comap (push ℤ_[p] h.onCl)
 
 theorem isSeed (s : S.IsSeed ℓ) : S'.IsSeed fun i j => (ℓ i j).comap (push ℤ_[p] h.onCl) := fun j hj =>
   let ⟨i, lt, l, u⟩ := s j hj; ⟨i, lt, h.isLink l, fun k hk z => u k hk (h.zeta_mem.1 z)⟩
-theorem isChain (s : S.IsChain ℓ) : S'.IsChain fun i j => (ℓ i j).comap (push ℤ_[p] h.onCl) := fun i j e => h.zeta_mem.2 (s i j e)
-theorem isStrict (s : S.IsStrict ℓ) : S'.IsStrict fun i j => (ℓ i j).comap (push ℤ_[p] h.onCl) := fun i j e z => s i j e (h.zeta_mem.1 z)
-
 theorem onH_mem_U {a : S'.H} (m : a ∈ S'.U) : h.onH a ∈ S.U := by rw [mem_U, h.art_onH_eq_onCl_art, S'.mem_U.1 m, map_one]
 theorem inv_onH (a : S'.H) : h.inv.onH (h.onH a) = a := by simpa only [onH, inv_inv] using h.inv.onH_inv a
 theorem hasSplitArtinAndInjectiveUnits_conj (hU : S.HasSplitArtinAndInjectiveUnits) : S'.HasSplitArtinAndInjectiveUnits := by
@@ -140,28 +137,7 @@ theorem isSeedPt (hU : S.HasSplitArtinAndInjectiveUnits) (s : S.IsSeedPt 𝔰) :
 theorem near [IsLocalRing R] (hU : S.HasSplitArtinAndInjectiveUnits) {x : Pt O (S.Tor N) R} (hx : S.Near x) : S'.Near (x.pull (torMap N h.onH)) :=
   hx.of_le (Ideal.map_le_iff_le_comap.2 (eis_le_comap h.art_onH_eq_onCl_art (Ideal.le_comap_map (f := x)))) (h.isSeedPt hU hx.seed).seed
 
-def onPrimes (v : S'.primes) : S.primes := ⟨F.prime (g • v.1.place), S.prime_mem_primes.2 ((h.lev _).2 (S'.mem_primes.1 v.2))⟩
 theorem prime_smul_place (w : Place p) : F.prime (g • (F'.prime w).place) = F.prime (g • w) :=
   F.prime_eq_iff.2 ⟨_, (h.fld _).2 (F'.mover_mem w), by rw [mul_smul, inv_smul_smul, mul_smul, mover_smul]⟩
-theorem inv_onPrimes (v : S'.primes) : h.inv.onPrimes (h.onPrimes v) = v :=
-  Subtype.ext ((h.inv.prime_smul_place _).trans (by rw [inv_smul_smul, prime_place]))
-theorem part_onH (V : Set S.primes) (a : S'.H) : S.part V (h.onH a) = h.onH (S'.part (h.onPrimes ⁻¹' V) a) := by
-  rw [← S'.prod_incl_proj a]
-  simp only [map_prod]
-  refine Finset.prod_congr rfl fun v _ => ?_
-  obtain ⟨b, e⟩ : ∃ b, h.onH (S'.incl v (S'.proj v a)) = S.incl (h.onPrimes v) b := ⟨_, S'.lift_incl _ v _⟩
-  rw [e, part, part, lift_incl, lift_incl]
-  by_cases m : h.onPrimes v ∈ V <;> simp [m, e]
-
-omit [PComplete p O] in
-theorem isRegularPt (r : S.IsRegularPt 𝔰) : S'.IsRegularPt (𝔰.comap (push O (torMap N h.onH))) := by
-  rintro I ⟨n, n0, nN, e⟩ le u v
-  have k (a) : S.torusElementOfFamily (I ∘ h.inv.onPrimes) (h.onH a) = torMap N h.onH (S'.torusElementOfFamily I a) := funext fun i =>
-    (h.part_onH _ a).trans (congrArg (fun V => h.onH (S'.part V a)) (Set.ext fun v => by simp [h.inv_onPrimes]))
-  rw [← h.inv_onPrimes u, ← h.inv_onPrimes v]
-  refine r (I ∘ h.inv.onPrimes) ⟨n, n0, nN, fun _ => e _⟩ (augIdeal_le.2 (Set.forall_mem_image.2 fun a ha => ?_)) _ _
-  have := augIdeal_le.1 le _ ⟨_, h.inv.onH_mem_U ha, rfl⟩
-  rwa [Ideal.mem_comap, map_sub, map_one, push_of, ← k, h.onH_inv] at this
-
 end ConjBy
 end ArtinAllFields.Fld.Lev

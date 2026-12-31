@@ -26,26 +26,4 @@ theorem omega_inf_sup_eq_F {D : ArtinGalois.Fam.Datum B} (hD : ArtinGalois.Fam.D
   rw [ArtinGaloisProofs.F0K_psi.app_of_inv h g x e1]
   exact RegularReciprocity.PadicHodgeComparison.mem_gal.1 hh x hx1
 
-theorem mu {D : ArtinGalois.Fam.Datum B} (hyp : ArtinGalois.Fam.F0_join.Hyp) (hD : ArtinGalois.Fam.DatumOf d11 D) :
-    ∀ n, cyc (B.p ^ n) ≤ D.K ⊔ d10.Ω := by
-  have hFD := ArtinGaloisProofs.F0K_psi.F_le_and_le_omega hD
-  have h2p : 2 < B.p := by have := B.h7; omega
-  have hcyc : cyc B.p ≤ D.K := by rw [hD.2.1]; unfold Kf; exact le_sup_right
-  exact hyp.2.2.2.2.2 B.p D.F D.K d10.Ω h2p inferInstance hFD.2 hcyc
-    (fun F1 h1 h2 h3 F2 h4 => (d10.hΩ.2.2.2.2.2 F1 (hFD.1.trans h1) h2 h3).1 F2 h4)
-
 end ArtinGaloisProofs.F0K_gal
-
-theorem ArtinGalois.Fam.F0_join.pGal_holds : ArtinGalois.Fam.F0_join.GaloisAndPlaceProperties := by
-  unfold ArtinGalois.Fam.F0_join.GaloisAndPlaceProperties
-  intro hyp B d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 _ D hD
-  exact ⟨ArtinGaloisProofs.F0K_gal.stab_K hD, ArtinGaloisProofs.F0K_gal.cop_K hD, ArtinGaloisProofs.F0K_gal.finiteDimensional_F_sup_Mt D,
-    fun a e he => ArtinGaloisProofs.F0K_gal.onto hyp hD a e he, ArtinGaloisProofs.F0K_gal.totallyReal_F_sup_Mt hyp hD,
-    fun P hP => ArtinGaloisProofs.F0K_gal.unr_K hD P hP, fun P hP => ArtinGaloisProofs.F0K_gal.spl_K hD P hP,
-    fun P hP => ArtinGaloisProofs.F0K_gal.small hyp hD P hP, ArtinGaloisProofs.F0K_gal.omR hyp hD⟩
-
-theorem ArtinGalois.Fam.F0_join.pOm_holds : ArtinGalois.Fam.F0_join.POm := by
-  unfold ArtinGalois.Fam.F0_join.POm
-  intro hyp B d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 _ D hD
-  exact ⟨(ArtinGaloisProofs.F0K_psi.F_le_and_le_omega hD).2, ArtinGaloisProofs.F0K_gal.omega_inf_sup_eq_F hD, d10.hΩ.2.2.1,
-    fun g hg => d10.hΩ.2.1 g (RegularReciprocity.PadicHodgeComparison.gal_anti (ArtinGaloisProofs.F0K_psi.F_le_and_le_omega hD).1 hg), ArtinGaloisProofs.F0K_gal.mu hyp hD⟩

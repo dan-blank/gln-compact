@@ -4,12 +4,6 @@ open CategoryTheory Matrix
 open scoped Classical
 noncomputable section
 namespace ArtinGalois.Fam
-section tr
-variable {R : Type} [CommRing R] {X : CochainComplex (ModuleCat R) ℕ} {ι κ Ω : Type}
-  {Uops : ι → (X ⟶ X)} {Nops : κ → (X ⟶ X)} {opX : Ω → (X ⟶ X)} {rk rkP : ℕ → ℕ}
-  {d : ∀ i, Matrix (Fin (rk (i + 1))) (Fin (rk i)) R} {dd : ∀ i, d (i + 1) * d i = 0}
-  {dP : ∀ i, Matrix (Fin (rkP (i + 1))) (Fin (rkP i)) R} {ddP : ∀ i, dP (i + 1) * dP i = 0}
-end tr
 variable {B : Base} {D : Datum B} {c : Coef B}
 def MinRed : Prop := ∀ (A : Type) [CommRing A] (rk : ℕ → ℕ) (d : ∀ i, Matrix (Fin (rk (i + 1))) (Fin (rk i)) A)
   (dd : ∀ i, d (i + 1) * d i = 0), (∃ m, ∀ i, m < i → rk i = 0) →
@@ -133,6 +127,5 @@ def SummandModelIndependentOfLevel : Prop := ∀ (B : Base) (D : Datum B) (c : C
       SpecAtMc W0 πU n 𝔞 rk d dd t ht cc → SpecAtMc W0 πU n 𝔞 rk d dd t ht (cc + 1)
 def LocalMinimalModelOfReduction : Prop := FinModelM → Sum3 → SummandModelIndependentOfLevel → MinRed → LocalMinimalModelExists
 def FiniteModelOfFiniteCochains : Prop := OpsIn2 → OpenFin → FinCc → FinModelM
-def Sum3N : Prop := OpsIn2 → GalStabIn → OpenFin → FinCc → Sum3
 def LevelComparisonOfInclusion : Prop := OpsIn2 → GalStabIn → LevIncl → FinCc → UCommP → SummandModelIndependentOfLevel
 end ArtinGalois.Fam

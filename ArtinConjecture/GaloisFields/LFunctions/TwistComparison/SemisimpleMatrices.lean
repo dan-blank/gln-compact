@@ -93,8 +93,6 @@ def weilRepresentationKernel {ι : Type*} [Fintype ι] [DecidableEq ι] (ρ : x.
     have : ρ a⁻¹ * ρ a = 1 := by rw [← map_mul, inv_mul_cancel, map_one]
     rwa [ha, mul_one] at this
 
-theorem isOpen_weilRepresentationKernel {n : ℕ} (V : WD x n) : IsOpen (weilRepresentationKernel V.ρ : Set x.W) := V.smooth
-
 def ch (c : WD x 1) (w : x.W) : ℂ := c.ρ w 0 0
 
 theorem rank_one_character_mul (c : WD x 1) (w w' : x.W) : ch c (w * w') = ch c w * ch c w' := by
@@ -147,7 +145,6 @@ def weilDeligneTwistByChar {n : ℕ} (V : WD x n) (c : WD x 1) : WD x n where
     rw [this]; exact Module.End.IsSemisimple_smul _ (V.ss w)
 
 theorem weilDeligneTwistByChar_rho {n : ℕ} (V : WD x n) (c : WD x 1) (w : x.W) : (weilDeligneTwistByChar V c).ρ w = ch c w • V.ρ w := rfl
-theorem weilDeligneTwistByChar_N {n : ℕ} (V : WD x n) (c : WD x 1) : (weilDeligneTwistByChar V c).N = V.N := rfl
 theorem weilDeligneTwistByChar_tr {n : ℕ} (V : WD x n) (c : WD x 1) : (weilDeligneTwistByChar V c).tr = c.tr * V.tr := by
   funext w; simp [WD.tr, weilDeligneTwistByChar_rho, trace_eq_rank_one_character, Matrix.trace_smul]
 

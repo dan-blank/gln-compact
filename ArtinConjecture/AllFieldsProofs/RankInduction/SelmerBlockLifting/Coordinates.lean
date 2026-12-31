@@ -63,11 +63,6 @@ theorem blockJoin_add (C : Cut n) (a₁ b₁ : MatrixVectorAlgebra C.k R) (a₂ 
   · simp only [jn, MatrixVectorAlgebra.mk_y, MatrixVectorAlgebra.add_y, Matrix.of_apply, Matrix.add_apply]; split_ifs <;> simp
   · simp only [jn, MatrixVectorAlgebra.mk_u, MatrixVectorAlgebra.add_u, Pi.add_apply]; split_ifs <;> simp
 
-theorem blockJoin_sub (C : Cut n) (a₁ b₁ : MatrixVectorAlgebra C.k R) (a₂ b₂ : MatrixVectorAlgebra C.k' R) : jn C (a₁ - b₁) (a₂ - b₂) = jn C a₁ a₂ - jn C b₁ b₂ := by
-  ext i l
-  · simp only [jn, MatrixVectorAlgebra.mk_y, MatrixVectorAlgebra.sub_y, Matrix.of_apply, Matrix.sub_apply]; split_ifs <;> simp
-  · simp only [jn, MatrixVectorAlgebra.mk_u, MatrixVectorAlgebra.sub_u, Pi.sub_apply]; split_ifs <;> simp
-
 theorem blk_jn₁ (C : Cut n) (a₁ : MatrixVectorAlgebra C.k R) (a₂ : MatrixVectorAlgebra C.k' R) : blk C.c C.k (jn C a₁ a₂) = a₁ := by
   have hck : C.c + C.k ≤ n := by have := C.sum; cases h : C.first <;> simp [Cut.c, h] at * <;> omega
   have hin : ∀ i : Fin (C.k + 1), InCutBlock C (sh C.c i) := fun i => by
@@ -170,11 +165,5 @@ theorem isUnit_gt_of_near_one {m : ℕ} {R K : Type} [CommRing R] [IsLocalRing R
     rw [← map_prod]
     exact IsUnit.map f (Finset.prod_induction _ IsUnit (fun a b ha hb => ha.mul hb) isUnit_one fun i _ => hYd i)
 end Frames
-
-theorem blockJoin_smul {n : ℕ} {R : Type} [CommRing R] (C : Cut n) (r : R) (a₁ : MatrixVectorAlgebra C.k R) (a₂ : MatrixVectorAlgebra C.k' R) :
-    jn C (r • a₁) (r • a₂) = r • jn C a₁ a₂ := by
-  ext i l
-  · simp only [jn, MatrixVectorAlgebra.mk_y, MatrixVectorAlgebra.smul_y, Matrix.of_apply, Matrix.smul_apply, smul_eq_mul]; split_ifs <;> simp
-  · simp only [jn, MatrixVectorAlgebra.mk_u, MatrixVectorAlgebra.smul_u, Pi.smul_apply, smul_eq_mul]; split_ifs <;> simp
 
 end ArtinAllFieldsProofs.BlockJoinCoordinates

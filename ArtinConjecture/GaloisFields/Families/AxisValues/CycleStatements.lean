@@ -31,6 +31,4 @@ def Core : Prop := ∀ (B : Base) (D : Datum B) (A : F0 D) (c : Coef B), InHecke
       (A.ψ ((A.t bl.z)⁻¹ * f⁻¹ * A.t bl.z)).val 0 0 ∈ E ∧ ((η₁ (A.xi ((A.t bl.z)⁻¹ * f⁻¹ * A.t bl.z)) : Ql B.p) ∈ E) ∧
       Odd (v (etp A bl η₁ i)) ∧ ∀ k, k ≠ i → v (etp A bl η₁ k) ≠ v (etp A bl η₁ i)
 
-def N_join : Prop := Core → InertHeckePolyShapeImplication
-def N_Core : Prop := ∀ [CanP], AutomorphicInputs → ArtinGalois.Fam.DescentsExistUnique.WtPsi → Core
 end ArtinGalois.Fam.InertHeckePolyShape

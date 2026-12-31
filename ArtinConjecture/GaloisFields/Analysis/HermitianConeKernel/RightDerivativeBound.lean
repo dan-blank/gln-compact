@@ -6,8 +6,6 @@ noncomputable section
 namespace ArtinGaloisProofs.z6ker
 open ArtinGalois.Z
 
-theorem one_le_inf : (1 : ℕ∞ω) ≤ ∞ := by exact_mod_cast le_top
-
 theorem norm_ofReal_comp {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (L : E →L[ℝ] ℝ) :
     ‖Complex.ofRealCLM.comp L‖ = ‖L‖ := by
   refine le_antisymm ?_ ?_

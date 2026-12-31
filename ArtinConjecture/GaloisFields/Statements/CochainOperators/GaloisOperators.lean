@@ -31,10 +31,8 @@ def GaloisInvariantInverseNebentypus : Prop := ∀ (B : Base) (D : Datum B) (c :
     ∀ v ∈ LevelSubgroup D n cc, inverseNebentypus D c n 𝔞 (gA D a γ v) = inverseNebentypus D c n 𝔞 v
 def GalVRep : Prop := ∀ (B : Base) (D : Datum B) (W0 : BasicWeightData D) (γ : AbsGaloisRat) (hγ : GalK D γ) a P (v : FiniteAdelicGL₁₁ D), AdExt D γ hγ a →
   IsPermV D W0 γ hγ P → ∀ x, P (WeylModulePadicRepresentation (WFb W0) (pPart D v) x) = WeylModulePadicRepresentation (WFb W0) (pPart D (gA D a γ v)) (P x)
-def GaloisOperatorsOfInvariance : Prop := GalCore → AdUniqEx → PermUniqEx → GalStab → GaloisInvariantInverseNebentypus → GalVRep → GaloisOperatorsExistAllBases
 def EUnif : Prop := ∀ (B : Base) (D : Datum B) (j : Fin D.r) (n : ℕ) (w : RamanujanSelberg.Pl D.K), PlaceLiesAbove w (D.q j n) →
   (∃ e : (D.q j n).adicCompletion D.F →+* w.adicCompletion D.K, ∀ x : D.F, e (algebraMap D.F _ x) = baseToCompletion (D := D) w x) ∧
   ∀ e e' : (D.q j n).adicCompletion D.F →+* w.adicCompletion D.K, (∀ x : D.F, e (algebraMap D.F _ x) = baseToCompletion (D := D) w x) →
     (∀ x : D.F, e' (algebraMap D.F _ x) = baseToCompletion (D := D) w x) → Valued.v (e (D.unif j n)) < 1 ∧ e (D.unif j n) = e' (D.unif j n)
-def PositiveOperatorsOfUniformiser : Prop := EUnif → PositiveOperatorsExistAllBases
 end ArtinGalois.Fam

@@ -129,8 +129,4 @@ theorem real_bound (q E K Kc σ : ℝ) (a : ℕ) (S : ℤ) (hq : 1 < q) (hE : 0 
         congr 1
         rw [← div_pow]; congr 1; field_simp
 
-theorem ofReal_mul_le {x y : ℝ≥0∞} {a b : ℝ} (ha : 0 ≤ a) (hx : x ≤ ENNReal.ofReal a) (hy : y ≤ ENNReal.ofReal b) :
-    x * y ≤ ENNReal.ofReal (a * b) := by
-  rw [ENNReal.ofReal_mul ha]; exact mul_le_mul' hx hy
-
 end ArtinGaloisProofs.SplitAbsoluteBound

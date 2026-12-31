@@ -59,9 +59,4 @@ structure IsOrdSol2 {R : Type} [CommRing R] (Z : Set (Place p)) (𝒜 : Subalgeb
 
 variable {D}
 
-theorem IsOrdSol.isPar {R : Type} [CommRing R] {Z : Set (Place p)} {𝒜 : Subalgebra R (Mat n R)} {𝔪 : Ideal R}
-    {𝔠 : Place p → Ideal R} {J : Submodule R (Mat n R)} {c x : 𝔾 p → Mat n R} {σ : Type} {v : σ → Place p}
-    {e : σ → Mat n R} (h : IsOrdSol D Z 𝒜 𝔪 𝔠 J J c x v e) : IsPar D Z 𝔠 J x :=
-  ⟨h.cont, h.res, h.mul, h.pol, h.unr, h.chart⟩
-
 end ArtinAllFieldsProofs.EventuallyFullOrder

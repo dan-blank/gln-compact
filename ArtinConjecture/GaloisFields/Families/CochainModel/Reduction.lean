@@ -23,14 +23,10 @@ def pointwiseReductionHom : Fu D U ρ →+ Fu D U ρ' where
 def qFu : intRep₂ (EquivariantFunctionsRep D U ρ) ⟶ intRep₂ (EquivariantFunctionsRep D U ρ') :=
   Rep.ofHom ⟨intLinearMapOfAddHom (pointwiseReductionHom ρ ρ' qq hq), fun γ => DFunLike.ext _ _ fun f => rfl⟩
 
-theorem qFu_apply (f : Fu D U ρ) (x : FiniteAdelicGL₁₁ D) : ((qFu ρ ρ' qq hq).hom f : Fu D U ρ').1 x = qq (f.1 x) := rfl
-
 variable {r : ℕ} (g : Fin r → FiniteAdelicGL₁₁ D)
 
 def qS (i : Fin r) : intRep₂ (stabRep D U ρ (g i)) ⟶ intRep₂ (stabRep D U ρ' (g i)) :=
   Rep.ofHom ⟨intLinearMapOfAddHom qq, fun s => DFunLike.ext _ _ fun m => hq _ m⟩
-
-theorem qS_hom_apply (i : Fin r) (m : M) : (qS ρ ρ' qq hq g i).hom m = qq m := rfl
 
 variable (hcov : ∀ x : FiniteAdelicGL₁₁ D, ∃ i γ, ∃ u ∈ U, x = iK D γ * g i * u)
   (hdis : ∀ i j γ, ∀ u ∈ U, g j = iK D γ * g i * u → i = j)

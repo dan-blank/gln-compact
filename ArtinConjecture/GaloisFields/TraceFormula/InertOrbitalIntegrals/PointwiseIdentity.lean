@@ -23,8 +23,6 @@ def PtBSt2 : Prop := ∀ (G : Glob F k) (m r' : ℕ), 2 * (r' + 1) < m + 1 →
             conj (Q.inertSuperdiagonalCharacter (Q.uP (m + 1) (r' + 1) j p)) ∂Q.muJ (m + 1) (r' + 1) j) *
           conj (Q.Dy.ψ (cc ⟨l, by omega⟩) : ℂ) ∂Measure.pi fun _ => Q.Dy.dx
 
-def InertPointwiseIdentityAllFields : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k],
-  InertOrbitalIntegrable (F := F) (k := k) → InertOrbitalJointIntegrable (F := F) (k := k) → PtBSt2 (F := F) (k := k)
 def InertStepPosOfPointwiseIdentity : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k],
   PtBSt2 (F := F) (k := k) → InertOrbitalIntegrable (F := F) (k := k) → InertOrbitalJointIntegrable (F := F) (k := k) → InertFactoredStepPos (F := F) (k := k)
 end ArtinGalois.EllipticWhittakerLocal

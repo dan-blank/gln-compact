@@ -25,29 +25,11 @@ theorem ind_smul (c : ℂ) (a : Dat K) : ind F (c • a) = c • ind F a := by
   refine Finset.sum_congr rfl fun w _ => ?_
   split_ifs <;> ring
 
-theorem ind_zero : ind F (0 : Dat K) = 0 := by
-  funext v m; simp [ind_fin]
-
-theorem ind_sub (a b : Dat K) : ind F (a - b) = ind F a - ind F b := by
-  funext v m
-  simp only [Pi.sub_apply, ind_fin, ← Finset.sum_sub_distrib]
-  refine Finset.sum_congr rfl fun w _ => ?_
-  split_ifs <;> ring
-
 theorem ind_star (b : Dat K) : ind F (star b) = star (ind F b) := by
   funext v m
   simp only [Pi.star_apply, ind_fin, star_sum]
   refine Finset.sum_congr rfl fun w _ => ?_
   split_ifs <;> simp [star_mul']
-
-variable (F K) in
-def inductionAddMonoidHom : Dat K →+ Dat F where
-  toFun := ind F
-  map_zero' := ind_zero
-  map_add' := ind_add
-
-theorem ind_list_sum (l : List (Dat K)) : ind F l.sum = (l.map (ind F)).sum :=
-  map_list_sum (inductionAddMonoidHom F K) l
 
 theorem ind_bdd {C : ℝ} {b : Dat K} (hC : 0 ≤ C) (hb : Bdd C b) : Bdd (Module.finrank F K * C) (ind F b) := by
   intro v m
@@ -104,8 +86,6 @@ theorem res_Bd {ϑ : ℝ} {a : Dat F} (ha : Bd ϑ a) : Bd ϑ (res K a) := by
   rw [q_under (F := F) w, ← Real.rpow_natCast, ← Real.rpow_mul (qpos _).le]
   congr 2; push_cast; ring
 
-theorem res_bdd {C : ℝ} {a : Dat F} (ha : Bdd C a) : Bdd C (res K a) := fun _ _ => ha _ _
-
 theorem ind_AE {b b' : Dat K} (h : EqAtAlmostAllPlaces b b') : EqAtAlmostAllPlaces (ind F b) (ind F b') := by
   have h2 : ∀ᶠ v : RamanujanSelberg.Pl F in cofinite, ∀ w : RamanujanSelberg.Pl K, w.under (𝓞 F) = v → ∀ m, 0 < m → b w m = b' w m :=
     RamanujanSelberg.CuspFormVectorClauses.eventually_cofinite_forall_under_eq₂ h
@@ -115,17 +95,6 @@ theorem ind_AE {b b' : Dat K} (h : EqAtAlmostAllPlaces b b') : EqAtAlmostAllPlac
   split_ifs with hd
   · rw [hv w (ArtinGaloisProofs.WeakTransferDataEquality.under_eq hw) _ (Nat.div_pos (Nat.le_of_dvd hm hd) (fd_pos w))]
   · rfl
-
-theorem res_AE {a a' : Dat F} (h : EqAtAlmostAllPlaces a a') : EqAtAlmostAllPlaces (res K a) (res K a') := by
-  have h2 := ArtinGaloisProofs.WeakTransferDataEquality.under_ae (K := K) h
-  filter_upwards [h2] with w hw m hm
-  exact hw _ (Nat.mul_pos (fd_pos (F := F) w) hm)
-
-theorem res_mul (a a' : Dat F) : res K (a * a') = res K a * res K a' := rfl
-theorem res_star (a : Dat F) : res K (star a) = star (res K a) := rfl
-theorem res_add (a a' : Dat F) : res K (a + a') = res K a + res K a' := rfl
-theorem res_sub (a a' : Dat F) : res K (a - a') = res K a - res K a' := rfl
-theorem res_smul (c : ℂ) (a : Dat F) : res K (c • a) = c • res K a := rfl
 
 end two
 

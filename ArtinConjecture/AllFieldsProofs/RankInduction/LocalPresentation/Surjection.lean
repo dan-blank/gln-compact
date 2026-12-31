@@ -42,11 +42,6 @@ def variableInclusion (T : Set (LCo F n)) : Ser O T →ₐ[O] 𝕃 O F n := Ser.
 theorem variableInclusion_X (T : Set (LCo F n)) (a : T) : variableInclusion O T (Ser.X O a) = Ser.X O a.1 :=
   Ser.ev_X (fun _ => Ser.X_mem _) a
 
-variable (O) in
-abbrev incl (L : ∀ v : WildPrime F, LocBasis v.1) : Ser O (Gen (n := n) L) →ₐ[O] 𝕃 O F n := variableInclusion O {a | IsGen L a}
-
-theorem incl_X (L : ∀ v : WildPrime F, LocBasis v.1) (a : Gen (n := n) L) : incl O L (Ser.X O a) = Ser.X O a.1 := variableInclusion_X _ a
-
 omit [Fact p.Prime] in
 theorem hausdorff_of_sq {Q : Type} [CommRing Q] [IsLocalRing Q] (h : maximalIdeal Q ^ 2 = ⊥) : IsHausdorff (maximalIdeal Q) Q :=
   ⟨fun x k => by
@@ -135,10 +130,6 @@ theorem surjective_of_set (L : ∀ v : WildPrime F, LocBasis v.1) {I : Ideal (�
   rw [φ.commutes]
   exact Ideal.Quotient.eq.2 (by rw [eJ, ← neg_sub]; exact neg_mem m)
 
-theorem surjective_gens (L : ∀ v : WildPrime F, LocBasis v.1) {I : Ideal (𝕃 O F n)} (hI : locs O F n ≤ I) [IsCNL (𝕃 O F n ⧸ I)] :
-    Function.Surjective ((Ideal.Quotient.mkₐ O I).comp (incl O L)) :=
-  surjective_of_set L hI {a | IsGen L a} fun _ ha => .inl ha
-
 theorem surjective_pattern (L : ∀ v : WildPrime F, LocBasis v.1) {I : Ideal (𝕃 O F n)} (hI : locs O F n ≤ I) [IsCNL (𝕃 O F n ⧸ I)]
     (free : WildPrime F → Fin (n + 1) → Fin (n + 1) → Prop)
     (hz : ∀ v g (i k : Fin (n + 1)), i ≠ k → ¬ free v i k → Ser.X O (.c v g (.y i k)) ∈ I) :
@@ -152,23 +143,6 @@ theorem surjective_pattern (L : ∀ v : WildPrime F, LocBasis v.1) {I : Ideal (�
   · simp only [not_forall, not_or] at H
     obtain ⟨v, g, i, k, rfl, ne, nf⟩ := H
     exact .inr (hz v g i k ne nf)
-
-theorem tan_eq_of_gens (L : ∀ v : WildPrime F, LocBasis v.1) {I : Ideal (𝕃 O F n)} (hI : locs O F n ≤ I) [IsCNL (𝕃 O F n ⧸ I)]
-    {B : Type} [CommRing B] [Algebra O B] [IsLocalRing B] [AnalyticLocalRing O B] (f : 𝕃 O F n →ₐ[O] B) [IsLocalHom f]
-    {d d' : 𝕃 O F n →ₗ[O] B} (hd : d ∈ Tan f (I : Set (𝕃 O F n))) (hd' : d' ∈ Tan f (I : Set (𝕃 O F n)))
-    (h : ∀ a, IsGen L a → d (Ser.X O a) = d' (Ser.X O a)) : d = d' := by
-  have : IsLocalHom (f.comp (incl O L)) := Rep.local_comp f (incl O L)
-  have e : d ∘ₗ (incl O L).toLinearMap = d' ∘ₗ (incl O L).toLinearMap :=
-    Ser.tan_ext (f.comp (incl O L)) (SerAux.tan_comp hd _) (SerAux.tan_comp hd' _) fun a => by
-      simp only [LinearMap.comp_apply, AlgHom.toLinearMap_apply, incl_X]
-      exact h a.1 a.2
-  refine LinearMap.ext fun x => ?_
-  obtain ⟨r, hr⟩ := surjective_gens L hI (Ideal.Quotient.mk I x)
-  have hx : x - incl O L r ∈ I := Ideal.Quotient.eq.1 hr.symm
-  have k (δ : 𝕃 O F n →ₗ[O] B) (hδ : δ ∈ Tan f (I : Set (𝕃 O F n))) : δ x = δ (incl O L r) := by
-    rw [← sub_eq_zero, ← map_sub]; exact hδ.2 _ hx
-  rw [k d hd, k d' hd']
-  exact LinearMap.congr_fun e r
 
 end
 

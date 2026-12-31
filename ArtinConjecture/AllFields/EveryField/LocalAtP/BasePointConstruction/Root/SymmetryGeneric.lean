@@ -55,8 +55,6 @@ def rootRenameAlgHom (e : Fin (k + 1) ↪ Fin (n + 1)) : RootPowerSeriesRing O k
         MvPowerSeries.algebraMap_apply, MvPowerSeries.algebraMap_apply]
       simp [renameVariablesHom, rename_C] }
 
-theorem rootRenameAlgHom_apply (e : Fin (k + 1) ↪ Fin (n + 1)) (a : RootPowerSeriesRing O k) : rootRenameAlgHom O e a = rootRenameRingHom O e a := rfl
-
 theorem renR_subst_comm {τ : Type} [Finite τ] (e : Fin (k + 1) ↪ Fin (n + 1)) (a : τ → R0 O k)
     (ha : ∀ s, constantCoeff (a s) = 0) (F : MvPowerSeries τ (ResidueField O)) :
     renameVariablesHom O e (subst a F) = subst (fun s => renameVariablesHom O e (a s)) F := by

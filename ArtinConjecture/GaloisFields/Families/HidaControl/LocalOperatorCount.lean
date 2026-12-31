@@ -1,4 +1,5 @@
-import ArtinConjecture.GaloisFields.Families.HidaControl.LocalOperators
+import ArtinConjecture.GaloisFields.Statements.FamilyHypotheses.UnramifiedHeckeOperator
+import ArtinConjecture.GaloisFields.Statements.FamilyHypotheses.LocalHeckeOperator
 import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.CountOperators
 set_option autoImplicit false
 open CategoryTheory Matrix

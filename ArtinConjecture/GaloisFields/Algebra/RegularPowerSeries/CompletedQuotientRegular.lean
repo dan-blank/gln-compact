@@ -71,8 +71,6 @@ lemma completedDiagonalIdeal_eq_map : LocalizedDiagonalIdeal₂ O m f q = (Local
 def eB : CompletionQuotientRing (Localization.AtPrime q) (LocalizedDiagonalIdeal O m f q) ≃+* LocalizedBaseQuotient O m f q :=
   Ideal.quotEquivOfEq (completedDiagonalIdeal_eq_map O m f q).symm
 
-lemma eB_mk_eq_mk (y : BB O m f q) : eB O m f q (Ideal.Quotient.mk _ y) = Ideal.Quotient.mk _ y := rfl
-
 theorem isRegularLocalRing_BB (hs : SpQ O m f q) : IsRegularLocalRing (BB O m f q) := by
   haveI := A_regular O m f q hs
   exact compl_regular (Localization.AtPrime q)

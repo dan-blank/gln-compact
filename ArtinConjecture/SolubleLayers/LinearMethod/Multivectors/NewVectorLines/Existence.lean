@@ -6,15 +6,6 @@ attribute [local irreducible] PS.K0
 variable {p : ℕ} [Fact p.Prime] {K : PField p} [FiniteDimensional ℚ_[p] K] {N : ℕ} {R R' : Type} [CommRing R] [Algebra ℂ_[p] R]
   [CommRing R'] [Algebra ℂ_[p] R'] {Λ : Line K N} {η : Fin N → Kˣ →* Rˣ} {ω ω' : GL (Fin N) K → R}
 
-theorem Line.IsSph.unique (h : Λ.IsSph η ω) (h' : Λ.IsSph η ω') : ω = ω' := by
-  obtain ⟨f, -, -, un, s⟩ := h.line
-  obtain ⟨v, x, E, one, e⟩ := exists_vector h'
-  obtain ⟨a, ha⟩ := un v E
-  have k : ∀ y, f y = f x * v.1 y := fun y => by simp only [ha, Pi.smul_apply, smul_eq_mul] at one ⊢; linear_combination -f y * one
-  refine funext fun g => (isUnit_iff_exists_inv'.2 ⟨a, (congrFun ha x).symm.trans one⟩).mul_right_cancel ?_
-  rw [← s, e, mul_comm]
-  exact (congrArg _ (funext fun _ => k _)).trans (lin_mean Λ ((lv v).lc (x * · * g)) (.mulLeft R (f x))).symm
-
 theorem Line.IsSph.one (h : Λ.IsSph η ω) : ω 1 = 1 := by
   obtain ⟨v, x, E, one, e⟩ := exists_vector h
   simp [e, Line.mean, E.right, one]

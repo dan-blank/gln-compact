@@ -12,8 +12,6 @@ variable {p N : ℕ} [Fact p.Prime] {K A W : Type} [Field K] [NumberField K] [Co
 theorem part_compl_one (x : GA K N) : part T (part Tᶜ x) = 1 := by simp [part_part]
 theorem part_one_compl (x : GA K N) : part Tᶜ (part T x) = 1 := by simp [part_part]
 theorem compl_mul_part (x : GA K N) : part Tᶜ x * part T x = x := ga_ext fun v => by by_cases h : v ∈ T <;> simp [h]
-theorem part_comm (x y : GA K N) : part T x * part Tᶜ y = part Tᶜ y * part T x := ga_ext fun v => by by_cases h : v ∈ T <;> simp [h]
-
 variable (T) in
 structure IsIndAt (π : Submodule A (GA K N → W)) (Hs : Subgroup (GA K N)) (χ : Hs →* Aˣ) : Prop where
   sat : ∀ h, part T h = 1 → h ∈ Hs

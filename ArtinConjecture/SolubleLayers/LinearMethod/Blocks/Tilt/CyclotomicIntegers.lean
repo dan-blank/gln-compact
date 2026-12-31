@@ -162,12 +162,6 @@ theorem unif_root {z : Qp p} {n : ℕ} (h : IsPrimitiveRoot z (p ^ (n + 1))) : U
 
 def Inert (g : Γ p) : Prop := ∀ t ∈ per p (Qp p), g t = t
 
-theorem norm_le_of_unramified {b : Qp p} (h : ∀ g, Inert g → g b = b) (b1 : ‖b‖ < 1) : ‖b‖ ≤ (p : ℝ)⁻¹ := by
-  have e : ‖(p : Qp p)‖ = (p : ℝ)⁻¹ := by rw [norm_natCast_padicAlgClosure, Padic.norm_p]
-  refine e ▸ Unif.norm_le ⟨by simp [hp.out.ne_zero], e ▸ prime_inv_lt_one, fun A _ => dvd_refl (p : A)⟩ ?_ b1
-  rw [← InfiniteGalois.fixedField_fixingSubgroup (fld _)]
-  exact fun g => h g (fun t ht => g.2 ⟨t, IntermediateField.subset_adjoin _ _ (.inr ht)⟩)
-
 theorem approx_cyclo (R : Subring (Qp p)) (hz : ∀ n, ∃ z ∈ R, IsPrimitiveRoot z (p ^ (n + 1))) (ht : ∀ t ∈ per p (Qp p), t ∈ R)
     {b : Qp p} (h : ∀ g, Inert g → chi g = 1 → g b = b) (b1 : ‖b‖ ≤ 1) {ε : ℝ} (e0 : 0 < ε) : ∃ a ∈ R, ‖b - a‖ ≤ ε := by
   choose z zR hz using hz

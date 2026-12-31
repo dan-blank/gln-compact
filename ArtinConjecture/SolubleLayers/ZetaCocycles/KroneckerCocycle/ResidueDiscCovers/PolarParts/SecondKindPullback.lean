@@ -23,12 +23,6 @@ theorem Ch.inter : Ch X V U → Ch X V' U' → Ch X (V ∩ V') (U ∩ U') := by
   obtain ⟨d, a, b⟩ := exists_inter t t' c c'
   exact ⟨_, tors_inf' t t', d, b.symm, a⟩
 
-variable (X n) in
-theorem exists_isChartFibreAndTube : ∃ V U, Ch (n := n) X V U ∧ 0 ∈ U := by
-  have l := X.isLevel_std (n := n)
-  obtain ⟨c, -, h⟩ := X.exists_unit_two l.tors (X.exists_pol l.lat l.tors).choose_spec {0}
-  exact ⟨_, _, ⟨_, l.tors, c, rfl, rfl⟩, by simpa using (co_mem_tube l.tors c 0).2 (h 0 (by simp))⟩
-
 theorem co_mem {L} (t : tors L = X.M n) (c : Chart X.ι L) (y) : X.co y ∈ X.tube c ↔ ‖X.ι (normalisedValue c.H c.θ (emb X.Φ y))‖ = 1 :=
   (co_mem_tube t c y).trans (and_iff_right (t.ge ⟨y, rfl⟩))
 
@@ -38,18 +32,6 @@ theorem isChartFibreAndTube_of_iff {L} (t : tors L = X.M n) (c : Chart X.ι L) (
   refine ⟨L, t, c, ext hV, ext fun x => (dense_co (X := X)).induction_on x ?_ fun y => (hU y).trans (co_mem t c y).symm⟩
   simp only [iff_def]
   exact (isClosed_imp o.2 o'.1).inter (isClosed_imp o'.2 o.1)
-
-theorem Ch.translate (h : Ch X V U) (w) : ∀ᶠ l in fl X w, Ch X ((emb X.Φ l + ·) ⁻¹' V) ((w + ·) ⁻¹' U) := by
-  filter_upwards [(uniform h.tube w).comap X.co] with l hl
-  have cl := h.tube.isClopen
-  obtain ⟨L, hL, c, rfl, rfl⟩ := h
-  have hs := hL.ge ⟨l, rfl⟩
-  obtain ⟨L', o, t, h⟩ := exists_shift c.pol hs
-  have e (x) (hx : x ∈ tors L) : ‖X.ι (normalisedValue c.H (shift c.H (emb X.Φ l) c.θ) x)‖ = ‖X.ι (normalisedValue c.H c.θ (x + emb X.Φ l))‖ := by
-    simp [normalizedValue_shift c.pol.pos.1, c.pol.norm_phase hx hs]
-  refine isChartFibreAndTube_of_iff (t.trans hL) ⟨_, _, o, h _ c.int.mem, fun x hx => (e x (t.le hx)).trans_le (c.int.le _ (add_mem_tors (t.le hx) hs))⟩
-    (cl.preimage (by fun_prop)) (fun z => by simp [shift_apply, Chart.gen, add_comm]) fun y => ?_
-  rw [mem_preimage, add_comm, ← hl, ← map_add, co_mem hL, map_add, ← e _ (hL.ge ⟨y, rfl⟩)]
 
 theorem pol_pull {L₀ H₀ L H} (t₀ : tors L₀ = X.M n') (o₀ : IsPol L₀ H₀) (t : tors L = X.M n) (o : IsPol L H) (A : Matrix n n' k) :
     ∃ L' ≤ L₀, tors L' = X.M n' ∧ IsPol L' (H₀ + pullbackHermitianForm (mat X A) H) ∧ ∀ a ∈ L', mat X A *ᵥ a ∈ L := by
@@ -94,32 +76,11 @@ theorem isSecondKindIntegral_zero_iff_regular : IsSecondKindIntegral X V G 0 ↔
 theorem IsSecondKindIntegral.subset (s : V' ⊆ V) : IsSecondKindIntegral X V G u → IsSecondKindIntegral X V' G u :=
   fun ⟨L, H, t, o, θ, m, η, an, pe, e⟩ => ⟨L, H, t, o, θ, m, η, an, pe, fun z h => e z (s h)⟩
 
-theorem IsSecondKindIntegral.add (c : ℂ) : IsSecondKindIntegral X V G u → IsSecondKindIntegral X V G' u' → IsSecondKindIntegral X V (fun z => G z + c * G' z) fun z => u z + c * u' z := by
-  rintro ⟨L, H, t, o, θ, m, η, an, pe, e⟩ ⟨L', H', t', o', θ', m', η', an', pe', e'⟩
-  have l := o.lat.inf (t.trans t'.symm)
-  refine ⟨_, _, tors_inf' t t', (o.mono l inf_le_left).add (o'.mono l inf_le_right), _,
-    mul_mem_theta (theta_anti inf_le_left m) (theta_anti inf_le_right m'), fun z => η z * θ' z + θ z * (c * η' z),
-    fun z => ((an z).mul (m'.1 z)).add ((m.1 z).mul (analyticAt_const.mul (an' z))), fun a ha z => ?_, fun z hz => ?_⟩
-  · simp only [Pi.mul_apply]
-    linear_combination θ' (z + a) * θ' z * pe a ha.1 z + c * θ (z + a) * θ z * pe' a ha.2 z
-  · simp [e z hz, e' z hz, ← mul_div_assoc, div_add_div]
-
 theorem IsSecondKindIntegral.period : IsSecondKindIntegral X V G u → ∃ L, tors L = X.M n ∧ ∀ z ∈ V, ∀ z' ∈ V, z' - z ∈ L → G z' = G z + u (z' - z) := by
   rintro ⟨L, H, t, o, θ, m, η, an, pe, e⟩
   refine ⟨L, t, fun z hz z' hz' l => ?_⟩
   rw [(e z hz).2, (e z' hz').2, div_add' _ _ _ (e z hz).1, div_eq_div_iff (e z' hz').1 (e z hz).1]
   simpa using pe _ l z
-
-theorem IsSecondKindIntegral.translate (l : n → k) (c : ℂ) : IsSecondKindIntegral X V G u → IsSecondKindIntegral X ((emb X.Φ l + ·) ⁻¹' V) (fun z => G (emb X.Φ l + z) - c) u := by
-  rintro ⟨L, H, t, o, θ, m, η, an, pe, e⟩
-  obtain ⟨L', o', t', h⟩ := exists_shift o (t.ge ⟨l, rfl⟩)
-  refine ⟨_, H, tors_inf' (t'.trans t) t, o'.mono (o'.lat.inf t') inf_le_left, _, theta_anti inf_le_left (h θ m),
-    shift H (emb X.Φ l) fun z => η z - c * θ z, WeilPairingLegendre.analyticAt_shift₂ (fun z => (an z).sub (analyticAt_const.mul (m.1 z))) _ _, fun a ha z => ?_, fun z hz => ?_⟩
-  · have := pe a ha.2 (z + emb X.Φ l)
-    simp only [shift_apply, add_right_comm z a]
-    generalize Complex.exp _ = r; generalize Complex.exp _ = s
-    linear_combination r * s * this
-  · simp [shift_apply, mul_div_mul_left, add_comm z, e (emb X.Φ l + z) hz, sub_div]
 
 theorem IsSecondKindIntegral.pull (A : Matrix n n' k) : Ch X V₀ U₀ → IsSecondKindIntegral X V G u →
     IsSecondKindIntegral X (V₀ ∩ (mat X A *ᵥ ·) ⁻¹' V) (fun z => G (mat X A *ᵥ z)) fun z => u (mat X A *ᵥ z) := by
@@ -141,10 +102,6 @@ theorem limit_pull (h₀ : Ch X V₀ U₀) (h : X.IsLimit U F) (A : Matrix n n' 
     (fun x hx => e2.le ⟨hx.1, s hx.2⟩) fun x hx => ?_, fun x hx => e _ hx.2⟩
   exact ((tendsto_mulVec_fl A x).eventually (r.ev t (s hx.2))).mono fun y h => by rw [mat_emb]; exact h.2
 
-theorem limit_const (h : X.IsTube U) (c : ℂ_[p]) : X.IsLimit U fun _ => c := limit_iff.2 fun ε hε => by
-  obtain ⟨a, ha⟩ := X.j.surjective.exists.1 (UniformSpace.Completion.denseRange_coe.exists_dist_lt c hε)
-  exact ⟨_, Alg.const h a, fun _ _ => (dist_eq_norm _ _).ge.trans ha.le⟩
-
 variable (X κ V U G F u) in
 structure IsSecondKindAvatar : Prop where
   ch : Ch X V U
@@ -157,42 +114,10 @@ theorem Ch.on (h : Ch X V U) (r : Reg X V G) : IsSecondKindAvatar X V U G 0 (X.p
   obtain ⟨L', t', r'⟩ := id r
   exact ⟨h, isSecondKindIntegral_zero_iff_regular.2 r, isLimit_tube_avatar t c (r'.mem_natAlg t'), fun y hy => by simp [avatar_co_eq_of_isReg t c t' r' ((co_mem_tube t c y).1 hy)]⟩
 
-theorem IsSecondKindAvatar.mono (h : IsSecondKindAvatar X V U G u F κ) (c : Ch X V' U') (s : V' ⊆ V) (t : U' ⊆ U) : IsSecondKindAvatar X V' U' G u F κ :=
-  ⟨c, h.reg.subset s, limit_mono h.lim t (eqOn_refl _ _), fun y hy => h.eq y (t hy)⟩
-
-theorem IsSecondKindAvatar.add (h : IsSecondKindAvatar X V U G u F κ) (h' : IsSecondKindAvatar X V' U' G' u' F' κ) (c : ℂ) :
-    IsSecondKindAvatar X (V ∩ V') (U ∩ U') (fun z => G z + c * G' z) (fun z => u z + c * u' z) (F + (fun _ => X.ι c) * F') κ := by
-  have ch := h.ch.inter h'.ch
-  have a := h.mono ch inter_subset_left inter_subset_left
-  have b := h'.mono ch inter_subset_right inter_subset_right
-  exact ⟨ch, a.reg.add c b.reg, a.lim.add ((limit_const ch.tube _).mul b.lim), fun y hy => by simp [a.eq y hy, b.eq y hy]; ring⟩
-
 theorem IsSecondKindAvatar.pull (h : IsSecondKindAvatar X V U G u F κ) (h₀ : Ch X V₀ U₀) (A : Matrix n n' k) :
     IsSecondKindAvatar X (V₀ ∩ (mat X A *ᵥ ·) ⁻¹' V) (U₀ ∩ (A.map (algebraMap k (Af k)) *ᵥ ·) ⁻¹' U) (fun z => G (mat X A *ᵥ z))
       (fun z => u (mat X A *ᵥ z)) (fun x => F (A.map (algebraMap k (Af k)) *ᵥ x)) κ :=
   ⟨h₀.pull h.ch A, h.reg.pull A h₀, limit_pull h₀ h.lim A, fun y hy => by
     rw [co_mat, mat_emb]; exact h.eq _ (by rw [← co_mat]; exact hy.2)⟩
-
-theorem IsSecondKindAvatar.translate (h : IsSecondKindAvatar X V U G u F κ) (hu : ∀ a b, u (a + b) = u a + u b) {Λ : (n → Af k) → ℂ_[p]} (c : Continuous Λ)
-    (hΛ : ∀ y, Λ (X.co y) = κ * X.ι (u (emb X.Φ y))) (w) : ∀ᶠ l in fl X w,
-    IsSecondKindAvatar X ((emb X.Φ l + ·) ⁻¹' V) ((w + ·) ⁻¹' U) (fun z => G (emb X.Φ l + z) - u (emb X.Φ l)) u (fun x => F (w + x) - Λ w) κ := by
-  obtain ⟨L, t, pe⟩ := h.reg.period
-  filter_upwards [h.ch.translate w, cauchy t w] with l ch hl
-  have li : X.IsLimit ((w + ·) ⁻¹' U) fun x => F (w + x) := by simpa only [add_comm] using h.lim.translate w
-  refine ⟨ch, h.reg.translate l _, by simp only [sub_eq_add_neg]; exact li.add (limit_const ch.tube _), fun y hy => ?_⟩
-  have T : Tendsto X.co (fl X w) (𝓝 w) := tendsto_comap
-  have N : U ∈ 𝓝 (w + X.co y) := h.ch.tube.isClopen.2.mem_nhds hy
-  refine tendsto_nhds_unique (((h.lim.continuousOn.continuousAt N).tendsto.comp (T.add_const _)).sub ((c.tendsto w).comp T))
-    (tendsto_const_nhds.congr' ?_)
-  filter_upwards [hl, (T.add_const (X.co y)).eventually_mem N] with l' h1 h2
-  obtain ⟨b, rfl⟩ := add_left_surjective l l'
-  simp only [Function.comp_apply]
-  rw [← X.co.map_add] at h2 ⊢
-  rw [h.eq _ h2, hΛ, pe (emb X.Φ l + emb X.Φ y) (ch.mem hy) _ (h.ch.mem h2) (by simpa using h1)]
-  simp [hu]; ring
-
-theorem Ch.on_translate (h : Ch X V U) (r : Reg X V G) (w) : ∀ᶠ l in fl X w,
-    IsSecondKindAvatar X ((emb X.Φ l + ·) ⁻¹' V) ((w + ·) ⁻¹' U) (fun z => G (emb X.Φ l + z)) 0 (fun x => X.padicAvatar₂ G (w + x)) 0 := by
-  simpa using (h.on r).translate (by simp) (Λ := 0) continuous_zero (by simp) w
 
 end ArtinSoluble.Z.K.ResidueDiscCover.PolarPartNumerator

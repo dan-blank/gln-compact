@@ -81,9 +81,6 @@ def E' (w : InfinitePlace D.K) (ψ : D.K →+* ℂ) : w.Completion →+* ℂ :=
 def co (w : InfinitePlace D.K) (ψ : D.K →+* ℂ) : RamanujanSelberg.G D.K D.N →* GL (Fin D.N) ℂ :=
   Matrix.GeneralLinearGroup.map ((E' D w ψ).comp ((Pi.evalRingHom _ w).comp (RingHom.fst _ _)))
 
-theorem co_congr {w w' : InfinitePlace D.K} (e : w = w') (ψ : D.K →+* ℂ) (h : RamanujanSelberg.G D.K D.N) :
-    co D w ψ h = co D w' ψ h := by subst e; rfl
-
 theorem twistedCoord_eq_ite_placeCoord (ι : D.K →+* ℂ) (h : RamanujanSelberg.G D.K D.N) :
     twistedInfiniteCoordinate D j ι h = if Phi D j ι then co D (InfinitePlace.mk ι) ι h else inverseTransposeHom₄ (co D (InfinitePlace.mk ι) ι h) := by
   unfold twistedInfiniteCoordinate co E' ArtinGalois.HarmonicFormComparison.ext; split_ifs <;> rfl
@@ -101,10 +98,6 @@ def glOfMatrixFamily {ι : Type} {m : ℕ} (Z : ι → GL (Fin m) ℂ) : GL (Fin
     have := congrArg (fun M : Matrix (Fin m) (Fin m) ℂ => M a b) (Units.inv_mul (Z w))
     simp only [Matrix.mul_apply, Matrix.of_apply, Finset.sum_apply, Pi.mul_apply] at this ⊢
     rw [this, Matrix.one_apply, Matrix.one_apply]; split_ifs <;> rfl
-
-theorem map_eval_glOfMatrixFamily {ι : Type} {m : ℕ} (Z : ι → GL (Fin m) ℂ) (w : ι) :
-    Matrix.GeneralLinearGroup.map (Pi.evalRingHom (fun _ : ι => ℂ) w) (glOfMatrixFamily Z) = Z w := by
-  ext a b; rfl
 
 def eqC (w : InfinitePlace D.K) : w.Completion ≃+* ℂ :=
   InfinitePlace.Completion.ringEquivComplexOfIsComplex (isComplex D j w)

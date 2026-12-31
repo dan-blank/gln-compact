@@ -33,9 +33,6 @@ theorem upperLeft_map_one (h : r ≤ n) : Q.ul n (1 : Matrix (Fin r) (Fin r) Q.x
 theorem bar_one'' {a : ℕ} : Q.entrywiseConjugate (1 : Matrix (Fin a) (Fin a) Q.x.K) = 1 := by
   simp only [QL.entrywiseConjugate]; exact Matrix.map_one _ (map_zero Q.σ) (map_one Q.σ)
 
-theorem act_one' {a : ℕ} (s : Matrix (Fin a) (Fin a) Q.x.K) : Q.act s 1 = s := by
-  rw [QL.act, inv_one, bar_one'', Matrix.one_mul, Matrix.mul_one]
-
 theorem ent_le {a b : ℕ} (A : Matrix (Fin a) (Fin b) Q.x.K) (i : Fin a) (c : Fin b) :
     ‖A i c‖ ≤ ‖∑ i, ∑ c, ‖A i c‖‖ := by
   rw [Real.norm_eq_abs]

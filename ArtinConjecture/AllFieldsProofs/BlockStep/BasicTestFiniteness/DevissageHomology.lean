@@ -211,8 +211,6 @@ def liftLinearMap (j k : ℤ) : (Yb.X j →ₗ[R] Yb.X k) →ₗ[R] (Y.X j →�
     rw [LinearMap.smul_apply, lift_apply, lift_apply, RingHom.id_apply, ← map_smul]
     rfl
 
-theorem liftLinearMap_apply {j k : ℤ} (m : Yb.X j →ₗ[R] Yb.X k) : liftLinearMap θ j k m = lift θ m := rfl
-
 theorem lift_finRk {j k : ℤ} {r : ℕ} {m : Yb.X j →ₗ[R] Yb.X k} (h : FinRk r m) : FinRk (Fintype.card A * r) (lift θ m) := by
   obtain ⟨s, t, rfl⟩ := h
   have e : lift θ (∑ l, (s l).smulRight (t l)) = ∑ q : A × Fin r,

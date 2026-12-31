@@ -96,8 +96,6 @@ lemma adjointAction_add (δ : Qb) (ρ : Rep n A) (g : G) (x y : Matrix (Fin n) (
 def act (δ : Qb) (ρ : Rep n A) (g : G) : Matrix (Fin n) (Fin n) M →+ Matrix (Fin n) (Fin n) M :=
   AddMonoidHom.mk' (adM δ ρ g) (adjointAction_add δ ρ g)
 
-lemma act_apply (δ : Qb) (ρ : Rep n A) (g : G) (x : Matrix (Fin n) (Fin n) M) : act δ ρ g x = adM δ ρ g x := rfl
-
 def tensorAddMonoidHom (e : Matrix (Fin n) (Fin n) A) : M →+ Matrix (Fin n) (Fin n) M :=
   AddMonoidHom.mk' (tn e) fun a b => by ext i j; simp [tn, smul_add]
 

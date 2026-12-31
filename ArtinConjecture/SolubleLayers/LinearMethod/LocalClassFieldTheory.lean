@@ -6,9 +6,6 @@ variable {p : ℕ} [Fact p.Prime] {K M : PField p} [FiniteDimensional ℚ_[p] K]
   {G : Type} [CommGroup G] [TopologicalSpace G] [T2Space G]
 
 variable (K) in
-theorem isArtin : IsArtin K (artin K) := (ClassFieldTheory₃.model K).isArtin
-
-variable (K) in
 theorem denseRange_artin : DenseRange (artin K) := 
   (QuotientGroup.mk_surjective.denseRange.dense_image continuous_quot_mk (ClassFieldTheory₃.dense K)).mono (Set.image_subset_iff.2 fun _ h => h)
 

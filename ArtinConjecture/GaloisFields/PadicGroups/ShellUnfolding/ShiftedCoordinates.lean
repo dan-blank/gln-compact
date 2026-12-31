@@ -9,8 +9,6 @@ open ArtinGalois.ShellFunctionIntegrals
 
 variable {m : ℕ}
 
-theorem C0_eq (t : x.K) : C0 (n := m + 1) t = ArtinGaloisProofs.z6swap.companionShiftMatrix t := rfl
-
 theorem C0_succ (t : x.K) (M : Matrix (Fin (m + 1)) (Fin (m + 1)) x.K) (i : Fin m) (j : Fin (m + 1)) :
     (C0 (n := m + 1) t * M) i.succ j = M i.castSucc j := by
   rw [mul_apply, Finset.sum_eq_single i.castSucc]

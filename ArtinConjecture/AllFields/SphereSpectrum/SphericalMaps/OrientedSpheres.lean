@@ -166,17 +166,8 @@ theorem StableData.Sph.twist' {a : Lift X} {f} (h : Sph (𝟭 J) a b e f) (L : O
 theorem StableData.Lift.comap_smul (b : Lift Y) (L : OrientedSphereDiagram p J) (u : I ⥤ J) : (L • b).comap u = OrientedSphereDiagram.comap u L • b.comap u :=
   comap_eq ((b.sph_comap u).twist L)
 
-theorem sph_twist_iff {L : OrientedSphereDiagram p J} (h : IsUnit L) : Sph u (OrientedSphereDiagram.comap u L • a) (L • b) e f ↔ Sph u a b e f := by
-  obtain ⟨M, h⟩ := h.exists_left_inv
-  exact ⟨fun k => by simpa only [smul_smul, ← map_mul, h, map_one, one_smul] using k.twist M, fun k => k.twist L⟩
-
 theorem OrientedSphereDiagram.comap_eq_of_hom {w : I ⥤ J} (α : u ⟶ w) (L : OrientedSphereDiagram p J) : OrientedSphereDiagram.comap w L = OrientedSphereDiagram.comap u L :=
   StableData.Lift.comap_eq ((StableData.Lift.sph_comap L u).whisker α)
-
-theorem existsUnique_tw {t} (a : Lift X) (m : IsMap (𝟭 J) X (Cx.one p J) e t) (q : ∀ j, IsQuasiIsomorphism (t j)) :
-    ∃! L : OrientedSphereDiagram p J, Sph (𝟭 J) a (L • (MeanDiagram.const p J (ZMod p)).lift) e t := by
-  simp only [OrientedSphereDiagram.smul_unit]
-  exact ⟨_, a.sph_target m q, fun L h => h.target_eq (a.sph_target m q) q⟩
 
 namespace Pic
 variable {G H N : Type} [Group G] [Group H] [Group N]

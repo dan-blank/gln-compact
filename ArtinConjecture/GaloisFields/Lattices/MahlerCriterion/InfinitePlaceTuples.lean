@@ -77,11 +77,6 @@ def cm (σ : X.Φ) : Matrix (Fin N) (Fin N) ℂ →+* Matrix (Fin N) (Fin N) ℂ
 theorem cm_cm (σ : X.Φ) (M : Matrix (Fin N) (Fin N) ℂ) : cm X σ (cm X σ M) = M :=
   Matrix.ext fun _ _ => cs_cs X σ _
 
-theorem cm_smul (σ : X.Φ) (r : ℝ) (M : Matrix (Fin N) (Fin N) ℂ) : cm X σ ((r : ℂ) • M) = (r : ℂ) • cm X σ M :=
-  Matrix.ext fun i j => by
-    show cs X σ ((r : ℂ) * M i j) = (r : ℂ) * cs X σ (M i j)
-    rw [map_mul, cs_real]
-
 theorem conjAtPlace_conjTranspose (σ : X.Φ) (M : Matrix (Fin N) (Fin N) ℂ) : cm X σ Mᴴ = (cm X σ M)ᴴ :=
   Matrix.ext fun i j => cs_star X σ (M j i)
 

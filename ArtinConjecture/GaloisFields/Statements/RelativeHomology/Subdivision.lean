@@ -1,5 +1,5 @@
-import ArtinConjecture.GaloisFields.Statements.RelativeHomology.BoundaryAndRefinement
-import ArtinConjecture.GaloisFields.Statements.ChainIndependence.ShortRemainder
+import ArtinConjecture.GaloisFields.Statements.ChainIndependence.GeneralNumberField
+import ArtinConjecture.GaloisFields.Statements.ChainIndependence.SmallRemainder
 set_option autoImplicit false
 open NumberField Matrix MeasureTheory
 open scoped Classical
@@ -71,5 +71,4 @@ def SubCore : Prop := ∀ (K : Type) [Field K] [NumberField K] (N : ℕ) (X : Se
         ∑ σ ∈ R'.support, (R' σ : ℂ) * f σ
 
 def Refine4J : Prop := FaceSplit → SubCore → Refine4
-def RelZero4J : Prop := ArtinGalois.RelativeBoundaryRefinement.RelativeBoundaryDecomposition → Refine4 → ArtinGalois.FactorFourHomologousChains.RelZero4
 end ArtinGalois.FactorFourRefinement

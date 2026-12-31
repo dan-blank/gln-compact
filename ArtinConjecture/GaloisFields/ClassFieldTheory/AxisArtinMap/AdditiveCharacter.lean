@@ -35,8 +35,6 @@ theorem kF_le_K : D.kF ≤ D.K := sup_le D.hEK D.hFK
 
 theorem F_le_kF : D.F ≤ D.kF := le_sup_right
 
-theorem E_le_kF : B.E ≤ D.kF := le_sup_left
-
 theorem gal_le_H : Gal (D.K ⊔ A.Mt) ≤ Gal (D.kF ⊔ A.M) :=
   IntermediateField.fixingSubgroup_antitone (sup_le_sup kF_le_K (field_le_largerField₂ A))
 

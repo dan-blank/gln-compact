@@ -24,16 +24,10 @@ def piCochainComplex₂ (K : ι → CochainComplex (ModuleCat.{0} R) ℕ) : Coch
     rw [← LinearMap.comp_apply, ← ModuleCat.hom_comp, (K i).d_comp_d]
     rfl)
 
-theorem piCx_d_hom_apply (K : ι → CochainComplex (ModuleCat.{0} R) ℕ) (p q : ℕ) (x : (piCochainComplex₂ K).X p) (i : ι) :
-    (((piCochainComplex₂ K).d p q).hom x) i = ((K i).d p q).hom (x i) := rfl
-
 def piHom {K L : ι → CochainComplex (ModuleCat.{0} R) ℕ} (f : ∀ i, K i ⟶ L i) : piCochainComplex₂ K ⟶ piCochainComplex₂ L where
   f q := ModuleCat.ofHom (piL fun i => ((f i).f q).hom)
   comm' p q _ := ModuleCat.hom_ext (LinearMap.ext fun x => funext fun i =>
     congrArg (fun φ => (ModuleCat.Hom.hom φ) (x i)) ((f i).comm p q))
-
-theorem piHom_apply {K L : ι → CochainComplex (ModuleCat.{0} R) ℕ} (f : ∀ i, K i ⟶ L i) (q : ℕ)
-    (x : (piCochainComplex₂ K).X q) (i : ι) : (((piHom f).f q).hom x) i = ((f i).f q).hom (x i) := rfl
 
 theorem piHom_comp {K L M : ι → CochainComplex (ModuleCat.{0} R) ℕ} (f : ∀ i, K i ⟶ L i) (g : ∀ i, L i ⟶ M i) :
     piHom f ≫ piHom g = piHom (fun i => f i ≫ g i) :=
@@ -62,10 +56,5 @@ def piHomotopyEquiv {K L : ι → CochainComplex (ModuleCat.{0} R) ℕ} (e : ∀
     ((piHtpy fun i => (e i).homotopyHomInvId).trans (Homotopy.ofEq (piHom_id K)))
   homotopyInvHomId := (Homotopy.ofEq (piHom_comp _ _)).trans
     ((piHtpy fun i => (e i).homotopyInvHomId).trans (Homotopy.ofEq (piHom_id L)))
-
-theorem piHE_hom_eq_piHom {K L : ι → CochainComplex (ModuleCat.{0} R) ℕ} (e : ∀ i, HomotopyEquiv (K i) (L i)) :
-    (piHomotopyEquiv e).hom = piHom fun i => (e i).hom := rfl
-theorem piHE_inv_eq_piHom {K L : ι → CochainComplex (ModuleCat.{0} R) ℕ} (e : ∀ i, HomotopyEquiv (K i) (L i)) :
-    (piHomotopyEquiv e).inv = piHom fun i => (e i).inv := rfl
 
 end ArtinGaloisProofs.CochainModelStabilisers

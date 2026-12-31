@@ -8,9 +8,6 @@ variable {p : ℕ} [Fact p.Prime]
 theorem tiltIntegerSubring_sub {G' : Subgroup (Γ p)} {x : Fl p} (hx : x ∈ ArtinGalois.CyclotomicTiltDescent.OE (p := p)) : x ∈ OE' G' :=
   fun g hg => hx g (Subgroup.mem_inf.1 hg).2
 
-theorem fix_of_mem {G' : Subgroup (Γ p)} {x : Fl p} (hx : x ∈ OE' G') {g : Γ p} (hg : g ∈ Hof p G') :
-    σF g x = x := hx g hg
-
 theorem mem_of_mul {z : Fl p} (hz : IsZeta z) {G' : Subgroup (Γ p)} {k : ℕ} {y : Fl p}
     (h : varpi z ^ k * y ∈ OE' G') : y ∈ OE' G' := by
   intro g hg

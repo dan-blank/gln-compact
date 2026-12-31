@@ -1,5 +1,5 @@
 import ArtinConjecture.SolubleLayers.FittingIdeals.StrictSystems
-import ArtinConjecture.SolubleLayers.FittingIdeals.CechComplexes.Main
+import ArtinConjecture.SolubleLayers.FittingIdeals.CechComplexes.ThreeSystems
 import ArtinConjecture.SolubleLayers.FittingIdeals.StrictSystems.ProjectiveModels
 import ArtinConjecture.SolubleLayers.FittingIdeals.Divisibility.StalkSheaf
 set_option linter.unusedSectionVars false

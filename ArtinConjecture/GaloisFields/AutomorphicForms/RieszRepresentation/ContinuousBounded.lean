@@ -22,10 +22,6 @@ theorem isContinuousBounded_smul {X : Type} [TopologicalSpace X] {φ : X → ℂ
   refine ⟨continuous_const.mul h1.1, ‖a‖ * A, fun x => ?_⟩
   rw [Pi.smul_apply, smul_eq_mul, norm_mul]; exact mul_le_mul_of_nonneg_left (hA x) (norm_nonneg _)
 
-theorem isContinuousBounded_sub {X : Type} [TopologicalSpace X] {φ ψ : X → ℂ} (h1 : IsContinuousBounded₂ φ) (h2 : IsContinuousBounded₂ ψ) : IsContinuousBounded₂ (φ - ψ) := by
-  have := isContinuousBounded_add h1 (isContinuousBounded_smul (-1) h2)
-  convert this using 1; funext x; simp [sub_eq_add_neg]
-
 theorem isContinuousBounded_sum {X ι : Type} [TopologicalSpace X] (s : Finset ι) (φs : ι → X → ℂ) (h : ∀ j ∈ s, IsContinuousBounded₂ (φs j)) :
     IsContinuousBounded₂ (∑ j ∈ s, φs j) := by
   induction s using Finset.induction_on with
@@ -77,14 +73,6 @@ theorem petersson_smul_left₂ (a : ℂ) (φ χ : RamanujanSelberg.G k N → ℂ
   simp only [Pi.smul_apply, smul_eq_mul, mul_assoc]
   exact integral_const_mul a _
 
-theorem petersson_add_left₂ (hV : (g.Z N).μ ((g.Z N).D ∩ determinantSlab₂) < ⊤) {φ ψ χ : RamanujanSelberg.G k N → ℂ} (h1 : IsContinuousBounded₂ φ) (h2 : IsContinuousBounded₂ ψ)
-    (hχ : IsContinuousBounded₂ χ) : peterssonProduct g (φ + ψ) χ = peterssonProduct g φ χ + peterssonProduct g ψ χ := by
-  unfold peterssonProduct
-  simp only [Pi.add_apply, add_mul]
-  exact integral_add (intOn g hV h1 hχ) (intOn g hV h2 hχ)
-
-theorem petersson_zero_left (χ : RamanujanSelberg.G k N → ℂ) : peterssonProduct g 0 χ = 0 := by
-  unfold peterssonProduct; simp
 end pet
 
 section wc

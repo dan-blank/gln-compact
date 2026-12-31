@@ -10,10 +10,6 @@ variable {p N : ℕ} [Fact p.Prime] [NeZero N] {K A A' R R' W W' M : Type} [Fiel
   [CommRing R] [CommRing R'] [AddCommGroup W] [Module R W] [AddCommGroup M] [Module R M] [AddCommGroup W'] [Module R' W'] {X : Side p K} {S T : Set (Pl K)}
   {χ : Kˣ →* A} {c c' : Ker N N K A} {la la' : (Af K)ˣ → A} {Ψ : OrdinaryCoefficientSystem N K R W}
 
-theorem IsZeta.of_katz (h : X.IsStdZ S c la) : IsZeta X S 1 c la := by
-  refine ⟨h.lev, h.nil, ⟨⟨h.ker.nil, fun s a => (h.ker.dist s a).mono (Set.subset_univ _), fun s U a t => h.ker.supp s U a t.univ, h.toZ'.ker.sym⟩, h.ker.deg,
-    h.toZ'.ker.closed⟩, h.cls.smooth, h.toZ'.lambda_mul_principal, h.cls.unram⟩
-
 namespace IsZeta
 variable (h : IsZeta X S χ c la) (ℓ ℓ' : A →+ R)
 include h
@@ -146,12 +142,5 @@ theorem euler_nat {v} (hv : v ∉ S) : NatHtpy (fun C : X.Coef N R S => coeff X 
     fun _ => ∑ i ∈ Finset.range (N + 1), coeff X S c (fun x => la (x * unif v ^ i)) ℓ _ * hecke v i _ :=
   have E := ZetaCoefficients.ext p ℓ
   ZetaCoefficients.natHtpy E.l ((h.map E.φ).toZ'.euler_uniform hv).natHtpy fun C => euler_relation_eq_sand_sum_zeta_mul_hecke h ℓ (ZetaCoefficients.ordLift_coef E C) hv
-
-theorem euler (k : X.IsOrd S Ψ) {v} (hv : v ∉ S) :
-    Htpy R 0 (coeff X (insert v S) c la ℓ Ψ) ⇑(∑ i ∈ Finset.range (N + 1), coeff X S c (fun x => la (x * unif v ^ i)) ℓ Ψ * hecke v i Ψ) := by
-  have E := ZetaCoefficients.ext p ℓ
-  obtain ⟨Θ, L⟩ := ZetaCoefficients.exists_ordLift E k
-  rw [(euler_relation_eq_sand_sum_zeta_mul_hecke h ℓ L hv).1, (euler_relation_eq_sand_sum_zeta_mul_hecke h ℓ L hv).2]
-  exact L.lift.htpy E.l L.lift ((h.map E.φ).toZ'.euler L.ord'.toPair' hv)
 
 end ArtinAllFields.EF.Op.IsZeta

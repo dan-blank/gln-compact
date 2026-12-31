@@ -75,31 +75,4 @@ theorem IsGalLev.isHom_eqZeta : IsHom 0 (eqZeta X S f e la (coef S (cong p K N) 
   rw [show eqZeta X S f e la _ = _ from (P.isCo hf.1.1 (isCo_cup ch he)).2]
   exact (((isCocycle_push ch he).isHom P.valid X.valid_sys).comp (P.isHom hf.1.1)).cast (add_neg_cancel _)
 
-theorem IsGalLev.eqZeta_gal (inv : ∀ x, la (ideleMap (gal K σ) x) = la x) (z : (srcSys G X (coef S (cong p K N) π)).Ch) :
-    eqZeta X S f e la (coef S (cong p K N) π') (Sys.map _ _ (galoisActVertex σ) (galFn σ m) z) =
-      Sys.map _ _ (vertexEmbeddingMap (gal K σ)) (galFn σ m) (eqZeta X S f e la _ z) := by
-  refine Sys.Ch.ind (fun s φ hφ => ?_) (fun _ _ a b => by simp only [map_add, a, b]) z
-  have hφ' : _ ∈ (srcSys G X (coef S (cong p K N) π')).sub (s.map (galoisActVertex σ)) := h.galFn_coef mem φ hφ
-  have P := EquivariantOperator.isPull (G := G) (X := X) (π := π) h.1 ch cl
-  have P' := EquivariantOperator.isPull (G := G) (X := X) (π := π') h.1 ch cl
-  rw [(h.isMap_src mem).map_of hφ, eqZeta, eqZeta, (h.isCo_eqZeta ch hf he cl).desc_of hφ, (h.isCo_eqZeta ch hf he cl).desc_of hφ', eqZetaCo, eqZetaCo,
-    P.map_pull hf.1.1 hφ _ fun r => ((isCo_cup ch he).lin r).zero]
-  simp only [Pl.pull_eq, Pl.diag, ← List.map_take, ← List.map_drop, List.length_map]
-  refine Finset.sum_congr rfl fun n _ => congrArg _ ?_
-  have hu := List.take_subset (n + 1) s
-  generalize s.take (n + 1) = u at *
-  refine (PullbackFace.sum_iso (𝔉 := tits K N) Cut.valid_tits (vertexEmbeddingMap_gal_bijective σ) (generalLinearEmbeddingMap_bijective σ).2 (vertexEmbeddingMap_smul _) fun γ t => ?_).trans (congrArg _ (funext fun t => ?_))
-  · have a := Pl.coef_act P' hf.1.1 hφ' (List.map_subset _ hu) (γ, 1) t
-    have b := (PullbackFace.coef_mem P' hf.1.1 hφ' (List.map_subset _ hu) t).1
-    simp only [P'.base.ρ_one, P'.base.list_one] at a
-    rw [a]
-    exact PullbackFace.eilenbergZilber_act_invariant P'.base (isCo_cup ch he) b (P'.valid.sub_act _ [] _ b) t
-  have b := (PullbackFace.coef_mem P hf.1.1 hφ hu t).1
-  rw [eilenbergZilber_list_map]
-  refine congrArg (ez · _ _) (funext fun r => .trans ?_ ((h.isMap_sys mem (.inl rfl)).map_of ((isKer ch he.1).push_mem b _)).symm)
-  simp only [cup, ← List.map_take, ← List.map_drop, List.length_map, List.map_map]
-  refine congrArg _ (push_gal σ he.1 m b (fun z => ?_) _)
-  rw [Pl.coef, Pl.coef, zker_galFn_galPt σ ch h cl inv m hφ, map_zsmul, ← hf.gal σ _ t]
-  simp only [List.map_map, Function.comp_def, galoisActVertex, zlat_galPt_eq_image σ h]
-
 end ArtinAllFields.SphereSpectrum

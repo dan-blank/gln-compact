@@ -23,8 +23,6 @@ def measureDataInvChar {x : LF} (D : Ms x) : Ms x where
   dk := D.dk
   haarK := D.haarK
 
-theorem measureDataInvChar_psi {x : LF} (D : Ms x) : (measureDataInvChar D).ψ = D.ψ⁻¹ := rfl
-
 theorem cond_inv {x : LF} (ψ : AddChar x.K Circle) (m : ℤ) :
     (∀ y : x.K, ‖y‖ ≤ (x.q : ℝ) ^ m → ψ⁻¹ y = 1) ↔ (∀ y : x.K, ‖y‖ ≤ (x.q : ℝ) ^ m → ψ y = 1) := by
   simp only [AddChar.inv_apply', inv_eq_one]

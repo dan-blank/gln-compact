@@ -6,7 +6,7 @@ open NumberField Filter MeasureTheory
 open scoped Classical ENNReal
 noncomputable section
 namespace ArtinGaloisProofs.HeckeSpectralMeasurePair
-open ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities ArtinGalois.AutomorphicHeckeAnalysis
+open ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities
 
 variable {k : Type} [Field k] [NumberField k] {r : ℕ}
 
@@ -146,16 +146,5 @@ theorem sphericalL2_hecke [Z.μ.IsMulRightInvariant] {Sg : Finset (RamanujanSelb
   · rw [e]; exact memLp_finsetSum _ fun c _ => memLp_fundamentalDomain_mul_right Z hf.1 hf.2.1 hf.2.2.2 _
 
 end meas
-
-theorem heckeWordsPreserveSphericalL2_of (hR : AdelicHaarRightInvariant) : HeckeWordsPreserveSphericalL2 := by
-  intro k _ _ _ r Z hr Sg l w w₁ a hl hw hw₁
-  refine ⟨?_, heckeWord_smul_add l a w w₁⟩
-  haveI := hR k r Z hr
-  induction l with
-  | nil => exact hw
-  | cons p l ih =>
-    exact sphericalL2_hecke Z (hl p List.mem_cons_self) p.2 (ih fun q hq => hl q (List.mem_cons_of_mem _ hq))
-
-theorem adelicHaarRightInvariant_of (h : Unimod) : AdelicHaarRightInvariant := fun k _ _ _ r Z _ => (h k r Z).1
 
 end ArtinGaloisProofs.HeckeSpectralMeasurePair

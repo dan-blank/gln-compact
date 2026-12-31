@@ -88,8 +88,6 @@ theorem AffinoidPoint.isPw_prod_entry_zero_zero [HasQuad K] (ω : AffinoidPoint 
 variable {R R' : Type} [CommRing R] [Algebra (NormalClosureIntegers K)[X] R] [PComplete p R] [CommRing R'] [Algebra (NormalClosureIntegers K)[X] R'] [PComplete p R'] {φ ψ : ℂ_[p] → ℂ_[p]}
 
 theorem pow_dvd_evalAtWeight_sub (h : ∀ e, ∃ Q, Near K e φ Q) {Q} (k : Near K e φ Q) : (p : R) ^ e ∣ atW K R φ - algebraMap _ R Q := WeightCharacter.pow_dvd_evalAtWeight_sub_of_near h k
-theorem evalAtWeight_mul (h : ∀ e, ∃ Q, Near K e φ Q) (k : ∀ e, ∃ Q, Near K e ψ Q) : atW K R (φ * ψ) = atW K R φ * atW K R ψ := WeightCharacter.evalAtWeight_eq_of_forall_dvd fun e =>
-  (h e).elim fun _ a => (k e).elim fun _ b => ⟨_, WeightCharacter.near_mul a b, by rw [map_mul]; exact dvd_mul_sub_mul (pow_dvd_evalAtWeight_sub h a) (pow_dvd_evalAtWeight_sub k b)⟩
 theorem map_evalAtWeight (f : R →ₐ[(NormalClosureIntegers K)[X]] R') (h : ∀ e, ∃ Q, Near K e φ Q) : f (atW K R φ) = atW K R' φ :=
   (WeightCharacter.evalAtWeight_eq_of_forall_dvd fun e => (h e).imp fun _ a => ⟨a, by simpa using map_dvd f (pow_dvd_evalAtWeight_sub h a)⟩).symm
 

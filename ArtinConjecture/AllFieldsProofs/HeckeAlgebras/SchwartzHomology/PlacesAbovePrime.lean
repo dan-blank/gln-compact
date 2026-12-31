@@ -1,4 +1,4 @@
-import ArtinConjecture.AllFieldsProofs.HeckeAlgebras.SchwartzHomology.AnnihilationLemmaStatements
+import ArtinConjecture.AllFieldsProofs.HeckeAlgebras.SchwartzHomology.AnnihilationStatement
 import Functoriality.SmallRank.GroupTheory.ArithmeticGroups.ReductionTheoryPGL2
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -54,70 +54,5 @@ theorem comm_of (p : ℕ) {a h : ArithmeticGroupCohomology.GLa E N} (ha : ∀ w 
   by_cases hw : (p : 𝓞 E) ∈ w.asIdeal
   · simp [hh w hw]
   · simp [ha w hw]
-
-theorem cont_entry (w : AdelicSymplecticBasics.Pl E) (i j : Fin N) :
-    Continuous fun g : ArithmeticGroupCohomology.GLa E N => (ArithmeticGroupCohomology.localComponentGL w g).val i j :=
-  Continuous.comp (g := AutomorphicRepresentationsGL.ev w) (RestrictedProduct.continuous_eval w) (Units.continuous_val.matrix_elem i j)
-
-theorem isClosed_unipotentAboveP (p : ℕ) (Np : Subgroup (ArithmeticGroupCohomology.GLa E N)) (hNp : ∀ g, g ∈ Np ↔ BorelWeilSchwartzMatch.IsUnipotentAboveP p g) :
-    IsClosed (Np : Set (ArithmeticGroupCohomology.GLa E N)) := by
-  have key : (Np : Set (ArithmeticGroupCohomology.GLa E N)) = ⋂ w : AdelicSymplecticBasics.Pl E, ⋂ i : Fin N, ⋂ j : Fin N,
-      {g | ((p : 𝓞 E) ∈ w.asIdeal → (j < i → (ArithmeticGroupCohomology.localComponentGL w g).val i j = 0) ∧ (i = j → (ArithmeticGroupCohomology.localComponentGL w g).val i j = 1)) ∧
-        ((p : 𝓞 E) ∉ w.asIdeal → (ArithmeticGroupCohomology.localComponentGL w g).val i j = (1 : Matrix (Fin N) (Fin N) (AdelicSymplecticBasics.Fv E w)) i j)} := by
-    ext g
-    simp only [SetLike.mem_coe, hNp, BorelWeilSchwartzMatch.IsUnipotentAboveP, Set.mem_iInter, Set.mem_ofPred_eq]
-    constructor
-    · intro h w i j
-      exact ⟨fun hw => ⟨fun hji => ((h w).1 hw).1 hji, fun e => by subst e; exact ((h w).1 hw).2 i⟩,
-        fun hw => by rw [(h w).2 hw]; rfl⟩
-    · intro h w
-      exact ⟨fun hw => ⟨fun i j hji => ((h w i j).1 hw).1 hji, fun j => ((h w j j).1 hw).2 rfl⟩,
-        fun hw => Units.ext (Matrix.ext fun i j => (h w i j).2 hw)⟩
-  rw [key]
-  refine isClosed_iInter fun w => isClosed_iInter fun i => isClosed_iInter fun j => ?_
-  by_cases hw : (p : 𝓞 E) ∈ w.asIdeal
-  · simp only [hw, not_true, false_implies, and_true, true_implies]
-    by_cases hji : j < i
-    · simp only [hji, hji.ne', false_implies, and_true, true_implies]
-      exact isClosed_eq (cont_entry w i j) continuous_const
-    · by_cases e : i = j
-      · subst e
-        simp only [hji, false_implies, true_and, true_implies]
-        exact isClosed_eq (cont_entry w i i) continuous_const
-      · simp only [hji, e, false_implies, and_self, Set.ofPred_true]
-        exact isClosed_univ
-  · simp only [hw, not_false_iff, false_implies, true_and, true_implies]
-    exact isClosed_eq (cont_entry w i j) continuous_const
-
-theorem J_open (p b : ℕ) (hp : p ≠ 0) (Kt : ∀ w : AdelicSymplecticBasics.Pl E, Subgroup (GL (Fin N) (AdelicSymplecticBasics.Fv E w)))
-    (hKt : ArithmeticGroupCohomology.IsLev Kt) (J : Subgroup (ArithmeticGroupCohomology.GLa E N)) (hJ : ∀ g, g ∈ J ↔ GLIwahoriLevelData.IsInCongruenceLevel p b Kt g) :
-    IsOpen (J : Set (ArithmeticGroupCohomology.GLa E N)) := by
-  let U : ∀ w : AdelicSymplecticBasics.Pl E, Set (AdelicSymplecticBasics.Fv E w) := fun w =>
-    (fun y => (p : AdelicSymplecticBasics.Fv E w) ^ b * y) '' (w.adicCompletionIntegers E : Set (AdelicSymplecticBasics.Fv E w))
-  have hU : ∀ w : AdelicSymplecticBasics.Pl E, IsOpen (U w) := fun w => by
-    have hc : (p : AdelicSymplecticBasics.Fv E w) ^ b ≠ 0 := by
-      refine pow_ne_zero _ ?_
-      rw [← map_natCast (algebraMap E (AdelicSymplecticBasics.Fv E w))]
-      exact (map_ne_zero _).2 (Nat.cast_ne_zero.2 hp)
-    exact (Homeomorph.mulLeft₀ _ hc).isOpenMap _ (Valued.isOpen_valuationSubring _)
-  let S : Set (ArithmeticGroupCohomology.GLa E N) := (ArithmeticGroupCohomology.prodGL Kt : Set (ArithmeticGroupCohomology.GLa E N)) ∩
-    ⋂ w ∈ {v : AdelicSymplecticBasics.Pl E | (p : 𝓞 E) ∈ v.asIdeal}, ⋂ i : Fin N, ⋂ j : Fin N,
-      (fun g : ArithmeticGroupCohomology.GLa E N => (ArithmeticGroupCohomology.localComponentGL w g).val i j - (if i = j then 1 else 0)) ⁻¹' U w
-  have hS : IsOpen S := (ModularityOverCMFields.PGLTwoReductionCM.prodGL_open hKt).inter ((fin_over (E := E) p hp).isOpen_biInter fun w _ =>
-    isOpen_iInter_of_finite fun i => isOpen_iInter_of_finite fun j =>
-      (hU w).preimage ((cont_entry w i j).sub continuous_const))
-  have hsub : S ⊆ J := by
-    rintro g ⟨hg, hg'⟩
-    simp only [Set.mem_iInter, Set.mem_preimage, Set.mem_ofPred_eq] at hg'
-    refine (hJ g).2 fun w => ⟨fun hw i j => ?_, fun _ => ?_⟩
-    · obtain ⟨y, hy, e⟩ := hg' w hw i j
-      exact ⟨y, hy, (eq_add_of_sub_eq' e.symm)⟩
-    · simp only [SetLike.mem_coe, ArithmeticGroupCohomology.prodGL, Subgroup.mem_iInf, Subgroup.mem_comap] at hg
-      exact hg w
-  have h1 : (1 : ArithmeticGroupCohomology.GLa E N) ∈ S := by
-    refine ⟨one_mem (ArithmeticGroupCohomology.prodGL Kt), ?_⟩
-    simp only [Set.mem_iInter, Set.mem_preimage]
-    exact fun w _ i j => ⟨0, zero_mem _, by simp [Matrix.one_apply]⟩
-  exact Subgroup.isOpen_of_mem_nhds J (Filter.mem_of_superset (hS.mem_nhds h1) hsub)
 
 end ArtinAllFieldsLemmas.HeckeInducedModuleConv

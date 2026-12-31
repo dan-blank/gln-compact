@@ -12,5 +12,4 @@ def SplitSupp : Prop := BaseChangeAndInduction.Cyc fun k k' _ _ _ _ _ _ C => ∀
     (BaseChangeAndInduction.PS (isobaricSupport A v) → BaseChangeAndInduction.IsLocalCharacterBaseChange C.le (isobaricSupport A v) (isobaricSupport A' w)) ∧
     ((∀ a ∈ isobaricSupport A' w, ∃ χ : BaseChangeAndInduction.Chr (ptV k v), Continuous χ ∧ a = BaseChangeAndInduction.ch (BaseChangeAndInduction.cN C.le w χ)) → BaseChangeAndInduction.PS (isobaricSupport A v))
 end ss
-def ToralParameterOfSplitSupport : Prop := SplitSupp → L3a
 end ArtinGalois.Fam

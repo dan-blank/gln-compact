@@ -90,10 +90,6 @@ lemma update_comp_snd [DecidableEq (TraceArgumentIndex X)] {ι' : Type} [Decidab
   · subst h; simp
   · rw [Function.update_of_ne (hg.ne h), Function.update_of_ne h]
 
-lemma update_comp_of_forall_ne [DecidableEq (TraceArgumentIndex X)] {ι' : Type} (g : ι' → TraceArgumentIndex X) (w : TraceArgumentIndex X → X.H × X.H) (k : TraceArgumentIndex X) (v : X.H × X.H)
-    (h : ∀ i, g i ≠ k) : (fun i => Function.update w k v (g i)) = fun i => w (g i) := by
-  funext i; exact Function.update_of_ne (h i) _ _
-
 lemma of_du_update_eq_updateRow [DecidableEq (TraceArgumentIndex X)] (x x' : X.H) (l : GL (Fin N) K) (w : TraceArgumentIndex X → X.H × X.H) (a : X.ι) (v : X.H × X.H) :
     (Matrix.of fun i j : X.ι => X.du x x' l (Function.update w (jD X a) v (jD X i)) j.1 j.2.1 j.2.2) =
       (Matrix.of fun i j : X.ι => X.du x x' l (w (jD X i)) j.1 j.2.1 j.2.2).updateRow a

@@ -19,8 +19,6 @@ theorem fst_mul_apply (x y : RamanujanSelberg.Ad k) (w : InfinitePlace k) : (x *
 theorem fst_add_apply (x y : RamanujanSelberg.Ad k) (w : InfinitePlace k) : (x + y).1 w = x.1 w + y.1 w := rfl
 theorem fst_zero_apply (w : InfinitePlace k) : (0 : RamanujanSelberg.Ad k).1 w = 0 := rfl
 theorem fst_one_apply (w : InfinitePlace k) : (1 : RamanujanSelberg.Ad k).1 w = 1 := rfl
-theorem snd_mul' (x y : RamanujanSelberg.Ad k) : (x * y).2 = x.2 * y.2 := rfl
-
 theorem adeleSingleInfinitePlace_mul (w : InfinitePlace k) (a b : w.Completion) : adeleSingleInfinitePlace w (a * b) = adeleSingleInfinitePlace w a * adeleSingleInfinitePlace w b :=
   Prod.ext (Pi.single_mul w a b)
     (show (0 : IsDedekindDomain.FiniteAdeleRing (𝓞 k) k) = 0 * 0 from (mul_zero 0).symm)

@@ -56,30 +56,3 @@ lemma nebentypusInvUnit_triv {w : RamanujanSelberg.Pl D.K} (hw : ¬ D.LiesAboveP
   simp only [e1, e2]
 
 end ArtinGaloisProofs.SamePlaceUOperatorsCommute
-
-set_option maxHeartbeats 800000 in
-open ArtinGalois.Fam in
-theorem ArtinGalois.Fam.uCommW_holds : ArtinGalois.Fam.UCommW := by
-  unfold ArtinGalois.Fam.UCommW
-  intro _ _ _ _ B D c W0 C _ _ χ f0 _ _ _ _ _ I _ _ _ W ε εA cc U Uw hD _ πU hπ m R _ _ φR _ c' hc
-  obtain ⟨-, -, -, -, hA, s, -, hs⟩ := hD
-  have hle : LevelSubgroup D 0 c' ≤ LevelSubgroup D 0 cc := ArtinGaloisProofs.SamePlaceUOperatorsCommute.levelSubgroup_anti₂ hc
-  refine ⟨?_, ?_, ?_⟩
-  · refine ⟨fun w i => (ArtinGaloisProofs.SamePlaceUOperatorsCommute.exists_top (WeylModuleLattice (CoeffIntegerSubring c) W) R (fun u => Units.map φR.toMonoidHom (εA u)) 0 c'
-        w.2 ?_ (i.val + 1)).choose,
-      fun w => (ArtinGaloisProofs.SamePlaceUOperatorsCommute.exists_isUpOperator₂ (WeylModuleLattice (CoeffIntegerSubring c) W) R (fun u => Units.map φR.toMonoidHom (εA u)) 0 c'
-        (fun p x => (lowestWeightEigenvalue (lamOf χ) p x)⁻¹) w.1 (πU w) (hπ w) ?_).choose,
-      fun w i => ?_, fun w => ?_⟩
-    · intro u hu hN
-      exact congrArg _ (ArtinGaloisProofs.SamePlaceUOperatorsCommute.eps_eq χ hA hs (hle hu) (LevelSubgroup D 0 cc).one_mem
-        (ArtinGaloisProofs.SamePlaceUOperatorsCommute.algebraicWeight_eq_apply_one_of_not_mem χ w.2 hN) (ArtinGaloisProofs.SamePlaceUOperatorsCommute.nebentypusInvUnit_triv w.2 hN))
-    · intro t ht u hu hu'
-      exact congrArg _ (ArtinGaloisProofs.SamePlaceUOperatorsCommute.eps_eq χ hA hs (hle hu') (hle hu)
-        (ArtinGaloisProofs.SamePlaceUOperatorsCommute.algebraicWeight_conj_diagonal χ (ArtinGaloisProofs.DoubleCosetSumOperator.unif_ne (hπ w)) ht u)
-        (ArtinGaloisProofs.SamePlaceUOperatorsCommute.nebentypusInvUnit_conj (ArtinGaloisProofs.DoubleCosetSumOperator.unif_ne (hπ w)) ht u))
-    · exact Exists.choose_spec _
-    · exact Exists.choose_spec _
-  · intro ψT ψU h w w'
-    exact ArtinGaloisProofs.SamePlaceUOperatorsCommute.upOperator_comm (WeylModuleLattice (CoeffIntegerSubring c) W) R _ 0 c' πU hπ (fun p x => (lowestWeightEigenvalue (lamOf χ) p x)⁻¹) ψU h.2 w w'
-  · intro ψT ψU h w w'
-    exact ArtinGaloisProofs.SamePlaceUOperatorsCommute.upOperator_comm (DescendedBasicLattice c W0) R _ 0 c' πU hπ (fun p x => (lowestWeightEigenvalue (basic D) p x)⁻¹) ψU h.2 w w'

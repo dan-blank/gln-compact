@@ -19,26 +19,6 @@ def SlicePer {k : Fld} [NumberField k] [IsCMField k] {k' L K : Fld} [NumberField
     (∀ j : ℤ, Integrable (fun x => lift (Sg₀ u) c.2.1 G x * ℓ u j x) (ν₀ u)) ∧
     Summable fun j : ℤ => ∫ x, ‖lift (Sg₀ u) c.2.1 G x * ℓ u j x‖ ∂ν₀ u
 
-def GlobalSliceKernel {k : Fld} [NumberField k] [IsCMField k] {k' L K : Fld} [NumberField K] [NumberField L] {hS : Setting k k' L K}
-    (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants) (g : GlobalChoices k) (n : ℕ) (O : ℝ) (κ : ℕ) (Tw : Tower2 k)
-    (S : Sys T Tw n gc g κ O) (M : ℝ) (r' : ℕ) : Prop :=
-  ∀ (P : Finset (places k).V) v (D D' : FiniteLocalData g n), v ∈ P → D.IsAdmissibleLocalData₂ → D'.IsAdmissibleLocalData₂ → (∀ w ≠ v, D.AgreeAtPlace₂ D' w) →
-    ArtinGalois.AutomorphicHeckeAnalysis.BoundedLocalFactor.Bdd v D → ArtinGalois.AutomorphicHeckeAnalysis.BoundedLocalFactor.Bdd v D' → ∀ c : Cf (base T) (r' + 1),
-    ∀ (Sg Sg' : ValuationSlice k → Finset (RamanujanSelberg.Pl k)) (ν ν' : ValuationSlice k → Measure (ArtinGalois.Pair.Dat k)) (d d' : ValuationSlice k → ArtinGalois.Pair.Dat k → ℂ),
-    HasSummableSliceSpectralData g (r' + 1) (S.Φa * D.Φ) M P Sg ν d → HasSummableSliceSpectralData g (r' + 1) (S.Φa * D'.Φ) M P Sg' ν' d' →
-    ∃ (Sg₀ : ValuationSlice k → Finset (RamanujanSelberg.Pl k)) (ν₀ : ValuationSlice k → Measure (ArtinGalois.Pair.Dat k)) (κ₀ LD LD' : ValuationSlice k → ArtinGalois.Pair.Dat k → ℂ)
-      (ℓ ℓ' : ValuationSlice k → ℤ → ArtinGalois.Pair.Dat k → ℂ),
-      SlicePer T P v c Sg ν d Sg₀ ν₀ ℓ ∧ SlicePer T P v c Sg' ν' d' Sg₀ ν₀ ℓ' ∧
-      ∀ u, ∀ᵐ x ∂ν₀ u, HasSum (fun j => ℓ u j x) (κ₀ u x * LD u x) ∧ HasSum (fun j => ℓ' u j x) (κ₀ u x * LD' u x) ∧
-        ∃ St : RamanujanSelberg.RealIsobaricSum k, IsDatumOfIsobaricSum (Sg₀ u) (r' + 1) St x ∧
-          (∀ h : (places k).split v, SplitLocalIdentityData g n r' M v h D D' St (LD u x) (LD' u x)) ∧
-          (∀ h : ¬ (places k).split v, InertLocalIdentityData g n r' M v h D D' St (LD u x) (LD' u x))
-
-def ConditionalGlobalSliceKernel : Prop := ArtinGalois.AutomorphicHeckeAnalysis.SliceMeasureTransport.LiftIntegralIndepOfPlaces → ArtinGalois.AutomorphicHeckeAnalysis.SliceMeasureTransport.LiftB → ArtinGalois.BaseChangeLemmaOfInputs.FormOps → IsobaricDataBorel → ArtinGalois.PW.TwNorm →
-  ArtinGalois.AutomorphicHeckeAnalysis.Wl.AdelicFubini → ArtinGalois.AutomorphicHeckeAnalysis.Wl.FixIso → Tree → ArtinGalois.BaseChangeIntermediate.NearPar → SatakeBoundAndDual → ArtinGalois.BaseChangeLemmaOfInputs.LocalWhittakerBounds₂ → ArtinGalois.AutomorphicHeckeAnalysis.BoundedLocalFactor.PerPlaceLocalIdentityUnitary → SliceN' → SMa' →
-  MeasurableDensitySpectralMeasure → TrMeas → TrEx → ArtinGalois.BaseChangeLemmaOfInputs.ConjStd → Unimod → PsiLoc →
-  ForLargeUniformSystems fun k _ _ k' L K _ _ hS T gc g R n O κ Tw S M r => ∀ r', r = r' + 1 → GlobalSliceKernel T gc g n O κ Tw S M r'
-
 section pf
 variable {k : Fld} [NumberField k] [IsCMField k]
 
@@ -80,25 +60,5 @@ theorem sliceSum_of_per {k' L K : Fld} [NumberField K] [NumberField L] {hS : Set
     simp only [hid]; exact h1
   exact ((fibEquiv hv u hu hu0).hasSum_iff).mp h3
 end pf
-
-theorem globalKernel_of_globalSliceKernel {k : Fld} [NumberField k] [IsCMField k] {k' L K : Fld} [NumberField K] [NumberField L]
-    {hS : Setting k k' L K} {T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS} {gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants} {g : GlobalChoices k} {n : ℕ} {O : ℝ} {κ : ℕ}
-    {Tw : Tower2 k} {S : Sys T Tw n gc g κ O} {M : ℝ} {r' : ℕ} (hK : GlobalSliceKernel T gc g n O κ Tw S M r') :
-    SliceClassGlobalKernel T gc g n O κ Tw S M r' := by
-  intro P v D D' hv hD hD' hA hb hb' c Sg Sg' ν ν' d d' hok hok'
-  obtain ⟨Sg₀, ν₀, κ₀, LD, LD', ℓ, ℓ', hp, hp', hx⟩ := hK P v D D' hv hD hD' hA hb hb' c Sg Sg' ν ν' d d' hok hok'
-  refine ⟨Sg₀, ν₀, κ₀, LD, LD', sliceSum_of_per hv hp (fun u => (hx u).mono fun x h => h.1),
-    sliceSum_of_per hv hp' (fun u => (hx u).mono fun x h => h.2.1), fun u => (hx u).mono fun x h => h.2.2⟩
-
-theorem assemble3 (hK : ConditionalGlobalSliceKernel) : ArtinGalois.AutomorphicHeckeAnalysis.BoundedLocalFactor.BoundedLocalVariation := by
-  unfold ArtinGalois.AutomorphicHeckeAnalysis.BoundedLocalFactor.BoundedLocalVariation
-  unfold ConditionalGlobalSliceKernel at hK
-  intro h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20
-  unfold ArtinGalois.AutomorphicHeckeAnalysis.BoundedLocalFactor.BoundedLocalFactorComparison
-  refine pre7_big _ _ ?_ (hK h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20)
-  intro k _ _ k' L K _ _ hS T gc g R n O κ Tw S M r hRn hr hk
-  obtain ⟨hr1, hr2⟩ := Finset.mem_Icc.mp hr
-  obtain ⟨r', rfl⟩ : ∃ r', r = r' + 1 := ⟨r - 1, by omega⟩
-  exact boundedLocalFactorComparison_of_crossIdentity (crossIdentity_of_globalKernel h11 h12 (by omega) (globalKernel_of_globalSliceKernel (hk r' rfl)))
 
 end ArtinGaloisProofs.SliceClassKernel

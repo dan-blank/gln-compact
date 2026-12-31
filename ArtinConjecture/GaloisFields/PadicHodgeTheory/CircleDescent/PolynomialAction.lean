@@ -25,17 +25,6 @@ theorem T_x_add (z : Fl p) (P : (Fl p)[X]) (x y : Circ p) : T z P (x + y) = T z 
   dsimp only
   rw [mulX_add, smul_add]
 
-theorem T_x_smul (z : Fl p) (P : (Fl p)[X]) (a : Fl p) (x : Circ p) : T z P (a • x) = a • T z P x := by
-  unfold T Polynomial.sum; rw [Finset.smul_sum]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  dsimp only
-  rw [mulX_smul, smul_comm]
-
-theorem polyAction_mulX (z : Fl p) (P : (Fl p)[X]) (j : ℕ) (x : Circ p) : T z P (circleMulXPow z j x) = circleMulXPow z j (T z P x) := by
-  induction P using Polynomial.induction_on' with
-  | add P Q hP hQ => rw [T_add, T_add, hP, hQ, mulX_add]
-  | monomial k a => rw [T_monomial, T_monomial, mulX_smul, mulX_mulX, mulX_mulX, add_comm]
-
 theorem T_mul (z : Fl p) (P Q : (Fl p)[X]) (x : Circ p) : T z (P * Q) x = T z P (T z Q x) := by
   induction P using Polynomial.induction_on' with
   | add P1 P2 h1 h2 => rw [add_mul, T_add, T_add, h1, h2]

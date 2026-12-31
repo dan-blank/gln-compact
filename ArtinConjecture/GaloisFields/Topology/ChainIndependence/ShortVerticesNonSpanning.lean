@@ -1,6 +1,6 @@
-import ArtinConjecture.GaloisFields.Statements.ChainIndependence.ShortRemainder
+import ArtinConjecture.GaloisFields.Statements.ChainIndependence.SmallRemainder
 import ArtinConjecture.GaloisFields.Topology.ChainIndependence.IntegralChains
-import ArtinConjecture.GaloisFields.Lattices.ShortRegion.EmptyRankOne
+import ArtinConjecture.GaloisFields.Lattices.ShortRegion.ArithmeticGeometricMean
 set_option autoImplicit false
 open NumberField Matrix
 open scoped Classical ComplexOrder

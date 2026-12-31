@@ -59,20 +59,6 @@ def graph : Submodule F ((I → F) × F) where
   zero_mem' := show Lim l L (fun _ => (0 : F)) 0 by simpa using (fin_smul (L := L) 0 (0 : F)).lim
   smul_mem' c _ h := Lim.mul h c
 
-theorem Lim.tsum [CompleteSpace F] {A : Type*} {t : A → F} (ht : Tendsto t cofinite (𝓝 0)) {y : A → I → F} {z : A → F}
-    (h : ∀ a, Lim l L (y a) (z a)) {r : ℝ} (hy : ∀ i a, ‖y a i‖ ≤ r) (hz : ∀ a, ‖z a‖ ≤ r) :
-    Lim l L (fun i => ∑' a, t a * y a i) (∑' a, t a * z a) := .closed fun ε hε => by
-  have t0 : Tendsto (fun a => ‖t a‖ * r) cofinite (𝓝 0) := by simpa using ht.norm.mul_const r
-  have hs := eventually_cofinite.1 (t0.eventually (ge_mem_nhds hε))
-  have key (u : A → F) (hu : ∀ a, ‖u a‖ ≤ r) : ‖∑' a, t a * u a - ∑ a ∈ hs.toFinset, t a * u a‖ ≤ ε := by
-    have le (a) : ‖t a * u a‖ ≤ ‖t a‖ * r := by rw [norm_mul]; gcongr; exact hu a
-    rw [← (NonarchimedeanAddGroup.summable_of_tendsto_cofinite_zero (squeeze_zero_norm le t0)).sum_add_tsum_subtype_compl hs.toFinset,
-      add_sub_cancel_left]
-    exact IsUltrametricDist.norm_tsum_le_of_forall_le_of_nonneg hε.le fun a => (le a).trans (by simpa using a.2)
-  have := (graph l L F).sum_mem (t := hs.toFinset) (f := fun a => (fun i => t a * y a i, t a * z a)) fun a _ => (h a).mul _
-  rw [← prod_mk_sum, Finset.sum_fn] at this
-  exact ⟨_, _, this, .of_forall fun i => key _ (hy i), key _ hz⟩
-
 def ball (hW : ∀ a : W, ‖algebraMap W F a‖ ≤ 1) {r : ℝ} (hr : 0 ≤ r) : Submodule W F where
   carrier := {z | ‖z‖ ≤ r}
   add_mem' := add_le
@@ -81,22 +67,6 @@ def ball (hW : ∀ a : W, ‖algebraMap W F a‖ ≤ 1) {r : ℝ} (hr : 0 ≤ r)
     rw [Set.mem_setOf_eq, Algebra.smul_def, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hW a)).trans h
 
 variable [IsNoetherianRing W]
-
-theorem Lim.tame (hW : ∀ a : W, ‖algebraMap W C a‖ ≤ 1) (f : F →ₗ[W] C) (hf : ∀ x, ‖f x‖ = ‖x‖) {z : C}
-    (h : Lim l L (fun i => f (y i)) z) : Tame W l y := fun ε hε => by
-  obtain ⟨y', _, ⟨m, _, c, a, e, -⟩, h2, -⟩ := h ε hε
-  obtain ⟨r, b, hb⟩ := Submodule.fg_iff_exists_fin_generating_family.1
-    (IsNoetherian.noetherian ((LinearMap.range f ⊔ ball hW hε.le).comap (Fintype.linearCombination W c)))
-  have mem (u) : u ∈ LinearMap.range f ⊔ ball hW hε.le ↔ ∃ x, u - f x ∈ ball hW hε.le := by
-    simp [Submodule.mem_sup, ← eq_sub_iff_add_eq']
-  choose x hx using fun j => (mem _).1 (hb.le (Submodule.subset_span ⟨j, rfl⟩))
-  refine ⟨_, Submodule.fg_span (Set.finite_range x), h2.mono fun i hi => ?_⟩
-  have e : Fintype.linearCombination W c (a · i) = y' i := e i
-  obtain ⟨w, hw⟩ := (Submodule.mem_span_range_iff_exists_fun W).1
-    (hb.ge (x := (a · i)) ((mem _).2 ⟨y i, by rw [e]; rwa [norm_sub_rev] at hi⟩))
-  refine ⟨_, (Submodule.mem_span_range_iff_exists_fun W).2 ⟨w, rfl⟩, ?_⟩
-  have := add_le hi ((ball hW hε.le).sum_mem (t := .univ) fun j _ => Submodule.smul_mem _ (w j) (hx j))
-  rw [← hf]; simpa [← e, ← hw, smul_sub] using this
 
 variable (hL : ∀ a w, (∀ᶠ i in l, a i = w) → L a = w)
 include hL
@@ -122,9 +92,6 @@ theorem Lim.norm_le (h : Lim l L y z) {r : ℝ} (h0 : 0 ≤ r) (hr : ∀ᶠ i in
 
 theorem Lim.dist_le (h : Lim l L y z) (h' : Lim l L y' z') {r : ℝ} (h0 : 0 ≤ r) (hr : ∀ᶠ i in l, ‖y i - y' i‖ ≤ r) : ‖z - z'‖ ≤ r :=
   Lim.norm_le hL hW ((graph l L F).sub_mem (x := (y, z)) (y := (y', z')) h h') h0 hr
-
-theorem Lim.unique (h : Lim l L y z) (h' : Lim l L y z') : z = z' := by
-  simpa [sub_eq_zero] using h.dist_le hL hW h' le_rfl
 
 variable [CompleteSpace F]
 

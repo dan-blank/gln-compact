@@ -14,18 +14,6 @@ def homotopyEquivOfIsoTrans {R : Type} [CommRing R] {Z P Q K : CochainComplex (M
   (HomotopyEquiv.mk a1 b1 h1.1.some h1.2.some).trans
     ((HomotopyEquiv.ofIso T.symm).trans (HomotopyEquiv.mk a2 b2 h2.1.some h2.2.some))
 
-theorem homotopyEquivOfIsoTrans_hom {R : Type} [CommRing R] {Z P Q K : CochainComplex (ModuleCat R) ℕ} (a1 : Z ⟶ P) (b1 : P ⟶ Z)
-    (h1 : Nonempty (Homotopy (a1 ≫ b1) (𝟙 _)) ∧ Nonempty (Homotopy (b1 ≫ a1) (𝟙 _))) (T : Q ≅ P)
-    (a2 : Q ⟶ K) (b2 : K ⟶ Q)
-    (h2 : Nonempty (Homotopy (a2 ≫ b2) (𝟙 _)) ∧ Nonempty (Homotopy (b2 ≫ a2) (𝟙 _))) (q : ℕ) (x : Z.X q) :
-    ((homotopyEquivOfIsoTrans a1 b1 h1 T a2 b2 h2).hom.f q).hom x = (a2.f q).hom ((T.inv.f q).hom ((a1.f q).hom x)) := rfl
-
-theorem homotopyEquivOfIsoTrans_inv {R : Type} [CommRing R] {Z P Q K : CochainComplex (ModuleCat R) ℕ} (a1 : Z ⟶ P) (b1 : P ⟶ Z)
-    (h1 : Nonempty (Homotopy (a1 ≫ b1) (𝟙 _)) ∧ Nonempty (Homotopy (b1 ≫ a1) (𝟙 _))) (T : Q ≅ P)
-    (a2 : Q ⟶ K) (b2 : K ⟶ Q)
-    (h2 : Nonempty (Homotopy (a2 ≫ b2) (𝟙 _)) ∧ Nonempty (Homotopy (b2 ≫ a2) (𝟙 _))) (q : ℕ) (y : K.X q) :
-    ((homotopyEquivOfIsoTrans a1 b1 h1 T a2 b2 h2).inv.f q).hom y = (b1.f q).hom ((T.hom.f q).hom ((b2.f q).hom y)) := rfl
-
 set_option maxHeartbeats 800000 in
 theorem join : NaturalBothMapsOfShapiro := by
   intro hSh hH hM hFP

@@ -96,57 +96,8 @@ end data
 variable {B : ArtinGalois.Fam.Base} {d1 : I1} {d2 : I2 d1} {d3 : I3 B.p d1 d2} {d4 : I4 d3} {d5 : I5 d4}
   {d6 : I6 d5} {d7 : I7 d6} {d8 : I8 d7} {d9 : I9 d8} {d10 : AuxiliaryFieldDatum d9} {d11 : ReflectionTowerDatum d10}
 
-theorem onto_K (hyp : ArtinGalois.Fam.F0_join.Hyp) {D : ArtinGalois.Fam.Datum B} (hD : ArtinGalois.Fam.DatumOf d11 D) (a : ZMod B.p) :
-    ∃ h ∈ Gal D.K, d6.c h = a ∧ d2.ω h = 1 := by
-  obtain ⟨σ, hσ, hca, hωa⟩ := d6.onto a 1 (Or.inl rfl)
-  obtain ⟨g, hg, gL, gk, gc, gM⟩ := hyp.2.2.1 B.p d1 d2 d3 d4 d5 d6 d7 d8 d9 1 (one_mem _) 1 1 (one_mem _) σ hσ
-  have := finiteDimensional_K_sup_Mt (d6 := d6) d9
-  obtain ⟨h, hh, e⟩ := ArtinGaloisProofs.b1_omega.surj d10.hΩ.1 (stable_K_sup_Mt d9) d10.hΩ.2.2.2.2.1 g hg
-  have hFD := F_le_and_le_omega hD
-  have hKsub : d9.K ≤ d9.K ⊔ d6.Mt := le_sup_left
-  have Lle : d1.L ≤ d9.K := by unfold I9.K Kf; exact le_sup_of_le_left (le_sup_of_le_left le_sup_left)
-  have kle : d2.k ≤ d9.K := by unfold I9.K Kf; exact le_sup_of_le_left (le_sup_of_le_left le_sup_right)
-  have cle : cyc B.p ≤ d9.K := by unfold I9.K Kf; exact le_sup_right
-  have hK : h ∈ Gal D.K := by
-    rw [hD.2.1]
-    unfold Kf
-    refine ArtinGaloisProofs.InducedHodgeTateWeightStep.gal_sup.2 ⟨ArtinGaloisProofs.InducedHodgeTateWeightStep.gal_sup.2 ⟨ArtinGaloisProofs.InducedHodgeTateWeightStep.gal_sup.2 ⟨?_, ?_⟩,
-      gal_anti hFD.2 hh⟩, ?_⟩
-    · exact RegularReciprocity.PadicHodgeComparison.mem_gal.2 fun x hx => by rw [← e x (hKsub (Lle hx)), gL x hx, AlgEquiv.one_apply]
-    · exact RegularReciprocity.PadicHodgeComparison.mem_gal.2 fun x hx => by rw [← e x (hKsub (kle hx)), gk x hx, AlgEquiv.one_apply]
-    · exact RegularReciprocity.PadicHodgeComparison.mem_gal.2 fun x hx => by rw [← e x (hKsub (cle hx)), gc x hx, AlgEquiv.one_apply]
-  have hσM : ∀ x ∈ d6.Mt, h x = σ x := fun x hx => by
-    rw [← e x (le_sup_right (a := d9.K) hx)]; exact gM x hx
-  have hk : σ⁻¹ * h ∈ Gal d6.Mt := RegularReciprocity.PadicHodgeComparison.mem_gal.2 fun x hx => by
-    rw [AlgEquiv.mul_apply, hσM x hx, inv_app]
-  obtain ⟨hkp, hc0, hw0⟩ := (d6.hMt _).1 hk
-  have eh : h = σ * (σ⁻¹ * h) := by group
-  refine ⟨h, hK, ?_, ?_⟩
-  · rw [eh, d6.cocyc σ hσ _ hkp, hc0, mul_zero, add_zero, hca]
-  · rw [eh]
-    apply omega_eq_one_iff_apply_sqrt.2
-    rw [AlgEquiv.mul_apply, omega_eq_one_iff_apply_sqrt.1 hw0, omega_eq_one_iff_apply_sqrt.1 hωa]
-
 theorem kp_le_K_of_datumOf {D : ArtinGalois.Fam.Datum B} (hD : ArtinGalois.Fam.DatumOf d11 D) : d2.kp ≤ D.K :=
   (ArtinGaloisProofs.b1_omega.F_facts d9).2.2.1.trans ((F_le_and_le_omega hD).1.trans D.hFK)
-
-theorem cosets (hyp : ArtinGalois.Fam.F0_join.Hyp) {D : ArtinGalois.Fam.Datum B} (hD : ArtinGalois.Fam.DatumOf d11 D) :
-    ∃ t : Fin B.p → AbsGaloisRat, Cosets D.K (D.K ⊔ (D.F ⊔ d6.M)) t := by
-  choose t ht hc hw using fun a : Fin B.p => onto_K (d6 := d6) hyp hD ((a : ℕ) : ZMod B.p)
-  have : NeZero B.p := ⟨(Fact.out : B.p.Prime).ne_zero⟩
-  have hkp := kp_le_K_of_datumOf hD
-  refine ⟨t, ht, fun a b hab => ?_, fun g hg => ?_⟩
-  · have hM := (ArtinGaloisProofs.InducedHodgeTateWeightStep.gal_sup.1 (ArtinGaloisProofs.InducedHodgeTateWeightStep.gal_sup.1 hab).2).2
-    have h0 := ((d6.hM _).1 hM).2
-    rw [c_sub d6 (gal_anti hkp (ht a)) (gal_anti hkp (ht b)) (hw a), hc a, hc b, sub_eq_zero] at h0
-    have := (ZMod.natCast_eq_natCast_iff' _ _ _).1 h0
-    rw [Nat.mod_eq_of_lt b.2, Nat.mod_eq_of_lt a.2] at this
-    exact Fin.ext this.symm
-  · refine ⟨⟨(d6.c g).val, ZMod.val_lt _⟩, ?_⟩
-    have hK := mul_mem (inv_mem (ht ⟨(d6.c g).val, ZMod.val_lt _⟩)) hg
-    refine ArtinGaloisProofs.InducedHodgeTateWeightStep.gal_sup.2 ⟨hK, ArtinGaloisProofs.InducedHodgeTateWeightStep.gal_sup.2 ⟨gal_anti D.hFK hK,
-      (d6.hM _).2 ⟨gal_anti hkp hK, ?_⟩⟩⟩
-    rw [c_sub d6 (gal_anti hkp (ht _)) (gal_anti hkp hg) (hw _), hc, Fin.val_mk, ZMod.natCast_zmod_val, sub_self]
 
 theorem dist_part (hB : ArtinGalois.Fam.BaseOf B d4) {D : ArtinGalois.Fam.Datum B} (hD : ArtinGalois.Fam.DatumOf d11 D)
     {t : Fin B.p → AbsGaloisRat} (hcos : Cosets D.K (D.K ⊔ (D.F ⊔ d6.M)) t)

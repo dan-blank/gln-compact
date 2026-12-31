@@ -6,13 +6,6 @@ namespace ArtinGaloisProofs.AdicCompletionFacts
 open IsLocalRing
 variable {R S M : Type} [CommRing R] [CommRing S] [AddCommGroup M] [Module R M]
 
-theorem exists_lim (I : Ideal R) [IsPrecomplete I M] (f : ℕ → M)
-    (h : ∀ n, f (n + 1) - f n ∈ (I ^ n • ⊤ : Submodule R M)) :
-    ∃ L, ∀ n, L - f n ∈ (I ^ n • ⊤ : Submodule R M) := by
-  obtain ⟨L, hL⟩ := IsPrecomplete.prec' (I := I) f
-    ((AdicCompletion.isAdicCauchy_iff I M f).2 fun n => (SModEq.sub_mem.2 (h n)).symm)
-  exact ⟨L, fun n => SModEq.sub_mem.1 (hL n).symm⟩
-
 theorem eq_zero_of_mem_pow (I : Ideal R) [IsHausdorff I R] {x : R} (h : ∀ n : ℕ, x ∈ I ^ n) : x = 0 :=
   IsHausdorff.haus' (I := I) x fun n => by simpa [SModEq.zero] using h n
 

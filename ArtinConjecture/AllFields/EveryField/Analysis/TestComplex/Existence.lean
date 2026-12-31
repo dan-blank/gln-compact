@@ -35,10 +35,6 @@ theorem exists_baseChange_piTensorProduct {f : R →+* R'} {M' : ∀ u, LocalMon
 namespace Good
 variable {V} (h : V.Good M) {u u' : V.ι} {Δ : Submonoid (GL (Fin N) (V.𝒦 u))} {a b : IwahoriModuleEnd (V.𝒦 u) N}
 include h
-theorem hecke_apply (hΔ : IsAct Δ fun g => (M u).A g) (ha : a ∈ IwahoriModuleEnd.ring Δ) (f) : ((V.hecke M u a).hom f).1 =
-    a.op (fun x φ a => PiTensorProduct.map (Function.update (fun v => (1 : Module.End R (M v).M)) u ((M u).A x)) (φ (a * (V.inc u x)⁻¹))) f.1 := by
-  simp only [h.map_update_eq_rt_inc]; exact h.hecke_eq_op_rightTranslate hΔ ha f
-
 omit h in
 theorem hom_ext {S T : V.ind M ⟶ V.ind M'} (e : ∀ f, (S.hom f).1 = (T.hom f).1) : S = T := Rep.hom_ext (DFunLike.ext _ _ fun f => Subtype.ext (e f))
 

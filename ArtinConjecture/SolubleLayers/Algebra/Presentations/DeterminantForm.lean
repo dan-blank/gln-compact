@@ -26,8 +26,6 @@ theorem act_add (A B : Matrix k m R) (x : m → N) : act (A + B) x = act A x + a
 @[simp] theorem act_one (x : n → N) : act (1 : Matrix n n R) x = x := by
   ext; simp [act_apply, Matrix.one_apply]
 
-theorem act_self (A : Matrix k m R) (x : m → R) : act A x = A *ᵥ x := rfl
-
 abbrev RowCokernel (B : Matrix k m R) : Type := (m → R) ⧸ Submodule.span R (Set.range B.row)
 
 def univ [DecidableEq m] (B : Matrix k m R) (j : m) : RowCokernel B := Submodule.Quotient.mk (Pi.single j 1)

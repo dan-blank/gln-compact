@@ -57,14 +57,6 @@ theorem ker_open (η : ArtinGalois.Fam.TwistedEulerPolynomials₂.ChK K K') : Is
   rw [MonoidHom.mem_ker]
   exact η.2 g (Subgroup.mem_subgroupOf.1 hg)
 
-theorem exists_out (hc : ArtinGalois.Data.CycExt f K K') (hf : f ≠ 1) : ∃ s ∈ Gal K, s ∉ Gal K' := by
-  by_contra hn
-  push Not at hn
-  have h1 : (Gal K').relIndex (Gal K) = 1 := Subgroup.relIndex_eq_one.2 hn
-  have h3 : (Gal K').relIndex (Gal K) = f := ArtinGaloisProofs.b1_b91.relIndex_cyc hc
-  rw [h3] at h1
-  exact hf h1
-
 theorem eq_of_gal_le (hc : ArtinGalois.Data.CycExt f K K') (h : Gal K ≤ Gal K') : K' = K := by
   have h1 : (Gal K').relIndex (Gal K) = 1 := Subgroup.relIndex_eq_one.2 h
   have h3 : (Gal K').relIndex (Gal K) = f := ArtinGaloisProofs.b1_b91.relIndex_cyc hc

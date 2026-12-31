@@ -71,7 +71,6 @@ theorem OrderZero.of_mul (h : OrderZero (x * y)) (k : OrderZero y) : OrderZero x
   rw [sub_mul, ← map_mul, ← Units.val_mul, div_mul_cancel]
   convert sub_mem hu (Ideal.mul_mem_left _ x hv) using 1; ring
 
-theorem orderZero_algebraMap {a : R} (h : IsUnit a) : OrderZero (algebraMap R (Bdry I T) a) := ⟨h.unit, by simp⟩
 theorem orderZero_one : OrderZero (1 : Bdry I T) := ⟨1, by simp⟩
 theorem OrderZero.of_sub_mem (h : OrderZero x) (k : y - x ∈ ideal I T) : OrderZero y :=
   h.imp fun _ h => by simpa using add_mem k h
@@ -201,7 +200,6 @@ theorem IsOver.eventually (h : IsOver x) : ∀ᶠ n in atTop, Over n n x := by
   obtain ⟨c, m, h⟩ := h
   filter_upwards [eventually_ge_atTop c, eventually_ge_atTop m] with n a b using h.mono a b
 theorem isOver_algebraMap (a : R) : IsOver (algebraMap R (Bdry I T) a) := ⟨0, 0, over_algebraMap a⟩
-theorem isOver_inv : IsOver (inv I T) := ⟨0, 1, over_inv⟩
 theorem IsOver.add (h : IsOver x) (k : IsOver y) : IsOver (x + y) :=
   (h.eventually.and k.eventually).exists.elim fun _ h => (h.1.add h.2).isOver
 theorem IsOver.sub (h : IsOver x) (k : IsOver y) : IsOver (x - y) :=

@@ -22,9 +22,6 @@ omit [IsLocalRing A] in
 theorem integralScalar_one : io A (1 : OE E) = 1 := by unfold io; rw [← map_one (algebraMap E A)]; congr 1
 omit [IsLocalRing A] in
 theorem scalarInclusion_zero : io A (0 : OE E) = 0 := by unfold io; rw [← map_zero (algebraMap E A)]; congr 1
-omit [IsLocalRing A] in
-theorem io_map_natCast (k : ℕ) : io A (k : OE E) = k := by unfold io; rw [← map_natCast (algebraMap E A)]; congr 1
-
 theorem alg_eq_zero {e : E} (h : algebraMap E A e ∈ maximalIdeal A) : e = 0 := by
   by_contra he
   exact (mem_maximalIdeal _).mp h ((isUnit_iff_ne_zero.mpr he).map _)

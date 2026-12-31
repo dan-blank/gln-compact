@@ -70,8 +70,6 @@ def barModuleMap {M N : GammaModule R} (f : M ⟶ N) (n) : BarModule M n →ₗ[
 @[simp] lemma barMap_gen {M N : GammaModule R} (f : M ⟶ N) {n} (σ : GammaChain n) (v) :
     barModuleMap f n (gen M σ v) = gen N σ fun k => f.app _ (v k) := lmap_lof _ _ _
 
-lemma barModuleMap_apply {M N : GammaModule R} (f : M ⟶ N) {n} (x : BarModule M n) (σ k) : barModuleMap f n x σ k = f.app _ (x σ k) := rfl
-
 lemma barMap_comp_face {M N : GammaModule R} (f : M ⟶ N) {n m} (θ : n ⟶ m) : barModuleMap f m ∘ₗ face M θ = face N θ ∘ₗ barModuleMap f n := by
   refine gen_ext fun σ v => ?_
   simp only [LinearMap.comp_apply, face_gen, barMap_gen]

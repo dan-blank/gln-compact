@@ -88,9 +88,6 @@ def E (w : RamanujanSelberg.Pl k) : (conjOf w).adicCompletion k ≃+* w.adicComp
     rw [map_add, snd_add, snd_add, l0_same, l0_same] at h
     exact h.symm
 
-theorem E_apply (w : RamanujanSelberg.Pl k) (y : (conjOf w).adicCompletion k) : E c hc w y = ph c w y := rfl
-theorem E_symm_apply (w : RamanujanSelberg.Pl k) (y : w.adicCompletion k) : (E c hc w).symm y = ps c w y := rfl
-
 theorem c_w' (w : RamanujanSelberg.Pl k) (x : RamanujanSelberg.Ad k) : (c x).2 w = E c hc w (x.2 (conjOf w)) := c_w c hc w x
 theorem c_wb' (w : RamanujanSelberg.Pl k) (x : RamanujanSelberg.Ad k) : (c x).2 (conjOf w) = (E c hc w).symm (x.2 w) := conj_apply_conjOf c hc w x
 

@@ -36,6 +36,5 @@ def DatumIsPowerSumOfRoots : Prop := SatakeBoundAndDual → PlAx → ForallTwist
       ((r ⟨p.1.2.1, fun hs => h ▸ p.2 hs⟩).map (· ^ deg p)).sum / (Real.sqrt (deg p : ℕ) : ℂ)
 
 def LocalMeanOfBoundAndRoots : Prop := LocalFactorMeanBound → DatumIsPowerSumOfRoots → ArtinGalois.AutomorphicHeckeAnalysis.L6.LocalMeanFormulaPair
-def LocalFactorMeanBoundClaim : Prop := LocalFactorMeanBound
 def J : Prop := LocalFactorMeanBound → ArtinGalois.AutomorphicHeckeAnalysis.L6.LocalMeanFormulaPair
 end ArtinGalois.AutomorphicHeckeAnalysis.Lc

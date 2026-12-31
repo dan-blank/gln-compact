@@ -13,12 +13,6 @@ variable {p : ℕ} [Fact p.Prime] {𝔈 : Curve p} {k : Type} [Field k] [NumberF
   [∀ v, FiniteDimensional ℚ_[p] (𝒦 v)] {F : ∀ v, Model 𝔈 (𝒦 v)} {N : ℕ} {R R' I : Type} [CommRing R] [CommRing R']
   {𝔭 : Periods Q} {X : Frame Q K 𝒦} (Z : Zeta F N 𝔭 X) {𝔠 : Cut p} {S : Set (RamanujanSelberg.Pl K)} {φ : AdelicMatrix K N → R} {f : (FiniteAdeles₈ K)ˣ → R}
 
-theorem finite_out {G A : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Zero A] {U : Subgroup G} (o : IsOpen (U : Set G))
-    {c : G → A} (h : HasCompactSupport c) : ∃ T : Finset (G ⧸ U), ∀ y ∉ T, c y.out = 0 :=
-  have := QuotientGroup.discreteTopology o
-  ⟨(h.image (QuotientGroup.continuous_mk (N := U))).finite_of_discrete.toFinset, fun y n =>
-    image_eq_zero_of_notMem_tsupport fun m => n ((Set.Finite.mem_toFinset _).2 ⟨_, m, y.out_eq⟩)⟩
-
 theorem hasSum_cob {A J : Type} [AddCommGroup A] [TopologicalSpace A] [IsTopologicalAddGroup A] {c : List I → J → A} {d : List I → A}
     (h : ∀ t, HasSum (c t) (d t)) (s) : HasSum (fun j => cob (c · j) s) (cob d s) := by
   induction s generalizing c d with

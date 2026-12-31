@@ -137,10 +137,6 @@ def piMap {R : Type} [CommRing R] {r : ℕ} {K L : Fin r → CochainComplex (Mod
     rw [← LinearMap.comp_apply, ← ModuleCat.hom_comp, ← LinearMap.comp_apply, ← ModuleCat.hom_comp,
       (h i).comm]
 
-theorem piMap_apply {R : Type} [CommRing R] {r : ℕ} {K L : Fin r → CochainComplex (ModuleCat R) ℕ}
-    (h : ∀ i, K i ⟶ L i) (q : ℕ) (y : (PiCochainComplex K).X q) (i : Fin r) :
-    ((piMap h).f q).hom y i = ((h i).f q).hom (y i) := rfl
-
 def piIso {R : Type} [CommRing R] {r : ℕ} {K L : Fin r → CochainComplex (ModuleCat R) ℕ} (h : ∀ i, K i ≅ L i) :
     PiCochainComplex K ≅ PiCochainComplex L where
   hom := piMap fun i => (h i).hom
@@ -162,16 +158,6 @@ def cochIso {R M N Γ : Type} [CommRing R] [Group Γ] [AddCommGroup M] [Module R
   (groupCohomology.cochainsFunctor R Γ).mapIso
     (Rep.mkIso (Representation.Equiv.mk e (fun γ => LinearMap.ext fun x => he γ x)))
 
-theorem cochIso_hom {R M N Γ : Type} [CommRing R] [Group Γ] [AddCommGroup M] [Module R M] [AddCommGroup N]
-    [Module R N] (ρ : Representation R Γ M) (τ : Representation R Γ N) (e : M ≃ₗ[R] N)
-    (he : ∀ γ x, e (ρ γ x) = τ γ (e x)) (q : ℕ) (x : (Fin q → Γ) → M) (σ : Fin q → Γ) :
-    (((cochIso ρ τ e he).hom.f q).hom x σ : N) = e (x σ) := rfl
-
-theorem cochIso_inv {R M N Γ : Type} [CommRing R] [Group Γ] [AddCommGroup M] [Module R M] [AddCommGroup N]
-    [Module R N] (ρ : Representation R Γ M) (τ : Representation R Γ N) (e : M ≃ₗ[R] N)
-    (he : ∀ γ x, e (ρ γ x) = τ γ (e x)) (q : ℕ) (x : (Fin q → Γ) → N) (σ : Fin q → Γ) :
-    (((cochIso ρ τ e he).inv.f q).hom x σ : M) = e.symm (x σ) := rfl
-
 end ArtinGaloisProofs.FiniteModelCoefficientChange.NaturalHomotopyEquivalence
 
 set_option autoImplicit false
@@ -188,18 +174,6 @@ def homotopyEquivOfIsoTrans {R : Type} [CommRing R] {Z P Q K : CochainComplex (M
     (h2 : Nonempty (Homotopy (a2 ≫ b2) (𝟙 _)) ∧ Nonempty (Homotopy (b2 ≫ a2) (𝟙 _))) : HomotopyEquiv Z K :=
   (HomotopyEquiv.mk a1 b1 h1.1.some h1.2.some).trans
     ((HomotopyEquiv.ofIso T.symm).trans (HomotopyEquiv.mk a2 b2 h2.1.some h2.2.some))
-
-theorem homotopyEquivOfIsoTrans_hom {R : Type} [CommRing R] {Z P Q K : CochainComplex (ModuleCat R) ℕ} (a1 : Z ⟶ P) (b1 : P ⟶ Z)
-    (h1 : Nonempty (Homotopy (a1 ≫ b1) (𝟙 _)) ∧ Nonempty (Homotopy (b1 ≫ a1) (𝟙 _))) (T : Q ≅ P)
-    (a2 : Q ⟶ K) (b2 : K ⟶ Q)
-    (h2 : Nonempty (Homotopy (a2 ≫ b2) (𝟙 _)) ∧ Nonempty (Homotopy (b2 ≫ a2) (𝟙 _))) (q : ℕ) (x : Z.X q) :
-    ((homotopyEquivOfIsoTrans a1 b1 h1 T a2 b2 h2).hom.f q).hom x = (a2.f q).hom ((T.inv.f q).hom ((a1.f q).hom x)) := rfl
-
-theorem homotopyEquivOfIsoTrans_inv {R : Type} [CommRing R] {Z P Q K : CochainComplex (ModuleCat R) ℕ} (a1 : Z ⟶ P) (b1 : P ⟶ Z)
-    (h1 : Nonempty (Homotopy (a1 ≫ b1) (𝟙 _)) ∧ Nonempty (Homotopy (b1 ≫ a1) (𝟙 _))) (T : Q ≅ P)
-    (a2 : Q ⟶ K) (b2 : K ⟶ Q)
-    (h2 : Nonempty (Homotopy (a2 ≫ b2) (𝟙 _)) ∧ Nonempty (Homotopy (b2 ≫ a2) (𝟙 _))) (q : ℕ) (y : K.X q) :
-    ((homotopyEquivOfIsoTrans a1 b1 h1 T a2 b2 h2).inv.f q).hom y = (b1.f q).hom ((T.hom.f q).hom ((b2.f q).hom y)) := rfl
 
 set_option maxHeartbeats 800000 in
 theorem naturalModelEquivalence_of_invNebentypus_mul {B : Base} {D : Datum B} {c : Coef B} (W0 : BasicWeightData D) {n : ℕ} (f : LevelWeightDiamondAlgebra D c n →+* Ql B.p) (hyp226 : D.Neat)

@@ -1,6 +1,8 @@
 import ArtinConjecture.AllFields.EveryField.Companions.LocalTorus
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Isogeny
-import ArtinConjecture.AllFields.EveryField.MainConjecture.Transfer
+import ArtinConjecture.AllFields.EveryField.MainConjecture.Transfer.LocalForms
+import ArtinConjecture.AllFields.EveryField.MainConjecture.Star
+import ArtinConjecture.AllFields.EveryField.Analysis.LinearForm.Diagonal
 import ArtinConjecture.AllFields.EveryField.Companions.Retractions
 noncomputable section
 open scoped Classical PowerSeries

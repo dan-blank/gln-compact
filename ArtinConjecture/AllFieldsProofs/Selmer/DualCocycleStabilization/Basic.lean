@@ -58,20 +58,4 @@ theorem y_one (hy : IsFirstOrderSurjectiveSolution D Z j ⊥ y) : y 1 = 1 := by
 theorem y_unr (hy : IsFirstOrderSurjectiveSolution D Z j ⊥ y) {w : Place p} (hw : w ∉ Z) {g : 𝔾 p} (hg : g ∈ w.I) (hk : g ∈ D.k) : y g = 1 :=
   cong_bot (hy.unr w hw g hg hk)
 
-def rho (hy : IsFirstOrderSurjectiveSolution D Z j ⊥ y) : D.K.G →* Mat n (Kb p) where
-  toFun g := yb y ↑g
-  map_one' := by simp [yb, y_one hy]
-  map_mul' g h := by
-    simp only [yb, Subgroup.coe_mul]
-    rw [y_mul hy (K_le_k g.2) (K_le_k h.2), Matrix.map_mul]
-
-theorem rho_apply (hy : IsFirstOrderSurjectiveSolution D Z j ⊥ y) (g : D.K.G) : rho hy g = yb y ↑g := rfl
-
-theorem rho_inv (hy : IsFirstOrderSurjectiveSolution D Z j ⊥ y) (g : D.K.G) : rho hy g⁻¹ = (rho hy g)⁻¹ := by
-  refine (Matrix.inv_eq_left_inv ?_).symm
-  rw [← map_mul, inv_mul_cancel, map_one]
-
-theorem solution_apply_inv_eq_rho_inv (hy : IsFirstOrderSurjectiveSolution D Z j ⊥ y) (g : D.K.G) : yb y (↑g)⁻¹ = (rho hy g)⁻¹ := by
-  rw [← rho_inv]; rfl
-
 end ArtinAllFieldsProofs.TorsionSubmoduleDescendingChain

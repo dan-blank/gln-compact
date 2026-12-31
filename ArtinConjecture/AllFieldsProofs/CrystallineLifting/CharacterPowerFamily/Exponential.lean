@@ -21,10 +21,6 @@ include h7
 theorem val_fac (n : ℕ) : 6 * padicValNat p n ! ≤ n :=
   (Nat.mul_le_mul_right _ (by omega : 6 ≤ p - 1)).trans (by rw [sub_one_mul_padicValNat_factorial]; omega)
 
-theorem norm_term (h : ‖x‖ ≤ (p : ℝ)⁻¹) (n : ℕ) :
-    ‖((n ! : ℕ) : ℚ_[p])⁻¹ • x ^ (n + 0)‖ ≤ (p : ℝ) ^ padicValNat p n ! * ((p : ℝ)⁻¹) ^ n := by
-  rw [norm_smul, norm_fac, norm_pow, add_zero]; gcongr
-
 theorem mem_radius (h : ‖x‖ ≤ (p : ℝ)⁻¹) : x ∈ Metric.eball (0 : ℂ_[p]) (expSeries ℚ_[p] ℂ_[p]).radius := by
   have l : ‖x‖₊ < 2 * (p : NNReal)⁻¹ := by
     rw [← NNReal.coe_lt_coe, coe_nnnorm]; push_cast

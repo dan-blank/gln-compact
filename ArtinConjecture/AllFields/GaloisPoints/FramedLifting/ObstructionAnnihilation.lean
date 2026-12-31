@@ -131,20 +131,4 @@ theorem exists_prime {y} (hy : y ∈ Z1S ρ' S.set) (h : t • y ∉ B1 ρ' ⊤)
   refine h ⟨Z, fun g _ => AddMonoidHom.ext fun m => ?_⟩
   rw [AddMonoidHom.sub_apply, dual, ← hZ, Nat.cast_smul_eq_nsmul, map_nsmul]; rfl
 
-omit hB in
-theorem exists_solv [Finite R] : ∃ T, S ≤ T ∧ (∀ w ∈ T.primes \ S.primes, w ∈ 𝒮 ∧ Fresh w S) ∧ Solv S T ρ t := by
-  have tM : ∀ m : Mat n R, p ^ a • m = 0 := fun m => Matrix.ext fun i j => tors _
-  obtain ⟨ρ', hB⟩ := exists_dual (ρ := ad ρ) ⟨inferInstance, sρ.ad.smooth, a, tM⟩ tM
-  have := finite_Z1S hB.right S.isLevel.1
-  choose w h1 h2 l hl using fun y : {y : Z1S ρ' S.set // t • y.1 ∉ B1 ρ' ⊤} => exists_prime sρ hB tors hs ht h𝒮 y.1.2 y.2
-  obtain ⟨T, hT⟩ := exists_lev S (Set.finite_range w).toFinset
-  have le : S ≤ T := primes_subset.1 (hT ▸ Finset.subset_union_right)
-  have new : ∀ v, v ∈ T.primes \ S.primes ↔ v ∈ Set.range w := fun v => by
-    rw [hT, Finset.union_sdiff_right, Finset.mem_sdiff, Set.Finite.mem_toFinset, and_iff_left_iff_imp]
-    rintro ⟨y, rfl⟩; exact (h2 y).notMem
-  have fresh : ∀ v ∈ T.primes \ S.primes, v ∈ 𝒮 ∧ Fresh v S := fun v hv => by
-    obtain ⟨y, rfl⟩ := (new v).1 hv; exact ⟨h1 y, h2 y⟩
-  exact ⟨T, le, fresh, solv_of_kill sρ hB le (fun v hv => (fresh v hv).2) fun y hy h0 => not_not.1 fun h =>
-    hl ⟨⟨y, hy⟩, h⟩ (h0 _ ((new _).2 ⟨_, rfl⟩) _)⟩
-
 end ArtinAllFields.Gal.Framed

@@ -108,11 +108,6 @@ theorem ground_snoc {F Ω L L' : Fld} (h : Ground F Ω L) {e : ℕ} (hc : CycExt
     · rw [Function.update_self, hm]
       exact ⟨hΩ, e, hc⟩
 
-theorem reach_le {K K' : Fld} (h : ArtinGalois.Fam.Reach K K') : K ≤ K' := by
-  induction h with
-  | refl => exact le_rfl
-  | tail _ hs ih => obtain ⟨e, he⟩ := hs; exact ih.trans he.1
-
 theorem reach_ground {F Ω L L' : Fld} (h : Ground F Ω L) (hr : ArtinGalois.Fam.Reach L L') (hΩ : L' ≤ Ω) :
     Ground F Ω L' := by
   induction hr with

@@ -22,8 +22,6 @@ def ΛL (k : ℕ) : AinfTruncation p k →ₐ[ℤ_[p]] BdRPlusTruncation p k :=
     change _ * (Ideal.Quotient.mk (ThetaKernelPower p k) (ainfToBdRPlus p (xi p))) ^ k = 0
     rw [← map_pow, Ideal.Quotient.eq_zero_iff_mem.2 (ainfToBdRPlus_xi_pow_mem_deRhamIdeal k), mul_zero])
 
-theorem ΛL_mk (k : ℕ) (a : Ainf p) : ΛL k (Ideal.Quotient.mk _ a) = Ideal.Quotient.mk (ThetaKernelPower p k) (ainfToBdRPlus p a) := rfl
-
 section T
 variable (E : IntermediateField ℚ_[p] (Qp p)) [FiniteDimensional ℚ_[p] E] (k : ℕ)
 

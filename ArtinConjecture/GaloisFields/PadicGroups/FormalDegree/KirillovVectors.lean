@@ -82,10 +82,6 @@ theorem det_lc {M : Type} (φ : ℝ → M) : IsLocallyConstant fun g : x.G n => 
   lc_right (integralGLSubgroup_open.mem_nhds (one_mem _)) fun g a ha => by
     rw [Units.val_mul, det_mul, norm_mul, norm_det_integralGLSubgroup ha, mul_one]
 
-theorem Wt_lc (D : LocalCorrespondence.Ms x) (ω : x.Kˣ →* ℂˣ) {σ : LocalCorrespondence.Irr x (m + 1)} {ψ : AddChar x.K Circle}
-    {W : x.G (m + 1) → ℂ} (hW : W ∈ σ.Wh ψ) : IsLocallyConstant (WeightedFunction D ω W) :=
-  (det_lc fun r => (wt D (m + 1) ω r : ℂ)).mul (isLocallyConstant_of_mem_whittakerModel hW)
-
 theorem Wt_one (D : LocalCorrespondence.Ms x) (ω : x.Kˣ →* ℂˣ) (W : x.G (m + 1) → ℂ) : WeightedFunction D ω W 1 = W 1 := by
   simp [WeightedFunction, wt, normalisingUniformiserPower_one D m.succ_pos]
 

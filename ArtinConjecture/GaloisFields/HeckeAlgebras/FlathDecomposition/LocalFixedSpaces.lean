@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.FlathHypothesis
 import Reciprocity.RegularWeight.GaloisRepresentations.LocalGlobal.WeilGroupEmbedding
-import Functoriality.SmallRank.AutomorphicForms.StrongMultiplicityOne.SphericalVectors
 import Functoriality.SmallRank.PadicGroups.JacquetExponents.PolynomialRoots
 import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.FiniteVectors
 import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.LocalHeckeOperators

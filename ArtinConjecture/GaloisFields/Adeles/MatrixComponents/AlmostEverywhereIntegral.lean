@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Adeles.MatrixComponents.IdempotentProjection
+import ArtinConjecture.GaloisFields.Statements.TensorProductTheorem.UnramifiedFactorization
 set_option autoImplicit false
 set_option linter.unusedVariables false
 set_option linter.unusedSectionVars false
@@ -11,19 +11,6 @@ open ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDen
 
 section loc
 variable {k : Fld} [NumberField k] [IsCMField k] {N : ℕ}
-
-theorem notMem_placesAbove_iff {E : Finset (places k).V} {w : RamanujanSelberg.Pl k} : w ∉ FinitePlacesOver E ↔ ∀ v ∈ E, w ≠ v.1 ∧ w ≠ conjOf v.1 := by
-  simp only [FinitePlacesOver, Finset.mem_union, Finset.mem_image, not_or, not_exists, not_and]
-  constructor
-  · rintro ⟨h1, h2⟩ v hv
-    exact ⟨fun e => h1 v hv e.symm, fun e => h2 v hv e.symm⟩
-  · intro h
-    exact ⟨fun v hv e => (h v hv).1 e.symm, fun v hv e => (h v hv).2 e.symm⟩
-
-theorem mem_placesAbove_of_mem {E : Finset (places k).V} {v : (places k).V} (hv : v ∈ E) : v.1 ∈ FinitePlacesOver E :=
-  Finset.mem_union_left _ (Finset.mem_image_of_mem _ hv)
-theorem conjOf_mem_placesAbove_of_mem {E : Finset (places k).V} {v : (places k).V} (hv : v ∈ E) : conjOf v.1 ∈ FinitePlacesOver E :=
-  Finset.mem_union_right _ (Finset.mem_image_of_mem (fun v : (places k).V => conjOf v.1) hv)
 
 theorem mem_glIntegers_of_entries_integral (v : RamanujanSelberg.Pl k) (M : GL (Fin N) (v.adicCompletion k))
     (h1 : ∀ a b, M.val a b ∈ v.adicCompletionIntegers k) (h2 : ∀ a b, (M⁻¹).val a b ∈ v.adicCompletionIntegers k) :
@@ -52,8 +39,5 @@ theorem eventually_cofinite_component_mem_glIntegers (s : RamanujanSelberg.G k N
   filter_upwards [hent s.val, hent (s⁻¹).val] with v h1 h2
   exact mem_glIntegers_of_entries_integral v (cpt v s) (fun a b => h1 a b) (fun a b => by rw [← map_inv]; exact h2 a b)
 
-theorem conjugateWhittakerFunction_congr (w : RamanujanSelberg.Pl k) (Wf Wf' : ∀ w : RamanujanSelberg.Pl k, GL (Fin N) (w.adicCompletion k) → ℂ)
-    (h : Wf (conjOf w) = Wf' (conjOf w)) : ConjugateWhittakerFunction w Wf = ConjugateWhittakerFunction w Wf' := by
-  funext y; simp only [ConjugateWhittakerFunction, h]
 end loc
 end ArtinGaloisProofs.PureTensorDecomposition

@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Topology.CompactRepresentatives.Reduction
+import ArtinConjecture.GaloisFields.Statements.LocallySymmetricSpaces.CompactRepresentatives
 import ArtinConjecture.GaloisFields.Lattices.MahlerCriterion.CompactTruncation
 import ArtinConjecture.GaloisFields.AutomorphicForms.ConeQuotientIntegration.ActionAndMeasure
 import ArtinConjecture.GaloisFields.AutomorphicForms.ConeQuotientIntegration.FundamentalDomainSlab

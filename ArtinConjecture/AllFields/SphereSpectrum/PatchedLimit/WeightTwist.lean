@@ -45,22 +45,7 @@ theorem tendsto (V : ∀ m, Set (Cx.Pl (F.StageField m))) (B : Set (Place p)) (h
 end WtAux
 open WtAux
 
-theorem continuous_flagWt : Continuous (S.flagWt N) := by
-  have c : Continuous (S.desc F.ε) := (QuotientGroup.isQuotientMap_mk (clKer F.G S.set)).continuous_iff.2
-    (((eps p).continuous.comp continuous_subtype_val).congr fun g => (S.desc_toCl S.has_ε g).symm)
-  have c (V i) : Continuous fun t : S.Tor N => S.epsAt V (t i) := c.comp ((S.art.comp (S.part V)).continuous.comp (continuous_apply i))
-  rw [funext (apply_eq S)]
-  exact continuous_finsetProd _ fun i _ => (((c ..).pow _).mul ((c ..).pow _)).inv
-
 theorem dvd_flagWt (t) : (p : ℤ_[p]) ∣ S.flagWt N t - 1 := (WtAux.exists_eq S t).elim fun g e => e ▸ F.mu g g.2
-
-theorem flagWt_torsion {t} (h : IsOfFinOrder t) : S.flagWt N t = 1 := by
-  obtain ⟨n, pos, k⟩ := ((S.flagWt N).isOfFinOrder h).exists_pow_eq_one
-  obtain ⟨g, e⟩ := WtAux.exists_eq S t
-  obtain ⟨c, hom, -, -, z, -⟩ := F.exists_cyc
-  obtain ⟨f, hf⟩ := S.mem_homs_iff.1 (hom S)
-  rw [← e, ← map_pow, ← z, hf, map_pow, map_pow, toAdd_pow, ← hf] at k
-  rw [← e, ← z]; simpa [pos.ne'] using k
 
 theorem flagWt_deep {w : Place p} (h : w.IsDeep F.G) (i g) : S.flagWt N (S.emb i (S.loc w g)) = 1 := by
   by_cases hw : w ∈ S

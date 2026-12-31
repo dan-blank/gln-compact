@@ -43,16 +43,4 @@ theorem lemma7_fraction {ι : Λ →+* C} (hι : IsPoint ι) (hi : Function.Inje
     rw [← logForm_one (c i), ← add_right_cancel ((k χ).trans (k 1).symm)]
     simp only [logForm, linForm, l]
 
-theorem lemma7 {ι : Λ →+* C} (hι : IsPoint ι) (hi : Function.Injective ι) (hx : x.IsOver)
-    (s : Finset α) (c : α → G →₀ C) (κ : α → C) (μ : G →ₜ* Multiplicative ℚ_[p]) (hℓ : ∀ i ∈ s, linForm (c i) E.ℓ ≠ 0)
-    (hμ : ∀ i ∈ s, ∀ q : ℚ_[p], linForm (c i) μ ≠ algebraMap _ C q * linForm (c i) E.ℓ) {f : Chars G C → C} (hf : Hol f)
-    (h : ∀ᶠ χ in E.near C, (∏ i ∈ s, (logForm (c i) χ + κ i)) * E.val ι x χ = f χ) :
-    ∃ a : Iwasawa Λ G, x = algebraMap _ _ a := by
-  obtain _ | _ := subsingleton_or_nontrivial (E.𝔸 Λ)
-  · exact ⟨0, Subsingleton.elim _ _⟩
-  have v := E.val_one (C := C) hι
-  obtain ⟨g, hg, -, -, k⟩ := E.lemma7_fraction (x := 1) hι hi (by simpa using Bdry.isOver_algebraMap (I := E.I Λ) (T := E.T Λ) 1) hx one_ne_zero
-    s c κ μ hℓ hμ hf ((h.and v).mono fun χ h => by rw [h.1, h.2, mul_one])
-  exact E.exists_measure_of_hol hι hi hx hg ((k.and v).mono fun χ h => by rw [h.1, h.2, mul_one])
-
 end ArtinSoluble.L.Edge

@@ -6,10 +6,6 @@ open ArtinAllFields.CyclicPatchedModules.CommonCurve (IsRes)
 variable {B B' : Type} [CommRing B] [IsLocalRing B] [CommRing B'] {P P' P'' : CyclicPatchedModules.Cx B} {I I' I'' : Ideal B} {j : ℤ} {c c' : ℕ}
   {g : Mat P P'} {g' : Mat P' P''}
 
-theorem apart_of_derivations {K : Type} [Field K] [Algebra B K] [IsLocalHom (algebraMap B K)] (ne : I ≠ ⊤) (D : Fin c → Derivation ℤ B K)
-    (kill : ∀ k, ∀ x ∈ I', D k x = 0) (ind : ∀ a : Fin c → K, (∀ x ∈ I, ∑ k, a k * D k x = 0) → a = 0) : Apart I I' c :=
-  derivations ne D kill ind
-
 theorem Good.hit (R' : IsRes P' j I') (h : Good j c g) (ch : IsChainMapMod ⊥ c g) {i : ℤ} (e : i + c = j) : I' ≤ maximalIdeal B ∧
     ∃ (ε : P'.X j →ₗ[B] B) (v : _), IsAug I' ε v ∧ NonzeroOnFibreCohomology (ε ∘ₗ g i j) ∧ GoodMapLemmas.IsCocycleModIdeal I' (ε ∘ₗ g i j) := by
   obtain ⟨k, _, y, hy, un⟩ := h
@@ -102,44 +98,6 @@ theorem IsKos.good {f : ℕ} {a : Fin (f + 1) → B} {M : Finset (Fin (f + 1)) �
 variable [IsRegularLocalRing (B ⧸ I')] {ψ : B →+* B'} (fl : ψ.Flat) {ι : Mat ((ArtinAllFields.OperatorCalculus.tens ψ).cx.obj P) ((ArtinAllFields.OperatorCalculus.tens ψ).cx.obj P')}
   (ch : IsChainMapMod ⊥ c ι) (ne : ¬ Null ⊥ c ι)
 include fl ch ne
-
-theorem meet_span {x : Fin c → B} (mem : ∀ i, x i ∈ I) (ind : Indep I' x) :
-    I ⊔ I' = I' ⊔ .span (Set.range x) ∧ ∀ b, Null ⊥ c (ψ b • ι) ↔ b ∈ I ⊔ I' := by
-  have S := isRes_tens R fl
-  have S' := isRes_tens R' fl
-  generalize (ArtinAllFields.OperatorCalculus.tens ψ).cx.obj P = Q at *
-  generalize (ArtinAllFields.OperatorCalculus.tens ψ).cx.obj P' = Q' at *
-  obtain ⟨ε, _, A⟩ := exists_aug S'
-  have e := sub_add_cancel j c
-  have k1 : ∀ b, Null ⊥ c (ψ b • ι) → b ∈ I' ⊔ .span (Set.range x) := fun b h => by_contra fun hb => by
-    obtain ⟨a, k, h⟩ := h _ _ e
-    rw [Submodule.bot_smul, Submodule.mem_bot, sub_right_comm, sub_eq_zero] at h
-    obtain ⟨w, hw⟩ := rees fl S ‹_› mem ind e (u := ε ∘ₗ ι _ j) (fun z hz => A.co _ (ch.map_mem_bdy_of_isCh hz j)) hb (ε ∘ₗ k) fun p => by
-      have : ε ((dif Q' _ j ∘ₗ a) p) ∈ _ := A.co.d (sub_add_cancel j 1) (a p)
-      rw [← h] at this
-      simpa using this
-    exact ne (null_of_top S S' ch A e w hw)
-  have k2 : ∀ b ∈ I ⊔ I', Null ⊥ c (ψ b • ι) := fun b h => by
-    obtain ⟨s, hs, t, ht, rfl⟩ := Submodule.mem_sup.1 h
-    simpa using null_sub ch (null_hasVal S (hasVal_zero S (Ideal.mem_map_of_mem ψ hs)))
-      (null_hasVal S' (hasVal_zero S' (Ideal.mem_map_of_mem ψ (neg_mem ht)))) (inter_iff.2 (by simp))
-  have E : I ⊔ I' = I' ⊔ .span (Set.range x) := le_antisymm (fun b h => k1 b (k2 b h)) (sup_le le_sup_right (le_sup_of_le_left (span_le mem)))
-  exact ⟨E, fun b => ⟨fun h => E.ge (k1 b h), k2 b⟩⟩
-
-theorem meet_regular {w : B} (hw : w ∉ I' ⊔ maximalIdeal B ^ 2) (ap : Apart I (I' ⊔ .span {w}) c) :
-    IsRegularLocalRing (B ⧸ I ⊔ I') ∧ w ∉ I ⊔ I' ⊔ maximalIdeal B ^ 2 := by
-  obtain ⟨x, m, ind⟩ := ap
-  have h : Indep I' x := ind.anti (le_sup_of_le_left le_sup_left)
-  rw [(meet_span R R' fl ch ne m h).1]
-  exact ⟨h.regular, ind.notMem hw⟩
-
-theorem meet_val (ap : Apart I I' c) {Φ : P ⟶ P} {Φ' : P' ⟶ P'} {φ φ' : B} (v : HasVal ⊥ j Φ φ) (v' : HasVal ⊥ j Φ' φ')
-    (eq : Inter ⊥ c ι ((ArtinAllFields.OperatorCalculus.tens ψ).cx.map Φ) ((ArtinAllFields.OperatorCalculus.tens ψ).cx.map Φ')) : φ - φ' ∈ I ⊔ I' := by
-  obtain ⟨x, m, ind⟩ := ap
-  rw [← (meet_span R R' fl ch ne m ind).2, map_sub]
-  refine null_sub ch ?_ ?_ eq
-  · by_cmat (null_hasVal R v).coeff (ArtinAllFields.OperatorCalculus.tens ψ) (𝔠 := ⊥) (by simp)
-  · by_cmat (null_hasVal R' v').coeff (ArtinAllFields.OperatorCalculus.tens ψ) (𝔠 := ⊥) (by simp)
 
 end
 end ArtinAllFields.EF.RankInduction₂.Ex

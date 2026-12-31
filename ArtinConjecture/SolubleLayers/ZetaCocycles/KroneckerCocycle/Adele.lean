@@ -58,8 +58,5 @@ theorem exists_level (S : Submodule (𝓞 k) (n → Af k)) (hc : IsCompact (S : 
 theorem lat_mem_nhds {L : Submodule ℤ (n × X.Φ → ℂ)} (hL : tors L = X.M n) :
     {x | emb X.Φ x ∈ L} ∈ (𝓝 0).comap (X.co (n := n)) := Ad.lat_mem_nhds X hL
 
-theorem continuous_test (x : n → Af k) {m : ℕ} (hm : m ≠ 0) (e : n → (k →+* ℂ) → ℕ) :
-    Continuous (X.test x m e) ∧ HasCompactSupport (X.test x m e) := Ad.continuous_test X x hm e
-
 end CMTypeData
 end ArtinSoluble.Z.K

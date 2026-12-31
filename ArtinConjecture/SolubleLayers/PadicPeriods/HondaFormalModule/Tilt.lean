@@ -42,24 +42,11 @@ theorem root_succ (n : ℕ) (x : B.T) : frobeniusZPow p (-(n + 1 : ℕ)) x ^ p =
 theorem small (B : Boundary p C) : Tendsto (fun n : ℕ => ‖(p : C)‖ ^ p ^ n) atTop (𝓝 0) :=
   pow_tendsto (norm_nonneg _) (mixed B le_rfl).lt (pow_right_strictMono₀ hp.1.one_lt)
 
-theorem tilt_ext {u : ℕ → C} (h : ∀ n : ℕ, SharpCongruentModP (frobeniusZPow p (-n) x) (u n)) (k : ∀ n : ℕ, SharpCongruentModP (frobeniusZPow p (-n) y) (u n)) : x = y :=
-  eq_of_norm_sub_le_zero (ge_of_tendsto' (small B) fun n => (root_le n).1 ((h n).dist (k n)))
-
 variable (B)
 theorem exists_roots {u : ℕ → C} (h : ∀ n, u (n + 1) ^ p = u n) : ∃ x, ∀ n : ℕ, B.sharp (frobeniusZPow p (-n) x) = u n :=
   (B.sharp_surj u h).imp fun x hx n => by
     rw [← hx]; congr 1
     rw [RingEquiv.eq_symm_apply, iterateFrobeniusEquiv_def, frobenius_pow_prime_pow]; simp
-
-theorem sharp_surj (u : C) : ∃ x, B.sharp x = u := by
-  have := B.algClosed
-  choose d hd using fun u : C => IsAlgClosed.exists_pow_nat_eq u hp.1.pos
-  obtain ⟨x, hx⟩ := exists_roots B (u := fun n => d^[n] u) fun n => by rw [Function.iterate_succ_apply', hd]
-  exact ⟨_, hx 0⟩
-
-theorem exists_cg (h : ‖u‖ ≤ 1) : ∃ x : B.T, SharpCongruentModP x u := by
-  obtain ⟨x, rfl⟩ := sharp_surj B u
-  exact ⟨x, .self (B.norm_sharp x ▸ h)⟩
 
 instance completeT : CompleteSpace B.T := by
   have M := mixed B le_rfl
@@ -77,14 +64,6 @@ instance completeT : CompleteSpace B.T := by
   rw [← hx] at this
   rw [← sub_sub, ← root_le]
   exact this.dist (.self (B.norm_sharp _ ▸ this.le))
-
-theorem exists_tilt {k : ℕ} (hk : 0 < k) {u : ℕ → C} (h1 : ∀ n, ‖u n‖ ≤ 1) (h : ∀ n, ‖u (n + 1) ^ p ^ k - u n‖ ≤ ‖(p : C)‖) :
-    ∃ x : B.T, ∀ n : ℕ, SharpCongruentModP (frobeniusZPow p (-(k * n : ℕ)) x) (u n) := by
-  choose t ht using fun n => exists_cg B (h1 n)
-  obtain ⟨x, -, hx⟩ := exists_lim_pow (u := fun n => frobeniusZPow p (k * n : ℕ) (t n)) (e := fun n => p ^ (k * n)) (norm_nonneg _) (mixed B le_rfl).lt
-    ((pow_right_strictMono₀ hp.1.one_lt).comp (strictMono_mul_left_of_pos hk)) fun n => by
-      rw [← root_le]; simpa [mul_add, frobeniusIterate_natCast] using (((ht (n + 1)).pow (p ^ k)).right (h n)).dist (ht n)
-  exact ⟨x, fun n => (ht n).left (by simpa using (root_le _).2 (hx n))⟩
 
 variable {B} in
 theorem SharpCongruentModP.law {R : Type} [CommRing R] [IsDomain R] {E : IntegralType p f R B.T} {E' : IntegralType p f R C} {l : ℤ} (hτ : ∀ a, SharpCongruentModP (frobeniusZPow p l (E.τ a)) (E'.τ a))

@@ -21,10 +21,4 @@ structure WittSphere where
     ∃ ε : (underivedChains (ZMod (p ^ a))).obj (X.obj (SingleObj.star _)) ⟶ (Functor.const _).obj V,
       QuasiIso ((alternatingFaceMapComplex _).map ε) ∧ ∀ n x, ε.app n (linMk _ x) = q (w n x)
 
-def TorIdem {Λ : Type} [CommRing Λ] (I : Ideal Λ) : Prop :=
-  ∀ C : ChainComplex (ModuleCat.{0} Λ) ℕ, (∀ n, Module.Projective Λ (C.X n)) →
-    (∀ n (x : C.X n), C.d n (n - 1) x = 0 → ∀ a ∈ I, ∃ y, C.d (n + 1) n y = a • x) →
-    ∀ n, ∀ x ∈ I • (⊤ : Submodule Λ (C.X n)), C.d n (n - 1) x = 0 →
-      ∃ y ∈ I • (⊤ : Submodule Λ (C.X (n + 1))), C.d (n + 1) n y = x
-
 end ArtinAllFields.GammaSpaceModel

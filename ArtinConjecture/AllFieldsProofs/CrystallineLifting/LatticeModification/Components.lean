@@ -58,8 +58,6 @@ theorem co_apply (s : Γ p) (x : K ⊗[ℤ_[p]] BdR p) : co K s x = cp s (J K x)
 @[simp] theorem co_tmul (s : Γ p) (e : K) (b : BdR p) : co K s (e ⊗ₜ b) = al (e : Qp p) * σD s b := by
   rw [co_apply, J_tmul, component_tmul]
 
-theorem σD_zero_one (x : BdR p) : σD (1 : Γ p) x = x := by simp
-
 theorem co_mul {u : Γ p} (hu : u ∈ K.fixingSubgroup) (s : Γ p) (x : K ⊗[ℤ_[p]] BdR p) :
     co K (u * s) x = σD u (co K s x) := by
   induction x using TensorProduct.induction_on with
@@ -68,9 +66,6 @@ theorem co_mul {u : Γ p} (hu : u ∈ K.fixingSubgroup) (s : Γ p) (x : K ⊗[�
   | add x y hx hy => simp only [map_add, hx, hy]
 
 variable {K} {s₁ : Γ p}
-
-theorem Quad.notMem (q : Quad K s₁) : s₁ ∉ K.fixingSubgroup := fun h =>
-  let ⟨z, hz, e⟩ := q.ne; e ((mem_fix K).1 h z hz)
 
 theorem Quad.inv_two (q : Quad K s₁) {s : Γ p} (hs : s ∉ K.fixingSubgroup) : s * s₁⁻¹ ∈ K.fixingSubgroup :=
   (mem_fix K).2 fun z hz => by

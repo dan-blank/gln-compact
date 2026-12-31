@@ -169,6 +169,5 @@ def OrdinaryEigenspaceLine : Prop := ∀ (p : ℕ) [Fact p.Prime] (ι : Ql p ≃
       (k.val = N - 1 → (∀ w, LocalCorrespondence.LF.deg w = 0 → (U k).ρ w 0 0 = χ (a x w : x.K)) ∧ (U k).N = 0 ∧
         val ι ((U k).ρ Φ 0 0) = S N - S (N - 1))
   (Ordy → Module.finrank ℂ Sel = 1) ∧ (¬ Ordy → Sel = ⊥)
-def OrdinaryEigenspaceLineOfJacquet : Prop := L4 → InvertiblePartIsoJacquet → OrdinaryEigenspaceLine
 end loc3
 end ArtinGalois.ParahoricJacquetModule

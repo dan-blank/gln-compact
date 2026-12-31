@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.RelativeHomology.BoundaryAndRefinement
+import ArtinConjecture.GaloisFields.Statements.ChainIndependence.GeneralNumberField
 import ArtinConjecture.GaloisFields.Statements.FundamentalChain.Realisation
 set_option autoImplicit false
 open NumberField Matrix MeasureTheory
@@ -43,17 +43,6 @@ def RelDeg : Prop := ∀ (K : Type) [Field K] [NumberField K] (N : ℕ) (X : Set
           (-1 : ℂ) ^ k.val * f (fun i => τ (k.succAbove i)) +
         ∑ σ ∈ R.support, (R σ : ℂ) * f σ
 
-def IntDet : Prop := ∀ (K : Type) [Field K] [NumberField K] (N : ℕ) (X : Setup K N)
-  (o : Fin (Fintype.card X.ι) ≃ X.ι) (c : ℝ) (F : (Fin (Fintype.card X.ι) → X.Z) →₀ ℤ) (k : FiniteAdelicGeneralLinear₂ K N ⧸ X.U → ℤ),
-  X.Std → 0 < c → c < 1 / (2 * N) → X.IsFund o c F → (∀ (g : GL (Fin N) K) b, k (iK K N g • b) = k b) →
-  (∀ (D₀ : Set X.Z), X.IsStrictFundamentalDomain D₀ → ∀ f : X.Z → ℂ, (∀ a, ContinuousOn (fun y => f (y, a)) X.cone) →
-      (∀ g z, f (X.vertexAction₂ g z) = f z) → (∀ z, X.Short c z → f z = 0) →
-      ∑ σ ∈ F.support, ((k (X.tag σ) * F σ : ℤ) : ℂ) * ((X.orient o σ : ℂ) *
-        ∫ y in X.openSimplexCone σ ∩ {y | 1 ≤ X.detProduct₂ y * Setup.adet (X.tag σ).out ∧ X.detProduct₂ y * Setup.adet (X.tag σ).out ≤ Real.exp 1},
-          f (y, X.tag σ) * (X.detProduct₂ y : ℂ) ^ (-(N : ℂ))) = 0) →
-  ∀ σ ∈ F.support, k (X.tag σ) = 0
-
-
 def SimplexConeIntegral {K : Type} [Field K] [NumberField K] {N : ℕ} (X : Setup K N) (o : Fin (Fintype.card X.ι) ≃ X.ι)
     (f : X.Z → ℂ) (σ : Fin (Fintype.card X.ι) → X.Z) : ℂ :=
   if (∀ i, (σ i).1 ∈ X.cone) ∧ (∀ i j, (σ i).2 = (σ j).2) then (X.orient o σ : ℂ) *
@@ -77,5 +66,4 @@ def BumpEx : Prop := ∀ (K : Type) [Field K] [NumberField K] (N : ℕ) (X : Set
     ∃ f : X.Z → ℂ, (∀ a, ContinuousOn (fun y => f (y, a)) X.cone) ∧ (∀ g z, f (X.vertexAction₂ g z) = f z) ∧
       (∀ z, X.Short c z → f z = 0) ∧
       ∫ z in X.slab D₀ ∩ {z | ∃ g : GL (Fin N) K, z.2 = iK K N g • b}, f z * (X.detProduct₂ z.1 : ℂ) ^ (-(N : ℂ)) ∂X.μ ≠ 0
-def RelBoundaryOfRelDegree : Prop := RelDeg → ArtinGalois.FundamentalChainRealization.SmallFund → BumpEx → ArtinGalois.RelativeBoundaryRefinement.RelativeBoundaryDecomposition
 end ArtinGalois.ConeIntegralRelativeDegree

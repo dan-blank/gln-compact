@@ -59,8 +59,3 @@ theorem matchD_holds (hA4 : ArtinGalois.PW.A4true) (hPl : ArtinGalois.PW.PlAx) :
   exact (hasProd_subtype_iff_of_mulSupport_subset hsupp).1 hP'
 
 end ArtinGaloisProofs.DualEulerProductMatch
-
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Tf.xMatchD2_holds : ArtinGalois.AutomorphicHeckeAnalysis.Tf.XMatchD2 := by
-  unfold ArtinGalois.AutomorphicHeckeAnalysis.Tf.XMatchD2
-  intro hA4 hPl _ _ _
-  exact ArtinGaloisProofs.DualEulerProductMatch.matchD_holds hA4 hPl

@@ -42,7 +42,6 @@ def CommensurableTensorLatticeExists : Prop := ∀ (J : ArtinGalois.Fam.Base) (B
     (M' : Matrix (Fin nd) (Fin Λ.nd) ℂ_[J.p]), IsLat B.ι Λ.k (CoefficientSubring c) V ∧ IsLoc F res D.K l (h ▸ Λ.k) (CoefficientSubring c) (h ▸ V) g ∧
     (∀ i j, M i j ∈ CoefficientSubring c ∧ M' j i ∈ CoefficientSubring c) ∧ M * M' = (J.p : ℂ_[J.p]) ^ e • 1 ∧ M' * M = (J.p : ℂ_[J.p]) ^ e • 1 ∧
     ∀ u, Λ.V u * M = M * V u
-def CommensurableLatticeOfLatticeExists : Prop := LatEx → CommensurableTensorLatticeExists
 def complexGeometryAtModulus {B : Base J.p} {W0 : BasicWeightData D} (Λ : WeightsAndLatticeBasis B c W0) (rk : ℕ → ℕ) (star : Bool) (Mx S T : Set QPlace)
     (le : D.K.fixingSubgroup ≤ B.E) (odd : Odd D.N) (m : B.IsModulus star D.K.fixingSubgroup S T) (o : IsO (CoefficientSubring c)) :
     Geo B star Mx := ⟨D.K, le, D.N, odd, S, T, m, Λ.k, CoefficientSubring c, o, Λ.nd, Λ.V, Λ.lat, rk⟩
@@ -55,7 +54,6 @@ def TensoredComplexIsLevel : Prop := ∀ (J : ArtinGalois.Fam.Base) (B : Base J.
       e (algebraMap c.O (LevelWeightDiamondAlgebra D c n) a) = algebraMap (complexGeometryAtModulus Λ (C.rk n) star Mx S T le odd m o).O Lv.R b) ∧
     (∀ i, Lv.C.d i = (C.d n i).map e) ∧
     ∀ w ∉ auxiliaryObject₂ D.K S, ∀ k ≤ D.N, ∀ i, Lv.Tm w k i = (C.opT n (ArtinGalois.Fam.AbstractLevelHeckeAlgebra.mk D c (ArtinGalois.Fam.HeckeGenerator n w k)) i).map e
-def TensoredLevelOfOperators : Prop := ArtinGalois.Fam.SpecFree → ArtinGalois.Fam.OpsIn2 → TensoredComplexIsLevel
 def AllFake (P : ∀ (J : ArtinGalois.Fam.Base) (B : Base J.p) (D : Datum J) (c : Coef J) (𝔊 : Loci D c) (φ0 : RamanujanSelberg.G D.K D.N → ℂ),
     FamilyThroughAnchor 𝔊 φ0 → LimitField J.p → Prop) : Prop := ∀ J B D c 𝔊 φ0 𝓕 (L : LimitField J.p), FitsZ B →
   (∀ g, g ∈ L ↔ toAbsoluteGalois J.p g ∈ D.K.fixingSubgroup) → P J B D c 𝔊 φ0 𝓕 L

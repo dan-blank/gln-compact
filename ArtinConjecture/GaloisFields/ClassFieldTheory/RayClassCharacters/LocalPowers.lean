@@ -15,9 +15,6 @@ variable {k : Type} [Field k] [NumberField k]
 def LocalPowerSubgroup (l : HeightOneSpectrum (𝓞 k)) (m : ℕ) : Subgroup (l.adicCompletion k)ˣ :=
   (powMonoidHom m : (l.adicCompletion k)ˣ →* (l.adicCompletion k)ˣ).range
 
-theorem mem_localPowerSubgroup {l : HeightOneSpectrum (𝓞 k)} {m : ℕ} {a : (l.adicCompletion k)ˣ} :
-    a ∈ LocalPowerSubgroup l m ↔ ∃ y, y ^ m = a := Iff.rfl
-
 theorem pow_mem_localPowerSubgroup (l : HeightOneSpectrum (𝓞 k)) (m : ℕ) (y : (l.adicCompletion k)ˣ) : y ^ m ∈ LocalPowerSubgroup l m :=
   ⟨y, rfl⟩
 

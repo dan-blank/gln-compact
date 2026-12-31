@@ -8,19 +8,6 @@ variable {p : ℕ} [Fact p.Prime] {K : PField p} [FiniteDimensional ℚ_[p] K] {
 
 @[simp] theorem at₀_of (χ : Rec.Char p 𝒢) (g) : at₀ χ (Iwasawa.of _ g) = χ g := at_of χ g
 
-theorem exists_span : ∃ (n : ℕ) (h : Fin n → K.fixingSubgroup → Iwasawa ℤ_[p] 𝒢), (∀ l, IsUniversalCharCocycle A (h l)) ∧ ∀ y : 𝒢,
-    ∃ c : Fin n → K.fixingSubgroup →₀ Iwasawa ℤ_[p] 𝒢, ∀ (χ : Rec.Char p 𝒢) e, Rec.IsCocycle K (A.toGal χ) e → ∀ g : K.fixingSubgroup,
-      (χ.toC y - A.eps.toC y) * e g = ∑ l, ((c l).sum fun x r => at₀ χ r * e x) * at₀ χ (h l g) := by
-  obtain ⟨P⟩ := nonempty_universalCharacterModule A (Fintype.card_fin _)
-  generalize Module.finrank ℚ_[p] K + 2 = n at P
-  have q : Fin (n * n) ≃ Fin n × Fin n := finProdFinEquiv.symm
-  refine ⟨n * n, fun l => P.pr.proj (Pi.single (q l).1 1) (q l).2, fun l => (isCoc_iff A).2 (P.pr.cc_proj _ _), fun y => ?_⟩
-  obtain ⟨t, ht⟩ := exists_dot P y
-  refine ⟨fun l => .single (P.x (q l).2) (t (q l).1), fun χ e z g => ?_⟩
-  rw [← q.symm.sum_comp, Fintype.sum_prod_type, ← ht, dotProduct_comm, dotProduct, map_sum]
-  simp only [coe_at, q.apply_symm_apply, Finsupp.sum_single_index, map_zero, zero_mul, mul_assoc, ← Finset.mul_sum,
-    sum_proj P _ (isCocycle_iff.1 z), dotProduct_single, mul_one, map_mul, Finset.sum_mul]
-
 theorem CocycleWedge.span_map {Λ F σ τ : Type} [CommRing Λ] [CommRing F] (S : Subring F) (φ : Λ →+* F) (m : ∀ x, φ x ∈ S) {u : σ → Λ} {v : τ → Λ}
     (h : Ideal.span (Set.range u) = Ideal.span (Set.range v)) : Submodule.span S (Set.range (φ ∘ u)) = Submodule.span S (Set.range (φ ∘ v)) := by
   have := congrArg (fun I => Submodule.map (Algebra.linearMap S F) (Ideal.map (φ.codRestrict S m) I)) h

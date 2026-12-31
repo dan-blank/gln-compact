@@ -56,9 +56,6 @@ def CompSys {B : Base} (D : Datum B) (c : Coef B) (W0 : BasicWeightData D) (C : 
         ∀ k q q' x' x, IsChainReduction C (aK_succ_le_aK D c n j k) q x' x →
           IsCochainReduction W0 cc (aK_succ_le_aK D c n j k) q' (((G k).hom q q').hom x') (((G (k + 1)).hom q q').hom x)
 
-def FreeLimC : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B) (W0 : BasicWeightData D) (C : Cx D c (RamifiedHeckeFunction D c W0)),
-  D.Neat → D.LevelSupportedAwayFromP → C.Spec2 W0 → ∀ (n j cc : ℕ), CompSys D c W0 C n j cc → RetAt D c W0 C n (aFree D c n j) cc
-
 def LimInter : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B) (n j : ℕ), ⨅ k, aK D c n j k = aFree D c n j
 
 def LimRing : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B) (n j : ℕ) (a : ∀ k, LevelWeightDiamondAlgebra D c n ⧸ aK D c n j k),
@@ -82,5 +79,4 @@ def LimTop : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B) (W0 : BasicWeight
       IsCochainReduction W0 cc (freeIdeal_le_indexedIdeal D c n j k) q (((cochainMapOfHom D (ψ k)).f q).hom y') (((cochainMapOfHom D ψ0).f q).hom y)
 
 
-def FreeLimitOfLimitProperties : Prop := LimInter → LimRing → LimCc → LimTop → FreeLimC
 end ArtinGalois.Fam

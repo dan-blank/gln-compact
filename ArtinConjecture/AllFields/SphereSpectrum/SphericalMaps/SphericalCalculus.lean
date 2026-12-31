@@ -62,8 +62,6 @@ theorem cancel_source {g} (h : Sph (𝟭 I) a' a e' g) (q : ∀ i, IsQuasiIsomor
 
 theorem source_eq (h : Sph u a b e f) (k : Sph u a₁ b e f) (q : ∀ i, IsQuasiIsomorphism (f i)) : a = a₁ := (k.cancel_target q (.id X) h).eq
 
-theorem target_eq {g} (h : Sph (𝟭 J) b' b e g) (k : Sph (𝟭 J) b' b₁ e g) (q : ∀ j, IsQuasiIsomorphism (g j)) : b = b₁ := (h.cancel_source q (.id Y) k).eq
-
 end StableData.Sph
 
 namespace StableData.Lift

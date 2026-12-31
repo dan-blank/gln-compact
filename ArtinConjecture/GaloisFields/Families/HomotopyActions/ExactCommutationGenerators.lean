@@ -17,9 +17,6 @@ variable {B : Base} {D : Datum B}
 section dg
 variable {w : RamanujanSelberg.Pl D.K}
 
-theorem diagonalUnit_ext {e e' : Fin D.N → w.adicCompletion D.K} {he : ∀ i, e i ≠ 0} {he' : ∀ i, e' i ≠ 0} (h : ∀ i, e i = e' i) :
-    dg e he = dg e' he' := Units.ext (by rw [diagonalUnit_val_eq_diagonal, diagonalUnit_val_eq_diagonal, funext h])
-
 theorem diagonalUnit_mul₆ {e e' e'' : Fin D.N → w.adicCompletion D.K} {he : ∀ i, e i ≠ 0} {he' : ∀ i, e' i ≠ 0}
     {he'' : ∀ i, e'' i ≠ 0} (h : ∀ i, e i * e' i = e'' i) : dg e he * dg e' he' = dg e'' he'' := by
   apply Units.ext

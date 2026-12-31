@@ -32,5 +32,4 @@ def PerInvB : Prop := ArtinGalois.BaseChangeLemmaOfInputs.In → ArtinGalois.Aut
       c (shI Wi y) * PartialAsaiContinuation (base T) (ArtinGalois.AutomorphicHeckeAnalysis.L12.E0 S) 1 π 0 * ∏ v ∈ ArtinGalois.AutomorphicHeckeAnalysis.L12.E0 S, locPhi g v Wf (g.act 1 y)
 def PeriodInvariantOfFixedGroupIso : Prop := ArtinGalois.AutomorphicHeckeAnalysis.Wl.FixIso → ArtinGalois.BaseChangeLemmaOfInputs.FiniteCentralCharacterProperty → PeriodLeftTranslationInvariant
 def PeriodLiftClaim : Prop := Lift
-def J : Prop := ArtinGalois.AutomorphicHeckeAnalysis.PeriodInvarianceFactorisation.W → ArtinGalois.AutomorphicHeckeAnalysis.PeriodInvarianceFactorisation.GeneralLinearAdelicFubini → ArtinGalois.AutomorphicHeckeAnalysis.PeriodInvarianceFactorisation.Hilbert90Cutoff → ArtinGalois.AutomorphicHeckeAnalysis.PeriodInvarianceFactorisation.PhiFac → ArtinGalois.AutomorphicHeckeAnalysis.PeriodInvarianceFactorisation.BarLoc → PeriodLeftTranslationInvariant → Lift → ArtinGalois.AutomorphicHeckeAnalysis.Mz.XLocY
 end ArtinGalois.AutomorphicHeckeAnalysis.PeriodInvarianceFactorisation

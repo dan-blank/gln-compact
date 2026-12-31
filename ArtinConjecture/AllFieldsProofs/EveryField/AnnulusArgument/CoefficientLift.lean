@@ -27,9 +27,6 @@ theorem coeffLift_mod_prime [CharP (B ⧸ Ideal.span {(p : B)}) p] (F : PowerSer
   ext k
   rw [PowerSeries.coeff_map, PowerSeries.coeff_map, coeff_coeffLift, map_natCast, ZMod.castHom_apply, ZMod.natCast_val]
 
-theorem val_cast_of {c : ZMod p} (h : c = 0 ∨ c = 1) : ((c.val : ℕ) : B) = ((c.val : ℕ) : ZMod p).val := by
-  rcases h with rfl | rfl <;> simp [ZMod.val_one]
-
 section Ev
 variable [IsLocalRing B] [IsAdicComplete (maximalIdeal B) B] {β : B} (hβ : β ∈ maximalIdeal B)
 

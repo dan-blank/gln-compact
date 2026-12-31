@@ -1,17 +1,10 @@
 import ArtinConjecture.AllFields.EveryField.Compressions.LinkedModules.Defs
-import ArtinConjecture.AllFields.EveryField.Compressions.LinkedModules.CharacterGoingDown
 import ArtinConjecture.AllFields.EveryField.Compressions.LinkedModules.RigidModules.Specialization
 noncomputable section
 namespace ArtinAllFields.EF.Rat.LinkedModules
 open Gal RankInduction₂ RankInduction₂.Purity₃ Filter IsLocalRing
 open Pat (OO)
 variable {p : ℕ} [Fact p.Prime] {W : Type} [CommRing W] [IsScal p W] [Algebra ℤ_[p] W] {D : Setting p} {A : D.Cls} {n : ℕ} {S : D.K.Lev} {𝔱 : ComplexChoices W D}
-
-theorem going_down {R L k : Type} [CommRing R] [Field k] (M : GeometricPointModule R L) [IsNoetherianRing (R ⧸ RingHom.ker M.g)] [Module.Finite R (Pol R L ⧸ M.ker)]
-    {g : R →+* k} {θ : L → k} (r : RegAt (RingHom.ker M.g) (RingHom.ker g)) (h : M.ker ≤ kerOf g θ) {𝔮} (w : Purity₃.Btw (RingHom.ker M.g) 𝔮 (RingHom.ker g))
-    (ch : ∀ n : ℕ, (n : R) ∈ 𝔮 → n = 0) : ∃ N : GeometricPointModule R L, N.Simple ∧ RingHom.ker N.g = 𝔮 ∧ M.ker ≤ N.ker ∧ N.ker ≤ kerOf g θ :=
-  have := w.prime
-  Lo.going_down M r h w.ge w.le (charZero_of_inj_zero fun m z => ch m ((TowerConstituents.ker_gen 𝔮).le ((map_natCast _ _).trans z)))
 
 theorem noRigidModuleMeets_of_intervals {𝔶 : Ideal (𝒰 (OO W) D.K n)} (y : IsBase A 𝔶) {b : ℕ} (fits : b + 2 * D.b ≤ n) : ∀ᶠ S in high A, ∀ (𝔞 : LevelAlphabet 𝔱 S) (ℓ 𝔰 𝔷),
     (∀ c k, c + k ≤ n → Ready 𝔱 A (summand 𝔶 c k) S) →

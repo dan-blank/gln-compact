@@ -50,9 +50,6 @@ scoped instance unifGroup : IsUniformAddGroup (Bdry I T) := isUniformAddGroup_of
 
 theorem hasBasis (x : Bdry I T) : (𝓝 x).HasBasis (fun _ => True) fun n : ℕ × ℕ => {y | y - x ∈ weakNeighbourhood I T n.1 n.2} := (basis I T).hasBasis_nhds x
 theorem hasBasis_zero : (𝓝 (0 : Bdry I T)).HasBasis (fun _ => True) fun n : ℕ × ℕ => weakNeighbourhood I T n.1 n.2 := (basis I T).hasBasis_nhds_zero
-theorem isOpen_coe_nbd : IsOpen (weakNeighbourhood I T e j : Set (Bdry I T)) := ((basis I T).openAddSubgroup (e, j)).isOpen
-theorem isClosed_coe_nbd : IsClosed (weakNeighbourhood I T e j : Set (Bdry I T)) := ((basis I T).openAddSubgroup (e, j)).isClosed
-
 scoped instance linear {S : Type} [CommRing S] [Algebra S R] : IsLinearTopology S (Bdry I T) :=
   .mk_of_hasBasis S (s := fun n : ℕ × ℕ => (weakNeighbourhood I T n.1 n.2).restrictScalars S) hasBasis_zero
 

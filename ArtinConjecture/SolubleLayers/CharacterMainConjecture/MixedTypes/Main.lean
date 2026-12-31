@@ -143,35 +143,4 @@ theorem Imports.C8_4 (I : Imports W fr z u T₀) (I' : Imports W fr' z u' T₀')
   · exact H (by rw [y1 z, y2 z, mul_zero, mul_zero])
   · exact H (by rw [x1 z, x2 z, mul_right_comm])
 
-theorem Imports.C9_3 (I : Imports W fr z u T₀) (I' : Imports W fr' z u' T₀') (wide : Wide t K S) (k : T₀ ⊆ S) (h : IsPt S χ₀) (fin : IsOfFinOrder χ₀)
-    (ram : ∀ w ∈ S \ pPlaces p, ¬ w.IsDeep K → ¬ TrivOn (up χ₀) w.I) {F Δ : fr.Form S W} {d} (hF : fr.IsZeta z u d F) (xi : fr.IsXi Δ)
-    (reg : d ∈ nonZeroDivisors _) : UnitEq χ₀ F (d • Δ) := by
-  have E := I.setup wide k
-  have hS := wide.level
-  have := zpFinite hS
-  obtain ⟨U, a, wU, dU, cr⟩ := E.H.cross W I.le hS
-  obtain rfl := I.C8_4 I' wide k cr wU.level dU
-  obtain ⟨Δ, hΔ, rfl⟩ : ∃ Δ' : ∀ T, fr.Form T W, AllXi Δ' ∧ Δ' S = Δ := by
-    classical
-    choose! Δ' hΔ using fun T => fr.exists_isXi (T := T) W I.odd I.good I.le
-    refine ⟨Function.update Δ' S Δ, fun T a b => ?_, by simp⟩
-    obtain rfl | n := eq_or_ne T S
-    exacts [by simpa, by simpa [n] using hΔ T a b]
-  obtain ⟨_, e, -, he, -, -, ue, -⟩ := exists_eta fr I.good I.le I.fixed I.mu fr'
-  choose α αD α1 using fun i => exists_eps K (E.place i)
-  have inf : ∀ i, ¬ IsOfFinOrder (toCl _ S (α i)) := fun i f => by
-    obtain ⟨n, n0, k⟩ := f.exists_pow_eq_one
-    have := pt_congr (pt_mono he hS.pPlaces_subset) (g := α i ^ n) (g' := 1) (by simpa)
-    rw [map_one, ← up_one, ue] at this
-    exact α1 i n n0.ne' (padic_injective (Z.ofZp p) (by simpa using this))
-  obtain ⟨N, F', hF'⟩ := E.zeta α α fun i => ⟨αD i, αD i⟩
-  obtain ⟨𝔽, _, tw, b, G⟩ := E.gen hS le_rfl h fin
-  refine (G.transfer hF.form (isForm_smul (E.form hΔ hS le_rfl) d) hS le_rfl (E.C9_3 hΔ cr wU.level dU hF' h fin ram)
-    (G.regular (mul_mem reg (pow_mem (den_regular hS inf inf) N))) isUnit_one fun χ c a n => ?_).imp fun μ h => ⟨h.1, h.2.1 trivial, h.2.2⟩
-  rw [map_mul, mul_ne_zero_iff] at n
-  obtain ⟨n, n'⟩ := n
-  rw [Wt0.val_smul, Wt0.val_smul, hF'.val S hS le_rfl χ c a, map_one,
-    hF.at_zero I.zeta.unit I.good I.uniform (E.H.zero ⟨.one hS, I.le, wide.et⟩) I.le I.fixed hS wide.et a.toIsPt a.fin n a.sen]
-  exact ⟨_, ratio_aux n'⟩
-
 end ArtinSoluble.C.Mix

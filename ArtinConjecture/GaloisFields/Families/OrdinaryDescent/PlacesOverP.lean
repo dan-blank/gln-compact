@@ -17,9 +17,6 @@ open LocalCorrespondence (lf)
 section
 variable [CanP] {B : Base} {D D' : Datum B} {A : F0 D} {A' : F0 D'} {f : ℕ}
 
-theorem over_of_lies_of_lies {X Z : Fld} {w : RamanujanSelberg.Pl Z} {v : RamanujanSelberg.Pl X} {P : Ideal Zb} (hP : Lies P w) (hv : Lies P v) : PlaceLiesAbove w v :=
-  ⟨P, hP.1, hP.2, hv.2⟩
-
 theorem p_in {v : RamanujanSelberg.Pl D.F} (hv : v ∈ D.P) {P : Ideal Zb} (hP : P.IsMaximal)
     (hPv : P.under (𝓞 D.F) = v.asIdeal) : ArtinGalois.Data.Over B.p P := by
   refine ⟨hP, ?_⟩

@@ -44,29 +44,6 @@ theorem comparisonHyp_modp_and_exactAbove_twisted (pos : n ≠ 0) (s : ℕ) : �
   rfl
 
 
-theorem bridge_from (pos : n ≠ 0) (s : ℕ)
-    (hP : ∀ (R : Type) [CommRing R] [Algebra ℤ_[p] R] [IsSt p R] (κ : X.KroneckerData R) (S : Set (Pl K))
-      (δ : Fin (n + 1) → (Af K)ˣ →* Rˣ) (χ : (Af K)ˣ →* Rˣ) (u : Fin (r + 1) → Kˣ) (τ : Fin (r + 1) → Chr q K) (ψ : Fin (r + 1) → Chr p K) (𝔟 : Ideal R),
-      IsChar p S δ → S.ncard ≤ s → IsBasis S u 0 τ ψ → IsClassFn S χ →
-      (∃ e, δ (.last n) ^ p ^ e = 1 ∧ χ ^ p ^ e = 1) → δ (.last n) (part S (princ (u 0))) = 1 → 𝔟 ≠ ⊤ → (p : R) ∈ 𝔟 → (∀ a, (δ (.last n) (part S a) : R) - χ (part S a) ∈ 𝔟) →
-      ∃ φ : ∀ V, Finset (Fin r) → ArtinAllFields.CyclicPatchedModules.Mat (chainBoundarySequence X S B δ V).B (chainBoundarySequence X S B δ V).E,
-        (∀ V, IsKos (deg K * n : ℕ) (fun a : Fin r => (δ (.last n) (part S (princ (u a.succ))) : R) - 1) (φ V)) ∧
-        (∀ V V' (f : V ⟶ V') J i j y, φ V' J i j ((((highChainRestrictionKernel X S B δ).map f).f i).hom y) = (((lowChainFunctor X S B (Fin.init δ)).map f).f j).hom (φ V J i j y)) ∧
-        ∀ V, 𝔫.IsBasic S V → ∀ ι κ' E, Pieces X 𝔫 κ S δ χ τ 𝔟 ι V (φ V) κ' E) :
-    ∃ Bd : ℕ, ∀ (R : Type) [CommRing R] [Algebra ℤ_[p] R] [IsSt p R] (κ : X.KroneckerData R) (S : Set (Pl K))
-    (δ : Fin (n + 1) → (Af K)ˣ →* Rˣ) (χ : (Af K)ˣ →* Rˣ) (u : Fin (r + 1) → Kˣ) (τ : Fin (r + 1) → Chr q K) (ψ : Fin (r + 1) → Chr p K) (𝔟 : Ideal R),
-    IsChar p S δ → S.ncard ≤ s → IsBasis S u 0 τ ψ → IsClassFn S χ →
-    (∃ e, δ (.last n) ^ p ^ e = 1 ∧ χ ^ p ^ e = 1) → δ (.last n) (part S (princ (u 0))) = 1 → 𝔟 ≠ ⊤ → (p : R) ∈ 𝔟 → (∀ a, (δ (.last n) (part S a) : R) - χ (part S a) ∈ 𝔟) →
-    ∃ φ : ∀ V, Finset (Fin r) → ArtinAllFields.CyclicPatchedModules.Mat (chainBoundarySequence X S B δ V).B (chainBoundarySequence X S B δ V).E,
-      (∀ V, IsKos (deg K * n : ℕ) (fun a : Fin r => (δ (.last n) (part S (princ (u a.succ))) : R) - 1) (φ V)) ∧
-      (∀ V V' (f : V ⟶ V') J i j y, φ V' J i j ((((highChainRestrictionKernel X S B δ).map f).f i).hom y) = (((lowChainFunctor X S B (Fin.init δ)).map f).f j).hom (φ V J i j y)) ∧
-      ∀ V, 𝔫.IsBasic S V → Nonempty (Br X R κ S δ χ u τ ψ 𝔟 Bd V (φ V)) := by
-  obtain ⟨Bd, hf⟩ := comparisonHyp_modp_and_exactAbove_twisted (r := r) (q := q) X 𝔫 pos s
-  refine ⟨Bd, fun R _ _ _ κ S δ χ u τ ψ 𝔟 hδ hs ba cl hpow h0 ne hp hχ => ?_⟩
-  obtain ⟨φ, kos, nat, pc⟩ := hP R κ S δ χ u τ ψ 𝔟 hδ hs ba cl hpow h0 ne hp hχ
-  exact ⟨φ, kos, nat, fun V hV => nonempty_koszulComparisonData X 𝔫 κ pos hδ cl (fun ι => hf R S δ χ u τ ψ 𝔟 hδ cl hs ba ne hp ι) hV (φ V) (pc V hV)⟩
-
-
 theorem bridge_fromE (pos : n ≠ 0) (s : ℕ)
     (hP : ∀ (R : Type) [CommRing R] [Algebra ℤ_[p] R] [IsSt p R] (κ : X.KroneckerData R) (S : Set (Pl K))
       (δ : Fin (n + 1) → (Af K)ˣ →* Rˣ) (χ : (Af K)ˣ →* Rˣ) (u : Fin (r + 1) → Kˣ) (τ : Fin (r + 1) → Chr q K) (ψ : Fin (r + 1) → Chr p K) (𝔟 : Ideal R),

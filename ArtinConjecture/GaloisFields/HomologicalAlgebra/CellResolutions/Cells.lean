@@ -26,8 +26,6 @@ instance cact : MulAction Γ (Cell Γ m) where
     show (⟨k, (i, a * b * g)⟩ : Cell Γ m) = ⟨k, (i, a * (b * g))⟩
     rw [mul_assoc]
 
-theorem smul_cm (γ : Γ) (k : ℕ) (p : Fin (m k) × Γ) : γ • cm m k p = cm m k (sm γ p) := rfl
-
 variable (dP : ∀ k, Fin (m (k + 1)) × Γ → (Fin (m k) × Γ →₀ ℤ)) (n : Fin (m 0) → ℤ) (j0 : Fin (m 0))
 
 def dC : ∀ k, Fin (m (k + 1)) × Γ → (Fin (m k) × Γ →₀ ℂ)

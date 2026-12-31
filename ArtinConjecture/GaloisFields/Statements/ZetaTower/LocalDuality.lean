@@ -19,11 +19,5 @@ def GenLocN : Prop := Lent → GenLoc
 def Extra : Prop := Lent ∧ FinitePartCuspidalRealisation ∧ Link ∧ ArtinGalois.DeligneLocalConstants.Loc ∧ EpsDual ∧ DualLoc ∧ GenLoc
 def FunctionalEquationOfExtra : Prop := Extra → FunctionalEquationOfLink
 def LocWellM : Prop := Extra → LocWellN
-def AvatarLocalOfExtra : Prop := Extra → AvatarLocalOfLink
-def TwistExistsOfExtra : Prop := Extra → TwistExistsOfLink
-def LamExM : Prop := Extra → LamExN
-def CoprimalityOfExtra : Prop := Extra → CoprimalityOfLink
 def ExactM : Prop := Extra → ExactN
-def ZfM : Prop := Extra → ZfN
-def ZgM : Prop := Extra → ZgN
 end ArtinGalois.ZZ

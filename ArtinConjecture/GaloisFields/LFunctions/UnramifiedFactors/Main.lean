@@ -66,8 +66,4 @@ theorem xu2_holds : ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedLocalWeights.
     push_cast
     ring
 
-theorem kirillovWitnessesOfPlancherel_of_weights (hW : ArtinGalois.AutomorphicHeckeAnalysis.AsaiEulerFactorisation.KirillovWitnessesOfInputs) (hL : ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedLocalWeights.LBd) (hSp : ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedLocalWeights.SplitLocalWeightFormula) (hIn : ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedLocalWeights.WtIn) :
-    ArtinGalois.ConditionalImplications.KirillovWitnessesOfPlancherel :=
-  head_of hW (xu2_holds hL hSp hIn)
-
 end ArtinGaloisProofs.MeanTestUnramified

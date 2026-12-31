@@ -144,29 +144,5 @@ theorem tensor_mul_mem (h : Bottom X B Q y) (le : L ≤ B) (k : Case X L Q) {Y} 
   obtain ⟨v, hv⟩ := (u.mul u).exists_left_inv
   exact ⟨v * z, by rw [map_mul, C.i_inj hz, ← mul_assoc, ← map_mul, hv, map_one, one_mul]⟩
 
-variable {C} in
-theorem HasAsymmetricFibre.vec_fixed (h : C.HasAsymmetricFibre B Q y) (le : L ≤ B) (k : Case X L Q) (n : C.N L ≤ Q.card) {Y a} (hY : Fits L.r Y) (ha : tensor (C.wK L Q) Y a ≠ 0)
-    (σ : C.K →+* C.K) (hσ : ∀ z, σ (C.f y z) = C.f y z) (h𝔸 : ∀ x ∈ C.𝔸, σ x = x) (hF : ∀ t J, C.i (C.F.lay L Q t J) ∈ C.𝔸) (t b) :
-    σ (C.wK L Q t b) = C.wK L Q t b := by
-  have G := C.good k
-  have fix (t J) : σ (C.wK L Q t (sel J)) = C.wK L Q t (sel J) := h𝔸 _ (G.form t J ▸ hF t J)
-  choose J nJ using G.exists_ne
-  obtain ⟨s, hs⟩ := exists_act fun m => (orbitSum_map σ m _).trans (h𝔸 _ ((C.rational k.1 k.2 n).both m))
-  obtain ⟨x, hx⟩ := (h.triv_of_fix le k σ hσ hY ha (s := s) (by
-    let c (t : Bool) : C.K := cond t (s.1 : ℤ) 1
-    rw [Sym.act_eq, ← show c true * c false = (s.1 : ℤ) from mul_one _] at hs ⊢
-    rw [← both_map, ← both_monomialTensorAction, ← both_smul] at hs
-    rw [← tensor_map, ← tensor_monomialTensorAction, ← tensor_smul]
-    unfold tensor; rw [hs])).act (cPl L Q) (under le_top)
-  have eq (a b) : σ (C.wK L Q true a) * σ (C.wK L Q false b) = (x : ℤ) * (C.wK L Q true a * C.wK L Q false b) :=
-    (map_mul ..).symm.trans (congrFun (hs.trans (hx _)) (Sum.elim a b))
-  have one := eq (sel (J true)) (sel (J false))
-  rw [fix, fix, right_eq_mul₀ (mul_ne_zero (nJ _) (nJ _))] at one
-  simp only [one, one_mul] at eq
-  cases t
-  · exact mul_left_cancel₀ (nJ true) (by rw [← eq, fix])
-  · exact mul_right_cancel₀ (nJ false) (by rw [← eq, fix])
-
 end Data
 end ArtinSoluble.L.LagrangianBundles
-

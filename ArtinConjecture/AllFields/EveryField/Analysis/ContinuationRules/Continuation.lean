@@ -26,14 +26,6 @@ theorem cont_mono (h : Cont 𝔈 S s b ι l c ω θ f) {b'} (e : b ≤ b') : Con
 variable (hι : IsPoint ι)
 include hι
 
-theorem cont_add (h : Cont 𝔈 S s b ι l c ω θ f) (k : Cont 𝔈 S s b ι l c ω θ' f') : Cont 𝔈 S s b ι l c ω (θ + θ') (f + f') := by
-  padic
-  refine ⟨fun m e => (h.hol m e).add (k.hol m e), fun m e r l => ?_, mul_add l .. ▸ h.isOver.add k.isOver, ?_⟩
-  · obtain ⟨_, x⟩ := h.bdd m e r l; obtain ⟨_, y⟩ := k.bdd m e r l
-    exact ⟨_, fun χ i => norm_add_le_of_le (x χ i) (y χ i)⟩
-  filter_upwards [h.value, k.value, MeasureScalarRules.of_near (E.val_add hι h.isOver k.isOver)] with y a b e
-  rw [mul_add, e, Pi.add_apply, a, b, mul_add]
-
 theorem cont_mul (h : Cont 𝔈 S s b ι l c ω θ f) (k : Cont 𝔈 S s b ι l' c' ω' θ' f') {L Θ} (e : L * Θ = l * θ * (l' * θ')) :
     Cont 𝔈 S s b ι L (c * c') (ω * ω') Θ (f * f') := by
   padic

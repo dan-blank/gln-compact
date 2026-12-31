@@ -29,10 +29,6 @@ def EmbeddingProductRep₂ (l : ArtinGalois.RCt.WeightWithModels E N) : ((E →+
     congr 1
     funext i
     rw [Pi.mul_apply, Pi.mul_apply, map_mul, map_mul, mul_kronecker_mul]
-theorem map_conj_map_eq_map_conjugate (τ : E →+* ℂ) (γ : GLq E N) : GeneralLinearGroup.map (starRingEnd ℂ) (GeneralLinearGroup.map τ γ) =
-    GeneralLinearGroup.map (ComplexEmbedding.conjugate τ) γ := Units.ext (by
-  ext a b
-  simp [ComplexEmbedding.conjugate_coe_eq])
 theorem alg_of {wt : _} {V : Type} [AddCommGroup V] [Module ℂ V] (σ : Representation ℂ (GLq E N) V)
     (h : ArtinGalois.RCt.IsWt (E := E) (N := N) wt σ) :
     ∃ (δ : Type) (_ : Fintype δ) (_ : DecidableEq δ) (W : GLq E N →* Matrix δ δ ℂ) (e : V ≃ₗ[ℂ] (δ → ℂ)),

@@ -9,26 +9,10 @@ attribute [-simp] Algebra.TensorProduct.algebraMap_apply
 namespace ArtinAllFieldsProofs.CrystallinePeriodCharacters
 variable {p : ℕ} [Fact p.Prime]
 
-theorem one_lt_p2 : 1 < p ^ 2 - 1 := by
-  have := (Fact.out : p.Prime).two_le
-  have : 4 ≤ p ^ 2 := by nlinarith
-  omega
-
 theorem K0_le {d : ℕ} {r : PadicAlgCl p} (hp : p ≠ 2) (hd : ¬ IsSquare (-(d : ZMod p))) (hr : r ^ 2 = -(d : PadicAlgCl p)) :
     ArtinAllFieldsProofs.CrystallinePath.K0 p ≤ ℚ_[p]⟮r⟯ := by
   refine IntermediateField.adjoin_le_iff.2 fun x hx => ?_
   exact root_mem hp d hd r hr x hx
-
-theorem finDim_K0 : FiniteDimensional ℚ_[p] (ArtinAllFieldsProofs.CrystallinePath.K0 p) := by
-  have : Finite {x : PadicAlgCl p | x ^ (p ^ 2 - 1) = 1} := by
-    refine Set.Finite.to_subtype ?_
-    refine Set.Finite.subset (Polynomial.nthRoots (p ^ 2 - 1) (1 : PadicAlgCl p)).toFinset.finite_toSet fun x hx => ?_
-    simpa [Polynomial.mem_nthRoots (show 0 < p ^ 2 - 1 by have := one_lt_p2 (p := p); omega)] using hx
-  exact IntermediateField.finiteDimensional_adjoin fun x _ => Algebra.IsIntegral.isIntegral x
-
-theorem H0_open : IsOpen (ArtinAllFieldsProofs.CrystallinePath.H0 p : Set (Γ p)) := by
-  have := finDim_K0 (p := p)
-  exact IntermediateField.fixingSubgroup_isOpen _
 
 theorem residueDegreeDvd_top_one : EichlerShimuraIwahori.ResidueFieldDegreeDivides (⊤ : Subgroup (Γ p)) 1 := by
   refine ⟨one_pos, fun x hx h1 => ?_⟩

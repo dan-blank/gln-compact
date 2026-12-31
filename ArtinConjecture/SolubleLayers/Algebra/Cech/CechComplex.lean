@@ -192,8 +192,6 @@ instance : SemilatticeSup Face where
 def Face.of (i : Fin 5) : Face := ⟨{i}, by simp⟩
 @[simp] theorem Face.of_set (i) : (Face.of i).set = {i} := rfl
 @[simp] theorem Face.sup_set (I J : Face) : (I ⊔ J).set = I.set ∪ J.set := rfl
-theorem Face.le_def {I J : Face} : I ≤ J ↔ I.set ⊆ J.set := Iff.rfl
-
 def MayerVietoris₃.cover (j : ℕ) : Face := .of (Fin.ofNat 5 j)
 
 variable {X Y Y' Z : Cube R Face} {K K' : Cx R} {T : Submonoid R} {n : ℕ}
@@ -220,8 +218,6 @@ def cechEquiv (X : Cube R Face) (n : ℕ) : (cech X).X n ≃ₗ[R] ∀ k : Idx n
 theorem cech_ext {x y : (cech X).X n} (h : ∀ k, cechEquiv X n x k = cechEquiv X n y k) : x = y :=
   (cechEquiv X n).injective (funext h)
 
-theorem Map.cech_comp (ψ : Map Y Z) (φ : Map X Y) (x) : (ψ.comp φ).cech.f n x = ψ.cech.f n (φ.cech.f n x) :=
-  cech_ext (by simp)
 theorem cech_id {φ : Map X X} (h : ∀ I n x, (φ.app I).f n x = x) (x) : φ.cech.f n x = x := cech_ext (by simp [h])
 theorem cech_tri {φ : Map X Y} {ψ : Map Y Z} {χ : Map X Z}
     (h : ∀ I n x, (ψ.app I).f n ((φ.app I).f n x) = (χ.app I).f n x) (x) :

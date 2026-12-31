@@ -114,37 +114,6 @@ theorem exists_kroneckerClass_stageRing {p : ℕ} [Fact p.Prime] {K : Type} [Fie
   obtain ⟨κ', h⟩ := ArtinAllFields.Zeta.exists_kernel_eq_map κ φ
   exact ⟨κ', h⟩
 
-theorem isLetter_comp {Λ G H : Type} [CommRing Λ] [IsLocalRing Λ] [CommGroup G] [TopologicalSpace G] [CommGroup H] [TopologicalSpace H]
-    {l : G → Λ} (hl : IsLetter l) (m : H →ₜ* G) : IsLetter (l ∘ m) := fun k => by
-  obtain ⟨U, hU⟩ := hl k
-  refine ⟨U.comap m.toMonoidHom m.continuous_toFun, fun g h hh => ?_⟩
-  simpa only [Function.comp_apply, map_mul] using hU (m g) (m h) hh
-
-theorem baseChange_congr {R A M N : Type} [CommRing R] [CommRing A] [Algebra R A] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
-    (L₁ L₂ : M →ₗ[R] N) (s : R) (hs : algebraMap R A s = 0) (h : ∀ v, L₁ v = L₂ v + s • (L₁ v - L₂ v)) :
-    L₁.baseChange A = L₂.baseChange A := by
-  ext v
-  simp only [TensorProduct.AlgebraTensorModule.curry_apply, TensorProduct.curry_apply, LinearMap.coe_restrictScalars,
-    LinearMap.baseChange_tmul]
-  rw [h v, TensorProduct.tmul_add, ← TensorProduct.smul_tmul, Algebra.smul_def, hs, zero_mul, TensorProduct.zero_tmul, add_zero]
-
-theorem patch_map_congr_of_eventually_eq {R : ℕ → Type} [∀ j, CommRing (R j)] {A : Type} [CommRing A] {x : StageRingProduct R →+* A}
-    (hx : ∀ a b : StageRingProduct R, (∀ᶠ i in (StageUltrafilter₃ : Filter StageIndex₂), a i = b i) → x a = x b) {Y Y' : ∀ i : StageIndex₂, ArtinAllFields.OperatorCalculus.Cx (R i.1)}
-    {f g : ∀ i, Y i ⟶ Y' i} (e : ∀ᶠ i in (StageUltrafilter₃ : Filter StageIndex₂), f i = g i) : (patchingFunctor x).map f = (patchingFunctor x).map g := by
-  classical
-  let _ : Algebra (StageRingProduct R) A := x.toAlgebra
-  let s : StageRingProduct R := fun i => if f i = g i then 0 else 1
-  have hs : x s = 0 := by
-    rw [← map_zero x]; exact hx _ _ (e.mono fun i h => by simp [s, h])
-  refine HomologicalComplex.hom_ext _ _ fun k => ModuleCat.hom_ext ?_
-  exact baseChange_congr (R := StageRingProduct R) (A := A) (ArtinAllFields.OperatorCalculus.piMod.map fun i => (f i).f k).hom (ArtinAllFields.OperatorCalculus.piMod.map fun i => (g i).f k).hom s hs
-    fun v => by
-      funext i
-      change ((f i).f k).hom (v i) = ((g i).f k).hom (v i) + (if f i = g i then (0 : R i.1) else 1) • (((f i).f k).hom (v i) - ((g i).f k).hom (v i))
-      by_cases h : f i = g i
-      · rw [if_pos h, zero_smul, add_zero, h]
-      · rw [if_neg h, one_smul, add_sub_cancel]
-
 theorem isKos_zero {A : Type} [CommRing A] {r : ℕ} {B E : Cx A} (g : ℤ) (t : Fin r → A) :
     IsKos g t (fun _ => (0 : Mat B E)) := fun J i j _ => by
   simp [ArtinAllFields.CyclicPatchedModules.comm, comp_zero', zero_comp']

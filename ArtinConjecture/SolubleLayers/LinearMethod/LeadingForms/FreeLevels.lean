@@ -22,9 +22,6 @@ theorem IsEul.mono (h : IsEul S B H) (k : S.S ⊆ T.S) : IsEul T B H :=
 
 theorem IsEul.normRel (h : IsEul S B H) : (zero K H).NormRel S.S := ⟨S.level, h.smul, by simp⟩
 
-theorem IsEul.eul_prime (h : IsEul S B H) {w : Place p} {φ} (hw : w ∉ S.S) (hφ : w.IsFrob K φ) :
-    𝒢.eul B H S (w.prime K) = (H w).aeval (𝒢.u B A S φ) := by rw [eul, h.normRel.eul_prime hw hφ, ι_euler]
-
 variable (B T U) in
 structure Free : Prop where
   le : T.S ⊆ U.S

@@ -95,11 +95,6 @@ theorem exists_schwartzBruhat_transport_iff (P : ((Fin n → x.K) → ℂ) → P
 
 def Rel (σ : Irr x n) (τ : Irr y n) : Prop := ∃ T : σ.V ≃ₗ[ℂ] τ.V, ∀ a v, T (σ.π a v) = τ.π (I.g a) (T v)
 
-theorem exists_rel (τ : Irr y n) : ∃ σ, I.Rel σ τ :=
-  have e : Subrepresentation (τ.π.comp I.g) ≃o Subrepresentation τ.π :=
-    ⟨⟨fun S => ⟨S.1, fun a => by rw [← I.g_inv a]; exact S.2 _⟩, fun S => ⟨S.1, fun a => S.2 (I.g a)⟩, fun _ => rfl, fun _ => rfl⟩, .rfl⟩
-  ⟨⟨τ.V, τ.π.comp I.g, fun a => (τ.smooth a).preimage I.g_cont, e.isSimpleOrder_iff.2 τ.irr⟩, .refl _ _, fun _ _ => rfl⟩
-
 variable {I} {σ : Irr x n} {τ : Irr y n} {σ' : Irr x m} {τ' : Irr y m}
 
 theorem Rel.symm : I.Rel σ τ → I.symm.Rel τ σ := fun ⟨T, h⟩ => ⟨T.symm, fun a v => T.injective (by rw [h, g_inv, T.apply_symm_apply, T.apply_symm_apply])⟩
@@ -154,13 +149,5 @@ theorem exists_isom {k : Type} [Field k] [NumberField k] (c : k ≃+* k) {v w : 
 theorem conjPl_iff {k : Type} [Field k] [NumberField k] [IsCMField k] {v w : RamanujanSelberg.Pl k} : UnitaryTraceFormula.IsConjugatePlace w v ↔ AutomorphicRepresentationsGL.Over (IsCMField.complexConj k).toRingEquiv v w :=
   ⟨fun h a => (h _ a (IsCMField.complexConj_apply_apply k a).symm).symm, fun h a b e => ((h b).trans (iff_of_eq (congrArg (· ∈ w.asIdeal)
     (RingOfIntegers.ext ((congrArg (IsCMField.complexConj k) e).trans (IsCMField.complexConj_apply_apply k a)))))).symm⟩
-
-theorem _root_.ArtinSoluble.X.Fr.functionalEquation_transport : ArtinGalois.AutomorphicHeckeAnalysis.EpsilonContinuityPieces.EpsilonFactorConjugateTransport := fun k _ _ w D N τ => by
-  have ex : ∃ v, UnitaryTraceFormula.IsConjugatePlace w v := ⟨_, conjPl_iff.2 (AutomorphicRepresentationsGL.over_placeTransport _ w)⟩
-  obtain ⟨I, h⟩ := exists_isom _ (conjPl_iff.1 (show UnitaryTraceFormula.IsConjugatePlace w (ArtinGalois.PW.conjOf w) by rw [ArtinGalois.PW.conjOf, dif_pos ex]; exact ex.choose_spec))
-  obtain ⟨σ, r⟩ := I.exists_rel τ
-  refine ⟨I.ms D, σ, fun _ _ _ ⟨e, T, c, a, t⟩ s => ?_⟩
-  obtain rfl : e = I.e := DFunLike.coe_injective (((ArtinGalois.PW.conjOf w).denseRange_algebraMap k).equalizer c I.cont (funext fun x => (a x).trans (h x).symm))
-  exact (Isom.eps_eq D r ⟨T, t⟩ s).symm
 
 end ArtinSoluble.X.Fr.FunctionalEquationTransport

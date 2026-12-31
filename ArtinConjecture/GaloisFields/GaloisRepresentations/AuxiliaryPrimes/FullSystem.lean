@@ -109,14 +109,3 @@ theorem full (H : ArtinGalois.AutomorphyLiftingGlobalData.Claims) : FullAll := b
 end ArtinGaloisProofs.B3full
 
 theorem ArtinGalois.AutomorphyLiftingGlobalData.n_full_holds : ArtinGalois.AutomorphyLiftingGlobalData.N_full := fun H => ArtinGaloisProofs.B3full.full H
-
-theorem ArtinGalois.AutomorphyLiftingGlobalData.n_link_holds : ArtinGalois.AutomorphyLiftingGlobalData.N_link := by
-  intro hS hF hT p _ d1 d2 d3 d4 d5 d6 d7 d8
-  obtain ⟨d9, h9⟩ := hS p d1 d2 d3 d4 d5 d6 d7 d8
-  refine ⟨d9, fun d10 => ?_⟩
-  obtain ⟨S, x₀, x₁, r₀, r₁, hd⟩ := h9 d10
-  obtain ⟨gs₀, hgs, hfull⟩ := hF p d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 S x₀ x₁ r₀ r₁ hd
-  refine ⟨S, x₀, x₁, r₀, r₁, hd, gs₀, hgs, fun d11 hsub Q hP hOk => ?_⟩
-  refine hT p S x₀ x₁ r₀ r₁ _ Q hd.pts ((hfull d11 hsub Q hP hOk).mono fun m hm => ⟨?_, hm⟩)
-  rw [hd.F]
-  exact hOk m

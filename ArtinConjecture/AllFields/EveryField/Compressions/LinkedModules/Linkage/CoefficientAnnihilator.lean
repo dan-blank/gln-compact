@@ -62,8 +62,6 @@ theorem ev_ev (g : R →+* R') (g' : R' →+* k) (ρ : L → Pol R' L') (ρ' : L
 def mp (g : R →+* R') : Pol R L →+* Pol R' L := ev g (X R')
 
 theorem ev_mp (g : R →+* R') (g' : R' →+* k) (ρ : L → B) (f) : ev g' ρ (mp g f) = ev (g'.comp g) ρ f := by simp only [mp, ev_ev, ev_X]
-theorem mp_mp (g : R →+* R') (g' : R' →+* k) (f : Pol R L) : mp g' (mp g f) = mp (g'.comp g) f := ev_mp ..
-
 theorem mp_single (g : R →+* R') (w : FreeMonoid L) (r) : mp g (.single w r) = .single w (g r) := by
   rw [mp, ev_single, show FreeMonoid.lift (X R') = MonoidAlgebra.of R' (FreeMonoid L) from FreeMonoid.lift_restrict _]; simp
 

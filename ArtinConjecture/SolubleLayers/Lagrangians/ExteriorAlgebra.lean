@@ -10,8 +10,6 @@ lemma eps_insert (a : ι) {b : ι} {J : Finset ι} (h : b ∉ J) :
 lemma eps_of_le {a : ι} {J : Finset ι} (h : ∀ b ∈ J, a ≤ b) : eps a J = 1 :=
   prod_eq_one fun b hb => if_neg (h b hb).not_gt
 lemma eps_union (a : ι) {J K : Finset ι} (h : Disjoint J K) : eps a (J ∪ K) = eps a J * eps a K := prod_union h
-lemma eps_mul_self (a : ι) (J : Finset ι) : eps a J * eps a J = 1 := by
-  rw [eps, ← prod_mul_distrib]; exact prod_eq_one fun b _ => by split_ifs <;> simp
 @[simp] lemma sh_empty_left (K : Finset ι) : sh ∅ K = 1 := by simp [sh]
 @[simp] lemma sh_empty_right (K : Finset ι) : sh K ∅ = 1 := by simp [sh]
 
@@ -100,111 +98,10 @@ lemma gen_eq_mon (a : ι) : (gen a : GrassmannAlgebra R ι) = mon {a} := by simp
 @[simp] lemma coeff_lin_empty (v : ι → R) : coeff (lin v) ∅ = 0 := by simp [lin_eq_sum, gen_eq_mon, coeff_mon]
 
 def der (q : ι) : Module.End R (GrassmannAlgebra R ι) := CliffordAlgebra.contractLeft (LinearMap.proj q)
-lemma der_lin_mul (q : ι) (v : ι → R) (u : GrassmannAlgebra R ι) : der q (lin v * u) = v q • u - lin v * der q u :=
-  CliffordAlgebra.contractLeft_ι_mul _ _ _
-lemma der_gen_mul (q a : ι) (u : GrassmannAlgebra R ι) : der q (gen a * u) = (if q = a then u else 0) - gen a * der q u := by
-  simp [gen, der_lin_mul, Pi.single_apply]
 @[simp] lemma der_one (q : ι) : der q (1 : GrassmannAlgebra R ι) = 0 := CliffordAlgebra.contractLeft_one _ _
-lemma der_swap (a b : ι) (u : GrassmannAlgebra R ι) : der a (der b u) = -der b (der a u) := CliffordAlgebra.contractLeft_comm _ _ _
 @[simp] lemma der_der (a : ι) (u : GrassmannAlgebra R ι) : der a (der a u) = 0 := CliffordAlgebra.contractLeft_contractLeft _ _
-
-lemma der_mon_of_notMem {q : ι} {J : Finset ι} (hq : q ∉ J) : der q (mon J : GrassmannAlgebra R ι) = 0 := by
-  induction J using Finset.induction_on_min with
-  | empty => simp
-  | insert a J h ih => rw [mon_insert h, der_gen_mul, ih (by grind), if_neg (by grind)]; simp
-lemma mon_insert' {q : ι} {J : Finset ι} (hq : q ∉ J) : (mon (insert q J) : GrassmannAlgebra R ι) = eps q J • (gen q * mon J) := by
-  rw [gen_mul_mon, if_neg hq, smul_smul, eps_mul_self, one_smul]
-lemma der_mon_insert {q : ι} {J : Finset ι} (hq : q ∉ J) : der q (mon (insert q J) : GrassmannAlgebra R ι) = eps q J • mon J := by
-  rw [mon_insert' hq, map_zsmul, der_gen_mul, der_mon_of_notMem hq]; simp
-
-lemma coeff_der (q : ι) (u : GrassmannAlgebra R ι) (K : Finset ι) :
-    coeff (der q u) K = if q ∈ K then 0 else eps q K * coeff u (insert q K) := by
-  induction u using mon_induction with
-  | add u u' h h' => simp only [map_add, Pi.add_apply, h, h']; split_ifs <;> ring
-  | smul r u h => simp only [map_smul, Pi.smul_apply, h, smul_eq_mul]; split_ifs <;> ring
-  | b J =>
-    by_cases hq0 : q ∈ J
-    · obtain ⟨J, hq, rfl⟩ : ∃ J', q ∉ J' ∧ insert q J' = J := ⟨J.erase q, by simp, insert_erase hq0⟩
-      rw [der_mon_insert hq, map_zsmul, Pi.smul_apply, coeff_mon, coeff_mon]
-      by_cases h : J = K
-      · subst h; simp [hq]
-      · rw [if_neg h]; split_ifs with h1 h2 <;> try simp
-        exact (h (by rw [← erase_insert hq, h2, erase_insert h1])).elim
-    · have : J ≠ insert q K := by grind
-      simp [der_mon_of_notMem hq0, coeff_mon, this]
-
-lemma coeff_gen_mul_der (q : ι) (u : GrassmannAlgebra R ι) (K : Finset ι) :
-    coeff (gen q * der q u) K = if q ∈ K then coeff u K else 0 := by
-  induction u using mon_induction with
-  | add u u' h h' => simp only [map_add, mul_add, Pi.add_apply, h, h']; split_ifs <;> ring
-  | smul r u h => simp only [map_smul, mul_smul_comm, Pi.smul_apply, h, smul_eq_mul]; split_ifs <;> ring
-  | b J =>
-    by_cases hq0 : q ∈ J
-    · obtain ⟨J, hq, rfl⟩ : ∃ J', q ∉ J' ∧ insert q J' = J := ⟨J.erase q, by simp, insert_erase hq0⟩
-      rw [der_mon_insert hq, mul_smul_comm, ← mon_insert' hq, coeff_mon]; grind
-    · simp only [der_mon_of_notMem hq0, coeff_mon, mul_zero, map_zero, Pi.zero_apply]; grind
 
 noncomputable def ev : {n : ℕ} → (Fin n → ι) → GrassmannAlgebra R ι →ₗ[R] R
   | 0, _ => LinearMap.proj ∅ ∘ₗ coeff.toLinearMap
   | _ + 1, v => ev (Fin.tail v) ∘ₗ der (v 0)
-lemma ev_zero (v : Fin 0 → ι) (u : GrassmannAlgebra R ι) : ev v u = coeff u ∅ := rfl
-lemma ev_succ {n : ℕ} (v : Fin (n + 1) → ι) (u : GrassmannAlgebra R ι) : ev v u = ev (Fin.tail v) (der (v 0) u) := rfl
-lemma ev_cons {n : ℕ} (a : ι) (v : Fin n → ι) (u : GrassmannAlgebra R ι) : ev (Fin.cons a v) u = ev v (der a u) := by simp [ev_succ]
-
-lemma ev_strictMono {n : ℕ} {v : Fin n → ι} (hv : StrictMono v) (u : GrassmannAlgebra R ι) : ev v u = coeff u (univ.image v) := by
-  induction n generalizing u with
-  | zero => simp [ev_zero]
-  | succ n ih =>
-    have h : ∀ b ∈ univ.image (Fin.tail v), v 0 < b := by simpa [Fin.tail] using fun i : Fin n => hv i.succ_pos
-    rw [ev_succ, ih (v := Fin.tail v) (hv.comp Fin.strictMono_succ), coeff_der, if_neg fun hh => (h _ hh).false,
-      eps_of_le fun b hb => (h b hb).le, Int.cast_one, one_mul]
-    refine congrArg (coeff u) ?_; ext x; simp [Fin.exists_fin_succ, Fin.tail, eq_comm]
-lemma coeff_eq_ev (u : GrassmannAlgebra R ι) (J : Finset ι) : coeff u J = ev (J.orderEmbOfFin rfl) u := by
-  rw [ev_strictMono (OrderEmbedding.strictMono _)]; simp
-
-lemma GrassmannDegreeLE.der {r : ℕ} {u : GrassmannAlgebra R ι} (h : GrassmannDegreeLE r u) (q : ι) : GrassmannDegreeLE r (der q u) := fun J hJ => by
-  simp [coeff_der, h _ (hJ.trans_le (card_le_card (subset_insert q J)))]
-lemma ev_eq_zero {n : ℕ} (v : Fin n → ι) {u : GrassmannAlgebra R ι} (h : ∀ J : Finset ι, J.card = n → coeff u J = 0) : ev v u = 0 := by
-  induction n generalizing u with
-  | zero => exact h _ rfl
-  | succ n ih =>
-    rw [ev_succ]; refine ih _ fun J hJ => ?_
-    rw [coeff_der]; split_ifs with hq
-    · rfl
-    · rw [h _ (by simp [hq, hJ]), mul_zero]
-
-lemma tail_succAbove {n : ℕ} (v : Fin (n + 2) → ι) (j : Fin (n + 1)) :
-    Fin.tail (v ∘ j.succ.succAbove) = Fin.tail v ∘ j.succAbove := by ext i; simp [Fin.tail]
-
-lemma ev_lin_mul {n : ℕ} (v : Fin (n + 1) → ι) (w : ι → R) (u : GrassmannAlgebra R ι) :
-    ev v (lin w * u) = ∑ j : Fin (n + 1), (-1) ^ (j : ℕ) * w (v j) * ev (v ∘ j.succAbove) u := by
-  induction n generalizing u with
-  | zero => simp [ev_succ, ev_zero, der_lin_mul, coeff_mul_empty]
-  | succ n ih =>
-    rw [ev_succ, der_lin_mul, map_sub, Fin.sum_univ_succ, ih, sub_eq_add_neg, ← sum_neg_distrib]
-    congr 1
-    · simp; rfl
-    · refine sum_congr rfl fun j _ => ?_
-      rw [ev_succ, tail_succAbove]; simp [pow_succ, Fin.tail]
-
-lemma ev_succAbove {n : ℕ} (v : Fin (n + 1) → ι) (j : Fin (n + 1)) (u : GrassmannAlgebra R ι) :
-    ev (v ∘ j.succAbove) (der (v j) u) = (-1) ^ (j : ℕ) * ev v u := by
-  induction n generalizing u with
-  | zero => obtain rfl : j = 0 := by omega
-            simp [ev_succ, ev_zero]
-  | succ n ih =>
-    induction j using Fin.cases with
-    | zero => simp; rfl
-    | succ j =>
-      rw [ev_succ, tail_succAbove, der_swap, map_neg, show v j.succ = Fin.tail v j from rfl, ih, ev_succ v]
-      simp [pow_succ]
-
-lemma ev_prod_mul {n : ℕ} (v : Fin n → ι) (w : Fin n → ι → R) (u : GrassmannAlgebra R ι) :
-    ev v (ExteriorAlgebra.ιMulti R n w * u) = (Matrix.of fun i j => w i (v j)).det * coeff u ∅ := by
-  induction n with
-  | zero => simp [ev_zero]
-  | succ n ih =>
-    rw [ExteriorAlgebra.ιMulti_succ_apply, mul_assoc, ev_lin_mul, Matrix.det_succ_row_zero, sum_mul]
-    refine sum_congr rfl fun j _ => ?_
-    rw [ih, ← mul_assoc]; rfl
 end ArtinSoluble.T

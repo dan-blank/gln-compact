@@ -1,4 +1,5 @@
-import ArtinConjecture.GaloisFields.Statements.RamifiedPlaces.DeepRestriction
+import ArtinConjecture.GaloisFields.Statements.RamifiedPlaces.LocalLanglandsHypotheses
+import ArtinConjecture.GaloisFields.Statements.RamifiedPlaces.ConductorOfSums
 import ArtinConjecture.GaloisFields.Statements.ConverseTheorem.SystemExistence
 import ArtinConjecture.GaloisFields.PadicGroups.EllipticRepresentations.InducingCharacter
 set_option autoImplicit false

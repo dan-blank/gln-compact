@@ -107,8 +107,6 @@ def hI (S : InfinitePlace D.K → GL (Fin D.N) ℂ) : RamanujanSelberg.G D.K D.N
 theorem hI_inv (S : InfinitePlace D.K → GL (Fin D.N) ℂ) : (hI D S)⁻¹ = hI D (fun v => (S v)⁻¹) := by
   apply Units.ext; simp [hI]
 
-theorem hI_fin1 (S : InfinitePlace D.K → GL (Fin D.N) ℂ) : Fin1 D (hI D S) := fun a b => sF_fI_eq_ite D _ a b
-
 theorem coordinate_hI_eq_ite (S : InfinitePlace D.K → GL (Fin D.N) ℂ) (ι : D.K →+* ℂ) :
     ((Matrix.GeneralLinearGroup.map ((ext D ι).comp ((Pi.evalRingHom _ (InfinitePlace.mk ι)).comp (RingHom.fst _ _)))
       (hI D S) : GL (Fin D.N) ℂ) : Matrix (Fin D.N) (Fin D.N) ℂ) =
@@ -190,8 +188,5 @@ theorem isInfM_exp_rl (Y : RealLieAlgebraCoordinates D j) : IsInfM D j (fun ι =
 
 theorem ex_fin1 (Y : RealLieAlgebraCoordinates D j) : Fin1 D (ex D j Y) :=
   fun a b => (Classical.epsilon_spec ⟨_, isInfM_exp_rl D j Y⟩ : IsInfM D j _ (ex D j Y)).1 a b
-
-theorem ex_spec (Y : RealLieAlgebraCoordinates D j) : IsInfM D j (fun ι => NormedSpace.exp (rl D j Y ι)) (ex D j Y) :=
-  Classical.epsilon_spec ⟨_, isInfM_exp_rl D j Y⟩
 
 end ArtinGaloisProofs.DeRhamExactness

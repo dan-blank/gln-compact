@@ -102,20 +102,4 @@ theorem weightLattice_fg (O : Subring (Ql B.p)) [IsNoetherianRing O] {lam : Regu
 
 end lattice
 
-theorem main : ArtinGalois.Fam.FinCcW := by
-  unfold ArtinGalois.Fam.FinCcW
-  intro _ _ _ _ B D c W0 C _ _ χ f0 _ _ _ _ _ I _ hfin _ W ε εA cc U Uw _ _ m R _ _ φR hR c' _ i
-  obtain ⟨-, hsur, hker⟩ := hR
-  have := hfin m
-  have hR : Finite R := Finite.of_surjective (Ideal.Quotient.lift (I m) φR fun a ha => (hker a).2 ha)
-    (Ideal.Quotient.lift_surjective_of_surjective _ _ hsur)
-  have : IsNoetherianRing c.O := LocalLiftingRing.noethO c.fin
-  have : Module.Finite c.O (WeylModuleLattice (CoeffIntegerSubring c) W) := Module.Finite.iff_fg.2 (weightLattice_fg (CoeffIntegerSubring c) W)
-  have := (ArtinGalois.Fam.descendedLatticeFreeSpanning_holds D c W0).2.1
-  have : Finite (MaW D c (WeylModuleLattice (CoeffIntegerSubring c) W) R) := Module.finite_of_finite R
-  have : Finite (MaW D c (DescendedBasicLattice c W0) R) := Module.finite_of_finite R
-  exact ⟨finite_level D 0 c' i _ (twistedLatticeRep W εA R φR c'), finite_level D 0 c' i _ (MbR W0 f0 R φR c')⟩
-
 end ArtinGaloisProofs.WeightCohomologyFinite
-
-theorem ArtinGalois.Fam.finCcW_holds : ArtinGalois.Fam.FinCcW := ArtinGaloisProofs.WeightCohomologyFinite.main

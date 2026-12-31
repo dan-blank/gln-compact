@@ -46,9 +46,6 @@ theorem mem_wittSubring_bundled_iff {K : PadicCoeffField p} (a : Ainf p) : a ∈
     exact ⟨WittVector.mk p fun i => ⟨a.coeff i, h i⟩, WittVector.ext fun i => by
       rw [WittVector.map_coeff]; rfl⟩
 
-theorem mul_mem_wittSubring {K : PadicCoeffField p} {a b : Ainf p} (ha : a ∈ WittResidueFieldSet K) (hb : b ∈ WittResidueFieldSet K) : a * b ∈ WittResidueFieldSet K :=
-  (mem_wittSubring_bundled_iff _).1 (mul_mem ((mem_wittSubring_bundled_iff _).2 ha) ((mem_wittSubring_bundled_iff _).2 hb))
-
 def BreuilKisinSubring (K : PadicCoeffField p) (u : Fl p) : Subring (Ainf p) where
   carrier := Sfr K u
   mul_mem' := by
@@ -117,8 +114,6 @@ def BreuilKisinSubring (K : PadicCoeffField p) (u : Fl p) : Subring (Ainf p) whe
       simp only [neg_mul, Finset.sum_neg_distrib]; ring
     rw [this]; exact (dvd_neg).2 (a2 N)
 
-theorem mem_breuilKisinSubring {K : PadicCoeffField p} {u : Fl p} (x : Ainf p) : x ∈ BreuilKisinSubring K u ↔ x ∈ Sfr K u := Iff.rfl
-
 theorem breuilKisinCoeffSubmodule_mul₂ {K E : PadicCoeffField p} {u : Fl p} {r s : IntegersTensorAinf E} (hr : r ∈ BreuilKisinCoeffSubmodule K E u) (hs : s ∈ BreuilKisinCoeffSubmodule K E u) :
     r * s ∈ BreuilKisinCoeffSubmodule K E u := by
   induction hr using Submodule.span_induction with
@@ -153,7 +148,5 @@ def BreuilKisinSubalgebra (K E : PadicCoeffField p) (u : Fl p) : Subalgebra (OE 
   mul_mem' := breuilKisinCoeffSubmodule_mul₂
   add_mem' := add_mem
   algebraMap_mem' := const_mem_breuilKisinCoeffSubmodule
-
-theorem mem_breuilKisinSubalgebra {K E : PadicCoeffField p} {u : Fl p} (r : IntegersTensorAinf E) : r ∈ BreuilKisinSubalgebra K E u ↔ r ∈ BreuilKisinCoeffSubmodule K E u := Iff.rfl
 
 end ArtinAllFieldsProofs.BreuilKisinMatrixChain

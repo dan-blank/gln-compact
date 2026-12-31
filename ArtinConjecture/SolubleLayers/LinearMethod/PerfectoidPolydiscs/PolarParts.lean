@@ -40,10 +40,6 @@ theorem PerfectoidKunneth.exists_M (g : Pole p ι → ℂ_[p]) (h : ∀ r > 0, �
   filter_upwards [cocompact_le_cofinite c.support.eventually_cofinite_notMem] with a m
   simpa [Finsupp.notMem_support_iff.1 m] using h a
 variable {D}
-theorem exists_hasPolar (hr : 0 < r) (h : (small r).Closed (spec D) (Fintype.card ι) ω) : ∃ α, HasPolar D r ω α := by
-  obtain ⟨c, e⟩ := (isBasis_pole D).span r hr ω h
-  obtain ⟨α, k⟩ := PerfectoidKunneth.exists_M c fun r hr => ⟨c, by simp [hr]⟩
-  exact ⟨α, (PerfectoidKunneth.hasPolar_iff hr e).2 (by simp [k, hr])⟩
 theorem HasPolar.exact_iff (h : HasPolar D r ω α) (hr : 0 < r) : (small r).Exact (spec D) (Fintype.card ι) ω ↔ ‖α‖ < r := by
   obtain ⟨c, e⟩ := h.exists_comb
   rw [PerfectoidKunneth.exact_congr e, (isBasis_pole D).exact r hr, forall_congr' fun a => PerfectoidKunneth.near_iff ((PerfectoidKunneth.hasPolar_iff hr e).1 h a)]

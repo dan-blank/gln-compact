@@ -17,8 +17,6 @@ instance borelSpace_field : BorelSpace x.K := ⟨rfl⟩
 
 abbrev mu (ι : Type) [Fintype ι] : Measure (ι → x.K) := Measure.pi fun _ => D.dx
 
-theorem haar' : D.dx.IsAddHaarMeasure := D.haar
-
 attribute [local instance] LocalCorrespondence.Ms.haar
 
 theorem measurePreserving_reindex {ι κ : Type} [Fintype ι] [Fintype κ] (e : ι ≃ κ) :

@@ -90,10 +90,6 @@ lemma mul {F F1 F2 G G1 G2 : grp n False → ℂ} (hF : Jet hX F F1 F2) (hG : Je
     simp only [oneParameterSubgroup_zero₃, one_mul] at this
     exact this
 
-lemma conj {F F1 F2 : grp n False → ℂ} (hF : Jet hX F F1 F2) :
-    Jet hX (fun g => star (F g)) (fun g => star (F1 g)) (fun g => star (F2 g)) :=
-  ⟨hF.c0.star, hF.c1.star, hF.c2.star, fun g => (hF.d1 g).star, fun g => (hF.d2 g).star⟩
-
 lemma int2 (μ : Measure (grp n False)) [IsProbabilityMeasure μ] [μ.IsMulLeftInvariant]
     {F F1 F2 : grp n False → ℂ} (hF : Jet hX F F1 F2) : ∫ g, F2 g ∂μ = 0 :=
   int_deriv μ hX hF.c1 hF.c2 hF.d2

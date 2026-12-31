@@ -154,9 +154,6 @@ theorem continuous_mulGL : Continuous fun g : GL (Fin N) K × GL (Fin N) K => F.
       (((Units.continuous_val.comp hg).matrix_elem _ _).mul continuous_const).mul ((Units.continuous_val.comp hh).matrix_elem _ _)
   exact Units.continuous_iff.2 ⟨c continuous_fst continuous_snd, c continuous_fst.inv continuous_snd.inv⟩
 
-theorem mulMat_smul (c : K) (g h : Matrix (Fin N) (Fin N) K) : F.mulMat (c • g) h = F.mulMat g (c • h) :=
-  Matrix.ext fun i j => congrArg (F.repr · i.1) (by simp only [Matrix.smul_apply, smul_eq_mul]; ring)
-
 theorem mulMat_zpow (n : ℤ) : F.mulMat (N := N) ((p : K) ^ n • 1) 1 = .diagonal fun _ => (p : Q2 p) ^ n :=
   ext_iff_mulVec.2 (F.vec_bijective.2.forall.2 fun k => funext fun i => by
     rw [mulMat_vec, mulVec_diagonal]

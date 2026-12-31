@@ -176,13 +176,4 @@ theorem Norm2Y_holds : ArtinGalois.AutomorphicHeckeAnalysis.Mz.Norm2Y := by
   obtain ⟨c, hc⟩ := petersson_eq_residue_mul_prod_kirillov H hk T gc g hn (unr_above (ex.choose_spec.2.2.2.2.2.1 _))
   exact ⟨c, fun i τ π φ φ' Wi Wi' Wf Wf' M a a' _ _ f f' m m' => hc Tw hN ex.choose_spec.1 i τ π φ φ' Wi Wi' Wf Wf' M a a' f f' m.1 m'.1⟩
 
-theorem peterssonProduct_factorizable_vectors : ArtinGalois.AutomorphicHeckeAnalysis.Mz.MassChainNorm := by
-  intro H k _ _ k' L K _ _ hS T gc hk g n O hn κ Tw hN S ⟨_, ex⟩
-  rw [ArtinGalois.AutomorphicHeckeAnalysis.L9.E0, dif_pos ex]
-  obtain ⟨c, hc⟩ := petersson_eq_residue_mul_prod_kirillov H hk T gc g hn (unr_above (ex.choose_spec.2.2.2.2.2.1 _))
-  exact ⟨c, fun i τ π φ φ' Wi Wi' Wf Wf' M a a' _ _ f f' m m' => hc Tw hN ex.choose_spec.1 i τ π φ φ' Wi Wi' Wf Wf' M a a' f f' m.1 m'.1⟩
-
-theorem XNormY_holds : ArtinGalois.AutomorphicHeckeAnalysis.Mz.XNormY := fun _ _ _ _ => Norm2Y_holds
-theorem XNorm_holds : ArtinGalois.AutomorphicHeckeAnalysis.Mz.MassChainNormOfWeilFormula := fun _ _ _ _ => peterssonProduct_factorizable_vectors
-
 end ArtinSoluble.X.A12.Norm

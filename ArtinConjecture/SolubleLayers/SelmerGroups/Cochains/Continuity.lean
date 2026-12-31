@@ -75,13 +75,6 @@ theorem det [CommRing R] [Algebra A R] {ι : Type} [Fintype ι] [DecidableEq ι]
   simp only [Matrix.det_apply']
   exact sum _ fun _ _ => (const _).mul (prod _ fun _ _ => a _ _)
 
-theorem mvPolynomial [CommRing R] [Algebra A R] {σ : Type} {f : T → σ → R} (a : ∀ i, IsCont A fun t => f t i)
-    (P : MvPolynomial σ R) : IsCont A fun t => MvPolynomial.eval (f t) P := by
-  induction P using MvPolynomial.induction_on with
-  | C r => simpa using const r
-  | add P Q hP hQ => simpa using hP.add hQ
-  | mul_X P i hP => simpa using hP.mul (a i)
-
 theorem apply {ι : Type} {h : T → ι → X} (a : IsCont A h) (i : ι) : IsCont A fun t => h t i := a.map (LinearMap.proj i)
 
 theorem pi {ι : Type} [Finite ι] {h : T → ι → X} (a : ∀ i, IsCont A fun t => h t i) : IsCont A h := by
@@ -231,9 +224,6 @@ theorem Cont.dual [IsTopologicalGroup G] (a : ρ.Cont A) : ρ.dual.Cont A := fun
 theorem Cont.one : (1 : MatRep G ι R).Cont A := fun i j => .const ((1 : Matrix ι ι R) i j)
 
 theorem Cont.ofChar {χ : G →* Rˣ} (b : IsCont A fun g => (χ g : R)) : (ofChar χ).Cont A := Cont.one.twist b
-
-theorem Cont.of_isLocallyConstant [CompactSpace G] (a : IsLocallyConstant ρ) : ρ.Cont A :=
-  fun i j => .of_isLocallyConstant (a.comp fun m => m i j)
 
 theorem Cont.isCont (a : ρ.Cont A) : IsCont A ρ := IsCont.pi (X := ι → R) fun i => .pi fun j => a i j
 

@@ -125,10 +125,6 @@ theorem powerResidue_discreteLog_eq_iff {x : Kˣ} (hx : v.valuation K x = 1) {t 
   obtain ⟨ℓ, k⟩ := h.exists_log hv
   rw [k.lg_eq hx, k.rat_iff hx]
 
-theorem powerResidueSymbolLog_mul {x y : Kˣ} (hx : v.valuation K x = 1) (hy : v.valuation K y = 1) : lg q σ v (x * y) = lg q σ v x + lg q σ v y := by
-  obtain ⟨ℓ, k⟩ := h.exists_log hv
-  rw [k.lg_eq hx, k.lg_eq hy, k.lg_eq (by simp [hx, hy]), map_mul, map_mul, k.mul]
-
 theorem powerResidueSymbolLog_zpow {x : Kˣ} (hx : v.valuation K x = 1) (n : ℤ) : lg q σ v (x ^ n) = n • lg q σ v x := by
   obtain ⟨ℓ, k⟩ := h.exists_log hv
   rw [k.lg_eq hx, k.lg_eq (by simp [hx]), map_zpow, map_zpow, hom_zpow k.mul]

@@ -81,8 +81,6 @@ theorem HJ_pz_zero_apply {v : σ.V} (hv : v ∈ ParahoricEigenvectors σ i c ϖ 
   rw [ho, finsum_mem_singleton, hy, one_mul, hv _ y.2, smul_smul, inv_mul_cancel₀, one_smul]
   exact chi_ne fun e => by have := valuation_secondBlockDet_eq_one hχ.1 hc y.2; simp [e] at this
 
-theorem HE_zero_eq_one : EigenspaceHeckeOperator σ i hχ hc 0 = 1 := LinearMap.ext fun v => Subtype.ext (HJ_pz_zero_apply σ i hχ hc v.2)
-
 theorem HM_zero_eq_one : HeckeOnInvertiblePart σ i hχ hc 0 = 1 := LinearMap.ext fun v => Subtype.ext (HJ_pz_zero_apply σ i hχ hc v.2.1)
 
 theorem commute_HM_of_generic (hF : InvertiblePartIsoJacquet) (hg : σ.Generic) (hi : i ≤ N) (m m' : ℕ) :

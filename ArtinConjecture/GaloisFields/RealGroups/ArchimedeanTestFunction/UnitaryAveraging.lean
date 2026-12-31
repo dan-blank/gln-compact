@@ -25,13 +25,6 @@ def IsUnitaryEntryPolynomial {N : ℕ} (α : Matrix.unitaryGroup (Fin N) ℂ →
 def HaarUSt : Prop := ∀ N : ℕ, 0 < N → ∃ ν : Measure (Matrix.unitaryGroup (Fin N) ℂ),
   IsProbabilityMeasure ν ∧ ν.IsMulLeftInvariant ∧ ν.IsMulRightInvariant
 
-def UnitaryAverageKFinite : Prop := ∀ (N : ℕ) (l : Fin N → ℤ) (ν : Measure (Matrix.unitaryGroup (Fin N) ℂ))
-  (α : Matrix.unitaryGroup (Fin N) ℂ → ℂ) (v : Matrix (Fin N) (Fin N) ℂ → ℂ), 0 < N →
-  IsProbabilityMeasure ν → ν.IsMulLeftInvariant → ν.IsMulRightInvariant → IsUnitaryEntryPolynomial α → IsInPrincipalSeries l v →
-  ContDiffOn ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) v {g | IsUnit g.det} →
-  IsInPrincipalSeries l (unitaryGroupAverage ν α v) ∧ IsUnitaryGroupFinite (unitaryGroupAverage ν α v) ∧
-    ContDiffOn ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (unitaryGroupAverage ν α v) {g | IsUnit g.det}
-
 def UnitaryAveragePeriodFubini : Prop := ∀ (N : ℕ) (μ : Measure (Matrix.orthogonalGroup (Fin N) ℝ))
   (ν : Measure (Matrix.unitaryGroup (Fin N) ℂ)) (α : Matrix.unitaryGroup (Fin N) ℂ → ℂ)
   (v Φ : Matrix (Fin N) (Fin N) ℂ → ℂ), 0 < N → IsProbabilityMeasure μ → IsProbabilityMeasure ν → Continuous α →
@@ -53,9 +46,7 @@ def UnitaryAverageWhittakerNonzero : Prop := ∀ N : ℕ, 0 < N → ∃ κ₀ : 
     PhiOf μ v Φ → Decay κ Φ → WPhiInf ψ Φ = 1 →
     ∃ α : Matrix.unitaryGroup (Fin N) ℂ → ℂ, IsUnitaryEntryPolynomial α ∧ Continuous α ∧ WPhiInf ψ (PhiAvg ν α Φ) ≠ 0
 
-def TestFunctionOfUnitaryAverage : Prop := HaarUSt → UnitaryAverageKFinite → UnitaryAveragePeriodFubini → UnitaryAverageDerivativeDecay → UnitaryAverageWhittakerNonzero → ArchimedeanTestFunctionOfWeak
 def L2HaarU : Prop := HaarUSt
-def UnitaryAverageKFiniteClaim : Prop := UnitaryAverageKFinite
 def UnitaryAveragePeriodFubiniClaim : Prop := UnitaryAveragePeriodFubini
 def UnitaryAverageDecayClaim : Prop := UnitaryAverageDerivativeDecay
 def UnitaryAverageNonzeroClaim : Prop := UnitaryAverageWhittakerNonzero

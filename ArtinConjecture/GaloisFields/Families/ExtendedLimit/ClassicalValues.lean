@@ -18,18 +18,6 @@ theorem y_eval [CanP] {B : Base} {D : Datum B} {c : Coef B} {b : FiniteOrderDiam
     yb (p.eval₂ W.bB t) = p.eval₂ (yb.comp W.bB) (yb t) :=
   Polynomial.hom_eval₂ p W.bB yb t
 
-theorem homog {K : Type} [CommRing K] (d : ℕ) (c : ℕ → K) (U F : K)
-    (h : F ^ d + ∑ i ∈ Finset.range d, c i * F ^ i = 0) :
-    (U * F) ^ d + ∑ i ∈ Finset.range d, c i * (U * F) ^ i * U ^ (d - i) = 0 := by
-  have e := congrArg (U ^ d * ·) h
-  simp only [mul_zero, mul_add, Finset.mul_sum] at e
-  rw [← e, mul_pow]
-  congr 1
-  refine Finset.sum_congr rfl fun i hi => ?_
-  have hi' : i ≤ d := (Finset.mem_range.1 hi).le
-  conv_rhs => rw [show d = i + (d - i) by omega, pow_add]
-  ring
-
 variable [CanP] {B : Base} {D : Datum B} {c : Coef B} {𝔊 : Loci D c} {φ0 : RamanujanSelberg.G D.K D.N → ℂ}
   {𝓕 : FamilyThroughAnchor 𝔊 φ0} {b : FiniteOrderDiamondBase D c} {Z : Over b 𝓕.A} {Zn : ∀ n, Over b (AbstractLevelHeckeAlgebra D c n)}
 

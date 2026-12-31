@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.RamifiedPlaces.LocalBoundedTempered
+import ArtinConjecture.GaloisFields.Statements.RamifiedPlaces.LocalProperties
 import ArtinConjecture.GaloisFields.Statements.BaseChange.LocalLanglandsHypotheses
 set_option autoImplicit false
 noncomputable section

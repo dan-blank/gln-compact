@@ -166,9 +166,6 @@ theorem dec_mem_I : B.dec g s ∈ (B.place g).I ↔ PadicHodge.Deg s 0 0 := Plac
 theorem dec_mul_left : B.dec (g * h) s = (ofAbsGaloisRat p h)⁻¹ * B.dec g s * ofAbsGaloisRat p h := by
   simp [dec_apply, loc_mul_left]
 
-theorem dec_mul_loc (t : Γ p) : B.dec (g * B.loc g t) s = B.dec g (t⁻¹ * s * t) := by
-  rw [dec_mul_left, map_mul, map_mul, map_inv]; rfl
-
 theorem eps_dec : ArtinSoluble.eps p (B.dec g s) = cyclotomicCharacter (Qp p) p s.toRingEquiv := by
   change cyclotomicCharacter Qb p (toAbsoluteGalois p (B.dec g s)).toRingEquiv = _
   rw [toAbsoluteGalois_decomposition_eq_local, loc_eq_res]
@@ -178,7 +175,6 @@ variable (L : LimitField p)
 
 def locSub : Subgroup (Γ p) := L.toSubgroup.comap (B.dec g).toMonoidHom
 
-theorem mem_locSub : s ∈ B.locSub g L ↔ B.dec g s ∈ L := .rfl
 theorem isOpen_locSub : IsOpen (B.locSub g L : Set (Γ p)) := L.isOpen.preimage (B.dec g).continuous
 
 def locEquiv : B.locSub g L ≃ₜ* ↥((B.place g).D ⊓ L.toSubgroup) :=

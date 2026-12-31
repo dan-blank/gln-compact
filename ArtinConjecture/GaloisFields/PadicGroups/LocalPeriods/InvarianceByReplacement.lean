@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.PadicGroups.LocalPeriods.Invariance
+import ArtinConjecture.GaloisFields.PadicGroups.LocalPeriods.RightTranslation
 import ArtinConjecture.GaloisFields.Statements.Periods.LocalReplacement
 import ArtinConjecture.GaloisFields.AutomorphicForms.PeriodInvariance.Main
 import ArtinConjecture.GaloisFields.Adeles.Conjugation.FixedPointIsomorphism

@@ -33,14 +33,4 @@ theorem exists_coef_ultra {A : Type} [CommRing A] [IsDomain A] [IsDiscreteValuat
   refine map_dvd _ (Ideal.mem_span_singleton.1 (hπ.maximalIdeal_eq.le fun h => ?_))
   exact ((Rec.LF.norm_p p ℂ_[p]).trans_lt (inv_lt_one_of_one_lt₀ (mod_cast (Fact.out : p.Prime).one_lt))).ne (by simpa only [map_natCast] using (un _).1 h)
 
-theorem exists_coef_wi' (E : IntermediateField ℚ_[p] (PadicAlgCl p)) [FiniteDimensional ℚ_[p] E] :
-    ∃ (W : Type) (_ : CommRing W) (_ : IsDomain W) (_ : Algebra ℤ_[p] W) (_ : Algebra W (𝕌 p)), Coef p W ∧ CA.IsCNL W ∧ PComplete p W ∧
-      (∀ c : ℕ → Rec.CompletedUnramifiedIntegers p E, ∃ b, Ultra.HasLim (fun m => (c m : ℂ_[p])) (algebraMap W (𝕌 p) b)) ∧
-      ∀ b, ∃ c : ℕ → Rec.CompletedUnramifiedIntegers p E, Ultra.HasLim (fun m => (c m : ℂ_[p])) (algebraMap W (𝕌 p) b) :=
-  have := Rec.LF.isDiscreteValuationRing_Wi (p := p) (K := E)
-  have := Rec.LF.isInts_completeDVR (p := p) (K := E)
-  exists_coef_ultra (Rec.CompletedUnramifiedIntegers p E).subtype Subtype.val_injective (·.2.2) (fun _ => Rec.LF.isUnit_iff)
-    (((algebraMap ℚ_[p] ℂ_[p]).comp PadicInt.Coe.ringHom).codRestrict _ fun a => show algebraMap ℚ_[p] ℂ_[p] a ∈ Rec.CompletedUnramifiedIntegers p E from
-      ⟨(IsAlgClosed.lift : Rec.Emb p E).commutes a ▸ Rec.LF.emb_mem_Wf _ _, (norm_algebraMap' ℂ_[p] (a : ℚ_[p])).trans_le a.2⟩) fun _ => rfl
-
 end ArtinSoluble.C.Mix

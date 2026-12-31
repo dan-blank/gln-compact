@@ -63,12 +63,6 @@ def pts (a : zeroAt (n := n) X.connᶜ) (i : n) : 𝔾.G := a.1 i • Y.v
 
 def zco (x : n → 𝔾.G) (a : n × X.Φ) : ℂ_[p] := -(padicEmb X.ι a.2 X.b.val / X.Ω a.2) * Y.q a.2 (x a.1)
 
-open ComplexEmbedding in
-def frac (φ : (n → Af k) → ℂ) (e : n → (k →+* ℂ) → ℕ) (y : n → Af k) : C.Rec.M p (Fin (dim k n)) :=
-  (∏ a : n × X.Φ, ((e a.1 a.2).factorial : ℂ_[p])) •
-    (𝔾.ProductDisc n).frac (fun i => logs X Y i ^ (e (X.ord n i).1 (X.ord n i).2 + 1)) (pts X Y) (fun a => X.ι (φ (y + a.1)))
-      (fun x => ∏ a : n × X.Φ, (padicEmb X.ι (conjugate a.2.1) (y a.1) + Y.q (conjugate a.2.1) (x a.1)) ^ e a.1 (conjugate a.2.1)) 1
-
 def Germ (F : (n → Af k) → ℂ_[p]) : Prop := ∃ U, X.IsTube U ∧ 0 ∈ U ∧ X.IsLimit (U ∩ zeroAt X.conn) F
 
 variable (𝔾) in
@@ -92,15 +86,5 @@ structure IsUnif : Prop extends IsEv X ev where
   taylor : ∀ {n : Type} [Fintype n] {L G}, tors L = X.M n → ∀ c : Chart X.ι L, 0 ∈ c.tube → IsReg L c.gen G →
     ∀ (r : ℕ) (P : MvPolynomial (n × X.Φ) ℂ), (fun z => G z - P.eval z) =O[𝓝 0] (‖·‖ ^ r) →
       (fun x => ev n (X.padicAvatar₂ G) x - P.eval₂ X.ι (zco X Y x)) =O[𝔾.nhd n] fun x => ‖(logs X Y · x)‖ ^ r
-
-def IsWitt : Prop := ∀ {n : Type} [Fintype n], ∀ F ∈ X.stalk (Witt p) {0}, ev n F ∈ (𝔾.ProductDisc n).holIn (Witt p)
-
-def sym (F : (n → Af k) → ℂ_[p]) (a : Fin (dim k n) → (n → Af k) → ℂ_[p]) (y : n → Af k) : C.Rec.M p (Fin (dim k n)) :=
-  (𝔾.ProductDisc n).mul (ev n fun x => F (y + x)) ((𝔾.ProductDisc n).inv fun i => ev n fun x => a i (y + x))
-
-structure IsForm (S : Set (n → Af k)) (Λ : ((n → Af k) → C.Rec.M p (Fin (dim k n))) →ₗ[ℂ_[p]] ℂ_[p]) : Prop where
-  compact : IsCompact S
-  bound : ∀ f, ContinuousOn f S → ∀ r : ℝ, 0 ≤ r → (∀ y ∈ S, ‖f y‖ ≤ r) → ‖Λ f‖ ≤ r
-  witt : ∀ f : _ → C.Rec.M p _, ContinuousOn f S → (∀ y ∈ S, ∀ a, f y a ∈ Witt p) → Λ f ∈ Witt p
 
 end ArtinSoluble.Z.K.ResidueDiscCover

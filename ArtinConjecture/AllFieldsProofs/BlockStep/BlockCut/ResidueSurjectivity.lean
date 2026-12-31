@@ -422,10 +422,6 @@ theorem vanishesBelowSuperdiagonal_mono {R : Type*} [CommRing R] {m n n' : ℕ} 
     VanishesBelowSuperdiagonal n X :=
   fun i j hij => hX i j (by omega)
 
-theorem vanishesBelowSuperdiagonal_sub {R : Type*} [CommRing R] {m n : ℕ} {X Y : Matrix (Fin m) (Fin m) R} (hX : VanishesBelowSuperdiagonal n X) (hY : VanishesBelowSuperdiagonal n Y) :
-    VanishesBelowSuperdiagonal n (X - Y) := by
-  intro i j hij; rw [Matrix.sub_apply, hX i j hij, hY i j hij, sub_zero]
-
 theorem mem_cycles_of_mem_boundaries_span {A : Type} [CommRing A] {E : Cx A} {ϖ : A} {j : ℤ} {z : E.X j} (hz : z ∈ boundary₂ E (.span {ϖ}) j) :
     z ∈ cyc E (.span {ϖ}) j := by
   obtain ⟨x, hx, w, hw, rfl⟩ := Submodule.mem_sup.1 hz

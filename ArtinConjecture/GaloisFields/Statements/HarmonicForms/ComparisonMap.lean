@@ -90,7 +90,6 @@ def HarmonicRepIsForm : Prop := ∀ {B : Base} {D : Datum B} {Uw : ∀ w : Raman
   AutomorphicCohomology.HarmonicRepresentatives M.u.w M.u.d.g M.u.i hr → ∀ y ∈ (Submodule.pi Set.univ fun _ => M.Zs).comap M.u.i ⊓
     ⨅ k : (AutomorphicCohomology.pulledBackGeneralLinearLevel M.L).K, LinearMap.ker (M.u.M.π k.1 - ((AutomorphicCohomology.pulledBackGeneralLinearLevel M.L).χ k : ℂ) • LinearMap.id),
     AutomorphicCohomology.Form M.u.w M.u.Γ (AutomorphicCohomology.pulledBackGeneralLinearLevel M.L) (hr y)
-def ClassSquareOfHarmonic : Prop := CentralInvariantRepresentative → ClassTransportWellDefined → ClassTransportInjective → ClassTransportAdditive → ClassTransportGenEigenspace → ClassTransportKunneth → CochainIffHarmonic → HarmonicRepIsForm → HarmCl → HarmInv → ClassSquareEigenKunneth
 def HarmonicOfCochain : Prop := ∀ {B : Base} (D : Datum B) (j : DworkFamily.St.Qb →+* ℂ) (wt : (D.K →+* ℂ) → Fin D.N → ℤ) {V : Type}
   [AddCommGroup V] [Module ℂ V] (σ : Representation ℂ (GL (Fin D.N) D.K) V)
   (ρi : Representation ℂ ((D.K →+* ℂ) → GL (Fin D.N) ℂ) V) U Uw S (f : RamanujanSelberg.Form D.K) (A : RamanujanSelberg.Pl D.K → Multiset ℂ)

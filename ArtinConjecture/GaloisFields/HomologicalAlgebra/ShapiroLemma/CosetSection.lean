@@ -79,9 +79,6 @@ lemma coindHomogeneousCochain_add {n : ℕ} (c c' : (Fin n → G) → CoinducedM
 lemma coindHomogeneousCochain_sub {n : ℕ} (c c' : (Fin n → G) → CoinducedModule S A) (z : Fin (n + 1) → G) :
     coindHomogeneousCochain S A (c - c') z = coindHomogeneousCochain S A c z - coindHomogeneousCochain S A c' z := rfl
 
-lemma coindHomogeneousCochain_smul {n : ℕ} (r : k) (c : (Fin n → G) → CoinducedModule S A) (z : Fin (n + 1) → G) :
-    coindHomogeneousCochain S A (r • c) z = r • coindHomogeneousCochain S A c z := rfl
-
 def bL (n : ℕ) : ((Fin n → G) → CoinducedModule S A) →ₗ[k] ((Fin n → S) → M) where
   toFun c σ := (c (fun i => (σ i : G)) : G → M) 1
   map_add' _ _ := rfl

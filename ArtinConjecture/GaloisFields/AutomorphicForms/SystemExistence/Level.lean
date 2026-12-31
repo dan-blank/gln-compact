@@ -30,12 +30,6 @@ theorem valuation_entry_le_one_of_mem_integralGL (w : RamanujanSelberg.Pl k) {r 
   obtain ⟨Y, rfl⟩ := hX
   exact (HeightOneSpectrum.mem_adicCompletionIntegers ..).mp (Y.val i j).2
 
-theorem valued_sub_one_le_one_of_mem_KO (w : RamanujanSelberg.Pl k) {r : ℕ} {X : GL (Fin r) (w.adicCompletion k)} (hX : X ∈ RamanujanSelberg.KO w r) (i j : Fin r) :
-    Valued.v ((X.val - 1) i j) ≤ 1 := by
-  rw [Matrix.sub_apply]
-  refine le_trans (Valuation.map_sub _ _ _) (max_le (valuation_entry_le_one_of_mem_integralGL w hX i j) ?_)
-  rw [Matrix.one_apply]; split_ifs <;> simp
-
 variable [IsCMField k]
 
 theorem bar_bar (g : GlobalChoices k) (hinv : ∀ x, g.c (g.c x) = x) {N : ℕ} (x : RamanujanSelberg.G k N) : g.bar (g.bar x) = x := by

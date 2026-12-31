@@ -34,24 +34,8 @@ structure Triple (n r d : ℕ) (P P' F : Finset ι → A) : Prop extends KatzPai
   cross : Within d (red n ∘ F) (red n ∘ P)
   cross' : Within (r - d) (red n ∘ F) (red n ∘ P')
 
-def Equivariant (δ : Equiv.Perm ι) (a : A →+* A) (P : Finset ι → A) : Prop :=
-  ∀ J, a (P J) = permSign δ J • P (J.image δ)
-
-def HasRoots (n r : ℕ) (Δ : Set (Equiv.Perm ι × (A →+* A))) (good : A → Prop) (D D' : Finset ι → A) : Prop :=
-  ∃ (U U' : A) (P P' : Finset ι → A), good U ∧ good U' ∧ KatzPair n r P P' ∧
-    (∀ J, D J = U * P J ^ 2) ∧ (∀ J, D' J = U' * P' J ^ 2) ∧
-    ∀ δ ∈ Δ, Equivariant δ.1 δ.2 P ∧ Equivariant δ.1 δ.2 P'
-
 def HasThreeRoots (n r d : ℕ) (e : ι → ℤˣ) (D D' Db : Finset ι → A) : Prop :=
   ∃ P P' F : Finset ι → A, Triple n r d P P' F ∧
     ∀ J, P J ^ 2 = D J ∧ P' J ^ 2 = D' J ∧ F J ^ 2 = (∏ q ∈ J, (e q : ℤ)) • Db J
 
-structure IsExpForm [Fintype ι] (r d : ℕ) (P P' F : Finset ι → A) (M M' : Matrix ι ι A) : Prop where
-  alt : IsAlt M
-  alt' : IsAlt M'
-  eq : coeff.symm P = P ∅ • exp M
-  eq' : coeff.symm P' = P' ∅ • exp M'
-  rank : GrassmannDegreeLE r (exp (M - M'))
-  cross : GrassmannDegreeLE d (coeff.symm F * exp (-M))
-  cross' : GrassmannDegreeLE (r - d) (coeff.symm F * exp (-M'))
 end ArtinSoluble.T

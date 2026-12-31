@@ -16,12 +16,7 @@ theorem IsHom.of_mul (h : ∀ d ∈ E.D, φ d ∈ E'.D) {a : ℚ_[p]} (ha : a �
   ⟨h, fun d hd => by rw [← toAdd_eq_zero, k d hd]; simp [ha]⟩
 theorem θ_comp (h : ∀ g, E'.ℓ (φ g) = E.ℓ g) (z : Roots p C) (n : ℕ) : (E'.θ z n).comp φ = E.θ z n :=
   ext_val fun g => by simp [θ_apply, h]
-theorem θ_comp_zpow {k : ℤ} (h : ∀ g, E'.ℓ (φ g) = E.ℓ g ^ k) (z : Roots p C) (n : ℕ) : (E'.θ z n).comp φ = E.θ z n ^ k :=
-  ContinuousMonoidHom.ext fun g => by
-    rw [Chars.zpow_apply, θ_apply, ← map_zpow, ← ofAdd_zsmul, ← smul_div_assoc, ← toAdd_zpow, ← h]; rfl
 theorem Far.of_forall {P : ℕ → Chars G C → Prop} (h : ∀ n δ, Even n → P n δ) : E.Far P := fun _ _ => .of_forall fun n e δ _ => h n δ e
-theorem Far.of_eventually {P : ℕ → Prop} (h : ∀ᶠ n in atTop, P n) : E.Far fun n (_ : Chars G C) => P n :=
-  fun _ _ => h.mono fun _ h _ _ _ => h
 theorem Far.all [Finite α] {P : α → ℕ → Chars G C → Prop} (h : ∀ i, E.Far (P i)) : E.Far fun n δ => ∀ i, P i n δ :=
   E.far_iff.2 (eventually_all.2 fun i => E.far_iff.1 (h i))
 theorem Far.shift {P : ℕ → Chars G C → Prop} {k : ℕ} (hk : Even k) : (E.Far fun n δ => P (n + k) δ) ↔ E.Far P :=
@@ -35,10 +30,6 @@ variable (E)
 instance far_neBot : (E.far C).NeBot := forall_mem_nonempty_iff_neBot.1 fun _ h =>
   let ⟨_, e, h⟩ := (Nat.frequently_even.and_eventually (h 0 one_pos)).exists; ⟨_, h e 1 (one_mem_ball le_rfl)⟩
 theorem θ_eq_one (z : Roots p C) (n : ℕ) {g : G} (h : E.ℓ g = 1) : E.θ z n g = 1 := by simp [θ_apply, h]
-theorem θ_pow (z : Roots p C) (n k : ℕ) : E.θ z (n + k) ^ p ^ k = E.θ z n := ContinuousMonoidHom.ext fun g => by
-  have : (p : ℚ_[p]) ≠ 0 := by simp [hp.out.ne_zero]
-  rw [Chars.pow_apply, θ_apply, θ_apply, ← map_pow, ← ofAdd_nsmul, nsmul_eq_mul, pow_add, Nat.cast_pow]
-  congr 2; field_simp
 theorem θ_eventually (z : Roots p C) (n : ℕ) : ∀ᶠ g in 𝓝 1, E.θ z n g = 1 :=
   ((continuous_ofAdd.comp ((continuous_toAdd.comp (map_continuous E.ℓ)).div_const ((p : ℚ_[p]) ^ n))).tendsto' 1 1
     (by simp)).eventually z.eventually_eq_one
@@ -98,8 +89,6 @@ theorem norm_le_of_ℓ [NeZero c] (h : χ ∈ E.nearSet C c) {d g : G} (hd : d �
     (hl : ‖(E.ℓ g).toAdd‖ ≤ ‖(E.ℓ d).toAdd‖) (k : ‖(χ d : C) - 1‖ ≤ ‖E.t χ‖ ^ c) : ‖(χ g : C) - 1‖ ≤ ‖E.t χ‖ ^ c :=
   E.mem_of_norm_le hd hg hl (U := (nearOne C (by positivity) (E.pow_t_lt χ c)).comap χ.toMonoidHom)
     (isClosed_le ((continuous_val χ).sub continuous_const).norm continuous_const) k h.2
-theorem mem_ball_t [NeZero c] (h : χ ∈ E.nearSet C c) : χ ∈ ball C E.D ‖E.t χ‖ := fun d hd => by
-  simpa using E.norm_le_of_ℓ (E.nearSet_anti NeZero.one_le h) E.γ_mem hd (E.norm_le d hd) (pow_one _).ge
 theorem norm_t_mul_sub (χ δ : Chars G C) : ‖E.t (χ * δ) - E.t χ‖ = ‖E.t δ‖ := by
   rw [show E.t (χ * δ) - E.t χ = χ E.γ * E.t δ by simp [t, mul_sub], norm_mul, norm_of_sub_one (E.norm_t_lt χ), one_mul]
 theorem norm_t_mul {δ : Chars G C} (h : ‖E.t δ‖ < ‖E.t χ‖) : ‖E.t (χ * δ)‖ = ‖E.t χ‖ := by
@@ -156,7 +145,6 @@ theorem tendsto_along (z : Roots p C) (δ : Chars G C) : Tendsto (fun n => E.θ 
   tendsto_inf.2 ⟨E.tendsto_θ_mul z δ, tendsto_principal.2 (.of_forall fun n g h => by simp [E.θ_eq_one z n h])⟩
 theorem far_of_near (z : Roots p C) {P : Chars G C → Prop} (h : ∀ᶠ χ in E.near C, P χ) : E.Far fun n δ => P (E.θ z n * δ) :=
   fun _ hr => ((E.tendsto_θ z).eventually (E.eventually_mul_ball h hr)).mono fun _ h _ => h
-theorem tendsto_far (z : Roots p C) : Tendsto (fun x => E.θ z x.1 * x.2) (E.far C) (E.near C) := by exact fun _ => E.far_of_near z
 instance along_neBot [IsAlgClosed C] (δ : Chars G C) : (E.along δ).NeBot := by exact (E.tendsto_along (Classical.arbitrary _) δ).neBot
 instance near_neBot [IsAlgClosed C] : (E.near C).NeBot := by exact (E.tendsto_θ (Classical.arbitrary _)).neBot
 

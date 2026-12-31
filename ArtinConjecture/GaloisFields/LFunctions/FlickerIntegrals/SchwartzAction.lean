@@ -94,8 +94,6 @@ theorem IsSmoothAdditiveFamily.act_tr (u0 y φ) : H.act h (π (x u0) y) φ = H.a
   congr 1; funext u
   show _ = (FourierOperatorInverse h φ).1 (u + u0 - u0) * _
   rw [add_sub_cancel_right, H.a, map_mul]; rfl
-theorem IsSmoothAdditiveFamily.act_comm (u0 y φ) : π (x u0) (H.act h y φ) = H.act h (π (x u0) y) φ := by
-  simpa using H.act_conj h (g := x u0) (a := 1) (fun u => by simp [← H.a, add_comm]) y φ
 theorem IsSmoothAdditiveFamily.act_ind (y) : ∀ᶠ N : ℕ in atTop, H.act h y (ind d v N) = y := by
   obtain ⟨ε, hε, e⟩ := Metric.eventually_nhds_iff.1 ((H.lc y).eventually_eq 0)
   obtain ⟨k, hk⟩ := exists_residueCard_zpow_le (v := v) (half_pos hε)

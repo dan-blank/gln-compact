@@ -4,10 +4,6 @@ namespace ArtinSoluble.X.A12.Loc.Bar
 open NumberField ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities ArtinGalois.AsaiFamilyMasses ArtinGalois.SliceCentralCharacter ArtinGalois.EllipticWhittakerLocal DworkFamily.St ArtinGalois.PW ArtinGalois.AW ArtinGalois.AW.Places ArtinGalois.BaseChangeLemmaOfInputs ArtinGaloisProofs.a12_lift
 variable {k : Fld} [NumberField k] [IsCMField k] (g : GlobalChoices k) {N : ℕ} (Q : QL g.G)
 
-theorem lift_holds : ArtinGalois.AutomorphicHeckeAnalysis.PeriodInvarianceFactorisation.Lift := ArtinGalois.AutomorphicHeckeAnalysis.PeriodInvarianceFactorisation.xLift_holds
-
-theorem conj_inert (v h) : conjOf (g.Qi v h).w = (g.Qi v h).w := by rw [(g.hi v h).1]; exact not_not.1 h
-
 theorem cpt_inert (std : ConjStd) (h : conjOf Q.w = Q.w) (y : RamanujanSelberg.G k N) : (cpt Q.w (g.bar y)).val = Q.entrywiseConjugate (cpt Q.w y).val := by
   have := std k g.c g.hc
   refine ArtinGaloisProofs.InertOutsideComparison.cpt_bar g Q this.1 this.2 (fun x z => ?_) h y

@@ -1,4 +1,5 @@
-import ArtinConjecture.GaloisFields.AutomorphicForms.NoncuspidalSpectrum.HeckeBaseChange
+import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroups.SiegelSets
+import ArtinConjecture.GaloisFields.AutomorphicForms.SiegelEisenstein.DegeneratePrincipalSeries
 
 set_option autoImplicit false
 noncomputable section
@@ -120,40 +121,6 @@ theorem val_equiv (v : RamanujanSelberg.Pl F) (w : RamanujanSelberg.Pl K) (ι : 
   · obtain ⟨k, h1, h2⟩ := gen x x0
     rw [h2, h1, a1]
     simp
-
-theorem exists_iso (v : RamanujanSelberg.Pl F) (w : RamanujanSelberg.Pl K) (ι : K →+* v.adicCompletion F) (hd : DenseRange ι)
-    (hi : ∀ z : 𝓞 K, Valued.v (ι z) ≤ 1) (hI : ∀ z : 𝓞 K, Valued.v (ι z) < 1 ↔ z ∈ w.asIdeal)
-    (hs : ∀ a : ℤᵐ⁰, ∃ x, Valued.v (ι x) = a) :
-    ∃ e : w.adicCompletion K ≃+* v.adicCompletion F, ∀ x, Valued.v (e x) = Valued.v x := by
-  have hv := val_equiv v w ι hi hI hs
-  let g : WithVal (w.valuation K) →+* v.adicCompletion F := ι.comp (WithVal.equiv _).toRingHom
-  have gv : ∀ x, Valued.v (g x) = Valued.v x := fun x => (hv _).trans (WithVal.val_apply_equiv _ x)
-  have sK : Function.Surjective (Valued.v (R := WithVal (w.valuation K))) := fun a =>
-    let ⟨x, hx⟩ := w.valuation_surjective K a; ⟨WithVal.toVal _ x, hx⟩
-  have hg : Continuous g := (isUniformInducing_of_valued_eq g gv sK).uniformContinuous.continuous
-  let φ : w.adicCompletion K →+* v.adicCompletion F :=
-    (UniformSpace.Completion.extensionHom g hg).comp
-      (HeightOneSpectrum.adicCompletion.equiv K w).toRingHom
-  have hc : Continuous φ := (UniformSpace.Completion.continuous_extension).comp
-    (HeightOneSpectrum.adicCompletion.continuous_toCompletion K w)
-  have hφ : ∀ x : K, φ (algebraMap K _ x) = ι x := fun x =>
-    UniformSpace.Completion.extensionHom_coe g hg (WithVal.toVal _ x)
-  have hv' : ∀ x, Valued.v (φ x) = Valued.v x := by
-    intro x
-    rcases eq_or_ne x 0 with rfl | x0
-    · simp
-    refine val_ext hc (HeightOneSpectrum.denseRange_algebraMap (K := K) w) ?_ x (by simpa using x0)
-      (by simpa using x0)
-    rintro _ ⟨y, rfl⟩
-    rw [hφ, hv]
-    exact (w.valuedAdicCompletion_eq_valuation' y).symm
-  have hu := isUniformInducing_of_valued_eq φ hv' (w.valuedAdicCompletion_surjective K)
-  have cl : IsClosed (Set.range φ) := hu.isComplete_range.isClosed
-  have surj : Function.Surjective φ := fun y => by
-    have : closure (Set.range ι) ⊆ Set.range φ := cl.closure_subset_iff.2 (by
-      rintro _ ⟨x, rfl⟩; exact ⟨_, hφ x⟩)
-    exact this (hd y)
-  exact ⟨RingEquiv.ofBijective φ ⟨φ.injective, surj⟩, hv'⟩
 
 theorem dense_of (v : RamanujanSelberg.Pl F) (ι : K →+* v.adicCompletion F) (j : F →+* K)
     (hj : ∀ x, ι (j x) = algebraMap F _ x) : DenseRange ι :=

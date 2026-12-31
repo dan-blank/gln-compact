@@ -1,6 +1,6 @@
 import ArtinConjecture.GaloisFields.Algebra.Excellence.Statement
 import ForMathlib.Compatibility.MemLp
-import ArtinConjecture.GaloisFields.Algebra.Derivations.Frames
+import ArtinConjecture.GaloisFields.Algebra.Derivations.AlgebraicTower
 import ArtinConjecture.GaloisFields.Algebra.Derivations.DivisibleVectors
 set_option autoImplicit false
 set_option linter.style.haveILetI false

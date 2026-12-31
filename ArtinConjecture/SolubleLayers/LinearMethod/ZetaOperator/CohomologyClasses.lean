@@ -73,10 +73,6 @@ theorem Frame.exists_sum (h : X.IsSmoothHeckeCharacter χ χ₀) {s} (crit : X.I
   simp only [h.tww_eq_smul_repTw, vecMul_smul, h.dn_eq, Subtype.exists, exists_prop] at this
   exact this
 
-theorem Frame.exists_class (wt : ArtinGalois.Z.HasWeights₂ f K fun _ => 𝒱.wt) (hS : S.Finite) (unr : ∀ v ∉ above p S, f.Unr v) :
-    ∃ (U : Subgroup (FiniteAdelicGeneralLinear₂ K N)) (hU : IsNeat U) (η : _), (X.level 𝒱 hU 1).IsStd p S 1 ∧
-      IsClass (X.level 𝒱 hU 1).IsCo (fun w => (eulerAt K f w).map Q.ι) η ∧ ¬ Exact (X.level 𝒱 hU 1).IsCo η := Cl.exists_class X wt unr
-
 theorem Frame.sph_class (wt : ArtinGalois.Z.HasWeights₂ f K fun _ => 𝒱.wt) (std : (X.level 𝒱 hU ϰ).IsStd p S ϰ)
     (hη : IsClass (X.level 𝒱 hU ϰ).IsCo (fun w => (eulerAt K f w).map Q.ι) η) {w} (hw : w ∈ tame p K \ S) {ϖ} (hϖ : RamanujanSelberg.Unif w ϖ) {j} (hj : j ≤ N) :
     Exact (X.level 𝒱 hU ϰ).IsCo (sph w (RamanujanSelberg.blockScalarDiagonal j ϖ) η - Q.ι (eigen w (eulerAt K f w) j) • η) := Cl.sph_class X wt std hη hw hϖ hj
@@ -84,8 +80,6 @@ theorem Frame.sph_class (wt : ArtinGalois.Z.HasWeights₂ f K fun _ => 𝒱.wt) 
 theorem IsCentral.unique {ι : ℂ →+* ℂ_[p]} {z z' : (FiniteAdeles₈ K)ˣ →ₜ* ℂ_[p]ˣ} (h : IsCentral ι f z) (h' : IsCentral ι f z') : z = z' := 
   DFunLike.ext _ _ fun y => div_eq_one.1 (Cl.char_eq_one (z / z') (fun x => div_eq_one.2 ((h.global x).trans (h'.global x).symm))
     ((h.unif.and h'.unif).mono fun _ e ϖ u => div_eq_one.2 (Units.ext ((e.1 ϖ u).trans (e.2 ϖ u).symm))) y)
-
-theorem IsCentral.norm_eq {ι : ℂ →+* ℂ_[p]} {z : (FiniteAdeles₈ K)ˣ →ₜ* ℂ_[p]ˣ} (h : IsCentral ι f z) (y) : ‖(z y : ℂ_[p])‖ = 1 := Cl.norm_char z h.global y
 
 theorem IsCentral.twist {z : (FiniteAdeles₈ K)ˣ →ₜ* ℂ_[p]ˣ} (h : IsCentral Q.ι f z) (hχ : IsTwist p S (toChar χ)) {s} (crit : X.IsCrit s 𝒱 χ f f') :
     IsCentral Q.ι f' (z * χ ^ N) := by

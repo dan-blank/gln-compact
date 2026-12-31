@@ -90,16 +90,5 @@ theorem mem_carrier_and_star_evX_inv_of_isX (hU : ArtinGalois.AutomorphicHeckeAn
   obtain ⟨t, hA, hps, -⟩ := per v hvS
   exact ⟨t, hA, hps⟩
 
-theorem star_evW_eq_evW_map_inv (hU : ArtinGalois.AutomorphicHeckeAnalysis.SatakeUnitarityUniqueness.SatUnit) {Sg : Finset (RamanujanSelberg.Pl k)} {S : RamanujanSelberg.RealIsobaricSum k} {x : ArtinGalois.Pair.Dat k}
-    (hX : IsDatumOfIsobaricSum Sg r S x) (l : ArtinGalois.AdelicMeasuresSpectralDensities.LocalElementWord k r) (hl : ∀ p ∈ l, p.1 ∉ Sg) :
-    star (ArtinGalois.AdelicMeasuresSpectralDensities.evW l x) = ArtinGalois.AdelicMeasuresSpectralDensities.evW (l.map fun p => ⟨p.1, p.2⁻¹⟩) x := by
-  unfold ArtinGalois.AdelicMeasuresSpectralDensities.evW
-  rw [show star ((l.map fun p => evX x p.1 p.2⁻¹).prod) =
-    (starRingEnd ℂ) ((l.map fun p => evX x p.1 p.2⁻¹).prod) from rfl, map_list_prod, List.map_map, List.map_map]
-  congr 1
-  refine List.map_congr_left fun p hp => ?_
-  simp only [Function.comp_apply, inv_inv]
-  exact (mem_carrier_and_star_evX_inv_of_isX hU hX).2 p.1 (hl p hp) p.2
-
 end data
 end ArtinGaloisProofs.SatakeDataUniqueness

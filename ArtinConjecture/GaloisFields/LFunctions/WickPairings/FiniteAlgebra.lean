@@ -80,11 +80,6 @@ lemma picks_mem (l : List V) : ∀ q ∈ picks l, q.1 ∈ l ∧ q.2 ⊆ l ∧ q.
     · obtain ⟨h1, h2, h3⟩ := ih q hq
       exact ⟨List.mem_cons_of_mem _ h1, List.cons_subset_cons _ h2, by simp [h3]⟩
 
-lemma picks_length (l : List V) : (picks l).length = l.length := by
-  induction l with
-  | nil => rfl
-  | cons x l ih => simp [picks, ih]
-
 lemma picks_append (l₁ l₂ : List V) : picks (l₁ ++ l₂) =
     (picks l₁).map (fun q => (q.1, q.2 ++ l₂)) ++ (picks l₂).map (fun q => (q.1, l₁ ++ q.2)) := by
   induction l₁ with

@@ -43,9 +43,6 @@ theorem norm_p_lt (c : Coef B) : ‖((B.p : c.O) : Ql B.p)‖ < 1 := by
 theorem oBr_inj (c : Coef B) : Function.Injective (integersToCompletedUnramified c) := fun _ _ h =>
   Subtype.ext ((algebraMap (Ql B.p) ℂ_[B.p]).injective (congrArg Subtype.val h))
 
-theorem oW_injective (c : Coef B) : Function.Injective (oW c) := fun _ _ h =>
-  Subtype.ext ((cstQ B.p).injective (congrArg Subtype.val h))
-
 theorem charZero_SW (c : Coef B) {m : ℕ} [ArtinSoluble.PComplete B.p c.O] (e : WeightGroup D ≃ₜ* Multiplicative (Fin m → ℤ_[B.p]))
     [CharZero c.O] : CharZero (WeightIwasawaAlgebra D c) := by
   have hi : Function.Injective (algebraMap c.O (WeightIwasawaAlgebra D c)) := fun a b h => by

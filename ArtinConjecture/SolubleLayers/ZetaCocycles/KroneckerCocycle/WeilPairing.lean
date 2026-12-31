@@ -6,23 +6,6 @@ open scoped Real ComplexOrder
 namespace ArtinSoluble.Z.K.CMTypeData
 variable {k : Type} [Field k] [NumberField k] {p : ℕ} [Fact p.Prime] (X : CMTypeData k p) {n : Type} [Fintype n]
 
-theorem exists_pairing (r : ℕ) : ∃ (c : Chart X.ι (stdLat X.Φ (Fin 2))) (G : _), c.IsFn G ∧
-    ∀ x y y' : k, IsIntegral ℤ ((p : k) ^ r * x) → IsIntegral ℤ ((p : k) ^ r * y) → (∀ σ : k →+* ℂ, σ y' = star (σ y)) →
-      emb X.Φ ![x, y] ∈ c.tube ∧
-        G (emb X.Φ ![x, y]) = Complex.exp (2 * π * Complex.I * (Algebra.trace ℚ k (p ^ r * x * y') : ℚ)) :=
-  let ⟨G, h, e⟩ := WeilPairingLegendre.exists_pairing X r
-  let ⟨c, s, h⟩ := h.isFn
-  ⟨c, G, h, fun x y y' a b d => ⟨s (WeilPairingLegendre.mem_div X (Fin.forall_fin_two.2 ⟨a, b⟩)), e x y y' a b d⟩⟩
-
-theorem exists_char (r : ℕ) : ∃ (c : Chart X.ι (stdLat X.Φ Unit)) (G : _), c.IsFn G ∧
-    ∀ y : k, IsIntegral ℤ ((p : k) ^ r * y) → emb X.Φ (fun _ => y) ∈ c.tube ∧
-      G (emb X.Φ fun _ => y) = Complex.exp (2 * π * Complex.I * (Algebra.trace ℚ k y : ℚ)) :=
-  (WeilPairingLegendre.chr_chart X r).imp fun _ h => ⟨_, h⟩
-
-theorem isPeriod_iff (Ω : X.Φ → ℂ_[p]) : IsPeriod X.ι X.Φ Ω ↔ Ω = X.Ω :=
-  ⟨fun h => funext fun σ => tendsto_nhds_unique (WeilPairingLegendre.tendsto_of_near (WeilPairingLegendre.chr_near X h σ))
-    (WeilPairingLegendre.tendsto_of_near (WeilPairingLegendre.chr_near X (WeilPairingLegendre.isPeriod X) σ)), fun h => h ▸ WeilPairingLegendre.isPeriod X⟩
-
 theorem Ω_ne_zero (σ : X.Φ) : X.Ω σ ≠ 0 := WeilPairingLegendre.Ω_ne_zero X σ
 
 theorem Ω_comp {k' : Type} [Field k'] [NumberField k'] (X' : CMTypeData k' p) (i : k →+* k') (hj : X'.j = X.j)

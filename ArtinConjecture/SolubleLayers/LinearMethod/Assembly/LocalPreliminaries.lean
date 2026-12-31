@@ -4,7 +4,8 @@ import ArtinConjecture.SolubleLayers.AutomorphicForms.LocalFactors.AutomorphicRe
 import ArtinConjecture.SolubleLayers.AutomorphicForms.LocalFactors.ConjugateTransport
 import ArtinConjecture.SolubleLayers.AutomorphicForms.GammaFactors.Coprime
 import ArtinConjecture.GaloisFields.LFunctions.CriticalFunctionalEquation.Main
-import ArtinConjecture.GaloisFields.LFunctions.BracketBaseChange.Main
+import ArtinConjecture.GaloisFields.LFunctions.EulerPolynomials.SatakeParameters
+import ArtinConjecture.GaloisFields.LFunctions.RankinSelbergLogarithm.SphericalConvergence
 import ArtinConjecture.GaloisFields.LFunctions.LocalDuality.EpsilonProduct
 import ArtinConjecture.GaloisFields.LFunctions.LocalDuality.DualParameters
 import ArtinConjecture.SolubleLayers.LinearMethod.Assembly.GodementJacquet
@@ -20,5 +21,4 @@ theorem LocalPreliminaries.link : Link := X.D10.exists_automorphicRepresentation
 open LocalPreliminaries
 theorem LocalPreliminaries.extra : Extra := ⟨lent, linkF, link, X.ConductorStepBounds.Bd.ins.loc, epsDualN_holds lent godementJacquet_generic, dualLocN_holds lent, genLocN_holds lent⟩
 
-theorem copr_holds₂ : type_of% @cuspForm_hypothesis_holds := X.d10.gammaFactor_coprimality_holds
 end ArtinSoluble.L.Fam.Partner

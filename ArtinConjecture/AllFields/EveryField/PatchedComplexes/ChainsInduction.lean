@@ -74,8 +74,6 @@ theorem isHom (h : Same X S T A π π' w) : IsHom 0 ((X.sys (coef S (cong p K N)
 def iso (h : Same X S T A π π' w) : functionChainComplex X S π A ≅ functionChainComplex X T π' A :=
   @asIso _ _ _ _ _ (isIso_toHom _ _ h.isHom (bijective_map h.isMap X.valid_sys X.valid_sys h.inj fun _ => h.surj))
 
-theorem iso_hom (h : Same X S T A π π' w) : h.iso.hom = IsDifferentialGraded.toHom _ _ (Sys.map _ _ id (w ∘ ·)) := rfl
-
 theorem carries (h : Same X S S A π π' w) (Z : Oper N R X S) : Z.on π A ≫ h.iso.hom = h.iso.hom ≫ Z.on π' A := by
   by_cases hA : X.IsSupp S A
   · have e : locOp (N := N) S (fun f => w (f 1)) = (w ∘ ·) := by ext; simp [locOp]

@@ -87,12 +87,6 @@ theorem redTensIso_naturality {X Y : ι → SimplicialObject (ModuleCat.{0} W)} 
   ext n : 2
   exact piBaseChange_naturality (k := k) (fun i => ((f i).app n).hom)
 
-theorem scalarExtension_map_tensMap {X Y : ι → SimplicialObject (ModuleCat.{0} W)} [∀ i n, Module.Free W ((X i).obj n)]
-    [∀ i n, Module.Free W ((Y i).obj n)] (f : ∀ i, X i ⟶ Y i) :
-    (wk ρ).map (tensMap f) =
-      (redTensIso ρ X).hom ≫ tensMap (fun i => (wk ρ).map (f i)) ≫ (redTensIso ρ Y).inv := by
-  rw [← Category.assoc, ← redTensIso_naturality, Category.assoc, Iso.hom_inv_id, Category.comp_id]
-
 end Simplicial
 
 end ArtinAllFieldsProofs.DoldKanSimplicialTraces

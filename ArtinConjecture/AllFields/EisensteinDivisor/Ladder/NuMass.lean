@@ -142,24 +142,6 @@ variable (on : Th.IsPointOfSheet x) (hθ : Reduces θ) (hθ' : Reduces θ') (le 
   (on' : ∀ {B : Type} [CommRing B] [IsLocalRing B] {y : Pt O (S.Tor (n + 1)) B}, Like Th x y → Th.IsPointOfSheet (y.pull τ))
 include on hθ hθ' le le' hγ hγ' hf hr ef hs hs' on'
 
-theorem mass_pull (H : ∀ {B : Type} [CommRing B] [IsLocalRing B] [IsArtinianRing B] (v : Pt O (S.Tor (n + 1) × T.LevelClassGroup) B), Like Th x v.fst →
-      tors O _ ≤ RingHom.ker v.snd → Associated (θ'.val T' (v.pull (τ.prodMap φ))) (θ.val T v)) :
-    mass T' γ j f' θ' (x.pull τ) = mass T γ j f θ x := by
-  obtain ⟨U, hU⟩ := id hf
-  obtain ⟨k, e⟩ := exists_bar hU
-  obtain ⟨c, hc⟩ := id hγ
-  have hc' := axisBy hc hγ' φ fun g => ⟨_, hr g⟩
-  have e' (g : F'.G) : f' g = k (φ (T'.toCl g)) := by rw [ef, e, (hr g).1]
-  have o' {B : Type} [CommRing B] [IsLocalRing B] {y : Pt O _ B} (l : Like Th x y) := (on' l).near.over ((l.pull τ).trans_le hs')
-  refine eq_of_forall_artinian_point_eq P hS on (fun _ _ y => mass T' γ j f' θ' (y.pull τ)) (fun _ _ => mass T γ j f θ) (fun y g a b =>
-    ⟨mass_map hθ' le' (o' a) hγ' ⟨_, testBy φ hU.tors k e'⟩ g (o' b), mass_map hθ le (a.over_of_like hs) hγ hf g (b.over_of_like hs)⟩) fun y l => ?_
-  obtain ⟨_, _⟩ := isLocalRing_and_isArtinianRing_monoidAlgebra_quotient (l.over_of_like hs) U
-  beta_reduce
-  rw [mass_lin hθ' le' hc' (o' l) φ hU.tors k e', mass_self hθ le hc (l.over_of_like hs) hU.tors k e, fin_pull,
-    (cut hθ' le' hc' ((y.fin U).pull (τ.prodMap φ)) (by rw [fst_pull, fin_fst, Pt.map_pull]; exact over_map (o' l) _)).pull.eq
-      (cut hθ le hc _ (fin_fst y U ▸ over_map (l.over_of_like hs) _)) (fin_tors y hU.tors)
-      fun B _ _ _ g v e => H v (by rw [e, fin_fst, Pt.map_map]; exact l.map P hS _)]
-
 open BaseChange₃.CharacterTwistNorm in
 theorem mass_norm {U : OpenSubgroup T.LevelClassGroup} (hU : TestBy T f U) (χ : T.LevelClassGroup ⧸ U.toSubgroup →* Multiplicative (ZMod p))
     {f₀ : 𝔾 p → ℤ} (e₀ : ∀ g : F.G, f₀ g = if χ (T.toCl g) = 1 then f g else 0)

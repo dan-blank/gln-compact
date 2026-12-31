@@ -78,24 +78,11 @@ def barComparisonHomotopyEquiv₂ : HomotopyEquiv (barResolution k S).complex (r
     homotopyHomInvId := (h.compRight e.inv).trans e.homotopyHomInvId
     homotopyInvHomId := (h.compLeft e.inv).trans e.homotopyInvHomId }
 
-def ev1 : res S.subtype (coind S.subtype A) ⟶ A :=
-  (resCoindHomEquiv.{0} S.subtype (coind S.subtype A) A).symm (𝟙 _)
-
-lemma evalAtOne_apply (ψ : coind S.subtype A) : (ev1 S A).hom ψ = ψ.1 1 := rfl
-
 def shapiroCochainHomotopyEquiv : HomotopyEquiv (inhomogeneousCochains (coind S.subtype A)) (inhomogeneousCochains A) :=
   (HomotopyEquiv.ofIso (inhomogeneousCochainsIso (coind S.subtype A) ≪≫
     (linearYonedaObjResProjectiveResolutionIso (barResolution k G) A).symm)).trans
   ((ArtinGaloisProofs.ShapiroCochainLevel.homotopyEquivUnop ((((linearYoneda k (Rep k S)).obj A).rightOp).mapHomotopyEquiv (barComparisonHomotopyEquiv₂ S))).trans
     (HomotopyEquiv.ofIso (inhomogeneousCochainsIso A).symm))
-
-lemma shapiroCochainHomotopyEquiv_hom : (shapiroCochainHomotopyEquiv S A).hom = cochainsMap S.subtype (ev1 S A) := by
-  ext i c x
-  show ((((freeLiftLEquiv k G (Fin i → G) (coind S.subtype A)).symm c).hom
-      ((barResolutionComparison S i).hom (single x (MonoidAlgebra.single 1 1))) : coind S.subtype A).1 1) =
-    (c fun j => (x j : G) : coind S.subtype A).1 1
-  rw [barResolutionComparison_single]
-  simp [homEquiv]
 
 attribute [irreducible] shapiroCochainHomotopyEquiv
 

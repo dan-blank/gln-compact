@@ -36,18 +36,8 @@ def EpsFam : Prop := FunctionalEquationPremises → ForallTwistData fun k _ _ _ 
     Dat T Tw π i τ a ε r f g η → ∀ (D : ∀ v : RamanujanSelberg.Pl k, LocalCorrespondence.Ms (LocalCorrespondence.lf v)) (Φ : ∀ v : RamanujanSelberg.Pl k, (LocalCorrespondence.lf v).W),
       ArtinGalois.Par.StdPsi D → ArtinGalois.Par.IsGeometricFrobeniusFamily Φ → ∀ u : ℂ, eps Tw i π u = ∏ᶠ v, (η.fin v).eps ε (Φ v) (D v).ψ (1 / 2 + u)
 
-def GamId : Prop := FunctionalEquationPremises → ForallTwistData fun k _ _ _ _ _ _ _ _ T gc => ∀ (Tw : Tower2 k) n π, Tw.N = 2 * n + 1 →
-  (ArtinGalois.PW.base T).rank π < Tw.N → ∀ i τ (a : LocalCorrespondence.ArtinMapFamily) (ε : LocalCorrespondence.EpsilonFactorFunction) (r : LocalCorrespondence.Rec) (f g : RamanujanSelberg.Form k) (η : ArtinGalois.Par.Fam k),
-    Dat T Tw π i τ a ε r f g η → ∀ φ' : ArtinGalois.Par.Fam k, ArtinGalois.Par.Dual η φ' → ∀ u : ℂ,
-      gam Tw π u * ArtinGalois.Par.invLFactorInfinite φ' (1 / 2 - u) = ArtinGalois.Par.epsilonInfinite η * ArtinGalois.Par.invLFactorInfinite η (1 / 2 + u)
-
 def GamHol : Prop := FunctionalEquationPremises → ForallTwistData fun k _ _ _ _ _ _ _ _ T gc => ∀ (Tw : Tower2 k) n π, Tw.N = 2 * n + 1 →
   (ArtinGalois.PW.base T).rank π < Tw.N → ∃ δ : ℝ, 0 < δ ∧ DifferentiableOn ℂ (gam Tw π) {u : ℂ | u.re < δ}
-def XMatch : Prop := Match
-
-def XMatchD : Prop := Match → MatchD
 def XEpsFam : Prop := EpsFam
-def XGamId : Prop := GamId
 def XGamHol : Prop := ArtinGalois.AsaiFamilyMasses.UniformEpsilonGammaBound → GamHol
-def J : Prop := MatchD → EpsFam → GamId → GamHol → ArtinGalois.BaseChangeLemmaOfInputs.TowerFunEqOfEllipticParameter
 end ArtinGalois.AutomorphicHeckeAnalysis.Tf

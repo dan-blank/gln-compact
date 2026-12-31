@@ -27,7 +27,6 @@ theorem le_max : PrincipalCongruenceSubgroup₆ v N r ≤ SymplecticTransfer.Int
 theorem zero : PrincipalCongruenceSubgroup₆ v N 0 = SymplecticTransfer.IntegralGLSubgroup v (Fin N) := (UnitaryTraceFormula.UltrametricIntegralMatrices.Km_eq_principalCongruenceSubgroupGL 0).trans SymplecticTransfer.principalCongruenceSubgroupGL_zero
 theorem anti : Antitone (PrincipalCongruenceSubgroup₆ v N) := fun _ _ h => by simpa only [UnitaryTraceFormula.UltrametricIntegralMatrices.Km_eq_principalCongruenceSubgroupGL] using SymplecticTransfer.principalCongruenceSubgroupGL_anti h
 theorem isOpen : IsOpen (PrincipalCongruenceSubgroup₆ v N r : Set (GL (Fin N) (Fv E v))) := by rw [UnitaryTraceFormula.UltrametricIntegralMatrices.Km_eq_principalCongruenceSubgroupGL]; exact SymplecticTransfer.principalCongruenceSubgroupGL_open r
-theorem isCompact : IsCompact (PrincipalCongruenceSubgroup₆ v N r : Set (GL (Fin N) (Fv E v))) := by rw [UnitaryTraceFormula.UltrametricIntegralMatrices.Km_eq_principalCongruenceSubgroupGL]; exact SymplecticTransfer.principalCongruenceSubgroupGL_compact r
 theorem finite (x : _ ⧸ PrincipalCongruenceSubgroup₆ v N r) : (orbit (PrincipalCongruenceSubgroup₆ v N r) x).Finite := GaloisLifts.TameLevel.TameControl.finite_of_open isOpen le_max x
 theorem sum_eq (x : _ ⧸ PrincipalCongruenceSubgroup₆ v N r) (f : _ → M) : ∑ᶠ y ∈ orbit (PrincipalCongruenceSubgroup₆ v N r) x, f y = ∑ y ∈ (finite x).toFinset, f y := finsum_mem_eq_finite_toFinset_sum ..
 
@@ -43,13 +42,6 @@ theorem small_diag {Q : (Fv E v)ˣ → Prop} (h : ∀ᶠ u in nhds 1, Q u) (i : 
 
 theorem dbl_apply [Module ℂ M] (π : Representation ℂ (GL (Fin N) (Fv E v)) M) (g y) : π.asAlgebraHom (ArithmeticGroupCohomology.dbl ℂ (.id _) (PrincipalCongruenceSubgroup₆ v N r) g) y = hs (PrincipalCongruenceSubgroup₆ v N r) g (π · y) := by
   simp only [ArithmeticGroupCohomology.dbl, hs, sum_eq, map_sum, LinearMap.sum_apply, Representation.asAlgebraHom_single_one, MonoidHom.id_apply]
-
-theorem hs_max (m : x ∈ SymplecticTransfer.IntegralGLSubgroup v (Fin N)) (hF : ∀ x, ∀ k ∈ PrincipalCongruenceSubgroup₆ v N r, F (x * k) = F x) : hs (PrincipalCongruenceSubgroup₆ v N r) x F = F x := by
-  have : orbit (PrincipalCongruenceSubgroup₆ v N r) (x : _ ⧸ PrincipalCongruenceSubgroup₆ v N r) = {(x : _ ⧸ PrincipalCongruenceSubgroup₆ v N r)} := Set.eq_singleton_iff_unique_mem.2 ⟨mem_orbit_self _, by
-    rintro _ ⟨j, rfl⟩
-    have : x⁻¹ * (j * x) ∈ PrincipalCongruenceSubgroup₆ v N r := by simpa only [inv_inv, mul_assoc] using (UnitaryTraceFormula.UltrametricIntegralMatrices.Km_eq_principalCongruenceSubgroupGL r).ge (SymplecticTransfer.principalCongruenceSubgroupGL_conj (inv_mem m) ((UnitaryTraceFormula.UltrametricIntegralMatrices.Km_eq_principalCongruenceSubgroupGL r).le j.2))
-    exact (QuotientGroup.eq.2 this).symm⟩
-  rw [hs, this, finsum_mem_singleton, Top.InductionDescent₂.out_inv hF]
 
 variable (hr : 0 < r)
 include hr

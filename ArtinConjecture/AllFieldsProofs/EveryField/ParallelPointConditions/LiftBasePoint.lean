@@ -86,10 +86,4 @@ theorem exists_isLiftBasePoint (s : IsSeg D a n b) {𝔭 : _ → Ideal (LocalAtP
   exact ⟨𝔮, li, N, ⟨𝔣, 𝔷, f, ch, le, w, nb, gz⟩, fun 𝔯 q ge l c t => al 𝔯 q ge (l.trans (le.trans w.le)) c (fun m => ch (w.le (le (l m)))) t
     (gz 𝔯 q ge (l.trans le) c)⟩
 
-theorem pure_Y (s : IsSeg D a n b) : ∀ᶠ S in high A, (X.𝔷.zetaAlphabet true S).IsPurePoint (X.𝔜.pt a n) b ((blk D b).locus (X.𝔜.pt a n) S) := by
-  filter_upwards [exists_isLiftBasePoint X s (footed_P X.under s), X.input.output.generic s] with S ⟨𝔮, _, P⟩ G
-  have q := (Branches₂.nice G.unob (Branches₂.std_blk b)).prime
-  exact P.pure _ q le_rfl P.nice.ge (by rw [codim, Ideal.map_quotient_self, Ideal.height_bot]; exact zero_le_one) fun j => (G.unob.t_mem (G.unob.at_of_std (Branches₂.std_blk b)) j).1
-
-
 end ThetaMeasures.ParallelSeparationAtLift

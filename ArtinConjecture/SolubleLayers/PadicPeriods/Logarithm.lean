@@ -211,10 +211,4 @@ theorem padicLog_char_eq_sum (χ : Chars p σ) (g : σ → ℤ_[p]) : padicLogar
       (((continuous_algebraMap ℚ_[p] _).comp continuous_subtype_val).mul continuous_const)) fun n => ?_
   rw [PadicInt.coe_natCast, map_natCast, ← nsmul_eq_mul, ← map_nsmul, ← Pi.single_smul, nsmul_one]
 
-theorem exists_char_padicLog_eq_sum (a : σ → Qp p) :
-    ∃ χ : Chars p σ, ∀ g, padicLogarithm (χ (.ofAdd g) : Qp p) = ∑ i, algebraMap ℚ_[p] _ (g i) * a i := by
-  choose u hu e using fun i => exists_padicLogarithm_eq₂ (a i)
-  obtain ⟨χ, h⟩ := exists_chars_eq u hu
-  exact ⟨χ, fun g => by rw [padicLog_char_eq_sum]; simp only [h, e]⟩
-
 end ArtinSoluble.P

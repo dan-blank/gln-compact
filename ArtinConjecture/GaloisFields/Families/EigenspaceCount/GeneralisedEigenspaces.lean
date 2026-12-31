@@ -10,10 +10,6 @@ variable {L V : Type*} [Field L] [AddCommGroup V] [Module L V]
 
 def gp (T : End L V) (P : Set L) : Submodule L V := ⨆ a ∈ P, T.maxGenEigenspace a
 
-theorem genEigenspaceSum_mono (T : End L V) {P Q : Set L} (h : P ⊆ Q) : gp T P ≤ gp T Q := biSup_mono h
-
-theorem gp_singleton_eq_maxGenEigenspace (T : End L V) (a : L) : gp T {a} = T.maxGenEigenspace a := by simp [gp]
-
 def eigenvaluePolynomial (s : Finset L) (k : ℕ) : L[X] := ∏ a ∈ s, (X - C a) ^ k
 
 theorem ker_aeval_gpol_eq_iSup (T : End L V) (s : Finset L) (k : ℕ) :

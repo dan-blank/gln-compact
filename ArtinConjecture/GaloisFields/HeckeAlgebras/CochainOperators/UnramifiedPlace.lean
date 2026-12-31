@@ -1,6 +1,8 @@
 import ArtinConjecture.GaloisFields.Statements.GLnCohomology.TotallyComplex
 import ForMathlib.Compatibility.MemLp
-import ArtinConjecture.GaloisFields.HomologicalAlgebra.ShapiroLemma.DoubleCosetCochains
+import ArtinConjecture.GaloisFields.HomologicalAlgebra.ShapiroLemma.BarResolutions
+import ArtinConjecture.GaloisFields.Statements.CocycleOperator.TwoGroups
+import ArtinConjecture.GaloisFields.Statements.ZetaCocycle.AnalyticData
 import ArtinConjecture.GaloisFields.ClassFieldTheory.PadicAvatar.TeichmullerLifts
 import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.HeckeSums
 import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.LocalHeckeOperators
@@ -83,85 +85,4 @@ theorem V_trivial {K : IntermediateField ℚ ArtinSoluble.Qb} [NumberField K] {p
     rw [map_inv, map_inv, map_one, single_smul he σ hw h]
   simp only [hf, key]
 
-section op
-variable {R M : Type} [CommRing R] [AddCommGroup M] [Module R M] {U : Subgroup (FiniteAdelicGeneralLinear₂ K N)} (ρ : Representation R U M)
-  (w : RamanujanSelberg.Pl K)
-
-def opH (O : Finset (GL (Fin N) (w.adicCompletion K) ⧸ RamanujanSelberg.KO w N))
-    (hO : ∀ k ∈ RamanujanSelberg.KO w N, ∀ c ∈ O, k • c ∈ O)
-    (hU : ∀ k ∈ RamanujanSelberg.KO w N, finitePlaceInclusion₂ w k ∈ U) (hw : ∀ u ∈ U, cpt w u ∈ RamanujanSelberg.KO w N)
-    (hρ : ∀ k (hk : k ∈ RamanujanSelberg.KO w N) x, ρ ⟨finitePlaceInclusion₂ w k, hU k hk⟩ x = x) : EquivariantFunctions₃ U ρ →ₗ[R] EquivariantFunctions₃ U ρ where
-  toFun f := ⟨fun g => ∑ c ∈ O, f.1 (g * finitePlaceInclusion₂ w c.out), fun u g => by
-    obtain ⟨k, hk⟩ : ∃ k, cpt w u.1 = k := ⟨_, rfl⟩
-    have hkK : k ∈ RamanujanSelberg.KO w N := hk ▸ hw _ u.2
-    obtain ⟨u', hu⟩ : ∃ u' : U, u = ⟨finitePlaceInclusion₂ w k, hU k hkK⟩ * u' := ⟨_, (mul_inv_cancel_left _ u).symm⟩
-    have hu1 : u.1 = finitePlaceInclusion₂ w k * u'.1 := congrArg Subtype.val hu
-    have hu' : cpt w u'.1 = 1 := by
-      have := congrArg (cpt w) hu1
-      rw [map_mul, placeComponent_placeEmbedding_self, hk] at this
-      exact mul_left_cancel (this.symm.trans (mul_one k).symm)
-    have hρu : ρ u⁻¹ = ρ u'⁻¹ := by
-      refine LinearMap.ext fun x => ?_
-      have e : u'⁻¹ = u⁻¹ * ⟨finitePlaceInclusion₂ w k, hU k hkK⟩ := by rw [hu, _root_.mul_inv_rev, mul_assoc, inv_mul_cancel, mul_one]
-      rw [e, map_mul, Module.End.mul_apply, hρ _ hkK]
-    show ∑ c ∈ O, f.1 (g * u.1 * finitePlaceInclusion₂ w c.out) = ρ u⁻¹ (∑ c ∈ O, f.1 (g * finitePlaceInclusion₂ w c.out))
-    rw [map_sum]
-    refine Finset.sum_nbij' (fun c => k • c) (fun c => k⁻¹ • c) (fun c hc => hO k hkK c hc)
-      (fun c hc => hO _ (inv_mem hkK) c hc) (fun c _ => inv_smul_smul k c) (fun c _ => smul_inv_smul k c) fun c _ => ?_
-    obtain ⟨⟨k', hk'⟩, e⟩ : ∃ k' : RamanujanSelberg.KO w N, k * c.out = (k • c).out * k'.1 := by
-      refine ⟨⟨(k • c).out⁻¹ * (k * c.out), QuotientGroup.eq.1 ?_⟩, (mul_inv_cancel_left _ _).symm⟩
-      rw [QuotientGroup.out_eq']
-      exact (congrArg (k • ·) (QuotientGroup.out_eq' c)).symm.trans rfl
-    have e2 : g * u.1 * finitePlaceInclusion₂ w c.out = g * finitePlaceInclusion₂ w (k • c).out * (⟨finitePlaceInclusion₂ w k', hU k' hk'⟩ * u' : U).1 := by
-      show g * u.1 * finitePlaceInclusion₂ w c.out = g * finitePlaceInclusion₂ w (k • c).out * (finitePlaceInclusion₂ w k' * u'.1)
-      rw [hu1, mul_assoc g, mul_assoc (finitePlaceInclusion₂ w k), placeEmbedding_comm_of_component_eq_one w _ _ hu', ← mul_assoc (finitePlaceInclusion₂ w k), ← placeEmbedding_mul, e,
-        placeEmbedding_mul]
-      simp only [mul_assoc]
-    rw [e2, f.2, hρu]
-    have e3 : (⟨finitePlaceInclusion₂ w k', hU k' hk'⟩ * u' : U)⁻¹ = u'⁻¹ * ⟨finitePlaceInclusion₂ w k'⁻¹, hU _ (inv_mem hk')⟩ := by
-      refine Subtype.ext ?_
-      show (finitePlaceInclusion₂ w k' * u'.1)⁻¹ = u'.1⁻¹ * finitePlaceInclusion₂ w k'⁻¹
-      rw [_root_.mul_inv_rev, placeEmbedding_inv]
-    rw [e3, map_mul, Module.End.mul_apply, hρ _ (inv_mem hk')]⟩
-  map_add' f f' := Subtype.ext (funext fun g => Finset.sum_add_distrib)
-  map_smul' r f := Subtype.ext (funext fun g => by
-    show ∑ c ∈ O, r • f.1 (g * finitePlaceInclusion₂ w c.out) = r • ∑ c ∈ O, f.1 (g * finitePlaceInclusion₂ w c.out)
-    exact Finset.smul_sum.symm)
-
-theorem exists_hecke (hU : ∀ k ∈ RamanujanSelberg.KO w N, finitePlaceInclusion₂ w k ∈ U) (hw : ∀ u ∈ U, cpt w u ∈ RamanujanSelberg.KO w N)
-    (hρ : ∀ k (hk : k ∈ RamanujanSelberg.KO w N) x, ρ ⟨finitePlaceInclusion₂ w k, hU k hk⟩ x = x) (j : ℕ) :
-    ∃ t : LevelCochainComplex₄ U ρ ⟶ LevelCochainComplex₄ U ρ, IsHecke w j t := by
-  obtain ⟨ϖ₀, h₀⟩ : ∃ ϖ, RamanujanSelberg.Unif w ϖ := by
-    obtain ⟨q, hq⟩ := w.valuation_exists_uniformizer K
-    have h : Valued.v (q : w.adicCompletion K) = WithZero.exp (-1 : ℤ) := by
-      rw [HeightOneSpectrum.valuedAdicCompletion_eq_valuation', hq]
-    exact ⟨Units.mk0 _ fun h0 => by rw [h0, map_zero] at h; exact WithZero.exp_ne_zero h.symm, h⟩
-  let t₀ : GL (Fin N) (w.adicCompletion K) := RamanujanSelberg.blockScalarDiagonal j ϖ₀
-  have hfin : (MulAction.orbit (RamanujanSelberg.KO w N) (t₀ : GL (Fin N) (w.adicCompletion K) ⧸ RamanujanSelberg.KO w N)).Finite := by
-    have ho : IsOpen (RamanujanSelberg.KO w N : Set (GL (Fin N) (w.adicCompletion K))) := by rw [RamanujanSelberg.HeckeCosetSatake.integralGeneralLinearAt_eq_integralGL]; exact SymplecticTransfer.integralGLSubgroup_open
-    have hc : IsCompact (RamanujanSelberg.KO w N : Set (GL (Fin N) (w.adicCompletion K))) := by rw [RamanujanSelberg.HeckeCosetSatake.integralGeneralLinearAt_eq_integralGL]; exact SymplecticTransfer.integralGLSubgroup_compact
-    have : DiscreteTopology (GL (Fin N) (w.adicCompletion K) ⧸ RamanujanSelberg.KO w N) := QuotientGroup.discreteTopology ho
-    refine ((hc.image (continuous_quotient_mk'.comp (continuous_mul_const t₀))).finite_of_discrete).subset ?_
-    rintro _ ⟨k, rfl⟩
-    exact ⟨k, k.2, rfl⟩
-  have horb : ∀ k ∈ RamanujanSelberg.KO w N, ∀ c ∈ hfin.toFinset, k • c ∈ hfin.toFinset := fun k hk c hc => by
-    rw [Set.Finite.mem_toFinset] at hc ⊢
-    exact MulAction.mem_orbit_of_mem_orbit (⟨k, hk⟩ : RamanujanSelberg.KO w N) hc
-  let H := opH ρ w hfin.toFinset horb hU hw hρ
-  have hint : ∀ γ, H ∘ₗ EquivariantFunctionsRep₂ U ρ γ = EquivariantFunctionsRep₂ U ρ γ ∘ₗ H := fun γ => LinearMap.ext fun f => Subtype.ext <| funext fun g => by
-    show ∑ c ∈ hfin.toFinset, f.1 (_ * (g * finitePlaceInclusion₂ w c.out)) = ∑ c ∈ hfin.toFinset, f.1 (_ * g * finitePlaceInclusion₂ w c.out)
-    simp [mul_assoc]
-  refine ⟨cochainsMap (MonoidHom.id _) (Rep.ofHom ⟨H, hint⟩), fun ϖ hϖ q c γ g => ?_⟩
-  have hco : ((RamanujanSelberg.blockScalarDiagonal j ϖ : GL (Fin N) (w.adicCompletion K)) : _ ⧸ RamanujanSelberg.KO w N) = (t₀ : _ ⧸ RamanujanSelberg.KO w N) := by
-    have e : ϖ = ϖ₀ * (ϖ₀⁻¹ * ϖ) := by simp
-    rw [e, RamanujanSelberg.HeckeSumCosetOrbit.blockScalarDiagonal_mul_local]
-    refine QuotientGroup.mk_mul_of_mem _ (RamanujanSelberg.HeckeSumCosetOrbit.blockScalarDiagonal_mem_integralGeneralLinearAt w j _ ?_)
-    rw [Units.val_mul, map_mul, Units.val_inv_eq_inv_val, map_inv₀, show Valued.v ϖ.val = _ from hϖ,
-      show Valued.v ϖ₀.val = _ from h₀]
-    simp
-    all_goals (first | rfl | assumption | exact Subsingleton.elim _ _ | infer_instance | fun_prop | (simp; done) | ring1 | omega | positivity | (norm_num; done) | (ext; simp; done) | (congr 1; done) | (simp_all; done) | exact Measurable.aemeasurable (by first | assumption | fun_prop | solve_by_elim))
-  rw [hco, finsum_mem_eq_finite_toFinset_sum _ hfin]
-  rfl
-
-end op
 end ArtinGaloisProofs.CochainHeckeOperator

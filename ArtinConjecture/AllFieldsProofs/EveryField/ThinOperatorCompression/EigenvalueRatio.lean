@@ -1,4 +1,6 @@
-import ArtinConjecture.AllFieldsProofs.EveryField.ThinOperatorCompression.ThinProduct
+import ArtinConjecture.AllFieldsProofs.EveryField.ThinOperatorCompression.UnitPart
+import ArtinConjecture.AllFieldsProofs.EveryField.ThinOperatorCompression.GenericCompression
+import ArtinConjecture.AllFields.EveryField.RankInduction.ThetaRules
 import ArtinConjecture.AllFieldsProofs.EveryField.ThinOperatorCompression.CompressionEigenvalues
 import ArtinConjecture.AllFieldsProofs.EveryField.ThinOperatorCompression.HeckeCommutation
 set_option autoImplicit false

@@ -72,18 +72,6 @@ theorem matY_mul {rk rk' rk'' : ℕ → ℕ} (M : ∀ n, Matrix (Fin (rk'' n)) (
     · exact mul_eq_zero_of_right _ (dif_neg fun h => hab ⟨ha, h.2⟩)
     · exact mul_eq_zero_of_left (dif_neg fun h => ha h.1) _
 
-theorem matY_sub {rk rk' : ℕ → ℕ} (M N : ∀ n, Matrix (Fin (rk' n)) (Fin (rk n)) (LevelWeightDiamondAlgebra D c n)) :
-    matrixFamilyAtPoint y (fun n => M n - N n) = matrixFamilyAtPoint y M - matrixFamilyAtPoint y N := by
-  ext a b
-  rw [Matrix.sub_apply, matY_apply_eq_ent, matY_apply_eq_ent, matY_apply_eq_ent, ← map_sub]
-  congr 1; funext n
-  change ent (fun n => M n - N n) a.1 b.1 n = ent M a.1 b.1 n - ent N a.1 b.1 n
-  unfold ent
-  dsimp only
-  split_ifs with h
-  · rw [Matrix.sub_apply, map_sub]
-  · rw [sub_zero]
-
 theorem matY_zero {rk rk' : ℕ → ℕ} (M : ∀ n, Matrix (Fin (rk' n)) (Fin (rk n)) (LevelWeightDiamondAlgebra D c n)) (h : ∀ n, M n = 0) :
     matrixFamilyAtPoint y M = 0 := by
   ext a b

@@ -1,5 +1,6 @@
 import ArtinConjecture.SolubleLayers.AutomorphicForms.CyclicBaseChange.Defs
-import Functoriality.SmallRank.Assembly.EndTheorems.ImplicationsPart03
+import Functoriality.SmallRank.Assembly.BundledImplications.Part27
+import Functoriality.SmallRank.Assembly.BundledImplications.Part33
 noncomputable section
 open MeasureTheory Filter Matrix NumberField Topology
 open AutomorphicComparison (Rp GLv)

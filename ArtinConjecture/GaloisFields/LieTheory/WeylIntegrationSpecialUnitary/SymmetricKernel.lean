@@ -132,8 +132,6 @@ theorem alt_coeff (f : LL N) (hf : ∀ σ : Perm (Fin N), pa σ f = f) (σ : Per
 def cst (j : ℤ) : Fin N → ℤ := fun _ => j
 def vs (σ : Perm (Fin N)) : Fin N → ℤ := fun a => ((σ.symm a : ℕ) : ℤ)
 
-theorem vs_eq_rho_comp_symm (σ : Perm (Fin N)) : vs σ = rho N ∘ σ.symm := rfl
-
 theorem coeff_laurentMonomial₂ (v w : Fin N → ℤ) : (mo v).coeff w = if v = w then 1 else 0 := by
   simp [mo, AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
 

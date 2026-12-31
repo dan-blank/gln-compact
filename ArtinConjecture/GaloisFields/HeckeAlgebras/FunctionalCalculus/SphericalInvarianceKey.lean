@@ -1,4 +1,5 @@
-import ArtinConjecture.GaloisFields.HeckeAlgebras.FunctionalCalculus.HeckeAdjointKey
+import ArtinConjecture.GaloisFields.HeckeAlgebras.FunctionalCalculus.SmoothingBoundedKey
+import Functoriality.SmallRank.LFunctions.ExteriorSquare.LittlewoodCombinatorics
 import ArtinConjecture.GaloisFields.Statements.SpectralDecomposition.JointSpectralRepresentation
 set_option autoImplicit false
 set_option linter.unusedVariables false

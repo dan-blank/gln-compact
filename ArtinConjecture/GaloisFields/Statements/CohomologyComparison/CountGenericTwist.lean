@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.CuspidalPoints
+import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.OccurrenceAndCuspidalPoints
 import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.RegularAlgebraicWeight
 import ArtinConjecture.GaloisFields.Families.Statements.LevelSets
 set_option autoImplicit false

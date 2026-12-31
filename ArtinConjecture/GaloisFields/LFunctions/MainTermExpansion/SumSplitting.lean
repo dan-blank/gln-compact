@@ -34,12 +34,6 @@ open DworkFamily.St ArtinGalois.FieldTowers ArtinGalois.AW ArtinGalois.PW ArtinG
 
 variable {k : Fld} [NumberField k] [IsCMField k] {k' L K : Fld} [NumberField K] [NumberField L] {hS : Setting k k' L K}
 
-theorem sum_split {α : Type} [Fintype α] (P Q : α → Prop) (g : α → ℂ) :
-    ∑ μ, (if P μ then g μ else 0) = ∑ μ, (if P μ ∧ Q μ then g μ else 0) + ∑ μ, (if P μ ∧ ¬ Q μ then g μ else 0) := by
-  rw [← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun μ _ => ?_
-  by_cases hP : P μ <;> by_cases hQ : Q μ <;> simp [hP, hQ]
-
 theorem sum_main {T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS} {m m' : ℕ} (π : Fin m → Form k) (π' : Fin m' → Form k)
     (hsum : ∑ a, (base T).rank (π a) = ∑ b, (base T).rank (π' b)) (g : (Fin m → Option (Fin m')) → ℂ) :
     ∑ μ, (if (∀ a b, μ a = some b → π a = π' b) ∧ ((∀ a, (μ a).isSome) ∧ Function.Injective μ) then g μ else 0) =

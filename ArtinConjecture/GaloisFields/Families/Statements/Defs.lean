@@ -354,8 +354,6 @@ def Cx.Simple (β : ℕ) (y : bT D c →+* L) : Prop :=
     (∀ x ∈ GEy y C.rk C.d C.opT β, f x ∈ GEy y C.rk C.d C.opT β) → (∀ x ∈ BoundariesAtPoint₂ y C.rk C.d β, f x ∈ BoundariesAtPoint₂ y C.rk C.d β) →
     ∃ m ∈ Submodule.span L (Set.range fun h : H => C.hY y h β),
       ∀ x ∈ GEy y C.rk C.d C.opT β, m *ᵥ x - f x ∈ BoundariesAtPoint₂ y C.rk C.d β
-def Cx.HeckeGaloisSubalgebra (y : bT D c →+* L) (i : ℕ) : Subalgebra L (Matrix (Fin (rankAtPoint y fun n => C.rk n i)) (Fin (rankAtPoint y fun n => C.rk n i)) L) :=
-  Algebra.adjoin L (Set.range (fun h : H => C.hY y h i) ∪ {m | ∃ g, GalK D g ∧ m = C.galoisMatrixAtPoint y g i})
 def Cx.IsUnobstructed₂ (β : ℕ) (y : bT D c →+* L) : Prop :=
   C.Simple β y ∧ (∀ g, GalK D g → InvAt g y) ∧
   ∃ P : FreeAlgebra L (H ⊕ {g : AbsGaloisRat // GalK D g}),
@@ -364,7 +362,6 @@ def Cx.IsUnobstructed₂ (β : ℕ) (y : bT D c →+* L) : Prop :=
     (∀ x ∈ GEy y C.rk C.d C.opT β, x ∉ BoundariesAtPoint₂ y C.rk C.d β → e β *ᵥ x ∉ BoundariesAtPoint₂ y C.rk C.d β) ∧
     ∀ x ∈ GEy y C.rk C.d C.opT (β + 1), e (β + 1) *ᵥ x ∈ BoundariesAtPoint₂ y C.rk C.d (β + 1)
 def Datum.β {B : Base} (D : Datum B) : ℕ := Fintype.card (InfinitePlace D.K) * (D.N * (D.N - 1) / 2)
-def Datum.βs {B : Base} (D : Datum B) : ℕ := D.β + D.N * Fintype.card (InfinitePlace D.K) - 1
 def evN (n : ℕ) : bT D c →+* AbstractLevelHeckeAlgebra D c n := Pi.evalRingHom (fun n => AbstractLevelHeckeAlgebra D c n) n
 def EisSys (n : ℕ) (f : AbstractLevelHeckeAlgebra D c n →+* Ql B.p) : Prop :=
   ∃ S : RamanujanSelberg.RealIsobaricSum D.K, 2 ≤ S.r ∧ S.rank = D.N ∧
@@ -406,8 +403,6 @@ def EquivariantFunctionsRep (U : Subgroup (FiniteAdelicGL₁₁ D)) (ρ : Repres
   map_mul' γ γ' := LinearMap.ext fun f => Subtype.ext (funext fun g => by simp [mul_assoc])
 abbrev LevelCochainComplex₃ (U : Subgroup (FiniteAdelicGL₁₁ D)) (ρ : Representation R U M) : CochainComplex (ModuleCat R) ℕ :=
   groupCohomology.inhomogeneousCochains (Rep.of (EquivariantFunctionsRep D U ρ))
-abbrev LevelCohomology₄ (U : Subgroup (FiniteAdelicGL₁₁ D)) (ρ : Representation R U M) (i : ℕ) : ModuleCat R :=
-  groupCohomology (Rep.of (EquivariantFunctionsRep D U ρ)) i
 def LevelInvariantFunctions₂ (U : Subgroup (FiniteAdelicGL₁₁ D)) : Submodule R (FiniteAdelicGL₁₁ D → M) where
   carrier := {f | ∀ u ∈ U, ∀ g, f (g * u) = f g}
   add_mem' {f f'} hf hf' u hu g := by simp only [Pi.add_apply, hf u hu g, hf' u hu g]

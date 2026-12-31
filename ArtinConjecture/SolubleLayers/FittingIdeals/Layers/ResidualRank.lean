@@ -85,32 +85,5 @@ theorem Reduced.charted (h : Reduced C j B Q y) : C.Charted B Q y := by
     by rw [hn, ZMod.card, mul_comm]; rfl,
     fun t k => (h2 t).ge (map_mem_graph ((X.reduction D.Γ).spec bot_le).toRingHom (x1 t k)), x2⟩
 
-theorem Reduced.mem_iff (h : Reduced C j B Q y) [Algebra (Iwasawa X.Λ D.Γ) (Localization.AtPrime y.asIdeal)]
-    (hA : ∀ a, algebraMap _ (Localization.AtPrime y.asIdeal) a = algebraMap _ _ ((X.reduction D.Γ).π a)) (o)
-    (v : D.Probe ⊕ D.Probe → D.GK → Localization.AtPrime y.asIdeal) : (C.W o).Mem B.sub Q v ↔
-      IsFn B.sub (Q.disjSum Q) v ∧ j.equiv B Q _ (B.toFin Q v) ∈ galSpace X B Q _ o := by
-  have hφ := fun a => ((X.reduction D.Γ).red_algebraMap y a).trans (hA a).symm
-  have hu : algebraMap _ (Localization.AtPrime y.asIdeal) (X.reduction D.Γ).u ^ 1 = 0 := by
-    rw [hA, Reduction.π_u, map_zero, pow_one]
-  have key : ∀ t (v : D.Probe ⊕ D.Probe → D.GK → Localization.AtPrime y.asIdeal), (C.W (some t)).Mem B.sub Q v ↔
-      IsFn B.sub (Q.disjSum Q) v ∧ j.equiv B Q _ (B.toFin Q v) ∈ galSpace X B Q _ (some t) := fun t v => by
-    obtain ⟨J, A, -, h2, h3⟩ := h.chart t
-    rw [← h3, Submodule.mem_map_equiv, LinearEquiv.symm_apply_apply]
-    exact h.charted.mem_iff_graph _ hφ hu (Cube.self_mem_layers h.sufficient.splits) h.isAnticyclotomic.safe h2 v
-  rcases o with _ | t
-  swap; exact key t v
-  rw [← galSpace_sup h.sufficient]
-  refine ⟨fun hv => ⟨hv.isFn, ?_⟩, fun ⟨v1, v2⟩ => ?_⟩
-  · obtain ⟨a, ha, b, hb, rfl⟩ := Submodule.mem_sup.1 ((h.charted.sec_none _ hφ hu).le hv)
-    rw [show B.toFin Q (a + b) = B.toFin Q a + B.toFin Q b from rfl, map_add]
-    exact Submodule.add_mem_sup ((key _ a).1 ha).2 ((key _ b).1 hb).2
-  · obtain ⟨a, ha, b, hb, e⟩ := Submodule.mem_sup.1 v2
-    obtain ⟨w, w1, w2⟩ : ∃ w, IsFn B.sub (Q.disjSum Q) w ∧ j.equiv B Q _ (B.toFin Q w) = a :=
-      ⟨B.ofFin Q ((j.equiv B Q _).symm a), isFn_ofFin _, by rw [toFin_ofFin, LinearEquiv.apply_symm_apply]⟩
-    rw [← add_sub_cancel w v]
-    refine (((key false w).2 ⟨w1, w2 ▸ ha⟩).mono (C.W_le _) le_rfl).add
-      (((key true _).2 ⟨v1.sub w1, ?_⟩).mono (C.W_le _) le_rfl)
-    rwa [show B.toFin Q (v - w) = B.toFin Q v - B.toFin Q w from rfl, map_sub, w2, ← e, add_sub_cancel_left]
-
 end Layers
 end ArtinSoluble.R

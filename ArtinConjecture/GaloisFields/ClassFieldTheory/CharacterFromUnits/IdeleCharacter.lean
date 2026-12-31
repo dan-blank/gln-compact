@@ -25,10 +25,6 @@ def uo (w : HeightOneSpectrum (𝓞 k)) : CompletionUnits w →* (w.adicCompleti
   map_one' := Units.ext (Subtype.ext rfl)
   map_mul' _ _ := Units.ext (Subtype.ext rfl)
 
-lemma coe_uo (w : HeightOneSpectrum (𝓞 k)) (b : CompletionUnits w) :
-    (((uo w b : (w.adicCompletionIntegers k)ˣ) : w.adicCompletionIntegers k) : FinitePlaceCompletion w) = ((b : (FinitePlaceCompletion w)ˣ) : FinitePlaceCompletion w) :=
-  rfl
-
 lemma continuous_uo (w : HeightOneSpectrum (𝓞 k)) : Continuous (uo w) := by
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
   · exact Continuous.subtype_mk (Units.continuous_val.comp continuous_subtype_val) _

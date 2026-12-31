@@ -51,12 +51,6 @@ theorem G_zero {X : 𝒞} (hX : IsZero X) (n : ℤ) : Y.G h j X n :=
   good_triv (H_subsingleton (ModuleCat.isZero_iff_subsingleton.1 ((HomologicalComplex.eval _ _ n).map_isZero (Y.ConeFunctor.map_isZero hX))))
     (H_subsingleton (ModuleCat.isZero_iff_subsingleton.1 ((HomologicalComplex.eval _ _ n).map_isZero (Y.KoszulTensorFunctor.map_isZero hX))))
 
-theorem red_of_retract {X X' : 𝒞} (f : X ⟶ X') (g : X' ⟶ X) (hfg : f ≫ g = 𝟙 X) (hgf : g ≫ f = 𝟙 X') : Y.Red g := by
-  intro Φ _ i
-  refine ⟨fun y => ⟨((Φ.map f).f i).hom y, ?_⟩, fun v hv => ⟨0, ?_⟩⟩
-  · have := congr(((Φ.map $hfg).f i).hom y); simpa using this
-  · have := congr(((Φ.map $hgf).f i).hom v); simp at this; rw [smul_zero, ← this, hv, map_zero]
-
 theorem zero_of_retract {X X' : 𝒞} (ι' : X ⟶ X') (ρ : X' ⟶ X) (h1 : ι' ≫ ρ = 𝟙 X) (hX' : IsZero X') : IsZero X :=
   (IsZero.iff_id_eq_zero _).2 (by rw [← h1, hX'.eq_of_tgt ι' 0, Limits.zero_comp])
 

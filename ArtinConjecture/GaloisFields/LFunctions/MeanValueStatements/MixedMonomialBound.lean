@@ -10,5 +10,4 @@ def FamMix : Prop := Order fun B _ Y n₀ r _ _ e₄ W => W.EventuallyWithUnifor
   ∃ L : ℝ, 1 ≤ L ∧ ∀ (u : ℂ) (κ μ₁ μ₂ : B.P →₀ ℕ), u.re = σ W → L < len (κ + μ₁ + μ₂) →
     ∫ t, CoefficientwiseIntegralClaims.ParametricLineWeight W i vdm ψ η j 0 e₄ u t * mono (CoefficientwiseIntegralClaims.Θ W i ψ 0 u t) κ * mono (CoefficientwiseIntegralClaims.Θφ W i 0 u t) μ₁ *
       mono (CoefficientwiseIntegralClaims.Θψ W i ψ 0 u t) μ₂ = 0
-def FlatAsm2 : Prop := FamMix → SelectionFamilyTruncation.TotalWeightIntegralIdentity → MonomialIntegralLineShift → Low → CoefficientwiseIntegralClaims.FlatRepN
 end ArtinGalois.MonomialIntegralShift

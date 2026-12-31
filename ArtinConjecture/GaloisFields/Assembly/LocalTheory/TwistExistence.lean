@@ -36,19 +36,6 @@ theorem a42_all (h : ∀ R r, r ≤ R → P8 R r) : ∀ r, AsaiGrowthBoundOfRank
 
 end ArtinGaloisProofs.a12_small
 
-theorem ArtinGalois.BaseChangeLemmaOfInputs.nP8zero_holds : ArtinGalois.BaseChangeLemmaOfInputs.TestPolynomialZeroCase := by
-  unfold ArtinGalois.BaseChangeLemmaOfInputs.TestPolynomialZeroCase ArtinGalois.AsaiFamilyMasses.P8zero
-  intro _ R
-  unfold ArtinGalois.AsaiFamilyMasses.P8 ArtinGalois.AsaiFamilyMasses.ForallTwistData
-  intro k _ _ k' L K _ _ hS T gc _
-  refine ⟨⟨0, fun Tw n e _ => ⟨0, fun c π hπ => ?_⟩⟩,
-    fun η _ C C₂ => ⟨0, 0, fun n _ O => ⟨0, fun M₀ _ => ⟨0, fun Tw _ _ _ G _ _ r' hr' => ?_⟩⟩⟩⟩
-  · exfalso
-    have h1 : 0 < π.out.1.n := π.out.1.2
-    have h2 : π.out.1.n ≤ 0 := hπ
-    omega
-  · simp at hr'
-
 theorem ArtinGalois.BaseChangeLemmaOfInputs.nTwEx_holds : ArtinGalois.BaseChangeLemmaOfInputs.TowerExistenceOfHeckeCharacter := by
   unfold ArtinGalois.BaseChangeLemmaOfInputs.TowerExistenceOfHeckeCharacter ArtinGalois.BaseChangeLemmaOfInputs.TwEx
   intro hHk k _ _

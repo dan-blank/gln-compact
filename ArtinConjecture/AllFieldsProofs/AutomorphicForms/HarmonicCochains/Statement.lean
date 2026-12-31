@@ -47,13 +47,4 @@ def ClassCo : Prop := ∀ (E : CharactersWithLocalConditions.Fld) [NumberField E
   (x : Pl E → Fin (n + 1) → ℂˣ), BettiBoundHypotheses wt ρ p m S a θ Pi v x → ∀ (M : BModel wt ρ m a Pi) (X : SymplecticTransfer.URep (ArtinGalois.ArchimedeanStandardDatum.GiN E n)),
   ArchimedeanRepOccursIn M.u M.Zs X → Module.rank ℂ (M.u.w.RelativeLieCochains (ur X)) ≤ 2 ^ (Fintype.card (AutomorphicRepresentationsGL.CP E) * (n + 1))
 
-def ClassLine : Prop := ∀ (E : CharactersWithLocalConditions.Fld) [NumberField E] [IsTotallyComplex E] (n : ℕ) [SimpleTraceFormula.LG (ArtinGalois.ArchimedeanStandardDatum.GiN E n)]
-  [SimpleTraceFormula.LG (GfN E n)] (wt : (E →+* ℂ) → Fin (n + 1) → ℤ) (V : Type) [AddCommGroup V] [Module ℂ V]
-  (ρ : Representation ℂ (GLq E (n + 1)) V) (p : ℕ) (m : Pl E → ℕ) (S : Finset (Pl E)) (T : Type) [CommRing T]
-  [Algebra ℂ T] (a : (principalCongruenceLevel₄ E (n + 1) m).Act T) (θ : T →ₐ[ℂ] ℂ) (Pi : AutomorphicRepresentationsGL.Cusp E (Fin (n + 1))) (v : AbsoluteValue ℂ ℝ)
-  (x : Pl E → Fin (n + 1) → ℂˣ), BettiBoundHypotheses wt ρ p m S a θ Pi v x → ∀ M : BModel wt ρ m a Pi,
-  Module.rank ℂ (PUx M.u M.Zs (principalCongruenceLevel₄ E (n + 1) m) p m x) ≤ 1
-
-def ClassOf : Prop := ClassExp → ClassCo → ClassLine → BettiClassBound
-
 end ThetaMeasures

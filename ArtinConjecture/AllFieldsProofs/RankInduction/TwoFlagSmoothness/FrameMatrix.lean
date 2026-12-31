@@ -51,14 +51,6 @@ theorem mul_selection_apply_indexMap (h : c + 2 * m + 1 ≤ n) (b : Bool) (y : M
     simp [sel, this]
   · simp
 
-theorem selection_mul_self_eq_zero (h : c + 2 * m + 1 ≤ n) (b : Bool) : (sel c m b * sel c m b : Mat n R) = 0 := by
-  ext i k
-  rw [selection_mul_apply_indexMap]
-  split_ifs with a
-  · have : ¬ InFrameInterval c m b (exchangeIndexMap c m i) := by rw [in_exchangeIndexMap_iff h]; exact not_in_both a
-    simp [sel, this]
-  · rfl
-
 def frameTriangleWeight (b : Bool) (t : Fin n → R) (i k : Fin (n + 1)) : R := if b then wt t i k else wt t k i
 def toWeightedMat (b : Bool) (t : Fin n → R) (y : Mat n R) : Mat n R := .of fun i k => frameTriangleWeight b t i k * y i k
 

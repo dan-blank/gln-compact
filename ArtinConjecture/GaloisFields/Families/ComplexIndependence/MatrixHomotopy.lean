@@ -68,11 +68,6 @@ theorem differential_toCochainComplex (i : ℕ) (x : Fin (a i) → A) : dd (toCC
   simp [dd, toCC]
   rfl
 
-theorem isCh_mx (φ : toCC a d hd ⟶ toCC b d' hd') : IsMatrixChainMap₂ d d' (mx φ) := by
-  refine fun i => Matrix.ext_of_mulVec_single fun j => ?_
-  rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, matrixOfChainMap_mulVec, matrixOfChainMap_mulVec]
-  exact (differential_toCochainComplex i _).symm.trans ((ev_d φ i (i + 1) (Pi.single j 1)).trans (congrArg _ (differential_toCochainComplex i _)))
-
 theorem mh_mx_of_hq {φ ψ : toCC a d hd ⟶ toCC b d' hd'} : Hq φ ψ → MatrixHomotopic d d' (mx φ) (mx ψ) := by
   rintro ⟨h, e⟩
   refine ⟨fun i => LinearMap.toMatrix' (show (Fin (a (i + 1)) → A) →ₗ[A] (Fin (b i) → A) from nx h i), ?_, fun i => ?_⟩
@@ -101,51 +96,5 @@ theorem mx_toCCHom_apply (t : GradedMatrixMaps a a A) (ht : IsChain d t) (i : �
   refine Matrix.ext_of_mulVec_single fun j => ?_
   rw [matrixOfChainMap_mulVec]
   rfl
-
-theorem det_unit {k : ℕ} (M : Matrix (Fin k) (Fin k) A) (h : ∀ i j, IsNilpotent ((M - 1) i j)) : IsUnit M.det := by
-  let q := Ideal.Quotient.mk (nilradical A)
-  have e : q.mapMatrix M = 1 := by
-    rw [← sub_eq_zero, ← map_one q.mapMatrix, ← map_sub]
-    ext i j
-    exact Ideal.Quotient.eq_zero_iff_mem.2 (mem_nilradical.2 (h i j))
-  have h1 : q M.det = 1 := by rw [RingHom.map_det, e, Matrix.det_one]
-  have h2 : IsNilpotent (M.det - 1) := mem_nilradical.1 (Ideal.Quotient.eq_zero_iff_mem.1 (by
-    change q (M.det - 1) = 0
-    rw [map_sub, h1, map_one, sub_self]))
-  simpa using h2.isUnit_add_one
-
-theorem isNilpotent_sub_of_matrixHomotopic {d : MatrixDifferentials a A} (hn : ∀ i x y, IsNilpotent (d i x y)) {u v : GradedMatrixMaps a a A} (h : MatrixHomotopic d d u v) (i : ℕ)
-    (x y : Fin (a i)) : IsNilpotent ((u i - v i) x y) := by
-  obtain ⟨k, k0, ks⟩ := h
-  cases i with
-  | zero =>
-    rw [k0, Matrix.mul_apply]
-    exact isNilpotent_sum fun j _ => Commute.isNilpotent_mul_left (Commute.all _ _) (hn _ _ _)
-  | succ i =>
-    rw [ks, Matrix.add_apply, Matrix.mul_apply, Matrix.mul_apply]
-    exact Commute.isNilpotent_add (Commute.all _ _)
-      (isNilpotent_sum fun j _ => Commute.isNilpotent_mul_right (Commute.all _ _) (hn _ _ _))
-      (isNilpotent_sum fun j _ => Commute.isNilpotent_mul_left (Commute.all _ _) (hn _ _ _))
-
-theorem iso_of_equiv (hn : ∀ i x y, IsNilpotent (d i x y)) (hn' : ∀ i x y, IsNilpotent (d' i x y))
-    {G : GradedMatrixMaps a b A} {G' : GradedMatrixMaps b a A} (h : MatrixHomotopic d d (fun i => G' i * G i) (fun _ => 1))
-    (h' : MatrixHomotopic d' d' (fun i => G i * G' i) (fun _ => 1)) : ∃ H : GradedMatrixMaps b a A, ∀ i, G i * H i = 1 ∧ H i * G i = 1 := by
-  refine ⟨fun i => (G' i * G i)⁻¹ * G' i, fun i => ?_⟩
-  have u := det_unit _ (isNilpotent_sub_of_matrixHomotopic hn h i)
-  have u' := det_unit _ (isNilpotent_sub_of_matrixHomotopic hn' h' i)
-  have l : (G' i * G i)⁻¹ * G' i * G i = 1 := by rw [Matrix.mul_assoc, Matrix.nonsing_inv_mul _ u]
-  have r : G i * (G' i * (G i * G' i)⁻¹) = 1 := by rw [← Matrix.mul_assoc, Matrix.mul_nonsing_inv _ u']
-  refine ⟨?_, l⟩
-  calc G i * ((G' i * G i)⁻¹ * G' i) = G i * ((G' i * G i)⁻¹ * G' i * (G i * (G' i * (G i * G' i)⁻¹))) := by
-        rw [r, Matrix.mul_one]
-    _ = G i * ((G' i * G i)⁻¹ * G' i * G i * (G' i * (G i * G' i)⁻¹)) := by simp only [Matrix.mul_assoc]
-    _ = 1 := by rw [l, Matrix.one_mul, r]
-
-theorem rank_eq [Nontrivial A] {m k : ℕ} {G : Matrix (Fin k) (Fin m) A} {H : Matrix (Fin m) (Fin k) A}
-    (h : G * H = 1) (h' : H * G = 1) : k = m := by
-  have e : (Fin m → A) ≃ₗ[A] (Fin k → A) :=
-    LinearEquiv.ofLinear G.mulVecLin H.mulVecLin (by rw [← Matrix.mulVecLin_mul, h, Matrix.mulVecLin_one])
-      (by rw [← Matrix.mulVecLin_mul, h', Matrix.mulVecLin_one])
-  simpa using e.finrank_eq.symm
 
 end ArtinGaloisProofs.CochainHomotopyLifting

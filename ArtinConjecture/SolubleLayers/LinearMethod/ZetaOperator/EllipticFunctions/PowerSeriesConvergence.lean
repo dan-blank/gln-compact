@@ -40,9 +40,6 @@ theorem Cv.ev_le_self {r : ℝ} (h : SeriesBoundedBy f 1) (f0 : ‖constantCoeff
   have r0 := (norm_nonneg _).trans hx
   ev_le (fun | 0 => by simpa | n + 1 => by grw [h _, one_mul]; exact pow_le_of_le_one r0 r1.le n.succ_ne_zero) hx
 
-theorem Cv.ev_lt (h : SeriesBoundedBy f 1) (f0 : ‖constantCoeff f‖ < 1) (hx : ‖x‖ < 1) : ‖ev f x‖ < 1 :=
-  (ev_le_self h (le_max_left _ _) (max_lt f0 hx) (le_max_right _ _)).trans_lt (max_lt f0 hx)
-
 theorem Cv.ev_zero (g : ℂ_[p]⟦X⟧) : ev g 0 = constantCoeff g := (tsum_eq_single 0 (by simp +contextual)).trans (by simp)
 theorem Cv.ev_C (c x : ℂ_[p]) : ev (.C c) x = c := by simp [ev, coeff_C]
 theorem Cv.ev_X (x : ℂ_[p]) : ev X x = x := by simp [ev, coeff_X]

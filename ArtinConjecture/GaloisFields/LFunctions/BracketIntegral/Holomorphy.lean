@@ -87,10 +87,6 @@ lemma three {q : K2 h → ℂ} {r : ℝ} (hL : ExponentsAtLeast CL r (qL q)) (hR
 def MBd (h : ℕ) (c : Consts) (L l nF Kb : ℝ) : ℝ :=
   Kb * nF * l ^ (c.ϑ / 10) * Real.exp ((Fintype.card (ThetaPartIndex h ⊕ ThetaPartIndex h) : ℝ) ^ 2 * L / 2)
 
-omit e in
-lemma ExponentsAtLeast.le {B : Places} {C : BracketCopyData B h} {r r' : ℝ} {q : J h → ℂ} (hq : ExponentsAtLeast C r q) (hr : r' ≤ r) : ExponentsAtLeast C r' q :=
-  fun s => hr.trans (hq s)
-
 lemma mean_bd {q : K2 h → ℂ} (hL : ExponentsAtLeast CL (-(c.ϑ / 20)) (qL q)) (hR : ExponentsAtLeast CR (-(c.ϑ / 20)) (qR q)) (a : B.P → ℂ)
     (ha : a = CL.A (qL q) + CR.A (qR q) ∨ a = CL.A (qL q) ∨ a = CR.A (qR q) ∨ a = 0) :
     ‖W.placewiseMean i F a‖ ≤ MBd h c L l nF Kb := by

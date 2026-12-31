@@ -55,8 +55,6 @@ theorem one_surj (su : Function.Surjective f) {i : ℤ} (y : ((ArtinAllFields.Op
 
 theorem dif_one (i k : ℤ) (p : P.X i) : dif ((ArtinAllFields.OperatorCalculus.tens f).cx.obj P) i k (one f P i p) = one f P k (dif P i k p) := rfl
 
-theorem map_one' {Φ : P ⟶ P} (i : ℤ) (p : P.X i) : (((ArtinAllFields.OperatorCalculus.tens f).cx.map Φ).f i).hom (one f P i p) = one f P i ((Φ.f i).hom p) := rfl
-
 theorem one_sub {i : ℤ} (p q : P.X i) : one f P i (p - q) = one f P i p - one f P i q :=
   letI := f.toAlgebra
   TensorProduct.tmul_sub (1 : B') p q

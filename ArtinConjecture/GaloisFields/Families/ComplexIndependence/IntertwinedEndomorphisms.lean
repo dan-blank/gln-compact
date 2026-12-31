@@ -136,20 +136,4 @@ theorem Eff.unique {f : P ⟶ X} {e : X ⟶ X} {m : ℕ} (hf : Eff f e m) (hQ : 
     rw [← hk j x]
     simp [ev]⟩
 
-theorem compare {f : P ⟶ X} {f' : Q ⟶ X} {e : X ⟶ X} {m : ℕ} (hf : Eff f e m) (hf' : Eff f' e m) {Ω : Type}
-    (opP : Ω → (P ⟶ P)) (opQ : Ω → (Q ⟶ Q)) (opX : Ω → (X ⟶ X))
-    (hP : ∀ ω, Hq (opP ω ≫ f) (f ≫ opX ω)) (hQ : ∀ ω, Hq (opQ ω ≫ f') (f' ≫ opX ω)) :
-    ∃ (g : Q ⟶ P) (g' : P ⟶ Q), Hq (g ≫ g') (𝟙 Q) ∧ Hq (g' ≫ g) (𝟙 P) ∧ ∀ ω, Hq (opQ ω ≫ g) (g ≫ opP ω) := by
-  obtain ⟨g, hg⟩ := hf.lift hf'
-  obtain ⟨g', hg'⟩ := hf'.lift hf
-  refine ⟨g, g', hf'.unique hf'.1 ?_, hf.unique hf.1 ?_, fun ω => hf.unique hf'.1 ?_⟩
-  · have h1 : Hq ((g ≫ g') ≫ f') (g ≫ f) := by simpa using (hg'.whiskerL g).symm
-    simpa using h1.trans hg.symm
-  · have h1 : Hq ((g' ≫ g) ≫ f) (g' ≫ f') := by simpa using (hg.whiskerL g').symm
-    simpa using h1.trans hg'.symm
-  · have h1 : Hq ((opQ ω ≫ g) ≫ f) (opQ ω ≫ f') := by simpa using (hg.whiskerL (opQ ω)).symm
-    have h2 : Hq (f' ≫ opX ω) ((g ≫ f) ≫ opX ω) := hg.whiskerR (opX ω)
-    have h3 : Hq ((g ≫ f) ≫ opX ω) ((g ≫ opP ω) ≫ f) := by simpa using ((hP ω).whiskerL g).symm
-    exact ((h1.trans (hQ ω)).trans h2).trans h3
-
 end ArtinGaloisProofs.CochainHomotopyLifting

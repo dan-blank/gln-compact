@@ -12,8 +12,6 @@ lemma mem_Ol_iff_norm_le_one₅ (x : Ql p) : x ∈ Ol p ↔ ‖x‖ ≤ 1 := by
   rw [PadicAlgCl.valuation_def]
   exact Iff.rfl
 
-lemma norm_O (o : OE E) : ‖(o : Ql p)‖ ≤ 1 := (mem_Ol_iff_norm_le_one₅ _).1 o.2.2
-
 lemma norm_p : ‖(p : Ql p)‖ = (p : ℝ)⁻¹ := by
   have := PadicAlgCl.valuation_coe p (p : Ql p)
   rw [PadicAlgCl.valuation_p] at this

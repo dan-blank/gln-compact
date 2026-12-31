@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Propagation.Occurrence
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ProductFormula
 import ArtinConjecture.AllFields.CharacterSpaces.Basic
-import ArtinConjecture.AllFields.Assembly.Support.Main
 import ArtinConjecture.AllFields.PatchedComplexes.Points.InitialPoint
 noncomputable section
 open scoped Classical

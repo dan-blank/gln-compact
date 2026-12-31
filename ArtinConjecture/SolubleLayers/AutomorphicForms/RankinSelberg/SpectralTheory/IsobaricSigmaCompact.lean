@@ -45,41 +45,6 @@ theorem up (i : Idx Sg) (t : ℝ) : ∃ f : RamanujanSelberg.Form k, Sph f.φ �
   have sph : Sph g.φ := Sg.eventually_cofinite_notMem.mono fun v n => ⟨_, s v n⟩
   exact ⟨g, sph, e, fun v n => ⟨_, Submodule.subset_span ⟨sph, g.cusp, .of_forall fun _ _ => id⟩, g.cusp.ne, s v n⟩⟩
 
-theorem meas (r : ℕ) {c : ℝ → ℝ} (hc : Continuous c) : MeasurableSet {x : Dat k | ∃ S : RamanujanSelberg.RealIsobaricSum k, (∀ i, ∃ y, S.x i = c y) ∧ (∀ i, Sph (S.f i).φ) ∧
-    S.rank = r ∧ (∀ v ∈ Sg, x v = 0) ∧ ∀ v ∉ Sg, ∃ a, IsobaricHasSatakeParameter S v a ∧ ∀ m, x v m = ps a m} := by
-  classical
-  have : Countable (RamanujanSelberg.Pl k) := ArtinGaloisProofs.sm2_L3.countable_finitePlaces₄
-  let F (n) (i : Fin n → Idx Sg) (z : (Fin n → ℝ) × (Fin n → ℝ)) : Dat k := fun v m =>
-    if v ∈ Sg then 0 else ps (∑ j, (par Sg (i j) (z.1 j) v).map fun a : ℂ => a * (RamanujanSelberg.q v ^ (-c (z.2 j)) : ℝ)) m
-  have cont (n i) : Continuous (F n i) := continuous_pi fun v => continuous_pi fun m => .if_const _ continuous_const (by
-    have (a : Fin n → Multiset ℂ) : ps (∑ j, a j) m = ∑ j, ps (a j) m := map_sum (AddMonoidHom.mk' (ps · m) (by simp [ps])) _ _
-    simp only [this]; simp only [ps, par, Multiset.map_map, Function.comp_def]
-    exact continuous_finset_sum _ fun j _ => continuous_multiset_sum _ fun a _ => ((continuous_const.mul (.const_cpow (by fun_prop)
-      (.inl (mod_cast q_ne v)))).mul (Complex.continuous_ofReal.comp ((Real.continuous_const_rpow (q_ne v)).comp (by fun_prop)))).pow m)
-  have : MeasurableSet (⋃ (n) (i : Fin n → Idx Sg) (_ : ∑ j, (i j).1.1 = r), Set.range (F n i)) := .iUnion fun n => .iUnion fun i => .iUnion fun _ =>
-    let ⟨K, h, e⟩ := isSigmaCompact_range (cont n i); e ▸ .iUnion fun j => (h j).measurableSet
-  refine this.congr (Set.ext fun x => ?_)
-  simp only [Set.mem_iUnion]
-  constructor
-  · rintro ⟨n, i, rfl, z, rfl⟩
-    choose f s e h using fun j => up Sg (i j) (z.1 j)
-    exact ⟨⟨n, f, c ∘ z.2⟩, fun _ => ⟨_, rfl⟩, s, Fintype.sum_congr _ _ e, fun v n => funext fun _ => if_pos n,
-      fun v n => ⟨_, ⟨_, (h · v n), rfl⟩, fun _ => if_neg n⟩⟩
-  · rintro ⟨S, hy, s, rfl, z, h⟩
-    choose y hy using hy
-    choose a h hx using h
-    choose b h ha using h
-    choose i t e hb using fun j => down Sg _ (s j) _ (h · · j)
-    refine ⟨_, i, Fintype.sum_congr _ _ e, (t, y), funext₂ fun v m => ?_⟩
-    by_cases n : v ∈ Sg
-    · rw [z v n]; exact if_pos n
-    · simp only [F, if_neg n, hx v n, ha, hb, hy]
-
 end XMeas
-
-theorem CXMeas_holds : ArtinGalois.BaseChangeLemmaOfInputs.CXMeas := fun _ _ _ _ r Sg =>
-  ⟨by simpa only [ArtinGalois.AdelicMeasuresSpectralDensities.IsDatumOfIsobaricSum, ArtinGalois.Pair.IsSum, RamanujanSelberg.RealIsobaricSum.Unitary, exists_const, and_assoc] using XMeas.meas Sg r (continuous_const (y := 0)),
-    (XMeas.meas Sg r continuous_id).congr (Set.ext fun _ =>
-      ⟨fun ⟨S, _, a, b, c, d⟩ => ⟨c, S, a, b, d⟩, fun ⟨c, S, a, b, d⟩ => ⟨S, fun _ => ⟨_, rfl⟩, a, b, c, d⟩⟩)⟩
 
 end ArtinSoluble.X.A12

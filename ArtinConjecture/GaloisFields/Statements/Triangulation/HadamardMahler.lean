@@ -16,9 +16,6 @@ def len (h : InfinitePlace K → Matrix (Fin N) (Fin N) ℂ) (x : Fin N → K) :
 def Int (x : Fin N → K) : Prop := ∀ i, IsIntegral ℤ (x i)
 def IsIntegralGL (g : Matrix (Fin N) (Fin N) K) : Prop :=
   (∀ a b, IsIntegral ℤ (g a b)) ∧ IsUnit g.det ∧ ∀ a b, IsIntegral ℤ ((g⁻¹) a b)
-def HadamardShortColumnsDependent : Prop := ∀ (K : Type) [Field K] [NumberField K] [IsTotallyComplex K] (N : ℕ), 0 < N →
-  ∃ c : ℝ, 0 < c ∧ ∀ h ∈ X1 K N, ∀ x : Fin N → Fin N → K, (∀ i, Int (x i) ∧ len h (x i) < c) →
-    (Matrix.of fun a i => x i a).det = 0
 def MahlerX : Prop := ∀ (K : Type) [Field K] [NumberField K] [IsTotallyComplex K] (N : ℕ) (c : ℝ), 0 < c →
   ∃ C : Set (InfinitePlace K → Matrix (Fin N) (Fin N) ℂ), IsCompact C ∧ C ⊆ X1 K N ∧
     ∀ h ∈ X1 K N, (∀ x : Fin N → K, Int x → x ≠ 0 → c ≤ len h x) → ∃ g, IsIntegralGL g ∧ act g h ∈ C

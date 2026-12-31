@@ -141,34 +141,4 @@ def incl : A →A[C] BoundedLaurentSeries A :=
   let f : A →ₗ[C] BoundedLaurentSeries A := ⟨⟨const, fun _ _ => by ext; simp [ite_add_ite]⟩, fun _ _ => by ext; simp⟩
   ⟨.ofLinearMap f rfl fun _ _ => by ext; simp [f, const_mul], AddMonoidHomClass.continuous_of_bound f 1 fun a => (norm_le _).2 fun k => by
     by_cases e : k = 0 <;> simp [f, e]⟩
-variable (C A) in
-def coL : BoundedLaurentSeries A →L[C] A := LinearMap.mkContinuous ⟨⟨(co · k), fun _ _ => rfl⟩, fun _ _ => rfl⟩ 1 fun x => (x.le_norm k).trans (one_mul _).ge
-
-open ArtinSoluble ArtinSoluble.L ArtinSoluble.CA IsLocalRing in
-open MC (𝕆) in
-theorem exists_hom {p : ℕ} [Fact p.Prime] {R : Type} [CommRing R] [IsCNL R] [Algebra (ArtinSoluble.L.Loc.Z2 p) R] [NormedAlgebra ℂ_[p] A] {ι : R →+* A} (h : IsPt p ι) :
-    ∃ f : 𝕆 R →+* BoundedLaurentSeries A, IsPt p f ∧ (∀ a, f (algebraMap R _ a) = const (ι a)) ∧ ∀ k a, (f a).co k = ι (MC.𝕆.coeff k a) := by
-  obtain ⟨M, ρ, ρ0, ρ1, H⟩ := h.point
-  have sm {ε : ℝ} (h : 0 < ε) : ∃ e : ℕ, ∀ a ∈ maximalIdeal R ^ e, ‖ι a‖ < ε :=
-    (((tendsto_pow_atTop_nhds_zero_of_lt_one ρ0 ρ1).const_mul M).eventually_lt_const (u := ε) (by simpa)).exists.imp fun e l a m => (H e a m).trans_lt l
-  have ev (a : 𝕆 R) := MC.𝕆.exists_iff.1 ⟨a, fun _ => rfl⟩
-  obtain ⟨f, hf⟩ : ∃ f : 𝕆 R → BoundedLaurentSeries A, ∀ k a, (f a).co k = ι (MC.𝕆.coeff k a) := ⟨fun a => mk (fun k => ι (MC.𝕆.coeff k a)) _ (fun _ => H 0 _ (by simp))
-    (NormedAddGroup.tendsto_nhds_zero.2 fun _ h => (sm h).elim fun e s => (ev a e).mono fun _ => s _), fun _ _ => rfl⟩
-  have alg (a) : f (algebraMap R _ a) = const (ι a) := by
-    ext k; rw [hf, ← MC.𝕆.of_C, MC.𝕆.coeff_of, PowerSeries.coeff_C, co_const]; split_ifs <;> first | omega | simp
-  refine ⟨.mk' ⟨⟨f, by have := alg 1; rwa [map_one, map_one] at this⟩, fun a b => ?_⟩ fun a b => by ext k; simp [hf, (MC.𝕆.isLinear_coeff k).1],
-    ⟨⟨M, ρ, ρ0, ρ1, fun e a m => (f a).norm_le.2 fun k => ?_⟩, fun z => (alg _).trans ((congrArg const (h.z2 z)).trans ((incl A ℂ_[p]).commutes _))⟩, alg, hf⟩
-  · refine ext (f (a * b)) (f a * f b) fun k => (HasSum.tsum_eq (Metric.tendsto_nhds.2 fun ε h => ?_)).symm
-    obtain ⟨e, s⟩ := sm h
-    obtain ⟨L, hL⟩ := eventually_atBot.1 ((ev a e).and (ev b e))
-    refine (eventually_ge_atTop (Finset.Icc L (k - L))).mono fun t le => ?_
-    simp only [hf, ← map_mul, ← map_sum, dist_eq_norm', ← map_sub]
-    rw [← Finset.sum_sdiff le, sub_add_eq_sub_sub_swap]
-    refine s _ (sub_mem (MC.𝕆.coeff_mul (fun i l => (hL i l.le).1) (fun i l => (hL i l.le).2) k) (sum_mem fun i m => ?_))
-    rw [Finset.mem_sdiff, Finset.mem_Icc] at m
-    obtain l | l : i ≤ L ∨ k - i ≤ L := by have := m.2; omega
-    exacts [Ideal.mul_mem_right _ _ (hL _ l).1, Ideal.mul_mem_left _ _ (hL _ l).2]
-  · rw [MC.𝕆.maximalIdeal_eq, ← Ideal.map_pow] at m
-    rw [hf]; exact H e _ (MC.𝕆.mem_map_iff.1 m k)
-
 end ArtinAllFields.EF.An.ContinuationRules.BoundedLaurentSeries

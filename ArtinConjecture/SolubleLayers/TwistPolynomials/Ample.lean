@@ -40,32 +40,5 @@ theorem ample (C : Ctx D) (hL : IsLayer D L) : C.Ample L := by
   exact fu.part (l1.invol s.upper) (fun i j h => hw.distinct i j (by rw [LayerInduction.mem_iff.1 (hf i), h]; exact hf j))
     fun i => LayerInduction.idx_eq l1.distinct (LayerInduction.mem_iff.1 (hf (c i)) ▸ hw.conj i) (LayerInduction.conj_idx l1 s.upper (hf i))
 
-theorem step_pair (C : Ctx D) (hL : IsLayer D L) (hL' : IsLayer D L') (s : Step D L L') (hw : Lines D L w c) (sp : ∀ i, (w i).Split D.K L')
-    (en : enough (rk D L') ≤ Fintype.card {i // c i = i}) (o : Over L L' w w' π) :
-    ∃ χ₀, C.Nice L χ₀ w ∧ ∀ χ, C.IsTwist L χ → C.Dominates L (primesOf L (Set.range w)) χ χ₀ →
-      ∃ (G : Pair ι' C.Ω) (g : Pair ι C.Ω), General (rk D L') G ∧ (diff g).rank ≤ rk D L ∧
-        ∀ e, Invariant L L' w' (G e) ∧ Pushes π (G e) (g e) ∧ pminor (G e) = C.P L' C.inc χ w' e ∧ pminor (g e) = C.P L C.inc χ w e := by
-  obtain ⟨Δ, _, _, ⟨Q⟩⟩ := LayerInduction.exists_gal hL hL' s
-  have := Classical.decEq Δ
-  have o' := Q.above hw.distinct sp
-  obtain ⟨E, hE⟩ : ∃ E : ι' ≃ ι × Δ, ∀ a, w' a ∈ (Q.up w (E a)).prime L' := by
-    choose f hf using fun a => o'.surj _ _ (o.mem a)
-    exact ⟨.ofBijective f ⟨fun i j h => o.upper i j (by rw [LayerInduction.mem_iff.1 (hf i), h]; exact hf j),
-      fun x => (o.surj _ _ (o'.mem x)).imp fun a h => o'.upper _ _ (LayerInduction.mem_iff.1 (hf a) ▸ h)⟩, hf⟩
-  have hπ : ∀ a, π a = (E a).1 := fun a => LayerInduction.idx_eq o.lower (o.mem a) (LayerInduction.mem_iff.1 (o'.mem (E a)) ▸ (hE a).imp fun _ h => ⟨s.galois.le h.1, h.2⟩)
-  obtain ⟨χ₀, n, h⟩ := LayerInduction.step_up Q (C.ample hL) (C.ample hL') hw sp en
-  refine ⟨χ₀, n, fun χ t d => ?_⟩
-  obtain ⟨G, g, gen, r, h⟩ := h χ t d
-  refine ⟨_, g, LayerInduction.general_equiv gen E, r, fun e => ⟨fun x hx a b a' b' ha hb => ?_, fun a q => ?_, ?_, (h e).2.2⟩⟩
-  · have key : ∀ {a a'}, x • w' a ∈ (w' a').prime L' → E a' = ((E a).1, Q.θ ⟨x, hx⟩ * (E a).2) := fun {a a'} h => by
-      refine LayerInduction.idx_eq o'.upper (LayerInduction.mem_iff.1 (hE a') ▸ h) ?_
-      obtain ⟨y, hy, e⟩ := hE a
-      rw [← LayerInduction.mem_iff.1 (Q.smul_up _ _)]
-      exact ⟨_, s.galois.conj_mem x hx y hy, by simp [mul_smul, e]⟩
-    simp only [Matrix.submatrix_apply, key ha, key hb, (h e).1.inv]
-  · rw [Finset.sum_filter, ← E.symm.sum_comp]
-    simpa [hπ, Fintype.sum_prod_type_right] using (h e).1.push (E a).1 q (E a).2
-  · rw [P_of_mem C.inc hE, ← part_pminor_eq_pminor_submatrix E.injective, (h e).2.1]
-
 end Ctx
 end ArtinSoluble.G

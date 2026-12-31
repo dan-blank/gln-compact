@@ -18,16 +18,6 @@ theorem isResS_trans {x y z : LocalCorrespondence.LF} {n : ℕ} {j1 : LocalCorre
   obtain ⟨w', a, b⟩ := hf w'' w h
   rw [Units.val_mul, ← mul_assoc, hX2 _ _ a, mul_assoc, hX1 _ _ b, mul_assoc]
 
-theorem fac_of_compat_ext (hS : LocalCorrespondence.LocalDataNonempty) {x y z : LocalCorrespondence.LF} {j1 : LocalCorrespondence.Ext x y} {j2 : LocalCorrespondence.Ext y z} {j : LocalCorrespondence.Ext x z}
-    (h : Compat j1 j2 j) : Fac j1 j2 j := by
-  intro w'' w hw
-  obtain ⟨w', hw', -⟩ := hS.2.1 y z j2 w''
-  obtain ⟨w0, hw0, -⟩ := hS.2.1 x y j1 w'
-  have e : w0 = w := by
-    obtain ⟨v, -, hv⟩ := hS.2.1 x z j w''
-    exact (hv w0 (h w'' w' w0 hw' hw0)).trans (hv w hw).symm
-  exact ⟨w', hw', e ▸ hw0⟩
-
 theorem isResS_of_isRes {x y : LocalCorrespondence.LF} {n : ℕ} {j : LocalCorrespondence.Ext x y} {V : LocalCorrespondence.WD x n} {U : LocalCorrespondence.WD y n}
     (h : LocalCorrespondence.WD.IsRes j V U) : IsResS j V U := by
   obtain ⟨X, -, hX⟩ := h

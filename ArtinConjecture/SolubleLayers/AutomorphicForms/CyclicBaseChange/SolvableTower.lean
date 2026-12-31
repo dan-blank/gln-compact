@@ -3,25 +3,6 @@ import ArtinConjecture.SolubleLayers.AutomorphicForms.ConductorBounds.IsobaricSu
 open NumberField Filter
 namespace ArtinSoluble.X.CyclicBaseChange₂.Tower
 
-open IntermediateField in
-theorem isTower (F K : Type) [Field F] [Field K] [Algebra F K] [FiniteDimensional F K] [IsGalois F K] [Group.IsSolvable (K ≃ₐ[F] K)] : SolubleTowers.IsTower F K := by
-  have : Finite (IntermediateField F K) := .of_equiv _ IsGalois.intermediateFieldEquivSubgroup.symm.toEquiv
-  unfold SolubleTowers.IsTower
-  induction (⊥ : IntermediateField F K) using WellFoundedGT.induction with | _ E ih =>
-  cases subsingleton_or_nontrivial (K ≃ₐ[E] K)
-  · rw [finrank_eq_one_iff_eq_top.1 ((IsGalois.card_aut_eq_finrank E K).symm.trans Nat.card_unique)]
-  have := solvable_of_surjective (f := E.fixingSubgroupEquiv.toMonoidHom) E.fixingSubgroupEquiv.surjective
-  have : Nontrivial (Abelianization (K ≃ₐ[E] K)) := QuotientGroup.nontrivial_iff.2 (Group.IsSolvable.commutator_lt_top_of_nontrivial _).ne
-  obtain ⟨M, c⟩ := IsCoatomic.exists_coatom (Subgroup (Abelianization (K ≃ₐ[E] K)))
-  have := QuotientGroup.nontrivial_iff.2 c.1
-  have := (QuotientGroup.comapMk'OrderIso M |>.isSimpleOrder_iff (β := Set.Ici M)).2 (Set.isSimpleOrder_Ici_iff_isCoatom.2 c)
-  have : IsSimpleGroup (_ ⧸ M) := ⟨fun H _ => eq_bot_or_eq_top H⟩
-  obtain ⟨L, gal, pr⟩ : ∃ L : IntermediateField E K, IsGalois E L ∧ (Module.finrank E L).Prime := ⟨fixedField (M.comap Abelianization.of), inferInstance, by
-    rw [finrank_eq_fixingSubgroup_index, fixingSubgroup_fixedField, M.index_comap_of_surjective (f := Abelianization.of) QuotientGroup.mk_surjective]
-    exact IsSimpleGroup.prime_card⟩
-  have le : E ≤ L.restrictScalars F := fun x m => L.algebraMap_mem ⟨x, m⟩
-  exact .head ⟨le, gal, pr⟩ (ih _ (le.lt_of_not_ge fun h => pr.ne_one (IntermediateField.finrank_eq_one_iff.2 (bot_unique fun x m => ⟨⟨x, h m⟩, rfl⟩))))
-
 open AutomorphicTensorProduct CharactersWithLocalConditions
 open BaseChangeAndInduction (isobaricInfinitesimalCharacter)
 variable {k K : Fld} [NumberField k] [NumberField K] {A : Isob k} {A' : Isob K} {h : k ≤ K}
@@ -57,26 +38,5 @@ theorem par_fin (e : TotallyRealFunctoriality.IsWeilRestriction A A') {v w} (o :
   have q := LocalLanglandsCorrespondence.CharacterInduction.pointOver_placeConjugator (BaseChangeAndInduction.mem_placesOver₆.2 o)
   exact par_eq LocalLanglandsCorrespondence.exP (smooth_parI (LocalLanglandsCorrespondence.uniP_of_in l.inn) l.auxiliaryHypotheses₃.sch u' w) (smooth_parameter_restrict (smooth_parI (LocalLanglandsCorrespondence.uniP_of_in l.inn) l.auxiliaryHypotheses₃.sch u v))
     ((TotallyRealModularity.QuadraticExtensionCharacter.bcw l.auxiliaryHypotheses₃.sch LocalLanglandsCorrespondence.M.rt e (BaseChangeAndInduction.mem_placesOver₆.2 o)).trans ((LocalLanglandsCorrespondence.parameterRestrictionInduction_holds _ _ _ q.1 q.2 q.3).1 _).1.symm)
-
-omit u u' in
-theorem archimedeanParameter_conjugate [IsTotallyComplex k] {n} (π : AutomorphicRepresentationsGL.Cusp k (Fin n)) (φ) : π.parameterAtEmbedding (ComplexEmbedding.conjugate φ) = (π.parameterAtEmbedding φ).map fun a => (-a.1, a.2) := by
-  have ne : ComplexEmbedding.conjugate φ ≠ φ := IsTotallyComplex.complexEmbedding_not_isReal φ
-  have := InfinitePlace.not_isReal_iff_isComplex.2 (IsTotallyComplex.isComplex (.mk φ))
-  rcases InfinitePlace.embedding_mk_eq φ with e | e <;> simp [AutomorphicRepresentationsGL.Cusp.parameterAtEmbedding, this, e, ne, ne.symm]
-
-theorem par_inf [IsTotallyComplex k] [IsTotallyComplex K] (e : ∀ φ, isobaricInfinitesimalCharacter A' φ = isobaricInfinitesimalCharacter A (φ.comp (AutomorphicRepresentationsGL.incl h))) (φ) :
-    A'.bind (·.f.parameterAtEmbedding φ) = A.bind (·.f.parameterAtEmbedding (φ.comp (AutomorphicRepresentationsGL.incl h))) := by
-  have key {k : Fld} [NumberField k] [IsTotallyComplex k] {A : Isob k} (u : AutomorphicTensorProduct.Unit A) (φ) : (∀ x ∈ A.bind (·.f.parameterAtEmbedding φ), |x.2.re| < 1 / 2) ∧
-      AutomorphicRepresentationsGL.pz (A.bind (·.f.parameterAtEmbedding φ)) = isobaricInfinitesimalCharacter A φ ∧ AutomorphicRepresentationsGL.antiholomorphicExponents (A.bind (·.f.parameterAtEmbedding φ)) = isobaricInfinitesimalCharacter A (ComplexEmbedding.conjugate φ) := by
-    refine ⟨fun x m => ?_, by simp [isobaricInfinitesimalCharacter, BaseChangeAndInduction.Ar.infChar_eq_pPart_param, archimedeanParameter_conjugate, AutomorphicRepresentationsGL.pz, AutomorphicRepresentationsGL.antiholomorphicExponents, Multiset.map_bind, neg_div, sub_eq_add_neg]⟩
-    obtain ⟨ρ, mρ, m⟩ := Multiset.mem_bind.1 m
-    have sm (w) := (RankinSelbergTheory.Main.ms k _ ρ.f ρ.2 (u ρ mρ)).2 w _ ((LocalHarmonicAnalysis.parC_jC_iff_eq _ _ _).2 rfl)
-    rw [AutomorphicRepresentationsGL.Cusp.parameterAtEmbedding, dif_neg (InfinitePlace.not_isReal_iff_isComplex.2 (IsTotallyComplex.isComplex _))] at m
-    split_ifs at m
-    · exact sm _ x m
-    · obtain ⟨y, q, rfl⟩ := Multiset.mem_map.1 m; exact sm _ y q
-  obtain ⟨a, b, c⟩ := key u' φ
-  obtain ⟨a', b', c'⟩ := key u (φ.comp (AutomorphicRepresentationsGL.incl h))
-  exact CyclicBaseChange.C.pQ.1 _ _ (fun x m => (Multiset.mem_add.1 m).elim (a x) (a' x)) (by rw [b, b', e]) (by rw [c, c', e]; rfl)
 
 end ArtinSoluble.X.CyclicBaseChange₂.Tower

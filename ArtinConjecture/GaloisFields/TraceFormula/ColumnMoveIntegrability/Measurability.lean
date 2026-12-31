@@ -31,10 +31,6 @@ def movedSecondZ (c : Fin (j - 1 + r - n + 1) → Q.x.K) (yk : QL.TYk n r j → 
     Fin r × Fin (n - (j - 1) - 1) → Q.x.K :=
   fun p => z p - cHat Q r c p.1 * sectionUnipotentRowEntry Q yk p.2
 
-theorem columnMove_eq (c : Fin (j - 1 + r - n + 1) → Q.x.K) (q : MixedParameterSpace Q n r j) :
-    Tm Q c q = (mulColumnUnipotentInv Q c q.1, (q.2.1 + shF Q c q.1 q.2.2.1.1, ((q.2.2.1.1, movedFirstZ Q c q.2.2.1.1 q.2.2.1.2),
-      (q.2.2.2.1, movedSecondZ Q c q.2.2.2.1 q.2.2.2.2)))) := rfl
-
 variable {α : Type*} [MeasurableSpace α] {c : α → Fin (j - 1 + r - n + 1) → Q.x.K} (hc : Measurable c)
 include hc
 

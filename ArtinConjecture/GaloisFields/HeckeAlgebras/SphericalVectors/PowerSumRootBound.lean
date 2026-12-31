@@ -43,17 +43,4 @@ theorem exists_esymm (n : ℕ) (e : ℕ → ℂ) (h0 : e 0 = 1) :
   have hne : ((-1 : ℂ) ^ i) ≠ 0 := pow_ne_zero _ (by norm_num)
   exact (mul_left_cancel₀ hne h1).symm
 
-theorem root_bd (α : Multiset ℂ) {C R : ℝ} (hR : 0 < R)
-    (h : ∀ m : ℕ, 1 ≤ m → ‖ArtinGalois.Pair.ps α m‖ ≤ C * R ^ m) : ∀ a ∈ α, ‖a‖ ≤ R := by
-  intro a ha
-  refine ArtinGaloisProofs.InductionFunctionalEquation.eig_bound (T := α.toFinset) (C := C) (fun μ => α.count μ) (fun μ hμ => ?_) hR
-    (fun m hm => ?_) a (Multiset.mem_toFinset.2 ha)
-  · exact Multiset.one_le_count_iff_mem.2 (Multiset.mem_toFinset.1 hμ)
-  · have e : ArtinGalois.Pair.ps α m = ∑ μ ∈ α.toFinset, ((α.count μ : ℕ) : ℂ) * μ ^ m := by
-      unfold ArtinGalois.Pair.ps
-      rw [Finset.sum_multiset_map_count]
-      simp [nsmul_eq_mul]
-    rw [← e]
-    exact h m hm
-
 end ArtinGaloisProofs.SatakeParameterBound

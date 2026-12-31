@@ -91,7 +91,6 @@ instance : IsDedekindFiniteMonoid (ScaledMatrixAlgebra ok t l) := .of_injective 
 
 @[simp] theorem ScaledMatrixAlgebra.of_mul : of ok t l (scaledMul d t l x y) = of ok t l x * of ok t l y := rfl
 @[simp] theorem ScaledMatrixAlgebra.of_one : of ok t l 1 = 1 := rfl
-theorem ScaledMatrixAlgebra.symm_mul (x y) : (of ok t l).symm (x * y) = scaledMul d t l ((of ok t l).symm x) ((of ok t l).symm y) := rfl
 @[simp] theorem ScaledMatrixAlgebra.of_iterate (i) : of ok t l ((scaledMul d t l y)^[i] 1) = of ok t l y ^ i := by
   induction i <;> simp [-Function.iterate_succ, Function.iterate_succ_apply', pow_succ', *]
 

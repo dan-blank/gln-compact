@@ -31,9 +31,6 @@ def DeepFormalDegreeBound : Prop := ∀ (F k : Type) [Field F] [NumberField F] [
 
 def DeepDataC : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k],
   DeepDataSt (F := F) (k := k)
-def MatrixCoefficientOfMackey : Prop := MackeyDiagonalEigenvector → EllipticLevelIsSupercuspidal → WhittakerFunctionalUnique → SupercuspidalWhittakerMirabolicSupport → DeepMatrixCoefficient
-def FormalDegreeOfIntertwining : Prop := OnlyCenterCompactIntertwines → EllipticLevelIsSupercuspidal → WhittakerFunctionalUnique → SupercuspidalWhittakerMirabolicSupport → DeepFormalDegreeBound
-def DeepAsm : Prop := EllipticIsCompactInduction → CliffordInducingTypeDimensionBound → DeepMatrixCoefficient → DeepFormalDegreeBound → DeepDataC
 def DeepTestFunctionAllFields : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k],
   DeepTestFunctionOfData (F := F) (k := k)
 end ArtinGalois.EllipticWhittakerLocal

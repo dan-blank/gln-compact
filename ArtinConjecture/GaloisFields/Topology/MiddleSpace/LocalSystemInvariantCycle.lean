@@ -1,7 +1,5 @@
 import Mathlib
 import ArtinConjecture.GaloisFields.Topology.MiddleSpace.TriangulationCover
-import ArtinConjecture.GaloisFields.Topology.MiddleSpace.KernelFactorStatements
-import ArtinConjecture.GaloisFields.Topology.EquivariantCells.Statements
 
 set_option autoImplicit false
 
@@ -80,16 +78,6 @@ structure IsZTri2 (C : Type) [Group C] {Cl : Type} [MulAction C Cl] (Xc : Equiva
         Agree q.v (mv γ⁻¹ (if col = 0 then (dat s.1).hi else (dat s.1).lo)) (dat τ).hi ∧
         ∀ w ∈ Q₀, w ≠ q.v → Agree w (mv γ⁻¹ (dat s.1).lo) (dat τ).lo ∧ Agree w (mv γ⁻¹ (dat s.1).hi) (dat τ).hi
 
-def ZTri2Exists : Prop :=
-  ∀ (K : Type) [Field K] [NumberField K] (p : ℕ) (B : Base K p) (N : ℕ) (𝒰 : Subgroup (LocalGeneralLinearProduct₂ B N)) (Cg : Subgroup Kˣ)
-    (k : B.S → ℕ) (Q₀ : Finset (PlaceOfField K)) (good₂ : PlaceOfField K → ℕ), p.Prime → p ≠ 2 → IsLevel B N 𝒰 → (Cg : Set Kˣ).Finite →
-    (∀ g ∈ Cg, (g : K) * B.X.c (g : K) = 1) → Odd (Nat.card Cg) → IsDivisibleByPSqAndPrimesOfS (B := B) k → (∀ w ∈ Q₀, Stable B w) →
-    (∀ w, good₂ w < 2) →
-    ∃ (Cl : Type) (_ : MulAction Cg Cl) (Xc : EquivariantCellComplex Cg Cl) (real : Cl → Set (Z 𝒰 Cg k)) (dat : Cl → Cell B N)
-      (chart : ∀ σ, (Fin (Xc.dim σ + 1) → ℝ) → Z 𝒰 Cg k) (or : Cl → ℤ),
-      IsZTri2 (B := B) (N := N) Cg Xc (fun g => Matrix.GeneralLinearGroup.mkOfDetNeZero
-        (diagonal (Function.update 1 (Fin.last N) ((g : Kˣ) : K))) (by simp [det_diagonal, Fin.prod_univ_castSucc]))
-        Cg 𝒰 k Q₀ good₂ real dat chart or ∧ (∀ σ, ∃ L, ArtinGalois.KernelFactor.IsLiftZ dat chart σ L) ∧ ArtinGalois.KernelFactor.Fine dat chart
 end Tri2
 
 variable (B N) in
@@ -129,9 +117,6 @@ variable {R : Type} [CommRing R] (T : LocalSystemCycleData B N R)
 
 abbrev Fib : Type := ⨂[R] q : T.Qo, ((T.W₁ q).Ω ⊗[R] (T.W₂ q).Ω)
 
-def ωM (γ : GL (Fin (N + 1)) K) : Module.End R T.Fib :=
-  PiTensorProduct.map fun q => TensorProduct.map ((T.W₁ q).ω γ) ((T.W₂ q).ω γ)
-
 def lab (c : Cell B N) : T.Fib := ⨂ₜ[R] q, (T.W₁ q).can ((T.W₁ q).endOf c) ⊗ₜ[R] (T.W₂ q).can ((T.W₂ q).endOf c)
 
 def P₀ : Finset (PlaceOfField K) := T.Qo.image fun q => (T.pl q).v
@@ -139,37 +124,7 @@ def P₀ : Finset (PlaceOfField K) := T.Qo.image fun q => (T.pl q).v
 def MiddleSpaceDim : ℕ := T.P₀.card + B.Cx.card * ((N + 1) ^ 2 - 1)
 
 
-def IsRealM (F : EquivariantLocalSystem T.Xc R T.Fib) : Prop := T.Zc.IsSysOf F.toSys fun g => T.ωM g.1.1
-
 def Φ (F : EquivariantLocalSystem T.Xc R T.Fib) : Fn F.toSys := fun σ =>
   if T.Xc.dim σ = T.MiddleSpaceDim then T.or σ • T.lab (T.Zc.dat (T.Zc.rep σ)) else 0
 
 end LocalSystemCycleData
-
-def Hyp {R : Type} [CommRing R] (T : LocalSystemCycleData B N R) : Prop :=
-  p.Prime ∧ p ≠ 2 ∧ IsLevel B N T.𝒰 ∧ (T.Cg : Set Kˣ).Finite ∧ (∀ g ∈ T.Cg, (g : K) * B.X.c (g : K) = 1) ∧
-    Odd (Nat.card T.Cg) ∧ IsDivisibleByPSqAndPrimesOfS (B := B) T.k ∧ (∀ w ∈ T.P₀, Stable B w) ∧ (∀ w, T.good₂ w < 2)
-
-def RealMEx : Prop := ArtinGalois.KernelFactor.SysEx →
-  ∀ {K : Type} [Field K] [NumberField K] {p : ℕ} (B : Base K p) (N : ℕ) (R : Type) [CommRing R] (T : LocalSystemCycleData B N R),
-    Hyp T → ∃ F : EquivariantLocalSystem T.Xc R T.Fib, T.IsRealM F
-
-def PhiInv : Prop :=
-  ∀ {K : Type} [Field K] [NumberField K] {p : ℕ} (B : Base K p) (N : ℕ) (R : Type) [CommRing R] (T : LocalSystemCycleData B N R),
-    Hyp T → ∀ F : EquivariantLocalSystem T.Xc R T.Fib, T.IsRealM F → ∀ g : T.C, g • T.Φ F = T.Φ F
-
-def BdInner : Prop :=
-  ∀ {K : Type} [Field K] [NumberField K] {p : ℕ} (B : Base K p) (N : ℕ) (R : Type) [CommRing R] (T : LocalSystemCycleData B N R),
-    Hyp T → ∀ F : EquivariantLocalSystem T.Xc R T.Fib, T.IsRealM F →
-      ∀ τ, T.Xc.dim τ + 1 = T.MiddleSpaceDim → (T.dat τ).E = T.P₀ → bd F (T.Φ F) τ = 0
-
-def BdEnd : Prop :=
-  ∀ {K : Type} [Field K] [NumberField K] {p : ℕ} (B : Base K p) (N : ℕ) (R : Type) [CommRing R] (T : LocalSystemCycleData B N R),
-    Hyp T → ∀ F : EquivariantLocalSystem T.Xc R T.Fib, T.IsRealM F →
-      ∀ τ (q : T.Qo), T.Xc.dim τ + 1 = T.MiddleSpaceDim → (T.pl q).v ∉ (T.dat τ).E → bd F (T.Φ F) τ = 0
-
-def PhiCycle : Prop :=
-  ∀ {K : Type} [Field K] [NumberField K] {p : ℕ} (B : Base K p) (N : ℕ) (R : Type) [CommRing R] (T : LocalSystemCycleData B N R),
-    Hyp T → ∀ F : EquivariantLocalSystem T.Xc R T.Fib, T.IsRealM F → IsInvCycle F T.MiddleSpaceDim (T.Φ F)
-
-def PhiCycleJ : Prop := PhiInv → BdInner → BdEnd → PhiCycle

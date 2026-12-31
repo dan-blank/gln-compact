@@ -106,9 +106,6 @@ def tq : Subgroup (Fin n → (ArtinSoluble.Z.K.Af K)ˣ) where
 
 def setSub : Subgroup (GroupTimesTorus n M K) := (𝔫.𝕂.comap (ArtinAllFields.Cx.part B.V)).prod (tq S 𝔫)
 
-omit [Fact p.Prime] in
-theorem mem_setSub (a : GroupTimesTorus n M K) : a ∈ setSub S 𝔫 ↔ a ∈ 𝔫.set S := Iff.rfl
-
 theorem eventually_mem_torusPowers_of_finite (fin : S.Finite) : ∀ᶠ x : GroupTimesTorus n M K in 𝓝 1, x.2 ∈ tq S 𝔫 := by
   obtain ⟨e, he⟩ := 𝔫.pow
   have : NeZero 𝔫.Q := ⟨by rw [he]; exact pow_ne_zero _ (Fact.out : p.Prime).ne_zero⟩

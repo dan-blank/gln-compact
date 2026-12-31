@@ -66,18 +66,6 @@ theorem dvd_of_zeros (h : Good e) {a b : A} (b0 : b ≠ 0) (k : ∀ c u v, c ≠
   obtain ⟨n, hn⟩ := h.dvd_pow (k c a b (left_ne_zero_of_mul b0) rfl rfl)
   exact mul_dvd_mul_left _ (co.pow_right dvd_rfl hn).dvd
 
-theorem isIntegrallyClosed_of {R : Type} [CommRing R] [IsDomain R]
-    (h : ∀ a b : R, (∀ (A : Type) [CommRing A] [IsDomain A] [UniqueFactorizationMonoid A] (φ : R →+* A),
-      Function.Injective φ → φ b ∣ φ a) → b ∣ a) : IsIntegrallyClosed R := by
-  refine (isIntegrallyClosed_iff (FractionRing R)).2 fun {x} hx => ?_
-  obtain ⟨⟨a, b⟩, k⟩ := IsLocalization.surj (nonZeroDivisors R) x
-  obtain ⟨q, rfl⟩ := h a b fun A _ _ _ φ hφ => by
-    let ψ : FractionRing R →+* FractionRing A := IsFractionRing.map hφ
-    have hψ (a) : ψ (algebraMap R _ a) = algebraMap A _ (φ a) := IsLocalization.map_eq _ _
-    obtain ⟨q, hq⟩ := IsIntegrallyClosed.isIntegral_iff.1 (hx.map_of_comp_eq φ ψ (RingHom.ext hψ).symm)
-    exact ⟨q, IsFractionRing.injective A (FractionRing A) (by rw [map_mul, hq, ← hψ, ← hψ, ← map_mul, mul_comm, k])⟩
-  exact ⟨q, (IsLocalization.map_units _ b).mul_right_cancel (by rw [k, map_mul, mul_comm])⟩
-
 end
 
 def res (h : Approx U f) : tateAlg U := ⟨fun χ => f χ, Algebra.subset_adjoin ⟨f, h, fun _ => rfl⟩⟩
@@ -102,13 +90,6 @@ theorem of_dvd (hU : Affinoid U) {hf : Approx U f} {hg : Approx U g} (h : res hg
   obtain ⟨q, h⟩ := h
   obtain ⟨q, hq, rfl⟩ := exists_res hU q
   exact ⟨q, hq, fun χ hχ => congrArg (pt ⟨χ, hχ⟩) h⟩
-
-def resHom (hU : Affinoid U) : holAlg G C C →+* tateAlg U where
-  toFun f := res (f.2 U hU)
-  map_one' := rfl
-  map_zero' := rfl
-  map_add' _ _ := rfl
-  map_mul' _ _ := rfl
 
 variable (C r) in
 class IsRad : Prop where
@@ -293,10 +274,6 @@ theorem dvd_of_balls (hf : Hol f) (hg : Hol g) (h : ∀ r [IsRad C r], res (hg _
   by_cases k : g χ = 0
   · rw [z χ k, k, zero_mul]
   · rw [e χ k, Pi.div_apply, mul_div_cancel₀ _ k]
-
-variable (G C r) in
-theorem resHom_injective [hr : IsRad C r] : Function.Injective (resHom (aff G C r)) := (injective_iff_map_eq_zero _).2 fun f h =>
-  Subtype.ext (funext (Hol.eq_zero f.2 (.ball hr.pos) 1 fun η k => by rw [one_mul]; exact congrArg (pt ⟨η, k⟩) h))
 
 theorem hartogs (hf : HolOn X f) (h : ∀ r, IsRad C r → Big (pt (U := ball C .univ r)) (Subtype.val ⁻¹' X)) :
     ∃ F : Chars G C → C, Hol F ∧ ∀ χ ∈ X, F χ = f χ := by

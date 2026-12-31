@@ -93,11 +93,6 @@ theorem coeff_spec (f : Λ →+* Λ') [IsLocalHom f] (x) : B.coeff Λ' i (E.spec
 
 end TameBasis
 
-theorem ofD_injective : Function.Injective (E.ofD Λ) := fun a b h => by
-  obtain ⟨B⟩ := E.nonempty_tameBasis
-  obtain ⟨i, hi⟩ := B.exists_isUnit (x := (1 : E.𝔸 Λ)) fun h => E.primitive_of_isUnit isUnit_one (Ideal.le_radical h)
-  exact hi.mul_right_cancel (by rw [← B.coeff_ofD_mul, h, B.coeff_ofD_mul])
-
 theorem algebraMap_injective : Function.Injective (algebraMap (Iwasawa Λ G) (E.𝔸 Λ)) :=
   (injective_iff_map_eq_zero _).2 fun a h => Adic.eq_zero (maximalIdeal (Iwasawa Λ G)) fun k =>
     Ideal.pow_right_mono (le_maximalIdeal (E.isPrimary_I Λ).ne_top) k ((Bdry.algebraMap_mem_iff (T := E.T Λ)).1 (h ▸ zero_mem _))

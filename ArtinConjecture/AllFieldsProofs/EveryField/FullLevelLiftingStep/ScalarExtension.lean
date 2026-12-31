@@ -9,24 +9,7 @@ open ArtinAllFields.Gal ArtinAllFields.EF.EveryFieldAutomorphy
 section Kappa
 variable {R : Type} [CommRing R] [IsLocalRing R] {n : ℕ} (𝒜 : Subalgebra R (Mat n R))
 
-def extendScalarsResidue (f : IdealQuotientSpace 𝒜 (IsLocalRing.maximalIdeal R) →ₗ[R] IdealQuotientSpace 𝒜 (IsLocalRing.maximalIdeal R)) :
-    IdealQuotientSpace 𝒜 (IsLocalRing.maximalIdeal R) →ₗ[R ⧸ IsLocalRing.maximalIdeal R] IdealQuotientSpace 𝒜 (IsLocalRing.maximalIdeal R) :=
-  f.extendScalarsOfSurjective Ideal.Quotient.mk_surjective
-
 variable {𝒜}
-
-theorem extendScalarsResidue_apply (f : IdealQuotientSpace 𝒜 (IsLocalRing.maximalIdeal R) →ₗ[R] IdealQuotientSpace 𝒜 (IsLocalRing.maximalIdeal R))
-    (v : IdealQuotientSpace 𝒜 (IsLocalRing.maximalIdeal R)) : extendScalarsResidue 𝒜 f v = f v := rfl
-
-theorem extendScalarsResidue_comp (f g : IdealQuotientSpace 𝒜 (IsLocalRing.maximalIdeal R) →ₗ[R] IdealQuotientSpace 𝒜 (IsLocalRing.maximalIdeal R)) :
-    extendScalarsResidue 𝒜 (f ∘ₗ g) = extendScalarsResidue 𝒜 f ∘ₗ extendScalarsResidue 𝒜 g := LinearMap.ext fun _ => rfl
-
-theorem extendScalarsResidue_id : extendScalarsResidue 𝒜 (LinearMap.id : IdealQuotientSpace 𝒜 (IsLocalRing.maximalIdeal R) →ₗ[R] _) = LinearMap.id :=
-  LinearMap.ext fun _ => rfl
-
-theorem extendScalarsResidue_inj {f g : IdealQuotientSpace 𝒜 (IsLocalRing.maximalIdeal R) →ₗ[R] IdealQuotientSpace 𝒜 (IsLocalRing.maximalIdeal R)}
-    (h : extendScalarsResidue 𝒜 f = extendScalarsResidue 𝒜 g) : f = g :=
-  LinearMap.ext fun v => LinearMap.congr_fun h v
 
 open Classical in
 def residueClassOfMatrix (a : Mat n R) : IdealQuotientSpace 𝒜 (IsLocalRing.maximalIdeal R) :=

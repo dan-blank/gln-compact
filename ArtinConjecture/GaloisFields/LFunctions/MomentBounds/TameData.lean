@@ -59,9 +59,6 @@ theorem sh_add (a b : B.P → ℂ) (u : ℂ) : sh (a + b) u = sh a u + sh b u :=
 omit hM hB in
 theorem sh_neg (a : B.P → ℂ) (u : ℂ) : sh (-a) u = -sh a u := by funext p; simp [sh]
 omit hM hB in
-theorem sh_smul (s : ℂ) (a : B.P → ℂ) (u : ℂ) : sh (s • a) u = s • sh a u := by
-  funext p; simp [sh, mul_assoc]
-omit hM hB in
 theorem sh_zero (u : ℂ) : sh (0 : B.P → ℂ) u = 0 := by funext p; simp [sh]
 
 def barEquiv₂ : B.P ≃ B.P := ⟨bar, bar, bar_bar hM hB, bar_bar hM hB⟩

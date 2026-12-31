@@ -15,13 +15,6 @@ def rr (k : (D.K →+* ℂ) → GL (Fin D.N) ℂ) :
     (⋀[ℂ]^D.β (ComplexLieAlgebraCoordinates D) × ⋀[ℂ]^(D.β + 1) (ComplexLieAlgebraCoordinates D)) →ₗ[ℂ] (⋀[ℂ]^D.β (ComplexLieAlgebraCoordinates D) × ⋀[ℂ]^(D.β + 1) (ComplexLieAlgebraCoordinates D)) :=
   (exteriorPower.map D.β (adL D k)).prodMap (exteriorPower.map (D.β + 1) (adL D k))
 
-theorem exteriorPairAction_mul (k k' : (D.K →+* ℂ) → GL (Fin D.N) ℂ) (v : ⋀[ℂ]^D.β (ComplexLieAlgebraCoordinates D) × ⋀[ℂ]^(D.β + 1) (ComplexLieAlgebraCoordinates D)) :
-    rr D (k * k') v = rr D k (rr D k' v) := by
-  simp [rr, adjointAction_mul₃, exteriorPower.map_comp]
-
-theorem exteriorPairAction_one (v : ⋀[ℂ]^D.β (ComplexLieAlgebraCoordinates D) × ⋀[ℂ]^(D.β + 1) (ComplexLieAlgebraCoordinates D)) : rr D 1 v = v := by
-  simp [rr, adjointAction_one₄, exteriorPower.map_id]
-
 end ArtinGaloisProofs.KTypeHighestWeight
 
 namespace ArtinGaloisProofs.KTypeHighestWeight

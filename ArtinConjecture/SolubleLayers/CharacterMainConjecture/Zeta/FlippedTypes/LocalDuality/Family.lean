@@ -89,26 +89,4 @@ theorem exists_star : ∃ (n : ℕ) (e : Fin n → Γ p → Iwasawa ℤ_[p] L.�
   rw [e] at d
   exact (mul_eq_zero.1 d.symm).elim (fun e => na (Units.ext (inj (sub_eq_zero.1 e)))) fun e => nb (Units.ext (inj (sub_eq_zero.1 e)))
 
-theorem exists_comm : ∃ (n : ℕ) (x : Fin n → Rec.comm L.K) (e : Fin n → Rec.Char p L.𝒢 → Γ p → ℂ_[p]), (∀ l, L.A.IsFamCocycle (e l)) ∧
-    ∀ χ h, IsCocycle L.K (L.A.toGal χ) h → ∀ g ∈ Rec.comm L.K, ∑ l, h (x l) * e l χ g = den L a b χ * h g := by
-  obtain ⟨R⟩ := L.A.exists_pres rfl
-  obtain ⟨a, rfl⟩ := L.A.gal_surj a
-  obtain ⟨t, ht⟩ := (Submodule.mem_span_range_iff_exists_fun _).1 (R.span_r.ge (Submodule.subset_span ⟨b, rfl⟩))
-  obtain ⟨t, m, ht⟩ : ∃ t : Rec.Char p L.𝒢 → Fin _ → ℂ_[p], (∀ v : Rec.Char p L.𝒢 → Fin _ → ℂ_[p], (∀ i, (v · i) ∈ iwasawaFunctionRing₂ L.𝒢 (CompletedUnramifiedIntegers p L.K)) →
-      (fun χ => v χ ⬝ᵥ t χ) ∈ iwasawaFunctionRing₂ L.𝒢 (CompletedUnramifiedIntegers p L.K)) ∧ ∀ χ, R.r χ ⬝ᵥ t χ = χ.toC b - L.A.eps.toC b :=
-    ⟨fun χ i => (t i).1 χ, fun v h => by simp only [dotProduct]; rw [← Finset.sum_fn]; exact sum_mem fun i _ => mul_mem (h i) (t i).2,
-      fun χ => Eq.trans (by rw [Finset.sum_apply, dotProduct_comm]; rfl) (congrFun ht χ)⟩
-  refine ⟨_, fun l => ⟨a * R.x l * a.1⁻¹ * (R.x l)⁻¹, Subgroup.commutator_mem_commutator a.2 (R.x_mem l)⟩,
-    fun l χ g => R.r χ ⬝ᵥ t χ * R.fox χ g l - R.fox χ g ⬝ᵥ t χ * R.r χ l, fun l => ⟨fun χ => ?_, fun g _ =>
-      Subring.sub_mem _ (Subring.mul_mem _ (m _ R.r_mem) (R.foxDerivative_mem g l)) (Subring.mul_mem _ (m (R.fox · g) (R.foxDerivative_mem g)) (R.r_mem l))⟩, fun χ h c g hg => ?_⟩
-  · rw [R.iff, show (fun g => R.r χ ⬝ᵥ t χ * R.fox χ g l - R.fox χ g ⬝ᵥ t χ * R.r χ l) ∘ R.x = Pi.single l (R.r χ ⬝ᵥ t χ) - R.r χ l • t χ by
-      ext i; simp [R.foxDerivative_generator, Pi.single_apply, mul_comm, eq_comm]]
-    simp [dotProduct_sub, mul_comm]
-  obtain ⟨m, g1⟩ := UnitDeterminants.comm_ker (A := L.A) (χ := χ) hg
-  have k {h} (c : IsCocycle L.K (L.A.toGal χ) h) : ∑ l, h (R.x l) * (R.r χ ⬝ᵥ t χ * R.fox χ g l - R.fox χ g ⬝ᵥ t χ * R.r χ l) = R.r χ ⬝ᵥ t χ * h g := by
-    change h ∘ R.x ⬝ᵥ ((R.r χ ⬝ᵥ t χ) • R.fox χ g - (R.fox χ g ⬝ᵥ t χ) • R.r χ) = _
-    rw [dotProduct_comm, sub_dotProduct, smul_dotProduct, smul_dotProduct, ((R.iff _ _).1 c).1, ← ((R.iff _ _).1 c).2 g m]; simp
-  simp only [UnitDeterminants.apply_comm c a.2 (R.x_mem _)]
-  simp only [sub_mul (_ * _), mul_assoc, Finset.sum_sub_distrib, ← Finset.mul_sum]
-  rw [k c, k UnitDeterminants.isCocycle_characterCochain, ht, den, UnitDeterminants.cb, UnitDeterminants.cb, g1, UnitDeterminants.toGal_eq a.2]; ring
 end ArtinSoluble.C.Zeta.Flip.Leg.Lin

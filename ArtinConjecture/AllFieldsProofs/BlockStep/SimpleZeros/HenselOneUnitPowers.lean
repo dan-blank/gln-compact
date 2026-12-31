@@ -141,9 +141,6 @@ theorem epow_add (x y : ℤ_[p]) : epow p a (x + y) = epow p a x * epow p a y :=
   rw [e]
   exact Ideal.add_mem _ (Ideal.add_mem _ h1 (Ideal.mul_mem_right _ _ h2)) (Ideal.mul_mem_left _ _ h3)
 
-theorem epow_neg_mul (x : ℤ_[p]) : epow p a (-x) * epow p a x = 1 := by
-  rw [← epow_add p ha, neg_add_cancel, epow_zero p ha]
-
 theorem epow_sub_one_dvd (x : ℤ_[p]) : a - 1 ∣ epow p a x - 1 := by
   simpa using epow_approx p ha (x := x) (t := 0) (m := 0) (by simp)
 
@@ -273,10 +270,6 @@ def lin (w : Fin r → ℤ_[p]) (x : G) : ℤ_[p] := ∑ i, w i * padicCoordinat
 theorem lin_mul (w : Fin r → ℤ_[p]) (x y : G) : lin c w (x * y) = lin c w x + lin c w y := by
   simp [lin, coordinate_mul₂, mul_add, Finset.sum_add_distrib]
 theorem lin_one (w : Fin r → ℤ_[p]) : lin c w 1 = 0 := by simp [lin, coordinate_one]
-theorem lin_pow (w : Fin r → ℤ_[p]) (x : G) (n : ℕ) : lin c w (x ^ n) = n * lin c w x := by
-  induction n with
-  | zero => simp [lin_one]
-  | succ n ih => rw [pow_succ, lin_mul, ih]; push_cast; ring
 theorem lin_sub (w w' : Fin r → ℤ_[p]) (x : G) : lin c (w - w') x = lin c w x - lin c w' x := by
   simp [lin, sub_mul, Finset.sum_sub_distrib]
 theorem lin_smul (a : ℤ_[p]) (w : Fin r → ℤ_[p]) (x : G) : lin c (a • w) x = a * lin c w x := by

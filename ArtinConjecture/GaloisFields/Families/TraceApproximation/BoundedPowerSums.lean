@@ -10,11 +10,6 @@ variable {K : Type} [NormedField K] [CharZero K]
 
 def IsEventuallyNormBounded (l : Filter ℕ) (a : ℕ → K) : Prop := ∃ M : ℝ, ∀ᶠ n in l, ‖a n‖ ≤ M
 
-lemma IsEventuallyNormBounded.add {l : Filter ℕ} {a b : ℕ → K} (ha : IsEventuallyNormBounded l a) (hb : IsEventuallyNormBounded l b) : IsEventuallyNormBounded l (fun n => a n + b n) := by
-  obtain ⟨A, hA⟩ := ha
-  obtain ⟨B, hB⟩ := hb
-  exact ⟨A + B, (hA.and hB).mono fun n h => (norm_add_le _ _).trans (add_le_add h.1 h.2)⟩
-
 lemma IsEventuallyNormBounded.mul {l : Filter ℕ} {a b : ℕ → K} (ha : IsEventuallyNormBounded l a) (hb : IsEventuallyNormBounded l b) : IsEventuallyNormBounded l (fun n => a n * b n) := by
   obtain ⟨A, hA⟩ := ha
   obtain ⟨B, hB⟩ := hb

@@ -102,6 +102,4 @@ theorem inertLatticeMeanOfParts_holds : ArtinGalois.EllipticWhittakerLocal.Inert
     have hP : Q.InertWhittakerOfTestFunction Φ = fun g => E.f o₀ * E.W o₀ g := funext fun g => by rw [E.mean g, hint]
     rw [hP, flatAverage_const_mul, naturalAverage_const_mul, DualZetaIntegral_smul, hC s hs', hint]
 
-theorem inertLatticeMeanOfParts_holds₂ : ArtinGalois.EllipticWhittakerLocal.InertLatticeMeanOfParts := inertLatticeMeanOfParts_holds
-
 end ArtinGalois.EllipticWhittakerLocal

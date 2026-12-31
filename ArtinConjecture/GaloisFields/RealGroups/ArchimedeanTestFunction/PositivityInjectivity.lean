@@ -33,6 +33,5 @@ def WhittakerColumnInduction : Prop := ∀ (N κ : ℕ) (C : ℝ) (Φ : Matrix (
 def L2P : Prop := OrthogonalPeriodAtOnePos
 def L2I : Prop := UnipotentOrbitIntegrableOfDecay
 def L2F : Prop := CharacterFormFourierInjective
-def L2C : Prop := CharacterFormFourierInjective → WhittakerColumnInduction
 def WhittakerNonvanishingOfParts : Prop := ArtinGalois.KA.IncreasingWeightHaarBound → OrthogonalPeriodWellDefined → OrthogonalPeriodAtOnePos → UnipotentOrbitIntegrableOfDecay → WhittakerColumnInduction → WhittakerNonvanishingLargeWeightGap
 end ArtinGalois.EllipticWhittakerLocal

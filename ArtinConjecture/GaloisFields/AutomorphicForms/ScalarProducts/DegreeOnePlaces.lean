@@ -101,42 +101,4 @@ theorem surj (he : w.asIdeal.ramificationIdx (𝓞 F) = 1) (hf : w.asIdeal.inert
 
 end glob
 
-section unit
-variable {F K : Type} [Field F] [NumberField F] [Field K] [NumberField K] [Algebra F K]
-
-theorem norm_one_image {E E' : Type*} [NormedField E] [NormedField E'] (f : E →+* E') (hc : Continuous f) {z : E}
-    (h : ‖f z‖ = 1) : ‖z‖ = 1 := by
-  rcases lt_trichotomy ‖z‖ 1 with hz | hz | hz
-  · have := ((hc.tendsto 0).comp (tendsto_pow_atTop_nhds_zero_of_norm_lt_one hz)).norm
-    simp [h] at this
-  · exact hz
-  · have hi : ‖z⁻¹‖ < 1 := by rw [norm_inv]; exact inv_lt_one_of_one_lt₀ hz
-    have := ((hc.tendsto 0).comp (tendsto_pow_atTop_nhds_zero_of_norm_lt_one hi)).norm
-    simp [h] at this
-
-set_option maxHeartbeats 800000 in
-set_option synthInstance.maxHeartbeats 200000 in
-theorem units_iff (w : RamanujanSelberg.Pl K) (he : w.asIdeal.ramificationIdx (𝓞 F) = 1) (hf : w.asIdeal.inertiaDeg (𝓞 F) = 1)
-    (e : Ext (lf (w.under (𝓞 F))) (lf w)) (ho : e.Over) (z : (lf (w.under (𝓞 F))).K) :
-    (‖e.f z‖ = 1 ↔ ‖z‖ = 1) ∧
-      (letI := e.f.toAlgebra; Algebra.norm (lf (w.under (𝓞 F))).K (e.f z) = z) := by
-  let _ : Algebra ((w.under (𝓞 F)).adicCompletion F) (w.adicCompletion K) := e.f.toAlgebra
-  have : ContinuousSMul ((w.under (𝓞 F)).adicCompletion F) (w.adicCompletion K) :=
-    ⟨(e.cont.comp continuous_fst).mul continuous_snd⟩
-  let L := LinearEquiv.ofBijective (Algebra.linearMap ((w.under (𝓞 F)).adicCompletion F) (w.adicCompletion K))
-    ⟨e.f.injective, surj w he hf e ho⟩
-  have : FiniteDimensional ((w.under (𝓞 F)).adicCompletion F) (w.adicCompletion K) := L.finiteDimensional
-  have hc : Continuous (RingEquiv.ofBijective e.f ⟨e.f.injective, surj w he hf e ho⟩).symm := by
-    have h1 := L.symm.toLinearMap.continuous_of_finiteDimensional
-    convert h1 using 1
-    funext u
-    obtain ⟨t, rfl⟩ := surj w he hf e ho u
-    exact ((RingEquiv.ofBijective e.f _).symm_apply_apply t).trans (L.symm_apply_apply t).symm
-  refine ⟨⟨fun h => norm_one_image e.f e.cont h, fun h => norm_one_image
-    (RingEquiv.ofBijective e.f ⟨e.f.injective, surj w he hf e ho⟩).symm.toRingHom hc ?_⟩, ?_⟩
-  · exact (congrArg norm ((RingEquiv.ofBijective e.f _).symm_apply_apply z)).trans h
-  · refine (Algebra.norm_algebraMap z).trans ?_
-    rw [← L.finrank_eq, Module.finrank_self, pow_one]
-
-end unit
 end ArtinGaloisProofs.e_s1

@@ -32,9 +32,6 @@ variable {K : Fld} [NumberField K]
 
 def mkF (hn : 0 < n) (φ : RamanujanSelberg.G K n → ℂ) (h : RamanujanSelberg.IsCuspForm φ) : RamanujanSelberg.Form K := ⟨n, hn, φ, h⟩
 
-theorem loc_iff (v : RamanujanSelberg.Pl K) (φ : RamanujanSelberg.G K n → ℂ) (σ : LocalCorrespondence.Irr (lf v) n) :
-    ArtinGalois.Aut.Loc v φ σ ↔ ArtinGalois.Aut.Sph φ ∧ RegularReciprocity.St.LocOf v φ σ := Iff.rfl
-
 theorem loc_ex (hn : 0 < n) (φ : RamanujanSelberg.G K n → ℂ) (hc : RamanujanSelberg.IsCuspForm φ) (hs : ArtinGalois.Aut.Sph φ) (v : RamanujanSelberg.Pl K) :
     ∃ σ, ArtinGalois.Aut.Loc v φ σ := by
   obtain ⟨σ, h⟩ := ((RegularReciprocity.LocalGlobal₂.locSan.2 K v).1 (mkF hn φ hc) hs).1

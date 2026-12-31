@@ -143,25 +143,6 @@ end Coords
 
 namespace PreBlocks
 
-theorem Lifts.pureAt [Infinite k] (h : B.Lifts L χ T f x G) (hs : s ∈ T) (hd : d ∈ B.dirs L χ T) : B.PureAt L χ s f (x + d) := by
-  intro φ φ' e e' a a' b b'
-  obtain ⟨N, t, u, v, ok, rfl⟩ := exists_sum_row_smul_col_of_mem_dirs hd
-  let r : Fin N ⊕ Bool → T := Sum.elim (fun i => ⟨t i, (ok i).1⟩) fun _ => ⟨s, hs⟩
-  let A : Coords B L χ T (Fin N ⊕ Bool) (Fin N ⊕ Bool) := ⟨(↑), r, r, Sum.elim u (cond · φ' φ), Sum.elim v (cond · e' e),
-    by rintro (i | _ | _); exacts [(ok i).2.1, a, a'], by rintro (i | _ | _); exacts [(ok i).2.2, b, b']⟩
-  obtain ⟨w, hw, ew⟩ : ∃ w, Lin.Blk A.r A.c w ∧ A.pt w = ∑ i, u i • v i :=
-    ⟨.diagonal (Sum.elim 1 0), fun i j n => Matrix.diagonal_apply_ne _ (ne_of_apply_ne r n), by simp [Coords.pt, Matrix.diagonal_apply, A]⟩
-  let δ : Bool → Fin N ⊕ Bool → k := fun i => Pi.single (.inr i) 1
-  have bl : ∀ i j, Lin.Blk A.r A.c (.vecMulVec (δ i) (δ j)) := by rintro _ _ (i | i) (j | j) <;> simp [δ, Matrix.vecMulVec_apply, A, r]
-  have pt : ∀ i j, A.pt (.vecMulVec (δ i) (δ j)) = cond i φ' φ • cond j e' e := fun i j => by
-    simp only [A.pt_vecMulVec, δ, Fintype.sum_single_smul, one_smul]; rfl
-  have l := fun {w} (k : Lin.Blk A.r A.c w) => (A.lifts (fun a => a.2) h k).symm
-  have := Lin.hess_det (f x) (A.mat G) w (δ false) (δ true) (δ true) (δ false)
-  simp only [Lin.der] at this
-  rw [l ((hw.add (bl _ _)).add (bl _ _)), l hw] at this
-  simp only [l (hw.add (bl _ _)), A.pt_add, pt, ew, cond_true, cond_false, ← add_assoc] at this
-  simp only [defect, mix]; linear_combination this
-
 theorem Lifts.move [L.FiniteIndex] (hχ : IsChar L χ) (h : B.Lifts L χ T f x G) (hd : d ∈ B.dirs L χ T) (ne : f (x + d) ≠ 0) :
     ∃ G', B.Lifts L χ T f (x + d) G' := by
   obtain ⟨_, _, _, A, hA⟩ := Coords.exists_basis hχ T

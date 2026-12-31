@@ -22,10 +22,4 @@ def MassUniq : Prop := Hyps → ForallTwistData fun k _ _ _ _ _ _ _ _ T gc => �
     ∑ᶠ τ : ArtinGalois.PW.Mem Tw i, m τ * mon T Tw n gc i μ ((W0 T Tw n gc).ev i τ).2 =
     ∑ᶠ τ : ArtinGalois.PW.Mem Tw i, m' τ * mon T Tw n gc i μ ((W0 T Tw n gc).ev i τ).2) → m = m'
 
-def SpecA : Prop := Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∃ κ₀ : ℕ, ∀ κ ≥ κ₀, ∀ Tw : Tower2 k, Tw.N = 2 * n + 1 →
-  ∀ S : Sys T Tw n gc g κ O, ∃ a : ℂ, ∀ i (B : ℝ), IsLocalFactorProduct S i B → ∃ m : ArtinGalois.PW.Mem Tw i → ℂ,
-    (∀ μ, IsSupportedOffS T Tw n gc μ → (g.Z _).WhittakerCoefficientAt (g.θ (S.Φ i μ)) 1 =
-      ∑ᶠ τ : ArtinGalois.PW.Mem Tw i, m τ * mon T Tw n gc i μ ((W0 T Tw n gc).ev i τ).2) ∧
-    ∀ τ (π : Form k), Match T gc Tw n i τ π → m τ * (((W0 T Tw n gc).Res π : ℝ) : ℂ) = a * B * AsC (W0 T Tw n gc) 1 π 0
-
 end ArtinGalois.AutomorphicHeckeAnalysis.MassIdentityPieces

@@ -71,14 +71,5 @@ theorem exists_perm (gen : Fam.Generic B W L π f) {v : B.PrimesAboveP L} {w : B
   rwa [← one.prod, ← one₁.prod, ← Equiv.prod_comp σ, Fintype.prod_eq_mul_prod_compl j, Fintype.prod_eq_mul_prod_compl j,
     Finset.prod_congr rfl fun l (m : l ∈ ({j}ᶜ : Finset _)) => hk l (by simpa using m) u, mul_left_inj] at this
 
-theorem above (gen : Fam.Generic B W L π f) (hL) (e : a⁻¹ * ofSeq p a' ∈ L₁) (cc : Fam.cen B L₁ π₁ = Ch.conj (Fam.cen B L π) a hL)
-    (up : ∀ᶠ m in NatHyperfilter, ∀ q, RootsUp B (π m) (π₁ m) (a' m • q) q f) : Above a J.chars J₁.chars := .of_norm hL fun v w n hv nm c => by
-  have m := (J.emb.isSetSeq h.field v fun m => ((J₁.e w * a'⁻¹) m)⁻¹ • B.v₀).1 (by
-    simp only [Par.place_eq]
-    rw [Hecke.ofSeq_inducedPlace, ← B.pr_eq_iff_place_mem_prime, v.prime_of_embedding_eq, ← hv, B.pr_eq_iff_exists_mul]
-    exact ⟨1, _, hL _ (mul_mem (J₁.emb w) (L₁.toSubgroup.inv_mem e)), by simp [mul_assoc]⟩)
-  obtain ⟨σ, k⟩ := one.exists_perm one₁ gen n nm (cc ▸ c _) ((up.and m).mono fun m k => (k.1 _).of_mem (by simpa [mul_smul] using k.2))
-  exact σ.surjective.forall.2 fun i => ⟨i, fun u => congrArg (Units.map _) (k i u)⟩
-
 end Jet.IsOne
 end ArtinSoluble.L.Multivectors

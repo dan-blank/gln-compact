@@ -21,9 +21,6 @@ def IsImageOfWeightVectorSpace (Q : Submodule ℂ (AutomorphicRepresentationsGL.
     StableSubspacesHaveWeightVector k W ∧ (∀ f ∈ W, ∀ t ∈ AutomorphicRepresentationsGL.UnitaryMaximalCompact ℂ (Fin N), T (SymplecticTransfer.rt t f) = SymplecticTransfer.rt (AutomorphicRepresentationsGL.jC w0 t) (T f)) ∧ Q = W.map T
 
 theorem rightTranslate_add₄ (h : AutomorphicRepresentationsGL.GA K (Fin N)) (F G : AutomorphicRepresentationsGL.GA K (Fin N) → ℂ) : SymplecticTransfer.rt h (F + G) = SymplecticTransfer.rt h F + SymplecticTransfer.rt h G := rfl
-theorem rightTranslate_smul₄ (h : AutomorphicRepresentationsGL.GA K (Fin N)) (c : ℂ) (F : AutomorphicRepresentationsGL.GA K (Fin N) → ℂ) : SymplecticTransfer.rt h (c • F) = c • SymplecticTransfer.rt h F := rfl
-theorem rightTranslate_sub₃ (h : AutomorphicRepresentationsGL.GA K (Fin N)) (F G : AutomorphicRepresentationsGL.GA K (Fin N) → ℂ) : SymplecticTransfer.rt h (F - G) = SymplecticTransfer.rt h F - SymplecticTransfer.rt h G := rfl
-
 theorem KS_sup_of_KS {M R : Submodule ℂ (AutomorphicRepresentationsGL.GA K (Fin N) → ℂ)} (hM : IsUnitaryGroupStable w0 M) (hR : IsUnitaryGroupStable w0 R) : IsUnitaryGroupStable w0 (M ⊔ R) := by
   intro t ht F hF
   obtain ⟨m, hm, r, hr, rfl⟩ := Submodule.mem_sup.mp hF

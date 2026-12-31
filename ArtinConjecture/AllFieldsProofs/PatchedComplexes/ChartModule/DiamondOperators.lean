@@ -221,28 +221,6 @@ theorem weyl_semiconjBy_twistedDiamondValue (σ : ι → Equiv.Perm (Fin N)) (q 
     exact (show SemiconjBy _ (algebraMap R _ r) (algebraMap R _ r) from (Algebra.commutes r _).symm).mul_right
       (((weyl_semiconjBy_torusGenerator h σ q).sub_right (SemiconjBy.one_right _)).pow_right k)
 
-theorem W_twNorm (σ : ι → Equiv.Perm (Fin N)) : Commute (W p N R g h.inj σ) (alg h (twNorm p N g η)) := by
-  let F (q : ι × Fin N) : Tor (K := K) N R := ∑ k ∈ range (ord p g q.1), cc p N g η q ^ k
-  let π : ι × Fin N ≃ ι × Fin N := ⟨fun q => (q.1, σ q.1 q.2), fun q => (q.1, (σ q.1).symm q.2), fun q => by simp, fun q => by simp⟩
-  have hF (q : ι × Fin N) : SemiconjBy (W p N R g h.inj σ) (alg h (F q)) (alg h (F (π q))) := by
-    simp only [F, π, Equiv.coe_fn_mk, map_sum]
-    induction range (ord p g q.1) using Finset.induction with
-    | empty => simp
-    | insert a s ha ih =>
-      rw [sum_insert ha, sum_insert ha]
-      refine SemiconjBy.add_right ?_ ih
-      simp only [cc, map_pow, map_mul]
-      exact ((weyl_semiconjBy_diamond h σ q).mul_right ((weyl_semiconjBy_twistedDiamondValue h σ q).pow_right _)).pow_right _
-  have (s : Finset (ι × Fin N)) : SemiconjBy (W p N R g h.inj σ) (alg h (∏ q ∈ s, F q)) (alg h (∏ q ∈ s, F (π q))) := by
-    induction s using Finset.induction with
-    | empty => simp
-    | insert a s ha ih =>
-      rw [prod_insert ha, prod_insert ha, map_mul, map_mul]
-      exact (hF a).mul_right ih
-  have := this univ
-  rw [Equiv.prod_comp π F] at this
-  exact this
-
 theorem diamondNorm_apply (f : ChartLevelModule p N R g) (b : GA K N) :
     alg h (diamondNorm p N R g) f (b : GA K N ⧸ ProductLocalLevel (wp g) (lvU p N g)) = proj p N R g f (b : GA K N ⧸ ChartIntermediateLevel N g) := by
   suffices e : Finsupp.lapply (b : GA K N ⧸ ProductLocalLevel (wp g) (lvU p N g)) ∘ₗ alg h (diamondNorm p N R g) =

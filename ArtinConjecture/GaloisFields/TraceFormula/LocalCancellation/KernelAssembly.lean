@@ -41,23 +41,4 @@ def YFactP : Prop := ArtinGalois.AutomorphicHeckeAnalysis.SliceMeasureTransport.
   MeasurableDensitySpectralMeasure → TrMeas → TrEx → ArtinGalois.BaseChangeLemmaOfInputs.ConjStd → Unimod → PsiLoc →
   ForLargeUniformSystems fun k _ _ k' L K _ _ hS T gc g R n O κ Tw S M r => ∀ r', r = r' + 1 → SliceFactorisationAtPlace T gc g n O κ Tw S M r'
 
-def ConditionalLocalCancellation : Prop := SMb' → WeilDeligneDictionary.Checks → ArtinGalois.AutomorphicHeckeAnalysis.BoundedLocalFactor.BoundedLocalVariation
-
-theorem head_of (hFP : YFactP) (hRg : ArtinGalois.AutomorphicHeckeAnalysis.SliceRegularity.Reg) (hBL : ArtinGalois.AutomorphicHeckeAnalysis.LocalSliceBound.BddLoc) (hTD : ArtinGalois.AutomorphicHeckeAnalysis.KsU.TestD3)
-    (hPE : ArtinGalois.AutomorphicHeckeAnalysis.CompactMirabolicSubgroup.CompactMirabolicDatumExists) (hHP : ArtinGalois.AutomorphicHeckeAnalysis.DensityOnCountableFamily.HaarPEx) (hKS : ArtinGalois.AutomorphicHeckeAnalysis.LocalDensitySplitInert.KSpecS) (hKI : ArtinGalois.AutomorphicHeckeAnalysis.LocalDensitySplitInert.KSpecI)
-    (hDX : ArtinGalois.AutomorphicHeckeAnalysis.ConditionalGenericData.DataX2) (hPC : ArtinGalois.AutomorphicHeckeAnalysis.LocalAveragingPieces.AddCharLocalComponents) (hLM : ArtinGalois.AutomorphicHeckeAnalysis.LocalAveragingPieces.LiftM) (hTV : ArtinGalois.AutomorphicHeckeAnalysis.SpectralTotalVariation.TotalVariationIndepOfPlaces)
-    (spectralMeasure_kernel : ArtinGalois.AutomorphicHeckeAnalysis.SpectralMeasureDensities.ExistsSpectralDensities) : ConditionalLocalCancellation := by
-  intro hSMb hCk
-  unfold ArtinGalois.AutomorphicHeckeAnalysis.BoundedLocalFactor.BoundedLocalVariation
-  intro h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20
-  unfold ArtinGalois.AutomorphicHeckeAnalysis.BoundedLocalFactor.BoundedLocalFactorComparison
-  refine pre7_big _ _ ?_ (pre7_and _ _ (hFP h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20)
-    (hRg h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20))
-  intro k _ _ k' L K _ _ hS T gc g R n O κ Tw S M r hRn hr hk
-  obtain ⟨hr1, hr2⟩ := Finset.mem_Icc.mp hr
-  obtain ⟨r', rfl⟩ : ∃ r', r = r' + 1 := ⟨r - 1, by omega⟩
-  obtain ⟨Gf⟩ := mkGlobF h8 h9 h16 h3 h4 h14 h1 h2 hLM hTV spectralMeasure_kernel (r := r' + 1) (Nat.succ_pos r') (g.Z (r' + 1))
-  exact boundedLocalFactorComparison_of_crossIdentity (crossIdentity_of_globalKernel h11 h12 (by omega) (globalKernel_of_globalSliceKernel (kerS_of T gc g n O κ Tw S M r' (by omega) Gf
-    (hk.1 r' rfl) (hk.2 r' rfl) h18 hBL hTD hPE hHP hKS hKI hDX h8 hCk hPC h20)))
-
 end ArtinGaloisProofs.SliceClassKernel

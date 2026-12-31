@@ -22,7 +22,6 @@ end
 end ArtinGalois.TateEulerCharacteristic
 
 namespace ArtinGalois.TateEulerCharacteristic
-def FinEulerC : Prop := ∀ (q : ℕ) [Fact q.Prime], FinEuler q
 def LimEulerC : Prop := ∀ (q : ℕ) [Fact q.Prime], LimEuler q
 def TateEulerOfLimitEuler : Prop := LimEulerC → ArtinGalois.PadicHodgeTateDualityStatements.TateEulerC
 end ArtinGalois.TateEulerCharacteristic

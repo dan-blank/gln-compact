@@ -35,9 +35,6 @@ theorem orient_rep {F K : Type} [Field F] [Field K] [Algebra F K] (v : InfiniteP
     ArtinGalois.Aut.orient v w (Multiset.replicate n ((0 : ℤ), (0 : ℂ))) = Multiset.replicate n ((0 : ℤ), (0 : ℂ)) := by
   unfold ArtinGalois.Aut.orient; split_ifs <;> simp [Multiset.map_replicate]
 
-theorem charpoly_roots_card_map {n : ℕ} (M : Matrix (Fin n) (Fin n) ℂ) :
-    (M.charpoly.roots.map f0).card = n := by rw [Multiset.card_map, roots_card]
-
 theorem clause1 (hS : LocalCorrespondence.LocalDataNonempty) (F K : Fld) [NumberField F] [NumberField K] (h : F ≤ K) (n : ℕ)
     (ρ : AbsGaloisRat → GL (Fin n) ℂ) : letI := ArtinGalois.Top.alg h
     ∀ (A : ArtinGalois.Par.Fam F) (A' : ArtinGalois.Par.Fam K), ArtinGalois.Aut.ArtinRep F ρ → ArtinGalois.Par.OfArtin F ρ A →

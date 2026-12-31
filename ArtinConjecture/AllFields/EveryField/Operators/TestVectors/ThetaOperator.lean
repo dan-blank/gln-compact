@@ -66,13 +66,4 @@ theorem exists_plain_le : ∃ c, τ.IsPre (N := N) c ∧ ∀ S₀ S, S₀ ⊆ S 
       ((X.sys (coef S₀ (cong p K N) π) 𝒜).map (X.sys (coef S₀ (cong p K N) π') 𝒜) id (w ∘ ·)).toAddMonoidHom (by simp)
       fun _ _ => map_of (isMap_pt w k), LinearMap.toAddMonoidHom_coe]
 
-variable (N) in
-theorem exists_plain : ∃ c, τ.IsPre (N := N) c ∧ ∀ S, 𝔰.IsModulus S → ∀ la, IsTwFn S τ.χ la → ∀ (R : Type) [CommRing R] (ℓ : A →+ R) (𝒜), 𝒜 = ∅ ∨ 𝒜 = .univ →
-    ∃ H : ∀ (W : Type) [AddCommGroup W] [Module R W] (π : Submodule R (GA K N → W)), Module.End R (X.sys (coef S (cong p K N) π) 𝒜).Ch,
-      ∀ (W : Type) [AddCommGroup W] [Module R W] (π), Deg 1 (H W π) ∧
-        (∀ x, coeff X S (τ.ker X N) la ℓ _ x - op X S ∅ (cong p K N) (fun s => c (s.map (filteredMapsVertex k))) (coeffTest la ℓ .id) _ _ x = d (H W π x) + H W π (d x)) ∧
-        ∀ (W' : Type) [AddCommGroup W'] [Module R W'] (π') (w : W →ₗ[R] W'), (∀ f ∈ coef S (cong p K N) π, w ∘ f ∈ coef S (cong p K N) π') →
-          ∀ x, H W' π' (Sys.map _ _ id (w ∘ ·) x) = Sys.map _ _ id (w ∘ ·) (H W π x) := 
-  (exists_plain_le N τ X).imp fun _ => .imp_right fun h S => h S S subset_rfl
-
 end ArtinAllFields.EF.Op.TestVectors₂

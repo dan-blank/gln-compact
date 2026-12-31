@@ -24,6 +24,4 @@ def Conv : Prop := ∀ (x : LF) (n : ℕ) (μ : Measure (x.G n)) (D : Ms x) (f :
     Integrable (fun g => φ g.val * f g * (‖g.val.det‖ : ℂ) ^ (s + ((n : ℂ) - 1) / 2)) μ
 def ZSpanM : Prop := MatrixCoefficientModerateGrowth → GrW → Conv → ZSpan
 def LocIdM : Prop := GrW → Conv → LocId
-def JPSSInGodementJacquetSpanOfGrowth : Prop := MatrixCoefficientModerateGrowth → GrW → Conv → JPSSInGodementJacquetSpan
-def Fact2M : Prop := MatrixCoefficientModerateGrowth → Conv → LocalBiequivariantFactorisation
 end ArtinGalois.Z

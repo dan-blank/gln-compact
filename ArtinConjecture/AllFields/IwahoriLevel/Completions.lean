@@ -13,10 +13,6 @@ def powUnits (e : ℕ) : Subgroup Fˣ := (units F).map (powMonoidHom e)
 theorem mem_powUnits {u : Fˣ} : u ∈ powUnits F e ↔ ∃ y ∈ units F, y ^ e = u := Iff.rfl
 @[simp] theorem powUnits_one : powUnits F 1 = units F := by ext; simp [mem_powUnits]
 theorem powUnits_le : powUnits F e ≤ units F := by rintro _ ⟨y, hy, rfl⟩; exact pow_mem hy e
-theorem powUnits_anti (h : e ∣ n) : powUnits F n ≤ powUnits F e := by
-  obtain ⟨d, rfl⟩ := h
-  rintro _ ⟨y, hy, rfl⟩; exact ⟨y ^ d, pow_mem hy d, (pow_mul' y e d).symm⟩
-
 variable [IsUltrametricDist F]
 namespace IwahoriCompletions
 open IsUltrametricDist
@@ -89,15 +85,6 @@ theorem IsRes.subgroupOf (h : IsRes ρ) (he : e ∣ Nat.card C) :
 theorem IsRes.relIndex (h : IsRes ρ) (he : e ∣ Nat.card C) : (powUnits F e).relIndex (units F) = e := by
   rw [Subgroup.relIndex, h.subgroupOf he, Subgroup.index_comap_of_surjective _ h.surj, IsCyclic.index_powMonoidHom_range,
     Nat.gcd_eq_right he]
-
-theorem IsRes.isCyclic (h : IsRes ρ) {U : Subgroup Fˣ} (hU : IsTame U) :
-    IsCyclic (units F ⧸ U.subgroupOf (units F)) ∧ Finite (units F ⧸ U.subgroupOf (units F)) := by
-  let f := ρ.liftOfSurjective h.surj ⟨QuotientGroup.mk' (U.subgroupOf (units F)), fun u hu =>
-    (QuotientGroup.eq_one_iff u).2 (hU.mem _ ((h.ker u).1 hu))⟩
-  have : Function.Surjective f := fun x => by
-    obtain ⟨u, rfl⟩ := QuotientGroup.mk_surjective x
-    exact ⟨ρ u, by simp [f]⟩
-  exact ⟨isCyclic_of_surjective f this, .of_surjective f this⟩
 
 theorem IsRes.root (h : IsRes ρ) (he : e * n ∣ Nat.card C) : ∃ ζ ∈ powUnits F e, IsPrimitiveRoot ζ n := by
   obtain ⟨c, hc⟩ := IsCyclic.exists_ofOrder_eq_natCard (α := C)
@@ -212,13 +199,4 @@ theorem relIndex_powUnits (h : e ∣ Ideal.absNorm v.asIdeal - 1) :
   have := IwahoriCompletions.finite_res v
   (IwahoriCompletions.isRes v).relIndex (by rwa [IwahoriCompletions.card_units])
 
-theorem IsTame.isCyclic_diamond {v : HeightOneSpectrum (𝓞 K)} {U : Subgroup (v.adicCompletion K)ˣ} (hU : IsTame U) :
-    IsCyclic (units (v.adicCompletion K) ⧸ U.subgroupOf (units _)) :=
-  have := IwahoriCompletions.finite_res v
-  ((IwahoriCompletions.isRes v).isCyclic hU).1
-
-theorem IsTame.finite_diamond {v : HeightOneSpectrum (𝓞 K)} {U : Subgroup (v.adicCompletion K)ˣ} (hU : IsTame U) :
-    Finite (units (v.adicCompletion K) ⧸ U.subgroupOf (units _)) :=
-  have := IwahoriCompletions.finite_res v
-  ((IwahoriCompletions.isRes v).isCyclic hU).2
 end ArtinAllFields.Loc

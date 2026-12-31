@@ -74,14 +74,6 @@ theorem op_sum_act (hM : ArtinGalois.MeanValueSeriesProperties.Mono) (hB : B.toP
     refine Finset.sum_congr rfl fun ν _ => Finset.sum_congr rfl fun μ _ => ?_
     rw [exp_neg_add_mul]; ring
 
-theorem op_congr (η : ℝ → ℂ) (σ' : ℝ) (F G : ℂ → ℂ) (h : ∀ v : ℂ, v.re = σ' → F v = G v) (u : ℂ) (hu : u.re = σ') :
-    op η F u = op η G u := by
-  simp only [op]
-  congr 1
-  refine integral_congr_ae (Filter.Eventually.of_forall fun θ => ?_)
-  simp only
-  rw [h _ (by simp [hu])]
-
 def win (x y y' ρ w : ℝ) : ℂ := ηP W i x (w + ρ) * (ηP W i y w - ηP W i y' w)
 
 theorem contDiff_win (x y y' ρ : ℝ) : ContDiff ℝ ∞ (win W i x y y' ρ) :=

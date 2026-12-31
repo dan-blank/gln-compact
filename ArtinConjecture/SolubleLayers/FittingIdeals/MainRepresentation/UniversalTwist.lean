@@ -22,9 +22,6 @@ theorem univ_map (f : A →+* B) (b : Bool) : (D.univ ρ b S).map (mapCoeff _ f)
 theorem permutationModuleBar_map (f : A →+* B) : (D.PermutationModuleBar A).map f = D.PermutationModuleBar B := by
   rw [Setting.PermutationModuleBar, D.V_map, MonoidHom.comp_one]; rfl
 
-theorem map_twist_of_eq_one (f : A →+* B) {χ : D.GK →* Aˣ} (h : ∀ g, f (χ g) = 1) : (ρ.twist χ).map f = ρ.map f :=
-  MonoidHom.ext fun g => Matrix.ext fun i j => by simp [h]
-
 theorem branch_eq_one (b : Bool) {g : D.GK} (h : (g : 𝔾 p) ∈ D.Kω) : D.branch A b g = 1 := by
   cases b
   · rfl
@@ -81,16 +78,5 @@ theorem selDet_univ_map [IsLocalRing B] [IsNoetherianRing B] [IsAdicComplete (ma
   have : PComplete p B := .of_mem (maximalIdeal B) (h.localHom f).p_mem
   rw [← univ_map]
   exact (isRep_univ D h hZ.level.toIsPrimeSet b).selmerDetGenerator_localHom hZ _
-
-theorem _root_.ArtinSoluble.R.Setting.XiTilde_univ (h : ρ.IsRep A S) (hS : D.IsGoodModulus S) (t b : Bool) :
-    (D.univ ρ b S).XiTilde (Iwasawa A (Cl D.K.toSubgroup S)) (D.side t) S =
-      (D.univ ρ b S).SelmerDeterminant (Iwasawa A (Cl D.K.toSubgroup S)) (D.side t) S := by
-  have := zpFinite_proPClassGroup hS.toIsPrimeSet
-  have : PComplete p A := .of_mem (maximalIdeal A) h.p_mem
-  have : CA.IsCNL (Iwasawa A (Cl D.K.toSubgroup S)) := {}
-  refine Selmer.XiTilde_eq_Xi D.p_ne_two (side_le D t) hS.toIsLevel (isRep_univ D h hS.toIsPrimeSet b) fun w hw => ?_
-  have hφ := D.isFrob_someFrob D.K le_rfl w
-  exact ⟨hS.deep w hw.1 hw.2, _, hφ,
-    (isPrimitive_det D hS.toIsLevel b ((D.good_iff hw.2 hφ).1 (hS.good w hw.1 hw.2))).mem_nonZeroDivisors⟩
 
 end ArtinSoluble.R.Main

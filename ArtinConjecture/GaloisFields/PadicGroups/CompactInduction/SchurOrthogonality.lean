@@ -31,8 +31,5 @@ def FDSizeSt : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [Num
           Q.haarIntegralModCenter (fun s => Q.SplitTestFunctionOfWhittaker W₁ W₂ s * conj (Q.SplitTestFunctionOfWhittaker u₁ u₂ s)) = (lam : ℂ) * (kirD Q.D Wb₁ u₁ * kirD Q.D Wb₂ u₂)) →
         c / Module.finrank ℂ L.V ≤ lam ∧ lam ≤ C / Module.finrank ℂ L.V
 
-def D7Orth : Prop := OnlyCenterCompactIntertwines → MackeyCompactInductionSupercuspidal → EllipticLevelIsSupercuspidal → SupercuspidalWhittakerMirabolicSupport → KirillovContainsFiniteDoubleCosetSupport → WhittakerFunctionalUnique → CSuppSt → PerFormSt → PairCIndSt →
-  WhittakerSupportClassShift → DualWhittakerSupportClassShift → IndepSt → NondegSt → FDOrthSt
-def D7Size : Prop := ExplicitWhittakerVector → DualCompactInductionWhittakerVector → EllipticLevelIsSupercuspidal → SupercuspidalWhittakerMirabolicSupport → WhittakerFunctionalUnique → PerFormSt → PairCIndSt → FDSizeSt
 def D7Join : Prop := FDOrthSt → FDSizeSt → FDegSt
 end ArtinGalois.EllipticWhittakerLocal

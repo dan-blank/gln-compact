@@ -21,8 +21,6 @@ def ball (B : Base) : Subring (Ql B.p) where
   zero_mem' := by simp
   neg_mem' {x} hx := by simpa using hx
 
-theorem mem_ball {x : Ql B.p} : x ∈ ball B ↔ ‖x‖ ≤ 1 := Iff.rfl
-
 theorem norm_sub_le_max_of_ultrametric₄ {L : Type} [SeminormedAddCommGroup L] [IsUltrametricDist L] (x y : L) : ‖x - y‖ ≤ max ‖x‖ ‖y‖ := by
   simpa [sub_eq_add_neg] using IsUltrametricDist.norm_add_le_max x (-y)
 

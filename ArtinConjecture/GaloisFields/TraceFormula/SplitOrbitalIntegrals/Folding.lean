@@ -46,6 +46,5 @@ def SplitZetaContinuation : Prop := ∀ (G : Glob F k) (m r' : ℕ), Odd (m + 1)
 
 def SplitWhittakerPointwiseAllFields : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], SplitWhittakerPointwiseFormula (F := F) (k := k)
 def SplitFoldingOfPointwise : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], SplitWhittakerPointwiseFormula (F := F) (k := k) → SplitFoldingIdentity (F := F) (k := k)
-def SplitZetaContinuationAll : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], SplitZetaContinuation (F := F) (k := k)
 def SplitCoprimeFoldingOfParts : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], SplitFoldingIdentity (F := F) (k := k) → SplitZetaContinuation (F := F) (k := k) → SplitFoldingCoprime (F := F) (k := k)
 end ArtinGalois.EllipticWhittakerLocal

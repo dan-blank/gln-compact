@@ -89,23 +89,6 @@ def kr (𝒪 : OrdTh E W) : D.KroneckerClassFamily₂ W := (D.exists_isEventuall
 variable {D} {κ₀ : Pat.KroneckerClassFamily E W} {κ : D.KroneckerClassFamily₂ W} (h : D.IsEventuallySameKroneckerClass κ₀ κ) {𝒮 : Set (S.Fam (N + 1))} {𝒜 : ℕ → Set (Pos D.K)} (su : 𝒜 = D.supp 𝒮 ∨ 𝒮 = .univ ∧ 𝒜 = ⊤)
 include h su
 
-theorem IsEventuallySameKroneckerClass.iso (dp : S.IsDeep) {Γ : Type} [CommGroup Γ] [TopologicalSpace Γ] [IsFiniteZpModule p Γ] (δ : S.Tor (N + 1) →ₜ* Γ) :
-    ∃ e : ((Pat.real κ₀).ch δ).Y 𝒮 ≅ D.patchedFlagComplex (Pat.lim W Γ) 𝒜 (.iwasawaCharacterDatum W δ),
-      (∀ T ≥ S, ∀ l la, D.Approx (Pat.lim W Γ) l la → ((Pat.real κ₀).ch δ).Z 𝒮 T l ≫ e.hom = e.hom ≫ D.patchedOperatorEnd _ 𝒜 (D.katz _ S κ T la) _) ∧
-      ∀ v ∉ S.primes, ∀ k, ((Pat.real κ₀).ch δ).hecke 𝒮 v k ≫ e.hom = e.hom ≫ D.patchedOperatorEnd _ 𝒜 (D.hecke _ S _ v k) _ := by
-  obtain ⟨e, z, t⟩ := StageRingComparison.exists_iso (R := Pat.StageRing W Γ) D (Pat.isLim W Γ) h.same su (Datum.ok_iw_of_isDeep W dp δ) (Pat.chr W δ) fun i k a c e => by
-    simp only [Pat.chr, MonoidHom.comp_apply, e]; rfl
-  refine ⟨e, fun T le l la ap => ?_, t⟩
-  have cl : ∀ᶠ i : StageIndex₂ in StageUltrafilter₃, IsClassFn (T.st i.2) (la i ∘ FixedFieldPlaces.down F D.fld i.2) := Pat.StageUltrafilter₃.of_forall fun j => by
-    filter_upwards [FixedFieldPlaces.ae_same D, FixedFieldPlaces.placeToStage_lev D T] with m s e
-    rw [← e, s.classFn]; simpa only [Function.comp_def, s.left] using ap.cls (j, m)
-  have a : Pat.Approx l (Pat.approx l) := by
-    refine .approx (la := fun i => if IsClassFn (T.st i.2) (la i ∘ FixedFieldPlaces.down F D.fld i.2) then la i ∘ FixedFieldPlaces.down F D.fld i.2 else 0) ⟨fun i => ?_, fun a => ?_⟩
-    · split_ifs with k; exacts [k, Pat.cls_const 0]
-    exact ((Pat.isLim W Γ).congr (cl.mono fun i k => congrFun (if_pos k) (a i))).trans ((ap.lim_up fun i => FixedFieldPlaces.down F D.fld i.2 (a i)).trans
-      (congrArg (fun f : ℕ → T.LevelClassGroup => l (Filter.limUnder (NatHyperfilter : Filter ℕ) f)) (funext fun j => FixedFieldPlaces.recCl_congr T ((FixedFieldPlaces.ae_same D).mono fun m s => s.right (a (j, m))))))
-  exact z T le _ _ a.cls ap.cls fun b => (a.lim _).trans (ap.lim_up b).symm
-
 theorem IsEventuallySameKroneckerClass.lift [IsLocalRing A] [IsNoetherianRing A] [∀ j, Module.Finite W (R j)] {y : Datum (N + 1) (StageRingProduct R) S} (ok : y.Ok) {x : StageRingProduct R →+* A} (l : Pat.IsLim StageUltrafilter₃ x)
     {δ : ArtinAllFields.Pt (OO W) (S.Tor (N + 1)) A} (un : y.Under x δ) : ∃ L : ArtinAllFields.OperatorCalculus.Lift δ (((Pat.real κ₀).ch (.id _)).Y 𝒮) (D.patchedFlagComplex x 𝒜 y),
       (∀ T ≥ S, ∀ l la, CyclicPatchedModules.IsLetter l → D.Approx x (δ ∘ l) la → L.map (((Pat.real κ₀).ch (.id _)).Z 𝒮 T l) = D.patchedOperatorEnd x 𝒜 (D.katz _ S κ T la) y) ∧

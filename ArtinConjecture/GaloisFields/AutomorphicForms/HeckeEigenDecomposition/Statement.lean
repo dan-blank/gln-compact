@@ -31,9 +31,6 @@ def HeckeSystemsFiniteOrthogonal : Prop := ∀ (k : Fld) [NumberField k] [IsCMFi
   0 < N → Sp.Adm Sg F → RamanujanSelberg.IsCuspForm F → ∃ Λ : Finset (RamanujanSelberg.Pl k → Multiset ℂ), (∀ s ∈ Λ, ∀ w ∉ Sg, (s w).card = N) ∧
     ∀ A a, InHeckeTranslationAlgebra Sg A a → (∀ s ∈ Λ, a s = 0) → A F = 0
 
-def HeckeOrthogonalityOfPremises : Prop := ArtinGalois.AutomorphicAnalyticInputs.BrumleyThornerZaman → ArtinGalois.BaseChangeIntermediate.NearPar → ArtinGalois.BaseChangeLemmaOfInputs.SpanLoc → ArtinGalois.BaseChangeLemmaOfInputs.SphericalCuspFormTranslate → ArtinGalois.BaseChangeLemmaOfInputs.IsArtinConductorExponent →
-  WeilDeligneDictionary.Conductors → ArtinGalois.BaseChangeLemmaOfInputs.FormOps → ArtinGalois.BaseChangeLemmaOfInputs.CenInf → HeckeSystemsFiniteOrthogonal
-
 def HeckeAcrossPairing : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (N : ℕ) (Sg : Finset (RamanujanSelberg.Pl k)) (F : RamanujanSelberg.G k N → ℂ)
   (A : (RamanujanSelberg.G k N → ℂ) → RamanujanSelberg.G k N → ℂ) (a : (RamanujanSelberg.Pl k → Multiset ℂ) → ℂ) (π : AutomorphicRepresentationsGL.Cusp k (Fin N)),
   0 < N → Sp.Adm Sg F → RamanujanSelberg.IsCuspForm F → InHeckeTranslationAlgebra Sg A a → PairingFormFiniteness.PairsW (A F) π → PairingFormFiniteness.PairsW F π ∧ a (RamanujanSelberg.satR π) ≠ 0

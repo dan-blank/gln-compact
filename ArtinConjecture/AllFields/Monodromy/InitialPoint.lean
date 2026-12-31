@@ -40,7 +40,6 @@ structure IsLink (𝔭 : Ideal S.Λ) : Prop extends S.IsZero 𝔭 where
 def IsSeed (ℓ : Fin N → Fin N → Ideal S.Λ) : Prop :=
   ∀ j : Fin N, 0 < j.1 → ∃ i < j, S.IsLink (ℓ i j) ∧ ∀ k < j, S.zeta ∈ ℓ k j → k = i
 def IsChain (ℓ : Fin N → Fin N → Ideal S.Λ) : Prop := ∀ i j : Fin N, i.1 + 1 = j.1 → S.zeta ∈ ℓ i j
-def IsStrict (ℓ : Fin N → Fin N → Ideal S.Λ) : Prop := ∀ i j, j < i → S.zeta ∉ ℓ i j
 def IsTransverse (ℓ : Fin N → Fin N → Ideal S.Λ) (ψ : F.G → ZMod p) : Prop :=
   ∀ i j, i < j → S.zeta ∈ ℓ i j → S.zetaDifferential ψ ∉ ℓ i j
 

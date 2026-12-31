@@ -124,10 +124,6 @@ theorem Nodal.good_loc [𝔶.IsPrime] (h : S.Nodal 𝔶) : S.Good (loc 𝔶 S.J)
   rw [J_eq] at p ⊢
   exact (height_le (loc_minimal p)).trans (by norm_num)
 
-theorem Nodal.primeAt_L (h : S.Nodal 𝔶) : PrimeAt 𝔶 (Ideal.span {(S.p : Λ), S.L}) := by
-  have := h.isPrime
-  exact primeAt_of_loc h.loc_isPrime.1
-
 theorem Nodal.primeAt (h : S.Nodal 𝔶) : PrimeAt 𝔶 S.J := by
   have := h.isPrime
   exact primeAt_of_loc h.loc_isPrime.2
@@ -186,15 +182,6 @@ theorem Nodal.exists_node (h : S.Nodal 𝔶) (bad : ¬ S.Good 𝔶) :
     refine Ideal.mul_mem_mul ((ind_four h mem).coeff (x := u) (J_le.1 h.le).1 (fun a => ?_) i) ((ind_four h mem).1 i)
     rw [e, Derivation.leibniz]
     exact add_mem (𝔶.mul_mem_left _ (d a)) (𝔶.mul_mem_right _ (loc_le_self p hx))
-
-theorem Nodal.site (h : S.Nodal 𝔶) [IsDomain D] (ψ : Λ →+* D) (prime : Prime (S.p : D))
-    (hL : ψ S.L = 0) (hL' : ψ S.L' = 0)
-    (min : (Ideal.span {(S.p : D)}).comap ψ ∈ S.J.minimalPrimes)
-    (le : (Ideal.span {(S.p : D)}).comap ψ ≤ 𝔶) : S.Site 𝔶 ψ := by
-  have := h.isPrime
-  have := min.1.1
-  exact ⟨h.isPrime, inferInstance, prime, hL, hL', h.primeAt.1, fun x d =>
-    mem_loc.1 (min.2 ⟨h.loc_isPrime.2, le_loc⟩ (loc_le le min.1.2) (Ideal.mem_span_singleton.2 d))⟩
 
 theorem Nodal.memAt_of_forall_good (h : S.Nodal 𝔶) {s r : Λ} (hs : ¬ MemAt 𝔶 S.J s)
     (H : ∀ 𝔤 ≤ 𝔶, S.Good 𝔤 → MemAt 𝔤 (Ideal.span {s} ⊔ S.J) r) : MemAt 𝔶 (Ideal.span {s} ⊔ S.J) r := by

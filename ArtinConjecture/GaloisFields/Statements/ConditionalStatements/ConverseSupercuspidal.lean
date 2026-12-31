@@ -1,6 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.LocalConstants.BrauerOrthogonality
-import ArtinConjecture.GaloisFields.Statements.ConverseTheorem.CentralCharacterArchimedeanData
-set_option autoImplicit false
-namespace ArtinGalois.ConditionalReductions
-def ConverseTheoremReduction : Prop := ArtinGalois.ConverseCentralCharacter.CentralCharacterArchimedeanData → ArtinGalois.ConverseCentralCharacter.TwistedFunctionalEquationModelForm → ArtinGalois.ConverseCentralCharacter.Back → ArtinGalois.ConverseCentralCharacter.ConverseTheoremRankOne₂ → ArtinGalois.ComparisonReductions.ConverseTheoremReduction
-end ArtinGalois.ConditionalReductions

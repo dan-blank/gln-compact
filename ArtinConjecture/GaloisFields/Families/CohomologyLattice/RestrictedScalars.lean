@@ -40,7 +40,6 @@ def Lsub : Submodule (Zbp B) (RestrictedCoefficientModule W0) := (WeylModuleLatt
 def vm (x : BasicWeightComplexSpace W0) : RestrictedCoefficientModule W0 := ⟨vv W0 x, x.2⟩
 def mv (y : RestrictedCoefficientModule W0) : BasicWeightComplexSpace W0 := ⟨y.1, y.2⟩
 
-theorem restrictScalars_coe_left_inverse (x : BasicWeightComplexSpace W0) : mv W0 (vm W0 x) = x := rfl
 theorem vm_mv_cancel (y : RestrictedCoefficientModule W0) : vm W0 (mv W0 y) = y := rfl
 
 theorem Vlam_le_restrictScalars_VS : WeylModuleLattice (Zbp B) (WFb W0) ≤ (WeylModuleTensorSpan (WFb W0)).restrictScalars (Zbp B) := by

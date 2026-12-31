@@ -23,12 +23,3 @@ theorem exOps {B : Base} {D : Datum B} {c : Coef B} (W0 : BasicWeightData D) {n 
      hM := fun w i h => by simp only [dif_pos h]; exact ((hPM w.1 w.2).2 i h).choose_spec }⟩
 
 end ArtinGaloisProofs.CommutingOperatorsNebentypus
-
-open ArtinGalois.Fam in
-theorem ArtinGalois.Fam.countInN4_holds : ArtinGalois.Fam.CountInN4 := by
-  intro hPM hC B D c W0 hN hS n χ f φ h1 h2 h3 h4 h5 h6 πU hπ
-  obtain ⟨c1, hc1⟩ := hC B D c W0 hN hS n χ f φ h1 h2 h3 h4 h5 h6 πU hπ
-  obtain ⟨c2, hc2⟩ := hPM B D c W0 n f
-  refine ⟨max c1 c2, fun cc hcc => ?_⟩
-  obtain ⟨o⟩ := ArtinGaloisProofs.CommutingOperatorsNebentypus.exOps W0 f cc πU hπ (hc2 cc (le_of_max_le_right hcc))
-  exact ⟨o, hc1 cc (le_of_max_le_left hcc) o⟩

@@ -268,11 +268,6 @@ theorem lsum_mul {R S M : Type} [CommRing R] [CommRing S] [CommMonoid M] [Fintyp
 theorem liftS_eq_sum {n : ℕ} (s : LevelWeightDiamondAlgebra D c n) : liftLevelToIwasawa D c s = ∑ e : DiamondGroupModPow D n,
     inW D c (MonoidAlgebra.coeff (show MonoidAlgebra (WeightIwasawaAlgebra D c) (DiamondGroupModPow D n) from s) e) * ArtinSoluble.Iwasawa.of c.O (1, diamondRepresentativeLift e) := rfl
 
-theorem coeff_add_monoidAlgebra_level {n : ℕ} (s t : LevelWeightDiamondAlgebra D c n) : MonoidAlgebra.coeff (show MonoidAlgebra (WeightIwasawaAlgebra D c) (DiamondGroupModPow D n) from s + t) =
-    MonoidAlgebra.coeff (show MonoidAlgebra (WeightIwasawaAlgebra D c) (DiamondGroupModPow D n) from s) +
-      MonoidAlgebra.coeff (show MonoidAlgebra (WeightIwasawaAlgebra D c) (DiamondGroupModPow D n) from t) :=
-  MonoidAlgebra.coeff_add _ _
-
 theorem lsum_add {R S M : Type} [CommRing R] [CommRing S] [Fintype M] (ι : R →+* S) (g : M → S) (s t : MonoidAlgebra R M) :
     ∑ e, ι (MonoidAlgebra.coeff (s + t) e) * g e =
       ∑ e, ι (MonoidAlgebra.coeff s e) * g e + ∑ e, ι (MonoidAlgebra.coeff t e) * g e := by

@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.TraceFormula.NonsplitLeftTranslation.ElementaryShear
+import ArtinConjecture.GaloisFields.TraceFormula.NonsplitLeftTranslation.StabiliserRule
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000

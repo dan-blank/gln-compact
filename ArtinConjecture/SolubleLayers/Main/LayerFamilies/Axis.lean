@@ -98,16 +98,6 @@ theorem exists_chars {p m : ℕ} [Fact p.Prime] {O V W : Type} [CommRing O] [PCo
   · refine ((ker_proj (p := p) _).trans_le (c := RingHom.ker f) (Ideal.span_le.2 ?_)) hx
     rintro _ ⟨_, ⟨g, rfl⟩, rfl⟩; simp [e]
 
-include hF hM in
-theorem good_locus {D : Datum B} {𝔊 : ArtinGalois.Fam.Loci D c} {φ} (𝓕 : ArtinGalois.Fam.FamilyThroughAnchor 𝔊 φ) : ∃ d, 𝓕.x0 d ≠ 0 ∧ ∀ (χ : ArtinGalois.Fam.Arith D) (x : 𝓕.TT →+* Qp B.p),
-    x (algebraMap _ _ d) ≠ 0 → IsOfFinOrder χ.μ → ArtinGalois.Fam.EvSr χ (x.comp (algebraMap (WeightDiamondIwasawaAlgebra D c) _)) → ∃ Fs, 𝓕.Appr χ x Fs := by
-  obtain ⟨H, C, rfl, h, -⟩ := hF.up.spec B D c 𝔊 𝓕.ok.1 𝓕.can
-  obtain ⟨⟨-, -, -, -, _, -, ⟨J, -, -, hJ, -⟩, -, u, -⟩, -, -, -, g0, -⟩ := (hM.fake B D c H C 𝓕.can h).2 φ 𝓕
-  obtain ⟨d, dJ, d0⟩ := (hJ _ 𝓕.x0).1 g0
-  refine ⟨d, d0, fun χ x n fin ev => ?_⟩
-  have cl : 𝓕.Cl χ x := ⟨(hJ _ (x.comp (algebraMap 𝓕.A _))).2 ⟨d, dJ, n⟩, fin, ev⟩
-  exact (u χ (x.comp (algebraMap 𝓕.A _)) cl).1.imp fun Fs a => ⟨cl, a.1, a.2.mono fun _ => And.right⟩
-
 open scoped Classical in
 theorem model_axis (M : G.Model Bz) (f : Iwasawa M.Y.O M.S.W →+* Qp B.p) (hO : ∀ o, f (algebraMap _ _ o) = CrystallineBoundaryPoints.toQ M o) (n : ℕ) (h : ∀ g, f (of _ g) ^ B.p ^ n = 1) :
     ∃ η e, G.A.EvI (c := c) η e ∧ (∀ g, η g ^ B.p ^ n = 1) ∧ (∀ t, e (G.axis.α t) = f (M.Y.axis (M.e.symm t))) ∧
@@ -129,17 +119,5 @@ theorem model_axis (M : G.Model Bz) (f : Iwasawa M.Y.O M.S.W →+* Qp B.p) (hO :
   rw [f.map_mul, hO, (CrystallineBoundaryPoints.psi_eq M g (r.1 k)).1, psiEta, psi, G.initialFamilyOf.1,
     show M.S.ξ 0 g = i (G.A.xi (toAbsoluteGalois B.p g)) from Multiplicative.toAdd.injective (funext (M.fits.ξ g g.2 (r.1 k)))]
   rfl
-
-theorem exists_link (M : G.Model Bz) {τ r} {H : BoundaryDataConstruction.Hyp Δ.d10 M.S Bz τ} {hr : BoundaryDataConstruction.IsReg Δ.d10 r} (Y : ArtinSoluble.D.Data (H.fields hr)) {fin n b}
-    (e : Y.toRings = CrystallineBoundaryPoints.rings M H hr fin (n := n) b) : ∃ k : Link G Y.toFam, k.Axis ∧ IsWeightDiamondCoordinates G Y.toRings k.e ∧
-      ∀ v w, Place.ofSeq B.p v ∉ M.S.pR → (∀ n, Lies (v n).ideal (w n)) → (Y.H (Place.ofSeq B.p v)).map k.e.symm.toRingHom = G.fam.FamilyHeckePolynomial w := by
-  obtain @⟨⟨R⟩⟩ := Y
-  obtain rfl : R = _ := e
-  let _ := (CrystallineBoundaryPoints.toQ M).toAlgebra
-  exact ⟨⟨M.e.symm, M.eW.symm, M.eO.symm,
-    fun t => M.eW.symm_apply_eq.2 ((M.extendedEquiv_algebraMap _).trans (congrArg G.fam.toW (M.e.apply_symm_apply t))).symm,
-    fun o => congrArg (fun o => CrystallineBoundaryPoints.ofS M (algebraMap c.O _ o)) (M.eO.apply_symm_apply o).symm, fun o => congrArg Subtype.val (M.eO.apply_symm_apply o)⟩,
-    ⟨fun t => M.eO.eq_symm_apply.2 ((CrystallineBoundaryPoints.origin_e M _).symm.trans (congrArg (CrystallineBoundaryPoints.origin G) (M.e.apply_symm_apply t))),
-      fun f => model_axis M f.toRingHom f.commutes⟩, isWeightDiamondCoordinates_rings M H hr fin b, M.H⟩
 
 end ArtinSoluble.Main.LayerFamilies

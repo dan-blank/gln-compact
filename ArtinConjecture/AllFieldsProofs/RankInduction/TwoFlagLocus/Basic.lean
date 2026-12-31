@@ -38,20 +38,6 @@ theorem blk_ideal_le [Algebra O R] {𝔠 : Cond D.K} (hw : 𝔠.wt = (RankInduct
   | tie v g i k a => exact a.elim
   | modp x a c => exact a.elim
 
-theorem all_mono {𝔠 𝔠' : Cond D.K} (l : 𝔠.ideal O (uS O D.K n).toLoc ≤ 𝔠'.ideal O (uS O D.K n).toLoc) :
-    𝔠.all O n S ≤ 𝔠'.all O n S ∧ 𝔠.diag.all O n S ≤ 𝔠'.diag.all O n S :=
-  ⟨sup_le_sup_left l _, sup_le_sup_left (by rw [FlaggedLoci.diag_ideal, FlaggedLoci.diag_ideal]; exact sup_le_sup_right l _) _⟩
-
-theorem locus_le (U : IsUnobstructed₃ 𝔶 S) {𝔠 𝔠' : Cond D.K} (a : 𝔠.At 𝔶) (a' : 𝔠'.At 𝔶)
-    (l : 𝔠.ideal O (uS O D.K n).toLoc ≤ 𝔠'.ideal O (uS O D.K n).toLoc) : 𝔠.locus 𝔶 S ≤ 𝔠'.locus 𝔶 S := by
-  obtain ⟨l₁, l₂⟩ := all_mono (S := S) l
-  have N := U.nice_diag a'
-  have M : Nice (𝔠.all O n S) _ 𝔶 := { N with ge := l₁.trans N.ge }
-  have N₀ := U.nice_diag a
-  have e := (U.regAt_all a M).sat_eq N₀.prime N₀.ge (sat_mono l₂ le_rfl)
-  rw [Cond.locus, Cond.locus, e]
-  exact sat_mono l₁ le_rfl
-
 theorem blockTriangular_le_all {𝔠 : Cond D.K} : blockTriangularIdeal O D n b S ≤ 𝔠.all O n S := by
   refine sup_le le_sup_left (Ideal.span_le.2 fun r e => Ideal.mem_sup_right ?_)
   cases e with

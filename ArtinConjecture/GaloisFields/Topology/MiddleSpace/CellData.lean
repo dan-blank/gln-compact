@@ -50,10 +50,6 @@ def BU (𝒰 : Subgroup (LocalGeneralLinearProduct₂ B N)) (C : Subgroup Kˣ) (
   {g | (∀ w i j, Valued.v ((g w).1 i j) ≤ 1) ∧ (∃ ς ∈ C, ∀ w, (g w).1.det = algebraMap K _ (ς : K)) ∧
     ∃ q ∈ ParabolicBlockGroup 𝒰 C, ∀ w i j, Valued.v (((g w).1 - q w) i j) ≤ WithZero.exp (-(k w : ℤ))}
 
-def IsDivisibleByPSqAndPrimesOfS (k : B.S → ℕ) : Prop :=
-  ∀ w : B.S, 1 ≤ k w ∧ ((p : 𝓞 K) ∈ w.1.asIdeal →
-    WithZero.exp (-(k w : ℤ)) ≤ Valued.v ((p : w.1.adicCompletion K) ^ 2))
-
 def cellDataAction (γ : GL (Fin (N + 1)) K) (c : Cell B N) : Cell B N where
   lo := c.lo.map ((Matrix.toLin' γ.1).restrictScalars (𝓞 K))
   hi := c.hi.map ((Matrix.toLin' γ.1).restrictScalars (𝓞 K))
@@ -70,10 +66,5 @@ abbrev CellWithMajorants (d : ℕ) := Cell B N × (Fin (d + 1) → RealMajorant 
 
 def CellWithMajorants.Valid (Q₀ : Finset (PlaceOfField K)) (good₂ : PlaceOfField K → ℕ) {d : ℕ} (z : CellWithMajorants (B := B) (N := N) d) : Prop :=
   z.1.Valid Q₀ good₂ ∧ ∀ k, z.2 k ∈ cone
-
-def ActZValid : Prop :=
-  ∀ (K : Type) [Field K] [NumberField K] (p : ℕ) (B : Base K p) (N : ℕ) (C : Subgroup Kˣ), (C : Set Kˣ).Finite →
-    ∀ (Q₀ : Finset (PlaceOfField K)) (good₂ : PlaceOfField K → ℕ) (d : ℕ) (γ : GL (Fin (N + 1)) K), γ ∈ GG (B := B) (N := N) C →
-      ∀ z : CellWithMajorants (B := B) (N := N) d, z.Valid Q₀ good₂ → CellWithMajorants.Valid (B := B) (N := N) Q₀ good₂ (cellDataAction γ z.1, fun k => majorantAction₂ γ (z.2 k))
 
 end ArtinGalois.MiddleSpaceCells

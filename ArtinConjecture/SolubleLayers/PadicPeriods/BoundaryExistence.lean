@@ -13,10 +13,6 @@ theorem Roots.nonempty : Nonempty (Roots p) := Disc.nonempty_roots
 
 theorem Roots.isOfFinOrder_θ (z : Roots p) (ℓ : σ → ℚ_[p]) (n : ℕ) : IsOfFinOrder (z.θ ℓ n) := Disc.finOrder_θ z ℓ n
 
-theorem norm_coord_lt (χ : Chars p σ) (i : σ) : ‖coord χ i‖ < 1 := Disc.coord_lt χ i
-
-theorem existsUnique_char (t : σ → PadicAlgCl p) (h : ∀ i, ‖t i‖ < 1) : ∃! χ : Chars p σ, coord χ = t := Disc.unique_char t h
-
 theorem ev_add [CompleteSpace C] {a b : MvPowerSeries σ C} (ha : Bdd a) (hb : Bdd b) (χ : Chars p σ) :
     ev (a + b) χ = ev a χ + ev b χ := Disc.add_ev ha hb χ
 

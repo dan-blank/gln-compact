@@ -34,20 +34,3 @@ theorem isContinuousLimitLift_congr {p : ℕ} [Fact p.Prime] (S : NewtonLiftingD
     exact ⟨σ, h1, fun g hg => by rw [hρ g hg]; exact h2 g hg⟩
 
 end ArtinGaloisProofs.LimitLiftConjugation
-
-namespace ArtinGalois.JetResidueLattice
-
-theorem asm_holds : ArtinGalois.JetResidueLattice.Asm := by
-  unfold ArtinGalois.JetResidueLattice.Asm ArtinGalois.InertiaProjectorUpToConjugation.ImpAt_latticeb
-  intro hF hR hLat hLev hP U V A _ _ _ hJ π hπ ρ hρ h2
-  have hU : FieldsAt U := hF U
-  obtain ⟨X, hred⟩ := hR U V hU A hJ π hπ ρ hρ
-  have hρ' := ArtinGaloisProofs.LimitLiftConjugation.isRhoOf_conj U V π ρ X hρ
-  have h2' := ArtinGaloisProofs.LimitLiftConjugation.inertiaProjectorFormConjugate_conj U V π ρ X h2
-  obtain ⟨A₀, f, r, ρ₀, hM⟩ := hLat U V hU A hJ π hπ _ hρ' hred
-  have hlim : IsContinuousLimitLift U.S U.Q ρ₀ := hLev U hU A₀ r ρ₀ hM.rep hM.read hM.resid
-  obtain ⟨ρ₀', heq, hproj⟩ := hP U V hU A hJ π hπ _ hρ' h2' hred A₀ f r ρ₀ hM
-  exact ⟨_, hρ', ⟨⟨A₀, f, ρ₀', hM.scal, ArtinGaloisProofs.LimitLiftConjugation.isContinuousLimitLift_congr U.S U.Q ρ₀ ρ₀' heq hlim,
-    fun g hg => (hM.eq g hg).trans (congrArg _ (heq g hg).symm), hproj⟩, hred⟩⟩
-
-end ArtinGalois.JetResidueLattice

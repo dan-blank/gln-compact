@@ -60,10 +60,6 @@ theorem form_data {Tw : Tower2 k} {n e : ℕ} {t : Tw.Dat} (hN : Tw.N = 2 * n + 
   subst hf
   exact ⟨φ, cusp, hm.2.2.1, fun z x => hω z x⟩
 
-theorem ev_both {S : Finset (RamanujanSelberg.Pl k)} {N : ℕ} {φ ψ : RamanujanSelberg.G k N → ℂ} {a : RamanujanSelberg.Pl k → Multiset ℂ}
-    (h1 : ∀ w ∉ S, RamanujanSelberg.Sat w φ (a w)) (h2 : ∀ᶠ w in Filter.cofinite, RamanujanSelberg.Sat w ψ (a w)) :
-    ∀ᶠ w in Filter.cofinite, ∃ b, RamanujanSelberg.Sat w φ b ∧ RamanujanSelberg.Sat w ψ b :=
-  (S.finite_toSet.eventually_cofinite_notMem.and h2).mono fun w hw => ⟨a w, h1 w hw.1, hw.2⟩
 end lin
 
 

@@ -101,11 +101,6 @@ theorem exists_of_cob (b : Kˣ → Fn Λ R) (x) (h : ∀ w, toPer (b (recip w)) 
     simpa [characterTwist_apply, e, sub_eq_zero] using this)
   exact ⟨f, rfl, recip_surjective.forall.2 fun w => toPer_inj (by simp [h])⟩
 
-theorem cl_eq_zero {b} : cl Λ δ b = 0 ↔ ∃ f, ∀ u, b.1 u = Fn.tw δ u f - f := by
-  rw [cl_apply, cls_eq_zero (infl Λ δ b).2]
-  exact ⟨fun ⟨x, e⟩ => (exists_of_cob b.1 (x ()) fun w => by simpa [cob_apply] using congr($e w ()).symm).imp fun _ => And.right,
-    fun ⟨f, e⟩ => ⟨fun _ => toPer f, funext₂ fun _ _ => by simp [cob_apply, e]⟩⟩
-
 theorem map_cl (φ : R →A[ℂ_[p]] S) {η} (h : Spec φ.toRingHom δ η) {b : Fn.Z1 Λ δ} {b' : Fn.Z1 Λ η} (e : ∀ u, Fn.map φ (b.1 u) = b'.1 u) :
     h.map (cl Λ δ b) = cl Λ η b' := by
   rw [cl_apply, cl_apply, Spec.map, h.over.map_cls (infl Λ δ b).2]

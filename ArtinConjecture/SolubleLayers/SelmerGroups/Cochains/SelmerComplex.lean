@@ -155,9 +155,6 @@ def selmerToGlobal : (sel ρ H S Z).Hom (cx ρ H ⊥) :=
 
 variable {ρ H S Z T} {H' N : Subgroup G} {S' Z' T' : Set P}
 
-theorem selmerCochains_ext {c c' : selmerCochains ρ H S Z n} (h₁ : c.1.1 = c'.1.1) (h₂ : ∀ w, c.1.2.1 w = c'.1.2.1 w)
-    (h₃ : ∀ w, c.1.2.2 w = c'.1.2.2 w) : c = c' := Subtype.ext (Prod.ext h₁ (Prod.ext (funext h₂) (funext h₃)))
-
 theorem IsSel.mono {f : Fn G M (n + 1)} {a u} (h : IsSel ρ H S Z f a u) (lH : H' ≤ H) (lS : S ⊆ S' ∪ Z)
     (lZ : Z' ⊆ Z) : IsSel ρ H' S' Z' f a u :=
   ⟨h.glob.anti lH le_rfl, h.fam.anti lH, h.hom.anti lH, h.almost, fun w e => h.strict w (lZ e), fun w e => by
@@ -320,11 +317,5 @@ structure IsLoc (w : P) (a : Fn G M (n + 1)) (u : Fn G M n) : Prop where
 
 theorem IsSel.loc {f : Fn G M (n + 1)} {a u} (h : IsSel ρ H S Z f a u) (w : P) : IsLoc ρ H S Z w (a w) (u w) :=
   ⟨h.fam.at h.unram (.inl rfl), h.hom.at (S := .univ) (by simp) (.inl rfl), h.strict w, h.unram w⟩
-
-structure Usual (L : Subgroup G) (S Z : Set P) : Prop where
-  isOpen : ∃ U : OpenNormalSubgroup G, U.toSubgroup ≤ L
-  stableS : Stable L S
-  stableZ : Stable L Z
-  finiteZ : ∀ᶠ w in almost G P, w ∉ Z
 
 end ArtinSoluble.DiscreteCohomology

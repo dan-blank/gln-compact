@@ -43,9 +43,6 @@ def kap (k : xPT D j → GL (Fin D.N) ℂ) : (D.K →+* ℂ) → GL (Fin D.N) �
 theorem kap_e (k : xPT D j → GL (Fin D.N) ℂ) (a : xPT D j) : kap D j k a.e = k a := by
   unfold kap; rw [dif_pos (xPT.phi D j a)]; rfl
 
-theorem kap_inv (k : xPT D j → GL (Fin D.N) ℂ) : kap D j k⁻¹ = (kap D j k)⁻¹ := by
-  funext ι; simp only [Pi.inv_apply, kap]; split_ifs <;> simp
-
 theorem kappa_conjugateEmbedding (hC : ChartP) (k : xPT D j → GL (Fin D.N) ℂ) (ι : D.K →+* ℂ) : kap D j k (cj D ι) = kap D j k ι := by
   by_cases h : Phi D j ι
   · have h1 : ¬ Phi D j (cj D ι) := ((hC D j).1 ι).1 h

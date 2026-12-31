@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.HidaSlices.HidaTowerLayers
+import ArtinConjecture.GaloisFields.Statements.HidaSlices.HidaTowers
 set_option autoImplicit false
 open NumberField Filter Topology ArtinSoluble ArtinSoluble.Z ArtinSoluble.Ultra ArtinGalois.Z
 open ArtinGalois.Fam (CanP)

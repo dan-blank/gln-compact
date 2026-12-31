@@ -21,8 +21,6 @@ def Rigid : Prop := ∀ s, IsRigid S (M.ρ ∘ ℓ s) (𝔞.val 𝔶 M.g ∘ ℓ
 def Kills (m : ℕ) (f : Pol (𝕋 (OO W) D.K n) 𝔞.L) : Prop := ∀ (R : Type) [CommRing R] [IsLocalRing R] (g : 𝕋 (OO W) D.K n →+* R) (val),
   (maximalIdeal R).comap g = hecke ((blk D b).locus 𝔶 S) → g (uT _ _ n).w ^ m = 0 → IsComp 𝔱 n b S (𝔞.set n) g val →
     ∀ x y, ((x * f * y).coeff.sum fun w a => g a * val (FreeMonoid.lift (𝔞.op n) w)) = 0
-def Linked : Prop := IsModuleOnLocus 𝔞 b M ((blk D b).locus 𝔶 S) ∧ ∃ m, ∀ f, Kills 𝔞 𝔶 b m f → f ∈ (down 𝔞 M).ker
-
 def NoRigidModuleMeets (𝔷 : Ideal (𝒰 (OO W) D.K n)) : Prop := ∀ M, IsModuleOnLocus 𝔞 b M ((blk D b).locus 𝔶 S) → Rigid 𝔞 ℓ 𝔶 M → ¬ Meets 𝔞 𝔶 M 𝔷
 
 variable (C : Cut n) (d : 𝔞.L → 𝔞.L →₀ C.𝕋₃ (OO W) D.K)

@@ -24,18 +24,6 @@ theorem finPd_of_subsingleton [Subsingleton Γ] {P Q : SingleObj Γ ⥤ ChainCom
     (h : ∃ d, ∀ n, d < n → QuasiIsoAt (f.app (.star _)) n) : ConeFiniteProjDim f :=
   FiniteProjectiveDimension.finPd_of_subsingleton f h
 
-theorem finPd_iff_trivial [Finite Γ] (hΓ : IsPGroup p Γ) {P Q : SingleObj Γ ⥤ ChainComplex (ModuleCat.{0} k) ℕ} (f : P ⟶ Q) :
-    ConeFiniteProjDim f ↔ (∃ d, ∀ n, d < n → QuasiIsoAt (f.app (.star _)) n) ∧ ∃ d : ℤ, ∀ j ≤ d, Function.Bijective
-      fun g : (complexToDerived k _).obj Q ⟶ (DerivedCategory.singleFunctor _ j).obj ((Functor.const _).obj (.of k k)) =>
-        (complexToDerived k _).map f ≫ g :=
-  FiniteProjectiveDimension.finPd_iff_trivial hΓ f
-
-theorem finPd_of_cyc {X : Type} [Fintype X] {Λ : Type} [CommGroup Λ] {n : ℕ} (φ : Multiplicative (ZMod (p ^ n)) →* MulAut Λ)
-    (t : X → Λ) (ht : Function.Bijective fun m : X → ℤ => ∏ x, t x ^ m x) (hφ : ∀ g x, ∃ y, φ g (t x) = t y)
-    {P Q : SingleObj (Λ ⋊[φ] Multiplicative (ZMod (p ^ n))) ⥤ ChainComplex (ModuleCat.{0} k) ℕ} (f : P ⟶ Q)
-    (h : ConeFiniteProjDim (Functor.whiskerLeft (cyc (SemidirectProduct.inr (.ofAdd ((p ^ (n - 1) : ℕ) : ZMod (p ^ n))))) f)) : ConeFiniteProjDim f :=
-  FiniteProjectiveDimension.finPd_of_injDim _ (FiniteProjectiveDimension.injDim_of_cyc φ ht hφ) h
-
 theorem coneFiniteProjDim_of_whiskerLeft_cyc {n : ℕ} {P Q : SingleObj (LayerGroup S (p ^ n)) ⥤ ChainComplex (ModuleCat.{0} k) ℕ} (f : P ⟶ Q)
     (h : ConeFiniteProjDim (Functor.whiskerLeft (cyc (SemidirectProduct.inr (.ofAdd ((p ^ (n - 1) : ℕ) : ZMod (p ^ n))))) f)) : ConeFiniteProjDim f :=
   let ⟨_, hr⟩ := FiniteProjectiveDimension.injDim_lat p S (p ^ n) n (.id _); FiniteProjectiveDimension.finPd_of_injDim (Γ := LayerGroup S (p ^ n)) (.inr _) (hr k) h

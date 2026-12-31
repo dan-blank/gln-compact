@@ -12,20 +12,6 @@ theorem Typ.val_eq {π : Form} (h : π.IsPadicAvatar B.ι χ) : t.val π.G S I �
   have a : IsAlg B (grp π.K) χ _ := ⟨π, rfl, h, fun g => e.weights _⟩
   exact (TateFactors.val_eq a v).trans (TateFactors.Val_eq a v rfl h).symm
 
-theorem Typ.val_congr (e : ∀ g ∈ G, χ g = ψ g) : t.val G S I χ = t.val G S I ψ := by
-  have c {χ ψ} (e : ∀ g ∈ G, χ g = ψ g) {π : Form} (q : π.G = G) (a : π.IsPadicAvatar B.ι χ) : π.IsPadicAvatar B.ι ψ := by
-    subst q
-    exact ⟨a.rank, PadicHeckeCharacter.char_congr a.char e, a.frob.mono fun v h φ f => e φ f.1 ▸ h φ f⟩
-  exact congrArg Classical.epsilon <| funext fun z => propext <| exists_congr fun π => and_congr_right fun q =>
-    and_congr_left' ⟨c e q, c (fun g m => (e g m).symm) q⟩
-
-theorem Typ.Good.isBracket (h : t.Good) {π : Form} (a : π.IsPadicAvatar B.ι χ) (c : π.Critical t.Φ) (hS : IsFinitePlaceSet π.G S)
-    (hI : I ⊆ S) : π.IsBracket S I (π.bracket S I) := by
-  obtain ⟨η, κ, e, v⟩ := a.exists_hecke
-  obtain ⟨x, g⟩ := TateFactors.exists_gen h ⟨π, rfl, a, fun g => e.weights _⟩ (fun g => c g _ (by simp [Form.wt, e.weights])) v
-  rw [e.isBracket_eq, e.bracket_eq]
-  exact g.isEntireLGammaQuotient_bracket (finite_place_image π.K hS.finite) (Set.image_mono hI)
-
 theorem Typ.Good.val_norm (h : t.Good) (a : IsAlg B G χ k) (c : t.Crit k) (hS : IsLev p G S) (hχ : Z.IsChar G S χ)
     (hI : I ⊆ S) {v : QPlace} (hv : v ∉ S) {φ : GQ} (hφ : Z.IsFrob G v φ) :
     t.val G (S ∪ primeOf G v) I χ = (1 - χ φ) * t.val G S I χ := by

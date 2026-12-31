@@ -7,10 +7,6 @@ noncomputable section
 namespace ArtinGaloisProofs.a5y_x1iter3
 open ArtinGalois.EllipticWhittakerLocal
 
-theorem piCongrLeft_const_apply {ι ι' β : Type} (e : ι ≃ ι') (f : ι → β) (a : ι') :
-    (Equiv.piCongrLeft (fun _ => β) e f) a = f (e.symm a) := by
-  simp [Equiv.piCongrLeft_apply]
-
 theorem mul_one_add {K : Type} [Field K] {n r : ℕ} (M Z : Matrix (Fin n) (Fin n) K)
     (hM : ∀ a l : Fin n, l.val < r → M a l = if a = l then 1 else 0) (hZ : ∀ l b : Fin n, r ≤ l.val → Z l b = 0) :
     M * (1 + Z) = M + Z := by

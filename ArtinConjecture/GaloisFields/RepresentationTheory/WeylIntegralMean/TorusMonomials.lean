@@ -67,14 +67,6 @@ theorem continuous_torusExp {m : ℕ} : Continuous (ep (m := m)) := by
 theorem torusExp_ne_zero {m : ℕ} (θ : Fin m → ℝ) (i : Fin m) : ep θ i ≠ 0 := by
   unfold ep; exact exp_ne_zero _
 
-theorem conj_torusExp_zpow {m : ℕ} (θ : Fin m → ℝ) (i : Fin m) (k : ℤ) : conj (ep θ i ^ k) = ep θ i ^ (-k) := by
-  have h1 : conj (ep θ i) = (ep θ i)⁻¹ := by
-    unfold ep
-    rw [← exp_conj, ← exp_neg]
-    congr 1
-    simp [conj_ofReal, map_ofNat]
-  rw [map_zpow₀, h1, inv_zpow']
-
 theorem int_monoSU {n : ℕ} (a : Fin (2 * n + 1) → ℤ) :
     ∫ θ, ∏ j, ArtinGalois.BaseChangeLemmaOfInputs.snocInvProd (ep θ) j ^ a j ∂nu (2 * n) =
       if ∀ i : Fin (2 * n), a (Fin.castSucc i) = a (Fin.last _) then 1 else 0 := by

@@ -88,10 +88,5 @@ def PropB8_2 (d10 : AuxiliaryFieldDatum d9) : Prop := ∀ (S : NewtonLiftingData
   ∃ ρ, DeformationOfType S.E A S.δ S.s d9.F Q r₀ (fun i => π (Gm.δ i)) ρ ∧
     ∀ (P : Ideal Zb) (f : ℕ), P.IsMaximal → (p : Zb) ∉ P → DworkFamily.St.qN (d9.K ⊔ d6.Mt) P = DworkFamily.St.qN d9.K P ^ f →
       ∀ φ, IsFrob (d9.K ⊔ d6.Mt) P φ → IsRootPowerPolynomial f ((Gm.H P).map π.toRingHom) (ρ fun _ => φ⁻¹).val.charpoly
-def PropB8_3 (d10 : AuxiliaryFieldDatum d9) : Prop := ∀ (S : NewtonLiftingData p) x₀ x₁ r₀ r₁, ArtinGalois.BMid.AtData d10 S x₀ x₁ r₀ r₁ →
-  ∀ K0 : Fld, d1.Q' ≤ K0 → ArtinGalois.BEnd.Sol K0 d1.L → ∀ [NumberField ↥(K0 ⊔ d2.k ⊔ d9.F ⊔ d6.Mt)],
-  ∃ Sm : RamanujanSelberg.RealIsobaricSum ↥(K0 ⊔ d2.k ⊔ d9.F ⊔ d6.Mt), ∀ (P : Ideal Zb) (v : RamanujanSelberg.Pl ↥(K0 ⊔ d2.k ⊔ d9.F ⊔ d6.Mt)),
-    P.IsMaximal → (p : Zb) ∉ P → v.asIdeal = P.under (𝓞 ↥(K0 ⊔ d2.k ⊔ d9.F ⊔ d6.Mt)) →
-      ArtinGalois.Aut.Matches d3.ι Sm (LocalLiftingRing.push (toPadicAlgClosure S.E) r₁) P v
 end data
 end ArtinGalois.BImp

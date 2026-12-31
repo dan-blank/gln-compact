@@ -36,11 +36,6 @@ noncomputable def map (f : M →+ M') : Fr A M →ₗ[A] Fr A M' := f.toIntLinea
 
 theorem map_inj {f : M →+ M'} [IsAddTorsionFree A] (h : Injective f) : Injective (map A f) :=
   Module.Flat.lTensor_preserves_injective_linearMap (M := A) f.toIntLinearMap h
-theorem map_surj {f : M →+ M'} (h : Surjective f) : Surjective (map A f) :=
-  LinearMap.lTensor_surjective A (g := f.toIntLinearMap) h
-theorem map_exact {f : M →+ M'} {g : M' →+ M''} [IsAddTorsionFree A] (h : Exact f g) : Exact (map A f) (map A g) :=
-  Module.Flat.lTensor_exact A (f := f.toIntLinearMap) (g := g.toIntLinearMap) h
-
 end Fr
 
 variable (A) in
@@ -138,20 +133,8 @@ variable {N N' N'' : T2 A} {f : N.Hom N'} {g : N'.Hom N''} {Φ Ψ : Fn A}
 def Fn.MapsToShortExact (Φ : Fn A) (f : N.Hom N') (g : N'.Hom N'') : Prop :=
   Injective (Φ.map f) ∧ Exact (Φ.map f) (Φ.map g) ∧ Surjective (Φ.map g)
 
-theorem Fn.MapsToShortExact.fr [IsAddTorsionFree A] (h : Φ.MapsToShortExact f g) : Φ.fr.MapsToShortExact f g :=
-  ⟨Fr.map_inj h.1, Fr.map_exact h.2.1, Fr.map_surj h.2.2⟩
-
 theorem Fn.MapsToShortExact.prod (h : Φ.MapsToShortExact f g) (h' : Ψ.MapsToShortExact f g) : (Φ.prod Ψ).MapsToShortExact f g :=
   ⟨h.1.prodMap h'.1, fun x => by simp [Prod.ext_iff, h.2.1 _, h'.2.1 _], h.2.2.prodMap h'.2.2⟩
-
-theorem Fn.MapsToShortExact.mapsToShortExact_bar_degree_zero (h : (Bar.F1 A).MapsToShortExact f g) : (Bar.F0 A).MapsToShortExact f g := by
-  refine ⟨fun x y e => Subtype.ext (h.1 (congrArg Subtype.val e)), fun x => ⟨fun e => ?_, ?_⟩, fun x => ?_⟩
-  · obtain ⟨y, hy⟩ := (h.2.1 x.1).1 (congrArg Subtype.val e)
-    exact ⟨Bar.ret _ y, by rw [← Bar.ret_map, hy, Bar.ret_self]⟩
-  · rintro ⟨y, rfl⟩
-    exact Subtype.ext (h.2.1.apply_apply_eq_zero y.1)
-  · obtain ⟨y, hy⟩ := h.2.2 x.1
-    exact ⟨Bar.ret _ y, by rw [← Bar.ret_map, hy, Bar.ret_self]⟩
 
 end exact
 end T2

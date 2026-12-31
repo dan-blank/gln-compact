@@ -242,40 +242,6 @@ theorem exists_classical {l : ℕ} (𝔮 : Fin (l + 1) → Ideal A) (hq : ∀ i,
     exact ⟨.mk' (fun a => d (π a) + c * v 0 * z (π (D a))) fun a b => by simp only [map_add]; ring, fun a b => by simp [h _ _, der _ _]; ring, _,
       mul_ne_zero c0 ne.2.2, Fin.cases (by simp only [AddMonoidHom.mk'_apply, this]; ring) fun k => by simp only [AddMonoidHom.mk'_apply, e]; ring⟩
 
-def HasPrimeChain (P Q : PrimeSpectrum B) (n : ℕ) : Prop := ∃ s : LTSeries (PrimeSpectrum B), s.head = P ∧ s.last = Q ∧ s.length = n
-
 variable [IsNoetherianRing B] {P Q : PrimeSpectrum B} {n l : ℕ}
-
-theorem HasPrimeChain.le (h : HasPrimeChain P Q n) : P ≤ Q := by obtain ⟨s, rfl, rfl, -⟩ := h; exact s.head_le_last
-
-theorem HasPrimeChain.step (h : HasPrimeChain P Q (n + 1)) {x} (m : x ∈ Q.1) : ∃ P', P < P' ∧ x ∈ P'.1 ∧ HasPrimeChain P' Q n := by
-  obtain ⟨s, rfl, rfl, e⟩ := h
-  obtain ⟨q, m, l, h, k⟩ := PrimeSpectrum.exist_ltSeries_mem_one_of_mem_last s m
-  have : NeZero q.length := ⟨by omega⟩
-  exact ⟨q 1, h ▸ q.strictMono Fin.one_pos', m, q.tail this.1, by simp, by simp [k], by simp [← l, e]⟩
-
-theorem HasPrimeChain.many (h : HasPrimeChain P Q (n + l)) (X : Fin l → B) (m : ∀ i, X i ∈ Q.1) : ∃ P', P ≤ P' ∧ (∀ i, X i ∈ P'.1) ∧ HasPrimeChain P' Q n := by
-  induction l generalizing P with
-  | zero => exact ⟨P, le_rfl, (·.elim0), h⟩
-  | succ l ih =>
-    obtain ⟨P₁, l, a, h⟩ := h.step (m 0)
-    obtain ⟨P₂, l', b, h⟩ := ih h _ (m ·.succ)
-    exact ⟨P₂, l.le.trans l', Fin.cases (l' a) b, h⟩
-
-theorem HasPrimeChain.flag (h : HasPrimeChain P Q (n + l)) (X : Fin l → B) (Y : Fin n → B) (mx : ∀ i, X i ∈ Q.1) (my : ∀ i, Y i ∈ Q.1)
-    (min : ∀ P', P ≤ P' → (∀ i, X i ∈ P'.1) → (∀ i, Y i ∈ P'.1) → ¬ P' < Q) :
-    ∃ q : Fin (l + 1) → PrimeSpectrum B, q 0 = P ∧ (∀ i, q i ≤ Q) ∧ ∀ i, (X i ∈ (q i.succ).1 ∧ X i ∉ (q i.castSucc).1) ∧ q i.castSucc ≤ q i.succ := by
-  induction l generalizing P with
-  | zero => exact ⟨fun _ => P, rfl, fun _ => h.le, (·.elim0)⟩
-  | succ l ih =>
-    obtain ⟨P₁, lt, a, k⟩ := h.step (mx 0)
-    obtain ⟨q, rfl, le, e⟩ := ih k _ (mx ·.succ) fun P' l b => min P' (lt.le.trans l) (Fin.cases (l a) b)
-    refine ⟨Fin.cons P q, rfl, Fin.cases h.le (by simpa using le), Fin.cases ⟨⟨by simpa using a, fun (m : X 0 ∈ P.1) => ?_⟩, by simpa using lt.le⟩
-      fun i => by simpa using e i⟩
-    rw [show n + (l + 1) = 1 + n + l by ring] at h
-    obtain ⟨P₁, l₁, a, h⟩ := h.many _ (mx ·.succ)
-    obtain ⟨P₂, l₂, b, h⟩ := h.many _ my
-    obtain ⟨P₃, l₃, -, h⟩ := h.step (zero_mem _)
-    exact min P₂ (l₁.trans l₂) (Fin.cases (l₂ (l₁ m)) fun i => l₂ (a i)) b (l₃.trans_le h.le)
 
 end ArtinAllFields.EF.MC.Flag

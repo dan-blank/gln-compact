@@ -39,14 +39,4 @@ def HtpyAlg : Prop := ∀ (K : Type) [Field K] [NumberField K] (N : ℕ) (δ : T
 def EquivariantPartitionOfUnityExists : Prop := ∀ (K : IntermediateField ℚ Qb) [NumberField K] [IsTotallyComplex K] (N : ℕ) (X : Setup K N),
   X.Std → ∃ φ, EquivariantPartitionOfUnity₂ X φ
 
-def WhitneyOf : Prop := ∀ (K : IntermediateField ℚ Qb) [NumberField K] [IsTotallyComplex K] (N : ℕ) (X : Setup K N)
-  (E : Type) [Fintype E] [DecidableEq E] (e : E ≃ (K →+* ℂ)) (Φ : Finset E) (𝒱 : ArtinSoluble.L.Loc.Weight N) (k : E → ℤ)
-  (eq : X.δ ≃ (E → 𝒱.d)), Match X e Φ 𝒱 k X.U eq → X.Std → ∀ φ, EquivariantPartitionOfUnity₂ X φ →
-    ∃ (κ : List (GL (Fin N) K) → List (GL (Fin N) K) → FiniteAdelicGeneralLinear₂ K N → ℂ)
-      (W : ArtinSoluble.L.Op.AdelicCochain K N ℂ (E → 𝒱.d) → X.ValuedDifferentialForm X.q), IsIdentityLiftKernel X.U κ ∧
-      ∀ η : ArtinSoluble.L.Op.AdelicCochain K N ℂ (E → 𝒱.d), ArtinSoluble.L.Op.IsComplexCochain (ArtinSoluble.L.Op.complexTwistedRep e 𝒱 k) X.U η → ArtinSoluble.Z.K.cob η = 0 →
-        (∀ s, s.length ≠ X.q + 1 → η s = 0) →
-        SClosed X false (W η) ∧ ∀ s a j, dRγ X (W η) s a (eq.symm j) = Kop κ η s a j
-
-def DeRhamListOfWhitney : Prop := EquivariantPartitionOfUnityExists → WhitneyOf → HtpyAlg → ArtinGalois.StraightSimplexDeRham.DeRhamStraightSimplices
 end ArtinGalois.WhitneyFormsOnLists

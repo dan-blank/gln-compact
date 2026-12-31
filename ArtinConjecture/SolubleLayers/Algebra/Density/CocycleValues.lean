@@ -170,31 +170,4 @@ theorem exists_eval_line_ne_zero (S : ∀ i, SahLemmaHypotheses (ρ i) H) (hd : 
       (Function.LeftInverse.injective (g := fun s => ⟨s.1, s.2.1⟩) fun _ => rfl))).2 hP)
   exact ⟨γ, hγ, by rwa [MvPolynomial.eval_rename] at e⟩
 
-def withConj (ρ : ∀ i, Representation κ G (V i)) (θ : G ≃* G) (i : ι × Bool) :
-    Representation κ G (V i.1) := (ρ i.1).comp (cond i.2 θ (MulEquiv.refl G)).toMonoidHom
-
-theorem exists_eval_inert_ne_zero (S : ∀ i, SahLemmaHypotheses (ρ i) H) (θ : G ≃* G) (hθ : ∀ γ, θ γ ∈ H ↔ γ ∈ H)
-    (hd : Distinct (withConj ρ θ)) (hf : FrobeniusFree (withConj ρ θ))
-    (h : ∀ i, J i → G → V i) (hh : ∀ i j a b, h i j (a * b) = h i j a + ρ i a (h i j b))
-    (hind : ∀ i (c : J i → κ), (∃ v, ∀ g, ∑ j, c j • h i j g = ρ i g v - v) → c = 0)
-    (ℓ : ∀ i, K i → V i →ₗ[κ] κ) (hℓ : ∀ i, LinearIndependent κ (ℓ i)) (g₂ : G)
-    {P : MvPolynomial (Σ i, J i × K i) κ} (hP : P ≠ 0) :
-    ∃ γ ∈ H, P.eval (fun s => ℓ s.1 s.2.2 (h s.1 s.2.1 (γ * θ γ * g₂))) ≠ 0 := by
-  let t (b : Bool) := cond b θ (MulEquiv.refl G)
-  let B : MvPolynomial (Σ i, J i × K i) κ →ₐ[κ] MvPolynomial (Σ i : ι × Bool, J i.1 × K i.1) κ :=
-    MvPolynomial.aeval fun s => .X ⟨(s.1, false), s.2⟩ + .X ⟨(s.1, true), s.2⟩
-  have hB : (MvPolynomial.aeval fun s : Σ i : ι × Bool, J i.1 × K i.1 =>
-      cond s.1.2 0 (.X ⟨s.1.1, s.2⟩)).comp B = .id κ (MvPolynomial (Σ i, J i × K i) κ) :=
-    MvPolynomial.algHom_ext fun s => by simp [B]
-  obtain ⟨γ, hγ, e⟩ := density_classes (H := H) (J := fun i : ι × Bool => J i.1) (K := fun i => K i.1)
-    (fun i => (S i.1).comp (t i.2) (by cases i.2; exacts [fun _ => Iff.rfl, hθ])) hd hf
-    (fun i j g => h i.1 j (t i.2 g)) (fun i j a b => by simp [hh])
-    (fun i c ⟨v, hv⟩ => hind i.1 c ⟨v, (t i.2).surjective.forall.2 hv⟩) (fun i => ℓ i.1) (fun i => hℓ i.1)
-    (fun s => cond s.1.2 (ℓ s.1.1 s.2.2 (h s.1.1 s.2.1 g₂)) 0) (P := B P)
-    (fun h0 => hP (by simpa [h0] using congr($hB P).symm))
-  refine ⟨γ, hγ, ?_⟩
-  rw [← MvPolynomial.aeval_eq_eval, MvPolynomial.comp_aeval_apply] at e
-  simpa [t, mul_assoc, fun i j => (S i).cocycle_mul (hh i j) hγ,
-    fun i j => (S i).cocycle_mul (hh i j) ((hθ γ).2 hγ)] using e
-
 end ArtinSoluble.Density

@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.PadicHodgeTheory.TwoSidedSeries.Circle
+import ArtinConjecture.GaloisFields.PadicHodgeTheory.TwoSidedSeries.Defs
 set_option autoImplicit false
 open ArtinSoluble.P PadicHodge Filter Topology ArtinGalois.CyclotomicKernelCohomology
 namespace ArtinGaloisProofs.PadicLogarithmBounds

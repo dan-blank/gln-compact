@@ -134,12 +134,6 @@ lemma wild_eq_sum {d : ℕ} {X : WD x d} {L : IntermediateField x.K x.Kb} {N : �
   apply hi
   rw [term, ramFix_eq, fix_top_of hX hR i hc, finrank_top, Module.finrank_fin_fun, sub_self, mul_zero]
 
-lemma term_nonneg {d : ℕ} (X : WD x d) (L : IntermediateField x.K x.Kb) (i : ℕ) : 0 ≤ term X L i := by
-  unfold term
-  have : (Module.finrank ℂ (WeilDeligneDictionary.ramFix X L i) : ℚ) ≤ d := by exact_mod_cast finrank_le_n _
-  have : (0 : ℚ) ≤ d - Module.finrank ℂ (WeilDeligneDictionary.ramFix X L i) := by linarith
-  positivity
-
 lemma conductor_term_tensor_le {n m k l : ℕ} {V : WD x n} {W : WD x k} {U : WD x l} (L : IntermediateField x.K x.Kb)
     (h : V.IsTensorProductWD W U) (hk : k ≤ m) (i : ℕ) : term U L i ≤ (n * m : ℚ) * (term V L i + term W L i) := by
   have hg : (0:ℚ) ≤ (Nat.card (WeilDeligneDictionary.ramGroup L i) : ℚ) / Nat.card (WeilDeligneDictionary.ramGroup L 0) := by positivity

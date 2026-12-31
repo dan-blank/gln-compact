@@ -68,12 +68,6 @@ theorem specializedFamily_one (hP : PatternMatrixRingHom) (hpat : C.HasRankPatte
     trF σ C r (fun n i => (1 : Matrix (Fin (C.rk n i)) (Fin (C.rk n i)) (LevelWeightDiamondAlgebra D c n))) = fun i => 1 := by
   funext i; exact (hP B D c R σ).2.2.2.1 (fun n => C.rk n i) (r i) (rank_pattern_indicator_eq_one hP hpat i)
 
-theorem specializedFamily_smul_one (hP : PatternMatrixRingHom) (hpat : C.HasRankPattern σ r) (x : bS D c) :
-    trF σ C r (fun n i => x n • (1 : Matrix (Fin (C.rk n i)) (Fin (C.rk n i)) (LevelWeightDiamondAlgebra D c n))) = fun i => σ x • 1 := by
-  funext i
-  have := specializedMatrix_smul_of_pattern σ hP (k1 := fun n => C.rk n i) (k2 := fun n => C.rk n i) (r i) (r i) (fun n => 1) x
-  unfold trF; rw [this]; congr 1; exact (hP B D c R σ).2.2.2.1 (fun n => C.rk n i) (r i) (rank_pattern_indicator_eq_one hP hpat i)
-
 theorem isChain_specializedFamily (hP : PatternMatrixRingHom) (hpat : C.HasRankPattern σ r) (F : ∀ n i, Matrix (Fin (C.rk n i)) (Fin (C.rk n i)) (LevelWeightDiamondAlgebra D c n))
     (hF : ∀ n, IsChain (C.d n) (F n)) : IsChain (C.baseChangedDifferential σ r) (trF σ C r F) := by
   intro i

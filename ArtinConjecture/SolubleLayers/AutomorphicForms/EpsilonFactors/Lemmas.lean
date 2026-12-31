@@ -13,7 +13,6 @@ theorem GamPar_holds (h : GammaParameterGeneric.GamPar4) (a : ArtinGalois.Automo
     LocalMeanUniquenessFixedData.GamPar := h a b c d
 theorem EpsUnr9_holds (h : UnramifiedEpsilonTempered.EpsUnr9b) (t : UnramifiedEpsilonTempered.TemperedIsGeneric) (w : UnramifiedEpsilonTempered.EpsTw) : EpsilonProductPieces.EpsUnr9 :=
   fun a b c d e => h a b c d e t w
-theorem LocUniq_holds (h : LocalUniquenessRestated.LocUniqP) : LocalMeanUniquenessFixedData.LocUniq' := h
 theorem GenPt_holds (h : LocalMeanUniquenessFixedData.ParGen) : GenericPointParameter.GenPt := fun k _ _ k' L K _ _ hS T r c t S pt a ε rr hL w σ s =>
   ((h k k' L K hS T r c t S pt a ε rr hL w).1 σ s).imp_right And.left
 end ArtinSoluble.X.L7

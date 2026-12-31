@@ -7,8 +7,6 @@ namespace ArtinGaloisProofs.fin178
 noncomputable section
 variable {p : ℕ} [hp : Fact p.Prime]
 
-theorem mem_fixR_iff {H : Subgroup (Γ p)} {x : Fl p} : x ∈ fixedFieldIntegers H ↔ ∀ g ∈ H, σF g x = x := Iff.rfl
-
 open Classical in
 def rep (G' : Subgroup (Γ p)) (q : Γ p ⧸ G') : Γ p :=
   if h : ∃ k ∈ kerEps (p := p), (k : Γ p ⧸ G') = q then h.choose else 1

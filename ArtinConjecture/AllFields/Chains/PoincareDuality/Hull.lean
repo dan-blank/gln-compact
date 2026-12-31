@@ -16,9 +16,6 @@ theorem hull_min {C : Set V} (cv : Convex ℝ C) (h : ∀ y ∈ s, y.1 ∈ C) (m
 theorem hull_le (h : ∀ y ∈ t, y ∈ hull s) : hull t ⊆ hull s := fun _ => hull_min (convex_convexHull _ _) h
 theorem hull_mono (h : t ⊆ s) : hull t ⊆ hull s := hull_le fun _ m => mem_hull (h m)
 
-theorem Cvx.hull (cv : Cvx B) (h : ∀ y ∈ s, y ∈ B) : hull s ⊆ B := fun _ m =>
-  Subtype.val_injective.mem_set_image.1 (hull_min cv (fun y m => mem_image_of_mem _ (h y m)) m)
-
 theorem image_hull (cv : Convex ℝ X) : Subtype.val '' hull s = convexHull ℝ (Subtype.val '' {x | x ∈ s}) :=
   image_preimage_eq_of_subset (by simpa using convexHull_min (Subtype.coe_image_subset _ _) cv)
 

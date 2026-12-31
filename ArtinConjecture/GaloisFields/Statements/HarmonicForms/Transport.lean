@@ -115,5 +115,4 @@ def ClassSquareEigenKunneth : Prop := ∀ {B : Base} (D : Datum B) (j : DworkFam
         (ω : Alt D V i) ∈ HorizontalCochains D j ρi U (hn ▸ f.φ) i → E' (cl ω) = clR (TfQ M ι ev Yf tw i ω)) ∧
       ∀ y ∈ ArtinGalois.HarmonicCochainModel.X3 M i, (∃ x, E' x = clR (hr y)) →
         ∃ ω : Om D j ρi U i, (ω : Alt D V i) ∈ HorizontalCochains D j ρi U (hn ▸ f.φ) i ∧ TfQ M ι ev Yf tw i ω = hr y
-def HarmonicComparisonOfParts : Prop := WeightModelExists → StandardIdentificationExists → CoefficientIsoExists → BasisVectorTransportExists → DetTwistChainMap → FormTransportInjective → CochainIffHarmonic → ClassSquareEigenKunneth → HarmonicComparisonSquare
 end ArtinGalois.HarmonicFormComparison

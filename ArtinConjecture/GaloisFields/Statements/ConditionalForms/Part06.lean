@@ -1,6 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.SpectralTheory.SpectralComparison
-import ArtinConjecture.GaloisFields.Statements.SpectralDecomposition.EquivariantMapDerivatives
-set_option autoImplicit false
-namespace ArtinGalois.ConditionalImplications
-def ThirdClauseOfDerivativeCommutation : Prop := ArtinGalois.AutomorphicHeckeAnalysis.Hd.EquivariantMapCommutesDerivatives → ArtinGalois.BaseChangeLemmaOfInputs.AutomorphicFormReductionThree
-end ArtinGalois.ConditionalImplications

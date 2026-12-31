@@ -13,8 +13,6 @@ def scE (c : R) : intRep₂ ρ ⟶ intRep₂ ρ :=
   Rep.ofHom ⟨{ toFun := fun v : M => c • v, map_add' := smul_add c, map_smul' := fun n v => smul_comm c n v },
     fun g => LinearMap.ext fun v => ((ρ g).map_smul c v).symm⟩
 
-theorem scalarEndomorphism_apply (c : R) (v : M) : (scE ρ c).hom v = c • v := rfl
-
 instance homMod (P : Rep ℤ Γ) : Module R (P ⟶ intRep₂ ρ) where
   smul c f := f ≫ scE ρ c
   one_smul f := Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext fun x => one_smul R (f.hom x)))
@@ -23,8 +21,6 @@ instance homMod (P : Rep ℤ Γ) : Module R (P ⟶ intRep₂ ρ) where
   smul_add c f g := Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext fun x => smul_add c (f.hom x) (g.hom x)))
   add_smul a b f := Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext fun x => add_smul a b (f.hom x)))
   zero_smul f := Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext fun x => zero_smul R (f.hom x)))
-
-theorem smul_hom_apply {P : Rep ℤ Γ} (c : R) (f : P ⟶ intRep₂ ρ) (x : P) : (c • f).hom x = c • f.hom x := rfl
 
 def pre {P Q : Rep ℤ Γ} (f : P ⟶ Q) : (Q ⟶ intRep₂ ρ) →ₗ[R] (P ⟶ intRep₂ ρ) where
   toFun h := f ≫ h

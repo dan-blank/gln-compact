@@ -8,6 +8,5 @@ def ResCharDeep : Prop := ∀ (a : LocalCorrespondence.ArtinMapFamily) (ε : Loc
   (∀ w, U.ρ w * X.val = X.val * Matrix.diagonal fun b => ((χ b w : ℂˣ) : ℂ)) → ∀ b,
   (∃ w : z.W, LocalCorrespondence.LF.deg w = 0 ∧ ((χ b w : ℂˣ) : ℂ) ≠ 1) ∧
   ∀ ψ : LocalCorrespondence.WD z 1, (∀ w, ψ.ρ w = ((χ b w : ℂˣ) : ℂ) • (1 : Matrix (Fin 1) (Fin 1) ℂ)) → M ≤ ArtinGalois.AutomorphicAnalyticInputs.weilDeligneArtinConductor ε ψ
-def ResCharDeepC : Prop := LocalCorrespondence.LLC → ArtinGalois.EllipticWhittakerLocal.EllipticParameterPrimeRank → ArtinGalois.InertialTypeConductor.CondResLow → ResCharDeep
 def DeepResC2 : Prop := ResCharDeep → ArtinGalois.ConductorsOfSums.CondSumGe → ArtinGalois.DeepLocalFacts.DeepRes
 end ArtinGalois.DeepRestrictionCharacters

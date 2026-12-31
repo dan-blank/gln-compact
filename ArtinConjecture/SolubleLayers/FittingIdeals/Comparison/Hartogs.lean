@@ -48,8 +48,6 @@ def kerEquiv (D : Matrix b a S) : ker (matVecLin E D) ≃ₗ[S] ker ((matVecLin 
   (vec hE).symm.ofSubmodules _ _ <| Submodule.ext fun x => by
     rw [Submodule.mem_map_equiv, LinearEquiv.symm_symm, mem_ker, ← vec_rTensor]; simp
 
-theorem vec_kerEquiv (D : Matrix b a S) (x) : vec hE (kerEquiv hE D x).1 = x.1 := (vec hE).apply_symm_apply _
-
 end HartogsMatrixComplex
 
 theorem Base.kill (h : Base v f 𝔫) (x : S ⧸ 𝔫) : v • x = 0 := by

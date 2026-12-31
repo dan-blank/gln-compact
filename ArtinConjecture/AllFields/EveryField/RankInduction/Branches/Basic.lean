@@ -21,10 +21,6 @@ theorem isBranch : haveI := β.prime; IsBranch (uT O D.K n).w I (data O D.K n).t
     ne_top_of_le_ne_top (maximalIdeal.isMaximal _).ne_top ((Ideal.map_mono l).trans (germ_bot pr).max.le)
   ⟨β.unram, q, (germ_bot pr).quot bot_le, β.comm, β.ker, β.reg, β.mem, β.birat⟩
 
-include β in
-theorem defAt_err (g : IsRibbon (uS O D.K n).w G Y) (fl : FlatAt (uS O D.K n).w G 𝔭) (m0 : 0 < m) (le : I m ≤ hecke (G m)) (hr : r ∈ I 1) :
-    DefAt (Err (uT O D.K n).w I (data O D.K n) G m r) 𝔭 := (β.isBranch q l).defAt_err (Branches₂.ribbonData g) (Branches₂.flat fl) m0 le hr
-
 variable {β} (M : β.Meets C P)
 include M
 

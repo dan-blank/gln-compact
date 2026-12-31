@@ -144,8 +144,4 @@ theorem killsDerivative_of_commutes (hH : ArtinGalois.AutomorphicHeckeAnalysis.H
   have h2 := hall (H (LinearMap.funLeft ℂ ℂ e.symm (RamanujanSelberg.lie (complexPlaceInclusion₂ a.1) a.X φ)) g') (e.symm g')
   simp only [ContinuousMulEquiv.apply_symm_apply] at h2
   simpa using inner_self_eq_zero.1 h2
-theorem cuspidalSupport_of_localAverageVanishing (hV : LocalAverageVanishing) : ArtinGalois.ConditionalImplications.SecondClauseOfDerivativeCommutation := by
-  unfold ArtinGalois.ConditionalImplications.SecondClauseOfDerivativeCommutation
-  intro hH
-  exact CAF2_of_localAverageVanishing_of_killsDerivative hV (killsDerivative_of_commutes hH)
 end ArtinGalois.AutomorphicHeckeAnalysis

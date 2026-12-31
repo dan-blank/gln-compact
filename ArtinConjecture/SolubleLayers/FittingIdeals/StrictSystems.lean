@@ -34,18 +34,7 @@ theorem Hom.IsQuasiIso.lift [Module.Projective A T.Z] (hg : g.IsQuasiIso) (hs : 
     obtain ⟨y, e, -⟩ := hg.mid (z x - w) y (by simp [hz, h])
     exact ⟨x, y, by simp [e]⟩
 
-@[reducible] def Hom.IsQuasiIso.toRes (hf : f.IsQuasiIso) : N.Res :=
-  { P0 := Fin 0 → A, P1 := T.C, P2 := T.Z, d0 := 0, d1 := T.d, a1 := f.c, a2 := f.z, dd := by simp, a1_d0 := by simp
-    comm := f.comm, inj := injective_of_subsingleton _, ex1 := fun x h h' => ⟨0, (hf.inj x h h').symm⟩, ex2 := hf.mid
-    surj := hf.surj }
-
 end T2
-
-def Cplx.Matrix.From {ι σ : Type} [Preorder ι] [Preorder σ] {S : Cplx A G ι} {L : ι} (M : S.Matrix L) (N : Two A G σ)
-    (a : σ) : Prop :=
-  ∃ f : T2.Hom { C := Fin M.n1 → A, Z := Fin M.n2 → A, d := M.d } (N.obj a), f.IsQuasiIso ∧
-    ∀ g, ∃ h : (Fin M.n2 → A) →ₗ[A] N.C.obj a, (∀ x, f.c (M.g1 g x) = N.C.ρ a g (f.c x) + h (M.d x)) ∧
-      ∀ x, f.z (M.g2 g x) = N.Z.ρ a g (f.z x) + N.d.app a (h x)
 
 variable {p : ℕ} [Fact p.Prime] {F : Frame G} [IsDirectedOrder F.ι] {P : Probing F.ι} {N N' : Two A G P.Stage}
   [IsAddTorsionFree A]
@@ -53,38 +42,6 @@ variable {p : ℕ} [Fact p.Prime] {F : Frame G} [IsDirectedOrder F.ι] {P : Prob
 namespace Two.Raw
 variable (hN : N.Raw p) (i : Bool) (E : Type) [AddCommGroup E] [Module A E]
 include hN
-
-theorem exists_matrix (h : ∀ a, ∃ (n1 n2 : ℕ) (d : (Fin n1 → A) →ₗ[A] Fin n2 → A)
-    (f : T2.Hom { C := Fin n1 → A, Z := Fin n2 → A, d := d } (N.obj a)), f.IsQuasiIso) (L) :
-    ∃ M : N.strict.bar.Matrix L, ∀ Q : P.Good L, M.From N (st Q) := by
-  have t1 L := (hN.tf L).1; have t2 L := (hN.tf L).2
-  obtain ⟨n1, n2, d, k, hk⟩ := h (st (default : P.Good L))
-  obtain ⟨f, hf⟩ := ((hN.isQis L).π default).lift ((hN.isQis L).surj _) hk
-  have γ g := Over.some (N.dρ L g).ho hf.toRes hf.toRes
-  let push g {T : T2 A} {k : (N.diag L).ho.Hom T} (hk : k.IsQuasiIso) (r : T.Hom T) (e : k.comp (N.dρ L g).ho = r.comp k) :
-      Over r (hk.comp hf).toRes (hk.comp hf).toRes :=
-    ⟨⟨(γ g).φ0, (γ g).φ1, (γ g).φ2, (γ g).comm0, (γ g).comm1⟩, k.c ∘ₗ (γ g).h,
-      fun x => (congrArg k.c ((γ g).e1 x)).trans ((map_add _ _ _).trans (congrArg₂ _ (congrArg (·.c (f.c x)) e) rfl)),
-      fun x => (congrArg k.z ((γ g).e2 x)).trans ((map_add _ _ _).trans (congrArg₂ _ (congrArg (·.z (f.z x)) e) (k.comm _)))⟩
-  have hq := (hN.quasiIso_toStrict L).comp hf
-  have φ := Over.some (.id _) hq.toRes (Bar.res (N.strict.obj L))
-  have bij := (φ.cone T2.Hom.id_quasiIso).2
-  refine ⟨⟨n1, n2, d, φ.φ1, φ.φ2, φ.comm1, fun E _ _ x y hx e => ?_, fun E _ _ z hz => ?_, fun g => (γ g).φ1,
-    fun g => (γ g).φ2, fun g => (γ g).comm1, fun g => ?_⟩, fun Q => ⟨_, ((hN.isQis L).π Q).comp hf, fun g => ?_⟩⟩
-  · obtain ⟨w, hw⟩ := (hq.toRes.cl1_eq_zero_iff E ⟨x, hx⟩).1 <|
-      (map_eq_zero_iff _ (bij true E).1).1 ((Res.cl1_eq_zero_iff E _ _).2 ⟨y, e.symm⟩)
-    obtain rfl : 0 = x := by simpa using hw
-    obtain ⟨v, hv⟩ := (bij false E).2.comp (hq.toRes.cl0 E).surjective (Res.cl0 E _ ⟨y, e.symm.trans (map_zero _)⟩)
-    have : φ.φ0.rTensor E v.1 = y := congrArg Subtype.val hv
-    exact ⟨rfl, by rw [← this, Subsingleton.elim v.1 0, map_zero]⟩
-  · obtain ⟨x, hx⟩ := (bij true E).2.comp (hq.toRes.cl1_surjective E) (Res.cl1 E _ ⟨z, hz⟩)
-    obtain ⟨y, hy⟩ := (Res.cl1_eq_iff E _ _ _).1 hx.symm
-    exact ⟨x.1, y, x.2, eq_add_of_sub_eq' hy.symm⟩
-  · obtain ⟨r, t, -, e⟩ := ((Bar.hom (N.strict.ρ L g)).comp φ).homotopic
-      (φ.comp (push g (hN.quasiIso_toStrict L) (N.strict.ρ L g) rfl)) rfl (projMod 0 _) fun x => zero_smul A x
-    exact ⟨r, t, LinearMap.congr_fun e⟩
-  · let ψ := push g ((hN.isQis L).π Q) (N.ρ (st Q) g) rfl
-    exact ⟨ψ.h, ψ.e1, ψ.e2⟩
 
 theorem good (hF : F.Ok p) {𝔫 : Ideal A} (hp : (p : A) ∈ 𝔫)
     (hs : ∀ {a : P.Stage}, F.Bot a.L a.L → (N.obj a).free.Spans 𝔫) : N.strict.bar.Good F 𝔫 := by
@@ -159,49 +116,5 @@ noncomputable def realises {Ω : Type} {act : G → Ω → Ω} {dom : F.ι → �
     exact R.j_ρ (B := st (default : P.Good B)) b g hg g' hl _ ω hω
 
 end Two.Raw
-
-theorem Tri.exists_complexes [TopologicalSpace G] (hF : F.Ok p) (anti : Antitone F.grp) {𝔫 : Ideal A}
-    (hp : (p : A) ∈ 𝔫) {N : Tri A G P.Stage} (h : N.Raw p) (T : Tri.Truth (F.stages P) 𝔫 N) :
-    ∃ C : Complexes F 𝔫, ∀ t (a : P.Stage), (C.matrix t a.L).From (N.S t) a := by
-  choose M hM using fun t => (h.S t).exists_matrix (h.matrix t)
-  have ex t L := (h.S t).exact h.X (h.Y t) (h.exactC t) (h.exactZ t) L
-  have e2 t L := (ex t L).2.fr
-  have e1 t L := ((e2 t L).prod (ex t L).1).fr
-  have e0 t L := (e1 t L).mapsToShortExact_bar_degree_zero
-  let r0 {N : Two A G P.Stage} (hN : N.Raw p) {Ω : Type} {act : G → Ω → Ω} {dom ok} :=
-    hN.realises false (A ⧸ 𝔫) (act := act) (dom := dom) (ok := ok) (Z := (N.strict.bar.tensor (A ⧸ 𝔫)).d0.ker)
-      (null := fun _ x => x = 0) (fun L => ((Bar.res (N.strict.obj L)).cl0 _).toLinearMap)
-      (fun _ => LinearEquiv.surjective _) (fun _ _ => LinearEquiv.map_eq_zero_iff _) (fun _ _ => rfl) fun _ _ _ => rfl
-  let r1 {N : Two A G P.Stage} (hN : N.Raw p) {Ω : Type} {act : G → Ω → Ω} {dom ok} :=
-    hN.realises true (A ⧸ 𝔫) (act := act) (dom := dom) (ok := ok) (Z := (N.strict.bar.tensor (A ⧸ 𝔫)).d1.ker)
-      (fun L => (Bar.res (N.strict.obj L)).cl1 _) (fun L => (Bar.res (N.strict.obj L)).cl1_surjective _)
-      (fun L => (Bar.res (N.strict.obj L)).cl1_eq_zero_iff _) (fun _ _ => rfl) fun _ _ _ => rfl
-  have loc t i B := h.X.toStage_map i (A ⧸ 𝔫) (h.Y t) ((N.loc t).diag B) ((N.loc t).strict.app B) rfl default
-  refine ⟨{
-    X := N.X.strict.bar
-    S := fun t => (N.S t).strict.bar
-    Y := fun t => (N.Y t).strict.bar
-    inc := fun t => (N.inc t).strict.bar
-    loc := fun t => (N.loc t).strict.bar
-    goodX := h.X.good hF hp T.spanX
-    goodS := fun t => (h.S t).good hF hp (T.spanS t)
-    goodY := fun t => (h.Y t).good hF hp (T.spanY t)
-    exact0 := fun t => ⟨fun L => (e0 t L).1, fun L => (e0 t L).2.1, fun L => (e0 t L).2.2⟩
-    exact1 := fun t => ⟨fun L => (e1 t L).1, fun L => (e1 t L).2.1, fun L => (e1 t L).2.2⟩
-    exact2 := fun t => ⟨fun L => (e2 t L).1, fun L => (e2 t L).2.1, fun L => (e2 t L).2.2⟩
-    matrix := M
-    truthX := ⟨r0 h.X (fun _ _ h => h) T.X0, r1 h.X (fun l _ h => ⟨anti l h.1, h.2⟩) T.X1⟩
-    truthY := fun t => ⟨r0 (h.Y t) (fun _ _ h => h) (T.Y0 t),
-      r1 (h.Y t) (fun l _ h => ⟨h.1, h.2.1, anti l h.2.2.1, h.2.2.2⟩) (T.Y1 t), fun {B} b x v hv => ?_, fun {B} b x ω hω => ?_⟩
-    truthS := fun t B B' l b b' x hx e => ?_ }, fun t a => hM t a.L ⟨a.Q, a.good⟩⟩
-  · exact (congrArg ((T.Y0 t).j _ · v) (loc t false B ((Bar.res (N.X.strict.obj B)).cl0 _ x))).trans
-      (T.loc0 t (B := st (default : P.Good B)) b _ v hv)
-  · exact (congrArg ((T.Y1 t).j _ · ω) (loc t true B ((Bar.res (N.X.strict.obj B)).cl1 _ x))).trans
-      (T.loc1 t (B := st (default : P.Good B)) b _ ω hω)
-  · refine ((Bar.res ((N.S t).strict.obj B)).cl1_eq_zero_iff _ ⟨x, hx⟩).1 <|
-      ((h.S t).toStage true _ ((P.down l).1 default)).map_eq_zero_iff.1 <|
-      (map_eq_zero_iff _ (T.S t (down_le l default) b b')).1 ?_
-    refine ((h.S t).toStage_map true _ (h.S t) ((N.S t).diagramRestriction l) ((N.S t).strict.res l) rfl default _).symm.trans ?_
-    exact (LinearEquiv.map_eq_zero_iff _).2 ((Res.cl1_eq_zero_iff _ _ _).2 e)
 
 end ArtinSoluble.R

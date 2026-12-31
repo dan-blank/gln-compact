@@ -117,8 +117,6 @@ theorem φ_fst (hq : x.q = y.q) (w : x.W) : (φ e hs hq w).1.1 = cjH e hs w.1.1 
 
 theorem deg_φ (hq : x.q = y.q) (w : x.W) : deg (φ e hs hq w) = deg w := rfl
 
-theorem im_φ (hq : x.q = y.q) (w : x.W) : e.Im (φ e hs hq w) w := fun z => (galoisConjHom_apply₂ e hs _ z).symm
-
 theorem φ_cont (hq : x.q = y.q) : Continuous (φ e hs hq) := by
   have hv : (Subtype.val ∘ (φ e hs hq) : x.W → _) = fun w => (cjH e hs w.1.1, w.1.2) := rfl
   have hc : Continuous fun w : x.W => (cjH e hs w.1.1, w.1.2) :=

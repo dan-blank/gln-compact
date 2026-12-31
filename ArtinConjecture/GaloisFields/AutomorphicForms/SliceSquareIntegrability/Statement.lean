@@ -253,31 +253,6 @@ theorem sliceDerivativeMajorant_of (hS : SliceSupportBound) (hD : SliceDecayBoun
       rw [hz, norm_zero]
 
 
-def SliceFiniteIntegrality : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (g : GlobalChoices k) (n : ℕ), BaseField k →
-  ∃ O' C : ℝ, ∀ (Lv : ℕ), 0 < Lv → ∀ r ∈ Finset.Icc 1 n, ∀ t : ValuationSlice k, ∃ R : ℕ, 0 < R ∧
-    (R : ℝ) ≤ C * (Lv * max 1 t.Q) ^ O' ∧
-    ∀ (a : RamanujanSelberg.G k r) (b : (QL.InertMiddleCoordinates (2 * n + 1) r → AntiInvariantAdeles g.c) × (QL.OffBlockIndex (2 * n + 1) r → RamanujanSelberg.Ad k)),
-      (∀ v, avF a v = RamanujanSelberg.q v.1 ^ (-t v)) →
-      (∃ z : (RamanujanSelberg.Ad k)ˣ, z.val * g.c z.val = 1 ∧ ∀ w i j, Valued.v ((Lv : w.adicCompletion k) *
-        (cpt w (RamanujanSelberg.blockScalarDiagonal (2 * n + 1) z * ArtinGaloisProofs.SliceL2Bound.sliceIntegrandPoint g (2 * n + 1) r a b)).val i j) ≤ 1) →
-      a ∈ SliceBoundedDenominatorSet R
-
-def SliceFiniteIntegralityOfConj : Prop := ArtinGalois.BaseChangeLemmaOfInputs.ConjStd → SliceFiniteIntegrality
-
-theorem sllSup_of (hA : SliceFiniteIntegralityOfConj) : SliceSupportBoundOfUnimodular := by
-  intro U CS k _ _ g n hBF
-  obtain ⟨O', C, hAl⟩ := hA CS k g n hBF
-  refine ⟨O', 0, fun M₀ _ => ⟨0, fun κ _ l Φa hAr M _ _ => ⟨C, fun Φf B Lv y hB hinv hS r hr t ht => ?_⟩⟩⟩
-  obtain ⟨R, hR0, hRle, hR⟩ := hAl Lv hS.pos r hr t
-  refine ⟨R, hR0, hRle, fun a ha => ?_⟩
-  obtain ⟨hcond, b, hb⟩ := ArtinGaloisProofs.SliceL2Bound.exists_of_slice g _ r _ M t a ha
-  have hr' := Finset.mem_Icc.1 hr
-  have hf : Φf (ArtinGaloisProofs.SliceL2Bound.sliceIntegrandPoint g (2 * n + 1) r a b) ≠ 0 := by
-    intro h0; apply hb; rw [Pi.mul_apply, h0, mul_zero]
-  have hc : ∀ x, g.c (g.c x) = x := (CS k g.c g.hc).1
-  exact hR a b hcond (hS.supp _ (ArtinGaloisProofs.SliceL2Bound.sliceIntegrandPoint_mem_symmetricSpace g hc (by omega) a b) hf)
-
-
 theorem sliceThetaMajorantBound_both (h1 : UnipotentStrongApproximation) (h2 : RationalPointWeightCount) (h3 : AdelicWeightL1Bound) : SliceThetaMajorantUniformBound ∧ SliceThetaMajorantBound := by
   constructor
   · intro U k _ _ r Z hr
@@ -396,10 +371,6 @@ theorem j_of (h1 : UnipotentStrongApproximation) (h2 : RationalPointWeightCount)
 
 theorem j2_of (h1 : UnipotentStrongApproximation) (h2 : RationalPointWeightCount) (h3 : AdelicWeightL1Bound) : J2 :=
   ⟨j_of h1 h2 h3, (sliceThetaMajorantBound_both h1 h2 h3).1, (sliceThetaMajorantBound_both h1 h2 h3).2⟩
-
-theorem j2_of_add (hA : AdeleAdditiveStrongApproximation) (h2 : RationalPointWeightCount) (h3 : AdelicWeightL1Bound) : J2 := j2_of (unipotentStrongApproximation_of hA) h2 h3
-
-theorem j2_of_cnt (h2 : RationalPointWeightCount) (h3 : AdelicWeightL1Bound) : J2 := j2_of unipotentStrongApproximation_holds h2 h3
 
 theorem j2_of_l1 (h3 : AdelicWeightL1Bound) : J2 := j2_of unipotentStrongApproximation_holds rationalPointWeightCount_holds h3
 end ArtinGaloisProofs.SliceL2Bound

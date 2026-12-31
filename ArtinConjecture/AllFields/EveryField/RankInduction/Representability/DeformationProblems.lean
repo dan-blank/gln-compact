@@ -24,9 +24,6 @@ instance finite_ECo : Finite (ElementCoordinate n) := .of_surjective (Sum.elim (
 theorem par_co_map (P : Par F n B) (a) : (P.map f).co a = f (P.co a) := by cases a <;> simp [Par.co, Matrix.one_apply]
 theorem par_co_of (c : PCo F n → B) (a) : (Par.of c).co a = c a := by cases a <;> simp [Par.co, Par.of]
 theorem par_of_co (P : Par F n B) : Par.of P.co = P := by ext <;> simp [Par.co, Par.of]
-theorem par_map_of (c : PCo F n → B) : (Par.of c).map f = .of fun a => f (c a) :=
-  (par_of_co _).symm.trans (congrArg _ (funext fun a => by rw [par_co_map, par_co_of]))
-
 theorem loc_co_map (P : Loc F n B) (a) : (P.map f).co a = f (P.co a) := by cases a <;> simp [Loc.co, par_co_map, val_map]
 theorem loc_co_of (c : LCo F n → B) (a) : (Loc.of c).co a = c a := by cases a <;> simp [Loc.co, Loc.of, par_co_of, val_of]
 theorem loc_of_co (P : Loc F n B) : Loc.of P.co = P := by simp [Loc.co, Loc.of, par_of_co, of_val]

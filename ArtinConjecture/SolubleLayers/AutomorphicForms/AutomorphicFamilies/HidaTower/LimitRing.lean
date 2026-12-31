@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.HidaSlices.TowerSatakeParameters
+import ArtinConjecture.GaloisFields.Statements.HidaSlices.CoefficientRingFinite
 import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Kernel
 open scoped TensorProduct
 noncomputable section

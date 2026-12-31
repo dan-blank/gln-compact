@@ -18,10 +18,6 @@ set_option autoImplicit false
 noncomputable section
 namespace ArtinGalois.CombinatorialPoincareFromFan
 
-theorem combinatorialPoincareDualityOfFundChain_holds : ArtinGalois.CombinatorialPoincareFromFan.CombinatorialPoincareDualityOfFundChain := by
-  unfold ArtinGalois.CombinatorialPoincareFromFan.CombinatorialPoincareDualityOfFundChain
-  exact ArtinGaloisProofs.IntersectionSignPoincareDuality.combinatorialPoincareDuality_of_fund
-
 theorem combinatorialPoincareDualityOfFanRays_holds : ArtinGalois.CombinatorialPoincareFromFan.CombinatorialPoincareDualityOfFanRays := by
   unfold ArtinGalois.CombinatorialPoincareFromFan.CombinatorialPoincareDualityOfFanRays
   intro hP

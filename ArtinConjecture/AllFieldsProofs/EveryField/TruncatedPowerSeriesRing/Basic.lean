@@ -35,11 +35,6 @@ theorem cong_of_sub {I : Ideal R} {a b : Mat n R} (hb : IsUnit b) (h : ∀ i k, 
     exact Ideal.sum_mem _ fun l _ => I.mul_mem_right _ (h i l)
   · simp [add_mul, mul_assoc]
 
-theorem eq_of_cong_bot {a b : Mat n R} (h : Cong ((⊥ : Ideal R) • ⊤) a b) : a = b := by
-  obtain ⟨e, he, rfl⟩ := h
-  have e0 : e = 0 := Matrix.ext fun i k => mem_smul_top.1 he i k
-  simp [e0]
-
 theorem cong_refl {I : Ideal R} (a : Mat n R) : Cong (I • ⊤) a a := ⟨0, zero_mem _, by simp⟩
 
 theorem isUnit_of_sub_one {I : Ideal R} (hI : I ≤ Ring.jacobson R) {b : Mat n R} (h : ∀ i k, (b - 1) i k ∈ I) : IsUnit b := by

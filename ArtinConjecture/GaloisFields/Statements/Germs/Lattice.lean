@@ -33,10 +33,6 @@ structure IntModel (U : At) {A : Type} [CommRing A] [IsLocalRing A] [Algebra U.S
 def Residue : Prop := ∀ (U : At) (V : GermData U), FieldsAt U → Jets U V fun A _ _ _ π => ∀ ρ, IsRhoOf U V π ρ →
   ∃ X : GL (Fin U.B.p) A, RedAt U fun s => X * ρ s * X⁻¹
 
-def Lattice : Prop := ∀ (U : At) (V : GermData U), FieldsAt U → Jets U V fun A _ _ _ π => ∀ ρ, IsRhoOf U V π ρ →
-  RedAt U ρ → ∃ (A₀ : CompleteNoetherianLocalAlgebra U.S.E) (f : A₀.R →+* A) (r : ArtinSoluble.MatRep U.M.S.GkF (ZMod U.B.p) A₀.R)
-    (ρ₀ : (ℕ → G) → GL (Fin U.B.p) A₀.R), IntModel U ρ A₀ f r ρ₀
-
 def Levels : Prop := ∀ U : At, FieldsAt U → ∀ (A₀ : CompleteNoetherianLocalAlgebra U.S.E) (r : ArtinSoluble.MatRep U.M.S.GkF (ZMod U.B.p) A₀.R)
   (ρ₀ : (ℕ → G) → GL (Fin U.B.p) A₀.R), r.IsRep A₀.R U.M.S.pR → ReadOn U r ρ₀ → Resid U A₀ ρ₀ → IsContinuousLimitLift U.S U.Q ρ₀
 
@@ -46,7 +42,5 @@ def Proj : Prop := ∀ (U : At) (V : GermData U), FieldsAt U → Jets U V fun A 
   ∃ ρ₀' : (ℕ → G) → GL (Fin U.B.p) A₀.R, (∀ g ∈ EventuallyGaloisSequences (kF U.S.δ U.S.F), ρ₀' g = ρ₀ g) ∧
     ∀ i, ∃ e₀, IsProj (ρ₀' fun n => (U.Q n).φ i) e₀ ∧
       (ρ fun n => (U.Q n).τ i).val = 1 + (π ((GermOf U V).δ i) - 1) • e₀.map f
-
-def Asm : Prop := Fields → Residue → Lattice → Levels → Proj → ImpAt_latticeb
 
 end ArtinGalois.JetResidueLattice

@@ -42,40 +42,4 @@ theorem isSeedPt_torus (ok : Ok n b S) {z : Point (Y n b S)} (hz : z.IsSeed) :
     · exact fun a ha => by rw [Ideal.mem_comap, show Y0.torus n b S a = 0 from ha]; exact zero_mem _
   · rw [show S.ratios (z.specialFibrePrime.comap (Y0.torus n b S)) = z.characterRatioPrimes from e]; exact hz.seed
 
-theorem minimal_of_submersion (ok : Ok n b S) {z : Point (Y n b S)} (hz : z.IsSeed) (gen : z.ker = I0 n b S)
-    (sub : let f := Ideal.Quotient.lift _ z.f hz.le
-      ∀ d ∈ Der (f.comp (Y0.torus n b S)) (S.eis ℤ_[p] (n + 1) ⊔ S.linkIdeal (z.specialFibrePrime.comap (Y0.torus n b S)) : Ideal _),
-        ∃ d' ∈ Der f ∅, d = d' ∘ Y0.torus n b S) :
-    Minimal S.IsSeedPt (z.specialFibrePrime.comap (Y0.torus n b S)) := by
-  obtain ⟨seed, -⟩ := isSeedPt_torus ok hz
-  have := isCompleteNoetherianLocal_iwasawa₃ (p := p) (S.Tor (n + 1))
-  have := resFin_iwasawa (p := p) (S.Tor (n + 1))
-  let f0 := Ideal.Quotient.lift _ z.f hz.le
-  let zz : Point (S.𝔸 ℤ_[p] (n + 1)) := ⟨f0.comp (Y0.torus n b S)⟩
-  have e0 : RingHom.ker f0 = z.specialFibrePrime := Ideal.ker_quotient_lift _ hz.le
-  have bot : z.specialFibrePrime = ⊥ := by rw [Point.specialFibrePrime, gen, Ideal.map_quotient_self]
-  have ez : zz.ker = z.specialFibrePrime.comap (Y0.torus n b S) := (RingHom.comap_ker f0 _).symm.trans (by rw [e0])
-  refine ⟨seed, fun 𝔱 t le => ?_⟩
-  by_contra nle
-  have : 𝔱.IsPrime := t.prime
-  have hL := (seed.iff_of_le le).1 t
-  have hpt : (p : S.𝔸 ℤ_[p] (n + 1)) ∈ 𝔱 := t.eis_le Fld.Lev.p_mem_eis
-  have hpz : (p : S.𝔸 ℤ_[p] (n + 1)) ∈ zz.ker := ez ▸ le hpt
-  let y := Point.ofPrime 𝔱
-  have ey : y.ker = 𝔱 := Point.ker_ofPrime 𝔱
-  have a1 : y.dim ≤ zz.tangentDim 𝔱 := ey ▸ Point.dim_le_tangentDim (y := y) (z := zz) (ey.symm ▸ hpt) (by rw [ey, ez]; exact le)
-  have a2 : zz.tangentDim 𝔱 ≤ zz.tangentDim (S.eis ℤ_[p] (n + 1) ⊔ S.linkIdeal (z.specialFibrePrime.comap (Y0.torus n b S)) : Ideal _) :=
-    Point.tangentDim_anti hpz hL
-  have := finite_Der (z := zz) hpz (zz.ker : Set (S.𝔸 ℤ_[p] (n + 1)))
-  have a3 : zz.tangentDim (S.eis ℤ_[p] (n + 1) ⊔ S.linkIdeal (z.specialFibrePrime.comap (Y0.torus n b S)) : Ideal _) ≤ zz.tangentDim zz.ker := by
-    refine Submodule.finrank_mono fun d hd => ⟨hd.1, hd.2.1, fun a ha => ?_⟩
-    obtain ⟨d', hd', rfl⟩ := sub d hd
-    have : Y0.torus n b S a = 0 := by rw [ez, bot] at ha; exact Ideal.mem_bot.1 ha
-    show d' (Y0.torus n b S a) = 0
-    rw [this]
-    simpa using hd'.1 0 0
-  have a4 : zz.tangentDim zz.ker = zz.dim := Point.tangentDim_ker hpz
-  have a5 : zz.dim < y.dim := Point.dim_lt (by rw [ey, ez]; exact lt_of_le_not_ge le nle)
-  omega
-
 end ArtinAllFieldsProofs.YSeeds

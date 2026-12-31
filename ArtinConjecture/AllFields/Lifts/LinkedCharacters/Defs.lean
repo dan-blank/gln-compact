@@ -21,12 +21,4 @@ structure Collides (v : S.primes) (τ : v.1.H) (c : Finset (Fin n)) : Prop where
   coll : ∀ i ∈ c, ∀ t, δ (S.emb i.castSucc (S.incl v t)) - δ (S.emb (Fin.last n) (S.incl v t)) ∈ locus δ I
   eq : thick δ I v τ c.card ⊔ Ideal.span {L'} = thick δ I v τ c.card ⊔ Ideal.span {twistDiamond δ v τ ^ c.card * g}
 
-structure Shape : Prop where
-  prime : (locus δ I).IsPrime
-  ne : g ∉ locus δ I
-  mem : I ⊔ Ideal.span {L'} ≠ ⊤
-  eq : locus δ I ⊔ Ideal.span {L'} = locus δ I ⊔ Ideal.span {g} ∨ ∃ v τ c, Collides δ I L' g v τ c
-
-def Sat {M : Type} [CommGroup M] (δ : S.Tor (n + 1) → M) : Prop := ∀ J, S.Contributes δ J → ∃ K, (K = {Fin.last n} ∨ K = {Fin.last n}ᶜ) ∧ ∀ v : S.primes, v.1.place ∈ pPlaces p → J v = K
-
 end ArtinAllFields.GaloisLifts.LinkedCharacters

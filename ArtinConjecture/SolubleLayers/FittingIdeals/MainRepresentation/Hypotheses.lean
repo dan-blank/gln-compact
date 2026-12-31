@@ -37,19 +37,6 @@ noncomputable def Values.ofLim : Values loc Z π where
     have : cls Y T L (loc.f0.app L x) = _ := (cls_eq (loc.z0.app L ⟨x, h⟩)).trans (loc.z0.lim_of (all L) _).symm
     rw [this, hr v hv, hr v' hv']
 
-theorem Values.ofLim_inj (inj : ∀ y, (∀ v ∈ Z, r v y = 0) → y = 0) : (Values.ofLim loc all e he r hr hg).Inj := by
-  intro L y hy hc
-  obtain ⟨a, ha⟩ : ∃ a, ∀ v ∈ Z, r v (cls Y T L y) = a := by
-    rcases Z.eq_empty_or_nonempty with h | ⟨v', hv'⟩
-    · exact ⟨0, by simp [h]⟩
-    · exact ⟨_, fun v hv => e.symm.injective (hc v hv v' hv')⟩
-  have h1 := sub_eq_zero.1 (inj (loc.z0.lim T a - cls Y T L y) fun v hv => by rw [map_sub, ha v hv, hr v hv, sub_self])
-  obtain ⟨L', -, l, x, rfl⟩ := X.d0.ker.exists_of_ge (all L) a
-  rw [loc.z0.lim_of (all L'), cls_eq ⟨y, hy⟩, ← Y.d0.ker.of_res (all L) (all L') l, Y.d0.ker.of_eq_of (all L')] at h1
-  obtain ⟨N, -, l', h⟩ := h1
-  rw [← loc.z0.app_res, Y.d0.ker.res_res] at h
-  exact ⟨N, l.trans l', _, (X.d0.ker.res l' x).2, congrArg Subtype.val h⟩
-
 end Limit
 
 noncomputable abbrev act (X : Cplx A D.GK (D.Adm n)) (T : Dir (D.Adm n)) : Local.Act D.K.toSubgroup (X.fn T) :=
@@ -75,9 +62,6 @@ theorem nil_of (k : Kills (𝔫 ^ m) E) : Nil 𝔫 E := ⟨m, k⟩
 noncomputable def val (k : Kills (𝔫 ^ (m + 1)) E) : Values ((C.loc t).tensor E) (D.strictAt t) (V.tensor E) :=
   .ofLim _ I.all (I.rep.iso (nil_of k)) (I.rep.act (nil_of k)) ((I.retr t m).r E) ((I.retr t m).retract k)
     ((I.retr t m).equiv k)
-
-theorem val_inj (k : Kills (𝔫 ^ (m + 1)) (A ⧸ 𝔫)) : (I.val t k).Inj :=
-  Values.ofLim_inj _ _ _ _ _ _ _ (I.retr t m).inj
 
 theorem iso_val (k : Kills (𝔫 ^ (m + 1)) E) (L y v) :
     I.rep.iso (nil_of k) ((I.val t k).r L y v) = (I.retr t m).r E v (cls ((C.Y t).tensor E) I.T L y) :=

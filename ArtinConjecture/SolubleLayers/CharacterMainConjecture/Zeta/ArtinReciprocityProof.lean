@@ -96,7 +96,6 @@ end
 
 variable (F : IntermediateField ℚ Qb) [NumberField F] (v : QPlace)
 def lift (x : Fˣ) : (pt F v).W := Function.invFun (weilReciprocityMap (pt F v)) (inc (pl F v) x)
-theorem coe_lift (x : Fˣ) : (lift F v x).1 = art F v x := rfl
 theorem localReciprocity_lift (x : Fˣ) : weilReciprocityMap (pt F v) (lift F v x) = inc (pl F v) x := Function.invFun_eq (rec_surj ClassFieldsTheory.classFieldTheory_of_reciprocity _ _)
 theorem D_eq : v.D ⊓ grp F = (pt F v).D := by rw [v.D_eq]; rfl
 theorem isDeg (x : Fˣ) : WeilDeligneTheory.IsDeg F v.ideal (art F v x) (-ord (pl F v) x) := by

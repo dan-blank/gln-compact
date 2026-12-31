@@ -55,9 +55,6 @@ variable {B : ArtinGalois.Fam.Base} {D : ArtinGalois.Fam.Datum B} (A : ArtinGalo
 lemma complexConj_mul_self : A.c0 * A.c0 = 1 := cc_sq A.hc0
 lemma complexConj_inv : A.c0⁻¹ = A.c0 := cc_inv A.hc0
 
-lemma c0_stab {L : Fld} (hL : L ≤ D.kF ⊔ A.M) : ∀ x ∈ L, A.c0⁻¹ x ∈ L := by
-  intro x hx; rw [complexConj_inv]; exact ArtinGaloisProofs.CMFieldArtinMap.stab A hL hx
-
 def wb (v : D.P) : HeightOneSpectrum (𝓞 ↥(D.kF ⊔ A.M)) :=
   (WeilDeligneTheory.ptP (D.kF ⊔ A.M) (ArtinGaloisProofs.CMFieldArtinMap.fd_k A) (A.c0⁻¹ • (ref A v).P) (smul_max _ (ref A v).max)).v
 

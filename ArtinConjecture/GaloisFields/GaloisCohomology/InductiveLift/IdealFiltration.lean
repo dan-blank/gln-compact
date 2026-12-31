@@ -22,8 +22,6 @@ theorem powMulIdeal_mul_le (𝔞 : Ideal B) (j k : ℕ) : pa p j 𝔞 * pa p k �
         rw [pow_add, ← Ideal.span_singleton_mul_span_singleton]; ring
     _ ≤ Ideal.span {(p : B) ^ (j + k)} * 𝔞 := Ideal.mul_mono_right Ideal.mul_le_left
 
-theorem pa_le_ideal (𝔞 : Ideal B) (k : ℕ) : pa p k 𝔞 ≤ 𝔞 := Ideal.mul_le_right
-
 theorem mul_mem_powMulIdeal (𝔞 : Ideal B) (j k : ℕ) (x y : B) (hx : x ∈ pa p j 𝔞) (hy : y ∈ pa p k 𝔞) :
     x * y ∈ pa p (j + k) 𝔞 := powMulIdeal_mul_le 𝔞 j k (Ideal.mul_mem_mul hx hy)
 

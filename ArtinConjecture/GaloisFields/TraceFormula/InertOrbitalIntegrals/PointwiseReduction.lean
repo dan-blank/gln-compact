@@ -44,11 +44,8 @@ def OrbitalFibreIntegralIdentity : Prop := ∀ (G : Glob F k) (m r' : ℕ), 2 * 
         ((‖algebraMap k Q.x.K c‖ : ℝ) : ℂ) ^ (1 / 2 : ℂ) * lam ^ j' * ((‖b.det‖ : ℝ) : ℂ) *
           Q.Iin (m + 1) (r' + 1) j (Q.avC (m + 1) (r' + 1) j η Φ) (Q.ul (m + 1) b)
 
-def YStab : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], StabYSt (F := F) (k := k)
 def YReg : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k],
   InertOrbitalIntegrable (F := F) (k := k) → InertOrbitalJointIntegrable (F := F) (k := k) → RegYSt (F := F) (k := k)
-def OrbitalFibreIdentityOfIntegrable : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k],
-  InertOrbitalIntegrable (F := F) (k := k) → InertOrbitalJointIntegrable (F := F) (k := k) → OrbitalFibreIntegralIdentity (F := F) (k := k)
 def InertPointwiseReductionAllFields : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k],
   StabYSt (F := F) (k := k) → RegYSt (F := F) (k := k) → OrbitalFibreIntegralIdentity (F := F) (k := k) → PtBSt2 (F := F) (k := k)
 end ArtinGalois.EllipticWhittakerLocal

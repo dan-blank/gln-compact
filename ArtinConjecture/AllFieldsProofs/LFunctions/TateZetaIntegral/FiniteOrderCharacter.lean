@@ -117,10 +117,6 @@ theorem localAbs_eq_one_of_unit {x : (w.adicCompletion K)ˣ} (h : Valued.v (x : 
 theorem open_image {V : Subgroup (w.adicCompletion K)ˣ} (h : IsOpen (V : Set (w.adicCompletion K)ˣ)) :
     IsOpen (Units.val '' (V : Set (w.adicCompletion K)ˣ)) := Units.isOpenEmbedding_val.isOpenMap _ h
 
-theorem open_of_image {V : Subgroup (w.adicCompletion K)ˣ} (h : IsOpen (Units.val '' (V : Set (w.adicCompletion K)ˣ))) :
-    IsOpen (V : Set (w.adicCompletion K)ˣ) := by
-  simpa [Set.preimage_image_eq _ Units.val_injective] using h.preimage Units.continuous_val
-
 theorem countable_quot {V : Subgroup (w.adicCompletion K)ˣ} (h : IsOpen (V : Set (w.adicCompletion K)ˣ)) :
     Countable ((w.adicCompletion K)ˣ ⧸ V) := by
   have hk : ∀ q : (w.adicCompletion K)ˣ ⧸ V, ∃ k : K, ∃ u ∈ V,

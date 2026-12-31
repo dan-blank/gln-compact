@@ -58,9 +58,6 @@ theorem isDiff_div (r r' : TameUnramifiedRetraction 𝒯 X S T) : IsDiff 𝒯 X 
     obtain ⟨c, rfl⟩ : ∃ g, T.toCl g = c := Quotient.exists_rep c
     rw [div_apply', map_div, r.2.2 c, r'.2.2 c, div_self']
 
-theorem mulDiff_div (r r' : TameUnramifiedRetraction 𝒯 X S T) : mulDiff r _ (isDiff_div r r') = r' :=
-  Subtype.ext (Retr.ext (by rw [mulDiff_φ, mul_div_cancel]))
-
 theorem d_eq_one (e : Multiplicative ℤ_[p] →ₜ* 𝒯.G) (he : 𝒯.d (e (.ofAdd 1)) = 1) (a : Multiplicative ℤ_[p]) : 𝒯.d (e a) = 1 := by
   have nat (k : ℕ) : 𝒯.d (e (.ofAdd (k : ℤ_[p]))) = 1 := by
     rw [show (Multiplicative.ofAdd (k : ℤ_[p])) = Multiplicative.ofAdd 1 ^ k by rw [← ofAdd_nsmul, nsmul_one], map_pow, map_pow, he, one_pow]

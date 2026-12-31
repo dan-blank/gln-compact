@@ -57,7 +57,6 @@ def thin : AddSubgroup (List I → k) where
 def pair (η c : List I → k) : k := ∑ᶠ σ, η σ * c σ
 
 @[simp] theorem pair_zero (η : List I → k) : pair η (fun _ => 0) = 0 := by simp [pair]
-@[simp] theorem zero_pair (η : List I → k) : pair (fun _ => 0) η = 0 := by simp [pair]
 theorem pair_mul (η c : List I → k) (r : k) : pair η (fun σ => r * c σ) = r * pair η c := by simp [pair, mul_finsum, mul_left_comm]
 
 def face (t u : List I) : k := cob (fun r => if r = t then 1 else 0) u

@@ -121,11 +121,6 @@ def pm (M : Mat X ((twist φ).obj X')) :
     Mat (ArtinAllFields.OperatorCalculus.pi fun _ : ℕ => X) ((twist (φ.compLeft ℕ)).obj (ArtinAllFields.OperatorCalculus.pi fun _ : ℕ => X')) :=
   fun i j => pe φ fun _ => M i j
 
-theorem twistPowerMat_smul (c : A) (M : Mat X ((twist φ).obj X')) : pm φ (c • M) = (fun _ : ℕ => c) • pm φ M := rfl
-
-theorem twistPowerMat_sum {α : Type} (t : Finset α) (M : α → Mat X ((twist φ).obj X')) : pm φ (∑ a ∈ t, M a) = ∑ a ∈ t, pm φ (M a) :=
-  map_sum (AddMonoidHom.mk' (pm φ) fun _ _ => rfl) M t
-
 theorem comm_twistPowerMat (n : ℤ) (M : Mat X ((twist φ).obj X')) : comm n (pm φ M) = pm φ (comm n M) := by
   funext i j
   refine LinearMap.ext fun x => funext fun m => ?_
@@ -161,10 +156,6 @@ def νt (M : ModuleCat B) : (ArtinAllFields.OperatorCalculus.tens y).F.obj ((Mod
         show ((1 : R) ⊗ₜ[B] (φ b • (show M from x)) : TensorProduct B R M) = s (y b) • ((1 : R) ⊗ₜ[B] (show M from x))
         rw [TensorProduct.tmul_smul, ← algebraMap_smul R (φ b), hs]
         rfl }
-
-theorem νt_tmul {M : ModuleCat B} (r : R) (x : M) :
-    letI := y.toAlgebra
-    νt hs M (r ⊗ₜ[B] (show (ModuleCat.restrictScalars φ).obj M from x)) = ((s r • ((1 : R) ⊗ₜ[B] x)) : TensorProduct B R M) := rfl
 
 include hs in
 theorem νt_natural {M M' : ModuleCat B} (g : M →ₗ[B] M') (x) :
@@ -205,10 +196,6 @@ def σ (N : ModuleCat R) : AdicCompletion (maximalIdeal R) ((ModuleCat.restrictS
   map_smul' r v :=
     have e : σval invol N (r • v) = s r • σval invol N v := AdicCompletion.ext fun n => (σQ invol N n).map_smulₛₗ r (v.val n)
     congrArg (upt s _) e
-
-theorem σ_of {N : ModuleCat R} (x : N) :
-    σ invol N (AdicCompletion.of (maximalIdeal R) _ (show (ModuleCat.restrictScalars s).obj N from x)) = AdicCompletion.of (maximalIdeal R) N x :=
-  AdicCompletion.ext fun _ => rfl
 
 theorem σ_natural {N N' : ModuleCat R} (g : N →ₗ[R] N') (v) :
     σ invol N' (AdicCompletion.map (maximalIdeal R) ((ModuleCat.restrictScalars s).map (ModuleCat.ofHom g)).hom v)

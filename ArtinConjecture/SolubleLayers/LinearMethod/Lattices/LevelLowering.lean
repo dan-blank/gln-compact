@@ -1,4 +1,5 @@
-import ArtinConjecture.GaloisFields.Families.FibreComparison.Main02
+import ArtinConjecture.GaloisFields.Families.FibreComparison.OpenPreimages
+import ArtinConjecture.GaloisFields.Families.FibreComparison.TransportOfOperators
 import ArtinConjecture.GaloisFields.Families.CohomologyFiniteness.TensorCoefficients
 import ArtinConjecture.GaloisFields.Families.LevelChange.SuccessiveLevels
 import ArtinConjecture.GaloisFields.Families.OrdinaryOperators.SamePlaceCommute

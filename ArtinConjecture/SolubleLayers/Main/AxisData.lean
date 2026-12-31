@@ -88,10 +88,4 @@ theorem Joint.B_R (h : PartB2 Δ) (G : Ground Δ c) : ∃ S, G.Fits S := by
     fun g hg h0 i => congrFun (H.setting_ξ h.c6 hc cx.2.2.1 hv hW h.c11 hg h0) i⟩
   exact (H.ground.c_facts (R.Construct.Ground.Lifts.c_eq _)).2.1
 
-theorem PartB2.two_split (h : PartB2 Δ) {Bz : Z.Base B.p} (hB : Bz.Fits) (v : QPlace) (hv : v.char = 2) :
-    v.D ≤ Bz.E.toSubgroup := fun g hg => by
-  rw [hB.E, Δ.base.2.2.2.2]
-  have le : Δ.d2.E ≤ Δ.d2.k' := le_sup_left.trans (le_sup_left.trans le_sup_left)
-  exact FrobeniusInertiaGalois₂.mem_Gal.2 fun x hx => h.c2.1 2 (by simp) _ v.isMaximal (hv ▸ v.char_mem) g (v.D_eq.le hg) 1 x (le hx)
-
 end ArtinSoluble.Main

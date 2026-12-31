@@ -66,8 +66,6 @@ theorem max_smul (c : AbsGaloisRat) (P : Ideal Zb) [hP : P.IsMaximal] : (c • P
   rw [Ideal.pointwise_smul_eq_comap]
   exact Ideal.comap_isMaximal_of_equiv _
 
-theorem coe_smul_algebraicInteger (c : AbsGaloisRat) (z : Zb) : ((c • z : Zb) : Qb) = c (z : Qb) := rfl
-
 theorem smul_smul_inv (c : AbsGaloisRat) (hcc : c * c = 1) (P : Ideal Zb) : c • c • P = P := by
   rw [smul_smul, hcc, one_smul]
 

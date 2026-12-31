@@ -37,10 +37,6 @@ def lvl (X : Side p K) (S : Set (Pl K)) (J : Subgroup (GA K N)) (H : Subgroup (G
 def lvlHom (X : Side p K) (S : Set (Pl K)) (J : Subgroup (GA K N)) (H : Subgroup (GeneralLinearOver K N)) (g : GA K N) : lvl X S J H g →* J :=
   (((part S).comp (conjEmb X H g)).comp ((lvl X S J H g).subtype)).codRestrict J fun h => h.2.1
 
-abbrev lvlRep (X : Side p K) {R : Type} [CommRing R] (S : Set (Pl K)) (J : Subgroup (GA K N)) (W : Rep.{0} R J) (H : Subgroup (GeneralLinearOver K N))
-    (g : GA K N) : Rep.{0} R (lvl X S J H g) := Rep.of (W.ρ.comp (lvlHom X S J H g))
-
-
 def below (σ : Set (CoordSubspace K N)) (F : CoordSubspace K N) : CoordSubspace K N := ⨆ F' ∈ σ, ⨆ (_ : F' < F), F'
 
 def flagUnipotentRadical (σ : Set (CoordSubspace K N)) : Subgroup (GeneralLinearOver K N) where

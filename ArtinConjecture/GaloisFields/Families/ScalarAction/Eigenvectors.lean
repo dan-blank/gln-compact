@@ -34,14 +34,6 @@ theorem mulVec_sub_mem_BR_of_chainHomotopic {t u : ∀ i, Matrix (Fin (r i)) (Fi
     simp only [Matrix.map_add _ (map_add ρ), add_mulVec, Matrix.map_mul, ← mulVec_mulVec, hx, mulVec_zero, add_zero]
     exact ⟨(h i).map ρ *ᵥ x, rfl⟩
 
-theorem mem_cocycles_of_mem_coboundaries (hP : C.HasRankPattern σ r) {i : ℕ} {x : Fin (r i) → K} (hx : x ∈ C.BaseChangedBoundaries₃ σ r ρ i) : x ∈ C.BaseChangeCycles₂ σ r ρ i := by
-  cases i with
-  | zero => simp only [Cx.BaseChangedBoundaries₃, Submodule.mem_bot] at hx; subst hx; exact zero_mem _
-  | succ i =>
-    obtain ⟨z, rfl⟩ := hx
-    rw [Cx.BaseChangeCycles₂, LinearMap.mem_ker, mulVecLin_apply, mulVecLin_apply, mulVec_mulVec, ← Matrix.map_mul, dR_succ_mul_dR_eq_zero hP,
-      Matrix.map_zero _ (map_zero ρ), zero_mulVec]
-
 theorem occurs_iff_exists_genEigenvector_not_coboundary (hP : C.HasRankPattern σ r) {y : bT D c →+* K} (hy : y.comp (levelwiseAlgebraMap D c) = ρ.comp σ) (i : ℕ) :
     C.OccursInDegree i y ↔ ∃ x ∈ C.GeneralizedEigenCycles σ r y ρ i, x ∉ C.BaseChangedBoundaries₃ σ r ρ i := by
   have hi : ∀ j, y (ind {n | C.rk n j = r j}) = 1 := by

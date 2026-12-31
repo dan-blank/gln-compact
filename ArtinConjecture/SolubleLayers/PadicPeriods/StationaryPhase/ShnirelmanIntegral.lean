@@ -132,9 +132,6 @@ theorem IsLaurentAnalyticOn.tendsto_avg_principalPart₂ (h : L.IsLaurentAnalyti
     Tendsto (L.avg ρ fun x => τ.tm (L.mono x α) * F x) atTop (𝓝 (L.pp τ.tm ρ F α)) :=
   ((IsLaurentAnalyticOn.monomial α.1 (by simp)).mul hρ.dom h.univ).tendsto hρ
 
-theorem principalPart_congr₂ {tm : T → R} (h : ∀ x ∈ L.torus ρ, F x = G x) : L.pp tm ρ F = L.pp tm ρ G :=
-  funext fun _ => shnirelmanIntegral_congr₂ hρ fun x hx => by rw [h x hx]
-
 theorem principalPart_add₂ (hF : L.IsLaurentAnalyticOn τ S (L.torus ρ) F) (hG : L.IsLaurentAnalyticOn τ S (L.torus ρ) G) (α : Idx p d) :
     L.pp τ.tm ρ (fun x => F x + G x) α = L.pp τ.tm ρ F α + L.pp τ.tm ρ G α := by
   refine Tendsto.limUnder_eq ?_
@@ -144,30 +141,15 @@ theorem principalPart_sub₂ (hF : L.IsLaurentAnalyticOn τ S (L.torus ρ) F) (h
     L.pp τ.tm ρ (fun x => F x - G x) α = L.pp τ.tm ρ F α - L.pp τ.tm ρ G α := by
   rw [eq_sub_iff_add_eq, ← principalPart_add₂ hρ (hF.sub hρ.dom hG) hG]; simp
 
-theorem principalPart_sum₂ {ι : Type} (s : Finset ι) (c : ι → R) {F : ι → (d → L.X) → R} (h : ∀ i ∈ s, L.IsLaurentAnalyticOn τ S (L.torus ρ) (F i))
-    (α : Idx p d) : L.pp τ.tm ρ (fun x => ∑ i ∈ s, c i * F i x) α = ∑ i ∈ s, c i * L.pp τ.tm ρ (F i) α := by
-  refine Tendsto.limUnder_eq ((tendsto_finsetSum s fun i hi => ((h i hi).tendsto_avg_principalPart₂ hρ α).const_mul (c i)).congr fun n => ?_)
-  simp only [avg, Finset.mul_sum]
-  rw [Finset.sum_comm]
-  exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
-
 theorem norm_principalPart_le₃ (hF : L.IsLaurentAnalyticOn τ S (L.torus ρ) F) (h : ∀ x ∈ L.torus ρ, ‖F x‖ ≤ M) (α : Idx p d) :
     ‖L.pp τ.tm ρ F α‖ ≤ ‖τ.tm (mon ρ α.1)‖ * M :=
   le_of_tendsto' (hF.tendsto_avg_principalPart₂ hρ α).norm (avg_le hρ fun x hx => norm_mul_le_of_le (norm_mono hx _).le (h x hx))
-
-theorem norm_principalPart_mul_le₂ (hF : L.IsLaurentAnalyticOn τ S (L.torus ρ) F) (h : ∀ x ∈ L.torus ρ, ‖F x‖ ≤ M) (α : Idx p d) :
-    ‖L.pp τ.tm ρ F α‖ * ‖τ.tm (mon ρ (-α.1))‖ ≤ M := by
-  rw [mon_neg, τ.norm_inv, mul_inv_le_iff₀' (τ.pos (mon_ne hρ.1 _))]; exact norm_principalPart_le₃ hρ hF h α
 
 theorem principalPart_monomial (r : R) (β : d → IntAwayPrime p) (α : Idx p d) :
     L.pp τ.tm ρ (fun x => r * τ.tm (L.mono x β)) α = if α.1 = -β then r else 0 := by
   simp only [eq_neg_iff_add_eq_zero]
   rw [← (avg_term (L := L) (τ := τ) hρ r (α.1 + β)).limUnder_eq]
   exact shnirelmanIntegral_congr₂ hρ fun x hx => by simp only [mono, mon_add (hρ.dom.ne hx), map_mul]; ring
-
-theorem principalPart_eq_zero_of_holomorphic (hF : L.IsLaurentAnalyticOn τ S (L.torus ρ) F) {i : d} (hi : i ∉ S) (α : Idx p d) : L.pp τ.tm ρ F α = 0 := by
-  refine hF.ext hρ.dom (L.pp τ.tm ρ · α) _ (fun F G a b => principalPart_add₂ hρ a b α) (fun F δ _ a b => norm_principalPart_le₃ hρ a b α) fun r β h => ?_
-  rw [principalPart_monomial hρ, if_neg fun e => (h i hi).not_gt (by simpa [e] using α.2 i)]
 
 theorem principalPart_indep_radius (hρ' : Rad ρ') (hF : L.IsLaurentAnalyticOn τ S (L.torus ρ ∪ L.torus ρ') F) : L.pp τ.tm ρ F = L.pp τ.tm ρ' F := by
   ext α
@@ -197,25 +179,6 @@ theorem principalPart_converges (hF : L.IsLaurentAnalyticOn τ S (L.torus ρ) F)
     refine (ih δ hδ).mono fun α => nle ?_
     rw [← principalPart_sub₂ hρ (.lim G a h) (a δ hδ)]
     exact norm_principalPart_le₃ hρ (.sub hρ.dom (.lim G a h) (a δ hδ)) (h δ hδ) α
-
-variable (L τ) in
-def fn (t : Idx p d → R) (x : d → L.X) : R := ∑' β : Idx p d, t β * τ.tm (L.mono x (-β.1))
-
-omit hρ in
-theorem isLaurentAnalyticOn_fn_of_converges {t : Idx p d → R} (h : τ.Conv ρ t) : L.IsLaurentAnalyticOn τ .univ (L.torus ρ) (L.fn τ t) :=
-  .tsum (fun β => .term _ _ (by simp)) h fun _ hx _ => norm_mul_le_of_le le_rfl (norm_mono hx _).le
-
-theorem principalPart_fn_eq_self {t : Idx p d → R} (h : τ.Conv ρ t) : L.pp τ.tm ρ (L.fn τ t) = t := by
-  ext α
-  refine eq_of_forall_dist_le fun δ hδ => ?_
-  have h0 := τ.pos (mon_ne hρ.1 α.1)
-  obtain ⟨s, hs, hα⟩ := ((tail_le (V := R) h (div_pos hδ h0)).and (eventually_ge_atTop {α})).exists
-  have A : L.IsLaurentAnalyticOn τ .univ (L.torus ρ) _ := .sum s fun β _ => .term (t β) (-β.1) (by simp)
-  have := norm_principalPart_le₃ hρ ((isLaurentAnalyticOn_fn_of_converges h).sub hρ.dom A) (fun x hx => hs _ fun _ => norm_mul_le_of_le le_rfl (norm_mono hx _).le) α
-  have e := principalPart_monomial (L := L) (τ := τ) hρ 1
-  simp only [one_mul] at e
-  rw [principalPart_sub₂ hρ (isLaurentAnalyticOn_fn_of_converges h) A, principalPart_sum₂ (S := .univ) hρ _ _ fun β _ => .monomial _ (by simp), mul_div_cancel₀ _ h0.ne'] at this
-  simpa [e, Subtype.val_inj, Finset.singleton_subset_iff.1 hα, dist_eq_norm] using this
 
 end
 end ArtinSoluble.P.Phase.LT

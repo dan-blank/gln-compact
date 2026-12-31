@@ -74,13 +74,4 @@ theorem ico (hsmo : StrongMultiplicityOneHypothesis) {φ : RamanujanSelberg.G D.
   rw [← h1, map_one]
   exact one_mem _
 
-theorem pts [CanP] (h101 : TwistedFormsAreAnchors) (h4 : AxisCharacterTheorem) (hD : D.SatisfiesStandingConditions) (hS0 : D.S0p) (hN : D.LevelSupportedAwayFromP) (hne : D.Neat)
-    (A : F0 D) {j : WeightGroup D →* A.Wax} (hj : A.IsWeightToAxisArtinMap j) {η : A.Wax →* (Ql B.p)ˣ} (hf : IsOfFinOrder η) :
-    ∃ φ χ, A.IsPi η φ ∧ χ.μ = η.comp j ∧ Anchor χ φ ∧
-      (∀ w P f a, (B.p : 𝓞 D.K) ∉ w.asIdeal → Lies P w → IsFrob D.K P f → SatAt w φ a → hp B a = A.Pol η f⁻¹) := by
-  obtain ⟨φ, hφ, -⟩ := h4 B D A η hN hne hS0 hf
-  obtain ⟨-, h2, h3⟩ := h101 B D A η φ hD hS0 hf hφ
-  obtain ⟨χ, hμ, hanc, -⟩ := h3 j hj
-  exact ⟨φ, χ, hφ, hμ, hanc, h2⟩
-
 end ArtinGaloisProofs.F10_one

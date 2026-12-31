@@ -29,17 +29,6 @@ theorem exists_continuous {f : K → α} (h : SmoothOn H f) :
   refine ⟨f ∘ r, (hr.comp f).continuous, fun x hx => ?_⟩
   simpa using hU x (x⁻¹ * r x) hx (mul_mem (inv_mem hx) (h1 x)) (h2 x hx)
 
-theorem exists_continuous₂ {f : K → K → α} (h : SmoothOn₂ H f) :
-    ∃ f' : K → K → α, Continuous (Function.uncurry f') ∧
-      ∀ x y : K, (x : G) ∈ H → (y : G) ∈ H → f' x y = f x y := by
-  obtain ⟨U, hU⟩ := h
-  obtain ⟨r, hr, h1, h2⟩ := exists_retract (K := K) H U
-  refine ⟨fun x y => f (r x) (r y),
-    ((hr.comp_continuous continuous_fst).comp₂ (hr.comp_continuous continuous_snd) f).continuous,
-    fun x y hx hy => ?_⟩
-  simpa using hU x y (x⁻¹ * r x) (y⁻¹ * r y) hx hy (mul_mem (inv_mem hx) (h1 x))
-    (mul_mem (inv_mem hy) (h1 y)) (h2 x hx) (h2 y hy)
-
 variable [DiscreteTopology α] [CompactSpace G]
 
 theorem eventually_mul_eq {f : G → α} (hf : Continuous f) : ∀ᶠ u in nhds (1 : G), ∀ a, f (a * u) = f a := by

@@ -1,6 +1,8 @@
 import ArtinConjecture.AllFields.EveryField.Automorphy.TrivialZeros.GreenLemma.KuriharaRatio.Stationary
 import ArtinConjecture.AllFields.EveryField.Automorphy.TrivialZeros.GreenLemma.Chebotarev
-import ArtinConjecture.AllFields.EveryField.MainConjecture.Transfer
+import ArtinConjecture.AllFields.EveryField.MainConjecture.Transfer.LocalForms
+import ArtinConjecture.AllFields.EveryField.MainConjecture.Star
+import ArtinConjecture.AllFields.EveryField.Analysis.LinearForm.Diagonal
 import ArtinConjecture.AllFields.EveryField.Companions.Retractions
 noncomputable section
 namespace ArtinAllFields.EF.MC.GreenLemmaOverField.KuriharaRatioStationary

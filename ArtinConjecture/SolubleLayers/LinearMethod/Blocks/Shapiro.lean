@@ -21,10 +21,6 @@ theorem IsPeriod.exact {ρ₁ : ContinuousWeilRep K R m} {ρ₂ : ContinuousWeil
     (e : Function.Exact X.mulVec Y.mulVec) (s : Function.Surjective Y.mulVec) : Function.Exact a.mul b.mul :=
   Pull.exact a b i e s
 
-theorem Conj.shapiro (h : Conj 1 ρ ρ') {τ : ContinuousWeilRep K' R m} {Y : Matrix m n R} (a : IsPeriod (Y.map (algebraMap R _)) ρ' τ)
-    (b : Function.Bijective fun (v : n → R) (g : weil K ⧸ (weil K').subgroupOf (weil K)) => Y *ᵥ ρ g.out⁻¹ *ᵥ v) :
-    Function.Bijective (a.mul ∘ₗ h.pull) :=
-  Pull.shapiro h a (Subgroup.ext fun _ => (Pull.mem_hom h).trans (by simp [Subgroup.mem_subgroupOf])) b
 end
 
 variable [NormedCommRing R] [NormedAlgebra (PadicAlgCl p) R] [NormOneClass R] [IsUltrametricDist R] [CompleteSpace R]

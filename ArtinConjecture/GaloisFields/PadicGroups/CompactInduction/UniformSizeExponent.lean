@@ -1,4 +1,5 @@
-import ArtinConjecture.GaloisFields.PadicGroups.CompactInduction.DeterminantRangeBound
+import ArtinConjecture.GaloisFields.PadicGroups.CompactInduction.SchurOrthogonality
+import ArtinConjecture.GaloisFields.PadicGroups.CompactInduction.TestFunctionSize
 set_option autoImplicit false
 open NumberField IsDedekindDomain MeasureTheory Matrix Filter
 open scoped Classical ComplexConjugate Topology
@@ -57,7 +58,6 @@ def DeepTestFunctionUniformSize : Prop := ∀ (m : ℕ), ∃ O : ℝ, 0 < O ∧ 
         Q.SplitTestFunctionOfWhittaker W₁ W₂ (x * s) = Q.SplitTestFunctionOfWhittaker W₁ W₂ s ∧ Q.SplitTestFunctionOfWhittaker W₁ W₂ (s * x) = Q.SplitTestFunctionOfWhittaker W₁ W₂ s) ∧
       ∀ s, (Q.x.q : ℝ) ^ (-((m + 1 : ℕ) : ℝ)) < ‖s.det‖ → ‖s.det‖ ≤ 1 → ‖Q.SplitTestFunctionOfWhittaker W₁ W₂ s‖ ≤ C * (Q.x.q : ℝ) ^ (O * e)
 
-def DeepUniformSizeOfPairing : Prop := CompactInductionWhittakerVector → DualCompactInductionWhittakerVector → PairCIndSt → PerFormSt → WhittakerFunctionalUnique → SupercuspidalWhittakerMirabolicSupport → EllipticLevelIsSupercuspidal → DeepMatrixCoefficientUniformSize
 def D9DeepAsm4 : Prop := LocalCorrespondence.LocalDataNonempty → EllipticIsCompactInduction → CliffordInducingTypeDimensionBound → DeepMatrixCoefficientUniformSize → DeepFormalDegreeBound → DeepData3St
 def DeepTestFunctionUniformOfData : Prop := DeepData3St → EllipticLevelIsSupercuspidal →
   (∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], SplitWhittakerProductFormula (F := F) (k := k)) →

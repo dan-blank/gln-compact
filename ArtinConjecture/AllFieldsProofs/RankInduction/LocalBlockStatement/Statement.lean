@@ -25,10 +25,6 @@ def ExistHalfI (L : ∀ v : WildPrime F, LocBasis v.1) (𝔠 : Cond F) (Z : Wild
       RingHom.ker π ≤ sat (Ideal.span (Set.range e)) (Ideal.comap π (𝔭.map (Ideal.Quotient.mk It))) ∧
       π (Matrix.of fun i k => d i (e k)).det ∉ 𝔭.map (Ideal.Quotient.mk It)
 
-theorem existHalf_eq (L : ∀ v : WildPrime F, LocBasis v.1) (𝔠 : Cond F) (Z : WildPrime F → Set ℕ) (𝔭 : Ideal (𝕃 O F n))
-    (hle : conditionLocalIdeal O { 𝔠 with cut := 𝔠.cut ⊔ Z } ≤ (conditionLocalIdeal O 𝔠).comap ((ArtinAllFieldsProofs.ErasingSubstitution.eraseLoc O n Z).hom O)) :
-    ExistHalf O L 𝔠 Z 𝔭 hle = ExistHalfI O L 𝔠 Z (conditionLocalIdeal O { 𝔠 with cut := 𝔠.cut ⊔ Z }) (conditionLocalIdeal O 𝔠) 𝔭 hle := rfl
-
 def CountAtI (L : ∀ v : WildPrime F, LocBasis v.1) (𝔠 : Cond F) (Z : WildPrime F → Set ℕ) (Ib It 𝔭 : Ideal (𝕃 O F n))
     (hle : Ib ≤ It.comap ((ArtinAllFieldsProofs.ErasingSubstitution.eraseLoc O n Z).hom O)) : Prop :=
   ∀ (a : ℕ) (var : Fin a ≃ erasedVars (n := n) L 𝔠 Z)
@@ -39,9 +35,6 @@ def CountAtI (L : ∀ v : WildPrime F, LocBasis v.1) (𝔠 : Cond F) (Z : WildPr
       c ≤ ArtinAllFieldsProofs.ErasingExistenceDerivation.nPos (n := n) 𝔠 Z ∧ (∀ j, π (e j) = 0) ∧
       RingHom.ker π ≤ sat (Ideal.span (Set.range e)) (Ideal.comap π (𝔭.map (Ideal.Quotient.mk It)))
 
-theorem countAt_eq (L : ∀ v : WildPrime F, LocBasis v.1) (𝔠 : Cond F) (Z : WildPrime F → Set ℕ) (𝔭 : Ideal (𝕃 O F n))
-    (hle : conditionLocalIdeal O { 𝔠 with cut := 𝔠.cut ⊔ Z } ≤ (conditionLocalIdeal O 𝔠).comap ((ArtinAllFieldsProofs.ErasingSubstitution.eraseLoc O n Z).hom O)) :
-    ArtinAllFieldsProofs.ErasingExistenceDerivation.CountAt O L 𝔠 Z 𝔭 hle = CountAtI O L 𝔠 Z (conditionLocalIdeal O { 𝔠 with cut := 𝔠.cut ⊔ Z }) (conditionLocalIdeal O 𝔠) 𝔭 hle := rfl
 end gen
 
 def BlockGoal : Prop :=

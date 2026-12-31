@@ -83,15 +83,6 @@ theorem retract {N} (m : N ∈ x.near) {δ : ℝ} (pos : 0 < δ) : ∃ σ : R �
   · obtain ⟨r, h⟩ := exists_tendsto (sub_mem (a (v i)) (T.coord i))
     exact h.eventually (gt_mem_nhds ((le_of_tendsto (h.comp t) ((near (v i)).mono fun _ l => l.le)).trans_lt e1.1))
 
-theorem map_near (inj : v.Injective) : x.near.map (· ∘ v) = nearOf x v := le_antisymm (tendsto_nearOf x v) fun M m => by
-  obtain ⟨N, m, le, s, δ, S⟩ := x.thick.sat _ m
-  obtain ⟨σ, -, a, b, -⟩ := g.retract m S.pos
-  filter_upwards [a, (s.finite_toSet.preimage inj.injOn).eventually_all.2 fun i _ => b i] with w a b
-  refine Set.mem_of_eq_of_mem (Function.extend_comp inj w (σ · w)).symm (le (S.mem _ a _ fun r m => ?_))
-  obtain ⟨i, rfl⟩ | n := em (∃ i, v i = r)
-  · rw [inj.extend_apply, norm_sub_rev]; exact b i m
-  · simp [Function.extend_apply' _ _ _ n, S.pos]
-
 theorem surj {ω} (h : IsClosedGerm x.near k ω) : ∃ η, IsClosedGerm (nearOf x v) k η ∧ IsExactGerm x.near k (ω - Form.rename v η) := by
   obtain ⟨N, m, ⟨an, cl⟩, s, δ, S⟩ := x.thick.exists ((forms_germs.1 h.2).and (eventually_smallSets_forall.2 h.3))
   obtain ⟨σ, a, b, -, c⟩ := g.retract m (half_pos S.pos)

@@ -63,14 +63,6 @@ theorem mul_selection_apply (h : c + 2 * m + 1 ≤ n) (b : Bool) (y : Mat n R) (
     simp [sel, this]
   · simp
 
-theorem selection_mul_self (h : c + 2 * m + 1 ≤ n) (b : Bool) : (sel c m b * sel c m b : Mat n R) = 0 := by
-  ext i k
-  rw [selection_mul_apply]
-  split_ifs with a
-  · have : ¬ InExchangeInterval c m b (exchangeIntervalsFin c m i) := by rw [in_exchangeIntervalsFin_iff h]; exact not_in_both a
-    simp [sel, this]
-  · rfl
-
 def triangleWeight (b : Bool) (t : Fin n → R) (i k : Fin (n + 1)) : R := if b then wt t i k else wt t k i
 def toWeightedMat (b : Bool) (t : Fin n → R) (y : Mat n R) : Mat n R := .of fun i k => triangleWeight b t i k * y i k
 
@@ -141,15 +133,6 @@ theorem exchangeNilpotent_mul_apply_eq_zero (h : c + 2 * m + 1 ≤ n) (b : Bool)
   · simp [e]
   · obtain ⟨a, rfl⟩ := xN_supp h e; simp [H a]
 
-theorem mul_exchangeNilpotent_apply_eq_zero (h : c + 2 * m + 1 ≤ n) (b : Bool) (ζ : R) (t : Fin n → R) (z : Mat n R) (i k)
-    (H : InExchangeInterval c m b k → z i (exchangeIntervalsFin c m k) = 0) : triangularAlgebraMul t z (xN c m b ζ t) i k = 0 := by
-  rw [orderMul_apply]
-  refine Finset.sum_eq_zero fun a _ => ?_
-  by_cases e : xN c m b ζ t a k = 0
-  · simp [e]
-  · obtain ⟨a', rfl⟩ := xN_supp h e
-    rw [in_exchangeIntervalsFin_iff h, exchange_exchange_eq_self h] at H; simp [H a']
-
 theorem xN_sq (h : c + 2 * m + 1 ≤ n) (b : Bool) (ζ : R) (t : Fin n → R) : triangularAlgebraMul t (xN c m b ζ t) (xN c m b ζ t) = 0 := by
   ext i k
   refine exchangeNilpotent_mul_apply_eq_zero h b ζ t _ i k fun a => by_contra fun e => ?_
@@ -203,15 +186,6 @@ theorem entryWeight_mul_unipotentConj (h : c + 2 * m + 1 ≤ n) (b : Bool) (ζ :
   simp only [toWeightedMat, Matrix.of_apply, Matrix.add_apply, Matrix.sub_apply, Matrix.mul_smul, Matrix.smul_mul, Matrix.smul_apply,
     smul_eq_mul, mul_selection_apply h, selection_mul_apply, Bool.not_not] at this
   rw [this]; ring
-
-theorem uconj_zero (h : c + 2 * m + 1 ≤ n) (b : Bool) (ζ : R) (t : Fin n → R) (g : El n R) (i k) (h0 : g.y i k = 0)
-    (h1 : InExchangeInterval c m b k → g.y i (exchangeIntervalsFin c m k) = 0) (h2 : InExchangeInterval c m (!b) i → g.y (exchangeIntervalsFin c m i) k = 0)
-    (h3 : InExchangeInterval c m b k → InExchangeInterval c m (!b) i → g.y (exchangeIntervalsFin c m i) (exchangeIntervalsFin c m k) = 0) : (unipotentConj t (1 + xN c m b ζ t) g).y i k = 0 := by
-  rw [uconj_y h]
-  simp only [Matrix.add_apply, Matrix.sub_apply, h0, mul_exchangeNilpotent_apply_eq_zero h b ζ t _ i k h1, exchangeNilpotent_mul_apply_eq_zero h b ζ t _ i k h2,
-    mul_exchangeNilpotent_apply_eq_zero h b ζ t _ i k fun a => exchangeNilpotent_mul_apply_eq_zero h b ζ t _ i _ (h3 a)]
-  simp
-
 
 theorem xN_neg (b : Bool) (ζ : R) (t : Fin n → R) : xN c m b (-ζ) t = -xN c m b ζ t := by
   ext i k

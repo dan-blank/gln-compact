@@ -30,8 +30,6 @@ theorem k_le_k' : d2.k ≤ d2.k' := by unfold I2.k'; exact le_sup_left
 
 theorem l1_le_k' : sqrtF (d2.l1 : ℚ) ≤ d2.k' := by unfold I2.k'; exact le_sup_right
 
-theorem k_sup_kPlus : d2.k ⊔ d2.kp = d2.k := sup_eq_left.2 kPlus_le_k
-
 theorem kPrime_sup_kPlus : d2.k' ⊔ d2.kp = d2.k' := sup_eq_left.2 (kPlus_le_k.trans k_le_k')
 
 theorem gal_mono {A B : Fld} (h : A ≤ B) : Gal B ≤ Gal A := ArtinGaloisProofs.InducedHodgeTateWeightStep.gal_le h

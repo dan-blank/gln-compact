@@ -17,21 +17,6 @@ theorem continuous_unitriangularOfEntries : Continuous fun E : QL.Tri N → K =>
   · exact continuous_apply _
   · exact continuous_const
 
-theorem continuous_strictUpper_comp (f : (QL.Tri N → K) → QL.Tri N → K) (hf : Continuous f) :
-    Continuous fun E : QL.Tri N → K => SU (fun i j h => f E ⟨(i, j), h⟩) := by
-  refine continuous_pi fun i => continuous_pi fun j => ?_
-  simp only [SU, of_apply]
-  split_ifs with h1
-  · exact (continuous_apply _).comp hf
-  · exact continuous_const
-
-theorem continuous_inv_unitriangularOfEntries : Continuous fun E : QL.Tri N → K => (UnitriangularOfEntries₂ (fun i j h => E ⟨(i, j), h⟩))⁻¹ := by
-  have : (fun E : QL.Tri N → K => (UnitriangularOfEntries₂ (fun i j h => E ⟨(i, j), h⟩))⁻¹) =
-      fun E => ∑ m ∈ Finset.range N, SU (fun i j h => -E ⟨(i, j), h⟩) ^ m := by
-    funext E; rw [inv_unitriangularOfEntries_eq_neumannSeriesInverse]; rfl
-  rw [this]
-  exact continuous_finset_sum _ fun m _ => (continuous_strictUpper_comp (fun E => -E) continuous_neg).pow m
-
 theorem isUnit_det_unitriangularOfEntries (E : ∀ i j : Fin N, i < j → K) : IsUnit (UnitriangularOfEntries₂ E).det := by rw [det_unitriangularOfEntries]; exact isUnit_one
 
 theorem UT_mul_inv_self (E : ∀ i j : Fin N, i < j → K) : UnitriangularOfEntries₂ E * (UnitriangularOfEntries₂ E)⁻¹ = 1 := Matrix.mul_nonsing_inv _ (isUnit_det_unitriangularOfEntries E)

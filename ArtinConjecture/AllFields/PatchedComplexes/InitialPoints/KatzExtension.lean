@@ -86,9 +86,4 @@ theorem extends_of_agree {z} {θ θ₁ : S.BoundedMeasures 𝔰} (h : Pa.IsSeedW
   · exact y.pull_id.symm.trans (congrArg _ (ContinuousMonoidHom.ext fun _ => by simp))
   · exact congrArg _ (ContinuousMonoidHom.ext fun _ => by simp)
 
-theorem exists_extends (s : S.IsSeedPt 𝔰) : ∃ θ : S.BoundedMeasures 𝔰, Pa.toEnds.theory.IsKatz θ ∧ Pa.toEnds.theory.Extends θ := by
-  have h := seedWord_spec H hS.polar s
-  obtain ⟨θ, k⟩ := exists_katzOf H hS h fun _ => true
-  exact (AdicCompletionLimits.exists_katz (partI H) hS (isKatz H hS h k)).imp fun _ => And.imp_right (extends_of_agree H hS h k)
-
 end ArtinAllFields.CyclicPatchedModules.Sd

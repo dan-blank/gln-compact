@@ -58,9 +58,6 @@ def SplitFactoredLastOrbit : Prop := ∀ (G : Glob F k) (m r' : ℕ), 2 * (r' + 
         ((‖algebraMap k Q.x.K c‖ * ‖algebraMap k Q.x.K (G.c.σ c)‖ : ℝ) : ℂ) ^ (1 / 2 : ℂ) * ∫ b : QL.Tri (r' + 1) → Q.x.K,
           Q.SplitPartialOrbitalIntegral (m + 1) (r' + 1) Φ (Q.uT b * g₁.val) g₂.val (Q.eLastS (r' + 1)) * conj (Q.splitUnipotentCharacter b) ∂Measure.pi fun _ => Q.splitQuotientMeasure
 
-def SplitStepZeroOfIntegrable : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], SplitOrbitalIntegrable (F := F) (k := k) → SplitFactoredStepZero (F := F) (k := k)
-def SplitStepPosOfIntegrable : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], SplitOrbitalIntegrable (F := F) (k := k) → SplitFactoredStepPos (F := F) (k := k)
-def SplitOrbitalIntegrableAllFields : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], SplitOrbitalIntegrable (F := F) (k := k)
 def SplitFactoredLastOrbitAllFields : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], SplitFactoredLastOrbit (F := F) (k := k)
 def SplitIterationOfFactoredSteps : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], SplitFactoredStepZero (F := F) (k := k) → SplitFactoredStepPos (F := F) (k := k) → SplitFactoredLastOrbit (F := F) (k := k) →
   SplitIterationQuadraticLatticeGrowth (F := F) (k := k)

@@ -119,7 +119,6 @@ theorem d_dvd (k) : z.d R ∣ z.u R k - 1 := by
   | succ k ih => rwa [← h]
   | pred k ih => rwa [h, sub_add_cancel]
 
-theorem ρ_pos : 0 < z.ρ s := by have := z.c_ne; have := z.y_ne; unfold ρ; positivity
 theorem anti : StrictAnti z.ρ := fun _ _ h => mul_lt_mul_of_pos_left
   (Real.rpow_lt_rpow_of_exponent_gt (norm_pos_iff.2 z.y_ne) z.lt (Real.rpow_lt_rpow_of_exponent_lt one_lt_p h)) (norm_pos_iff.2 z.c_ne)
 theorem ρ_zpow (k : ℤ) : z.ρ s ^ k = ‖z.c ^ k‖ * ‖z.y ^ k‖ ^ (p : ℝ) ^ s := by

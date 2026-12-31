@@ -62,9 +62,6 @@ def InvariantSumOfCosetIndicators : Prop := ∀ (k : Type) [Field k] [NumberFiel
   ∀ (L : (GT T r → ℂ) →ₗ[ℂ] ℂ) (h : GT T r → ℂ), HasCompactSupport h → (∀ y, ∀ u ∈ U, h (y * u) = h y) →
     ∫ y, h y * (L (leftCosetIndicator U y) / (μ U).toReal) ∂μ = L h
 
-def LocalAddCharContinuousNontrivial : Prop := ∀ (k : Type) [Field k] [NumberField k] (r : ℕ) (Z : Fix k r) (w : RamanujanSelberg.Pl k),
-  Continuous (Z.ψl w) ∧ Z.ψl w ≠ 1
-
 def ExistsSpectralDensitiesClaim : Prop := ExistsSpectralDensities
 def SpectralDensityRelationsClaim : Prop := SpectralDensityRelations
 def LocalWhittakerOnCosetsClaim : Prop := LocalWhittakerOnCosets

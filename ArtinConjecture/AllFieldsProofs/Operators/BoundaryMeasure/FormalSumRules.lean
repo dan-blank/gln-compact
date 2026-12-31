@@ -118,8 +118,6 @@ end SumIn
 section rules
 variable {x x' : ι → M} {y y' : M}
 
-theorem formalSum_iff_exists_fg_sumIn : FSum Λ x y ↔ ∃ B : Submodule Λ M, B.FG ∧ SumIn B x y := Iff.rfl
-
 theorem formalSum_unique₃ [IsNoetherianRing Λ] (h : FSum Λ x y) (h' : FSum Λ x y') : y = y' := by
   obtain ⟨B, hB, h⟩ := h
   obtain ⟨B', hB', h'⟩ := h'
@@ -161,11 +159,6 @@ theorem formalSum_map_linear (h : FSum Λ x y) (f : M →ₗ[Λ] M') : FSum Λ (
 
 theorem formalSum_smul (h : FSum Λ x y) (r : Λ) : FSum Λ (fun i => r • x i) (r • y) := formalSum_map_linear h (LinearMap.lsmul Λ M r)
 
-theorem formalSum_neg₂ (h : FSum Λ x y) : FSum Λ (fun i => -x i) (-y) := formalSum_map_linear h (-LinearMap.id)
-
-theorem formalSum_sub₂ (h : FSum Λ x y) (k : FSum Λ x' y') : FSum Λ (fun i => x i - x' i) (y - y') := by
-  simpa only [sub_eq_add_neg] using formalSum_add₃ h (formalSum_neg₂ k)
-
 theorem formalSum_finset_sum₃ (S : Finset κ) {x : κ → ι → M} {y : κ → M} (h : ∀ j ∈ S, FSum Λ (x j) (y j)) :
     FSum Λ (fun i => ∑ j ∈ S, x j i) (∑ j ∈ S, y j) := by
   induction S using Finset.induction_on with
@@ -193,10 +186,6 @@ theorem formalSum_comp_equiv (h : FSum Λ x y) (e : κ ≃ ι) : FSum Λ (fun j 
   formalSum_comp_injective h e.injective fun i hi => absurd ⟨e.symm i, e.apply_symm_apply i⟩ hi
 
 variable [IsNoetherianRing Λ] [IsAdicComplete (maximalIdeal Λ) Λ]
-
-theorem exists_formalSum_row {x : ι × κ → M} (h : FSum Λ x y) (i : ι) : ∃ z, FSum Λ (fun j => x (i, j)) z := by
-  obtain ⟨B, hB, h⟩ := h
-  exact ((SumIn.tends0 h).comp (Prod.mk_right_injective i)).exists_formalSum hB
 
 theorem formalSum_fubini {x : ι × κ → M} {z : ι → M} (h : FSum Λ x y) (hz : ∀ i, FSum Λ (fun j => x (i, j)) (z i)) : FSum Λ z y := by
   obtain ⟨B, hB, h⟩ := h

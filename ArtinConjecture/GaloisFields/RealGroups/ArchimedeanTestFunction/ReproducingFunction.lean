@@ -20,7 +20,6 @@ def HilbertNinetyUnitDet : Prop := ∀ (N : ℕ) (s : Matrix (Fin N) (Fin N) ℂ
 def L2CmpSt : Prop := ∀ (N : ℕ) (K : Set (Matrix (Fin N) (Fin N) ℂ)), IsCompact K → K ⊆ {x | IsUnit x.det} →
   ∃ c : ℝ, 0 < c ∧ ∀ x ∈ K, ∀ s : Matrix (Fin N) (Fin N) ℂ, c * ArtinGalois.KA.entrywiseNorm s ≤ ArtinGalois.KA.entrywiseNorm (x⁻¹ * s * x.map conj)
 
-def L2h : Prop := ReproducingTestFunctionExists
 def HilbertNinetyUnitDetClaim : Prop := HilbertNinetyUnitDet
 def L2Cmp : Prop := L2CmpSt
 def DerivativeDecayOfReproducing : Prop := ArtinGalois.KA.IncreasingWeightHaarBound → OrthogonalPeriodWellDefined → ReproducingTestFunctionExists → HilbertNinetyUnitDet → L2CmpSt → OrthogonalPeriodDerivativeDecay

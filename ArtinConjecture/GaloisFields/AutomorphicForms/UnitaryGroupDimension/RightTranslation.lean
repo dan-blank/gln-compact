@@ -125,13 +125,6 @@ def Lgl (H : FrameFacts F) {w : AutomorphyLiftingStatement.Pl k} (hc : Automorph
   j0 := fun e => hσ.2.choose_spec.1 (LinearMap.ext fun y => by
     simpa using congrArg Subtype.val (LinearMap.congr_fun e y))
 
-theorem Lgl_e (H : FrameFacts F) {w : AutomorphyLiftingStatement.Pl k} (hc : AutomorphyLiftingStatement.conjPlace k w ≠ w) (hw : w ∉ S) (T₁ : Finset (AutomorphyLiftingStatement.Pl k))
-    (Q : ∀ u : AutomorphyLiftingStatement.Pl k, Subgroup (LocalAlgebraAt B u)ˣ) (hcT : AutomorphyLiftingStatement.conjPlace k w ∉ T₁) {κ : Type} [Fintype κ] [DecidableEq κ]
-    (π : Submodule ℂ (FiniteAdelicUnitaryGroup₄ B C → κ → ℂ)) (hinv : ∀ g, ∀ f ∈ π, act UnitaryBaseChange.t1 g f ∈ π)
-    (σ : Rp (AutomorphicComparison.GLv (Fin N) w)) (hσ : Comp UnitaryBaseChange.t1 π (F.ψ w hw) σ) (Jv : Subgroup (AutomorphicComparison.GLv (Fin N) w))
-    (hiff) (sch) (fd) : Sup w (Lgl H hc hw T₁ Q hcT π hinv σ hσ Jv hiff sch fd).e :=
-  sup_gen H hc (eψ F hw)
-
 theorem mem_integralGL_iff_mem_order {w : AutomorphyLiftingStatement.Pl k} (hw : w ∉ S) (s : AutomorphicComparison.GLv (Fin N) w) : s ∈ SymplecticTransfer.IntegralGLSubgroup w (Fin N) ↔
     (((eψ F hw s : (LocalAlgebraAt B w)ˣ) : LocalAlgebraAt B w) ∈ F.O w ∧ (((eψ F hw s)⁻¹ : (LocalAlgebraAt B w)ˣ) : LocalAlgebraAt B w) ∈ F.O w) := by
   rw [← map_mem_integralGL_iff₂ hw]

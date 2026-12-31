@@ -38,14 +38,6 @@ theorem boundary_katz : ∃ (w : A) (u : Bool → ℤ_[p]ˣ), ∀ (R : Type) [Co
   · rw [CentralCharacter₄.integ_mass]; simp only [Prod.fst_one, Prod.snd_one, one_pow, div_one, Pi.one_apply, one_mul, sum, Finset.mul_sum, mul_assoc]
   · simp [Algebra.smul_def, mul_assoc]
 
-theorem hasBdry_katz : ∃ (w : A) (u : Bool → ℤ_[p]ˣ), ∀ (R : Type) [CommRing R] [Algebra ℤ_[p] R] (φ : A →ₐ[ℤ_[p]] R), IsNilpotent (p : R) → IsUnit (φ w) ∧
-    ∀ b (W₁ W₂ : Type) [AddCommGroup W₁] [Module R W₁] [AddCommGroup W₂] [Module R W₂] (π₁ : Submodule R (GA K n → W₁)) (π₂ : Submodule R (GA K n' → W₂))
-    S' (la : (Af K)ˣ →* Rˣ), IsLev p S' → IsClassFn S' la → HasBdry X S' b π₁ π₂ (fun N _ => (φ ∘ kernel κ N N ·)) (la ·) ((u b).val • φ w) := by
-  obtain ⟨w, u, H⟩ := boundary_katz n n' κ
-  refine ⟨w, u, fun R _ _ φ nil => ⟨(H R φ nil).1, fun b W₁ W₂ _ _ _ _ π₁ π₂ S' la lev hl W _ _ π σ μ S st pr le => ?_⟩⟩
-  have c := CentralCharacter₄.classFn_val hl
-  have := (H R φ nil).2 b W W₁ W₂ π σ μ π₁ π₂ S S' st pr lev le Unit _ _ _ c (fun _ => ⟨c, c⟩) (by simp)
-  rwa [Fintype.sum_unique] at this
 end
 
 open ArtinSoluble.L.Loc (Curve Model Z2)
@@ -70,30 +62,11 @@ variable [Fact (7 ≤ p)] {Λ A R : Type} [CommRing Λ] [IsLocalRing Λ] [IsNoet
 def thetaUnit (ω ω' : (Af K)ˣ →* Rˣ) : R :=
   integ (fun U => φ (kappaAll F n n' τ.𝔟 τ.s U)) fun z => (ω (𝔰.cen (Prod.fst ∘ z))).val * (ω' (𝔰.cen (Prod.snd ∘ z))).val
 
-theorem thetaUnit_id (ω ω') : thetaUnit n n' τ (.id A) ω ω' = τ.faceUnit n n' (ω · |>.val) (ω' · |>.val) := by
-  simp only [Stage.Twist.faceUnit, integ, Stage.Twist.κ, RingHom.map_one, one_smul]; rfl
-
 include X
 
 variable (𝔰) in
 include 𝔰 in
 theorem CentralCharacter₄.root (v) : ∃ ζ : 𝒦 v, IsPrimitiveRoot ζ p := X.mu.elim fun _ h => ⟨_, h.map_of_injective ((𝔰.X.π v).comp (algebraMap K _)).injective⟩
-
-section
-variable {ω ω' : (Af K)ˣ →* Rˣ} (h : IsLocallyConstant (ω ∘ 𝔰.cen)) (h' : IsLocallyConstant (ω' ∘ 𝔰.cen))
-include h h'
-
-theorem isUnit_thetaUnit : IsUnit (thetaUnit n n' τ φ ω ω') :=
-  have k := isUnitDist_kappaAll (Q := Q) (F := F) (a := n) (b := n') (𝔟 := τ.𝔟) (s := τ.s) (CentralCharacter₄.root 𝔰 X)
-  let c := MonoidHom.mk' 𝔰.cen (CentralCharacter₄.cen_mul 𝔰)
-  CentralCharacter₄.isUnit_integ φ k.dist k.inv ((ω.comp c).comp (.compLeft (.fst _ (Z2 p)ˣ) P) * (ω'.comp c).comp (.compLeft (.snd (Z2 p)ˣ _) P)) (CentralCharacter₄.smooth_pair h h')
-
-theorem map_thetaUnit {R' : Type} [CommRing R'] (f : R →+* R') {ν ν' : (Af K)ˣ →* R'ˣ} (e : ∀ z, (ν (𝔰.cen z)).val = f (ω (𝔰.cen z)).val)
-    (e' : ∀ z, (ν' (𝔰.cen z)).val = f (ω' (𝔰.cen z)).val) : thetaUnit n n' τ (f.comp φ) ν ν' = f (thetaUnit n n' τ φ ω ω') := by
-  have k := isUnitDist_kappaAll (Q := Q) (F := F) (a := n) (b := n') (𝔟 := τ.𝔟) (s := τ.s) (CentralCharacter₄.root 𝔰 X)
-  simp only [thetaUnit, e, e', ← f.map_mul]
-  exact integ_mapₛₗ (k.dist.map φ.toAddMonoidHom) (CentralCharacter₄.isSchwartz_of_isLocallyConstant_compact (CentralCharacter₄.smooth_pair h h')) f.toSemilinearMap
-end
 
 variable (𝔰)
 

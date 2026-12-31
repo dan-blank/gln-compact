@@ -122,22 +122,4 @@ def T2.Res.Spans (𝔫 : Ideal A) {N : T2 A} (R : N.Res) : Prop :=
   ∀ (E : Type) [AddCommGroup E] [Module A E], Module.IsTorsionBySet A E 𝔫 →
     LinearMap.ker (R.d1.rTensor E) ≤ ⨆ φ : (A ⧸ 𝔫) →ₗ[A] E, (LinearMap.ker (R.d1.rTensor (A ⧸ 𝔫))).map (φ.lTensor _)
 
-structure Tri.Truth [TopologicalSpace G] (F : Frame G) (𝔫 : Ideal A) (N : Tri A G F.ι) where
-  X0 : Realises F (N.X.sys (tor A false (A ⧸ 𝔫))) (fun _ x => x = 0) (A ⧸ 𝔫) (fun _ (ω : Unit) => ω)
-    (fun _ _ => True) (fun _ _ => True)
-  X1 : Realises F (N.X.sys (tor A true (A ⧸ 𝔫))) (fun _ x => x = 0) (A ⧸ 𝔫) (fun g x => g * x * g⁻¹)
-    (fun B x => x ∈ F.grp B ⊓ F.M) F.IsH1
-  Y0 : ∀ t, Realises F ((N.Y t).sys (tor A false (A ⧸ 𝔫))) (fun _ x => x = 0) (A ⧸ 𝔫) (fun g v => g • v)
-    (fun _ v => v ∈ F.strict t) (F.IsLoc0 t)
-  Y1 : ∀ t, Realises F ((N.Y t).sys (tor A true (A ⧸ 𝔫))) (fun _ x => x = 0) (A ⧸ 𝔫)
-    (fun g ω => (g • ω.1, g * ω.2 * g⁻¹)) (F.LocDom t) (F.IsLoc1 t)
-  loc0 : ∀ t {B}, F.Bot B B → ∀ x, ∀ v ∈ F.strict t,
-    (Y0 t).j B ((tor A false (A ⧸ 𝔫)).map ((N.loc t).app B) x) v = X0.j B x ()
-  loc1 : ∀ t {B}, F.Bot B B → ∀ x ω, F.LocDom t B ω →
-    (Y1 t).j B ((tor A true (A ⧸ 𝔫)).map ((N.loc t).app B) x) ω = X1.j B x ω.2
-  S : ∀ t {B B'} (h : B ≤ B'), F.Bot B B → F.Bot B' B' → Function.Injective ((tor A true (A ⧸ 𝔫)).map ((N.S t).res h))
-  spanX : ∀ {B}, F.Bot B B → (N.X.obj B).free.Spans 𝔫
-  spanS : ∀ t {B}, F.Bot B B → ((N.S t).obj B).free.Spans 𝔫
-  spanY : ∀ t {B}, F.Bot B B → ((N.Y t).obj B).free.Spans 𝔫
-
 end ArtinSoluble.R

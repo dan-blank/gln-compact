@@ -38,8 +38,6 @@ end sub
 section fam
 variable {J : ArtinGalois.Fam.Base} {D : ArtinGalois.Fam.Datum J} {c : ArtinGalois.Fam.Coef J} {n : ℕ} {L : Type} [Field L]
 
-theorem ev_apply (f : ArtinGalois.Fam.AbstractLevelHeckeAlgebra D c n →+* L) (t : ArtinGalois.Fam.bT D c) : (f.comp (ArtinGalois.Fam.evN n)) t = f (t n) := rfl
-
 theorem rankAtPoint_comp_evalLevel (f : ArtinGalois.Fam.AbstractLevelHeckeAlgebra D c n →+* L) (rk : ℕ → ℕ) : ArtinGalois.Fam.rankAtPoint (f.comp (ArtinGalois.Fam.evN n)) rk = rk n := by
   have key : ∀ r, (f.comp (ArtinGalois.Fam.evN n)) (ArtinGalois.Fam.ind {m | rk m = r}) = 1 ↔ rk n = r := by
     intro r

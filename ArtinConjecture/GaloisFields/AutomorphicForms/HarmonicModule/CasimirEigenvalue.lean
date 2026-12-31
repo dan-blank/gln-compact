@@ -48,8 +48,6 @@ theorem lie_dRt (d : LatticeDatumChoices₃ E n) {c : Frm (GiN E n) (GfN E n) (�
   funext t
   show c (d.g.e (x * _)) p = c (_ * (SymmetricSpaceGL₂ E n).ex Z t, _) p
   rw [e_mul, hZ]
-theorem smooth_rightDerivative {c : Frm (GiN E n) (GfN E n) (ιN E n) δ} (hc : IsSmoothForm (SymmetricSpaceGL₂ E n) c) (Z : (SymmetricSpaceGL₂ E n).g) :
-    IsSmoothForm (SymmetricSpaceGL₂ E n) (rightDerivative (SymmetricSpaceGL₂ E n) Z c) := fun y => (hc y).smooth_rightLieDerivative Z
 theorem smooth_at_complexPlace_of_smooth (d : LatticeDatumChoices₃ E n) {c : Frm (GiN E n) (GfN E n) (ιN E n) δ} (hc : IsSmoothForm (SymmetricSpaceGL₂ E n) c) (p) (i : (A0 E n).I)
     (a : AutomorphicRepresentationsGL.GA E (Fin (n + 1))) : AutomorphicRepresentationsGL.SmoothG fun g : GL (Fin (n + 1)) ℂ => c (d.g.e (a * AutomorphicRepresentationsGL.jC i g)) p := by
   have hv := ((hc (d.g.e a).2).app p).shL (d.g.e a).1
@@ -67,29 +65,4 @@ theorem smooth_at_complexPlace_of_smooth (d : LatticeDatumChoices₃ E n) {c : F
       rw [Pi.mulSingle_eq_of_ne h]
       rfl
   exact (congrArg (fun z => c z p) (e_mul d a i y)).trans (hy.trans (congrArg F e))
-section cas
-variable (d : LatticeDatumChoices₃ E n) {c : Frm (GiN E n) (GfN E n) (ιN E n) δ} (hc : IsSmoothForm (SymmetricSpaceGL₂ E n) c) (i : (A0 E n).I) (p : Finset (ιN E n) × δ)
-include hc
-theorem eY (a) : AutomorphicRepresentationsGL.lieDerivativeAlong (AutomorphicRepresentationsGL.jC i) ((complexGLSymmetricSpace (n + 1)).Y a).1 (fun x => c (d.g.e x) p) =
-    fun x => rightDerivative (SymmetricSpaceGL₂ E n) ((SymmetricSpaceGL₂ E n).Y (toLex ⟨i, a⟩)) c (d.g.e x) p :=
-  lie_dRt d hc i _ _ (fun t => Sym.pi_ex_Y (fun _ => complexGLSymmetricSpace (n + 1)) (-1) (Or.inr rfl) (generalLinearSymmetricSpace_sign (n + 1) _) i a t) p
-theorem eX (a) : AutomorphicRepresentationsGL.lieDerivativeAlong (AutomorphicRepresentationsGL.jC i) ((complexGLSymmetricSpace (n + 1)).X a).1 (fun x => c (d.g.e x) p) =
-    fun x => rightDerivative (SymmetricSpaceGL₂ E n) ((SymmetricSpaceGL₂ E n).X ⟨i, a⟩) c (d.g.e x) p :=
-  lie_dRt d hc i _ _ (fun t => Sym.pi_ex_X (fun _ => complexGLSymmetricSpace (n + 1)) (-1) (Or.inr rfl) (generalLinearSymmetricSpace_sign (n + 1) _) i a t) p
-theorem eYY (a) : AutomorphicRepresentationsGL.lieDerivativeAlong (AutomorphicRepresentationsGL.jC i) ((complexGLSymmetricSpace (n + 1)).Y a).1 (AutomorphicRepresentationsGL.lieDerivativeAlong (AutomorphicRepresentationsGL.jC i) ((complexGLSymmetricSpace (n + 1)).Y a).1 fun x => c (d.g.e x) p) =
-    fun x => rightDerivative (SymmetricSpaceGL₂ E n) ((SymmetricSpaceGL₂ E n).Y (toLex ⟨i, a⟩)) (rightDerivative (SymmetricSpaceGL₂ E n) ((SymmetricSpaceGL₂ E n).Y (toLex ⟨i, a⟩)) c) (d.g.e x) p :=
-  (congrArg _ (eY d hc i p a)).trans (eY d (smooth_rightDerivative hc _) i p a)
-theorem eXX (a) : AutomorphicRepresentationsGL.lieDerivativeAlong (AutomorphicRepresentationsGL.jC i) ((complexGLSymmetricSpace (n + 1)).X a).1 (AutomorphicRepresentationsGL.lieDerivativeAlong (AutomorphicRepresentationsGL.jC i) ((complexGLSymmetricSpace (n + 1)).X a).1 fun x => c (d.g.e x) p) =
-    fun x => rightDerivative (SymmetricSpaceGL₂ E n) ((SymmetricSpaceGL₂ E n).X ⟨i, a⟩) (rightDerivative (SymmetricSpaceGL₂ E n) ((SymmetricSpaceGL₂ E n).X ⟨i, a⟩) c) (d.g.e x) p :=
-  (congrArg _ (eX d hc i p a)).trans (eX d (smooth_rightDerivative hc _) i p a)
-theorem fin (s : ℂ) (h : ∀ y, ∑ a, rightDerivative (SymmetricSpaceGL₂ E n) ((SymmetricSpaceGL₂ E n).Y (toLex ⟨i, a⟩)) (rightDerivative (SymmetricSpaceGL₂ E n) ((SymmetricSpaceGL₂ E n).Y (toLex ⟨i, a⟩)) c) y p -
-    ∑ b, rightDerivative (SymmetricSpaceGL₂ E n) ((SymmetricSpaceGL₂ E n).X ⟨i, b⟩) (rightDerivative (SymmetricSpaceGL₂ E n) ((SymmetricSpaceGL₂ E n).X ⟨i, b⟩) c) y p = s * c y p) :
-    (∑ a, AutomorphicRepresentationsGL.lieDerivativeAlong (AutomorphicRepresentationsGL.jC i) ((complexGLSymmetricSpace (n + 1)).Y a).1 (AutomorphicRepresentationsGL.lieDerivativeAlong (AutomorphicRepresentationsGL.jC i) ((complexGLSymmetricSpace (n + 1)).Y a).1 fun x => c (d.g.e x) p)) -
-    (∑ b, AutomorphicRepresentationsGL.lieDerivativeAlong (AutomorphicRepresentationsGL.jC i) ((complexGLSymmetricSpace (n + 1)).X b).1 (AutomorphicRepresentationsGL.lieDerivativeAlong (AutomorphicRepresentationsGL.jC i) ((complexGLSymmetricSpace (n + 1)).X b).1 fun x => c (d.g.e x) p)) =
-      s • fun x => c (d.g.e x) p := by
-  rw [Finset.sum_congr rfl fun a _ => eYY d hc i p a, Finset.sum_congr rfl fun a _ => eXX d hc i p a]
-  funext y
-  rw [Pi.sub_apply, Finset.sum_apply, Finset.sum_apply]
-  exact h _
-end cas
 end ArtinGaloisProofs.WignerCasimirEigenvalue

@@ -1,4 +1,6 @@
-import ArtinConjecture.GaloisFields.Statements.FamilyHypotheses.HeckeOperators
+import ArtinConjecture.GaloisFields.Statements.FamilyHypotheses.HeckeLine
+import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.GaloisOperators
+import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.CountGenericTwist
 set_option autoImplicit false
 
 noncomputable section

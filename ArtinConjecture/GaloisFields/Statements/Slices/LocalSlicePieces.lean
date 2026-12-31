@@ -79,5 +79,4 @@ def XSlDer : Prop := ArtinGalois.BaseChangeLemmaOfInputs.ConjStd → SlDer
 def SliceDerivativeL2BoundOfUnimodular : Prop := ArtinGalois.AdelicMeasuresSpectralDensities.Unimod → ArtinGalois.BaseChangeLemmaOfInputs.ConjStd → SliceDerivativeL2Bound
 def XSlSum : Prop := ArtinGalois.AdelicMeasuresSpectralDensities.Unimod → ArtinGalois.BaseChangeLemmaOfInputs.ConjStd → SlSum
 def XSlInH : Prop := ArtinGalois.AdelicMeasuresSpectralDensities.Unimod → ArtinGalois.BaseChangeLemmaOfInputs.ConjStd → SlDer → SliceDerivativeL2Bound → SlLvl → SliceInL2Closure
-def J : Prop := SlDer → SliceDerivativeL2Bound → SlSum → SliceInL2Closure → ArtinGalois.AdelicMeasuresSpectralDensities.PsiLoc → ArtinGalois.AdelicMeasuresSpectralDensities.Unimod → ArtinGalois.BaseChangeLemmaOfInputs.KSlice
 end ArtinGalois.AutomorphicHeckeAnalysis.LocalSlicePieces

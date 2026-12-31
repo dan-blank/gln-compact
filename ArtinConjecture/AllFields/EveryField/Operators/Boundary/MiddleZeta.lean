@@ -17,9 +17,6 @@ namespace Md
 theorem shares_smul {t : List (FibreVertex₂ K (n + n'))} {F i} (h : Shares t (F, i)) (γ : GeneralLinearOver K (n + n')) : Shares (t.map (γ • ·)) (CoordSubspace.move γ F, i) :=
   List.forall_mem_map.2 fun v m => ⟨_, h v m, rfl⟩
 
-theorem Fits.smul {t : List (FibreVertex₂ K (n + n'))} (h : Fits b t) (γ : GeneralLinearOver K (n + n')) : Fits b (t.map (γ • ·)) := fun F i sh e =>
-  (Tr.finrank_move γ⁻¹ F).symm.trans (h (CoordSubspace.move γ⁻¹ F) i (by simpa [Function.comp_def] using shares_smul sh γ⁻¹) e)
-
 export ArtinAllFields.Bd.Md (mk_eq_iff of_act)
 
 theorem sum_cut {φ : List (FibreVertex₂ K (n + n')) → M} (inv : ∀ (γ : GeneralLinearOver K (n + n')) t, φ (List.map (γ • ·) t) = φ t)

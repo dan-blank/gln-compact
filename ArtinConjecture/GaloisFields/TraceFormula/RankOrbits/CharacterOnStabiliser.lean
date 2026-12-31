@@ -133,13 +133,6 @@ theorem chi_sd (g : GlobalChoices k) {N : ℕ} (u : RamanujanSelberg.G k N) :
   rw [(g.hψ.1 N)]
   rfl
 
-theorem chi_mul (g : GlobalChoices k) (N r : ℕ) (hN : 2 * r < N) (x₁ x₃ : AdelicUpperUnipotent k r) (c : YCo k N r) :
-    (g.Z N).χ (yfull N r c * dg N r (x₁ : RamanujanSelberg.G k r) x₃) = (g.Z N).χ (yfull N r c) * (g.Z r).χ x₁ * (g.Z r).χ x₃ := by
-  have h₁ := unitriangular_coe_of_mem_UA x₁.2
-  have h₃ := unitriangular_coe_of_mem_UA x₃.2
-  rw [chi_sd, chi_sd, chi_sd, chi_sd, Units.val_mul, sd_mul (isUnitriangularOverRing_sectionPoint N r c) (blockDiagonal_unitriangular_apply N r h₁ h₃).1,
-    superdiagonalSum_blockDiagonal N r hN h₁ h₃, AddChar.map_add_eq_mul, AddChar.map_add_eq_mul, Circle.coe_mul, Circle.coe_mul, mul_assoc]
-
 theorem chi_conj (g : GlobalChoices k) (N r : ℕ) (hN : 2 * r < N) (x₁ x₃ : AdelicUpperUnipotent k r) (c : YCo k N r) :
     (g.Z N).χ ((dg N r (x₁ : RamanujanSelberg.G k r) x₃)⁻¹ * yfull N r c * dg N r (x₁ : RamanujanSelberg.G k r) x₃) = (g.Z N).χ (yfull N r c) := by
   have h₁ := unitriangular_coe_of_mem_UA x₁.2

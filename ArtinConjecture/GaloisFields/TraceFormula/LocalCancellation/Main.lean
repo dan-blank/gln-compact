@@ -18,11 +18,4 @@ theorem yFactP_of (hHF : ArtinGalois.AutomorphicHeckeAnalysis.IsometricOrbitalFa
   obtain ⟨hr1, hr2⟩ := Finset.mem_Icc.mp hr
   exact sliceFactorisationAtPlace_of_localFactors T gc g n O κ Tw S M r' (by omega) (hk r' hr') hLS hLI hKS hKI
 
-theorem head_of_pieces (hHF : ArtinGalois.AutomorphicHeckeAnalysis.IsometricOrbitalFactorisation.KernelFactorizationIsometric) (hLS : ArtinGalois.AutomorphicHeckeAnalysis.LocalOrbitalFormalSeries.HLocS2) (hLI : ArtinGalois.AutomorphicHeckeAnalysis.LocalOrbitalFormalSeries.HLocI2)
-    (hKS : ArtinGalois.AutomorphicHeckeAnalysis.SliceLocalFactorSeries.LinkS2) (hKI : ArtinGalois.AutomorphicHeckeAnalysis.SliceLocalFactorSeries.LinkI2) (hRg : ArtinGalois.AutomorphicHeckeAnalysis.SliceRegularity.Reg) (hBL : ArtinGalois.AutomorphicHeckeAnalysis.LocalSliceBound.BddLoc)
-    (hTD : ArtinGalois.AutomorphicHeckeAnalysis.KsU.TestD3) (hPE : ArtinGalois.AutomorphicHeckeAnalysis.CompactMirabolicSubgroup.CompactMirabolicDatumExists) (hHP : ArtinGalois.AutomorphicHeckeAnalysis.DensityOnCountableFamily.HaarPEx)
-    (hKSS : ArtinGalois.AutomorphicHeckeAnalysis.LocalDensitySplitInert.KSpecS) (hKSI : ArtinGalois.AutomorphicHeckeAnalysis.LocalDensitySplitInert.KSpecI) (hDX : ArtinGalois.AutomorphicHeckeAnalysis.ConditionalGenericData.DataX2) (hPC : ArtinGalois.AutomorphicHeckeAnalysis.LocalAveragingPieces.AddCharLocalComponents)
-    (hLM : ArtinGalois.AutomorphicHeckeAnalysis.LocalAveragingPieces.LiftM) (hTV : ArtinGalois.AutomorphicHeckeAnalysis.SpectralTotalVariation.TotalVariationIndepOfPlaces) (spectralMeasure_kernel : ArtinGalois.AutomorphicHeckeAnalysis.SpectralMeasureDensities.ExistsSpectralDensities) : ConditionalLocalCancellation :=
-  head_of (yFactP_of hHF hLS hLI hKS hKI) hRg hBL hTD hPE hHP hKSS hKSI hDX hPC hLM hTV spectralMeasure_kernel
-
 end ArtinGaloisProofs.SliceClassKernel

@@ -1,5 +1,7 @@
 import ArtinConjecture.GaloisFields.Statements.FamilyAssembly.Implications
-import ArtinConjecture.GaloisFields.Families.ZetaFamilies.Statement
+import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicInduction.Statement
+import ArtinConjecture.SolubleLayers.ZetaCocycles.StatementOneForm
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.StatementOrdinary
 set_option autoImplicit false
 namespace ArtinGalois.Fam
 def AutomorphicInputsOfLocalLanglands : Prop := LocalCorrespondence.LLC → ArtinGalois.CuspidalCohomologyInputs.L1b → L3a → L3b → ArtinGalois.RCt.A2i → ArtinGalois.RCt.ParDAll → AutomorphicInputs
@@ -24,7 +26,6 @@ structure ComplexFreeFamilyTheorems : Prop where
   anc : TwistedFormsAreAnchors
   f13_0 : DescendedOldformExists
   seed : SeedIsBaseChange
-def Out0 : Prop := ∀ [CanP], AutomorphicInputs → ComplexFreeFamilyTheorems
 structure AnchorRecognitionFamilyTheorems [CanP] : Prop where
   fake : FamilyThroughAnchorTheorems
   recognition : ApiRec
@@ -51,6 +52,4 @@ structure BaseChangeDescentFamilyTheorems [CanP] : Prop where
   f12_1a : ComponentAnchorEtale
   cyclicDescentOfFixedComponent : FixedComponentCyclicDescent
   f12_3 : FamilyComparisonProposition
-def Out2 : Prop := ∀ [CanP], Up → AutomorphicInputs → ComplexFreeFamilyTheorems → AnchorRecognitionFamilyTheorems → BaseChangeDescentFamilyTheorems
-def Out3 : Prop := ∀ [CanP], Up → AutomorphicInputs → ComplexFreeFamilyTheorems → AnchorRecognitionFamilyTheorems → BaseChangeDescentFamilyTheorems → ZetaFamiliesTheorem
 end ArtinGalois.Fam

@@ -130,9 +130,6 @@ variable [StableData p] [Stable p] {a : Lift X} {b : Lift Y} {a' : Lift X'} {b' 
 
 theorem tens_swap : tens β.swap b a = tens β a b := ((Stable.tens I I).comm β β.swap a b fun _ _ _ _ a _ b => β.mul_swap a b).eq.symm
 
-theorem tens_comap : (tens β' a' b').comap u = tens (β'.comap u) (a'.comap u) (b'.comap u) :=
-  StableData.Lift.comap_eq ((Stable.tens I J).map _ β' (a'.sph_comap u) (b'.sph_comap u) (.comap _ _) fun _ _ _ => rfl)
-
 theorem exists_sph {f g} (hf : Sph u a a' 0 f) (hg : Sph u b b' e g) :
     ∃ h, Sph u (tens β a b) (tens β' a' b') e h ∧ ∀ i x y, h i (β.mul i x y) = β'.mul _ (f i x) (g i y) :=
   let ⟨h, m, k⟩ := β.exists_tensor β' hf.isMap hg.isMap; ⟨h, (Stable.tens I J).map β β' hf hg m k, k⟩

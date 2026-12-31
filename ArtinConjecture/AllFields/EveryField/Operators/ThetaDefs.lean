@@ -40,6 +40,4 @@ structure IsGlobal (S : Set (Pl K)) : Prop extends 𝔰.IsModulus S where
   smooth : IsLocallyConstant τ.tame
   unram : ∀ u, IsSUnit S u → τ.ψ (part Sᶜ u) = 1
 
-def faceUnit (a b : ℕ) [NeZero a] [NeZero b] (ω ω' : (Af K)ˣ → A) : A := integ (τ.κ a b 1) fun z => ω z.1 * ω' z.2
-
 end ArtinAllFields.EF.Op.Stage.Twist

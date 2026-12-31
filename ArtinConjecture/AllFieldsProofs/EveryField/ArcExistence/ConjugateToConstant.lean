@@ -69,36 +69,4 @@ theorem upMat_of_lower {n : ℕ} {R : Type} [CommRing R] (t : Fin n → R) (y : 
   · rw [wt_eq_one t h, one_mul]
   · rw [hy i k h, mul_zero]
 
-theorem conj_to_const {C ι : Type} [CommRing C] [Fintype ι] [DecidableEq ι] (A N M : Matrix ι ι C⟦X⟧)
-    (hA : IsUnit A.det) (hN : N.map (PowerSeries.C ·.constantCoeff) = N) (hM : M * A = A * N) :
-    ∃ J : Matrix ι ι C⟦X⟧, J.map PowerSeries.constantCoeff = 1 ∧
-      J * M = M.map (PowerSeries.C ·.constantCoeff) * J := by
-  set φ : C⟦X⟧ →+* C⟦X⟧ := PowerSeries.C.comp PowerSeries.constantCoeff with hφ
-  have hev : ∀ B : Matrix ι ι C⟦X⟧, B.map (PowerSeries.C ·.constantCoeff) = φ.mapMatrix B := fun B => rfl
-  refine ⟨A.map (PowerSeries.C ·.constantCoeff) * A⁻¹, ?_, ?_⟩
-  · have h1 : (A * A⁻¹).map PowerSeries.constantCoeff = 1 := by
-      rw [Matrix.mul_nonsing_inv A hA]; exact Matrix.map_one _ (map_zero _) (map_one _)
-    have h2 : (A.map (PowerSeries.C ·.constantCoeff)).map PowerSeries.constantCoeff = A.map PowerSeries.constantCoeff := by
-      ext i k; simp
-    rw [← h1, Matrix.map_mul, Matrix.map_mul, h2]
-  · have hMA : M = A * N * A⁻¹ := by
-      rw [← hM, Matrix.mul_assoc, Matrix.mul_nonsing_inv A hA, Matrix.mul_one]
-    have hev0 : M.map (PowerSeries.C ·.constantCoeff) * A.map (PowerSeries.C ·.constantCoeff) =
-        A.map (PowerSeries.C ·.constantCoeff) * N := by
-      rw [hev, hev, ← map_mul, hM, map_mul, ← hev, ← hev, hN]
-    rw [← Matrix.mul_assoc, hev0, hMA]
-    simp only [Matrix.mul_assoc]
-    rw [← Matrix.mul_assoc A⁻¹ A, Matrix.nonsing_inv_mul A hA, Matrix.one_mul]
-
-theorem conj_to_const_left {C ι : Type} [CommRing C] [Fintype ι] [DecidableEq ι] (B N M : Matrix ι ι C⟦X⟧)
-    (hB : IsUnit B.det) (hN : N.map (PowerSeries.C ·.constantCoeff) = N) (hM : B * M = N * B) :
-    ∃ J : Matrix ι ι C⟦X⟧, J.map PowerSeries.constantCoeff = 1 ∧
-      J * M = M.map (PowerSeries.C ·.constantCoeff) * J := by
-  refine conj_to_const B⁻¹ N M (Matrix.isUnit_nonsing_inv_det B hB) hN ?_
-  calc M * B⁻¹ = B⁻¹ * (B * M) * B⁻¹ := by
-        rw [← Matrix.mul_assoc, Matrix.nonsing_inv_mul B hB, Matrix.one_mul]
-    _ = B⁻¹ * (N * B) * B⁻¹ := by rw [hM]
-    _ = B⁻¹ * N := by
-        simp only [Matrix.mul_assoc, Matrix.mul_nonsing_inv B hB, Matrix.mul_one]
-
 end ArtinAllFieldsProofs.ArcExistence

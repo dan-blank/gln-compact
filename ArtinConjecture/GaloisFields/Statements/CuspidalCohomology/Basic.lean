@@ -30,10 +30,6 @@ def EigensystemIsIsobaric : Prop := ∀ (wt : (D.K →+* ℂ) → Fin D.N → �
 def EigensystemIsIsobaricOfParameters : Prop := ArtinGalois.RCt.ParDAll → EigensystemIsIsobaric D
 def L1b : Prop := ∀ (K : Type) [Field K] [NumberField K] (f : RamanujanSelberg.Form K) (Sb : RamanujanSelberg.RealIsobaricSum K), Sph f.φ →
   (∀ j, Sph (Sb.f j).φ) → 2 ≤ Sb.r → ¬ ∀ᶠ w in cofinite, ∀ a, RamanujanSelberg.Sat w f.φ a → Sb.HasIsobaricSatakeParameters w a
-def AutPermutesSatakeSystems : Prop := ∀ (f : RamanujanSelberg.Form D.K), f.n = D.N → Sph f.φ → UnitaryTraceFormula.RegAlg f →
-  ∀ τ : ℂ ≃+* ℂ, ∃ f' : RamanujanSelberg.Form D.K, f'.n = D.N ∧ Sph f'.φ ∧ UnitaryTraceFormula.RegAlg f' ∧
-    ∀ᶠ w in cofinite, ∀ a a', RamanujanSelberg.Sat w f.φ a → RamanujanSelberg.Sat w f'.φ a' → ∀ j, τ (ev D w j a) = ev D w j a'
-def L1c : Prop := ArtinGalois.RCt.A2i → ArtinGalois.RCt.ParDAll → L1b → AutPermutesSatakeSystems D
 def HkS (U : Subgroup (FiniteAdelicGL₁₁ D)) {V : Type} [AddCommGroup V] [Module ℂ V] (σ : Representation ℂ (GL (Fin D.N) D.K) V)
     (S : Set (RamanujanSelberg.Pl D.K)) (i : ℕ) (T : HcV D U σ i →ₗ[ℂ] HcV D U σ i) : Prop :=
   ∃ (t : FiniteAdelicGL₁₁ D) (φ : Rep.of (DiagonalInvariantFunctionsRep D U σ) ⟶ Rep.of (DiagonalInvariantFunctionsRep D U σ)), (∀ w ∉ S, comp D t w = 1) ∧ IsDoubleCosetHeckeOperator₃ D U σ t φ ∧
@@ -46,7 +42,6 @@ def P2c : Prop :=
   (∀ i < D.β, GeneralisedHeckeEigenspace₂ D U σ S A i = ⊥) ∧ (∀ d, DimFix D Uw (hn ▸ f.φ) d → Module.finrank ℂ (GeneralisedHeckeEigenspace₂ D U σ S A D.β) = d) ∧
   ∀ W : Submodule ℂ (HcV D U σ D.β), W ≤ GeneralisedHeckeEigenspace₂ D U σ S A D.β →
     (∀ T, HkS D U σ S D.β T → ∀ x ∈ W, T x ∈ W) → W = ⊥ ∨ W = GeneralisedHeckeEigenspace₂ D U σ S A D.β
-def P2 : Prop := ArtinGalois.RCt.A2o → ArtinGalois.RCt.FrN → ArtinGalois.RCt.ParDAll → L1b → P2c D
 end ArtinGalois.CuspidalCohomologyInputs
 
 namespace ArtinGalois.CuspidalCohomologyInputs
@@ -87,13 +82,9 @@ def GaloisSignOnCohomology : Prop := IsGalois D.F D.K → ∃ (𝔞 : Type) (_ :
     ∀ (g : DworkFamily.St.AbsGaloisRat) α Ah J ψ, IsGamDat D U σ g α Ah J ψ →
       ∀ x ∈ GeneralisedHeckeEigenspace₂ D U σ S A (D.β + 1), ι ((groupCohomology.map α ψ (D.β + 1)).hom x) =
         TensorProduct.map (ρa g) ((groupCohomology.map α ψ D.β).hom) (ι x)
-def GaloisSignOfCuspidalDescription : Prop := P2c D → GaloisSignOnCohomology D
 end ArtinGalois.CuspidalCohomologyInputs
 
 namespace ArtinGalois.CuspidalCohomologyInputs
 open ArtinGalois.Fam
 def EigensystemIsIsobaricForAll : Prop := ∀ {B : Base} (D : Datum B), EigensystemIsIsobaricOfParameters D
-def AutPermutesSatakeSystemsForAll : Prop := ∀ {B : Base} (D : Datum B), L1c D
-def CuspidalDescriptionForAll : Prop := ∀ {B : Base} (D : Datum B), P2 D
-def GaloisSignForAll : Prop := ∀ {B : Base} (D : Datum B), GaloisSignOfCuspidalDescription D
 end ArtinGalois.CuspidalCohomologyInputs

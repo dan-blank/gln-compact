@@ -61,10 +61,7 @@ def ArchPoly : Prop := Tree → ∀ (k : Fld) [NumberField k] [IsCMField k] (r :
     (Sg : Finset (RamanujanSelberg.Pl k)) (x : ArtinGalois.Pair.Dat k) (S : RamanujanSelberg.RealIsobaricSum k) (s : ℝ), IsDatumOfIsobaricSum Sg r S x → 0 ≤ s →
     WXw T Sg r (fun c u => CcI c.2.1 u ^ s) x ≤ ENNReal.ofReal (C ^ (s + 1) * isobaricArchimedeanConductor S ^ (Kx * s))) ∧
   ∀ S : RamanujanSelberg.RealIsobaricSum k, S.rank = r → isobaricArchimedeanConductor S ≤ C * (ls.map fun l => ‖capelliEigenvalueProduct S l‖).sum
-def ReferenceLevelOfUnimodular : Prop := ArtinGalois.BaseChangeLemmaOfInputs.ConjStd → ArtinGalois.AdelicMeasuresSpectralDensities.Unimod → ArtinGalois.AdelicMeasuresSpectralDensities.PsiLoc → RefLev
 def ConductorBoundOfArtinConductor : Prop := ArtinGalois.BaseChangeLemmaOfInputs.IsArtinConductorExponent → WeilDeligneDictionary.Conductors → CondCar
 def ConfigurationCountOfArtinConductor : Prop := ArtinGalois.BaseChangeLemmaOfInputs.IsArtinConductorExponent → ArtinGalois.BaseChangeLemmaOfInputs.FormOps → ConfCnt
-def XArchCap : Prop := ArchCap
 def XArchPoly : Prop := ArchPoly
-def J : Prop := RefLev → CondCar → ConfCnt → ArchCap → ArchPoly → ArtinGalois.BaseChangeLemmaOfInputs.LevelConductorOfSlices
 end ArtinGalois.AutomorphicHeckeAnalysis.L4

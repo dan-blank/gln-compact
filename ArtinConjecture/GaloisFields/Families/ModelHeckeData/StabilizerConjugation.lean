@@ -19,9 +19,6 @@ lemma act_zero (g : 𝔾 p) : S.act g 0 = S.rot g := by simp [ArtinSoluble.R.Set
 lemma act_inv {h : 𝔾 p} (hh : h ∈ S.F) (j : ZMod p) : S.act h⁻¹ (S.act h j) = j := by
   rw [← S.act_mul (inv_mem hh) hh, inv_mul_cancel, S.act_one]
 
-lemma act_inv' {h : 𝔾 p} (hh : h ∈ S.F) (j : ZMod p) : S.act h (S.act h⁻¹ j) = j := by
-  rw [← S.act_mul hh (inv_mem hh), mul_inv_cancel, S.act_one]
-
 variable {S} (Y : ArtinSoluble.R.Family S)
 
 lemma psi_conj {g h : 𝔾 p} {j : ZMod p} (hg : g ∈ S.kF) (hh : h ∈ S.kF) (hr : S.rot h = j)

@@ -107,14 +107,5 @@ omit h hS hM in
 theorem red_change (w a I n) : Red (algebraMap R S u) ((((D.change (Coeff.red u f S) w).app a).app I).f n) :=
   red_piece (a := D.datum w a) (m := 1) ((Coeff.hat u f S).lives I) ((Coeff.bar u f S).lives I) (red_red I) (by simp) n
 
-theorem lifted (w) : Lifted p (algebraMap R S u) (w ≠ none) (D.change (Coeff.red u f S) w) :=
-  h.lifted_of hS (h.isOver hS w) (red_change w) (hM.sys w)
-
-theorem liftedY (t) : Lifted p (algebraMap R S u) False (D.changeY (Coeff.red u f S) t) :=
-  h.lifted_of hS (fun {_ a} k e hb => (h.isOver hS _ k e hb).quotient (h.isOver hS _ k e hb) (h.shortExact_inc_toCoker _ t)
-      fun I => split_piece ((Coeff.hat u f S).lives I) (D.datum_le t a) rfl rfl (h.split _ a hb I))
-    (fun a I n => red_coker (φ := ((D.inc _ t).app a).app I) (φ' := ((D.inc _ t).app a).app I) (by simp)
-      (red_change (some t) a I n).surj (red_change none a I n)) (hM.Y t)
-
 end Family.Hyp
 end ArtinSoluble.R.Glue

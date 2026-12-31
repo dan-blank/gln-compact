@@ -84,36 +84,4 @@ theorem contDiffOn_Gf (μ : Measure (Matrix.orthogonalGroup (Fin N) ℝ)) [IsFin
   intro n
   exact contDiffOn_parametric_integral₂ μ (Lm_cont g) isOpen_GL isOpen_GL (Lm_GL hg) n hv continuous_const
 
-theorem Gf_rightDerivative_eq_fderiv (μ : Measure (Matrix.orthogonalGroup (Fin N) ℝ)) [IsFiniteMeasure μ] {v : ComplexMatrixSpace₂ N → ℂ}
-    (hv : ContDiffOn ℝ ∞ v (GLs N)) {g : ComplexMatrixSpace₂ N} (hg : IsUnit g.det) (Z M : ComplexMatrixSpace₂ N) (hM : M ∈ GLs N) :
-    OrthogonalGroupIntegral μ (ArtinGalois.EllipticWhittakerLocal.rightDeriv₂ Z v) g M = fderiv ℝ (OrthogonalGroupIntegral μ v g) M (M * Z) := by
-  obtain ⟨hd, hc⟩ := int_hasFDeriv μ (Lm_cont g) isOpen_GL isOpen_GL (Lm_GL hg) hv
-    (continuous_const (y := (1 : ℂ))) M hM
-  have hI : Integrable (fun y => (1 : ℂ) • (fderiv ℝ v (OrthogonalLeftMulMap g y M)).comp (OrthogonalLeftMulMap g y)) μ := by
-    exact integrableOn_univ.1 (hc.continuousOn.integrableOn_compact isCompact_univ)
-  rw [show fderiv ℝ (OrthogonalGroupIntegral μ v g) M = ∫ y, (1 : ℂ) • (fderiv ℝ v (OrthogonalLeftMulMap g y M)).comp (OrthogonalLeftMulMap g y) ∂μ from by
-      rw [orthogonalAverage_eq_integral μ v g]; exact hd.fderiv]
-  refine Eq.trans ?_ (ContinuousLinearMap.integral_apply hI (M * Z)).symm
-  unfold OrthogonalGroupIntegral
-  refine integral_congr_ae (.of_forall fun o => ?_)
-  have hu : IsUnit (orthogonalToComplexMatrix o * g * M).det := Lm_GL hg o M hM
-  show ArtinGalois.EllipticWhittakerLocal.rightDeriv₂ Z v (orthogonalToComplexMatrix o * g * M) = _
-  rw [show ArtinGalois.EllipticWhittakerLocal.rightDeriv₂ Z v (orthogonalToComplexMatrix o * g * M) = fderiv ℝ v (orthogonalToComplexMatrix o * g * M) (orthogonalToComplexMatrix o * g * M * Z) from if_pos hu,
-    mul_assoc (orthogonalToComplexMatrix o * g) M Z]
-  exact (one_smul ℂ _).symm
-
-theorem contDiffOn_rightDerivative {v : ComplexMatrixSpace₂ N → ℂ} (hv : ContDiffOn ℝ ∞ v (GLs N)) (Z : ComplexMatrixSpace₂ N) :
-    ContDiffOn ℝ ∞ (ArtinGalois.EllipticWhittakerLocal.rightDeriv₂ Z v) (GLs N) := by
-  have hR : ContDiff ℝ ∞ (fun x : ComplexMatrixSpace₂ N => x * Z) :=
-    (LinearMap.toContinuousLinearMap (LinearMap.mulRight ℝ Z)).contDiff
-  have h1 : ContDiffOn ℝ ∞ (fun x => fderiv ℝ v x (x * Z)) (GLs N) :=
-    (hv.fderiv_of_isOpen isOpen_GL (by simp)).clm_apply hR.contDiffOn
-  refine h1.congr fun x hx => ?_
-  simp only [ArtinGalois.EllipticWhittakerLocal.rightDeriv₂, if_pos (show IsUnit x.det from hx)]
-
-theorem contDiffOn_word {v : ComplexMatrixSpace₂ N → ℂ} (hv : ContDiffOn ℝ ∞ v (GLs N)) :
-    ∀ Zs : List (ComplexMatrixSpace₂ N), ContDiffOn ℝ ∞ (ArtinGalois.EllipticWhittakerLocal.word Zs v) (GLs N)
-  | [] => hv
-  | Z :: Zs => contDiffOn_rightDerivative (contDiffOn_word hv Zs) Z
-
 end ArtinGaloisProofs.DerivativeWordDecay

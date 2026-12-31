@@ -54,10 +54,6 @@ theorem Pt.Anti.raise {x : Pt X O} (a : x.Anti) {T} (le : x.T ≤ T) : (x.raise 
 abbrev Gen.raise (y : Gen X) {T} (le : y.x.T ≤ T) : Gen X :=
   ⟨y.Ω, y.V, y.x.raise le, y.x.coef_raise le ▸ y.injective, y.x.coef_raise le ▸ y.axis⟩
 
-theorem Gen.Covers.raise (h : y.Covers S) {T} (le : y.x.T ≤ T) : (y.raise le).Covers S := by
-  refine ⟨h.le.trans le, fun a e => ?_, fun a e => ?_⟩ <;> rw [← SliceDominantTwists.proj_lower h.le (T' := T.lv) le]
-  exacts [h.ker _ e, h.red _ e]
-
 theorem isPrime_axis {G : Type} [CommGroup G] [TopologicalSpace G] [IsFiniteZpModule p G] [IsMulTorsionFree G] (E : Edge p G) :
     (X.𝔓.map (algebraMap X.Λ (E.𝔸 X.Λ))).IsPrime ∧ (X.𝔓.map (algebraMap X.Λ (E.𝔸 X.Λ))).comap (algebraMap _ _) = X.𝔓 := (SliceDominantTwists.axis X E).imp_right And.left
 
@@ -115,13 +111,6 @@ theorem Pt.IsFull.covers {x : Pt X O} (h : x.IsFull Q) (le : S.S ⊆ x.T.S) (a) 
   obtain ⟨n, a, b⟩ := q.c_fixes
   rw [cl_of_mem q.isDeep.isFrob.1, SliceDominantTwists.classToTorus_map_toCl]
   exact D.toT_eq_one_of_inert (fun m => q.not_good (S.good _ m q.notMem_pPlaces).1) (D.N_le_K a) b q.isDeep.isFrob.mem_D
-
-theorem eventually_dominates {x₀ : Pt X O} (a : x₀.Anti) : ∃ (y₁ : Gen X) (e : y₁.x.T = x₀.T), y₁.x.Anti ∧ y₁.Covers ⊥ ∧
-    (∀ r, y₁.x.f r = 0 → (x₀.raise e.ge).f r = 0) ∧ ∀ᶠ y in big X, ∃ le : y₁.x.T ≤ y.x.T, ∀ r, y.x.f r = 0 → (y₁.x.raise le).f r = 0 := by
-  obtain ⟨T, f⟩ := x₀
-  obtain ⟨S, a⟩ := a
-  obtain ⟨y, rfl, b, c⟩ := SliceDominantTwists.exists_generic X (T := T) a.1
-  exact ⟨y, rfl, ⟨S, b⟩, c.mono bot_le, (SliceDominantTwists.From.raise le_rfl a).ker c, eventually_big.2 ⟨S, _, fun _ c le => ⟨le, (b.raise le).ker c⟩⟩⟩
 
 namespace Meas.Laws
 variable (hM : M.Laws)

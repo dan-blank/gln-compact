@@ -39,8 +39,6 @@ theorem append_pairs {J : ℕ} (α : Fin J → ℂ) (qq : Fin J → ℕ) (L : Mu
     congr 1
     exact (Fin.prod_univ_fun_getElem l fun p => g p.1 p.2)
 
-theorem q_cast (v : RamanujanSelberg.Pl k) : ((Ideal.absNorm v.asIdeal : ℕ) : ℂ) = ((RamanujanSelberg.q v : ℝ) : ℂ) := by simp [RamanujanSelberg.q]
-
 theorem place_pow (v : RamanujanSelberg.Pl k) :
     ∃ p j : ℕ, p.Prime ∧ 1 ≤ j ∧ Ideal.absNorm v.asIdeal = p ^ j ∧ (p : 𝓞 k) ∈ v.asIdeal := by
   haveI := v.isMaximal

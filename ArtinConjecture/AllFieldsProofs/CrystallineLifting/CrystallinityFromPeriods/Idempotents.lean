@@ -29,12 +29,6 @@ theorem AreComplementaryIdempotents.mul (h : AreComplementaryIdempotents x₀ x�
 theorem AreComplementaryIdempotents.one (h : AreComplementaryIdempotents x₀ x₁) : x₀ • (1 : Matrix (Fin N) (Fin N) T) + x₁ • 1 = 1 := by
   rw [← add_smul, h.sum, one_smul]
 
-theorem AreComplementaryIdempotents.pow (h : AreComplementaryIdempotents x₀ x₁) (A B : Matrix (Fin N) (Fin N) T) (k : ℕ) :
-    (x₀ • A + x₁ • B) ^ k = x₀ • A ^ k + x₁ • B ^ k := by
-  induction k with
-  | zero => simp only [pow_zero]; exact h.one.symm
-  | succ k ih => rw [pow_succ, ih, h.mul, ← pow_succ, ← pow_succ]
-
 theorem AreComplementaryIdempotents.eq (h : AreComplementaryIdempotents x₀ x₁) (M : Matrix (Fin N) (Fin N) T) : x₀ • M + x₁ • M = M := by
   rw [← add_smul, h.sum, one_smul]
 

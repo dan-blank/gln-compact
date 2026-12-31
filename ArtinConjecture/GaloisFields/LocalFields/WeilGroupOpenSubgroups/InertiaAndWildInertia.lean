@@ -43,16 +43,6 @@ theorem closureSpectralNorm_inv {z : x.Kb} (h : z ≠ 0) : nK x z⁻¹ = (nK x z
 theorem closure_norm_div {a b : x.Kb} (hb : b ≠ 0) : nK x (a / b) = nK x a / nK x b := by
   rw [div_eq_mul_inv, closureSpectralNorm_mul, closureSpectralNorm_inv hb, div_eq_mul_inv]
 
-theorem closure_norm_pow (a : x.Kb) (n : ℕ) : nK x (a ^ n) = nK x a ^ n := by
-  induction n with
-  | zero => simp [closure_norm_one]
-  | succ n ih => rw [pow_succ, closureSpectralNorm_mul, ih, pow_succ]
-
-theorem closure_norm_eq_zero_iff {z : x.Kb} : nK x z = 0 ↔ z = 0 := by
-  constructor
-  · intro h; by_contra h'; exact (closure_norm_pos h').ne' h
-  · rintro rfl; exact closure_norm_zero
-
 theorem closure_norm_add_eq_of_lt {a c : x.Kb} (h : nK x c < nK x a) : nK x (a + c) = nK x a := by
   apply le_antisymm
   · exact (closure_norm_add_le_max a c).trans (max_le le_rfl h.le)
@@ -61,11 +51,6 @@ theorem closure_norm_add_eq_of_lt {a c : x.Kb} (h : nK x c < nK x a) : nK x (a +
     rcases le_max_iff.1 this with h1 | h1
     · exact h1
     · exact absurd h1 (not_le.2 h)
-
-theorem closure_norm_eq_of_sub_lt {a b : x.Kb} (h : nK x (a - b) < nK x a) : nK x b = nK x a := by
-  have := closure_norm_add_eq_of_lt (a := a) (c := -(a - b)) (by rw [closure_norm_neg]; exact h)
-  rwa [neg_sub, add_sub_cancel] at this
-
 
 theorem mul_fst (a b : x.W) (z : x.Kb) : (a * b).1.1 z = a.1.1 (b.1.1 z) := rfl
 
@@ -118,11 +103,6 @@ instance Wild_normal : (Wild x).Normal := ⟨fun a ha g z hz => by
   rw [AlgEquiv.apply_symm_apply] at this
   rw [this]
   exact ha _ (by simpa using hz)⟩
-
-theorem Wild_le : Wild x ≤ Ine x := fun w hw z hz => by
-  by_cases h0 : z = 0
-  · rw [h0, map_zero, sub_zero, closure_norm_zero]; exact one_pos
-  · exact lt_of_lt_of_le (hw z h0) hz
 
 theorem teich {z : x.Kb} (hz : nK x z ≤ 1) :
     ∃ f : ℕ, 0 < f ∧ ∃ ζ : x.Kb, ζ ^ x.q ^ f = ζ ∧ nK x (z - ζ) < 1 := by

@@ -162,10 +162,4 @@ theorem ImportsOrd1.c01 (I : ImportsOrd1 B) : KatzTypeMainConjecture B := by
 theorem theta_xi_of_rankOneKatzMeasure (n : Nodes) (h : B.IsStd) (z : RankOneKatzMeasure B) : KatzTypeMainConjecture B :=
   ImportsOrd1.c01 ⟨B.odd, z, fun s => Zeta.hasCochains h (Typ.good_katz B s) (Typ.isStd_katz h s), n.fe B z, n⟩
 
-theorem thetaXiComparison_and_fixedCoefficients (n : Nodes) (sp : Spec) (fx : FixedZ) (h : B.IsStd) (z : RankOneKatzMeasure B) : ThetaXiComparison B ∧ ThetaXiFixedCoefficients B :=
-  ⟨sp B (theta_xi_of_rankOneKatzMeasure n h z), fx B z (theta_xi_of_rankOneKatzMeasure n h z)⟩
-
-theorem main (n : Nodes) (sp : Spec) (fx : FixedZ) (z : ∀ {p : ℕ} [Fact p.Prime] (B : Base p), B.IsStd → RankOneKatzMeasure B) :
-    Main := fun B h => thetaXiComparison_and_fixedCoefficients n sp fx h (z B h)
-
 end ArtinAllFieldsProofs.C

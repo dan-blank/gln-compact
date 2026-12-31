@@ -48,11 +48,6 @@ theorem isLoc_blockScalarDiagonal (w : RamanujanSelberg.Pl D.K) (k : ℕ) (x : (
     by_cases hk : a.val < k <;> simp [hk]
   · rw [ArtinGaloisProofs.DoubleCosetLeftReps.localComponent_loc_of_ne h, Units.val_one, Matrix.one_apply, dif_neg fun h' => h h'.1]
 
-theorem isLocAt_blockScalarDiagonal (w : RamanujanSelberg.Pl D.K) (k : ℕ) (x : (w.adicCompletion D.K)ˣ) :
-    IsLocAt D w (Matrix.diagonal fun j : Fin D.N => if j.val < k then x.val else 1) (ArtinGaloisProofs.DoubleCosetLeftReps.loc w D.N (dg w k x)) := by
-  rw [← blockScalarDiagonal_val]
-  exact (ArtinGaloisProofs.NebentypusLocalLevels.isLocAt_iff w _ _).2 rfl
-
 theorem loc_gl (w : RamanujanSelberg.Pl D.K) (M : Matrix (Fin D.N) (Fin D.N) (w.adicCompletion D.K)) (h : M.det ≠ 0) :
     ∃ g : GL (Fin D.N) (w.adicCompletion D.K), g.val = M ∧ IsLocAt D w M (ArtinGaloisProofs.DoubleCosetLeftReps.loc w D.N g) := by
   refine ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero M h, rfl, ?_⟩

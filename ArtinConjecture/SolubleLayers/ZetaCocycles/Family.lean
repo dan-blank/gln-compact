@@ -92,11 +92,6 @@ def IsMeas (star : Bool) (S : Set (Place p)) (η : L.toSubgroup →ₜ* ℤ_[p]�
 def meas (star : Bool) (S : Set (Place p)) (η : L.toSubgroup →ₜ* ℤ_[p]ˣ) (γ : L.toSubgroup →ₜ* G) : Iwasawa A G :=
   Classical.epsilon (X.IsMeas star S η γ)
 
-def system [Algebra ℤ_[p] A] (star : Bool) (η : L.toSubgroup →ₜ* ℤ_[p]ˣ) : System L.toSubgroup A where
-  meas S := X.meas star S η (toCl L S)
-  H w := (X.H w).comp
-    (C (algebraMap ℤ_[p] A (η (Classical.epsilon fun φ : L.toSubgroup => w.IsFrob L φ))) * Polynomial.X)
-
 def Shares (X₁ : Family B L₁ A) (r : ℕ → Form → Form → Prop) : Prop :=
   ∀ a, (∀ x ∈ X.pts, x ∈ X₁.pts → (∀ᶠ m in NatHyperfilter, r m (X.π x m) (X₁.π x m)) → x a = 0) → a = 0
 

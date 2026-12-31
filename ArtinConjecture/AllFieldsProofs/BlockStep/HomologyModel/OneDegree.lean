@@ -11,8 +11,6 @@ theorem Small.zero : Small x (0 : M →ₗ[R] N) := Submodule.zero_mem _
 
 theorem Small.add {f g : M →ₗ[R] N} (hf : Small x f) (hg : Small x g) : Small x (f + g) := Submodule.add_mem _ hf hg
 
-theorem Small.sub {f g : M →ₗ[R] N} (hf : Small x f) (hg : Small x g) : Small x (f - g) := Submodule.sub_mem _ hf hg
-
 theorem Small.smul (r : R) {f : M →ₗ[R] N} (hf : Small x f) : Small x (r • f) := Submodule.smul_mem _ r hf
 
 theorem Small.comp_left (g : N →ₗ[R] P) {f : M →ₗ[R] N} (hf : Small x f) : Small x (g ∘ₗ f) := by

@@ -50,12 +50,6 @@ theorem map_subgroupNorm {ρA : Representation ℤ F A} {ρB : Representation �
     e (SubgroupNormMap ρA H x) = SubgroupNormMap ρB H (e x) := by
   simp [subgroupNorm_apply, he]
 
-theorem augmentation_le_ker_subgroupNorm (ρ : Representation ℤ F A) (H : Subgroup F) :
-    Aug ρ H ≤ LinearMap.ker (SubgroupNormMap ρ H) := by
-  refine Submodule.span_le.2 ?_
-  rintro _ ⟨g, hg, x, rfl⟩
-  simp [nm_smul ρ hg x]
-
 theorem aug_le_range (ρ : Representation ℤ F A) (H : Subgroup F) :
     Aug ρ H ≤ LinearMap.range (D1 (ρ.comp H.subtype)) := by
   refine Submodule.span_le.2 ?_

@@ -39,10 +39,6 @@ def InducingCharacterRegular : Prop := ∀ (a : LocalCorrespondence.ArtinMapFami
       ∀ t : y.K ≃+* y.K, (∀ b, t (j.f b) = j.f b) → t ≠ RingEquiv.refl _ →
         ∃ w w' : y.W, ArtinGalois.EllipticPrimeRank.Congr y ϖ' (e - 1) (a y w : y.K) ∧ LocalCorrespondence.LF.deg w = 0 ∧ (a y w' : y.K) = t (a y w) ∧
           χ.ρ w ≠ χ.ρ w'
-def EllipticConductorAssembly : Prop := LocalCorrespondence.All → LocalCorrespondence.LocalDataNonempty → (∀ a ε r, LocalCorrespondence.Natural a ε r) → EllipticEpsilonConductor → EllipticUnramifiedSelfTwist → WeilDeligneClifford → InducingCharacterRegular → EllipticLevelIsSupercuspidal → EllipticParameterPrimeRank
-def E2b : Prop := RankinSelbergFunctionalEquationOddRank → EllipticIsCompactInduction → EllipticLevelIsSupercuspidal → MackeyDiagonalEigenvector → WhittakerOrbitalStep → EllipticEpsilonConductor
 def E2c : Prop := EllipticIsCompactInduction → EllipticUnramifiedSelfTwist
-def E2e : Prop := EllipticEpsilonConductor → InducingCharacterRegular
 def E2d : Prop := WeilDeligneClifford
-def MackeyEigenvectorStatement : Prop := MackeyDiagonalEigenvector
 end ArtinGalois.EllipticWhittakerLocal

@@ -1,4 +1,5 @@
-import ArtinConjecture.GaloisFields.HeckeAlgebras.SmallOperators.CharacterStatement
+import ArtinConjecture.GaloisFields.HeckeAlgebras.SmallOperators.LatticeAndPointsDefs
+import ArtinConjecture.GaloisFields.LFunctions.IsobaricSums.RamakrishnanLemma
 import ArtinConjecture.GaloisFields.LFunctions.InducedDatumComparison.NormCharacters
 import ArtinConjecture.GaloisFields.AutomorphicForms.Twists.SatakeParameters
 import Functoriality.SmallRank.Assembly.CuspForms.Main
@@ -38,14 +39,6 @@ theorem heckeCharacterExtension_det_jFin (v : RamanujanSelberg.Pl K) (g : GL (Fi
 theorem det_jFin_dia (v : RamanujanSelberg.Pl K) (x : (v.adicCompletion K)ˣ) :
     ArtinGaloisProofs.HeckeCharacterExtension₂.Φ (GeneralLinearGroup.det (RamanujanSelberg.finitePlaceEmbedding v (RamanujanSelberg.blockScalarDiagonal (n := 1) 1 x))) = AutomorphicRepresentationsGL.localIdeleEmbedding₂ v x := by
   rw [heckeCharacterExtension_det_jFin, ArtinGaloisProofs.e_tw.det_diagonal_embedding]
-
-def jH (v : RamanujanSelberg.Pl K) : (v.adicCompletion K)ˣ →* AutomorphicRepresentationsGL.IdeleGroup₃ K :=
-  MonoidHom.mk' (AutomorphicRepresentationsGL.localIdeleEmbedding₂ v) fun x y => by
-    have h : RamanujanSelberg.blockScalarDiagonal (n := 1) 1 (x * y) = RamanujanSelberg.blockScalarDiagonal 1 x * RamanujanSelberg.blockScalarDiagonal 1 y := by
-      have := ArtinGaloisProofs.e_tw.diagonal_det_fin_one (RamanujanSelberg.blockScalarDiagonal 1 x * RamanujanSelberg.blockScalarDiagonal 1 y : GL (Fin 1) (v.adicCompletion K))
-      rwa [map_mul, ArtinGaloisProofs.e_tw.det_diagonal_embedding, ArtinGaloisProofs.e_tw.det_diagonal_embedding] at this
-    rw [← det_jFin_dia, h]
-    simp only [map_mul, det_jFin_dia]
 
 section char
 variable {X : AutomorphicRepresentationsGL.IdeleGroup₃ K →* ℂˣ} (hc : Continuous X) (hr : ∀ a, X (AutomorphicRepresentationsGL.principalIdele₂ K a) = 1)
@@ -92,29 +85,6 @@ theorem cc_sat (t : ℝ) : ∀ᶠ v : RamanujanSelberg.Pl K in cofinite, ∀ ϖ,
     push_cast
     ring
   rwa [e]
-
-include hc hr hn in
-theorem triv_of_one : ∀ᶠ v : RamanujanSelberg.Pl K in cofinite, X (AutomorphicRepresentationsGL.localIdeleEmbedding₂ v (ArtinGalois.SmallHeckeOperators.SphericalHeckeElement.ϖ v)) = 1 → ∀ x, X (AutomorphicRepresentationsGL.localIdeleEmbedding₂ v x) = 1 := by
-  filter_upwards [cc_sat hc hr hn 0] with v hv h1 x
-  have hu : ∀ ϖ, RamanujanSelberg.Unif v ϖ → X (jH v ϖ) = 1 := fun ϖ hϖ => by
-    have e := (ArtinGaloisProofs.e_tw.sat_eq (fun e0 => by simpa [ArtinGaloisProofs.HeckeCharacterOfForm.toG] using congrFun e0 1) (hv ϖ hϖ)).symm.trans
-      (ArtinGaloisProofs.e_tw.sat_eq (fun e0 => by simpa [ArtinGaloisProofs.HeckeCharacterOfForm.toG] using congrFun e0 1) (hv _ (unif v)))
-    simp only [Multiset.singleton_inj, Complex.ofReal_zero, zero_mul, Complex.cpow_zero, mul_one] at e
-    exact (Units.ext e).trans h1
-  set ϖ := ArtinGalois.SmallHeckeOperators.SphericalHeckeElement.ϖ v
-  have hne : Valued.v (x : v.adicCompletion K) ≠ 0 := (Valuation.ne_zero_iff _).2 x.ne_zero
-  set k := WithZero.log (Valued.v (x : v.adicCompletion K))
-  have hu2 : RamanujanSelberg.Unif v (ϖ * (ϖ ^ k * x)) := by
-    show Valued.v _ = _
-    rw [Units.val_mul, Units.val_mul, map_mul, map_mul, Units.val_zpow_eq_zpow_val, map_zpow₀,
-      (unif v : Valued.v (ϖ : v.adicCompletion K) = _), ← WithZero.exp_log hne, ← WithZero.exp_zsmul,
-      ← WithZero.exp_add, ← WithZero.exp_add]
-    congr 1
-    simp [k]
-  have h3 := hu _ hu2
-  have h4 : X (jH v ϖ) = 1 := hu _ (unif v)
-  rw [map_mul, map_mul, map_mul, map_mul, map_zpow, map_zpow, h4, _root_.one_zpow, one_mul, one_mul] at h3
-  exact h3
 
 include hc hr hn in
 theorem twist_ex (f : RamanujanSelberg.Form K) (t : ℝ) : ∃ φ : RamanujanSelberg.G K f.n → ℂ, RamanujanSelberg.IsCuspForm φ ∧

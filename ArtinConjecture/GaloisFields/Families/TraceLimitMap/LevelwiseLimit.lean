@@ -51,10 +51,6 @@ def lq (n : ℕ) (V : OpenSubgroup (WeightGroup D × Dg D))
     simp only [MonoidHom.mem_ker, QuotientGroup.mk'_apply]
     exact (QuotientGroup.eq_one_iff g).2 hg)
 
-theorem lq_mk (n : ℕ) (V : OpenSubgroup (WeightGroup D × Dg D))
-    (h : (powMonoidHom (B.p ^ n) : WeightGroup D × Dg D →* WeightGroup D × Dg D).range ≤ V.toSubgroup) (g : WeightGroup D × Dg D) :
-    lq D n V h ((g : WeightDiamondModPow D n) : WeightDiamondModPow D n ⧸ (OpenImageModPow D n V).toSubgroup) = (g : (WeightGroup D × Dg D) ⧸ V.toSubgroup) := rfl
-
 def kap1 (n : ℕ) (V : OpenSubgroup (WeightGroup D × Dg D))
     (h : (powMonoidHom (B.p ^ n) : WeightGroup D × Dg D →* WeightGroup D × Dg D).range ≤ V.toSubgroup) :
     Sbr D c n →+* MonoidAlgebra c.Br ((WeightGroup D × Dg D) ⧸ V.toSubgroup) :=

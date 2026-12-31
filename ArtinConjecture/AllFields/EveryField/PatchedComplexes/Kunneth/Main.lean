@@ -20,12 +20,6 @@ variable {D} {Y Y' Y₁ Y₂ : ArtinAllFields.OperatorCalculus.Cx A} {u : A} {re
 theorem IsFaceOf.mono {Bd Bd' : _ → _ → Prop} {e} (h : D.IsFaceOf x u res op op₁ op₂ Bd e) (le : ∀ T t, Bd' T t → Bd T t) : D.IsFaceOf x u res op op₁ op₂ Bd' e :=
   ⟨h.1, h.2, h.3, fun C _ g u T t k => h.4 C g u T t (le T t k)⟩
 
-theorem IsFace.series {b 𝒵₁ 𝒵₂ e} (h : D.IsFace x u b res op op₁ op₂ 𝒵₁ 𝒵₂ e) {T : D.Ops (n + n') S R} {T₁ : ℕ → D.Ops n S R} {T₂ : ℕ → D.Ops n' S R}
-    (k : ∀ᶠ i in StageUltrafilter₃, (T i).HasBdLoc b (𝒵₁ i) (𝒵₂ i) (Filter.atTop.map fun len => (len, (T₁ · i), (T₂ · i)))) :
-    ∃ len₀, D.IsFaceOf x u res op op₁ op₂ (fun T' t => T' = T ∧ ∃ len ≥ len₀, t = ⟨len, T₁, T₂⟩) e := by
-  obtain ⟨s, m, k⟩ := h.loc T _ k
-  choose len₀ m using fun i => Filter.mem_atTop_sets.1 (Filter.mem_map.1 (m i))
-  exact ⟨len₀, k.mono (by rintro _ _ ⟨e, len, l, rfl⟩; exact ⟨e, .of_forall fun i => m i _ (l i)⟩)⟩
 end Num
 
 namespace Kunneth₂

@@ -25,8 +25,6 @@ theorem isSemisimple_transpose_mulVecLin₄ (A : Matrix (Fin n) (Fin n) ℂ) (h 
   refine Module.End.isSemisimple_of_squarefree_aeval_eq_zero h.minpoly_squarefree ?_
   rw [hL, hT, h0, Matrix.transpose_zero, Matrix.mulVecLin_zero]
 
-theorem deg_mul (u v : x.W) : LocalCorrespondence.LF.deg (u * v) = LocalCorrespondence.LF.deg u + LocalCorrespondence.LF.deg v := rfl
-
 theorem deg_inv (u : x.W) : LocalCorrespondence.LF.deg u⁻¹ = -LocalCorrespondence.LF.deg u := rfl
 
 theorem nrm_inv (w : x.W) : LocalCorrespondence.LF.nrm (1 : ℂ) w * LocalCorrespondence.LF.nrm (1 : ℂ) w⁻¹ = 1 := by

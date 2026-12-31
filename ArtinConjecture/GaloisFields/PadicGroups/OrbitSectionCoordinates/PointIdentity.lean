@@ -40,9 +40,6 @@ theorem Tm_blockTriangular (x : Fin r → Q.x.K) (q : (Fin L → Q.y.K) × Q.Sec
 theorem triangularBlock_diag_eq_one (x : Fin r → Q.x.K) (q : (Fin L → Q.y.K) × Q.SectionCoordinates n r (j - 1)) (a : Fin (n - r)) : Tm Q h j L x q a a = 1 := by
   simp only [Tm, Matrix.map_apply, Yt_diag_eq_one hrj x q a, ArtinGaloisProofs.QuadraticExtensionCoordinates.re_one]
 
-theorem isUnit_det_Tm (x : Fin r → Q.x.K) (q : (Fin L → Q.y.K) × Q.SectionCoordinates n r (j - 1)) : IsUnit (Tm Q h j L x q).det := by
-  rw [Matrix.det_of_isUpperTriangular (Tm_blockTriangular hrj x q)]; simp [triangularBlock_diag_eq_one hrj x q]
-
 omit hrj in
 theorem lowProjection_mul_self : Plo Q n r j * Plo Q n r j = Plo Q n r j := by
   simp only [Plo, Matrix.diagonal_mul_diagonal]; congr 1; funext a; split_ifs <;> simp

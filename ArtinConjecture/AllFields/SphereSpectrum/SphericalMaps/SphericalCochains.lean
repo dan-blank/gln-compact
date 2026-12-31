@@ -124,8 +124,6 @@ structure SphCo (F : Fam p V A) (L : OrientedSphereDiagram p J) (u : J ⥤ K) (b
   nil : ∀ j a, η j [] a = 0
   ex : ∃ g, Sph u (L • F.lift) b e g ∧ ∀ j s, s ≠ [] → ∀ a ∈ F.sub j s, g j (F.of j s a) = η j s a
 
-theorem sphCo_of (F : Fam p V A) (L : OrientedSphereDiagram p J) : F.SphCo L (𝟭 J) (L • F.lift) 0 F.of := ⟨by simp, _, sph_id _, fun _ _ _ _ _ => rfl⟩
-
 namespace SphCo
 variable (h : F.SphCo L u b e η)
 include h
@@ -142,8 +140,6 @@ theorem congr (nil : ∀ j a, θ j [] a = 0) (k : ∀ j s, s ≠ [] → ∀ a �
 theorem comp {v : K ⥤ I} {Z : Cx p I} {c : Lift Z} {e' n g} (k : Sph v b c e' g) (s : e + e' = n := by omega) :
     F.SphCo L (u ⋙ v) c n fun j s a => g _ (η j s a) :=
   let ⟨_, t, l⟩ := h.ex; ⟨fun j a => by rw [h.nil]; exact k.isMap.map_zero _, _, t.comp k s, fun j s n a m => congrArg _ (l j s n a m)⟩
-
-theorem twist (N : OrientedSphereDiagram p K) : F.SphCo (OrientedSphereDiagram.comap u N * L) u (N • b) e η := let ⟨g, t, l⟩ := h.ex; ⟨h.nil, g, by rw [mul_smul]; exact t.twist N, l⟩
 
 theorem pull (k : E.Hom F w π f) : E.SphCo (OrientedSphereDiagram.comap w L) (w ⋙ u) b e fun i s a => η _ (s.map π) (f i s a) :=
   let ⟨g, t, l⟩ := h.ex
@@ -227,12 +223,6 @@ theorem pull' {E : Fam p W D} {f : ∀ j, List W → D j → A j} (k : E.Hom F (
 
 end Spherical
 
-theorem Spherical.of_pull {E : Fam p W D} {f : ∀ j, List W → D j → A j} (k : E.Hom F (𝟭 J) π f) (q : ∀ j, IsQuasiIsomorphism (k.ch j)) (co : F.IsCocycle X.toDg n c)
-    (h : E.Spherical X L n fun j s a => c j (s.map π) (f j s a)) : F.Spherical X L n c :=
-  ⟨co, k.sph.cancel_source (n := -n) q co.isMap (h.sph.congr fun j => ext (M := C j) _ (fun x => F.ev n c j (k.ch j x)) (by simp)
-    (F.ev n c j ∘ₗ k.ch j).map_add fun s z a m => by
-    rw [h.ev_of m, k.chainMap_of₂ m]; exact ((co.ev_of (k.sub j s z a m)).trans (by rw [List.length_map]; rfl)).symm)⟩
-
 theorem IsCochain.spherical (h : F.IsCochain X.toDg n c) : F.Spherical X L (n + 1) fun j s a => cob (c j · a) s :=
   .of_sph (g := fun j x => F.ev n c j (d x)) (Null.sph ⟨fun j => F.ev n c j, by simpa using h.isNat, fun _ _ => (zero_add _).symm⟩)
     fun _ _ l _ m => (h.ev_d m).trans (if_pos l)
@@ -253,15 +243,6 @@ theorem spherical_zero_iff [v : Nonempty V] {T : Act J V} {g : ∀ j, C j → D 
   have m : IsMap (𝟭 J) X.cx Y.cx 0 g := Dg.isMap (u := 𝟭 J) g (fun j a b => h.add j [v.some] rfl a trivial b trivial) fun φ a => h.nat φ [v.some] rfl a trivial
   refine (bar_sph T X).cancel_source (n := 0) (bar_quasiIso T X) m (h.sph.congr fun j x => Eq.symm ?_)
   exact (isCocycle_of_isMap (n := 0) ((bar_sph T X).isMap.comp m) fun j s l a k => congrArg (g j) (((bar_isCocycle T X).ev_of k).trans (if_pos l))).2 j x
-
-theorem spherical_vertices_iff [v : Nonempty W] {T : Act J V} {U : Act J W} (π : W → V) (act : ∀ {i j} (φ : i ⟶ j) x, π (U.act φ x) = T.act φ (π x))
-    {c} (co : (bar T X).IsCocycle Y.toDg n c) : (bar U X).Spherical Y L n (fun j s => c j (s.map π)) ↔ (bar T X).Spherical Y L n c := by
-  have k : (bar U X).Hom (bar T X) (𝟭 J) π fun _ _ a => a := .strict _ act (by simp) (by simp) (fun _ _ _ => rfl) (fun _ _ => rfl) fun _ => .id
-  have := v.map π
-  refine ⟨.of_pull k (fun j => k.isMap.quasiIso_of_comp_of_quasiIso (bar_sph T X).isMap ?_ (bar_quasiIso T X j)) co, fun h => h.pull' k⟩
-  have e := (isCocycle_of_isMap (n := 0) (c := fun _ _ a => a) (k.isMap.comp (bar_sph T X).isMap) fun j s l a m => by
-    rw [k.chainMap_of₂ m]; exact ((bar_isCocycle T X).ev_of trivial).trans (if_pos (by simpa))).2 j
-  exact (funext e).symm ▸ bar_quasiIso U X j
 
 end Fam
 end ArtinAllFields.SphereSpectrum

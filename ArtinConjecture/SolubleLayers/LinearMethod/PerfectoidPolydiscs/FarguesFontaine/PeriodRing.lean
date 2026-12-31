@@ -6,9 +6,6 @@ open C.Rec (Unif)
 variable {p : ℕ} [hp : Fact p.Prime] {K : Type} [NormedField K] [NormedAlgebra ℚ_[p] K] [FiniteDimensional ℚ_[p] K]
   [IsUltrametricDist K] {U : Unif p K} {T : Type} [NormedField T] [IsUltrametricDist T] {r : C.Rec.LF.O K →+* T}
 
-variable (U r) in
-theorem nonempty_per [CharP T p] [PerfectRing T p] : Nonempty (Per U r) := (GaussMonoidRing.exists_per U r).nonempty
-
 variable (U) in
 theorem expand {A I : Type} [CommRing A] (h0 : (p : A) = 0) (hA : ∀ a : A, ∃ b, b ^ p = a) (ρ : C.Rec.LF.O K →+* A) [Fintype I]
     (k : I → K) (a : I → A) {ε : ℝ} (hε : 0 < ε) : ∃ (s : Finset ℤ) (c : ℤ → A),

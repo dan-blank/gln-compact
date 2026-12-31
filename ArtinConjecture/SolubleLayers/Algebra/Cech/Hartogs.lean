@@ -157,10 +157,6 @@ theorem IsQuasiIsoAfterInverting.of_sup {A B : Cx R} {φ : Cx.Hom A B} {T T' : S
     obtain ⟨x, rfl⟩ := (bijective_smul_H (hA · a ha) n).2 x
     exact ⟨b, hb, x, (bijective_smul_H (hB · a ha) n).1 (by simpa [mul_smul] using e)⟩
 
-theorem Cube.IsLocal.bijective_cech {X Y : Cube R Face} (hX : X.IsLocal f) (hY : Y.IsLocal f) {φ : Map X Y}
-    (h : ∀ I, IsQuasiIsoAfterInverting (mon f I) (φ.app I)) (n) : Bijective (φ.cech.H n) :=
-  bijAt_bot.1 (Map.isQuasiIsoAfterInverting_cech (fun I => ((h I).mono le_sup_left).of_sup (hX I) (hY I)) n)
-
 theorem hartogs_lift {K : Cx R} {X : Cube R Face} (κ : Map (const K) X) (hK : ∀ n, Deep f (K.X n))
     (hX : X.IsLocal f) (h : ∀ I, IsQuasiIsoAfterInverting (mon f I) (κ.app I)) {n} (hn : n ≤ 3) : Bijective (κ.lift.H n) := by
   refine hartogs hK hX.deep (fun i => ?_) hn

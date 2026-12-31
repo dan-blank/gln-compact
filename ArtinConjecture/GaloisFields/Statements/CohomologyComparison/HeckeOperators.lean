@@ -98,13 +98,10 @@ def IotaTrH : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B) (W0 : BasicWeigh
     (∀ (u : FiniteAdelicGL₁₁ D) ψp ψ, IsRightTranslationOverRing D U' σp u ψp → IsRightTranslation D U' σ u ψ → ∀ x, CohomologyEndomorphism₂ D U' σ ψ i (e x) = e (InducedCohomologyEnd D U' σp ψp i x)) ∧
     ∀ (hh : RamifiedHeckeFunction D c W0) ψp ψ, IsHeckeElementOperator D U' σp (fun a : c.O => (a : Ql B.p)) hh ψp →
       IsHeckeElementOperator D U' σ (fun a : c.O => B.iC (a : Ql B.p)) hh ψ → ∀ x, CohomologyEndomorphism₂ D U' σ ψ i (e x) = e (InducedCohomologyEnd D U' σp ψp i x)
-def ComplexHeckeComparisonOfOperators : Prop := ProdLevF → CoefficientModuleStable → PhiMod → CohEigQ → OpsPhiU → OpsPhiTR → OpsPhiH → IotaTrH → ComplexHeckeComparison
 def CmpQCofH : Prop := ComplexHeckeComparison → PadicComplexComparison
 def LocIrr : Prop := ∀ (x : LocalCorrespondence.LF) (n : ℕ) (σ : LocalCorrespondence.Irr x n) (Uw : Subgroup (GL (Fin n) x.K)) (W : Submodule ℂ σ.V),
   IsOpen (Uw : Set (GL (Fin n) x.K)) → IsCompact (Uw : Set (GL (Fin n) x.K)) → W ≤ Fix σ Uw → (∀ t Tw, ArtinGalois.CuspidalCohomologyInputs.IsLocalHeckeOperator σ Uw t Tw → ∀ v ∈ W, ∀ h : v ∈ Fix σ Uw, (Tw ⟨v, h⟩ : σ.V) ∈ W) →
   W = ⊥ ∨ W = Fix σ Uw
-def PadicHeckeComparisonOfOperators : Prop := OpsIn2 → GalStabIn → IwasawaCompleteForOpenIdeals → OpenFin → PadicHeckeComparison
-
 def CmpHypS {B : Base} {D : Datum B} {c : Coef B} (n : ℕ) (χ : Arith D) (f : AbstractLevelHeckeAlgebra D c n →+* Ql B.p) : Prop :=
   D.Neat ∧ D.LevelSupportedAwayFromP ∧ IsOfFinOrder χ.μ ∧ (∀ τ, χ.m τ = 0) ∧ χ.Lev n ∧ EvS χ n (f.comp (algebraMap (LevelWeightDiamondAlgebra D c n) (AbstractLevelHeckeAlgebra D c n)))
 def PadicHeckeComparisonAtPoint : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B) (W0 : BasicWeightData D) (C : Cx D c (RamifiedHeckeFunction D c W0)),
@@ -208,9 +205,6 @@ def PhiMatchesHeckeAlgebraAtPoint : Prop := ∀ (B : Base) (D : Datum B) (c : Co
 def ComplexPointComparisonOfOperators : Prop := ProductLevelAtPoint → CoefficientModuleStable → PhiModA → CohomologyEigenspaceAtPoint → PhiMatchesUOperatorsAtPoint → PhiMatchesTOperatorsAtPoint → PhiMatchesHeckeAlgebraAtPoint → IotaTrH → ComplexHeckeComparisonAtPoint
 def ComplexHeckeComparisonOfPoint : Prop := ComplexHeckeComparisonAtPoint → ComplexHeckeComparison
 def PadicPointComparisonOfOperators : Prop := OpsIn2 → GalStabIn → IwasawaCompleteForOpenIdeals → OpenFin → PadicHeckeComparisonAtPoint
-def OccurrenceOfComparison : Prop := PadicHeckeComparisonAtPoint → ComplexHeckeComparisonAtPoint → (∀ {B : Base} (D : Datum B), ArtinGalois.CuspidalCohomologyInputs.P2c D ∧ ArtinGalois.CuspidalCohomologyInputs.BottomDegreeDescription D) → StrongMultiplicityOneHypothesis → LocalCorrespondence.LLC → OccursInAlgebraicCohomology
-def PointCohomologyOfComparison : Prop := PadicHeckeComparisonAtPoint → ComplexHeckeComparisonAtPoint → (∀ {B : Base} (D : Datum B), ArtinGalois.CuspidalCohomologyInputs.P2c D ∧ ArtinGalois.CuspidalCohomologyInputs.BottomDegreeDescription D) → StrongMultiplicityOneHypothesis → LocalCorrespondence.LLC → PtGE
-def PtCuspN : Prop := PadicHeckeComparisonAtPoint → ComplexHeckeComparisonAtPoint → (∀ {B : Base} (D : Datum B), ArtinGalois.CuspidalCohomologyInputs.P2c D ∧ ArtinGalois.CuspidalCohomologyInputs.BottomDegreeDescription D) → StrongMultiplicityOneHypothesis → LocalCorrespondence.LLC → PtCusp
 def CmpHInN : Prop := PadicHeckeComparisonAtPoint → OpsIn2 → CmpHIn
 def HeckeIrreducibleOfComparison : Prop := PadicHeckeComparisonAtPoint → ComplexHeckeComparisonAtPoint → TwistedLocalIntegrality → GelfandKazhdanDuality → (∀ {B : Base} (D : Datum B), ArtinGalois.CuspidalCohomologyInputs.P2c D ∧ ArtinGalois.CuspidalCohomologyInputs.BottomDegreeDescription D) →
   ArtinGalois.ParahoricJacquetModule.OrdinaryEigenspaceLine → ArtinGalois.ParahoricJacquetModule.TwoBlockEigenspaceLine → ArtinGalois.CuspidalCohomologyInputs.GenIn → ArtinGalois.CuspidalCohomologyInputs.FlathFactorisationOpenLevel → StrongMultiplicityOneHypothesis → LocalCorrespondence.LLC → LocIrr → FormPartHeckeIrreducible

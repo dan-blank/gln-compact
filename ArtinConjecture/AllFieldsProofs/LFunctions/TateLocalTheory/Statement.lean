@@ -23,9 +23,4 @@ def HeadTateFE : Prop :=
   ∀ (K : Type) [Field K] [NumberField K] (w : FinitePlaceType K) (c : (w.adicCompletion K)ˣ →* ℂˣ), IsLocallyConstant c →
     (∃ R : RatFunc ℂ, R ≠ 0 ∧ IsGamma w (quasiCharacterFun c) R) ∧ ∀ R R', IsGamma w (quasiCharacterFun c) R → IsGamma w (quasiCharacterFun c) R' → R = R'
 
-def HeadGammaCheck : Prop :=
-  ∀ (K : Type) [Field K] [NumberField K] (w : FinitePlaceType K), ArtinSoluble.X.Katz.selfDual (K := K) {w} = 1 →
-    ∀ᶠ s in far, gamma w (quasiCharacterFun (1 : (w.adicCompletion K)ˣ →* ℂˣ)) s =
-      (1 - (nrm K w : ℂ) ^ (-s)) / (1 - (nrm K w : ℂ) ^ (s - 1))
-
 end ArtinAllFieldsProofs.Z.X

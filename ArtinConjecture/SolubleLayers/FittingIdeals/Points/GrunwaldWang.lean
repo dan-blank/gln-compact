@@ -71,16 +71,6 @@ theorem gw (hL : L ≤ D.K) (hT : IsLevel L T) (n : ℕ) : ∃ Q, D.Further H T 
   obtain ⟨Q, hQ, h⟩ := Aux.grunwald_wang D.p_ne_two (D.K_complex.mono hL) hT n (GrunwaldWangPoints.generates hd hL fun x hx => by simp [Aux.epsMod, hx])
   exact ⟨_, GrunwaldWangPoints.further hH hL ho h𝒜 hQ, h.mono (GrunwaldWangPoints.subset_primesOf _)⟩
 
-theorem onto (hL : L ≤ D.K) (hT : IsLevel L T) :
-    ∃ Q, D.Further H T Q ∧ (∀ w ∈ Q, w.IsDeep D.K) ∧ Aux.Onto L ℤ_[p] T Q := by
-  obtain ⟨𝒜, ho, hd, h𝒜⟩ := hH.dense
-  obtain ⟨Q, hQ, hdeep, h⟩ := Aux.exists_onto D.p_ne_two (D.K_complex.mono hL) hT (GrunwaldWangPoints.generates hd hL fun x hx => mem_epsKer.2 hx)
-  refine ⟨_, GrunwaldWangPoints.further hH hL ho h𝒜 hQ, ?_, h.mono (GrunwaldWangPoints.subset_primesOf _)⟩
-  rintro _ ⟨w, hw, g, hg, rfl⟩
-  obtain ⟨q, hq, ⟨l, hl, rfl⟩, -, hD, -⟩ := hQ.frob w hw
-  have : q.w.IsDeep ⊤ := ⟨(hdeep _ hq).1, fun x hx => (hdeep _ hq).2 ⟨hx.1, hD hx.1⟩⟩
-  exact ((this.smul (g := l) trivial).smul (g := g) trivial).mono le_top
-
 theorem grunwaldWang_anticyclotomic (hT : IsLevel D.Kc T) (n : ℕ) {ι : Type} (v : ι → Place p) (hv : ∀ i, v i ∈ T)
     (hinj : ∀ i j, ∀ g ∈ D.Kc, g • v i = v j → i = j) (hs : ∀ i, D.Good (v i) ∨ v i ∈ pPlaces p)
     (f : ∀ i, ↥((v i).D ⊓ D.K) →ₜ* Multiplicative (ZMod (p ^ n))) :
@@ -131,24 +121,6 @@ theorem _root_.ArtinSoluble.R.Setting.GrunwaldWangPoints.continuous_mod (n : ℕ
   rw [mem_closedBall_zero_iff, PadicInt.norm_le_pow_iff_mem_span_pow, ← PadicInt.ker_toZModPow] at hx
   exact hx.symm
 
-theorem grunwaldWang_inert (hT : IsLevel D.Kc T) (n : ℕ) (hZ : IsStable D.Kc Z) (hZT : Z ⊆ T) (hs : ∀ w ∈ Z, D.Good w ∨ w ∈ pPlaces p) :
-    ∃ (Q : _) (a : D.GK → ZMod (p ^ n)), D.Further H T Q ∧ IsAnticyclotomicChar D.K.toSubgroup D.c Q a ∧
-      (∀ w ∈ T \ Z, ∀ x : D.GK, ↑x ∈ w.D → a x = 0) ∧ ∀ w ∈ Z, ∃ x : D.GK, ↑x ∈ w.D ∧ a x = 1 := by
-  choose f hI hφ using Place.exists_unramChar D.K
-  obtain ⟨Q, a, hQ, ha, h0, h1⟩ := hH.grunwald_wang_at_chosen_places hT n hZ hZT hs (fun v _ x => PadicInt.toZModPow n (f v x).toAdd)
-    (fun v _ => (GrunwaldWangPoints.continuous_mod n).comp (f v).continuous) fun _ _ _ _ => by simp
-  refine ⟨Q, a, hQ, { ha with unram := fun w hw x hx => ?_ }, h0, fun w hw => ?_⟩
-  · by_cases h : w ∈ Z
-    swap; · exact ha.unram w (·.elim h hw) x hx
-    obtain ⟨v, _, g, hg, rfl, e⟩ := h1 w h
-    obtain ⟨x', hx', e'⟩ := GrunwaldWangPoints.exists_conj (p ^ n) (inv_mem hg) x
-    have := hx' v.I (by simpa using Place.mem_I_smul.1 hx)
-    rw [← e' _ a ha, e x' (v.I_le_D this), hI v _ this]; simp
-  · obtain ⟨v, _, g, hg, rfl, e⟩ := h1 w hw
-    obtain ⟨φ, h⟩ := v.exists_isFrob D.K
-    obtain ⟨x', hx', e'⟩ := GrunwaldWangPoints.exists_conj (p ^ n) hg ⟨φ, h.mem⟩
-    exact ⟨x', hx' _ (Place.conj_mem_D_smul.2 h.mem_D), by rw [e' _ a ha, e _ h.mem_D, hφ v _ h]; simp⟩
-
 theorem grunwaldWang_ramified (hT : IsLevel D.Kc T) (n : ℕ) (hZ : IsStable D.Kc Z) (hZT : Z ⊆ T)
     (hs : ∀ w ∈ Z, D.Good w ∧ w.IsMoving ∧ (n = 1 ∨ w.IsDeep D.K)) :
     ∃ (Q : _) (a : D.GK → ZMod (p ^ n)), D.Further H T Q ∧ IsAnticyclotomicChar D.K.toSubgroup D.c (Z ∪ Q) a ∧
@@ -168,15 +140,5 @@ theorem grunwaldWang_ramified (hT : IsLevel D.Kc T) (n : ℕ) (hZ : IsStable D.K
   obtain ⟨x', hx', e'⟩ := GrunwaldWangPoints.exists_conj (p ^ n) hg ⟨τ, D.K_fixed _ ((hs v hv).2.1.toAbsoluteGalois_eq_one_of_mem_inertia hI)⟩
   exact ⟨x', hx' _ (Place.conj_mem_I_smul.2 hI), by rw [e' _ a ha, e _ (v.I_le_D hI)]; simp [hτ]⟩
 
-theorem grunwaldWang_eq_on (hT : IsLevel D.Kc T) (n : ℕ) (hZ : IsStable D.Kc Z) (hZT : Z ⊆ T) (hs : ∀ w ∈ Z, D.Good w ∨ w ∈ pPlaces p)
-    {S : Set (Place p)} {b : D.GK → ZMod (p ^ n)} (hb : IsAnticyclotomicChar D.K.toSubgroup D.c S b) :
-    ∃ (Q : _) (a : D.GK → ZMod (p ^ n)), D.Further H T Q ∧ IsAnticyclotomicChar D.K.toSubgroup D.c (Z ∪ Q) a ∧
-      (∀ w ∈ T \ Z, ∀ x : D.GK, ↑x ∈ w.D → a x = 0) ∧ ∀ w ∈ Z, ∀ x : D.GK, ↑x ∈ w.D → a x = b x := by
-  obtain ⟨Q, a, hQ, ha, h0, h1⟩ := hH.grunwald_wang_at_chosen_places hT n hZ hZT hs (fun v _ x => b ⟨x, x.2.2⟩)
-    (fun v _ => hb.continuous.comp (continuous_subtype_val.subtype_mk _)) fun _ _ x y => hb.map_mul ⟨x, x.2.2⟩ ⟨y, y.2.2⟩
-  refine ⟨Q, a, hQ, ha, h0, fun w hw x hx => ?_⟩
-  obtain ⟨v, _, g, hg, rfl, e⟩ := h1 w hw
-  obtain ⟨x', hx', e'⟩ := GrunwaldWangPoints.exists_conj (p ^ n) (inv_mem hg) x
-  rw [← e' _ a ha, ← e' _ b hb, e x' (hx' v.D (by simpa using Place.mem_D_smul.1 hx))]
 end Plenty
 end ArtinSoluble.R.Setting

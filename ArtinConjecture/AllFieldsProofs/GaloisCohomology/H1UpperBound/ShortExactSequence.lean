@@ -42,10 +42,6 @@ theorem exists_iota {k j : ℕ} {y : ZMod (p ^ (k + j))} (hy : rc k j y = 0) : �
   refine ⟨(t : ZMod (p ^ j)), ?_⟩
   rw [iota_natCast, ← ZMod.natCast_zmod_val y, ht, Nat.cast_mul, Nat.cast_pow]
 
-theorem rc_iota (k j : ℕ) (x : ZMod (p ^ j)) : rc k j (iota k j x) = 0 := by
-  rw [← ZMod.natCast_zmod_val x, iota_natCast, map_mul, map_pow, map_natCast, ← Nat.cast_pow,
-    ZMod.natCast_self, zero_mul]
-
 theorem rc_toZModPow (k j : ℕ) (r : ℤ_[p]) : rc k j (PadicInt.toZModPow (k + j) r) = PadicInt.toZModPow k r := by
   have := congrArg (fun f : ℤ_[p] →+* ZMod (p ^ k) => f r) (PadicInt.zmod_cast_comp_toZModPow k (k + j) (Nat.le_add_right k j))
   simpa using this
@@ -109,9 +105,6 @@ theorem redL_surj (k j : ℕ) : Function.Surjective (redL (p := p) (m := m) k j)
 theorem redL_eq_zero {k j : ℕ} {y : Fin m → ZMod (p ^ (k + j))} (h : redL k j y = 0) : ∃ x, zmodPowInclusionVec k j x = y := by
   choose x hx using fun i => exists_iota (p := p) (k := k) (j := j) (y := y i) (congrFun h i)
   exact ⟨x, funext hx⟩
-
-theorem reduction_zmodPowInclusionVec (k j : ℕ) (x : Fin m → ZMod (p ^ j)) : redL k j (zmodPowInclusionVec k j x) = 0 :=
-  funext fun i => rc_iota k j (x i)
 
 end
 end ArtinGaloisProofs.TorsionH1UpperBound

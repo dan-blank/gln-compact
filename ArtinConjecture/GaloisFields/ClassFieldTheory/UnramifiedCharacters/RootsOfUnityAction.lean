@@ -17,10 +17,6 @@ theorem pow_modEq {R : Type} [Monoid R] (ζ : R) (q m : ℕ) (h : ζ ^ q ^ m = �
     have := hab; unfold Int.ModEq at this; exact_mod_cast this
   rw [← Nat.div_add_mod a m, ← Nat.div_add_mod b m, pow_iter ζ q m h, pow_iter ζ q m h, h']
 
-theorem pow_root {R : Type} [Monoid R] (ζ : R) (q m N : ℕ) (h : ζ ^ q ^ m = ζ) :
-    (ζ ^ N) ^ q ^ m = ζ ^ N := by
-  rw [← pow_mul, mul_comm, pow_mul, h]
-
 theorem toNat_emod (k : ℤ) (m : ℕ) (hm : 0 < m) : (((k % m).toNat : ℕ) : ℤ) ≡ k [ZMOD m] := by
   have h0 : 0 ≤ k % (m : ℤ) := Int.emod_nonneg k (by exact_mod_cast hm.ne')
   rw [Int.toNat_of_nonneg h0]

@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.HidaSlices.Slices
+import ArtinConjecture.GaloisFields.Statements.HidaSlices.HidaFactors
 import ArtinConjecture.GaloisFields.Families.Bases.CoefficientRingNorms
 import ArtinConjecture.GaloisFields.Families.IwasawaAlgebras.FiniteOrderFactorization
 set_option autoImplicit false

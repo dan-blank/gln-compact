@@ -82,14 +82,6 @@ def actHomeomorph (γ : GL J E) : (J → Af E) ≃ₜ (J → Af E) :=
 theorem diagonalEmbedding_mulVec (A : Matrix J J E) (l) : dg (A *ᵥ l) = A.map (algebraMap E (Af E)) *ᵥ dg l :=
   funext ((algebraMap E (Af E)).map_mulVec A l)
 
-theorem pair_act (γ : GL J E) (f y) : idem P * pair f (act P γ y) = idem P * pair (γ⁻¹.val *ᵥ f) y := by
-  simp only [pair_eq, act, diagonalEmbedding_mulVec, dotProduct_mulVec, add_dotProduct, smul_dotProduct, smul_eq_mul, mul_add, ← mul_assoc, idem_sq, idem_c, zero_mul, add_zero]
-
-theorem pair_act' (γ : GL J E) (f y) : idem Pᶜ * pair f (act P γ y) = idem Pᶜ * pair (f ᵥ* γ.val) y := by
-  rw [← mulVec_transpose]
-  simp only [pair_eq, act, diagonalEmbedding_mulVec, dotProduct_mulVec, add_dotProduct, smul_dotProduct, smul_eq_mul, mul_add, ← mul_assoc, idem_sq, idem_c', zero_mul, zero_add,
-    transpose_map, vecMul_transpose]
-
 variable (P) in
 def lmap (A : Matrix J J E) (y : J → Af E) : J → Af E := idem P • (y ᵥ* A.map (algebraMap E (Af E))) + idem Pᶜ • y
 

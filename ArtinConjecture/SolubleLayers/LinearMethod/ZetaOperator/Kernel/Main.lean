@@ -41,17 +41,6 @@ theorem exists_kernel (hμ : Q.IsEis s Ω μ) (𝔠 : Cut p) : ∃ κ : List (Fr
 theorem lift_closed (h : Q.IsKernel 𝔠 μ κ) {t φ} (a : Good 𝔠 (subs FramedVertex.U t) φ) : cob (lift h.1 · φ) t = 0 :=
   Dual.inj ((Z.K.map_cob _ _ _).trans (h.closed t φ a))
 
-theorem unique (h : Q.IsKernel 𝔠 μ κ) (h' : Q.IsKernel 𝔠 μ κ') :
-    ∃ β, Q.IsCochain 𝔠 (Fintype.card J - 1) β ∧ ∀ t φ, Good 𝔠 (subs FramedVertex.U t) φ → κ' t φ - κ t φ = cob (β · φ) t := by
-  have E := (eqv_lift h'.1).sub (eqv_lift h.1)
-  obtain ⟨g, hg, H⟩ := E.exact_framedVertex (Dual.bijective 𝔠) (fun t φ a => by rw [Z.K.cob_sub, lift_closed h a, lift_closed h' a, sub_self])
-    (E.hyper (fun t φ l => by simp only [lift_deg _ l, sub_self]) fun γ φ a =>
-      sub_eq_zero.2 (Dual.inj (funext fun b => (h'.prod γ φ a b).trans (h.prod γ φ a b).symm)))
-  refine ⟨_, hg.isCochain _, fun t φ a => ?_⟩
-  rw [← Z.K.map_cob, hg.cob_trunc a, ← (H t φ a).1, Nat.sub_add_cancel Fintype.card_pos]
-  split_ifs with l
-  exacts [rfl, by simp [h.deg t l, h'.deg t l]]
-
 theorem lift_eq (h : Q.IsKernel 𝔠 μ κ) (hμ : Q.IsEis s Ω μ) {t φ} (a : Good 𝔠 (subs FramedVertex.U t) φ) (b : Hyper t) :
     lift h.1 t φ = sczechCocycle Q s Ω t φ := sub_eq_zero.1 <|
   ((eqv_lift h.1).sub (eqv_sczechCocycle hμ)).hyper (fun t φ l => by rw [lift_deg _ l, sczechCocycle, ofTup_ne l, sub_self])

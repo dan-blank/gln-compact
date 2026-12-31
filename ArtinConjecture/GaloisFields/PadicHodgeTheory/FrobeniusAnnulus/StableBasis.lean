@@ -19,8 +19,6 @@ def Fin178b : Prop := ∀ z : Fl p, IsZeta z → ∀ G' : Subgroup (Γ p), G'.No
     ∀ γ ∈ U, ∃ A : Matrix (Fin n) (Fin n) (Fl p), (∀ i j, A i j ∈ OE (p := p)) ∧
       (∀ i, σF γ (b i) = ∑ j, A i j * b j) ∧ ∀ i j, piT z ∣ A i j - if i = j then 1 else 0
 
-def Gap178k2 : Prop := (∀ (q : ℕ) [Fact q.Prime], @GammaSubOneOrderAndInverse q _ ∧ @Eps178 q _ ∧ @Theta178 q _ ∧ @AxSenTateSplitDivisibility q _ ∧
-  @Stab178 q _ ∧ @Fin178b q _) → ∀ (q : ℕ) [Fact q.Prime], @Gap178 q _
 end
 end ArtinGalois.CyclotomicTiltDescent
 namespace ArtinGalois.PadicHodgeTateDualityStatements

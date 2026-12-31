@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.LFunctions.RankinSelbergIntegrals.Smoothing
+import ArtinConjecture.GaloisFields.LFunctions.RankinSelbergIntegrals.FunctionalEquation
 set_option autoImplicit false
 open NumberField IsDedekindDomain MeasureTheory Matrix Filter
 open scoped Classical ComplexConjugate Topology

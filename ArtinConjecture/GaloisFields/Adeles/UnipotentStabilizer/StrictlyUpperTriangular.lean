@@ -116,15 +116,9 @@ theorem two_ne (w : InfinitePlace k) : (2 : w.Completion) ≠ 0 := by
   rw [map_ofNat, map_zero] at this
   exact two_ne_zero this
 
-theorem fst_mul' (x y : RamanujanSelberg.Ad k) : (x * y).1 = x.1 * y.1 := rfl
 theorem snd_mul' (x y : RamanujanSelberg.Ad k) : (x * y).2 = x.2 * y.2 := rfl
-theorem fst_sub' (x y : RamanujanSelberg.Ad k) : (x - y).1 = x.1 - y.1 := rfl
 theorem snd_sub' (x y : RamanujanSelberg.Ad k) : (x - y).2 = x.2 - y.2 := rfl
 theorem fst_neg' (x : RamanujanSelberg.Ad k) : (-x).1 = -x.1 := rfl
-theorem snd_neg' (x : RamanujanSelberg.Ad k) : (-x).2 = -x.2 := rfl
-theorem fst_add' (x y : RamanujanSelberg.Ad k) : (x + y).1 = x.1 + y.1 := rfl
-theorem snd_add' (x y : RamanujanSelberg.Ad k) : (x + y).2 = x.2 + y.2 := rfl
-
 theorem ce (hS : ArtinGalois.BaseChangeLemmaOfInputs.ConjStd) (c : RamanujanSelberg.Ad k ≃+* RamanujanSelberg.Ad k) (hc : ArtinGalois.AutomorphicAnalyticInputs.IsConj c) :
     c ((1, 0) : RamanujanSelberg.Ad k) = (1, 0) := by
   obtain ⟨h1, h2⟩ := hS k c hc

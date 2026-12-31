@@ -1,4 +1,5 @@
-import ArtinConjecture.GaloisFields.TraceFormula.OrbitSum.Reduction
+import ArtinConjecture.GaloisFields.TraceFormula.OrbitSum.Assembly
+import ArtinConjecture.GaloisFields.TraceFormula.OrbitSum.Unfolding
 import ArtinConjecture.GaloisFields.Adeles.Conjugation.Main
 import ArtinConjecture.GaloisFields.Statements.TestFunctions.StandardLocalDatum
 set_option autoImplicit false
@@ -36,7 +37,6 @@ theorem identityOrbitProductDecomposition_of_covolumeOne (ha : UnipotentFundamen
   obtain ⟨e, he'⟩ := he k g N
   obtain ⟨ν, D, hH⟩ := hh k g N e he'
   exact ha k g N e ν D (cInvAll_holds k g) he' hH
-theorem j2_of3 (ha : UnipotentFundamentalDomainIntegral) (he : UnipotentMeasurableCoordinates) (hh : UnipotentHaarCovolumeOne) : ArtinGalois.AutomorphicHeckeAnalysis.Orb2.J2 := j2_of (identityOrbitProductDecomposition_of_covolumeOne ha he hh) cInvAll_holds
 theorem orbitalDecomposition_assembly (hC : Conv) (hB : Bad) (hO : One) (hR : RankOrbitContribution) (hL : ArtinGalois.AutomorphicHeckeAnalysis.L9.StandardDatumLocalOrbits) :
     ArtinGalois.KA.RelevantOrbitClassification → ArtinGalois.KA.RelevantOrbitMinorIndex → ArtinGalois.AutomorphicHeckeAnalysis.L9.StandardDatumOrbitSum := by
   intro h1 h1d

@@ -1,4 +1,6 @@
-import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.ResidueDiscCovers.StandardCover.LocalSchwartzFunctions
+import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.ResidueDiscCovers.StandardCover.Defs
+import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.KatzMeasures.OrdinaryPlaces
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Zeta.FlippedTypes.LubinTateCovers.UnramifiedClosure
 import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.Adele
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.ExplicitReciprocity.LocalFields.Main
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.ExplicitReciprocity.LubinTate.Dwork
@@ -98,7 +100,6 @@ abbrev grp : Grp k p where
 
 def σ (s : Σ j, Emb p (𝔏.l j).K) : k →+* ℂ := (𝔏.l s.1).σ s.2
 def Q : Set (Pl k) := Set.range fun j => (𝔏.l j).w
-theorem lists : Lists (fun j => (𝔏.l j).toFld) 𝔏.Q := ⟨𝔏.inj, rfl⟩
 @[simp] theorem mem_Q (j) : (𝔏.l j).w ∈ 𝔏.Q := ⟨j, rfl⟩
 
 theorem σ_inj : Injective 𝔏.σ := by
@@ -122,27 +123,6 @@ def q : (k →+* ℂ) → 𝔏.G →+ ℂ_[p] :=
   extend 𝔏.σ (fun s => .mk' (fun x => ((𝔏.l s.1).G.per z (t s.1).v s.2)⁻¹ * (𝔏.l s.1).G.q s.2 (𝔏.pr s.1 x)) fun _ _ => by rw [map_add, C.Rec.Cover.q_add, mul_add]) 0
 theorem q_on (j τ x) : 𝔏.q t ((𝔏.l j).σ τ) x = ((𝔏.l j).G.per z (t j).v τ)⁻¹ * (𝔏.l j).G.q τ (𝔏.pr j x) :=
   DFunLike.congr_fun (𝔏.σ_inj.extend_apply _ _ ⟨j, τ⟩) x
-theorem q_off {s} (h : ¬ ∃ a, 𝔏.σ a = s) : 𝔏.q t s = 0 := extend_apply' _ _ _ h
-
-theorem q_mem (s) : ⇑(𝔏.q t s) ∈ 𝔏.D.hol := by
-  obtain ⟨j, τ, rfl⟩ | h := 𝔏.cases_σ s
-  · rw [funext (𝔏.q_on t j τ)]; exact mul_mem (const_mem trivial) ((𝔏.isMor_factorProj j _).comp_mem (mem_hol ((𝔏.l j).G.q_mem τ)))
-  · rw [𝔏.q_off t h]; exact zero_mem _
-
-theorem q_smul (s) (a : Af k) (x) : 𝔏.q t s (a • x) = padicEmb ι s a * 𝔏.q t s x := by
-  obtain ⟨j, τ, rfl⟩ | h := 𝔏.cases_σ s
-  · rw [q_on, q_on, factorProj_smul, C.Rec.Cover.q_smul, Fld.eq, mul_left_comm]
-  · simp [𝔏.q_off t h]
-
-theorem q_v {Φ} (fit : ∀ j, (t j).Fits Φ) {v} (hv : ∀ j, 𝔏.pr j v = (t j).v) (s) : 𝔏.q t s v = if s ∈ Φ then 0 else padicEmb ι s (idem 𝔏.Q) := by
-  obtain ⟨j, τ, rfl⟩ | h := 𝔏.cases_σ s
-  · rw [q_on, hv, padicEmb_idem_of_induces (ind _ τ), if_pos (𝔏.mem_Q j)]
-    split_ifs with h <;> rw [fit j] at h
-    · obtain ⟨i, rfl⟩ := h
-      exact mul_eq_zero_of_right _ (by simpa using (t j).base.zeros.zero i 1)
-    · simp [C.Rec.Cover.per, (t j).base.ne τ h]
-  · simp [𝔏.q_off t h, 𝔏.padicEmb_idem_eq_zero h]
-
 theorem rank (s) (f : 𝔏.G →+ ℂ_[p]) (hf : ⇑f ∈ 𝔏.D.hol) (e : ∀ a x, f (algebraMap k (Af k) a • x) = ι ((s : k →+* ℂ) a) * f x) : ∃ c, ∀ x, f x = c * 𝔏.q t s x := by
   classical
   replace e (x) : ∀ a : Af k, f (a • x) = padicEmb ι s a * f x := by

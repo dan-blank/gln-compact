@@ -46,11 +46,4 @@ theorem tube_inter (hL : tors L = X.M n) (hL' : tors L' = X.M n) (c : Chart X.ι
 theorem exists_unit_two (hL : tors L = X.M n) (h : IsPol L H) (s : Finset (n → k)) :
     ∃ c : Chart X.ι L, c.H = 2 • H ∧ ∀ x ∈ s, emb X.Φ x ∈ c.tube := unit_aux X hL h s
 
-theorem exists_field (hL : tors L = X.M n) (h : IsPol L H) : ∃ s : Finset (PadicAlgCl p), ∀ e : ℕ,
-    theta L (2 ^ e • H) = Submodule.span ℂ {θ | θ ∈ theta L (2 ^ e • H) ∧ ∀ x, (∃ e : ℕ, 2 ^ e • x ∈ L) →
-      X.j (normalisedValue (2 ^ e • H) θ x) ∈
-        IntermediateField.adjoin ℚ_[p] ((s : Set (PadicAlgCl p)) ∪ {z | ∃ m : ℕ, ¬ p ∣ m ∧ z ^ m = 1})} :=
-  (Good.over_all X.j X.odd (X.goodHyp hL).cm h).exists.imp fun _ hs e =>
-    le_antisymm (hs e) (Submodule.span_le.2 fun _ h => h.1)
-
 end ArtinSoluble.Z.K.CMTypeData

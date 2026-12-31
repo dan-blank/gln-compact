@@ -20,12 +20,6 @@ theorem ofRoots_top (a : Multiset ℂ) (f0 : f ≠ 0) : (ofRoots (a.map (· ^ f)
       natDegree_mul (ne_zero_of_natDegree_gt (n := 0) k.1.ge) (Z.ofRoots_ne_zero _), leadingCoeff_mul, l, k, ih.1, true_and]
     linear_combination z ^ f * ih.2
 
-theorem cc_conj {ω a} (c : IsCC B π ω) (h : π₁.IsConj a π) (n : π₁.N = π.N) : IsCC B π₁ fun g => ω (a * g * a⁻¹) := by
-  refine ⟨⟨c.1.1.comp (IsTopologicalGroup.continuous_conj a).continuousOn fun g => (h.field g).2, by simp [c.1.2],
-    fun x hx y hy => by rw [← c.1.3 _ ((h.field x).2 hx) _ ((h.field y).2 hy), conj_mul], by simp⟩, ?_⟩
-  filter_upwards [Z.PartialLFunctionIdentity.ae_smul c.2, h.frob] with v k e φ f
-  rw [k a _ (Z.PartialLFunctionIdentity.frob_smul h.field f), Z.Form.H, e, n]; rfl
-
 variable (B π π₁ v q f) in
 def RootsUp : Prop := ∃ r, r ∣ f ∧ resDeg π₁.G q = resDeg π.G v * r ∧ ∀ z, (π.H B.ι v).eval z = 0 → (π₁.H B.ι q).eval (z ^ r) = 0
 
@@ -77,10 +71,5 @@ variable [IsIso B]
 variable {W : Basic} {L L₁ : LimitField p} [B.Over L.toSubgroup] [B.Over L₁.toSubgroup] {π π₁ : ℕ → Z.Form} {S₀ S₁ : Set (Place p)} {O O₁ : Coef p}
   (h : IsLim B W L π S₀ O) (h₁ : IsLim B W L₁ π₁ S₁ O₁)
 include h h₁
-
-theorem cen_conj {a : 𝔾 p} (hL) {a' : ℕ → GQ} (e : a⁻¹ * ofSeq p a' ∈ L₁) (r : ∀ᶠ m in NatHyperfilter, (π₁ m).IsConj (a' m) (π m)) :
-    cen B L₁ π₁ = Ch.conj (cen B L π) a hL :=
-  let ⟨_, l, cc⟩ := h.cen_spec
-  h₁.cen_eq (l.conj a hL a' e) (by filter_upwards [cc, r, h.basic, h₁.basic] with m a b c d using cc_conj a b (d.rank.trans c.rank.symm))
 
 end ArtinSoluble.L.Multivectors.Par

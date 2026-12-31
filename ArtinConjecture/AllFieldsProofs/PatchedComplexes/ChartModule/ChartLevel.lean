@@ -27,14 +27,10 @@ abbrev lvT (j : ι) : Subgroup (LG (wp g) N j) := Loc.iwahoriSubgroupWithDiagona
 variable (N g) in
 abbrev lvM (j : ι) : Subgroup (LG (wp g) N j) := Loc.maxCompact (Fin N) (Fld (wp g) j)
 
-variable (p N g) in
-abbrev ChartIwahoriLevel : Subgroup (GA K N) := iwQ p N g
 variable (N g) in
 abbrev ChartIntermediateLevel : Subgroup (GA K N) := ProductLocalLevel (wp g) (lvT N g)
 variable (N g) in
 abbrev ChartLargeLevel : Subgroup (GA K N) := ProductLocalLevel (wp g) (lvM N g)
-
-theorem JU_eq_JQ_lvU : ChartIwahoriLevel p N g = ProductLocalLevel (wp g) (lvU p N g) := rfl
 
 variable (p N R g) in
 abbrev ChartLevelModule : Type := GA K N ⧸ ProductLocalLevel (wp g) (lvU p N g) →₀ R
@@ -70,16 +66,10 @@ theorem finite_levelU_levelT : Fin' (wp g) (lvU p N g) (lvT N g) := fun j y => L
 theorem finite_levelT_levelT : Fin' (wp g) (lvT N g) (lvT N g) := fun j y => Loc.finite_orbit (isTame_localUnits j) (Loc.iwahori_le_maxCompact (isTame_localUnits j)) le_rfl y
 theorem finTM : Fin' (wp g) (lvT N g) (lvM N g) := fun j y =>
   Loc.finite_orbit (isTame_localUnits j) (Loc.iwahori_le_maxCompact (isTame_localUnits j)) (Loc.iwahori_le_maxCompact (isTame_localUnits j)) y
-theorem finite_levelM_levelT : Fin' (wp g) (lvM N g) (lvT N g) := fun j y => Loc.finite_orbit (isTame_localUnits j) le_rfl le_rfl y
-
 def IsMono (x : GA K N) : Prop := ∀ j, atPlace₂ (wp g j) x ∈ Loc.monomials (Fin N) (Fld (wp g) j)
 
 variable (hw : Function.Injective (wp g))
 include hw
-
-theorem L_single (x a : GA K N) : L p N R g x (Finsupp.single (a : GA K N ⧸ _) 1) =
-    T (wp g) (lvU p N g) hw fun j => Loc.hk R (lvU p N g j) (lvU p N g j) (atPlace₂ (wp g j) x) (Finsupp.single (atPlace₂ (wp g j) a : LG (wp g) N j ⧸ _) 1) :=
-  hecke_single_eq_tensor_local (wp g) hw finite_levelU_levelU x a
 
 theorem L_congr {x y : GA K N} (e : ∀ j, atPlace₂ (wp g j) x = atPlace₂ (wp g j) y) : L p N R g x = L p N R g y :=
   hom_ext (wp g) hw fun a => by simp only [L, hecke_tensor_eq_tensor_local (wp g) hw finite_levelU_levelU, e]

@@ -1,7 +1,7 @@
 import ArtinConjecture.GaloisFields.Statements.RelativeHomology.SimplicialApproximation
 import ArtinConjecture.GaloisFields.Statements.RelativeHomology.Subdivision
 import ArtinConjecture.GaloisFields.Statements.Triangulation.OrderedSubdivision
-import ArtinConjecture.GaloisFields.Statements.TwistedChains.SmallCovering
+import ArtinConjecture.GaloisFields.Statements.TwistedChains.TwistedLatticeIndependence
 set_option autoImplicit false
 open NumberField Matrix MeasureTheory
 open scoped Classical

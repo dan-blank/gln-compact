@@ -37,5 +37,4 @@ def HeckeUnitDistributionFormula : Prop := ∀ (m : ℕ) (F k : Type) [Field F] 
     Q.Bv (ArtinGalois.AutomorphicHeckeAnalysis.SplitWeightDensity.splitCentreMaximalCompactIndicator Q t) σ₁ σ₂ (A * rhoP (Q.x.q : ℝ) α) ∧
     ∀ b : ℂ, Q.Bv (ArtinGalois.AutomorphicHeckeAnalysis.SplitWeightDensity.splitCentreMaximalCompactIndicator Q t) σ₁ σ₂ b → b = A * rhoP (Q.x.q : ℝ) α
 
-def SplitDistributionUnramifiedOfPieces : Prop := KappaNe → DualEx → SatBd → RhoBd → HeckeUnitDistributionFormula → ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedSplitDistribution.SplitDistributionUnramified
 end ArtinGalois.AutomorphicHeckeAnalysis.SplitDistributionPieces

@@ -75,7 +75,6 @@ include h
 theorem isPlain_sol : LocalAtP.IsPlainSolution 0 D.F z.R S z.sol := (LocalAtP.Lo.std.plainSolutionIdeal_le z.s).1 (le_sup_left.trans (h.sol.trans z.val.1))
 theorem eqn {r} (e : (RankInduction₂.blk D 0).Eqn (OO W) z.sol.toLoc r) : r = 0 :=
   ((LocalAtP.Lo.ideal_le_ker z.s).1 (le_sup_right.trans (h.sol.trans z.val.1))).le (Ideal.subset_span e)
-theorem g_w : z.g (RankInduction₂.uT (OO W) D.K _).w = 0 := (congrArg (·.w) z.par_eq).trans (z.eqn h .w)
 theorem rel : RankInduction₂.rel₀ _ _ S ⊔ RankInduction₂.relWt _ _ (RankInduction₂.blk D 0) ≤ RingHom.ker z.g := sup_le (fun _ m => z.val.1 (h.simple.rel m)) <| Ideal.span_le.2 <| by
   rintro _ ⟨v, g, i, k, a, b, rfl⟩
   rw [SetLike.mem_coe, RingHom.mem_ker, map_sub, g_δ, RankInduction₂.epow, g_alg]; exact z.eqn h (.wt v g i k a b)

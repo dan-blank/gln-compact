@@ -153,7 +153,6 @@ def reg : Subring (Circ R) where
     rcases lt_or_ge a 0 with l | l
     exacts [by simp [h a l], by simp [k (b - a) (by omega)]]
 
-theorem mem_reg {f : Circ R} : f ∈ reg R ↔ ∀ a < 0, coeff a f = 0 := Iff.rfl
 theorem single_mem {a : ℤ} (h : 0 ≤ a) (r : R) : single a r ∈ reg R := fun b e => by rw [coeff_single, if_neg (by omega)]
 
 theorem isClosed_reg : IsClosed (reg R : Set (Circ R)) := by

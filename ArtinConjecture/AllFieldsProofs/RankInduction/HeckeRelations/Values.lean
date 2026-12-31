@@ -34,13 +34,6 @@ theorem tr_map {R R' : Type} [CommRing R] [CommRing R'] (φ : R →+* R') (P : D
     simp [Polynomial.map_mul, Polynomial.map_pow, Polynomial.map_add, poly_map, Dat.map]
   | wild v g => simp [Mark.tr, Dat.map, Par.map]
 
-theorem T_map {R R' : Type} [CommRing R] [CommRing R'] (φ : R →+* R') (P : Dat F n R) (S : F.Lev) (g : F.G) :
-    φ (P.T S g) = (P.map φ).T S g := by
-  unfold Dat.T
-  split_ifs
-  · exact tr_map φ P _
-  · exact map_zero φ
-
 theorem trace_toMat {R : Type} [CommRing R] {m : ℕ} (t : Fin m → R) (y : Mat m R) :
     (toMat t y).trace = ∑ i, y i i := by simp [Matrix.trace, toMat_apply]
 

@@ -37,9 +37,6 @@ theorem T_int {n : ℕ} {sp : Prop} (f : grp n sp → ℂ) (hf : f ∈ ArtinGalo
   simp only [map_sum, map_mul, Complex.conj_conj, Finset.mul_sum, Finset.sum_mul, wSU_eq_weylWeightSU]
   exact Finset.sum_congr rfl fun p _ => by ring
 
-theorem pairSize_nonneg {n : ℕ} (p : UnitaryLift.Dom n × UnitaryLift.Dom n) : 0 ≤ dominantPairSize p :=
-  add_nonneg (Finset.sum_nonneg fun i _ => WhittakerFunctionals.Dom.nonneg p.1 i) (Finset.sum_nonneg fun i _ => WhittakerFunctionals.Dom.nonneg p.2 i)
-
 def sig (n : ℕ) : ℝ := ∑' p : UnitaryLift.Dom n × UnitaryLift.Dom n, (1 / 2 : ℝ) ^ dominantPairSize p
 
 theorem sig_nonneg (n : ℕ) : 0 ≤ sig n := tsum_nonneg fun p => zpow_nonneg (by norm_num) _

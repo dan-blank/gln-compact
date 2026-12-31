@@ -197,8 +197,3 @@ theorem main (hB : MackeyCompactInductionSupercuspidal) (hS : SupercuspidalWhitt
   linear_combination key
 
 end ArtinGaloisProofs.DeepPlaceOrthogonality
-
-theorem ArtinGalois.EllipticWhittakerLocal.d7Orth_holds : ArtinGalois.EllipticWhittakerLocal.D7Orth := by
-  unfold ArtinGalois.EllipticWhittakerLocal.D7Orth
-  intro _ hB _ hS hK _ _ _ _ _ _ _ _
-  exact ArtinGaloisProofs.DeepPlaceOrthogonality.main hB hS hK

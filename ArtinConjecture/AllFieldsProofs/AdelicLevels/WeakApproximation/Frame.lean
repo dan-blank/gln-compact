@@ -24,10 +24,6 @@ theorem tensorMatrixAlgEquiv_tmul₄ (A : Type) [CommRing A] [Algebra k A] (a : 
 
 abbrev thA : UnitaryBaseChange.FiniteAdelicAlgebra k (UnitaryBaseChange.MatrixAlgebraWithInvolution₂ n k) ≃ₐ[AutomorphicRepresentationsGL.FiniteAdeles₄ k] Matrix (UnitaryLift.OddUnitaryIndex n) (UnitaryLift.OddUnitaryIndex n) (AutomorphicRepresentationsGL.FiniteAdeles₄ k) := TensorMatrixAlgEquiv₄ n (AutomorphicRepresentationsGL.FiniteAdeles₄ k)
 
-theorem adelicMatrixMap_one_tmul (b : UnitaryBaseChange.MatrixAlgebraWithInvolution₂ n k) :
-    thA ((1 : AutomorphicRepresentationsGL.FiniteAdeles₄ k) ⊗ₜ[k] b) = (b : Matrix (UnitaryLift.OddUnitaryIndex n) (UnitaryLift.OddUnitaryIndex n) k).map (algebraMap k (AutomorphicRepresentationsGL.FiniteAdeles₄ k)) := by
-  rw [thA, tensorMatrixAlgEquiv_tmul₄, one_smul]
-
 theorem alg_star (a : k) : algebraMap k (AutomorphicRepresentationsGL.FiniteAdeles₄ k) (star a) = star (algebraMap k (AutomorphicRepresentationsGL.FiniteAdeles₄ k) a) :=
   ((UnitaryLift.cA k).ext a).symm
 
@@ -53,10 +49,6 @@ instance imM (A : Type) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] 
 theorem continuous_localMatrixEquiv_symm (w : Pl k) : Continuous (psW (n := n) w).symm := by
   have := IsModuleTopology.toContinuousAdd (Fv k w) (UnitaryBaseChange.LocalisedAlgebra (UnitaryBaseChange.MatrixAlgebraWithInvolution₂ n k) w)
   exact IsModuleTopology.continuous_of_linearMap (psW (n := n) w).symm.toLinearMap
-
-theorem continuous_localMatrixEquiv (w : Pl k) : Continuous (psW (n := n) w) := by
-  have := IsModuleTopology.toContinuousAdd (Fv k w) (Matrix (UnitaryLift.OddUnitaryIndex n) (UnitaryLift.OddUnitaryIndex n) (Fv k w))
-  exact IsModuleTopology.continuous_of_linearMap (psW (n := n) w).toLinearMap
 
 theorem localMatrixEquiv_map_ev (w : Pl k) (x : UnitaryBaseChange.FiniteAdelicAlgebra k (UnitaryBaseChange.MatrixAlgebraWithInvolution₂ n k)) :
     psW w (Algebra.TensorProduct.map (DefiniteUnitaryGroup.ev w) (AlgHom.id k (UnitaryBaseChange.MatrixAlgebraWithInvolution₂ n k)) x) = (thA x).map (AutomorphicRepresentationsGL.ev w) := by

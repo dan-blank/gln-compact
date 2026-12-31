@@ -91,9 +91,6 @@ theorem eq_zero_of_forall_three_pow_dvd (x : R3) (h : ∀ k : ℕ, (3 : R3) ^ k 
 def toThreeAdicIntegers : integralFiniteAdeles₈ ℚ →+* R3 :=
   ((ev w3).comp (integralFiniteAdeles₈ ℚ).subtype).codRestrict (w3.adicCompletionIntegers ℚ) fun x => x.2 w3
 
-theorem subtype_comp_toThreeAdicIntegers :
-    (w3.adicCompletionIntegers ℚ).subtype.comp toThreeAdicIntegers = (ev w3).comp (integralFiniteAdeles₈ ℚ).subtype := rfl
-
 theorem free (hM : MinkowskiLevelThreeTorsionFree) : U3Free := by
   intro N γ b hb hfin
   obtain ⟨g, hg, hgb⟩ := Subgroup.mem_map.1 hb

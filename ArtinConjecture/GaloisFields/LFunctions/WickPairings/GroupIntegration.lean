@@ -195,14 +195,6 @@ lemma aux_ad (hx : Cx W c i e₂ Kn Kw) : ∀ (k : ℕ) {X : Type} [TopologicalS
       refine (mul_le_mul_of_nonneg_right hx.wb hb2).trans_eq ?_
       ring
 
-lemma BoundedOnAuxiliaryGroups.lin {X : Type} [TopologicalSpace X] {k : ℕ} {G G' : X → List (Grp B) → ℂ} {b b' : ℝ} (h : BoundedOnAuxiliaryGroups W c i k G b)
-    (h' : BoundedOnAuxiliaryGroups W c i k G' b') (s : ℂ) : BoundedOnAuxiliaryGroups W c i k (fun x gs => s * G x gs + G' x gs) (‖s‖ * b + b') := by
-  intro Y _ x hx ps hl hp
-  obtain ⟨c1, b1⟩ := h Y x hx ps hl hp
-  obtain ⟨c2, b2⟩ := h' Y x hx ps hl hp
-  refine ⟨(continuous_const.mul c1).add c2, fun y => (norm_add_le _ _).trans (add_le_add ?_ (b2 y))⟩
-  rw [norm_mul]; exact mul_le_mul_of_nonneg_left (b1 y) (norm_nonneg _)
-
 lemma aux_lin (hx : Cx W c i e₂ Kn Kw) : ∀ (k : ℕ) {X : Type} [TopologicalSpace X] [FirstCountableTopology X]
     {G G' : X → List (Grp B) → ℂ} {b b' : ℝ}, 0 ≤ b → 0 ≤ b' → BoundedOnAuxiliaryGroups W c i k G b → BoundedOnAuxiliaryGroups W c i k G' b' → ∀ (s : ℂ) (x : X),
     aux W c i e₂ k (fun gs => s * G x gs + G' x gs) = s * aux W c i e₂ k (G x) + aux W c i e₂ k (G' x) := by

@@ -9,8 +9,6 @@ open ArtinSoluble ArtinSoluble.CA Filter Topology Module CMFieldCohomologyBounds
 variable {p : ℕ} [Fact p.Prime] {D : Setting p}
 
 theorem conj_sq : Qb.conj * Qb.conj = 1 := AlgEquiv.ext fun x => Qb.toC.injective (by simp [Qb.toComplex_conj])
-theorem conj_inv : Qb.conj⁻¹ = Qb.conj := inv_eq_of_mul_eq_one_right conj_sq
-
 omit [Fact p.Prime] in
 theorem complexConjugation_eq : complexConjugation p = ofSeq p (fun _ => Qb.conj) := rfl
 

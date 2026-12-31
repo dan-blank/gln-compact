@@ -29,11 +29,6 @@ theorem bd_sh (hax : B.toPlaces.HasBoundedNormMultiplicity) {a : B.P → ℂ} {K
 
 theorem theta_pos (c : Consts) : 0 < c.ϑ := by unfold Consts.ϑ; positivity
 
-theorem theta_le (c : Consts) : c.ϑ ≤ 1 := by
-  unfold Consts.ϑ
-  rw [div_le_one (by positivity)]
-  nlinarith
-
 def IsUniformDataBound (W : TowerWithFamilies B) (c : Consts) (K : ℝ) : Prop :=
   0 ≤ K ∧ (∀ π, B.rank π ≤ c.R → ∀ p, ‖W.dat π p‖ ≤ K * (nm p : ℝ) ^ (-c.ϑ)) ∧
     ∀ p, ‖W.φ p‖ ≤ K * (nm p : ℝ) ^ (-c.ϑ)

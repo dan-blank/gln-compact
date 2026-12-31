@@ -149,9 +149,6 @@ variable {Pa} in
 theorem Imports.at' (H : Pa.Imports) : ∀ {F : Fld E} {S : F.Lev}, S.Full → ∀ (Γ : Type) [CommGroup Γ] [TopologicalSpace Γ] [IsFiniteZpModule p Γ], Pa.ImportsAt S Γ :=
   fun h => H.ample h.ample
 variable {Pa} in
-theorem Imports.katz_mem (H : Pa.Imports) : ∀ {F : Fld E} {S : F.Lev}, S.Full → ∀ g h, (of O g - 1) * (of O h - 1) * Pa.katz S ∈ S.J O ⊔ Ideal.span {(p : Iwasawa O S.LevelClassGroup)} :=
-  fun h => H.ample_mem h.ample
-variable {Pa} in
 theorem Imports.katz_zeta (H : Pa.Imports) : ∀ {F : Fld E} {S : F.Lev}, S.Full → Associated (Pa.katz S) (mapCoeff S.LevelClassGroup (padicIntHom p O) S.zeta) :=
   fun h => H.ample_zeta h.ample
 

@@ -33,8 +33,6 @@ structure IsAct (Δ : Submonoid (GL (Fin N) K)) (A : GL (Fin N) K → M → M) :
   one : ∀ m, A 1 m = m
   mul : ∀ x ∈ Δ, ∀ y ∈ Δ, ∀ m, A (x * y) m = A y (A x m)
 
-def onFun (A : GL (Fin N) K → M → M) (x : GL (Fin N) K) (φ : GL (Fin N) K → M) (a : GL (Fin N) K) : M := A x (φ (a * x⁻¹))
-
 namespace IwahoriModuleEnd
 
 def T (t : GL (Fin N) K) : IwahoriModuleEnd K N := Finsupp.linearCombination ℤ fun c =>

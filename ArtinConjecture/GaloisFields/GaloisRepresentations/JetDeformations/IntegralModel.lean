@@ -89,8 +89,6 @@ theorem max_pow_le {A : Type} [CommRing A] [IsLocalRing A] (I : Ideal A) (hI : F
 
 def IntegralSubring (E : Cf p) : Subring E := (OE E).comap E.val.toRingHom
 
-theorem mem_integralSubring_iff {x : E} : x ∈ IntegralSubring E ↔ (x : Ql p) ∈ OE E := Iff.rfl
-
 theorem integersToField_injective₃ : Function.Injective (toE E) := fun a b h => Subtype.ext (congrArg (fun x : E => (x : Ql p)) h)
 
 theorem integersToField_mem_integralSubring (o : OE E) : toE E o ∈ IntegralSubring E := o.2

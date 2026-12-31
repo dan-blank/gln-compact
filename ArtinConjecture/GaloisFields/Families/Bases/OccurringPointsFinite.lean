@@ -14,8 +14,6 @@ def NullHomotopicMatrices : Submodule T (Matrix (Fin n) (Fin n) T) where
   zero_mem' := ⟨0, 0, by simp⟩
   smul_mem' := fun r U ⟨a, b, h⟩ => ⟨r • a, r • b, by rw [h, smul_add, Matrix.mul_smul, Matrix.smul_mul]⟩
 
-theorem sub_mem_nullHomotopicMatrices_iff {U V : Matrix (Fin n) (Fin n) T} : U - V ∈ NullHomotopicMatrices d e ↔ Hom2 d e U V := Iff.rfl
-
 end gen
 
 variable {B : Base} {D : Datum B} {c : Coef B} (b : Bse D c) {n m l : ℕ} (G : Deg (bT D c) (bT D c) n m l)

@@ -1,6 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.LocalMeans.LocalValues
-import ArtinConjecture.GaloisFields.Statements.GammaFactors.FunctionalEquationHypotheses
-set_option autoImplicit false
-namespace ArtinGalois.AutomorphicHeckeAnalysis.EpsilonProductUnderLanglands
-def XEpsProd9 : Prop := LocalCorrespondence.LLC → ArtinGalois.AutomorphicHeckeAnalysis.Tf.FunctionalEquationPremises → ArtinGalois.AutomorphicHeckeAnalysis.FamilyMeanLocalValue.EpsProd9
-end ArtinGalois.AutomorphicHeckeAnalysis.EpsilonProductUnderLanglands

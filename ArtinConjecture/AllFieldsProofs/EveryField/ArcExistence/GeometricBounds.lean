@@ -62,9 +62,6 @@ def pcS : Subring K⟦X⟧ where
     rintro f ⟨M, L, hM, hL, h⟩
     exact ⟨M, L, hM, hL, fun n => by rw [map_neg, norm_neg]; exact h n⟩
 
-theorem mem_convergentSubring_iff {f : K⟦X⟧} : f ∈ (pcS : Subring K⟦X⟧) ↔ ∃ M L : ℝ, 1 ≤ M ∧ 1 ≤ L ∧ ∀ n, ‖coeff n f‖ ≤ M * L ^ n :=
-  Iff.rfl
-
 theorem mem_geomGrowth_of_norm_coeff_le_one (f : K⟦X⟧) (h : ∀ n, ‖coeff n f‖ ≤ 1) : f ∈ (pcS : Subring K⟦X⟧) :=
   ⟨1, 1, le_rfl, le_rfl, fun n => by simpa using h n⟩
 

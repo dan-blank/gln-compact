@@ -27,9 +27,4 @@ def X3contSt : Prop := ∀ (G : Glob F k) (m r' : ℕ), Odd (m + 1) → 2 * (r' 
       ∃ (d : ℕ) (cf : ℕ → ℂ), ∀ s : ℂ, C' < s.re →
         HasSum (fun n : ℕ => cf n * ((Q.x.q : ℂ) ^ (-s)) ^ n) (Q.InertUnfoldedZetaIntegral (m + 1) (r' + 1) Φ W' s * ((Q.x.q : ℂ) ^ (-s)) ^ d)
 
-def X3fold : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k],
-  InertWhittakerPointwiseFormula (F := F) (k := k) → X3foldSt (F := F) (k := k)
-def X3cont : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], X3contSt (F := F) (k := k)
-def X3b : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k],
-  X3foldSt (F := F) (k := k) → X3contSt (F := F) (k := k) → InertFoldingGammaIdentity (F := F) (k := k)
 end ArtinGalois.EllipticWhittakerLocal

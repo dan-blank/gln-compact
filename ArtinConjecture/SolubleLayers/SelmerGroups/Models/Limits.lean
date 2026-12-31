@@ -81,10 +81,6 @@ theorem top (a : Tends A l f x) (n : ℕ) : ∀ᶠ t in l, f t - x ∈ Ring.jaco
   obtain ⟨N, -, c⟩ := a
   exact (c n).mono fun _ h => Submodule.smul_mono le_rfl le_top h
 
-theorem self_iff [IsLocalRing A] {f : α → A} {x : A} : Tends A l f x ↔ ∀ n : ℕ, ∀ᶠ t in l, f t - x ∈ maximalIdeal A ^ n :=
-  ⟨fun a => by simpa [ringJacobson_eq_maximalIdeal] using a.top,
-    fun a => ⟨⊤, Module.Finite.fg_top, by simpa [ringJacobson_eq_maximalIdeal] using a⟩⟩
-
 end Tends
 
 namespace Model

@@ -693,13 +693,6 @@ variable {O : Type} [CommRing O] {E : Scal O} {R : ArtinLocalAlgebra E.κ} {B : 
 def L' (φ : B →+* R) {Q : Type} (Fq : Q → R) (k : ℤ) (x : MonoidAlgebra (MC.𝕆 B) Q) : R :=
   x.coeff.sum fun q r => Fq q * φ (MC.𝕆.coeff k r)
 
-theorem L'_add (φ : B →+* R) {Q : Type} (Fq : Q → R) (k : ℤ) (x y : MonoidAlgebra (MC.𝕆 B) Q) :
-    L' φ Fq k (x + y) = L' φ Fq k x + L' φ Fq k y := by
-  unfold L'
-  rw [MonoidAlgebra.coeff_add]
-  exact Finsupp.sum_add_index' (fun q => by rw [coeff_zero', map_zero, mul_zero])
-    (fun q r s => by rw [coeff_add', map_add, mul_add])
-
 theorem L'_mapDomain (φ : B →+* R) {Q Q' : Type} (Fq : Q' → R) (k : ℤ) (f : Q → Q') (x : MonoidAlgebra (MC.𝕆 B) Q) :
     L' φ Fq k (MonoidAlgebra.mapDomain f x) = L' φ (Fq ∘ f) k x := by
   unfold L'

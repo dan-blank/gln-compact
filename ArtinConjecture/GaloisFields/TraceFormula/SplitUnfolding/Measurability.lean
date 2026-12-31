@@ -115,8 +115,6 @@ theorem Req_mp (Q : QS G) (r : ℕ) (hK : IsCompactMeasureNormalized Q.D) :
   exact (Measure.measurePreserving_swap).prod (MeasurePreserving.id _)
 
 
-theorem gA_eq_ptG {x : LocalCorrespondence.LF} (D : LocalCorrespondence.Ms x) {r : ℕ} (i : IwasawaIndex x r) : gA D i = ArtinGaloisProofs.SplitLatticeFubini.ptG D i.1 i.2 := Units.ext rfl
-
 theorem sFinite_splitSliceProductMeasure (Q : QS G) (n r : ℕ) : SFinite (Q.SplitSliceProductMeasure n r) := by
   have h1 : SigmaFinite Q.D.dx := inferInstance
   have := ArtinGaloisProofs.a5x_xs2.isAddHaarMeasure_qmeas Q

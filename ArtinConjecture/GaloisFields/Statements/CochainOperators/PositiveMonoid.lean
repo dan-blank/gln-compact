@@ -49,14 +49,6 @@ def IsLeviCentralOperator (U : Subgroup (FiniteAdelicGL₁₁ D)) (ρ : Represen
 end fix
 section nodes3
 variable {B : Base}
-def PositiveAndGaloisOperatorsExist : Prop := ∀ (D : Datum B) (c : Coef B) (W0 : BasicWeightData D) (n : ℕ) (𝔞 : Ideal (LevelWeightDiamondAlgebra D c n)) (cc : ℕ), OpenId 𝔞 → 1 ≤ cc →
-  TwIsAct (DescendedBasicLattice c W0) (LevelWeightDiamondAlgebra D c n ⧸ 𝔞) (fun u : LevelSubgroup D n cc => pPart D u.1) (fun u => inverseNebentypus D c n 𝔞 u.1) →
-  let U := LevelSubgroup D n cc; let ρ := coefficientModuleRep D c W0 n 𝔞 cc
-  (∀ w : RamanujanSelberg.Pl D.K, D.LiesAbovePlaceSet₂ (D.AuxiliaryPlaceSet₂ n) w → (∀ i ≤ B.b + 1, ∃ ψ, IsPositiveDiagonalOperator D U ρ w i (positiveMonoidAction D c W0 n 𝔞) ψ) ∧
-    (∀ i ≤ B.b, ∃ ψ, IsShiftedNegativeDiagonalOperator D U ρ w i (positiveMonoidAction D c W0 n 𝔞) ψ) ∧ ∃ ψ, IsLeviCentralOperator D U ρ w (positiveMonoidAction D c W0 n 𝔞) ψ) ∧
-  (∀ γ (hγ : GalK D γ) (hγ' : GalK D γ⁻¹), (∀ u ∈ U, ∀ a : FiniteAdeleRing (𝓞 D.K) D.K ≃+* FiniteAdeleRing (𝓞 D.K) D.K,
-      (∀ x : D.K, a (algebraMap D.K _ x) = algebraMap D.K _ (gRes D γ hγ x)) → gA D a γ u ∈ U) →
-    ∃ φ, IsGalOpI D c W0 n 𝔞 cc γ hγ hγ' φ)
 def OpHyp (D : Datum B) (c : Coef B) (W0 : BasicWeightData D) (n : ℕ) (𝔞 : Ideal (LevelWeightDiamondAlgebra D c n)) (cc : ℕ) : Prop :=
   OpenId 𝔞 ∧ 1 ≤ cc ∧ TwIsAct (DescendedBasicLattice c W0) (LevelWeightDiamondAlgebra D c n ⧸ 𝔞) (fun u : LevelSubgroup D n cc => pPart D u.1) (fun u => inverseNebentypus D c n 𝔞 u.1)
 def SphericalHeckeOperatorsExist : Prop := ∀ (D : Datum B) (c : Coef B) (W0 : BasicWeightData D) (n : ℕ) (𝔞 : Ideal (LevelWeightDiamondAlgebra D c n)) (cc : ℕ), OpHyp D c W0 n 𝔞 cc →
@@ -72,18 +64,5 @@ def PositiveOperatorsExist : Prop := ∀ (D : Datum B) (c : Coef B) (W0 : BasicW
     let U := LevelSubgroup D n cc; let ρ := coefficientModuleRep D c W0 n 𝔞 cc
     (∀ i ≤ B.b + 1, ∃ ψ, IsPositiveDiagonalOperator D U ρ w i (positiveMonoidAction D c W0 n 𝔞) ψ) ∧
     (∀ i ≤ B.b, ∃ ψ, IsShiftedNegativeDiagonalOperator D U ρ w i (positiveMonoidAction D c W0 n 𝔞) ψ) ∧ ∃ ψ, IsLeviCentralOperator D U ρ w (positiveMonoidAction D c W0 n 𝔞) ψ
-def GaloisOperatorsExist : Prop := ∀ (D : Datum B) (c : Coef B) (W0 : BasicWeightData D) (n : ℕ) (𝔞 : Ideal (LevelWeightDiamondAlgebra D c n)) (cc : ℕ), OpHyp D c W0 n 𝔞 cc →
-  ∀ γ (hγ : GalK D γ) (hγ' : GalK D γ⁻¹), (∀ u ∈ LevelSubgroup D n cc, ∀ a : FiniteAdeleRing (𝓞 D.K) D.K ≃+* FiniteAdeleRing (𝓞 D.K) D.K,
-      (∀ x : D.K, a (algebraMap D.K _ x) = algebraMap D.K _ (gRes D γ hγ x)) → gA D a γ u ∈ LevelSubgroup D n cc) →
-    ∃ φ, IsGalOpI D c W0 n 𝔞 cc γ hγ hγ' φ
-def OpAt (D : Datum B) (c : Coef B) (W0 : BasicWeightData D) (n : ℕ) (𝔞 : Ideal (LevelWeightDiamondAlgebra D c n)) (cc : ℕ) (w : RamanujanSelberg.Pl D.K)
-    (ψ : FuR D (LevelSubgroup D n cc) (coefficientModuleRep D c W0 n 𝔞 cc) ⟶ FuR D (LevelSubgroup D n cc) (coefficientModuleRep D c W0 n 𝔞 cc)) : Prop :=
-  (∃ i, IsTop D _ _ w i ψ) ∨ IsInverseCentralHeckeOperator D _ _ w ψ ∨ (∃ π, IsUpOperator D _ _ w π (normalizedActionOnCoefficients D c W0 n 𝔞 w π) ψ) ∨
-    (∃ i, IsPositiveDiagonalOperator D _ _ w i (positiveMonoidAction D c W0 n 𝔞) ψ) ∨ (∃ i, IsShiftedNegativeDiagonalOperator D _ _ w i (positiveMonoidAction D c W0 n 𝔞) ψ) ∨
-    IsLeviCentralOperator D _ _ w (positiveMonoidAction D c W0 n 𝔞) ψ
-def OperatorsCommuteAcrossPlaces : Prop := ∀ (D : Datum B) (c : Coef B) (W0 : BasicWeightData D) (n : ℕ) (𝔞 : Ideal (LevelWeightDiamondAlgebra D c n)) (cc : ℕ)
-  (ψ ψ' : FuR D (LevelSubgroup D n cc) (coefficientModuleRep D c W0 n 𝔞 cc) ⟶ FuR D (LevelSubgroup D n cc) (coefficientModuleRep D c W0 n 𝔞 cc)) (w : RamanujanSelberg.Pl D.K),
-  OpHyp D c W0 n 𝔞 cc → OpAt D c W0 n 𝔞 cc w ψ →
-  ((∃ w', w' ≠ w ∧ OpAt D c W0 n 𝔞 cc w' ψ') ∨ ∃ hh : RamifiedHeckeFunction D c W0, IsHeckeAlgebraOperator D c W0 n 𝔞 cc hh ψ') → ψ ≫ ψ' = ψ' ≫ ψ
 end nodes3
 end ArtinGalois.Fam

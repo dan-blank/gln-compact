@@ -187,8 +187,6 @@ def onGrp (K : AddSubgroup U) : Subalgebra k (Meas U k) where
   add_mem' a b ψ c z := by simp [a ψ c z, b ψ c z]
   algebraMap_mem' _ ψ c z := by meas [z 0 K.zero_mem]
 
-theorem δ_mem {K : AddSubgroup U} (h : u ∈ K) : δ k u ∈ onGrp k K := fun _ c z => (δ_apply c).trans (z u h)
-
 variable (k) in
 def aug (L : Set U) : Ideal (Meas U k) where
   carrier := {m | ∀ ψ, Continuous ψ → (∀ t ∈ L, Periodic ψ t) → m ψ = 0}
@@ -197,8 +195,6 @@ def aug (L : Set U) : Ideal (Meas U k) where
   smul_mem' _ m a ψ c z := by
     have (y : _) : (m fun x => ψ (x + y)) = 0 := a _ (by fun_prop) fun t h => (z t h).add_const y
     meas [this]
-
-theorem aug_mono {L L' : Set U} (h : L ⊆ L') : aug k L ≤ aug k L' := fun _ a ψ c z => a ψ c fun t m => z t (h m)
 
 variable (k) in
 theorem exists_fin (L : OpenAddSubgroup U) (c : IsCompact C) : ∃ s : Finset U, ∀ m : Meas U k, IsSupportedOnSet C m → m - ∑ a ∈ s, m (cs k L a) • δ k a ∈ aug k L :=

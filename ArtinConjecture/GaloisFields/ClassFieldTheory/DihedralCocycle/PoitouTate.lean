@@ -37,8 +37,6 @@ lemma cmp_cont (v : HeightOneSpectrum (𝓞 k)) : Continuous (cmp (k := k) v) :=
 lemma cmp_prin_eq_units_map (v : HeightOneSpectrum (𝓞 k)) (u : kˣ) :
     cmp v (WeilDeligneTheory.principalIdele₄ k u) = Units.map (algebraMap k (v.adicCompletion k)).toMonoidHom u := Units.ext rfl
 
-lemma cmp_fst (v : HeightOneSpectrum (𝓞 k)) (x) : cmp v (x, 1) = 1 := Units.ext rfl
-
 lemma exists_at (v : HeightOneSpectrum (𝓞 k)) (b : (v.adicCompletion k)ˣ) : ∃ a, WeilDeligneTheory.IsLocalIdeleAtFinitePlace v b a := by
   classical
   obtain ⟨y, hy⟩ := fin_unit (Function.update (fun _ => 1) v (b : v.adicCompletion k))

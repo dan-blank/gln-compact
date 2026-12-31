@@ -45,11 +45,7 @@ def CircleM : Prop :=
 end
 end ArtinGalois.AnnulusStrictnessInputs
 
-namespace ArtinGalois.AnnulusStrictnessInputs
-def AnnulusCohomologyBoundOfStrict : Prop := (∀ (q : ℕ) [Fact q.Prime], Strict q ∧ ContMult q ∧ CircleM q) → ∀ (q : ℕ) [Fact q.Prime], ArtinGalois.AinfAnnulus.AnnulusCohomologyBound q
-end ArtinGalois.AnnulusStrictnessInputs
 namespace ArtinGalois.PadicHodgeTateDualityStatements
 def StrictC : Prop := ∀ (q : ℕ) [Fact q.Prime], ArtinGalois.AnnulusStrictnessInputs.Strict q
 def ContMultC : Prop := ∀ (q : ℕ) [Fact q.Prime], ArtinGalois.AnnulusStrictnessInputs.ContMult q
-def CircleModuleAllPrimes : Prop := ∀ (q : ℕ) [Fact q.Prime], ArtinGalois.AnnulusStrictnessInputs.CircleM q
 end ArtinGalois.PadicHodgeTateDualityStatements

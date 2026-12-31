@@ -47,13 +47,6 @@ lemma ent_prod {ι : Type} (s : Finset ι) (f : ι → ℂ → ℂ) (hf : ∀ i 
     simp only [Finset.prod_insert ha]
     exact ent_mul (hf a (Finset.mem_insert_self a s)) (ih fun i hi => hf i (Finset.mem_insert_of_mem hi))
 
-lemma ent_mprod (m : Multiset (ℂ → ℂ)) (hm : ∀ f ∈ m, Ent f) : Ent (fun z => (m.map fun f => f z).prod) := by
-  induction m using Multiset.induction_on with
-  | empty => simpa using ent_const one_ne_zero
-  | cons a m ih =>
-    simp only [Multiset.map_cons, Multiset.prod_cons]
-    exact ent_mul (hm a (Multiset.mem_cons_self a m)) (ih fun f hf => hm f (Multiset.mem_cons_of_mem hf))
-
 lemma ent_affine {f : ℂ → ℂ} (hf : Ent f) (a b : ℂ) (ha : a ≠ 0) : Ent (fun s => f (a * s + b)) := by
   refine ⟨hf.1.comp ((differentiable_id.const_mul a).add_const b), ?_⟩
   obtain ⟨z, hz⟩ := hf.2

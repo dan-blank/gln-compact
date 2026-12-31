@@ -54,10 +54,6 @@ theorem cont_comp {H H' : Subgroup G} {𝔞 : Ideal R} {ρ : Rep n R} (hc : Cont
 theorem cont_mono {H H' : Subgroup G} {𝔞 : Ideal R} {ρ : Rep n R} (hc : Cont H 𝔞 ρ) (hle : H' ≤ H) :
     Cont H' 𝔞 ρ := fun N => (hc N).elim fun U hU => ⟨U, hU.1, fun g hg hgH => hU.2 g hg (hle hgH)⟩
 
-theorem cont_ideal {H : Subgroup G} {𝔞 𝔞' : Ideal R} {ρ : Rep n R} (hc : Cont H 𝔞 ρ) (hle : 𝔞 ≤ 𝔞') :
-    Cont H 𝔞' ρ := fun N => (hc N).elim fun U hU =>
-  ⟨U, hU.1, fun g hg hgH i j => Ideal.pow_right_mono hle N (hU.2 g hg hgH i j)⟩
-
 theorem conj_cont (c : G) : ContinuousAt (fun g : G => c⁻¹ * g * c) 1 :=
   ((continuous_const.mul continuous_id).mul continuous_const).continuousAt
 
@@ -93,11 +89,6 @@ theorem op_add (J : Ideal A) (hJ : J * J = ⊥) (x y : Matrix (Fin n) (Fin n) J)
     exact this
   simp only [op_val, add_mul, mul_add, one_mul, mul_one, h0, add_zero]
   rw [add_assoc]; congr 1
-
-theorem op_mk (J : Ideal A) (x : Matrix (Fin n) (Fin n) J) :
-    (op J x).map (Ideal.Quotient.mk J) = 1 := by
-  ext i j
-  simp [op_val, Matrix.add_apply, Matrix.one_apply, Ideal.Quotient.eq_zero_iff_mem.2 (x i j).2]
 
 end op
 end ArtinGaloisProofs.LiftingIterationStep

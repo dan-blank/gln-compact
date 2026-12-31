@@ -14,8 +14,6 @@ theorem valuationPower_mul (a b : ℤ) : ee a * ee b = ee (a + b) := by rw [← 
 theorem valuationPower_le_iff {a b : ℤ} : ee a ≤ ee b ↔ b ≤ a := by rw [WithZero.exp_le_exp]; omega
 theorem ee_lt_one_of_pos {a : ℤ} (h : 0 < a) : ee a < 1 := by
   rw [← valuationPower_zero, WithZero.exp_lt_exp]; omega
-theorem ee_le_one_of_nonneg {a : ℤ} (h : 0 ≤ a) : ee a ≤ 1 := by rw [← valuationPower_zero, valuationPower_le_iff]; exact h
-
 theorem valuation_uniformizer_zpow₃ {ϖ : x.Kˣ} (hu : RamanujanSelberg.Unif x.v ϖ) (a : ℤ) : Valued.v ((ϖ ^ a : x.Kˣ) : x.K) = ee a := by
   rw [Units.val_zpow_eq_zpow_val, map_zpow₀, show Valued.v (ϖ : x.K) = WithZero.exp (-1 : ℤ) from hu,
     ← WithZero.exp_zsmul]
@@ -115,15 +113,7 @@ def dg (d : Fin n → x.Kˣ) : GL (Fin n) x.K where
   inv_val := by rw [Matrix.diagonal_mul_diagonal]; simp
 
 theorem diagonalGL_val₆ (d : Fin n → x.Kˣ) : (dg d).val = Matrix.diagonal fun i => (d i : x.K) := rfl
-theorem diagonalGL_mul₃ (d e : Fin n → x.Kˣ) : dg d * dg e = dg (d * e) := by
-  apply Units.ext; rw [Units.val_mul, diagonalGL_val₆, diagonalGL_val₆, Matrix.diagonal_mul_diagonal]; simp [diagonalGL_val₆]
 theorem diagonalUnit_inv₆ (d : Fin n → x.Kˣ) : (dg d)⁻¹ = dg d⁻¹ := Units.ext rfl
-theorem diagonalGL_comm₅ (d e : Fin n → x.Kˣ) : dg d * dg e = dg e * dg d := by rw [diagonalGL_mul₃, diagonalGL_mul₃, mul_comm]
-theorem conj_diagonalGL_apply (d : Fin n → x.Kˣ) (g : GL (Fin n) x.K) (a b : Fin n) :
-    ((dg d)⁻¹ * g * dg d).val a b = ((d a : x.K))⁻¹ * g.val a b * d b := by
-  rw [Units.val_mul, Units.val_mul, diagonalUnit_inv₆, diagonalGL_val₆, diagonalGL_val₆, Matrix.mul_diagonal, Matrix.diagonal_mul]
-  simp
-
 theorem isOpen_principalCongruenceSubgroup₅ (M : ℕ) {ϖ : x.Kˣ} (hu : RamanujanSelberg.Unif x.v ϖ) :
     IsOpen ((PrincipalCongruenceSubgroup₈ M : Subgroup (GL (Fin n) x.K)) : Set (GL (Fin n) x.K)) := by
   have hS : IsOpen {g : GL (Fin n) x.K | ∀ i j, Valued.v ((g.val - 1) i j * ((ϖ ^ (-(M : ℤ)) : x.Kˣ) : x.K)) ≤ 1} := by

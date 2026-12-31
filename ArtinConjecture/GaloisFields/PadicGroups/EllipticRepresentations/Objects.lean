@@ -64,7 +64,6 @@ def CompactInductionCount : Prop := ∀ (x : LocalCorrespondence.LF) (n : ℕ), 
       (m : ℝ) ≤ C * (x.q : ℝ) ^ (e * n)
 def EllipticInductionAssembly : Prop := EllipticLevelIsSupercuspidal → OnlyCenterCompactIntertwines → MackeyCompactInductionSupercuspidal → EllipticIsCompactInduction → CliffordInducingTypeDimensionBound → IsotypicMultiplicityBound → CompactInductionCount → ArtinGalois.EllipticPrimeRank.E1
 def E1a : Prop := OnlyCenterCompactIntertwines
-def E1d : Prop := CliffordInducingTypeDimensionBound
 def E1b : Prop := OnlyCenterCompactIntertwines → EllipticLevelIsSupercuspidal → MackeyCompactInductionSupercuspidal
 def E1c : Prop := MackeyCompactInductionSupercuspidal → EllipticIsCompactInduction
 def E1e : Prop := OnlyCenterCompactIntertwines → IsotypicMultiplicityBound

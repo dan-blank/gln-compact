@@ -40,40 +40,4 @@ theorem mixed_eq (hf : 2 ≤ f) (cs r) : (T.cm cs r).mixed = range (pl T) := by
 
 variable {T} (U : Cyc K f T)
 
-include U in
-theorem Cyc.induces_iff (u) : Induces X.ι σ (pl T u) ↔ ∃ r, T.τ u r = σ := by
-  refine ⟨fun h => ?_, fun ⟨r, e⟩ => e ▸ induces T u r⟩
-  obtain ⟨-, i, d, hi⟩ := U.completion u
-  obtain ⟨e, c, he⟩ := Ad.exists_extend i d (X.ι.comp σ) fun ε hε => by
-    obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one hε (norm_p (p := p))
-    refine ⟨‖i (p ^ n)‖, norm_pos_iff.2 ((map_ne_zero i).2 (by simp [hp.out.ne_zero])), fun x hx => ?_⟩
-    rw [← U.norm, ← U.norm, hi, hi] at hx
-    exact ((Ad.le_iff_of_one _ (X.ι.comp σ) (Ad.norm_le_one h) _ _).2
-      ((Ad.le_iff_of_one _ (X.ι.comp (T.τ u 0)) (Ad.norm_le_one (induces T u 0)) _ _).1 hx.le)).trans_lt (by simpa using hn)
-  obtain ⟨r, hr⟩ := U.surj ⟨e, RingHom.congr_fun (padic_ext (e.comp (algebraMap _ _)) (algebraMap _ _)
-    (c.comp (continuous_algebraMap _ _)) (continuous_algebraMap _ _))⟩
-  exact ⟨r, RingHom.ext fun x => X.ι.injective ((hi r x).symm.trans ((DFunLike.congr_fun hr _).trans (he x)))⟩
-
-open Classical in
-theorem Cyc.component (u) : ∃ j : Af k →+* K, Continuous j ∧ (∀ r x, U.e r (j x) = padicEmb X.ι (T.τ u r) x) ∧
-    (∀ r x, U.e r (j (algebraMap k _ x)) = X.ι (T.τ u r x)) ∧ (DenseRange fun x => j (algebraMap k _ x)) ∧
-    (∀ S, j (idem S) = if pl T u ∈ S then 1 else 0) ∧
-    ∀ x (m : k), ‖j x‖ ≤ ‖j (algebraMap k _ m)‖ ↔ Valued.v (x (pl T u)) ≤ (pl T u).valuation k m := by
-  obtain ⟨-, i, d, hi⟩ := U.completion u
-  obtain ⟨e, c, he, le, eq⟩ := padicEmb_spec (induces T u 0)
-  obtain ⟨j, hj⟩ : ∃ j : Af k →+* K, ∀ x, U.e 0 (j x) = e (x (pl T u)) :=
-    exists_lift (e.comp ⟨⟨⟨fun x : Af k => x (pl T u), rfl⟩, fun _ _ => rfl⟩, rfl, fun _ _ => rfl⟩) (U.e 0).toRingHom fun x =>
-      ((pl T u).denseRange_algebraMap k).induction_on (p := fun y => e y ∈ range (U.e 0)) (x (pl T u))
-        ((closedEmb _).isClosed_range.preimage c) fun y => ⟨i y, (hi 0 y).trans (he y).symm⟩
-  have ji : ∀ x, j (algebraMap k _ x) = i x := fun x => (U.e 0).injective (((hj _).trans (he x)).trans (hi 0 x).symm)
-  have cj : Continuous j := (closedEmb (U.e 0)).continuous_iff.2 ((Ad.continuous_padicEmb _ _).congr fun x => (eq x).trans (hj x).symm)
-  refine ⟨j, cj, fun r => congrFun (denseRange_algebraMap.equalizer ((closedEmb (U.e r)).continuous.comp cj)
-    (Ad.continuous_padicEmb _ _) (funext fun x => ?_)), by simpa only [ji], by simpa only [ji], fun S => ?_, fun x m => ?_⟩
-  · obtain ⟨e, -, he, -, eq⟩ := padicEmb_spec (induces T u r)
-    simp only [Function.comp, ji, hi, eq]; exact (he x).symm
-  · refine (U.e 0).injective ((hj _).trans ?_)
-    change e (if pl T u ∈ S then 1 else 0) = _
-    split_ifs <;> simp
-  · rw [← U.norm, ← U.norm, hj, hj, le, ← (pl T u).valuedAdicCompletion_eq_valuation' m]; rfl
-
 end ArtinSoluble.C.Zeta.Flip.LubinTateCoverComparison.Fld

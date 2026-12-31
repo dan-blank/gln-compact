@@ -27,8 +27,4 @@ def GLCount2 : Prop := ∀ (p : ℕ) [Fact p.Prime] (d1 : I1) (d2 : I2 d1) (d3 :
     (∀ y y', (∀ w ∉ Sf, w ≠ w₁ → w ≠ w₁' → t y w = t y' w) → y = y') ∧
     (p ^ 2) ^ (p ^ 2 * (e - 2)) ≤ C * ∑ y, ArtinGalois.EllipticPrimeRank.mult e ϖ ψ₀ β (σ y)
 
-def G_gl : Prop := BaseFieldDataClaims → AutomorphicFormsCorrespondence → StepInf → RecLoc → NewVec → UnitaryBaseChange.UnitaryBaseChangeAscent → UnitaryBaseChange.UnitaryBaseChangeDescent → UnitaryBaseChange.UnitaryBasicFacts → UnitaryBaseChange.ExB → ArtinGalois.UnitaryFormCount.BoundedBaseChangeMultiplicity →
-  ArtinGalois.UnitaryFormCount.DCount → GLCount2
-def G_low : Prop := BaseFieldDataClaims → AutomorphicFormsCorrespondence → RecLoc → EllipticIsSupercuspidal → UnramifiedSatakeCompatibility → StepHodgeTateWeights → RegularReciprocity.St.ReciprocityCompatibleEverywhere → CharactersWithLocalConditions.Chebotarev → ArtinGalois.EllipticPrimeRank.E1 → BreakUnit →
-  LemmaB3_2 → GLCount2 → FloorFin → ArtinGalois.BEx.TheoremB0_2V
 end ArtinGalois.AutomorphyLiftingGlobalData

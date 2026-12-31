@@ -1,4 +1,5 @@
-import ArtinConjecture.GaloisFields.Statements.CohomologyModel.WeightSumZero
+import ArtinConjecture.GaloisFields.Statements.CohomologyModel.ZeroExponent
+import ArtinConjecture.GaloisFields.Statements.TotallyComplexFields.GeneralLinearGeometry
 import ArtinConjecture.GaloisFields.AutomorphicForms.IsobaricEigensystems.SystemsAreIsobaric
 set_option autoImplicit false
 set_option maxHeartbeats 800000

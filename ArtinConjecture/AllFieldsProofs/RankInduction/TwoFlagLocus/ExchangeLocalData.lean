@@ -13,8 +13,6 @@ variable {p : ℕ} [Fact p.Prime] {D : Setting p} {k : ℕ} {R R' : Type} [CommR
 def turnLoc {n : ℕ} (ζ : R) (P : Loc D.K n R) : Loc D.K n R :=
   ⟨P.toPar.swap D, P.t, fun v g => unipotentConj P.t (turnMat D ζ P.t v) (P.c v g)⟩
 
-theorem turnLoc_toLoc {n : ℕ} (ζ : R) (P : Sol D.K n R) : (P.turn D ζ).toLoc = turnLoc ζ P.toLoc := rfl
-
 theorem turnMat_map {n : ℕ} (f : R →+* R') (ζ : R) (t : Fin n → R) (v) : (turnMat D ζ t v).map f = turnMat D (f ζ) (f ∘ t) v := by
   ext i k
   simp only [turnMat, Matrix.map_apply, Matrix.add_apply, Matrix.one_apply, Matrix.transpose_apply, Matrix.of_apply]

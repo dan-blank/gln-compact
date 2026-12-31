@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.GaloisRepresentations.LiftsInTowers.Main
+import ArtinConjecture.GaloisFields.GaloisRepresentations.LiftsInTowers.HodgeTateTransfer
 import ArtinConjecture.GaloisFields.Statements.GlobalData.AxisData
 set_option autoImplicit false
 set_option maxHeartbeats 800000

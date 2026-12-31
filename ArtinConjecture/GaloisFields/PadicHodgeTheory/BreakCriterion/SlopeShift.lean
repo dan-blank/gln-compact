@@ -99,47 +99,6 @@ theorem term_facts (P : PadicAlgCl p) (f c0 : ℕ) (hf : 0 < f) (hc : 0 < c0) :
         · exact h
       · intro h; rw [h]; simp
 
-theorem esymm_inv (R : Multiset (PadicAlgCl p)) (i f c0 : ℕ) :
-    (p : PadicAlgCl p) ^ (f * c0) * (R.map (·⁻¹)).esymm i =
-      ((R.powersetCard i).map fun S => (p : PadicAlgCl p) ^ (f * c0) * S.prod⁻¹).sum := by
-  rw [Multiset.esymm, Multiset.powersetCard_map, Multiset.map_map, Multiset.sum_map_mul_left]
-  congr 2
-  refine Multiset.map_congr rfl fun S _ => ?_
-  simp only [Function.comp_apply]
-  exact Multiset.prod_map_inv' S
-
-theorem core (R : Multiset (PadicAlgCl p)) (i f c0 : ℕ) (hf : 0 < f) (hc : 0 < c0) (s : Multiset ℝ)
-    (hs : s = (R.powersetCard i).map fun S => Real.logb p ‖S.prod‖ / f + c0)
-    (h1 : ∀ x ∈ s, 0 ≤ x) (h2 : s.count 0 ≤ 1) :
-    ‖(p : PadicAlgCl p) ^ (f * c0) * (R.map (·⁻¹)).esymm i‖ ≤ 1 ∧
-      (‖(p : PadicAlgCl p) ^ (f * c0) * (R.map (·⁻¹)).esymm i‖ = 1 ↔ (0 : ℝ) ∈ s) := by
-  classical
-  rw [esymm_inv]
-  set M := R.powersetCard i
-  set u : Multiset (PadicAlgCl p) → PadicAlgCl p := fun S => (p : PadicAlgCl p) ^ (f * c0) * S.prod⁻¹
-  set x : Multiset (PadicAlgCl p) → ℝ := fun S => Real.logb p ‖S.prod‖ / f + c0
-  have hT := fun S : Multiset (PadicAlgCl p) => term_facts (p := p) S.prod f c0 hf hc
-  have hx : ∀ S ∈ M, 0 ≤ x S := fun S hS => h1 _ (hs ▸ Multiset.mem_map_of_mem _ hS)
-  have hb : ∀ v ∈ M.map u, ‖v‖ ≤ 1 := by
-    intro v hv
-    obtain ⟨S, hS, rfl⟩ := Multiset.mem_map.1 hv
-    exact (hT S).1 (hx S hS)
-  have hcard : ((M.map u).filter fun v => ‖v‖ = 1).card ≤ 1 := by
-    rw [Multiset.filter_map, Multiset.card_map]
-    refine le_trans (le_of_eq ?_) h2
-    rw [hs, Multiset.count_map]
-    congr 1
-    refine Multiset.filter_congr fun S _ => ?_
-    simp only [Function.comp_apply]
-    rw [(hT S).2, eq_comm]
-  obtain ⟨k1, k2⟩ := ultra_sum (M.map u) hb hcard
-  refine ⟨k1, k2.trans ⟨fun ⟨v, hv, h⟩ => ?_, fun h => ?_⟩⟩
-  · obtain ⟨S, hS, rfl⟩ := Multiset.mem_map.1 hv
-    rw [hs]; exact Multiset.mem_map.2 ⟨S, hS, ((hT S).2.1 h)⟩
-  · rw [hs] at h
-    obtain ⟨S, hS, h⟩ := Multiset.mem_map.1 h
-    exact ⟨u S, Multiset.mem_map_of_mem _ hS, (hT S).2.2 h⟩
-
 theorem core' (Ps : Multiset (PadicAlgCl p)) (f c0 : ℕ) (hf : 0 < f) (hc : 0 < c0) (s : Multiset ℝ)
     (hs : s = Ps.map fun P => Real.logb p ‖P‖ / f + c0)
     (h1 : ∀ x ∈ s, 0 ≤ x) (h2 : s.count 0 ≤ 1) :

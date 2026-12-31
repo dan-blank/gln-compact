@@ -17,8 +17,6 @@ def dualNumberScalingEquiv (a : E) (ha : a ≠ 0) : DualNumber E ≃ₐ[E] DualN
   map_add' := map_add (scale₃ a)
   commutes' x := by ext <;> simp [TrivSqZeroExt.algebraMap_eq_inl]
 
-theorem sclE_apply_eq_scl (a : E) (ha : a ≠ 0) (x : DualNumber E) : dualNumberScalingEquiv a ha x = scale₃ a x := rfl
-
 theorem leftMul_map {A : Type} [CommRing A] [Algebra E A] {m : ℕ} (b : Module.Basis (Fin m) E A)
     (α : A ≃ₐ[E] A) (x : A) :
     Algebra.leftMulMatrix (b.map α.toLinearEquiv) (α x) = Algebra.leftMulMatrix b x := by

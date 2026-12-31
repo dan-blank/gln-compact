@@ -82,9 +82,6 @@ theorem resRC_map_dual (φ : ArchimedeanWeilGroup.RealParameter₃) :
       rw [add_comm (-(↑t * I) : ℂ)]
       exact Multiset.cons_swap _ _ 0
 
-theorem resRC_dual (φ : ArchimedeanWeilGroup.RealParameter₃) :
-    AutomorphicRepresentationsGL.restrictRealParameterToComplex (SymmetricPowerDeduction.Loc.dualP (l := WeilDeligneTheory.locR) φ) = (AutomorphicRepresentationsGL.restrictRealParameterToComplex φ).map fun a => (-a.1, -a.2) := resRC_map_dual φ
-
 theorem norm_cpow_inv (r : ℝ) (hr : 0 < r) (w : ℂ) : ((r⁻¹ : ℝ) : ℂ) ^ w = ((r : ℝ) : ℂ) ^ (-w) := by
   have harg : ((r : ℝ) : ℂ).arg ≠ Real.pi := by
     rw [Complex.arg_ofReal_of_nonneg hr.le]; exact Real.pi_pos.ne

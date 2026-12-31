@@ -35,6 +35,5 @@ def ConjugateFormSatake : Prop := ∀ [CanP], AutomorphicInputs → WeightRingPr
     IsConjugateToralFormPair Y n χ χ' φ φ' → (∀ w, ¬ D'.LiesAbovePlaceSet₂ (↑D'.S0 ∪ D'.AuxiliaryPlaceSet₂ n) w → ArtinGalois.Aut.Unr w φ') ∧
       ∀ w w' : RamanujanSelberg.Pl D'.K, MvP Y.γ w w' → ¬ D'.LiesAbovePlaceSet₂ (↑D'.S0 ∪ D'.AuxiliaryPlaceSet₂ n) w → ∀ a, HasSatakeParameters₂ w φ' a → HasSatakeParameters₂ w' φ a
 
-def FiniteOrderArithmeticWeightZero : Prop := ∀ (B : Base) (D : Datum B) (χ : Arith D), IsOfFinOrder χ.μ → ∀ τ, χ.m τ = 0
 def N_join : Prop := ConjugateFormOrdinary₂ → ConjugateFormBlocks₂ → ConjugateFormLevel₂ → ConjugateFormSatake → ArtinGalois.Fam.F12_zero.ConjugateIsFormOfSameLevel
 end ArtinGalois.Fam.ConjugateForm

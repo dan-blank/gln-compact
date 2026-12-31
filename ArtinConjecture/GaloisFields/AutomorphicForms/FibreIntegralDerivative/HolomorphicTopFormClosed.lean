@@ -14,9 +14,6 @@ def detAlternating : (J → ℂ) [⋀^Fin (Fintype.card J)]→ₗ[ℂ] ℂ :=
   (Matrix.detRowAlternating (n := Fin (Fintype.card J)) (R := ℂ)).compLinearMap
     (LinearMap.funLeft ℂ ℂ (Fintype.equivFin J).symm)
 
-theorem detAlternating_apply (w : Fin (Fintype.card J) → J → ℂ) :
-    detAlternating w = (Matrix.of fun r c => w r ((Fintype.equivFin J).symm c)).det := rfl
-
 def detContinuousAlternating : (J → ℂ) [⋀^Fin (Fintype.card J)]→L[ℝ] ℂ where
   toContinuousMultilinearMap :=
     ⟨(detAlternating (J := J)).toMultilinearMap.restrictScalars ℝ, by

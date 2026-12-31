@@ -28,8 +28,6 @@ structure CriticalWeight (Φ : Finset (K →+* ℂ)) (N : ℕ) where
   homog : ∀ σ i j, (poly σ i j).IsHomogeneous (deg σ)
   deg_eq : ∀ σ, (deg σ : ℤ) = if σ ∈ Φ then ∑ i, (k σ i + i.val) - N * N else -∑ i, (k σ i + i.val)
 
-def IsType (Φ : Finset (K →+* ℂ)) : Prop := ∀ σ, σ ∈ Φ ↔ ComplexEmbedding.conjugate σ ∉ Φ
-
 abbrev Fra (Φ : Finset (K →+* ℂ)) (N : ℕ) : Type := GL (Fin N) K → (Φ → SquareMatrix₂ N ℂ) → ℂ
 
 variable {Φ : Finset (K →+* ℂ)} {N : ℕ} {F δ : Type} [Field F] [Fintype δ] [DecidableEq δ]
@@ -50,8 +48,6 @@ def tens : (∀ σ, SquareMatrix₂ (W.d σ) F) →* Matrix W.δ W.δ F where
 
 def rep : GL (Fin N) K →* Matrix W.δ W.δ ℂ := W.tens.comp (MonoidHom.pi fun σ => (W.ξ σ).comp (GeneralLinearGroup.map σ))
 
-def padic {p : ℕ} [Fact p.Prime] (ι : ℂ →+* ℂ_[p]) (a : FiniteAdelicGeneralLinear₂ K N) : Matrix W.δ W.δ ℂ_[p] := W.tens fun σ =>
-  if σ ∈ Φ then padicEmb ι σ a.val.det ^ N • (W.poly σ).map (ev ι (a.val.map (padicEmb ι σ))) else (W.poly σ).map (ev ι (a⁻¹.val.map (padicEmb ι σ)))
 end CriticalWeight
 
 variable (Φ) in
@@ -78,16 +74,6 @@ structure IsTest (κ : U →* ℂˣ) (φ : SquareMatrix₂ N (FiniteAdeles₈ K)
   compact : HasCompactSupport φ
   eqv : ∀ (u : U) x, φ (x * u.1.val) = κ u * φ x ∧ φ (u.1.val * x) = κ u * φ x
   sing : ∀ x, x.det = 0 → φ x = 0
-
-def HasSeries (V : GL (Fin N) K →* Matrix δ δ ℂ) (H : RamanujanSelberg.Pl K → Polynomial ℂ) (κ : U →* ℂˣ) (φ : SquareMatrix₂ N (FiniteAdeles₈ K) → ℂ) (b : ℂ → ℂ) : Prop :=
-  ∀ η, IsClass (IsComplexCochain V (lev κ)) H η → (∀ (u : U) t a, (κ u : ℂ) • η t (a * u) = η t a) →
-    ∀ ξ : AdelicCochain K N ℂ δ →ₗ[ℂ] ℂ, (∀ θ, IsComplexCochain V (lev κ) θ → ξ (cob θ) = 0) → ∀ F, Series (lev κ) φ η ξ F → F =ᶠ[far] fun s => κ.ker.index * b s * ξ η
-
-def IsTheta (ι : ℂ →+* F) (W : CriticalWeight Φ N) (U : Subgroup (FiniteAdelicGeneralLinear₂ K N)) (φ : SquareMatrix₂ N (FiniteAdeles₈ K) → ℂ) (z : F) (c : Ker K N F W.δ W.δ) : Prop :=
-  ∃ β : Ker K N F W.δ W.δ, β [] = 0 ∧
-    (∀ γ γ' t a a', β (t.map ((γ, γ') * ·)) (iK K N γ * a) (iK K N γ' * a') * (W.rep γ).map ι = (W.rep γ').map ι * β t a a') ∧
-    (∀ u ∈ U, ∀ u' ∈ U, ∀ t a a', β t (a * u) (a' * u') = β t a a') ∧
-    ∀ t a a', t.length = top K N → c t a a' = z • (W.theta φ t a a').map ι + cob β t a a'
 
 structure Model (ι : ℂ →+* F) (W : CriticalWeight Φ N) (L : Level K N F δ) (κ : L.U →* ℂˣ) (H H' : RamanujanSelberg.Pl K → Polynomial ℂ) where
   val : FiniteAdelicGeneralLinear₂ K N → Matrix W.δ δ F

@@ -22,8 +22,6 @@ def InertSplittingEquiv : (Lc g v h N r × X0 g v h N r) ≃ₜ+ KernelCoordinat
     continuous_invFun := ((AddEquiv.ofBijective (Phi g v h N r) ⟨inj_Phi g v h N r, surj_Phi g v h N r⟩).toEquiv.toHomeomorphOfContinuousOpen
       (cont_Phi g v h N r) (open_Phi g v h N r)).symm.continuous }
 
-theorem inertSplittingEquiv_apply (q : Lc g v h N r × X0 g v h N r) : InertSplittingEquiv g v h N r q = Phi g v h N r q := rfl
-
 theorem apply_Phi_eq_apply_snd_of_blind (Gf : KernelCoordinateDomain g N r → ℂ) (hB : IsIndependentOfPlace g v Gf) (q : Lc g v h N r × X0 g v h N r) :
     Gf (Phi g v h N r q) = Gf (q.2 : KernelCoordinateDomain g N r) := by
   have hT : ArtinGalois.AutomorphicHeckeAnalysis.SliceRegularity.PlacesAbove₄ g v = {(g.Qi v h).w} := by

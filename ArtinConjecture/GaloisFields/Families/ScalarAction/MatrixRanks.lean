@@ -44,10 +44,6 @@ theorem c_mul {u v : ∀ i, Matrix (Fin (rk i)) (Fin (rk i)) R} (hu : IsChain d 
 variable {rD : ℕ → ℕ} {dD : ∀ i, Matrix (Fin (rD (i + 1))) (Fin (rD i)) R}
   {f : ∀ i, Matrix (Fin (rk i)) (Fin (rD i)) R} {g : ∀ i, Matrix (Fin (rD i)) (Fin (rk i)) R}
 
-theorem c_fg (hf : ∀ i, d i * f i = f (i + 1) * dD i) (hg : ∀ i, dD i * g i = g (i + 1) * d i) :
-    IsChain d (fun i => f i * g i) := fun i => by
-  simp only; rw [← Matrix.mul_assoc, hf i, Matrix.mul_assoc, hg i, Matrix.mul_assoc]
-
 theorem c_phi (hf : ∀ i, d i * f i = f (i + 1) * dD i) (hg : ∀ i, dD i * g i = g (i + 1) * d i)
     {t : ∀ i, Matrix (Fin (rk i)) (Fin (rk i)) R} (ht : IsChain d t) :
     IsChain dD (fun i => g i * t i * f i) := fun i => by
@@ -235,13 +231,6 @@ theorem tR_tR (hP : C.HasRankPattern σ r) (s t : bT D c) :
   have := tR_mul hP s t
   rw [mul_comm] at this
   exact h_trans (h_symm this) (tR_mul hP t s)
-
-theorem dR_succ_mul_dR_eq_zero (hP : C.HasRankPattern σ r) (i : ℕ) : C.baseChangedDifferential σ r (i + 1) * C.baseChangedDifferential σ r i = 0 := by
-  rw [Cx.baseChangedDifferential, Cx.baseChangedDifferential, matS_mul hP (fun _ hn => ⟨hn i, hn (i+1), hn (i+2)⟩)]
-  simp only [C.dd]
-  ext a b
-  simp only [matrixFamilyInAlgebra, Matrix.zero_apply, dite_eq_ite, ite_self]
-  exact map_zero σ
 
 end pat
 end ArtinGaloisProofs.HomotopyTransferScalarAction

@@ -17,5 +17,4 @@ def CountOps : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B) (W0 : BasicWeig
         (IsForm n χ φ → (∀ i < D.β, Module.finrank (Ql B.p) (UnitPartEigenspace o i) = 0) ∧
           ∀ d, IsLevelFixedDimension φ d → Module.finrank (Ql B.p) (UnitPartEigenspace o D.β) = d) ∧
         (¬ IsForm n χ φ → ∀ i ≤ D.β, Module.finrank (Ql B.p) (UnitPartEigenspace o i) = 0)
-def CountInN4 : Prop := OpsPMF → CountOps → CountIn
 end ArtinGalois.Fam

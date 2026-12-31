@@ -68,13 +68,6 @@ theorem condDeep' (hCD : ArtinGalois.AutomorphicAnalyticInputs.CondDeep) {a : Lo
   exact (hCD a ε r hL x n m e V V' U hn hm he hV.1 hV.2.1 hV.2.2.1 hV.2.2.2 h).1
 end aw
 
-theorem place_ne (k : Type) [Field k] [NumberField k] : Nonempty (RamanujanSelberg.Pl k) := by
-  obtain ⟨M, hM⟩ := Ideal.exists_maximal (𝓞 k)
-  have hb : M ≠ ⊥ := fun h => by
-    have := RingOfIntegers.not_isField k
-    exact this (Ring.isField_iff_maximal_bot.2 (h ▸ hM))
-  exact ⟨⟨M, hM.isPrime, hb⟩⟩
-
 theorem condLoc_of (hD : ArtinGaloisProofs.TensorFunctionalEquation.DeepLoc) (hF : ArtinGaloisProofs.TensorFunctionalEquation.FixLoc) : ArtinGaloisProofs.TensorFunctionalEquation.CondLoc := by
   intro hP
   unfold ArtinGalois.AsaiFamilyMasses.ForallTwistData

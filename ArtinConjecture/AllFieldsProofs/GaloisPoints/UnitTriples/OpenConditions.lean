@@ -27,8 +27,6 @@ def IsAdicContinuous₃ {A : Type} [CommRing A] [IsLocalRing A] {X : Type} [Topo
 section
 variable {A : Type} [CommRing A] [IsLocalRing A] {X X' : Type} [TopologicalSpace X] [TopologicalSpace X'] {M M' : X → A}
 theorem IsAdicContinuous₃.const (a : A) : IsAdicContinuous₃ fun _ : X => a := fun _ => .const _
-theorem IsAdicContinuous₃.add (h : IsAdicContinuous₃ M) (h' : IsAdicContinuous₃ M') : IsAdicContinuous₃ fun x => M x + M' x := fun m => by
-  simpa using (h m).comp₂ (h' m) (· + ·)
 theorem IsAdicContinuous₃.sub (h : IsAdicContinuous₃ M) (h' : IsAdicContinuous₃ M') : IsAdicContinuous₃ fun x => M x - M' x := fun m => by
   simpa using (h m).comp₂ (h' m) (· - ·)
 theorem IsAdicContinuous₃.mul (h : IsAdicContinuous₃ M) (h' : IsAdicContinuous₃ M') : IsAdicContinuous₃ fun x => M x * M' x := fun m => by

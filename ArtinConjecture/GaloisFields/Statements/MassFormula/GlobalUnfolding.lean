@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.MassFormula.GlobalIdentity
+import ArtinConjecture.GaloisFields.Statements.MassFormula.IsotypicProjection
 import ArtinConjecture.GaloisFields.Statements.ThetaSystems.UniformThetaBounds
 set_option autoImplicit false
 set_option linter.unusedVariables false
@@ -122,10 +122,4 @@ def Unr : Prop := Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O 
       PartialAsaiContinuation (base T) Sg 1 π 0 * (∏ v ∈ Sg \ (W0 T Tw n gc).S, weightAtPlace T Tw n gc g Φs Φi τ v) * (((W0 T Tw n gc).Res π : ℝ) : ℂ) =
         c * AsC (W0 T Tw n gc) 1 π 0 * (PartialRankinSelbergResidue (base T) Sg π : ℂ)
 
-def UnfoldingPeriodClaim : Prop := Per
-def UnfoldingNormClaim : Prop := Norm
-def UnfoldingOfThetaBounds : Prop := ArtinGalois.AdelicMeasuresSpectralDensities.Unimod → ArtinGalois.AutomorphicHeckeAnalysis.Sq.ThU → ArtinGalois.AutomorphicHeckeAnalysis.Sq.Bd → ArtinGalois.AutomorphicHeckeAnalysis.Sq.ThetaCuspidality → GlobalUnfoldingIdentity
-def UnfoldingArchimedeanClaim : Prop := Arch
-def UnfoldingUnramifiedClaim : Prop := Unr
-def J : Prop := Per → Norm → GlobalUnfoldingIdentity → Arch → Unr → ArtinGalois.BaseChangeLemmaOfInputs.GlobalIdentityOfResiduePositive
 end ArtinGalois.AutomorphicHeckeAnalysis.MassGlobalUnfolding

@@ -31,8 +31,6 @@ theorem root_range (n : ℕ) (π : PadicAlgCl p) (u : ℂ_[p]) (hn : 0 < n) (hu 
 
 abbrev rt (x : PadicHodge.Fl p) (n : ℕ) : PadicHodge.Fl p := ((frobeniusEquiv (PadicHodge.Fl p) p).symm)^[n] x
 
-theorem tiltRoot_zero₂ (x : PadicHodge.Fl p) : rt x 0 = x := rfl
-
 theorem untilt_tiltRoot_succ_pow (x : PadicHodge.Fl p) (n : ℕ) :
     PreTilt.untilt (rt x (n + 1)) ^ p = PreTilt.untilt (rt x n) := by
   rw [← map_pow, rt, Function.iterate_succ_apply', ← frobenius_def, frobenius_apply_frobeniusEquiv_symm]

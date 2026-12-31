@@ -1,5 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.LevelComparison.IdentityHypotheses
-import ArtinConjecture.GaloisFields.Families.FittingDecomposition.CommutingChainMaps
+import ArtinConjecture.GaloisFields.Families.FittingDecomposition.AbstractIdentity
 set_option autoImplicit false
 open CategoryTheory
 open scoped Classical

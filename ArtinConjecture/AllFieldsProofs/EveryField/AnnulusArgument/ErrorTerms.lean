@@ -14,9 +14,6 @@ variable {p : ℕ} [Fact p.Prime] {n : ℕ} {O B : Type} [CommRing O] [CommRing 
 def yB (y : Matrix (Fin (n + 1)) (Fin (n + 1)) (PowerSeries (ZMod p))) : (Matrix (Fin (n + 1)) (Fin (n + 1)) B) :=
   y.map fun F => evAt β hβ (liftPowerSeriesCoeffwise F)
 
-theorem annulusLift_eq_map_coeffwise (y : Matrix (Fin (n + 1)) (Fin (n + 1)) (PowerSeries (ZMod p))) :
-    yB hβ y = (y.map (liftPowerSeriesCoeffwise (B := B))).map (evAt β hβ) := rfl
-
 theorem matrixLift_sub_one_mem {y : Matrix (Fin (n + 1)) (Fin (n + 1)) (PowerSeries (ZMod p))}
     (hy : y.map PowerSeries.constantCoeff = 1) : EntIn (Ideal.span {β}) (yB hβ y - 1) := by
   intro i k

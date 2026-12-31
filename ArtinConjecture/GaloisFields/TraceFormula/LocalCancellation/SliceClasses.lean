@@ -24,20 +24,6 @@ def SliceSum {k : Fld} [NumberField k] [IsCMField k] {k' L K : Fld} [NumberField
         ∫ x, lift (Sg t.1.1) c.2.1 G x * d t.1.1 x ∂ν t.1.1)
       (∫ x, lift (Sg₀ u) c.2.1 G x * J u x ∂ν₀ u)
 
-def SliceClassCrossIdentity {k : Fld} [NumberField k] [IsCMField k] {k' L K : Fld} [NumberField K] [NumberField L] {hS : Setting k k' L K}
-    (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants) (g : GlobalChoices k) (n : ℕ) (O : ℝ) (κ : ℕ) (Tw : Tower2 k)
-    (S : Sys T Tw n gc g κ O) (M : ℝ) (r : ℕ) : Prop :=
-  ∀ (P : Finset (places k).V) v (D D' : FiniteLocalData g n), v ∈ P → D.IsAdmissibleLocalData₂ → D'.IsAdmissibleLocalData₂ → (∀ w ≠ v, D.AgreeAtPlace₂ D' w) →
-    ArtinGalois.AutomorphicHeckeAnalysis.BoundedLocalFactor.Bdd v D → ArtinGalois.AutomorphicHeckeAnalysis.BoundedLocalFactor.Bdd v D' →
-    HasLocalMean T g n r M v D → HasLocalMean T g n r M v D' → ∀ c : Cf (base T) r,
-    ∀ (Sg Sg' : ValuationSlice k → Finset (RamanujanSelberg.Pl k)) (ν ν' : ValuationSlice k → Measure (ArtinGalois.Pair.Dat k)) (d d' : ValuationSlice k → ArtinGalois.Pair.Dat k → ℂ),
-    HasSummableSliceSpectralData g r (S.Φa * D.Φ) M P Sg ν d → HasSummableSliceSpectralData g r (S.Φa * D'.Φ) M P Sg' ν' d' →
-    ∃ (Sg₀ : ValuationSlice k → Finset (RamanujanSelberg.Pl k)) (ν₀ : ValuationSlice k → Measure (ArtinGalois.Pair.Dat k)) (JD JD' : ValuationSlice k → ArtinGalois.Pair.Dat k → ℂ),
-      SliceSum T P v c Sg ν d Sg₀ ν₀ JD ∧ SliceSum T P v c Sg' ν' d' Sg₀ ν₀ JD' ∧
-      ∀ u : ValuationSlice k, ∀ᵐ x ∂ν₀ u, ∀ G : (Fin c.1 → ℝ) → ℂ,
-        lift (Sg₀ u) c.2.1 (fun t => G t * MvC T g n r M v D' c t) x * JD u x =
-          lift (Sg₀ u) c.2.1 (fun t => G t * MvC T g n r M v D c t) x * JD' u x
-
 end ArtinGaloisProofs.SliceClassKernel
 
 namespace ArtinGaloisProofs.SliceClassKernel
@@ -72,38 +58,5 @@ theorem sum_classes {P : Finset (places k).V} {v : (places k).V}
       · intro h; exact congrArg Subtype.val h
       · intro h; exact Subtype.ext h
   exact e.hasSum_iff.mpr h3
-
-theorem boundedLocalFactorComparison_of_crossIdentity {gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants} {n : ℕ} {O : ℝ} {κ : ℕ} {Tw : Tower2 k} {S : Sys T Tw n gc g κ O} {M : ℝ}
-    (hK : SliceClassCrossIdentity T gc g n O κ Tw S M r) :
-    ArtinGalois.AutomorphicHeckeAnalysis.BoundedLocalFactor.BoundedLocalFactorComparisonAt (T := T) (gc := gc) (g := g) (n := n) (O := O) (κ := κ) (Tw := Tw) (S := S) (M := M) (r := r)
-      (MvC T g n r M) := by
-  intro P v D D' hv hD hD' hA hb hb' hM hM' hcc Λ Λ' hΛ hΛ' c F hF hFc
-  obtain ⟨hc, hc'⟩ := hcc c
-  obtain ⟨Sg, ν, d, hsl, hsm, hsum⟩ := hΛ
-  obtain ⟨Sg', ν', d', hsl', hsm', hsum'⟩ := hΛ'
-  obtain ⟨Sg₀, ν₀, JD, JD', hs, hs', hx⟩ := hK P v D D' hv hD hD' hA hb hb' hM hM' c Sg Sg' ν ν' d d' ⟨hsl, hsm⟩ ⟨hsl', hsm'⟩
-  have e1 := sum_classes hs hsum (fun t => F t * MvC T g n r M v D' c t) (hF.mul hc')
-    (hFc.mul_right (f' := MvC T g n r M v D' c))
-  have e2 := sum_classes hs' hsum' (fun t => F t * MvC T g n r M v D c t) (hF.mul hc)
-    (hFc.mul_right (f' := MvC T g n r M v D c))
-  have hφ : (fun u : {u : ValuationSlice k // (∀ w ∈ u.support, w ∈ P) ∧ u v = 0} =>
-      ∫ x, lift (Sg₀ u.1) c.2.1 (fun t => F t * MvC T g n r M v D' c t) x * JD u.1 x ∂ν₀ u.1) =
-      fun u => ∫ x, lift (Sg₀ u.1) c.2.1 (fun t => F t * MvC T g n r M v D c t) x * JD' u.1 x ∂ν₀ u.1 :=
-    funext fun u => integral_congr_ae ((hx u.1).mono fun x hx' => hx' F)
-  rw [hφ] at e1
-  exact e1.unique e2
-
-theorem pre7_mono (B₁ B₂ : B7)
-    (h : ∀ (k : Fld) [NumberField k] [IsCMField k] (k' L K : Fld) [NumberField K] [NumberField L]
-      (hS : Setting k k' L K) (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants) (g : GlobalChoices k) (R n : ℕ) (O : ℝ) (κ : ℕ)
-      (Tw : Tower2 k) (S : Sys T Tw n gc g κ O) (M : ℝ) (r : ℕ),
-      B₁ k k' L K hS T gc g R n O κ Tw S M r → B₂ k k' L K hS T gc g R n O κ Tw S M r) (H : ForLargeUniformSystems B₁) : ForLargeUniformSystems B₂ := by
-  intro k _ _ k' L K _ _ hS T gc hb g R
-  obtain ⟨n₀, h₁⟩ := H k k' L K hS T gc hb g R
-  refine ⟨n₀, fun n hn O => ?_⟩
-  obtain ⟨M₁, h₁⟩ := h₁ n hn O
-  refine ⟨M₁, fun M₀ hM => ?_⟩
-  obtain ⟨κ₀, h₁⟩ := h₁ M₀ hM
-  exact ⟨κ₀, fun κ hκ Tw hTw S M hU hM1 hM2 r hr => h k k' L K hS T gc g R n O κ Tw S M r (h₁ κ hκ Tw hTw S M hU hM1 hM2 r hr)⟩
 
 end ArtinGaloisProofs.SliceClassKernel

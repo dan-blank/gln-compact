@@ -7,9 +7,6 @@ namespace ArtinGaloisProofs.CommutingIdempotentAlgebra
 section mon
 variable {K : Type} [Monoid K] {α : Type}
 
-theorem comm_lists (l l' : List K) (h : ∀ x ∈ l, ∀ y ∈ l', Commute x y) : Commute l.prod l'.prod :=
-  Commute.list_prod_left _ _ fun x hx => Commute.list_prod_right _ _ fun y hy => h x hx y hy
-
 theorem absorb (g : α → K) (p : K) : ∀ l : List α, (∀ a ∈ l, p * g a = p) → p * (l.map g).prod = p
   | [], _ => by simp
   | a :: l, h => by
@@ -30,21 +27,6 @@ theorem prod_mul_mem (g : α → K) (hc : ∀ a b, Commute (g a) (g b)) (hi : �
 theorem prod_idem (g : α → K) (hc : ∀ a b, Commute (g a) (g b)) (hi : ∀ a, g a * g a = g a) (l : List α) :
     (l.map g).prod * (l.map g).prod = (l.map g).prod :=
   absorb g _ l (prod_mul_mem g hc hi l)
-
-theorem prod_eq (g : α → K) (hc : ∀ a b, Commute (g a) (g b)) (hi : ∀ a, g a * g a = g a) (τ : α → α)
-    (l : List α) (h1 : ∀ a ∈ l, ∃ b ∈ l, g (τ b) = g a) (h2 : ∀ a ∈ l, ∃ b ∈ l, g b = g (τ a)) :
-    (l.map (fun a => g (τ a))).prod = (l.map g).prod := by
-  have e1 : (l.map g).prod * (l.map (fun a => g (τ a))).prod = (l.map g).prod :=
-    absorb _ _ l fun a ha => by
-      obtain ⟨b, hb, e⟩ := h2 a ha
-      rw [← e]; exact prod_mul_mem g hc hi l b hb
-  have e2 : (l.map (fun a => g (τ a))).prod * (l.map g).prod = (l.map (fun a => g (τ a))).prod :=
-    absorb _ _ l fun a ha => by
-      obtain ⟨b, hb, e⟩ := h1 a ha
-      rw [← e]; exact prod_mul_mem (fun a => g (τ a)) (fun a b => hc _ _) (fun a => hi _) l b hb
-  have hcm : Commute (l.map g).prod (l.map (fun a => g (τ a))).prod := comm_lists _ _ fun x hx y hy => by
-    obtain ⟨a, -, rfl⟩ := List.mem_map.1 hx; obtain ⟨b, -, rfl⟩ := List.mem_map.1 hy; exact hc _ _
-  rw [← e2, ← hcm.eq, e1]
 
 theorem exists_idem_all {G : Type} [Monoid G] [Finite G] : ∃ N, 0 < N ∧ ∀ u : G, u ^ N * u ^ N = u ^ N := by
   classical

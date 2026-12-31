@@ -23,21 +23,6 @@ theorem hat_inv' (η : ℝ → ℂ) (hη : ContDiff ℝ ∞ η) (hc : HasCompact
     (2 * Real.pi : ℂ)⁻¹ * ∫ θ : ℝ, exp (-(ν * (θ * I))) * hat η (θ * I) = η ν :=
   hat_inversion η hη hc ν
 
-theorem op_expSum (η : ℝ → ℂ) (hη : ContDiff ℝ ∞ η) (hc : HasCompactSupport η) (σ : ℝ) (s : Finset ℝ)
-    (f : ℝ → ℂ) (F : ℂ → ℂ) (hF : ∀ v : ℂ, v.re = σ → F v = ∑ ν ∈ s, f ν * exp (-(ν * v)))
-    (u : ℂ) (hu : u.re = σ) : ArtinGalois.A9.op η F u = ∑ ν ∈ s, η ν * f ν * exp (-(ν * u)) := by
-  simp only [ArtinGalois.A9.op]
-  have h1 : ∀ θ : ℝ, F (u + θ * I) * hat η (θ * I) =
-      ∑ ν ∈ s, (f ν * exp (-(ν * u))) * (exp (-(ν * (θ * I))) * hat η (θ * I)) := by
-    intro θ
-    rw [hF _ (by simp [hu]), Finset.sum_mul]
-    refine Finset.sum_congr rfl fun ν _ => ?_
-    rw [mul_add, neg_add, Complex.exp_add]; ring
-  simp_rw [h1]
-  rw [integral_finsetSum _ (fun ν _ => (hat_integrable η hη hc ν).const_mul _), Finset.mul_sum]
-  refine Finset.sum_congr rfl fun ν _ => ?_
-  rw [integral_const_mul, ← hat_inv' η hη hc ν]; ring
-
 theorem op_expSum' {ι : Type} (η : ℝ → ℂ) (hη : ContDiff ℝ ∞ η) (hc : HasCompactSupport η) (σ : ℝ) (t : Finset ι)
     (ν : ι → ℝ) (f : ι → ℂ) (F : ℂ → ℂ) (hF : ∀ v : ℂ, v.re = σ → F v = ∑ k ∈ t, f k * exp (-(ν k * v)))
     (u : ℂ) (hu : u.re = σ) : ArtinGalois.A9.op η F u = ∑ k ∈ t, η (ν k) * f k * exp (-(ν k * u)) := by

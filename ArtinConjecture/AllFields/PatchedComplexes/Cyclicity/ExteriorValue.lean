@@ -36,10 +36,6 @@ theorem Gen.top {z : X.X i} (G : Gen ⊥ z 𝔞) (hu : IsUnits p q u σ) (ff : I
     rw [add_smul]
     exact add_mem (bdy_le_bdy_of_le bot_le (smul_cl_eq_zero.1 (G.ann.2 hc))) (smul_mem_boundaries hb _)
 
-theorem acyclic (h : Φ.Over p q u σ g j 𝔯 L dL) (hp : Reg 𝔯 (p : A)) (hL : IsUnit (L false)) (i : ℤ) : cyc X ⊥ i ≤ boundary₂ X ⊥ i := by
-  obtain ⟨v, Z, dZ, C⟩ := exists_exteriorFunctional_data h hp fun _ => (unit_mul_mem_iff_mem _ hL).1
-  exact (h.units.top_lift (k := i - 1) h.cut.ffX fun i _ => C.acyc (hL.smul_eq_zero.1 (C.y_ann self_mem)) i).1 i (by omega)
-
 theorem exists_map_some {η : List (Cap r)} (h : none ∉ η) : ∃ l : List (Fin (r + 1)), l.map some = η := by
   change η ∈ Set.range (List.map some)
   rw [Set.range_list_map]

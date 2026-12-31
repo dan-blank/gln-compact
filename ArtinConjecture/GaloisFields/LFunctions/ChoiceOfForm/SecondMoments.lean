@@ -9,12 +9,6 @@ namespace ArtinGaloisProofs.A6Pick
 open ArtinGalois.AW ArtinGalois.AW.Places ArtinGalois.AW.TowerWithFamilies
 variable {B : Base} {W : TowerWithFamilies B} {c : Consts} {i : W.Fam}
 
-theorem Er_le_Er_of_le (hW : W.Ax c) {f g : W.Pt i → ℝ} (h : ∀ z, f z ≤ g z) : ArtinGalois.A9.MassWeightedMean W i f ≤ ArtinGalois.A9.MassWeightedMean W i g :=
-  Finset.sum_le_sum fun τ _ => mul_le_mul_of_nonneg_left (h _) (hW.a5.pos i τ)
-
-theorem Er_nonneg_of_nonneg (hW : W.Ax c) {f : W.Pt i → ℝ} (h : ∀ z, 0 ≤ f z) : 0 ≤ ArtinGalois.A9.MassWeightedMean W i f :=
-  Finset.sum_nonneg fun τ _ => mul_nonneg (hW.a5.pos i τ) (h _)
-
 theorem Er_add_eq_add (f g : W.Pt i → ℝ) : ArtinGalois.A9.MassWeightedMean W i (fun z => f z + g z) = ArtinGalois.A9.MassWeightedMean W i f + ArtinGalois.A9.MassWeightedMean W i g := by
   simp [ArtinGalois.A9.MassWeightedMean, mul_add, Finset.sum_add_distrib]
 

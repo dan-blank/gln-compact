@@ -1,4 +1,4 @@
-import ArtinConjecture.AllFieldsProofs.AutomorphicForms.HarmonicEigenclasses.HeckeRingEigenvector
+import ArtinConjecture.AllFieldsProofs.AutomorphicForms.HarmonicEigenclasses.NonEisenstein
 import ArtinConjecture.GaloisFields.AutomorphicForms.TotallyComplexCohomology.DegreeBound
 import Reciprocity.RegularWeight.AutomorphicForms.DeRhamCohomology.InvariantExtension
 set_option autoImplicit false

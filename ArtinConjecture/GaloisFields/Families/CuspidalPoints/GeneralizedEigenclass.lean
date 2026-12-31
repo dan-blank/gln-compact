@@ -1,5 +1,4 @@
 import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.OccurrenceFiniteOrderPoints
-import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.CuspidalPoints
 import ArtinConjecture.GaloisFields.Families.Counting.OperatorsCount
 import ArtinConjecture.GaloisFields.Families.LevelComparison.ProductLevel
 import ArtinConjecture.GaloisFields.Families.CuspidalPoints.ProductLevelIsLevel

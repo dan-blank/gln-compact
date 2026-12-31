@@ -69,10 +69,6 @@ theorem conjTw_of {b c : Dat M} (h : EqAtAlmostAllPlaces (conjugateDatum t b) c)
   rw [show w' = cj t w from HeightOneSpectrum.ext hw']
   exact hw m hm
 
-theorem conjugate_datum_ae_eq_of_conjTw {b c : Dat M} (h : ConjTw t b c) : EqAtAlmostAllPlaces (conjugateDatum t b) c := by
-  filter_upwards [h] with w hw m hm
-  exact hw (cj t w) rfl m hm
-
 theorem finrank_of_surj {A B : Type} [Field A] [Field B] [Algebra A B] (h : Function.Surjective (algebraMap A B)) :
     Module.finrank A B = 1 :=
   finrank_eq_one (1 : B) one_ne_zero fun w => (h w).imp fun c hc => by rw [Algebra.smul_def, mul_one, hc]

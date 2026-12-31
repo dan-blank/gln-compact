@@ -80,8 +80,6 @@ theorem IsTriangularAcrossBlocks.zero {b : Bool} {Z : Set ℕ} {y : Mat n R} (h 
     (l : Lo b (bi Z i) (bi Z k)) : y i k = 0 :=
   h i k (lo_out l) ((across_iff_ne Z i k).2 (lo_ne l))
 
-theorem blockTri_of_tri {b : Bool} {y : Mat n R} (h : Tri b y) (Z : Set ℕ) : IsTriangularAcrossBlocks b Z y := fun i k o _ => h i k o
-
 theorem eraseMat_apply_of_ne {Z : Set ℕ} {y : Mat n R} {i k : Fin (n + 1)} (h : bi Z i ≠ bi Z k) : eraseEntriesAcross Z y i k = 0 := by
   simp [eraseEntriesAcross, (across_iff_ne Z i k).2 h]
 

@@ -90,10 +90,6 @@ theorem scalesMinorBoundLeft_mul {r : ℕ} {A B : Matrix (Fin N) (Fin N) x.K} {�
   rw [Matrix.mul_assoc, mul_assoc]
   exact hA _ _ (mul_nonneg hγ hβ') (hB P β' hβ' hP)
 
-theorem scalesMinorBoundLeft_mono {r : ℕ} {A : Matrix (Fin N) (Fin N) x.K} {β γ : ℝ} (h : β ≤ γ) (hA : ScalesMinorBoundLeft r A β) : ScalesMinorBoundLeft r A γ := by
-  intro P β' hβ' hP I J
-  exact (hA P β' hβ' hP I J).trans (mul_le_mul_of_nonneg_right h hβ')
-
 theorem lowMinor_eq (s : Matrix (Fin N) (Fin N) x.K) (r : ℕ) (h : r ≤ N) :
     ArtinGalois.KA.lowMinor s r h = (s.submatrix (fun i : Fin r => (⟨N - r + i.val, by omega⟩ : Fin N))
       (fun j : Fin r => (⟨j.val, by omega⟩ : Fin N))).det := rfl

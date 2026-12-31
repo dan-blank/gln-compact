@@ -161,12 +161,6 @@ theorem σk_sub_coe (k : ℕ) {g : CharactersWithLocalConditions.G} (hg : g ∈ 
   rw [Matrix.sub_apply, Matrix.sub_apply, AddSubgroupClass.coe_sub, σk_coe res k hg, map_sub, Matrix.one_apply, Matrix.one_apply]
   split_ifs <;> simp
 
-include res in
-theorem one_eq (hom : AutomorphyLiftingStatement.IsHom H σ) : σ 1 = 1 := by
-  have h := hom 1 H.one_mem 1 H.one_mem
-  rw [mul_one] at h
-  exact (mul_eq_left.1 h.symm)
-
 theorem isLift_σk (hom : AutomorphyLiftingStatement.IsHom H σ) (cont : LocalLiftingRing.Cont H (maximalIdeal T) σ) (k : ℕ) :
     LocalLiftingRing.IsLift E H (fun _ => 1) (maximalIdeal (Sk E T k)) (σk E res k) where
   hom a ha b hb := by

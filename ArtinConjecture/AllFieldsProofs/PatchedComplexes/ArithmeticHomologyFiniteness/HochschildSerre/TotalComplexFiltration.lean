@@ -15,9 +15,6 @@ variable {R : Type} [CommRing R]
 def pr (a b n : ℕ) (_h : a + b = n) : (D.total (ComplexShape.down ℕ)).X n ⟶ (D.X a).X b :=
   D.totalDesc (fun a' b' _ => if h' : a' = a ∧ b' = b then eqToHom (by rw [h'.1, h'.2]) else 0)
 
-abbrev ιT (a b n : ℕ) (h : a + b = n) : (D.X a).X b ⟶ (D.total (ComplexShape.down ℕ)).X n :=
-  D.ιTotal (ComplexShape.down ℕ) a b n h
-
 @[reassoc]
 lemma ι_pr (a b n : ℕ) (h : a + b = n) : D.ιTotal (ComplexShape.down ℕ) a b n h ≫ pr D a b n h = 𝟙 _ := by
   simp [pr]

@@ -24,9 +24,6 @@ theorem aut_hom_inv_app {X : Space κˣ} (g : Aut X) (m : SimplexCategoryᵒᵖ)
   have := congrArg (fun u : X ⟶ X => u.hom.app m x) g.inv_hom_id
   exact this
 
-theorem fixMap_app {X : Space κˣ} {h g : Aut X} (hc : Commute h g) (m : SimplexCategoryᵒᵖ) (x : (fix h).V.obj m) :
-    ((fixMap hc).hom.app m x).1 = g.hom.hom.app m x.1 := rfl
-
 def restr {X : Space κˣ} {h g : Aut X} (hc : Commute h g) : Aut (fix h) where
   hom := fixMap hc
   inv := fixMap hc.inv_right
@@ -36,9 +33,6 @@ def restr {X : Space κˣ} {h g : Aut X} (hc : Commute h g) : Aut (fix h) where
   inv_hom_id := by
     ext m x
     exact Subtype.ext (aut_hom_inv_app g m x.1)
-
-theorem restr_app {X : Space κˣ} {h g : Aut X} (hc : Commute h g) (m : SimplexCategoryᵒᵖ) (x : (fix h).V.obj m) :
-    ((restr hc).hom.hom.app m x).1 = g.hom.hom.app m x.1 := rfl
 
 theorem restr_pow_app {X : Space κˣ} {h g : Aut X} (hc : Commute h g) (n : ℕ) (m : SimplexCategoryᵒᵖ)
     (x : (fix h).V.obj m) : (((restr hc) ^ n).hom.hom.app m x).1 = (g ^ n).hom.hom.app m x.1 := by

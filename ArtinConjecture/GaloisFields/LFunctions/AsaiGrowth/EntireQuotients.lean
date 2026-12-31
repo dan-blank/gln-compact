@@ -4,60 +4,6 @@ open Complex Filter Topology Metric
 noncomputable section
 namespace ArtinGaloisProofs.a12_as
 
-theorem entire_eq (f g : ℂ → ℂ) (hf : Differentiable ℂ f) (hg : Differentiable ℂ g)
-    (h : ∀ u : ℂ, 1 / 2 < u.re → f u = g u) : f = g := by
-  have hfa : AnalyticOnNhd ℂ f Set.univ := fun z _ => hf.analyticAt z
-  have hga : AnalyticOnNhd ℂ g Set.univ := fun z _ => hg.analyticAt z
-  have hev : f =ᶠ[𝓝 (1 : ℂ)] g := by
-    have : {u : ℂ | 1 / 2 < u.re} ∈ 𝓝 (1 : ℂ) :=
-      (isOpen_lt continuous_const Complex.continuous_re).mem_nhds (by simp; norm_num)
-    filter_upwards [this] with u hu using h u hu
-  funext z
-  exact hfa.eqOn_of_preconnected_of_eventuallyEq hga isPreconnected_univ (Set.mem_univ _) hev (Set.mem_univ z)
-
-theorem region_eq (a : ℝ) (ha : a < 1 / 2) (f g : ℂ → ℂ) (hf : DifferentiableOn ℂ f {u | a < u.re})
-    (hg : DifferentiableOn ℂ g {u | a < u.re}) (h : ∀ u : ℂ, 1 / 2 < u.re → f u = g u) :
-    Set.EqOn f g {u | a < u.re} := by
-  have hU : IsOpen {u : ℂ | a < u.re} := isOpen_lt continuous_const Complex.continuous_re
-  have hfa : AnalyticOnNhd ℂ f {u | a < u.re} := hf.analyticOnNhd hU
-  have hga : AnalyticOnNhd ℂ g {u | a < u.re} := hg.analyticOnNhd hU
-  have hev : f =ᶠ[𝓝 (1 : ℂ)] g := by
-    have : {u : ℂ | 1 / 2 < u.re} ∈ 𝓝 (1 : ℂ) :=
-      (isOpen_lt continuous_const Complex.continuous_re).mem_nhds (by simp; norm_num)
-    filter_upwards [this] with u hu using h u hu
-  exact hfa.eqOn_of_preconnected_of_eventuallyEq hga (convex_halfSpace_re_gt a).isPreconnected
-    (by simp; linarith) hev
-
-theorem glue (a : ℝ) (ha : a < 1 / 2) (F : ℂ → ℂ)
-    (h : ∀ s₀ : ℂ, a < s₀.re → ∃ I M : ℂ → ℂ, DifferentiableOn ℂ I {u | a < u.re} ∧
-      DifferentiableOn ℂ M {u | a < u.re} ∧ M s₀ ≠ 0 ∧ ∀ u : ℂ, 1 / 2 < u.re → I u = M u * F u) :
-    ∃ G : ℂ → ℂ, AnalyticOnNhd ℂ G {u | a < u.re} ∧ ∀ u : ℂ, 1 / 2 < u.re → G u = F u := by
-  classical
-  let G : ℂ → ℂ := fun u =>
-    if hu : a < u.re then (h u hu).choose u / (h u hu).choose_spec.choose u else 0
-  refine ⟨G, ?_, ?_⟩
-  · intro s₀ hs₀
-    obtain ⟨I0, M0, hI0, hM0, hM0s, hE0⟩ := h s₀ hs₀
-    have hopen : IsOpen {u : ℂ | a < u.re} := isOpen_lt continuous_const Complex.continuous_re
-    have hev1 : ∀ᶠ u in 𝓝 s₀, a < u.re := hopen.mem_nhds hs₀
-    have hM0a : AnalyticAt ℂ M0 s₀ := hM0.analyticAt (hopen.mem_nhds hs₀)
-    have hev2 : ∀ᶠ u in 𝓝 s₀, M0 u ≠ 0 := hM0a.continuousAt.eventually_ne hM0s
-    have hAn : AnalyticAt ℂ (fun u => I0 u / M0 u) s₀ := (hI0.analyticAt (hopen.mem_nhds hs₀)).div hM0a hM0s
-    refine hAn.congr ?_
-    filter_upwards [hev1, hev2] with u hu hMu
-    simp only [G, dif_pos hu]
-    obtain ⟨hIu, hMu', hMuu, hEu⟩ := (h u hu).choose_spec.choose_spec
-    have key := region_eq a ha (fun z => (h u hu).choose z * M0 z) (fun z => I0 z * (h u hu).choose_spec.choose z)
-      (hIu.mul hM0) (hI0.mul hMu') (fun z hz => by rw [hEu z hz, hE0 z hz]; ring)
-    have hu' : (h u hu).choose u * M0 u = I0 u * (h u hu).choose_spec.choose u := key hu
-    rw [div_eq_div_iff hMu hMuu]
-    exact hu'.symm
-  · intro u hu
-    have hau : a < u.re := lt_trans ha hu
-    simp only [G, dif_pos hau]
-    obtain ⟨_, _, hMuu, hEu⟩ := (h u hau).choose_spec.choose_spec
-    rw [hEu u hu, mul_div_cancel_left₀ _ hMuu]
-
 theorem rpow32 (y : ℝ) (hy : 0 ≤ y) : y ^ (3 / 2 : ℝ) = y * Real.sqrt y := by
   rw [show (3 / 2 : ℝ) = 1 + 1 / 2 by norm_num, Real.rpow_add' hy (by norm_num), Real.rpow_one, Real.sqrt_eq_rpow]
 

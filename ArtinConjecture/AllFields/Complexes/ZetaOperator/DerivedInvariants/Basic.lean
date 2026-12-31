@@ -116,11 +116,6 @@ theorem smul_mem (a : A) (m : y ∈ DifferentialGrading.X n) : a • y ∈ Diffe
 theorem d_mem (m : y ∈ DifferentialGrading.X n) : d y ∈ DifferentialGrading.X (n - 1) := mem_iff.2 fun
   | 0 => by rw [d_zero]; exact cast (h.d_mem (mem_iff.1 m 0))
   | k + 1 => add_mem (zsmul_mem (cast (h.d_mem (mem_iff.1 m (k + 1)))) _) (h.smul_mem _ (cast (mem_iff.1 m k)))
-theorem exists_homog (m : y ∈ DifferentialGrading.X n) : (∃ z, d z = y) → ∃ z ∈ DifferentialGrading.X (n + 1), d z = y := by
-  rintro ⟨z, rfl⟩
-  refine ⟨mk A q fun k => h.part (n + 1 + k) (z k), mem_iff.2 fun k => h.part_mem .., funext fun k => .trans ?_ (h.part_self (mem_iff.1 m k))⟩
-  cases k <;> simp [d_zero, d_succ, h.d_part]; ring_nf
-
 theorem map_act (h' : IsDifferentialGraded (Cyc A q) M') (hF : Deg e F) (k : ℕ) (y) : map F (act k y) = (e.negOnePow : ℤ) ^ k • act k (map F y) := by
   have (x : M) : F ((sgn (Cyc A q) M ^ k) x) = (e.negOnePow : ℤ) ^ k • (sgn (Cyc A q) M' ^ k) (F x) := by
     induction k generalizing x with

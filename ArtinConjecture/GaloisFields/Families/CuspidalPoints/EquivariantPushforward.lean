@@ -12,8 +12,6 @@ def IntertwinesOnSubmodule (G : Submodule K V) (F : G →ₗ[K] W) (T : Module.E
 
 variable {G : Submodule K V} {F : G →ₗ[K] W} {T U : Module.End K V} {T' U' : Module.End K W}
 
-theorem IntertwinesOnSubmodule.mem (h : IntertwinesOnSubmodule G F T T') : ∀ x ∈ G, T x ∈ G := fun x hx => (h ⟨x, hx⟩).1
-
 theorem IntertwinesOnSubmodule.one : IntertwinesOnSubmodule G F 1 1 := fun x => ⟨x.2, rfl⟩
 
 theorem IntertwinesOnSubmodule.smul (h : IntertwinesOnSubmodule G F T T') (a : K) : IntertwinesOnSubmodule G F (a • T) (a • T') := fun x => by
@@ -96,11 +94,5 @@ theorem push (h : IntertwinesOnSubmodule G F T T') (p : K → Prop) {x : G} (hx 
   rw [← Finset.prod_multiset_map_count, LinearMap.mem_ker]
   obtain ⟨h1, e1⟩ := h.aeval (s.map fun a => X - C a).prod x
   rw [← e1, show (⟨_, h1⟩ : G) = 0 from Subtype.ext e, map_zero]
-
-theorem push_one (h : IntertwinesOnSubmodule G F T T') (a : K) {x : G} (hx : x.1 ∈ T.maxGenEigenspace a) :
-    F x ∈ T'.maxGenEigenspace a := by
-  have h' := push h (fun b => b = a) (x := x)
-    (le_iSup (fun b : {b : K // b = a} => T.maxGenEigenspace b.1) ⟨a, rfl⟩ hx)
-  exact (iSup_le (fun b => by rw [b.2]) : (⨆ b : {b : K // b = a}, T'.maxGenEigenspace b.1) ≤ _) h'
 
 end ArtinGaloisProofs.CuspidalSystemForm

@@ -28,8 +28,6 @@ theorem vec_map (f : R →+* R') (a) : (M.map f).vec a = f (M.vec a) := by
 def multi : MultilinearMap R (fun _ : ι => Fin M.n ⊕ ι → R) R :=
   (detRowAlternating (n := Fin M.n ⊕ ι) (R := R)).toMultilinearMap.currySum M.B
 
-theorem multi_apply (g : ι → Fin M.n ⊕ ι → R) : M.multi g = (fromRows M.B (Matrix.of g)).det := rfl
-
 theorem form_eq (x y : ι → R) :
     M.form x y = ∑ J : Finset ι, M.vec (sel J) * ((∏ w ∈ J, x w) * ∏ w ∈ Jᶜ, y w) := by
   have h : M.form x y = M.multi ((fun w => x w • M.C (.inr w)) + fun w => y w • M.C (.inl w)) := rfl

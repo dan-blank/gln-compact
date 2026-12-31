@@ -28,19 +28,4 @@ structure Family.IsClassicalPointFamily {B : Base J.p} {L : LimitField J.p} (�
     (Place.ofSeq J.p v ∉ X.S₀ ↔ ArtinGalois.Fam.Off D w) ∧
     (ArtinGalois.Fam.Off D w → X.H (Place.ofSeq J.p v) = (𝓕.FamilyHeckePolynomial w).map 𝓕.toW)
 
-def FamilyHasMeasures (B : Base J.p) : Prop := B.Fits → ∀ (D : Datum J) c (𝔊 : Loci D c) φ0 (𝓕 : FamilyThroughAnchor 𝔊 φ0) (L : LimitField J.p),
-  (∀ g, g ∈ L ↔ toAbsoluteGalois J.p g ∈ D.K.fixingSubgroup) → ∃ X : Family B L 𝓕.HeckeRingScalarExtension, X.IsClassicalPointFamily 𝓕 ∧ X.HasMeasures
-
-def FlippedZetaForFamily {B : Base J.p} (𝒞 : Coeffs B) (F : Flip B) : Prop := B.Fits →
-  ∀ (D : Datum J) c (𝔊 : Loci D c) φ0 (𝓕 : FamilyThroughAnchor 𝔊 φ0) (L : LimitField J.p) (X : Family B L 𝓕.HeckeRingScalarExtension), X.IsClassicalPointFamily 𝓕 →
-  D.K.fixingSubgroup ≤ F.k.toSubgroup →
-  (∀ v ∈ F.mixed, ∀ u : RamanujanSelberg.Pl D.F, v.ideal.under _ = u.asIdeal → u ∉ D.P ∧ ¬ D.nn ≤ u.asIdeal) →
-  ∃ k, X.HasFlipped 𝒞 F k
-
-def FlippedZetaForFamilyInAlgebra {B : Base J.p} (𝒞 : Coeffs B) (F : Flip B) : Prop := B.Fits →
-  ∀ (D : Datum J) c (𝔊 : Loci D c) φ0 (𝓕 : FamilyThroughAnchor 𝔊 φ0) (L : LimitField J.p) (X : Family B L 𝓕.HeckeRingScalarExtension), X.IsClassicalPointFamily 𝓕 →
-  D.K.fixingSubgroup ≤ F.k.toSubgroup →
-  (∀ v ∈ F.mixed, ∀ u : RamanujanSelberg.Pl D.F, v.ideal.under _ = u.asIdeal → u ∉ D.P ∧ ¬ D.nn ≤ u.asIdeal) →
-  ∃ (k : _) (Θ : Flipped X 𝒞 F k) (β : Θ.Boundary), (∀ i, Θ.e i ∈ 𝓕.toW.range) ∧ ∀ n, ↑(β.z n) ∈ 𝓕.toW.range
-
 end ArtinSoluble.Z

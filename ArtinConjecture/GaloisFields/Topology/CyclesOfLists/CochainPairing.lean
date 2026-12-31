@@ -93,11 +93,6 @@ theorem inv_of_ann (V : GL (Fin N) K →* Matrix (E → 𝒱.d) (E → 𝒱.d) �
     rw [cochainPairing_sub_right, pairing_single_basis, pairing_single_basis, sub_eq_zero] at this
     exact this
 
-theorem cochainPairing_sum_right (θ : ArtinSoluble.L.Op.AdelicCochain K N ℂ (E → 𝒱.d)) (w : VCh X) (F : List (GL (Fin N) K) × FiniteAdelicGeneralLinear₂ K N → (X.δ → ℂ) → VCh X) :
-    pr X eq θ (w.sum F) = w.sum fun x v => pr X eq θ (F x v) := by
-  rw [← cochainPairingLinear_apply, map_finsuppSum]
-  rfl
-
 def bdL : VCh X →ₗ[ℂ] VCh X where
   toFun := bdV X
   map_add' w₁ w₂ := by

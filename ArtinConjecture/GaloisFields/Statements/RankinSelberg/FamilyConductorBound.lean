@@ -18,6 +18,4 @@ def FixCondF : Prop := ∀ (a : LocalCorrespondence.ArtinMapFamily) (ε : LocalC
   ∀ ψ ψ' : ArtinGalois.Par.Fam F, ArtinGalois.Par.OfForm r g ψ → ArtinGalois.Par.Dual ψ ψ' → ∀ S : Finset (RamanujanSelberg.Pl F),
   ∏ u ∈ S, ((LocalCorrespondence.lf u).q : ℝ) ^ ArtinGalois.AutomorphicAnalyticInputs.weilDeligneArtinConductor ε (ψ'.fin u) ≤ C
 def BCCondBdF : Prop := CondWF → FixCondF → BCCondBd
-def FamilyConductorBoundOfInputs : Prop := ArtinGalois.RamifiedPlaceBounds.RamifiedConductorPartBound → ArtinGalois.BaseChangeIntermediate.NearPar → ArtinGalois.AutomorphicAnalyticInputs.StrongMultiplicityOne₆ → ArtinGalois.AutomorphicAnalyticInputs.Tree → CondWF
-def FixedFormConductorOfInputs : Prop := ArtinGalois.AutomorphicAnalyticInputs.Tree → ArtinGalois.AutomorphicAnalyticInputs.ConductorInfCharCompat → FixCondF
 end ArtinGalois.FamilyConductorBounds

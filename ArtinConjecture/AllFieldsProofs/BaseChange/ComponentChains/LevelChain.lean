@@ -68,10 +68,6 @@ structure Inv (S : F.Lev) (𝓝 : Set (Ideal S.Λ)) (υ : ∀ T : F.Lev, Iwasawa
   spares : Spares T U (𝔓.comap (coef T A))
   comp : IsComp U (υ U) 𝔮
 
-theorem lower_toCl {U W : F.Lev} (a : U ≤ W) (g : F.G) : Lev.lower a (W.toCl g) = U.toCl g := by
-  have := Cl.map_cl (K := F.G) (L := F.G) le_rfl a g.2
-  rwa [cl_coe, cl_coe] at this
-
 omit [PComplete p A] in
 theorem map_fib_le {U V : F.Lev} (le : U ≤ V) : (fib V A).map (push A (Lev.lower le)).toRingHom ≤ fib U A := by
   rw [fib, Ideal.map_sup]

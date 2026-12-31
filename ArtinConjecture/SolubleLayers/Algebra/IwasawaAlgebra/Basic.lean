@@ -151,23 +151,6 @@ theorem AdicCont.sub_one_mem_radical [IsFiniteZpModule p G] {J : Ideal B} (hp : 
   obtain ⟨n, hn⟩ := IsFiniteZpModule.pow_mem U g
   exact sub_one_mem_radical_of_pow (n := n) (IsFiniteZpModule.prime G) hp (by simpa using hU _ hn)
 
-theorem adicCont_iff_continuous [IsTopologicalGroup G] [TopologicalSpace B] {J : Ideal B} (hJ : IsAdic J)
-    (χ : G →* Bˣ) : AdicCont J χ ↔ Continuous fun g => (χ g : B) := by
-  have hb := hJ.hasBasis_nhds_zero
-  have : IsTopologicalRing B := by
-    obtain rfl : _ = _ := hJ
-    exact J.nonarchimedean.1
-  have key : (Continuous fun g => (χ g : B)) ↔ ∀ n : ℕ, ∀ᶠ g in nhds 1, (χ g : B) - 1 ∈ J ^ n := by
-    have := hb.tendsto_right_iff (f := fun g => (χ g : B) - 1) (la := nhds 1)
-    simp only [tendsto_sub_nhds_zero_iff, true_implies, SetLike.mem_coe] at this
-    rw [← this]
-    exact ⟨fun h => h.tendsto' 1 1 (by simp), fun h => continuous_of_tendsto_nhds_one ((Units.coeHom B).comp χ) h⟩
-  rw [key]
-  refine forall_congr' fun n => ⟨fun ⟨U, hU⟩ => Filter.mem_of_superset U.mem_nhds_one hU, fun h => ?_⟩
-  exact ⟨⟨((Ideal.Quotient.mk (J ^ n)).toMonoidHom.comp ((Units.coeHom B).comp χ)).ker,
-    Subgroup.isOpen_of_mem_nhds _ (g := 1) (Filter.mem_of_superset h fun g hg => Ideal.Quotient.eq.2 hg)⟩,
-    fun g hg => Ideal.Quotient.eq.1 hg⟩
-
 theorem eval_push (f : A →+* B) (J : Ideal B) [IsAdicComplete J B] (χ : H →* Bˣ) (hχ : AdicCont J χ) (φ : G →ₜ* H)
     (x : Iwasawa A G) : eval f J χ hχ (push A φ x) = eval f J _ (hχ.comp φ) x := eq_of_forall_mk_eq J fun n => by
   obtain ⟨V, hV⟩ := hχ n

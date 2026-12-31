@@ -8,8 +8,6 @@ variable {m r n : ℕ} (d : Dg m r n)
 
 def gr : SimpleGraph (Fin m) := SimpleGraph.fromRel fun x y => (x, y) ∈ d.Edges₂
 
-theorem mem_comp {a b : Fin m} : b ∈ d.comp a ↔ (gr d).Reachable a b := Iff.rfl
-
 theorem comp_self' (a : Fin m) : a ∈ d.comp a := SimpleGraph.Reachable.refl a
 
 theorem comp_eq' {a b : Fin m} (h : b ∈ d.comp a) : d.comp b = d.comp a := by

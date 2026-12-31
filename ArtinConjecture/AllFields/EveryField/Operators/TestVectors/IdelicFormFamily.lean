@@ -49,8 +49,6 @@ def against (Φ : G → A →+ W) : 𝒟₀ →+ W := ∑ᶠ φ : A →+ W, φ.c
 variable (J σ) in
 def thetaVectorIntegrand (f : G → A) (g : G) : A →+ B := ((smulAddHom R B).flip (Set.indicator J σ g)).comp (ℓ.comp (.mulLeft (f g)))
 
-theorem wgt_eq_smul_indicator (f g a) : thetaVectorIntegrand J σ ℓ f g a = ℓ (f g * a) • Set.indicator J σ g := rfl
-
 theorem isSch_wgt (s : IsSch .univ (Set.indicator J σ)) {f : G → A} (sm : IsLocallyConstant f) : IsSch .univ (thetaVectorIntegrand J σ ℓ f) :=
   isSch_apply_of_locally_constant s (fun g b => ((smulAddHom R B).flip b).comp (ℓ.comp (.mulLeft (f g)))) (by simp) fun g _ => (sm.eventually_eq g).mono fun _ e => by simp only [e]
 

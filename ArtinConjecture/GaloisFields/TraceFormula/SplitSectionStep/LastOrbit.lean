@@ -117,8 +117,6 @@ def negPhi : Q.y.K ≃ₜ Q.x.K :=
         exact (ArtinGaloisProofs.a5_l5s.norm_f Q.e Q.deg1 _).symm).continuous } : Q.y.K ≃ₜ Q.x.K).trans
     (Homeomorph.mulLeft₀ _ (tw_ne Q))).trans (Homeomorph.neg Q.x.K)
 
-theorem negPhi_apply (a : Q.y.K) : (negPhi Q).toMeasurableEquiv a = -phi Q a := rfl
-
 theorem negPhi_mp : MeasurePreserving (negPhi Q).toMeasurableEquiv Q.Dy.dx Q.splitQuotientMeasure := by
   have : Measure.IsNegInvariant Q.splitQuotientMeasure := inferInstance
   exact (Measure.measurePreserving_neg Q.splitQuotientMeasure).comp (phi_mp Q)

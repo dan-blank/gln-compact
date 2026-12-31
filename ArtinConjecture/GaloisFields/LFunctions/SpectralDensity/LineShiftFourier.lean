@@ -10,14 +10,6 @@ open ArtinGaloisProofs.EmptyConfigurationTerm
 
 variable {m : ℕ}
 
-theorem exp_lin_diff (x : Fin m → ℝ) (q : Fin m → ℂ) (k : Fin m) (z : ℂ) :
-    DifferentiableAt ℂ (fun w => exp (∑ a, (x a : ℂ) * Function.update q k w a)) z := by
-  refine DifferentiableAt.cexp (DifferentiableAt.fun_sum fun a _ => ?_)
-  refine DifferentiableAt.const_mul ?_ _
-  by_cases h : a = k
-  · subst h; simp only [Function.update_self]; exact differentiableAt_id
-  · simp only [Function.update_of_ne h]; exact differentiableAt_const _
-
 theorem box_mul_exp {F : (Fin m → ℂ) → ℂ} {lo hi : Fin m → ℝ} (h : Box F lo hi) (x : Fin m → ℝ) :
     Box (fun v => exp (∑ a, (x a : ℂ) * v a) * F v) lo hi := by
   refine ⟨fun σ hσ hc => ?_, fun q hq k hk => ?_, ?_⟩

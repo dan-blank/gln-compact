@@ -78,8 +78,6 @@ variable {D} (t : D.OperatorTensorSum n n' S R)
 
 def OperatorTensorSum.at_ (i : StageIndex₂) : BdVal n n' (R i.1) D.X (D.lev S i.2) := (t.len i, (t.fst · i), (t.snd · i))
 
-def OperatorTensorSum.swap : D.OperatorTensorSum n' n S R := ⟨t.len, t.snd, t.fst⟩
-
 def OperatorTensorSum.comb (c : ℕ → StageRingProduct R) : D.Ops n S R := fun i => ∑ a ∈ Finset.range (t.len i), c a i • t.fst a i
 
 def OperatorTensorSum.pick (s : StageIndex₂ → ℕ) : D.Ops n' S R := fun i => t.snd (s i) i

@@ -22,8 +22,6 @@ def Stab (F : Fld) {X : Type} (z : G → X) : Subgroup G where
     rw [inv_mul_cancel_right] at this
     exact this.symm
 
-lemma stab_le (F : Fld) {X : Type} (z : G → X) : Stab F z ≤ Gal F := fun _ h => h.1
-
 lemma stab_of_eq {F : Fld} {X : Type} [AddCommGroup X] {a : G → X → X} {z : G → X}
     (hz : ArtinGalois.Newton.Z1 (Gal F) a z) {g g' : G} (hg : g ∈ Gal F) (hg' : g' ∈ Gal F) (e : z g = z g') :
     g⁻¹ * g' ∈ Stab F z := by

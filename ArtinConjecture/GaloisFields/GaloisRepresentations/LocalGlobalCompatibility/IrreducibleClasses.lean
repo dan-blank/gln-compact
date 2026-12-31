@@ -25,11 +25,6 @@ theorem hom_tr_right (ha : ArtinGalois.EL.WDa) {n m m' : ℕ} (V : WD x n) (U : 
   have := (ha x).2.2.2.1 1 1 n (fun _ => m) (fun _ => m') (fun _ => U) (fun _ => U') V (by simp [h])
   simpa using this
 
-theorem hom_tr_left (ha : ArtinGalois.EL.WDa) {n n' m : ℕ} (V : WD x n) (V' : WD x n') (U : WD x m) (h : V.tr = V'.tr) :
-    ArtinGalois.EL.hom V U = ArtinGalois.EL.hom V' U := by
-  have := (ha x).2.2.2.1 1 1 m (fun _ => n) (fun _ => n') (fun _ => V) (fun _ => V') U (by simp [h])
-  simpa using this
-
 theorem hom_dec (ha : ArtinGalois.EL.WDa) {n m k : ℕ} (V : WD x n) {d : Fin k → ℕ} (U : ∀ i, WD x (d i))
     (hU : ∀ i, (U i).Irr) (hV : V.tr = ∑ i, (U i).tr) (u : WD x m) (hu : u.Irr) :
     ArtinGalois.EL.hom V u = ∑ i, if (U i).tr = u.tr then 1 else 0 := by
@@ -145,27 +140,10 @@ theorem class_ip_neg_left (f g : VirtualWeilClass x) : ip (-f) g = - ip f g := b
 
 theorem classInner_neg_right (f g : VirtualWeilClass x) : ip f (-g) = - ip f g := by rw [classInner_comm, class_ip_neg_left, classInner_comm]
 
-theorem classInner_sub_left (f f' g : VirtualWeilClass x) : ip (f - f') g = ip f g - ip f' g := by
-  rw [sub_eq_add_neg, classInner_add_left, class_ip_neg_left]; ring
-
-theorem classInner_sub_right (f g g' : VirtualWeilClass x) : ip f (g - g') = ip f g - ip f g' := by
-  rw [sub_eq_add_neg, classInner_add_right, classInner_neg_right]; ring
-
 theorem classInner_sum_left {k : ℕ} (f : Fin k → VirtualWeilClass x) (g : VirtualWeilClass x) : ip (∑ i, f i) g = ∑ i, ip (f i) g := by
   induction k with
   | zero => simp [classInner_zero_left]
   | succ k ih => rw [Fin.sum_univ_succ, Fin.sum_univ_succ, classInner_add_left, ih]
-
-theorem classInner_self_nonneg (f : VirtualWeilClass x) : 0 ≤ ip f f := by
-  unfold ip; exact Finset.sum_nonneg fun c _ => mul_self_nonneg _
-
-theorem eq_zero_of_classInner_self_eq_zero {f : VirtualWeilClass x} (h : ip f f = 0) : f = 0 := by
-  unfold ip Finsupp.sum at h
-  rw [Finset.sum_eq_zero_iff_of_nonneg (fun c _ => mul_self_nonneg _)] at h
-  ext c
-  by_cases hc : c ∈ f.support
-  · exact mul_self_eq_zero.1 (h c hc)
-  · simpa using hc
 
 theorem hom_eq_classInner (ha : ArtinGalois.EL.WDa) {n m : ℕ} (V : WD x n) (U : WD x m) :
     (ArtinGalois.EL.hom V U : ℤ) = ip (cls ha V) (cls ha U) := by

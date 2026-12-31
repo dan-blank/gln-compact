@@ -145,15 +145,4 @@ theorem count {I C : Type} [Fintype I] [NormedField C] (μ : I → L.toSubgroup 
     (Finset.sum_eq_sum_iff_of_le (two v)).1 (Nat.eq_of_mul_eq_mul_right (Module.finrank_pos (R := ℚ_[p]) (M := v.K)) (by omega))⟩
 end PlacesOfLimitFields
 
-theorem Above.of_norm {N : ℕ} {A : Type} [NormedCommRing A] {η : Blocks N A fun v : B.PrimesAboveP L => v.K} {η₁ : Blocks N A fun w : B.PrimesAboveP L₁ => w.K}
-    (hL : ∀ g ∈ L₁.toSubgroup, a * g * a⁻¹ ∈ L.toSubgroup)
-    (h : ∀ (v : B.PrimesAboveP L) (w : B.PrimesAboveP L₁) (n : w.Kˣ →* v.Kˣ), B.pr L (w.emb * a⁻¹) = v →
-      (∀ u, Algebra.norm ℚ_[p] (n u : v.K) = Algebra.norm ℚ_[p] (u : w.K)) →
-      (∀ (χ : Fam.Ch L) u, B.comp w.emb (χ.conj a hL) u = B.comp v.emb χ (n u)) → ∀ i, ∃ i', ∀ u, η₁ w i u = η v i' (n u)) : Above a η η₁ := fun v w s l => by
-  obtain ⟨j, hj⟩ := PlacesOfLimitFields.exists_emb hL l
-  refine fun i => (h v w (Blk.normAlong j) (PlacesOfLimitFields.placeProj_eq_of_link l) (fun u => ?_) (fun χ => PlacesOfLimitFields.comp_eq hL l hj _ _ fun _ => rfl) i).imp fun _ => Blk.conj_ofChar hj
-  let _ := j.toAlgebra
-  have : IsScalarTower ℚ_[p] v.K w.K := .of_algHom j
-  exact Algebra.norm_norm (S := v.K)
-
 end ArtinSoluble.L.Multivectors

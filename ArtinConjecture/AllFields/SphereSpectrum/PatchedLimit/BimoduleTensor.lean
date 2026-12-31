@@ -59,10 +59,6 @@ theorem exists_graded (h : ∀ n > 0, Subsingleton (Y.X n)) : ∃ (X : DGModule 
 
 end Prod
 
-variable (ρ Y) in
-theorem exists_isTens (h : ∀ n > 0, Subsingleton (Y.X n)) : ∃ (X : DGModule A) (b : _), IsTens ρ Y X b :=
-  let ⟨X, b, t, _⟩ := Prod.exists_graded ρ h; ⟨X, b, t⟩
-
 theorem exists_bimodule_tensor_diagram {J : Type} [SmallCategory J] {V : J → Type} [∀ c, AddCommGroup (V c)] [∀ c, Module A (V c)]
     (ρ : ∀ c, R →+* Module.End A (V c)) (f : ∀ {c c'}, (c ⟶ c') → V c →ₗ[A] V c') (id : ∀ c v, f (𝟙 c) v = v)
     (comp : ∀ {c c' c''} (u : c ⟶ c') (u' : c' ⟶ c'') v, f (u ≫ u') v = f u' (f u v))

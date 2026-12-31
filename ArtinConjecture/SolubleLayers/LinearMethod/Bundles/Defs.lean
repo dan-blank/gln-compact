@@ -55,9 +55,4 @@ structure Rigid {Q H : Type} [Fintype Q] [DecidableEq Q] [Fintype H] [DecidableE
   once : ∀ d e, (∀ z, d z ≠ 0) → (∀ v : Q ⊕ Q → K, v ∘ Sum.map Prod.fst Prod.fst ∈ flag w true →
     move (Prod.map id c) d e (v ∘ Sum.map Prod.fst Prod.fst) ∈ flag w true) → ∀ z z', d z = d z'
 
-structure Hol (ℋ : Subring K) (r : ℕ) (A : Bool → Finset ι → K) (w : Pair ι K) : Prop extends IsPair r A w where
-  conj : ∀ σ : K ≃+* K, (∀ x ∈ ℋ, σ x = x) → ∃ w', IsPair r A w' ∧ ∀ X, Fits r X → tensor w' X = σ ∘ tensor w X
-  null : ∀ V : ValuationSubring K, ℋ ≤ V.toSubring → ∃ d : ι → K, (∀ z, d z ≠ 0) ∧
-    ∀ X, Fits r X → ∀ a, monomialTensorAction id (Sum.elim d d) (tensor w X) a / (∏ z, d z) ^ 2 ∈ V
-
 end ArtinSoluble.L.LagrangianBundles

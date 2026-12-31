@@ -13,20 +13,6 @@ def IsSIntegerPrimeGenerator (U : Subgroup GQ) (S : Set QPlace) (v : QPlace) (x 
   IsFixedSUnit U (S ∪ orb U v) x ∧ ∀ w ∈ orb U v, IntAt w x ∧ ¬ UnitAt w x ∧
     ∀ y, IsGaloisFixed₂ U y → IntAt w y → ¬ UnitAt w y → IntAt w (y / x)
 
-def ExistsRayClassCharacter : Prop := ∀ (p : ℕ) [Fact p.Prime], p ≠ 2 → ∀ (U : Subgroup GQ), IsOpen (U : Set GQ) →
-  ∀ (S : Set QPlace) (vu vl : QPlace) (x : Qb) (n : ℕ),
-  (∀ σ ∈ U, ∀ v ∈ S, σ • v ∈ S) → (QPlace.char '' S).Finite → (∀ v : QPlace, v.char = p → v ∈ S) →
-  (∀ v : QPlace, v.char ≠ p → v ∉ S → ∃ y, IsSIntegerPrimeGenerator U S v y) →
-  vu.char ≠ p → vu ∉ S → IsSIntegerPrimeGenerator U S vu x → 0 < n →
-  vl.char ≠ p → vl ∉ S → vl ∉ orb U vu →
-  (∀ σ ∈ U, σ ∈ vl.D → ∀ y : Qb, IsFixedSUnit U S (y ^ p ^ n) → σ y = y) →
-  (∃ σ ∈ U, σ ∈ vl.D ∧ ∃ y : Qb, y ^ p = x ∧ σ y ≠ y) →
-  ∃ χ : U →* Multiplicative (ZMod (p ^ n)), Function.Surjective χ ∧ IsOpen (χ.ker : Set U) ∧
-    (∀ v ∈ S, ∀ g : U, (g : GQ) ∈ v.D → χ g = 1) ∧
-    (∀ g : U, (g : GQ) ∈ vu.I → χ g = 1) ∧ (∀ a, ∃ g : U, (g : GQ) ∈ vu.D ∧ χ g = a) ∧
-    (∀ a, ∃ g : U, (g : GQ) ∈ vl.I ∧ χ g = a) ∧
-    ∀ v : QPlace, v ∉ orb U vl → ∀ g : U, (g : GQ) ∈ v.I → χ g = 1
-
 variable {p : ℕ}
 
 theorem const_inj {a b : ℕ} (h : (Filter.Germ.const a : Filter.Germ (NatHyperfilter : Filter ℕ) ℕ) = Filter.Germ.const b) :

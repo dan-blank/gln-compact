@@ -74,12 +74,6 @@ theorem null_comap : Null (𝟭 I) X (Y.comap u) e f ↔ Null u X Y e f := exist
 theorem IsMap.quasiIso_comp_of_isMap₂ (h : IsMap u X Y e f) (k : IsMap v Y Z e' g) {i} (a : IsQuasiIsomorphism (f i)) (b : IsQuasiIsomorphism (g (u.obj i))) : IsQuasiIsomorphism fun x => g _ (f i x) :=
   IsQuasiIsomorphism.comp (f := h.lm i) (g := k.lm _) b a (k.isHom _) (h.isHom i)
 
-theorem IsMap.quasiIso_of_comp_of_quasiIso (h : IsMap u X Y e f) (k : IsMap v Y Z e' g) {i} (a : IsQuasiIsomorphism fun x => g _ (f i x)) (b : IsQuasiIsomorphism (g (u.obj i))) : IsQuasiIsomorphism (f i) :=
-  IsQuasiIsomorphism.of_comp_left (f := h.lm i) (g := k.lm _) a b (k.isHom _) (h.isHom i)
-
-theorem IsMap.quasiIso_right_of_comp (h : IsMap u X Y e f) (k : IsMap v Y Z e' g) {i} (a : IsQuasiIsomorphism fun x => g _ (f i x)) (b : IsQuasiIsomorphism (f i)) : IsQuasiIsomorphism (g (u.obj i)) :=
-  IsQuasiIsomorphism.of_comp_right (f := h.lm i) (g := k.lm _) a b (k.isHom _) (h.isHom i)
-
 theorem IsMap.quasiIso_of_bijective₂ (h : IsMap u X Y e f) {i} (b : Bijective (f i)) : IsQuasiIsomorphism (f i) :=
   ⟨fun _ => b.2.forall.2 fun z _ k => ⟨z, b.1 ((h.comm i z).symm.trans k)⟩,
     b.2.forall.2 fun x k => ⟨x, 0, b.1 (by rw [← h.comm, k, h.map_zero]), by simp⟩⟩

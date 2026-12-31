@@ -14,9 +14,6 @@ variable {p : ℕ} [Fact p.Prime] {G : Type} [CommGroup G] [TopologicalSpace G]
 
 def Near (f : G → ℂ_[p]) (U : OpenSubgroup G) (r : ℝ) : Prop := ∀ g, ∀ u ∈ U, ‖f (g * u) - f g‖ ≤ r
 
-theorem Near.mono {f : G → ℂ_[p]} {U V : OpenSubgroup G} {r : ℝ} (h : Near f V r) (le : U ≤ V) : Near f U r :=
-  fun g u hu => h g u (le hu)
-
 theorem Near.shift {f : G → ℂ_[p]} {U : OpenSubgroup G} {r : ℝ} (h : Near f U r) (g : G) :
     Near (fun x => f (g * x)) U r := fun x u hu => by
   simpa only [mul_assoc] using h (g * x) u hu

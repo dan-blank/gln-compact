@@ -21,8 +21,6 @@ lemma lift_single {n : ℕ} (d : DiamondGroupModPow D n) (b : WeightIwasawaAlgeb
       (MonoidAlgebra.single d b) = b := by
   rw [MonoidAlgebra.liftNCRingHom_single]; simp
 
-lemma alg_single {n : ℕ} (b : WeightIwasawaAlgebra D c) : algebraMap (WeightIwasawaAlgebra D c) (LevelWeightDiamondAlgebra D c n) b = MonoidAlgebra.single 1 b := rfl
-
 lemma toLevelZeroQuotient_of {n : ℕ} (𝔞 : Ideal (LevelWeightDiamondAlgebra D c 0)) (d : DiamondGroupModPow D n) : toLevelZeroQuotient n 𝔞 (LevelWeightDiamondAlgebra.of D c d) = 1 := by
   show Ideal.Quotient.mk 𝔞 (algebraMap (WeightIwasawaAlgebra D c) (LevelWeightDiamondAlgebra D c 0) (MonoidAlgebra.liftNCRingHom (RingHom.id (WeightIwasawaAlgebra D c))
     (1 : DiamondGroupModPow D n →* WeightIwasawaAlgebra D c) (fun _ _ => Commute.one_right _) (MonoidAlgebra.single d 1))) = 1

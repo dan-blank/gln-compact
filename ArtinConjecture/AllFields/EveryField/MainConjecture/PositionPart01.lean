@@ -36,19 +36,9 @@ theorem FromEdge.regular [PComplete p Λ] (h : FromEdge j f r) : Regular f r fun
 variable (h : FromEdge j f r) (hp : p ≠ 2)
 include h hp
 
-variable (t σ) in
-theorem FromEdge.exists_pos (e : 2 * Fintype.card σ = Module.finrank ℚ_[p] K * Fintype.card ι) : ∃ c : σ → _, IsPos t j f r c := by
-  obtain ⟨_, _, _, φ, _, j, r, rfl, rfl, h⟩ := h
-  obtain ⟨c, k⟩ := h.exists_pos σ t j hp e
-  exact ⟨_, k.mapLocal φ (.id A) rfl⟩
-
 theorem FromEdge.isForm_iff (k : IsPos t j f r c) : IsForm t j f r d ↔ Spanned f r c d := by
   obtain ⟨_, _, _, φ, _, j, r, rfl, rfl, h⟩ := h
   exact CohomologyPosition.GeneratorProjection.isForm_iff φ h hp k
-
-theorem FromEdge.compl (k : IsPos t j f r c) {c' : σ → _} (k' : IsPos (!t) j f r c') : IsCond f r (Sum.elim c c') := by
-  obtain ⟨_, _, _, φ, _, j, r, rfl, rfl, h⟩ := h
-  exact CohomologyPosition.GeneratorProjection.compl φ h hp k k'
 
 theorem FromEdge.comp (h' : FromEdge j f r') (k : IsForm t j f r d) {X : Matrix ι ι' Λ} (e : ∀ g, r g * X = X * r' g) :
     IsForm t j f r' (d.comp (X.map f)) := by

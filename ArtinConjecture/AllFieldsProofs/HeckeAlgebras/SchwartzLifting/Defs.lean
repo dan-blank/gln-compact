@@ -40,34 +40,4 @@ def SchwartzLifting.leftTranslationRep₄ [IsTopologicalGroup G] (J : Subgroup G
 def SchwartzLifting.e (N J : Subgroup G) (t : G) (l : ℕ) (ell : V →ₗ[O] O) (F : G → V ⊗[O] M) : G → M := fun g =>
   ∑ᶠ c : N ⧸ J.subgroupOf N, SchwartzLifting.ellTensorId ell (F (g * t ^ l * ((Quotient.out c : N) : G)))
 
-open Classical in
-def SchwartzLifting.s (J : Subgroup G) (σ : Representation O J V) (v : V) (t : G) (l : ℕ) (Ω : Set G) (φ : G → M) :
-    G → V ⊗[O] M := fun x =>
-  if h : ∃ ω ∈ Ω, ∃ j ∈ J, x = ω * t ^ l * j then
-    SchwartzLifting.tensorCoeffAction J σ (⟨h.choose_spec.2.choose, h.choose_spec.2.choose_spec.1⟩ : J)⁻¹ (v ⊗ₜ[O] φ h.choose)
-  else 0
-
-structure SchwartzLifting.IwahoriGroupHypotheses (N J Jm J0 : Subgroup G) (t : G) : Prop where
-  closedN : IsClosed (N : Set G)
-  compactJ : IsCompact (J : Set G)
-  openJ : IsOpen (J : Set G)
-  prod : ∀ j ∈ J, ∃ a ∈ Jm, ∃ b ∈ J0, ∃ n ∈ J ⊓ N, j = a * b * n
-  normN : ∀ n, n ∈ N ↔ t * n * t⁻¹ ∈ N
-  normJ0 : ∀ a ∈ J0, ∀ n ∈ N, a * n * a⁻¹ ∈ N
-  commJ0 : ∀ a ∈ J0, t * a = a * t
-  conj_Jm_tendsto_one : ∀ U ∈ 𝓝 (1 : G), ∀ᶠ l in Filter.atTop, ∀ x ∈ Jm, t ^ l * x * (t ^ l)⁻¹ ∈ U
-  contrN : ∀ C : Set G, C ⊆ N → IsCompact C → ∀ U ∈ 𝓝 (1 : G), ∀ᶠ l in Filter.atTop, ∀ c ∈ C, (t ^ l)⁻¹ * c * t ^ l ∈ U
-
-structure SchwartzLifting.IwahoriModuleHypotheses (p : ℕ) (N J Jm J0 : Subgroup G) (σ : Representation O J V) (hJm : Jm ≤ J) (hJ0 : J0 ≤ J)
-    (lam : J0 →* Oˣ) (v : V) (ell : V →ₗ[O] O) : Prop where
-  cont : ∀ n : ℕ, IsOpen {j : J | ∀ x : V, ∃ y : V, σ j x - x = ((p : O) ^ n) • y}
-  vectorFixed : ∀ a : Jm, σ (Subgroup.inclusion hJm a) v = v
-  functional_invariant : ∀ n : J, (n : G) ∈ N → ell ∘ₗ σ n = ell
-  functional_apply_eq_one : ell v = 1
-  vector_character : ∀ a : J0, σ (Subgroup.inclusion hJ0 a)⁻¹ v = ((lam a : Oˣ) : O) • v
-  functional_character : ∀ a : J0, ell ∘ₗ σ (Subgroup.inclusion hJ0 a)⁻¹ = ((lam a : Oˣ) : O) • ell
-
-structure SchwartzLifting.Hyp (p : ℕ) (N J Jm J0 : Subgroup G) (t : G) (σ : Representation O J V) (hJm : Jm ≤ J) (hJ0 : J0 ≤ J)
-    (lam : J0 →* Oˣ) (v : V) (ell : V →ₗ[O] O) : Prop extends SchwartzLifting.IwahoriGroupHypotheses N J Jm J0 t, SchwartzLifting.IwahoriModuleHypotheses p N J Jm J0 σ hJm hJ0 lam v ell
-
 end ArtinAllFieldsProofs.P3_11

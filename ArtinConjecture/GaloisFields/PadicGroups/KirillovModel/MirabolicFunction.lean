@@ -11,8 +11,6 @@ namespace ArtinGaloisProofs.KirillovVectorExistence
 open ArtinGalois.EllipticWhittakerLocal ArtinGaloisProofs.SplitInversionFormula ArtinGaloisProofs.a5x_one ArtinGaloisProofs.InertMirabolicAverage ArtinGalois.AutomorphicHeckeAnalysis.CompactMirabolicSubgroup
 variable {x : LocalCorrespondence.LF} {m n : ℕ}
 
-theorem mem_unitUpperTriangular_iff (u : x.G n) : u ∈ (UTs n : Set (x.G n)) ↔ ArtinGalois.EllipticWhittakerLocal.IsUpperUnitriangularLocal u := Iff.rfl
-
 theorem genericCharacter_mul₂ (ψ : AddChar x.K Circle) {u w : x.G n} (hu : u ∈ (UTs n : Set (x.G n)))
     (hw : w ∈ (UTs n : Set (x.G n))) : ArtinGalois.AutomorphicHeckeAnalysis.CompactMirabolicSubgroup.superdiagonalCharacterValue ψ (u * w) = ArtinGalois.AutomorphicHeckeAnalysis.CompactMirabolicSubgroup.superdiagonalCharacterValue ψ u * ArtinGalois.AutomorphicHeckeAnalysis.CompactMirabolicSubgroup.superdiagonalCharacterValue ψ w :=
   ArtinGaloisProofs.WhittakerFunctionalLevelSubgroup.unipotentChar_mul ψ hu hw

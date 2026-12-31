@@ -149,9 +149,6 @@ theorem summandwiseEnd_add (D D' : ∀ j, K.X j ⟶ K.X j) (n : ℕ) :
 theorem gammaDegreewise_id (n : ℕ) : Sg K (fun j => 𝟙 _) n = 𝟙 _ := by
   apply hom_ext_inj; intro A; simp
 
-theorem gammaDegreewise_zero (n : ℕ) : Sg K (fun j => 0) n = 0 := by
-  apply hom_ext_inj; intro A; simp
-
 theorem J_comp_J (T T' : ∀ j, K.X j ⟶ K.X (j + 1)) (h : ∀ j, T j ≫ T' (j + 1) = 0) (n : ℕ) :
     J K T n ≫ J K T' (n + 1) = 0 := by
   apply hom_ext_inj; intro A

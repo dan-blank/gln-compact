@@ -79,8 +79,6 @@ def onRad : par (endSub n K b) →* Equiv.Perm (Fin n → Af K) :=
         obtain ⟨z, l, k⟩ := key γ y
         rw [Subgroup.coe_mul, map_mul, mul_assoc, e, split_eq, ← mul_assoc, k, mul_assoc, ← map_mul, split_eq, split_eq] }
 
-theorem onRad_apply (γ : par (endSub n K b)) (w) : onRad b γ w = (split b (rat γ.1 * rad b w)).1 := rfl
-
 theorem onRad_mk (w : Fin n → K) (m x) : onRad b (mk b w m) x = algebraMap K _ ∘ w + (rat (Blk.ad b m)).val *ᵥ x := congrArg Prod.fst (Blk.split_rat w m x)
 
 theorem continuous_onRad (γ : par (endSub n K b)) : Continuous (onRad b γ) := by
@@ -128,9 +126,5 @@ theorem isProperLabelling_parabolic (x : GA K (n + 1)) : IsProperLabelling (tot 
   · obtain ⟨m, i⟩ := k z.1
     obtain ⟨w, j⟩ := ((add_right_surjective ((rat (Blk.ad b m)).val *ᵥ z.2)).denseRange.comp dense_vec (by fun_prop)).mem_nhds nW
     exact ⟨mk b w m, show onLevi X (toLevi b _) _ ∈ C by rwa [toLevi_mk], mem_of_eq_of_mem (onRad_mk b w m z.2) j⟩
-
-theorem finite_lattices (x : GA K (n + 1)) : ∃ T : Finset (Set (GA K (n + 1))), ∀ w m, ∃ γ : par (endSub n K b),
-    X.latAct γ.1 ((X.cell b w m * x) • (cong p K (n + 1) : Set (GA K (n + 1)))) ∈ T :=
-  ((isProperLabelling_parabolic X b x).const (1 : ℤ)).fin.imp fun _ k w m => k (m, w) one_ne_zero
 
 end ArtinAllFields.Bd.Sol

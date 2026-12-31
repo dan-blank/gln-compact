@@ -43,14 +43,6 @@ theorem bounded (N : ℕ) : Uniform fun p _ K R W _ _ _ _ _ _ X S B => ∀ δ : 
   (bounded_of_finite N (N + 1) s D).imp fun _ H p _ K R W _ _ _ _ _ _ X S lev nil hs hD _ hδ _ hv free A hA =>
     H p K R W X S lev nil hs hD _ _ A isLv_congruence_group hA fun Δ _ pg _ lt => Bd.exact_ord X hδ hv free hA Δ pg lt
 
-theorem bounded_htpy (N : ℕ) : Uniform fun p _ K R _ _ _ _ _ _ _ X S B => ∀ δ : Fin N → (Af K)ˣ →* Rˣ, IsChar p S δ → ∀ v ∈ S,
-    ∀ (R₀ : Type) [CommRing R₀] [IsArtinianRing R₀] [Algebra R₀ R] [Module.Free R₀ R],
-    (∀ (M : Type) [AddCommGroup M] [Module R₀ M], TorFree p (R ⊗[R₀] M) S {v} δ) → ∀ A, X.IsSupp S A →
-    ∃ h : (X.ord S δ A R).Ch →+ (X.ord S δ A R).Ch, Deg 1 h ∧ (∀ (r : R₀) x, h (algebraMap R₀ R r • x) = algebraMap R₀ R r • h x) ∧
-      ∀ n > (B : ℤ), ∀ x ∈ DifferentialGrading.X n, x = d (h x) + h (d x) := fun s D =>
-  (bounded N s D).imp fun _ H p _ K R _ _ _ _ _ _ _ X S lev nil hs hD δ hδ v hv _ _ _ _ _ free A hA =>
-    Bd.htpy_of_exact X hδ hA (H p K R _ X S lev nil hs hD δ hδ v hv (free _) A hA)
-
 theorem control (n : ℕ) : Uniform fun p _ K R W _ _ _ _ _ _ X S B => ∀ δ : Fin n → (Af K)ˣ →* Rˣ, IsChar p S δ → TorFree p W S X.P δ →
     ∀ 𝓘 b, n ≠ 0 → IsProper n 𝓘 → ExactAbove (X.high S (X.principalSeriesAt W S δ) 1 𝓘 {b}).Ch B := fun s D =>
   (bounded_of_finite (n + 1) (2 * n + 4) s D).imp fun _ H p _ K R W _ _ _ _ _ _ X S lev nil hs hD _ hδ free _ _ pos pr =>

@@ -87,8 +87,6 @@ theorem existsSphericalCuspVector_of (cen : ArtinGalois.Fam.NonzeroMembersCuspid
   have cu (ψ a b) := (cen K m φ hn hφ ψ a b).1
   exact ⟨ψ, mem, cu ψ mem hψ.ne, fun w a h => sat w a (ArtinGaloisProofs.StrongMultiplicityOneSatake₂.sat_fwd hn hφ cu π hL w a h)⟩
 
-theorem sphericalVectorOfLocalParameters_holds : ArtinGalois.Fam.SphericalVectorOfLocalParameters := fun cen _ _ => existsSphericalCuspVector_of cen
-
 theorem isotypicOfSameSpace_holds : ArtinGalois.Fam.F8B_lev.IsotypicOfSameSpace := fun cen K _ n φ ψ w σ hn hφ hσ mem ψ0 => by
   obtain ⟨hψ, sp⟩ := cen K n φ hn hφ ψ mem ψ0
   obtain ⟨e, he⟩ := exists_adelicModelComparison K n

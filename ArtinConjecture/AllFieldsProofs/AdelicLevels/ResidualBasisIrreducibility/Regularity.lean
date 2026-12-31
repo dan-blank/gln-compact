@@ -28,9 +28,6 @@ theorem rel_one {v : Qp p} (hv : ‖v‖ ≤ 1) : Rel (algebraMap ℤ_[p] (Qp p)
     IsScalarTower.algebraMap_apply ℤ_[p] ℚ_[p] (Qp p)]
   rfl
 
-theorem norm_prime_eq_inv₇ : ‖(p : Qp p)‖ = (p : ℝ)⁻¹ := by
-  rw [← map_natCast (algebraMap ℚ_[p] (Qp p)), norm_algebraMap', Padic.norm_p]
-
 section Field
 variable (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E]
 

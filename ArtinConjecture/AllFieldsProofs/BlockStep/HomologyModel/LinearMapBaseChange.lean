@@ -48,9 +48,6 @@ theorem bcMap_smul {β : M' →ₛₗ[ψ] M} (hβ : ArtinAllFields.EF.Sh.IsBC β
     bcMap hβ γ (r • g) = ψ r • bcMap hβ γ g :=
   bcMap_eq hβ γ _ fun v => by simp [bcMap_spec]
 
-theorem bcMap_id {β : M' →ₛₗ[ψ] M} (hβ : ArtinAllFields.EF.Sh.IsBC β) : bcMap hβ β LinearMap.id = LinearMap.id :=
-  bcMap_eq hβ β _ fun v => rfl
-
 end stage
 
 section prod
@@ -194,15 +191,6 @@ theorem trans_apply_eq {β : ∀ i, M' i →ₛₗ[ψ i] M i} (hβ : ∀ i ∈ G
   by_cases hi : i ∈ G
   · rw [trans_apply _ _ _ _ _ hi, trans_apply _ _ _ _ _ hi, h i hi]
   · rw [trans_out _ _ _ _ _ hi, trans_out _ _ _ _ _ hi]
-
-theorem trans_stage_good {β : ∀ i, M' i →ₛₗ[ψ i] M i} (hβ : ∀ i ∈ G, ArtinAllFields.EF.Sh.IsBC (β i)) (γ : ∀ i, N' i →ₛₗ[ψ i] N i)
-    (F : (∀ i, M' i) →ₗ[∀ i, R' i] (∀ i, N' i)) {i : I} (hi : i ∈ G) (m : M' i) :
-    stage (trans G ψ hβ γ F) i (β i m) = γ i (stage F i m) := by
-  rw [stage, LinearMap.coe_mk, AddHom.coe_mk, trans_apply _ _ _ _ _ hi, Pi.single_eq_same, bcMap_spec]
-
-theorem trans_stage_bad {β : ∀ i, M' i →ₛₗ[ψ i] M i} (hβ : ∀ i ∈ G, ArtinAllFields.EF.Sh.IsBC (β i)) (γ : ∀ i, N' i →ₛₗ[ψ i] N i)
-    (F : (∀ i, M' i) →ₗ[∀ i, R' i] (∀ i, N' i)) {i : I} (hi : i ∉ G) : stage (trans G ψ hβ γ F) i = 0 := by
-  ext m; rw [stage, LinearMap.coe_mk, AddHom.coe_mk, trans_out _ _ _ _ _ hi, LinearMap.zero_apply]
 
 end more
 

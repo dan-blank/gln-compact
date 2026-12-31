@@ -32,12 +32,6 @@ theorem scalar1 (g : x.G 1) : GeneralLinearGroup.scalar (Fin 1) (GeneralLinearGr
     obtain rfl : j = 0 := Subsingleton.elim _ _
     simp [GeneralLinearGroup.scalar, det_fin_one])
 
-theorem diagonal_det_eq_self_GL1 (g : x.G 1) : RamanujanSelberg.blockScalarDiagonal 1 (GeneralLinearGroup.det g) = g :=
-  Units.ext (Matrix.ext fun i j => by
-    obtain rfl : i = 0 := Subsingleton.elim _ _
-    obtain rfl : j = 0 := Subsingleton.elim _ _
-    simp [RamanujanSelberg.blockScalarDiagonal, det_fin_one])
-
 theorem continuous_scalar_one : Continuous (GeneralLinearGroup.scalar (Fin 1) : x.Kˣ → x.G 1) :=
   Continuous.units_map _ (continuous_matrix fun i j => by
     obtain rfl : i = j := Subsingleton.elim _ _

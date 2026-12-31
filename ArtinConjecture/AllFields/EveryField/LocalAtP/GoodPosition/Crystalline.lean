@@ -41,16 +41,6 @@ theorem CriticalPoints₂.Tri.splits {A : weil K → Matrix ν ν (Per p R)} {h 
     rw [Matrix.smul_apply, Matrix.mul_diagonal, Matrix.diag_apply, T.diag, ← Algebra.commutes, ← Algebra.smul_def, mul_smul]; rfl
   · rw [Matrix.diagonal_mul, Matrix.diag_apply, T.diag, ← Algebra.smul_def]; exact congrFun ((hy i).2.2 w) j
 
-theorem exists_splits {A : weil K → Matrix ν ν (Per p R)} (c : Continuous A) (mul : ∀ v w, A (v * w) = A v * v.1 • A w)
-    {h : ν → ℤ} (inj : h.Injective) (tri : ∀ w i j, h i < h j → A w i j = 0) {δ : ν → Kˣ →ₜ* Rˣ}
-    (diag : ∀ w i, A w i i = algebraMap R _ (δ i (recip w)))
-    (dom : ∀ i j, h j < h i → (∀ σ, Pos (δ i / δ j) σ) ∧ AvoidsH2Collisions (δ i / δ j) ∧ ∀ m, Avoids (δ i / δ j) (mono m)) :
-    ∃ k X Y, Splits F A h k X Y := by
-  have := Sen.char0 p R
-  obtain ⟨κ, hκ⟩ := ((Set.finite_range fun x : ν × ν × Emb p K => wt ⇑(δ x.1 / δ x.2.1) x.2.2).preimage
-    (Nat.cast_injective (R := R)).injOn).bddAbove
-  exact ⟨κ, CriticalPoints₂.Tri.splits F hp ⟨c, mul, inj, tri, diag, dom⟩ fun i j σ k e => hκ ⟨(i, j, σ), e⟩⟩
-
 variable {V : MatRep K.fixingSubgroup ν C} {h : ν → ℤ}
 
 theorem IsOrd.exists_splits (o : IsOrd V h) {k : ℕ} (le : ∀ i j, h i - h j ≤ k) :

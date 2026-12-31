@@ -190,7 +190,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.DeRhamExactness.Main
 import ArtinConjecture.GaloisFields.AutomorphicForms.DeRhamResolution.LinearLeftInverse
 import ArtinConjecture.GaloisFields.AutomorphicForms.DeRhamResolution.Acyclicity
 import ArtinConjecture.GaloisFields.AutomorphicForms.HarmonicEigenvectors.Main
-import ArtinConjecture.GaloisFields.Families.Embedding.Main
 import ArtinConjecture.GaloisFields.Families.FamilyThroughPoint.Assembly
 import ArtinConjecture.GaloisFields.Families.FamilyThroughPoint.IntegralPoint
 import ArtinConjecture.GaloisFields.Families.FamilyThroughPoint.NormalOfEtale
@@ -327,7 +326,6 @@ import ArtinConjecture.GaloisFields.RealGroups.KTypes.Injectivity
 import ArtinConjecture.GaloisFields.RealGroups.KTypes.Surjectivity
 import ArtinConjecture.GaloisFields.AutomorphicForms.BaseChangeSupport.SphericalAlmostEverywhere
 import ArtinConjecture.GaloisFields.AutomorphicForms.LevelConjugation.Main
-import ArtinConjecture.GaloisFields.Families.Nebentypus.WeightAndLevel
 import ArtinConjecture.GaloisFields.Families.InverseLimits.ModelComplex
 import ArtinConjecture.GaloisFields.HeckeAlgebras.LocalOperators.BlockSymmetricToSymmetric
 import ArtinConjecture.GaloisFields.HeckeAlgebras.LocalOperators.LocalHeckeAction

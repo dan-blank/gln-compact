@@ -49,15 +49,4 @@ theorem coprimeKernelReducedOfFaithful_holds : CoprimeKernelReducedOfFaithful :=
     haveI := hred O W f hf n T hker
     exact isReduced_of_injective F hF
 
-theorem principalKernelReducedOfFaithful_holds : PrincipalKernelReducedOfFaithful := by
-  intro hred O W _ _ _ _ _ _ _ _ _ _ f hf d T _ _ _ _ hg
-  obtain ⟨g, _, hker, hgm⟩ := hg
-  refine coprimeKernelReducedOfFaithful_holds hred O W f hf d T ?_ ⟨g, by rw [hker]; exact Ideal.mem_span_singleton_self g, hgm⟩
-  haveI : (RingHom.ker (algebraMap (MvPowerSeries (Fin d) O) T)).IsPrime := RingHom.ker_isPrime _
-  have hmin : RingHom.ker (algebraMap (MvPowerSeries (Fin d) O) T) ∈
-      (Ideal.span (({g} : Finset (MvPowerSeries (Fin d) O)) : Set (MvPowerSeries (Fin d) O))).minimalPrimes := by
-    rw [Finset.coe_singleton, ← hker]
-    exact ⟨⟨inferInstance, le_rfl⟩, fun _ hq _ => hq.2⟩
-  simpa using Ideal.height_le_card_of_mem_minimalPrimes_span_finset hmin
-
 end ArtinGalois.FA

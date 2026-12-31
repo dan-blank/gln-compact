@@ -16,8 +16,6 @@ def zO (c : Coef B) : ℤ_[B.p] →+* c.O :=
     rw [norm_algebraMap']
     exact z.2
 
-theorem inc_padicInt_image {c c' : Coef B} (hc : c.Ep ≤ c'.Ep) (z : ℤ_[B.p]) : Coef.inc hc (zO c z) = zO c' z := rfl
-
 section coords
 variable (c : Coef B)
 

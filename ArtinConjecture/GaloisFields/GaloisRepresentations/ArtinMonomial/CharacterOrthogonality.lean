@@ -35,9 +35,6 @@ theorem chi_cls (ρ : AbsGaloisRat → GL (Fin n) ℂ) (hρ : ArtinRep F ρ) (hG
   · rw [chi, chi, hρ.1 _ (mul_mem hb ha) _ (inv_mem hb), hρ.1 _ hb _ ha, rho_inv ρ hρ hb, Units.val_mul, Units.val_mul,
       Matrix.trace_units_conj]
 
-theorem cls_mul {f g : AbsGaloisRat → ℂ} (hf : Cls F L f) (hg : Cls F L g) : Cls F L (fun x => f x * g x) :=
-  ⟨fun a ha l hl => by simp only [hf.1 a ha l hl, hg.1 a ha l hl], fun a ha b hb => by simp only [hf.2 a ha b hb, hg.2 a ha b hb]⟩
-
 theorem cls_star {f : AbsGaloisRat → ℂ} (hf : Cls F L f) : Cls F L (fun x => star (f x)) :=
   ⟨fun a ha l hl => by simp only [hf.1 a ha l hl], fun a ha b hb => by simp only [hf.2 a ha b hb]⟩
 

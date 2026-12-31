@@ -29,20 +29,10 @@ include he
 theorem triple_mul (a a') : triple S b c s s' e (a * a') = triple S b c s s' e a + triple S b c s s' e a' := by
   obtain ⟨T, h, -⟩ := Mx.triple_hom hρ hb hc he
   simp [h]
-theorem triple_loc {v} (hv : v ∈ S.primes) {g} (hg : g ∈ Dec v) : triple S b c s s' e (S.loc v.place g) = thetaAt b c s s' e v g :=
-  let ⟨_, h, l⟩ := Mx.triple_hom hρ hb hc he; (h _).trans (l v hv g hg)
 theorem triple_congr (x y : ι → R) {s₁ s₁'} (h₁ : ∀ v ∈ S.primes, if up v then s₁' v = s' v + y else s₁ v = s v + x)
     (he' : IsCorner A S (fun g => b g + (ρ g *ᵥ x - x)) (fun g => c g + (ρ.dual g *ᵥ y - y)) e') {a} (ha : a ∈ S.U) :
     triple S (fun g => b g + (ρ g *ᵥ x - x)) (fun g => c g + (ρ.dual g *ᵥ y - y)) s₁ s₁' e' a = triple S b c s s' e a :=
   Mx.congr hρ hb hc he x y h₁ he' ha
-theorem triple_pull {F' : Fld E} {S' : F'.Lev} (γ : 𝔾 p) (hγ : ∀ x ∈ F'.G, γ * x * γ⁻¹ ∈ F.G) (π : F'.G →* F.G)
-    (hπ : ∀ x, (π x : 𝔾 p) = γ * x * γ⁻¹) (hS : ∀ w, w ∈ S' ↔ γ • w ∈ S) (hE : γ ∈ E.E) (h : F'.Prime → F.G)
-    (hh : ∀ v, (h v : 𝔾 p) • (F.prime (γ • v.place)).place = γ • v.place) :
-    let s₁ v := ρ (h v) *ᵥ s (F.prime (γ • v.place)) - b (h v)
-    let s₁' v := ρ.dual (h v) *ᵥ s' (F.prime (γ • v.place)) - c (h v)
-    IsArrow A S' (ρ.comp π) (b ∘ π) s₁ false ∧ IsArrow A S' (MatRep.dual (ρ.comp π)) (c ∘ π) s₁' true ∧ IsCorner A S' (b ∘ π) (c ∘ π) (e ∘ π) ∧
-      ∀ a, triple S' (b ∘ π) (c ∘ π) s₁ s₁' (e ∘ π) a = triple S b c s s' e (S'.levelConjugationHom S γ hγ a) :=
-  Mx.pull hρ hb hc he γ hγ π hπ hS hE h hh
 end
 
 variable {ρ : MatRep F.G ι A} (hρ : ρ.IsRep A S.set) {B : Matrix m m A}

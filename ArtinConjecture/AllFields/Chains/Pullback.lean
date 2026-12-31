@@ -24,11 +24,6 @@ theorem pull_eq_of_coef {J' Y' W' 𝒜' : Type} [AddCommGroup W'] (π : J' → J
   rw [List.map_id] at this
   exact this.trans (sh_congr fun r o => e _ (List.take_subset _ _) t r (o.mono (List.Subset.refl _) (List.drop_subset _ _)))
 
-theorem pull_map {J' Y' W' : Type} [AddCommGroup W'] (π : J' → J) (e : Y' → Y) (w : Y' → W →+ W') (η : List (I × J) → (Y' → W') → M) (s h) :
-    𝔉.pull D f ℓ (fun r h => η r fun y => w y (h (e y))) (List.map π s) h =
-      𝔉.pull D f (fun j y => ℓ (π j) (e y)) (fun r => η (r.map (Prod.map id π))) s fun y => w y (h (e y)) :=
-  pull_eq_of_coef π fun u _ t r _ => congrArg _ (funext fun y => by simp [Pl.coef, comp_def])
-
 theorem pull_alexanderWhitney_projection_formula (g : ℕ) {m : List (I × J) → List J → (Y → W) → M} (nil : ∀ u x, m [] u x = 0) (n : ∀ r x, Normal (m r · x)) (s x) :
     𝔉.pull D f ℓ (fun r x => aw g (fun r u => m r (u.map Prod.snd) x) r) s x =
       (-1 : ℤ) ^ (D * g) • aw g (fun t u => 𝔉.pull D f ℓ (m · u) t x) s := by
@@ -123,16 +118,6 @@ theorem pull_add (o : ∀ r, η r 0 = 0) (o' : ∀ r, η' r 0 = 0) :
   obtain ⟨z, -, e⟩ := h.exists_sum hf hb
   rw [e M η o, e M η' o', e M _ (by simp [o, o'])]; simp only [smul_add, Finsupp.sum_add]
 
-theorem pull_sub (o : ∀ r, η r 0 = 0) (o' : ∀ r, η' r 0 = 0) :
-    𝔉.pull D f ℓ (fun r x => η r x - η' r x) s (k b) = 𝔉.pull D f ℓ η s (k b) - 𝔉.pull D f ℓ η' s (k b) := by
-  rw [eq_sub_iff_add_eq, ← h.pull_add hf hb (by simp [o, o']) o']; simp
-
-theorem pull_sum {ι : Type} (T : Finset ι) {η : ι → List (I × J) → (Y → W) → M} (o : ∀ i ∈ T, ∀ r, η i r 0 = 0) :
-    𝔉.pull D f ℓ (fun r x => ∑ i ∈ T, η i r x) s (k b) = ∑ i ∈ T, 𝔉.pull D f ℓ (η i) s (k b) := by
-  obtain ⟨z, -, e⟩ := h.exists_sum hf hb
-  rw [e M (fun r x => ∑ i ∈ T, η i r x) fun r => Finset.sum_eq_zero (o · · r), Finset.sum_congr rfl fun i m => e M _ (o i m)]
-  simp only [Finset.smul_sum]; exact Finset.sum_comm
-
 theorem pull_act (γ : Γ) : 𝔉.pull D f ℓ η (s.map (Ψ.act γ)) (k (Ψ.ρ γ b)) =
     𝔉.pull D f ℓ (fun r x => η (r.map (Φ.act (1, γ))) (Φ.ρ (1, γ) x)) s (k b) :=
   pull_eq_of_coef _ fun u hu t r _ => by
@@ -155,14 +140,6 @@ theorem pull_cob [Module R M] (hη : (Φ.res (MonoidHom.inl G Γ)).IsCo η) :
 
 end
 variable [Module R M]
-
-theorem pull_add_right {k'} (h : 𝔉.IsPull α good Ψ Φ mv k ℓ) (h' : 𝔉.IsPull α good Ψ Φ mv k' ℓ) (hf : 𝔉.IsFam D α good f) {s b} (hb : b ∈ Ψ.sub s)
-    {η : _ → _ → M} (hη : ∀ r, LinOn (Φ.sub r) (η r)) : 𝔉.pull D f ℓ η s (k b + k' b) = 𝔉.pull D f ℓ η s (k b) + 𝔉.pull D f ℓ η s (k' b) :=
-  (pull_lin hη s).add _ (h.pullable hf hb) _ (h'.pullable hf hb)
-
-theorem pull_sum_right {ι : Type} {T : Finset ι} {k : ι → B → Y → W} (h : ∀ i ∈ T, 𝔉.IsPull α good Ψ Φ mv (k i) ℓ) (hf : 𝔉.IsFam D α good f) {s b}
-    (hb : b ∈ Ψ.sub s) {η : _ → _ → M} (hη : ∀ r, LinOn (Φ.sub r) (η r)) : 𝔉.pull D f ℓ η s (∑ i ∈ T, k i b) = ∑ i ∈ T, 𝔉.pull D f ℓ η s (k i b) :=
-  lin_sum (pull_lin hη s) fun i m => (h i m).pullable hf hb
 
 theorem add {k'} (h : 𝔉.IsPull α good Ψ Φ mv k ℓ) (h' : 𝔉.IsPull α good Ψ Φ mv k' ℓ) : 𝔉.IsPull α good Ψ Φ mv (fun b => k b + k' b) ℓ := by
   have ne {b y} (n : (k b + k' b) y ≠ 0) : k b y ≠ 0 ∨ k' b y ≠ 0 := support_add (k b) (k' b) n

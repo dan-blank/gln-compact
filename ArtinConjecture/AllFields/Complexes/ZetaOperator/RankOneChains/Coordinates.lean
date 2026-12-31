@@ -15,7 +15,6 @@ theorem comm (a b : GA K 1) : a * b = b * a :=
   Units.ext (Matrix.ext fun i j => by simp [Matrix.mul_apply, i.fin_one_eq_zero, j.fin_one_eq_zero, mul_comm])
 scoped instance (H : Subgroup (GA K 1)) : H.Normal := ⟨fun a h b => by rwa [comm b, mul_inv_cancel_right]⟩
 scoped instance : Module R (X.one S (univ R τ)).Ch := .compHom _ (algebraMap R (Cyc R q))
-theorem smul_def (a : R) (x : (X.one S (univ R τ)).Ch) : a • x = algebraMap R (Cyc R q) a • x := rfl
 scoped instance : IsScalarTower R (Cyc R q) (X.one S (univ R τ)).Ch := .of_algebraMap_smul fun _ _ => rfl
 
 theorem isDifferentialGraded_one {χ : (Af K)ˣ →* Rˣ} : IsDifferentialGraded R (X.one S χ).Ch := X.valid_sys.isDifferentialGraded₂

@@ -61,15 +61,6 @@ theorem oneCocycle_vectorReduction {a b : ℕ} (hab : a ≤ b) {h' : Γ p → Fi
     simp only
     rw [hz.cyc x hx y hy, vectorReduction_add, vectorReduction_modPrimePowAction]
 
-theorem oneCoboundary_vectorReduction_sub {a b : ℕ} (hab : a ≤ b) {x y : Γ p → Fin m → ZMod (p ^ b)}
-    (h : ArtinSoluble.PoitouTate₃.OneCoboundary (ArtinGalois.TateEulerIntegralRep.modPrimePowAction p b H R) H (x - y)) :
-    ArtinSoluble.PoitouTate₃.OneCoboundary (ArtinGalois.TateEulerIntegralRep.modPrimePowAction p a H R) H ((fun g => rdV a b hab (x g)) - fun g => rdV a b hab (y g)) := by
-  obtain ⟨u, hu⟩ := h
-  refine ⟨rdV a b hab u, fun g hg => ?_⟩
-  have e := hu g hg
-  simp only [Pi.sub_apply] at e ⊢
-  rw [← vectorReduction_sub, e, vectorReduction_sub, vectorReduction_modPrimePowAction]
-
 theorem smoothCochain_add {X : Type} [Add X] {f f' : Γ p → X} (hf : ArtinSoluble.PoitouTate₃.IsContinuousCochain1 f) (hf' : ArtinSoluble.PoitouTate₃.IsContinuousCochain1 f') :
     ArtinSoluble.PoitouTate₃.IsContinuousCochain1 (fun g => f g + f' g) := by
   obtain ⟨N1, h1⟩ := hf

@@ -24,19 +24,4 @@ def CentralCharConjNormTrivial : Prop := ArtinGalois.BaseChangeLemmaOfInputs.Con
   ArtinGalois.AutomorphicAnalyticInputs.IsConj c → ∀ f : RamanujanSelberg.Form k, ArtinGalois.Aut.Polarised f → ∀ (y : (RamanujanSelberg.Ad k)ˣ) g,
     f.φ (RamanujanSelberg.blockScalarDiagonal f.n (y * Units.map c.toMonoidHom y) * g) = f.φ g
 
-def CentralCharTrivialOnSigns : Prop := ArtinGalois.AutomorphicAnalyticInputs.Tree → ArtinGalois.BaseChangeLemmaOfInputs.CenInf → ∀ (k : DworkFamily.St.Fld) [NumberField k] [IsCMField k]
-  (f : RamanujanSelberg.Form k), ArtinGalois.Aut.Polarised f → Odd f.n → ∀ (T : Finset (InfinitePlace k)) g,
-    f.φ (RamanujanSelberg.blockScalarDiagonal f.n (signIdele T) * g) = f.φ g
-
-theorem centralChar_totallyReal_of_index_norm_sign (hI : ClassFieldTheoryConjFixedIdeleIndex) (hN : CentralCharConjNormTrivial) (hS : CentralCharTrivialOnSigns) : ArtinGalois.BaseChangeLemmaOfInputs.FiniteCentralCharacterOfInputs := by
-  unfold ArtinGalois.BaseChangeLemmaOfInputs.FiniteCentralCharacterOfInputs
-  intro _ hT _ _ _ _ hC hInf
-  unfold ArtinGalois.BaseChangeLemmaOfInputs.FiniteCentralCharacterProperty
-  intro k _ _ c f hc hp hodd z hz g
-  obtain ⟨γ, y, T, rfl⟩ := hI k c hc z hz
-  obtain ⟨g0, h0⟩ : ∃ g0, f.φ g0 ≠ 0 := Function.ne_iff.1 f.cusp.ne
-  rw [ArtinGaloisProofs.F8B_cen.scalarGL_mul₃, ArtinGaloisProofs.F8B_cen.scalarGL_mul₃, mul_assoc, mul_assoc,
-    ArtinGaloisProofs.F8B_cen.cc_spec f.cusp h0, show ArtinGaloisProofs.F8B_cen.cc f.φ g0 (Units.map (algebraMap k (RamanujanSelberg.Ad k)).toMonoidHom γ) = 1 from
-      ArtinGaloisProofs.F8B_cen.centralCharacter_principal_eq_one f.cusp h0 γ, one_mul, hN hC k c hc f hp y, hS hT hInf k f hp hodd T g]
-
 end ArtinGalois.AutomorphicHeckeAnalysis

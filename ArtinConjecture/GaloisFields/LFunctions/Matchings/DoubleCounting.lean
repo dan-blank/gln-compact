@@ -22,9 +22,6 @@ def matchedKind {m : ℕ} (π : Fin m → B.Form) (mt : Fin m → Option (Fin m)
     .inr (π a, π h.choose.1, h.choose.2)
   else .inl (π a)
 
-theorem kindOf_eq {m : ℕ} (π : Fin m → B.Form) (mt : Fin m → Option (Fin m))
-    (a : {a // mt a = none}) : ArtinGalois.MeanValueIntermediateSteps.kindOf W c i π mt a = matchedKind W c i π mt a.1 := rfl
-
 abbrev KindFamilyIndex {m' : ℕ} (κ : Fin m' → Kind B) : Type := Fin m' ⊕ {a // (κ a).isRight = true}
 
 def mkπ {m m' : ℕ} (κ : Fin m' → Kind B) (σ : KindFamilyIndex κ ≃ Fin m) (b : Fin m) : B.Form :=

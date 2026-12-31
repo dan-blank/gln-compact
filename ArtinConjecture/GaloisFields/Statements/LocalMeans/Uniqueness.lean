@@ -29,13 +29,4 @@ def IsAdmissibleSplitMean {k : Fld} [NumberField k] [IsCMField k] {k' L K : Fld}
 def IsRationalOnLeftHalfPlane (I : ℂ → ℂ) (q : ℕ) : Prop :=
   ∃ ha hb : Polynomial ℂ, hb ≠ 0 ∧ ∃ C : ℝ, ∀ s : ℂ, s.re < C → I s * hb.eval ((q : ℂ) ^ (-s)) = ha.eval ((q : ℂ) ^ (-s))
 
-def LocUniq : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (k' L K : Fld) [NumberField K] [NumberField L]
-    (hS : Setting k k' L K) (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (g : GlobalChoices k) (n r : ℕ) (v : (places k).V)
-    (c : Cf (base T) r) (t : Fin c.1 → ℝ),
-  (∀ (h : ¬ (places k).split v) (Φ : Matrix (Fin (2 * n + 1)) (Fin (2 * n + 1)) (g.Qi v h).x.K → ℂ) (I I' : ℂ → ℂ),
-    IsAdmissibleInertMean T g n r v h Φ c t I → IsAdmissibleInertMean T g n r v h Φ c t I' → IsRationalOnLeftHalfPlane I (g.Qi v h).x.q ∧
-      ∃ C : ℝ, ∀ s : ℂ, s.re < C → I s = I' s) ∧
-  ∀ (h : (places k).split v) (Φ : Matrix (Fin (2 * n + 1)) (Fin (2 * n + 1)) (g.Qs v h).x.K → ℂ) (I I' : ℂ → ℂ),
-    IsAdmissibleSplitMean T g n r v h Φ c t I → IsAdmissibleSplitMean T g n r v h Φ c t I' → IsRationalOnLeftHalfPlane I (g.Qs v h).x.q ∧
-      ∃ C : ℝ, ∀ s : ℂ, s.re < C → I s = I' s
 end ArtinGalois.AutomorphicHeckeAnalysis.LocalMeanUniqueness

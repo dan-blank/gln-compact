@@ -65,51 +65,10 @@ theorem cop_K {D : ArtinGalois.Fam.Datum B} (hD : ArtinGalois.Fam.DatumOf d11 D)
   rw [hD.2.1]
   exact RegularReciprocity.PadicHodgeComparison.gal_anti (Kf_le (d9 := d9) D.F) (ArtinGaloisProofs.InducedHodgeTateWeightStep.gal_sup.2 ⟨h2, pow_mem hgF n⟩)
 
-theorem core (hyp : ArtinGalois.Fam.F0_join.Hyp) {D : ArtinGalois.Fam.Datum B} (hD : ArtinGalois.Fam.DatumOf d11 D) {σ : AbsGaloisRat}
-    (hσ : σ ∈ Gal d2.kp) : ∃ h ∈ Gal D.K, σ⁻¹ * h ∈ Gal d6.Mt := by
-  obtain ⟨g, hg, gL, gk, gc, gM⟩ := hyp.2.2.1 B.p d1 d2 d3 d4 d5 d6 d7 d8 d9 1 (one_mem _) 1 1 (one_mem _) σ hσ
-  have := ArtinGaloisProofs.F0K_psi.finiteDimensional_K_sup_Mt (d6 := d6) d9
-  obtain ⟨h, hh, e⟩ := ArtinGaloisProofs.b1_omega.surj d10.hΩ.1 (ArtinGaloisProofs.F0K_psi.stable_K_sup_Mt d9) d10.hΩ.2.2.2.2.1 g hg
-  have hFD := ArtinGaloisProofs.F0K_psi.F_le_and_le_omega hD
-  have hKsub : d9.K ≤ d9.K ⊔ d6.Mt := le_sup_left
-  have Lle : d1.L ≤ d9.K := by unfold I9.K Kf; exact le_sup_of_le_left (le_sup_of_le_left le_sup_left)
-  have kle : d2.k ≤ d9.K := by unfold I9.K Kf; exact le_sup_of_le_left (le_sup_of_le_left le_sup_right)
-  have cle : cyc B.p ≤ d9.K := by unfold I9.K Kf; exact le_sup_right
-  have hK : h ∈ Gal D.K := by
-    rw [hD.2.1]
-    unfold Kf
-    refine ArtinGaloisProofs.InducedHodgeTateWeightStep.gal_sup.2 ⟨ArtinGaloisProofs.InducedHodgeTateWeightStep.gal_sup.2 ⟨ArtinGaloisProofs.InducedHodgeTateWeightStep.gal_sup.2 ⟨?_, ?_⟩,
-      RegularReciprocity.PadicHodgeComparison.gal_anti hFD.2 hh⟩, ?_⟩
-    · exact RegularReciprocity.PadicHodgeComparison.mem_gal.2 fun x hx => by rw [← e x (hKsub (Lle hx)), gL x hx, AlgEquiv.one_apply]
-    · exact RegularReciprocity.PadicHodgeComparison.mem_gal.2 fun x hx => by rw [← e x (hKsub (kle hx)), gk x hx, AlgEquiv.one_apply]
-    · exact RegularReciprocity.PadicHodgeComparison.mem_gal.2 fun x hx => by rw [← e x (hKsub (cle hx)), gc x hx, AlgEquiv.one_apply]
-  have hσM : ∀ x ∈ d6.Mt, h x = σ x := fun x hx => by
-    rw [← e x (le_sup_right (a := d9.K) hx)]; exact gM x hx
-  refine ⟨h, hK, RegularReciprocity.PadicHodgeComparison.mem_gal.2 fun x hx => ?_⟩
-  rw [AlgEquiv.mul_apply, hσM x hx, ArtinGaloisProofs.F0K_psi.inv_app]
-
-theorem onto (hyp : ArtinGalois.Fam.F0_join.Hyp) {D : ArtinGalois.Fam.Datum B} (hD : ArtinGalois.Fam.DatumOf d11 D) (a : ZMod B.p) (e : ℤ)
-    (he : e = 1 ∨ e = -1) : ∃ g ∈ Gal D.K, d6.c g = a ∧ d2.ω g = e := by
-  obtain ⟨σ, hσ, hca, hωa⟩ := d6.onto a e he
-  obtain ⟨h, hK, hk⟩ := core hyp hD hσ
-  obtain ⟨hkp, hc0, hw0⟩ := (d6.hMt _).1 hk
-  have eh : h = σ * (σ⁻¹ * h) := by group
-  refine ⟨h, hK, ?_, ?_⟩
-  · rw [eh, d6.cocyc σ hσ _ hkp, hc0, mul_zero, add_zero, hca]
-  · have hs : h (ArtinGalois.Data.sq (d2.l1 : ℚ)) = σ (ArtinGalois.Data.sq (d2.l1 : ℚ)) :=
-      ArtinGaloisProofs.F0K_psi.app_of_inv σ h _ (ArtinGaloisProofs.F0K_psi.omega_eq_one_iff_apply_sqrt.1 hw0)
-    rw [← hωa]
-    simp only [I2.ω, ArtinGalois.Data.quad, hs]
-
 theorem finiteDimensional_F_sup_Mt (D : ArtinGalois.Fam.Datum B) : FiniteDimensional ℚ (D.F ⊔ d6.Mt : Fld) := by
   have := ArtinGaloisProofs.InducedHodgeTateWeightStep.fd_M d6
   have : FiniteDimensional ℚ d6.Mt := ArtinGaloisProofs.b1_omega.fd_of_le (ArtinGaloisProofs.F0K_psi.Mt_le_sup_sqrtF d6)
   infer_instance
-
-theorem totallyReal_F_sup_Mt (hyp : ArtinGalois.Fam.F0_join.Hyp) {D : ArtinGalois.Fam.Datum B} (hD : ArtinGalois.Fam.DatumOf d11 D) :
-    TotReal (D.F ⊔ d6.Mt) :=
-  ArtinGaloisProofs.b1_omega.TotReal_sup (fun c hc x hx => d10.hΩ.2.2.1 c hc x ((ArtinGaloisProofs.F0K_psi.F_le_and_le_omega hD).2 hx))
-    (hyp.1 B.p d1 d2 d3 d4 d5 d6).2.2
 
 theorem big_le {D : ArtinGalois.Fam.Datum B} (hD : ArtinGalois.Fam.DatumOf d11 D) :
     D.K ⊔ (D.F ⊔ d6.Mt) ≤ (Kf d7 d9.F ⊔ d6.Mt) ⊔ D.F := by

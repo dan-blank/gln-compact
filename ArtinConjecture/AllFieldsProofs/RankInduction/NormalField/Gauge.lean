@@ -54,8 +54,6 @@ theorem coord_universalBlock (a : BlockCoordinate D) : (uB O D).co a = Ser.X O a
   | δ v g i => simp [Blk.co, uB, Blk.of]
   | c v g i k => simp [Blk.co, uB, Blk.of, Matrix.sub_apply, Matrix.add_apply]
 
-theorem map_map (P : Blk D R) (f : R → R') (g : R' → R'') : (P.map f).map g = P.map (g ∘ f) := rfl
-
 theorem map_f (P : Blk D R) (f : R →+* R') (v : DistinguishedWildPrimes D) (g : Dec v.1.1) : (P.map f).f v g = f (P.f v g) := by
   simp [Blk.f, Blk.map, Matrix.trace, map_sum, map_sub]
 
@@ -97,9 +95,6 @@ theorem epsilonMatrix_mul_epsilonMatrix (X Y : Mat n R) : epsilonMatrix X * epsi
 
 theorem conj_inv (X : Mat n R) : (1 + epsilonMatrix X) * (1 - epsilonMatrix X) = 1 := by
   rw [mul_sub, mul_one, add_mul, one_mul, epsilonMatrix_mul_epsilonMatrix]; abel
-
-theorem conj_inv' (X : Mat n R) : (1 - epsilonMatrix X) * (1 + epsilonMatrix X) = 1 := by
-  rw [sub_mul, one_mul, mul_add, mul_one, epsilonMatrix_mul_epsilonMatrix]; abel
 
 theorem fst_conj (X : Mat n R) (C : Mat n (DualNumber R)) :
     ((1 - epsilonMatrix X) * C * (1 + epsilonMatrix X)).map fst = C.map fst := by

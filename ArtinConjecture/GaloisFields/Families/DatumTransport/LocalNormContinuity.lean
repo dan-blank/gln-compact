@@ -95,16 +95,6 @@ theorem norm_localNorm_le_one₂ (e : LocalCorrespondence.Ext (LocalCorresponden
     linarith
   · simp [Algebra.norm_eq_one_of_not_module_finite hfin]
 
-theorem norm_nm_eq_one₂ (e : LocalCorrespondence.Ext (LocalCorrespondence.lf v) (LocalCorrespondence.lf w)) (y : w.adicCompletion K) (hy : ‖y‖ = 1) : ‖e.nm y‖ = 1 := by
-  have hy0 : y ≠ 0 := by rintro rfl; simp at hy
-  have h1 := norm_localNorm_le_one₂ e y hy.le
-  have h2 := norm_localNorm_le_one₂ e y⁻¹ (by rw [norm_inv, hy, inv_one])
-  have h3 : e.nm y * e.nm y⁻¹ = 1 := by rw [← localNorm_mul, mul_inv_cancel₀ hy0, localNorm_one]
-  have h4 : ‖e.nm y‖ * ‖e.nm y⁻¹‖ = 1 := by rw [← norm_mul, h3, norm_one]
-  have h5 : 0 ≤ ‖e.nm y⁻¹‖ := norm_nonneg _
-  have h6 : 0 ≤ ‖e.nm y‖ := norm_nonneg _
-  nlinarith [mul_le_mul_of_nonneg_left h2 h6]
-
 theorem mem_int_iff (v : RamanujanSelberg.Pl F) (x : v.adicCompletion F) : x ∈ v.adicCompletionIntegers F ↔ ‖x‖ ≤ 1 := by
   rw [HeightOneSpectrum.mem_adicCompletionIntegers, valued_le_one_iff_norm_le_one]
 

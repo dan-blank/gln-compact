@@ -26,8 +26,6 @@ variable {n X}
 def IsChart (i : TChart n X) : Prop :=
   IsLattice n i.Λ ∧ IsPol (cLat n X i.Λ) i.H₀ ∧ IsInt X.ι (cLat n X i.Λ) i.H₀ i.θ
 
-def AtZero (i : TChart n X) : Prop := IsChart i ∧ ‖X.ι (i.θ 0)‖ = 1
-
 def gen (s : List (TChart n X)) : Set (n × X.Φ → ℂ) := {z | ∀ i ∈ s, i.θ z ≠ 0}
 
 variable (n X) in
@@ -97,25 +95,6 @@ def dual (Λ : Submodule (𝓞 k) (n → k)) : AddSubgroup (n → k) where
     obtain ⟨m, hm⟩ := ha y hy
     exact ⟨-m, by simp only [pair, h, Pi.neg_apply, neg_mul, Finset.sum_neg_distrib, mul_neg, map_neg] at *; push_cast; rw [← hm]⟩
 
-def IsSecAt (Λ : Submodule (𝓞 k) (n → k)) (s : List (TChart n X)) (f : (n × X.Φ → ℂ) → ℂ) : Prop :=
-  (∀ i ∈ s, IsChart i ∧ Λ ≤ i.Λ) ∧ ∃ (m : ℕ) (g : (n × X.Φ → ℂ) → ℂ),
-    IsInt X.ι (cLat n X Λ) (W.H + m • (s.map TChart.H₀).sum) g ∧
-    ∀ z ∈ gen s, f z = g z / (s.map fun i => i.θ z).prod ^ m
-
-def IsCochAt (Λ : Submodule (𝓞 k) (n → k)) (d : ℕ) (f : Coch n X) : Prop :=
-  (∀ s, s.length = d + 1 → (∀ i ∈ s, Λ ≤ i.Λ ∧ IsChart i) → W.IsSecAt Λ s (f s)) ∧
-  ∀ s z, (s.length ≠ d + 1 ∨ z ∉ gen s ∨ ¬ ∀ i ∈ s, Λ ≤ i.Λ ∧ IsChart i) → f s z = 0
-
-def coboundaryAtLattice (Λ : Submodule (𝓞 k) (n → k)) (f : Coch n X) : Coch n X :=
-  fun s z => if ∀ i ∈ s, Λ ≤ i.Λ ∧ IsChart i then dC f s z else 0
-
-def ZAt (Λ : Submodule (𝓞 k) (n → k)) (d : ℕ) : Submodule (complexPadicIntegers X.ι) (Coch n X) :=
-  Submodule.span _ {f | W.IsCochAt Λ d f ∧ coboundaryAtLattice Λ f = 0}
-def BAt (Λ : Submodule (𝓞 k) (n → k)) (d : ℕ) : Submodule (complexPadicIntegers X.ι) (Coch n X) :=
-  Submodule.span _ {g | ∃ f, (d = 0 → f = 0) ∧ W.IsCochAt Λ (d - 1) f ∧ g = coboundaryAtLattice Λ f}
-
-abbrev HAt (Λ : Submodule (𝓞 k) (n → k)) (d : ℕ) : Type := W.ZAt Λ d ⧸ (W.BAt Λ d).comap (W.ZAt Λ d).subtype
-
 abbrev ω : Type := W.Z W.index ⧸ (W.B W.index).comap (W.Z W.index).subtype
 
 def rho (x : n → k) : ((n × X.Φ → ℂ) → ℂ) →ₗ[ℂ] (n × X.Φ → ℂ) → ℂ := shift W.H (-(emb X.Φ x))
@@ -144,13 +123,6 @@ def onω (T : Coch n X →ₗ[complexPadicIntegers X.ι] Coch n X) : W.ω →ₗ
   if h : (∀ f ∈ W.Z W.index, T f ∈ W.Z W.index) ∧ (∀ f ∈ W.Z W.index, f ∈ W.B W.index → T f ∈ W.B W.index) then
     Submodule.mapQ _ _ (T.restrict h.1) (fun f hf => h.2 f f.2 hf)
   else 0
-
-def rhoω (x : n → k) : W.ω →ₗ[complexPadicIntegers X.ι] W.ω := W.onω (W.rhoOnCochains x)
-def geoω (g : W.U) : W.ω →ₗ[complexPadicIntegers X.ι] W.ω := W.onω (W.geometricActionOnCochains g)
-def FixedBy (Λ : Submodule (𝓞 k) (n → k)) (φ : W.ω) : Prop := ∀ x ∈ Λ, W.rhoω x φ = φ
-
-def theta (i₀ : TChart n X) (c : Coch n X) (γ : Fin (W.index + 1) → W.U) : ℂ :=
-  c (List.ofFn fun t => W.moveChart (γ t) i₀) 0
 
 end Herm
 end ArtinGalois.T

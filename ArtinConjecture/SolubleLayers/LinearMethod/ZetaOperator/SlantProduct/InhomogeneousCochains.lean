@@ -67,9 +67,6 @@ def toL : (ArtinGalois.Z.LevelCochainComplex₄ L.U ρ).X n →ₗ[R] AdelicCoch
 
 theorem toListCochain_differential (c) : toL ρ (n + 1) (((ArtinGalois.Z.LevelCochainComplex₄ L.U ρ).d n (n + 1)).hom c) = cob (toL ρ n c) := toCo_d c
 
-theorem hom_ext_toListCochain {M : ModuleCat R} {a b : M ⟶ (ArtinGalois.Z.LevelCochainComplex₄ L.U ρ).X n} (h : ∀ c, toL ρ n (a.hom c) = toL ρ n (b.hom c)) : a = b :=
-  ModuleCat.hom_ext (LinearMap.ext fun c => toCo_inj (h c))
-
 theorem trunc_eq {η : AdelicCochain K N R δ} (h : ∀ s, s.length ≠ n → η s = 0) : trunc n η = η :=
   funext fun s => (trunc_apply ..).trans (ite_eq_left_iff.2 fun e => (h s e).symm)
 
@@ -99,44 +96,5 @@ theorem exists_toListCochain_eq_trunc {η} (h : L.IsCo η) (n) : ∃ c, toL ρ n
   exact congrArg (fun v => η (.ofFn v) a) (Fin.partialProd_left_inv v)
 
 include hρ'
-
-theorem exists_lift (D : AdelicCochain K N R δ' →ₗ[R] AdelicCochain K N R δ) (h : ∀ η, L'.IsCo η → L.IsCo (D η)) (i j) :
-    ∃ d : (ArtinGalois.Z.LevelCochainComplex₄ L'.U ρ').X i ⟶ (ArtinGalois.Z.LevelCochainComplex₄ L.U ρ).X j, ∀ c, toL ρ j (d.hom c) = trunc (j + 1) (D (toL ρ' i c)) :=
-  have m : ∀ c, (trunc (j + 1) ∘ₗ D ∘ₗ toL ρ' i) c ∈ LinearMap.range (toL ρ j) := fun c => exists_toListCochain_eq_trunc hρ (h _ (isCo_toCo hρ' c)) j
-  ⟨ModuleCat.ofHom (.codRestrictOfInjective _ (toL ρ j) toCo_inj m), LinearMap.codRestrictOfInjective_comp_apply _ (toL ρ j) toCo_inj m⟩
-
-theorem exists_hom (hk : IsKer L L' r k) (closed : cob k = 0) (hf : IsFund f) : ∃ Z : ArtinGalois.Z.LevelCochainComplex₄ L'.U ρ' ⟶ ArtinGalois.Z.LevelCochainComplex₄ L.U ρ,
-    ∀ n c, toL ρ n ((Z.f n).hom c) = cap (f L'.U) k (toL ρ' n c) := by
-  choose l m s' t a' hl e using exists_cap_eq (f L'.U)
-  choose d hd using fun n => exists_lift hρ hρ' ⟨⟨cap (f L'.U) k, fun _ _ => funext₂ fun s a => by
-    simp only [Pi.add_apply, e, add_vecMul, smul_add, Finset.sum_add_distrib]⟩, fun c _ => funext₂ fun s a => by
-    simp only [Pi.smul_apply, e, smul_vecMul, Finset.smul_sum, RingHom.id_apply, smul_comm c]⟩ (fun η _ => isCo_cap hk _ η) n n
-  replace hd : ∀ n c, toL ρ n ((d n).hom c) = cap (f L'.U) k (toL ρ' n c) := fun n c => (hd n c).trans (trunc_eq fun s h => funext fun a =>
-    (e s R δ δ' k _ a).trans (Finset.sum_eq_zero fun i _ => by rw [show toL ρ' n c (s' s i) = 0 from toCo_deg c (hl s i ▸ h)]; simp))
-  refine ⟨⟨d, ?_⟩, hd⟩
-  rintro n _ rfl
-  refine hom_ext_toListCochain fun c => ?_
-  simp only [ModuleCat.hom_comp, LinearMap.comp_apply]
-  rw [toListCochain_differential, hd, hd, toListCochain_differential]
-  exact cob_cap hk closed hf (isCo_toCo hρ' c)
-
-theorem homotopy {F} (h : NullHtpy L L' F) (Z : ArtinGalois.Z.LevelCochainComplex₄ L'.U ρ' ⟶ ArtinGalois.Z.LevelCochainComplex₄ L.U ρ) (hZ : ∀ n c, toL ρ n ((Z.f n).hom c) = F (toL ρ' n c)) :
-    Nonempty (Homotopy Z 0) := by
-  obtain ⟨D, h⟩ := h
-  choose d hd using exists_lift hρ hρ' D fun η m => (h η m).1
-  refine ⟨(Homotopy.ofEq (HomologicalComplex.hom_ext _ _ fun n => hom_ext_toListCochain fun c => ?_)).trans (.nullHomotopy' fun i j _ => d i j)⟩
-  obtain ⟨m, e⟩ := h (toL ρ' n c) (isCo_toCo hρ' c)
-  have tc : ∀ η : AdelicCochain K N R δ, trunc (n + 1) (cob η) = cob (trunc n η) := fun η => funext fun s => by
-    rw [trunc_apply]; split_ifs
-    · exact cob_congr fun t _ _ => by rw [trunc_apply, if_pos (by omega)]
-    · exact cob_zero.symm.trans (cob_congr fun t _ _ => by rw [trunc_apply, if_neg (by omega)])
-  rw [← trunc_eq (n := n + 1) (η := toL ρ n ((Z.f n).hom c)) fun _ => toCo_deg _, hZ, e, map_add, tc]
-  rcases n with _ | n
-  · rw [Homotopy.nullHomotopicMap'_f_of_not_rel_right (k₀ := 0 + 1) rfl (by simp), ModuleCat.hom_comp, LinearMap.comp_apply, hd, toListCochain_differential, add_eq_right]
-    refine (congrArg cob ?_).trans cobHom.map_zero
-    exact funext fun s => (trunc_apply ..).trans (ite_eq_right_iff.2 fun e => by rw [List.length_eq_zero_iff.1 e, m.nil])
-  · rw [Homotopy.nullHomotopicMap'_f (k₂ := n) (k₀ := n + 1 + 1) rfl rfl, ModuleCat.hom_add, LinearMap.add_apply, map_add]
-    simp only [ModuleCat.hom_comp, LinearMap.comp_apply]
-    rw [hd, toListCochain_differential, toListCochain_differential, hd, add_comm]
 
 end ArtinSoluble.L.Op.Slant

@@ -47,14 +47,4 @@ theorem BoundedChains.isFar_of {K R : Type} [Field K] [NumberField K] [CommRing 
   change (X.emb (j.g⁻¹ * i.g))⁻¹ * u * X.emb (j.g⁻¹ * i.g) ∈ _
   simpa only [map_mul, mul_inv_rev, mul_assoc] using fr i mi
 
-theorem Stage.Twist.exists_far (τ : 𝔰.Twist Λ A) (int : ∀ x, (τ.ψ x).val ∈ Set.range (algebraMap Λ A)) (X : Side p K) (N : ℕ) [NeZero N] (n : ℕ) :
-    ∃ B : Submodule Λ A, B.FG ∧
-    ∀ T, τ.IsGlobal T → ∀ la : (Af K)ˣ → Λ, IsClassFn T la → (∀ x, ∀ g ∈ cong (p ^ n) K 1, la (x * part (wild p K) g.det) = la x) →
-    ∀ (R : Type) [CommRing R] [Algebra ℤ_[p] R] (ℓ : A →+ R), (∀ b ∈ B, ℓ b = 0) → ∀ S ⊆ T,
-      BlockPoles.IsFar n (Oper.of X S fun _ => coeff X T (τ.ker X N) (algebraMap Λ A ∘ la * τ.tame) ℓ _) := by
-  obtain ⟨B, fg, h⟩ := τ.exists_kill int X N n (NeZero.ne (p ^ n))
-  refine ⟨B, fg, fun T gl la cl inv R _ _ ℓ z S le => BoundedChains.isFar_of _ (fun _ _ _ _ _ => coeff X T (τ.ker X N) (algebraMap Λ A ∘ la * τ.tame) ℓ _) ?_ (h T gl la cl inv R ℓ z S le)⟩
-  have ze : IsZeta X T _ (τ.ker X N) _ := τ.isZeta N X gl (BoundedChains.cls_comp cl (algebraMap Λ A))
-  exact congrFun (Oper.chainMap_of (fun C => ze.isHom ℓ (ExactFreeChains.isOrd le ze.lev C)) fun C C' _ m _ => ze.natural ℓ (ExactFreeChains.isOrd le ze.lev C) (ExactFreeChains.isOrd le ze.lev C') le m)
-
 end ArtinAllFields.EF.Op

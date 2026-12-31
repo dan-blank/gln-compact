@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.GaloisRepresentations.LiftsInTowers.FirstStatement
+import ArtinConjecture.GaloisFields.GaloisRepresentations.LiftsInTowers.PushforwardConjugation
 import ArtinConjecture.GaloisFields.PadicHodgeTheory.BreakCriterion.UnramifiedQuotient
 import ArtinConjecture.GaloisFields.PadicHodgeTheory.ExteriorPowers.WeilDeligneExistence
 import ArtinConjecture.GaloisFields.PadicHodgeTheory.ExteriorPowers.Main

@@ -8,8 +8,6 @@ open Pat (OO ultraLimitHom StageIndex₂)
 open Sh (Tame Datum)
 variable {p n N : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {S : F.Lev} {W A B σ ι : Type} [CommRing W] [CommRing A] [CommRing B]
 
-def Gens {Γ : Type} [CommGroup Γ] [TopologicalSpace Γ] (s : Set Γ) : Prop := ∀ K : Subgroup Γ, IsClosed (K : Set Γ) → s ⊆ K → ∀ g, g ∈ K
-
 theorem closed_eq {Γ : Type} [CommGroup Γ] [TopologicalSpace Γ] [IsFiniteZpModule p Γ] [IsCNL B] (hp : (p : B) ∈ maximalIdeal B) {χ ψ : Γ →* Bˣ}
     (a : ∀ g, (χ g).1 - 1 ∈ maximalIdeal B) (b : ∀ g, (ψ g).1 - 1 ∈ maximalIdeal B) : IsClosed (χ.eqLocus ψ : Set Γ) := by
   let q (r : ℕ) : Bˣ →* B ⧸ maximalIdeal B ^ r := (Ideal.Quotient.mk _).toMonoidHom.comp (Units.coeHom B)

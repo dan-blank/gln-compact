@@ -53,8 +53,6 @@ theorem cmType_conjEmbedding_iff₂ (ι : D.K →+* ℂ) : Phi D j (cj D ι) ↔
 theorem conjEmbedding_conjEmbedding₂ (ι : D.K →+* ℂ) : cj D (cj D ι) = ι := by
   ext x; simp [cj]
 
-theorem conjEmbedding_comp (ι : D.K →+* ℂ) (gK : D.K →+* D.K) : (cj D ι).comp gK = cj D (ι.comp gK) := rfl
-
 end phi
 end ArtinGaloisProofs.GaloisConjugateCochains
 
@@ -139,9 +137,6 @@ def mkP {n : Type} [Fintype n] [DecidableEq n] {R S : Type} [CommRing R] [CommRi
       simp only [Matrix.mul_apply, Matrix.of_apply, Prod.snd_sum, Prod.snd_mul] at this ⊢
       rw [this, Matrix.one_apply, Matrix.one_apply]; split_ifs <;> rfl
 
-theorem prodGL_val {n : Type} [Fintype n] [DecidableEq n] {R S : Type} [CommRing R] [CommRing S]
-    (A : GL n R) (C : GL n S) (a b : n) : (mkP A C).val a b = (A.val a b, C.val a b) := rfl
-
 theorem map_val {n : Type} [Fintype n] [DecidableEq n] {R S : Type} [CommRing R] [CommRing S]
     (f : R →+* S) (X : GL n R) (a b : n) : (Matrix.GeneralLinearGroup.map f X).val a b = f (X.val a b) := rfl
 
@@ -185,9 +180,6 @@ theorem adeleMk_add (y y' : InfiniteAdeleRing D.K) (z z' : FiniteAdeleRing (𝓞
 theorem adeleMk_sub (y y' : InfiniteAdeleRing D.K) (z z' : FiniteAdeleRing (𝓞 D.K) D.K) :
     pr D y z - pr D y' z' = pr D (y - y') (z - z') := rfl
 theorem one_eq_adeleMk : (1 : AdeleRing (𝓞 D.K) D.K) = pr D 1 1 := rfl
-theorem adeleMk_eta (x : AdeleRing (𝓞 D.K) D.K) : x = pr D x.1 x.2 := rfl
-theorem adeleMk_fst (y : InfiniteAdeleRing D.K) (z : FiniteAdeleRing (𝓞 D.K) D.K) : (pr D y z).1 = y := rfl
-theorem adeleMk_snd (y : InfiniteAdeleRing D.K) (z : FiniteAdeleRing (𝓞 D.K) D.K) : (pr D y z).2 = z := rfl
 theorem two_eq_adeleMk : (2 : AdeleRing (𝓞 D.K) D.K) = pr D 2 2 := by
   rw [show (2 : AdeleRing (𝓞 D.K) D.K) = 1 + 1 by norm_num, one_eq_adeleMk, adeleMk_add]; congr 1 <;> norm_num
 theorem algebraMap_eq_adeleMk (q : D.K) : algebraMap D.K (AdeleRing (𝓞 D.K) D.K) q =

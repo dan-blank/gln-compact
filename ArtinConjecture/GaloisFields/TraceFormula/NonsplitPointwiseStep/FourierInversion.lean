@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.TraceFormula.NonsplitPointwiseStep.LastColumnSplitting
+import ArtinConjecture.GaloisFields.TraceFormula.NonsplitPointwiseStep.StabiliserCriterion
 import ArtinConjecture.GaloisFields.PadicGroups.WhittakerInversion.FourierInversion
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

@@ -31,8 +31,6 @@ theorem xi_sub (q q' : Dir K N N → ℚ) : xi q' - xi q = xi (q' - q) := by
 theorem repr_xi (q : Dir K N N → ℚ) (a b : Fin N) (i) : (integralBasis K).repr (xi q a b) i = q (a, b, i) := by
   rw [xi_apply]; exact congrFun ((integralBasis K).repr_sum_self fun i => q (a, b, i)) i
 
-theorem ev_alg (w : Pl K) (x : K) : ev w (algebraMap K (Af K) x) = algebraMap K (w.adicCompletion K) x := rfl
-
 theorem pt_sub (𝔰 : Stage Q K F) (l ξ ξ' : SquareMatrix₁₃ N K) (a b : Fin N) :
     𝔰.pt l ξ' a b - 𝔰.pt l ξ a b = idem (wild 𝔰.j K) * (algebraMap K (Af K) (ξ'⁻¹ a b) - algebraMap K (Af K) (ξ⁻¹ a b)) := by
   simp only [Stage.pt, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Matrix.map_apply]; ring
@@ -186,15 +184,6 @@ theorem core_uniform (𝔰 : Stage Q K F) {Y : Set (Mat K N N)} (h : Kron.IsTest
         exact (mul_le_mul_iff_left₀ (zero_lt_iff.2 hπ0)).1 (h3.trans h4)
       · rw [val_pt_sub_off 𝔰 hw]; exact zero_le'
     · rw [hξ']; exact padicValRat_norm_eq hj hdet0 hdet1 fun w hw => (hL w hw).1
-
-theorem support_uniform (𝔰 : Stage Q K F) {Y : Set (Mat K N N)} (h : Kron.IsTest (dom p 𝔰.j K N) Y) :
-    ∃ m₀ : ℕ, ∀ (l : SquareMatrix₁₃ N K) q, 𝔰.pt l (xi q) ∈ Y → ∀ d, JInt 𝔰.j 0 ((𝔰.j : ℚ) ^ m₀ * q d) :=
-  (core_uniform 𝔰 h).imp fun _ h => h.2.1
-
-theorem step_uniform (𝔰 : Stage Q K F) {Y : Set (Mat K N N)} (h : Kron.IsTest (dom p 𝔰.j K N) Y) :
-    ∃ m₀ : ℕ, ∀ m, m₀ ≤ m → ∀ (l : SquareMatrix₁₃ N K) q q', (∀ d, JInt 𝔰.j m (q d - q' d)) → 𝔰.pt l (xi q) ∈ Y →
-      𝔰.pt l (xi q') ∈ Y ∧ padicValRat 𝔰.j (Algebra.norm ℚ (xi q').det) = padicValRat 𝔰.j (Algebra.norm ℚ (xi q).det) :=
-  (core_uniform 𝔰 h).imp fun _ h => h.2.2
 
 theorem slice_uniform (𝔰 : Stage Q K F) {Y : Set (Mat K N N)} (h : Kron.IsTest (dom p 𝔰.j K N) Y) :
     ∃ m₀ : ℕ, ∀ l ξ : SquareMatrix₁₃ N K, 𝔰.pt l ξ ∈ Y → ξ.det ≠ 0 ∧

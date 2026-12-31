@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.LocalMeans.EvaluationContinuity
+import ArtinConjecture.GaloisFields.Statements.LocalMeans.ContinuationRootBounds
 import ArtinConjecture.GaloisFields.TraceFormula.LocalMeans.DatumInBall
 import ArtinConjecture.GaloisFields.NumberFields.Places.NormCount
 import ArtinConjecture.GaloisFields.HarmonicAnalysis.CompactGroupPolynomials.HaarProbability

@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.SpectralMembers.IsotypicFromLocal
+import ArtinConjecture.GaloisFields.Statements.SpectralMembers.FiniteProductFactorization
 import ArtinConjecture.GaloisFields.AutomorphicForms.LocalComponents.IsomorphismConjugatePlace
 import ArtinConjecture.GaloisFields.AutomorphicForms.SupercuspidalWeights.UnitaryCentralCharacter
 import ArtinConjecture.GaloisFields.PadicGroups.SchurOrthogonality.Main

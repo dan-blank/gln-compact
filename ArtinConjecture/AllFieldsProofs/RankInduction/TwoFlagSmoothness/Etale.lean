@@ -88,8 +88,6 @@ theorem erase_δ (Z : WildPrime F → Set ℕ) (v g i) : erase O n Z ((uL O F n)
 theorem erase_y (Z : WildPrime F → Set ℕ) (v g) (i k : Fin (n + 1)) :
     erase O n Z (((uL O F n).c v g).y i k) = if Across (Z v) i k then 0 else ((uL O F n).c v g).y i k :=
   congrArg (fun P => (P.c v g).y i k) (map_erase (O := O) Z)
-theorem map_exchangeScalar {R R' : Type} [CommRing R] [CommRing R'] (f : R →+* R') (ζ : R) (t : Fin n → R) :
-    f (xU c m ζ t) = xU c m (f ζ) (f ∘ t) := by simp [xU]
 theorem erase_xUnit (Z : WildPrime F → Set ℕ) (ζ : O) : erase O n Z (xUnit O n c m ζ) = xUnit O n c m ζ := by
   simp [xUnit, erase_t]
 theorem avoids_erase (Z : WildPrime F → Set ℕ) {𝔭 : Ideal (𝕃 O F n)} (h : (uL O F n).Avoids O 1 𝔭) :

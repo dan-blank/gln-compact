@@ -9,11 +9,6 @@ namespace ArtinSoluble.L.Op.EllipticFunctions
 open C.Rec Loc
 variable {p : ℕ} [Fact p.Prime] {𝔈 : Curve p} {k : Type} [Field k] [NumberField k] {Q : Quad p k 𝔈} {s : Bool} {Ω : ℂ_[p]}
 
-theorem IsParam.exists_series (h : IsParam Q s Ω) {φ : k → ℤ} (hφ : IsDiv p φ) : ∃ U, IsDefinedOverWitt U ∧ SeriesBoundedBy U 1 ∧ constantCoeff U = 1 ∧
-    ∀ j, ∃ g : ℕ → ℂ_[p]⟦X⟧, (∀ i, Bdd (g i)) ∧ ∀ a r, Q.val1 s Ω φ (ball 0 a) r j =
-      jet 𝔈 s (Lam 𝔈 s ^ j * (der 𝔈 s U * U⁻¹) + ∑ i ∈ .range j, Lam 𝔈 s ^ i * g i) r a :=
-  let ⟨U, a, b, c, _, d⟩ := Kron.exists_series h hφ; ⟨U, a, b, c, d⟩
-
 theorem IsParam.exists_eis_one (h : IsParam Q s Ω) {φ : k → ℤ} (hφ : IsDiv p φ) : ∃ (μ : Pole p Unit → ℂ_[p]) (S : Type)
     (_ : Finite S) (d : ℕ → S) (U : S → ℂ_[p]⟦X⟧), (∀ i, IsDefinedOverWitt (U i)) ∧ (∀ i, SeriesBoundedBy (U i) 1) ∧ (∀ i, constantCoeff (U i) = 1) ∧
     (∀ Ψ, IsLocallyConstant Ψ → HasCompactSupport Ψ → ∀ r j, M.pair μ (univariateClassicalVector 𝔈 s (Q.ι ∘ Ψ) r j) = Q.val1 s Ω φ Ψ r j) ∧

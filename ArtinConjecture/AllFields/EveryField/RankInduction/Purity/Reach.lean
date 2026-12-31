@@ -43,10 +43,6 @@ theorem eventually_fair_sum_cone (b) : ∀ᶠ S in high A, ∀ᶠ T in high A, �
   exact F 𝔰 _ (h.mono le) ⟨q.comap _, ge, Ideal.comap_mono w.le⟩ K (inj.comp (Ideal.quotientMap_injective (f := (sumMap O D C).toRingHom)))
     ((VersalLevel.vers_comp_iff e (ge'.trans Ideal.mk_ker.ge) Ideal.Quotient.mk_surjective g ⟨fun r u => .of_map (sumMap O D C) r (loc.1 _ u)⟩ φ).1 v)
 
-theorem fair_sum_of_codim_le_one (b) : ∀ᶠ S in high A, ∀ᶠ T in high A, ∀ 𝔰 z, Clear (C.c + b) 𝔶 S 𝔰 → Btw ((zeroSetCondition D (C.c + b) {C.edge}).all O n S) z 𝔰 →
-    codim ((zeroSetCondition D (C.c + b) {C.edge}).all O n S) z ≤ 1 → (∀ j : Fin n, j.1 ≠ C.edge → (uS O D.K n).t j ∉ z) → VersalConsequences C (C.c + b) T (sum C z) :=
-  (eventually_fair_sum_cone e y b).mono fun _ H => H.mono fun _ H 𝔰 z h w _ => H 𝔰 z h w
-
 theorem reach (b) (hS : D.IsLevel A.set S) : ∀ᶠ T in high A, ∀ 𝔰 x, Clear (C.c + b) 𝔶 S 𝔰 → Btw ((zer D (C.c + b) {C.edge}).all O n T) x 𝔰 →
     codim ((zer D (C.c + b) {C.edge}).all O n T) x ≤ 1 → ∃ 𝔰₀, Seed (C.c + b) 𝔶 T 𝔰₀ ∧ (x ≤ 𝔰₀ ∨
       (p : 𝒰 O D.K n) ∉ x ∧ (∀ j : Fin n, j.1 ≠ C.edge → (uS O D.K n).t j ∉ x) ∧ ∃ 𝔵, Btw (sum C x) 𝔵 (sum C 𝔰) ∧ Simple C T 𝔵 ∧

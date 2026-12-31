@@ -49,8 +49,6 @@ def ConjugationFixedSubfield (K : Fld) (c : G) : Fld where
   algebraMap_mem' := fun r => ⟨K.algebraMap_mem r, AlgEquiv.commutes c r⟩
   inv_mem' := fun a ha => ⟨inv_mem ha.1, by rw [map_inv₀, ha.2]⟩
 
-theorem mem_fixedSubfield_iff {K : Fld} {c : G} {a : Qb} : a ∈ ConjugationFixedSubfield K c ↔ a ∈ K ∧ c a = a := Iff.rfl
-
 section
 variable {K : Fld} {c₀ : G}
 

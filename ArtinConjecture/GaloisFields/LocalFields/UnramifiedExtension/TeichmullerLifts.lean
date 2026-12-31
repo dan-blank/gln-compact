@@ -86,8 +86,6 @@ theorem residue_teichmullerLift (r : kk y) : IsLocalRing.residue (OO y) (tO r) =
 theorem teichmuller_pow_q (r : kk y) : tch r ^ y.q = tch r := by
   have h := congrArg (fun a : OO y => (a : y.K)) (teichmullerLift_pow_card r)
   simpa [tch] using h
-theorem norm_teichmuller_le_one₂ (r : kk y) : ‖tch r‖ ≤ 1 := nO _
-
 theorem injective_algebraMap_teichmuller : Function.Injective (fun r : kk y => algebraMap y.K y.Kb (tch r)) := by
   intro r s h
   have h1 : tch r = tch s := (algebraMap y.K y.Kb).injective h

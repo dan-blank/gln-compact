@@ -10,8 +10,6 @@ variable {x y : LocalCorrespondence.LF}
 
 def nmU (j : LocalCorrespondence.Ext x y) : y.Kˣ →* x.Kˣ := letI := j.f.toAlgebra; Units.map (Algebra.norm x.K : y.K →* x.K)
 
-theorem normUnits_val (j : LocalCorrespondence.Ext x y) (u : y.Kˣ) : (nmU j u : x.K) = j.nm u := rfl
-
 theorem normUnits_eq_one_of_deg_eq_zero (j : LocalCorrespondence.Ext x y) (h : j.deg = 0) (u : y.Kˣ) : nmU j u = 1 := by
   refine Units.ext ?_
   letI := j.f.toAlgebra

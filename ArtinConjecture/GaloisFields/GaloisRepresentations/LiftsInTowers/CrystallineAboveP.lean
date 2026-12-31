@@ -15,11 +15,6 @@ def u00 (X : GL (Fin 1) (Ql p)) : (PadicAlgClosure p)ˣ :=
     have := congrArg (fun M : Matrix (Fin 1) (Fin 1) (Ql p) => M 0 0) X.inv_val
     simpa [Matrix.mul_apply] using this⟩
 
-theorem diagonal_rank_one_eq_self (X : GL (Fin 1) (Ql p)) : PadicHodge.dgL (fun _ : Fin 1 => fun _ : Γ p => u00 X) 1 = X := by
-  refine Units.ext (Matrix.ext fun i j => ?_)
-  rw [Subsingleton.elim i 0, Subsingleton.elim j 0]
-  simp [PadicHodge.dgL, u00]
-
 theorem crys_congr {n : ℕ} {H : Subgroup (Γ p)} (o : IsOpen (H : Set (Γ p))) {ρ ρ' : LocalGaloisMatrixFunction p n}
     (e : ∀ g ∈ H, ρ' g = ρ g) (h : IsCrystallineRep H ρ) : IsCrystallineRep H ρ' :=
   (ArtinGaloisProofs.BreakOnComponent.res1 1 o le_rfl fun g hg => by rw [e g hg]; group).1 h

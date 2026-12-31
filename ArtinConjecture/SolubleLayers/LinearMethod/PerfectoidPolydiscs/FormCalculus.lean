@@ -228,7 +228,6 @@ theorem d_mul : d (ω * η) = d ω * η + sign ω * d η := by
       rw [mk_mul_mk, d_mk, d_mk, d_mk, dFn_mul, add_mul, map_mul, (fn_comm G _).mul_mul_mul_comm, mul_assoc (fn F), ← mul_assoc (dFn G), dFn_comm G]
       simp [mul_assoc]
 
-theorem d_sign : d (sign ω) = -sign (d ω) := by induction ω using ind <;> simp [*, d_mul, add_comm]
 @[simp] theorem body_d : body (d ω) = 0 := by induction ω using ind <;> simp [*, d_mul]
 
 @[simp] theorem d_d : d (d ω) = 0 := by

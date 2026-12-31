@@ -236,24 +236,6 @@ def hAdd {f g f' g' : X ⟶ Y} (H : SimplicialObject.Homotopy f g) (H' : Simplic
     simp [Preadditive.add_comp, Preadditive.comp_add, H.h_comp_σ_succ_of_lt i j hji,
       H'.h_comp_σ_succ_of_lt i j hji]
 
-def hNeg {f g : X ⟶ Y} (H : SimplicialObject.Homotopy f g) : SimplicialObject.Homotopy (-f) (-g) where
-  h i := -H.h i
-  h_zero_comp_δ_zero n := by simp [Preadditive.neg_comp]
-  h_last_comp_δ_last n := by simp [Preadditive.neg_comp]
-  h_succ_comp_δ_castSucc_of_lt i j hij := by
-    simp [Preadditive.neg_comp, Preadditive.comp_neg, H.h_succ_comp_δ_castSucc_of_lt i j hij]
-  h_succ_comp_δ_castSucc_succ j := by
-    rw [Preadditive.neg_comp, Preadditive.neg_comp, H.h_succ_comp_δ_castSucc_succ]
-  h_castSucc_comp_δ_succ_of_lt i j hji := by
-    simp [Preadditive.neg_comp, Preadditive.comp_neg, H.h_castSucc_comp_δ_succ_of_lt i j hji]
-  h_comp_σ_castSucc_of_le i j hij := by
-    simp [Preadditive.neg_comp, Preadditive.comp_neg, H.h_comp_σ_castSucc_of_le i j hij]
-  h_comp_σ_succ_of_lt i j hji := by
-    simp [Preadditive.neg_comp, Preadditive.comp_neg, H.h_comp_σ_succ_of_lt i j hji]
-
-def hOfEq {f g : X ⟶ Y} (h : f = g) : SimplicialObject.Homotopy f g :=
-  h ▸ SimplicialObject.Homotopy.refl f
-
 end Algebra
 
 end ArtinAllFieldsProofs.DoldKanSimplicialTraces

@@ -15,6 +15,4 @@ def GamId2 : Prop := FunctionalEquationPremises → ForallTwistData fun k _ _ _ 
 
 def XGamId2 : Prop := GamId2
 def J2 : Prop := ArtinGalois.PW.A4true → ArtinGalois.PW.PlAx → MatchD → EpsFam → GamId2 → GamHol → ArtinGalois.BaseChangeLemmaOfInputs.TowerFunEqOfEllipticParameter
-def XMatch2 : Prop := ArtinGalois.PW.A4true → ArtinGalois.PW.PlAx → Match
-def XMatchD2 : Prop := ArtinGalois.PW.A4true → ArtinGalois.PW.PlAx → ArtinGalois.BaseChangeLemmaOfInputs.ConjForm → ArtinGalois.BaseChangeLemmaOfInputs.ConjStd → Match → MatchD
 end ArtinGalois.AutomorphicHeckeAnalysis.Tf

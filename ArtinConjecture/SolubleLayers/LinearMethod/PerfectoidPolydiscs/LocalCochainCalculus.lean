@@ -185,7 +185,6 @@ theorem bdd_of_small (h : φ ∈ (small r).null x) (h0 : 0 ≤ r) : φ ∈ bdd x
   AlexanderSpanierCochain₃.loc_mono (inf_le_inf_left (b := x.smallForms r) _ fun _ ⟨_, c, h⟩ _ _ l => h.mono fun _ h => h.trans ((mul_le_of_le_one_left h0 c.le).trans l.le)) h
 theorem small_D (h : φ ∈ (small r).null x) : D φ ∈ (small r).null x := AlexanderSpanierCochain₃.loc_tot (fun _ h => Calc.small_d h.1) h
 theorem bdd_D (h : φ ∈ bdd x B) : D φ ∈ bdd x B := AlexanderSpanierCochain₃.loc_tot (fun _ h => ⟨Calc.d_mem_analyticForms h.1, fun _ a _ => by simp [a.le]⟩) h
-theorem small_vert (h : φ ∈ deRhamComplex.reg x) : AlexanderSpanierCochain₃.vert Form.d φ ∈ (small r).null x := AlexanderSpanierCochain₃.loc_vert (fun _ => Calc.small_d) h
 theorem small_D_fn (h : x.IsAnalyticNear F) : D (fn F) ∈ (small r).null x := by
   rw [fn, AlgHom.comp_apply, D_form]; exact Calc.loc_form (Calc.small_d (Calc.fn_mem_analyticForms_iff.2 h))
 theorem small_map {y : Pt p S} (h : φ ∈ (small r).null (y.comap f)) : map f φ ∈ (small r).null y :=

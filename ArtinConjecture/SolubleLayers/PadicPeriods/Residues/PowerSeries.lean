@@ -45,13 +45,6 @@ theorem conv_bdd (h : ConvOn r a) : ∃ M, 0 ≤ M ∧ ∀ m, ‖a.coeff m‖ * 
   obtain ⟨M, hM⟩ := Tendsto.bddAbove_range_of_cofinite h
   exact ⟨max M 0, by simp, fun m => le_max_of_le_left (hM ⟨m, rfl⟩)⟩
 
-theorem conv_of_bdd {M} (h : ∀ m, ‖a.coeff m‖ * r ^ m.degree ≤ M) (h0 : 0 ≤ r) : ConvOn (r * 2⁻¹) a := by
-  have : Tendsto (fun m : σ →₀ ℕ => m.degree) cofinite atTop := tendsto_atTop.2 fun N =>
-    (Finsupp.finite_of_degree_le N).subset fun m (h : ¬ N ≤ m.degree) => (not_le.1 h).le
-  refine squeeze_zero (g := fun m => M * 2⁻¹ ^ m.degree) (fun _ => by positivity) (fun m => ?_) ?_
-  · rw [mul_pow, ← mul_assoc]; gcongr; exact h m
-  · simpa using ((tendsto_pow_atTop_nhds_zero_of_lt_one (r := (2 : ℝ)⁻¹) (by norm_num) (by norm_num)).comp this).const_mul M
-
 theorem prod_ind {A : Type} [CommMonoid A] (Q : A → ℕ → Prop) {x : σ → A} (h1 : Q 1 0)
     (h : ∀ y n i, Q y n → Q (x i * y) (n + 1)) (m : σ →₀ ℕ) : Q (∏ i, x i ^ m i) m.degree := by
   rw [Finsupp.degree_eq_sum]
@@ -185,17 +178,5 @@ theorem series_eq [CharZero C] {A : Type} [AddCommGroup A] (e : A →+ σ → C)
   rw [Finset.sum_congr rfl (g := fun m => t ^ D * (c.coeff m * mo (e x) m)) fun m hm => by rw [monomial_smul_eq_pow_degree_mul, mem_mon.1 hm]; ring,
     ← Finset.mul_sum, zero_sub, norm_neg, norm_mul, norm_pow, norm_smul] at this
   exact le_of_mul_le_mul_left (this.trans_eq (by ring)) (pow_pos t0 D)
-
-theorem tsum_monomial_eq_prod_inv (h : ‖z‖ ≤ 2⁻¹) : ∑' m, mo z m = ∏ i, (1 - z i)⁻¹ := by
-  obtain ⟨a, ha⟩ : ∃ a : MvPowerSeries σ C, ∀ m, a.coeff m = 1 := ⟨fun _ => 1, fun _ => rfl⟩
-  have H := hasSum_at (z := z) (conv_of_bdd (a := a) (M := 1) (by simp [ha]) zero_le_one) (by simpa)
-  simp only [sumAt_eq, ha, one_mul] at H
-  have T : Tendsto (fun N => Fintype.piFinset fun _ : σ => Finset.range N) atTop atTop :=
-    tendsto_atTop_finset_of_monotone (fun _ _ h => Fintype.piFinset_subset _ _ fun _ => Finset.range_mono h)
-      fun m => by simpa using (eventually_all.2 fun i => eventually_gt_atTop (m i)).exists
-  refine tendsto_nhds_unique (Tendsto.comp (Finsupp.equivFunOnFinite.symm.hasSum_iff.2 H) T) ?_
-  refine (tendsto_finsetProd _ fun i _ => (hasSum_geometric_of_norm_lt_one
-    (((norm_le_pi_norm z i).trans h).trans_lt (by norm_num))).tendsto_sum_nat).congr fun N => ?_
-  rw [Finset.prod_univ_sum]; rfl
 
 end ArtinSoluble.P.LubinTateResidues

@@ -101,16 +101,4 @@ theorem localIdeal_le_comap_solutionIdeal : locs O F n ≤ (sols O n S).comap (t
   exact (locs_le_ker_iff_isLoc (f.comp (toLoc O F n))).2 h
 theorem sols_anti (h : S ≤ T) : sols O n T ≤ sols O n S := by
   rw [Rep.sols_def n S]; exact Rep.le_ideal fun B _ _ _ f _ k => (sols_le_ker f).2 (Rep.sol_mono k h)
-theorem sols_eq (h : S.DeepLE T) : sols O n S = sols O n T ⊔ ⨆ (v : TamePrime F) (_ : v.1 ∈ T.primes) (_ : v.1 ∉ S.primes),
-    .span (Set.range ((uS O F n).η v) ∪ Set.range ((uS O F n).x (tau v.1)).e) := by
-  generalize hK : sols O n T ⊔ _ = K
-  have key {B : Type} [CommRing B] [Algebra O B] [IsCNL B] (f : 𝒰 O F n →ₐ[O] B) [IsLocalHom f] : K ≤ RingHom.ker f ↔ IsSol S ((uS O F n).map f) := by
-    simp only [← hK, sup_le_iff, sols_le_ker, iSup_le_iff, Ideal.span_le, Set.union_subset_iff, Set.range_subset_iff]
-    exact ⟨fun k => Rep.sol_lower k.1 h fun v a b => ⟨funext (k.2 v a b).1, funext (k.2 v a b).2⟩, fun k => ⟨Rep.sol_mono k h.le, fun v _ s =>
-      ⟨congrFun (k.η_zero v s), congrFun (congrArg El.e (k.unr (tau v.1) ⟨v.1.place, mt S.mem_primes.2 s, (isTau_tau v.2).1.1.1⟩))⟩⟩⟩
-  have le : K ≤ sols O n S := by rw [Rep.sols_def]; exact Rep.le_ideal fun B _ _ _ f _ => (key f).2
-  have : Fact (K ≠ ⊤) := ⟨ne_top_of_le_ne_top (Ideal.Quotient.nontrivial_iff.1 (IsCNL.isLocalRing (R := _ ⧸ sols O n S)).1) le⟩
-  have := isCNL_of_surjective_of_nontrivial _ (factor_surjective (le_sup_left.trans hK.le))
-  exact le.antisymm' <| ((sols_le_ker (mkₐ O K)).2 ((key _).1 Ideal.mk_ker.ge)).trans Ideal.mk_ker.le
-
 end ArtinAllFields.EF.RankInduction₂

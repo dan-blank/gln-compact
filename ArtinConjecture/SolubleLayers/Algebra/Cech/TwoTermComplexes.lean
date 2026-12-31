@@ -79,11 +79,6 @@ theorem locRes_locMap (h : I ≤ J) (φ : A →ₗ[R] B) (x) :
 theorem smul_bijective {t} (ht : t ∈ T) : Bijective fun x : LocalizedModule T A => t • x :=
   (Module.End.isUnit_iff _).1 (IsLocalizedModule.map_units (S := T) (LocalizedModule.mkLinearMap T A) ⟨t, ht⟩)
 
-theorem bijAt_mk : BijAt T (LocalizedModule.mkLinearMap T A) :=
-  ⟨fun _ => mk_eq_zero.1, fun y => by
-    obtain ⟨⟨x, t⟩, e⟩ := IsLocalizedModule.surj T (LocalizedModule.mkLinearMap T A) y
-    exact ⟨t, t.2, x, e.symm⟩⟩
-
 theorem bijAt_locRes (h : I ≤ J) (hK : J ≤ I ⊔ K) : BijAt (mon f K) (locRes A f h) := by
   have key t (ht : t ∈ mon f J) := Submonoid.mem_sup.1 (mon_sup f ▸ mon_mono f hK ht)
   refine ⟨fun x => ?_, fun x => ?_⟩

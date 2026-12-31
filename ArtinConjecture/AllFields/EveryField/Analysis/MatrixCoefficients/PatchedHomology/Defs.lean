@@ -33,8 +33,4 @@ structure IsChr {ι : Type*} [Monoid ι] (𝒵 : Set ι) (θ : ι → A) : Prop 
   one : 1 ∈ 𝒵 ∧ θ 1 = 1
   mul : ∀ T ∈ 𝒵, ∀ T' ∈ 𝒵, T * T' ∈ 𝒵 ∧ θ (T * T') = θ T * θ T'
 
-def Found (𝒵 : Set (D.Ops N S R)) (θ : D.Ops N S R → A) (u : V.ι) (z : Fin N → A) : Prop :=
-  ∃ (d : ℤ) (v : ((cx V y x).obj (ind M)).homology d) (φ : _ →ₗ[A] A), (∀ T ∈ 𝒵, φ (hmap ((op V y x T).app _) d v) = θ T) ∧
-    ∀ j ≤ N, ∀ h, V.q u ^ (N - j).choose 2 * φ (onInd y x M d (fun i => V.hecke (M i) u (.U N (V.ϖ u) j)) h) = (∏ i with j ≤ i.1, z i) * φ h
-
 end ArtinAllFields.EF.An.Find

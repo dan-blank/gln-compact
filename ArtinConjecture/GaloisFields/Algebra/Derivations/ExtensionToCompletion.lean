@@ -15,10 +15,6 @@ theorem S_complete (hB : HatBasic) (hF : HatFinite) (p : ℕ) [Fact p.Prime] (O 
   have := O_complete hB hF p O
   exact complete_of_surj (toHat_mvPowerSeries_surjective hB m)
 
-theorem cnl_mvPowerSeries (hB : HatBasic) (hF : HatFinite) (p : ℕ) [Fact p.Prime] (O : Type) [CommRing O]
-    [IsO p O] (m : ℕ) : IsCompleteNoetherianLocal₆ (MvPowerSeries (Fin m) O) :=
-  ⟨inferInstance, inferInstance, S_complete hB hF p O m⟩
-
 theorem cnl_of_cover (hB : HatBasic) (hF : HatFinite) (p : ℕ) [Fact p.Prime] (O : Type) [CommRing O]
     [IsO p O] (m : ℕ) (T : Type) [CommRing T] [Algebra (MvPowerSeries (Fin m) O) T] (hT : Cover O m T) :
     IsCompleteNoetherianLocal₆ T := by

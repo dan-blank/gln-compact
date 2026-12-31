@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.SignPositivity
+import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.IntegralCohomologyLattice
 import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.FiniteModelGalois
 import ArtinConjecture.GaloisFields.Statements.FiniteModel.UniformLevel
 import ArtinConjecture.GaloisFields.Statements.FreeQuotients.RetractData

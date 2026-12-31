@@ -18,8 +18,6 @@ theorem span_top {c : σ → ∀ i, R i} {i : I} (h : ¬ ∀ a, c a i ≠ 1) : I
   obtain ⟨a, ha⟩ := h
   exact (Ideal.eq_top_iff_one _).2 (Ideal.subset_span ⟨a, ha⟩)
 
-theorem smul_productMatrix {X Y : ∀ i, Cx (R i)} (u : ∀ i, R i) (f : ∀ i, Mat (X i) (Y i)) : u • pm f = pm fun i => u i • f i := rfl
-
 theorem isKos {B E : ∀ i, Cx (R i)} {t : Fin r → ∀ i, R i} {φ : ∀ i, Finset (Fin r) → Mat (B i) (E i)}
     (h : ∀ i, IsKos g (t · i) (φ i)) : IsKos g t fun J => pm (φ · J) := by
   intro J i j e

@@ -1,4 +1,5 @@
-import ArtinConjecture.GaloisFields.Statements.CohomologyModel.WeightSumZero
+import ArtinConjecture.GaloisFields.Statements.CohomologyModel.ZeroExponent
+import ArtinConjecture.GaloisFields.Statements.TotallyComplexFields.GeneralLinearGeometry
 set_option autoImplicit false
 open NumberField IsDedekindDomain Filter
 open scoped Classical TensorProduct Matrix Kronecker Matrix.Norms.Operator
@@ -18,5 +19,4 @@ def ModelExistsIntegralLevel : Prop := CuspidalCohomologyHypothesesFlath → ∀
     ∀ w ∈ S, ∀ (t : FiniteAdelicGL₁₁ D) (tw : GL (Fin D.N) (w.adicCompletion D.K)) (φ : Rep.of (DiagonalInvariantFunctionsRep D U σ) ⟶ Rep.of (DiagonalInvariantFunctionsRep D U σ)),
       (∀ w' : RamanujanSelberg.Pl D.K, w' ≠ w → comp D t w' = 1) → comp D t w = tw.val → IsDoubleCosetHeckeOperator₃ D U σ t φ →
       ∃ ψ, IsLocalHeckeOperatorOnCoefficients M w tw ψ ∧ ∀ x, E (CohomologyEndomorphism₂ D U σ φ i x) = opW M ψ i (E x)
-def IntegralLevelModelOfWeightSumZero : Prop := ArtinGalois.RCt.GeneralLinearGeometryStatement → WtZero → ModelExistsIntegralLevel
 end ArtinGalois.HarmonicCochainModel

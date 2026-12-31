@@ -48,9 +48,6 @@ structure Lvl (m : ℕ) (H : G → SquareMatrixSucc n (PowerSeries O)) : Prop wh
 
 variable {P}
 
-theorem isT_map {R S : Type} [CommRing R] [CommRing S] {b : Bool} {M : SquareMatrixSucc n R} (h : IsTriangularOriented b M) (φ : R →+* S) :
-    IsTriangularOriented b (M.map φ) := fun i k hik => by simp [Matrix.map_apply, h i k hik]
-
 theorem isT_mapA {b : Bool} {M : SquareMatrixSucc n (PowerSeries O)} (h : IsTriangularOriented b M) (e : PowerSeries O →ₐ[O] O) :
     IsTriangularOriented b (M.map e) := fun i k hik => by simp [Matrix.map_apply, h i k hik]
 

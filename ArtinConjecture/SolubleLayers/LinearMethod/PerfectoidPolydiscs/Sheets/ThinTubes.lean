@@ -73,11 +73,6 @@ theorem comap_dilationPullback_mem_thin (h : x ∈ thin Λ σ I) (hk : ‖k‖ =
 
 theorem norm_l_pos {τ} (h : τ ≠ σ) : 0 < ‖Λ.l τ (Λ.t σ)‖ := norm_pos_iff.2 (mt (Λ.l_t_eq_zero σ τ).1 h)
 
-theorem unit_of_thin (h : x ∈ thin Λ σ I) (h' : x.comap (dilationPullback Λ k) ∈ thin Λ σ I') : ‖k‖ = 1 := by
-  obtain ⟨τ, ne⟩ := exists_other F σ
-  have := h'.2.1 τ ne
-  rwa [Pt.comap_apply, val_dilationPullback_ell, h.2.1 τ ne, mul_eq_right₀ (norm_l_pos ne).ne'] at this
-
 theorem exists_cpt (h : x ∈ spec _) (z : x (lE Λ σ) = 0) : ∃ k : K, cpt Λ.B1.D (k • Λ.t σ) = x :=
   (zeros_eq (isZeros Λ σ)).subset ⟨h, fun _ => z⟩
 

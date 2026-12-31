@@ -15,9 +15,6 @@ theorem baseLayerConj_mem_inertiaOff (h : B.Splits Q) (h' : B'.Splits Q') (hB : 
   refine Set.mem_iUnion.2 (h'.isReps.surj w ⟨i.1, hQ i.1.2, g * k * B.lift i.2, mul_mem (mul_mem g.2 (B.le_K hk)) (B.lift _).2, ?_⟩)
   rw [mul_smul, mul_smul]; exact eq_inv_smul_iff.1 e
 
-theorem baseLayerConj_one_smul (hB : B' ≤ B) (x : B'.U.toSubgroup) (z : Place p) : baseLayerConj hB 1 x • z = x • z := by
-  simp [baseLayerConj, Subgroup.smul_def]
-
 theorem Small.pull_τ (h : B.Splits Q) (h' : B'.Splits Q') (hB : B' ≤ B) (hQ : Q ⊆ Q') (g : D.GK) {M : Type} [AddCommGroup M]
     [Module V.R M] {b} (hb : b ∈ (V.residualModelX h).T.F M) (w' : B'.Places Q') :
     mvec (V.ρ g) (b (baseLayerConj hB g (inK _ (B'.marked w'.1 w'.2).τ))) = along M (V.ρ (B'.lift w'.2) *ᵥ Pi.single 0 1)
@@ -70,30 +67,5 @@ def Small.cocycleModelHom (h : B.Splits Q) (h' : B'.Splits Q') (hB : B' ≤ B) (
     have := congrArg (dot (V.ρ (B'.lift w.2)⁻¹ 0)) (V.pull_τ h h' hB hQ g hb w)
     rw [dot_along, (V.fixed h').one w, one_smul] at this
     exact this
-
-theorem Small.pull_τS (h : B.Splits Q) (h' : B'.Splits Q') (hB : B' ≤ B) (hQ : Q ⊆ Q') (t : Bool) {M : Type} [AddCommGroup M]
-    [Module V.R M] {b} (hb : b ∈ (V.residualModelS h t).T.F M) (w' : B'.Places Q') :
-    b ((V.residualModelS h' t).T.τ w') = along M (V.ρ (B'.lift w'.2) *ᵥ Pi.single 0 1)
-      (mvec (pullMat Q Q' V.R hB 1) (fun w => dot ((V.residualModelS h t).T.ℓ w) (b ((V.residualModelS h t).T.τ w))) w') := by
-  have := V.pull_τ h h' hB hQ 1 ((V.residualModelS h t).mem b hb).1 w'
-  rw [map_one, matVec_one] at this
-  exact (congrArg (fun z => b (_, z)) (baseLayerConj_one_smul hB _ _)).symm.trans this
-
-def Small.symbolModelHom (h : B.Splits Q) (h' : B'.Splits Q') (hB : B' ≤ B) (hQ : Q ⊆ Q') (t : Bool) :
-    (V.residualModelS h t).T.Hom (V.residualModelS h' t).T where
-  θ z := z
-  A _ := 1
-  φ0 := 0
-  α := pullMat Q Q' V.R hB 1
-  mem M _ _ b hb := by
-    simp only [matVec_one]
-    have s : IsSymbol V.R ((V.res B).tensor M) _ (D.side t).ConjugatePlaces b := hb.1
-    exact ⟨⟨s.zero, s.add, fun g => s.equiv ⟨g, hB g.2⟩,
-      fun z hz g hg => baseLayerConj_one_smul hB g z ▸ s.unr z hz _ (baseLayerConj_mem_inertiaOff h h' hB hQ 1 g hg),
-      fun z hz => (s.cont z hz).comp (f := fun g : B'.U.toSubgroup => ⟨g, hB g.2⟩) (continuous_subtype_val.subtype_mk _)⟩,
-      fun w => ⟨_, (V.pull_τS h h' hB hQ t hb w).symm⟩⟩
-  comm0 _ := Subsingleton.elim _ _
-  comm1 M _ _ b hb w := by
-    rw [matVec_one, V.pull_τS h h' hB hQ t hb, dot_along, (V.residualModelS h' t).ℓ_eq, (V.fixed h').one w, one_smul]
 
 end ArtinSoluble.R.ModelComparison₂

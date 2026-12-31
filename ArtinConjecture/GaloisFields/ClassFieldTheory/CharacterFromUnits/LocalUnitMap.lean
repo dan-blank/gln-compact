@@ -75,11 +75,6 @@ def nu {F k : Fld} [NumberField F] [NumberField k] (hFk : F ≤ k) (v : HeightOn
   map_one' := Units.ext (Subtype.ext (by simp [intU]))
   map_mul' a b := Units.ext (Subtype.ext (by simp [intU]))
 
-theorem nu_val {F k : Fld} [NumberField F] [NumberField k] (hFk : F ≤ k) (v : HeightOneSpectrum (𝓞 F))
-    (w : HeightOneSpectrum (𝓞 k)) (b : (w.adicCompletionIntegers k)ˣ) :
-    ((nu hFk v w b : v.adicCompletionIntegers F) : v.adicCompletion F) =
-      (ClassFieldsTheory.B.localNormAtPlace hFk v w (ArtinGalois.Fam.GaloisReciprocityTransfer.toK w b) : v.adicCompletion F) := rfl
-
 theorem continuous_toK₂ {K : Type} [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K)) :
     Continuous (ArtinGalois.Fam.GaloisReciprocityTransfer.toK v (k := K)) :=
   Continuous.units_map _ continuous_subtype_val

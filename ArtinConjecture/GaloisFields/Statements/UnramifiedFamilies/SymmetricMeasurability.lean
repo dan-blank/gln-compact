@@ -35,12 +35,4 @@ def UMeasSt : Prop := ∀ (k : Type) [Field k] [NumberField k] (w : RamanujanSel
   ∀ W : Ω → (LocalCorrespondence.lf w).G N → ℂ, (∀ o, IsTranslatedSphericalWhittaker w ψ t (e o) (W o) ∧ ∀ μ : Fin N → ℤ, W o (cocharacterDiagonal D μ) = casselmanShalikaValue₂ w μ (e o)) →
   ∀ g, Measurable fun o => W o g
 
-def UGamSt : Prop := ∀ (k : Type) [Field k] [NumberField k] (w : RamanujanSelberg.Pl k) (N : ℕ), 0 < N →
-  ∀ (ψ : AddChar (LocalCorrespondence.lf w).K Circle) (t : GL (Fin N) (LocalCorrespondence.lf w).K), Continuous ψ → IsDiagonalNormalizingAddChar w ψ t →
-  ∀ (Ω : Type) [MeasurableSpace Ω] (e : Ω → Fin N → ℂ), SymMeas e → (∀ o i, ‖e o i‖ = 1) →
-  ∀ (τ : Ω → LocalCorrespondence.Irr (LocalCorrespondence.lf w) N) (W : Ω → (LocalCorrespondence.lf w).G N → ℂ),
-    (∀ o, W o ∈ (τ o).Wh ψ ∧ W o 1 = 1 ∧ IsTranslatedSphericalWhittaker w ψ t (e o) (W o)) →
-  ∀ (D : LocalCorrespondence.Ms (LocalCorrespondence.lf w)) (r : ℕ) (σ : LocalCorrespondence.Irr (LocalCorrespondence.lf w) r) (s : ℂ), Measurable fun o => rankinSelbergGamma D (τ o) σ s
-
-def UnrFamOf : Prop := URepSt → ShintaniCasselmanShalikaFormula → UMeasSt → UGamSt → UDualSt → UGaugeSt → UnrFamSt
 end ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedFamilySymmMeasurable

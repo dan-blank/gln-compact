@@ -84,9 +84,6 @@ def jacquetToBorelCoinvariants : JacquetModuleOfRep σ.π i →ₗ[ℂ] BorelCoi
 
 theorem borelQuotientMap_mk (a : σ.V) : jacquetToBorelCoinvariants σ i (Submodule.Quotient.mk a) = Submodule.Quotient.mk a := rfl
 
-theorem borelQuotient_surjective : Function.Surjective (jacquetToBorelCoinvariants σ i) := fun z => by
-  obtain ⟨a, rfl⟩ := Submodule.Quotient.mk_surjective _ z; exact ⟨_, borelQuotientMap_mk σ i a⟩
-
 theorem borelQuotient_tauG_diagonal (d : Fin n → x.Kˣ) (z : JacquetModuleOfRep σ.π i) :
     jacquetToBorelCoinvariants σ i (twistedLeviActionOnJacquet σ.π i χ ⟨dd d, diag_lev i d⟩ z) = TwistedDiagonalAction σ i χ d (jacquetToBorelCoinvariants σ i z) := by
   obtain ⟨a, rfl⟩ := Submodule.Quotient.mk_surjective _ z

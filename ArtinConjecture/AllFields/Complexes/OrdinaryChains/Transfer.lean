@@ -60,15 +60,6 @@ include h
 omit [NeZero N₁] [NeZero N₂] in
 theorem IsTransfer.toShape : X.IsTransfer' (X.shape N₁ N₂ R) A 𝒮 Ψ q π k ℓ := { h with shape := Tr.isShape X }
 
-omit [NeZero N₁] [NeZero N₂] in
-theorem IsTransfer.onDom {O : Set (Mat K N₁ N₂)} (st : ∀ γ, ∀ y ∈ O, X.mvMat γ y ∈ O) (su : ∀ j, ∀ b ∈ Ψ.sub [j], ∀ z, k b z ≠ 0 → z.2 ∈ O) :
-    X.IsTransfer' { X.shape N₁ N₂ R with dom := O } A 𝒮 Ψ q π k ℓ := { h with
-  shape := { h.toShape.shape with dom := st }
-  sub := fun s ne b m l => Tr.mem_testsOn_iff_isSch.2 <| (Lc.mem_schwartzTensor.1 (h.sub s ne b m l)).imp_left fun t => ⟨t.1, t.2, fun y n => by
-    obtain ⟨j, hj⟩ := List.exists_mem_of_ne_nil s ne
-    obtain ⟨a, n⟩ := Function.ne_iff.1 n
-    exact su j b (h.base.sub_anti (by simp) (by simpa) m) (a, y) (Set.indicator_apply_ne_zero.1 n).2⟩ }
-
 theorem IsTransfer.isPull : (fib K N₁ N₂).IsPull X.latAct X.good Ψ (X.correspondencePullback A 𝒮 Ψ q π) (fun γ => X.mv (γ.1, q γ.2)) k ℓ := h.toShape.isPull
 
 theorem IsTransfer.isCo (hc : (X.site N₁ N₂ R).IsCochain c) {η : _ → _ → M} (hη : (X.sys 𝒮 A).IsCo η) :
@@ -77,14 +68,6 @@ theorem IsTransfer.isCo (hc : (X.site N₁ N₂ R).IsCochain c) {η : _ → _ �
   ⟨h.toShape.isTr.isCo hc hη, h.toShape.isTr.desc_eq hc hη⟩
 
 theorem IsTransfer.isHom (hc : (X.site N₁ N₂ R).IsCocycle g c) : IsHom (dimX K N₁ - g : ℤ) (X.transferMap A 𝒮 Ψ π k ℓ g c) := h.toShape.isTr.isHom hc
-
-theorem IsTransfer.linear (hc : (X.site N₁ N₂ R).IsCochain c) (hc' : (X.site N₁ N₂ R).IsCochain c') (r : R) :
-    X.transferMap A 𝒮 Ψ π k ℓ g (r • c + c') = r • X.transferMap A 𝒮 Ψ π k ℓ g c + X.transferMap A 𝒮 Ψ π k ℓ g c' := h.toShape.isTr.linear hc hc' r
-
-theorem IsTransfer.htpy_zero (hc : (X.site N₁ N₂ R).IsCocycle g c) {O} (o : IsOpen O) (st : ∀ γ, ∀ y ∈ O, X.mvMat γ y ∈ O)
-    (su : ∀ j, ∀ b ∈ Ψ.sub [j], ∀ z, k b z ≠ 0 → z.2 ∈ O) (ex : Kron.Site.IsExact { X.site N₁ N₂ R with dom := O } c) :
-    Htpy R (dimX K N₁ - g : ℤ) (X.transferMap A 𝒮 Ψ π k ℓ g c) 0 := (h.onDom st su).isTr.htpy_zero
-  ⟨hc.nil, fun s a => (hc.dist s a).mono (Set.subset_univ _), fun s U a t => hc.supp s U a t.univ, fun g m s U a t => hc.sym g m s U a t.univ⟩ ex
 
 end Transfer
 

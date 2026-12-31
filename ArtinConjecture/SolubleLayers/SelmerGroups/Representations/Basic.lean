@@ -219,9 +219,6 @@ theorem tate_res [Fact p.Prime] (h : L ≤ K) : (ρ.res h).tate A = (ρ.tate A).
   unfold tate epsChar
   split_ifs <;> rfl
 
-theorem tate_twist [Fact p.Prime] (χ : K →* Rˣ) : (ρ.twist χ).tate A = (ρ.tate A).twist χ⁻¹ :=
-  MonoidHom.ext fun g => by simp [tate_apply, smul_smul, mul_comm]
-
 theorem tate_eq_dual [Fact p.Prime] (hp : (p : R) = 0) (h : ∀ g ∈ K, (p : ℤ_[p]) ∣ eps p g - 1) : ρ.tate A = ρ.dual :=
   MonoidHom.ext fun g => by simp [tate_apply, epsChar_eq_one_of_char hp (h g g.2)]
 

@@ -26,10 +26,6 @@ theorem d_mem_splittingCycles (n : ℕ) (x : K.X (n + 1)) : (K.d (n + 1) n).hom 
   show (K.d n (n - 1)).hom _ = 0
   exact d_hom_d_hom_apply K _ _ _ x
 
-theorem boundarySubmodule_le_cycleSubmodule (n : ℕ) : SplittingBoundaries K n ≤ SplittingCycles K n := by
-  rintro _ ⟨y, rfl⟩
-  exact d_mem_splittingCycles K n y
-
 theorem splittingCycles_zero : SplittingCycles K 0 = ⊤ := by
   ext x
   simp only [SplittingCycles, LinearMap.mem_ker, Submodule.mem_top, iff_true]

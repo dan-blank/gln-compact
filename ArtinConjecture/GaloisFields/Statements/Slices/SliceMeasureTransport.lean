@@ -31,10 +31,6 @@ def LiftIntegralIndepOfPlaces : Prop := Tree → ArtinGalois.BaseChangeIntermedi
       (∃ B, ∀ t, ‖F t‖ ≤ B) → ∫ x, lift Sg π F x * d x ∂ν = ∫ x, lift Sg' π F x * d' x ∂ν'
 def XSg : Prop := ArtinGalois.PW.TwNorm → LiftIntegralIndepOfPlaces ∧ LiftB
 def XOm : Prop := ArtinGalois.PW.TwNorm → LiftB → SliceSpectralMeasureExists
-def TruncationOfSliceTransport : Prop := SliceSpectralMeasureExists → LiftB → LiftIntegralIndepOfPlaces → ArtinGalois.AutomorphicHeckeAnalysis.L9.StandardDatumTruncationOfInputs
-def AgreementOfSliceTransport : Prop := LiftIntegralIndepOfPlaces → ArtinGalois.BaseChangeLemmaOfInputs.FormOps → IsobaricDataBorel → ArtinGalois.AutomorphicHeckeAnalysis.L9.StandardDatumAgreementOfInputs
-def MixSizeClaim : Prop := ArtinGalois.AutomorphicHeckeAnalysis.L9.StandardDatumMixSizeOfConjugation
-def LocalVariationOfLiftIntegral : Prop := LiftIntegralIndepOfPlaces → LiftB → ArtinGalois.BaseChangeLemmaOfInputs.FormOps → IsobaricDataBorel → ArtinGalois.PW.TwNorm → ArtinGalois.AutomorphicHeckeAnalysis.L8.LocalVariationOfPureSystems
 end ArtinGalois.AutomorphicHeckeAnalysis.SliceMeasureTransport
 namespace ArtinGalois.AutomorphicHeckeAnalysis.Sv
 open ArtinGalois.AdelicMeasuresSpectralDensities DworkFamily.St
@@ -57,8 +53,5 @@ def EquivariantMapCommutesSmoothDeriv : Prop := ForallEmbeddedCMFieldData fun k 
   (∀ φ ∈ V, ∀ i β, IsAdelicTestFunction₂ Sg β → Z.R β φ ∈ V → Ψ i (Z.R β φ) = Z.R β (Ψ i φ)) →
   ∀ φ ∈ V, ∀ i, IsSmoothAtInfinity₃ (Ψ i φ) ∧ ∀ l, Ψ i (der l φ) = der l (Ψ i φ)
 
-def Frame : Prop := ∀ (k : Type) [Field k] [NumberField k] [IsTotallyComplex k] (r : ℕ) (F : RamanujanSelberg.G k r → ℂ), IsSmoothAtInfinity₃ F →
-  ∀ (g : RamanujanSelberg.G k r) (w : InfinitePlace k), AutomorphicRepresentationsGL.SmoothG fun h : GL (Fin r) ℂ => F (g * complexPlaceInclusion₂ w h)
 def SmoothEquivariantDerivOfUnimodular : Prop := Unimod → EquivariantMapCommutesSmoothDeriv ∧ EquivariantMapCommutesDerivatives
-def XFrame : Prop := Frame
 end ArtinGalois.AutomorphicHeckeAnalysis.Hd

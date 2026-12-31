@@ -91,8 +91,6 @@ def conjDec (hv : Wild v) : Dec v ≃ₜ* Dec (old v) where
     (continuous_subtype_val.comp continuous_subtype_val)).mul continuous_const).subtype_mk _).subtype_mk _
 
 theorem coe_conjDec (hv : Wild v) (x : Dec v) : (conjDec hv x).1.1 = placeTransporter v * x.1.1 * (placeTransporter v)⁻¹ := rfl
-theorem coe_conjDec_symm (hv : Wild v) (y : Dec (old v)) : ((conjDec hv).symm y).1.1 = (placeTransporter v)⁻¹ * y.1.1 * placeTransporter v := rfl
-
 theorem ε_conjDec (hv : Wild v) (x : Dec v) : D.K.ε (conjDec hv x).1 = (D.extend h).K.ε x.1 := by
   show eps p (placeTransporter v * x.1.1 * (placeTransporter v)⁻¹) = eps p x.1.1
   simp

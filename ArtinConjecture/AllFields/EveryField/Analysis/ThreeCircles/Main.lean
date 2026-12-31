@@ -8,10 +8,6 @@ namespace ArtinAllFields.EF.An
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc Filter Topology
 variable {p N : ℕ} [Fact p.Prime] {𝔈 : Curve p} {K : PField p} [FiniteDimensional ℚ_[p] K] [NeZero N] (F : Model 𝔈 K)
 
-theorem circles (ι : Type) [Finite ι] (j : ℕ) : ∃ a : ℕ, ∀ (Q : MvPolynomial ι ℂ_[p]) (e : ℕ), (∀ x : ι → ℂ_[p], (∀ i, ‖x i‖ ≤ 1) → ‖Q.eval x‖ ≤ 1) →
-    (∀ n : ι → ℕ, ‖Q.eval fun i => (p : ℂ_[p]) ^ j * n i‖ ≤ (p : ℝ)⁻¹ ^ (a * e)) → ∀ x : ι → ℂ_[p], (∀ i, ‖x i‖ ≤ (p : ℝ)⁻¹) → ‖Q.eval x‖ ≤ (p : ℝ)⁻¹ ^ e :=
-  Circ.circles_poly ι j
-
 structure IsBox (h : ℕ) (W : Set (GL (Fin N) K × GL (Fin N) K)) : Prop where
   le : W ⊆ Vec.cpt K N ×ˢ Vec.cpt K N
   mem : ∀ k ∈ W, ∀ z, ∀ u ∈ lev K N h, ∀ u' ∈ lev K N h, (Vec.cen N F z * k.1 * u, Vec.cen N F z⁻¹ * k.2 * u') ∈ W

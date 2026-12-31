@@ -16,10 +16,6 @@ theorem fst_sub' (x y : RamanujanSelberg.Ad k) : (x - y).1 = x.1 - y.1 := rfl
 theorem snd_sub' (x y : RamanujanSelberg.Ad k) : (x - y).2 = x.2 - y.2 := rfl
 theorem fst_add' (x y : RamanujanSelberg.Ad k) : (x + y).1 = x.1 + y.1 := rfl
 theorem snd_add' (x y : RamanujanSelberg.Ad k) : (x + y).2 = x.2 + y.2 := rfl
-theorem fst_one' : (1 : RamanujanSelberg.Ad k).1 = 1 := rfl
-theorem snd_one' : (1 : RamanujanSelberg.Ad k).2 = 1 := rfl
-theorem fst_zero' : (0 : RamanujanSelberg.Ad k).1 = 0 := rfl
-theorem snd_zero' : (0 : RamanujanSelberg.Ad k).2 = 0 := rfl
 theorem ad_ext {x y : RamanujanSelberg.Ad k} (h1 : x.1 = y.1) (h2 : x.2 = y.2) : x = y := Prod.ext h1 h2
 
 theorem cc (hC : ArtinGalois.BaseChangeLemmaOfInputs.ConjStd) (g : GlobalChoices k) (x : RamanujanSelberg.Ad k) : g.c (g.c x) = x := (hC k g.c g.hc).1 x

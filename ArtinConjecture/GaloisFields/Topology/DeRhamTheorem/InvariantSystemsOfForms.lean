@@ -15,8 +15,6 @@ abbrev Sys (k m : ℕ) : Type := (Fin (k + 1) → GL (Fin N) K) → X.ValuedDiff
 def rhoL (g : GL (Fin N) K) : (X.δ → ℂ) →L[ℝ] (X.δ → ℂ) :=
   LinearMap.toContinuousLinearMap ((X.ρ false g).mulVecLin.restrictScalars ℝ)
 
-theorem rhoContinuousLinearMap_apply (g : GL (Fin N) K) (v : X.δ → ℂ) : rhoL X g v = X.ρ false g *ᵥ v := rfl
-
 structure IsSmoothInvariantSystem (F : Sys X k m) : Prop where
   smooth : ∀ t a, ContDiffOn ℝ ∞ (F t · a) X.cone
   eqv : ∀ g t, ∀ x ∈ X.cone, ∀ a v,

@@ -52,17 +52,11 @@ def detDuMultilinear (x x' : X.H) : MultilinearMap ℝ (fun _ : X.ι => X.H × X
   ((Matrix.detRowAlternating : (X.ι → ℂ) [⋀^X.ι]→ₗ[ℂ] ℂ).toMultilinearMap.restrictScalars ℝ).compLinearMap
     (fun _ => duL X x x')
 
-theorem detDuMultilinear_apply (x x' : X.H) (w : X.ι → X.H × X.H) :
-    detDuMultilinear X x x' w = (Matrix.of fun i j : X.ι => X.du x x' 1 (w i) j.1 j.2.1 j.2.2).det := rfl
-
 variable {m : ℕ}
 
 def omM (Q : Matrix X.δ X.δ ℂ) (om : (X.H × X.H) [⋀^Fin m]→L[ℝ] (X.δ → ℂ)) :
     MultilinearMap ℝ (fun _ : Fin m => X.H × X.H) (X.δ → ℂ) :=
   ((Matrix.mulVecLin Q).restrictScalars ℝ).compMultilinearMap om.toAlternatingMap.toMultilinearMap
-
-theorem mulVecFormMultilinear_apply (Q : Matrix X.δ X.δ ℂ) (om : (X.H × X.H) [⋀^Fin m]→L[ℝ] (X.δ → ℂ)) (w : Fin m → X.H × X.H) :
-    omM X Q om w = Q *ᵥ om w := rfl
 
 def scal (g : MultilinearMap ℝ (fun _ : Fin m => X.H × X.H) (X.δ → ℂ)) :
     ℂ →ₗ[ℝ] MultilinearMap ℝ (fun _ : Fin m => X.H × X.H) (X.δ → ℂ) where

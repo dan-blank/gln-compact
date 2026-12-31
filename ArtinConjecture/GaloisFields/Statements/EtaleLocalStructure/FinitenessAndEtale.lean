@@ -17,5 +17,4 @@ def EtaleDescentAlongEtale : Prop := ∀ (A A' X : Type) [CommRing A] [CommRing 
   (∃ h : A' ⊗[A] X, h ∉ 𝔮 ∧ Algebra.Etale A' (Localization.Away h)) →
   ∃ g : X, g ∉ 𝔮.comap (Algebra.TensorProduct.includeRight (R := A) (A := A') (B := X)).toRingHom ∧
     Algebra.Etale A (Localization.Away g)
-def EtaleFamilyOfFinitenessAndLifting : Prop := HeckeSupportFiniteOverBase → SeparableResidueExtEtaleLift → EtaleBaseChangeReduced → EtaleDescentAlongEtale → OccurringPointsClosed → SimplePointLifting → SimplePointEtaleOverBase
 end ArtinGalois.Fam

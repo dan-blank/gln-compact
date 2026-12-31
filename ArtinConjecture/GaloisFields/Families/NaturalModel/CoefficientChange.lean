@@ -15,10 +15,6 @@ theorem cochains_apply (g : G →* H) (φ : Rep.res g M ⟶ N) (q : ℕ)
     (y : (groupCohomology.inhomogeneousCochains M).X q) (σ : Fin q → G) :
     ((groupCohomology.cochainsMap g φ).f q).hom y σ = φ.hom.toLinearMap ((y : (Fin q → H) → M) (g ∘ σ)) := rfl
 
-theorem cochainsFunctor_map_f_apply {M' : Rep k H} (ψ : M ⟶ M') (q : ℕ)
-    (y : (groupCohomology.inhomogeneousCochains M).X q) (σ : Fin q → H) :
-    (((groupCohomology.cochainsFunctor k H).map ψ).f q).hom y σ = ψ.hom.toLinearMap ((y : (Fin q → H) → M) σ) := rfl
-
 end gen
 
 section rel

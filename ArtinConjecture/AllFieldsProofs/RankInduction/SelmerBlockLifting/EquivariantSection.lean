@@ -82,11 +82,6 @@ theorem qB_section_apply (v : IxB C → k) : twoBlockCoordMap C (sect₀ C v) = 
   · simp [twoBlockCoordMap, sect₀, il.2]
   · simp [twoBlockCoordMap, sect₀, j.2]
 
-theorem section_apply_blockInclusion (v : IxB C → k) (a : IxB C) : sect₀ C v (inB C a) = v a := by
-  rcases a with il | j
-  · simp [sect₀, inB, il.2]
-  · simp [sect₀, inB, j.2]
-
 theorem sect₀_diag (χ : EntryCentralTwistIndex n → k) (v : IxB C → k) :
     sect₀ C (Matrix.diagonal (fun a => χ (inB C a)) *ᵥ v) = Matrix.diagonal χ *ᵥ sect₀ C v := by
   funext a

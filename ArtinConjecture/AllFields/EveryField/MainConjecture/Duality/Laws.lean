@@ -86,12 +86,6 @@ theorem ops_central {T : 𝔣.Ops 𝔫} (h : Central 𝔫 T) : Central 𝔫 (ops
 
 theorem ops_apply {R : ℕ → Type} [∀ j, CommRing (R j)] [∀ j, Algebra ℤ_[p] (R j)] (T : 𝔫.Ops (n + 1) S R) (i) : ops T i = (T i).flip := rfl
 
-theorem ops_const {D : Setting p} {S : D.K.Lev} {𝔣 : Frame W n S} {𝔫 : Sh.Num D.K} {T : 𝔣.Ops 𝔫} (h : 𝔣.IsConst T) : 𝔣.IsConst (ops T) := by
-  unfold Frame.IsConst at h ⊢
-  filter_upwards [h] with i h φ
-  rw [ops_apply]
-  exact Oper.Over.flip (𝔫.isLev S _) (Sh.isSt_st (Th.p_mem 𝔣) i.1).nil (h φ) (𝔫.isLev S _)
-
 theorem exists_laws (dp : S.IsDeep) (v : IsOpChar 𝔣 𝔫 g θ) : ∃ H, Laws 𝔬 (fun Z : 𝔣.Ops 𝔫 => θ (ops Z)) H ∧ ∀ x : MatRep F.G (Fin (n + 1)) R, ∀ w ∉ S.primes,
     (eig 𝔣 g).hecke w = (x (frob w)).charpolyRev → H w = (dualRep x (frob w)).charpolyRev := by
   have l := laws 𝔬 dp v

@@ -27,9 +27,6 @@ theorem ev_eq {k : ℕ} (c : (Fin k → Z) →₀ ℤ) (f : (Fin k → Z) → �
   refine Finset.sum_congr rfl fun t _ => ?_
   rw [zsmul_eq_mul]
 
-theorem ev_add {k : ℕ} (c d : (Fin k → Z) →₀ ℤ) (f : (Fin k → Z) → ℂ) : ev (c + d) f = ev c f + ev d f := by
-  unfold ev; rw [map_add]
-
 theorem ev_sub {k : ℕ} (c d : (Fin k → Z) →₀ ℤ) (f : (Fin k → Z) → ℂ) : ev (c - d) f = ev c f - ev d f := by
   unfold ev; rw [map_sub]
 

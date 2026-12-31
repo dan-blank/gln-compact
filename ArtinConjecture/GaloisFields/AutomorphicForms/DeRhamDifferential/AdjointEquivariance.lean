@@ -10,8 +10,6 @@ variable {B : Base} (D : Datum B) (j : DworkFamily.St.Qb →+* ℂ)
 def co (x : (D.K →+* ℂ) × Fin D.N × Fin D.N) : ComplexLieAlgebraCoordinates D →L[ℂ] ℂ := LinearMap.toContinuousLinearMap
   { toFun := fun M => M x.1 x.2.1 x.2.2, map_add' := fun _ _ => rfl, map_smul' := fun _ _ => rfl }
 
-theorem co_apply (x : (D.K →+* ℂ) × Fin D.N × Fin D.N) (M : ComplexLieAlgebraCoordinates D) : co D x M = M x.1 x.2.1 x.2.2 := rfl
-
 theorem poly_diff (Q : MvPolynomial ((D.K →+* ℂ) × Fin D.N × Fin D.N) ℂ) :
     Differentiable ℂ (fun M : ComplexLieAlgebraCoordinates D => MvPolynomial.eval (fun x => M x.1 x.2.1 x.2.2) Q) := by
   induction Q using MvPolynomial.induction_on with

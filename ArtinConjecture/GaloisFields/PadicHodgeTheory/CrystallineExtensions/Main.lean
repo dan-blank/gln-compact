@@ -20,5 +20,3 @@ theorem ArtinGalois.DeRhamStatementsOfTateInputs.positiveWeightExtensionOfTateSe
   rw [AlgHom.commutes]
   refine Eq.trans ?_ (congrFun (hav g hg) i)
   simp only [map_sub, map_sum, map_smul, ← ArtinGaloisProofs.CrystallineDeRhamInclusion.jQ_equivariant, hy, Pi.sub_apply, ArtinGaloisProofs.CrystallineDeRhamInclusion.vectorAction_apply]
-
-theorem ArtinGalois.PadicHodgeTateDualityStatements.extPosWeightsOfInputsAllPrimes_holds : ArtinGalois.PadicHodgeTateDualityStatements.ExtPosWeightsOfInputsAllPrimes := fun q _ => ArtinGalois.DeRhamStatementsOfTateInputs.positiveWeightExtensionOfTateSen_holds

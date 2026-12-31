@@ -74,6 +74,5 @@ def LimitOfLocalMinimalModels : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B
   ∃ C : Cx D c (RamifiedHeckeFunction D c W0), ∀ (n : ℕ) (𝔞 : Ideal (LevelWeightDiamondAlgebra D c n)), IsOpenLevelIdeal n 𝔞 → C.SpecAt W0 πU n 𝔞
 
 def InterpolatingComplexOfLocalModels : Prop := LocalMinimalModelExists → LimitOfLocalMinimalModels → InterpolatingComplexExists
-def LocalMinimalModelOfFiniteness : Prop := OpsIn2 → GalStabIn → ArtinGalois.ParahoricJacquetModule.InvertiblePartIsoJacquet → OpenFin → FinCc → LocalMinimalModelExists
 def LimitModelOfCompleteness : Prop := OpsIn2 → GalStabIn → IwasawaCompleteForOpenIdeals → OpenFin → FinCc → LimitOfLocalMinimalModels
 end ArtinGalois.Fam

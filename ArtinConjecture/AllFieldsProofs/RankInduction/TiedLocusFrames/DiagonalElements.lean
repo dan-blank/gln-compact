@@ -303,9 +303,6 @@ def solSub (X Y : Sol D.K k B) : Sol D.K k B :=
    fun g => ⟨(X.x g).y - (Y.x g).y, (X.x g).e - (Y.x g).e⟩, fun v i => X.η v i - Y.η v i,
    fun v => ⟨(X.j v).y - (Y.j v).y, (X.j v).e - (Y.j v).e⟩⟩
 
-theorem map_sub' {A : Type} (P : Sol D.K k A) (f g : A → B) :
-    P.map (fun x => f x - g x) = solSub (P.map f) (P.map g) := rfl
-
 end frame5
 end Fr
 end

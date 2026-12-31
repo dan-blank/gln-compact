@@ -113,10 +113,6 @@ theorem ac_det {E : Fld} {g : AbsGaloisRat} (hg : ∀ x ∈ L, g x ∈ L) {φ ψ
   have hu' : Lies (g • (g⁻¹ • P)) u := by rwa [smul_inv_smul]
   rw [(hu P w hP hw).1 _ u hw hu', (hu P w hP hw).2 _ u hw hu']
 
-theorem ac_eqv_left {E : Fld} {g : AbsGaloisRat} {φ φ' ψ : RamanujanSelberg.G L n → ℂ} (h : HasConjugateParameters E g φ ψ) (e : Eqv φ φ') : HasConjugateParameters E g φ' ψ := by
-  filter_upwards [h, e] with w a b P w' hP hP'
-  rw [← b, a P w' hP hP']
-
 theorem ac_eqv_right {E : Fld} {g : AbsGaloisRat} (hg : ∀ x ∈ L, g x ∈ L) {φ ψ ψ' : RamanujanSelberg.G L n → ℂ} (h : HasConjugateParameters E g φ ψ)
     (e : Eqv ψ ψ') : HasConjugateParameters E g φ ψ' := by
   filter_upwards [h, ArtinGaloisProofs.F8_pol.cof_image hg e] with w a b P w' hP hP'

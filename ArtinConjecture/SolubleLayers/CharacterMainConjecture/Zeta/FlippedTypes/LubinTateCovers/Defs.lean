@@ -19,26 +19,9 @@ structure Unr where
   e_t : ∀ n, e n t = e 0 t ^ p ^ n
   basis : ∃ b : Module.Basis (Fin f) ℚ_[p] K₀, ∀ i, b i = t ^ i.1
 
-structure Model (U : Unr p f K₀) (L : P.Cover B f κ) where
-  C : Rec.Cover p K₀ Unit
-  x : L.X ≃+ C.X
-  o : WittVector p κ →+* K₀
-  e_o : ∀ r a, U.e r (o a) = B.type L.τ₀ r a
-  onto : ∀ c, ‖c‖ ≤ 1 → ∃ a, o a = c
-  smul : ∀ a y, x (a • y) = o a • x y
-  T_eq : ∀ y l, C.D.T (x y) () (Rec.ppow p l) = B.tm 0 (P.Phase.frobeniusZPow p l (L.c y))
-  q_eq : ∀ τ y, C.q τ (x y) = B.Log f 0 (U.r τ) (L.c y)
-  ind : C.IsInd f U.r fun _ => 1
-  base : C.IsBase (fun _ => U.e 0) (x L.ξ)
-
 def toEx (a : Rec.Pole p d) (i : d) : P.Phase.IntAwayPrime p := ⟨a.e i, let ⟨n, m, h⟩ := (a.e i).2; ⟨n, m, mod_cast h⟩⟩
 
 variable (C : Rec.Cover p K₀ Unit)
-
-def vec (τ₀ : Emb p K₀) (ξ : C.X) (Ψ : (d → K₀) → ℂ_[p]) : MvPolynomial (d × Emb p K₀) ℂ_[p] →ₗ[ℂ_[p]] M p d :=
-  (MvPolynomial.basisMonomials _ ℂ_[p]).constr ℂ_[p] fun w : d × Emb p K₀ →₀ ℕ => (∏ a, ((w (a, τ₀)).factorial : ℂ_[p])) •
-    (C.D.power d).frac (fun a => (fun x => C.q τ₀ (x a)) ^ (w (a, τ₀) + 1)) (fun (c : d → K₀) a => c a • ξ) Ψ
-      (fun x => ∏ a, ∏ τ ∈ {τ₀}ᶜ, (C.q τ (x a) / C.q τ ξ) ^ w (a, τ)) 1
 
 variable {K : Type} [NormedField K] [NormedAlgebra ℚ_[p] K] [FiniteDimensional ℚ_[p] K] [Algebra K₀ K] [IsScalarTower ℚ_[p] K₀ K]
 

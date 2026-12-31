@@ -182,10 +182,6 @@ variable {d11 : ReflectionTowerDatum d10} (h11 : ArtinGalois.AutomorphyLiftingGl
 
 def setting : Setting p := H.ground.setting (H.axis h6 hc ηc hv hW) (H.ground.nonempty_lifts _).some (H.isPatching h11)
 
-theorem setting_F (x) : x ∈ (H.setting h6 hc ηc hv hW h11).F ↔ toAbsoluteGalois p x ∈ Gal F := .rfl
-theorem setting_K (x) : x ∈ (H.setting h6 hc ηc hv hW h11).K ↔ toAbsoluteGalois p x ∈ Gal (Kf d7 F) := .rfl
-theorem setting_K1 (x) : x ∈ (H.setting h6 hc ηc hv hW h11).K1 ↔ toAbsoluteGalois p x ∈ Gal (Kf d7 F ⊔ d6.Mt) := .rfl
-theorem setting_R : (H.setting h6 hc ηc hv hW h11).R = patchPlaces d11 := rfl
 theorem setting_ξ {x} (hx : toAbsoluteGalois p x ∈ Gal (Kf d7 F)) (h0 : d6.c (toAbsoluteGalois p x) = 0) :
     (H.setting h6 hc ηc hv hW h11).ξ 0 x = Multiplicative.ofAdd (a (toAbsoluteGalois p x)) := by
   have key : ∀ (G : Ground p) (X : G.Axis) m, ∀ g ∈ G.K, G.rot g = 0 → X.gauge m 0 g = X.a g := fun G X m g hg h => by

@@ -43,16 +43,6 @@ theorem span (W : Submodule A V) (hW : ∀ N ∈ 𝔏, safe N → F N ≤ W) {θ
   obtain ⟨η', h4, h5⟩ := h.pure N₂ hN₂ _ _ h2
   exact ⟨∑ e, φ e θ, sum_mem fun e _ => hW _ (hN' e) (hs e) (hφ e θ hθN), η', le_union hN₂ h4, by rwa [h5]⟩
 
-theorem eq_zero (I : Ideal A) (hp : (p : A) ∈ I) [hM : IsHausdorff I M] (T : union 𝔏 F →ₗ[A] M)
-    (hT : ∀ N ∈ 𝔏, safe N → ∀ θ : union 𝔏 F, θ.1 ∈ F N → T θ = 0) : T = 0 := by
-  ext θ
-  refine hM.haus _ fun m => SModEq.zero.2 ?_
-  obtain ⟨_, ⟨v, hv, rfl⟩, η, hη, e⟩ := h.span ((LinearMap.ker T).map (union 𝔏 F).subtype)
-    (fun N hN hs x hx => ⟨⟨x, le_union hN hx⟩, hT N hN hs _ hx, rfl⟩) θ.2 m
-  have : θ = v + (p : A) ^ m • ⟨η, hη⟩ := Subtype.ext e
-  rw [this, map_add, map_smul, show T v = 0 from hv, zero_add]
-  exact Submodule.smul_mem_smul (Ideal.pow_mem_pow hp m) trivial
-
 theorem relations (t : ∀ N : {N // N ∈ 𝔏 ∧ safe N}, F N →ₗ[A] M)
     (ht : ∀ N N' θ h h', t N ⟨θ, h⟩ = t N' ⟨θ, h'⟩) (m : ℕ) (U : Submodule A M) (hU : ∀ x, (p : A) ^ m • x ∈ U)
     {η : V} (hη : η ∈ union 𝔏 F) {z : V × M}

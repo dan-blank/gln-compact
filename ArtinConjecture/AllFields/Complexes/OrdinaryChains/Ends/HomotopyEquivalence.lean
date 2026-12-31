@@ -262,10 +262,6 @@ theorem isCo_endCo (hb : b ∈ E) : (X.ends S π χ 𝓘 E).IsCo (X.endCo S b (X
   simp only [this]
   split_ifs <;> simp only [map_add, map_smul, smul_zero, add_zero]
 
-theorem toLevi_res (hb : b ∈ E) : X.toLevi S b π χ 𝓘 E = X.toLevi S b π χ 𝓘 {b} ∘ₗ (X.ends S π χ 𝓘 E).map _ id id := Sys.hom_ext fun s _ f m => by
-  rw [LinearMap.comp_apply, (isMap_res (Set.singleton_subset_iff.2 hb)).map_of m, List.map_id]
-  exact ((isCo_endCo h hb).desc_of m).trans ((isCo_endCo h (Set.mem_singleton b)).desc_of m).symm
-
 theorem toLevi_comp (b) : X.toLevi S b π χ 𝓘 {b} ∘ₗ (X.parSys S b π χ 𝓘).map _ id id =
     (X.parSys S b π χ 𝓘).cap _ (leviVertex₂ b) (deg K * n) (X.endCap S b (X.cellTr n R S b)) := by
   obtain ⟨F, hF, e⟩ := exists_toLevi h b

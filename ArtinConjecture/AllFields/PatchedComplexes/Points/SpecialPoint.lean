@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.PatchedComplexes.SpecialPoints.Main
 import ArtinConjecture.AllFields.PatchedComplexes.Points.SpecialPointLowRank
-import ArtinConjecture.AllFieldsProofs.PatchedComplexes.SpecialPointModules.DependenceOnEnds
 import ArtinConjecture.AllFields.PatchedComplexes.Points.SpecialPointSubsequentRanks
 import ArtinConjecture.AllFields.PatchedComplexes.Points.SpecialPointDefs
 import ArtinConjecture.AllFields.PatchedComplexes.Points.MovedPoint
@@ -40,10 +39,6 @@ theorem isGoodPt {R : Type} [CommRing R] [IsLocalRing R] (g : σ.B →+* R) {�
 theorem T_low : a.T e (j + 1) = (Pa.toEnds.hat e (σ.δ.pull (head S (j + 1) _))).map a.f := SpL.T_low H a e
 
 theorem X_low : a.X (j + 1) = (Th.sheet (σ.δ.pull (head S (j + 1) _)) ⊔ (tors O _).map σ.δ).map a.f := SpL.X_low H a
-
-theorem T_congr {e' : ℕ → Bool} {i : ℕ} (lo : j.1 + 1 ≤ i) (h : ∀ m < i, e m = e' m) : a.T e i = a.T e' i := by
-  have hk : S.ends e (j.1 + 1) = S.ends e' (j.1 + 1) := ends_congr fun m _ hm => h m (by omega)
-  exact ArtinAllFieldsProofs.SheetModuleAgreement.movedIdeal_congr_ends Pa a.z hk (ends_congr fun m _ hm => h m hm)
 
 theorem agree (e' : ℕ → Bool) {i : ℕ} (lo : j.1 + 1 ≤ i) (hi : i ≤ n + 2) : ∃ m : ℕ, a.bdry i ^ m * a.T e i ≤ a.T e' i :=
   SpL.agree H a e e' lo hi

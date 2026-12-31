@@ -14,7 +14,6 @@ import ArtinConjecture.AllFieldsProofs.ClassFieldTheory.AlgebraicHeckeCharacters
 import ArtinConjecture.AllFieldsProofs.ClassFieldTheory.AlgebraicHeckeCharacters.AvatarReciprocityStatement
 import ArtinConjecture.AllFieldsProofs.ClassFieldTheory.AlgebraicHeckeCharacters.LocalComponentStatement
 import ArtinConjecture.AllFieldsProofs.ClassFieldTheory.AlgebraicHeckeCharacters.NormCharacterAdelic
-import ArtinConjecture.AllFieldsProofs.ClassFieldTheory.AlgebraicHeckeCharacters.NormCharacterEulerPolynomial
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.Z.G
@@ -48,9 +47,5 @@ def HeckeOfSmoothPartAllPrimes : Prop := ∀ (p : ℕ) [Fact p.Prime], HeckeOfSm
 def AvatarOfReciprocityAllPrimes : Prop := ∀ (p : ℕ) [Fact p.Prime], AvatarOfReciprocity (p := p)
 
 def SmoothPartLocalEqAllPrimes : Prop := ∀ (p : ℕ) [Fact p.Prime], SmoothPartLocalEq (p := p)
-
-def NormCharacterAdelicAllPrimes : Prop := ∀ (p : ℕ) [Fact p.Prime], NormCharacterAdelic (p := p)
-
-def NormCharacterFormAllPrimes : Prop := ∀ (p : ℕ) [Fact p.Prime], NormCharacterForm (p := p)
 
 end ArtinAllFieldsProofs.Z.G

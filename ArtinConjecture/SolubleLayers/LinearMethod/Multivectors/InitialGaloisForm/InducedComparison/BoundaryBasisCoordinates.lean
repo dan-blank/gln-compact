@@ -37,8 +37,6 @@ variable (E) in
 theorem has_ev (a : Iwasawa Λ G) : Has ι (algebraMap _ (E.𝔸 Λ) a) fun χ => hι.evHom χ a :=
   ⟨Bdry.isOver_algebraMap a, (E.val_algebraMap hι).mono fun _ h => h a⟩
 
-theorem has_one : Has ι (1 : E.𝔸 Λ) fun _ => 1 := by simpa only [map_one] using has_ev E hι 1
-
 theorem Has.mul (h : Has ι x f) (k : Has ι y g) : Has ι (x * y) fun χ => f χ * g χ :=
   ⟨h.1.mul k.1, by filter_upwards [h.2, k.2, E.val_mul hι h.1 k.1] with χ a b c using by rw [c, a, b]⟩
 

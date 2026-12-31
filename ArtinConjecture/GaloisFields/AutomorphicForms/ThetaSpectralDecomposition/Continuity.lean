@@ -34,6 +34,4 @@ theorem thetaCuspidalityAnalytic_of (hU : ThU) (hB : Bd) (hC : ThetaCuspidality)
   refine ⟨(theta_cont g _ hcont fun C hC => hmaj [] C hC).comp (continuous_id.mul continuous_const),
     h2 κ e2 Tw hN S t ht i, h3 κ e3 Tw hN S t ht i, h4 κ e4 Tw hN S t ht i⟩
 
-theorem j_of' (hU : ThU) (hB : Bd) (hC : ThetaCuspidality) (hI : ThetaHasInfinitesimalCharacter) : ArtinGalois.AutomorphicHeckeAnalysis.Sp.J := j_of (thetaCuspidalityAnalytic_of hU hB hC hI)
-
 end ArtinGaloisProofs.ThetaSpectralExpansion

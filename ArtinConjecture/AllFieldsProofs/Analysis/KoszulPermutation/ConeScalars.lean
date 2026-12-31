@@ -63,12 +63,4 @@ theorem cones_pair (w : ι → R) (A B : Kos ι 𝒞) (f : A.C ⟶ B.C) (g : B.C
 
 end
 
-theorem qIsog_of_strict {R G : Type} [CommRing R] [Group G] (u : R) {V V' : RepCochainComplex R G} (f : V ⟶ V') (g : V' ⟶ V)
-    (fg : f ≫ g = u • 𝟙 V) (gf : g ≫ f = u • 𝟙 V') : IsIsogenyQuasiIsoUpToScalar u f := fun i x y _ hxy => by
-  have e1 : (g.f (i + 1)).hom ((f.f (i + 1)).hom x) = u • x := congrArg (fun t : V ⟶ V => (t.f (i + 1)).hom x) fg
-  have e2 : (f.f i).hom ((g.f i).hom y) = u • y := congrArg (fun t : V' ⟶ V' => (t.f i).hom y) gf
-  have e3 : (g.f (i + 1)).hom ((V'.d i (i + 1)).hom y) = (V.d i (i + 1)).hom ((g.f i).hom y) :=
-    congrArg (fun t : V'.X i ⟶ V.X (i + 1) => t.hom y) (g.comm i (i + 1)).symm
-  exact ⟨(g.f i).hom y, 0, by rw [← e3, ← hxy, e1], by simp [e2]⟩
-
 end ArtinAllFieldsProofs.KoszulPermutation.PermKosScale

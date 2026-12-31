@@ -47,13 +47,6 @@ theorem OnSheet.simple [OverWitt p W] [FFinite p R] [IsCNL R] [IsDomain R] [Alge
 open LocalAtP
 variable {D : Setting p} {A : D.Cls} {X : Set (WildPrime D.K)} {𝔶 : Ideal (𝒰 (OO W) D.K n)} {𝔭 : Ideal (PlainUniversalRing (OO W) D Empty n)}
 
-theorem exists_sheetIndicator₂ (y : IsBase A 𝔶) (b : ℕ) : ∀ᶠ S in high A, ∀ {R : Type} [CommRing R] [IsCNL R] [Algebra ℤ_[p] R] [Algebra (OO W) R]
-    (f : 𝒰 (OO W) D.K n →ₐ[OO W] R), Function.Surjective f → RingHom.ker f = (blk D b).locus 𝔶 S → ∃ (P : GPt D.K n R) (𝔰 : _), OnSheet S P 𝔰 ∧
-      (pointData P).hom _ = f.comp (data _ D.K n) ∧ P.t = ((uS _ D.K n).map f).t ∧ P.x = ((uS _ D.K n).map f).x := by
-  filter_upwards [SheetLoci.exists_on y b] with S h R _ _ _ _ f su ker
-  obtain ⟨P, 𝔰, ⟨a, b, c, d, e, f, g⟩, r⟩ := h f su ker
-  exact ⟨P, 𝔰, ⟨D.f1, a, b, c, d, e, f, g⟩, r⟩
-
 theorem simple_sheet (inp : Inputs) (y : IsBase A 𝔶) (h : IsPBase 0 A 𝔭 X) (hX : DistinguishedWildPrimes D ⊆ X) (l : Lifts 𝔶 𝔭) (b : ℕ)
     (fin : ∃ f : Witt p →+* W, f.Finite := by exact ArtinAllFields.EF.MC.OverWitt.out) : ∀ᶠ S in high A,
     let J₁ := (parallelLocus 0 𝔭 (blk D b) S).comap ((uP (OO W) D Empty n).dat.hom (OO W))

@@ -62,22 +62,4 @@ theorem OperatorTensorSum.Expands.sums' {c} (h : t.Expands x F₂ c m) (β : D.O
   fun r' c' m' h' => by
   simpa [add_neg_eq_zero] using t.sum_zero l (Sum.elim c c') (Sum.elim m (-m')) (fun s => by simpa [add_neg_eq_zero] using (h s).symm.trans (h' s)) β
 
-theorem OperatorTensorSum.Expands.sums {c} (h : t.Expands x F₂ c m) {M₁ : Type} [AddCommGroup M₁] [Module A M₁] (F₁ : D.Ops n S R →ₛₗ[x] M₁)
-    (fg : (Submodule.span A (Set.range F₁)).FG) (β : M₁ →ₗ[A] M₂ →ₗ[A] V) : t.Sums x F₂ (fun T => β (F₁ T)) (∑ k, β (F₁ (t.comb (c k))) (m k)) :=
-  h.sums' l t (β.comp F₁)
-
-theorem OperatorTensorSum.Expands.swap {M₁ : Type} [AddCommGroup M₁] [Module A M₁] {r'} (a : Fin r' → ∀ i : StageIndex₂, Oper n (R i.1) D.X (D.lev S i.2) →ₗ[R i.1] R i.1)
-    (b : Fin r → ∀ i : StageIndex₂, Oper n' (R i.1) D.X (D.lev S i.2) →ₗ[R i.1] R i.1) (m' : Fin r' → M₁) (β : M₁ →ₗ[A] M₂ →ₗ[A] V) :
-    t.Sums x (fun T => ∑ k, x (fun i => b k i (T i)) • m k) (fun T => β (∑ j, x (fun i => a j i (T i)) • m' j))
-      (∑ j, ∑ k, x (fun i => ∑ s ∈ Finset.range (t.len i), a j i (t.fst s i) * b k i (t.snd s i)) • β (m' j) (m k)) := by
-  obtain ⟨L, hL⟩ : ∃ L : D.Ops n S R →ₛₗ[x] M₁, ∀ T, L T = ∑ j, x (fun i => a j i (T i)) • m' j :=
-    ⟨(Fintype.linearCombination A m').comp (σ₁₂ := x) ⟨⟨fun T j => x fun i => a j i (T i),
-      fun T T' => funext fun j => (congrArg x (funext fun i => (a j i).map_add (T i) (T' i))).trans (x.map_add _ _)⟩,
-      fun c T => funext fun j => (congrArg x (funext fun i => (a j i).map_smul (c i) (T i))).trans (x.map_mul c _)⟩, fun _ => rfl⟩
-  have := OperatorTensorSum.Expands.sums' l t (F₂ := fun T => ∑ k, x (fun i => b k i (T i)) • m k) (c := fun k s i => b k i (t.snd s i)) (m := m) (fun _ => rfl) (β.comp L)
-  simp only [LinearMap.comp_apply, hL] at this
-  refine fun r c m h => .trans ?_ (this r c m h)
-  rw [Finset.sum_comm]
-  simp only [OperatorTensorSum.comb, map_sum, LinearMap.map_smul, LinearMap.sum_apply, LinearMap.smul_apply, smul_eq_mul, mul_comm]
-
 end ArtinAllFields.EF.Sh.Num

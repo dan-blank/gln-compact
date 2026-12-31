@@ -29,8 +29,6 @@ def HasUniformLocalData {k : Fld} [NumberField k] [IsCMField k] {k' L K : Fld} [
     {T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS} {Tw : Tower2 k} {n : ℕ} {gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants} {g : GlobalChoices k} {κ : ℕ} {O : ℝ} (S : Sys T Tw n gc g κ O) : Prop :=
   ∀ i μ, IsSupportedOffS T Tw n gc μ → ∃ Φs Φi f, (∀ x, ∏ᶠ v, f v (x v) = mono (fun p => (W0 T Tw n gc).x i p x) μ) ∧
     (∀ᶠ v in Filter.cofinite, f v = 1) ∧ IsUniformPureDatum T Tw n gc g i f (S.Φf i μ) Φs Φi
-def SysEx2 : Prop := ForallTwistData fun k _ _ _ _ _ _ _ _ T gc => ∀ (g : GlobalChoices k) n, 1 ≤ n → ∃ (O : ℝ) (κ₀ : ℕ), ∀ (κ : ℕ) (Tw : Tower2 k),
-  Tw.N = 2 * n + 1 → κ₀ ≤ κ → κ ≤ Tw.Gap → ∃ S : Sys T Tw n gc g κ O, HasUniformLocalData S
 def UniformPureSystemEstimate : Prop := ForallTwistData fun k _ _ _ _ _ _ _ _ T gc => ∀ (g : GlobalChoices k) (R : ℕ), ∃ n₀, ∀ n ≥ n₀, ∀ O, ∃ M₁ : ℝ, ∀ M₀ ≥ M₁,
   ∃ κ₀, ∀ κ ≥ κ₀, ∀ Tw : Tower2 k, Tw.N = 2 * n + 1 → ∀ (S : Sys T Tw n gc g κ O) M, HasUniformLocalData S → M₀ < M → M < 2 * M₀ →
     ∀ r ∈ Finset.Icc 1 R, ∀ i i' μ μ' (Λ Λ' : ConfigurationMeasure k), IsSupportedOffS T Tw n gc μ → IsSupportedOffS T Tw n gc μ' → IsLam g _ r (S.Φ i μ) M Λ →
@@ -39,8 +37,6 @@ def UniformPureSystemEstimate : Prop := ForallTwistData fun k _ _ _ _ _ _ _ _ T 
           Λ.d c.2.1 t ∂Λ.ν c.2.1 =
         ∫ t, F t * ((∏ a, eps Tw i (c.2.1 a) (line M t a)) * ContinuedMean (W0 T Tw n gc) (th R) i (mon T Tw n gc i μ) c.2.1 (line M t)) *
           Λ'.d c.2.1 t ∂Λ'.ν c.2.1
-def GeometricSideOfUniformSystems : Prop := Coef → GlEx → SysEx2 → SpectralSideExpansion → OrbitDecomposition₄ → LamN → L4N → UniformPureSystemEstimate → MassEstimate → L6 → L6H → FamilyFunctionalEquation₃ → Geo
-
 def E7 {k : Fld} [NumberField k] [IsCMField k] {k' L K : Fld} [NumberField K] [NumberField L] {hS : Setting k k' L K}
     (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (Tw : Tower2 k) (n : ℕ) (gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants) (R : ℕ) (M : ℝ)
     (i : ArtinGalois.PW.Fam Tw) (μ : (places k).P →₀ ℕ) {r : ℕ} (c : Cf (base T) r) (t : Fin c.1 → ℝ) : ℂ :=
@@ -136,9 +132,6 @@ def HasLocalMean (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS
         hb.eval (((g.Qi v h).x.q : ℂ) ^ (-s)) = ha.eval (((g.Qi v h).x.q : ℂ) ^ (-s))) →
       m * hb.eval (((g.Qi v h).x.q : ℂ) ^ (-(M : ℂ))) = ha.eval (((g.Qi v h).x.q : ℂ) ^ (-(M : ℂ)))
 variable {T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS} {gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants} {g : GlobalChoices k} {n : ℕ} {O : ℝ} {κ : ℕ} {Tw : Tower2 k}
-def DsT (S : Sys T Tw n gc g κ O) (i : ArtinGalois.PW.Fam Tw) (μ : (places k).P →₀ ℕ) : FiniteLocalData g n :=
-  if h : ∃ D : FiniteLocalData g n, ∃ f, (∀ x, ∏ᶠ v, f v (x v) = mono (fun p => (W0 T Tw n gc).x i p x) μ) ∧
-    (∀ᶠ v in Filter.cofinite, f v = 1) ∧ IsUniformPureDatum T Tw n gc g i f (S.Φf i μ) D.Φs D.Φi then h.choose else ⟨fun _ _ _ => 1, fun _ _ _ => 1⟩
 end conc
 
 section body
@@ -146,26 +139,6 @@ variable {k : Fld} [NumberField k] [IsCMField k] {k' L K : Fld} [NumberField K] 
   (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants) (g : GlobalChoices k) (R n : ℕ) (O : ℝ) (κ : ℕ) (Tw : Tower2 k)
   (S : Sys T Tw n gc g κ O) (M : ℝ) (r : ℕ)
 abbrev LocalMeanFamily : Type := (places k).V → FiniteLocalData g n → ∀ c : Cf (base T) r, (Fin c.1 → ℝ) → ℂ
-def LocalDensityChangeOfMeasure (Mv : LocalMeanFamily T g n r) : Prop :=
-  (∀ v (D D' : FiniteLocalData g n), D.AgreeAtPlace₂ D' v → Mv v D = Mv v D') ∧ (∀ v (D : FiniteLocalData g n) c, Continuous (Mv v D c)) ∧
-  ∀ (P : Finset (places k).V) v (D D' : FiniteLocalData g n), v ∈ P → D.IsAdmissibleLocalData₂ → D'.IsAdmissibleLocalData₂ → (∀ w ≠ v, D.AgreeAtPlace₂ D' w) → ∀ Λ Λ' : ConfigurationMeasure k,
-    IsLamP g _ r (S.Φa * D.Φ) M P Λ → IsLamP g _ r (S.Φa * D'.Φ) M P Λ' →
-    ∀ (c : Cf (base T) r) (F : (Fin c.1 → ℝ) → ℂ), Continuous F → HasCompactSupport F →
-      ∫ t, F t * Mv v D' c t * Λ.d c.2.1 t ∂Λ.ν c.2.1 = ∫ t, F t * Mv v D c t * Λ'.d c.2.1 t ∂Λ'.ν c.2.1
-def SinglePlaceFactorComparison (Mv : LocalMeanFamily T g n r) : Prop :=
-  ∀ (P : Finset (places k).V) v (D D' : FiniteLocalData g n), v ∈ P → D.IsAdmissibleLocalData₂ → D'.IsAdmissibleLocalData₂ → (∀ w ≠ v, D.AgreeAtPlace₂ D' w) → HasLocalMean T g n r M v D → HasLocalMean T g n r M v D' →
-    (∀ c, Continuous (Mv v D c) ∧ Continuous (Mv v D' c)) → ∀ Λ Λ' : ConfigurationMeasure k,
-    IsLamP g _ r (S.Φa * D.Φ) M P Λ → IsLamP g _ r (S.Φa * D'.Φ) M P Λ' →
-    ∀ (c : Cf (base T) r) (F : (Fin c.1 → ℝ) → ℂ), Continuous F → HasCompactSupport F →
-      ∫ t, F t * Mv v D' c t * Λ.d c.2.1 t ∂Λ.ν c.2.1 = ∫ t, F t * Mv v D c t * Λ'.d c.2.1 t ∂Λ'.ν c.2.1
-def LocalMeanProductLimitWithData₂ (Mv : LocalMeanFamily T g n r) (Ds : ArtinGalois.PW.Fam Tw → ((places k).P →₀ ℕ) → FiniteLocalData g n) : Prop :=
-  (∀ i μ, IsSupportedOffS T Tw n gc μ → (Ds i μ).IsAdmissibleLocalData₂ ∧ ∀ s, g.InAdelicSymmetricSpace s → S.Φf i μ s = (Ds i μ).Φ s) ∧
-  ∃ A : Finset (places k).V → ∀ c : Cf (base T) r, (Fin c.1 → ℝ) → ℂ, (∀ P c t, A P c t ≠ 0) ∧ (∀ P c, Continuous (A P c)) ∧
-    ∀ i μ, IsSupportedOffS T Tw n gc μ → ∀ c, (∀ Kc : Set (Fin c.1 → ℝ), IsCompact Kc → ∃ B : ℝ, ∀ P, ∀ t ∈ Kc,
-        ‖(∏ v ∈ P, Mv v (Ds i μ) c t) / A P c t‖ ≤ B) ∧
-      ∀ (Λ : ConfigurationMeasure k) (F : (Fin c.1 → ℝ) → ℂ), Continuous F → HasCompactSupport F →
-        Filter.Tendsto (fun P => ∫ t, F t * ((∏ v ∈ P, Mv v (Ds i μ) c t) / A P c t) * Λ.d c.2.1 t ∂Λ.ν c.2.1) Filter.atTop
-          (nhds (∫ t, F t * E7 T Tw n gc R M i μ c t * Λ.d c.2.1 t ∂Λ.ν c.2.1))
 def LocalMeanProductLimit₂ (Mv : LocalMeanFamily T g n r) (Ds : ArtinGalois.PW.Fam Tw → ((places k).P →₀ ℕ) → FiniteLocalData g n) : Prop :=
   (∀ i μ, IsSupportedOffS T Tw n gc μ → ∀ v, HasLocalMean T g n r M v (Ds i μ) ∧ ∀ c, Continuous (Mv v (Ds i μ) c)) ∧
   ∃ A : Finset (places k).V → ∀ c : Cf (base T) r, (Fin c.1 → ℝ) → ℂ, (∀ P c t, A P c t ≠ 0) ∧ (∀ P c, Continuous (A P c)) ∧
@@ -177,15 +150,6 @@ def LocalMeanProductLimit₂ (Mv : LocalMeanFamily T g n r) (Ds : ArtinGalois.PW
 def TruncatedMeasuresExist (Ds : ArtinGalois.PW.Fam Tw → ((places k).P →₀ ℕ) → FiniteLocalData g n) : Prop :=
   ∀ i μ i' μ', IsSupportedOffS T Tw n gc μ → IsSupportedOffS T Tw n gc μ' → ∀ P Q : Finset (places k).V,
     ∃ Λ : ConfigurationMeasure k, IsLamP g _ r (S.Φa * (FiniteLocalData.mix P (Ds i' μ') (Ds i μ)).Φ) M Q Λ
-def TrivialSliceIndependentOfData (Ds : ArtinGalois.PW.Fam Tw → ((places k).P →₀ ℕ) → FiniteLocalData g n) : Prop := ∀ i μ i' μ', IsSupportedOffS T Tw n gc μ → IsSupportedOffS T Tw n gc μ' →
-  ∀ P : Finset (places k).V, (∀ v ∈ (W0 T Tw n gc).S, v ∈ P) → (∀ p ∈ μ.support, pl p ∈ P) → (∀ p ∈ μ'.support, pl p ∈ P) →
-  ∀ Λ Λ' : ConfigurationMeasure k, IsLamP g _ r (S.Φa * (FiniteLocalData.mix P (Ds i' μ') (Ds i μ)).Φ) M P Λ → IsLamP g _ r (S.Φa * (Ds i' μ').Φ) M P Λ' →
-  ∀ (c : Cf (base T) r) (F : (Fin c.1 → ℝ) → ℂ), Measurable F → (∃ B, ∀ t, ‖F t‖ ≤ B) →
-    ∫ t, F t * Λ.d c.2.1 t ∂Λ.ν c.2.1 = ∫ t, F t * Λ'.d c.2.1 t ∂Λ'.ν c.2.1
-def TruncatedMeasureUnique₂ : Prop := ∀ (Φf : RamanujanSelberg.G k (2 * n + 1) → ℂ) (P : Finset (places k).V) (Λ Λ' : ConfigurationMeasure k),
-  IsLamP g _ r (S.Φa * Φf) M P Λ → IsLamP g _ r (S.Φa * Φf) M P Λ' →
-  ∀ (c : Cf (base T) r) (F : (Fin c.1 → ℝ) → ℂ), Measurable F → (∃ B, ∀ t, ‖F t‖ ≤ B) →
-    ∫ t, F t * Λ.d c.2.1 t ∂Λ.ν c.2.1 = ∫ t, F t * Λ'.d c.2.1 t ∂Λ'.ν c.2.1
 def TruncatedMeasuresConverge₂ (Ds : ArtinGalois.PW.Fam Tw → ((places k).P →₀ ℕ) → FiniteLocalData g n) : Prop := ∀ i μ, IsSupportedOffS T Tw n gc μ → ∀ Λ : ConfigurationMeasure k,
   IsLam g _ r (S.Φ i μ) M Λ → ∀ e > (0 : ℝ), ∃ P₀ : Finset (places k).V, ∀ P, P₀ ⊆ P → ∀ Λ₁ : ConfigurationMeasure k,
     IsLamP g _ r (S.Φa * (Ds i μ).Φ) M P Λ₁ → ∀ (c : Cf (base T) r) (G : (Fin c.1 → ℝ) → ℂ), Measurable G → (∀ t, ‖G t‖ ≤ 1) →
@@ -204,28 +168,5 @@ def TrEx : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (w : RamanujanSel
     ∀ σ₂' : LocalCorrespondence.Irr (LocalCorrespondence.lf w) r, IsConjugateTransport₂ σb σ₂' → ∀ (D : LocalCorrespondence.Ms (LocalCorrespondence.lf w)) (m : ℕ) (τ : LocalCorrespondence.Irr (LocalCorrespondence.lf w) m) (s : ℂ),
       rankinSelbergGamma D τ σ₂ s = rankinSelbergGamma D τ σ₂' s
 
-def DensityChangeOfMeasureHolds : Prop := ForLargeUniformSystems fun k _ _ k' L K _ _ hS T gc g R n O κ Tw S M r => SinglePlaceFactorComparison (T := T) (gc := gc) (g := g) (n := n) (O := O) (κ := κ) (Tw := Tw) (S := S) (M := M) (r := r) (MvC T g n r M)
-def UniformLocalMeanProductLimit : Prop := ForLargeUniformSystems fun k _ _ k' L K _ _ hS T gc g R n O κ Tw S M r => LocalMeanProductLimit₂ (T := T) (gc := gc) (g := g) (R := R) (n := n) (Tw := Tw) (M := M) (r := r) (MvC T g n r M) (DsT S)
-def UniformTruncatedMeasuresExist : Prop := ForLargeUniformSystems fun k _ _ k' L K _ _ hS T gc g R n O κ Tw S M r => TruncatedMeasuresExist (T := T) (gc := gc) (g := g) (n := n) (O := O) (κ := κ) (Tw := Tw) (S := S) (M := M) (r := r) (DsT S)
-def UniformTruncatedMeasuresConverge : Prop := ForLargeUniformSystems fun k _ _ k' L K _ _ hS T gc g R n O κ Tw S M r => TruncatedMeasuresConverge₂ (T := T) (gc := gc) (g := g) (n := n) (O := O) (κ := κ) (Tw := Tw) (S := S) (M := M) (r := r) (DsT S)
-def TrivS7 : Prop := ForLargeUniformSystems fun k _ _ k' L K _ _ hS T gc g R n O κ Tw S M r => TrivialSliceIndependentOfData (T := T) (gc := gc) (g := g) (n := n) (O := O) (κ := κ) (Tw := Tw) (S := S) (M := M) (r := r) (DsT S)
-def UniformTruncatedMeasureUnique : Prop := ForLargeUniformSystems fun k _ _ k' L K _ _ hS T gc g R n O κ Tw S M r => TruncatedMeasureUnique₂ (T := T) (gc := gc) (g := g) (n := n) (O := O) (κ := κ) (Tw := Tw) (S := S) (M := M) (r := r)
-def PlacewiseChainLimit₂ : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (k' L K : Fld) [NumberField K] [NumberField L]
-    (hS : Setting k k' L K) (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants) (g : GlobalChoices k) (R n : ℕ) (O : ℝ) (κ : ℕ)
-    (Tw : Tower2 k) (S : Sys T Tw n gc g κ O) (M : ℝ) (r : ℕ) (Mv : LocalMeanFamily T g n r) (Ds : ArtinGalois.PW.Fam Tw → ((places k).P →₀ ℕ) → FiniteLocalData g n),
-    1 ≤ r → LocalDensityChangeOfMeasure (T := T) (gc := gc) (g := g) (n := n) (O := O) (κ := κ) (Tw := Tw) (S := S) (M := M) (r := r) Mv → LocalMeanProductLimitWithData₂ (T := T) (gc := gc) (g := g) (R := R) (n := n) (O := O) (κ := κ) (Tw := Tw) (S := S) (M := M) (r := r) Mv Ds → TruncatedMeasuresExist (T := T) (gc := gc) (g := g) (n := n) (O := O) (κ := κ) (Tw := Tw) (S := S) (M := M) (r := r) Ds → TruncatedMeasuresConverge₂ (T := T) (gc := gc) (g := g) (n := n) (O := O) (κ := κ) (Tw := Tw) (S := S) (M := M) (r := r) Ds →
-    TrivialSliceIndependentOfData (T := T) (gc := gc) (g := g) (n := n) (O := O) (κ := κ) (Tw := Tw) (S := S) (M := M) (r := r) Ds → TruncatedMeasureUnique₂ (T := T) (gc := gc) (g := g) (n := n) (O := O) (κ := κ) (Tw := Tw) (S := S) (M := M) (r := r) → L7B (T := T) (gc := gc) (g := g) (R := R) (n := n) (O := O) (κ := κ) (Tw := Tw) (S := S) (M := M) (r := r)
-def PerPlaceLocalIdentity : Prop := ArtinGalois.BaseChangeLemmaOfInputs.ForAllNumberFieldExtensions fun F k _ _ _ _ _ => ∀ (G : Glob F k) (m r' : ℕ), Odd (m + 1) → 2 * (r' + 1) < m + 1 →
-  InertLocalIdentityUniform G m r' ∧ SplitLocalIdentityUniform G m r'
 def XTrEx : Prop := Tree → ArtinGalois.BaseChangeIntermediate.NearPar → TrMeas → ArtinGalois.BaseChangeLemmaOfInputs.ConjStd → TrEx
-def LocalVariationOfPureSystems : Prop := Tree → ArtinGalois.BaseChangeIntermediate.NearPar → SatakeBoundAndDual → ArtinGalois.BaseChangeLemmaOfInputs.LocalWhittakerBounds₂ → PerPlaceLocalIdentity → SliceN' → SMa' → MeasurableDensitySpectralMeasure → TrMeas → TrEx → ArtinGalois.BaseChangeLemmaOfInputs.ConjStd → Unimod →
-  PsiLoc → DensityChangeOfMeasureHolds
-def UniformMeanLimitOfLocalIdentity : Prop := Tree → ArtinGalois.BaseChangeIntermediate.NearPar → SatakeBoundAndDual → ArtinGalois.BaseChangeLemmaOfInputs.LocalWhittakerBounds₂ → PerPlaceLocalIdentity → L6 → ArtinGalois.AutomorphicHeckeAnalysis.L6.MeanFactorsOverPlaces → ArtinGalois.AutomorphicHeckeAnalysis.L6.LocalMeanContinuationBound → TrEx → TrMeas →
-  ArtinGalois.BaseChangeLemmaOfInputs.WeylSU → ArtinGalois.BaseChangeLemmaOfInputs.WeylIntegrationSymplectic → ArtinGalois.PW.MemShape → ArtinGalois.DeligneLocalConstants.Loc → UniformLocalMeanProductLimit
-def UniformTruncationExistsConverges : Prop := Tree → ArtinGalois.BaseChangeIntermediate.NearPar → SliceN' → SMa' → LamN → ArtinGalois.BaseChangeLemmaOfInputs.ConjStd → PsiLoc → TrMeas → UniformTruncatedMeasuresExist ∧ UniformTruncatedMeasuresConverge
-def UniformTruncationUniqueOfInputs : Prop := Tree → ArtinGalois.BaseChangeIntermediate.NearPar → SliceN' → SMa' → MeasurableDensitySpectralMeasure → TrMeas → ArtinGalois.BaseChangeLemmaOfInputs.ConjStd → PsiLoc → TrivS7 ∧ UniformTruncatedMeasureUnique
-def J : Prop := DensityChangeOfMeasureHolds → UniformLocalMeanProductLimit → UniformTruncatedMeasuresExist → UniformTruncatedMeasuresConverge → TrivS7 → UniformTruncatedMeasureUnique → UniformPureSystemEstimate
-def UniformGeometricSideOfMoments : Prop := ArtinGalois.PW.PlAx → ArtinGalois.PW.CompactGroupMomentBounds → SatakeBoundAndDual → GeometricSideOfUniformSystems
-def XSysEx : Prop := ArtinGalois.BaseChangeLemmaOfInputs.ConjStd → Unimod → PsiLoc → ArtinGalois.BaseChangeLemmaOfInputs.SpanLoc → ArtinGalois.BaseChangeIntermediate.NearPar → ArtinGalois.LocalGlobalCompatibilityInputs.One → ArtinGalois.BaseChangeLemmaOfInputs.WeylSU → ArtinGalois.BaseChangeLemmaOfInputs.WeylIntegrationSymplectic →
-  ArtinGalois.PW.MemShape → ArtinGalois.BaseChangeLemmaOfInputs.EllPar → ArtinGalois.BaseChangeLemmaOfInputs.SphericalCuspFormTranslate → ArtinGalois.BaseChangeLemmaOfInputs.SupercuspidalFinitenessUniform → ArtinGalois.BaseChangeLemmaOfInputs.In → Tree → SatakeG → ArtinGalois.BaseChangeLemmaOfInputs.LocalWhittakerBounds₂ → ArtinGalois.EllipticPrimeRank.E1 → AsaiContinuation → SysEx2
 end ArtinGalois.AutomorphicHeckeAnalysis.L8

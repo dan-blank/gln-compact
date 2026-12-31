@@ -7,17 +7,6 @@ open PadicHodge ArtinAllFieldsProofs.PotentialDiagonalisability
 open scoped TensorProduct Matrix Classical
 variable {p : ℕ} [Fact p.Prime]
 
-theorem pow_assoc_self {R : Type} [CommRing R] [IsDomain R] {u : R} (h0 : u ≠ 0) (hu : ¬ IsUnit u) {k : ℕ}
-    (h : Associated u (u ^ k)) : k = 1 := by
-  rcases k with _ | k
-  · exact absurd (associated_one_iff_isUnit.1 (by simpa using h)) hu
-  rcases k with _ | k
-  · rfl
-  exfalso
-  obtain ⟨w, hw⟩ := h
-  have e : (w : R) = u * u ^ k := mul_left_cancel₀ h0 (by rw [hw]; ring)
-  exact hu (isUnit_of_mul_isUnit_left (e ▸ w.isUnit))
-
 theorem pow_assoc_unit {R : Type} [CommMonoid R] {u a : R} (hu : ¬ IsUnit u) (ha : IsUnit a) {k : ℕ}
     (h : Associated a (u ^ k)) : k = 0 := by
   by_contra hk
@@ -65,13 +54,6 @@ theorem count_one (hEE : E ≤ E₁) (X : DistinguishedElementData 𝒦 E) (X₁
     exact u_ne X (associated_one_iff_isUnit.1 h4)
   · exact pow_assoc_unit (u_ne X₁) (X.inact τ _ (Ne.symm h)) h3
 
-theorem exists_embedding_component_eq (X : DistinguishedElementData 𝒦 E) (ψ : SpecialFibreComponents E) : ∃ τ, X.j τ = ψ := by
-  by_contra h
-  push Not at h
-  have := (X.prod.map (PadicHodge.red ψ)).isUnit (by
-    rw [map_prod]; exact IsUnit.prod_iff.2 fun τ _ => X.inact τ ψ (Ne.symm (h τ)))
-  rw [← PadicHodge.O.ainfInclusion_eq_one_tmul, PadicHodge.O.reduction_ainfInclusion, PadicHodge.c0_xi, PadicHodge.integerTilt_isUnit_iff_tiltNorm_eq_one, PadicHodge.tiltNorm_neg, PadicHodge.tiltNorm_pFlat₄] at this
-  exact PadicHodge.norm_p_lt.ne this
 end
 
 theorem divNat_finProdFinEquiv₂ {N d : ℕ} (x : Fin N × Fin d) : (finProdFinEquiv x).divNat = x.1 := by

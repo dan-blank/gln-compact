@@ -90,9 +90,6 @@ theorem comb_apply (B : Set (FinitePlaceType K)) (u : (FiniteAdeles₆ K)ˣ) (w 
   rw [map_add, map_mul]
   by_cases h : w ∈ B <;> simp [ArtinSoluble.Z.K.Ad.ev_idem, h] <;> rfl
 
-theorem units_ext {u v : (FiniteAdeles₆ K)ˣ} (h : ∀ w, u.val w = v.val w) : u = v :=
-  Units.ext (ArtinSoluble.Z.K.Ad.ev_ext h)
-
 theorem mul_apply' (u v : (FiniteAdeles₆ K)ˣ) (w : FinitePlaceType K) : (u * v).val w = u.val w * v.val w := rfl
 
 theorem one_apply' (w : FinitePlaceType K) : (1 : (FiniteAdeles₆ K)ˣ).val w = 1 := rfl

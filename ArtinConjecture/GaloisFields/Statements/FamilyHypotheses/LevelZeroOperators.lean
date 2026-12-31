@@ -32,13 +32,6 @@ def OpsEx0c : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B) (W0 : BasicWeigh
   (f0 : LevelWeightDiamondAlgebra D c 0 →+* Ql B.p) (πU : ∀ w : {w : RamanujanSelberg.Pl D.K // D.LiesAbovePlaceSet₂ D.P w}, w.1.adicCompletion D.K),
   LevelZeroPointHypotheses W0 C χ f0 → (∀ w, IsUnif (D := D) (πU w)) → ∃ c0 : ℕ, ∀ cc, c0 ≤ cc → Nonempty (OperatorChoiceAtLevel W0 f0 cc πU)
 
-def LevelZeroControl : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B) (W0 : BasicWeightData D) (C : Cx D c (RamifiedHeckeFunction D c W0)) (χ : Arith D)
-  (f0 : LevelWeightDiamondAlgebra D c 0 →+* Ql B.p) (πU : ∀ w : {w : RamanujanSelberg.Pl D.K // D.LiesAbovePlaceSet₂ D.P w}, w.1.adicCompletion D.K),
-  LevelZeroPointHypotheses W0 C χ f0 → (∀ w, IsUnif (D := D) (πU w)) → ∃ c0 : ℕ, ∀ cc, c0 ≤ cc → ∀ o : OperatorChoiceAtLevel W0 f0 cc πU, LevelZeroComparisonConclusion o
-
-def Cmp0cN : Prop := OpsEx0c → LevelZeroControl → LevelZeroComparison
-
-
 def P3o {B : Base} {D : Datum B} {c : Coef B} {W0 : BasicWeightData D} {f0 : LevelWeightDiamondAlgebra D c 0 →+* Ql B.p} {cc : ℕ}
     {πU : ∀ w : {w : RamanujanSelberg.Pl D.K // D.LiesAbovePlaceSet₂ D.P w}, w.1.adicCompletion D.K} (o : OperatorChoiceAtLevel W0 f0 cc πU) :
     Submodule (Ql B.p) (TwistedCohomologyAtPoint W0 f0 cc D.β) :=
@@ -67,9 +60,4 @@ def OrdinaryComparisonConclusion {B : Base} {D : Datum B} {c : Coef B} {W0 : Bas
           ∀ t, ArtinGalois.CohomologicalHeckeSystems.IsLoc D w.1 (j.val + 1) ϖ t → ∀ φp, IsDoubleCosetHeckeOperator D U ρ t φp →
             ∀ x ∈ P3o o, g (twistedCohomologyEnd D.β (cochainMapOfHom D (o.T w j)) x) = EndHRc D U ρ φp D.β (g x)
 
-def LevelZeroOrdinaryControl : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B) (W0 : BasicWeightData D) (C : Cx D c (RamifiedHeckeFunction D c W0)) (χ : Arith D)
-  (f0 : LevelWeightDiamondAlgebra D c 0 →+* Ql B.p) (πU : ∀ w : {w : RamanujanSelberg.Pl D.K // D.LiesAbovePlaceSet₂ D.P w}, w.1.adicCompletion D.K),
-  LevelZeroPointHypotheses W0 C χ f0 → (∀ w, IsUnif (D := D) (πU w)) → ∃ c0 : ℕ, ∀ cc, c0 ≤ cc → ∀ o : OperatorChoiceAtLevel W0 f0 cc πU, OrdinaryComparisonConclusion o
-
-def ControlOfOrdinaryControl : Prop := OpsComm0c → LevelZeroOrdinaryControl → LevelZeroControl
 end ArtinGalois.Fam

@@ -85,9 +85,6 @@ def O (s : Set C) : Subring B.F := Subring.closure (Set.range B.wit ∪ algebraM
 
 variable {σ : Type}
 
-def MemBoundaryRing (a : MvPowerSeries σ B.F) : Prop :=
-  ∃ s : Finset C, (∀ c ∈ s, B.j.IsIntegralElem c) ∧ ∀ m, a.coeff m ∈ B.O s
-
 def IsTw [Fintype σ] (ℓ : σ → ℚ_[p]) (y : Chars p σ → C) (a : MvPowerSeries σ B.F) : Prop :=
   Bdd a ∧ ∀ χ, B.Takes atTop (ev a χ) fun n => y (B.θ ℓ n * χ)
 

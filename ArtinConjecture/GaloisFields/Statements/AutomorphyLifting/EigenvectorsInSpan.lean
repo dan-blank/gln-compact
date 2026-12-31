@@ -9,7 +9,4 @@ def EigenvectorAmongTranslates : Prop := ∀ (k : Fld) [NumberField k] [IsCMFiel
   ∃ φ', ArtinGalois.FieldTowers.InSpan φ φ' ∧ φ' ≠ 0 ∧ ∀ h ∈ H, ∀ g, φ' (g * RamanujanSelberg.finitePlaceEmbedding v h) = χ h * φ' g
 def EllConj : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (f : RamanujanSelberg.Form k) (e : ℕ) (w w' : RamanujanSelberg.Pl k), ArtinGalois.Aut.Polarised f →
   IsOpen {x | ∀ g, f.φ (g * RamanujanSelberg.finitePlaceEmbedding w' x) = f.φ g} → UnitaryTraceFormula.IsConjugatePlace w w' → ArtinGalois.FieldTowers.Elliptic e w f → ArtinGalois.FieldTowers.Elliptic e w' f
-def E_span : Prop := ArtinGalois.AutomorphyLiftingGlobalData.ToCusp → EigenvectorAmongTranslates
-def E_conj : Prop := ArtinGalois.AutomorphyLiftingGlobalData.ToCusp → EigenvectorAmongTranslates → EllConj
-def E_transfer : Prop := ArtinGalois.AutomorphyLiftingGlobalData.AutomorphicFormsCorrespondence → ArtinGalois.AutomorphyLiftingGlobalData.StepInf → ArtinGalois.AutomorphyLiftingGlobalData.RecLoc → EigenvectorAmongTranslates → EllConj → UnitaryBaseChange.UnitaryBaseChangeAscent → Transfer
 end ArtinGalois.GL

@@ -14,11 +14,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.WeakBaseChange.StrongMultip
 set_option autoImplicit false
 noncomputable section
 
-theorem ArtinGalois.Fam.FPart.upOf_holds : ArtinGalois.Fam.FPart.UpOf := by
-  unfold ArtinGalois.Fam.FPart.UpOf
-  intro _ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14
-  exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14⟩
-
 theorem ArtinGalois.Fam.FPart.familyTheoremsOfFirstConclusion_holds : ArtinGalois.Fam.FPart.FamilyTheoremsOfFirstConclusion := by
   unfold ArtinGalois.Fam.FPart.FamilyTheoremsOfFirstConclusion
   intro hOut1 hUp hTr hI hUn hPar

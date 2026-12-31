@@ -16,8 +16,6 @@ theorem mem_eig {U : WD x n} {μ : x.W →* ℂˣ} {a : Fin n → ℂ} :
   simp [eig, Submodule.mem_iInf, LinearMap.mem_ker, Matrix.mulVecLin_apply, Matrix.sub_mulVec,
     Matrix.smul_mulVec, sub_eq_zero]
 
-theorem mult_eq (U : WD x n) (μ : x.W →* ℂˣ) : ArtinGalois.Par.mult U μ = Module.finrank ℂ (eig U μ) := rfl
-
 theorem mat_ext {A B : LocalCorrespondence.Mat n} (h : ∀ a, A *ᵥ a = B *ᵥ a) : A = B := by
   ext i k
   have := congrFun (h (Pi.single k 1)) i

@@ -22,10 +22,6 @@ theorem diff_coord (a : Fin m) {h : ℂ → ℂ} {v : Fin m → ℂ} (hh : Diffe
     DifferentiableAt ℂ (fun w : Fin m → ℂ => h (w a)) v :=
   hh.comp v (differentiableAt_apply a v)
 
-theorem diff_lin (a b : Fin m) (c₁ c₂ : ℂ) {h : ℂ → ℂ} {v : Fin m → ℂ} (hh : DifferentiableAt ℂ h (c₁ * v a + c₂ * v b)) :
-    DifferentiableAt ℂ (fun w : Fin m → ℂ => h (c₁ * w a + c₂ * w b)) v :=
-  hh.comp v (((differentiableAt_apply a v).const_mul c₁).add ((differentiableAt_apply b v).const_mul c₂))
-
 theorem PolynomiallyBoundedOnBox.bdd {lo hi : Fin m → ℝ} (f : (Fin m → ℂ) → ℂ) (C : ℝ) (hC : ∀ σ ∈ Icc lo hi, ∀ s, ‖f (ln σ s)‖ ≤ C) :
     PolynomiallyBoundedOnBox lo hi f := ⟨C, 0, le_refl _, fun σ hσ s => by simpa using hC σ hσ s⟩
 
@@ -84,21 +80,11 @@ theorem tsum_sh_le (hB : B.toPlaces.HasBoundedNormMultiplicity) {d : B.P → ℂ
     refine h.1.tsum_le_tsum (fun p => by rw [← e]; exact h.2 p) ?_
     exact (ArtinGaloisProofs.A6Mono.summable_placeNorm_rpow_neg hB (1 + θ / 2) (by linarith)).mul_left K
 
-theorem S0_nonneg {K : ℝ} (hK : 0 ≤ K) (θ : ℝ) : 0 ≤ S0 (B := B) K θ :=
-  tsum_nonneg fun p => mul_nonneg hK (Real.rpow_nonneg (Nat.cast_nonneg _) _)
-
 theorem norm_asaiProduct_shift_le_exp (hB : B.toPlaces.HasBoundedNormMultiplicity) (c : ℤˣ) {d : B.P → ℂ} {K θ : ℝ} (hK : 0 ≤ K) (hθ : 0 < θ)
     (hd : ∀ p, ‖d p‖ ≤ K * (nm p : ℝ) ^ (-θ)) {u : ℂ} (hu : 1 - θ / 2 ≤ u.re) :
     ‖Apm c (sh d u)‖ ≤ Real.exp (S0 (B := B) K θ + K * S0 (B := B) K θ) := by
   obtain ⟨h1, h2, h3⟩ := tsum_sh_le hB hK hθ hd hu
   refine le_trans (norm_asaiProduct_le_exp_tsum hB c _ K h1 h2) (Real.exp_le_exp.2 ?_)
-  nlinarith
-
-theorem sh_inv_le (hB : B.toPlaces.HasBoundedNormMultiplicity) (c : ℤˣ) {d : B.P → ℂ} {K θ : ℝ} (hK : 0 ≤ K) (hθ : 0 < θ)
-    (hd : ∀ p, ‖d p‖ ≤ K * (nm p : ℝ) ^ (-θ)) {u : ℂ} (hu : 1 - θ / 2 ≤ u.re) :
-    ‖(Apm c (sh d u))⁻¹‖ ≤ Real.exp (S0 (B := B) K θ + K * S0 (B := B) K θ) := by
-  obtain ⟨h1, h2, h3⟩ := tsum_sh_le hB hK hθ hd hu
-  refine le_trans (norm_inv_asaiProduct_le_exp_tsum hB c _ K h1 h2) (Real.exp_le_exp.2 ?_)
   nlinarith
 
 theorem norm_exp_pairing_le (hB : B.toPlaces.HasBoundedNormMultiplicity) {x y : B.P → ℂ} {K : ℝ} (hx : Summable fun p => ‖x p‖) (hy : ∀ p, ‖y p‖ ≤ K)

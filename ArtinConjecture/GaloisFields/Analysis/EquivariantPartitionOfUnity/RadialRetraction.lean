@@ -27,9 +27,6 @@ theorem inv_mem {a : FiniteAdelicGeneralLinear₂ K N} {g : GL (Fin N) K} (hg : 
   show _ ∈ X.U
   rw [e]; exact X.U.inv_mem hg
 
-theorem inv_mem_iff {a : FiniteAdelicGeneralLinear₂ K N} {g : GL (Fin N) K} : g⁻¹ ∈ Gam X a ↔ g ∈ Gam X a :=
-  ⟨fun h => by simpa using inv_mem X h, inv_mem X⟩
-
 theorem mul_mem_iff {a : FiniteAdelicGeneralLinear₂ K N} {g h : GL (Fin N) K} (hg : g ∈ Gam X a) : g * h ∈ Gam X a ↔ h ∈ Gam X a :=
   ⟨fun h' => by simpa [← mul_assoc] using mul_mem X (inv_mem X hg) h', mul_mem X hg⟩
 
@@ -78,8 +75,6 @@ theorem act_add (g : GL (Fin N) K) (x y : X.H) : X.act g (x + y) = X.act g x + X
 def actContinuousLinear (g : GL (Fin N) K) : X.H →L[ℝ] X.H :=
   LinearMap.toContinuousLinearMap
     { toFun := X.act g, map_add' := act_add X g, map_smul' := fun r x => act_smul X g r x }
-
-theorem actContinuousLinear_apply (g : GL (Fin N) K) (x : X.H) : actContinuousLinear X g x = X.act g x := rfl
 
 theorem act_contDiff (g : GL (Fin N) K) : ContDiff ℝ ∞ (X.act g) := (actContinuousLinear X g).contDiff
 

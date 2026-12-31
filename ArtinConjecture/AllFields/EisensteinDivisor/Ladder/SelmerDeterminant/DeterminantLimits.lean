@@ -50,13 +50,6 @@ theorem limDet_map (hρ : ρ.Cont A) (hp : (p : A) ∈ maximalIdeal A) (f : R �
   ext i j
   simpa [MatRep.limMat] using congr($(lim_map hρ hp f l fun a => D a i.1 j.1) i.2 j.2)
 
-theorem limDet_extend (hρ : ρ.Cont A) (hp : (p : A) ∈ maximalIdeal A) (B : Type) [CommRing B] [IsNoetherianRing B]
-    [IsLocalRing B] [Algebra A B] [Algebra B R] [IsScalarTower A B R] [IsLocalHom (algebraMap A B)] (l : Ultrafilter α)
-    (D : α → Matrix σ σ (MonoidAlgebra ℤ G)) : (ρ.limMat B l D).det = (ρ.limMat A l D).det := by
-  congr 1
-  ext i j
-  simp [MatRep.limMat, hρ.lim_extend hp B]
-
 omit [IsNoetherianRing A] [IsLocalRing A] [IsAdicComplete (maximalIdeal A) A] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [Algebra A R] in
 theorem alg_single (g : G) (c : ℤ) : ρ.alg (MonoidAlgebra.single g c) = (c : R) • ρ g := by

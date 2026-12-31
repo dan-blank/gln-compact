@@ -11,9 +11,6 @@ def PairingSummableBounded {B : Places} (u v : B.P → ℂ) (b : ℝ) : Prop := 
 lemma pairingSummableBounded_zero_right {B : Places} (u : B.P → ℂ) : PairingSummableBounded u 0 0 ∧ pr u 0 = 0 := by
   simp [PairingSummableBounded, pr]
 
-lemma pairingSummableBounded_zero_left {B : Places} (v : B.P → ℂ) : PairingSummableBounded 0 v 0 ∧ pr 0 v = 0 := by
-  simp [PairingSummableBounded, pr]
-
 lemma pairingSummableBounded_add_right {B : Places} {u v v' : B.P → ℂ} {b b' : ℝ} (h : PairingSummableBounded u v b) (h' : PairingSummableBounded u v' b') :
     PairingSummableBounded u (v + v') (b + b') ∧ pr u (v + v') = pr u v + pr u v' := by
   have e : pr u (v + v') = pr u v + pr u v' := by

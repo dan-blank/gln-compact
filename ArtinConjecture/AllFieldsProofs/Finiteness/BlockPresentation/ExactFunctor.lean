@@ -15,12 +15,8 @@ variable {R : Type} [CommRing R] {J : Type} [Group J]
 def mkHom {V W : Rep.{0} R J} (f : V →ₗ[R] W) (h : ∀ g v, f (V.ρ g v) = W.ρ g (f v)) : V ⟶ W :=
   Rep.ofHom (f.intertwiningMap_of_isIntertwiningMap V.ρ W.ρ h)
 
-theorem mkHom_apply {V W : Rep.{0} R J} (f : V →ₗ[R] W) (h) (v : V) : (mkHom f h).hom v = f v := rfl
-
 def iota (V : Rep.{0} R J) (A : ModuleCat.{0} R) (a : A) : V ⟶ V ⊗ Rep.trivial R J A :=
   mkHom ((TensorProduct.mk R V A).flip a) fun _ _ => rfl
-
-theorem iota_apply (V : Rep.{0} R J) (A : ModuleCat.{0} R) (a : A) (v : V) : (iota V A a).hom v = v ⊗ₜ[R] a := rfl
 
 theorem hom_ext' {V W : Rep.{0} R J} {f g : V ⟶ W} (h : ∀ v, f.hom v = g.hom v) : f = g :=
   Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext h))
@@ -140,8 +136,6 @@ def kapHom : Rep.ofMulAction R J (J ⧸ H) ⊗ Rep.trivial R J (ModuleCat.of R (
       rw [kapLin_tmul, kapLin_tmul, map_finsuppSum]
       refine Finsupp.sum_congr fun q _ => ?_
       rw [balancingRelationMap_tmul, balancingRelationMap_tmul, map_sub, Rep.hom_comm_apply]; rfl
-
-theorem kapHom_apply (t) : (kapHom W (H := H)).hom t = kapLin W t := rfl
 
 theorem iota_kapHom (q : J ⧸ H) (w : W) :
     iota _ (ModuleCat.of R ((J ⧸ H) →₀ W)) (Finsupp.single q w) ≫ kapHom W =

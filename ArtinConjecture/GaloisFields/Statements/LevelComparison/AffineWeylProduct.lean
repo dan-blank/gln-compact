@@ -65,5 +65,4 @@ def HeckeRestrictionFactorisation : Prop := ForAllLevelComparisonData fun {B} D 
       (setIndicatorFun (doubleCosetSet₅ (LevelSubgroup D n cc) t) : FiniteAdelicGL₁₁ D → Rb D c n 𝔞) (ι x) = minusculeDoubleCosetIndicator w k x)
 
 def FaithfulActionOfAffineWeyl : Prop := LocPosEx → HeckeRestrictionFactorisation → AffineWeylFaithfulAction → HeckeFaithfulPolynomialAction
-def HeckeRestrictionOfLocalBijection : Prop := ArtinGalois.ParahoricJacquetModule.ParahoricHeckeRestrictionBijective → LocPosEx → HeckeRestrictionFactorisation
 end ArtinGalois.Fam

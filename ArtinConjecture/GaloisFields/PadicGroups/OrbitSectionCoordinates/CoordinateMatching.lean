@@ -18,9 +18,6 @@ abbrev I2 (n r j : ℕ) : Type := BaseFieldSectionIndex n r j ⊕ (Fin r ⊕ Fin
 
 def AdmissibleParameters (n r j L : ℕ) : Prop := r < j ∧ j < n ∧ j + r = n + L ∧ 2 * r < n ∧ 1 ≤ L
 
-theorem AdmissibleParameters.f1 (o : AdmissibleParameters n r j L) : n - 2 * r + (j + r - n) = j - r := by obtain ⟨_, _, _, _, _⟩ := o; omega
-theorem AdmissibleParameters.f2 (o : AdmissibleParameters n r j L) : n - 2 * r + (j - 1 + r - n) = j - 1 - r := by obtain ⟨_, _, _, _, _⟩ := o; omega
-
 def fX (o : AdmissibleParameters n r j L) (p : Fin (j - r) × Fin r) : I1 n r j L :=
   if h1 : p.1.val < j - 1 - r then .inr (.inl (⟨p.1.val, h1⟩, p.2))
   else if h2 : p.2.val < L then .inl ⟨p.2.val, h2⟩

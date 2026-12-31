@@ -32,10 +32,6 @@ variable {B : Base} {D : Datum B} {c : Coef B}
 def paddedEntry {rk rk' : ℕ → ℕ} (M : ∀ n, Matrix (Fin (rk' n)) (Fin (rk n)) (Sbr D c n)) (a b : ℕ) : PB D c :=
   fun n => if h : a < rk' n ∧ b < rk n then M n ⟨a, h.1⟩ ⟨b, h.2⟩ else 0
 
-theorem breveMatrixFamilyImage_apply {A : Type} [CommRing A] (l : PB D c →+* A) {rk rk' : ℕ → ℕ} (a b : ℕ)
-    (M : ∀ n, Matrix (Fin (rk' n)) (Fin (rk n)) (Sbr D c n)) (i : Fin b) (j : Fin a) :
-    breveMatrixFamilyImage l a b M i j = l (paddedEntry M i j) := rfl
-
 theorem sum_paddedEntry_mul {rk rk' rk'' : ℕ → ℕ} (M : ∀ n, Matrix (Fin (rk'' n)) (Fin (rk' n)) (Sbr D c n))
     (N : ∀ n, Matrix (Fin (rk' n)) (Fin (rk n)) (Sbr D c n)) (R : ℕ) (n : ℕ) (hn : rk' n = R) (a b : ℕ) :
     ∑ k : Fin R, paddedEntry M a k n * paddedEntry N k b n = paddedEntry (fun n => M n * N n) a b n := by

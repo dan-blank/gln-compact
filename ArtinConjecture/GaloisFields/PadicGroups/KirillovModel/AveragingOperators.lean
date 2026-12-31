@@ -66,22 +66,6 @@ theorem adj (μ : Measure G) [SFinite μ] [IsFiniteMeasureOnCompacts μ] [μ.IsM
     _ = ∫ g, h g * ∫ z, a z * W (g * f z) ∂ν ∂μ := by
         congr 1; ext g; rw [integral_const_mul]
 
-theorem T_cont (ν : Measure Z) [IsFiniteMeasure ν] (C : Set Z) (hC : IsCompact C) (hνC : ν Cᶜ = 0)
-    (f : Z → G) (hf : Continuous f) (a : Z → ℂ) (ha : Continuous a) (W : G → ℂ) (hW : Continuous W) :
-    Continuous (T ν f a W) := by
-  have e : ν.restrict C = ν := Measure.restrict_eq_self_of_ae_mem (by rw [ae_iff]; exact hνC)
-  have := continuous_parametric_integral_of_continuous (μ := ν) (f := fun g z => a z * W (g * f z))
-    (by fun_prop) hC
-  unfold T; rwa [e] at this
-
-theorem continuous_Ts (ν : Measure Z) [IsFiniteMeasure ν] (C : Set Z) (hC : IsCompact C) (hνC : ν Cᶜ = 0)
-    (f : Z → G) (hf : Continuous f) (a : Z → ℂ) (ha : Continuous a) (h : G → ℂ) (hh : Continuous h) :
-    Continuous (AdjointAveragingOperator ν f a h) := by
-  have e : ν.restrict C = ν := Measure.restrict_eq_self_of_ae_mem (by rw [ae_iff]; exact hνC)
-  have := continuous_parametric_integral_of_continuous (μ := ν) (f := fun g z => a z * h (g * (f z)⁻¹))
-    (by fun_prop) hC
-  unfold AdjointAveragingOperator; rwa [e] at this
-
 theorem hasCompactSupport_Ts (ν : Measure Z) (C : Set Z) (hC : IsCompact C) (hνC : ν Cᶜ = 0)
     (f : Z → G) (hf : Continuous f) (a : Z → ℂ) (h : G → ℂ) (hs : HasCompactSupport h) :
     HasCompactSupport (AdjointAveragingOperator ν f a h) := by

@@ -55,9 +55,6 @@ theorem finite_residue {B : Type} [CommRing B] [IsLocalRing B] (f : A →+* B) (
 end Aux
 open Aux
 
-theorem norm_lt_one_iff (x : Pts E A) {a : A} : ‖x a‖ < 1 ↔ a ∈ maximalIdeal A := 
-  ⟨fun h => by_contra fun n => h.ne (norm_unit x n), norm_lt x⟩
-
 theorem norm_le_one (x : Pts E A) (a : A) : ‖x a‖ ≤ 1 := (em (a ∈ maximalIdeal A)).elim (norm_lt x · |>.le) (norm_unit x · |>.le)
 
 theorem algebraMap_mem_iff {o : OE E} : algebraMap _ A o ∈ maximalIdeal A ↔ ‖o.val‖ < 1 := by
@@ -120,70 +117,7 @@ theorem exists_embedding (R B K : Type) [CommRing R] [IsDomain R] [CommRing B] [
   have y : B →ₐ[R] K := IsAlgClosed.lift
   exact ⟨y, fun b h => (Ideal.eq_bot_of_comap_eq_bot (R := R) (I := RingHom.ker y) (by ext; simp)).le h⟩
 
-theorem exists_above {R B K : Type} [CommRing R] [CommRing B] [Field K] [IsAlgClosed K] (f : R →+* B) (fin : f.Finite)
-    (inj : Function.Injective f) (v : R →+* K) : ∃ y : B →+* K, ∀ r, y (f r) = v r := by
-  algebraize [f]
-  have := RingHom.ker_isPrime v
-  obtain ⟨Q, -, _, e⟩ := Ideal.exists_ideal_over_prime_of_isIntegral (RingHom.ker v) (⊥ : Ideal B) (Ideal.comap_bot_le_of_injective _ inj)
-  let := (Ideal.Quotient.lift (Q.comap (algebraMap R B)) v fun _ h => e.le h).toAlgebra
-  obtain ⟨y, -⟩ := exists_embedding (R ⧸ Q.comap (algebraMap R B)) (B ⧸ Q) K Ideal.algebraMap_quotient_injective
-    (RingHom.lift_injective_of_ker_le_ideal _ (fun _ h => e.le h) e.ge)
-  exact ⟨y.toRingHom.comp (Ideal.Quotient.mk Q), fun r => y.commutes (Ideal.Quotient.mk _ r)⟩
-
 end Aux
-
-theorem exists_bound (x : Pts E A) : ∃ c : ℝ, 0 < c ∧ c < 1 ∧ ∀ n : ℕ, ∀ a ∈ maximalIdeal A ^ n, ‖x a‖ ≤ c ^ n := by
-  obtain ⟨s, hs⟩ := (maximalIdeal A).fg_of_isNoetherianRing
-  obtain ⟨c, lt, pos, h⟩ := ((lt_mem_nhds one_pos).and
-    (s.eventually_all.2 fun a ha => lt_mem_nhds (norm_lt x (hs.le (Ideal.subset_span ha))))).exists_lt
-  have le : maximalIdeal A ≤ below x pos := hs.ge.trans (Ideal.span_le.2 h)
-  refine ⟨c, pos, lt, fun n => ?_⟩
-  induction n with
-  | zero => exact fun a _ => (norm_le_one x a).trans (pow_zero _).ge
-  | succ n ih =>
-    rw [pow_succ, pow_succ]
-    refine fun a ha => Submodule.mul_induction_on ha (fun a ha b hb => ?_) fun a b ha hb => ?_
-    · rw [map_mul, norm_mul]; exact mul_le_mul (ih a ha) (le_of_lt (le hb)) (norm_nonneg _) (by positivity)
-    · rw [map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ha hb)
-
-theorem tendsto_of_adic (x : Pts E A) {T : Type} {l : Filter T} {f : T → A} {a : A}
-    (h : ∀ n : ℕ, ∀ᶠ t in l, f t - a ∈ maximalIdeal A ^ n) : l.Tendsto (fun t => x (f t)) (𝓝 (x a)) := by
-  obtain ⟨c, -, lt, hc⟩ := exists_bound x
-  refine Metric.tendsto_nhds.2 fun ε hε => ?_
-  obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one hε lt
-  exact (h n).mono fun t h => by rw [dist_eq_norm, ← map_sub]; exact (hc n _ h).trans_lt hn
-
-theorem Formal.adic_of_tendsto (X : Formal p) {T : Type} {l : Filter T} {f : T → X.A} {a : X.A}
-    (h : ∀ x : X.Pts, l.Tendsto (fun t => x (f t)) (𝓝 (x a))) (n : ℕ) : ∀ᶠ t in l, f t - a ∈ maximalIdeal X.A ^ n := by
-  obtain ⟨s, hs⟩ := ArtinSoluble.CA.chevalley (fun s : Finset (X.Pts × {c : ℝ // 0 < c}) => s.inf fun i => below i.1 i.2.2)
-    (Antitone.directed_ge fun _ _ => Finset.inf_mono) (eq_bot_iff.2 fun a ha => X.reduced a fun x => by_contra fun ne => by
-      have := Ideal.mem_iInf.1 ha {(x, ⟨_, norm_pos_iff.2 ne⟩)}
-      rw [Finset.inf_singleton] at this
-      exact lt_irrefl ‖x a‖ this) n
-  refine (s.eventually_all.2 fun i _ => Metric.tendsto_nhds.1 (h i.1) _ i.2.2).mono fun t h => hs (Submodule.mem_finsetInf.2 fun i hi => ?_)
-  have := h i hi
-  rwa [dist_eq_norm, ← map_sub] at this
-
-theorem exists_field (x : Pts E A) : ∃ E' : PadicCoeffField p, FiniteDimensional ℚ_[p] E' ∧ E ≤ E' ∧ ∀ a, x a ∈ E' := by
-  have := RingHom.ker_isPrime x
-  have := finite_quotient E (RingHom.ker x) (a := 1) (by simpa using p_ne (p := p)) fun Q hQ lt => by
-    obtain ⟨a, ha, ne⟩ := SetLike.exists_of_lt lt
-    obtain ⟨q, q0, hq⟩ := (Algebra.IsAlgebraic.isAlgebraic (R := OE E) (x a)).exists_nonzero_coeff_and_aeval_eq_zero
-      (mem_nonZeroDivisors_of_ne_zero ne)
-    rw [Polynomial.aeval_algHom_apply] at hq
-    have mem := lt.le hq
-    rw [← q.divX_mul_X_add, map_add, map_mul, Polynomial.aeval_X, Polynomial.aeval_C, Q.add_mem_iff_right (Q.mul_mem_left _ ha)] at mem
-    obtain ⟨k, d⟩ := Aux.dvd_pow (o := (p : OE E)) q0 norm_p
-    exact hQ.mem_of_pow_mem k (by simpa using Q.mem_of_dvd (map_dvd (algebraMap _ A) d) mem)
-  obtain ⟨n, s, hs⟩ := Module.Finite.exists_fin (R := OE E) (M := A ⧸ RingHom.ker x)
-  let C : PadicCoeffField p := .adjoin _ (Set.range fun i => Ideal.kerLiftAlg x (s i))
-  have : FiniteDimensional ℚ_[p] C := IntermediateField.finiteDimensional_adjoin fun a _ => Algebra.IsIntegral.isIntegral a
-  refine ⟨E ⊔ C, inferInstance, le_sup_left, fun a => ?_⟩
-  obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun _).1 (hs.ge (Submodule.mem_top (x := Ideal.Quotient.mk _ a)))
-  rw [← Ideal.kerLiftAlg_mk x, ← hc, map_sum]
-  refine sum_mem fun i _ => ?_
-  rw [map_smul]
-  exact (E ⊔ C).mul_mem (le_sup_left (a := E) (c i).2.1) (le_sup_right (a := E) (IntermediateField.subset_adjoin _ _ ⟨i, rfl⟩))
 
 variable (E) in
 theorem exists_pt (P : Ideal A) [P.IsPrime] (hp : (p : A) ∉ P) {a : A} (ha : a ∉ P) :
@@ -198,42 +132,10 @@ theorem exists_pt (P : Ideal A) [P.IsPrime] (hp : (p : A) ∉ P) {a : A} (ha : a
   exact ⟨y.comp (Ideal.Quotient.mkₐ _ Q), fun b h => (congrArg y (Ideal.Quotient.eq_zero_iff_mem.2 (le h))).trans (map_zero y),
     fun h => ne (Ideal.mul_mem_left Q _ (Ideal.Quotient.eq_zero_iff_mem.1 (hy _ h)))⟩
 
-theorem dvd_pow_of_ne_zero {a : A} (h : ∀ x : Pts E A, x a ≠ 0) : ∃ k : ℕ, a ∣ (p : A) ^ k := by
-  suffices (p : A) ∈ (Ideal.span {a}).radical from this.imp fun _ => Ideal.mem_span_singleton.1
-  rw [Ideal.radical_eq_sInf, Ideal.mem_sInf]
-  rintro P ⟨le, _⟩
-  by_contra hp
-  obtain ⟨x, hx, -⟩ := exists_pt E P hp hp
-  exact h x (hx a (le (Ideal.mem_span_singleton_self a)))
-
 variable (E) in
 abbrev Formal.point : Formal p := { E := E, A := OE E, reduced := fun _ h => Subtype.ext (h (Algebra.ofId _ _)) }
 
 theorem Formal.irred_point : (Formal.point E).Irred :=
   (Algebra.TensorProduct.rid (OE E) (OE E) (Qp p)).toMulEquiv.isDomain
-
-def van (Z : Set (Pts E A)) : Ideal A := ⨅ x ∈ Z, RingHom.ker x
-
-theorem mem_van {Z : Set (Pts E A)} {a : A} : a ∈ van Z ↔ ∀ x ∈ Z, x a = 0 := by simp [van]
-
-abbrev Formal.closure {Z : Set (Pts E A)} (ne : Z.Nonempty) : Formal p :=
-  haveI : Nontrivial (A ⧸ van Z) := Ideal.Quotient.nontrivial_iff.2 ((Ideal.ne_top_iff_one _).2 fun h =>
-    ne.elim fun x hx => by simpa using mem_van.1 h x hx)
-  haveI := ArtinSoluble.CA.isCNL_of_surjective_of_nontrivial (Ideal.Quotient.mk (van Z)) Ideal.Quotient.mk_surjective
-  haveI := IsLocalHom.of_surjective (algebraMap A (A ⧸ van Z)) Ideal.Quotient.mk_surjective
-  { E := E, A := A ⧸ van Z
-    finiteResidue := ResidueField.finite_of_finite (R := A) inferInstance
-    reduced := Ideal.Quotient.mk_surjective.forall.2 fun _ h => Ideal.Quotient.eq_zero_iff_mem.2 (mem_van.2 fun x hx =>
-      h (Ideal.Quotient.liftₐ _ x fun _ hb => mem_van.1 hb x hx)) }
-
-def Hom.closure {Z : Set (Pts E A)} (ne : Z.Nonempty) : Hom (.closure ne) E A := ⟨le_rfl, Ideal.Quotient.mk _, fun _ => rfl⟩
-
-theorem Hom.closure_injective {Z : Set (Pts E A)} (ne : Z.Nonempty) : Function.Injective (closure ne).pts :=
-  fun _ _ h => Ideal.Quotient.algHom_ext _ h
-
-theorem Hom.closure_range {Z : Set (Pts E A)} (ne : Z.Nonempty) (x : Pts E A) :
-    (∃ y, (closure ne).pts y = x) ↔ ∀ a, (∀ z ∈ Z, z a = 0) → x a = 0 :=
-  ⟨fun ⟨y, h⟩ _ ha => h ▸ (congrArg y (Ideal.Quotient.eq_zero_iff_mem.2 (mem_van.2 ha))).trans (map_zero y),
-    fun h => ⟨Ideal.Quotient.liftₐ _ x fun a ha => h a (mem_van.1 ha), rfl⟩⟩
 
 end ArtinAllFields.SL.RigidGenericFibre

@@ -55,10 +55,6 @@ theorem err_cross (iR : IsRibbon w I J) (gR : IsRibbon (f w) G Y) (e : Y.comap f
   exact (gR.prime.mem_or_mem this).resolve_right fu
 end err
 
-theorem blk_map_comp {R R' R'' : Type} [CommRing R] [CommRing R'] [CommRing R''] (P : Blk D R) (f : R →+* R') (g : R' →+* R'') :
-    (P.map f).map g = P.map (g.comp f) := by
-  ext <;> simp [Blk.map]
-
 theorem blk_map_f {R R' : Type} [CommRing R] [CommRing R'] (P : Blk D R) (f : R →+* R') (v : DistinguishedWildPrimes D) (g : Dec v.1.1) :
     (P.map f).f v g = f (P.f v g) := by
   simp [Blk.f, Blk.map, Matrix.trace, map_sum, map_sub]

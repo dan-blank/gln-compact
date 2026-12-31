@@ -109,12 +109,6 @@ theorem Cut.mul_injective {k : Type} [Fintype k] [DecidableEq k] {ρ₁ : Contin
   simp only [cob_apply, ← tw_mulVec a, ← Matrix.mulVec_sub, Matrix.mulVec_mulVec, ← Matrix.map_mul, XX] at this
   simpa [cob_apply] using this
 
-theorem Cut.cup {ρ' : ContinuousWeilRep K R m} (h : Cut ρ s) (h' : Cut ρ' s) (χ : ContinuousWeilRep K R Unit) {Q : Matrix n m R}
-    (hQ : ∀ w, (ρ w)ᵀ * Q * ρ' w = χ w () () • Q) {c c'} (hc : c ∈ Z1 ρ) (hc' : c' ∈ Z1 ρ') (a : cls ρ c ∈ pos ρ s t)
-    (a' : cls ρ' c' ∈ pos ρ' s !t) : ∃ b : weil K → Unit → Per p R, Continuous b ∧
-      ∀ v w, (b v + tw χ v (b w) - b (v * w)) () = ∑ i, ∑ j, Q i j • (c v i * tw ρ' v (c' w) j) :=
-  (BlockSummands.cup h h' χ hQ hc hc' a a').imp fun _ h => ⟨h.1, fun v w => congrFun (h.2 v w) ()⟩
-
 theorem InertiaSubgroupWithElement.exists_split (hp : p ≠ 2) (U : InertiaSubgroupWithElement K) : ∃ c : ℕ, ∀ (R n : Type) [NormedCommRing R] [Algebra (Unr p) R] [Coef p R]
     [Fintype n] [DecidableEq n] (ρ : ContinuousWeilRep K R n) (T : R), U.Near c T ρ → ∀ M : Model ρ,
     (∃ Y : Matrix (Fin M.a) (Fin M.b) R, Y * M.d₀ = 1) ∧ ∃ X : Matrix (Fin M.b) (Fin M.c) R, M.d₁ * X = M.e := by

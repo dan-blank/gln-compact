@@ -35,11 +35,6 @@ theorem mul (h : Rel ι I 𝔤 x y) (h' : Rel ι I 𝔤 z w) : Rel ι I 𝔤 (x 
   exact ⟨_, P.mul_notMem hs hs', _, P.mul_notMem ht ht',
     mem2 h h' (ι s' * z) (ι t * y) (by simp only [map_mul]; ring)⟩
 
-theorem pow (h : Rel ι I 𝔤 x y) (n : ℕ) : Rel ι I 𝔤 (x ^ n) (y ^ n) := by
-  induction n with
-  | zero => simpa using refl (1 : R)
-  | succ n ih => simpa only [pow_succ] using ih.mul h
-
 theorem scale (h : Rel ι I 𝔤 x y) (c : R) (e : z = c * x) (e' : w = c * y) : Rel ι I 𝔤 z w :=
   e ▸ e' ▸ (refl c).mul h
 

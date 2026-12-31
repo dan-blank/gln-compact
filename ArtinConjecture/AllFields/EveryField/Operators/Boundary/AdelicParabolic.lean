@@ -226,7 +226,6 @@ theorem val_mem_tri : a.val ∈ tri n n' X b ↔ a ∈ adelicParabolic n n' X b 
 section
 variable (y : LeviMatrix₃ n n' K) (z : Fin n × Fin n' → Af K) (i i' : Fin n) (j j' : Fin n')
 
-theorem radMat_eq : radMat b z = (rad b z).val := rfl
 @[simp] theorem blockMat_cc : blockMat X b y z (i.castAdd n') (i'.castAdd n') = y.1 i i' := by cases b <;> simp [blockMat, radMat, blk, one_apply]
 @[simp] theorem blockMat_natAdd_natAdd₂ : blockMat X b y z (j.natAdd n) (j'.natAdd n) = y.2 j j' := by cases b <;> simp [blockMat, radMat, blk, one_apply]
 
@@ -247,13 +246,6 @@ def unblock (y : Mat K (n + n') (n + n')) : LeviMatrix₃ n n' K × (Fin n × Fi
 theorem blockMat_mem : blockMat X b y z ∈ tri n n' X b :=
   mem_tri.2 fun v i => by by_cases h : v ∈ X.P <;> cases b <;> simp [h, ArtinSoluble.Z.K.Ad.ev_idem]
 end
-
-theorem blockMat_unblock {y} (hy : y ∈ tri n n' X b) : blockMat X b (unblock y).1 (unblock y).2 = y := mat_ext fun v => by
-  have := mem_tri.1 hy v
-  by_cases h : v ∈ X.P <;> cases b <;> simp [h, Ent] at this <;> simp [← Matrix.ext_iff, Fin.forall_fin_add, unblock, h, ArtinSoluble.Z.K.Ad.ev_idem, this]
-
-theorem tri_eq_range : tri n n' X b = .range fun x : LeviMatrix₃ n n' K × _ => blockMat X b x.1 x.2 :=
-  subset_antisymm (fun _ h => ⟨_, blockMat_unblock h⟩) (Set.range_subset_iff.2 fun _ => blockMat_mem _ _)
 
 @[fun_prop] theorem continuous_unblock : Continuous (unblock (n := n) (n' := n') (K := K)) :=
   ((continuous_id.matrix_submatrix _ _).prodMk (continuous_id.matrix_submatrix _ _)).prodMk

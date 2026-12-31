@@ -76,25 +76,4 @@ def Sieve : Prop := ForallCMFieldData fun k _ _ _ r Z => ∀ (Sg : Finset (Raman
       ∀ v ∈ T, ∀ t : Fin r → ℂ, (∀ b, t b ≠ 0) → weylNumeratorGL (l i v) t = (∑ g ∈ s i v, c i v g * sphericalHeckeEigenvalue₂ v t g⁻¹) * weylNumeratorGL 0 t) →
     eLpNorm (∑ i, a i • T.toList.foldr (fun v f => ∑ g ∈ s i v, c i v g • RamanujanSelberg.hecke v g f) (Z.P h)) 2 (Z.μ.restrict Z.D) ≤
       ENNReal.ofReal (C * √(Y * ∑ i, ‖a i‖ ^ 2))
-def SpectralMeasureExistsBounded : Prop := ForallCMFieldData fun k _ _ _ r Z => ∃ (j : ℕ) (C : ℝ), ∀ (Sg : Finset (RamanujanSelberg.Pl k)) (w : RamanujanSelberg.G k r → ℂ) (L : ℕ) (B : ℝ),
-  Z.Unr Sg → Z.InPoincareClosure Sg w → 0 < L → Lev L w → 0 ≤ B → Z.Sob j B w →
-  (∃ ν d, Z.IsWhittakerSpectralMeasure Sg w ν d ∧ ν Set.univ ≤ ENNReal.ofReal (C * L ^ C * B)) ∧
-  ∀ ν d ν' d', Z.IsWhittakerSpectralMeasure Sg w ν d → Z.IsWhittakerSpectralMeasure Sg w ν' d' → ∀ F : Dat k → ℂ, Measurable F → (∃ M, ∀ x, ‖F x‖ ≤ M) →
-    ∫ x, F x * d x ∂ν = ∫ x, F x * d' x ∂ν'
-def SMb : Prop := AllL fun _ _ rec => ForallCMFieldData fun k _ _ _ r Z => ∃ j : ℕ, ∀ (Sg : Finset (RamanujanSelberg.Pl k)) (w : RamanujanSelberg.G k r → ℂ) (L : ℕ) (B : ℝ)
-  (v : RamanujanSelberg.Pl k) (U : Subgroup ((lf v).G r)) (n : ℕ) (m : Fin n → Dat k → ℂ) (s : Fin n → Finset ((lf v).G r))
-  (c : Fin n → (lf v).G r → ℂ) (ν : Fin n → Measure (Dat k)) (d : Fin n → Dat k → ℂ),
-  Z.Unr Sg → Z.InPoincareClosure Sg w → 0 < L → Lev L w → Z.Sob j B w → v ∈ Sg → (∀ x ∈ U, ∀ g, w (g * RamanujanSelberg.finitePlaceEmbedding v x) = w g) →
-  IsOpen (U : Set ((lf v).G r)) → (∀ i, Measurable (m i) ∧ ∃ M, ∀ x, ‖m i x‖ ≤ M) →
-  (∀ S x (σ σ' : LocalCorrespondence.Irr (lf v) r), IsDatumOfIsobaricSum Sg r S x → IsobaricHasFiniteParameter rec v S (rec _ r σ) → σ.IsDual σ' → ∀ y : σ'.V,
-    (∀ u ∈ U, σ'.π u y = y) → ∑ i, m i x • ∑ g ∈ s i, c i g • σ'.π g y = 0) →
-  (∀ i, Z.IsWhittakerSpectralMeasure Sg (fun g => ∑ x ∈ s i, c i x * w (g * RamanujanSelberg.finitePlaceEmbedding v x)) (ν i) (d i)) →
-  ∀ F : Dat k → ℂ, Measurable F → (∃ M, ∀ x, ‖F x‖ ≤ M) → ∑ i, ∫ x, F x * m i x * d i x ∂ν i = 0
-def SMc : Prop := ForallCMFieldData fun k _ _ _ r Z => ∃ j : ℕ, ∀ (Sg : Finset (RamanujanSelberg.Pl k)) (w : RamanujanSelberg.G k r → ℂ) (L : ℕ) (B : ℝ)
-  (p : InfinitePlace k) (cj : Bool) (u : ℂ) (e : Dat k → ℂ) ν d ν' d', Z.Unr Sg → Z.InPoincareClosure Sg w → 0 < L → Lev L w → Z.Sob j B w →
-  let J : GL (Fin r) ℂ →* RamanujanSelberg.G k r := if cj then (complexPlaceInclusion₂ p).comp (GeneralLinearGroup.map (starRingEnd ℂ)) else complexPlaceInclusion₂ p
-  let τ := if cj then ComplexEmbedding.conjugate p.embedding else p.embedding
-  Z.InPoincareClosure Sg (RamanujanSelberg.capelli J u w) ∧ (Measurable e → (∀ S x, IsDatumOfIsobaricSum Sg r S x → e x = ∏ i, ((formInfinitesimalCharacter (S.f i) τ).map (u - ·)).prod) →
-    Z.IsWhittakerSpectralMeasure Sg w ν d → Z.IsWhittakerSpectralMeasure Sg (RamanujanSelberg.capelli J u w) ν' d' → ∀ F : Dat k → ℂ, Measurable F → (∃ M, ∀ x, ‖F x‖ ≤ M) →
-      (∃ M, ∀ x, ‖F x * e x‖ ≤ M) → ∫ x, F x * d' x ∂ν' = ∫ x, F x * e x * d x ∂ν)
 end ArtinGalois.AdelicMeasuresSpectralDensities

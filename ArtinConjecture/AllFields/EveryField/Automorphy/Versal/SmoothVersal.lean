@@ -1,6 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Automorphy.Versal.JacobianPoint
 import ArtinConjecture.AllFieldsProofs.RankInduction.VersalDeformation.SolutionMaps
-import ArtinConjecture.AllFieldsProofs.RankInduction.VersalDeformation.PowerSeriesSolution
+import ArtinConjecture.AllFieldsProofs.Selmer.CayleyHamiltonChart.Chart
 import ArtinConjecture.AllFieldsProofs.RankInduction.VersalDeformation.UniversalProperty
 import ArtinConjecture.AllFieldsProofs.RankInduction.VersalDeformation.ApproximateSolutions
 import ArtinConjecture.AllFieldsProofs.RankInduction.VersalDeformation.UniversalRing

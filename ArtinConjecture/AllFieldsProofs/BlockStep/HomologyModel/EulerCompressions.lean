@@ -59,9 +59,6 @@ variable {Y deg s t} {c : k}
 theorem Cmp.sd' (m : Cmp Y deg s t c) {i j : ℤ} (e : i + 1 = j) : s j ∘ₗ (Y.d i j).hom = 0 := by
   subst e; exact m.sd i
 
-theorem Cmp.dt' (m : Cmp Y deg s t c) {i j : ℤ} (e : i + 1 = j) : (Y.d i j).hom ∘ₗ t i = 0 := by
-  subst e; exact m.dt i
-
 theorem Cmp.sdT (m : Cmp Y deg s t c) (i : ℤ) {M : Type} [AddCommGroup M] [Module k M] (g : M →ₗ[k] Y.X (i - 1)) :
     s i ∘ₗ (Y.d (i - 1) i).hom ∘ₗ g = 0 := by
   rw [← LinearMap.comp_assoc, m.sd' (show i - 1 + 1 = i by ring), LinearMap.zero_comp]

@@ -102,12 +102,6 @@ theorem dense (Z : Fin N → Fin N → Prop) (irr : ∀ j, ¬ Z j j) (Q) (one : 
   · exact sub_eq_zero.1 ((mul_eq_zero.1 ((e x).trans (fix c _ z))).resolve_right (pow_ne_zero _ (Finset.prod_ne_zero_iff.2 fun i _ => (x i).det_ne_zero)))
   · exact (one (by simpa [ev_minor] using fix c 1 fun _ j k c => one_apply_ne fun e => irr k (e ▸ c))).elim
 
-theorem lift_eqv (h : f ∈ reg N m) (k : w ∈ reg N m) (e : ∀ x b : GL (Fin N) F, b.val.BlockTriangular id → f (up τ (x * b)) = w (up τ b) * f (up τ x))
-    (b : ComplexGLProduct₃ N m) (t : ∀ i, (b i).val.BlockTriangular id) (x) : f (x * b) = w b * f x :=
-  dense (f := fun b => f (x * b)) inj (· > ·) lt_irrefl 1 (by simp) (by simpa using reg_move h x 1) (reg_mul k (reg_const (f x))) (fun b t _ =>
-    dense (f := fun x => f (x * up τ b)) inj (fun _ _ => False) nofun 1 (by simp) (by simpa using reg_move h 1 (up τ b)) (reg_mul (reg_const (w (up τ b))) h)
-      (fun x _ _ => by simpa using e x b t) x nofun) b fun i _ _ c => t i c
-
 theorem big_cell (h : f ∈ reg N m) (k : w ∈ reg N m)
     (e : ∀ a b : ComplexGLProduct₃ N m, (∀ i, (a i).val.BlockTriangular id) → (∀ i, (b i).val.BlockTriangular id) → f (star a * b) = w (star a * b)) : f = w := by
   refine funext fun x => dense inj (fun _ _ => False) nofun (∏ i, ∏ k : Fin (N + 1), minor i (Fin.castLE k.is_le))

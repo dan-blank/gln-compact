@@ -17,8 +17,6 @@ def InWeakClosure₂ (G : Set H) (a : H) : Prop :=
 
 theorem InWeakClosure₂.of_mem (h : a ∈ G) : InWeakClosure₂ A G a := fun _ _ _ _ _ => ⟨a, Submodule.subset_span h, rfl⟩
 
-theorem InWeakClosure₂.mono (h : InWeakClosure₂ A G a) (le : G ⊆ G') : InWeakClosure₂ A G' a := fun _ _ _ _ ℓ => (h ℓ).imp fun _ => .imp_left (Submodule.span_mono le ·)
-
 theorem InWeakClosure₂.of_near [IsLocalRing A] [IsNoetherianRing A] (h : ∀ n : ℕ, ∃ b ∈ Submodule.span A G, a - b ∈ maximalIdeal A ^ n • (⊤ : Submodule A H)) :
     InWeakClosure₂ A G a := fun _ _ _ _ ℓ => by
   let M := (Submodule.span A G).map ℓ

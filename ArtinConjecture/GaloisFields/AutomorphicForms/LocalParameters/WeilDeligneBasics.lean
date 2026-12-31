@@ -37,14 +37,6 @@ theorem iso_tr {V U : WD x n} (h : V.Iso U) (w : x.W) : V.tr w = U.tr w := by
   simp only [WD.tr]
   rw [e, Matrix.trace_mul_cycle, Units.inv_mul, one_mul]
 
-theorem iso_unr {V U : WD x n} (h : V.Iso U) (hV : V.Unr) : U.Unr := by
-  obtain ⟨X, h1, h2⟩ := h
-  obtain ⟨N0, i0⟩ := hV
-  have c : ∀ A B : LocalCorrespondence.Mat n, B * X.val = X.val * A → B = X.val * A * (X⁻¹).val := fun A B e => by
-    rw [← e, mul_assoc, Units.mul_inv, mul_one]
-  refine ⟨by rw [c _ _ h1, N0, mul_zero, zero_mul], ArtinGaloisProofs.UnramifiedTensorGaloisPlaces.inv_top fun w hw => ?_⟩
-  rw [c _ _ (h2 w), ArtinGaloisProofs.UnramifiedTensorGaloisPlaces.rho_zero i0 hw, mul_one, Units.mul_inv]
-
 theorem nrm_zero (z : ℂ) {w : x.W} (h : LocalCorrespondence.LF.deg w = 0) : LocalCorrespondence.LF.nrm z w = 1 := by
   simp [LocalCorrespondence.LF.nrm, h]
 

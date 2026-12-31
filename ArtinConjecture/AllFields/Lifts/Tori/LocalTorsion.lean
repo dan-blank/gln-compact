@@ -55,16 +55,6 @@ theorem mem_tor (hw : w ∈ S) {x} : x ∈ tor S w ↔ IsOfFinOrder x ∧ ∃ g 
   ⟨by rintro ⟨x, h, rfl⟩; exact ⟨MonoidHom.isOfFinOrder _ h, exists_loc x⟩,
     by rintro ⟨h, g, -, rfl⟩; exact ⟨_, (incl_inj hw).isOfFinOrder_iff.1 h, rfl⟩⟩
 
-theorem card_tor (hw : w ∈ S) : Nat.card (tor S w) = Nat.card (CommGroup.torsion (F.prime w).H) := card_map_of_injective (incl_inj hw)
-
-theorem card_tor' (hw : w ∈ S) (d : ¬ w.IsDeep F.G) :
-    ∃ o, Nat.card (tor S w) = p ^ o ∧ ∀ m, m ≤ o ↔ ∀ g ∈ w.D ⊓ F.G, (p : ℤ_[p]) ^ m ∣ eps p g - 1 := by
-  obtain ⟨z, o, e, ho, h⟩ := gen_prime (not_deep_place d)
-  refine ⟨o, by rw [card_tor hw, ← e, Nat.card_zpowers, ho], fun m => (h m).trans ⟨fun h g k => ?_, fun h g k => ?_⟩⟩
-  · have k := Fld.Lev.mover_conj_mem.2 k
-    simpa only [map_mul, map_inv, mul_inv_cancel_comm] using h ⟨_, k.2⟩ k.1
-  · simpa only [map_mul, map_inv, inv_mul_cancel_comm] using h ((F.mover w)⁻¹ * g * F.mover w) (Fld.Lev.mover_conj_mem.1 (by simpa [mul_assoc] using k))
-
 theorem inertia_mem (hw : w ∈ S) (t : w ∉ pPlaces p) (d : ¬ w.IsDeep F.G) (h : g ∈ w.I ⊓ F.G) : S.loc w g ∈ tor S w := by
   obtain ⟨c, m, -, -, z, -⟩ := F.exists_cyc
   obtain ⟨f, e⟩ := S.mem_homs_iff.1 (m S)
@@ -82,13 +72,6 @@ theorem inertia_mem (hw : w ∈ S) (t : w ∉ pPlaces p) (d : ¬ w.IsDeep F.G) (
   refine ⟨o.lc ⟨g, h.2⟩, (k _).2 (funext fun i => ?_), rfl⟩
   obtain ⟨y, hy⟩ := hb ⟨_, toAdd_hom_mem_Ch ((IsFiniteZpModule.coord i).comp q).toMonoidHom⟩
   exact congr($(hy).1 _).symm.trans (mul_eq_zero_of_right y this)
-
-theorem loc_mem (hw : w ∈ S) (t : w ∉ pPlaces p) (d : ¬ w.IsDeep F.G) (f : w.IsFrob F.G φ) {N : Subgroup S.H} (c : IsClosed (N : Set S.H))
-    (a : tor S w ≤ N) (b : S.loc w φ ∈ N) (h : g ∈ w.D ⊓ F.G) : S.loc w g ∈ N := by
-  obtain ⟨g, k, rfl⟩ := f.D_le (H := (N.comap (S.locHom w).toMonoidHom).map (Subgroup.subtype _))
-    ((w.isClosed_D.inter F.K.isClosed).isClosedMap_subtype_val _ (c.preimage (S.locHom w).continuous))
-    (fun g h => ⟨⟨g, w.I_le_D h.1, h.2⟩, a (inertia_mem hw t d h), rfl⟩) ⟨⟨φ, f.mem_D, f.1⟩, b, rfl⟩ h
-  exact k
 
 theorem tau_char (t : w ∉ pPlaces p) (d : ¬ w.IsDeep F.G) (h : w.IsTau F.G τ) : ∃ y ∈ DiscreteCohomology.Z1 (tr F p) w.D, y ⟨τ, h.1.2⟩ = 1 := by
   obtain ⟨φ, f⟩ := w.exists_isFrob F.K
@@ -126,44 +109,5 @@ theorem tor_tau (hw : w ∈ S) (t : w ∉ pPlaces p) (d : ¬ w.IsDeep F.G) (h : 
   obtain ⟨b, e⟩ := exists_pow_eq_self_of_coprime (x := z) (ho ▸ ((ZMod.isUnit_iff_coprime a p).1 (.of_mul_eq_one _ one)).pow_right o)
   rw [tor, ← hz, MonoidHom.map_zpowers, zpowers_le, ← e, k, map_pow]
   exact npow_mem_zpowers _ b
-
-theorem unit_eq_one (hS : S.Ample) (f1 : F.F1) {a} (ha : a ∈ S.U) (o : IsOfFinOrder a) (z : ∀ v : S.primes, v.1.place ∈ pPlaces p → S.proj v a = 1) :
-    a = 1 := by
-  obtain ⟨w, hw, -⟩ := hS.witness
-  replace hw := E.P_subset hw
-  have wild {w} (h : w ∈ pPlaces p) : w ∈ S ∧ (F.prime w).place ∈ pPlaces p := ⟨S.isLevel.2 h, by simpa [← F.mover_smul]⟩
-  have s : Surjective S.art := art_surjective_iff_homs_eq_zero.2 fun η m z => by
-    obtain ⟨c, rfl⟩ := hS.l η m (fun w a _ => z w a) fun w h => ⟨0, fun g k => by rw [z w (wild h).1 g k, zero_mul]⟩
-    obtain ⟨g, hg, ne⟩ := f1 w hw
-    rw [show c = 0 from (mul_eq_zero.1 (z _ (wild hw).1 g hg)).resolve_right ne, zero_smul]
-  have rq : root S ^ F.q = 1 := S.ext_proj fun v => rt_pow_q_eq_one v.1
-  have van {a w} (ha : a ∈ S.U) (hw : w ∈ S) (e : S.proj ⟨_, S.prime_mem_primes.2 hw⟩ a = 1) : BaseChange₃.Van (S.kummerClass a) w :=
-    van_of_prime (isKummer_kummerClass s ha).1.1 (F.prime_place _) ((van_kummerClass_iff_exists_pow_eq s ha ⟨_, S.prime_mem_primes.2 hw⟩).2 ⟨1, by rw [e, one_pow]⟩)
-  have step {a} (ha : a ∈ S.U) (o : IsOfFinOrder a) : ∃ k : ℕ, ∃ b ∈ S.U, b ^ p = root S ^ k * a := by
-    have r (k : ℕ) := pow_mem (root_mem (S := S)) k
-    have km (k : ℕ) g : S.kummerClass (root S ^ k * a) g = k * F.σ g + S.kummerClass a g := by
-      rw [kummerClass_mul s (r k) ha, kummerClass_pow₂ s root_mem, rel_root.kum_eq_of_rel s root_mem]; simp
-    obtain ⟨c, e⟩ := hS.l _ (isKummer_kummerClass s ha).1
-      (fun w hw k => van ha hw (free_deep (F.mover_smul w ▸ k.smul (F.mover_mem w)) _ ((S.proj _).toMonoidHom.isOfFinOrder o))) fun w h => by
-        let v : S.primes := ⟨_, S.prime_mem_primes.2 (wild h).1⟩
-        obtain ⟨k, e : S.proj v (root S) ^ k = (S.proj v a)⁻¹⟩ := (isOfFinOrder_rt _).mem_powers_iff_mem_zpowers.2
-          ((torsion_witness (f1 _ (wild h).2)).le ((S.proj v).toMonoidHom.isOfFinOrder o).inv)
-        exact ⟨-k, fun g hg => by
-          linear_combination van (mul_mem (r k) ha) (wild h).1 (by rw [map_mul, map_pow, e, inv_mul_cancel]) g hg - km k g⟩
-    exact ⟨(-c).val, (kummerClass_eq_zero_iff s (mul_mem (r _) ha)).1 (funext fun g => by simp [km, e])⟩
-  have fr : IsOfFinOrder (root S) := isOfFinOrder_iff_pow_eq_one.2 ⟨_, (one_lt_q F).le, rq⟩
-  obtain ⟨k, rfl⟩ := fr.mem_powers_iff_mem_zpowers.2 (mem_zpowers_of_chars (x := a) fr fun n χ c z => by
-    have (m : ℕ) : ∀ a ∈ S.U, IsOfFinOrder a → (p : ZMod (p ^ n)) ^ m ∣ χ a := by
-      induction m with
-      | zero => simp
-      | succ m ih =>
-        intro a ha o
-        obtain ⟨k, b, hb, e⟩ := step ha o
-        have := mul_dvd_mul_left (p : ZMod (p ^ n)) (ih b hb (.of_pow (e ▸ fr.pow.mul o) hp.1.ne_zero))
-        rwa [← pow_succ', ← additiveCharacter_pow c, e, additiveCharacter_mul c, additiveCharacter_pow c, z, mul_zero, zero_add] at this
-    simpa only [← Nat.cast_pow, ZMod.natCast_self, zero_dvd_iff] using this n a ha o)
-  obtain ⟨k, rfl⟩ := orderOf_rootOfUnity (not_deep (f1 _ (wild hw).2)) ▸ orderOf_dvd_of_pow_eq_one (x := rt (F.prime w)) (n := k)
-    (z ⟨_, S.prime_mem_primes.2 (wild hw).1⟩ (wild hw).2)
-  simp only [pow_mul, rq, one_pow]
 
 end ArtinAllFields.GaloisLifts.LocalTorusTorsion

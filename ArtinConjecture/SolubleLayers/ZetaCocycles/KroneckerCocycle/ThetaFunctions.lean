@@ -12,10 +12,6 @@ theorem IsPol.finrank_smul (h : IsPol L H) {m : ℕ} (hm : m ≠ 0) :
 
 theorem IsPol.ne_bot (h : IsPol L H) : theta L H ≠ ⊥ := Th.ne_bot h
 
-theorem IsPol.irreducible (h : IsPol L H) {S : Submodule ℂ ((J → ℂ) → ℂ)} (hS : S ≤ theta L H) (h0 : S ≠ ⊥)
-    (hs : ∀ a, (∀ b ∈ L, ∃ m : ℤ, (herm H a b).im = m) → ∀ θ ∈ S, shift H a θ ∈ S) : S = theta L H := 
-  Th.irreducible h hS h0 fun a ha => hs a (Th.mem_dual.1 ha)
-
 theorem IsPol.exists_ne_zero (h : IsPol L H) (z : J → ℂ) : ∃ θ ∈ theta L H, θ z ≠ 0 := Th.exists_ne_zero h z
 
 theorem IsPol.mul_eq (h : IsPol L H) : theta L (4 • H) * theta L (4 • H) = theta L (8 • H) := by

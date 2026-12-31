@@ -18,9 +18,6 @@ def alternatingTsum {ι L : Type} [TopologicalSpace V] [IsTopologicalAddGroup V]
       show ∑' l, (S l) w = 0
       simp only [(S _).map_eq_zero_of_eq w h hij, tsum_zero] }
 
-lemma alternatingTsum_apply {ι L : Type} [TopologicalSpace V] [IsTopologicalAddGroup V] [ContinuousConstSMul ℝ V] [T2Space V]
-    (S : L → M [⋀^ι]→ₗ[ℝ] V) (hS : ∀ w, Summable fun l => S l w) (w : ι → M) : alternatingTsum S hS w = ∑' l, S l w := rfl
-
 lemma alt_zero {ι : Type} [Fintype ι] [DecidableEq ι] (F : MultilinearMap ℝ (fun _ : ι => M) V) (r : M)
     (hF : ∀ w : ι → M, ∀ j, w j = r → F w = 0) (w : ι → M) (j : ι) (hw : w j = r) :
     MultilinearMap.alternatization F w = 0 := by
@@ -57,9 +54,6 @@ def insertRight {ι κ : Type} [DecidableEq ι] [DecidableEq κ] (A : M [⋀^(ι
     A.map_eq_zero_of_eq _ (show Sum.elim c (fun k => f (v k)) (.inr i) = Sum.elim c (fun k => f (v k)) (.inr j) by
       simp [h]) (fun e => hij (Sum.inr_injective e))
 
-lemma insertRight_apply {ι κ : Type} [DecidableEq ι] [DecidableEq κ] (A : M [⋀^(ι ⊕ κ)]→ₗ[ℝ] V) (c : ι → M) (f : M' →ₗ[ℝ] M)
-    (v : κ → M') : insertRight A c f v = A (Sum.elim c fun k => f (v k)) := rfl
-
 def insertLeft {ι κ : Type} [DecidableEq ι] [DecidableEq κ] (A : M [⋀^(ι ⊕ κ)]→ₗ[ℝ] V) (c : κ → M) (f : M' →ₗ[ℝ] M) :
     M' [⋀^ι]→ₗ[ℝ] V where
   toFun v := A (Sum.elim (fun k => f (v k)) c)
@@ -70,9 +64,6 @@ def insertLeft {ι κ : Type} [DecidableEq ι] [DecidableEq κ] (A : M [⋀^(ι 
   map_eq_zero_of_eq' v i j h hij :=
     A.map_eq_zero_of_eq _ (show Sum.elim (fun k => f (v k)) c (.inl i) = Sum.elim (fun k => f (v k)) c (.inl j) by
       simp [h]) (fun e => hij (Sum.inl_injective e))
-
-lemma insertLeft_apply {ι κ : Type} [DecidableEq ι] [DecidableEq κ] (A : M [⋀^(ι ⊕ κ)]→ₗ[ℝ] V) (c : κ → M) (f : M' →ₗ[ℝ] M)
-    (v : ι → M') : insertLeft A c f v = A (Sum.elim (fun k => f (v k)) c) := rfl
 
 end gen
 

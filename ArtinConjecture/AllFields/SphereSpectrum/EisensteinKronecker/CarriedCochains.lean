@@ -31,9 +31,6 @@ theorem prism_nat {V V' U U' : Type} {f f' : V' → V} {e e' : U' → U} {a : U'
     (h' : ∀ x, f' (a x) = g (e' x)) (c : List V → N) (s) : prism f f' c (List.map a s) = prism e e' (fun t => c (t.map g)) s := by
   induction s generalizing c <;> simp [prism, *, comp_def]
 
-theorem prism_ap {V V' T : Type} (f g : V' → V) (c : List V → T → N) (s m) : prism f g c s m = prism f g (c · m) s :=
-  map_prism (Pi.evalAddMonoidHom _ m) f g c s
-
 theorem prism_zero {V V' : Type} {f g : V' → V} {c : List V → N} {s : List V'}
     (h : ∀ t : List V, (∀ i ∈ t, ∃ x ∈ s, i = f x ∨ i = g x) → t.length = s.length + 1 → c t = 0) : prism f g c s = 0 :=
   prism_mem (S := (⊥ : AddSubgroup N)) h

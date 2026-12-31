@@ -42,28 +42,11 @@ def slice (n r : ℕ) (Φ : Matrix (Fin n) (Fin n) Q.x.K → ℂ) (t : ℤ) (W' 
   LocalCorrespondence.iwasawaIntegral₂ Q.Dx fun a : Q.x.G r => ∫ b : Tri r → Q.x.K,
     LocalCorrespondence.ev (fun a' : Q.x.G r => if ‖a'.val.det‖ = (Q.x.q : ℝ) ^ t then Q.InertSliceIntegral n r Φ a' * W' a' * Q.absDetPow a' s else 0)
       (Q.uK b * a.val) ∂Measure.pi fun _ => Q.Dx.dx
-def IsSliceWhittakerSum (n r' : ℕ) (Φ : Matrix (Fin n) (Fin n) Q.x.K → ℂ) (σ' : LocalCorrespondence.Irr Q.x (r' + 1)) (s J : ℂ) : Prop :=
-  ∃ Wt : ℤ → Q.x.G (r' + 1) → ℂ, (∀ t, Wt t ∈ σ'.Wh Q.Dx.ψ⁻¹ ∧
-    ∀ W' ∈ σ'.Wh Q.Dx.ψ⁻¹, Q.kirillovProduct₂ W' (Wt t) = Q.slice n (r' + 1) Φ t W' s) ∧ HasSum (fun t => conj (Wt t 1)) J
-def KirillovPositiveInvariant {r' : ℕ} (σ' : LocalCorrespondence.Irr Q.x (r' + 1)) : Prop :=
-  σ'.Generic ∧ (∀ W ∈ σ'.Wh Q.Dx.ψ⁻¹, W ≠ 0 → 0 < (Q.kirillovProduct₂ W W).re) ∧
-    ∀ g, ∀ W ∈ σ'.Wh Q.Dx.ψ⁻¹, ∀ W₁ ∈ σ'.Wh Q.Dx.ψ⁻¹, Q.kirillovProduct₂ (Q.tr g W) (Q.tr g W₁) = Q.kirillovProduct₂ W W₁
-def conjugateGL (g : Q.x.G n) : Q.x.G n := Matrix.GeneralLinearGroup.map Q.σ.toRingHom g
-def IsCDual {r : ℕ} (σ σs : LocalCorrespondence.Irr Q.x r) : Prop :=
-  ∃ B : σ.V →ₗ[ℂ] σs.V →ₗ[ℂ] ℂ, B ≠ 0 ∧ ∀ g a b, B (σ.π g a) (σs.π (Q.conjugateGL g) b) = B a b
 def flickerIntegral {r' : ℕ} (W' : Q.x.G (r' + 1) → ℂ) (Fs : (Fin (r' + 1) → Q.y.K) → ℂ) (z : ℂ) : ℂ :=
   LocalCorrespondence.iwasawaIntegral₂ Q.Dy fun h : Q.y.G (r' + 1) => LocalCorrespondence.ev W' (Q.up h.val) * Fs (h.val (Fin.last r')) *
     ((‖Q.e.f h.val.det‖ : ℝ) : ℂ) ^ (z / 2)
 def dualFlickerIntegral {r' : ℕ} (W' : Q.x.G (r' + 1) → ℂ) (Fs : (Fin (r' + 1) → Q.y.K) → ℂ) (z : ℂ) : ℂ :=
   Q.flickerIntegral (LocalCorrespondence.tilde W') (LocalCorrespondence.hat Q.Dy Fs) z
-def AsI {r' : ℕ} (σ' : LocalCorrespondence.Irr Q.x (r' + 1)) : Set ((ℂ → ℂ) × (ℂ → ℂ)) :=
-  {Ψ | ∃ W' ∈ σ'.Wh Q.Dx.ψ⁻¹, ∃ Fs : (Fin (r' + 1) → Q.y.K) → ℂ, IsLocallyConstant Fs ∧ HasCompactSupport Fs ∧
-    Ψ = (Q.flickerIntegral W' Fs, Q.dualFlickerIntegral W' Fs)}
-def LAs {r' : ℕ} (σ' : LocalCorrespondence.Irr Q.x (r' + 1)) (z : ℂ) : ℂ :=
-  if h : ∃ P Pd ε : ℂ → ℂ, LocalCorrespondence.HasLocalFactors Q.y (Q.AsI σ') P Pd ε ∧ IsNormalizedLocalFactors Q.y P Pd ε then 1 / h.choose z else 0
-def gamAs {r' : ℕ} (σ' : LocalCorrespondence.Irr Q.x (r' + 1)) (z : ℂ) : ℂ :=
-  if h : ∃ P Pd ε : ℂ → ℂ, LocalCorrespondence.HasLocalFactors Q.y (Q.AsI σ') P Pd ε ∧ IsNormalizedLocalFactors Q.y P Pd ε then
-    h.choose_spec.choose_spec.choose z * h.choose z / h.choose_spec.choose (1 - z) else 0
 def Lam (εf : LocalCorrespondence.EpsilonFactorFunction) (lam : ℂ) : Prop :=
   ∃ (D' : LocalCorrespondence.Ms Q.x) (U : LocalCorrespondence.WD Q.y 2) (V : LocalCorrespondence.WD Q.x 1), (∀ b, D'.ψ b = Q.Dy.ψ (Q.e.tr b)) ∧
     (∀ w, V.ρ w = 1) ∧ V.N = 0 ∧ LocalCorrespondence.WD.IsInd (fun _ : Unit => Q.e) (fun _ => V) U ∧
@@ -101,30 +84,14 @@ attribute [instance] Fam.top Fam.cpt Fam.ms
 
 namespace QL
 variable (Q : QL G) {n : ℕ}
-def nLow (n r l : ℕ) (X : Fin l × Fin r → Q.x.K) : Matrix (Fin n) (Fin n) Q.x.K := of fun i c =>
-  if i = c then 1 else if h : r ≤ i.val ∧ i.val < r + l ∧ c.val < r then X (⟨i.val - r, by omega⟩, ⟨c.val, h.2.2⟩) else 0
 def nRow (n r j : ℕ) (x : Fin r → Q.x.K) : Matrix (Fin n) (Fin n) Q.x.K := of fun i c =>
   if i = c then 1 else if h : i.val + 1 = j ∧ c.val < r then x ⟨c.val, h.2⟩ else 0
 def nCol (n r j : ℕ) (z : Fin r → Q.x.K) : Matrix (Fin n) (Fin n) Q.x.K := of fun i c =>
   if i = c then 1 else if h : c.val = j ∧ i.val < r then z ⟨i.val, h.2⟩ else 0
-def LowerUnipotentWhittakerIntegral (n r j : ℕ) (W : Q.x.G n → ℂ) : ℂ :=
-  ∫ X : Fin (j - r) × Fin r → Q.x.K, LocalCorrespondence.ev W (Q.nLow n r (j - r) X) ∂Measure.pi fun _ => Q.Dx.dx
-def trM (M : Matrix (Fin n) (Fin n) Q.x.K) (W : Q.x.G n → ℂ) : Q.x.G n → ℂ := fun g => LocalCorrespondence.ev W (g.val * M)
 def ww (n r : ℕ) : Matrix (Fin n) (Fin n) Q.x.K := of fun i c =>
   if n - r ≤ i.val then (if i.val = c.val + (n - r) then 1 else 0) else (if c.val = i.val + r then 1 else 0)
 end QL
 
 open QL
 
-def LAsSplit {x : LocalCorrespondence.LF} (D : LocalCorrespondence.Ms x) {r : ℕ} (σw σwb : LocalCorrespondence.Irr x r) (s : ℂ) : ℂ :=
-  if h : ∃ P Pd ε : ℂ → ℂ, LocalCorrespondence.HasLocalLAndEpsilonFactors D σw σwb P Pd ε ∧ IsNormalizedLocalFactors x P Pd ε then 1 / h.choose s else 0
-def gamAsSplit {x : LocalCorrespondence.LF} (D : LocalCorrespondence.Ms x) {r : ℕ} (σw σwb : LocalCorrespondence.Irr x r) (s : ℂ) : ℂ := rankinSelbergGamma D σw σwb s
-
-namespace QL
-variable (Q : QL G)
-def ExtEta (χ : Q.x.Kˣ →* ℂˣ) : Prop := ∀ a : Q.y.Kˣ, (χ (Units.map Q.e.f.toMonoidHom a) : ℂ) =
-  if ∃ b : Q.x.K, b * Q.σ b = Q.e.f a then 1 else -1
-def LAsMinus {r' : ℕ} (σ : LocalCorrespondence.Irr Q.x (r' + 1)) (χ : Q.x.Kˣ →* ℂˣ) (σχ : LocalCorrespondence.Irr Q.x (r' + 1)) (s : ℂ) : ℂ :=
-  if Q.ExtEta χ ∧ σ.IsDetCharacterTwist χ σχ then Q.LAs σχ s else 0
-end QL
 end ArtinGalois.EllipticWhittakerLocal

@@ -79,13 +79,6 @@ theorem cd (i : (ArtinGalois.ArchimedeanStandardDatum.A0 E n).I) : IsLinearCompa
   · simpa only [inv_inv] using kc1 i a b
   · simpa only [inv_inv] using kc2 i a b
 def yS (S : Finset (ArtinGalois.ArchimedeanStandardDatum.A0 E n).I) (k : CasimirFiniteness.ArchimedeanMaximalCompact₃ E (n + 1)) : (ArtinGalois.ArchimedeanStandardDatum.A0 E n).ArchGeneralLinear := fun i => if i ∈ S then kc k i else 1
-theorem partialProduct_empty₂ (k : CasimirFiniteness.ArchimedeanMaximalCompact₃ E (n + 1)) : yS ∅ k = 1 := funext fun i => by simp [yS]
-theorem partialProduct_insert₂ {S : Finset (ArtinGalois.ArchimedeanStandardDatum.A0 E n).I} {i : (ArtinGalois.ArchimedeanStandardDatum.A0 E n).I} (hi : i ∉ S) (k : CasimirFiniteness.ArchimedeanMaximalCompact₃ E (n + 1)) :
-    yS (insert i S) k = yS S k * Pi.mulSingle i (kc k i) := by
-  funext j
-  by_cases e : j = i
-  · subst e; simp [yS, hi]
-  · simp [yS, e]
 theorem j1_univ (d : ArtinGalois.ArchimedeanStandardDatum.LatticeDatumChoices₃ E n) (k : CasimirFiniteness.ArchimedeanMaximalCompact₃ E (n + 1)) : UnitaryBaseChange.Glob.j1 d.g (yS Finset.univ k) = k.1 := by
   apply (ArtinGalois.ArchimedeanStandardDatum.eH E n).injective
   refine ((ArtinGalois.ArchimedeanStandardDatum.eH E n).apply_symm_apply _).trans ?_

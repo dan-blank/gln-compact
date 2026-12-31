@@ -6,33 +6,6 @@ open Z.K
 open scoped Classical
 variable {p : ℕ} [Fact p.Prime] (ι : ℂ →+* ℂ_[p])
 
-open Polynomial in
-theorem denseRange : DenseRange ι := by
-  refine dense_closure.1 ((UniformSpace.Completion.denseRange_coe (α := PadicAlgCl p)).mono (Set.range_subset_iff.2 fun x => ?_))
-  obtain ⟨f, m, e⟩ : IsIntegral ℚ_[p] (x : ℂ_[p]) := (Algebra.IsIntegral.isIntegral x).algebraMap
-  generalize (x : ℂ_[p]) = x at e
-  refine Metric.mem_closure_range_iff.2 fun r r0 => ?_
-  by_contra! h
-  have big (g : ℂ[X]) (m : g.Monic) : r ^ g.natDegree ≤ ‖g.eval₂ ι x‖ := by
-    conv_rhs => rw [(IsAlgClosed.splits g).eq_prod_roots_of_monic m]
-    rw [(IsAlgClosed.splits g).natDegree_eq_card_roots]
-    induction g.roots using Multiset.induction with
-    | empty => simp
-    | cons a s ih => simpa [pow_succ', dist_eq_norm] using mul_le_mul (h a) ih (by positivity) (by positivity)
-  have all (n) (c : Fin n → ℚ_[p]) : r ^ n ≤ ‖x ^ n + ∑ i, algebraMap _ _ (c i) * x ^ i.1‖ := by
-    refine (DenseRange.piMap fun _ : Fin n => Padic.denseRange_ratCast p).induction_on c (isClosed_le (by fun_prop) (by fun_prop)) fun c => ?_
-    have d := degree_sum_fin_lt fun i => (c i : ℂ)
-    have := big _ (monic_X_pow_add d)
-    rw [natDegree_add_eq_left_of_degree_lt (by rwa [degree_X_pow])] at this
-    simpa [eval₂_finset_sum] using this
-  rw [m.as_sum] at e
-  exact (pow_pos r0 _).not_ge ((all f.natDegree (f.coeff ·)).trans (by simpa [eval₂_finset_sum, Finset.sum_range] using e))
-
-theorem exists_round {r : ℝ} (r0 : 0 < r) : ∃ g : ℂ_[p] → ℂ, IsLocallyConstant g ∧ ∀ x, ‖x - ι (g x)‖ ≤ r :=
-  ⟨fun x => Classical.epsilon (ι · ∈ Metric.ball x r), (IsLocallyConstant.iff_eventually_eq _).2 fun x =>
-    eventually_of_mem (Metric.ball_mem_nhds x r0) fun y m => by rw [IsUltrametricDist.ball_eq_of_mem m],
-    fun x => (mem_ball_iff_norm'.1 (Classical.epsilon_spec ((denseRange ι).mem_nhds (Metric.ball_mem_nhds x r0)))).le⟩
-
 variable {ι} {k : Type} [Field k] [NumberField k] {Φ : Finset (k →+* ℂ)} {S T : Set (Pl k)}
 
 theorem norm_eq {w : Pl k} {y : w.adicCompletion k} (h : y ≠ 0) : ∃ n : ℤ, ‖y‖ = (w.asIdeal.absNorm : ℝ) ^ n := by

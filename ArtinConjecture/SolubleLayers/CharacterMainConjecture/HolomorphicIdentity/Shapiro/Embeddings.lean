@@ -51,14 +51,6 @@ theorem mem_embeddings_conj_mul_iff : g ∈ F.embeddingsOver₂ (Qb.conj * τ) �
 theorem mul_loc (s) : g * B.loc g s = B.loc 1 s * g := by
   have := B.loc_mul_left (g := 1) (h := g) (s := s); rw [one_mul] at this; simp [this, mul_assoc]
 
-theorem mem_places {X : Set GQ} : B.inducedPlace g ∈ Z.placesOf B.ι X ↔ ∃ s, B.loc 1 s * g ∈ X := by
-  simp [B.placesOf_eq, B.inducedPlace_eq_iff, mul_loc]
-
-theorem loc_E (s) : B.loc 1 s * g ∈ B.E ↔ g ∈ B.E :=
-  B.E.toSubgroup.mul_mem_cancel_left (B.split _ (B.char_inducedPlace 1) ((B.mem_D_inducedPlace 1).2 ⟨s, rfl⟩))
-
-theorem mem_P : B.inducedPlace g ∈ B.P false ↔ g ∈ B.E := by simp [Z.Base.P, mem_places, Z.Base.type, loc_E]
-
 variable (F) in
 theorem induces₀ : F.Induces F.τ₀ := ⟨1, one_mem _, by simpa using F.v_mem⟩
 
@@ -69,18 +61,6 @@ theorem exists_v : ∃ g, B.inducedPlace g = F.v ∧ F.embeddingsOver₂ τ = F.
   obtain ⟨κ, m, h⟩ := ind
   rw [B.placesOf_eq, Set.image_singleton, Set.mem_singleton_iff] at h
   exact ⟨τ * κ, by simp [B.inducedPlace_mul, ← h], Set.ext fun g => (F.k.toSubgroup.mul_mem_cancel_left (y := τ⁻¹ * g) (F.k.inv_mem m)).symm⟩
-
-theorem near_iff : (∃ s, B.loc 1 s * g ∈ F.embeddingsOver₂ τ) ↔ ∃ κ ∈ F.k, κ⁻¹ • F.v = B.inducedPlace g := by
-  obtain ⟨x, a, e⟩ := exists_v ind
-  rw [← mem_places, e, B.placesOf_eq, Set.mem_image, (mul_left_surjective x).exists]; simp [Z.Flip.embeddingsOver₂, B.inducedPlace_mul, a]
-
-theorem em_E (h : g ∈ em F τ b) : g ∈ B.E ↔ b := by
-  have : ∀ g ∈ F.embeddingsOver₂ τ, g ∈ B.E := fun g h => by
-    obtain ⟨s, m⟩ := (near_iff (induces₀ F)).2 ((near_iff ind).1 (mem_places.1 ((B.placesOf_eq _).ge ⟨g, h, rfl⟩)))
-    simpa [loc_E] using mul_mem F.τ₀_mem (F.le_E m)
-  cases b
-  · exact iff_of_false (fun m => B.imaginary ((mul_mem_cancel_left m).1 (this _ (mem_embeddings_conj_mul_iff.1 h)))) nofun
-  · simp [this g h]
 
 theorem em_over : 0 < Z.resDeg F.k F.v ∧ (∃ s : Γ p, ¬ P.Over (Z.resDeg F.k F.v) s 0) ∧
     ∀ {b g}, g ∈ em F τ b → ∀ s, B.loc 1 s * g ∈ em F τ b ↔ P.Over (Z.resDeg F.k F.v) s 0 := by
@@ -99,27 +79,5 @@ theorem em_over : 0 < Z.resDeg F.k F.v ∧ (∃ s : Γ p, ¬ P.Over (Z.resDeg F.
 
 theorem loc_mem (h : g ∈ em F τ b) (s) : B.loc g s ∈ F.k ↔ P.Over (Z.resDeg F.k F.v) s 0 := by
   rw [← (em_over ind).2.2 h, ← mul_loc, mul_mem_embeddings_iff_mem_k h]
-
-theorem mem_type (h : g ∈ B.E ↔ b) : g ∈ F.type τ ↔ (g ∈ em F τ b ↔ b = false) := by
-  have := em_E (g := g) (b := false) ind
-  cases b <;> simp_all [Z.Flip.type, Z.Base.type, em]
-
-theorem mem_conn : B.inducedPlace g ∈ (Typ.flip F τ).conn ↔ g ∈ B.E ∨ ∃ s, B.loc 1 s * g ∈ em F τ false := by
-  by_cases h : g ∈ B.E
-  · refine iff_of_true ?_ (.inl h)
-    by_cases m : g ∈ em F τ true
-    · obtain ⟨-, ⟨s, n⟩, k⟩ := em_over ind
-      exact mem_places.2 ⟨s, (mem_type (b := true) ind (by simp [loc_E, h])).2 (by simp [k m, n])⟩
-    · exact (B.placesOf_eq _).ge ⟨g, (mem_type (b := true) ind (by simp [h])).2 (by simp [m]), rfl⟩
-  · rw [or_iff_right h]
-    exact mem_places.trans (exists_congr fun s => (mem_type (b := false) ind (by simp [loc_E, h])).trans (by simp))
-
-theorem conn_eq : (Typ.flip F τ).conn = B.P false ∪ F.mixed := by
-  ext v
-  obtain ⟨g, rfl⟩ | n := _root_.em (∃ g, B.inducedPlace g = v); swap
-  · simp [Typ.conn, Z.Base.P, Z.Flip.mixed, B.placesOf_eq, not_exists.1 n]
-  have : (∃ s, B.loc 1 s * g ∈ F.embeddingsOver₂ F.τ₀) → g ∈ B.E := fun ⟨s, h⟩ => (loc_E s).1 ((em_E (b := true) (induces₀ F) h).2 rfl)
-  simp only [mem_conn ind, Set.mem_union, mem_P, Z.Flip.mixed, mem_places, exists_or, em, cond_false, mem_embeddings_conj_mul_iff, mul_assoc]
-  rw [← or_assoc, or_iff_left_of_imp this, near_iff ind, near_iff (induces₀ F)]
 
 end ArtinSoluble.C.Mix.HolomorphicIdentity.Shapiro₂

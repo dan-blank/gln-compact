@@ -59,10 +59,6 @@ def lawMeasure (E : WeierstrassCurve K) : (ℝ → ℝ) → ℝ :=
   if ¬ HasCMOver E (AlgebraicClosure K) then satoTate
   else if HasCMOver E K then uniform else halfUniformHalfDirac
 
-def SatoTateNonCM : Prop :=
-  ∀ (E : WeierstrassCurve K) [E.IsElliptic], ¬ HasCMOver E (AlgebraicClosure K) →
-    Equidistributed E satoTate
-
 def CMLawSplit : Prop :=
   ∀ (E : WeierstrassCurve K) [E.IsElliptic], HasCMOver E K → Equidistributed E uniform
 
@@ -72,8 +68,5 @@ def CMLawNonsplit : Prop :=
 
 def SatoTateLaw : Prop :=
   ∀ (E : WeierstrassCurve K) [E.IsElliptic], Equidistributed E (lawMeasure E)
-
-def SatoTateLawAll : Prop :=
-  ∀ (K : Type) [Field K] [NumberField K], SatoTateLaw (K := K)
 
 end ArtinAllFieldsProofs.ST

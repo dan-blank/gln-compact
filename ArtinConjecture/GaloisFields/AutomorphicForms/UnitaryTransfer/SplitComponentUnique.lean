@@ -11,8 +11,6 @@ open AdelicSymplecticBasics (Pl)
 open AutomorphicComparison (Rp GLv)
 open AutomorphyLiftingStatement (conjPlace)
 
-theorem repIso_refl₃ {H : Type} [Group H] (ρ : Rp H) : AutomorphicRepresentationsGL.IsIsomorphicRep ρ ρ := ⟨LinearEquiv.refl ℂ _, fun _ _ => rfl⟩
-
 theorem repIso_symm_of_repIso {H : Type} [Group H] {ρ ρ' : Rp H} (h : AutomorphicRepresentationsGL.IsIsomorphicRep ρ ρ') : AutomorphicRepresentationsGL.IsIsomorphicRep ρ' ρ := by
   obtain ⟨e, he⟩ := h
   refine ⟨e.symm, fun g y => ?_⟩

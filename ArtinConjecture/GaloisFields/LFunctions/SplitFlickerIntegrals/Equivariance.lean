@@ -26,9 +26,6 @@ theorem val_embeddingPreimage_matrix_apply (g : Q.x.G r) (i j : Fin r) : (pG Q g
 theorem det_embeddingPreimage_matrix (g : Q.x.G r) : (pG Q g).val.det = pe Q g.val.det := ((pe Q).map_det g.val).symm
 theorem inv_pG_eq_pG_inv (g : Q.x.G r) : (pG Q g)⁻¹ = pG Q g⁻¹ :=
   (map_inv (Matrix.GeneralLinearGroup.map (n := Fin r) (pe Q)) g).symm
-theorem pv_vecMul_eq_vecMul_pG (v : Fin r → Q.x.K) (g : Q.x.G r) : pv Q (v ᵥ* g.val) = pv Q v ᵥ* (pG Q g).val := by
-  funext j; simp [pv, vecMul, dotProduct, val_embeddingPreimage_matrix_apply, map_sum, map_mul]
-
 theorem lowerRightUnitriangular_mul_upperLeftBlockEmbed_comm (u : QL.Tri (n - r) → Q.x.K) (a : Matrix (Fin r) (Fin r) Q.x.K) :
     Q.lrU n r u * upperLeftBlockEmbed n a = upperLeftBlockEmbed n a * Q.lrU n r u := by
   refine Matrix.ext fun i j => ?_

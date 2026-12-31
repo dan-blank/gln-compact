@@ -58,23 +58,6 @@ theorem exists_fixed {w : Place p} (h : Line D w) : ∃ (v : Place p) (τ φ : �
   · obtain ⟨τ, t1, t2⟩ := Place.tame_surjOn hg.1 1
     exact ⟨w, τ, φ, w.mem_prime_self _, h.deep.1, t1, t2, hφ, fun g a b => key h.deep t1 hφ (hg.split ⟨b, a⟩) b⟩
 
-theorem exists_τ : ∃ τ : Place p → 𝔾 p, ∀ w, Line D w → w.IsTau D.K (τ w) ∧ PadicInt.toZMod (w.tame (τ w)) = 1 ∧
-    ∀ g ∈ D.Kc, τ (g • w) = actτ D g (τ w) := by
-  let P (w : Place p) (t : 𝔾 p) := t ∈ w.I ∧ eps p t = 1 ∧ PadicInt.toZMod (w.tame t) = 1
-  have hK : ∀ g ∈ D.K, ∀ w t, P w t → P (g • w) (actτ D g t) := fun g hg w t ⟨a, b, c⟩ => by
-    simp [P, actτ_K D hg, a, b, c, w.tame_conj g b, D.eps_K g hg]
-  have hc : ∀ w t, P w t → P (D.c • w) (actτ D D.c t) := fun w t ⟨a, b, c⟩ => by
-    have h0 : w.tame 1 = 0 := by simpa using w.tame_mul 1 1
-    have h1 : w.tame t⁻¹ = -w.tame t := eq_neg_of_add_eq_zero_right (by simpa [b, h0] using (w.tame_mul t t⁻¹).symm)
-    simp [P, actτ, D.c_notMem_E, a, b, c, w.tame_conj (x := t⁻¹) D.c (by simp [b]), h1]
-  obtain ⟨F, hF⟩ := equivariant D.Kc (actτ D) (actτ_mul D) P fun g hg w t h => (D.mem_Kc.1 hg).elim (hK g · w t h) fun k => by
-    simpa only [← actτ_mul, ← mul_smul, mul_inv_cancel_left] using hc _ _ (hK _ k w t h)
-  refine ⟨F, fun w h => ?_⟩
-  obtain ⟨v, τ, φ, h1, h2, h3, h4, -, h5⟩ := exists_fixed D h
-  obtain ⟨⟨a, -, b⟩, c⟩ := hF v τ ⟨h3, Place.eps_eq_one_of_mem_I h2.not_mem_pPlaces h3, by simp [h4]⟩ (fun g a b => (h5 g a b).1) w h1
-  refine ⟨⟨⟨a, D.K_fixed _ (h.deep.1.toAbsoluteGalois_eq_one_of_mem_inertia a)⟩, fun _ _ => IsUnit.dvd ?_⟩, b, c⟩
-  rw [← IsLocalRing.notMem_maximalIdeal, ← PadicInt.ker_toZMod, RingHom.mem_ker, b]; exact one_ne_zero
-
 theorem line_of_probe (q : D.Probe) : Line D q.w := ⟨q.isDeep.deep, fun h => q.not_good (D.R_good h), .inl ⟨q, q.w.mem_prime_self _⟩⟩
 
 theorem frob_conj {w : Place p} {g φ} (hg : g ∈ D.F) (h : w.IsFrob D.K φ) : (g • w).IsFrob D.K (g * φ * g⁻¹) :=
@@ -97,42 +80,5 @@ theorem exists_φ : ∃ φ : Place p → 𝔾 p, (∀ w, Line D w → w.IsFrob D
   rw [← conj_mul, ← conj_inv, ← b _ (mul_mem (D.setting_le_conjugationFixedField (D.N_le_K hn)) D.conjugation_mem_conjugationFixedField), e1, e3, map_mul, D.eps_N hn, D.eps_c] at this
   have h0 : q.w.tame 1 = 0 := by simpa using q.w.tame_mul 1 1
   exact q.isDeep.moving.tame_injOn hI (one_mem _) ((self_eq_neg.1 (this.trans (by simp))).trans h0.symm)
-
-theorem exists_log : ∃ (k : ℕ) (ℓ : 𝔾 p → ZMod p), (∀ g ∈ D.K, ∀ h ∈ D.K, ℓ (g * h) = ℓ g + ℓ h) ∧
-    (∀ g ∈ D.K, (p : ℤ_[p]) ^ k ∣ eps p g - 1 ∧ (ℓ g = 0 ↔ (p : ℤ_[p]) ^ (k + 1) ∣ eps p g - 1)) ∧ ∃ g ∈ D.K1, ℓ g = 1 := by
-  obtain ⟨k, hk, x, hx, ne⟩ : ∃ k : ℕ, (∀ g ∈ D.K, (p : ℤ_[p]) ^ k ∣ eps p g - 1) ∧ ∃ g ∈ D.K, ¬ (p : ℤ_[p]) ^ (k + 1) ∣ eps p g - 1 := by
-    by_contra! h
-    have all : ∀ k : ℕ, ∀ g ∈ D.K, (p : ℤ_[p]) ^ k ∣ eps p g - 1 := Nat.rec (by simp) h
-    obtain ⟨y, hy⟩ := eps_surjective (TorusCoord.isUnit_two D.p_ne_two).unit
-    obtain ⟨n, hn, -, hU⟩ := D.K.toSubgroup.exists_pow_mem_of_index_ne_zero Subgroup.FiniteIndex.index_ne_zero y
-    have : (eps p (y ^ n) : ℤ_[p]) = 1 := PadicInt.ext_of_toZModPow.1 fun k => by
-      rw [← RingHom.sub_mem_ker_iff, PadicInt.ker_toZModPow, Ideal.mem_span_singleton]; exact all k _ hU
-    rw [map_pow, hy, Units.val_pow_eq_pow_val, IsUnit.unit_spec] at this
-    exact (Nat.one_lt_two_pow hn.ne').ne' (by exact_mod_cast this)
-  have p0 : (p : ℤ_[p]) ^ k ≠ 0 := pow_ne_zero _ (Nat.cast_ne_zero.2 hp.out.ne_zero)
-  obtain ⟨ℓ, mul, ker⟩ : ∃ ℓ : 𝔾 p → ZMod p, (∀ g ∈ D.K, ∀ h ∈ D.K, ℓ (g * h) = ℓ g + ℓ h) ∧
-      ∀ g ∈ D.K, ℓ g = 0 ↔ (p : ℤ_[p]) ^ (k + 1) ∣ eps p g - 1 := by
-    choose! a ha using hk
-    refine ⟨fun g => PadicInt.toZMod (a g), fun g hg h hh => ?_, fun g hg => ?_⟩
-    · have e := ha _ (mul_mem hg hh)
-      rw [map_mul, Units.val_mul] at e
-      have : a (g * h) = a g + eps p g * a h := mul_left_cancel₀ p0 (by linear_combination -e + ha g hg + (eps p g : ℤ_[p]) * ha h hh)
-      simp [this, D.eps_K g hg]
-    · rw [ha g hg, pow_succ, mul_dvd_mul_iff_left p0, ← Ideal.mem_span_singleton, ← PadicInt.maximalIdeal_eq_span_p, ← PadicInt.ker_toZMod]; rfl
-  refine ⟨k, ℓ, mul, fun g hg => ⟨hk g hg, ker g hg⟩, ?_⟩
-  let f : D.GK →* Multiplicative (ZMod p) := .mk' (fun g => .ofAdd (ℓ g)) fun g h => mul g g.2 h h.2
-  have hf : ∀ g : D.GK, ℓ g = (f g).toAdd := fun _ => rfl
-  rw [← ker x hx] at ne
-  lift x to D.GK using hx
-  have ha : (x : 𝔾 p) * x ∈ D.Kω := D.mem_Kω.2 ⟨(x * x).2, by simp⟩
-  have hσ := D.K_le_F D.σ_mem_K
-  have two : (2 : ZMod p) ≠ 0 := Ring.two_ne_zero (by rw [ZMod.ringChar_zmod_n]; exact D.p_ne_two)
-  obtain ⟨y, y1, y2⟩ : ∃ y : D.GK, (y : 𝔾 p) ∈ D.K1 ∧ ℓ y ≠ 0 := by
-    refine ⟨D.σK * (x * x) * D.σK⁻¹ * (x * x), D.mem_K1.2 ⟨mul_mem (D.conj_mem_Kω hσ ha) ha, ?_⟩, ?_⟩
-    · simp [D.rot_mul_Kω (D.conj_mem_Kω hσ ha) (D.K_le_F (D.Kω_le_K ha)), D.rot_conj hσ ha]
-    · convert mul_ne_zero two (mul_ne_zero two ne) using 1
-      simp only [hf, map_mul, map_inv, toAdd_mul, toAdd_inv]; ring
-  refine ⟨(y ^ (ℓ y)⁻¹.val : D.GK), pow_mem y1 _, ?_⟩
-  rw [hf, map_pow, toAdd_pow, ← hf, nsmul_eq_mul, ZMod.natCast_zmod_val, inv_mul_cancel₀ y2]
 
 end ArtinSoluble.G.MkFrame

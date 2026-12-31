@@ -87,9 +87,6 @@ theorem nz_iff (h : Φ.IsCo (cut n c)) (v : Φ.Valid) : IsNotCoboundary Φ n c �
   · rw [Sys.hom_ext (f := Φ.desc (cut n c)) (g := Φ.desc b ∘ₗ Φ.D) fun s _ a m => by simp [h.desc_of m, co.desc_d v m, e s a m]]
     simp [cl]
 
-theorem IsNotCoboundary.mono {ι : N → Γ} {Δ : Subgroup Γ} (h : IsNotCoboundary (Φ.res ι) n c) (le : ∀ x, ι x ∈ Δ) : IsNotCoboundary (Φ.res Δ.subtype) n c :=
-  fun b co => h b ⟨co.1, co.2, co.3, fun x => co.4 ⟨_, le x⟩⟩
-
 namespace Coc
 variable (h : Coc Φ σ n c) {Δ : Subgroup Γ}
 include h

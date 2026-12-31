@@ -142,24 +142,4 @@ theorem isCohenMacaulay_quotient_map_iff_of_faithfullyFlat [IsNoetherianRing B] 
   exact ⟨fun h => ((cm_iff (Stalk.flat_quotient fl b) ⟨Ideal.Quotient.mk_surjective.forall.2 fun x u => (l.1 x (this.1 _ u)).map _⟩).1 h).1,
     fun h => cm_map fl h ne⟩
 
-open TensorProduct in
-omit fl l [IsLocalRing A] [IsLocalRing B] [IsNoetherianRing A] in
-theorem flat_descent [Algebra A B] [Module.FaithfullyFlat A B] {Λ : Type} [CommRing Λ] {g : Λ →+* A} (k : ((algebraMap A B).comp g).Flat) : g.Flat := by
-  algebraize [g, (algebraMap A B).comp g]
-  refine Module.Flat.iff_lTensor_injective'.2 fun I => ?_
-  refine (Module.FaithfullyFlat.lTensor_injective_iff_injective A B (AlgebraTensorModule.lTensor A A I.subtype)).1 ?_
-  have i := (Module.Flat.lTensor_preserves_injective_linearMap (M := B) I.subtype I.injective_subtype).comp
-    (AlgebraTensorModule.cancelBaseChange Λ A A B I).injective
-  exact .of_comp (f := AlgebraTensorModule.cancelBaseChange Λ A A B Λ)
-    (congr(Function.Injective ⇑$(AlgebraTensorModule.lTensor_comp_cancelBaseChange Λ A A (M := B) I.subtype)).mp i)
-
-theorem flat_quotientMap_comp_iff {Λ : Type} [CommRing Λ] (g : Λ →+* A ⧸ b) : ((quotientMap (b.map f) f le_comap_map).comp g).Flat ↔ g.Flat := by
-  refine ⟨fun h => ?_, fun h => h.comp (Stalk.flat_quotient fl b)⟩
-  algebraize [f]
-  have : IsLocalHom (algebraMap A B) := l
-  have : Module.FaithfullyFlat A B := .of_flat_of_isLocalHom
-  have : Module.FaithfullyFlat (A ⧸ b) (B ⧸ b.map (algebraMap A B)) :=
-    .of_linearEquiv _ _ (Algebra.TensorProduct.quotIdealMapEquivQuotTensor B b).toLinearEquiv
-  exact flat_descent (B := B ⧸ b.map (algebraMap A B)) h
-
 end ArtinAllFields.CyclicPatchedModules.LocalRingTheory

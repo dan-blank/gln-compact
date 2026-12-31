@@ -93,11 +93,6 @@ def smdMultilinear (φ : Setup.Test (K := K) (N := N)) (a a' : FiniteAdelicGener
 
 lemma dlogLinearMap_apply₂ (x v : X.H) : dlogLinearMap₂ X x v = X.dlog x v := rfl
 
-lemma detRowAlternating_apply_eq_det (M : Matrix X.ι X.ι ℂ) : Matrix.detRowAlternating M = M.det := rfl
-
-lemma toAlternatingMap_toMultilinearMap_apply {n : ℕ} (α : X.H [⋀^Fin n]→L[ℝ] (X.δ → ℂ)) (v : Fin n → X.H) :
-    α.toAlternatingMap.toMultilinearMap v = α v := rfl
-
 lemma smdMultilinear_apply (φ : Setup.Test (K := K) (N := N)) (a a' : FiniteAdelicGeneralLinear₂ K N) (x x' : X.H) (α : X.H [⋀^Fin X.q']→L[ℝ] (X.δ → ℂ))
     (β : X.H [⋀^Fin X.q]→L[ℝ] (X.δ → ℂ)) (l : GL (Fin N) K) (w : κ X → X.H × X.H) :
     smdMultilinear X φ a a' x x' α β l w = dlogKernelSummand X φ a a' x x' α β l w := by

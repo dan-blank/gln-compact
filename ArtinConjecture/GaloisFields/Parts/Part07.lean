@@ -103,6 +103,5 @@ def PTU : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (Tw : Tower2 k), P
 
 def PartsDef40 : Prop := PCut
 
-def PartsDef41 : Prop := PShift
 def J : Prop := PShift → PCut → ArtinGalois.BaseChangeLemmaOfInputs.NFin5Z
 end ArtinGalois.AutomorphicHeckeAnalysis.Fz

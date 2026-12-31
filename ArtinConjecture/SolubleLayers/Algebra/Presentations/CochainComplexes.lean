@@ -41,7 +41,6 @@ theorem cls_eq_cls {x y : C.X n} {hx hy} : C.cls x hx = C.cls y hy ↔ x - y ∈
 theorem cls_congr {x y : C.X n} {hx hy} (h : x = y) : C.cls x hx = C.cls y hy := by subst h; rfl
 theorem cls_add {x y : C.X n} (hx hy) : C.cls x hx + C.cls y hy = C.cls (x + y) (by simp [hx, hy]) := rfl
 theorem cls_sub {x y : C.X n} (hx hy) : C.cls x hx - C.cls y hy = C.cls (x - y) (by simp [hx, hy]) := rfl
-theorem cls_neg {x : C.X n} (hx) : -C.cls x hx = C.cls (-x) (by simp [hx]) := rfl
 theorem cls_smul (r : R) {x : C.X n} (hx) : r • C.cls x hx = C.cls (r • x) (by simp [hx]) := rfl
 @[simp] theorem cls_zero (h) : C.cls (0 : C.X n) h = 0 := rfl
 
@@ -156,11 +155,6 @@ def δ (n : ℕ) : E.H n →ₗ[R] C.H (n + 1) := (h.exists_δ n).choose
 theorem δ_cls {x : E.X n} {hx} {b a} (hb : q.f n b = x) (e : i.f _ a = D.d n b) :
     h.δ n (E.cls x hx) = C.cls a (h.closed e) := (h.exists_δ n).choose_spec x hx b a hb e
 
-theorem inj₀ : Injective (i.H 0) := by
-  refine (injective_iff_map_eq_zero _).2 fun c hc => ?_
-  obtain ⟨x, hx, rfl⟩ := C.cls_surj c
-  exact C.cls_eq_zero.2 (C.mem_B_zero.2 (h.inj 0 (by simpa [cls_eq_zero] using hc)))
-
 theorem exact₁ (n : ℕ) : Exact (i.H n) (q.H n) := by
   intro c
   constructor
@@ -235,7 +229,6 @@ def piH (n : ℕ) : (pi F).H n ≃ₗ[R] ∀ j, (F j).H n :=
     · choose x hx e using fun j => (F j).cls_surj (c j)
       exact ⟨(pi F).cls x (funext hx), funext e⟩)
 
-theorem piCohomology_apply (c) (j) : piH F n c j = (proj F j).H n c := rfl
 @[simp] theorem piCohomology_pi (φ : ∀ j, Hom C (F j)) (c) (j) : piH F n ((Hom.pi φ).H n c) j = (φ j).H n c :=
   H_tri (ψ := proj F j) (fun _ => rfl) c
 

@@ -17,9 +17,6 @@ def resT (T : Finset (RamanujanSelberg.Pl k)) (a : FiniteAdeleRing (𝓞 k) k) :
     by_contra h
     exact hv (by simp only [Finset.mem_coe] at h; simp [h])⟩
 
-theorem resT_apply (T : Finset (RamanujanSelberg.Pl k)) (a : FiniteAdeleRing (𝓞 k) k) (v : RamanujanSelberg.Pl k) :
-    resT T a v = if v ∈ T then a v else 0 := rfl
-
 theorem resT_mul (T : Finset (RamanujanSelberg.Pl k)) (a b : FiniteAdeleRing (𝓞 k) k) :
     resT T (a * b) = resT T a * resT T b :=
   RestrictedProduct.ext _ _ fun v => by

@@ -103,9 +103,6 @@ theorem IsConjugateThetaMultiple.pow (r : IsConjugateThetaMultiple s L H z v c) 
     (fun _ _ _ a b => ⟨add_mem a.1 b.1, by simp [conjugateSeries_add a.1 b.1, a.2, b.2, mul_add]⟩)
     (fun θ hθ _ _ a => ⟨mul_mem (h.nice s hθ).ok a.1, by rw [conjugateSeries_mul (h.nice s hθ).ok a.1, a.2, r θ hθ, Pi.mul_apply]; ring⟩) j f hf).2
 
-theorem IsConjugateThetaMultiple.nsmul (r : IsConjugateThetaMultiple s L H z v c) (h : IsVeryAmpleNormallyGenerated L H) (m : ℕ) : IsConjugateThetaMultiple s L H ((m : ℂ) • z) ((m : ℂ) • v) (c ^ (m * m)) :=
-  fun _ hf => (conjugateSeries_comp_linearMap (LinearMap.lsmul ℂ (J → ℂ) m) v).symm.trans (r.pow h _ _ (nsmul_mem_theta hf m))
-
 theorem exists_isConjugateThetaMultiple (h : IsPol L H) (hd : d ≠ 0) (e : ∀ θ ∈ theta L H, c * cj s θ v = d * θ z) : ∃ c ≠ 0, IsConjugateThetaMultiple s L H z v c := by
   obtain ⟨θ, hθ, n⟩ := h.exists_ne_zero z
   have hc : c ≠ 0 := left_ne_zero_of_mul (e θ hθ ▸ mul_ne_zero hd n)
@@ -167,13 +164,6 @@ variable (s L) in
 def rel : AddSubgroup ((J → ℂ) × (J → ℂ)) := ⟨⟨⟨{a | Rel s L a.1 a.2}, Rel.add⟩, Rel.zero⟩, Rel.neg⟩
 
 theorem Rel.nsmul (r : Rel s L x v) (m : ℕ) : Rel s L (m • x) (m • v) := (rel s L).nsmul_mem (x := (x, v)) r m
-
-theorem Rel.mem (r : Rel s L z 0) (h : IsPol L H) : z ∈ L := by
-  obtain ⟨_, -, a⟩ := exists_isVeryAmpleNormallyGenerated_nsmul h
-  obtain ⟨c, hc, r⟩ := r _ a.pol
-  by_contra n
-  obtain ⟨θ, hθ, e, e'⟩ := a.separate (z := z) (w := 0) (by simpa)
-  simpa [conjugateSeries_apply_zero, e, e', hc] using r θ hθ
 
 theorem exists_rel (s) (h : IsPol L H) (v) : ∃ z, Rel s L z v := by
   obtain ⟨_, -, a⟩ := exists_isVeryAmpleNormallyGenerated_nsmul h

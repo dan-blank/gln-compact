@@ -24,7 +24,6 @@ include h
 theorem d_smul (a : A) (y : Fix A q M) : d (a • y) = a • d y := DerivedInvariants.d_smul h a y
 theorem smul_mem (a : A) (m : y ∈ DifferentialGrading.X n) : a • y ∈ DifferentialGrading.X n := DerivedInvariants.smul_mem h a m
 theorem d_mem (m : y ∈ DifferentialGrading.X n) : d y ∈ DifferentialGrading.X (n - 1) := DerivedInvariants.d_mem h m
-theorem exists_homog (m : y ∈ DifferentialGrading.X n) : (∃ z, d z = y) → ∃ z ∈ DifferentialGrading.X (n + 1), d z = y := DerivedInvariants.exists_homog h m
 theorem map_act (h' : IsDifferentialGraded (Cyc A q) M') (hF : Deg e F) (k : ℕ) (y) : map F (act k y) = (e.negOnePow : ℤ) ^ k • act k (map F y) := DerivedInvariants.map_act h h' hF k y
 theorem act_zero : act 0 y = y := DerivedInvariants.act_zero
 theorem act_add_two : act (k + 2) y = act 2 (act k y) := DerivedInvariants.act_add_two h
@@ -61,8 +60,6 @@ theorem map_norm_htpy (h' : IsRed A q red') {f : T → T'}
     (eq : ∃ H : M →ₛₗ[(Cyc.aug A q).toRingHom] T', Deg (e + 1) H ∧ ∀ x, red' (F x) - f (red x) = d (H x) + H (d x)) :
     Htpy A e (Fix.map F ∘ norm A q red) (norm A q red' ∘ f) := DerivedInvariants.map_norm_htpy h c h' eq
 
-theorem norm_lift (ex : ∀ m > n, ExactAt T m) (hP : IsDifferentialGraded A P) [Module.Projective A P] {f : P →ₗ[A] Fix A q M} (hf : IsHom e f) :
-    ∃ g : P →ₗ[A] T, IsHom e g ∧ Htpy A e (norm A q red ∘ g) f := DerivedInvariants.norm_lift h c ex hP hf
 theorem norm_cancel (ex : ∀ m > n, ExactAt T m) (hP : IsDifferentialGraded A P) [Module.Projective A P] {f g : P →ₗ[A] T} (hf : IsHom e f) (hg : IsHom e g)
     (eq : Htpy A e (norm A q red ∘ f) (norm A q red ∘ g)) : Htpy A e f g := DerivedInvariants.norm_cancel h c ex hP hf hg eq
 
@@ -79,9 +76,6 @@ theorem bockstein_naturality {A' M' T' : Type} [CommRing A'] [AddCommGroup M'] [
 theorem iteratedBockstein_natural_up_to_homotopy (h' : IsRed A q red') (b : IsIteratedBockstein A q red k κ) (b' : IsIteratedBockstein A q red' k κ') (hF : IsHom e F) (ev : Even e) {f : T → T'}
     (eq : ∀ x, red' (F x) = f (red x)) : Htpy A (e - k) (f ∘ κ) (κ' ∘ f) := by
   simpa [Htpy, Int.negOnePow_even _ ev] using h.bockstein_naturality c h' b b' (φ := .id A) (fun _ _ => rfl) hF eq
-theorem iteratedBockstein_unique_up_to_homotopy {κ'} (b : IsIteratedBockstein A q red k κ) (b' : IsIteratedBockstein A q red k κ') : Htpy A (-k) κ κ' := 
-  (h.iteratedBockstein_natural_up_to_homotopy c h b b' (F := .id) (f := id) .id .zero fun _ => rfl).cast (zero_sub _)
-
 theorem norm_comp_bockstein_homotopic (b : IsIteratedBockstein A q red k κ) (hk : k = 1 ∨ k = 2) : Htpy A (-k) (norm A q red ∘ κ) fun x => -Fix.act k (norm A q red x) := DerivedInvariants.htpy_norm_comp_iteratedBockstein h c b hk
 
 end ArtinAllFields.Zeta.IsRed

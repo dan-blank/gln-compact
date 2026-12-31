@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.InducedAxis.FamilyStatements
 import ArtinConjecture.SolubleLayers.AutomorphicForms.ChainsOfForms.HidaFamiliesNormal
 import ArtinConjecture.SolubleLayers.LinearMethod.Assembly.HidaTower
-import ArtinConjecture.SolubleLayers.Main.Hypotheses
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.Hypotheses.CuspForms
 import ArtinConjecture.SolubleLayers.Core.Chain
 import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.SliceStatements

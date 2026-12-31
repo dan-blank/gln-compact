@@ -9,8 +9,6 @@ def cAct (z : G) (hz : ∀ g, z * g = g * z) (A : Rep k G) : A ⟶ A :=
   Rep.ofHom ((A.ρ z).intertwiningMap_of_isIntertwiningMap _ _ fun g v => by
     rw [← Module.End.mul_apply, ← Module.End.mul_apply, ← map_mul, ← map_mul, hz g])
 
-theorem cAct_apply (z : G) (hz : ∀ g, z * g = g * z) (A : Rep k G) (v : A) : (cAct z hz A).hom v = A.ρ z v := rfl
-
 theorem cAct_nat (z : G) (hz : ∀ g, z * g = g * z) {A B : Rep k G} (f : A ⟶ B) :
     f ≫ cAct z hz B = cAct z hz A ≫ f := by
   apply Rep.hom_ext

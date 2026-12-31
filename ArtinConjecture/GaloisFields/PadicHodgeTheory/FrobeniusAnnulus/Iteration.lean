@@ -33,13 +33,8 @@ def GammaSubOneOrderStep : Prop := ∀ z : Fl p, IsZeta z → 7 ≤ p → ∀ (�
   (∀ (G : ℤ → Fl p) (k : ℕ), IsFractionalCoefficientSeries z G → VarpiPowDvdCoeff z (k + 2 * p ^ (m - 1) + 2) (completedCircleAction z γ G - G) → VarpiPowDvdCoeff z k G) ∧
   (∀ (FV FV' : ℤ → Fl p) (k : ℕ), IsScaledCoefficientSeries z FV → IsFractionalCoefficientSeries z FV' → VarpiPowDvdCoeff z (k + 2) (FV + FV') → VarpiPowDvdCoeff z k FV ∧ VarpiPowDvdCoeff z k FV')
 
-def Split178 : Prop := (∀ (q : ℕ) [Fact q.Prime], @AxSenTateSplitDivisibility q _ ∧ @Stab178 q _) → ∀ (q : ℕ) [Fact q.Prime], @SplitS q _
-
 def Step178 : Prop := (∀ (q : ℕ) [Fact q.Prime], @GammaSubOneOrderAndInverse q _ ∧ @AxSenTateSplitDivisibility q _ ∧ @Stab178 q _) →
   ∀ (q : ℕ) [Fact q.Prime], @GammaSubOneOrderStep q _
-
-def Iter178 : Prop := (∀ (q : ℕ) [Fact q.Prime], @SplitS q _ ∧ @GammaSubOneOrderStep q _ ∧ @Theta178 q _) →
-  ∀ (q : ℕ) [Fact q.Prime], @TwistedGammaSubOneBound q _
 
 end
 end ArtinGalois.CyclotomicTiltDescent

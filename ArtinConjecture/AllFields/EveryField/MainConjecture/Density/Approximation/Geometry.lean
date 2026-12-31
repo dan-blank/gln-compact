@@ -49,9 +49,6 @@ structure Dir (w : Place p) where
 
 variable {M} {w w' : Place p}
 
-theorem mem_pPlaces (a : Dir M w) : w ∈ pPlaces p := by
-  rw [a.eq, Place.smul_mem_pPlaces, Place.smul_mem_pPlaces]; exact a.i |> M.wild.mem
-
 theorem exists_dir (hw : w ∈ pPlaces p) : Nonempty (Dir M w) := by
   obtain ⟨i, f, hf, e⟩ := M.wild.surj w hw
   obtain ⟨up, g, hg, e⟩ : ∃ (up : Bool) (g : 𝔾 p), g ∈ D.k ∧ w = cc p up • g • M.w i := by
@@ -133,11 +130,6 @@ theorem eps_d (a : Dir M w) (h : 𝔾 p) : eps p (a.d a h) = eps p h := by
 theorem d_mem_I (a : Dir M w) {h : 𝔾 p} (hh : h ∈ w.I) : a.d a h ∈ (M.w a.i).I := by
   rw [a.eq, Place.mem_I_smul, Place.mem_I_smul] at hh
   exact hh
-
-theorem pow_d (a : Dir M w) (h : 𝔾 p) (k : ℕ) : a.d a (h ^ k) = a.d a h ^ k := by
-  induction k with
-  | zero => simp [Dir.d]
-  | succ k ih => rw [pow_succ, pow_succ, ← ih]; simp [Dir.d, mul_assoc]
 
 def Dir.conj (a : Dir M w) : ↥(w.D ⊓ D.K.G) →* ↥((M.w a.i).D ⊓ D.k.toSubgroup) where
   toFun h := ⟨a.d a h, (trans_eq a a (D.K_le_k h.2.2) h.2.1).2.2⟩

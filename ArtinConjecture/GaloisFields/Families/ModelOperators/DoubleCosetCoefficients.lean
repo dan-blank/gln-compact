@@ -163,9 +163,6 @@ theorem coefficientChangeMap_modelMonoidActionOverRange (mact : FiniteAdelicGL�
   rw [coefficientChangeMap_smul₂, coefficientChangeMap_scAct]
 end bc
 
-theorem zMa_eq (W0 : BasicWeightData D) (𝔞 : Ideal (LevelWeightDiamondAlgebra D c n)) (w : RamanujanSelberg.Pl D.K) (π : w.adicCompletion D.K) :
-    normalizedActionOnCoefficients D c W0 n 𝔞 w π = zRg D c W0 (LevelWeightDiamondAlgebra D c n ⧸ 𝔞) w π := rfl
-
 theorem positiveMonoidAction_eq (W0 : BasicWeightData D) (f : AbstractLevelHeckeAlgebra D c n →+* Ql B.p) (I : ℕ → Ideal (chS f).range) (m : ℕ) (x : FiniteAdelicGL₁₁ D) :
     positiveMonoidAction D c W0 n (aI f I m) x =
       toLevelQuotient f I m ((chS f).rangeRestrict (monoidActionScalar D c n x)) • scAct D (DescendedBasicLattice c W0) (LevelWeightDiamondAlgebra D c n ⧸ aI f I m) 1 (pPart D x) := by

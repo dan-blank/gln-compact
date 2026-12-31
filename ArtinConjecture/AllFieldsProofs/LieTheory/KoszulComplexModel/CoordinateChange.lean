@@ -47,7 +47,3 @@ theorem koszulCoordinateChange_of (hM : LamMul) (hD : KoszulDifferentialChangeBa
     rw [← Matrix.transpose_mul, ← Matrix.transpose_mul, Matrix.mul_assoc, h1, Matrix.mul_one]
 
 end ArtinAllFieldsLemmas.KoszulCoordinateChangeAssembly
-
-theorem ArtinAllFieldsProofs.P3_11.koszulChangeReduction_holds : ArtinAllFieldsProofs.P3_11.KoszulChangeReduction := by
-  unfold ArtinAllFieldsProofs.P3_11.KoszulChangeReduction
-  exact ArtinAllFieldsLemmas.KoszulCoordinateChangeAssembly.koszulCoordinateChange_of

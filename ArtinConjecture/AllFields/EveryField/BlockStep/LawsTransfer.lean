@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.BlockStep.LawsDefs
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.PatchingDefs
 import ArtinConjecture.AllFieldsProofs.BlockStep.ProductOfStages.Laws
 import ArtinConjecture.AllFieldsProofs.BlockStep.GradedMaps.SemilinearFunctor
-import ArtinConjecture.AllFieldsProofs.BlockStep.MirrorMatrixIdentity.Main
 noncomputable section
 namespace ArtinAllFields.EF.BlockStep₂
 open CategoryTheory ArtinAllFields.CyclicPatchedModules
@@ -144,12 +143,5 @@ theorem laws_pi {φ : ∀ i, _ → Mat (Y i).B (Y i).E}
     ∃ Φ : Maps r (.pi Y), Φ.Laws p (.span (.range c)) g (piMap Z) (fun a => piMap (dZ a)) (fun ν => .pi (op ν)) own polar b fun J => piMat (φ · J) :=
   ArtinAllFieldsProofs.StageProductLaws.laws_exists sp h
 end
-
-theorem Maps.Core.matrices {Y : BoundarySequence A} {Φ : Maps r Y} {Z dZ} {op : ι → Y.SequenceOperator} (core : Φ.Core p ⊥ g Z dZ op .univ) (hp : 1 < p) {h : ℕ}
-    (e : DirectSum ℤ (fun i => cyc Y.E ⊥ i) →ₗ[A] Fin h → A) (su : Function.Surjective e) (ker : ∀ v, e v = 0 ↔ ∀ i, (v i).1 ∈ boundary₂ Y.E ⊥ i)
-    (m : (Y.E ⟶ Y.E) → Matrix (Fin h) (Fin h) A) (hm : ∀ (u : Y.E ⟶ Y.E) (v w : DirectSum ℤ fun i => cyc Y.E ⊥ i), (∀ i, (w i).1 = (u.f i).hom (v i).1) → e w = (m u).mulVec (e v))
-    (c : Fin (r + 1) → A) : ∃ a b : List ι → Matrix (Fin h) (Fin h) A, ∀ x y, p - 1 ∣ x.length →
-      ((∑ k, c k • m (dZ k)) * (x.map fun ν => m (op ν).E).prod + m Z * a x) * (y.map fun ν => m (op ν).E).prod * m Z = m Z * (x.map fun ν => m (op ν).E).prod * b y :=
-  ArtinAllFieldsProofs.MirrorMatrixIdentity.matrices core hp (fun η hη => comp_assoc (n := -g - r) (m := r) (k := -g) (word Φ.capW η) Φ.m Φ.Θ (by omega) ▸ core.mirror η hη) e su ker m hm c
 
 end ArtinAllFields.EF.BlockStep₂

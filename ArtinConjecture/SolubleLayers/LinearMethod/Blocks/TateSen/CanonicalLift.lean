@@ -37,11 +37,6 @@ theorem tiltGaloisFrobeniusAction_per (w : Weil p) {r : Fl p} (hr : r ∈ per p 
   have := congrArg (algebraMap (Qp p) ℂ_[p]) (k t t1)
   rwa [map_pow, map_pow] at this
 
-theorem weil_smul_eq_of_mem_fbar (w : Weil p) {x : Cfl p} (hx : x ∈ algClosurePrimeField p) : w • x = x := by
-  obtain ⟨r, rfl⟩ := exists_algebraMap_eq_of_norm_le_one₂ (norm_per_le (p := p) hx)
-  rw [weil_smul_algebraMap_tilt]
-  exact congrArg _ (tiltGaloisFrobeniusAction_per w (algebraMap_mem_fbar_iff.1 hx))
-
 theorem coeff_frob (n i : ℕ) (a : Ainf p) : (φA^[n] a).coeff i = a.coeff i ^ p ^ n := by
   induction n with
   | zero => simp

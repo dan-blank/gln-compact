@@ -28,9 +28,6 @@ theorem mem_smul_adjoin_iff (I : Ideal R) (A x : M) :
     refine Submodule.sum_mem _ fun i _ => Submodule.smul_mem_smul (hQ i) ?_
     exact (Subalgebra.mem_toSubmodule _).2 (Subalgebra.pow_mem _ (Algebra.subset_adjoin (Set.mem_singleton A)) i)
 
-theorem aeval_mem_adjoin' (A : M) (Q : R[X]) : aeval A Q ∈ Algebra.adjoin R {A} := by
-  rw [Algebra.adjoin_singleton_eq_range_aeval]; exact ⟨Q, rfl⟩
-
 end Adj
 
 section Mat
@@ -69,29 +66,6 @@ theorem exists_chart [Nontrivial R] (I : Ideal R) (A : (Matrix (Fin (n + 1)) (Fi
     simpa [χ, Matrix.charpoly_natDegree_eq_dim] using this
   refine ⟨fun i => r.coeff i, fun i => hr i, ?_⟩
   rw [e1, e2, aeval_eq_sum_range' hdeg, Fin.sum_univ_eq_sum_range (fun i => r.coeff i • (A - 1) ^ i)]
-
-theorem inv_mem_of_isUnit (𝒜 : Subalgebra R (Matrix (Fin (n + 1)) (Fin (n + 1)) R)) {a : (Matrix (Fin (n + 1)) (Fin (n + 1)) R)} (ha : a ∈ 𝒜) (hu : IsUnit a.det) : a⁻¹ ∈ 𝒜 := by
-  set χ := a.charpoly
-  have h0 : aeval a χ = 0 := Matrix.aeval_self_charpoly a
-  set q := χ /ₘ X
-  have hq : χ = X * q + C (χ.coeff 0) := by
-    have := modByMonic_add_div χ X
-    rw [modByMonic_X, ← coeff_zero_eq_eval_zero] at this
-    linear_combination this.symm
-  have hc : a.det = (-1) ^ (n + 1) * χ.coeff 0 := by
-    rw [Matrix.det_eq_sign_charpoly_coeff, Fintype.card_fin]
-  have hcu : IsUnit (χ.coeff 0) := by
-    rw [hc] at hu; exact isUnit_of_mul_isUnit_right hu
-  have e : a * aeval a q = - (χ.coeff 0) • (1 : (Matrix (Fin (n + 1)) (Fin (n + 1)) R)) := by
-    have h1 := h0; rw [hq] at h1
-    simp only [map_add, map_mul, aeval_X, aeval_C, Algebra.algebraMap_eq_smul_one] at h1
-    rw [neg_smul, eq_neg_iff_add_eq_zero]; exact h1
-  have hinv : a⁻¹ = (-(hcu.unit⁻¹ : Rˣ) : R) • aeval a q := by
-    apply Matrix.inv_eq_right_inv
-    rw [Matrix.mul_smul, e, smul_smul]
-    simp
-  rw [hinv]
-  exact Subalgebra.smul_mem _ (Algebra.adjoin_le (Set.singleton_subset_iff.2 ha) (aeval_mem_adjoin' a q)) _
 
 end Mat
 

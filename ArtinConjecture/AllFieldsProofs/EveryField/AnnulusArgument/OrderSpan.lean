@@ -85,9 +85,6 @@ variable {p : ℕ} [Fact p.Prime] {n : ℕ} {O B : Type} [CommRing O] [IsDomain 
 theorem mapA_add (x y : (Matrix (Fin (n + 1)) (Fin (n + 1)) O)) : (x + y).map (algebraMap O B) = x.map (algebraMap O B) + y.map (algebraMap O B) :=
   map_add (algebraMap O B).mapMatrix x y
 
-theorem mapA_sub (x y : (Matrix (Fin (n + 1)) (Fin (n + 1)) O)) : (x - y).map (algebraMap O B) = x.map (algebraMap O B) - y.map (algebraMap O B) :=
-  map_sub (algebraMap O B).mapMatrix x y
-
 theorem mapA_smul (a : O) (x : (Matrix (Fin (n + 1)) (Fin (n + 1)) O)) : (a • x).map (algebraMap O B) = algebraMap O B a • x.map (algebraMap O B) := by
   ext i k; simp only [Matrix.map_apply, Matrix.smul_apply, smul_eq_mul, map_mul]
 

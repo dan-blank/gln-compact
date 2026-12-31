@@ -28,9 +28,6 @@ theorem dual_ex (V : WD x n) : ∃ U, V.IsDual U :=
   ⟨WeilDeligneDictionary.WeilDeligneDualParameter.dualWeilDeligne V, (dual_iff _ _).2 (WeilDeligneDictionary.WeilDeligneDualParameter.par_dualWD_eq_dualP _ _)⟩
 theorem dual_uniq {V U U' : WD x n} (h : V.IsDual U) (h' : V.IsDual U') : U.Iso U' :=
   (iso_iff _ _).2 (((dual_iff _ _).1 h).trans ((dual_iff _ _).1 h').symm)
-theorem dual_cong {V U U' : WD x n} (hU : U.Iso U') (h : V.IsDual U) : V.IsDual U' := by
-  rw [dual_iff, ← (iso_iff _ _).1 hU]
-  exact (dual_iff _ _).1 h
 theorem dual_symm {V U : WD x n} (h : V.IsDual U) : U.IsDual V := by
   obtain ⟨B, h1, h2⟩ := h
   have hB : IsUnit ((B.val)ᵀ) := by
@@ -69,9 +66,6 @@ theorem unr_iff (V : WD x n) : V.Unr ↔ V.N = 0 ∧ ∀ w, deg w = 0 → V.ρ w
   refine and_congr_right fun _ => forall_congr' fun w => imp_congr_right fun _ => ?_
   rw [← sub_eq_zero (a := V.ρ w) (b := 1)]
   exact ⟨fun h => Matrix.toLin'.injective (h.trans (map_zero _).symm), fun h => by rw [h]; simp⟩
-
-theorem ext_span {S : Submodule ℂ (Fin n → ℂ)} (hS : S = ⊤) {A B : Mat n} (h : ∀ a ∈ S, A *ᵥ a = B *ᵥ a) : A = B :=
-  Matrix.toLin'.injective (LinearMap.ext fun a => h a (hS ▸ Submodule.mem_top))
 
 theorem fix_span {ι : Sort*} {d : ι → ℕ} (A B : Mat n) (j : ∀ i, Matrix (Fin n) (Fin (d i)) ℂ)
     (hs : ⨆ i, LinearMap.range (j i).mulVecLin = ⊤) (h : ∀ i, A * j i = B * j i) : A = B := by

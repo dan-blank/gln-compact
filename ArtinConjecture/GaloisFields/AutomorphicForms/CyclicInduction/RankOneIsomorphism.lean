@@ -17,8 +17,6 @@ theorem deg_zpow (a : x.W) (m : ℤ) : LocalCorrespondence.LF.deg (a ^ m) = m * 
   unfold LocalCorrespondence.LF.deg
   rw [Subgroup.coe_zpow, Prod.pow_snd, toAdd_zpow, smul_eq_mul]
 
-theorem deg_one : LocalCorrespondence.LF.deg (1 : x.W) = 0 := rfl
-
 theorem nrm_zero (w : x.W) : LocalCorrespondence.LF.nrm 0 w = 1 := by
   unfold LocalCorrespondence.LF.nrm
   rw [mul_zero, Complex.cpow_zero]

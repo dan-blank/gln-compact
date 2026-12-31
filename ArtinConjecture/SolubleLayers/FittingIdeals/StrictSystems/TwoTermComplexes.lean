@@ -131,8 +131,6 @@ theorem Over.homotopic (φ : Over f P X) (ψ : Over f' P X) (hf : f = f') {u : A
 section coh
 variable (E : Type) [AddCommGroup E] [Module A E]
 
-theorem Res.d1_rTensor_d0_rTensor_eq_zero (P : N.Res) (x) : P.d1.rTensor E (P.d0.rTensor E x) = 0 := by
-  induction x <;> simp [P.dd, *]
 theorem Chain.d0_rTensor_comm (φ : Chain P X) (x) :
     X.d0.rTensor E (φ.φ0.rTensor E x) = φ.φ1.rTensor E (P.d0.rTensor E x) := by
   induction x <;> simp [φ.comm0, *]

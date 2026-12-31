@@ -83,8 +83,6 @@ theorem positionMatrix_zero : yP N r (0 : UnipotentPosition N r → R) = 1 := by
   · subst e; simp [yP]
   · simp [yP, e, Matrix.one_apply_ne e]
 
-theorem mulC_zero_left (b : UnipotentPosition N r → R) : mulC 0 b = b := eq_of_yP_eq (by rw [yP_mulC_eq_mul, positionMatrix_zero, Matrix.one_mul])
-
 theorem mulC_two (a b : UnipotentPosition N r → R) (p : UnipotentPosition N r)
     (h : ∀ l, l ≠ p.1.1 → l ≠ p.1.2 → yP N r a p.1.1 l * yP N r b l p.1.2 = 0) :
     mulC a b p = b p + a p := by

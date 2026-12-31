@@ -41,13 +41,6 @@ def piType (J : Type) : (J → Type) ⥤ Type where
   map_id _ := rfl
   map_comp _ _ := rfl
 
-def reducedProductType {J : Type} (l : Filter J) : (J → Type) ⥤ Type where
-  obj X := l.Product X
-  map {X Y} f := ↾(Quotient.map' (s₁ := l.productSetoid X) (s₂ := l.productSetoid Y) (fun x j => f j (x j))
-    fun _ _ h => Filter.Eventually.mono h fun j e => congrArg (f j) e)
-  map_id _ := ConcreteCategory.hom_ext _ _ (by rintro ⟨x⟩; rfl)
-  map_comp _ _ := ConcreteCategory.hom_ext _ _ (by rintro ⟨x⟩; rfl)
-
 def famFlip (J : Type) (C D : Type*) [Category* C] [Category* D] : (J → C ⥤ D) ⥤ C ⥤ (J → D) where
   obj X := Functor.pi' X
   map f := { app c j := (f j).app c, naturality _ _ g := funext fun j => (f j).naturality g }
@@ -58,14 +51,8 @@ def levelwise {J : Type} (F : (J → Type) ⥤ Type) : (J → GSp) ⥤ GSp :=
   famFlip J _ GammaSet₂ ⋙ (Functor.whiskeringRight _ _ _).obj (famFlip J FinPt Type ⋙ (Functor.whiskeringRight _ _ _).obj F)
 
 def pi (J : Type) : (J → GSp) ⥤ GSp := levelwise (piType J)
-def rprod {J : Type} (l : Filter J) : (J → GSp) ⥤ GSp := levelwise (reducedProductType l)
-
 def piProj {J : Type} (X : J → GSp) (j : J) : (pi J).obj X ⟶ X j where
   app _ := { app _ := ↾fun x => x j, naturality _ _ _ := rfl }
-  naturality _ _ _ := rfl
-
-def toReducedProduct {J : Type} (l : Filter J) : pi J ⟶ rprod l where
-  app _ := { app _ := { app _ := ↾fun x => _root_.Quotient.mk (l.productSetoid _) x, naturality _ _ _ := rfl }, naturality _ _ _ := rfl }
   naturality _ _ _ := rfl
 
 abbrev SimplicialGammaGroup : Type 1 := SimplicialObject (FinPt ⥤ GrpCat.{0})

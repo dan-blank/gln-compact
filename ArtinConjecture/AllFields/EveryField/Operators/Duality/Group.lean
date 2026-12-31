@@ -154,7 +154,6 @@ theorem Supp.alive {h : N = N'} (k : Supp h X A A') {s a} : dl h a ∈ X.alive A
 variable (N X S A) in
 def supp : Set (Pos K) := {I | ∃ J ∈ A, (∀ v, J v ⊆ range N) ∧ X.Spec S (fun v => co N (J v)) I}
 theorem isSupp_supp : X.IsSupp S (supp N X S A) := fun _ ⟨J, m, b, s⟩ _ t => ⟨J, m, b, spec_trans s t⟩
-theorem supp_mono (l : A ⊆ A') : supp N X S A ⊆ supp N X S A' := fun _ ⟨J, m, k⟩ => ⟨J, l m, k⟩
 theorem supp_supp (k : X.IsSupp S A) : Supp h X A (supp N X S A) := fun F a => by
   rw [Side.Allows, perp_eq_bot, perp_eq_top, or_left_comm, pos_perp_groupDual]
   refine or_congr_right (or_congr_right ⟨fun ⟨J, m, b, s⟩ => k J m _ ?_, fun m => ⟨_, m, pos_subset X F a, fun _ _ => ⟨rfl, fun _ => le_rfl⟩⟩⟩)

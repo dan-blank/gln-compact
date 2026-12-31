@@ -82,9 +82,6 @@ def ExactOf : Prop := AllExt fun F K _ _ _ _ _ =>
   ∀ (f : RamanujanSelberg.Form F) (S : RamanujanSelberg.RealIsobaricSum K), WeakBC f S → (AllL fun _ _ r => ∃ (φ : Fam F) (θ X : Fam K),
     OfForm r f φ ∧ Res φ θ ∧ OfSum r S X ∧ SameSemisimplification X θ) → ExB f S
 
-def BaseChangeOfBoundedRankTwists (tw : ℕ → ℕ) : Prop := AllExt fun F K _ _ _ _ _ => ∀ τ : RamanujanSelberg.Form F, Sph τ.φ →
-  ((∀ σ : RamanujanSelberg.Form K, Sph σ.φ → σ.n ≤ tw τ.n → ∃ S : RamanujanSelberg.RealIsobaricSum F, WeakInd σ S) → ∃ S : RamanujanSelberg.RealIsobaricSum K, WeakBC τ S) ∧
-  ((∀ σ : RamanujanSelberg.Form K, Sph σ.φ → σ.n ≤ tw τ.n → ∃ S : RamanujanSelberg.RealIsobaricSum F, ExI σ S) → ∃ S : RamanujanSelberg.RealIsobaricSum K, ExB τ S)
 def CharacterInductionHypothesis (F : Fld) [NumberField F] : Prop := ∀ (E : Fld) [NumberField E] (h : F ≤ E), Layer E →
   ∀ χ : RamanujanSelberg.Form E, Sph χ.φ → χ.n = 1 → letI := Top.alg h; ∃ S : RamanujanSelberg.RealIsobaricSum F, WeakInd χ S
 def Monomial (r : LocalCorrespondence.Rec) {F : Fld} [NumberField F] (θ : Fam F) : Prop := ∃ (E : Fld) (_ : NumberField E) (h : F ≤ E)
@@ -93,9 +90,6 @@ def Mono (r : LocalCorrespondence.Rec) {F : Fld} [NumberField F] (V : Fam F) : P
   ∃ (k l : ℕ) (θ : Fin k → Fam F) (θ' : Fin l → Fam F), (∀ i, Monomial r (θ i)) ∧ (∀ j, Monomial r (θ' j)) ∧
     SumEq (fun o : Option (Fin l) => o.elim V θ') θ
 def MonoIrr (r : LocalCorrespondence.Rec) {F : Fld} [NumberField F] (V : Fam F) : Prop := Mono r V ∧ 0 < V.n ∧ ∃ a, HasDat V a ∧ Bd (1 / 2) a ∧ Pair a a 1
-def WeilDec : Prop := AllL fun _ _ r => ∀ (F E : Fld) [NumberField F] [NumberField E] (h : F ≤ E) (V' : Fam E) (θ : Fam F),
-  MonoIrr r V' → (letI := Top.alg h; Ind V' θ) →
-  ∃ (k : ℕ) (V : Fin k → Fam F), (∀ i, MonoIrr r (V i)) ∧ SumEq V fun _ : Unit => θ
 def MonomialSmallFunctional : Prop := AllL fun _ ε r => ∀ (F : Fld) [NumberField F] (V : Fam F), Mono r V → Small V ∧ HasAutomorphicDeterminant r V ∧ Functional ε r V
 def MonomialTensorDual : Prop := AllL fun _ _ r => ∀ (F : Fld) [NumberField F] (V V' η : Fam F), Mono r V →
   (Mono r V' → IsTensorFamily₃ V V' η → Mono r η) ∧ (Dual V η → Mono r η)
@@ -107,13 +101,6 @@ def StrongArtinOfHypothesis : Prop := ∀ (F : Fld) [NumberField F], CharacterIn
 def MonomialFactorComparison : Prop := AllL fun _ ε r => ∀ (F : Fld) [NumberField F] (φ ψ : Fam F), Par.Near φ ψ → HasAutomorphicDeterminant r φ → HasAutomorphicDeterminant r ψ →
   (∀ (n : ℕ) (ρ : AbsGaloisRat → GL (Fin n) ℂ) (A φ' ψ' : Fam F), ArtinRep F ρ → OfArtin F ρ A → IsTensorFamily₃ φ A φ' → IsTensorFamily₃ ψ A ψ' → GamEq ε r φ' ψ') →
   ∀ v, (φ.fin v).tr = (ψ.fin v).tr
-def StrongArtinWeilGroup : Prop := AllL fun _ _ r => ∀ (F : Fld) [NumberField F], CharacterInductionHypothesis F →
-  (∀ V : Fam F, MonoIrr r V → ∃ f : RamanujanSelberg.Form F, OfForm r f V) ∧
-  ∀ (E : Fld) [NumberField E] (h : F ≤ E) (V' : Fam E) (θ : Fam F), MonoIrr r V' → (letI := Top.alg h; Ind V' θ) →
-    ∃ S, IsSum S ∧ OfSum r S θ
-def ArtinHolomorphyWeilGroup : Prop := AllL fun _ ε r => ∀ (F : Fld) [NumberField F] (V : Fam F), MonoIrr r V →
-  ((∀ t : ℝ, ¬ HasDat V fun v m => ((RamanujanSelberg.q v : ℝ) : ℂ) ^ (t * I * m)) → Nice ε V) ∧ (V.n ≤ 3 → ∃ f : RamanujanSelberg.Form F, OfForm r f V)
-
 section
 variable {K : Type} [Field K] [NumberField K]
 def IsTw (σ g : RamanujanSelberg.Form K) : Prop := Sph g.φ ∧ ∃ χ : RamanujanSelberg.Form K, χ.n = 1 ∧ Sph χ.φ ∧ EqAtAlmostAllPlaces (cuspFormDatum g) (cuspFormDatum σ * cuspFormDatum χ)
@@ -143,16 +130,6 @@ def BaseChangeFibresFinite : Prop := ForAllSubfieldExtensionPairs fun K _ M _ _ 
   ∀ (π : RamanujanSelberg.Form K) (P' : RamanujanSelberg.Form M), Sph π.φ → Sph P'.φ → ¬ Pair (res M (cuspFormDatum π)) (cuspFormDatum P) 0 →
     ¬ Pair (res M (cuspFormDatum π)) (cuspFormDatum P') 0 → ∃ s : M ≃ₐ[K] M, ConjTw s (cuspFormDatum P') (cuspFormDatum P)
 def WeakInductionExists : Prop := ForAllSubfieldExtensionPairs fun K K' _ _ _ _ _ _ _ _ _ => ∀ σ : RamanujanSelberg.Form K', Sph σ.φ → Gd σ → ∃ S : RamanujanSelberg.RealIsobaricSum K, WeakInd σ S
-def InducibleRelativeStep : Prop := ∀ (K K' : Fld) [NumberField K] [NumberField K'] (h : K ≤ K'), Inducible K → Inducible K' →
-  ∀ σ : RamanujanSelberg.Form K', Sph σ.φ → letI := Top.alg h; ∃ S : RamanujanSelberg.RealIsobaricSum K, WeakInd σ S
-
-def InducibleStrongArtinBaseChange : Prop := ∀ (F K : Fld) [NumberField F] [NumberField K] (h : F ≤ K), Inducible F →
-  (∀ d, StrongArtinUpToDimension F d) ∧ (Inducible K → letI := Top.alg h
-    (∀ f : RamanujanSelberg.Form F, Sph f.φ → ∃ S : RamanujanSelberg.RealIsobaricSum K, ExB f S) ∧ ∀ f : RamanujanSelberg.Form K, Sph f.φ → ∃ S : RamanujanSelberg.RealIsobaricSum F, ExI f S)
-def InducibleBaseInductionConclusion : Prop := ∀ (F K : Fld) [NumberField F] [NumberField K] (h : F ≤ K), Inducible F → letI := Top.alg h
-  (∀ f : RamanujanSelberg.Form K, Sph f.φ → f.n = 1 → ∃ S : RamanujanSelberg.RealIsobaricSum F, ExI f S) ∧
-  ∀ f : RamanujanSelberg.Form F, Sph f.φ → f.n ≤ 3 → ∃ S : RamanujanSelberg.RealIsobaricSum K, ExB f S
-def StrongArtinDimThree : Prop := ∀ (F : Fld) [NumberField F], StrongArtinUpToDimension F 3
 def IndChar : Prop := AllL fun _ _ r => ∀ (E : Fld) [NumberField E], Inducible E → ∀ (χ : RamanujanSelberg.Form E) (c : Fam E) (θ : Fam ℚ),
   χ.n = 1 → OfForm r χ c → Ind c θ → ∃ S, IsSum S ∧ OfSum r S θ
 

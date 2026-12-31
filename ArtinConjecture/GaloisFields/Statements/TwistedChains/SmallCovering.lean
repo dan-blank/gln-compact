@@ -1,5 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.TwistedChains.TwistedLatticeIndependence
-set_option autoImplicit false
-namespace ArtinGalois.TwistedCoverLabelReduction
-def SmallTwistedCoverOfRelZero : Prop := ArtinGalois.FactorFourHomologousChains.RelZero4 → ArtinGalois.TwistedCoverLabelling.TwistedCoverLabelSmallConst
-end ArtinGalois.TwistedCoverLabelReduction

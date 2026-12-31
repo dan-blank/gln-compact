@@ -72,12 +72,6 @@ theorem cone_d_inr (i : ℤ) (b : C.X i) :
   have := ap_eq (mappingCone.inr_f_d φ i (i + 1)) b
   simpa only [Rep.hom_comp, Representation.IntertwiningMap.comp_apply] using this
 
-theorem cone_snd_inr (i : ℤ) (b : C.X i) :
-    ((mappingCone.snd φ).v i i (add_zero i)).hom (((mappingCone.inr φ).f i).hom b) = b := by
-  have := ap_eq (mappingCone.inr_f_snd_v φ i) b
-  simp only [Rep.hom_comp, Representation.IntertwiningMap.comp_apply, Rep.hom_id] at this
-  exact this.trans rfl
-
 theorem phi_d (i : ℤ) (a : C.X i) : (φ.f (i + 1)).hom ((C.d i (i + 1)).hom a) = (C.d i (i + 1)).hom ((φ.f i).hom a) := by
   have := ap_eq (φ.comm i (i + 1)) a
   simpa only [Rep.hom_comp, Representation.IntertwiningMap.comp_apply] using this.symm
@@ -231,107 +225,6 @@ theorem range_iff : ∀ (l : List κ) (x : ((Kos.cones l).obj Z).C.X 0),
       rw [map_add, dl, dr, ← map_add, ← iU, ← ez₁, add_comm, ir]
       exact xs
 
-theorem kill_neg (u : R) (reg : ∀ (s : Finset κ) (k : κ), k ∉ s → ∀ y : Z.C.X 0, ((Z.U k).f 0).hom y ∈ J Z s → u • y ∈ J Z s) :
-    ∀ (l : List κ), l.Nodup → ∀ i : ℤ, i + 1 < 0 → Kill (u ^ (2 ^ l.length - 1)) ((Kos.cones l).obj Z).C i
-  | [], _, i, hi => Kill.of_isZero (hz _ (by omega))
-  | k :: l, hl, i, hi => by
-    have hk : k ∉ l := (List.nodup_cons.1 hl).1
-    have IH := kill_neg u reg l (List.nodup_cons.1 hl).2
-    set K := (Kos.cones l).obj Z
-    have e : 2 ^ (k :: l).length - 1 = (2 ^ l.length - 1) + (2 ^ l.length - 1 + 1) := by
-      have := Nat.one_le_two_pow (n := l.length)
-      simp only [List.length_cons, pow_succ]
-      omega
-    rw [e, pow_add]
-    refine cone_kill (K.U k) ?_ (IH i hi)
-    intro a ha hb
-    by_cases h : i + 1 + 1 < 0
-    · obtain ⟨a', e'⟩ := IH (i + 1) h a ha
-      exact ⟨u • a', by rw [pow_succ', mul_smul, e', map_smul]⟩
-    · obtain rfl : i = -2 := by omega
-      obtain ⟨b, eb⟩ := hb
-      have h1 : (r Z l).hom (((K.U k).f 0).hom a) ∈ J Z l.toFinset := (range_iff Z hz l _).1 ⟨b, eb⟩
-      have eU := ap_eq (r_U Z l k) a
-      simp only [Rep.hom_comp, Representation.IntertwiningMap.comp_apply] at eU
-      rw [eU] at h1
-      have h2 := reg _ k (by simpa using hk) _ h1
-      obtain ⟨z, ez⟩ := (range_iff Z hz l (u • a)).2 (by rw [map_smul]; exact h2)
-      exact ⟨u ^ (2 ^ l.length - 1) • z, by rw [pow_succ, mul_smul, ez, map_smul]; rfl⟩
-
-theorem koszul_exists_quasiIsogeny [Fintype κ] {W : Rep.{0} R G} (π : Z.C.X 0 ⟶ W) (hπ : ∀ a, (Z.U a).f 0 ≫ π = 0) (u : R)
-    (reg : ∀ (s : Finset κ) (k : κ), k ∉ s → ∀ y : Z.C.X 0, ((Z.U k).f 0).hom y ∈ J Z s → u • y ∈ J Z s)
-    (inj : ∀ y, π.hom y = 0 → u • y ∈ J Z Finset.univ) (surj : ∀ w, ∃ y, u • w = π.hom y) :
-    ∃ f : kos.obj Z ⟶ one.obj W, IsIsogenyQuasiIsoUpToScalar (u ^ 2 ^ Fintype.card κ) f := by
-  set L := (Finset.univ : Finset κ).toList
-  have hL : L.Nodup := Finset.nodup_toList _
-  have hLf : L.toFinset = Finset.univ := by simp [L]
-  have hlen : L.length = Fintype.card κ := Finset.length_toList _
-  set K := (Kos.cones L).obj Z
-  change ∃ f : K.C ⟶ one.obj W, IsIsogenyQuasiIsoUpToScalar (u ^ 2 ^ Fintype.card κ) f
-  have πJ : ∀ y ∈ J Z Finset.univ, π.hom y = 0 := by
-    intro y hy
-    refine Submodule.span_induction (p := fun y _ => π.hom y = 0) ?_ (map_zero _) (fun _ _ _ _ a b => by rw [map_add, a, b, add_zero])
-      (fun c _ _ a => by rw [map_smul, a, smul_zero]) hy
-    rintro _ hx
-    simp only [Set.mem_iUnion, Set.mem_range] at hx
-    obtain ⟨b, _, w, rfl⟩ := hx
-    have := ap_eq (hπ b) w
-    simpa only [Rep.hom_comp, Representation.IntertwiningMap.comp_apply, zero_ap] using this
-  have hd : ∀ i, (ComplexShape.up ℤ).Rel i 0 → K.C.d i 0 ≫ (r Z L ≫ π) = 0 := by
-    intro i hi
-    obtain rfl : i = -1 := by simp only [ComplexShape.up_Rel] at hi; omega
-    ext x
-    simp only [Rep.hom_comp]
-    refine (πJ _ ?_).trans rfl
-    rw [← hLf]
-    exact (range_iff Z hz L _).1 ⟨x, rfl⟩
-  let f : K.C ⟶ one.obj W := HomologicalComplex.mkHomToSingle (r Z L ≫ π) hd
-  have hf0 : f.f 0 = (r Z L ≫ π) ≫ (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 W).inv :=
-    HomologicalComplex.mkHomToSingle_f _ _
-  have zW : ∀ i, i ≠ 0 → ∀ y : (one.obj W).X i, y = 0 := fun i hi y =>
-    eq_zero_of_isZero (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0 W i hi) y
-  set e := HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 W
-  have ehi : ∀ y, e.inv.hom (e.hom.hom y) = y := fun y => by
-    have := ap_eq e.hom_inv_id y
-    simpa only [Rep.hom_comp, Representation.IntertwiningMap.comp_apply, id_ap] using this
-  have eih : ∀ w, e.hom.hom (e.inv.hom w) = w := fun w => by
-    have := ap_eq e.inv_hom_id w
-    simpa only [Rep.hom_comp, Representation.IntertwiningMap.comp_apply, id_ap] using this
-  have pw : u ^ 2 ^ Fintype.card κ = u ^ (2 ^ L.length - 1) * u := by
-    rw [← pow_succ, hlen]; congr 1; have := Nat.one_le_two_pow (n := Fintype.card κ); omega
-  refine ⟨f, ?_⟩
-  intro i x y hx hy
-  rcases lt_trichotomy (i + 1) 0 with h | h | h
-  · obtain ⟨a, ea⟩ := kill_neg Z hz u reg L hL i h x hx
-    refine ⟨u • a, 0, ?_, (zW i (by omega) _).trans (zW i (by omega) _).symm⟩
-    rw [pw, mul_comm, mul_smul, ea, map_smul]
-  · obtain rfl : i = -1 := by omega
-    rw [zW (-1) (by omega) y, map_zero] at hy
-    have hy' : ((r Z L ≫ π) ≫ e.inv).hom x = 0 := by rw [← hf0]; exact hy
-    simp only [Rep.hom_comp, Representation.IntertwiningMap.comp_apply] at hy'
-    have hπx : π.hom ((r Z L).hom x) = 0 := by
-      have := congrArg e.hom.hom hy'
-      rwa [eih, map_zero] at this
-    have hux := inj _ hπx
-    rw [← map_smul, ← hLf] at hux
-    obtain ⟨z, ez⟩ := (range_iff Z hz L (u • x)).2 hux
-    refine ⟨u ^ (2 ^ L.length - 1) • z, 0, ?_, (zW (-1) (by omega) _).trans (zW (-1) (by omega) _).symm⟩
-    rw [pw, mul_smul, map_smul]
-    exact congrArg _ ez
-  · by_cases h0 : i = 0
-    · subst h0
-      obtain ⟨y₀, ey₀⟩ := surj (e.hom.hom y)
-      have hK1 := pos_zero Z hz L 1 one_pos
-      refine ⟨u ^ (2 ^ L.length - 1) • ((Z.incl L).f 0).hom y₀, 0, ?_, ?_⟩
-      · exact (eq_zero_of_isZero hK1 _).trans (eq_zero_of_isZero hK1 _).symm
-      · rw [map_zero, add_zero, map_smul, hf0]
-        simp only [Rep.hom_comp, Representation.IntertwiningMap.comp_apply]
-        have ri := ap_eq (r_incl Z L) y₀
-        simp only [Rep.hom_comp, Representation.IntertwiningMap.comp_apply, id_ap] at ri
-        rw [ri, ← ey₀, map_smul, ehi, ← mul_smul, ← pw]
-    · have hK := pos_zero Z hz L (i + 1) h
-      refine ⟨0, 0, (eq_zero_of_isZero hK _).trans (eq_zero_of_isZero hK _).symm, ?_⟩
-      exact (zW i h0 _).trans (zW i h0 _).symm
 end kos
 
 section one
@@ -339,65 +232,6 @@ variable {κ : Type} {V W : Rep.{0} R G}
 
 def S (U : κ → (V ⟶ V)) (s : Finset κ) : Submodule R V := Submodule.span R (⋃ b ∈ s, Set.range (U b).hom)
 
-theorem koszul_of_module_exists_quasiIsogeny [Fintype κ] (U : κ → (V ⟶ V)) (comm : ∀ a b, U a ≫ U b = U b ≫ U a) (π : V ⟶ W)
-    (hπ : ∀ a, U a ≫ π = 0) (u : R)
-    (reg : ∀ (s : Finset κ) (k : κ), k ∉ s → ∀ y : V, (U k).hom y ∈ S U s → u • y ∈ S U s)
-    (inj : ∀ y, π.hom y = 0 → u • y ∈ S U Finset.univ) (surj : ∀ w, ∃ y, u • w = π.hom y) :
-    ∃ f : kos.obj (Kos.of (one.obj V) fun a => one.map (U a)) ⟶ one.obj W, IsIsogenyQuasiIsoUpToScalar (u ^ 2 ^ Fintype.card κ) f := by
-  set Z := Kos.of (one.obj V) fun a => one.map (U a)
-  have hZU : Z.U = fun a => one.map (U a) := by
-    simp only [Z, Kos.of]
-    rw [if_pos fun i j => by rw [← Functor.map_comp, ← Functor.map_comp, comm]]
-  have hz : ∀ i ≠ 0, IsZero (Z.C.X i) := fun i hi => HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0 V i hi
-  let e : Z.C.X 0 ≅ V := HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 V
-  have ehi : ∀ y, e.inv.hom (e.hom.hom y) = y := fun y => by
-    have := ap_eq e.hom_inv_id y
-    simpa only [Rep.hom_comp, Representation.IntertwiningMap.comp_apply, id_ap] using this
-  have eih : ∀ w, e.hom.hom (e.inv.hom w) = w := fun w => by
-    have := ap_eq e.inv_hom_id w
-    simpa only [Rep.hom_comp, Representation.IntertwiningMap.comp_apply, id_ap] using this
-  have hU0 : ∀ a y, ((Z.U a).f 0).hom y = e.inv.hom ((U a).hom (e.hom.hom y)) := fun a y => by
-    rw [hZU]
-    exact ap_eq (HomologicalComplex.single_map_f_self (ComplexShape.up ℤ) 0 (U a)) y
-  have hJ : ∀ s y, y ∈ J Z s ↔ e.hom.hom y ∈ S U s := by
-    intro s y
-    have hm : Submodule.map (e.hom.hom : Z.C.X 0 →ₗ[R] V) (J Z s) = S U s := by
-      rw [J, Submodule.map_span]
-      congr 1
-      ext v
-      simp only [Set.mem_image, Set.mem_iUnion, Set.mem_range, exists_prop]
-      constructor
-      · rintro ⟨_, ⟨b, hb, y, rfl⟩, rfl⟩
-        exact ⟨b, hb, e.hom.hom y, by simp [hU0, eih]⟩
-      · rintro ⟨b, hb, v, rfl⟩
-        exact ⟨_, ⟨b, hb, e.inv.hom v, rfl⟩, by simp [hU0, eih]⟩
-    rw [← hm]
-    constructor
-    · intro h; exact Submodule.mem_map_of_mem h
-    · rintro ⟨y', hy', e'⟩
-      have : y' = y := by
-        have := congrArg e.inv.hom e'
-        simpa [ehi] using this
-      exact this ▸ hy'
-  obtain ⟨f, hf⟩ := koszul_exists_quasiIsogeny Z hz (e.hom ≫ π) (fun a => ext_ap fun y => by
-      have := ap_eq (hπ a) (e.hom.hom y)
-      simp only [Rep.hom_comp, Representation.IntertwiningMap.comp_apply, zero_ap] at this ⊢
-      rw [hU0, eih]; exact this) u
-    (fun s k hk y h => by
-      rw [hJ] at h ⊢
-      rw [hU0, eih] at h
-      rw [map_smul]; exact reg s k hk _ h)
-    (fun y h => by
-      rw [hJ, map_smul]
-      exact inj _ (by simpa only [Rep.hom_comp, Representation.IntertwiningMap.comp_apply] using h))
-    (fun w => by
-      obtain ⟨y, hy⟩ := surj w
-      exact ⟨e.inv.hom y, by simp only [Rep.hom_comp, Representation.IntertwiningMap.comp_apply, eih]; exact hy⟩)
-  exact ⟨f, hf⟩
 end one
 
-theorem QIsog.mul {V V' : RepCochainComplex R G} {f : V ⟶ V'} {v : R} (h : IsIsogenyQuasiIsoUpToScalar v f) (w : R) : IsIsogenyQuasiIsoUpToScalar (w * v) f := by
-  intro i x y hx hy
-  obtain ⟨a, b, e1, e2⟩ := h i x y hx hy
-  exact ⟨w • a, w • b, by rw [mul_smul, e1, map_smul], by rw [mul_smul, e2, smul_add, map_smul, map_smul]⟩
 end ArtinAllFieldsProofs.ChartPrincipalSeriesMap

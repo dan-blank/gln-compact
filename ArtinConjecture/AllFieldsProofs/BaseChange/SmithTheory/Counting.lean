@@ -60,10 +60,6 @@ theorem subsingleton_of_biprod_right (n : ℕ) (h : Subsingleton ((T ⊞ D).homo
     Subsingleton (D.homology n) :=
   (homologyMap_inr_injective (T := T) (D := D) n).subsingleton
 
-theorem subsingleton_of_biprod_left (n : ℕ) (h : Subsingleton ((T ⊞ D).homology n)) :
-    Subsingleton (T.homology n) :=
-  (homologyMap_inl_injective (T := T) (D := D) n).subsingleton
-
 theorem exactAt_iff_subsingleton (C : ChainComplex (ModuleCat.{0} κ) ℕ) (n : ℕ) :
     C.ExactAt n ↔ Subsingleton (C.homology n) := by
   rw [HomologicalComplex.exactAt_iff_isZero_homology, ModuleCat.isZero_iff_subsingleton]
@@ -85,12 +81,6 @@ theorem ModFin.of_iso {C D : ChainComplex (ModuleCat.{0} κ) ℕ} (e : C ≅ D) 
   · rw [exactAt_iff_subsingleton]
     have := (exactAt_iff_subsingleton C i).1 (hd i hi)
     exact (HomologicalComplex.homologyMapIso e i).symm.toLinearEquiv.injective.subsingleton
-
-theorem acyclic_of_iso {C D : ChainComplex (ModuleCat.{0} κ) ℕ} (e : C ≅ D) (h : C.Acyclic) : D.Acyclic := by
-  intro i
-  have hi := h i
-  rw [exactAt_iff_subsingleton] at hi ⊢
-  exact (HomologicalComplex.homologyMapIso e i).symm.toLinearEquiv.injective.subsingleton
 
 theorem finite_X₁ {X₁ X₂ X₃ : ChainComplex (ModuleCat.{0} κ) ℕ} {f : X₁ ⟶ X₂} {g : X₂ ⟶ X₃} {w : f ≫ g = 0}
     (hS : (ShortComplex.mk f g w).ShortExact) (n : ℕ) (h3 : Module.Finite κ (X₃.homology (n + 1)))
@@ -118,17 +108,5 @@ theorem SmithPair.modFin {C D : ChainComplex (ModuleCat.{0} κ) ℕ} (h : SmithP
   refine subsingleton_of_biprod_right n (subsingleton_X₁ h₁ n ?_ ?_)
   · exact (exactAt_iff_subsingleton S (n + 1)).1 (hS (n + 1) (by omega))
   · exact (exactAt_iff_subsingleton C n).1 (hCd n (by omega))
-
-theorem SmithPair.acyclic {C D : ChainComplex (ModuleCat.{0} κ) ℕ} (h : SmithPair C D) (hC : C.Acyclic) : D.Acyclic := by
-  obtain ⟨S, T, d, hS, hT, ⟨f₁, g₁, w₁, h₁⟩, ⟨f₂, g₂, w₂, h₂⟩⟩ := h
-  have hCs : ∀ n, Subsingleton (C.homology n) := fun n => (exactAt_iff_subsingleton C n).1 (hC n)
-  have hST : ∀ n, Subsingleton (S.homology n) ∧ Subsingleton (T.homology n) := by
-    refine down_induct d (fun n hn => ⟨(exactAt_iff_subsingleton S n).1 (hS n hn),
-      (exactAt_iff_subsingleton T n).1 (hT n hn)⟩) (fun n ih => ?_)
-    exact ⟨subsingleton_of_biprod_left n (subsingleton_X₁ h₂ n ih.2 (hCs n)),
-      subsingleton_of_biprod_left n (subsingleton_X₁ h₁ n ih.1 (hCs n))⟩
-  intro n
-  rw [exactAt_iff_subsingleton]
-  exact subsingleton_of_biprod_right n (subsingleton_X₁ h₁ n (hST (n + 1)).1 (hCs n))
 
 end ArtinAllFieldsProofs.SmithTheoryCounting

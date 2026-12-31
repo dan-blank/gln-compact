@@ -24,10 +24,4 @@ theorem real_imports (s : κ.Std) : (real κ).Imports where
   ample_mem _ := real_katz_mem κ
   ample_zeta h := real_katz_zeta κ s h
 
-variable (E) in
-theorem exists_imports (odd : p ≠ 2) :
-    ∃ (W : Type) (_ : CommRing W) (_ : Algebra ℤ_[p] W) (_ : IsCoef p W) (κ : KroneckerClassFamily E W) (_ : κ.Std), (real κ).Imports :=
-  let ⟨W, _, _, _, κ, ⟨s⟩⟩ := exists_std E odd
-  ⟨W, _, _, ‹_›, κ, s, real_imports κ s⟩
-
 end ArtinAllFields.Pat

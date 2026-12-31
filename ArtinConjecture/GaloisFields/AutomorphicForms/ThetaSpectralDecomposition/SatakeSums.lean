@@ -36,8 +36,6 @@ theorem intOn {k : Fld} [NumberField k] [IsCMField k] (g : GlobalChoices k) {N :
     rw [h1, inv_one, mul_one]
     exact hC _
 
-theorem spectralFinitenessCM_of (h : CuspFormFiniteEigenSum) : SpectralFinitenessCM := fun k _ _ N Sg F hN hA => h k N Sg F hN hA
-
 theorem translatedThetaFiniteDecomposition_of (hF : HeckeDoubleCosetFinite) (hC : ThetaTranslateAdmissible) (hFin : SpectralFinitenessCM) (hM : ThetaComponentMemFamily) : TranslatedThetaFiniteDecomposition := by
   intro hIn hSubgroupTreeOfCharts hSat hFC k _ _ k' L K _ _ hS T gc hB g n O hn
   obtain ⟨κ1, h1⟩ := hC hIn hSubgroupTreeOfCharts hSat hFC k k' L K hS T gc hB g n O hn

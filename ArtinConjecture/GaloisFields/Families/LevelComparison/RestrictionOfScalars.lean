@@ -18,9 +18,6 @@ def rsL {M N : ModuleCat.{0} R} (g : M →ₗ[R] N) :
   map_add' := g.map_add
   map_smul' r x := g.map_smul (f r) x
 
-theorem ev_restrictScalars_map (φ : P ⟶ Q) (j : ℕ) (x : P.X j) : ev ((rsC f).map φ) j x = ev φ j x := rfl
-theorem dd_restrictScalars (i j : ℕ) (x : P.X i) : dd ((rsC f).obj P) i j x = dd P i j x := rfl
-
 theorem ScalarRestrictionHomotopy.rs {φ ψ : P ⟶ Q} (h : Hq φ ψ) : Hq ((rsC f).map φ) ((rsC f).map ψ) := by
   obtain ⟨H, hH⟩ := h
   exact ⟨fun j => rsL (H j), fun j x => hH j x⟩

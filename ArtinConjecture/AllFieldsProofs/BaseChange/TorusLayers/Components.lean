@@ -67,11 +67,6 @@ theorem exists_compHom (hη : η ∈ S.homs A) (v : S.primes) :
   exact ⟨f.comp (S.art.toMonoidHom.comp (S.part {v}).toMonoidHom), fun h => by
     rw [comp, hf, Lev.toCl_out]; rfl⟩
 
-theorem comp_mul' (hη : η ∈ S.homs A) (v : S.primes) (a b : S.H) :
-    comp S η v (a * b) = comp S η v a + comp S η v b := by
-  obtain ⟨f, hf⟩ := exists_compHom hη v
-  rw [← hf, ← hf, ← hf, map_mul, toAdd_mul]
-
 theorem comp_one (hη : η ∈ S.homs A) (v : S.primes) : comp S η v 1 = 0 := by
   obtain ⟨f, hf⟩ := exists_compHom hη v
   rw [← hf, map_one, toAdd_one]

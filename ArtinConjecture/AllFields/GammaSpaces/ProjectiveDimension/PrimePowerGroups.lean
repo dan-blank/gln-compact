@@ -101,18 +101,6 @@ theorem projective_of_aug (hΓ : IsPGroup p Γ) {S : ShortComplex (Representatio
     obtain ⟨y, rfl⟩ := Ext.covariant_sequence_exact₂ _ hT x (Subsingleton.elim _ _)
     rw [Subsingleton.elim y 0, Ext.zero_comp]
 
-theorem projective_of_trivial (hΓ : IsPGroup p Γ) (Z : RepresentationDiagram k Γ) (h : Subsingleton (Ext.{1} Z ((Functor.const _).obj (.of k k)) 1)) :
-    Projective Z := by
-  obtain ⟨S, hS, _, rfl⟩ := exists_pres Z
-  refine projective_of_aug hΓ hS fun x hx => (Submodule.Quotient.mk_eq_zero _).1 ((Module.forall_dual_apply_eq_zero_iff k _).1 fun l => ?_)
-  obtain ⟨b, hb⟩ := (ext_one_iff hS _).1 h
-    (homMk (l ∘ₗ (aug S.X₁).mkQ :) fun g x => congrArg l ((Submodule.Quotient.eq _).2 (sub_mem_aug _ g x)))
-  obtain ⟨y, hy⟩ := mem_aug.1 hx
-  have : lm b (lm S.f x) = 0 := by
-    rw [← hy, map_sum]
-    exact Finset.sum_eq_zero fun g _ => by rw [map_sub, lm_rho]; exact sub_self _
-  exact (congrArg (lm · x) hb).symm.trans this
-
 theorem projective_restrictScalars (hΓ : IsPGroup p Γ) {k₀ : Type} [Field k₀] (ι : k₀ →+* k) (Z : RepresentationDiagram k Γ) :
     Projective (Z ⋙ ModuleCat.restrictScalars ι) ↔ Projective Z := by
   refine ⟨fun h => ?_, fun h => ?_⟩

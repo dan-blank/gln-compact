@@ -10,7 +10,6 @@ variable {A : Type} [CommRing A] {E : Cx A}
 
 theorem aEnd_of_mul (X Y : End E) : DegreewiseAddEnd.of (X * Y) = DegreewiseAddEnd.of X * DegreewiseAddEnd.of Y := rfl
 theorem aEnd_of_sub (X Y : End E) : DegreewiseAddEnd.of (X - Y) = DegreewiseAddEnd.of X - DegreewiseAddEnd.of Y := rfl
-theorem aEnd_of_add (X Y : End E) : DegreewiseAddEnd.of (X + Y) = DegreewiseAddEnd.of X + DegreewiseAddEnd.of Y := rfl
 theorem aEnd_of_one : DegreewiseAddEnd.of (1 : End E) = 1 := rfl
 theorem aEnd_of_smul (c : A) (X : End E) : DegreewiseAddEnd.of (c • X) = DegreewiseAddEnd.of (c • (1 : End E)) * DegreewiseAddEnd.of X := rfl
 
@@ -61,9 +60,6 @@ theorem vanishesBelowBand.mul {n n' : ℕ} {U V : Matrix (Fin m) (Fin m) R} (hU 
   by_cases hq : q.1 < i.1 + n
   · rw [hU i q hq, zero_mul]
   · rw [hV q l (by omega), mul_zero]
-
-theorem vanishesBelowBand.sub {n : ℕ} {U V : Matrix (Fin m) (Fin m) R} (hU : vanishesBelowBand n U) (hV : vanishesBelowBand n V) : vanishesBelowBand n (U - V) := by
-  intro i l hil; rw [Matrix.sub_apply, hU i l hil, hV i l hil, sub_zero]
 
 theorem vanishesBelowBand.eq_zero {n : ℕ} (h : m ≤ n) {U : Matrix (Fin m) (Fin m) R} (hU : vanishesBelowBand n U) : U = 0 := by
   ext i l; exact hU i l (by have := l.2; omega)

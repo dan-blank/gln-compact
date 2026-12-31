@@ -15,8 +15,6 @@ variable {p : ℕ} [Fact p.Prime] {C A ν : Type} [NormedField C] [NormedAlgebra
 variable (S) in
 def atV : S.V A →ₗ[A] S.H S.v → ν → A := ⟨⟨fun w g i => w (S.v, i) g, fun _ _ => rfl⟩, fun _ _ => rfl⟩
 
-theorem atV_apply (w : S.V A) (g i) : atV S w g i = w (S.v, i) g := rfl
-
 theorem at_v {w : S.V A} (hw : ∀ b, w b ∈ S.Z b χ) (j : ν) :
     (w (S.v, j) : S.H S.v → A) ∈ coc (S.base S.v) fun g => (χ (S.π S.v g) : C) • (S.ψ (S.v, j) g : A) := hw (S.v, j)
 

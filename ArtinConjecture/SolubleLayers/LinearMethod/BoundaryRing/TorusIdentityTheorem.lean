@@ -181,45 +181,4 @@ theorem Hol.exists_forall_ne [Countable ι] {f : ι → Chars G C → C} (hf : �
   obtain ⟨y, hy, h⟩ := (mem_closure_iff_nhds_basis Metric.nhds_basis_closedBall).1 (this x) ε hε
   exact ⟨_, (key x y hε).2 h, by simpa using hy⟩
 
-theorem Hol.exists_div [Fintype ι] {g : ι → G} (hf : Hol f) (hg : IsFreeFamily p g) (χ₀ : Chars G C)
-    (h : ∀ χ : Chars G C, (∀ i, χ (g i) = χ₀ (g i)) → f χ = 0) :
-    ∃ q : ι → Chars G C → C, (∀ i, Hol (q i)) ∧ ∀ χ, f χ = ∑ i, ((χ (g i) : C) - χ₀ (g i)) * q i χ := by
-  classical
-  obtain ⟨n, b, hb⟩ := exists_torusBasis_sum hg
-  obtain ⟨a, ha⟩ := hb.hol_iff.1 (hf.translate χ₀)
-  choose ρ hρ _ using fun χ : Chars G C => hb.existsUnique (Sum.elim 0 fun j => (χ (b j) : C) - 1) (by simp [norm_sub_one_lt χ])
-  have one (m) : ∃ q : ι → Chars G C → C, (∀ i, Hol (q i)) ∧ (∀ i (r : ℝ), 0 ≤ r → ∀ χ ∈ ball C .univ r, ‖q i χ‖ * r ≤ r ^ ∑ j, m j) ∧
-      ∀ χ, mon (Sum.elim g b) m χ - mon (Sum.elim g b) m (ρ χ) = ∑ i, ((χ (g i) : C) - 1) * q i χ := by
-    by_cases! k : ∀ i, m (.inl i) = 0
-    · exact ⟨fun _ _ => 0, fun _ => .const 0, fun _ r h _ _ => by simp [h], fun χ => by simp only [mon, hρ]; simp [k]⟩
-    obtain ⟨i, hi⟩ := k
-    obtain ⟨m, rfl⟩ : ∃ l : ι ⊕ Fin n → ℕ, m = l + Pi.single (Sum.inl i) 1 := ⟨m - Pi.single (Sum.inl i) 1, funext fun j => by
-      by_cases e : j = .inl i <;> simp [e]; omega⟩
-    have e (χ : Chars G C) (j) : mon (Sum.elim g b) (Pi.single j 1) χ = χ (Sum.elim g b j) - 1 := by simp [mon, Pi.single_apply]
-    refine ⟨fun j χ => if j = i then mon (Sum.elim g b) m χ else 0, fun j => ?_, fun j r h χ k => ?_, fun χ => ?_⟩ <;> dsimp only
-    · split_ifs; exacts [hol_mon _ _, .const 0]
-    · split_ifs
-      · simp only [Pi.add_apply, Finset.sum_add_distrib, Fintype.sum_pi_single', pow_succ]
-        gcongr; exact norm_mon_le _ m k
-      · simp [h]
-    · simp only [mon_add, e, hρ]; simp [mul_comm]
-  choose q q1 q2 q3 using one
-  have key (i U) (hU : Affinoid U) (ε : ℝ) (hε : 0 < ε) : ∀ᶠ m in cofinite, ∀ χ ∈ U, ‖a m * q m i χ‖ ≤ ε := by
-    obtain ⟨r, r0, r1, hr⟩ := hU.subset_ball
-    obtain ⟨x, -, x1, x2⟩ := exists_norm_btwn p C one_pos r1
-    obtain ⟨ψ, -, k⟩ := hb.exists_diag x2 le_rfl
-    refine (small (ha ψ) (mul_pos hε (r0.trans x1))).mono fun m h χ hχ => le_of_mul_le_mul_right (le_trans ?_ h) (r0.trans x1)
-    rw [k, norm_mul, norm_mul, norm_pow, mul_assoc]
-    gcongr
-    exact q2 m i _ (norm_nonneg x) χ (ball_mono x1.le (hr hχ))
-  refine ⟨_, fun i => (Hol.const (χ₀ (g i) : C)⁻¹).mul ((Hol.tsum (fun m => (Hol.const (a m)).mul (q1 m i)) (key i)).translate χ₀⁻¹),
-    (mul_left_surjective χ₀).forall.2 fun χ => ?_⟩
-  have := ((ha χ).sub (ha (ρ χ))).unique ((hasSum_sum (s := .univ) fun i _ => (summable fun ε hε =>
-    (key i _ (.singleton χ) ε hε).mono fun _ h => h χ rfl).hasSum.mul_left ((χ (g i) : C) - 1)).congr_fun fun m => by
-      simp only [← mul_sub, q3, Finset.mul_sum, mul_left_comm])
-  rw [h (χ₀ * ρ χ) fun i => by simpa [sub_eq_zero] using hρ χ (.inl i), sub_zero] at this
-  refine this.trans (Finset.sum_congr rfl fun i _ => ?_)
-  simp only [inv_mul_cancel_left, mul_apply, Units.val_mul]
-  field_simp
-
 end ArtinSoluble.L.Chars

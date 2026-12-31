@@ -62,15 +62,6 @@ theorem carry_one (m : ∀ w ∈ b.null, Δ w ≤ b.r w g + b.r w h → κ w = 1
 theorem carry_y (m : ∀ w ∈ b.null, (κ w).y = 1) : (b.carry t κ g h).y = 1 :=
   b.carry_mem ⟨⟨{z | El.y z = 1}, fun x y => (congrArg₂ (triangularAlgebraMul t) x y).trans (by simp)⟩, rfl⟩ fun w a _ => m w a
 
-theorem carry_ram (m : v ∈ b.ram) (a : g ∈ Dec v) (c : h ∈ Dec v) : b.carry t κ g h = if v ∈ b.null ∧ Δ v ≤ b.r v g + b.r v h then κ v else 1 := by
-  have e w (k : w ∈ b.null ∧ Δ w ≤ b.r w g + b.r w h) : v = w := by
-    by_contra ne
-    have := b.r_other w k.1 v ne g a (.inl m)
-    have := b.r_lt k.1 h
-    omega
-  split_ifs with k
-  · rw [carry, (Finset.eq_singleton_iff_unique_mem (s := {w ∈ b.null | Δ w ≤ b.r w g + b.r w h})).2 ⟨Finset.mem_filter.2 k, fun w m => (e w (Finset.mem_filter.1 m)).symm⟩]; simp
-  · exact b.carry_one fun w x y => (k (e w ⟨x, y⟩ ▸ ⟨x, y⟩)).elim
 end Base
 
 namespace IsLift
@@ -88,8 +79,6 @@ theorem of_isPt' (h : IsPt b.frame T A P) (d : T.IsDeep) (l : T ≤ S) (e : ∀ 
     rw [kappa, (Univ.mem_ker _).1 k, (Univ.mem_ker _).1 (inv_mem k), groupMul_one]
   · rw [sigma, (Univ.mem_ker _).1 (pow_mem (k v m) _)]
     ext i; cases i using Fin.cases <;> simp [LiftingRing.dets]
-
-theorem of_isPt (h : IsPt b.frame T A P) (d : T.IsDeep) (l : T ≤ S) (e : b.loose = ∅) : IsLift b S A P := of_isPt' h d l (by simp [e])
 
 theorem _root_.ArtinAllFields.GaloisLifts.LiftingRing.dets_map (f : R →+* R') (x : El n R) : LiftingRing.dets (f ∘ t) (x.map f) = f ∘ LiftingRing.dets t x := by
   ext i; cases i using Fin.cases <;> simp [LiftingRing.dets, f.map_det, map_toMat, El.a, map_minor]
@@ -126,30 +115,6 @@ theorem mul_of (k : g ∈ b.hom.ker ∨ h ∈ b.hom.ker) : P.x (g * h) = groupLa
 
 theorem unr' : ∀ g ∈ inertiaOff F.G S.set, P.x g = 1 := fun g ⟨w, a, i⟩ => H.unr g ⟨w, fun m => a (place_mem.1 m.1), i⟩
 
-theorem isFlagged_of_kappa_eq_one (e : ∀ w ∈ b.null, kappa P.t P.x w = 1) : IsFlagged S A P :=
-  { H with unr := H.unr', mul := fun g h => by rw [← H.mul, b.carry_one fun w m _ => e w m, groupMul_one] }
-
-theorem tau_pow {v} (m : v ∈ b.ram) : TriangularMonoid.of P.t (P.x (tau v)) ^ Δ v = TriangularMonoid.of P.t (P.x (sigma v)) * TriangularMonoid.of P.t (kappa P.t P.x v) := by
-  have d := tau_mem (b.shallow v m).1
-  have step (a : ℕ) := b.carry_ram (t := P.t) (κ := kappa P.t P.x) m (pow_mem d a) d ▸ H.mul (tau v ^ a) (tau v)
-  have r (k : v ∈ b.null) (a) (l : a < Δ v) : b.r v (tau v ^ a) = a := by
-    induction a with
-    | zero => exact b.mem_ker.1 (by simp) v k
-    | succ a ih => rw [pow_succ, b.r_mul v k, ih (by omega), (b.r_self v k).1, Nat.mod_eq_of_lt l]
-  have pow (a) (l : v ∈ b.null → a < Δ v) : TriangularMonoid.of P.t (P.x (tau v)) ^ a = TriangularMonoid.of P.t (P.x (tau v ^ a)) := by
-    induction a with
-    | zero => rw [pow_zero, pow_zero, H.one]; rfl
-    | succ a ih =>
-      have s := step a
-      rw [if_neg fun ⟨k, e⟩ => by have := l k; rw [r k a (by omega), (b.r_self v k).1] at e; omega, groupMul_one] at s
-      rw [pow_succ, pow_succ, s, ih fun k => (l k).le]; rfl
-  by_cases k : v ∈ b.null
-  · obtain ⟨a, e⟩ := Nat.exists_eq_add_one_of_ne_zero (Nat.ne_zero_of_lt (b.r_lt k 1))
-    have s := step a
-    rw [r k a e.ge, (b.r_self v k).1, if_pos ⟨k, e.le⟩] at s
-    rw [sigma, e, pow_succ, pow_succ, pow a fun _ => e.ge]; exact s.symm
-  · rw [pow _ (absurd · k), kappa, ← H.mul, b.carry_ram m d (inv_mem d), if_neg (k ·.1), mul_inv_cancel, H.one, groupMul_one]; exact (mul_one _).symm
-
 def ker : Subgroup F.G where
   carrier := {g | g ∈ b.hom.ker ∧ P.x g = 1}
   one_mem' := ⟨one_mem _, H.one⟩
@@ -158,12 +123,6 @@ def ker : Subgroup F.G where
 
 theorem coe_ker : (H.ker : Set F.G) = (⋂ w : b.null, {g | b.r w g = 0}) ∩ ((⋂ i, ⋂ k, {g | (P.x g).y i k = (1 : Mat n R) i k}) ∩ ⋂ j, {g | (P.x g).e j = 0}) :=
   Set.ext fun g => and_congr (b.mem_ker.trans (by simp)) (by simp [El.ext_iff, ← Matrix.ext_iff, funext_iff])
-
-theorem closed_ker [IsNoetherianRing A] : IsClosed (H.ker.map F.G.subtype : Set (𝔾 p)) := by
-  refine F.K.isClosed.isClosedMap_subtype_val (H.ker : Set F.G) ?_
-  rw [coe_ker]
-  exact (isClosed_iInter fun w : b.null => (b.r_cont w w.2).isClosed_fiber _).inter <|
-    (isClosed_iInter fun i => isClosed_iInter fun k => (H.cont_y i k).isClosed_eq (.const _)).inter (isClosed_iInter fun j => (H.cont_e j).isClosed_zero)
 
 theorem exists_inv (u : ∀ j a, IsUnit (1 - P.t j * a)) (g) : ∃ d, groupLaw₂ P.t (P.x g) d = 1 :=
   (central_inv u (c := groupLaw₂ P.t (P.x g) (P.x g⁻¹)) ((H.mul_y _ _).symm.trans (by simp [H.one]))).elim fun _ e => ⟨_, (el_gmul_assoc ..).symm.trans e⟩

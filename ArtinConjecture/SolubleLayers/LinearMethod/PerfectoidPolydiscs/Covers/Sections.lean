@@ -46,9 +46,6 @@ theorem det_mem : (𝔅.mat φ).det ∈ 𝔅.W Ω ^ Fintype.card (LegIndex F N) 
   rw [Matrix.det_apply]
   refine sum_mem fun w _ => zsmul_mem ?_ _
   simpa using SetLike.prod_mem_graded (fun n : ℕ => 𝔅.W Ω ^ n) (F := .univ) (fun _ => F.a) _ fun i _ => 𝔅.mat_mem hφ (w i) i
-theorem mat_inj (hφ' : .of φ' ∈ spec (MatrixDisc F N)) (e : 𝔅.mat φ = 𝔅.mat φ') : φ = φ' := point_ext hφ hφ' fun ⟨b, i, j⟩ a => by
-  rw [← entry_coord]
-  exact DFunLike.congr_fun ((𝔅.isSec_ent Ω).bij.injOn (x₁ := φ.comp _) (x₂ := φ'.comp _) (PerfectoidCovers.comp_mem (mapsTo_entry i j) hφ) (PerfectoidCovers.comp_mem (mapsTo_entry i j) hφ') (congrFun₂ e i j)) _
 theorem mat_eq_zero {i j} : 𝔅.mat φ i j = 0 ↔ ∀ b, φ (Hol.coord _ (b, i, j) 1) = 0 :=
   ((𝔅.isSec_ent Ω).eq_zero_iff isMor_add_disc disc_rad_zero (PerfectoidCovers.comp_mem (mapsTo_entry i j) hφ)).trans (by simp)
 theorem of_mem_tri : .of φ ∈ Tri F N ↔ (𝔅.mat φ).BlockTriangular id :=
@@ -57,7 +54,6 @@ theorem l_mat (σ i j) : Λ.c σ • 𝔅.l Ω σ (𝔅.mat φ i j) = φ (lY F N
 theorem l_det (σ) : Λ.c σ ^ N • 𝔅.l Ω σ (𝔅.mat φ).det = φ (lY F N σ).det := by
   rw [φ.map_det, ← show Λ.c σ • (𝔅.l Ω σ).mapMatrix (𝔅.mat φ) = φ.mapMatrix (lY F N σ) from Matrix.ext (𝔅.l_mat hφ σ),
     Matrix.det_smul_of_tower, Fintype.card_fin, RingHom.map_det]
-theorem of_mem_invertibleLocus : .of φ ∈ InvertibleLocus F N ↔ ∀ σ, 𝔅.l Ω σ (𝔅.mat φ).det ≠ 0 := by simp [InvertibleLocus, hφ, ← 𝔅.l_det hφ, Λ.c_ne]
 theorem mat_comp_actY (g h : GL (Fin N) K) : 𝔅.mat (φ.comp (twoSidedMulPullback F g h)) = g.1.map (algebraMap K _) * 𝔅.mat φ * h.1.map (algebraMap K _) := by
   ext i j
   have S := 𝔅.isSec_ent Ω
@@ -74,13 +70,6 @@ theorem det_mat_comp_actY (g h : GL (Fin N) K) : (𝔅.mat (φ.comp (twoSidedMul
   simp only [𝔅.mat_comp_actY hφ, Matrix.det_mul, ← RingHom.mapMatrix_apply, ← RingHom.map_det]
   rw [mul_right_comm, ← map_mul, Algebra.smul_def]; rfl
 end
-theorem exists_mat (x : Matrix (Fin N) (Fin N) (𝔅.B Ω)) (h : ∀ i j, x i j ∈ 𝔅.W Ω ^ F.a) :
-    ∃ φ : Hol (MatrixDisc F N) →ₐ[ℂ_[p]] Ω, .of φ ∈ spec _ ∧ 𝔅.mat φ = x := by
-  choose ψ m e using fun i j => (𝔅.isSec_ent Ω).bij.surjOn (h i j)
-  obtain ⟨φ, ⟨hφ, H⟩, -⟩ := existsUnique_point (MatrixDisc F N) (fun i => PerfectoidCovers.chr (ψ i.2.1 i.2.2) i.1) fun i => coord_lt_one (m _ _) _
-  exact ⟨φ, hφ, Matrix.ext fun i j => (congrArg 𝔅.ent (point_ext (PerfectoidCovers.comp_mem (mapsTo_entry i j) hφ) (m i j) fun b a => by
-    rw [AlgHom.comp_apply, entry_coord, H]; rfl)).trans (e i j)⟩
-
 section
 variable {φ φ' : Hol (LegDisc Λ J) →ₐ[ℂ_[p]] Ω} (hφ : .of φ ∈ spec (LegDisc Λ J))
 include hφ
@@ -184,7 +173,6 @@ theorem isPoly_mat {f : Hol (MatrixDisc F N) →ₐ[ℂ_[p]] R} (h : Set.MapsTo 
 
 namespace IsPoly
 variable {𝔅}
-theorem add : 𝔅.IsPoly Z s → 𝔅.IsPoly Z t → 𝔅.IsPoly Z fun Ω φ => s Ω φ + t Ω φ := fun ⟨P, h⟩ ⟨Q, k⟩ => ⟨P + Q, fun _ _ => by rw [map_add, ← h, ← k]⟩
 theorem sub : 𝔅.IsPoly Z s → 𝔅.IsPoly Z t → 𝔅.IsPoly Z fun Ω φ => s Ω φ - t Ω φ := fun ⟨P, h⟩ ⟨Q, k⟩ => ⟨P - Q, fun _ _ => by rw [map_sub, ← h, ← k]⟩
 theorem mul : 𝔅.IsPoly Z s → 𝔅.IsPoly Z t → 𝔅.IsPoly Z fun Ω φ => s Ω φ * t Ω φ := fun ⟨P, h⟩ ⟨Q, k⟩ => ⟨P * Q, fun _ _ => by rw [map_mul, ← h, ← k]⟩
 theorem smul (h : 𝔅.IsPoly Z s) (k : K) : 𝔅.IsPoly Z fun Ω φ => k • s Ω φ := by simpa only [Algebra.smul_def] using (𝔅.isPoly_const k).mul h

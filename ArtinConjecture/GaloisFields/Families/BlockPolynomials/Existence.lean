@@ -107,13 +107,6 @@ theorem norm_diamondCharacter_sub_one_lt {χ : Arith D} {n : ℕ} (h : χ.Lev n)
   convert h (Pi.single i (m.val : ℤ_[B.p])) using 3
   rw [← Nat.cast_pow, Nat.cast_smul_eq_nsmul]
 
-theorem norm_secondBlockCharacterValue_sub_one_lt {χ : Arith D} {n : ℕ} (h : χ.Lev n) (i : Fin D.r) (w : RamanujanSelberg.Pl D.K)
-    (t : (𝓞 D.F ⧸ (D.q i n).asIdeal)ˣ) : ‖secondBlockCharacterValue χ i n w t - 1‖ < 1 := by
-  unfold secondBlockCharacterValue
-  split_ifs
-  · exact norm_diamondCharacter_sub_one_lt h i _
-  · exact inv_near (Or.inl rfl) (norm_diamondCharacter_sub_one_lt h i _)
-
 theorem unr_val {w : RamanujanSelberg.Pl D.K} {U : WD (LocalCorrespondence.lf w) 1} (h : U.Unr) (τ : (LocalCorrespondence.lf w).W) (hτ : LocalCorrespondence.LF.deg τ = 0) :
     weilCharacterValue U τ = 1 := ((ArtinGaloisProofs.f42.unr_iff).1 h).2 τ hτ
 

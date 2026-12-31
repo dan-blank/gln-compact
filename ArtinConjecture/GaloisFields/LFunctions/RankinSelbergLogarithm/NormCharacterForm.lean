@@ -12,8 +12,6 @@ variable {F : Type} [Field F] [NumberField F]
 
 def chF (t : ℝ) : RamanujanSelberg.Form F := ⟨1, Nat.one_pos, ArtinGaloisProofs.HeckeCharacterOfForm.toG (chi t), ArtinGaloisProofs.HeckeCharacterOfForm.isCuspForm_formOfCharacter (isHeckeCharacter_chi t)⟩
 
-theorem normCharacterForm_rank (t : ℝ) : (chF (F := F) t).n = 1 := rfl
-
 theorem normCharacterForm_spherical (t : ℝ) : Sph (chF (F := F) t).φ := ArtinGaloisProofs.HeckeCharacterOfForm.spherical_formOfCharacter (isHeckeCharacter_chi t)
 
 theorem normCharacterForm_satake (t : ℝ) (v : RamanujanSelberg.Pl F) : RamanujanSelberg.Sat v (chF (F := F) t).φ {((RamanujanSelberg.q v : ℝ) : ℂ) ^ (t * I)} := by

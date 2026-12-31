@@ -17,18 +17,13 @@ theorem FamilyCountHypotheses.polLoc : ArtinGalois.BaseChangeLemmaOfInputs.PolLo
 theorem FamilyCountHypotheses.cenInf : ArtinGalois.BaseChangeLemmaOfInputs.CenInf := pr.2.1
 theorem FamilyCountHypotheses.ellPar : ArtinGalois.BaseChangeLemmaOfInputs.EllPar := pr.2.2.1
 theorem FamilyCountHypotheses.sphericalCuspFormTranslate_holds : ArtinGalois.BaseChangeLemmaOfInputs.SphericalCuspFormTranslate := pr.2.2.2.1
-theorem FamilyCountHypotheses.awCond : ArtinGalois.BaseChangeLemmaOfInputs.IsArtinConductorExponent := pr.2.2.2.2.1
 theorem FamilyCountHypotheses.spanLoc : ArtinGalois.BaseChangeLemmaOfInputs.SpanLoc := pr.2.2.2.2.2.1
 theorem FamilyCountHypotheses.scFin : ArtinGalois.BaseChangeLemmaOfInputs.SupercuspidalFinitenessUniform := pr.2.2.2.2.2.2.1
 theorem FamilyCountHypotheses.nearPar : ArtinGalois.BaseChangeIntermediate.NearPar := pr.2.2.2.2.2.2.2.1
-theorem FamilyCountHypotheses.cond : WeilDeligneDictionary.Conductors := pr.2.2.2.2.2.2.2.2.1
 theorem FamilyCountHypotheses.one : ArtinGalois.LocalGlobalCompatibilityInputs.One := pr.2.2.2.2.2.2.2.2.2.1
-theorem FamilyCountHypotheses.hkForm : ArtinGalois.LocalGlobalCompatibilityInputs.HeckeCharacterRankOneForm := pr.2.2.2.2.2.2.2.2.2.2.1
-theorem FamilyCountHypotheses.compOne : ArtinGalois.LocalGlobalCompatibilityInputs.CompOne := pr.2.2.2.2.2.2.2.2.2.2.2.1
 theorem FamilyCountHypotheses.tree : Tree := pr.2.2.2.2.2.2.2.2.2.2.2.2.1
 theorem FamilyCountHypotheses.brumleyThornerZaman₂ : BrumleyThornerZaman := pr.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 theorem FamilyCountHypotheses.e1 : ArtinGalois.EllipticPrimeRank.E1 := pr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem FamilyCountHypotheses.e2 : EllipticParameterPrimeRank := pr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
 end acc
 
 def DeepIso {k : Fld} [NumberField k] [IsCMField k] (Tw : Tower2 k) (e : ℕ) (t t' : Tw.Dat) : Prop :=

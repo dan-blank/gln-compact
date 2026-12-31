@@ -37,7 +37,4 @@ theorem mInv_of_adetInv (hA : AdelicDetProductFormula) : ModulusRationalInvarian
   simp only [Setup.m, coneDet_act]
   rw [mul_assoc, mul_comm (X.detProduct₂ z.1), ← mul_assoc, hA K N X g z.2, mul_comm]
 
-theorem stokes_quotient_of_product_formula (hT : TopInv) (hA : AdelicDetProductFormula) (hC : ModulusRationalInvariant → Cpt) : StY :=
-  stokes_quotient_of_split hT (rad_holds (mInv_of_adetInv hA)) (hC (mInv_of_adetInv hA))
-
 end ArtinGaloisProofs.SlabStokes

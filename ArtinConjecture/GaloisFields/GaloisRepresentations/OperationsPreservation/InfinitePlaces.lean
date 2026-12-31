@@ -6,8 +6,6 @@ noncomputable section
 namespace ArtinGaloisProofs.SmallnessUnderOperations
 set_option backward.isDefEq.respectTransparency false
 
-def ng (c : ℤ × ℂ) : ℤ × ℂ := (c.1, -star c.2)
-
 theorem smallR_iff (P : RealParameter₄) : SmallR P ↔ IsSmallSymmetricParameter (l := WeilDeligneTheory.locR) P := Iff.rfl
 
 theorem smallC_dual {P : ComplexParameter₅} (h : SmallC P) : SmallC (dualComplex P) := by
@@ -185,23 +183,5 @@ theorem det_restrict_real_complex (P : RealParameter₄) : detComplex (Automorph
     rw [ih, det_real_cons c]
     rcases c with ⟨a | a, u⟩ <;> simp [detComplex, detReal, mu, Prod.ext_iff]
     ring
-
-theorem det_complex_orient_congr {F K : Type} [Field F] [Field K] [Algebra F K] (v : NumberField.InfinitePlace F)
-    (w : NumberField.InfinitePlace K) {P Q : ComplexParameter₅} (h : detComplex P = detComplex Q) :
-    detComplex (ArtinGalois.Aut.orient v w P) = detComplex (ArtinGalois.Aut.orient v w Q) := by
-  unfold ArtinGalois.Aut.orient
-  split_ifs
-  · exact h
-  · have key : ∀ R : ComplexParameter₅, detComplex (R.map fun a => (-a.1, a.2)) = (-(detComplex R).1, (detComplex R).2) := by
-      intro R
-      induction R using Multiset.induction_on with
-      | empty => simp [detComplex]; rfl
-      | cons c R ih =>
-        rw [Multiset.map_cons]
-        simp only [detComplex, Multiset.sum_cons] at *
-        rw [ih]
-        simp [Prod.ext_iff]
-        ring
-    rw [key, key, h]
 
 end ArtinGaloisProofs.SmallnessUnderOperations

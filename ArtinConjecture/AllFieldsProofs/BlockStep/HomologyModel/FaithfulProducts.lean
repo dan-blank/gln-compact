@@ -65,8 +65,6 @@ theorem comp_piLinear (q : I) (g : ∀ q, Mm q →ₗ[Rr q] Nn q) : comp q (piL 
 theorem piLinear_comp (g : ∀ q, Nn q →ₗ[Rr q] Pp q) (g' : ∀ q, Mm q →ₗ[Rr q] Nn q) :
     piL g ∘ₗ piL g' = piL fun q => g q ∘ₗ g' q := rfl
 
-theorem piLinear_id : piL (fun q => (LinearMap.id : Mm q →ₗ[Rr q] Mm q)) = LinearMap.id := rfl
-
 theorem piLinear_congr {g g' : ∀ q, Mm q →ₗ[Rr q] Nn q} (h : ∀ q, g q = g' q) : piL g = piL g' := by
   rw [funext h]
 
@@ -96,17 +94,6 @@ def tlL : ((∀ q, Mm q) →ₗ[∀ q, Rr q] (∀ q, Nn q)) →ₗ[∀ q, Rr q] 
   map_smul' a u := by
     ext F q κ
     simp [tl, piLinear_apply, comp_smul]
-
-theorem copiesMap_mem_smul_top (𝔞 : Ideal (∀ q, Rr q)) {u : (∀ q, Mm q) →ₗ[∀ q, Rr q] (∀ q, Nn q)}
-    (hu : u ∈ 𝔞 • (⊤ : Submodule (∀ q, Rr q) _)) : tl ι u ∈ 𝔞 • (⊤ : Submodule (∀ q, Rr q) _) := by
-  have h : tlL ι u ∈ (𝔞 • (⊤ : Submodule (∀ q, Rr q) ((∀ q, Mm q) →ₗ[∀ q, Rr q] (∀ q, Nn q)))).map (tlL ι) :=
-    Submodule.mem_map_of_mem hu
-  rw [Submodule.map_smul''] at h
-  exact (Submodule.smul_le.2 fun r hr n _ => Submodule.smul_mem_smul hr Submodule.mem_top) h
-
-theorem copiesMap_sub (u v : (∀ q, Mm q) →ₗ[∀ q, Rr q] (∀ q, Nn q)) : tl ι (u - v) = tl ι u - tl ι v := map_sub (tlL ι) u v
-theorem copiesMap_smul (a : ∀ q, Rr q) (u : (∀ q, Mm q) →ₗ[∀ q, Rr q] (∀ q, Nn q)) : tl ι (a • u) = a • tl ι u := map_smul (tlL ι) a u
-theorem copiesMap_add (u v : (∀ q, Mm q) →ₗ[∀ q, Rr q] (∀ q, Nn q)) : tl ι (u + v) = tl ι u + tl ι v := map_add (tlL ι) u v
 
 end pi
 

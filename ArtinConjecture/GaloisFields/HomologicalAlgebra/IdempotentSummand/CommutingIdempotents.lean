@@ -68,10 +68,6 @@ theorem prod_cover {α : Type} (g : α → K) (hc : ∀ a b, Commute (g a) (g b)
     obtain ⟨b, hb, e⟩ := hL c
     exact List.mem_map.2 ⟨b, hb, e⟩
 
-theorem pow_idem {e : K} (he : e * e = e) : ∀ k, e ^ (k + 1) = e
-  | 0 => by simp
-  | k + 1 => by rw [pow_succ, pow_idem he k, he]
-
 end lists
 
 variable {R : Type} [CommRing R]

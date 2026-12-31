@@ -199,5 +199,3 @@ theorem baseChangeInvariants_holds : InvariantsBaseChangeDimension p := by
 
 end
 end ArtinGaloisProofs.LimitEulerDescent
-
-theorem ArtinGaloisProofs.LimitEulerDescent.baseChangeInvariantsAllPrimes_holds : ArtinGalois.TateEulerLimit.BCInvC := fun q _ => ArtinGaloisProofs.LimitEulerDescent.baseChangeInvariants_holds (p := q)

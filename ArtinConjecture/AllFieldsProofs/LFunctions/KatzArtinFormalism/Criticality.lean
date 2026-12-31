@@ -12,8 +12,6 @@ theorem cls_mul (S : Set (FinitePlaceType K)) (x y : (FiniteAdeles₆ K)ˣ) : cl
 
 theorem cls_one (S : Set (FinitePlaceType K)) : cls K S 1 = 1 := rfl
 
-theorem cls_pow (S : Set (FinitePlaceType K)) (x : (FiniteAdeles₆ K)ˣ) (d : ℕ) : cls K S (x ^ d) = cls K S x ^ d := rfl
-
 theorem continuous_cls (S : Set (FinitePlaceType K)) : Continuous (cls K S) := continuous_quot_mk
 
 def nm (b : K₁ˣ) : Kˣ := Units.map (Algebra.norm K (S := K₁)) b

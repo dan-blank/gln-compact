@@ -8,9 +8,6 @@ noncomputable section
 namespace ArtinGaloisProofs.e_e22
 variable {x : LF} {n : ℕ}
 
-theorem isOpen_inv {ν : x.W →* ℂˣ} (h : IsOpen {w | ν w = 1}) : IsOpen {w | ν⁻¹ w = 1} := by
-  simpa using h
-
 theorem const_one {a : ArtinMapFamily} {ε : EpsilonFactorFunction} {r : Rec} (hP : ArtinGalois.DeligneLocalConstants.Loc) (hSt : DeligneHenniartStability) (hL : IsLocalLanglandsData a ε r) (D : Ms x)
     (V W : WD x n) (hdet : ∀ w, (V.ρ w).det = (W.ρ w).det) {Φ : x.W} (hΦ : deg Φ = -1) {c : ℂ}
     (h : ∀ (χ : x.Kˣ →* ℂˣ) (U U' : WD x n) (T T' : WD x n), Continuous χ → TwBy a V χ U → U.IsDual U' →

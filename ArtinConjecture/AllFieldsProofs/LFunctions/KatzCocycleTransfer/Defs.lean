@@ -48,9 +48,6 @@ def metricSubfieldCoords (v : GL (Fin 1) K × GL (Fin 1) K) : Matrix (n × X.Φ)
 
 def w0 : ℂ_[p] := ι (cA ιE B X * B.vol (EmbeddingInducedPlaces ι E ιE))
 
-def cocycleTestFunction (h : SquareMatrix₂ 1 (ArtinGalois.Z.FiniteAdeles₈ K) → ℂ) (Q : (K →+* ℂ) → MvPolynomial (Fin 1 × Fin 1) ℂ) (y : SquareMatrix₂ 1 (ArtinGalois.Z.FiniteAdeles₈ K)) : ℂ_[p] :=
-  ι (h y) * ∏ σ, ev ι (y.map (padicEmb ι σ)) (Q σ)
-
 def CocycleSupportCondition (T : Set (RamanujanSelberg.Pl K)) (a a' : ArtinGalois.Z.FiniteAdelicGeneralLinear₂ K 1) (h : SquareMatrix₂ 1 (ArtinGalois.Z.FiniteAdeles₈ K) → ℂ) : Prop :=
   ∀ y, h y ≠ 0 → ∃ x, (∀ w, ArtinGalois.Z.cpt w x ∈ RamanujanSelberg.KO w 1) ∧ Reads (places ι .univ) T x (pull T a a' y)
 

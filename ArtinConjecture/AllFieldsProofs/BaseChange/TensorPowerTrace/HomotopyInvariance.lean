@@ -19,9 +19,6 @@ theorem cohIso_of_homotopy_inverse (u : C ⟶ D) (w : D ⟶ C) (h₁ : Homotopy 
   · rw [← Functor.map_comp, ← op_comp, coh_map_eq_of_homotopy h₂ i, op_id, CategoryTheory.Functor.map_id]
   · rw [← Functor.map_comp, ← op_comp, coh_map_eq_of_homotopy h₁ i, op_id, CategoryTheory.Functor.map_id]
 
-theorem cohIso_of_homotopyEquiv (e : HomotopyEquiv C D) : ArtinAllFields.Tr.CohIso e.hom :=
-  cohIso_of_homotopy_inverse e.hom e.inv e.homotopyHomInvId e.homotopyInvHomId
-
 theorem cohIso_comp {u : C ⟶ D} {v : D ⟶ E} (hu : ArtinAllFields.Tr.CohIso u) (hv : ArtinAllFields.Tr.CohIso v) :
     ArtinAllFields.Tr.CohIso (u ≫ v) := by
   intro i

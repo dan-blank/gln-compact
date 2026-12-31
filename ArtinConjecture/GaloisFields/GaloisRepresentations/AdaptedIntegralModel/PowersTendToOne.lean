@@ -19,10 +19,6 @@ theorem Bd.add {M N : Matrix ι ι K} {c d : ℝ} (hM : Bd M c) (hN : Bd N d) : 
   rw [Matrix.add_apply]
   exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le_max (hM i j) (hN i j))
 
-theorem Bd.sub {M N : Matrix ι ι K} {c d : ℝ} (hM : Bd M c) (hN : Bd N d) : Bd (M - N) (max c d) := fun i j => by
-  rw [Matrix.sub_apply, sub_eq_add_neg]
-  exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le_max (hM i j) (by rw [norm_neg]; exact hN i j))
-
 theorem Bd.mono {M : Matrix ι ι K} {c d : ℝ} (hM : Bd M c) (h : c ≤ d) : Bd M d := fun i j => (hM i j).trans h
 
 theorem Bd.one : Bd (1 : Matrix ι ι K) 1 := fun i j => by
@@ -47,8 +43,6 @@ theorem IsNearIdentity.exists_bd {M : Matrix ι ι K} (h : IsNearIdentity M) : �
       (fun x => ‖(M - 1) x.1 x.2‖) ⟨(hne.some, hne.some), Finset.mem_univ _⟩
     exact ⟨_, h i₀ j₀, norm_nonneg _, fun i j => hmax (i, j) (Finset.mem_univ _)⟩
   · exact ⟨0, zero_lt_one, le_rfl, fun i => absurd ⟨i⟩ hne⟩
-
-theorem norm_natCast_le (m : ℕ) : ‖(m : K)‖ ≤ 1 := IsUltrametricDist.norm_natCast_le_one K m
 
 theorem Bd.pow_sub_one {y : Matrix ι ι K} {c : ℝ} (hc0 : 0 ≤ c) (hc : c ≤ 1) (hy : Bd (y - 1) c) :
     ∀ j : ℕ, Bd (y ^ j - 1) c := by

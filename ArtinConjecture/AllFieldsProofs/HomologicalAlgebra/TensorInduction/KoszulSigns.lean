@@ -39,9 +39,6 @@ theorem koszulSign_eq_one_or_neg_one (σ : Equiv.Perm (Fin k)) (w : Fin k → �
   · exact neg_one_pow_eq_one_or_neg_one _
   · exact Or.inl rfl
 
-theorem koszulSign_mul_self₂ (σ : Equiv.Perm (Fin k)) (w : Fin k → ℕ) : koszulSign₄ σ w * koszulSign₄ σ w = 1 := by
-  rcases koszulSign_eq_one_or_neg_one σ w with h | h <;> rw [h] <;> rfl
-
 theorem koszulSign_one (w : Fin k → ℕ) : koszulSign₄ 1 w = 1 := by
   refine prod_eq_one fun p _ => prod_eq_one fun q _ => ?_
   rw [if_neg]

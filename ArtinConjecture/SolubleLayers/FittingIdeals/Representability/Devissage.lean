@@ -91,19 +91,6 @@ structure Hom where
 
 variable {F G J 𝔫} {n : ℕ}
 
-theorem vanish (hn : 𝔫 ^ n ≤ J) (hJ : J ≤ 𝔫) (half : F.HalfExact J) (epi : F.Epi J)
-    (fin : F.Finitary 𝔫) (h : ∀ x : F.obj (C ⧸ 𝔫), x = 0) (E : Type) [AddCommGroup E] [Module C E]
-    (hE : Kills J E) : ∀ x : F.obj E, x = 0 := by
-  refine devissage hn (fun E _ _ => ∀ x : F.obj E, x = 0) (fun ι x => ?_)
-    (fun E E' _ _ _ _ f hf k H x => ?_) (fun E _ _ N k H H' x => ?_) E hE
-  · obtain ⟨s, hs⟩ := fin ι x
-    rw [← hs]; exact Finset.sum_eq_zero fun i _ => by rw [h (F.map _ x), map_zero]
-  · obtain ⟨y, rfl⟩ := epi f (k.anti hJ) hf x
-    rw [H y, map_zero]
-  · obtain ⟨y, rfl⟩ := half _ _ k N.injective_subtype N.mkQ_surjective
-      (LinearMap.exact_subtype_mkQ N) x (H' _)
-    rw [H y, map_zero]
-
 theorem bijective (hn : 𝔫 ^ n ≤ J) (hJ : J ≤ 𝔫) (hF : F.IsExact J 𝔫) (hG : G.IsExact J 𝔫)
     (α : ∀ {E : Type} [AddCommGroup E] [Module C E], Kills J E → F.obj E →ₗ[C] G.obj E)
     (nat : ∀ {E E' : Type} [AddCommGroup E] [Module C E] [AddCommGroup E'] [Module C E']

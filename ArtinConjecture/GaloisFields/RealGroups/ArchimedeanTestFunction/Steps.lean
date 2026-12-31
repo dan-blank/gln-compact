@@ -20,11 +20,6 @@ def OrthogonalPeriodWellDefined : Prop := ∀ (N : ℕ) (l : Fin N → ℤ) (v :
 def PrincipalSeriesTestVectorExists : Prop := ∀ (N : ℕ) (l : Fin N → ℤ), 0 < N → StrictMono l →
   ∃ v : Matrix (Fin N) (Fin N) ℂ → ℂ, IsInPrincipalSeries l v ∧ IsUnitaryGroupFinite v ∧ ContDiffOn ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) v {g | IsUnit g.det} ∧
     ∀ g : Matrix (Fin N) (Fin N) ℂ, ‖g.det‖ = 1 → v g = ArtinGalois.KA.vec l g
-def WhittakerTranslateNonvanishing : Prop := ∀ (N : ℕ) (l : Fin N → ℤ) (v Φ : Matrix (Fin N) (Fin N) ℂ → ℂ), 0 < N → StrictMono l → IsInPrincipalSeries l v →
-  IsUnitaryGroupFinite v → ContDiffOn ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) v {g | IsUnit g.det} → (∀ g, ‖g.det‖ = 1 → v g = ArtinGalois.KA.vec l g) →
-  ∀ μ : Measure (Matrix.orthogonalGroup (Fin N) ℝ), IsProbabilityMeasure μ → μ.IsMulRightInvariant → PhiOf μ v Φ →
-  ∀ ψ : AddChar ℂ Circle, Continuous ψ → ψ ≠ 1 → (∀ x : ℝ, ψ (x : ℂ) = 1) →
-    ∃ a : Matrix (Fin N) (Fin N) ℂ, IsUnit a.det ∧ WPhiInf ψ (fun s => Φ (a⁻¹ * s * a.map conj)) ≠ 0
 def OrthogonalPeriodDerivativeDecay : Prop := ∀ (N : ℕ) (l : Fin N → ℤ) (κ : ℕ) (v Φ : Matrix (Fin N) (Fin N) ℂ → ℂ), 0 < N → 1 ≤ κ →
   (∀ i j : Fin N, i < j → (κ : ℤ) ≤ l j - l i) → IsInPrincipalSeries l v → IsUnitaryGroupFinite v →
   ContDiffOn ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) v {g | IsUnit g.det} → (∀ g, ‖g.det‖ = 1 → v g = ArtinGalois.KA.vec l g) →
@@ -46,7 +41,4 @@ def ArchimedeanTestFunctionWeak : Prop := ∀ N : ℕ, 0 < N → ∃ κ₀ : ℕ
 
 def L2a : Prop := OrthogonalPeriodWellDefined
 def L2d : Prop := PrincipalSeriesTestVectorExists
-def L2b : Prop := OrthogonalPeriodWellDefined → WhittakerTranslateNonvanishing
-def L2c : Prop := ArtinGalois.KA.IncreasingWeightHaarBound → OrthogonalPeriodWellDefined → OrthogonalPeriodDerivativeDecay
-def ArchimedeanTestFunctionAssembly : Prop := OrthogonalPeriodWellDefined → WhittakerTranslateNonvanishing → OrthogonalPeriodDerivativeDecay → PrincipalSeriesTestVectorExists → ArchimedeanTestFunctionWeak
 end ArtinGalois.EllipticWhittakerLocal

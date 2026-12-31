@@ -84,11 +84,6 @@ lemma W_inj (h : J * J = ⊥) {x y : Matrix (Fin n) (Fin n) J} (e : W h x = W h 
   have := congrArg (fun Z : GL (Fin n) A => Z.val i j) e
   simpa [W, op] using this
 
-lemma W_red (h : J * J = ⊥) (x : Matrix (Fin n) (Fin n) J) : mp (Ideal.Quotient.mk J) (W h x) = 1 := by
-  rw [← map_one (mp (n := n) (Ideal.Quotient.mk J)), mp_iff]
-  intro i j
-  simp [W, op]
-
 def cof (J : Ideal A) (X : GL (Fin n) A) : Matrix (Fin n) (Fin n) J :=
   fun i j => if h : (X.val - 1) i j ∈ J then ⟨_, h⟩ else 0
 

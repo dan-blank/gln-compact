@@ -104,11 +104,6 @@ theorem mul [IsUltrametricDist A] {f g : X → A} (h : Under 𝔅 c f) (k : Unde
   · simpa [Finset.mul_sum] using norm_mul_le_of_le (le_refl ‖e‖) (BoundedFunctionSets.elim h S a (·) r0 le)
   · simp only [smul_smul, mul_comm (u _)]
     exact BoundedFunctionSets.elim k S _ (·) r0 fun v n => by simpa [mul_assoc] using le _ (Set.mem_image2_of_mem m n)
-theorem of_normalClosureIntegers [IsUltrametricDist V] (rat : ∀ g ∈ 𝔅, ∀ x, ∃ (a : NormalClosureIntegers K) (e : ℕ), p ^ e * g x = algebraMap _ ℂ_[p] a)
-    (h : ∀ (d : X →₀ NormalClosureIntegers K) (r : ℝ), 0 ≤ r → (∀ g ∈ 𝔅, ‖d.sum fun x a => algebraMap _ ℂ_[p] a * g x‖ ≤ r) →
-      ‖d.sum fun x a => algebraMap _ ℂ_[p] a • f x‖ ≤ c * r) : Under 𝔅 (p * c) f :=
-  have k := BoundedFunctionSets.of_normalClosureIntegers_sharp rat h
-  k.mono (le_mul_of_one_le_left k.nonneg (BoundedFunctionSets.one_lt p).le)
 end Under
 
 theorem BoundedFunctionSets.trans {𝔅 𝔅' : Set (X → ℂ_[p])} {f : X → V} (h : Under 𝔅 c f) (k : ∀ g ∈ 𝔅, Under 𝔅' 1 g) : Under 𝔅' c f := (h.comp id zero_le_one k).mono (mul_one c).le

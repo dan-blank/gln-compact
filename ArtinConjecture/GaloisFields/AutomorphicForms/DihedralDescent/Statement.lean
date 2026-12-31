@@ -39,11 +39,9 @@ def DescentsAreBaseChanges : Prop := ∀ (B : Base) (D : Datum B) (A : F0 D) η,
 
 def N_wt : Prop := ∀ [CanP], AutomorphicInputs → AxisWeightMapUnique → WtPsi
 def N_ind : Prop := ∀ [CanP], AutomorphicInputs → BaseChangeTowerProperties → WtPsi → CyclicInductionCuspFormExists
-def N_desc : Prop := ∀ [CanP], AutomorphicInputs → BaseChangeTowerProperties → CyclicInductionCuspFormExists → QuadraticDescentExists
 def DescentBaseChangeReduction : Prop := ∀ [CanP], AutomorphicInputs → BaseChangeTowerProperties → QuadraticDescentExists → DescentUniqueUpToSpan → DescentsAreBaseChanges
 
 
 
 def N_join : Prop := ∀ [CanP], AutomorphicInputs → BaseChangeTowerProperties → AxisWeightMapUnique → QuadraticDescentExists → (DescentUniqueUpToSpan → DescentsAreBaseChanges) → DescentsExistUnique
-def N_all : Prop := N_wt → N_ind → N_desc → DescentBaseChangeReduction → N_join → FamilyDescentImplication
 end ArtinGalois.Fam.DescentsExistUnique

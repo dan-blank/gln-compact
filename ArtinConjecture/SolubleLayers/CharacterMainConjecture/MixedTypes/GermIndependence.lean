@@ -20,9 +20,6 @@ theorem sim_symm : Sim t f g → Sim t g f := fun ⟨u, n, H⟩ => ⟨u⁻¹, by
 theorem sim_trans : Sim t f g → Sim t g h → Sim t f h := fun ⟨u, n, H⟩ ⟨u', n', H'⟩ => ⟨u * u', by simp [n, n'], fun l hl =>
   let ⟨q, e⟩ := H l hl; let ⟨q', e'⟩ := H' l hl; ⟨q * q', by simp [e, e', mul_assoc]⟩⟩
 
-theorem sim_mul (h : Dir p (Cl K.toSubgroup T) → (𝕌 p)⟦X⟧) : Sim t f g → Sim t (fun l => h l * f l) fun l => h l * g l := fun ⟨u, n, H⟩ =>
-  ⟨u, n, fun l hl => (H l hl).imp fun q e => ⟨e.1, by simp only [e.2, mul_left_comm]⟩⟩
-
 theorem sim_prod [Fintype ι] {f g : ι → Dir p (Cl K.toSubgroup T) → (𝕌 p)⟦X⟧} (h : ∀ i, Sim t (f i) (g i)) :
     Sim t (fun l => ∏ i, f i l) fun l => ∏ i, g i l := by
   choose u n H using h

@@ -16,8 +16,6 @@ theorem der'_add {f : F.G → ℤ_[p]} (hf : S.IsFn f) (μ ν : S.Λ) : der' f (
   obtain ⟨c, rfl⟩ := hf
   simp only [der', map_add, Lev.int_comp, moment_add_left _ _ c.continuous]
 
-theorem homs_mul {η : F.G → ℤ_[p]} (h : η ∈ S.homs ℤ_[p]) (a b : F.G) : η (a * b) = η a + η b := h.1 a b
-
 theorem der'_hom_mul {η : F.G → ℤ_[p]} (h : η ∈ S.homs ℤ_[p]) (μ ν : S.Λ) : der' η (μ * ν) = der' η μ * ν + μ * der' η ν := by
   have hf := Lev.isFn_of_mem h
   rw [der', map_mul, hf.int_mul _ _ ![η, 1] ![1, η] (by simp [Fin.forall_fin_succ, hf, Lev.isFn_one]) fun a b => by simp [Fin.sum_univ_succ, h.1]]

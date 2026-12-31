@@ -43,11 +43,6 @@ theorem Graded.exists_norm (h : Graded τ gr) (d : Δ →* E) (r : E → Δ) (hr
     refine Finset.sum_congr rfl fun e _ => ?_
     rw [ha]; split_ifs <;> simp
 
-theorem Graded.higman (h : Graded τ gr) {d : Δ →* E} (inj : Function.Injective d) : Higman Λ V (τ.comp d) := by
-  obtain ⟨r, hr⟩ := exists_equivariant inj
-  obtain ⟨ψ, e, -⟩ := h.exists_norm d r hr
-  exact ⟨ψ, e⟩
-
 local notation "𝕃" => AddMonoidAlgebra Λ (α → ℤ)
 
 theorem Graded.projective [Module 𝕃 V] [IsScalarTower Λ 𝕃 V] [Module.Projective Λ V] (h : Graded τ gr) {l : Multiplicative (α → ℤ) →* E}
@@ -145,49 +140,4 @@ theorem Univ.null (h : Univ τ ψ a) {R : Type} [CommRing R] [Algebra Λ R] [Alg
   · intro y _
     rw [(dd ρ _ _).map_smul, ← smul_add, ← (dd ρ _ _).map_smul, hf, smul_comm, smul_smul (δ y), ← map_mul]; simp
 
-theorem null_specialise [Module.Projective Λ V] (hg : Graded τ gr) (h : Univ τ ψ a) {l : Multiplicative (α → ℤ) →* E} {d : Δ →* E}
-    {d' : Δ' →* E} (inj : Function.Injective (l.coprod d)) (gen : ∀ z, ∃ n x y, z = l n * d x * d' y) {e : Δ →* B} {I : Ideal Λ}
-    (hI : IsNilpotent I) (he : ∀ x, e x - 1 ∈ I.map (algebraMap Λ B)) (mem : ∀ x, e x ∈ Algebra.adjoin Λ (Set.range (τ ∘ l)))
-    (ha : ∀ x v, a (τ (d x) • v) = a (e x • v)) {ρ : Representation B Γ V} {ρ' : Representation Λ' Γ Q}
-    (hρ : ∀ γ v, a (ρ γ v) = ρ' γ (a v)) {b : B} {k : ℕ} (null : ∀ i ≤ Fintype.card α, Null (eqEnd Λ ρ (τ.comp d) e b) (k + i))
-    {φ' : End (Rep.of ρ')} (hφ' : ∀ v, φ'.hom (a v) = Fintype.card Δ' • a (b ^ 2 ^ Fintype.card α • v)) :
-    Null φ' (k + Fintype.card α) := by
-  obtain ⟨i, hi⟩ : ∃ i : 𝕃 →ₐ[Λ] B, ∀ n, i (mon Λ n) = τ (l (.ofAdd n)) := ⟨AddMonoidAlgebra.lift Λ B _ (τ.comp l), by simp [mon]⟩
-  let _ : Algebra 𝕃 B := i.toRingHom.toAlgebra
-  let _ : Module 𝕃 V := Module.compHom V i.toRingHom
-  have : IsScalarTower Λ 𝕃 B := .of_algHom i
-  have : IsScalarTower 𝕃 B V := .of_algebraMap_smul fun _ _ => rfl
-  have : IsScalarTower Λ 𝕃 V := .of_algebraMap_smul fun r v => by change i _ • v = _; rw [i.commutes, algebraMap_smul]
-  obtain ⟨_, hig⟩ := hg.projective inj fun n v => congrArg (· • v) (hi n)
-  obtain ⟨s, hs⟩ : Higman 𝕃 V (ChartAux.tw (τ.comp d) e) := hig.twist (I := I.map (algebraMap Λ 𝕃)) (hI.map (Ideal.mapHom (algebraMap Λ 𝕃)))
-    (by rwa [Ideal.map_map, ← IsScalarTower.algebraMap_eq])
-  let n : V →ₗ[B] eqOn V (τ.comp d) e := ⟨⟨fun v => ⟨_, ChartAux.mem_tw.2 (ChartAux.smul_norm _ v)⟩,
-    fun _ _ => by ext; simp [Finset.sum_add_distrib]⟩, fun c _ => by ext; simp [Finset.smul_sum, smul_comm c]⟩
-  let t := s ∘ₗ (eqOn V (τ.comp d) e).subtype.restrictScalars 𝕃
-  have nt (p) : n (t p) = p := Subtype.ext (by have := hs p; simp only [ChartAux.mem_tw.1 p.2] at this; exact this)
-  have : Module.Projective 𝕃 (eqOn V (τ.comp d) e) := .of_split t (n.restrictScalars 𝕃) (LinearMap.ext nt)
-  have sur : Function.Surjective n := fun p => ⟨_, nt p⟩
-  obtain ⟨a', ha'⟩ : ∃ a' : eqOn V (τ.comp d) e →ₛₗ[π] Q, ∀ v, a' (n v) = a v := ⟨a.comp (t.restrictScalars Λ), fun v => by
-    have this (x v) : a (ChartAux.tw (τ.comp d) e x • v) = a v := by
-      change a ((τ (d x) * e x⁻¹) • v) = _
-      rw [mul_smul, ha, smul_smul, ← map_mul]; simp
-    change a (s (∑ x, ChartAux.tw (τ.comp d) e x • v)) = _
-    conv_rhs => rw [← hs v]
-    rw [← Equiv.sum_comp (Equiv.inv Δ)]
-    simp only [map_sum, this, Equiv.inv_apply]⟩
-  refine (h.of_comp sur ha').null (R := 𝕃) (τ.comp d') (fun z => ?_) (ρ := eqRep B ρ _ _) (ρ₁ := eqRep 𝕃 ρ _ _) (fun _ _ => rfl)
-    (fun γ => sur.forall.2 fun v => ?_) (b := b ^ 2 ^ Fintype.card α) ?_
-    (null_pow_of_restrict (ρ := eqRep 𝕃 ρ (τ.comp d) e) (ρ' := eqRep Λ ρ (τ.comp d) e) (fun _ _ => rfl) (eqEnd 𝕃 ρ _ _ b) (eqEnd Λ ρ _ _ b) (fun _ => rfl) null)
-    (sur.forall.2 fun v => by rw [← n.map_smul, ha', ha', hφ'])
-  · obtain ⟨m, x, y, rfl⟩ := gen z
-    obtain ⟨r, hr⟩ : ∃ r, i r = e x := Algebra.adjoin_le (S := i.range) (Set.range_subset_iff.2 fun m => ⟨_, hi (Multiplicative.toAdd m)⟩) (mem x)
-    refine ⟨mon Λ m.toAdd * r, y, fun v => Subtype.ext ?_⟩
-    change τ _ • v.1 = i _ • τ (d' y) • v.1
-    simp only [map_mul, hi, hr, mul_smul, ofAdd_toAdd]
-    exact congrArg _ (mem_eqOn.1 (τ (d' y) • v).2 x)
-  · rw [ha', ← hρ, ← ha']
-    exact congrArg a' (Subtype.ext ((map_sum (ρ γ) _ _).trans (Finset.sum_congr rfl fun _ _ => (ρ γ).map_smul _ _)))
-  · induction 2 ^ Fintype.card α with
-    | zero => exact fun v => by rw [pow_zero, pow_zero, one_smul]; rfl
-    | succ m ih => exact fun v => by rw [pow_succ, pow_succ, mul_smul]; exact ih (b • v)
 end ArtinAllFields.Top.StageAnnihilator

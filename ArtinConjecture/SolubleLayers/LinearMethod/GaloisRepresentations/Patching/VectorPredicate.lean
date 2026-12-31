@@ -6,7 +6,8 @@ import ArtinConjecture.SolubleLayers.LinearMethod.GaloisRepresentations.Patching
 import ArtinConjecture.SolubleLayers.LinearMethod.GaloisRepresentations.Points.WideTori
 import ArtinConjecture.SolubleLayers.LinearMethod.GaloisRepresentations.GaloisNumbers.Defs
 import ArtinConjecture.SolubleLayers.LinearMethod.GaloisRepresentations.GaloisForms.Separation
-import ArtinConjecture.SolubleLayers.FittingIdeals.Slice.FixedPrimes
+import ArtinConjecture.SolubleLayers.FittingIdeals.Slice.Polarisation
+import ArtinConjecture.SolubleLayers.FittingIdeals.Slice.Blocks
 import ArtinConjecture.SolubleLayers.Algebra.Determinants.AbsolutelyIrreducible
 namespace ArtinSoluble.L.Rep.Patch
 open Lines Polynomial IsLocalRing Matrix Density

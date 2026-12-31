@@ -140,37 +140,4 @@ theorem BDense.of_cosets {r : ℝ} (h0 : 0 < r) (h1 : r < 1) (h : ∀ V : OpenSu
   simp only [hu, map_mul, Units.val_mul, Subgroup.coe_inv, map_inv, Units.val_inv_eq_inv_val]
   field_simp; ring
 
-theorem BDense.of_orderOf [Finite ι] {g : ι → G} (hg : IsFreeFamily p g)
-    (h : ∀ K : ℕ, ∃ k : ι → ℕ, (∀ i, K ≤ k i) ∧
-      ∀ χ : Chars G C, IsOfFinOrder χ → (∀ i, orderOf (χ (g i)) = p ^ k i) → χ ∈ X) : BDense X := by
-  classical
-  have := Fintype.ofFinite ι
-  have : CharZero C := charZero_of_injective_algebraMap (algebraMap ℚ_[p] C).injective
-  obtain ⟨r, r0, r1, hr⟩ := Pow.exists_of_pow p C 1 one_pos
-  refine .of_cosets r0 r1 fun V => ?_
-  obtain ⟨K, hK⟩ := IsFiniteZpModule.exists_pow_mem (p := p) V
-  obtain ⟨k, hk, h⟩ := h (K + 1)
-  choose j hj using fun i => Nat.exists_eq_add_of_le' (hk i)
-  obtain ⟨θ, fin, hθ⟩ : ∃ θ : Chars G C, IsOfFinOrder θ ∧ ∀ i, IsPrimitiveRoot (θ (g i)) (p ^ k i) := by
-    choose ζ hζ using fun i => HasEnoughRootsOfUnity.exists_primitiveRoot C (p ^ k i)
-    obtain ⟨N, _, e, -, he⟩ := hg.exists_equiv
-    obtain ⟨θ, hθ, -⟩ := exists_of_free (IsFreeFamily.of_hom (.id (Multiplicative (ι → ℤ_[p]))) (g := fun i => .ofAdd (Pi.single i 1))
-      fun _ => rfl) ζ fun i => Pow.lt_of_pow p (k := k i) (by simp [(hζ i).pow_eq_one])
-    refine ⟨pull (.comp (.snd N _) (e : G →ₜ* N × Multiplicative (ι → ℤ_[p]))) θ, MonoidHom.isOfFinOrder _
-      (isOfFinOrder_iff.2 ⟨∑ i, k i, IsFiniteZpModule.pi_ext fun i => Units.ext ?_⟩), fun i => IsPrimitiveRoot.coe_units_iff.1 (by simpa [he, hθ] using hζ i)⟩
-    rw [pow_apply, Units.val_pow_eq_pow_val, hθ]
-    exact ((hζ i).pow_eq_one_iff_dvd _).2 (pow_dvd_pow _ (Finset.single_le_sum (by simp) (Finset.mem_univ i)))
-  obtain ⟨W, hW⟩ := exists_level fin
-  let U : OpenSubgroup G := V ⊓ ⟨(rootsOfUnity p C).comap θ.toMonoidHom, Subgroup.isOpen_mono (fun x h => by simp [hW x h]) W.isOpen⟩
-  refine ⟨U, inf_le_left, θ, fun u hu => hr _ ?_, fun ξ hξ => h _ (fin.mul (isOfFinOrder_of_eventually
-    (eventually_of_mem U.mem_nhds_one hξ))) fun i => ?_⟩
-  · simp [show (θ u : C) ^ p = 1 from (mem_rootsOfUnity' _ _).1 hu.2]
-  have hθ := hθ i
-  rw [hj, ← add_assoc] at hθ ⊢
-  have e : (θ * ξ) (g i) ^ p ^ (j i + K) = θ (g i) ^ p ^ (j i + K) := by
-    rw [mul_apply, mul_pow, ← map_pow ξ, hξ, mul_one]
-    exact ⟨by rw [pow_add, pow_mul]; exact hK _, show θ _ ^ p = 1 by rw [map_pow, ← pow_mul]; exact hθ.pow_eq_one⟩
-  exact orderOf_eq_prime_pow (e ▸ hθ.pow_ne_one_of_pos_of_lt (NeZero.ne _) (Nat.pow_lt_pow_succ hp.out.one_lt))
-    (by rw [pow_succ, pow_mul, e, ← pow_mul]; exact hθ.pow_eq_one)
-
 end ArtinSoluble.L.Chars

@@ -12,8 +12,6 @@ open LocalCorrespondence (WD lf)
 section wd
 variable {x y : LocalCorrespondence.LF}
 
-theorem tr_cast {n m : ℕ} (h : n = m) (V : WD x n) : (h ▸ V : WD x m).tr = V.tr := by subst h; rfl
-
 theorem isRes_iso {e : LocalCorrespondence.Ext x y} {n : ℕ} {V V' : WD x n} {U : WD y n} (h : WD.IsRes e V U) (hi : V.Iso V') :
     WD.IsRes e V' U := by
   obtain ⟨X, hXN, hX⟩ := h
@@ -112,7 +110,6 @@ theorem bdd_of_mult (hWa : WDa) (hWb : WDb) (hR : ArtinGalois.FamilyRanksAndTrac
 
 theorem bdd_cast {n m : ℕ} (h : n = m) (V : WD x n) (hV : Bdd V) : Bdd (h ▸ V : WD x m) := by subst h; exact hV
 
-theorem bdd_uncast {n m : ℕ} (h : n = m) (V : WD x n) (hV : Bdd (h ▸ V : WD x m)) : Bdd V := by subst h; exact hV
 end glue
 
 section fam

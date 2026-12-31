@@ -66,7 +66,4 @@ theorem slCnt : ArtinGalois.AutomorphicHeckeAnalysis.SlCnt := by
     _ ≤ Ck * ((Lv : ℝ) * x) ^ (((2 * n * Module.finrank ℚ k + 1 : ℕ) : ℝ)) := by
         rw [Real.rpow_natCast]; gcongr
 
-theorem sliceN_of' (hB : ArtinGalois.AutomorphicHeckeAnalysis.SlLoc) (hD : ArtinGalois.AutomorphicHeckeAnalysis.SlSum) : ArtinGalois.SliceCentralCharacter.SliceN :=
-  assemble (slMin_of conjStd) hB slCnt hD
-
 end ArtinGaloisProofs.SliceMinorEstimates

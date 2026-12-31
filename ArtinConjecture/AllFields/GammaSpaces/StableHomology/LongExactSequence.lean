@@ -12,9 +12,6 @@ variable (R : Type) [CommRing R]
 lemma isEqv_iff_isIso {X Y : GSp} (f : X ⟶ Y) : IsEqv R f ↔ ∀ i, IsIso ((H R i).map f) :=
   (quasiIso_iff _).trans (forall_congr' fun _ => quasiIsoAt_iff_isIso_homologyMap _ _)
 
-theorem shortExact_pushout {A B C E : GSp} {f : A ⟶ B} {g : A ⟶ C} {u : B ⟶ E} {v : C ⟶ E} [Mono f] (s : IsPushout f g u v) :
-    (s.map (ch R)).shortComplex.ShortExact := Formal.shortExact_square (s.map (ch R))
-
 namespace collapse
 variable {A B A' B' : GSp} (f : A ⟶ B)
 open HomologicalComplex

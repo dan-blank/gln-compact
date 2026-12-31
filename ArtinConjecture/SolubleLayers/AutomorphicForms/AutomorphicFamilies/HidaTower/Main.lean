@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.AutomorphicForms.AutomorphicFamilies.HidaTower.FiniteMap
 import ArtinConjecture.SolubleLayers.AutomorphicForms.AutomorphicFamilies.HidaTower.Point
 import ArtinConjecture.SolubleLayers.AutomorphicForms.AutomorphicFamilies.TowerOfLevels
-import ArtinConjecture.GaloisFields.Statements.HidaSlices.FixedBaseChange
 import ArtinConjecture.GaloisFields.LocalFields.CoefficientRings.Main
 import ArtinConjecture.GaloisFields.Families.ScalarOperators.CoefficientRings
 import ArtinConjecture.GaloisFields.Families.IwasawaAlgebra.Main
@@ -89,10 +88,4 @@ theorem towHida (h : ∀ (J : ArtinGalois.Fam.Base) (D : Datum J) (A : F0 D) (R 
 end
 end TowHida
 
-theorem TowHidaN_holds : ArtinGalois.HidaTowerSatakeParameters.TowHidaN := by
-  intro hT _ _ _ br _ _ dat dim nf _ hS _ lev lat _ h51 h53 _ _ api _ _ _ _
-  refine TowHida.towHida hT br dim nf hS lev lat h51 h53 fun J D A R ok => (dat J D A R ok).mono ?_
-  rintro m ⟨D', L, e, r, s, ok', fi, q, ram⟩
-  obtain ⟨nn, hnn, -, o, f⟩ := api J D D' L m r q s ok ok'
-  exact ⟨D'.lv nn hnn, ⟨L.ν, L.cont⟩, e, L.reach, o, fi, ram, f⟩
 end ArtinSoluble.X.Fr

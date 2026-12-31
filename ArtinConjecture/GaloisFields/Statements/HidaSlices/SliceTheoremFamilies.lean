@@ -84,9 +84,6 @@ def FamilyApproximantEulerConvergence : Prop := AllSl fun J D _ _ _ _ 𝓕 _ _ _
       (∀ᶠ n in NatHyperfilter, (π n).Unr (v n)) ∧
       ∀ i, HasLim (fun n => ((π n).H Bz.ι (v n)).coeff i) (X (𝓕.toW ((𝓕.FamilyHeckePolynomial w).coeff i)))
 
-def SliceFamilyOverBase : Prop := AllSl fun _ D _ _ _ _ _ _ _ Sl Bz => ∃ X : Family Bz (LimitField.ofField _ D.K) Sl.Λ, IsBase Sl X
-def SliceFamilyOverBaseOfHypotheses : Prop := FiniteOrderPointsDense₂ → FiniteOrderPointsCountable → ArtinGalois.Fam.SliceCompleteLocal → FamilyApproximantEulerConvergence → SliceFamilyOverBase
-
 def PowPolyN : Prop := ∀ f d : ℕ, 0 < f → ∃ Φ : ℕ → MvPolynomial (Fin (d + 1)) ℤ, ∀ (R : Type) [CommRing R] (P : R[X]),
   P.natDegree ≤ d → RootsPow f P
     (∑ i ∈ Finset.range (d * f + 1), C (MvPolynomial.eval₂ (Int.castRingHom R) (fun k : Fin (d + 1) => P.coeff k) (Φ i)) * X ^ i)
@@ -107,20 +104,10 @@ def BaseChangeOpenLocus : Prop := AllSl fun _ D _ A _ _ _ _ _ Sl Bz => ∀ X : F
     ∃ π' : Form, π'.G = Gal (R.F R.m m) ∧ (X.π x m).IsBC π'
 def BaseChangeOpenOfInputs : Prop := ArtinGalois.Fam.AxisOpenLocus → ArtinGalois.Fam.SliceCompleteLocal → BaseChangeOpenLocus
 
-def BaseChangeFamiliesExist : Prop := AllSl fun _ D _ A _ _ _ _ _ Sl Bz => ∀ X : Family Bz (LimitField.ofField _ D.K) Sl.Λ, IsBase Sl X →
-  ∀ R : Reached D A, ∃ Y : Family Bz R.L Sl.Λ, IsBaseChangeFamily X R Y
-def BaseChangeFamiliesStatement : Prop := BaseChangeOpenLocus → UnramifiedEulerBaseChangeSatake → PowPolyN → FamilyApproximantEulerConvergence → BaseChangeFamiliesExist
-
 def PolarC : Prop := AllSl fun _ D _ A _ _ _ _ _ Sl Bz => ∀ X : Family Bz (LimitField.ofField _ D.K) Sl.Λ, IsBase Sl X →
   (∀ g, InvolK D g → X.Polarised g) ∧ ∀ (R : Reached D A) (Y : Family Bz R.L Sl.Λ), IsBaseChangeFamily X R Y → ∀ g, Invol R g → Y.Polarised g
 def PolarN : Prop := ArtinGalois.Fam.CentralCharacterStatement → ArtinGalois.Fam.FamilyPolarisationStatement → FamilyApproximantEulerConvergence → PolarC
 
-def FamilySliceTower : Prop := AllSl fun _ _ _ _ _ _ _ _ _ Sl Bz => Nonempty (SliceFamilyTower Bz Sl)
-def FamilySliceTowerReduction : Prop := SliceFamilyOverBase → BaseChangeFamiliesExist → PolarC → FamilySliceTower
-
 def FamiliesAreSliced : Prop := AllSl fun _ _ _ _ _ _ _ _ _ Sl Bz => ∀ T : SliceFamilyTower Bz Sl, ArtinGalois.ZZ.Sliced T.X0 ∧ ∀ R, ArtinGalois.ZZ.Sliced (T.fam R)
-def FamilySliceMeasures : Prop := AllSl fun _ _ _ _ _ _ _ _ _ Sl Bz => ∀ T : SliceFamilyTower Bz Sl, T.HasMeas
-def FamilySliceMeasuresReduction : Prop := ArtinGalois.ZZ.ZetaMeasuresOfKatzTower → ArtinGalois.ZZ.KatzTypeScalarEndomorphism → ArtinGalois.ZZ.ScalarTowerHidaElementExists → ArtinGalois.ZZ.TwEx → ArtinGalois.ZZ.LamEx → ArtinGalois.ZZ.Dens → ArtinGalois.ZZ.LocWell →
-  (∀ (p : ℕ) [Fact p.Prime] (B : ArtinSoluble.Z.Base p), ArtinGalois.Z.KatzOp B ∧ ArtinSoluble.Z.OneFormMeasureTheorem B) → FamiliesAreSliced → FamilySliceMeasures
 end nodes
 end ArtinGalois.ZW

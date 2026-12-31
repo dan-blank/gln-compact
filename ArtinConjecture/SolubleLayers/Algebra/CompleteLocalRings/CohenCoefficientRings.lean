@@ -99,62 +99,7 @@ theorem exists_closed [IsAdicComplete (maximalIdeal R) R] (pm : (p : R) ∈ maxi
   · obtain ⟨a, m, k⟩ := (h n).ker x (Subring.mem_iInf.1 x.2 n) e
     exact (dense n a m).imp fun v k' => by convert sub_mem (Ideal.pow_le_pow_right n.le_succ k) (Ideal.mul_mem_left _ (p : R) k') using 1; ring
 
-theorem closed_mul [IsDomain R] [IsNoetherianRing R] {V : Subring R} (cl : ∀ x : R, (∀ n, ∃ v : V, x - v ∈ maximalIdeal R ^ n) → x ∈ V) (c x : V)
-    (h : ∀ n, ∃ v : V, x.1 - c * v ∈ maximalIdeal R ^ n) : c ∣ x := by
-  obtain ⟨y, e⟩ : c.1 ∣ x.1 := (Ideal.Quotient.eq_zero_iff_dvd _ _).1 <|
-    ((maximalIdeal R).iInf_pow_smul_eq_bot_of_isLocalRing (M := R ⧸ Ideal.span {c.1}) Ideal.IsPrime.ne_top').le <| (Submodule.mem_iInf _).2 fun n =>
-      (h n).elim fun v k => by
-        convert Submodule.smul_mem_smul k (Submodule.mem_top (R := R) (x := (1 : R ⧸ Ideal.span {c.1}))) using 1
-        simp [Algebra.smul_def]
-  obtain c0 | c0 := eq_or_ne c.1 0
-  · exact ⟨0, Subtype.ext (by simp [e, c0])⟩
-  obtain ⟨k, ar⟩ := (maximalIdeal R).exists_pow_inf_eq_pow_smul (Ideal.span {c.1})
-  refine ⟨⟨y, cl y fun n => (h (n + k)).imp fun v m => ?_⟩, Subtype.ext e⟩
-  rw [e, ← mul_sub] at m
-  have := Ideal.mul_mono_right inf_le_right ((ar (n + k) (by omega)).le ⟨by simpa using m, Ideal.mem_span_singleton.2 (dvd_mul_right _ (y - v))⟩)
-  obtain ⟨z, m, e⟩ := Ideal.mem_mul_span_singleton.1 this
-  rwa [mul_left_cancel₀ c0 ((mul_comm _ _).trans e), Nat.add_sub_cancel] at m
-
 end
 end CohenRing
 
-theorem exists_cohenRing (p : ℕ) [Fact p.Prime] (R : Type) [CommRing R] [IsDomain R] [IsCNL R]
-    (hp : (p : R) ∈ maximalIdeal R) :
-    ∃ (V : Type) (_ : CommRing V) (_ : IsNormalCompleteNoetherianLocal V) (g : V →+* R), Function.Injective g ∧
-      maximalIdeal V = Ideal.span {(p : V)} ∧ Function.Surjective ((residue R).comp g) := by
-  obtain ⟨V, cl, su, ker⟩ := CohenRing.exists_closed p hp
-  have unit (x : V) : ¬ IsUnit x ↔ residue R x = 0 := not_iff_comm.1 ⟨fun n => by
-    obtain ⟨y, e⟩ := su (residue R x)⁻¹
-    refine isUnit_of_dvd_one (CohenRing.closed_mul cl _ _ fun i => ?_)
-    obtain ⟨v, h⟩ := one_sub_dvd_one_sub_pow (1 - x * y) i
-    refine ⟨y * v, ?_⟩
-    convert Ideal.pow_mem_pow ((residue_eq_zero_iff (1 - x * y : R)).1 (by rw [map_sub, map_mul, e, mul_inv_cancel₀ n, map_one, sub_self])) i using 1
-    exact congrArg Subtype.val (show 1 - x * (y * v) = (1 - x * y) ^ i by linear_combination h), fun u => (u.map ((residue R).comp V.subtype)).ne_zero⟩
-  have : IsLocalRing V := .of_nonunits_add fun a b => by simp +contextual only [mem_nonunits_iff, unit, Subring.coe_add, map_add, add_zero, implies_true]
-  have dv (x : V) (n : ¬ IsUnit x) : (p : V) ∣ x := CohenRing.closed_mul cl _ _ (ker x ((unit x).1 n))
-  have mx : maximalIdeal V = .span {(p : V)} := le_antisymm (fun x m => Ideal.mem_span_singleton.2 (dv x m))
-    ((Ideal.span_singleton_le_iff_mem _).2 ((unit _).2 ((residue_eq_zero_iff _).2 hp)))
-  have sm {n} {x : V} (h : (p : V) ^ n ∣ x) : x.1 ∈ maximalIdeal R ^ n := Ideal.mem_of_dvd _ (map_dvd V.subtype h) (Ideal.pow_mem_pow hp n)
-  have haus (x : V) (h : ∀ n, (p : V) ^ n ∣ x) : x = 0 := zero_dvd_iff.1 (CohenRing.closed_mul cl _ _ fun n => ⟨0, by simpa using sm (h n)⟩)
-  have : IsPrincipalIdealRing V := .of_prime fun I pr => by
-    by_cases m : (p : V) ∈ I
-    · exact ⟨p, le_antisymm ((le_maximalIdeal pr.1).trans mx.le) ((Ideal.span_singleton_le_iff_mem _).2 m)⟩
-    refine (eq_bot_iff.2 fun x k => haus x fun n => ?_ : I = ⊥) ▸ bot_isPrincipal
-    induction n with
-    | zero => simp
-    | succ n ih =>
-      obtain ⟨y, rfl⟩ := ih
-      rw [pow_succ]
-      exact mul_dvd_mul_left _ (dv y (le_maximalIdeal pr.1 ((pr.mem_or_mem k).resolve_left (mt (pr.mem_of_pow_mem n) m))))
-  have E (x y : V) n : x ≡ y [SMOD (maximalIdeal V ^ n • ⊤ : Ideal V)] ↔ (p : V) ^ n ∣ x - y := by
-    simp [SModEq.sub_mem, mx, Ideal.span_singleton_pow, Ideal.mem_span_singleton]
-  have : IsAdicComplete (maximalIdeal V) V := {
-    haus' := by simpa only [E, sub_zero]
-    prec' := fun x h => by
-      simp only [E] at h ⊢
-      obtain ⟨y, k⟩ := CohenRing.exists_lim (I := maximalIdeal R) (x ·) fun n => sm (h n.le_succ)
-      refine ⟨⟨y, cl y fun n => ⟨_, k n⟩⟩, fun n => CohenRing.closed_mul cl _ _ fun i => (h (n.le_add_right i)).imp fun v e => ?_⟩
-      rw [← Subring.coe_mul, ← e]
-      simpa using neg_mem (Ideal.pow_le_pow_right (i.le_add_left n) (k _)) }
-  exact ⟨V, inferInstance, {}, V.subtype, V.subtype_injective, mx, su⟩
 end ArtinSoluble.CA

@@ -8,5 +8,4 @@ def CocycleFormHypotheses : Prop := ArtinGalois.Z.DifferentialFormLemmas ∧ Art
 def DualCycleIntegralHypothesis : Prop := ArtinGalois.Z.DualCycleIntegral
 def LinearConeReplacementHypothesis : Prop := ArtinGalois.Z.LinearConeReplacement
 def GodementJacquetGenericOfLLCChecks : Prop := LocalCorrespondence.LLC → LocalCorrespondence.Checks → ArtinGalois.Z.GodementJacquetGeneric
-def S4C : Prop := ArtinGalois.Z.S4N
 end ArtinGalois.ZA

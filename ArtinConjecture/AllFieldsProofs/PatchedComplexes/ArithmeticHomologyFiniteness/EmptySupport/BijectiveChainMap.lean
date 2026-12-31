@@ -26,11 +26,6 @@ theorem finite_of_bij {f : M →ₗ[R] N} (hf : IsHom 0 f) (bij : Function.Bijec
   have := isIso_toHom h k hf bij
   exact Module.Finite.equiv (HomologicalComplex.homologyMapIso (asIso (h.toHom k f)) i).toLinearEquiv
 
-theorem finite_of_bij' {f : M →ₗ[R] N} (hf : IsHom 0 f) (bij : Function.Bijective f) (i : ℤ)
-    (fin : Module.Finite R (k.cx.homology i)) : Module.Finite R (h.cx.homology i) := by
-  have := isIso_toHom h k hf bij
-  exact Module.Finite.equiv (HomologicalComplex.homologyMapIso (asIso (h.toHom k f)) i).symm.toLinearEquiv
-
 theorem finite_of_subsingleton [Subsingleton M] (i : ℤ) : Module.Finite R (h.cx.homology i) := by
   have z : IsZero (h.cx.X i) := by
     have : Subsingleton (h.cx.X i) := ⟨fun a b => h.val_injective (Subsingleton.elim _ _)⟩

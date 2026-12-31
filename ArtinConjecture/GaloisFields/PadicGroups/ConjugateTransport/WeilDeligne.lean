@@ -23,9 +23,6 @@ def cm {n : ℕ} (V : LocalCorrespondence.WD x n) : LocalCorrespondence.WD y n w
     exact this
   ss w := V.ss (φ w)
 
-theorem cm_rho {n : ℕ} (V : LocalCorrespondence.WD x n) (w : y.W) : (cm φ hc hn V).ρ w = V.ρ (φ w) := rfl
-theorem cm_N {n : ℕ} (V : LocalCorrespondence.WD x n) : (cm φ hc hn V).N = V.N := rfl
-
 include hs in
 theorem cm_irr {n : ℕ} (V : LocalCorrespondence.WD x n) (h : V.Irr) : (cm φ hc hn V).Irr := by
   refine ⟨h.1, fun S hS => h.2 S fun w a ha => ?_⟩

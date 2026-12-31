@@ -89,7 +89,6 @@ theorem continuous_adelic_swap : Continuous (modelCoordinateChange X : GA K N �
 
 variable {X}
 
-theorem component_swap_of_notMem (h : v ∉ X.P) (g : GA K N) : localComponentGL v (modelCoordinateChange X g) = localComponentGL v g := by simp [modelCoordinateChange, cmp_nat, cmp_part, h]
 theorem component_flip_of_notMem (h : v ∉ X.P) (g : GA K N) : localComponentGL v (fl X g) = localComponentGL v g := by simp [fl, cmp_nat, cmp_part, h]
 
 theorem component_flip_val_of_mem (h : v ∈ X.P) (g : GA K N) (i j) : (localComponentGL v (fl X g)).val i j = (localComponentGL v g)⁻¹.val j.rev i.rev := by
@@ -137,8 +136,6 @@ theorem isBor_iff {χ : Chars K N R} {h : GA K N} {t} :
   split_ifs with m
   exacts [k.off v m, one_mem _]
 
-theorem pp (T : Set (Pl K)) (g : GA K N) : part T (part T g) = part T g := cmp_ext fun v => by simp +contextual [cmp_part]
-
 theorem part_mem {g : GA K N} (h : g ∈ MaximalCompactSubgroup N K) (T : Set (Pl K)) : part T g ∈ MaximalCompactSubgroup N K := mem_maximalCompactSubgroup_iff.2 fun v => by
   rw [cmp_part]
   split_ifs
@@ -155,25 +152,6 @@ theorem fl_part_eq_of_forall_notMem {T : Set (Pl K)} (h : ∀ v ∈ T, v ∉ X.P
   · exact component_flip_of_notMem (h v c) _
   · simp [fl_part_comm, cmp_part, c]
 
-theorem part_swap₂ {T : Set (Pl K)} (h : ∀ v ∈ T, v ∉ X.P) (g : GA K N) : part T (modelCoordinateChange X g) = part T g := cmp_ext fun v => by
-  by_cases c : v ∈ T
-  · simp [cmp_part, component_swap_of_notMem (h v c)]
-  · simp [cmp_part, c]
-
-theorem ind_smooth {c : Chr K N R} {F : GA K N → W} (hF : F ∈ c.ind W) : ∀ᶠ x in 𝓝 (1 : GA K N), ∀ g, F (x * g) = F g := by
-  obtain ⟨l, b, C, hC, s⟩ := hF
-  have k : ∀ᶠ x in 𝓝 (1 : GA K N), ∀ g ∈ C, F (x * g) = F g := hC.eventually_forall_of_forall_eventually fun g _ => by
-    filter_upwards [(l.comp_continuous continuous_mul).eventually_eq (1, g), (l.comp_continuous continuous_snd).eventually_eq ((1 : GA K N), g)] with z a b
-    exact a.trans ((congrArg F (one_mul g)).trans b.symm)
-  replace k : ∀ᶠ x in 𝓝 (1 : GA K N), ∀ g, F g ≠ 0 → F (x * g) = F g := k.mono fun x k g n => by
-    obtain ⟨h, t, B, m⟩ := s g n
-    rw [← b h t B, mul_assoc, k _ m, b h t B]
-  filter_upwards [k, (continuous_inv.tendsto' (1 : GA K N) 1 inv_one).eventually k] with x a b g
-  by_cases n : F g = 0
-  · by_contra ne
-    exact ne (by simpa using (b (x * g) (n ▸ ne)).symm)
-  · exact a g n
-
 variable [Fact p.Prime] [Algebra ℤ_[p] R] {δ : Fin N → (Af K)ˣ →* Rˣ}
 
 theorem prod_charsOf (t : Fin N → (Af K)ˣ) : ∏ v ∈ S, ∏ i, charsOf X δ v i (tt X t v i) = ((X.wt S δ t)⁻¹ : Rˣ) := by
@@ -189,55 +167,5 @@ variable (hS : wild p K ⊆ S)
 include hS
 
 theorem off_P : ∀ v ∈ (S : Set (Pl K))ᶜ, v ∉ X.P := fun _ n m => n (hS (P_le_wild m))
-
-theorem mem_ps {F : GA K N → W} (hF : F ∈ ((charsOf X δ).on S fun _ => ⊤).ind W) : (fun a => F (modelCoordinateChange X a)) ∈ X.ps W S δ := by
-  refine ⟨fun x b t k a => ?_, fun u m a => ?_, ?_, ?_⟩
-  · have B : ((charsOf X δ).on S fun _ => ⊤).IsBorelAt (fl X (part (S : Set (Pl K)) b)) (tt X t) := isBor_iff.2
-      ⟨mem_maximalCompactSubgroup_iff.2 fun v => by by_cases c : v ∈ S <;> simp [fl_part_comm, cmp_part, c], fun v c => by simpa [fl_part_comm, cmp_part, c] using isTri_iff.1 k v⟩
-    have := hF.2.1 _ _ B (modelCoordinateChange X (x * part (S : Set (Pl K)) a))
-    dsimp only at this ⊢
-    rw [← this, prod_charsOf, smul_smul, Units.mul_inv, one_smul, map_mul, ← mul_assoc, swap_mul_eq_swap_mul_flip, pp]
-  · dsimp only
-    rw [swap_mul_eq_swap_mul_flip, fl_part_eq_of_forall_notMem (off_P hS), ind_right hF (part_mem (cong_le p m) _) fun v c => by simp [cmp_part, c]]
-  · filter_upwards [((continuous_nat X).tendsto' 1 1 (map_one _)).eventually (ind_smooth hF)] with x h a
-    rw [swap_mul_eq_nat_mul_swap, h]
-  · obtain ⟨C, hC, s⟩ := hF.2.2
-    refine ⟨_, (hC.image (continuous_part (T := (S : Set (Pl K))ᶜ))).mul isCompact_maximalCompactSubgroup, fun a => not_imp_comm.1 fun n => ?_⟩
-    obtain ⟨h, t, B, m⟩ := s _ n
-    exact ⟨_, ⟨_, m, rfl⟩, _, inv_mem (isBor_iff.1 B).1, by simp [part_swap₂ (off_P hS)]⟩
-
-theorem mem_ind {f : GA K N → W} (hf : f ∈ X.ps W S δ) : (fun g => f (modelCoordinateChange X g)) ∈ ((charsOf X δ).on S fun _ => ⊤).ind W := by
-  obtain ⟨b, r, l, C, hC, s⟩ := hf
-  refine ⟨IsLocallyConstant.comp_continuous ((IsLocallyConstant.iff_eventually_eq f).2 fun a => ?_) (continuous_adelic_swap X), fun h t B g => ?_,
-    _, isCompact_maximalCompactSubgroup.mul hC, fun g n => ?_⟩
-  · filter_upwards [((continuous_mul_const a⁻¹).tendsto' a 1 (mul_inv_cancel a)).eventually l] with x h
-    simpa using h a
-  · obtain ⟨m, k⟩ := isBor_iff.1 B
-    obtain ⟨u, e⟩ : ∃ u : Fin N → (Af K)ˣ, ∀ v, tt X u v = fun i => if v ∈ S then t v i else 1 :=
-      ⟨fun i => ∏ v ∈ S, idele v (t v (if v ∈ X.P then i.rev else i)), fun v => funext fun i => by
-        rw [tt, unitComponent_prod_idele]; by_cases c : v ∈ X.P <;> simp [c]⟩
-    have T : X.IsTri (fl X (part (S : Set (Pl K)) h)) u := isTri_iff.2 fun v => by
-      by_cases c : v ∈ S <;> simp [adelic_flip_flip, e, cmp_part, c, k, tri_one]
-    have e₁ := b (modelCoordinateChange X g) _ _ T 1
-    have e₂ := r _ (mem_cong (Fact.out : p.Prime).ne_zero m fun v c => (cmp_part _).trans (if_neg (not_not.2 (hS c))))
-    have e₃ : ∏ v ∈ S, ∏ i, charsOf X δ v i (t v i) = ((X.wt S δ u)⁻¹ : Rˣ) := by
-      rw [← prod_charsOf]; exact Finset.prod_congr rfl fun v c => by simp [e, c]
-    simp only [one_mul, map_one, mul_one, fl_part_comm, pp] at e₁ e₂ ⊢
-    rw [swap_mul_eq_swap_mul_flip, ← part_mul_compl (S : Set (Pl K)) h, map_mul, fl_part_eq_of_forall_notMem (off_P hS), ← mul_assoc, e₂, fl_part_comm, e₁, e₃, smul_smul, Units.inv_mul, one_smul]
-  · choose b t k m using fun v : Pl K => exists_tri (Loc.isTame_units_adic v) (localComponentGL v g)
-    obtain ⟨h, e⟩ := exists_cmp S b
-    have o : part (S : Set (Pl K))ᶜ h = 1 := cmp_ext fun v => by simp +contextual [cmp_part, e]
-    refine ⟨h, t, isBor_iff.2 ⟨o ▸ one_mem _, fun v c => by simp [e, c, k]⟩, _, mem_maximalCompactSubgroup_iff.2 fun v => ?_, _, ?_, part_mul_compl (S : Set (Pl K)) _⟩
-    · by_cases c : v ∈ S <;> simp [cmp_part, e, c, m]
-    · rw [map_mul, o, mul_one, ← part_swap₂ (off_P (X := X) hS)]; exact not_imp_comm.1 (s _) n
-
-theorem hecke_swap {χ : Chars K N R} {F : GA K N → W} (hF : F ∈ (χ.on S fun _ => ⊤).ind W) (hv : v ∉ S) (i : Fin N) :
-    (fun a => hecke v i F (modelCoordinateChange X a)) = heckeT v (i + 1) fun a => F (modelCoordinateChange X a) := by
-  have e (k : GL (Fin N) (Fv K v)) : fl X (localToAdelicGL v k) = localToAdelicGL v k := by
-    simpa [part_single, cmp_loc_self] using fl_part_eq_of_forall_notMem (X := X) (T := {v}) (fun _ c => off_P hS _ (c ▸ hv)) (localToAdelicGL v k)
-  rw [← hecke_eq]
-  · funext a; simp only [hecke, swap_mul_eq_swap_mul_flip, e]
-  · intro k m a
-    rw [swap_mul_eq_swap_mul_flip, e, ind_right hF (loc_mem m) fun w c => cmp_loc_ne (ne_of_mem_of_not_mem c hv) _]
 
 end ArtinAllFields.Top.PrincipalSeries₂

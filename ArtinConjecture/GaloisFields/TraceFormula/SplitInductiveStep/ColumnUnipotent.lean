@@ -48,37 +48,6 @@ theorem unipotentCol_eq_one_add_vecMulVec {x : LocalCorrespondence.LF} (n r j : 
       · rw [if_pos h1, dif_neg (by omega), zero_mul]
       · rw [if_neg h1, mul_zero]
 
-theorem upperLeftBlockEmbed_mulVec_unitVec {x : LocalCorrespondence.LF} (n : ℕ) {r : ℕ} (a : Matrix (Fin r) (Fin r) x.K) (i : ℕ) (hi : r ≤ i) :
-    upperLeftBlockEmbed n a *ᵥ ev n i = ev n i := by
-  funext c
-  simp only [mulVec, dotProduct, ev]
-  by_cases hin : i < n
-  · rw [Finset.sum_eq_single ⟨i, hin⟩ (fun b _ hb => by
-        rw [if_neg (fun h => hb (Fin.ext h)), mul_zero]) (fun h => absurd (Finset.mem_univ _) h)]
-    simp only [if_true, mul_one, upperLeftBlockEmbed, Matrix.of_apply]
-    rw [dif_neg (by simp only [not_and]; intro _; omega)]
-    by_cases hc : c.val = i
-    · rw [if_pos (Fin.ext hc), if_pos hc]
-    · rw [if_neg (fun h => hc (by rw [h])), if_neg hc]
-  · rw [Finset.sum_eq_zero (fun k _ => by rw [if_neg (by omega), mul_zero]), if_neg (by omega)]
-
-theorem padZeroVec_vecMul_upperLeftBlockEmbed {x : LocalCorrespondence.LF} (n : ℕ) {r : ℕ} (hrn : r ≤ n) (a : Matrix (Fin r) (Fin r) x.K) (v : Fin r → x.K) :
-    padZeroVec n v ᵥ* upperLeftBlockEmbed n a = padZeroVec n (v ᵥ* a) := by
-  funext c
-  simp only [vecMul, dotProduct]
-  rw [sum_lt hrn _ (fun k hk => by simp [padZeroVec, show ¬ k.val < r by omega])]
-  simp only [padZeroVec, upperLeftBlockEmbed, Matrix.of_apply, Fin.val_castLE, Fin.is_lt, dif_pos]
-  by_cases hc : c.val < r
-  · simp only [hc, and_true, dite_true]; rfl
-  · simp only [hc, and_false, dite_false]
-    refine Finset.sum_eq_zero fun k _ => ?_
-    rw [if_neg (fun h => by rw [← h] at hc; exact hc (by simp)), mul_zero]
-
-theorem upperLeftBlockEmbed_mul_unipotentRow_vecMul {x : LocalCorrespondence.LF} (n r j : ℕ) (hrj : r < j) (hjn : j ≤ n) (a : Matrix (Fin r) (Fin r) x.K) (v : Fin r → x.K) :
-    upperLeftBlockEmbed n a * lowerUnipotentRow n r j (v ᵥ* a) = lowerUnipotentRow n r j v * upperLeftBlockEmbed n a := by
-  rw [unipotentRow_eq_one_add_vecMulVec n r j hrj, unipotentRow_eq_one_add_vecMulVec n r j hrj, Matrix.mul_add, Matrix.add_mul, Matrix.mul_one, Matrix.one_mul,
-    Matrix.mul_vecMulVec, Matrix.vecMulVec_mul, upperLeftBlockEmbed_mulVec_unitVec n a _ (by omega), padZeroVec_vecMul_upperLeftBlockEmbed n (by omega)]
-
 theorem unitVec_vecMul_upperLeftBlockEmbed {x : LocalCorrespondence.LF} (n : ℕ) {r : ℕ} (a : Matrix (Fin r) (Fin r) x.K) (i : ℕ) (hi : r ≤ i) :
     ev n i ᵥ* upperLeftBlockEmbed n a = ev n i := by
   funext c
@@ -131,11 +100,6 @@ theorem unipotentRow_zero {x : LocalCorrespondence.LF} (n r j : ℕ) (hrj : r < 
   have e : padZeroVec n (0 : Fin r → x.K) = 0 := by funext c; simp only [padZeroVec, Pi.zero_apply]; split_ifs <;> rfl
   rw [e, vecMulVec_zero, add_zero]
 
-theorem unipotentRow_inv {x : LocalCorrespondence.LF} (n r j : ℕ) (hrj : r < j) (v : Fin r → x.K) :
-    (lowerUnipotentRow n r j v)⁻¹ = lowerUnipotentRow n r j (-v) := by
-  refine Matrix.inv_eq_right_inv ?_
-  rw [unipotentRow_mul_unipotentRow n r j hrj, add_neg_cancel, unipotentRow_zero n r j hrj]
-
 theorem unipotentCol_mul_unipotentCol {x : LocalCorrespondence.LF} (n r j : ℕ) (hrj : r ≤ j) (v w : Fin r → x.K) :
     upperUnipotentColumn n r j v * upperUnipotentColumn n r j w = upperUnipotentColumn n r j (v + w) := by
   have e : padZeroVec n (v + w) = padZeroVec n v + padZeroVec n w := by
@@ -150,25 +114,8 @@ theorem unipotentCol_zero {x : LocalCorrespondence.LF} (n r j : ℕ) (hrj : r �
   have e : padZeroVec n (0 : Fin r → x.K) = 0 := by funext c; simp only [padZeroVec, Pi.zero_apply]; split_ifs <;> rfl
   rw [e, zero_vecMulVec, add_zero]
 
-theorem unipotentCol_inv {x : LocalCorrespondence.LF} (n r j : ℕ) (hrj : r ≤ j) (z : Fin r → x.K) :
-    (upperUnipotentColumn n r j z)⁻¹ = upperUnipotentColumn n r j (-z) := by
-  refine Matrix.inv_eq_right_inv ?_
-  rw [unipotentCol_mul_unipotentCol n r j hrj, add_neg_cancel, unipotentCol_zero n r j hrj]
-
-theorem mul_unipotentRow {x : LocalCorrespondence.LF} (n r j : ℕ) (hrj : r < j) (M : Matrix (Fin n) (Fin n) x.K) (v : Fin r → x.K) :
-    M * lowerUnipotentRow n r j v = M + vecMulVec (M *ᵥ ev n (j - 1)) (padZeroVec n v) := by
-  rw [unipotentRow_eq_one_add_vecMulVec n r j hrj, Matrix.mul_add, Matrix.mul_one, Matrix.mul_vecMulVec]
-
-theorem unipotentRow_mul {x : LocalCorrespondence.LF} (n r j : ℕ) (hrj : r < j) (M : Matrix (Fin n) (Fin n) x.K) (v : Fin r → x.K) :
-    lowerUnipotentRow n r j v * M = M + vecMulVec (ev n (j - 1)) (padZeroVec n v ᵥ* M) := by
-  rw [unipotentRow_eq_one_add_vecMulVec n r j hrj, Matrix.add_mul, Matrix.one_mul, Matrix.vecMulVec_mul]
-
 theorem mul_unipotentCol {x : LocalCorrespondence.LF} (n r j : ℕ) (hrj : r ≤ j) (M : Matrix (Fin n) (Fin n) x.K) (z : Fin r → x.K) :
     M * upperUnipotentColumn n r j z = M + vecMulVec (M *ᵥ padZeroVec n z) (ev n j) := by
   rw [unipotentCol_eq_one_add_vecMulVec n r j hrj, Matrix.mul_add, Matrix.mul_one, Matrix.mul_vecMulVec]
-
-theorem unipotentCol_mul {x : LocalCorrespondence.LF} (n r j : ℕ) (hrj : r ≤ j) (M : Matrix (Fin n) (Fin n) x.K) (z : Fin r → x.K) :
-    upperUnipotentColumn n r j z * M = M + vecMulVec (padZeroVec n z) (ev n j ᵥ* M) := by
-  rw [unipotentCol_eq_one_add_vecMulVec n r j hrj, Matrix.add_mul, Matrix.one_mul, Matrix.vecMulVec_mul]
 
 end ArtinGaloisProofs.SplitOrbitStepPositive

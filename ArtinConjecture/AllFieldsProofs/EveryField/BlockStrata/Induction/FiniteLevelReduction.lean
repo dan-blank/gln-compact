@@ -94,18 +94,6 @@ open CategoryTheory ArtinAllFields.Ch ArtinAllFields.Cx ArtinAllFields.EF.Sh
 variable {p N M : ℕ} [Fact p.Prime] {K : Type} [Field K] [NumberField K]
 open FiniteLevelNormalSubgroup
 
-theorem unipotentOnCycles_dimension_shift {R : Type} [CommRing R] [IsSt p R] [Algebra ℤ_[p] R] {X : Side p K} {B : Blk N M K}
-    {S : Set (Pl K)} {δ : Fin N → (Af K)ˣ →* Rˣ} {A₁ A : Set (Pos K)} {I₀ : Pos K} {k : ℕ} {u : Kˣ}
-    (hS : IsChar p S δ) (hd : UnipotentRadicalHypotheses X B S A₁ A I₀ k) {J J' : Subgroup (GA K M)} (le : J' ≤ J) (hJ : IsCompactOpenSubgroupAt B.V J)
-    (hJ' : IsCompactOpenSubgroupAt B.V J') (nm : (J'.subgroupOf J).Normal) {L n e : ℕ} {z : par (EndAndLeviPositions.stp N K k)}
-    (hL : ∀ W : Rep.{0} R J, (∀ w : W, p • w = 0) → (∀ g : J, g.1 ∈ J' → W.ρ g = 1) →
-      HBound (Psi X (blockCoefficients X S δ B ((compactInductionFunctor R B.V J).obj W)) A₁ A k) L)
-    (h₀ : ∀ (W₀ : Type) [AddCommGroup W₀] [Module R W₀], (∀ w : W₀, p • w = 0) →
-      UnipotentOnCycles X B S δ A₁ A I₀ k u n e z ((compactInductionFunctor R B.V J').obj (Rep.trivial R J' W₀))) :
-    ∀ W : Rep.{0} R J, (∀ w : W, p • w = 0) → (∀ g : J, g.1 ∈ J' → W.ρ g = 1) →
-      UnipotentOnCycles X B S δ A₁ A I₀ k u n (e * (L + 2)) z ((compactInductionFunctor R B.V J).obj W) := by
-  exact fun W hp ht => shift hS le hJ hJ' nm hL h₀ W hp ht
-
 theorem unipotentOnCycles_reduce_to_trivial (B : Blk N M K) {J J₀ : Subgroup (GA K M)} (hJ : IsCompactOpenSubgroupAt B.V J) (h₀ : IsCompactOpenSubgroupAt B.V J₀) :
     ∃ m : ℕ, m ≠ 0 ∧ ∃ J₂ : Subgroup (GA K M), IsCompactOpenSubgroupAt B.V J₂ ∧
     ∀ {R : Type} [CommRing R] [IsSt p R] [Algebra ℤ_[p] R] (X : Side p K) (S : Set (Pl K))

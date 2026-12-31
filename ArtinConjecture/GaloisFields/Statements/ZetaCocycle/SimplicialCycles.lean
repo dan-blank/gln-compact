@@ -64,5 +64,4 @@ def LinearConeReplacement : Prop := ∀ (K : Type) [Field K] [NumberField K] (N 
   ∀ (X : Setup K N) b o, Fix X X₀ → HEq b (b₀' : X₀.ι ≃ Fin X₀.q ⊕ Fin X₀.q' ⊕ Unit) →
     HEq o (o₀ : X₀.ι ≃ Fin (X₀.q + X₀.q' + 1)) → (∃ P, X.IsPol P) ∧ ∀ P z' z φ, X.IsPol P → X.Cycle true z' →
     X.Cycle false z → X.IsTest φ → X.productChainIntegral b φ z' z = ((ε : ℤ) : ℂ) * X.shuffleCocycle o P φ z' z
-def PoincareDualsExist : Prop := ForallSetupsDomainsForms fun _ _ _ _ X D η' η => (∃ z', X.PD' D η' z') ∧ ∃ z, X.IsPoincareDual D η z
 end ArtinGalois.Z

@@ -31,11 +31,7 @@ def FinitePartCuspidalRealisation : Prop := ∀ a ε r, LocalCorrespondence.IsLo
   ρ.Unitary ∧ ρ.Rec r φ ∧ (∀ᶠ w in cofinite, ∃ a, RamanujanSelberg.Sat w π.f.φ a ∧ ρ.HasSatakeParameters w a) ∧ ∀ w V, π.IsPar w V ↔ V.Iso (φ.fin w)
 def FiniteFactorAgreementImplication : Prop := Lent → FinitePartCuspidalRealisation
 def LinkOfFinitePart : Prop := Lent → FinitePartCuspidalRealisation → Link
-def AvatarLocalOfLink : Prop := Lent → Link → LocWell → AvatarLocalAgreement
 def LocWellN : Prop := Lent → FinitePartCuspidalRealisation → Link → LocWell
 def FunctionalEquationOfLink : Prop := Lent → Link → LocWell → CriticalFormFunctionalEquation
-def TwistExistsOfLink : Prop := Lent → Link → LocWell → AvatarLocalAgreement → TwEx
-def LamExN : Prop := Lent → Link → LocWell → AvatarLocalAgreement → TwEx → LamEx
-def CoprimalityOfLink : Prop := Lent → Link → AvatarLocalAgreement → TwEx → HeckePolynomialsCoprime
 def ExactN : Prop := Lent → Link → AvatarLocalAgreement → InductionBaseChangeExact
 end ArtinGalois.ZZ

@@ -38,7 +38,6 @@ def ch (hv : Wild v) (i : Fin (n + 1)) : Dec v →* Rˣ := MonoidHom.toHomUnits
   ⟨⟨fun g => P.δ v i g, by simp [GPt.δ, loc_one h]⟩, fun g g' => by
     simp only [GPt.δ, Subgroup.coe_mul, loc_mul h]; exact (triangularAlgebraMul_mem_triangular _ (h.tri v hv g g.2) (h.tri v hv g' g'.2)).2 i⟩
 @[simp] theorem localCharacter_apply₃ (hv : Wild v) (i g) : (ch h hv i g : R) = P.δ v i g := rfl
-theorem root_apply (hv : Wild v) (i l g) : ((ch h hv i / ch h hv l) g : R) = P.δ v i g * P.δ v l g.1⁻¹ := rfl
 theorem root_cont (hv : Wild v) (i l) : IsCont A fun g => ((ch h hv i / ch h hv l) g : R) :=
   ((loc_cont h v i i).mul ((loc_cont h v l l).comp continuous_inv)).comp continuous_subtype_val
 end

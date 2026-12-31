@@ -98,10 +98,6 @@ end arith
 section core
 open ArtinGalois.SliceCentralCharacter DworkFamily.St
 
-theorem v_eq_of_norm {k : Type} [Field k] [NumberField k] {v : HeightOneSpectrum (𝓞 k)} {x y : v.adicCompletion k}
-    (h : ‖x‖ = ‖y‖) : Valued.v x = Valued.v y :=
-  le_antisymm ((Valued.toNormedField.norm_le_iff).1 h.le) ((Valued.toNormedField.norm_le_iff).1 h.ge)
-
 theorem le_one_iff_log {y : WithZero (Multiplicative ℤ)} (hy : y ≠ 0) : y ≤ 1 ↔ WithZero.log y ≤ 0 := by
   rw [WithZero.log_le_iff_le_exp hy, WithZero.exp_zero]
 

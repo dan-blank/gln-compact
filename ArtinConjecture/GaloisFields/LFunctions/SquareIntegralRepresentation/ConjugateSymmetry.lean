@@ -56,9 +56,6 @@ theorem monomialCompBar_eq_zero (μ : P.P →₀ ℕ) : monomialCompBar μ = 0 �
 theorem monomialCompBar_single (p : P.P) (k : ℕ) : monomialCompBar (Finsupp.single p k) = Finsupp.single (bar p) k := by
   simp [monomialCompBar, barEquiv₃]
 
-theorem eq_of_mbar_eq {μ ν : P.P →₀ ℕ} (h : monomialCompBar μ = monomialCompBar ν) : μ = ν := by
-  rw [← mbar_mbar_eq_self μ, h, mbar_mbar_eq_self]
-
 theorem mono_mbar_eq_mono_comp_bar (a : P.P → ℂ) (μ : P.P →₀ ℕ) : mono a (monomialCompBar μ) = mono (fun p => a (bar p)) μ := by
   simp [mono, monomialCompBar, barEquiv₃]
 
@@ -71,16 +68,10 @@ theorem fact_mbar_eq (μ : P.P →₀ ℕ) : fact (monomialCompBar μ) = fact μ
 theorem sum_exponents_mbar (μ : P.P →₀ ℕ) : (monomialCompBar μ).sum (fun _ k => k) = μ.sum (fun _ k => k) := by
   simp [monomialCompBar, barEquiv₃]
 
-theorem mbar_le_mbar {μ ν : P.P →₀ ℕ} (h : μ ≤ ν) : monomialCompBar μ ≤ monomialCompBar ν := fun p => by
-  simp only [monomialCompBar_apply]; exact h _
-
 def cs (Φ : MvPowerSeries P.P ℂ) : MvPowerSeries P.P ℂ := fun μ => conj (MvPowerSeries.coeff (monomialCompBar μ) Φ)
 
 theorem coeff_cs (Φ : MvPowerSeries P.P ℂ) (μ : P.P →₀ ℕ) :
     MvPowerSeries.coeff μ (cs Φ) = conj (MvPowerSeries.coeff (monomialCompBar μ) Φ) := rfl
-
-theorem cs_add (Φ Ψ : MvPowerSeries P.P ℂ) : cs (Φ + Ψ) = cs Φ + cs Ψ := by
-  ext μ; rw [map_add, coeff_cs, coeff_cs, coeff_cs, map_add, map_add]
 
 theorem cs_sub (Φ Ψ : MvPowerSeries P.P ℂ) : cs (Φ - Ψ) = cs Φ - cs Ψ := by
   ext μ; rw [map_sub, coeff_cs, coeff_cs, coeff_cs, map_sub, map_sub]

@@ -125,9 +125,3 @@ theorem loc_out_L (Φ : x.W) {m1 m2 k l1 l2 : ℕ} (V1 : WD x m1) (V2 : WD x m2)
 
 theorem det_one_dim {n : ℕ} (h : n = 1) (V : WD x n) (w : x.W) : (V.ρ w).det = ch (weilDeligneCast h V) w := by
   subst h; simp [ch, weilDeligneCast, Matrix.det_unique]
-
-theorem isTen_cast_right {n m l : ℕ} (h : m = 1) (V : WD x n) (c : WD x m) (T : WD x l) (hT : V.IsTensorProductWD c T) :
-    V.IsTensorProductWD (weilDeligneCast h c) T := by subst h; exact hT
-
-theorem isTen_cast_left {n m l : ℕ} (h : n = 1) (c : WD x n) (V : WD x m) (T : WD x l) (hT : c.IsTensorProductWD V T) :
-    (weilDeligneCast h c).IsTensorProductWD V T := by subst h; exact hT

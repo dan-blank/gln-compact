@@ -121,7 +121,6 @@ include hp
 theorem modP_tensor_X : (C.X.tensor (A ⧸ 𝔫)).ModP (D.frame n lam) p := C.goodX.tensor_modP_of_isTorsionBySet hp (torsion_quot 𝔫)
 theorem modP_tensor_Y (t : Bool) : ((C.Y t).tensor (A ⧸ 𝔫)).ModP (D.frame n lam) p := (C.goodY t).tensor_modP_of_isTorsionBySet hp (torsion_quot 𝔫)
 theorem restriction_injective_h0_residue_tensor : (C.X.tensor (A ⧸ 𝔫)).RestrictionInjectiveOnH0 := (C.modP_tensor_X hp).inj0 C.truthX.t0
-theorem restriction_injective_h0_indexed_residue_tensor (t : Bool) : ((C.Y t).tensor (A ⧸ 𝔫)).RestrictionInjectiveOnH0 := (C.modP_tensor_Y hp t).inj0 (C.truthY t).t0
 end
 
 variable (C : Pair (D.frame T.n lam) 𝔫) (hp : (p : A) ∈ 𝔫)

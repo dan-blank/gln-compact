@@ -103,31 +103,4 @@ theorem HasCochains.tendsto_val₀ (H : HasCochains t) (h : t.Good) {G : Subgrou
   obtain ⟨θ, _, _, d, -⟩ := (H.exists_dist h n r).choose_spec F σ le en S hS v m uq
   exact tendsto_nhds_limUnder ⟨_, d.val χ hχ fin⟩
 
-theorem val₀_katz (z : OneFormMeasureTheorem B) (star : Bool) {π : Form} (le : π.G ≤ B.E) (a : π.IsPadicAvatar B.ι 1) {S : Set QPlace}
-    (hS : IsLev p π.G S) {χ : GQ → ℂ_[p]} (hχ : Z.IsChar π.G S χ) (fin : (χ '' π.G).Finite) :
-    (Typ.katz B star).val₀ π.G S χ = B.katz star π S χ := by
-  have h := Typ.good_katz B star
-  have o : IsOpen (π.G : Set GQ) := π.K.fixingSubgroup_isOpen
-  have sub : ∀ s, B.P s ⊆ S := fun s v m => hS.above v (char_of_conn (t := .katz B s) m)
-  have K : B.IsKatz _ _ _ _ (B.katz star π S) := z.isKatz star π S _ le ⟨hS.1, conn_fin h le, le_rfl, sub _, fun v m => ⟨sub _ m, fun n =>
-    (Typ.mixed_katz B star).le ⟨n, m.imp fun g e => ⟨by cases star <;> simpa [Typ.katz, Base.type] using e.1, e.2⟩⟩⟩⟩
-  obtain ⟨d, pos, pow⟩ := exists_pow hχ fin
-  have e := h.isEta.char
-  have ch : ∀ n : ℕ, Z.IsChar π.G S (χ * (Typ.katz B star).eta ^ n) := fun n => hχ.mul' ⟨(e.cont.mono le).pow n, by simp [e.one],
-    fun a x b y => by simp [e.mul a (le x) b (le y), mul_pow], fun v m i x y => by simp [e.unr v (m ∘ hS.above v) i (le x) y]⟩
-  have val : ∀ j, (Typ.katz B star).valSeq π.G S χ j = B.katz star π S (χ * (Typ.katz B star).eta ^ j.factorial) := fun j => by
-    obtain ⟨π', eq, av, wt⟩ := (IsAlg.of_finite o { hχ with unr := by simp } pos pow).mul ((h.isEta.alg.res le o).zpow j.factorial)
-    rw [zpow_natCast] at av
-    rw [(K.val _ π' (ch _) ⟨eq, ⟨π', eq, av⟩, ?_⟩ fun g => ?_).2, Typ.valSeq, ← eq, Typ.val_eq av]
-    · rfl
-    · filter_upwards [a.frob, av.frob] with v x y φ fr
-      simp [x φ fr, y φ (eq ▸ fr)]
-    · by_cases m : g ∈ B.type star <;> simp [wt, Typ.katz, m, Nat.one_le_iff_ne_zero, j.factorial_ne_zero]
-  refine Tendsto.limUnder_eq (Metric.nhds_basis_closedBall.tendsto_right_iff.2 fun ε hε => ?_)
-  filter_upwards [eventually_pow B.E.isOpen e hε] with j hj
-  rw [mem_closedBall_iff_norm, val, ← map_sub]
-  refine K.bound _ ((ch _).isFn.comp₂ hχ.isFn (· - ·) continuous_sub) _ fun g hg => ?_
-  rw [Pi.mul_apply, ← mul_sub_one, norm_mul, (isOfFinOrder_iff_pow_eq_one.2 ⟨d, pos, pow g hg⟩).norm_eq_one, one_mul]
-  exact (hj g (le hg)).le
-
 end ArtinSoluble.C.Zeta

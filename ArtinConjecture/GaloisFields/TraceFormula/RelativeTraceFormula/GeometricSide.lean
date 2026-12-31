@@ -141,48 +141,20 @@ def ForallGlobalChoices (P : ∀ (k : Fld) [NumberField k] [IsCMField k] (k' L K
     (hS : Setting k k' L K) (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants) (g : GlobalChoices k) (n : ℕ) (O : ℝ), Prop) : Prop :=
   ForallTwistData fun k _ _ k' L K _ _ hS T gc => ∀ g n O, 1 ≤ n → P k k' L K hS T gc g n O
 def GlEx : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k], BaseField k → Nonempty (GlobalChoices k)
-def SysEx : Prop := ForallTwistData fun k _ _ _ _ _ _ _ _ T gc => ∀ (g : GlobalChoices k) n, 1 ≤ n → ∃ (O : ℝ) (κ₀ : ℕ), ∀ (κ : ℕ) (Tw : Tower2 k),
-  Tw.N = 2 * n + 1 → κ₀ ≤ κ → κ ≤ Tw.Gap → Nonempty (Sys T Tw n gc g κ O)
 def SpectralSideExpansion : Prop := ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∃ κ₀, ∀ κ ≥ κ₀, ∀ Tw : Tower2 k, Tw.N = 2 * n + 1 →
   ∀ S : Sys T Tw n gc g κ O, ∃ m : ∀ i, Mem Tw i → ℂ, ∀ i μ, IsSupportedOffS T Tw n gc μ → (g.Z _).WhittakerCoefficientAt (g.θ (S.Φ i μ)) 1 =
     ∑ᶠ τ : Mem Tw i, m i τ * mon T Tw n gc i μ ((W0 T Tw n gc).ev i τ).2
 def OrbitDecomposition₄ : Prop := ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∃ κ₀, ∀ κ ≥ κ₀, ∀ Tw : Tower2 k, Tw.N = 2 * n + 1 →
   ∀ (S : Sys T Tw n gc g κ O) i μ, IsSupportedOffS T Tw n gc μ → (g.Z _).WhittakerCoefficientAt (g.θ (S.Φ i μ)) 1 =
     (∫ x, mon T Tw n gc i μ x ∂(W0 T Tw n gc).μK) + ∑ r ∈ Finset.Icc 1 n, GeometricRankTerm g _ r (S.Φ i μ)
-def SliceN : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (g : GlobalChoices k) (n j : ℕ), BaseField k → ∃ O' M₁ : ℝ, ∀ M₀ ≥ M₁, ∃ κ₀, ∀ κ ≥ κ₀,
-  ∀ l (Φa : RamanujanSelberg.G k (2 * n + 1) → ℂ), Arch l κ Φa → ∀ M, M₀ < M → M < 2 * M₀ → ∃ C : ℝ, ∀ Φf B (Lv : ℕ) y, 1 ≤ B →
-    (∀ s s' : RamanujanSelberg.G k (2 * n + 1), g.InAdelicSymmetricSpace s → g.InAdelicSymmetricSpace s' → (∀ w, cpt w s = cpt w s') → Φf s = Φf s') →
-    Size g Φf B Lv y → ∀ r ∈ Finset.Icc 1 n,
-    (∀ t : ValuationSlice k, slice g _ r (Φa * Φf) M t ≠ 0 → (y r)⁻¹ ≤ t.Q ∧ ∃ (L' : ℕ) (Sg : Finset (RamanujanSelberg.Pl k)), 0 < L' ∧ (L' : ℝ) ≤ C * (Lv * max 1 t.Q) ^ O' ∧
-      (g.Z r).Unr Sg ∧ (g.Z r).InPoincareClosure Sg ((g.Z r).P (slice g _ r (Φa * Φf) M t)) ∧ Lev L' ((g.Z r).P (slice g _ r (Φa * Φf) M t)) ∧
-      (g.Z r).Sob j (C * B * (Lv * max 1 t.Q) ^ O' * t.Q ^ (-M)) ((g.Z r).P (slice g _ r (Φa * Φf) M t))) ∧
-    (∀ x ≥ (1 : ℝ), {t : ValuationSlice k | slice g _ r (Φa * Φf) M t ≠ 0 ∧ t.Q ≤ x}.Finite ∧
-      ({t : ValuationSlice k | slice g _ r (Φa * Φf) M t ≠ 0 ∧ t.Q ≤ x}.ncard : ℝ) ≤ C * (Lv * x) ^ O') ∧
-    HasSum (fun t : ValuationSlice k => (g.Z r).WhittakerCoefficientAt ((g.Z r).P (slice g _ r (Φa * Φf) M t)) 1) (GeometricRankTerm g _ r (Φa * Φf))
 def LamN : Prop := ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∃ O' M₁ : ℝ, ∀ M₀ ≥ M₁, ∃ κ₀, ∀ κ ≥ κ₀, ∀ Tw : Tower2 k, Tw.N = 2 * n + 1 →
   ∀ (S : Sys T Tw n gc g κ O) M, M₀ < M → M < 2 * M₀ → ∃ C : ℝ, ∀ i μ, IsSupportedOffS T Tw n gc μ → ∀ r ∈ Finset.Icc 1 n,
     ∃ Λ : ConfigurationMeasure k, IsLam g _ r (S.Φ i μ) M Λ ∧
       HasSum (fun c : Cf (base T) r => ((c.1.val.factorial : ℂ))⁻¹ * ∫ t, Λ.d c.2.1 t ∂Λ.ν c.2.1) (GeometricRankTerm g _ r (S.Φ i μ)) ∧
       ∑' c : Cf (base T) r, Λ.ν c.2.1 Set.univ ≤
         ENNReal.ofReal (C * (Tw.X i.1 * len μ) ^ O' * (len μ * Tw.T i.1 ^ (-(r * (2 * n + 1 - r) : ℝ))) ^ M)
-def L4N : Prop := ForallTwistData fun k _ _ _ _ _ _ _ _ T gc => ∀ (g : GlobalChoices k) (R : ℕ), ∃ η > (0 : ℝ), ∃ C : ℝ, ∀ n O, R ≤ n → ∃ O' M₁ : ℝ, ∀ M₀ ≥ M₁,
-  ∃ κ₀, ∀ κ ≥ κ₀, ∀ Tw : Tower2 k, Tw.N = 2 * n + 1 → ∀ (S : Sys T Tw n gc g κ O) M, M₀ < M → M < 2 * M₀ → ∃ K₁ : ℝ, ∀ i,
-    ∀ r ∈ Finset.Icc 1 R, ∀ Λ : ConfigurationMeasure k, IsLam g _ r (S.Φ i 0) M Λ →
-      ∑' c : Cf (base T) r, ∫⁻ t, ENNReal.ofReal (Cc c.2.1 t ^ (η * M) * ‖Λ.d c.2.1 t‖) ∂Λ.ν c.2.1 ≤
-        ENNReal.ofReal (K₁ * Tw.X i.1 ^ (O' - r * M) * Tw.T i.1 ^ (C * M))
-def L7N : Prop := ForallTwistData fun k _ _ _ _ _ _ _ _ T gc => ∀ (g : GlobalChoices k) (R : ℕ), ∃ n₀, ∀ n ≥ n₀, ∀ O, ∃ M₁ : ℝ, ∀ M₀ ≥ M₁,
-  ∃ κ₀, ∀ κ ≥ κ₀, ∀ Tw : Tower2 k, Tw.N = 2 * n + 1 → ∀ (S : Sys T Tw n gc g κ O) M, M₀ < M → M < 2 * M₀ →
-    ∀ r ∈ Finset.Icc 1 R, ∀ i i' μ μ' (Λ Λ' : ConfigurationMeasure k), IsSupportedOffS T Tw n gc μ → IsSupportedOffS T Tw n gc μ' → IsLam g _ r (S.Φ i μ) M Λ →
-      IsLam g _ r (S.Φ i' μ') M Λ' → ∀ (c : Cf (base T) r) (F : (Fin c.1 → ℝ) → ℂ), Continuous F → HasCompactSupport F →
-      ∫ t, F t * ((∏ a, eps Tw i' (c.2.1 a) (line M t a)) * ContinuedMean (W0 T Tw n gc) (th R) i' (mon T Tw n gc i' μ') c.2.1 (line M t)) *
-          Λ.d c.2.1 t ∂Λ.ν c.2.1 =
-        ∫ t, F t * ((∏ a, eps Tw i (c.2.1 a) (line M t a)) * ContinuedMean (W0 T Tw n gc) (th R) i (mon T Tw n gc i μ) c.2.1 (line M t)) *
-          Λ'.d c.2.1 t ∂Λ'.ν c.2.1
-def MassEstimate : Prop := ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∃ κ₀, ∀ κ ≥ κ₀, ∀ Tw : Tower2 k, Tw.N = 2 * n + 1 →
-  ∀ (S : Sys T Tw n gc g κ O) (G : GeometricSideData Tw n), S.HasSpectralMasses G → Mass T gc G
 def Coef : Prop := ForallTwistData fun k _ _ _ _ _ _ _ _ T gc => ∀ n, ∃ O C : ℝ, ∀ Tw : Tower2 k, Tw.N = 2 * n + 1 → ∀ i,
   ∃ s : ((W0 T Tw n gc).K → ℂ) →ₗ[ℂ] (((places k).P →₀ ℕ) →₀ ℂ), ∀ l, 1 ≤ l → ∀ f ∈ (W0 T Tw n gc).LenK i l,
     (∀ μ ∈ (s f).support, IsSupportedOffS T Tw n gc μ ∧ (len μ : ℝ) ≤ l) ∧ f = (s f).sum (fun μ c => c • mon T Tw n gc i μ) ∧
     (s f).sum (fun _ c => ‖c‖) ≤ C * l ^ O * (W0 T Tw n gc).integralLpNorm 2 f
-def GeometricSideAssembly₂ : Prop := Coef → GlEx → SysEx → SpectralSideExpansion → OrbitDecomposition₄ → LamN → L4N → L7N → MassEstimate → L6 → L6H → FamilyFunctionalEquation₃ → Geo
 end ArtinGalois.SliceCentralCharacter

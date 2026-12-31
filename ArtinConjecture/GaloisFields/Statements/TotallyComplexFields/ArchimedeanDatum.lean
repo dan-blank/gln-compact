@@ -29,7 +29,6 @@ def Arc.S (i : A.I) : Matrix (Fin N) (Fin N) ℂ := Matrix.diagonal fun a => ((A
 abbrev Arc.ArchUnitaryGroup : Type := ∀ i, UnitaryWhittaker.UC (A.S i)
 scoped instance (priority := high) measurableSpace_archGroup : MeasurableSpace A.ArchGeneralLinear := borel _
 scoped instance (priority := high) instMeasGI : MeasurableSpace A.ArchUnitaryGroup := borel _
-def Arc.gl (i : A.I) : 𝔅ˣ →* GL (Fin N) ℂ := Units.map (A.ψ i).toMonoidHom
 end arc
 section coord
 variable {E : Type} [Field E] [NumberField E] [IsTotallyComplex E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] {N : ℕ}

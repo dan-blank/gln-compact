@@ -144,10 +144,6 @@ omit pair in
 theorem euler_map (g) : (ρ.map j g).charpoly.eval ((Units.map j.toMonoidHom).comp χ g : O') ≠ 0 ↔ (ρ g).charpoly.eval (χ g : O) ≠ 0 := by
   simp [Matrix.charpoly_map, map_eq_zero_iff j inj]
 
-omit pair in
-theorem good_map (T) : IsGood S T (ρ.map j) ((Units.map j.toMonoidHom).comp χ) ↔ IsGood S T ρ χ := by
-  constructor <;> exact fun h => ⟨h.1, by simpa only [euler_map inj] using h.2⟩
-
 theorem pair_map : IsPair S (ρ.map j) ((Units.map j.toMonoidHom).comp χ) where
   char := by simpa using congrArg j pair.char
   rep := pair.rep.localHom j

@@ -20,8 +20,6 @@ variable {H : Type} {κ : Type*} [AddCommGroup H] [Module C H] {g : B →+* C} {
   {v v' : FreeAlgebra B κ → B} {c c' : H} (h : Cut g a z Q I v c)
 include h
 
-theorem Cut.same (k : Cut g a z Q' I' v' c') : ∃ r : C, c' = r • c := k.eigen.elim fun ζ e => h.fix ζ _ e.1 e.2 ▸ h.span c'
-
 theorem Cut.of_comm {w} (k : Commute (act g a w) (a z)) : act g a w c = g (v w) • c := by
   obtain ⟨ζ, u, e⟩ := h.eigen
   rw [← h.val, ← aeval_map (act g a w) (f := a z) (fun h => congr($k.eq h)), h.fix ζ _ u e]

@@ -136,9 +136,6 @@ def embeddingPermutation (θ : G p) (w : Pl k) : Emb p w ≃ Emb p w where
   left_inv σ := Subtype.ext (RingHom.ext fun x => by simp)
   right_inv σ := Subtype.ext (RingHom.ext fun x => by simp)
 
-theorem embeddingPermutation_val (θ : G p) (w : Pl k) (σ : Emb p w) :
-    (embeddingPermutation θ w σ).1 = θ.toRingEquiv.toRingHom.comp σ.1 := rfl
-
 theorem ext_embeddingPermutation (θ : G p) (w : Pl k) (σ : Emb p w) (d : Fv k w) : ext (embeddingPermutation θ w σ) d = θ (ext σ d) :=
   completionEmbedding_aut_comp w θ σ.1 σ.2 _ d
 

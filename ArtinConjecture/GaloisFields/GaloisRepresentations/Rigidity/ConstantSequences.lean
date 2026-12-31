@@ -11,11 +11,6 @@ open IsLocalRing LocalLiftingRing CharactersWithLocalConditions AutomorphyLiftin
 noncomputable section
 namespace ArtinGaloisProofs.SquareZeroLineRigidity
 
-theorem th_one_one {n : ℕ} {R : Type} [CommRing R] (u : ℤˣ) : th u (1 : GL (Fin n) R) = 1 := by
-  unfold th; split_ifs
-  · rfl
-  · ext i j; simp [inverseTranspose₆]
-
 theorem main (hPairStatement : ArtinGaloisProofs.PairRingCrystallinity.PairCrys) : ArtinGaloisProofs.RigidityModEta.ConjugateOnConstants := by
   intro C _hPrem hSel p _ d1 d2 d3 d4 d5 d6 d7 d8 d9 hC hEmb
   obtain ⟨E₀, hfd0, hE⟩ := hSel p d1 d2 d3 d4 d5 d6 d7 d8 d9 hC hEmb

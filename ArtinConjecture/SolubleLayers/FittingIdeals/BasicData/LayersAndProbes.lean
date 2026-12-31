@@ -95,14 +95,6 @@ theorem marked_isDeep {q : D.Probe} (h : q.w.Split D.K L.U) (a : L.Gal) : (L.mar
   have hg := D.setting_le_conjugationFixedField (L.lift a).2
   (q.isDeep.of_split L.le_K h).conj fun x =>
     ⟨fun k => by simpa [mul_assoc] using L.conj_mem _ (inv_mem hg) _ k, L.conj_mem _ hg x⟩
-theorem exists_closure (B : D.Layer) {U : Subgroup (𝔾 p)} (h : IsGalPExt p B.U.toSubgroup U)
-    (hu : ∀ w ∉ pPlaces p, ¬ D.Good w → w.Unram B.U U) :
-    ∃ L : D.Layer, ∀ x, x ∈ L.U ↔ ∀ g ∈ D.Kc, g * x * g⁻¹ ∈ U := by
-  obtain ⟨L, hL, hle, hn⟩ := Aux.exists_core D.Kc U h.isOpen
-  exact ⟨⟨L, fun _ hx => B.le_Kω (h.le (hle hx)),
-    fun x hx => (hL x).2 fun g hg => D.N_le_of_isGalPExt B.N_le h (D.conj_mem_N (D.basicData_Kc_le_F hg) hx), hn,
-    fun w a b x hx => (hL x).2 fun g hg => hu (g • w) (by simpa using a) (by rwa [D.good_smul (D.basicData_Kc_le_F hg)])
-      ⟨Place.conj_mem_I_smul.2 hx.1, B.conj_mem g hg x (B.unram w a b hx)⟩⟩, hL⟩
 end Layer
 
 theorem frob_mem_Kω_of_c_fixes (hx : x ∈ D.Kω) (hD : D.c * x ∈ w.D) (hφ : w.IsFrob D.K φ) : φ ∈ D.Kω := by

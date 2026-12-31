@@ -118,24 +118,6 @@ theorem exists_sec (sm : Smooth S θ) : ∃ (s : Space X S θ → GA K N) (c : S
   obtain ⟨s, c, h₁, h₂, h₃, -⟩ := exists_of_isSec (X := X) sm hσ
   exact ⟨s, c, h₁, h₂, h₃⟩
 
-variable (X) in
-theorem homeo [TopologicalSpace Q] [DiscreteTopology Q] (sm : Smooth S θ) : ∃ C L : Set (GA K N), IsCompact C ∧ (∀ c ∈ C, part S c = c) ∧
-    (∀ l ∈ L, part S l = 1) ∧ DiscreteTopology L ∧ IsHomeomorph fun x : L × C × Q => mk X S θ (x.1.1 * x.2.1.1) x.2.2 := by
-  obtain ⟨C, L, c, l, cpt, hC, hL, cc, lc, mem, inv, fix⟩ := exists_coords p N S
-  obtain ⟨s, k, h₁, h₂, h₃, h₄⟩ := exists_of_isSec (X := X) sm (σ := fun a => (l a).1 * c a)
-    ⟨lc.continuous.subtype_val.mul cc.subtype_val, mem, fun a h m => by simp only [inv a h m]⟩
-  refine ⟨C, L, cpt, hC, hL, discreteTopology_iff_forall_isOpen.2 ?_, isHomeomorph_iff_exists_inverse.2
-    ⟨continuous_mk₂ (continuous_fst.subtype_val.mul continuous_snd.fst.subtype_val) ((IsLocallyConstant.iff_continuous _).2 continuous_snd.snd),
-      fun y => (l (s y), c (s y), k y), fun x => ?_, fun y => ?_, (lc.continuous.comp h₁).prodMk ((cc.comp h₁).prodMk h₂.continuous)⟩⟩
-  · have : IsLocallyConstant fun x : L => l (x * c 1) := lc.comp_continuous (continuous_subtype_val.mul continuous_const)
-    simp only [fix] at this
-    exact this
-  · have := h₃ (mk X S θ (x.1.1 * x.2.1.1) x.2.2)
-    simp only [h₄, fix] at this ⊢
-    rw [mk_inj _ this]
-  · obtain ⟨a, q, rfl⟩ := mk_surjective y
-    simpa only [h₄, fix] using h₃ (mk X S θ a q)
-
 instance discrete_lat : DiscreteTopology (Lat p N S) := QuotientGroup.discreteTopology (isOpen_cong.preimage (continuous_part Sᶜ))
 
 theorem continuous_lat : Continuous (lat : Space X S θ → _) := continuous_of fun q => by simp only [lat_of]; exact QuotientGroup.continuous_mk

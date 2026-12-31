@@ -12,10 +12,6 @@ def blockSwapMatrix {K : Type} [Field K] (n r : ℕ) : Matrix (Fin n) (Fin n) K 
   if i.val < r then (if j.val = i.val + (n - r) then 1 else 0)
   else if n - r ≤ i.val then (if i.val = j.val + (n - r) then 1 else 0)
   else if i = j then 1 else 0
-def mirabolicElement {K : Type} [Field K] {r' : ℕ} (h : Matrix (Fin r') (Fin r') K) (c : Fin r' → K) :
-    Matrix (Fin (r' + 1)) (Fin (r' + 1)) K := Matrix.of fun i j =>
-  if hi : i.val < r' then (if hj : j.val < r' then h ⟨i, hi⟩ ⟨j, hj⟩ else c ⟨i, hi⟩) else if i = j then 1 else 0
-
 def QL.uT0 {K : Type} [Field K] {n : ℕ} (b : QL.Tri n → K) : Matrix (Fin n) (Fin n) K := Matrix.of fun i j =>
   if i = j then 1 else if h : i < j then b ⟨(i, j), h⟩ else 0
 
@@ -40,12 +36,6 @@ def slice (n r : ℕ) (Φ : Matrix (Fin n) (Fin n) Q.x.K → ℂ) (t : ℤ) (W�
       if ‖c₁.val.det‖ * ‖c₂.val.det‖ = (Q.x.q : ℝ) ^ t then
         Q.SplitSliceIntegral n r Φ c₁ c₂ * W₁ c₁ * W₂ c₂ * ((‖c₁.val.det‖ * ‖c₂.val.det‖ : ℝ) : ℂ) ^ s else 0) (Q.uT b₂ * a₂.val))
       (Q.uT b₁ * a₁.val) ∂Measure.pi fun _ => Q.D.dx ∂Measure.pi fun _ => Q.D.dx
-def Special {r' : ℕ} (V : Set (Matrix (Fin (r' + 1)) (Fin (r' + 1)) Q.x.K)) (W : Q.x.G (r' + 1) → ℂ) : Prop :=
-  (∀ (h : Q.x.G r') (c : Fin r' → Q.x.K), LocalCorrespondence.ev W (mirabolicElement h.val c) ≠ 0 →
-    ∃ (u : Q.x.G (r' + 1)) (p : Matrix (Fin (r' + 1)) (Fin (r' + 1)) Q.x.K), (u.val.BlockTriangular id ∧ ∀ i, u.val i i = 1) ∧
-      p ∈ V ∧ mirabolicElement h.val c = u.val * p) ∧
-  (∀ (h : Q.x.G r') (c : Fin r' → Q.x.K), mirabolicElement h.val c ∈ V → LocalCorrespondence.ev W (mirabolicElement h.val c) = W 1) ∧
-  W 1 ≠ 0 ∧ kirD Q.D W W = conj (W 1)
 def splitProportionalityFactor (c : Fin 3 → kˣ) (ω₁ ω₂ : Q.x.Kˣ →* ℂˣ) (s : ℂ) : ℂ :=
   let av : k → ℝ := fun a => ‖algebraMap k Q.x.K a‖ * ‖algebraMap k Q.x.K (G.c.σ a)‖
   ((av (c 0) : ℝ) : ℂ) ^ (1 / 2 : ℂ) * ((av (c 1) : ℝ) : ℂ) ^ s *
@@ -121,7 +111,5 @@ def LocalIdentityAllFinitePlaces : Prop := ∀ (G : Glob F k) (m r' : ℕ), Odd 
   ∃ (c : Fin 3 → kˣ) (j : ℤ) (M₀ : ℝ), InertLocalIdentity G m r' c j M₀ ∧ SplitLocalIdentity G m r' c M₀
 
 def SplitUnramifiedWhittakerClaim : Prop := SplitUnramifiedWhittakerValue (F := F) (k := k)
-def LocalIdentityOfGammaFactors : Prop := WhittakerFunctionalUnique → RankinSelbergFunctionalEquationOddRank → FlickerGammaFactorExists (F := F) (k := k) → SplitFlickerGammaFactorExists (F := F) (k := k) → WhittakerOrbitalStep →
-  LocalIdentityAllFinitePlaces (F := F) (k := k)
 def L5S : Prop := SplitFlickerGammaFactorExists (F := F) (k := k)
 end ArtinGalois.EllipticWhittakerLocal

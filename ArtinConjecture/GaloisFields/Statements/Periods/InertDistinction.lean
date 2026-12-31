@@ -1,4 +1,5 @@
-import ArtinConjecture.GaloisFields.Statements.UnramifiedComputations.RieszInert
+import ArtinConjecture.GaloisFields.Statements.UnramifiedComputations.RieszHypotheses
+import ArtinConjecture.GaloisFields.Statements.UnramifiedComputations.SplitFunctionalHypotheses
 import ArtinConjecture.GaloisFields.Statements.Periods.LocalReplacement
 set_option autoImplicit false
 set_option linter.unusedVariables false
@@ -20,5 +21,4 @@ def MatchAll : Prop := Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g
 def InertDistinctionOfMatching : Prop := Per2Y → ArtinGalois.AutomorphicHeckeAnalysis.PeriodInvariancePremises.GlobalPeriodNonvanishing → ArtinGalois.AutomorphicHeckeAnalysis.PeriodInvarianceNonzeroVectors.RepLoc2 → ArtinGalois.AutomorphicHeckeAnalysis.PeriodInvariancePremises.TrLoc → ArtinGalois.AutomorphicHeckeAnalysis.PeriodInvariancePremises.InertWhittakerModelsAgree →
   MatchAll → InertDistinctionOfSystemMembers
 
-def InertDistributionOfRieszDistinctionSys : Prop := ArtinGaloisProofs.InertDistinctionRiesz.RieszLI → ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedSplitDistribution.LocalComponentGenericUnitary → InertDistinctionOfSystemMembers → ArtinGalois.AutomorphicHeckeAnalysis.RieszLocalDistributionExistence.RieszLocalDistributionExistsInert
 end ArtinGaloisProofs.InertDistinctionMatching

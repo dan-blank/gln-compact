@@ -70,9 +70,6 @@ theorem finV'_neg {z x : Fl p} (hx : IsFiniteZetaPolynomialSum z x) : IsFiniteZe
   refine Finset.sum_congr rfl fun je _ => ?_
   rw [map_neg, mul_neg]
 
-theorem finV'_sub {z x y : Fl p} (hx : IsFiniteZetaPolynomialSum z x) (hy : IsFiniteZetaPolynomialSum z y) : IsFiniteZetaPolynomialSum z (x - y) := by
-  rw [sub_eq_add_neg]; exact finV'_add hx (finV'_neg hy)
-
 theorem finV'_sum {z : Fl p} {ι : Type} (T : Finset ι) (f : ι → Fl p) (h : ∀ i ∈ T, IsFiniteZetaPolynomialSum z (f i)) :
     IsFiniteZetaPolynomialSum z (∑ i ∈ T, f i) := by
   classical

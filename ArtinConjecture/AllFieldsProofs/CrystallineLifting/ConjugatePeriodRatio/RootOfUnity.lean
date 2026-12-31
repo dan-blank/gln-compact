@@ -91,15 +91,6 @@ theorem conj_mem {g s : Γ p} (hg : g ∈ H p) : s⁻¹ * g * s ∈ H p := by
     exact s.symm_apply_eq.2 h.symm
   · rw [h, map_pow, k, ← h]; exact s.symm_apply_apply ξ
 
-theorem conj_K {s : Γ p} {x : Qp p} (hx : x ∈ K p) : s x ∈ K p := by
-  obtain ⟨ξ, hξ⟩ := exists_root p
-  induction hx using IntermediateField.adjoin_induction with
-  | mem x hx => exact IntermediateField.subset_adjoin _ _ (show _ = _ by rw [← map_pow, show x ^ (p ^ 2 - 1) = 1 from hx, map_one])
-  | algebraMap x => rw [s.commutes]; exact IntermediateField.algebraMap_mem _ _
-  | add x y _ _ a b => rw [map_add]; exact add_mem a b
-  | inv x _ a => rw [map_inv₀]; exact inv_mem a
-  | mul x y _ _ a b => rw [map_mul]; exact mul_mem a b
-
 theorem sq_mem {s : Γ p} (hs : s ∉ H p) : s * s ∈ H p := by
   obtain ⟨ξ, hξ⟩ := exists_root p
   refine (mem_H hξ).2 ?_

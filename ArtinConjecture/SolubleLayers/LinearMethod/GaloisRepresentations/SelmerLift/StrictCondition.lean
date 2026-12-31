@@ -89,8 +89,5 @@ def pair : Pair (D.frame X.n Y.relabel.lam) ((maximalIdeal (Iwasawa X.Λ D.Γ)).
   Tri.pair (D.frame_isNormalPGroupFrame X.n Y.relabel.lam) (fun _ _ h _ hg => h hg) (Ideal.mem_of_dvd _ r.dvd (Big.base ℭ K).mem)
     (h.raw_triangle_X r (Y.glue_models K ℭ)) (h.raw_triangle_Y r (Y.glue_models K ℭ)) (Y.glue_truth K ℭ).some
 
-theorem pair_loc (t) : (Y.pair K ℭ).loc t =
-    (Two.Hom.strict (P := K.probing X.n) (((Y.bundles.glue K).tri (.hat _ K.lift ℭ)).loc t)).bar := rfl
-
 end SelmerModules
 end ArtinSoluble.L.Rep

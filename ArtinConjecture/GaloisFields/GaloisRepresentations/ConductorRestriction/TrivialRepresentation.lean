@@ -105,8 +105,6 @@ def triv (x : LF) (n : ℕ) : WD x n where
   rel := fun w => by simp
   ss := fun w => by simp
 
-lemma triv_N (x : LF) (n : ℕ) : (triv x n).N = 0 := rfl
-
 lemma triv_tr (x : LF) (n : ℕ) : (triv x n).tr = fun _ => (n : ℂ) := by
   funext w
   simp [WD.tr, triv]

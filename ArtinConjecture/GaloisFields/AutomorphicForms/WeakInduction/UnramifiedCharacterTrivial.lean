@@ -18,9 +18,6 @@ theorem N_zero {x : LocalCorrespondence.LF} (V : WD x 1) : V.N = 0 := by
   have h0 : V.N 0 0 = 0 := eq_zero_of_pow_eq_zero ((this k).symm.trans (congrFun (congrFun hk 0) 0))
   ext i j; fin_cases i; fin_cases j; exact h0
 
-theorem norm_one_of_val {v : RamanujanSelberg.Pl ℚ} {x : v.adicCompletion ℚ} (h : Valued.v x = 1) : ‖x‖ = 1 :=
-  le_antisymm (Valued.toNormedField.norm_le_one_iff.2 h.le) (Valued.toNormedField.one_le_norm_iff.2 h.ge)
-
 theorem nl {v : RamanujanSelberg.Pl ℚ} (k : (v.adicCompletionIntegers ℚ)ˣ) :
     ‖(((Units.map ((v.adicCompletionIntegers ℚ).subtype : _ →* _) k : (LocalCorrespondence.lf v).Kˣ)) : (LocalCorrespondence.lf v).K)‖ = 1 := by
   have h := ArtinGaloisProofs.e_markers.val_one v k

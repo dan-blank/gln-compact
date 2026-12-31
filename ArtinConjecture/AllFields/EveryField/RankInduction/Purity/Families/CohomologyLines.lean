@@ -9,7 +9,6 @@ open CategoryTheory HomologicalComplex Function Ex
 open ArtinAllFields.OperatorCalculus (tens Htpy)
 variable {R B : Type} [CommRing R] [CommRing B] {Y : ArtinAllFields.OperatorCalculus.Cx R} {j : ℤ}
 
-theorem homologyMap_add₂ (f g : Y ⟶ Y) : hm j (f + g) = hm j f + hm j g := map_add (Sh.OperatorProjectors.hAlg j Y) f g
 theorem homologyMap_sub₃ (f g : Y ⟶ Y) : hm j (f - g) = hm j f - hm j g := map_sub (Sh.OperatorProjectors.hAlg j Y) f g
 theorem homologyMap_smul₆ (r : R) (f : Y ⟶ Y) : hm j (r • f) = r • hm j f := map_smul (Sh.OperatorProjectors.hAlg j Y) r f
 

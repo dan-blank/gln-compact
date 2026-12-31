@@ -21,12 +21,6 @@ lemma rayForm_eq (X : Setup K N) (b : X.ι ≃ Fin X.q ⊕ Fin X.q' ⊕ Unit) (�
     rayForm₂ X b φ z' x' a' u v = z'.sum fun c' v' => ∫ t in Setup.simp X.q, ∫ r in Set.Ioi (0 : ℝ),
       rayIntegrand X b φ c'.1 a' (fun j => c'.2 j.succ - c'.2 0) (X.pt c'.2 t) x' u v' v r := rfl
 
-lemma cell_eq (X : Setup K N) (b : X.ι ≃ Fin X.q ⊕ Fin X.q' ⊕ Unit) (φ : Setup.Test (K := K) (N := N))
-    (c' : FiniteAdelicGeneralLinear₂ K N × (Fin (X.q + 1) → X.H)) (c : FiniteAdelicGeneralLinear₂ K N × (Fin (X.q' + 1) → X.H)) (v' v : X.δ → ℂ) :
-    X.cell b φ c' c v' v = ∫ t in Setup.simp X.q, ∫ t' in Setup.simp X.q', ∫ r in Set.Ioi (0 : ℝ),
-      rayIntegrand X b φ c'.1 c.1 (fun j => c'.2 j.succ - c'.2 0) (X.pt c'.2 t) (X.pt c.2 t')
-        (fun j => c.2 j.succ - c.2 0) v' v r := rfl
-
 def fm (X : Setup K N) (x x' : X.H) : X.ι → X.ι → ℂ := fun i j => X.form x x' i j
 
 def radialIndex (X : Setup K N) (b : X.ι ≃ Fin X.q ⊕ Fin X.q' ⊕ Unit) : X.ι := b.symm (.inr (.inr ()))

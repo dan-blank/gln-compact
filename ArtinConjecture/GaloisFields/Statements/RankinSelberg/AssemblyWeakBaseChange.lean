@@ -1,4 +1,3 @@
-import ArtinConjecture.GaloisFields.Statements.RankinSelberg.AssemblyConductors
 import ArtinConjecture.GaloisFields.Statements.RankinSelberg.DistinctConstituents
 import ArtinConjecture.GaloisFields.Statements.RankinSelberg.GammaFactorLayers
 import ArtinConjecture.GaloisFields.Statements.RankinSelberg.EntireDualForm

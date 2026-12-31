@@ -35,9 +35,6 @@ theorem isDiffD_div (r r' : CyclotomicRetraction 𝒯 X S T) : IsDiffD 𝒯 X (r
     obtain ⟨c, rfl⟩ : ∃ g, T.toCl g = c := Quotient.exists_rep c
     rw [div_apply', map_div, r.2 c, r'.2 c, div_self']
 
-theorem mulDiffD_div (r r' : CyclotomicRetraction 𝒯 X S T) : mulDiffD r _ (isDiffD_div r r') = r' :=
-  Subtype.ext (Retr.ext (by rw [mulDiffD_φ, mul_div_cancel]))
-
 theorem isDiffD_tw {e : Multiplicative ℤ_[p] →ₜ* 𝒯.G} (he : 𝒯.d (e (.ofAdd 1)) = 1) (N : ℕ) (ψ : 𝒯.G →ₜ* Multiplicative ℤ_[p])
     {σ : T.LevelClassGroup →ₜ* 𝒯.G} (hσ : IsDiffD 𝒯 X σ) : IsDiffD 𝒯 X (tw e N ψ σ) where
   here g := by rw [tw_apply, hσ.here g, map_one, map_one, one_pow]

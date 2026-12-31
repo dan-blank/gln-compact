@@ -85,43 +85,7 @@ def InterR (σ : R →ₐ[c.O] R') (ψ : LevelFunctionRep W0 φ cc ⟶ LevelFunc
   ∀ x y, (∀ g, y.1 g = jR W0 σ (x.1 g)) → ∀ g, (Rep.fn D ψ' y).1 g = jR W0 σ ((Rep.fn D ψ x).1 g)
 end change
 
-section atF
-variable (W0 : BasicWeightData D) {f : AbstractLevelHeckeAlgebra D c n →+* Ql B.p}
-
-def rangeInclusionAlgHom (hev : ∀ o : c.O, chS f (algebraMap (WeightIwasawaAlgebra D c) (LevelWeightDiamondAlgebra D c n) (algebraMap c.O (WeightIwasawaAlgebra D c) o)) = (o : Ql B.p)) :
-    (chS f).range →ₐ[c.O] Ql B.p where
-  toRingHom := (chS f).range.subtype
-  commutes' o := hev o
-
-def InterF {cc : ℕ} (hev : ∀ o : c.O, chS f (algebraMap (WeightIwasawaAlgebra D c) (LevelWeightDiamondAlgebra D c n) (algebraMap c.O (WeightIwasawaAlgebra D c) o)) = (o : Ql B.p))
-    (ψ : LevelFunctionRep W0 (chS f).rangeRestrict cc ⟶ LevelFunctionRep W0 (chS f).rangeRestrict cc)
-    (ψ' : FuR D (LevelSubgroup D n cc) (twistedLevelRepAtPoint₂ W0 f cc) ⟶ FuR D (LevelSubgroup D n cc) (twistedLevelRepAtPoint₂ W0 f cc)) : Prop :=
-  ∀ x y, (∀ g, y.1 g = jR W0 (rangeInclusionAlgHom hev) (x.1 g)) →
-    ∀ g, (Rep.fn D ψ' y).1 g = jR W0 (rangeInclusionAlgHom hev) ((Rep.fn D ψ x).1 g)
-
-def IsIndexedPadicOperator (cc : ℕ) (πU : ∀ w : PPl D, w.1.adicCompletion D.K) :
-    AllOperatorIndex D c W0 n → (FuR D (LevelSubgroup D n cc) (twistedLevelRepAtPoint₂ W0 f cc) ⟶ FuR D (LevelSubgroup D n cc) (twistedLevelRepAtPoint₂ W0 f cc)) → Prop
-  | Sum.inl (Sum.inl w), ψ => IsUpOperator D (LevelSubgroup D n cc) (twistedLevelRepAtPoint₂ W0 f cc) w.1 (πU w) (zF W0 w.1 (πU w)) ψ
-  | Sum.inl (Sum.inr (Sum.inl (w, j))), ψ => IsPositiveDiagonalOperator D (LevelSubgroup D n cc) (twistedLevelRepAtPoint₂ W0 f cc) w.1 j.val (monoidActionAtPoint W0 f) ψ
-  | Sum.inl (Sum.inr (Sum.inr (w, j))), ψ => IsShiftedNegativeDiagonalOperator D (LevelSubgroup D n cc) (twistedLevelRepAtPoint₂ W0 f cc) w.1 j.val (monoidActionAtPoint W0 f) ψ
-  | Sum.inr (Sum.inl (w, j)), ψ => IsTop D (LevelSubgroup D n cc) (twistedLevelRepAtPoint₂ W0 f cc) w.1 (j.val + 1) ψ
-  | Sum.inr (Sum.inr hh), ψ => IsTwistedHeckeOperator W0 f cc hh ψ
-end atF
-
 variable {B : Base} {D : Datum B} {c : Coef B} {n : ℕ}
-
-def PointIdealHypotheses (χ : Arith D) (f : AbstractLevelHeckeAlgebra D c n →+* Ql B.p) (I : ℕ → Ideal (chS f).range) : Prop :=
-  IsOfFinOrder χ.μ ∧ (∀ τ, χ.m τ = 0) ∧ χ.Lev n ∧ EvS χ n (f.comp (algebraMap (LevelWeightDiamondAlgebra D c n) (AbstractLevelHeckeAlgebra D c n))) ∧
-    (∀ a : (chS f).range, ‖(a : Ql B.p)‖ ≤ 1) ∧ (∀ a : (chS f).range, ‖(a : Ql B.p)‖ = 1 → IsUnit a) ∧
-    (∀ (m : ℕ) (a : (chS f).range), a ∈ I m ↔ ‖(a : Ql B.p)‖ ≤ ‖((B.p : ℕ) : Ql B.p)‖ ^ m) ∧
-    (∀ m, Finite ((chS f).range ⧸ I m)) ∧
-    ∀ s : ℕ → (chS f).range, (∀ m, s (m + 1) - s m ∈ I m) → ∃ a, ∀ m, a - s m ∈ I m
-
-abbrev IsIdentityOnCoefficients (f : AbstractLevelHeckeAlgebra D c n →+* Ql B.p) : Prop :=
-  ∀ o : c.O, chS f (algebraMap (WeightIwasawaAlgebra D c) (LevelWeightDiamondAlgebra D c n) (algebraMap c.O (WeightIwasawaAlgebra D c) o)) = (o : Ql B.p)
-
-abbrev diamondAlgebraReduction (f : AbstractLevelHeckeAlgebra D c n →+* Ql B.p) (I : ℕ → Ideal (chS f).range) (m : ℕ) : LevelWeightDiamondAlgebra D c n →+* (chS f).range ⧸ I m :=
-  (Ideal.Quotient.mk (I m)).comp (chS f).rangeRestrict
 
 def baseHom {H : Type} (C : Cx D c H) {R : Type} [CommRing R] (φ : LevelWeightDiamondAlgebra D c n →+* R)
     (t : ∀ i, Matrix (Fin (C.rk n i)) (Fin (C.rk n i)) (LevelWeightDiamondAlgebra D c n)) (ht : IsChain (C.d n) t) :
@@ -133,17 +97,4 @@ def opC {W0 : BasicWeightData D} (C : Cx D c (RamifiedHeckeFunction D c W0)) {R 
   | Sum.inl a => baseHom C φ _ (C.opT_isChain n (T D c n a.1 (a.2.val + 1)))
   | Sum.inr h => baseHom C φ _ (C.opHc n h)
 
-def FinLev : Prop := OpsIn2 → GalStabIn → IwasawaCompleteForOpenIdeals → OpenFin →
-  ∀ (B : Base) (D : Datum B) (c : Coef B) (W0 : BasicWeightData D) (C : Cx D c (RamifiedHeckeFunction D c W0)), D.Neat → D.LevelSupportedAwayFromP → C.Spec2 W0 →
-  ∀ (n : ℕ) (χ : Arith D) (f : AbstractLevelHeckeAlgebra D c n →+* Ql B.p) (I : ℕ → Ideal (chS f).range), PointIdealHypotheses χ f I →
-  ∃ πU : ∀ w : PPl D, w.1.adicCompletion D.K, (∀ w, IsUnif (D := D) (πU w)) ∧ ∃ c0 : ℕ, ∀ cc, c0 ≤ cc →
-    ∀ (m : ℕ) (ψ : AllOperatorIndex D c W0 n → (LevelFunctionRep W0 (diamondAlgebraReduction f I m) cc ⟶ LevelFunctionRep W0 (diamondAlgebraReduction f I m) cc)),
-      (∀ x, IsIndexedOperatorOverRing W0 (diamondAlgebraReduction f I m) cc πU x (ψ x)) →
-      Matches (C.base n (diamondAlgebraReduction f I m)) (LevelCochainComplex₂ W0 (diamondAlgebraReduction f I m) cc) (InvertibleOperatorIndex₃ D n) (NilpotentOperatorIndex₃ D n)
-        (fun j => cochainMapOfHom D (ψ (invertibleOperatorSelect W0 j)))
-        (nComb W0 (R := (chS f).range ⧸ I m) (𝟙 (LevelCochainComplex₂ W0 (diamondAlgebraReduction f I m) cc)) fun x => cochainMapOfHom D (ψ x))
-        (HeckeOperatorIndex₆ D c W0 n) (opC C (diamondAlgebraReduction f I m)) (fun t => cochainMapOfHom D (ψ (Sum.inr t)))
 end ArtinGalois.Fam.UniformLevelHeckeOperators
-namespace ArtinGalois.Fam
-def FinModelHN : Prop := UniformLevelHeckeOperators.FinLev → FinModelH
-end ArtinGalois.Fam

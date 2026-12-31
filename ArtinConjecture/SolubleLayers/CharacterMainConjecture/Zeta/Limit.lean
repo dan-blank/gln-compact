@@ -54,22 +54,4 @@ theorem HasCochains.zero_norm (H : HasCochains t) (h : t.Good) (hK : t.Over K) (
     with m op le lv ne ch st pw nv fr me e
   rw [LimitFieldCharacters.val₀_norm H h op le lv (Set.not_subset.2 ⟨_, ne.1 0⟩) ch st.finite pos pw nv fr me, e, eq]
 
-theorem HasCochains.zero_katz {star : Bool} (H : HasCochains (.katz B star)) {π : ℕ → Form} (s : Seq B K π T)
-    (a : ∀ᶠ m in NatHyperfilter, (π m).IsPadicAvatar B.ι 1) {f} (hf : IsLimFn T f) : (Typ.katz B star).zero K T f = B.lim star π T f := by
-  have h := Typ.good_katz B star
-  have mx := Typ.mixed_katz B star
-  have z := H.isZero h s.le_E s.level fun sub => by
-    obtain ⟨g, n⟩ : ∃ g, g ∉ (Typ.katz B star).Φ := not_forall.1 fun a => (h.conj_mem 1).1 (a _) (a _)
-    have m := (LimitFieldCharacters.setSeq_conn h fun _ => B.inducedPlace g).1 (sub (s.level.pPlaces_subset (B.place_mem g)))
-    exact Set.eq_empty_iff_forall_notMem.1 mx (B.inducedPlace g) ⟨eventually_const.1 m, (B.placesOf_eq _).symm.subset ⟨g, n, rfl⟩⟩
-  obtain ⟨C, hC⟩ := z.bound 1 one_pos
-  obtain ⟨S, hS⟩ := s.exists_set
-  refine sub_eq_zero.1 (LimitFieldCharacters.vanish (t := .katz B star) (N := 1) (C := C + 1) (fun f => (Typ.katz B star).zero K T f - B.lim star π T f)
-    (fun f k a b => by rw [map_add, sub_add_sub_comm, ← s.add a b]; rfl) (fun z f a => by rw [map_smul, mul_sub, ← s.smul a]; rfl)
-    (fun f a c r b => add_one_mul C r ▸ norm_sub_le_of_le (hC f a c r b) (s.norm_le a b)) (fun χ fi _ => sub_eq_zero.2 ?_) hf fun _ ⟨_, m, _⟩ => (mx.subset m).elim)
-  obtain ⟨k, ch, e⟩ := exists_charSeq χ fi.lc fi.unr s.field hS
-  obtain ⟨-, n, -, st, -⟩ := LimitFieldCharacters.char_steps s.field hS h fi e
-  refine ((z.val χ _ _ k fi s.field hS e).congr ?_).unique (s.hasLim star (fi.lc.comp _).continuous hS st.lim (ch.mono fun _ h => h.isFn))
-  filter_upwards [s.ae_le, a, LimitFieldCharacters.ae_lev s.field hS s.level, ch, st.step] with m le a lv ch st using val₀_katz s.z star le a lv ch st.finite
-
 end ArtinSoluble.C.Zeta

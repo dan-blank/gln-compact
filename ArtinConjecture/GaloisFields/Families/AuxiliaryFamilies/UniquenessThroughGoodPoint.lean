@@ -17,8 +17,6 @@ variable {C : Cx D c H}
 
 theorem occurs_of_good {L : Type} [Field L] {y : bT D c →+* L} (h : C.Good y) : C.OccursInDegree D.β y := h.2.1.1.2.1
 
-theorem gen_eq (Z : Cmp D c) : Z.gen = (algebraMap Z.A (FractionRing Z.A)).comp Z.π := rfl
-
 theorem good_gen (Z : Cmp D c) (J : Ideal Z.A) {L : Type} [Field L] (x : Z.A →+* L) (hne : ∃ a ∈ J, x a ≠ 0)
     (hJ : ∀ (L : Type) [Field L] (y : Z.A →+* L), C.Good (y.comp Z.π) ↔ ∃ a ∈ J, y a ≠ 0) : C.Good Z.gen := by
   obtain ⟨a, ha, hxa⟩ := hne

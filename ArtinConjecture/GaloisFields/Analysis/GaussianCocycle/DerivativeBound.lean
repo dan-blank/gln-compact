@@ -25,10 +25,6 @@ theorem Tf_mem_dom {I : Type} [Fintype I] {H : I → Matrix J J ℂ} (hH : ∀ k
     (ht : ∀ k, 0 ≤ t k) (k0 : I) (hk0 : 0 < t k0) : CombinationAsFunction H t ∈ Dom J :=
   dom_sum (fun k => (H k : J → J → ℂ)) hH t ht k0 hk0
 
-theorem T_dom {I : Type} [Fintype I] {H : I → Matrix J J ℂ} (hH : ∀ k, (H k : J → J → ℂ) ∈ Dom J) {t : I → ℝ}
-    (ht : ∀ k, 0 ≤ t k) (k0 : I) (hk0 : 0 < t k0) : (T H t : J → J → ℂ) ∈ Dom J :=
-  dom_sum (fun k => (H k : J → J → ℂ)) hH t ht k0 hk0
-
 theorem D_meas (h1 : T1a) {α : Frac J} (hα : Good α) {g : ℕ} (o : J ≃ Fin g) (H : Fin (g + 1) → Matrix J J ℂ)
     (hH : ∀ k, (H k : J → J → ℂ) ∈ Dom J) (i : Fin (g + 1)) :
     AEStronglyMeasurable (D α o H i) (volume.restrict {t : Fin (g + 1) → ℝ | ∀ k, 0 < t k}) := by

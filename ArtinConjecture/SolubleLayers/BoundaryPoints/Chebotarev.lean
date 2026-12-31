@@ -121,11 +121,6 @@ theorem frequently_split (hx : x ∈ K) (he : eps p x = 1) : ∃ᶠ q in near K 
   have hf : q.w.IsFrob (⊤ : LimitField p) y := Place.isFrob_top.2 hf
   exact fun z hz => hf.D_le K.isClosed (inf_le_left.trans hI) hy ⟨hz, trivial⟩
 
-theorem frequently_inert (hg : g ∉ K) (h2 : g * g ∈ K) (he : eps p g = -1) {s : Set (𝔾 p)} (hs : s ∈ nd g) :
-    ∃ᶠ q in near K (g * g), ∃ y ∈ s, q.w.IsFrobQ y ∧ q.φ = y * y := by
-  simpa only [sq] using frequently_pow (K := K) (g := g) two_pos (by rwa [sq])
-    (fun m _ _ => by rwa [show m = 1 by omega, pow_one]) (by simp [he]) hs
-
 theorem IsStd.bar (h : IsStd K q) (hg : ∀ x, g * x * g⁻¹ ∈ K ↔ x ∈ K) (he : eps p g = -1) : IsStd K (bar g q) := by
   have hτ := inv_mem h.isTau.1
   have e := Place.eps_eq_one_of_mem_I h.moving.not_mem_pPlaces hτ.1
@@ -137,15 +132,6 @@ theorem IsStd.bar (h : IsStd K q) (hg : ∀ x, g * x * g⁻¹ ∈ K ↔ x ∈ K)
     push_cast at h1 ⊢
     linear_combination h1
   · simpa using (h.isFrob.isDeep_iff h.moving.not_mem_pPlaces).1 h.deep
-
-theorem tendsto_bar_fresh (g : 𝔾 p) : Tendsto (bar g) (fresh p) (fresh p) :=
-  tendsto_comap_iff.2 (by simpa [Function.comp_def, fresh] using tendsto_comap)
-
-theorem tendsto_bar (hg : ∀ x, g * x * g⁻¹ ∈ K ↔ x ∈ K) (he : eps p g = -1) (x : 𝔾 p) :
-    Tendsto (bar g) (near K x) (near K (g * x * g⁻¹)) :=
-  tendsto_inf.2 ⟨tendsto_inf.2 ⟨tendsto_comap_iff.2
-    ((tendsto_countableNhds (IsTopologicalGroup.continuous_conj g).continuousAt).comp near_φ),
-    (tendsto_bar_fresh g).mono_left near_le_fresh⟩, tendsto_principal.2 (near_std.mono fun _ h => h.bar hg he)⟩
 
 omit [Fact p.Prime] in
 theorem Distinct.mono {P Q : Finset (Marked p)} (h : Distinct K Q) (k : P ⊆ Q) : Distinct K P :=
@@ -164,9 +150,6 @@ theorem Distinct.union {P Q : Finset (Marked p)} (h : Distinct K P) (k : Distinc
 
 theorem smul_ne_bar (hg : g ∉ K) (hq : q.w.D ≤ K) (hx : x ∈ K) : x • q.w ≠ g • q.w := fun e =>
   hg (by simpa using K.toSubgroup.mul_mem hx (hq (x := x⁻¹ * g) (Place.mem_D.2 (by rw [mul_smul, ← e, inv_smul_smul]))))
-
-theorem ne_bar (hg : g ∉ K) (hq : q.w.D ≤ K) : q ≠ bar g q := fun e =>
-  smul_ne_bar hg hq K.one_mem (by rw [one_smul]; exact congrArg Marked.w e)
 
 theorem Distinct.pair (hg : g ∉ K) (hq : q.w.D ≤ K) : Distinct K {q, bar g q} := by
   simp only [Distinct, Finset.mem_insert, Finset.mem_singleton]

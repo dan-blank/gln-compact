@@ -86,11 +86,6 @@ theorem law_lip (a : R) (hx : ‖x‖ < 1) (hy : ‖y‖ < 1) (hx' : ‖x'‖ < 
   le_of_tendsto' ((E.tendsto_law a hx hy).sub (E.tendsto_law a hx' hy')).norm fun _ =>
     E.ev_lip ((norm_nonneg _).trans h) (two hx.le hy.le) (two hx'.le hy'.le) (Fin.forall_fin_two.2 ⟨h, h'⟩) _
 
-theorem law_honda [CharP K p] (hx : ‖x‖ < 1) (hy : ‖y‖ < 1) : ‖E.law 1 x y - x - y‖ ≤ (‖x‖ * ‖y‖) ^ p ^ (f - 1) := by
-  refine le_of_tendsto' (((E.tendsto_law 1 hx hy).sub_const x).sub_const y).norm fun n => ?_
-  obtain ⟨V, W, e⟩ := (E.base.honda_law_eq_add_mod n).2
-  simpa [e, sub_sub] using nmul' (le_refl ‖(x * y) ^ p ^ (f - 1)‖) (E.ev_le (two hx.le hy.le) W)
-
 def cut (r : ℝ) (x : K) : K := if ‖x‖ ≤ r then x else 0
 theorem cut_le (h : 0 ≤ r) (x : K) : ‖cut r x‖ ≤ r := by unfold cut; split_ifs <;> simpa
 

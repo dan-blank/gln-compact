@@ -1,3 +1,2 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.LocalScalar
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.BoundedFractions
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.IrrationalWeightFractions

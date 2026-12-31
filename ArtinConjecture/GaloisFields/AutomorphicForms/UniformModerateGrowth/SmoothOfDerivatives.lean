@@ -1,5 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.UniformModerateGrowth.SmoothnessCriterion
-import ArtinConjecture.GaloisFields.Statements.CuspForms.SmoothnessFromDerivatives
+import ArtinConjecture.GaloisFields.Statements.CuspForms.ModerateGrowthBounded
 set_option autoImplicit false
 set_option linter.unusedVariables false
 set_option linter.unusedSectionVars false

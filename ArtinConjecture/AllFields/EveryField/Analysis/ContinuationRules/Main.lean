@@ -57,16 +57,6 @@ theorem continues_unique (h' : 𝒯.Continues F s b φ ω Θ x f') : Set.EqOn f 
   rw [sw l] at m
   rw [v, v']; exact alg a.1 (a.2 α) (a'.2 α) (m.1.symm.trans m.2)
 
-theorem continues_add (h' : 𝒯.Continues F s b φ ω Θ' x f') (hφ : EF.Op.IsCont (maximalIdeal R) φ) : 𝒯.Continues F s b φ ω (Θ + Θ') x (f + f') := by
-  obtain ⟨e, α, z, hz, u, a, k⟩ := h
-  obtain ⟨e', β, z', hz', -, a', k'⟩ := h'
-  rw [Units.ext (hz'.trans hz.symm), maps_eq e'.m e.m] at k'
-  have E := e'.eq
-  rw [u_eq e e' u, maps_eq e'.m e.m] at E
-  have := cont_add x.pt.point k (cont_scal x.pt.point k' a' a (α := α) (by rw [← spec_vec hφ]; exact u.map _))
-  rw [← map_add] at this
-  exact ⟨⟨e.m, e.θ + e'.θ, e.u, e.unit, e.supp, e.vec, by rw [map_add, mul_add, ← e.eq, ← E]⟩, α, z, hz, u, a, this⟩
-
 theorem continues_smul (m : Two.Maps 𝒯.E R 𝒯.d) (a : MC.𝕀 R 𝒯.G) (c : 𝕆 R) :
     𝒯.Continues F s b φ ω (c • (m.mc (Two.of _ _ a) * Θ)) x fun χ => x.ι c * ev (x.ι.comp (MC.𝕆.of R)) a χ * f χ := by
   obtain ⟨⟨m', θ, v, un, su, vec, rfl⟩, α, z, hz, u, sc, k⟩ := h

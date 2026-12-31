@@ -102,6 +102,4 @@ theorem levelVolumeBound_of_index (hI : CongruenceIndexPolynomialBound) (hK : Le
         rw [← ENNReal.ofReal_natCast]
         exact ENNReal.ofReal_le_ofReal hR
 
-theorem HJ_and_VL_of_ARCH_KCpt_PIdx (hA : ArchimedeanSobolevBound) (hK : LevelOneCongruenceCompact) (hI : CongruenceIndexPolynomialBound) : CubeJacobianBound ∧ LevelVolumeBound := ⟨integral_comparison_of_compact hA hK, levelVolumeBound_of_index hI hK⟩
-
 end ArtinGaloisProofs.WhittakerSobolevBound

@@ -18,7 +18,6 @@ theorem ev_det (a : FiniteAdelicGeneralLinear₂ K N) : ev w a.det.val = (cpt w 
 
 @[simp] theorem ev_ind : ev w (ind S) = if w ∈ S then 1 else 0 := rfl
 theorem ind_mul : ind S * ind T = ind (S ∩ T) := ev_ext fun w => by by_cases a : w ∈ S <;> simp [a]
-theorem ind_compl : ind Sᶜ = 1 - ind S := ev_ext fun w => by by_cases a : w ∈ S <;> simp [a]
 @[simp] theorem ind_empty : ind (∅ : Set (RamanujanSelberg.Pl K)) = 0 := ev_ext (by simp)
 @[simp] theorem ind_univ : ind (.univ : Set (RamanujanSelberg.Pl K)) = 1 := ev_ext (by simp)
 theorem ind_union (h : Disjoint S T) : ind (S ∪ T) = ind S + ind T := ev_ext fun w => by

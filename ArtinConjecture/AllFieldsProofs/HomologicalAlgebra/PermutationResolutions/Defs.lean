@@ -68,8 +68,6 @@ def ActRestrict : Prop :=
     (∀ F : Subgroup Γ, Finite F → Vanishes (ρ.comp F.subtype) 0) →
     ∀ F : Subgroup H, Finite F → Vanishes ((ρ.comp H.subtype).comp F.subtype) 0
 
-def HDJoin : Prop := ResolutionDimensionBound → ActionHD
-
 def FinJoin : Prop := ResolutionDimensionBound → ActRestrict → ActionFin
 
 end ArtinAllFieldsProofs.Dim

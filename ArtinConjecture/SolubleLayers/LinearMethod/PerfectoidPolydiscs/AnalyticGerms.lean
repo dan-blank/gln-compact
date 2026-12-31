@@ -56,6 +56,5 @@ theorem IsAnalyticNear.exists_tendsto (h : x.IsAnalyticNear F) : ∃ r, Tendsto 
   simp only [Set.forall_mem_image, Real.dist_eq, abs_le, abs_lt, norm_div, Pi.div_apply]
   rintro u ⟨⟨_, _⟩, _, _⟩ v ⟨⟨_, _⟩, _, _⟩
   constructor <;> linarith
-theorem IsAnalyticNear.exists_cylinderFunction_of_isAnalyticNear (h : x.IsAnalyticNear F) : ∃ G : CylinderFunction ℂ_[p] R, F =ᶠ[x.near] G := x.thick.exists_cylinderFunction_of_mem_germs (isAnalytic_iff_mem_germs.1 h)
 end Pt
 end ArtinSoluble.L.BerkovichSpaces

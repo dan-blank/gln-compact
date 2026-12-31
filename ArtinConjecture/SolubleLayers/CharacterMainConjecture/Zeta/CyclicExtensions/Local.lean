@@ -44,8 +44,6 @@ theorem del : DeligneEpsilonExistsUnique₂ := ClassFieldsTheory.deligne41
 theorem orderOf_rec (δ : x.Kˣ →* ℂˣ) : orderOf (δ.comp (weilReciprocityMap x)) = orderOf δ :=
   orderOf_eq_orderOf_iff.2 fun n => MonoidHom.cancel_right (g₁ := δ ^ n) (g₂ := 1) (rc.surj x)
 
-theorem q_pos (x : Pt) : 0 < x.q := one_pos.trans (LocalCoefficients.Loc.WeilGroupRankOne.weil.phi x).2.2.1
-
 theorem ord_localReciprocity (w : x.W) : od (weilReciprocityMap x w) = -deg x.k x.P w := by simp [od, rc.val x w]
 
 def unr (x : Pt) (z : ℂˣ) : x.Kˣ →* ℂˣ := .mk' (fun u => z ^ od u) fun a b => by rw [completion_ord_mul, zpow_add]

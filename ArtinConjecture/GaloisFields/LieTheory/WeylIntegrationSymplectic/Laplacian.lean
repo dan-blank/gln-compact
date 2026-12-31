@@ -36,9 +36,6 @@ lemma mul (hF : Smooth F) (hG : Smooth G) : Smooth (F * G) := smooth_of fun a =>
 
 lemma smul (c : ℂ) (hF : Smooth F) : Smooth (c • F) := smooth_of fun a => ⟨_, _, (hF a).smul c⟩
 
-lemma D1_add (hF : Smooth F) (hG : Smooth G) (a : SymplecticCasimirIndex n) : D1 a (F + G) = D1 a F + D1 a G :=
-  ((hF a).add (hG a)).D1_eq
-
 lemma D2_add (hF : Smooth F) (hG : Smooth G) (a : SymplecticCasimirIndex n) : D2 a (F + G) = D2 a F + D2 a G :=
   ((hF a).add (hG a)).D2_eq
 

@@ -256,15 +256,4 @@ theorem gridSlant_eq : ∀ (n i j : ℕ) (c : List (V × V') → A) (τ : Fin (i
       · rw [sum_second (by omega), ih i j _ _ _ (by omega)]
         rfl
 
-theorem slant_eq {a b : ℕ} (β : List (V × V') → A) (τ : Fin (a + 1) → V) (θ : Fin (b + 1) → V') :
-    ArtinGalois.RelativeCocycleSlantOperator.slant β τ θ = sh (List.ofFn τ) (List.ofFn θ) β := by
-  rw [← gridSlant_eq (a + b) a b β τ θ rfl, ArtinGalois.RelativeCocycleSlantOperator.slant, gridSlant]
-  refine Finset.sum_congr ?_ fun P _ => ?_
-  · ext P
-    simp [ArtinGalois.RelativeCocycleSlantOperator.paths, gridPaths, IsGridPath]
-  · congr 1
-    rw [ArtinGalois.RelativeCocycleSlantOperator.sgn, Finset.card_filter, pathInversionNumber, ← Fintype.sum_prod_type']
-    congr 1
-
-
 end ArtinGaloisProofs.EilenbergZilberSlant

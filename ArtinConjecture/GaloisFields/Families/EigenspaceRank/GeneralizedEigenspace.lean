@@ -39,8 +39,6 @@ def IdempotentFixedSubmodule (i : ℕ) : Submodule L (Fin (r i) → L) where
       rw [mulVec_smul, smul_sub]
     rw [e]; exact Submodule.smul_mem _ a hx.2
 
-theorem mem_idempotentFixedSubmodule_iff {i : ℕ} {x : Fin (r i) → L} : x ∈ IdempotentFixedSubmodule yb d Ep i ↔ Fix yb d Ep i x := Iff.rfl
-
 variable {rD : ℕ → ℕ} (dD : ∀ i, Matrix (Fin (rD (i + 1))) (Fin (rD i)) R)
 variable (f : ∀ i, Matrix (Fin (r i)) (Fin (rD i)) R) (g : ∀ i, Matrix (Fin (rD i)) (Fin (r i)) R)
 

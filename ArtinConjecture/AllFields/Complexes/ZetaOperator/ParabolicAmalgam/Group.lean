@@ -54,8 +54,6 @@ def dg : (Fin n → K) →+ Fin n → Af K := ArtinSoluble.Z.K.Ad.diag
 
 theorem algebraMap_comp_eq_dg (x : Fin n → K) : algebraMap K (Af K) ∘ x = dg x := rfl
 
-theorem diagonalEmbedding_mulVec₂ (γ : GeneralLinearOver K n) (x) : dg (γ.val *ᵥ x) = (rat γ).val *ᵥ dg x := funext (RingHom.map_mulVec (algebraMap K (Af K)) _ _)
-
 theorem pt_eq : Kron.pt X.P u = idem X.P • dg u.1 + idem X.Pᶜ • dg u.2 := rfl
 
 theorem part_emb (hw : wild p K ⊆ S) (γ : GeneralLinearOver K n) : part Sᶜ (X.emb γ) = part Sᶜ (rat γ) := ga_ext fun v => by
@@ -267,10 +265,6 @@ theorem ok_mono_of_subset {T'} (l : T ⊆ T') (h : Ok X S a T s) : Ok X S a T' s
 theorem isMap_mir_of_subset {T'} (l : T ⊆ T') : (H.mir χ a T).IsMap (H.mir χ a T') id id id :=
   ⟨fun _ _ => rfl, fun _ _ => ⟨by simp, by simp⟩, fun _ _ _ _ _ => rfl,
     fun s _ _ h => mem_sub.2 ((mem_sub.1 h).imp id (.imp (by rw [List.map_id]; exact ok_mono_of_subset l) id)), fun s _ _ _ h => by rwa [List.map_id]⟩
-
-theorem isMap_cover {T'} (l : T ⊆ T') : (cover X S χ a T).IsMap (cover X S χ a T') id id id :=
-  ⟨fun _ _ => rfl, fun _ _ => ⟨by simp, by simp⟩, fun _ _ _ _ _ => rfl,
-    fun s _ _ h => mem_ite_bot.2 ((mem_ite_bot.1 h).imp id (.imp (by rw [List.map_id]; exact ok_mono_of_subset l) id)), fun s _ _ _ h => by rwa [List.map_id]⟩
 
 theorem base_valid {Γ : Subgroup (grp X S a)} (h : ∀ g ∈ Γ, g.1.t = 0) : (H.base a Γ).Valid :=
   have v : H.low.Valid := BorelIwasawa.valid_sys X

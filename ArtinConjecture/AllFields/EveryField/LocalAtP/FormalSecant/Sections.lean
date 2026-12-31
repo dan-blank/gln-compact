@@ -4,10 +4,6 @@ namespace ArtinAllFields.EF.LocalAtP
 open Function Gal TwoLegCoordinates
 variable {κ A B : Type} [Field κ] [CommRing A] [CommRing B] {k N : ℕ} {S R U : ArtinLocalAlgebra κ}
 
-def Fn.Glue (F : Fn κ) : Prop := ∀ (U A B C : ArtinLocalAlgebra κ) (p : U →ₐ[κ] A) (q : U →ₐ[κ] B) (a : A →ₐ[κ] C) (b : B →ₐ[κ] C),
-  (∀ s, p s = 0 → q s = 0 → s = 0) → (∀ u v, a u = b v → ∃ s, p s = u ∧ q s = v) →
-    ∀ x y, F.map a x = F.map b y → ∃ z, F.map p z = x ∧ F.map q z = y
-
 namespace Form
 theorem mem_ent {n} (M : Mat n A) (i j) : M i j ∈ ent M := Ideal.subset_span ⟨i, j, rfl⟩
 theorem ent_le {n} {M : Mat n A} {I} : ent M ≤ I ↔ ∀ i j, M i j ∈ I :=
@@ -98,7 +94,6 @@ theorem exists_univ (k N) (C : ∀ S : ArtinLocalAlgebra κ, TwoLegCoordinates S
 
 theorem Gen.onto' {u : TwoLegCoordinates U} {c : TwoLegCoordinates S} (h : Gen (vec c)) {f : U →ₐ[κ] S} (e : u.map f = c) : Surjective f :=
   Gen.onto (u := vec u) (by rwa [← vec_map, e])
-theorem Gen.ext' {u : TwoLegCoordinates U} (h : Gen (vec u)) {f g : U →ₐ[κ] S} (e : u.map f = u.map g) : f = g := h.ext (by rw [← vec_map, e, vec_map])
 theorem map_comp (f : U →ₐ[κ] S) (g : S →ₐ[κ] R) (c : TwoLegCoordinates U) : c.map (g.comp f) = (c.map f).map g := rfl
 
 structure Sec (P : Pair κ k) (N : ℕ) where
@@ -144,30 +139,6 @@ theorem exists_sec_par (x : P.X R) (b : Bd k N (P.co x)) (gen : Gen (vec (P.co x
   obtain ⟨U, y, π, b', g, -, rfl, H⟩ := exists_par x b gen par
   obtain ⟨σ, e⟩ := exists_sec y b' g
   exact ⟨σ, H σ e, σ.fix b' e π⟩
-
-theorem exists_sec_glue (glue : P.Glue) (x : P.X R) (b : Bd k N (P.co x)) (gen : Gen (vec (P.co x))) {f : R →ₐ[κ] S} (onto : Surjective f)
-    (ker : ∀ a, f a = 0 → a ∈ ent (P.co x).m) (par : P.Par S (P.map f x)) : ∃ σ : Sec P N, σ.Par ∧ σ.pt (P.co x) = x := by
-  obtain ⟨A, y, π, b', gy, m, e, H⟩ := exists_par (N := N) (P.map f x) (by rw [P.co_map]; exact b.map f)
-    (by rw [P.co_map, vec_map]; exact gen.map onto) par
-  obtain ⟨U, u, g⟩ := exists_univ k N (fun (S : ArtinLocalAlgebra κ) c => (∃ φ : A →ₐ[κ] S, (P.co y).map φ = c) ∨ ∃ φ : R →ₐ[κ] S, (P.co x).map φ = c)
-    R b (.inr ⟨.id κ R, rfl⟩)
-  obtain ⟨p, hp⟩ := g.hom _ _ b' (.inl ⟨.id κ A, rfl⟩)
-  obtain ⟨q, hq⟩ := g.hom _ _ b (.inr ⟨.id κ R, rfl⟩)
-  have inj (s) (h1 : p s = 0) (h2 : q s = 0) : s = 0 := g.sep _ <| by
-    rintro S ψ (⟨φ, e⟩ | ⟨φ, e⟩) <;> simp only [← hp, ← hq, ← map_comp] at e <;> simp [← g.gen.ext' e, h1, h2]
-  have sq : π.comp p = f.comp q := g.gen.ext' (by simp only [map_comp, hp, hq, ← P.co_map, e])
-  obtain ⟨z, rfl, rfl⟩ := glue U A R S p q π f inj (fun a v h => by
-    obtain ⟨s, rfl⟩ := gy.onto' hp a
-    have := ker (v - q s) (by rw [map_sub, ← h, sub_eq_zero]; exact congr($sq s))
-    rw [← hq, map_m, ent_map, Ideal.mem_map_iff_of_surjective _ (gen.onto' hq)] at this
-    obtain ⟨d, hd, e⟩ := this
-    have := Ideal.mem_map_of_mem p hd
-    rw [← ent_map, ← map_m, hp, m, ent_zero] at this
-    exact ⟨s + d, by simpa using this, by simp [e]⟩) y x e
-  obtain rfl : u = P.co z := congrArg coordinatesOfVector (a₁ := vec u) (a₂ := vec (P.co z)) <| funext fun i => sub_eq_zero.1 <| inj _
-    (by simpa [P.co_map, vec_map, sub_eq_zero] using congr(vec $hp i)) (by simpa [P.co_map, vec_map, sub_eq_zero] using congr(vec $hq i))
-  obtain ⟨σ, e⟩ := exists_sec z g.bd g.gen
-  exact ⟨σ, H σ (σ.fix g.bd e p), σ.fix g.bd e q⟩
 
 end Form
 end ArtinAllFields.EF.LocalAtP

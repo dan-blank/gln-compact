@@ -9,14 +9,6 @@ namespace ArtinAllFields.EF.An.RatioSeries
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc
 variable {p N : ℕ} [Fact p.Prime] (K : PField p) [FiniteDimensional ℚ_[p] K] [HasQuad K] [NeZero N] (s : Bool) (𝒱 : Weight N)
 
-theorem cauchy₁ {Q : ℂ_[p][X]} {r : ℝ} (h : ∀ x, ‖x‖ ≤ 1 → ‖Q.eval x‖ ≤ r) (m) : ‖Q.coeff m‖ ≤ r := WeightCharacter.coeff_le (fun w e => h w e.le) m
-theorem cauchy {ι : Type} [Finite ι] {Q : MvPolynomial ι ℂ_[p]} {r : ℝ} (h : ∀ x : ι → ℂ_[p], (∀ i, ‖x i‖ ≤ 1) → ‖Q.eval x‖ ≤ r) (m) : ‖Q.coeff m‖ ≤ r := mv_le h m
-
-theorem exists_proj : ∃ E : Matrix 𝒱.d 𝒱.d ℤ, ∀ y : Matrix (Fin N) (Fin N) ℂ_[p], y 0 0 ≠ 0 →
-    (𝒱.ρ (clr y)).mulVec (𝒱.vec ·) = (E.map Int.cast).mulVec ((𝒱.ρ y).mulVec (𝒱.vec ·)) := ⟨proj 𝒱, fun _ => hv_clr_eq_proj_mulVec 𝒱⟩
-theorem clr_smul_homogeneous {y : Matrix (Fin N) (Fin N) ℂ_[p]} (h : y 0 0 ≠ 0) (t : ℂ_[p]) :
-    (𝒱.ρ (R := ℂ_[p]) (clr (Matrix.diagonal (fun i : Fin N => if i = 0 then 1 else t) * y))).mulVec (𝒱.vec ·) = t ^ (∑ i with i ≠ 0, 𝒱.hw i) • (𝒱.ρ (clr y)).mulVec (𝒱.vec ·) := hv_clr_sc_mul_eq_pow_smul 𝒱 h t
-
 variable (hp : 2 < p)
 include hp
 
@@ -65,8 +57,6 @@ theorem series : ∃ k : ℕ, ∀ S, ∀ g ∈ polys (K := K) s 𝒱 S, (∀ ω,
 
 variable {K s 𝒱} {f : Crit K s 𝒱} {ε : ℝ}
 
-omit hp in
-theorem crit_approx (f : Crit K s 𝒱) (e : 0 < ε) : ∃ g ∈ polys s 𝒱 (cmType K !s), (∀ ω, ‖g ω‖ ≤ 1) ∧ ∀ ω, ‖f ω - g ω‖ ≤ ε := approx f e
 theorem fil_approx {S} (h : f ∈ Crit.fil s 𝒱 S) (e : 0 < ε) : ∃ g ∈ polys s 𝒱 S, (∀ ω, ‖g ω‖ ≤ 1) ∧ ∀ ω : AffinoidPoint K N, ω.w = 0 → ‖f ω - g ω‖ ≤ ε := by
   obtain ⟨g, m, l⟩ := Crit.mem_fil.1 h _ (lt_min e one_pos)
   simp only [le_min_iff] at l

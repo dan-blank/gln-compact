@@ -43,9 +43,6 @@ theorem snd_dualPt_zetaMul {f : F.G → ℤ_[p]} (hf : S.IsFn f) :
   rw [snd_dualPt, Lev.apply_zetaMul (Lev.isFn_dε.mul hf) π, mul_comm F.dε f]
   exact moment_moment_taylor₂ _ hf.continuous Lev.isFn_dε.continuous π
 
-theorem padicIntHom_p_dvd {a b : S.Λ} {J : Ideal S.Λ} (hp : (p : S.Λ) ∈ J) (h : (p : S.Λ) ∣ a - b) : a - b ∈ J :=
-  J.mem_of_dvd h hp
-
 theorem dzeta_bar {R : Type} [CommRing R] [CharP R p] (x : S.Λ →+* R) {η : F.G → ℤ_[p]} (hη : η ∈ S.homs ℤ_[p]) :
     x (S.zetaDifferential (bar η)) = x (S.zetaMul η) := by
   rw [← sub_eq_zero, ← map_sub]

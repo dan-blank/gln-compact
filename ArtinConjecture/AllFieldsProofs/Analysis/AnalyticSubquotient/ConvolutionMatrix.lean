@@ -35,8 +35,6 @@ theorem eventually_dvd_of_tendsto {κ : Type} {l : Filter κ} {f : κ → Z2 p} 
   exact (Metric.tendsto_nhds.1 h1 _ (pow_pos (ppos (p := p)) e)).mono fun k hk =>
     dvd_of_norm_le (by rw [dist_zero_right] at hk; exact hk.le)
 
-theorem neg_dvd_iff' {z : Z2 p} {e : ℕ} : (p : Z2 p) ^ e ∣ -z ↔ (p : Z2 p) ^ e ∣ z := dvd_neg
-
 variable (𝔈 : Curve p) {ι : Type} [Fintype ι] [DecidableEq ι]
 
 omit [Fintype ι] [DecidableEq ι] in

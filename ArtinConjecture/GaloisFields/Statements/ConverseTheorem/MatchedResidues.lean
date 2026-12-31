@@ -5,9 +5,6 @@ open NumberField Filter Topology Complex MeasureTheory
 open scoped Classical
 noncomputable section
 
-namespace ArtinGaloisProofs.MatchedResidueSum
-end ArtinGaloisProofs.MatchedResidueSum
-
 namespace ArtinGalois.AutomorphicHeckeAnalysis.MatchedResidues
 open ArtinGalois.AutomorphicHeckeAnalysis
 open DworkFamily.St ArtinGalois.FieldTowers ArtinGalois.AW ArtinGalois.PW ArtinGalois.AW.Places ArtinGalois.AsaiFamilyMasses
@@ -72,9 +69,6 @@ def MatchedResiduesSumEq : Prop := Ana → ∀ R r, r < R → P8 R r → Fr R fu
 def LeftSideIntegrable : Prop := Ana → ∀ R r, r < R → P8 R r → Fr R fun k _ _ _ _ _ _ _ _ T gc Tw n G η C O M₀ =>
   ∀ M (Ω : ConfigurationMeasure k), M₀ < M → M < 2 * M₀ → EpsilonIntegralIdentity T gc G R (r + 1) η C O M Ω → ∀ (c : Cf (base T) (r + 1)) (x : Fin c.1 → ℂ),
     Integrable (fun t => LeftSideIntegrand T Tw n gc c.2.1 M x t * Ω.d c.2.1 t) (Ω.ν c.2.1)
-
-def LowRankBoundOfResidueExpansion : Prop := ArtinGalois.SliceCentralCharacter.Coef → TestPolynomialLengthBound → MeanTest → ResExp → TestPolynomialLowRankTerms
-def RankZeroBoundOfResidueExpansion : Prop := ArtinGalois.SliceCentralCharacter.Coef → TestPolynomialLengthBound → MeanTest → ResExp → TestPolynomialRankZeroTerm
 
 def XMeanTest : Prop := ArtinGalois.SliceCentralCharacter.Coef → MeanTest
 def XResExp : Prop := ResExp

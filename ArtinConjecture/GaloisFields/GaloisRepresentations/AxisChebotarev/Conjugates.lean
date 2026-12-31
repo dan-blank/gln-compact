@@ -16,9 +16,6 @@ lemma conjugate_mem_gal (x : Fin B.p) {g : AbsGaloisRat} (hg : g ∈ Gal A.Tilde
 lemma conjugate_mul₄ (x : Fin B.p) (g h : AbsGaloisRat) : cj A x (g * h) = cj A x g * cj A x h := by
   simp only [cj]; group
 
-lemma conjugate_inv (x : Fin B.p) (g : AbsGaloisRat) : cj A x g⁻¹ = (cj A x g)⁻¹ := by
-  simp only [cj]; group
-
 lemma trace_induced_eq_sum {g : AbsGaloisRat} (hg : g ∈ Gal A.TildeCompositumField) : (A.InducedAxisMatrix c g).trace =
     ∑ x, algebraMap c.O (A.AxisIwasawaAlgebra c) (A.psiIntegral c (cj A x g)) * ArtinSoluble.Iwasawa.of c.O (A.xi (cj A x g)) := by
   simp only [Matrix.trace, Matrix.diag, F0.InducedAxisMatrix]
@@ -92,8 +89,5 @@ lemma psiO_mul (hc : A.ValIn c) {u v : AbsGaloisRat} (hu : u ∈ Gal (D.kF ⊔ A
   rw [Subring.coe_mul, ArtinGaloisProofs.F8E_8b.coe_integralCharacter_eq_entry A hc (mul_mem hu hv), ArtinGaloisProofs.F8E_8b.coe_integralCharacter_eq_entry A hc hu,
     ArtinGaloisProofs.F8E_8b.coe_integralCharacter_eq_entry A hc hv]
   exact ArtinGaloisProofs.F8E_8a.ps_mul A hu hv
-
-lemma xi_mul {u v : AbsGaloisRat} (hu : u ∈ Gal (D.kF ⊔ A.M)) (hv : v ∈ Gal (D.kF ⊔ A.M)) :
-    A.xi (u * v) = A.xi u * A.xi v := congrArg Multiplicative.ofAdd (A.isW.hom u hu v hv)
 
 end ArtinGaloisProofs.AugmentationLimit

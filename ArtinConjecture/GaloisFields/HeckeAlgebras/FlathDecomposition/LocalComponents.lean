@@ -1,5 +1,4 @@
 import ArtinConjecture.GaloisFields.HeckeAlgebras.FlathDecomposition.DoubleCosetProducts
-import ArtinConjecture.GaloisFields.HeckeAlgebras.FlathDecomposition.Admissibility
 import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.HeckeSums
 set_option autoImplicit false
 open NumberField IsDedekindDomain Filter
@@ -10,21 +9,6 @@ open ArtinGalois.HarmonicCochainModel ArtinGalois.Fam ArtinGalois.CohomologicalH
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open scoped ArtinGalois.ArchimedeanStandardDatum
 attribute [local instance] ArtinGalois.ArchimedeanStandardDatum.loI
-
-theorem cG_surj {N n : ℕ} (h : N = n + 1) (R : Type) [CommRing R] : Function.Surjective (cG h R) := by
-  subst h
-  intro g
-  exact ⟨g, ArtinGaloisProofs.FlathFixedSpaces.cG_rfl R g⟩
-
-theorem KO_map_cG {N n : ℕ} (h : N = n + 1) {F : Type} [Field F] [NumberField F] (w : RamanujanSelberg.Pl F) :
-    (RamanujanSelberg.KO w N).map (cG h (w.adicCompletion F)) = RamanujanSelberg.KO w (n + 1) := by
-  subst h
-  ext x
-  constructor
-  · rintro ⟨y, hy, rfl⟩
-    rwa [ArtinGaloisProofs.FlathFixedSpaces.cG_rfl]
-  · intro hx
-    exact ⟨x, hx, ArtinGaloisProofs.FlathFixedSpaces.cG_rfl _ x⟩
 
 theorem eventually_cmpGL_mem_KO {F : Type} [Field F] [NumberField F] {N : ℕ} (g : GL (Fin N) (AutomorphicRepresentationsGL.FiniteAdeles₄ F)) :
     ∀ᶠ w : RamanujanSelberg.Pl F in cofinite, ArithmeticGroupCohomology.localComponentGL w g ∈ RamanujanSelberg.KO w N := by

@@ -1,5 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.LocalKernels.SpectralKernelUniformIndex
-import ArtinConjecture.GaloisFields.Statements.LocalKernels.SpectralKernelAssembly
+import ArtinConjecture.GaloisFields.Statements.LocalKernels.LocalMultiplicityOne
 set_option autoImplicit false
 noncomputable section
 namespace ArtinGalois.AutomorphicHeckeAnalysis.L13

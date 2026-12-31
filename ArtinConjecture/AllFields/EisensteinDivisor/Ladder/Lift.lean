@@ -52,13 +52,6 @@ theorem gram_full (x : ConeRepresentation n Γ Ω) (r : Γ →* ArcCone n Ω) (h
 
 variable [CharZero Ω] {x : ConeRepresentation n Γ Ω} {T : Γ → Ω⟦X⟧}
 
-theorem trace_part_eq_zero (hn : 0 < n) {m : ℕ} (hm : 0 < m) (y : ArcCone n Ω) (δ : Fin (n+1) → Ω⟦X⟧)
-    (hδ : Function.Injective fun i => constantCoeff (δ i)) {a b : Ω}
-    (h : ∀ k : ℕ, X ^ (m + 1) ∣ (y ^ k).m.trace - ∑ i, δ i ^ k +
-      X ^ m * C (a * (red y ^ k).m.trace + b * (red y ^ k).m (Fin.last n) (Fin.last n))) :
-    a = 0 ∧ b = 0 :=
-  ArtinAllFieldsProofs.TraceLiftingSteps.trace_part hn hm y δ hδ h
-
 theorem lifts_two (hn : 0 < n) (hT : IsArc x T 2) (r : Γ →* ArcCone n Ω) (hr : ∀ g, red (r g) = x g)
     (h : ∀ g h : Option (Levi n) → Γ, coeff 1 (gram T g h) = coeff 1 (gram (fun g => (r g).m.trace) g h)) :
     ∃ r', LiftsBy x T 2 r' := by
@@ -173,15 +166,6 @@ theorem LiftsBy.exists_rep (hn : 0 < n) {r} (h : LiftsBy x T 2 r) (hT : ∀ m, I
   ArtinAllFieldsProofs.TraceLiftingSteps.exists_limit x (hT 2).spans T r ⟨h.red_eq, h.dvd⟩ fun m hm s hs => by
     obtain ⟨s', h1, h2⟩ := LiftsBy.succ hn ⟨hs.1, hs.2⟩ hm (hT (m + 1)) fun g g' => by rw [hG]; exact dvd_zero _
     exact ⟨s', ⟨h1.red_eq, h1.dvd⟩, h2⟩
-
-theorem exists_character (x : ConeRepresentation n Γ Ω) (hu : ∀ g, IsUnit (x g))
-    (hx : ∃ f, frameDet (full x) f ≠ 0) {e : Γ → Ω} (he : IsTrace e)
-    (h : ∀ g h, pairing (levi x) e g h = 0) :
-    ∃ ω : Γ → Ω, (∀ g h, ω (g * h) = ω g + ω h) ∧
-      ∀ {D : Type} [Monoid D] (j : D →* Γ) (χ : Fin (n+1) → D →* Ω) (d : Fin (n+1) → D → Ω),
-        Function.Injective χ → (∀ i g h, d i (g * h) = χ i g * d i h + d i g * χ i h) →
-        (∀ g, (x (j g)).m.trace = ∑ i, χ i g) → (∀ g, (x (j g)).m (Fin.last n) (Fin.last n) = χ (Fin.last n) g) →
-        (∀ g, e (j g) = ∑ i, d i g) → ∀ g, d (Fin.last n) g = χ (Fin.last n) g * ω (j g) := ArtinAllFieldsProofs.TraceCharacterZeroPairing.exists_character x hu hx he h
 
 theorem law (hn : 0 < n) (hu : ∀ g, IsUnit (x g)) (hT : IsArc x T 2)
     (r : Γ →* ArcCone n Ω) (hr : ∀ g, red (r g) = x g)

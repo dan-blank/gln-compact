@@ -43,37 +43,4 @@ lemma place_step {N : ℕ} (hN : 0 < N) (H X : Matrix (Fin N) (Fin N) ℂ) (hH :
   field_simp at h
   linarith
 
-lemma one_le_abs_norm {K : Type} [Field K] [NumberField K] (d : K) (hd : IsIntegral ℤ d)
-    (h0 : d ≠ 0) : (1 : ℝ) ≤ ((|Algebra.norm ℚ d| : ℚ) : ℝ) := by
-  obtain ⟨z, hz⟩ := IsIntegrallyClosed.isIntegral_iff.1 (Algebra.isIntegral_norm ℚ hd)
-  have hn : Algebra.norm ℚ d ≠ 0 := Algebra.norm_ne_zero_iff.2 h0
-  rw [← hz] at hn ⊢
-  simp only [algebraMap_int_eq, eq_intCast, ne_eq, Int.cast_eq_zero] at hn ⊢
-  exact_mod_cast Int.one_le_abs hn
-
 end ArtinGaloisProofs.HadamardNormBound
-
-open ArtinGaloisProofs.HadamardNormBound in
-theorem ArtinGalois.HadamardMahlerCover.hadamardShortColumnsDependent_holds : ArtinGalois.HadamardMahlerCover.HadamardShortColumnsDependent := by
-  intro K _ _ _ N hN
-  refine ⟨1 / N, by positivity, fun h hh x hx => ?_⟩
-  by_contra h0
-  set d := (Matrix.of fun a i => x i a).det with hd
-  have hint : IsIntegral ℤ d := IsIntegral.det fun a i => (hx i).1 a
-  have key : ∀ w : InfinitePlace K, ‖w.embedding d‖ ^ 2 < ‖(h w).det‖ := by
-    intro w
-    rw [hd, RingHom.map_det]
-    refine place_step hN _ _ (hh.1 w) fun i => ?_
-    refine lt_of_le_of_lt ?_ (hx i).2
-    exact Finset.single_le_sum (f := fun v : InfinitePlace K =>
-      (star (fun a => v.embedding (x i a)) ⬝ᵥ ((h v)⁻¹ *ᵥ fun a => v.embedding (x i a))).re)
-      (fun v _ => ((Complex.le_def.1 ((hh.1 v).inv.posSemidef.dotProduct_mulVec_nonneg _)).1))
-      (Finset.mem_univ w)
-  have hlt : ∏ w : InfinitePlace K, ‖w.embedding d‖ ^ 2 < ∏ w, ‖(h w).det‖ := by
-    refine Finset.prod_lt_prod_of_nonempty₀ (fun w _ => ?_) (fun w _ => key w) Finset.univ_nonempty
-    exact pow_pos (norm_pos_iff.2 (by simpa using h0)) 2
-  rw [← norm_prod, hh.2, norm_one] at hlt
-  have hp := InfinitePlace.prod_eq_abs_norm d
-  simp only [IsTotallyComplex.mult_eq, ← InfinitePlace.norm_embedding_eq] at hp
-  have := one_le_abs_norm d hint h0
-  linarith

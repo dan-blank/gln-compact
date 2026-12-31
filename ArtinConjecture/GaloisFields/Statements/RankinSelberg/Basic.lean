@@ -49,5 +49,4 @@ def EulerProductBoundOfInputs : Prop := ArtinGalois.AutomorphicAnalyticInputs.Tr
   ArtinGalois.EllipticWhittakerLocal.EllipticParameterPrimeRank → ArtinGalois.TwistedNonvanishingTowers₂.SumWeakBaseChangeLemma → EulerProductBound
 def FunctionalEquationOfInputs : Prop := ArtinGalois.AutomorphicAnalyticInputs.Tree → ArtinGalois.LocalGlobalCompatibilityInputs.Main → ArtinGalois.AutomorphicAnalyticInputs.GrunwaldWangSoluble → ArtinGalois.AutomorphicAnalyticInputs.MuellerSpehFixedFormBound → ArtinGalois.AutomorphicAnalyticInputs.TensorConductorInequality →
   ArtinGalois.EllipticWhittakerLocal.EllipticParameterPrimeRank → ArtinGalois.TwistedNonvanishingTowers₂.SumWeakBaseChangeLemma → RankinSelbergCompletedFunctionalEq
-def OftenGoodOfEntireBoundedFE : Prop := EntirenessOfAnalyticInputs → EulerProductBoundOfInputs → FunctionalEquationOfInputs → ArtinGalois.SolubleReductionOddPrimeRank.SolubleReductionOfOddPrimeRank
 end ArtinGalois.InducedOftenGood

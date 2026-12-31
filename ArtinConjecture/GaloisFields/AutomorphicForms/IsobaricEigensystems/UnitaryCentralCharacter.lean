@@ -42,8 +42,6 @@ theorem hecke_finite_order_on_units {F : Type} [Field F] [NumberField F] (ω : H
 
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E]
 
-theorem one_jI_snd_eq_jI (v : Pl E) (z : (Fv E v)ˣ) : ((1, (localIdeleEmbedding₂ v z).2) : IdeleGroup₃ E) = localIdeleEmbedding₂ v z := rfl
-
 theorem idele_dec (T : Finset (Pl E)) : ∀ x : (FiniteAdeles₄ E)ˣ, (∀ v ∉ T, ‖AutomorphicRepresentationsGL.ev v x.val‖ = 1) →
     ∃ e : Pl E → ℤ, ∃ u ∈ IntegralFiniteAdeleUnits E, x = u * ∏ v ∈ T, (localIdeleEmbedding₂ v (SymplecticTransfer.unif v ^ e v)).2 := by
   induction T using Finset.induction_on with
@@ -69,8 +67,6 @@ theorem idele_dec (T : Finset (Pl E)) : ∀ x : (FiniteAdeles₄ E)ˣ, (∀ v �
     rw [h, mul_left_comm, mul_comm]
 
 variable [IsTotallyComplex E] {N : ℕ}
-
-def weightSum₅ (a : (E →+* ℂ) → Fin N → ℤ) : ℤ := ∑ τ, ∑ i, a τ i
 
 theorem cc_nat (ω : Hecke E) {A : (E →+* ℂ) → ℤ} (hA : LocalCoefficients.Alg ω A) {p : ℕ} (hp : p ≠ 0) (d : Eˣ)
     (hd : (d : E) = p) : (ω.χ (1, (principalIdele₂ E d).2) : ℂ) = (p : ℂ) ^ (∑ τ, A τ) := by

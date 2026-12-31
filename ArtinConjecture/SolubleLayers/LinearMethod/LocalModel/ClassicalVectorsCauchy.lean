@@ -40,16 +40,6 @@ theorem isAdic_add (y : ι → 𝔈.X) : (𝔈.disc ι).IsAdic (𝔈.disc ι) (�
     (𝔈.add_mor.mono le_top).comp ((isMor_eval 𝔈 i).prod (isMor_const 𝔈 (y i))) ()
   (m y).isAdic (m (-y)) (by simp)
 
-theorem E_lt (x y : 𝔈.X) : ‖𝔈.E x y - 1‖ < 1 := by
-  have := Ser.sub_const_lt (holIn_mono IsRingOfIntegersOfClosed.le 𝔈.E_mem)
-  simpa [𝔈.E_zero] using Ser.sub_lt' (this (x, y)) (this (0, y))
-
-theorem E_pt (k u : Q2 p) : 𝔈.E (k • 𝔈.ξ s) (u • 𝔈.ξ (!s)) = psi 𝔈.toRoots (u * k) := by
-  rw [← 𝔈.E_smul, smul_smul, ← 𝔈.E_ξ]
-  cases s
-  · rw [𝔈.E_smul, 𝔈.E_comm]; rfl
-  · rfl
-
 variable {𝔈 s} {Ψ : (ι → Q2 p) → ℂ_[p]} {g : (ι → 𝔈.X) → ℂ_[p]}
 
 theorem isCauchyRationalData_comp (h : Ok 𝔈 s Ψ g) {φ} (m : (𝔈.disc κ).IsMor (𝔈.disc ι) ⊤ φ) (e : (κ → Q2 p) ≃ₜ (ι → Q2 p))
@@ -93,41 +83,8 @@ theorem pull_cls (h : Ok 𝔈 s Ψ g) {A : Matrix ι ι (Q2 p)} (hA : IsUnit A) 
 
 theorem pt_add (a k : ι → Q2 p) : 𝔈.pt s a + 𝔈.pt s k = 𝔈.pt s (a + k) := funext fun _ => (add_smul _ _ _).symm
 
-theorem isCauchyRationalData_add (h : Ok 𝔈 s Ψ g) (k : ι → Q2 p) : Ok 𝔈 s (fun a => Ψ (a + k)) fun x => g (x + 𝔈.pt s k) :=
-  isCauchyRationalData_comp h (isAdic_add 𝔈 (𝔈.pt s k)).1 (.addRight k) fun a => pt_add a k
-
-theorem pull_add_cls (h : Ok 𝔈 s Ψ g) (k : ι → Q2 p) (P : MvPolynomial ι ℂ_[p]) :
-    (𝔈.disc ι).pull (𝔈.disc ι) (· + 𝔈.pt s k) (𝔈.cls s Ψ g P) =
-      𝔈.cls s (fun a => Ψ (a + k)) (fun x => g (x + 𝔈.pt s k)) P := by
-  have e : (fun i => (fun x : ι → 𝔈.X => 𝔈.coord s s (x i)) ∘ (· + 𝔈.pt s k)) = fun i x => 𝔈.coord s s (x i) := by
-    ext; simp [Curve.coord, Curve.pt, (𝔈.zeros s).zero ()]
-  have := h.pull_dfrac P (v' := 𝔈.pt s) (s := (· + k)) (isAdic_add 𝔈 (𝔈.pt s k)) (funext fun a => pt_add a k)
-  rw [e] at this
-  exact this (isCauchyRationalData_add h k)
-
-theorem cls_weil (h : Ok 𝔈 s Ψ g) (u : ι → Q2 p) (P : MvPolynomial ι ℂ_[p]) :
-    𝔈.cls s Ψ ((fun x => ∏ i, 𝔈.E (x i) (𝔈.pt (!s) u i)) * g) P =
-      𝔈.cls s (fun k => psi 𝔈.toRoots (u ⬝ᵥ k) * Ψ k) g (MvPolynomial.aeval (fun i => .X i + .C (e2 s (u i))) P) := by
-  have k (x : ι → 𝔈.X) := FExp.padicLog_prod₃ .univ fun i => E_lt 𝔈 (x i) (𝔈.pt (!s) u i)
-  have e (a : ι → Q2 p) (S : Finset ι) : psi 𝔈.toRoots (∑ i ∈ S, a i) = ∏ i ∈ S, psi 𝔈.toRoots (a i) := by
-    induction S using Finset.cons_induction with
-    | empty => exact psi_eq_one (by simp)
-    | cons i S _ ih => rw [Finset.sum_cons, Finset.prod_cons, psi_add, ih]
-  rw [Curve.cls, h.dfrac_exp (c := fun i => e2 s (u i)) ?_ (fun x => (k x).1) fun x => ?_, Curve.cls]
-  · simp only [Pi.mul_def, comp_def, Curve.pt, E_pt, dotProduct, e]
-  · rw [← Finset.prod_fn]
-    exact prod_mem fun i _ => (((isMor_eval 𝔈 i).prod (isMor_const 𝔈 (𝔈.pt (!s) u i))).comp_mem (mem_hol 𝔈.E_mem) :)
-  · refine (k x).2.trans (Finset.sum_congr rfl fun i _ => ?_)
-    simp only [𝔈.padicLog_E_eq_sum_coord_mul_coord s, Curve.pt, 𝔈.coord_smul_ξ]
-    cases s <;> simp [mul_comm]
-
 def precomp (K : Type) [TopologicalSpace K] (e : ι ≃ κ) : (κ → K) ≃ₜ (ι → K) :=
   ⟨e.symm.arrowCongr (.refl K), continuous_pi fun i => continuous_apply (e i), continuous_pi fun i => continuous_apply (e.symm i)⟩
-
-theorem cls_equiv (h : Ok 𝔈 s Ψ g) (e : ι ≃ κ) (P : MvPolynomial ι ℂ_[p]) (a : Pole p κ) :
-    𝔈.cls s (fun k => Ψ (k ∘ e)) (fun x => g (x ∘ e)) (MvPolynomial.rename e P) a = 𝔈.cls s Ψ g P (subPole e a) :=
-  (DFunLike.congr_fun (FProd.dfrac_rename (D := 𝔈.disc κ) (E := 𝔈.disc ι) (e := e) (φ := (· ∘ e)) (v := 𝔈.pt s) (v' := 𝔈.pt s)
-    (fun _ _ => rfl) (precomp _ e) rfl h (isZeros 𝔈 s) (fun _ => rfl) P) a :)
 
 theorem cls_sum {Ψ' : (κ → Q2 p) → ℂ_[p]} {g'} (h : Ok 𝔈 s Ψ g) (h' : Ok 𝔈 s Ψ' g') {i : ι → ν} {j : κ → ν} (b : Bijective (Sum.elim i j)) :
     Ok 𝔈 s (fun k => Ψ (k ∘ i) * Ψ' (k ∘ j)) (fun x => g (x ∘ i) * g' (x ∘ j)) ∧ ∀ P Q a,
@@ -186,21 +143,5 @@ theorem cls_prod : ∀ (κ : Type) [Fintype κ] {ν : Type} [Fintype ν] [Decida
     rw [e fun w => P (some w), map_prod] at this
     simp only [MvPolynomial.rename_rename] at this
     exact this
-
-theorem cls_cauchy {ρ : ℝ} (h0 : 0 < ρ) (h1 : ρ < 1) (m : ℕ) {c : ℚ → ℂ_[p]}
-    (hc : Tendsto (fun e : ℚ => ‖c e‖ * ρ ^ (e : ℝ)) cofinite (𝓝 0))
-    (h : ∀ e : ℚ, ∑' b, 𝔈.D.coeff (𝔈.coord s s ^ (m + 1)) b * c (e - b ()) = if e = 0 then 1 else 0) (a : Pole p Unit) :
-    𝔈.cls s (Set.indicator {k | 𝔈.D.rad (k () • 𝔈.ξ s) < ρ} 1) 1 (.X () ^ m) a = m.factorial * c (-a.e ()) := by
-  obtain ⟨C, hC⟩ := hc.bddAbove_range_of_cofinite
-  let f := (fun x : Unit → 𝔈.X => 𝔈.coord s s (x ())) ^ (m + 1)
-  have z : (𝔈.disc Unit).IsZeros (fun _ => f) (𝔈.pt s) := ((isZeros 𝔈 s).pow (k := fun _ : Unit => m + 1) (by simp) :)
-  have S := isSeries_coeff (pow_mem (coord_hol 𝔈 s s) (m + 1))
-  replace S : (𝔈.disc Unit).IsSeries _ f := ⟨S.conv, fun x => S.sum (x ())⟩
-  have I : CauchyFormula.Inv (𝔈.disc Unit) ρ C f c := ⟨h0, h1, z.mem (), hc, fun e => hC ⟨e, rfl⟩, by rwa [S.coeff_eq]⟩
-  have e : ⇑(Finsupp.single () m) = fun _ => m := funext fun _ => Finsupp.single_eq_same
-  have := I.part_apply 0 a
-  rw [← I.frac_eq z, ← (I.fractionHypotheses_indicator_of_isZeros z).rationalFractionSymbol_eq (g := 1) (by simp), Nat.cast_zero, zero_sub] at this
-  rw [Curve.cls, MvPolynomial.X_pow_eq_monomial, dfrac_monomial, e, ← this, one_mul, Fintype.prod_unique]
-  rfl
 
 end ArtinSoluble.L.Loc.ClassicalVectors

@@ -110,11 +110,6 @@ def proj : times A Δ[1] ⟶ A where
 
 instance (k) : Mono (face A k) := mono_of_mono_fac (face_proj k)
 
-theorem side_ext {f g : times A ∂Δ[1] ⟶ B} (h : ∀ k, side A k ≫ f = side A k ≫ g) : f = g :=
-  NatTrans.ext <| funext fun i => GSp.hom_ext fun n K ⟨v, x⟩ => by
-    obtain ⟨k, rfl⟩ := exists_vertex v
-    exact congrArg (fun t => ((t.app i).app n).app K x) (h k)
-
 theorem type_pushout {T A B E : Type} {a b : T} (ne : a ≠ b) {g : A ⟶ B} {u : T × A ⟶ E} {v} (s : IsPushout (↾fun x => (b, x)) g u v) :
     Function.Injective fun x => u (a, x) := fun x y e => by
   classical

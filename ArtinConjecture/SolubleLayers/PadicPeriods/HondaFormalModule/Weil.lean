@@ -10,17 +10,6 @@ local notation "𝔬" => WittVector p κ
 theorem base_witt (hf : 2 ≤ f) (hκ : Fintype.card κ = p ^ f) : Base p 𝔬 f :=
   ⟨hf, WittVector.p_nonzero p κ, fun r => by rw [p_dvd_iff, map_sub, map_pow, ← hκ, FiniteField.pow_card, sub_self]⟩
 
-theorem exists_int (m : ℕ) {b : 𝔬} (h : WittVector.frobenius b = b) : ∃ (n : ℤ) (c : 𝔬), b = n + p ^ m * c := by
-  induction m generalizing b with
-  | zero => exact ⟨0, b, by simp⟩
-  | succ m ih =>
-    obtain ⟨n, hn⟩ := (mem_bot_iff_intCast p κ).1 ((Subfield.mem_bot_iff_pow_eq_self κ p (x := b.coeff 0)).2 (by simpa using congrArg (·.coeff 0) h))
-    obtain ⟨c, hc⟩ := (p_dvd_iff (b - (n : 𝔬))).2 (by rw [map_sub, map_intCast, hn]; exact sub_self _)
-    obtain ⟨k, d, rfl⟩ := ih (b := c) (mul_left_cancel₀ (WittVector.p_nonzero p κ) (by
-      have := congrArg WittVector.frobenius hc
-      rwa [map_sub, map_mul, map_natCast, map_intCast, h, hc, eq_comm] at this))
-    exact ⟨n + p * k, d, by push_cast; linear_combination hc⟩
-
 theorem sum_eval [DecidableEq κ] (t : κ →* K) (ht : Function.Injective t) (hq : 3 ≤ Fintype.card κ) {Q : K[X]} (hQ : Q.natDegree < Fintype.card κ) :
     ∑ u : κˣ, t (u⁻¹ : κˣ) * Q.eval (t u) = Fintype.card κˣ * Q.coeff 1 := by
   simp only [eval_eq_sum_range' hQ, mul_sum, mul_left_comm (t _), ← map_pow, ← map_mul]
@@ -68,9 +57,6 @@ def G (m : ℕ) : Finset E.Pt := univ.image fun b : TruncatedWittVector p m κ =
 theorem mem_G {m x} : x ∈ t.G m ↔ ∃ a : 𝔬, a • t.ξ m = x := mem_image.trans
   ⟨fun ⟨_, _, h⟩ => ⟨_, h⟩, fun ⟨a, h⟩ => ⟨WittVector.truncate m a, mem_univ _, ((t.smul_eq _ _ _).2 (TruncatedWittVector.truncateFun_out _)).trans h⟩⟩
 
-theorem G_mono : Monotone t.G := monotone_nat_of_le_succ fun m _ h =>
-  (t.mem_G.1 h).elim fun a h => t.mem_G.2 ⟨p * a, (t.p_smul a m).trans h⟩
-
 theorem G_le {m x} (h : x ∈ t.G m) : ‖x.c‖ ≤ ‖(t.ξ m).c‖ := (t.mem_G.1 h).elim fun a h => h ▸ IntegralType.Pt.smul_le a _
 
 variable (hκ : Fintype.card κ = p ^ f)
@@ -79,44 +65,6 @@ include hκ
 theorem card_G (m : ℕ) : #(t.G m) = (p ^ f) ^ m := by
   rw [G, card_image_of_injective _ fun a b e => a.truncateFun_out.symm.trans (((t.smul_eq _ _ _).1 e).trans b.truncateFun_out),
     card_univ, TruncatedWittVector.card, hκ]
-
-theorem prod_le {r : ℝ} {x : E.Pt} (hx : ‖x.c‖ ≤ r) (hr : ‖(t.ξ 1).c‖ ≤ r) (m : ℕ) : ∏ g ∈ t.G m, ‖x.c - g.c‖ ≤ r ^ m := by
-  induction m with
-  | zero => exact (prod_le_one (fun _ _ => norm_nonneg _) fun g _ => norm_sub_le_of_le_ultrametric₂ x.lt.le g.lt.le).trans (by simp)
-  | succ m ih =>
-    rw [← prod_sdiff (t.G_mono m.le_succ), pow_succ']
-    refine mul_le_mul ?_ ih (by positivity) ((norm_nonneg _).trans hx)
-    refine (prod_le_prod (g := fun _ => max ‖x.c‖ ‖(t.ξ (m + 1)).c‖) (fun _ _ => norm_nonneg _)
-      fun g hg => norm_sub_le_of_le_ultrametric₂ le_sup_left (le_max_of_le_right (t.G_le (Finset.mem_sdiff.1 hg).1))).trans ?_
-    rw [prod_const, card_sdiff_of_subset (t.G_mono m.le_succ), t.card_G hκ, t.card_G hκ]
-    refine (pow_le_pow_of_le_one (m := (p ^ f) ^ m) (by positivity) (max_le x.lt.le (t.ξ _).lt.le) ?_).trans ?_
-    · have := Nat.mul_le_mul_left ((p ^ f) ^ m) t.mixed.four_le
-      rw [Nat.pow_succ]; omega
-    · rcases max_choice ‖x.c‖ ‖(t.ξ (m + 1)).c‖ with e | e <;> rw [e]
-      · exact (pow_le_of_le_one (norm_nonneg _) x.lt.le (pow_ne_zero _ q_ne)).trans hx
-      · rwa [pow_norm]
-
-theorem exists_char {ψ : ℕ → 𝔬 → K} (h0 : ∀ a, ψ 0 a = 1) (hadd : ∀ m a b, ψ m (a + b) = ψ m a * ψ m b) (hs : ∀ m (a : 𝔬), ψ (m + 1) (p * a) = ψ m a) :
-    ∃ e : AddChar E.Pt K, IsIntegralPolynomialLimit {IntegralType.Pt.c} e ∧ ∀ m a, e (a • t.ξ m) = ψ m a := by
-  have h1 m (c : 𝔬) : ψ m (p ^ m * c) = 1 := by
-    induction m with
-    | zero => exact h0 _
-    | succ m ih => rwa [pow_succ', mul_assoc, hs]
-  have h2 m : ∃ χ : E.Pt → K, ∀ a, χ (a • t.ξ m) = ψ m a :=
-    ⟨_, Function.FactorsThrough.extend_apply (f := fun a : 𝔬 => a • t.ξ m) (g := ψ m) (fun a b e => by
-      obtain ⟨c, hc⟩ := (t.smul_eq_zero (a - b) m).1 (by rwa [sub_smul, sub_eq_zero])
-      rw [eq_add_of_sub_eq hc, hadd, h1, one_mul]) 0⟩
-  choose χ hχ using h2
-  obtain ⟨e, he, hm, h⟩ := Honda.exists_char t.G_mono (χ := χ)
-    (fun m x hx => by obtain ⟨a, rfl⟩ := t.mem_G.1 hx; rw [hχ, ← p_smul, hχ, hs])
-    (fun m x hx y hy => by
-      obtain ⟨a, rfl⟩ := t.mem_G.1 hx
-      obtain ⟨b, rfl⟩ := t.mem_G.1 hy
-      rw [← add_smul, hχ, hχ, hχ]; exact ⟨t.mem_G.2 ⟨_, rfl⟩, hadd ..⟩)
-    fun x => squeeze_zero (fun _ => by positivity) (t.prod_le hκ le_sup_left le_sup_right)
-      (tendsto_pow_atTop_nhds_zero_of_lt_one (by positivity) (max_lt x.lt (t.ξ 1).lt))
-  replace h m (a : 𝔬) := (h m _ (t.mem_G.2 ⟨a, rfl⟩)).trans (hχ m a)
-  exact ⟨⟨e, by simpa [h0] using h 0 0, hm⟩, he, h⟩
 
 theorem period {e : E.Pt → K} (he : IsIntegralPolynomialLimit {IntegralType.Pt.c} e) {π : K} (h : ∀ a : κ,
     ‖e (WittVector.teichmuller p a • t.ξ 1) - 1 - π * ∑ j ∈ range f, E.τ (WittVector.teichmuller p a) ^ p ^ j‖ < ‖π‖) :

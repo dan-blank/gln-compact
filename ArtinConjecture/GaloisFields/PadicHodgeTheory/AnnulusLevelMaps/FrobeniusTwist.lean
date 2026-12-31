@@ -81,8 +81,6 @@ def primeInverse : BB E k := ↑((pB E k).unit⁻¹)
 
 theorem natCast_mul_pinv : (p : BB E k) * primeInverse E k = 1 := (pB E k).mul_val_inv
 
-theorem ιB_p (m : ℕ) : ιB E k ((p : IntegralLevelTensorRing E k) ^ m) = (p : BB E k) ^ m := by simp
-
 def lC : AinfTruncation p k →+* IntegralLevelTensorRing E k := (Algebra.TensorProduct.includeRight (R := ℤ_[p]) (A := ↥(OE E))).toRingHom
 
 def ξC : IntegralLevelTensorRing E k := lC E k (Ideal.Quotient.mk _ (xi p))
@@ -97,11 +95,6 @@ def uC : IntegralLevelTensorRing E k := lC E k (Ideal.Quotient.mk _ (u p))
 
 theorem uC_eq_prime_sub_xi : uC E k = (p : IntegralLevelTensorRing E k) - ξC E k := by
   rw [uC, ξC, u_eq, map_sub, map_sub, map_natCast, map_natCast]
-
-def tiltInverseUpToPow : IntegralLevelTensorRing E k := ∑ i ∈ Finset.range k, (p : IntegralLevelTensorRing E k) ^ i * ξC E k ^ (k - 1 - i)
-
-theorem wC_mul_uC : tiltInverseUpToPow E k * uC E k = (p : IntegralLevelTensorRing E k) ^ k := by
-  rw [tiltInverseUpToPow, uC_eq_prime_sub_xi, geom_sum₂_mul, ξC_pow, sub_zero]
 
 end Lat
 

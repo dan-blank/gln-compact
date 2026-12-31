@@ -134,13 +134,6 @@ lemma act_one_mem_symmetricSpace (g : GlobalChoices k) (hc : IsConjInvolutive g)
   rw [mul_one, show g.bar (w⁻¹ * g.bar w) = g.bar w⁻¹ * g.bar (g.bar w) by simp [GlobalChoices.bar], bar_bar g hc, bar_inv]
   group
 
-lemma orbit_val (g : GlobalChoices k) (hc : IsConjInvolutive g) {N : ℕ} {Φ : RamanujanSelberg.G k N → ℂ} (hZ : IsNormOneCentreInvariant g Φ) (s : g.RationalSymmetricSpaceModCenter N) (hs : s ∈ part0 g N) :
-    ∃ γ : GL (Fin N) k, IsUpperUnitriangular₇ γ.val ∧ ∀ x, Φ (g.act s.out.1.1 x) = Φ (g.act 1 (ι k N γ * x)) := by
-  obtain ⟨γ, z, hγ, hz, he⟩ := part0_rep g s hs
-  refine ⟨γ, hγ, fun x => ?_⟩
-  rw [he, act_central_mul g _ _ _ (fun y => scalar_mul_comm_ring _ y), act_mul]
-  exact hZ _ z (by rw [← act_mul]; exact act_one_mem_symmetricSpace g hc _) hz
-
 lemma mul_superdiagonal_eq_add {R : Type} [CommRing R] {N : ℕ} {A B : Matrix (Fin N) (Fin N) R} (hA : IsUpperUnitriangular₇ A) (hB : IsUpperUnitriangular₇ B)
     (i j : Fin N) (h : i.val + 1 = j.val) : (A * B) i j = A i j + B i j := by
   have hij : i ≠ j := by intro e; rw [e] at h; omega

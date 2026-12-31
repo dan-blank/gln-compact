@@ -128,26 +128,4 @@ theorem Apart.triangle (h : Apart I J (c + n)) (le : I' ≤ 𝔪) (no : ¬ Apart
   let ⟨_, m, l⟩ := of_not_apart le no
   (h.sup_range fun i => le (m i)).anti l
 
-theorem GoodMapLemmas.derivations {K : Type} [Field K] [Algebra B K] [IsLocalHom (algebraMap B K)] (ne : I ≠ ⊤) (D : Fin c → Derivation ℤ B K)
-    (kill : ∀ k, ∀ x ∈ I', D k x = 0) (ind : ∀ a : Fin c → K, (∀ x ∈ I, ∑ k, a k * D k x = 0) → a = 0) : Apart I I' c := by
-  rcases c with _ | c
-  · exact ⟨0, finZeroElim, .nil _⟩
-  by_contra no
-  obtain ⟨x, m, l⟩ := of_not_apart (le_maximalIdeal ne) no
-  have z : ∀ b ∈ 𝔪, ∀ y : K, b • y = 0 := fun b hb y => by
-    have : algebraMap B K b = 0 := by_contra fun h => hb (.of_map (algebraMap B K) _ (Ne.isUnit h))
-    simp [Algebra.smul_def, this]
-  suffices LinearIndependent K fun k i => D k (x i) by simpa using this.fintype_card_le_finrank
-  refine Fintype.linearIndependent_iff.2 fun a ha => congrFun (ind a fun y hy => ?_)
-  have hx : ∀ i, ∑ k, a k * D k (x i) = 0 := fun i => by simpa using congrFun ha i
-  obtain ⟨_, h, q, hq, rfl⟩ := Submodule.mem_sup.1 (l hy)
-  obtain ⟨r, hr, s, hs, rfl⟩ := Submodule.mem_sup.1 h
-  obtain ⟨b, rfl⟩ := Ideal.mem_span_range_iff_exists_fun.1 hs
-  have : ∀ k, D k q = 0 := fun k => by
-    rw [pow_two] at hq
-    exact Submodule.mul_induction_on hq (fun a ha b hb => by simp [z a ha, z b hb]) fun _ _ a b => by simp [a, b]
-  simp only [map_add, this, kill _ r hr, map_sum, Derivation.leibniz, z _ (le_maximalIdeal ne (m _)), add_zero, zero_add, Finset.mul_sum]
-  rw [Finset.sum_comm]
-  simp [← Finset.smul_sum, hx]
-
 end ArtinAllFields.EF.RankInduction₂.Ex

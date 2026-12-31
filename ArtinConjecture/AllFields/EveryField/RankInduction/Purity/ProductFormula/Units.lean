@@ -162,20 +162,6 @@ theorem exists_foot (U : IsUnobstructed₃ 𝔶 S) (b) : ∃ (k : Type) (_ : Fie
   obtain ⟨k, _, s, e⟩ := Sh.HomotopyMultiplicities.exists_field ((zer D b .univ).locus 𝔶 S)
   exact ⟨k, _, charZero s fun z => (U.p_mem a).1 (e.le z), s, e, fun Z => e ▸ { U.nice a with ge := locus_le U (std_zero_condition _) (Set.subset_univ _) }⟩
 
-theorem high_ne (y : AllSimple A 𝔶) (ne : n ≠ 0) (b) : ∀ᶠ S in high A, ∀ l : (𝔷.zetaAlphabet true S).L, ∃ l' : (𝔷.zetaAlphabet true S).L, l'.1.1 = l.1.1 ∧ l'.1.2.S = l.1.2.S ∧
-    (𝔷.zetaAlphabet true S).val 𝔶 (gen ((blk D b).locus 𝔶 S)) l' ≠ 0 := by
-  filter_upwards [eventually_live_of_allSimple 𝔷 y, high_ready 𝔱 y.self] with S live ⟨dp, R⟩ l
-  obtain ⟨k, _, _, s, ke, ni⟩ := exists_foot R.unob b
-  obtain ⟨N, hN, -, reg⟩ := l.2.reg rfl
-  have := (R.unob.nice (R.unob.at_of_std (std_blk (b := b)))).prime
-  have le : (blk D b).locus 𝔶 S ≤ (zer D b .univ).locus 𝔶 S := locus_mono
-    (ClearPoints.ideal_mono (fun _ _ _ => id) (fun _ _ => trivial) le_rfl subset_rfl id) le_rfl R.unob R.unob std_blk.valid (R.unob.at_of_std (std_zero_condition _))
-  replace le : RingHom.ker (gen ((blk D b).locus 𝔶 S)) ≤ RingHom.ker s := fun _ m => ke.ge (le (ThetaCoefficients.gen_eq_zero.1 m))
-  by_contra! z
-  refine (live k s (ni _)).resolve_left ne dp _ _ l.2.le N hN reg fun U g j h => graph_zero le _ ?_
-  rw [← z ⟨(cosetLetter dp l.2.le U g j).1, l.2.le, fun _ => ⟨N, hN, h, reg⟩, (cosetLetter dp l.2.le U g j).2.letter⟩ rfl rfl]
-  exact val_graph (s := gen ((blk D b).locus 𝔶 S)) (𝔷.zetaAlphabet false S) dp R (fun _ m => ThetaCoefficients.gen_eq_zero.2 (locus_le R.unob std_blk (Set.empty_subset _) m)) { ni ∅ with ge := le } (cosetLetter dp l.2.le U g j)
-
 theorem high_sign (y : AllSimple A 𝔶) : ∀ᶠ S in high A, ∀ {u u' : 𝔷.Units n S} {b b' e e'}, HasFace u C b e → HasFace u' C b' e' → ∀ c : _ → ℤ_[p],
     (∀ κ, (u' κ).1 = algebraMap (OO (𝔱.fr n S).Λ) _ (ultraLimitHom _ fun _ => algebraMap ℤ_[p] _ (c κ)) * (u κ).1) → ∀ κ, c κ = 1 := by
   filter_upwards [eventually_live_of_allSimple 𝔷 y, high_holds C 𝔷 y, high_ready 𝔱 y.self] with S live H ⟨dp, R⟩ u u' b b' e e' h h' c eq κ

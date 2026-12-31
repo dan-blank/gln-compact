@@ -79,34 +79,4 @@ theorem Rel.symm (r : Rel s L z (vs s v)) (h : IsPol L H) : Rel s.symm (lat L s)
     (a.nice s hη).conjugateSeries_symm_conjugateFunction, (a.nice s hθ).conjugateSeries_symm_conjugateFunction, hc _ (mem _ hθ)] at this
   simp [e, e', e1, c0, d0, cjs, hd _ hθ] at this
 
-theorem normalizedValue_add_smul_periodic (hθ : θ ∈ theta L H) {M : ℕ} (hM : M • z ∈ L) (r : ℕ) : normalisedValue H θ ((r + M) • z) = normalisedValue H θ (r • z) := by
-  rw [normalisedValue, normalisedValue, add_smul, theta_add_period hθ hM, ← mul_assoc, ← exp_add]
-  congr 2; simp only [herm_add_left, herm_add_right, herm_nsmul_left, herm_nsmul_right]; ring
-
-theorem exists_conj (s) (h : IsPol L H) : ∃ (m : ℕ) (H' : _), m ≠ 0 ∧ IsPol (lat L s) H' ∧ ∀ θ ∈ theta L (m • H),
-    ∃ θ' ∈ theta (lat L s) H', ∀ v ∈ tors (lat L s), ∃ N : ℕ, N ≠ 0 ∧
-      ∀ y w, N • w = v → Rel s L y (vs s w) → normalisedValue H' θ' v = s (normalisedValue (m • H) θ (N • y)) := by
-  obtain ⟨m, H', q, hm, a, h', q2, mem⟩ := exists_form s h
-  refine ⟨m, H', hm, h', fun θ hθ => ⟨_, mem θ hθ, fun v ⟨N, N0, hN⟩ => ⟨2 * N, by omega, ?_⟩⟩⟩
-  rintro y w rfl r
-  rw [smul_smul] at hN
-  generalize m • H = K at *
-  obtain ⟨c, c0, hc⟩ : ∃ c ≠ 0, ∀ θ ∈ theta L K, ∀ n : ℕ,
-      normalisedValue H' (fun v => exp (q v) * cjs s θ v) (n • w) = c ^ (n * n) * s (normalisedValue K θ (n • y)) := by
-    obtain ⟨c, c0, hc⟩ := r _ a.pol
-    have k : ∀ (K : Matrix J J ℂ) θ (n : ℕ) y, normalisedValue K θ (n • y) = normalisedValue K 1 y ^ (n * n) * θ ((n : ℂ) • y) := fun K θ n y => by
-      simp only [normalisedValue, Pi.one_apply, mul_one, ← exp_nat_mul, Nat.cast_smul_eq_nsmul, herm_nsmul_left, herm_nsmul_right]
-      congr 2; push_cast; ring
-    have : s (normalisedValue K 1 y) ≠ 0 := by simp [normalisedValue]
-    refine ⟨normalisedValue H' 1 w * exp (q w) * s c / s (normalisedValue K 1 y), by simp [normalisedValue, c0], fun θ hθ n => ?_⟩
-    rw [k, k, q2, sq, ← Nat.cast_mul, exp_nat_mul, cjs, conjugateVector_smul, map_natCast, hc.nsmul a n θ hθ]
-    simp only [map_mul, map_pow, mul_pow, div_pow]; field_simp
-  have k : ∀ n, c ^ ((n + N * (2 * N)) * (n + N * (2 * N))) = c ^ (n * n) := fun n => by
-    obtain ⟨η, hη, e⟩ := a.pol.exists_ne_zero (n • y)
-    have := normalizedValue_add_smul_periodic (mem η hη) hN n
-    rw [hc η hη, hc η hη, normalizedValue_add_smul_periodic hη ((r.mem_iff h _).2 hN)] at this
-    exact mul_right_cancel₀ ((map_ne_zero s).2 (mul_ne_zero (exp_ne_zero _) e)) this
-  have : c ^ (2 * N * (2 * N)) = 1 := mul_left_cancel₀ c0 (by linear_combination k 1 - c * c ^ (2 * N * (2 * N)) * k 0)
-  rw [hc θ hθ, this, one_mul]
-
 end ArtinSoluble.Z.K.Recip

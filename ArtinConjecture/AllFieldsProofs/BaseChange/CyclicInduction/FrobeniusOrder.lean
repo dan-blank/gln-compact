@@ -29,9 +29,6 @@ theorem frob_pow {v : Place p} {w : Place p} {g φ : 𝔾 p} {k : ℕ} (hv : Fro
 theorem same_frob {u x : Place p} {g g' : 𝔾 p} (hu : FrobIs S u g') (hx : FrobIs S x g') (hg : FrobIs S x g) :
     FrobIs S u g := hu.iff.2 (hx.iff.1 hg)
 
-theorem frobIs_of_frob {v : Place p} {φ : 𝔾 p} (hv : v ∉ S) (hφ : v.IsFrob F.G φ) : FrobIs S v φ :=
-  ⟨hv, φ, hφ, by simp [one_mem]⟩
-
 theorem frobIs_mem {F' : Fld E} {v : Place p} {g : 𝔾 p} (h : FrobIs S v g) (hs : v.Split F.G F'.G) (hk : pKer S ≤ F'.G) :
     g ∈ F'.G := by
   obtain ⟨-, φ, hφ, hgk⟩ := h

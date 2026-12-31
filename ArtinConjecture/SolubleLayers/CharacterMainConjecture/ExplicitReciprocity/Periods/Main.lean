@@ -49,8 +49,6 @@ theorem isPeriod_iff : D.IsPeriod z (CompletedUnramifiedField p K) f x c ↔
   ⟨fun ⟨h, _, b, l, e, t⟩ => ⟨⟨f, h⟩, b, rfl, ReciprocityPeriods.hasTheta_iff.1 t, l.eq ▸ e⟩,
     fun ⟨g, b, h, t, e⟩ => h ▸ ⟨g.2, _, b, isLift_lift, e, ReciprocityPeriods.hasTheta_iff.2 t⟩⟩
 
-variable (K D) in
-theorem existsUnique_isLift (x : X) : ∃! ev, D.IsLift (CompletedUnramifiedField p K) x ev := ⟨_, isLift_lift, fun _ h => h.eq⟩
 variable (z) in
 theorem existsUnique_isPeriod (hf : f ∈ D.holIn (CompletedUnramifiedField p K)) (h : f x = 0) : ∃! c, D.IsPeriod z (CompletedUnramifiedField p K) f x c := by
   obtain ⟨b, e⟩ := (ReciprocityPeriods.mu_assoc z).dvd.trans ((G.thetaBdR_eq_zero_iff_xi_dvd _).1 ((theta_lift_eq (x := x) ⟨f, hf⟩).trans h))

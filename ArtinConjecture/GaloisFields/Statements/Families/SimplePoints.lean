@@ -8,14 +8,6 @@ namespace ArtinGalois.Fam
 open DworkFamily.St (Ql AbsGaloisRat Gal)
 variable {B : Base} {D : Datum B} {c : Coef B} {H : Type}
 
-def Cx.RkB (C : Cx D c H) (R : ℕ → ℕ) : Prop := ∀ n i, C.rk n i ≤ R i
-def Cx.PS (C : Cx D c H) (R : ℕ → ℕ) (i : ℕ) : Matrix (Fin (R i)) (Fin (R i)) (bS D c) :=
-  diagonal fun a => show ∀ n, LevelWeightDiamondAlgebra D c n from fun n => if a.val < C.rk n i then 1 else 0
-def Cx.dS (C : Cx D c H) (R : ℕ → ℕ) (i : ℕ) : Matrix (Fin (R (i + 1))) (Fin (R i)) (bS D c) := fun a b =>
-  show ∀ n, LevelWeightDiamondAlgebra D c n from fun n => if h : a.val < C.rk n (i + 1) ∧ b.val < C.rk n i then C.d n i ⟨a, h.1⟩ ⟨b, h.2⟩ else 0
-def Cx.tS (C : Cx D c H) (R : ℕ → ℕ) (t : bT D c) (i : ℕ) : Matrix (Fin (R i)) (Fin (R i)) (bS D c) := fun a b =>
-  show ∀ n, LevelWeightDiamondAlgebra D c n from fun n => if h : a.val < C.rk n i ∧ b.val < C.rk n i then C.opT n (t.at n) i ⟨a, h.1⟩ ⟨b, h.2⟩ else 0
-
 structure MatrixComplex (B Z : Type) [CommRing B] [CommRing Z] where
   rk : ℕ → ℕ
   P : ∀ i, Matrix (Fin (rk i)) (Fin (rk i)) B
@@ -248,8 +240,6 @@ def FamilyRecognition : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B) (H : T
 
 def OccurrenceClosedStatement : Prop := MatrixComplexFactorLocusClosed
 def OccurringPointsClosedOfGeneral : Prop := MatrixComplexFactorLocusClosed → OccurringPointsClosed
-def SimplePointLiftingStatement : Prop := SimplePointLifting
-def EtaleFamilyOfLifting : Prop := SimplePointLifting → SimplePointEtaleOverBase
 def SimplePointFamilyImplication : Prop := OccurringPointsClosed → SimplePointEtaleOverBase → SimplePointIdealCorollary
 def RecognitionOfClosedPoints : Prop := OccurringPointsClosed → SimplePointEtaleOverBase → SimplePointIdealCorollary → FamilyRecognition
 end ArtinGalois.Fam

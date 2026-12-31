@@ -20,11 +20,6 @@ theorem L.Nodes.descentsToralLevelZero₂ : ArtinGalois.Fam.DescentsToralLevelZe
   chain% [
     ArtinSoluble.L.Nodes.MoreF.Fam_FFin_automorphicInputsUnconditional, ArtinSoluble.X.Fr.TowLev.smo, ArtinSoluble.X.d8.X2_holds, ArtinSoluble.X.d9.CenParC_holds,
     ArtinGalois.CuspidalCohomologyInputs.cuspidalCohomologyInputsAll_holds, ArtinGalois.Fam.FAsmB.basicConclusionOfAutomorphicInputs_holds, ArtinSoluble.X.Fr.exists_isL]
-theorem L.Nodes.apiTower : ArtinGalois.Fam.BaseChangeTowerProperties := by
-  have isL : ∃ ar ε r, LocalCorrespondence.IsLocalLanglandsData ar ε r := RegularReciprocity.LocalGlobal₂.locSan.1.2.2.1
-  chain% [
-    ArtinSoluble.L.Nodes.MoreF.Fam_FFin_automorphicInputsUnconditional, ArtinSoluble.X.Fr.TowLev.smo, ArtinSoluble.X.d8.X2_holds, ArtinGalois.CuspidalCohomologyInputs.cuspidalCohomologyInputsAll_holds,
-    ArtinGalois.Fam.towerImplication_holds, ArtinSoluble.X.Fr.exists_isL]
 theorem L.Nodes.MoreF.all : ArtinGalois.Fam.AutomorphicInputs ∧ ArtinGalois.Fam.CoefficientRingProperties ∧ ArtinGalois.Fam.WeightRingProperties ∧ ArtinGalois.Fam.TwistedFormsAreAnchors := by
   have isL : ∃ ar ε r, LocalCorrespondence.IsLocalLanglandsData ar ε r := RegularReciprocity.LocalGlobal₂.locSan.1.2.2.1
   chain% [

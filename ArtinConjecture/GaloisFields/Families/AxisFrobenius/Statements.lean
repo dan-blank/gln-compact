@@ -9,11 +9,6 @@ open DworkFamily.St (Fld Qb Zb Ql AbsGaloisRat Gal IsFrob)
 
 abbrev CompositumField₂ {B : Base} {D : Datum B} (A : F0 D) : Type := ↥(D.kF ⊔ A.M)
 
-def FrobPow : Prop := ∀ (B : Base) (D : Datum B) (A : F0 D),
-  ∀ᶠ w : RamanujanSelberg.Pl D.K in cofinite, ∀ P f, Lies P w → IsFrob D.K P f → A.ω f = -1 → ∀ bl : ArtinGalois.Fam.InertHeckePolyShape.Blk A f⁻¹,
-    ∃ d : ℕ, Odd d ∧ ∀ k, ∃ φ, IsFrob (D.kF ⊔ A.M) ((A.t (bl.x k))⁻¹ • P) φ ∧
-      A.xi ((A.t (bl.x k))⁻¹ * f ^ (-2 : ℤ) * A.t (bl.x k)) = A.xi φ ^ (-(d : ℤ))
-
 def HeckeFrob : Prop := ∀ [CanP], AutomorphicInputs → ArtinGalois.Fam.DescentsExistUnique.WtPsi → ∀ (B : Base) (D : Datum B) (A : F0 D) (c : Coef B),
   InHecke2 → CoefficientRingProperties → WeightRingProperties → AxisWeightMapUnique → A.ValIn c →
   ∀ (η : A.Wax →* (Ql B.p)ˣ) (τ0 : D.F →+* Ql B.p), A.Ari η → Shape A η τ0 →
@@ -38,5 +33,4 @@ def OrdAt2 : Prop := ∀ (p : ℕ) [Fact p.Prime] (σ : Qb →+* Ql p) (E : Subf
       v (σ ((α : k) : Qb)) = (if Q'.under (𝓞 k) = Q.under (𝓞 k) then (h : ℤ) else 0) ∧
       v (σ (c ((α : k) : Qb))) = (if Q'.under (𝓞 k) = (c⁻¹ • Q).under (𝓞 k) then (h : ℤ) else 0)
 
-def ValuationOfFrobeniusPower : Prop := FrobPow → HeckeFrob → PrimesApart → OrdAt2 → ArtinGalois.Fam.BlockValuations.CharacterValuationAtAlmostAllPlaces
 end ArtinGalois.Fam.FrobeniusPowerValuation

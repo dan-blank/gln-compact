@@ -24,7 +24,6 @@ def el (I : Ideal R) : AddSubgroup (El n R) where
   add_mem' a b := ⟨fun i k => I.add_mem (a.1 i k) (b.1 i k), fun j => I.add_mem (a.2 j) (b.2 j)⟩
   neg_mem' a := ⟨fun i k => I.neg_mem (a.1 i k), fun j => I.neg_mem (a.2 j)⟩
 
-theorem mem_idealElements_iff : z ∈ el I ↔ (∀ i k, z.y i k ∈ I) ∧ ∀ j, z.e j ∈ I := .rfl
 theorem idealElements_mono (l : I ≤ J) (a : z ∈ el I) : z ∈ el J := ⟨fun i k => l (a.1 i k), fun j => l (a.2 j)⟩
 theorem mem_idealElements_bot : z ∈ el ⊥ ↔ z = 0 := ⟨fun a => El.ext (Matrix.ext a.1) (funext a.2), fun e => e ▸ zero_mem _⟩
 theorem mem_el_comap_iff {I : Ideal R'} : z ∈ el (I.comap f) ↔ z.map f ∈ el I := .rfl

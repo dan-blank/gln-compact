@@ -76,9 +76,6 @@ theorem sl_sub (h : (den G t).det ≠ 0) (h' : (den H t).det ≠ 0) : sl G t - s
     Matrix.one_mul, Matrix.mul_assoc] at k ⊢
   linear_combination (norm := abel) -k
 
-theorem gauge_eq (d : W → K) (A : Matrix W W K) : gauge d A = diagonal d * A * diagonal d⁻¹ := by
-  ext; simp [gauge, div_eq_mul_inv]
-
 theorem sl_gauge {d : W → K} (hd : ∀ y, d y ≠ 0) :
     (den (gauge (Sum.elim 1 d) G) t).det = (den G t).det ∧ sl (gauge (Sum.elim 1 d) G) t = sl G t := by
   have e : diagonal d * diagonal d⁻¹ = 1 := by simp [hd]

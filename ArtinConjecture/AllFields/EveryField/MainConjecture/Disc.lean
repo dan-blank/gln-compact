@@ -1,5 +1,4 @@
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Removal
-import ArtinConjecture.AllFields.GaloisPoints.FramedLifting
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Descent.Main02
 noncomputable section 
 namespace ArtinAllFields.EF.MC

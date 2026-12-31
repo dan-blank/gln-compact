@@ -22,10 +22,6 @@ theorem eIdx_spec (a : ZMod p) : d6.c (d8.s (eIdx d8 a)) = a := by
   unfold eIdx
   exact (Equiv.ofBijective (fun x : Fin p => d6.c (d8.s x)) idx_bij).apply_symm_apply a
 
-theorem eIdx_c (z : Fin p) : eIdx d8 (d6.c (d8.s z)) = z := by
-  unfold eIdx
-  exact (Equiv.ofBijective _ _).symm_apply_apply z
-
 theorem one_comp' (f : Qb →+* Ql p) : ((1 : Γ p) : Ql p →+* Ql p).comp f = f := RingHom.ext fun _ => rfl
 
 theorem sigma0_ex : ∃ σ0 : Qb →+* Ql p, Ind σ0 d3.v0 ∧ ∀ z ∈ d2.E, σ0 z = d3.j z := by

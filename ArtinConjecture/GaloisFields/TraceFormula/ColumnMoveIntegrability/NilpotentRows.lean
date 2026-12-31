@@ -16,10 +16,6 @@ theorem apply_index_congr {n r j : ℕ} {K : Type*} (yk : QL.TYk n r j → K) (a
     (ha : a.val = a'.val) (hb : b.val = b'.val) : yk ⟨(a, b), h⟩ = yk ⟨(a', b'), h'⟩ := by
   obtain rfl := Fin.ext ha; obtain rfl := Fin.ext hb; rfl
 
-theorem yd_apply_congr_val {n r j : ℕ} {K : Type*} (yd : QL.TYd n r j → K) (a b a' b' : Fin (n - r)) (h h')
-    (ha : a.val = a'.val) (hb : b.val = b'.val) : yd ⟨(a, b), h⟩ = yd ⟨(a', b'), h'⟩ := by
-  obtain rfl := Fin.ext ha; obtain rfl := Fin.ext hb; rfl
-
 section
 variable {n r j : ℕ} (h2r : 2 * r < n) (hr0 : 0 < r) (hrj : r < j) (hjn : j < n) (hnj : n < j + r)
 include h2r hr0 hrj hjn hnj

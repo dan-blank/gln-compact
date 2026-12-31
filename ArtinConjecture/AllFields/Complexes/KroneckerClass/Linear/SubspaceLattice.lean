@@ -210,11 +210,6 @@ variable {P χ} {c : List (LVx E J) → Set (J → Af E) → A}
 
 theorem isDist_cube (h : (lin J P χ).IsCochain c) : IsDist (punct P) (cube o c) := .kuhn fun s _ => h.dist s trivial
 
-theorem cube_cob [Nonempty J] (h : (lin J P χ).IsCochain c) {U} (u : IsTest (univ.pi fun _ => punct P) U) :
-    cube o (fun s U => cob (c · U) s) U = 0 := by
-  simp only [← ArtinSoluble.Z.K.cob_apply, ← cube_rows_one P χ]
-  exact (geom J P χ).hasSym_cob ((geom J P χ).mem h) _ U (length_rows o 1) (iInf_kr_rows_eq_bot o 1) (u.mono (pi_punct P)) (gen_one P χ o ▸ u.3)
-
 theorem geom_cube_rows_eq_det_mul_cube {k} (h : (lin J P χ).IsCocycle k c) (γ : GL J E) {U} (u : IsTest (punct P) U) (s : U ⊆ (geom J P χ).gen (rows o γ)) :
     (geom J P χ).cu c (rows o γ) U = χ γ.det * cube o c (act P γ '' U) := by
   have := (compat J P χ).cube_twist γ ((geom J P χ).raw h) (length_rows o γ) u s

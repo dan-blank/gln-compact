@@ -37,12 +37,6 @@ include ty
 
 theorem IsType.isSchwartz_indicator₂ : IsSch .univ (Set.indicator J σ) := ⟨ty.smooth, .intro' ty.test.1 ty.test.isClopen.1 fun _ n => Set.indicator_of_notMem n _, Set.subset_univ _⟩
 
-theorem IsType.conj {g h} (a : g ∈ J) (b : h ∈ J) (x) : σ h * Set.indicator J σ (g⁻¹ * x * h⁻¹) * σ g = Set.indicator J σ x := by
-  obtain ⟨x, rfl⟩ : ∃ y, x = g * (y * h) := ⟨g⁻¹ * x * h⁻¹, by group⟩
-  by_cases c : x ∈ J
-  · simp [c, mul_mem a (mul_mem c b), ty.mul g a _ (mul_mem c b), ty.mul x c h b]
-  · simp [c, mul_mem_cancel_left a, mul_mem_cancel_right b]
-
 variable (cls : IsClassFn S la)
 include cls
 
@@ -74,46 +68,5 @@ theorem hasSum_mu [TopologicalSpace B] [DiscreteTopology B] {D : _ → A} {m : _
   rw [e m z]
   refine HasSum.congr_fun (hasSum_sum fun i _ => ?_) fun α => (muTest_eq ty cls x _ α).trans (e _ (mul_eq_zero_of_right _ ((isSetMeasure_ms_twist N u τ).dist α).empty))
   exact hasSum_map_of_fsum (familySum_linearMap (h _ (t i)) (.mulLeft Λ (c i))) (((smulAddHom R B).flip (b i)).comp ℓ) fun C fg => (cts C fg).imp fun n k a m => by simp [k a m]
-
-include X in
-theorem isVec_muTest (cond : Cond N 𝔰 u M la) (lin : ∀ (z : Z2 p) a, ℓ (algebraMap _ Λ (toW ((z : PadicAlgCl p) : ℂ_[p])) • a) = j z * ℓ a) (fg : C.FG) :
-    IsVec τ S M C j J σ (muTest τ J σ la ℓ) := by
-  have I := isSetMeasure_ms_twist N u τ
-  have terms (x) : ∃ (ι : Type) (_ : Fintype ι) (c : ι → _ → A) (b : ι → B), (∀ i, TendsToZeroInFinite Λ cofinite (c i)) ∧ ∀ a α, muTest τ J σ la ℓ x a α = ∑ i, ℓ (a * c i α) • b i := by
-    obtain ⟨ι, _, U, c, b, t, e⟩ := exists_terms (𝔰 := 𝔰) ℓ ty cls x
-    refine ⟨ι, inferInstance, _, b, fun i => (I.tendsToZeroCofinite (t i)).const_mul (c i), fun a α => ?_⟩
-    rw [muTest_eq ty cls, e _ (mul_eq_zero_of_right _ (I.dist α).empty)]; simp only [mul_left_comm a]
-  choose ι _ c b nul e using terms
-  have small (x i) : (∀ᶠ n : ℕ in atTop, ∀ a ∈ maximalIdeal Λ ^ n • C, ∀ α, ℓ (a * c x i α) = 0) ∧ ∀ᶠ α in cofinite, ∀ a ∈ C, ℓ (a * c x i α) = 0 := by
-    obtain ⟨D, f, m, ev⟩ := (nul x i).both
-    obtain ⟨n, z⟩ := cts _ (fg.mul f)
-    have k {C D : Submodule Λ A} {a b} (h : a ∈ maximalIdeal Λ ^ n • C) (k : b ∈ D) : a * b ∈ maximalIdeal Λ ^ n • (C * D) :=
-      Submodule.smul_induction_on h (fun r hr a h => by rw [smul_mul_assoc]; exact Submodule.smul_mem_smul hr (Submodule.mul_mem_mul h k))
-        fun _ _ a b => by rw [add_mul]; exact add_mem a b
-    exact ⟨(eventually_ge_atTop n).mono fun _ le a h α => z _ (k (Submodule.smul_mono_left (Ideal.pow_le_pow_right le) h) (m α)),
-      (ev n).mono fun α h a m => z _ (by rw [mul_comm a, mul_comm C]; exact k h m)⟩
-  have sm (x) (z : Z2 p) (a α) : muTest τ J σ la ℓ x (algebraMap _ Λ (toW ((z : PadicAlgCl p) : ℂ_[p])) • a) α = j z • muTest τ J σ la ℓ x a α := by
-    simp only [e, smul_mul_assoc, lin, mul_smul, Finset.smul_sum]
-  refine ⟨?_, fun g m x => by unfold muTest; simp only [mul_div_right_comm, cond g m], fun x a _ b _ => funext fun α => ?_, fun x z a _ => funext (sm x z a),
-    fun x => (eventually_all.2 fun i => (small x i).1).exists.imp fun n h a m => funext fun α => by simp [e, h _ a m],
-    fun x => (eventually_all.2 fun i => (small x i).2).mono fun α h a m => by simp [e, h _ a m], fun g hg h hh x a _ β => ?_⟩
-  · exact classFn_translates X cls fun f (a : C) α => vectorValuedIntegral₂ (ms (τ.𝔟 u) (F u) 𝔰.s (psi 𝔰 τ.ψ u) · α) (thetaVectorIntegrand J σ ℓ fun g => f (dt N 𝔰 u g) * a)
-  · simp only [Pi.add_apply, e, add_mul, map_add, add_smul, Finset.sum_add_distrib]
-  let _ : TopologicalSpace B := ⊥
-  have _ : DiscreteTopology B := ⟨rfl⟩
-  have d := (I.dist β).map (.mulLeft a)
-  have := hasSum_mu (τ := τ) ty cls cts (D := fun α => mx Λ (F u) g⁻¹ h⁻¹ α β • (τ.ψ (dt N 𝔰 u (g⁻¹ * h⁻¹)) * a))
-    (m := fun U => a * ms (τ.𝔟 u) (F u) 𝔰.s (psi 𝔰 τ.ψ u) ((g⁻¹ * · * h⁻¹) ⁻¹' U) β) d.empty (fun U t => by
-      have := familySum_linearMap ((I.tendsToZeroCofinite t).smul (mx Λ (F u) g⁻¹ h⁻¹ · β)).fsum (.mulLeft Λ (psi 𝔰 τ.ψ u (g⁻¹ * h⁻¹).det * a))
-      simp only [mx, LinearMap.mulLeft_apply, mul_smul_comm, smul_mul_assoc] at this ⊢
-      rwa [fs_smul_ms_eq_det_inv_mul_ms_preimage _ _ (χ := psi 𝔰 τ.ψ u) (τ.unit u) t, mul_mul_mul_comm, Units.mul_inv, one_mul] at this) (x * dt N 𝔰 u (g⁻¹ * h⁻¹))
-  simp only [← WittRing.coe_alg, toWitt_coe₂] at sm
-  simp only [mx, sm] at this
-  rw [shift, inc_det, ← tsum_eq_finsum (L := .unconditional _) this.summable.finite_support_of_discreteTopology, this.tsum_eq, muTest_eq ty cls]
-  refine (vint_addMonoidHom_comp d (isSchwartz_mul_left_right (isSch_wgt ℓ ty.isSchwartz_indicator₂ (isLocallyConstant_div_det cls _)) g⁻¹ h⁻¹) (LinearMap.mulLeftRight R (σ h, σ g)).toAddMonoidHom).symm.trans (congrArg _ ?_)
-  ext y b
-  simp only [AddMonoidHom.comp_apply, wgt_eq_smul_indicator, LinearMap.toAddMonoidHom_coe, LinearMap.mulLeftRight_apply, mul_smul_comm, smul_mul_assoc, ty.conj hg hh]
-  refine congrArg (fun x => ℓ (la x * b) • _) ?_
-  simp only [map_mul, div_eq_div_iff_mul_eq_mul]; ac_rfl
 
 end ArtinAllFields.EF.Op.TestVectors₂

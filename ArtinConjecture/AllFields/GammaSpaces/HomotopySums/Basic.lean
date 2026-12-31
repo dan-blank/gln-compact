@@ -18,9 +18,6 @@ theorem stableHomologyEquivalences_iff_isIso_homology {X Y : I ⥤ GSp} (f : X �
     stableHomologyEquivalences p I f ↔ ∀ i n, IsIso ((H (ZMod p) n).map (f.app i)) :=
   forall_congr' fun i => isEqv_iff _ _
 
-theorem stableHomologyEquivalences_id (X : I ⥤ GSp) : stableHomologyEquivalences p I (𝟙 X) := (stableHomologyEquivalences_iff_isIso_homology _).2 fun i n => by
-  simp only [NatTrans.id_app, CategoryTheory.Functor.map_id]; infer_instance
-
 theorem stableHomologyEquivalences_comp {X Y Z : I ⥤ GSp} {f : X ⟶ Y} {g : Y ⟶ Z} (hf : stableHomologyEquivalences p I f) (hg : stableHomologyEquivalences p I g) :
     stableHomologyEquivalences p I (f ≫ g) := (stableHomologyEquivalences_iff_isIso_homology _).2 fun i n => by
   have := (stableHomologyEquivalences_iff_isIso_homology f).1 hf i n

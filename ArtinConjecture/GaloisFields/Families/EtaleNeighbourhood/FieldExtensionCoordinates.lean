@@ -71,22 +71,12 @@ theorem ExtensionCoordinates₂.coordVector_zero (j : C.J) {n : ℕ} : C.cv j (0
 theorem ExtensionCoordinates₂.coordVector_map (j : C.J) {n : ℕ} (x : Fin n → L) : C.cv j (fun a => ι (x a)) = C.φ j 1 • x := by
   funext a; simp [ExtensionCoordinates₂.cv, C.map, mul_comm]
 
-theorem ExtensionCoordinates₂.coordVector_map_smul (j : C.J) {n : ℕ} (c : L) (x : Fin n → L') : C.cv j (ι c • x) = c • C.cv j x := by
-  funext a; simp [ExtensionCoordinates₂.cv, C.smul]
-
 theorem ExtensionCoordinates₂.rec_vec {n : ℕ} (x : Fin n → L') : ∃ S : Finset C.J, x = ∑ j ∈ S, C.b j • (fun a => ι (C.cv j x a)) := by
   classical
   obtain ⟨S, hS⟩ := C.rc (Finset.univ.image x)
   refine ⟨S, funext fun a => ?_⟩
   rw [Finset.sum_apply]
   conv_lhs => rw [hS (x a) (Finset.mem_image_of_mem x (Finset.mem_univ a))]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  simp [ExtensionCoordinates₂.cv, mul_comm]
-
-theorem ExtensionCoordinates₂.rec_vec_of {n : ℕ} (x : Fin n → L') (S : Finset C.J) (hS : ∀ a, x a = ∑ j ∈ S, ι (C.φ j (x a)) * C.b j) :
-    x = ∑ j ∈ S, C.b j • (fun a => ι (C.cv j x a)) := by
-  funext a
-  rw [Finset.sum_apply, hS a]
   refine Finset.sum_congr rfl fun j _ => ?_
   simp [ExtensionCoordinates₂.cv, mul_comm]
 

@@ -103,10 +103,6 @@ variable (X : Side p K) (S : ℕ → Set (Pl K)) (x : StageRingProduct R →+* A
 theorem patch_linear (a b : StageRingProduct R) :
     (patch X S x 𝔅 𝒜).map (X := V) (Y := V') (fun i => a i • f i + b i • g i) = x a • (patch X S x 𝔅 𝒜).map f + x b • (patch X S x 𝔅 𝒜).map g :=
   Tot.pt_linear x (fun i : StageIndex₂ => chains X (S i.2) (𝔅 i) (𝒜 i.2)) f g a b
-theorem patch_congr (h : FactorsThroughGerm x) (e : ∀ᶠ i in StageUltrafilter₃, f i = g i) : (patch X S x 𝔅 𝒜).map f = (patch X S x 𝔅 𝒜).map g :=
-  h.map_congr (e.mono fun i e => congrArg (tot (chains X (S i.2) (𝔅 i) (𝒜 i.2))).map e)
-theorem patch_htpy (h : FactorsThroughGerm x) (e : ∀ᶠ i in StageUltrafilter₃, Nonempty (Homotopy (f i) (g i))) : ArtinAllFields.OperatorCalculus.Htpy ((patch X S x 𝔅 𝒜).map f) ((patch X S x 𝔅 𝒜).map g) :=
-  h.map_htpy (e.mono fun i e => tot_htpy (chains X (S i.2) (𝔅 i) (𝒜 i.2)) e)
 theorem patch_above {b : ℤ} (h : ∀ i, ∀ k > b, Limits.IsZero ((V i).X k)) : ∀ k > b, Subsingleton (((patch X S x 𝔅 𝒜).obj V).X k) := fun k l =>
   Tot.subsingleton_patF_obj_X_of_isZero x _ k fun i => isZero_tot (Φ := chains X (S i.2) (𝔅 i) (𝒜 i.2)) fun a c e =>
     (lt_or_ge b a).elim (fun m => Tot.isZero_obj (h i a m)) fun m => Tot.isZero_cx_X_of_pos _ (by omega)

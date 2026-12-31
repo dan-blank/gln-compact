@@ -19,9 +19,6 @@ theorem val_map (f : R →+* R') (a : ElementCoordinate n) (g : El n R) : a.val 
 theorem val_of (f : ElementCoordinate n → R) (a : ElementCoordinate n) : a.val (ElementCoordinate.of f) = f a := by
   cases a <;> simp [ElementCoordinate.val, ElementCoordinate.of]
 
-theorem elementCoord_of_val (g : El n R) : ElementCoordinate.of (fun a => a.val g) = g :=
-  El.ext (by ext i k; simp [ElementCoordinate.val, ElementCoordinate.of]) rfl
-
 theorem map_ECo_of_eq_of_comp (f : R →+* R') (a : ElementCoordinate n → R) : (ElementCoordinate.of a).map f = ElementCoordinate.of (f ∘ a) :=
   El.ext (by ext i k; by_cases h : i = k <;> simp [ElementCoordinate.of, Matrix.one_apply, h]) rfl
 

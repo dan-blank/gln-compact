@@ -1,4 +1,5 @@
-import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.CuspidalPoints
+import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.OccurrenceAndCuspidalPoints
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.WeightComparison
 import ArtinConjecture.GaloisFields.Families.LevelComparison.CoefficientStability
 import ArtinConjecture.GaloisFields.Families.CoefficientLattice.FinitelyGenerated
 import ArtinConjecture.GaloisFields.Families.FibreComparison.Dimension

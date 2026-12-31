@@ -71,8 +71,6 @@ theorem const {f} (h : D.IsMor E ⊤ f) : IsFam D E fun _ : T => f := map (f := 
   .intro hρ (tendsto_principal.1 tendsto_snd) (tendsto_principal.1 tendsto_snd) fun _ _ => by simpa using tendsto_const_nhds⟩ h
 theorem prod {f : T → X → Y} {g} (h : IsFam D E f) (k : IsFam D G g) : IsFam D (E.prod G) fun t x => (f t x, g t x) :=
   ⟨fun t => (h.mor t).prod (k.mor t), fun t ρ hρ => (h.close t ρ hρ).prod (k.close t ρ hρ)⟩
-theorem pi {f : T → X → J → Λ.B1.X} (h : ∀ j, IsFam D Λ.B1.D fun t x => f t x j) : IsFam D (LegDisc Λ J) f :=
-  ⟨fun t j => (h j).mor t 0, fun t ρ hρ j => (h j).close t ρ hρ 0⟩
 theorem isContFam [Nonempty Y] {f : T → X → Y} (h : IsFam D E f) : IsContFam (fun t => Hol.pull D E (f t)) (spec D) := fun t₀ V hV c s ε hε => by
   obtain ⟨ρ, hρ, H⟩ := exists_rad (eventually_ball hV c)
   filter_upwards [eventually_prod_principal_iff.1 (NormedAddGroup.tendsto_nhds_zero.1 ((h.close t₀ ρ hρ.2).tendsto (Hol.mem E s)) _ (half_pos hε))]
@@ -143,10 +141,7 @@ theorem IsContFam.comp {R S T' : Type} [CommRing R] [Algebra ℂ_[p] R] [CommRin
     {ρ : T → R →ₐ[ℂ_[p]] S} (h : IsContFam ρ Z) {f : T' → T} (hf : Continuous f) : IsContFam (fun t => ρ (f t)) Z :=
   fun t V hV c s ε hε => (hf.tendsto t).eventually (h (f t) V hV c s ε hε)
 theorem isContFam_actE : IsContFam (dilationPullback Λ) (spec _) := (IsFam.smul continuous_id Disc.isMor_id).isContFam
-theorem isContFam_legDiscAction : IsContFam (rhoP Λ J) (spec _) := (IsFam.legGrp Disc.isMor_id).isContFam
 theorem isContFam_matrixLegDiscAction : IsContFam (rhoL Λ N) (spec _) := ((IsFam.const Disc.isMor_fst).prod (.legGrp Disc.isMor_snd)).isContFam
-theorem isContFam_actP : IsContFam (fun u : J → Kˣ => monomialPullback Λ u 1) (spec _) := ((isContFam_legDiscAction (Λ := Λ) (J := J)).comp LegGrp.isClosedEmbedding_inl.continuous :)
-theorem isContFam_actLegFactor : IsContFam (fun u : LegIndex F N → Kˣ => actLegFactor Λ u 1) (spec _) := ((isContFam_matrixLegDiscAction (Λ := Λ) (N := N)).comp LegGrp.isClosedEmbedding_inl.continuous :)
 section
 variable {g h : T → GL (Fin N) K} (hg : Continuous g) (hh : Continuous h)
 include hg hh
@@ -186,5 +181,4 @@ theorem openIn_apart (J : Type) [Fintype J] : OpenIn (Apart Λ J) (spec _) := by
   filter_upwards [this, eventually_all.2 fun j => (Pt.continuous_val _).continuousAt.eventually_ne (hx.1.2 j)] with y a b m
   exact mem_apart_iff.2 ⟨⟨m, b⟩, fun i j ne k hk => a i j ne k (mem_closedBall_zero_iff.2 hk) m⟩
 theorem isSpace_apart : IsSpace (Apart Λ J) := (isSpace_spec _).openIn (openIn_apart J)
-theorem isSpace_legged : IsSpace (NonzeroLegsLocus Λ J) := (isSpace_spec _).openIn (openIn_legged J)
 end ArtinSoluble.L.BerkovichSpaces

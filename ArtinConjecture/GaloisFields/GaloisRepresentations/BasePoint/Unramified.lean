@@ -8,19 +8,6 @@ noncomputable section
 
 namespace ArtinGaloisProofs.InducedUnramifiedAwayFromP
 
-theorem conj_sq (a : ℚ) (g s : AbsGaloisRat) (hg : g (ArtinGalois.Data.sq a) = ArtinGalois.Data.sq a) : (s⁻¹ * g * s) (ArtinGalois.Data.sq a) = ArtinGalois.Data.sq a := by
-  have h2 : ∀ t : AbsGaloisRat, t (ArtinGalois.Data.sq a) = ArtinGalois.Data.sq a ∨ t (ArtinGalois.Data.sq a) = -(ArtinGalois.Data.sq a) := fun t => by
-    refine sq_eq_sq_iff_eq_or_eq_neg.mp ?_
-    have e : ArtinGalois.Data.sq a ^ 2 = algebraMap ℚ Qb a :=
-      Classical.choose_spec (IsAlgClosed.exists_pow_nat_eq (algebraMap ℚ Qb a) two_pos)
-    rw [← map_pow, e]
-    exact t.commutes a
-  have e1 : s⁻¹ (s (ArtinGalois.Data.sq a)) = ArtinGalois.Data.sq a := by
-    rw [← AlgEquiv.mul_apply, inv_mul_cancel, AlgEquiv.one_apply]
-  have e2 : g (s (ArtinGalois.Data.sq a)) = s (ArtinGalois.Data.sq a) := by
-    rcases h2 s with h | h <;> simp [h, hg]
-  rw [AlgEquiv.mul_apply, AlgEquiv.mul_apply, e2, e1]
-
 theorem quad_one_iff (a : ℚ) (g : AbsGaloisRat) : quad a g = 1 ↔ g (ArtinGalois.Data.sq a) = ArtinGalois.Data.sq a := by
   unfold quad
   split_ifs with h <;> simp [h]

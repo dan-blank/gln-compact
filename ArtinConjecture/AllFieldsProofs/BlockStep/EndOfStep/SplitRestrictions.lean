@@ -43,9 +43,6 @@ theorem discRestriction_comp (𝔡 : Disc C 𝔯 𝔒) (B : Blk n M C.D.K) (y : 
 abbrev stageRestriction (𝔡 : Disc C 𝔯 𝔒) (B : Blk n M C.D.K) (y : Datum (n + 1) (StageRingProduct 𝔯.R) C.S) (π : Tower M C.D.K 𝔯.R) {𝔈 𝔈' : Set Bool} (h : 𝔈 ⊆ 𝔈') (i : StageIndex₂) :=
   (totMap (chainsRestrict C.D.X (C.D.lev C.S i.2) (parRel C.D.X (C.D.lev C.S i.2) (C.D.stageCharacter₂ (𝔡.w.datum y) i) (up B)) (allow_le (n := n) C.D.X (C.D.lev C.S i.2) h))).app (𝔡.test π i)
 
-theorem discRestriction_f_eq_tensor_stageRestriction (𝔡 : Disc C 𝔯 𝔒) (B : Blk n M C.D.K) (y : Datum (n + 1) (StageRingProduct 𝔯.R) C.S) (π : Tower M C.D.K 𝔯.R) {𝔈 𝔈' : Set Bool} (h : 𝔈 ⊆ 𝔈') (k : ℤ) :
-    (discComplexRestriction 𝔡 B y π h).f k = (ArtinAllFields.OperatorCalculus.tens (𝔡.g.comp 𝔡.w.rings.x)).F.map (ArtinAllFields.OperatorCalculus.piMod.map fun i => (stageRestriction 𝔡 B y π h i).f k) := rfl
-
 theorem stageRestriction_comp (𝔡 : Disc C 𝔯 𝔒) (B : Blk n M C.D.K) (y : Datum (n + 1) (StageRingProduct 𝔯.R) C.S) (π : Tower M C.D.K 𝔯.R) {𝔈 𝔈' 𝔈'' : Set Bool}
     (h : 𝔈 ⊆ 𝔈') (h' : 𝔈' ⊆ 𝔈'') (i : StageIndex₂) : stageRestriction 𝔡 B y π h' i ≫ stageRestriction 𝔡 B y π h i = stageRestriction 𝔡 B y π (h.trans h') i := by
   rw [← NatTrans.comp_app, ← totMap_comp, chainsRestrict_comp]

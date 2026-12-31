@@ -50,12 +50,6 @@ def beta : w.adicCompletion k →+* (conjOf w).adicCompletion k where
 
 def e : RamanujanSelberg.Ad k := 1 - d w 1 - c (d w 1)
 
-include hc in
-theorem c_e : c (e c w) = e c w := by
-  unfold e
-  rw [map_sub, map_sub, map_one, c_invol c hc]
-  abel
-
 variable {N : ℕ}
 def ConjugateComponentMatrix (y : GL (Fin N) (w.adicCompletion k)) : Matrix (Fin N) (Fin N) (RamanujanSelberg.Ad k) :=
   Matrix.of fun i j => d w (y.val i j) + c (d w ((y⁻¹).val i j)) + if i = j then e c w else 0

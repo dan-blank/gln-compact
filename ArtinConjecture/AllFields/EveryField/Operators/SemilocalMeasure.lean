@@ -1,5 +1,4 @@
 import ArtinConjecture.AllFields.EveryField.Operators.Local
-import ArtinConjecture.AllFieldsProofs.Operators.BoundaryPoint.ResiduallyTrivialCharacter
 import ArtinConjecture.AllFieldsProofs.Operators.KappaProduct.LocalKappaProduct
 import ArtinConjecture.AllFieldsProofs.Operators.BoundaryMeasure.Measure
 import ArtinConjecture.AllFieldsProofs.Operators.WildBoundarySums.Basic
@@ -20,11 +19,6 @@ variable {p : ℕ} [Fact p.Prime] {𝔈 : Curve p} {k : Type} [Field k] [NumberF
 
 section
 variable {L : ArtinSoluble.L.PField p} [FiniteDimensional ℚ_[p] L]
-
-theorem exists_bd (χ : Lˣ →* Λˣ) (one : ∀ u : Lˣ, ‖u.val‖ = 1 → (χ u).val - 1 ∈ maximalIdeal Λ) (nil : IsNilpotent (p : A))
-    (ker : ∀ u : Lˣ, ‖u.val‖ = 1 → ArtinSoluble.L.Vec.logNorm u.val = 0 → IsNilpotent (algebraMap Λ A (χ u) - 1))
-    (unit : ∃ u : Lˣ, ‖u.val‖ = 1 ∧ IsUnit (algebraMap Λ A (χ u) - 1)) : ∃ 𝔟 : Bd Λ A L, ∀ u : Lˣ, ‖u.val‖ = 1 → 𝔟.char u = algebraMap Λ A (χ u) :=
-  ArtinAllFieldsProofs.ResiduallyTrivialBoundaryPoint.exists_bd χ one nil ker unit
 
 theorem Bd.mu_act (𝔟 : Bd Λ A L) (F : Model 𝔈 L) (s) {χ : Lˣ →* Aˣ} (hχ : ∀ u : Lˣ, ‖u.val‖ = 1 → χ u = 𝔟.char u) {f : GL (Fin N) L → A} (hf : ArtinSoluble.L.Loc.IsCc f)
     (g h : GL (Fin N) L) (β) : FSum Λ (fun α => algebraMap _ Λ (toW ((𝔈.mat (F.mulMat g.1 h.1) α β : PadicAlgCl p) : ℂ_[p])) • 𝔟.mu F s χ f α)

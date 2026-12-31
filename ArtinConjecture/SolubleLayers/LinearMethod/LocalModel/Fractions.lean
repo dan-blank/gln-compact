@@ -138,22 +138,6 @@ theorem dfrac_ne_zero (hP : P ≠ 0) {a : V} (hΨ : Ψ a ≠ 0) (hg : g (v a) �
       rw [← h.dfrac_pderiv, ← h.mul_dfrac _ (h.zeros.mem i), z]; simpa using RF.mul_smul' (h.isFin P) (h.zeros.mem i) 0)
     rw [e, MvPolynomial.C_apply, dfrac_monomial] at z
     exact hP (e.trans (by simpa [RF.ne_zero h hΨ hg] using z))
-theorem tendsto_dfrac {S : Type} {l : Filter S} {u : κ → X → ℂ_[p]} (hu : ∀ j, u j ∈ D.hol)
-    (h1 : ∀ j a, Ψ a ≠ 0 → ‖u j (v a)‖ = 1) {n : S → κ → ℤ} (hn : ∀ j, ∀ d : ℕ, 0 < d → ∀ᶠ s in l, (d : ℤ) ∣ n s j) :
-    Tendsto (fun s => D.dfrac f v Ψ ((∏ j, u j ^ n s j) * g) P) l (𝓝 (D.dfrac f v Ψ g P)) := by
-  induction P using MvPolynomial.induction_on' with
-  | add _ _ a b => simpa only [map_add] using a.add b
-  | monomial m c =>
-    simp only [dfrac_monomial]
-    refine .const_smul (Metric.tendsto_nhds.2 fun ε hε => ?_) _
-    obtain ⟨δ, δ0, δ1⟩ := exists_pos_mul_lt hε ‖D.rationalFractionSymbol (fun i => f i ^ (m i + 1)) v Ψ g‖
-    obtain ⟨c, c0, c1⟩ := NormedField.exists_norm_lt ℂ_[p] (lt_min one_pos δ0)
-    rw [lt_min_iff] at c1
-    choose N N0 H using fun j => RF.zpow_near (RF.isRationalFractionData_pow h m) (hu j) (h1 j) c0 c1.1
-    filter_upwards [eventually_all.2 fun j => hn j _ (N0 j)] with s hs
-    refine ((prod_mem (t := .univ) fun j _ => H j _ (hs j)).2 g h.rat).trans_lt (lt_of_le_of_lt ?_ δ1)
-    rw [_root_.mul_comm]; exact mul_le_mul_of_nonneg_left c1.2.le (norm_nonneg _)
-
 open MvPolynomial in
 theorem exists_change {A B : Matrix ι ι ℂ_[p]} {f' : ι → X → ℂ_[p]} (z : D.IsZeros f' v) (hA : ∀ i, ∑ j, A i j • f j = f' i)
     (hB : ∀ i, ∑ j, B i j • f' j = f i) : ∃ Q, A.det • D.dfrac f' v Ψ g P = D.dfrac f v Ψ g Q ∧ Q.coeff 0 = P.coeff 0 := by

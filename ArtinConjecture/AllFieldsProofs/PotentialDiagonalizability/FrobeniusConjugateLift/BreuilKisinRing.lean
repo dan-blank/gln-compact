@@ -27,11 +27,6 @@ theorem breuilKisinCoeffSubmodule_mul {K E : PadicCoeffField p} {u : Fl p} (hu :
   exact (Subalgebra.mem_toSubmodule _).2
     (mul_mem ((Subalgebra.mem_toSubmodule _).1 hr) ((Subalgebra.mem_toSubmodule _).1 hs))
 
-theorem breuilKisinCoeffSubmodule_one {K E : PadicCoeffField p} {u : Fl p} (hu : BreuilKisin.Un K u) : (1 : IntegersTensorAinf E) ∈ BreuilKisinCoeffSubmodule K E u := by
-  obtain ⟨S, hS⟩ := exists_subring_eq_breuilKisinRing hu
-  rw [← BreuilKisin.E.SO_eq S hS]
-  exact (Subalgebra.mem_toSubmodule _).2 (one_mem _)
-
 theorem breuilKisinCoeffSubmodule_phi {K E : PadicCoeffField p} {u : Fl p} (hu : BreuilKisin.Un K u) {r : IntegersTensorAinf E} (hr : r ∈ BreuilKisinCoeffSubmodule K E u) :
     coeffTensorMap (OE E) φA r ∈ BreuilKisinCoeffSubmodule K E u :=
   BreuilKisin.E.cmap_mem_breuilKisinCoeffSubmodule φA (fun _ ha =>

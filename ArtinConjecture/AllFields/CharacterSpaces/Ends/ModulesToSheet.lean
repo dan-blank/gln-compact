@@ -56,6 +56,4 @@ theorem Ends.PartI.theory {D : Ends E O} (P : D.PartI) : D.theory.ComplexesTheor
 theorem Ends.PartI.gives {D : Ends E O} (P : D.PartI) : D.Gives D.theory :=
   ⟨fun hS _ _ _ _ _ _ hx => AdicCompletionLimits.T_eq (P.atLevel hS _) hx, fun hS _ _ _ _ _ _ hx _ => AdicCompletionLimits.hecke_eq (P.atLevel hS _) hx⟩
 
-theorem Ends.PartI.exists_theory {D : Ends E O} (h : D.PartI) : ∃ Th : Theory E O, Th.ComplexesTheorems ∧ D.Gives Th := ⟨_, h.theory, h.gives⟩
-
 end ArtinAllFields

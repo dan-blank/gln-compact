@@ -18,7 +18,4 @@ structure SliceFamilyLaws (X : Slice D) : Prop where
   δ_axis : ∀ q : Marked p, q.w ∈ D.R → q.IsOver D.K → X.δ q - 1 ∈ X.𝔓
   δ_pow : ∀ q : Marked p, q.w ∈ D.R → q.IsOver D.K → X.δ q ^ p ^ X.n = 1
 
-def Truth (X : Slice D) : Prop := ∀ t b S, D.IsModulus S → Associated (mapCoeff _ (Ideal.Quotient.mk X.𝔓) (X.Θ t b S))
-    ((D.univ X.V b S).SelmerDeterminant (Iwasawa X.Λbar (Cl D.K.toSubgroup S)) (D.side t) S)
-
 end ArtinSoluble.Main

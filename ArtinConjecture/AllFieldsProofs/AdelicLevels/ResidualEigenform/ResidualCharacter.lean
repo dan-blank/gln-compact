@@ -35,13 +35,6 @@ theorem conjRationalPoint_apply (g : FiniteAdelicUnitaryGroup₃ k (UnitaryBaseC
 theorem dlt_mul_right_eq_conj (g u : FiniteAdelicUnitaryGroup₃ k (UnitaryBaseChange.MatrixAlgebraWithInvolution₂ n k)) (δ : UnitarySubgroupOfUnits (UnitaryBaseChange.MatrixAlgebraWithInvolution₂ n k)) : dlt (g * u) δ = u⁻¹ * dlt g δ * u := by
   simp only [conjRationalPoint_apply]; group
 
-theorem conjRationalPoint_mul_of_commute {γ δ : UnitarySubgroupOfUnits (UnitaryBaseChange.MatrixAlgebraWithInvolution₂ n k)} (h : γ * δ = δ * γ) (g : FiniteAdelicUnitaryGroup₃ k (UnitaryBaseChange.MatrixAlgebraWithInvolution₂ n k)) : dlt (rationalUnitaryInclusion γ * g) δ = dlt g δ := by
-  have e : rationalUnitaryInclusion γ * rationalUnitaryInclusion δ = (rationalUnitaryInclusion δ * rationalUnitaryInclusion γ : FiniteAdelicUnitaryGroup₃ k (UnitaryBaseChange.MatrixAlgebraWithInvolution₂ n k)) := by rw [← map_mul, ← map_mul, h]
-  simp only [conjRationalPoint_apply]
-  rw [mul_inv_rev]
-  calc g⁻¹ * (rationalUnitaryInclusion γ)⁻¹ * rationalUnitaryInclusion δ * (rationalUnitaryInclusion γ * g) = g⁻¹ * ((rationalUnitaryInclusion γ)⁻¹ * (rationalUnitaryInclusion δ * rationalUnitaryInclusion γ)) * g := by group
-    _ = g⁻¹ * rationalUnitaryInclusion δ * g := by rw [← e, inv_mul_cancel_left]
-
 namespace PGroupSetting
 
 variable (A : PGroupSetting Z p κ W₀ P w₁ ξ Δ g₀)
@@ -202,10 +195,6 @@ theorem YS_mul_of_mem_LH {g u : FiniteAdelicUnitaryGroup₃ k (UnitaryBaseChange
   rw [dlt_mul_right_eq_conj, map_mul, map_mul, map_inv, ← ha]
   convert this using 1
   group
-
-theorem YS_ratU_mul_iff_of_centralizer {γ : UnitarySubgroupOfUnits (UnitaryBaseChange.MatrixAlgebraWithInvolution₂ n k)} (hγ : ∀ δ ∈ Δ, γ * δ = δ * γ) {g : FiniteAdelicUnitaryGroup₃ k (UnitaryBaseChange.MatrixAlgebraWithInvolution₂ n k)} :
-    A.IsFixedByPGroup (rationalUnitaryInclusion γ * g) ↔ A.IsFixedByPGroup g := by
-  simp only [IsFixedByPGroup, fun δ : Δ => conjRationalPoint_mul_of_commute (hγ δ.1 δ.2) g]
 
 theorem commute_of_isFixedByPGroup {γ : UnitarySubgroupOfUnits (UnitaryBaseChange.MatrixAlgebraWithInvolution₂ n k)} {g : FiniteAdelicUnitaryGroup₃ k (UnitaryBaseChange.MatrixAlgebraWithInvolution₂ n k)} (hg : A.IsFixedByPGroup g) (hg' : A.IsFixedByPGroup (rationalUnitaryInclusion γ * g)) :
     ∀ δ ∈ Δ, γ * δ = δ * γ := by

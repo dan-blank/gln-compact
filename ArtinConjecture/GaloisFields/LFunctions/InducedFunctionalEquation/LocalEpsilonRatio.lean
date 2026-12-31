@@ -114,8 +114,6 @@ def forgetN (V : WD x n) : WD x n where
 theorem monodromyInvariants_forgetMonodromy (V : WD x n) : (forgetN V).inertiaInvariantsKerMonodromy = V.inv := by
   simp [WD.inertiaInvariantsKerMonodromy, WD.inv, forgetN]
 
-theorem forgetN_inv (V : WD x n) : (forgetN V).inv = V.inv := rfl
-
 theorem forgetN_ind {k m : ℕ} {y : Fin k → LocalCorrespondence.LF} {e : ∀ i, LocalCorrespondence.Ext x (y i)} {V : ∀ i, WD (y i) m} {U : WD x n}
     (h : WD.IsInd e V U) : WD.IsInd e (fun i => forgetN (V i)) (forgetN U) := by
   obtain ⟨hn, j, hj, hj2⟩ := h

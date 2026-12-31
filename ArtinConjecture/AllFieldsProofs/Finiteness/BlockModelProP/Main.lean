@@ -79,9 +79,6 @@ def oneTmul (M : ModuleCat.{0} A) :
       rw [← TensorProduct.smul_tmul, TensorProduct.smul_tmul']
       congr 1 }
 
-theorem oneTmul_apply (M : ModuleCat.{0} A) (x : M) :
-    (oneTmul M).hom x = ((1 : ResidueField A) ⊗ₜ[A] x : TensorProduct A (ResidueField A) M) := rfl
-
 def residueFibreComplex (Y0 : ArtinAllFields.OperatorCalculus.Cx A) : ArtinAllFields.OperatorCalculus.Cx A :=
   ((ModuleCat.restrictScalars (residue A)).mapHomologicalComplex _).obj ((ArtinAllFields.OperatorCalculus.tens (residue A)).cx.obj Y0)
 
@@ -227,9 +224,6 @@ end perm2
 
 section perm3
 variable (A : Type) [CommRing A] {G : Type} [Group G] (H : Subgroup G) [H.Normal]
-
-theorem rmul_single (q x : G ⧸ H) (c : A) : (rmul A H q).hom (MonoidAlgebra.single x c) = MonoidAlgebra.single (x * q) c := by
-  simp [rmul, MonoidAlgebra.single_mul_single]
 
 theorem incl_rel (q : G ⧸ H) : incl A H q ≫ relMap A H = rmul A H q - 𝟙 _ := by
   ext x : 2

@@ -108,9 +108,6 @@ def tM (s : Bool) (𝒱 : Weight N) (χ : Kˣ →ₜ* ℂ_[p]ˣ) (Φ : GL (Fin N
 def t (s : Bool) (𝒱 : Weight N) (χ : Kˣ →ₜ* ℂ_[p]ˣ) (Φ : GL (Fin N) K → ℂ_[p]) (a : Pole p (F.Idx N)) : 𝒱.End K ℂ_[p] :=
   .of fun u v => F.tM s 𝒱 χ Φ u v a
 
-def tA {R : Type} [CommRing R] [Algebra ℂ_[p] R] (s : Bool) (𝒱 : Weight N) (χ : Kˣ →ₜ* ℂ_[p]ˣ) (Φ : GL (Fin N) K → R)
-    (a : Pole p (F.Idx N)) : 𝒱.End K R := ∑ᶠ r : R, (F.t s 𝒱 χ (Set.indicator (Φ ⁻¹' {r}) 1) a).map (· • r)
-
 end Model
 
 def scalePole {ι : Type} (l : ℤ) (a : Pole p ι) : Pole p ι :=

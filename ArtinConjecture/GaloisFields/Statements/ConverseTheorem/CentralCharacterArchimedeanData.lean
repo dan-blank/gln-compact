@@ -56,12 +56,4 @@ def Back : Prop := ArtinGalois.LocalGlobalInputs.Lent2 → ArtinGalois.DeligneLo
     (∀ v ∉ S.map (AutomorphicRepresentationsGL.plE σ).toEmbedding, isobaricSupport A v = (D v).bind supp ∧ (UnrS (D v) → SphI A v)) →
     ∃ T : RamanujanSelberg.RealIsobaricSum F, (∀ i, ArtinGalois.Aut.Sph (T.f i).φ) ∧ EqAtAlmostAllPlaces dat (isobaricSumDatum T)
 
-def ConverseTheoremRankOne₂ : Prop := ArtinGalois.LocalGlobalInputs.Lent2 → ArtinGalois.DeligneLocalConstants.Loc → ArtinGalois.AutomorphicParameterComparison.Lent → ArtinGalois.AutomorphicParameterComparison.FamilyOperationsComparison → ArtinGalois.LocalGlobalCompatibilityInputs.Main → ArtinGalois.E.Ops →
-  AllL fun _ ε r => AllF fun F _ _ => ∀ S : Finset (RamanujanSelberg.Pl F), S.Nonempty →
-  ∃ V : ∀ v : RamanujanSelberg.Pl F, LocalCorrespondence.WD (LocalCorrespondence.lf v) 1, (∀ v ∈ S, (V v).Irr) ∧ ∀ (φ : Fam F) (a : Dat F), φ.n = 1 + 1 →
-    ArtinGalois.Par.Small φ → HasAutomorphicDeterminant r φ → HasDat φ a →
-    (∀ (σ : RamanujanSelberg.Form F) (ψ η : Fam F), σ.n = 1 → OfForm r σ ψ → (∀ v ∈ S, ArtinGalois.ConverseMainTheoremsReduction.UTw (V v) (ψ.fin v)) → IsTensorFamily₃ φ ψ η →
-      Nice ε η ∧ ∀ v ∈ S, (η.fin v).inv = ⊥) →
-    ∃ T : RamanujanSelberg.RealIsobaricSum F, (∀ i, ArtinGalois.Aut.Sph (T.f i).φ) ∧ EqAtAlmostAllPlaces a (isobaricSumDatum T)
-
 end ArtinGalois.ConverseCentralCharacter

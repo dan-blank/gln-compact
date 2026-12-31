@@ -72,9 +72,6 @@ theorem IsBC.eq_zero_iff [Module.Free R M] (h : IsBC π) (x : M) : π x = 0 ↔ 
   obtain ⟨g, hg⟩ := h.lift R' (r.toSemilinearMap.comp (b.coord i)) fun a => a.elim
   exact (hg x).symm.trans (by rw [e, map_zero])
 
-theorem IsBC.of_basis (b : Module.Basis ι R M) (b' : Module.Basis ι R' M') (e : ∀ i, π (b i) = b' i) : IsBC π :=
-  ⟨fun a => a.elim, eq_top_mono (Submodule.span_mono (Set.range_subset_iff.2 fun i => ⟨_, e i⟩)) b'.span_eq, fun N _ _ g _ =>
-    ⟨b'.constr R' fun i => g (b i), LinearMap.congr_fun (f := (b'.constr R' fun i => g (b i)).comp π) (g := g) (b.ext fun i => by simp [e])⟩⟩
 end modules
 
 theorem SMap.isRed {C : ModuleChainComplex R} {D : ModuleChainComplex R'} (u : SMap r C D) (h : ∀ n, IsBC (u.f n)) (_ : ∀ n, Module.Free R (C.X n)) {m : ℕ}

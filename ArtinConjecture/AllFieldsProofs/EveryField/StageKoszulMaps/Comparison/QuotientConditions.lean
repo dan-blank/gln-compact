@@ -26,25 +26,4 @@ theorem exists_quotient_kernels {R : Type} [CommRing R] [Algebra ℤ_[p] R] [st 
 
 variable (X : Side p K) {B : Blk n M K} (𝔫 : NeatLevel p B)
 
-theorem hyp_facts (pos : n ≠ 0) (s : ℕ) : ∃ Bd : ℕ, ∀ (R : Type) [CommRing R] [Algebra ℤ_[p] R] [IsSt p R] (S : Set (Pl K))
-    (u : Fin (r + 1) → Kˣ) (τ : Fin (r + 1) → Chr q K) (ψ : Fin (r + 1) → Chr p K) (𝔟 : Ideal R) (ι : Type) (w : GA K n → (R ⧸ 𝔟)ˣ),
-    q ∣ 𝔫.Q → IsLev p S → S.ncard ≤ s → IsBasis S u 0 τ ψ → 𝔟 ≠ ⊤ → (p : R) ∈ 𝔟 →
-    (∀ a ∈ 𝔫.fine X S, ∀ b ∈ 𝔫.fine X S, w (a * b) = w a * w b) → (∃ U ∈ nhds 1, ∀ a ∈ 𝔫.fine X S, part S a ∈ U → w a = 1) →
-    (∀ a, w (part Sᶜ a) = 1) →
-    let 𝔅 : Set (GA K n × Unit × (R ⧸ 𝔟)) := {b | b.1 ∈ 𝔫.fine X S ∧ b.2.2 = w b.1}
-    let H : Hyp n (R ⧸ 𝔟) X S := ⟨ι →₀ R ⧸ 𝔟, indSub 𝔅 (.trivial (R ⧸ 𝔟) Unit (ι →₀ R ⧸ 𝔟)), ∅, ∅⟩
-    (∀ a : GA K n, (part Sᶜ a, (1 : Unit), (1 : R ⧸ 𝔟)) ∈ 𝔅) ∧
-    (∀ b ∈ 𝔅, ∃ g t, (succBlk B).IsTri X (levi (part S b.1, 1)) g t ∧ g ∈ cong (p * q ^ 2) K M ∧ ∃ s, t = s ^ q) ∧
-    FrameConstruction.Modp H u 0 τ ψ ∧ ExactAbove H.low.Ch Bd ∧ ∃ b, ExactAbove (H.high 1 {true}).Ch b := by
-  obtain ⟨Bd, hBd⟩ := 𝔫.exists_hyp X pos s
-  refine ⟨Bd, fun R _ _ _ S u τ ψ 𝔟 ι w hq lev hs ba ne hp mul loc one => ?_⟩
-  have := isSt_quot (p := p) ne
-  have ch : ((p : ℕ) : R ⧸ 𝔟) = 0 := by
-    rw [← map_natCast (Ideal.Quotient.mk 𝔟)]; exact Ideal.Quotient.eq_zero_iff_mem.2 hp
-  obtain ⟨π, hπ, -, hl, hc, hd⟩ := hBd (R ⧸ 𝔟) (ι →₀ R ⧸ 𝔟) S S w 1 ch lev lev le_rfl hs ⟨.const _, fun _ _ => rfl, fun _ _ _ => rfl⟩ mul loc
-  obtain rfl := hπ rfl rfl
-  obtain ⟨e, he⟩ := ba.pow
-  have nil : IsNilpotent ((p : ℕ) : R ⧸ 𝔟) := ⟨1, by simp [ch]⟩
-  refine ⟨fun a => ⟨compl_mem_fine X 𝔫 a, by simp [one a]⟩, fun b hb => tri_of_fine X 𝔫 hq hb.1, ⟨admissible_trivial_character _ pos lev nil, ch, ba, (hd q e he).1, (hd q e he).2⟩, hl, hc⟩
-
 end ArtinAllFieldsProofs.StageKoszulMapReduction

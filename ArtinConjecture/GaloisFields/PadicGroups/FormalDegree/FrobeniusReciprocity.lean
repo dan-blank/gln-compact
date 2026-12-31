@@ -38,9 +38,6 @@ theorem cosetVector_apply_one (L : Lam x n) (a : L.V) : CosetSupportedFunction L
   have h1 : (1 : x.G n) ∈ CenterMulIntegralPoints x n := one_mem (ZKs x n)
   rw [CosetSupportedFunction, if_pos h1, L.one, LinearMap.id_apply]
 
-theorem rho_inv_id {L : Lam x n} {g : x.G n} (hg : g ∈ CenterMulIntegralPoints x n) (v : L.V) : L.ρ g⁻¹ (L.ρ g v) = v := by
-  rw [← LinearMap.comp_apply, ← L.mul _ (centreCompact_inv_mem hg) _ hg, inv_mul_cancel, L.one, LinearMap.id_apply]
-
 theorem center (L : Lam x n) (z : x.Kˣ) : ∃ κ : ℂ, ∀ v, L.ρ (RamanujanSelberg.blockScalarDiagonal n z) v = κ • v := by
   haveI := L.nontriv
   obtain ⟨κ, hκ⟩ := Module.End.exists_eigenvalue (L.ρ (RamanujanSelberg.blockScalarDiagonal n z) : Module.End ℂ L.V)

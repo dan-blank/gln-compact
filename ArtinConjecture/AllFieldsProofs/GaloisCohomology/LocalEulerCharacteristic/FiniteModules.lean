@@ -111,7 +111,5 @@ theorem finEuler : FinEuler p := by
   rw [← key]
   exact (numClasses_eq o e.cont Re).symm
 
-theorem finEulerC : FinEulerC := fun _ _ => finEuler
-
 end
 end ArtinGaloisProofs.FiniteEulerCharacteristic

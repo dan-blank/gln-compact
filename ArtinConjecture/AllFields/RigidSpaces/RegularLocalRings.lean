@@ -41,10 +41,6 @@ structure Indep [IsLocalRing A] {ι : Type} [Fintype ι] (x : ι → A) : Prop w
 
 variable {ι : Type} [Fintype ι] {x : ι → A}
 
-theorem indep_of_derivation [IsLocalRing A] {K J : Type} [Field K] [Algebra A K] [IsLocalHom (algebraMap A K)]
-    (m : ∀ i, x i ∈ maximalIdeal A) (D : J → Derivation ℤ A K) (h : LinearIndependent K fun i j => D j (x i)) : Indep x :=
-  ⟨m, ArtinAllFieldsProofs.RRegular5.indep_of_derivation m D h⟩
-
 theorem Indep.quotient [IsRegularLocalRing A] (h : Indep x) : IsRegularLocalRing (A ⧸ Ideal.span (Set.range x)) := by
   have hne : Ideal.span (Set.range x) ≠ ⊤ := fun e =>
     (maximalIdeal.isMaximal A).ne_top (eq_top_iff.2 (e ▸ Ideal.span_le.2 (Set.range_subset_iff.2 h.mem)))

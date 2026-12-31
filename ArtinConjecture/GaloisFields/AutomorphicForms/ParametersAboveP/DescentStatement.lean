@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.AutomorphicForms.ParametersAboveP.ConclusionStatement
+import ArtinConjecture.GaloisFields.AutomorphicForms.ParametersAboveP.Statement
 set_option autoImplicit false
 open NumberField IsDedekindDomain Filter Polynomial Topology Matrix
 open scoped Classical

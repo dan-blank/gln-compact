@@ -42,9 +42,6 @@ theorem hol_zero [PComplete p R] (H : IsHolder F h a Ω) {k} (n : k ∉ Vec.cpt 
 
 theorem hol_map (H : IsHolder F h a Ω) (j : R →+* R') : IsHolder F h a (j ∘ Ω) := fun d e k => by simpa [map_finsuppSum] using map_dvd j (H d e k)
 
-theorem hol_mono (H : IsHolder F h a Ω) {a'} (le : a ≤ a') : IsHolder F h a' Ω := fun d e k =>
-  H d e fun g hg => (k g hg).trans (Circ.qle (Nat.mul_le_mul_right e le))
-
 theorem hol_base {Ω : GL (Fin N) K × GL (Fin N) K → NormalClosureIntegers K} (H : algebraMap _ ℂ_[p] ∘ Ω ∈ base N F h) : IsHolder F h 1 Ω := fun d e k =>
   dvd_iff.2 (by simpa only [map_finsuppSum, map_mul, map_intCast, one_mul, Function.comp_apply] using k _ H)
 
@@ -86,9 +83,6 @@ theorem zero₂ (β x) (n : x ∉ Vec.cpt K N) : mu F s S Λ (fun y => Ω (x, y)
 theorem cont₂ (β) : EF.Op.IsCont (E.𝕀 Λ) fun x => mu F s S Λ (fun y => Ω (x, y)) β := isCont (h := h) (a := a) (zero₂ H β) fun e x u hu =>
   mu_dvd (cont₁ H _) (cont₁ H _) (fun y => hol_sub H fun g hg => by simpa only [mul_one] using base_cong hg (x, y) hu (one_mem _)) β
 
-theorem mu₂_dvd {a'} (H' : IsHolder F h a' Ω') {z} (k : ∀ x, z ∣ Ω x - Ω' x) (α β) : z ∣ PairMeasure F S s Ω α β - PairMeasure F S s Ω' α β :=
-  mu_dvd (cont₂ H β) (cont₂ H' β) (fun x => mu_dvd (cont₁ H x) (cont₁ H' x) (fun _ => k _) β) α
-
 theorem mu₂_add (H' : IsHolder F h a Ω') (α β) : PairMeasure F S s (Ω + Ω') α β = PairMeasure F S s Ω α β + PairMeasure F S s Ω' α β := by
   have k {s} {f g : GL (Fin N) K → E.𝔸 Λ} (hf hg α) : mu F s S Λ (fun x => f x + g x) α = mu F s S Λ f α + mu F s S Λ g α := congrFun (mu_add (f := f) (g := g) hf hg) α
   simp only [PairMeasure, Pi.add_apply, k (cont₁ H _) (cont₁ H' _), k (cont₂ H β) (cont₂ H' β)]
@@ -97,12 +91,6 @@ theorem mu₂_smul (z : E.𝔸 Λ) (α β) : PairMeasure F S s (z • Ω) α β 
   have k {s} {f : GL (Fin N) K → E.𝔸 Λ} (hf α) : mu F s S Λ (fun x => z * f x) α = z * mu F s S Λ f α := congrFun (mu_smul (f := f) hf z) α
   simp only [PairMeasure, Pi.smul_apply, smul_eq_mul, k (cont₁ H _), k (cont₂ H β)]
 
-theorem map_mu₂ {G' Λ' : Type} [CommGroup G'] [TopologicalSpace G'] [IsFiniteZpModule p G'] {E' : Edge p G'} {S' : Vec.Site K E'}
-    [CommRing Λ'] [IsLocalRing Λ'] [IsNoetherianRing Λ'] [IsAdicComplete (IsLocalRing.maximalIdeal Λ') Λ'] [PComplete p Λ'] [Algebra (Z2 p) Λ']
-    {π : G →ₜ* G'} (hπ : E.IsHom E' π) (e : ∀ z : Kˣ, ‖(z : K)‖ = 1 → π (S.π z) = S'.π z) (j : Λ →+* Λ') [IsLocalHom j]
-    (hj : ∀ z : Z2 p, j (algebraMap _ Λ z) = algebraMap _ Λ' z) (α β) : Edge.map hπ j (PairMeasure F S s Ω α β) = PairMeasure F S' s (Edge.map hπ j ∘ Ω) α β := by
-  rw [PairMeasure, map_mu hπ e j hj (cont₂ H β) (Function.support_subset_iff'.2 (zero₂ H β))]
-  simp only [PairMeasure, Function.comp_def, fun x => map_mu (F := F) (s := !s) hπ e j hj (cont₁ H x) (Function.support_subset_iff'.2 fun _ n => zero₁ H (n ·.2)) β]
 end
 
 theorem mu₂_sum {Ω : J → GL (Fin N) K × GL (Fin N) K → E.𝔸 Λ} (H : ∀ j, IsHolder F h a (Ω j)) (z : J → E.𝔸 Λ) (T : Finset J) (α β) :
@@ -114,21 +102,5 @@ theorem mu₂_sum {Ω : J → GL (Fin N) K × GL (Fin N) K → E.𝔸 Λ} (H : �
     rw [Finset.sum_cons, Finset.sum_cons, mu₂_add (M.smul_mem (z j) (H j)) ih.1, mu₂_smul (H j), ih.2]
     exact ⟨M.add_mem (M.smul_mem _ (H j)) ih.1, rfl⟩
 
-theorem near_over [Fintype J] {Ω : GL (Fin N) K × GL (Fin N) K → E.𝔸 Λ} (H : IsHolder F h a Ω) {a' r α β} {g : J → GL (Fin N) K × GL (Fin N) K → Λ}
-    (hg : ∀ j, IsHolder F h a' (g j)) (o : ∀ j, (PairMeasure F S s (algebraMap _ (E.𝔸 Λ) ∘ g j) α β).Over r r) (z : J → Iwasawa Λ G) {d : E.𝔸 Λ}
-    (k : ∀ x, d ∣ Ω x - ∑ j, algebraMap _ _ (z j) * algebraMap _ _ (g j x)) : ∃ y : E.𝔸 Λ, y.Over r r ∧ d ∣ PairMeasure F S s Ω α β - y := by
-  obtain ⟨u, v⟩ := mu₂_sum (S := S) (s := s) (fun j => hol_map (hg j) (algebraMap _ (E.𝔸 Λ))) (fun j => algebraMap _ _ (z j)) .univ α β
-  refine ⟨_, ?_, mu₂_dvd H u (fun x => by rw [Finset.sum_apply]; exact k x) α β⟩
-  rw [v]; exact .sum _ fun j _ => (o j).smul _
-
-open scoped ArtinSoluble.L.Vec.CoefficientExtension₂ in
-theorem map_z2 {G' : Type} [CommGroup G'] [TopologicalSpace G'] [IsFiniteZpModule p G'] {E' : Edge p G'} {S' : Vec.Site K E'} {π : G →ₜ* G'} (hπ : E.IsHom E' π)
-    (e : ∀ z : Kˣ, ‖(z : K)‖ = 1 → π (S.π z) = S'.π z) {Ω : GL (Fin N) K × GL (Fin N) K → Z2 p} (H : IsHolder F h a Ω) (α β) :
-    Edge.map hπ (algebraMap (Z2 p) Λ) (PairMeasure F S s (algebraMap _ (E.𝔸 (Z2 p)) ∘ Ω) α β) = PairMeasure F S' s (algebraMap _ (E'.𝔸 Λ) ∘ algebraMap (Z2 p) Λ ∘ Ω) α β := by
-  rw [map_mu₂ (hol_map H _) hπ e _ fun _ => rfl]
-  refine congrArg (PairMeasure F S' s · α β) (funext fun x => ?_)
-  simp only [Function.comp_apply]
-  rw [IsScalarTower.algebraMap_apply (Z2 p) (Iwasawa (Z2 p) G) (E.𝔸 (Z2 p)), Edge.map_algebraMap, Iwasawa.mapCoeff_algebraMap, AlgHom.commutes,
-    ← IsScalarTower.algebraMap_apply]
 end HolderOverconvergence
 end ArtinAllFieldsProofs.AnalyticPairing

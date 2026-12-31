@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.Representability
 import ArtinConjecture.AllFields.EveryField.RankInduction.Levels
 import ArtinConjecture.AllFields.Selmer.Statements
-import ArtinConjecture.AllFieldsProofs.RankInduction.ObstructionEndomorphism.Main
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 noncomputable section
@@ -37,25 +36,5 @@ instance instAlgebraTw (N : Ideal C) (l : C) {O : Type} [CommRing O] [Algebra O 
 end Tw
 
 variable {p : ℕ} [Fact p.Prime] {O : Type} [CommRing O] [IsScal p O] {D : Setting p} {A : D.Cls} {n : ℕ} {𝔶 : Ideal (𝒰 O D.K n)}
-
-section Shared
-open DiscreteCohomology Dual
-
-theorem smul_obstruction_endo {K : LimitField p} {S : Set (Place p)} {σ : Type} [Fintype σ] {v : σ → Place p}
-    {R R' M M' Q : Type} [Ring R] [Ring R'] [AddCommGroup M] [Module R M] [AddCommGroup M'] [Module R' M']
-    [AddCommGroup Q] {ρ : Representation R K.toSubgroup M} {ρ' : Representation R' K.toSubgroup M'} {B : M →+ M' →+ Q}
-    (hK : TotallyComplex K.toSubgroup) (hS : IsLevel K S) (hv : IsReps K S v) (hB : IsDual ρ ρ' B) (hu : ∀ w ∉ S, TrivialOn ρ w.I)
-    (L : σ → Submodule R (K.toSubgroup → M)) (hL : ∀ i, B1 ρ (v i).D ≤ L i ∧ L i ≤ Z1 ρ (v i).D)
-    (k : M →+ M) (k' : M' →+ M') (hk : ∀ g m, k (ρ g m) = ρ g (k m)) (hk' : ∀ g m, k' (ρ' g m) = ρ' g (k' m))
-    (hkB : ∀ m m', B (k m) m' = B m (k' m')) (hkL : ∀ i, ∀ x ∈ L i, (fun a => k (x a)) ∈ L i)
-    (hdual : ∀ y ∈ Z1S ρ' S, (∀ i, ∀ x ∈ L i, pair (v i) B x y = 0) → (fun a => k' (y a)) ∈ B1 ρ' ⊤)
-    {c : K.toSubgroup → K.toSubgroup → M} (hc : c ∈ Z2 ρ ⊤) (hl : ∀ w ∉ S, Unram2 ⊤ w c) (t : σ → K.toSubgroup → M)
-    (hs : ∀ i, SmoothOn (v i).D (t i))
-    (ht : ∀ i (a b : K.toSubgroup), ↑a ∈ (v i).D → ↑b ∈ (v i).D → c a b = ρ a (t i b) - t i (a * b) + t i a) :
-    ∃ u : K.toSubgroup → M, SmoothOn ⊤ u ∧ (∀ w ∉ S, ∀ a j : K.toSubgroup, (j : 𝔾 p) ∈ w.I → u (a * j) = u a) ∧
-      (∀ a b, k (c a b) = ρ a (u b) - u (a * b) + u a) ∧ ∀ i, (fun a => k (t i a)) - u ∈ L i :=
-  ArtinAllFieldsProofs.EquivariantEndoObstruction.smul_obstruction_endo_core hK hS hv hB hu L hL k k' hk hkB hdual hc hl t hs ht
-
-end Shared
 
 end ArtinAllFieldsProofs.BasePointObstruction

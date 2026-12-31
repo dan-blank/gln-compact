@@ -56,15 +56,6 @@ abbrev totMap (P : GAct I Γ') (Q : GAct J Γ) (u : I ⥤ J) (r : Γ' →* Γ) (
   map_id := by simp
   map_comp := by simp [h]
 
-abbrev toGrp {G : Type} [Group G] (θ : Γ →* G) (w : J ⥤ SingleObj G) (h : ∀ {i j} (φ : i ⟶ j) γ, SemiconjBy (M := G) (w.map φ) (θ γ) (θ (Q.q φ γ))) :
-    Q.Tot ⥤ SingleObj G where
-  obj _ := SingleObj.star G
-  map a := HMul.hMul (β := G) (θ a.1) (w.map a.2)
-  map_id x := (congrArg₂ (fun a b : G => a * b) θ.map_one (w.map_id x.j)).trans (one_mul _)
-  map_comp a b := by
-    simp only [cat_comp, map_mul, Functor.map_comp, SingleObj.comp_as_mul, mul_assoc]
-    rw [← mul_assoc (θ (Q.q _ _)), ← h, mul_assoc]
-
 end GAct
 
 variable {A : J → Type} [∀ j, AddCommGroup (A j)] [∀ j, Mean p (A j)] [∀ j, Module R (A j)]
@@ -142,8 +133,6 @@ def lift : Lift D.cx := D.isKan.lift (L • D.cover.lift)
 theorem proj_sph : Sph D.base (L • D.cover.lift) (D.lift L) 0 fun x => D.proj x := D.isKan.sph_lift _
 
 theorem sphCo : D.cover.SphCo L D.base (D.lift L) 0 fun x => (Φ x.j).of := ⟨by simp, _, D.proj_sph L, fun _ _ _ _ => D.proj_of⟩
-
-theorem lift_mul (M : OrientedSphereDiagram p J) : D.lift (OrientedSphereDiagram.comap D.base M * L) = M • D.lift L := D.isKan.lift_eq (by rw [mul_smul]; exact (D.proj_sph L).twist M)
 
 variable {L} in
 theorem sph_of_co {v : J ⥤ K} {Z : Cx p K} {c : Lift Z} {e η} (h : D.cover.SphCo L (D.base ⋙ v) c e η) (g : ∀ j, (Φ j).Ch → Z.M (v.obj j))

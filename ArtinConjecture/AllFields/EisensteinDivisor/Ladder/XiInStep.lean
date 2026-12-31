@@ -108,31 +108,4 @@ theorem selmer_artin (h : IsSelmer Th Ξ) (le : x.centre ≤ 𝔰) (y : Pt O (S.
   simp [y.chr_twist sm, eρ, re, smul_smul]
   simp [hu, χ, hι, hη, mul_comm]
 
-theorem selmer_conj {s} (m : s ∈ F.G) (c : S'.ConjBy S' s) (y : Pt O (S'.Tor (n + 1) × S'.LevelClassGroup) R)
-    (hy : y.fst = x.pull (S'.toTor S _ hs.step.le)) :
-    Associated (Ξ'.val S' (y.pull (.prodMap (.id _) c.onCl))) (Ξ'.val S' y) := by
-  have : CA.IsCNL (Iwasawa O (S.Tor (n + 1))) := {}
-  have : CA.IsCNL (Iwasawa O (S'.Tor (n + 1) × S'.LevelClassGroup)) := {}
-  have : CA.IsCNL R := {}
-  choose a a0 a1 using hx.on.near.seed.exists_isT hx.large
-  obtain ⟨Q, -, mt, -, fl⟩ := hC x hx.on hx.chain (fun j => a j.succ) fun j => ⟨a0 _, (a1 _).2 _ Fin.castSucc_lt_succ (hx.chain _ _ rfl)⟩
-  obtain ⟨k, nil⟩ := DeterminantLimits.exists_nil hx.on.near.seed
-  let _ := x.toAlgebra
-  replace fl : IsFlagged S (S.𝔸 O (n + 1)) Q := fl (.id R) k nil
-  have ex := exists_upper P₂ hC' hs h' hx ht hx' le' (DeterminantLimits.isRep_flaggedMatrixRep (PComplete.mem_maximalIdeal p _) fl) mt y
-  generalize DeterminantLimits.flaggedMatrixRep fl = r at ex
-  let _ := y.toAlgebra
-  obtain ⟨ρ, h1, h2, h3⟩ := ex (.id _) (by rwa [Pt.pull_id])
-  obtain ⟨ρ', k1, k2, k3⟩ := ex (.prodMap (.id _) c.onCl) (by rwa [fst_prodMap, Pt.pull_id])
-  rw [Pt.pull_id] at h2
-  have st {s} (m : s ∈ F.G) {w : Place p} : w ∈ E.P → s • w ∈ E.P := by
-    rintro ⟨g, hg, rfl⟩; exact ⟨_, mul_mem (F.le m) hg, mul_smul _ _ _⟩
-  refine AdicCompletionLimits.associated_iff.2 (k2.trans (Eq.trans ?_ ((Selmer.selIdeal_conj ρ s c.fld (S' := S'.set) (Z' := S'.set \ E.P) (S := S'.set) (Z := S'.set \ E.P) c.lev
-    fun w => (c.lev w).and (not_congr ⟨fun h => by simpa using st (inv_mem m) h, st m⟩)).trans h2.symm)))
-  refine selIdeal_rev k1 { p_mem := h1.p_mem, cont := fun i k => ?_, unr := ?_ } fun g => (k3 g).trans (Eq.trans ?_ (h3 (c.onG g)).symm)
-  · exact (h1.cont i k).comp (show Continuous c.onG from .subtype_mk (show Continuous fun g : F'.G => s * g * s⁻¹ by fun_prop) _)
-  · exact fun g ⟨w, a, b⟩ => h1.unr (c.onG g) ⟨s • w, (c.lev w).not.2 a, Place.conj_mem_I_smul.2 b⟩
-  · rw [Amitsur.charpolyRev_smul, Amitsur.charpolyRev_smul, show Fld.res hs.step.le (c.onG g) = ⟨s, m⟩ * Fld.res hs.step.le g * ⟨s, m⟩⁻¹ from rfl, map_mul r,
-      Amitsur.charpolyRev_mul_comm, ← map_mul r, inv_mul_cancel_left, ← c.onCl_toCl]; rfl
-
 end ArtinAllFields.EisensteinLadder.WeierstrassPowerSums

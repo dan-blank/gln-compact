@@ -164,11 +164,8 @@ theorem orb_finite (hu : RamanujanSelberg.Unif x.v ϖ) {g : GeneralLinearSucc x 
 
 def tr (g : GeneralLinearSucc x m) : GeneralLinearSucc x m := LocalHarmonicAnalysis.GelfandKazhdan.trG (F := x.F) (v := x.v) g
 
-theorem tr_val (g : GeneralLinearSucc x m) : (tr g).val = g.valᵀ := rfl
 theorem tr_mul (g h : GeneralLinearSucc x m) : tr (g * h) = tr h * tr g := Units.ext (Matrix.transpose_mul g.val h.val)
 theorem tr_tr (g : GeneralLinearSucc x m) : tr (tr g) = g := Units.ext (Matrix.transpose_transpose g.val)
-theorem tr_last (g : GeneralLinearSucc x m) : (tr g).val (LastIndex₄ m) (LastIndex₄ m) = g.val (LastIndex₄ m) (LastIndex₄ m) := rfl
-
 theorem tr_lev {g : GeneralLinearSucc x m} (hg : IsLev m g) : IsLev m (tr g) := fun a b h => hg b a (by tauto)
 
 theorem transpose_mem_integralLevi₂ (hu : RamanujanSelberg.Unif x.v ϖ) {g : GeneralLinearSucc x m} (hg : g ∈ LOm x m) : tr g ∈ LOm x m := by

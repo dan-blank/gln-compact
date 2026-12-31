@@ -24,12 +24,6 @@ def normalisationIncludeLeft (φ : B →+* R) : integralClosure Z (FractionRing 
 def normalisationIncludeRight (φ : B →+* R) : R →+* NormalisationBaseChange₂ B Z φ :=
   (Algebra.TensorProduct.includeRight (R := B) (A := Via (bB B Z)) (B := Via φ)).toRingHom
 
-theorem eLg_apply (φ : B →+* R) (a : integralClosure Z (FractionRing Z)) :
-    normalisationIncludeLeft (B := B) φ a = (show Via (bB B Z) from a) ⊗ₜ[B] (1 : Via φ) := rfl
-
-theorem eRg_apply (φ : B →+* R) (r : R) :
-    normalisationIncludeRight (B := B) (Z := Z) φ r = (1 : Via (bB B Z)) ⊗ₜ[B] (show Via φ from r) := rfl
-
 def toV (B Z : Type) [CommRing B] [CommRing Z] [IsDomain Z] [Algebra B Z] : Z →+* integralClosure Z (FractionRing Z) :=
   algebraMap Z (integralClosure Z (FractionRing Z))
 

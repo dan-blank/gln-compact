@@ -1,7 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.EpsilonFactors.ParameterTransport
-import ArtinConjecture.GaloisFields.Statements.LocalParameters.GenericPoints
-import ArtinConjecture.GaloisFields.Statements.GammaFactors.GammaFromParameter
-set_option autoImplicit false
-namespace ArtinGalois.AutomorphicHeckeAnalysis.EpsilonContinuityOfGeneric
-def EpsCont2 : Prop := ArtinGalois.AutomorphicHeckeAnalysis.GenericPointParameter.GenPt → ArtinGalois.AutomorphicHeckeAnalysis.GammaParameterIsobaric.ParIso → ArtinGalois.AutomorphicHeckeAnalysis.EpsilonParameterInputs.EpsCont
-end ArtinGalois.AutomorphicHeckeAnalysis.EpsilonContinuityOfGeneric

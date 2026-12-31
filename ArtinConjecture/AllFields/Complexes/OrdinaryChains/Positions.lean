@@ -8,7 +8,6 @@ namespace Side
 variable {p N n : ℕ} [Fact p.Prime] {K : Type} [Field K] [NumberField K] (X : Side p K) {S S' : Set (Pl K)} {A : Set (Pos K)} {𝓘 : Types} {v : Pl K}
 
 theorem card_pos (F : CoordSubspace K N) (a) : (X.pos F a v).card = Module.finrank K F := EndAndLeviPositions.card_pos ..
-theorem pos_mono {F F' : CoordSubspace K N} (h : F ≤ F') (a) : X.pos F a ≤ X.pos F' a := EndAndLeviPositions.pos_mono X h a
 theorem pos_move (γ : GeneralLinearOver K N) (F a) : X.pos (CoordSubspace.move γ F) (X.emb γ * a) = X.pos F a :=
   funext fun v => pos_nat X (rat γ) a fun _ => mulVec_mem_baseChange_move _ F γ
 theorem pos_tri (F : CoordSubspace K N) (a) {b : GA K N} (h : ∀ i j, j < i → ev v (b.val i j) = 0) : X.pos F (a * b) v = X.pos F a v := by
@@ -26,7 +25,6 @@ theorem isClosed_allows (fin : S.Finite) (h : X.IsSupp S A) (F : CoordSubspace K
     Or.imp_right (.imp_right (h _ · _ s)) al
 theorem isSupp_allow (h : IsLev p S) : X.IsSupp S (X.allow S 𝓘) := fun _ ⟨⟨T, m, t⟩, i⟩ _ sp =>
   ⟨⟨T, m, spec_trans t sp⟩, fun T' s => by obtain rfl := EndAndLeviPositions.type_unique h s (spec_trans t sp); exact i _ (std_of_spec t sp s)⟩
-theorem isSupp_lines (h : X.P ⊆ S) : X.IsSupp S (X.lines n) := fun _ t _ s => spec_trans t fun v m => s v (h m)
 theorem _root_.ArtinAllFields.Cx.isProper_fam (e n) : IsProper n (fam e n) ∧ (fam e n).all = .univ := by
   induction n using Nat.twoStepInduction with
   | zero | one => simp [fam, IsProper]
@@ -90,10 +88,6 @@ theorem pos_stable {y : Mat K N N} {a₁ a₂ F} (c : Carries S N y a₁ a₂) (
   simp only [lo_of_subset (pos_subset ..) le_rfl, EndAndLeviPositions.card_pos] at x y
   exact eq_of_jump (y.antisymm x) fun i => j v hv i i.2 _ _
 
-theorem allows_down {y : Mat K (n + 1) n} {a₁ a₂ F} (c : Carries S (n + 1) y a₁ a₂) (st : X.Stable S F y) (h : IsLev p S) (pr : IsProper n 𝓘)
-    (al : X.Allows (X.allow S (step n 𝓘 ∅)) F.1 a₁) : X.Allows (X.allow S 𝓘) F.2 a₂ :=
-  (dom_of_jump n.le_succ le_rfl fun v m i l => X.jump_of_carries c st v m i (by omega)).down h al
-
 theorem allows_up {y : Mat K n (n + 1)} {a₁ a₂ F} (c : Carries S n y a₁ a₂) (st : X.Stable S F y) (h : IsLev p S) (pr : IsProper n 𝓘)
     (al : X.Allows (X.allow S 𝓘) F.1 a₁) : X.Allows (X.allow S (step n 𝓘 .univ)) F.2 a₂ :=
   (dom_of_jump le_rfl n.le_succ (X.jump_of_carries c st)).up h al
@@ -101,9 +95,5 @@ theorem allows_up {y : Mat K n (n + 1)} {a₁ a₂ F} (c : Carries S n y a₁ a�
 theorem allows_bar {y : Mat K (n + 1) (n + 1)} {a₁ a₂ F} (c : Carries S n y a₁ a₂) (st : X.Stable S F y) (h : IsLev p S) (pr : IsProper n 𝓘)
     (al : X.Allows (X.allow S (step n 𝓘 ∅)) F.1 a₁) : X.Allows (X.allow S (step n 𝓘 .univ)) F.2 a₂ :=
   (dom_of_jump n.le_succ n.le_succ (X.jump_of_carries c st)).allows h le_rfl le_rfl (fun _ _ _ l e _ a => .up (e ▸ IsAllowedType.down a) l) al
-
-theorem allows_mirror (h : IsLev p S) (pos : n ≠ 0) (pr : IsProper n 𝓘) (E) (F : CoordSubspace K (n + 1)) (m : GA K n × GA K 1) :
-    X.Allows (X.allow S (step n 𝓘 E)) F (levi m) ↔ (F ≤ endSub n K true ∨ endSub n K false ≤ F) ∧ (∀ b, F = endSub n K b → b ∈ E) ∧
-      X.Allows (X.allow S 𝓘) (F.map (LinearMap.funLeft K K Fin.castSucc)) m.1 := EndAndLeviPositions.mirror X h pos pr E F m
 
 end ArtinAllFields.Cx.Side

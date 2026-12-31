@@ -1,5 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.ConverseTheorem.OrbitSum
-import ArtinConjecture.GaloisFields.Statements.Orbits.OrbitsWithCentralCharacter
+import ArtinConjecture.GaloisFields.Statements.Slices.UniformOrderCentralCharacter
 set_option autoImplicit false
 open NumberField MeasureTheory Matrix
 open scoped Classical
@@ -83,23 +83,4 @@ theorem split_holds : Split := by
     rw [tsum_split g n (fun s => Φ (g.act s.out.1.1 u.1)) (hC.1 u hu)]
     simp only [add_mul, Finset.sum_mul]
 
-theorem orbit_sum_of_pieces (hC : Conv) (hB : Bad) (hO : One) (hR : RankOrbitContribution) (hL : Loc) : ArtinGalois.BaseChangeLemmaOfInputs.OrbitSumOfRelevantOrbits := by
-  unfold ArtinGalois.BaseChangeLemmaOfInputs.OrbitSumOfRelevantOrbits
-  intro h1 h1d
-  unfold OrbitDecomposition₄ ForallGlobalChoices ForallTwistData
-  intro k _ _ k' L K _ _ hS T gc hb g n O hn
-  obtain ⟨κ1, c1⟩ := hC k k' L K hS T gc hb g n O hn
-  obtain ⟨κ2, c2⟩ := hB h1 k k' L K hS T gc hb g n O hn
-  obtain ⟨κ3, c3⟩ := hO k k' L K hS T gc hb g n O hn
-  obtain ⟨κ4, c4⟩ := hR h1 h1d k k' L K hS T gc hb g n O hn
-  obtain ⟨κ5, c5⟩ := hL k k' L K hS T gc hb g n O hn
-  refine ⟨max (max (max κ1 κ2) (max κ3 κ4)) κ5, fun κ hκ Tw hN S i μ hμ => ?_⟩
-  simp only [ge_iff_le, max_le_iff] at hκ
-  rw [split_holds k g n _ (c1 κ hκ.1.1.1 Tw hN S i μ hμ), c2 κ hκ.1.1.2 Tw hN S i μ hμ, c3 κ hκ.1.2.1 Tw hN S i μ hμ,
-    c5 κ hκ.2 Tw hN S i μ hμ, add_zero, Finset.sum_congr rfl (c4 κ hκ.1.2.2 Tw hN S i μ hμ)]
-
-theorem j2_of_one (hO : One) : ArtinGalois.AutomorphicHeckeAnalysis.Orb2.J2 := by
-  unfold ArtinGalois.AutomorphicHeckeAnalysis.Orb2.J2
-  intro _ hC hR hL hB
-  exact orbit_sum_of_pieces hC hB hO hR hL
 end ArtinGaloisProofs.OrbitalDecomposition

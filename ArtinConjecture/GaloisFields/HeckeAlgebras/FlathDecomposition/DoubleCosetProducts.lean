@@ -1,4 +1,3 @@
-import ArtinConjecture.GaloisFields.Statements.CohomologyModel.FlathSmoothSpan
 import ArtinConjecture.GaloisFields.HeckeAlgebras.FlathDecomposition.LocalHeckeOperator
 set_option autoImplicit false
 open scoped InnerProductSpace

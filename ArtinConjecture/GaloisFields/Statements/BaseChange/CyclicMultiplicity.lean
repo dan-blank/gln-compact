@@ -1,4 +1,6 @@
-import ArtinConjecture.GaloisFields.Statements.BrauerInduction.Main
+import ArtinConjecture.GaloisFields.Statements.BrauerInduction.UnramifiedCharacters
+import ArtinConjecture.GaloisFields.Statements.BrauerInduction.CharacterExtension
+import ArtinConjecture.GaloisFields.Statements.BrauerInduction.RestrictedCharacters
 import ArtinConjecture.GaloisFields.Statements.BaseChange.AbelianCharacters
 set_option autoImplicit false
 open NumberField

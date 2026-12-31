@@ -86,10 +86,6 @@ variable [IsNoetherianRing A]
 theorem IsTwo.toSpan {c : H → H → X} (h : IsTwo A c) : IsTwo A (toSpan A c) :=
   ⟨h.p_mem, .of_injective (Submodule.subtype _) Subtype.val_injective h.cont, fun a b d => Subtype.ext (h.rel a b d)⟩
 
-theorem IsTwo.exists_finite {c : H → H → X} (h : IsTwo A c) : ∃ (P : Type) (_ : AddCommGroup P) (_ : Module A P)
-    (_ : Module.Finite A P) (f : P →ₗ[A] X) (c' : H → H → P), IsTwo A c' ∧ c = fun a b => f (c' a b) :=
-  ⟨_, inferInstance, inferInstance, Module.Finite.iff_fg.2 h.cont.fg_span, Submodule.subtype _, _, h.toSpan, rfl⟩
-
 variable (A) in
 theorem eq_of_killed [Module.Finite A X] {x y : X}
     (h : ∀ (Y : Type) [AddCommGroup Y] [Module A Y], Killed A Y → ∀ f : X →ₗ[A] Y, f x = f y) : x = y :=
@@ -175,15 +171,6 @@ theorem inv_add (h : IsTwo A c) (h' : IsTwo A c') : inv A (fun a b => c a b + c'
   have := k.inv_map (LinearMap.fst A X X + LinearMap.snd A X X)
   rw [LinearMap.add_apply, ← k.inv_map, ← k.inv_map] at this
   simpa using this
-
-theorem inv_deep (h : IsTwo A c) {τ φ : LG K w} (hq : Marked.IsDeep ⟨w, τ, φ⟩ K) (hu : w.I ≤ K) (ψ : ℤ_[p] →+* A) :
-    ψ (w.tame τ) • inv A c = c τ φ - c φ τ := by
-  obtain ⟨P, _, _, _, f, c, hc, rfl⟩ := h.exists_finite
-  rw [hc.inv_map, ← map_smul, ← map_sub]
-  refine congrArg f (eq_of_killed A fun Y _ _ k g => ?_)
-  rw [map_smul, ← hc.inv_map, (hc.map g).inv_disc k, ← k.pmul h.p_mem]
-  exact (Dual.inv_deep (Dual.isTwist_twist _ _) hq hu ((hc.map g).mem_Z2 k) (τ := incl w τ) (φ := incl w φ) rfl rfl).trans
-    (by simp only [toLoc_incl, map_sub])
 
 end IsTwo
 

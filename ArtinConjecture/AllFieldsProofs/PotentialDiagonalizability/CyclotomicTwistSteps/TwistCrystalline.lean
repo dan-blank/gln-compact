@@ -47,12 +47,4 @@ theorem ht_restr_twist {n : ℕ} {H H' : Subgroup (PadicHodge.Γ p)} (hH' : IsOp
   conv_lhs => rw [e]
   exact Multiset.count_map_eq_count' (· + (k : ℤ)) M (add_left_injective _) _
 
-theorem ht_restr {n : ℕ} {H H' : Subgroup (PadicHodge.Γ p)} (hH' : IsOpen (H' : Set (PadicHodge.Γ p))) (hle : H' ≤ H)
-    (U : PadicHodge.LRep p n) (hc : PadicHodge.Crys H U) (γ : PadicHodge.Γ p) (M : Multiset ℤ) (hM : PadicHodge.HasHT H U γ M) :
-    PadicHodge.HasHT H' U γ M := by
-  have L := PadicHodge.local_admissibility_laws p
-  have hHTL : PadicHodge.IsHodgeTateLocal H U := L.hodgeTateOfDeRham n H U (L.cris_dR n H U hc)
-  have hR := ((L.res n H H' U U 1 1 hH' (fun g hg => by simpa using hle hg) (fun g _ => by simp)).2.2.2.1 hHTL).2
-  exact (hR γ M).1 (by simpa using hM)
-
 end ArtinAllFieldsProofs.CyclotomicTwistNorm

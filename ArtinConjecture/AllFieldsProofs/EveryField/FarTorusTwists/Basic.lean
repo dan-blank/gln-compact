@@ -115,18 +115,6 @@ theorem weights {χ : Kˣ →ₜ* ℂ_[p]ˣ} (a : Loc.IsAlg χ) {δ : Chars 𝒯
 theorem eventually_isAlg : ∀ᶠ y in 𝒯.S.far 𝔈 C, Loc.IsAlg y.1.χ :=
   Eventually.filter_mono inf_le_left <| Filter.Eventually.prod_inl (mem_iSup.2 fun _ => mem_inf_of_right (mem_principal.2 fun _ h => h.isAlg) : ∀ᶠ x in Vec.far 𝔈 K, Loc.IsAlg x.χ) _
 
-theorem dense_π : DenseRange 𝒯.S.π := by
-  refine (((Function.Surjective.denseRange 𝒯.onto).comp Blk.denseRange_weilToGalois (map_continuous 𝒯.π))).mono ?_
-  rintro _ ⟨s, rfl⟩
-  exact ⟨recip s, 𝒯.π_recip s⟩
-
-theorem exists_real (δ : Chars 𝒯.G C) (χ : Kˣ →ₜ* ℂ_[p]ˣ) (e : ∀ u, (δ (𝒯.S.π u) : C) = algebraMap ℂ_[p] C (χ u)) :
-    ∃ ψ : Chars 𝒯.G ℂ_[p], Chars.map (algebraMap ℂ_[p] C) (_root_.norm_algebraMap' C) ψ = δ := by
-  refine Chars.exists_map_eq _ _ fun g => ?_
-  refine (dense_π 𝒯).induction_on (p := fun g => ∃ x, algebraMap ℂ_[p] C x = δ g) g ?_ fun u => ⟨_, (e u).symm⟩
-  exact IsClosed.preimage (Chars.continuous_val δ)
-    (AddMonoidHomClass.isometry_of_norm (algebraMap ℂ_[p] C) (_root_.norm_algebraMap' C)).isClosedEmbedding.isClosed_range
-
 theorem far_le {b : ℤ} (h : ∀ σ ∈ cmType K t, b ≤ m σ) : 𝒯.far 𝔈 t C m ≤ An.farOn C 𝔈 𝒯.S t b ⊓ An.farOn C 𝔈 𝒯.S₀ t b := by
   have : NormedAlgebra ℚ_[p] C := .restrictScalars ℚ_[p] (PadicAlgCl p) C
   have le : 𝒯.S.far 𝔈 C ≤ 𝒯.S₀.far 𝔈 C := inf_le_inf (prod_mono_right _ (Edge.IsHom.near_le C 𝒯.hom))
@@ -163,23 +151,6 @@ theorem far_far : ∃ ζ : Roots p C, Tendsto (fun y => (y.1.n, y.2 / 𝒯.E.θ 
     rwa [Units.val_div_eq_div_val, div_sub_one (Units.ne_zero _), norm_div, Chars.norm_eq_one θ g, div_one]
   filter_upwards [ev.filter_mono (inf_le_left.trans inf_le_right), (eventually_even (𝔈 := 𝔈) (C := C) 𝒯).filter_mono (inf_le_left.trans inf_le_left)] with y h e
   exact h e
-
-theorem eventually_far_exists_character_padicComplex {Q : Vec.Pt K × Chars 𝒯.G ℂ_[p] → Prop} (h : ∀ᶠ y in 𝒯.S.far 𝔈 ℂ_[p], Q y) :
-    ∀ᶠ y in 𝒯.far 𝔈 t C m, ∃ χ : Chars 𝒯.G ℂ_[p], (∀ g, y.2 g = algebraMap ℂ_[p] C (χ g)) ∧ Q (y.1, χ) := by
-  have : NormedAlgebra ℚ_[p] C := .restrictScalars ℚ_[p] (PadicAlgCl p) C
-  let Φ := Chars.map (G := 𝒯.G) (algebraMap ℂ_[p] C) (_root_.norm_algebraMap' C)
-  obtain ⟨pa, ha, pb, hb, hab⟩ := eventually_prod_iff.1 (eventually_inf_principal.1 h)
-  obtain ⟨c, hc⟩ := 𝒯.E.eventually_near.1 hb
-  have hb' : ∀ᶠ δ in 𝒯.E.near C, ∀ ψ, Φ ψ = δ → pb ψ := 𝒯.E.eventually_near.2 ⟨c, fun δ k ψ e => hc ψ ((Edge.map_mem_nearSet (E := 𝒯.E) _ _).1 (e ▸ k))⟩
-  have first : 𝒯.far 𝔈 t C m ≤ 𝒯.S.far 𝔈 C := inf_le_left.trans inf_le_left
-  have a : ∀ᶠ y in 𝒯.S.far 𝔈 C, pa y.1 ∧ (∀ ψ, Φ ψ = y.2 → pb ψ) ∧ 𝒯.S.Lifts y.2 y.1.χ :=
-    eventually_inf_principal.2 ((ha.prod_mk hb').mono fun y k l => ⟨k.1, k.2, l⟩)
-  filter_upwards [a.filter_mono first, mem_inf_of_right (mem_principal_self _)] with y ⟨a, b, l⟩ k
-  obtain ⟨ψ, e⟩ := exists_real 𝒯 y.2 y.1.χ k.2.2
-  refine ⟨ψ, fun g => by rw [← e, Chars.map_apply], hab a (b ψ e) fun u hu => ?_⟩
-  refine (algebraMap ℂ_[p] C).injective ?_
-  rw [← Chars.map_apply (algebraMap ℂ_[p] C) (_root_.norm_algebraMap' C), e]
-  simpa using l u hu
 
 theorem cmType_ne_univ : cmType K t ≠ .univ := fun e => by
   have c : Fintype.card (Emb p K) = Module.finrank ℚ_[p] K := AlgHom.card ℚ_[p] K (PadicAlgCl p)

@@ -147,10 +147,6 @@ theorem cone (k : ℕ) {a : P → T} {f : P → Fix A q M} (ha : Lin (.id A) (e 
   exact ⟨.fst _ _ _ ∘ₗ H, .snd _ _ _ ∘ₗ H, fun n x m => cast (u n x m).1, fun n x m => cast (u n x m).2,
     fun x => congrArg Prod.fst (v x), fun x => congrArg Prod.snd (v x)⟩
 
-theorem norm_lift {f : P →ₗ[A] Fix A q M} (hf : IsHom e f) : ∃ g : P →ₗ[A] T, IsHom e g ∧ Htpy A e (norm A q red ∘ g) f := by
-  obtain ⟨g, K, dg, dK, a, b⟩ := cone h c ex hP 1 lin_zero (.of f hf.deg) (by simp) (by simp [(lin_norm h c).zero, hf.comm])
-  exact ⟨-g, .neg ⟨dg, fun x => neg_add_eq_zero.1 (by simpa using (a x).symm)⟩, .symm ⟨K, dK, fun x => by simp [b, (lin_norm h c).neg]; abel⟩⟩
-
 theorem norm_cancel {f g : P →ₗ[A] T} (hf : IsHom e f) (hg : IsHom e g) : Htpy A e (norm A q red ∘ f) (norm A q red ∘ g) → Htpy A e f g := by
   rintro ⟨H, deg, eq⟩
   obtain ⟨t, -, dt, -, a, -⟩ := cone h c ex hP 0 (e := e + 1) (.of (f - g) ((hf.sub hg).cast (by omega)).deg) (.of H deg) (by simp [hf.comm, hg.comm])

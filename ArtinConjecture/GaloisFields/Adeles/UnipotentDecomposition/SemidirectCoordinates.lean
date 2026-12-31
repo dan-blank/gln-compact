@@ -23,11 +23,6 @@ def ofPositionCoords (c : UnipotentPosition N r → RamanujanSelberg.Ad k) : YCo
 theorem toPositionCoords_ofPositionCoords (c : UnipotentPosition N r → RamanujanSelberg.Ad k) : toPositionCoords (ofPositionCoords c) = c := funext fun p => by
   simp only [toPositionCoords, ofPositionCoords]; split_ifs <;> rfl
 
-theorem ofPositionCoords_toPositionCoords (c : YCo k N r) : ofPositionCoords (toPositionCoords c) = c := by
-  refine Prod.ext (funext fun p => ?_) (funext fun p => ?_)
-  · simp only [toPositionCoords, ofPositionCoords]; rw [dif_pos ⟨p.2.2.1, p.2.2.2⟩]
-  · simp only [toPositionCoords, ofPositionCoords]; rw [dif_neg p.2.2.2.2]
-
 theorem coordinateMatrix_eq_positionMatrix (c : YCo k N r) : yM N r c = yP N r (toPositionCoords c) := by
   ext i j
   simp only [yM, yP, of_apply, toPositionCoords, IsUnipotentPosition]
@@ -58,9 +53,6 @@ theorem coe_yU_inv_eq_adjugate (c : UnipotentPosition N r → RamanujanSelberg.A
 
 theorem yfull_eq (c : YCo k N r) : yfull N r c = yU N r (toPositionCoords c) :=
   Units.ext (by rw [yfull_val, coe_yU_eq_yP, coordinateMatrix_eq_positionMatrix])
-
-theorem blockTriangular_of_mem_adelicUnipotent {u : RamanujanSelberg.G k r} (hu : u ∈ AdelicUpperUnipotent k r) : (u : Matrix (Fin r) (Fin r) (RamanujanSelberg.Ad k)).BlockTriangular id :=
-  (blockTriangular_and_diag_eq_one_of_unipotent hu).1
 
 theorem blockDiagonalMatrix_blockTriangular {x₁ x₃ : RamanujanSelberg.G k r} (h₁ : x₁ ∈ AdelicUpperUnipotent k r) (h₃ : x₃ ∈ AdelicUpperUnipotent k r) :
     (dgM N r x₁ x₃).BlockTriangular id := fun i j (h : j < i) => by

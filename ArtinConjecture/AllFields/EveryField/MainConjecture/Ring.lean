@@ -24,9 +24,6 @@ theorem isUnit_of {s : R⟦X⟧} : IsUnit (of R s) ↔ s.map (residue R) ≠ 0 :
   refine isUnit_of_map_unit (g.comp f) r ((residue_ne_zero_iff_isUnit _).1 fun z => isUnit_of.1 u ?_)
   change PowerSeries.map _ (PowerSeries.map _ (PowerSeries.C r)) = 0
   rw [map_C, map_C, z, map_zero]
-theorem existsUnique_hom (φ : R⟦X⟧ →+* R') (l : IsLocalHom (φ.comp PowerSeries.C)) (u : IsUnit (φ X)) :
-    ∃! e : 𝕆 R →+* R', e.comp (of R) = φ := BoundaryRing₂.unique φ l u
-
 theorem isLinear_coeff (k) : IsLinearMap R (coeff (R := R) k) := BoundaryRing₂.lin k
 @[simp] theorem coeff_map (k x) : coeff k (map f x) = f (coeff k x) := BoundaryRing₂.coeffMap f k x
 theorem coeff_of (k s) : coeff k (of R s) = if 0 ≤ k then s.coeff k.toNat else 0 := BoundaryRing₂.coeffOf k s
@@ -40,9 +37,6 @@ end 𝕆
 include p
 theorem mem_map_iff {J : Ideal R} {θ : 𝔸 R G} : θ ∈ J.map (algebraMap R _) ↔ ∀ U g k, co θ U g k ∈ J := 
   BoundaryRing₂.mem_map_iff_forall_measureCoeff_mem.trans (forall_congr' fun _ => QuotientGroup.mk_surjective.forall)
-theorem exists_inc_iff {J : Ideal R} {θ : 𝔸 R G} : (∃ u, θ - inc R G u ∈ J.map (algebraMap R _)) ↔ ∀ U g, ∀ k < 0, co θ U g k ∈ J := 
-  BoundaryRing₂.existsInc.trans (forall_congr' fun _ => QuotientGroup.mk_surjective.forall)
-
 theorem part_eq_iff {s : Set G} (h : IsClopen s) {θ a : Iwasawa A G} : part s θ = a ↔ Supp s a ∧ Supp sᶜ (θ - a) := (BoundaryRing₂.exists_sat h).choose_spec.part_eq
 theorem supp_range_iff [PComplete p A] (φ : H →ₜ* G) {θ : Iwasawa A G} : Supp (Set.range φ) θ ↔ ∃ b, push A φ b = θ := BoundaryRing₂.suppRange φ
 

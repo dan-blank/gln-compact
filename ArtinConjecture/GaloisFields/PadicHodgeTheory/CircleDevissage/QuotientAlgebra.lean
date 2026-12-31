@@ -20,9 +20,6 @@ def MemBaseAddPowIdeal (k : ℕ) (y : AnnulusBaseChange p R) : Prop := ∃ r : R
 
 theorem memBaseAddPowIdeal_zero (y : AnnulusBaseChange p R) : MemBaseAddPowIdeal 0 y := ⟨0, by simp⟩
 
-theorem memBaseAddPowIdeal_mono {j k : ℕ} (hjk : j ≤ k) {y : AnnulusBaseChange p R} (h : MemBaseAddPowIdeal k y) : MemBaseAddPowIdeal j y :=
-  let ⟨r, hr⟩ := h; ⟨r, Ideal.pow_le_pow_right hjk hr⟩
-
 theorem memBaseAddPowIdeal_of_mem_pow {k : ℕ} {y : AnnulusBaseChange p R} (h : y ∈ Ideal.span {AnnulusBaseChangeX p R} ^ k) : MemBaseAddPowIdeal k y := ⟨0, by simpa using h⟩
 
 theorem memBaseAddPowIdeal_base (k : ℕ) (r : R) : MemBaseAddPowIdeal k (ιQ p R r) := ⟨r, by simp⟩
@@ -41,12 +38,6 @@ theorem memBaseAddPowIdeal_neg {k : ℕ} {y : AnnulusBaseChange p R} (h : MemBas
 
 theorem memBaseAddPowIdeal_sub {k : ℕ} {y y' : AnnulusBaseChange p R} (h : MemBaseAddPowIdeal k y) (h' : MemBaseAddPowIdeal k y') : MemBaseAddPowIdeal k (y - y') := by
   rw [sub_eq_add_neg]; exact memBaseAddPowIdeal_add h (memBaseAddPowIdeal_neg h')
-
-theorem mul_ιQ {k : ℕ} {y : AnnulusBaseChange p R} (s : R) (h : MemBaseAddPowIdeal k y) : MemBaseAddPowIdeal k (ιQ p R s * y) := by
-  obtain ⟨r, hr⟩ := h
-  refine ⟨s * r, ?_⟩
-  have e : ιQ p R s * y - ιQ p R (s * r) = ιQ p R s * (y - ιQ p R r) := by rw [map_mul]; ring
-  rw [e]; exact Ideal.mul_mem_left _ _ hr
 
 theorem memBaseAddPowIdeal_X_mul {k : ℕ} {y : AnnulusBaseChange p R} (h : MemBaseAddPowIdeal k y) : MemBaseAddPowIdeal (k + 1) (AnnulusBaseChangeX p R * y) := by
   obtain ⟨r, hr⟩ := h

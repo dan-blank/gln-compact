@@ -250,10 +250,5 @@ def Lev.Flip {G : Geo B false F.mixed} (D : Lev G) (c : ℂ_[p] →+* C) (res : 
       D.Acts c (D.val c Z χ (v.t n χl)) y π
         (c (((sg n : ℤ) : ℂ_[p]) * ω (β n) * eps p (β n) ^ (G.N * (G.N - 1) / 2) * F.Val τ π' G.S)) ∧
       π'.IsBracket G.S G.T (π'.bracket G.S G.T)
-def FlipOp (c : ℂ_[p] →+* C) (res : Γ p →* GQ) : Prop := ∀ l : LocDat p, ∃ v : LocVec Bd c l,
-  ∀ (K : IntermediateField ℚ Qb) (g : Fin l.n → GQ), ∃ (β : ℕ → GQ) (sg : ZMod l.f → ℤˣ), (∀ n, β n ∈ K.fixingSubgroup) ∧
-  ∀ G : Geo B false F.mixed, G.K = K → G.Loc F res l g → ∀ D : Lev G, ∃ Z, D.Flip F Bd c res v g β sg Z
-def FlipIn (F : Flip B) : Prop := ∀ (C : Type) [NormedField C] [NormedAlgebra (PadicAlgCl p) C] (Bd : Boundary p C)
-  (c : ℂ_[p] →+* C) (res : Γ p →* GQ), Fits Bd B.ι c → IsRes B.ι res → FlipOp F Bd c res
 end flip
 end ArtinGalois.Z

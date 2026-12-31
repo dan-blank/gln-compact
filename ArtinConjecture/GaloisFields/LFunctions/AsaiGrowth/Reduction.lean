@@ -129,8 +129,6 @@ theorem assemble (hOff : Off) (hGr : AsaiHolomorphicQuotientGrowth) (hIn : InSum
 
 theorem inSum_holds : InSum := fun k _ _ s hs => ArtinGaloisProofs.a12_as.inSum k s hs
 
-theorem assemble' (hOff : Off) (hGr : AsaiHolomorphicQuotientGrowth) : ArtinGalois.BaseChangeLemmaOfInputs.GAs := assemble hOff hGr inSum_holds
-
 def PartialAsaiPlusContinuation : Prop := ArtinGalois.BaseChangeLemmaOfInputs.In → ArtinGalois.AutomorphicAnalyticInputs.Tree → SatakeBoundAndDual → AsaiSignTwistExists → ForallTwistData fun k _ _ _ _ _ _ _ _ T gc =>
   ∀ (Tw : Tower2 k) (n : ℕ) (π : Form k), ∃ (S : Finset (base T).V) (F : ℂ → ℂ),
     DifferentiableOn ℂ F {u | -th ((base T).rank π) < u.re} ∧

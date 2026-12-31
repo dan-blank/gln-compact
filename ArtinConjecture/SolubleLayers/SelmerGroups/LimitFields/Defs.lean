@@ -42,7 +42,6 @@ def IsMoving : Prop := ¬ w.IsFixed
 def Unram : Prop := w.I ⊓ K ≤ L
 def Split : Prop := w.D ⊓ K ≤ L
 def locDeg : ℕ := K.relIndex w.D
-def ramIdx : ℕ := K.relIndex w.I
 def resDeg : ℕ := (w.D ⊓ K ⊔ w.I).relIndex w.D
 def IsFrob (φ : 𝔾 p) : Prop := φ ∈ K ∧ ∃ φ₀, w.IsFrobQ φ₀ ∧ (φ₀ ^ w.resDeg K)⁻¹ * φ ∈ w.I
 
@@ -80,8 +79,6 @@ theorem ramKer_le_comap_conj {g : 𝔾 p} (hg : g ∈ K) :
   exact subset_closure (Subgroup.subset_closure ⟨w, hw, g * a, mul_mem hg ha, x, hx, by simp [mul_assoc]⟩)
 
 instance : ((ramKer K S).subgroupOf K).Normal := ⟨fun _ h g => ramKer_le_comap_conj K S g.2 h⟩
-
-abbrev GaloisGroupUnramifiedOutside : Type := K ⧸ (ramKer K S).subgroupOf K
 
 def clKer : Subgroup K :=
   sInf {U | IsOpen (U : Set K) ∧ commutator K ≤ U ∧ (∃ n : ℕ, ∀ g : K, g ^ p ^ n ∈ U) ∧

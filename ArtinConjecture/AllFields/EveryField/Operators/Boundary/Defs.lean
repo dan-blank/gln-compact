@@ -71,10 +71,6 @@ variable (R) in
 def tw (m : LA n n' K) : Rˣ := if b then 1 else eps p .univ R (X.cls m.2 ^ n / X.cls m.1 ^ n')
 
 variable (R) in
-def midCap (s : List (SubspaceFlagVertex K (n + n'))) (f : GA K (n + n') → W) (a : GA K (n + n')) : W :=
-  infl X S' b (fun m => (tw R X b m)⁻¹.val • endCap X S b (cellTr n n' R X S b) s ({x | a⁻¹ * x ∈ Zeta.lat p (n + n') S'}.indicator f) m) a a
-
-variable (R) in
 def count (f : GA K (n + n') → W) (m : LA n n' K) : W :=
   (tw R X b m).val • ∑ᶠ x ∈ Set.range fun w => (cell X b w m : GA K (n + n') ⧸ Zeta.lat p (n + n') S'), f (mix S' (levi m, x.out))
 

@@ -8,12 +8,6 @@ open Z.K
 variable {k : Type} [Field k] [NumberField k] {p : ℕ} [Fact p.Prime] {X : CMTypeData k p} {n : Type} [Fintype n] [DecidableEq n]
   {N d r : ℕ} (o : Fin d ≃ n × X.Φ) {y : n → k} {S : Set (ChartCandidate (n × X.Φ))} {c : List (ChartCandidate (n × X.Φ)) → Fn (n × X.Φ)}
 
-theorem bd_sec (hS : S ∈ chartsAvoidingLatticeFilter X n N) (ch : ∀ U ∈ S, IsChart X N U) (y0 : Dvd X 0 y) (y1 : ¬ Dvd X N y) (hr : r ≤ d)
-    (hc : ∀ s, IsListOfLengthIn S r s → c s ∈ sec X N y s) (z : Cyc S r c) (h : r = d → ∀ x, PoleAt o S c (Z.K.emb X.Φ x) 0) :
-    Bd S (sec X N y) r (p ^ N • c) := by
-  obtain ⟨a, -, T, le, hT⟩ := wide_of_far hS
-  exact hT.global o le ch y0 y1 hr hc z fun e x => e ▸ noPole o (h e x) le
-
 theorem bd_rat (hS : S ∈ chartsAvoidingLatticeFilter X n N) (ch : ∀ U ∈ S, IsChart X N U) (y0 : Dvd X 0 y) (y1 : ¬ Dvd X N y) (hr : r ≤ d)
     (hc : ∀ s, IsListOfLengthIn S r s → c s ∈ rat (sec X N y s)) (z : Cyc S r c) (h : r = d → ∀ x, PoleAt o S c (Z.K.emb X.Φ x) 0) :
     Bd S (fun s => rat (sec X N y s)) r c := by

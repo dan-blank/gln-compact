@@ -63,8 +63,6 @@ variable [IsFiniteZpModule p G] (D : GroupOverPadicInt p G) (ξ : RootOfUnityPoi
 
 abbrev GroupOverPadicInt.θ : Chars G ℂ_[p] := D.E.θ ξ.2 (2 * ξ.1)
 
-theorem GroupOverPadicInt.θ_γ : (D.θ ξ D.γ).val = root ξ := congrArg (fun a => ((ed₀ p).θ ξ a).val) D.l_γ
-
 theorem GroupOverPadicInt.near (δ : Chars G ℂ_[p]) : Tendsto (fun ξ => D.θ ξ * δ) (far p) (D.E.near ℂ_[p]) := by
   obtain ⟨r, -, l, m⟩ := Chars.exists_ball (p := p) δ
   have t : Tendsto (fun ξ : RootOfUnityPoint p => (ξ.2, δ)) (far p) (𝓟 {y | y.2 ∈ Chars.ball ℂ_[p] (D.E.D : Set G) r}) := tendsto_principal.2 (.of_forall fun _ d _ => m d trivial)

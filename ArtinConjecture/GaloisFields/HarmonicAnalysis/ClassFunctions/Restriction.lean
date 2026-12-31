@@ -86,8 +86,6 @@ def loc (i : W.Fam) (p : B.P) (h : grp W.n (B.split (pl p))) : ℂ :=
       else (((W.ζ i (pl p) : ℂ) • h.val.val) ^ deg p).trace)
   else (h.val.val ^ deg p).trace) - mu p) / (Real.sqrt (deg p) : ℂ)
 
-theorem x_loc (i : W.Fam) (p : B.P) (g : W.K) : W.x i p g = loc W i p (g (pl p)) := rfl
-
 theorem deg_tr (sp : Prop) (m : ℕ) (z : ℂ) :
     (fun g : grp W.n sp => ((z • g.val.val) ^ m).trace) ∈ Deg W.n sp m := by
   have h : ∀ (m : ℕ) a b, (fun g : grp W.n sp => (g.val.val ^ m) a b) ∈ Deg W.n sp m := by

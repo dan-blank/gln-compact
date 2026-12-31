@@ -72,14 +72,6 @@ theorem rank_U : rk S.U ℤ_[p] + 1 = F.d + S.primes.card := by
   rw [← finrank_classes (hS.hypU), ← rk_U (hS.surj), rk_of_cyclic (hS.hypU).cyclic (hS.fin_root')]
   exact fun e => (one_lt_q F).ne (by rw [← hS.orderOf_root, show root S = 1 from congrArg Subtype.val e, orderOf_one])
 
-open Classical in
-theorem finrank_homs : finrank ℤ_[p] (S.homs ℤ_[p]) = F.d + {v ∈ S.primes | v.place.IsDeep F.G}.card + 1 := by
-  have := rk_split (hS.hypU) ℤ_[p]
-  have u := hS.rank_U
-  simp only [rk_local_padic, Finset.sum_add_distrib, sum_pDeg, Finset.sum_const, Finset.card_univ, Fintype.card_coe, smul_eq_mul] at this
-  rw [Finset.card_filter, ← Finset.sum_coe_sort]
-  omega
-
 theorem exists_lift {ψ : F.G → ZMod p} (hψ : ψ ∈ S.homs (ZMod p))
     (h : ∀ w ∈ S, ¬ w.IsDeep F.G → ∀ g : F.G, ↑g ∈ w.D → IsOfFinOrder (cl (w.D ⊓ F.G) Set.univ g) → ψ g = 0) :
     ∃ η ∈ S.homs ℤ_[p], bar η = ψ := by

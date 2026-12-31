@@ -14,11 +14,6 @@ theorem indTr {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] [
   obtain ⟨w', him, -, ht⟩ := h w₀
   rw [ht, (famRes hr).2 u w e hu he w' w₀ him]
 
-theorem dCongr {x : LocalCorrespondence.LF} {n m : ℕ} {Φ : x.W} (hΦ : deg Φ = -1) (V : WD x n) (U : WD x m) (c : x.W →* ℂˣ)
-    (hc : IsOpen {w | c w = 1}) (h : ∀ w, deg w = 0 → V.tr w = U.tr w) : d V c = d U c := by
-  rw [dSum hΦ V (fun _ : Unit => U) c hc fun w hw => by simpa using h w hw]
-  simp
-
 theorem fullRho {x : LocalCorrespondence.LF} {n : ℕ} (V : WD x n) (c : x.W →* ℂˣ) (h : d V c = n) (w : x.W) (hw : deg w = 0) :
     V.ρ w = (c w : ℂ) • (1 : Mat n) := by
   rw [d] at h

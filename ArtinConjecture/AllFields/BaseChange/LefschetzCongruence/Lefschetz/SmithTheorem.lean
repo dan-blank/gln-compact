@@ -80,30 +80,6 @@ theorem FiniteCoh.fix (h : FiniteCoh ((chains (teich p κ)).obj X)) (hX : FinDim
       (ArtinAllFieldsProofs.SmithTheoryCounting.smithPair_of_decomp (ArtinAllFieldsProofs.SmithTheoryCounting.decomp_fix g' hg')
         (ArtinAllFieldsProofs.SmithTheoryCounting.degAbove_linearize _ hX')) hQ) k g hg hX h
 
-theorem acyclic_fix (h : ∀ i, Subsingleton ((coh _ i).obj (op ((chains (teich p κ)).obj X)))) (hX : FinDim X) (hg : g ^ p ^ k = 1)
-    (i : ℕ) : Subsingleton ((coh _ i).obj (op ((chains (teich p κ)).obj (fix g)))) := by
-  classical
-  have : IsAdicComplete (maximalIdeal (WittVector p κ)) (WittVector p κ) :=
-    ArtinAllFieldsProofs.SmithTheoryCounting.isAdicComplete_maximalIdeal
-  have hT : ∀ Y : Space κˣ, (∀ j, Subsingleton ((coh (WittVector p κ) j).obj (op ((chains (teich p κ)).obj Y)))) ↔
-      ((ArtinAllFieldsProofs.SmithTheoryCounting.chainsP κ).obj Y).Acyclic := by
-    intro Y
-    have : ∀ i, Module.Free (WittVector p κ) (((chains (teich p κ)).obj Y).X i) := fun i =>
-      Faithful.free faithful_teich (Y.V.obj (op (SimplexCategory.mk i)))
-    rw [coh_zero_iff (C := (chains (teich p κ)).obj Y)
-      (ArtinAllFieldsProofs.SmithTheoryCounting.constantCoeff_surjective (p := p) (κ := κ))]
-    obtain ⟨e⟩ := chains_red (teich p κ) (WittVector.constantCoeff : WittVector p κ →+* κ)
-    rw [ArtinAllFieldsProofs.SmithTheoryCounting.constantCoeff_comp_teich] at e
-    exact ⟨fun h' => ArtinAllFieldsProofs.SmithTheoryCounting.acyclic_of_iso (e.app Y) h',
-      fun h' => ArtinAllFieldsProofs.SmithTheoryCounting.acyclic_of_iso (e.app Y).symm h'⟩
-  have h2 := (hT X).1 h
-  exact (hT (fix g)).2 (ArtinAllFieldsProofs.SmithTheoryCounting.fix_induct (fun Y => ((ArtinAllFieldsProofs.SmithTheoryCounting.chainsP κ).obj Y).Acyclic)
-    (fun e h' => ArtinAllFieldsProofs.SmithTheoryCounting.acyclic_of_iso ((ArtinAllFieldsProofs.SmithTheoryCounting.chainsP κ).mapIso e) h')
-    (fun g' h' => FinDim.fix h' g')
-    (fun g' hg' hX' hQ => ArtinAllFieldsProofs.SmithTheoryCounting.SmithPair.acyclic
-      (ArtinAllFieldsProofs.SmithTheoryCounting.smithPair_of_decomp (ArtinAllFieldsProofs.SmithTheoryCounting.decomp_fix g' hg')
-        (ArtinAllFieldsProofs.SmithTheoryCounting.degAbove_linearize _ hX')) hQ) k g hg hX h2) i
-
 theorem dvd_of_forall_functional (w : WittVector p κ) (h : ∀ ℓ : WittVector p κ →+ ℤ_[p], (p : ℤ_[p]) ^ k ∣ ℓ w) :
     (p : WittVector p κ) ^ k ∣ w := ArtinAllFieldsProofs.PadicFunctionalLift.dvd_of_forall_functional w h
 

@@ -13,9 +13,6 @@ def Blk (s : ι → Bool) (U : Matrix ι ι K) : Prop := ∀ a b, s a ≠ s b �
 
 theorem IdOut.one (T : Finset ι) : IdOut T (1 : Matrix ι ι K) := fun _ _ _ => rfl
 
-theorem IdOut.row {T : Finset ι} {U : Matrix ι ι K} (h : IdOut T U) {a : ι} (ha : a ∉ T) (b : ι) :
-    U a b = (1 : Matrix ι ι K) a b := h a b (Or.inl ha)
-
 theorem IdOut.mul {T : Finset ι} {U V : Matrix ι ι K} (hU : IdOut T U) (hV : IdOut T V) : IdOut T (U * V) := by
   rintro a b (ha | hb)
   · rw [Matrix.mul_apply]

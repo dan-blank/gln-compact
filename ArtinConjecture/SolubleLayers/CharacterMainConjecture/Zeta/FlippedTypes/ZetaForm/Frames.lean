@@ -38,14 +38,6 @@ theorem exists_unflipped (F : Z.Flip B) {τ} (h : F.Induces τ) (g) : ∃ x, B.i
   · refine (k (Qb.conj * τ) fun h => n ?_).imp fun x h => ⟨h.1, iff_of_false (not_or.2 ⟨fun a => hg ((E h.1).1 a.1), h.2⟩) hg⟩
     simpa [mul_assoc] using mul_mem h (mul_mem (inv_mem (F.cm τ⁻¹)) (F.cm (B.loc 1 s * τ)⁻¹))
 
-theorem conn_eq (h : IsFlip t star) : B.P star ∪ t.mixed = t.conn := by
-  have k : ∀ {Φ v}, v ∈ placesOf B.ι Φ → ∃ x, B.inducedPlace x = v ∧ (x ∈ t.Φ ↔ v ∈ B.P star) := fun hv => by
-    obtain ⟨g, -, rfl⟩ := (B.placesOf_eq _).le hv
-    obtain ⟨-, F, τ, -, i, rfl⟩ := h
-    exact (exists_unflipped F i g).imp fun x h => ⟨h.1, by cases star <;> simp [mem_P, Typ.bar, Typ.flip, h.2]⟩
-  refine (Set.union_subset (fun v h => ?_) Set.inter_subset_left).antisymm fun v h => or_iff_not_imp_left.2 fun n => ⟨h, ?_⟩ <;> obtain ⟨x, e, i⟩ := k h
-  exacts [(B.placesOf_eq _).ge ⟨x, i.2 h, e⟩, (B.placesOf_eq _).ge ⟨x, mt i.1 n, e⟩]
-
 theorem emb_eq {L : Leg p} {G g} (hL : L.IsAt t star G g) {a b} : Rec.emb L.K a = Rec.emb L.K b ↔ (g * B.loc g a)⁻¹ * (g * B.loc g b) ∈ G := by
   rw [show (g * B.loc g a)⁻¹ * (g * B.loc g b) = B.locHom g (a⁻¹ * b) by rw [map_mul, map_inv]; simp [mul_assoc], B.locHom_apply, ← hL.field, AlgHom.ext_iff]
   exact forall_congr' fun x => (algebraMap (Qp p) ℂ_[p]).injective.eq_iff.trans (eq_comm.trans a.symm_apply_eq.symm)

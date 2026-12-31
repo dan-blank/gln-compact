@@ -98,9 +98,6 @@ theorem diag_conj {N : ℕ} {t : GL (Fin N) ℂ} (h : IsUnitaryElement₂ t) (hd
   · intro b _ hb; rw [hd b a hb, mul_zero]
   · simp
 
-theorem diag_ne {N : ℕ} {t : GL (Fin N) ℂ} (h : IsUnitaryElement₂ t) (hd : ∀ a b, a ≠ b → t.val a b = 0) (a : Fin N) :
-    t.val a a ≠ 0 := fun h0 => by simpa [h0] using diag_conj h hd a
-
 theorem prod_conjGL_zpow_eq_torusCharacter_neg {N : ℕ} {t : GL (Fin N) ℂ} (h : IsUnitaryElement₂ t) (hd : ∀ a b, a ≠ b → t.val a b = 0) (e : Fin N → ℤ) :
     (∏ a, ((cjG t).val a a) ^ (e a)) = ArtinGalois.HarmonicFormComparison.chT (fun a => -e a) t := by
   unfold ArtinGalois.HarmonicFormComparison.chT

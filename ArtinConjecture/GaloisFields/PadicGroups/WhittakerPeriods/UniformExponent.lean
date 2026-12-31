@@ -140,8 +140,3 @@ theorem main (hW : CompactInductionWhittakerVector) (hDu : DualCompactInductionW
       exact (mul_le_mul hcC (hbd _ (inv_mem hko)) (norm_nonneg _) (by positivity)).trans_eq (mul_one _)
 
 end ArtinGaloisProofs.a5e_db3
-
-theorem ArtinGalois.EllipticWhittakerLocal.deepUniformSizeOfPairing_holds : ArtinGalois.EllipticWhittakerLocal.DeepUniformSizeOfPairing := by
-  unfold ArtinGalois.EllipticWhittakerLocal.DeepUniformSizeOfPairing
-  intro hW hDu hP _ hU hS hE
-  exact ArtinGaloisProofs.a5e_db3.main hW hDu hP hU hS hE

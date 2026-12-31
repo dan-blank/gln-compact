@@ -43,10 +43,6 @@ theorem inj : ∀ᶠ m in NatHyperfilter, ∀ v w, (e w m)⁻¹ • B.v₀ ∈ p
       (prime_eq_of_mem ((he.isSetSeq hG v _).2 h))).subset (mem_prime_self _ _)
     exact (B.isReps L).inj v w g hg k
 
-theorem surj : ∀ᶠ m in NatHyperfilter, ∀ w : QPlace, w.char = p → ∃ v, w ∈ primeOf (G m) ((e v m)⁻¹ • B.v₀) := los_eventually_forall fun w h => by
-  obtain ⟨v, k⟩ := (B.isReps L).surj (.ofSeq p w) ((char_ofSeq _).trans (Germ.coe_eq.2 h))
-  exact ((he.isSetSeq hG v w).1 k).mono fun _ h => ⟨v, h⟩
-
 theorem tends {χ : LimitFieldTwist L} {f} (h : Tends f (fn χ)) {ε : ℝ} (ε0 : 0 < ε) : ∀ᶠ m in NatHyperfilter, ∀ (v : B.PrimesAboveP L) (s : v.K.fixingSubgroup), ∀ g ∈ G m,
     dist (f m (g * decompositionEmbedding₃ B (e v m) s)) (χ (B.loc L v.emb s) * f m g) < ε :=
   eventually_all.2 fun v => los fun s => los_eventually_forall fun g hg => by

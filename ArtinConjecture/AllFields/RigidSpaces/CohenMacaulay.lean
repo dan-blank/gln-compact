@@ -51,8 +51,6 @@ theorem exists_regular [IsCM A] (I : Ideal A) {n : ℕ} (h : n ≤ I.height) :
     ∃ l : List A, (∀ a ∈ l, a ∈ I) ∧ IsWeaklyRegular A l ∧ l.length = n :=
   ArtinAllFieldsProofs.RCm2.exists_regular (fun _ hl => quotient_regular hl) I h
 
-theorem associatedPrimes_eq [IsCM A] : associatedPrimes A A = minimalPrimes A := ArtinAllFieldsProofs.RCm2.associatedPrimes_eq_minimalPrimes A
-
 theorem mem_nonZeroDivisors [IsCM A] {a : A} (h : ∀ P ∈ minimalPrimes A, a ∉ P) : a ∈ nonZeroDivisors A := ArtinAllFieldsProofs.RCm2.mem_nonZeroDivisors h
 
 theorem mem_of_minimalPrimes (I : Ideal A) [IsCM (A ⧸ I)] {a : A} (h : ∀ P ∈ I.minimalPrimes, ∃ s ∉ P, s * a ∈ I) : a ∈ I := ArtinAllFieldsProofs.RCm2.mem_of_minimalPrimes I h
@@ -186,11 +184,6 @@ theorem iff_flat : IsCM B ↔ IsCM A ∧ IsCM (B ⧸ (maximalIdeal A).map (algeb
 theorem flat_quotient {l : List B} (h : IsWeaklyRegular (B ⧸ (maximalIdeal A).map (algebraMap A B)) l) :
     IsWeaklyRegular B l ∧ Module.Flat A (B ⧸ Ideal.ofList l) :=
   ArtinAllFieldsProofs.RCm3.seq_flat ((map_maximalIdeal_le _).trans (maximalIdeal_le_jacobson ⊥)) h
-
-theorem eq_zero_of_fibre [IsCM (B ⧸ (maximalIdeal A).map (algebraMap A B))] {b : B}
-    (h : ∀ P ∈ ((maximalIdeal A).map (algebraMap A B)).minimalPrimes, ∃ s ∉ P, s * b = 0) : b = 0 :=
-  ArtinAllFieldsProofs.RCm3.eq_zero_of_colon ((map_maximalIdeal_le (algebraMap A B)).trans (maximalIdeal_le_jacobson ⊥)) fun _ hz =>
-    mem_of_minimalPrimes _ fun P hP => (h P hP).imp fun s hs => ⟨hs.1, hz s hs.2⟩
 
 end flat
 

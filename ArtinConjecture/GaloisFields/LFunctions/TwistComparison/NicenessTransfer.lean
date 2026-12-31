@@ -13,7 +13,6 @@ section Lemmas₂
 variable {x : LocalCorrespondence.LF}
 theorem inverse_lFactor_weilDeligneCast {n n' : ℕ} (h : n' = n) (V : WD x n') (Φ : x.W) (s : ℂ) :
     (weilDeligneCast h V).WeilDeligneLFactorInv Φ s = V.WeilDeligneLFactorInv Φ s := by subst h; rfl
-theorem weilDeligneCast_inv {n n' : ℕ} (h : n' = n) (V : WD x n') : (weilDeligneCast h V).inv = ⊥ ↔ V.inv = ⊥ := by subst h; rfl
 theorem dual_cast {n n' : ℕ} (h : n = n') (V : WD x n) (Vd : WD x n') (hd : (h ▸ V : WD x n').IsDual Vd) :
     V.IsDual (weilDeligneCast h.symm Vd) := by subst h; exact hd
 theorem isTen_cast_l {n n' m l : ℕ} (h : n = n') (c : WD x n) (V : WD x m) (T : WD x l) (hT : c.IsTensorProductWD V T) :
@@ -22,9 +21,6 @@ theorem isTen_cast_r {n m m' l : ℕ} (h : m = m') (V : WD x n) (c : WD x m) (T 
     V.IsTensorProductWD (weilDeligneCast h c) T := by subst h; exact hT
 theorem inverse_lFactor_twist_weilDeligneCast {n n' : ℕ} (h : n' = n) (V : WD x n') (c : WD x 1) (Φ : x.W) (s : ℂ) :
     (weilDeligneTwistByChar (weilDeligneCast h V) c).WeilDeligneLFactorInv Φ s = (weilDeligneTwistByChar V c).WeilDeligneLFactorInv Φ s := by subst h; rfl
-theorem iso_cast {n n' : ℕ} (h : n = n') {V : WD x n} {U : WD x n'} (hI : (h ▸ V : WD x n').Iso U) :
-    V.Iso (weilDeligneCast h.symm U) := by subst h; exact hI
-
 theorem nrm_char (hWDb : ArtinGalois.EL.WDb) (s : ℂ) : ∃ c : WD x 1, ∀ w, ch c w = LocalCorrespondence.LF.nrm s w := by
   have hne : ∀ w, LocalCorrespondence.LF.nrm (x := x) s w ≠ 0 := fun w => by
     unfold LocalCorrespondence.LF.nrm; exact Complex.cpow_ne_zero_iff.mpr (Or.inl q_ne_zero)

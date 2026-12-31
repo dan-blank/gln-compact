@@ -39,6 +39,4 @@ def KoszulCoordinateChange : Prop :=
       Matrix.kroneckerMap (· * ·) (MinorMatrix₂ Pmᵀ) (1 : Matrix δ δ ℂ) * Matrix.kroneckerMap (· * ·) (UnitaryBaseChange.Lam (Pm * D' * Pn)ᵀ) M =
         Matrix.kroneckerMap (· * ·) (UnitaryBaseChange.Lam D'ᵀ) M * Matrix.kroneckerMap (· * ·) (MinorMatrix₂ Pmᵀ) (1 : Matrix δ δ ℂ)
 
-def KoszulChangeReduction : Prop := LamMul → KoszulDifferentialChangeBasis → KoszulCoordinateChange
-
 end ArtinAllFieldsProofs.P3_11

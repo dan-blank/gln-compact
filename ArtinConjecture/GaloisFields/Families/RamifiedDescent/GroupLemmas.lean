@@ -217,9 +217,6 @@ def chD {x : LocalCorrespondence.LF} (c : x.W →* ℂˣ) (S : Set x.W) (hS : Is
     rw [map_sub, Polynomial.aeval_X, Polynomial.aeval_C, Algebra.algebraMap_eq_smul_one]
     exact sub_self _
 
-theorem chD_apply {x : LocalCorrespondence.LF} (c : x.W →* ℂˣ) (S : Set x.W) (hS : IsOpen S) (h1 : 1 ∈ S) (hc : ∀ u ∈ S, c u = 1)
-    (u : x.W) : (chD c S hS h1 hc).ρ u = (c u : ℂ) • (1 : LocalCorrespondence.Mat 1) := rfl
-
 theorem sum_one {x : LocalCorrespondence.LF} {n : ℕ} {U : Fin n → WD x 1} {V : WD x n} (h : WD.IsSum U 0 V) {g : x.W}
     (hg : V.ρ g = 1) (k : Fin n) : (U k).ρ g 0 0 = 1 := by
   obtain ⟨-, j, ht, hj⟩ := h

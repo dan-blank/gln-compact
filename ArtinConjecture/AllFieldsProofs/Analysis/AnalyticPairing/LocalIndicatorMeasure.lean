@@ -4,7 +4,6 @@ import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.MahlerDivisibili
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.LocalOverconvergence
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.LocalVectorExistence
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.IntegersPoint
-import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.IndicatorFunction
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.IndicatorValue
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3

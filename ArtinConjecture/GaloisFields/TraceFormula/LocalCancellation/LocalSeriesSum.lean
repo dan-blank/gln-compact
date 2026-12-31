@@ -1,6 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.LocalCancellation.SliceReading
 import ArtinConjecture.GaloisFields.TraceFormula.LocalCancellation.SliceKernel
-import ArtinConjecture.GaloisFields.Statements.LocalKernels.SpectralKernelConditional
+import ArtinConjecture.GaloisFields.Statements.LocalKernels.SpectralKernel
 import ArtinConjecture.GaloisFields.Statements.LocalKernels.TestDataBounded
 import ArtinConjecture.GaloisFields.Statements.LocalKernels.LocalDataOfSums
 set_option autoImplicit false

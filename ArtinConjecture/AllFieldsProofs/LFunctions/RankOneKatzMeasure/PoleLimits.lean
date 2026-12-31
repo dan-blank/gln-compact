@@ -1,5 +1,4 @@
 import ArtinConjecture.AllFieldsProofs.LFunctions.RankOneKatzMeasure.Lemmas
-import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Zeta.KatzMeasurePole
 set_option autoImplicit false
 
 noncomputable section

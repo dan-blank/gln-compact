@@ -15,6 +15,5 @@ def PiLoc : Prop := ∀ (n : ℕ) (k : Fin n → ℤ) (u : Fin n → ℂ),
     ∀ F ∈ Submodule.span ℂ (AutomorphicRepresentationsGL.principalSeriesKFinite fun i => AutomorphicRepresentationsGL.chC (k i) (u i)), F t = (∏ a, (t.val a a) ^ (k a)) * F 1) ∧
   ∀ W : Submodule ℂ (GL (Fin n) ℂ → ℂ), W ≤ Submodule.span ℂ (AutomorphicRepresentationsGL.principalSeriesKFinite fun i => AutomorphicRepresentationsGL.chC (k i) (u i)) →
     FiniteDimensional ℂ W → (∀ t ∈ AutomorphicRepresentationsGL.UnitaryMaximalCompact ℂ (Fin n), ∀ F ∈ W, (fun g => F (g * t)) ∈ W) → W ≠ ⊥ → ∃ F ∈ W, F 1 ≠ 0
-def PiFrobOf : Prop := PiMod → PiLoc → PiFrob
 def KFiniteSmoothOfModule : Prop := PiMod → KFiniteLevelVectorsSmooth
 end ArtinGalois.HarmonicFormComparison

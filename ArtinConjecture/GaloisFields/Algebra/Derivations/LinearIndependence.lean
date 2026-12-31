@@ -11,10 +11,6 @@ def mkD {S M : Type} [CommRing S] [AddCommGroup M] [Module S M] (f : S → M)
     Derivation ℤ S M :=
   Derivation.mk' (AddMonoidHom.mk' f hadd).toIntLinearMap hmul
 
-theorem mkD_apply {S M : Type} [CommRing S] [AddCommGroup M] [Module S M] (f : S → M)
-    (hadd : ∀ x y, f (x + y) = f x + f y) (hmul : ∀ x y, f (x * y) = x • f y + y • f x) (x : S) :
-    mkD f hadd hmul x = f x := rfl
-
 theorem etale_uniq {S B M : Type} [CommRing S] [CommRing B] [Algebra S B] [Algebra.FormallyEtale S B]
     [AddCommGroup M] [Module B M] (f : B → M) (hadd : ∀ x y, f (x + y) = f x + f y)
     (hmul : ∀ x y, f (x * y) = x • f y + y • f x) (h0 : ∀ s, f (algebraMap S B s) = 0) (b : B) : f b = 0 := by

@@ -40,6 +40,4 @@ def SplitPointwiseUnfolding : Prop := ∀ (G : Glob F k) (m r' : ℕ), 2 * (r' +
           (Q.D.ψ (z.2 (Fin.last r') - z.1 (Fin.last r')) : ℂ) ∂((Measure.pi fun _ => Q.D.dx).prod (Measure.pi fun _ => Q.D.dx)))
 
 def SplitPointwiseUnfoldingAllFields : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], SplitPointwiseUnfolding (F := F) (k := k)
-def SplitUnfoldingOfPointwise : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k],
-  SplitOrbitalZetaAbsConvergent (F := F) (k := k) → SplitPointwiseUnfolding (F := F) (k := k) → SplitZetaUnfolding (F := F) (k := k)
 end ArtinGalois.EllipticWhittakerLocal

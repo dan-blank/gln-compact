@@ -38,8 +38,6 @@ theorem op_eq_pull (hA : IsUnit A) (α : M p ι) : 𝔈.op A α = 𝔈.pull A α
 
 theorem mat_submatrix (hA : IsUnit A) (e : κ ≃ ι) (a b : Pole p ι) :
     𝔈.mat (A.submatrix e e) (subPole e a) (subPole e b) = 𝔈.mat A a b := LocalModelAction.mat_submatrix 𝔈 hA e a b
-theorem pull_perm (e : Equiv.Perm ι) (α : M p ι) (a : Pole p ι) :
-    𝔈.pull (e.permMatrix (Q2 p)) α a = Equiv.Perm.sign e • α (subPole e a) := LocalModelAction.pull_perm 𝔈 e α a
 theorem mat_blockDiagonal {I : κ → Type} [∀ w, Fintype (I w)] [∀ w, DecidableEq (I w)] {A : ∀ w, Matrix (I w) (I w) (Q2 p)}
     (hA : ∀ w, IsUnit (A w)) (a b : Pole p (Σ w, I w)) :
     𝔈.mat (Matrix.blockDiagonal' A) a b = ∏ w, 𝔈.mat (A w) (subPole (Sigma.mk w) a) (subPole (Sigma.mk w) b) := LocalModelAction.mat_blockDiagonal 𝔈 κ hA a b
@@ -69,12 +67,6 @@ instance {V : Type} [NormedAddCommGroup V] [NormedSpace (PadicAlgCl p) V] [IsUlt
 variable {V V' : Type} [AddCommGroup V] [Module (Z2 p) V] [TopologicalSpace V]
   [AddCommGroup V'] [Module (Z2 p) V'] [TopologicalSpace V']
 
-theorem IsCoeff.of_discrete [DiscreteTopology V] (h : ∀ v : V, ∃ n : ℕ, p ^ n • v = 0) : IsCoeff p V := by
-  refine ⟨inferInstance, inferInstance, inferInstance, fun v => ?_, fun f hf => ?_⟩
-  · obtain ⟨n, hn⟩ := h v
-    exact tendsto_atTop_of_eventually_const fun m (k : n ≤ m) => by rw [← pow_sub_mul_pow p k, mul_smul, hn, smul_zero]
-  · rw [nhds_discrete, tendsto_pure] at hf
-    exact summable_of_hasFiniteSupport hf
 instance {S : Type} [IsCoeff p V] : IsCoeff p (S → V) := by
   obtain ⟨_, _, _, h, k⟩ := ‹IsCoeff p V›
   have := hasBasis_pi fun _ : S => IsLinearTopology.hasBasis_submodule (Z2 p) (M := V)
@@ -152,19 +144,4 @@ theorem op_add (hα : Null α) (hβ : Null β) (A : Matrix ι ι (Q2 p)) : 𝔈.
   exact funext fun b => (tsum_congr fun a => smul_add _ _ _).trans ((𝔈.hasSum_op hα A b).add (𝔈.hasSum_op hβ A b)).tsum_eq
 theorem map_op [T2Space V'] (f : V →ₗ[Z2 p] V') (hf : Continuous f) (hα : Null α) (A : Matrix ι ι (Q2 p)) (b : Pole p ι) :
     f (𝔈.op A α b) = 𝔈.op A (fun a => f (α a)) b := ((𝔈.hasSum_op hα A b).map f hf).tsum_eq.symm.trans (tsum_congr fun _ => f.map_smul _ _)
-theorem op_mem {L : Submodule (Z2 p) V} (hL : IsClosed (L : Set V)) (h : ∀ a, α a ∈ L) (A : Matrix ι ι (Q2 p)) (b : Pole p ι) :
-    𝔈.op A α b ∈ L := tsum_mem hL fun a => L.smul_mem _ (h a)
-theorem eventually_op (hα : Null α) {U : Set V} (hU : U ∈ 𝓝 0) : ∀ᶠ A : GL ι (Q2 p) in 𝓝 1, ∀ b, 𝔈.op A.1 α b - α b ∈ U := by
-  have h := ‹IsCoeff p V›
-  have := h.group; have := h.t2
-  obtain ⟨N, hN, c, k⟩ := h.exists_submodule hU
-  have hc (a : Pole p ι) : Tendsto (fun x : GL ι (Q2 p) × Pole p ι => 𝔈.mat x.1.1 a x.2 - 𝔈.mat 1 a x.2) (𝓝 1 ×ˢ 𝓟 .univ) (𝓝 0) :=
-    NormedAddGroup.tendsto_nhds_zero.2 fun ε hε => eventually_prod_principal_iff.2 <|
-      (LocalModelAction.eventually_pull 𝔈 a (half_pos hε)).mono fun A hA b _ => by
-        rw [← LocalModelAction.norm_toC, map_sub, LocalModelAction.toC_mat 𝔈 A.isUnit, LocalModelAction.toC_mat 𝔈 isUnit_one, pull_one]
-        exact (M.norm_le_iff.1 hA b).trans_lt (half_lt_self hε)
-  filter_upwards [eventually_prod_principal_iff.1 (h.eventually_smul hc hα hN)] with A hA b
-  rw [← congrFun (𝔈.op_one α) b, ← ((𝔈.hasSum_op hα A.1 b).sub (𝔈.hasSum_op hα 1 b)).tsum_eq]
-  exact k (tsum_mem c fun a => by rw [← sub_smul]; exact hA b trivial a)
-
 end ArtinSoluble.L.Loc.Curve

@@ -18,8 +18,6 @@ def Cob (ρ : ι → Matrix ν ν R) : Submodule R (ι → ν → R) where
 
 theorem cob_le : Cob ρ ≤ Coc ρ := fun h ⟨t, x⟩ a b => by simp [x, mulVec_sub]
 
-theorem cocycle_apply_one₂ (c : h ∈ Coc ρ) : h 1 = 0 := by simpa using c 1 1
-
 theorem cocycle_apply_conj₃ (c : h ∈ Coc ρ) (a g) : h (a * g * a⁻¹) = ρ a *ᵥ h g - (ρ (a * g * a⁻¹) *ᵥ h a - h a) := by
   have := c (a * g * a⁻¹) a
   rw [inv_mul_cancel_right, c] at this

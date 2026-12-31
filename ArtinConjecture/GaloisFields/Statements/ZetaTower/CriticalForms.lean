@@ -62,28 +62,12 @@ def LatEx : Prop := ForallPadicBases fun p _ B => ∀ (K : IntermediateField ℚ
   (∃ (nd : ℕ) (V : FiniteAdelicGeneralLinear₂ K N → Matrix (Fin nd) (Fin nd) ℂ_[p]), IsLat B.ι k O V) ∧
   ∀ (F : Flip B) res, IsRes B.ι res → K.fixingSubgroup ≤ F.k → ∃ (l : LocDat p) (h : l.N = N) (g : Fin l.n → GQ) (nd : ℕ)
     (V : FiniteAdelicGeneralLinear₂ K N → Matrix (Fin nd) (Fin nd) ℂ_[p]), IsLat B.ι k O V ∧ IsLoc F res K l (h ▸ k) O (h ▸ V) g
-def KatzUnr {p : ℕ} [Fact p.Prime] (B : Base p) : Prop := ∀ star (π : Form) S T, π.G ≤ B.E → B.IsModulus star π.G S T → (∀ v ∉ S, π.Unr v) →
-  (∃ θ, B.IsKatz star π S T θ) ∧ ∀ θ, B.IsKatz star π S T θ → ∀ F : Subfield ℂ_[p], IsClosed (F : Set ℂ_[p]) →
-    WittSubring p ≤ F.toSubring → (∀ v ∉ S, ∀ i, (π.H B.ι v).coeff i ∈ F) →
-    ∀ f, IsFn π.G S f → (∀ g ∈ π.G, f g ∈ WittSubring p) → θ f ∈ F
-def ExUnr : Prop := ClassEx → Clozel → LocWell → TwEx → LamEx → Dens → LatEx → ForallPadicBases fun _ _ B => KatzOp B → KatzUnr B
-def CriticalFormLemma : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : IntermediateField ℚ Qb) [NumberField K] (S : Set QPlace) (v : QPlace) φ
-  (O : Subring ℂ_[p]) (H : ℂ_[p][X]), IsFinitePlaceSet K.fixingSubgroup S → (∀ u : QPlace, u.char = p → u ∈ S) → v ∉ S →
-  IsFrob K.fixingSubgroup v φ → (O = WittSubring p ∨ ∀ x, x ∈ O ↔ ‖x‖ ≤ 1) → (∀ i, H.coeff i ∈ O) → (∃ i, ‖H.coeff i‖ = 1) →
-  ∀ f, IsFn K.fixingSubgroup S f → (∀ g ∈ K.fixingSubgroup, f g ∈ O) → ∃ f', IsFn K.fixingSubgroup S f' ∧
-    (∀ g ∈ K.fixingSubgroup, f' g ∈ O) ∧ ∀ g ∈ K.fixingSubgroup, f g = H.sum fun i a => a * f' (φ ^ i * g)
 def HeckePolynomialsCoprime : Prop := LocWell → ForallPadicBases fun p _ B => ∀ (π : Form) (v : QPlace), π.G ≤ B.E → v.char ≠ p →
   ∃ (Hd : ℂ[X]) (m : ℕ), IsCoprime (π.euler (π.pl v)) Hd ∧ IsCoprime (π.euler (π.pl v)) X ∧
     ∀ χ π' φ (z : ℂ), π.IsTwist B.ι χ π' → (∀ i ∈ π.G, i ∈ v.I → χ i = 1) → IsFrob π.G v φ → B.ι z = χ φ →
       π'.euler (π'.pl v) = (π.euler (π.pl v)).comp (C z * X) ∧ ∃ c : ℝ, ∀ s : ℂ, c < s.re →
         let y := z * ((LocalCorrespondence.lf (π.pl v)).q : ℂ) ^ (-s)
         (π.euler (π.pl v)).eval y * (π'.gamma (π'.pl v) s)⁻¹ * y ^ m = Hd.eval y
-structure KatzGen {p : ℕ} [Fact p.Prime] (B : Base p) : Prop where
-  isKatz : ∀ star (π : Form) S T, π.G ≤ B.E → B.IsModulus star π.G S T → B.IsKatz star π S T (B.katzThetaMeasure star π S T)
-  norm : ∀ star (π : Form) S T, π.G ≤ B.E → B.IsModulus star π.G S T → ∀ v ∉ S, ∀ φ, IsFrob π.G v φ →
-    ∀ f, IsFn π.G S f → B.katzThetaMeasure star π (S ∪ primeOf π.G v) T f =
-      ∑ i ∈ Finset.range (π.N + 1), (π.H B.ι v).coeff i * B.katzThetaMeasure star π S T fun g => f (φ ^ i * g)
-def ExGen : Prop := LocWell → AvatarLocalAgreement → TwEx → LamEx → Dens → CriticalFormLemma → HeckePolynomialsCoprime → ForallPadicBases fun _ _ B => KatzUnr B → KatzGen B
 def InductionBaseChangeExact : Prop := LocWell → TwEx → LamEx → CriticalFormFunctionalEquation → ForallPadicBases fun p _ B => ∀ (G G₁ : Subgroup GQ) (v : QPlace), G₁ ≤ G →
   G ≤ B.E → ∃ u : ℂ, u ^ 4 = 1 ∧ ((∀ g ∈ G, ∀ h ∈ G₁, g * h * g⁻¹ ∈ G₁) → Odd (G₁.relIndex G) → u = 1) ∧
   ∀ (π π₁ : Form) (s : Finset QPlace), π.G = G → π₁.G = G₁ → Set.BijOn π₁.pl s (π₁.pl '' {w | π.pl w = π.pl v}) →
@@ -95,27 +79,4 @@ def InductionBaseChangeExact : Prop := LocWell → TwEx → LamEx → CriticalFo
       ∏ i, (π' i).euler ((π' i).pl v) = ∏ w ∈ s, (π₁.euler (π₁.pl w)).comp (X ^ (resDeg G₁ w / resDeg G w)) ∧
       ∃ Z : Set ℂ, Z.Countable ∧ ∀ z ∉ Z,
         ∏ i, (π' i).gamma ((π' i).pl v) z = u ^ π.N * ∏ w ∈ s, π₁.gamma (π₁.pl w) z)
-def BracketInductionBaseChange : Prop := LocWell → TwEx → LamEx → CriticalFormFunctionalEquation → InductionBaseChangeExact → ForallPadicBases fun p _ B => ∀ (G G₁ : Subgroup GQ) (T : Set QPlace), G₁ ≤ G → G ≤ B.E →
-  IsFinitePlaceSet G T → ∃ u : ℂ, u ^ 4 = 1 ∧ ((∀ g ∈ G, ∀ h ∈ G₁, g * h * g⁻¹ ∈ G₁) → Odd (G₁.relIndex G) → u = 1) ∧
-  ∀ (π π₁ : Form) (S : Set QPlace), π.G = G → π₁.G = G₁ → IsFinitePlaceSet G S → T ⊆ S →
-    (π.IsInd π₁ → ∀ b, π.IsBracket S T b → π₁.IsBracket S T fun s => u ^ π₁.N * b s) ∧
-    (π.IsBC π₁ → ∀ (I : Type) [Fintype I] (α : I → GQ → ℂ_[p]) (π' : I → Form) (b : I → ℂ → ℂ),
-      Fintype.card I = G₁.relIndex G → (∀ i, IsChar G Set.univ (α i) ∧ ∀ g ∈ G₁, α i g = 1) →
-      (∀ i j, i ≠ j → ∃ g ∈ G, α i g ≠ α j g) → (∀ i, π.IsTwist B.ι (α i) (π' i)) →
-      (∀ i, IsChar G S (α i)) ∨ ((Fintype.card I).Prime ∧ ∀ v ∉ S, π.Unr v) →
-      (∀ i, (π' i).IsBracket (S ∪ {v | ∃ g ∈ G, g ∈ v.I ∧ α i g ≠ 1}) T (b i)) →
-      (∀ g, π₁.wt g = π.wt g) ∧ π₁.IsBracket S T fun s => u ^ π.N * ∏ i, b i s)
-def InterpolationOfKatzHypotheses : Prop := AvatarLocalAgreement → LocWell → TwEx → LamEx → Dens → InductionBaseChangeExact → BracketInductionBaseChange → CriticalFormFunctionalEquation → ForallPadicBases fun _ _ B => KatzUnr B → KatzGen B → OneFormMeasureTheorem B
-def UnramifiedFactorProperty {p : ℕ} [Fact p.Prime] (B : Base p) : Prop := ∀ star (G : Subgroup GQ) S T (N : ℕ), G ≤ B.E → B.IsModulus star G S T →
-  ∃ y ∈ G, ∃ c ∈ WittSubring p, ‖c‖ = 1 ∧ ∀ (π π' : Form) ω χ, π.G = G → π.N = N → (∀ v ∉ S, π.Unr v) → IsDual π π' → IsCC B.ι π ω →
-    IsChar G S χ → B.katzThetaMeasure star π S T χ = c * ω y * χ y ^ N * B.katzThetaMeasure (!star) π' S (S \ T) fun g => eps p g / χ g
-def ZfN : Prop := LocalCorrespondence.LLC → AvatarLocalAgreement → LocWell → TwEx → LamEx → Dens → CriticalFormFunctionalEquation → ForallPadicBases fun _ _ B => OneFormMeasureTheorem B → UnramifiedFactorProperty B
-def ModulusCharacterProperty {p : ℕ} [Fact p.Prime] (B : Base p) : Prop := ∀ star (π : Form) S T (c : GQ) (Kc : IntermediateField ℚ Qb) [NumberField Kc]
-  (h χ : GQ → ℂ_[p]), π.G ≤ B.E → B.IsModulus star π.G S T → π.Polarised c → c ∉ B.E → (∀ g ∈ π.G, ‖eps p g - 1‖ < 1) →
-  ‖eps p c + 1‖ < 1 → Kc.fixingSubgroup = π.G ⊔ Subgroup.zpowers c → IsChar π.G S h →
-  (∀ g ∈ π.G, h g ^ 2 = eps p g ∧ ‖h g - 1‖ < 1) → IsChar π.G S χ →
-  (∀ g ∈ π.G, ‖χ g - 1‖ < 1 ∧ χ (c * g * c⁻¹) * χ g = 1) →
-  Odd (InfinitePlace.nrComplexPlaces Kc +
-    (π.pl '' {v | π.pl (c • v) = π.pl v ∧ ∃ g ∈ π.G, g ∈ v.I ∧ χ g ≠ 1}).ncard) → B.katzThetaMeasure star π S T (h * χ) = 0
-def ZgN : Prop := LocalCorrespondence.LLC → AvatarLocalAgreement → LocWell → TwEx → LamEx → Dens → CriticalFormFunctionalEquation → HeckePolynomialsCoprime → ForallPadicBases fun _ _ B => OneFormMeasureTheorem B → ModulusCharacterProperty B
 end ArtinGalois.ZZ

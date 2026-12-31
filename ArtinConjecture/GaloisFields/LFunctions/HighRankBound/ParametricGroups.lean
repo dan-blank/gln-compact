@@ -18,7 +18,6 @@ namespace ParametricGroup
 variable {Z Z' : Type}
 def ev (G : ParametricGroup B Z) (z : Z) : Grp B := (G.α z, List.ofFn fun a => (G.π a, G.s z a))
 def comp (G : ParametricGroup B Z) (f : Z' → Z) : ParametricGroup B Z' := ⟨G.m, G.α ∘ f, G.π, G.s ∘ f⟩
-lemma ev_comp (G : ParametricGroup B Z) (f : Z' → Z) (z : Z') : (G.comp f).ev z = G.ev (f z) := rfl
 end ParametricGroup
 
 structure IsClosedUnderEntireCalculus {Z : Type} (Gd : (Z → ℂ) → Prop) : Prop where

@@ -111,18 +111,6 @@ theorem minor_eraseMat {b : Bool} {y : Mat n R} (h : Tri b y) (t : Fin n → R) 
     minor t j (eraseEntriesAcross Z y) = minor t j y :=
   det_eq_of_tri b (tri_blk (tri_eraseMat h Z) t j) (tri_blk h t j) fun i => by simp [Gal.blk, toMat, eraseMat_apply_self]
 
-theorem diag_sum {b : Bool} {y y' : Mat n R} (hy : Tri b y) (hy' : Tri b y') (w : Fin (n + 1) → R) (i : Fin (n + 1)) :
-    ∑ m, w m * y i m * y' m i = w i * y i i * y' i i :=
-  Finset.sum_eq_single i (fun m _ ne => by rcases out_or_self (b := b) ne with o | o <;> simp [hy _ _ o, hy' _ _ o])
-    (by simp)
-
-theorem diag_sum_sub {b : Bool} {y y' : Mat n R} (hy : Tri b y) (hy' : Tri b y') {j : Fin n}
-    (w : {i : Fin (n + 1) // (j : ℕ) < i} → R) (i : {i : Fin (n + 1) // (j : ℕ) < i}) :
-    ∑ m, w m * y i m * y' m i = w i * y i i * y' i i :=
-  Finset.sum_eq_single i (fun m _ ne => by
-    rcases out_or_self (b := b) (i := i.1) (m := m.1) (fun e => ne (Subtype.ext e)) with o | o <;> simp [hy _ _ o, hy' _ _ o])
-    (by simp)
-
 theorem diag_sum_blk {b : Bool} {y y' : Mat n R} (hy : Tri b y) (hy' : Tri b y') (t : Fin n → R) (j : Fin n)
     (i : {i : Fin (n + 1) // (j : ℕ) < i}) : (blk t j y * blk t j y') i i = blk t j y i i * blk t j y' i i := by
   rw [Matrix.mul_apply]

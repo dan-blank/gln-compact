@@ -27,9 +27,6 @@ theorem cont_of_bounded [IsNoetherianRing A] [NormedCommRing R] (x : A →+* R) 
 open scoped Matrix.Norms.Operator
 variable [NormedField C] [CommRing R] [Algebra C R] [Fintype ι] [DecidableEq ι] (b : Module.Basis ι C R)
 
-abbrev basisNorm : NormedCommRing R := .induced R (Matrix ι ι C) (Algebra.leftMulMatrix b) (Algebra.leftMulMatrix_injective b)
-
-abbrev basisNormAlg : letI := basisNorm b; NormedAlgebra C R := .induced C R (Matrix ι ι C) (Algebra.leftMulMatrix b)
 end
 
 variable {p : ℕ} [Fact p.Prime] {D : Fields p} {Y : Fam D}
@@ -68,36 +65,5 @@ theorem norm_pt_le (x : Y.Pt) (a) : ‖x a‖ ≤ 1 := by
 
 theorem cont_pt (x : Y.Pt) : Cont x := cont_of_bounded x.toRingHom (norm_pt_le x) fun _ ha =>
   Ideal.subset_span (tendsto_pow_atTop_nhds_zero_of_norm_lt_one (norm_pt_lt x ha))
-
-theorem cont_jet {C R : Type} [NormedField C] [NormedAlgebra (Qp p) C] [NormedCommRing R] [NormedAlgebra C R] (J : Y.Jet)
-    (f : J.A →+* R) (hO : ∀ a : Y.O, f.comp J.x (algebraMap _ _ a) = algebraMap C R (algebraMap (Qp p) _ (algebraMap _ _ a))) :
-    Cont (f.comp J.x) := by
-  have : IsArtinianRing J.A := .of_finite (Qp p) _
-  have nil : ∀ a, Y.x₀ a = 0 → IsNilpotent (f.comp J.x a) := fun a h =>
-    (Ring.KrullDimLE.isNilpotent_iff_mem_nonunits.2 fun u => (IsUnit.map J.r u).ne_zero ((J.r_x a).trans h)).map f
-  generalize f.comp J.x = x at *
-  obtain ⟨k, s, hs⟩ := Submodule.fg_iff_exists_fin_generating_family.1 (IsNoetherian.noetherian (RingHom.ker Y.x₀))
-  have b : ∀ (n : ℕ) r, (∀ a ∈ RingHom.ker Y.x₀ ^ n, x a * r = 0) → ∃ M, ∀ a, ‖x a * r‖ ≤ M := fun n => by
-    induction n with
-    | zero => exact fun r h => ⟨0, by simpa using h⟩
-    | succ n ih =>
-      intro r h
-      choose M hM using fun i => ih (x (s i) * r) fun a ha => by
-        rw [← mul_assoc, ← map_mul]; exact h _ (Ideal.mul_mem_mul ha (hs.le (Ideal.subset_span ⟨i, rfl⟩)))
-      refine ⟨∑ i, M i + ‖r‖, fun a => ?_⟩
-      obtain ⟨c, e⟩ := Ideal.mem_span_range_iff_exists_fun.1 (hs.ge (x₀_sub a))
-      rw [← eq_sub_iff_add_eq.1 e]
-      simp only [map_add, map_sum, map_mul, add_mul, Finset.sum_mul, mul_assoc, hO, ← Algebra.smul_def]
-      refine norm_add_le_of_le (norm_sum_le_of_le _ fun i _ => hM i _) ?_
-      rw [norm_smul, norm_algebraMap']; exact mul_le_of_le_one_left (norm_nonneg _) (norm_O _)
-  obtain ⟨n, le⟩ := Ideal.exists_pow_le_of_le_radical_of_fg (I := RingHom.ker Y.x₀) (J := RingHom.ker x)
-    (fun a ha => (nil a ha).imp fun n h => (map_pow x a n).trans h) (IsNoetherian.noetherian _)
-  obtain ⟨M, hM⟩ := b n 1 fun a ha => (mul_one _).trans (le ha)
-  refine cont_of_bounded x (M := M) (by simpa using hM) fun a ha => ?_
-  rw [← sub_add_cancel a (algebraMap Y.O _ (Y.origin a))]
-  refine add_mem (Ideal.subset_span (nil _ (x₀_sub a)).isTopologicallyNilpotent) (Ideal.subset_span ?_)
-  rw [Set.mem_setOf, hO]
-  exact (IsTopologicallyNilpotent.map (continuous_algebraMap (Qp p) C)
-    (tendsto_pow_atTop_nhds_zero_of_norm_lt_one (norm_pt_lt Y.x₀ ha))).map (continuous_algebraMap C R)
 
 end ArtinSoluble.Z.ZetaCocycleBoundary

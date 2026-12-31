@@ -69,8 +69,6 @@ theorem surj (h : Module.finrank F K = 1) : Function.Surjective (algebraMap F K)
 def eqv (h : Module.finrank F K = 1) : F ≃+* K :=
   RingEquiv.ofBijective (algebraMap F K) ⟨(algebraMap F K).injective, surj h⟩
 
-theorem eqv_apply (h : Module.finrank F K = 1) (x : F) : eqv h x = algebraMap F K x := rfl
-
 theorem inertia_one (h : Module.finrank F K = 1) (w : RamanujanSelberg.Pl K) : w.asIdeal.inertiaDeg (𝓞 F) = 1 := by
   have e := ArtinGaloisProofs.e_adj.sum_ramificationIdx_mul_inertiaDeg_over (F := F) (K := K) (w.under (𝓞 F))
   rw [h] at e

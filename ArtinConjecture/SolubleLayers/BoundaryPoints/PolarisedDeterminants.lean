@@ -26,15 +26,4 @@ theorem isCont_jet {O T A X : Type} [CommRing O] [IsLocalRing O] [CommRing T] [I
   rw [← map_sub, ← e, map_add, RingHom.mem_ker.1 hb, add_zero, ← Submodule.map_top, ← Submodule.map_smul'', Ideal.smul_top_eq_map]
   exact ⟨a, ha, rfl⟩
 
-theorem trace_eq {p : ℕ} [Fact p.Prime] (S : Setting p) {O A : Type} [CommRing O] [IsNoetherianRing O] [CommRing A] [IsLocalRing A] [Algebra O A]
-    {ρ ρ' : Det S.GK (ZMod p) A} (c : IsCont O ρ.trace) (c' : IsCont O ρ'.trace) (h : ∀ g, ρ.trace (S.cK g) = ρ.trace g⁻¹)
-    (h' : ∀ g, ρ'.trace (S.cK g) = ρ'.trace g⁻¹) (hi : ρ.IrreducibleAt S.cyclotomicCharacterK.ker (maximalIdeal A))
-    (fr : ∀ w φ, HeckeFamilyGluing.GoodFrob S w φ → ρ'.trace φ = ρ.trace φ) (g) : ρ'.trace g = ρ.trace g := by
-  have h0 : ∀ g, S.cyclotomicCharacterK g = 1 → ρ'.trace g = ρ.trace g := fun g e => (c'.isClosed_eq c).closure_subset (HeckeFamilyGluing.mem_closure S fr e)
-  obtain ⟨e, he, hΔ⟩ := hi
-  obtain ⟨x, y, hxy, rfl⟩ := (HeckeFamilyGluing.cyc S).split g
-  have := Rigid.formula_map (HeckeFamilyGluing.cyc S) (.id A) (t := ρ.trace) h0 he hxy
-  rw [Rigid.formula_eq _ h, Rigid.formula_eq _ h', show ρ'.gram e = ρ.gram e from Rigid.gram_map (.id A) h0 he] at this
-  exact ((notMem_maximalIdeal.1 hΔ).pow 2).mul_left_cancel this
-
 end ArtinSoluble.D

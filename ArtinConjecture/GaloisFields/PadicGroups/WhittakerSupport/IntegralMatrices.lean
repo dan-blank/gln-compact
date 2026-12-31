@@ -56,8 +56,6 @@ def ZKs (x : LocalCorrespondence.LF) (n : ℕ) : Subgroup (x.G n) where
     refine ⟨z⁻¹, k⁻¹, (mem_maximalCompact_iff_mem_integralLinearSubgroup _).2 (inv_mem ((mem_maximalCompact_iff_mem_integralLinearSubgroup _).1 hk)), ?_⟩
     rw [_root_.mul_inv_rev, scalarMatrix_inv, scalarMatrix_commute]
 
-theorem mem_centreCompactSubgroup {g : x.G n} : g ∈ ZKs x n ↔ g ∈ CenterMulIntegralPoints x n := Iff.rfl
-
 theorem mem_centreCompact_of_mem_integralLinearSubgroup {g : x.G n} (h : g ∈ IntegralLinearSubgroup x n) : g ∈ CenterMulIntegralPoints x n :=
   ⟨1, g, (mem_maximalCompact_iff_mem_integralLinearSubgroup _).2 h, by rw [scalarMatrix_one, one_mul]⟩
 

@@ -36,8 +36,6 @@ theorem IntertwinesOperators.ev {f : X.homology i →ₗ[R] Y.homology j} (h : I
 theorem of_eqv (h : InductionComplexes.Eqv a b) (j) : ∃ e : X.homology j ≃ₗ[R] Y.homology j, IntertwinesOperators a b e.toLinearMap :=
   h.elim fun e h => ⟨(e.toHomologyIso j).toLinearEquiv, fun g z => show hm j e.hom _ = hm j _ (hm j e.hom _) by rw [← homologyMap_comp_apply₃, ← homologyMap_comp_apply₃, homologyMap_eq_of_homotopy₃ (h.1 g)]⟩
 
-theorem Cones.congr (h : Cones 𝔲 a b) {c : G → (Y ⟶ Y)} (e : ∀ g j, hm j (b g) = hm j (c g)) : Cones 𝔲 a c := h.iso fun j => ⟨.refl _ _, fun g => LinearMap.congr_fun (e g j)⟩
-
 theorem Cones.kos {K : Kos κ (ModuleCat.{0} R)} {t : G → (K ⟶ K)} (h : Cones 𝔲 a fun g => (t g).1) (e : t '' 𝔲 = Set.range (PatchedBaseChange.opU K)) (l) :
     Cones 𝔲 a fun g => ((Kos.cones l).map (t g)).1 := by
   have cen (l) : Cen 𝔲 fun g => ((Kos.cones l).map (t g)).1 := fun u m j g z => by

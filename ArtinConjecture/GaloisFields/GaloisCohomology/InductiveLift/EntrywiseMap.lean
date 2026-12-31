@@ -59,11 +59,8 @@ end coch
 section mat
 variable {n : ℕ} {M N : Type} [AddCommGroup M] [AddCommGroup N]
 
-def mapM (f : M →+ N) : Matrix (Fin n) (Fin n) M →+ Matrix (Fin n) (Fin n) N := f.mapMatrix
-
 def entrywiseAddEquiv (f : M ≃+ N) : Matrix (Fin n) (Fin n) M ≃+ Matrix (Fin n) (Fin n) N := f.mapMatrix
 
 theorem entrywiseAddEquiv_apply (f : M ≃+ N) (X : Matrix (Fin n) (Fin n) M) : entrywiseAddEquiv f X = X.map f := rfl
-theorem entrywiseAddEquiv_symm_apply (f : M ≃+ N) (X : Matrix (Fin n) (Fin n) N) : (entrywiseAddEquiv f).symm X = X.map f.symm := rfl
 end mat
 end ArtinGaloisProofs.LiftingIterationStep

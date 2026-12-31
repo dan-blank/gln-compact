@@ -57,9 +57,6 @@ theorem conjEmbedding_ne_self (ι : D.K →+* ℂ) : cj D ι ≠ ι := fun h =>
 abbrev CompletionEquivComplex (w : InfinitePlace D.K) : w.Completion ≃+* ℂ :=
   InfinitePlace.Completion.ringEquivComplexOfIsComplex (IsTotallyComplex.isComplex w)
 
-theorem Ew_eq_extensionEmbedding (w : InfinitePlace D.K) (x : w.Completion) :
-    CompletionEquivComplex D w x = InfinitePlace.Completion.extensionEmbedding w x := rfl
-
 def pm (P : Matrix (Fin D.N) (Fin D.N) (InfiniteAdeleRing D.K))
     (Q : Matrix (Fin D.N) (Fin D.N) (FiniteAdeleRing (𝓞 D.K) D.K)) :
     Matrix (Fin D.N) (Fin D.N) (AdeleRing (𝓞 D.K) D.K) := Matrix.of fun a b => (P a b, Q a b)
@@ -150,12 +147,6 @@ theorem th_th (u : GL (Fin D.N) ℂ) : inverseTransposeHom₄ (inverseTransposeH
   rw [← map_inv]
   rfl
 
-theorem th_cG (u : GL (Fin D.N) ℂ) : inverseTransposeHom₄ (cG D u) = cG D (inverseTransposeHom₄ u) := by
-  ext a b
-  show ((cG D u)⁻¹ : GL (Fin D.N) ℂ).val b a = _
-  rw [← map_inv]
-  rfl
-
 theorem th_cG_val (u : GL (Fin D.N) ℂ) :
     ((inverseTransposeHom₄ (cG D u) : GL (Fin D.N) ℂ) : Matrix (Fin D.N) (Fin D.N) ℂ) = ((u⁻¹ : GL (Fin D.N) ℂ) : Matrix (Fin D.N) (Fin D.N) ℂ)ᴴ := by
   ext a b
@@ -225,9 +216,6 @@ theorem ex_spec (Y : RealLieAlgebraCoordinates D j) : IsInfM D j (fun ι => Norm
 theorem twistedCoord_mul_eq (ι : D.K →+* ℂ) (h h' : RamanujanSelberg.G D.K D.N) : twistedInfiniteCoordinate D j ι (h * h') = twistedInfiniteCoordinate D j ι h * twistedInfiniteCoordinate D j ι h' := by
   rw [twistedCoord_eq_ite_embeddingCoord, twistedCoord_eq_ite_embeddingCoord, twistedCoord_eq_ite_embeddingCoord]; split_ifs <;> simp
 
-theorem twistedCoord_inv (ι : D.K →+* ℂ) (h : RamanujanSelberg.G D.K D.N) : twistedInfiniteCoordinate D j ι h⁻¹ = (twistedInfiniteCoordinate D j ι h)⁻¹ := by
-  rw [twistedCoord_eq_ite_embeddingCoord, twistedCoord_eq_ite_embeddingCoord]; split_ifs <;> simp
-
 def FinOne (h : RamanujanSelberg.G D.K D.N) : Prop := (h.val : Matrix (Fin D.N) (Fin D.N) (AdeleRing (𝓞 D.K) D.K)).map (adeleToFiniteAdele D) = 1
 
 theorem finOne_iff (h : RamanujanSelberg.G D.K D.N) : FinOne D h ↔ ∀ a b, (h.val a b).2 = if a = b then 1 else 0 := by
@@ -238,12 +226,6 @@ theorem finOne_iff (h : RamanujanSelberg.G D.K D.N) : FinOne D h ↔ ∀ a b, (h
 
 theorem finOne_mul {h h' : RamanujanSelberg.G D.K D.N} (a : FinOne D h) (b : FinOne D h') : FinOne D (h * h') := by
   unfold FinOne at *; rw [Units.val_mul, Matrix.map_mul, a, b, mul_one]
-
-theorem finOne_inv {h : RamanujanSelberg.G D.K D.N} (a : FinOne D h) : FinOne D h⁻¹ := by
-  unfold FinOne at *
-  have := congrArg (fun M => M.map (adeleToFiniteAdele D)) (Units.inv_mul h)
-  simp only [Matrix.map_mul, a, mul_one] at this
-  rw [this, Matrix.map_one _ (map_zero _) (map_one _)]
 
 theorem eq_of_twistedCoord_eq {h h' : RamanujanSelberg.G D.K D.N} (a : FinOne D h) (b : FinOne D h')
     (e : ∀ ι, twistedInfiniteCoordinate D j ι h = twistedInfiniteCoordinate D j ι h') : h = h' := by

@@ -96,8 +96,6 @@ theorem approx (G : Finset E.Pt) (x) : ‖h x - (ip G h).eval x.c‖ ≤ ∏ g �
   rw [← e]; exact (interpolation_pow_coeff_le_and_error_le G k).2 x
 
 theorem le_one (x) : ‖h x‖ ≤ 1 := by simpa using a.coeff_le {x} 0
-theorem lip (x y) : ‖h x - h y‖ ≤ ‖x.c - y.c‖ := by simpa using a.approx {y} x
-
 theorem schwarz {k} (b : IsIntegralPolynomialLimit {IntegralType.Pt.c} k) {G : Finset E.Pt} (e : ∀ g ∈ G, h g = k g) (x) : ‖h x - k x‖ ≤ ∏ g ∈ G, ‖x.c - g.c‖ :=
   norm_sub_le_trans_ultrametric₂ (a.approx G x) (by rw [norm_sub_rev, ip, Lagrange.interpolate_eq_of_values_eq_on _ _ e]; exact b.approx G x)
 

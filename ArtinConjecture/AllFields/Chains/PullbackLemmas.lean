@@ -17,8 +17,6 @@ variable {t t' : List I} {v v' : List J} {c c' : List (I × J) → M}
 theorem SimplexLiesOnProduct.mono {r} (h : SimplexLiesOnProduct t v r) (a : t ⊆ t') (b : v ⊆ v') : SimplexLiesOnProduct t' v' r := ⟨h.1, List.Subset.trans h.2.1 a, List.Subset.trans h.2.2 b⟩
 
 theorem sh_nil : ez c [] v = 0 := by rw [ez]
-theorem sh_nil' : ez c t [] = 0 := by cases t <;> rw [ez]
-
 theorem sh_congr (h : ∀ r, SimplexLiesOnProduct t v r → c r = c' r) : ez c t v = ez c' t v := by
   obtain ⟨z, a, b⟩ := exists_finsupp_eilenbergZilber_eq_sum t v
   rw [b, b]

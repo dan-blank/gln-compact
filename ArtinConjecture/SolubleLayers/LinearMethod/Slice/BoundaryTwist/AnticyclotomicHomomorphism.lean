@@ -22,8 +22,6 @@ theorem anti_minus : Anti (minus F) := fun x => by
   have e : D.cK (D.cK x) = n * x * n⁻¹ := by ext1; simp [n, mul_assoc]
   simp [minus_apply, e]
 
-theorem Unr.mono (h : Unr F S) (le : S ⊆ S') : Unr F S' := fun w hw => h w (hw <| le ·)
-
 theorem Unr.minus (h : Unr F S) (s : IsStable D.Kc S) : Unr (minus F) S := fun w hw x hx => by
   simp [minus_apply, h w hw x hx, h _ (mt (s.smul_mem_iff D.conjugation_mem_conjugationFixedField).1 hw) (D.cK x) (Place.conj_mem_I_smul.2 hx)]
 

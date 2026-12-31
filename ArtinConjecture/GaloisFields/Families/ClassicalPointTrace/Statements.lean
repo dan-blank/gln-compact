@@ -63,8 +63,5 @@ def CohomologyActionOfChainRelation : Prop := ∀ (B : Base) (D : Datum B) (c : 
     ((e.map fun p => (p.1, yb p.2)).map fun p => p.2 • matrixFamilyAtPoint yt (fun n => C.opT n (p.1.at n) (m + 1))).sum *ᵥ
       (u *ᵥ x - w • x) ∈ BoundariesAtPoint₂ yt C.rk C.d (m + 1)
 
-def PTr : Prop := ∀ (B : Base) (D : Datum B) (c : Coef B) (H : Type) (C : Cx D c H) (K K' : Type) [Field K] [Field K']
-  (ι : K ≃+* K') (y : bT D c →+* K) (β : ℕ), C.IsUnobstructed₂ β y → C.IsUnobstructed₂ β ((ι : K →+* K').comp y)
-
 def N_join : Prop := ConvergentSequencesHensel → BreveLevelCharacterProperties → ChainRelationOfCohomologyAction → CohomologyActionOfChainRelation → ArtinGalois.Fam.F8_trace.PCl
 end ArtinGalois.Fam.F8t_cl

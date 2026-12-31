@@ -19,9 +19,6 @@ namespace Values
 
 variable {loc : X.Hom Y} {Z : Set Ω} {π : Representation A G W} (R : Values loc Z π) (inc : S.Hom X)
 
-def Inj : Prop := ∀ {L y}, Y.d0.app L y = 0 → (∀ v ∈ Z, ∀ v' ∈ Z, R.r L y v = R.r L y v') →
-  ∃ (L' : ι) (h : L ≤ L') (x : _), X.d0.app L' x = 0 ∧ loc.f0.app L' x = Y.C0.res h y
-
 def Rel {L : ι} (L' : ι) (z : S.C1.obj L) (t : Ω → W) : Prop :=
   ∃ (h : L ≤ L') (a : _), X.d0.app L' a = inc.f1.app L' (S.C1.res h z) ∧ ∀ v ∈ Z, t v = R.r L' (loc.f0.app L' a) v
 
@@ -44,11 +41,6 @@ theorem Rel.act (hZ : ∀ g : G, ∀ v ∈ Z, g • v ∈ Z) (h : R.Rel inc L' z
   beta_reduce
   rw [ht _ (hZ _ v hv), ← R.equiv g (d0_loc e1 ha) _ (hZ _ v hv), smul_inv_smul, loc.f0.app_ρ]
 
-theorem Rel.fix (hZ : ∀ g : G, ∀ v ∈ Z, g • v ∈ Z) (h : R.Rel inc L' z t) {g : G} (hg : ∀ y, Y.C0.ρ L' g y = y)
-    (hπ : ∀ w, π g w = w) {v} (hv : v ∈ Z) : t (g • v) = t v := by
-  obtain ⟨k, a, ha, ht⟩ := h
-  simpa only [hg, hπ, ht v hv, ht _ (hZ g v hv)] using R.equiv g (d0_loc e1 ha) v hv
-
 include e0
 
 theorem Rel.unique [IsDirectedOrder ι] (h : R.Rel inc L' z t) (h' : R.Rel inc L'' z' t') {s}
@@ -62,14 +54,6 @@ theorem Rel.unique [IsDirectedOrder ι] (h : R.Rel inc L' z t) (h' : R.Rel inc L
     R.sub (d0_loc e1 ha) (d0_loc e1 ha') v' hv'] at this
   rwa [ht v hv, ht v' hv', ht' v hv, ht' v' hv', sub_eq_sub_iff_sub_eq_sub]
 
-theorem Rel.exists_res_eq_coboundary (hR : R.Inj) (h : R.Rel inc L' z t) (hc : ∀ v ∈ Z, ∀ v' ∈ Z, t v = t v') :
-    ∃ (N : ι) (l : L ≤ N) (y : _), S.d0.app N y = S.C1.res l z := by
-  obtain ⟨k, a, ha, ht⟩ := h
-  obtain ⟨N, l, x, hx, e⟩ := hR (d0_loc e1 ha) fun v hv v' hv' => by rw [← ht v hv, ← ht v' hv', hc v hv v' hv']
-  obtain ⟨y, hy⟩ := (e0.exact N (X.C0.res l a - x)).1 (by rw [map_sub, e, loc.f0.app_res, sub_self])
-  refine ⟨N, k.trans l, y, e1.inj N ?_⟩
-  rw [← inc.comm0, hy, map_sub, hx, sub_zero, X.d0.app_res, ha, ← inc.f1.app_res, S.C1.res_res]
-
 end Values
 
 theorem exact_tensor {M N P : Sys A G ι} {f : M.Hom N} {g : N.Hom P} (e : Sys.Exact f g)
@@ -79,10 +63,5 @@ theorem exact_tensor {M N P : Sys A G ι} {f : M.Hom N} {g : N.Hom P} (e : Sys.E
     (LinearMap.lTensor_injective_of_exact_of_flat (g.app L) (e.surj L) (f.app L) (e.inj L) (e.exact L) E)
   exact L := rTensor_exact E (e.exact L) (e.surj L)
   surj L := rTensor_surjective E (e.surj L)
-
-theorem fix_tensor {F : Frame G} {𝔫 : Ideal A} {M : Sys A G F.ι} (h : M.Good F 𝔫) (E : Type) [AddCommGroup E]
-    [Module A E] (L) (g) (hg : g ∈ F.grp L) (x) : (M.tensor E).ρ L g x = x := by
-  change (M.ρ L g).rTensor E x = x
-  rw [show M.ρ L g = .id from LinearMap.ext (h.fix L g hg), rTensor_id_apply]
 
 end ArtinSoluble.R.Main

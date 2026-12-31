@@ -26,6 +26,5 @@ def HeckeProductConvolution : Prop := ∀ (P : Type) [Finite P] (b : ℕ) (x : P
         Subgroup.pi Set.univ (fun w => J1g (x := x w) (n := 2 * b + 1) (b + 1)),
       F (Quotient.out h) * G ((Quotient.out h)⁻¹ * m y) = affineWeylConvolution T (F ∘ m) (G ∘ m) y
 
-def HeckeRestrictionOfProduct : Prop := ArtinGalois.ParahoricJacquetModule.ParahoricHeckeRestrictionBijective → LocPosEx → HeckeProductConvolution → HeckeRestrictionFactorisation
 def HeckeProductOfLocalBijection : Prop := ArtinGalois.ParahoricJacquetModule.ParahoricHeckeRestrictionBijective → HeckeProductConvolution
 end ArtinGalois.Fam

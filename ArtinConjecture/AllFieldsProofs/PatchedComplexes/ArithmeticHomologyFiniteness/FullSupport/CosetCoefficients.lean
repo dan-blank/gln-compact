@@ -22,9 +22,6 @@ theorem tr_add (b x : GA K N) (f g : GA K N → W) : tr L b x (f + g) = tr L b x
 theorem tr_smul (b x : GA K N) (r : R) (f : GA K N → W) : tr L b x (r • f) = r • tr L b x f := by
   funext a; simp only [tr, Pi.smul_apply]; split_ifs <;> simp
 
-theorem tr_zero (b x : GA K N) : tr L b x (0 : GA K N → W) = 0 := by
-  funext a; simp [tr]
-
 theorem tr_right (b x : GA K N) {l : GA K N} (hl : l ∈ L) (f : GA K N → W) : tr L (b * l) (x * l) f = tr L b x f := by
   funext a
   simp only [tr, mul_inv_rev, mul_assoc]
@@ -76,12 +73,6 @@ def cosets (L : Subgroup (GA K N)) (f : GA K N → W) : Set (GA K N ⧸ L) := {q
 
 theorem out_mem_iff (L : Subgroup (GA K N)) (q : GA K N ⧸ L) (a : GA K N) : q.out⁻¹ * a ∈ L ↔ q = (a : GA K N ⧸ L) := by
   rw [← QuotientGroup.eq, QuotientGroup.out_eq']
-
-theorem tr_out_eq_zero (L : Subgroup (GA K N)) {f : GA K N → W} {q : GA K N ⧸ L} (hq : q ∉ cosets L f) : tr L q.out q.out f = 0 := by
-  rw [tr_self]; funext a; simp only [Pi.zero_apply]
-  split_ifs with m
-  · by_contra ne; exact hq ⟨a, ne, ((out_mem_iff L q a).1 m).symm⟩
-  · rfl
 
 theorem sum_tr (L : Subgroup (GA K N)) (f : GA K N → W) {Q : Finset (GA K N ⧸ L)} (hQ : cosets L f ⊆ Q) :
     ∑ q ∈ Q, tr L q.out q.out f = f := by

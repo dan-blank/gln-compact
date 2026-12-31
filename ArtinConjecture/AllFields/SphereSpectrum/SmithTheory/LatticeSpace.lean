@@ -22,17 +22,12 @@ theorem mk_mem_supp (hf : f ∈ inducedCoefficientModule Y S θ χ) (a q) : Spac
 
 theorem IsNeatAction.eq_one (h : IsNeatAction p S θ) {γ : GeneralLinearOver L N} (e : γ ^ p = 1) {a q} (fix : Space.mk Y S θ (Y.emb γ * a) q = .mk Y S θ a q) : γ = 1 := InducedSpace₂.eq_one_of_pow_eq_one_of_fixed_point h e fix
 
-theorem Space.mk_injective (a) : Injective (mk Y S θ a) := InducedSpace₂.mk_inj a
-
 section
 variable [Finite Q] (lev : IsLev p S) (sm : Smooth S θ)
 include lev sm
 
 variable (Y) in
 theorem Space.totallySeparated : TotallySeparatedSpace (Space Y S θ) := InducedSpace₂.separated Y sm
-
-variable (Y) in
-theorem Space.secondCountable : SecondCountableTopology (Space Y S θ) := InducedSpace₂.second Y sm
 
 variable (Y) in
 theorem Space.isCompact_lat (x) : IsCompact {y : Space Y S θ | y.lat = x} := InducedSpace₂.proper_lat isCompact_singleton

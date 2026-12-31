@@ -40,10 +40,6 @@ def Pt.Conj (z z' : Pt F N) : Prop := z'.χ = z.χ ∧ z'.u = z.u ∧ ∃ Y : GL
 def Stable (S : Set (Pt F N)) : Prop := ∀ z ∈ S, ∀ z', z.Conj z' → z' ∈ S
 
 variable (F N) in
-def ball (r C : ℝ) : Set (Pt F N) := {z | (∀ g i j, ‖((z.ρ g).val - 1) i j‖ ≤ r) ∧ (∀ i g, ‖(z.χ i g).val - 1‖ ≤ r) ∧
-  ∀ i, ‖(z.u i).val‖ ≤ C ∧ ‖(z.u i).val‖⁻¹ ≤ C}
-
-variable (F N) in
 structure Family where
   E : PadicCoeffField p
   [finite : FiniteDimensional ℚ_[p] E]
@@ -70,8 +66,6 @@ attribute [instance] Family.finite Family.ring Family.algebra Family.isLocal Fam
 namespace Family
 variable (𝓕 : Family F N)
 
-def points : Set (Pt F N) := Set.range 𝓕.pt
-
 def Inner : Prop := ∃ π : OE 𝓕.E, ‖π.val‖ < 1 ∧ (∀ g i j, algebraMap _ 𝓕.A π ∣ ((𝓕.ρ g).val - 1) i j) ∧
   ∀ i g, algebraMap _ 𝓕.A π ∣ (𝓕.χ i g).val - 1
 
@@ -80,32 +74,9 @@ abbrev Fn : Type := Qp p ⊗[OE 𝓕.E] 𝓕.A
 def eval (x : 𝓕.A →ₐ[OE 𝓕.E] Qp p) : 𝓕.Fn →ₐ[Qp p] Qp p :=
   Algebra.TensorProduct.lift (AlgHom.id _ _) x fun _ _ => Commute.all _ _
 
-def Irred : Prop := IsDomain 𝓕.Fn
-
-def deriv (t : 𝓕.A →ₐ[OE 𝓕.E] DualNumber (Qp p)) : Coord F N → Qp p
-  | .inl (g, i, j) => (t ((𝓕.ρ g).val i j)).snd
-  | .inr (.inl (i, g)) => (t (𝓕.χ i g)).snd
-  | .inr (.inr i) => (t (𝓕.u i)).snd / (p : Qp p) ^ 𝓕.m
-
 end Family
 
 def Closed (S : Set (Pt F N)) : Prop :=
   ∀ 𝓕 : Family F N, 𝓕.Inner → ∃ I : Set 𝓕.Fn, ∀ x, 𝓕.pt x ∈ S ↔ ∀ a ∈ I, 𝓕.eval x a = 0
-
-def Joined (S : Set (Pt F N)) (z z' : Pt F N) : Prop :=
-  ∃ 𝓕 : Family F N, 𝓕.Irred ∧ 𝓕.points ⊆ S ∧ z ∈ 𝓕.points ∧ z' ∈ 𝓕.points
-
-def DimGe (d : ℕ) (S : Set (Pt F N)) (z : Pt F N) : Prop :=
-  ∃ 𝓕 : Family F N, IsDomain 𝓕.A ∧ Function.Injective 𝓕.pt ∧ (d + 1 : ℕ) ≤ ringKrullDim 𝓕.A ∧ 𝓕.points ⊆ S ∧ z ∈ 𝓕.points
-
-def tangent (S : Set (Pt F N)) (z : Pt F N) : Submodule (Qp p) (Coord F N → Qp p) :=
-  Submodule.span _ {v | ∃ (𝓕 : Family F N) (t : 𝓕.A →ₐ[OE 𝓕.E] DualNumber (Qp p)), 𝓕.Inner ∧ 𝓕.points ⊆ S ∧
-    𝓕.pt ((TrivSqZeroExt.fstHom _ _ _).comp t) = z ∧ v = 𝓕.deriv t}
-
-def TanLe (d : ℕ) (S : Set (Pt F N)) (z : Pt F N) : Prop := Module.rank (Qp p) (tangent S z) ≤ d
-
-structure SmoothAt (d : ℕ) (S : Set (Pt F N)) (z : Pt F N) : Prop where
-  dim : DimGe d S z
-  tan : TanLe d S z
 
 end ArtinAllFields.SL.Loc

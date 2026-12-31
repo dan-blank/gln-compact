@@ -13,11 +13,6 @@ open ArtinGalois ArtinGalois.Fam ArtinGaloisProofs.NebentypusWeightPart ArtinGal
 
 variable {B : Base} {D : Datum B}
 
-theorem levelSubgroup_anti₂ {n a b : ℕ} (h : a ≤ b) : LevelSubgroup D n b ≤ LevelSubgroup D n a := by
-  induction h with
-  | refl => exact le_rfl
-  | step _ ih => exact (ArtinGaloisProofs.LevelInclusion.levelSubgroup_le₂ n _).trans ih
-
 def xk (w : RamanujanSelberg.Pl D.K) (k : ℕ) : w.adicCompletion D.K := ((1 + B.p ^ k : ℕ) : w.adicCompletion D.K)
 
 theorem xk_ne_at_place (w : RamanujanSelberg.Pl D.K) (k : ℕ) : xk (D := D) w k ≠ 0 := by

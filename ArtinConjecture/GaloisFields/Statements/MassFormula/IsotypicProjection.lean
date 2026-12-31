@@ -45,29 +45,14 @@ def LocData {T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS} {Tw
       ∃ p : E.Ω → grp n ((places k).split v), Measurable p ∧ E.μ.map p = W.hμ v ∧ ∀ o, E.f o = f v (p o) ∧
         IsUnramifiedWithPowerSums (E.τ o) fun m => ((p o).val.val ^ m).trace)
 
-def Proj : Prop := Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∃ κ₀ : ℕ, ∀ κ ≥ κ₀, ∀ Tw : Tower2 k, Tw.N = 2 * n + 1 →
-  ∀ (S : Sys T Tw n gc g κ O) i, ∃ ψ : ArtinGalois.PW.Mem Tw i → RamanujanSelberg.G k (2 * n + 1) → ℂ, (∀ τ, Iso τ (ψ τ)) ∧
-    (∀ x, g.θ (S.Φ i 0) x = ∑ᶠ τ, ψ τ x) ∧
-    ∀ μ, IsSupportedOffS T Tw n gc μ → (g.Z _).WhittakerCoefficientAt (g.θ (S.Φ i μ)) 1 =
-      ∑ᶠ τ : ArtinGalois.PW.Mem Tw i, (g.Z _).WhittakerCoefficientAt (ψ τ) 1 * mon T Tw n gc i μ ((W0 T Tw n gc).ev i τ).2
-
 def Glob : Prop := Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∃ κ₀ : ℕ, ∀ κ ≥ κ₀, ∀ Tw : Tower2 k, Tw.N = 2 * n + 1 →
   ∀ S : Sys T Tw n gc g κ O, ∃ a : ℂ, ∀ i f Φs Φi, LocData S i f Φs Φi →
     ∀ ψ : ArtinGalois.PW.Mem Tw i → RamanujanSelberg.G k (2 * n + 1) → ℂ, (∀ τ, Iso τ (ψ τ)) → (∀ x, g.θ (S.Φ i 0) x = ∑ᶠ τ, ψ τ x) →
     ∀ τ (π : Form k), Match T gc Tw n i τ π →
       (g.Z _).WhittakerCoefficientAt (ψ τ) 1 * (((W0 T Tw n gc).Res π : ℝ) : ℂ) = a * AsC (W0 T Tw n gc) 1 π 0 * wtP (T := T) (gc := gc) g Φs τ
 
-def AtS : Prop := Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∃ κ₀ : ℕ, ∀ κ ≥ κ₀, ∀ Tw : Tower2 k, Tw.N = 2 * n + 1 →
-  ∀ (S : Sys T Tw n gc g κ O) i f Φs Φi, LocData S i f Φs Φi → ∀ B : ℝ, (∃ b : (W0 T Tw n gc).S → ℝ,
-    (∀ v : (W0 T Tw n gc).S, ∃ (h : (places k).split v.1) (E : SplitWhittakerFamily (g.Qs v.1 h) (2 * n) (Φs v.1 h)) (o : E.Ω),
-        Φs v.1 h = (g.Qs v.1 h).SplitTestFunctionOfWhittaker (E.W₁ o) (E.W₂ o) ∧ (g.Qs v.1 h).Bv (Φs v.1 h) (E.τ₁ o) (E.τ₂ o) (b v)) ∧
-      B = ∏ v : (W0 T Tw n gc).S, b v) → ∀ τ : ArtinGalois.PW.Mem Tw i, wtP (T := T) (gc := gc) g Φs τ = B
-
 end ArtinGalois.AutomorphicHeckeAnalysis.SpectralProjectionPieces
 
 namespace ArtinGalois.AutomorphicHeckeAnalysis.SpectralProjectionPieces
 def ResidueIdentityAndPositivity : Prop := ArtinGalois.PW.A4true → ArtinGalois.AsaiFamilyMasses.L1D → ArtinGalois.AutomorphicHeckeAnalysis.MassIdentityPieces.ResId ∧ ArtinGalois.AutomorphicHeckeAnalysis.MassIdentityPieces.ResPos ∧ ArtinGalois.AutomorphicHeckeAnalysis.MassIdentityPieces.MassUniq
-def IsotypicProjectionOfAdmissible : Prop := ArtinGalois.AutomorphicHeckeAnalysis.Sp.ThC → ArtinGalois.AutomorphicHeckeAnalysis.Sp.ThetaTranslateAdmissible → ArtinGalois.AutomorphicHeckeAnalysis.Sp.CuspFormFiniteEigenSum → ArtinGalois.AutomorphicHeckeAnalysis.Sp.ThetaComponentMemFamily → Proj
-def XAtS : Prop := AtS
-def J : Prop := ArtinGalois.AutomorphicHeckeAnalysis.MassIdentityPieces.ResId → ArtinGalois.AutomorphicHeckeAnalysis.MassIdentityPieces.ResPos → ArtinGalois.AutomorphicHeckeAnalysis.MassIdentityPieces.MassUniq → Proj → AtS → Glob → ArtinGalois.AutomorphicHeckeAnalysis.SpectralMassPieces.YId
 end ArtinGalois.AutomorphicHeckeAnalysis.SpectralProjectionPieces

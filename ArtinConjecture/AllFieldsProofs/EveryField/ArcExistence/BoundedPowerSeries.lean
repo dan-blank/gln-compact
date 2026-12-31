@@ -47,8 +47,6 @@ def extBall {w : ℕ → ℝ} (hw : ExtWt w) : Subring C⟦X⟧ where
 
 variable {w : ℕ → ℝ} (hw : ExtWt w)
 
-theorem mem_extBall {f : C⟦X⟧} : f ∈ extBall hw ↔ ∀ k, ‖PowerSeries.coeff k f‖ ≤ w k := Iff.rfl
-
 theorem C_mem_extBall {a : C} (h : ‖a‖ ≤ 1) : PowerSeries.C a ∈ extBall hw := fun k => by
   rw [PowerSeries.coeff_C]
   split

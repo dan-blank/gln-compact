@@ -38,7 +38,6 @@ theorem IsProductDecomposition₃.Φ_bij : Function.Bijective D.Φ := by
 
 def IsProductDecomposition₃.e : Γ₁ × T ≃* G := MulEquiv.ofBijective D.Φ D.Φ_bij
 
-theorem IsProductDecomposition₃.e_apply (x : Γ₁ × T) : D.e x = j x.1 * x.2 := rfl
 end
 
 end ArtinGaloisProofs.UnitaryCountDimensionReduction

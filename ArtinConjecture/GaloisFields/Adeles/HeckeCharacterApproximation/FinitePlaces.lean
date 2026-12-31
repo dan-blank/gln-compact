@@ -75,8 +75,6 @@ def finitePlaceIdeleHom (v : RamanujanSelberg.Pl F) : (v.adicCompletion F)ˣ →
   GeneralLinearGroup.det.comp ((RamanujanSelberg.finitePlaceEmbedding (n := 1) v).comp
     { toFun := fun x => RamanujanSelberg.blockScalarDiagonal 1 x, map_one' := diagonalUnit_one₃, map_mul' := diagonalUnit_mul₄ })
 
-theorem finitePlaceIdeleHom_apply (v : RamanujanSelberg.Pl F) (x : (v.adicCompletion F)ˣ) : finitePlaceIdeleHom v x = uF v x := rfl
-
 theorem exists_unramified_twist_near_one (a : LocalCorrespondence.ArtinMapFamily) (ha : LocalCorrespondence.IsArt a) {v : RamanujanSelberg.Pl F} (χH : (RamanujanSelberg.Ad F)ˣ →* Circle)
     (ξv : (v.adicCompletion F)ˣ →* Circle) {η : ℝ} (hη : η ≤ 1 / 2) {ϖ : (v.adicCompletion F)ˣ} (hϖ : RamanujanSelberg.Unif v ϖ)
     (hu : ∀ k : (v.adicCompletionIntegers F)ˣ, dist (χH (uO v k)) (ξv (Units.map ((v.adicCompletionIntegers F).subtype : _ →* _) k)) < η)

@@ -7,16 +7,11 @@ namespace ArtinAllFields.Cx.Lc
 variable {N : ℕ} {K R R' W W' : Type} [Field K] [NumberField K] [CommRing R] [CommRing R'] [AddCommGroup W] [Module R W] [AddCommGroup W']
   [Module R' W'] {S : Set (Pl K)} {U U' : Subgroup (GA K N)} {π : Submodule R (GA K N → W)} {f : GA K N → W}
 
-theorem mem_coef : f ∈ coef S U π ↔ (∀ x, (fun a => f (x * part S a)) ∈ π) ∧ (∀ u ∈ U, ∀ a, f (a * part Sᶜ u) = f a) ∧
-    (∀ᶠ x in 𝓝 1, ∀ a, f (x * a) = f a) ∧ ∃ C, IsCompact C ∧ ∀ a, part Sᶜ a ∉ C → f a = 0 := .rfl
-
 theorem coef_mono {π' : Submodule R (GA K N → W)} (hU : U' ≤ U) (hπ : π ≤ π') : coef S U π ≤ coef S U' π' :=
   fun _ h => ⟨fun x => hπ (h.1 x), fun u m => h.2.1 u (hU m), h.2.2⟩
 
 variable (h : f ∈ coef S U π)
 include h
-
-theorem coef_level : ∃ q : ℕ, q ≠ 0 ∧ ∀ x ∈ cong q K N, ∀ a, f (x * a) = f a := hasBasis_cong.eventually_iff.1 h.2.2.1
 
 theorem coef_smooth : IsLocallyConstant f := (IsLocallyConstant.iff_eventually_eq f).2 fun a =>
   (((continuous_mul_const a⁻¹).tendsto' a 1 (by simp)).eventually h.2.2.1).mono fun x e => by simpa using e a

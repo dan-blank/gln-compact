@@ -33,10 +33,6 @@ theorem incl (h : u ∈ D.ideal F) (hF : ∀ i, F i ∈ N) : u ∈ N :=
 theorem back {E : Disc p κ Y} {φ : Y → X} {N : Submodule E.hol (Y → ℂ_[p])} (hφ : E.IsMor D ⊤ φ) (h : u ∈ D.ideal F)
     (hF : ∀ i, F i ∘ φ ∈ N) : u ∘ φ ∈ N :=
   ind h hF N.zero_mem (fun _ _ => N.add_mem) fun _ a _ b => lmul (hφ.comp_mem a) b
-theorem vanish₂ (h : u ∈ D.ideal F ⊔ D.ideal G) {x : X} (hF : ∀ i, F i x = 0) (hG : ∀ i, G i x = 0) : u x = 0 := by
-  obtain ⟨a, ha, b, hb, rfl⟩ := Submodule.mem_sup.1 h
-  simp [vanish ha hF, vanish hb hG]
-
 def holomorphicIdeal (N : Submodule D.hol (X → ℂ_[p])) : Ideal D.hol where
   carrier := {g | g.1 ∈ N}
   zero_mem' := N.zero_mem
@@ -179,9 +175,5 @@ theorem prod {E : Disc p κ Y} {f' : κ → Y → ℂ_[p]} {v' : V' → Y} (h : 
     obtain ⟨b, hb⟩ := h'.near ρ hρ (U.map Prod.snd) hU.2 fun i => t (.inr i)
     exact ⟨(a, b), Sum.rec ha hb⟩
 
-theorem exists_pow_mem (hv : D.IsZeros f v) (hP : D.IsSys P) (hg : g ∈ D.hol)
-    (h : ∀ a, (∀ i, P i (v a) = 0) → ‖g (v a)‖ < 1) :
-    ∃ n : ℕ, ∃ r ∈ D.int, g ^ n - (p : ℂ_[p]) • r ∈ D.ideal f ⊔ D.ideal P :=
-  let ⟨n, h⟩ := ReciprocityFractions.pow_mem_pos hv hP hg h; ⟨n + 1, h⟩
 end IsZeros
 end ArtinSoluble.C.Rec.Disc

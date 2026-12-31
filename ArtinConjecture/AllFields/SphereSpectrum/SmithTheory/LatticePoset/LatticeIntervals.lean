@@ -66,9 +66,6 @@ def act : H →* LatticeInterval n Λ ≃o LatticeInterval n Λ := .mk' (fun g =
   and_congr AddSubgroup.pointwise_smul_le_pointwise_smul_iff AddSubgroup.pointwise_smul_le_pointwise_smul_iff⟩) fun a b =>
     RelIso.ext fun x => LatticeInterval.ext (mul_smul a b x.lo) (mul_smul a b x.hi)
 
-theorem act_lo (g x) : (act h g x).lo = g • x.lo := rfl
-theorem act_hi (g x) : (act h g x).hi = g • x.hi := rfl
-
 theorem stab (x : LatticeInterval n Λ) : ∃ k : ℕ, ∀ g, act h g x = x → ∀ v ∈ Λ, n ^ k • g • v ∈ Λ := by
   obtain ⟨j, a⟩ := x.full
   obtain ⟨k, b⟩ := x.bdd

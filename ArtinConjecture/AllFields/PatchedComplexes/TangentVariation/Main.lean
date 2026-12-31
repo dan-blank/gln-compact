@@ -1,7 +1,7 @@
 import ArtinConjecture.AllFields.PatchedComplexes.TangentVariation.GoodPoints
 import ArtinConjecture.AllFields.PatchedComplexes.TangentVariation.CommutativeAlgebra
 import ArtinConjecture.AllFields.PatchedComplexes.TangentVariation.Torus
-import ArtinConjecture.AllFields.PatchedComplexes.Cyclicity.Curve
+import ArtinConjecture.AllFields.PatchedComplexes.CommonCurve.Main
 import ArtinConjecture.AllFields.EisensteinDivisor.Continuation.WildCollision.Reflection
 import ArtinConjecture.AllFields.PatchedComplexes.Continuation.ColonIdeals
 import ArtinConjecture.AllFields.EisensteinDivisor.Continuation.Refinement.Galois

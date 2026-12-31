@@ -77,14 +77,6 @@ theorem renameVariables_inv {e : κ ≃ ι} {φ : X → Y} (h : ∀ x k, E.T (φ
   rw [Matrix.det_submatrix_equiv_self, Symb.det_comp, ← rename_single, ← renameVariables_mul h (Symb.det_mem k.2.1)] at this
   simpa using Symb.ultra_sub (M.norm_le_iff.1 (hP.norm_inv_sub k) (subPole e b)) (M.norm_le_iff.1 this b)
 
-theorem inv_perm (e : Equiv.Perm ι) {P : ι → X → ℂ_[p]} (hP : D.IsSys P) :
-    D.inv (P ∘ e) = ((Equiv.Perm.sign e : ℤ) : ℂ_[p]) • D.inv P := by
-  have k : e⁻¹.permMatrix (X → ℂ_[p]) *ᵥ (P ∘ e) = P := by rw [Matrix.permMatrix_mulVec]; ext; simp
-  rw [inv_eq_mul_det (P := P ∘ e) (A := e⁻¹.permMatrix _) (fun i => hP.1 _) (fun i j => by
-    simp only [Equiv.Perm.permMatrix, PEquiv.toMatrix_apply]; split_ifs <;> simp) (by rwa [k]), k,
-    Matrix.det_permutation, Equiv.Perm.sign_inv]
-  exact mul_const _ _
-
 variable (D) in
 theorem exists_inv_close (h0 : 0 < ρ) (h1 : ρ < 1) (hε : 0 < ε) (a : Pole p ι) : ∃ δ > 0, ∀ P, D.IsSys P →
     (∀ i x, D.rad x ≤ ρ → ‖P i x - D.pows a.e i x‖ ≤ δ) → ‖D.inv P - .single a‖ ≤ ε := by

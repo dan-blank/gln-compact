@@ -12,10 +12,6 @@ def IsRelOpenDense (S : Set AbsGaloisRat) (P : AbsGaloisRat → Prop) : Prop :=
   (∀ h ∈ S, P h → ∃ W : Set AbsGaloisRat, IsOpen W ∧ h ∈ W ∧ ∀ h' ∈ W ∩ S, P h') ∧
   (∀ O : Set AbsGaloisRat, IsOpen O → (O ∩ S).Nonempty → ∃ h ∈ O ∩ S, P h)
 
-theorem isRelOpenDense_true (S : Set AbsGaloisRat) : IsRelOpenDense S fun _ => True :=
-  ⟨fun _ _ _ => ⟨Set.univ, isOpen_univ, trivial, fun _ _ => trivial⟩,
-    fun _ _ ⟨h, hh⟩ => ⟨h, hh, trivial⟩⟩
-
 theorem isRelOpenDense_and {S : Set AbsGaloisRat} {P Q : AbsGaloisRat → Prop} (hP : IsRelOpenDense S P) (hQ : IsRelOpenDense S Q) : IsRelOpenDense S fun h => P h ∧ Q h := by
   refine ⟨fun h hS hPQ => ?_, fun O hO hne => ?_⟩
   · obtain ⟨W1, o1, m1, f1⟩ := hP.1 h hS hPQ.1

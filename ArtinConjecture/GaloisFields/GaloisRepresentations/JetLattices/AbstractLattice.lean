@@ -25,8 +25,6 @@ def IntegralResidueSubalgebra : Subalgebra O A where
 
 variable {O A}
 
-theorem mem_integralResidueSubalgebra_iff {a : A} : a ∈ IntegralResidueSubalgebra O A ↔ ∃ o : O, a - algebraMap O A o ∈ maximalIdeal A := Iff.rfl
-
 omit [IsLocalRing A] in
 theorem isIntegral_of_nil {x : A} (h : IsNilpotent x) : IsIntegral O x := by
   obtain ⟨k, hk⟩ := h

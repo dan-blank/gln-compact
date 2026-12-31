@@ -1,5 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.WhittakerCoefficients.LeftEquivariance
-import ArtinConjecture.GaloisFields.Statements.TensorProductTheorem.MultiplicityOne
+import ArtinConjecture.GaloisFields.Statements.TensorProductTheorem.UnramifiedFactorization
 import ArtinConjecture.GaloisFields.AutomorphicForms.ApproximateIdentity.LevelSubgroupTopology
 set_option autoImplicit false
 open NumberField MeasureTheory
@@ -10,41 +10,6 @@ open scoped Classical
 
 section gen
 variable {k : Type} [Field k] [NumberField k] {r : ℕ}
-
-def ιw (w : RamanujanSelberg.Pl k) : w.adicCompletion k →+ RamanujanSelberg.Ad k where
-  toFun y := (0, RestrictedProduct.single (fun u : RamanujanSelberg.Pl k => u.adicCompletionIntegers k) w y)
-  map_zero' := Prod.ext rfl (RestrictedProduct.single_zero _ w)
-  map_add' a b := Prod.ext (add_zero 0).symm (RestrictedProduct.single_add _ w a b)
-
-theorem jFin_val (w : RamanujanSelberg.Pl k) (u : GL (Fin r) (w.adicCompletion k)) (i j : Fin r) :
-    ((RamanujanSelberg.finitePlaceEmbedding w u : RamanujanSelberg.G k r) : Matrix (Fin r) (Fin r) (RamanujanSelberg.Ad k)) i j =
-      (1 : Matrix (Fin r) (Fin r) (RamanujanSelberg.Ad k)) i j +
-        ιw w ((u : Matrix (Fin r) (Fin r) (w.adicCompletion k)) i j - (1 : Matrix (Fin r) (Fin r) (w.adicCompletion k)) i j) :=
-  rfl
-
-theorem localAddChar_eq_addChar_inclusion (Z : Fix k r) (w : RamanujanSelberg.Pl k) (y : w.adicCompletion k) : (Z.ψl w y : ℂ) = Z.ψ (ιw w y) := rfl
-
-theorem localInclusion_mem_adelicUnipotent (w : RamanujanSelberg.Pl k) (u : GL (Fin r) (w.adicCompletion k))
-    (hu : (u : Matrix (Fin r) (Fin r) (w.adicCompletion k)).BlockTriangular id)
-    (h1 : ∀ i, (u : Matrix (Fin r) (Fin r) (w.adicCompletion k)) i i = 1) : RamanujanSelberg.finitePlaceEmbedding w u ∈ AdelicUpperUnipotent k r := by
-  refine Subgroup.subset_closure ⟨fun i j hij => ?_, fun i => ?_⟩
-  · have hne : i ≠ j := (ne_of_lt hij).symm
-    rw [jFin_val, hu hij, Matrix.one_apply_ne hne, Matrix.one_apply_ne hne, sub_zero, map_zero, add_zero]
-  · rw [jFin_val, h1 i, Matrix.one_apply_eq, Matrix.one_apply_eq, sub_self, map_zero, add_zero]
-
-theorem chi_jFin (Z : Fix k r) (w : RamanujanSelberg.Pl k) (u : GL (Fin r) (w.adicCompletion k)) :
-    Z.χ (RamanujanSelberg.finitePlaceEmbedding w u) = (Z.ψl w (∑ i, ∑ j, if i.val + 1 = j.val then (u : Matrix (Fin r) (Fin r) _) i j else 0) : ℂ) := by
-  rw [localAddChar_eq_addChar_inclusion]
-  unfold Fix.χ
-  congr 2
-  rw [map_sum]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [map_sum]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  split_ifs with h
-  · have hne : i ≠ j := fun e => by rw [e] at h; omega
-    rw [jFin_val, Matrix.one_apply_ne hne, Matrix.one_apply_ne hne, sub_zero, zero_add]
-  · exact (map_zero _).symm
 
 theorem continuous_and_rational_invariant_of_mem_span {n : ℕ} {f φ : RamanujanSelberg.G k n → ℂ} (h : φ ∈ ArtinGalois.Aut.SatakeSpan f) :
     Continuous φ ∧ ∀ (a : RationalGeneralLinear k n) g, φ (a.1 * g) = φ g := by
@@ -64,21 +29,6 @@ theorem comm_fin {u w : RamanujanSelberg.Pl k} (h : u ≠ w) (a : GL (Fin r) (u.
   ArtinGaloisProofs.SpectralSesquilinearForm.comm_j (ArtinGaloisProofs.SpectralMeasureRelations.cpt_jFin_ne h.symm a) b
 
 end gen
-
-theorem mem_whittakerModel_of_iso {x : LocalCorrespondence.LF} {n : ℕ} {σ σ' : LocalCorrespondence.Irr x n} (h : σ.Iso σ') {ψ : AddChar x.K Circle} {W : x.G n → ℂ}
-    (hW : W ∈ σ.Wh ψ) : W ∈ σ'.Wh ψ := by
-  obtain ⟨e, he⟩ := h
-  obtain ⟨Λ, a, hΛ, rfl⟩ := hW
-  have he' : ∀ g b, e.symm (σ'.π g b) = σ.π g (e.symm b) := by
-    intro g b
-    have := he g (e.symm b)
-    simp only [MonoidHom.one_apply, Units.val_one, one_smul, LinearEquiv.apply_symm_apply] at this
-    rw [this, LinearEquiv.symm_apply_apply]
-  refine ⟨Λ.comp e.symm.toLinearMap, e a, fun u hu h1 b => ?_, ?_⟩
-  · simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, he']
-    exact hΛ u hu h1 _
-  · funext g
-    simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, he', LinearEquiv.symm_apply_apply]
 
 section fld
 variable {k : DworkFamily.St.Fld} [NumberField k] [IsCMField k] {N : ℕ}

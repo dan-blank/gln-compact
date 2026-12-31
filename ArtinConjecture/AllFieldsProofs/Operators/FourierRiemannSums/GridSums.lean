@@ -30,12 +30,6 @@ theorem JInt.neg {j m : ℕ} {x : ℚ} (hx : JInt j m x) : JInt j m (-x) := by
 theorem JInt.sub {j m : ℕ} (hj : j.Prime) {x y : ℚ} (hx : JInt j m x) (hy : JInt j m y) : JInt j m (x - y) := by
   simpa [sub_eq_add_neg] using hx.add hj hy.neg
 
-theorem JInt.mono {j m m' : ℕ} (hm : m' ≤ m) {x : ℚ} (hx : JInt j m x) : JInt j m' x := by
-  obtain ⟨a, b, hb, e⟩ := hx
-  refine ⟨(j : ℤ) ^ (m - m') * a, b, hb, ?_⟩
-  rw [e]; push_cast
-  rw [← mul_assoc, ← pow_add, Nat.add_sub_cancel' hm]
-
 theorem JInt.mul_int {j m : ℕ} {x : ℚ} (hx : JInt j m x) (t : ℤ) : JInt j m (x * t) := by
   obtain ⟨a, b, hb, e⟩ := hx
   exact ⟨a * t, b, hb, by push_cast; linear_combination (t : ℚ) * e⟩

@@ -87,12 +87,6 @@ theorem Eqv.ext {φ ψ : ((Y × Δ) →₀ ℤ) →ₗ[ℤ] ((Z × Δ) →₀ �
   rw [← hφ.eq_lift, ← hψ.eq_lift]
   simp only [h]
 
-theorem lift_comp {φ : ((Z × Δ) →₀ ℤ) →ₗ[ℤ] ((W × Δ) →₀ ℤ)} (hφ : Eqv φ)
-    (f : Y → ((Z × Δ) →₀ ℤ)) : φ ∘ₗ lift f = lift (fun y => φ (f y)) := by
-  refine Finsupp.lhom_ext fun p n => ?_
-  obtain ⟨y, h⟩ := p
-  simp [hφ h (f y)]
-
 noncomputable def liftAt (Z : Type) (k : (Y × Δ) →₀ ℤ) :
     (Y → ((Z × Δ) →₀ ℤ)) →ₗ[ℤ] ((Z × Δ) →₀ ℤ) where
   toFun f := lift f k

@@ -8,42 +8,6 @@ variable {p : ℕ} [Fact p.Prime] {B : Base p} {L L' : LimitField p} [B.Over L.t
   {Λ R R' ι κ : Type} [CommRing Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [PComplete p Λ] [CommRing R] [CommRing R']
   [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] [IsAdicComplete (IsLocalRing.maximalIdeal Λ) Λ]
 
-theorem exists_taylor {G : Type} [CommGroup G] [TopologicalSpace G] [IsFiniteZpModule p G] (E : Edge p G)
-    (F : G →ₜ* Multiplicative (ι → ℤ_[p])) (hF : ∀ d ∈ E.D, F d = 1) (s : Surjective F) :
-    ∃ Φ : E.𝔸 Λ →+* MvPowerSeries ι (E.𝔸 Λ), (∀ a, (Φ a).constantCoeff = a) ∧ (∀ a : Λ, Φ (algebraMap Λ _ a) = .C (algebraMap Λ _ a)) ∧
-      ∀ g (n : ι → ℕ), F g = .ofAdd (fun i => (n i : ℤ_[p])) → Φ (E.univ Λ g) = .C (E.univ Λ g).1 * ∏ i, (1 + .X i) ^ n i := open Iwasawa MvPowerSeries in by
-  obtain ⟨f, f1, f2, f3⟩ : ∃ f : Iwasawa Λ G →+* MvPowerSeries ι (Iwasawa Λ G), (∀ a, constantCoeff (f a) = a) ∧
-      (∀ a : Λ, f (algebraMap Λ _ a) = MvPowerSeries.C (algebraMap Λ _ a)) ∧
-      ∀ g (n : ι → ℕ), F g = .ofAdd (fun i => (n i : ℤ_[p])) → f (of Λ g) = MvPowerSeries.C (of Λ g) * ∏ i, (1 + X i) ^ n i := by
-    let H := Multiplicative (ι → ℤ_[p])
-    let γ := (ContinuousMonoidHom.id G).prod F
-    let Φ := coords (p := p) (Iwasawa Λ G) (ContinuousMulEquiv.refl H)
-    have hΦ : ∀ r, Φ (algebraMap (Iwasawa Λ G) _ r) = MvPowerSeries.C r := Φ.commutes
-    obtain ⟨f, hf⟩ : ∃ f : Iwasawa Λ G →+* MvPowerSeries ι (Iwasawa Λ G), ∀ r, f r = Φ (prodEquiv Λ G H (push Λ γ r)) :=
-      ⟨Φ.toRingEquiv.toRingHom.comp ((prodEquiv Λ G H).toRingEquiv.toRingHom.comp (push Λ γ).toRingHom), fun _ => rfl⟩
-    refine ⟨f, fun r => ?_, fun x => ?_, fun g n e => ?_⟩
-    · rw [hf, constantCoeff_coords]
-      have k : RingHom.ker (push Λ (ContinuousMonoidHom.fst G H)) ≤
-          RingHom.ker ((aug (Iwasawa Λ G) H).toRingHom.comp (prodEquiv Λ G H).toRingEquiv.toRingHom) := by
-        rw [ker_push, augIdeal, Ideal.span_le]
-        rintro _ ⟨x, hx : x.1 = 1, rfl⟩
-        simp [hx]
-      have := @k (push Λ γ r - push Λ (.inl G H) r) (by rw [RingHom.mem_ker, map_sub, push_push, push_push, sub_eq_zero]; rfl)
-      simpa [prodEquiv_push_inl, sub_eq_zero] using this
-    · rw [hf, AlgHom.commutes, AlgEquiv.commutes, Iwasawa.algebraMap_apply (A := Iwasawa Λ G), hΦ]
-    · have : F g = ∏ i, (ContinuousMulEquiv.refl H).symm (.ofAdd (Pi.single i 1)) ^ n i :=
-        e.trans (show (fun i => (n i : ℤ_[p])) = ∑ i, n i • Pi.single i 1 by ext; simp [Pi.single_apply])
-      rw [hf, push_of, prodEquiv_of, show γ g = (g, F g) from rfl, map_mul, hΦ, this]
-      simp only [map_prod, map_pow]
-      exact congrArg _ (Finset.prod_congr rfl fun i _ => by rw [coords_of_basis])
-  obtain ⟨Φ, h⟩ := Bdry.exists_lift (I := E.I Λ) (T := E.T Λ) ((E.𝕀 Λ).comap (constantCoeff (σ := ι))) ((MvPowerSeries.map (algebraMap _ _)).comp f)
-    (Ideal.map_le_iff_le_comap.2 fun a m => by
-      simp only [Ideal.mem_comap, RingHom.comp_apply, constantCoeff_map, f1]; exact Ideal.mem_map_of_mem _ m)
-    (by rw [isUnit_iff_constantCoeff, RingHom.comp_apply, constantCoeff_map, f1]; exact Bdry.isUnit_T _ _)
-  exact ⟨Φ, RingHom.congr_fun (Bdry.hom_ext (E.𝕀 Λ) (F := .id _) (F' := constantCoeff.comp Φ)
-    (fun _ m => Ideal.mem_map_of_mem _ m) fun a => by simp [h, f1]).symm,
-    fun a => by rw [IsScalarTower.algebraMap_apply Λ (Iwasawa Λ G), h, RingHom.comp_apply, f2, map_C], fun g n e => by simp [h, f3 g n e]⟩
-
 variable {θ : Sys B L Λ} {S : Set (Place p)} {T : KuriharaLevel L} {Q : ι → Marked p} {x : BoundaryTwist B L Λ R}
 
 theorem IsTame.mono (h : IsTame T Q) {T'} (le : T ≤ T') : IsTame T' Q := 

@@ -32,10 +32,3 @@ theorem exists_dual {x : LocalCorrespondence.LF} {n : ℕ} (σ : LocalCorrespond
   ⟨thTw σ, ArtinGaloisProofs.GelfandKazhdanDual₂.isDual_of_transposeInverse_twist x n σ (thTw σ) ⟨LinearEquiv.refl ℂ σ.V, fun _ _ => rfl⟩⟩
 
 end ArtinGaloisProofs.InverseTransposeDual
-
-theorem ArtinGalois.AutomorphicHeckeAnalysis.LocalRankinSelbergPieces.dualEx_holds : ArtinGalois.AutomorphicHeckeAnalysis.LocalRankinSelbergPieces.DualEx := by
-  unfold ArtinGalois.AutomorphicHeckeAnalysis.LocalRankinSelbergPieces.DualEx ArtinGalois.SliceCentralCharacter.ForallGlobalChoices ArtinGalois.AsaiFamilyMasses.ForallTwistData
-  intros
-  beta_reduce
-  intros
-  exact ArtinGaloisProofs.InverseTransposeDual.exists_dual _

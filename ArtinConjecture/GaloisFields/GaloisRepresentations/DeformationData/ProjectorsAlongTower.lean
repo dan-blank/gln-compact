@@ -43,11 +43,6 @@ theorem step_mono {p : ℕ} {T T' : Finset ℕ} {Fs Fs' F F' : Fld} (hle : Fs �
   obtain ⟨h1, h2, l, hl, h3⟩ := h
   exact ⟨h1, h2, l, new_mono hle hl, h3⟩
 
-theorem tower_fd {p : ℕ} {T T' : Finset ℕ} {Fs F0 : Fld} {m : ℕ} {t : ℕ → Fld}
-    (h : Tower p T T' Fs F0 m t) (hF : FiniteDimensional ℚ F0) :
-    FiniteDimensional ℚ (t m) ∧ F0 ≤ t m :=
-  ⟨((ArtinGaloisProofs.EvenDegree.tower_props h hF) m le_rfl).2, ((ArtinGaloisProofs.EvenDegree.tower_props h hF) m le_rfl).1⟩
-
 theorem tower_concat {p : ℕ} {T T' : Finset ℕ} {Fs F0 : Fld} {m m' : ℕ} {t t' : ℕ → Fld}
     (h : Tower p T T' Fs F0 m t) (h' : Tower p T T' (Fs ⊔ t m) (t m) m' t') :
     ∃ u : ℕ → Fld, Tower p T T' Fs F0 (m + m') u ∧ u (m + m') = t' m' := by

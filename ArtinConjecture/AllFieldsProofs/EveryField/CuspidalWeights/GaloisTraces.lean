@@ -27,8 +27,6 @@ def rho (rep : IsRep S P) : ArtinSoluble.MatRep F.G (Fin (n + 1)) Λ where
   map_one' := mat_one' rep
   map_mul' := mat_mul' rep
 
-theorem rho_apply (rep : IsRep S P) (g : F.G) : rho rep g = P.mat g := rfl
-
 theorem mat_inertia (rep : IsRep S P) {g : F.G} (hg : g ∈ ArtinSoluble.inertiaOff F.G S.set) : P.mat g = 1 := by
   show toMat P.t (P.x g).y = 1
   rw [rep.repIsFlagged.unr g hg, El.one_y, toMat_one]

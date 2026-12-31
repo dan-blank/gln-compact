@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.HidaSlices.TowerSatakeParameters
+import ArtinConjecture.GaloisFields.Statements.HidaSlices.CoefficientRingFinite
 import ArtinConjecture.GaloisFields.Families.Approximants.EulerPolynomialConvergence
 import ArtinConjecture.GaloisFields.Families.CoefficientExtension.NormalisationFinite
 import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicDescent.SatakeParameters

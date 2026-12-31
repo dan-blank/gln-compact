@@ -48,17 +48,6 @@ theorem lift_level {χ : Arith D} (hμ : IsOfFinOrder χ.μ) {f : WeightDiamondI
         norm_chi hμ g, mul_one]
       exact (ArtinGaloisProofs.F8R_O.mem_Oof.1 a.2).2
 
-theorem norm_le_one {χ : Arith D} (hμ : IsOfFinOrder χ.μ) {f : WeightDiamondIwasawaAlgebra D c →+* Ql B.p} (hf : EvSr χ f) (w : WeightDiamondIwasawaAlgebra D c) :
-    ‖f w‖ ≤ 1 := by
-  obtain ⟨U, hU⟩ := hf.2.2 0
-  obtain ⟨w', hw', hn⟩ := lift_level hμ hf U (ArtinSoluble.Iwasawa.proj U w)
-  have h0 : ArtinSoluble.Iwasawa.proj U (w - w') = 0 := by rw [map_sub]; exact sub_eq_zero.2 hw'.symm
-  have h1 := hU _ h0
-  rw [pow_zero] at h1
-  calc ‖f w‖ = ‖f (w - w') + f w'‖ := by rw [map_sub, sub_add_cancel]
-    _ ≤ max ‖f (w - w')‖ ‖f w'‖ := IsUltrametricDist.norm_add_le_max _ _
-    _ ≤ 1 := max_le h1 hn
-
 theorem sub_split (f : WeightDiamondIwasawaAlgebra D c →+* Ql B.p) (a b z : WeightDiamondIwasawaAlgebra D c) : f a - f b = f (a - b - z) + f z := by
   rw [← map_sub, ← map_add, sub_add_cancel]
 

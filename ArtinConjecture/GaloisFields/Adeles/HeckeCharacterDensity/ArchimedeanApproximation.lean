@@ -29,13 +29,6 @@ def ψ (s : (AutomorphicRepresentationsGL.RP K → ℝ) × (AutomorphicRepresent
       push_cast
       rw [add_mul, Complex.exp_add])
 
-theorem ψ_val (s : (AutomorphicRepresentationsGL.RP K → ℝ) × (AutomorphicRepresentationsGL.CP K → ℝ)) (x : (AutomorphicRepresentationsGL.RP K → ℝˣ) × (AutomorphicRepresentationsGL.CP K → ℂˣ)) :
-    ((ψ s x : ℂˣ) : ℂ) = Complex.exp ((pr s x : ℂ) * Complex.I) := rfl
-
-theorem ψ_norm (s : (AutomorphicRepresentationsGL.RP K → ℝ) × (AutomorphicRepresentationsGL.CP K → ℝ)) (x : (AutomorphicRepresentationsGL.RP K → ℝˣ) × (AutomorphicRepresentationsGL.CP K → ℂˣ)) :
-    ‖((ψ s x : ℂˣ) : ℂ)‖ = 1 := by
-  rw [ψ_val]; exact Complex.norm_exp_ofReal_mul_I _
-
 theorem continuous_archimedeanPairing : Continuous fun p : ((AutomorphicRepresentationsGL.RP K → ℝ) × (AutomorphicRepresentationsGL.CP K → ℝ)) × ((AutomorphicRepresentationsGL.RP K → ℝˣ) × (AutomorphicRepresentationsGL.CP K → ℂˣ)) =>
     pr p.1 p.2 := by
   unfold pr

@@ -25,11 +25,6 @@ theorem generic_and_ok_of_loc {K : Type} [Field K] [NumberField K] {n : ℕ} {v 
         l.eq_or_lt.elim (fun e => by rw [e, Matrix.one_apply_eq]; exact b i) fun l => (a l).trans (Matrix.one_apply_ne l.ne').symm) _), by simp [he]⟩
   exact ⟨fun ψ c ne => by rw [wh]; exact (RankinSelbergTheory.Main.sha K _ π v ψ n.succ_pos c ne).2, fun D => by rw [wh]; exact kirillovProduct_invariant_local u v D.cont D.ne⟩
 
-theorem kirillovFormInvariant_of_loc {K : Type} [Field K] [NumberField K] {n : ℕ} {v : RamanujanSelberg.Pl K} {φ : RamanujanSelberg.G K (n + 1) → ℂ} {σ} (h : ArtinGalois.Aut.Loc v φ σ) (D : LocalCorrespondence.Ms (LocalCorrespondence.lf v)) :
-    ∀ W ∈ σ.Wh D.ψ, ∀ W' ∈ σ.Wh D.ψ, ∀ g, ArtinGalois.EllipticWhittakerLocal.kirD D (fun a => W (a * g)) (fun a => W' (a * g)) = ArtinGalois.EllipticWhittakerLocal.kirD D W W' := fun W a W' b g => by
-  obtain ⟨κ, -, e⟩ := kirillovProduct_eq_mul_innerProduct D n
-  rw [e, e]; exact congrArg _ (((generic_and_ok_of_loc h).2 D).inv W a W' b g)
-
 open scoped Classical in
 open ArtinGalois.AutomorphicHeckeAnalysis.L12 in
 theorem rieszLocalDistributionExistsSplit_holds : ArtinGalois.AutomorphicHeckeAnalysis.RieszLocalDistributionExistence.RieszLocalDistributionExistsSplit := by

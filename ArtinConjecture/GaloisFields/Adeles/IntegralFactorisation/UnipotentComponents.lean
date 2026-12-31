@@ -58,41 +58,6 @@ def triangleIndexEquiv (N : ℕ) : QL.Tri N ≃ QL.InertMiddleCoordinates N 0 wh
   left_inv p := rfl
   right_inv p := rfl
 
-theorem ab_one : ab (1 : RamanujanSelberg.G k 0) = 1 := by
-  simp [ab, localAbsDet]
-
-theorem H_eq (g : GlobalChoices k) {N : ℕ} (Φ : RamanujanSelberg.G k N → ℂ) : g.H N 0 Φ ab 1 =
-    ∫ b : QL.Tri N → AntiInvariantAdeles g.c, Φ (g.act 1 (GlobalChoices.un (uM fun p => (b p).1))) *
-      ((g.Z N).χ (GlobalChoices.un (uM fun p => (b p).1)))⁻¹ ∂(Measure.pi fun _ => g.μm) := by
-  unfold GlobalChoices.H
-  rw [ab_one]
-  simp only [Complex.ofReal_one, Complex.one_cpow, one_mul]
-  have hun1 : ∀ {N : ℕ}, GlobalChoices.un (1 : Matrix (Fin N) (Fin N) (RamanujanSelberg.Ad k)) = 1 := by
-    intro N; unfold GlobalChoices.un; rw [dif_pos isUnit_one]; ext; rfl
-  have hs0 : (blockSwapMatrix N 0).map (algebraMap k (RamanujanSelberg.Ad k)) = 1 := by
-    ext i j
-    have : ¬ N ≤ i.val := not_le.2 i.isLt
-    simp only [blockSwapMatrix, Matrix.map_apply, of_apply, Nat.sub_zero, Nat.not_lt_zero, if_false, this, Matrix.one_apply]
-    split_ifs <;> simp
-  have hcor : (of fun i j : Fin N => if h : i.val < 0 ∧ j.val < 0 then
-      (1 : RamanujanSelberg.G k 0).val ⟨i, h.1⟩ ⟨j, h.2⟩ else if i = j then (1 : RamanujanSelberg.Ad k) else 0) = 1 := by
-    ext i j; simp [Matrix.one_apply]
-  let G : (QL.Tri N → AntiInvariantAdeles g.c) → ℂ := fun b => Φ (g.act 1 (GlobalChoices.un (uM fun p => (b p).1))) *
-      ((g.Z N).χ (GlobalChoices.un (uM fun p => (b p).1)))⁻¹
-  calc _ = ∫ b : (QL.InertMiddleCoordinates N 0 → AntiInvariantAdeles g.c) × (QL.OffBlockIndex N 0 → RamanujanSelberg.Ad k), G (fun p => b.1 (triangleIndexEquiv N p))
-        ∂((Measure.pi fun _ => g.μm).prod (Measure.pi fun _ => g.μ)) := by
-        refine integral_congr_ae (Filter.Eventually.of_forall fun b => ?_)
-        simp only [G, hs0, hcor, hun1, one_mul]
-        congr 4 <;> (ext i j; simp only [uM, of_apply]; split_ifs <;> first | rfl | omega)
-    _ = ∫ b : QL.InertMiddleCoordinates N 0 → AntiInvariantAdeles g.c, G (fun p => b (triangleIndexEquiv N p)) ∂(Measure.pi fun _ => g.μm) := by
-        rw [integral_fun_fst (fun b : QL.InertMiddleCoordinates N 0 → AntiInvariantAdeles g.c => G fun p => b (triangleIndexEquiv N p))]
-        rw [Measure.pi_of_empty]
-        simp
-    _ = _ := by
-        rw [← (measurePreserving_piCongrLeft (fun _ : QL.InertMiddleCoordinates N 0 => g.μm) (triangleIndexEquiv N)).integral_comp']
-        congr 1
-
-
 theorem isUnit_unipotentMatrix {R : Type} [CommRing R] {N : ℕ} (X : QL.Tri N → R) : IsUnit (uM X) := by
   rw [Matrix.isUnit_iff_isUnit_det, det_unipotentMatrix₂]; exact isUnit_one
 

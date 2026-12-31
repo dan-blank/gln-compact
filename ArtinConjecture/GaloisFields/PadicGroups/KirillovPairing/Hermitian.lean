@@ -17,12 +17,4 @@ theorem iwasawaIntegral_conj {x : LocalCorrespondence.LF} {m : ℕ} (D : LocalCo
   rw [← starRingEnd_apply]
   simp only [ev_conj, integral_conj, map_mul, map_prod, map_zpow₀, Complex.conj_natCast]
 
-theorem hermitian_kir_swap_eq_conj {F k : Type} [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k]
-    {G : ArtinGalois.EllipticWhittakerLocal.Glob F k} (Q : ArtinGalois.EllipticWhittakerLocal.QL G) {m : ℕ} (X Y : Q.x.G (m + 1) → ℂ) :
-    Q.kirillovProduct₂ Y X = conj (Q.kirillovProduct₂ X Y) := by
-  unfold ArtinGalois.EllipticWhittakerLocal.QL.kirillovProduct₂
-  rw [← iwasawaIntegral_conj]
-  congr 1; funext h
-  simp [mul_comm]
-
 end ArtinGaloisProofs.KirillovFormInvariance

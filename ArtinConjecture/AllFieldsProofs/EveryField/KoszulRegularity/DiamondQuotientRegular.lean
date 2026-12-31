@@ -38,10 +38,6 @@ theorem alg_mem_diamondRelations {b : Tor (K := K) N R} (hb : b ∈ Ideal.span (
   | add a b _ _ ha hb => rw [map_add, LinearMap.add_apply]; exact add_mem (ha x) (hb x)
   | smul c b _ hb => rw [smul_eq_mul, mul_comm, map_mul, Module.End.mul_apply]; exact hb _
 
-theorem alg_twistedDiamond_eq_laurentAction (q : ι × Fin N) : alg h (TwistedDiamondValue N g η q) = laurentAction h (laurentOneAddEta η q) := by
-  rw [laurentOneAddEta, TwistedDiamondValue, map_add, map_one, map_add, map_one, ← Polynomial.aeval_algHom_apply, ← Polynomial.aeval_algHom_apply,
-    map_sub, map_sub, map_one, map_one, laurentAction_single]
-
 theorem exists_avg : ∃ a0 : Module.End R (ChartLevelModule p N R g), (∀ c v, a0 (laurentAction h c v) = laurentAction h c (a0 v)) ∧
     (∀ v ∈ diamondRelations h, a0 v = 0) ∧ ∀ v, a0 v - v ∈ diamondRelations h := by
   obtain ⟨-, ψ, ψc, ψs⟩ := exists_proj (N := N) h
