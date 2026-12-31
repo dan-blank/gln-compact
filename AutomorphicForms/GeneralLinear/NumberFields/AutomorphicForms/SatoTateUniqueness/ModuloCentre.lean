@@ -27,19 +27,4 @@ theorem wreath {Γ : Cpt} (h : Wreath Γ) (U : Subgroup Γ) (o : IsOpen (U : Set
   · obtain ⟨b, k, e⟩ := h3 (Function.extend Subtype.val w 0)
     obtain ⟨b, k', rfl⟩ := Subgroup.normalCore_le _ k
     exact ⟨b, k', funext fun δ => (congrFun e δ).trans (Subtype.val_injective.extend_apply _ _ _)⟩
-
-variable {L L' : Langlands} (s : Splitting L) (s' : Splitting L') {K : Type} [Field K] [NumberField K] (ε : K →+* Qbar)
-
-theorem mem_fix {σ} : σ ∈ Fix ε ↔ ∀ a, σ (ε a) = ε a := by simp [Subgroup.mem_iInf]
-theorem open_fix : IsOpen (Fix ε : Set (Qbar ≃ₐ[ℚ] Qbar)) := by
-  let b := Module.finBasis ℚ K
-  have : (Fix ε : Set (Qbar ≃ₐ[ℚ] Qbar)) = ⋂ i, (MulAction.stabilizer (Qbar ≃ₐ[ℚ] Qbar) (ε (b i))) := Set.ext fun z => by
-    rw [Set.mem_iInter]
-    refine (mem_fix ε).trans ⟨fun h i => h _, fun h a => ?_⟩
-    exact LinearMap.congr_fun (b.ext (f₁ := ((z : Qbar →+* Qbar).comp ε).toRatAlgHom.toLinearMap) (f₂ := ε.toRatAlgHom.toLinearMap) h) a
-  rw [this]
-  exact isOpen_iInter_of_finite fun i => stabilizer_isOpen_of_isIntegral (K := ℚ) _
-
-abbrev GaloisGroupOfField : Cpt := Cpt.sub ⟨GaussianFoundations.Motives.GalQ⟩ (Fix ε) (Subgroup.isClosed_of_isOpen _ (open_fix ε))
-instance : TotallyDisconnectedSpace (GaloisGroupOfField ε) := have := LanglandsGroupUniqueness.generic.td; Subtype.totallyDisconnectedSpace
 end GeneralLinearForms.MainStatements₂.Unique3.ModelsModuloCentre
