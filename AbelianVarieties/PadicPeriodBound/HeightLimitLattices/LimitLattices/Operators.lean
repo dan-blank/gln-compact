@@ -9,60 +9,14 @@ section Bd
 variable {ι κ μ : Type} [Fintype ι] [Fintype κ] [Fintype μ] {h h' : ℝ}
 theorem Bd.mono {t : Matrix κ ι ℝ} (b : Bd h t) (l : h ≤ h') : Bd h' t := fun v =>
   (b v).trans (mul_le_mul_of_nonneg_right (Real.exp_le_exp.2 (by linarith)) (euclideanForm_nonneg v))
-theorem Bd.mul {t : Matrix κ ι ℝ} {t' : Matrix μ κ ℝ} (b' : Bd h' t') (b : Bd h t) : Bd (h' + h) (t' * t) :=
-  fun v => by
-    rw [← mulVec_mulVec, mul_add, Real.exp_add, mul_assoc]
-    exact (b' _).trans (mul_le_mul_of_nonneg_left (b v) (Real.exp_pos _).le)
 theorem Bd.neg {t : Matrix κ ι ℝ} (b : Bd h t) : Bd h (-t) := fun v => by
   rw [neg_mulVec, QuadraticMap.map_neg]; exact b v
-theorem Bd.add {t t' : Matrix κ ι ℝ} (b : Bd h t) (b' : Bd h t') : Bd (h + 1) (t + t') := fun v => by
-  have h1 := add_le_two (euclideanForm_nonneg (ι := κ)) (t *ᵥ v) (t' *ᵥ v)
-  have h2 : (4 : ℝ) ≤ Real.exp (2 * 1) := by
-    rw [two_mul, Real.exp_add]; nlinarith [Real.add_one_le_exp (1 : ℝ)]
-  have h3 := mul_nonneg (Real.exp_pos (2 * h)).le (euclideanForm_nonneg v)
-  rw [add_mulVec, mul_add, Real.exp_add]
-  nlinarith [b v, b' v]
-theorem Bd.one [DecidableEq ι] : Bd 0 (1 : Matrix ι ι ℝ) := fun v => by simp
-theorem Bd.zero (h : ℝ) : Bd h (0 : Matrix κ ι ℝ) := fun v => by
-  simpa using mul_nonneg (Real.exp_pos _).le (euclideanForm_nonneg v)
-theorem Bd.smul {t : Matrix κ ι ℝ} (b : Bd h t) {z : ℝ} (hz : |z| ≤ Real.exp h') : Bd (h' + h) (z • t) :=
-  fun v => by
-    have : z * z ≤ Real.exp (2 * h') := by
-      rw [two_mul, Real.exp_add, ← abs_mul_abs_self]
-      exact mul_self_le_mul_self (abs_nonneg _) hz
-    rw [smul_mulVec, QuadraticMap.map_smul, smul_eq_mul, mul_add, Real.exp_add, mul_assoc (Real.exp _)]
-    exact mul_le_mul this (b v) (euclideanForm_nonneg _) (Real.exp_pos _).le
 end Bd
 
 namespace Scale
 variable {s : Scale} {k k' k'' : s.Amb} {t t' : AmbientOperator k' k}
-theorem Tame.mul {u : AmbientOperator k'' k'} : Tame u → Tame t → Tame (k := k) (k' := k'') fun j => u j * t j
-  | ⟨C, hC, m⟩, ⟨C', hC', m'⟩ =>
-    ⟨C + C', add_nonneg hC hC', (m.and m').mono fun _ c => by rw [add_mul]; exact c.1.mul c.2⟩
-theorem Tame.add : Tame t → Tame t' → Tame (k := k) (k' := k') fun j => t j + t' j
-  | ⟨C, hC, m⟩, ⟨C', hC', m'⟩ => ⟨C + C' + 1, by positivity, (m.and m').mono fun j c =>
-    ((c.1.mono (h' := (C + C') * s.et j) (by nlinarith [s.et_pos j])).add
-      (c.2.mono (by nlinarith [s.et_pos j]))).mono (by nlinarith [s.et_ge j])⟩
-theorem Tame.neg : Tame t → Tame (k := k) (k' := k') fun j => -t j
-  | ⟨C, hC, m⟩ => ⟨C, hC, m.mono fun _ c => c.neg⟩
-open Classical in
-theorem Tame.one (k : s.Amb) : Tame (k := k) (k' := k) fun _ => 1 :=
-  ⟨0, le_rfl, .of_forall fun _ => by rw [zero_mul]; exact Bd.one⟩
-theorem Tame.zero (k' k : s.Amb) : Tame (k := k) (k' := k') fun _ => 0 :=
-  ⟨0, le_rfl, .of_forall fun _ => Bd.zero _⟩
-theorem Tame.smul {z : ℕ → ℝ} {C' : ℝ} (hz : ∀ᶠ j in (s.U : Filter ℕ), |z j| ≤ Real.exp (C' * s.et j)) :
-    Tame t → Tame (k := k) (k' := k') fun j => z j • t j
-  | ⟨C, hC, m⟩ => ⟨|C'| + C, by positivity, (m.and hz).mono fun j c =>
-    (c.1.smul c.2).mono (by nlinarith [s.et_pos j, le_abs_self C'])⟩
 theorem Close.symm : Close t t' → Close t' t
   | ⟨C, hC, m⟩ => ⟨C, hC, m.mono fun _ c => by simpa using c.neg⟩
-theorem Close.tame (c : Close t t') (h : Tame t) : Tame t' := by
-  obtain ⟨C, hC, m⟩ := c.symm
-  have : Tame (k := k) (k' := k') fun j => t' j - t j :=
-    ⟨C, hC, m.mono fun j c => c.mono (by linarith [s.r_pos j])⟩
-  simpa using this.add h
-theorem Close.of_eq (e : ∀ᶠ j in (s.U : Filter ℕ), t j = t' j) : Close t t' :=
-  ⟨0, le_rfl, e.mono fun _ c => by rw [c, sub_self]; exact Bd.zero _⟩
 end Scale
 
 namespace Lim

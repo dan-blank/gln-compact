@@ -1,7 +1,7 @@
 import AbelianVarieties.PadicPeriodBound.JetModuleSystems.Levels.LaurentMatrices
 import AbelianVarieties.PadicPeriodBound.JetModuleSystems.ModuleSystems.FoundationStatement
 import AbelianVarieties.PadicPeriodBound.JetModuleSystems.JetHull.LimitStatements
-import AbelianVarieties.PadicPeriodBound.JetModuleSystems.HodgeFamilies.SpanningClasses
+import AbelianVarieties.PadicPeriodBound.JetModuleSystems.HodgeFamilies.LatticeFamilies
 import AbelianVarieties.PadicPeriodBound.JetModuleSystems.HodgeFamilies.ChartJetStatements
 import AbelianVarieties.PadicPeriodBound.JetModuleSystems.Parts.Part08
 

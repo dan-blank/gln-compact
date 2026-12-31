@@ -51,8 +51,6 @@ theorem ExponentialSizeIndexSets.Sim.mul (h : ι.Sim κ) (h' : ν.Sim ν') : (ι
 theorem ExponentialSizeIndexSets.Lil.mul {f} (h : ι.Lil f) (ν : ExponentialSizeIndexSets b) : (ι.mul ν).Lil (fun j => f j * card (ν.ι j)) ∧ (ν.mul ι).Lil fun j => f j * card (ν.ι j) := by
   constructor <;> exact h.of_abs 1 one_pos (.of_forall fun j => by
     rw [abs_mul, abs_of_pos (ν.pos j), card_prod]; push_cast; apply le_of_eq; ring)
-abbrev ExponentialSizeIndexSets.one (b : Base) : ExponentialSizeIndexSets b := { ι := fun _ => Unit, small := ⟨0, .of_forall fun _ => by simp⟩ }
-
 section
 variable {k : ℕ → Type} [∀ j, Field (k j)] {θ θ' θ'' : Mat k κ ι}
 theorem rk_le (θ : Mat k κ ι) (j) : ((θ j).rank : ℝ) ≤ card (ι.ι j) ∧ ((θ j).rank : ℝ) ≤ card (κ.ι j) :=
@@ -66,7 +64,6 @@ theorem IsQuasiIsomorphism₂.iff : IsQuasiIsomorphism₂ θ ↔ ι.Sim κ ∧ �
 theorem IsQuasiIsomorphism₂.of_rank {k' : ℕ → Type} [∀ j, Field (k' j)] {φ : Mat k' κ ι} (h : IsQuasiIsomorphism₂ θ)
     (l : ∀ᶠ j in (b.U : Filter ℕ), (θ j).rank ≤ (φ j).rank) : IsQuasiIsomorphism₂ φ := ExponentialSizeIndexSets.Lil.of_le h (l.mono fun j a => by
   have := rk_le φ j; have := (Nat.cast_le (α := ℝ)).2 a; constructor <;> linarith)
-theorem IsQuasiIsomorphism₂.map {k' : ℕ → Type} [∀ j, Field (k' j)] (f : ∀ j, k j →+* k' j) : IsQuasiIsomorphism₂ (k := k') (fun j => (θ j).map (f j)) ↔ IsQuasiIsomorphism₂ θ := by simp only [IsQuasiIsomorphism₂, rk_map]
 theorem IsQuasiIsomorphism₂.unit {θ : Mat k ι ι} (h : ∀ᶠ j in (b.U : Filter ℕ), IsUnit (θ j)) : IsQuasiIsomorphism₂ θ := ExponentialSizeIndexSets.Lil.zero.abs_le (h.mono fun j a => by rw [rank_of_isUnit _ a]; apply le_of_eq; congr 1; ring)
 theorem IsQuasiIsomorphism₂.one : IsQuasiIsomorphism₂ (k := k) (ι := ι) (κ := ι) fun _ => 1 := IsQuasiIsomorphism₂.unit (.of_forall fun _ => isUnit_one)
 theorem IsQuasiIsomorphism₂.mul {φ : Mat k μ κ} (h' : IsQuasiIsomorphism₂ φ) (h : IsQuasiIsomorphism₂ θ) : IsQuasiIsomorphism₂ (fun j => φ j * θ j) := IsQuasiIsomorphism₂.iff.2 ⟨h.sim.trans h'.sim, ((IsQuasiIsomorphism₂.iff.1 h).2.add (h.sim.isNegligibleSize (IsQuasiIsomorphism₂.iff.1 h').2)).of_le (.of_forall fun j => by
@@ -99,18 +96,12 @@ theorem IsNearMatrix.of_eq (h : ∀ᶠ j in (b.U : Filter ℕ), θ j = θ' j) : 
 theorem IsNearMatrix.symm (h : IsNearMatrix θ θ') : IsNearMatrix θ' θ := ExponentialSizeIndexSets.Lil.congr h fun j => by rw [← rk_neg, neg_sub]
 theorem IsNearMatrix.trans (h : IsNearMatrix θ θ') (h' : IsNearMatrix θ' θ'') : IsNearMatrix θ θ'' := (ExponentialSizeIndexSets.Lil.add h h').of_le (.of_forall fun j => ⟨Nat.cast_nonneg _, by
   have := rk_add (θ j - θ' j) (θ' j - θ'' j); rw [sub_add_sub_cancel] at this; exact_mod_cast this⟩)
-theorem IsNearMatrix.mul {φ φ' : Mat k μ κ} (s : ι.Sim κ) (h' : IsNearMatrix φ φ') (h : IsNearMatrix θ θ') : IsNearMatrix (fun j => φ j * θ j) fun j => φ' j * θ' j := (ExponentialSizeIndexSets.Lil.add (s.isNegligibleSize h') h).of_le (.of_forall fun j => ⟨Nat.cast_nonneg _, by
-  have := (rk_add ((φ j - φ' j) * θ j) (φ' j * (θ j - θ' j))).trans (add_le_add (rank_mul_le_left _ _) (rank_mul_le_right _ _))
-  rw [Matrix.sub_mul, Matrix.mul_sub, sub_add_sub_cancel] at this; exact_mod_cast this⟩)
 theorem IsNearMatrix.kron {c c' : Mat k ν' ν} (h : IsNearMatrix θ θ') (h' : IsNearMatrix c c') :
     IsNearMatrix (ι := ι.mul ν) (κ := κ.mul ν') (fun j => θ j ⊗ₖ c j) fun j => θ' j ⊗ₖ c' j := ((ExponentialSizeIndexSets.Lil.mul h ν).1.add (ExponentialSizeIndexSets.Lil.mul h' ι).2).of_le (.of_forall fun j => ⟨Nat.cast_nonneg _, by
   have e : θ j ⊗ₖ c j - θ' j ⊗ₖ c' j = (θ j - θ' j) ⊗ₖ c j + θ' j ⊗ₖ (c j - c' j) := by ext x y; simp [kroneckerMap]; ring
   have := rk_add ((θ j - θ' j) ⊗ₖ c j) (θ' j ⊗ₖ (c j - c' j))
   rw [← e, rk_kron, rk_kron, mul_comm (θ' j).rank] at this
   exact_mod_cast this.trans (add_le_add (Nat.mul_le_mul_left _ (rank_le_card_width _)) (Nat.mul_le_mul_left _ (rank_le_card_width _)))⟩)
-theorem IntegralTripleSystem.Sol.nr {F : Fld} {c : IntegralTripleSystem F κ ι} {f : ∀ j, 𝓞 (F.L j) →+* k j} (h : c.Sol f θ) (h' : c.Sol f θ') : IsNearMatrix θ θ' := ExponentialSizeIndexSets.Lil.iff.2 fun ε hε => by
-  filter_upwards [h (ε / 5) (by positivity), h' (ε / 5) (by positivity)] with j a a'
-  rw [abs_of_nonneg (Nat.cast_nonneg _)]; have := sol_unique a a'; linarith
 end
 
 end PeriodBoundConeSystems

@@ -19,7 +19,6 @@ theorem IsAlmostBijective.id : IsAlmostBijective ι ι fun _ x => x := .of (fun 
 theorem IsAlmostBijective.comp {f g} (h' : IsAlmostBijective κ μ g) (h : IsAlmostBijective ι κ f) : IsAlmostBijective ι μ fun j x => g j (f j x) := ⟨(h'.1.and h.1).mono fun _ a => a.1.comp a.2, h.2.trans h'.2⟩
 theorem IsAlmostBijective.map {f g} (h : IsAlmostBijective ι κ f) (h' : IsAlmostBijective ν ν' g) : IsAlmostBijective (ι.mul ν) (κ.mul ν') fun j x => (f j x.1, g j x.2) :=
   ⟨(h.1.and h'.1).mono fun _ a => a.1.prodMap a.2, h.2.mul h'.2⟩
-theorem IsAlmostBijective.sw : IsAlmostBijective ((ι.mul μ).mul ν) ((ι.mul ν).mul μ) fun _ x => ((x.1.1, x.2), x.1.2) := .of (fun _ x => ((x.1.1, x.2), x.1.2)) (fun _ _ => rfl) fun _ _ => rfl
 theorem IsAlmostBijective.swap : IsAlmostBijective (ι.mul ν) (ν.mul ι) fun _ x => (x.2, x.1) := .of (fun _ x => (x.2, x.1)) (fun _ _ => rfl) fun _ _ => rfl
 theorem IsAlmostBijective.assoc : IsAlmostBijective ((ι.mul μ).mul ν) (ι.mul (μ.mul ν)) fun _ x => (x.1.1, x.1.2, x.2) := .of (fun _ x => ((x.1, x.2.1), x.2.2)) (fun _ _ => rfl) fun _ _ => rfl
 theorem IsAlmostBijective.assoc' : IsAlmostBijective (ι.mul (μ.mul ν)) ((ι.mul μ).mul ν) fun _ x => ((x.1, x.2.1), x.2.2) := .of (fun _ x => (x.1.1, x.1.2, x.2)) (fun _ _ => rfl) fun _ _ => rfl
@@ -66,34 +65,4 @@ theorem cop_par (z) (t : Tight W (ι := ι) z) (z') (t' : Tight W (ι := κ) z')
   rw [cop, S.partition_copy _ _ t]
   exact S.par_op _ _ _ h.qi t₁ t' (e.mono fun j e y' y n => by rw [← e, show y' = f j y from by_contra fun u => n (if_neg u)])
 end
-theorem Fit.div (h : Fit a a') : ∀ᶠ j in (b.U : Filter ℕ), ∀ v, (a'.div a).s j v = a'.s j v / a.s j v ∧ a.s j v * (a'.div a).s j v ≤ a'.s j v :=
-  eventually_all.2 fun v => ((h v).eventually_const_lt one_pos).mono fun j l => by
-    have : (a'.div a).s j v = a'.s j v / a.s j v := max_eq_right (Nat.pos_of_ne_zero fun z => by simp [z] at l)
-    exact ⟨this, this ▸ Nat.mul_div_le _ _⟩
-theorem Fit.of_dvd (h : ∀ᶠ j in (b.U : Filter ℕ), ∀ v, a.s j v ∣ a'.s j v) : Fit a a' := fun v => tendsto_const_nhds.congr' (h.mono fun j h => by
-  simp only [Nat.mul_div_cancel' (h v)]; exact (div_self (Nat.cast_pos.2 (a'.pos j v)).ne').symm)
-theorem Times.dvd {p} (h : Times p a a') : ∀ᶠ j in (b.U : Filter ℕ), ∀ v, a.s j v ∣ a'.s j v := h.mono fun _ h v => h v ▸ dvd_mul_left _ _
-theorem Times.fit' {p} (h : Times p a a') : Fit a a' := .of_dvd h.dvd
-theorem Times.div {p} (h : Times p a a') : ∀ᶠ j in (b.U : Filter ℕ), ∀ v, (a'.div a).s j v = p j :=
-  (h.and h.fit'.div).mono fun j h v => by rw [(h.2 v).1, h.1 v, Nat.mul_div_cancel _ (a.pos j v)]
-theorem Fit.of_le {c : ℕ → Option V → ℕ} (l : ∀ v, ∀ᶠ j in (b.U : Filter ℕ), a.s j v * c j v ≤ a'.s j v)
-    (h : ∀ v, Tendsto (fun j => ((a.s j v * c j v : ℕ) : ℝ) / a'.s j v) b.U (𝓝 1)) : Fit a a' := fun v =>
-  tendsto_of_tendsto_of_tendsto_of_le_of_le' (h v) tendsto_const_nhds ((l v).mono fun j l => by
-      gcongr; exact (Nat.le_div_iff_mul_le (a.pos j v)).2 ((mul_comm _ _).trans_le l))
-    (.of_forall fun j => div_le_one_of_le₀ (Nat.cast_le.2 (Nat.mul_div_le _ _)) (Nat.cast_nonneg _))
-theorem Fit.trans (h : Fit a a') (h' : Fit a' a'') : Fit a a'' := .of_le (c := fun j v => a'.s j v / a.s j v * (a''.s j v / a'.s j v))
-  (fun v => .of_forall fun j => by rw [← mul_assoc]; exact (Nat.mul_le_mul_right _ (Nat.mul_div_le _ _)).trans (Nat.mul_div_le _ _)) fun v => by
-    refine one_mul (1 : ℝ) ▸ ((h v).mul (h' v)).congr fun j => ?_
-    have : (a'.s j v : ℝ) ≠ 0 := (Nat.cast_pos.2 (a'.pos j v)).ne'
-    push_cast; field_simp
-theorem Fit.sim (h : Fit a a') : (a.ix.mul (a'.div a).ix).Sim a'.ix := by
-  have := (tendsto_finset_prod Finset.univ fun v _ => h v).const_sub 1
-  rw [Finset.prod_const_one, sub_self] at this
-  refine ExponentialSizeIndexSets.Sim.symm (this.congr' (h.div.mono fun j d => ?_))
-  beta_reduce
-  rw [sub_div, div_self (a'.ix.pos j).ne', Finset.prod_div_distrib]
-  simp [fun v => (d v).1, Finset.prod_mul_distrib]
-def Num (f : ℕ → ℕ → ℕ → ℕ → ℕ) : Prop := ∀ s r, ∀ e < s, ∀ q < r, f s r e q < s * r ∧ ∀ e' < s, ∀ q' < r, f s r e q = f s r e' q' → e = e' ∧ q = q'
-theorem widen_eq₂ (x : S.X (amb ι a)) : wid S a ν x = S.op (swM k ι a.ix ν) (S.cp 1 x) := rfl
-theorem widen_iso : Iso (wid S (ι := ι) a ν) := cop_iso S .sw _
 end JetModuleSystems.S

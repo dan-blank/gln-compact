@@ -26,9 +26,4 @@ instance : MulAction (FundamentalGroup Z x) (UniversalCover₂ x) where
         (Path.Homotopic.Quotient.trans (FundamentalGroup.toPath h⁻¹) y.2)
     rw [_root_.mul_inv_rev]
     exact Path.Homotopic.Quotient.trans_assoc _ _ _
-theorem smul_def (g : FundamentalGroup Z x) (y : UniversalCover₂ x) :
-    g • y = ⟨y.1, Path.Homotopic.Quotient.trans (FundamentalGroup.toPath g⁻¹) y.2⟩ := rfl
-def Good (U : Set Z) : Prop := IsOpen U ∧ IsPathConnected U ∧
-  ∀ p q (δ δ' : Path p q), (∀ t, δ t ∈ U) → (∀ t, δ' t ∈ U) → δ.Homotopic δ'
-
 end MumfordTateTateForms.V

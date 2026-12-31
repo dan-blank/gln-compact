@@ -1,8 +1,8 @@
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.LatticeOfPoint
-import AbelianVarieties.IsogenyEstimate.Assembly.VeluMap
+import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Uniformisation.WeierstrassHomomorphism
+import AbelianVarieties.IsogenyEstimate.Velu.Part01
+import AbelianVarieties.IsogenyEstimate.GeneralLemmas.Statements
 import AbelianVarieties.IsogenyEstimate.Assembly.TorsionGaloisInvarianceOfAdditivity
 import AbelianVarieties.IsogenyEstimate.LegendreCurve.Frame
-import AbelianVarieties.IsogenyEstimate.LegendreCurve.FieldMapOnPoints
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3

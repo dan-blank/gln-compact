@@ -99,13 +99,6 @@ theorem exists_pointEquiv (W : WeierstrassCurve K) (γ : VariableChange K) :
   refine ⟨_, pt_ext h₀ nofun (h₁.trans ?_) (h₂.trans ?_)⟩ <;>
     simp only [xc, yc, VariableChange.inv_def, Units.val_inv_eq_inv_val] <;> field_simp <;> ring
 
-lemma exists_point [(V.baseChange K).IsElliptic] {x y : R}
-    (h : y ^ 2 + V.a₁ * x * y + V.a₃ * y = x ^ 3 + V.a₂ * x ^ 2 + V.a₄ * x + V.a₆) :
-    ∃ P : (V.baseChange K).toAffine.Point, P ≠ 0 ∧ xc P = algebraMap R K x ∧
-      yc P = algebraMap R K y :=
-  ⟨.some _ _ (Affine.equation_iff_nonsingular.1
-    (((V.toAffine.equation_iff x y).2 h).map (algebraMap R K))), nofun, rfl, rfl⟩
-
 lemma val_lt_one (hπ : Irreducible π) {r : R} : val R K (algebraMap R K r) < 1 ↔ π ∣ r := by
   rw [IsDedekindDomain.HeightOneSpectrum.valuation_lt_one_iff_mem, ← Ideal.mem_span_singleton,
     ← hπ.maximalIdeal_eq]

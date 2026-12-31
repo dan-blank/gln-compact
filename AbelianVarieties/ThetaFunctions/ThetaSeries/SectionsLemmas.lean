@@ -230,18 +230,4 @@ theorem summable_exp_neg_quadratic_form {Y : Matrix n n ℝ} (h : Y.PosDef) :
   exact Finset.prod_le_prod₀ (fun _ _ => Finset.sum_nonneg fun _ _ => (Real.exp_pos _).le)
     fun _ _ => s1.sum_le_tsum _ fun _ _ => (Real.exp_pos _).le
 
-theorem quad {D : Matrix n n ℂ} (hs : D.IsSymm) (h : ∀ a : n → ℝ, cx a ⬝ᵥ D *ᵥ cx a = 0) : D = 0 := by
-  classical
-  have e (i : n) : cx (Pi.single i 1) = Pi.single i 1 := funext fun j => by
-    by_cases k : j = i <;> simp [cx, k]
-  ext i j
-  have h1 := h (Pi.single i 1)
-  have h2 := h (Pi.single j 1)
-  have h3 := h (Pi.single i 1 + Pi.single j 1)
-  simp only [complexify_add₄, e, mulVec_add, add_dotProduct, dotProduct_add, mulVec_single_one,
-    single_one_dotProduct, col_apply] at h1 h2 h3
-  rw [hs.apply i j] at h3
-  rw [Matrix.zero_apply]
-  linear_combination (h3 - h1 - h2) / 2
-
 end AnalyticThetaSeries.K.ThetaSections

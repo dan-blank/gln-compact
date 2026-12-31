@@ -39,14 +39,10 @@ structure NullPoint (g M : ℕ) (L : Type) [Field L] where
 def ThetaAt (g M : ℕ) (C : ℕ → ℕ) : Prop := ∀ (L : Type) [Field L] [NumberField L] (z : NullPoint g M L),
   logHeight z.y ≤ C (finrank ℚ L) * (1 + Real.log |(discr L : ℝ)|)
 
-def ThetaWith (M : ℕ → ℕ) (C : ℕ → ℕ → ℕ) : Prop := ∀ g, M g ≠ 0 ∧ 8 ∣ M g ∧ ThetaAt g (M g) (C g)
-
 def Immersion (g N : ℕ) : Prop := ∀ Ω : Matrix (Fin g) (Fin g) ℂ, InSiegelHalfSpace₂ Ω → ∀ a, tangent N Ω a ≠ 0
 
 def TangentHeight (g N M c : ℕ) : Prop := ∀ (L : Type) [Field L] [NumberField L] (z : NullPoint g M L) l w,
   Represents z.i w (tangent N z.Ω (torsion M l)) → (g + 2) * logHeight z.y ≤ logHeight w + c * finrank ℚ L
-
-def TangentBound : Prop := ∀ g, ∃ N ≠ 0, 8 ∣ N ∧ Immersion g N ∧ ∀ M ≠ 0, N ∣ M → ∃ c, TangentHeight g N M c
 
 def TangentBoundEff : Prop := ∃ (N : ℕ → ℕ) (c : ℕ → ℕ → ℕ), Computable N ∧ Computable₂ c ∧
   ∀ g, N g ≠ 0 ∧ 8 ∣ N g ∧ Immersion g (N g) ∧ ∀ M ≠ 0, N g ∣ M → TangentHeight g (N g) M (c g M)
@@ -72,15 +68,5 @@ def Equations (k : ℕ → ℕ → ℕ) : Prop := ∀ (g N M : ℕ) (L : Type) [
     logHeight (fun s : _ × _ => ρ s.1 s.2) ≤ k g N * (logHeight z.y + finrank ℚ L) ∧
     ∀ b ∉ Set.range f, let Q : MvPolynomial _ ℂ := ∑ m, C (z.i (ρ b m)) * ∏ j, X ((m j).elim b f)
       (∀ a, eval (point N z.Ω a) Q = 0) ∧ ∃ a, eval (point N z.Ω a) (pderiv b Q) ≠ 0
-
-def Descent : Prop := ∀ (e : ℕ → ℕ) (k : ℕ → ℕ → ℕ), ∃ m r : ℕ → ℕ → ℕ,
-  (Computable e → Computable₂ k → Computable₂ m ∧ Computable₂ r) ∧ ∀ C, GaussHyp.GaussWith e C → TangentKernel →
-    TorsionRational → TorsionDense → Equations k → ∀ g N c, N ≠ 0 → Even N → Immersion g N →
-      TangentHeight g N (N * (m g N + 1)) c →
-        ThetaAt g (N * (m g N + 1)) fun d => r g N * (c + 1) * d + ∑ n ∈ Finset.range (r g N), C n d
-
-def Statement : Prop := ∀ e C, GaussHyp.GaussWith e C →
-  (∃ M C', ThetaWith M C' ∧ (Computable₂ C → ∀ g, Computable (C' g))) ∧
-    (Computable e → Computable₂ C → ∃ M C', Computable M ∧ Computable₂ C' ∧ ThetaWith M C')
 
 end ThetaBound

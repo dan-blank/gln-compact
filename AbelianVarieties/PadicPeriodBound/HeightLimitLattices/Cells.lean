@@ -42,12 +42,6 @@ theorem Det.pair {m m' : ℕ} {Y : Setoid Ω} {f : Ω → Γ} {g : Ω → Γ'} (
   obtain ⟨T', a', b'⟩ := h' ω
   exact ⟨T ×ˢ T', by rw [Finset.card_product]; exact Nat.mul_le_mul a a',
     fun ω' e => Finset.mem_product.2 ⟨b ω' e, b' ω' e⟩⟩
-theorem Det.inf {m m' : ℕ} {Y Y' Y'' : Setoid Ω} (h : Det m Y Y') (h' : Det m' Y Y'') :
-    Det (m * m') Y (Y' ⊓ Y'') := by
-  rw [← Setoid.ker_mk_eq Y'] at h
-  rw [← Setoid.ker_mk_eq Y''] at h'
-  exact (h.pair h').mono_right fun x y e =>
-    ⟨Quotient.exact (congrArg Prod.fst e), Quotient.exact (congrArg Prod.snd e)⟩
 theorem Det.pi {R : Type} [Fintype R] {Δ : R → Type} {m : ℕ} {Y : Setoid Ω} {f : Ω → ∀ ρ, Δ ρ}
     (h : ∀ ρ, Det m Y (Setoid.ker fun ω => f ω ρ)) : Det (m ^ card R) Y (Setoid.ker f) := by
   classical
@@ -141,8 +135,6 @@ theorem unif_of_bijective {f : Ω → Γ} (h : Function.Bijective f) : Unif f :=
   exact (key a).trans (key b).symm
 theorem Unif.comp_bij [Fintype Γ] {f : Ω → Γ} {g : Γ → Γ'} (hf : Unif f) (hg : Function.Bijective g) :
     Unif fun ω => g (f ω) := hf.comp (unif_of_bijective hg)
-theorem Unif.precomp [Fintype Ω'] {f : Ω → Γ} (hf : Unif f) {e : Ω' → Ω} (he : Function.Bijective e) :
-    Unif fun ω => f (e ω) := (unif_of_bijective he).comp hf
 theorem unif_fst [Fintype Γ] [Fintype Γ'] : Unif (Prod.fst : Γ × Γ' → Γ) := by
   classical
   intro a b
@@ -153,12 +145,8 @@ theorem unif_fst [Fintype Γ] [Fintype Γ'] : Unif (Prod.fst : Γ × Γ' → Γ)
   · intro p hp
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hp
     exact ⟨(a, p.2), by simp, by rw [← hp]⟩
-theorem unif_snd [Fintype Γ] [Fintype Γ'] : Unif (Prod.snd : Γ × Γ' → Γ') :=
-  (unif_fst (Γ := Γ') (Γ' := Γ)).precomp Prod.swap_bijective
 theorem Unif.fst [Fintype Γ] [Fintype Γ'] {f : Ω → Γ} {g : Ω → Γ'} (h : Unif fun ω => (f ω, g ω)) : Unif f :=
   h.comp unif_fst
-theorem Unif.snd [Fintype Γ] [Fintype Γ'] {f : Ω → Γ} {g : Ω → Γ'} (h : Unif fun ω => (f ω, g ω)) : Unif g :=
-  h.comp unif_snd
 theorem Unif.comp_inj [Fintype Γ] [Fintype Γ'] {f : Ω → Γ} {g : Γ → Γ'} (hf : Unif f) (hg : Function.Injective g)
     (hc : card Γ = card Γ') : Unif fun ω => g (f ω) :=
   hf.comp_bij ((Fintype.bijective_iff_injective_and_card g).2 ⟨hg, hc⟩)

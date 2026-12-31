@@ -22,10 +22,4 @@ variable {G : Type} [Group G] {s : ℕ} {K : IntermediateField ℚ ℂ}
 
 variable {X : NilLat G s}
 
-open Classical in
-def At {G : Type} [Group G] [Fintype G] (θ : Matrix G G ℂ) (k : G) (B : Set G) (ν ε₁ ε₂ : ℝ) : Prop :=
-  ∃ t t' b : Matrix G G ℂ, (b.rank : ℝ) ≤ ν * Fintype.card G ∧ (∀ v, b *ᵥ v = 0 → t *ᵥ v = θ *ᵥ v) ∧
-    (∀ x y, ‖t x y - if x * k = y then 1 else 0‖ ≤ ε₁) ∧ (∀ x y, ‖t x y - t' x y‖ ≤ ε₂) ∧
-    ∀ x y, t' x y ≠ 0 → x⁻¹ * y ∈ B
-
 end MumfordTateTateForms.V

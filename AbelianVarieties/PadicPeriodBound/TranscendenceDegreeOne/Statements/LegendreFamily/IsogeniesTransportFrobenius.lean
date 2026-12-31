@@ -15,11 +15,6 @@ def W0 {k : ℕ} (c : TensorCoordinates₂ 1 k ℤ) : Prop := ∀ (S : Type) [Co
 def Prim (N : ℕ) (m : Fin 2 → ℤ) : Prop := ¬∀ a, (N : ℤ) ∣ m a
 def Ker (N : ℕ) (g : M2 ℤ) (m : Fin 2 → ℤ) : Prop := g.det = N ∧ ∀ a, (N : ℤ) ∣ (g *ᵥ m) a
 
-section
-variable {p : ℕ} [Fact p.Prime]
-def Gd (x : ℂ_[p]) : Prop := ‖x‖ = 1 ∧ ‖x - 1‖ = 1
-variable (j : ℂ →+* ℂ_[p])
-end
 def Skew (φ : M2 ℂ_[7]) : Prop := ‖φ 0 0‖ = 1 ∧ ‖φ 1 1‖ = 1 ∧ ‖φ 1 0‖ = 1 ∧ ‖φ 0 0 ^ 2 - φ 1 1 ^ 2‖ = 1 ∧ φ 0 1 ≠ 0 ∧ ‖φ 0 1‖ ≤ 7⁻¹
 def Stab {F : Type} [Field F] {k : ℕ} (W : Submodule F (TensorCoordinates₂ 1 k F)) (a : M2 F) : Prop := ∀ c ∈ W, tp a c ∈ W
 def Has {F : Type} [Field F] {k : ℕ} (W : Submodule F (TensorCoordinates₂ 1 k F)) : Prop := ∃ B : M2 F, B.det ≠ 0 ∧ ∀ c, W0 c → tp B (fun s => (c s : F)) ∈ W

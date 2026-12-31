@@ -86,7 +86,6 @@ instance lattice : Lattice P.W where
   inf_le_left _ _ := P.le_trans' (P.out_mk _).1 (P.le_of_R (P.fst _ _))
   inf_le_right _ _ := P.le_trans' (P.out_mk _).1 (P.le_of_R (P.snd _ _))
   le_inf _ _ _ h h' := P.le_trans' (P.le_meet h h') (P.out_mk _).2
-theorem le_def (a b : P.W) : a ≤ b ↔ P.le (P.out a) (P.out b) := Iff.rfl
 theorem mk_le {x y} (h : P.le x y) : P.cl x ≤ P.cl y :=
   P.le_trans' (P.out_mk x).1 (P.le_trans' h (P.out_mk y).2)
 instance bounded : BoundedOrder P.W where

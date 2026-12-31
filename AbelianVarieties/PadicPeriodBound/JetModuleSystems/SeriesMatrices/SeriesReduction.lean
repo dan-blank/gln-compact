@@ -43,12 +43,5 @@ def SeriesReductionSubring : Subring (LL V L × LL V k) where
     refine ⟨rfl, HahnSeries.coeff_mul.trans (Finset.sum_subset (fun p m => ?_) fun p m n => by_contra fun z => n ?_)⟩ <;>
       rw [Finset.mem_antidiagonal] at *
     exacts [⟨fun z => m.1 (reductionGraph_snd_eq_zero h (a _) z), fun z => m.2.1 (reductionGraph_snd_eq_zero h (c _) z), m.2.2⟩, ⟨left_ne_zero_of_mul z, right_ne_zero_of_mul z, m.2.2⟩]
-section
-variable {h} {x y : LL V L} {x' y' : LL V k} (a : (x, x') ∈ SeriesReductionSubring V f' h) (c : (y, y') ∈ SeriesReductionSubring V f' h)
-include a c
-theorem mul_mem_seriesReduction : (x * y, x' * y') ∈ SeriesReductionSubring V f' h := Prod.mk_mul_mk x y x' y' ▸ (SeriesReductionSubring V f' h).mul_mem a c
-end
-theorem sum_mem_seriesReduction {J : Type} {s : Finset J} {x : J → LL V L} {x' : J → LL V k} (m : ∀ i ∈ s, (x i, x' i) ∈ SeriesReductionSubring V f' h) : (∑ i ∈ s, x i, ∑ i ∈ s, x' i) ∈ SeriesReductionSubring V f' h := by
-  rw [prod_mk_sum]; exact Subring.sum_mem _ m
 variable [Fintype V] {ι κ σ : Type} [Fintype ι] [Fintype κ] [Fintype σ] {s : Option V → ℕ} {n : ℕ} {w u w' u' : ℝ}
 end JetModuleSystems.S

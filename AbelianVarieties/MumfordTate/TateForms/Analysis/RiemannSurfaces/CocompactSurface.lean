@@ -28,9 +28,7 @@ structure Surf (G Y : Type) [Group G] [TopologicalSpace Y] [MulAction G Y] (n : 
   x_zero : X 0 x ≠ 0
   param : ∀ᶠ w in 𝓝 (0 : ℂ), X 1 (ch x w) / X 0 (ch x w) = w
 
-def tay (φ : ℂ → ℂ) : PowerSeries ℂ := PowerSeries.mk fun j => iteratedDeriv j φ 0 / j.factorial
 def tr {G Y : Type} [SMul G Y] (g : G) (f : Y → ℂ) : Y → ℂ := fun y => f (g • y)
-def Rad (ρ : ℝ) (p : PowerSeries ℂ) : Prop := ∃ φ, AnalyticOnNhd ℂ φ (ball 0 ρ) ∧ tay φ = p
 namespace Surf
 variable {G Y : Type} [Group G] [TopologicalSpace Y] [MulAction G Y] {n : ℕ} (S : Surf G Y n)
 
@@ -55,7 +53,6 @@ def E (Γ : Subgroup G) (d : ℕ) : Submodule ℂ (Y → ℂ) where
       exact congrArg (c * ·) (congrFun (k g hg) y)
 def nX (y : Y) : ℝ := √(‖S.X 0 y‖ ^ 2 + ‖S.X 1 y‖ ^ 2)
 def nrm (d : ℕ) (f : Y → ℂ) (y : Y) : ℝ := ‖f y‖ / S.nX y ^ d
-def ex (d : ℕ) (f : Y → ℂ) : PowerSeries ℂ := tay fun w => f (S.ch S.x w) / S.X 0 (S.ch S.x w) ^ d
 structure Peak where
   ι : Type
   [fin : Fintype ι]

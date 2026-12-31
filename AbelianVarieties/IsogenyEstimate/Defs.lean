@@ -29,17 +29,9 @@ abbrev Cstar : Set (Leg l).toAffine.Point := (C : Set (Leg l).toAffine.Point) \ 
 
 def ord : ℕ := Nat.card C
 
-def sx : Om := ∑ᶠ T ∈ Cstar l C, xc T
-
-def KernelXPolynomial : Om[X] := ∏ᶠ T ∈ Cstar l C, (X - Polynomial.C (xc T))
-
 def ratFuncDeriv (z : RatFunc Om) : RatFunc Om :=
   algebraMap Om[X] (RatFunc Om) (derivative z.num * z.denom - z.num * derivative z.denom) /
     (algebraMap Om[X] (RatFunc Om) z.denom) ^ 2
-
-def Lam : RatFunc Om :=
-  algebraMap Om[X] (RatFunc Om) (derivative (KernelXPolynomial l C)) /
-    ((ord l C : RatFunc Om) * algebraMap Om[X] (RatFunc Om) (KernelXPolynomial l C))
 
 def M (z : RatFunc Om) : RatFunc Om :=
   algebraMap Om[X] (RatFunc Om) (derivative (f l)) * z +
@@ -50,28 +42,11 @@ def t1 : Om := ∑ᶠ T ∈ Cstar l C, (derivative (f l)).eval (xc T)
 def t2 : Om :=
   ∑ᶠ T ∈ Cstar l C, (2 * (f l).eval (xc T) + xc T * (derivative (f l)).eval (xc T))
 
-def g : Om[X] :=
-  X ^ 3 + Polynomial.C (a2 l) * X ^ 2 + Polynomial.C (l - 5 * t1 l C) * X +
-    Polynomial.C (-4 * a2 l * t1 l C - 7 * t2 l C)
-
-def Q : Om := (a2 l ^ 2 - 3 * (l - 5 * t1 l C)) / (9 * (ord l C : Om) ^ 2)
-
 def R : Om :=
   (2 * a2 l ^ 3 / 27 - a2 l * (l - 5 * t1 l C) / 3 + (-4 * a2 l * t1 l C - 7 * t2 l C)) /
     (2 * (ord l C : Om) ^ 3)
 
-def p : Om := (a2 l / 3 - sx l C) / (ord l C : Om)
-
-def P : Om := p l C + l
-
 def a : Om := 1 / (2 * l * (l - 1))
-
-def vel : Fin 5 → Om := ![l, a l, P l C, Q l C, R l C]
-
-omit [CharZero Om] [DecidableEq Om] in
-theorem ratFuncDeriv_algebraMap (q : Om[X]) :
-    ratFuncDeriv (algebraMap Om[X] (RatFunc Om) q) = algebraMap Om[X] (RatFunc Om) (derivative q) := by
-  simp [ratFuncDeriv, RatFunc.num_algebraMap, RatFunc.denom_algebraMap]
 
 end Curve
 
@@ -92,9 +67,6 @@ def VariableR : FiveVariablePolynomialRing k := X 4
 def e : Derivation k (FiveVariablePolynomialRing k) (FiveVariablePolynomialRing k) :=
   (VariableP k ^ 2 - VariableQ k) • pderiv 2 + (4 * (VariableP k * VariableQ k - VariableR k)) • pderiv 3 +
     (6 * (VariableP k * VariableR k - VariableQ k ^ 2)) • pderiv 4
-
-def h : Derivation k (FiveVariablePolynomialRing k) (FiveVariablePolynomialRing k) :=
-  (2 * VariableP k) • pderiv 2 + (4 * VariableQ k) • pderiv 3 + (6 * VariableR k) • pderiv 4
 
 def ff : Derivation k (FiveVariablePolynomialRing k) (FiveVariablePolynomialRing k) := pderiv 2
 

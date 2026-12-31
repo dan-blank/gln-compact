@@ -25,7 +25,6 @@ theorem boxSum (x : ℕ → X) (n) : f (boxSum x n) = boxSum (fun i => f (x i)) 
   | succ n ih => rw [HCone.boxSum, h.box, ih]; rfl
 theorem comp {Z : Type*} [MetricSpace Z] [Hadamard Z] [HCone Z] {g : Z → X} (k : Iso g) : Iso fun z => f (g z) :=
   ⟨h.1.comp k.1, fun c x => by simp only [k.smul, h.smul], fun x y => by simp only [k.box, h.box]⟩
-theorem on (K : Set X) : IsoOn K f := ⟨fun c x _ => h.smul c x, fun x _ y _ => ⟨h.dist_eq x y, h.box x y⟩⟩
 end Iso
 theorem Iso.id : Iso fun x : X => x := ⟨isometry_id, fun _ _ => rfl, fun _ _ => rfl⟩
 theorem Iso.of {f : X → Y} (h : Isometry f) (hs : ∀ (c : ℝ≥0) x, f (c • x) = c • f x) : Iso f :=
@@ -37,14 +36,6 @@ theorem boxSum_congr {x y : ℕ → X} {n : ℕ} (h : ∀ i < n, x i = y i) : bo
   induction n with
   | zero => rfl
   | succ n ih => rw [boxSum, boxSum, ih fun i hi => h i (by omega), h n (by omega)]
-theorem dist_boxSum (x y : ℕ → X) (n : ℕ) : dist (boxSum x n) (boxSum y n) ≤ ∑ i ∈ Finset.range n, dist (x i) (y i) := by
-  induction n with
-  | zero => simp [boxSum]
-  | succ n ih => rw [Finset.sum_range_succ]; exact (dist_box _ _ _ _).trans (by linarith)
-theorem smul_boxSum (c : ℝ≥0) (x : ℕ → X) (n : ℕ) : c • boxSum x n = boxSum (fun i => c • x i) n := by
-  induction n with
-  | zero => exact HCone.smul_zero c
-  | succ n ih => rw [boxSum, smul_box, ih]; rfl
 theorem dist_box_left (x x' y : X) : dist (x ⊞₂ y) (x' ⊞₂ y) ≤ dist x x' := by simpa using dist_box x y x' y
 theorem dist_box_right (x y y' : X) : dist (x ⊞₂ y) (x ⊞₂ y') ≤ dist y y' := by simpa using dist_box x y x y'
 
@@ -87,12 +78,6 @@ theorem zero : f 0 = 0 := by rw [← HCone.zero_smul (0 : X), h.smul _ hK.zero, 
 theorem nrm_eq {x} (hx : x ∈ K) : nrm (f x) = nrm x := by rw [nrm, nrm, ← h.zero hK, h.dist_eq hx hK.zero]
 theorem cone_inner_map_map_of_mem {x y} (hx : x ∈ K) (hy : y ∈ K) : ip (f x) (f y) = ip x y := by
   rw [ip, ip, h.nrm_eq hK hx, h.nrm_eq hK hy, h.dist_eq hx hy]
-theorem boxSum {x : ℕ → X} {n : ℕ} (hx : ∀ i < n, x i ∈ K) : f (boxSum x n) = boxSum (fun i => f (x i)) n := by
-  induction n with
-  | zero => exact h.zero hK
-  | succ n ih =>
-    have a : ∀ i < n, x i ∈ K := fun i hi => hx i (by omega)
-    rw [HCone.boxSum, h.box (hK.boxSum a) (hx n (by omega)), ih a]; rfl
 end IsoOn
 
 theorem inner_le_of_short_map {f : X → Y} (h : LipschitzWith 1 f) (hn : ∀ x, nrm (f x) = nrm x) (x y : X) :
@@ -101,30 +86,6 @@ theorem inner_le_of_short_map {f : X → Y} (h : LipschitzWith 1 f) (hn : ∀ x,
   rw [ip, ip, hn, hn]
   simp only [NNReal.coe_one, one_mul] at this
   linarith
-
-namespace FamSys
-variable {Sel : Type} {K : Set X} (φ : FamSys Sel K Y)
-theorem dist_eq {y z c} (hy : φ.In y) (hz : φ.In z) (h : ∀ p, dist (y p) (z p) = c) : dist (φ.fam y) (φ.fam z) = c :=
-  le_antisymm (φ.dist_le y z c hy hz fun p => (h p).le) (φ.le_dist y z c hy hz fun p => (h p).ge)
-theorem congr {y z} (h : ∀ p, y p = z p) : φ.fam y = φ.fam z := congrArg _ (funext h)
-theorem In.congr {φ : FamSys Sel K Y} {y z} (hy : φ.In y) (h : ∀ p, y p = z p) : φ.In z := funext h ▸ hy
-theorem isoOn : IsoOn K fun x => φ.fam fun _ => x :=
-  ⟨fun c x hx => (φ.smul c _ (φ.const x hx)).2, fun x hx y hy =>
-    ⟨φ.dist_eq (φ.const x hx) (φ.const y hy) fun _ => rfl, (φ.box _ _ (φ.const x hx) (φ.const y hy)).2⟩⟩
-theorem zero (hK : IsClosedUnderAddSmul K) : φ.fam (fun _ => 0) = 0 := φ.isoOn.zero hK
-theorem nrm_eq (hK : IsClosedUnderAddSmul K) {y c} (hy : φ.In y) (h : ∀ p, nrm (y p) = c) : nrm (φ.fam y) = c := by
-  rw [nrm, ← φ.zero hK]; exact φ.dist_eq hy (φ.const 0 hK.zero) h
-theorem nrm_le (hK : IsClosedUnderAddSmul K) {y c} (hy : φ.In y) (h : ∀ p, nrm (y p) ≤ c) : nrm (φ.fam y) ≤ c := by
-  rw [nrm, ← φ.zero hK]; exact φ.dist_le _ _ _ hy (φ.const 0 hK.zero) h
-theorem boxSum (hK : IsClosedUnderAddSmul K) {y : ℕ → Sel → X} {n : ℕ} (hy : ∀ i < n, φ.In (y i)) :
-    φ.In (fun p => boxSum (fun i => y i p) n) ∧ φ.fam (fun p => boxSum (fun i => y i p) n) = boxSum (fun i => φ.fam (y i)) n := by
-  induction n with
-  | zero => exact ⟨φ.const 0 hK.zero, φ.zero hK⟩
-  | succ n ih =>
-    obtain ⟨a, b⟩ := ih fun i hi => hy i (by omega)
-    obtain ⟨c, d⟩ := φ.box _ _ a (hy n (by omega))
-    exact ⟨c, d.trans (by rw [b]; rfl)⟩
-end FamSys
 
 theorem mean_le {p : X} {y : ℕ → X} {c : ℝ} {n : ℕ} (h : ∀ i < n, c ≤ ip p (y i)) : n * c ≤ nrm p * nrm (boxSum y n) := by
   have a := Finset.card_nsmul_le_sum (Finset.range n) _ c fun i hi => h i (Finset.mem_range.1 hi)
@@ -143,21 +104,5 @@ theorem mean_lim {p : X} {y : ℕ → X} {c m C : ℝ} (hm : 0 ≤ m) (h : ∀ i
   refine le_trans ?_ (mul_le_mul_of_nonneg_left a (nrm_nonneg p))
   rw [← mul_div_assoc, le_div_iff₀' n1]
   exact mean_le fun i _ => h i
-section Chart
-variable {ι : Type} [Fintype ι] {Ψ : (ι → ℝ≥0) → X} {c : ι → ℝ} (hs : ∀ (t : ℝ≥0) a, Ψ (t • a) = t • Ψ a)
-  (hd : ∀ a b, dist (Ψ a) (Ψ b) ^ 2 = ∑ k, c k * ((a k : ℝ) - b k) ^ 2)
-include hs
-omit [Fintype ι] [Hadamard X] in
-theorem chart_zero : Ψ 0 = 0 := by rw [← _root_.zero_smul ℝ≥0 (0 : ι → ℝ≥0), hs, HCone.zero_smul]
-include hd
-omit [Hadamard X] in
-theorem chart_nrm (a) : nrm (Ψ a) ^ 2 = ∑ k, c k * (a k : ℝ) ^ 2 := by rw [nrm, ← chart_zero hs, hd]; simp
-omit hd [Fintype ι] in
-theorem chart_boxSum (ha : ∀ a b, Ψ (a + b) = Ψ a ⊞₂ Ψ b) (a : ℕ → ι → ℝ≥0) (n : ℕ) :
-    boxSum (fun i => Ψ (a i)) n = Ψ (∑ i ∈ Finset.range n, a i) := by
-  induction n with
-  | zero => exact (chart_zero hs).symm
-  | succ n ih => rw [Finset.sum_range_succ, ha, ← ih]; rfl
-end Chart
 
 end HeightLimitLattices

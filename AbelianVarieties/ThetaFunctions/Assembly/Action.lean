@@ -1,3 +1,1 @@
-import AbelianVarieties.ThetaFunctions.ThetaModels.ComplexLinear
-import AbelianVarieties.ThetaFunctions.GeometricPoints.MorphismStabilizer
 import AbelianVarieties.ThetaFunctions.Uniformization.EndomorphismAction

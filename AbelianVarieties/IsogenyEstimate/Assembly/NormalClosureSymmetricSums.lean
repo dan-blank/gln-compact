@@ -1,6 +1,5 @@
-import AbelianVarieties.IsogenyEstimate.Assembly.AuxiliaryStatements
+import AbelianVarieties.IsogenyEstimate.GeneralLemmas.Statements
 import AbelianVarieties.IsogenyEstimate.LegendreCurve.Frame
-import AbelianVarieties.IsogenyEstimate.LegendreCurve.FieldMapOnPoints
 import AbelianVarieties.IsogenyEstimate.Assembly.TorsionGaloisInvarianceOfAdditivity
 
 set_option autoImplicit false

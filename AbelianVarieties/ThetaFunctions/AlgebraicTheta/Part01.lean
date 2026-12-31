@@ -6,18 +6,6 @@ namespace ThetaAlgebraization.WAll
 
 open Complex AnalyticThetaSeries AnalyticThetaSeries.K Five Polynomial Matrix
 
-theorem disc {q : ℕ} [Fact q.Prime] (ε : Qb →+* PadicAlgCl q) (K : Fld) [NumberField K] :
-    ∃ ρ : ℝ, 1 < ρ ∧ ∀ w : K, w ≠ 0 → ∃ z : ℤ, ‖ε w‖ = ρ ^ z := by
-  let j : K →+* PadicAlgCl q := ε.comp (algebraMap K Qb)
-  obtain ⟨π, hπ⟩ := (ArithmeticLemmas.prime j).valuation_exists_uniformizer K
-  refine ⟨‖j π⁻¹‖, not_le.1 fun k => ?_, fun w hw =>
-    ⟨WithZero.log ((ArithmeticLemmas.prime j).valuation K w), ?_⟩⟩
-  · rw [← ArithmeticLemmas.val_le_one_iff, map_inv₀, hπ, ← WithZero.exp_neg, ← WithZero.exp_zero,
-      WithZero.exp_le_exp] at k
-    omega
-  · rw [map_inv₀, norm_inv, _root_.inv_zpow']
-    exact ArithmeticLemmas.norm_eq_zpow j hπ hw
-
 section
 variable {n : Type}
 

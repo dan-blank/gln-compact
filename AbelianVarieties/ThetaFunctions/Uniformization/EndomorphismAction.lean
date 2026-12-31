@@ -1,9 +1,5 @@
 import AbelianVarieties.ThetaFunctions.Assembly.Homomorphisms
-import AbelianVarieties.ThetaFunctions.ThetaModels.ComplexLinear
 import AbelianVarieties.ThetaFunctions.ThetaModels.LinearCoordinates
-import AbelianVarieties.ThetaFunctions.GeometricPoints.MorphismStabilizer
-import AbelianVarieties.ThetaFunctions.Uniformization.AlgebraicHomomorphism
-import AbelianVarieties.ThetaFunctions.Uniformization.ExistencePart03
 
 open Five ThetaGeometricPoints TorusPolarisation.T AnalyticThetaSeries.K ThetaAlgebraization ConjugateThetaModels Matrix Module
 noncomputable section
@@ -20,14 +16,6 @@ variable {σ τ : Gal K} {u u' u'' v v' : End ℚ (RationalVectorPair (Fin g))} 
 
 theorem GaloisIntertwines.left (h : GaloisIntertwines π σ u u' N) (n : ℕ) : GaloisIntertwines π σ u u' (N * n) := fun a a' e => by
   rw [mul_nsmul, mul_nsmul, map_nsmul, map_nsmul π n, smul_comm, h a a' e]
-
-theorem GaloisIntertwines.right (h : GaloisIntertwines π σ u u' N) (n : ℕ) : GaloisIntertwines π σ u u' (n * N) := mul_comm N n ▸ h.left n
-
-theorem GaloisIntertwines.add (h : GaloisIntertwines π σ u u' N) (k : GaloisIntertwines π σ v v' N) : GaloisIntertwines π σ (u + v) (u' + v') N := fun a a' e => by
-  simp only [LinearMap.add_apply, map_add, smul_add, h a a' e, k a a' e]
-
-theorem GaloisIntertwines.mul (h : GaloisIntertwines π σ u u' N) (k : GaloisIntertwines π σ v v' N') : GaloisIntertwines π σ (u * v) (u' * v') (N' * N) :=
-  fun a a' e => by simpa only [End.mul_apply, mul_nsmul, map_nsmul u, map_nsmul u'] using h _ _ (k a a' e)
 
 end
 

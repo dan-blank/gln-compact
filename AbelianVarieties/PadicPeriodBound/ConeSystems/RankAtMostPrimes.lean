@@ -1,6 +1,5 @@
 import AbelianVarieties.PadicPeriodBound.ConeSystems.ChoiceOfPlaces
 import AbelianVarieties.PadicPeriodBound.ConeSystems.TameInverse
-import AbelianVarieties.MumfordTate.TateForms.LinearAlgebra.RankEstimates.SolutionLift
 import AbelianVarieties.MumfordTate.TateForms.NumberFields.PrimeSets.RankDropPrimes
 
 open Filter Topology Matrix Fintype NumberField

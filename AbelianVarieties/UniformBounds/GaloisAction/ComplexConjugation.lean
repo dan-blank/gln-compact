@@ -8,8 +8,6 @@ open SiegelZilberPink.MumfordTateComplexityBound (Fld)
 
 abbrev cj : ℂ →ₐ[ℚ] ℂ := (starRingEnd ℂ).toRatAlgHom
 
-theorem complexConj_apply_eq_star (z : ℂ) : cj z = star z := rfl
-
 theorem complexConj_complexConj (z : ℂ) : cj (cj z) = z := by simp
 
 theorem stab (K : Fld) : ∀ x ∈ K ⊔ K.map cj, cj x ∈ K ⊔ K.map cj := by

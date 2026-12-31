@@ -129,11 +129,6 @@ theorem rank_functionMatrix_of_injective {e : ι → κ} (h : Function.Injective
     simp [h.eq_iff, eq_comm]
   calc card ι = (1 : Matrix ι ι k).rank := (Matrix.rank_one).symm
     _ ≤ _ := by rw [← h1]; exact Matrix.rank_mul_le_right _ _
-theorem matrix_rank_sub_le_add (A B : Matrix κ ι k) : (A - B).rank ≤ A.rank + B.rank := by
-  rw [sub_eq_add_neg]
-  refine (rk_add _ _).trans ?_
-  rw [rk_neg]
-
 def LowDegreeTruncation (d : ι → ℕ) (c : ℕ) : (ι → k) →ₗ[k] (ι → k) :=
   LinearMap.pi fun b => if d b < c then LinearMap.proj b else 0
 def DegreeProjection (d : ι → ℕ) (c : ℕ) : (ι → k) →ₗ[k] (ι → k) :=
@@ -242,26 +237,6 @@ theorem rk_tri {d' : κ → ℕ} {d : ι → ℕ} {t t₀ : Matrix κ ι k} (h :
   have e1 : t.rank = Module.finrank k (LinearMap.range t.mulVecLin) := rfl
   have e2 : t₀.rank = Module.finrank k (LinearMap.range t₀.mulVecLin) := rfl
   omega
-theorem sol_unique {E E' : ℝ} {P : Matrix κ β k} {T : Matrix β β k} {Q : Matrix β ι k} {θ θ' : Matrix κ ι k}
-    (h : Sol E P T Q θ) (h' : Sol E' P T Q θ') : ((θ - θ').rank : ℝ) ≤ 3 * E + 2 * E' := by
-  obtain ⟨hT, W, hW1, hW2⟩ := h
-  obtain ⟨-, W', hW1', hW2'⟩ := h'
-  have e1 : θ - θ' = (θ - P * W) - (θ' - P * W') + P * (W - W') := by rw [Matrix.mul_sub]; abel
-  have e2 : T * (W - W') = (T * W - Q) - (T * W' - Q) := by rw [Matrix.mul_sub]; abel
-  have r1 : (θ - θ').rank ≤ (θ - P * W).rank + (θ' - P * W').rank + (W - W').rank := by
-    rw [e1]
-    have a1 := rk_add ((θ - P * W) - (θ' - P * W')) (P * (W - W'))
-    have a2 := matrix_rank_sub_le_add (θ - P * W) (θ' - P * W')
-    have a3 := Matrix.rank_mul_le_right P (W - W')
-    omega
-  have r2 : (T * (W - W')).rank ≤ (T * W - Q).rank + (T * W' - Q).rank := by
-    rw [e2]; exact matrix_rank_sub_le_add _ _
-  have r3 := sylvester_rank_inequality T (W - W')
-  have r1' : ((θ - θ').rank : ℝ) ≤ (θ - P * W).rank + (θ' - P * W').rank + (W - W').rank := by
-    exact_mod_cast r1
-  have r2' : ((T * (W - W')).rank : ℝ) ≤ (T * W - Q).rank + (T * W' - Q).rank := by exact_mod_cast r2
-  have r3' : (T.rank : ℝ) + (W - W').rank ≤ (T * (W - W')).rank + card β := by exact_mod_cast r3
-  linarith
 end
 section
 variable {R : Type} [CommRing R]

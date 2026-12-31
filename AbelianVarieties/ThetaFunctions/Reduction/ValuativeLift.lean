@@ -47,17 +47,6 @@ theorem away (h : Spec (.of S) ⟶ X) (f : S)
   · rw [sp_comp, Category.assoc, ← hρ, ← Category.assoc, ← sp_comp, IsLocalization.Away.lift_comp]
   · simpa using congrArg (IsLocalization.Away.lift f hz.isUnit) (hg a)
 
-theorem exists_one {μ : S →+* T} (hμ : Function.Surjective μ) {V : Set (PrimeSpectrum S)}
-    (hV : IsOpen V) (h : ∀ q, PrimeSpectrum.comap μ q ∈ V) :
-    ∃ f, μ f = 1 ∧ ∀ q : PrimeSpectrum S, f ∉ q.asIdeal → q ∈ V := by
-  obtain ⟨I, hI⟩ := (PrimeSpectrum.isClosed_iff_zeroLocus_ideal _).1 hV.isClosed_compl
-  have h1 : I.map μ = ⊤ := by
-    by_contra h1
-    obtain ⟨q, h2, h3⟩ := Ideal.exists_le_maximal _ h1
-    exact (hI.ge (Ideal.map_le_iff_le_comap.1 h3) : PrimeSpectrum.comap μ ⟨q, h2.isPrime⟩ ∈ Vᶜ) (h _)
-  obtain ⟨f, h2, h3⟩ := (Ideal.mem_map_iff_of_surjective μ hμ).1 ((Ideal.eq_top_iff_one _).1 h1)
-  exact ⟨f, h3, fun q hq => by_contra fun h4 => hq (hI.le h4 h2)⟩
-
 theorem exists_basic {V : Set (PrimeSpectrum S)} (hV : IsOpen V) {q : PrimeSpectrum S}
     (h : q ∈ V) : ∃ f, f ∉ q.asIdeal ∧ ∀ q : PrimeSpectrum S, f ∉ q.asIdeal → q ∈ V := by
   obtain ⟨_, ⟨f, rfl⟩, h1, h2⟩ :=

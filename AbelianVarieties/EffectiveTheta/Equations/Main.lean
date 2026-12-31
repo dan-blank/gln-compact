@@ -13,14 +13,6 @@ def equationBound (g N : ℕ) : ℕ :=
   N ^ g * N ^ g * ((g + 2) ^ equationDegree g N * ((g + 2) ^ equationDegree g N + equationDegree g N)) +
     equationDegree g N
 
-theorem computable_equationBound : Computable₂ equationBound := by
-  have hg : Computable fun x : ℕ × ℕ => x.1 + 1 := ComputabilityAndHeights.ComputableClosure.add .fst (.const 1)
-  have hd : Computable fun x : ℕ × ℕ => equationDegree x.1 x.2 :=
-    ComputabilityAndHeights.ComputableClosure.mul hg (ComputabilityAndHeights.ComputableClosure.pow (ComputabilityAndHeights.ComputableClosure.mul hg (ComputabilityAndHeights.ComputableClosure.pow .snd (.const 2))) .fst)
-  have hn : Computable fun x : ℕ × ℕ => (x.1 + 2) ^ equationDegree x.1 x.2 := ComputabilityAndHeights.ComputableClosure.pow (ComputabilityAndHeights.ComputableClosure.add .fst (.const 2)) hd
-  have hN : Computable fun x : ℕ × ℕ => x.2 ^ x.1 := ComputabilityAndHeights.ComputableClosure.pow .snd .fst
-  exact ComputabilityAndHeights.ComputableClosure.add (ComputabilityAndHeights.ComputableClosure.mul (ComputabilityAndHeights.ComputableClosure.mul hN hN) (ComputabilityAndHeights.ComputableClosure.mul hn (ComputabilityAndHeights.ComputableClosure.add hn hd))) hd
-
 namespace Equation
 
 theorem exists_rational_relation {A Λ κ L : Type} [Fintype κ] [Field L] [NumberField L] (i : L →+* ℂ) {q : A → κ → ℂ}

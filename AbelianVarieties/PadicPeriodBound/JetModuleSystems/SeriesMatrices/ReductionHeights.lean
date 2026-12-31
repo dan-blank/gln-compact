@@ -20,11 +20,7 @@ theorem mulCoeffMatrix_map {O L V ι κ : Type} [CommRing O] [CommRing L] [Finty
 variable {b : Base} {V : Type} [Fintype V] {A : Arith} {F : Fld} (W : GlobalLocalConeSystem A b F) {ι κ μ ν : ExponentialSizeIndexSets b} {a a' : MonomialBoxLevel b V} {v : Win F} {H : ℕ → ℝ}
 abbrev kv (v : Win F) (j : ℕ) := (v j).k
 abbrev OO (F : Fld) (j : ℕ) := 𝓞 (F.L j)
-def IsReductionModPrime (v : Win F) (φ : LaurentMatrixFamily V F.L κ ι) (φ' : LaurentMatrixFamily V (kv v) κ ι) : Prop :=
-  ∀ᶠ j in (b.U : Filter ℕ), ∀ i' i, (φ j i' i, φ' j i' i) ∈ SeriesReductionSubring V (v j).ρ (RingOfIntegers.coe_injective (K := F.L j))
 variable {φ : LaurentMatrixFamily V F.L κ ι} {φ' : LaurentMatrixFamily V (kv v) κ ι}
-theorem IsReductionModPrime.mul {χ : LaurentMatrixFamily V F.L μ κ} {χ'} (h' : IsReductionModPrime v χ χ') (h : IsReductionModPrime v φ φ') : IsReductionModPrime v (fun j => χ j * φ j) fun j => χ' j * φ' j :=
-  (h'.and h).mono fun _ c _ _ => sum_mem_seriesReduction _ fun _ _ => mul_mem_seriesReduction (c.1 _ _) (c.2 _ _)
 theorem red_ite {P : ∀ j, κ.ι j → ι.ι j → Prop} {_ : ∀ j y x, Decidable (P j y x)} (q : IsQuasiIsomorphism₂ (k := kv v) fun j y x => if P j y x then 1 else 0) (x) :
     W.red v (W.S.op (fun j y x => if P j y x then 1 else 0) x) = (W.Z v).op (fun j y x => if P j y x then 1 else 0) (W.red v x) := by
   have e : ∀ {k : ℕ → Type} [∀ j, Field (k j)] (f : ∀ j, OO F j →+* k j), (fun j => Matrix.map (fun y x => if P j y x then 1 else 0) (f j) : Mat k κ ι) =
@@ -52,11 +48,4 @@ def HasCoeffHouseBound {L σ : Type} [Field L] (h : ℝ) (p : MvPolynomial σ (�
 theorem height_mulCoeffMatrix {L σ ι κ : Type} [Field L] [Fintype σ] [DecidableEq σ] {h} {t : Matrix κ ι (MvPolynomial σ (𝓞 L))} (p : ∀ i' i, HasCoeffHouseBound h (t i' i)) {e e'} :
     HasEntriesOfHouseLe h (truncatedMulMatrix e' e t) := fun y x τ => by
   rw [truncatedMulMatrix, coeff_mul_monomial']; split_ifs; exacts [by simpa using p _ _ _ τ, by simpa using Real.exp_nonneg _]
-structure Low (a : MonomialBoxLevel b V) (H : ℕ → ℝ) (φ : LaurentMatrixFamily V F.L κ ι) (D : ∀ j, MvPolynomial (Option V) (OO F j)) (t : PM (OO F) (Option V) κ ι) : Prop where
-  ne : ∀ᶠ j in (b.U : Filter ℕ), D j ≠ 0
-  deg : ∀ ε > (0 : ℝ), ∀ᶠ j in (b.U : Filter ℕ), (∀ v, ((D j).degreeOf v : ℝ) ≤ ε * a.s j v) ∧
-    ∀ i' i v, ((t j i' i).degreeOf (some v) : ℝ) ≤ ε * a.s j (some v)
-  ht : ∃ C : ℝ, ∀ᶠ j in (b.U : Filter ℕ), HasCoeffHouseBound (C * H j) (D j) ∧ ∀ i' i, HasCoeffHouseBound (C * H j) (t j i' i)
-  eq : Nul (k := F.L) a fun j => pl V _ (MvPolynomial.map (algebraMap _ (F.L j)) (D j)) • φ j - ((t j).map (MvPolynomial.map (algebraMap _ (F.L j)))).map (pl V _)
-
 end JetModuleSystems.S

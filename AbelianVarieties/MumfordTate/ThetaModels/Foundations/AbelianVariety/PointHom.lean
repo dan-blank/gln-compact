@@ -28,30 +28,6 @@ section
 open Abc.Galois
 namespace Abc.AbelianVariety
 
-open CategoryTheory AlgebraicGeometry Limits MonObj
-
-variable {K F : AlgNumberField}
-
-theorem isAlgebraicMap_iff_exists_overHom {A : Variety K} {B : Variety F}
-    {φ : GeometricPoint A →+ GeometricPoint B} : IsGeometricHom φ ↔
-    ∃ f : Over.mk (pullback.snd A.X.hom (specMorphism (algebraMap K AlgNumbers)) ≫ specMorphism
-      (algebraMap F AlgNumbers))
-      ⟶ B.X, ∀ (P : GeometricPoint A) (s : specOverBase (algebraMap F AlgNumbers) ⟶ _),
-      s.left ≫ pullback.fst _ _ = P.toSchemeHom → s.left ≫ pullback.snd _ _ = 𝟙 _ →
-        (φ P).toOverHom = s ≫ f :=
-  ⟨fun ⟨f, hf, h⟩ => ⟨Over.homMk f hf, fun P s h₁ h₂ => Over.OverMorphism.ext (h P s.left h₁ h₂)⟩,
-    fun ⟨f, h⟩ => ⟨f.left, Over.w f, fun P s h₁ h₂ => congrArg CommaMorphism.left
-      (h P (Over.homMk s ((Category.assoc _ _ _).symm.trans
-        ((congrArg (· ≫ _) h₂).trans (Category.id_comp _)))) h₁ h₂)⟩⟩
-
-end Abc.AbelianVariety
-
-end
-
-section
-open Abc.Galois
-namespace Abc.AbelianVariety
-
 open NumberField CategoryTheory AlgebraicGeometry Limits MonObj
 variable {K F M : AlgNumberField}
 
@@ -67,16 +43,6 @@ theorem IsGeometricHom.comp {A : Variety K} {B : Variety F} {C : Variety M}
     refine hψ (φ P) _ ?_ ?_
     · rw [Category.assoc, pullback.lift_fst, hφ P s h₁ h₂]
     · rw [Category.assoc, pullback.lift_snd, h₂]
-
-theorem IsGeometricHom.add {A : Variety K} {B : Variety F}
-    {φ ψ : GeometricPoint A →+ GeometricPoint B} (hφ : IsGeometricHom φ)
-    (hψ : IsGeometricHom ψ) : IsGeometricHom (φ + ψ) := by
-  rw [isAlgebraicMap_iff_exists_overHom] at hφ hψ ⊢
-  obtain ⟨f, hf⟩ := hφ
-  obtain ⟨f', hf'⟩ := hψ
-  refine ⟨f * f', fun P s h₁ h₂ => ?_⟩
-  rw [MonObj.comp_mul, ← hf P s h₁ h₂, ← hf' P s h₁ h₂]
-  rfl
 
 end Abc.AbelianVariety
 

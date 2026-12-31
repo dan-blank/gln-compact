@@ -56,7 +56,6 @@ def scal (G σ : Type) (c : En μ O) : En (G × σ × μ) O where
 def TriQ (d : G → ℕ) (f f₀ : En G O) : Prop := ∀ (b : ℕ) (v : G → O), (∀ a, d a ≠ b → v a = 0) →
   ∀ a, (d a < b → f v a = 0) ∧ f₀ v a = if d a = b then f v a else 0
 def jetGapDef4 (s : AddSubgroup (G → O)) : ℝ := Real.log (Nat.card s) / Real.log (Nat.card (G → O))
-def Nu (q k : ℕ) (f : En G O) : Prop := ∃ g : En G O, g * f = ((q ^ k : ℕ) : En G O)
 def Along (e : μ ≃ μ₁ × ν) (d : μ → ℕ) (d₁ : μ₁ → ℕ) : Prop := ∀ x y, (e x).2 = (e y).2 → (d x ≤ d y ↔ d₁ (e x).1 ≤ d₁ (e y).1)
 end
 
@@ -112,18 +111,6 @@ structure QLook {a a₁ : Mu R F} {P : Src R} {n : ℕ → ℕ} (up : Upper A a.
     ∀ x ∈ up₁.W.K, act f (red₁ x) = red v → act f₀ (red₁ (up₁.gr x)) = red (up.gr v)
 attribute [instance] QLook.met QLook.had QLook.cone
 
-open Reg in
-structure WLaws {X : Ext R} {P : Src R} {n : ℕ → ℕ} (up : Upper A X P n) : Prop where
-  mul : ∀ θ θ' θ'' : X.reg.tower.Mat, Tower.Inv θ → Tower.Inv θ' → (∀ᶠ j in (R.U : Filter ℕ), θ'' j = θ j * θ' j) →
-    ∀ x, up.W.op θ'' x = up.W.op θ (up.W.op θ' x)
-  span : ∀ (n : ℕ) (k : ∀ j, (Fin n → ℤ) → R.G j) (t : ∀ j, (Fin n → ℤ) → Matrix (R.σ j) (R.σ j) ℤ) (ϱ ϱ' : ℕ → ℕ)
-    (c : ∀ j, (Fin n → ℤ) → Matrix (X.μ j) (X.μ j) (X.L j)) (θ : X.reg.tower.Mat), ∀ y ∈ P.K,
-    (∀ j a b, k j (a + b) = k j a * k j b ∧ t j (a + b) = t j a * t j b ∧ t j 0 = 1) →
-    Tendsto (fun j => ((ϱ j : ℝ) + 1) / (ϱ' j + 1)) R.U (𝓝 0) →
-    IsInvertibleOfBoundedSize (P := fun j => {a : Fin n → ℤ // ∀ i, |a i| ≤ ϱ' j}) (fun j a => t j a) →
-    (∀ a : ℕ → Fin n → ℤ, (∀ j i, |a j i| ≤ ϱ' j) → P.mv (fun j => k j (a j)) (fun j => t j (a j)) y = y) → Tower.Inv θ →
-    (∀ᶠ j in (R.U : Filter ℕ), θ j = ∑ a ∈ Finset.Icc (fun _ => -(ϱ j : ℤ)) (fun _ => ϱ j), kr (X.L j) (k j a) (intCastMatrix₂ (X.L j) (t j a) ⊗ₖ c j a)) →
-    up.W.op θ (up.io y) = up.io y
 structure Wn (A : Arith) (q : Nat.Primes) (d : ℕ) (ι : Type) [Fintype ι] [DecidableEq ι] [Nonempty ι] : Type 1 where
   T : Type
   [rk : RkLat T]

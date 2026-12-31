@@ -44,7 +44,4 @@ noncomputable def vec (m : ℕ) (Ω : Matrix n n ℂ) (a : V n) (b : ThetaIndex 
 noncomputable def hvec (m : ℕ) (Ω : Matrix n n ℂ) (z : n → ℂ) (b : ThetaIndex n m) : ℂ :=
   ex (cx (pt b).1 ⬝ᵥ (per Ω (pt b) + (2 * m : ℂ) • z)) * theta Ω ((m : ℂ) • z + per Ω (pt b))
 
-def AlgFn (F : V n → ℂ) : Prop :=
-  ∃ c : ℂ, ∀ a, IsRat a → ∃ x : ℂ, IsAlgebraic ℚ x ∧ F a = c * x
-
 end AnalyticThetaSeries.K

@@ -1,4 +1,4 @@
-import AbelianVarieties.MumfordTate.TateForms.Algebra.Polynomials.CoefficientNorm
+import AbelianVarieties.MumfordTate.TateForms.Heights.SmallAlgebraicIntegers.FiniteFamilies
 import AbelianVarieties.MumfordTate.TateForms.Analysis.TaylorSeries.Recursion
 
 open Complex MvPolynomial

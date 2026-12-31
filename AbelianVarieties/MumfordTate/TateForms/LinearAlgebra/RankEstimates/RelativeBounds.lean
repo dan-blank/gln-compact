@@ -33,11 +33,6 @@ lemma vecNormSq_neg (v : ι → ℂ) : n2 (-v) = n2 v := by simp [n2]
 lemma vecNormSq_comp_equiv {κ' : Type} [Fintype κ'] (x : κ → ℂ) (e : κ' ≃ κ) : n2 (x ∘ e) = n2 x := by
   unfold n2; exact Equiv.sum_comp e (fun a => ‖x a‖ ^ 2)
 
-lemma finrank_submodule_le_card_real (V : Submodule ℂ (ι → ℂ)) : (Module.finrank ℂ V : ℝ) ≤ card ι := by
-  have := Submodule.finrank_le V
-  rw [Module.finrank_fintype_fun_eq_card] at this
-  exact_mod_cast this
-
 lemma finrank_add_le_finrank_inf_add_card (V W : Submodule ℂ (ι → ℂ)) :
     (Module.finrank ℂ V : ℝ) + Module.finrank ℂ W ≤ Module.finrank ℂ ↥(V ⊓ W) + card ι := by
   have h1 := Submodule.finrank_sup_add_finrank_inf_eq V W
@@ -84,11 +79,6 @@ lemma vecNormSq_mulVec_le_frobenius (M : Matrix κ ι ℂ) (w : ι → ℂ) :
 lemma relBound_zero_of_forall_vecNormSq_le {t : Matrix κ ι ℂ} {s : Matrix μ ι ℂ}
     (H : ∀ v, n2 (t *ᵥ v) ≤ Real.exp (2 * h) * n2 (s *ᵥ v)) : Rel 0 h t s :=
   ⟨⊤, by simp [finrank_top, Module.finrank_fintype_fun_eq_card], fun v _ => H v⟩
-
-theorem Rel.nonneg {t : Matrix κ ι ℂ} {s : Matrix μ ι ℂ} (a : Rel E h t s) : 0 ≤ E := by
-  obtain ⟨V, hV, -⟩ := a
-  have := finrank_submodule_le_card_real V
-  linarith
 
 theorem Rel.mono {t : Matrix κ ι ℂ} {s : Matrix μ ι ℂ} (a : Rel E h t s) (hE : E ≤ E') (hh : h ≤ h') : Rel E' h' t s := by
   obtain ⟨V, hV, hv⟩ := a
@@ -286,54 +276,6 @@ theorem Rel.one_kron [DecidableEq ν] {t : Matrix κ ι ℂ} {s : Matrix μ ι �
     simp [Matrix.kroneckerMap_apply, mul_comm]
   rw [key t, key s]
   exact (a.kron_one (ν := ν)).reindex _ _ _
-
-def conjugateSubspace₂ (V : Submodule ℂ (ι → ℂ)) : Submodule ℂ (ι → ℂ) where
-  carrier := {w | (fun i => starRingEnd ℂ (w i)) ∈ V}
-  add_mem' := by
-    intro a b ha hb
-    show (fun i => starRingEnd ℂ ((a + b) i)) ∈ V
-    convert V.add_mem ha hb using 1
-    funext i; simp
-  zero_mem' := by
-    show (fun i => starRingEnd ℂ ((0 : ι → ℂ) i)) ∈ V
-    convert V.zero_mem using 1
-    funext i; simp
-  smul_mem' := by
-    intro c w hw
-    show (fun i => starRingEnd ℂ ((c • w) i)) ∈ V
-    convert V.smul_mem (starRingEnd ℂ c) hw using 1
-    funext i; simp
-
-lemma finrank_conjugateSubspace (V : Submodule ℂ (ι → ℂ)) :
-    Module.finrank ℂ (conjugateSubspace₂ V) = Module.finrank ℂ V := by
-  let j : V ≃+ conjugateSubspace₂ V :=
-    { toFun := fun v => ⟨fun i => starRingEnd ℂ ((v : ι → ℂ) i), by
-        show (fun i => starRingEnd ℂ (starRingEnd ℂ ((v : ι → ℂ) i))) ∈ V
-        simpa using v.2⟩
-      invFun := fun w => ⟨fun i => starRingEnd ℂ ((w : ι → ℂ) i), w.2⟩
-      left_inv := fun v => by ext i; simp
-      right_inv := fun w => by ext i; simp
-      map_add' := fun v w => by ext i; simp }
-  have hi : Function.Bijective (starRingEnd ℂ) :=
-    Function.Involutive.bijective (fun x => by simp)
-  have := rank_eq_of_equiv_equiv (starRingEnd ℂ) j hi (fun r v => by ext i; simp [j])
-  unfold Module.finrank
-  rw [this]
-
-lemma vecNormSq_map_conj_mulVec (t : Matrix κ ι ℂ) (w : ι → ℂ) :
-    n2 (t.map (starRingEnd ℂ) *ᵥ w) = n2 (t *ᵥ fun i => starRingEnd ℂ (w i)) := by
-  unfold n2
-  refine Finset.sum_congr rfl fun x _ => ?_
-  have : (t.map (starRingEnd ℂ) *ᵥ w) x = starRingEnd ℂ ((t *ᵥ fun i => starRingEnd ℂ (w i)) x) := by
-    simp [Matrix.mulVec, dotProduct, map_sum, map_mul]
-  rw [this, Complex.norm_conj]
-
-theorem Rel.star {t : Matrix κ ι ℂ} {s : Matrix μ ι ℂ} (a : Rel E h t s) :
-    Rel E h (t.map (starRingEnd ℂ)) (s.map (starRingEnd ℂ)) := by
-  obtain ⟨V, hV, hv⟩ := a
-  refine ⟨conjugateSubspace₂ V, by rw [finrank_conjugateSubspace]; exact hV, fun w hw => ?_⟩
-  rw [vecNormSq_map_conj_mulVec, vecNormSq_map_conj_mulVec]
-  exact hv _ hw
 
 open Classical in
 lemma normSq_indexMatrix_mulVec_apply {e : ι → κ} (he : Function.Injective e) (v : ι → ℂ) (a : κ) :

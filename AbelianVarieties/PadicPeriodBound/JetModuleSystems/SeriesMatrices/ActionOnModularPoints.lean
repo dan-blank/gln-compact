@@ -61,30 +61,12 @@ theorem graded_value_split (ψ : PolynomialModuleFamily R V ν) (d : ∀ j, ν.�
 end
 variable {V : Type} [Fintype V] {F k : ℕ → Type} [∀ j, Field (F j)] [∀ j, Field (k j)] {W : ∀ j, LeveledPartitionPartyModel (F j)} {a a' a'' : MonomialBoxLevel b V}
   {φ : LaurentMatrixFamily V k κ ι} {t t' : PM k (Option V) κ ι} {D : ∀ j, MvPolynomial (Option V) (k j)}
-abbrev mc (a : MonomialBoxLevel b V) (t : PM k (Option V) κ ι) : Mat k (amb κ a) (amb ι a) := fun j => truncatedMulMatrix _ _ (t j)
-abbrev am (ψ : PolynomialModuleFamily k (Option V) ν) (t : PM k (Option V) κ ι) : Mat k (κ.mul ν) (ι.mul ν) := fun j => atM (ψ j) (t j)
 abbrev kn (ι : ExponentialSizeIndexSets b) (c : Mat k ν μ) : Mat k (ι.mul ν) (ι.mul μ) := fun j => (1 : Matrix (ι.ι j) (ι.ι j) (k j)) ⊗ₖ c j
 theorem littleO_of_eventually_le {f : ℕ → ℝ} (C : ℕ) (h : ∀ ε > (0 : ℝ), ∀ᶠ j in (b.U : Filter ℕ), 0 ≤ f j ∧ f j ≤ C * (ε * card (ι.ι j))) : ι.Lil f :=
   ExponentialSizeIndexSets.Lil.iff.2 fun ε e => (h (ε / (C + 1)) (by positivity)).mono fun j h => (abs_of_nonneg h.1).trans_le (h.2.trans (by
     rw [← mul_assoc]; gcongr; rw [mul_div_assoc', div_le_iff₀ (by positivity)]; linarith))
-def Rt (a : MonomialBoxLevel b V) (φ : LaurentMatrixFamily V k κ ι) (D : ∀ j, MvPolynomial (Option V) (k j)) (t : PM k (Option V) κ ι) : Prop :=
-  Den a D ∧ a.sd.HasLittleODegrees t ∧ ∀ᶠ j in (b.U : Filter ℕ), (t j).map (pl V _) = pl V _ (D j) • φ j
-theorem Rt.eq (r : Rt a φ D t) (S : Sys W b k) : (LaurentMatrixAdmissible a φ ↔ IsQuasiIsomorphism₂ (mc a t)) ∧ (LaurentMatrixAdmissible a φ → ∀ x, S.op (mc a (scale₃ κ D)) (mv S a φ x) = S.op (mc a t) x) :=
-  mv_rat S r.1 (null_sub_of_eventually_eq r.2.2) fun ε e => (r.2.1 ε e).mono fun _ h _ _ _ => h _ _ _
 variable {rp : ∀ j, PeriodBoundConeSystems.FieldMatrixRepresentation (F j) (k j)} {L : StableSubobjectLattices W rp b} (hL : L.Laws) {m : LevelwiseModuleStructure L} (v : m.ms.ValLaws (Option V)) {u : L.X (amb ι a)}
 include v
-theorem Rt.mod (r : Rt a φ D t) (o : LaurentMatrixAdmissible a φ) : m.ms.Mod a.sd (mv (L.sys hL) a φ u) ↔ m.ms.Mod a.sd u :=
-  (v.op a.sd _ _ _ r.1.sm (fun _ => rfl) r.1.qi).1.symm.trans ((iff_of_eq (congrArg _ ((r.eq (L.sys hL)).2 o u))).trans
-    (v.op a.sd _ _ _ r.2.1 (fun _ => rfl) ((r.eq (L.sys hL)).1.1 o)).1)
 variable (h : m.ms.Mod a.sd u)
 include h
-theorem Rt.vl (r : Rt a φ D t) (o : LaurentMatrixAdmissible a φ) (ψ : PolynomialModuleFamily k (Option V) ν) (q : IsQuasiIsomorphism₂ (am ψ (scale₃ κ D))) (q' : IsQuasiIsomorphism₂ (am ψ t)) :
-    L.op (am ψ (scale₃ κ D)) (m.ms.vl a.sd ψ (mv (L.sys hL) a φ u)) = L.op (am ψ t) (m.ms.vl a.sd ψ u) :=
-  ((v.op a.sd _ _ _ r.1.sm (fun _ => rfl) r.1.qi).2 ψ ((r.mod hL v o).2 h) q).symm.trans ((congrArg _ ((r.eq (L.sys hL)).2 o u)).trans
-    ((v.op a.sd _ _ _ r.2.1 (fun _ => rfl) ((r.eq (L.sys hL)).1.1 o)).2 ψ h q'))
-theorem operator_eq_value_of_evaluationMatrix (ψ : PolynomialModuleFamily k (Option V) ν) {c : Mat k ν a.ix} (q : IsQuasiIsomorphism₂ c) (e : ∀ᶠ j in (b.U : Filter ℕ), ∃ w, c j = monomialEvaluationMatrix _ (ψ j) w) :
-    L.op (kn ι c) u = m.ms.vl a.sd ψ u :=
-  (congrArg _ (L.laws.rename_one₂ 1 (.of_forall fun _ => rfl) u).symm).trans ((v.into a.sd ψ u h).eq (g := 1) (e.mono fun j ⟨w, e⟩ => ⟨rfl, .of fun y _ => w y, by
-    ext y x; simp [cyc, e, monomialEvaluationMatrix, one_apply, mul_apply, mulVec, dotProduct]⟩) (IsQuasiIsomorphism₂.one.kron q) (by rw [Fil.mean, (v.isVal a.sd ψ u h).2.1]; rfl))
-
 end JetModuleSystems.S

@@ -75,7 +75,6 @@ def sw (i : ℕ) : (NodeModuleSystem v).X (c.SideAuxiliaryType (P v) a) → (Nod
   tq v j (.lin (mx (v j).k fun x : c.LevelRowIndex j => (x.1, x.2 + Fin.ofNat _ (i * card (c.V → Fin (2 * k)))))ᵀ)
 def nab (D : ∀ j, TaylorIndex₂ k c.V c.σU → c.σU → Wt v j (c.cov.S j)) : ChartAuxiliaryType v := fun j => .lin (1 - ∑ x, ∑ α, if lex x.2 = 0 then 0 else single (rw 0 j x) ((Uz δ).at _ α) (D j x α))
 def vp (T) (D) (x : c.S.X (c.SideAuxiliaryType (P v) a)) := dq v a T x ⊞₂ tb v a (nab v D) (wid (NodeModuleSystem v) a (XX v (rw 0) a true))
-def tt (T) (D) (x : c.S.X (c.SideAuxiliaryType (P v) a)) := vp v a T D x ⊞₂ wid (NodeModuleSystem v) a (NodesInWittJets v (rw 0) a N.G)
 def lf (a₀ q : BoxSides c.b c.V) (y : X₁ a₀) := frobeniusPowerSum v a a₀ q (ex (NodeModuleSystem v) a₀ (P v) (c.red v y))
 def SizeConditions (m m' h H : ℕ → ℕ) : Prop := ∀ᶠ j in c.UU, c.Q₀ j ≤ m j ∧ n * m j ≤ m' j ∧ (m j + h j * c.sc 1 j) * c.τ j ^ 4 ≤ H j ∧ H j * c.τ j ≤ c.Q j
 def Nok (E : ℕ) : Prop := c.DisjointNames N.I (Base (c := c)) ∧ ∀ᶠ j in c.UU, c.κ j ^ E ≤ N.K j ∧ N.K j ^ E ≤ c.κ j ^ c.E

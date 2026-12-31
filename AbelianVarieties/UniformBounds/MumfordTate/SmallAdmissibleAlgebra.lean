@@ -1,5 +1,6 @@
 import AbelianVarieties.UniformBounds.LatticeMarkingStatements
-import ZilberPink.SiegelEffective.Assembly.EffectiveBound
+import ZilberPink.SiegelEffective.EffectiveBound
+import ZilberPink.SiegelEffective.ClassicalForms.Statement
 
 set_option autoImplicit false
 noncomputable section

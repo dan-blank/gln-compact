@@ -55,11 +55,4 @@ theorem power_series_tail_estimate {A : ℂ⟦X⟧} {r : ℝ} (hs : Summable fun
   nlinarith [norm_nonneg (coeff (j + 1) A), norm_nonneg q, pow_nonneg (norm_nonneg q) j,
     mul_le_mul_of_nonneg_left this (mul_nonneg (norm_nonneg (coeff (j + 1) A)) (norm_nonneg q))]
 
-theorem isIntegral_natCast_complex₂ (d : ℕ) : IsIntegral ℤ (d : ℂ) := isIntegral_natCast d
-
-theorem im_div_pi_mul_I (z : ℂ) : (z / (π * I)).im = -z.re / π := by
-  have hπ : (π : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
-  have : z / (π * I) = (-I * z) / (π : ℂ) := by field_simp; ring_nf; simp [I_sq]
-  rw [this, Complex.div_ofReal_im]; simp
-
 end MumfordTateTateForms.Q.Le

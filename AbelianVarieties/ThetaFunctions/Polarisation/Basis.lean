@@ -36,10 +36,6 @@ theorem conjugatesPointMorphism_iff (hσ : ∀ z ∈ M, σ (e z) = e z) :
     ConjugatesPointMorphism j σ a a' ↔ ThetaGeometricPoints.AdditiveValuedPoints.map B _ (ringAut_comp_embedding_eq_of_fixed hσ) (j a) = j a' :=
   ⟨fun k => ThetaGeometricPoints.AdditiveValuedPoints.ext k, fun k => congrArg ThetaGeometricPoints.AdditiveValuedPoints.mor k⟩
 
-variable (j) in
-def Int (A : LinearMap.BilinForm ℝ (V (Fin g))) : Prop :=
-  ∀ a ∈ j.ker, ∀ b ∈ j.ker, ∃ n : ℤ, A a b = n
-
 noncomputable def sb (g : ℕ) : LinearMap.BilinForm ℝ (V (Fin g)) :=
   LinearMap.mk₂ ℝ (fun a b => 16 * sym a b) (fun _ _ _ => by rw [sym_add_left, mul_add])
     (fun _ _ _ => by rw [sym_smul_left, mul_left_comm, smul_eq_mul])

@@ -16,8 +16,6 @@ attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlg
 
 theorem zc_one {κ : Type} [DecidableEq κ] : zc ℝ (1 : Matrix κ κ ℤ) = 1 := Matrix.map_one _ Int.cast_zero Int.cast_one
 
-theorem zc_zero {α β : Type} : zc ℝ (0 : Matrix α β ℤ) = 0 := Matrix.map_zero _ Int.cast_zero
-
 theorem zc_blocks {α β γ δ : Type} (A : Matrix α γ ℤ) (B : Matrix α δ ℤ) (C : Matrix β γ ℤ)
     (D : Matrix β δ ℤ) : zc ℝ (fromBlocks A B C D) = fromBlocks (zc ℝ A) (zc ℝ B) (zc ℝ C) (zc ℝ D) :=
   fromBlocks_map _ _ _ _ _

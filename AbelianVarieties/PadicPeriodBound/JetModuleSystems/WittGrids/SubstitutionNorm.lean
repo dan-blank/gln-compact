@@ -83,13 +83,6 @@ theorem tau_map (c : Matrix σ σ (WittVector q R)) (b : σ → WittVector q R) 
   | mul_X p x h1 =>
     rw [map_mul, map_mul, map_mul, map_mul, h1, map_X, tau_X, tau_X, ← map_coeff]
     simp only [AffineWittVector, map_add, map_sum, map_mul, h, map_universalWitt, Matrix.map_apply]
-theorem tr_unit (h : (q : R) = 0) (x : WittVector q R) (hx : IsUnit (x.coeff 0)) : IsUnit (WittVector.truncate w x) := by
-  have h1 : x - teichmuller q (x.coeff 0) ∈ VI q R 1 := sub_mem_verschiebungIdeal_iff.2 fun i hi => by
-    obtain rfl : i = 0 := by omega
-    rfl
-  have h2 : IsNilpotent (WittVector.truncate w (x - teichmuller q (x.coeff 0))) := ⟨w, by rw [← map_pow]; exact pow_mem_verschiebungIdeal h h1 w⟩
-  have h3 := h2.isUnit_add_right_of_commute ((hx.map (teichmuller q)).map (WittVector.truncate w)) (Commute.all _ _)
-  rwa [← map_add, sub_add_cancel] at h3
 theorem Fil.mono {τ : Type} {D : ℕ → AddSubgroup S} (hD : Fil D) (z : τ → S) (v : τ → ℕ) (δ : ℕ) (hz : ∀ x, z x ∈ D (δ * v x)) (m : τ →₀ ℕ) :
     (m.prod fun i k => z i ^ k) ∈ D (δ * Finsupp.weight v m) := by
   rw [Finsupp.weight_apply, Finsupp.sum, Finset.mul_sum]

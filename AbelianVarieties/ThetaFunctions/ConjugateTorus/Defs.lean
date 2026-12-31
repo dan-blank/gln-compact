@@ -35,10 +35,4 @@ structure TorusGaloisAction (Ω : Matrix (Fin g) (Fin g) ℂ) (j : V (Fin g) →
     (∀ z ∈ S, σ.1 (e z) = e z) → φ σ y = y
   hol : ∀ σ, ConjugateThetaHolomorphic Ω j σ.1 (φ σ)
 
-structure Lc {n : Type} [Fintype n] [DecidableEq n] (E : ℚ → Qb) (θ : RationalVectorPair n → Qb)
-    (Φ : Gal M →* AddMonoid.End (RationalVectorPair n ⧸ IntegralVectors₂ n)) : Prop where
-  law : ∀ g (N : ℕ), N ≠ 0 → ∃ U, Acts E θ g.1 N U ∧ ∀ a : RationalVectorPair n, N • a ∈ IntegralVectors₂ n → Φ g a = U a
-  cont : ∀ N : ℕ, N ≠ 0 → ∃ S : Finset Qb, ∀ g : Gal M, (∀ z ∈ S, g.1 z = z) →
-    ∀ y, N • y = 0 → Φ g y = y
-
 end ConjugateThetaModels.J

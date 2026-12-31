@@ -46,23 +46,6 @@ theorem Seeded.odd {z} {e : TensorCoordinates₂ g k ℤ} (h : Φ.Seeded l K z e
 end Raw
 open Raw
 
-def Sharp (c : ℕ) : Prop := ∀ (K₀ : IntermediateField ℚ ℂ) (n g l : ℕ) [Fact l.Prime] (Φ : Raw K₀ n g), Φ.Fam l → ∃ C : ℕ,
-  ∀ (K : IntermediateField ℚ ℂ) [NumberField K] (p k : ℕ) [Fact p.Prime] (io : ℂ →+* ℂ_[p]) z x (e : TensorCoordinates₂ g k ℤ)
-    (U : Submodule (Φ.Kx io K z x) (TensorCoordinates₂ g k (Φ.Kx io K z x))) (ρ : ℕ) (γ : Fin ρ → Mx g ℤ_[l]),
-    Φ.Seeded l K z e → Φ.PointDegOne io K z x → (∀ t, γ t ∈ Φ.Gal io K z x) → LinearIndependent ℤ_[l] (fun t => act (γ t) e) →
-    (fun s => Φ.val io z x (Φ.deRhamFormOfTensor e s)) ∈ Submodule.span ℂ_[p] ((fun w s => (w s : ℂ_[p])) '' (U : Set (TensorCoordinates₂ g k (Φ.Kx io K z x)))) →
-    ρ ≤ C * (k + 1) ^ c * Module.finrank (Φ.Kx io K z x) U
-
 def pow {g : ℕ} (e : TensorCoordinates₂ g 1 ℤ) (k : ℕ) : TensorCoordinates₂ g k ℤ := fun s =>
   ∏ t : Fin k, e fun u => s ⟨2 * t + u, by have := t.2; have := u.2; omega⟩
-def Degree (c : ℕ) : Prop := ∀ (K₀ : IntermediateField ℚ ℂ) (n g l : ℕ) [Fact l.Prime] (Φ : Raw K₀ n g), Φ.Fam l →
-  ∀ (K : IntermediateField ℚ ℂ) (p s : ℕ) [Fact p.Prime] (io : ℂ →+* ℂ_[p]) z x (e : TensorCoordinates₂ g 1 ℤ) (q : Fin (s + 1) → Fin (2 * 1) → Fin (g + g)),
-    Φ.PointDegOne io K z x → (∀ k, ∃ K' ≥ K, FiniteDimensional ℚ K' ∧ Φ.Seeded l K' z (pow e k)) →
-    (∀ K' ≥ K, FiniteDimensional ℚ K' → ∀ (f : MvPolynomial (Fin (s + 1)) ℤ_[l]) i, f.IsHomogeneous i →
-      (∀ γ ∈ Φ.Gal io K' z x, MvPolynomial.eval (fun t => act γ e (q t)) f = 0) → f = 0) →
-    (s + 1 : Cardinal) ≤ c + Algebra.trdeg ℚ
-      (IntermediateField.adjoin ℚ (Set.range x ∪ Set.range fun t => Φ.val io z x (Φ.deRhamFormOfTensor e t)))
-
-def Head : Prop := Sharp 1 ∧ Degree 1 ∧ MumfordTateTateForms.GP.Head
-
 end MumfordTateTateForms.LG

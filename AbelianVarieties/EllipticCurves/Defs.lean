@@ -32,20 +32,6 @@ variable {K : Type*} [Field K] {W : WeierstrassCurve K}
 
 def veluGx (Q : W.toAffine.Point) : K := 3 * xc Q ^ 2 + 2 * W.a₂ * xc Q + W.a₄ - W.a₁ * yc Q
 def veluGy (Q : W.toAffine.Point) : K := -2 * yc Q - W.a₁ * xc Q - W.a₃
-def veluV (Q : W.toAffine.Point) : K :=
-  if 2 • Q = 0 then veluGx Q else 2 * veluGx Q - W.a₁ * veluGy Q
-def veluU (Q : W.toAffine.Point) : K := veluGy Q ^ 2
-
-def veluX (S : Finset W.toAffine.Point) {F : Type*} [Field F] [Algebra K F] (x : F) : F :=
-  x + ∑ Q ∈ S, (veluV Q • (x - algebraMap K F (xc Q))⁻¹ +
-    veluU Q • ((x - algebraMap K F (xc Q)) ^ 2)⁻¹)
-
-def veluY (S : Finset W.toAffine.Point) {F : Type*} [Field F] [Algebra K F] (x y : F) : F :=
-  y - ∑ Q ∈ S, (veluU Q • ((2 * y + W.a₁ • x + algebraMap K F W.a₃) /
-      (x - algebraMap K F (xc Q)) ^ 3) +
-    veluV Q • ((W.a₁ • (x - algebraMap K F (xc Q)) + y - algebraMap K F (yc Q)) /
-      (x - algebraMap K F (xc Q)) ^ 2) +
-    (W.a₁ * veluU Q - veluGx Q * veluGy Q) • ((x - algebraMap K F (xc Q)) ^ 2)⁻¹)
 end Velu
 
 section Tate
@@ -53,10 +39,6 @@ variable {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 
 inductive Kodaira
   | I (n : ℕ) | II | III | IV | Istar (n : ℕ) | IVstar | Obj13 | IIstar
-
-def Kodaira.components : Kodaira → ℕ
-  | .I 0 => 1 | .I (n + 1) => n + 1 | .II => 1 | .III => 2 | .IV => 3
-  | .Istar n => n + 5 | .IVstar => 7 | .Obj13 => 8 | .IIstar => 9
 
 def redPoly (a b c d : R) : (ResidueField R)[X] :=
   (C a * X ^ 3 + C b * X ^ 2 + C c * X + C d).map (residue R)
@@ -90,16 +72,6 @@ inductive Tate (π : R) : WeierstrassCurve R → Kodaira → ℕ → Prop
       Tate π ⟨π * a₁, π ^ 2 * a₂, π ^ 3 * a₃, π ^ 4 * a₄, π ^ 6 * a₆⟩ T c
 
 end Tate
-
-section Conductor
-variable {K : Type*} [Field K]
-
-variable (K) in
-def ramGroup {L : Type*} [Field L] [Algebra K L] (B : ValuationSubring L) (i : ℕ) :
-    Set (L ≃ₐ[K] L) :=
-  {σ | ∀ x ∈ B, ∃ b ∈ maximalIdeal B ^ (i + 1), (b : L) = σ x - x}
-
-end Conductor
 
 section Selmer
 variable {K : Type*} [Field K] (W : WeierstrassCurve K)
@@ -144,11 +116,6 @@ def selmerCocycles [NumberField K] (M : AddSubgroup (Pt W (AlgebraicClosure K)))
 
 abbrev Selmer [NumberField K] (M : AddSubgroup (Pt W (AlgebraicClosure K))) :=
   selmerCocycles W M ⧸ (coboundaries W M).addSubgroupOf (selmerCocycles W M)
-
-def cubic : K[X] := X ^ 3 + C W.a₂ * X ^ 2 + C W.a₄ * X + C W.a₆
-
-def descent (P : W.toAffine.Point) : K[X] :=
-  if P = 0 then 1 else if yc P = 0 then C (xc P) - X + cubic W /ₘ (X - C (xc P)) else C (xc P) - X
 
 end Selmer
 

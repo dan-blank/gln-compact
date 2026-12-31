@@ -12,14 +12,10 @@ import AbelianVarieties.UniformBounds.LatticeBounds.Projection
 import AbelianVarieties.UniformBounds.MumfordTate.TraceRelations
 import AbelianVarieties.UniformBounds.LatticeBounds.Smallness
 import AbelianVarieties.UniformBounds.Periods.CoherentResidues
-import AbelianVarieties.UniformBounds.AndrePinkZannier.BlockSumDegree
 import AbelianVarieties.UniformBounds.AndrePinkZannier.OrbitDensity
 import AbelianVarieties.UniformBounds.AndrePinkZannier.CountLevelChange
-import AbelianVarieties.UniformBounds.AndrePinkZannier.Part01
-import AbelianVarieties.UniformBounds.AndrePinkZannier.Part03
 import AbelianVarieties.UniformBounds.AndrePinkZannier.Part04
 import AbelianVarieties.UniformBounds.AndrePinkZannier.RationalElementDensity
-import AbelianVarieties.UniformBounds.AndrePinkZannier.ConjugatesBoundDegree
 import AbelianVarieties.UniformBounds.AndrePinkZannier.Degrees
 import AbelianVarieties.UniformBounds.AndrePinkZannier.Dimension
 import AbelianVarieties.UniformBounds.AndrePinkZannier.SliceEmbedding
@@ -30,22 +26,18 @@ import AbelianVarieties.UniformBounds.AndrePinkZannier.DensityFromUniform
 import AbelianVarieties.UniformBounds.AndrePinkZannier.OptimalDefectZero
 import AbelianVarieties.UniformBounds.AndrePinkZannier.OptimalOrbitPoints
 import AbelianVarieties.UniformBounds.AndrePinkZannier.NonOptimalPoint
-import AbelianVarieties.UniformBounds.AndrePinkZannier.GaloisOptimalPoints
 import AbelianVarieties.UniformBounds.AndrePinkZannier.GeneralPoint
-import AbelianVarieties.UniformBounds.AndrePinkZannier.Isf
-import AbelianVarieties.UniformBounds.AndrePinkZannier.Isg
+import AbelianVarieties.UniformBounds.MumfordTate.HodgeBound
 import AbelianVarieties.UniformBounds.AndrePinkZannier.IsolatedPoints
 import AbelianVarieties.UniformBounds.AndrePinkZannier.LeastSpecialSubvariety
 import AbelianVarieties.UniformBounds.AndrePinkZannier.MovingFibres
 import AbelianVarieties.UniformBounds.AndrePinkZannier.NumericalBounds.Part01
-import AbelianVarieties.UniformBounds.AndrePinkZannier.NumericalBounds.Part02
 import AbelianVarieties.UniformBounds.AndrePinkZannier.OptimalInProduct
 import AbelianVarieties.UniformBounds.AndrePinkZannier.IsogeniesHeckeOrbits
 import AbelianVarieties.UniformBounds.AndrePinkZannier.SliceClosedSets
 import AbelianVarieties.UniformBounds.AndrePinkZannier.QuotientOverPoint
 import AbelianVarieties.UniformBounds.AndrePinkZannier.RealSpans
 import AbelianVarieties.UniformBounds.AndrePinkZannier.BlockSumLieAlgebras
-import AbelianVarieties.UniformBounds.AndrePinkZannier.SmallMatrixSpan
 import AbelianVarieties.UniformBounds.AndrePinkZannier.CongruenceGroup
 import AbelianVarieties.UniformBounds.AndrePinkZannier.SpecialPointFibres
 import AbelianVarieties.UniformBounds.AndrePinkZannier.BoundedOptimalSubvarieties
@@ -68,13 +60,6 @@ private theorem relative_second_ingredient : U.ConeIdealTreeStatement := U.ConeI
 private theorem frameAndPassageToGroup_holds : U.FrameAndPassageToGroup := U.theta_level_count_of fx J.mem_iff_quarterCondition good_holds effectiveProjectorSizeBound_holds pkg thetaConstantsClass_holds rest.cnt (MumfordTateComplexityBound.effectiveEstimate_of J.frame3 lemNn)
   (rest.eqn (thetaRelationsFinitelyGenerated_of_open ⟨⟩) rest.cut) J.htn (MumfordTateComplexityBound.effective_complexity_bound_of_frame J.frame3)
 end
-private theorem numericalBounds_holds₂ : AbelianUniformBounds.NumericalBounds₂ := AbelianUniformBounds.P.num
-private theorem adjointStatement_holds : AbelianUniformBounds.AdjointClosureOfEndomorphisms := AbelianUniformBounds.P.adj AbelianUniformBounds.P.zh
-private theorem complexityDegreeBound_holds₂ : AbelianUniformBounds.ComplexityDegreeBound₂ := AbelianUniformBounds.P.auxiliaryClaim numericalBounds_holds₂
-private theorem mumfordTateSmallSpan_holds : AbelianUniformBounds.MumfordTateSmallSpan := AbelianUniformBounds.P.mumfordTateSpan AbelianUniformBounds.P.rel numericalBounds_holds₂
-private theorem homProjectionBound_holds : AbelianUniformBounds.HomProjectionBound := AbelianUniformBounds.P.prj adjointStatement_holds numericalBounds_holds₂
-private theorem smallness_holds : AbelianUniformBounds.SmallHomomorphismSpan := AbelianUniformBounds.P.sml (AbelianUniformBounds.P.is1 AbelianUniformBounds.P.zh) adjointStatement_holds AbelianUniformBounds.P.small_generators_reduced_basis
-private theorem genericity_holds : AbelianUniformBounds.InjectiveElementOfSpan := AbelianUniformBounds.P.gen
 theorem xRS : RealSpanCharacterisation := P.rs
 theorem orbitStatement_holds : IsogenyOrbitPairs := P.orb xRS (SiegelZilberPinkAssembly.complex_structure_properties_of_open ⟨⟩)
 theorem moving_fibres_holds : FibreSymplecticTranslation := P.fibreSymplecticTranslation_holds (SiegelZilberPinkAssembly.rational_symplectic_action_properties_of_open ⟨⟩)
@@ -104,22 +89,7 @@ theorem isolatedPointOptimal_holds : IsolatedPointOptimal := P.isl existsOptimal
 theorem isolatedPointsBound_holds : IsolatedPointsBound := P.fr2 isolatedPointOptimal_holds (SiegelZilberPinkAssembly.abstractSpace_lemma_7 ⟨⟩)
 theorem pinkAtFrames_holds : PinkAtFrames := P.fr3 existsOptimalSubvariety_holds (SiegelZilberPinkAssembly.abstractSpace_lemma_7 ⟨⟩)
 theorem andrePinkZannierOfUniform_holds : AndrePinkZannierOfUniform := P.fin fewOptimalAtLevel_holds congruenceSubgroupFrame_holds SiegelEffective.fx
-theorem optimalGaloisInvariance_holds : OptimalGaloisInvariance := P.gal leastSpecialSubvariety_holds genericPointSpecialClosure_holds existsOptimalSubvariety_holds SiegelEffective.fx (SiegelZilberPinkAssembly.zeroSetTransport_holds ⟨⟩)
-theorem optimalPointDegreeBound_holds : OptimalPointDegreeBound := P.dgp optimalGaloisInvariance_holds SiegelEffective.fx
-theorem xCX0 : CX0 := P.cx0 complexityDegreeBound_holds₂ mumfordTateSmallSpan_holds numericalBounds_holds₂ (SiegelZilberPink.MumfordTateComplexityBound.g6n SiegelZilberPink.L5_holds SiegelZilberPink.effectiveProjectorSizeBound_holds) (SiegelZilberPinkAssembly.modularForm_lemma_0 ⟨⟩) (SiegelZilberPinkAssembly.rational_symplectic_action_properties_of_open ⟨⟩) (SiegelZilberPinkAssembly.lieAlgebra_lemma_4 ⟨⟩) (SiegelZilberPinkAssembly.specialDomainsAdmissible_of_open ⟨⟩) (SiegelZilberPinkAssembly.transportOfStructure_of_open ⟨⟩)
-theorem fibreComplexity_holds : CXF := P.cxf SiegelEffective.fx (SiegelZilberPinkAssembly.lieAlgebra_lemma_4 ⟨⟩) xCX0
-theorem boundedDegree_holds : BDG := P.blockSum_degree_bound
-theorem complexityBound_holds : CPX := P.cpx moving_fibres_holds SiegelZilberPink.N.jacobi_reduction_holds (SiegelZilberPink.MumfordTateComplexityBound.g6n SiegelZilberPink.L5_holds SiegelZilberPink.effectiveProjectorSizeBound_holds) (SiegelZilberPinkAssembly.rational_symplectic_action_properties_of_open ⟨⟩) (SiegelZilberPinkAssembly.lieAlgebra_lemma_4 ⟨⟩) (SiegelZilberPinkAssembly.specialDomainsAdmissible_of_open ⟨⟩) (SiegelZilberPinkAssembly.transportOfStructure_of_open ⟨⟩)
-theorem numericalInequalities_holds : UniformBoundsDef1 := P.num8
-theorem relativeAuxiliaryStatement_holds : SMP := P.small_matrix_span_of_pair lie_algebra_block_sum_holds (SiegelZilberPinkAssembly.complex_structure_properties_of_open ⟨⟩) (SiegelZilberPinkAssembly.lieAlgebra_lemma_4 ⟨⟩)
-theorem isogenyFiniteness_holds : ISF := P.isf homProjectionBound_holds smallness_holds genericity_holds numericalBounds_holds₂
-theorem isogenyBound_holds₂ : ISG := P.isg
-
 theorem words : Words := words_of orbitStatement_holds congruenceSubgroupFrame_holds
 theorem uniform : Uniform := uniform_of fewOptimalAtLevel_holds fewOptimalOfBoundedDegree_holds congruenceSubgroupFrame_holds cutChangeOfLevel_holds ackermannInequalities_holds optimal_defect_zero_holds isolatedPointsBound_holds pinkAtFrames_holds
 theorem andrePinkZannier : AndrePinkZannier := andrePinkZannierOfUniform_holds uniform
-theorem degree : Degree := degree_of fewOptimalAtLevel_holds fewOptimalOfBoundedDegree_holds congruenceSubgroupFrame_holds passageToQuotient_holds isolatedPointOptimal_holds optimalPointDegreeBound_holds ackermannInequalities_holds
-theorem complexity : Complexity := complexity_of fewOptimalAtLevel_holds fibreComplexity_holds boundedDegree_holds complexityBound_holds numericalBounds_holds₂ numericalInequalities_holds relativeAuxiliaryStatement_holds
-theorem isogeny : Isogeny := isogeny_of fewOptimalAtLevel_holds fibreComplexity_holds boundedDegree_holds complexityBound_holds numericalBounds_holds₂ numericalInequalities_holds isogenyFiniteness_holds isogenyBound_holds₂
-
 end AndrePinkZannierTheory

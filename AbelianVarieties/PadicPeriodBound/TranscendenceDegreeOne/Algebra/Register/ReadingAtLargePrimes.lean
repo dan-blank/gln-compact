@@ -69,14 +69,6 @@ theorem smul (s : ℝ≥0) : Rd (s • y) fun P j a => s • z P j a := ⟨(c.is
   ⟨a.1.smul s, ((redS P).2.2 _ _).trans ((congrArg _ a.2).trans ((c.pl P).S.par_smul _ _ a.1).symm)⟩⟩
 theorem reading_rename (g : ℕ → Ren) : Rd (c.K.S.ren g y) fun P j a => g j • z P j a := ⟨c.g.toGlobalLocalConeSystem.rename_mem₂ _ _ _ _ h.1, h.2.mono fun P a =>
   ⟨tight_renaming_smul a.1 (fun j _ => g j) fun _ s => s, (c.g.toGlobalLocalConeSystem.reduce_rename₂ _ _ _ _).trans ((congrArg _ a.2).trans ((c.pl P).S.partition_rename _ _ a.1))⟩⟩
-theorem cp (ρ : RenamingFamily κ) : Rd (ι := ι.mul κ) (c.K.S.cp ρ y) fun P j a => ρ j a.2 • z P j a.1 := ⟨c.g.toGlobalLocalConeSystem.cp_mem _ _ _ _ (c.heightBound_admissible _) _ h.1, h.2.mono fun P a =>
-  ⟨tight_renaming_smul (κ := ι.mul κ) a.1 (fun j s => ρ j s.2) fun _ s => s.1, (c.g.toGlobalLocalConeSystem.red_cp _ _ _ _ _).trans ((congrArg _ a.2).trans ((c.pl P).S.partition_copy _ _ a.1))⟩⟩
-theorem cp1 : Rd (ι := ι.mul κ) (c.K.S.cp 1 y) fun P j a => z P j a.1 := by simpa using h.cp (1 : RenamingFamily κ)
-theorem op {z' : Mdl κ} (t : Mat (fun _ => ℤ) κ ι) (C : ℕ) (b : ∀ᶠ j in c.UU, ∀ a a', |(t j a a' : ℝ)| ≤ Real.exp (C * (c.Q j ^ (2 * k + 1) : ℕ)))
-    (e : ∀ᶠ P in c.mostP, IsQuasiIsomorphism₂ (k := (c.pl P).K) (fun j => (t j).map (↑)) ∧ Tight _ (z' P) ∧
-      (c.pl P).S.op (fun j => (t j).map (↑)) ((c.pl P).S.par (z P)) = (c.pl P).S.par (z' P)) : Rd (c.K.S.op (fun j => (t j).map (↑)) y) z' :=
-  let ⟨P, a⟩ := e.exists
-  ⟨(integral_matrix_condition _ t C (int_op t P a.1).1 b y).2 h.1, (h.2.and e).mono fun P a => ⟨a.2.2.1, ((int_op t P a.2.1).2 y).trans ((congrArg _ a.1.2).trans a.2.2.2)⟩⟩
 variable (h' : Rd y' z')
 include h'
 theorem dist : ∀ᶠ P in c.mostP, dist y y' = dist ((c.pl P).S.par (z P)) ((c.pl P).S.par (z' P)) :=
@@ -140,11 +132,6 @@ theorem hatI_of {p w} {V : IntegerVariableFamily ι σ} (h : Hh p w c.lg V) : �
 variable {V : U.IndexedVariables ι} {r : ℕ} {y y' : c.K.S.X ι}
 theorem has_iff : Has V ↔ ∀ᶠ P in c.mostP, Hh (pp P) 1 c.lg fun j s (_ : Unit) => V j s :=
   ⟨fun h => Eventually.mono h fun _ ⟨_, a⟩ => a.hh, fun h => h.mono fun _ => hatI_of⟩
-theorem Has.cp (h : Has V) : Has (ι := ι.mul κ) fun j s => V j s.1 := has_iff.2 ((has_iff.1 h).mono fun P a =>
-  (ae_mul (ι := ι) (κ := κ)).eventually (p := fun u : Pt ι => ∃ E : Unit → NameSampleSpace → ZMod ((pp P u.1).1 ^ 1), Hat (c.lg u.1) E fun _ => V u.1 u.2) a)
-theorem At.cp (h : At r V y) : At (ι := ι.mul κ) r (fun j s => V j s.1) (c.K.S.cp 1 y) := by
-  unfold At at h ⊢
-  exact h.cp1
 theorem At.uniq (h : At r V y) (h' : At r V y') : y = y' := Rd.uniq h h'
 theorem At.congr {V'} (h : At r V y) (e : ∀ᶠ j in c.UU, V j = V' j) : At r V' y := Rd.congr h (h.2.mono fun _ a =>
   ⟨a.1.congr (e.mono fun _ e => by simp only [e]), Sys.par_congr _ a.1 (e.mono fun _ e => by simp only [e])⟩)

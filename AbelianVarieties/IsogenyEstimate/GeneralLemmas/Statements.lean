@@ -9,12 +9,6 @@ open NumberField Polynomial
 
 noncomputable section
 
-def mvNorm {σ : Type} (f : MvPolynomial σ ℤ) : ℕ :=
-  ∑ m ∈ f.support, (f.coeff m).natAbs
-
-def HasDegreeAndNormLe {σ : Type} (f : MvPolynomial σ ℤ) (n : ℕ) : Prop :=
-  f.totalDegree ≤ n ∧ mvNorm f ≤ 2 ^ n
-
 def G1i : Prop :=
   ∀ (R A B : Type) [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
     [Algebra A B] [IsScalarTower R A B] (M : Submonoid A) [IsLocalization M B]
@@ -25,35 +19,6 @@ def DerivationExtendsUniquely : Prop :=
   ∀ (R K L : Type) [CommRing R] [Field K] [Field L] [CharZero K] [Algebra R K] [Algebra R L]
     [Algebra K L] [IsScalarTower R K L] [FiniteDimensional K L] (D : Derivation R K K),
     ∃! D' : Derivation R L L, ∀ a : K, D' (algebraMap K L a) = algebraMap K L (D a)
-
-def IsPrimeVal {κ K : Type} [Field κ] [Field K] [Algebra κ K] (s : K)
-    (v : AddValuation K (WithTop ℤ)) (π : K) : Prop :=
-  (∀ c : κ, c ≠ 0 → v (algebraMap κ K c) = 0) ∧ 0 ≤ v s ∧ v π = 1
-
-def NormalizedDerivationStatement : Prop :=
-  ∀ (κ K : Type) [Field κ] [CharZero κ] [Field K] [Algebra κ K] (s : K), Transcendental κ s →
-    FiniteDimensional (IntermediateField.adjoin κ {s}) K →
-    ∀ (v : AddValuation K (WithTop ℤ)) (π : K), IsPrimeVal (κ := κ) s v π →
-    ∀ d : Derivation ℤ K K,
-      (∀ c : κ, d (algebraMap κ K c) = 0) → d ≠ 0 →
-        π / d π * d π = π ∧ ∀ g : K, 0 ≤ v g → 1 ≤ v (π / d π * d g)
-
-def G4subst : Prop :=
-  ∀ (σ τ : Type) (f : MvPolynomial σ ℤ) (lam : σ → MvPolynomial τ ℤ),
-    (∀ M : ℕ, 1 ≤ M → (∀ i, mvNorm (lam i) ≤ M) →
-      mvNorm (MvPolynomial.bind₁ lam f) ≤ mvNorm f * M ^ f.totalDegree) ∧
-    ((∀ i, (lam i).totalDegree ≤ 1) → (MvPolynomial.bind₁ lam f).totalDegree ≤ f.totalDegree)
-
-def projectivePointOfAffine {F ι : Type} [Field F] (ξ : ι → F) : Option ι → F :=
-  fun o => o.elim 1 ξ
-
-def G7c : Prop :=
-  ∀ (K : Type) [Field K] [NumberField K] (ι : Type) [Fintype ι] (y : ι → K) (l : K) (k m n : ℕ)
-    (c : ℝ), 1 ≤ n → 1 ≤ c →
-    (∀ (v : FinitePlace K) (i : ι), v (y i) ≤ max 1 (v l) ^ k * ((v (n : K))⁻¹) ^ m) →
-    (∀ (v : InfinitePlace K) (i : ι), v (y i) ≤ c * max 1 (v l) ^ k) →
-      Height.logHeight (projectivePointOfAffine y) ≤
-        k * Height.logHeight₁ l + Module.finrank ℚ K * (m * Real.log n + Real.log c)
 
 end
 

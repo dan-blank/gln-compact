@@ -1,5 +1,4 @@
 import AbelianVarieties.PadicPeriodBound.JetGap.Gap.ModelSteps
-import AbcConjecture.Foundations.JetTheory.Lifts.Induction
 import AbcConjecture.Foundations.JetTheory.Lifts.WindowTowers.WindowProperties
 import AbcConjecture.Foundations.WittJets.ExactJets.Lifts.LevelFiltration
 import AbcConjecture.Foundations.JetTheory.WindowJets.DigitCone

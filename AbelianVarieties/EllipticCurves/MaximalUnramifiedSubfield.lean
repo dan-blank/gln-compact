@@ -32,24 +32,6 @@ def IsMaxUnram : Prop := ∀ θ, IsIntegral F θ →
     G.natDegree < (minpoly F θ).natDegree → ∃ k, w (aeval θ G) = w (algebraMap F Ω k)) →
   θ ∈ (algebraMap F Ω).range
 
-lemma exists_pow_eq_val [Algebra.IsAlgebraic F Ω] {x : Ω} (hx : x ≠ 0) :
-    ∃ m ≠ 0, ∃ a, w x ^ m = w (algebraMap F Ω a) := by
-  by_contra! H
-  obtain ⟨g, g0, hg⟩ := Algebra.IsAlgebraic.isAlgebraic (R := F) x
-  have ne {i j} (hj : j ∈ g.support) (h : i < j) : w (g.coeff i • x ^ i) ≠ w (g.coeff j • x ^ j) := by
-    obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_lt h
-    refine fun e => H (m + 1) m.succ_ne_zero (g.coeff i / g.coeff (i + m + 1)) ?_
-    rw [map_div₀, map_div₀, eq_div_iff (by simpa using hj)]
-    refine mul_right_cancel₀ (b := w x ^ i) (by simpa [hx]) ?_
-    simpa [Algebra.smul_def, pow_add, mul_comm, mul_left_comm, mul_assoc] using e.symm
-  obtain ⟨j, hj, hmax⟩ := g.support.exists_max_image (fun i => w (g.coeff i • x ^ i))
-    (support_nonempty.2 g0)
-  have := w.map_sum_eq_of_lt hj fun i hi => have ⟨hi, hij⟩ := Finset.mem_sdiff.1 hi
-    (hmax i hi).lt_of_ne ((lt_or_gt_of_ne (by simpa using hij)).elim (ne hj) fun h => (ne hi h).symm)
-  rw [aeval_def, eval₂_eq_sum, sum_def] at hg
-  simp only [Algebra.smul_def, hg] at this
-  simpa [hx, mem_support_iff.1 hj] using this.symm
-
 variable {w}
 
 lemma aeval_le_one {θ : Ω} (hθ : w θ ≤ 1) (G : (w.comap (algebraMap F Ω)).valuationSubring[X]) :

@@ -35,15 +35,10 @@ def Uni (Z : Λ.LetterFamily R) : Prop := ∀ᶠ j in (b.U : Filter ℕ), Unif (
 def mv (g : Λ.LetterPermutations) (Z : Λ.LetterFamily R) : Λ.LetterFamily R := fun j ω => Z j ((g j).symm ω)
 def lin {R' : Type} [Fintype R] (a : ∀ j, Matrix R' R (ZMod (Λ.N j))) (Z : Λ.LetterFamily R) : Λ.LetterFamily R' := fun j ω => a j *ᵥ Z j ω
 def cell₃ (μ : ℕ → ℕ) (Z : Λ.LetterFamily R) : Λ.Var := fun j => Setoid.ker fun ω => cell (fun _ => μ j) (Z j ω)
-def low (μ : ℕ → ℕ) (Z : Λ.LetterFamily R) : Λ.Var := fun j => Setoid.ker fun ω r => res (μ j) (Z j ω r)
 end Lt
 section
 variable {F k : ℕ → Type} [∀ j, Field (F j)] [∀ j, Field (k j)] {W : ∀ j, LeveledPartitionPartyModel (F j)} (S : Sys W b k) {Λ : Lt b}
 def Sys.pt (ι : ExponentialSizeIndexSets b) (Y : Λ.Var) : S.X ι := S.par fun j _ => Λ.fil (W j) j (Y j)
-structure Sys.PointsFollowRenamings {ι : ExponentialSizeIndexSets b} {R : Type} (K : Set (S.X ι)) (y : Λ.LetterFamily R → S.X ι) : Prop where
-  mem : ∀ Z, Lt.Uni Z → y Z ∈ K
-  ren : ∀ g Z, Lt.Uni Z → S.ren (Λ.π g) (y Z) = y (Lt.mv g Z)
-  congr : ∀ Z Z', (∀ᶠ j in (b.U : Filter ℕ), Z j = Z' j) → y Z = y Z'
 end
 structure Cx (A : Arith) {n l d : ℕ} {Δ : Seeded n} (D : Datum Δ l d) : Type 2 where
   prime : l.Prime
@@ -106,13 +101,6 @@ attribute [instance] Kind.fin Kind.dec
 variable {c}
 def Kind.gal (T : c.Kind) (p : ∀ j, c.S.P j) : c.Λ.LetterFamily T.R → c.Λ.LetterFamily T.R := Lt.lin fun j => T.θ j (c.γ j (p j))⁻¹ (c.γ j (p j))⁻¹
 def Kind.fr (T : c.Kind) (v : Win c.F) : c.Λ.LetterFamily T.R → c.Λ.LetterFamily T.R := Lt.lin fun j => T.θ j (c.φ j (v j)) 1
-structure Car (ι : ExponentialSizeIndexSets c.b) (T : c.Kind) (rd : c.Λ.LetterFamily T.R → c.W₀.S.X ι) where
-  y₂ : c.Λ.LetterFamily T.R → c.W.S.X ι
-  y : c.Λ.LetterFamily T.R → c.W.S.X ι
-  on₂ : c.W.S.PointsFollowRenamings (c.W.K c.S.et ι) y₂
-  on : c.W.S.PointsFollowRenamings (c.W.K c.S.et ι) y
-  inf : ∀ Z, Lt.Uni Z → (c.LocalConeData.φ ι).In (fun p => rd (T.gal p Z)) ∧ c.LocalConeData.red (y₂ Z) = (c.LocalConeData.φ ι).fam fun p => rd (T.gal p Z)
-  fin : ∀ᶠ v in c.most c.F, ∀ Z, Lt.Uni Z → c.W.red v (y Z) = c.W.red v (y₂ (T.fr v Z))
 def Seed (ι : ExponentialSizeIndexSets c.b) (T : c.Kind) (rd : c.Λ.LetterFamily T.R → c.W₀.S.X ι) : Prop := ∃ Z, Lt.Uni Z ∧ ∃ y₂ ∈ c.W.K c.S.et ι, ∃ y ∈ c.W.K c.S.et ι,
   c.LocalConeData.red y₂ = (c.LocalConeData.φ ι).fam (fun p => rd (T.gal p Z)) ∧ ∀ᶠ v in c.most c.F, ∃ g : c.Λ.LetterPermutations,
     (∀ᶠ j in (c.b.U : Filter ℕ), Lt.mv g Z j = T.fr v Z j) ∧ c.W.red v y = c.W.red v (c.W.S.ren (c.Λ.π g) y₂)

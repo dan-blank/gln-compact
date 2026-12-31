@@ -174,18 +174,5 @@ structure Lat0 where
     (um U U fun j => mvV A.toLeveledPartitionPartyModel (k j) (intCastMatrix₂ ℚ (t j))).fil x ∈ St (g.K U) ↔ x ∈ St (g.K U)
 attribute [instance] Lat0.rk
 variable {dg R}
-abbrev Lat0.zero (Z : Lat0 dg R) : Zero A R where
-  X := Fil Z.N
-  K := St (Z.g.K Z.U)
-  closed := St_closed
-  cn := Z.g.cn Z.U
-  par z := Z.U.lim fun j => (Z.ds j).fil (FamT.toFil _ (z j))
-  par_mem := Z.par_mem
-  mv k t := (um Z.U Z.U fun j => mvV A.toLeveledPartitionPartyModel (k j) (t j)).fil
-  mv_iso _ _ _ := LengthPreservingMonotoneMap.iso (ultraproductMap_inf _ _ _ fun j => Z.mv_iso j _ _)
-  mv_one := Z.mv_one
-  mv_mul := Z.mv_mul
-  mv_mem := Z.mv_mem
-
 end Gr
 end HeightLimitLattices

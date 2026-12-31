@@ -71,21 +71,13 @@ variable {J : Type} (j : J → ℕ)
 def Ω : Matrix (Fin n) (Fin n) ℂ := Δ.Y (o Δ.x)
 def conj (N : ℕ) (v : Idx n j → ℤ) (γ : ℂ ≃ₐ[K] ℂ) : Idx n j → ZMod N :=
   MumfordTateTateForms.tensorPowerAction j (Δ.r N γ⁻¹)ᵀ fun x => (v x : ZMod N)
-def Indep (l : ℕ) (v : Idx n j → ℤ) {ρ : ℕ} (γ : Fin ρ → (ℂ ≃ₐ[K] ℂ)) : Prop :=
-  ∃ c : ℕ, ∀ (a : ℕ) (x : Fin ρ → ZMod (l ^ a)),
-    ∑ k, x k • Δ.conj j (l ^ a) v (γ k) = 0 → ∀ k, (l : ZMod (l ^ a)) ^ c * x k = 0
 def Within [Fintype J] (l : ℕ) (A : Set (ℂ ≃ₐ[K] ℂ)) (v : Idx n j → ℤ) (V : Submodule ℚ (Idx n j → ℚ)) : Prop :=
   ∀ lam : Idx n j → ℤ, (∀ w ∈ V, ∑ x, (lam x : ℚ) * w x = 0) →
     ∀ a, ∀ γ ∈ A, ∑ x, (lam x : ZMod (l ^ a)) * Δ.conj j (l ^ a) v γ x = 0
-def GalIndep (l : ℕ) [Fact l.Prime] {s : ℕ} (p : Fin s → Fin n × Fin n) : Prop :=
-  ∀ q : MvPolynomial (Fin s) ℤ_[l], (∀ (a : ℕ) (γ : ℂ ≃ₐ[K] ℂ), MvPolynomial.eval₂ (PadicInt.toZModPow a)
-    (fun k => Δ.r (l ^ a) γ (p k).1 (p k).2) q = 0) → q = 0
 end Cusped
 
 def All (p : ∀ {K : IntermediateField ℚ ℂ} {n : ℕ} (_ : Cusped K n) (l : ℕ) [Fact l.Prime], Prop) : Prop :=
   ∀ (K : IntermediateField ℚ ℂ) [NumberField K] (n : ℕ) (Δ : Cusped K n) (l : ℕ) [Fact l.Prime],
     I ∈ K → Δ.Bdd l → p Δ l
 
-def Degree : Prop := All fun {_ n} Δ l _ => ∀ (s : ℕ) (p : Fin s → Fin n × Fin n), Δ.GalIndep l p →
-  (s : Cardinal) ≤ Algebra.trdeg ℚ (IntermediateField.adjoin ℚ (Set.range (Function.uncurry Δ.Ω)))
 end MumfordTateTateForms.Q

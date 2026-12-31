@@ -14,12 +14,6 @@ theorem encode_negSucc (n : ℕ) : encode (Int.negSucc n) = 2 * n + 1 := by
   change Equiv.intEquivNat (Int.negSucc n) = _
   simp [Equiv.intEquivNat, Equiv.intEquivNatSumNat]
 
-theorem natCast : Primrec (fun n : ℕ => (n : ℤ)) :=
-  Primrec.encode_iff.1 (Primrec.nat_double.of_eq fun n => (encode_ofNat n).symm)
-
-theorem negSucc : Primrec Int.negSucc :=
-  Primrec.encode_iff.1 (Primrec.nat_double_succ.of_eq fun n => (encode_negSucc n).symm)
-
 theorem pos : Primrec (fun z : ℤ => z.toNat) := by
   have h : Primrec (fun e : ℕ => if e % 2 = 0 then e / 2 else 0) :=
     Primrec.ite (Primrec.eq.comp (Primrec.nat_mod.comp Primrec.id (Primrec.const 2))
@@ -39,64 +33,7 @@ theorem neg' : Primrec (fun z : ℤ => (-z).toNat) := by
   | ofNat n => rw [Int.ofNat_eq_natCast, encode_ofNat]; split_ifs <;> omega
   | negSucc n => rw [encode_negSucc]; split_ifs <;> omega
 
-theorem subNat {f g : α → ℕ} (hf : Primrec f) (hg : Primrec g) :
-    Primrec (fun a => (f a : ℤ) - (g a : ℤ)) := by
-  have h : Primrec (fun a => if g a ≤ f a then ((f a - g a : ℕ) : ℤ)
-      else Int.negSucc (g a - f a - 1)) :=
-    Primrec.ite (Primrec.nat_le.comp hg hf) (natCast.comp (Primrec.nat_sub.comp hf hg))
-      (negSucc.comp (Primrec.nat_sub.comp (Primrec.nat_sub.comp hg hf) (Primrec.const 1)))
-  refine h.of_eq fun a => ?_
-  split_ifs <;> omega
-
-theorem add {f g : α → ℤ} (hf : Primrec f) (hg : Primrec g) : Primrec (fun a => f a + g a) :=
-  (subNat (Primrec.nat_add.comp (pos.comp hf) (pos.comp hg))
-    (Primrec.nat_add.comp (neg'.comp hf) (neg'.comp hg))).of_eq fun a => by
-      push_cast; omega
-
-theorem neg {f : α → ℤ} (hf : Primrec f) : Primrec (fun a => - f a) :=
-  (subNat (neg'.comp hf) (pos.comp hf)).of_eq fun a => by omega
-
-theorem sub {f g : α → ℤ} (hf : Primrec f) (hg : Primrec g) : Primrec (fun a => f a - g a) :=
-  (add hf (neg hg)).of_eq fun a => by ring
-
 theorem natAbs {f : α → ℤ} (hf : Primrec f) : Primrec (fun a => (f a).natAbs) :=
   (Primrec.nat_add.comp (pos.comp hf) (neg'.comp hf)).of_eq fun a => by omega
-
-theorem mul {f g : α → ℤ} (hf : Primrec f) (hg : Primrec g) : Primrec (fun a => f a * g a) :=
-  (subNat
-    (Primrec.nat_add.comp (Primrec.nat_mul.comp (pos.comp hf) (pos.comp hg))
-      (Primrec.nat_mul.comp (neg'.comp hf) (neg'.comp hg)))
-    (Primrec.nat_add.comp (Primrec.nat_mul.comp (pos.comp hf) (neg'.comp hg))
-      (Primrec.nat_mul.comp (neg'.comp hf) (pos.comp hg)))).of_eq fun a => by
-      push_cast
-      have h1 := Int.toNat_sub_toNat_neg (f a)
-      have h2 := Int.toNat_sub_toNat_neg (g a)
-      generalize ((f a).toNat : ℤ) = p at *
-      generalize ((g a).toNat : ℤ) = q at *
-      generalize ((-f a).toNat : ℤ) = r at *
-      generalize ((-g a).toNat : ℤ) = s at *
-      rw [← h1, ← h2]; ring
-
-theorem pow {f : α → ℤ} {g : α → ℕ} (hf : Primrec f) (hg : Primrec g) :
-    Primrec (fun a => f a ^ g a) := by
-  have h := Primrec.nat_rec' (h := fun a (p : ℕ × ℤ) => p.2 * f a) hg (Primrec.const (1 : ℤ))
-    (Primrec₂.mk (mul (Primrec.snd.comp Primrec.snd) (hf.comp Primrec.fst)))
-  refine h.of_eq fun a => ?_
-  induction g a with
-  | zero => simp
-  | succ n ih => simp only [pow_succ, ← ih]
-
-theorem app {β : Type*} [Primcodable β] {n : ℕ} {f : α → Fin n → β} (hf : Primrec f) (j : Fin n) :
-    Primrec fun a => f a j :=
-  Primrec.fin_app.comp hf (Primrec.const j)
-
-theorem cons {β : Type*} [Primcodable β] {n : ℕ} {f : α → β} {g : α → Fin n → β}
-    (hf : Primrec f) (hg : Primrec g) :
-    Primrec fun a => (Fin.cons (f a) (g a) : Fin (n + 1) → β) := by
-  refine Primrec.fin_curry.2 (Primrec₂.swap (f := fun (j : Fin (n + 1)) a =>
-    (Fin.cons (f a) (g a) : Fin (n + 1) → β) j) (Primrec.fin_curry₁.2 fun j => ?_))
-  refine Fin.cases ?_ (fun i => ?_) j
-  · simpa using hf
-  · simpa using app hg i
 
 end Five.PrimitiveRecursiveLemmas

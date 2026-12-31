@@ -22,23 +22,6 @@ theorem scale {A Ω σ M : Type} [CommRing A] [CommRing Ω] [AddCommMonoid M] (e
   simp only [mul_pow, Finset.prod_mul_distrib, ofAdd_nsmul, map_pow]
   ring
 
-noncomputable def pw {J Ω : Type} [CommRing Ω] (c : J → Ω) : Multiplicative (J →₀ ℕ) →* Ω where
-  toFun d := d.toAdd.prod fun j n => c j ^ n
-  map_one' := rfl
-  map_mul' _ _ := Finsupp.prod_add_index' (fun _ => pow_zero _) fun _ _ _ => pow_add _ _ _
-
-theorem scale₁ {A Ω J : Type} {ι : J → Type} [CommRing A] [Field Ω] (e : A →+* Ω) {c : J → Ω}
-    (hc : ∀ j, c j ≠ 0) (d : J →₀ ℕ) : ∃ t : Ω, t ≠ 0 ∧ ∀ (x : (Σ j, ι j) → Ω)
-      (p : MvPolynomial (Σ j, ι j) A),
-      IsWeightedHomogeneous (fun s : Σ j, ι j => Finsupp.single s.1 1) p d →
-      eval₂ e (fun s => c s.1 * x s) p = t * eval₂ e x p :=
-  ⟨pw c (.ofAdd d), Finset.prod_ne_zero_iff.2 fun j _ => pow_ne_zero _ (hc j), fun x p h => by
-    rw [← scale e (pw c) x h]
-    congr 1
-    funext s
-    exact congrArg (· * x s) ((Finsupp.prod_single_index (h := fun j n => c j ^ n)
-      (pow_zero _)).trans (pow_one _)).symm⟩
-
 theorem scale₂ {A Ω σ : Type} [CommRing A] [CommRing Ω] (e : A →+* Ω) (c : Ω) (x : σ → Ω)
     {p : MvPolynomial σ A} {d : ℕ} (h : p.IsHomogeneous d) :
     eval₂ e (c • x) p = c ^ d * eval₂ e x p := by

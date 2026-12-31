@@ -24,7 +24,4 @@ def Moves {A : AbVar F} {i : F →+* Ω} (ψ : RingAut Ω) (P Q : A.Pts i) : Pro
 
 end
 
-noncomputable def res {k M : Fld} (h : k ≤ M) : Gal M →* Gal k :=
-  Subgroup.inclusion fun _ hg z hz => hg z (h hz)
-
 end Five

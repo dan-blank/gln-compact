@@ -116,10 +116,6 @@ structure Eye where
   a : (Matrix Cr.R Cr.R ℂ)ˣ
   a_eq : a.1 = hat Cr ℂ Δ.Ω
 variable {E}
-def Eye.Shallow (O : E.Eye) : Prop := ∀ᶠ i in (E.S.U : Filter ℕ), O.V.s.r i ≤ E.τ i * E.m i
-def Eye.Deep (O : E.Eye) : Prop :=
-  (∀ᶠ i in (E.S.U : Filter ℕ), E.Ar.X.H i ≤ O.V.s.et i ∧ O.V.s.r i ≤ E.τ i ^ 2 * E.m i) ∧ PeriodBoundGradedLattices.Deep O.V
-def Eye.red (O : E.Eye) (Lk : E.Ar.Lk O.V) (x : E.Ar.W.X) : Lk.Y := sub Lk O.k (E.S.gl O.a) (Lk.red x)
 variable (E)
 end Big
 

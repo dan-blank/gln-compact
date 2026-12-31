@@ -117,11 +117,6 @@ abbrev LevelwiseModuleStructure.ms {L : StableSubobjectLattices W rp b} (m : Lev
     piV := L.piV, e_pi := m.e_pi, cpV := L.cpV, cp_eq := L.cp_eq, grV := L.grV, e_gr := m.e_gr, N := L.N, U := L.U
     opV := L.opV, op_cls := L.op_cls }
 variable {L : StableSubobjectLattices W rp b} (m : LevelwiseModuleStructure L)
-theorem LevelwiseModuleStructure.qi (θ : Mat k κ ι) : m.ms.AsymptoticMatrixCondition θ = PeriodBoundConeSystems.IsQuasiIsomorphism₂ θ := rfl
-theorem LevelwiseModuleStructure.nr (θ θ' : Mat k κ ι) : m.ms.AreNearMatrices θ θ' = PeriodBoundConeSystems.IsNearMatrix θ θ' := rfl
-theorem LevelwiseModuleStructure.op (θ : Mat k κ ι) : m.ms.op θ = L.op θ := rfl
-theorem LevelwiseModuleStructure.cp (ρ : RenamingFamily ν) : m.ms.cp (ι := ι) ρ = L.cp ρ := rfl
-theorem LevelwiseModuleStructure.gr (d) (ρ : RenamingFamily ι) : m.ms.gr d ρ = L.gr d ρ := rfl
 end
 
 end JetModuleSystems

@@ -13,8 +13,6 @@ theorem et_pos (s : Scale) (j) : 0 < s.et j := one_pos.trans_le (s.et_ge j)
 theorem rw_pos (s : Scale) (j) : 0 < s.r j * s.w j := mul_pos (s.r_pos j) (s.w_pos j)
 theorem NormalizedTendsto.add (h : s.NormalizedTendsto f a) (h' : s.NormalizedTendsto g b) : s.NormalizedTendsto (fun j => f j + g j) (a + b) := by
   simpa only [NormalizedTendsto, add_div] using Tendsto.add h h'
-theorem NormalizedTendsto.sub (h : s.NormalizedTendsto f a) (h' : s.NormalizedTendsto g b) : s.NormalizedTendsto (fun j => f j - g j) (a - b) := by
-  simpa only [NormalizedTendsto, sub_div] using Tendsto.sub h h'
 theorem NormalizedTendsto.mul (h : s.NormalizedTendsto f a) (c : ℝ) : s.NormalizedTendsto (fun j => c * f j) (c * a) := by
   simpa only [NormalizedTendsto, mul_div_assoc] using Tendsto.const_mul c h
 theorem NormalizedTendsto.mul₀ (h : s.NormalizedTendsto f 0) (c : ℝ) : s.NormalizedTendsto (fun j => c * f j) 0 := by simpa using h.mul c

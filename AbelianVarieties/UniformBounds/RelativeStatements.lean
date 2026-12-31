@@ -20,7 +20,6 @@ abbrev IsThetaClosed (N : ℕ) (W : Set (Pt g)) : Prop := Closed (thForms N) W
 abbrev OpT (N : ℕ) (s : Pt h) (V W : Set (Pt g)) : Prop := F.Optimal (siegel g) (thForms N) (SpecialAt (stab g N) s) V W
 def FewOptimalAt (N : ℕ) (s : Pt h) (ω : ℕ) (V : Set (Pt g)) : Prop := {W | OpT N s V W}.Finite ∧ {W | OpT N s V W}.ncard ≤ ω ∧
   ∀ W, OpT N s V W → DegSt Set.univ N (dm N W) ω W
-def OpP (N : ℕ) (s : Pt h) (V : Set (Pt g)) (τ : Pt g) : Prop := ∃ W, OpT N s V W ∧ τ ∈ W ∧ dm N W = 0
 def om (δ N : ℕ) : ℕ := ack 8 (E 1 (ack 8 N) + δ + N)
 def ForallGoodLevels (P : ℕ → ∀ h : ℕ, ℕ → Pt h → Prop) : Prop := ∀ g h N, IsAdmissibleLevel₃ g N → IsAdmissibleLevel₃ (g + h) N → ∀ s ∈ siegel h, P g h N s
 structure Frame (Γ : Subgroup (Sp g)) (s : Pt h) : Prop where
@@ -75,11 +74,6 @@ def ExistsOptimalSubvariety : Prop := ∀ (A : Type) (X : Set A) (𝓕 : Set (A 
 def OptimalityTransfer : Prop := ForallGoodLevels fun g _ N s => ∀ V W : Set (Pt g), IsThetaClosed N V → OpT N s V W → Opt N (io N s V) (io N s W)
 def FewOptimalAtLevel : Prop := ∀ g N, 0 < N → lev g ∣ N → IsAdmissibleLevel₃ g N ∧ ∀ δ, FewThetaPointsBound Set.univ g N δ (ack 8 (δ + N))
 def FewOptimalOfBoundedDegree : Prop := ∀ g h N δ (V : Set (Pt g)), 0 < N → lev (g + h) ∣ N → CutBy Set.univ N δ V → ∀ s ∈ siegel h, FewOptimalAt N s (om δ N) V
-def OptimalGaloisInvariance : Prop := ForallGoodLevels fun g _ N s => ∀ (σ : ℂ ≃+* ℂ) (K : Set ℂ) (V : Set (Pt g)) τ τ', σ (zt N) = zt N → (∀ y ∈ K, σ y = y) →
-  (∀ c₀ c, ratio N c₀ s c ∈ K) → Closed (thFormsOver K N) V → F.Conj (siegel g) (thetaNull₂ N) σ τ τ' → OpP N s V τ → OpP N s V τ'
-def OptimalPointDegreeBound : Prop := ForallGoodLevels fun g _ N s => ∀ (K : Subfield ℂ) δ ω (V : Set (Pt g)) τ, CutBy K N δ V → DegLe K N 1 s → FewOptimalAt N s ω V →
-  OpP N s V τ → DegLe K N (2 * N ^ 2 * ω) τ
-
 def QuotientPassage : Prop := ForallGoodLevels fun g _ N s => ∀ Γ : Subgroup (Sp g), Over Γ N → F.Noeth (siegel g) (forms Γ) ∧
   F.Sound0 (siegel g) (forms Γ) (SpecialAt Γ s) ∧ (∀ S, Weak Γ S → Subvariety (forms Γ) S) ∧
   ∀ V W', Closed (forms Γ) V → OptimalAt Γ s V W' → (∃ W, OpT N s V W ∧ orb Γ W = W') ∧

@@ -23,13 +23,6 @@ structure Ab (M : Fld) (e : Qb →+* ℂ) (ε : ℚ → Qb) (n : Type) [Fintype 
 omit [Fintype n] [DecidableEq n] in
 theorem re_smul (t : ℚ) (a : RationalVectorPair n) : re (t • a) = (t : ℝ) • re a := by ext <;> simp [re]
 
-structure IsStableSelfDualLattice (Φ : Gal M →* AddMonoid.End (RationalVectorPair n ⧸ IntegralVectors₂ n)) (l : ℕ) (L : AddSubgroup (RationalVectorPair n)) :
-    Prop where
-  ne : l ≠ 0
-  dual : ∀ a, a ∈ L ↔ ∀ b ∈ L, ∃ z : ℤ, sy a b = z
-  le : ∀ a ∈ L, l • a ∈ IntegralVectors₂ n
-  stab : ∀ g (a a' : RationalVectorPair n), Φ g a = a' → l • a ∈ L → l • a' ∈ L
-
 end ThetaUniformization
 
 end

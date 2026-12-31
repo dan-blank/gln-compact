@@ -1,2 +1,1 @@
-import AbelianVarieties.ThetaFunctions.GeometricPoints.AlgebraicMapCriterion
 import AbelianVarieties.ThetaFunctions.GeometricPoints.AlgebraicMapGroup

@@ -9,11 +9,8 @@ open MumfordTateTateForms.V (UniversalCover₂)
 
 open Classical in
 def cnt (B : Set ℕ) (X : ℕ) : ℝ := ((Finset.range X).filter fun p => p.Prime ∧ p ∈ B).card
-def Thin (B : Set ℕ) : Prop := Tendsto (fun X : ℕ => cnt B X / Nat.primeCounting X) atTop (𝓝 0)
 def Fat (B : Set ℕ) : Prop := ∃ c > 0, ∀ᶠ X : ℕ in atTop, c * Nat.primeCounting X ≤ cnt B X
 def tau (n : ℕ) : ℤ := (X * ∏ k ∈ Finset.range n, (1 - X ^ (k + 1)) ^ 24 : ℤ[X]).coeff n
-def r12 (n : ℕ) : ℕ := Nat.card {x : Fin 12 → ℤ // ∑ i, x i ^ 2 = n}
-
 structure Seeded (n : ℕ) where
   S : Finset ℂ
   S_mem : 0 ∈ S
@@ -67,7 +64,6 @@ structure Datum (l d : ℕ) where
 
 namespace Datum
 variable {Δ} {l d : ℕ} (D : Datum Δ l d)
-def Tr (p : ℕ) (t : ℤ) : Prop := |t| ≤ p ^ D.C ∧ ∀ v σ, Over p v → Frob p v σ → ∀ a, (D.F a σ).trace = t
 def MatrixPrimeClass (a : ℕ) (g : Matrix (Fin d) (Fin d) ℤ) : Set ℕ := {p | ∃ v σ, Over p v ∧ Frob p v σ ∧ D.F a σ = md _ g}
 def Spread : Prop := ∀ δ > 0, ∃ b s : ℕ, ∀ a, ∃ c > 0, ∀ᶠ X : ℕ in atTop, ∀ B : Set ℕ, δ * Nat.primeCounting X ≤ cnt B X →
   ∃ g : Fin s → Matrix (Fin d) (Fin d) ℤ, (∀ k, c * Nat.primeCounting X ≤ cnt (B ∩ D.MatrixPrimeClass a (g k)) X) ∧

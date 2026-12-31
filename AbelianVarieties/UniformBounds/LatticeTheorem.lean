@@ -45,11 +45,6 @@ theorem Ord.mono (l : X ≤ Y) : Ord L Δ X → Ord L Δ Y := fun ⟨γ, O, a, b
 theorem Hdg.mono {j : Matrix ι ι ℝ} (l : X ≤ Y) : Hdg j X → Hdg j Y := fun ⟨γ, j₁, E, a, b, c⟩ => ⟨γ, j₁, E, a, b, c.mono l⟩
 theorem Iso.mono (l : X ≤ Y) (s : Iso L L' Δ X) : Iso L L' Δ Y := fun a =>
   let ⟨b, m, δ, c, d⟩ := s a; ⟨b, m, δ, c.trans l, d⟩
-theorem Pack.mono {c} (l : X ≤ Y) (p : Pack L L' r c X) : Pack L L' r c Y :=
-  ⟨fun Δ => (p.ord Δ).mono l, p.hdg.mono l, fun Δ => (p.iso Δ).mono l, p.tat.imp fun _ b => ⟨b.1, b.2.1.trans l, b.2.2⟩,
-    fun n H s => let ⟨N, u, m, a, b, d⟩ := p.sub n H s; ⟨N, u, m, a, b.trans l, d⟩,
-    fun n H s a b => p.hasPrimeProjectors₂ n H s a (l.trans_lt b), fun n => (p.img n).imp fun _ b => ⟨b.1, b.2.1.trans l, b.2.2⟩,
-    fun n => (p.tor n).imp fun _ b => ⟨b.1, b.2.1.trans l, b.2.2⟩⟩
 theorem hom_bare : Hom L L' ⊥ = Hom (.bare L.j) (.bare L'.j) ⊥ := by
   ext a
   refine and_congr Iff.rfl (iff_of_true ?_ ?_) <;> intro s m <;> rw [Subgroup.mem_bot.1 m, map_one, map_one] <;> simp

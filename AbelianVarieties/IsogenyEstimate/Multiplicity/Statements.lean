@@ -12,14 +12,6 @@ noncomputable section
 def BracketMatrix {R : Type*} [CommRing R] (a c : R) : Matrix (Fin 3) (Fin 3) R :=
   !![0, 2 * a, 0; -c, 0, a; 0, -2 * c, 0]
 
-section Ring
-
-variable (k : Type*) [CommRing k]
-
-def V : Fin 3 → Derivation k (FiveVariablePolynomialRing k) (FiveVariablePolynomialRing k) := ![e k, h k, ff k]
-
-end Ring
-
 section Setting
 
 variable {kap K : Type*} [Field kap] [Field K] [Algebra kap K]

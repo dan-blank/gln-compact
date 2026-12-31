@@ -128,9 +128,6 @@ theorem IsSmallAlgebraicInteger.mul {H H' : ℝ} {x y : ℂ} (h : IsSmallAlgebra
   ⟨h.1.mul k.1, fun σ => by
     rw [map_mul, norm_mul]
     exact mul_le_mul (h.2 σ) (k.2 σ) (norm_nonneg _) ((norm_nonneg _).trans (h.2 σ))⟩
-theorem IsSmallAlgebraicInteger.add {H H' : ℝ} {x y : ℂ} (h : IsSmallAlgebraicInteger H x) (k : IsSmallAlgebraicInteger H' y) : IsSmallAlgebraicInteger (H + H') (x + y) :=
-  ⟨h.1.add k.1, fun σ => by
-    rw [map_add]; exact (norm_add_le _ _).trans (add_le_add (h.2 σ) (k.2 σ))⟩
 theorem IsSmallAlgebraicInteger.pow {H : ℝ} {x : ℂ} (h : IsSmallAlgebraicInteger H x) (j : ℕ) : IsSmallAlgebraicInteger (H ^ j) (x ^ j) :=
   ⟨h.1.pow j, fun σ => by
     rw [map_pow, norm_pow]; exact pow_le_pow_left₀ (norm_nonneg _) (h.2 σ) j⟩

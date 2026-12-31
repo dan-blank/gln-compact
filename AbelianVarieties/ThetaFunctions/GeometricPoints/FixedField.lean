@@ -43,14 +43,5 @@ theorem exists_emb : Nonempty (Qb →+* ℂ) := by
   have : Algebra.IsAlgebraic ℚ Qb := AlgebraicClosure.isAlgebraic ℚ
   exact ⟨(IsAlgClosed.lift : Qb →ₐ[ℚ] ℂ)⟩
 
-theorem mem_of_fixed [NumberField K] {z : Qb} (h : ∀ g : Gal K, g.1 z = z) : z ∈ K := by
-  have := C2.galois K
-  have h1 : z ∈ (⊥ : IntermediateField K Qb) := by
-    rw [← InfiniteGalois.fixedField_fixingSubgroup ⊥, IntermediateField.fixingSubgroup_bot]
-    intro g
-    exact h ⟨g.1.toRingEquiv, fun z hz => g.1.commutes ⟨z, hz⟩⟩
-  obtain ⟨y, rfl⟩ := h1
-  exact y.2
-
 variable {A : AbVar K} {B : AbVar F} {C : AbVar M} {a : Chart A} {b : Chart B} {c : Chart C}
 end ThetaGeometricPoints

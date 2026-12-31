@@ -117,10 +117,6 @@ structure Arena (A : Arith) {R Kd : Type} [Fintype R] [DecidableEq R] [Fintype K
   io_mem : ∀ x ∈ Pl.K, io x ∈ W.K
   look : ∀ V : S.reg.tower.Sight, (∀ j, S.H₀ j ≤ V.s.et j) → Nonempty (Look (R := S.reg) W V Pl.K io Pl.mv)
 
-def Slow (p : ∀ {R Kd : Type} [Fintype R] [DecidableEq R] [Fintype Kd], Setup R Kd → Prop) : Prop :=
-  ∀ (R Kd : Type) [Fintype R] [DecidableEq R] [Fintype Kd] (P₀ T : ℕ → ℕ), Tendsto P₀ atTop atTop →
-    Tendsto (fun j => Real.log (T j) / Real.log (P₀ j)) atTop (𝓝 1) → (∀ j, T j ≤ P₀ j) →
-    ∃ b : ℕ → ℕ, Tendsto b atTop atTop ∧ ∀ S : Setup R Kd, S.P₀ = P₀ → S.T = T → (∀ j, S.J j ≤ b j + 1) → p S
 namespace Setup
 variable {R Kd : Type} [Fintype R] [DecidableEq R] [Fintype Kd] (S : Setup R Kd) {A : Arith}
 abbrev Hat (j : ℕ) := S.Ω j × ((Fin (S.J j) → Fin (S.N j)) × (Fin (S.J j) → ZMod (S.N j * S.P₀ j)))
@@ -129,33 +125,6 @@ open Classical in
 instance (j) : Fintype (S.Hat j) := inferInstance
 abbrev V (j : ℕ) := R × (S.C j ⊕ Fin (S.J j))
 variable {S}
-def col {j} (ω : S.Hat j) : S.C j ⊕ Fin (S.J j) → ℕ := Sum.elim (fun c => ω.1.2 c) fun c => ω.2.1 c
-def row {j} {F : Type} [CommRing F] (u : S.V j → F) (ω : S.Hat j) (r : R) : F := ∑ c, u (r, c) * (col ω c : F)
-def sc (S : Setup R Kd) (j : ℕ) : ℝ≥0 := (NNReal.sqrt (S.LevelLogScale j).toNNReal)⁻¹
-def ptB {Z : Zero A S.reg} (B : Bar Z) (Y : ∀ i : S.reg.PrimePointIndex, Setoid (S.Hat i.1)) : B.Y :=
-  B.act 1 (fun j P => (evM (S.T j) (ptM (Kbar P)))⁻¹) (B.par fun i => S.sc i.1 • (A.res i.2.1).F ((S.ν i.1).par (Y i)))
-def lin (G : ∀ j, S.Hat j → ℤ) (l : ∀ j (P : S.Pm j), R → ZMod P.1.1) (x : ∀ i : S.reg.PrimePointIndex, S.V i.1 → ZMod i.2.1.1.1) :
-    ∀ i : S.reg.PrimePointIndex, Setoid (S.Hat i.1) := fun i => Setoid.ker fun ω => (G i.1 ω : ZMod _) + l i.1 i.2.1 ⬝ᵥ row (x i) ω
-def Star (G : ∀ j, S.Hat j → ℤ) : Prop := ∀ j, ∃ a, ∀ ω : S.Hat j,
-  G j ω = (ω.2.2 a).val + G j (ω.1, ω.2.1, Function.update ω.2.2 a 0)
-def toId (i : S.reg.PrimePointIndex) (ω : S.Hat i.1) : S.RowsResiduesBoxes ⟨i.1, i.2.1⟩ := (row (ptM _ i.2.2) ω, ω.1)
-
-structure BarLaws {Z : Zero A S.reg} (B : Bar Z) : Prop where
-  T_le : ∀ j, S.T j ≤ S.P₀ j
-  J_le : Tendsto (fun j => (S.J j : ℝ) / S.LevelLogScale j) S.U (𝓝 0)
-  sys : PtSys S.reg.most (fun i => S.LevelLogScale i.1) (ptB B)
-  ren : ∀ (g : ∀ j, S.Pm j → Equiv.Perm (S.Hat j)) Y, HasFewClasses S.reg.most (fun i => S.LevelLogScale i.1) Y →
-    B.act (fun j P => (S.ν j).π (g j P)) 1 (ptB B Y) = ptB B fun i => Setoid.comap (g i.1 i.2.1).symm (Y i)
-  const : ∀ t (Y : ∀ j, Setoid (S.Hat j)), Reg.UnB t → HasFewClasses S.reg.most (fun i => S.LevelLogScale i.1) (fun i => Y i.1) →
-    B.act 1 t (ptB B fun i => Y i.1) = ptB B fun i => Y i.1
-  red : ∀ (Y : ∀ j, S.σ j → Setoid (S.Hat j)), (∃ c : ℕ, ∀ j s, Det (S.P₀ j ^ c) ⊤ (Y j s)) →
-    ∃ x ∈ Z.K, B.φ.fam (fun _ => x) = ptB B fun i => Y i.1 i.2.2
-  shift : ∀ G l (b : ∀ j, S.V j → ℤ), Star G → B.act 1 (fun j _ => intCastMatrix₂ _ (shift (S.T j) (b j)))
-    (ptB B (lin G l fun i => ptM _ i.2.2)) = ptB B (lin G l fun i v => ptM _ i.2.2 v + b i.1 v)
-  shear : ∀ G l (r r' : R) (e : r ≠ r') (c : ℕ → ℤ), Star G → B.act 1 (fun j _ => intCastMatrix₂ _ (S.τ j (Aff.sh e (c j)).1))
-    (ptB B (lin G l fun i => ptM _ i.2.2)) = ptB B (lin G (fun j P => l j P + Pi.single r' (c j * l j P r)) fun i => ptM _ i.2.2)
-  unif : ∀ ε > 0, ∀ᶠ i in S.reg.most, IsNearUniform ε fun ω => (toId i ω, ω.2.2)
 end Setup
 
-def ValueAlongCurveStatement : Prop := ∀ A : Arith, Slow fun S => ∀ (Z : Zero A S.reg) (B : Bar Z), Setup.BarLaws B
 end HeightLimitLattices

@@ -20,12 +20,6 @@ theorem ex_congr {s t : ℂ} (k : ℤ) (h : s = t + 2 * k) : ex s = ex t := by
   rw [h, ex_add, show (2 * k : ℂ) = (2 * k : ℤ) by push_cast; rfl, ex_int, _root_.zpow_mul]
   simp
 
-theorem ex_alg (r : ℚ) : IsAlgebraic ℚ (ex r) := by
-  refine IsAlgebraic.of_pow (n := 2 * r.den) (by have := r.den_pos; omega) ?_
-  rw [ex, ← exp_nat_mul, show ((2 * r.den : ℕ) : ℂ) * (Real.pi * I * r) = r.num * (2 * Real.pi * I) by
-    rw [← Rat.cast_intCast (α := ℂ), ← Rat.mul_den_eq_num]; push_cast; ring, exp_int_mul_two_pi_mul_I]
-  exact isAlgebraic_one
-
 section
 omit [DecidableEq n]
 variable (a b c : V n) (l l' : (n → ℤ) × (n → ℤ))
@@ -67,18 +61,6 @@ variable {a b : V n}
 
 theorem rat_lat (l : (n → ℤ) × (n → ℤ)) : IsRat (lat l) := ⟨1, l, one_ne_zero, by simp⟩
 
-theorem rat_add (ha : IsRat a) (hb : IsRat b) : IsRat (a + b) := by
-  obtain ⟨j, l, h₁, h₂⟩ := ha
-  obtain ⟨k, l', h₃, h₄⟩ := hb
-  refine ⟨j * k, (k : ℤ) • l + (j : ℤ) • l', mul_ne_zero h₁ h₃, ?_⟩
-  rw [lat_add, lat_smul, lat_smul, ← h₂, ← h₄]
-  push_cast
-  module
-
-theorem rat_smul (ha : IsRat a) (k : ℤ) : IsRat ((k : ℝ) • a) := by
-  obtain ⟨j, l, h₁, h₂⟩ := ha
-  exact ⟨j, k • l, h₁, by rw [lat_smul, ← h₂, smul_comm]⟩
-
 def up (b : ThetaIndex n m) : (n → ℤ) × (n → ℤ) := (fun i => (b.1 i : ℕ), fun i => (b.2 i : ℕ))
 
 theorem pt_eq (b : ThetaIndex n m) : pt b = (m : ℝ)⁻¹ • lat (up b) := by
@@ -88,11 +70,6 @@ theorem smul_pt (b : ThetaIndex n m) : ∃ l, (m : ℝ) • pt b = lat l := by
   by_cases h : m = 0
   · exact ⟨0, by simp [h, lat_zero]⟩
   · exact ⟨up b, by rw [pt_eq, smul_inv_smul₀ (Nat.cast_ne_zero.2 h)]⟩
-
-theorem rat_pt (b : ThetaIndex n m) : IsRat (pt b) := by
-  by_cases h : m = 0
-  · exact ⟨1, 0, one_ne_zero, by rw [pt_eq]; simp [h, lat_zero]⟩
-  · exact (smul_pt b).elim fun l hl => ⟨m, l, h, hl⟩
 
 theorem red [NeZero m] (l : (n → ℤ) × (n → ℤ)) :
     ∃ r : ThetaIndex n m, ∀ c, ∃ l', up c + l = up (c + r) + (m : ℤ) • l' := by
@@ -117,22 +94,6 @@ theorem sum_shift [NeZero m] {X : Type} [AddCommMonoid X] (φ : (n → ℤ) × (
   obtain ⟨r, hr⟩ := red (m := m) l
   rw [← Equiv.sum_comp (Equiv.addRight r) fun c : ThetaIndex n m => φ (up c)]
   exact Finset.sum_congr rfl fun c _ => (hr c).elim fun l' e => by rw [e, h]; rfl
-
-omit [DecidableEq n] in
-theorem alg_sym {a b : V n} (ha : IsRat a) (hb : IsRat b) (k : ℤ) :
-    IsAlgebraic ℚ (ex (k * sym a b)) := by
-  obtain ⟨i, l, h₁, h₂⟩ := ha
-  obtain ⟨j, l', h₃, h₄⟩ := hb
-  have e := sym_lat l l'
-  rw [← h₂, ← h₄, sym_smul_left, sym_smul_right] at e
-  generalize l.1 ⬝ᵥ l'.2 - l.2 ⬝ᵥ l'.1 = z at e
-  have e' : (i : ℂ) * (j * sym a b) = z := by exact_mod_cast e
-  have i0 : (i : ℂ) ≠ 0 := Nat.cast_ne_zero.2 h₁
-  have j0 : (j : ℂ) ≠ 0 := Nat.cast_ne_zero.2 h₃
-  convert ex_alg (k * z / (i * j)) using 2
-  push_cast
-  rw [← e']
-  field_simp
 
 theorem orth [NeZero m] {c : ThetaIndex n m} (hc : c ≠ 0) :
     ∑ b : ThetaIndex n m, ex (-2 * sym (pt b) (lat (up c))) = 0 := by
@@ -246,16 +207,5 @@ theorem InSiegelHalfSpace₂.span (h : InSiegelHalfSpace₂ Ω) (hm : Even m) (h
   refine ⟨fun b => (Fintype.card (ThetaIndex n m) : ℂ)⁻¹ * c b, ?_⟩
   simp only [mul_smul, ← hc]
   rw [← Finset.smul_sum, sum_P, inv_smul_smul₀ k]
-
-omit [DecidableEq n] in
-theorem AlgFn.vec (ha : AlgFn (ThetaSeriesValue Ω)) : ∃ c : ℂ, ∀ (m : ℕ) a, IsRat a → ∀ b,
-    ∃ x : ℂ, IsAlgebraic ℚ x ∧ vec m Ω a b = c * x := by
-  obtain ⟨c, hc⟩ := ha
-  refine ⟨c, fun m a r b => ?_⟩
-  have r₁ : IsRat ((m : ℝ) • a) := by simpa using rat_smul r m
-  obtain ⟨x, x₁, x₂⟩ := hc _ (rat_add r₁ (rat_pt b))
-  refine ⟨_, (alg_sym (rat_pt b) r₁ 1).mul x₁, ?_⟩
-  rw [K.vec, tr, x₂, mul_left_comm]
-  simp
 
 end AnalyticThetaSeries.K

@@ -32,10 +32,6 @@ def h₀ (d : Fin n → ℕ) := @epsilon _ ⟨0⟩ (c.IsH d)
 abbrev TruncationAuxType := c.K.X (one c.b) (c.aD 1 1)
 def hD (d : Fin n → ℕ) : c.TruncationAuxType := c.K.ind _ (c.h₀ d)
 def qi (v : Win c.F) (d j : ℕ) : c.Zn j := Ring.inverse (pw v d j : c.Zn j)
-def IsX (d : ℕ) (e : Option (Fin n)) (i : ℕ) (y : c.K.S.X (one c.b)) : Prop := y ∈ c.HeightIndexedElementSet (fun j => c.D j / c.D₁ j) _ ∧ ∀ᶠ v in c.most,
-  c.red v y = (c.pl v).cell₃ _ (c.μ 0) (c.qi v d) (fun _ : Unit => e) i
-def xp (d : ℕ) (e : Option (Fin n)) (i : ℕ) := @epsilon _ ⟨0⟩ (c.IsX d e i)
-def Std : Prop := (∀ d : Fin n → ℕ, (∀ p, d p ≤ 2 * k) → c.IsH d (c.h₀ d)) ∧ ∀ d ≤ 2 * k, ∀ e i, c.IsX d e i (c.xp d e i)
 def IsY (i : ℕ) (y : c.K.X (one c.b) c.a₁) : Prop := y ∈ c.HeightIndexedElementSet (fun j => c.D j / c.D₁ j) _ ∧ c.K.St _ (c.kp i) y ∧ ∀ᶠ v in c.most,
   c.red v y = (c.pl v).kk _ (c.un' fun j => frm 1 (c.qi v (2 * k) j • 1)) (c.red v (c.hat c.a₁ 0 i))
 def ys (i : ℕ) := @epsilon _ ⟨0⟩ (c.IsY i)
@@ -67,37 +63,8 @@ structure Tie (d : Fin n → ℕ) where
   onto : (∀ p, d p = 2 * k) → ∀ s, (∀ I > 0, HCone.nrm (c.K.off _ 0 I (u s)) ^ 2 + n * (2 * k) * (1 - c.δ) ≤ HCone.nrm (c.hD d) ^ 2) → ∀ᶠ v in c.most, Onto v s
   cut : (∀ p, d p = 2 * k - Δ.h p) → ∀ᶠ v in c.most, Onto v 1 → (c.pl v).sh _ 0 1 (lf v (u 1) ⊞₂ OO v 1) = lf v (u 1) ⊞₂ OO v 1
 variable {c}
-def Tie.Off {d} (t : c.Tie d) : Prop := ∀ s, ∀ I > 0, HCone.nrm (c.K.off _ 0 I (t.u s)) ^ 2 + n * (2 * k) * (1 - c.δ) ≤ HCone.nrm (c.hD d) ^ 2
 def Tie.Cut {d} (t : c.Tie d) : Prop := ∀ y, y = up _ _ _ (c.ys 1) → 0 ≤ ip y (t.u 1) ∧ dist (c.K.sh _ 0 1 (y ⊞₂ t.u 1)) (y ⊞₂ t.u 1) ^ 2 ≤ 24 * n * k * c.δ
-def kC (S : Sight c.b c.F) {M : ExponentialSizeIndexSets c.b} (a : MonomialBoxLevel c.b c.V) (h : ∀ j, c.G j → M.ι j → c.FirstLevelIndexType j) : (c.g.lk S).Y (c.AmbientAtLevel M a) → (c.g.lk S).Y (c.AmbientAtLevel M a) :=
-  (c.g.lk S).act (ι := c.AmbientAtLevel M a) (κ := c.AmbientAtLevel M a) fun j _ => mx ℂ fun y => (((y.1.1.1, y.1.1.2 * h j y.1.1.1 y.1.2), y.1.2), y.2)
 variable (c)
-abbrev J₁ {M : ExponentialSizeIndexSets c.b} := c.jj (M := M) (M' := M) c.a₁ (fun j g _ => c.fl j g) 1
-def SightCondition (et r : ℕ → ℕ) (S : Sight c.b c.F) : Prop := (∀ j y, S.σ j y = c.σ j) ∧ ∀ᶠ j in c.UU, et j ≤ S.et j ∧ S.r j ≤ r j
-abbrev Sg₁ := c.SightCondition (c.ρ ^ 2 * c.D₁) (c.ρ ^ 3 * c.D₁)
-structure Jet : Prop where
-  tame : ∀ M S r, c.SightCondition (c.ρ ^ 2 * c.D₁) r S → Sight.Tame (S := S) (fun j _ => c.J₁ (M := M) j) ∧ Sight.Bd (S := S) fun j _ => c.J₁ (M := M) j
-  jet : ∀ S s i, c.Sg₁ S → c.see S c.J₁ (c.hat c.a₁ s i) = (c.g.lk S).red (c.K.cn _ (c.K.cell₃ _ (c.μ s) 1 some i))
-  sp : ∀ M S (Γ : ∀ j, c.FirstLevelIndexType j → Prop) (y : c.K.X M c.a₁) (h : ∀ j, c.G j → c.FirstLevelIndexType j), c.SightCondition (c.ρ ^ 2 * c.D₁) c.Q S → (∀ j, Γ j 1) → c.K.St _ Γ y → (∀ j g, Γ j (h j g)) →
-    kC S _ (fun j g _ => h j g) (c.see S (c.jj (M' := M) _ 1 1) y) = c.see S (c.jj (M' := M) _ 1 1) y
 end Cx
-
-def All (p : ∀ {m n k l : ℕ} {Δ : Fam m n k} {A : Arith} {T : Δ.Tower l} {x : UniversalCover₂ Δ.x}, Cx A T x → Prop) : Prop :=
-  ∀ (m n k l : ℕ) (Δ : Fam m n k) (A : Arith) (T : Δ.Tower l) (dg : Degree A) 𝒮 𝒮₁, ∀ᶠ C : ℕ in atTop, ∀ (x : UniversalCover₂ Δ.x) (c : Cx A T x),
-    c.g.dg = dg → c.𝒮 = 𝒮 → c.𝒮₁ = 𝒮₁ → c.C = C → p c
-structure Cx.ContextProperties (c : Cx A T x) : Prop where
-  cov : c.Cov
-  reg : c.Reg
-  carrierLaws₂ : c.CarrierLaws
-  cols : c.Cols
-  hats : c.HatLadderFrobenius
-  std : c.Std
-def RegisterStatement : Prop := All fun c => c.Reg
-def DeepLevelStatement : Prop := All fun c => c.ContextProperties → c.TwoLevelCondition → ∀ᶠ v in c.most, Cx.Deep v
-def JetProperty : Prop := All fun c => c.ContextProperties → c.Jet
-def JoinProperty : Prop := ∀ (m n k l : ℕ) (Δ : Fam m n k) (T : Δ.Tower l), 0 < k → l.Prime → Δ.Crys → T.Wit → ∃ (A : Arith) (dg : Degree A) (𝒮 : _) (𝒮₁ : _),
-  ∀ᶠ C : ℕ in atTop, ∀ x B (U : Ultrafilter ℕ) (Q : ℕ → ℕ), 8 * (3 ^ (2 * k + 5) * C) ≤ B → ↑U ≤ (atTop : Filter ℕ) → Tendsto Q atTop atTop →
-    ∃ c : Cx A T x, c.g.dg = dg ∧ c.𝒮 = 𝒮 ∧ c.𝒮₁ = 𝒮₁ ∧ c.C = C ∧ c.E = 3 ^ (2 * k + 5) * C ∧ c.B = B ∧ c.b.U = U ∧ c.Q = Q
-def WitnessStatement : Prop := JoinProperty → All (fun c => c.ContextProperties) → SpanningWitnessOf
 
 end JetModuleSystems.S

@@ -16,20 +16,6 @@ theorem tens_smul (c : S) (g : Matrix (Fin n) (Fin n) S) : tens m (c • g) = c 
   ext w w'
   simp [tens, prod_mul_distrib]
 
-def pairs (k n : ℕ) : (Fin (2 * k) → Fin n) ≃ (Fin k → Fin n × Fin n) where
-  toFun w j := (w (finProdFinEquiv (0, j)), w (finProdFinEquiv (1, j)))
-  invFun v l := ![(v (finProdFinEquiv.symm l).2).1, (v (finProdFinEquiv.symm l).2).2] (finProdFinEquiv.symm l).1
-  left_inv w := by
-    funext l
-    obtain ⟨⟨i, j⟩, rfl⟩ := finProdFinEquiv.surjective l
-    simp only [Equiv.symm_apply_apply]
-    fin_cases i <;> rfl
-  right_inv v := by
-    funext j
-    simp only [Equiv.symm_apply_apply]
-    rfl
-def pw (k : ℕ) (ψ : Matrix (Fin n) (Fin n) S) (w : Fin (2 * k) → Fin n) : S := ∏ j, ψ (pairs k n w j).1 (pairs k n w j).2
-
 section Count
 variable {P V : Type} [Group P] [Fintype P] (a : P → V → V) (h1 : ∀ v, a 1 v = v)
   (hm : ∀ p q v, a (p * q) v = a p (a q v)) (e : V) (H : Finset P) (hH : ∀ p, p ∈ H ↔ a p e = e)

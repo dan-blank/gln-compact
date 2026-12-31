@@ -24,9 +24,6 @@ def addRow {C F : Type} [CommRing F] (r : R) (ψ : R → F) : (Aff R C F)ˣ :=
     ext i k; simp [Matrix.mul_apply, vecMulVec_apply, Pi.single_apply])
 def kap (R₁ : Set R) (ν : ℕ → R → ℕ) : S.Var := fun i => Setoid.ker fun w (r : R₁) =>
   (w.1 r - ((w.2.1 r).val : ZMod _), (w.2.1 r).val / ν i.1 r)
-def cl (S : Setup R Kd) (k : Kd) (a j : ℕ) : S.C j := (k, Fin.ofNat _ a)
-open Classical in
-def trc (x : ℕ → R → ℤ) (k : Kd) (a : ℕ) : S.IntegralAffineSequences := fun j => Aff.tr (vecMulVec (x j) (Pi.single (S.cl k a j) 1))
 end Setup
 open Setup
 section
@@ -36,7 +33,6 @@ abbrev Arena.Lk (Ar : Arena A S) (V : S.reg.tower.Sight) := Look (R := S.reg) Ar
 variable {Ar : Arena A S} {V : S.reg.tower.Sight}
 def Arena.sub (Lk : Ar.Lk V) (k : ∀ j, V.P j → S.G j) (h : S.AC) : Lk.Y → Lk.Y :=
   Lk.act fun j p => kr ℂ (k j p) (S.τ j (h j).1)
-def Arena.both (Lk : Ar.Lk V) (h : S.IntegralAffineSequences) : Lk.Y → Lk.Y := Arena.sub Lk (fun j _ => dg h j) (cx h)
 def Arena.c (Lk : Ar.Lk V) (Y : S.Var) : Lk.Y := Lk.φ.fam fun _ => Ar.Pl.pt Y
 def ShFix (Pl : Plain S) (y : Pl.Y) (r r' : R) : Prop :=
   ∀ (e : r ≠ r') (c : ℕ → ℤ), S.Pol (fun j (_ : Unit) => c j) → Pl.m 1 (fun j => Aff.sh e (c j)) y = y

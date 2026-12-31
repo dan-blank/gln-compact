@@ -1,5 +1,5 @@
 import AbelianVarieties.EllipticCurves.ReductionOfIsogenies
-import AbelianVarieties.EllipticCurves.HenselianValuation
+import ForMathlib.Compatibility.MemLp
 import AbelianVarieties.EllipticCurves.RamificationGroups
 
 namespace Map

@@ -133,18 +133,4 @@ theorem isSection_form (h : InSiegelHalfSpace₂ Ω) (hN : Even N) {σ : Type} (
     (hQ : Q.IsHomogeneous k) : IsSection N Ω k fun a => eval (point N Ω a ∘ f) Q :=
   IsSection.eval (w := 1) (fun v => isSection_point h hN (f v)) hQ
 
-theorem exists_relation (h : InSiegelHalfSpace₂ Ω) (hN : Even N) (N₀ : N ≠ 0) (k₀ : k ≠ 0) {σ α : Type} [Fintype α] (f : σ → ThetaIndex ν N)
-    {Q : α → MvPolynomial σ ℂ} (hQ : ∀ i, (Q i).IsHomogeneous k)
-    (hc : (k * N ^ 2) ^ Fintype.card ν < Fintype.card α) :
-    ∃ c : α → ℂ, c ≠ 0 ∧ ∀ a, ∑ i, c i * eval (point N Ω a ∘ f) (Q i) = 0 := by
-  obtain ⟨c, hc, i, hi⟩ := Fintype.not_linearIndependent_iff.1 fun hi =>
-    (IsSection.card_le h hN N₀ k₀ (fun i => isSection_form h hN f (hQ i)) hi).not_gt hc
-  exact ⟨c, Function.ne_iff.2 ⟨i, hi⟩, fun a => by simpa using congrFun hc a⟩
-
-theorem exists_eval_mul_ne_zero (h : InSiegelHalfSpace₂ Ω) (hN : Even N) {σ : Type} (f : σ → ThetaIndex ν N) {Q Q' : MvPolynomial σ ℂ}
-    (hQ : Q.IsHomogeneous k) (hQ' : Q'.IsHomogeneous k') (Q₀ : ∃ a, eval (point N Ω a ∘ f) Q ≠ 0)
-    (Q₁ : ∃ a, eval (point N Ω a ∘ f) Q' ≠ 0) : ∃ a, eval (point N Ω a ∘ f) (Q * Q') ≠ 0 := by
-  simpa [Function.ne_iff] using (isSection_form h hN f hQ).hol.mul_ne_zero h (isSection_form h hN f hQ').hol
-    (Function.ne_iff.2 Q₀) (Function.ne_iff.2 Q₁)
-
 end ThetaBound

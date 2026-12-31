@@ -62,10 +62,6 @@ theorem cm_transpose (a : R) (u v : Fin g → R) (B : Matrix (Fin g) (Fin g) R) 
     (cm a u v B)ᵀ = cm a v u Bᵀ := by
   apply ext_cm <;> intros <;> simp
 
-theorem cm_map {S : Type*} (f : R → S) (a : R) (u v : Fin g → R) (B : Matrix (Fin g) (Fin g) R) :
-    (cm a u v B).map f = cm (f a) (fun j => f (u j)) (fun i => f (v i)) (B.map f) := by
-  apply ext_cm <;> intros <;> simp
-
 theorem cm_mul [CommRing R] (a a' : R) (u v u' v' : Fin g → R) (B B' : Matrix (Fin g) (Fin g) R) :
     cm a u v B * cm a' u' v' B' =
       cm (a * a' + u ⬝ᵥ v') (a • u' + u ᵥ* B') (a' • v + B *ᵥ v') (vecMulVec v u' + B * B') := by
@@ -76,13 +72,6 @@ theorem det_cm [CommRing R] (a : R) (u : Fin g → R) (B : Matrix (Fin g) (Fin g
     (cm a u 0 B).det = a * B.det := by
   rw [det_succ_column_zero, Fin.sum_univ_succ]
   simp [Fin.succAbove_zero]
-
-theorem cm_one [CommRing R] : (1 : Matrix (Fin (g + 1)) (Fin (g + 1)) R) = cm 1 0 0 1 := by
-  apply ext_cm
-  · simp
-  · intro j; simp [one_apply, (Fin.succ_ne_zero j).symm]
-  · intro i; simp [one_apply, Fin.succ_ne_zero i]
-  · intro i j; simp [one_apply]
 
 theorem diagonal_cons [CommRing R] (y : R) (d : Fin g → R) :
     diagonal (Fin.cons y d : Fin (g + 1) → R) = cm y 0 0 (diagonal d) := by

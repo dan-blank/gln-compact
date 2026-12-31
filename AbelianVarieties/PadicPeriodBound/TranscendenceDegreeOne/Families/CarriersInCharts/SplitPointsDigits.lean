@@ -1,6 +1,7 @@
 import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.MeasureTheory.HullPoints.ScalesAndGrids
 import AbelianVarieties.PadicPeriodBound.JetModuleSystems.JetSums.Limit
-import AbelianVarieties.PadicPeriodBound.JetModuleSystems.SeriesMatrices.SplittingJetsValuesDigits
+import AbelianVarieties.PadicPeriodBound.JetModuleSystems.SeriesMatrices.ActionOnModularPoints
+import AbelianVarieties.PadicPeriodBound.JetModuleSystems.SeriesMatrices.JetModules
 import AbelianVarieties.PadicPeriodBound.JetModuleSystems.ModuleSystems.Main
 
 open Filter Topology Matrix Fintype NumberField

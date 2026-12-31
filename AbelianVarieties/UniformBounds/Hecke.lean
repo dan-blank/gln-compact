@@ -58,16 +58,4 @@ def Uniform : Prop := ∀ g h M, 0 < M → lev g ∣ M → ∀ Γ : Subgroup (Sp
   ∀ V, Closed (forms Γ) V → ∀ δ, CutBy Set.univ M δ V → ∀ s ∈ siegel h, ∀ ω, ω = ack 9 (δ + M + h) →
     FewAt Γ s M ω V ∧ Closure Γ s M ω V ∧ Points Γ s ω V ∧ PinkAt Γ s M ω V
 
-def Degree : Prop := ∀ g h M, 0 < M → lev (g + h) ∣ M → ∀ Γ : Subgroup (Sp g), (∀ γ : Sp g, Cong M γ.1 1 → γ ∈ Γ) →
-  ∀ V, Closed (forms Γ) V → ∀ δ (K : Subfield ℂ), CutBy K M δ V → ∀ s ∈ siegel h, DegLe K M 1 s → ∀ τ ∈ V,
-    OptimalAt Γ s V (orb Γ {τ}) ∨ τ ∈ orbit g s ∧ Isolated Γ V τ → DegLe K M (ack 9 (δ + M)) τ
-
-def size (M D : ℕ) : ℕ := (ack 7 M * D) ^ ack 7 M
-def Complexity : Prop := ∀ g h M, 0 < M → lev (g + h) ∣ M → ∀ D d K, IsFiniteOverPurelyTranscendental D K → ∀ τ ∈ siegel g, ∀ s ∈ siegel h,
-  DegLe K.toSubfield M d τ → DegLe K.toSubfield M d s → ∃ (γ : Sp g) (γ' : Sp h) (𝔥 : Pair g h),
-    IsLeast {𝔥 | IsLie 𝔥 ∧ act γ.1 τ ∈ fibre 𝔥 (act γ'.1 s)} 𝔥 ∧ 𝔥 ≤ Submodule.span ℚ {A | A ∈ 𝔥 ∧ ∃ Z Z',
-      A = (toQ Z, toQ Z') ∧ (∀ i j, (Z i j).natAbs ≤ size M (D * d)) ∧ ∀ i j, (Z' i j).natAbs ≤ size M (D * d)}
-def Isogeny : Prop := ∀ g M, 0 < M → lev (g + g) ∣ M → ∀ D d K, IsFiniteOverPurelyTranscendental D K → ∀ τ ∈ siegel g, ∀ s ∈ siegel g,
-  DegLe K.toSubfield M d τ → DegLe K.toSubfield M d s → ∀ n, Isog n s τ → Isog (size M (D * d)) s τ
-
 end AndrePinkZannierTheory

@@ -87,7 +87,6 @@ def E (Γ : Subgroup G) (d : ℕ) : Submodule ℂ (Y → ℂ) where
     · funext y
       exact congrArg (c * ·) (congrFun (k g hg) y)
     · simp [nrm, mul_div_assoc]
-def ex (d : ℕ) (f : Y → ℂ) : PowerSeries ℂ := tay fun w => f (S.ch S.x w) / S.X 0 (S.ch S.x w) ^ d
 def pe {ι : Type} (c : ι → Y) : ι ⊕ S.σ → ℂ → Y := Sum.elim (fun i => S.ch (c i)) S.κ
 def sz {ι : Type} : ι ⊕ S.σ → ℂ → ℝ := Sum.elim (fun _ w => ‖w‖) fun _ w => -w.im
 

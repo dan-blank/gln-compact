@@ -25,7 +25,6 @@ def trc (i : ℕ) (ξ : Fin 4 × ℕ) (u : Fin n → R) : BlockAffineMaps n J R 
 def frm (u : R) (g : Matrix (Fin n) (Fin n) R) : BlockAffineMaps n J R := ⟨dm u g ⊗ₖ 1, 0⟩
 def swp (i i' : ℕ) : BlockAffineMaps n J R := ⟨(1 : Matrix _ _ R) ⊗ₖ (Equiv.swap (ix J i) (ix J i')).permMatrix R, 0⟩
 def Keeps (h : BlockAffineMaps n J R) (i i' : ℕ) : Prop := ∀ a, h.a (some a, ix J i) = Pi.single (some a, ix J i') 1 ∧ h.b (some a, ix J i) = 0
-def Cen (h : BlockAffineMaps n J R) : Prop := h.b = 0 ∧ ∃ u u' : Matrix (Fin J) (Fin J) R, h.a = dm 0 1 ⊗ₖ u + dm 1 0 ⊗ₖ u'
 def big (h : BlockAffineMaps n J R) : Matrix (Le n J × Co J) (Le n J × Co J) R := h.a ⊗ₖ 1
 variable {σ : Type} [Fintype σ] {q w ν : ℕ}
 def Pm.mo (e : Pm σ q w ν) : σ × Fin w →₀ ℕ := Finsupp.equivFunOnFinite.symm fun y => e.1 y
@@ -58,9 +57,6 @@ def lv (z v u : ℕ → ℕ) : MonomialBoxLevel c.b c.V where
   small := c.top.small_of (fun _ _ => lt_max_of_lt_left one_pos) fun j y => max_le (c.top.pos j y) (min_le_right _ _)
 def aD (p : ℕ → ℕ) (i : ℕ) : MonomialBoxLevel c.b c.V := c.lv (fun j => p j * (i * c.D j)) (fun j => p j * (c.τ j * c.D j)) fun j => p j * c.sc 1 j
 def a₁ : MonomialBoxLevel c.b c.V := c.lv c.D₁ (c.ρ * c.D₁) 1
-variable {c} in
-def Wide (a : MonomialBoxLevel c.b c.V) : Prop := (∀ᶠ j in c.UU, c.D₁ j ≤ a.s j none ∧ ∀ y, a.s j y ≤ c.top.s j y) ∧
-  ∀ i, Tendsto (fun j => a.n j / a.s j (some (.inl i))) c.UU (𝓝 0)
 abbrev CombinedAmbientData := c.FirstAmbientIndex.mul c.Fx
 abbrev AmbientAtLevel (M : ExponentialSizeIndexSets c.b) (a : MonomialBoxLevel c.b c.V) := amb (c.CombinedAmbientData.mul M) a
 def mo (X : ℕ → ℕ) : Filter (Win c.F) := U.mo c.b c.F (fun j => 4 * X j / Real.log (c.lg j)) fun j => pr4 (X j)
@@ -126,11 +122,6 @@ def rd {M : ExponentialSizeIndexSets c.b} (a : MonomialBoxLevel c.b c.V) (θ : �
   let y' := c.sec (c.tor y.2 none, fun i => c.tor y.2 (some (.inl i)))
   if y.1.1.2 = z.1.1.2 * θ j y.1.1.1 then (c.fr j).val (c.b₁ j z.1.1.1) y.1.1.1 y' * (∏ v, c.tor y.2 v ^ (z.2 v : ℕ)) * t j (Δ.Y y') y.1.2 z.1.2 else 0
 def fl (j : ℕ) (g : c.G j) : c.FirstLevelIndexType j := PeriodBoundGradedLattices.unitOrOne₂ (frm 1 g.1.1)
-def jc (f : UniversalCover₂ Δ.x → ℂ) (β : Option (Fin m) → ℕ) : ℂ :=
-  (Finset.univ.toList.flatMap fun i => List.replicate (β i) i).foldr pd f x / ∏ i, ((β i).factorial : ℂ)
-def jj {M M' : ExponentialSizeIndexSets c.b} (a : MonomialBoxLevel c.b c.V) (θ : ∀ j, c.G j → M'.ι j → c.FirstLevelIndexType j) (t : Mat (fun _ => ℂ) M' M) : Mat (fun _ => ℂ) (c.AmbientAtLevel M' a) (c.AmbientAtLevel M a) := fun j y z =>
-  if y.1.1.2 = z.1.1.2 * θ j y.1.1.1 y.1.2 then jc (x := x) (fun y' => (c.fr j).val (c.b₁ j z.1.1.1) y.1.1.1 y' * universalCoverComplexValue y' ^ (z.2 none : ℕ) *
-    ∏ i, (2 ^ c.a * vv y' i - c.c i) ^ (z.2 (some (.inl i)) : ℕ)) (fun i => y.2 (i.map .inl)) * t j y.1.2 z.1.2 else 0
 abbrev see (S : Sight c.b c.F) {ι κ : ExponentialSizeIndexSets c.b} (t : Mat (fun _ => ℂ) κ ι) (y : c.K.S.X ι) : (c.g.lk S).Y κ := (c.g.lk S).act (fun j _ => t j) ((c.g.lk S).red y)
 def Car {M : ExponentialSizeIndexSets c.b} (a : MonomialBoxLevel c.b c.V) (t : ∀ j, Matrix (Fin n) (Fin n) ℂ → Matrix (M.ι j) (M.ι j) ℂ) (w : c.K.S.X M) (y : c.K.X M a) : Prop :=
   y ∈ c.HeightIndexedElementSet (a.s · none) _ ∧ Slow c.σ a.n fun S => ∀ a', Fit a a' → (∀ᶠ j in c.UU, a'.s j none = a.s j none) →

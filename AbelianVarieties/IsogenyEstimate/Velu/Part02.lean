@@ -1,4 +1,5 @@
-import AbelianVarieties.IsogenyEstimate.Velu.Statements
+import AbelianVarieties.IsogenyEstimate.Statement
+import AbelianVarieties.IsogenyEstimate.Defs
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3

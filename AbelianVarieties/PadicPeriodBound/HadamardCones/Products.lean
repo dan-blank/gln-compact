@@ -127,15 +127,6 @@ theorem Flat.union (h : Flat A) (k : Flat B) (p : Perp A B) : Flat (A ∪ B) := 
   obtain ⟨z, c, z', c', rfl⟩ := p.split c₀
   rw [(p.prod a b a' b').2.2, (p.prod c ((cone_convexHull _).box a b) c' ((cone_convexHull _).box a' b')).2.1, (p.prod c a c' a').2.1,
     (p.prod c b c' b').2.1, h.inner_box_add_of_flat a b c, k.inner_box_add_of_flat a' b' c']; ring⟩
-theorem Flat.perp (h : Flat (A ∪ B)) (p : ∀ x ∈ A, ∀ y ∈ B, ip x y = 0) : Perp A B := by
-  have k : ∀ A' B' : Set X, A' ⊆ co (A ∪ B) → B' ⊆ co (A ∪ B) → (∀ x ∈ A', ∀ y ∈ B', ip x y = 0) → ∀ y ∈ co B', ∀ x ∈ A', ip y x = 0 :=
-    fun A' B' l l' p y m x a => coneInner_comm x y ▸ (co_le (K := {y | y ∈ co (A ∪ B) ∧ ip x y = 0})
-      ((co_closed _).inter (isClosed_eq (continuous_coneInner.comp (.prodMk_right x)) continuous_const))
-      ⟨⟨h.zero, by simp⟩, fun c y b => ⟨h.smul c y b.1, by rw [coneInner_smul_right, b.2, mul_zero]⟩,
-        fun y b z c => ⟨h.box y b.1 z c.1, by rw [h.inner_box_add_of_flat b.1 c.1 (l a), b.2, c.2, add_zero]⟩⟩ (fun y b => ⟨l' b, p x a y b⟩) m).2
-  have l := subset_union_left.trans (sub_co (A ∪ B))
-  have l' := subset_union_right.trans (sub_co (A ∪ B))
-  exact k _ _ (co_mono l') l (k _ _ l l' p)
 theorem perp_empty : Perp ∅ B := fun x a y _ => by
   rw [co_le (K := {0}) isClosed_singleton ⟨rfl, by simp, by simp⟩ (empty_subset _) a, coneInner_zero_left]
 theorem flat_empty : Flat (∅ : Set X) := (flat_one (0 : X)).mono (empty_subset _)

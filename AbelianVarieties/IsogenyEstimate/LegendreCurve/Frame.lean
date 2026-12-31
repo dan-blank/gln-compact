@@ -1,5 +1,4 @@
-import AbelianVarieties.IsogenyEstimate.LegendreCurve.Statements
-import AbelianVarieties.IsogenyEstimate.LegendreCurve.PointMapAdditive
+import AbelianVarieties.IsogenyEstimate.Assembly.Statements
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3

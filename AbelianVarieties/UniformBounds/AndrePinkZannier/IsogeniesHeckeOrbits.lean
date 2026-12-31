@@ -19,9 +19,6 @@ def hom (s : Pt h) (τ : Pt g) : Pair g h where
     intro c a ha α hα
     simp only [Prod.smul_fst, Prod.smul_snd, Matrix.smul_mul, Matrix.mul_smul, ha α hα]
 
-theorem mem_hom (s : Pt h) (τ : Pt g) (A : Mat g ℚ × Mat h ℚ) : A ∈ hom s τ ↔
-    ∀ α, IsHom s τ α → A.1 * α.map (Int.cast : ℤ → ℚ) = α.map (Int.cast : ℤ → ℚ) * A.2 := Iff.rfl
-
 theorem hom_lie (s : Pt h) (τ : Pt g) : IsLie (hom s τ) := by
   intro A hA B hB α hα
   have e1 : A.1 * B.1 * α.map (Int.cast : ℤ → ℚ) = α.map (Int.cast : ℤ → ℚ) * (A.2 * B.2) := by

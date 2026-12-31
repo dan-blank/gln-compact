@@ -22,8 +22,6 @@ def Lower (E : IsometryFamily X) (K : Set X) (r : X → Y) (τ : Y) : Prop := �
 theorem ShOn.ip (s : ShOn D lo) (a : x ∈ D) (b : y ∈ D) : ip x y ≤ ip (lo x) (lo y) := by
   have := pow_le_pow_left₀ dist_nonneg ((s x a).2 y b) 2
   rw [dist_sq_eq, dist_sq_eq, (s x a).1, (s y b).1] at this; linarith
-theorem ShOn.of (s : Sh r) : ShOn D r := fun x _ => ⟨s.2 x, fun y _ => by simpa using s.1.dist_le_mul x y⟩
-theorem See.sh (s : See K r) : ShOn K r := fun x a => ⟨s.nrm x a, fun y b => (s.iso x a y b).le⟩
 theorem See.ip (s : See K r) (a : x ∈ K) (b : y ∈ K) : ip (r x) (r y) = ip x y := by
   have := dist_sq_eq (r x) (r y)
   rw [s.iso x a y b, dist_sq_eq, s.nrm x a, s.nrm y b] at this; linarith
@@ -45,7 +43,6 @@ theorem See.pre (s : See K r) {T : Set Y} (t : IsClosedConvex T) : IsClosedConve
   have := t.pre (.of s.cl s.cn) s.lip fun x a y b => by rw [proj_eq_self s.cconv a, proj_eq_self s.cconv b, s.iso x a y b]
   convert this using 3 with x
   exact and_congr_right fun a => by rw [proj_eq_self s.cconv a]
-theorem See.mono (s : See K r) (c : IsClosed D) (k : IsClosedUnderAddSmul D) (l : D ⊆ K) : See D r := ⟨c, k, fun x a => s.nrm x (l a), fun x a y b => s.iso x (l a) y (l b)⟩
 theorem See.comp (s : See K r) {f : Y → Y'} (i : Iso f) : See K fun x => f (r x) :=
   ⟨s.cl, s.cn, fun x a => (i.nrm_eq _).trans (s.nrm x a), fun x a y b => (i.dist_eq _ _).trans (s.iso x a y b)⟩
 theorem See.lim (s : See K r) {u : ℕ → X} (m : ∀ J, u J ∈ K) (t : Tendsto (fun J => dist (r (u J)) τ) atTop (𝓝 0)) :
@@ -57,10 +54,6 @@ theorem See.image (s : See K r) : IsClosed (r '' K) ∧ IsClosedUnderAddSmul (r 
   choose x a b using m
   obtain ⟨y, c, -, d⟩ := s.lim a (by simpa only [b] using tendsto_iff_dist_tendsto_zero.1 k)
   exact ⟨y, c, d⟩, cone_image_of_isoOn s.isoOn s.cn s.cn le_rfl⟩
-theorem Lower.of (a : ∀ σ ∈ E.S, ∃ σ', Iso σ' ∧ σ' τ = τ ∧ ∀ y ∈ K, σ y ∈ K ∧ r (σ y) = σ' (r y)) : Lower E K r τ := fun σ m y b => by
-  obtain ⟨σ', i, f, e⟩ := a σ m
-  exact ⟨(e y b).1, by rw [(e y b).2, ← i.cone_inner_map_map, f]⟩
-
 theorem P1 (c : IsClosed C) (k : IsClosedUnderAddSmul C) (z : X) : proj C z ∈ C ∧ ip z (proj C z) = nrm (proj C z) ^ 2 ∧ nrm (proj C z) ≤ nrm z ∧
     ∀ y ∈ C, ip z y ≤ ip (proj C z) y ∧ dist z (proj C z) ^ 2 + dist (proj C z) y ^ 2 ≤ dist z y ^ 2 := by
   have v : IsClosedConvexNonempty C := ⟨c, k.geodesically_convex, 0, k.zero⟩
@@ -91,13 +84,6 @@ theorem See.av (s : See K r) (m : x ∈ K) (e : ∀ σ ∈ E.S, ∀ y ∈ K, σ 
         obtain ⟨σ', a', e⟩ := (e σ b y d.1).2
         rw [mem_setOf_eq, e, (IsometryFamily.norm_eq_and_inner_fixed_eq_of_mem_orbit (IsometryFamily.Orb.step a' IsometryFamily.Orb.refl)).2 n c]; exact d.2⟩).2
   exact ⟨a, q.symm, fun τ => q ▸ by simpa using E'.lipschitzWith_one_mean.dist_le_mul (r x) τ⟩
-theorem See.free (s : See K r) (m : x ∈ K) (e : ∀ σ ∈ E.S, ∀ y ∈ K, σ y ∈ K ∧ ∃ σ' ∈ E'.S, r (σ y) = σ' (r y))
-    (e' : ∀ σ' ∈ E'.S, ∀ y ∈ K, ∃ σ ∈ E.S, r (σ y) = σ' (r y)) (f : E'.Free (r x)) : E.Free x := by
-  obtain ⟨a, b, -⟩ := s.av m e e'
-  exact IsometryFamily.free_iff.2 (nrm_eq_zero.1 (by rw [← s.nrm _ a, b, IsometryFamily.free_iff.1 f, nrm_zero]))
-theorem ort (f : ∀ x ∈ co A, E.Free x) (m : B ⊆ E.Fix) (q : ∀ x ∈ A, ∀ y ∈ B, 0 ≤ ip x y) : Perp A B :=
-  .of_le (cone_convexHull A) E.cone_fixedSet (sub_co A) m q f
-
 theorem up_lower (s : See K r) (m : F ∈ K) (l : Lower E K r τ) : E.av F ∈ K ∧ ip (r F) τ ≤ ip (r (E.av F)) τ :=
   P3 (s.pre (closedConvex_setOf_le_inner₂ τ _)) ⟨m, le_refl (ip (r F) τ)⟩ fun σ a y b => ⟨(l σ a y b.1).1, le_trans b.2 (l σ a y b.1).2⟩
 theorem up_upper (s : ShOn D lo) (m : F ∈ D) (m' : E.av F ∈ D) {g : ℕ → Y' → Y'} {J : ℕ}
@@ -140,8 +126,6 @@ theorem sq_le {x y : X} {m : ℝ} (a : m ≤ ip x y) (b : nrm y ^ 2 ≤ m) : m �
   have := sq_nonneg (dist x y)
   rw [dist_sq_eq] at this; linarith
 theorem LowerBoundData.low (d : LowerBoundData E D c lo s) (m : z ∈ FixedPointsOver E D c) : 2 * nrm c ^ 2 ≤ nrm z ^ 2 := (d.sh z m.1.1).1 ▸ sq_le (d.two m).1 (d.two m).2
-theorem LowerBoundData.uniq (d : LowerBoundData E D c lo s) (a : x ∈ FixedPointsOver E D c) (b : y ∈ FixedPointsOver E D c) (a' : nrm x ^ 2 ≤ 2 * nrm c ^ 2) (b' : nrm y ^ 2 ≤ 2 * nrm c ^ 2) : x = y :=
-  least_uniq d.cc (fun _ => d.low) a b a' b'
 theorem LowerBoundData.down (d : LowerBoundData E D c lo s) (k : See K r) (i : K ⊆ D) (m : c ∈ K) (l : Lower E K r τ) (a : nrm c ^ 2 ≤ ip (r c) τ)
     (n : nrm τ ^ 2 ≤ 2 * nrm c ^ 2) : proj (FixedPointsOver E D c) 0 ∈ K ∩ FixedPointsOver E D c ∧ r (proj (FixedPointsOver E D c) 0) = τ ∧ nrm τ ^ 2 = 2 * nrm c ^ 2 := by
   obtain ⟨⟨y, b, e⟩, q, t, u⟩ := P1 k.image.1 k.image.2 τ

@@ -18,12 +18,9 @@ variable {c : Rc A 𝕂 k ℛ 𝒞} {σ : Type} [Fintype σ] {v : Win c.F} {G G'
 theorem AlmostEverywhereEqual.of_eq (h : ∀ᶠ j in c.UU, Loc (R j) ∧ R j = R₁ j) : c.AlmostEverywhereEqual R R₁ := fun _ e => h.mono fun _ h => ⟨h.1, h.2 ▸ h.1, (prob_eq_zero_of_forall_not fun ω => by simp [h.2]).trans_le e.le⟩
 theorem AlmostEverywhereEqual.rfl (h : ∀ᶠ j in c.UU, Loc (R j)) : c.AlmostEverywhereEqual R R := .of_eq (h.mono fun _ h => ⟨h, _root_.rfl⟩)
 theorem AlmostEverywhereEqual.symm (h : c.AlmostEverywhereEqual R R₁) : c.AlmostEverywhereEqual R₁ R := fun ε e => (h ε e).mono fun _ h => ⟨h.2.1, h.1, (prob_congr₂ fun _ => ne_comm).trans_le h.2.2⟩
-theorem AlmostEverywhereEqual.trans (h : c.AlmostEverywhereEqual R R₁) (h' : c.AlmostEverywhereEqual R₁ R₂) : c.AlmostEverywhereEqual R R₂ := fun ε e => ((h _ (half_pos e)).and (h' _ (half_pos e))).mono fun j h =>
-  ⟨h.1.1, h.2.2.1, (U.parts_lemma121 _ (R₁ j) _).trans (by linarith [h.1.2.2, h.2.2.2])⟩
 theorem AlmostEverywhereEqual.two (h : c.AlmostEverywhereEqual R R₁) (h' : c.AlmostEverywhereEqual R' R₁') (f : ∀ j, Γ j → Γ' j → Γ'' j) : c.AlmostEverywhereEqual (fun j ω => f j (R j ω) (R' j ω)) fun j ω => f j (R₁ j ω) (R₁' j ω) :=
   fun ε e => ((h _ (half_pos e)).and (h' _ (half_pos e))).mono fun j h => ⟨JetTheory.Vars.loc₂ h.1.1 h.2.1 _, JetTheory.Vars.loc₂ h.1.2.1 h.2.2.1 _,
     (JetTheory.Vars.prob_le_add₃ (B := fun ω => R j ω ≠ R₁ j ω) (C := fun ω => R' j ω ≠ R₁' j ω) fun ω a b => by simp_all).trans (by linarith [h.1.2.2, h.2.2.2])⟩
-theorem AlmostEverywhereEqual.comp (h : c.AlmostEverywhereEqual R R₁) (f : ∀ j, Γ j → Γ' j) : c.AlmostEverywhereEqual (fun j ω => f j (R j ω)) fun j ω => f j (R₁ j ω) := h.two h fun j a _ => f j a
 abbrev Vsn (G : Nam V σ) (s : IntegerPointFamily V ι) : IntegerVariableFamily ι (TaylorIndex₂ k V σ) := fun j r => taylorCoeffAt₂ (G j) (s j r)
 def nodeValuesModPlace (v : Win c.F) (y : c.K.S.X (c.O a)) := (c.pl v).S.op (evG _ a) (c.red v y)
 def IsLocalReading (y : c.K.S.X (c.O a)) (z : ∀ v, (c.pl v).S.X (c.O a)) : Prop := y ∈ c.BoundedElements₂ c.LevelNaturalBound _ ∧ ∀ᶠ v in c.most, nodeValuesModPlace v y = z v

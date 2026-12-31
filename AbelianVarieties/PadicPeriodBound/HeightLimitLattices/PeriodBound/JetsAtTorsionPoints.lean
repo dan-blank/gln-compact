@@ -85,13 +85,6 @@ structure Eye where
   a_det : a.1.det = 1
   a_eq : ∃ z : ℂ, a.1 = Cr.θ ℂ (Om' Δ) * diagonal (Function.update 1 (Cr.sp 0) z)
 variable {E}
-def Eye.Shallow (O : E.Eye) : Prop := ∀ i, O.V.s.r i ≤ E.dp i
-def Eye.Deep (O : E.Eye) : Prop := (∀ i, E.S.H i ≤ O.V.s.et i) ∧ Tendsto (fun i => √(O.V.s.r i) / E.ϱ i) E.S.U (𝓝 0) ∧
-  O.V.s.NormalizedTendsto (fun i => E.S.H i * card ((E.S.G i × E.S.σ i) × B (E.S.L i))) 0
-def Eye.red (O : E.Eye) {A : Arith} {Ar : Arena A E.S} (Lk : Ar.Lk O.V) (x : Ar.W.X) : Lk.Y :=
-  sub Lk O.k (E.S.gl O.a) (Lk.red x)
-def sh (E : Big Δ Cr s gap) (i : Cr.ι) (a : ℕ → Fin (g + g) → ℤ) : E.S.IntegralAffineSequences := fun n =>
-  Aff.nil (∑ b, a n b • Cr.A i b) (by simp only [Finset.sum_mul, Finset.mul_sum, smul_mul_smul_comm, Cr.sq, _root_.smul_zero, Finset.sum_const_zero])
 variable (E)
 end Big
 

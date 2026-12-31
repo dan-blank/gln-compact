@@ -61,8 +61,6 @@ theorem cc_eq {f g : X → Y} (h : Iso f) (k : Iso g) : IsClosedConvex {x | f x 
 theorem IsClosedConvex.pre {C : Set Y} (h : IsClosedConvex C) (hK : IsClosedConvex K) (l : LipschitzWith 1 r) (i : ∀ x ∈ K, ∀ y ∈ K, dist (r x) (r y) = dist x y) :
     IsClosedConvex {x | x ∈ K ∧ r x ∈ C} := ⟨hK.1.inter (h.1.preimage l.continuous), fun x hx y hy t ht =>
   ⟨hK.2 x hx.1 y hy.1 t ht, by rw [map_geo l (i x hx.1 y hy.1) ht]; exact h.2 _ hx.2 _ hy.2 t ht⟩⟩
-theorem IsClosedConvex.prod {C : Set Y} (h : IsClosedConvex K) (h' : IsClosedConvex C) : CC₂ (K ×ˢ C) := ⟨h.1.prod h'.1, fun _ a _ b t ht => ⟨h.2 _ a.1 _ b.1 t ht, h'.2 _ a.2 _ b.2 t ht⟩⟩
-theorem CC₂.inter {P Q : Set (X × Y)} (h : CC₂ P) (h' : CC₂ Q) : CC₂ (P ∩ Q) := ⟨h.1.inter h'.1, fun p a q b t ht => ⟨h.2 p a.1 q b.1 t ht, h'.2 p a.2 q b.2 t ht⟩⟩
 theorem cc₂_dist (h : Iso r) (a : ℝ) : CC₂ {p : X × Y | dist (r p.1) p.2 ≤ a} := ⟨isClosed_le ((h.1.continuous.comp continuous_fst).dist continuous_snd) continuous_const, fun p hx q hy t ht => by
   have := dist_geo_geo (r p.1) (r q.1) p.2 q.2 ht
   simp only [mem_setOf_eq, isometry_geo h.1 _ _ ht] at *
@@ -109,7 +107,6 @@ theorem Sh.F2 (h : Sh r) (x y : X) : dist (r (x ⊞₂ y)) (r x ⊞₂ r y) ^ 2 
   rw [dist_sq_eq, h.2, nrm_box_sq, nrm_box_sq, h.2, h.2]
   linarith [coneInner_comm x y]
 theorem Sh.box (h : Sh r) (e : ip (r x) (r y) ≤ ip x y) : r (x ⊞₂ y) = r x ⊞₂ r y := dist_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 (le_antisymm (by linarith [h.F2 x y]) (sq_nonneg _)))
-theorem Sh.isoOn (h : Sh r) (i : ∀ x ∈ K, ∀ y ∈ K, dist (r x) (r y) = dist x y) : IsoOn K r := ⟨fun c x _ => h.smul c x, fun x a y b => ⟨i x a y b, map_box h.1 h.smul (i x a y b)⟩⟩
 theorem eq_of_le (h : nrm x ^ 2 ≤ ip x y) (h' : nrm y ≤ nrm x) : x = y := eq_of_sq (by linarith [pow_le_pow_left₀ (nrm_nonneg _) h' 2])
 theorem inner_box_self₄ (x y : X) : ip x (x ⊞₂ y) = nrm x ^ 2 + ip x y := by
   rw [ip, dist_box_self, nrm_box_sq]; ring

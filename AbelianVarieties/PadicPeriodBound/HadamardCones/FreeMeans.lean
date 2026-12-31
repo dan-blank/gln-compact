@@ -12,7 +12,6 @@ variable {K K' A A' B B' : Set X} {x x' y y' z w c κ F : X} {σ τ ρ : X → X
 
 namespace IsometryFamily
 theorem free_iff : E.Free x ↔ E.av x = 0 := ⟨fun h => mean_eq_of_inner_fixed_le E.cone_fixedSet.zero (by simp) (by simpa [Free] using h), fun h m c => by simpa [h] using inner_le_inner_average c x⟩
-theorem Free.mono {E' : IsometryFamily X} (h : E.Free x) (l : E'.Fix ⊆ E.Fix) : E'.Free x := fun m c => h m (l c)
 theorem free_of_flat {s : ℕ → X} (o : ∀ i, s i ∈ E.orb x) (f : Flat (range s)) (p : ∀ i k, i ≠ k → ip (s i) (s k) ≤ 0) : E.Free x := by
   refine free_iff.2 (nrm_eq_zero.1 (le_antisymm (norm_average_le₂ (C := nrm x ^ 2) le_rfl o fun n => ?_) (nrm_nonneg _)))
   rw [f.nrm_sum fun i _ => sub_co _ ⟨i, rfl⟩]

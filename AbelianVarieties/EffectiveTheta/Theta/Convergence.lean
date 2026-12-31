@@ -102,10 +102,6 @@ theorem jet_none (h : Ω.IsSymm) (a : V ν) : jet Ω a none = ThetaSeriesValue �
   ring
 
 omit [DecidableEq ν] in
-theorem point_eq (h : Ω.IsSymm) (N : ℕ) (a : V ν) (b : ThetaIndex ν N) : point N Ω a b = tr 1 (pt b) (ThetaSeriesValue Ω) a := by
-  simp [point, frame, tr, jet_none h]
-
-omit [DecidableEq ν] in
 theorem jet_add_lat (a : V ν) (l : (ν → ℤ) × (ν → ℤ)) (j : Option ν) :
     jet Ω (a + lat l) j = ex ((l.1 ⬝ᵥ l.2 : ℤ) + sym a (lat l)) * jet Ω a j := by
   rw [jet_eq, jet_eq, ← (Equiv.addRight l.1).tsum_eq (fun n => j.elim 1 (shifted a n) * term Ω a n), ← tsum_mul_left]

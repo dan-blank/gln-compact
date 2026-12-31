@@ -46,11 +46,4 @@ theorem le_iterate_step (e : ℕ → ℕ) (t n : ℕ) : n ≤ (step e)^[t] n := 
 
 theorem le_bound (e : ℕ → ℕ) (n : ℕ) : n ≤ bound e n := le_iterate_step e _ n
 
-theorem computable_bound (he : Computable e) : Computable (bound e) := by
-  have hs : Computable (step e) := by
-    unfold step
-    fun_prop
-  exact ComputabilityAndHeights.ComputableClosure.iterate (h := fun (_ : ℕ) x => step e x) (n := fun n : ℕ => n + 1) (g := fun n : ℕ => n)
-    (hs.comp Computable.snd) Computable.succ Computable.id
-
 end FibrePower

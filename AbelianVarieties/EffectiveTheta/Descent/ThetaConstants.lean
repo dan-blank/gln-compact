@@ -156,27 +156,4 @@ theorem thetaAt_of_dvd {e : ℕ → ℕ} {k C : ℕ → ℕ → ℕ} (hC : Gauss
   have : (0 : ℝ) ≤ finrank ℚ L := by positivity
   linarith
 
-theorem computable_size {k : ℕ → ℕ → ℕ} (hk : Computable₂ k) :
-    (Computable fun p : ℕ × ℕ => copies (k p.1 p.2) p.1 p.2) ∧
-      Computable fun p : ℕ × ℕ => size (k p.1 p.2) p.1 p.2 := by
-  have hk : Computable fun p : ℕ × ℕ => k p.1 p.2 := hk
-  have h₁ : Computable fun p : ℕ × ℕ => parameters (k p.1 p.2) p.1 p.2 := by
-    unfold parameters
-    fun_prop
-  have h₂ : Computable fun p : ℕ × ℕ => copies (k p.1 p.2) p.1 p.2 :=
-    ComputabilityAndHeights.ComputableClosure.add (ComputabilityAndHeights.ComputableClosure.mul (ComputabilityAndHeights.ComputableClosure.add h₁ (.const 1)) hk) (.const 2)
-  exact ⟨h₂, ComputabilityAndHeights.ComputableClosure.add (ComputabilityAndHeights.ComputableClosure.add (ComputabilityAndHeights.ComputableClosure.add (ComputabilityAndHeights.ComputableClosure.add h₁ (ComputabilityAndHeights.ComputableClosure.mul h₂ (by fun_prop))) h₂) hk) (.const 1)⟩
-
-theorem descent : Descent := by
-  intro e k
-  refine ⟨fun g N => (degree e (k g N) g N).factorial - 1, fun g N => bound e (size (k g N) g N),
-    fun he hk => ?_, fun C hC hK hT hD hE g N c hN h2 hI hH => ?_⟩
-  · obtain ⟨h₁, h₂⟩ := computable_size hk
-    have h₃ := (computable_bound he).comp h₂
-    have h₄ : Computable fun p : ℕ × ℕ => degree e (k p.1 p.2) p.1 p.2 :=
-      ComputabilityAndHeights.ComputableClosure.add (ComputabilityAndHeights.ComputableClosure.add h₃ (ComputabilityAndHeights.ComputableClosure.mul (ComputabilityAndHeights.ComputableClosure.mul h₁ (by fun_prop)) hk)) hk
-    exact ⟨ComputabilityAndHeights.ComputableClosure.sub (ComputabilityAndHeights.ComputableClosure.factorial h₄) (.const 1), h₃⟩
-  · exact thetaAt_of_dvd hC hK hT hD hE h2 hI (mul_ne_zero hN (Nat.succ_ne_zero _))
-      (by rw [Nat.sub_add_cancel (Nat.factorial_pos _)]) hH
-
 end ThetaBound

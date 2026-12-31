@@ -1,6 +1,9 @@
 import AbelianVarieties.ThetaFunctions.Algebraization.UniformizationDefs
-import AbelianVarieties.ThetaFunctions.Algebraization.LawPart02
-import AbelianVarieties.ThetaFunctions.Algebraization.PolynomialLemmas
+import AbelianVarieties.ThetaFunctions.Galois.PowerFixes
+import AbelianVarieties.ThetaFunctions.Algebraization.PolynomialContinuity
+import AbelianVarieties.ThetaFunctions.ThetaSeries.OsgoodLemma
+import AbelianVarieties.ThetaFunctions.FieldEmbeddings.FixedElements
+import AbelianVarieties.ThetaFunctions.Chow.Products
 import AbelianVarieties.ThetaFunctions.GeometricPoints.StructureMorphism
 
 namespace ThetaGeometricPoints.GeometricBaseChange

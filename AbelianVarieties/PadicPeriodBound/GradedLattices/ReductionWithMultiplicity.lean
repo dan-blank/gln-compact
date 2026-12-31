@@ -1,5 +1,6 @@
 import AbelianVarieties.PadicPeriodBound.GradedLattices.GradedDistanceUltraproducts
-import AbelianVarieties.PadicPeriodBound.HeightLimitLattices.AffineAction.AffineMaps
+import AbelianVarieties.PadicPeriodBound.HeightLimitLattices.PeriodBound.JetsAtTorsionPoints
+import AbelianVarieties.PadicPeriodBound.HeightLimitLattices.Cones.Basic
 
 open Filter Topology Matrix Fintype NumberField
 open scoped NNReal Kronecker

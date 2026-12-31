@@ -130,47 +130,6 @@ theorem map_add (ht : ∀ᶠ j in (s.U : Filter ℕ), Bd (c * F.η j) (t j)) (x 
     exact M.mono o (by linarith) (M'.gc₂ (M.ok_add (u b).1 (v b).1) o' (F.nn hc j) q (M.sup (M.admissible_comap _ _ o')
       (M'.gc₁ (u b).1 zero_le_one (F.nn hc j) q (M.inl _ (M.ok_map _ (u b).1)))
       (M'.gc₁ (v b).1 zero_le_one (F.nn hc j) q (M.inr _ (M.ok_map _ (v b).1))))))
-omit M' in
-theorem map_len (ht : ∀ᶠ j in (s.U : Filter ℕ), Bd (c * F.η j) (t j)) (x : Fm A k) :
-    LeUpToNullSequence s.U ((soft F M Ln).l (x.map M t)) ((soft F M Ln).l x) :=
-  ((soft F M Ln).mono ((soft F M Ln).inl _ (Fm.cst (Adm.bot M k)))).trans
-    (F.familySum_le_of_le_add_errorTerm ((x.sm.add (Adm.bot M k).sm).add k.sm) hc (zero_le_one.trans Ln.one_le) (by
-    filter_upwards [ht, x.ok] with j q u b
-    have := (abs_le.1 ((Ln.rank (u b).1 (M.ok_bot _) (s.r_pos j).le (F.nn hc j) q).trans (mul_le_mul_of_nonneg_left
-      (errorTerm_mono_right (F.nn hc j) (add_le_add (add_le_add (u b).2 le_rfl) le_rfl)) (zero_le_one.trans Ln.one_le)))).2
-    have p := Ln.nonneg (s.r j) (M.admissible_meet (s.r j) (u b).1 (M.admissible_comap (s.r j) (t j) (M.ok_bot _)))
-    rw [Ln.bot] at this
-    dsimp only [soft, Fm.add, Fm.map, Fm.cst]; linarith))
-open Classical in
-theorem act (hT : IsChainTopToBottom F Λ T) (ht : ∀ᶠ j in (s.U : Filter ℕ), Bd (c * F.η j) (t j) ∧ Bd (c * F.η j) (t' j) ∧ t' j * t j = 1)
-    (tT : Fm.R F (T.map M t) T) {X Y : Seq A k} (h : Adm X) (h' : Adm Y)
-    (hv : ∀ X, Adm X → val (Λ.cls fun j => (X j).map (t j)) = val (Λ.cls X)) {a b : ℝ}
-    (ta : Tendsto (fun j => (soft F M Ln).l (Fm.add M (gr M T (h.map M t)) (gr M T (h'.map M t))) j -
-      (soft F M Ln).l T.sh j) s.U (𝓝 a))
-    (tb : Tendsto (fun j => (soft F M Ln).l (Fm.add M (gr M T h) (gr M T h')) j - (soft F M Ln).l T.sh j) s.U (𝓝 b)) : a = b := by
-  have h₁ := ht.mono fun _ p => p.1
-  have mR := fun {x y : Fm A k} => map_R F M M' hc h₁ (x := x) (y := y)
-  have l₁ := map_len F M Ln hc h₁
-  have l₂ : ∀ x, LeUpToNullSequence s.U ((soft F M Ln).l x) ((soft F M Ln).l (x.map M t)) := fun x => ((soft F M Ln).mono (Fm.of M hc (d := 3) (by norm_num) (by
-    filter_upwards [ht] with j q b o _
-    have := (M'.mul (t' j) (s.r j) o (F.nn hc j) q.1).2
-    rw [q.2.2] at this
-    exact M.mono o (by linarith) (M.trans o zero_le_one (by linarith [F.nn hc j]) (M'.one _ o).2 this)))).trans
-      (map_len F M Ln hc (ht.mono fun _ p => p.2.1) (x.map M t))
-  have key : ∀ {X} (h : Adm X), (soft F M Ln).le ((gr M T h).map M t) (gr M T (h.map M t)) ∧
-      (soft F M Ln).le (gr M T (h.map M t)) ((gr M T h).map M t) := fun {X} h => by
-    have a : (soft F M Ln).le ((gr M T h).map M t) (gr M T (h.map M t)) := of_R ((soft F M Ln).trans (map_add F M M' hc h₁ _ _) ((soft F M Ln).sup
-      ((soft F M Ln).trans ((soft F M Ln).inf (x := Fm.cst (h.map M t)) (mR ((soft F M Ln).fst (Fm.cst h) T)) ((soft F M Ln).trans (mR ((soft F M Ln).snd (Fm.cst h) T)) tT)) ((soft F M Ln).inl _ _))
-      ((soft F M Ln).trans (y := T.sh) (Fm.R.sh tT) ((soft F M Ln).inr _ _))))
-    have t := gr_len F M Ln hT (h.map M t)
-    rw [hv X h] at t
-    exact ⟨a, a.rev (((le_of_to t).1.add (le_of_to (gr_len F M Ln hT h)).2).add (l₂ (gr M T h))).lin⟩
-  have g₁ := (((key h).2.trans (of_R (P := soft F M Ln) (mR ((soft F M Ln).inl _ (gr M T h'))))).sup
-    ((key h').2.trans (of_R (P := soft F M Ln) (mR ((soft F M Ln).inr (gr M T h) _))))).len.trans (l₁ _)
-  have g₂ := (l₂ _).trans ((of_R (P := soft F M Ln) (map_add F M M' hc h₁ _ _)).trans (((key h).1.left _).sup ((key h').1.right _))).len
-  change LeUpToNullSequence s.U ((soft F M Ln).l (Fm.add M _ _)) ((soft F M Ln).l (Fm.add M _ _)) at g₁ g₂
-  exact le_antisymm (LeUpToNullSequence.const (U := s.U) ((g₁.add (le_of_to ta).2).add (le_of_to tb).1).lin)
-    (LeUpToNullSequence.const (U := s.U) ((g₂.add (le_of_to ta).1).add (le_of_to tb).2).lin)
 end Pl
 
 end PeriodBoundGradedLattices

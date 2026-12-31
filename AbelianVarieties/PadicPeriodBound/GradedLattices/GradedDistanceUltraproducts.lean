@@ -87,22 +87,5 @@ theorem exists_gradedDist_ultralimit (hG : GrdLaws) (hJ : JoinProperty.{0, 0}) (
     exact (U'.tendsto_dist a₁ b₁).congr fun j => (gradedDist_eq_dist_of_join hJ _ _ _).symm
 end
 
-section
-variable {A : Arith} {G σ μ : Type} [Group G] [Fintype G] [Fintype σ] [Fintype μ] {π : G →* GG Name}
-variable [Nonempty σ] [Nonempty μ]
-def piV (A : Arith) (σ μ : Type) [Fintype σ] [Fintype μ] [Nonempty σ] [Nonempty μ] :
-    LengthPreservingMonotoneMap (FamT (weightAux μ) μ (Tm A.toLeveledPartitionPartyModel σ)) (Tm A.toLeveledPartitionPartyModel (σ × μ)) where
-  f := ⟨fun x _ => Sub.pi fun q => x q (), fun _ _ h _ => Sub.pi_mono fun q => h q ()⟩
-  hv x := by
-    rw [val_eq_inv_card_mul_length, FamT.val_def]
-    change _ * lg (Sub.pi fun q => x q () : A.M.Sub (σ × μ)) = _
-    simp only [length_pi₂, val_eq_inv_card_mul_length, weightAux, ← Finset.mul_sum, card_prod]
-    push_cast; ring
-  ht := funext fun _ => Sub.pi_top
-def emb (A : Arith) (σ μ : Type) [Fintype σ] [Fintype μ] [Nonempty σ] [Nonempty μ] :
-    LengthPreservingMonotoneMap (Tm A.toLeveledPartitionPartyModel σ) (Tm A.toLeveledPartitionPartyModel (σ × μ)) :=
-  (piV A σ μ).comp (diag (fun _ => μ) (fun _ => Tm A.toLeveledPartitionPartyModel σ) 0)
-end
-
 end Ov
 end PeriodBoundGradedLattices

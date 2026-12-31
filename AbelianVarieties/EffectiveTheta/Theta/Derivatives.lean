@@ -6,29 +6,6 @@ open AnalyticThetaSeries.K Matrix Complex Topology
 
 variable {ν : Type} [Fintype ν] [DecidableEq ν] {Ω : Matrix ν ν ℂ}
 
-theorem analyticOnNhd_jet {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E] {U : Set E}
-    (hU : IsOpen U) {W : E → Matrix ν ν ℂ} (hW : ∀ i j, DifferentiableOn ℂ (fun u => W u i j) U)
-    (h : ∀ u ∈ U, ((W u).map im).PosDef) (a : V ν) (j : Option ν) : AnalyticOnNhd ℂ (fun u => jet (W u) a j) U := by
-  simp only [jet_eq]
-  refine analytic_tsum hU (fun l => DifferentiableOn.const_mul (differentiable_ex.comp_differentiableOn ?_) _) fun u hu => ?_
-  · simp only [dotProduct, mulVec]
-    exact (DifferentiableOn.fun_sum fun i _ => DifferentiableOn.const_mul
-      (DifferentiableOn.fun_sum fun j _ => (hW i j).mul_const _) _).add_const _
-  · obtain ⟨ε, hε, K, hK⟩ := exists_term_bound (h u hu) a j.toList.length
-    obtain ⟨K', hK'⟩ := norm_moment_le a j.toList
-    have h1 : ∀ᶠ x in 𝓝 u, ∀ i j, ‖W x i j - W u i j‖ ≤ ε := by
-      simp only [Filter.eventually_all]
-      intro i j
-      filter_upwards [Metric.tendsto_nhds.1 ((hW i j).continuousOn.continuousAt (hU.mem_nhds hu)).tendsto ε hε]
-        with x hx using ((dist_eq_norm _ _).symm.trans_lt hx).le
-    refine ⟨fun l => |K'| * (K * Real.exp (-∑ i, |(l i : ℝ)|)), (summable_exp_neg_sum_abs₂.mul_left _).mul_left _, ?_⟩
-    filter_upwards [h1] with x hx l
-    have h2 : ‖j.elim 1 (shifted a l)‖ ≤ |K'| * Real.exp (j.toList.length * ∑ i, |(l i : ℝ)|) :=
-      (le_of_eq (by cases j <;> simp)).trans ((hK' l).trans (by gcongr; exact le_abs_self _))
-    rw [norm_mul]
-    exact (mul_le_mul_of_nonneg_right h2 (norm_nonneg _)).trans
-      ((mul_assoc _ _ _).trans_le (mul_le_mul_of_nonneg_left (hK _ hx l) (abs_nonneg _)))
-
 theorem hasDerivAt_tsum_ex {ι : Type} {c t : ι → ℂ} {u : ι → ℝ} {r : ℝ} (hr : 0 < r) (hu : Summable u)
     (hb : ∀ l, ∀ s ∈ Metric.ball (0 : ℂ) r, ‖ex (s * c l) * t l‖ ≤ u l) :
     HasDerivAt (fun s => ∑' l, ex (s * c l) * t l) (Real.pi * I * ∑' l, c l * t l) 0 := by

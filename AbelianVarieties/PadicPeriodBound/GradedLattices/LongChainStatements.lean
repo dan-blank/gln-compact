@@ -24,8 +24,6 @@ structure Long (D : Rd S s) (ρ : ℕ) where
   few : Tendsto (fun j => n j * S.H₀ j / (S.Pm j).card) S.U (𝓝 0)
 namespace Long
 variable {D : Rd S s} (Λ : Long D ρ)
-def lo (j b : ℕ) : Setoid (S.Ω j) := Setoid.ker fun ω k => (Λ.z j k ⬝ᵥ ω.1).val % (D.Nf j * Λ.l ^ b)
-def St (j : ℕ) : Set (S.G j) := {k | ∀ b, Setoid.comap (ResiduesAndBoxes.mv k.1) (Λ.lo j b) = Λ.lo j b}
 def Same (z : Rd.Fm S ρ) : Prop := D.Good z ∧ ∀ᶠ j in (S.U : Filter ℕ),
   Submodule.span (ZMod (S.N j)) (Set.range (z j)) = Submodule.span (ZMod (S.N j)) (Set.range (Λ.z j))
 open Classical in
@@ -57,15 +55,12 @@ structure Arena (A : Arith) (S : Setup R Kd) extends Pre S where
 namespace Arena
 variable (Ar : Arena A S)
 abbrev W := Ar.up.W
-abbrev io : Ar.Pl.Y → Ar.W.X := Ar.up.io
 abbrev Sight := Ar.X.reg.tower.Sight
 abbrev Lk (V : Ar.Sight) := Look Ar.toPre.src Ar.W Ar.up.io Ar.up.gr Ar.up.dW V
 variable {Ar} {V : Ar.Sight}
 def mat (V : Ar.Sight) (k : ∀ j, V.P j → S.G j) (h : S.AC) : V.Mat :=
   fun j p => kr ℂ (k j p) (S.τ j (h j).1 ⊗ₖ (1 : Matrix (Ar.X.μ j) (Ar.X.μ j) ℂ))
 def sub (Lk : Ar.Lk V) (k : ∀ j, V.P j → S.G j) (h : S.AC) : Lk.Y → Lk.Y := Lk.act (mat V k h)
-def both (Lk : Ar.Lk V) (h : S.IntegralAffineSequences) : Lk.Y → Lk.Y := sub Lk (fun j _ => dg h j) (cx h)
-def c (Lk : Ar.Lk V) (Y : S.Var) : Lk.Y := Lk.φ.fam fun _ => Ar.Pl.pt Y
 end Arena
 open Arena
 variable {Ar : Arena A S} {V : Ar.Sight}

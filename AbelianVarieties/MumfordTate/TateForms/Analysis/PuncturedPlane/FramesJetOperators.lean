@@ -27,10 +27,4 @@ structure Frame (Δ : Cusped K n) (F : Type) [Fintype F] [DecidableEq F] where
   N : Matrix F F ℤ
   φ_eq : ∀ w, 0 < w.im → ∃ v : Matrix F F ℂ, (∀ a b, At (φ a b) (Δ.κ w).1.1 (v a b)) ∧
     A (Δ.κ w) * v = (Δ.κ w).1.1 ^ e • (cz N * A (Δ.κ w))
-namespace Frame
-variable {Δ : Cusped K n} {F : Type} [Fintype F] [DecidableEq F] (Fr : Frame Δ F)
-def Φ (m : ℕ) : Matrix (F × Fin m) (F × Fin m) ℂ := toeplitzJetMatrix m (.of fun a b => tay fun y => Fr.A y a b)
-def Θ {m : ℕ} (D : ℕ) (c : ℕ → Matrix (Fin m) (Fin m) ℂ) : Matrix (F × Fin m) (F × Fin m) ℂ :=
-  ∑ j ∈ Finset.range D, Fr.φ.map (PowerSeries.coeff j) ⊗ₖ c j
-end Frame
 end MumfordTateTateForms.Q

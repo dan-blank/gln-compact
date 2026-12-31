@@ -1,6 +1,5 @@
 import AbelianVarieties.PadicPeriodBound.JetGap.Gap.CurvesWithNodes
 import AbelianVarieties.PadicPeriodBound.JetGap.Gap.LevelEstimates
-import AbcConjecture.Foundations.Places.HeightLaws
 import AbcConjecture.Foundations.Preliminaries.Filtrations.RiemannSums
 
 open Filter Topology Matrix Fintype MeasureTheory

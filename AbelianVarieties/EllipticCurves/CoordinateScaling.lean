@@ -21,11 +21,6 @@ lemma Scales.Δ (h : Scales u r s t V W) : u ^ 12 * W.Δ = V.Δ := by
   simp [WeierstrassCurve.Δ, b₂, b₄, b₆, b₈]
   ring
 
-lemma Scales.c₄ (h : Scales u r s t V W) : u ^ 4 * W.c₄ = V.c₄ := by
-  rw [h.eq, variableChange_c₄]
-  simp [WeierstrassCurve.c₄, b₂, b₄]
-  ring
-
 lemma Scales.b (h : Scales u r s t V W) :
     V.b₂ = u ^ 2 * W.b₂ - 12 * r ∧ V.b₄ = u ^ 4 * W.b₄ - r * u ^ 2 * W.b₂ + 6 * r ^ 2 ∧
     V.b₆ = u ^ 6 * W.b₆ - 2 * r * u ^ 4 * W.b₄ + r ^ 2 * u ^ 2 * W.b₂ - 4 * r ^ 3 ∧
@@ -74,12 +69,5 @@ lemma Scales.cancel {ς : A} (hς : ς ≠ 0) (h : Scales (ς * u) r s t
     mul_left_cancel₀ (pow_ne_zero 6 hς) (by linear_combination h₆)⟩
 
 end Laws
-
-def Frame (f : R →+* A) (π : R) (V : WeierstrassCurve R) (u r s t ξ ς h : A) : Prop :=
-  ς ^ 2 ∣ ξ ∧ ξ ∣ u ^ 2 ∧ ξ ∣ r ∧ ς ∣ s ∧ ξ * ς ∣ t ∧ ∃ i j k l m : ℕ,
-    (π ^ i ∣ V.a₁ ∧ π ^ j ∣ V.a₂ ∧ π ^ k ∣ V.a₃ ∧ π ^ l ∣ V.a₄ ∧ π ^ m ∣ V.a₆) ∧
-    (ς ∣ f π ^ i ∧ ς ^ 2 ∣ f π ^ j ∧ ξ * ς ∣ f π ^ k ∧ ξ * ς ^ 2 ∣ f π ^ l ∧ (ξ * ς) ^ 2 ∣ f π ^ m) ∧
-    (ξ * ς) ^ 2 * h = m * f V.a₆ + l * r * f V.a₄ + j * r ^ 2 * f V.a₂ - k * t * f V.a₃ -
-      i * r * t * f V.a₁
 
 end Map

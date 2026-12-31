@@ -24,11 +24,7 @@ namespace Frame
 
 variable (fr : Frame W)
 
-def om : AlgebraicClosure K := fr.e 1 - fr.e 0
-
 def lam : AlgebraicClosure K := (fr.e 2 - fr.e 0) / (fr.e 1 - fr.e 0)
-
-def X (x : AlgebraicClosure K) : AlgebraicClosure K := (x - fr.e 0) / fr.om
 
 def H : ℝ := hgt fr.lam + 1
 
@@ -45,20 +41,6 @@ instance TwoTorsionField.numberField {K : Type} [Field K] [NumberField K] (W : W
           to_finiteDimensional := Module.Finite.trans K (TwoTorsionField W) }
 
 end Frames
-
-section Places
-
-variable {F L : Type*} [Field F] [Field L] [CharZero F] [CharZero L]
-
-def EmbeddingCompositum₃ (ι τ : F →+* L) : IntermediateField ℚ L := ι.toRatAlgHom.fieldRange ⊔ τ.toRatAlgHom.fieldRange
-
-def EmbeddingCompositum₃.left (ι τ : F →+* L) : F →+* EmbeddingCompositum₃ ι τ :=
-  ι.codRestrict (EmbeddingCompositum₃ ι τ) (fun a => (le_sup_left : ι.toRatAlgHom.fieldRange ≤ EmbeddingCompositum₃ ι τ) ((AlgHom.mem_fieldRange).2 ⟨a, rfl⟩))
-
-def EmbeddingCompositum₃.right (ι τ : F →+* L) : F →+* EmbeddingCompositum₃ ι τ :=
-  τ.codRestrict (EmbeddingCompositum₃ ι τ) (fun a => (le_sup_right : τ.toRatAlgHom.fieldRange ≤ EmbeddingCompositum₃ ι τ) ((AlgHom.mem_fieldRange).2 ⟨a, rfl⟩))
-
-end Places
 
 end
 

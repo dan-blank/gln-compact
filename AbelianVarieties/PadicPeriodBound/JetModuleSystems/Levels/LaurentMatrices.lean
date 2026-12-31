@@ -49,8 +49,6 @@ def MonomialBoxLevel.only (a : MonomialBoxLevel b V) (E : Option V → Prop) : M
   pos j v := by split_ifs; exacts [a.pos j v, one_pos]
   small := a.small_of (fun j v => by split_ifs; exacts [a.pos j v, one_pos]) fun j v => by split_ifs; exacts [le_rfl, a.pos j v]
 def Fit (a a' : MonomialBoxLevel b V) : Prop := ∀ v, Tendsto (fun j => ((a.s j v * (a'.s j v / a.s j v) : ℕ) : ℝ) / a'.s j v) b.U (𝓝 1)
-def Times (p : ℕ → ℕ) (a a' : MonomialBoxLevel b V) : Prop := ∀ᶠ j in (b.U : Filter ℕ), ∀ v, a'.s j v = p j * a.s j v
-
 section
 variable {F k : ℕ → Type} [∀ j, Field (F j)] [∀ j, Field (k j)] {W : ∀ j, LeveledPartitionPartyModel (F j)} {ι κ μ : ExponentialSizeIndexSets b}
 abbrev LaurentMatrixFamily (V : Type) (k : ℕ → Type) [∀ j, Field (k j)] (κ ι : ExponentialSizeIndexSets b) := Mat (fun j => LL V (k j)) κ ι

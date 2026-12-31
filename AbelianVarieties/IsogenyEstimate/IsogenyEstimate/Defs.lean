@@ -34,35 +34,6 @@ variable {l : ℂ} (Λ : Lat l)
 
 def N : ℕ := Λ.M.det.natAbs
 
-def blk (i : Fin 4) : PeriodPair := if (i : ℕ) < 2 then Λ.L1 else Λ.L2
-
-def fc (i : Fin 4) : ℂ[X] := shiftedWeierstrassCubic (Λ.blk i) (a2 l)
-
-def xz (i : Fin 4) (z : ℂ) : ℂ := PeriodPair.weierstrassP (Λ.blk i) z - a2 l / 3
-
-def yz (i : Fin 4) (z : ℂ) : ℂ := PeriodPair.derivWeierstrassP (Λ.blk i) z / 2
-
-def psi (z : Fin 4 → ℂ) : Fin 8 → ℂ :=
-  Fin.addCases (m := 4) (n := 4) (fun i => Λ.xz i (z i)) (fun i => Λ.yz i (z i))
-
-end Lat
-
-abbrev Pol : Type := MvPolynomial (Fin 8) ℂ
-
-def xv (i : Fin 4) : Pol := MvPolynomial.X (Fin.castAdd 4 i)
-
-def yv (i : Fin 4) : Pol := MvPolynomial.X (Fin.natAdd 4 i)
-
-namespace Lat
-
-variable {l : ℂ} (Λ : Lat l)
-
-def dI (i : Fin 4) : Derivation ℂ Pol Pol :=
-  (2 * yv i) • MvPolynomial.pderiv (Fin.castAdd 4 i) +
-    (Polynomial.aeval (xv i) (Polynomial.derivative (Λ.fc i))) • MvPolynomial.pderiv (Fin.natAdd 4 i)
-
-def dv (v : Fin 4 → ℂ) : Derivation ℂ Pol Pol := ∑ i, v i • Λ.dI i
-
 end Lat
 
 end

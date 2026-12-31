@@ -36,9 +36,6 @@ lemma Reach.mono {i j k l m i' j' k' l' m' : ℕ} (h : Reach π V i j k l m) (hi
 lemma Depth.mono {e e' : ℕ} (h : Depth π V e) (he : e' ≤ e) : Depth π V e' := by
   apply Reach.mono h <;> omega
 
-lemma Star.mono {n n' : ℕ} (h : Star π V n) (hn : n' ≤ n) : Star π V n' := by
-  apply Reach.mono h <;> omega
-
 lemma reach_smul {i j k l m : ℕ} (γ : VariableChange R) :
     Reach π (γ • V) i j k l m ↔ Reach π V i j k l m :=
   ⟨fun ⟨δ, h⟩ => ⟨δ * γ, mul_smul δ γ V ▸ h⟩,
@@ -50,16 +47,6 @@ lemma isType_smul {T} (γ : VariableChange R) : IsType π (γ • V) T ↔ IsTyp
 
 lemma IsType.not_depth {T} (h : IsType π V T) : ¬Depth π V 12 := fun h' =>
   h.2.1 (h'.mono (by cases T <;> simp [Kodaira.depth]))
-
-lemma IsType.unique {T T'} (h : IsType π V T) (h' : IsType π V T') : T = T' := by
-  have key {p : ℕ → Prop} (hp : ∀ {a b}, p a → b ≤ a → p b) {a b} (ha : p a ∧ ¬p (a + 1))
-      (hb : p b ∧ ¬p (b + 1)) : a = b :=
-    le_antisymm (not_lt.1 fun h => hb.2 (hp ha.1 h)) (not_lt.1 fun h => ha.2 (hp hb.1 h))
-  have e := key Depth.mono ⟨h.1, h.2.1⟩ ⟨h'.1, h'.2.1⟩
-  cases T <;> cases T' <;> simp only [Kodaira.depth, reduceCtorEq] at e ⊢ <;> try omega
-  · exact congrArg _ (key (p := (π ^ · ∣ V.Δ)) (fun h l => (pow_dvd_pow π l).trans h)
-      ((h.2.2 _).1 rfl) ((h'.2.2 _).1 rfl))
-  · exact congrArg _ (key Star.mono ((h.2.2 _).2 rfl) ((h'.2.2 _).2 rfl))
 
 theorem exists_smul_of_not_depth (hπ : Irreducible π) {V' : WeierstrassCurve R}
     (h : ¬Depth π V 12) (h' : ¬Depth π V' 12) {γ : VariableChange K}

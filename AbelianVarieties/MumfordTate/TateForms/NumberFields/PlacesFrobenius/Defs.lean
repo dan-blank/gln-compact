@@ -47,7 +47,4 @@ variable {Δ} in
 def Fil.Div (F : Fil K n) {v q C} (φ : Phi Δ v q C) : Prop := ∀ σ, Frob q v σ → ∀ j, ∑ b, F.h b < j →
   (∀ a b, v ((φ.φ.top j * F.β.map σ) a b) ≤ (q : ℝ)⁻¹ ^ F.h b) ∧ v (φ.φ.top j).det = (q : ℝ)⁻¹ ^ ∑ b, F.h b
 
-def ser (k : ℕ) : PowerSeries ℂ := .mk fun j => j ^ k * ((j.centralBinom : ℂ) ^ 4 / 256 ^ j)
-def val (k : ℕ) (x : ℂ) : ℂ := ∑' j, PowerSeries.coeff j (ser k) * x ^ j
-
 end MumfordTateTateForms.T

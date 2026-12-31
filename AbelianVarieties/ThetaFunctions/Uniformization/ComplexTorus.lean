@@ -4,10 +4,9 @@ import AbelianVarieties.ThetaFunctions.Polarisation.Basis
 import AbelianVarieties.ThetaFunctions.Polarisation.ConjugateAdditionLaws
 import AbelianVarieties.ThetaFunctions.Polarisation.LocalHolomorphy
 import AbelianVarieties.ThetaFunctions.Polarisation.Law
-import AbelianVarieties.ThetaFunctions.Polarisation.Riemann
+import AbelianVarieties.ThetaFunctions.Polarisation.GlobalTheta
 import AbelianVarieties.ThetaFunctions.Polarisation.SiegelTheorem
 import AbelianVarieties.ThetaFunctions.ConjugateTorus.Defs
-import AbelianVarieties.ThetaFunctions.ConjugateTorus.Lemmas
 import AbelianVarieties.ThetaFunctions.Exponential.Lattice
 import AbelianVarieties.ThetaFunctions.GeometricPoints.FixedField
 import AbelianVarieties.ThetaFunctions.Uniformization.Defs
@@ -185,19 +184,6 @@ theorem Tr.onto (h : Tr A Ω j) : Function.Surjective j := fun y => by
   obtain ⟨x, rfl⟩ := hu.surj y
   exact ⟨P.symm (N⁻¹ *ᵥ x), by rw [hj, ← hP, P.apply_symm_apply, mulVec_mulVec,
     mul_nonsing_inv _ (Ne.isUnit N0), one_mulVec]⟩
-
-theorem exists_tr (A : AbVar K) (e : Qb →+* ℂ) (h : ThetaGeometricPoints.dim A = g) :
-    ∃ (Ω : _) (j : V (Fin g) →+ Cx A e), Tr A Ω j := by
-  subst h
-  obtain ⟨c⟩ := expExists K A
-  obtain ⟨u, hu⟩ := c.exp (e.comp (algebraMap K Qb))
-  have k := expLattice _ _ _ _ _ _ hu
-  obtain ⟨H, h1, h2⟩ := riemann hu k
-  obtain ⟨Ω, N, m, -, s, n0, m0, k1, k2, -⟩ := J.exists_symplectic_period_matrix k h1 h2
-  obtain ⟨P, hP⟩ := s.exists_equiv
-  rw [← hP] at k1 k2
-  exact ⟨Ω, (u.comp N.mulVecLin.toAddMonoidHom).comp P.toLinearEquiv.toAddMonoidHom, rfl, s,
-    ⟨k1, m, m0, k2⟩, _, c.t, u, N, hu, n0, fun a => by rw [← hP]; rfl⟩
 
 end ThetaUniformization.UniformizationLemmas
 

@@ -30,7 +30,4 @@ def IsFrob {p : ℕ} [Fact p.Prime] (e : Qb →+* PadicAlgCl p) (q : ℕ) (g : R
 def InertAbove (m : ℕ) (g : RingAut Qb) : Prop :=
   ∃ (p : ℕ) (_ : Fact p.Prime) (e : Qb →+* PadicAlgCl p), m < p ∧ IsFrob e 1 g
 
-def IsOpenIn {k : Fld} (N : Subgroup (Gal k)) : Prop :=
-  ∃ S : Finset Qb, ∀ g : Gal k, (∀ z ∈ S, g.1 z = z) → g ∈ N
-
 end Five

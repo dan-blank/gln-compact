@@ -31,10 +31,6 @@ abbrev Variety.Points (A : Variety F) (i : F →+* Ω) : Type :=
 
 end
 
-noncomputable def _root_.Abc.Galois.restrict {k M : AlgNumberField} (h : k ≤ M) :
-    AbsGalois M →* AbsGalois k :=
-  Subgroup.inclusion fun _ hg z hz => hg z (h hz)
-
 end Abc.AbelianVariety
 
 end

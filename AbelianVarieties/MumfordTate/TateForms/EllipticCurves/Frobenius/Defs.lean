@@ -10,7 +10,6 @@ variable {S : Type} [CommRing S] (a b : ℤ)
   x : S
   y : S
   u : S
-def P3.map {S S' : Type} (f : S → S') (c : P3 S) : P3 S' := ⟨f c.x, f c.y, f c.u⟩
 end
 
 variable (a b : ℤ) (p : ℕ) [Fact p.Prime]

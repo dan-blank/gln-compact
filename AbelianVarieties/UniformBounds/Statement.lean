@@ -7,8 +7,6 @@ namespace AbelianUniformBounds
 open AbelianTheorem CategoryTheory AlgebraicGeometry MonObj NumberField Module
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
-abbrev DoubledSquareMatrix₂ (g : ℕ) (R : Type) := Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) R
-
 section
 variable {F : Type} [Field F] (i : F →+* Algebraic) (G H : Grp (Over (Spec (.of F))))
 
@@ -39,8 +37,6 @@ def OnTorsion (n : ℕ) (φ : Geo A → Geo B) : Prop := ∀ P Q, P ^ n = 1 → 
 
 def IsCM (x : Algebraic) : Prop := ∃ y, ∀ e : Algebraic →+* ℂ, e y = starRingEnd ℂ (e x)
 
-def IsogenyBounds : Prop := Near (algebraMap K Algebraic) A.toGrp B.toGrp X ∧ Near (RingHom.id _) (bar A) (bar B) X
-
 def Tate : Prop := ∃ N, 0 < N ∧ N ≤ X ∧ ∀ n ≠ 0, ∀ φ : Geo A → Geo B, OnTorsion n φ →
   (∀ s P, P ^ n = 1 → φ (act s P) = act s (φ P)) →
     ∃ f : A.toGrp ⟶ B.toGrp, ∀ P : Geo A, P ^ n = 1 → P ≫ f.hom.hom = φ P ^ N
@@ -60,21 +56,5 @@ def TorsionOverCMCompositum : Prop :=
 def Constrained : Prop := A.dimension ≠ 0 → ∀ l : ℕ, l.Prime →
   (∀ s : Algebraic ≃ₐ[K] Algebraic, (∀ ζ, IsOfFinOrder ζ → s ζ = ζ) →
     ∃ k, ∀ P : Geo A, P ^ l = 1 → act (s ^ l ^ k) P = P) → l ≤ X
-
-def ColemanConjecture : Prop := ∀ g d, ∃ S : Finset (Subring (DoubledSquareMatrix₂ g ℤ)), S.card ≤ bound g d ∧ (∀ R ∈ S, Order (bound g d) R) ∧
-  ∀ (K : Ground) [NumberField K] (A : AbelianVariety K), finrank ℚ K ≤ d → A.dimension = g →
-    (∃ R ∈ S, IsEnd (bar A) R) ∧ ∃ R ∈ S, IsEnd A.toGrp R
-
-def MumfordTate : Prop := ∀ g d, ∃ S : Finset (LieSubalgebra ℚ (DoubledSquareMatrix₂ g ℚ) × DoubledSquareMatrix₂ g ℤ), S.card ≤ bound g d ∧
-  (∀ x ∈ S, Datum (bound g d) x) ∧
-  ∀ (K : Ground) [NumberField K] (A : AbelianVariety K), finrank ℚ K ≤ d → A.dimension = g → ∀ σ,
-    (∃ Λ, A.IsPeriods σ Λ) ∧ ∀ Λ, A.IsPeriods σ Λ → ∃ P j E, IsBasis Λ P j ∧ Riemann j E ∧ (hodge j, E) ∈ S
-
-def Galois : Prop := ∀ g d (K : Ground) [NumberField K] (A B : AbelianVariety K), finrank ℚ K ≤ d → A.dimension ≤ g →
-  B.dimension ≤ g → IsogenyBounds (bound g d) A B ∧ Tate (bound g d) A B ∧ Subgroups (bound g d) A ∧ Image (bound g d) A ∧
-    TorsionOverCMCompositum (bound g d) A ∧ Constrained (bound g d) A
-
-def Words : Prop := (∀ ζ, IsOfFinOrder ζ → IsCM ζ) ∧ ∀ (F : Ground) [NumberField F],
-  IsTotallyReal F ∨ IsCMField F → ∀ x ∈ F, IsCM x
 
 end AbelianUniformBounds

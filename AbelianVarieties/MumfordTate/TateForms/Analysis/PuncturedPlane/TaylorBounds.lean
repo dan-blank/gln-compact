@@ -1,4 +1,6 @@
-import AbelianVarieties.MumfordTate.TateForms.Analysis.PuncturedPlane.Cusps
+import AbelianVarieties.MumfordTate.TateForms.Analysis.PuncturedPlane.FramesJetOperators
+import AbelianVarieties.MumfordTate.TateForms.Analysis.RiemannSurfaces.CuspedSurface
+import AbelianVarieties.MumfordTate.TateForms.Topology.UniversalCover.Sheets
 
 open Matrix Topology Filter Complex Metric Polynomial
 open scoped Kronecker
@@ -51,26 +53,4 @@ theorem puncturedPlane_locallyPathConnected : LocallyPathConnectedSpace (Pl S) :
 
 attribute [local instance] puncturedPlane_pathConnected puncturedPlane_locallyPathConnected
 
-theorem HolomorphicAtOnCover.holomorphicAtOnCover_of_analyticAt {g : ℂ → ℂ} {y : UniversalCover₂ x} (h : AnalyticAt ℂ g y.1.1) : HolomorphicAtOnCover (fun y => g y.1.1) y :=
-  ⟨g, h, Eventually.of_forall fun _ => rfl⟩
-theorem HolomorphicAtOnCover.congr {f g : UniversalCover₂ x → ℂ} {y} (h : HolomorphicAtOnCover f y) (e : g =ᶠ[𝓝 y] f) : HolomorphicAtOnCover g y := by
-  obtain ⟨G, hG, hf⟩ := h
-  exact ⟨G, hG, (e.and hf).mono fun _ k => k.1.trans k.2⟩
-theorem HolomorphicAtOnCover.add {f g : UniversalCover₂ x → ℂ} {y} (h : HolomorphicAtOnCover f y) (k : HolomorphicAtOnCover g y) : HolomorphicAtOnCover (fun y => f y + g y) y := by
-  obtain ⟨G, hG, hf⟩ := h; obtain ⟨H, hH, hg⟩ := k
-  exact ⟨fun z => G z + H z, hG.add hH, (hf.and hg).mono fun _ e => by simp only [e.1, e.2]⟩
-theorem HolomorphicAtOnCover.sub {f g : UniversalCover₂ x → ℂ} {y} (h : HolomorphicAtOnCover f y) (k : HolomorphicAtOnCover g y) : HolomorphicAtOnCover (fun y => f y - g y) y := by
-  obtain ⟨G, hG, hf⟩ := h; obtain ⟨H, hH, hg⟩ := k
-  exact ⟨fun z => G z - H z, hG.sub hH, (hf.and hg).mono fun _ e => by simp only [e.1, e.2]⟩
-theorem HolomorphicAtOnCover.mul {f g : UniversalCover₂ x → ℂ} {y} (h : HolomorphicAtOnCover f y) (k : HolomorphicAtOnCover g y) : HolomorphicAtOnCover (fun y => f y * g y) y := by
-  obtain ⟨G, hG, hf⟩ := h; obtain ⟨H, hH, hg⟩ := k
-  exact ⟨fun z => G z * H z, hG.mul hH, (hf.and hg).mono fun _ e => by simp only [e.1, e.2]⟩
-theorem HolomorphicAtOnCover.sum {ι : Type} (J : Finset ι) {f : ι → UniversalCover₂ x → ℂ} {y} (h : ∀ i ∈ J, HolomorphicAtOnCover (f i) y) :
-    HolomorphicAtOnCover (fun y => ∑ i ∈ J, f i y) y := by
-  classical
-  induction J using Finset.induction_on with
-  | empty => simpa using HolomorphicAtOnCover.holomorphicAtOnCover_of_analyticAt (g := fun _ => (0 : ℂ)) (y := y) analyticAt_const
-  | @insert i J hi ih =>
-    simp only [Finset.sum_insert hi]
-    exact (h i (Finset.mem_insert_self i J)).add (ih fun j hj => h j (Finset.mem_insert_of_mem hj))
 end MumfordTateTateForms.Q

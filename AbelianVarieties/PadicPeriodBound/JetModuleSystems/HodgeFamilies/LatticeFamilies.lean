@@ -131,8 +131,6 @@ structure Phi (p C : ℕ) where
     Δ.M * aeval (v · ^ p) Δ.De * u' = 1 → ∀ a,
     ∑ b, (line v (φ j a b) : PowerSeries S) * .mk (fun i => if p ∣ i then Δ.fm (v · ^ p) u' b (i / p) else 0) =
       (line v (Δ.s ^ (C * p * j)) : PowerSeries S) * .mk (Δ.fm v u a)
-def Crys : Prop := ∃ C, ∀ p, C < p → p.Prime → Nonempty (Δ.Phi p C)
-
 variable {Δ} {l p C : ℕ}
 def tm (p j : ℕ) (a : Option (Fin m) → ℤ) : R m →+* ℤ := eval (a · ^ p ^ j)
 def Tower.Split (T : Δ.Tower l) (F : Δ.Phi p C) (a : Option (Fin m) → ℤ) : Prop :=

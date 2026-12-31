@@ -1,5 +1,4 @@
 import AbelianVarieties.PadicPeriodBound.ConeSystems.LetterStatements
-import AbelianVarieties.MumfordTate.TateForms.NumberFields.PrimeSets.ThinSets
 import AbelianVarieties.MumfordTate.TateForms.NumberFields.PrimeSets.Selection
 import AbelianVarieties.MumfordTate.TateForms.NumberFields.PrimeSets.Unramified
 

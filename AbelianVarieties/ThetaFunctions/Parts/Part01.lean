@@ -1,10 +1,5 @@
 import AbelianVarieties.ThetaFunctions.Assembly.Lemmas
 import AbelianVarieties.ThetaFunctions.GeometricPoints.AlgebraicMapDefs
-import AbelianVarieties.ThetaFunctions.Exponential.DifferentialsBaseChange
-import AbelianVarieties.ThetaFunctions.FieldEmbeddings.CountableSubfield
-import AbelianVarieties.ThetaFunctions.FieldEmbeddings.ComplexEmbedding
-import AbelianVarieties.ThetaFunctions.GeometricPoints.ConjugateExponentialStatement
-import AbelianVarieties.ThetaFunctions.Exponential.Conjugate
 import AbelianVarieties.ThetaFunctions.GeometricPoints.BaseChangeMorphism
 import AbelianVarieties.ThetaFunctions.Computability.Primes
 import AbelianVarieties.ThetaFunctions.GeometricPoints.Defs

@@ -1,4 +1,4 @@
-import AbelianVarieties.MumfordTate.TateForms.AutomorphicForms.ModularLambda.SeriesInverses
+import AbelianVarieties.MumfordTate.TateForms.AutomorphicForms.ModularLambda.SeriesTails
 
 open Matrix Topology Filter Complex
 open UpperHalfPlane hiding I

@@ -32,6 +32,4 @@ def Alg (w B κ β l L : ℕ) (p : ρ) (F : MvPolynomial (CentreVariables m B) �
     aeval x F - ∑ j ∈ Finset.range n, eval₂ ι (fun ν => x (.inl (some ν))) (S.f p j) * d ^ (j + 1) * x (.inl none) ^ j ∈ 𝔪 ^ w
 end Ser
 
-def JetProperty : Prop := ∀ (w m : ℕ) (ρ : Type) (S : Ser m ρ) p y v, ‖y‖ < S.R → ‖v‖ < 2 → ∃ J, S.Jet w p y v J
-
 end MumfordTateTateForms.AS

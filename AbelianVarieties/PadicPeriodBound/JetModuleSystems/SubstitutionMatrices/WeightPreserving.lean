@@ -74,20 +74,5 @@ theorem aff_map (f : R →+* R') (g : ℕ → Matrix σ σ R) (a p) :
     (g := (aff w (fun l => (g l).map f) fun l e => f (a l e)).toRingHom.comp (MvPolynomial.map f)) (by simp) (by simp [aff])) p
 end
 variable {m n k l : ℕ} {Δ : Fam m n k} {A : Arith} {T : Δ.Tower l} {x : UniversalCover₂ Δ.x} {R R' : Type} [CommRing R] [CommRing R']
-section
-variable {J : ℕ} (h h' : BlockAffineMaps n J R)
-theorem big_mul : big (h * h') = big h * big h' := by simp [big, ← mul_kronecker_mul]
-theorem big_one : big (1 : BlockAffineMaps n J R) = 1 := one_kronecker_one
-theorem big_b : (fun e : Le n J × Co J => (h * h').b e.1 e.2) = big h *ᵥ (fun e => h'.b e.1 e.2) + fun e => h.b e.1 e.2 := by
-  ext e; simp [big, mulVec, dotProduct, mul_apply, Fintype.sum_prod_type (f := fun y : Le n J × Co J => _), one_apply]
-theorem big_map (f : R →+* R') : big (Aff.map f h) = (big h).map f := by
-  ext y z; simp [big, Aff.map, one_apply, apply_ite f]
-end
-namespace Cx
-variable {c : Cx A T x} (v : Win c.F) (j : ℕ)
-theorem tauM_mul (h h' : BlockAffineMaps n (c.J j) (Wt v j R)) : tauM v j (h * h') = tauM v j h' * tauM v j h := by
-  simp only [tauM, ← substMatrix_comp (weightPreserving_wittAffine _ _), tau_comp, big_mul, big_b]
-theorem tauM_one : tauM v j (1 : BlockAffineMaps n (c.J j) (Wt v j R)) = 1 := (congrArg (matP _ _) (by rw [big_one]; exact tau_one)).trans substMatrix_id
-end Cx
 
 end JetModuleSystems.S

@@ -44,11 +44,6 @@ theorem iso_map_finsetBoxSum {X Y : Type} [MetricSpace X] [Hadamard X] [HCone X]
 namespace Cx
 variable (c : Cx A T x)
 variable {c} {ι : ExponentialSizeIndexSets c.b} {H : ℕ → ℕ}
-theorem IsContextWindow.sc {v} (h : c.IsContextWindow v) : U.IsLogPrimeScale c.b (fun j => (v j).p) c.lg := ⟨c.tendsto_logScale_atTop₂, 2, by
-  filter_upwards [h, c.Q_top.eventually_ge_atTop 7] with j h a
-  have h := (mem_pr4.1 h).1
-  refine ⟨a.trans h.1, (Real.log_le_log (Nat.cast_pos.2 (v j).p.2.pos) (?_ : _ ≤ (c.Q j : ℝ) ^ 2)).trans_eq (by simp [lg])⟩
-  exact_mod_cast h.2.trans (by nlinarith)⟩
 theorem sc_mul {t : ℝ} (h : 0 < t) (r : ℝ) : U.sc t * r = r / √t := by
   rw [U.sc, NNReal.coe_inv, Real.coe_sqrt, Real.coe_toNNReal _ h.le, inv_mul_eq_div]
 end Cx

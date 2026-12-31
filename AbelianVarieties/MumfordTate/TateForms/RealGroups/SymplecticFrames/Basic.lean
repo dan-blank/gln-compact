@@ -12,14 +12,6 @@ attribute [-simp] Fin.natAdd_eq_addNat
 
 variable {T T' T'' : Mat ℂ (g + g)} {s s' : Mat ℝ (g + g)} {Ω : Mat ℂ g}
 theorem Sim.refl (T : Mat ℂ (g + g)) : Sim T T := ⟨1, isUnit_one, by rw [Matrix.one_mul]⟩
-theorem Sim.symm (h : Sim T T') : Sim T' T := by
-  obtain ⟨A, hA, e⟩ := h
-  refine ⟨A⁻¹, isUnit_nonsing_inv_iff.mpr hA, ?_⟩
-  rw [e, ← Matrix.mul_assoc, nonsing_inv_mul _ ((isUnit_iff_isUnit_det A).mp hA), Matrix.one_mul]
-theorem Sim.trans (h : Sim T T') (h' : Sim T' T'') : Sim T T'' := by
-  obtain ⟨A, hA, e⟩ := h
-  obtain ⟨A', hA', e'⟩ := h'
-  exact ⟨A * A', hA.mul hA', by rw [e, e', Matrix.mul_assoc]⟩
 theorem Sim.mul_right (h : Sim T T') (R) : Sim (T * R) (T' * R) := by
   obtain ⟨A, hA, e⟩ := h
   refine ⟨A, hA, ?_⟩
