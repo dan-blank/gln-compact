@@ -1,7 +1,7 @@
 
 > [!WARNING]
 > **Work in progress: the newest commits are not fully compiled yet.**
-> They remove code that our tools consider unused, and merge duplicates. A full compile with Lean 4.34.1 is running. It may show that a few declarations are still needed; these will be restored in follow-up commits. The statements of the main theorems in `Challenge.lean` are unchanged.
+> They remove code that our tools consider unused, and merge duplicates. A full compile with Lean 4.34.1 is still to come. It may show that a few declarations are still needed; these will be restored in follow-up commits. The statements of the main theorems in `Challenge.lean` are unchanged.
 > To use the state from before these commits, take [`ec580892f`](https://github.com/dan-blank/gln-compact/tree/ec580892ff9b222f2777914647dccde668fc3b7a).
 
 ---
