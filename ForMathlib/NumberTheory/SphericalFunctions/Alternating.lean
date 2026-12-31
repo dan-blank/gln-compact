@@ -9,13 +9,6 @@ namespace Science.SphericalFunctions
 
 variable {A B : Type*} [CommRing A] [CommRing B] {n m : ℕ}
 
-theorem prod_X_pow_eq_monomial_equiv {σ : Type*} [Fintype σ] (ν : σ → ℕ) :
-    (∏ i, X i ^ ν i : MvPolynomial σ A) = monomial (Finsupp.equivFunOnFinite.symm ν) 1 := by
-  rw [prod_X_pow]
-  congr 2
-  ext
-  exact Finsupp.indicator_of_mem (mem_univ _) _
-
 theorem alt_add (f g : MvPolynomial (Fin n) A) : alt (f + g) = alt f + alt g := by
   simp [alt, sum_add_distrib]
 

@@ -1,4 +1,4 @@
-import ForMathlib.Complex.Levi.Basic
+import ForMathlib.Compatibility02.Lemmas
 
 open Filter Topology InnerProductSpace
 
@@ -14,8 +14,5 @@ structure PlurisubharmonicAt (w : E → EReal) (z : E) : Prop where
   upperSemicontinuousAt : UpperSemicontinuousAt w z
   ne_top : w z ≠ ⊤
   laplacianGE : ∀ γ : ℂ → E, AnalyticAt ℂ γ 0 → γ 0 = z → LaplacianGE (w ∘ γ) 0
-
-def PlurisubharmonicOn (w : E → EReal) (U : Set E) : Prop :=
-  ∀ z ∈ U, PlurisubharmonicAt w z
 
 end SeveralVariables

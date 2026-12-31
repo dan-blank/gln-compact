@@ -66,41 +66,6 @@ theorem eval_single (k : ℤ) (c s : ℂ) : eval (HahnSeries.single k c) s = c *
 theorem eval_zero_right (f : ℂ⸨X⸩) : f.eval 0 = f.coeff 0 := by
   rw [eval, tsum_eq_single 0 fun n hn ↦ by simp [zero_zpow n hn], zpow_zero, mul_one]
 
-theorem eval_mul (hf : f ∈ convergent r) (hg : g ∈ convergent r) (hs : s ∈ ball 0 r \ {0}) :
-    (f * g).eval s = f.eval s * g.eval s :=
-  (hasSum_coeff_mul_mul_zpow hs.2 (hasSum_eval hf hs) (hasSum_eval hg hs)).tsum_eq
-
-def evalHom (hs : s ∈ ball 0 r \ {0}) : convergent r →ₐ[ℂ] ℂ where
-  toFun f := f.1.eval s
-  map_one' := by simpa using eval_single 0 1 s
-  map_mul' f g := eval_mul f.2 g.2 hs
-  map_zero' := by simp [eval]
-  map_add' f g := by simpa [eval, add_mul] using (f.2 s hs).tsum_add (g.2 s hs)
-  commutes' c := by simp [algebraMap_apply]
-
-open AddCircle MeasureTheory in
-theorem norm_coeff_mul_le {M : ℝ} (le : ∀ w ∈ sphere (0 : ℂ) ‖s‖,
-    ∃ a, HasSum (fun n : ℤ ↦ f.coeff n * w ^ n) a ∧ ‖a‖ ≤ M) (n : ℤ) : ‖f.coeff n * s ^ n‖ ≤ M := by
-  let a (m : ℤ) := f.coeff m * s ^ m
-  choose g sum bound using fun u : AddCircle (1 : ℝ) ↦ le (s * fourier 1 u) (by simp)
-  let term (m : ℤ) (u : AddCircle (1 : ℝ)) := fourier (-n) u • a m • fourier m u
-  have pointwise (u) : ∑' m, term m u = fourier (-n) u • g u := by
-    simpa [term, a, mul_zpow, mul_assoc, toCircle_zsmul] using
-      ((sum u).const_smul (fourier (-n) u)).tsum_eq
-  have integrable (m) : Integrable (term m) haarAddCircle :=
-    Continuous.integrable_of_hasCompactSupport (by fun_prop) (.of_compactSpace _)
-  have termwise := hasSum_integral_of_summable_integral_norm integrable
-    (by simpa [term, a] using (sum 0).summable.norm)
-  have orthonormal (m) : ∫ u, term m u ∂haarAddCircle = if m = n then a n else 0 := by
-    refine (fourierCoeff.const_smul _ (a m) n).trans ?_
-    simp +contextual [fourierCoeff_fourier, Pi.single_apply, eq_comm]
-  simp only [pointwise, orthonormal] at termwise
-  calc ‖a n‖ = ‖∫ u, fourier (-n) u • g u ∂haarAddCircle‖ := by
-        rw [termwise.unique (hasSum_ite_eq n _)]
-    _ ≤ M * haarAddCircle.real univ :=
-        norm_integral_le_of_norm_le_const (.of_forall fun u ↦ by simpa using bound u)
-    _ = M := by simp
-
 theorem differentiableAt_eval_and_hasSum_deriv (hf : f ∈ convergent r) (hs : s ∈ ball 0 r \ {0}) :
     DifferentiableAt ℂ f.eval s ∧
       HasSum (fun n : ℤ ↦ (derivative ℂ f).coeff n * s ^ n) (deriv f.eval s) := by
@@ -135,11 +100,6 @@ theorem hasDerivAt_eval (hf : f ∈ convergent r) (hs : s ∈ ball 0 r \ {0}) :
     HasDerivAt f.eval ((derivative ℂ f).eval s) s := by
   obtain ⟨differentiable, termwise⟩ := differentiableAt_eval_and_hasSum_deriv hf hs
   exact differentiable.hasDerivAt.congr_deriv termwise.tsum_eq.symm
-
-theorem analyticOnNhd_eval (hf : f ∈ convergent r) : AnalyticOnNhd ℂ f.eval (ball 0 r \ {0}) :=
-  DifferentiableOn.analyticOnNhd (fun _ hs ↦
-    (differentiableAt_eval_and_hasSum_deriv hf hs).1.differentiableWithinAt)
-    (isOpen_ball.sdiff isClosed_singleton)
 
 theorem differentiableOn_eval_of_coeff_neg_eq_zero (hf : f ∈ convergent r)
     (coeff_neg : ∀ n < 0, f.coeff n = 0) :

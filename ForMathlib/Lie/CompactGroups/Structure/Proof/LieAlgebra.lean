@@ -14,26 +14,6 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 variable {G n : Type*} [Group G] [Fintype n] [DecidableEq n] {σ : G →* Matrix n n ℝ} {H S : Subgroup G}
   {X B : Matrix n n ℝ}
 
-theorem lieAlgebra_mono (h : H ≤ S) : lieAlgebra σ H ≤ lieAlgebra σ S :=
-  LieSubalgebra.lieSpan_mono fun _ hX t => Submonoid.monotone_map (f := σ) h (hX t)
-
-theorem exp_map_conj (g : G) (X : Matrix n n ℝ) : exp (σ g * X * σ g⁻¹) = σ g * exp X * σ g⁻¹ :=
-  Matrix.exp_units_conj (σ.toHomUnits g) X
-
-theorem map_inv_eq_exp {g : G} (h : σ g = exp X) : σ g⁻¹ = exp (-X) := by
-  rw [Matrix.exp_neg, ← h]
-  exact (Matrix.inv_eq_left_inv (by rw [← map_mul, inv_mul_cancel, map_one])).symm
-
-theorem map_inv_conj (g : G) (X : Matrix n n ℝ) : σ g⁻¹ * (σ g * X * σ g⁻¹) * σ g⁻¹⁻¹ = X := by
-  simp only [mul_assoc, ← mul_assoc (σ g⁻¹) (σ g), ← map_mul, inv_mul_cancel, mul_inv_cancel, map_one, one_mul, mul_one]
-
-theorem map_conj_inv (g : G) (X : Matrix n n ℝ) : σ g * (σ g⁻¹ * X * σ g⁻¹⁻¹) * σ g⁻¹ = X := by
-  simpa using map_inv_conj (σ := σ) g⁻¹ X
-
-theorem commute_map_conj (g : G) (h : Commute X B) : Commute (σ g * X * σ g⁻¹) (σ g * B * σ g⁻¹) := by
-  simp only [Commute, SemiconjBy, mul_assoc, ← mul_assoc (σ g⁻¹) (σ g), ← map_mul, inv_mul_cancel, map_one, one_mul]
-  rw [← mul_assoc X, h.eq, mul_assoc]
-
 theorem exists_orthogonal_representation {G A : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [CompactSpace G] [Ring A] [Algebra ℝ A] [FiniteDimensional ℝ A] [TopologicalSpace A] [IsTopologicalAddGroup A]
     [ContinuousSMul ℝ A] [T2Space A] (ρ : G →* A) (hρ : Continuous ρ) (inj : Function.Injective ρ) :
@@ -66,47 +46,11 @@ theorem mem_lieAlgebra (closed : IsClosed (H : Set G)) :
 theorem exists_map_eq_exp (closed : IsClosed (H : Set G)) (hX : X ∈ lieAlgebra σ H) : ∃ g ∈ H, σ g = exp X := by
   simpa using (mem_lieAlgebra hσ closed).1 hX 1
 
-theorem conj_mem_lieAlgebra (hH : IsClosed (H : Set G)) (hS : IsClosed (S : Set G)) {g : G}
-    (h : ∀ x ∈ H, g * x * g⁻¹ ∈ S) (hX : X ∈ lieAlgebra σ H) : σ g * X * σ g⁻¹ ∈ lieAlgebra σ S :=
-  (mem_lieAlgebra hσ hS).2 fun t => by
-    obtain ⟨x, hx, e⟩ := (mem_lieAlgebra hσ hH).1 hX t
-    exact ⟨_, h x hx, by rw [← smul_mul_assoc, ← mul_smul_comm, exp_map_conj, ← e, map_mul, map_mul]⟩
-
-open scoped Matrix.Norms.Operator in
-theorem commute_of_mem_lieAlgebra (closed : IsClosed (H : Set G)) (h : ∀ g ∈ H, Commute (σ g) B)
-    (hX : X ∈ lieAlgebra σ H) : Commute X B := by
-  have d := hasDerivAt_exp_smul_const (𝕂 := ℝ) X 0
-  simpa [commute_iff_eq] using (d.mul_const B).unique ((d.const_mul B).congr_of_eventuallyEq (.of_forall fun t => by
-    obtain ⟨g, hg, e⟩ := (mem_lieAlgebra hσ closed).1 hX t
-    exact (e ▸ h g hg : Commute (exp (t • X)) B).eq))
-
-theorem commute_of_isMulCommutative (closed : IsClosed (H : Set G)) [IsMulCommutative H] (hX : X ∈ lieAlgebra σ H)
-    (hB : B ∈ lieAlgebra σ H) : Commute X B :=
-  commute_of_mem_lieAlgebra hσ closed (fun _ hg => (commute_of_mem_lieAlgebra hσ closed
-    (fun _ hh => Commute.map (setLike_mul_comm hh hg) σ) hB).symm) hX
-
-theorem transpose_eq_neg_of_mem_lieAlgebra (orth : ∀ g, σ g ∈ Matrix.orthogonalGroup n ℝ) (hX : X ∈ lieAlgebra σ H) :
-    Xᵀ = -X :=
-  transpose_eq_neg fun t => let ⟨g, _, e⟩ := (mem_lieAlgebra hσ (by simp)).1 (lieAlgebra_mono le_top hX) t; e ▸ orth g
-
 variable [IsTopologicalGroup G]
-
-theorem exists_exp_eq_of_mem (closed : IsClosed (H : Set G)) (connected : IsPreconnected (H : Set G)) {g : G}
-    (hg : g ∈ H) : ∃ X ∈ lieAlgebra σ H, exp X = σ g := by
-  have : CompactSpace H := isCompact_iff_compactSpace.1 closed.isCompact
-  have : PreconnectedSpace H := Subtype.preconnectedSpace connected
-  obtain ⟨X, hX, e⟩ := exists_exp_eq_map (σ.comp H.subtype) (hσ.comp continuous_subtype_val) ⟨g, hg⟩
-  exact ⟨X, (mem_lieAlgebra hσ closed).2 fun t => let ⟨x, hx⟩ := hX t; ⟨x, x.2, hx⟩, e⟩
 
 variable (inj : Function.Injective σ)
 
 include inj
-
-theorem le_of_lieAlgebra_le (hH : IsClosed (H : Set G)) (connected : IsPreconnected (H : Set G))
-    (hS : IsClosed (S : Set G)) (h : lieAlgebra σ H ≤ lieAlgebra σ S) : H ≤ S := fun g hg => by
-  obtain ⟨X, hX, e⟩ := exists_exp_eq_of_mem hσ hH connected hg
-  obtain ⟨x, hx, e'⟩ := exists_map_eq_exp hσ hS (h hX)
-  exact inj (e'.trans e) ▸ hx
 
 omit [IsTopologicalGroup G] in
 theorem mem_connectedComponentIn (closed : IsClosed (H : Set G)) (hX : X ∈ lieAlgebra σ H) {g : G} (e : σ g = exp X) :
@@ -127,30 +71,5 @@ theorem isOpen_subgroupOf (hH : IsClosed (H : Set G)) (hS : IsClosed (S : Set G)
   obtain ⟨X, hX, -, e⟩ := hg ⟨g, g.2, rfl⟩
   obtain ⟨x, hx, e'⟩ := exists_map_eq_exp hσ hS (h (LieSubalgebra.subset_lieSpan hX))
   exact show g.1 ∈ S from inj (e'.trans e) ▸ hx
-
-theorem exists_isMulCommutative {𝔞 : Submodule ℝ (Matrix n n ℝ)} (le : ∀ X ∈ 𝔞, X ∈ lieAlgebra σ ⊤)
-    (comm : ∀ X ∈ 𝔞, ∀ Y ∈ 𝔞, Commute X Y) : ∃ T : Subgroup G,
-      (IsClosed (T : Set G) ∧ IsConnected (T : Set G) ∧ IsMulCommutative T) ∧ ∀ X ∈ 𝔞, X ∈ lieAlgebra σ T := by
-  have emb := hσ.isClosedEmbedding inj
-  have := emb.t2Space
-  let S : Subgroup G :=
-    { carrier := σ ⁻¹' (exp '' 𝔞)
-      one_mem' := ⟨0, zero_mem _, by simp⟩
-      mul_mem' := fun ⟨X, hX, a⟩ ⟨Y, hY, b⟩ =>
-        ⟨X + Y, add_mem hX hY, by rw [Matrix.exp_add_of_commute _ _ (comm X hX Y hY), a, b, map_mul]⟩
-      inv_mem' := fun ⟨X, hX, a⟩ => ⟨-X, neg_mem hX, (map_inv_eq_exp a.symm).symm⟩ }
-  have abelian : ∀ g ∈ closure (S : Set G), ∀ h ∈ closure (S : Set G), g * h = h * g :=
-    eqOn_closure₂ (fun _ ⟨X, hX, a⟩ _ ⟨Y, hY, b⟩ => inj (by
-      rw [map_mul, map_mul, ← a, ← b]
-      exact (comm X hX Y hY).exp.eq)) continuous_mul (continuous_mul.comp continuous_swap)
-  refine ⟨S.topologicalClosure, ⟨S.isClosed_topologicalClosure, IsConnected.closure ⟨⟨1, S.one_mem⟩, ?_⟩,
-    ⟨⟨fun a b => Subtype.ext (abelian _ a.2 _ b.2)⟩⟩⟩,
-    fun X hX => (mem_lieAlgebra hσ S.isClosed_topologicalClosure).2 fun t => ?_⟩
-  · refine (𝔞.convex.isPreconnected.image _ continuous_exp_matrix.continuousOn).preimage_of_isClosedMap inj
-      emb.isClosedMap ?_
-    rintro _ ⟨X, hX, rfl⟩
-    exact (exists_map_eq_exp hσ (by simp) (le X hX)).imp fun _ h => h.2
-  · obtain ⟨g, -, e⟩ := exists_map_eq_exp hσ (by simp) (le _ (𝔞.smul_mem t hX))
-    exact ⟨g, S.le_topologicalClosure ⟨_, 𝔞.smul_mem t hX, e.symm⟩, e⟩
 
 end Science.CompactGroups

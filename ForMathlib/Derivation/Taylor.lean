@@ -37,24 +37,6 @@ abbrev jets (δ : ι → Derivation R A A) (S : Set A) (m : ℕ) : Set A := {a |
 
 variable {δ : ι → Derivation R A A} {S : Set A}
 
-theorem monotone_jets : Monotone (jets δ S) := monotone_nat_of_le_succ fun m a ha ↦ by
-  induction ha with
-  | base m ha => exact .base _ ha
-  | deriv j _ ih => exact ih.deriv j
-
-theorem jets_singleton_map {R' B : Type*} [CommRing R'] [CommRing B] [Algebra R' B]
-    {δ' : ι → Derivation R' B B} (f : A → B) (commutes : ∀ j a, δ' j (f a) = f (δ j a)) (a : A)
-    (m : ℕ) : jets δ' {f a} m = f '' jets δ {a} m := by
-  refine subset_antisymm (fun b hb ↦ ?_) (Set.image_subset_iff.2 fun b hb ↦ ?_)
-  · induction hb with
-    | base m hb => exact ⟨a, .base m rfl, hb.symm⟩
-    | deriv j _ ih =>
-      obtain ⟨b, hb, rfl⟩ := ih
-      exact ⟨_, hb.deriv j, (commutes j b).symm⟩
-  · induction hb with
-    | base m hb => exact .base m (congrArg f hb)
-    | deriv j _ ih => simpa [commutes] using ih.deriv j
-
 end Word
 
 variable {K R ι : Type*} [CommRing K] [CommRing R] [Algebra K R]
@@ -66,12 +48,6 @@ noncomputable def multiIterate (α : ι →₀ ℕ) : Module.End K R := iterateW
 @[simp]
 theorem multiIterate_zero : multiIterate D 0 = 1 := by
   simp [multiIterate, iterateWord]
-
-variable {D} in
-theorem map_multiIterate {f : R →+* R} (comm : ∀ j a, f (D j a) = D j (f a)) (α : ι →₀ ℕ) (r : R) :
-    f (multiIterate D α r) = multiIterate D α (f r) := by
-  unfold multiIterate
-  induction α.toMultiset.toList <;> simp [*]
 
 variable {D} in
 theorem IsCommuting.multiIterate_add_single (hD : IsCommuting D) (α : ι →₀ ℕ) (j : ι) (r : R) :
@@ -148,12 +124,6 @@ theorem IsCommuting.taylor_one (hD : IsCommuting D) : taylor D ev 1 = 1 := by
   · simp [hD.pderiv_taylor]
   · simp [constantCoeff_taylor]
 
-theorem IsCommuting.taylor_eq_C_add_X [DecidableEq ι] (hD : IsCommuting D) {t : R} {j : ι}
-    (dual : ∀ k, D k t = if k = j then 1 else 0) : taylor D ev t = .C (ev t) + .X j := by
-  have := IsAddTorsionFree.of_module_rat E
-  refine MvPowerSeries.pderiv.ext (fun k ↦ ?_) (by simp [constantCoeff_taylor])
-  by_cases eq : k = j <;> simp [hD.pderiv_taylor, dual, eq, hD.taylor_one, MvPowerSeries.pderiv_X]
-
 noncomputable def IsCommuting.taylorHom (hD : IsCommuting D) : R →ₐ[K] MvPowerSeries ι E :=
   .ofLinearMap (taylor D ev) (hD.taylor_one ev) (hD.taylor_mul ev)
 
@@ -172,22 +142,9 @@ theorem coeff_taylorSeries (n : ℕ) (r : R) : (δ.taylorSeries ψ r).coeff n = 
   refine (coeff_taylor (fun _ : Unit ↦ δ) ψ r (.single () n)).trans ?_
   simp [multiIterate, iterateWord, pow_apply_eq_iterate, div_eq_mul_inv]
 
-theorem coeff_single_taylor {ι : Type*} [Fintype ι] (D : ι → Derivation K R R) (i m r) :
-    (taylor D ψ r).coeff (.single i m) = ((D i).taylorSeries ψ r).coeff m := by
-  classical
-  have word : (Finsupp.single i m).toMultiset.toList = .replicate m i :=
-    List.perm_replicate.1 (Multiset.coe_eq_coe.1 (by simp [Multiset.nsmul_singleton]; rfl))
-  simp [coeff_taylor, coeff_taylorSeries, multiIterate, iterateWord, word, pow_apply_eq_iterate,
-    div_eq_mul_inv, Finsupp.single_apply, apply_ite Nat.factorial, -Finsupp.toMultiset_single]
-
 @[simp]
 theorem constantCoeff_taylorSeries (r : R) : (δ.taylorSeries ψ r).constantCoeff = ψ r := by
   simpa using δ.coeff_taylorSeries ψ 0 r
-
-theorem derivative_taylorSeries (r : R) : CompatibilityTheory.PowerSeries.derivative _ (δ.taylorSeries ψ r) =
-    δ.taylorSeries ψ (δ r) :=
-  PowerSeries.ext
-    fun n ↦ by simp [PowerSeries.coeff_derivative, coeff_taylorSeries, Nat.factorial_succ, field]
 
 end One
 

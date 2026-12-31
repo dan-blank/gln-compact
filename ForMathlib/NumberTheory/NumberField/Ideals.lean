@@ -29,9 +29,6 @@ theorem isCoprime_span_of_sub_mem {x y : 𝓞 K} {m : Ideal (𝓞 K)} (h : x - y
   have e : y * z - 1 = (x * z - 1) - z * (x - y) := by ring
   rw [e]; exact m.sub_mem hz (m.mul_mem_left z h)
 
-theorem eq_top_of_isCoprime_bot {m : Ideal (𝓞 K)} (h : IsCoprime (⊥ : Ideal (𝓞 K)) m) : m = ⊤ := by
-  simpa [Ideal.isCoprime_iff_sup_eq] using h
-
 theorem isCoprime_ideal_top (J : Ideal (𝓞 K)) : IsCoprime J (⊤ : Ideal (𝓞 K)) :=
   Ideal.one_eq_top (R := 𝓞 K) ▸ isCoprime_one_right
 
@@ -53,72 +50,6 @@ theorem exists_span_eq_mul_isCoprime {I : Ideal (𝓞 K)} (hI : I ≠ ⊥) {n : 
   rw [Ideal.span_singleton_zero] at ha
   rw [sup_bot_eq] at ha
   exact ht (mul_left_cancel₀ hI (ha.trans (Ideal.mul_top I).symm))
-
-theorem exists_sub_mem_isCoprime {n : Ideal (𝓞 K)} {x : 𝓞 K} (hx : IsCoprime (Ideal.span {x}) n)
-    {C : Ideal (𝓞 K)} (hC : C ≠ ⊥) :
-    ∃ y, y ≠ 0 ∧ y - x ∈ n ∧ IsCoprime (Ideal.span {y}) C := by
-  let S : Finset (Ideal (𝓞 K)) :=
-    (C.finite_factors hC).toFinset.image HeightOneSpectrum.asIdeal
-  have hS : ∀ P ∈ S, P.IsPrime := by
-    intro P hP
-    obtain ⟨v, -, rfl⟩ := Finset.mem_image.1 hP
-    exact v.isPrime
-  have hmax : ∀ P ∈ S, P.IsMaximal := by
-    intro P hP
-    obtain ⟨v, -, rfl⟩ := Finset.mem_image.1 hP
-    exact v.isMaximal
-  let A := n ⊓ (S.filter (fun P => x ∉ P)).inf id
-  have hA : ¬ ((A : Set (𝓞 K)) ⊆ ⋃ P ∈ (↑(S.filter (fun P => x ∈ P)) : Set (Ideal (𝓞 K))),
-      ((id P : Ideal (𝓞 K)) : Set (𝓞 K))) := by
-    intro h
-    obtain ⟨P, hP, hle⟩ := (Ideal.subset_union_prime (f := id) ⊥ ⊥
-      (fun i hi _ _ => hS i (Finset.mem_filter.1 hi).1)).1 h
-    obtain ⟨hPS, hxP⟩ := Finset.mem_filter.1 hP
-    rcases (hS P hPS).inf_le.1 hle with h | h
-    · exact (hS P hPS).ne_top (top_le_iff.1 ((Ideal.isCoprime_iff_sup_eq.1 hx).symm.le.trans
-        (sup_le ((Ideal.span_singleton_le_iff_mem P).2 hxP) h)))
-    · obtain ⟨Q, hQ, hQP⟩ := (hS P hPS).inf_le'.1 h
-      obtain ⟨hQS, hxQ⟩ := Finset.mem_filter.1 hQ
-      have e : Q = P := (hmax Q hQS).eq_of_le (hS P hPS).ne_top hQP
-      exact hxQ (e ▸ hxP)
-  obtain ⟨t, htA, ht⟩ := Set.not_subset.1 hA
-  have hcop : IsCoprime (Ideal.span {x + t}) C := by
-    rw [Ideal.isCoprime_iff_sup_eq]
-    by_contra H
-    obtain ⟨P, hP, hle⟩ := Ideal.exists_le_maximal _ H
-    have hCP : C ≤ P := le_sup_right.trans hle
-    have hy : x + t ∈ P := (Ideal.span_singleton_le_iff_mem P).1 (le_sup_left.trans hle)
-    let v : HeightOneSpectrum (𝓞 K) := ⟨P, hP.isPrime, fun e => hC (le_bot_iff.1 (e ▸ hCP))⟩
-    have hPS : P ∈ S := Finset.mem_image.2 ⟨v, by simpa [v] using Ideal.dvd_iff_le.2 hCP, rfl⟩
-    by_cases hxP : x ∈ P
-    · apply ht
-      simp only [Set.mem_iUnion]
-      exact ⟨P, by simp [hPS, hxP], by simpa using P.sub_mem hy hxP⟩
-    · have htP : t ∈ P := Finset.inf_le (f := id) (Finset.mem_filter.2 ⟨hPS, hxP⟩) htA.2
-      exact hxP (by simpa using P.sub_mem hy htP)
-  by_cases h0 : x + t = 0
-  · have hn : x ∈ n := by
-      have e : x = -t := eq_neg_of_add_eq_zero_left h0
-      rw [e]; exact n.neg_mem htA.1
-    have : n = ⊤ := eq_top_of_isCoprime_bot (by
-      simpa using isCoprime_span_of_sub_mem (y := 0) (by simpa using hn) hx)
-    exact ⟨1, one_ne_zero, by simp [this], by simp [Ideal.isCoprime_iff_sup_eq]⟩
-  · exact ⟨x + t, h0, by simpa using htA.1, hcop⟩
-
-theorem isCoprime_map_ringEquiv_iff (f : 𝓞 K ≃+* 𝓞 K) (I J : Ideal (𝓞 K)) :
-    IsCoprime (I.map f) (J.map f) ↔ IsCoprime I J := by
-  simp only [Ideal.isCoprime_iff_sup_eq, ← Ideal.map_sup]
-  constructor
-  · intro h
-    have := congrArg (Ideal.comap f) h
-    rwa [Ideal.comap_map_of_bijective f f.bijective, Ideal.comap_top] at this
-  · intro h
-    rw [h, Ideal.map_top]
-
-theorem absNorm_map_ringEquiv (f : 𝓞 K ≃+* 𝓞 K) (I : Ideal (𝓞 K)) :
-    Ideal.absNorm (I.map f) = Ideal.absNorm I := by
-  simp only [Ideal.absNorm_apply, Submodule.cardQuot_apply]
-  exact (Nat.card_congr (Ideal.quotientEquiv I (I.map f) f rfl).toEquiv).symm
 
 theorem absNorm_pos_of_ne_bot {J : Ideal (𝓞 K)} (hJ : J ≠ ⊥) : 0 < Ideal.absNorm J :=
   Nat.pos_of_ne_zero fun h => hJ (Ideal.absNorm_eq_zero_iff.mp h)

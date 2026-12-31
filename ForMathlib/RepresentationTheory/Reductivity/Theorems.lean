@@ -145,13 +145,4 @@ theorem Semisimple.tprod (hπ : π.IsSemisimpleRepresentation) (hρ : ρ.IsSemis
 
 variable {m : Type*} [Fintype m] [DecidableEq m]
 
-theorem semisimple_kronPow {σ : G →* Matrix m m k} (h : (ofMatrix σ).IsSemisimpleRepresentation) (r : ℕ) :
-    (ofMatrix (kronPow σ r)).IsSemisimpleRepresentation :=
-  semisimple_of_hasCoeffsIn h (hasCoeffsIn_ofMatrix (kronPow_mem (entry_mem σ) r))
-
-theorem semisimple_kronPow_conjMatrix {σ : G →* Matrix m m k} (h : (ofMatrix σ).IsSemisimpleRepresentation)
-    (r : ℕ) : (ofMatrix (kronPow (conjMatrix σ) r)).IsSemisimpleRepresentation :=
-  semisimple_of_hasCoeffsIn h (hasCoeffsIn_ofMatrix (kronPow_mem
-    (fun i j => mul_mem (entry_mem σ i.1 j.1) (comp_inv_mem (entry_mem σ j.2 i.2))) r))
-
 end Science.ChevalleyTensorSemisimple

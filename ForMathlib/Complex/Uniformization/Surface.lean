@@ -1,5 +1,4 @@
-import ForMathlib.Complex.Holomorphic.Montel
-import ForMathlib.Topology.ProperCovering
+import ForMathlib.Topology.Ultralimit
 later_mathlib
 
 open Complex Filter Set Topology

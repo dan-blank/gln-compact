@@ -26,21 +26,6 @@ def composite (φ : PlaceOver k K S) (w : ValuationSubring L) : ValuationSubring
 
 variable {φ : PlaceOver k K S} {w : ValuationSubring L} {a : K}
 
-theorem mem_composite :
-    a ∈ φ.composite w ↔ a ∈ φ.ring ∧ algebraMap S L (φ.toSpecialization a) ∈ w := Iff.rfl
-
-theorem valuation_composite_lt_one_iff (ha : a ∈ φ.ring) :
-    (φ.composite w).valuation a < 1 ↔ w.valuation (algebraMap S L (φ.toSpecialization a)) < 1 := by
-  simp only [← ValuationSubring.mem_nonunits_iff, ValuationSubring.mem_nonunits_iff_or]
-  obtain zero | ne := eq_or_ne (φ.toSpecialization a) 0
-  ·
-    have nonunit : a = 0 ∨ a⁻¹ ∉ φ.ring :=
-      φ.ring.mem_nonunits_iff_or.1 ((φ.toSpecialization_eq_zero_iff ha).1 zero)
-    exact iff_of_true (nonunit.imp_right (mt And.left)) (by simp [zero])
-  ·
-    have a_ne : a ≠ 0 := fun zero ↦ by simp [zero] at ne
-    simp [mem_composite, a_ne, ne, φ.inv_mem ne, φ.toSpecialization.map_inv ha (φ.inv_mem ne)]
-
 end FunctionField.PlaceOver
 
 noncomputable section
@@ -65,22 +50,8 @@ def reduce (f : K) : ResidueField V := V.place.toSpecialization f
 
 @[simp] theorem reduce_coe (a : V) : V.reduce a = residue V a := dif_pos a.2
 
-theorem reduce_of_notMem {f : K} (hf : f ∉ V) : V.reduce f = 0 := dif_neg hf
-
 variable (U : ValuationSubring (ResidueField V)) {f : K}
 
 def composite : ValuationSubring K := V.place.composite U
-
-theorem mem_composite_iff : f ∈ V.composite U ↔ f ∈ V ∧ V.reduce f ∈ U := Iff.rfl
-
-theorem composite_le : V.composite U ≤ V := fun _ ↦ And.left
-
-theorem coe_mem_composite_iff (a : V) : (a : K) ∈ V.composite U ↔ residue V a ∈ U := by
-  simp [mem_composite_iff]
-
-theorem valuation_composite_lt_one_iff :
-    (V.composite U).valuation f < 1 ↔ f ∈ V ∧ U.valuation (V.reduce f) < 1 :=
-  (and_iff_right_of_imp fun lt ↦ V.composite_le U (mem_of_valuation_le_one _ f lt.le)).symm.trans
-    (and_congr_right V.place.valuation_composite_lt_one_iff)
 
 end ValuationSubring

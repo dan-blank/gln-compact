@@ -49,24 +49,4 @@ theorem exists_character_extend_of_isCyclic {G H Q : Type} [Group G] [Group H] [
     exact mul_mul_mul_comm _ _ _ _
   · simpa using hwd (p (f h)).1 h (p (f h)).2 0 (by simpa using hp (f h))
 
-theorem exists_character_extend_of_commGroup {H G : Type} [CommGroup H] [CommGroup G] (i : H →* G)
-    (hi : Function.Injective i) (g : H →* ℂˣ) : ∃ φ : G →* ℂˣ, φ.comp i = g := by
-  have hsurj : ∀ {n : ℤ}, n ≠ 0 → Function.Surjective fun a : Additive ℂˣ => n • a := by
-    intro n hn a
-    obtain ⟨z, hz⟩ := IsAlgClosed.exists_pow_nat_eq ((a.toMul : ℂˣ) : ℂ) (Int.natAbs_pos.mpr hn)
-    have hz0 : z ≠ 0 := fun h => (a.toMul : ℂˣ).ne_zero (by rw [← hz, h, zero_pow (Int.natAbs_pos.mpr hn).ne'])
-    have hp : Units.mk0 z hz0 ^ n.natAbs = a.toMul := Units.ext (by simpa using hz)
-    rcases Int.natAbs_eq n with h | h
-    · exact ⟨Additive.ofMul (Units.mk0 z hz0), by
-        show Additive.ofMul (Units.mk0 z hz0 ^ n) = a
-        rw [h, zpow_natCast, hp]; rfl⟩
-    · exact ⟨Additive.ofMul (Units.mk0 z hz0)⁻¹, by
-        show Additive.ofMul ((Units.mk0 z hz0)⁻¹ ^ n) = a
-        rw [h, zpow_neg, zpow_natCast, inv_pow, inv_inv, hp]; rfl⟩
-  let _ : DivisibleBy (Additive ℂˣ) ℤ := divisibleByOfSMulRightSurj _ _ hsurj
-  obtain ⟨φ, hφ⟩ := (Module.Baer.of_divisible (Additive ℂˣ)).extension_property_addMonoidHom
-    i.toAdditive hi g.toAdditive
-  exact ⟨MonoidHom.toAdditive.symm φ,
-    MonoidHom.toAdditive.injective (hφ ▸ rfl)⟩
-
 end GroupIndex

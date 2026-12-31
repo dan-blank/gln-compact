@@ -3,19 +3,6 @@ import ForMathlib.CommutativeAlgebra.IntegralExtension.Conjugate
 open IntermediateField Module MulAction Polynomial
 open scoped Topology
 
-theorem Normal.exists_algEquiv_comp_eq (k : Type*) {E L : Type*} [Field k] [Field E] [Field L]
-    [Algebra k E] [Normal k E] (ι ι' : E →+* L)
-    (agree : ι'.comp (algebraMap k E) = ι.comp (algebraMap k E)) :
-    ∃ τ : E ≃ₐ[k] E, ∀ x, ι (τ x) = ι' x := by
-  algebraize [ι, ι.comp (algebraMap k E)]
-  let φ : E →ₐ[k] L := ⟨ι', RingHom.congr_fun agree⟩
-  exact ⟨φ.restrictNormal' E, φ.restrictNormal_commutes E⟩
-
-theorem Normal.exists_algEquiv_restrict {k E L : Type*} [Field k] [Field E] [Field L]
-    [Algebra k E] [Algebra k L] [Normal k E] (ι : E →ₐ[k] L) (σ : L ≃ₐ[k] L) :
-    ∃ τ : E ≃ₐ[k] E, ∀ x, ι (τ x) = σ (ι x) :=
-  Normal.exists_algEquiv_comp_eq k (ι : E →+* L) (σ.toAlgHom.comp ι) (by ext; simp)
-
 section Artin
 
 variable {k F G ι : Type*} [Field k] [Field F] [Algebra k F] [Group G] [MulSemiringAction G F]
@@ -95,36 +82,3 @@ theorem finrank_adjoin_le_card_of_forall_smul_mem {x : ι → F} {S : Finset (ι
 end IntermediateField
 
 end Artin
-
-section Correspondence
-
-variable {k F : Type*} [Field k] [Field F] [Algebra k F]
-
-theorem IsIntegral.eventually_algEquiv_apply_eq {x : F} (hx : IsIntegral k x) :
-    ∀ᶠ σ : Gal(F/k) in 𝓝 1, σ x = x :=
-  (krullTopology_mem_nhds_one_iff k F _).mpr
-    ⟨.adjoin k {x}, IntermediateField.adjoin.finiteDimensional hx,
-      fun _ hσ => hσ ⟨x, IntermediateField.mem_adjoin_simple_self k x⟩⟩
-
-theorem AlgEquiv.finiteIndex_of_isOpen [Algebra.IsInvariant k F Gal(F/k)] {H : Subgroup Gal(F/k)}
-    (isOpen : IsOpen (H : Set Gal(F/k))) : H.FiniteIndex := by
-  obtain ⟨E, _, le⟩ := (krullTopology_mem_nhds_one_iff k F _).1 (isOpen.mem_nhds H.one_mem)
-  have : E.fixingSubgroup.FiniteIndex :=
-    ⟨(finrank_pos.trans_eq (E.finrank_eq_index_fixingSubgroup Gal(F/k))).ne'⟩
-  exact Subgroup.finiteIndex_of_le le
-
-theorem IntermediateField.fixingSubgroup_fixedField_of_isOpen [CharZero k] {H : Subgroup Gal(F/k)}
-    (isOpen : IsOpen (H : Set Gal(F/k))) : (fixedField H).fixingSubgroup = H := by
-  obtain ⟨E, _, le⟩ := (krullTopology_mem_nhds_one_iff k F _).1 (isOpen.mem_nhds H.one_mem)
-  obtain ⟨a, generates : k⟮a⟯ = ⊤⟩ := Field.exists_primitive_element k E
-  have integral : IsIntegral k a.1 := isIntegral_iff.1 (.of_finite k a)
-  rw [← lift_top k E, ← generates, lift_adjoin_simple] at le
-  refine ((le_fixedField_iff_le_fixingSubgroup _ _).1 le_rfl).antisymm' fun σ hσ ↦ ?_
-  obtain ⟨h, eq : σ a = h.1 a⟩ := RingHom.exists_apply_eq_apply_smul (f := .id F) (f' := σ)
-    (fun c fixed ↦ hσ ⟨c, fixed⟩) (integral.finite_orbit H)
-  have fixes : ∀ x ∈ k⟮a.1⟯, (h.1⁻¹ * σ) • x = x :=
-    (forall_mem_adjoin_smul_eq_self_iff k _).2 (by simpa using h.1.symm_apply_eq.2 eq)
-  have quotient_mem : h.1⁻¹ * σ ∈ H := le fun x ↦ fixes x x.2
-  simpa using H.mul_mem h.2 quotient_mem
-
-end Correspondence

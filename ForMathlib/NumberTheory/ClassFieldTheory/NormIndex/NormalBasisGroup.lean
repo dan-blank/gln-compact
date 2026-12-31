@@ -111,10 +111,6 @@ def NormalBasisData.unitGroup (h : NormalBasisData S ε θ d f) : Subgroup Lˣ w
       linear_combination (((d : L) ^ 3 * f) ^ 2 * l) ^ 2 * hw1
 
 omit [IsGalois K L] in
-theorem NormalBasisData.mem_unitGroup (h : NormalBasisData S ε θ d f) (x : Lˣ) :
-    x ∈ h.unitGroup ↔ ∃ l ∈ coordLattice S ε, (x : L) = 1 + ((d : L) ^ 3 * f) ^ 2 * l := Iff.rfl
-
-omit [IsGalois K L] in
 theorem NormalBasisData.map_mem_unitGroup (h : NormalBasisData S ε θ d f) (τ : Gal(L/K)) {x : Lˣ} (hx : x ∈ h.unitGroup) :
     Units.map (τ : L →* L) x ∈ h.unitGroup := by
   obtain ⟨l, hl, hx⟩ := hx

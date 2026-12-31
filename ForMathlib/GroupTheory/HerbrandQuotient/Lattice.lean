@@ -124,10 +124,6 @@ theorem finite_ker_and_discrete_range {A V : Type} [CommGroup A] [NormedAddCommG
 def rangeSubmodule {A : Type} [CommGroup A] (f : A →* Multiplicative V) : Submodule ℤ V :=
   AddSubgroup.toIntSubmodule (Subgroup.toAddSubgroup' f.range)
 
-omit [NormedSpace ℝ V] [FiniteDimensional ℝ V] in
-theorem mem_rangeSubmodule {A : Type} [CommGroup A] {f : A →* Multiplicative V} {v : V} :
-    v ∈ rangeSubmodule f ↔ ∃ x, Multiplicative.toAdd (f x) = v := Iff.rfl
-
 theorem cardH_mul_of_lattice {A B : Type} [CommGroup A] [CommGroup B] [Group.FG B] (n : ℕ)
     (a : A →* A) (b : B →* B) (ha : HasPeriod a n) (hb : HasPeriod b n) (s : V →ₗ[ℝ] V) (hs : s ^ n = 1)
     (f : A →* Multiplicative V) (g : B →* Multiplicative V) (hfk : Finite f.ker) (hgk : Finite g.ker)

@@ -17,17 +17,7 @@ example : finitePart (⊤ : Ideal (𝓞 ℚ)) (fun x => x) 1 2 = 1 / 2 := by
   rw [finitePart, if_neg two_ne_zero, MonoidWithZeroHom.one_apply_of_ne_zero (by simp)]
   simp [map_ofNat]
 
-def finitePartExt (m : Ideal (𝓞 K)) (inf : K → ℂ) (ψ : Ideal (𝓞 K) →*₀ ℂ) (x : K) : ℂ :=
-  if h : IsIntegral ℤ x then finitePart m inf ψ ⟨x, h⟩ else 0
-
 variable {m : Ideal (𝓞 K)}
-
-omit [NumberField K] in
-theorem finitePartExt_coe (inf : K → ℂ) (ψ : Ideal (𝓞 K) →*₀ ℂ) (x : 𝓞 K) :
-    finitePartExt m inf ψ (x : K) = finitePart m inf ψ x := by
-  unfold finitePartExt
-  rw [dif_pos (NumberField.RingOfIntegers.isIntegral_coe x)]
-  rfl
 
 variable {inf : K → ℂ} {ψ : Ideal (𝓞 K) →*₀ ℂ}
 
@@ -124,22 +114,6 @@ theorem norm_apply_eq_one_of_norm_inf (hm : m ≠ ⊥) (hi : IsMulOffZero inf) (
       norm_finitePart hm hi hψ, if_pos (ha ▸ hc.pow_left)]
   exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) (NumberField.classNumber_ne_zero K)).1 h
 
-theorem norm_finitePartExt_le_one (hm : m ≠ ⊥) (hi : IsMulOffZero inf) (hψ : IsHeckeCharacter m inf ψ)
-    (x : K) : ‖finitePartExt m inf ψ x‖ ≤ 1 := by
-  unfold finitePartExt
-  split_ifs
-  exacts [norm_finitePart_le_one hm hi hψ _, by simp]
-
-theorem finitePart_intCast_congr (hi : IsMulOffZero inf) (hψ : IsHeckeCharacter m inf ψ) {a b : ℤ}
-    (h : (a : ZMod (level m)) = b) : finitePart m inf ψ (a : 𝓞 K) = finitePart m inf ψ (b : 𝓞 K) := by
-  refine finitePart_congr hi hψ ?_
-  rw [ZMod.intCast_eq_intCast_iff_dvd_sub] at h
-  obtain ⟨k, hk⟩ := h
-  have e : (a : 𝓞 K) - b = -((level m : 𝓞 K) * (k : 𝓞 K)) := by
-    rw [← Int.cast_natCast (level m), ← Int.cast_mul, ← hk]; push_cast; ring
-  rw [e]
-  exact m.neg_mem (m.mul_mem_right _ (natCast_level_mem m))
-
 theorem IsHeckeCharacter.apply_ne_zero {m : Ideal (𝓞 K)} (hm : m ≠ ⊥) {inf : K → ℂ} (hi : IsMulOffZero inf) {ψ : Ideal (𝓞 K) →*₀ ℂ} (hψ : IsHeckeCharacter m inf ψ) (J : Ideal (𝓞 K)) (hJ : J ≠ ⊥) (hc : IsCoprime J m) : ψ J ≠ 0 := by
   obtain ⟨a, ha, b, hb, hab⟩ := Ideal.isCoprime_iff_exists.1 hc
   have ha1 : a - 1 ∈ m := by
@@ -156,36 +130,6 @@ theorem IsHeckeCharacter.apply_ne_zero {m : Ideal (𝓞 K)} (hm : m ≠ ⊥) {in
   have h := hψ.principal a' ha'0 ha'1
   rw [hJ', map_mul] at h
   exact left_ne_zero_of_mul (h ▸ hi.ne _ (coe_ne_zero_iff.2 ha'0))
-
-theorem finitePartExt_zsmul {m : Ideal (𝓞 K)} (hm : m ≠ ⊥) {inf : K → ℂ} (hi : IsMulOffZero inf) {ψ : Ideal (𝓞 K) →*₀ ℂ} (hψ : IsHeckeCharacter m inf ψ) (d : ℤ) (x : K) (hx : IsIntegral ℤ x) : finitePartExt m inf ψ (d • x) = finitePart m inf ψ (d : 𝓞 K) * finitePartExt m inf ψ x := by
-  obtain ⟨u, rfl⟩ : ∃ u : 𝓞 K, (u : K) = x := ⟨⟨x, hx⟩, rfl⟩
-  have e : d • (u : K) = (((d : 𝓞 K) * u : 𝓞 K) : K) := by
-    simp [zsmul_eq_mul]
-  rw [e, finitePartExt_coe, finitePartExt_coe]
-  exact finitePart_mul hi hψ _ _
-
-theorem exists_dirichletCharacter_eq_finitePart {m : Ideal (𝓞 K)} (hm : m ≠ ⊥) {inf : K → ℂ} (hi : IsMulOffZero inf) {ψ : Ideal (𝓞 K) →*₀ ℂ} (hψ : IsHeckeCharacter m inf ψ) : ∃ χ : DirichletCharacter ℂ (level m), ∀ d : ℤ, IsCoprime d (level m : ℤ) → χ d = finitePart m inf ψ (d : 𝓞 K) := by
-  have : NeZero (level m) := ⟨(level_pos m hm).ne'⟩
-  let f : ZMod (level m) →* ℂ :=
-    { toFun := fun u => finitePart m inf ψ ((u.val : ℤ) : 𝓞 K)
-      map_one' := by
-        rw [finitePart_intCast_congr hi hψ (b := 1) (by simp)]
-        simpa using finitePart_one hi
-      map_mul' := fun u v => by
-        rw [finitePart_intCast_congr hi hψ (b := (u.val : ℤ) * (v.val : ℤ)) (by simp),
-          Int.cast_mul, finitePart_mul hi hψ] }
-  refine ⟨MulChar.ofUnitHom (Units.map f), fun d hd => ?_⟩
-  obtain ⟨a, b, hab⟩ := hd
-  have hu : IsUnit (d : ZMod (level m)) := by
-    refine IsUnit.of_mul_eq_one_right (a : ZMod (level m)) ?_
-    simpa using congrArg (fun z : ℤ => (z : ZMod (level m))) hab
-  rw [← hu.unit_spec, MulChar.ofUnitHom_coe]
-  exact finitePart_intCast_congr hi hψ (by simp)
-
-theorem apply_prime_of_eq_finitePart {χ : DirichletCharacter ℂ (level m)}
-    (hχ : ∀ d : ℤ, IsCoprime d (level m : ℤ) → χ d = finitePart m inf ψ (d : 𝓞 K)) {p : ℕ} (hp : p.Prime)
-    (hpN : ¬ p ∣ level m) : χ p = ψ (Ideal.span {(p : 𝓞 K)}) / inf p := by
-  simpa [finitePart, hp.ne_zero] using hχ p (Nat.isCoprime_iff_coprime.2 (hp.coprime_iff_not_dvd.2 hpN))
 
 theorem IsHeckeCharacter.norm_apply_le_one {m : Ideal (𝓞 K)} (hm : m ≠ ⊥) {inf : K → ℂ} (hi : IsMulOffZero inf) {ψ : Ideal (𝓞 K) →*₀ ℂ} (hψ : IsHeckeCharacter m inf ψ) (h1 : ∀ x, x ≠ 0 → ‖inf x‖ = 1) (J : Ideal (𝓞 K)) : ‖ψ J‖ ≤ 1 := by
   rcases eq_or_ne J ⊥ with rfl | hJ

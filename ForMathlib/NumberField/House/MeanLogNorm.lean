@@ -32,10 +32,6 @@ theorem meanLogAbs_mul {x y : F} (hx : x ≠ 0) (hy : y ≠ 0) :
     meanLogAbs (x * y) = meanLogAbs x + meanLogAbs y := by
   simp [meanLogAbs, log_mul, hx, hy, add_div]
 
-theorem meanLogAbs_div {x y : F} (hx : x ≠ 0) (hy : y ≠ 0) :
-    meanLogAbs (x / y) = meanLogAbs x - meanLogAbs y := by
-  rw [eq_sub_iff_add_eq, ← meanLogAbs_mul (div_ne_zero hx hy) hy, div_mul_cancel₀ x hy]
-
 theorem meanLogAbs_pow (x : F) (n : ℕ) : meanLogAbs (x ^ n) = n * meanLogAbs x := by
   simp [meanLogAbs, mul_div_assoc]
 
@@ -44,14 +40,6 @@ theorem abs_norm_eq_prod_embeddings (x : F) :
   rw [← Complex.norm_ratCast, ← norm_prod, ← eq_ratCast (algebraMap ℚ ℂ),
     Algebra.norm_eq_prod_embeddings ℚ ℂ x]
   exact congrArg _ (Fintype.prod_equiv (RingHom.equivRatAlgHom F ℂ) _ _ fun _ ↦ rfl).symm
-
-theorem exists_dvd_natCast_le_pow {z : 𝓞 F} (ne : z ≠ 0) {R : ℝ} (le : ∀ σ : F →+* ℂ, ‖σ z‖ ≤ R) :
-    ∃ N : ℕ, 0 < N ∧ z ∣ N ∧ N ≤ R ^ finrank ℚ F := by
-  refine ⟨(Ideal.span {z}).absNorm, by simpa [pos_iff_ne_zero],
-    Ideal.mem_span_singleton.1 (Ideal.absNorm_mem _), ?_⟩
-  calc _ = |(Algebra.norm ℚ (z : F) : ℝ)| := by simp [← Algebra.coe_norm_int]
-    _ ≤ _ := by
-      grw [abs_norm_eq_prod_embeddings, le, Finset.prod_const, Finset.card_univ, Embeddings.card]
 
 theorem sum_log_norm_embedding (x : F) :
     ∑ σ : F →+* ℂ, log ‖σ x‖ = log (Algebra.norm ℚ x) := by

@@ -1,5 +1,6 @@
 import ForMathlib.Complements
-import ForMathlib.AlgebraicTopology.SimpleHomotopy.Isomorphism.Defs
+import Mathlib.AlgebraicTopology.SimplicialComplex.Basic
+import Mathlib.Data.Finset.Insert
 
 open Module
 open scoped Pointwise
@@ -10,29 +11,7 @@ section Abstract
 
 variable {ι κ B W : Type*}
 
-def IsThick (X : PreAbstractSimplicialComplex ι) : Prop :=
-  ∀ C, Maximal (· ∈ X) C → ∀ v ∈ C,
-    3 ≤ Set.encard {D : Finset ι | Maximal (· ∈ X) D ∧ (C : Set ι) \ {v} ⊆ D}
-
 variable [Group W] {M : CoxeterMatrix B}
-
-def maxParabolic (cs : CoxeterSystem M W) (i : B) : Subgroup W :=
-  Subgroup.closure (cs.simple '' {i}ᶜ)
-
-def coxeterComplex (cs : CoxeterSystem M W) :
-    PreAbstractSimplicialComplex ((i : B) × (W ⧸ maxParabolic cs i)) where
-  faces := {s | s.Nonempty ∧ ∃ w : W, ∀ v ∈ s, v.2 = QuotientGroup.mk w}
-  isRelLowerSet_faces := fun _ ⟨hs, w, hw⟩ =>
-    ⟨hs, fun _ hts ht => ⟨ht, w, fun v hv => hw v (hts hv)⟩⟩
-
-structure IsBuilding (cs : CoxeterSystem M W) (Δ : PreAbstractSimplicialComplex ι)
-    (𝒜 : Set (PreAbstractSimplicialComplex ι)) : Prop where
-  nonempty : 𝒜.Nonempty
-  le : ∀ A ∈ 𝒜, A ≤ Δ
-  coxeter : ∀ A ∈ 𝒜, ∃ φ, IsSimplicialIso (coxeterComplex cs) A φ
-  exists_apartment : ∀ s ∈ Δ, ∀ t ∈ Δ, ∃ A ∈ 𝒜, s ∈ A ∧ t ∈ A
-  exists_iso : ∀ A ∈ 𝒜, ∀ A' ∈ 𝒜, ∀ s t, s ∈ A → t ∈ A → s ∈ A' → t ∈ A' →
-    ∃ φ, IsSimplicialIso A A' φ ∧ (∀ v ∈ s, φ v = v) ∧ ∀ v ∈ t, φ v = v
 
 def affineA (n : ℕ) : CoxeterMatrix (ZMod (n + 1)) where
   M := Matrix.of fun i j =>
@@ -92,23 +71,6 @@ def Lattice.ofBasis {ι : Type*} [Finite ι] (b : Basis ι K V) : Lattice R K V 
     rw [Submodule.span_span_of_tower, b.span_eq]⟩
 
 variable [IsLocalRing R]
-
-def Incident (Λ Λ' : LatticeClass R K V) : Prop :=
-  ∃ L L' : Lattice R K V, L.toClass = Λ ∧ L'.toClass = Λ' ∧
-    IsLocalRing.maximalIdeal R • L.1 ≤ L'.1 ∧ L'.1 ≤ L.1
-
-variable (R K V) in
-def building : PreAbstractSimplicialComplex (LatticeClass R K V) where
-  faces := {s | s.Nonempty ∧ (s : Set (LatticeClass R K V)).Pairwise Incident}
-  isRelLowerSet_faces := fun _ ⟨hs, h⟩ => ⟨hs, fun _ hts ht => ⟨ht, h.mono hts⟩⟩
-
-variable (R) in
-def apartment {ι : Type*} [Finite ι] (b : Basis ι K V) :
-    PreAbstractSimplicialComplex (LatticeClass R K V) where
-  faces := {s | s ∈ building R K V ∧
-    ∀ Λ ∈ s, ∃ c : ι → Kˣ, (Lattice.ofBasis R (b.unitsSMul c)).toClass = Λ}
-  isRelLowerSet_faces := fun _ ⟨hs, h⟩ => ⟨hs.1, fun _ hts ht =>
-    ⟨((building R K V).isRelLowerSet_faces hs).2 hts ht, fun Λ hΛ => h Λ (hts hΛ)⟩⟩
 
 variable (R) in
 def iwahori (n : ℕ) : Subgroup (GL (Fin n) R) where

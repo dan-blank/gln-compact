@@ -14,10 +14,6 @@ def unitsAt (v : NonzeroPrime K) : Subgroup Kˣ := Set.unit {v}ᶜ K
 lemma mem_unitsAt {v : NonzeroPrime K} {x : Kˣ} : x ∈ unitsAt v ↔ v.valuation K (x : K) = 1 :=
   ⟨fun h => h v (not_not.2 rfl), fun h _ hw => (not_not.1 hw : _ = v) ▸ h⟩
 
-theorem unitsAt_eq_ker (v : NonzeroPrime K) :
-    unitsAt v = (Units.map ((v.valuation K).toMonoidWithZeroHom.toMonoidHom)).ker :=
-  Subgroup.ext fun _ => by rw [mem_unitsAt, MonoidHom.mem_ker, Units.ext_iff]; rfl
-
 def congruenceUnitsAt (v : NonzeroPrime K) (k : ℕ) : Subgroup Kˣ where
   carrier := {x | v.valuation K (x : K) = 1 ∧ v.valuation K ((x : K) - 1) ≤ WithZero.exp (-(k : ℤ))}
   one_mem' := by simp

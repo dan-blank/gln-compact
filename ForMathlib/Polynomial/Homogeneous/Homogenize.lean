@@ -5,11 +5,6 @@ import ForMathlib.Polynomial.Multivariate.TotalDegree
 
 namespace MvPolynomial
 
-theorem IsHomogeneous.of_support_subset {σ R S : Type*} [CommSemiring R] [CommSemiring S] {d : ℕ}
-    {f : MvPolynomial σ R} {g : MvPolynomial σ S} (hf : f.IsHomogeneous d)
-    (subset : g.support ⊆ f.support) : g.IsHomogeneous d :=
-  fun _ ne => hf (mem_support_iff.1 (subset (mem_support_iff.2 ne)))
-
 variable {R A ι τ : Type*} [CommRing R] [CommRing A]
 
 noncomputable def homogenize (b : ι) (T : τ → ι) (e : ℕ) (f : MvPolynomial τ R) :
@@ -42,50 +37,5 @@ theorem eval₂_homogenize (degree_le : f.totalDegree ≤ e) (φ : R →+* A)
 variable {K L : Type*} [Field K] [Field L] [Algebra R K] [Algebra R L]
 
 end Value
-
-noncomputable def dehomogenize : MvPolynomial (Option τ) R →ₐ[R] MvPolynomial τ R :=
-  aeval fun o => o.elim 1 X
-
-theorem aeval_dehomogenize [Algebra R A] {x : Option τ → A} (one : x none = 1)
-    (H : MvPolynomial (Option τ) R) : aeval (x ∘ some) (dehomogenize H) = aeval x H := by
-  rw [dehomogenize, comp_aeval_apply]
-  congr 2 with (_ | i) <;> simp [one]
-
-theorem dehomogenize_monomial (ν : Option τ →₀ ℕ) (r : R) :
-    dehomogenize (monomial ν r) = monomial ν.some r := by
-  rw [dehomogenize, aeval_monomial,
-    Finsupp.prod_option_index _ _ (fun _ ↦ pow_zero _) fun _ ↦ pow_add _]
-  simp [monomial_eq]
-
-theorem IsHomogeneous.totalDegree_dehomogenize_le {H : MvPolynomial (Option τ) R} {d : ℕ}
-    (hH : H.IsHomogeneous d) : (dehomogenize H).totalDegree ≤ d := by
-  have linear : ∀ o : Option τ, (o.elim 1 X : MvPolynomial τ R).totalDegree ≤ 1 :=
-    Option.forall.2 ⟨by simp, fun j ↦ (isHomogeneous_X R j).totalDegree_le⟩
-  grw [dehomogenize, totalDegree_aeval_le_mul linear, hH.totalDegree_le, mul_one]
-
-theorem _root_.Finsupp.optionElim_sub_degree_some {a : Option τ →₀ ℕ} {d : ℕ}
-    (ha : a.weight 1 = d) : a.some.optionElim (d - a.some.degree) = a := by
-  have degree_eq : a none + a.some.degree = d := by
-    rw [← ha, Finsupp.weight_apply, Finsupp.sum_option_index _ _ (by simp) (by simp)]
-    simp [Finsupp.degree_apply, Finsupp.sum]
-  rw [← degree_eq, Nat.add_sub_cancel, a.optionElim_some]
-
-theorem IsHomogeneous.coeff_dehomogenize {H : MvPolynomial (Option τ) R} {d : ℕ}
-    (hH : H.IsHomogeneous d) (μ : τ →₀ ℕ) :
-    (dehomogenize H).coeff μ = H.coeff (μ.optionElim (d - μ.degree)) := by
-  classical
-  induction hH using IsWeightedHomogeneous.induction_on with
-  | zero => simp
-  | add P Q _ _ hP hQ => simp [hP, hQ]
-  | monomial a r weight_eq =>
-    have same : a.some = μ ↔ a = μ.optionElim (d - μ.degree) :=
-      ⟨fun eq ↦ by rw [← eq, Finsupp.optionElim_sub_degree_some weight_eq], fun eq ↦ by simp [eq]⟩
-    simp only [dehomogenize_monomial, coeff_monomial, same]
-
-theorem IsHomogeneous.dehomogenize_ne_zero {H : MvPolynomial (Option τ) R} {d : ℕ}
-    (hH : H.IsHomogeneous d) (ne : H ≠ 0) : dehomogenize H ≠ 0 := by
-  obtain ⟨a, ha⟩ := CompatibilityTheory.MvPolynomial.exists_coeff_ne_zero ne
-  refine CompatibilityTheory.MvPolynomial.ne_zero_iff.2 ⟨a.some, ?_⟩
-  rwa [hH.coeff_dehomogenize, Finsupp.optionElim_sub_degree_some (hH ha)]
 
 end MvPolynomial

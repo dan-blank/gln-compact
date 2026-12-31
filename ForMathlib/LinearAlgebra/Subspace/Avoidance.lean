@@ -51,36 +51,3 @@ theorem exists_sum_natCast_smul_notMem (f : ι → V) {s : Finset (Submodule k V
   exact ⟨c, c_le, fun W hW mem ↦ hc W hW (by simpa using le_ker W hW mem)⟩
 
 end Small
-
-section Infinite
-
-variable {R M N : Type*} [Field R] [Infinite R] [AddCommGroup M] [Module R M] [AddCommGroup N]
-  [Module R N]
-
-theorem Set.Finite.exists_injOn_apply {F : Type*} [FunLike F M N] [LinearMapClass F R M N]
-    {S : Set F} (hS : S.Finite) : ∃ x : M, S.InjOn fun f ↦ f x := by
-  have := hS.offDiag.to_subtype
-  obtain ⟨x, hx⟩ := Submodule.exists_forall_notMem_of_forall_ne_top
-    (fun p : S.offDiag ↦ LinearMap.eqLocus (p.val.fst : M →ₗ[R] N) p.val.snd)
-    fun ⟨_, _, _, ne⟩ top ↦ ne (DFunLike.ext _ _ (Submodule.eq_top_iff'.1 top))
-  exact ⟨x, fun f hf g hg eq ↦ by_contra fun ne ↦ hx ⟨(f, g), hf, hg, ne⟩ eq⟩
-
-variable (R) in
-theorem Set.Finite.exists_injOn_sum_smul {ι : Type*} [Fintype ι] {S : Set (ι → N)} (hS : S.Finite) :
-    ∃ u : ι → R, S.InjOn fun x ↦ ∑ i, u i • x i := by
-  classical
-  obtain ⟨u, injOn⟩ := (hS.image (Fintype.linearCombination R)).exists_injOn_apply (R := R)
-  refine ⟨u, fun x hx y hy eq ↦ funext fun i ↦ ?_⟩
-  simpa using congr($(injOn ⟨x, hx, rfl⟩ ⟨y, hy, rfl⟩ eq) (Pi.single i 1))
-
-end Infinite
-
-theorem Set.Finite.exists_dual_injOn_intCast {V : Type*} [AddCommGroup V] [Module ℚ V] {S : Set V}
-    (hS : S.Finite) : ∃ k : Module.Dual ℚ V, InjOn k S ∧ ∀ x ∈ S, ∃ m : ℤ, m = k x := by
-  have := hS.to_subtype
-  obtain ⟨f, distinct⟩ := (hS.image (Module.Dual.eval ℚ V)).exists_injOn_apply (R := ℚ)
-  have injOn : InjOn f S := distinct.comp (Module.eval_apply_injective ℚ).injOn (mapsTo_image _ S)
-  obtain ⟨d, integral⟩ : ∃ d : nonZeroDivisors ℤ, ∀ x : S, ∃ m : ℤ, m = (d : ℤ) • f x :=
-    IsLocalization.exist_integer_multiples_of_finite (nonZeroDivisors ℤ) fun x : S ↦ f x
-  refine ⟨(d : ℤ) • f, fun x hx y hy eq ↦ injOn hx hy ?_, fun x hx ↦ integral ⟨x, hx⟩⟩
-  exact smul_right_injective ℚ (nonZeroDivisors.coe_ne_zero d) eq

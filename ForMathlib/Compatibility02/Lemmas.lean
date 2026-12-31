@@ -31,19 +31,6 @@ theorem Setoid.gc_map_comap {α β : Type*} {f : α → β} :
   ⟨fun h x y hxy => h (Relation.EqvGen.rel _ _ ⟨x, y, hxy, rfl, rfl⟩),
     fun h => Setoid.eqvGen_le (by rintro _ _ ⟨x, y, hxy, rfl, rfl⟩; exact h hxy)⟩
 
-theorem IsAdicComplete.le_jacobson {R : Type*} [CommRing R] (I : Ideal R) [IsAdicComplete I R] :
-    I ≤ Ring.jacobson R :=
-  (le_jacobson_bot I).trans Ideal.jacobson_bot.le
-
-theorem isLocalHom_of_le_jacobson {R : Type*} [CommRing R] {I : Ideal R} (h : I ≤ Ring.jacobson R) :
-    IsLocalHom (Ideal.Quotient.mk I) :=
-  isLocalHom_of_le_jacobson_bot I (h.trans Ideal.jacobson_bot.ge)
-
-theorem Submodule.le_of_le_smul_of_le_jacobson {R M : Type*} [CommRing R] [AddCommGroup M]
-    [Module R M] {I : Ideal R} {N N' : Submodule R M} (hN' : N'.FG) (hIJ : I ≤ Ring.jacobson R)
-    (hNN : N' ≤ N ⊔ I • N') : N' ≤ N :=
-  le_of_le_smul_of_le_jacobson_bot hN' (hIJ.trans Ideal.jacobson_bot.ge) hNN
-
 theorem WithZeroMulInt.toNNReal_eq_zpow_log {e : NNReal} (he : e ≠ 0)
     {x : WithZero (Multiplicative ℤ)} (hx : x ≠ 0) : toNNReal he x = e ^ x.log := by
   rw [toNNReal_neg_apply he hx, WithZero.toAdd_unzero_eq_log]
@@ -92,38 +79,6 @@ theorem Valuation.exists_map_pow_eq_map_algebraMap_of_isAlgebraic {K A Γ : Type
   · rw [Algebra.smul_def, map_mul, map_pow, mul_ne_zero_iff] at hi0
     exact hi0.left
 
-theorem isClosed_setOfPred_posSemidef {n R : Type*} [Ring R] [PartialOrder R] [StarRing R]
-    [TopologicalSpace R] [IsTopologicalRing R] [ContinuousStar R] [OrderClosedTopology R] :
-    IsClosed {A : Matrix n n R | A.PosSemidef} := by
-  simp only [Matrix.PosSemidef, Set.ofPred_and, Set.ofPred_forall]
-  refine (isClosed_eq continuous_id.matrix_conjTranspose continuous_id).inter
-    (isClosed_iInter fun x => isClosed_le continuous_const ?_)
-  simp only [Finsupp.sum]
-  fun_prop
-
-theorem MvPolynomial.pderiv_comm {R σ : Type*} [CommSemiring R] (i j : σ) (p : MvPolynomial σ R) :
-    pderiv i (pderiv j p) = pderiv j (pderiv i p) := by
-  classical
-  induction p using MvPolynomial.induction_on with
-  | C a => simp
-  | add p q hp hq => simp [hp, hq]
-  | mul_X p a h =>
-    simp only [pderiv_mul, map_add, pderiv_X, Pi.single_apply, h]
-    split_ifs <;> simp [add_right_comm]
-
-theorem MvPolynomial.IsHomogeneous.eval₂_smul {σ R S : Type*} [CommSemiring R] [CommSemiring S]
-    {F : MvPolynomial σ R} {d : ℕ} (hF : F.IsHomogeneous d) (f : R →+* S) (c : S) (p : σ → S) :
-    F.eval₂ f (c • p) = c ^ d * F.eval₂ f p := by
-  simp only [eval₂_eq, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun m hm => ?_
-  simp only [Pi.smul_apply, smul_eq_mul, mul_pow, Finset.prod_mul_distrib,
-    Finset.prod_pow_eq_pow_sum, ← hF.degree_eq_sum_deg_support hm]
-  ring
-
-theorem MvPolynomial.IsHomogeneous.eval_smul {σ R : Type*} [CommSemiring R] {F : MvPolynomial σ R}
-    {d : ℕ} (hF : F.IsHomogeneous d) (c : R) (p : σ → R) : F.eval (c • p) = c ^ d * F.eval p :=
-  hF.eval₂_smul ..
-
 theorem Polynomial.IsRoot.mapBy {R S : Type*} [Semiring R] [Semiring S] (f : R →+* S) {x : R}
     {p : Polynomial R} (h : IsRoot p x) : IsRoot (p.map f) (f x) := by
   rw [IsRoot, eval_map_apply, h.eq_zero, f.map_zero]
@@ -131,14 +86,6 @@ theorem Polynomial.IsRoot.mapBy {R S : Type*} [Semiring R] [Semiring S] (f : R �
 @[to_additive] theorem Subgroup.index_pos {G : Type*} [Group G] {H : Subgroup G} [H.FiniteIndex] :
     0 < H.index :=
   Nat.pos_of_ne_zero FiniteIndex.index_ne_zero
-
-theorem LinearMap.rank_map_add_rank_inf_ker.{u, v} {R : Type u} {M N : Type v} [Ring R]
-    [AddCommGroup M] [AddCommGroup N] [Module R M] [Module R N] [HasRankNullity.{v} R]
-    (f : M →ₗ[R] N) (p : Submodule R M) :
-    Module.rank R (p.map f) + Module.rank R (p ⊓ f.ker :) = Module.rank R p := by
-  rw [← (f.domRestrict p).rank_range_add_rank_ker, range_domRestrict, ← Submodule.map_comap_subtype,
-    ker_domRestrict]
-  exact congrArg _ (Submodule.equivSubtypeMap p _).symm.rank_eq
 
 section
 variable {R M M₂ M₃ : Type*} [Ring R] [AddCommGroup M] [AddCommGroup M₂] [AddCommGroup M₃]
@@ -159,45 +106,7 @@ noncomputable def LinearMap.liftOfSurjective :
   simp [liftOfSurjective]
 end
 
-theorem Matrix.mulVec_surjective_iff_rank_eq_card {m n R : Type*} [Fintype n] [Field R] [Fintype m]
-    {M : Matrix m n R} : M.mulVec.Surjective ↔ M.rank = Fintype.card m := by
-  rw [← coe_mulVecLin, ← LinearMap.range_eq_top, rank, ← Module.finrank_pi R]
-  exact ⟨fun h ↦ by rw [h, finrank_top], Submodule.eq_top_of_finrank_eq⟩
-
-theorem LinearIndependent.mulVec_surjective {m n R : Type*} [Fintype n] [Field R]
-    {M : Matrix m n R} (h : LinearIndependent R M.row) : M.mulVec.Surjective :=
-  have := @Fintype.ofFinite m h.finite_of_isNoetherian
-  Matrix.mulVec_surjective_iff_rank_eq_card.2 h.rank_matrix
-
-section
-variable {R M₁ M₂ M : Type*} [CommSemiring R] [AddCommMonoid M₁] [AddCommMonoid M₂] [AddCommMonoid M]
-  [Module R M₁] [Module R M₂] [Module R M] {B : M₁ →ₗ[R] M₂ →ₗ[R] M}
-
-theorem Submodule.mem_orthogonalBilin_iff_le_ker {S : Submodule R M₁} {y : M₂} :
-    y ∈ orthogonalBilin B S ↔ S ≤ LinearMap.ker (B.flip y) := Iff.rfl
-
-end
-
 theorem isIntegral_algebraMap_iff_of_faithful {R A B : Type*} [CommRing R] [CommRing A] [Ring B]
     [Algebra R A] [Algebra R B] [Algebra A B] [IsScalarTower R A B] {x : A} [FaithfulSMul A B] :
     IsIntegral R (algebraMap A B x) ↔ IsIntegral R x :=
   isIntegral_algebraMap_iff
-
-theorem RingHom.isLocalHom_iff_ker_le_jacobson {R S : Type*} [CommRing R] [CommRing S] {g : R →+* S}
-    (h : Function.Surjective g) : IsLocalHom g ↔ ker g ≤ Ring.jacobson R := by
-  rw [← Ideal.jacobson_bot]
-  refine ⟨fun _ x hx ↦ Ideal.mem_jacobson_bot.2 fun y ↦ IsUnit.of_map g _ ?_,
-    fun le ↦ ⟨fun x hx ↦ ?_⟩⟩
-  · simp [mem_ker.1 hx]
-  obtain ⟨y, hy⟩ := isUnit_iff_exists_inv.mp hx
-  obtain ⟨y, rfl⟩ := h y
-  refine isUnit_of_mul_isUnit_left (y := y) <| Ideal.isUnit_of_sub_one_mem_jacobson_bot _ <| le ?_
-  simp [hy]
-
-theorem IsDiscreteValuationRing.maximalIdeal_valuation_isEquiv {F : Type*} [Field F]
-    (A : ValuationSubring F) [IsDiscreteValuationRing A] :
-    ((IsDiscreteValuationRing.maximalIdeal A).valuation F).IsEquiv A.valuation := by
-  rw [Valuation.isEquiv_iff_valuationSubring]
-  apply ValuationSubring.toSubring_injective
-  ext
-  simp [← IsDiscreteValuationRing.map_algebraMap_eq_valuationSubring]

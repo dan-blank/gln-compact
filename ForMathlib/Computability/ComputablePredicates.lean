@@ -99,10 +99,6 @@ end Int
 @[fun_prop] theorem cond {c : α → Bool} {f g : α → σ} (hc : Computable c) (hf : Computable f)
     (hg : Computable g) : Computable fun a => cond (c a) (f a) (g a) := hc.cond hf hg
 
-theorem ite {c : α → Prop} [DecidablePred c] {f g : α → σ} (hc : ComputablePred c)
-    (hf : Computable f) (hg : Computable g) : Computable fun a => if c a then f a else g a := by
-  simpa [Bool.cond_decide] using hc.decide.cond hf hg
-
 @[fun_prop] theorem iterate {h : α → σ → σ} {n : α → ℕ} {g : α → σ}
     (hh : Computable fun x : α × σ => h x.1 x.2) (hn : Computable n) (hg : Computable g) :
     Computable fun a => (h a)^[n a] (g a) :=
@@ -200,77 +196,6 @@ end List
 @[fun_prop] theorem replicate {n : α → ℕ} {x : α → β} (hn : Computable n) (hx : Computable x) :
     Computable fun a => List.replicate (n a) (x a) :=
   (map (range hn) (h := fun a _ => x a) (by fun_prop)).of_eq fun a => by simp
-
-section Pred
-variable {p q : α → Prop}
-
-theorem pcomp {p : β → Prop} (hp : ComputablePred p) {g : α → β} (hg : Computable g) :
-    ComputablePred fun a => p (g a) := by
-  classical
-  exact (hp.decide.comp hg).computablePred
-
-theorem computablePred_and (hp : ComputablePred p) (hq : ComputablePred q) : ComputablePred fun a => p a ∧ q a := by
-  classical
-  exact Computable.computablePred ((two Primrec.and hp.decide hq.decide).of_eq fun a => by simp)
-
-theorem computablePred_or₂ (hp : ComputablePred p) (hq : ComputablePred q) : ComputablePred fun a => p a ∨ q a :=
-  (computablePred_and hp.not hq.not).not.of_eq fun _ => by tauto
-
-theorem computablePred_imp (hp : ComputablePred p) (hq : ComputablePred q) : ComputablePred fun a => p a → q a :=
-  (computablePred_and hp hq.not).not.of_eq fun _ => by tauto
-
-theorem computablePred_iff (hp : ComputablePred p) (hq : ComputablePred q) : ComputablePred fun a => p a ↔ q a :=
-  (computablePred_and (computablePred_imp hp hq) (computablePred_imp hq hp)).of_eq fun _ => by tauto
-
-theorem peq {f g : α → β} (hf : Computable f) (hg : Computable g) :
-    ComputablePred fun a => f a = g a :=
-  pcomp (PrimrecPred.computablePred (Primrec.eq (α := β))) (hf.pair hg)
-
-theorem ple {f g : α → ℕ} (hf : Computable f) (hg : Computable g) :
-    ComputablePred fun a => f a ≤ g a :=
-  pcomp (PrimrecPred.computablePred Primrec.nat_le) (hf.pair hg)
-
-theorem computablePred_lt₂ {f g : α → ℕ} (hf : Computable f) (hg : Computable g) :
-    ComputablePred fun a => f a < g a := ple (succ hf) hg
-
-theorem computablePred_dvd₂ {f g : α → ℕ} (hf : Computable f) (hg : Computable g) :
-    ComputablePred fun a => f a ∣ g a :=
-  (peq (mod hg hf) (const 0)).of_eq fun _ => (Nat.dvd_iff_mod_eq_zero ..).symm
-
-theorem computablePred_int_dvd {f g : α → ℤ} (hf : Computable f) (hg : Computable g) :
-    ComputablePred fun a => f a ∣ g a :=
-  (computablePred_dvd₂ (natAbs hf) (natAbs hg)).of_eq fun _ => Int.natAbs_dvd_natAbs
-
-theorem computablePred_forall_mem_list {r : α → β → Prop} (hr : ComputablePred fun x : α × β => r x.1 x.2) {l : α → List β}
-    (hl : Computable l) : ComputablePred fun a => ∀ b ∈ l a, r a b := by
-  classical
-  exact (peq (filter hl (h := fun a b => decide (r a b)) hr.decide) hl).of_eq fun a => by simp
-
-theorem computablePred_exists_mem₂ {r : α → β → Prop} (hr : ComputablePred fun x : α × β => r x.1 x.2) {l : α → List β}
-    (hl : Computable l) : ComputablePred fun a => ∃ b ∈ l a, r a b :=
-  (computablePred_forall_mem_list (r := fun a b => ¬ r a b) hr.not hl).not.of_eq fun _ => by simp
-
-theorem computablePred_mem_list {x : α → β} {l : α → List β} (hx : Computable x) (hl : Computable l) :
-    ComputablePred fun a => x a ∈ l a :=
-  (computablePred_exists_mem₂ (r := fun a b => b = x a) (peq (by fun_prop) (by fun_prop)) hl).of_eq fun _ => by simp
-
-theorem computablePred_forall_finite₂ {ι : Type} [Finite ι] {r : ι → α → Prop} (hr : ∀ i, ComputablePred (r i)) :
-    ComputablePred fun a => ∀ i, r i a := by
-  classical
-  have := Fintype.ofFinite ι
-  suffices ∀ s : Finset ι, ComputablePred fun a => ∀ i ∈ s, r i a from
-    (this Finset.univ).of_eq fun _ => by simp
-  intro s
-  induction s using Finset.induction_on with
-  | empty => exact (peq (const 0) (const 0)).of_eq fun _ => by simp
-  | insert i s _ ih => exact (computablePred_and (hr i) ih).of_eq fun _ => by simp
-
-theorem pprime {f : α → ℕ} (hf : Computable f) : ComputablePred fun a => (f a).Prime :=
-  (computablePred_and (ple (const 2) hf) (computablePred_forall_mem_list (r := fun a m => m ∣ f a → m = 1)
-    (computablePred_imp (computablePred_dvd₂ (by fun_prop) (by fun_prop)) (peq (by fun_prop) (by fun_prop))) (range hf))).of_eq
-    fun _ => by simp [Nat.prime_def_lt]
-
-end Pred
 
 example (R : ℕ → List β) (hR : Computable R) (d : β) :
     Computable fun x : (ℕ × ℕ) × List β × (Fin 2 → Fin 2 → ℤ × ℤ) =>

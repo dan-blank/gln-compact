@@ -34,19 +34,4 @@ theorem exists_smul_eq_of_under_eq [Finite G] [IsGaloisGroup G K L] {w w' : Heig
   (Algebra.IsInvariant.exists_smul_of_under_eq (𝓞 K) (𝓞 L) G w.asIdeal w'.asIdeal
     congr(($eq).asIdeal)).imp fun _ hg => HeightOneSpectrum.ext hg.symm
 
-open HeightOneSpectrum in
-theorem _root_.IsDedekindDomain.HeightOneSpectrum.valuation_smul (σ : G) (x : L) :
-    w.valuation L (σ • x) = (σ⁻¹ • w).valuation L x := by
-  have integral (a : 𝓞 L) : w.intValuation (σ • a) = (σ⁻¹ • w).intValuation a := by
-    obtain rfl | ha := eq_or_ne a 0
-    · simp
-    have multiplicity_eq : multiplicity w.asIdeal (Ideal.span {σ • a}) =
-        multiplicity (σ⁻¹ • w).asIdeal (Ideal.span {a}) := by
-      simpa [asIdeal_smul, Ideal.smul_closure] using multiplicity_map_eq
-        (MulSemiringAction.toRingEquiv G (Ideal (𝓞 L)) σ) (a := σ⁻¹ • w.asIdeal) (b := .span {a})
-    rw [intValuation_eq_exp_neg_multiplicity _ ha,
-      intValuation_eq_exp_neg_multiplicity _ ((smul_ne_zero_iff_ne σ).2 ha), multiplicity_eq]
-  obtain ⟨a, b, -, rfl⟩ := IsFractionRing.div_surjective (A := 𝓞 L) x
-  simp only [smul_div₀', map_div₀, ← algebraMap.smul', valuation_of_algebraMap, integral]
-
 end NumberField

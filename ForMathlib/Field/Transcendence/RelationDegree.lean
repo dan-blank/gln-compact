@@ -31,14 +31,4 @@ theorem map_minpoly_eq_of_irreducible {P : Polynomial (MvPolynomial ι k)} (hP :
     Polynomial.map_C, map_inv₀, ← IsScalarTower.algebraMap_eq, ← IsScalarTower.algebraMap_apply]
   rfl
 
-theorem natDegree_minpoly_eq_degreeOf {F : MvPolynomial (Option ι) k} (hF : Irreducible F)
-    (root : aeval (Option.elim · θ z) F = 0) :
-    (minpoly (IntermediateField.adjoin k (range z)) θ).natDegree = F.degreeOf none := by
-  have irreducible := hF.map (optionEquivLeft k ι)
-  rw [aeval_optionElim, Polynomial.eval_map] at root
-  rw [← Polynomial.natDegree_map (algebraMap _ L),
-    hz.map_minpoly_eq_of_irreducible irreducible root,
-    Polynomial.natDegree_mul_C (by simpa [map_eq_zero_iff _ hz] using irreducible.ne_zero),
-    Polynomial.natDegree_map_eq_of_injective hz, natDegree_optionEquivLeft]
-
 end AlgebraicIndependent

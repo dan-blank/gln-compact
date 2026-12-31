@@ -1,4 +1,7 @@
-import ForMathlib.Algebra.Kronecker.Theorems
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Star.BigOperators
+import Mathlib.LinearAlgebra.Matrix.ConjTranspose
+import ForMathlib.Algebra.Kronecker.Defs
 import ForMathlib.Complements
 
 noncomputable section
@@ -28,20 +31,5 @@ variable {m : Type*} [Fintype m] [DecidableEq m]
 
 def ofMatrix (σ : G →* Matrix m m k) : Representation k G (m → k) :=
   (Matrix.toLinAlgEquiv' (R := k) (n := m)).toMulEquiv.toMonoidHom.comp σ
-
-def kronPow (σ : G →* Matrix m m k) (r : ℕ) : G →* Matrix (Fin r → m) (Fin r → m) k where
-  toFun g := QuantumEntropy.piKronecker fun _ => σ g
-  map_one' := by rw [map_one, QuantumEntropy.piKronecker_one]
-  map_mul' g h := by rw [map_mul, QuantumEntropy.piKronecker_mul]
-
-def conjMatrix (σ : G →* Matrix m m k) : G →* Matrix (m × m) (m × m) k where
-  toFun g := Matrix.of fun i j => σ g i.1 j.1 * σ g⁻¹ j.2 i.2
-  map_one' := by
-    ext ⟨i, i'⟩ ⟨j, j'⟩
-    by_cases h : i = j <;> simp [Matrix.one_apply, h, eq_comm]
-  map_mul' g h := by
-    ext i j
-    simp only [map_mul, mul_inv_rev, Matrix.of_apply, Matrix.mul_apply, Fintype.sum_prod_type, Finset.sum_mul_sum]
-    exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
 
 end Science.ChevalleyTensorSemisimple

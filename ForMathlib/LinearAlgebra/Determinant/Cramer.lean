@@ -1,5 +1,7 @@
 import ForMathlib.LinearAlgebra.Determinant.MaximalDeterminantBasis
-import ForMathlib.LinearAlgebra.Rank.Factorisation
+import ForMathlib.LinearAlgebra.Subspace.Avoidance
+import ForMathlib.LinearAlgebra.MatrixPolynomial
+import ForMathlib.Polynomial.Multivariate.TotalDegree
 
 open Module Function
 

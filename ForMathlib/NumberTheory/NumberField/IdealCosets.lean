@@ -65,18 +65,4 @@ theorem exists_equiv_quotient_prod_mul {A C : Ideal (𝓞 K)} {δ : 𝓞 K} (hA 
     change δ * (Ideal.Quotient.mk m w).out + (z - δ * ((Ideal.Quotient.mk m w).out - w)) = δ * w + z
     ring
 
-theorem eq_of_out_sub_out_mem {m : Ideal (𝓞 K)} {x y : 𝓞 K ⧸ m} (h : x.out - y.out ∈ m) : x = y := by
-  rw [← Quotient.out_eq x, ← Quotient.out_eq y]
-  exact Ideal.Quotient.eq.2 h
-
-theorem finsum_out_eq_finsum_of_representatives {A : Type} (J : Ideal (𝓞 K)) (f : 𝓞 K → ℂ) (hf : ∀ a b, a - b ∈ J → f a = f b)
-    (e : A → 𝓞 K) (h1 : ∀ a b, e a - e b ∈ J → a = b) (h2 : ∀ x, ∃ a, e a - x ∈ J) :
-    ∑ᶠ x : 𝓞 K ⧸ J, f x.out = ∑ᶠ a, f (e a) := by
-  symm
-  refine finsum_eq_of_bijective (fun a => Ideal.Quotient.mk J (e a))
-    ⟨fun a b h => h1 a b (Ideal.Quotient.eq.1 h), fun x => ?_⟩ fun a => (hf _ _ (out_mk_sub_mem J _)).symm
-  obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
-  obtain ⟨a, ha⟩ := h2 x
-  exact ⟨a, Ideal.Quotient.eq.2 ha⟩
-
 end AlgebraicNumberTheory

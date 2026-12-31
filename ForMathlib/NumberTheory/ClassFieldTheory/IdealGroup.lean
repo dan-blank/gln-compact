@@ -125,12 +125,6 @@ def IsIntegralIdeal (d : IdealGroup K) : Prop := ∀ v, 0 ≤ ord v d
 
 def idealAbsNorm (d : IdealGroup K) : ℝ := (Multiplicative.toAdd d).prod fun v n => primeNorm v ^ n
 
-theorem isIntegralIdeal_ofPrime (v : NonzeroPrime K) : IsIntegralIdeal (ofPrime v) := fun w => by
-  rw [ord_ofPrime]; split <;> norm_num
-
-theorem idealAbsNorm_ofPrime (v : NonzeroPrime K) : idealAbsNorm (ofPrime v) = primeNorm v := by
-  simp [idealAbsNorm, ofPrime, Finsupp.prod_single_index]
-
 theorem idealAbsNorm_mul (d e : IdealGroup K) : idealAbsNorm (d * e) = idealAbsNorm d * idealAbsNorm e := by
   unfold idealAbsNorm
   rw [toAdd_mul, Finsupp.prod_add_index']

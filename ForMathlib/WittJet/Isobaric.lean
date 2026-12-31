@@ -86,11 +86,6 @@ instance _root_.WittVector.gradedMonoid_isobaricBelow :
 theorem pow (hx : IsIsobaricBelow 𝒜 n c x) (e : ℕ) : IsIsobaricBelow 𝒜 n (e • c) (x ^ e) :=
   SetLike.pow_mem_graded (A := isobaricBelow p n 𝒜) e hx
 
-theorem prod {α : Type*} {s : Finset α} {f : α → WittVector p A} {w : α → M}
-    (hf : ∀ a ∈ s, IsIsobaricBelow 𝒜 n (w a) (f a)) :
-    IsIsobaricBelow 𝒜 n (∑ a ∈ s, w a) (∏ a ∈ s, f a) :=
-  SetLike.prod_mem_graded (isobaricBelow p n 𝒜) w f hf
-
 theorem teichmuller_pow_mul [CharP A p] {m e : ℕ} {u : WittVector p A} (hn : n = m + 1)
     (hu : IsIsobaricBelow 𝒜 n c u) (hx : IsIsobaricBelow 𝒜 n c' (u ^ e * x)) :
     IsIsobaricBelow 𝒜 n (m • c + c') (WittVector.teichmuller p (u.coeff 0 ^ (e + m)) * x) := by

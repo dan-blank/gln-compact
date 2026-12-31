@@ -1,6 +1,5 @@
 import ForMathlib.Elimination.Ideal.Cramer
 import ForMathlib.Elimination.Specialization.BackAndForth
-import ForMathlib.Elimination.Specialization.TranscendenceBasis
 later_mathlib
 
 open MvPolynomial Set
@@ -74,19 +73,6 @@ theorem map_mem_smallPolyValues_smallRoots [IsAlgClosed K'] (φ : K →+* K') {c
     ← (IsAlgClosed.splits q).eq_prod_roots] at product
   exact eq ▸ polynomial_coeff_mem_smallPolyValues product i
 
-theorem smallPolyValues_factorCoeffs_subset (hσ : σ.Absorbs id) :
-    smallPolyValues (σ s) (factorCoeffs (σ s) S) ⊆ smallRoots (σ (s + 20)) S := fun a ha ↦ by
-  let φ := algebraMap K (AlgebraicClosure K)
-  have image : φ a ∈ smallPolyValues (σ (s + 5)) (smallRoots (σ s) (φ '' S)) :=
-    mem_smallPolyValues_trans (map_mem_smallPolyValues φ
-      (fun _ ↦ map_mem_smallPolyValues_smallRoots φ) (by small)) subset_rfl
-  exact (map_mem_smallRoots_iff φ.injective).1 <| mem_smallRoots_of_subset_smallRoots hσ
-    (mem_smallRoots_of_mem_smallPolyValues image) subset_rfl
-
-theorem factorCoeffs_subset_smallRoots (hσ : σ.Absorbs id) {t : ℕ} (le : s + 20 ≤ t := by omega) :
-    factorCoeffs (σ s) S ⊆ smallRoots (σ t) S := fun _ hc ↦ mem_smallRoots_of_le
-  (smallPolyValues_factorCoeffs_subset hσ (mem_smallPolyValues_of_mem hc)) le
-
 theorem isIntegral_of_mem_factorCoeffs {c : K} (hc : c ∈ factorCoeffs g ∅) : IsIntegral ℤ c := by
   obtain ⟨q, r, monic, small, i, rfl⟩ := hc
   refine isIntegral_iff_forall_mem_valuationSubring.2 fun O _ ↦ O.mem_of_valuation_le_one _ ?_
@@ -142,48 +128,5 @@ theorem exists_smul_coeff_mem_factorCoeffs [Fintype τ] (card : Fintype.card τ 
   exact ⟨c, c_ne, degree dvd, fun m ↦ ⟨φ (c • Q), _, monic, product, keeps dvd ⟨m, rfl⟩⟩⟩
 
 end Coefficients
-
-namespace SameRelations
-
-variable {S : Set (K × K')} {G : MvPolynomial τ (K × K')}
-
-theorem support_map_eq (h : SameRelations g S) (hG : G ∈ smallPolysOver g S τ) :
-    (map (RingHom.fst K K') G).support = (map (RingHom.snd K K') G).support := by
-  ext m
-  simpa [coeff_map] using (h _ (coeff_mem_smallPolyValues hG m)).not
-
-theorem isUnit_map_iff (h : SameRelations g S) (hG : G ∈ smallPolysOver g S τ) :
-    IsUnit (map (RingHom.fst K K') G) ↔ IsUnit (map (RingHom.snd K K') G) := by
-  simp only [isUnit_iff_totalDegree_of_isReduced, isUnit_iff_ne_zero, ← mem_support_iff,
-    totalDegree, h.support_map_eq hG]
-
-end SameRelations
-
-theorem SameRelationsAt.irreducible_map_snd {S : Set (K × K')} {τ : Type*} [Fintype τ]
-    [IsAlgClosed K] (h : SameRelationsAt σ S (s + 20)) (card : Fintype.card τ ≤ σ s)
-    {G : MvPolynomial τ (K × K')} (hG : G ∈ smallPolysOver (σ s) S τ)
-    (irreducible : Irreducible (map (RingHom.fst K K') G)) :
-    Irreducible (map (RingHom.snd K K') G) := by
-  have low : SameRelations (σ s) S := (h.of_le le_self_add).sameRelations
-  refine ⟨(low.isUnit_map_iff hG).not.1 irreducible.not_isUnit, fun B D factors ↦ ?_⟩
-  have ne_zero : map (.snd K K') G ≠ 0 := (low.map_eq_zero_iff hG).not.1 irreducible.ne_zero
-  have deg (i) : (![B, D] i).totalDegree ≤ σ s :=
-    calc (![B, D] i).totalDegree ≤ (map (.snd K K') G).totalDegree :=
-          totalDegree_le_of_dvd_of_isDomain (by fin_cases i <;> simp [factors]) ne_zero
-      _ ≤ σ s := totalDegree_le_of_mem_smallPolysOver ((image_map_smallPolysOver _).le ⟨G, hG, rfl⟩)
-  obtain ⟨S', subset, ⟨-, -, alike⟩, lift⟩ :=
-    h.swap.exists_small_polynomial_of_totalDegree_le card deg (σ.two_le s)
-  choose H hH fst_H using lift
-  let swap := (RingEquiv.prodComm : K × K' ≃+* K' × K).toRingHom
-  have fst_swap : map (.fst K' K) (map swap G) = map (.snd K K') G := map_map ..
-  have snd_swap : map (.snd K' K) (map swap G) = map (.fst K K') G := map_map ..
-  have small : map swap G - H 0 * H 1 ∈ smallPolysOver (σ (s + 9)) S' τ := by
-    small [smallPolysOver_mono le_rfl subset ((image_map_smallPolysOver swap).le ⟨G, hG, rfl⟩)]
-  have zero : map (.fst K' K) (map swap G - H 0 * H 1) = 0 := by simp [fst_swap, fst_H, factors]
-  have copy : map (.fst K K') G = map (.snd K' K) (H 0) * map (.snd K' K) (H 1) := by
-    simpa [snd_swap, sub_eq_zero] using (alike.map_eq_zero_iff small).1 zero
-  have unit (i) : IsUnit (![B, D] i) ↔ IsUnit (map (.snd K' K) (H i)) :=
-    fst_H i ▸ alike.isUnit_map_iff (mem_smallPolyValues_of_le (hH i) (by omega))
-  exact (irreducible.isUnit_or_isUnit copy).imp (unit 0).2 (unit 1).2
 
 end Size

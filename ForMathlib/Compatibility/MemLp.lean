@@ -24,9 +24,6 @@ theorem MemLp.right (h : MemLp f p μ) : eLpNorm f p μ < ⊤ := h
 theorem MemLp.intro (left : AEStronglyMeasurable f μ) (right : eLpNorm f p μ < ⊤) : MemLp f p μ :=
   right
 
-theorem memLp_iff_and : MemLp f p μ ↔ AEStronglyMeasurable f μ ∧ eLpNorm f p μ < ⊤ :=
-  ⟨fun h => ⟨h.left, h.right⟩, fun h => h.2⟩
-
 theorem MemLp.and (h : MemLp f p μ) : AEStronglyMeasurable f μ ∧ eLpNorm f p μ < ⊤ :=
   ⟨h.left, h.right⟩
 

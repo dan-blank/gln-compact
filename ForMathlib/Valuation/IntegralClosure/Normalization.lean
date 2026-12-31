@@ -1,4 +1,6 @@
-import ForMathlib.Field.Point.Specialization
+import ForMathlib.CommutativeAlgebra.Localization.Specialization
+import ForMathlib.Field.Transcendence.Dimension
+import ForMathlib.Field.Embedding
 import ForMathlib.Valuation.Basic
 import ForMathlib.Valuation.IntegralClosure.Basic
 

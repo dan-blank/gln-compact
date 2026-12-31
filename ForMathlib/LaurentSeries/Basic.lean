@@ -28,9 +28,6 @@ instance isScalarTower_algebra_of_tower {T : Type*} [CommRing T] [Algebra R S] [
     simp [HahnSeries.algebraMap_apply', PowerSeries.algebraMap_apply,
       IsScalarTower.algebraMap_apply R S T]
 
-theorem isUnit_single_one (m : ℤ) : IsUnit (single m 1 : R⸨X⸩) :=
-  .of_mul_eq_one (single (-m) 1) (by simp [HahnSeries.single_mul_single])
-
 theorem coeff_mul_eq_sum_Icc {f g : R⸨X⸩} {a b : ℤ}
     (hf : ∀ k < a, f.coeff k = 0) (hg : ∀ k < b, g.coeff k = 0) (m : ℤ) :
     (f * g).coeff m = ∑ k ∈ Finset.Icc a (m - b), f.coeff k * g.coeff (m - k) := by
@@ -53,14 +50,6 @@ theorem order_eq_of_coeff {f : R⸨X⸩} {m : ℤ} (hf : ∀ n < m, f.coeff n = 
     f.order = m :=
   (HahnSeries.order_le_of_coeff_ne_zero hm).antisymm <|
     (HahnSeries.le_order_iff_forall (HahnSeries.ne_zero_of_coeff_ne_zero hm)).2 hf
-
-theorem valuation_eq_exp_neg_order {f : F⸨X⸩} (hf : f ≠ 0) :
-    Valued.v f = WithZero.exp (-f.order) := by
-  obtain ⟨D, hD⟩ : ∃ D : ℤ, Valued.v f = WithZero.exp (-D) :=
-    ⟨-WithZero.log (Valued.v f), by simp [WithZero.exp_log, hf]⟩
-  have order_eq : f.order = D := eq_of_forall_le_iff fun m ↦ by
-    simp [HahnSeries.le_order_iff_forall hf, ← valuation_le_iff_coeff_lt_eq_zero, hD]
-  rw [hD, order_eq]
 
 theorem ringHom_ext {σ τ : R⸨X⸩ →+* S} (h : ∀ g : R⟦X⟧, σ g = τ g) : σ = τ :=
   IsLocalization.ringHom_ext (.powers (PowerSeries.X : R⟦X⟧)) (RingHom.ext h)
@@ -89,18 +78,6 @@ theorem mapRingHom_algebraMap (e : R →+* S) (a : R) :
     mapRingHom e (algebraMap R R⸨X⸩ a) = algebraMap S S⸨X⸩ (e a) := by
   rw [algebraMap_eq_hahnSeriesC, algebraMap_eq_hahnSeriesC]
   exact HahnSeries.map_C a e
-
-theorem mapRingHom_injective {e : R →+* S} (he : Function.Injective e) :
-    Function.Injective (mapRingHom e) :=
-  fun _ _ eq ↦ HahnSeries.ext (funext fun n ↦ he congr(($eq).coeff n))
-
-theorem order_mapRingHom {e : R →+* S} (he : Function.Injective e) (f : R⸨X⸩) :
-    (mapRingHom e f).order = f.order := by
-  obtain rfl | hf := eq_or_ne f 0
-  · simp
-  refine order_eq_of_coeff (fun n hn ↦ ?_) ?_
-  · simp [HahnSeries.coeff_eq_zero_of_lt_order hn]
-  · simpa [map_eq_zero_iff e he] using hf
 
 def twist (σ : R →+* S) (μ : Sˣ) : R⸨X⸩ →+* S⸨X⸩ where
   toFun f := ⟨fun n : ℤ ↦ ↑(μ ^ n) * σ (f.coeff n),
@@ -145,11 +122,6 @@ theorem exists_mapRingHom_eq {e : R →+* S} (he : Function.Injective e) {f : S�
 theorem exists_mapRingHom_subtype_eq {O : ValuationSubring F} {f : F⸨X⸩} (hf : ∀ n, f.coeff n ∈ O) :
     ∃ g : O⸨X⸩, mapRingHom O.subtype g = f :=
   exists_mapRingHom_eq O.subtype_injective fun n ↦ ⟨⟨_, hf n⟩, rfl⟩
-
-theorem derivative_mapRingHom (e : R →+* S) (f : R⸨X⸩) :
-    derivative S (mapRingHom e f) = mapRingHom e (derivative R f) := by
-  ext n
-  simp
 
 theorem derivative_coe (g : PowerSeries R) :
     derivative R (g : R⸨X⸩) = (CompatibilityTheory.PowerSeries.derivative R g : PowerSeries R) := by

@@ -22,11 +22,6 @@ theorem weight_normalizedWeight {n : ℕ} (a : WittIndex (fun _ : ι => n) →�
     a.weight (normalizedWeight p) = monomialWeight p a / p ^ (n - 1) :=
   (coordWeight_const (1 / p ^ (n - 1) : ℝ) a).trans (by ring)
 
-theorem natCast_coordWeight_one (a : WittIndex dep →₀ ℕ) :
-    (Finsupp.weight (coordWeight p dep (1 : ι → ℕ)) a : ℕ) =
-      Finsupp.weight (coordWeight p dep (1 : ι → ℝ)) a := by
-  simp [Finsupp.weight_apply, Finsupp.sum, coordWeight]
-
 theorem normalizedWeightLE_one_eq_totalWeightLE [NeZero p] (n k : ℕ) :
     normalizedWeightLE p K (fun _ : ι => n) 1 k = totalWeightLE p K _ (k * p ^ (n - 1)) := by
   ext F

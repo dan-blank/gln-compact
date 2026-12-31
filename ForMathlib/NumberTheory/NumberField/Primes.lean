@@ -13,8 +13,6 @@ abbrev NonzeroPrime (K : Type) [Field K] [NumberField K] := HeightOneSpectrum (�
 
 def primeNorm (v : NonzeroPrime K) : ℝ := Ideal.absNorm v.asIdeal
 
-theorem primeNorm_eq_absNorm (v : NonzeroPrime K) : primeNorm v = (Ideal.absNorm v.asIdeal : ℝ) := rfl
-
 theorem two_le_primeNorm (v : NonzeroPrime K) : 2 ≤ primeNorm v :=
   Nat.ofNat_le_cast.2 (NumberField.HeightOneSpectrum.one_lt_absNorm v)
 
@@ -50,13 +48,6 @@ theorem UnramifiedOutside.mul_right (m t : Ideal (𝓞 K)) (hr : UnramifiedOutsi
 scoped instance finiteQuotientAsIdealPow (v : NonzeroPrime K) (k : ℕ) : Finite (𝓞 K ⧸ v.asIdeal ^ k) :=
   Ideal.finiteQuotientOfFreeOfNeBot _ (pow_ne_zero k v.ne_bot)
 
-def primesContaining (F : Type) [Field F] (r : ℕ) : Set (HeightOneSpectrum (𝓞 F)) := {P | (r : 𝓞 F) ∈ P.asIdeal}
-
-theorem finite_primesContaining (F : Type) [Field F] [NumberField F] {r : ℕ} (hr : r ≠ 0) : (primesContaining F r).Finite := by
-  refine (Ideal.finite_factors (I := Ideal.span {(r : 𝓞 F)}) ?_).subset fun P hP => ?_
-  · simpa using hr
-  · exact Ideal.dvd_iff_le.2 ((Ideal.span_singleton_le_iff_mem _).2 hP)
-
 theorem multiplicity_asIdeal_eq_zero {v : NonzeroPrime K} {I : Ideal (𝓞 K)} (h : ¬ v.asIdeal ∣ I) :
     multiplicity v.asIdeal I = 0 :=
   multiplicity_eq_of_emultiplicity_eq_some (emultiplicity_eq_zero.2 h)
@@ -64,8 +55,5 @@ theorem multiplicity_asIdeal_eq_zero {v : NonzeroPrime K} {I : Ideal (𝓞 K)} (
 theorem multiplicity_asIdeal_pos {v : NonzeroPrime K} {I : Ideal (𝓞 K)} (hI : I ≠ ⊥) (h : v.asIdeal ∣ I) :
     0 < multiplicity v.asIdeal I :=
   (FiniteMultiplicity.of_prime_left v.prime hI).le_multiplicity_of_pow_dvd (by rwa [pow_one])
-
-theorem multiplicity_asIdeal_self (v : NonzeroPrime K) : multiplicity v.asIdeal v.asIdeal = 1 :=
-  multiplicity_eq_of_emultiplicity_eq_some (FiniteMultiplicity.of_prime_left v.prime v.ne_bot).emultiplicity_self
 
 end AlgebraicNumberTheory

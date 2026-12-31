@@ -182,14 +182,6 @@ private theorem exists_clear (g : GL (Fin n) K) (m : ℕ) :
       simp only [s, Equiv.swap_apply_def]
       split_ifs <;> order
 
-omit [IsDomain R] [IsDiscreteValuationRing R] [Algebra R K] [IsFractionRing R K] [CommRing R] in
-theorem isUniformizer_iff_valuation {Γ : Type*} [LinearOrderedCommGroupWithZero Γ]
-    (v : Valuation K Γ) [v.IsRankOneDiscrete] :
-    IsUniformizer v.valuationSubring ϖ ↔ v.IsUniformizer ϖ :=
-  ⟨fun ⟨_, hπ, e⟩ => e ▸ v.isUniformizer_of_maximalIdeal_eq_span hπ.maximalIdeal_eq, fun h =>
-    ⟨⟨ϖ, h.val_lt_one.le⟩, (IsDiscreteValuationRing.irreducible_iff_uniformizer _).2
-      (Valuation.IsUniformizer.is_generator h), rfl⟩⟩
-
 theorem IsUniformizer.exists_eq_mul_zpow (hϖ : IsUniformizer R ϖ) {x : K} (hx : x ≠ 0) :
     ∃ (m : ℤ) (u : Rˣ), x = algebraMap R K u * (ϖ : K) ^ m := by
   obtain ⟨π, hπ, h⟩ := hϖ

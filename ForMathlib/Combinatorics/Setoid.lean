@@ -1,8 +1,5 @@
 import ForMathlib.Compatibility02.Lemmas
 
-def Determines {Ω α β : Type*} (s : Set Ω) (Y : Ω → β) (X : Ω → α) : Prop :=
-  ∀ ω ∈ s, ∀ ω' ∈ s, Y ω = Y ω' → X ω = X ω'
-
 namespace Setoid
 
 variable {α β : Type*} {ι : Sort*}

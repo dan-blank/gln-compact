@@ -5,7 +5,7 @@ import ForMathlib.Valuation.IntegralClosure.Normalization
 import ForMathlib.Polynomial.Norm.Growth
 import ForMathlib.Polynomial.Norm.RootBound
 import ForMathlib.Elimination.DegreeHeightBounds
-import ForMathlib.Elimination.Ideal.Relation
+import ForMathlib.Elimination.Root.PrimitiveElement
 import ForMathlib.Compatibility02.LemmasPart03
 later_mathlib
 
@@ -48,8 +48,6 @@ def IntegrallyDominates (e k : ℕ) (b : κ → R) (a : R) : Prop :=
 
 abbrev IntegralGrowth (d e : ℕ) (t : ι → R) (a : R) : Prop :=
   IntegrallyDominates e d (Option.elim · 1 t) a
-
-abbrev IsSmallInteger (e : ℕ) (a : R) : Prop := IntegralGrowth 0 e Empty.elim a
 
 open IntermediateField FunctionField reesClosure
 
@@ -108,48 +106,12 @@ theorem isIntegral_of_forall_isIntegral {A : Type*} [CommRing A] [Algebra A R]
   obtain ⟨y, eq, -⟩ := h
   simpa [eq] using isIntegral_map (A := A) y.2 (evalRingHom 1) (by simpa)
 
-theorem valuation_map_le_pow (h : IntegrallyDominates e k b a) {Ω : Type} {Γ : Type*} [Field Ω]
-    [LinearOrderedCommGroupWithZero Γ]
-    (v : Valuation Ω Γ) (f : R →+* Ω) {r : Ω} (ne : r ≠ 0) (le : ∀ i, v (f (b i)) ≤ v r) :
-    v (f a) ≤ v r ^ k := by
-  have pos : 0 < v r := by simpa [zero_lt_iff]
-  have scaled : IsIntegral v.integer (r⁻¹ ^ k * f a) :=
-    (h.pow_mul_map f _).isIntegral_of_forall_isIntegral fun i ↦
-    (Valuation.integer.integers v).isIntegral_iff_v_le_one.2
-      (by simpa [inv_mul_le_one₀ pos] using le i)
-  simpa [inv_mul_le_one₀ (pow_pos pos k)] using
-    (Valuation.integer.integers v).isIntegral_iff_v_le_one.1 scaled
-
 theorem norm_map_le_two_pow_mul_pow (h : IntegrallyDominates e k b a) (f : R →+* ℂ) (pos : 0 < ρ)
     (le : ∀ i, ‖f (b i)‖ ≤ ρ) :
     ‖f a‖ ≤ 2 ^ e * ρ ^ k := by
   obtain ⟨y, eq, bound⟩ := h
   simpa [eq, abs_of_pos pos, mul_inv_le_iff₀, pos, le] using
     bound ((eval₂RingHom f (ρ : ℂ)⁻¹).comp (Subring.subtype _))
-
-theorem trans {b' : κ' → R} (h : IntegrallyDominates e k b a)
-    (h' : ∀ i, IntegrallyDominates e' l b' (b i)) :
-    IntegrallyDominates (e + k * e') (k * l) b' a := by
-  choose y y_eq y_le using h'
-  have scaled : IntegrallyDominates e k (fun i ↦ (y i).1) (monomial (k * l) a) := by
-    simpa only [y_eq, ← pow_mul', X_pow_mul_C, C_mul_X_pow_eq_monomial] using
-      h.pow_mul_map C (X ^ l)
-  let z : reesClosure b' :=
-    ⟨monomial (k * l) a, scaled.isIntegral_of_forall_isIntegral fun i ↦ (y i).2⟩
-  have within : IntegrallyDominates e k y z := of_map (Subring.subtype_injective _) scaled
-  refine ⟨z, rfl, fun χ small ↦ ?_⟩
-  calc ‖χ z‖ ≤ 2 ^ e * (2 ^ e') ^ k :=
-        within.norm_map_le_two_pow_mul_pow χ (by positivity) fun i ↦ y_le i χ small
-    _ = 2 ^ (e + k * e') := by ring
-
-theorem of_range_subset {b' : κ' → R} (h : IntegrallyDominates e k b a)
-    (subset : range b ⊆ range b') :
-    IntegrallyDominates e k b' a := by
-  choose j eq using range_subset_iff.1 subset
-  exact mul_one k ▸ h.trans (e' := 0) fun i ↦ eq i ▸ self b' (j i)
-
-theorem integralGrowth (h : IntegrallyDominates e k b a) : IntegralGrowth k e b a :=
-  h.of_range_subset (range_subset_iff.2 fun i ↦ ⟨some i, rfl⟩)
 
 theorem intCast {n : ℤ} (le : n.natAbs ≤ 2 ^ e) : IntegrallyDominates e 0 b n :=
   ⟨n, by simp, fun _ _ ↦ by simpa using (Nat.cast_le (α := ℝ)).2 le⟩
@@ -167,9 +129,6 @@ theorem mul (h : IntegrallyDominates e k b a) (h' : IntegrallyDominates e' l b a
   obtain ⟨y', eq', le'⟩ := h'
   exact ⟨y * y', by simp [eq, eq', monomial_mul_monomial], fun χ small ↦ by
     grw [map_mul, norm_mul, le χ small, le' χ small, pow_add]⟩
-
-theorem neg (h : IntegrallyDominates e k b a) : IntegrallyDominates e k b (-a) := by
-  simpa using h.mul (intCast (n := -1) (e := 0) le_rfl)
 
 theorem prod {I : Finset ι} {u : ι → R} {e k : ι → ℕ}
     (hu : ∀ j ∈ I, IntegrallyDominates (e j) (k j) b (u j)) :
@@ -192,11 +151,6 @@ theorem sum {I : Finset ι} {u : ι → R} (card_le : I.card ≤ 2 ^ e')
   grw [map_sum, norm_sum_le_of_le _ (le · · χ small), Finset.sum_const, nsmul_eq_mul, card_le]
   exact le_of_eq (by push_cast; ring)
 
-theorem sub (h : IntegrallyDominates e k b a) (h' : IntegrallyDominates e k b a') :
-    IntegrallyDominates (e + 1) k b (a - a') := by
-  simpa [sub_eq_add_neg] using sum (I := .univ) (u := ![a, -a']) (e' := 1) le_rfl
-    (by simpa [Fin.forall_fin_two] using ⟨h, h'.neg⟩)
-
 theorem esymm [Fintype ι] {u : ι → R} (card_le : Fintype.card ι ≤ 2 ^ e')
     (hu : ∀ i, IntegrallyDominates e k b (u i)) (j : ℕ) :
     IntegrallyDominates (j * (e + e')) (j * k) b ((Finset.univ.val.map u).esymm j) := by
@@ -204,16 +158,6 @@ theorem esymm [Fintype ι] {u : ι → R} (card_le : Fintype.card ι ≤ 2 ^ e')
   refine sum ?_ fun I hI ↦ ?_
   · grw [Finset.card_powersetCard, Nat.choose_le_pow, Finset.card_univ, card_le, pow_mul']
   · simpa [Finset.mem_powersetCard_univ.1 hI] using prod (I := I) fun i _ ↦ hu i
-
-theorem of_pow {m : ℕ} (pos : 0 < m) (h : IntegrallyDominates (m * e) (m * k) b (a ^ m)) :
-    IntegrallyDominates e k b a := by
-  obtain ⟨y, eq, le⟩ := h
-  rw [mul_comm, ← monomial_pow] at eq
-  have power : monomial k a ^ m ∈ reesClosure b := by simpa only [eq] using y.2
-  have mem : monomial k a ∈ reesClosure b := IsIntegral.of_pow pos power
-  obtain rfl : y = ⟨_, mem⟩ ^ m := Subtype.ext eq
-  refine ⟨⟨_, mem⟩, rfl, fun χ small ↦ le_of_pow_le_pow_left₀ pos.ne' (by positivity) ?_⟩
-  simpa only [map_pow, norm_pow, pow_mul'] using le χ small
 
 theorem of_monic_of_isRoot {p : R[X]} (monic : p.Monic) (root : p.IsRoot a)
     (coeff : ∀ i < p.natDegree,
@@ -244,22 +188,12 @@ theorem of_monic_of_isRoot {p : R[X]} (monic : p.Monic) (root : p.IsRoot a)
 
 end IntegrallyDominates
 
-theorem IsSmallInteger.mono (h : IsSmallInteger e a) (le : e ≤ e') : IsSmallInteger e' a :=
-  IntegrallyDominates.mono h le
-
 namespace IntegralGrowth
 
 theorem mono (h : IntegralGrowth d e t a) (hd : d ≤ d') (he : e ≤ e') :
     IntegralGrowth d' e' t a := by
   simpa [hd] using (IntegrallyDominates.mono h he).mul
     ((IntegrallyDominates.self (e := 0) _ none).pow (d' - d))
-
-theorem self (t : ι → R) (i : ι) : IntegralGrowth 1 0 t (t i) := IntegrallyDominates.self _ (some i)
-
-theorem of_range_subset {u : κ → R} (h : IntegralGrowth d e t a) (subset : range t ⊆ range u) :
-    IntegralGrowth d e u a :=
-  IntegrallyDominates.of_range_subset h
-    (by simpa only [Option.range_elim] using insert_subset_insert subset)
 
 theorem isIntegral_of_forall_isIntegral {A : Type*} [CommRing A] [Algebra A R]
     (h : IntegralGrowth d e t a) (ht : ∀ i, IsIntegral A (t i)) : IsIntegral A a :=
@@ -278,30 +212,15 @@ theorem comp_iff (f : R →+* S) {a : S} :
 theorem map (h : IntegralGrowth d e t a) (f : R →+* S) : IntegralGrowth d e (f ∘ t) (f a) :=
   (comp_iff f).2 (IntegrallyDominates.map h f)
 
-theorem map_of_empty (h : IntegralGrowth d e Empty.elim a) (f : R →+* S) {b : κ → S} :
-    IntegrallyDominates e 0 b (f a) := by
-  simpa using (IntegrallyDominates.map h f).trans (e' := 0) (l := 0)
-    (Option.rec (by simpa using .one) Empty.rec)
-
 theorem of_map {f : R →+* S} (injective : Function.Injective f)
     (h : IntegralGrowth d e (f ∘ t) (f a)) :
     IntegralGrowth d e t a :=
   IntegrallyDominates.of_map injective ((comp_iff f).1 h)
 
-theorem subring (h : IntegralGrowth d e t a) {A : Subring R} (ht : ∀ i, t i ∈ A) (ha : a ∈ A) :
-    IntegralGrowth d e (⟨t ·, ht _⟩ : ι → A) ⟨a, ha⟩ :=
-  of_map A.subtype_injective h
-
 theorem norm_map_le (h : IntegralGrowth d e t a) (f : R →+* ℂ) (one_le : 1 ≤ ρ)
     (le : ∀ i, ‖f (t i)‖ ≤ ρ) :
     ‖f a‖ ≤ 2 ^ e * ρ ^ d :=
   IntegrallyDominates.norm_map_le_two_pow_mul_pow h f (by positivity) (Option.rec (by simpa) le)
-
-theorem integrallyDominates (h : IntegralGrowth d e (monomial 1 ∘ t) (monomial k a)) :
-    IntegrallyDominates e k t a := by
-  have mem : monomial k a ∈ reesClosure t := h.isIntegral
-  have within : IntegralGrowth d e (gen t) ⟨_, mem⟩ := h.subring (fun i ↦ (gen t i).2) mem
-  exact ⟨⟨_, mem⟩, rfl, fun χ small ↦ by simpa using within.norm_map_le χ le_rfl small⟩
 
 theorem of_mem_smallPolyValues (ha : a ∈ smallPolyValues g (range t)) :
     IntegralGrowth g g t a := by
@@ -405,25 +324,6 @@ theorem mem_smallPolyValues (h : IntegralGrowth d e t a) (mem : a ∈ adjoin ℚ
   have growth : IntegralGrowth d e X P := of_map (f := (aeval t).toRingHom)
     (independent.restrictScalars Int.cast_injective) (by simpa [Function.comp_def] using h)
   exact mem_smallPolyValues_range.2 ⟨P, growth.polySizeLE, rfl⟩
-
-theorem mem_smallRoots {σ : GrowthScale} {s : ℕ} (card_le : Fintype.card ι ≤ σ.dim s)
-    (h : IntegralGrowth (σ s) (σ s) t a)
-    (degree_le : (minpoly (adjoin ℚ (range t)) a).natDegree ≤ σ s) :
-    a ∈ smallRoots (σ (s + 10)) (range t) := by
-  set E := adjoin ℚ (range t)
-  let t' (i) : E := ⟨t i, subset_adjoin _ _ ⟨i, rfl⟩⟩
-  replace h : IntegralGrowth (σ s) (σ s) (algebraMap E K ∘ t') a := h
-  let p := (minpoly E a).map (algebraMap E K)
-  have coeff (i) : p.coeff i ∈ smallPolyValues (σ (s + 8)) (range t) := by
-    rw [Polynomial.coeff_map]
-    exact smallPolyValues_mono (by small) subset_rfl
-      (((h.coeff_minpoly degree_le i).map (algebraMap E K)).mem_smallPolyValues independent
-        (Subtype.prop _))
-  have small : p ∈ smallPolyValues (σ (s + 10)) (insert .X (Polynomial.C '' range t)) :=
-    smallPolyValues_mono (by small) subset_rfl
-    (polynomial_mem_smallPolyValues_of_coeff (Polynomial.natDegree_map_le.trans degree_le) coeff)
-  have integral : IsIntegral E a := h.isIntegral_of_forall_isIntegral fun _ ↦ isIntegral_algebraMap
-  exact ⟨p, small, Polynomial.map_ne_zero (minpoly.ne_zero integral), by simp [p]⟩
 
 end IntegralGrowth
 

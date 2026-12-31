@@ -10,13 +10,6 @@ theorem Function.HasFiniteSupport.indicator {α M : Type*} [Zero M] {f : α → 
 theorem Real.le_exp_posLog (t : ℝ) : t ≤ exp (log⁺ t) :=
   (le_exp_log t).trans (exp_le_exp.mpr (le_max_right _ _))
 
-theorem AbsoluteValue.log_iSup_mul {K ι : Type*} [Field K] [Finite ι] (w : AbsoluteValue K ℝ)
-    {c : K} (hc : c ≠ 0)
-    {x : ι → K} (hx : x ≠ 0) : log (⨆ i, w (c * x i)) = log (w c) + log (⨆ i, w (x i)) := by
-  obtain ⟨i, hi⟩ := ne_iff.1 hx
-  have pos : 0 < ⨆ i, w (x i) := (w.pos hi).trans_le (Finite.le_ciSup_of_le i le_rfl)
-  simp only [map_mul, ← Real.mul_iSup_of_nonneg (w.nonneg c), log_mul (w.ne_zero hc) pos.ne']
-
 namespace NumberField
 
 @[irreducible] noncomputable def absLogHeight {K ι : Type*} [Field K] [CharZero K]
@@ -123,11 +116,6 @@ theorem exists_numberField_map_eq_of_isIntegral {x : ι → K} (hx : ∀ i, IsIn
     ∃ (F : IntermediateField ℚ K) (_ : NumberField F) (y : ι → F), x = fun i ↦ (y i : K) :=
   have := finiteDimensional_adjoin (Set.forall_mem_range.mpr hx)
   ⟨adjoin ℚ (Set.range x), {}, fun i ↦ ⟨x i, subset_adjoin ℚ _ ⟨i, rfl⟩⟩, rfl⟩
-
-theorem exists_numberField_algebraMap_eq {x : K} (hx : IsIntegral ℚ x) :
-    ∃ (F : IntermediateField ℚ K) (_ : NumberField F) (y : F), algebraMap F K y = x :=
-  have := adjoin.finiteDimensional hx
-  ⟨ℚ⟮x⟯, {}, AdjoinSimple.gen ℚ x, rfl⟩
 
 omit [Finite ι] in
 theorem _root_.IntermediateField.exists_eq_mul_coe_of_div_mem (F : IntermediateField ℚ K)
@@ -241,12 +229,6 @@ theorem absLogHeight₁_eq_logHeight₁_div_finrank {F : Type*} [Field F] [Numbe
     absLogHeight₁ x = logHeight₁ x / finrank ℚ F := by
   rw [absLogHeight₁_eq_absLogHeight, absLogHeight_eq_logHeight_div_finrank, logHeight₁_eq_logHeight]
 
-theorem affineLogHeight_eq_absLogHeight_cons {n : ℕ} (x : Fin n → K) :
-    affineLogHeight x = absLogHeight (Fin.cons 1 x : Fin (n + 1) → K) := by
-  rw [affineLogHeight, ← absLogHeight_comp_equiv (finSuccEquiv n)]
-  congr with i
-  cases i using Fin.cases <;> simp
-
 @[simp] theorem absLogHeight_zero : absLogHeight (0 : ι → K) = 0 := by
   simpa [absLogHeight_eq_logHeight_div_finrank,
     ← Pi.zero_def] using absLogHeight_map (algebraMap ℚ K) (0 : ι → ℚ)
@@ -325,9 +307,6 @@ variable {K : Type*} [Field K] [NumberField K]
 
 theorem finrank_mul_absLogHeight (x : ι → K) : finrank ℚ K * absLogHeight x = logHeight x := by
   rw [absLogHeight_eq_logHeight_div_finrank, mul_div_cancel₀ _ (mod_cast finrank_pos.ne')]
-
-theorem finrank_mul_absLogHeight₁ (x : K) : finrank ℚ K * absLogHeight₁ x = logHeight₁ x := by
-  rw [absLogHeight₁_eq_logHeight₁_div_finrank, mul_div_cancel₀ _ (mod_cast finrank_pos.ne')]
 
 theorem Place.log_iSup_abs_elim_one (w : Place K) (x : ι → K) :
     log (⨆ o : Option ι, w.abs (o.elim 1 x)) = log⁺ (⨆ i, w.abs (x i)) := by
@@ -411,17 +390,6 @@ theorem affineLogHeight_le_of_forall_place {x : ι → K} {y : κ → K} {C : �
     (fun w ↦ by positivity [@posLog_nonneg (⨆ j, w.abs (y j)), @posLog_nonneg C]) fun w i ↦ ?_
   grw [le w _ (one_le_exp posLog_nonneg) (w.abs_le_exp_posLog_iSup y),
     w.pow_arch_le_exp hC (le_exp_posLog C), exp_add, exp_nat_mul _ D, mul_comm]
-
-theorem abs_log_abs_le_finrank_mul_absLogHeight₁ (x : K) (w : Place K) :
-    |log (w.abs x)| ≤ finrank ℚ K * absLogHeight₁ x := by
-  have upper (y : K) : log (w.abs y) ≤ finrank ℚ K * absLogHeight₁ y := by
-    grw [absLogHeight₁_eq_placeAverage, ← le_finrank_mul_placeAverage (fun _ ↦ posLog_nonneg) w]
-    exact le_max_right _ _
-  exact abs_le'.mpr ⟨upper x, by simpa using upper x⁻¹⟩
-
-theorem abs_log_norm_le_finrank_mul_absLogHeight₁ (x : K) (σ : K →+* ℂ) :
-    |log ‖σ x‖| ≤ finrank ℚ K * absLogHeight₁ x := by
-  simpa using abs_log_abs_le_finrank_mul_absLogHeight₁ x (.infinite (InfinitePlace.mk σ))
 
 theorem placeAverage_abs_log_abs (x : K) :
     placeAverage (fun w : Place K ↦ |log (w.abs x)|) = 2 * absLogHeight₁ x := by

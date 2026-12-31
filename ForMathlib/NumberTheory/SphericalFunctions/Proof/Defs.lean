@@ -33,23 +33,8 @@ def staircase : Fin n →₀ ℕ :=
 def blockKernel (t : A) (l : Fin n → ℕ) : MvPolynomial (Fin n) A :=
   ∏ i, ∏ j ∈ Ioi i, (X i - C (if l i = l j then 0 else t) * X j)
 
-def factorSeries (t a : A) : PowerSeries A :=
-  PowerSeries.C t + PowerSeries.C (1 - t) * PowerSeries.mk fun k => a ^ k
-
-def qValue {ι : Type*} [Fintype ι] (t : A) (x : ι → A) (s : ℕ) : A :=
-  PowerSeries.coeff s (∏ i, factorSeries t (x i))
-
-variable (n) in
-def qPoly (t : A) (s : ℕ) : MvPolynomial (Fin n) A := qValue (C t) X s
-
 def IsGradedSeries {σ : Type*} (w : σ → ℕ) (F : PowerSeries (MvPolynomial σ A)) : Prop :=
   ∀ d, IsWeightedHomogeneous w (PowerSeries.coeff d F) d
-
-def tupleB (t : A) (l : Fin n → ℕ) : A :=
-  ∏ k ∈ (univ.image l).erase 0, ∏ i ∈ range #{i | l i = k}, (1 - t ^ (i + 1))
-
-variable (n) in
-def partitions (d : ℕ) : Finset (Fin n → ℕ) := {l ∈ piAntidiag univ d | Antitone l}
 
 def laurentX (n : ℕ) (i : Fin n) : (AddMonoidAlgebra ℂ (Fin n → ℤ))ˣ :=
   ⟨.single (Pi.single i 1) 1, .single (-Pi.single i 1) 1,
@@ -57,15 +42,5 @@ def laurentX (n : ℕ) (i : Fin n) : (AddMonoidAlgebra ℂ (Fin n → ℤ))ˣ :=
     by simp [AddMonoidAlgebra.single_mul_single, AddMonoidAlgebra.one_def]⟩
 
 end Polynomials
-
-section Matrices
-
-open Matrix
-
-variable {K : Type*} [Field K] {n : ℕ}
-
-abbrev oneAdd (X : Matrix (Fin n) (Fin n) K) (h : X * X = 0) : GL (Fin n) K := SquareZeroUnits.oneAdd X h
-
-end Matrices
 
 end Science.SphericalFunctions

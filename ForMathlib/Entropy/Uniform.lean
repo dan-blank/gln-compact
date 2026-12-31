@@ -81,39 +81,4 @@ theorem entropy_prod_add_le {γ : Type*} {Z : Ω → γ} (hX : Z.FactorsThrough 
   rw [entropy_eq_add_condEntropy pair, entropy_eq_add_condEntropy hX, entropy_eq_add_condEntropy hY]
   linarith
 
-theorem condEntropy_le_prob_add_of_determines (hs : s.Nonempty) {T D : Ω → Prop}
-    (known : Determines s Y T)
-    (tells : Determines {ω | ω ∈ s ∧ ¬T ω ∧ ¬D ω} Y E) {r : ℝ} (hr : 1 ≤ r) :
-    s.condEntropy E Y ≤ s.prob T + (r⁻¹ + log r * s.prob D) := by
-  suffices le : ∀ ω ∈ s, (s.fibre Y ω).entropy E ≤
-      (s.fibre Y ω).prob T + (r⁻¹ + log r * (s.fibre Y ω).prob D) by
-    calc s.condEntropy E Y = 𝔼 ω ∈ s, (s.fibre Y ω).entropy E := condEntropy_eq_expect
-      _ ≤ 𝔼 ω ∈ s, ((s.fibre Y ω).prob T + (r⁻¹ + log r * (s.fibre Y ω).prob D)) :=
-          expect_le_expect le
-      _ = s.prob T + (r⁻¹ + log r * s.prob D) := by
-          simp only [expect_add_distrib, ← mul_expect, expect_const hs, expect_prob_fibre]
-  intro ω hω
-  classical
-  set t := s.fibre Y ω
-  have ht : t.Nonempty := fibre_nonempty hω
-  have gibbs (b : Prop) {r : ℝ} (hr : 1 ≤ r) : t.entropy E ≤ r⁻¹ + log r * t.prob (E · = b) := by
-    let ℓ (a : Prop) := r⁻¹ + log r * if a = b then 1 else 0
-    have total : ∑ a ∈ {b, ¬b}, exp (-ℓ a) ≤ 1 := calc
-      _ = (r⁻¹ + 1) / exp r⁻¹ := by
-        simp [ℓ, exp_add, exp_neg, exp_log (one_pos.trans_le hr), add_one_mul, div_eq_mul_inv]
-      _ ≤ 1 := by grw [add_one_le_exp, div_self_le_one]
-    calc t.entropy E ≤ 𝔼 χ ∈ t, ℓ (E χ) := entropy_le_expect ht (by grind) ℓ total
-      _ = r⁻¹ + log r * t.prob (E · = b) := by
-        simp only [ℓ, expect_add_distrib, expect_const ht, ← mul_expect, expect_ite_eq_prob]
-  have log_nonneg := log_nonneg hr
-  obtain all | ⟨b, le⟩ : (∀ χ ∈ t, T χ) ∨ ∃ b, ∀ χ ∈ t, E χ = b → D χ := by
-    rw [Prop.exists]
-    grind [Determines, mem_fibre]
-  · calc t.entropy E ≤ 1 := by simpa using gibbs True le_rfl
-      _ ≤ t.prob T + (r⁻¹ + log r * t.prob D) := by
-        grw [prob_eq_one ht all, ← prob_nonneg (E := D)]
-        simpa using by positivity
-  · calc t.entropy E ≤ r⁻¹ + log r * t.prob D := by grw [gibbs b hr, prob_mono le]
-      _ ≤ t.prob T + (r⁻¹ + log r * t.prob D) := le_add_of_nonneg_left prob_nonneg
-
 end Finset

@@ -35,15 +35,6 @@ def hallLittlewoodLaurent (t : A) (l : Fin n → ℤ) (z : Fin n → Aˣ) : A :=
 
 def schurLaurent (l : Fin n → ℤ) (z : Fin n → Aˣ) : A := hallLittlewoodLaurent 0 l z
 
-def hallLittlewoodP (n : ℕ) (t : A) (μ : YoungDiagram) : MvPolynomial (Fin n) A :=
-  if μ.colLen 0 ≤ n then hallLittlewood t fun i => μ.rowLen i else 0
-
-def hallLittlewoodB (t : A) (μ : YoungDiagram) : A :=
-  ∏ k ∈ μ.rowLens.toFinset, ∏ i ∈ range (μ.rowLens.count k), (1 - t ^ (i + 1))
-
-def hallLittlewoodQ (n : ℕ) (t : A) (μ : YoungDiagram) : MvPolynomial (Fin n) A :=
-  C (hallLittlewoodB t μ) * hallLittlewoodP n t μ
-
 end HallLittlewood
 
 section Hecke

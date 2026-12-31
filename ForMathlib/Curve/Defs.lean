@@ -84,38 +84,8 @@ def sections (D : Divisor k K) : Submodule k K where
   zero_mem' P := by simp
   smul_mem' a _ hf P := (P.polesLE (D P)).smul_mem a (hf P)
 
-def ell (D : Divisor k K) : ℕ := finrank k D.sections
-
 end Divisor
 
 def div (f : K) : Divisor k K := ∑ᶠ P, .single P (P.ord f)
-
-def poles (f : K) : Divisor k K := (div k f)⁻
-
-abbrev diff (f : K) : Ω[K⁄k] := KaehlerDifferential.D k K f
-
-def formRatio {k : Type*} [Field k] [Algebra k K] (ω η : Ω[K⁄k]) : K :=
-  (LinearMap.toSpanSingleton K _ η).leftInverse ω
-
-variable {k} in
-def dualVectorField (η : Ω[K⁄k]) : Derivation k K K :=
-  (LinearMap.toSpanSingleton K _ η).leftInverse.compDer (KaehlerDifferential.D k K)
-
-def derivation (t : K) : Derivation k K K := dualVectorField (diff k t)
-
-def formsOn (A : Set K) : Submodule k Ω[K⁄k] :=
-  Submodule.span k {s | ∃ c ∈ A, ∃ u ∈ A, s = c • KaehlerDifferential.D k K u}
-
-variable (K) in
-def regularForms : Submodule k Ω[K⁄k] := ⨅ P : Place k K, formsOn k (P.ring : Set K)
-
-variable (K) in
-def genus : ℕ := finrank k (regularForms k K)
-
-variable {k} in
-def Place.ordForm (P : Place k K) (ω : Ω[K⁄k]) : ℤ := P.ord (formRatio ω (diff k P.uniformizer))
-
-variable {k} in
-def divForm (ω : Ω[K⁄k]) : Divisor k K := ∑ᶠ P, .single P (P.ordForm ω)
 
 end Curve

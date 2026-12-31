@@ -85,7 +85,4 @@ theorem IsGaussSumData.mem_of_mul_mem_inverseDifferent {β : K} {c : Ideal (𝓞
       _ ≤ m := by rw [Ideal.mul_sup]; exact sup_le h2 Ideal.mul_le_right
   exact (Ideal.span_singleton_le_iff_mem m).1 h3
 
-theorem absNorm_mul_differentIdeal (m : Ideal (𝓞 K)) : Ideal.absNorm (m * differentIdeal ℤ (𝓞 K)) = level m := by
-  rw [map_mul, absNorm_differentIdeal K, level, mul_comm]
-
 end HeckeCharacter

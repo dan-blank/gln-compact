@@ -9,16 +9,6 @@ namespace Size
 
 variable {R ι τ : Type*} [CommRing R] {g g' : ℕ} {S : Set R} {P : MvPolynomial τ R}
 
-theorem homogeneousComponent_mem_smallPolysOver [Fintype τ] {σ : GrowthScale} {s : ℕ}
-    (hτ : Fintype.card τ ≤ σ s)
-    (hP : P ∈ smallPolysOver (σ s) S τ) (e : ℕ) :
-    homogeneousComponent e P ∈ smallPolysOver (σ (s + 2)) S τ := by
-  refine mem_smallPolysOver_of_coeff hτ
-    (le_trans ?_ (totalDegree_le_of_mem_smallPolysOver hP)) fun m ↦ ?_
-  · exact totalDegree_le_of_support_subset (by simp [support_homogeneousComponent])
-  · simp [coeff_homogeneousComponent, ite_mem, coeff_mem_smallPolyValues hP,
-      zero_mem_smallPolyValues]
-
 theorem homogenize_mem_smallPolysOver (hP : P ∈ smallPolysOver g S τ) (b : ι) (ν : τ → ι) :
     homogenize b ν g P ∈ smallPolysOver (2 * g) S ι := by
   let A := MvPolynomial ι R

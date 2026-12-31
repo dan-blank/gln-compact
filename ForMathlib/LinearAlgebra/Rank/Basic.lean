@@ -27,18 +27,6 @@ theorem exists_linearIndependent_comp_of_span_eq {K V ι α : Type*} [Field K] [
     ∃ p : α → ι, LinearIndependent K (v ∘ p) ∧ Submodule.span K (Set.range (v ∘ p)) = W :=
   ((linearIndepOn_empty K v).exists_extension_of_span_eq spans card_eq).imp fun _ ↦ (·.2)
 
-open Set in
-theorem Submodule.exists_span_image_le {K V τ : Type*} [Field K] [Fintype τ] {A : Set V}
-    {a : V} (ha : a ∈ A)
-    (ψ : V → τ → K) : ∃ v : τ → V, (∀ b, v b ∈ A) ∧ span K (ψ '' A) ≤ span K (range (ψ ∘ v)) := by
-  obtain ⟨b, mem, spans, -⟩ := exists_fun_fin_finrank_span_eq K (ψ '' A)
-  choose v hv eq using mem
-  obtain ⟨i⟩ : Nonempty (Fin (finrank K (span K (ψ '' A))) ↪ τ) :=
-    Function.Embedding.nonempty_of_card_le (by simpa using (span K (ψ '' A)).finrank_le)
-  let w : τ → A := Function.extend i (fun n ↦ ⟨v n, hv n⟩) fun _ ↦ ⟨a, ha⟩
-  have among (n) : b n ∈ range (ψ ∘ (w ·)) := ⟨i n, by simp [w, i.injective.extend_apply, eq]⟩
-  exact ⟨(w ·), fun b ↦ (w b).2, spans.ge.trans (span_mono (range_subset_iff.2 among))⟩
-
 theorem MultilinearMap.map_mem_of_mem_span {R κ M N : Type*} [CommRing R] [Fintype κ]
     [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
     (f : MultilinearMap R (fun _ : κ ↦ M) N) {G : κ → Set M} {W : Submodule R N}

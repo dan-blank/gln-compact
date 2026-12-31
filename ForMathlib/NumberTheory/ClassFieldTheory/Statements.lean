@@ -42,8 +42,4 @@ def HeckeToGaloisStatement : Prop :=
       (ψ : Gal(L/K) →* ℂˣ), ∀ v : NonzeroPrime K, ¬ v.asIdeal ∣ m →
         Algebra.IsUnramifiedIn (𝓞 L) v.asIdeal ∧ ∀ σ : Gal(L/K), IsFrobeniusAbove v σ → ψ σ = χ v
 
-def KroneckerWeberStatement : Prop :=
-  ∀ (L : Type) [Field L] [NumberField L] [IsAbelianGalois ℚ L],
-    ∃ n : ℕ, 0 < n ∧ Nonempty (L →ₐ[ℚ] CyclotomicField n ℚ)
-
 end ClassFieldTheory

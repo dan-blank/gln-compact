@@ -85,13 +85,6 @@ theorem log_map (f : K →+* M) (z : ι → K) : logHeight (fun i => f (z i)) / 
   push_cast
   ring
 
-theorem log₁_map (f : K →+* M) (z : K) :
-    logHeight₁ (f z) / Module.finrank ℚ M = logHeight₁ z / Module.finrank ℚ K := by
-  rw [logHeight₁_eq_logHeight, logHeight₁_eq_logHeight, ← log_map f]
-  congr 2
-  funext i
-  fin_cases i <;> simp
-
 theorem loc_le {x : ι → K} {y : κ → K} (hy : y ≠ 0) {N : ℝ} (hN : 1 ≤ N)
     (h₁ : ∀ (v : AbsoluteValue K ℝ) i, v (x i) ≤ N * ⨆ j, v (y j))
     (h₂ : ∀ v : AbsoluteValue K ℝ, IsNonarchimedean v → ∀ i, v (x i) ≤ ⨆ j, v (y j)) :
@@ -113,60 +106,6 @@ theorem loc_le {x : ι → K} {y : κ → K} (hy : y ≠ 0) {N : ℝ} (hN : 1 �
   rw [← Multiset.prod_replicate, totalWeight, ← Multiset.map_const', ← Multiset.prod_map_mul]
   exact Multiset.prod_map_le_prod_map₀ _ _ (fun v _ => Real.iSup_nonneg_of_nonnegHomClass v _)
     fun v _ => ciSup_le (h₁ v)
-
-omit [NumberField K] in
-theorem root_le (v : AbsoluteValue K ℝ) {a : ι → K} {e : ι → ℕ} {n : ℕ} (he : ∀ t, e t < n) {z : K}
-    (h : z ^ n + ∑ t, a t * z ^ e t = 0) {c N : ℝ} (hc : 1 ≤ c) (ha : ∀ t, v (a t) ≤ c) (hN : 1 ≤ N)
-    (hv : ∀ (b : ι → K) (r : ℝ), 0 ≤ r → (∀ t, v (b t) ≤ r) → v (∑ t, b t) ≤ N * r) :
-    v z ≤ N * c := by
-  by_contra d
-  have d1 : 1 ≤ v z := (one_le_mul_of_one_le_of_one_le hN hc).trans (not_le.1 d).le
-  rcases n with _ | n
-  · have : IsEmpty ι := ⟨fun t => (he t).not_ge (Nat.zero_le _)⟩
-    simp at h
-  have := hv (fun t => a t * z ^ e t) (c * v z ^ n) (by positivity) fun t => by
-    rw [map_mul, map_pow]
-    exact mul_le_mul (ha t) (pow_le_pow_right₀ d1 (Nat.lt_succ_iff.1 (he t))) (by positivity)
-      (by positivity)
-  rw [eq_neg_of_add_eq_zero_right h, v.map_neg, map_pow, pow_succ', ← mul_assoc] at this
-  exact d (le_of_mul_le_mul_right this (by positivity))
-
-theorem integral {T : κ × ι → Type} [∀ q, Fintype (T q)] (c : Option (Σ q, T q) → K)
-    (c1 : c none = 1) (m : ∀ q, T q → κ → ℕ) (e : ∀ q, T q → ℕ) (n : κ × ι → ℕ)
-    (he : ∀ q t, e q t < n q) {N : ℝ} (hN : 1 ≤ N) (hT : ∀ q, Fintype.card (T q) ≤ N) {x : ι → K}
-    {y : κ → K} (hy : y ≠ 0) (h : ∀ j i, y j ≠ 0 → (x i / y j) ^ n (j, i) + ∑ t,
-      c (some ⟨(j, i), t⟩) * (∏ l, (y l / y j) ^ m _ t l) * (x i / y j) ^ e _ t = 0) :
-    logHeight x ≤ Module.finrank ℚ K * Real.log N + (logHeight c + logHeight y) := by
-  have c0 : c ≠ 0 := fun d => one_ne_zero (c1.symm.trans (congrFun d none))
-  have : Nonempty κ := (Function.ne_iff.1 hy).nonempty
-  have key : ∀ (v : AbsoluteValue K ℝ) (N : ℝ), 1 ≤ N → (∀ q (b : T q → K) (r : ℝ), 0 ≤ r →
-      (∀ t, v (b t) ≤ r) → v (∑ t, b t) ≤ N * r) → ∀ i,
-      v (x i) ≤ N * ⨆ s : Option (Σ q, T q) × κ, v (c s.1 * y s.2) := fun v N hN hv i => by
-    obtain ⟨j, hj⟩ := Finite.exists_max fun j => v (y j)
-    obtain ⟨s, hs⟩ := Finite.exists_max fun s => v (c s)
-    have j0 : 0 < v (y j) := by
-      obtain ⟨l, hl⟩ := Function.ne_iff.1 hy
-      exact (v.pos hl).trans_le (hj l)
-    have := root_le v (he (j, i)) (h j i (v.pos_iff.1 j0)) (c := v (c s))
-      (by simpa [c1] using hs none) (fun t => by
-        rw [map_mul, map_prod]
-        refine (mul_le_of_le_one_right (v.nonneg _) (Finset.prod_le_one₀ (fun _ _ => v.nonneg _)
-          fun l _ => ?_)).trans (hs _)
-        rw [map_pow, map_div₀]
-        exact pow_le_one₀ (by positivity) (div_le_one_of_le₀ (hj l) j0.le)) hN (hv _)
-    rw [map_div₀, div_le_iff₀ j0, mul_assoc, ← map_mul] at this
-    exact this.trans (mul_le_mul_of_nonneg_left
-      (Finite.le_ciSup_of_le (f := fun s : Option (Σ q, T q) × κ => v (c s.1 * y s.2)) (s, j) le_rfl)
-      (by linarith))
-  rw [← logHeight_fun_mul_eq c0 hy]
-  refine loc_le ?_ hN (fun v => key v N hN fun q b r r0 hb => ?_) fun v hv i => by
-    simpa using key v 1 le_rfl (fun q b r r0 hb => hv.apply_sum_univ_le.trans
-      (by rw [one_mul]; exact Real.iSup_le hb r0)) i
-  · obtain ⟨l, hl⟩ := Function.ne_iff.1 hy
-    exact Function.ne_iff.2 ⟨(none, l), by simpa [c1] using hl⟩
-  · refine (v.sum_le _ _).trans ((Finset.sum_le_card_nsmul _ _ r fun t _ => hb t).trans ?_)
-    rw [nsmul_eq_mul]
-    exact mul_le_mul_of_nonneg_right (hT q) r0
 
 end
 

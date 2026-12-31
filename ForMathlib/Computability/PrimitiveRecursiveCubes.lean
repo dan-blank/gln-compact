@@ -87,16 +87,6 @@ theorem pow {f : α → ℤ} {g : α → ℕ} (hf : Primrec f) (hg : Primrec g) 
   | zero => simp
   | succ n ih => simp only [pow_succ, ← ih]
 
-theorem sumRange {f : α → ℕ} {g : α → ℕ → ℤ} (hf : Primrec f) (hg : Primrec₂ g) :
-    Primrec (fun a => ∑ i ∈ Finset.range (f a), g a i) := by
-  have h := Primrec.nat_rec' (h := fun a (p : ℕ × ℤ) => p.2 + g a p.1) hf (Primrec.const (0 : ℤ))
-    (Primrec₂.mk (add (Primrec.snd.comp Primrec.snd)
-      (hg.comp Primrec.fst (Primrec.fst.comp Primrec.snd))))
-  refine h.of_eq fun a => ?_
-  induction f a with
-  | zero => simp
-  | succ n ih => simp only [Finset.sum_range_succ, ← ih]
-
 theorem natGcd {f g : α → ℕ} (hf : Primrec f) (hg : Primrec g) :
     Primrec (fun a => Nat.gcd (f a) (g a)) := by
   have h := Primrec.nat_findGreatest (f := fun a => f a + g a)
@@ -119,18 +109,7 @@ theorem natGcd {f g : α → ℕ} (hf : Primrec f) (hg : Primrec g) :
   exact absurd (Nat.le_of_dvd hp
     (Nat.dvd_gcd (Nat.dvd_of_mod_eq_zero h1) (Nat.dvd_of_mod_eq_zero h2))) (by omega)
 
-theorem gcd {f g : α → ℤ} (hf : Primrec f) (hg : Primrec g) :
-    Primrec (fun a => GCDMonoid.gcd (f a) (g a)) :=
-  (natCast.comp (natGcd (natAbs hf) (natAbs hg))).of_eq fun a => by
-    rw [← Int.coe_gcd]; rfl
-
 def integerList (b : ℕ) : List ℤ := (List.range (2 * b + 1)).map fun n : ℕ => (n : ℤ) - (b : ℤ)
-
-theorem mem_ints_iff_natAbs_le {b : ℕ} {z : ℤ} : z ∈ integerList b ↔ z.natAbs ≤ b := by
-  simp only [integerList, List.mem_map, List.mem_range]
-  constructor
-  · rintro ⟨n, h, rfl⟩; omega
-  · intro h; exact ⟨(z + b).toNat, by omega, by omega⟩
 
 theorem intList_primrec : Primrec integerList :=
   Primrec.list_map (Primrec.list_range.comp Primrec.nat_double_succ)
@@ -148,23 +127,5 @@ theorem cons {β : Type*} [Primcodable β] {n : ℕ} {f : α → β} {g : α →
   refine Fin.cases ?_ (fun i => ?_) j
   · simpa using hf
   · simpa using app hg i
-
-theorem exists_cube (n : ℕ) : ∃ C : ℕ → List (Fin n → ℤ), Primrec C ∧
-    ∀ b x, x ∈ C b ↔ ∀ j, (x j).natAbs ≤ b := by
-  induction n with
-  | zero => exact ⟨fun _ => [default], Primrec.const _, fun b x => by simp [Subsingleton.elim x default]⟩
-  | succ n ih =>
-    obtain ⟨C, hC, h⟩ := ih
-    refine ⟨fun b => (integerList b).flatMap fun z => (C b).map fun y => Fin.cons z y, ?_, ?_⟩
-    · exact Primrec.list_flatMap intList_primrec (Primrec₂.mk
-        (Primrec.list_map (hC.comp Primrec.fst)
-          (Primrec₂.mk (cons (Primrec.snd.comp Primrec.fst) Primrec.snd))))
-    · intro b x
-      simp only [List.mem_flatMap, List.mem_map, mem_ints_iff_natAbs_le, h, Fin.forall_fin_succ]
-      constructor
-      · rintro ⟨z, hz, y, hy, rfl⟩
-        exact ⟨by simpa using hz, by simpa using hy⟩
-      · rintro ⟨h0, h1⟩
-        exact ⟨x 0, h0, Fin.tail x, h1, Fin.cons_self_tail x⟩
 
 end ComputabilityAndHeights.PrimitiveRecursiveCubes

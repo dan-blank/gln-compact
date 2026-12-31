@@ -11,14 +11,6 @@ noncomputable section
 
 namespace Science.WeylIntegration
 
-def diagU {n : ℕ} (z : Fin n → Circle) : unitaryGroup (Fin n) ℂ :=
-  ⟨diagonal fun i => (z i : ℂ), by
-    rw [mem_unitaryGroup_iff, star_eq_conjTranspose, diagonal_conjTranspose, diagonal_mul_diagonal,
-      ← diagonal_one]
-    congr 1
-    funext i
-    simp [Complex.mul_conj, Circle.normSq_coe]⟩
-
 def suTorus (n : ℕ) : Subgroup (Fin n → Circle) where
   carrier := {z | ∏ i, z i = 1}
   mul_mem' := by

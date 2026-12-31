@@ -32,10 +32,6 @@ def InfinityType.gammaFactor (T : InfinityType K) (s : ℂ) : ℂ :=
   ∏ w : InfinitePlace K, if w.IsReal then Gammaℝ (s - I * T.t w + T.degree w)
     else Gammaℂ (s - I * T.t w + T.degree w / 2)
 
-def IsFiniteOrderType (T : InfinityType K) : Prop := T.t = 0 ∧ ∀ w : InfinitePlace K, ¬ w.IsReal → T.k w = 0
-
-def degreeSum (T : InfinityType K) : ℕ := ∑ w : InfinitePlace K, T.degree w
-
 theorem InfinityType.eval_mul (T : InfinityType K) (a b : K) (ha : a ≠ 0) (hb : b ≠ 0) : T.eval (a * b) = T.eval a * T.eval b := by
   rw [InfinityType.eval, InfinityType.eval, InfinityType.eval, ← Finset.prod_mul_distrib]
   refine Finset.prod_congr rfl fun w _ => ?_
@@ -70,17 +66,6 @@ theorem InfinityType.eval_div (T : InfinityType K) (a b : K) (ha : a ≠ 0) (hb 
   rw [div_mul_cancel₀ a hb] at h
   rw [h, mul_div_cancel_right₀ _ (T.eval_ne_zero hb)]
 
-theorem InfinityType.eval_sub (T T' : InfinityType K) (a : K) (ha : a ≠ 0) :
-    (⟨T.k - T'.k, T.t - T'.t⟩ : InfinityType K).eval a = T.eval a / T'.eval a := by
-  simp only [InfinityType.eval, ← Finset.prod_div_distrib]
-  refine Finset.prod_congr rfl fun w _ => ?_
-  have h1 : w.embedding a / ((w a : ℝ) : ℂ) ≠ 0 :=
-    div_ne_zero (by simpa using ha) (by simpa using ha)
-  rw [mul_div_mul_comm, ← exp_sub, Pi.sub_apply, Pi.sub_apply, zpow_sub₀ h1]
-  congr 2
-  push_cast
-  ring
-
 theorem InfinityType.eval_eq_exp_of_degree_eq_zero (T : InfinityType K) (hk : ∀ w, T.degree w = 0) (a : K) (ha : a ≠ 0) :
     T.eval a = cexp (I * (∑ w : InfinitePlace K, (w.mult : ℝ) * T.t w * Real.log (w a) : ℝ)) := by
   rw [ofReal_sum, Finset.mul_sum, exp_sum]
@@ -110,102 +95,12 @@ lemma InfinityType.IsNormalized.neg {T : InfinityType K} (hT : T.IsNormalized) :
   unfold InfinityType.IsNormalized at *
   simpa [InfinityType.neg, Finset.sum_neg_distrib] using hT
 
-lemma InfinityType.degree_neg (T : InfinityType K) (w : InfinitePlace K) : T.neg.degree w = T.degree w := by
-  simp [InfinityType.degree, InfinityType.neg]
-
-lemma IsFiniteOrderType.gammaFactor_neg (T : InfinityType K) (h : IsFiniteOrderType T) (s : ℂ) : T.neg.gammaFactor s = T.gammaFactor s := by
-  simp only [InfinityType.gammaFactor, InfinityType.degree_neg]
-  simp [InfinityType.neg, h.1]
-
-lemma IsFiniteOrderType.gammaFactor_eq_prod (T : InfinityType K) (h : IsFiniteOrderType T) (s : ℂ) :
-    T.gammaFactor s = ∏ w : InfinitePlace K, Gammaℝ s ^ (1 - T.degree w) *
-      Gammaℝ (s + 1) ^ (T.degree w + if w.IsReal then 0 else 1) := by
-  refine Finset.prod_congr rfl fun w _ => ?_
-  by_cases hw : w.IsReal
-  · have : T.degree w = 0 ∨ T.degree w = 1 := by simp only [InfinityType.degree, if_pos hw]; omega
-    rcases this with h0 | h0 <;> simp [hw, h0, h.1]
-  · have : T.degree w = 0 := by simp [InfinityType.degree, hw, h.2 w hw]
-    simp [hw, this, h.1, Gammaℝ_mul_Gammaℝ_add_one]
-
-lemma IsFiniteOrderType.isNormalized {T : InfinityType K} (h : IsFiniteOrderType T) : T.IsNormalized := by
-  simp [InfinityType.IsNormalized, h.1]
-
-lemma IsFiniteOrderType.degree_le_one (T : InfinityType K) (h : IsFiniteOrderType T) (w : InfinitePlace K) : T.degree w ≤ 1 := by
-  by_cases hw : w.IsReal
-  · simp only [InfinityType.degree, if_pos hw]; omega
-  · simp [InfinityType.degree, hw, h.2 w hw]
-
 theorem InfinityType.conj_eval_div (T : InfinityType K) (a b : K) (ha : a ≠ 0) (hb : b ≠ 0) :
     conj (T.eval (a / b)) = T.eval b / T.eval a := by
   rw [← Complex.inv_eq_conj (T.norm_eval _ (div_ne_zero ha hb)), T.eval_div a b ha hb, inv_div]
 
-theorem InfinityType.eval_natCast (T : InfinityType K) (hT : T.t = 0) {r : ℕ} (hr : r ≠ 0) : T.eval (r : K) = 1 := by
-  simp only [InfinityType.eval, hT]
-  refine Finset.prod_eq_one fun w _ => ?_
-  have : (r : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hr
-  have h2 : w (r : K) = r := by rw [← InfinitePlace.norm_embedding_eq]; simp
-  simp [h2, this]
-
 def InfinityType.pow (T : InfinityType K) (j : ℕ) : InfinityType K := ⟨fun w => T.k w * j, fun w => T.t w * j⟩
 
-theorem InfinityType.eval_pow (T : InfinityType K) (j : ℕ) (a : K) : (InfinityType.pow T j).eval a = T.eval a ^ j := by
-  simp only [InfinityType.eval, InfinityType.pow, ← Finset.prod_pow]
-  refine Finset.prod_congr rfl fun w _ => ?_
-  rw [mul_pow, zpow_mul, zpow_natCast, ← Complex.exp_nat_mul]
-  congr 2
-  push_cast
-  ring
-
-theorem IsFiniteOrderType.degreeSum_pow (T : InfinityType K) (hT : IsFiniteOrderType T) (j : ℕ) :
-    degreeSum (InfinityType.pow T j) = if Even j then 0 else degreeSum T := by
-  have key : ∀ w, (InfinityType.pow T j).degree w = if Even j then 0 else T.degree w := by
-    intro w
-    by_cases hw : w.IsReal
-    · simp only [InfinityType.degree, InfinityType.pow, hw, if_true, Int.natAbs_mul, Int.natAbs_natCast]
-      split_ifs with hj
-      · rw [Nat.mul_mod, Nat.even_iff.1 hj]; simp
-      · rw [Nat.mul_mod, Nat.not_even_iff.1 hj]; simp
-    · simp [InfinityType.degree, InfinityType.pow, hw, hT.2 w hw]
-  simp only [degreeSum, key]
-  split_ifs <;> simp
-
 def InfinityType.shift (T : InfinityType K) (t : ℝ) : InfinityType K := ⟨T.k, fun w => T.t w - t⟩
-
-theorem InfinityType.eval_shift (T : InfinityType K) (t : ℝ) (a : 𝓞 K) (ha : a ≠ 0) :
-    (InfinityType.shift T t).eval (a : K) = T.eval (a : K) * (Ideal.absNorm (Ideal.span {a}) : ℂ) ^ (-(t * I)) := by
-  have hN : Ideal.absNorm (Ideal.span {a}) ≠ 0 := by simp [ha]
-  rw [Complex.cpow_def_of_ne_zero (by exact_mod_cast hN), ← Complex.natCast_log, log_absNorm_span_singleton_eq_sum a ha]
-  push_cast
-  rw [Finset.sum_mul, Complex.exp_sum, InfinityType.eval, InfinityType.eval, ← Finset.prod_mul_distrib]
-  refine Finset.prod_congr rfl fun w _ => ?_
-  rw [mul_assoc ((w.embedding (a : K) / (w (a : K) : ℂ)) ^ T.k w), ← Complex.exp_add]
-  simp only [InfinityType.shift]
-  push_cast
-  congr 2
-  ring
-
-theorem InfinityType.exists_isNormalized_shift (T : InfinityType K) : ∃ t : ℝ, (InfinityType.shift T t).IsNormalized := by
-  refine ⟨(∑ w : InfinitePlace K, (w.mult : ℝ) * T.t w) / Module.finrank ℚ K, ?_⟩
-  simp only [InfinityType.IsNormalized, InfinityType.shift, mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, ← Nat.cast_sum,
-    InfinitePlace.sum_mult_eq]
-  rw [mul_div_cancel₀ _ (by exact_mod_cast Module.finrank_pos.ne'), sub_self]
-
-theorem InfinityType.differentiable_inv_gammaFactor (T : InfinityType K) : Differentiable ℂ fun s => (T.gammaFactor s)⁻¹ := by
-  simp only [InfinityType.gammaFactor, ← Finset.prod_inv_distrib]
-  refine Differentiable.fun_finsetProd fun w _ => ?_
-  split_ifs with h
-  · exact differentiable_Gammaℝ_inv.comp (by fun_prop)
-  · exact differentiable_Gammaℂ_inv.comp (by fun_prop)
-
-theorem InfinityType.gammaFactor_ne_zero_of_re_pos (T : InfinityType K) (s : ℂ) (hs : 0 < s.re) : T.gammaFactor s ≠ 0 := by
-  refine Finset.prod_ne_zero_iff.2 fun w _ => ?_
-  have h : ∀ x : ℝ, 0 ≤ x → 0 < (s - I * T.t w + x).re := fun x hx => by simp; linarith
-  split_ifs
-  · have := h (T.degree w) (by positivity)
-    exact Gammaℝ_ne_zero_of_re_pos (by simpa using this)
-  · have := h (T.degree w / 2) (by positivity)
-    push_cast at this
-    exact mul_ne_zero (mul_ne_zero two_ne_zero (by simp [Complex.cpow_eq_zero_iff, Real.pi_ne_zero]))
-      (Gamma_ne_zero_of_re_pos this)
 
 end HeckeCharacter

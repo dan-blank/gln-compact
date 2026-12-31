@@ -360,12 +360,6 @@ theorem HasQExpansion.exists_norm_le (hf : HasQExpansion N f φ)
     gcongr
   simpa [hf.eval_qParam] using largest inside
 
-theorem HasQExpansion.norm_coeff_mul_le (hf : HasQExpansion N f φ) {w : ℍ} {M : ℝ}
-    (le : ∀ z : ℍ, z.im = w.im → ‖f z‖ ≤ M) (n : ℤ) : ‖φ.coeff n * qParam N w ^ n‖ ≤ M := by
-  refine LaurentSeries.norm_coeff_mul_le (fun q hq ↦ ?_) n
-  obtain ⟨z, im_eq, rfl⟩ := exists_qParam_eq_of_mem_sphere hq
-  exact ⟨_, hf z, le z im_eq⟩
-
 theorem HasQExpansion.coeff_eq_of_T_zpow_smul (hf : HasQExpansion N f φ)
     (hg : HasQExpansion N g ψ) {b : ℤ} (eq : ∀ τ, f (ModularGroup.T ^ b • τ) = g τ) (m : ℤ) :
     ψ.coeff m = ZMod.stdAddChar (b * m : ZMod N) * φ.coeff m := by

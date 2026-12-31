@@ -1,4 +1,3 @@
-import ForMathlib.CommutativeAlgebra.Etale.TranscendenceDegree
 import ForMathlib.Derivation.Unramified
 import ForMathlib.LinearAlgebra.Determinant.MaximalDeterminantBasis
 later_mathlib

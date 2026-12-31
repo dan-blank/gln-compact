@@ -32,11 +32,6 @@ theorem coordWeight_map (φ : M →+ M') (ω : ι → M) (α : WittIndex dep →
       φ (Finsupp.weight (coordWeight p dep ω) α) := by
   simp only [Finsupp.weight_apply, map_finsuppSum, coordWeight, map_nsmul]
 
-theorem coordWeight_add (ω ω' : ι → M) (α : WittIndex dep →₀ ℕ) :
-    Finsupp.weight (coordWeight p dep fun i => ω i + ω' i) α =
-      Finsupp.weight (coordWeight p dep ω) α + Finsupp.weight (coordWeight p dep ω') α := by
-  simp [Finsupp.weight_apply, coordWeight]
-
 theorem coordWeight_const (c : M) (α : WittIndex dep →₀ ℕ) :
     Finsupp.weight (coordWeight p dep fun _ => c) α =
       Finsupp.weight (coordWeight p dep (1 : ι → ℕ)) α • c := by
@@ -73,18 +68,9 @@ theorem weight_multidegree (ω : ι → M) (I : WittIndex dep →₀ ℕ) :
 
 variable [Fintype ι]
 
-theorem multidegree_apply (I : WittIndex dep →₀ ℕ) (l : ι) :
-    multidegree p I l = ∑ j : Fin (dep l), p ^ (j : ℕ) * I ⟨l, j⟩ := by
-  classical
-  simp [multidegree, Finsupp.weight_eq_sum, Fintype.sum_sigma, coordWeight, Finsupp.single_apply,
-    mul_comm]
-
 theorem weight_eq_sum_multidegree_smul (ω : ι → M) (I : WittIndex dep →₀ ℕ) :
     Finsupp.weight (coordWeight p dep ω) I = ∑ l, multidegree p I l • ω l := by
   rw [← weight_multidegree, Finsupp.weight_eq_sum]
-
-theorem sum_multidegree (I : WittIndex dep →₀ ℕ) : ∑ l, multidegree p I l = monomialWeight p I := by
-  simp [weight_eq_sum_multidegree_smul]
 
 variable {e : ℕ} (hP : ∀ α ∈ P.support, ∀ l, multidegree p α l ≤ e)
 include hP

@@ -3,12 +3,6 @@ import ForMathlib.NumberField.Discriminant.Basic
 
 open Module Real Function Filter IsDedekindDomain
 
-theorem Filter.Eventually.finite_range {α β : Type*} {f : α → β} {b : β}
-    (eq : ∀ᶠ a in cofinite, f a = b) :
-    (Set.range f).Finite :=
-  ((Set.Finite.image f eq).insert b).subset
-    (Set.range_subset_iff.2 fun a ↦ or_iff_not_imp_left.2 (⟨a, ·, rfl⟩))
-
 namespace NumberField
 
 variable {K V W ι : Type*} [Field K] [NumberField K] [AddCommGroup V] [Module K V]
@@ -91,9 +85,6 @@ theorem IsShortForm.mono {φ : Dual K V} (short : N.IsShortForm U' s φ) (le : U
   have ⟨β, finite, average, bounded⟩ := short
   ⟨β, finite, average.trans hst, fun w x hx ↦ bounded w x (le hx)⟩
 
-theorem meanLogDistLE_of_mem (hx : x ∈ U) : N.MeanLogDistLE U t x :=
-  ⟨(·.arch * t), by fun_prop, by simp, fun _ ↦ ⟨_, neg_mem hx, by simp [exp_nonneg]⟩⟩
-
 namespace MeanLogDistLE
 
 variable (h : N.MeanLogDistLE U s x)
@@ -125,15 +116,6 @@ theorem IsShortForm.add_nonneg {φ : Dual K V} (short : N.IsShortForm U' s φ)
     calc w.abs (φ x) = w.abs (φ (x + z)) := by simp [φ.mem_ker.1 (le hz).2]
       _ ≤ exp (β w + μ w) := by grw [bounded w _ (add_mem hx (le hz).1), norm_le, exp_add]
   grw [placeAverage_nonneg_of_abs_le ne value_le, placeAverage_add, β_le, μ_le]
-
-theorem IsShortForm.absLogHeight_le {α : Type*} [Finite α] {φ : Dual K V} {r : α → V}
-    {μ : Place K → ℝ} (short : N.IsShortForm U s φ) (mem : ∀ i, r i ∈ U)
-    (le : ∀ w i, N w (r i) ≤ exp (μ w)) (ne : φ ∘ r ≠ 0) (hμ : HasFiniteSupport μ := by fun_prop) :
-    absLogHeight (φ ∘ r) ≤ s + placeAverage μ := by
-  obtain ⟨β, _, average, bounded⟩ := short
-  have value_le (w : Place K) (i) : w.abs (φ (r i)) ≤ exp (β w + μ w) := by
-    grw [bounded w _ (mem i), le, exp_add]
-  grw [absLogHeight_le_placeAverage ne value_le, placeAverage_add, average]
 
 end
 
@@ -179,22 +161,6 @@ theorem log_mem_valueGroup (hx : x ≠ 0) : log (N w x) ∈ w.valueGroup := by
   exact (N.hasFiniteSupport_side.union (N.finite_range.biUnion fun φ _ ↦ finite φ)).subset subset
 
 omit [Finite ι]
-
-variable (K ι) in
-def supNorm : AdelicNorm K (ι → K) ι where
-  forms _ := .id
-  side := 0
-  injective _ := injective_id
-  finite_range := Set.finite_range_const
-  hasFiniteSupport_side := by simp [HasFiniteSupport]
-  side_mem _ _ := zero_mem _
-
-theorem supNorm_apply (w : Place K) (x : ι → K) : supNorm K ι w x = ⨆ i, w.abs (x i) := by
-  simp [supNorm, toFun]
-
-theorem supNorm_apply_le_iff [Finite ι] {x : ι → K} (hr : 0 ≤ r) :
-    supNorm K ι w x ≤ r ↔ ∀ i, w.abs (x i) ≤ r := by
-  simp [le_iff _ hr, supNorm]
 
 end AdelicNorm
 

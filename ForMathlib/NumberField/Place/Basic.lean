@@ -62,9 +62,6 @@ noncomputable def under : Place L → Place K
 @[simp] theorem under_finite (v : HeightOneSpectrum (𝓞 L)) :
     (finite v).under K = finite (v.under (𝓞 K)) := rfl
 
-theorem under_self (w : Place K) : w.under K = w := by
-  cases w <;> rfl
-
 @[simp] theorem arch_under (w : Place L) : (w.under K).arch = w.arch := by
   cases w <;> rfl
 
@@ -75,11 +72,6 @@ theorem localDegree_pos (w : Place K) : 0 < w.localDegree := by
 
 theorem weight_pos (w : Place K) : 0 < w.weight :=
   div_pos (mod_cast w.localDegree_pos) (mod_cast finrank_pos)
-
-theorem inv_finrank_le_weight (w : Place K) : (finrank ℚ K : ℝ)⁻¹ ≤ w.weight := by
-  rw [weight, inv_eq_one_div]
-  gcongr
-  exact_mod_cast w.localDegree_pos
 
 theorem weight_mul_valueGroupStep (v : HeightOneSpectrum (𝓞 K)) :
     (finite v).weight * (finite v).valueGroupStep = v.logNorm / finrank ℚ K := by
@@ -95,21 +87,6 @@ theorem valueGroupStep_under (w : HeightOneSpectrum (𝓞 L)) :
     w.ramificationIdx_int_eq_mul (K := K),
     Nat.cast_mul]
   field_simp
-
-theorem valueGroupStep_under_rat (v : HeightOneSpectrum (𝓞 K)) :
-    ((finite v).under ℚ).valueGroupStep = log v.residueChar := by
-  rw [valueGroupStep_under, v.ramificationIdx_ringOfIntegers_rat]
-  exact mul_div_cancel₀ _ (mod_cast (v.asIdeal.ramificationIdx_pos ℤ).ne')
-
-theorem valueGroupStep_le_valueGroupStep_under (k : Type*) [Field k] [NumberField k] [Algebra k K]
-    (w : Place K) :
-    w.valueGroupStep ≤ (w.under k).valueGroupStep := by
-  cases w with
-  | infinite v => exact valueGroupStep_nonneg _
-  | finite v =>
-    rw [valueGroupStep_under]
-    exact le_mul_of_one_le_left (valueGroupStep_nonneg _)
-      (mod_cast v.asIdeal.ramificationIdx_pos (𝓞 k))
 
 section Finite
 
@@ -215,15 +192,6 @@ theorem abs_le_exp_neg_valueGroupStep_mul_of_lt {x y : K}
   calc _ ≤ exp (log ((finite v).abs y) - (finite v).valueGroupStep) :=
         abs_le_exp_sub_valueGroupStep _ (log_abs_mem _ y) (by rwa [exp_log pos])
     _ = _ := by rw [sub_eq_neg_add, exp_add, exp_log pos]
-
-theorem abs_finite_mul_exp_valueGroupStep_le_one {x : K} (hx : (finite v).abs x < 1) :
-    (finite v).abs x * exp (finite v).valueGroupStep ≤ 1 := by
-  grw [abs_le_exp_neg_valueGroupStep_mul_of_lt v (x := x) (y := 1) (by rwa [map_one])]
-  simp [← exp_add]
-
-theorem abs_le_one_of_lt_exp_valueGroupStep {w : Place K} {c : K}
-    (lt : w.abs c < exp w.valueGroupStep) : w.abs c ≤ 1 := by
-  simpa using w.abs_le_exp_sub_valueGroupStep w.valueGroupStep_mem lt
 
 theorem exists_neg_log_abs_sub_mem_Ioc (y : ℝ) :
     ∃ c : Kˣ, -log (w.abs c) - y ∈ Set.Ioc 0 (w.valueGroupStep + w.arch) := by

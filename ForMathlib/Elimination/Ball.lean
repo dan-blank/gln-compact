@@ -16,9 +16,6 @@ def PolySizeLE (g : ℕ) (P : MvPolynomial ι ℤ) : Prop :=
 def Exceptional (e : ℕ) (t : ι → R) : Prop :=
   ∃ H : MvPolynomial ι ℤ, H ≠ 0 ∧ PolySizeLE e H ∧ aeval t H = 0
 
-def IsAlgebraicOfSize (g : ℕ) (y : ι → R) (x : R) : Prop :=
-  Exceptional g fun o : Option ι => o.elim x y
-
 def smallPolyValues (g : ℕ) (S : Set R) : Set R :=
   {a | IsSignedMonomialSum S (2 ^ g) g a}
 
@@ -137,35 +134,9 @@ theorem prod_mem_smallPolyValues_mul {I : Finset ι} {u : ι → R}
     rw [Finset.prod_cons, Finset.card_cons, add_one_mul, add_comm]
     exact mul_mem_smallPolyValues_add hu.1 (ih hu.2)
 
-theorem prod_pow_mem_smallPolyValues [Fintype ι] {u : ι → R} {n : ι → ℕ} (hu : ∀ i, u i ∈ S)
-    (hn : ∀ i, n i ≤ g) : ∏ i, u i ^ n i ∈ smallPolyValues (Fintype.card ι * g) S :=
-  prod_mem_smallPolyValues_mul fun i _ ↦
-    (IsSignedMonomialSum.pow_of_mem (hu i) _).mem_smallPolyValues Nat.one_le_two_pow (hn i)
-
-theorem exists_mem_smallPolyValues_of_mem_closure (ha : a ∈ Subring.closure S) :
-    ∃ g, a ∈ smallPolyValues g S := by
-  obtain ⟨P, rfl⟩ : a ∈ (aeval (R := ℤ) (Subtype.val : S → R)).range := by
-    rwa [← Algebra.adjoin_eq_range, Algebra.adjoin_int]
-  let g := P.totalDegree + ∑ m ∈ P.support, (P.coeff m).natAbs
-  have size : PolySizeLE g P := ⟨le_self_add, le_add_self.trans g.lt_two_pow_self.le⟩
-  exact ⟨g, smallPolyValues_mono le_rfl Subtype.range_coe.subset
-    (mem_smallPolyValues_range.2 ⟨P, size, rfl⟩)⟩
-
 theorem pow_mem_smallPolyValues_mul (ha : a ∈ smallPolyValues g S) (n : ℕ) :
     a ^ n ∈ smallPolyValues (n * g) S := by
   simpa using prod_mem_smallPolyValues_mul (I := Finset.range n) fun _ _ => ha
-
-theorem sub_mem_smallPolyValues_one (ha : a ∈ S) (hb : b ∈ S) : a - b ∈ smallPolyValues 1 S :=
-  IsSignedMonomialSum.sub (.of_mem ha) (.of_mem hb)
-
-theorem one_sub_mem_smallPolyValues_one (ha : a ∈ S) : 1 - a ∈ smallPolyValues 1 S :=
-  IsSignedMonomialSum.sub (.mono .one le_rfl zero_le_one) (.of_mem ha)
-
-theorem smallPolyValues_insert_zero : smallPolyValues g (insert 0 S) = smallPolyValues g S :=
-  Subset.antisymm
-    (fun _ ha => ha.map_of_degree_one (RingHom.id R)
-      (forall_mem_insert.2 ⟨.zero_of_le, fun _ => .of_mem⟩))
-    (smallPolyValues_mono le_rfl (subset_insert 0 S))
 
 theorem smallPolyValues_smallPolyValues_subset :
     smallPolyValues g (smallPolyValues g' S) ⊆ smallPolyValues (g * (g' + 1)) S := fun _ ha =>
@@ -177,41 +148,6 @@ theorem pow_mul_mem_smallPolyValues_of_mul_mem {U T : Set R} {δ a : R} (hδ : �
     δ ^ g * a ∈ smallPolyValues g T := by
   simpa [smallPolyValues] using
     ha.pow_mul_map (RingHom.id R) (.of_mem hδ) fun u hu => .of_mem (hU u hu)
-
-theorem ncard_isSignedMonomialSum_le (hS : S.Finite) {d : ℕ} (hd : d ≤ g) :
-    {a | IsSignedMonomialSum S (2 ^ g) d a}.Finite ∧
-    {a | IsSignedMonomialSum S (2 ^ g) d a}.ncard ≤ 2 ^ ((g + 2) * (d + 1) ^ S.ncard) := by
-  classical
-  have := hS.fintype
-  obtain ⟨T, card_le, mem⟩ :=
-    exists_finset_card_le_of_totalDegree_le (σ := S) (Finset.Icc (-2 ^ g : ℤ) (2 ^ g)) d
-  have subset :
-      {a | IsSignedMonomialSum S (2 ^ g) d a} ⊆ T.image (aeval Subtype.val) := fun a ha => by
-    obtain ⟨P, ⟨degree_le, norm_le⟩, rfl⟩ :=
-      (isSignedMonomialSum_range (x := ((↑) : S → R))).1 (by simpa using ha)
-    refine Finset.mem_image_of_mem _ (mem P degree_le fun m => ?_)
-    rw [Finset.mem_Icc, ← abs_le, Int.abs_eq_natAbs]
-    exact_mod_cast PolySizeLE.natAbs_coeff_le ⟨degree_le.trans hd, norm_le⟩ m
-  have card_Icc : (Finset.Icc (-2 ^ g : ℤ) (2 ^ g)).card ≤ 2 ^ (g + 2) := by
-    have : (1 : ℤ) ≤ 2 ^ g := one_le_pow₀ one_le_two
-    rw [Int.card_Icc, Int.toNat_le]
-    push_cast
-    linarith [pow_add (2 : ℤ) g 2]
-  refine ⟨(Finset.finite_toSet _).subset subset, (ncard_le_ncard subset).trans ?_⟩
-  calc _ ≤ T.card := by grw [ncard_coe_finset, Finset.card_image_le]
-    _ ≤ (2 ^ (g + 2)) ^ (d + 1) ^ Fintype.card S := by grw [card_le, card_Icc]
-    _ = _ := by rw [pow_mul, ncard_eq_toFinset_card', toFinset_card]
-
-theorem ncard_smallPolyValues_le (hS : S.Finite) :
-    (smallPolyValues g S).Finite ∧
-      (smallPolyValues g S).ncard ≤ 2 ^ ((g + 2) * (g + 1) ^ S.ncard) :=
-  ncard_isSignedMonomialSum_le hS g.le_refl
-
-theorem ncard_smallPolyValues_le_two_pow (hS : S.Finite) (card : S.ncard ≤ σ.dim (s + 1)) :
-    (smallPolyValues (σ s) S).ncard ≤ 2 ^ σ (s + 3) :=
-  (ncard_smallPolyValues_le hS).2.trans <| Nat.pow_le_pow_right two_pos <| GrowthScale.mul_le
-    (GrowthScale.add_le (σ.mono s.le_succ) (σ.two_le _))
-    (GrowthScale.pow_le_size_succ_of_le_dim (GrowthScale.add_le le_rfl (σ.one_le s)) card)
 
 theorem mem_smallPolyValues_of_le (ha : a ∈ smallPolyValues (σ s) S) (hst : s ≤ t) :
     a ∈ smallPolyValues (σ t) S :=
@@ -277,15 +213,6 @@ theorem det_mem_smallPolyValues [Fintype ι] [DecidableEq ι] {M : Matrix ι ι 
     (GrowthScale.add_le le_rfl hι)) Subset.rfl
     (det_mem_smallPolyValues_card_mul hM)
 
-theorem adjugate_mem_smallPolyValues_card_mul [Fintype ι] [DecidableEq ι] {M : Matrix ι ι R}
-    (hM : ∀ i j, M i j ∈ smallPolyValues g S) (i j : ι) :
-    M.adjugate i j ∈ smallPolyValues (Fintype.card ι * (g + Fintype.card ι)) S := by
-  rw [Matrix.adjugate_apply]
-  refine det_mem_smallPolyValues_card_mul fun k l => ?_
-  rw [Matrix.updateRow_apply, Pi.single_apply]
-  split_ifs
-  exacts [one_mem_smallPolyValues, zero_mem_smallPolyValues, hM k l]
-
 theorem sum_mem_smallPolyValues_add_card {I : Finset ι} {u : ι → R}
     (hu : ∀ i ∈ I, u i ∈ smallPolyValues g S) :
     ∑ i ∈ I, u i ∈ smallPolyValues (g + I.card) S :=
@@ -296,15 +223,6 @@ theorem mul_apply_mem_smallPolyValues_add [Fintype ι] {κ : Type*} {M : Matrix 
     (hM : ∀ i j, M i j ∈ smallPolyValues g S) (hN : ∀ i j, N i j ∈ smallPolyValues g' S) (i : κ)
     (j : τ) : (M * N) i j ∈ smallPolyValues (g + g' + Fintype.card ι) S :=
   sum_mem_smallPolyValues_add_card fun k _ => mul_mem_smallPolyValues_add (hM i k) (hN k j)
-
-theorem resultant_mem_smallPolyValues {p q : Polynomial R}
-    (hp : ∀ i, p.coeff i ∈ smallPolyValues g S)
-    (hq : ∀ i, q.coeff i ∈ smallPolyValues g S) (m n : ℕ) :
-    p.resultant q m n ∈ smallPolyValues ((m + n) * (g + (m + n))) S := by
-  refine det_mem_smallPolyValues_mul fun i j ↦ ?_
-  induction j using Fin.addCases <;>
-    simp only [Polynomial.sylvester, Matrix.of_apply, Fin.addCases_left, Fin.addCases_right] <;>
-    split_ifs <;> simp only [hp, hq, zero_mem_smallPolyValues]
 
 theorem mem_smallPolyValues_trans (ha : a ∈ smallPolyValues (σ s) T)
     (hT : T ⊆ smallPolyValues (σ s) S) :

@@ -123,11 +123,6 @@ theorem isArithFrobAt_restrictScalars_iff {M : Type} [Field M] [NumberField M] [
   have hd := Nat.dvd_one.1 h.inertiaDeg_dvd
   exact ⟨hd, by rwa [hd]⟩
 
-theorem IsFrobeniusAbove.restrictScalars {M : Type} [Field M] [NumberField M] [Algebra K M] [Algebra L M] [IsScalarTower K L M]
-    (w : NonzeroPrime L) (hw : w.asIdeal.inertiaDeg (𝓞 K) = 1) (τ : Gal(M/L)) (h : IsFrobeniusAbove w τ) : IsFrobeniusAbove (w.under (𝓞 K)) (τ.restrictScalars K) := by
-  obtain ⟨u, rfl, hτ⟩ := h
-  exact ⟨u, (under_under_eq u).symm, (isArithFrobAt_restrictScalars_iff u τ).2 ⟨hw, hτ⟩⟩
-
 theorem exists_isFrobeniusAbove_of_restrictScalars {M : Type} [Field M] [NumberField M] [Algebra K M] [Algebra L M] [IsScalarTower K L M]
     (v : NonzeroPrime K) (τ : Gal(M/L)) (h : IsFrobeniusAbove v (τ.restrictScalars K)) :
     ∃ w : NonzeroPrime L, w.under (𝓞 K) = v ∧ w.asIdeal.inertiaDeg (𝓞 K) = 1 ∧ IsFrobeniusAbove w τ := by

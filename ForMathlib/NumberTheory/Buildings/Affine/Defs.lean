@@ -39,14 +39,6 @@ theorem refl_refl (hn : 0 < n) (i : ZMod (n + 1)) : Function.Involutive (refl i)
   · rw [refl_of_succ hn h', refl_sub_one h']
   · rw [refl_of_ne h h', refl_of_ne h h']
 
-theorem refl_add_period (i : ZMod (n + 1)) (k : ℤ) : refl i (k + (n + 1)) = refl i k + (n + 1) := by
-  have : ((k + (n + 1) : ℤ) : ZMod (n + 1)) = k := by
-    have := ZMod.natCast_self (n + 1)
-    push_cast at this ⊢
-    rw [this, add_zero]
-  simp only [refl, this]
-  split_ifs <;> ring
-
 private theorem refl_comm (hn : 0 < n) (h : i ≠ j) (h₁ : j ≠ i + 1) (h₂ : i ≠ j + 1) (k : ℤ) :
     refl i (refl j k) = refl j (refl i k) := by
   have := one_ne hn
@@ -90,7 +82,5 @@ variable {W : Type*} [Group W]
 
 noncomputable def act (hn : 0 < n) (cs : CoxeterSystem (affineA n) W) : W →* Equiv.Perm ℤ :=
   cs.lift ⟨_, isLiftable hn⟩
-
-def base (i : ZMod (n + 1)) (k : ℤ) : ℤ := (k - i.val - 1) / (n + 1)
 
 end Science.Buildings.AffineWeyl

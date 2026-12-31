@@ -26,14 +26,6 @@ theorem ord_mul (hx : x ≠ 0) (hy : y ≠ 0) : v.ord (x * y) = v.ord x + v.ord 
 theorem ord_div (hx : x ≠ 0) (hy : y ≠ 0) : v.ord (x / y) = v.ord x - v.ord y := by
   rw [div_eq_mul_inv, v.ord_mul hx (inv_ne_zero hy), ord_inv, sub_eq_add_neg]
 
-theorem ord_prod {ι : Type*} {s : Finset ι} {x : ι → K} (hx : ∀ i ∈ s, x i ≠ 0) :
-    v.ord (∏ i ∈ s, x i) = ∑ i ∈ s, v.ord (x i) := by
-  induction s using Finset.cons_induction with
-  | empty => simp
-  | cons i s hi ih =>
-    obtain ⟨hxi, hxs⟩ := (Finset.forall_mem_cons hi _).mp hx
-    rw [Finset.prod_cons, Finset.sum_cons, v.ord_mul hxi (Finset.prod_ne_zero_iff.mpr hxs), ih hxs]
-
 theorem apply_eq_exp_neg_ord (hx : x ≠ 0) : v x = exp (-v.ord x) := by
   rw [ord, neg_neg, exp_log (v.ne_zero_iff.mpr hx)]
 

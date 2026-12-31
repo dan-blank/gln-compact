@@ -75,29 +75,7 @@ theorem ladderOperator_anticomm (μ ν : I) (b b' : Bool) :
       split_ifs <;> ring
     simp [cancel, ne]
 
-theorem transpose_ladderOperator (μ : I) : (ladderOperator μ true)ᵀ = ladderOperator μ false := by
-  ext g h
-  by_cases filled : g μ = false ∧ h = update g μ true
-  · simp [ladderOperator, filled, sign_update, update_eq_self_iff.2]
-  · have : ¬ (h μ = true ∧ g = update h μ false) := fun emptied =>
-      filled (by simp [emptied, update_eq_self_iff.2])
-    simp [ladderOperator, *]
-
 variable (R : Type*) [Ring R] (μ ν : I)
-
-def create : Matrix (I → Bool) (I → Bool) R := (Int.castRingHom R).mapMatrix (ladderOperator μ true)
-
-theorem create_anticomm : create R μ * create R ν + create R ν * create R μ = 0 := by
-  simp only [create, ← map_mul, ← map_add, ladderOperator_anticomm]
-  simp
-
-theorem transpose_create_mul :
-    (create R μ)ᵀ * create R ν = (if μ = ν then 1 else 0) - create R ν * (create R μ)ᵀ := by
-  have annihilate : (create R μ)ᵀ = (Int.castRingHom R).mapMatrix (ladderOperator μ false) :=
-    transpose_ladderOperator μ ▸ rfl
-  rw [annihilate, create, ← map_mul, ← map_mul, eq_sub_iff_add_eq, ← map_add,
-    ladderOperator_anticomm]
-  split_ifs <;> simp_all
 
 end Modes
 

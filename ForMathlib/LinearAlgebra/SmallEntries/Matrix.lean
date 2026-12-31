@@ -5,9 +5,6 @@ import ForMathlib.LinearAlgebra.Rank.Basic
 import ForMathlib.LinearAlgebra.Determinant.Bounds
 import ForMathlib.Elimination.DegreeHeightBounds
 
-theorem Int.natAbs_le_iff_abs_cast_le {a : ℤ} {b : ℕ} : a.natAbs ≤ b ↔ |(a : ℝ)| ≤ b := by
-  rw [← Nat.cast_le (α := ℝ), Nat.cast_natAbs, Int.cast_abs]
-
 namespace Matrix
 
 variable {ι : Type*} [Fintype ι] {σ : GrowthScale} {s : ℕ}

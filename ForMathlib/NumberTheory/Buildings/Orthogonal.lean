@@ -10,22 +10,6 @@ variable {K : Type*} [NormedField K]
 
 theorem Generates.pos {ϖ : K} (h : Generates ϖ) : 0 < ‖ϖ‖ := norm_pos_iff.2 h.ne_zero
 
-private theorem exists_generates [IsUltrametricDist K]
-    [(NormedField.valuation (K := K)).IsRankOneDiscrete] : ∃ ϖ : K, Generates ϖ := by
-  let v := NormedField.valuation (K := K)
-  obtain ⟨ϖ, hϖ⟩ := Valuation.IsRankOneDiscrete.generator_mem_range K v
-  have h₀ : v ϖ ≠ 0 := hϖ ▸ Units.ne_zero _
-  have h₁ : v ϖ < 1 := hϖ ▸ Valuation.IsRankOneDiscrete.generator_lt_one v
-  refine ⟨ϖ, by simpa using h₀, h₁, fun a ha => ?_⟩
-  have h₂ : Units.mk0 (v a) (by simpa using ha) ∈
-      Subgroup.zpowers (Valuation.IsRankOneDiscrete.generator v) := by
-    rw [Valuation.IsRankOneDiscrete.generator_zpowers_eq_valueGroup]
-    exact MonoidWithZeroHom.mem_valueGroup _ ⟨a, rfl⟩
-  obtain ⟨m, hm⟩ := h₂
-  have := congrArg (fun u : NNRealˣ => ((u : NNReal) : ℝ)) hm
-  simp only [Units.val_zpow_eq_zpow_val, ← hϖ, NNReal.coe_zpow] at this
-  exact ⟨m, this.symm⟩
-
 private theorem finite_zpow {q a b t : ℝ} (h₀ : 0 < q) (h₁ : q < 1) (ha : 0 < a) (ht : 0 < t) :
     {m : ℤ | a ≤ q ^ m * t ∧ q ^ m * t ≤ b}.Finite := by
   obtain ⟨m₁, hm₁⟩ := exists_pow_lt_of_lt_one (div_pos ha ht) h₁
@@ -65,14 +49,6 @@ theorem IsOrthogonal.formsBounded {ι : Type*} [Finite ι] {x : UltraNorm K V} {
     mul_right_comm, mul_comm]
   gcongr
   exact h.repr_le v i
-
-theorem formsBounded_of_completeSpace [CompleteSpace K] [Module.Finite K V] {ϖ : K}
-    (hϖ : Generates ϖ) (x : UltraNorm K V) : x.FormsBounded := fun φ => by
-  let _ : NontriviallyNormedField K := .ofNormNeOne ⟨ϖ, hϖ.ne_zero, hϖ.lt_one.ne⟩
-  let _ : NormedAddCommGroup V := AddGroupNorm.toNormedAddCommGroup
-    ⟨x.toAddGroupSeminorm, x.eq_zero_of_map_eq_zero'⟩
-  let _ : NormedSpace K V := ⟨fun c v => (x.map_smul c v).le⟩
-  exact (⟨φ, φ.continuous_of_finiteDimensional⟩ : V →L[K] K).bound
 
 private theorem exists_cons {n : ℕ} {φ : V →ₗ[K] K} {v : V} (hv : φ v = 1)
     (b : Basis (Fin n) K (LinearMap.ker φ)) : ∃ B : Basis (Fin (n + 1)) K V,
@@ -191,15 +167,5 @@ theorem exists_isOrthogonal_pair_of_formsBounded (hϖ : Generates ϖ) {V : Type*
   exact ⟨b.reindex (b.indexEquiv b₀), h.reindex _, h'.reindex _⟩
 
 end UltraNorm
-
-theorem exists_isOrthogonal_pair {K V : Type*} [NormedField K] [IsUltrametricDist K]
-    [AddCommGroup V] [Module K V] [CompleteSpace K]
-    [(NormedField.valuation (K := K)).IsRankOneDiscrete] {ι : Type*} [Finite ι]
-    (b₀ : Basis ι K V) (x y : UltraNorm K V) :
-    ∃ b : Basis ι K V, x.IsOrthogonal b ∧ y.IsOrthogonal b :=
-  have := Module.Finite.of_basis b₀
-  let ⟨_, hϖ⟩ := exists_generates (K := K)
-  UltraNorm.exists_isOrthogonal_pair_of_formsBounded hϖ b₀
-    (x.formsBounded_of_completeSpace hϖ) (y.formsBounded_of_completeSpace hϖ)
 
 end Science.Buildings

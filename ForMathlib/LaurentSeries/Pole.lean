@@ -9,10 +9,6 @@ namespace LaurentSeries
 
 variable {R R' : Type*} [CommRing R] [CommRing R']
 
-theorem algHom_smul {A : Type*} [Semiring A] [Algebra R A] (j : A →ₐ[R] R⸨X⸩) (c : R) (a : A) :
-    j (c • a) = c • j a := by
-  rw [Algebra.smul_def, map_mul, j.commutes, smul_eq_algebraMap_mul]
-
 def PoleOrderLE (j : ℤ) (y : R⸨X⸩) : Prop := ∀ m < -j, y.coeff m = 0
 
 theorem exists_poleOrderLE (y : R⸨X⸩) : ∃ d : ℕ, PoleOrderLE d y :=
@@ -21,11 +17,6 @@ theorem exists_poleOrderLE (y : R⸨X⸩) : ∃ d : ℕ, PoleOrderLE d y :=
 theorem PoleOrderLE.neg_le_of_coeff_ne_zero {j m : ℤ} {y : R⸨X⸩} (hy : PoleOrderLE j y)
     (hm : y.coeff m ≠ 0) : -j ≤ m :=
   not_lt.1 fun h ↦ hm (hy m h)
-
-theorem poleOrderLE_iff_order {j : ℤ} {y : R⸨X⸩} : PoleOrderLE j y ↔ y = 0 ∨ -j ≤ y.order := by
-  obtain rfl | hy := eq_or_ne y 0
-  · simp [PoleOrderLE]
-  · simp [PoleOrderLE, hy, HahnSeries.le_order_iff_forall]
 
 theorem poleOrderLE_coe (g : PowerSeries R) : PoleOrderLE 0 (g : R⸨X⸩) :=
   fun _ hm ↦ by rw [PowerSeries.coeff_coe, if_pos (by omega)]
@@ -92,9 +83,6 @@ theorem poleOrderLE_sub (hφ : StartsWith φ (-A) c) (hψ : StartsWith ψ (-A) c
 theorem map (hφ : StartsWith φ n c) (e : R →+* R') : StartsWith (mapRingHom e φ) n (e c) :=
   ⟨fun m hm ↦ by simp [hφ.eq_zero m hm], by simp [hφ.coeff_eq]⟩
 
-theorem derivative (hφ : StartsWith φ n c) : StartsWith (derivative R φ) (n - 1) (n * c) :=
-  ⟨fun m hm ↦ by simp [hφ.eq_zero (m + 1) (by omega)], by simp [hφ.coeff_eq]⟩
-
 theorem prod {ι : Type*} {s : Finset ι} {φ : ι → R⸨X⸩} {n : ι → ℤ} {c : ι → R}
     (hφ : ∀ i ∈ s, StartsWith (φ i) (n i) (c i)) :
     StartsWith (∏ i ∈ s, φ i) (∑ i ∈ s, n i) (∏ i ∈ s, c i) := by
@@ -143,15 +131,8 @@ theorem add (hy : PoleOrderLE j y) (hz : PoleOrderLE j z) : PoleOrderLE j (y + z
 theorem sub (hy : PoleOrderLE j y) (hz : PoleOrderLE j z) : PoleOrderLE j (y - z) :=
   fun m hm ↦ by simp [hy m hm, hz m hm]
 
-theorem sub_of_coeff_eq (hy : PoleOrderLE j y) (hz : PoleOrderLE j z)
-    (eq : y.coeff (-j) = z.coeff (-j)) : PoleOrderLE (j - 1) (y - z) :=
-  hy.startsWith.poleOrderLE_sub ⟨hz, eq.symm⟩
-
 theorem map (hy : PoleOrderLE j y) (e : R →+* R') : PoleOrderLE j (mapRingHom e y) :=
   (hy.startsWith.map e).poleOrderLE
-
-theorem algebraMap_mul (hy : PoleOrderLE j y) (c : R) : PoleOrderLE j (algebraMap R R⸨X⸩ c * y) :=
-  fun m hm ↦ by simp [← smul_eq_algebraMap_mul, hy m hm]
 
 theorem mul (hy : PoleOrderLE i y) (hz : PoleOrderLE j z) : PoleOrderLE (i + j) (y * z) :=
   (hy.startsWith.mul hz.startsWith).poleOrderLE
@@ -161,90 +142,14 @@ theorem pow (hy : PoleOrderLE j y) (m : ℕ) : PoleOrderLE (j * m) (y ^ m) :=
 
 end PoleOrderLE
 
-theorem PoleOrderLE.prod_sub_mul {R κ : Type*} [CommRing R] {I : Finset κ}
-    {x f : κ → R⸨X⸩} {v w : R⸨X⸩} {j : ℤ} (regular : ∀ i ∈ I, PoleOrderLE 0 (x i))
-    (sums : ∀ k ≤ I.card, PoleOrderLE j (v ^ k * w + ∑ i ∈ I, x i ^ k * f i)) :
-    PoleOrderLE j ((∏ i ∈ I, (v - x i)) * w) := by
-  induction I using Finset.cons_induction generalizing w f with
-  | empty => simpa using sums 0 le_rfl
-  | cons a I _ ih =>
-    rw [Finset.forall_mem_cons] at regular
-    rw [Finset.prod_cons, mul_comm (v - x a), mul_assoc]
-    refine ih (f := fun i ↦ (x i - x a) * f i) regular.2 fun k hk ↦ ?_
-    convert (sums (k + 1)
-      (by simpa)).sub ((regular.1.mul (sums k (by grind))).mono (zero_add j).le) using 1
-    simp only [Finset.sum_cons, sub_mul, mul_sub, Finset.sum_sub_distrib, mul_add, Finset.mul_sum]
-    ring_nf
-
 abbrev IsMonicPole (j : ℕ) (y : R⸨X⸩) : Prop := StartsWith y (-j) 1
-
-theorem IsMonicPole.poleOrderLE {j : ℕ} {y : R⸨X⸩} (hy : IsMonicPole j y) : PoleOrderLE j y :=
-  hy.eq_zero
-
-theorem isMonicPole_single (j : ℕ) : IsMonicPole j (HahnSeries.single (-j : ℤ) 1 : R⸨X⸩) :=
-  startsWith_single _ 1
 
 theorem IsMonicPole.map {j : ℕ} {y : R⸨X⸩} (hy : IsMonicPole j y) (e : R →+* R') :
     IsMonicPole j (mapRingHom e y) := by
   simpa using StartsWith.map hy e
 
-theorem IsMonicPole.order_eq [Nontrivial R] {j : ℕ} {y : R⸨X⸩} (hy : IsMonicPole j y) :
-    y.order = -j :=
-  StartsWith.order_eq hy one_ne_zero
-
-theorem IsMonicPole.leadingCoeff_eq [Nontrivial R] {j : ℕ} {y : R⸨X⸩} (hy : IsMonicPole j y) :
-    y.leadingCoeff = 1 := by
-  rw [HahnSeries.leadingCoeff_eq, hy.order_eq, hy.2]
-
-theorem isMonicPole_of_order_eq {j : ℕ} {y : R⸨X⸩} (order_eq : y.order = -j)
-    (monic : y.leadingCoeff = 1) : IsMonicPole j y := by
-  have start := startsWith_order y
-  rwa [← HahnSeries.leadingCoeff_eq, monic, order_eq] at start
-
 theorem IsMonicPole.mul {i j : ℕ} {y z : R⸨X⸩} (hy : IsMonicPole i y) (hz : IsMonicPole j z) :
     IsMonicPole (i + j) (y * z) := by
   simpa [IsMonicPole, add_comm] using StartsWith.mul hy hz
-
-theorem IsMonicPole.pow {j : ℕ} {y : R⸨X⸩} (hy : IsMonicPole j y) (m : ℕ) :
-    IsMonicPole (j * m) (y ^ m) := by
-  simpa [IsMonicPole, mul_comm] using StartsWith.pow hy m
-
-theorem IsMonicPole.of_poleOrderLE_sub {j : ℕ} {d : ℤ} {y z : R⸨X⸩} (hy : IsMonicPole j y)
-    (hz : PoleOrderLE d (z - y)) (hd : d < j) : IsMonicPole j z :=
-  hy.poleOrderLE_sub_iff.1 (hz.mono (by omega))
-
-theorem IsMonicPole.isUnit {j : ℕ} {y : R⸨X⸩} (hy : IsMonicPole j y) : IsUnit y := by
-  nontriviality R
-  exact HahnSeries.isUnit_of_isUnit_leadingCoeff_AddUnitOrder (hy.leadingCoeff_eq ▸ isUnit_one)
-    (AddGroup.isAddUnit _)
-
-theorem IsMonicPole.startsWith_div {F : Type*} [Field F] {j : ℕ} {y z : F⸨X⸩} (hy : IsMonicPole j y)
-    (hz : IsMonicPole (j + 1) z) : StartsWith (y / z) 1 1 := by
-  simpa [div_eq_mul_inv] using StartsWith.mul hy (hz.inv one_ne_zero)
-
-theorem PoleOrderLE.derivative {j : ℤ} {y : R⸨X⸩} (hy : PoleOrderLE j y) :
-    PoleOrderLE (j + 1) (derivative R y) :=
-  hy.startsWith.derivative.poleOrderLE
-
-theorem coeff_neg_one_pow_mul_derivative_eq_zero (y : R⸨X⸩) (m : ℕ) :
-    (y ^ m * derivative R y).coeff (-1) = 0 := by
-  let S := MvPolynomial R ℤ
-  let lift : ZeroHom R S := ⟨fun c ↦ .X c - .X 0, sub_self _⟩
-  let e : S →+* R := MvPolynomial.eval₂Hom (Int.castRingHom R) id
-  obtain ⟨z, rfl⟩ : ∃ z, mapRingHom e z = y := ⟨y.map lift, by ext; simp [e, lift, S]⟩
-  have leibniz : derivative S (z ^ (m + 1)) = (m + 1) • (z ^ m * derivative S z) :=
-    derivation.leibniz_pow z (m + 1)
-  have zero : (z ^ m * derivative S z).coeff (-1) = 0 := by
-    rw [← nsmul_eq_zero_iff_right m.succ_ne_zero, ← HahnSeries.coeff_smul, ← leibniz]
-    simp
-  rw [derivative_mapRingHom, ← map_pow, ← map_mul, coeff_mapRingHom, zero, map_zero]
-
-theorem coeff_neg_one_inv_mul_derivative_eq_order {F : Type*} [Field F] (y : F⸨X⸩) :
-    (y⁻¹ * derivative F y).coeff (-1) = y.order := by
-  obtain rfl | ne := eq_or_ne y 0
-  · simp
-  have start := startsWith_order y
-  have product := (start.inv (by simpa)).mul start.derivative
-  simpa [ne, mul_left_comm, ← add_sub_assoc] using product.coeff_eq
 
 end LaurentSeries

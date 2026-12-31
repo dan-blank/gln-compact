@@ -39,12 +39,6 @@ theorem truncate_map_eval_valueAt (hn : ∀ l ∈ f.vars, n ≤ dep l) (z : ι �
 
 variable [Algebra K T] [IsScalarTower K S T]
 
-theorem map_valueAt (w : ι → WittVector p S) (q) :
-    (valueAt (K := K) w q).map (algebraMap S T) = valueAt (WittVector.map (algebraMap S T) ∘ w) q :=
-  (eval₂_comp_left ..).trans <| congrArg (eval₂ · _ q) <| by
-    ext a j
-    simp [← IsScalarTower.algebraMap_apply]
-
 theorem eval_pullback (depth_le : ∀ c l, dep' c ≤ dep l) (z : ι → WittVector p T)
     (P : JetRing K dep') :
     eval S dep z (pullback dep dep' Ξ P) = eval K dep' (fun c => valueAt z (Ξ c)) P :=
@@ -88,11 +82,6 @@ theorem pullback_mem_weightLE (hΞ : ∀ c, Ξ c ∈ weightLE _ ω (ω' c))
       X_mem_weightLE (w := coordWeight p dep ω) ⟨l, j⟩) (hΞ i)
   have const (a : K) : C (algebraMap K S a) ∈ 𝒜 0 := SetLike.algebraMap_mem_graded 𝒜 _
   exact eval₂_mem_of_mem_weightLE 𝒜 mono const (fun v ↦ value v.1 v.2 v.2.isLt) hP
-
-theorem pullback_mem_totalWeightLE {k d : ℕ} (hΞ : ∀ c, (Ξ c).totalDegree ≤ k)
-    (hP : P ∈ totalWeightLE p K dep' d) : pullback dep dep' Ξ P ∈ totalWeightLE p S dep (d * k) :=
-  pullback_mem_weightLE (fun c ↦ mem_weightLE_one_iff_totalDegree_le.2 (hΞ c))
-    (mem_weightLE_const_of_mem_totalWeightLE k.zero_le hP)
 
 theorem pullback_mem_weightGE (hΞ : ∀ c, Ξ c ∈ weightGE _ ω (ω' c))
     (hP : P ∈ weightGE K (coordWeight p dep' ω') c) :

@@ -13,10 +13,6 @@ namespace AbsoluteValue
 
 variable {K : Type*} [Field K] (v : AbsoluteValue K ℝ) (hv : IsNonarchimedean v)
 
-theorem apply_eq_one_of_pow_eq_one {ζ : K} {n : ℕ} (ne_zero : n ≠ 0) (root : ζ ^ n = 1) :
-    v ζ = 1 :=
-  (pow_eq_one_iff_of_nonneg (v.nonneg ζ) ne_zero).1 (by rw [← map_pow, root, map_one])
-
 def toValuation {R : Type*} [Ring R] [Nontrivial R] (v : AbsoluteValue R ℝ)
     (hv : IsNonarchimedean v) : Valuation R NNReal where
   toFun a := ⟨v a, v.nonneg a⟩
@@ -73,15 +69,8 @@ theorem valuation_lt_valuation_iff {a b : K} :
     (v.valuationSubring hv).valuation a < (v.valuationSubring hv).valuation b ↔ v a < v b :=
   lt_iff_lt_of_le_iff_le valuation_le_valuation_iff
 
-theorem valuation_eq_valuation_iff {a b : K} :
-    (v.valuationSubring hv).valuation a = (v.valuationSubring hv).valuation b ↔ v a = v b := by
-  simp only [le_antisymm_iff, valuation_le_valuation_iff]
-
 theorem valuation_lt_one_iff {a : K} : (v.valuationSubring hv).valuation a < 1 ↔ v a < 1 := by
   simpa using valuation_lt_valuation_iff (hv := hv) (a := a) (b := 1)
-
-theorem valuation_eq_one_iff {a : K} : (v.valuationSubring hv).valuation a = 1 ↔ v a = 1 := by
-  simpa using valuation_eq_valuation_iff (hv := hv) (a := a) (b := 1)
 
 theorem _root_.IsNonarchimedean.abs_add_lt (hv : IsNonarchimedean v) {a b : K} {B : ℝ}
     (ha : v a < B) (hb : v b < B) : v (a + b) < B :=
@@ -90,11 +79,6 @@ theorem _root_.IsNonarchimedean.abs_add_lt (hv : IsNonarchimedean v) {a b : K} {
 theorem _root_.IsNonarchimedean.abs_add_le (hv : IsNonarchimedean v) {a b : K} {B : ℝ}
     (ha : v a ≤ B) (hb : v b ≤ B) : v (a + b) ≤ B :=
   (hv a b).trans (max_le ha hb)
-
-theorem _root_.IsNonarchimedean.abs_sub_le (hv : IsNonarchimedean v) {a b : K} {B : ℝ}
-    (ha : v a ≤ B) (hb : v b ≤ B) : v (a - b) ≤ B := by
-  rw [sub_eq_add_neg]
-  exact hv.abs_add_le ha (by rwa [v.map_neg])
 
 theorem _root_.IsNonarchimedean.abs_sub_lt (hv : IsNonarchimedean v) {a b : K} {B : ℝ}
     (ha : v a < B) (hb : v b < B) : v (a - b) < B := by

@@ -26,15 +26,6 @@ def pow (X : ℕ) : GrowthScale where
   two_mul_dim_le s := mul_le (σ.two_le s) le_rfl
   size_pow_dim_le s := (pow_mul ..).ge.trans (Nat.pow_le_pow_right (by omega) (σ.mul_self_le s))
 
-theorem le_dim_pow (X : ℕ) : σ s ≤ (σ.pow X).dim s := le_rfl
-
-theorem add_two_le_pow (X : ℕ) : X + 2 ≤ σ.pow X s :=
-  Nat.le_self_pow (Nat.ne_zero_of_lt (σ.two_le s)) _
-
-theorem Absorbs.dimAbsorbs_pow {σ : GrowthScale} {f : ℕ → ℕ} (hσ : σ.Absorbs f) (X : ℕ) :
-    (σ.pow X).DimAbsorbs f :=
-  fun s x hx => (hσ s x hx).trans (σ.dim_le_size _)
-
 def comp {f : ℕ → ℕ} (hf : StrictMono f) : GrowthScale where
   dim := σ.dim ∘ f
   size := σ.size ∘ f

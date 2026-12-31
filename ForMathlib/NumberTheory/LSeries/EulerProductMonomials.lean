@@ -86,18 +86,4 @@ theorem exp_tsum_neg_log_eq_tsum_expMonomial (a : ι → ℂ) (h : Summable fun 
   rw [← tsum_subtype]
   exact (hasSum_expMonomial_support_subset a h S).tsum_eq
 
-theorem hasProd_tsum_expMonomial (a : ι → ℂ) (h : Summable fun f => ‖expMonomial a f‖) :
-    HasProd (fun i => (1 - a i)⁻¹) (∑' f, expMonomial a f) ∧ (∑' f, expMonomial a f) ≠ 0 ∧
-      ‖(∑' f, expMonomial a f)⁻¹‖ ≤ Real.exp (∑' i, ‖a i‖) := by
-  have hp := hasProd_exp_tsum_neg_log a h
-  rw [← exp_tsum_neg_log_eq_tsum_expMonomial a h]
-  refine ⟨hp, Complex.exp_ne_zero _, ?_⟩
-  refine le_of_tendsto' ((Tendsto.inv₀ hp (Complex.exp_ne_zero _)).norm) fun S => ?_
-  rw [Finset.prod_inv_distrib, inv_inv, norm_prod]
-  refine (prod_le_prod_of_nonneg (fun i _ => norm_nonneg _) fun i _ => ?_).trans
-    ((Real.exp_sum S fun i => ‖a i‖).symm.le.trans
-      (Real.exp_le_exp.2 ((summable_norm_of_summable_expMonomial a h).sum_le_tsum S fun i _ => norm_nonneg _)))
-  calc ‖1 - a i‖ ≤ ‖a i‖ + 1 := (norm_sub_le _ _).trans_eq (by rw [norm_one, add_comm])
-    _ ≤ Real.exp ‖a i‖ := Real.add_one_le_exp _
-
 end AnalyticNumberTheory

@@ -18,32 +18,9 @@ namespace Complex
 
 instance uncountable : Uncountable ℂ := ofReal_injective.uncountable
 
-theorem exists_ringHom_injective_of_mk_le_continuum {A : Type} [CommRing A] [IsDomain A]
-    [CharZero A] (card_le : #A ≤ 𝔠) : ∃ j : A →+* ℂ, Function.Injective j := by
-  have injective := IsFractionRing.injective A (FractionRing A)
-  obtain ⟨j⟩ : Nonempty (FractionRing A →ₐ[ℚ] ℂ) := by
-    obtain ⟨s, hs⟩ := exists_isTranscendenceBasis ℚ (FractionRing A)
-    apply nonempty_algHom_of_trdeg_le
-    rw [Algebra.trdeg_eq_cardinalMk_of_uncountable ℚ ℂ, ← hs.cardinalMk_eq_trdeg]
-    exact (mk_set_le s).trans (by simpa [mk_complex] using card_le)
-  exact ⟨j.toRingHom.comp (algebraMap _ _), j.injective.comp injective⟩
-
-theorem nonempty_ringHom_of_countable (K : Type) [Field K] [Countable K] [CharZero K] :
-    Nonempty (K →+* ℂ) :=
-  (exists_ringHom_injective_of_mk_le_continuum (mk_le_aleph0.trans aleph0_le_continuum)).nonempty
-
 theorem exists_ringEquiv_apply_eq {K : Type*} [Field K] [Countable K] (ι ι' : K →+* ℂ) :
     ∃ σ : ℂ ≃+* ℂ, ∀ x, σ (ι x) = ι' x :=
   IsAlgClosed.exists_ringEquiv_apply_eq_of_ker_eq rfl (Ideal.ext (by simp))
-
-def cmNumbers : Subfield ℂ where
-  carrier := {a | ∀ σ : ℂ ≃+* ℂ, σ (star a) = star (σ a)}
-  mul_mem' ha hb σ := by simp only [star_mul', map_mul, ha σ, hb σ]
-  one_mem' σ := by simp
-  add_mem' ha hb σ := by simp only [star_add, map_add, ha σ, hb σ]
-  zero_mem' σ := by simp
-  neg_mem' ha σ := by simp only [star_neg, map_neg, ha σ]
-  inv_mem' a ha σ := by simp only [star_inv₀, map_inv₀, ha σ]
 
 variable {k : Type*} [Field k] [Algebra k ℂ] {z : ℂ}
 
@@ -87,24 +64,5 @@ theorem index_range_toRingAut [CharZero k] :
 instance finiteIndex_range_toRingAut [NumberField k] :
     (MulSemiringAction.toRingAut Gal(ℂ/k) ℂ).range.FiniteIndex :=
   ⟨(index_range_toRingAut k).trans_ne Module.finrank_pos.ne'⟩
-
-theorem forall_div_mem_iff_ringEquiv_comp_eq_smul {α : Type*} (k : IntermediateField ℚ ℂ)
-    (v : α → ℂ) :
-    (∀ c c', v c / v c' ∈ k) ↔ ∀ σ : ℂ ≃+* ℂ, (∀ a ∈ k, σ a = a) → ∃ κ : ℂ, σ ∘ v = κ • v := by
-  refine ⟨fun mem σ fixes ↦ ?_, fun proportional c c' ↦ ?_⟩
-  · obtain rfl | v_ne := eq_or_ne v 0
-    · simp
-    obtain ⟨c₀, ne_zero⟩ : ∃ c₀, v c₀ ≠ 0 := Function.ne_iff.1 v_ne
-    refine ⟨σ (v c₀) / v c₀, funext fun c ↦ ?_⟩
-    have ratio : σ (v c) / σ (v c₀) = v c / v c₀ := by simpa using fixes _ (mem c c₀)
-    rwa [div_eq_iff ((map_ne_zero σ).2 ne_zero), div_mul_comm] at ratio
-  · obtain ⟨a, ha⟩ : v c / v c' ∈ (algebraMap k ℂ).range := by
-      refine mem_range_of_forall_ringEquiv_eq _ fun σ fixes ↦ ?_
-      obtain ⟨κ, map_eq⟩ := proportional σ fun a ha ↦ fixes ⟨a, ha⟩
-      have scales (i) : σ (v i) = κ * v i := congrFun map_eq i
-      obtain rfl | ne_zero := eq_or_ne κ 0
-      · simp [show v c = 0 by simpa using scales c]
-      · rw [map_div₀, scales, scales, mul_div_mul_left _ _ ne_zero]
-    exact ha ▸ a.2
 
 end Complex

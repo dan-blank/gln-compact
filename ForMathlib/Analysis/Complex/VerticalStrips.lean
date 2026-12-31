@@ -16,9 +16,6 @@ structure EntirePolyGrowthInStrips (F : ℂ → ℂ) : Prop where
 def ExpGrowthInStrips (E : ℂ → ℂ) : Prop :=
   ∀ a b : ℝ, ∃ C : ℝ, ∀ s : ℂ, a ≤ s.re → s.re ≤ b → ‖E s‖ ≤ C * Real.exp (C * |s.im|)
 
-def ExtendsToRightHalfPlane (F : ℂ → ℂ) : Prop :=
-  ∃ G : ℂ → ℂ, DifferentiableOn ℂ G {s | 0 < s.re} ∧ ∀ s : ℂ, 1 < s.re → G s = F s
-
 theorem entireBoundedInStrips_of_weakFEPair (P : WeakFEPair ℂ) : EntireBoundedInStrips P.Λ₀ := by
   refine ⟨P.differentiable_Λ₀, fun a b => ?_⟩
   have hc : ∀ s : ℂ, MellinConvergent P.f_modif s := fun s =>
@@ -60,9 +57,6 @@ theorem ExpGrowthInStrips.exists_nonneg {E : ℂ → ℂ} (h : ExpGrowthInStrips
   · exact le_abs_self C
   · exact le_abs_self C
 
-theorem expGrowthInStrips_one : ExpGrowthInStrips fun _ => 1 := fun _ _ =>
-  ⟨1, fun s _ _ => by simp⟩
-
 theorem ExpGrowthInStrips.mul {E G : ℂ → ℂ} (hE : ExpGrowthInStrips E) (hG : ExpGrowthInStrips G) : ExpGrowthInStrips fun s => E s * G s := by
   intro a b
   obtain ⟨C, hC0, hC⟩ := ExpGrowthInStrips.exists_nonneg hE a b
@@ -76,22 +70,5 @@ theorem ExpGrowthInStrips.mul {E G : ℂ → ℂ} (hE : ExpGrowthInStrips E) (hG
         gcongr
         · exact le_max_left _ _
         · exact le_max_right _ _
-
-theorem ExpGrowthInStrips.pow {E : ℂ → ℂ} (hE : ExpGrowthInStrips E) (n : ℕ) : ExpGrowthInStrips fun s => E s ^ n := by
-  induction n with
-  | zero => simpa using expGrowthInStrips_one
-  | succ n ih => simpa only [pow_succ] using ExpGrowthInStrips.mul ih hE
-
-theorem ExpGrowthInStrips.prod {ι : Type} (t : Finset ι) {E : ι → ℂ → ℂ} (hE : ∀ i, ExpGrowthInStrips (E i)) :
-    ExpGrowthInStrips fun s => ∏ i ∈ t, E i s := by
-  induction t using Finset.induction_on with
-  | empty => simpa using expGrowthInStrips_one
-  | insert i t hi ih =>
-    simp only [Finset.prod_insert hi]
-    exact ExpGrowthInStrips.mul (hE i) ih
-
-theorem ExtendsToRightHalfPlane.congr {F G : ℂ → ℂ} (h : ExtendsToRightHalfPlane F) (e : ∀ s : ℂ, 1 < s.re → G s = F s) : ExtendsToRightHalfPlane G := by
-  obtain ⟨H, h1, h2⟩ := h
-  exact ⟨H, h1, fun s hs => (h2 s hs).trans (e s hs).symm⟩
 
 end AnalyticNumberTheory

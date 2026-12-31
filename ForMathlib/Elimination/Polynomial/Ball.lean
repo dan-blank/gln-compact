@@ -15,19 +15,9 @@ theorem totalDegree_le_of_mem_smallPolysOver (hP : P ∈ smallPolysOver g S τ) 
   · simp
   · exact (totalDegree_monomial_le _ _).trans (by simp)
 
-theorem finite_smallPolysOver [Finite τ] (hS : S.Finite) : (smallPolysOver g S τ).Finite :=
-  (ncard_smallPolyValues_le ((hS.image C).union (finite_range X))).1
-
 theorem _root_.Set.ncard_range_le_card {α κ : Type*} [Fintype κ] (y : κ → α) :
     (range y).ncard ≤ Fintype.card κ :=
   (Finite.card_range_le y).trans_eq Nat.card_eq_fintype_card
-
-theorem ncard_smallPolysOver_le_two_pow [Fintype τ] (hS : S.Finite)
-    (card : S.ncard + Fintype.card τ ≤ σ.dim s) :
-    (smallPolysOver (σ s) S τ).ncard ≤ 2 ^ σ (s + 3) := by
-  refine ncard_smallPolyValues_le_two_pow ((hS.image C).union (finite_range X))
-    (σ.le_dim_of_level_le ?_ s.le_succ)
-  grw [ncard_union_le, ncard_image_le hS, ncard_range_le_card, card]
 
 theorem coeff_mem_smallPolyValues (hP : P ∈ smallPolysOver g S τ) (m : τ →₀ ℕ) :
     P.coeff m ∈ smallPolyValues g S :=
@@ -63,19 +53,6 @@ theorem mem_smallPolyValues_union_range {x : τ → R} :
     simp [image_union, image_image, ← range_comp, Function.comp_def]
   rw [image, ← image_smallPolyValues]
   rfl
-
-theorem mem_smallPolysOver_singleton {F : MvPolynomial τ R} : F ∈ smallPolysOver g {a} τ ↔
-    ∃ P : MvPolynomial (Option τ) ℤ, PolySizeLE g P ∧ aeval (fun o => o.elim (C a) X) P = F := by
-  have range_eq : C '' {a} ∪ range X = range fun o : Option τ => o.elim (C a) X := by
-    simp [Option.range_eq, Function.comp_def]
-  rw [smallPolysOver, range_eq, mem_smallPolyValues_range]
-  congr!
-
-theorem _root_.MvPolynomial.eval_aeval_optionElim (P : MvPolynomial (Option τ) ℤ) (a : R)
-    (x : τ → R) :
-    eval x (aeval (fun o => o.elim (C a) X) P) = aeval (fun o => o.elim a x) P := by
-  rw [RingHom.map_aeval_int]
-  congr 2 with (_ | i) <;> simp
 
 theorem eval_mem_smallPolyValues (hP : P ∈ smallPolysOver g S τ) (x : τ → R) :
     eval x P ∈ smallPolyValues g (S ∪ range x) := mem_smallPolyValues_union_range.2 ⟨P, hP, rfl⟩
@@ -165,11 +142,6 @@ theorem image_polynomialMap_smallPolyValues (φ : R →+* R') :
 theorem PolySizeLE.mono {P : MvPolynomial ι ℤ} (hP : PolySizeLE g P) (hg : g ≤ g') :
     PolySizeLE g' P :=
   ⟨hP.1.trans hg, hP.2.trans (Nat.pow_le_pow_right two_pos hg)⟩
-
-theorem PolySizeLE.pderiv {P : MvPolynomial ι ℤ} (hP : PolySizeLE (σ s) P) (j : ι) :
-    PolySizeLE (σ (s + 1)) (pderiv j P) := by
-  simpa [smallPolysOver, mem_smallPolyValues_range_X] using pderiv_mem_smallPolysOver (S := ∅)
-    (P := P) (by simpa [smallPolysOver, mem_smallPolyValues_range_X]) j
 
 theorem polySizeLE_rename {P : MvPolynomial ι ℤ} (hP : PolySizeLE g P) (f : ι → τ) :
     PolySizeLE g (rename f P) := by

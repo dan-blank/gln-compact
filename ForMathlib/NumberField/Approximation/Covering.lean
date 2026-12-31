@@ -100,33 +100,6 @@ theorem exists_basis_house_le : ∃ b : Basis (Fin (finrank ℚ K)) ℚ K,
   exact ⟨b, fun i ↦ ⟨isIntegral_of_abs_le (hb i),
     house_le_iff_forall_infinitePlace.2 fun w ↦ by simpa using hb i (.infinite w)⟩⟩
 
-variable (K) in
-theorem exists_basis_absLogHeight₁_le :
-    ∃ b : Basis (Fin (finrank ℚ K)) ℚ K, ∀ i, absLogHeight₁ (b i) ≤ logDegreeRootDiscr K :=
-  (exists_basis_house_le K).imp fun _ hb i ↦
-    absLogHeight₁_le_of_house_le (hb i).1 (zero_le_one.trans (one_le_logDegreeRootDiscr K)) (hb i).2
-
-variable (K) in
-theorem exists_injective_house_le : ∃ θ : 𝓞 K, Injective (fun σ : K →+* ℂ ↦ σ θ) ∧
-    house (θ : K) ≤ finrank ℚ K ^ 3 * exp (logDegreeRootDiscr K) := by
-  classical
-  obtain ⟨b, hb⟩ := exists_basis_house_le K
-  have differ (p : (K →+* ℂ) × (K →+* ℂ)) (ne : p ∈ univ.offDiag) :
-      ∃ j, p.1 (b j) - p.2 (b j) ≠ 0 := by
-    contrapose! ne with same
-    simpa [DFunLike.ext_iff] using b.ext (f₁ := p.1.toRatAlgHom.toLinearMap)
-      (f₂ := p.2.toRatAlgHom.toLinearMap)
-      fun j ↦ sub_eq_zero.1 (same j)
-  obtain ⟨a, a_le, ne⟩ := exists_nat_sum_mul_ne_zero _ _ differ
-  obtain ⟨θ, hθ⟩ : ∃ θ : 𝓞 K, θ = ∑ j, a j * b j :=
-    ⟨⟨∑ j, a j * b j, IsIntegral.sum _ fun j _ ↦ (isIntegral_natCast _).mul (hb j).1⟩, rfl⟩
-  refine ⟨θ, fun σ τ eq ↦ by_contra fun apart ↦ ne (σ, τ) (by simpa) ?_, ?_⟩
-  · simpa [hθ, mul_sub, sub_eq_zero] using eq
-  · calc _ ≤ ∑ j, a j * house (b j) := by simp only [hθ, ← house_nat_mul, house_sum_le_sum_house]
-      _ ≤ _ := by
-        grw [(hb _).2, a_le, offDiag_card, Nat.sub_le]
-        simp [Embeddings.card, pow_three, mul_assoc]
-
 theorem exists_integer_norm_sub_le {x : (K →+* ℂ) → ℂ}
     (hx : ∀ σ, x (ComplexEmbedding.conjugate σ) = conj (x σ)) :
     ∃ u : 𝓞 K, ∀ σ : K →+* ℂ, ‖x σ - σ u‖ ≤ exp (logDegreeRootDiscr K) := by

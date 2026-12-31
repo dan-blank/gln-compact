@@ -1,6 +1,4 @@
-import ForMathlib.Height.Linear
-import ForMathlib.LinearAlgebra.Denominator.Basic
-import ForMathlib.LinearAlgebra.BaseChange.RealSpan
+import ForMathlib.Height.Combination
 import ForMathlib.LinearAlgebra.SmallEntries.Matrix
 
 open Matrix
@@ -65,35 +63,6 @@ theorem IsSpannedBelow.map (hU : U.IsSpannedBelow (σ s)) (card : Fintype.card �
     (U.map (A.map ((↑) : ℤ → ℚ)).mulVecLin).IsSpannedBelow (σ (s + 2)) :=
   hU.map_of_forall _ fun a a_small ↦ ⟨A *ᵥ a, (A.intCast_comp_mulVec a).symm, fun i ↦ by small⟩
 
-theorem IsSpannedBelow.exists_matrix_range_mulVecLin_eq (hU : U.IsSpannedBelow X) :
-    ∃ r ≤ Fintype.card ι, ∃ B : Matrix ι (Fin r) ℤ, (∀ i j, (|B i j| : ℝ) ≤ X) ∧
-      (B.map (↑)).mulVecLin.range = U ∧ (B.map ((↑) : ℤ → ℚ)).mulVec.Injective := by
-  obtain ⟨S, small, rfl⟩ := hU.exists_eq_span
-  obtain ⟨v, mem_image, span_eq, independent⟩ :=
-    exists_fun_fin_finrank_span_eq ℚ ((fun a => ((↑) ∘ a : ι → ℚ)) '' S)
-  choose a mem cast_eq using mem_image
-  obtain rfl := funext cast_eq
-  exact ⟨_, by simpa using independent.fintype_card_le_finrank, (of a)ᵀ,
-    fun i j ↦ small _ (mem j) i, (range_mulVecLin _).trans span_eq,
-    mulVec_injective_iff.2 independent⟩
-
-theorem _root_.Matrix.realSpan_range_intCast {ι κ : Type*} [Fintype κ] (B : Matrix ι κ ℤ) :
-    (LinearMap.range (B.map ((↑) : ℤ → ℚ)).mulVecLin).realSpan =
-      LinearMap.range (B.map ((↑) : ℤ → ℝ)).mulVecLin := by
-  simp [LinearMap.range_eq_map, Submodule.realSpan_map, -Submodule.map_top, Function.comp_def]
-
-theorem IsSpannedBelow.exists_square_matrix_span_rows_eq (hU : U.IsSpannedBelow X)
-    (nonneg : 0 ≤ X) :
-    ∃ A : Matrix ι ι ℤ, (∀ i j, (|A i j| : ℝ) ≤ X) ∧
-      span ℚ (Set.range fun i => ((↑) ∘ A i : ι → ℚ)) = U := by
-  obtain ⟨A, mem, spans⟩ := exists_span_image_le (a := 0) (ψ := fun a ↦ ((↑) ∘ a : ι → ℚ))
-    (A := {a : ι → ℤ | (↑) ∘ a ∈ U ∧ ∀ i, (|a i| : ℝ) ≤ X})
-    (by simp [nonneg, Function.comp_def, ← Pi.zero_def])
-  refine ⟨A, fun i ↦ (mem i).2, span_eq_of_le U (Set.range_subset_iff.2 fun i ↦ (mem i).1)
-    (hU.trans ((span_mono ?_).trans spans))⟩
-  rintro _ ⟨hx, a, rfl, small⟩
-  exact ⟨a, ⟨hx, small⟩, rfl⟩
-
 theorem le_span_of_mem_iff_mulVec_eq_zero {K : Type*} [Field K] {U : Submodule K (ι → K)}
     {A : Matrix κ ι ℤ} (card : Fintype.card ι ≤ σ.dim s) (small : ∀ k i, (|A k i| : ℝ) ≤ σ s)
     (mem_iff : ∀ x, x ∈ U ↔ A.map (↑) *ᵥ x = 0) :
@@ -138,22 +107,5 @@ theorem IsSpannedBelow.inf (hU : U.IsSpannedBelow (σ s)) (hV : V.IsSpannedBelow
 variable [Fintype κ] {W : Submodule ℚ (κ → ℚ)} (hW : W.IsSpannedBelow (σ s))
   (card : Fintype.card ι ≤ σ.dim s) (card' : Fintype.card κ ≤ σ.dim s)
 include hW card card'
-
-theorem IsSpannedBelow.iInf_comap {J : Type*} {A : J → Matrix κ ι ℤ}
-    (small : ∀ k i j, (|A k i j| : ℝ) ≤ σ s) :
-    (⨅ k, W.comap ((A k).map ((↑) : ℤ → ℚ)).mulVecLin).IsSpannedBelow (σ (s + 8)) := by
-  let E (k) := W.dotOrthogonal.map ((A k)ᵀ.map ((↑) : ℤ → ℚ)).mulVecLin
-  have E_small (k) : (E k).IsSpannedBelow (σ (s + 5)) :=
-    (hW.dotOrthogonal card').map (by small) fun i j ↦ by small [small k j i]
-  have preimage (k) : W.comap ((A k).map (↑)).mulVecLin = (E k).dotOrthogonal := by
-    ext z
-    nth_rw 1 [← W.dotOrthogonal_dotOrthogonal_of_field]
-    simp [E, dotProduct_mulVec, transpose_map]
-  simp only [preimage, ← orthogonalBilin_iSup]
-  exact (isSpannedBelow_sSup (Set.forall_mem_range.2 E_small)).dotOrthogonal (by small)
-
-theorem IsSpannedBelow.comap {A : Matrix κ ι ℤ} (small : ∀ i j, (|A i j| : ℝ) ≤ σ s) :
-    (W.comap (A.map ((↑) : ℤ → ℚ)).mulVecLin).IsSpannedBelow (σ (s + 8)) := by
-  simpa using hW.iInf_comap card card' fun _ : Unit ↦ small
 
 end Submodule

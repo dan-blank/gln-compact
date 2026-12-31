@@ -78,10 +78,6 @@ theorem IsClassRepresentatives.sum_inv_apply_eq_zero (hrep : IsClassRepresentati
 
 abbrev PrincipalCofactor (J : Ideal (𝓞 K)) : Type := {I : Ideal (𝓞 K) // I ≠ ⊥ ∧ (J * I).IsPrincipal}
 
-lemma PrincipalCofactor.mem_range_val {J I : Ideal (𝓞 K)} :
-    I ∈ Set.range (Subtype.val : PrincipalCofactor J → Ideal (𝓞 K)) ↔ I ≠ ⊥ ∧ (J * I).IsPrincipal := by
-  rw [Subtype.range_coe_subtype]; rfl
-
 def PrincipalCofactor.gen {J : Ideal (𝓞 K)} (I : PrincipalCofactor J) : 𝓞 K := I.2.2.principal.choose
 
 lemma PrincipalCofactor.span_gen {J : Ideal (𝓞 K)} (I : PrincipalCofactor J) : Ideal.span {PrincipalCofactor.gen I} = J * I.1 :=

@@ -10,14 +10,6 @@ open scoped Classical Pointwise IsMulCommutative
 variable {K L M : Type} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
   [Field M] [NumberField M] [Algebra K M] [Algebra L M] [IsScalarTower K L M]
 
-theorem isArithFrobAt_restrictScalars_iff_of_primeNorm_eq (W : NonzeroPrime M) (τ : Gal(M/L)) (h : primeNorm (W.under (𝓞 L)) = primeNorm (W.under (𝓞 K))) :
-    IsArithFrobAt (𝓞 K) (τ.restrictScalars K) W.asIdeal ↔ IsArithFrobAt (𝓞 L) τ W.asIdeal := by
-  have e := primeNorm_eq_under_pow_inertiaDeg (K := K) (W.under (𝓞 L))
-  have h2 := two_le_primeNorm (W.under (𝓞 K))
-  rw [under_under_eq, h] at e
-  exact (isArithFrobAt_restrictScalars_iff W τ).trans
-    (and_iff_right (pow_right_injective₀ (by linarith) (by linarith) ((pow_one _).trans e)).symm)
-
 theorem orderOf_eq_inertiaDeg_and_unique_of_smul_eq [IsGalois L M] (W : NonzeroPrime M) (hv : Algebra.IsUnramifiedIn (𝓞 M) (W.under (𝓞 L)).asIdeal) (τ : Gal(M/L))
     (hτ : ∀ ρ : Gal(M/L), ρ ∈ Subgroup.zpowers τ) (hs : τ • W.asIdeal = W.asIdeal) :
     orderOf τ = W.asIdeal.inertiaDeg (𝓞 L) ∧ ∀ W' : NonzeroPrime M, W'.under (𝓞 L) = W.under (𝓞 L) → W' = W := by

@@ -116,10 +116,6 @@ theorem hallLittlewoodLaurent_eq (t : A) {l : Fin n → ℤ} (hl : Antitone l) (
   rw [hallLittlewood_add_const t (antitone_toNat_add hl N)]
   simp
 
-private theorem hallLittlewoodLaurent_zero (t : A) (z : Fin n → Aˣ) : hallLittlewoodLaurent t 0 z = 1 := by
-  have h : (fun _ : Fin n => 0) = (0 : Fin n → ℕ) := rfl
-  simp [hallLittlewoodLaurent, h, hallLittlewood_zero]
-
 theorem symmetrizeLaurent_of_antitone (t : A) {l : Fin n → ℤ} (hl : Antitone l) (z : Fin n → Aˣ) :
     symmetrizeLaurent t l z = stabilizerFactor t l * hallLittlewoodLaurent t l z := by
   obtain ⟨N, hN⟩ := exists_shift l
@@ -141,54 +137,5 @@ theorem symmetrizeLaurent_of_antitone (t : A) {l : Fin n → ℤ} (hl : Antitone
 theorem symmetrizeLaurent_zero (t : A) (z : Fin n → Aˣ) :
     symmetrizeLaurent t 0 z = qFactorial t n := by
   simp [symmetrizeLaurent, symmetrize_one]
-
-theorem symmetrizeLaurent_eq_sum {F : Type*} [Field F] (t : F) (m : Fin n → ℤ) {z : Fin n → Fˣ}
-    (hz : Function.Injective z) :
-    symmetrizeLaurent t m z = ∑ w : Equiv.Perm (Fin n), (∏ i, (z (w i) : F) ^ m i) *
-      ∏ i, ∏ j ∈ Ioi i, (1 - t * (z (w j) / z (w i))) / (1 - z (w j) / z (w i)) := by
-  obtain ⟨N, hN⟩ := exists_shift m
-  rw [symmetrizeLaurent_eq t m z hN, eval_symmetrize t _
-    (x := fun i => z i) (Units.val_injective.comp hz), mul_sum]
-  refine sum_congr rfl fun w _ => ?_
-  rw [← mul_assoc]
-  congr 1
-  · rw [← Equiv.prod_comp w z, ← prod_zpow, Units.coe_prod, map_prod, ← prod_mul_distrib]
-    refine prod_congr rfl fun i _ => ?_
-    rw [map_pow, eval_X, ← zpow_natCast, Int.toNat_of_nonneg (hN i), Units.val_zpow_eq_zpow_val,
-      Function.comp_apply, ← zpow_add₀ (z _).ne_zero]
-    congr 1
-    ring
-  · refine prod_congr rfl fun i _ => prod_congr rfl fun j _ => ?_
-    rw [← mul_div_mul_left (1 - _) _ (z (w i)).ne_zero, mul_sub, mul_sub, mul_left_comm, mul_one,
-      mul_div_cancel₀ _ (z (w i)).ne_zero]
-
-theorem schurLaurent_eq_schur {l : Fin n → ℤ} (hl : Antitone l) {z : Fin n → ℂˣ}
-    (hz : Function.Injective z) :
-    schurLaurent l z = WeylIntegration.schur l fun i => z i := by
-  have key {m : Fin n → ℤ} (hm : Antitone m) :
-      (∏ i, ∏ j ∈ Ioi i, ((z i : ℂ) - z j)) * schurLaurent m z =
-        WeylIntegration.alternant (m + WeylIntegration.delta n) fun i => z i := by
-    obtain ⟨N, hN⟩ := exists_shift m
-    have h := congrArg (eval fun i => (z i : ℂ))
-      (vandermonde_mul_schurPolynomial (A := ℂ) (antitone_toNat_add hm N))
-    rw [map_mul, RingHom.map_det] at h
-    simp only [map_prod, map_sub, eval_X] at h
-    rw [schurLaurent, hallLittlewoodLaurent_eq 0 hm z hN, mul_left_comm, ← schurPolynomial, h,
-      ← prod_zpow, Units.coe_prod, ← det_mul_column, WeylIntegration.alternant]
-    congr 1
-    ext i j
-    simp only [of_apply, RingHom.mapMatrix_apply, map_apply, map_pow, eval_X, Pi.add_apply,
-      WeylIntegration.delta, Units.val_zpow_eq_zpow_val]
-    rw [← zpow_natCast, ← zpow_add₀ (z i).ne_zero]
-    congr 1
-    have := hN j
-    have := j.2
-    omega
-  have h0 : ∏ i, ∏ j ∈ Ioi i, ((z i : ℂ) - z j) ≠ 0 :=
-    prod_ne_zero_iff.2 fun i _ => prod_ne_zero_iff.2 fun j hj =>
-      sub_ne_zero.2 ((Units.val_injective.comp hz).ne (mem_Ioi.1 hj).ne)
-  have h₁ := key (m := 0) antitone_const
-  rw [schurLaurent, hallLittlewoodLaurent_zero, mul_one, zero_add] at h₁
-  rw [WeylIntegration.schur, ← key hl, ← h₁, mul_div_cancel_left₀ _ h0]
 
 end Science.SphericalFunctions

@@ -126,14 +126,6 @@ theorem symmetrize_prod_X_pow (t : A) {l : Fin n → ℕ} (hl : Antitone l) :
   rw [map_symmetrize, map_mul, map_C, map_stabilizerFactor, map_hallLittlewood] at h'
   simpa using h'
 
-theorem hallLittlewood_zero (t : A) : hallLittlewood t (0 : Fin n → ℕ) = 1 :=
-  isRegular_vdm.left <| by
-    beta_reduce
-    have h := alt_kernel (n := n) (0 : A)
-    rw [qFactorial_zero_left, map_one] at h
-    rw [vdm_mul_hallLittlewood t (l := 0) antitone_const, ← h]
-    simp [blockKernel, kernel]
-
 theorem hallLittlewood_add_const (t : A) {l : Fin n → ℕ} (hl : Antitone l) (N : ℕ) :
     hallLittlewood t (fun i => l i + N) = (∏ i, X i) ^ N * hallLittlewood t l :=
   isRegular_vdm.left <| by
@@ -148,15 +140,6 @@ theorem hallLittlewood_spec (t : A) {l : Fin n → ℕ} (hl : Antitone l) :
   rw [mul_right_comm, ← symmetrize_prod_X_pow t hl, mul_comm]
   exact vdm_mul_symmetrize _ _
 
-theorem eval_hallLittlewood {F : Type*} [Field F] (t : F) {l : Fin n → ℕ} (hl : Antitone l)
-    {x : Fin n → F} (hx : Function.Injective x) :
-    stabilizerFactor t l * eval x (hallLittlewood t l) =
-      ∑ w : Equiv.Perm (Fin n), (∏ i, x (w i) ^ l i) *
-        ∏ i, ∏ j ∈ Ioi i, (x (w i) - t * x (w j)) / (x (w i) - x (w j)) := by
-  have h := eval_symmetrize t (∏ i, X i ^ l i) hx
-  rw [symmetrize_prod_X_pow t hl] at h
-  simpa using h
-
 theorem hallLittlewood_isSymmetric (t : A) {l : Fin n → ℕ} (hl : Antitone l) :
     (hallLittlewood t l).IsSymmetric := by
   exact isSymmetric_of_vdm_mul (vdm_mul_hallLittlewood t hl)
@@ -167,28 +150,6 @@ theorem vandermonde_mul_schurPolynomial {l : Fin n → ℕ} (hl : Antitone l) :
   refine (vdm_mul_hallLittlewood 0 hl).trans ?_
   rw [← alt_prod_X_pow fun j => l j + (n - 1 - j)]
   simp [blockKernel, pow_add, prod_mul_distrib]
-
-attribute [local instance] gradedAlgebra in
-theorem hallLittlewood_isHomogeneous (t : A) {l : Fin n → ℕ} (hl : Antitone l) :
-    (hallLittlewood t l).IsHomogeneous (∑ i, l i) := by
-  have hk (τ : Fin n → Fin n → A) : (∏ i, ∏ j ∈ Ioi i, (X i - C (τ i j) * X j) :
-      MvPolynomial (Fin n) A).IsHomogeneous (∑ i : Fin n, ∑ _j ∈ Ioi i, 1) :=
-    IsHomogeneous.prod _ _ _ fun i _ => IsHomogeneous.prod _ _ _ fun j _ =>
-      (isHomogeneous_X _ i).sub ((isHomogeneous_X _ j).C_mul _)
-  have hv : (vdm A n).IsHomogeneous (∑ i : Fin n, ∑ _j ∈ Ioi i, 1) := by
-    simpa [vdm] using hk fun _ _ => 1
-  have hN : (vdm A n * hallLittlewood t l).IsHomogeneous
-      ((∑ i : Fin n, ∑ _j ∈ Ioi i, 1) + ∑ i, l i) := by
-    rw [vdm_mul_hallLittlewood t hl, add_comm]
-    refine IsHomogeneous.sum _ _ _ fun w _ => ?_
-    rw [Units.smul_def]
-    exact (homogeneousSubmodule _ A _).toAddSubgroup.zsmul_mem
-      ((IsHomogeneous.prod _ _ _ fun i _ => isHomogeneous_X_pow i _).mul (hk _)).rename_isHomogeneous _
-  have h := DirectSum.coe_decompose_mul_add_of_left_mem (homogeneousSubmodule (Fin n) A)
-    (b := hallLittlewood t l) (j := ∑ i, l i) hv
-  rw [DirectSum.decompose_of_mem_same _ hN] at h
-  rw [isRegular_vdm.left h]
-  exact (DirectSum.decompose (homogeneousSubmodule (Fin n) A) (hallLittlewood t l) _).2
 
 private theorem toLex_comp_le {α : Type*} [LinearOrder α] {l : Fin n → α} (hl : Antitone l)
     (σ : Equiv.Perm (Fin n)) : toLex (l ∘ σ) ≤ toLex l := by
@@ -284,88 +245,5 @@ theorem toLex_le_of_coeff_hallLittlewood (t : A) {l : Fin n → ℕ} (hl : Antit
   have h := MonomialOrder.lex.le_degree (mem_support_iff.2 hd)
   rw [(degree_hallLittlewood t hl).1] at h
   exact not_lt.1 (not_lt.2 h :)
-
-theorem qFactorial_eq_sum_inversions (t : A) (n : ℕ) :
-    qFactorial t n = ∑ w : Equiv.Perm (Fin n),
-      t ^ #{p : Fin n × Fin n | p.1 < p.2 ∧ w p.2 < w p.1} := by
-  nontriviality A
-  have h := (degree_alt (fun _ _ => t) (l := (0 : Fin n → ℕ)) antitone_const).2
-  have h₀ : Finsupp.equivFunOnFinite.symm (0 : Fin n → ℕ) = 0 := by ext; simp
-  have h₁ := (degree_vdm (A := A) (n := n)).2.coeff_degree
-  rw [degree_vdm.1] at h₁
-  simp only [Pi.zero_apply, pow_zero, prod_const_one, one_mul, h₀, zero_add] at h
-  (first | (unfold MvPolynomial.coeff at *; (
-  rw [← kernel, alt_kernel, mul_comm, CompatibilityTheory.MvPolynomial.coeff_C_mul, h₁, mul_one,
-    filter_true_of_mem fun _ _ => by rfl] at h)) | ((repeat rewrite [← MvPolynomial.coeff]); (
-  rw [← kernel, alt_kernel, mul_comm, CompatibilityTheory.MvPolynomial.coeff_C_mul, h₁, mul_one,
-    filter_true_of_mem fun _ _ => by rfl] at h)) | ((first | rewrite [← kernel] at h | (unfold MvPolynomial.coeff at h; rewrite [← kernel] at h) | ((repeat rewrite [← MvPolynomial.coeff] at h); rewrite [← kernel] at h) | (have hh_ := kernel; unfold MvPolynomial.coeff at hh_; (try unfold MvPolynomial.coeff at h); rewrite [← hh_] at h; clear hh_) | (have hh_ := @kernel; unfold MvPolynomial.coeff at hh_; (try unfold MvPolynomial.coeff at h); rewrite [← hh_] at h; clear hh_) | erw [← kernel] at h | simp only [← kernel] at h | skip); (first | rewrite [alt_kernel] at h | (unfold MvPolynomial.coeff at h; rewrite [alt_kernel] at h) | ((repeat rewrite [← MvPolynomial.coeff] at h); rewrite [alt_kernel] at h) | (have hh_ := alt_kernel; unfold MvPolynomial.coeff at hh_; (try unfold MvPolynomial.coeff at h); rewrite [hh_] at h; clear hh_) | (have hh_ := @alt_kernel; unfold MvPolynomial.coeff at hh_; (try unfold MvPolynomial.coeff at h); rewrite [hh_] at h; clear hh_) | erw [alt_kernel] at h | simp only [alt_kernel] at h | skip); (first | rewrite [mul_comm] at h | (unfold MvPolynomial.coeff at h; rewrite [mul_comm] at h) | ((repeat rewrite [← MvPolynomial.coeff] at h); rewrite [mul_comm] at h) | (have hh_ := mul_comm; unfold MvPolynomial.coeff at hh_; (try unfold MvPolynomial.coeff at h); rewrite [hh_] at h; clear hh_) | (have hh_ := @mul_comm; unfold MvPolynomial.coeff at hh_; (try unfold MvPolynomial.coeff at h); rewrite [hh_] at h; clear hh_) | erw [mul_comm] at h | simp only [mul_comm] at h | skip); (first | rewrite [CompatibilityTheory.MvPolynomial.coeff_C_mul] at h | (unfold MvPolynomial.coeff at h; rewrite [CompatibilityTheory.MvPolynomial.coeff_C_mul] at h) | ((repeat rewrite [← MvPolynomial.coeff] at h); rewrite [CompatibilityTheory.MvPolynomial.coeff_C_mul] at h) | (have hh_ := CompatibilityTheory.MvPolynomial.coeff_C_mul; unfold MvPolynomial.coeff at hh_; (try unfold MvPolynomial.coeff at h); rewrite [hh_] at h; clear hh_) | (have hh_ := @CompatibilityTheory.MvPolynomial.coeff_C_mul; unfold MvPolynomial.coeff at hh_; (try unfold MvPolynomial.coeff at h); rewrite [hh_] at h; clear hh_) | erw [CompatibilityTheory.MvPolynomial.coeff_C_mul] at h | simp only [CompatibilityTheory.MvPolynomial.coeff_C_mul] at h | skip); (first | rewrite [h₁] at h | (unfold MvPolynomial.coeff at h; rewrite [h₁] at h) | ((repeat rewrite [← MvPolynomial.coeff] at h); rewrite [h₁] at h) | (have hh_ := h₁; unfold MvPolynomial.coeff at hh_; (try unfold MvPolynomial.coeff at h); rewrite [hh_] at h; clear hh_) | (have hh_ := @h₁; unfold MvPolynomial.coeff at hh_; (try unfold MvPolynomial.coeff at h); rewrite [hh_] at h; clear hh_) | erw [h₁] at h | simp only [h₁] at h | skip); (first | rewrite [mul_one] at h | (unfold MvPolynomial.coeff at h; rewrite [mul_one] at h) | ((repeat rewrite [← MvPolynomial.coeff] at h); rewrite [mul_one] at h) | (have hh_ := mul_one; unfold MvPolynomial.coeff at hh_; (try unfold MvPolynomial.coeff at h); rewrite [hh_] at h; clear hh_) | (have hh_ := @mul_one; unfold MvPolynomial.coeff at hh_; (try unfold MvPolynomial.coeff at h); rewrite [hh_] at h; clear hh_) | erw [mul_one] at h | simp only [mul_one] at h | skip); (first | rewrite [filter_true_of_mem fun _ _ => by rfl] at h | (unfold MvPolynomial.coeff at h; rewrite [filter_true_of_mem fun _ _ => by rfl] at h) | ((repeat rewrite [← MvPolynomial.coeff] at h); rewrite [filter_true_of_mem fun _ _ => by rfl] at h) | (have hh_ := filter_true_of_mem fun _ _ => by rfl; unfold MvPolynomial.coeff at hh_; (try unfold MvPolynomial.coeff at h); rewrite [hh_] at h; clear hh_) | (have hh_ := @filter_true_of_mem fun _ _ => by rfl; unfold MvPolynomial.coeff at hh_; (try unfold MvPolynomial.coeff at h); rewrite [hh_] at h; clear hh_) | erw [filter_true_of_mem fun _ _ => by rfl] at h | simp only [filter_true_of_mem fun _ _ => by rfl] at h | skip); (try with_reducible rfl)))
-  rw [h]
-  refine sum_congr rfl fun w _ => ?_
-  rw [← prod_finset_product' (univ.filter fun p => p.1 < p.2) univ Ioi (by simp), prod_ite,
-    prod_const_one, one_mul, prod_const, filter_filter]
-  congr 2
-  refine filter_congr fun p _ => and_congr_right fun hp => ?_
-  exact ⟨fun h => (not_lt.1 h).lt_of_ne (w.injective.ne hp.ne'), fun h => h.not_gt⟩
-
-private theorem aeval_snoc_vdm :
-    aeval (Fin.snoc (α := fun _ => MvPolynomial (Fin n) A) X 0) (vdm A (n + 1)) =
-      (∏ i, X i) * vdm A n := by
-  rw [vdm, prod_pairs_succAbove (Fin.last n)]
-  simp [vdm, Fin.castSucc_lt_last]
-
-private theorem aeval_snoc_hallLittlewood (t : A) {l : Fin (n + 1) → ℕ} (hl : Antitone l)
-    (h0 : l (Fin.last n) = 0) :
-    aeval (Fin.snoc (α := fun _ => MvPolynomial (Fin n) A) X 0) (hallLittlewood t l) =
-      hallLittlewood t (l ∘ Fin.castSucc) := by
-  have h := congrArg (aeval (Fin.snoc (α := fun _ => MvPolynomial (Fin n) A) X 0))
-    (vdm_mul_hallLittlewood t hl)
-  rw [map_mul, aeval_snoc_vdm] at h
-  apply ((IsRegular.prod fun i (_ : i ∈ univ) => isRegular_X (n := i)).mul isRegular_vdm).left
-  beta_reduce
-  rw [h, mul_assoc, vdm_mul_hallLittlewood t (hl.comp_monotone Fin.strictMono_castSucc.monotone),
-    ← alt_mul isSymmetric_prod_X, alt, alt, sum_perm_fix_right (Fin.last n), map_sum,
-    sum_eq_single_of_mem (Fin.last n) (mem_univ _) fun p _ hp => ?_, map_sum]
-  · refine sum_congr rfl fun σ _ => ?_
-    have hs : Equiv.Perm.sign (insertPerm (Fin.last n) (Fin.last n) σ) = Equiv.Perm.sign σ := by
-      rw [Equiv.Perm.sign_eq_prod_prod_Ioi, Equiv.Perm.sign_eq_prod_prod_Ioi,
-        prod_pairs_succAbove (Fin.last n)]
-      simp only [insertPerm_same, insertPerm_succAbove]
-      simp [Fin.castSucc_lt_last]
-    rw [hs, Units.smul_def, Units.smul_def, map_zsmul, blockKernel,
-      prod_pairs_succAbove (Fin.last n), Fin.prod_univ_succAbove _ (Fin.last n)]
-    simp only [map_mul, map_prod, map_pow, map_sub, rename_X, rename_C, apply_ite (rename _),
-      insertPerm_same, insertPerm_succAbove, blockKernel]
-    simp [Fin.castSucc_lt_last, h0, mul_left_comm, Equiv.prod_comp]
-  · rw [map_sum]
-    refine sum_eq_zero fun σ _ => ?_
-    rw [Units.smul_def, map_zsmul, map_mul, map_mul]
-    by_cases hlp : l p = 0
-    · suffices aeval (Fin.snoc (α := fun _ => MvPolynomial (Fin n) A) X 0)
-        (rename (insertPerm p (Fin.last n) σ) (blockKernel t l)) = 0 by
-        rw [this, mul_zero, smul_zero]
-      rw [blockKernel, map_prod, map_prod]
-      refine prod_eq_zero (mem_univ p) ?_
-      rw [map_prod, map_prod]
-      exact prod_eq_zero (mem_Ioi.2 (Fin.lt_last_iff_ne_last.2 hp)) (by simp [hlp, h0])
-    · rw [map_prod, map_prod, prod_eq_zero (mem_univ p) (by simp [hlp]), zero_mul, smul_zero]
-
-theorem aeval_snoc_zero_hallLittlewoodP (t : A) (μ : YoungDiagram) :
-    aeval (Fin.snoc (α := fun _ => MvPolynomial (Fin n) A) X 0) (hallLittlewoodP (n + 1) t μ) =
-      hallLittlewoodP n t μ := by
-  have hl : Antitone fun i : Fin (n + 1) => μ.rowLen i := fun i j h => μ.rowLen_anti _ _ h
-  rw [hallLittlewoodP, hallLittlewoodP]
-  by_cases h : μ.colLen 0 ≤ n
-  · rw [if_pos h, if_pos (h.trans n.le_succ), aeval_snoc_hallLittlewood t hl]
-    · rfl
-    · exact ClassicalGroups.LR.colLen_le_iff.1 h
-  · rw [if_neg h]
-    split_ifs
-    · have h₁ (i : Fin (n + 1)) : μ.rowLen i = μ.rowLen i - 1 + 1 := by
-        have : 0 < μ.rowLen i := YoungDiagram.mem_iff_lt_rowLen.1
-          (YoungDiagram.mem_iff_lt_colLen.2 (by have := i.2; omega))
-        omega
-      rw [funext h₁, hallLittlewood_add_const t fun i j h => Nat.sub_le_sub_right (hl h) 1,
-        map_mul, pow_one, map_prod, prod_eq_zero (mem_univ (Fin.last n)) (by simp), zero_mul]
-    · exact map_zero _
 
 end Science.SphericalFunctions

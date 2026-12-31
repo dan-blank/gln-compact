@@ -2,13 +2,6 @@ import ForMathlib.CommutativeAlgebra.Localization.HomOn
 import ForMathlib.CommutativeAlgebra.Localization.Specialization
 import ForMathlib.Valuation.Polynomial.Basic
 
-theorem IsAlgHomOn.specializesOver {R K F S ι : Type*} [CommRing R] [CommRing K]
-    [CommRing F] [Algebra R K]
-    [Algebra R F] [SetLike S K] [SubringClass S K] {A : S} {z : K → F}
-    (h : IsAlgHomOn R z A) {x : ι → K}
-    (hx : ∀ i, x i ∈ A) : SpecializesOver R x (z ∘ x) :=
-  fun q zero ↦ by rw [Function.comp_def, ← h.map_aeval hx, zero, h.map_zero]
-
 namespace FunctionField
 
 structure PartialMap (K F : Type*) [Field K] where
@@ -29,10 +22,6 @@ instance : CoeFun (Specialization K F) fun _ ↦ K → F := ⟨fun z ↦ z.toFun
 
 @[simp] theorem map_zero : z 0 = 0 :=
   z.toIsRingHomOn.map_zero
-
-theorem map_aeval {x : ι → K} (hx : ∀ i, x i ∈ z.domain) (P : MvPolynomial ι ℤ) :
-    z (MvPolynomial.aeval x P) = MvPolynomial.aeval (fun i ↦ z (x i)) P :=
-  z.isAlgHomOn_int.map_aeval hx P
 
 end Specialization
 
@@ -62,15 +51,9 @@ noncomputable def toSpecialization : Specialization K S where
 theorem toSpecialization_of_mem (ha : a ∈ φ.ring) :
     φ.toSpecialization a = φ.hom ⟨a, ha⟩ := dif_pos ha
 
-theorem toSpecialization_coe (a : φ.ring) :
-    φ.toSpecialization a = φ.hom a := φ.toSpecialization_of_mem a.2
-
 @[simp] theorem toSpecialization_algebraMap (c : k) :
     φ.toSpecialization (algebraMap k K c) = algebraMap k S c := by
   rw [φ.toSpecialization_of_mem (φ.algebraMap_mem c), φ.hom_algebraMap]
-
-theorem isAlgHomOn : IsAlgHomOn k φ.toSpecialization φ.ring :=
-  ⟨.of_ringHom φ.hom φ.toSpecialization_coe, φ.algebraMap_mem, φ.toSpecialization_algebraMap⟩
 
 theorem toSpecialization_eq_zero_iff (ha : a ∈ φ.ring) :
     φ.toSpecialization a = 0 ↔ φ.ring.valuation a < 1 := by
@@ -92,9 +75,6 @@ theorem inv_mem (ha : φ.toSpecialization a ≠ 0) : a⁻¹ ∈ φ.ring := by
   simp [← φ.ring.valuation_le_one_iff, unit]
 
 variable {R ι : Type*} [CommRing R] [Algebra R k] [Algebra R K] [IsScalarTower R k K] {x : ι → K}
-
-theorem specializesOver (hx : ∀ i, x i ∈ φ.ring) : SpecializesOver k x (φ.toSpecialization ∘ x) :=
-  φ.isAlgHomOn.specializesOver hx
 
 end PlaceOver
 

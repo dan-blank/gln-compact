@@ -10,9 +10,6 @@ variable {K : Type} [Field K] [NumberField K]
 def idealCount (K : Type) [Field K] [NumberField K] (n : ℕ) : ℕ :=
   Nat.card {I : Ideal (𝓞 K) // Ideal.absNorm I = n}
 
-theorem idealCount_eq_card_idealsOfNorm (n : ℕ) : idealCount K n = (idealsOfNorm K n).card :=
-  Nat.card_eq_card_finite_toFinset _
-
 theorem lSeriesSummable_idealCount (s : ℝ) (hs : 1 < s) : LSeriesSummable (fun n => (idealCount K n : ℂ)) s := by
   obtain ⟨l, hl⟩ : ∃ l, Tendsto (fun n : ℕ => (∑ k ∈ Finset.Icc 1 n, (idealCount K k : ℝ)) / n) atTop (𝓝 l) := by
     refine ⟨_, ((NumberField.Ideal.tendsto_norm_le_div_atTop₀ K).comp tendsto_natCast_atTop_atTop).congr fun n ↦ ?_⟩

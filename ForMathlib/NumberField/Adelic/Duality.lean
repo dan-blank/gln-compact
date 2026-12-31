@@ -219,12 +219,6 @@ theorem mem_span_isShort_of_le (F : Type*) [Field F] [CharZero F] [Module F W]
   have multiple : m • y ∈ span F {u ∈ T | N.IsShort t (p u)} := S.closure_le.2 short sum
   rwa [← Int.cast_smul_eq_zsmul F, smul_mem_iff _ (mod_cast ne)] at multiple
 
-theorem mem_span_isShort (ht : s + (card κ + 1) * logDegreeRootDiscr K ≤ t) :
-    y ∈ span K {u ∈ T | N.IsShort t (p u)} := by
-  refine N.mem_span_isShort_of_le p hy killed K ?_
-  grw [← ht, log_le_self (card κ).cast_nonneg, logDegreeRootDiscr]
-  nlinarith [log_natCast_nonneg (finrank ℚ K), logRootDiscr_nonneg K, (card κ).cast_nonneg (α := ℝ)]
-
 end AdelicNorm
 
 end NumberField

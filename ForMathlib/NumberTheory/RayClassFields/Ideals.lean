@@ -2,7 +2,9 @@ import ForMathlib.NumberTheory.RayClassFields.Defs
 import ForMathlib.NumberTheory.ClassFieldTheory.Chebotarev
 import ForMathlib.NumberTheory.ClassFieldTheory.RayClassGroup
 import ForMathlib.NumberTheory.NumberField.Ideals
-import ForMathlib.NumberTheory.HeckeCharacters.TotallyPositive.Residues
+import Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
+import Mathlib.RingTheory.Ideal.Norm.AbsNorm
+import ForMathlib.NumberTheory.HeckeCharacters.TotallyPositive.Defs
 
 open NumberField ClassFieldTheory AlgebraicNumberTheory
 
@@ -89,32 +91,7 @@ theorem inv_mul_mem_rayIdeals_iff {m I J : Ideal (𝓞 K)} (hm : m ≠ ⊥) (hI 
     simp only [ord_mul, ord_inv]
     ring
 
-theorem ofIdeal_mem_rayIdeals_iff {m I : Ideal (𝓞 K)} (hm : m ≠ ⊥) (hI : I ≠ ⊥) :
-    ofIdeal I ∈ rayIdeals m ↔
-      ∃ a : 𝓞 K, a ≠ 0 ∧ a - 1 ∈ m ∧ IsTotallyPositive (a : K) ∧ I = Ideal.span {a} := by
-  constructor
-  · intro h
-    obtain ⟨a, ha0, h1, h2, e⟩ := exists_principalIdeal_eq_of_mem_rayIdeals m hm 1 (ofIdeal I)
-      (fun v => (ord_one v).ge) (isIntegralIdeal_ofExponents _) (by rwa [one_mul])
-    refine ⟨a, ha0, h1, h2, eq_of_ofIdeal_eq hI (by simpa using ha0) ?_⟩
-    rw [ofIdeal_span_singleton ha0, e, one_mul]
-  · rintro ⟨a, ha0, h1, h2, rfl⟩
-    rw [ofIdeal_span_singleton ha0]
-    exact principalIdeal_coe_mem_rayIdeals ha0 h1 h2
-
-theorem exists_sub_one_mem_neg_at {m : Ideal (𝓞 K)} (hm : m ≠ ⊥) (τ : K →+* ℝ) :
-    ∃ a : 𝓞 K, a ≠ 0 ∧ a - 1 ∈ m ∧ τ a < 0 ∧ ∀ τ' : K →+* ℝ, τ' ≠ τ → 0 < τ' a := by
-  classical
-  obtain ⟨x, hx, -, hs⟩ := exists_sub_mem_pow_and_signs ∅ 0 0 fun φ : K →+* ℝ => decide (φ ≠ τ)
-  obtain ⟨a, ha, h1, hp⟩ := HeckeCharacters.exists_isTotallyPositive_mul hm 1 hx
-  refine ⟨a, ha, h1, neg_of_mul_pos_left (map_mul τ _ _ ▸ hp τ) (le_of_lt (by simpa using hs τ)),
-    fun φ h => pos_of_mul_pos_left (map_mul φ _ _ ▸ hp φ) (le_of_lt (by simpa [h] using hs φ))⟩
-
 variable {H : Type} [Field H] [NumberField H] [Algebra K H] [IsAbelianGalois K H]
-
-theorem artinSymbol_span {a : 𝓞 K} (ha : a ≠ 0) :
-    artinSymbol H (Ideal.span {a}) = artinMap H (principalIdeal (a : K)) := by
-  rw [artinSymbol, ofIdeal_span_singleton ha]
 
 theorem IsRayClassField.rayIdeals_le_ker {m : Ideal (𝓞 K)} (h : IsRayClassField m H) :
     rayIdeals m ≤ (artinMap H).ker := h.ker ▸ inf_le_left
@@ -134,11 +111,5 @@ theorem algHom_artinMap {E : Type} [Field E] [NumberField E] [Algebra K E] [IsAb
   have : IsScalarTower K E H := IsScalarTower.of_algebraMap_eq fun x => (j.commutes x).symm
   rw [artinMap_eq_restrictNormalHom (L := E) m hH d hd]
   exact AlgEquiv.restrictNormal_commutes (artinMap H d) E x
-
-theorem idealCharacter_of_pos {m I : Ideal (𝓞 K)} (χ : Gal(H/K) →* ℂˣ) (h0 : I ≠ ⊥)
-    (h : IsCoprime I m) : idealCharacter m χ I = χ (artinSymbol H I) := if_pos ⟨h0, h⟩
-
-theorem idealCharacter_of_neg {m I : Ideal (𝓞 K)} (χ : Gal(H/K) →* ℂˣ)
-    (h : ¬ (I ≠ ⊥ ∧ IsCoprime I m)) : idealCharacter m χ I = 0 := if_neg h
 
 end Science.RayClassFields

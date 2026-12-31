@@ -95,14 +95,6 @@ theorem prod_absNorm_pow_multiplicity_le (n : ℕ) (hn : 0 < n) (S : Finset (Non
   simp only [map_pow] at h
   exact Nat.le_of_dvd (pow_pos hn _) h
 
-theorem idealOfExponents_eq_prod_toMultiset (f : NonzeroPrime K →₀ ℕ) : idealOfExponents f = ((Finsupp.toMultiset f).map HeightOneSpectrum.asIdeal).prod := by
-  rw [Finsupp.toMultiset_map, Finsupp.prod_toMultiset, Finsupp.prod_mapDomain_index (fun _ => pow_zero _)
-    fun _ _ _ => pow_add _ _ _]
-  rfl
-
-theorem idealOfExponents_injective : Function.Injective (idealOfExponents (K := K)) :=
-  Function.LeftInverse.injective idealExponents_idealOfExponents
-
 theorem isCoprime_asIdeal_iff_not_dvd (w : NonzeroPrime K) (m : Ideal (𝓞 K)) : IsCoprime w.asIdeal m ↔ ¬ w.asIdeal ∣ m := by
   rw [Ideal.isCoprime_iff_sup_eq, Ideal.dvd_iff_le]
   constructor
@@ -112,40 +104,5 @@ theorem isCoprime_asIdeal_iff_not_dvd (w : NonzeroPrime K) (m : Ideal (𝓞 K)) 
   · intro h
     by_contra hne
     exact h (le_sup_right.trans (w.isMaximal.eq_of_le hne le_sup_left).ge)
-
-theorem map_eq_map_of_forall_prime_not_dvd (f g : Ideal (𝓞 K) →* ℂ) (R : Ideal (𝓞 K))
-    (h : ∀ v : NonzeroPrime K, ¬ v.asIdeal ∣ R → f v.asIdeal = g v.asIdeal) (J : Ideal (𝓞 K)) :
-    J ≠ ⊥ → IsCoprime J R → f J = g J := by
-  induction J using UniqueFactorizationMonoid.induction_on_prime with
-  | h₁ => intro h0; exact absurd rfl h0
-  | h₂ x hx =>
-    intro _ _
-    have : x = 1 := by rw [Ideal.one_eq_top]; exact Ideal.isUnit_iff.1 hx
-    rw [this, map_one, map_one]
-  | h₃ a p ha hp ih =>
-    intro _ hc
-    rw [map_mul, map_mul, ih ha hc.of_mul_left_right]
-    congr 1
-    refine h ⟨p, Ideal.isPrime_of_prime hp, hp.ne_zero⟩ fun hd => hp.not_isUnit ?_
-    exact hc.of_mul_left_left.isUnit_of_dvd' dvd_rfl hd
-
-theorem ext_of_forall_prime_not_dvd (m : Ideal (𝓞 K)) (Ψ Ψ' : Ideal (𝓞 K) →*₀ ℂ) (h : ∀ I, ¬ IsCoprime I m → Ψ I = 0)
-    (h' : ∀ I, ¬ IsCoprime I m → Ψ' I = 0)
-    (he : ∀ v : NonzeroPrime K, ¬ v.asIdeal ∣ m → Ψ v.asIdeal = Ψ' v.asIdeal) : Ψ = Ψ' := by
-  ext I
-  rcases eq_or_ne I 0 with rfl | h0
-  · rw [map_zero, map_zero]
-  by_cases hc : IsCoprime I m
-  · exact map_eq_map_of_forall_prime_not_dvd Ψ Ψ' m he I h0 hc
-  · rw [h I hc, h' I hc]
-
-theorem norm_map_le_one_of_forall_prime (Φ : Ideal (𝓞 K) →*₀ ℂ) (h : ∀ P : NonzeroPrime K, ‖Φ P.asIdeal‖ ≤ 1) (J : Ideal (𝓞 K)) :
-    ‖Φ J‖ ≤ 1 := by
-  induction J using UniqueFactorizationMonoid.induction_on_prime with
-  | h₁ => rw [map_zero, norm_zero]; exact zero_le_one
-  | h₂ x hx => rw [isUnit_iff_eq_one] at hx; rw [hx, map_one, norm_one]
-  | h₃ a p ha hp ih =>
-    rw [map_mul, norm_mul]
-    exact mul_le_one₀ (h (.ofPrime hp)) (norm_nonneg _) ih
 
 end AlgebraicNumberTheory

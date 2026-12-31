@@ -24,30 +24,6 @@ theorem abs {M : Type*} [Lattice M] [AddGroup M] {f : α → M} (hf : HasFiniteS
 
 end Function.HasFiniteSupport
 
-theorem Rat.exists_eq_intCast_iff_forall_norm_le_one {x : ℚ} :
-    (∃ k : ℤ, x = k) ↔ ∀ (l : ℕ) [Fact l.Prime], ‖(x : ℚ_[l])‖ ≤ 1 := by
-  constructor
-  · rintro ⟨k, rfl⟩ l _
-    simpa using Padic.norm_int_le_one k
-  ·
-    refine fun integral ↦ ⟨x.num, (x.den_eq_one_iff.1 ?_).symm⟩
-    refine Nat.eq_one_iff_not_exists_prime_dvd.2 fun l prime dvd ↦ ?_
-    have : Fact l.Prime := ⟨prime⟩
-    have unit : ‖(x.den : ℤ_[l])‖ = 1 := PadicInt.isUnit_iff.1 (PadicInt.isUnit_den x (integral l))
-    exact (PadicInt.norm_natCast_lt_one_iff.2 dvd).ne unit
-
-theorem Rat.abs_le_abs_of_forall_norm_le {q r : ℚ} (ne : r ≠ 0)
-    (le : ∀ (l : ℕ) [Fact l.Prime], ‖(r : ℚ_[l])‖ ≤ ‖(q : ℚ_[l])‖) : |q| ≤ |r| := by
-  obtain rfl | q_ne := eq_or_ne q 0
-  · simp
-  obtain ⟨n, hn⟩ : ∃ n : ℤ, r / q = n := by
-    refine Rat.exists_eq_intCast_iff_forall_norm_le_one.2 fun l _ ↦ ?_
-    rw [Rat.cast_div, norm_div]
-    exact div_le_one_of_le₀ (le l) (norm_nonneg _)
-  have n_ne : n ≠ 0 := mod_cast (hn ▸ div_ne_zero ne q_ne : (n : ℚ) ≠ 0)
-  rw [← one_le_div (abs_pos.2 q_ne), ← abs_div, hn]
-  exact mod_cast Int.one_le_abs n_ne
-
 namespace IsDedekindDomain.HeightOneSpectrum
 
 open NumberField
@@ -116,10 +92,6 @@ theorem valuation_natCast_eq_one_iff (v : HeightOneSpectrum (𝓞 K)) {n : ℕ} 
     v.valuation K n = 1 ↔ ¬v.residueChar ∣ n := by
   rw [← map_natCast (algebraMap (𝓞 K) K), valuation_eq_one_iff_notMem, natCast_mem_iff]
 
-theorem valuation_natCast_eq_one_of_lt (v : HeightOneSpectrum (𝓞 K)) {j : ℕ} (pos : 0 < j)
-    (lt : j < v.residueChar) : v.valuation K j = 1 :=
-  v.valuation_natCast_eq_one_iff.2 (Nat.not_dvd_of_pos_of_lt pos lt)
-
 theorem ord_residueChar (v : HeightOneSpectrum (𝓞 K)) :
     v.ord (v.residueChar : K) = v.asIdeal.ramificationIdx ℤ := by
   have ne_zero : (v.residueChar : 𝓞 K) ≠ 0 := mod_cast v.residueChar_prime.ne_zero
@@ -150,12 +122,6 @@ theorem ord_natCast_le_of_dvd (v : HeightOneSpectrum (𝓞 K)) {a b : ℕ} (hb :
 instance liesOver_under (w : HeightOneSpectrum (𝓞 L)) :
     w.asIdeal.LiesOver (w.under (𝓞 K)).asIdeal := ⟨rfl⟩
 
-omit [NumberField K] [NumberField L] in
-theorem under_under {F : Type*} [Field F] [NumberField F] [Algebra F K] [Algebra F L]
-    [IsScalarTower F K L] (w : HeightOneSpectrum (𝓞 L)) :
-    (w.under (𝓞 K)).under (𝓞 F) = w.under (𝓞 F) :=
-  HeightOneSpectrum.ext (Ideal.under_under w.asIdeal)
-
 omit [NumberField L] in
 theorem ramificationIdx_int_eq_mul (w : HeightOneSpectrum (𝓞 L)) :
     w.asIdeal.ramificationIdx ℤ =
@@ -171,19 +137,6 @@ theorem ramificationIdx_int_rat (v : HeightOneSpectrum (𝓞 ℚ)) :
 theorem ramificationIdx_ringOfIntegers_rat (v : HeightOneSpectrum (𝓞 K)) :
     v.asIdeal.ramificationIdx (𝓞 ℚ) = v.asIdeal.ramificationIdx ℤ := by
   rw [ramificationIdx_int_eq_mul (K := ℚ) v, ramificationIdx_int_rat, mul_one]
-
-theorem ord_eq_padicValRat (v : HeightOneSpectrum (𝓞 ℚ)) (x : ℚ) :
-    v.ord x = padicValRat v.residueChar x := by
-  obtain rfl | hx := eq_or_ne x 0
-  · simp
-  have integer (k : ℤ) : v.ord (k : ℚ) = padicValInt v.residueChar k := by
-    obtain ⟨n, rfl | rfl⟩ := k.eq_nat_or_neg <;>
-      simp [ord_natCast, ramificationIdx_int_rat, padicValInt,
-        Nat.factorization_def _ v.residueChar_prime]
-  calc v.ord x = v.ord (x.num : ℚ) - v.ord ((x.den : ℤ) : ℚ) := by
-        rw [← v.ord_div (by simpa) (by simp), Int.cast_natCast, x.num_div_den]
-    _ = padicValRat v.residueChar x := by
-        rw [integer, integer, padicValInt.of_nat, padicValRat_def]
 
 theorem ord_algebraMap (w : HeightOneSpectrum (𝓞 L)) (x : K) :
     w.ord (algebraMap K L x) = w.asIdeal.ramificationIdx (𝓞 K) * (w.under (𝓞 K)).ord x := by
@@ -217,12 +170,6 @@ theorem sum_ramificationIdx_mul_inertiaDeg (v : HeightOneSpectrum (𝓞 K)) :
   rw [IsFractionRing.finrank_eq (𝓞 K) K (𝓞 L) L,
     ← v.asIdeal.sum_ramification_inertia_eq_finrank (𝓞 L), ← ideals.sum_comp]
   exact Finset.sum_subtype _ (fun w ↦ (Set.Finite.mem_toFinset _).trans under_eq_iff_dvd) _
-
-theorem ramificationIdx_mul_inertiaDeg_le (w : HeightOneSpectrum (𝓞 L)) :
-    w.asIdeal.ramificationIdx (𝓞 K) * w.asIdeal.inertiaDeg (𝓞 K) ≤ finrank K L := by
-  rw [← (w.under (𝓞 K)).sum_ramificationIdx_mul_inertiaDeg L]
-  apply Finset.single_le_sum_of_canonicallyOrdered (i := w)
-  simp
 
 variable (L) in
 theorem _root_.NumberField.finite_preimage_under {S : Set (HeightOneSpectrum (𝓞 K))}
@@ -422,15 +369,6 @@ theorem truncatedCount_le_log_of_residueChar_dvd {n : ℕ} (hn : n ≠ 0)
   · exact mod_cast (v.one_le_ord_algebraMap_iff (K := K) (Nat.cast_ne_zero.2 hn)).2
       (v.natCast_mem_iff.2 (dvd v hv))
   · exact mod_cast v.ord_algebraMap_nonneg (K := K) n
-
-variable (K) in
-theorem exists_finset_natCast_mem {N : ℕ} (hN : N ≠ 0) : ∃ S : Finset (HeightOneSpectrum (𝓞 K)),
-    (∀ w, w ∈ S ↔ (N : 𝓞 K) ∈ w.asIdeal) ∧
-    ∑ w ∈ S, Real.log (Ideal.absNorm w.asIdeal) ≤ finrank ℚ K * Real.log N := by
-  obtain ⟨S, hS⟩ := (finite_setOf_residueChar_dvd (K := K) hN).exists_finset
-  have count_le := truncatedCount_le_log_of_residueChar_dvd (S := S) hN fun w ↦ (hS w).1
-  rw [truncatedCount_coe, div_le_iff₀' (mod_cast finrank_pos)] at count_le
-  exact ⟨S, fun w ↦ (hS w).trans w.natCast_mem_iff.symm, count_le⟩
 
 theorem finite_setOf_logRadical {x : K} (hx₀ : x ≠ 0) (hx₁ : x ≠ 1) :
     {v : HeightOneSpectrum (𝓞 K) | v.valuation K x ≠ 1 ∨ v.valuation K (x - 1) ≠ 1}.Finite :=

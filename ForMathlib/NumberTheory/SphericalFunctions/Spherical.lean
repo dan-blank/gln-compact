@@ -18,10 +18,6 @@ private theorem qFactorial_inv_ne_zero (q m : ℕ) : qFactorial (q : ℂ)⁻¹ m
   rw [← this]
   exact_mod_cast (qFactorial_pos (by positivity) m).ne'
 
-private theorem stabilizerFactor_inv_ne_zero {α : Type*} [DecidableEq α] {n : ℕ} (q : ℕ) (l : Fin n → α) :
-    stabilizerFactor (q : ℂ)⁻¹ l ≠ 0 :=
-  prod_ne_zero_iff.2 fun _ _ => qFactorial_inv_ne_zero _ _
-
 variable {R K : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [Field K] [Algebra R K]
   [IsFractionRing R K] {n : ℕ} {ϖ : Kˣ}
 
@@ -109,15 +105,6 @@ theorem sphericalFunction_spec (hϖ : IsUniformizer R ϖ) (z : Fin n → Aˣ) :
     exact heckeOperator_mean finite_orbit (sphericalVector_mul_right hϖ z) (fun x => by
       rw [isHeckeEigenfunction_sphericalVector hϖ z r h1 hr, smul_mul_assoc]) g
 
-theorem sphericalFunction_eq_integral [TopologicalSpace R] [IsTopologicalRing R]
-    (hR : ∀ N : ℕ, IsOpen (IsLocalRing.maximalIdeal R ^ N : Ideal R).carrier)
-    [MeasurableSpace (GL (Fin n) R)] [BorelSpace (GL (Fin n) R)]
-    (μ : MeasureTheory.Measure (GL (Fin n) R)) [MeasureTheory.IsProbabilityMeasure μ]
-    [μ.IsMulLeftInvariant] (hϖ : IsUniformizer R ϖ) (z : Fin n → ℂˣ) (g : GL (Fin n) K) :
-    sphericalFunction R ϖ z g =
-      ∫ k, sphericalVector R ϖ z (GeneralLinearGroup.map (algebraMap R K) k * g) ∂μ := by
-  exact (integral_eq_heckeOperator hR μ (sphericalVector_mul_right hϖ z) g).symm
-
 private theorem torus_value_of_biInvariant (hϖ : IsUniformizer R ϖ) {z : Fin n → Aˣ}
     {ω : GL (Fin n) K → A}
     (hω : ∀ k ∈ maximalCompact R K n, ∀ k' ∈ maximalCompact R K n, ∀ g, ω (k * g * k') = ω g)
@@ -151,16 +138,6 @@ theorem macdonald_formula_of_isHeckeEigenfunction (hϖ : IsUniformizer R ϖ) {z 
   rw [torus_value_of_biInvariant hϖ hω he hl hq, symmetrizeLaurent_of_antitone _ hl, smul_eq_mul]
   simp only [Algebra.algebraMap_self, RingHom.id_apply]
   ring
-
-theorem macdonald_formula (hϖ : IsUniformizer R ϖ) {z : Fin n → ℂˣ} (hz : Function.Injective z)
-    {l : Fin n → ℤ} (hl : Antitone l) {q : ℂ} (hq : q = Nat.card (IsLocalRing.ResidueField R)) :
-    sphericalFunction R ϖ z (torus ϖ l) = sqrtCard R ^ (-twoRho l) * (qFactorial q⁻¹ n)⁻¹ *
-      ∑ w : Equiv.Perm (Fin n), (∏ i, (z (w i) : ℂ) ^ l i) *
-        ∏ i, ∏ j ∈ Ioi i, (1 - q⁻¹ * (z (w j) / z (w i))) / (1 - z (w j) / z (w i)) := by
-  obtain ⟨h1, h2, h3⟩ := sphericalFunction_spec hϖ z
-  rw [torus_value_of_biInvariant hϖ h1 h3 hl hq, h2, mul_one, symmetrizeLaurent_eq_sum _ _ hz,
-    smul_eq_mul]
-  rfl
 
 private theorem heckeOperator_one (hϖ : IsUniformizer R ϖ) (z : Fin n → Aˣ) {l : Fin n → ℤ}
     (hl : Antitone l) {q : ℂ} (hq : q = Nat.card (IsLocalRing.ResidueField R)) :
@@ -201,24 +178,6 @@ private theorem card_mul_eq (hϖ : IsUniformizer R ϖ) {l : Fin n → ℤ} (hl :
     exact fun h => hne (eq_torus_of_monotone hϖ (fun i j hij => hl (Fin.rev_le_rev.2 hij))
       ((finite_orbit _).mem_toFinset.1 hy) h)
   · exact fun h => absurd ((finite_orbit _).mem_toFinset.2 (MulAction.mem_orbit_self _)) h
-
-theorem card_orbit_torus (hϖ : IsUniformizer R ϖ) {l : Fin n → ℤ} (hl : Antitone l) {q : ℚ}
-    (hq : q = Nat.card (IsLocalRing.ResidueField R)) :
-    (Nat.card (MulAction.orbit (maximalCompact R K n) (torus ϖ l : _ ⧸ maximalCompact R K n)) : ℚ) =
-      q ^ twoRho l * qFactorial q⁻¹ n / stabilizerFactor q⁻¹ l := by
-  have h := card_mul_eq hϖ hl rfl
-  have hs := sqrtCard_ne_zero (R := R)
-  have h1 := qFactorial_inv_ne_zero (Nat.card (IsLocalRing.ResidueField R)) n
-  have h2 := stabilizerFactor_inv_ne_zero (Nat.card (IsLocalRing.ResidueField R)) l
-  apply (Rat.castHom ℂ).injective
-  rw [map_div₀, map_mul, map_qFactorial, map_stabilizerFactor, map_zpow₀, map_inv₀, hq,
-    map_natCast, map_natCast, eq_div_iff h2]
-  conv_rhs => rw [← sqrtCard_sq, sq, mul_zpow, ← sq (sqrtCard R), sqrtCard_sq]
-  rw [_root_.zpow_neg] at h
-  have := zpow_ne_zero (twoRho l) hs
-  generalize (Nat.card (IsLocalRing.ResidueField R) : ℂ)⁻¹ = t at *
-  field_simp at h
-  linear_combination h
 
 theorem heckeOperator_sphericalVector (hϖ : IsUniformizer R ϖ) (z : Fin n → Aˣ) {l : Fin n → ℤ}
     (hl : Antitone l) {q : ℂ} (hq : q = Nat.card (IsLocalRing.ResidueField R))

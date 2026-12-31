@@ -1,6 +1,34 @@
-import ForMathlib.Operators.QuantumControl.Defs
+import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
+import Mathlib.LinearAlgebra.LinearPMap
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.RingTheory.Polynomial.Hermite.Basic
 import ForMathlib.Operators.QuantumControl.VonNeumann
-import ForMathlib.Algebra.CampbellHausdorff.Bounds
+import Mathlib.Data.Nat.Cast.Order.Field
+import Mathlib.Analysis.Analytic.Uniqueness
+import Mathlib.Analysis.Analytic.IsolatedZeros
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.LinearAlgebra.FreeAlgebra
+import Mathlib.Analysis.Matrix.Normed
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.Normed.Ring.InfiniteSum
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.SmoothSeries
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.Normed.Ring.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Analysis.SpecificLimits.Normed
+import Mathlib.RingTheory.PowerSeries.Order
+import Mathlib.Algebra.Module.Rat
+import Mathlib.Data.List.OfFn
+import Mathlib.Data.Rat.Cast.Lemmas
+import Mathlib.Algebra.BigOperators.NatAntidiagonal
+import Mathlib.Data.Rat.Cast.CharZero
+import Mathlib.Tactic.Module
+import Mathlib.Tactic.FieldSimp
 import ForMathlib.Algebra.CampbellHausdorff.DExp
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 import Mathlib.Topology.Algebra.Semigroup
@@ -15,20 +43,10 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [FiniteDimensional ℝ A] {G : Submonoid A}
 
-theorem exp_natCast_smul (n : ℕ) (X : A) : exp ((n : ℝ) • X) = exp X ^ n := by
-  have := FiniteDimensional.complete ℝ A
-  induction n with
-  | zero => simp
-  | succ n ih => rw [Nat.cast_succ, ← exp_smul_mul_exp_smul, ih, one_smul, pow_succ]
-
 theorem hasStrictFDerivAt_exp : HasStrictFDerivAt (exp : A → A)
     (ContinuousLinearEquiv.refl ℝ A : A →L[ℝ] A) 0 :=
   have := FiniteDimensional.complete ℝ A
   hasStrictFDerivAt_exp_zero
-
-theorem continuous_exp : Continuous (exp : A → A) :=
-  have := FiniteDimensional.complete ℝ A
-  continuous_iff_continuousAt.2 fun x => (exp_analytic (𝕂 := ℝ) x).continuousAt
 
 theorem exists_log : ∃ Λ : A → A, HasStrictFDerivAt Λ (.id ℝ A) 1 ∧ Λ 1 = 0 ∧
     (∀ᶠ x in 𝓝 0, Λ (exp x) = x) ∧ ∀ᶠ y in 𝓝 1, exp (Λ y) = y := by

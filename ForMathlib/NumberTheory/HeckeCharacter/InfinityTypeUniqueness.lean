@@ -173,17 +173,4 @@ theorem InfinityType.t_and_degree_eq_zero_of_eval_eq_one (T : InfinityType K) (h
       rw [← mul_assoc, mul_div_cancel₀ _ hk', exp_pi_mul_I] at e
       exact hne1 e
 
-theorem InfinityType.t_and_degree_eq_of_eval_eq (m : Ideal (𝓞 K)) (hm : m ≠ ⊥) (T T' : InfinityType K)
-    (h : ∀ a : 𝓞 K, a ≠ 0 → a - 1 ∈ m → T.eval a = T'.eval a) :
-    T.t = T'.t ∧ ∀ w, T.degree w = T'.degree w := by
-  have hD : ∀ x : K, x ≠ 0 → (⟨T.k - T'.k, T.t - T'.t⟩ : InfinityType K).eval x = 1 := by
-    refine InfinityType.eval_eq_one_of_eval_eq_one_mod m hm _ fun a ha hma => ?_
-    have ha' : (a : K) ≠ 0 := RingOfIntegers.coe_ne_zero_iff.2 ha
-    rw [InfinityType.eval_sub T T' _ ha', h a ha hma, div_self]
-    exact T'.eval_ne_zero ha'
-  refine ⟨funext fun w => sub_eq_zero.1 (InfinityType.t_and_degree_eq_zero_of_eval_eq_one _ hD w).1, fun w => ?_⟩
-  have := (InfinityType.t_and_degree_eq_zero_of_eval_eq_one _ hD w).2
-  unfold InfinityType.degree at this ⊢
-  split_ifs at this ⊢ <;> simp only [Pi.sub_apply] at this <;> omega
-
 end HeckeCharacter

@@ -66,12 +66,6 @@ theorem log_le (hx : v.WittSizeLE K (m + 1) c x) (hc : 0 ≤ c) : log (v (x.coef
   · simpa [zero]
   · exact log_le_of_mem_ball ne (hx.coeff_zero_mem_ball m.succ_pos)
 
-theorem neg_le_log (hn : 0 < n) (inverse : u * x = 1) (hx : v.WittSizeLE K n c x) :
-    -c ≤ log (v (u.coeff 0)) := by
-  have product := mul_mem_ball (mem_ball_log (u.coeff 0)) (hx.coeff_zero_mem_ball hn)
-  rw [← mul_coeff_zero, inverse, one_coeff_zero] at product
-  simpa [neg_le_iff_add_nonneg] using log_le_of_mem_ball (by simp) product
-
 theorem of_pow_mul [CharP S p] (hn : n = m + 1) (hu : v.WittSizeLE K n c u) (ne : v (u.coeff 0) ≠ 0)
     (hx : v.WittSizeLE K n c' (u ^ e * x)) :
     v.WittSizeLE K n (c' + m * c - (e + m) * log (v (u.coeff 0))) x := fun j hj ↦ by
@@ -184,43 +178,3 @@ theorem mem_ball_one {a : S} {c : ℝ} : a ∈ (1 : Valuation S ℝ≥0).ball K 
 end Trivial
 
 end Valuation
-
-open Valuation in
-theorem WittJet.exists_wittSizeLE_sub_mul_of_prod_mul {p m d : ℕ} [Fact p.Prime] {K S : Type*}
-    [CommRing K] [CommRing S]
-    [Algebra K S] [CharP S p] {v : Valuation S ℝ≥0} [v.IsTrivialOn K] (hd : 0 < d)
-    {c : WittVector p K} (hc : c.coeff 0 ≠ 0) {α : Fin d → WittVector p K}
-    (distinct : (fun k ↦ (α k).coeff 0).Injective) {s : ℝ} (hs : 0 ≤ s) {β : WittVector p S}
-    (hβ : v.WittSizeLE K (m + 1) s β) : ∃ k, ∀ r y,
-      v.WittSizeLE K (m + 1) r
-      ((map (algebraMap K S) c * ∏ k, (β - map (algebraMap K S) (α k))) * y) →
-        v.WittSizeLE K (m + 1) (r + m * (d * s)) ((β - map (algebraMap K S) (α k)) * y) := by
-  have : NeZero d := ⟨hd.ne'⟩
-  let l (k : Fin d) := β - map (algebraMap K S) (α k)
-  obtain ⟨k, least⟩ := Finite.exists_min fun k => v ((l k).coeff 0)
-  let U := map (algebraMap K S) c * ∏ j ∈ {k}ᶜ, l j
-  have one_le_factor (j) (hj : j ∈ ({k}ᶜ : Finset _)) : 1 ≤ v ((l j).coeff 0) := by
-    have difference : algebraMap K S ((α j).coeff 0 - (α k).coeff 0) =
-        (l k).coeff 0 - (l j).coeff 0 := by
-      simp only [l, ← constantCoeff_apply, _root_.map_sub]
-      simp
-    rw [← IsTrivialOn.eq_one (v := v) _
-      (sub_ne_zero.2 (distinct.ne (by simpa using hj))), difference]
-    exact v.map_sub_le (least j) le_rfl
-  have one_le : 1 ≤ v (U.coeff 0) := by
-    rw [mul_coeff_zero, map_mul, map_coeff, IsTrivialOn.eq_one _ hc, one_mul, ← constantCoeff_apply,
-      map_prod, map_prod]
-    exact Finset.one_le_prod one_le_factor
-  have factor_le (j) : v.WittSizeLE K (m + 1) s (l j) := hβ.sub (WittSizeLE.mono (.const (α j)) hs)
-  have hU : v.WittSizeLE K (m + 1) (d * s) U :=
-    WittSizeLE.mono ((IsIsobaricBelow.const c).mul (.prod fun j _ => factor_le j))
-      (by simp [Finset.card_compl, hd.nat_succ_le, sub_mul, hs])
-  refine ⟨k, fun r y small ↦ ?_⟩
-  have multiple_le : v.WittSizeLE K (m + 1) r (U ^ 1 * (l k * y)) := by
-    convert small using 1
-    rw [Fintype.prod_eq_mul_prod_compl k]
-    ring
-  have quotient_le :
-      v.WittSizeLE K (m + 1) (r + m * (d * s) - ((1 : ℕ) + m) * Real.log (v (U.coeff 0)))
-      (l k * y) := hU.of_pow_mul rfl (one_pos.trans_le one_le).ne' multiple_le
-  exact quotient_le.mono (sub_le_self _ (mul_nonneg (by positivity) (Real.log_nonneg one_le)))

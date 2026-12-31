@@ -54,7 +54,4 @@ export ContourModels.Lines (contDiff_tent)
 
 open Science.Nagell (tent)
 
-theorem tent_nonneg (t : ℝ) : 0 ≤ tent t :=
-  sub_nonneg.2 (Real.smoothTransition.monotone (by linarith))
-
 end Science.HeckeL

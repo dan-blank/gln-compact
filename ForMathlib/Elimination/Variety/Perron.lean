@@ -1,7 +1,6 @@
 import ForMathlib.CommutativeAlgebra.Affine.Domain
 import ForMathlib.Elimination.Ideal.Cramer
 import ForMathlib.Elimination.Variety.Noether
-import ForMathlib.Field.Point.Specialization
 
 open MvPolynomial Set
 
@@ -36,21 +35,6 @@ theorem exists_mem_smallPolysOver_aeval_eq_zero [Fintype ι] (card : Fintype.car
     cramer.mem_span_smallPolysOver (L := (aeval φ).toLinearMap) (by omega) few degree values root
   obtain ⟨R, ⟨small, -, zero⟩, R_ne⟩ := Submodule.exists_apply_ne_zero_of_mem_span spanned .id ne
   exact ⟨R, small, R_ne, zero⟩
-
-theorem finrank_span_le_pow (deg : ∀ f ∈ F, f.totalDegree ≤ g) :
-    Module.Finite k (Submodule.span k F) ∧ Module.finrank k (Submodule.span k F) ≤
-      (g + 1) ^ Fintype.card κ := by
-  have le : Submodule.span k F ≤ restrictTotalDegree κ k g :=
-    Submodule.span_le.2 fun f hf ↦ (mem_restrictTotalDegree ..).2 (deg f hf)
-  refine ⟨Submodule.finiteDimensional_of_le le, ?_⟩
-  grw [Submodule.finrank_mono le, finrank_restrictTotalDegree, Nat.choose_add_le_add_one_pow]
-
-theorem exists_span_range_eq (deg : ∀ f ∈ F, f.totalDegree ≤ g) : ∃ r ≤ (g + 1) ^ Fintype.card κ,
-    ∃ f : Fin r → MvPolynomial κ k, (∀ j, f j ∈ F) ∧ Ideal.span (range f) = Ideal.span F := by
-  obtain ⟨_, few⟩ := finrank_span_le_pow deg
-  obtain ⟨f, mem, spans, -⟩ := Submodule.exists_fun_fin_finrank_span_eq k F
-  refine ⟨_, few, f, mem, ?_⟩
-  rw [Ideal.span, ← Submodule.span_span_of_tower k, spans, Submodule.span_span_of_tower, Ideal.span]
 
 theorem exists_eq_X_pow_mul {R : Type*} [CommRing R] {S : Set R} {W : MvPolynomial (Option τ) R}
     (hW : W ∈ smallPolysOver g S (Option τ)) (ne : W ≠ 0) : ∃ Q ∈ smallPolysOver g S τ, Q ≠ 0 ∧
@@ -143,76 +127,4 @@ variable {w : κ → L} {T : Set κ} [Fintype T]
   (algebraic : ∀ i, IsAlgebraic (Algebra.adjoin k (range fun j : T ↦ w j)) (w i))
 include algebraic
 
-theorem _root_.MvPolynomial.card_le_card_add_height_ker :
-    Fintype.card κ ≤ Fintype.card T + (RingHom.ker (aeval (R := k) w)).height := by
-  classical
-  let S' := algebraMap k L '' univ
-  have equation (i) : ∃ g, w i ∈ smallRoots g (S' ∪ w '' T) := by
-    refine exists_mem_smallRoots ?_
-    rw [show S' = _ from image_univ, image_eq_range, ← Algebra.adjoin_eq_ring_closure]
-    exact algebraic i
-  choose g root using equation
-  let ρ : κ → ℕ := Tᶜ.indicator 1
-  have roots (i) (hi : i ∈ T.toFinsetᶜ) :
-      w i ∈ smallRoots (Finset.univ.sup g) (S' ∪ w '' {j | ρ j < ρ i}) :=
-    have lower : T ⊆ {j | ρ j < ρ i} := by simp_all [ρ]
-    smallRoots_mono (Finset.le_sup (Finset.mem_univ i)) (by grw [← lower]) (root i)
-  obtain ⟨l, length, -, cut⟩ := exists_isIteratedSection_of_mem_smallRoots ρ _ roots
-  grw [← cut.length_le_height (RingHom.ker_isPrime _), length, ← toFinset_card, ← Nat.cast_add,
-    Finset.card_add_card_compl]
-
-theorem exists_isIteratedSection_of_mem_minimalPrimes {f : ι → MvPolynomial κ k}
-    (minimal : RingHom.ker (aeval w) ∈ (Ideal.span (range f)).minimalPrimes) :
-    ∃ l : List ι, Fintype.card T + l.length = Fintype.card κ ∧
-      (RingHom.ker (aeval w)).IsIteratedSection (l.map f) := by
-  let q : PrimeSpectrum (MvPolynomial κ k) := ⟨RingHom.ker (aeval w), RingHom.ker_isPrime _⟩
-  have long : (Fintype.card κ - Fintype.card T : ℕ) ≤ Order.height q := by
-    simpa [← q.height_eq_orderHeight, add_comm] using card_le_card_add_height_ker algebraic
-  obtain ⟨p, last, length⟩ := Order.exists_series_of_le_height q long
-  obtain ⟨l, same, cut⟩ := p.exists_isIteratedSection (l := []) (by rwa [last]) (.nil _)
-  exact ⟨l, by grind [set_fintype_card_le_univ T], by rwa [last] at cut⟩
-
 end Size
-
-theorem krull_principal_ideal {k L Ω ι : Type} [Field k] [Field L] [Field Ω] [Algebra k L]
-    [Algebra k Ω] [Fintype ι]
-    {w : ι → Ω} {u : ι → L} {f : MvPolynomial ι k}
-    (minimal : RingHom.ker (aeval u) ∈ (RingHom.ker (aeval w) ⊔ .span {f}).minimalPrimes) :
-    pointDim k w ≤ pointDim k u + 1 := by
-  classical
-  have := RingHom.ker_isPrime (aeval (R := k) w)
-  let A := MvPolynomial ι k ⧸ RingHom.ker (aeval (R := k) w)
-  obtain ⟨n, g, injective, finite : g.toRingHom.Finite⟩ := exists_finite_inj_algHom_of_fg k A
-  let R := MvPolynomial (Fin n) k
-  algebraize [g.toRingHom]
-  have := (faithfulSMul_iff_algebraMap_injective R A).2 injective
-  let χ : A →ₐ[k] L := Ideal.Quotient.liftₐ _ (aeval u) (le_sup_left.trans minimal.le)
-  have height : (RingHom.ker χ).height ≤ 1 := by
-    convert Ideal.map_height_le_one_of_mem_minimalPrimes minimal using 2
-    exact Ideal.ker_quotient_lift ..
-  let v := χ.comp g ∘ X
-  obtain ⟨T, dim_v, -, algebraic⟩ := exists_finset_algebraicIndependent_card_eq_pointDim (K := k) v
-  simp only [IntermediateField.isAlgebraic_adjoin_iff] at algebraic
-  have := RingHom.ker_isPrime χ
-  have := RingHom.ker_isPrime (aeval (R := k) v)
-  have : (RingHom.ker χ).LiesOver (RingHom.ker (aeval (R := k) v)) :=
-    ⟨by rw [← aeval_unique]; rfl⟩
-  have height_v : (RingHom.ker (aeval (R := k) v)).height ≤ 1 := by
-    grw [← height, Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown
-      (RingHom.ker (aeval (R := k) v)) (RingHom.ker χ), ← le_self_add]
-  have codim : (n : ℕ∞) ≤ pointDim k v + 1 := by
-    grw [← height_v]
-    simpa [dim_v] using card_le_card_add_height_ker (w := v) (T := T) algebraic
-  have dim_w : (pointDim k w : Cardinal) = n := by
-    rw [← trdeg_algebraAdjoin_eq_pointDim, Algebra.adjoin_range_eq_range_aeval,
-      ← (Ideal.quotientKerEquivRange _).trdeg_eq, ← trdeg_add_eq k R]
-    simp [R, trdeg_eq_zero]
-  have dim_u : pointDim k v ≤ pointDim k u := pointDim_le_of_isAlgebraic fun i ↦ by
-    obtain ⟨P, eq⟩ := Ideal.Quotient.mk_surjective (g (X i))
-    have value : v i = aeval u P := by simpa using! congr(χ $eq).symm
-    have mem : v i ∈ IntermediateField.adjoin k (range u) :=
-      (IntermediateField.mem_adjoin_range_iff ..).2 ⟨P, 1, by simpa⟩
-    exact isAlgebraic_algebraMap (⟨v i, mem⟩ : IntermediateField.adjoin k (range u))
-  calc pointDim k w = n := mod_cast dim_w
-    _ ≤ pointDim k v + 1 := mod_cast codim
-    _ ≤ pointDim k u + 1 := by grw [dim_u]

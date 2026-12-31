@@ -100,19 +100,6 @@ theorem placeAverage_mono (hfg : ∀ w, f w ≤ g w) (hf : HasFiniteSupport f :=
 theorem placeAverage_nonneg (hf : ∀ w, 0 ≤ f w) : 0 ≤ placeAverage f :=
   finsum_nonneg fun w ↦ mul_nonneg w.weight_pos.le (hf w)
 
-theorem le_finrank_mul_placeAverage (nonneg : ∀ w, 0 ≤ f w) (w : Place K)
-    (hf : HasFiniteSupport f := by fun_prop) : f w ≤ finrank ℚ K * placeAverage f := by
-  rw [← inv_mul_le_iff₀ (mod_cast finrank_pos)]
-  calc (finrank ℚ K : ℝ)⁻¹ * f w ≤ w.weight * f w := by
-        grw [w.inv_finrank_le_weight]
-        exact nonneg w
-    _ ≤ placeAverage f :=
-        single_le_finsum w (by fun_prop) fun v ↦ mul_nonneg v.weight_pos.le (nonneg v)
-
-theorem placeAverage_eq_sum {T : Finset (Place K)} (hT : ∀ w ∉ T, f w = 0) :
-    placeAverage f = ∑ w ∈ T, w.weight * f w :=
-  finsum_eq_sum_of_support_subset _ <| support_subset_iff'.mpr fun w hw ↦ by simp [hT w hw]
-
 section Divisor
 
 variable {b : HeightOneSpectrum (𝓞 K) → ℝ}
@@ -239,22 +226,6 @@ variable (v : FinitePlace K)
 theorem apply_eq_abs_pow (x : K) :
     v x = (Place.finite v.maximalIdeal).abs x ^ (Place.finite v.maximalIdeal).localDegree := by
   rw [Place.abs_finite_pow_localDegree, mk_maximalIdeal]
-
-theorem apply_le_one_iff_valuation_le_one {x : K} : v x ≤ 1 ↔ v.maximalIdeal.valuation K x ≤ 1 := by
-  rw [apply_eq_abs_pow, pow_le_one_iff_of_nonneg (apply_nonneg _ x) (Place.localDegree_pos _).ne',
-    Place.abs_finite_le_one_iff]
-
-theorem hasFiniteSupport_log_abs_iff (μ : Place K → Kˣ) :
-    HasFiniteSupport (fun w : Place K ↦ log (w.abs (μ w))) ↔
-      {v : FinitePlace K | v (μ (.finite v.maximalIdeal)) ≠ 1}.Finite := by
-  have ne_one_iff (v : FinitePlace K) (x : Kˣ) :
-      v x ≠ 1 ↔ log ((Place.finite v.maximalIdeal).abs x) ≠ 0 := by
-    have pos := (Place.finite v.maximalIdeal).abs.pos x.ne_zero
-    simp [apply_eq_abs_pow, pow_eq_one_iff_of_nonneg pos.le (Place.localDegree_pos _).ne', pos.ne',
-      (neg_one_lt_zero.trans pos).ne']
-  simp only [Place.hasFiniteSupport_iff_comp_finite, ne_one_iff]
-  exact ⟨fun h ↦ h.preimage maximalIdeal_injective.injOn,
-    fun h ↦ Set.Finite.of_preimage h equivHeightOneSpectrum.surjective⟩
 
 theorem finrank_mul_placeAverage_log_abs {μ : Place K → K}
     (hμ : HasFiniteSupport fun w : Place K ↦ log (w.abs (μ w))) :

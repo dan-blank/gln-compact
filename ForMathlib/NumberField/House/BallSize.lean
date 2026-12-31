@@ -44,12 +44,6 @@ theorem abs_le_of_mem_houseBall {y : 𝓞 F} (hy : y ∈ houseBall F Λ) (w : Pl
   grw [w.abs_le_house_pow y.isIntegral_coe, exp_nat_mul, ← hy.2]
   exact pow_le_pow_left₀ (house_nonneg _) (house_le_exp_logHouse y) _
 
-theorem absLogHeight₁_le_of_mem_houseBall {x : F} (hx : x ∈ algebraMap (𝓞 F) F '' houseBall F Λ) :
-    absLogHeight₁ x ≤ Λ := by
-  obtain ⟨y, ⟨-, le⟩, rfl⟩ := hx
-  exact (absLogHeight₁_le_of_house_le y.isIntegral_coe (logHouse_nonneg y)
-    (house_le_exp_logHouse y)).trans le
-
 theorem affineLogHeight_aeval_le_of_mem_smallPolysOver [Finite σ] [Finite α] {R : Subring (𝓞 F)}
     (hΛ : 0 ≤ Λ) {P : α → MvPolynomial σ (𝓞 F)}
     (hP : ∀ l, P l ∈ smallPolysOver g (R.logHouseBall Λ) σ) (x : σ → F) :
@@ -73,39 +67,5 @@ theorem affineLogHeight_aeval_le_of_mem_smallPolysOver [Finite σ] [Finite α] {
       _ ≤ _ := by grw [exp_nat_mul, exp_add, exp_one_gt_two]
   grw [affineLogHeight_le_of_forall_place (exp_nonneg _) g local_le,
     posLog_eq_log (by simpa using by positivity), log_exp, ← mul_add]
-
-theorem mem_smallPolysOver_of_coeff_mem {R : Type*} [CommRing R] [Fintype σ] {S : Set R}
-    {P : MvPolynomial σ R}
-    {d : ℕ} (degree : P.totalDegree ≤ d) (coeff : ∀ a ∈ P.support, P.coeff a ∈ S) :
-    P ∈ smallPolysOver (d * Fintype.card σ + (1 + d)) S σ := by
-  have few_terms : P.support.card ≤ 2 ^ (d * Fintype.card σ) := by
-    grw [card_support_le_pow_of_totalDegree_le degree, pow_mul]
-    exact Nat.pow_le_pow_left Nat.lt_two_pow_self _
-  rw [P.as_sum]
-  exact sum_mem_smallPolyValues_add few_terms fun a ha ↦
-    monomial_mem_smallPolysOver_add (mem_smallPolyValues_self le_rfl (coeff a ha))
-      ((le_totalDegree ha).trans degree)
-
-theorem exists_map_eq_C_mul [Fintype σ] {P : MvPolynomial σ F} {d : ℕ} {H : ℝ}
-    (degree : P.totalDegree ≤ d) (coeff : ∀ a, absLogHeight₁ (P.coeff a) ≤ H) :
-    ∃ (c : F) (P' : MvPolynomial σ (𝓞 F)), c ≠ 0 ∧ map
-    (algebraMap _ F) P' = C c * P ∧ P' ∈ smallPolysOver
-      (d * Fintype.card σ + (1 + d))
-      (houseBall F ((d + 1) ^ Fintype.card σ * H + logDegreeRootDiscr F)) σ := by
-  have hH : 0 ≤ H := (absLogHeight₁_nonneg _).trans (coeff 0)
-  have height_le : absLogHeight (fun a : P.support ↦ P.coeff a) ≤ (d + 1) ^ Fintype.card σ * H := by
-    grw [absLogHeight_le_affineLogHeight, affineLogHeight_le_sum, ← Nat.cast_succ, ← Nat.cast_pow,
-      ← card_support_le_pow_of_totalDegree_le degree]
-    simpa using Finset.sum_le_card_nsmul P.support.attach _ H fun a _ ↦ coeff a
-  obtain ⟨c, y, hc, hy⟩ := exists_integral_house_le fun a : P.support ↦ P.coeff a
-  have y_mem (a : P.support) :
-      y a ∈ houseBall F ((d + 1) ^ Fintype.card σ * H + logDegreeRootDiscr F) :=
-    ⟨trivial,
-      logHouse_le_of_house_le
-        (by positivity [one_le_logDegreeRootDiscr F]) (by grw [(hy a).2, height_le])⟩
-  obtain ⟨P', mem, eq⟩ := (image_map_smallPolysOver (algebraMap _ F)).ge <|
-    mem_smallPolysOver_of_coeff_mem ((totalDegree_smul_le c P).trans degree) fun a ha ↦
-      ⟨_, y_mem ⟨a, support_smul ha⟩, (hy _).1⟩
-  exact ⟨c, P', hc, eq.trans (smul_eq_C_mul ..), mem⟩
 
 end Size

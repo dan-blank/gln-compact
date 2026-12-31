@@ -78,11 +78,6 @@ theorem mem_rayElements (m : Ideal (𝓞 K)) (hm : m ≠ ⊥) (x : Kˣ) :
       (fun y hy => ⟨hy.1.valuation_eq_one hv, hy.1 v hv⟩) h).2
   · exact (Subgroup.closure_le ((Units.posSubgroup ℝ).comap (Units.map (φ : K →* ℝ)))).2 (fun y hy => hy.2 φ) h
 
-theorem sUnits_eq_unit (m : Ideal (𝓞 K)) : sUnits m = Set.unit {v : NonzeroPrime K | v.asIdeal ∣ m} K := rfl
-
-theorem coprimeElements_eq_unit (m : Ideal (𝓞 K)) :
-    coprimeElements m = Set.unit {v : NonzeroPrime K | ¬ v.asIdeal ∣ m} K := rfl
-
 theorem mem_sUnits (m : Ideal (𝓞 K)) (x : Kˣ) :
     x ∈ sUnits m ↔ ∀ v : NonzeroPrime K, ¬ v.asIdeal ∣ m → v.valuation K (x : K) = 1 := Iff.rfl
 
@@ -92,14 +87,6 @@ example : sUnits (⊥ : Ideal (𝓞 K)) = ⊤ :=
 theorem mem_coprimeElements (m : Ideal (𝓞 K)) (x : Kˣ) :
     x ∈ coprimeElements m ↔ ∀ v : NonzeroPrime K, v.asIdeal ∣ m → v.valuation K (x : K) = 1 :=
   forall_congr' fun _ => imp_congr_left not_not
-
-theorem sUnits_eq_closure (m : Ideal (𝓞 K)) : sUnits m =
-    Subgroup.closure {x : Kˣ | ∀ v : NonzeroPrime K, ¬ v.asIdeal ∣ m → v.valuation K (x : K) = 1} :=
-  (Subgroup.closure_eq _).symm
-
-theorem coprimeElements_eq_closure (m : Ideal (𝓞 K)) : coprimeElements m =
-    Subgroup.closure {x : Kˣ | ∀ v : NonzeroPrime K, v.asIdeal ∣ m → v.valuation K (x : K) = 1} :=
-  (Subgroup.closure_eq _).symm.trans (congrArg _ (Set.ext (mem_coprimeElements m)))
 
 theorem congOneMod_coe_iff (m : Ideal (𝓞 K)) (hm : m ≠ ⊥) (a : 𝓞 K) : CongOneMod m (a : K) ↔ a - 1 ∈ m := by
   have hd (v : NonzeroPrime K) (n : ℕ) :
@@ -158,15 +145,6 @@ theorem coprimeIdeals_anti (m m' : Ideal (𝓞 K)) (h : m ∣ m') : coprimeIdeal
   refine Subgroup.closure_mono ?_
   rintro d ⟨v, hv, rfl⟩
   exact ⟨v, fun hd => hv (hd.trans h), rfl⟩
-
-theorem rayElements_anti (m m' : Ideal (𝓞 K)) (hm' : m' ≠ ⊥) (h : m ∣ m') : rayElements m' ≤ rayElements m := by
-  refine Subgroup.closure_mono ?_
-  rintro x ⟨hc, hp⟩
-  refine ⟨fun v hv => (hc v (hv.trans h)).trans (WithZero.exp_le_exp.2 ?_), hp⟩
-  have := (FiniteMultiplicity.of_prime_left v.prime hm').le_multiplicity_of_pow_dvd
-    ((pow_multiplicity_dvd v.asIdeal m).trans h)
-  rw [untopD_emultiplicity_eq_multiplicity v hm', untopD_emultiplicity_eq_multiplicity v (ne_zero_of_dvd_ne_zero hm' h)]
-  omega
 
 theorem sup_eq_top_of_mem_coprimeIdeals (m : Ideal (𝓞 K)) (hm : m ≠ ⊥) (c : IdealGroup K) (hc : c ∈ coprimeIdeals m) (I : Ideal (𝓞 K))
     (hord : ∀ v : NonzeroPrime K, ord v c = ((emultiplicity v.asIdeal I).untopD 1 : ℕ)) : I ⊔ m = ⊤ := by
@@ -265,10 +243,5 @@ theorem CongOneMod.mul (m : Ideal (𝓞 K)) (x y : K) (hx : CongOneMod m x) (hy 
   refine (v.valuation K).map_add_le ?_ (hx v hv)
   rw [map_mul, hx.valuation_eq_one hv, one_mul]
   exact hy v hv
-
-def congOneModUnits (m : Ideal (𝓞 K)) : Submonoid Kˣ where
-  carrier := {x | CongOneMod m (x : K)}
-  one_mem' := fun v _ => by simp
-  mul_mem' := fun {a b} ha hb => by simpa using CongOneMod.mul m _ _ ha hb
 
 end ClassFieldTheory

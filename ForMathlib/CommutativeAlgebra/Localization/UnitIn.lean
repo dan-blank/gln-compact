@@ -35,15 +35,6 @@ theorem div (hx : IsUnitIn A x) (hy : IsUnitIn A y) : IsUnitIn A (x / y) :=
 theorem pow (hx : IsUnitIn A x) (n : ℕ) : IsUnitIn A (x ^ n) :=
   ⟨pow_ne_zero n hx.ne_zero, pow_mem hx.mem n, inv_pow x n ▸ pow_mem hx.inv_mem n⟩
 
-theorem mul_iff_left (hy : IsUnitIn A y) : IsUnitIn A (x * y) ↔ IsUnitIn A x :=
-  ⟨fun hxy ↦ by simpa [hy.ne_zero] using hxy.div hy, fun hx ↦ hx.mul hy⟩
-
-theorem mul_iff (hx : x ∈ A) (hy : y ∈ A) : IsUnitIn A (x * y) ↔ IsUnitIn A x ∧ IsUnitIn A y := by
-  refine ⟨fun hxy ↦ ?_, fun ⟨hx, hy⟩ ↦ hx.mul hy⟩
-  obtain ⟨hx₀, hy₀⟩ := mul_ne_zero_iff.mp hxy.ne_zero
-  have unit : IsUnitIn A y := ⟨hy₀, hy, by simpa [hx₀] using mul_mem hxy.inv_mem hx⟩
-  exact ⟨unit.mul_iff_left.mp hxy, unit⟩
-
 end IsUnitIn
 
 variable {F S : Type*} [Field F] [SetLike S F] [SubmonoidClass S F] {A : S} {a : A}

@@ -39,13 +39,6 @@ instance closedIci_nonemptyCompacts {α : Type*} [TopologicalSpace α] [T1Space 
 scoped instance instCoeValuationMonoidWithZeroHom {R Γ : Type*} [Ring R] [LinearOrderedCommMonoidWithZero Γ] :
     Coe (Valuation R Γ) (R →*₀ Γ) := ⟨Valuation.toMonoidWithZeroHom⟩
 
-@[elab_as_elim, scoped induction_eliminator] theorem tensorInduction {R M N : Type*} [CommSemiring R]
-    [AddCommMonoid M] [AddCommMonoid N] [Module R M] [Module R N]
-    {motive : TensorProduct R M N → Prop} (z : TensorProduct R M N)
-    (tmul : ∀ x y, motive (TensorProduct.tmul R x y))
-    (add : ∀ x y, motive x → motive y → motive (x + y)) : motive z :=
-  TensorProduct.induction_on z (TensorProduct.zero_tmul (R := R) M (0 : N) ▸ tmul 0 0) tmul add
-
 @[scoped simp] theorem derivation_sum_apply {ι R A M : Type*} [CommSemiring R] [CommSemiring A]
     [AddCommMonoid M] [Algebra R A] [Module A M] [Module R M] (s : Finset ι)
     (D : ι → Derivation R A M) (a : A) : (∑ i ∈ s, D i) a = ∑ i ∈ s, D i a := by

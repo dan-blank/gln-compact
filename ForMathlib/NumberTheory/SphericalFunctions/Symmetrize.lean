@@ -18,10 +18,6 @@ theorem isSymmetric_of_vdm_mul {P f : MvPolynomial (Fin n) A} (h : vdm A n * P =
   rw [map_mul, rename_vdm, rename_alt, ← h, smul_mul_assoc] at h₁
   exact smul_left_cancel _ h₁
 
-private theorem symmetrize_isSymmetric (t : A) (f : MvPolynomial (Fin n) A) :
-    (symmetrize t f).IsSymmetric :=
-  isSymmetric_of_vdm_mul (vdm_mul_symmetrize t f)
-
 theorem symmetrize_mul (t : A) {s : MvPolynomial (Fin n) A} (hs : s.IsSymmetric)
     (f : MvPolynomial (Fin n) A) : symmetrize t (s * f) = s * symmetrize t f :=
   isRegular_vdm.left <| by
@@ -111,17 +107,6 @@ theorem alt_mul_rename [IsDomain A] [CharZero A] {ι : Fin m → Fin n} (hι : F
     rw [← map_mul, alt_rename, Equiv.Perm.sign_extendDomain, smul_smul, Int.units_mul_self,
       one_smul]
   exact mul_left_cancel₀ (Nat.cast_ne_zero.2 m.factorial_ne_zero) (by rw [← key, ← key, h])
-
-theorem symmetrize_mul_rename [IsDomain A] [CharZero A] (t : A) {ι : Fin m → Fin n}
-    (hι : StrictMono ι) (hc : (Set.range ι).OrdConnected) {f : MvPolynomial (Fin n) A}
-    (hf : ∀ σ : Equiv.Perm (Fin n), (∀ x ∉ Set.range ι, σ x = x) → rename σ f = f)
-    {g g' : MvPolynomial (Fin m) A} (h : symmetrize t g = symmetrize t g') :
-    symmetrize t (f * rename ι g) = symmetrize t (f * rename ι g') := by
-  obtain ⟨k, hk, hσ⟩ := exists_kernel_eq t hι hc
-  apply isRegular_vdm.left
-  simp only [vdm_mul_symmetrize, hk, mul_mul_mul_comm f _ k, ← map_mul]
-  refine alt_mul_rename hι.injective (fun σ h => by rw [map_mul, hf σ h, hσ σ h]) ?_
-  rw [← vdm_mul_symmetrize, ← vdm_mul_symmetrize, h]
 
 private theorem eval_symmetrize_X_pow_aux {F : Type*} [Field F] (t : F) (s : ℕ)
     {x : Fin (n + 1) → F} (hx : Function.Injective x) :
@@ -215,11 +200,5 @@ theorem symmetrize_one (t : A) :
   have h' := congrArg (map (Polynomial.aeval t : Polynomial ℤ →ₐ[ℤ] A).toRingHom) h
   rw [map_symmetrize, map_one, map_C, map_qFactorial] at h'
   simpa using h'
-
-theorem eval_symmetrize_X_pow {F : Type*} [Field F] (t : F) (s : ℕ) {x : Fin (n + 1) → F}
-    (hx : Function.Injective x) :
-    eval x (symmetrize t (X 0 ^ s)) =
-      qFactorial t n * ∑ i, x i ^ s * ∏ j ∈ univ.erase i, (x i - t * x j) / (x i - x j) := by
-  simp only [eval_symmetrize_X_pow_aux t s hx, symmetrize_one, eval_C, mul_sum, mul_comm]
 
 end Science.SphericalFunctions

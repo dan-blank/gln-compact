@@ -1,5 +1,5 @@
 import ForMathlib.Complements
-import ForMathlib.Analysis.WeylIntegration.DiagonalTorus
+import ForMathlib.Analysis.WeylIntegration.DiagonalTorus.Defs
 import ForMathlib.Combinatorics.LabelPair.Defs
 
 open MeasureTheory ProbabilityTheory Matrix
@@ -68,26 +68,8 @@ def hermOfCoords {n : ℕ} (x : (Fin n → ℝ) × (LabelPair n → ℂ)) : Herm
 
 def hermVolume (n : ℕ) : Measure (Herm n) := Measure.map hermOfCoords volume
 
-def hermDiag {n : ℕ} (x : Fin n → ℝ) : Herm n :=
-  ⟨diagonal fun i => (x i : ℂ), by
-    rw [selfAdjoint.mem_iff, star_eq_conjTranspose, diagonal_conjTranspose]
-    congr 1
-    funext i
-    simp⟩
-
-def hermConj {n : ℕ} (U : unitaryGroup (Fin n) ℂ) (H : Herm n) : Herm n :=
-  ⟨(U : Matrix (Fin n) (Fin n) ℂ) * H * star (U : Matrix (Fin n) (Fin n) ℂ), H.2.conjugate _⟩
-
 theorem Herm.isHermitian {n : ℕ} (H : Herm n) : (H : Matrix (Fin n) (Fin n) ℂ).IsHermitian := H.2
 
-def hermEigenvalues {n : ℕ} (H : Herm n) (i : Fin n) : ℝ :=
-  (Herm.isHermitian H).eigenvalues₀ (Fin.cast (Fintype.card_fin n).symm i)
-
-def alternant {n : ℕ} (k : Fin n → ℤ) (z : Fin n → ℂ) : ℂ := (of fun i j => z i ^ k j).det
-
 def delta (n : ℕ) (j : Fin n) : ℤ := (n : ℤ) - 1 - (j : ℕ)
-
-def schur {n : ℕ} (l : Fin n → ℤ) (z : Fin n → ℂ) : ℂ :=
-  alternant (l + delta n) z / alternant (delta n) z
 
 end Science.WeylIntegration

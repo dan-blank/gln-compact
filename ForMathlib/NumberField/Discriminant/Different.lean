@@ -1,5 +1,4 @@
 import ForMathlib.Field.FiniteExtension.TraceDual
-import ForMathlib.Valuation.Inertia.Lift
 import ForMathlib.Valuation.Interpolation
 import ForMathlib.NumberField.Discriminant.Basic
 import ForMathlib.NumberField.Place.ValuationRing
@@ -34,12 +33,6 @@ theorem pow_ramificationIdx_dvd_map_under : w.asIdeal ^ w.asIdeal.ramificationId
   rw [Ideal.IsDedekindDomain.ramificationIdx_eq_multiplicity v.asIdeal w.asIdeal
     (Ideal.map_ne_bot_of_ne_bot v.ne_bot)]
   exact pow_multiplicity_dvd _ _
-
-theorem ramificationIdx_le_differentExponent_add_one :
-    w.asIdeal.ramificationIdx (𝓞 K) ≤ w.differentExponent K + 1 := by
-  rw [← Nat.sub_le_iff_le_add, le_differentExponent_iff]
-  exact pow_sub_one_dvd_differentIdeal (𝓞 K) w.asIdeal _ (w.under (𝓞 K)).ne_bot
-    w.pow_ramificationIdx_dvd_map_under
 
 theorem differentExponent_eq_zero_iff :
     w.differentExponent K = 0 ↔ w.asIdeal.ramificationIdx (𝓞 K) = 1 := by

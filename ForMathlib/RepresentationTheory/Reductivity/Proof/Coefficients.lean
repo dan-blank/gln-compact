@@ -131,10 +131,4 @@ theorem hasCoeffsIn_ofMatrix {A : Subalgebra k (G → k)} {σ : G →* Matrix m 
 theorem entry_mem (σ : G →* Matrix m m k) (i j : m) : (fun g => σ g i j) ∈ coeffAlgebra (ofMatrix σ) := by
   simpa using hasCoeffsIn_self (ofMatrix σ) (LinearMap.proj i) (Pi.single j 1)
 
-theorem kronPow_mem {A : Subalgebra k (G → k)} {σ : G →* Matrix m m k} (h : ∀ i j, (fun g => σ g i j) ∈ A) (r : ℕ)
-    (i j : Fin r → m) : (fun g => kronPow σ r g i j) ∈ A := by
-  convert prod_mem fun a (_ : a ∈ Finset.univ) => h (i a) (j a) using 1
-  ext g
-  simp [kronPow, QuantumEntropy.piKronecker]
-
 end Science.ChevalleyTensorSemisimple

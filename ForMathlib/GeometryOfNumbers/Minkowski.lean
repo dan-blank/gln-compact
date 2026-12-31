@@ -87,46 +87,4 @@ theorem PosDef.exists_dotProduct_eq_one_inv_lt [Nonempty ι] (hA : A.PosDef) (hR
   simpa [cast_eq, mulVec_smul, mul_assoc, -zsmul_eq_mul] using
     le_mul_of_one_le_left (inverse.dotProduct_mulVec_nonneg ((↑) ∘ x)) one_le
 
-theorem PosSemidef.exists_zsmul_mem_span (hA : A.PosSemidef)
-    (long : ∀ x : ι → ℤ, x ≠ 0 → Fintype.card ι ≤ (↑) ∘ x ⬝ᵥ A *ᵥ (↑) ∘ x) :
-    ∃ d : ℤ, d ≠ 0 ∧
-      ∀ z, d • z ∈ span ℤ {x : ι → ℤ | (↑) ∘ x ⬝ᵥ A *ᵥ (↑) ∘ x ≤ 2 * A.det * Fintype.card ι} := by
-  set S := {x : ι → ℤ | (↑) ∘ x ⬝ᵥ A *ᵥ (↑) ∘ x ≤ 2 * A.det * Fintype.card ι}
-  suffices span ℝ ((fun x ↦ ((↑) ∘ x : ι → ℝ)) '' S) = ⊤ by
-    obtain ⟨b, hb⟩ := (Pi.basisFun ℝ ι).exists_forall_mem_of_span_eq_top this
-    choose x mem eq using hb
-    let X := (of x)ᵀ
-    have unit : IsUnit (X.map ((↑) : ℤ → ℝ)) :=
-      linearIndependent_col_iff_isUnit.1 (funext eq ▸ b.linearIndependent :)
-    exact ⟨X.det, by simpa [isUnit_iff_isUnit_det, ← Int.cast_det] using unit,
-      fun z ↦ span_mono (Set.range_subset_iff.2 mem) (X.range_mulVecLin.le ⟨_, X.mulVec_cramer z⟩)⟩
-  have one_le : 1 ≤ A.det := by simpa using hA.pow_le_det one_pos (by simpa)
-  have posDef : A.PosDef := hA.posDef_iff_det_ne_zero.2 (by positivity)
-  by_contra ne_top
-  obtain ⟨φ, φ_ne, le_ker⟩ := exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 ne_top)
-  obtain ⟨u, rfl⟩ := (dotProductEquiv ℝ ι).surjective φ
-  obtain ⟨v, rfl : A *ᵥ v = u⟩ := mulVec_surjective_iff_isUnit.2 posDef.isUnit u
-  have pos : 0 < v ⬝ᵥ A *ᵥ v := posDef.dotProduct_mulVec_pos fun zero ↦ φ_ne (by simp [zero])
-  let t := (2 * A.det)⁻¹
-  have t_le : t ≤ 1 := inv_le_one_of_one_le₀ (by linarith)
-  let c := (t - 1) / (v ⬝ᵥ A *ᵥ v)
-  let B := A + c • vecMulVec (A *ᵥ v) (A *ᵥ v)
-  have value (y) : y ⬝ᵥ B *ᵥ y = y ⬝ᵥ A *ᵥ y + c * (y ⬝ᵥ A *ᵥ v) ^ 2 := by
-    simp [B, add_mulVec, smul_mulVec, vecMulVec_mulVec, dotProduct_comm _ y, sq]
-  have lower (y) : t * (y ⬝ᵥ A *ᵥ y) ≤ y ⬝ᵥ B *ᵥ y := by
-    rw [value, ← sub_le_iff_le_add', div_mul_eq_mul_div, le_div_iff₀ pos]
-    nlinarith [hA.dotProduct_mulVec_sq_le y v]
-  have det_eq := calc
-    B.det = (A * (1 + vecMulVec (c • v) (A *ᵥ v))).det := by simp [B, mul_add, mul_vecMulVec]
-    _ = 2⁻¹ := by
-        rw [det_mul, vecMulVec_eq Unit, det_one_add_replicateCol_mul_replicateRow]
-        simp [c, t, dotProduct_comm _ v, field]
-  have hB : B.PosSemidef := .of_dotProduct_mulVec_nonneg (hA.1.add (by simp [IsHermitian]))
-    fun y ↦ (mul_nonneg (by positivity) (hA.dotProduct_mulVec_nonneg y)).trans (lower y)
-  refine (hB.pow_le_det one_pos fun x ne ↦ ?_).not_gt (by norm_num [det_eq])
-  obtain small | large := le_total ((↑) ∘ x ⬝ᵥ A *ᵥ (↑) ∘ x) (2 * A.det * Fintype.card ι)
-  · have orthogonal : A *ᵥ v ⬝ᵥ (↑) ∘ x = 0 := le_ker (subset_span ⟨x, small, rfl⟩)
-    simpa [value, dotProduct_comm _ (A *ᵥ v), orthogonal] using long x ne
-  · grw [← lower, ← large, inv_mul_cancel_left₀ (by positivity), mul_one]
-
 end Matrix

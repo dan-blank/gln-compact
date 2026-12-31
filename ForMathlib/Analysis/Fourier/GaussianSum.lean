@@ -1,5 +1,5 @@
 import ForMathlib.Analysis.SumBounds
-import ForMathlib.Elimination.Specialization.TranscendenceBasis
+import ForMathlib.Valuation.Place.Chevalley
 import ForMathlib.LinearAlgebra.Denominator.Projector
 later_mathlib
 

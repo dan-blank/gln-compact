@@ -102,11 +102,6 @@ instance : Infinite (Place k K) := by
   rw [P.ord_inv] at zero
   omega
 
-theorem exists_algebraMap_eq_of_valuation_le_one [IsIntegrallyClosedIn k K] {f : K}
-    (hf : ∀ P : Place k K, P.1 f ≤ 1) : ∃ a, algebraMap k K a = f :=
-  IsIntegrallyClosedIn.algebraMap_eq_of_integral
-    (isAlgebraic_iff_valuation_le_one.mpr hf).isIntegral
-
 namespace IsSeparating
 
 variable {t : K} (ht : IsSeparating k t)
@@ -136,12 +131,6 @@ theorem exists_mul_mem_regularOn {P : Place k K} (hP : P ∈ finitePlaces k t) {
   obtain ⟨a, ⟨s, hs⟩, (mul_eq : f * s = a)⟩ := p.exists_primeCompl_mul_eq_of_integer f hf
   exact ⟨s, s.2, p.valuation_eq_one_iff_notMem.mpr hs, by simp [mul_comm _ f, mul_eq]⟩
 
-theorem exists_mem_regularOn_ord_eq_one {P : Place k K} (hP : P ∈ finitePlaces k t) :
-    ∃ u ∈ regularOn k (finitePlaces k t), P.ord u = 1 := by
-  obtain ⟨s, -, unit, regular⟩ :=
-    ht.exists_mul_mem_regularOn hP (f := P.uniformizer) (P.valuation_le_one_iff.2 (by simp))
-  exact ⟨_, regular, P.ord_eq_neg_of_valuation_eq_exp (n := -1) (by simp [unit])⟩
-
 theorem coe_localAt_eq {B : Subalgebra k K} (le : regularOn k (finitePlaces k t) ≤ B)
     {W : ValuationSubring K} (hW : (B : Set K) ⊆ W) : (localAt B W : Set K) = W := by
   refine (dominates_localAt hW).subset.antisymm fun f hf ↦ localAt_mono le W ?_
@@ -157,36 +146,5 @@ instance Place.essFiniteType (P : Place k K) : Algebra.EssFiniteType k P.ring :=
   have := ht.finiteType_regularOn
   exact (Algebra.EssFiniteType.iff_of_algEquiv
     (P.algEquivRing (ht.coe_localAt_eq le_rfl fun f hf ↦ hf P hP))).1 inferInstance
-
-theorem finite_setOf_one_lt_valuation (f : K) : {P : Place k K | 1 < P.1 f}.Finite := by
-  have chart {t : K} (ht : IsSeparating k t) : {P ∈ finitePlaces k t | 1 < P.1 f}.Finite := by
-    let A := regularOn k (finitePlaces k t)
-    have := ht.isDedekindDomain_regularOn
-    have := ht.isFractionRing_regularOn
-    refine ((HeightOneSpectrum.Support.finite A f).image (Place.ofPrime k K)).subset ?_
-    rintro P ⟨finite, pole⟩
-    obtain ⟨p, rfl⟩ := P.exists_ofPrime_eq (A := A) fun a ↦ a.2 P finite
-    exact ⟨p, pole, rfl⟩
-  obtain ⟨t, ht⟩ := IsFunctionField.exists_isSeparating (k := k) (K := K)
-  exact ((chart ht).union (chart ht.inv)).subset fun P pole ↦ (P.ring.mem_or_inv_mem t).imp
-    (⟨·, pole⟩) (⟨·, pole⟩)
-
-theorem finite_setOf_valuationSubring_notMem (f : K) :
-    {O : ValuationSubring K | O.IsOver k ∧ f ∉ O}.Finite := by
-  refine ((finite_setOf_one_lt_valuation (k := k) f).image Place.ring).subset ?_
-  rintro O ⟨constants, pole⟩
-  obtain ⟨P, rfl⟩ := exists_place_ring_eq_of_ne_top O constants fun top ↦ pole (top.ge trivial)
-  exact ⟨P, show 1 < P.1 f from lt_of_not_ge pole, rfl⟩
-
-variable (k) in
-theorem eventually_valuation_le_one (f : K) : ∀ᶠ P : Place k K in .cofinite, P.1 f ≤ 1 := by
-  simpa using finite_setOf_one_lt_valuation f
-
-theorem exists_place_ring_le_valuationSubring (O : ValuationSubring K)
-    (constants : ∀ a, algebraMap k K a ∈ O) :
-    ∃ Q : Place k K, Q.ring ≤ O := by
-  obtain rfl | ⟨Q, rfl⟩ := eq_top_or_exists_ring_eq O constants
-  · exact ⟨Classical.arbitrary _, le_top⟩
-  · exact ⟨Q, le_rfl⟩
 
 end Curve

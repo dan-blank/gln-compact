@@ -78,22 +78,6 @@ theorem Module.exists_basis_subfamily_weighted_repr_le {a : ι → V} (spans : �
         ac_rfl
     _ ≤ _ := (mul_le_mul_of_nonneg_left (largest q) (hw _).le).trans_eq (mul_comm ..)
 
-theorem Module.exists_linearIndependent_weighted_coeff_le (a : ι → V) (hw : ∀ i, 0 < w i) :
-    ∃ (ρ : Fin (finrank K (span K (range a))) → Dual K V) (p : Fin _ → ι),
-      LinearIndependent K (a ∘ p) ∧
-        ∀ i, (∀ j, v (ρ j (a i)) * w i ≤ w (p j)) ∧ a i = ∑ j, ρ j (a i) • a (p j) := by
-  let W := span K (range a)
-  let a' (i : ι) : W := ⟨a i, subset_span (mem_range_self i)⟩
-  have spans : span K (range a') = ⊤ := (span_range_subtype_eq_top_iff W _).2 rfl
-  obtain ⟨b, p, hb, small⟩ :=
-    exists_basis_subfamily_weighted_repr_le v spans.ge (Fintype.card_fin _) hw
-  choose ρ extension using fun j ↦ (b.coord j).exists_extend
-  have coord_eq (i j) : ρ j (a i) = b.repr (a' i) j := congr($(extension j) (a' i))
-  have independent : LinearIndependent K (a' ∘ p) := hb ▸ b.linearIndependent
-  refine ⟨ρ, p, independent.map' W.subtype W.ker_subtype, fun i ↦ ?_⟩
-  simp only [coord_eq]
-  exact ⟨small i, by simpa [hb, a'] using congrArg W.subtype (b.sum_repr (a' i)).symm⟩
-
 theorem Module.exists_basis_dual_entries_weighted_le {φ : V →ₗ[K] ι → K} (hφ : Function.Injective φ)
     (card : Fintype.card κ = finrank K V) (hw : ∀ i, 0 < w i) :
     ∃ (b : Basis κ K V) (p : κ → ι), (∀ j i, v (φ (b j) i) * w i ≤ w (p j)) ∧

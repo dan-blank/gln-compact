@@ -63,29 +63,6 @@ theorem map_pow_sub_pow_lt {a b : R} {γ : Γ} (lt : v (a - b) < γ) (le : v b �
   | zero => simp
   | succ n ih => simpa only [pow_succ] using v.map_mul_sub_mul_lt ih lt (by grw [map_pow, le]) le
 
-theorem map_sub_lt_one_of_map_mul_sub_mul_lt_one {x y b c : R} (hy : v y ≤ 1) (hc : v c = 1)
-    (hbc : v (b - c) < 1) (hxy : v (x * b - y * c) < 1) : v (x - y) < 1 := by
-  have hb : v b = 1 := (v.map_eq_of_sub_lt (hbc.trans_eq hc.symm)).trans hc
-  calc v (x - y) = v ((x - y) * b) := by simp [hb]
-    _ = v (x * b - y * c - y * (b - c)) := by ring_nf
-    _ < 1 := v.map_sub_lt hxy (by simpa using Right.mul_lt_one_of_le_of_lt hy hbc)
-
-def higherUnits (v : Valuation K Γ) (r : Γ) : Subgroup Kˣ where
-  carrier := {u | v u = 1 ∧ v (u - 1) ≤ r}
-  one_mem' := by simp
-  mul_mem' {a b} ha hb := by
-    refine ⟨by simp [ha.1, hb.1], ?_⟩
-    calc v (↑(a * b) - 1) = v (a * (b - 1) + (a - 1)) := by simp [mul_sub]
-      _ ≤ r := v.map_add_le (by simpa [ha.1] using hb.2) ha.2
-  inv_mem' {a} ha := by
-    refine ⟨by simp [ha.1], ?_⟩
-    calc v (↑a⁻¹ - 1) = v ((1 - a) / a) := by simp [sub_div]
-      _ ≤ r := by simpa [ha.1, v.map_sub_swap 1] using ha.2
-
-theorem mem_higherUnits (v : Valuation K Γ) (lt : r < 1) {u : Kˣ} :
-    u ∈ v.higherUnits r ↔ v (u - 1) ≤ r :=
-  and_iff_right_of_imp fun close ↦ by simpa using v.map_one_add_of_lt (close.trans_lt lt)
-
 theorem map_eq_one_of_pow_eq_one {n : ℕ} [NeZero n] {x : R} (hx : x ^ n = 1) : v x = 1 := by
   rw [← pow_eq_one_iff_left (NeZero.ne n), ← map_pow, hx, map_one]
 

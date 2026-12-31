@@ -68,39 +68,9 @@ theorem union_subset_range_algebraMap_adjoin {k : Type*} [Field k] [Algebra k K]
   union_subset (image_subset_iff.2 fun c _ ↦ ⟨algebraMap k _ c, rfl⟩) fun x hx ↦
     ⟨⟨x, subset_adjoin _ _ hx⟩, rfl⟩
 
-theorem exists_adjoin_insert_sum_eq_top {k ι : Type*} [Field k] [CharZero k] [Algebra k K]
-    [Fintype ι] {S : Set k} {x : ι → K} (card : Fintype.card ι ≤ σ.dim s) {B : Set K}
-    (small : ∀ i, x i ∈ smallRoots (σ s) (algebraMap k K '' S ∪ B))
-    (top : adjoin k (range x) = ⊤) : ∃ c : ι → ℕ,
-      ∑ i, c i * x i ∈ smallRoots (σ (s + 14)) (algebraMap k K '' S ∪ B) ∧
-        adjoin k (insert (∑ i, c i * x i) B) = ⊤ := by
-  obtain ⟨c, -, root, primitive⟩ :=
-    exists_primitive_element_mem_smallRoots union_subset_range_algebraMap_adjoin card small
-  refine ⟨c, root, ?_⟩
-  rw [← union_singleton, ← adjoin_adjoin_left, primitive, adjoin_eq_top_of_adjoin_eq_top k top,
-    restrictScalars_top]
-
 open MvPolynomial FunctionField
 
 variable {k τ ι : Type*} [Field k] [Algebra k K] {S : Set k} {b : τ → K} {a : K}
-
-theorem exists_mul_mem_polesLE_of_mem_smallRoots {I : Finset ι} {y : ι → K} {g d : ℕ}
-    (hy : ∀ i ∈ I, y i ∈ smallRoots g (algebraMap k K '' S ∪ range b)) (le : I.card * g ≤ d) :
-    ∃ H ∈ smallPolyValues d (algebraMap k K '' S ∪ range b), H ≠ 0 ∧ H ∈ polesLE k b d ∧
-      ∀ i ∈ I, H * y i ∈ polesLE k b d := by
-  obtain ⟨Q, small, ne, root⟩ := exists_forall_isRoot_of_mem_smallRoots hy le
-  have coeff (i) : Q.coeff i ∈ smallPolyValues d (algebraMap k K '' S ∪ range b) :=
-    polynomial_coeff_mem_smallPolyValues small i
-  have bounded (i) : Q.coeff i ∈ polesLE k b d := by
-    intro O hO γ hγ clears
-    have generators : ∀ u ∈ algebraMap k K '' S ∪ range b, γ * u ∈ O := by
-      rintro _ (⟨c, -, rfl⟩ | ⟨l, rfl⟩)
-      exacts [mul_mem hγ (hO c), clears l]
-    have cleared : γ ^ d * Q.coeff i ∈ smallPolyValues d (O : Set K) :=
-      pow_mul_mem_smallPolyValues_of_mul_mem hγ generators (coeff i)
-    exact smallPolyValues_subset_subring subset_rfl cleared
-  exact ⟨_, coeff _, Polynomial.leadingCoeff_ne_zero.2 ne, bounded _,
-    fun i hi ↦ leadingCoeff_mul_mem_polesLE bounded (root i hi)⟩
 
 theorem trace_mem_boundedFractions [Fintype τ] [FiniteDimensional (adjoin k (range b)) K]
     (degree : Module.finrank (adjoin k (range b)) K ≤ σ s) (hb : AlgebraicIndependent k b)
@@ -157,42 +127,6 @@ theorem finrank_le_of_adjoin_eq_top : FiniteDimensional (adjoin k (range (y ∘ 
   rw [adjoin_eq_top_of_adjoin_eq_top k top] at finite degree
   exact ⟨topEquiv.toLinearEquiv.finiteDimensional, by simpa using degree⟩
 
-theorem finrank_polesLE_le_of_mem_smallRoots [Fintype τ] (m : ℕ) : Module.Finite k (polesLE k y m) ∧
-    Module.finrank k (polesLE k y m) ≤ σ (s + 16) * (m + 1) ^ Fintype.card τ := by
-  let F := adjoin k (range (y ∘ e))
-  obtain ⟨_, degree⟩ := finrank_le_of_adjoin_eq_top top card hy
-  obtain ⟨c, -, primitive : F⟮∑ i, c i * y i⟯ = ⊤⟩ :=
-    Field.exists_primitive_element_coeff_le_finrank (F := F) (adjoin_eq_top_of_adjoin_eq_top k top)
-  let v := PowerBasis.ofAdjoinSimpleEqTop (.of_finite ..) primitive
-  have few : v.dim ≤ σ (s + 1) := v.finrank.ge.trans degree
-  have linear (i) : y i ∈ polesLE k y 1 := by simpa using pow_mem_polesLE (m := 1) i
-  have form : v.gen ∈ polesLE k y 1 := by
-    simpa [v] using sum_mem fun i _ ↦ nsmul_mem (linear i) (c i)
-  have poles (i) : v.basis i ∈ polesLE k y (σ (s + 1)) := by
-    have power : v.gen ^ (i : ℕ) ∈ polesLE k y (1 * i) :=
-      isAlgebraFiltration_polesLE.pow_le 1 i (Submodule.pow_mem_pow _ form i)
-    exact isAlgebraFiltration_polesLE.mono (i.2.le.trans few) (by simpa using power)
-  obtain ⟨g, -, ne, g_mem, clears : ∀ i ∈ Finset.univ, g * y i ∈ polesLE k (y ∘ e) (σ (s + 1))⟩ :=
-    exists_mul_mem_polesLE_of_mem_smallRoots (I := .univ) (d := σ (s + 1)) (fun i _ ↦ hy i)
-      (by small)
-  obtain ⟨finite, finrank_le⟩ := finrank_polesLE_le basis poles ne g_mem (by simpa using clears) m
-  have dim : Fintype.card τ ≤ σ.dim s :=
-    (Fintype.card_le_of_injective e basis.1.injective.of_comp).trans card
-  have constant : v.dim * (σ (s + 1) * (σ (s + 1) + 1) + 1) ^ Fintype.card τ ≤ σ (s + 16) := by
-    small
-  exact ⟨finite, finrank_le.trans (Nat.mul_le_mul_right _ constant)⟩
-
-omit top hy [CharZero k] in
-theorem trace_mem_smallPolyValues [FiniteDimensional (adjoin k (range (y ∘ e))) K]
-    (ha : a ∈ polesLE k (y ∘ e) (σ s)) : ↑(Algebra.trace (adjoin k (range (y ∘ e))) K a) ∈
-      smallPolyValues (σ (s + 2)) (algebraMap k K '' univ ∪ range y) := by
-  have := Finite.of_injective e basis.1.injective.of_comp
-  obtain ⟨T, degree, eq⟩ := basis.exists_aeval_eq_trace ha
-  have small : rename e T ∈ smallPolysOver (σ (s + 2)) univ ι :=
-    mem_smallPolysOver_of_support_subset (by small) ((totalDegree_rename_le ..).trans degree)
-      subset_rfl fun _ ↦ trivial
-  exact mem_smallPolyValues_iff_exists_aeval.2 ⟨_, small, (aeval_rename ..).trans eq⟩
-
 omit basis in
 theorem exists_mul_eq_sum_trace :
     ∃ θ ∈ smallRoots (σ (s + 14)) (algebraMap k K '' S ∪ range (y ∘ e)),
@@ -232,28 +166,6 @@ theorem exists_mul_eq_sum_trace :
           (fun j ↦ smallPolyValues_subset_subring constants (factor ▸ coeff j)) f).symm
     _ = _ := (Finset.sum_subset (q.supp_subset_range low) (by simp +contextual)).trans
         (Finset.sum_range _)
-
-theorem exists_small_mem_conductor :
-    ∃ H ∈ smallPolyValues (σ (s + 22)) (algebraMap k K '' S ∪ range y), H ≠ 0 ∧
-      ∀ f ∈ polesLE k (y ∘ e) (σ s),
-        H * f ∈ smallPolyValues (σ (s + 22)) (algebraMap k K '' univ ∪ range y) := by
-  have := (finrank_le_of_adjoin_eq_top top card hy).1
-  obtain ⟨θ, small, H, H_small, H_ne, q, q_small, euler⟩ := exists_mul_eq_sum_trace top card hy
-  obtain ⟨g, g_small, g_ne, g_mem, clears : ∀ _ ∈ _, g * θ ∈ polesLE k (y ∘ e) (σ (s + 14))⟩ :=
-    exists_mul_mem_polesLE_of_mem_smallRoots (I := .univ) (fun _ : Unit ↦ fun _ ↦ small)
-      (one_mul _).le
-  have subset := range_comp_subset_range e y
-  refine ⟨H * g ^ σ (s + 16), by small, by simp [H_ne, g_ne], fun f hf ↦ ?_⟩
-  have poles (i) (le : i ≤ σ (s + 16)) :
-      g ^ σ (s + 16) * f * θ ^ i ∈ polesLE k (y ∘ e) (σ (s + 18)) := by
-    have power : g ^ σ (s + 16) * θ ^ i ∈ polesLE k (y ∘ e) (σ (s + 14) * σ (s + 16)) :=
-      pow_mul_mem_polesLE g_mem (clears · (Finset.mem_univ _))
-        (isAlgebraFiltration_polesLE.mono le (pow_mem_polesLE ()))
-    rw [mul_right_comm]
-    exact isAlgebraFiltration_polesLE.mono (by small) (isAlgebraFiltration_polesLE.mul_mem power hf)
-  rw [mul_assoc, euler]
-  exact sum_mem_smallPolyValues (by small) fun i _ ↦ mul_mem_smallPolyValues
-    (trace_mem_smallPolyValues basis (by small) (poles i i.is_le)) (by small)
 
 theorem mem_boundedFractions_of_adjoin_eq_top [Fintype τ] {U : Set k} (hU : S ⊆ U)
     (factors : factorCoeffs (σ (s + 41)) S ⊆ smallPolyValues (σ (s + 45)) U)
@@ -311,15 +223,5 @@ theorem IsSmallFamily.mem_smallFractions_of_mem_adjoin {W Y : Set K} (h : IsSmal
     rintro _ (⟨c, hc, rfl⟩ | ⟨i, rfl⟩)
     exacts [.inl ⟨c, hc, rfl⟩, .inr ⟨i, rfl⟩]
   exact map_mem_boundedFractions (algebraMap E K).injective inclusion quotient
-
-include hσ in
-theorem IsSmallFamily.hasSmallLinearRelations {W : Set K} {t : ℕ} (h : IsSmallFamily σ s S W)
-    (le : s ≤ t) :
-    HasSmallLinearRelations (σ t) (smallPolyValues (σ (t + 30)) (factorCoeffs (σ (t + 30)) S))
-      (smallPolyValues (σ t) W) := by
-  obtain ⟨_, _, parameters, few, small⟩ := h.exists_parameters
-  exact (hasSmallLinearRelations_smallRoots parameters (by small) (by small)).mono subset_rfl
-    fun _ mem ↦ mem_smallRoots_of_mem_smallPolyValues_union h.finite (by small [h.ncard_le])
-      (smallPolyValues_mono le_rfl subset_union_right mem) (by small)
 
 end Size

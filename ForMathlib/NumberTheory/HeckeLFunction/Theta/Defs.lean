@@ -40,9 +40,6 @@ def thetaConstantTerm (m : Ideal (𝓞 K)) (T : InfinityType K) (ψ : Ideal (�
 theorem thetaAverage_eq (m : Ideal (𝓞 K)) (T : InfinityType K) (ψ : Ideal (𝓞 K) →*₀ ℂ) (J : Ideal (𝓞 K)) (x : ℝ) :
     thetaAverage m T ψ J x = ∫ v in unitCube K, thetaIntegrand m T ψ J (Real.log x / Module.finrank ℚ K) v := rfl
 
-theorem harmonicPoly_mul (w : InfinitePlace K) (k : ℤ) (y z : ℂ) : harmonicPoly w k (y * z) = harmonicPoly w k y * harmonicPoly w k z := by
-  unfold harmonicPoly; split_ifs <;> simp [mul_pow]
-
 theorem harmonicPoly_mul_of_norm_eq_one (w : InfinitePlace K) (k : ℤ) (p z : ℂ) (hp : ‖p‖ = 1) (hr : w.IsReal → conj p = p) :
     harmonicPoly w k (p * z) = p ^ k * harmonicPoly w k z := by
   have hc : conj p = p⁻¹ := (Complex.inv_eq_conj hp).symm

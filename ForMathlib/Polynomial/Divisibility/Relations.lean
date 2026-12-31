@@ -2,15 +2,6 @@ import ForMathlib.Polynomial.Divisibility.Resultant
 
 open IntermediateField MvPolynomial
 
-theorem MvPolynomial.totalDegree_pderiv_lt {R σ : Type*} [CommSemiring R] {i : σ}
-    {p : MvPolynomial σ R} (hp : pderiv i p ≠ 0) : (pderiv i p).totalDegree < p.totalDegree := by
-  obtain ⟨m, hm, degree_eq⟩ := Finset.exists_mem_eq_sup _ (support_nonempty.mpr hp)
-    fun m : σ →₀ ℕ ↦ m.sum fun _ e ↦ e
-  rw [MvPolynomial.mem_support_iff, coeff_pderiv] at hm
-  have degree_le := le_totalDegree (MvPolynomial.mem_support_iff.mpr (left_ne_zero_of_mul hm))
-  rw [totalDegree, degree_eq]
-  simpa [Finsupp.sum_add_index'] using degree_le
-
 namespace MvPolynomial
 
 variable {σ R S : Type*} [CommSemiring R] [CommSemiring S] [Algebra R S]
@@ -21,13 +12,6 @@ theorem aeval_optionElim (P : MvPolynomial (Option σ) R) (x : S) (y : σ → S)
   | C r => simp
   | add P Q hP hQ => simp [hP, hQ]
   | mul_X P o hP => cases o <;> simp [hP]
-
-theorem optionEquivLeft_pderiv_none (P : MvPolynomial (Option σ) R) :
-    optionEquivLeft R σ (pderiv none P) = (optionEquivLeft R σ P).derivative := by
-  induction P using MvPolynomial.induction_on with
-  | C r => simp
-  | add P Q hP hQ => simp [hP, hQ]
-  | mul_X P o hP => cases o <;> simp [hP, mul_comm]
 
 end MvPolynomial
 
@@ -60,19 +44,5 @@ theorem aeval_eq_zero_iff_dvd {x : ι → A} {e : Option τ ≃ ι}
     rw [← Polynomial.eval_map, AlgEquiv.trans_apply, ← aeval_optionElim, renameEquiv_apply,
       aeval_rename, x_eq]
   rw [← value, (hQ.map φ).eval₂_eq_zero_iff_dvd hx ((value Q).trans root), map_dvd_iff]
-
-omit [UniqueFactorizationMonoid R] [IsDomain A] in
-theorem aeval_pderiv_ne_zero [CharZero R] {y : τ → A} (hy : AlgebraicIndependent R y) {θ : A}
-    {Q : MvPolynomial (Option τ) R} (ne : Q ≠ 0)
-    (ker : ∀ P, aeval (Option.elim · θ y) P = 0 ↔ Q ∣ P) :
-    aeval (Option.elim · θ y) (pderiv none Q) ≠ 0 := fun multiple ↦ by
-  have root := (ker Q).2 dvd_rfl
-  let e := optionEquivLeft R τ
-  have pos : 0 < (e Q).natDegree :=
-    Polynomial.natDegree_pos_of_eval₂_root (by simpa) _
-    (by rwa [aeval_optionElim, Polynomial.eval_map] at root) hy.eq_zero_of_aeval_eq_zero
-  have dvd : e Q ∣ (e Q).derivative := by
-    simpa [e, ← optionEquivLeft_pderiv_none, map_dvd_iff, ← ker]
-  exact pos.ne' (Polynomial.derivative_eq_zero.1 (Polynomial.dvd_derivative_iff.1 dvd))
 
 end AlgebraicIndependent

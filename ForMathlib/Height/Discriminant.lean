@@ -104,14 +104,4 @@ theorem log_abs_discr_le_of_generators_height_le {T : Set L} (hT : IntermediateF
     logRootDiscr_rat]
   nlinarith [(finrank ℚ L).cast_nonneg (α := ℝ)]
 
-theorem degreeDiscrError_le_of_generators_height_le {T : Set L}
-    (hT : IntermediateField.adjoin ℚ T = ⊤) {H : ℝ} (hH : 0 ≤ H)
-    (height_le : ∀ t ∈ T, absLogHeight₁ t ≤ H) {B : ℕ} (hB : 3 ≤ B) :
-    degreeDiscrError L B ≤ 3 * (finrank ℚ L ^ B * (H + 1)) := by
-  have one_le : (1 : ℝ) ≤ finrank ℚ L := mod_cast finrank_pos
-  calc degreeDiscrError L B ≤ finrank ℚ L ^ B + 2 * finrank ℚ L * (H + 1) := by
-        grw [degreeDiscrError_le, logRootDiscr_le_of_generators_height_le hT height_le,
-          logRootDiscr_rat, zero_add, sub_le_self _ zero_le_one]
-    _ ≤ _ := by nlinarith [le_self_pow₀ one_le (n := B) (by omega)]
-
 end NumberField

@@ -46,10 +46,6 @@ theorem isAlgHomOn_red : IsAlgHomOn O V.red V.ring where
   algebraMap_mem a := (algebraMap O V.ring a).2
   map_algebraMap a := V.red_of_mem (algebraMap O V.ring a).2
 
-variable {V} in
-theorem red_smul {f : K} (a : O) (hf : f ∈ V.ring) : V.red (a • f) = residue O a • V.red f :=
-  (V.isAlgHomOn_red.map_smul a hf).trans (algebraMap_smul (ResidueField O) a _).symm
-
 end ConstantReduction
 
 end Curve

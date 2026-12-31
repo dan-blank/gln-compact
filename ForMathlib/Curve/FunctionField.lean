@@ -1,4 +1,3 @@
-import ForMathlib.CommutativeAlgebra.Etale.TranscendenceDegree
 import ForMathlib.Curve.Defs
 import ForMathlib.Field.Transcendence.Basis
 later_mathlib
@@ -15,11 +14,6 @@ theorem isTranscendenceBasis_of_isAlgebraic_adjoin {x : K} (hx : Transcendental 
     algebraicIndependent_unique_type_iff.2 hx
   rwa [independent.isTranscendenceBasis_iff_isAlgebraic, Set.range_const,
     ← isAlgebraic_adjoin_iff_top]
-
-theorem IsSeparating.isTranscendenceBasis {t : K} (ht : IsSeparating k t) :
-    IsTranscendenceBasis k fun _ : Unit ↦ t :=
-  have := ht.finite
-  isTranscendenceBasis_of_isAlgebraic_adjoin ht.transcendental
 
 theorem trdeg_eq_one_of_isAlgebraic_adjoin {x : K} (hx : Transcendental k x)
     [Algebra.IsAlgebraic k⟮x⟯ K] : Algebra.trdeg k K = 1 := by
@@ -58,19 +52,6 @@ theorem IsFunctionField.of_trdeg_eq_one [PerfectField k] [Algebra.EssFiniteType 
     { transcendental := basis.1.transcendental ⟨t, Finset.mem_singleton_self t⟩
       finite := Algebra.finite_of_essFiniteType_of_isAlgebraic
       separable := separable }⟩
-
-theorem IsFunctionField.of_finiteDimensional [PerfectField k] {x : K} (hx : Transcendental k x)
-    [FiniteDimensional k⟮x⟯ K] : IsFunctionField k K :=
-  have : Algebra.EssFiniteType k K := .comp k k⟮x⟯ K
-  .of_trdeg_eq_one (trdeg_eq_one_of_isAlgebraic_adjoin hx)
-
-theorem isSeparating_of_charZero [CharZero k] [IsFunctionField k K] {f : K}
-    (hf : Transcendental k f) : IsSeparating k f where
-  transcendental := hf
-  finite := finiteDimensional_adjoin hf
-  separable :=
-    have := finiteDimensional_adjoin hf
-    Algebra.IsSeparable.of_integral k⟮f⟯ K
 
 theorem IsSeparating.inv {t : K} (ht : IsSeparating k t) : IsSeparating k t⁻¹ where
   transcendental := IsAlgebraic.inv_iff.not.mpr ht.transcendental

@@ -47,21 +47,6 @@ private theorem pair_orbitSum_torus (hϖ : IsUniformizer R ϖ) {l : Fin n → �
       sqrtCard R ^ twoRho l • hallLittlewoodLaurent (algebraMap ℂ _ q⁻¹) l x := by
   rw [pair_orbitSum, heckeOperator_sphericalVector hϖ x hl hq, sphericalVector_one hϖ, mul_one]
 
-theorem satakeTransform_doubleCoset (hϖ : IsUniformizer R ϖ) {l : Fin n → ℤ} (hl : Antitone l)
-    {q : ℂ} (hq : q = Nat.card (IsLocalRing.ResidueField R))
-    {x : Fin n → (AddMonoidAlgebra ℂ (Fin n → ℤ))ˣ}
-    (hx : ∀ i, (x i).1 = AddMonoidAlgebra.single (Pi.single i 1) 1) :
-    ∃ T : HeckeAlgebra ℂ (maximalCompact R K n),
-      ⇑T.coeff = (MulAction.orbit (maximalCompact R K n)
-        (torus ϖ l : _ ⧸ maximalCompact R K n)).indicator 1 ∧
-      satakeTransform R ϖ T =
-        sqrtCard R ^ twoRho l • hallLittlewoodLaurent (algebraMap ℂ _ q⁻¹) l x := by
-  obtain ⟨T, hT⟩ := SplitGroups.HeckeAlgebra.exists_apply_one_eq fun _ =>
-    cosetRep_orbitSum (C := ℂ) (H := maximalCompact R K n) finite_orbit (torus ϖ l)
-  refine ⟨T, ?_, ?_⟩
-  · rw [SplitGroups.HeckeAlgebra.coeff, hT, coeff_orbitSum]
-  · rw [satakeTransform_eq_pair hx, hT, pair_orbitSum_torus hϖ hl hq]
-
 theorem satake_isomorphism (hϖ : IsUniformizer R ϖ) :
     ∃ S : HeckeAlgebra ℂ (maximalCompact R K n) →ₐ[ℂ] AddMonoidAlgebra ℂ (Fin n → ℤ),
       (∀ T, S T = satakeTransform R ϖ T) ∧ Function.Injective S ∧
@@ -112,11 +97,5 @@ theorem satake_isomorphism (hϖ : IsUniformizer R ϖ) :
         rfl
       obtain ⟨T, hT⟩ := SplitGroups.HeckeAlgebra.exists_apply_one_eq this
       exact ⟨T, congrArg Φ hT⟩
-
-theorem heckeAlgebra_mul_comm (T T' : HeckeAlgebra ℂ (maximalCompact R K n)) : T * T' = T' * T := by
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible R
-  have h0 : algebraMap R K π ≠ 0 := by simpa using hπ.ne_zero
-  obtain ⟨S, -, hS, -⟩ := satake_isomorphism (n := n) (ϖ := Units.mk0 _ h0) ⟨π, hπ, rfl⟩
-  exact hS (by rw [map_mul, map_mul, mul_comm])
 
 end Science.SphericalFunctions

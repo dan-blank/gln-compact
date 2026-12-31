@@ -128,23 +128,4 @@ theorem Place.exists_sub_mul_mem_Icc (w : Place K) {l y : ℝ} {r : ℕ} (hl : l
     fun hl ↦ Int.le_of_lt_add_one (mod_cast pos hl),
     nonneg, w.le_sub_valueGroupStep (sub_mem hl (AddSubgroup.int_mul_mem k hy)) hy rest_lt⟩
 
-theorem Place.exists_forall_abs_mem_Icc (w : Place K) (μ : ℝ) {N : ℕ} (pos : 0 < N) :
-    ∃ t₀ t : K, ∀ a ≠ 0, |log (w.abs a)| ≤ μ →
-      ∃ e ≤ 2 * N, w.abs (t₀ * t ^ e * a) ∈ Set.Icc (exp (-(μ / N + w.arch))) 1 := by
-  obtain ⟨t, lt, t_le⟩ := w.exists_neg_log_abs_sub_mem_Ioc (μ / N)
-  set y := -log (w.abs t)
-  refine ⟨t.val⁻¹ ^ N, t, fun a ne le ↦ ?_⟩
-  set l := -log (w.abs a)
-  have l_lt : |l| < N * y := by grw [abs_neg, le, ← div_lt_iff₀' (by positivity), ← sub_pos.1 lt]
-  obtain ⟨⟨k, lower, upper⟩, -, nonneg : 0 ≤ l - k * y,
-    rest_le : l - k * y ≤ y - w.valueGroupStep⟩ :=
-    w.exists_sub_mul_mem_Icc (by simp [l]) (by simp [y]) l_lt
-  obtain ⟨e, he⟩ := Int.le.dest upper
-  have abs_eq : w.abs (t.val⁻¹ ^ N * t ^ e * a) = exp (-(l - k * y)) := by
-    rw [← exp_log (w.abs.pos (by simp [ne])), exp_eq_exp]
-    simp [l, y, log_mul, ne, show (N : ℝ) = k + e from mod_cast he.symm]
-    ring
-  have share : l - k * y ≤ μ / N + w.arch := by linarith
-  exact ⟨e, by omega, by grw [abs_eq, share], by grw [abs_eq, ← nonneg, neg_zero, exp_zero]⟩
-
 end NumberField

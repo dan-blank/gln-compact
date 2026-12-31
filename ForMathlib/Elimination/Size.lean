@@ -75,14 +75,6 @@ theorem HasSmallRelation.not_algebraicIndependent {A : Type*} [CommRing A] [Alge
   obtain ⟨P, ne, -, root⟩ := hx.exists_totalDegree_le hS
   exact fun independent => ne (independent.eq_zero_of_aeval_eq_zero P root)
 
-theorem exceptional_map_iff {φ : R →+* R'} (hφ : Function.Injective φ) {x : ι → R} :
-    Exceptional g (φ ∘ x) ↔ Exceptional g x := by
-  simp only [Exceptional, ← φ.map_aeval_int, map_eq_zero_iff φ hφ]
-
-theorem not_exceptional_of_algebraicIndependent {A : Type*} [CommRing A] [Algebra A R] [CharZero R]
-    {x : ι → R} (hx : AlgebraicIndependent A x) : ¬ Exceptional g x := fun h =>
-  (hasSmallRelation_empty_iff_exceptional.mpr h).not_algebraicIndependent (Set.empty_subset _) hx
-
 theorem hasSmallRelation_iff_exists_aeval_eq_zero {k A τ : Type*} [Field k] {S : Set k} [CommRing A]
     [Nontrivial A] [Algebra k A] {t : τ → A} : HasSmallRelation g (algebraMap k A '' S) t ↔
       ∃ P ∈ smallPolysOver g S τ, P ≠ 0 ∧ aeval t P = 0 :=
@@ -100,20 +92,6 @@ theorem smallRoots_mono (hg : g ≤ g') (hS : S ⊆ T) : smallRoots g S ⊆ smal
 
 theorem mem_smallRoots_of_le (ha : a ∈ smallRoots (σ s) S) (hst : s ≤ t) : a ∈ smallRoots (σ t) S :=
   smallRoots_mono (σ.mono hst) Subset.rfl ha
-
-theorem smallRoots_smallPolyValues_subset :
-    smallRoots g (smallPolyValues g' S) ⊆ smallRoots (g * (g' + 2)) S := by
-  rintro a ⟨P, hP, ne, root⟩
-  refine ⟨P, smallPolyValues_smallPolyValues_subset
-    (smallPolyValues_mono le_rfl (insert_subset ?_ ?_) hP), ne, root⟩
-  · exact mem_smallPolyValues_self (by omega) (mem_insert ..)
-  · exact (image_smallPolyValues Polynomial.C).le.trans
-      (smallPolyValues_mono g'.le_succ (subset_insert ..))
-
-theorem mem_smallRoots_of_subset_smallPolyValues (ha : a ∈ smallRoots (σ s) T)
-    (hT : T ⊆ smallPolyValues (σ s) S) : a ∈ smallRoots (σ (s + 2)) S :=
-  smallRoots_mono (GrowthScale.mul_le (σ.mono s.le_succ) (GrowthScale.add_le le_rfl (σ.two_le s)))
-    Subset.rfl (smallRoots_smallPolyValues_subset (smallRoots_mono le_rfl hT ha))
 
 theorem mem_smallRoots_iff_hasSmallRelation :
     a ∈ smallRoots g S ↔ HasSmallRelation g S fun _ : Unit => a := by
@@ -141,11 +119,6 @@ theorem map_mem_smallRoots_iff {φ : R →+* R'} (hφ : Function.Injective φ) :
     φ a ∈ smallRoots g (φ '' S) ↔ a ∈ smallRoots g S := by
   simp only [mem_smallRoots_iff_hasSmallRelation]
   exact hasSmallRelation_map_iff hφ (x := fun _ => a)
-
-theorem algebraMap_mem_smallRoots {k : Type*} [CommRing k] [Algebra k R] [FaithfulSMul k R] {c : k}
-    (hc : c ∈ smallRoots g ∅) : algebraMap k R c ∈ smallRoots g S :=
-  smallRoots_mono le_rfl
-    (by simp) ((map_mem_smallRoots_iff (FaithfulSMul.algebraMap_injective k R)).2 hc)
 
 theorem zero_mem_smallRoots [Nontrivial R] : (0 : R) ∈ smallRoots (σ s) S :=
   ⟨Polynomial.X, mem_smallPolyValues_of_mem (mem_insert _ _), Polynomial.X_ne_zero, by simp⟩
@@ -176,16 +149,6 @@ theorem mem_smallRoots_succ_of_mem_smallPolyValues [Nontrivial R]
 theorem mem_smallRoots_of_mem [Nontrivial R] (ha : a ∈ S) : a ∈ smallRoots (σ s) S :=
   smallRoots_mono (σ.two_le s) Subset.rfl
     (mem_smallRoots_succ_of_mem_smallPolyValues (mem_smallPolyValues_self le_rfl ha))
-
-theorem one_mem_smallRoots [Nontrivial R] : (1 : R) ∈ smallRoots (σ s) S :=
-  smallRoots_mono (σ.two_le s) Subset.rfl
-    (mem_smallRoots_succ_of_mem_smallPolyValues (g := 1) one_mem_smallPolyValues)
-
-theorem mem_smallRoots_of_pow_eq_one [Nontrivial R] {n : ℕ} (pos : 0 < n) (hn : n ≤ σ s)
-    (ha : a ^ n = 1) : a ∈ smallRoots (σ (s + 2)) S := by
-  refine mem_smallRoots_of_pow_mem_boundedFractions (g := 0) ?_ pos
-    (by simpa using hn.trans (σ.mono le_self_add))
-  simpa [ha] using mem_boundedFractions_of_mem_smallPolyValues one_mem_smallPolyValues
 
 theorem mem_smallRoots_of_mem_boundedFractions (ha : a ∈ boundedFractions (σ s) S) :
     a ∈ smallRoots (σ (s + 1)) S :=
@@ -237,23 +200,6 @@ theorem exists_mul_mem_smallPolyValues_of_mem_boundedFractions [IsDomain R] [Fin
     (σ.le_size_of_level_le (GrowthScale.mul_le card le_rfl) (s + 1).le_succ) subset_rfl
   exact ⟨c, le hc, nonZeroDivisors.ne_zero regular, fun i ↦ le (clears i (Finset.mem_univ i))⟩
 
-theorem mem_boundedFractions_range {w : ι → R} : a ∈ boundedFractions g (range w) ↔ ∃ p q :
-    MvPolynomial ι ℤ,
-    PolySizeLE g p ∧ PolySizeLE g q ∧ aeval w q ≠ 0 ∧ aeval w q * a = aeval w p := by
-  simp only [boundedFractions, mem_ofPred, mem_smallPolyValues_range, exists_exists_and_eq_and,
-    exists_and_left]
-
-theorem IsAlgebraicOfSize.mem_smallRoots [CharZero R] {y : ι → R} (ha : IsAlgebraicOfSize g y a)
-    (hy : ¬ Exceptional g y) : a ∈ smallRoots g (range y) := by
-  simpa [hasSmallRelation_empty_iff_exceptional,
-    hy] using (hasSmallRelation_empty_iff_exceptional.2 ha).or_mem_smallRoots_of_optionElim
-
-theorem Exceptional.mem_smallRoots [CharZero R] {a : R} (ha : Exceptional g ![a]) :
-    a ∈ smallRoots g ∅ := by
-  rw [← hasSmallRelation_empty_iff_exceptional, ← Matrix.const_fin1_eq a] at ha
-  exact mem_smallRoots_iff_hasSmallRelation.2
-    (.of_comp (e := fun _ : Fin 1 => ()) ha (Function.injective_of_subsingleton _))
-
 theorem HasSmallRelation.of_mem_smallRoots {x : τ → R} {i : τ}
     (hi : x i ∈ smallRoots g (S ∪ x '' {i}ᶜ)) :
     HasSmallRelation g S x := by
@@ -265,64 +211,10 @@ theorem HasSmallRelation.of_mem_smallRoots {x : τ → R} {i : τ}
   exact relation.of_comp
     (Subtype.val_injective.sumElim (Function.injective_of_subsingleton _) fun j _ ↦ j.2)
 
-theorem isAlgebraicOfSize_of_mem_smallRoots [CharZero R] {y : ι → R}
-    (ha : a ∈ smallRoots g (range y)) :
-    IsAlgebraicOfSize g y a := by
-  refine hasSmallRelation_empty_iff_exceptional.1
-    (.of_mem_smallRoots (i := none) (smallRoots_mono le_rfl ?_ ha))
-  exact range_subset_iff.2 fun i => .inr ⟨some i, by simp, rfl⟩
-
 theorem isAlgebraic_of_mem_smallRoots {A : Subring R} (hS : S ⊆ A) (ha : a ∈ smallRoots g S) :
     IsAlgebraic A a := by
   have dep := (mem_smallRoots_iff_hasSmallRelation.1 ha).not_algebraicIndependent (A := A)
     fun c hc => ⟨⟨c, hS hc⟩, rfl⟩
   rwa [algebraicIndependent_unique_type_iff, Transcendental, not_not] at dep
-
-theorem exists_mem_smallRoots (ha : IsAlgebraic (Subring.closure S) a) :
-    ∃ g, a ∈ smallRoots g S := by
-  obtain ⟨P, ne, root⟩ := ha
-  choose size mem using fun c : Subring.closure S => exists_mem_smallPolyValues_of_mem_closure c.2
-  obtain ⟨g, hg⟩ : ∃ g, ∀ i, size (P.coeff i) ≤ g := by
-    simpa [bddAbove_def] using (P.finite_range_coeff.image size).bddAbove
-  let Q := P.map (Subring.closure S).subtype
-  have coeff (i) : Q.coeff i ∈ smallPolyValues g S := by
-    simpa [Q] using smallPolyValues_mono (hg i) Subset.rfl (mem (P.coeff i))
-  have Q_ne : Q ≠ 0 := (Polynomial.map_ne_zero_iff Subtype.val_injective).2 ne
-  have Q_root : Q.IsRoot a := (Polynomial.eval_map _ a).trans root
-  exact ⟨g + 2 * Q.natDegree, Q, polynomial_mem_smallPolyValues_of_coeff le_rfl coeff, Q_ne, Q_root⟩
-
-theorem eventually_mem_smallRoots {K : Type*} [Field K] [CharZero K] {S : Set K} {a : K}
-    (ha : IsAlgebraic (IntermediateField.adjoin ℚ S) a) :
-    ∀ᶠ g in Filter.atTop, a ∈ smallRoots g S := by
-  have := IsLocalization.isAlgebraic ℚ (nonZeroDivisors ℤ)
-  replace ha := (IntermediateField.isAlgebraic_adjoin_iff.1 ha).adjoin_restrictScalars ℤ
-  rw [Algebra.adjoin_int] at ha
-  obtain ⟨g, hg⟩ := exists_mem_smallRoots (S := S) ha
-  exact Filter.eventually_atTop.2 ⟨g, fun _ le => smallRoots_mono le subset_rfl hg⟩
-
-theorem ncard_smallRoots_le_mul [IsDomain R] (hS : S.Finite) : (smallRoots g S).Finite ∧
-    (smallRoots g S).ncard ≤
-      (smallPolyValues g (insert Polynomial.X (Polynomial.C '' S))).ncard * g := by
-  classical
-  obtain ⟨finite, -⟩ :=
-    ncard_smallPolyValues_le (g := g) ((hS.image Polynomial.C).insert Polynomial.X)
-  have few_roots (P) (hP : P ∈ finite.toFinset) : P.roots.toFinset.card ≤ g := by
-    grw [Multiset.toFinset_card_le, P.card_roots',
-      natDegree_le_of_mem_smallPolyValues (finite.mem_toFinset.1 hP)]
-  have subset : smallRoots g S ⊆ finite.toFinset.biUnion fun P => P.roots.toFinset :=
-    fun a ⟨P, hP, root⟩ => Finset.mem_biUnion.2 ⟨P, by simpa using hP, by simpa using root⟩
-  refine ⟨(Finset.finite_toSet _).subset subset, (ncard_le_ncard subset).trans ?_⟩
-  grw [ncard_coe_finset, Finset.card_biUnion_le_card_mul _ _ _ few_roots,
-    ncard_eq_toFinset_card _ finite]
-
-theorem ncard_smallRoots_le [IsDomain R] (hS : S.Finite) (card : S.ncard ≤ σ.dim s) :
-    (smallRoots (σ s) S).Finite ∧ (smallRoots (σ s) S).ncard ≤ 2 ^ σ (s + 4) := by
-  have few_generators : (insert Polynomial.X (Polynomial.C '' S)).ncard ≤ σ.dim (s + 1) :=
-    (ncard_insert_le _ _).trans <| GrowthScale.add_le_dim ((ncard_image_le hS).trans card)
-      (GrowthScale.le_dim_of_le_add_two (by omega))
-  obtain ⟨finite, count⟩ := ncard_smallRoots_le_mul (g := σ s) hS
-  exact ⟨finite, count.trans <| GrowthScale.mul_le_two_pow
-    (ncard_smallPolyValues_le_two_pow ((hS.image _).insert _) few_generators)
-    (GrowthScale.le_two_pow_of_le (σ.mono le_self_add))⟩
 
 end Size

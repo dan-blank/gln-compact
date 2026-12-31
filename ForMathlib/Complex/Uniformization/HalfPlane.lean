@@ -92,23 +92,6 @@ theorem MDifferentiable.exists_comp_cayley (hf : MDiff f) (w : ℍ) :
   refine ⟨(f ∘ ofComplex) ∘ g, ?_, funext (by simp [inverse])⟩
   exact (UpperHalfPlane.mdifferentiable_iff.1 hf).comp hg fun _ ↦ w.im_inverse_cayley_pos
 
-section Extremal
-
-variable {S : Type} [TopologicalSpace S] [ChartedSpace ℂ S] {p q : S} {F L : S → ℍ}
-
-variable (p F) in
-structure IsExtremalAt : Prop where
-  mdifferentiable : MDiff F
-  eq_of_apply_eq {x : S} : F x = F p → x = p
-  exists_eq_mul {L : S → ℍ} : MDiff L →
-    ∃ k : S → ℂ, MDiff k ∧ ∀ x, ‖k x‖ ≤ 1 ∧ (L p).cayley (L x) = k x * (F p).cayley (F x)
-
-end Extremal
-
-namespace Complex
-
-end Complex
-
 namespace UpperHalfPlane
 
 variable {z w : ℍ}

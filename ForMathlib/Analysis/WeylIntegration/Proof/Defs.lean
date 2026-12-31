@@ -1,5 +1,5 @@
 import ForMathlib.Analysis.WeylIntegration.Defs
-import ForMathlib.LinearAlgebra.CayleyTransform.Defs
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 open MeasureTheory ProbabilityTheory Matrix
 open scoped ENNReal NNReal Real Nat ComplexConjugate
@@ -79,58 +79,5 @@ def hermHomeo : Coords n ≃ₜ Herm n where
   right_inv := fun H => Subtype.ext (toMat_ofMat (Herm.isHermitian H))
   continuous_toFun := Continuous.subtype_mk toMat.continuous _
   continuous_invFun := ofMat.continuous.comp continuous_subtype_val
-
-def cayleyMat (H : Mat n) : Mat n := SymmetricSpaces.cayley (Complex.I • H)
-
-def cayleyInvMat (U : Mat n) : Mat n := Complex.I • ((1 - U) * (1 + U)⁻¹)
-
-private theorem star_one_sub (H : Herm n) :
-    star (1 - Complex.I • (H : Mat n)) = 1 + Complex.I • (H : Mat n) := by
-  have h : star (H : Mat n) = H := H.2
-  simp [star_smul, h]
-
-private theorem star_one_add (H : Herm n) :
-    star (1 + Complex.I • (H : Mat n)) = 1 - Complex.I • (H : Mat n) := by
-  rw [← star_one_sub, star_star]
-
-private theorem one_add_mul_one_sub (H : Mat n) :
-    (1 + Complex.I • H) * (1 - Complex.I • H) = 1 + H * H := by
-  simp [add_mul, mul_sub, smul_smul]
-  abel
-
-private theorem one_sub_mul_one_add (H : Mat n) :
-    (1 - Complex.I • H) * (1 + Complex.I • H) = 1 + H * H := by
-  simp [sub_mul, mul_add, smul_smul, smul_sub]
-  abel
-
-open scoped ComplexOrder in
-private theorem det_one_add_sq_ne_zero (H : Herm n) : (1 + (H : Mat n) * H).det ≠ 0 := by
-  have h : (H : Mat n)ᴴ = H := H.2
-  have h1 : ((H : Mat n) * H).PosSemidef := by
-    simpa [h] using posSemidef_conjTranspose_mul_self (H : Mat n)
-  have h2 := (PosDef.one.add_posSemidef h1).isUnit
-  exact ((isUnit_iff_isUnit_det _).1 h2).ne_zero
-
-theorem det_one_sub_ne_zero (H : Herm n) : (1 - Complex.I • (H : Mat n)).det ≠ 0 := by
-  have h := det_one_add_sq_ne_zero H
-  rw [← one_add_mul_one_sub, det_mul] at h
-  exact right_ne_zero_of_mul h
-
-theorem det_one_add_ne_zero (H : Herm n) : (1 + Complex.I • (H : Mat n)).det ≠ 0 := by
-  have h := det_one_add_sq_ne_zero H
-  rw [← one_add_mul_one_sub, det_mul] at h
-  exact left_ne_zero_of_mul h
-
-private theorem cayleyMat_mem (H : Herm n) : cayleyMat (H : Mat n) ∈ unitaryGroup (Fin n) ℂ := by
-  rw [mem_unitaryGroup_iff']
-  have hB := (det_one_sub_ne_zero H).isUnit
-  have hA := (det_one_add_ne_zero H).isUnit
-  have hs : star (1 - Complex.I • (H : Mat n))⁻¹ = (1 + Complex.I • (H : Mat n))⁻¹ := by
-    rw [star_eq_conjTranspose, conjTranspose_nonsing_inv, ← star_eq_conjTranspose, star_one_sub]
-  unfold cayleyMat SymmetricSpaces.cayley
-  rw [star_mul, hs, star_one_add, mul_assoc, ← mul_assoc (1 - _), one_sub_mul_one_add,
-    ← one_add_mul_one_sub, mul_assoc, mul_nonsing_inv _ hB, mul_one, nonsing_inv_mul _ hA]
-
-def cayley (H : Herm n) : unitaryGroup (Fin n) ℂ := ⟨cayleyMat (H : Mat n), cayleyMat_mem H⟩
 
 end Science.WeylIntegration

@@ -41,21 +41,4 @@ theorem Submodule.exists_isEchelonBasis [Finite ι] (V : Submodule L (ι → L))
   obtain ⟨m, e, π, echelon, -⟩ := (⊤ : ValuationSubring L).exists_isEchelonBasis_integral V
   exact ⟨m, e, π, echelon⟩
 
-namespace Submodule.IsEchelonBasis
-
-variable {V : Submodule L (ι → L)} {e : Fin m → ι → L} {π : Fin m → ι} (h : V.IsEchelonBasis e π)
-include h
-
-theorem linearIndependent : LinearIndependent L e :=
-  Fintype.linearIndependent_iff.2 fun c hc s ↦ by simpa [h.pivot] using congrFun hc (π s)
-
-theorem span_eq : span L (range e) = V :=
-  span_eq_of_le V (range_subset_iff.2 h.mem) fun v hv ↦
-    (mem_span_range_iff_exists_fun L).2 ⟨_, (h.eq_sum v hv).symm⟩
-
-theorem finrank_eq : finrank L V = m := by
-  rw [← h.span_eq, finrank_span_eq_card h.linearIndependent, Fintype.card_fin]
-
-end Submodule.IsEchelonBasis
-
 end Echelon

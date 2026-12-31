@@ -101,20 +101,6 @@ theorem sum_perm_fix_left {N : Type*} [AddCommMonoid N] (p : Fin (n + 1))
   refine Prod.ext rfl (Equiv.ext fun i => ?_)
   simpa using DFunLike.congr_fun h (p.succAbove i)
 
-theorem sum_perm_fix_right {N : Type*} [AddCommMonoid N] (q : Fin (n + 1))
-    (F : Equiv.Perm (Fin (n + 1)) → N) : ∑ w, F w = ∑ p, ∑ σ, F (insertPerm p q σ) := by
-  rw [← Fintype.sum_prod_type']
-  symm
-  refine Fintype.sum_bijective (fun x => insertPerm x.1 q x.2) ?_ _ _ fun _ => rfl
-  rw [Fintype.bijective_iff_injective_and_card]
-  refine ⟨fun ⟨p, σ⟩ ⟨p', σ'⟩ h => ?_, by simp [Fintype.card_perm, Nat.factorial_succ]⟩
-  have h₁ : p = p' := by
-    apply (insertPerm p q σ).injective
-    rw [insertPerm_same, show insertPerm p q σ = insertPerm p' q σ' from h, insertPerm_same]
-  subst h₁
-  refine Prod.ext rfl (Equiv.ext fun i => ?_)
-  simpa using DFunLike.congr_fun h (p.succAbove i)
-
 theorem prod_pairs_succAbove (p : Fin (n + 1)) (g : Fin (n + 1) → Fin (n + 1) → M) :
     ∏ i, ∏ j ∈ Ioi i, g i j =
       (∏ i : Fin n, if p.succAbove i < p then g (p.succAbove i) p else g p (p.succAbove i)) *

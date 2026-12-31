@@ -74,12 +74,4 @@ theorem mem_span_small_ker_of_map_eq_zero (card : (b.repr x).support.card ≤ n 
     (by rwa [← image_eq_range]) ((add_mem_cancel_left (le_ker hr)).1 zero)
   rwa [z_zero, add_zero]
 
-theorem mem_span [Fintype ι] {v : ι → A} (card : Fintype.card ι ≤ n + 1) (hv : ∀ i, v i ∈ V)
-    {x : ι → k} (hx : ∑ i, x i • v i = 0) :
-    x ∈ span k {c : ι → k | (∀ i, c i ∈ U) ∧ ∑ i, c i • v i = 0} :=
-  span_mono (fun _ ↦ And.imp_right And.right) <|
-    rel.mem_span_small_ker_of_map_eq_zero (Pi.basisFun k ι)
-    (Fintype.linearCombination k v) ((Finset.card_le_univ _).trans card)
-    (fun i _ ↦ by classical simpa using hv i) hx
-
 end HasSmallLinearRelations

@@ -25,17 +25,6 @@ variable (K L) in
   exact (hasFiniteSupport_ramificationIdx_sub_one K L).mul_left _
 
 variable (K L) in
-theorem placeAverage_valueGroupStep_under_sub_le :
-    placeAverage (fun w : Place L ↦
-    (w.under K).valueGroupStep - w.valueGroupStep) ≤ logRootDiscr L - logRootDiscr K := by
-  rw [← placeAverage_differentSize]
-  refine placeAverage_mono (Place.rec (by simp) fun w ↦ ?_)
-  rw [Place.valueGroupStep_under, ← sub_one_mul, Place.differentSize, Place.divisorSize]
-  exact mul_le_mul_of_nonneg_right
-    (sub_le_iff_le_add.2 (mod_cast w.ramificationIdx_le_differentExponent_add_one))
-      (Place.valueGroupStep_nonneg _)
-
-variable (K L) in
 theorem logRootDiscr_le_add_primeAverage : logRootDiscr L ≤ logRootDiscr K +
     primeAverage (fun w : HeightOneSpectrum (𝓞 L) ↦ (w.asIdeal.ramificationIdx (𝓞 K) : ℝ) - 1) +
       6 * finrank K L := by
@@ -90,13 +79,6 @@ def IsUnramifiedOutside (N : ℕ) : Prop := ∀ p : ℕ, p.Prime → (p : ℤ) �
 
 variable {N : ℕ}
 
-theorem isUnramifiedOutside_of_dvd (dvd : (discr K).natAbs ∣ N) : IsUnramifiedOutside K N :=
-  fun _ _ dvd_discr ↦ (Int.natCast_dvd.1 dvd_discr).trans dvd
-
-theorem IsUnramifiedOutside.radical (h : IsUnramifiedOutside K N) (hN : N ≠ 0) :
-    IsUnramifiedOutside K (UniqueFactorizationMonoid.radical N) :=
-  fun p hp dvd ↦ (UniqueFactorizationMonoid.dvd_radical_iff_of_irreducible hp hN).2 (h p hp dvd)
-
 theorem isUnramifiedOutside_iff : IsUnramifiedOutside K N ↔
     ∀ v : HeightOneSpectrum (𝓞 K), ¬v.residueChar ∣ N → v.asIdeal.ramificationIdx ℤ = 1 := by
   constructor
@@ -120,13 +102,5 @@ theorem IsUnramifiedOutside.logRootDiscr_le (h : IsUnramifiedOutside K N) (hN : 
       v.asIdeal.ramificationIdx (𝓞 ℚ) = 1 :=
     v.ramificationIdx_ringOfIntegers_rat.trans (isUnramifiedOutside_iff.1 h v not_dvd)
   simpa using logRootDiscr_le_of_unramified_of_not_dvd Set.finite_empty hN fun v _ ↦ unramified v
-
-theorem IsUnramifiedOutside.natAbs_discr_le (h : IsUnramifiedOutside K N) (hN : N ≠ 0) :
-    (discr K).natAbs ≤ (N * 3 ^ (6 * finrank ℚ K)) ^ finrank ℚ K := by
-  have log_le : log |(discr K : ℝ)| ≤ log ((N * 3 ^ (6 * finrank ℚ K)) ^ finrank ℚ K) := by
-    grw [← finrank_mul_logRootDiscr, h.logRootDiscr_le hN, ← exp_one_lt_three]
-    simp [log_mul, hN]
-  rw [← Nat.cast_le (α := ℝ)]
-  simpa using (log_le_log_iff (by simp [discr_ne_zero]) (by positivity)).1 log_le
 
 end NumberField

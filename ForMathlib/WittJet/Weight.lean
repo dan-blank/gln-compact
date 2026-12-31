@@ -170,10 +170,6 @@ theorem eval₂_mem_of_mem_weightLE [PartialOrder M] (mono : Monotone 𝒜) (hφ
 
 variable [Algebra R A] (ℬ : M → Submodule R A) [SetLike.GradedMonoid ℬ]
 
-theorem IsWeightedHomogeneous.aeval_mem (hf : f.IsWeightedHomogeneous w c)
-    (hx : ∀ v, x v ∈ ℬ (w v)) : aeval x f ∈ ℬ c :=
-  hf.eval₂_mem ℬ (SetLike.algebraMap_mem_graded ℬ) hx
-
 theorem aeval_mem_of_mem_weightLE [PartialOrder M] (mono : Monotone ℬ) (hx : ∀ v, x v ∈ ℬ (w v))
     (hf : f ∈ weightLE R w c) : aeval x f ∈ ℬ c :=
   eval₂_mem_of_mem_weightLE ℬ mono (SetLike.algebraMap_mem_graded ℬ) hx hf

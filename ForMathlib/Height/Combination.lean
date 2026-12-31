@@ -135,12 +135,6 @@ theorem affineLogHeight_powers_le (x : K) {n : ι → ℕ} (hn : ∀ i, n i ≤ 
   simpa [absLogHeight₁_eq_affineLogHeight] using MvPolynomial.affineLogHeight_monomial_le
     (a := fun i ↦ .single (0 : Fin 1) (n i)) (by simpa using hn) fun _ ↦ x
 
-theorem absLogHeight_prod_pow_le [Fintype α] (x : α → K) {n : ι → α → ℕ} (hn : ∀ i a, n i a ≤ D) :
-    absLogHeight (fun i ↦ ∏ a, x a ^ n i a) ≤ D * ∑ a, absLogHeight₁ (x a) := by
-  grw [absLogHeight_prod_le_sum, Finset.mul_sum]
-  gcongr with a
-  grw [absLogHeight_le_affineLogHeight, affineLogHeight_powers_le (x a) (hn · a)]
-
 end Veronese
 
 section Sums
@@ -164,13 +158,6 @@ theorem absLogHeight_sum_le (z : κ × α → K) :
         simp only [← Finset.mul_sum, absLogHeight_const_mul _ hc]
     _ ≤ _ := by
         grw [absLogHeight_le_affineLogHeight, affineLogHeight_sum_le fun p ↦ c * z p, scaled_le]
-
-theorem absLogHeight_mulVec_le (A : Matrix κ α K) (x : α → K) :
-    absLogHeight (A.mulVec x) ≤
-      log (Fintype.card α) + absLogHeight (fun p : κ × α ↦ A p.1 p.2) + absLogHeight x := by
-  refine (absLogHeight_sum_le fun p : κ × α ↦ A p.1 p.2 * x p.2).trans ?_
-  grw [absLogHeight_mul_le, absLogHeight_comp_le Prod.snd x]
-  linarith
 
 theorem absLogHeight₁_sum_le_affineLogHeight (x : α → K) :
     absLogHeight₁ (∑ a, x a) ≤ affineLogHeight x + log (Fintype.card α) := by

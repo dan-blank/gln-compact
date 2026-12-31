@@ -70,10 +70,6 @@ theorem ker_constantCoeff [Finite σ] :
   obtain ⟨g, eq, -⟩ := f.exists_eq_C_add_sum_mul_X
   exact Ideal.mem_span_range_iff_exists_fun.2 ⟨g, by simpa [zero] using eq.symm⟩
 
-theorem mem_idealOfVars_iff [Finite σ] {f : MvPowerSeries σ A} :
-    f ∈ idealOfVars σ A ↔ constantCoeff f = 0 := by
-  rw [← ker_constantCoeff, RingHom.mem_ker]
-
 theorem mem_idealOfVars_pow_iff [Finite σ] {f : MvPowerSeries σ A} :
     f ∈ idealOfVars σ A ^ n ↔ ∀ α : σ →₀ ℕ, α.degree < n → coeff α f = 0 := by
   rw [← ker_constantCoeff, RingHom.ker, mem_comap_constantCoeff_pow_iff]
@@ -82,55 +78,10 @@ theorem mem_idealOfVars_pow_iff [Finite σ] {f : MvPowerSeries σ A} :
   · simp [lt, Ideal.bot_pow (Nat.sub_ne_zero_of_lt lt)]
   · simp [ge]
 
-theorem mem_idealOfVars_pow_iff_le_order [Finite σ] {f : MvPowerSeries σ A} :
-    f ∈ idealOfVars σ A ^ n ↔ n ≤ f.order :=
-  mem_idealOfVars_pow_iff.trans
-    ⟨nat_le_order, fun le _ lt ↦ coeff_of_lt_order ((Nat.cast_lt.2 lt).trans_le le)⟩
-
 instance isAdicComplete_ker_constantCoeff [Finite σ] :
     IsAdicComplete (RingHom.ker (constantCoeff (σ := σ) (R := A))) (MvPowerSeries σ A) := by
   rw [ker_constantCoeff]
   infer_instance
-
-theorem sub_truncTotal_mem_idealOfVars_pow [Finite σ] (f : MvPowerSeries σ A) (n : ℕ) :
-    f - truncTotal n f ∈ idealOfVars σ A ^ n :=
-  mem_idealOfVars_pow_iff.2 fun α lt ↦ by simp [coeff_truncTotal _ lt]
-
-theorem addMonoidHom_eq_zero_of_map_C_of_map_mul_X [Finite σ] {B : Type*} [CommRing B] {I : Ideal B}
-    [IsHausdorff I B]
-    (E : MvPowerSeries σ A →+ B) {b : σ → B} (mem : ∀ s, b s ∈ I) (map_C : ∀ c, E (C c) = 0)
-    (map_mul_X : ∀ g s, E (g * X s) = E g * b s) (f : MvPowerSeries σ A) : E f = 0 := by
-  cases nonempty_fintype σ
-  refine IsHausdorff.haus' (I := I) _ fun n ↦ ?_
-  rw [SModEq.zero, smul_eq_mul, Ideal.mul_top]
-  induction n generalizing f with
-  | zero => simp
-  | succ n ih =>
-    obtain ⟨g, eq, -⟩ := f.exists_eq_C_add_sum_mul_X
-    have expand : E f = ∑ s, E (g s) * b s := by simpa [map_C, map_mul_X] using congr(E $eq)
-    rw [expand, pow_succ]
-    exact sum_mem fun s _ ↦ Ideal.mul_mem_mul (ih (g s)) (mem s)
-
-theorem ringHom_ext_of_isHausdorff [Finite σ] {B : Type*} [CommRing B] {I : Ideal B}
-    [IsHausdorff I B] {f g : MvPowerSeries σ A →+* B} (map_C : f.comp C = g.comp C)
-    (map_X : ∀ i, f (X i) = g (X i)) (mem : ∀ i, f (X i) ∈ I) : f = g :=
-  RingHom.ext fun x ↦ sub_eq_zero.1 <|
-    addMonoidHom_eq_zero_of_map_C_of_map_mul_X (f.toAddMonoidHom - g.toAddMonoidHom) mem
-      (fun c ↦ sub_eq_zero.2 congr($map_C c)) (by simp [map_X, sub_mul]) x
-
-theorem derivation_map_eq_sum_pderiv [Fintype σ] {K B : Type*} [CommRing K] [CommRing B]
-    [Algebra K B] {I : Ideal B} [IsHausdorff I B] (ψ : MvPowerSeries σ A →+* B)
-    (mem : ∀ s, ψ (X s) ∈ I) (d : Derivation K B B) (hd : ∀ c, d (ψ (C c)) = 0)
-    (f : MvPowerSeries σ A) : d (ψ f) = ∑ s, d (ψ (X s)) * ψ (CompatibilityTheory.MvPowerSeries.pderiv _ s f) := by
-  classical
-  let E : MvPowerSeries σ A →+ B :=
-    .mk' (fun f ↦ d (ψ f) - ∑ s, d (ψ (X s)) * ψ (CompatibilityTheory.MvPowerSeries.pderiv _ s f)) fun f g ↦ by
-      simp [mul_add, Finset.sum_add_distrib, add_sub_add_comm]
-  refine sub_eq_zero.1
-    (addMonoidHom_eq_zero_of_map_C_of_map_mul_X E mem (fun c ↦ by simp [E, hd]) (fun g s ↦ ?_) f)
-  simp [E, pderiv_X, Pi.single_apply, apply_ite ψ, mul_add, Finset.sum_add_distrib,
-    mul_left_comm (d _), ← Finset.mul_sum]
-  ring
 
 theorem mem_idealOfVars_pow_succ_iff_pderiv_mem [Finite σ] [IsAddTorsionFree A]
     {f : MvPowerSeries σ A} :

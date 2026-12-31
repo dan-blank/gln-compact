@@ -4,23 +4,6 @@ open Matrix Module
 
 variable {K L ι κ : Type*} [Field K]
 
-section Components
-
-variable [CommRing L] [Algebra K L] [Fintype ι]
-
-theorem Matrix.comp_map_mulVec (A : Matrix κ ι K) (φ : L →ₗ[K] K) (w : ι → L) :
-    φ ∘ (A.map (algebraMap K L) *ᵥ w) = A *ᵥ φ ∘ w := by
-  simp [funext_iff, mulVec, dotProduct, ← Algebra.smul_def]
-
-theorem Matrix.map_mulVec_eq_zero_iff_forall_comp {A : Matrix κ ι K} {w : ι → L} :
-    (A.map (algebraMap K L)).mulVec w = 0 ↔ ∀ φ : L →ₗ[K] K, A.mulVec (φ ∘ w) = 0 := by
-  simp only [← comp_map_mulVec, funext_iff, Function.comp_apply,
-    Pi.zero_apply]
-  rw [forall_comm]
-  exact forall_congr' fun k ↦ (forall_dual_apply_eq_zero_iff K _).symm
-
-end Components
-
 namespace Submodule
 
 theorem comp_mem_span_image {R S κ : Type*} [Semiring R] [Semiring S] (f : R →+* S)
@@ -54,31 +37,11 @@ theorem piBaseChange_span (S : Set (ι → K)) :
 @[simp] theorem piBaseChange_bot : (⊥ : Submodule K (ι → K)).piBaseChange L = ⊥ := by
   simpa using piBaseChange_span (L := L) (∅ : Set (ι → K))
 
-variable (L) in
-theorem piBaseChange_map [Fintype ι] (V : Submodule K (ι → K)) (A : Matrix κ ι K) :
-    (V.map A.mulVecLin).piBaseChange L =
-      (V.piBaseChange L).map (A.map (algebraMap K L)).mulVecLin := by
-  simp only [piBaseChange, map_span, map_coe, Set.image_image, mulVecLin_apply]
-  congr 2 with v i
-  exact (algebraMap K L).map_mulVec A v i
-
 theorem comp_mem_of_mem_piBaseChange (hw : w ∈ V.piBaseChange L) (φ : L →ₗ[K] K) : φ ∘ w ∈ V := by
   obtain ⟨s, hs, c, rfl⟩ := (mem_span_image_iff_exists_fun L).1 hw
   convert V.sum_mem (t := .univ) fun (v : s) _ ↦ V.smul_mem (φ (c v)) (hs v.2)
   ext i
   simp [mul_comm (c _), mul_comm (φ _), ← Algebra.smul_def]
-
-theorem algebraMap_comp_mem_piBaseChange_iff [Nontrivial L] {v : ι → K} :
-    algebraMap K L ∘ v ∈ V.piBaseChange L ↔ v ∈ V := by
-  refine ⟨fun hv ↦ ?_, fun hv ↦ subset_span ⟨v, hv, rfl⟩⟩
-  obtain ⟨φ, one⟩ := Projective.exists_dual_eq_one K (one_ne_zero' L)
-  simpa [Function.comp_def, Algebra.algebraMap_eq_smul_one, one] using
-    comp_mem_of_mem_piBaseChange hv φ
-
-theorem piBaseChange_le_piBaseChange_iff [Nontrivial L] :
-    V.piBaseChange L ≤ W.piBaseChange L ↔ V ≤ W := by
-  simp only [piBaseChange_le, algebraMap_comp_mem_piBaseChange_iff]
-  rfl
 
 section Finite
 
@@ -99,45 +62,10 @@ theorem mem_piBaseChange_iff_forall_comp_mem :
   ext w
   simp [mem_piBaseChange_iff_forall_comp_mem]
 
-theorem piBaseChange_inf :
-    (V ⊓ W).piBaseChange L = V.piBaseChange L ⊓ W.piBaseChange L := by
-  ext w
-  simp only [mem_inf, mem_piBaseChange_iff_forall_comp_mem, forall_and]
-
 end Finite
 
 variable [Fintype ι]
 
-variable (L) in
-theorem piBaseChange_ker (A : Matrix κ ι K) :
-    (LinearMap.ker A.mulVecLin).piBaseChange L =
-      LinearMap.ker (A.map (algebraMap K L)).mulVecLin := by
-  ext w
-  exact mem_piBaseChange_iff_forall_comp_mem.trans map_mulVec_eq_zero_iff_forall_comp.symm
-
-variable (L) in
-theorem piBaseChange_range (A : Matrix κ ι K) :
-    A.mulVecLin.range.piBaseChange L = (A.map (algebraMap K L)).mulVecLin.range := by
-  rw [← map_top, piBaseChange_map, piBaseChange_top, map_top]
-
 end CommRing
-
-section Field
-
-variable [Field L] [Algebra K L]
-
-theorem le_of_stable_of_forall_algebraMap_comp_mem {α : Type*} [Finite ι] (D : α → L →+ L)
-    (constants : ∀ c, (∀ a, D a c = D a 1 * c) → c ∈ Set.range (algebraMap K L))
-    {V W : Submodule L (ι → L)} (stable : ∀ a, ∀ v ∈ V, D a ∘ v ∈ V)
-    (rational : ∀ c, algebraMap K L ∘ c ∈ V → algebraMap K L ∘ c ∈ W) : V ≤ W := by
-  obtain ⟨m, e, π, echelon⟩ := V.exists_isEchelonBasis
-  choose c hc using fun s i ↦ constants (e s i) fun a ↦ by
-    have eigen : D a ∘ e s = D a 1 • e s := by
-      simpa [echelon.pivot, apply_ite (D a)] using echelon.eq_sum _ (stable a _ (echelon.mem s))
-    exact congrFun eigen i
-  refine echelon.span_eq.ge.trans (span_le.2 (Set.range_subset_iff.2 fun s ↦ ?_))
-  simpa [Function.comp_def, hc, echelon.mem] using rational (c s)
-
-end Field
 
 end Submodule

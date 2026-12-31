@@ -18,16 +18,6 @@ theorem card_support_le_pow_of_totalDegree_le [Fintype σ] {p : MvPolynomial σ 
     (hD : p.totalDegree ≤ D) : p.support.card ≤ (D + 1) ^ Fintype.card σ := by
   simpa using Finset.card_le_card (support_subset_finsupp_range hD)
 
-theorem exists_finset_card_le_of_totalDegree_le [Fintype σ] (C : Finset R) (κ : ℕ) :
-    ∃ T : Finset (MvPolynomial σ R), T.card ≤ C.card ^ (κ + 1) ^ Fintype.card σ ∧
-      ∀ f : MvPolynomial σ R, f.totalDegree ≤ κ → (∀ α, f.coeff α ∈ C) → f ∈ T := by
-  classical
-  let exponents : Finset (σ →₀ ℕ) := Finset.univ.finsupp fun _ => Finset.range (κ + 1)
-  refine ⟨(exponents.finsupp fun _ => C).image AddMonoidAlgebra.ofCoeff,
-    Finset.card_image_le.trans (by simp [exponents]), fun f degree_le coeff_mem => ?_⟩
-  exact Finset.mem_image.2 ⟨AddMonoidAlgebra.coeff f, Finset.mem_finsupp_iff.2
-    ⟨support_subset_finsupp_range degree_le, fun α _ => coeff_mem α⟩, rfl⟩
-
 theorem totalDegree_aeval_le_mul {S : Type*} [CommSemiring S] [Algebra R S]
     {f : σ → MvPolynomial τ S} {n : ℕ} (hf : ∀ i, (f i).totalDegree ≤ n) (p : MvPolynomial σ R) :
     (aeval f p).totalDegree ≤ p.totalDegree * n := by

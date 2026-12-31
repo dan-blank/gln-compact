@@ -44,10 +44,6 @@ theorem isEquiv_valuation_comap (f : L →+* K) :
     (O.comap f).valuation.IsEquiv (O.valuation.comap f) :=
   Valuation.isEquiv_iff_val_le_one.mpr (by simp [valuation_le_one_iff])
 
-theorem valuation_comap_lt_one_iff (f : L →+* K) {z : L} :
-    (O.comap f).valuation z < 1 ↔ O.valuation (f z) < 1 :=
-  (O.isEquiv_valuation_comap f).lt_one_iff_lt_one
-
 open IsLocalRing Polynomial
 
 variable [IsAlgClosed K] (W : ValuationSubring K)

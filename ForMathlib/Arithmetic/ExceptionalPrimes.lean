@@ -5,27 +5,6 @@ open Real
 def OutsideFewPrimes (B : ℝ) (P : ℕ → Prop) : Prop :=
   ∃ N : ℕ, 0 < N ∧ log N ≤ B ∧ ∀ p, p.Prime → ¬ p ∣ N → P p
 
-theorem GrowthScale.outsideFewPrimes_not_dvd {σ : GrowthScale} {s N : ℕ} (pos : 0 < N)
-    (le : N ≤ 2 ^ σ s) :
-    OutsideFewPrimes (σ s) (¬ · ∣ N) :=
-  ⟨N, pos, σ.log_natCast_le le, fun _ _ => id⟩
-
-theorem outsideFewPrimes_lt (n : ℕ) : OutsideFewPrimes (n * n) (n < ·) := by
-  refine ⟨n.factorial, n.factorial_pos, ?_, fun p prime => ?_⟩
-  · grw [Nat.factorial_le_pow, Nat.cast_pow, log_pow, log_le_self n.cast_nonneg]
-  · simp [prime.dvd_factorial]
-
-theorem GrowthScale.mul_div_le (σ : GrowthScale) {a b : ℕ} {x H : ℝ} (nonneg : 0 ≤ H) (hx : x ≤ σ a)
-    (lt : a < b) : x * (H / σ b) ≤ H / σ a := by
-  have le :=
-    σ.mul_inv_le_inv (σ.le_cast_size_of_level_le (σ.mul_le_cast hx le_rfl (Nat.cast_nonneg _)) lt)
-  grw [div_eq_mul_inv, mul_left_comm, le, div_eq_mul_inv]
-
-theorem GrowthScale.mul_add_le {σ : GrowthScale} {s : ℕ} {a b x : ℝ} (nonneg : 0 ≤ x) (ha : a ≤ σ s)
-    (hb : b ≤ σ s) :
-    a * x + b ≤ σ s * (x + 1) := by
-  grw [ha, hb, mul_add_one]
-
 namespace OutsideFewPrimes
 
 variable {B B' : ℝ} {P Q : ℕ → Prop}

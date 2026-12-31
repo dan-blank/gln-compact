@@ -7,13 +7,6 @@ namespace ValuationSubring
 
 variable {K ι : Type*} [Field K] {O : ValuationSubring K}
 
-theorem valuation_eq_one_iff_mem_and_inv_mem (O : ValuationSubring K) {a : K} :
-    O.valuation a = 1 ↔ a ≠ 0 ∧ a ∈ O ∧ a⁻¹ ∈ O := by
-  obtain rfl | ha := eq_or_ne a 0
-  · simp
-  rw [← O.valuation_le_one_iff, ← O.valuation_le_one_iff, map_inv₀,
-    inv_le_one₀ (O.valuation.pos_iff.mpr ha), and_iff_right ha, le_antisymm_iff]
-
 theorem valuation_le_iff_div_mem (O : ValuationSubring K) {a b : K} (hb : b ≠ 0) :
     O.valuation a ≤ O.valuation b ↔ a / b ∈ O := by
   rw [← valuation_le_one_iff, map_div₀, div_le_one₀ (O.valuation.pos_iff.mpr hb)]
