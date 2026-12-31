@@ -1,4 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GroupSchemeQuotients.JacobianSliceRelationSwap
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.EndomorphismDegree.JacobianEtaleKernelCardinality
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianLiftsDifferByTorsionTranslate
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_etale_isSeparated_quasiCompact_pullback_snd_action_slice
 
@@ -76,11 +78,8 @@ abbrev amap : pullback (i ≫ f) (j ≫ f) ⟶ G :=
 
 theorem mul_coe_congr {T : Scheme.{u}} {t t' : T ⟶ Spec (CommRingCat.of k)} (h : t = t')
     (x y : SchemeHomOver t f) (x' y' : SchemeHomOver t' f) (hx : x.1 = x'.1) (hy : y.1 = y'.1) :
-    (L.mul t x y).1 = (L.mul t' x' y').1 := by
-  subst h
-  obtain rfl : x = x' := Subtype.ext hx
-  obtain rfl : y = y' := Subtype.ext hy
-  rfl
+    (L.mul t x y).1 = (L.mul t' x' y').1 :=
+  _root_.FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_iSup_eq_top_iota_comp_eq_iota_comp_comp_translate_of_comp_schemeNsmul_eq.LocalTorsionTranslate.mul_coe_congr L h x y x' y' hx hy
 
 def auxiliaryPoint {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (n : SchemeHomOver t (i ≫ f)) : SchemeHomOver t f :=
   ⟨n.1 ≫ i, by rw [Category.assoc]; exact n.2⟩
@@ -350,7 +349,7 @@ p2m_reactivate "FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_ope
 
 open ActionMapFiniteLocus
 
-theorem solution
+theorem _root_.GoodReductionJacobian.RelativeGroupLaw.exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable
     (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k))
     [IsSeparated f] [QuasiCompact f] (L : RelativeGroupLaw k f)
     (g : ℕ) [SmoothOfRelativeDimension g f]
@@ -420,35 +419,6 @@ end S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite_morphismRestr
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-
-universe u
-
-theorem GoodReductionJacobian.RelativeGroupLaw.exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable
-    (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k))
-    [IsSeparated f] [QuasiCompact f] (L : RelativeGroupLaw k f)
-    (g : ℕ) [SmoothOfRelativeDimension g f]
-    {N : Scheme.{u}} (i : N ⟶ G) [IsClosedImmersion i] (LN : RelativeGroupLaw k (i ≫ f))
-    (h : ℕ) [SmoothOfRelativeDimension h (i ≫ f)]
-    (hi : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (x y : SchemeHomOver t (i ≫ f)),
-      NeronModelInfra.schemeHomOverComp (LN.mul t x y) (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f) =
-        L.mul t (NeronModelInfra.schemeHomOverComp x (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f))
-          (NeronModelInfra.schemeHomOverComp y (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f)))
-    (S : Scheme.{u}) (j : S ⟶ G) [IsAffine S] [Nonempty S] [LocallyOfFiniteType (j ≫ f)]
-    (hEt : Etale (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i)) :
-    ∃ U : G.Opens,
-      IsFinite ((CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) ∣_ U) ∧
-      (∀ W : G.Opens, IsFinite ((CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) ∣_ W) → W ≤ U) ∧
-      (∀ (n : Spec (CommRingCat.of k) ⟶ N) (hn : n ≫ i ≫ f = 𝟙 _),
-        (L.mul f ⟨f ≫ n ≫ i, by rw [Category.assoc, Category.assoc, hn, Category.comp_id]⟩ ⟨𝟙 G, Category.id_comp _⟩).1 ⁻¹ᵁ U = U) := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable.solution
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_preimage_eq_preimage_and_isFinite_pullback_snd_action_slice_of_stable
 
 set_option autoImplicit false
@@ -497,15 +467,6 @@ section GroupLaw
 
 variable {k : Type u} [Field k] {G : Scheme.{u}} {f : G ⟶ Spec (CommRingCat.of k)} (L : RelativeGroupLaw k f)
 
-theorem mul_val_congr {T : Scheme.{u}} {t t' : T ⟶ Spec (CommRingCat.of k)} (e : t = t')
-    (x y : SchemeHomOver t f) (x' y' : SchemeHomOver t' f) (hx : x.1 = x'.1) (hy : y.1 = y'.1) :
-    (L.mul t x y).1 = (L.mul t' x' y').1 := by
-  subst e
-  obtain ⟨x, _⟩ := x; obtain ⟨x', _⟩ := x'; obtain ⟨y, _⟩ := y; obtain ⟨y', _⟩ := y'
-  simp only at hx hy
-  subst hx; subst hy
-  rfl
-
 theorem comp_translation {N : Scheme.{u}} (i : N ⟶ G) (n : Spec (CommRingCat.of k) ⟶ N)
     (hn : n ≫ i ≫ f = 𝟙 _) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (x : T ⟶ G) (hx : x ≫ f = t) :
     x ≫ (L.mul f ⟨f ≫ n ≫ i, by rw [Category.assoc, Category.assoc, hn, Category.comp_id]⟩ ⟨𝟙 G, Category.id_comp _⟩).1 =
@@ -515,7 +476,7 @@ theorem comp_translation {N : Scheme.{u}} (i : N ⟶ G) (n : Spec (CommRingCat.o
       ⟨𝟙 G, Category.id_comp _⟩)
   rw [GoodReductionJacobian.schemeHomOverComp_coe] at h
   rw [h]
-  apply mul_val_congr L rfl
+  apply FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable.ActionMapFiniteLocus.mul_coe_congr L rfl
   · simp only [GoodReductionJacobian.schemeHomOverComp_coe, ← Category.assoc, hx]
   · simp only [GoodReductionJacobian.schemeHomOverComp_coe, Category.comp_id]
 
@@ -547,7 +508,7 @@ theorem comp_action {N S : Scheme.{u}} (i : N ⟶ G) (j : S ⟶ G) {T : Scheme.{
       (L.actionFstPoint i) (L.actionSndPoint i))
   rw [GoodReductionJacobian.schemeHomOverComp_coe] at h
   rw [h]
-  apply mul_val_congr L
+  apply FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable.ActionMapFiniteLocus.mul_coe_congr L
   · simp only [RelativeGroupLaw.actionSource, Category.assoc, reassoc_of% hsnd]
   · simp only [GoodReductionJacobian.schemeHomOverComp_coe, RelativeGroupLaw.actionFstPoint_coe, Category.assoc,
       reassoc_of% hfst]
@@ -593,7 +554,7 @@ theorem preimage_fst_snd_eq_preimage_snd [IsAlgClosed k] {N S : Scheme.{u}} (i :
         (L.mul f ⟨f ≫ ((ρ ≫ pullback.fst (amap L i j) j) ≫ pullback.fst (i ≫ f) (j ≫ f)) ≫ i, by
             rw [Category.assoc, Category.assoc, hn, Category.comp_id]⟩ ⟨𝟙 G, Category.id_comp _⟩).1 := by
     rw [h1, h2]
-    apply mul_val_congr L hζq
+    apply FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable.ActionMapFiniteLocus.mul_coe_congr L hζq
     · simp only [Category.id_comp, Category.assoc]
     · rfl
   have hstab := hHeckePieceStable ((ρ ≫ pullback.fst (amap L i j) j) ≫ pullback.fst (i ≫ f) (j ≫ f)) hn
@@ -623,7 +584,7 @@ end SliceSatFin29
 
 open SliceSatFin29
 
-theorem solution
+theorem _root_.GoodReductionJacobian.RelativeGroupLaw.preimage_eq_preimage_and_isFinite_pullback_snd_action_slice_of_stable
     (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k))
     [IsSeparated f] [QuasiCompact f] (L : RelativeGroupLaw k f)
     (g : ℕ) [SmoothOfRelativeDimension g f]
@@ -650,38 +611,6 @@ theorem solution
     morphismRestrict_pullback_snd @IsFinite _ j U hUfin⟩
 end S_GoodReductionJacobian_RelativeGroupLaw_preimage_eq_preimage_and_isFinite_pullback_snd_action_slice_of_stable
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-
-universe u
-
-theorem GoodReductionJacobian.RelativeGroupLaw.preimage_eq_preimage_and_isFinite_pullback_snd_action_slice_of_stable
-    (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k))
-    [IsSeparated f] [QuasiCompact f] (L : RelativeGroupLaw k f)
-    (g : ℕ) [SmoothOfRelativeDimension g f]
-    {N : Scheme.{u}} (i : N ⟶ G) [IsClosedImmersion i] (LN : RelativeGroupLaw k (i ≫ f))
-    (h : ℕ) [SmoothOfRelativeDimension h (i ≫ f)]
-    (hi : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (x y : SchemeHomOver t (i ≫ f)),
-      NeronModelInfra.schemeHomOverComp (LN.mul t x y) (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f) =
-        L.mul t (NeronModelInfra.schemeHomOverComp x (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f))
-          (NeronModelInfra.schemeHomOverComp y (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f)))
-    (S : Scheme.{u}) (j : S ⟶ G) [IsAffine S] [Nonempty S] [LocallyOfFiniteType (j ≫ f)]
-    (hEt : Etale (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i))
-    (U : G.Opens) (hUfin : IsFinite ((CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) ∣_ U))
-    (hHeckePieceStable : ∀ (n : Spec (CommRingCat.of k) ⟶ N) (hn : n ≫ i ≫ f = 𝟙 _),
-      (L.mul f ⟨f ≫ n ≫ i, by rw [Category.assoc, Category.assoc, hn, Category.comp_id]⟩ ⟨𝟙 G, Category.id_comp _⟩).1 ⁻¹ᵁ U = U) :
-    (CategoryTheory.Limits.pullback.fst (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j ≫ CategoryTheory.Limits.pullback.snd (i ≫ f) (j ≫ f)) ⁻¹ᵁ (j ⁻¹ᵁ U) =
-        (CategoryTheory.Limits.pullback.snd (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j) ⁻¹ᵁ (j ⁻¹ᵁ U) ∧
-      IsFinite ((CategoryTheory.Limits.pullback.snd (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j) ∣_ (j ⁻¹ᵁ U)) := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_preimage_eq_preimage_and_isFinite_pullback_snd_action_slice_of_stable.solution
 end
 section
 namespace FermatProofs.S_Algebra_QuasiFinite_exists_not_mem_finite_awayMap_of_mem_minimalPrimes
@@ -829,7 +758,7 @@ theorem finite_awayMap_of_forall_isIntegral_smul
 
 end QuasiFiniteGenericFiniteness
 
-theorem solution
+theorem _root_.Algebra.QuasiFinite.exists_not_mem_finite_awayMap_of_mem_minimalPrimes
     {R A : Type u} [CommRing R] [CommRing A] [Algebra R A] [Algebra.FiniteType R A] [Algebra.QuasiFinite R A]
     (p : Ideal R) (hp : p ∈ minimalPrimes R) :
     ∃ r : R, r ∉ p ∧ (Localization.awayMap (algebraMap R A) r).Finite := by
@@ -843,19 +772,6 @@ theorem solution
   simpa using fun a (_ : a ∈ gens) => ht a
 end S_Algebra_QuasiFinite_exists_not_mem_finite_awayMap_of_mem_minimalPrimes
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-universe u
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-
-theorem Algebra.QuasiFinite.exists_not_mem_finite_awayMap_of_mem_minimalPrimes
-    {R A : Type u} [CommRing R] [CommRing A] [Algebra R A] [Algebra.FiniteType R A] [Algebra.QuasiFinite R A]
-    (p : Ideal R) (hp : p ∈ minimalPrimes R) :
-    ∃ r : R, r ∉ p ∧ (Localization.awayMap (algebraMap R A) r).Finite := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_QuasiFinite_exists_not_mem_finite_awayMap_of_mem_minimalPrimes.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_LocallyQuasiFinite_exists_not_mem_isFinite_morphismRestrict_basicOpen_of_mem_minimalPrimes
@@ -979,7 +895,7 @@ theorem exists_isFinite_restrict_chart {R : Type u} [CommRing R] {A : CommRingCa
     exact inf_eq_right.mpr hle
   exact (MorphismProperty.arrow_mk_iso_iff @IsFinite (morphismRestrictEq (Spec.map φ) heq)).mp h3
 
-theorem main {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R))
+theorem _root_.AlgebraicGeometry.LocallyQuasiFinite.exists_not_mem_isFinite_morphismRestrict_basicOpen_of_mem_minimalPrimes {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R))
     [LocallyOfFiniteType f] [LocallyQuasiFinite f] [IsSeparated f] [QuasiCompact f]
     (p : Ideal R) (hp : p ∈ minimalPrimes R) :
     ∃ r : R, r ∉ p ∧ IsFinite (f ∣_ PrimeSpectrum.basicOpen r) := by
@@ -1051,28 +967,8 @@ theorem main {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ Spec (CommRin
 
 end AlgebraicGeometry.GenericFinitenessLocal
 
-theorem solution
-    {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R))
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f] [IsSeparated f] [QuasiCompact f]
-    (p : Ideal R) (hp : p ∈ minimalPrimes R) :
-    ∃ r : R, r ∉ p ∧ IsFinite (f ∣_ PrimeSpectrum.basicOpen r) :=
-  AlgebraicGeometry.GenericFinitenessLocal.main f p hp
 end S_AlgebraicGeometry_LocallyQuasiFinite_exists_not_mem_isFinite_morphismRestrict_basicOpen_of_mem_minimalPrimes
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-universe u
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-
-theorem AlgebraicGeometry.LocallyQuasiFinite.exists_not_mem_isFinite_morphismRestrict_basicOpen_of_mem_minimalPrimes
-    {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R))
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f] [IsSeparated f] [QuasiCompact f]
-    (p : Ideal R) (hp : p ∈ minimalPrimes R) :
-    ∃ r : R, r ∉ p ∧ IsFinite (f ∣_ PrimeSpectrum.basicOpen r) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_LocallyQuasiFinite_exists_not_mem_isFinite_morphismRestrict_basicOpen_of_mem_minimalPrimes.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_LocallyQuasiFinite_exists_isFinite_morphismRestrict_of_irreducibleSpace
@@ -1083,7 +979,7 @@ universe u
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
-theorem solution
+theorem _root_.AlgebraicGeometry.LocallyQuasiFinite.exists_isFinite_morphismRestrict_of_irreducibleSpace
     {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] [LocallyQuasiFinite f]
     [IsSeparated f] [QuasiCompact f] [IrreducibleSpace Y] :
     ∃ U : Y.Opens, (U : Set Y).Nonempty ∧ IsFinite (f ∣_ U) := by
@@ -1135,19 +1031,6 @@ end S_AlgebraicGeometry_LocallyQuasiFinite_exists_isFinite_morphismRestrict_of_i
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-universe u
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-
-theorem AlgebraicGeometry.LocallyQuasiFinite.exists_isFinite_morphismRestrict_of_irreducibleSpace
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] [LocallyQuasiFinite f]
-    [IsSeparated f] [QuasiCompact f] [IrreducibleSpace Y] :
-    ∃ U : Y.Opens, (U : Set Y).Nonempty ∧ IsFinite (f ∣_ U) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_LocallyQuasiFinite_exists_isFinite_morphismRestrict_of_irreducibleSpace.solution
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_base_mem_of_forall_isFinite_morphismRestrict_le_of_stable
 
 set_option autoImplicit false
@@ -1163,15 +1046,6 @@ theorem ringHom_quasiFinite_of_etale {R S : Type u} [CommRing R] [CommRing S] {�
   let := φ.toAlgebra
   have : Algebra.Etale R S := h
   exact (inferInstance : Algebra.QuasiFinite R S)
-
-theorem comp_base_apply {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (x : X) :
-    (f ≫ g).base x = g.base (f.base x) := rfl
-
-theorem locallyQuasiFinite_of_etale {X Y : Scheme.{u}} (a : X ⟶ Y) [Etale a] :
-    LocallyQuasiFinite a := by
-  rw [HasRingHomProperty.iff_appLE (P := @LocallyQuasiFinite)]
-  intro U V e
-  exact ringHom_quasiFinite_of_etale (HasRingHomProperty.appLE @Etale a inferInstance U V e)
 
 theorem exists_isOpen_irreducible_subset {α : Type u} [TopologicalSpace α] [TopologicalSpace.NoetherianSpace α]
     {O : Set α} (hO : IsOpen O) (hne : O.Nonempty) :
@@ -1189,28 +1063,6 @@ theorem exists_isOpen_irreducible_subset {α : Type u} [TopologicalSpace α] [To
 section GroupLaw
 
 variable {k : Type u} [Field k] {G : Scheme.{u}} {f : G ⟶ Spec (CommRingCat.of k)} (L : RelativeGroupLaw k f)
-
-theorem mul_val_congr {T : Scheme.{u}} {t t' : T ⟶ Spec (CommRingCat.of k)} (e : t = t')
-    (x y : SchemeHomOver t f) (x' y' : SchemeHomOver t' f) (hx : x.1 = x'.1) (hy : y.1 = y'.1) :
-    (L.mul t x y).1 = (L.mul t' x' y').1 := by
-  subst e
-  obtain ⟨x, _⟩ := x; obtain ⟨x', _⟩ := x'; obtain ⟨y, _⟩ := y; obtain ⟨y', _⟩ := y'
-  simp only at hx hy
-  subst hx; subst hy
-  rfl
-
-theorem comp_translation {N : Scheme.{u}} (i : N ⟶ G) (n : Spec (CommRingCat.of k) ⟶ N)
-    (hn : n ≫ i ≫ f = 𝟙 _) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (x : T ⟶ G) (hx : x ≫ f = t) :
-    x ≫ (L.mul f ⟨f ≫ n ≫ i, by rw [Category.assoc, Category.assoc, hn, Category.comp_id]⟩ ⟨𝟙 G, Category.id_comp _⟩).1 =
-      (L.mul t ⟨t ≫ n ≫ i, by rw [Category.assoc, Category.assoc, hn, Category.comp_id]⟩ ⟨x, hx⟩).1 := by
-  have h := congrArg Subtype.val
-    (L.mul_natural f t x hx ⟨f ≫ n ≫ i, by rw [Category.assoc, Category.assoc, hn, Category.comp_id]⟩
-      ⟨𝟙 G, Category.id_comp _⟩)
-  rw [GoodReductionJacobian.schemeHomOverComp_coe] at h
-  rw [h]
-  apply mul_val_congr L rfl
-  · simp only [GoodReductionJacobian.schemeHomOverComp_coe, ← Category.assoc, hx]
-  · simp only [GoodReductionJacobian.schemeHomOverComp_coe, Category.comp_id]
 
 theorem comp_action {N S : Scheme.{u}} (i : N ⟶ G) (j : S ⟶ G) {T : Scheme.{u}}
     (ζ : T ⟶ CategoryTheory.Limits.pullback (i ≫ f) (j ≫ f)) :
@@ -1236,7 +1088,7 @@ theorem comp_action {N S : Scheme.{u}} (i : N ⟶ G) (j : S ⟶ G) {T : Scheme.{
       (L.actionFstPoint i) (L.actionSndPoint i))
   rw [GoodReductionJacobian.schemeHomOverComp_coe] at h
   rw [h]
-  apply mul_val_congr L
+  apply FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable.ActionMapFiniteLocus.mul_coe_congr L
   · simp only [RelativeGroupLaw.actionSource, Category.assoc, reassoc_of% hsnd]
   · simp only [GoodReductionJacobian.schemeHomOverComp_coe, RelativeGroupLaw.actionFstPoint_coe, Category.assoc,
       reassoc_of% hfst]
@@ -1249,7 +1101,9 @@ end SliceNonempty29
 
 open SliceNonempty29
 
-theorem solution
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_isFinite_endKerStr_and_natCard_eq_endDegree_of_etale.EtaleKernelCardinality (locallyQuasiFinite_of_etale)
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_preimage_eq_preimage_and_isFinite_pullback_snd_action_slice_of_stable.SliceSatFin29 (comp_base_apply comp_translation)
+theorem _root_.GoodReductionJacobian.RelativeGroupLaw.exists_base_mem_of_forall_isFinite_morphismRestrict_le_of_stable
     (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k))
     [IsSeparated f] [QuasiCompact f] (L : RelativeGroupLaw k f)
     (g : ℕ) [SmoothOfRelativeDimension g f]
@@ -1308,7 +1162,7 @@ theorem solution
         (ζ ≫ CategoryTheory.Limits.pullback.snd (i ≫ f) (j ≫ f) ≫ j) ≫
           (L.mul f ⟨f ≫ (ζ ≫ CategoryTheory.Limits.pullback.fst (i ≫ f) (j ≫ f)) ≫ i, by rw [Category.assoc, Category.assoc, hn, Category.comp_id]⟩ ⟨𝟙 G, Category.id_comp _⟩).1 := by
       rw [h1, h2]
-      apply mul_val_congr L hζq
+      apply FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable.ActionMapFiniteLocus.mul_coe_congr L hζq
       · simp only [Category.id_comp, Category.assoc]
       · rfl
     have hζpt : ζ.base (IsLocalRing.closedPoint k) = z := pointOfClosedPoint_apply _ z hz _
@@ -1366,33 +1220,6 @@ end S_GoodReductionJacobian_RelativeGroupLaw_exists_base_mem_of_forall_isFinite_
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-
-universe u
-
-theorem GoodReductionJacobian.RelativeGroupLaw.exists_base_mem_of_forall_isFinite_morphismRestrict_le_of_stable
-    (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k))
-    [IsSeparated f] [QuasiCompact f] (L : RelativeGroupLaw k f)
-    (g : ℕ) [SmoothOfRelativeDimension g f]
-    {N : Scheme.{u}} (i : N ⟶ G) [IsClosedImmersion i] (LN : RelativeGroupLaw k (i ≫ f))
-    (h : ℕ) [SmoothOfRelativeDimension h (i ≫ f)]
-    (hi : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (x y : SchemeHomOver t (i ≫ f)),
-      NeronModelInfra.schemeHomOverComp (LN.mul t x y) (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f) =
-        L.mul t (NeronModelInfra.schemeHomOverComp x (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f))
-          (NeronModelInfra.schemeHomOverComp y (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f)))
-    (S : Scheme.{u}) (j : S ⟶ G) [IsAffine S] [Nonempty S] [LocallyOfFiniteType (j ≫ f)]
-    (hEt : Etale (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i))
-    (U : G.Opens) (hU : ∀ W : G.Opens, IsFinite ((CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) ∣_ W) → W ≤ U)
-    (hHeckePieceStable : ∀ (n : Spec (CommRingCat.of k) ⟶ N) (hn : n ≫ i ≫ f = 𝟙 _),
-      (L.mul f ⟨f ≫ n ≫ i, by rw [Category.assoc, Category.assoc, hn, Category.comp_id]⟩ ⟨𝟙 G, Category.id_comp _⟩).1 ⁻¹ᵁ U = U) :
-    ∃ s : S, j.base s ∈ U := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_base_mem_of_forall_isFinite_morphismRestrict_le_of_stable.solution
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_pullback_action_slice_mono_and_equivalence_of_preimage_eq
 
 set_option autoImplicit false
@@ -1410,86 +1237,24 @@ section Points
 variable {k : Type u} [Field k] {G : Scheme.{u}} {f : G ⟶ Spec (CommRingCat.of k)} (L : RelativeGroupLaw k f)
   {N : Scheme.{u}} (i : N ⟶ G) (LN : RelativeGroupLaw k (i ≫ f)) {S : Scheme.{u}} (j : S ⟶ G)
 
-abbrev amap : pullback (i ≫ f) (j ≫ f) ⟶ G :=
-  pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-    ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i
+attribute [local simp] FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable.ActionMapFiniteLocus.inclusionPoint_coe
 
-theorem mul_coe_congr {T : Scheme.{u}} {t t' : T ⟶ Spec (CommRingCat.of k)} (h : t = t')
-    (x y : SchemeHomOver t f) (x' y' : SchemeHomOver t' f) (hx : x.1 = x'.1) (hy : y.1 = y'.1) :
-    (L.mul t x y).1 = (L.mul t' x' y').1 := by
-  subst h
-  obtain rfl : x = x' := Subtype.ext hx
-  obtain rfl : y = y' := Subtype.ext hy
-  rfl
-
-def auxiliaryPoint {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (n : SchemeHomOver t (i ≫ f)) : SchemeHomOver t f :=
-  ⟨n.1 ≫ i, by rw [Category.assoc]; exact n.2⟩
-
-@[scoped simp] theorem inclusionPoint_coe {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (n : SchemeHomOver t (i ≫ f)) :
-    (auxiliaryPoint i n).1 = n.1 ≫ i := rfl
-
-theorem inclusionPoint_eq_comp {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (n : SchemeHomOver t (i ≫ f)) :
-    auxiliaryPoint i n = NeronModelInfra.schemeHomOverComp n (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f) := rfl
-
-def pairNS {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (n : SchemeHomOver t (i ≫ f)) (s : T ⟶ S)
-    (hs : s ≫ j ≫ f = t) : T ⟶ pullback (i ≫ f) (j ≫ f) :=
-  pullback.lift n.1 s (by rw [n.2, hs])
-
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable.ActionMapFiniteLocus (pairNS)
 @[scoped simp] theorem pairNS_fst {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (n : SchemeHomOver t (i ≫ f))
     (s : T ⟶ S) (hs : s ≫ j ≫ f = t) : pairNS i j n s hs ≫ pullback.fst _ _ = n.1 := pullback.lift_fst _ _ _
 
 @[scoped simp] theorem pairNS_snd {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (n : SchemeHomOver t (i ≫ f))
     (s : T ⟶ S) (hs : s ≫ j ≫ f = t) : pairNS i j n s hs ≫ pullback.snd _ _ = s := pullback.lift_snd _ _ _
 
-theorem comp_actionMap {T : Scheme.{u}} (z : T ⟶ pullback (i ≫ f) (j ≫ f)) (t : T ⟶ Spec (CommRingCat.of k))
-    (ht : z ≫ pullback.fst _ _ ≫ i ≫ f = t) :
-    z ≫ amap L i j =
-      (L.mul t (auxiliaryPoint i ⟨z ≫ pullback.fst _ _, ht⟩)
-        ⟨z ≫ pullback.snd _ _ ≫ j, by
-          rw [Category.assoc, Category.assoc, ← pullback.condition]; exact ht⟩).1 := by
-
-  set m := pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-    ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) with hm
-  have jSnd_mem_Hom : m ≫ pullback.snd (i ≫ f) f = pullback.snd _ _ ≫ j := by
-    rw [hm]; exact pullback.lift_snd _ _ _
-  have jFst_mem_Hom : m ≫ pullback.fst (i ≫ f) f = pullback.fst _ _ ≫ 𝟙 N := by
-    rw [hm]; exact pullback.lift_fst _ _ _
-  have hz : (z ≫ m) ≫ RelativeGroupLaw.actionSource f i = t := by
-    show (z ≫ m) ≫ pullback.snd (i ≫ f) f ≫ f = t
-    rw [Category.assoc, ← Category.assoc m, jSnd_mem_Hom]
-    simp only [Category.assoc]
-    rw [← pullback.condition]
-    exact ht
-  show z ≫ m ≫ L.action i = _
-  rw [RelativeGroupLaw.action_def, ← Category.assoc]
-  have h1 := congrArg Subtype.val
-    (L.mul_natural (RelativeGroupLaw.actionSource f i) t (z ≫ m) hz (L.actionFstPoint i) (L.actionSndPoint i))
-  rw [GoodReductionJacobian.schemeHomOverComp_coe] at h1
-  rw [h1]
-  apply mul_coe_congr L rfl
-  · simp only [GoodReductionJacobian.schemeHomOverComp_coe, RelativeGroupLaw.actionFstPoint_coe, inclusionPoint_coe,
-      Category.assoc]
-    rw [← Category.assoc m, jFst_mem_Hom, Category.comp_id]
-  · simp only [GoodReductionJacobian.schemeHomOverComp_coe, RelativeGroupLaw.actionSndPoint_coe, Category.assoc]
-    rw [jSnd_mem_Hom]
-
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable.ActionMapFiniteLocus (auxiliaryPoint comp_actionMap inclusionPoint_coe mul_coe_congr)
 theorem pairLift_actionMap {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (n : SchemeHomOver t (i ≫ f))
     (s : T ⟶ S) (hs : s ≫ j ≫ f = t) :
-    pairNS i j n s hs ≫ amap L i j = (L.mul t (auxiliaryPoint i n) ⟨s ≫ j, hs⟩).1 := by
+    pairNS i j n s hs ≫ FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable.ActionMapFiniteLocus.amap L i j = (L.mul t (auxiliaryPoint i n) ⟨s ≫ j, hs⟩).1 := by
   rw [comp_actionMap L i j (pairNS i j n s hs) t (by rw [← Category.assoc, pairNS_fst, n.2])]
   apply mul_coe_congr L rfl
   · simp only [inclusionPoint_coe]; rw [pairNS_fst]
   · show (pairNS i j n s hs ≫ pullback.snd _ _) ≫ j = s ≫ j
     rw [pairNS_snd]
-
-theorem inclusionPoint_mul
-    (hi : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (x y : SchemeHomOver t (i ≫ f)),
-      NeronModelInfra.schemeHomOverComp (LN.mul t x y) (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f) =
-        L.mul t (NeronModelInfra.schemeHomOverComp x (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f))
-          (NeronModelInfra.schemeHomOverComp y (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f)))
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (x y : SchemeHomOver t (i ≫ f)) :
-    auxiliaryPoint i (LN.mul t x y) = L.mul t (auxiliaryPoint i x) (auxiliaryPoint i y) := by
-  simp only [inclusionPoint_eq_comp]; exact hi t x y
 
 theorem inclusionPoint_injective [IsClosedImmersion i] {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)}
     (x y : SchemeHomOver t (i ≫ f)) (h : auxiliaryPoint i x = auxiliaryPoint i y) : x = y := by
@@ -1499,42 +1264,6 @@ theorem inclusionPoint_injective [IsClosedImmersion i] {T : Scheme.{u}} {t : T �
   exact (cancel_mono i).1 this
 
 end Points
-
-section Action
-
-variable {k : Type u} [Field k] {G : Scheme.{u}} {f : G ⟶ Spec (CommRingCat.of k)} (L : RelativeGroupLaw k f)
-  {N : Scheme.{u}} (i : N ⟶ G) (LN : RelativeGroupLaw k (i ≫ f)) {S : Scheme.{u}} (j : S ⟶ G)
-
-variable (hi : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (x y : SchemeHomOver t (i ≫ f)),
-      NeronModelInfra.schemeHomOverComp (LN.mul t x y) (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f) =
-        L.mul t (NeronModelInfra.schemeHomOverComp x (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f))
-          (NeronModelInfra.schemeHomOverComp y (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f)))
-
-include hi in
-theorem inclusionPoint_one {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) : auxiliaryPoint i (LN.one t) = L.one t := by
-  let := L.pointGroup t
-  have h := inclusionPoint_mul L i LN hi t (LN.one t) (LN.one t)
-  rw [LN.one_mul] at h
-
-  have h' : auxiliaryPoint i (LN.one t) * auxiliaryPoint i (LN.one t) = auxiliaryPoint i (LN.one t) * 1 := by rw [mul_one]; exact h.symm
-  exact mul_left_cancel h'
-
-include hi in
-theorem inclusionPoint_inv {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (m : SchemeHomOver t (i ≫ f)) :
-    auxiliaryPoint i (LN.inv t m) = L.inv t (auxiliaryPoint i m) := by
-  let := L.pointGroup t
-  have h := inclusionPoint_mul L i LN hi t (LN.inv t m) m
-  rw [LN.inv_mul_cancel, inclusionPoint_one L i LN hi] at h
-
-  exact eq_inv_of_mul_eq_one_left h.symm
-
-omit hi in
-theorem actionMap_over_snd : amap L i j ≫ f = pullback.snd (i ≫ f) (j ≫ f) ≫ j ≫ f := by
-  show (pullback.map _ _ _ _ _ _ _ _ _ ≫ L.action i) ≫ f = _
-  rw [Category.assoc, RelativeGroupLaw.action_over, RelativeGroupLaw.actionSource, ← Category.assoc,
-    pullback.lift_snd, Category.assoc]
-
-end Action
 
 section Rel
 
@@ -1546,38 +1275,39 @@ variable {k : Type u} [Field k] {G : Scheme.{u}} {f : G ⟶ Spec (CommRingCat.of
           (NeronModelInfra.schemeHomOverComp y (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f)))
   {S : Scheme.{u}} (j : S ⟶ G) (V : S.Opens)
 
-abbrev q₁ : pullback (amap L i j) j ⟶ S := pullback.fst (amap L i j) j ≫ pullback.snd (i ≫ f) (j ≫ f)
-abbrev q₂ : pullback (amap L i j) j ⟶ S := pullback.snd (amap L i j) j
+abbrev q₁ : pullback (FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable.ActionMapFiniteLocus.amap L i j) j ⟶ S := pullback.fst (FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable.ActionMapFiniteLocus.amap L i j) j ≫ pullback.snd (i ≫ f) (j ≫ f)
+abbrev q₂ : pullback (FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable.ActionMapFiniteLocus.amap L i j) j ⟶ S := pullback.snd (FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable.ActionMapFiniteLocus.amap L i j) j
 
 variable (hV : q₁ L i j ⁻¹ᵁ V = q₂ L i j ⁻¹ᵁ V)
 
 abbrev r₂ : (q₁ L i j ⁻¹ᵁ V).toScheme ⟶ V.toScheme :=
-  ((pullback (amap L i j) j).isoOfEq hV).hom ≫ (q₂ L i j ∣_ V)
+  ((pullback (FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable.ActionMapFiniteLocus.amap L i j) j).isoOfEq hV).hom ≫ (q₂ L i j ∣_ V)
 
 omit hi in
 theorem r₁_ι : (q₁ L i j ∣_ V) ≫ V.ι = (q₁ L i j ⁻¹ᵁ V).ι ≫ q₁ L i j := morphismRestrict_ι _ _
 
 omit hi in
 theorem r₂_ι : r₂ L i j V hV ≫ V.ι = (q₁ L i j ⁻¹ᵁ V).ι ≫ q₂ L i j := by
-  show (((pullback (amap L i j) j).isoOfEq hV).hom ≫ (q₂ L i j ∣_ V)) ≫ V.ι = _
+  show (((pullback (FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable.ActionMapFiniteLocus.amap L i j) j).isoOfEq hV).hom ≫ (q₂ L i j ∣_ V)) ≫ V.ι = _
   rw [Category.assoc, morphismRestrict_ι, ← Category.assoc, Scheme.isoOfEq_hom_ι]
 
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable.ActionMapFiniteLocus (auxiliaryPoint comp_actionMap mul_coe_congr)
 include LN hi in
 
 theorem rel_of_point {T : Scheme.{u}} (φ : T ⟶ (q₁ L i j ⁻¹ᵁ V).toScheme) (t : T ⟶ Spec (CommRingCat.of k))
     (ht : (φ ≫ (q₁ L i j ∣_ V)) ≫ V.ι ≫ j ≫ f = t) :
     ∃ (n : SchemeHomOver t (i ≫ f)),
-      n.1 = ((φ ≫ (q₁ L i j ⁻¹ᵁ V).ι) ≫ pullback.fst (amap L i j) j) ≫ pullback.fst (i ≫ f) (j ≫ f) ∧
+      n.1 = ((φ ≫ (q₁ L i j ⁻¹ᵁ V).ι) ≫ pullback.fst (FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable.ActionMapFiniteLocus.amap L i j) j) ≫ pullback.fst (i ≫ f) (j ≫ f) ∧
       (L.mul t (auxiliaryPoint i n) ⟨(φ ≫ (q₁ L i j ∣_ V)) ≫ V.ι ≫ j, by rw [Category.assoc, Category.assoc]; simpa only [Category.assoc] using ht⟩).1 =
         (φ ≫ r₂ L i j V hV) ≫ V.ι ≫ j := by
-  have hs : (φ ≫ (q₁ L i j ∣_ V)) ≫ V.ι = ((φ ≫ (q₁ L i j ⁻¹ᵁ V).ι) ≫ pullback.fst (amap L i j) j) ≫ pullback.snd (i ≫ f) (j ≫ f) := by
+  have hs : (φ ≫ (q₁ L i j ∣_ V)) ≫ V.ι = ((φ ≫ (q₁ L i j ⁻¹ᵁ V).ι) ≫ pullback.fst (FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable.ActionMapFiniteLocus.amap L i j) j) ≫ pullback.snd (i ≫ f) (j ≫ f) := by
     rw [Category.assoc, r₁_ι]; simp only [Category.assoc]
-  have hs' : (φ ≫ r₂ L i j V hV) ≫ V.ι = (φ ≫ (q₁ L i j ⁻¹ᵁ V).ι) ≫ pullback.snd (amap L i j) j := by
+  have hs' : (φ ≫ r₂ L i j V hV) ≫ V.ι = (φ ≫ (q₁ L i j ⁻¹ᵁ V).ι) ≫ pullback.snd (FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable.ActionMapFiniteLocus.amap L i j) j := by
     rw [Category.assoc, r₂_ι, Category.assoc]
-  have htz : ((φ ≫ (q₁ L i j ⁻¹ᵁ V).ι) ≫ pullback.fst (amap L i j) j) ≫ pullback.fst _ _ ≫ i ≫ f = t := by
+  have htz : ((φ ≫ (q₁ L i j ⁻¹ᵁ V).ι) ≫ pullback.fst (FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable.ActionMapFiniteLocus.amap L i j) j) ≫ pullback.fst _ _ ≫ i ≫ f = t := by
     rw [pullback.condition, ← Category.assoc, ← hs, Category.assoc]; exact ht
-  refine ⟨⟨((φ ≫ (q₁ L i j ⁻¹ᵁ V).ι) ≫ pullback.fst (amap L i j) j) ≫ pullback.fst (i ≫ f) (j ≫ f), by rw [Category.assoc]; exact htz⟩, rfl, ?_⟩
-  have e := comp_actionMap L i j ((φ ≫ (q₁ L i j ⁻¹ᵁ V).ι) ≫ pullback.fst (amap L i j) j) t htz
+  refine ⟨⟨((φ ≫ (q₁ L i j ⁻¹ᵁ V).ι) ≫ pullback.fst (FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable.ActionMapFiniteLocus.amap L i j) j) ≫ pullback.fst (i ≫ f) (j ≫ f), by rw [Category.assoc]; exact htz⟩, rfl, ?_⟩
+  have e := comp_actionMap L i j ((φ ≫ (q₁ L i j ⁻¹ᵁ V).ι) ≫ pullback.fst (FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable.ActionMapFiniteLocus.amap L i j) j) t htz
   rw [Category.assoc, pullback.condition, ← Category.assoc] at e
 
   rw [← Category.assoc (φ ≫ r₂ L i j V hV) V.ι j, hs']
@@ -1585,6 +1315,7 @@ theorem rel_of_point {T : Scheme.{u}} (φ : T ⟶ (q₁ L i j ⁻¹ᵁ V).toSche
   show (φ ≫ (q₁ L i j ∣_ V)) ≫ V.ι ≫ j = _
   rw [← Category.assoc, hs, Category.assoc]
 
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable.ActionMapFiniteLocus (pairNS)
 include LN hi in
 
 theorem exists_point {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (n : SchemeHomOver t (i ≫ f))
@@ -1592,10 +1323,10 @@ theorem exists_point {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (n : S
     (hrel : (L.mul t (auxiliaryPoint i n) ⟨(s ≫ V.ι) ≫ j, by rw [Category.assoc]; exact hs⟩).1 = (s' ≫ V.ι) ≫ j) :
     ∃ φ : T ⟶ (q₁ L i j ⁻¹ᵁ V).toScheme, φ ≫ (q₁ L i j ∣_ V) = s ∧ φ ≫ r₂ L i j V hV = s' := by
   let r : T ⟶ pullback (i ≫ f) (j ≫ f) := pairNS i j n (s ≫ V.ι) hs
-  have hr : r ≫ amap L i j = (s' ≫ V.ι) ≫ j := by
-    show pairNS i j n (s ≫ V.ι) hs ≫ amap L i j = _
+  have hr : r ≫ FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable.ActionMapFiniteLocus.amap L i j = (s' ≫ V.ι) ≫ j := by
+    show pairNS i j n (s ≫ V.ι) hs ≫ FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable.ActionMapFiniteLocus.amap L i j = _
     rw [pairLift_actionMap]; exact hrel
-  let ρ : T ⟶ pullback (amap L i j) j := pullback.lift r (s' ≫ V.ι) hr
+  let ρ : T ⟶ pullback (FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable.ActionMapFiniteLocus.amap L i j) j := pullback.lift r (s' ≫ V.ι) hr
   have hρ₁ : ρ ≫ q₁ L i j = s ≫ V.ι := by
     show ρ ≫ pullback.fst _ _ ≫ pullback.snd _ _ = _
     rw [← Category.assoc, pullback.lift_fst]; exact pairNS_snd i j _ _ hs
@@ -1613,8 +1344,8 @@ theorem exists_point {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (n : S
 
 omit hi in
 theorem eRS : q₁ L i j ≫ j ≫ f = q₂ L i j ≫ j ≫ f := by
-  show (pullback.fst (amap L i j) j ≫ pullback.snd (i ≫ f) (j ≫ f)) ≫ j ≫ f = pullback.snd (amap L i j) j ≫ j ≫ f
-  rw [Category.assoc, ← actionMap_over_snd, ← Category.assoc, pullback.condition, Category.assoc]
+  show (pullback.fst (FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable.ActionMapFiniteLocus.amap L i j) j ≫ pullback.snd (i ≫ f) (j ≫ f)) ≫ j ≫ f = pullback.snd (FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable.ActionMapFiniteLocus.amap L i j) j ≫ j ≫ f
+  rw [Category.assoc, ← FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable.ActionMapFiniteLocus.actionMap_over_snd, ← Category.assoc, pullback.condition, Category.assoc]
 
 omit hi in
 
@@ -1658,6 +1389,7 @@ theorem mono {T : Scheme.{u}} (x y : T ⟶ (q₁ L i j ⁻¹ᵁ V).toScheme)
     · simpa only [Category.assoc] using h₁'
   · simpa only [Category.assoc] using h₂'
 
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable.ActionMapFiniteLocus (inclusionPoint_inv inclusionPoint_mul inclusionPoint_one)
 include LN hi in
 
 theorem equivalence (T : Scheme.{u}) :
@@ -1716,7 +1448,7 @@ end SliceEquivalenceRelation
 p2m_reactivate "FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_pullback_action_slice_mono_and_equivalence_of_preimage_eq.SliceEquivalenceRelation"
 
 open SliceEquivalenceRelation in
-theorem solution
+theorem _root_.GoodReductionJacobian.RelativeGroupLaw.pullback_action_slice_mono_and_equivalence_of_preimage_eq
     (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k))
     [IsSeparated f] [QuasiCompact f] (L : RelativeGroupLaw k f)
     (g : ℕ) [SmoothOfRelativeDimension g f]
@@ -1754,47 +1486,6 @@ end S_GoodReductionJacobian_RelativeGroupLaw_pullback_action_slice_mono_and_equi
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-
-universe u
-
-theorem GoodReductionJacobian.RelativeGroupLaw.pullback_action_slice_mono_and_equivalence_of_preimage_eq
-    (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k))
-    [IsSeparated f] [QuasiCompact f] (L : RelativeGroupLaw k f)
-    (g : ℕ) [SmoothOfRelativeDimension g f]
-    {N : Scheme.{u}} (i : N ⟶ G) [IsClosedImmersion i] (LN : RelativeGroupLaw k (i ≫ f))
-    (h : ℕ) [SmoothOfRelativeDimension h (i ≫ f)]
-    (hi : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (x y : SchemeHomOver t (i ≫ f)),
-      NeronModelInfra.schemeHomOverComp (LN.mul t x y) (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f) =
-        L.mul t (NeronModelInfra.schemeHomOverComp x (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f))
-          (NeronModelInfra.schemeHomOverComp y (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f)))
-    (S : Scheme.{u}) (j : S ⟶ G) [IsAffine S] [Nonempty S] [LocallyOfFiniteType (j ≫ f)]
-    (hEt : Etale (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i))
-    (V : S.Opens)
-    (hV : (CategoryTheory.Limits.pullback.fst (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j ≫ CategoryTheory.Limits.pullback.snd (i ≫ f) (j ≫ f)) ⁻¹ᵁ V = (CategoryTheory.Limits.pullback.snd (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j) ⁻¹ᵁ V) :
-    (∀ {T : Scheme.{u}} (x y : T ⟶ ((CategoryTheory.Limits.pullback.fst (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j ≫ CategoryTheory.Limits.pullback.snd (i ≫ f) (j ≫ f)) ⁻¹ᵁ V).toScheme),
-        x ≫ ((CategoryTheory.Limits.pullback.fst (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j ≫ CategoryTheory.Limits.pullback.snd (i ≫ f) (j ≫ f)) ∣_ V) = y ≫ ((CategoryTheory.Limits.pullback.fst (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j ≫ CategoryTheory.Limits.pullback.snd (i ≫ f) (j ≫ f)) ∣_ V) → x ≫ (((CategoryTheory.Limits.pullback (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j).isoOfEq hV).hom ≫ ((CategoryTheory.Limits.pullback.snd (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j) ∣_ V)) = y ≫ (((CategoryTheory.Limits.pullback (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j).isoOfEq hV).hom ≫ ((CategoryTheory.Limits.pullback.snd (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j) ∣_ V)) → x = y) ∧
-      (∀ T : Scheme.{u}, _root_.Equivalence fun x y : T ⟶ V.toScheme =>
-        ∃ φ : T ⟶ ((CategoryTheory.Limits.pullback.fst (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j ≫ CategoryTheory.Limits.pullback.snd (i ≫ f) (j ≫ f)) ⁻¹ᵁ V).toScheme, φ ≫ ((CategoryTheory.Limits.pullback.fst (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j ≫ CategoryTheory.Limits.pullback.snd (i ≫ f) (j ≫ f)) ∣_ V) = x ∧ φ ≫ (((CategoryTheory.Limits.pullback (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j).isoOfEq hV).hom ≫ ((CategoryTheory.Limits.pullback.snd (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j) ∣_ V)) = y) := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_pullback_action_slice_mono_and_equivalence_of_preimage_eq.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_isAffineOpen_subset_of_finite_of_isAffine
 
 set_option autoImplicit false
@@ -1816,7 +1507,7 @@ lemma not_mem_primeIdealOf_iff {X : Scheme.{u}} {V : X.Opens} (hV : IsAffineOpen
 end PrimeIdealOfBasicOpen
 
 open PrimeIdealOfBasicOpen in
-theorem solution
+theorem _root_.AlgebraicGeometry.exists_isAffineOpen_subset_of_finite_of_isAffine
     {X : Scheme.{u}} [IsAffine X] (V : X.Opens) (F : Set V.toScheme) (hF : F.Finite) :
     ∃ W : (V.toScheme).Opens, IsAffineOpen W ∧ F ⊆ (W : Set V.toScheme) := by
   classical
@@ -1861,18 +1552,6 @@ end S_AlgebraicGeometry_exists_isAffineOpen_subset_of_finite_of_isAffine
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-universe u
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-
-theorem AlgebraicGeometry.exists_isAffineOpen_subset_of_finite_of_isAffine
-    {X : Scheme.{u}} [IsAffine X] (V : X.Opens) (F : Set V.toScheme) (hF : F.Finite) :
-    ∃ W : (V.toScheme).Opens, IsAffineOpen W ∧ F ⊆ (W : Set V.toScheme) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_exists_isAffineOpen_subset_of_finite_of_isAffine.solution
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_isFinite_flat_locallyOfFinitePresentation_pullback_action_slice_of_preimage_eq
 
 set_option autoImplicit false
@@ -1882,7 +1561,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra Good
 
 universe u
 
-theorem solution
+theorem _root_.GoodReductionJacobian.RelativeGroupLaw.isFinite_flat_locallyOfFinitePresentation_pullback_action_slice_of_preimage_eq
     (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k))
     [IsSeparated f] [QuasiCompact f] (L : RelativeGroupLaw k f)
     (g : ℕ) [SmoothOfRelativeDimension g f]
@@ -1949,45 +1628,6 @@ end S_GoodReductionJacobian_RelativeGroupLaw_isFinite_flat_locallyOfFinitePresen
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-
-universe u
-
-theorem GoodReductionJacobian.RelativeGroupLaw.isFinite_flat_locallyOfFinitePresentation_pullback_action_slice_of_preimage_eq
-    (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k))
-    [IsSeparated f] [QuasiCompact f] (L : RelativeGroupLaw k f)
-    (g : ℕ) [SmoothOfRelativeDimension g f]
-    {N : Scheme.{u}} (i : N ⟶ G) [IsClosedImmersion i] (LN : RelativeGroupLaw k (i ≫ f))
-    (h : ℕ) [SmoothOfRelativeDimension h (i ≫ f)]
-    (hi : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (x y : SchemeHomOver t (i ≫ f)),
-      NeronModelInfra.schemeHomOverComp (LN.mul t x y) (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f) =
-        L.mul t (NeronModelInfra.schemeHomOverComp x (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f))
-          (NeronModelInfra.schemeHomOverComp y (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f)))
-    (S : Scheme.{u}) (j : S ⟶ G) [IsAffine S] [Nonempty S] [LocallyOfFiniteType (j ≫ f)]
-    (hEt : Etale (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i))
-    (V : S.Opens)
-    (hV : (CategoryTheory.Limits.pullback.fst (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j ≫ CategoryTheory.Limits.pullback.snd (i ≫ f) (j ≫ f)) ⁻¹ᵁ V = (CategoryTheory.Limits.pullback.snd (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j) ⁻¹ᵁ V)
-    (hfin : IsFinite ((CategoryTheory.Limits.pullback.snd (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j) ∣_ V)) :
-    IsFinite ((CategoryTheory.Limits.pullback.fst (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j ≫ CategoryTheory.Limits.pullback.snd (i ≫ f) (j ≫ f)) ∣_ V) ∧ Flat ((CategoryTheory.Limits.pullback.fst (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j ≫ CategoryTheory.Limits.pullback.snd (i ≫ f) (j ≫ f)) ∣_ V) ∧ LocallyOfFinitePresentation ((CategoryTheory.Limits.pullback.fst (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j ≫ CategoryTheory.Limits.pullback.snd (i ≫ f) (j ≫ f)) ∣_ V) ∧
-      IsFinite (((CategoryTheory.Limits.pullback (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j).isoOfEq hV).hom ≫ ((CategoryTheory.Limits.pullback.snd (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j) ∣_ V)) ∧ Flat (((CategoryTheory.Limits.pullback (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j).isoOfEq hV).hom ≫ ((CategoryTheory.Limits.pullback.snd (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j) ∣_ V)) ∧ LocallyOfFinitePresentation (((CategoryTheory.Limits.pullback (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j).isoOfEq hV).hom ≫ ((CategoryTheory.Limits.pullback.snd (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j) ∣_ V)) := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_isFinite_flat_locallyOfFinitePresentation_pullback_action_slice_of_preimage_eq.solution
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_saturated_finiteLocallyFree_sliceRelation_of_etale
 
 set_option autoImplicit false
@@ -1996,7 +1636,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra Good
 
 universe u
 
-theorem solution
+theorem _root_.GoodReductionJacobian.RelativeGroupLaw.exists_opens_saturated_finiteLocallyFree_sliceRelation_of_etale
     (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k))
     [IsSeparated f] [QuasiCompact f] (L : RelativeGroupLaw k f)
     (g : ℕ) [SmoothOfRelativeDimension g f]
@@ -2081,62 +1721,4 @@ theorem solution
   exact ⟨W, hW, fun r hr => hFW ⟨r, hr, rfl⟩⟩
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_saturated_finiteLocallyFree_sliceRelation_of_etale
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-
-universe u
-
-theorem GoodReductionJacobian.RelativeGroupLaw.exists_opens_saturated_finiteLocallyFree_sliceRelation_of_etale
-    (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k))
-    [IsSeparated f] [QuasiCompact f] (L : RelativeGroupLaw k f)
-    (g : ℕ) [SmoothOfRelativeDimension g f]
-    {N : Scheme.{u}} (i : N ⟶ G) [IsClosedImmersion i] (LN : RelativeGroupLaw k (i ≫ f))
-    (h : ℕ) [SmoothOfRelativeDimension h (i ≫ f)]
-    (hi : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (x y : SchemeHomOver t (i ≫ f)),
-      NeronModelInfra.schemeHomOverComp (LN.mul t x y) (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f) =
-        L.mul t (NeronModelInfra.schemeHomOverComp x (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f))
-          (NeronModelInfra.schemeHomOverComp y (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f)))
-    (S : Scheme.{u}) (j : S ⟶ G) [IsAffine S] [Nonempty S] [LocallyOfFiniteType (j ≫ f)]
-    (hEt : Etale (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i)) :
-    ∃ (V : S.Opens) (hV : (CategoryTheory.Limits.pullback.fst (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j ≫ CategoryTheory.Limits.pullback.snd (i ≫ f) (j ≫ f)) ⁻¹ᵁ V = (CategoryTheory.Limits.pullback.snd (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j) ⁻¹ᵁ V),
-      Nonempty (V.toScheme) ∧
-      IsFinite ((CategoryTheory.Limits.pullback.fst (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j ≫ CategoryTheory.Limits.pullback.snd (i ≫ f) (j ≫ f)) ∣_ V) ∧ Flat ((CategoryTheory.Limits.pullback.fst (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j ≫ CategoryTheory.Limits.pullback.snd (i ≫ f) (j ≫ f)) ∣_ V) ∧ LocallyOfFinitePresentation ((CategoryTheory.Limits.pullback.fst (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j ≫ CategoryTheory.Limits.pullback.snd (i ≫ f) (j ≫ f)) ∣_ V) ∧
-      IsFinite (((CategoryTheory.Limits.pullback (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j).isoOfEq hV).hom ≫ ((CategoryTheory.Limits.pullback.snd (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j) ∣_ V)) ∧ Flat (((CategoryTheory.Limits.pullback (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j).isoOfEq hV).hom ≫ ((CategoryTheory.Limits.pullback.snd (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j) ∣_ V)) ∧ LocallyOfFinitePresentation (((CategoryTheory.Limits.pullback (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j).isoOfEq hV).hom ≫ ((CategoryTheory.Limits.pullback.snd (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j) ∣_ V)) ∧
-      (∀ {T : Scheme.{u}} (x y : T ⟶ ((CategoryTheory.Limits.pullback.fst (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j ≫ CategoryTheory.Limits.pullback.snd (i ≫ f) (j ≫ f)) ⁻¹ᵁ V).toScheme),
-        x ≫ ((CategoryTheory.Limits.pullback.fst (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j ≫ CategoryTheory.Limits.pullback.snd (i ≫ f) (j ≫ f)) ∣_ V) = y ≫ ((CategoryTheory.Limits.pullback.fst (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j ≫ CategoryTheory.Limits.pullback.snd (i ≫ f) (j ≫ f)) ∣_ V) → x ≫ (((CategoryTheory.Limits.pullback (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j).isoOfEq hV).hom ≫ ((CategoryTheory.Limits.pullback.snd (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j) ∣_ V)) = y ≫ (((CategoryTheory.Limits.pullback (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j).isoOfEq hV).hom ≫ ((CategoryTheory.Limits.pullback.snd (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j) ∣_ V)) → x = y) ∧
-      (∀ T : Scheme.{u}, _root_.Equivalence fun x y : T ⟶ V.toScheme =>
-        ∃ φ : T ⟶ ((CategoryTheory.Limits.pullback.fst (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j ≫ CategoryTheory.Limits.pullback.snd (i ≫ f) (j ≫ f)) ⁻¹ᵁ V).toScheme, φ ≫ ((CategoryTheory.Limits.pullback.fst (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j ≫ CategoryTheory.Limits.pullback.snd (i ≫ f) (j ≫ f)) ∣_ V) = x ∧ φ ≫ (((CategoryTheory.Limits.pullback (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j).isoOfEq hV).hom ≫ ((CategoryTheory.Limits.pullback.snd (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j) ∣_ V)) = y) ∧
-      (∀ x : V.toScheme, ∃ U : (V.toScheme).Opens, IsAffineOpen U ∧
-        ∀ r : ((CategoryTheory.Limits.pullback.fst (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j ≫ CategoryTheory.Limits.pullback.snd (i ≫ f) (j ≫ f)) ⁻¹ᵁ V).toScheme, ((CategoryTheory.Limits.pullback.fst (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j ≫ CategoryTheory.Limits.pullback.snd (i ≫ f) (j ≫ f)) ∣_ V).base r = x → (((CategoryTheory.Limits.pullback (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j).isoOfEq hV).hom ≫ ((CategoryTheory.Limits.pullback.snd (CategoryTheory.Limits.pullback.map (i ≫ f) (j ≫ f) (i ≫ f) f (𝟙 N) j (𝟙 _)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) (Category.comp_id _) ≫ L.action i) j) ∣_ V)).base r ∈ U) := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_saturated_finiteLocallyFree_sliceRelation_of_etale.solution
 end

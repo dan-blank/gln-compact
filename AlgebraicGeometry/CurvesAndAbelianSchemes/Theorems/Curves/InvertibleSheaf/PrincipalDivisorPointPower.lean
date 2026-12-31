@@ -3,6 +3,9 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdea
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.LineBundles.PresentationsLinearlyEquivalent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.SectionKernelInvertible
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.Power
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentCohomology.EulerHilbertPolynomial
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.GeneratorPullback
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.GenericPointNotInSupportMonoidal
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_exists_divisor_range_invModule_eq_lSpaceOn
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_pullback_oplax_tensorator PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback SheafOfModules.isIso_ihomModelToIhom
@@ -18,44 +21,24 @@ set_option autoImplicit false
 p2m_open "CategoryTheory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_exists_divisor_range_invModule_eq_lSpaceOn.AlgebraicGeometry Opposite TopologicalSpace"
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.Modules.Hom.app_smul Scheme.germToFunctionField SmoothOfRelativeDimension Scheme.Hom Scheme.germToFunctionField_injective Scheme.Opens.ι_appIso Scheme.Modules.Hom Scheme.Hom.image_preimage_eq_opensRange_inf QuasiCompact Spec IsIntegral Scheme.Modules.mapPresheaf_app Scheme Scheme.Hom.appIso Scheme.Opens.topIso_hom Scheme.Hom.preimage_mono IsSeparated IsAffineOpen Scheme.Modules Scheme.Opens Scheme.Hom.image_mono Scheme.Hom.opensFunctor Scheme.Opens.opensRange_ι Scheme.IdealSheafData Scheme.Modules.IsInvertible Scheme.Modules.toUnitSection Scheme.Modules.zeroSchemeIdeal Scheme.Modules.IsInvertible.exists_restrict_iso Scheme.IdealSheafData.IsInvertible Scheme.Modules.IsInvertible.exists_divisor_range_eq_lSpaceOn Scheme.Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq"
+p2m_export "AlgebraicGeometry" "Scheme.Modules.Hom.app_smul Scheme.germToFunctionField SmoothOfRelativeDimension Scheme.Hom Scheme.germToFunctionField_injective Scheme.Opens.ι_appIso Scheme.Modules.Hom Scheme.Hom.image_preimage_eq_opensRange_inf QuasiCompact Spec IsIntegral Scheme.Modules.mapPresheaf_app Scheme Scheme.Hom.appIso Scheme.Opens.topIso_hom Scheme.Hom.preimage_mono IsSeparated IsAffineOpen Scheme.Modules Scheme.Opens Scheme.Hom.image_mono Scheme.Hom.opensFunctor Scheme.Opens.opensRange_ι Scheme.IdealSheafData Scheme.Modules.IsInvertible Scheme.Modules.toUnitSection Scheme.Modules.zeroSchemeIdeal Scheme.Modules.IsInvertible.exists_restrict_iso Scheme.IdealSheafData.IsInvertible Scheme.Modules.IsInvertible.exists_divisor_range_eq_lSpaceOn"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.Hom.app_smul germToFunctionField ringCatSheaf Hom.id_app Hom germToFunctionField_injective Γ Opens.ι_appIso topIso_hom Modules.Hom Hom.image_preimage_eq_opensRange_inf topIso Modules.mapPresheaf_app Hom.appIso functionField Opens.topIso_hom Hom.preimage_mono affineBasicOpen affineOpens Hom.comp_app isBasis_affineOpens Modules Opens Hom.image_mono Hom.opensFunctor Opens.opensRange_ι restrict IdealSheafData Modules.IsInvertible Modules.toUnitSection Modules.zeroSchemeIdeal Modules.IsInvertible.exists_restrict_iso IdealSheafData.IsInvertible Modules.IsInvertible.exists_divisor_range_eq_lSpaceOn Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.Hom.app_smul germToFunctionField ringCatSheaf Hom.id_app Hom germToFunctionField_injective Γ Opens.ι_appIso topIso_hom Modules.Hom Hom.image_preimage_eq_opensRange_inf topIso Modules.mapPresheaf_app Hom.appIso functionField Opens.topIso_hom Hom.preimage_mono affineBasicOpen affineOpens Hom.comp_app isBasis_affineOpens Modules Opens Hom.image_mono Hom.opensFunctor Opens.opensRange_ι restrict IdealSheafData Modules.IsInvertible Modules.toUnitSection Modules.zeroSchemeIdeal Modules.IsInvertible.exists_restrict_iso IdealSheafData.IsInvertible Modules.IsInvertible.exists_divisor_range_eq_lSpaceOn"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "Hom.app_smul presheaf Hom.comp_app Hom mapPresheaf_app Hom.id_app restrict_map isSheaf restrict map_smul IsInvertible toUnitSection ofUnitSection ofUnitSection_toUnitSection ofUnitSection_injective ofUnitSection_map coeff zeroSchemeIdeal IsInvertible.exists_restrict_iso IsInvertible.exists_divisor_range_eq_lSpaceOn IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "Hom.app_smul presheaf Hom.comp_app Hom mapPresheaf_app Hom.id_app restrict_map isSheaf restrict map_smul IsInvertible toUnitSection ofUnitSection ofUnitSection_toUnitSection ofUnitSection_injective ofUnitSection_map coeff zeroSchemeIdeal IsInvertible.exists_restrict_iso IsInvertible.exists_divisor_range_eq_lSpaceOn"
 namespace RatSec
 p2m_open "AlgebraicGeometry.Scheme.Modules~restrict_smul_eq AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 variable {X : Scheme.{u}} (M : X.Modules)
 
-noncomputable abbrev rM {V W : X.Opens} (h : V ≤ W) : Γ(M, W) → Γ(M, V) := fun y => M.presheaf.map (homOfLE h).op y
-
-noncomputable abbrev rO {V W : X.Opens} (h : V ≤ W) : Γ(X, W) → Γ(X, V) := fun g => X.presheaf.map (homOfLE h).op g
-
-theorem moduleRes_moduleRes {V₁ V₂ V₃ : X.Opens} (h₂₁ : V₂ ≤ V₁) (h₃₂ : V₃ ≤ V₂) (y : Γ(M, V₁)) :
-    rM M h₃₂ (rM M h₂₁ y) = rM M (h₃₂.trans h₂₁) y := by
-  show (M.presheaf.map (homOfLE h₂₁).op ≫ M.presheaf.map (homOfLE h₃₂).op) y = _
-  rw [← Functor.map_comp]; rfl
-
-omit M in
-theorem restrictionMap_restrictionMap {V₁ V₂ V₃ : X.Opens} (h₂₁ : V₂ ≤ V₁) (h₃₂ : V₃ ≤ V₂) (g : Γ(X, V₁)) :
-    rO h₃₂ (rO h₂₁ g) = rO (h₃₂.trans h₂₁) g := by
-  show (X.presheaf.map (homOfLE h₂₁).op ≫ X.presheaf.map (homOfLE h₃₂).op).hom g = _
-  rw [← Functor.map_comp]; rfl
-
-theorem moduleRes_self {V : X.Opens} (h : V ≤ V) (y : Γ(M, V)) : rM M h y = y := by
-  show (M.presheaf.map (homOfLE h).op) y = y
-  rw [Subsingleton.elim (homOfLE h) (𝟙 V), op_id, M.presheaf.map_id]; rfl
-
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_finite_basicOpen_cover.AlgebraicGeometry.Scheme.Modules.LocGlue (rO)
 omit M in
 theorem structureRes_self {V : X.Opens} (h : V ≤ V) (g : Γ(X, V)) : rO h g = g := by
   show (X.presheaf.map (homOfLE h).op).hom g = g
   rw [Subsingleton.elim (homOfLE h) (𝟙 V), op_id, X.presheaf.map_id]; rfl
 
-theorem rM_smul {V W : X.Opens} (h : V ≤ W) (g : Γ(X, W)) (y : Γ(M, W)) :
-    rM M h (g • y) = rO h g • rM M h y := M.map_smul _ _ _
-
-theorem moduleRes_zero {V W : X.Opens} (h : V ≤ W) : rM M h (0 : Γ(M, W)) = 0 := map_zero _
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_bijective_smul_unit_app_of_bijective_smul.AlgebraicGeometry.Scheme.Modules.FramePullback (res)
+theorem moduleRes_zero {V W : X.Opens} (h : V ≤ W) : res M h (0 : Γ(M, W)) = 0 := map_zero _
 
 omit M in
 theorem rO_one {V W : X.Opens} (h : V ≤ W) : rO h (1 : Γ(X, W)) = 1 := map_one _
@@ -67,65 +50,28 @@ section Transport
 
 variable (V : X.Opens) (e : M.restrict V.ι ≅ SheafOfModules.unit V.toScheme.ringCatSheaf)
 
-theorem hat_eq {W : X.Opens} (hWV : W ≤ V) : V.ι ''ᵁ V.ι ⁻¹ᵁ W = W := by
-  rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι, inf_eq_right.mpr hWV]
-
-theorem le_hat {W : X.Opens} (hWV : W ≤ V) : W ≤ V.ι ''ᵁ V.ι ⁻¹ᵁ W := (hat_eq V hWV).ge
-theorem hat_le {W : X.Opens} (hWV : W ≤ V) : V.ι ''ᵁ V.ι ⁻¹ᵁ W ≤ W := (hat_eq V hWV).le
-
-noncomputable def eApp (W : X.Opens) (m : Γ(M, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) : Γ(X, V.ι ''ᵁ V.ι ⁻¹ᵁ W) :=
-  (e.hom.app (V.ι ⁻¹ᵁ W)).hom m
-
-noncomputable def eInv (W : X.Opens) (a : Γ(X, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) : Γ(M, V.ι ''ᵁ V.ι ⁻¹ᵁ W) :=
-  (e.inv.app (V.ι ⁻¹ᵁ W)).hom a
-
-theorem eInv_eApp (W : X.Opens) (m : Γ(M, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) : eInv M V e W (eApp M V e W m) = m := by
-  show (e.hom.app (V.ι ⁻¹ᵁ W) ≫ e.inv.app (V.ι ⁻¹ᵁ W)).hom m = m
-  rw [← Hom.comp_app, e.hom_inv_id, Hom.id_app]; rfl
-
-theorem eApp_eInv (W : X.Opens) (a : Γ(X, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) : eApp M V e W (eInv M V e W a) = a := by
-  show (e.inv.app (V.ι ⁻¹ᵁ W) ≫ e.hom.app (V.ι ⁻¹ᵁ W)).hom a = a
-  rw [← Hom.comp_app, e.inv_hom_id, Hom.id_app]; rfl
-
-theorem eApp_zero (W : X.Opens) : eApp M V e W 0 = 0 := (e.hom.app (V.ι ⁻¹ᵁ W)).hom.map_zero
-
-theorem restrict_smul_eq (W' : V.toScheme.Opens) (b : Γ(V.toScheme, W')) (m : Γ(M.restrict V.ι, W')) :
-    (HSMul.hSMul (α := Γ(V.toScheme, W')) (β := Γ(M.restrict V.ι, W')) b m : Γ(M, V.ι ''ᵁ W'))
-      = HSMul.hSMul (α := Γ(X, V.ι ''ᵁ W')) (β := Γ(M, V.ι ''ᵁ W')) ((Scheme.Hom.appIso V.ι W').inv b) m := rfl
-
-theorem eApp_smul (W : X.Opens) (a : Γ(X, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) (m : Γ(M, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) :
-    eApp M V e W (a • m) = a * eApp M V e W m := by
-  have hinv : (Scheme.Hom.appIso V.ι (V.ι ⁻¹ᵁ W)).inv a = a := by
-    rw [Scheme.Opens.ι_appIso]; rfl
-  have h := Hom.app_smul e.hom (U := V.ι ⁻¹ᵁ W) a m
-  have hl := restrict_smul_eq M V (V.ι ⁻¹ᵁ W) a m
-  rw [hinv] at hl
-  unfold eApp
-  rw [← hl]
-  exact h.trans rfl
-
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_locallyTrivial.AlgebraicGeometry.Scheme.Modules.LocTriv (eApp)
 theorem eApp_res {W₁ W₂ : X.Opens} (h : W₂ ≤ W₁) (m : Γ(M, V.ι ''ᵁ V.ι ⁻¹ᵁ W₁)) :
-    eApp M V e W₂ (rM M (Scheme.Hom.image_mono V.ι (Scheme.Hom.preimage_mono V.ι h)) m)
-      = rO (Scheme.Hom.image_mono V.ι (Scheme.Hom.preimage_mono V.ι h)) (eApp M V e W₁ m) := by
-  have hnat := e.hom.mapPresheaf.naturality (homOfLE (Scheme.Hom.preimage_mono V.ι h)).op
-  have hx := ConcreteCategory.congr_hom hnat m
-  simp only [ConcreteCategory.comp_apply, mapPresheaf_app] at hx
-  have e1 : (Scheme.Hom.opensFunctor V.ι).map (homOfLE (Scheme.Hom.preimage_mono V.ι h))
-      = homOfLE (Scheme.Hom.image_mono V.ι (Scheme.Hom.preimage_mono V.ι h)) := Subsingleton.elim _ _
-  rw [restrict_map, e1] at hx
-  exact hx
+    eApp M V e W₂ (res M (Scheme.Hom.image_mono V.ι (Scheme.Hom.preimage_mono V.ι h)) m)
+      = rO (Scheme.Hom.image_mono V.ι (Scheme.Hom.preimage_mono V.ι h)) (eApp M V e W₁ m) :=
+  _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.eApp_res M V e h m
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_locallyTrivial.AlgebraicGeometry.Scheme.Modules.LocTriv (hat_le le_hat)
 noncomputable def ψ {W : X.Opens} (hWV : W ≤ V) (m : Γ(M, W)) : Γ(X, W) :=
-  rO (le_hat V hWV) (eApp M V e W (rM M (hat_le V hWV) m))
+  rO (le_hat V hWV) (eApp M V e W (res M (hat_le V hWV) m))
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_locallyTrivial.AlgebraicGeometry.Scheme.Modules.LocTriv (eInv)
 noncomputable def ψinv {W : X.Opens} (hWV : W ≤ V) (a : Γ(X, W)) : Γ(M, W) :=
-  rM M (le_hat V hWV) (eInv M V e W (rO (hat_le V hWV) a))
+  res M (le_hat V hWV) (eInv M V e W (rO (hat_le V hWV) a))
 
-theorem moduleRes_leHat_hatLe {W : X.Opens} (hWV : W ≤ V) (m : Γ(M, W)) : rM M (le_hat V hWV) (rM M (hat_le V hWV) m) = m := by
-  rw [moduleRes_moduleRes, moduleRes_self]
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_linearMap_sections_tensorPow_twistObj.S1Sketch (moduleRes_refl)
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_bijective_smul_unit_app_of_bijective_smul.AlgebraicGeometry.Scheme.Modules.FramePullback (res_res)
+theorem moduleRes_leHat_hatLe {W : X.Opens} (hWV : W ≤ V) (m : Γ(M, W)) : res M (le_hat V hWV) (res M (hat_le V hWV) m) = m := by
+  rw [res_res, moduleRes_refl]
 theorem moduleRes_hatLe_leHat {W : X.Opens} (hWV : W ≤ V) (m : Γ(M, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) :
-    rM M (hat_le V hWV) (rM M (le_hat V hWV) m) = m := by
-  rw [moduleRes_moduleRes, moduleRes_self]
+    res M (hat_le V hWV) (res M (le_hat V hWV) m) = m := by
+  rw [res_res, moduleRes_refl]
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_finite_basicOpen_cover.AlgebraicGeometry.Scheme.Modules.LocGlue (restrictionMap_restrictionMap)
 omit M e in
 theorem structureRes_leHat_hatLe {W : X.Opens} (hWV : W ≤ V) (a : Γ(X, W)) : rO (le_hat V hWV) (rO (hat_le V hWV) a) = a := by
   rw [restrictionMap_restrictionMap, structureRes_self]
@@ -134,10 +80,12 @@ theorem structureRes_hatLe_leHat {W : X.Opens} (hWV : W ≤ V) (a : Γ(X, V.ι '
     rO (hat_le V hWV) (rO (le_hat V hWV) a) = a := by
   rw [restrictionMap_restrictionMap, structureRes_self]
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_locallyTrivial.AlgebraicGeometry.Scheme.Modules.LocTriv (eApp_eInv)
 theorem ψ_ψinv {W : X.Opens} (hWV : W ≤ V) (a : Γ(X, W)) : ψ M V e hWV (ψinv M V e hWV a) = a := by
   simp only [ψ, ψinv]
   rw [moduleRes_hatLe_leHat M V hWV, eApp_eInv, structureRes_leHat_hatLe V hWV]
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_locallyTrivial.AlgebraicGeometry.Scheme.Modules.LocTriv (eInv_eApp)
 theorem ψinv_ψ {W : X.Opens} (hWV : W ≤ V) (m : Γ(M, W)) : ψinv M V e hWV (ψ M V e hWV m) = m := by
   simp only [ψ, ψinv]
   rw [structureRes_hatLe_leHat V hWV, eInv_eApp, moduleRes_leHat_hatLe M V hWV]
@@ -145,39 +93,26 @@ theorem ψinv_ψ {W : X.Opens} (hWV : W ≤ V) (m : Γ(M, W)) : ψinv M V e hWV 
 theorem ψ_injective {W : X.Opens} (hWV : W ≤ V) : Function.Injective (ψ M V e hWV) :=
   Function.LeftInverse.injective (ψinv_ψ M V e hWV)
 
-theorem ψ_zero {W : X.Opens} (hWV : W ≤ V) : ψ M V e hWV 0 = 0 := by
-  simp only [ψ]
-  show rO (le_hat V hWV) (eApp M V e W ((M.presheaf.map _) 0)) = 0
-  rw [map_zero, eApp_zero]; exact map_zero _
+theorem ψ_zero {W : X.Opens} (hWV : W ≤ V) : ψ M V e hWV 0 = 0 :=
+  _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.ψ_zero M V e hWV
 
 theorem ψ_smul {W : X.Opens} (hWV : W ≤ V) (a : Γ(X, W)) (m : Γ(M, W)) :
-    ψ M V e hWV (a • m) = a * ψ M V e hWV m := by
-  simp only [ψ]
-  rw [rM_smul, eApp_smul]
-  show (X.presheaf.map _).hom (_ * _) = a * _
-  rw [map_mul]
-  congr 1
-  exact structureRes_leHat_hatLe V hWV a
+    ψ M V e hWV (a • m) = a * ψ M V e hWV m :=
+  _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.ψ_smul M V e hWV a m
 
 theorem ψ_res {W₁ W₂ : X.Opens} (h₁ : W₁ ≤ V) (h : W₂ ≤ W₁) (m : Γ(M, W₁)) :
-    ψ M V e (h.trans h₁) (rM M h m) = rO h (ψ M V e h₁ m) := by
-  simp only [ψ]
-  have lhs : rM M (hat_le V (h.trans h₁)) (rM M h m)
-      = rM M (Scheme.Hom.image_mono V.ι (Scheme.Hom.preimage_mono V.ι h)) (rM M (hat_le V h₁) m) := by
-    rw [moduleRes_moduleRes, moduleRes_moduleRes]
-  rw [lhs, eApp_res M V e h, restrictionMap_restrictionMap, restrictionMap_restrictionMap]
+    ψ M V e (h.trans h₁) (res M h m) = rO h (ψ M V e h₁ m) :=
+  _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.ψ_res M V e h₁ h m
 
 noncomputable def frame : Γ(M, V) := ψinv M V e le_rfl 1
 
 theorem ψ_frame : ψ M V e le_rfl (frame M V e) = 1 := ψ_ψinv M V e le_rfl 1
 
-theorem trivialization_moduleRes_frame {W : X.Opens} (hWV : W ≤ V) : ψ M V e hWV (rM M hWV (frame M V e)) = 1 := by
-  have h := ψ_res M V e le_rfl hWV (frame M V e)
-  rw [ψ_frame, rO_one] at h
-  exact h
+theorem trivialization_moduleRes_frame {W : X.Opens} (hWV : W ≤ V) : ψ M V e hWV (res M hWV (frame M V e)) = 1 :=
+  _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.trivialization_moduleRes_frame M V e hWV
 
 theorem eq_smul_frame {W : X.Opens} (hWV : W ≤ V) (m : Γ(M, W)) :
-    m = ψ M V e hWV m • rM M hWV (frame M V e) := by
+    m = ψ M V e hWV m • res M hWV (frame M V e) := by
   apply ψ_injective M V e hWV
   rw [ψ_smul, trivialization_moduleRes_frame, mul_one]
 
@@ -187,28 +122,16 @@ section Integral
 
 variable [IsIntegral X]
 
-omit M in
-
-noncomputable abbrev alg (U : X.Opens) [Nonempty U] (a : Γ(X, U)) : X.functionField :=
-  (X.germToFunctionField U).hom a
-
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec (alg)
 omit M in
 theorem toFunctionField_structureRes {U W : X.Opens} [Nonempty U] [Nonempty W] (h : W ≤ U) (a : Γ(X, U)) :
-    alg W (rO h a) = alg U a := by
-  show (X.presheaf.map (homOfLE h).op ≫ X.germToFunctionField W).hom a = _
-  unfold Scheme.germToFunctionField
-  rw [TopCat.Presheaf.germ_res]
-
-omit M in
-theorem alg_injective (U : X.Opens) [Nonempty U] : Function.Injective (alg (X := X) U) :=
-  Scheme.germToFunctionField_injective X U
+    alg W (rO h a) = alg U a :=
+  _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.toFunctionField_structureRes h a
 
 omit M in
 theorem structureRes_injective {U W : X.Opens} [Nonempty U] [Nonempty W] (h : W ≤ U) :
-    Function.Injective (rO (X := X) h) := by
-  intro a b hab
-  apply alg_injective U
-  rw [← toFunctionField_structureRes h, ← toFunctionField_structureRes h, hab]
+    Function.Injective (rO (X := X) h) :=
+  _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.structureRes_injective h
 
 omit M in
 theorem alg_one (U : X.Opens) [Nonempty U] : alg U (1 : Γ(X, U)) = 1 := map_one _
@@ -219,9 +142,6 @@ theorem alg_zero (U : X.Opens) [Nonempty U] : alg U (0 : Γ(X, U)) = 0 := map_ze
 omit M in
 theorem alg_add (U : X.Opens) [Nonempty U] (a b : Γ(X, U)) : alg U (a + b) = alg U a + alg U b := map_add _ _ _
 
-omit M in
-theorem alg_mul (U : X.Opens) [Nonempty U] (a b : Γ(X, U)) : alg U (a * b) = alg U a * alg U b := map_mul _ _ _
-
 end Integral
 
 section Places
@@ -230,32 +150,8 @@ open AlgebraicCurve WithZero
 
 variable {K : Type u} [Field K] (x : X ⟶ Spec (CommRingCat.of K)) [IsIntegral X] [SmoothOfRelativeDimension 1 x]
 
-omit M in
-
-theorem adicValuation_alg_le_one (W : X.Opens) (y : X) (hyW : y ∈ W) (hy : IsClosed ({y} : Set X))
-    (v : letI := (baseToFunctionField x).toAlgebra; Place K X.functionField)
-    (hv : letI := (baseToFunctionField x).toAlgebra
-      (algebraMap (X.presheaf.stalk y) X.functionField).range = v.toValuationSubring.toSubring)
-    (a : Γ(X, W)) :
-    letI := (baseToFunctionField x).toAlgebra
-    haveI : Nonempty W := ⟨⟨y, hyW⟩⟩
-    v.adicValuation (alg W a) ≤ 1 := by
-  let := (baseToFunctionField x).toAlgebra
-  have : Nonempty W := ⟨⟨y, hyW⟩⟩
-
-  obtain ⟨W', hW'aff, hyW', hW'W⟩ :=
-    (Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens) hyW
-  have : Nonempty W' := ⟨⟨y, hyW'⟩⟩
-  rw [← toFunctionField_structureRes hW'W a]
-  apply (Place.mem_iff_adicValuation_le_one v).mp
-  have hmem : alg W' (rO hW'W a) ∈ (algebraMap Γ(X, W') X.functionField).range := ⟨rO hW'W a, rfl⟩
-  rw [range_algebraMap_functionField_eq_iInf_of_isAffineOpen x W' hW'aff] at hmem
-  have h2 := (Subring.mem_iInf.mp hmem) v
-  have h3 := (Subring.mem_iInf.mp h2) ⟨y, hyW', hy, hv⟩
-  exact h3
-
 def IsGeneratorAt (U : X.Opens) (s : Γ(M, U)) (y : X) : Prop :=
-  ∀ (W : X.Opens) (h : W ≤ U), y ∈ W → ∀ m : Γ(M, W), ∃ a : Γ(X, W), m = a • rM M h s
+  ∀ (W : X.Opens) (h : W ≤ U), y ∈ W → ∀ m : Γ(M, W), ∃ a : Γ(X, W), m = a • res M h s
 
 omit x [IsIntegral X] in
 theorem isGeneratorAt_frame (V : X.Opens) (e : M.restrict V.ι ≅ SheafOfModules.unit V.toScheme.ringCatSheaf)
@@ -267,9 +163,9 @@ end Places
 end AlgebraicGeometry.Scheme.Modules.RatSec
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.Modules.Hom.app_smul Scheme.germToFunctionField SmoothOfRelativeDimension Scheme.Hom Scheme.germToFunctionField_injective Scheme.Opens.ι_appIso Scheme.Modules.Hom Scheme.Hom.image_preimage_eq_opensRange_inf QuasiCompact Spec IsIntegral Scheme.Modules.mapPresheaf_app Scheme Scheme.Hom.appIso Scheme.Opens.topIso_hom Scheme.Hom.preimage_mono IsSeparated IsAffineOpen Scheme.Modules Scheme.Opens Scheme.Hom.image_mono Scheme.Hom.opensFunctor Scheme.Opens.opensRange_ι Scheme.IdealSheafData Scheme.Modules.IsInvertible Scheme.Modules.toUnitSection Scheme.Modules.zeroSchemeIdeal Scheme.Modules.IsInvertible.exists_restrict_iso Scheme.IdealSheafData.IsInvertible Scheme.Modules.IsInvertible.exists_divisor_range_eq_lSpaceOn Scheme.Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq"
+p2m_export "AlgebraicGeometry" "Scheme.Modules.Hom.app_smul Scheme.germToFunctionField SmoothOfRelativeDimension Scheme.Hom Scheme.germToFunctionField_injective Scheme.Opens.ι_appIso Scheme.Modules.Hom Scheme.Hom.image_preimage_eq_opensRange_inf QuasiCompact Spec IsIntegral Scheme.Modules.mapPresheaf_app Scheme Scheme.Hom.appIso Scheme.Opens.topIso_hom Scheme.Hom.preimage_mono IsSeparated IsAffineOpen Scheme.Modules Scheme.Opens Scheme.Hom.image_mono Scheme.Hom.opensFunctor Scheme.Opens.opensRange_ι Scheme.IdealSheafData Scheme.Modules.IsInvertible Scheme.Modules.toUnitSection Scheme.Modules.zeroSchemeIdeal Scheme.Modules.IsInvertible.exists_restrict_iso Scheme.IdealSheafData.IsInvertible Scheme.Modules.IsInvertible.exists_divisor_range_eq_lSpaceOn"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.Hom.app_smul germToFunctionField ringCatSheaf Hom.id_app Hom germToFunctionField_injective Γ Opens.ι_appIso topIso_hom Modules.Hom Hom.image_preimage_eq_opensRange_inf topIso Modules.mapPresheaf_app Hom.appIso functionField Opens.topIso_hom Hom.preimage_mono affineBasicOpen affineOpens Hom.comp_app isBasis_affineOpens Modules Opens Hom.image_mono Hom.opensFunctor Opens.opensRange_ι restrict IdealSheafData Modules.IsInvertible Modules.toUnitSection Modules.zeroSchemeIdeal Modules.IsInvertible.exists_restrict_iso IdealSheafData.IsInvertible Modules.IsInvertible.exists_divisor_range_eq_lSpaceOn Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.Hom.app_smul germToFunctionField ringCatSheaf Hom.id_app Hom germToFunctionField_injective Γ Opens.ι_appIso topIso_hom Modules.Hom Hom.image_preimage_eq_opensRange_inf topIso Modules.mapPresheaf_app Hom.appIso functionField Opens.topIso_hom Hom.preimage_mono affineBasicOpen affineOpens Hom.comp_app isBasis_affineOpens Modules Opens Hom.image_mono Hom.opensFunctor Opens.opensRange_ι restrict IdealSheafData Modules.IsInvertible Modules.toUnitSection Modules.zeroSchemeIdeal Modules.IsInvertible.exists_restrict_iso IdealSheafData.IsInvertible Modules.IsInvertible.exists_divisor_range_eq_lSpaceOn"
 namespace IdealSheafData
 p2m_export "AlgebraicGeometry.Scheme.IdealSheafData" "map map_id ideal map_comp map_ideal module moduleι invModule invModuleSection IsInvertible range_moduleIota_app_and_injective IsInvertible.isInvertible_invModule"
 namespace PresMod
@@ -298,6 +194,7 @@ section Curve
 
 variable {K : Type u} [Field K] (x : X ⟶ Spec (CommRingCat.of K)) [IsIntegral X] [SmoothOfRelativeDimension 1 x]
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec (adicValuation_alg_le_one alg alg_mul)
 theorem adicValuation_alg_eq_of_span_eq (W : X.Opens) (y : X) (hyW : y ∈ W) (hy : IsClosed ({y} : Set X))
     (v : letI := (baseToFunctionField x).toAlgebra; Place K X.functionField)
     (hv : letI := (baseToFunctionField x).toAlgebra
@@ -329,11 +226,11 @@ end Curve
 end AlgebraicGeometry.Scheme.IdealSheafData.PresMod
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "Scheme.Modules.Hom.app_smul Scheme.germToFunctionField SmoothOfRelativeDimension Scheme.Hom Scheme.germToFunctionField_injective Scheme.Opens.ι_appIso Scheme.Modules.Hom Scheme.Hom.image_preimage_eq_opensRange_inf QuasiCompact Spec IsIntegral Scheme.Modules.mapPresheaf_app Scheme Scheme.Hom.appIso Scheme.Opens.topIso_hom Scheme.Hom.preimage_mono IsSeparated IsAffineOpen Scheme.Modules Scheme.Opens Scheme.Hom.image_mono Scheme.Hom.opensFunctor Scheme.Opens.opensRange_ι Scheme.IdealSheafData Scheme.Modules.IsInvertible Scheme.Modules.toUnitSection Scheme.Modules.zeroSchemeIdeal Scheme.Modules.IsInvertible.exists_restrict_iso Scheme.IdealSheafData.IsInvertible Scheme.Modules.IsInvertible.exists_divisor_range_eq_lSpaceOn Scheme.Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq"
+p2m_export "AlgebraicGeometry" "Scheme.Modules.Hom.app_smul Scheme.germToFunctionField SmoothOfRelativeDimension Scheme.Hom Scheme.germToFunctionField_injective Scheme.Opens.ι_appIso Scheme.Modules.Hom Scheme.Hom.image_preimage_eq_opensRange_inf QuasiCompact Spec IsIntegral Scheme.Modules.mapPresheaf_app Scheme Scheme.Hom.appIso Scheme.Opens.topIso_hom Scheme.Hom.preimage_mono IsSeparated IsAffineOpen Scheme.Modules Scheme.Opens Scheme.Hom.image_mono Scheme.Hom.opensFunctor Scheme.Opens.opensRange_ι Scheme.IdealSheafData Scheme.Modules.IsInvertible Scheme.Modules.toUnitSection Scheme.Modules.zeroSchemeIdeal Scheme.Modules.IsInvertible.exists_restrict_iso Scheme.IdealSheafData.IsInvertible Scheme.Modules.IsInvertible.exists_divisor_range_eq_lSpaceOn"
 namespace Scheme
-p2m_export "AlgebraicGeometry.Scheme" "Modules.Hom.app_smul germToFunctionField ringCatSheaf Hom.id_app Hom germToFunctionField_injective Γ Opens.ι_appIso topIso_hom Modules.Hom Hom.image_preimage_eq_opensRange_inf topIso Modules.mapPresheaf_app Hom.appIso functionField Opens.topIso_hom Hom.preimage_mono affineBasicOpen affineOpens Hom.comp_app isBasis_affineOpens Modules Opens Hom.image_mono Hom.opensFunctor Opens.opensRange_ι restrict IdealSheafData Modules.IsInvertible Modules.toUnitSection Modules.zeroSchemeIdeal Modules.IsInvertible.exists_restrict_iso IdealSheafData.IsInvertible Modules.IsInvertible.exists_divisor_range_eq_lSpaceOn Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq"
+p2m_export "AlgebraicGeometry.Scheme" "Modules.Hom.app_smul germToFunctionField ringCatSheaf Hom.id_app Hom germToFunctionField_injective Γ Opens.ι_appIso topIso_hom Modules.Hom Hom.image_preimage_eq_opensRange_inf topIso Modules.mapPresheaf_app Hom.appIso functionField Opens.topIso_hom Hom.preimage_mono affineBasicOpen affineOpens Hom.comp_app isBasis_affineOpens Modules Opens Hom.image_mono Hom.opensFunctor Opens.opensRange_ι restrict IdealSheafData Modules.IsInvertible Modules.toUnitSection Modules.zeroSchemeIdeal Modules.IsInvertible.exists_restrict_iso IdealSheafData.IsInvertible Modules.IsInvertible.exists_divisor_range_eq_lSpaceOn"
 namespace Modules
-p2m_export "AlgebraicGeometry.Scheme.Modules" "Hom.app_smul presheaf Hom.comp_app Hom mapPresheaf_app Hom.id_app restrict_map isSheaf restrict map_smul IsInvertible toUnitSection ofUnitSection ofUnitSection_toUnitSection ofUnitSection_injective ofUnitSection_map coeff zeroSchemeIdeal IsInvertible.exists_restrict_iso IsInvertible.exists_divisor_range_eq_lSpaceOn IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq"
+p2m_export "AlgebraicGeometry.Scheme.Modules" "Hom.app_smul presheaf Hom.comp_app Hom mapPresheaf_app Hom.id_app restrict_map isSheaf restrict map_smul IsInvertible toUnitSection ofUnitSection ofUnitSection_toUnitSection ofUnitSection_injective ofUnitSection_map coeff zeroSchemeIdeal IsInvertible.exists_restrict_iso IsInvertible.exists_divisor_range_eq_lSpaceOn"
 namespace RatSec
 p2m_open "AlgebraicGeometry.Scheme.Modules~restrict_smul_eq AlgebraicGeometry.Scheme AlgebraicGeometry"
 
@@ -344,9 +241,10 @@ section Coeff
 variable {X : Scheme.{u}} (M : X.Modules) (V : X.Opens)
   (e : M.restrict V.ι ≅ SheafOfModules.unit V.toScheme.ringCatSheaf) (σ : 𝟙_ X.Modules ⟶ M)
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_bijective_smul_unit_app_of_bijective_smul.AlgebraicGeometry.Scheme.Modules.FramePullback (res)
 theorem moduleRestrict_app_toUnitSection_one {U W : X.Opens} (h : W ≤ U) :
-    rM M h (σ.app U (toUnitSection U 1)) = σ.app W (toUnitSection W 1) := by
-  simp only [rM]
+    res M h (σ.app U (toUnitSection U 1)) = σ.app W (toUnitSection W 1) := by
+  simp only [res]
   have nat := (σ.mapPresheaf).naturality (homOfLE h).op
   have hx := congrFun (congrArg (fun f => (ConcreteCategory.hom f : Γ(𝟙_ X.Modules, U) → Γ(M, W))) nat)
     (toUnitSection U 1)
@@ -356,6 +254,8 @@ theorem moduleRestrict_app_toUnitSection_one {U W : X.Opens} (h : W ≤ U) :
   apply ofUnitSection_injective
   rw [ofUnitSection_map, ofUnitSection_toUnitSection, ofUnitSection_toUnitSection, map_one]
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_finite_basicOpen_cover.AlgebraicGeometry.Scheme.Modules.LocGlue (rO)
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_locallyTrivial.AlgebraicGeometry.Scheme.Modules.LocTriv (eApp hat_le le_hat)
 theorem ψ_section_eq_coeff :
     ψ M V e le_rfl (σ.app V (toUnitSection V 1)) = coeff σ V e.hom := by
 
@@ -369,11 +269,11 @@ theorem ψ_section_eq_coeff :
   rw [restrict_map, e1] at hx
 
   simp only [ψ, eApp]
-  have e2 : rM M (hat_le V le_rfl) (σ.app V (toUnitSection V 1))
-      = rM M hj (σ.app (V.ι ''ᵁ ⊤) (toUnitSection _ 1)) := by
+  have e2 : res M (hat_le V le_rfl) (σ.app V (toUnitSection V 1))
+      = res M hj (σ.app (V.ι ''ᵁ ⊤) (toUnitSection _ 1)) := by
     rw [moduleRestrict_app_toUnitSection_one, moduleRestrict_app_toUnitSection_one]
   rw [e2]
-  dsimp only [rM, rO]
+  dsimp only [res, rO]
 
   have step1 : (X.presheaf.map (homOfLE (le_hat V (le_refl V))).op)
         ((e.hom.app (V.ι ⁻¹ᵁ V)).hom (M.presheaf.map (homOfLE hj).op (σ.app (V.ι ''ᵁ ⊤) (toUnitSection _ 1))))
@@ -401,7 +301,11 @@ end Coeff
 
 end AlgebraicGeometry.Scheme.Modules.RatSec
 
-namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "Scheme.Modules.Hom.app_smul Scheme.germToFunctionField SmoothOfRelativeDimension Scheme.Hom Scheme.germToFunctionField_injective Scheme.Opens.ι_appIso Scheme.Modules.Hom Scheme.Hom.image_preimage_eq_opensRange_inf QuasiCompact Spec IsIntegral Scheme.Modules.mapPresheaf_app Scheme Scheme.Hom.appIso Scheme.Opens.topIso_hom Scheme.Hom.preimage_mono IsSeparated IsAffineOpen Scheme.Modules Scheme.Opens Scheme.Hom.image_mono Scheme.Hom.opensFunctor Scheme.Opens.opensRange_ι Scheme.IdealSheafData Scheme.Modules.IsInvertible Scheme.Modules.toUnitSection Scheme.Modules.zeroSchemeIdeal Scheme.Modules.IsInvertible.exists_restrict_iso Scheme.IdealSheafData.IsInvertible Scheme.Modules.IsInvertible.exists_divisor_range_eq_lSpaceOn Scheme.Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq" namespace Scheme p2m_export "AlgebraicGeometry.Scheme" "Modules.Hom.app_smul germToFunctionField ringCatSheaf Hom.id_app Hom germToFunctionField_injective Γ Opens.ι_appIso topIso_hom Modules.Hom Hom.image_preimage_eq_opensRange_inf topIso Modules.mapPresheaf_app Hom.appIso functionField Opens.topIso_hom Hom.preimage_mono affineBasicOpen affineOpens Hom.comp_app isBasis_affineOpens Modules Opens Hom.image_mono Hom.opensFunctor Opens.opensRange_ι restrict IdealSheafData Modules.IsInvertible Modules.toUnitSection Modules.zeroSchemeIdeal Modules.IsInvertible.exists_restrict_iso IdealSheafData.IsInvertible Modules.IsInvertible.exists_divisor_range_eq_lSpaceOn Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq" namespace IdealSheafData p2m_export "AlgebraicGeometry.Scheme.IdealSheafData" "map map_id ideal map_comp map_ideal module moduleι invModule invModuleSection IsInvertible range_moduleIota_app_and_injective IsInvertible.isInvertible_invModule" namespace IsInvertible p2m_export "AlgebraicGeometry.Scheme.IdealSheafData.IsInvertible" "isInvertible_invModule zeroSchemeIdeal_invModuleSection" end AlgebraicGeometry.Scheme.IdealSheafData.IsInvertible
+namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "Scheme.Modules.Hom.app_smul Scheme.germToFunctionField SmoothOfRelativeDimension Scheme.Hom Scheme.germToFunctionField_injective Scheme.Opens.ι_appIso Scheme.Modules.Hom Scheme.Hom.image_preimage_eq_opensRange_inf QuasiCompact Spec IsIntegral Scheme.Modules.mapPresheaf_app Scheme Scheme.Hom.appIso Scheme.Opens.topIso_hom Scheme.Hom.preimage_mono IsSeparated IsAffineOpen Scheme.Modules Scheme.Opens Scheme.Hom.image_mono Scheme.Hom.opensFunctor Scheme.Opens.opensRange_ι Scheme.IdealSheafData Scheme.Modules.IsInvertible Scheme.Modules.toUnitSection Scheme.Modules.zeroSchemeIdeal Scheme.Modules.IsInvertible.exists_restrict_iso Scheme.IdealSheafData.IsInvertible Scheme.Modules.IsInvertible.exists_divisor_range_eq_lSpaceOn" namespace Scheme p2m_export "AlgebraicGeometry.Scheme" "Modules.Hom.app_smul germToFunctionField ringCatSheaf Hom.id_app Hom germToFunctionField_injective Γ Opens.ι_appIso topIso_hom Modules.Hom Hom.image_preimage_eq_opensRange_inf topIso Modules.mapPresheaf_app Hom.appIso functionField Opens.topIso_hom Hom.preimage_mono affineBasicOpen affineOpens Hom.comp_app isBasis_affineOpens Modules Opens Hom.image_mono Hom.opensFunctor Opens.opensRange_ι restrict IdealSheafData Modules.IsInvertible Modules.toUnitSection Modules.zeroSchemeIdeal Modules.IsInvertible.exists_restrict_iso IdealSheafData.IsInvertible Modules.IsInvertible.exists_divisor_range_eq_lSpaceOn" namespace IdealSheafData p2m_export "AlgebraicGeometry.Scheme.IdealSheafData" "map map_id ideal map_comp map_ideal module moduleι invModule invModuleSection IsInvertible range_moduleIota_app_and_injective IsInvertible.isInvertible_invModule" namespace IsInvertible p2m_export "AlgebraicGeometry.Scheme.IdealSheafData.IsInvertible" "isInvertible_invModule zeroSchemeIdeal_invModuleSection" end AlgebraicGeometry.Scheme.IdealSheafData.IsInvertible
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec (alg)
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_genericPoint_notMem_support_zeroSchemeIdeal_monoidalV2.AlgebraicGeometry (Scheme.Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq)
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_linearMap_sections_tensorPow_twistObj.S1Sketch (moduleRes_refl)
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_finite_basicOpen_cover.AlgebraicGeometry.Scheme.Modules.LocGlue (rO)
 p2m_open_scoped "AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.IdealSheafData AlgebraicGeometry.Scheme.IdealSheafData.IsInvertible" in
 p2m_open "AlgebraicGeometry.Scheme.Modules~restrict_smul_eq" in open _root_.FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_exists_divisor_range_invModule_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme.Modules.RatSec AlgebraicGeometry.Scheme.IdealSheafData.PresMod AlgebraicCurve _root_.CategoryTheory.MonoidalCategory in
 
@@ -466,7 +370,7 @@ theorem AlgebraicGeometry.Scheme.IdealSheafData.IsInvertible.exists_divisor_rang
     let a : Γ(X, W.1) := ψ I.invModule W.1 τ le_rfl (σ.app W.1 (toUnitSection W.1 1))
     have hσW : σ.app W.1 (toUnitSection W.1 1) = a • s := by
       have e1 := eq_smul_frame I.invModule W.1 τ le_rfl (σ.app W.1 (toUnitSection W.1 1))
-      rw [moduleRes_self] at e1
+      rw [moduleRes_refl] at e1
       exact e1
 
     have hIW1 : I.ideal W = Ideal.span {a} := hideal W τ
@@ -523,7 +427,7 @@ theorem AlgebraicGeometry.Scheme.IdealSheafData.IsInvertible.exists_divisor_rang
   omega
 
 open _root_.AlgebraicGeometry _root_.FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_exists_divisor_range_invModule_eq_lSpaceOn.AlgebraicGeometry _root_.CategoryTheory.MonoidalCategory in
-theorem solution
+theorem _root_.AlgebraicGeometry.Scheme.IdealSheafData.IsInvertible.exists_divisor_range_invModule_eq_lSpaceOn
     {K : Type u} [Field K] {X : Scheme.{u}} (x : X ⟶ Spec (CommRingCat.of K))
     [IsIntegral X] [IsSeparated x] [QuasiCompact x] [SmoothOfRelativeDimension 1 x]
     {I : X.IdealSheafData} (hI : I.IsInvertible) :
@@ -555,44 +459,6 @@ end S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_exists_divisor_range_
 end FermatProofs
 end
 section
-attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_pullback_oplax_tensorator PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback SheafOfModules.isIso_ihomModelToIhom
-attribute [-simp] AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply PresheafOfModules.freeεIso_hom_app PresheafOfModules.freeμIso_hom_app PresheafOfModules.InternalHom.IsSheafAux.appAt_toPresheafHom SheafOfModules.ihomSectionsEquivFamily_unit AlgebraicGeometry.Scheme.Modules.restrictHomEquivFamily_apply AlgebraicGeometry.Scheme.Modules.homOfFamily_app_apply SheafOfModules.unit_ihomSectionsEquivFamily AlgebraicGeometry.Scheme.Modules.familyOfHom_app AlgebraicGeometry.Scheme.Modules.restrictUnitIso_hom_app_apply AlgebraicGeometry.Scheme.Modules.restrictUnitIso_inv_app_apply AlgebraicGeometry.Scheme.Modules.restrictHomOfFamily_app_apply AlgebraicGeometry.Scheme.Modules.restrictHomEquivFamily_symm_apply AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ
-
-set_option autoImplicit false
-
-universe u
-
-open CategoryTheory AlgebraicGeometry MonoidalCategory
-
-theorem AlgebraicGeometry.Scheme.IdealSheafData.IsInvertible.exists_divisor_range_invModule_eq_lSpaceOn
-    {K : Type u} [Field K] {X : Scheme.{u}} (x : X ⟶ Spec (CommRingCat.of K))
-    [IsIntegral X] [IsSeparated x] [QuasiCompact x] [SmoothOfRelativeDimension 1 x]
-    {I : X.IdealSheafData} (hI : I.IsInvertible) :
-    letI := (AlgebraicCurve.baseToFunctionField x).toAlgebra
-    ∃ (D : AlgebraicCurve.Divisor K X.functionField)
-      (φ : ∀ U : X.Opens, Γ(I.invModule, U) →+ (X.functionField : Type u)),
-      ((∀ (U V : X.Opens) (h : V ≤ U), Nonempty V →
-          ∀ m : Γ(I.invModule, U), φ V (I.invModule.presheaf.map (homOfLE h).op m) = φ U m) ∧
-      (∀ (U : X.Opens) [Nonempty U] (a : Γ(X, U)) (m : Γ(I.invModule, U)),
-          φ U (a • m) = algebraMap Γ(X, U) X.functionField a * φ U m) ∧
-      (∀ U : X.Opens, Nonempty U → Function.Injective (φ U)) ∧
-      (∀ U : X.Opens, IsAffineOpen U → Nonempty U →
-          Set.range (φ U) = (AlgebraicCurve.lSpaceOn (AlgebraicCurve.placesOf x U) D : Set X.functionField)) ∧
-      (∀ (U : X.Opens) (s : Γ(I.invModule, U)) (y : X), y ∈ U → IsClosed ({y} : Set X) →
-          (∀ (W : X.Opens) (h : W ≤ U), y ∈ W → ∀ m : Γ(I.invModule, W), ∃ a : Γ(X, W), m = a • I.invModule.presheaf.map (homOfLE h).op s) →
-          ∀ v : AlgebraicCurve.Place K X.functionField,
-            (algebraMap (X.presheaf.stalk y) X.functionField).range = v.toValuationSubring.toSubring →
-            WithZero.exp (D v) = v.adicValuation (φ U s))) ∧
-      φ ⊤ (I.invModuleSection.app ⊤ (Scheme.Modules.toUnitSection ⊤ 1)) ≠ 0 ∧
-      (∀ (U : X.Opens) (hU : IsAffineOpen U) (g : Γ(X, U)) (y : X) (hyU : y ∈ U), IsClosed ({y} : Set X) →
-          I.ideal ⟨U, hU⟩ = Ideal.span {g} →
-          ∀ v : AlgebraicCurve.Place K X.functionField,
-            (algebraMap (X.presheaf.stalk y) X.functionField).range = v.toValuationSubring.toSubring →
-            haveI : Nonempty U := ⟨⟨y, hyU⟩⟩
-            D v + v.ord (φ ⊤ (I.invModuleSection.app ⊤ (Scheme.Modules.toUnitSection ⊤ 1))) =
-              v.ord (algebraMap Γ(X, U) X.functionField g)) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_exists_divisor_range_invModule_eq_lSpaceOn.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_exists_divisor_range_module_eq_lSpaceOn
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
 attribute [-simp] AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply
@@ -617,190 +483,12 @@ p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeo
 
 variable {X : Scheme.{u}} (M : X.Modules)
 
-noncomputable abbrev rM {V W : X.Opens} (h : V ≤ W) : Γ(M, W) → Γ(M, V) := fun y => M.presheaf.map (homOfLE h).op y
-
-noncomputable abbrev rO {V W : X.Opens} (h : V ≤ W) : Γ(X, W) → Γ(X, V) := fun g => X.presheaf.map (homOfLE h).op g
-
-theorem moduleRes_moduleRes {V₁ V₂ V₃ : X.Opens} (h₂₁ : V₂ ≤ V₁) (h₃₂ : V₃ ≤ V₂) (y : Γ(M, V₁)) :
-    rM M h₃₂ (rM M h₂₁ y) = rM M (h₃₂.trans h₂₁) y := by
-  show (M.presheaf.map (homOfLE h₂₁).op ≫ M.presheaf.map (homOfLE h₃₂).op) y = _
-  rw [← Functor.map_comp]; rfl
-
-omit M in
-theorem restrictionMap_restrictionMap {V₁ V₂ V₃ : X.Opens} (h₂₁ : V₂ ≤ V₁) (h₃₂ : V₃ ≤ V₂) (g : Γ(X, V₁)) :
-    rO h₃₂ (rO h₂₁ g) = rO (h₃₂.trans h₂₁) g := by
-  show (X.presheaf.map (homOfLE h₂₁).op ≫ X.presheaf.map (homOfLE h₃₂).op).hom g = _
-  rw [← Functor.map_comp]; rfl
-
-theorem moduleRes_self {V : X.Opens} (h : V ≤ V) (y : Γ(M, V)) : rM M h y = y := by
-  show (M.presheaf.map (homOfLE h).op) y = y
-  rw [Subsingleton.elim (homOfLE h) (𝟙 V), op_id, M.presheaf.map_id]; rfl
-
-omit M in
-theorem structureRes_self {V : X.Opens} (h : V ≤ V) (g : Γ(X, V)) : rO h g = g := by
-  show (X.presheaf.map (homOfLE h).op).hom g = g
-  rw [Subsingleton.elim (homOfLE h) (𝟙 V), op_id, X.presheaf.map_id]; rfl
-
-theorem rM_smul {V W : X.Opens} (h : V ≤ W) (g : Γ(X, W)) (y : Γ(M, W)) :
-    rM M h (g • y) = rO h g • rM M h y := M.map_smul _ _ _
-
-omit M in
-theorem rO_one {V W : X.Opens} (h : V ≤ W) : rO h (1 : Γ(X, W)) = 1 := map_one _
-
-omit M in
-theorem structureRes_zero {V W : X.Opens} (h : V ≤ W) : rO h (0 : Γ(X, W)) = 0 := map_zero _
-
-section Transport
-
-variable (V : X.Opens) (e : M.restrict V.ι ≅ SheafOfModules.unit V.toScheme.ringCatSheaf)
-
-theorem hat_eq {W : X.Opens} (hWV : W ≤ V) : V.ι ''ᵁ V.ι ⁻¹ᵁ W = W := by
-  rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι, inf_eq_right.mpr hWV]
-
-theorem le_hat {W : X.Opens} (hWV : W ≤ V) : W ≤ V.ι ''ᵁ V.ι ⁻¹ᵁ W := (hat_eq V hWV).ge
-theorem hat_le {W : X.Opens} (hWV : W ≤ V) : V.ι ''ᵁ V.ι ⁻¹ᵁ W ≤ W := (hat_eq V hWV).le
-
-noncomputable def eApp (W : X.Opens) (m : Γ(M, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) : Γ(X, V.ι ''ᵁ V.ι ⁻¹ᵁ W) :=
-  (e.hom.app (V.ι ⁻¹ᵁ W)).hom m
-
-noncomputable def eInv (W : X.Opens) (a : Γ(X, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) : Γ(M, V.ι ''ᵁ V.ι ⁻¹ᵁ W) :=
-  (e.inv.app (V.ι ⁻¹ᵁ W)).hom a
-
-theorem eInv_eApp (W : X.Opens) (m : Γ(M, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) : eInv M V e W (eApp M V e W m) = m := by
-  show (e.hom.app (V.ι ⁻¹ᵁ W) ≫ e.inv.app (V.ι ⁻¹ᵁ W)).hom m = m
-  rw [← Hom.comp_app, e.hom_inv_id, Hom.id_app]; rfl
-
-theorem eApp_eInv (W : X.Opens) (a : Γ(X, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) : eApp M V e W (eInv M V e W a) = a := by
-  show (e.inv.app (V.ι ⁻¹ᵁ W) ≫ e.hom.app (V.ι ⁻¹ᵁ W)).hom a = a
-  rw [← Hom.comp_app, e.inv_hom_id, Hom.id_app]; rfl
-
-theorem eApp_zero (W : X.Opens) : eApp M V e W 0 = 0 := (e.hom.app (V.ι ⁻¹ᵁ W)).hom.map_zero
-
-theorem restrict_smul_eq (W' : V.toScheme.Opens) (b : Γ(V.toScheme, W')) (m : Γ(M.restrict V.ι, W')) :
-    (HSMul.hSMul (α := Γ(V.toScheme, W')) (β := Γ(M.restrict V.ι, W')) b m : Γ(M, V.ι ''ᵁ W'))
-      = HSMul.hSMul (α := Γ(X, V.ι ''ᵁ W')) (β := Γ(M, V.ι ''ᵁ W')) ((Scheme.Hom.appIso V.ι W').inv b) m := rfl
-
-theorem eApp_smul (W : X.Opens) (a : Γ(X, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) (m : Γ(M, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) :
-    eApp M V e W (a • m) = a * eApp M V e W m := by
-  have hinv : (Scheme.Hom.appIso V.ι (V.ι ⁻¹ᵁ W)).inv a = a := by
-    rw [Scheme.Opens.ι_appIso]; rfl
-  have h := Hom.app_smul e.hom (U := V.ι ⁻¹ᵁ W) a m
-  have hl := restrict_smul_eq M V (V.ι ⁻¹ᵁ W) a m
-  rw [hinv] at hl
-  unfold eApp
-  rw [← hl]
-  exact h.trans rfl
-
-theorem eApp_res {W₁ W₂ : X.Opens} (h : W₂ ≤ W₁) (m : Γ(M, V.ι ''ᵁ V.ι ⁻¹ᵁ W₁)) :
-    eApp M V e W₂ (rM M (Scheme.Hom.image_mono V.ι (Scheme.Hom.preimage_mono V.ι h)) m)
-      = rO (Scheme.Hom.image_mono V.ι (Scheme.Hom.preimage_mono V.ι h)) (eApp M V e W₁ m) := by
-  have hnat := e.hom.mapPresheaf.naturality (homOfLE (Scheme.Hom.preimage_mono V.ι h)).op
-  have hx := ConcreteCategory.congr_hom hnat m
-  simp only [ConcreteCategory.comp_apply, mapPresheaf_app] at hx
-  have e1 : (Scheme.Hom.opensFunctor V.ι).map (homOfLE (Scheme.Hom.preimage_mono V.ι h))
-      = homOfLE (Scheme.Hom.image_mono V.ι (Scheme.Hom.preimage_mono V.ι h)) := Subsingleton.elim _ _
-  rw [restrict_map, e1] at hx
-  exact hx
-
-noncomputable def ψ {W : X.Opens} (hWV : W ≤ V) (m : Γ(M, W)) : Γ(X, W) :=
-  rO (le_hat V hWV) (eApp M V e W (rM M (hat_le V hWV) m))
-
-noncomputable def ψinv {W : X.Opens} (hWV : W ≤ V) (a : Γ(X, W)) : Γ(M, W) :=
-  rM M (le_hat V hWV) (eInv M V e W (rO (hat_le V hWV) a))
-
-theorem moduleRes_leHat_hatLe {W : X.Opens} (hWV : W ≤ V) (m : Γ(M, W)) : rM M (le_hat V hWV) (rM M (hat_le V hWV) m) = m := by
-  rw [moduleRes_moduleRes, moduleRes_self]
-theorem moduleRes_hatLe_leHat {W : X.Opens} (hWV : W ≤ V) (m : Γ(M, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) :
-    rM M (hat_le V hWV) (rM M (le_hat V hWV) m) = m := by
-  rw [moduleRes_moduleRes, moduleRes_self]
-omit M e in
-theorem structureRes_leHat_hatLe {W : X.Opens} (hWV : W ≤ V) (a : Γ(X, W)) : rO (le_hat V hWV) (rO (hat_le V hWV) a) = a := by
-  rw [restrictionMap_restrictionMap, structureRes_self]
-omit M e in
-theorem structureRes_hatLe_leHat {W : X.Opens} (hWV : W ≤ V) (a : Γ(X, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) :
-    rO (hat_le V hWV) (rO (le_hat V hWV) a) = a := by
-  rw [restrictionMap_restrictionMap, structureRes_self]
-
-theorem ψ_ψinv {W : X.Opens} (hWV : W ≤ V) (a : Γ(X, W)) : ψ M V e hWV (ψinv M V e hWV a) = a := by
-  simp only [ψ, ψinv]
-  rw [moduleRes_hatLe_leHat M V hWV, eApp_eInv, structureRes_leHat_hatLe V hWV]
-
-theorem ψinv_ψ {W : X.Opens} (hWV : W ≤ V) (m : Γ(M, W)) : ψinv M V e hWV (ψ M V e hWV m) = m := by
-  simp only [ψ, ψinv]
-  rw [structureRes_hatLe_leHat V hWV, eInv_eApp, moduleRes_leHat_hatLe M V hWV]
-
-theorem ψ_injective {W : X.Opens} (hWV : W ≤ V) : Function.Injective (ψ M V e hWV) :=
-  Function.LeftInverse.injective (ψinv_ψ M V e hWV)
-
-theorem ψ_zero {W : X.Opens} (hWV : W ≤ V) : ψ M V e hWV 0 = 0 := by
-  simp only [ψ]
-  show rO (le_hat V hWV) (eApp M V e W ((M.presheaf.map _) 0)) = 0
-  rw [map_zero, eApp_zero]; exact map_zero _
-
-theorem ψ_smul {W : X.Opens} (hWV : W ≤ V) (a : Γ(X, W)) (m : Γ(M, W)) :
-    ψ M V e hWV (a • m) = a * ψ M V e hWV m := by
-  simp only [ψ]
-  rw [rM_smul, eApp_smul]
-  show (X.presheaf.map _).hom (_ * _) = a * _
-  rw [map_mul]
-  congr 1
-  exact structureRes_leHat_hatLe V hWV a
-
-theorem ψ_res {W₁ W₂ : X.Opens} (h₁ : W₁ ≤ V) (h : W₂ ≤ W₁) (m : Γ(M, W₁)) :
-    ψ M V e (h.trans h₁) (rM M h m) = rO h (ψ M V e h₁ m) := by
-  simp only [ψ]
-  have lhs : rM M (hat_le V (h.trans h₁)) (rM M h m)
-      = rM M (Scheme.Hom.image_mono V.ι (Scheme.Hom.preimage_mono V.ι h)) (rM M (hat_le V h₁) m) := by
-    rw [moduleRes_moduleRes, moduleRes_moduleRes]
-  rw [lhs, eApp_res M V e h, restrictionMap_restrictionMap, restrictionMap_restrictionMap]
-
-noncomputable def frame : Γ(M, V) := ψinv M V e le_rfl 1
-
-theorem ψ_frame : ψ M V e le_rfl (frame M V e) = 1 := ψ_ψinv M V e le_rfl 1
-
-theorem trivialization_moduleRes_frame {W : X.Opens} (hWV : W ≤ V) : ψ M V e hWV (rM M hWV (frame M V e)) = 1 := by
-  have h := ψ_res M V e le_rfl hWV (frame M V e)
-  rw [ψ_frame, rO_one] at h
-  exact h
-
-theorem eq_smul_frame {W : X.Opens} (hWV : W ≤ V) (m : Γ(M, W)) :
-    m = ψ M V e hWV m • rM M hWV (frame M V e) := by
-  apply ψ_injective M V e hWV
-  rw [ψ_smul, trivialization_moduleRes_frame, mul_one]
-
-end Transport
-
 section Integral
 
 variable [IsIntegral X]
 
 omit M in
-
-noncomputable abbrev alg (U : X.Opens) [Nonempty U] (a : Γ(X, U)) : X.functionField :=
-  (X.germToFunctionField U).hom a
-
-omit M in
-theorem toFunctionField_structureRes {U W : X.Opens} [Nonempty U] [Nonempty W] (h : W ≤ U) (a : Γ(X, U)) :
-    alg W (rO h a) = alg U a := by
-  show (X.presheaf.map (homOfLE h).op ≫ X.germToFunctionField W).hom a = _
-  unfold Scheme.germToFunctionField
-  rw [TopCat.Presheaf.germ_res]
-
-omit M in
-theorem alg_injective (U : X.Opens) [Nonempty U] : Function.Injective (alg (X := X) U) :=
-  Scheme.germToFunctionField_injective X U
-
-omit M in
-theorem alg_one (U : X.Opens) [Nonempty U] : alg U (1 : Γ(X, U)) = 1 := map_one _
-
-omit M in
-theorem alg_zero (U : X.Opens) [Nonempty U] : alg U (0 : Γ(X, U)) = 0 := map_zero _
-
-omit M in
-theorem alg_add (U : X.Opens) [Nonempty U] (a b : Γ(X, U)) : alg U (a + b) = alg U a + alg U b := map_add _ _ _
-
-omit M in
-theorem alg_mul (U : X.Opens) [Nonempty U] (a b : Γ(X, U)) : alg U (a * b) = alg U a * alg U b := map_mul _ _ _
+theorem alg_one (U : X.Opens) [Nonempty U] : FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U (1 : Γ(X, U)) = 1 := map_one _
 
 end Integral
 
@@ -810,44 +498,14 @@ open AlgebraicCurve WithZero
 
 variable {K : Type u} [Field K] (x : X ⟶ Spec (CommRingCat.of K)) [IsIntegral X] [SmoothOfRelativeDimension 1 x]
 
-omit M in
-
-theorem adicValuation_alg_le_one (W : X.Opens) (y : X) (hyW : y ∈ W) (hy : IsClosed ({y} : Set X))
-    (v : letI := (baseToFunctionField x).toAlgebra; Place K X.functionField)
-    (hv : letI := (baseToFunctionField x).toAlgebra
-      (algebraMap (X.presheaf.stalk y) X.functionField).range = v.toValuationSubring.toSubring)
-    (a : Γ(X, W)) :
-    letI := (baseToFunctionField x).toAlgebra
-    haveI : Nonempty W := ⟨⟨y, hyW⟩⟩
-    v.adicValuation (alg W a) ≤ 1 := by
-  let := (baseToFunctionField x).toAlgebra
-  have : Nonempty W := ⟨⟨y, hyW⟩⟩
-
-  obtain ⟨W', hW'aff, hyW', hW'W⟩ :=
-    (Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens) hyW
-  have : Nonempty W' := ⟨⟨y, hyW'⟩⟩
-  rw [← toFunctionField_structureRes hW'W a]
-  apply (Place.mem_iff_adicValuation_le_one v).mp
-  have hmem : alg W' (rO hW'W a) ∈ (algebraMap Γ(X, W') X.functionField).range := ⟨rO hW'W a, rfl⟩
-  rw [range_algebraMap_functionField_eq_iInf_of_isAffineOpen x W' hW'aff] at hmem
-  have h2 := (Subring.mem_iInf.mp hmem) v
-  have h3 := (Subring.mem_iInf.mp h2) ⟨y, hyW', hy, hv⟩
-  exact h3
-
-def IsGeneratorAt (U : X.Opens) (s : Γ(M, U)) (y : X) : Prop :=
-  ∀ (W : X.Opens) (h : W ≤ U), y ∈ W → ∀ m : Γ(M, W), ∃ a : Γ(X, W), m = a • rM M h s
-
-omit x [IsIntegral X] in
-theorem isGeneratorAt_frame (V : X.Opens) (e : M.restrict V.ι ≅ SheafOfModules.unit V.toScheme.ringCatSheaf)
-    (y : X) : IsGeneratorAt M V (frame M V e) y :=
-  fun _ h _ m => ⟨ψ M V e h m, eq_smul_frame M V e h m⟩
-
+open FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_exists_divisor_range_invModule_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec (IsGeneratorAt)
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_bijective_smul_unit_app_of_bijective_smul.AlgebraicGeometry.Scheme.Modules.FramePullback (res res_res)
 omit x [IsIntegral X] in
 theorem isGeneratorAt_moduleRes {U W : X.Opens} (h : W ≤ U) (s : Γ(M, U)) (y : X) (hs : IsGeneratorAt M U s y) :
-    IsGeneratorAt M W (rM M h s) y := by
+    IsGeneratorAt M W (res M h s) y := by
   intro W' h' hyW' m
   obtain ⟨a, ha⟩ := hs W' (h'.trans h) hyW' m
-  exact ⟨a, by rw [moduleRes_moduleRes]; exact ha⟩
+  exact ⟨a, by rw [res_res]; exact ha⟩
 
 end Places
 
@@ -881,9 +539,10 @@ theorem fn_sub (U : X.Opens) (m m' : Γ(I.module, U)) : fn I U (m - m') = fn I U
 theorem fn_smul (U : X.Opens) (a : Γ(X, U)) (m : Γ(I.module, U)) : fn I U (a • m) = a * fn I U m := by
   simp only [fn, Scheme.Modules.Hom.app_smul]; rfl
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_bijective_smul_unit_app_of_bijective_smul.AlgebraicGeometry.Scheme.Modules.FramePullback (res)
 theorem toFunction_restrictModule {U W : X.Opens} (h : W ≤ U) (m : Γ(I.module, U)) :
-    fn I W (rM I.module h m) = rO h (fn I U m) := by
-  simp only [fn, rM, rO]
+    fn I W (res I.module h m) = FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_finite_basicOpen_cover.AlgebraicGeometry.Scheme.Modules.LocGlue.rO h (fn I U m) := by
+  simp only [fn, res, FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_finite_basicOpen_cover.AlgebraicGeometry.Scheme.Modules.LocGlue.rO]
   have nat := (I.moduleι.mapPresheaf).naturality (homOfLE h).op
   have hx := congrFun (congrArg (fun f => (ConcreteCategory.hom f : Γ(I.module, U) → Γ(𝟙_ X.Modules, W))) nat) m
   simp only [ConcreteCategory.comp_apply, Scheme.Modules.mapPresheaf_app] at hx
@@ -912,6 +571,7 @@ theorem range_fn_affine (U : X.Opens) (hU : IsAffineOpen U) :
     rw [hm]
     rfl
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_exists_divisor_range_invModule_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec (structureRes_zero)
 theorem fn_injective (U : X.Opens) : Function.Injective (fn I U) := by
   intro m m' hmm
   rw [← sub_eq_zero] at hmm ⊢
@@ -920,7 +580,7 @@ theorem fn_injective (U : X.Opens) : Function.Injective (fn I U) := by
   clear_value n
   clear hn m m'
 
-  have hloc : ∀ (W : X.Opens) (hW : IsAffineOpen W) (h : W ≤ U), rM I.module h n = 0 := by
+  have hloc : ∀ (W : X.Opens) (hW : IsAffineOpen W) (h : W ≤ U), res I.module h n = 0 := by
     intro W hW h
     apply fn_injective_affine I W hW
     rw [toFunction_restrictModule, hmm, fn_zero, structureRes_zero]
@@ -936,7 +596,7 @@ theorem fn_injective (U : X.Opens) : Function.Injective (fn I U) := by
     exact Opens.mem_iSup.mpr ⟨⟨y, hy⟩, hzW ⟨y, hy⟩⟩
   · intro z
     have := hloc (W z) (hWaff z) (hWU z)
-    simp only [rM] at this
+    simp only [res] at this
     rw [map_zero]
     exact this
 
@@ -944,6 +604,7 @@ section Curve
 
 variable {K : Type u} [Field K] (x : X ⟶ Spec (CommRingCat.of K)) [IsIntegral X] [SmoothOfRelativeDimension 1 x]
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_exists_divisor_range_invModule_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec (frame ψ_frame ψ_zero)
 omit x [IsIntegral X] [SmoothOfRelativeDimension 1 x] in
 
 theorem frame_ne_zero (V : X.Opens) [Nonempty V]
@@ -953,37 +614,15 @@ theorem frame_ne_zero (V : X.Opens) [Nonempty V]
   rw [h, ψ_zero] at h1
   exact zero_ne_one h1
 
-theorem adicValuation_alg_eq_of_span_eq (W : X.Opens) (y : X) (hyW : y ∈ W) (hy : IsClosed ({y} : Set X))
-    (v : letI := (baseToFunctionField x).toAlgebra; Place K X.functionField)
-    (hv : letI := (baseToFunctionField x).toAlgebra
-      (algebraMap (X.presheaf.stalk y) X.functionField).range = v.toValuationSubring.toSubring)
-    (g g' : Γ(X, W)) (hgg' : Ideal.span {g} = Ideal.span {g'}) :
-    letI := (baseToFunctionField x).toAlgebra
-    haveI : Nonempty W := ⟨⟨y, hyW⟩⟩
-    v.adicValuation (alg W g) = v.adicValuation (alg W g') := by
-  let := (baseToFunctionField x).toAlgebra
-  have : Nonempty W := ⟨⟨y, hyW⟩⟩
-  have h1 : g ∈ Ideal.span {g'} := hgg' ▸ Ideal.mem_span_singleton_self g
-  have h2 : g' ∈ Ideal.span {g} := hgg'.symm ▸ Ideal.mem_span_singleton_self g'
-  obtain ⟨a, ha⟩ := Ideal.mem_span_singleton'.mp h1
-  obtain ⟨b, hb⟩ := Ideal.mem_span_singleton'.mp h2
-  apply le_antisymm
-  · rw [← ha, alg_mul, Valuation.map_mul]
-    calc v.adicValuation (alg W a) * v.adicValuation (alg W g')
-        ≤ 1 * v.adicValuation (alg W g') :=
-          mul_le_mul_left (adicValuation_alg_le_one x W y hyW hy v hv a) _
-      _ = v.adicValuation (alg W g') := one_mul _
-  · rw [← hb, alg_mul, Valuation.map_mul]
-    calc v.adicValuation (alg W b) * v.adicValuation (alg W g)
-        ≤ 1 * v.adicValuation (alg W g) :=
-          mul_le_mul_left (adicValuation_alg_le_one x W y hyW hy v hv b) _
-      _ = v.adicValuation (alg W g) := one_mul _
-
 end Curve
 
 end AlgebraicGeometry.Scheme.IdealSheafData.PresMod
 
 namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "Scheme.Modules.Hom.app_smul Scheme.germToFunctionField SmoothOfRelativeDimension Scheme.Hom Scheme.germToFunctionField_injective Scheme.Opens.ι_appIso Scheme.Modules.Hom Scheme.Hom.image_preimage_eq_opensRange_inf QuasiCompact Spec IsIntegral Scheme.Modules.mapPresheaf_app Scheme Scheme.Modules.restrictFunctorIsoPullback Scheme.Hom.appIso Scheme.Hom.preimage_mono IsSeparated IsAffineOpen Scheme.Modules Scheme.Opens Scheme.Hom.image_mono Scheme.Hom.opensFunctor Scheme.Opens.opensRange_ι Scheme.IdealSheafData Scheme.Modules.IsInvertible Scheme.Modules.ofUnitSection Scheme.IdealSheafData.IsInvertible Scheme.Modules.IsInvertible.exists_divisor_range_eq_lSpaceOn Scheme.Modules.exists_forall_eq_mul_of_presentations" namespace Scheme p2m_export "AlgebraicGeometry.Scheme" "Modules.Hom.app_smul germToFunctionField ringCatSheaf Hom.id_app Hom germToFunctionField_injective Γ Opens.ι_appIso Modules.Hom Hom.image_preimage_eq_opensRange_inf Modules.mapPresheaf_app Modules.restrictFunctorIsoPullback Hom.appIso functionField Hom.preimage_mono affineOpens Hom.comp_app isBasis_affineOpens Modules Opens Hom.image_mono Hom.opensFunctor Opens.opensRange_ι restrict IdealSheafData Modules.IsInvertible Modules.ofUnitSection IdealSheafData.IsInvertible Modules.IsInvertible.exists_divisor_range_eq_lSpaceOn Modules.exists_forall_eq_mul_of_presentations" namespace IdealSheafData p2m_export "AlgebraicGeometry.Scheme.IdealSheafData" "map map_id ideal map_comp map_ideal module moduleι IsInvertible range_moduleIota_app_and_injective IsInvertible.isInvertible_module" namespace IsInvertible p2m_export "AlgebraicGeometry.Scheme.IdealSheafData.IsInvertible" "isInvertible_module" end AlgebraicGeometry.Scheme.IdealSheafData.IsInvertible
+open FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_exists_divisor_range_invModule_eq_lSpaceOn.AlgebraicGeometry.Scheme.IdealSheafData.PresMod (adicValuation_alg_eq_of_span_eq)
+open FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_exists_divisor_range_invModule_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec (IsGeneratorAt frame isGeneratorAt_frame toFunctionField_structureRes)
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_linearMap_sections_tensorPow_twistObj.S1Sketch (moduleRes_refl)
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_bijective_smul_unit_app_of_bijective_smul.AlgebraicGeometry.Scheme.Modules.FramePullback (res)
 p2m_open_scoped "AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.IdealSheafData AlgebraicGeometry.Scheme.IdealSheafData.IsInvertible" in
 open _root_.AlgebraicGeometry.Scheme.Modules _root_.FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_exists_divisor_range_module_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme.Modules.RatSec AlgebraicGeometry.Scheme.IdealSheafData.PresMod AlgebraicCurve in
 
@@ -1029,11 +668,11 @@ theorem AlgebraicGeometry.Scheme.IdealSheafData.IsInvertible.exists_divisor_rang
 
   let φ₀ : ∀ U : X.Opens, Γ(I.module, U) →+ (X.functionField : Type u) := fun U =>
     if hU : Nonempty U then
-      { toFun := fun m => alg U (fn I U m)
-        map_zero' := by rw [fn_zero, alg_zero]
-        map_add' := fun m m' => by rw [fn_add, alg_add] }
+      { toFun := fun m => FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U (fn I U m)
+        map_zero' := by rw [fn_zero, FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg_zero]
+        map_add' := fun m m' => by rw [fn_add, FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg_add] }
     else 0
-  have hφ₀ : ∀ (U : X.Opens) [hU : Nonempty U] (m : Γ(I.module, U)), φ₀ U m = alg U (fn I U m) := by
+  have hφ₀ : ∀ (U : X.Opens) [hU : Nonempty U] (m : Γ(I.module, U)), φ₀ U m = FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U (fn I U m) := by
     intro U hU m
     simp only [φ₀, dite_eq_left hU]
     rfl
@@ -1043,17 +682,17 @@ theorem AlgebraicGeometry.Scheme.IdealSheafData.IsInvertible.exists_divisor_rang
     have := hV
     have : Nonempty U := let ⟨⟨z, hz⟩⟩ := hV; ⟨⟨z, h hz⟩⟩
     rw [hφ₀, hφ₀]
-    change alg V (fn I V (rM I.module h m)) = _
+    change FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg V (fn I V (res I.module h m)) = _
     rw [toFunction_restrictModule, toFunctionField_structureRes]
   have n2 : ∀ (U : X.Opens) [Nonempty U] (a : Γ(X, U)) (m : Γ(I.module, U)),
       φ₀ U (a • m) = algebraMap Γ(X, U) X.functionField a * φ₀ U m := by
     intro U hU a m
-    rw [hφ₀, hφ₀, fn_smul, alg_mul]
+    rw [hφ₀, hφ₀, fn_smul, FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg_mul]
     rfl
   have n3 : ∀ U : X.Opens, Nonempty U → Function.Injective (φ₀ U) := by
     intro U hU m m' h
     rw [hφ₀, hφ₀] at h
-    exact fn_injective I U (alg_injective U h)
+    exact fn_injective I U (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg_injective U h)
 
   obtain ⟨V₀, e₀, hηV₀⟩ := htriv (genericPoint X)
   have : Nonempty V₀ := ⟨⟨genericPoint X, hηV₀⟩⟩
@@ -1074,14 +713,14 @@ theorem AlgebraicGeometry.Scheme.IdealSheafData.IsInvertible.exists_divisor_rang
     have hWV : W ≤ V := hWle.trans inf_le_right
     have : Nonempty W := ⟨⟨y, hyW⟩⟩
 
-    let s : Γ(I.module, W) := rM I.module hWV (frame I.module V e)
+    let s : Γ(I.module, W) := res I.module hWV (frame I.module V e)
     have hs : IsGeneratorAt I.module W s y := isGeneratorAt_moduleRes I.module hWV _ y (isGeneratorAt_frame I.module V e y)
     let g' : Γ(X, W) := fn I W s
 
-    have hIW : I.ideal ⟨W, hWaff⟩ = Ideal.span {rO hWU g} := by
+    have hIW : I.ideal ⟨W, hWaff⟩ = Ideal.span {FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_finite_basicOpen_cover.AlgebraicGeometry.Scheme.Modules.LocGlue.rO hWU g} := by
       rw [← I.map_ideal (U := ⟨W, hWaff⟩) (V := ⟨U, hU⟩) hWU, hg, Ideal.map_span, Set.image_singleton]
       rfl
-    have hspan : Ideal.span {g'} = Ideal.span {rO hWU g} := by
+    have hspan : Ideal.span {g'} = Ideal.span {FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_finite_basicOpen_cover.AlgebraicGeometry.Scheme.Modules.LocGlue.rO hWU g} := by
       rw [← hIW]
       apply le_antisymm
       · rw [Ideal.span_singleton_le_iff_mem]
@@ -1092,27 +731,27 @@ theorem AlgebraicGeometry.Scheme.IdealSheafData.IsInvertible.exists_divisor_rang
         have hf' : f ∈ Set.range (fn I W) := by rw [range_fn_affine I W hWaff]; exact hf
         obtain ⟨m, rfl⟩ := hf'
         obtain ⟨a, ha⟩ := hs W le_rfl hyW m
-        rw [ha, moduleRes_self, fn_smul]
+        rw [ha, moduleRes_refl, fn_smul]
         exact Ideal.mul_mem_left _ a (Ideal.mem_span_singleton_self _)
 
     have key := h5 W s y hyW hy (fun W' h hyW' m => hs W' h hyW' m) v hv
     rw [hc W s, hφ₀, Valuation.map_mul] at key
-    change WithZero.exp (D v) = v.adicValuation c * v.adicValuation (alg W g') at key
-    rw [adicValuation_alg_eq_of_span_eq x W y hyW hy v hv g' (rO hWU g) hspan, toFunctionField_structureRes] at key
+    change WithZero.exp (D v) = v.adicValuation c * v.adicValuation (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg W g') at key
+    rw [adicValuation_alg_eq_of_span_eq x W y hyW hy v hv g' (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_finite_basicOpen_cover.AlgebraicGeometry.Scheme.Modules.LocGlue.rO hWU g) hspan, toFunctionField_structureRes] at key
 
     have hc' : v.adicValuation c ≠ 0 := (Valuation.ne_zero_iff _).mpr hc0
-    have hg' : v.adicValuation (alg U g) ≠ 0 := by
+    have hg' : v.adicValuation (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U g) ≠ 0 := by
       intro h0
       rw [h0, mul_zero] at key
       exact WithZero.exp_ne_zero key
     have := congrArg WithZero.log key
     rw [WithZero.log_exp, WithZero.log_mul hc' hg'] at this
     simp only [Place.ord]
-    change D v + -WithZero.log (v.adicValuation c) + -WithZero.log (v.adicValuation (alg U g)) = 0
+    change D v + -WithZero.log (v.adicValuation c) + -WithZero.log (v.adicValuation (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U g)) = 0
     omega
 
 open _root_.AlgebraicGeometry _root_.FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_exists_divisor_range_module_eq_lSpaceOn.AlgebraicGeometry _root_.CategoryTheory.MonoidalCategory in
-theorem solution
+theorem _root_.AlgebraicGeometry.Scheme.IdealSheafData.IsInvertible.exists_divisor_range_module_eq_lSpaceOn
     {K : Type u} [Field K] {X : Scheme.{u}} (x : X ⟶ Spec (CommRingCat.of K))
     [IsIntegral X] [IsSeparated x] [QuasiCompact x] [SmoothOfRelativeDimension 1 x]
     {I : X.IdealSheafData} (hI : I.IsInvertible) :
@@ -1143,45 +782,6 @@ theorem solution
   AlgebraicGeometry.Scheme.IdealSheafData.IsInvertible.exists_divisor_range_module_eq_lSpaceOn' x hI
 end S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_exists_divisor_range_module_eq_lSpaceOn
 end FermatProofs
-end
-section
-attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
-attribute [-simp] AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply
-
-set_option autoImplicit false
-
-universe u
-
-open CategoryTheory AlgebraicGeometry MonoidalCategory
-
-theorem AlgebraicGeometry.Scheme.IdealSheafData.IsInvertible.exists_divisor_range_module_eq_lSpaceOn
-    {K : Type u} [Field K] {X : Scheme.{u}} (x : X ⟶ Spec (CommRingCat.of K))
-    [IsIntegral X] [IsSeparated x] [QuasiCompact x] [SmoothOfRelativeDimension 1 x]
-    {I : X.IdealSheafData} (hI : I.IsInvertible) :
-    letI := (AlgebraicCurve.baseToFunctionField x).toAlgebra
-    ∃ (D : AlgebraicCurve.Divisor K X.functionField)
-      (φ : ∀ U : X.Opens, Γ(I.module, U) →+ (X.functionField : Type u)),
-      ((∀ (U V : X.Opens) (h : V ≤ U), Nonempty V →
-          ∀ m : Γ(I.module, U), φ V (I.module.presheaf.map (homOfLE h).op m) = φ U m) ∧
-      (∀ (U : X.Opens) [Nonempty U] (a : Γ(X, U)) (m : Γ(I.module, U)),
-          φ U (a • m) = algebraMap Γ(X, U) X.functionField a * φ U m) ∧
-      (∀ U : X.Opens, Nonempty U → Function.Injective (φ U)) ∧
-      (∀ U : X.Opens, IsAffineOpen U → Nonempty U →
-          Set.range (φ U) = (AlgebraicCurve.lSpaceOn (AlgebraicCurve.placesOf x U) D : Set X.functionField)) ∧
-      (∀ (U : X.Opens) (s : Γ(I.module, U)) (y : X), y ∈ U → IsClosed ({y} : Set X) →
-          (∀ (W : X.Opens) (h : W ≤ U), y ∈ W → ∀ m : Γ(I.module, W), ∃ a : Γ(X, W), m = a • I.module.presheaf.map (homOfLE h).op s) →
-          ∀ v : AlgebraicCurve.Place K X.functionField,
-            (algebraMap (X.presheaf.stalk y) X.functionField).range = v.toValuationSubring.toSubring →
-            WithZero.exp (D v) = v.adicValuation (φ U s))) ∧
-      ∃ c : X.functionField, c ≠ 0 ∧
-        (∀ (U : X.Opens) [Nonempty U] (m : Γ(I.module, U)),
-            φ U m = c * algebraMap Γ(X, U) X.functionField (Scheme.Modules.ofUnitSection U (I.moduleι.app U m))) ∧
-        (∀ (U : X.Opens) (hU : IsAffineOpen U) (g : Γ(X, U)) (y : X) (hyU : y ∈ U), IsClosed ({y} : Set X) →
-            I.ideal ⟨U, hU⟩ = Ideal.span {g} →
-            ∀ v : AlgebraicCurve.Place K X.functionField,
-              (algebraMap (X.presheaf.stalk y) X.functionField).range = v.toValuationSubring.toSubring →
-              haveI : Nonempty U := ⟨⟨y, hyU⟩⟩
-              D v + v.ord c + v.ord (algebraMap Γ(X, U) X.functionField g) = 0) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_exists_divisor_range_module_eq_lSpaceOn.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Hom_ord_eq_of_ker_pow_ideal_eq_span
@@ -1244,16 +844,12 @@ noncomputable def eApp (W : X.Opens) (m : Γ(M, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) : �
 noncomputable def eInv (W : X.Opens) (a : Γ(X, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) : Γ(M, V.ι ''ᵁ V.ι ⁻¹ᵁ W) :=
   (e.inv.app (V.ι ⁻¹ᵁ W)).hom a
 
-theorem restrict_smul_eq (W' : V.toScheme.Opens) (b : Γ(V.toScheme, W')) (m : Γ(M.restrict V.ι, W')) :
-    (HSMul.hSMul (α := Γ(V.toScheme, W')) (β := Γ(M.restrict V.ι, W')) b m : Γ(M, V.ι ''ᵁ W'))
-      = HSMul.hSMul (α := Γ(X, V.ι ''ᵁ W')) (β := Γ(M, V.ι ''ᵁ W')) ((Scheme.Hom.appIso V.ι W').inv b) m := rfl
-
 theorem eApp_smul (W : X.Opens) (a : Γ(X, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) (m : Γ(M, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) :
     eApp M V e W (a • m) = a * eApp M V e W m := by
   have hinv : (Scheme.Hom.appIso V.ι (V.ι ⁻¹ᵁ W)).inv a = a := by
     rw [Scheme.Opens.ι_appIso]; rfl
   have h := Hom.app_smul e.hom (U := V.ι ⁻¹ᵁ W) a m
-  have hl := restrict_smul_eq M V (V.ι ⁻¹ᵁ W) a m
+  have hl := FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_locallyTrivial.AlgebraicGeometry.Scheme.Modules.LocTriv.restrict_smul_eq M V (V.ι ⁻¹ᵁ W) a m
   rw [hinv] at hl
   unfold eApp
   rw [← hl]
@@ -1305,25 +901,11 @@ section Integral
 variable [IsIntegral X]
 
 omit M in
-
-noncomputable abbrev alg (U : X.Opens) [Nonempty U] (a : Γ(X, U)) : X.functionField :=
-  (X.germToFunctionField U).hom a
-
-omit M in
-theorem alg_injective (U : X.Opens) [Nonempty U] : Function.Injective (alg (X := X) U) :=
+theorem alg_injective (U : X.Opens) [Nonempty U] : Function.Injective (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg (X := X) U) :=
   Scheme.germToFunctionField_injective X U
 
 omit M in
-theorem alg_one (U : X.Opens) [Nonempty U] : alg U (1 : Γ(X, U)) = 1 := map_one _
-
-omit M in
-theorem alg_zero (U : X.Opens) [Nonempty U] : alg U (0 : Γ(X, U)) = 0 := map_zero _
-
-omit M in
-theorem alg_add (U : X.Opens) [Nonempty U] (a b : Γ(X, U)) : alg U (a + b) = alg U a + alg U b := map_add _ _ _
-
-omit M in
-theorem alg_mul (U : X.Opens) [Nonempty U] (a b : Γ(X, U)) : alg U (a * b) = alg U a * alg U b := map_mul _ _ _
+theorem alg_one (U : X.Opens) [Nonempty U] : FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U (1 : Γ(X, U)) = 1 := map_one _
 
 end Integral
 
@@ -1344,12 +926,12 @@ open AlgebraicCurve WithZero
 
 variable {K : Type u} [Field K] {X : Scheme.{u}} (x : X ⟶ Spec (CommRingCat.of K)) [IsIntegral X]
 
-theorem alg_pow (W : X.Opens) [Nonempty W] (a : Γ(X, W)) (n : ℕ) : alg W (a ^ n) = alg W a ^ n :=
+theorem alg_pow (W : X.Opens) [Nonempty W] (a : Γ(X, W)) (n : ℕ) : FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg W (a ^ n) = FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg W a ^ n :=
   map_pow _ _ _
 
 theorem alg_eq_algebraMap_germ (W : X.Opens) (y : X) (hyW : y ∈ W) (a : Γ(X, W)) :
     haveI : Nonempty W := ⟨⟨y, hyW⟩⟩
-    alg W a = algebraMap (X.presheaf.stalk y) X.functionField (X.presheaf.germ W y hyW a) := by
+    FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg W a = algebraMap (X.presheaf.stalk y) X.functionField (X.presheaf.germ W y hyW a) := by
   have : Nonempty W := ⟨⟨y, hyW⟩⟩
   show (X.presheaf.germ W (genericPoint X) _) a = (X.presheaf.stalkSpecializes _) ((X.presheaf.germ W y hyW) a)
   rw [← CommRingCat.comp_apply, TopCat.Presheaf.germ_stalkSpecializes]
@@ -1361,11 +943,11 @@ theorem adicValuation_alg_le_one' (W : X.Opens) (y : X) (hyW : y ∈ W)
     (a : Γ(X, W)) :
     letI := (baseToFunctionField x).toAlgebra
     haveI : Nonempty W := ⟨⟨y, hyW⟩⟩
-    v.adicValuation (alg W a) ≤ 1 := by
+    v.adicValuation (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg W a) ≤ 1 := by
   let := (baseToFunctionField x).toAlgebra
   have : Nonempty W := ⟨⟨y, hyW⟩⟩
   apply (Place.mem_iff_adicValuation_le_one v).mp
-  show alg W a ∈ v.toValuationSubring.toSubring
+  show FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg W a ∈ v.toValuationSubring.toSubring
   rw [← hv, alg_eq_algebraMap_germ W y hyW a]
   exact ⟨_, rfl⟩
 
@@ -1430,21 +1012,12 @@ theorem adicValuation_algebraMap_stalk_lt_one (y : X)
   have : q * w' = 1 := hinj (by rw [hprod, map_one])
   exact isUnit_iff_exists_inv.mpr ⟨w', this⟩
 
-omit [IsIntegral X] in
-
-theorem le_exp_neg_one_of_lt_one {u : ℤᵐ⁰} (hu : u < 1) : u ≤ exp (-1 : ℤ) := by
-  rcases eq_or_ne u 0 with rfl | h0
-  · exact zero_le
-  · obtain ⟨m, rfl⟩ : ∃ m : ℤ, exp m = u := ⟨WithZero.log u, WithZero.exp_log h0⟩
-    rw [← WithZero.exp_zero, WithZero.exp_lt_exp] at hu
-    rw [WithZero.exp_le_exp]
-    omega
-
 end Centre
 
 end AlgebraicGeometry.Scheme.Modules.RatSec
 
 namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "Scheme.germToFunctionField SmoothOfRelativeDimension IsClosedImmersion.of_comp Scheme.Hom Scheme.germToFunctionField_injective Scheme.Hom.germ_stalkMap_apply Scheme.Opens.ι_appIso Scheme.Hom.image_preimage_eq_opensRange_inf Scheme.Hom.support_ker Spec IsIntegral Scheme.IdealSheafData.ideal_pow Scheme Scheme.Hom.appIso Scheme.basicOpen_zero germ_injective_of_isIntegral Scheme.Hom.preimage_mono IsClosedImmersion IsSeparated Scheme.mem_zeroLocus_iff IsAffineOpen Scheme.Modules Scheme.Hom.preimage_basicOpen Scheme.Hom.ker_apply Scheme.Opens Scheme.Hom.image_mono Scheme.Hom.opensFunctor Scheme.IdealSheafData.mem_support_iff_of_mem Scheme.Opens.opensRange_ι Scheme.IdealSheafData" namespace Scheme p2m_export "AlgebraicGeometry.Scheme" "mem_basicOpen germToFunctionField ringCatSheaf Hom.id_app Hom germToFunctionField_injective Γ Hom.germ_stalkMap_apply Opens.ι_appIso Hom.image_preimage_eq_opensRange_inf preimage_basicOpen Hom.support_ker IdealSheafData.ideal_pow Hom.appIso functionField basicOpen_zero Hom.preimage_mono mem_zeroLocus_iff Hom.comp_app basicOpen isBasis_affineOpens Modules Hom.preimage_basicOpen Hom.ker_apply Opens Hom.image_mono Hom.opensFunctor IdealSheafData.mem_support_iff_of_mem Opens.opensRange_ι restrict IdealSheafData" namespace Hom p2m_export "AlgebraicGeometry.Scheme.Hom" "image id_app germ_stalkMap_apply app injective image_preimage_eq_opensRange_inf surjective support_ker stalkMap appIso naturality preimage_mono comp_app ker isClosedEmbedding preimage_basicOpen ker_apply image_mono opensFunctor comp_apply" end AlgebraicGeometry.Scheme.Hom
+open FermatProofs.S_AlgebraicCurve_Place_ord_eq_neg_log_of_valuationSubring_eq.AlgebraicCurve.DiscreteValueBound (le_exp_neg_one_of_lt_one)
 p2m_open_scoped "AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.Hom" in
 open AlgebraicGeometry.Scheme.Modules.RatSec AlgebraicCurve WithZero in
 
@@ -1482,43 +1055,43 @@ theorem AlgebraicGeometry.Scheme.Hom.ord_eq_of_ker_pow_ideal_eq_span'
   have hsupp : ((P.ker).support : Set X) = {pt} := by
     rw [Scheme.Hom.support_ker, hrange, hptc.closure_eq]
 
-  have hval1 : ∀ (a : Γ(X, U)), IsUnit (X.presheaf.germ U y hyU a) → v.adicValuation (alg U a) = 1 := by
+  have hval1 : ∀ (a : Γ(X, U)), IsUnit (X.presheaf.germ U y hyU a) → v.adicValuation (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U a) = 1 := by
     intro a ha
     rw [alg_eq_algebraMap_germ U y hyU a]
     exact adicValuation_algebraMap_stalk_eq_one x y v hv _ ha
   have hval2 : ∀ (a : Γ(X, U)), ¬ IsUnit (X.presheaf.germ U y hyU a) →
-      v.adicValuation (alg U a) ≤ exp (-1 : ℤ) := by
+      v.adicValuation (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U a) ≤ exp (-1 : ℤ) := by
     intro a ha
     rw [alg_eq_algebraMap_germ U y hyU a]
     exact le_exp_neg_one_of_lt_one (adicValuation_algebraMap_stalk_lt_one x y v hv _ ha)
 
   let J : ℕ → Ideal Γ(X, U) := fun m =>
-    { carrier := {a | v.adicValuation (alg U a) ≤ exp (-(m : ℤ))}
+    { carrier := {a | v.adicValuation (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U a) ≤ exp (-(m : ℤ))}
       add_mem' := fun {a b} ha hb => by
         simp only [Set.mem_ofPred_eq] at ha hb ⊢
-        rw [alg_add]
+        rw [FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg_add]
         exact (Valuation.map_add _ _ _).trans (max_le ha hb)
-      zero_mem' := by simp only [Set.mem_ofPred_eq, alg_zero, Valuation.map_zero]; exact zero_le
+      zero_mem' := by simp only [Set.mem_ofPred_eq, FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg_zero, Valuation.map_zero]; exact zero_le
       smul_mem' := fun c a ha => by
         simp only [Set.mem_ofPred_eq, smul_eq_mul] at ha ⊢
-        rw [alg_mul, Valuation.map_mul]
-        calc _ ≤ 1 * v.adicValuation (alg U a) :=
+        rw [FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg_mul, Valuation.map_mul]
+        calc _ ≤ 1 * v.adicValuation (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U a) :=
               mul_le_mul_left (adicValuation_alg_le_one' x U y hyU v hv c) _
           _ ≤ exp (-(m : ℤ)) := by rw [one_mul]; exact ha }
-  have hJ : ∀ a m, a ∈ J m ↔ v.adicValuation (alg U a) ≤ exp (-(m : ℤ)) := fun a m => Iff.rfl
+  have hJ : ∀ a m, a ∈ J m ↔ v.adicValuation (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U a) ≤ exp (-(m : ℤ)) := fun a m => Iff.rfl
   have hJmul : ∀ m k, J m * J k ≤ J (m + k) := by
     intro m k
     rw [Ideal.mul_le]
     intro a ha b hb
     rw [hJ] at ha hb ⊢
-    rw [alg_mul, Valuation.map_mul, Nat.cast_add, neg_add, WithZero.exp_add]
+    rw [FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg_mul, Valuation.map_mul, Nat.cast_add, neg_add, WithZero.exp_add]
     exact mul_le_mul' ha hb
 
   by_cases hyp : pt = y
   ·
     subst hyp
     refine ⟨fun _ => ?_, fun h => (h rfl).elim⟩
-    show v.ord (alg U g) = (n : ℤ)
+    show v.ord (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U g) = (n : ℤ)
     let Q : Ideal Γ(X, U) := (hU.primeIdealOf ⟨pt, hyU⟩).asIdeal
     have hQp : Q.IsPrime := (hU.primeIdealOf ⟨pt, hyU⟩).isPrime
     let algSt : Algebra Γ(X, U) (X.presheaf.stalk pt) := (X.presheaf.germ U pt hyU).hom.toAlgebra
@@ -1584,7 +1157,7 @@ theorem AlgebraicGeometry.Scheme.Hom.ord_eq_of_ker_pow_ideal_eq_span'
         intro a ha
         rw [hJ, Nat.cast_one]
         exact hval2 a ((hQmem a).mp ha)
-    have hg_le : v.adicValuation (alg U g) ≤ exp (-(n : ℤ)) := by
+    have hg_le : v.adicValuation (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U g) ≤ exp (-(n : ℤ)) := by
       rw [← hJ]
       exact hQJ n (hg ▸ Ideal.mem_span_singleton_self g)
 
@@ -1599,16 +1172,16 @@ theorem AlgebraicGeometry.Scheme.Hom.ord_eq_of_ker_pow_ideal_eq_span'
     have hbunit : IsUnit (X.presheaf.germ U pt hyU b) := by
       have := (IsLocalization.AtPrime.isUnit_to_map_iff (X.presheaf.stalk pt) Q (b : Γ(X, U))).mpr b.2
       exact this
-    have hb1 : v.adicValuation (alg U b) = 1 := hval1 b hbunit
-    have halga : alg U a = (ϖ : X.functionField) * alg U b := by
+    have hb1 : v.adicValuation (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U b) = 1 := hval1 b hbunit
+    have halga : FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U a = (ϖ : X.functionField) * FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U b := by
       rw [alg_eq_algebraMap_germ U pt hyU a, alg_eq_algebraMap_germ U pt hyU b, ← hq, ← map_mul]
       congr 1
       exact hspec.symm
     have hϖ0 : (ϖ : X.functionField) ≠ 0 := by
       intro h; exact hϖ.ne_zero (Subtype.ext h)
-    have hb0 : alg U b ≠ 0 := by
+    have hb0 : FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U b ≠ 0 := by
       intro h; rw [h, Valuation.map_zero] at hb1; exact zero_ne_one hb1
-    have horda : v.ord (alg U a) = 1 := by
+    have horda : v.ord (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U a) = 1 := by
       rw [halga, Place.ord_mul _ hϖ0 hb0, Place.ord_coe_irreducible _ hϖ]
       simp only [Place.ord, hb1, WithZero.log_one, neg_zero, add_zero]
     have haQ : a ∈ Q := by
@@ -1624,37 +1197,37 @@ theorem AlgebraicGeometry.Scheme.Hom.ord_eq_of_ker_pow_ideal_eq_span'
 
     have han : a ^ n ∈ Ideal.span {g} := hg ▸ Ideal.pow_mem_pow haQ n
     obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.mp han
-    have ha0 : alg U a ≠ 0 := by
+    have ha0 : FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U a ≠ 0 := by
       intro h
       have := horda
       rw [h, Place.ord_zero] at this
       exact zero_ne_one this
-    have hg0 : alg U g ≠ 0 := by
+    have hg0 : FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U g ≠ 0 := by
       intro h0
-      have : alg U (a ^ n) = 0 := by rw [← hc, alg_mul, h0, mul_zero]
+      have : FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U (a ^ n) = 0 := by rw [← hc, FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg_mul, h0, mul_zero]
       rw [alg_pow] at this
       exact pow_ne_zero n ha0 this
-    have hc0 : alg U c ≠ 0 := by
+    have hc0 : FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U c ≠ 0 := by
       intro h0
-      have : alg U (a ^ n) = 0 := by rw [← hc, alg_mul, h0, zero_mul]
+      have : FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U (a ^ n) = 0 := by rw [← hc, FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg_mul, h0, zero_mul]
       rw [alg_pow] at this
       exact pow_ne_zero n ha0 this
 
-    have hordan : v.ord (alg U (a ^ n)) = n := by
+    have hordan : v.ord (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U (a ^ n)) = n := by
       rw [alg_pow, ← zpow_natCast, Place.ord_zpow, horda, mul_one]
-    have hup : v.ord (alg U g) ≤ n := by
-      have e1 : v.ord (alg U (a ^ n)) = v.ord (alg U c) + v.ord (alg U g) := by
-        rw [← hc, alg_mul, Place.ord_mul _ hc0 hg0]
-      have e2 : 0 ≤ v.ord (alg U c) := by
+    have hup : v.ord (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U g) ≤ n := by
+      have e1 : v.ord (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U (a ^ n)) = v.ord (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U c) + v.ord (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U g) := by
+        rw [← hc, FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg_mul, Place.ord_mul _ hc0 hg0]
+      have e2 : 0 ≤ v.ord (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U c) := by
         have h1 := adicValuation_alg_le_one' x U pt hyU v hv c
-        have h2 : v.adicValuation (alg U c) = exp (-(v.ord (alg U c))) := by
+        have h2 : v.adicValuation (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U c) = exp (-(v.ord (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U c))) := by
           simp only [Place.ord, neg_neg, WithZero.exp_log (Place.adicValuation_ne_zero _ hc0)]
         rw [h2, ← WithZero.exp_zero, WithZero.exp_le_exp] at h1
         omega
       omega
 
-    have hdown : (n : ℤ) ≤ v.ord (alg U g) := by
-      have h1 : v.adicValuation (alg U g) = exp (-(v.ord (alg U g))) := by
+    have hdown : (n : ℤ) ≤ v.ord (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U g) := by
+      have h1 : v.adicValuation (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U g) = exp (-(v.ord (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U g))) := by
         simp only [Place.ord, neg_neg, WithZero.exp_log (Place.adicValuation_ne_zero _ hg0)]
       rw [h1, WithZero.exp_le_exp] at hg_le
       omega
@@ -1678,11 +1251,11 @@ theorem AlgebraicGeometry.Scheme.Hom.ord_eq_of_ker_pow_ideal_eq_span'
       rw [← hc, map_mul] at this
       exact isUnit_of_mul_isUnit_right this
     have h1 := hval1 g hgu
-    show v.ord (alg U g) = 0
+    show v.ord (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn.AlgebraicGeometry.Scheme.Modules.RatSec.alg U g) = 0
     simp only [Place.ord, h1, WithZero.log_one, neg_zero]
 
 open _root_.AlgebraicGeometry _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Hom_ord_eq_of_ker_pow_ideal_eq_span.AlgebraicGeometry in
-theorem solution
+theorem _root_.AlgebraicGeometry.Scheme.Hom.ord_eq_of_ker_pow_ideal_eq_span
     {K : Type u} [Field K] {X : Scheme.{u}} (x : X ⟶ Spec (CommRingCat.of K))
     [IsIntegral X] [IsSeparated x]
     (P : Spec (CommRingCat.of K) ⟶ X) (hP : P ≫ x = 𝟙 _) (n : ℕ)
@@ -1699,31 +1272,6 @@ theorem solution
   AlgebraicGeometry.Scheme.Hom.ord_eq_of_ker_pow_ideal_eq_span' x P hP n U hU g hg y hyU hy v hv
 end S_AlgebraicGeometry_Scheme_Hom_ord_eq_of_ker_pow_ideal_eq_span
 end FermatProofs
-end
-section
-attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
-attribute [-simp] AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply
-
-set_option autoImplicit false
-
-universe u
-
-open CategoryTheory AlgebraicGeometry
-
-theorem AlgebraicGeometry.Scheme.Hom.ord_eq_of_ker_pow_ideal_eq_span
-    {K : Type u} [Field K] {X : Scheme.{u}} (x : X ⟶ Spec (CommRingCat.of K))
-    [IsIntegral X] [IsSeparated x]
-    (P : Spec (CommRingCat.of K) ⟶ X) (hP : P ≫ x = 𝟙 _) (n : ℕ)
-    (U : X.Opens) (hU : IsAffineOpen U) (g : Γ(X, U)) (hg : (P.ker ^ n).ideal ⟨U, hU⟩ = Ideal.span {g})
-    (y : X) (hyU : y ∈ U) (hy : IsClosed ({y} : Set X))
-    (v : letI := (AlgebraicCurve.baseToFunctionField x).toAlgebra
-      AlgebraicCurve.Place K X.functionField)
-    (hv : letI := (AlgebraicCurve.baseToFunctionField x).toAlgebra
-      (algebraMap (X.presheaf.stalk y) X.functionField).range = v.toValuationSubring.toSubring) :
-    letI := (AlgebraicCurve.baseToFunctionField x).toAlgebra
-    haveI : Nonempty U := ⟨⟨y, hyU⟩⟩
-    (P.base (IsLocalRing.closedPoint K) = y → v.ord (algebraMap Γ(X, U) X.functionField g) = n) ∧
-      (P.base (IsLocalRing.closedPoint K) ≠ y → v.ord (algebraMap Γ(X, U) X.functionField g) = 0) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Hom_ord_eq_of_ker_pow_ideal_eq_span.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isPrincipal_sub_single_of_presentation_ker_pow
@@ -1862,7 +1410,7 @@ theorem AlgebraicGeometry.Scheme.Modules.isPrincipal_sub_single_of_presentation_
     omega
 
 open _root_.AlgebraicGeometry _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isPrincipal_sub_single_of_presentation_ker_pow.AlgebraicGeometry _root_.CategoryTheory.MonoidalCategory in
-theorem solution
+theorem _root_.AlgebraicGeometry.Scheme.Modules.isPrincipal_sub_single_of_presentation_ker_pow
     {K : Type u} [Field K] [IsAlgClosed K] {X : Scheme.{u}} (x : X ⟶ Spec (CommRingCat.of K))
     [IsIntegral X] [IsProper x] [SmoothOfRelativeDimension 1 x]
     (P : Spec (CommRingCat.of K) ⟶ X) (hP : P ≫ x = 𝟙 _) (n : ℕ)
@@ -1898,51 +1446,4 @@ theorem solution
     hrange φ' hnat' hsmul' hinj' hrange'
 end S_AlgebraicGeometry_Scheme_Modules_isPrincipal_sub_single_of_presentation_ker_pow
 end FermatProofs
-end
-section
-attribute [-instance] AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instNeg AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulInt AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAddCommGroup AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAdd AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSub AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instModuleCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTop AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTop AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulNat AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instZero AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_pullback_oplax_tensorator PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback SheafOfModules.isIso_ihomModelToIhom AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion
-attribute [-instance] AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
-attribute [-simp] AlgebraicGeometry.Scheme.Modules.toUnitSection_ofUnitSection AlgebraicGeometry.Scheme.Modules.pullbackSection_def AlgebraicGeometry.Scheme.Modules.ofUnitSection_toUnitSection AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.sub_app AlgebraicGeometry.Scheme.IdealSheafData.sectionRestrict_restrictGlobalSections AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.add_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.mk.sizeOf_spec AlgebraicGeometry.Scheme.IdealSheafData.coe_resLE AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.smul_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.coe_ofLE_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.ideal_range AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.zero_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.comp_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.neg_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.id_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.coe_mulRight_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.nsmul_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.mk.injEq AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.zsmul_app AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply PresheafOfModules.freeεIso_hom_app PresheafOfModules.freeμIso_hom_app PresheafOfModules.InternalHom.IsSheafAux.appAt_toPresheafHom SheafOfModules.ihomSectionsEquivFamily_unit AlgebraicGeometry.Scheme.Modules.restrictHomEquivFamily_apply AlgebraicGeometry.Scheme.Modules.homOfFamily_app_apply SheafOfModules.unit_ihomSectionsEquivFamily AlgebraicGeometry.Scheme.Modules.familyOfHom_app AlgebraicGeometry.Scheme.Modules.restrictUnitIso_hom_app_apply AlgebraicGeometry.Scheme.Modules.restrictUnitIso_inv_app_apply AlgebraicGeometry.Scheme.Modules.restrictHomOfFamily_app_apply
-attribute [-simp] AlgebraicGeometry.Scheme.Modules.restrictHomEquivFamily_symm_apply AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ AlgebraicCurve.mulAdele_apply AlgebraicCurve.residuePairing_apply_coe AlgebraicCurve.mem_adeleBdd AlgebraicCurve.weilSmul_one AlgebraicCurve.diagonalHom_apply AlgebraicCurve.weilSmul_apply AlgebraicCurve.adeleSpaceMul_coe AlgebraicCurve.mulAdele_one AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom
-attribute [-simp] AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.SemilinearAut.toRingAut_inv AlgebraicCurve.SemilinearAut.smul_def AlgebraicCurve.SemilinearAut.smul_single AlgebraicCurve.SemilinearAut.smul_toValuationSubring AlgebraicCurve.SemilinearAut.baseAut_inv AlgebraicCurve.SemilinearAut.baseAut_ofAlgAut AlgebraicCurve.SemilinearAut.toRingAut_ofAlgAut AlgebraicCurve.SemilinearAut.torsionRep_apply AlgebraicCurve.SemilinearAut.toRingAut_one AlgebraicCurve.SemilinearAut.deg_smul AlgebraicCurve.SemilinearAut.degree_smul AlgebraicCurve.SemilinearAut.coe_degZeroSMulHom AlgebraicCurve.SemilinearAut.baseAut_mul AlgebraicCurve.SemilinearAut.coe_smulValuationSubringEquiv_apply AlgebraicCurve.SemilinearAut.baseAut_one AlgebraicCurve.SemilinearAut.ofAlgAut_smul AlgebraicCurve.SemilinearAut.coe_torsion_smul AlgebraicCurve.SemilinearAut.toRingAut_mul AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.jExpansionAtQPowOverField_one ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.qExpand_single ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.coeff_jQExpansion_neg_one ModularCurve.constantCoeff_jNumeratorSeriesRat ModularCurve.laurentMap_coeff
-attribute [-simp] ModularCurve.coe_mTorsionGaloisRep_apply FreyPackage.mk.sizeOf_spec FreyPackage.mk.injEq WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none AlgebraicCurve.Place.evalAt_one AlgebraicCurve.Place.differentialCoeff_zero AlgebraicCurve.Place.differentialCoeff_dCoord AlgebraicCurve.TranscendenceTower.mk.sizeOf_spec AlgebraicCurve.IntegralBasisInLSpace.mk.injEq AlgebraicCurve.TranscendenceTower.mk.injEq AlgebraicCurve.PoleDivisorPackage.mk.sizeOf_spec AlgebraicCurve.IntegralBasisInLSpace.mk.sizeOf_spec AlgebraicCurve.PoleDivisorPackage.mk.injEq
-
-set_option autoImplicit false
-
-universe u
-
-open CategoryTheory AlgebraicGeometry MonoidalCategory
-
-theorem AlgebraicGeometry.Scheme.Modules.isPrincipal_sub_single_of_presentation_ker_pow
-    {K : Type u} [Field K] [IsAlgClosed K] {X : Scheme.{u}} (x : X ⟶ Spec (CommRingCat.of K))
-    [IsIntegral X] [IsProper x] [SmoothOfRelativeDimension 1 x]
-    (P : Spec (CommRingCat.of K) ⟶ X) (hP : P ≫ x = 𝟙 _) (n : ℕ)
-    (v : letI := (AlgebraicCurve.baseToFunctionField x).toAlgebra
-      AlgebraicCurve.Place K X.functionField)
-    (hv : letI := (AlgebraicCurve.baseToFunctionField x).toAlgebra
-      (algebraMap (X.presheaf.stalk (P.base (IsLocalRing.closedPoint K))) X.functionField).range =
-        v.toValuationSubring.toSubring)
-    (D D' : letI := (AlgebraicCurve.baseToFunctionField x).toAlgebra
-      AlgebraicCurve.Divisor K X.functionField)
-    (φ : ∀ U : X.Opens, Γ((P.ker ^ n).invModule, U) →+ (X.functionField : Type u))
-    (hnat : ∀ (U V : X.Opens) (h : V ≤ U), Nonempty V →
-      ∀ m : Γ((P.ker ^ n).invModule, U), φ V (((P.ker ^ n).invModule).presheaf.map (homOfLE h).op m) = φ U m)
-    (hsmul : ∀ (U : X.Opens) [Nonempty U] (a : Γ(X, U)) (m : Γ((P.ker ^ n).invModule, U)),
-      φ U (a • m) = algebraMap Γ(X, U) X.functionField a * φ U m)
-    (hinj : ∀ U : X.Opens, Nonempty U → Function.Injective (φ U))
-    (hrange : letI := (AlgebraicCurve.baseToFunctionField x).toAlgebra
-      ∀ U : X.Opens, IsAffineOpen U → Nonempty U →
-        Set.range (φ U) = (AlgebraicCurve.lSpaceOn (AlgebraicCurve.placesOf x U) D : Set X.functionField))
-    (φ' : ∀ U : X.Opens, Γ((P.ker ^ n).module, U) →+ (X.functionField : Type u))
-    (hnat' : ∀ (U V : X.Opens) (h : V ≤ U), Nonempty V →
-      ∀ m : Γ((P.ker ^ n).module, U), φ' V (((P.ker ^ n).module).presheaf.map (homOfLE h).op m) = φ' U m)
-    (hsmul' : ∀ (U : X.Opens) [Nonempty U] (a : Γ(X, U)) (m : Γ((P.ker ^ n).module, U)),
-      φ' U (a • m) = algebraMap Γ(X, U) X.functionField a * φ' U m)
-    (hinj' : ∀ U : X.Opens, Nonempty U → Function.Injective (φ' U))
-    (hrange' : letI := (AlgebraicCurve.baseToFunctionField x).toAlgebra
-      ∀ U : X.Opens, IsAffineOpen U → Nonempty U →
-        Set.range (φ' U) = (AlgebraicCurve.lSpaceOn (AlgebraicCurve.placesOf x U) D' : Set X.functionField)) :
-    letI := (AlgebraicCurve.baseToFunctionField x).toAlgebra
-    AlgebraicCurve.Divisor.IsPrincipal (D - n • Finsupp.single v 1) ∧
-      AlgebraicCurve.Divisor.IsPrincipal (D' + n • Finsupp.single v 1) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isPrincipal_sub_single_of_presentation_ker_pow.solution
 end

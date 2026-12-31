@@ -1,5 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.ResidueFibrewiseCriterion
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.TwoChartMaps.PoleDatumTranscendental
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.SectionsFlat
 section
 namespace FermatProofs.S_AlgebraicGeometry_SmoothProperCurve_flat_aeval_of_twoChartPoleDatum
 
@@ -32,17 +33,6 @@ theorem flat_of_subsingleton {A D : Type u} [CommRing A] [CommRing D] [Subsingle
 section Sections
 
 variable {R : Type u} [CommRing R] {X : Scheme.{u}} (c : X ⟶ Spec (.of R))
-
-theorem flat_sections [Flat c] {U : X.Opens} (hU : IsAffineOpen U) :
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom c U
-    Module.Flat R Γ(X, U) := by
-  have h : RingHom.Flat (c.appLE ⊤ U le_top).hom :=
-    HasRingHomProperty.appLE (P := @Flat) (f := c) inferInstance ⟨⊤, isAffineOpen_top _⟩ ⟨U, hU⟩ le_top
-  have h2 : RingHom.Flat ((Scheme.ΓSpecIso (.of R)).inv ≫ c.appLE ⊤ U le_top).hom := by
-    rw [CommRingCat.hom_comp]
-    exact RingHom.Flat.comp
-      (RingHom.Flat.of_bijective (Scheme.ΓSpecIso (.of R)).symm.commRingCatIsoToRingEquiv.bijective) h
-  exact h2
 
 theorem finitePresentation_sections [LocallyOfFinitePresentation c] {U : X.Opens} (hU : IsAffineOpen U) :
     letI := Scheme.TwoAffineOpenCover.algebraOfHom c U
@@ -114,7 +104,7 @@ theorem main
   let := Scheme.TwoAffineOpenCover.algebraOfHom c U
 
   have : Smooth c := SmoothOfRelativeDimension.smooth 1 c
-  have : Module.Flat R Γ(C, U) := flat_sections c hU
+  have : Module.Flat R Γ(C, U) := FermatProofs.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_flat_sections_of_flat.solution c _ hU
   have : Algebra.FinitePresentation R Γ(C, U) := finitePresentation_sections c hU
 
   let algXB : Algebra R[X] Γ(C, U) := (Polynomial.aeval f : R[X] →ₐ[R] Γ(C, U)).toRingHom.toAlgebra
@@ -138,47 +128,8 @@ theorem main
 
 end PoleDatumAevalFlat
 
-open scoped TensorProduct in
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmoothProperCurve NeronModelInfra in
-
-theorem solution
-    (R : Type u) [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
-    {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of R)) [IsProper c]
-    [SmoothOfRelativeDimension 1 c] [GeometricallyIntegral c]
-    (ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) c)
-    (U V : C.Opens) (hU : IsAffineOpen U) (hV : IsAffineOpen V) (hUV : U ⊔ V = ⊤)
-    (hUε : ∀ x : C, x ∈ U ↔ x ∉ Set.range ε.1.base)
-    (f : Γ(C, U)) (g : Γ(C, V))
-    (hf : U ⊓ V = C.basicOpen f) (hg : U ⊓ V = C.basicOpen g)
-    (hfg : (C.presheaf.map (homOfLE (inf_le_left : U ⊓ V ≤ U)).op).hom f *
-      (C.presheaf.map (homOfLE (inf_le_right : U ⊓ V ≤ V)).op).hom g = 1) :
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom c U
-    (Polynomial.aeval f : Polynomial R →ₐ[R] Γ(C, U)).toRingHom.Flat :=
-  PoleDatumAevalFlat.main R c ε U V hU hV hUV hUε f g hf hg hfg
 end S_AlgebraicGeometry_SmoothProperCurve_flat_aeval_of_twoChartPoleDatum
 end FermatProofs
-end
-section
-
-universe u
-
-open scoped TensorProduct
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmoothProperCurve
-  NeronModelInfra
-
-theorem AlgebraicGeometry.SmoothProperCurve.flat_aeval_of_twoChartPoleDatum
-    (R : Type u) [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
-    {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of R)) [IsProper c]
-    [SmoothOfRelativeDimension 1 c] [GeometricallyIntegral c]
-    (ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) c)
-    (U V : C.Opens) (hU : IsAffineOpen U) (hV : IsAffineOpen V) (hUV : U ⊔ V = ⊤)
-    (hUε : ∀ x : C, x ∈ U ↔ x ∉ Set.range ε.1.base)
-    (f : Γ(C, U)) (g : Γ(C, V))
-    (hf : U ⊓ V = C.basicOpen f) (hg : U ⊓ V = C.basicOpen g)
-    (hfg : (C.presheaf.map (homOfLE (inf_le_left : U ⊓ V ≤ U)).op).hom f *
-      (C.presheaf.map (homOfLE (inf_le_right : U ⊓ V ≤ V)).op).hom g = 1) :
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom c U
-    (Polynomial.aeval f : Polynomial R →ₐ[R] Γ(C, U)).toRingHom.Flat := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_SmoothProperCurve_flat_aeval_of_twoChartPoleDatum.solution
 end
 section
 namespace FermatProofs.S_Algebra_finrank_quotient_span_sub_eq_of_isLocalization_away_of_mul_eq_one
@@ -372,7 +323,7 @@ theorem finrank_laurent_eq [Module.Free K[X] D] (φ : D →ₐ[K] O)
 end Laurent
 p2m_reactivate "FermatProofs.S_Algebra_finrank_quotient_span_sub_eq_of_isLocalization_away_of_mul_eq_one.GLUE"
 
-theorem main {K : Type u} [Field K] {D E O : Type u} [CommRing D] [CommRing E] [CommRing O]
+theorem _root_.Algebra.finrank_quotient_span_sub_eq_of_isLocalization_away_of_mul_eq_one {K : Type u} [Field K] {D E O : Type u} [CommRing D] [CommRing E] [CommRing O]
     [IsDomain D] [IsDomain E] [Algebra K D] [Algebra K E] [Algebra K O]
     (φ : D →ₐ[K] O) (ψ : E →ₐ[K] O) (a : D) (b : E)
     (hφ : letI := φ.toRingHom.toAlgebra; IsLocalization.Away a O)
@@ -470,43 +421,8 @@ theorem main {K : Type u} [Field K] {D E O : Type u} [CommRing D] [CommRing E] [
 end GLUE
 p2m_reactivate "FermatProofs.S_Algebra_finrank_quotient_span_sub_eq_of_isLocalization_away_of_mul_eq_one.GLUE"
 
-open Polynomial in
-theorem solution
-    {K : Type u} [Field K] {D E O : Type u} [CommRing D] [CommRing E] [CommRing O]
-    [IsDomain D] [IsDomain E] [Algebra K D] [Algebra K E] [Algebra K O]
-    (φ : D →ₐ[K] O) (ψ : E →ₐ[K] O) (a : D) (b : E)
-    (hφ : letI := φ.toRingHom.toAlgebra; IsLocalization.Away a O)
-    (hψ : letI := ψ.toRingHom.toAlgebra; IsLocalization.Away b O)
-    (hab : φ a * ψ b = 1)
-    (hfinD : (Polynomial.aeval a : K[X] →ₐ[K] D).toRingHom.Finite)
-    (hfinE : (Polynomial.aeval b : K[X] →ₐ[K] E).toRingHom.Finite)
-    (hinj : Function.Injective (Polynomial.aeval a : K[X] →ₐ[K] D))
-    (x : K) :
-    Module.finrank K (D ⧸ Ideal.span {a - algebraMap K D x}) =
-      Module.finrank K (E ⧸ Ideal.span {b}) :=
-  GLUE.main φ ψ a b hφ hψ hab hfinD hfinE hinj x
 end S_Algebra_finrank_quotient_span_sub_eq_of_isLocalization_away_of_mul_eq_one
 end FermatProofs
-end
-section
-
-universe u
-
-open Polynomial
-
-theorem Algebra.finrank_quotient_span_sub_eq_of_isLocalization_away_of_mul_eq_one
-    {K : Type u} [Field K] {D E O : Type u} [CommRing D] [CommRing E] [CommRing O]
-    [IsDomain D] [IsDomain E] [Algebra K D] [Algebra K E] [Algebra K O]
-    (φ : D →ₐ[K] O) (ψ : E →ₐ[K] O) (a : D) (b : E)
-    (hφ : letI := φ.toRingHom.toAlgebra; IsLocalization.Away a O)
-    (hψ : letI := ψ.toRingHom.toAlgebra; IsLocalization.Away b O)
-    (hab : φ a * ψ b = 1)
-    (hfinD : (Polynomial.aeval a : K[X] →ₐ[K] D).toRingHom.Finite)
-    (hfinE : (Polynomial.aeval b : K[X] →ₐ[K] E).toRingHom.Finite)
-    (hinj : Function.Injective (Polynomial.aeval a : K[X] →ₐ[K] D))
-    (x : K) :
-    Module.finrank K (D ⧸ Ideal.span {a - algebraMap K D x}) =
-      Module.finrank K (E ⧸ Ideal.span {b}) := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_finrank_quotient_span_sub_eq_of_isLocalization_away_of_mul_eq_one.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_SmoothProperCurve_nontrivial_tensor_sections_of_twoChartPoleDatum
@@ -681,49 +597,8 @@ theorem main
 
 end PoleDatumNontrivialSections
 
-open scoped TensorProduct in
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmoothProperCurve NeronModelInfra in
-
-theorem solution
-    (R : Type u) [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
-    {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of R)) [IsProper c]
-    [SmoothOfRelativeDimension 1 c] [GeometricallyIntegral c]
-    (ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) c)
-    (U V : C.Opens) (hU : IsAffineOpen U) (hV : IsAffineOpen V) (hUV : U ⊔ V = ⊤)
-    (hUε : ∀ x : C, x ∈ U ↔ x ∉ Set.range ε.1.base)
-    (f : Γ(C, U)) (g : Γ(C, V))
-    (hf : U ⊓ V = C.basicOpen f) (hg : U ⊓ V = C.basicOpen g)
-    (hfg : (C.presheaf.map (homOfLE (inf_le_left : U ⊓ V ≤ U)).op).hom f *
-      (C.presheaf.map (homOfLE (inf_le_right : U ⊓ V ≤ V)).op).hom g = 1)
-    (K : Type u) [Field K] [Algebra R K] :
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom c U
-    Nontrivial (K ⊗[R] Γ(C, U)) :=
-  PoleDatumNontrivialSections.main R c ε U V hU hV hUV hUε f g hf hg hfg K
 end S_AlgebraicGeometry_SmoothProperCurve_nontrivial_tensor_sections_of_twoChartPoleDatum
 end FermatProofs
-end
-section
-
-universe u
-
-open scoped TensorProduct
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmoothProperCurve
-  NeronModelInfra
-
-theorem AlgebraicGeometry.SmoothProperCurve.nontrivial_tensor_sections_of_twoChartPoleDatum
-    (R : Type u) [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
-    {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of R)) [IsProper c]
-    [SmoothOfRelativeDimension 1 c] [GeometricallyIntegral c]
-    (ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) c)
-    (U V : C.Opens) (hU : IsAffineOpen U) (hV : IsAffineOpen V) (hUV : U ⊔ V = ⊤)
-    (hUε : ∀ x : C, x ∈ U ↔ x ∉ Set.range ε.1.base)
-    (f : Γ(C, U)) (g : Γ(C, V))
-    (hf : U ⊓ V = C.basicOpen f) (hg : U ⊓ V = C.basicOpen g)
-    (hfg : (C.presheaf.map (homOfLE (inf_le_left : U ⊓ V ≤ U)).op).hom f *
-      (C.presheaf.map (homOfLE (inf_le_right : U ⊓ V ≤ V)).op).hom g = 1)
-    (K : Type u) [Field K] [Algebra R K] :
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom c U
-    Nontrivial (K ⊗[R] Γ(C, U)) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_SmoothProperCurve_nontrivial_tensor_sections_of_twoChartPoleDatum.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_SmoothProperCurve_finrank_levelSet_field_of_twoChartPoleDatum
@@ -906,7 +781,7 @@ theorem main
     rw [hfg, map_one, one_mul]
     rfl
 
-  have hneU := AlgebraicGeometry.SmoothProperCurve.nontrivial_tensor_sections_of_twoChartPoleDatum
+  have hneU := FermatProofs.S_AlgebraicGeometry_SmoothProperCurve_nontrivial_tensor_sections_of_twoChartPoleDatum.PoleDatumNontrivialSections.main
     R c ε U V hU hV hUV hUε f g hf hg hfg L
   have : IsDomain (L ⊗[R] Γ(C, U)) :=
     AlgebraicGeometry.isDomain_tensorProduct_sections_of_geometricallyIntegral c U hU L hneU
@@ -939,67 +814,8 @@ theorem main
 
 end PoleDatumLevelSetRank
 
-open scoped TensorProduct in
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmoothProperCurve NeronModelInfra in
-
-theorem solution
-    (R : Type u) [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
-    {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of R)) [IsProper c]
-    [SmoothOfRelativeDimension 1 c] [GeometricallyIntegral c]
-    (ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) c)
-    (U V : C.Opens) (hU : IsAffineOpen U) (hV : IsAffineOpen V) (hUV : U ⊔ V = ⊤)
-    (hUε : ∀ x : C, x ∈ U ↔ x ∉ Set.range ε.1.base)
-    (f : Γ(C, U)) (g : Γ(C, V))
-    (hf : U ⊓ V = C.basicOpen f) (hg : U ⊓ V = C.basicOpen g)
-    (hfg : (C.presheaf.map (homOfLE (inf_le_left : U ⊓ V ≤ U)).op).hom f *
-      (C.presheaf.map (homOfLE (inf_le_right : U ⊓ V ≤ V)).op).hom g = 1)
-    (m : ℕ)
-    (hfree : letI := Scheme.TwoAffineOpenCover.algebraOfHom c V;
-      Module.Free R (Γ(C, V) ⧸ Ideal.span {g}))
-    (hrank : letI := Scheme.TwoAffineOpenCover.algebraOfHom c V;
-      Module.finrank R (Γ(C, V) ⧸ Ideal.span {g}) = m)
-    (hfin : letI := Scheme.TwoAffineOpenCover.algebraOfHom c U;
-      (Polynomial.aeval f : Polynomial R →ₐ[R] Γ(C, U)).toRingHom.Finite)
-    (hfinV : letI := Scheme.TwoAffineOpenCover.algebraOfHom c V;
-      (Polynomial.aeval g : Polynomial R →ₐ[R] Γ(C, V)).toRingHom.Finite)
-    (L : Type u) [Field L] [Algebra R L] (x : L) :
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom c U
-    Module.finrank L (L ⊗[R] Γ(C, U) ⧸ Ideal.span {(1 : L) ⊗ₜ[R] f - x ⊗ₜ[R] (1 : Γ(C, U))}) = m :=
-  PoleDatumLevelSetRank.main R c ε U V hU hV hUV hUε f g hf hg hfg m hfree hrank hfin hfinV L x
 end S_AlgebraicGeometry_SmoothProperCurve_finrank_levelSet_field_of_twoChartPoleDatum
 end FermatProofs
-end
-section
-
-universe u
-
-open scoped TensorProduct
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmoothProperCurve
-  NeronModelInfra
-
-theorem AlgebraicGeometry.SmoothProperCurve.finrank_levelSet_field_of_twoChartPoleDatum
-    (R : Type u) [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
-    {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of R)) [IsProper c]
-    [SmoothOfRelativeDimension 1 c] [GeometricallyIntegral c]
-    (ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) c)
-    (U V : C.Opens) (hU : IsAffineOpen U) (hV : IsAffineOpen V) (hUV : U ⊔ V = ⊤)
-    (hUε : ∀ x : C, x ∈ U ↔ x ∉ Set.range ε.1.base)
-    (f : Γ(C, U)) (g : Γ(C, V))
-    (hf : U ⊓ V = C.basicOpen f) (hg : U ⊓ V = C.basicOpen g)
-    (hfg : (C.presheaf.map (homOfLE (inf_le_left : U ⊓ V ≤ U)).op).hom f *
-      (C.presheaf.map (homOfLE (inf_le_right : U ⊓ V ≤ V)).op).hom g = 1)
-    (m : ℕ)
-    (hfree : letI := Scheme.TwoAffineOpenCover.algebraOfHom c V;
-      Module.Free R (Γ(C, V) ⧸ Ideal.span {g}))
-    (hrank : letI := Scheme.TwoAffineOpenCover.algebraOfHom c V;
-      Module.finrank R (Γ(C, V) ⧸ Ideal.span {g}) = m)
-    (hfin : letI := Scheme.TwoAffineOpenCover.algebraOfHom c U;
-      (Polynomial.aeval f : Polynomial R →ₐ[R] Γ(C, U)).toRingHom.Finite)
-    (hfinV : letI := Scheme.TwoAffineOpenCover.algebraOfHom c V;
-      (Polynomial.aeval g : Polynomial R →ₐ[R] Γ(C, V)).toRingHom.Finite)
-    (L : Type u) [Field L] [Algebra R L] (x : L) :
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom c U
-    Module.finrank L (L ⊗[R] Γ(C, U) ⧸ Ideal.span {(1 : L) ⊗ₜ[R] f - x ⊗ₜ[R] (1 : Γ(C, U))}) = m := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_SmoothProperCurve_finrank_levelSet_field_of_twoChartPoleDatum.solution
 end
 section
 namespace FermatProofs.S_Algebra_levelSet_finite_free_finrank_of_flat_polynomial
@@ -1013,95 +829,13 @@ open scoped TensorProduct
 
 namespace U4b
 
-section Identification
-
-variable (R : Type u) [CommRing R] (A : Type u) [CommRing A] [Algebra R A]
-  [Algebra R[X] A] [IsScalarTower R R[X] A]
-  (S : Type u) [CommRing S] [Algebra R S] [Algebra R[X] S] [IsScalarTower R R[X] S]
-  (f : A) (s : S) (hf : algebraMap R[X] A X = f) (hs : algebraMap R[X] S X = s)
-
-abbrev levelSetIdeal : Ideal (S ⊗[R] A) := Ideal.span {(1 : S) ⊗ₜ[R] f - s ⊗ₜ[R] (1 : A)}
-
-noncomputable def fwd : S ⊗[R] A →ₐ[S] S ⊗[R[X]] A :=
-  AlgHom.liftEquiv R S A (S ⊗[R[X]] A)
-    ((Algebra.TensorProduct.includeRight (R := R[X]) (A := S) (B := A)).restrictScalars R)
-
-@[scoped simp] theorem fwd_tmul (x : S) (a : A) : fwd R A S (x ⊗ₜ[R] a) = x ⊗ₜ[R[X]] a := by
-  rw [fwd, AlgHom.liftEquiv_tmul, AlgHom.restrictScalars_apply,
-    Algebra.TensorProduct.includeRight_apply, TensorProduct.smul_tmul', smul_eq_mul, mul_one]
-
-include hf hs in
-theorem fwd_rel : fwd R A S ((1 : S) ⊗ₜ[R] f - s ⊗ₜ[R] (1 : A)) = 0 := by
-  rw [map_sub, fwd_tmul, fwd_tmul, ← hf, ← hs, Algebra.algebraMap_eq_smul_one,
-    Algebra.algebraMap_eq_smul_one, ← TensorProduct.smul_tmul, sub_self]
-
-noncomputable def fwdQ : (S ⊗[R] A ⧸ levelSetIdeal R A S f s) →ₐ[S] S ⊗[R[X]] A :=
-  Ideal.Quotient.liftₐ (levelSetIdeal R A S f s) (fwd R A S) (by
-    intro a ha
-    rw [← RingHom.mem_ker]
-    refine (Ideal.span_le.mpr ?_) ha
-    rintro _ rfl
-    exact fwd_rel R A S f s hf hs)
-
-@[scoped simp] theorem fwdQ_mk (t : S ⊗[R] A) :
-    fwdQ R A S f s hf hs (Ideal.Quotient.mk _ t) = fwd R A S t := rfl
-
-noncomputable def toLevelSetQuotient : A →ₐ[R] (S ⊗[R] A ⧸ levelSetIdeal R A S f s) :=
-  (Ideal.Quotient.mkₐ R (levelSetIdeal R A S f s)).comp
-    (Algebra.TensorProduct.includeRight (R := R) (A := S) (B := A))
-
-@[scoped simp] theorem toLevelSetQuotient_apply (a : A) :
-    toLevelSetQuotient R A S f s a = Ideal.Quotient.mk _ ((1 : S) ⊗ₜ[R] a) := rfl
-
-include hf hs in
-
-theorem toLevelSetQuotient_comp :
-    (toLevelSetQuotient R A S f s).comp (IsScalarTower.toAlgHom R R[X] A) =
-      IsScalarTower.toAlgHom R R[X] (S ⊗[R] A ⧸ levelSetIdeal R A S f s) := by
-  refine Polynomial.algHom_ext ?_
-  simp only [AlgHom.comp_apply, IsScalarTower.coe_toAlgHom', toLevelSetQuotient_apply, hf]
-  rw [IsScalarTower.algebraMap_apply R[X] (S ⊗[R] A) (S ⊗[R] A ⧸ levelSetIdeal R A S f s),
-    Ideal.Quotient.algebraMap_eq, Algebra.TensorProduct.algebraMap_apply, hs,
-    Ideal.Quotient.eq]
-  exact Ideal.subset_span rfl
-
-noncomputable def toLevelSetQuotientPolynomial : A →ₐ[R[X]] (S ⊗[R] A ⧸ levelSetIdeal R A S f s) :=
-  { toLevelSetQuotient R A S f s with
-    commutes' := fun p => by
-      have := congrArg (fun φ : R[X] →ₐ[R] _ => φ p) (toLevelSetQuotient_comp R A S f s hf hs)
-      simpa using this }
-
-@[scoped simp] theorem toLevelSetQuotientPolynomial_apply (a : A) :
-    toLevelSetQuotientPolynomial R A S f s hf hs a = Ideal.Quotient.mk _ ((1 : S) ⊗ₜ[R] a) := rfl
-
-noncomputable def bwd : S ⊗[R[X]] A →ₐ[S] (S ⊗[R] A ⧸ levelSetIdeal R A S f s) :=
-  AlgHom.liftEquiv R[X] S A _ (toLevelSetQuotientPolynomial R A S f s hf hs)
-
-@[scoped simp] theorem bwd_tmul (x : S) (a : A) :
-    bwd R A S f s hf hs (x ⊗ₜ[R[X]] a) = Ideal.Quotient.mk _ (x ⊗ₜ[R] a) := by
-  rw [bwd, AlgHom.liftEquiv_tmul, toLevelSetQuotientPolynomial_apply]
-  rw [Algebra.smul_def, IsScalarTower.algebraMap_apply S (S ⊗[R] A) (S ⊗[R] A ⧸ levelSetIdeal R A S f s),
-    Ideal.Quotient.algebraMap_eq, ← map_mul, Algebra.TensorProduct.algebraMap_apply,
-    Algebra.TensorProduct.tmul_mul_tmul, one_mul, mul_one]
-  rfl
-
-noncomputable def levelSetEquiv : (S ⊗[R] A ⧸ levelSetIdeal R A S f s) ≃ₐ[S] S ⊗[R[X]] A :=
-  AlgEquiv.ofAlgHom (fwdQ R A S f s hf hs) (bwd R A S f s hf hs)
-    (by
-      refine Algebra.TensorProduct.ext' fun x a => ?_
-      simp)
-    (by
-      refine Ideal.Quotient.algHom_ext _ (Algebra.TensorProduct.ext' fun x a => ?_)
-      simp)
-
-end Identification
-
 end U4b
 p2m_reactivate "FermatProofs.S_Algebra_levelSet_finite_free_finrank_of_flat_polynomial.U4b"
 
 namespace U4b
 
-theorem main
+open FermatProofs.S_Algebra_finrank_quotient_span_sub_eq_of_isLocalization_away_of_mul_eq_one.GLUE (levelSetEquiv)
+theorem _root_.Algebra.levelSet_finite_free_finrank_of_flat_polynomial
     (R : Type u) [CommRing R] (A : Type u) [CommRing A] [Algebra R A] (f : A) (d : ℕ)
     (hfin : (Polynomial.aeval f : R[X] →ₐ[R] A).toRingHom.Finite)
     (hflat : (Polynomial.aeval f : R[X] →ₐ[R] A).toRingHom.Flat)
@@ -1158,39 +892,8 @@ theorem main
 end U4b
 p2m_reactivate "FermatProofs.S_Algebra_levelSet_finite_free_finrank_of_flat_polynomial.U4b"
 
-open Polynomial in
-open scoped TensorProduct in
-theorem solution
-    (R : Type u) [CommRing R] (A : Type u) [CommRing A] [Algebra R A] (f : A) (d : ℕ)
-    (hfin : (Polynomial.aeval f : R[X] →ₐ[R] A).toRingHom.Finite)
-    (hflat : (Polynomial.aeval f : R[X] →ₐ[R] A).toRingHom.Flat)
-    (hrank : ∀ (L : Type u) [Field L] [Algebra R L] (x : L),
-      Module.finrank L (L ⊗[R] A ⧸ Ideal.span {(1 : L) ⊗ₜ[R] f - x ⊗ₜ[R] (1 : A)}) = d) :
-    ∀ (S : Type u) [CommRing S] [Algebra R S] [IsLocalRing S] (s : S),
-      Module.Finite S (S ⊗[R] A ⧸ Ideal.span {(1 : S) ⊗ₜ[R] f - s ⊗ₜ[R] (1 : A)}) ∧
-        Module.Free S (S ⊗[R] A ⧸ Ideal.span {(1 : S) ⊗ₜ[R] f - s ⊗ₜ[R] (1 : A)}) ∧
-        Module.finrank S (S ⊗[R] A ⧸ Ideal.span {(1 : S) ⊗ₜ[R] f - s ⊗ₜ[R] (1 : A)}) = d :=
-  fun S _ _ _ s => U4b.main R A f d hfin hflat hrank S s
 end S_Algebra_levelSet_finite_free_finrank_of_flat_polynomial
 end FermatProofs
-end
-section
-
-universe u
-
-open Polynomial
-open scoped TensorProduct
-
-theorem Algebra.levelSet_finite_free_finrank_of_flat_polynomial
-    (R : Type u) [CommRing R] (A : Type u) [CommRing A] [Algebra R A] (f : A) (d : ℕ)
-    (hfin : (Polynomial.aeval f : R[X] →ₐ[R] A).toRingHom.Finite)
-    (hflat : (Polynomial.aeval f : R[X] →ₐ[R] A).toRingHom.Flat)
-    (hrank : ∀ (L : Type u) [Field L] [Algebra R L] (x : L),
-      Module.finrank L (L ⊗[R] A ⧸ Ideal.span {(1 : L) ⊗ₜ[R] f - x ⊗ₜ[R] (1 : A)}) = d) :
-    ∀ (S : Type u) [CommRing S] [Algebra R S] [IsLocalRing S] (s : S),
-      Module.Finite S (S ⊗[R] A ⧸ Ideal.span {(1 : S) ⊗ₜ[R] f - s ⊗ₜ[R] (1 : A)}) ∧
-        Module.Free S (S ⊗[R] A ⧸ Ideal.span {(1 : S) ⊗ₜ[R] f - s ⊗ₜ[R] (1 : A)}) ∧
-        Module.finrank S (S ⊗[R] A ⧸ Ideal.span {(1 : S) ⊗ₜ[R] f - s ⊗ₜ[R] (1 : A)}) = d := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_levelSet_finite_free_finrank_of_flat_polynomial.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_SmoothProperCurve_levelSet_free_of_twoChartPoleDatum
@@ -1228,47 +931,13 @@ theorem solution
         Module.Free S (S ⊗[R] Γ(C, U) ⧸ Ideal.span {(1 : S) ⊗ₜ[R] f - s ⊗ₜ[R] (1 : Γ(C, U))}) ∧
         Module.finrank S (S ⊗[R] Γ(C, U) ⧸ Ideal.span {(1 : S) ⊗ₜ[R] f - s ⊗ₜ[R] (1 : Γ(C, U))}) = m := by
   let := Scheme.TwoAffineOpenCover.algebraOfHom c U
-  have hflat := AlgebraicGeometry.SmoothProperCurve.flat_aeval_of_twoChartPoleDatum
+  have hflat := FermatProofs.S_AlgebraicGeometry_SmoothProperCurve_flat_aeval_of_twoChartPoleDatum.PoleDatumAevalFlat.main
     R c ε U V hU hV hUV hUε f g hf hg hfg
   have hrk : ∀ (L : Type u) [Field L] [Algebra R L] (x : L),
       Module.finrank L (L ⊗[R] Γ(C, U) ⧸ Ideal.span {(1 : L) ⊗ₜ[R] f - x ⊗ₜ[R] (1 : Γ(C, U))}) = m :=
-    fun L _ _ x => AlgebraicGeometry.SmoothProperCurve.finrank_levelSet_field_of_twoChartPoleDatum
+    fun L _ _ x => FermatProofs.S_AlgebraicGeometry_SmoothProperCurve_finrank_levelSet_field_of_twoChartPoleDatum.PoleDatumLevelSetRank.main
       R c ε U V hU hV hUV hUε f g hf hg hfg m hfree hrank hfin hfinV L x
   exact Algebra.levelSet_finite_free_finrank_of_flat_polynomial R Γ(C, U) f m hfin hflat hrk
 end S_AlgebraicGeometry_SmoothProperCurve_levelSet_free_of_twoChartPoleDatum
 end FermatProofs
-end
-section
-
-universe u
-
-open scoped TensorProduct
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmoothProperCurve
-  NeronModelInfra
-
-theorem AlgebraicGeometry.SmoothProperCurve.levelSet_free_of_twoChartPoleDatum
-    (R : Type u) [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
-    {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of R)) [IsProper c]
-    [SmoothOfRelativeDimension 1 c] [GeometricallyIntegral c]
-    (ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) c)
-    (U V : C.Opens) (hU : IsAffineOpen U) (hV : IsAffineOpen V) (hUV : U ⊔ V = ⊤)
-    (hUε : ∀ x : C, x ∈ U ↔ x ∉ Set.range ε.1.base)
-    (f : Γ(C, U)) (g : Γ(C, V))
-    (hf : U ⊓ V = C.basicOpen f) (hg : U ⊓ V = C.basicOpen g)
-    (hfg : (C.presheaf.map (homOfLE (inf_le_left : U ⊓ V ≤ U)).op).hom f *
-      (C.presheaf.map (homOfLE (inf_le_right : U ⊓ V ≤ V)).op).hom g = 1)
-    (m : ℕ)
-    (hfree : letI := Scheme.TwoAffineOpenCover.algebraOfHom c V
-      Module.Free R (Γ(C, V) ⧸ Ideal.span {g}))
-    (hrank : letI := Scheme.TwoAffineOpenCover.algebraOfHom c V
-      Module.finrank R (Γ(C, V) ⧸ Ideal.span {g}) = m)
-    (hfin : letI := Scheme.TwoAffineOpenCover.algebraOfHom c U;
-      (Polynomial.aeval f : Polynomial R →ₐ[R] Γ(C, U)).toRingHom.Finite)
-    (hfinV : letI := Scheme.TwoAffineOpenCover.algebraOfHom c V;
-      (Polynomial.aeval g : Polynomial R →ₐ[R] Γ(C, V)).toRingHom.Finite) :
-    ∀ (S : Type u) [CommRing S] [Algebra R S] [IsLocalRing S] (s : S),
-      letI := Scheme.TwoAffineOpenCover.algebraOfHom c U
-      Module.Finite S (S ⊗[R] Γ(C, U) ⧸ Ideal.span {(1 : S) ⊗ₜ[R] f - s ⊗ₜ[R] (1 : Γ(C, U))}) ∧
-        Module.Free S (S ⊗[R] Γ(C, U) ⧸ Ideal.span {(1 : S) ⊗ₜ[R] f - s ⊗ₜ[R] (1 : Γ(C, U))}) ∧
-        Module.finrank S (S ⊗[R] Γ(C, U) ⧸ Ideal.span {(1 : S) ⊗ₜ[R] f - s ⊗ₜ[R] (1 : Γ(C, U))}) = m := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_SmoothProperCurve_levelSet_free_of_twoChartPoleDatum.solution
 end

@@ -7,6 +7,9 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmallExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmallExtension.TangentCoordinatesAdd
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.SectionsFlat
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NilpotentThickenings.PullbackSpecQuotient
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TorsionSubschemes.JacobianKernelBaseChange
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.ProperFlatNoetherianLocal
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.PullbackAffineSectionsTensor
 section
 namespace FermatProofs.S_AlgebraicGeometry_SmallExtension_exists_pointDerivations_isTangentCoordsOfPairAt_of_flat
 
@@ -59,38 +62,6 @@ end S_AlgebraicGeometry_SmallExtension_exists_pointDerivations_isTangentCoordsOf
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct IsLocalRing open AlgebraicGeometry.SmallExtension hiding existsUnique_isTangentOfPair_of_flat mem_pointDerivations_tangentCoords_and_injective_and_surjective open Scheme.TwoAffineOpenCover GoodReductionJacobian NeronModelInfra
-
-universe u
-
-theorem AlgebraicGeometry.SmallExtension.exists_pointDerivations_isTangentCoordsOfPairAt_of_flat
-    {T' : Type u} [CommRing T'] [IsLocalRing T'] [IsArtinianRing T']
-    (I : Ideal T') (hI : I ≤ maximalIdeal T') (hsmall : I * maximalIdeal T' = ⊥)
-    (V : Type u) [AddCommGroup V] [Module (ResidueField T') V] [Module (ResidueField T')ᵐᵒᵖ V]
-    [IsCentralScalar (ResidueField T') V] [Module.Finite (ResidueField T') V]
-    [Module T' V] [IsScalarTower T' (ResidueField T') V]
-    (ι : V →ₗ[T'] T') (hι : Function.Injective ι) (hιI : LinearMap.range ι = Submodule.restrictScalars T' I)
-    (C : Type u) [CommRing C] [Algebra T' C] [Module.Flat T' C]
-    {Y : Scheme.{u}} (qY : Y ⟶ Spec (CommRingCat.of T'))
-    (u : Spec (CommRingCat.of C) ⟶ Y) (hu : u ≫ qY = Spec.map (CommRingCat.ofHom (algebraMap T' C)))
-    (v : Spec (CommRingCat.of C) ⟶ Y) (hv : v ≫ qY = Spec.map (CommRingCat.ofHom (algebraMap T' C)))
-    (huv : Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I.map (algebraMap T' C)))) ≫ u
-      = Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I.map (algebraMap T' C)))) ≫ v)
-    {Ak : Scheme.{u}} (xk : Ak ⟶ Spec (CommRingCat.of (ResidueField T'))) (Lk : RelativeGroupLaw (ResidueField T') xk)
-    (ak : Ak ⟶ Y) (hak : IsPullback ak xk qY (Spec.map (CommRingCat.ofHom (residue T'))))
-    (Ue : Ak.Opens) (hUe : IsAffineOpen Ue)
-    (e₁ : Spec (CommRingCat.of (ResidueField T')) ⟶ (Ue : Scheme.{u})) (he₁ : e₁ ≫ Ue.ι = (Lk.one (𝟙 _)).1) :
-    letI := algebraOfHom xk Ue
-    ∃ δ : ↥(Algebra.PointDerivations (ResidueField T') Γ(Ak, Ue)
-          ((Ue.topIso.inv ≫ e₁.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of (ResidueField T'))).hom).hom)
-          (Module.Dual (ResidueField T') V →ₗ[ResidueField T'] (ResidueField T' ⊗[T'] C))),
-      IsTangentCoordsOfPairAt I V ι C u v xk Lk ak Ue
-        (fun a => (δ : Γ(Ak, Ue) →ₗ[ResidueField T'] (Module.Dual (ResidueField T') V →ₗ[ResidueField T'] (ResidueField T' ⊗[T'] C))) a) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_SmallExtension_exists_pointDerivations_isTangentCoordsOfPairAt_of_flat.solution
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_d_comap_slice_eq_of_isTangentCoordsOfPairAt_slice_anyResidueField
 
 set_option autoImplicit false
@@ -104,10 +75,6 @@ noncomputable section
 namespace SliceTangentCoordinates
 
 p2m_open "AlgebraicGeometry.Scheme.TwoAffineOpenCover TensorProduct"
-
-theorem appLE_congr_hom {X Y : Scheme.{u}} {f g : X ⟶ Y} (hfg : f = g) (U : Y.Opens) (V : X.Opens)
-    (h : V ≤ f ⁻¹ᵁ U) (h' : V ≤ g ⁻¹ᵁ U) : f.appLE U V h = g.appLE U V h' := by
-  subst hfg; rfl
 
 section Phi
 
@@ -146,6 +113,7 @@ def phiK (U' : Ak.Opens) :
       change algebraMap (ResidueField T') Γ(Ak, U') (residue T' r) = (algT fk U').algebraMap r
       rw [algebraMap_sectionsAlgebra₂] }
 
+open FermatProofs.S_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_isAdicComplete.GlobalSectionsDegreeZero (appLE_congr_hom)
 def phiA (W : A.Opens) (U' : Ak.Opens) (h : U' ≤ ak ⁻¹ᵁ W) :
     letI := algebraOfHom f W
     letI := algT fk U'
@@ -222,6 +190,7 @@ variable {T' : Type u} [CommRing T'] [IsLocalRing T']
   (qP : P ⟶ Spec (CommRingCat.of T')) (bk : Pk ⟶ P) (yk : Pk ⟶ Spec (CommRingCat.of (ResidueField T')))
   (s : A ⟶ P) (iS : Ak ⟶ Pk)
 
+open FermatProofs.S_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_isAdicComplete.GlobalSectionsDegreeZero (appLE_congr_hom)
 theorem sigma_push (hiP : iS ≫ bk = ak ≫ s) (hiSy : iS ≫ yk = fk) (W : P.Opens) (Wk : Pk.Opens) (hWk : Wk ≤ bk ⁻¹ᵁ W) (U' : Ak.Opens) (hU' : U' ≤ iS ⁻¹ᵁ Wk)
     (h : U' ≤ ak ⁻¹ᵁ (s ⁻¹ᵁ W))
     (σ : letI := algebraOfHom qP W; ResidueField T' ⊗[T'] Γ(P, W) ≃+* Γ(Pk, Wk))
@@ -277,21 +246,13 @@ namespace SliceTangentCoordinates
 
 p2m_open "AlgebraicGeometry.Scheme.TwoAffineOpenCover TensorProduct AlgebraicGeometry.SmallExtension"
 
-theorem fromSpec_comp_eq {R : Type u} [CommRing R] {X : Scheme.{u}} (q : X ⟶ Spec (CommRingCat.of R))
-    {U : X.Opens} (hU : IsAffineOpen U) :
-    letI := algebraOfHom q U
-    hU.fromSpec ≫ q = Spec.map (CommRingCat.ofHom (algebraMap R Γ(X, U))) := by
-  let := algebraOfHom q U
-  have h1 : CommRingCat.ofHom (algebraMap R Γ(X, U)) = (Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ q.appLE ⊤ U le_top := rfl
-  rw [h1, Spec.map_comp, ← Scheme.isoSpec_Spec_inv, ← IsAffineOpen.fromSpec_top,
-    IsAffineOpen.SpecMap_appLE_fromSpec q (isAffineOpen_top (Spec (CommRingCat.of R))) hU le_top]
-
 section Coords
 
 variable {T' : Type u} [CommRing T'] [IsLocalRing T']
   {A P : Scheme.{u}} (f : A ⟶ Spec (CommRingCat.of T')) (qP : P ⟶ Spec (CommRingCat.of T'))
   (s : A ⟶ P) (hsq : s ≫ qP = f)
 
+open FermatProofs.S_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_isAdicComplete.GlobalSectionsDegreeZero (appLE_congr_hom)
 def sliceAlgHom (W : P.Opens) :
     letI := algebraOfHom qP W
     letI := algebraOfHom f (s ⁻¹ᵁ W)
@@ -412,7 +373,7 @@ theorem slice_coords_eq_sub (W₀ W₁ Wt : P.Opens) (hW₀ : Wt ≤ W₀) (hW�
   rw [M3₀, M3₁] at Rt
 
   have hu : hDt.fromSpec ≫ f = Spec.map (CommRingCat.ofHom (algebraMap T' Γ(A, s ⁻¹ᵁ Wt))) :=
-    fromSpec_comp_eq f hDt
+    FermatProofs.S_AlgebraicGeometry_Scheme_Pullback_isAffineOpen_and_exists_algEquiv_tensor_sections_fst_preimage_inf_snd_preimage.PullbackSectionsTensor.fromSpec_comp_eq f _ hDt
   have hy : ∀ {W : P.Opens} (hW : Wt ≤ W) (mW : (W : Scheme.{u}) ⟶ A) (hmW : mW ≫ f = W.ι ≫ qP),
       (hDt.isoSpec.inv ≫ (s ∣_ Wt) ≫ P.homOfLE hW ≫ mW) ≫ f =
         Spec.map (CommRingCat.ofHom (algebraMap T' Γ(A, s ⁻¹ᵁ Wt))) := by
@@ -615,7 +576,7 @@ end SliceTangentCoordinates
 
 end
 
-theorem solution
+theorem _root_.GoodReductionJacobian.RelativeGroupLaw.exists_d_comap_slice_eq_of_isTangentCoordsOfPairAt_slice_anyResidueField
     (T' T : Type u) [CommRing T'] [IsLocalRing T'] [IsArtinianRing T']
     [CommRing T] (π : T' →+* T) (hπ : Function.Surjective π) (hker : IsNilpotent (RingHom.ker π))
     (hsmall : RingHom.ker π * maximalIdeal T' = ⊥)
@@ -762,119 +723,6 @@ end S_GoodReductionJacobian_RelativeGroupLaw_exists_d_comap_slice_eq_of_isTangen
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian IsLocalRing TensorProduct
-  AlgebraicGeometry.SmallExtension Scheme.TwoAffineOpenCover
-
-universe u
-
-theorem GoodReductionJacobian.RelativeGroupLaw.exists_d_comap_slice_eq_of_isTangentCoordsOfPairAt_slice_anyResidueField
-    (T' T : Type u) [CommRing T'] [IsLocalRing T'] [IsArtinianRing T']
-    [CommRing T] (π : T' →+* T) (hπ : Function.Surjective π) (hker : IsNilpotent (RingHom.ker π))
-    (hsmall : RingHom.ker π * maximalIdeal T' = ⊥)
-    {A₀ : Scheme.{u}} (f₀ : A₀ ⟶ Spec (CommRingCat.of T)) (L₀ : RelativeGroupLaw T f₀) (hc₀ : L₀.IsCommutative)
-    (h₀ : AbelianSchemePropertyBundle T f₀)
-    {A : Scheme.{u}} (f : A ⟶ Spec (CommRingCat.of T')) (hs : Smooth f) (hp : IsProper f)
-    (g : A₀ ⟶ A) (hg : IsPullback g f₀ f (Spec.map (CommRingCat.ofHom π)))
-    (e : SchemeHomOver (𝟙 (Spec (CommRingCat.of T'))) f)
-    (he : Spec.map (CommRingCat.ofHom π) ≫ e.1 = (L₀.one (𝟙 (Spec (CommRingCat.of T)))).1 ≫ g)
-
-    (hI : RingHom.ker π ≤ maximalIdeal T')
-    (ρ : T →+* ResidueField T') (hρ : ρ.comp π = residue T')
-    (V : Type u) [AddCommGroup V] [Module (ResidueField T') V] [Module.Finite (ResidueField T') V]
-    [Module T' V] [IsScalarTower T' (ResidueField T') V]
-    [Module (ResidueField T')ᵐᵒᵖ V] [IsCentralScalar (ResidueField T') V]
-    (ι : V →ₗ[T'] T') (hι : Function.Injective ι)
-    (hιI : LinearMap.range ι = Submodule.restrictScalars T' (RingHom.ker π))
-
-    [IsSeparated (pullback.fst f f ≫ f)]
-    (𝒲 : (pullback f f).OrderedAffineCover)
-    (m : ∀ i : 𝒲.ι, (↑(𝒲.U i) : Scheme.{u}) ⟶ A)
-    (hmf : ∀ i, m i ≫ f = (𝒲.U i).ι ≫ pullback.fst f f ≫ f)
-    (hmμ : ∀ i, morphismRestrict (pullback.lift (pullback.fst f₀ f₀ ≫ g) (pullback.snd f₀ f₀ ≫ g)
-              (by rw [Category.assoc, Category.assoc, hg.w, ← Category.assoc, ← Category.assoc, pullback.condition])) (𝒲.U i) ≫ m i
-        = ((pullback.lift (pullback.fst f₀ f₀ ≫ g) (pullback.snd f₀ f₀ ≫ g)
-              (by rw [Category.assoc, Category.assoc, hg.w, ← Category.assoc, ← Category.assoc, pullback.condition])) ⁻¹ᵁ (𝒲.U i)).ι ≫
-          (L₀.mul (pullback.fst f₀ f₀ ≫ f₀) ⟨pullback.fst f₀ f₀, rfl⟩ ⟨pullback.snd f₀ f₀, pullback.condition.symm⟩).1 ≫ g)
-
-    {Ak : Scheme.{u}} (fk : Ak ⟶ Spec (CommRingCat.of (ResidueField T'))) (Lk : RelativeGroupLaw (ResidueField T') fk)
-    (i₀ : Ak ⟶ A₀) (hi₀ : IsPullback i₀ fk f₀ (Spec.map (CommRingCat.ofHom ρ)))
-    (Ue : Ak.Opens) (hUe : IsAffineOpen Ue)
-    (e₁ : Spec (CommRingCat.of (ResidueField T')) ⟶ (Ue : Scheme.{u})) (he₁ : e₁ ≫ Ue.ι = (Lk.one (𝟙 _)).1)
-
-    {Pk : Scheme.{u}} (bk : Pk ⟶ pullback f f) [IsAffineHom bk] (yk : Pk ⟶ Spec (CommRingCat.of (ResidueField T')))
-    (hbk : IsPullback bk yk (pullback.fst f f ≫ f) (Spec.map (CommRingCat.ofHom (residue T'))))
-    (σ : ∀ {n : ℕ} (s : 𝒲.Idx n),
-      letI := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter s)
-      ((ResidueField T') ⊗[T'] Γ(pullback f f, 𝒲.inter s)) ≃+* Γ(Pk, (𝒲.comap bk).inter s))
-    (hσ₁ : ∀ {n : ℕ} (s : 𝒲.Idx n) (x : Γ(pullback f f, 𝒲.inter s)),
-      letI := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter s)
-      σ s ((1 : ResidueField T') ⊗ₜ[T'] x) =
-        (Pk.presheaf.map (homOfLE (𝒲.comap_inter_le bk s)).op).hom ((bk.app (𝒲.inter s)).hom x))
-    (hσ₂ : ∀ {n : ℕ} (s : 𝒲.Idx n) (a : ResidueField T'),
-      letI := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter s)
-      letI := algebraOfHom yk ((𝒲.comap bk).inter s)
-      σ s (a ⊗ₜ[T'] (1 : Γ(pullback f f, 𝒲.inter s))) = algebraMap (ResidueField T') Γ(Pk, (𝒲.comap bk).inter s) a)
-
-    (p₁ p₂ : Pk ⟶ Ak)
-    (hp₁ : p₁ ≫ i₀ ≫ g = bk ≫ pullback.fst f f) (hp₁k : p₁ ≫ fk = yk)
-    (hp₂ : p₂ ≫ i₀ ≫ g = bk ≫ pullback.snd f f) (hp₂k : p₂ ≫ fk = yk)
-    (hPk : IsPullback p₁ p₂ fk fk)
-    (ek : Spec (CommRingCat.of (ResidueField T')) ⟶ Ak)
-    (hek : ek ≫ i₀ ≫ g = Spec.map (CommRingCat.ofHom (residue T')) ≫ e.1) (hekk : ek ≫ fk = 𝟙 _)
-    (iX : Ak ⟶ Pk) [IsClosedImmersion iX] (hiX₁ : iX ≫ p₁ = 𝟙 Ak) (hiX₂ : iX ≫ p₂ = fk ≫ ek)
-    (hiXP : iX ≫ bk = (i₀ ≫ g) ≫ pullback.lift (𝟙 A) (f ≫ e.1) (by rw [Category.id_comp, Category.assoc, e.2, Category.comp_id]))
-    (iY : Ak ⟶ Pk) [IsClosedImmersion iY] (hiY₁ : iY ≫ p₁ = fk ≫ ek) (hiY₂ : iY ≫ p₂ = 𝟙 Ak)
-    (hiYP : iY ≫ bk = (i₀ ≫ g) ≫ pullback.lift (f ≫ e.1) (𝟙 A) (by rw [Category.id_comp, Category.assoc, e.2, Category.comp_id]))
-    (c : letI := algebraOfHom fk Ue
-      ↥(Algebra.PointDerivations (ResidueField T') Γ(Ak, Ue)
-          ((Ue.topIso.inv ≫ e₁.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of (ResidueField T'))).hom).hom)
-          (Module.Dual (ResidueField T') V →ₗ[ResidueField T'] (OModulePresheaf.unit (p₁ ≫ fk)).cochain (𝒲.comap bk) 1)))
-    (hc : letI := algebraOfHom fk Ue
-      (∀ s : 𝒲.Idx 1,
-        letI := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter s)
-        ∃ cs : Γ(Ak, Ue) → (Module.Dual (ResidueField T') V →ₗ[ResidueField T'] ((ResidueField T') ⊗[T'] Γ(pullback f f, 𝒲.inter s))),
-          IsTangentCoordsOfPairAt (RingHom.ker π) V ι Γ(pullback f f, 𝒲.inter s)
-            ((Scheme.OrderedAffineCover.isAffineOpen_inter (pullback.fst f f ≫ f) 𝒲 s).isoSpec.inv ≫
-              (pullback f f).homOfLE (𝒲.inter_le s 0) ≫ m (s.1 0))
-            ((Scheme.OrderedAffineCover.isAffineOpen_inter (pullback.fst f f ≫ f) 𝒲 s).isoSpec.inv ≫
-              (pullback f f).homOfLE (𝒲.inter_le s 1) ≫ m (s.1 1))
-            fk Lk (i₀ ≫ g) Ue cs ∧
-          ∀ (a : Γ(Ak, Ue)) (ξ : Module.Dual (ResidueField T') V), σ s (cs a ξ) = c.1 a ξ s))
-
-    (sX : A ⟶ pullback f f) (hsX : sX = pullback.lift (𝟙 A) (f ≫ e.1) (by rw [Category.id_comp, Category.assoc, e.2, Category.comp_id]))
-    (sY : A ⟶ pullback f f) (hsY : sY = pullback.lift (f ≫ e.1) (𝟙 A) (by rw [Category.id_comp, Category.assoc, e.2, Category.comp_id]))
-
-    (hbX : ∀ (i : 𝒲.ι) (hU : IsAffineOpen (sX ⁻¹ᵁ 𝒲.U i)),
-      letI := algebraOfHom f (sX ⁻¹ᵁ 𝒲.U i)
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((RingHom.ker π).map (algebraMap T' Γ(A, sX ⁻¹ᵁ 𝒲.U i))))) ≫ hU.fromSpec
-        = Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((RingHom.ker π).map (algebraMap T' Γ(A, sX ⁻¹ᵁ 𝒲.U i))))) ≫
-            (hU.isoSpec.inv ≫ (sX ∣_ 𝒲.U i) ≫ m i) ∧
-      ∃ b : Γ(Ak, Ue) → (Module.Dual (ResidueField T') V →ₗ[ResidueField T'] ((ResidueField T') ⊗[T'] Γ(A, sX ⁻¹ᵁ 𝒲.U i))),
-        IsTangentCoordsOfPairAt (RingHom.ker π) V ι Γ(A, sX ⁻¹ᵁ 𝒲.U i)
-          hU.fromSpec (hU.isoSpec.inv ≫ (sX ∣_ 𝒲.U i) ≫ m i) fk Lk (i₀ ≫ g) Ue b)
-    (hbY : ∀ (i : 𝒲.ι) (hU : IsAffineOpen (sY ⁻¹ᵁ 𝒲.U i)),
-      letI := algebraOfHom f (sY ⁻¹ᵁ 𝒲.U i)
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((RingHom.ker π).map (algebraMap T' Γ(A, sY ⁻¹ᵁ 𝒲.U i))))) ≫ hU.fromSpec
-        = Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((RingHom.ker π).map (algebraMap T' Γ(A, sY ⁻¹ᵁ 𝒲.U i))))) ≫
-            (hU.isoSpec.inv ≫ (sY ∣_ 𝒲.U i) ≫ m i) ∧
-      ∃ b : Γ(Ak, Ue) → (Module.Dual (ResidueField T') V →ₗ[ResidueField T'] ((ResidueField T') ⊗[T'] Γ(A, sY ⁻¹ᵁ 𝒲.U i))),
-        IsTangentCoordsOfPairAt (RingHom.ker π) V ι Γ(A, sY ⁻¹ᵁ 𝒲.U i)
-          hU.fromSpec (hU.isoSpec.inv ≫ (sY ∣_ 𝒲.U i) ≫ m i) fk Lk (i₀ ≫ g) Ue b) :
-    (∀ (a : Γ(Ak, Ue)) (ξ : Module.Dual (ResidueField T') V),
-        ∃ b : (OModulePresheaf.unit fk).cochain ((𝒲.comap bk).comap iX) 0,
-          (OModulePresheaf.unit fk).d ((𝒲.comap bk).comap iX) 0 b = fun t =>
-            (Ak.presheaf.map (homOfLE ((𝒲.comap bk).comap_inter_le iX t)).op).hom
-              ((iX.app ((𝒲.comap bk).inter t)).hom (c.1 a ξ t))) ∧
-    (∀ (a : Γ(Ak, Ue)) (ξ : Module.Dual (ResidueField T') V),
-        ∃ b : (OModulePresheaf.unit fk).cochain ((𝒲.comap bk).comap iY) 0,
-          (OModulePresheaf.unit fk).d ((𝒲.comap bk).comap iY) 0 b = fun t =>
-            (Ak.presheaf.map (homOfLE ((𝒲.comap bk).comap_inter_le iY t)).op).hom
-              ((iY.app ((𝒲.comap bk).inter t)).hom (c.1 a ξ t))) := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_d_comap_slice_eq_of_isTangentCoordsOfPairAt_slice_anyResidueField.solution
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_d_comap_slice_eq_of_obstruction_cocycle_anyResidueField
 
 set_option autoImplicit false
@@ -884,15 +732,6 @@ p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra
 universe u
 
 namespace SliceObstructionCocycle
-
-theorem fromSpec_comp_eq {R : Type u} [CommRing R] {X : Scheme.{u}} (q : X ⟶ Spec (CommRingCat.of R))
-    {U : X.Opens} (hU : IsAffineOpen U) :
-    letI := algebraOfHom q U
-    hU.fromSpec ≫ q = Spec.map (CommRingCat.ofHom (algebraMap R Γ(X, U))) := by
-  let := algebraOfHom q U
-  have h1 : CommRingCat.ofHom (algebraMap R Γ(X, U)) = (Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ q.appLE ⊤ U le_top := rfl
-  rw [h1, Spec.map_comp, ← Scheme.isoSpec_Spec_inv, ← IsAffineOpen.fromSpec_top,
-    IsAffineOpen.SpecMap_appLE_fromSpec q (isAffineOpen_top (Spec (CommRingCat.of R))) hU le_top]
 
 theorem specMap_mk_comp_isoSpec_inv_comp_eq {T' T : Type u} [CommRing T'] [CommRing T]
     (π : T' →+* T) (hπ : Function.Surjective π) (hker : IsNilpotent (RingHom.ker π))
@@ -920,11 +759,6 @@ theorem isPullback_specialFibre {T' T : Type u} [CommRing T'] [IsLocalRing T'] [
   have h := IsPullback.paste_horiz hi₀ hg
   rwa [← Spec.map_comp, show CommRingCat.ofHom π ≫ CommRingCat.ofHom ρ = CommRingCat.ofHom (residue T') from by
     rw [← CommRingCat.ofHom_comp, hρ]] at h
-
-theorem one_val_eq {R : Type u} [CommRing R] {X : Scheme.{u}} {q : X ⟶ Spec (CommRingCat.of R)}
-    (L : RelativeGroupLaw R q) {S : Scheme.{u}} (t : S ⟶ Spec (CommRingCat.of R)) :
-    (L.one t).1 = t ≫ (L.one (𝟙 (Spec (CommRingCat.of R)))).1 :=
-  (congrArg Subtype.val (L.one_natural (𝟙 _) t t (Category.comp_id t))).symm
 
 theorem slice_chart
     {T' T : Type u} [CommRing T'] [IsLocalRing T'] [IsArtinianRing T'] [CommRing T]
@@ -967,7 +801,7 @@ theorem slice_chart
     rw [reassoc_of% hA, hm, morphismRestrict_ι_assoc, Scheme.homOfLE_ι_assoc, hs₀, morphismRestrict_ι]
   have huv := specMap_mk_comp_isoSpec_inv_comp_eq π hπ hker f f₀ g hg hU _ _ hsl
   rw [IsAffineOpen.isoSpec_inv_ι] at huv
-  have hu := fromSpec_comp_eq f hU
+  have hu := FermatProofs.S_AlgebraicGeometry_Scheme_Pullback_isAffineOpen_and_exists_algEquiv_tensor_sections_fst_preimage_inf_snd_preimage.PullbackSectionsTensor.fromSpec_comp_eq f _ hU
   have hv : (hU.isoSpec.inv ≫ s ∣_ W ≫ mW) ≫ f = Spec.map (CommRingCat.ofHom (algebraMap T' Γ(A, s ⁻¹ᵁ W))) := by
     rw [Category.assoc, Category.assoc, hmf, morphismRestrict_ι_assoc, hsr, IsAffineOpen.isoSpec_inv_ι_assoc, hu]
   exact ⟨huv, AlgebraicGeometry.SmallExtension.exists_isTangentCoordsOfPairAt (RingHom.ker π) hI hsmall V ι hι hιI
@@ -975,7 +809,8 @@ theorem slice_chart
 
 end SliceObstructionCocycle
 
-theorem solution
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_isPullback_schemeKerStr_of_isPullback.KerBC (one_val)
+theorem _root_.GoodReductionJacobian.RelativeGroupLaw.exists_d_comap_slice_eq_of_obstruction_cocycle_anyResidueField
     (T' T : Type u) [CommRing T'] [IsLocalRing T'] [IsArtinianRing T']
     [CommRing T] (π : T' →+* T) (hπ : Function.Surjective π) (hker : IsNilpotent (RingHom.ker π))
     (hsmall : RingHom.ker π * maximalIdeal T' = ⊥)
@@ -1090,7 +925,7 @@ theorem solution
     have h2 : schemeHomOverComp s₀X rfl (⟨pullback.snd f₀ f₀, pullback.condition.symm⟩ :
         SchemeHomOver (pullback.fst f₀ f₀ ≫ f₀) f₀) = L₀.one (s₀X ≫ pullback.fst f₀ f₀ ≫ f₀) := by
       apply Subtype.ext
-      rw [SliceObstructionCocycle.one_val_eq]
+      rw [one_val]
       show s₀X ≫ pullback.snd f₀ f₀ = (s₀X ≫ pullback.fst f₀ f₀ ≫ f₀) ≫ (L₀.one (𝟙 _)).1
       rw [pullback.lift_snd, pullback.lift_fst_assoc, Category.id_comp]
     rw [h2, L₀.mul_one] at hn
@@ -1102,7 +937,7 @@ theorem solution
     have h2 : schemeHomOverComp s₀Y rfl (⟨pullback.fst f₀ f₀, rfl⟩ :
         SchemeHomOver (pullback.fst f₀ f₀ ≫ f₀) f₀) = L₀.one (s₀Y ≫ pullback.fst f₀ f₀ ≫ f₀) := by
       apply Subtype.ext
-      rw [SliceObstructionCocycle.one_val_eq]
+      rw [one_val]
       show s₀Y ≫ pullback.fst f₀ f₀ = (s₀Y ≫ pullback.fst f₀ f₀ ≫ f₀) ≫ (L₀.one (𝟙 _)).1
       rw [pullback.lift_fst_assoc, pullback.lift_fst, Category.assoc, Category.assoc, reassoc_of% he1]
     rw [h2, L₀.one_mul] at hn
@@ -1124,99 +959,6 @@ end S_GoodReductionJacobian_RelativeGroupLaw_exists_d_comap_slice_eq_of_obstruct
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian IsLocalRing TensorProduct
-  AlgebraicGeometry.SmallExtension Scheme.TwoAffineOpenCover
-
-universe u
-
-theorem GoodReductionJacobian.RelativeGroupLaw.exists_d_comap_slice_eq_of_obstruction_cocycle_anyResidueField
-    (T' T : Type u) [CommRing T'] [IsLocalRing T'] [IsArtinianRing T']
-    [CommRing T] (π : T' →+* T) (hπ : Function.Surjective π) (hker : IsNilpotent (RingHom.ker π))
-    (hsmall : RingHom.ker π * maximalIdeal T' = ⊥)
-    {A₀ : Scheme.{u}} (f₀ : A₀ ⟶ Spec (CommRingCat.of T)) (L₀ : RelativeGroupLaw T f₀) (hc₀ : L₀.IsCommutative)
-    (h₀ : AbelianSchemePropertyBundle T f₀)
-    {A : Scheme.{u}} (f : A ⟶ Spec (CommRingCat.of T')) (hs : Smooth f) (hp : IsProper f)
-    (g : A₀ ⟶ A) (hg : IsPullback g f₀ f (Spec.map (CommRingCat.ofHom π)))
-    (e : SchemeHomOver (𝟙 (Spec (CommRingCat.of T'))) f)
-    (he : Spec.map (CommRingCat.ofHom π) ≫ e.1 = (L₀.one (𝟙 (Spec (CommRingCat.of T)))).1 ≫ g)
-
-    (hI : RingHom.ker π ≤ maximalIdeal T')
-    (ρ : T →+* ResidueField T') (hρ : ρ.comp π = residue T')
-    (V : Type u) [AddCommGroup V] [Module (ResidueField T') V] [Module.Finite (ResidueField T') V]
-    [Module T' V] [IsScalarTower T' (ResidueField T') V]
-    [Module (ResidueField T')ᵐᵒᵖ V] [IsCentralScalar (ResidueField T') V]
-    (ι : V →ₗ[T'] T') (hι : Function.Injective ι)
-    (hιI : LinearMap.range ι = Submodule.restrictScalars T' (RingHom.ker π))
-
-    [IsSeparated (pullback.fst f f ≫ f)]
-    (𝒲 : (pullback f f).OrderedAffineCover)
-    (m : ∀ i : 𝒲.ι, (↑(𝒲.U i) : Scheme.{u}) ⟶ A)
-    (hmf : ∀ i, m i ≫ f = (𝒲.U i).ι ≫ pullback.fst f f ≫ f)
-    (hmμ : ∀ i, morphismRestrict (pullback.lift (pullback.fst f₀ f₀ ≫ g) (pullback.snd f₀ f₀ ≫ g)
-              (by rw [Category.assoc, Category.assoc, hg.w, ← Category.assoc, ← Category.assoc, pullback.condition])) (𝒲.U i) ≫ m i
-        = ((pullback.lift (pullback.fst f₀ f₀ ≫ g) (pullback.snd f₀ f₀ ≫ g)
-              (by rw [Category.assoc, Category.assoc, hg.w, ← Category.assoc, ← Category.assoc, pullback.condition])) ⁻¹ᵁ (𝒲.U i)).ι ≫
-          (L₀.mul (pullback.fst f₀ f₀ ≫ f₀) ⟨pullback.fst f₀ f₀, rfl⟩ ⟨pullback.snd f₀ f₀, pullback.condition.symm⟩).1 ≫ g)
-
-    {Ak : Scheme.{u}} (fk : Ak ⟶ Spec (CommRingCat.of (ResidueField T'))) (Lk : RelativeGroupLaw (ResidueField T') fk)
-    (i₀ : Ak ⟶ A₀) (hi₀ : IsPullback i₀ fk f₀ (Spec.map (CommRingCat.ofHom ρ)))
-    (Ue : Ak.Opens) (hUe : IsAffineOpen Ue)
-    (e₁ : Spec (CommRingCat.of (ResidueField T')) ⟶ (Ue : Scheme.{u})) (he₁ : e₁ ≫ Ue.ι = (Lk.one (𝟙 _)).1)
-
-    {Pk : Scheme.{u}} (bk : Pk ⟶ pullback f f) [IsAffineHom bk] (yk : Pk ⟶ Spec (CommRingCat.of (ResidueField T')))
-    (hbk : IsPullback bk yk (pullback.fst f f ≫ f) (Spec.map (CommRingCat.ofHom (residue T'))))
-    (σ : ∀ {n : ℕ} (s : 𝒲.Idx n),
-      letI := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter s)
-      ((ResidueField T') ⊗[T'] Γ(pullback f f, 𝒲.inter s)) ≃+* Γ(Pk, (𝒲.comap bk).inter s))
-    (hσ₁ : ∀ {n : ℕ} (s : 𝒲.Idx n) (x : Γ(pullback f f, 𝒲.inter s)),
-      letI := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter s)
-      σ s ((1 : ResidueField T') ⊗ₜ[T'] x) =
-        (Pk.presheaf.map (homOfLE (𝒲.comap_inter_le bk s)).op).hom ((bk.app (𝒲.inter s)).hom x))
-    (hσ₂ : ∀ {n : ℕ} (s : 𝒲.Idx n) (a : ResidueField T'),
-      letI := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter s)
-      letI := algebraOfHom yk ((𝒲.comap bk).inter s)
-      σ s (a ⊗ₜ[T'] (1 : Γ(pullback f f, 𝒲.inter s))) = algebraMap (ResidueField T') Γ(Pk, (𝒲.comap bk).inter s) a)
-
-    (p₁ p₂ : Pk ⟶ Ak)
-    (hp₁ : p₁ ≫ i₀ ≫ g = bk ≫ pullback.fst f f) (hp₁k : p₁ ≫ fk = yk)
-    (hp₂ : p₂ ≫ i₀ ≫ g = bk ≫ pullback.snd f f) (hp₂k : p₂ ≫ fk = yk)
-    (hPk : IsPullback p₁ p₂ fk fk)
-    (ek : Spec (CommRingCat.of (ResidueField T')) ⟶ Ak)
-    (hek : ek ≫ i₀ ≫ g = Spec.map (CommRingCat.ofHom (residue T')) ≫ e.1) (hekk : ek ≫ fk = 𝟙 _)
-    (iX : Ak ⟶ Pk) [IsClosedImmersion iX] (hiX₁ : iX ≫ p₁ = 𝟙 Ak) (hiX₂ : iX ≫ p₂ = fk ≫ ek)
-    (hiXP : iX ≫ bk = (i₀ ≫ g) ≫ pullback.lift (𝟙 A) (f ≫ e.1) (by rw [Category.id_comp, Category.assoc, e.2, Category.comp_id]))
-    (iY : Ak ⟶ Pk) [IsClosedImmersion iY] (hiY₁ : iY ≫ p₁ = fk ≫ ek) (hiY₂ : iY ≫ p₂ = 𝟙 Ak)
-    (hiYP : iY ≫ bk = (i₀ ≫ g) ≫ pullback.lift (f ≫ e.1) (𝟙 A) (by rw [Category.id_comp, Category.assoc, e.2, Category.comp_id]))
-    (c : letI := algebraOfHom fk Ue
-      ↥(Algebra.PointDerivations (ResidueField T') Γ(Ak, Ue)
-          ((Ue.topIso.inv ≫ e₁.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of (ResidueField T'))).hom).hom)
-          (Module.Dual (ResidueField T') V →ₗ[ResidueField T'] (OModulePresheaf.unit (p₁ ≫ fk)).cochain (𝒲.comap bk) 1)))
-    (hc : letI := algebraOfHom fk Ue
-      (∀ s : 𝒲.Idx 1,
-        letI := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter s)
-        ∃ cs : Γ(Ak, Ue) → (Module.Dual (ResidueField T') V →ₗ[ResidueField T'] ((ResidueField T') ⊗[T'] Γ(pullback f f, 𝒲.inter s))),
-          IsTangentCoordsOfPairAt (RingHom.ker π) V ι Γ(pullback f f, 𝒲.inter s)
-            ((Scheme.OrderedAffineCover.isAffineOpen_inter (pullback.fst f f ≫ f) 𝒲 s).isoSpec.inv ≫
-              (pullback f f).homOfLE (𝒲.inter_le s 0) ≫ m (s.1 0))
-            ((Scheme.OrderedAffineCover.isAffineOpen_inter (pullback.fst f f ≫ f) 𝒲 s).isoSpec.inv ≫
-              (pullback f f).homOfLE (𝒲.inter_le s 1) ≫ m (s.1 1))
-            fk Lk (i₀ ≫ g) Ue cs ∧
-          ∀ (a : Γ(Ak, Ue)) (ξ : Module.Dual (ResidueField T') V), σ s (cs a ξ) = c.1 a ξ s)) :
-    (∀ (a : Γ(Ak, Ue)) (ξ : Module.Dual (ResidueField T') V),
-        ∃ b : (OModulePresheaf.unit fk).cochain ((𝒲.comap bk).comap iX) 0,
-          (OModulePresheaf.unit fk).d ((𝒲.comap bk).comap iX) 0 b = fun t =>
-            (Ak.presheaf.map (homOfLE ((𝒲.comap bk).comap_inter_le iX t)).op).hom
-              ((iX.app ((𝒲.comap bk).inter t)).hom (c.1 a ξ t))) ∧
-    (∀ (a : Γ(Ak, Ue)) (ξ : Module.Dual (ResidueField T') V),
-        ∃ b : (OModulePresheaf.unit fk).cochain ((𝒲.comap bk).comap iY) 0,
-          (OModulePresheaf.unit fk).d ((𝒲.comap bk).comap iY) 0 b = fun t =>
-            (Ak.presheaf.map (homOfLE ((𝒲.comap bk).comap_inter_le iY t)).op).hom
-              ((iY.app ((𝒲.comap bk).inter t)).hom (c.1 a ξ t))) := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_d_comap_slice_eq_of_obstruction_cocycle_anyResidueField.solution
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_pointDerivations_obstruction_cocycle_of_local_lifts_anyResidueField
 
 set_option autoImplicit false
@@ -1228,35 +970,6 @@ p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra
 universe u v w x y z
 
 namespace K2alphaO1
-
-section Generic
-
-theorem fromSpec_comp_eq {R : Type u} [CommRing R] {X : Scheme.{u}} (q : X ⟶ Spec (CommRingCat.of R))
-    {U : X.Opens} (hU : IsAffineOpen U) :
-    letI := algebraOfHom q U
-    hU.fromSpec ≫ q = Spec.map (CommRingCat.ofHom (algebraMap R Γ(X, U))) := by
-  let := algebraOfHom q U
-  have h1 : CommRingCat.ofHom (algebraMap R Γ(X, U)) = (Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ q.appLE ⊤ U le_top := rfl
-  rw [h1, Spec.map_comp, ← Scheme.isoSpec_Spec_inv, ← IsAffineOpen.fromSpec_top,
-    IsAffineOpen.SpecMap_appLE_fromSpec q (isAffineOpen_top (Spec (CommRingCat.of R))) hU le_top]
-
-theorem specMap_mk_comp_isoSpec_inv_comp_eq {T' T : Type u} [CommRing T'] [CommRing T]
-    (π : T' →+* T) (hπ : Function.Surjective π) (hker : IsNilpotent (RingHom.ker π))
-    {X X₀ Y : Scheme.{u}} (p : X ⟶ Spec (CommRingCat.of T')) (p₀ : X₀ ⟶ Spec (CommRingCat.of T))
-    (G : X₀ ⟶ X) (hG : IsPullback G p₀ p (Spec.map (CommRingCat.ofHom π)))
-    {U : X.Opens} (hU : IsAffineOpen U) (w w' : (↑U : Scheme.{u}) ⟶ Y) (h : (G ∣_ U) ≫ w = (G ∣_ U) ≫ w') :
-    letI := algebraOfHom p U
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((RingHom.ker π).map (algebraMap T' Γ(X, U))))) ≫ hU.isoSpec.inv ≫ w
-      = Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((RingHom.ker π).map (algebraMap T' Γ(X, U))))) ≫
-        hU.isoSpec.inv ≫ w' := by
-  let := algebraOfHom p U
-  obtain ⟨-, ε, hε⟩ := AlgebraicGeometry.IsPullback.exists_iso_Spec_quotient_comp_morphismRestrict_eq π hπ hker p p₀ G hG U hU
-  have hε' : Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((RingHom.ker π).map (algebraMap T' Γ(X, U))))) ≫ hU.isoSpec.inv
-      = ε.hom ≫ (G ∣_ U) := by
-    rw [← hε, Category.assoc, Category.assoc, Iso.hom_inv_id, Category.comp_id]
-  rw [← Category.assoc, hε', Category.assoc, h, ← Category.assoc, ← hε', Category.assoc]
-
-end Generic
 
 section Charts
 
@@ -1390,12 +1103,13 @@ theorem chart_comp_eq' (hmf : ∀ i, m i ≫ f = (𝒲.U i).ι ≫ pullback.fst 
         (pullback f f).homOfLE hx ≫ m x) ≫ f
       = Spec.map (CommRingCat.ofHom (algebraMap T' Γ(pullback f f, 𝒲.inter s))) := by
   rw [Category.assoc, Category.assoc, hmf, Scheme.homOfLE_ι_assoc,
-    ← fromSpec_comp_eq (pullback.fst f f ≫ f) (Scheme.OrderedAffineCover.isAffineOpen_inter (pullback.fst f f ≫ f) 𝒲 s),
+    ← FermatProofs.S_AlgebraicGeometry_Scheme_Pullback_isAffineOpen_and_exists_algEquiv_tensor_sections_fst_preimage_inf_snd_preimage.PullbackSectionsTensor.fromSpec_comp_eq (pullback.fst f f ≫ f) _ (Scheme.OrderedAffineCover.isAffineOpen_inter (pullback.fst f f ≫ f) 𝒲 s),
     IsAffineOpen.isoSpec_inv_ι_assoc]
 
 variable {T : Type u} [CommRing T] (π : T' →+* T)
   {A₀ : Scheme.{u}} (f₀ : A₀ ⟶ Spec (CommRingCat.of T)) (L₀ : RelativeGroupLaw T f₀) (g : A₀ ⟶ A)
 
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_d_comap_slice_eq_of_obstruction_cocycle_anyResidueField.SliceObstructionCocycle (specMap_mk_comp_isoSpec_inv_comp_eq)
 theorem chart_comp_eq_mod' (hπ : Function.Surjective π) (hker : IsNilpotent (RingHom.ker π))
     (hg : IsPullback g f₀ f (Spec.map (CommRingCat.ofHom π)))
     (hmμ : ∀ i, morphismRestrict (pullback.lift (pullback.fst f₀ f₀ ≫ g) (pullback.snd f₀ f₀ ≫ g)
@@ -1543,7 +1257,7 @@ theorem coords_restrict_face
   rw [hw 0, hw 1] at h
   exact h
 
-theorem main
+theorem _root_.GoodReductionJacobian.RelativeGroupLaw.exists_pointDerivations_obstruction_cocycle_of_local_lifts_anyResidueField
     (T' T : Type u) [CommRing T'] [IsLocalRing T'] [IsArtinianRing T']
     [CommRing T] (π : T' →+* T) (hπ : Function.Surjective π) (hker : IsNilpotent (RingHom.ker π))
     (hsmall : RingHom.ker π * maximalIdeal T' = ⊥)
@@ -1666,7 +1380,7 @@ theorem main
     intro s
     let := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter s)
     have := slot_flat s
-    exact AlgebraicGeometry.SmallExtension.exists_pointDerivations_isTangentCoordsOfPairAt_of_flat
+    exact FermatProofs.S_AlgebraicGeometry_SmallExtension_exists_pointDerivations_isTangentCoordsOfPairAt_of_flat.solution
       (RingHom.ker π) hI hsmall V ι hι hιI Γ(pullback f f, 𝒲.inter s) f
       _ (slot_over s (s.1 0) (𝒲.inter_le s 0)) _ (slot_over s (s.1 1) (𝒲.inter_le s 1))
       (slot_agree s (s.1 0) (s.1 1) (𝒲.inter_le s 0) (𝒲.inter_le s 1))
@@ -1762,186 +1476,6 @@ theorem main
 
 end K2alphaBody
 
-theorem solution
-    (T' T : Type u) [CommRing T'] [IsLocalRing T'] [IsArtinianRing T']
-    [CommRing T] (π : T' →+* T) (hπ : Function.Surjective π) (hker : IsNilpotent (RingHom.ker π))
-    (hsmall : RingHom.ker π * maximalIdeal T' = ⊥)
-    {A₀ : Scheme.{u}} (f₀ : A₀ ⟶ Spec (CommRingCat.of T)) (L₀ : RelativeGroupLaw T f₀) (hc₀ : L₀.IsCommutative)
-    (h₀ : AbelianSchemePropertyBundle T f₀)
-    {A : Scheme.{u}} (f : A ⟶ Spec (CommRingCat.of T')) (hs : Smooth f) (hp : IsProper f)
-    (g : A₀ ⟶ A) (hg : IsPullback g f₀ f (Spec.map (CommRingCat.ofHom π)))
-    (e : SchemeHomOver (𝟙 (Spec (CommRingCat.of T'))) f)
-    (he : Spec.map (CommRingCat.ofHom π) ≫ e.1 = (L₀.one (𝟙 (Spec (CommRingCat.of T)))).1 ≫ g)
-
-    (hI : RingHom.ker π ≤ maximalIdeal T')
-    (ρ : T →+* ResidueField T') (hρ : ρ.comp π = residue T')
-    (V : Type u) [AddCommGroup V] [Module (ResidueField T') V] [Module.Finite (ResidueField T') V]
-    [Module T' V] [IsScalarTower T' (ResidueField T') V]
-    [Module (ResidueField T')ᵐᵒᵖ V] [IsCentralScalar (ResidueField T') V]
-    (ι : V →ₗ[T'] T') (hι : Function.Injective ι)
-    (hιI : LinearMap.range ι = Submodule.restrictScalars T' (RingHom.ker π))
-
-    [IsSeparated (pullback.fst f f ≫ f)]
-    (𝒲 : (pullback f f).OrderedAffineCover)
-    (m : ∀ i : 𝒲.ι, (↑(𝒲.U i) : Scheme.{u}) ⟶ A)
-    (hmf : ∀ i, m i ≫ f = (𝒲.U i).ι ≫ pullback.fst f f ≫ f)
-    (hmμ : ∀ i, morphismRestrict (pullback.lift (pullback.fst f₀ f₀ ≫ g) (pullback.snd f₀ f₀ ≫ g)
-              (by rw [Category.assoc, Category.assoc, hg.w, ← Category.assoc, ← Category.assoc, pullback.condition])) (𝒲.U i) ≫ m i
-        = ((pullback.lift (pullback.fst f₀ f₀ ≫ g) (pullback.snd f₀ f₀ ≫ g)
-              (by rw [Category.assoc, Category.assoc, hg.w, ← Category.assoc, ← Category.assoc, pullback.condition])) ⁻¹ᵁ (𝒲.U i)).ι ≫
-          (L₀.mul (pullback.fst f₀ f₀ ≫ f₀) ⟨pullback.fst f₀ f₀, rfl⟩ ⟨pullback.snd f₀ f₀, pullback.condition.symm⟩).1 ≫ g)
-
-    {Ak : Scheme.{u}} (fk : Ak ⟶ Spec (CommRingCat.of (ResidueField T'))) (Lk : RelativeGroupLaw (ResidueField T') fk)
-    (i₀ : Ak ⟶ A₀) (hi₀ : IsPullback i₀ fk f₀ (Spec.map (CommRingCat.ofHom ρ)))
-    (Ue : Ak.Opens) (hUe : IsAffineOpen Ue)
-    (e₁ : Spec (CommRingCat.of (ResidueField T')) ⟶ (Ue : Scheme.{u})) (he₁ : e₁ ≫ Ue.ι = (Lk.one (𝟙 _)).1)
-
-    {Pk : Scheme.{u}} (bk : Pk ⟶ pullback f f) [IsAffineHom bk] (yk : Pk ⟶ Spec (CommRingCat.of (ResidueField T')))
-    (hbk : IsPullback bk yk (pullback.fst f f ≫ f) (Spec.map (CommRingCat.ofHom (residue T'))))
-    (σ : ∀ {n : ℕ} (s : 𝒲.Idx n),
-      letI := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter s)
-      ((ResidueField T') ⊗[T'] Γ(pullback f f, 𝒲.inter s)) ≃+* Γ(Pk, (𝒲.comap bk).inter s))
-    (hσ₁ : ∀ {n : ℕ} (s : 𝒲.Idx n) (x : Γ(pullback f f, 𝒲.inter s)),
-      letI := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter s)
-      σ s ((1 : ResidueField T') ⊗ₜ[T'] x) =
-        (Pk.presheaf.map (homOfLE (𝒲.comap_inter_le bk s)).op).hom ((bk.app (𝒲.inter s)).hom x))
-    (hσ₂ : ∀ {n : ℕ} (s : 𝒲.Idx n) (a : ResidueField T'),
-      letI := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter s)
-      letI := algebraOfHom yk ((𝒲.comap bk).inter s)
-      σ s (a ⊗ₜ[T'] (1 : Γ(pullback f f, 𝒲.inter s))) = algebraMap (ResidueField T') Γ(Pk, (𝒲.comap bk).inter s) a)
-
-    (p₁ p₂ : Pk ⟶ Ak)
-    (hp₁ : p₁ ≫ i₀ ≫ g = bk ≫ pullback.fst f f) (hp₁k : p₁ ≫ fk = yk)
-    (hp₂ : p₂ ≫ i₀ ≫ g = bk ≫ pullback.snd f f) (hp₂k : p₂ ≫ fk = yk)
-    (hPk : IsPullback p₁ p₂ fk fk)
-    (ek : Spec (CommRingCat.of (ResidueField T')) ⟶ Ak)
-    (hek : ek ≫ i₀ ≫ g = Spec.map (CommRingCat.ofHom (residue T')) ≫ e.1) (hekk : ek ≫ fk = 𝟙 _)
-    (iX : Ak ⟶ Pk) [IsClosedImmersion iX] (hiX₁ : iX ≫ p₁ = 𝟙 Ak) (hiX₂ : iX ≫ p₂ = fk ≫ ek)
-    (hiXP : iX ≫ bk = (i₀ ≫ g) ≫ pullback.lift (𝟙 A) (f ≫ e.1) (by rw [Category.id_comp, Category.assoc, e.2, Category.comp_id]))
-    (iY : Ak ⟶ Pk) [IsClosedImmersion iY] (hiY₁ : iY ≫ p₁ = fk ≫ ek) (hiY₂ : iY ≫ p₂ = 𝟙 Ak)
-    (hiYP : iY ≫ bk = (i₀ ≫ g) ≫ pullback.lift (f ≫ e.1) (𝟙 A) (by rw [Category.id_comp, Category.assoc, e.2, Category.comp_id])) :
-    letI := algebraOfHom fk Ue
-    ∃ c : ↥(Algebra.PointDerivations (ResidueField T') Γ(Ak, Ue)
-          ((Ue.topIso.inv ≫ e₁.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of (ResidueField T'))).hom).hom)
-          (Module.Dual (ResidueField T') V →ₗ[ResidueField T'] (OModulePresheaf.unit (p₁ ≫ fk)).cochain (𝒲.comap bk) 1)),
-      (∀ s : 𝒲.Idx 1,
-        letI := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter s)
-        ∃ cs : Γ(Ak, Ue) → (Module.Dual (ResidueField T') V →ₗ[ResidueField T'] ((ResidueField T') ⊗[T'] Γ(pullback f f, 𝒲.inter s))),
-          IsTangentCoordsOfPairAt (RingHom.ker π) V ι Γ(pullback f f, 𝒲.inter s)
-            ((Scheme.OrderedAffineCover.isAffineOpen_inter (pullback.fst f f ≫ f) 𝒲 s).isoSpec.inv ≫
-              (pullback f f).homOfLE (𝒲.inter_le s 0) ≫ m (s.1 0))
-            ((Scheme.OrderedAffineCover.isAffineOpen_inter (pullback.fst f f ≫ f) 𝒲 s).isoSpec.inv ≫
-              (pullback f f).homOfLE (𝒲.inter_le s 1) ≫ m (s.1 1))
-            fk Lk (i₀ ≫ g) Ue cs ∧
-          ∀ (a : Γ(Ak, Ue)) (ξ : Module.Dual (ResidueField T') V), σ s (cs a ξ) = c.1 a ξ s) ∧
-      (∀ (a : Γ(Ak, Ue)) (ξ : Module.Dual (ResidueField T') V),
-        (OModulePresheaf.unit (p₁ ≫ fk)).d (𝒲.comap bk) 1 (c.1 a ξ) = 0) ∧
-      (∀ (a : Γ(Ak, Ue)) (ξ : Module.Dual (ResidueField T') V),
-        ∃ b : (OModulePresheaf.unit fk).cochain ((𝒲.comap bk).comap iX) 0,
-          (OModulePresheaf.unit fk).d ((𝒲.comap bk).comap iX) 0 b = fun t =>
-            (Ak.presheaf.map (homOfLE ((𝒲.comap bk).comap_inter_le iX t)).op).hom
-              ((iX.app ((𝒲.comap bk).inter t)).hom (c.1 a ξ t))) ∧
-      (∀ (a : Γ(Ak, Ue)) (ξ : Module.Dual (ResidueField T') V),
-        ∃ b : (OModulePresheaf.unit fk).cochain ((𝒲.comap bk).comap iY) 0,
-          (OModulePresheaf.unit fk).d ((𝒲.comap bk).comap iY) 0 b = fun t =>
-            (Ak.presheaf.map (homOfLE ((𝒲.comap bk).comap_inter_le iY t)).op).hom
-              ((iY.app ((𝒲.comap bk).inter t)).hom (c.1 a ξ t))) :=
-  K2alphaBody.main T' T π hπ hker hsmall f₀ L₀ hc₀ h₀ f hs hp g hg e he hI ρ hρ V ι hι hιI 𝒲 m hmf hmμ fk Lk i₀ hi₀ Ue hUe e₁ he₁
-    bk yk hbk σ hσ₁ hσ₂ p₁ p₂ hp₁ hp₁k hp₂ hp₂k hPk ek hek hekk iX hiX₁ hiX₂ hiXP iY hiY₁ hiY₂ hiYP
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_pointDerivations_obstruction_cocycle_of_local_lifts_anyResidueField
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian IsLocalRing TensorProduct
-  AlgebraicGeometry.SmallExtension Scheme.TwoAffineOpenCover
-
-universe u
-
-theorem GoodReductionJacobian.RelativeGroupLaw.exists_pointDerivations_obstruction_cocycle_of_local_lifts_anyResidueField
-    (T' T : Type u) [CommRing T'] [IsLocalRing T'] [IsArtinianRing T']
-    [CommRing T] (π : T' →+* T) (hπ : Function.Surjective π) (hker : IsNilpotent (RingHom.ker π))
-    (hsmall : RingHom.ker π * maximalIdeal T' = ⊥)
-    {A₀ : Scheme.{u}} (f₀ : A₀ ⟶ Spec (CommRingCat.of T)) (L₀ : RelativeGroupLaw T f₀) (hc₀ : L₀.IsCommutative)
-    (h₀ : AbelianSchemePropertyBundle T f₀)
-    {A : Scheme.{u}} (f : A ⟶ Spec (CommRingCat.of T')) (hs : Smooth f) (hp : IsProper f)
-    (g : A₀ ⟶ A) (hg : IsPullback g f₀ f (Spec.map (CommRingCat.ofHom π)))
-    (e : SchemeHomOver (𝟙 (Spec (CommRingCat.of T'))) f)
-    (he : Spec.map (CommRingCat.ofHom π) ≫ e.1 = (L₀.one (𝟙 (Spec (CommRingCat.of T)))).1 ≫ g)
-
-    (hI : RingHom.ker π ≤ maximalIdeal T')
-    (ρ : T →+* ResidueField T') (hρ : ρ.comp π = residue T')
-    (V : Type u) [AddCommGroup V] [Module (ResidueField T') V] [Module.Finite (ResidueField T') V]
-    [Module T' V] [IsScalarTower T' (ResidueField T') V]
-    [Module (ResidueField T')ᵐᵒᵖ V] [IsCentralScalar (ResidueField T') V]
-    (ι : V →ₗ[T'] T') (hι : Function.Injective ι)
-    (hιI : LinearMap.range ι = Submodule.restrictScalars T' (RingHom.ker π))
-
-    [IsSeparated (pullback.fst f f ≫ f)]
-    (𝒲 : (pullback f f).OrderedAffineCover)
-    (m : ∀ i : 𝒲.ι, (↑(𝒲.U i) : Scheme.{u}) ⟶ A)
-    (hmf : ∀ i, m i ≫ f = (𝒲.U i).ι ≫ pullback.fst f f ≫ f)
-    (hmμ : ∀ i, morphismRestrict (pullback.lift (pullback.fst f₀ f₀ ≫ g) (pullback.snd f₀ f₀ ≫ g)
-              (by rw [Category.assoc, Category.assoc, hg.w, ← Category.assoc, ← Category.assoc, pullback.condition])) (𝒲.U i) ≫ m i
-        = ((pullback.lift (pullback.fst f₀ f₀ ≫ g) (pullback.snd f₀ f₀ ≫ g)
-              (by rw [Category.assoc, Category.assoc, hg.w, ← Category.assoc, ← Category.assoc, pullback.condition])) ⁻¹ᵁ (𝒲.U i)).ι ≫
-          (L₀.mul (pullback.fst f₀ f₀ ≫ f₀) ⟨pullback.fst f₀ f₀, rfl⟩ ⟨pullback.snd f₀ f₀, pullback.condition.symm⟩).1 ≫ g)
-
-    {Ak : Scheme.{u}} (fk : Ak ⟶ Spec (CommRingCat.of (ResidueField T'))) (Lk : RelativeGroupLaw (ResidueField T') fk)
-    (i₀ : Ak ⟶ A₀) (hi₀ : IsPullback i₀ fk f₀ (Spec.map (CommRingCat.ofHom ρ)))
-    (Ue : Ak.Opens) (hUe : IsAffineOpen Ue)
-    (e₁ : Spec (CommRingCat.of (ResidueField T')) ⟶ (Ue : Scheme.{u})) (he₁ : e₁ ≫ Ue.ι = (Lk.one (𝟙 _)).1)
-
-    {Pk : Scheme.{u}} (bk : Pk ⟶ pullback f f) [IsAffineHom bk] (yk : Pk ⟶ Spec (CommRingCat.of (ResidueField T')))
-    (hbk : IsPullback bk yk (pullback.fst f f ≫ f) (Spec.map (CommRingCat.ofHom (residue T'))))
-    (σ : ∀ {n : ℕ} (s : 𝒲.Idx n),
-      letI := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter s)
-      ((ResidueField T') ⊗[T'] Γ(pullback f f, 𝒲.inter s)) ≃+* Γ(Pk, (𝒲.comap bk).inter s))
-    (hσ₁ : ∀ {n : ℕ} (s : 𝒲.Idx n) (x : Γ(pullback f f, 𝒲.inter s)),
-      letI := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter s)
-      σ s ((1 : ResidueField T') ⊗ₜ[T'] x) =
-        (Pk.presheaf.map (homOfLE (𝒲.comap_inter_le bk s)).op).hom ((bk.app (𝒲.inter s)).hom x))
-    (hσ₂ : ∀ {n : ℕ} (s : 𝒲.Idx n) (a : ResidueField T'),
-      letI := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter s)
-      letI := algebraOfHom yk ((𝒲.comap bk).inter s)
-      σ s (a ⊗ₜ[T'] (1 : Γ(pullback f f, 𝒲.inter s))) = algebraMap (ResidueField T') Γ(Pk, (𝒲.comap bk).inter s) a)
-
-    (p₁ p₂ : Pk ⟶ Ak)
-    (hp₁ : p₁ ≫ i₀ ≫ g = bk ≫ pullback.fst f f) (hp₁k : p₁ ≫ fk = yk)
-    (hp₂ : p₂ ≫ i₀ ≫ g = bk ≫ pullback.snd f f) (hp₂k : p₂ ≫ fk = yk)
-    (hPk : IsPullback p₁ p₂ fk fk)
-    (ek : Spec (CommRingCat.of (ResidueField T')) ⟶ Ak)
-    (hek : ek ≫ i₀ ≫ g = Spec.map (CommRingCat.ofHom (residue T')) ≫ e.1) (hekk : ek ≫ fk = 𝟙 _)
-    (iX : Ak ⟶ Pk) [IsClosedImmersion iX] (hiX₁ : iX ≫ p₁ = 𝟙 Ak) (hiX₂ : iX ≫ p₂ = fk ≫ ek)
-    (hiXP : iX ≫ bk = (i₀ ≫ g) ≫ pullback.lift (𝟙 A) (f ≫ e.1) (by rw [Category.id_comp, Category.assoc, e.2, Category.comp_id]))
-    (iY : Ak ⟶ Pk) [IsClosedImmersion iY] (hiY₁ : iY ≫ p₁ = fk ≫ ek) (hiY₂ : iY ≫ p₂ = 𝟙 Ak)
-    (hiYP : iY ≫ bk = (i₀ ≫ g) ≫ pullback.lift (f ≫ e.1) (𝟙 A) (by rw [Category.id_comp, Category.assoc, e.2, Category.comp_id])) :
-    letI := algebraOfHom fk Ue
-    ∃ c : ↥(Algebra.PointDerivations (ResidueField T') Γ(Ak, Ue)
-          ((Ue.topIso.inv ≫ e₁.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of (ResidueField T'))).hom).hom)
-          (Module.Dual (ResidueField T') V →ₗ[ResidueField T'] (OModulePresheaf.unit (p₁ ≫ fk)).cochain (𝒲.comap bk) 1)),
-      (∀ s : 𝒲.Idx 1,
-        letI := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter s)
-        ∃ cs : Γ(Ak, Ue) → (Module.Dual (ResidueField T') V →ₗ[ResidueField T'] ((ResidueField T') ⊗[T'] Γ(pullback f f, 𝒲.inter s))),
-          IsTangentCoordsOfPairAt (RingHom.ker π) V ι Γ(pullback f f, 𝒲.inter s)
-            ((Scheme.OrderedAffineCover.isAffineOpen_inter (pullback.fst f f ≫ f) 𝒲 s).isoSpec.inv ≫
-              (pullback f f).homOfLE (𝒲.inter_le s 0) ≫ m (s.1 0))
-            ((Scheme.OrderedAffineCover.isAffineOpen_inter (pullback.fst f f ≫ f) 𝒲 s).isoSpec.inv ≫
-              (pullback f f).homOfLE (𝒲.inter_le s 1) ≫ m (s.1 1))
-            fk Lk (i₀ ≫ g) Ue cs ∧
-          ∀ (a : Γ(Ak, Ue)) (ξ : Module.Dual (ResidueField T') V), σ s (cs a ξ) = c.1 a ξ s) ∧
-      (∀ (a : Γ(Ak, Ue)) (ξ : Module.Dual (ResidueField T') V),
-        (OModulePresheaf.unit (p₁ ≫ fk)).d (𝒲.comap bk) 1 (c.1 a ξ) = 0) ∧
-      (∀ (a : Γ(Ak, Ue)) (ξ : Module.Dual (ResidueField T') V),
-        ∃ b : (OModulePresheaf.unit fk).cochain ((𝒲.comap bk).comap iX) 0,
-          (OModulePresheaf.unit fk).d ((𝒲.comap bk).comap iX) 0 b = fun t =>
-            (Ak.presheaf.map (homOfLE ((𝒲.comap bk).comap_inter_le iX t)).op).hom
-              ((iX.app ((𝒲.comap bk).inter t)).hom (c.1 a ξ t))) ∧
-      (∀ (a : Γ(Ak, Ue)) (ξ : Module.Dual (ResidueField T') V),
-        ∃ b : (OModulePresheaf.unit fk).cochain ((𝒲.comap bk).comap iY) 0,
-          (OModulePresheaf.unit fk).d ((𝒲.comap bk).comap iY) 0 b = fun t =>
-            (Ak.presheaf.map (homOfLE ((𝒲.comap bk).comap_inter_le iY t)).op).hom
-              ((iY.app ((𝒲.comap bk).inter t)).hom (c.1 a ξ t))) := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_pointDerivations_obstruction_cocycle_of_local_lifts_anyResidueField.solution
 end

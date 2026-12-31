@@ -11,62 +11,12 @@ namespace TateCurve
 p2m_export "TateCurve" "auxiliaryUnit norm_auxiliaryUnit auxiliaryUnit_ne_zero auxiliaryUnit_ne_one auxiliaryUnit_injective laurent_eval_eq_zero_of_infinite_roots auxiliaryEvalRows symSumNum symProdNum AddParams addDefectSum addDefectSum_eq_zero_iff addDefectSum_q_mul_left norm_finsetSum_mul_zpow_le_of_norm_eq_one specTail specAlpha specGamma ne_zero_of_one_lt_norm norm_lt_one_of_norm_mul_norm_lt_one norm_inv_lt_one_of_one_lt_norm cauchyMulInt sum_Ico_divisorSum_mul_eq_sum_Sols Fz Gz zpowSubInv_neg symmPowerSum_mul_antisymmPowerSum xDivTerm_eq_mul_Fz tent tent_one cauchyMul xCoeffFull a₄Coeff a₆Coeff tateXTerm yfun pointX pointY term b curve xCoeff addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice tate_series_identities_part_one tate_series_identities_part_two"
 p2m_open "TateCurve"
 
-theorem coeff_eq_of_hasSum_eq : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {A Bc : ℕ → K} {ε : ℝ} (hε : 0 < ε)
-    (h : ∀ q' : K, q' ≠ 0 → ‖q'‖ < ε → ∃ S : K,
-      HasSum (fun N => A N * q' ^ N) S ∧ HasSum (fun N => Bc N * q' ^ N) S),
-      ∀ N, A N = Bc N :=
-  TateCurve.tate_series_identities_part_one.{u_1}.2.2.1
-
-theorem addDefectDiff_q_mul_left : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {q u v : K} (hq0 : q ≠ 0),
-      addDefectDiff q (q * u) v = addDefectDiff q u v :=
-  TateCurve.tate_series_identities_part_one.{u_1}.2.2.2.1
-
-theorem expansionRegion_of_spectator : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {q' w v : K} (hq'0 : q' ≠ 0)
-    (hlo : ‖q'‖ < ‖w‖) (hhi : ‖q'‖ * ‖w‖ < 1) (hwne : ‖w‖ ≠ 1)
-    (hv : ‖v‖ = 1) (hv1 : v ≠ 1),
-      ExpansionRegion q' w v :=
-  TateCurve.tate_series_identities_part_one.{u_1}.2.2.2.2.1
-
-theorem addDefectDiff_eq_zero_iff' : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {q u v : K},
-      addDefectDiff q u v = 0 ↔ (pointX q (u * v) - pointX q (u * v⁻¹)) * (pointX q u - pointX q v) ^ 2 = -((2 * pointY q u + pointX q u) * (2 * pointY q v + pointX q v)) :=
-  TateCurve.tate_series_identities_part_one.{u_1}.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-
 namespace AddParams p2m_export "TateCurve.AddParams" "swap v_ne_zero q_ne_zero mk" end AddParams
 end TateCurve
 
 namespace TateCurve
 p2m_export "TateCurve" "auxiliaryUnit norm_auxiliaryUnit auxiliaryUnit_ne_zero auxiliaryUnit_ne_one auxiliaryUnit_injective laurent_eval_eq_zero_of_infinite_roots auxiliaryEvalRows symSumNum symProdNum AddParams addDefectSum addDefectSum_eq_zero_iff addDefectSum_q_mul_left norm_finsetSum_mul_zpow_le_of_norm_eq_one specTail specAlpha specGamma ne_zero_of_one_lt_norm norm_lt_one_of_norm_mul_norm_lt_one norm_inv_lt_one_of_one_lt_norm cauchyMulInt sum_Ico_divisorSum_mul_eq_sum_Sols Fz Gz zpowSubInv_neg symmPowerSum_mul_antisymmPowerSum xDivTerm_eq_mul_Fz tent tent_one cauchyMul xCoeffFull a₄Coeff a₆Coeff tateXTerm yfun pointX pointY term b curve xCoeff addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice tate_series_identities_part_one tate_series_identities_part_two"
 p2m_open "TateCurve"
-
-theorem oddLaurent_one_mul_tent_eq_sum : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] (w : K) (hw0 : w ≠ 0) (e : ℕ),
-      Gz w 1 * tent w e = 2 * ∑ j ∈ Finset.Ico 1 e, Gz w (j : ℤ) + Gz w (e : ℤ) :=
-  TateCurve.tate_series_identities_part_two.{u_1}.1
-
-theorem sum_swap₁_total : ∀ {β : Type u_1} [AddCommMonoid β] (N : ℕ) (F : ℕ × ℕ × ℕ × ℕ → β),
-      ∑ x ∈ Sols N, F x = ∑ x ∈ Sols N, F (swap₁ x) :=
-  TateCurve.tate_series_identities_part_two.{u_1}.2.1
-
-theorem phi_general : ∀ {A : Type u_1} [CommRing A] (f : ℤ → A) (hf0 : f 0 = 0) (hfneg : ∀ a : ℤ, f (-a) = f a) (M : ℕ),
-      6 * ∑ x ∈ Sols M, (x.1 : A) * (x.2.2.1 : A) * (f ((x.1 : ℤ) + (x.2.2.1 : ℤ)) + f ((x.1 : ℤ) - (x.2.2.1 : ℤ)) - 2 * f (x.1 : ℤ) - 2 * f (x.2.2.1 : ℤ)) = ∑ δ ∈ M.divisors, ((δ : A) ^ 3 - (δ : A)) * f (δ : ℤ) - 12 * ∑ δ ∈ M.divisors, ∑ k ∈ Finset.Ico 1 δ, (δ : A) * ((δ : A) - (k : A)) * f (k : ℤ) :=
-  TateCurve.tate_series_identities_part_two.{u_1}.2.2.1
-
-theorem tateXTerm_mul_Gz_split : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {u : K} (hu0 : u ≠ 0) (hu1 : u ≠ 1) (e : ℕ),
-      tateXTerm u * Gz u (e : ℤ) = (e : K) * (tateXTerm u * Gz u 1) + Gz u 1 * ∑ j ∈ Finset.range (e / 2), tent u (e - 1 - 2 * j) :=
-  TateCurve.tate_series_identities_part_two.{u_1}.2.2.2.1
-
-theorem xCoeff_sub_xCoeff_eq_divisorSum : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] (u v : K) (n : ℕ),
-      xCoeff u n - xCoeff v n = ∑ f ∈ n.divisors, (f : K) * (Fz u (f : ℤ) - Fz v (f : ℤ)) :=
-  TateCurve.tate_series_identities_part_two.{u_1}.2.2.2.2.1
-
-theorem tateXTerm_sub_mul_tateXTerm_sub_mul_Fz_sub_eq_carrier_split : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {u v : K} [CharZero K] (hu0 : u ≠ 0)
-    (hv0 : v ≠ 0) (hu1 : u ≠ 1) (hv1 : v ≠ 1) (huvm : u * v ≠ 1) (huvd : u * v⁻¹ ≠ 1) (e : ℕ),
-      (tateXTerm (u * v) - tateXTerm (u * v⁻¹)) * ((tateXTerm u - tateXTerm v) * (Fz u (e : ℤ) - Fz v (e : ℤ))) = (e : K) ^ 2 * ((tateXTerm u * Gz u 1) * (tateXTerm v * Gz v 1)) + (tateXTerm u * Gz u 1) * (∑ m ∈ Finset.Ico 1 e, ((e - m : ℕ) : K) * (Gz v 1 * tent v m)) + (tateXTerm v * Gz v 1) * (∑ m ∈ Finset.Ico 1 e, ((e - m : ℕ) : K) * (Gz u 1 * tent u m)) + ∑ i ∈ Finset.range e, ((Gz u 1 * ∑ j ∈ Finset.range ((i + 1) / 2), tent u (i - 2 * j)) * (Gz v 1 * ∑ j ∈ Finset.range ((e - i) / 2), tent v (e - i - 1 - 2 * j)) - (Gz u 1 * ∑ j ∈ Finset.range ((e - 1 - i) / 2), tent u (e - 1 - i - 1 - 2 * j)) * (Gz v 1 * ∑ j ∈ Finset.range (i / 2), tent v (i - 1 - 2 * j))) :=
-  TateCurve.tate_series_identities_part_two.{u_1}.2.2.2.2.2.1
-
-theorem svComplex_eq_simplePoleForm : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {u v : K} (hu0 : u ≠ 0) (hu1 : u ≠ 1) (hv0 : v ≠ 0) (hv1 : v ≠ 1)
-    {M : ℕ} (hM : 0 < M),
-      svComplex u v M = 2 * ((tateXTerm (u * v) - tateXTerm (u * v⁻¹)) * ((tateXTerm u - tateXTerm v) * (xCoeff u M - xCoeff v M))) - 2 * (tateXTerm u * tateXTerm v) * (∑ d ∈ M.divisors, (d : K) * (Gz u (d : ℤ) * Gz v (d : ℤ))) + (∑ d ∈ M.divisors, (d : K) * (Gz v (d : ℤ) * ((tateXTerm u * Gz u 1) * ∑ j ∈ Finset.range (d / 2), tent u (d - 1 - 2 * j)) + Gz u (d : ℤ) * ((tateXTerm v * Gz v 1) * ∑ j ∈ Finset.range (d / 2), tent v (d - 1 - 2 * j)))) + (∑ a ∈ Finset.Ico 1 M, (∑ d ∈ a.divisors, (d : K) * (Gz u (d : ℤ) * Gz v (d : ℤ))) * (2 * ∑ f ∈ (M - a).divisors, (f : K) * (tent u f + tent v f))) - ∑ a ∈ Finset.Ico 1 M, (∑ d ∈ a.divisors, (d : K) * (Gz u (d : ℤ) * Gz v (d : ℤ))) * (2 * (tateXTerm u * xCoeff v (M - a) + tateXTerm v * xCoeff u (M - a))) :=
-  TateCurve.tate_series_identities_part_two.{u_1}.2.2.2.2.2.2.1
 
 theorem Fz_inv : ∀ {K : Type u_1} [NontriviallyNormedField K] {v : K} (a : ℤ),
       Fz v⁻¹ a = Fz v a :=
@@ -140,48 +90,21 @@ end PolyGeom
 
 section EnvReindex
 
-private def oddEnvelopeShiftPair : ℕ × ℕ → ℕ × ℕ := fun p => (p.1 + p.2, p.2)
-
-private lemma shiftPairE_injective : Function.Injective oddEnvelopeShiftPair := by
-  intro p p' h
-  obtain ⟨a, b⟩ := p
-  obtain ⟨a', b'⟩ := p'
-  simp only [oddEnvelopeShiftPair, Prod.mk.injEq] at h ⊢
-  omega
-
-private lemma mem_range_oddEnvelopeShiftPair {p : ℕ × ℕ} (h : p.2 ≤ p.1) : p ∈ Set.range oddEnvelopeShiftPair :=
-  ⟨(p.1 - p.2, p.2), by
-    simp only [oddEnvelopeShiftPair]
-    exact Prod.ext (by omega) rfl⟩
-
-private lemma tsum_prod_eq_tsum_sum_antidiagonalE {f : ℕ × ℕ → K} (hf : Summable f) :
-    ∑' p : ℕ × ℕ, f p = ∑' M : ℕ, ∑ p ∈ Finset.HasAntidiagonal.antidiagonal M, f p := by
-  have he := (Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd (A := ℕ)).tsum_eq f
-  rw [← he]
-  have hsum : Summable fun x : Σ M : ℕ, (Finset.HasAntidiagonal.antidiagonal M : Finset (ℕ × ℕ)) =>
-      f (Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd x) := by
-    have h1 := (Equiv.summable_iff (Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd (A := ℕ))).mpr hf
-    simpa [Function.comp_def] using h1
-  rw [hsum.tsum_sigma]
-  refine tsum_congr fun M => ?_
-  rw [tsum_fintype, ← Finset.sum_coe_sort (Finset.HasAntidiagonal.antidiagonal M) f]
-  exact Finset.sum_congr rfl fun c _ => rfl
-
 private lemma summable_of_shift_bound_factored {f : ℕ × ℕ → K} {g h : ℕ → ℝ}
     (hg : Summable g) (hh : Summable h)
     (hg0 : ∀ n, 0 ≤ g n) (hh0 : ∀ n, 0 ≤ h n)
     (hvanish : ∀ p : ℕ × ℕ, ¬ p.2 ≤ p.1 → f p = 0)
-    (hbound : ∀ p : ℕ × ℕ, ‖f (oddEnvelopeShiftPair p)‖ ≤ g p.1 * h p.2) :
+    (hbound : ∀ p : ℕ × ℕ, ‖f (TateCurve.shiftPair p)‖ ≤ g p.1 * h p.2) :
     Summable f := by
   have hgeom : Summable fun p : ℕ × ℕ => g p.1 * h p.2 :=
     hg.mul_of_nonneg hh hg0 hh0
-  have hcomp : Summable fun p : ℕ × ℕ => f (oddEnvelopeShiftPair p) :=
+  have hcomp : Summable fun p : ℕ × ℕ => f (TateCurve.shiftPair p) :=
     Summable.of_norm (Summable.of_nonneg_of_le (fun p => norm_nonneg _) hbound hgeom)
-  have hsupport : ∀ x ∉ Set.range oddEnvelopeShiftPair, f x = 0 := by
+  have hsupport : ∀ x ∉ Set.range TateCurve.shiftPair, f x = 0 := by
     intro x hx
-    refine hvanish x fun hle => hx (mem_range_oddEnvelopeShiftPair hle)
-  have hcomp' : Summable (f ∘ oddEnvelopeShiftPair) := by exact hcomp
-  exact (shiftPairE_injective.summable_iff hsupport).mp hcomp'
+    refine hvanish x fun hle => hx (TateCurve.mem_range_shiftPair hle)
+  have hcomp' : Summable (f ∘ TateCurve.shiftPair) := by exact hcomp
+  exact (TateCurve.shiftPair_injective.summable_iff hsupport).mp hcomp'
 
 end EnvReindex
 
@@ -239,7 +162,7 @@ private lemma summable_oddEnvelopeAlphaTerm (hB : 0 ≤ B)
     simp only [oddEnvelopeAlphaTerm]
     exact ite_eq_right fun hg => hp hg.2
   · intro p
-    simp only [oddEnvelopeAlphaTerm, oddEnvelopeShiftPair]
+    simp only [oddEnvelopeAlphaTerm, TateCurve.shiftPair]
     by_cases hg : 1 ≤ p.2
     · rw [ite_eq_left ⟨hg, by omega⟩]
       rw [norm_mul, norm_mul, norm_pow, norm_pow]
@@ -281,7 +204,7 @@ private lemma summable_oddEnvelopeBetaTerm (hB : 0 ≤ B)
     simp only [oddEnvelopeBetaTerm]
     exact ite_eq_right fun hg => hp hg.2
   · intro p
-    simp only [oddEnvelopeBetaTerm, oddEnvelopeShiftPair]
+    simp only [oddEnvelopeBetaTerm, TateCurve.shiftPair]
     by_cases hg : 1 ≤ p.2
     · rw [ite_eq_left ⟨hg, by omega⟩]
       have h0 : p.1 + p.2 - p.2 = p.1 := by omega
@@ -316,7 +239,7 @@ private lemma tsum_oddEnvelopeAlphaTerm (hB : 0 ≤ B)
     (hc : ∀ N k, ‖c N k‖ ≤ B * ((N : ℝ) + 1) ^ d)
     (hq0 : q ≠ 0) (hw : 1 < ‖w‖) (hqw : ‖q‖ * ‖w‖ < 1) :
     ∑' p : ℕ × ℕ, oddEnvelopeAlphaTerm c w q p = ∑' M : ℕ, specAlpha c w M * q ^ M := by
-  rw [tsum_prod_eq_tsum_sum_antidiagonalE (summable_oddEnvelopeAlphaTerm hB hc hq0 hw hqw)]
+  rw [TateCurve.tsum_prod_eq_tsum_sum_antidiagonal (summable_oddEnvelopeAlphaTerm hB hc hq0 hw hqw)]
   refine tsum_congr fun M => ?_
   simp only [specAlpha]
   rw [Finset.sum_filter, Finset.sum_mul]
@@ -332,21 +255,21 @@ private lemma tsum_oddEnvelopeBetaTerm (hB : 0 ≤ B)
     (hc : ∀ N k, ‖c N k‖ ≤ B * ((N : ℝ) + 1) ^ d)
     (hq0 : q ≠ 0) (hw : 1 < ‖w‖) (hqw : ‖q‖ * ‖w‖ < 1) :
     ∑' p : ℕ × ℕ, oddEnvelopeBetaTerm c w q p = ∑' M : ℕ, (-specTail c w M) * q ^ M := by
-  have hsupport : Function.support (oddEnvelopeBetaTerm c w q) ⊆ Set.range oddEnvelopeShiftPair := by
+  have hsupport : Function.support (oddEnvelopeBetaTerm c w q) ⊆ Set.range TateCurve.shiftPair := by
     intro p hp
     by_contra hcon
     refine hp ?_
     simp only [oddEnvelopeBetaTerm]
-    refine ite_eq_right fun hg => hcon (mem_range_oddEnvelopeShiftPair hg.2)
-  rw [← shiftPairE_injective.tsum_eq hsupport]
-  have hcomp : Summable fun p : ℕ × ℕ => oddEnvelopeBetaTerm c w q (oddEnvelopeShiftPair p) :=
-    (summable_oddEnvelopeBetaTerm hB hc hq0 hw hqw).comp_injective shiftPairE_injective
+    refine ite_eq_right fun hg => hcon (TateCurve.mem_range_shiftPair hg.2)
+  rw [← TateCurve.shiftPair_injective.tsum_eq hsupport]
+  have hcomp : Summable fun p : ℕ × ℕ => oddEnvelopeBetaTerm c w q (TateCurve.shiftPair p) :=
+    (summable_oddEnvelopeBetaTerm hB hc hq0 hw hqw).comp_injective TateCurve.shiftPair_injective
   rw [hcomp.tsum_prod]
   refine tsum_congr fun M => ?_
   simp only [specTail]
   rw [neg_mul, ← tsum_mul_right, ← tsum_neg]
   refine tsum_congr fun k => ?_
-  simp only [oddEnvelopeBetaTerm, oddEnvelopeShiftPair]
+  simp only [oddEnvelopeBetaTerm, TateCurve.shiftPair]
   by_cases hk : 1 ≤ k
   · rw [ite_eq_left ⟨hk, by omega⟩, ite_eq_left hk]
     have h0 : M + k - k = M := by omega
@@ -478,6 +401,7 @@ end EnvSpecBounds
 
 section EnvAbstractMaster
 
+open FermatProofs.TateCoefficientUniqueness.TateCurve (coeff_eq_of_hasSum_eq)
 set_option maxHeartbeats 4000000 in
 
 theorem master_of_hasSum_qshift_odd_envelope {B : ℝ} {d : ℕ} (hB : 0 ≤ B) (c : ℕ → ℕ → K)
@@ -857,6 +781,7 @@ theorem addDefectDiff_eq_zero_of_laurentRows_odd_envelope (hq0 : q ≠ 0) (hq : 
   rw [laurentRows_repr_eq_zero_odd_env hzero hv0] at hrepr
   exact hrepr.unique hasSum_zero
 
+open FermatProofs.TateCoefficientUniqueness.TateCurve (addDefectDiff_q_mul_left expansionRegion_of_spectator)
 set_option maxHeartbeats 4000000 in
 
 theorem addDefectDiff_eq_zero_of_rowExpansion_odd_envelope {B : ℝ} {d : ℕ} (hB : 0 ≤ B)
@@ -884,6 +809,7 @@ theorem addDefectDiff_eq_zero_of_rowExpansion_odd_envelope {B : ℝ} {d : ℕ} (
   exact hexp q' w' (auxiliaryUnit q n)
     (expansionRegion_of_spectator hq'0 hlo hhi hwne hsp_norm hsp_ne1)
 
+open FermatProofs.TateCoefficientUniqueness.TateCurve (addDefectDiff_eq_zero_iff')
 theorem diff_identity_of_rowExpansion_odd_envelope {B : ℝ} {d : ℕ} (hB : 0 ≤ B)
     {s : ℕ → ℕ → Finset ℤ} {a : ℕ → ℕ → ℤ → K}
     (ha : ∀ M k j, ‖a M k j‖ ≤ B * ((M : ℝ) + 1) ^ d)
@@ -916,50 +842,6 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
 
 section EnvReindexEven
 
-private def evenEnvelopeShiftPair : ℕ × ℕ → ℕ × ℕ := fun p => (p.1 + p.2, p.2)
-
-private lemma evenEnvelopeShiftPair_injective : Function.Injective evenEnvelopeShiftPair := by
-  intro p p' h
-  obtain ⟨a, b⟩ := p
-  obtain ⟨a', b'⟩ := p'
-  simp only [evenEnvelopeShiftPair, Prod.mk.injEq] at h ⊢
-  omega
-
-private lemma mem_range_evenEnvelopeShiftPair {p : ℕ × ℕ} (h : p.2 ≤ p.1) :
-    p ∈ Set.range evenEnvelopeShiftPair :=
-  ⟨(p.1 - p.2, p.2), by
-    simp only [evenEnvelopeShiftPair]
-    exact Prod.ext (by omega) rfl⟩
-
-private lemma tsum_prod_eq_tsum_sum_antidiagonal_of_summable {f : ℕ × ℕ → K} (hf : Summable f) :
-    ∑' p : ℕ × ℕ, f p = ∑' M : ℕ, ∑ p ∈ Finset.HasAntidiagonal.antidiagonal M, f p := by
-  have he := (Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd (A := ℕ)).tsum_eq f
-  rw [← he]
-  have hsum : Summable fun x : Σ M : ℕ, (Finset.HasAntidiagonal.antidiagonal M : Finset (ℕ × ℕ)) =>
-      f (Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd x) := by
-    have h1 := (Equiv.summable_iff (Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd (A := ℕ))).mpr hf
-    simpa [Function.comp_def] using h1
-  rw [hsum.tsum_sigma]
-  refine tsum_congr fun M => ?_
-  rw [tsum_fintype, ← Finset.sum_coe_sort (Finset.HasAntidiagonal.antidiagonal M) f]
-  exact Finset.sum_congr rfl fun c _ => rfl
-
-private lemma summable_of_shift_bound_factoredEv_even {f : ℕ × ℕ → K} {g h : ℕ → ℝ}
-    (hg : Summable g) (hh : Summable h)
-    (hg0 : ∀ n, 0 ≤ g n) (hh0 : ∀ n, 0 ≤ h n)
-    (hvanish : ∀ p : ℕ × ℕ, ¬ p.2 ≤ p.1 → f p = 0)
-    (hbound : ∀ p : ℕ × ℕ, ‖f (evenEnvelopeShiftPair p)‖ ≤ g p.1 * h p.2) :
-    Summable f := by
-  have hgeom : Summable fun p : ℕ × ℕ => g p.1 * h p.2 :=
-    hg.mul_of_nonneg hh hg0 hh0
-  have hcomp : Summable fun p : ℕ × ℕ => f (evenEnvelopeShiftPair p) :=
-    Summable.of_norm (Summable.of_nonneg_of_le (fun p => norm_nonneg _) hbound hgeom)
-  have hsupport : ∀ x ∉ Set.range evenEnvelopeShiftPair, f x = 0 := by
-    intro x hx
-    refine hvanish x fun hle => hx (mem_range_evenEnvelopeShiftPair hle)
-  have hcomp' : Summable (f ∘ evenEnvelopeShiftPair) := by exact hcomp
-  exact (evenEnvelopeShiftPair_injective.summable_iff hsupport).mp hcomp'
-
 private lemma norm_neg_ofNat_two_le_one : ‖(-2 : K)‖ ≤ 1 := by
   rw [norm_neg]
   have h3 : ((2 : ℕ) : K) = (2 : K) := by norm_num
@@ -976,9 +858,6 @@ private noncomputable def evenEnvelopeTotalTerm (p : ℕ × ℕ) : K :=
   if 1 ≤ p.2 ∧ p.2 ≤ p.1 then
     c p.1 p.2 * ((q * w) ^ p.2 + (q * w)⁻¹ ^ p.2 - 2) * q ^ p.1 else 0
 
-private noncomputable def evenEnvelopeAlphaTerm (p : ℕ × ℕ) : K :=
-  if 1 ≤ p.2 ∧ p.2 ≤ p.1 then c p.1 p.2 * w ^ p.2 * q ^ (p.1 + p.2) else 0
-
 private noncomputable def evenEnvelopeBetaTerm (p : ℕ × ℕ) : K :=
   if 1 ≤ p.2 ∧ p.2 ≤ p.1 then c p.1 p.2 * w⁻¹ ^ p.2 * q ^ (p.1 - p.2) else 0
 
@@ -988,8 +867,8 @@ private noncomputable def evenEnvelopeGammaTerm (p : ℕ × ℕ) : K :=
 variable {c w q}
 
 private lemma evenEnvelopeTotalTerm_eq_add (hq0 : q ≠ 0) (_hw0 : w ≠ 0) (p : ℕ × ℕ) :
-    evenEnvelopeTotalTerm c w q p = evenEnvelopeAlphaTerm c w q p + evenEnvelopeBetaTerm c w q p + evenEnvelopeGammaTerm c q p := by
-  simp only [evenEnvelopeTotalTerm, evenEnvelopeAlphaTerm, evenEnvelopeBetaTerm, evenEnvelopeGammaTerm]
+    evenEnvelopeTotalTerm c w q p = FermatProofs.TateDifferenceExpansionRegion.TateCurve.oddEnvelopeAlphaTerm c w q p + evenEnvelopeBetaTerm c w q p + evenEnvelopeGammaTerm c q p := by
+  simp only [evenEnvelopeTotalTerm, FermatProofs.TateDifferenceExpansionRegion.TateCurve.oddEnvelopeAlphaTerm, evenEnvelopeBetaTerm, evenEnvelopeGammaTerm]
   by_cases hg : 1 ≤ p.2 ∧ p.2 ≤ p.1
   · rw [ite_eq_left hg, ite_eq_left hg, ite_eq_left hg, ite_eq_left hg]
     obtain ⟨j, hj⟩ : ∃ j, p.1 = j + p.2 := ⟨p.1 - p.2, by omega⟩
@@ -1009,46 +888,6 @@ private lemma evenEnvelopeTotalTerm_eq_add (hq0 : q ≠ 0) (_hw0 : w ≠ 0) (p :
 variable {B : ℝ} {d : ℕ}
 
 set_option maxHeartbeats 4000000 in
-private lemma summable_evenEnvelopeAlphaTerm (hB : 0 ≤ B)
-    (hc : ∀ N k, ‖c N k‖ ≤ B * ((N : ℝ) + 1) ^ d)
-    (hq0 : q ≠ 0) (hw : 1 < ‖w‖) (hqw : ‖q‖ * ‖w‖ < 1) : Summable (evenEnvelopeAlphaTerm c w q) := by
-  have hq1 : ‖q‖ < 1 := norm_lt_one_of_norm_mul_norm_lt_one hw hqw
-  have hqpos : (0 : ℝ) < ‖q‖ := norm_pos_iff.mpr hq0
-  have hqwpos : (0 : ℝ) < ‖q‖ * ‖w‖ := mul_pos hqpos (lt_trans one_pos hw)
-  refine summable_of_shift_bound_factoredEv_even
-    (g := fun i => B * ((i : ℝ) + 1) ^ d * ‖q‖ ^ i)
-    (h := fun k => ((k : ℝ) + 1) ^ d * (‖q‖ * ‖w‖) ^ k)
-    (((summable_polyGeomSeq d hqpos hq1).mul_left B).congr fun i => by ring)
-    (summable_polyGeomSeq d hqwpos hqw)
-    (fun i => by positivity) (fun k => by positivity) ?_ ?_
-  · intro p hp
-    simp only [evenEnvelopeAlphaTerm]
-    exact ite_eq_right fun hg => hp hg.2
-  · intro p
-    simp only [evenEnvelopeAlphaTerm, evenEnvelopeShiftPair]
-    by_cases hg : 1 ≤ p.2
-    · rw [ite_eq_left ⟨hg, by omega⟩]
-      rw [norm_mul, norm_mul, norm_pow, norm_pow]
-      have h1 : ‖c (p.1 + p.2) p.2‖ ≤ B * (((p.1 : ℝ) + 1) ^ d * ((p.2 : ℝ) + 1) ^ d) :=
-        le_trans (hc _ _)
-          (mul_le_mul_of_nonneg_left (add_one_pow_le_mul_add_one_pow d p.1 p.2) hB)
-      have h2 : ‖q‖ ^ (p.1 + p.2 + p.2) = ‖q‖ ^ p.1 * ‖q‖ ^ p.2 * ‖q‖ ^ p.2 := by
-        rw [← pow_add, ← pow_add]
-      have h3 : ‖q‖ ^ p.2 ≤ 1 := pow_le_one₀ (norm_nonneg q) (le_of_lt hq1)
-      calc ‖c (p.1 + p.2) p.2‖ * ‖w‖ ^ p.2 * ‖q‖ ^ (p.1 + p.2 + p.2)
-          = ‖c (p.1 + p.2) p.2‖ * (‖q‖ ^ p.1 * (‖q‖ * ‖w‖) ^ p.2 * ‖q‖ ^ p.2) := by
-            rw [h2, mul_pow]
-            ring
-        _ ≤ (B * (((p.1 : ℝ) + 1) ^ d * ((p.2 : ℝ) + 1) ^ d))
-              * (‖q‖ ^ p.1 * (‖q‖ * ‖w‖) ^ p.2 * 1) := by
-            refine mul_le_mul h1 ?_ (by positivity) (by positivity)
-            refine mul_le_mul_of_nonneg_left h3 (by positivity)
-        _ = (B * ((p.1 : ℝ) + 1) ^ d * ‖q‖ ^ p.1)
-              * (((p.2 : ℝ) + 1) ^ d * (‖q‖ * ‖w‖) ^ p.2) := by ring
-    · rw [ite_eq_right fun hcon => hg hcon.1, norm_zero]
-      positivity
-
-set_option maxHeartbeats 4000000 in
 private lemma summable_evenEnvelopeBetaTerm (hB : 0 ≤ B)
     (hc : ∀ N k, ‖c N k‖ ≤ B * ((N : ℝ) + 1) ^ d)
     (hq0 : q ≠ 0) (hw : 1 < ‖w‖) (hqw : ‖q‖ * ‖w‖ < 1) : Summable (evenEnvelopeBetaTerm c w q) := by
@@ -1057,7 +896,7 @@ private lemma summable_evenEnvelopeBetaTerm (hB : 0 ≤ B)
   have hw0 : w ≠ 0 := ne_zero_of_one_lt_norm hw
   have hρ : ‖w⁻¹‖ < 1 := norm_inv_lt_one_of_one_lt_norm hw
   have hρpos : (0 : ℝ) < ‖w⁻¹‖ := norm_pos_iff.mpr (inv_ne_zero hw0)
-  refine summable_of_shift_bound_factoredEv_even
+  refine FermatProofs.TateDifferenceExpansionRegion.TateCurve.summable_of_shift_bound_factored
     (g := fun i => B * ((i : ℝ) + 1) ^ d * ‖q‖ ^ i)
     (h := fun k => ((k : ℝ) + 1) ^ d * ‖w⁻¹‖ ^ k)
     (((summable_polyGeomSeq d hqpos hq1).mul_left B).congr fun i => by ring)
@@ -1067,7 +906,7 @@ private lemma summable_evenEnvelopeBetaTerm (hB : 0 ≤ B)
     simp only [evenEnvelopeBetaTerm]
     exact ite_eq_right fun hg => hp hg.2
   · intro p
-    simp only [evenEnvelopeBetaTerm, evenEnvelopeShiftPair]
+    simp only [evenEnvelopeBetaTerm, TateCurve.shiftPair]
     by_cases hg : 1 ≤ p.2
     · rw [ite_eq_left ⟨hg, by omega⟩]
       have h0 : p.1 + p.2 - p.2 = p.1 := by omega
@@ -1091,7 +930,7 @@ private lemma summable_evenEnvelopeGammaTerm (hB : 0 ≤ B)
     (hq0 : q ≠ 0) (hw : 1 < ‖w‖) (hqw : ‖q‖ * ‖w‖ < 1) : Summable (evenEnvelopeGammaTerm c q) := by
   have hq1 : ‖q‖ < 1 := norm_lt_one_of_norm_mul_norm_lt_one hw hqw
   have hqpos : (0 : ℝ) < ‖q‖ := norm_pos_iff.mpr hq0
-  refine summable_of_shift_bound_factoredEv_even
+  refine FermatProofs.TateDifferenceExpansionRegion.TateCurve.summable_of_shift_bound_factored
     (g := fun i => B * ((i : ℝ) + 1) ^ d * ‖q‖ ^ i)
     (h := fun k => ((k : ℝ) + 1) ^ d * ‖q‖ ^ k)
     (((summable_polyGeomSeq d hqpos hq1).mul_left B).congr fun i => by ring)
@@ -1101,7 +940,7 @@ private lemma summable_evenEnvelopeGammaTerm (hB : 0 ≤ B)
     simp only [evenEnvelopeGammaTerm]
     exact ite_eq_right fun hg => hp hg.2
   · intro p
-    simp only [evenEnvelopeGammaTerm, evenEnvelopeShiftPair]
+    simp only [evenEnvelopeGammaTerm, TateCurve.shiftPair]
     by_cases hg : 1 ≤ p.2
     · rw [ite_eq_left ⟨hg, by omega⟩]
       rw [norm_mul, norm_mul, norm_pow]
@@ -1122,7 +961,7 @@ private lemma summable_evenEnvelopeTotalTerm (hB : 0 ≤ B)
     (hc : ∀ N k, ‖c N k‖ ≤ B * ((N : ℝ) + 1) ^ d)
     (hq0 : q ≠ 0) (hw : 1 < ‖w‖) (hqw : ‖q‖ * ‖w‖ < 1) : Summable (evenEnvelopeTotalTerm c w q) := by
   have hw0 : w ≠ 0 := ne_zero_of_one_lt_norm hw
-  exact (((summable_evenEnvelopeAlphaTerm hB hc hq0 hw hqw).add (summable_evenEnvelopeBetaTerm hB hc hq0 hw hqw)).add
+  exact (((FermatProofs.TateDifferenceExpansionRegion.TateCurve.summable_oddEnvelopeAlphaTerm hB hc hq0 hw hqw).add (summable_evenEnvelopeBetaTerm hB hc hq0 hw hqw)).add
     (summable_evenEnvelopeGammaTerm hB hc hq0 hw hqw)).congr fun p => (evenEnvelopeTotalTerm_eq_add hq0 hw0 p).symm
 
 end EnvFamiliesEven
@@ -1132,41 +971,25 @@ section EnvRegroupEven
 variable {c : ℕ → ℕ → K} {w q : K} {B : ℝ} {d : ℕ}
 
 set_option maxHeartbeats 4000000 in
-private lemma tsum_evenEnvelopeAlphaTerm (hB : 0 ≤ B)
-    (hc : ∀ N k, ‖c N k‖ ≤ B * ((N : ℝ) + 1) ^ d)
-    (hq0 : q ≠ 0) (hw : 1 < ‖w‖) (hqw : ‖q‖ * ‖w‖ < 1) :
-    ∑' p : ℕ × ℕ, evenEnvelopeAlphaTerm c w q p = ∑' M : ℕ, specAlpha c w M * q ^ M := by
-  rw [tsum_prod_eq_tsum_sum_antidiagonal_of_summable (summable_evenEnvelopeAlphaTerm hB hc hq0 hw hqw)]
-  refine tsum_congr fun M => ?_
-  simp only [specAlpha]
-  rw [Finset.sum_filter, Finset.sum_mul]
-  refine Finset.sum_congr rfl fun p hp => ?_
-  have hpM : p.1 + p.2 = M := Finset.HasAntidiagonal.mem_antidiagonal.mp hp
-  simp only [evenEnvelopeAlphaTerm]
-  by_cases hg : 1 ≤ p.2 ∧ p.2 ≤ p.1
-  · rw [ite_eq_left hg, ite_eq_left hg, hpM]
-  · rw [ite_eq_right hg, ite_eq_right hg, zero_mul]
-
-set_option maxHeartbeats 4000000 in
 private lemma tsum_evenEnvelopeBetaTerm (hB : 0 ≤ B)
     (hc : ∀ N k, ‖c N k‖ ≤ B * ((N : ℝ) + 1) ^ d)
     (hq0 : q ≠ 0) (hw : 1 < ‖w‖) (hqw : ‖q‖ * ‖w‖ < 1) :
     ∑' p : ℕ × ℕ, evenEnvelopeBetaTerm c w q p = ∑' M : ℕ, specTail c w M * q ^ M := by
-  have hsupport : Function.support (evenEnvelopeBetaTerm c w q) ⊆ Set.range evenEnvelopeShiftPair := by
+  have hsupport : Function.support (evenEnvelopeBetaTerm c w q) ⊆ Set.range TateCurve.shiftPair := by
     intro p hp
     by_contra hcon
     refine hp ?_
     simp only [evenEnvelopeBetaTerm]
-    refine ite_eq_right fun hg => hcon (mem_range_evenEnvelopeShiftPair hg.2)
-  rw [← evenEnvelopeShiftPair_injective.tsum_eq hsupport]
-  have hcomp : Summable fun p : ℕ × ℕ => evenEnvelopeBetaTerm c w q (evenEnvelopeShiftPair p) :=
-    (summable_evenEnvelopeBetaTerm hB hc hq0 hw hqw).comp_injective evenEnvelopeShiftPair_injective
+    refine ite_eq_right fun hg => hcon (TateCurve.mem_range_shiftPair hg.2)
+  rw [← TateCurve.shiftPair_injective.tsum_eq hsupport]
+  have hcomp : Summable fun p : ℕ × ℕ => evenEnvelopeBetaTerm c w q (TateCurve.shiftPair p) :=
+    (summable_evenEnvelopeBetaTerm hB hc hq0 hw hqw).comp_injective TateCurve.shiftPair_injective
   rw [hcomp.tsum_prod]
   refine tsum_congr fun M => ?_
   simp only [specTail]
   rw [← tsum_mul_right]
   refine tsum_congr fun k => ?_
-  simp only [evenEnvelopeBetaTerm, evenEnvelopeShiftPair]
+  simp only [evenEnvelopeBetaTerm, TateCurve.shiftPair]
   by_cases hk : 1 ≤ k
   · rw [ite_eq_left ⟨hk, by omega⟩, ite_eq_left hk]
     have h0 : M + k - k = M := by omega
@@ -1218,53 +1041,6 @@ section EnvSpecBoundsEven
 
 variable {c : ℕ → ℕ → K} {w q : K} {B : ℝ} {d : ℕ}
 
-private lemma norm_specAlpha_le_envEv_even (hB : 0 ≤ B)
-    (hc : ∀ N k, ‖c N k‖ ≤ B * ((N : ℝ) + 1) ^ d) (hw : 1 ≤ ‖w‖) (M : ℕ) :
-    ‖specAlpha c w M‖ ≤ B * ((M : ℝ) + 1) ^ d * ‖w‖ ^ M := by
-  refine norm_sum_le_of_forall_le_of_nonneg
-    (mul_nonneg (mul_nonneg hB (by positivity)) (by positivity)) fun p hp => ?_
-  have hmem := Finset.mem_filter.mp hp
-  have hanti := Finset.HasAntidiagonal.mem_antidiagonal.mp hmem.1
-  have hp1M : p.1 ≤ M := by omega
-  have hp2M : p.2 ≤ M := by omega
-  rw [norm_mul, norm_pow]
-  have h1 : ‖c p.1 p.2‖ ≤ B * ((p.1 : ℝ) + 1) ^ d := hc _ _
-  have h1' : B * ((p.1 : ℝ) + 1) ^ d ≤ B * ((M : ℝ) + 1) ^ d := by
-    refine mul_le_mul_of_nonneg_left ?_ hB
-    refine pow_le_pow_left₀ (by positivity) ?_ d
-    have : (p.1 : ℝ) ≤ (M : ℝ) := by exact_mod_cast hp1M
-    linarith
-  have h2 : ‖w‖ ^ p.2 ≤ ‖w‖ ^ M := pow_le_pow_right₀ hw hp2M
-  calc ‖c p.1 p.2‖ * ‖w‖ ^ p.2
-      ≤ (B * ((M : ℝ) + 1) ^ d) * ‖w‖ ^ M := by
-        refine mul_le_mul (le_trans h1 h1') h2 (by positivity) ?_
-        exact mul_nonneg hB (by positivity)
-    _ = B * ((M : ℝ) + 1) ^ d * ‖w‖ ^ M := by ring
-
-private lemma norm_specTail_le_envEv_even (hB : 0 ≤ B)
-    (hc : ∀ N k, ‖c N k‖ ≤ B * ((N : ℝ) + 1) ^ d)
-    {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) (hwr : ‖w⁻¹‖ ≤ r) (M : ℕ) :
-    ‖specTail c w M‖ ≤ B * ((M : ℝ) + 1) ^ d * polyGeomBound d r := by
-  have hC0 : 0 ≤ B * ((M : ℝ) + 1) ^ d * polyGeomBound d r :=
-    mul_nonneg (mul_nonneg hB (by positivity)) (polyGeomBound_nonneg d (le_of_lt hr0))
-  refine norm_tsum_le_of_forall_le_of_nonneg hC0 fun k => ?_
-  by_cases hk : 1 ≤ k
-  · rw [ite_eq_left hk, norm_mul, norm_pow]
-    have h1 : ‖c (M + k) k‖ ≤ B * (((M : ℝ) + 1) ^ d * ((k : ℝ) + 1) ^ d) :=
-      le_trans (hc _ _)
-        (mul_le_mul_of_nonneg_left (add_one_pow_le_mul_add_one_pow d M k) hB)
-    have h2 : ‖w⁻¹‖ ^ k ≤ r ^ k := pow_le_pow_left₀ (norm_nonneg _) hwr k
-    calc ‖c (M + k) k‖ * ‖w⁻¹‖ ^ k
-        ≤ (B * (((M : ℝ) + 1) ^ d * ((k : ℝ) + 1) ^ d)) * r ^ k := by
-          refine mul_le_mul h1 h2 (by positivity) (by positivity)
-      _ = (B * ((M : ℝ) + 1) ^ d) * (((k : ℝ) + 1) ^ d * r ^ k) := by ring
-      _ ≤ (B * ((M : ℝ) + 1) ^ d) * polyGeomBound d r := by
-          refine mul_le_mul_of_nonneg_left (le_polyGeomBound d hr0 hr1 k) ?_
-          exact mul_nonneg hB (by positivity)
-      _ = B * ((M : ℝ) + 1) ^ d * polyGeomBound d r := by ring
-  · rw [ite_eq_right hk, norm_zero]
-    exact hC0
-
 private lemma norm_specGamma_le_env_even (hB : 0 ≤ B)
     (hc : ∀ N k, ‖c N k‖ ≤ B * ((N : ℝ) + 1) ^ d) (M : ℕ) :
     ‖specGamma c M‖ ≤ B * ((M : ℝ) + 1) ^ d := by
@@ -1274,47 +1050,6 @@ private lemma norm_specGamma_le_env_even (hB : 0 ≤ B)
       ≤ 1 * ‖c M k‖ := mul_le_mul_of_nonneg_right norm_neg_ofNat_two_le_one (norm_nonneg _)
     _ = ‖c M k‖ := one_mul _
     _ ≤ B * ((M : ℝ) + 1) ^ d := hc M k
-
-private lemma norm_auxiliaryEvalRows_le_envEv_even {s : ℕ → ℕ → Finset ℤ} {a : ℕ → ℕ → ℤ → K}
-    (hB : 0 ≤ B) (ha : ∀ M k j, ‖a M k j‖ ≤ B * ((M : ℝ) + 1) ^ d)
-    {v : K} (hv : ‖v‖ = 1) (M k : ℕ) :
-    ‖auxiliaryEvalRows s a v M k‖ ≤ B * ((M : ℝ) + 1) ^ d :=
-  norm_finsetSum_mul_zpow_le_of_norm_eq_one hv
-    (mul_nonneg hB (by positivity)) (fun j _ => ha M k j)
-
-private lemma summable_specAlpha_mul_pow_envEv_even (hB : 0 ≤ B)
-    (hc : ∀ N k, ‖c N k‖ ≤ B * ((N : ℝ) + 1) ^ d)
-    (hq0 : q ≠ 0) (hw : 1 < ‖w‖) (hqw : ‖q‖ * ‖w‖ < 1) :
-    Summable fun M : ℕ => specAlpha c w M * q ^ M := by
-  have hqwpos : (0 : ℝ) < ‖q‖ * ‖w‖ :=
-    mul_pos (norm_pos_iff.mpr hq0) (lt_trans one_pos hw)
-  refine Summable.of_norm (Summable.of_nonneg_of_le (fun M => norm_nonneg _) (fun M => ?_)
-    ((summable_polyGeomSeq d hqwpos hqw).mul_left B))
-  rw [norm_mul, norm_pow]
-  have h1 := norm_specAlpha_le_envEv_even hB hc (le_of_lt hw) M
-  have h2 : ‖w‖ ^ M * ‖q‖ ^ M = (‖q‖ * ‖w‖) ^ M := by rw [mul_pow]; ring
-  calc ‖specAlpha c w M‖ * ‖q‖ ^ M
-      ≤ (B * ((M : ℝ) + 1) ^ d * ‖w‖ ^ M) * ‖q‖ ^ M :=
-        mul_le_mul_of_nonneg_right h1 (by positivity)
-    _ = B * (((M : ℝ) + 1) ^ d * (‖q‖ * ‖w‖) ^ M) := by rw [← h2]; ring
-
-private lemma summable_specTail_mul_pow_envEv_even (hB : 0 ≤ B)
-    (hc : ∀ N k, ‖c N k‖ ≤ B * ((N : ℝ) + 1) ^ d)
-    (hq0 : q ≠ 0) (hw : 1 < ‖w‖) (hqw : ‖q‖ * ‖w‖ < 1) :
-    Summable fun M : ℕ => specTail c w M * q ^ M := by
-  have hq1 : ‖q‖ < 1 := norm_lt_one_of_norm_mul_norm_lt_one hw hqw
-  have hqpos : (0 : ℝ) < ‖q‖ := norm_pos_iff.mpr hq0
-  have hw0 : w ≠ 0 := ne_zero_of_one_lt_norm hw
-  have hρpos : (0 : ℝ) < ‖w⁻¹‖ := norm_pos_iff.mpr (inv_ne_zero hw0)
-  have hρ : ‖w⁻¹‖ < 1 := norm_inv_lt_one_of_one_lt_norm hw
-  refine Summable.of_norm (Summable.of_nonneg_of_le (fun M => norm_nonneg _) (fun M => ?_)
-    ((summable_polyGeomSeq d hqpos hq1).mul_left (B * polyGeomBound d ‖w⁻¹‖)))
-  rw [norm_mul, norm_pow]
-  have h1 := norm_specTail_le_envEv_even hB hc hρpos hρ le_rfl M
-  calc ‖specTail c w M‖ * ‖q‖ ^ M
-      ≤ (B * ((M : ℝ) + 1) ^ d * polyGeomBound d ‖w⁻¹‖) * ‖q‖ ^ M :=
-        mul_le_mul_of_nonneg_right h1 (by positivity)
-    _ = B * polyGeomBound d ‖w⁻¹‖ * (((M : ℝ) + 1) ^ d * ‖q‖ ^ M) := by ring
 
 private lemma summable_specGamma_mul_pow_env_even (hB : 0 ≤ B)
     (hc : ∀ N k, ‖c N k‖ ≤ B * ((N : ℝ) + 1) ^ d)
@@ -1335,8 +1070,8 @@ private lemma summable_spec_series_env_even (hB : 0 ≤ B)
     (hc : ∀ N k, ‖c N k‖ ≤ B * ((N : ℝ) + 1) ^ d)
     (hq0 : q ≠ 0) (hw : 1 < ‖w‖) (hqw : ‖q‖ * ‖w‖ < 1) :
     Summable fun M : ℕ => (specAlpha c w M + specTail c w M + specGamma c M) * q ^ M := by
-  refine (((summable_specAlpha_mul_pow_envEv_even hB hc hq0 hw hqw).add
-    (summable_specTail_mul_pow_envEv_even hB hc hq0 hw hqw)).add
+  refine (((FermatProofs.TateDifferenceExpansionRegion.TateCurve.summable_specAlpha_mul_pow_env hB hc hq0 hw hqw).add
+    (FermatProofs.TateDifferenceExpansionRegion.TateCurve.summable_specTail_mul_pow_env hB hc hq0 hw hqw)).add
     (summable_specGamma_mul_pow_env_even hB hc hq0 hw hqw)).congr fun M => ?_
   ring
 
@@ -1344,6 +1079,7 @@ end EnvSpecBoundsEven
 
 section EnvAbstractMasterEven
 
+open FermatProofs.TateCoefficientUniqueness.TateCurve (coeff_eq_of_hasSum_eq)
 set_option maxHeartbeats 4000000 in
 
 theorem master_of_hasSum_qshift_envelope {B : ℝ} {d : ℕ} (hB : 0 ≤ B) (c : ℕ → ℕ → K)
@@ -1412,8 +1148,8 @@ theorem master_of_hasSum_qshift_envelope {B : ℝ} {d : ℕ} (hB : 0 ≤ B) (c :
     have hX := hrepr q w hq hqlt hqw hwne1
     have hXq := hrepr q (q * w) hq hqw_gt hq_qw hqw_ne1
 
-    have hSα := summable_specAlpha_mul_pow_envEv_even hB hc hq hw hqw
-    have hSτ := summable_specTail_mul_pow_envEv_even hB hc hq hw hqw
+    have hSα := FermatProofs.TateDifferenceExpansionRegion.TateCurve.summable_specAlpha_mul_pow_env hB hc hq hw hqw
+    have hSτ := FermatProofs.TateDifferenceExpansionRegion.TateCurve.summable_specTail_mul_pow_env hB hc hq hw hqw
     have hSγ := summable_specGamma_mul_pow_env_even hB hc hq hw hqw
 
     calc ∑' N, (∑ k ∈ Finset.Icc 1 N, c N k * (w ^ k + w⁻¹ ^ k - 2)) * q ^ N
@@ -1422,17 +1158,17 @@ theorem master_of_hasSum_qshift_envelope {B : ℝ} {d : ℕ} (hB : 0 ≤ B) (c :
       _ = ∑' N, (∑ k ∈ Finset.Icc 1 N, c N k * ((q * w) ^ k + (q * w)⁻¹ ^ k - 2)) * q ^ N :=
           hXq.tsum_eq.symm
       _ = ∑' p : ℕ × ℕ, evenEnvelopeTotalTerm c w q p := (tsum_evenEnvelopeTotalTerm hB hc hq hw hqw).symm
-      _ = ∑' p : ℕ × ℕ, (evenEnvelopeAlphaTerm c w q p + evenEnvelopeBetaTerm c w q p + evenEnvelopeGammaTerm c q p) :=
+      _ = ∑' p : ℕ × ℕ, (FermatProofs.TateDifferenceExpansionRegion.TateCurve.oddEnvelopeAlphaTerm c w q p + evenEnvelopeBetaTerm c w q p + evenEnvelopeGammaTerm c q p) :=
           tsum_congr fun p => evenEnvelopeTotalTerm_eq_add hq hw0 p
-      _ = (∑' p : ℕ × ℕ, (evenEnvelopeAlphaTerm c w q p + evenEnvelopeBetaTerm c w q p)) + ∑' p : ℕ × ℕ, evenEnvelopeGammaTerm c q p :=
-          ((summable_evenEnvelopeAlphaTerm hB hc hq hw hqw).add (summable_evenEnvelopeBetaTerm hB hc hq hw hqw)).tsum_add
+      _ = (∑' p : ℕ × ℕ, (FermatProofs.TateDifferenceExpansionRegion.TateCurve.oddEnvelopeAlphaTerm c w q p + evenEnvelopeBetaTerm c w q p)) + ∑' p : ℕ × ℕ, evenEnvelopeGammaTerm c q p :=
+          ((FermatProofs.TateDifferenceExpansionRegion.TateCurve.summable_oddEnvelopeAlphaTerm hB hc hq hw hqw).add (summable_evenEnvelopeBetaTerm hB hc hq hw hqw)).tsum_add
             (summable_evenEnvelopeGammaTerm hB hc hq hw hqw)
-      _ = ((∑' p : ℕ × ℕ, evenEnvelopeAlphaTerm c w q p) + ∑' p : ℕ × ℕ, evenEnvelopeBetaTerm c w q p)
+      _ = ((∑' p : ℕ × ℕ, FermatProofs.TateDifferenceExpansionRegion.TateCurve.oddEnvelopeAlphaTerm c w q p) + ∑' p : ℕ × ℕ, evenEnvelopeBetaTerm c w q p)
             + ∑' p : ℕ × ℕ, evenEnvelopeGammaTerm c q p := by
-          rw [(summable_evenEnvelopeAlphaTerm hB hc hq hw hqw).tsum_add (summable_evenEnvelopeBetaTerm hB hc hq hw hqw)]
+          rw [(FermatProofs.TateDifferenceExpansionRegion.TateCurve.summable_oddEnvelopeAlphaTerm hB hc hq hw hqw).tsum_add (summable_evenEnvelopeBetaTerm hB hc hq hw hqw)]
       _ = ((∑' M, specAlpha c w M * q ^ M) + ∑' M, specTail c w M * q ^ M)
             + ∑' M, specGamma c M * q ^ M := by
-          rw [tsum_evenEnvelopeAlphaTerm hB hc hq hw hqw, tsum_evenEnvelopeBetaTerm hB hc hq hw hqw,
+          rw [FermatProofs.TateDifferenceExpansionRegion.TateCurve.tsum_oddEnvelopeAlphaTerm hB hc hq hw hqw, tsum_evenEnvelopeBetaTerm hB hc hq hw hqw,
             tsum_evenEnvelopeGammaTerm hB hc hq hw hqw]
       _ = (∑' M, (specAlpha c w M * q ^ M + specTail c w M * q ^ M))
             + ∑' M, specGamma c M * q ^ M := by
@@ -1506,7 +1242,7 @@ private lemma spec_eq_zero_of_diamond_env_even (hB : 0 ≤ B)
       rw [norm_mul, norm_pow]
       have h1 : ‖specTail c (v t) M‖ ≤ Cst := by
         rw [hCst]
-        exact norm_specTail_le_envEv_even hB hc hxinv_pos hxinv (hvinvle t) M
+        exact FermatProofs.TateDifferenceExpansionRegion.TateCurve.norm_specTail_le_env hB hc hxinv_pos hxinv (hvinvle t) M
       have h2 : ‖(v t)⁻¹‖ ^ k₀ = (‖x⁻¹‖ ^ (t + 1)) ^ k₀ := by rw [hvinvnorm t]
       have h3 : (‖x⁻¹‖ ^ (t + 1)) ^ k₀ = (‖x⁻¹‖ ^ k₀) ^ (t + 1) := by
         rw [← pow_mul, ← pow_mul, Nat.mul_comm]
@@ -1709,7 +1445,7 @@ theorem rows_eval_eq_zero_of_master_at_spectators_envelope
     intro n
     have hbound : ∀ N k', ‖auxiliaryEvalRows s a (auxiliaryUnit q n) N k'‖
         ≤ B * ((N : ℝ) + 1) ^ d :=
-      fun N k' => norm_auxiliaryEvalRows_le_envEv_even hB ha (norm_auxiliaryUnit hq0 hq n) N k'
+      fun N k' => FermatProofs.TateDifferenceExpansionRegion.TateCurve.norm_auxiliaryEvalRows_le_env hB ha (norm_auxiliaryUnit hq0 hq n) N k'
     exact spec_eq_zero_of_master_envelope hB hbound (hmaster n) M k hk1 hkM
   refine laurent_eval_eq_zero_of_infinite_roots
     (Set.infinite_range_of_injective (auxiliaryUnit_injective hq0 hq)) ?_ ?_
@@ -1737,6 +1473,7 @@ variable {u v : K}
 
 section RowForms
 
+open FermatProofs.TateDifferenceNormalForm.TateCurve (oddLaurent_one_mul_tent_eq_sum)
 theorem sum_Ico_oddLaurent_one_mul_tent_eq_sum (w : K) (hw0 : w ≠ 0) (e : ℕ) :
     ∑ m ∈ Finset.Ico 1 e, (Gz w 1 * tent w m)
       = ∑ j ∈ Finset.Ico 1 e, (2 * ((e : K) - (j : K)) - 1) * Gz w (j : ℤ) := by
@@ -1896,7 +1633,7 @@ theorem divisor_sum_cancellation_identity (hv0 : v ≠ 0) (M : ℕ) :
   have hswap_add : ∑ x ∈ Sols M, (x.1 : K) * (x.2.2.1 : K) ^ 2 *
         Gz v ((x.1 : ℤ) + (x.2.2.1 : ℤ))
       = ∑ x ∈ Sols M, (x.1 : K) ^ 2 * (x.2.2.1 : K) * Gz v ((x.1 : ℤ) + (x.2.2.1 : ℤ)) := by
-    rw [sum_swap₁_total M (fun x => (x.1 : K) * (x.2.2.1 : K) ^ 2 *
+    rw [TateCurve.sum_Sols_swap₁ M (fun x => (x.1 : K) * (x.2.2.1 : K) ^ 2 *
       Gz v ((x.1 : ℤ) + (x.2.2.1 : ℤ)))]
     refine Finset.sum_congr rfl fun x _ => ?_
     simp only [swap₁]
@@ -1905,7 +1642,7 @@ theorem divisor_sum_cancellation_identity (hv0 : v ≠ 0) (M : ℕ) :
   have hswap_sub : ∑ x ∈ Sols M, (x.1 : K) * (x.2.2.1 : K) ^ 2 *
         Gz v ((x.1 : ℤ) - (x.2.2.1 : ℤ))
       = ∑ x ∈ Sols M, -((x.1 : K) ^ 2 * (x.2.2.1 : K) * Gz v ((x.1 : ℤ) - (x.2.2.1 : ℤ))) := by
-    rw [sum_swap₁_total M (fun x => (x.1 : K) * (x.2.2.1 : K) ^ 2 *
+    rw [TateCurve.sum_Sols_swap₁ M (fun x => (x.1 : K) * (x.2.2.1 : K) ^ 2 *
       Gz v ((x.1 : ℤ) - (x.2.2.1 : ℤ)))]
     refine Finset.sum_congr rfl fun x _ => ?_
     simp only [swap₁]
@@ -1913,7 +1650,7 @@ theorem divisor_sum_cancellation_identity (hv0 : v ≠ 0) (M : ℕ) :
     ring
   have hswap_c : ∑ x ∈ Sols M, (x.1 : K) * (x.2.2.1 : K) ^ 2 * Gz v (x.2.2.1 : ℤ)
       = ∑ x ∈ Sols M, (x.1 : K) ^ 2 * (x.2.2.1 : K) * Gz v (x.1 : ℤ) := by
-    rw [sum_swap₁_total M (fun x => (x.1 : K) * (x.2.2.1 : K) ^ 2 * Gz v (x.2.2.1 : ℤ))]
+    rw [TateCurve.sum_Sols_swap₁ M (fun x => (x.1 : K) * (x.2.2.1 : K) ^ 2 * Gz v (x.2.2.1 : ℤ))]
     refine Finset.sum_congr rfl fun x _ => ?_
     simp only [swap₁]
     ring
@@ -1921,7 +1658,7 @@ theorem divisor_sum_cancellation_identity (hv0 : v ≠ 0) (M : ℕ) :
       = -∑ x ∈ Sols M, (x.1 : K) ^ 2 * (x.2.2.1 : K) * Gz v ((x.1 : ℤ) - (x.2.2.1 : ℤ)) := by
     rw [← Finset.sum_neg_distrib]
 
-  have hphi := phi_general (A := K) (phiOdd_C1DiffCancellation v) (phiOdd_zero_C1DiffCancellation v) (phiOdd_neg_C1DiffCancellation v) M
+  have hphi := FermatProofs.TateDifferenceNormalForm.TateCurve.phi_general (A := K) (phiOdd_C1DiffCancellation v) (phiOdd_zero_C1DiffCancellation v) (phiOdd_neg_C1DiffCancellation v) M
 
   have hE5 : ∑ x ∈ Sols M, (x.1 : K) * (x.2.2.1 : K) *
         (phiOdd_C1DiffCancellation v ((x.1 : ℤ) + (x.2.2.1 : ℤ)) + phiOdd_C1DiffCancellation v ((x.1 : ℤ) - (x.2.2.1 : ℤ))
@@ -2066,6 +1803,7 @@ theorem xCoeff_eq_divisorSum_Fz (w : K) (n : ℕ) :
   rw [xCoeff]
   exact Finset.sum_congr rfl fun f _ => xDivTerm_eq_mul_Fz w f
 
+open FermatProofs.TateDifferenceNormalForm.TateCurve (tateXTerm_mul_Gz_split)
 theorem mul_telescope (hu0 : u ≠ 0) (hu1 : u ≠ 1) (d : ℕ) :
     (tateXTerm u * Gz u 1) * ∑ j ∈ Finset.range (d / 2), tent u (d - 1 - 2 * j)
       = (∑ i ∈ Finset.Ico 1 d, ((d : K) - (i : K)) * (i : K)) * (tateXTerm u * Gz u 1)
@@ -2155,6 +1893,7 @@ end CarrierMultiplier
 
 section BlockDecompositions
 
+open FermatProofs.TateDifferenceNormalForm.TateCurve (tateXTerm_sub_mul_tateXTerm_sub_mul_Fz_sub_eq_carrier_split xCoeff_sub_xCoeff_eq_divisorSum)
 private theorem eq_C1DiffTable [CharZero K] (hu0 : u ≠ 0) (hu1 : u ≠ 1) (hv0 : v ≠ 0)
     (hv1 : v ≠ 1) (huvm : u * v ≠ 1) (huvd : u * v⁻¹ ≠ 1) (M : ℕ) :
     2 * ((tateXTerm (u * v) - tateXTerm (u * v⁻¹)) * ((tateXTerm u - tateXTerm v) * (xCoeff u M - xCoeff v M)))
@@ -2204,6 +1943,7 @@ private theorem eq_C1DiffTable [CharZero K] (hu0 : u ≠ 0) (hu1 : u ≠ 1) (hv0
             * ((tateXTerm u - tateXTerm v) * (Fz u (e : ℤ) - Fz v (e : ℤ)))) := by ring
       _ = _ := by rw [hcs]; ring
 
+open FermatProofs.TateDifferenceNormalForm.TateCurve (tateXTerm_mul_Gz_split)
 private theorem divisor_sum_cross_terms_eq (hu0 : u ≠ 0) (hu1 : u ≠ 1) (hv0 : v ≠ 0) (hv1 : v ≠ 1)
     (M : ℕ) :
     2 * (tateXTerm u * tateXTerm v) * (∑ d ∈ M.divisors, (d : K) * (Gz u (d : ℤ) * Gz v (d : ℤ)))
@@ -2346,6 +2086,7 @@ end BlockDecompositions
 
 section Assembly
 
+open FermatProofs.TateDifferenceNormalForm.TateCurve (svComplex_eq_simplePoleForm)
 theorem svComplex_eq_rowBlocks [CharZero K] (hu0 : u ≠ 0) (hu1 : u ≠ 1) (hv0 : v ≠ 0)
     (hv1 : v ≠ 1) (huvm : u * v ≠ 1) (huvd : u * v⁻¹ ≠ 1) {M : ℕ} (hM : 0 < M) :
     svComplex u v M

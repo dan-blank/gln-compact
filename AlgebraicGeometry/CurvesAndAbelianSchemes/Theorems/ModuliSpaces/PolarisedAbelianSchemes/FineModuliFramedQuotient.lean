@@ -4,6 +4,7 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Polar
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Quotients.FiniteGroupQuotient
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.PolarisedAbelianSchemes.QuotientPointSurjective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.FiniteGroupQuotientSeparated
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.ProperFlatNoetherianLocal
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_isAffineOpen_mem_forall_preimage_eq_of_forall_finset_of_isSeparated
 
@@ -13,7 +14,7 @@ universe u v
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
 
-theorem solution
+theorem _root_.AlgebraicGeometry.Scheme.exists_isAffineOpen_mem_forall_preimage_eq_of_forall_finset_of_isSeparated
     {R : Type u} [CommRing R] {X : Scheme.{u}} (π : X ⟶ Spec (.of R)) [IsSeparated π]
     {G : Type v} [Group G] [Finite G] (ρ : G →* Aut X)
     (hAF : ∀ F : Finset X, ∃ U : X.Opens, IsAffineOpen U ∧ ∀ x ∈ F, x ∈ U)
@@ -76,20 +77,6 @@ theorem solution
       exact this
 end S_AlgebraicGeometry_Scheme_exists_isAffineOpen_mem_forall_preimage_eq_of_forall_finset_of_isSeparated
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-universe u v
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-
-theorem AlgebraicGeometry.Scheme.exists_isAffineOpen_mem_forall_preimage_eq_of_forall_finset_of_isSeparated
-    {R : Type u} [CommRing R] {X : Scheme.{u}} (π : X ⟶ Spec (.of R)) [IsSeparated π]
-    {G : Type v} [Group G] [Finite G] (ρ : G →* Aut X)
-    (hAF : ∀ F : Finset X, ∃ U : X.Opens, IsAffineOpen U ∧ ∀ x ∈ F, x ∈ U)
-    (x : X) : ∃ U : X.Opens, IsAffineOpen U ∧ x ∈ U ∧ ∀ g : G, (ρ g).hom ⁻¹ᵁ U = U := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_exists_isAffineOpen_mem_forall_preimage_eq_of_forall_finset_of_isSeparated.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_isFinite_flat_etale_of_free_of_quotient
@@ -354,7 +341,7 @@ theorem FreeActionGaloisExtension.main
   funext g
   rw [φ_apply, m_tmul]
 
-theorem solution
+theorem _root_.AlgebraicGeometry.Scheme.isFinite_flat_etale_of_free_of_quotient
     {X Y : Scheme.{u}} {G : Type v} [Group G] [Finite G] (ρ : G →* Aut X)
     (hadm : ∀ x : X, ∃ U : X.Opens, IsAffineOpen U ∧ x ∈ U ∧ ∀ g : G, (ρ g).hom ⁻¹ᵁ U = U)
     (π : X ⟶ Y) (hπ : ∀ g : G, (ρ g).hom ≫ π = π)
@@ -394,27 +381,6 @@ end S_AlgebraicGeometry_Scheme_isFinite_flat_etale_of_free_of_quotient
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-universe u v
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open scoped TensorProduct
-
-theorem AlgebraicGeometry.Scheme.isFinite_flat_etale_of_free_of_quotient
-    {X Y : Scheme.{u}} {G : Type v} [Group G] [Finite G] (ρ : G →* Aut X)
-    (hadm : ∀ x : X, ∃ U : X.Opens, IsAffineOpen U ∧ x ∈ U ∧ ∀ g : G, (ρ g).hom ⁻¹ᵁ U = U)
-    (π : X ⟶ Y) (hπ : ∀ g : G, (ρ g).hom ≫ π = π)
-    (isAffineOpen_coverInter : IsAffineHom π) (hsurj : Function.Surjective π.base)
-    (exists_place_above₆ : ∀ x x' : X, π.base x = π.base x' ↔ ∃ g : G, (ρ g).hom.base x = x')
-    (hinj : ∀ V : Y.Opens, Function.Injective (π.app V))
-    (hrange : ∀ V : Y.Opens, Set.range (π.app V) =
-      {s | ∀ g : G, (ρ g).hom.appLE (π ⁻¹ᵁ V) (π ⁻¹ᵁ V) (by rw [← Scheme.Hom.comp_preimage, hπ g]) s = s})
-    (hfree : ∀ (K : Type u) [Field K] (x : Spec (CommRingCat.of K) ⟶ X) (g : G), x ≫ (ρ g).hom = x → g = 1) :
-    IsFinite π ∧ Flat π ∧ Etale π ∧ LocallyOfFinitePresentation π := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_isFinite_flat_etale_of_free_of_quotient.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_open_eq_comp_aut_of_comp_eq_of_free_of_quotient
 
 set_option autoImplicit false
@@ -431,109 +397,18 @@ variable {A₀ A : Type*} [CommRing A₀] [CommRing A] [Algebra A₀ A]
 variable {G : Type*} [Group G]
 variable (σ : G →* (A ≃+* A))
 
-theorem σ_one_apply (x : A) : σ 1 x = x := by rw [map_one]; rfl
+attribute [local simp] FermatProofs.S_AlgebraicGeometry_Scheme_isFinite_flat_etale_of_free_of_quotient.FreeActionGaloisExtension.σₐ_apply
 
-theorem σ_mul_apply (g h : G) (x : A) : σ (g * h) x = σ g (σ h x) := by rw [map_mul]; rfl
+attribute [local simp] FermatProofs.S_AlgebraicGeometry_Scheme_isFinite_flat_etale_of_free_of_quotient.FreeActionGaloisExtension.m_tmul
 
-def σₐ (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebraMap A₀ A r) (g : G) : A ≃ₐ[A₀] A := AlgEquiv.ofRingEquiv (f := σ g) (hσ g)
-
-@[scoped simp] theorem σₐ_apply (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebraMap A₀ A r) (g : G) (x : A) : σₐ σ hσ g x = σ g x := rfl
-
-noncomputable def m (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebraMap A₀ A r) (h : G) : A ⊗[A₀] A →ₐ[A₀] A :=
-  Algebra.TensorProduct.lift (AlgHom.id A₀ A) ((σₐ σ hσ h : A ≃ₐ[A₀] A) : A →ₐ[A₀] A) (fun _ _ => Commute.all _ _)
-
-@[scoped simp] theorem m_tmul (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebraMap A₀ A r) (h : G) (a b : A) : m σ hσ h (a ⊗ₜ[A₀] b) = a * σ h b := by
-  simp [m, Algebra.TensorProduct.lift_tmul]
-
-noncomputable def φ (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebraMap A₀ A r) : A ⊗[A₀] A →ₐ[A₀] (G → A) := Pi.algHom _ _ (fun h => m σ hσ h)
-
-@[scoped simp] theorem φ_apply (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebraMap A₀ A r) (t : A ⊗[A₀] A) (h : G) : φ σ hσ t h = m σ hσ h t := rfl
-
-section Sep
-variable [Fintype G] [DecidableEq G]
-
-theorem exists_sep (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebraMap A₀ A r)
-    (hfree : ∀ P : Ideal A, P.IsPrime → ∀ g : G, g ≠ 1 → ∃ a : A, a - σ g a ∉ P) :
-    ∃ e : A ⊗[A₀] A, ∀ h : G, m σ hσ h e = if h = 1 then 1 else 0 := by
-  classical
-  have key : ∀ g : G, g ≠ 1 → ∃ s : A ⊗[A₀] A, m σ hσ 1 s = 1 ∧ m σ hσ g s = 0 := by
-    intro g hg
-    have hI : Ideal.span (Set.range fun a : A => a - σ g a) = ⊤ := by
-      by_contra hne
-      obtain ⟨P, hP, hle⟩ := Ideal.exists_le_maximal _ hne
-      obtain ⟨a, ha⟩ := hfree P hP.isPrime g hg
-      exact ha (hle (Ideal.subset_span ⟨a, rfl⟩))
-    have h1 : (1 : A) ∈ Ideal.span (Set.range fun a : A => a - σ g a) := by rw [hI]; trivial
-    obtain ⟨n, u, v, huv⟩ := Submodule.mem_span_set'.mp h1
-    choose a ha using fun i => (v i).2
-    refine ⟨∑ i, u i ⊗ₜ[A₀] a i - (∑ i, u i * a i - 1) ⊗ₜ[A₀] (1 : A), ?_, ?_⟩
-    · simp only [map_sub, map_sum, m_tmul, σ_one_apply, mul_one]
-      ring
-    · simp only [map_sub, map_sum, m_tmul, map_one, mul_one]
-      have this : ∑ i, u i * (a i - σ g (a i)) = 1 := by
-        rw [← huv]
-        exact Finset.sum_congr rfl fun i _ => (congrArg (u i * ·) (ha i)).trans (smul_eq_mul _ _).symm
-      have h2 : ∑ i, u i * σ g (a i) = ∑ i, u i * a i - 1 := by
-        rw [← this, ← Finset.sum_sub_distrib]
-        exact Finset.sum_congr rfl fun i _ => by ring
-      rw [h2]; ring
-
-  let s : G → A ⊗[A₀] A := fun g => if hg : g = 1 then 1 else (key g hg).choose
-  have hs1 : ∀ g, m σ hσ 1 (s g) = 1 := by
-    intro g
-    by_cases hg : g = 1
-    · simp [s, hg]
-    · simp only [s, dite_eq_right hg]; exact (key g hg).choose_spec.1
-  have hsg : ∀ g, g ≠ 1 → m σ hσ g (s g) = 0 := by
-    intro g hg
-    simp only [s, dite_eq_right hg]; exact (key g hg).choose_spec.2
-  refine ⟨∏ g ∈ Finset.univ.erase 1, s g, fun h => ?_⟩
-  rw [map_prod]
-  split_ifs with hh
-  · subst hh
-    exact Finset.prod_eq_one fun g _ => hs1 g
-  · exact Finset.prod_eq_zero (Finset.mem_erase.mpr ⟨hh, Finset.mem_univ h⟩) (hsg h hh)
-
-end Sep
+attribute [local simp] FermatProofs.S_AlgebraicGeometry_Scheme_isFinite_flat_etale_of_free_of_quotient.FreeActionGaloisExtension.φ_apply
 
 section Main
 variable [Fintype G] [DecidableEq G]
 
-theorem key2 (S : Finset (A × A)) (hS : ∀ h : G, ∑ p ∈ S, p.1 * σ h p.2 = if h = 1 then 1 else 0) (h : G) : ∑ p ∈ S, σ h p.1 * p.2 = if h = 1 then 1 else 0 := by
-  have := congrArg (σ h) (hS h⁻¹)
-  rw [map_sum] at this
-  simp only [RingEquiv.map_mul, ← σ_mul_apply, mul_inv_cancel, σ_one_apply, inv_eq_one] at this
-  rw [this]
-  split_ifs <;> simp
+attribute [local simp] FermatProofs.S_AlgebraicGeometry_Scheme_isFinite_flat_etale_of_free_of_quotient.FreeActionGaloisExtension.trₗ_apply
 
-def Tr (c : A) : A := ∑ h, σ h c
-
-theorem Tr_fixed (g : G) (c : A) : σ g (Tr σ c) = Tr σ c := by
-  simp only [Tr, map_sum, ← σ_mul_apply]
-  exact Fintype.sum_equiv (Equiv.mulLeft g) _ _ (fun _ => rfl)
-
-noncomputable def tr (hfix : ∀ a : A, (∀ g : G, σ g a = a) → a ∈ Set.range (algebraMap A₀ A)) (c : A) : A₀ := (hfix (Tr σ c) (fun g => Tr_fixed σ g c)).choose
-
-theorem algebraMap_tr (hfix : ∀ a : A, (∀ g : G, σ g a = a) → a ∈ Set.range (algebraMap A₀ A)) (c : A) : algebraMap A₀ A (tr σ hfix c) = Tr σ c :=
-  (hfix (Tr σ c) (fun g => Tr_fixed σ g c)).choose_spec
-
-noncomputable def trₗ (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebraMap A₀ A r) (hinj : Function.Injective (algebraMap A₀ A)) (hfix : ∀ a : A, (∀ g : G, σ g a = a) → a ∈ Set.range (algebraMap A₀ A)) : A →ₗ[A₀] A₀ where
-  toFun := tr σ hfix
-  map_add' x y := hinj (by simp [algebraMap_tr, Tr, Finset.sum_add_distrib])
-  map_smul' r x := hinj (by
-    simp only [algebraMap_tr, Tr, smul_eq_mul, map_mul, RingHom.id_apply, Algebra.smul_def, hσ, Finset.mul_sum])
-
-@[scoped simp] theorem trₗ_apply (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebraMap A₀ A r) (hinj : Function.Injective (algebraMap A₀ A)) (hfix : ∀ a : A, (∀ g : G, σ g a = a) → a ∈ Set.range (algebraMap A₀ A)) (c : A) : trₗ σ hσ hinj hfix c = tr σ hfix c := rfl
-
-theorem recon (S : Finset (A × A)) (hS : ∀ h : G, ∑ p ∈ S, p.1 * σ h p.2 = if h = 1 then 1 else 0) (hfix : ∀ a : A, (∀ g : G, σ g a = a) → a ∈ Set.range (algebraMap A₀ A)) (b : A) : ∑ p ∈ S, algebraMap A₀ A (tr σ hfix (b * p.1)) * p.2 = b := by
-  simp only [algebraMap_tr, Tr, map_mul, Finset.sum_mul]
-  rw [Finset.sum_comm]
-  have : ∀ h : G, ∑ p ∈ S, σ h b * σ h p.1 * p.2 = σ h b * (if h = 1 then 1 else 0) := by
-    intro h
-    rw [← key2 σ S hS h, Finset.mul_sum]
-    exact Finset.sum_congr rfl fun p _ => by ring
-  simp only [this, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true, σ_one_apply]
-
+open FermatProofs.S_AlgebraicGeometry_Scheme_isFinite_flat_etale_of_free_of_quotient.FreeActionGaloisExtension (trₗ)
 noncomputable def coord (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebraMap A₀ A r) (S : Finset (A × A)) (hinj : Function.Injective (algebraMap A₀ A)) (hfix : ∀ a : A, (∀ g : G, σ g a = a) → a ∈ Set.range (algebraMap A₀ A)) : A →ₗ[A₀] (S → A₀) :=
   LinearMap.pi fun p => (trₗ σ hσ hinj hfix).comp (LinearMap.mulRight A₀ p.1.1)
 
@@ -541,6 +416,7 @@ variable (A₀) in
 noncomputable def cocoordinateMap (S : Finset (A × A)) : (S → A₀) →ₗ[A₀] A :=
   ∑ p : S, (LinearMap.toSpanSingleton A₀ A p.1.2).comp (LinearMap.proj p)
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_isFinite_flat_etale_of_free_of_quotient.FreeActionGaloisExtension (recon tr trₗ_apply)
 theorem cocoordinateMap_coord (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebraMap A₀ A r) (S : Finset (A × A)) (hS : ∀ h : G, ∑ p ∈ S, p.1 * σ h p.2 = if h = 1 then 1 else 0) (hinj : Function.Injective (algebraMap A₀ A)) (hfix : ∀ a : A, (∀ g : G, σ g a = a) → a ∈ Set.range (algebraMap A₀ A)) : (cocoordinateMap A₀ S).comp (coord σ hσ S hinj hfix) = LinearMap.id := by
   ext b
   simp only [LinearMap.comp_apply, cocoordinateMap, coord, LinearMap.coe_sum, Finset.sum_apply, LinearMap.proj_apply,
@@ -557,60 +433,12 @@ theorem finite (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algeb
 theorem projective (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebraMap A₀ A r) (S : Finset (A × A)) (hS : ∀ h : G, ∑ p ∈ S, p.1 * σ h p.2 = if h = 1 then 1 else 0) (hinj : Function.Injective (algebraMap A₀ A)) (hfix : ∀ a : A, (∀ g : G, σ g a = a) → a ∈ Set.range (algebraMap A₀ A)) : Module.Projective A₀ A :=
   Module.Projective.of_split (coord σ hσ S hinj hfix) (cocoordinateMap A₀ S) (cocoordinateMap_coord σ hσ S hS hinj hfix)
 
-noncomputable def ψ (S : Finset (A × A)) : (G → A) →ₗ[A₀] A ⊗[A₀] A :=
-  ∑ g : G, ∑ p ∈ S, ((TensorProduct.mk A₀ A A).flip p.2).comp ((LinearMap.mulRight A₀ (σ g p.1)).comp (LinearMap.proj g))
-
-theorem ψ_apply (S : Finset (A × A)) (c : G → A) : ψ σ S c = ∑ g : G, ∑ p ∈ S, (c g * σ g p.1) ⊗ₜ[A₀] p.2 := by
-  simp [ψ, LinearMap.coe_sum]
-
-theorem φ_ψ (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebraMap A₀ A r) (S : Finset (A × A)) (hS : ∀ h : G, ∑ p ∈ S, p.1 * σ h p.2 = if h = 1 then 1 else 0) (c : G → A) : φ σ hσ (ψ σ S c) = c := by
-  funext k
-  rw [ψ_apply]
-  simp only [φ_apply, map_sum, m_tmul]
-  have : ∀ g : G, ∑ p ∈ S, c g * σ g p.1 * σ k p.2 = c g * (if g = k then 1 else 0) := by
-    intro g
-    have h1 := congrArg (σ g) (hS (g⁻¹ * k))
-    rw [map_sum] at h1
-    simp only [RingEquiv.map_mul, ← σ_mul_apply, mul_inv_cancel_left, inv_mul_eq_one] at h1
-    have h2 : σ g (if g = k then 1 else 0) = if g = k then 1 else 0 := by split_ifs <;> simp
-    rw [h2] at h1
-    rw [← h1, Finset.mul_sum]
-    exact Finset.sum_congr rfl fun p _ => by ring
-  simp only [this, mul_ite, mul_one, mul_zero]
-  simp [Finset.sum_ite_eq']
-
-theorem ψ_φ (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebraMap A₀ A r) (S : Finset (A × A)) (hS : ∀ h : G, ∑ p ∈ S, p.1 * σ h p.2 = if h = 1 then 1 else 0) (hfix : ∀ a : A, (∀ g : G, σ g a = a) → a ∈ Set.range (algebraMap A₀ A)) (t : A ⊗[A₀] A) : ψ σ S (φ σ hσ t) = t := by
-  induction t using TensorProduct.induction_on with
-  | zero => simp
-  | add x y hx hy => rw [map_add, map_add, hx, hy]
-  | tmul a b =>
-    rw [ψ_apply]
-    simp only [φ_apply, m_tmul]
-    rw [Finset.sum_comm]
-    have : ∀ p ∈ S, ∑ g : G, (a * σ g b * σ g p.1) ⊗ₜ[A₀] p.2 = a ⊗ₜ[A₀] (algebraMap A₀ A (tr σ hfix (b * p.1)) * p.2) := by
-      intro p _
-      rw [← TensorProduct.sum_tmul]
-      have : ∑ g : G, a * σ g b * σ g p.1 = (tr σ hfix (b * p.1)) • a := by
-        rw [Algebra.smul_def, algebraMap_tr, Tr, mul_comm, Finset.mul_sum]
-        exact Finset.sum_congr rfl fun g _ => by rw [map_mul]; ring
-      rw [this, TensorProduct.smul_tmul, Algebra.smul_def]
-    rw [Finset.sum_congr rfl this, ← TensorProduct.tmul_sum, recon σ S hS hfix b]
-
-noncomputable def galois (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebraMap A₀ A r) (S : Finset (A × A)) (hS : ∀ h : G, ∑ p ∈ S, p.1 * σ h p.2 = if h = 1 then 1 else 0) (hfix : ∀ a : A, (∀ g : G, σ g a = a) → a ∈ Set.range (algebraMap A₀ A)) : A ⊗[A₀] A ≃ₗ[A₀] (G → A) :=
-  LinearEquiv.ofLinear ((φ σ hσ : A ⊗[A₀] A →ₐ[A₀] (G → A)) : A ⊗[A₀] A →ₗ[A₀] (G → A)) (ψ σ S)
-    (LinearMap.ext fun c => φ_ψ σ hσ S hS c)
-    (LinearMap.ext fun t => ψ_φ σ hσ S hS hfix t)
-
-theorem galois_apply (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebraMap A₀ A r) (S : Finset (A × A))
-    (hS : ∀ h : G, ∑ p ∈ S, p.1 * σ h p.2 = if h = 1 then 1 else 0)
-    (hfix : ∀ a : A, (∀ g : G, σ g a = a) → a ∈ Set.range (algebraMap A₀ A)) (t : A ⊗[A₀] A) :
-    galois σ hσ S hS hfix t = φ σ hσ t := rfl
-
 end Main
 
 section Split
 variable [Fintype G] [DecidableEq G]
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_isFinite_flat_etale_of_free_of_quotient.FreeActionGaloisExtension (σ_mul_apply)
 theorem sum_action_mul_action_eq_ite (S : Finset (A × A)) (hS : ∀ h : G, ∑ p ∈ S, p.1 * σ h p.2 = if h = 1 then 1 else 0)
     (g k : G) : ∑ p ∈ S, σ g p.1 * σ k p.2 = if g = k then 1 else 0 := by
   have h1 := congrArg (σ g) (hS (g⁻¹ * k))
@@ -620,6 +448,7 @@ theorem sum_action_mul_action_eq_ite (S : Finset (A × A)) (hS : ∀ h : G, ∑ 
   rw [h2] at h1
   exact h1
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_isFinite_flat_etale_of_free_of_quotient.FreeActionGaloisExtension (Tr algebraMap_tr recon tr)
 theorem split (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebraMap A₀ A r)
     (S : Finset (A × A)) (hS : ∀ h : G, ∑ p ∈ S, p.1 * σ h p.2 = if h = 1 then 1 else 0)
     (hfix : ∀ a : A, (∀ g : G, σ g a = a) → a ∈ Set.range (algebraMap A₀ A))
@@ -680,11 +509,10 @@ end Split
 end FreeActionGaloisExtension
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_Scheme_exists_open_eq_comp_aut_of_comp_eq_of_free_of_quotient.FreeActionGaloisExtension"
 
-theorem appLE_congr_hom {X Y : Scheme.{u}} {f g : X ⟶ Y} (h : f = g) (U : Y.Opens) (V : X.Opens)
-    (e : V ≤ f ⁻¹ᵁ U) (e' : V ≤ g ⁻¹ᵁ U) : f.appLE U V e = g.appLE U V e' := by
-  subst h; rfl
-
-theorem solution
+attribute [local simp] FermatProofs.S_AlgebraicGeometry_Scheme_isFinite_flat_etale_of_free_of_quotient.FreeActionGaloisExtension.m_tmul
+open FermatProofs.S_AlgebraicGeometry_Scheme_isFinite_flat_etale_of_free_of_quotient (FreeActionGaloisExtension.exists_sep FreeActionGaloisExtension.m_tmul)
+open FermatProofs.S_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_isAdicComplete.GlobalSectionsDegreeZero (appLE_congr_hom)
+theorem _root_.AlgebraicGeometry.Scheme.exists_open_eq_comp_aut_of_comp_eq_of_free_of_quotient
     {X Y : Scheme.{u}} {G : Type v} [Group G] [Finite G] (ρ : G →* Aut X)
     (hadm : ∀ x : X, ∃ U : X.Opens, IsAffineOpen U ∧ x ∈ U ∧ ∀ g : G, (ρ g).hom ⁻¹ᵁ U = U)
     (π : X ⟶ Y) (hπ : ∀ g : G, (ρ g).hom ≫ π = π)
@@ -777,29 +605,6 @@ end S_AlgebraicGeometry_Scheme_exists_open_eq_comp_aut_of_comp_eq_of_free_of_quo
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-universe u v
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open scoped TensorProduct
-
-theorem AlgebraicGeometry.Scheme.exists_open_eq_comp_aut_of_comp_eq_of_free_of_quotient
-    {X Y : Scheme.{u}} {G : Type v} [Group G] [Finite G] (ρ : G →* Aut X)
-    (hadm : ∀ x : X, ∃ U : X.Opens, IsAffineOpen U ∧ x ∈ U ∧ ∀ g : G, (ρ g).hom ⁻¹ᵁ U = U)
-    (π : X ⟶ Y) (hπ : ∀ g : G, (ρ g).hom ≫ π = π)
-    (isAffineOpen_coverInter : IsAffineHom π) (hsurj : Function.Surjective π.base)
-    (exists_place_above₆ : ∀ x x' : X, π.base x = π.base x' ↔ ∃ g : G, (ρ g).hom.base x = x')
-    (hinj : ∀ V : Y.Opens, Function.Injective (π.app V))
-    (hrange : ∀ V : Y.Opens, Set.range (π.app V) =
-      {s | ∀ g : G, (ρ g).hom.appLE (π ⁻¹ᵁ V) (π ⁻¹ᵁ V) (by rw [← Scheme.Hom.comp_preimage, hπ g]) s = s})
-    (hfree : ∀ (K : Type u) [Field K] (x : Spec (CommRingCat.of K) ⟶ X) (g : G), x ≫ (ρ g).hom = x → g = 1) :
-    (∀ {T : Scheme.{u}} (t₁ t₂ : T ⟶ X), t₁ ≫ π = t₂ ≫ π →
-      ∀ p : T, ∃ (g : G) (U : T.Opens), p ∈ U ∧ U.ι ≫ t₂ = U.ι ≫ t₁ ≫ (ρ g).hom) ∧
-    (∀ {T : Scheme.{u}} (t : T ⟶ X) (g : G), Nonempty T → t ≫ (ρ g).hom = t → g = 1) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_exists_open_eq_comp_aut_of_comp_eq_of_free_of_quotient.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_finite_flat_and_locally_eq_comp_of_free_of_quotient
 
 set_option autoImplicit false
@@ -809,7 +614,7 @@ universe u v
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
 open scoped TensorProduct
 
-theorem solution
+theorem _root_.AlgebraicGeometry.Scheme.finite_flat_and_locally_eq_comp_of_free_of_quotient
     {X Y : Scheme.{u}} {G : Type v} [Group G] [Finite G] (ρ : G →* Aut X)
     (hadm : ∀ x : X, ∃ U : X.Opens, IsAffineOpen U ∧ x ∈ U ∧ ∀ g : G, (ρ g).hom ⁻¹ᵁ U = U)
     (π : X ⟶ Y) (hπ : ∀ g : G, (ρ g).hom ≫ π = π)
@@ -830,29 +635,6 @@ end S_AlgebraicGeometry_Scheme_finite_flat_and_locally_eq_comp_of_free_of_quotie
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-universe u v
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-
-theorem AlgebraicGeometry.Scheme.finite_flat_and_locally_eq_comp_of_free_of_quotient
-    {X Y : Scheme.{u}} {G : Type v} [Group G] [Finite G] (ρ : G →* Aut X)
-    (hadm : ∀ x : X, ∃ U : X.Opens, IsAffineOpen U ∧ x ∈ U ∧ ∀ g : G, (ρ g).hom ⁻¹ᵁ U = U)
-    (π : X ⟶ Y) (hπ : ∀ g : G, (ρ g).hom ≫ π = π)
-    (isAffineOpen_coverInter : IsAffineHom π) (hsurj : Function.Surjective π.base)
-    (exists_place_above₆ : ∀ x x' : X, π.base x = π.base x' ↔ ∃ g : G, (ρ g).hom.base x = x')
-    (hinj : ∀ V : Y.Opens, Function.Injective (π.app V))
-    (hrange : ∀ V : Y.Opens, Set.range (π.app V) =
-      {s | ∀ g : G, (ρ g).hom.appLE (π ⁻¹ᵁ V) (π ⁻¹ᵁ V) (by rw [← Scheme.Hom.comp_preimage, hπ g]) s = s})
-    (hfree : ∀ (K : Type u) [Field K] (x : Spec (CommRingCat.of K) ⟶ X) (g : G), x ≫ (ρ g).hom = x → g = 1) :
-    IsFinite π ∧ Flat π ∧ Etale π ∧ LocallyOfFinitePresentation π ∧
-    (∀ {T : Scheme.{u}} (t₁ t₂ : T ⟶ X), t₁ ≫ π = t₂ ≫ π →
-      ∀ p : T, ∃ (g : G) (U : T.Opens), p ∈ U ∧ U.ι ≫ t₂ = U.ι ≫ t₁ ≫ (ρ g).hom) ∧
-    (∀ {T : Scheme.{u}} (t : T ⟶ X) (g : G), Nonempty T → t ≫ (ρ g).hom = t → g = 1) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_finite_flat_and_locally_eq_comp_of_free_of_quotient.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_Satisfying_framedPt_comp_eq_of_iso_of_finite_free_transitive
 
 set_option autoImplicit false
@@ -860,7 +642,7 @@ set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open scoped TensorProduct
 
-theorem solution
+theorem _root_.AlgebraicGeometry.PolarisedAbelianScheme.Satisfying.framedPt_comp_eq_of_iso_of_finite_free_transitive
     (g N n : ℕ) (hn : 3 ≤ n) (𝒪 : Type) [CommRing 𝒪] (hn' : IsUnit ((n : ℕ) : 𝒪))
     (Q : ∀ (S : Type) [CommRing S], PolarisedAbelianScheme g (N + 1) n S → Prop)
 
@@ -994,124 +776,6 @@ end S_AlgebraicGeometry_PolarisedAbelianScheme_Satisfying_framedPt_comp_eq_of_is
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-open scoped TensorProduct
-
-theorem AlgebraicGeometry.PolarisedAbelianScheme.Satisfying.framedPt_comp_eq_of_iso_of_finite_free_transitive
-    (g N n : ℕ) (hn : 3 ≤ n) (𝒪 : Type) [CommRing 𝒪] (hn' : IsUnit ((n : ℕ) : 𝒪))
-    (Q : ∀ (S : Type) [CommRing S], PolarisedAbelianScheme g (N + 1) n S → Prop)
-
-    (property_baseChange : ∀ (S S' : Type) [CommRing S] [CommRing S'] (φ : S →+* S')
-      (u : PolarisedAbelianScheme g (N + 1) n S) (u' : PolarisedAbelianScheme g (N + 1) n S'),
-      PolarisedAbelianScheme.IsPullback φ u u' → Q S u → Q S' u')
-    (hQdesc : ∀ (S S' : Type) [CommRing S] [CommRing S'] [Algebra S S'] [Module.FaithfullyFlat S S'] [Algebra.Etale S S']
-      (u : PolarisedAbelianScheme g (N + 1) n S) (u' : PolarisedAbelianScheme g (N + 1) n S'),
-      PolarisedAbelianScheme.IsPullback (algebraMap S S') u u' → Q S' u' → Q S u)
-    (hyp285 : ∀ {g d n : ℕ} (hn : 3 ≤ n) {S : Type} [CommRing S] (hn' : IsUnit ((n : ℕ) : S))
-      {k : ℕ} (r : Fin k → S) (hr : Ideal.span (Set.range r) = ⊤)
-      (B : Fin k → Type) [∀ i, CommRing (B i)] [∀ i, Algebra S (B i)] [∀ i, IsLocalization.Away (r i) (B i)],
-      (∀ (u : ∀ i, PolarisedAbelianScheme g d n (B i)),
-      (∀ (i j : Fin k) (C : Type) [CommRing C] [Algebra S C] [IsLocalization.Away (r i * r j) C]
-      (ρ₁ : B i →ₐ[S] C) (ρ₂ : B j →ₐ[S] C) (v₁ v₂ : PolarisedAbelianScheme g d n C),
-      PolarisedAbelianScheme.IsPullback ρ₁.toRingHom (u i) v₁ →
-      PolarisedAbelianScheme.IsPullback ρ₂.toRingHom (u j) v₂ →
-      PolarisedAbelianScheme.Iso v₁ v₂) →
-      ∃ u₀ : PolarisedAbelianScheme g d n S, ∀ (i : Fin k) (v : PolarisedAbelianScheme g d n (B i)),
-      PolarisedAbelianScheme.IsPullback (algebraMap S (B i)) u₀ v → PolarisedAbelianScheme.Iso v (u i)) ∧
-      (∀ (u₀ u₀' : PolarisedAbelianScheme g d n S),
-      (∀ (i : Fin k) (v v' : PolarisedAbelianScheme g d n (B i)),
-      PolarisedAbelianScheme.IsPullback (algebraMap S (B i)) u₀ v →
-      PolarisedAbelianScheme.IsPullback (algebraMap S (B i)) u₀' v' →
-      PolarisedAbelianScheme.Iso v v') →
-      PolarisedAbelianScheme.Iso u₀ u₀'))
-    (hEFF : ∀ {g d n : ℕ} (hn : 3 ≤ n) {S : Type} [CommRing S] (hn' : IsUnit ((n : ℕ) : S))
-      (S' : Type) [CommRing S'] [Algebra S S'] [Module.FaithfullyFlat S S']
-      (u' : PolarisedAbelianScheme g d n S')
-      (hdesc : ∀ (v₁ v₂ : PolarisedAbelianScheme g d n (S' ⊗[S] S')),
-      PolarisedAbelianScheme.IsPullback
-      (Algebra.TensorProduct.includeLeft : S' →ₐ[S] S' ⊗[S] S').toRingHom u' v₁ →
-      PolarisedAbelianScheme.IsPullback
-      (Algebra.TensorProduct.includeRight : S' →ₐ[S] S' ⊗[S] S').toRingHom u' v₂ →
-      PolarisedAbelianScheme.Iso v₁ v₂),
-      (∃ u : PolarisedAbelianScheme g d n S, ∀ v : PolarisedAbelianScheme g d n S',
-      PolarisedAbelianScheme.IsPullback (algebraMap S S') u v → PolarisedAbelianScheme.Iso v u') ∧
-      (∀ (u₁ u₂ : PolarisedAbelianScheme g d n S) (v₁ v₂ : PolarisedAbelianScheme g d n S'),
-      PolarisedAbelianScheme.IsPullback (algebraMap S S') u₁ v₁ →
-      PolarisedAbelianScheme.IsPullback (algebraMap S S') u₂ v₂ →
-      PolarisedAbelianScheme.Iso v₁ v₂ → PolarisedAbelianScheme.Iso u₁ u₂))
-    (hBC : ∀ {S S' : Type} [CommRing S] [CommRing S'] (φ : S →+* S') (u : PolarisedAbelianScheme g (N + 1) n S),
-      ∃ u' : PolarisedAbelianScheme g (N + 1) n S', PolarisedAbelianScheme.IsPullback φ u u')
-    (Θ : ∀ (S : Type) [CommRing S], FramedPolarisedAbelianScheme g N n S → Prop)
-    (hΘQ : ∀ (S : Type) [CommRing S] (_s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (X : FramedPolarisedAbelianScheme g N n S), Θ S X → Q S X.toPolarisedAbelianScheme)
-    (hΘiso : ∀ (S : Type) [CommRing S] (X X' : FramedPolarisedAbelianScheme g N n S),
-      FramedPolarisedAbelianScheme.Iso X X' → Θ S X → Θ S X')
-    (hΘbc : ∀ (S S' : Type) [CommRing S] [CommRing S'] (_s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪)) (φ : S →+* S')
-      (X : FramedPolarisedAbelianScheme g N n S) (X' : FramedPolarisedAbelianScheme g N n S'),
-      FramedPolarisedAbelianScheme.IsPullback φ X X' → Θ S X → Θ S' X')
-    (hΘBC : ∀ {S S' : Type} [CommRing S] [CommRing S'] (φ : S →+* S') (X : FramedPolarisedAbelianScheme g N n S),
-      ∃ X' : FramedPolarisedAbelianScheme g N n S', FramedPolarisedAbelianScheme.IsPullback φ X X')
-    (HΘ : Scheme.{0}) (πΘ : HΘ ⟶ Spec (CommRingCat.of 𝒪))
-    (ptΘ : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (X : FramedPolarisedAbelianScheme g N n S), Θ S X → SchemeHomOver s πΘ)
-    (hpt_iso : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (X X' : FramedPolarisedAbelianScheme g N n S) (hX : Θ S X) (hX' : Θ S X'),
-      FramedPolarisedAbelianScheme.Iso X X' → ptΘ S s X hX = ptΘ S s X' hX')
-    (hpt_pullback : ∀ (S S' : Type) [CommRing S] [CommRing S'] (φ : S →+* S')
-      (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪)) (s' : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of 𝒪)),
-      Spec.map (CommRingCat.ofHom φ) ≫ s = s' →
-      ∀ (X : FramedPolarisedAbelianScheme g N n S) (X' : FramedPolarisedAbelianScheme g N n S') (hX : Θ S X) (hX' : Θ S' X'),
-      FramedPolarisedAbelianScheme.IsPullback φ X X' →
-      (ptΘ S' s' X' hX').1 = Spec.map (CommRingCat.ofHom φ) ≫ (ptΘ S s X hX).1)
-    (hpt_surjective : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪)) (x : SchemeHomOver s πΘ),
-      ∃ (X : FramedPolarisedAbelianScheme g N n S) (hX : Θ S X), ptΘ S s X hX = x)
-    (hpt_injective : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (X X' : FramedPolarisedAbelianScheme g N n S) (hX : Θ S X) (hX' : Θ S X'), ptΘ S s X hX = ptΘ S s X' hX' →
-      FramedPolarisedAbelianScheme.Iso X X')
-    (hsep : IsSeparated πΘ) (hqc : QuasiCompact πΘ) (hfp : LocallyOfFinitePresentation πΘ)
-    (hAF : ∀ F : Finset HΘ, ∃ U : HΘ.Opens, IsAffineOpen U ∧ ∀ x ∈ F, x ∈ U)
-    (Γ : Type) [Group Γ] [Finite Γ] (ρ : Γ →* Aut HΘ) (hρ : ∀ γ : Γ, (ρ γ).hom ≫ πΘ = πΘ)
-    (act : ∀ (S : Type) [CommRing S], (Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪)) →
-      Γ → FramedPolarisedAbelianScheme g N n S → FramedPolarisedAbelianScheme g N n S)
-    (hactΘ : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (γ : Γ) (X : FramedPolarisedAbelianScheme g N n S), Θ S X → Θ S (act S s γ X))
-    (hact_val : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (γ : Γ) (X : FramedPolarisedAbelianScheme g N n S),
-      (act S s γ X).toPolarisedAbelianScheme = X.toPolarisedAbelianScheme)
-    (hact_pt : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (γ : Γ) (X : FramedPolarisedAbelianScheme g N n S) (hX : Θ S X),
-      (ptΘ S s (act S s γ X) (hactΘ S s γ X hX)).1 = (ptΘ S s X hX).1 ≫ (ρ γ).hom)
-
-    (hfree : ∀ (S : Type) [CommRing S] [Nontrivial S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪)) (γ : Γ)
-      (X : FramedPolarisedAbelianScheme g N n S), Θ S X → FramedPolarisedAbelianScheme.Iso (act S s γ X) X → γ = 1)
-
-    (htrans : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (X X' : FramedPolarisedAbelianScheme g N n S), Θ S X → Θ S X' →
-      PolarisedAbelianScheme.Iso X.toPolarisedAbelianScheme X'.toPolarisedAbelianScheme →
-      ∃ (m : ℕ) (r : Fin m → S), Ideal.span (Set.range r) = ⊤ ∧ ∀ (j : Fin m)
-        (Y Y' : FramedPolarisedAbelianScheme g N n (Localization.Away (r j))),
-        FramedPolarisedAbelianScheme.IsPullback (algebraMap S (Localization.Away (r j))) X Y →
-        FramedPolarisedAbelianScheme.IsPullback (algebraMap S (Localization.Away (r j))) X' Y' →
-        ∃ γ : Γ, FramedPolarisedAbelianScheme.Iso
-          (act (Localization.Away (r j)) (Spec.map (CommRingCat.ofHom (algebraMap S (Localization.Away (r j)))) ≫ s) γ Y) Y')
-
-    (hsurj : ∀ (S : Type) [CommRing S] (_s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (u : PolarisedAbelianScheme g (N + 1) n S), Q S u →
-      ∃ (S' : Type) (_ : CommRing S') (_ : Algebra S S'), Module.FaithfullyFlat S S' ∧
-        ∃ X' : FramedPolarisedAbelianScheme g N n S', Θ S' X' ∧
-          PolarisedAbelianScheme.IsPullback (algebraMap S S') u X'.toPolarisedAbelianScheme)
-
-    (M : Scheme.{0}) (πM : M ⟶ Spec (CommRingCat.of 𝒪)) (q : HΘ ⟶ M)
-    (hq : ∀ γ : Γ, (ρ γ).hom ≫ q = q) (hqπ : q ≫ πM = πΘ) :
-    ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (X₁ X₂ : FramedPolarisedAbelianScheme g N n S) (h₁ : Θ S X₁) (h₂ : Θ S X₂),
-      PolarisedAbelianScheme.Iso X₁.toPolarisedAbelianScheme X₂.toPolarisedAbelianScheme →
-      (ptΘ S s X₁ h₁).1 ≫ q = (ptΘ S s X₂ h₂).1 ≫ q := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_Satisfying_framedPt_comp_eq_of_iso_of_finite_free_transitive.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_Satisfying_exists_pt_comp_eq_of_finite_free_transitive
 
 set_option autoImplicit false
@@ -1142,16 +806,9 @@ theorem epi_of_faithfullyFlat {A B : Type} [CommRing A] [CommRing B] [Algebra A 
     (by rw [← Category.assoc, hq, Category.assoc])
   exact (huniq ψ₁ rfl).trans (huniq ψ₂ h.symm).symm
 
-theorem isPullback_val {g N n : ℕ} {S S' : Type} [CommRing S] [CommRing S'] (φ : S →+* S')
-    (X : FramedPolarisedAbelianScheme g N n S) (X' : FramedPolarisedAbelianScheme g N n S')
-    (h : FramedPolarisedAbelianScheme.IsPullback φ X X') :
-    PolarisedAbelianScheme.IsPullback φ X.toPolarisedAbelianScheme X'.toPolarisedAbelianScheme := by
-  obtain ⟨gA, hg, hmul, hP, polarization_condition, -⟩ := h
-  exact ⟨gA, hg, hmul, hP, polarization_condition⟩
-
 end FreeQuotientPointExistence
 
-theorem solution
+theorem _root_.AlgebraicGeometry.PolarisedAbelianScheme.Satisfying.exists_pt_comp_eq_of_finite_free_transitive
     (g N n : ℕ) (hn : 3 ≤ n) (𝒪 : Type) [CommRing 𝒪] (hn' : IsUnit ((n : ℕ) : 𝒪))
     (Q : ∀ (S : Type) [CommRing S], PolarisedAbelianScheme g (N + 1) n S → Prop)
 
@@ -1314,11 +971,11 @@ theorem solution
     have hΘ₂ : Θ (S' ⊗[S] S') X₂ := hΘbc S' (S' ⊗[S] S') (p ≫ s) iR X' X₂ hX₂ hX'
     have hu₁ : PolarisedAbelianScheme.IsPullback (iL.comp (algebraMap S S')) U.val X₁.toPolarisedAbelianScheme :=
       AlgebraicGeometry.PolarisedAbelianScheme.IsPullback.trans (algebraMap S S') iL U.val _ _ hpb'
-        (FreeQuotientPointExistence.isPullback_val iL X' X₁ hX₁)
+        (FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_Satisfying_exists_pt_eq_of_finite_free_transitive.FreeQuotientPointLifting.isPullback_toPolarisedAbelianScheme₂ hX₁)
     have hu₂ : PolarisedAbelianScheme.IsPullback (iL.comp (algebraMap S S')) U.val X₂.toPolarisedAbelianScheme :=
       (AlgebraicGeometry.PolarisedAbelianScheme.IsPullback.congr_and_id (S := S) (S' := S' ⊗[S] S')).1 _ _ _ _ hc.symm
         (AlgebraicGeometry.PolarisedAbelianScheme.IsPullback.trans (algebraMap S S') iR U.val _ _ hpb'
-          (FreeQuotientPointExistence.isPullback_val iR X' X₂ hX₂))
+          (FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_Satisfying_exists_pt_eq_of_finite_free_transitive.FreeQuotientPointLifting.isPullback_toPolarisedAbelianScheme₂ hX₂))
     have hiso : PolarisedAbelianScheme.Iso X₁.toPolarisedAbelianScheme X₂.toPolarisedAbelianScheme :=
       AlgebraicGeometry.PolarisedAbelianScheme.iso_of_isPullback_of_isPullback _ U.val _ _ hu₁ hu₂
     have e₁ := hpt_pullback S' (S' ⊗[S] S') iL (p ≫ s) (q₁ ≫ p ≫ s) rfl X' X₁ hX' hΘ₁ hX₁
@@ -1354,11 +1011,11 @@ theorem solution
     have hΘY₁ : Θ (S'' ⊗[S] S') Y₁ := hΘbc S'' (S'' ⊗[S] S') s'' jL X'' Y₁ hY₁ hX''
     have hΘY₂ : Θ (S'' ⊗[S] S') Y₂ := hΘbc S' (S'' ⊗[S] S') (p ≫ s) jR X' Y₂ hY₂ hX'
     have hv₁ : PolarisedAbelianScheme.IsPullback (jL.comp ψ) U.val Y₁.toPolarisedAbelianScheme :=
-      AlgebraicGeometry.PolarisedAbelianScheme.IsPullback.trans ψ jL U.val _ _ hpb'' (FreeQuotientPointExistence.isPullback_val jL X'' Y₁ hY₁)
+      AlgebraicGeometry.PolarisedAbelianScheme.IsPullback.trans ψ jL U.val _ _ hpb'' (FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_Satisfying_exists_pt_eq_of_finite_free_transitive.FreeQuotientPointLifting.isPullback_toPolarisedAbelianScheme₂ hY₁)
     have hv₂ : PolarisedAbelianScheme.IsPullback (jL.comp ψ) U.val Y₂.toPolarisedAbelianScheme :=
       (AlgebraicGeometry.PolarisedAbelianScheme.IsPullback.congr_and_id (S := S) (S' := S'' ⊗[S] S')).1 _ _ _ _ hcomm.symm
         (AlgebraicGeometry.PolarisedAbelianScheme.IsPullback.trans (algebraMap S S') jR U.val _ _ hpb'
-          (FreeQuotientPointExistence.isPullback_val jR X' Y₂ hY₂))
+          (FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_Satisfying_exists_pt_eq_of_finite_free_transitive.FreeQuotientPointLifting.isPullback_toPolarisedAbelianScheme₂ hY₂))
     have hisoY : PolarisedAbelianScheme.Iso Y₁.toPolarisedAbelianScheme Y₂.toPolarisedAbelianScheme :=
       AlgebraicGeometry.PolarisedAbelianScheme.iso_of_isPullback_of_isPullback _ U.val _ _ hv₁ hv₂
     have hsC : Spec.map (CommRingCat.ofHom jR) ≫ (p ≫ s) = Spec.map (CommRingCat.ofHom jL) ≫ s'' := by
@@ -1398,10 +1055,10 @@ theorem solution
     have hΘY₂ : Θ (S₁ ⊗[S] S₂) Y₂ := hΘbc S₂ (S₁ ⊗[S] S₂) (Spec.map (CommRingCat.ofHom (algebraMap S S₂)) ≫ s) jR X₂ Y₂ hY₂ hX₂
     have hv₁ : PolarisedAbelianScheme.IsPullback (algebraMap S (S₁ ⊗[S] S₂)) U.val Y₁.toPolarisedAbelianScheme :=
       (AlgebraicGeometry.PolarisedAbelianScheme.IsPullback.congr_and_id (S := S) (S' := S₁ ⊗[S] S₂)).1 _ _ _ _ hL
-        (AlgebraicGeometry.PolarisedAbelianScheme.IsPullback.trans (algebraMap S S₁) jL U.val _ _ hpb₁ (FreeQuotientPointExistence.isPullback_val jL X₁ Y₁ hY₁))
+        (AlgebraicGeometry.PolarisedAbelianScheme.IsPullback.trans (algebraMap S S₁) jL U.val _ _ hpb₁ (FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_Satisfying_exists_pt_eq_of_finite_free_transitive.FreeQuotientPointLifting.isPullback_toPolarisedAbelianScheme₂ hY₁))
     have hv₂ : PolarisedAbelianScheme.IsPullback (algebraMap S (S₁ ⊗[S] S₂)) U'.val Y₂.toPolarisedAbelianScheme :=
       (AlgebraicGeometry.PolarisedAbelianScheme.IsPullback.congr_and_id (S := S) (S' := S₁ ⊗[S] S₂)).1 _ _ _ _ hR
-        (AlgebraicGeometry.PolarisedAbelianScheme.IsPullback.trans (algebraMap S S₂) jR U'.val _ _ hpb₂ (FreeQuotientPointExistence.isPullback_val jR X₂ Y₂ hY₂))
+        (AlgebraicGeometry.PolarisedAbelianScheme.IsPullback.trans (algebraMap S S₂) jR U'.val _ _ hpb₂ (FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_Satisfying_exists_pt_eq_of_finite_free_transitive.FreeQuotientPointLifting.isPullback_toPolarisedAbelianScheme₂ hY₂))
     have hisoY : PolarisedAbelianScheme.Iso Y₁.toPolarisedAbelianScheme Y₂.toPolarisedAbelianScheme :=
       AlgebraicGeometry.PolarisedAbelianScheme.iso_of_isPullback_of_isPullback_of_iso (algebraMap S (S₁ ⊗[S] S₂)) hv₁ hv₂ hUU'
     have g₁ := hpt S s U (S₁ ⊗[S] S₂) (algebraMap S (S₁ ⊗[S] S₂))
@@ -1433,141 +1090,6 @@ end FermatProofs
 end
 section
 
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits open AlgebraicGeometry hiding existsUnique_comp_eq_of_isPullback_of_faithfullyFlat open NeronModelInfra GoodReductionJacobian
-open scoped TensorProduct
-
-theorem AlgebraicGeometry.PolarisedAbelianScheme.Satisfying.exists_pt_comp_eq_of_finite_free_transitive
-    (g N n : ℕ) (hn : 3 ≤ n) (𝒪 : Type) [CommRing 𝒪] (hn' : IsUnit ((n : ℕ) : 𝒪))
-    (Q : ∀ (S : Type) [CommRing S], PolarisedAbelianScheme g (N + 1) n S → Prop)
-
-    (property_baseChange : ∀ (S S' : Type) [CommRing S] [CommRing S'] (φ : S →+* S')
-      (u : PolarisedAbelianScheme g (N + 1) n S) (u' : PolarisedAbelianScheme g (N + 1) n S'),
-      PolarisedAbelianScheme.IsPullback φ u u' → Q S u → Q S' u')
-    (hQdesc : ∀ (S S' : Type) [CommRing S] [CommRing S'] [Algebra S S'] [Module.FaithfullyFlat S S'] [Algebra.Etale S S']
-      (u : PolarisedAbelianScheme g (N + 1) n S) (u' : PolarisedAbelianScheme g (N + 1) n S'),
-      PolarisedAbelianScheme.IsPullback (algebraMap S S') u u' → Q S' u' → Q S u)
-    (hyp285 : ∀ {g d n : ℕ} (hn : 3 ≤ n) {S : Type} [CommRing S] (hn' : IsUnit ((n : ℕ) : S))
-      {k : ℕ} (r : Fin k → S) (hr : Ideal.span (Set.range r) = ⊤)
-      (B : Fin k → Type) [∀ i, CommRing (B i)] [∀ i, Algebra S (B i)] [∀ i, IsLocalization.Away (r i) (B i)],
-      (∀ (u : ∀ i, PolarisedAbelianScheme g d n (B i)),
-      (∀ (i j : Fin k) (C : Type) [CommRing C] [Algebra S C] [IsLocalization.Away (r i * r j) C]
-      (ρ₁ : B i →ₐ[S] C) (ρ₂ : B j →ₐ[S] C) (v₁ v₂ : PolarisedAbelianScheme g d n C),
-      PolarisedAbelianScheme.IsPullback ρ₁.toRingHom (u i) v₁ →
-      PolarisedAbelianScheme.IsPullback ρ₂.toRingHom (u j) v₂ →
-      PolarisedAbelianScheme.Iso v₁ v₂) →
-      ∃ u₀ : PolarisedAbelianScheme g d n S, ∀ (i : Fin k) (v : PolarisedAbelianScheme g d n (B i)),
-      PolarisedAbelianScheme.IsPullback (algebraMap S (B i)) u₀ v → PolarisedAbelianScheme.Iso v (u i)) ∧
-      (∀ (u₀ u₀' : PolarisedAbelianScheme g d n S),
-      (∀ (i : Fin k) (v v' : PolarisedAbelianScheme g d n (B i)),
-      PolarisedAbelianScheme.IsPullback (algebraMap S (B i)) u₀ v →
-      PolarisedAbelianScheme.IsPullback (algebraMap S (B i)) u₀' v' →
-      PolarisedAbelianScheme.Iso v v') →
-      PolarisedAbelianScheme.Iso u₀ u₀'))
-    (hEFF : ∀ {g d n : ℕ} (hn : 3 ≤ n) {S : Type} [CommRing S] (hn' : IsUnit ((n : ℕ) : S))
-      (S' : Type) [CommRing S'] [Algebra S S'] [Module.FaithfullyFlat S S']
-      (u' : PolarisedAbelianScheme g d n S')
-      (hdesc : ∀ (v₁ v₂ : PolarisedAbelianScheme g d n (S' ⊗[S] S')),
-      PolarisedAbelianScheme.IsPullback
-      (Algebra.TensorProduct.includeLeft : S' →ₐ[S] S' ⊗[S] S').toRingHom u' v₁ →
-      PolarisedAbelianScheme.IsPullback
-      (Algebra.TensorProduct.includeRight : S' →ₐ[S] S' ⊗[S] S').toRingHom u' v₂ →
-      PolarisedAbelianScheme.Iso v₁ v₂),
-      (∃ u : PolarisedAbelianScheme g d n S, ∀ v : PolarisedAbelianScheme g d n S',
-      PolarisedAbelianScheme.IsPullback (algebraMap S S') u v → PolarisedAbelianScheme.Iso v u') ∧
-      (∀ (u₁ u₂ : PolarisedAbelianScheme g d n S) (v₁ v₂ : PolarisedAbelianScheme g d n S'),
-      PolarisedAbelianScheme.IsPullback (algebraMap S S') u₁ v₁ →
-      PolarisedAbelianScheme.IsPullback (algebraMap S S') u₂ v₂ →
-      PolarisedAbelianScheme.Iso v₁ v₂ → PolarisedAbelianScheme.Iso u₁ u₂))
-    (hBC : ∀ {S S' : Type} [CommRing S] [CommRing S'] (φ : S →+* S') (u : PolarisedAbelianScheme g (N + 1) n S),
-      ∃ u' : PolarisedAbelianScheme g (N + 1) n S', PolarisedAbelianScheme.IsPullback φ u u')
-    (Θ : ∀ (S : Type) [CommRing S], FramedPolarisedAbelianScheme g N n S → Prop)
-    (hΘQ : ∀ (S : Type) [CommRing S] (_s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (X : FramedPolarisedAbelianScheme g N n S), Θ S X → Q S X.toPolarisedAbelianScheme)
-    (hΘiso : ∀ (S : Type) [CommRing S] (X X' : FramedPolarisedAbelianScheme g N n S),
-      FramedPolarisedAbelianScheme.Iso X X' → Θ S X → Θ S X')
-    (hΘbc : ∀ (S S' : Type) [CommRing S] [CommRing S'] (_s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪)) (φ : S →+* S')
-      (X : FramedPolarisedAbelianScheme g N n S) (X' : FramedPolarisedAbelianScheme g N n S'),
-      FramedPolarisedAbelianScheme.IsPullback φ X X' → Θ S X → Θ S' X')
-    (hΘBC : ∀ {S S' : Type} [CommRing S] [CommRing S'] (φ : S →+* S') (X : FramedPolarisedAbelianScheme g N n S),
-      ∃ X' : FramedPolarisedAbelianScheme g N n S', FramedPolarisedAbelianScheme.IsPullback φ X X')
-    (HΘ : Scheme.{0}) (πΘ : HΘ ⟶ Spec (CommRingCat.of 𝒪))
-    (ptΘ : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (X : FramedPolarisedAbelianScheme g N n S), Θ S X → SchemeHomOver s πΘ)
-    (hpt_iso : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (X X' : FramedPolarisedAbelianScheme g N n S) (hX : Θ S X) (hX' : Θ S X'),
-      FramedPolarisedAbelianScheme.Iso X X' → ptΘ S s X hX = ptΘ S s X' hX')
-    (hpt_pullback : ∀ (S S' : Type) [CommRing S] [CommRing S'] (φ : S →+* S')
-      (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪)) (s' : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of 𝒪)),
-      Spec.map (CommRingCat.ofHom φ) ≫ s = s' →
-      ∀ (X : FramedPolarisedAbelianScheme g N n S) (X' : FramedPolarisedAbelianScheme g N n S') (hX : Θ S X) (hX' : Θ S' X'),
-      FramedPolarisedAbelianScheme.IsPullback φ X X' →
-      (ptΘ S' s' X' hX').1 = Spec.map (CommRingCat.ofHom φ) ≫ (ptΘ S s X hX).1)
-    (hpt_surjective : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪)) (x : SchemeHomOver s πΘ),
-      ∃ (X : FramedPolarisedAbelianScheme g N n S) (hX : Θ S X), ptΘ S s X hX = x)
-    (hpt_injective : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (X X' : FramedPolarisedAbelianScheme g N n S) (hX : Θ S X) (hX' : Θ S X'), ptΘ S s X hX = ptΘ S s X' hX' →
-      FramedPolarisedAbelianScheme.Iso X X')
-    (hsep : IsSeparated πΘ) (hqc : QuasiCompact πΘ) (hfp : LocallyOfFinitePresentation πΘ)
-    (hAF : ∀ F : Finset HΘ, ∃ U : HΘ.Opens, IsAffineOpen U ∧ ∀ x ∈ F, x ∈ U)
-    (Γ : Type) [Group Γ] [Finite Γ] (ρ : Γ →* Aut HΘ) (hρ : ∀ γ : Γ, (ρ γ).hom ≫ πΘ = πΘ)
-    (act : ∀ (S : Type) [CommRing S], (Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪)) →
-      Γ → FramedPolarisedAbelianScheme g N n S → FramedPolarisedAbelianScheme g N n S)
-    (hactΘ : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (γ : Γ) (X : FramedPolarisedAbelianScheme g N n S), Θ S X → Θ S (act S s γ X))
-    (hact_val : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (γ : Γ) (X : FramedPolarisedAbelianScheme g N n S),
-      (act S s γ X).toPolarisedAbelianScheme = X.toPolarisedAbelianScheme)
-    (hact_pt : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (γ : Γ) (X : FramedPolarisedAbelianScheme g N n S) (hX : Θ S X),
-      (ptΘ S s (act S s γ X) (hactΘ S s γ X hX)).1 = (ptΘ S s X hX).1 ≫ (ρ γ).hom)
-
-    (hfree : ∀ (S : Type) [CommRing S] [Nontrivial S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪)) (γ : Γ)
-      (X : FramedPolarisedAbelianScheme g N n S), Θ S X → FramedPolarisedAbelianScheme.Iso (act S s γ X) X → γ = 1)
-
-    (htrans : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (X X' : FramedPolarisedAbelianScheme g N n S), Θ S X → Θ S X' →
-      PolarisedAbelianScheme.Iso X.toPolarisedAbelianScheme X'.toPolarisedAbelianScheme →
-      ∃ (m : ℕ) (r : Fin m → S), Ideal.span (Set.range r) = ⊤ ∧ ∀ (j : Fin m)
-        (Y Y' : FramedPolarisedAbelianScheme g N n (Localization.Away (r j))),
-        FramedPolarisedAbelianScheme.IsPullback (algebraMap S (Localization.Away (r j))) X Y →
-        FramedPolarisedAbelianScheme.IsPullback (algebraMap S (Localization.Away (r j))) X' Y' →
-        ∃ γ : Γ, FramedPolarisedAbelianScheme.Iso
-          (act (Localization.Away (r j)) (Spec.map (CommRingCat.ofHom (algebraMap S (Localization.Away (r j)))) ≫ s) γ Y) Y')
-
-    (hsurj : ∀ (S : Type) [CommRing S] (_s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (u : PolarisedAbelianScheme g (N + 1) n S), Q S u →
-      ∃ (S' : Type) (_ : CommRing S') (_ : Algebra S S'), Module.FaithfullyFlat S S' ∧
-        ∃ X' : FramedPolarisedAbelianScheme g N n S', Θ S' X' ∧
-          PolarisedAbelianScheme.IsPullback (algebraMap S S') u X'.toPolarisedAbelianScheme)
-
-    (M : Scheme.{0}) (πM : M ⟶ Spec (CommRingCat.of 𝒪)) (q : HΘ ⟶ M)
-    (hq : ∀ γ : Γ, (ρ γ).hom ≫ q = q) (hqπ : q ≫ πM = πΘ)
-    (horbit : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (X₁ X₂ : FramedPolarisedAbelianScheme g N n S) (h₁ : Θ S X₁) (h₂ : Θ S X₂),
-      PolarisedAbelianScheme.Iso X₁.toPolarisedAbelianScheme X₂.toPolarisedAbelianScheme →
-      (ptΘ S s X₁ h₁).1 ≫ q = (ptΘ S s X₂ h₂).1 ≫ q) :
-    ∃ (pt : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪)),
-        PolarisedAbelianScheme.Satisfying g (N + 1) n Q S → SchemeHomOver s πM),
-      (∀ (S S' : Type) [CommRing S] [CommRing S'] (φ : S →+* S')
-        (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪)) (s' : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of 𝒪)),
-        Spec.map (CommRingCat.ofHom φ) ≫ s = s' →
-        ∀ (U : PolarisedAbelianScheme.Satisfying g (N + 1) n Q S) (X' : FramedPolarisedAbelianScheme g N n S') (hX' : Θ S' X'),
-        PolarisedAbelianScheme.IsPullback φ U.val X'.toPolarisedAbelianScheme →
-        (ptΘ S' s' X' hX').1 ≫ q = Spec.map (CommRingCat.ofHom φ) ≫ (pt S s U).1) ∧
-      (∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-        (U U' : PolarisedAbelianScheme.Satisfying g (N + 1) n Q S),
-        PolarisedAbelianScheme.Satisfying.Iso U U' → pt S s U = pt S s U') ∧
-      (∀ (S S' : Type) [CommRing S] [CommRing S'] (φ : S →+* S')
-        (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪)) (s' : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of 𝒪)),
-        Spec.map (CommRingCat.ofHom φ) ≫ s = s' →
-        ∀ (U : PolarisedAbelianScheme.Satisfying g (N + 1) n Q S) (U' : PolarisedAbelianScheme.Satisfying g (N + 1) n Q S'),
-        PolarisedAbelianScheme.Satisfying.IsPullback φ U U' →
-        (pt S' s' U').1 = Spec.map (CommRingCat.ofHom φ) ≫ (pt S s U).1) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_Satisfying_exists_pt_comp_eq_of_finite_free_transitive.solution
-end
-section
-
 namespace FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_Satisfying_iso_of_pt_eq_of_finite_free_transitive
 
 set_option autoImplicit false
@@ -1575,37 +1097,7 @@ set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open scoped TensorProduct
 
-namespace FreeQuotientInjectivity
-
-theorem iso_toPolarisedAbelianScheme {g N n : ℕ} {S : Type} [CommRing S] {X X' : FramedPolarisedAbelianScheme g N n S}
-    (h : FramedPolarisedAbelianScheme.Iso X X') :
-    PolarisedAbelianScheme.Iso X.toPolarisedAbelianScheme X'.toPolarisedAbelianScheme := by
-  obtain ⟨e, he, -, hhom, hP, hloc⟩ := h
-  exact ⟨e, he, hhom, hP, hloc⟩
-
-theorem isPullback_toPolarisedAbelianScheme₂ {g N n : ℕ} {S S' : Type} [CommRing S] [CommRing S'] {φ : S →+* S'}
-    {X : FramedPolarisedAbelianScheme g N n S} {X' : FramedPolarisedAbelianScheme g N n S'}
-    (h : FramedPolarisedAbelianScheme.IsPullback φ X X') :
-    PolarisedAbelianScheme.IsPullback φ X.toPolarisedAbelianScheme X'.toPolarisedAbelianScheme := by
-  obtain ⟨gA, hg, hhom, hP, polarization_condition, -⟩ := h
-  exact ⟨gA, hg, hhom, hP, polarization_condition⟩
-
-theorem exists_specMap_away_eq_comp_ι {S : Type} [CommRing S] (U : (Spec (CommRingCat.of S)).Opens) (g : S)
-    (hg : (PrimeSpectrum.basicOpen g : Set (PrimeSpectrum S)) ⊆ (U : Set (Spec (CommRingCat.of S)))) :
-    ∃ k : Spec (CommRingCat.of (Localization.Away g)) ⟶ U,
-      k ≫ U.ι = Spec.map (CommRingCat.ofHom (algebraMap S (Localization.Away g))) := by
-  refine ⟨IsOpenImmersion.lift U.ι (Spec.map (CommRingCat.ofHom (algebraMap S (Localization.Away g)))) ?_,
-    IsOpenImmersion.lift_fac _ _ _⟩
-  rw [Scheme.Opens.range_ι]
-  rintro x ⟨y, rfl⟩
-  apply hg
-  have : (Spec.map (CommRingCat.ofHom (algebraMap S (Localization.Away g)))).base y ∈
-      Set.range (PrimeSpectrum.comap (algebraMap S (Localization.Away g))) := ⟨y, rfl⟩
-  rwa [PrimeSpectrum.localization_away_comap_range (Localization.Away g) g] at this
-
-end FreeQuotientInjectivity
-
-theorem solution
+theorem _root_.AlgebraicGeometry.PolarisedAbelianScheme.Satisfying.iso_of_pt_eq_of_finite_free_transitive
     (g N n : ℕ) (hn : 3 ≤ n) (𝒪 : Type) [CommRing 𝒪] (hn' : IsUnit ((n : ℕ) : 𝒪))
     (Q : ∀ (S : Type) [CommRing S], PolarisedAbelianScheme g (N + 1) n S → Prop)
 
@@ -1754,7 +1246,7 @@ theorem solution
 
   have hP1 : PolarisedAbelianScheme.IsPullback (algebraMap S S₂) U.val X₁'.toPolarisedAbelianScheme := by
     rw [halg]
-    exact AlgebraicGeometry.PolarisedAbelianScheme.IsPullback.trans _ _ _ _ _ hpb₁ (FreeQuotientInjectivity.isPullback_toPolarisedAbelianScheme₂ hX₁')
+    exact AlgebraicGeometry.PolarisedAbelianScheme.IsPullback.trans _ _ _ _ _ hpb₁ (FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_Satisfying_exists_pt_eq_of_finite_free_transitive.FreeQuotientPointLifting.isPullback_toPolarisedAbelianScheme₂ hX₁')
   have hP2 : PolarisedAbelianScheme.IsPullback (algebraMap S S₂) U'.val X₂.toPolarisedAbelianScheme := by
     rw [halg]
     exact AlgebraicGeometry.PolarisedAbelianScheme.IsPullback.trans _ _ _ _ _ hu₂ hpb₂
@@ -1769,7 +1261,7 @@ theorem solution
     obtain ⟨γ, Uo, h𝔭, hUo⟩ := hqloc _ _ ht 𝔭
     obtain ⟨_, ⟨r, rfl⟩, hr𝔭, hrU⟩ :=
       PrimeSpectrum.isTopologicalBasis_basic_opens.exists_subset_of_mem_open h𝔭 Uo.isOpen
-    obtain ⟨k, hk⟩ := FreeQuotientInjectivity.exists_specMap_away_eq_comp_ι Uo r hrU
+    obtain ⟨k, hk⟩ := FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_Satisfying_exists_pt_eq_of_finite_free_transitive.FreeQuotientPointLifting.exists_specMap_away_eq_comp_ι Uo r hrU
     refine ⟨r, hr𝔭, γ, ?_⟩
     rw [← hk, Category.assoc, hUo, Category.assoc]
   obtain ⟨m, r, hr, hγ⟩ := Ideal.exists_finset_span_eq_top_of_forall_prime_exists_not_mem _ hcov
@@ -1795,12 +1287,12 @@ theorem solution
     have hisoF := hpt_injective B sB _ _ _ _ hpteq
     have hisoY : PolarisedAbelianScheme.Iso Y₁.toPolarisedAbelianScheme Y₂.toPolarisedAbelianScheme := by
       rw [← hact_val B sB γ Y₁]
-      exact FreeQuotientInjectivity.iso_toPolarisedAbelianScheme hisoF
+      exact FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_Satisfying_exists_pt_eq_of_finite_free_transitive.FreeQuotientPointLifting.iso_toPolarisedAbelianScheme hisoF
 
     have h1 : PolarisedAbelianScheme.Iso v Y₁.toPolarisedAbelianScheme :=
-      AlgebraicGeometry.PolarisedAbelianScheme.iso_of_isPullback_of_isPullback _ _ _ _ hv (FreeQuotientInjectivity.isPullback_toPolarisedAbelianScheme₂ hY₁)
+      AlgebraicGeometry.PolarisedAbelianScheme.iso_of_isPullback_of_isPullback _ _ _ _ hv (FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_Satisfying_exists_pt_eq_of_finite_free_transitive.FreeQuotientPointLifting.isPullback_toPolarisedAbelianScheme₂ hY₁)
     have h3 : PolarisedAbelianScheme.Iso Y₂.toPolarisedAbelianScheme v' :=
-      AlgebraicGeometry.PolarisedAbelianScheme.iso_of_isPullback_of_isPullback _ _ _ _ (FreeQuotientInjectivity.isPullback_toPolarisedAbelianScheme₂ hY₂) hv'
+      AlgebraicGeometry.PolarisedAbelianScheme.iso_of_isPullback_of_isPullback _ _ _ _ (FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_Satisfying_exists_pt_eq_of_finite_free_transitive.FreeQuotientPointLifting.isPullback_toPolarisedAbelianScheme₂ hY₂) hv'
     have T := (AlgebraicGeometry.PolarisedAbelianScheme.Iso.refl_symm_trans (g := g) (d := N + 1) (n := n) (S := B)).2.2
     exact T _ _ _ (T _ _ _ h1 hisoY) h3
 
@@ -1828,136 +1320,6 @@ end S_AlgebraicGeometry_PolarisedAbelianScheme_Satisfying_iso_of_pt_eq_of_finite
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-open scoped TensorProduct
-
-theorem AlgebraicGeometry.PolarisedAbelianScheme.Satisfying.iso_of_pt_eq_of_finite_free_transitive
-    (g N n : ℕ) (hn : 3 ≤ n) (𝒪 : Type) [CommRing 𝒪] (hn' : IsUnit ((n : ℕ) : 𝒪))
-    (Q : ∀ (S : Type) [CommRing S], PolarisedAbelianScheme g (N + 1) n S → Prop)
-
-    (property_baseChange : ∀ (S S' : Type) [CommRing S] [CommRing S'] (φ : S →+* S')
-      (u : PolarisedAbelianScheme g (N + 1) n S) (u' : PolarisedAbelianScheme g (N + 1) n S'),
-      PolarisedAbelianScheme.IsPullback φ u u' → Q S u → Q S' u')
-    (hQdesc : ∀ (S S' : Type) [CommRing S] [CommRing S'] [Algebra S S'] [Module.FaithfullyFlat S S'] [Algebra.Etale S S']
-      (u : PolarisedAbelianScheme g (N + 1) n S) (u' : PolarisedAbelianScheme g (N + 1) n S'),
-      PolarisedAbelianScheme.IsPullback (algebraMap S S') u u' → Q S' u' → Q S u)
-    (hyp285 : ∀ {g d n : ℕ} (hn : 3 ≤ n) {S : Type} [CommRing S] (hn' : IsUnit ((n : ℕ) : S))
-      {k : ℕ} (r : Fin k → S) (hr : Ideal.span (Set.range r) = ⊤)
-      (B : Fin k → Type) [∀ i, CommRing (B i)] [∀ i, Algebra S (B i)] [∀ i, IsLocalization.Away (r i) (B i)],
-      (∀ (u : ∀ i, PolarisedAbelianScheme g d n (B i)),
-      (∀ (i j : Fin k) (C : Type) [CommRing C] [Algebra S C] [IsLocalization.Away (r i * r j) C]
-      (ρ₁ : B i →ₐ[S] C) (ρ₂ : B j →ₐ[S] C) (v₁ v₂ : PolarisedAbelianScheme g d n C),
-      PolarisedAbelianScheme.IsPullback ρ₁.toRingHom (u i) v₁ →
-      PolarisedAbelianScheme.IsPullback ρ₂.toRingHom (u j) v₂ →
-      PolarisedAbelianScheme.Iso v₁ v₂) →
-      ∃ u₀ : PolarisedAbelianScheme g d n S, ∀ (i : Fin k) (v : PolarisedAbelianScheme g d n (B i)),
-      PolarisedAbelianScheme.IsPullback (algebraMap S (B i)) u₀ v → PolarisedAbelianScheme.Iso v (u i)) ∧
-      (∀ (u₀ u₀' : PolarisedAbelianScheme g d n S),
-      (∀ (i : Fin k) (v v' : PolarisedAbelianScheme g d n (B i)),
-      PolarisedAbelianScheme.IsPullback (algebraMap S (B i)) u₀ v →
-      PolarisedAbelianScheme.IsPullback (algebraMap S (B i)) u₀' v' →
-      PolarisedAbelianScheme.Iso v v') →
-      PolarisedAbelianScheme.Iso u₀ u₀'))
-    (hEFF : ∀ {g d n : ℕ} (hn : 3 ≤ n) {S : Type} [CommRing S] (hn' : IsUnit ((n : ℕ) : S))
-      (S' : Type) [CommRing S'] [Algebra S S'] [Module.FaithfullyFlat S S']
-      (u' : PolarisedAbelianScheme g d n S')
-      (hdesc : ∀ (v₁ v₂ : PolarisedAbelianScheme g d n (S' ⊗[S] S')),
-      PolarisedAbelianScheme.IsPullback
-      (Algebra.TensorProduct.includeLeft : S' →ₐ[S] S' ⊗[S] S').toRingHom u' v₁ →
-      PolarisedAbelianScheme.IsPullback
-      (Algebra.TensorProduct.includeRight : S' →ₐ[S] S' ⊗[S] S').toRingHom u' v₂ →
-      PolarisedAbelianScheme.Iso v₁ v₂),
-      (∃ u : PolarisedAbelianScheme g d n S, ∀ v : PolarisedAbelianScheme g d n S',
-      PolarisedAbelianScheme.IsPullback (algebraMap S S') u v → PolarisedAbelianScheme.Iso v u') ∧
-      (∀ (u₁ u₂ : PolarisedAbelianScheme g d n S) (v₁ v₂ : PolarisedAbelianScheme g d n S'),
-      PolarisedAbelianScheme.IsPullback (algebraMap S S') u₁ v₁ →
-      PolarisedAbelianScheme.IsPullback (algebraMap S S') u₂ v₂ →
-      PolarisedAbelianScheme.Iso v₁ v₂ → PolarisedAbelianScheme.Iso u₁ u₂))
-    (hBC : ∀ {S S' : Type} [CommRing S] [CommRing S'] (φ : S →+* S') (u : PolarisedAbelianScheme g (N + 1) n S),
-      ∃ u' : PolarisedAbelianScheme g (N + 1) n S', PolarisedAbelianScheme.IsPullback φ u u')
-    (Θ : ∀ (S : Type) [CommRing S], FramedPolarisedAbelianScheme g N n S → Prop)
-    (hΘQ : ∀ (S : Type) [CommRing S] (_s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (X : FramedPolarisedAbelianScheme g N n S), Θ S X → Q S X.toPolarisedAbelianScheme)
-    (hΘiso : ∀ (S : Type) [CommRing S] (X X' : FramedPolarisedAbelianScheme g N n S),
-      FramedPolarisedAbelianScheme.Iso X X' → Θ S X → Θ S X')
-    (hΘbc : ∀ (S S' : Type) [CommRing S] [CommRing S'] (_s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪)) (φ : S →+* S')
-      (X : FramedPolarisedAbelianScheme g N n S) (X' : FramedPolarisedAbelianScheme g N n S'),
-      FramedPolarisedAbelianScheme.IsPullback φ X X' → Θ S X → Θ S' X')
-    (hΘBC : ∀ {S S' : Type} [CommRing S] [CommRing S'] (φ : S →+* S') (X : FramedPolarisedAbelianScheme g N n S),
-      ∃ X' : FramedPolarisedAbelianScheme g N n S', FramedPolarisedAbelianScheme.IsPullback φ X X')
-    (HΘ : Scheme.{0}) (πΘ : HΘ ⟶ Spec (CommRingCat.of 𝒪))
-    (ptΘ : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (X : FramedPolarisedAbelianScheme g N n S), Θ S X → SchemeHomOver s πΘ)
-    (hpt_iso : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (X X' : FramedPolarisedAbelianScheme g N n S) (hX : Θ S X) (hX' : Θ S X'),
-      FramedPolarisedAbelianScheme.Iso X X' → ptΘ S s X hX = ptΘ S s X' hX')
-    (hpt_pullback : ∀ (S S' : Type) [CommRing S] [CommRing S'] (φ : S →+* S')
-      (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪)) (s' : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of 𝒪)),
-      Spec.map (CommRingCat.ofHom φ) ≫ s = s' →
-      ∀ (X : FramedPolarisedAbelianScheme g N n S) (X' : FramedPolarisedAbelianScheme g N n S') (hX : Θ S X) (hX' : Θ S' X'),
-      FramedPolarisedAbelianScheme.IsPullback φ X X' →
-      (ptΘ S' s' X' hX').1 = Spec.map (CommRingCat.ofHom φ) ≫ (ptΘ S s X hX).1)
-    (hpt_surjective : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪)) (x : SchemeHomOver s πΘ),
-      ∃ (X : FramedPolarisedAbelianScheme g N n S) (hX : Θ S X), ptΘ S s X hX = x)
-    (hpt_injective : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (X X' : FramedPolarisedAbelianScheme g N n S) (hX : Θ S X) (hX' : Θ S X'), ptΘ S s X hX = ptΘ S s X' hX' →
-      FramedPolarisedAbelianScheme.Iso X X')
-    (hsep : IsSeparated πΘ) (hqc : QuasiCompact πΘ) (hfp : LocallyOfFinitePresentation πΘ)
-    (hAF : ∀ F : Finset HΘ, ∃ U : HΘ.Opens, IsAffineOpen U ∧ ∀ x ∈ F, x ∈ U)
-    (Γ : Type) [Group Γ] [Finite Γ] (ρ : Γ →* Aut HΘ) (hρ : ∀ γ : Γ, (ρ γ).hom ≫ πΘ = πΘ)
-    (act : ∀ (S : Type) [CommRing S], (Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪)) →
-      Γ → FramedPolarisedAbelianScheme g N n S → FramedPolarisedAbelianScheme g N n S)
-    (hactΘ : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (γ : Γ) (X : FramedPolarisedAbelianScheme g N n S), Θ S X → Θ S (act S s γ X))
-    (hact_val : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (γ : Γ) (X : FramedPolarisedAbelianScheme g N n S),
-      (act S s γ X).toPolarisedAbelianScheme = X.toPolarisedAbelianScheme)
-    (hact_pt : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (γ : Γ) (X : FramedPolarisedAbelianScheme g N n S) (hX : Θ S X),
-      (ptΘ S s (act S s γ X) (hactΘ S s γ X hX)).1 = (ptΘ S s X hX).1 ≫ (ρ γ).hom)
-
-    (hfree : ∀ (S : Type) [CommRing S] [Nontrivial S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪)) (γ : Γ)
-      (X : FramedPolarisedAbelianScheme g N n S), Θ S X → FramedPolarisedAbelianScheme.Iso (act S s γ X) X → γ = 1)
-
-    (htrans : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (X X' : FramedPolarisedAbelianScheme g N n S), Θ S X → Θ S X' →
-      PolarisedAbelianScheme.Iso X.toPolarisedAbelianScheme X'.toPolarisedAbelianScheme →
-      ∃ (m : ℕ) (r : Fin m → S), Ideal.span (Set.range r) = ⊤ ∧ ∀ (j : Fin m)
-        (Y Y' : FramedPolarisedAbelianScheme g N n (Localization.Away (r j))),
-        FramedPolarisedAbelianScheme.IsPullback (algebraMap S (Localization.Away (r j))) X Y →
-        FramedPolarisedAbelianScheme.IsPullback (algebraMap S (Localization.Away (r j))) X' Y' →
-        ∃ γ : Γ, FramedPolarisedAbelianScheme.Iso
-          (act (Localization.Away (r j)) (Spec.map (CommRingCat.ofHom (algebraMap S (Localization.Away (r j)))) ≫ s) γ Y) Y')
-
-    (hsurj : ∀ (S : Type) [CommRing S] (_s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (u : PolarisedAbelianScheme g (N + 1) n S), Q S u →
-      ∃ (S' : Type) (_ : CommRing S') (_ : Algebra S S'), Module.FaithfullyFlat S S' ∧
-        ∃ X' : FramedPolarisedAbelianScheme g N n S', Θ S' X' ∧
-          PolarisedAbelianScheme.IsPullback (algebraMap S S') u X'.toPolarisedAbelianScheme)
-
-    (M : Scheme.{0}) (πM : M ⟶ Spec (CommRingCat.of 𝒪)) (q : HΘ ⟶ M)
-    (hq : ∀ γ : Γ, (ρ γ).hom ≫ q = q) (hqπ : q ≫ πM = πΘ)
-
-    (hqfin : IsFinite q) (hqflat : Flat q) (hqet : Etale q) (hqsurj : Function.Surjective q.base)
-    (hqloc : ∀ {T : Scheme.{0}} (t₁ t₂ : T ⟶ HΘ), t₁ ≫ q = t₂ ≫ q →
-      ∀ p : T, ∃ (γ : Γ) (U : T.Opens), p ∈ U ∧ U.ι ≫ t₂ = U.ι ≫ t₁ ≫ (ρ γ).hom)
-    (hquniq : ∀ {T : Scheme.{0}} (t : T ⟶ HΘ) (γ : Γ), Nonempty T → t ≫ (ρ γ).hom = t → γ = 1)
-    (pt : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪)),
-      PolarisedAbelianScheme.Satisfying g (N + 1) n Q S → SchemeHomOver s πM)
-    (hpt : (∀ (S S' : Type) [CommRing S] [CommRing S'] (φ : S →+* S')
-        (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪)) (s' : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of 𝒪)),
-        Spec.map (CommRingCat.ofHom φ) ≫ s = s' →
-        ∀ (U : PolarisedAbelianScheme.Satisfying g (N + 1) n Q S) (X' : FramedPolarisedAbelianScheme g N n S') (hX' : Θ S' X'),
-        PolarisedAbelianScheme.IsPullback φ U.val X'.toPolarisedAbelianScheme →
-        (ptΘ S' s' X' hX').1 ≫ q = Spec.map (CommRingCat.ofHom φ) ≫ (pt S s U).1)) :
-    ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (U U' : PolarisedAbelianScheme.Satisfying g (N + 1) n Q S), pt S s U = pt S s U' →
-      PolarisedAbelianScheme.Satisfying.Iso U U' := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_Satisfying_iso_of_pt_eq_of_finite_free_transitive.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_Satisfying_exists_isFineModuli_of_isFineModuli_framed_of_finite_free_transitive_of_three_le
 attribute [-instance] PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_pullback_oplax_tensorator PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add PresheafOfModules.freeεIso_hom_app PresheafOfModules.freeμIso_hom_app GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChange_inv GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.baseChange_mul GoodReductionJacobian.RelativeGroupLaw.baseChange_one NeronModelInfra.schemeHomOverComp_id_left NeronModelInfra.schemeHomOverComp_id_right NeronModelInfra.schemeHomOverId_coe NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_apply NeronModelInfra.schemeHomOverComp_coe NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst NeronSpecialFibreInfra.neronEndRestrictEquiv_apply NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst_assoc NeronSpecialFibreInfra.specClosedFibreInclusion_eq NeronSpecialFibreInfra.homOverId_coe NeronSpecialFibreInfra.homOverComp_coe NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd_assoc GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one
@@ -1968,7 +1330,7 @@ set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open scoped TensorProduct
 
-theorem solution
+theorem _root_.AlgebraicGeometry.PolarisedAbelianScheme.Satisfying.exists_isFineModuli_of_isFineModuli_framed_of_finite_free_transitive_of_three_le
     (g N n : ℕ) (hn : 3 ≤ n) (𝒪 : Type) [CommRing 𝒪] (hn' : IsUnit ((n : ℕ) : 𝒪))
     (Q : ∀ (S : Type) [CommRing S], PolarisedAbelianScheme g (N + 1) n S → Prop)
 
@@ -2114,133 +1476,4 @@ theorem solution
     hqπ, hqfin, hqflat, hqsurj, hqfib, hqinj, hqrange, hqdesc⟩
 end S_AlgebraicGeometry_PolarisedAbelianScheme_Satisfying_exists_isFineModuli_of_isFineModuli_framed_of_finite_free_transitive_of_three_le
 end FermatProofs
-end
-section
-attribute [-instance] AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal
-attribute [-instance] PresheafOfModules.PullbackMonoidal.isIso_pullback_oplax_tensorator PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback
-attribute [-simp] AlgebraicGeometry.OModulePresheaf.Hom.mk.injEq AlgebraicGeometry.OModulePresheaf.Hom.id_app AlgebraicGeometry.OModulePresheaf.AffHom.appSections_apply AlgebraicGeometry.OModulePresheaf.AffHom.comp_app AlgebraicGeometry.OModulePresheaf.AffSES.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.AffHom.kerMap_coe AlgebraicGeometry.OModulePresheaf.AffHom.id_app AlgebraicGeometry.OModulePresheaf.Hom.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.Hom.toAffHom_app AlgebraicGeometry.OModulePresheaf.SES.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.AffHom.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.Hom.comp_app AlgebraicGeometry.OModulePresheaf.SES.mk.injEq AlgebraicGeometry.OModulePresheaf.AffHom.mk.injEq AlgebraicGeometry.OModulePresheaf.Hom.appSections_apply AlgebraicGeometry.OModulePresheaf.AffSES.mk.injEq AlgebraicGeometry.Scheme.OrderedAffineCover.mk.injEq AlgebraicGeometry.OModulePresheaf.mk.sizeOf_spec AlgebraicGeometry.Scheme.OrderedAffineCover.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.mk.injEq AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.injEq AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.sizeOf_spec AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U1 AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U0 TwoChartCech.Sections.mk.injEq TwoChartCech.Cover.mk.injEq TwoChartCech.GrothendieckComplex.mk.injEq TwoChartCech.Sections.mk.sizeOf_spec TwoChartCech.Cover.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r0_apply TwoChartCech.GrothendieckComplex.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r1_apply CoherentBaseChange.TwoTermComplex.mk.sizeOf_spec CoherentBaseChange.TwoTermComplex.mk.injEq AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add PresheafOfModules.freeεIso_hom_app PresheafOfModules.freeμIso_hom_app
-attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChange_inv GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.baseChange_mul GoodReductionJacobian.RelativeGroupLaw.baseChange_one NeronModelInfra.schemeHomOverComp_id_left NeronModelInfra.schemeHomOverComp_id_right NeronModelInfra.schemeHomOverId_coe NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_apply NeronModelInfra.schemeHomOverComp_coe NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst NeronSpecialFibreInfra.neronEndRestrictEquiv_apply NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst_assoc NeronSpecialFibreInfra.specClosedFibreInclusion_eq NeronSpecialFibreInfra.homOverId_coe NeronSpecialFibreInfra.homOverComp_coe NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd_assoc GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_coe AlgebraicGeometry.schemeFibreEndo_snd AlgebraicGeometry.schemeFibreEndo_fst RegularLocalRingQuotientAscent.dualNumberFst_apply
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-open scoped TensorProduct
-
-theorem AlgebraicGeometry.PolarisedAbelianScheme.Satisfying.exists_isFineModuli_of_isFineModuli_framed_of_finite_free_transitive_of_three_le
-    (g N n : ℕ) (hn : 3 ≤ n) (𝒪 : Type) [CommRing 𝒪] (hn' : IsUnit ((n : ℕ) : 𝒪))
-    (Q : ∀ (S : Type) [CommRing S], PolarisedAbelianScheme g (N + 1) n S → Prop)
-
-    (property_baseChange : ∀ (S S' : Type) [CommRing S] [CommRing S'] (φ : S →+* S')
-      (u : PolarisedAbelianScheme g (N + 1) n S) (u' : PolarisedAbelianScheme g (N + 1) n S'),
-      PolarisedAbelianScheme.IsPullback φ u u' → Q S u → Q S' u')
-    (hQdesc : ∀ (S S' : Type) [CommRing S] [CommRing S'] [Algebra S S'] [Module.FaithfullyFlat S S'] [Algebra.Etale S S']
-      (u : PolarisedAbelianScheme g (N + 1) n S) (u' : PolarisedAbelianScheme g (N + 1) n S'),
-      PolarisedAbelianScheme.IsPullback (algebraMap S S') u u' → Q S' u' → Q S u)
-    (hyp285 : ∀ {g d n : ℕ} (hn : 3 ≤ n) {S : Type} [CommRing S] (hn' : IsUnit ((n : ℕ) : S))
-      {k : ℕ} (r : Fin k → S) (hr : Ideal.span (Set.range r) = ⊤)
-      (B : Fin k → Type) [∀ i, CommRing (B i)] [∀ i, Algebra S (B i)] [∀ i, IsLocalization.Away (r i) (B i)],
-      (∀ (u : ∀ i, PolarisedAbelianScheme g d n (B i)),
-      (∀ (i j : Fin k) (C : Type) [CommRing C] [Algebra S C] [IsLocalization.Away (r i * r j) C]
-      (ρ₁ : B i →ₐ[S] C) (ρ₂ : B j →ₐ[S] C) (v₁ v₂ : PolarisedAbelianScheme g d n C),
-      PolarisedAbelianScheme.IsPullback ρ₁.toRingHom (u i) v₁ →
-      PolarisedAbelianScheme.IsPullback ρ₂.toRingHom (u j) v₂ →
-      PolarisedAbelianScheme.Iso v₁ v₂) →
-      ∃ u₀ : PolarisedAbelianScheme g d n S, ∀ (i : Fin k) (v : PolarisedAbelianScheme g d n (B i)),
-      PolarisedAbelianScheme.IsPullback (algebraMap S (B i)) u₀ v → PolarisedAbelianScheme.Iso v (u i)) ∧
-      (∀ (u₀ u₀' : PolarisedAbelianScheme g d n S),
-      (∀ (i : Fin k) (v v' : PolarisedAbelianScheme g d n (B i)),
-      PolarisedAbelianScheme.IsPullback (algebraMap S (B i)) u₀ v →
-      PolarisedAbelianScheme.IsPullback (algebraMap S (B i)) u₀' v' →
-      PolarisedAbelianScheme.Iso v v') →
-      PolarisedAbelianScheme.Iso u₀ u₀'))
-    (hEFF : ∀ {g d n : ℕ} (hn : 3 ≤ n) {S : Type} [CommRing S] (hn' : IsUnit ((n : ℕ) : S))
-      (S' : Type) [CommRing S'] [Algebra S S'] [Module.FaithfullyFlat S S']
-      (u' : PolarisedAbelianScheme g d n S')
-      (hdesc : ∀ (v₁ v₂ : PolarisedAbelianScheme g d n (S' ⊗[S] S')),
-      PolarisedAbelianScheme.IsPullback
-      (Algebra.TensorProduct.includeLeft : S' →ₐ[S] S' ⊗[S] S').toRingHom u' v₁ →
-      PolarisedAbelianScheme.IsPullback
-      (Algebra.TensorProduct.includeRight : S' →ₐ[S] S' ⊗[S] S').toRingHom u' v₂ →
-      PolarisedAbelianScheme.Iso v₁ v₂),
-      (∃ u : PolarisedAbelianScheme g d n S, ∀ v : PolarisedAbelianScheme g d n S',
-      PolarisedAbelianScheme.IsPullback (algebraMap S S') u v → PolarisedAbelianScheme.Iso v u') ∧
-      (∀ (u₁ u₂ : PolarisedAbelianScheme g d n S) (v₁ v₂ : PolarisedAbelianScheme g d n S'),
-      PolarisedAbelianScheme.IsPullback (algebraMap S S') u₁ v₁ →
-      PolarisedAbelianScheme.IsPullback (algebraMap S S') u₂ v₂ →
-      PolarisedAbelianScheme.Iso v₁ v₂ → PolarisedAbelianScheme.Iso u₁ u₂))
-    (hBC : ∀ {S S' : Type} [CommRing S] [CommRing S'] (φ : S →+* S') (u : PolarisedAbelianScheme g (N + 1) n S),
-      ∃ u' : PolarisedAbelianScheme g (N + 1) n S', PolarisedAbelianScheme.IsPullback φ u u')
-    (Θ : ∀ (S : Type) [CommRing S], FramedPolarisedAbelianScheme g N n S → Prop)
-    (hΘQ : ∀ (S : Type) [CommRing S] (_s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (X : FramedPolarisedAbelianScheme g N n S), Θ S X → Q S X.toPolarisedAbelianScheme)
-    (hΘiso : ∀ (S : Type) [CommRing S] (X X' : FramedPolarisedAbelianScheme g N n S),
-      FramedPolarisedAbelianScheme.Iso X X' → Θ S X → Θ S X')
-    (hΘbc : ∀ (S S' : Type) [CommRing S] [CommRing S'] (_s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪)) (φ : S →+* S')
-      (X : FramedPolarisedAbelianScheme g N n S) (X' : FramedPolarisedAbelianScheme g N n S'),
-      FramedPolarisedAbelianScheme.IsPullback φ X X' → Θ S X → Θ S' X')
-    (hΘBC : ∀ {S S' : Type} [CommRing S] [CommRing S'] (φ : S →+* S') (X : FramedPolarisedAbelianScheme g N n S),
-      ∃ X' : FramedPolarisedAbelianScheme g N n S', FramedPolarisedAbelianScheme.IsPullback φ X X')
-    (HΘ : Scheme.{0}) (πΘ : HΘ ⟶ Spec (CommRingCat.of 𝒪))
-    (ptΘ : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (X : FramedPolarisedAbelianScheme g N n S), Θ S X → SchemeHomOver s πΘ)
-    (hpt_iso : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (X X' : FramedPolarisedAbelianScheme g N n S) (hX : Θ S X) (hX' : Θ S X'),
-      FramedPolarisedAbelianScheme.Iso X X' → ptΘ S s X hX = ptΘ S s X' hX')
-    (hpt_pullback : ∀ (S S' : Type) [CommRing S] [CommRing S'] (φ : S →+* S')
-      (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪)) (s' : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of 𝒪)),
-      Spec.map (CommRingCat.ofHom φ) ≫ s = s' →
-      ∀ (X : FramedPolarisedAbelianScheme g N n S) (X' : FramedPolarisedAbelianScheme g N n S') (hX : Θ S X) (hX' : Θ S' X'),
-      FramedPolarisedAbelianScheme.IsPullback φ X X' →
-      (ptΘ S' s' X' hX').1 = Spec.map (CommRingCat.ofHom φ) ≫ (ptΘ S s X hX).1)
-    (hpt_surjective : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪)) (x : SchemeHomOver s πΘ),
-      ∃ (X : FramedPolarisedAbelianScheme g N n S) (hX : Θ S X), ptΘ S s X hX = x)
-    (hpt_injective : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (X X' : FramedPolarisedAbelianScheme g N n S) (hX : Θ S X) (hX' : Θ S X'), ptΘ S s X hX = ptΘ S s X' hX' →
-      FramedPolarisedAbelianScheme.Iso X X')
-    (hsep : IsSeparated πΘ) (hqc : QuasiCompact πΘ) (hfp : LocallyOfFinitePresentation πΘ)
-    (hAF : ∀ F : Finset HΘ, ∃ U : HΘ.Opens, IsAffineOpen U ∧ ∀ x ∈ F, x ∈ U)
-    (Γ : Type) [Group Γ] [Finite Γ] (ρ : Γ →* Aut HΘ) (hρ : ∀ γ : Γ, (ρ γ).hom ≫ πΘ = πΘ)
-    (act : ∀ (S : Type) [CommRing S], (Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪)) →
-      Γ → FramedPolarisedAbelianScheme g N n S → FramedPolarisedAbelianScheme g N n S)
-    (hactΘ : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (γ : Γ) (X : FramedPolarisedAbelianScheme g N n S), Θ S X → Θ S (act S s γ X))
-    (hact_val : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (γ : Γ) (X : FramedPolarisedAbelianScheme g N n S),
-      (act S s γ X).toPolarisedAbelianScheme = X.toPolarisedAbelianScheme)
-    (hact_pt : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (γ : Γ) (X : FramedPolarisedAbelianScheme g N n S) (hX : Θ S X),
-      (ptΘ S s (act S s γ X) (hactΘ S s γ X hX)).1 = (ptΘ S s X hX).1 ≫ (ρ γ).hom)
-
-    (hfree : ∀ (S : Type) [CommRing S] [Nontrivial S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪)) (γ : Γ)
-      (X : FramedPolarisedAbelianScheme g N n S), Θ S X → FramedPolarisedAbelianScheme.Iso (act S s γ X) X → γ = 1)
-
-    (htrans : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (X X' : FramedPolarisedAbelianScheme g N n S), Θ S X → Θ S X' →
-      PolarisedAbelianScheme.Iso X.toPolarisedAbelianScheme X'.toPolarisedAbelianScheme →
-      ∃ (m : ℕ) (r : Fin m → S), Ideal.span (Set.range r) = ⊤ ∧ ∀ (j : Fin m)
-        (Y Y' : FramedPolarisedAbelianScheme g N n (Localization.Away (r j))),
-        FramedPolarisedAbelianScheme.IsPullback (algebraMap S (Localization.Away (r j))) X Y →
-        FramedPolarisedAbelianScheme.IsPullback (algebraMap S (Localization.Away (r j))) X' Y' →
-        ∃ γ : Γ, FramedPolarisedAbelianScheme.Iso
-          (act (Localization.Away (r j)) (Spec.map (CommRingCat.ofHom (algebraMap S (Localization.Away (r j)))) ≫ s) γ Y) Y')
-
-    (hsurj : ∀ (S : Type) [CommRing S] (_s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪))
-      (u : PolarisedAbelianScheme g (N + 1) n S), Q S u →
-      ∃ (S' : Type) (_ : CommRing S') (_ : Algebra S S'), Module.FaithfullyFlat S S' ∧
-        ∃ X' : FramedPolarisedAbelianScheme g N n S', Θ S' X' ∧
-          PolarisedAbelianScheme.IsPullback (algebraMap S S') u X'.toPolarisedAbelianScheme) :
-    ∃ (M : Scheme.{0}) (πM : M ⟶ Spec (CommRingCat.of 𝒪))
-      (pt : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪)),
-        PolarisedAbelianScheme.Satisfying g (N + 1) n Q S → SchemeHomOver s πM)
-      (q : HΘ ⟶ M) (hq : ∀ γ : Γ, (ρ γ).hom ≫ q = q),
-      (PolarisedAbelianScheme.Satisfying.IsFineModuli g (N + 1) n Q M πM pt ∧
-        IsSeparated πM ∧ QuasiCompact πM ∧ LocallyOfFinitePresentation πM ∧
-        (∀ F : Finset M, ∃ U : M.Opens, IsAffineOpen U ∧ ∀ x ∈ F, x ∈ U)) ∧
-
-      (q ≫ πM = πΘ ∧ IsFinite q ∧ Flat q ∧ Function.Surjective q.base ∧
-        (∀ x x' : HΘ, q.base x = q.base x' ↔ ∃ γ : Γ, (ρ γ).hom.base x = x') ∧
-        (∀ V : M.Opens, Function.Injective (q.app V)) ∧
-        (∀ V : M.Opens, Set.range (q.app V) =
-          {t | ∀ γ : Γ, (ρ γ).hom.appLE (q ⁻¹ᵁ V) (q ⁻¹ᵁ V) (by rw [← Scheme.Hom.comp_preimage, hq γ]) t = t}) ∧
-        (∀ U : HΘ.Opens, IsAffineOpen U → (∀ γ : Γ, (ρ γ).hom ⁻¹ᵁ U = U) → ∃ V : M.Opens, IsAffineOpen V ∧ q ⁻¹ᵁ V = U)) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_Satisfying_exists_isFineModuli_of_isFineModuli_framed_of_finite_free_transitive_of_three_le.solution
 end

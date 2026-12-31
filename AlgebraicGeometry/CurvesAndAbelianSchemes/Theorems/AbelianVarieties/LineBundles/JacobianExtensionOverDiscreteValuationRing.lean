@@ -209,7 +209,7 @@ p2m_open_scoped "AlgebraicGeometry.Scheme.Modules.IsFrameOn" in
 
 private lemma _root_.AlgebraicGeometry.Scheme.Modules.IsFrameOn.unit_smul {M : X.Modules} {U V : X.Opens} {s : Γ(M, U)} (hs : IsFrameOn s V)
     {v : Γ(X, U)} (hv : IsUnit v) : IsFrameOn (v • s) V :=
-  _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_forall_le_forall_exists_notMem_support_zeroSchemeIdeal_tensor_tensorPow.SerreGlobalGeneration.frame_unit_smul hs hv
+  _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_nonempty_iso_of_zeroSchemeIdeal_eq.B1Aux.isFrameOn_smul hs hv
 
 end IsFrameOn
 p2m_export "AlgebraicGeometry.Scheme.Modules" "IsFrameOn.unit_smul"

@@ -56,7 +56,7 @@ private def placeInfty' : Place K (RatFunc K) where
     (Valuation.valuationSubring_isDiscreteValuationRing
       (RatFunc.inftyValuation K)).toIsPrincipalIdealRing
 
-private theorem placeInfty'_ne_ofHeightOneSpectrum (w : HeightOneSpectrum K[X]) :
+theorem placeInfty'_ne_ofHeightOneSpectrum (w : HeightOneSpectrum K[X]) :
     placeInfty' K ≠ Place.ofHeightOneSpectrum w := by
   intro h
   refine RatFunc.adicValuation_not_isEquiv_infty_valuation w

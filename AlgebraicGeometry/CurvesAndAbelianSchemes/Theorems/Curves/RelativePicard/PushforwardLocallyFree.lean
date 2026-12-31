@@ -100,7 +100,7 @@ noncomputable def globalSectionsEquiv (F : X.Modules) :
 
 omit π in
 
-private theorem _root_.Module.Flat.prod_of_flat {R : Type u} [CommRing R] (M N : Type u) [AddCommGroup M] [Module R M]
+theorem _root_.Module.Flat.prod_of_flat {R : Type u} [CommRing R] (M N : Type u) [AddCommGroup M] [Module R M]
     [AddCommGroup N] [Module R N] [Module.Flat R M] [Module.Flat R N] : Module.Flat R (M × N) := by
   rw [Module.Flat.iff_rTensor_preserves_injective_linearMap]
   intro P Q _ _ _ _ f hf

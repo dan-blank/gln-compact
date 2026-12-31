@@ -92,7 +92,7 @@ private def succEquivPNat : ℕ ≃ ℕ+ where
   left_inv n := Nat.natPred_succPNat n
   right_inv n := PNat.succPNat_natPred n
 
-private theorem summable_succ_prod_loc (hC1 : 1 ≤ C)
+theorem summable_succ_prod_loc (hC1 : 1 ≤ C)
     (hh : ∀ m : ℕ, 0 < m → ‖h m‖ ≤ C ^ m) (hrC : ‖r‖ * C < 1) :
     Summable fun p : ℕ × ℕ => h (p.2 + 1) * r ^ ((p.1 + 1) * (p.2 + 1)) := by
   have hsum := summable_pairTerm (r := r) hC1 hh hrC

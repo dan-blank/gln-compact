@@ -16,7 +16,7 @@ p2m_open "AlgebraicCurve.Place"
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 
-private theorem rowMain : ∃ f : F, f ≠ 0 ∧ 0 < v.ord f := by
+theorem rowMain : ∃ f : F, f ≠ 0 ∧ 0 < v.ord f := by
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
   refine ⟨(π : F), ?_, ?_⟩
   · simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero

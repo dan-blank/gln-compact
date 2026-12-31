@@ -8,6 +8,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartier
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.OpenCoverExtensionality
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.IdealPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.Tensor
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.GenericPointNotInSupportMonoidal
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.IdealPullbackMonoidal
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_nonempty_pullback_tensor_pullback_iso_of_trivial_on_open
 
@@ -84,6 +86,7 @@ theorem app_one_eq_map (φ : 𝟙_ X.Modules ⟶ M) (U : X.Opens) :
 
 end ZeroSchemeIdealUnitMultiple
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_genericPoint_notMem_support_zeroSchemeIdeal_monoidalV2.AlgebraicGeometry (Scheme.Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq)
 open ZeroSchemeIdealUnitMultiple in
 theorem solution
     {X : Scheme.{u}} {M : X.Modules} (hM : Scheme.Modules.IsInvertible M)
@@ -340,6 +343,7 @@ theorem coeff_eq_mul_coeff (s s' : 𝟙_ X.Modules ⟶ M) (u : Γ(X, ⊤))
   rw [← Functor.map_comp]
   rfl
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_genericPoint_notMem_support_zeroSchemeIdeal_monoidalV2.AlgebraicGeometry (Scheme.Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq)
 theorem isUnit_coord_of_forall_fibre {T : Scheme.{u}} (q : X ⟶ T) (hM : Scheme.Modules.IsInvertible M)
     (τ : (Scheme.Modules.pushforward q).obj M ≅ 𝟙_ T.Modules) (s : 𝟙_ X.Modules ⟶ M)
     (hs : ∀ x : T, ∃ y : X, q.base y = x ∧ y ∉ (Scheme.Modules.zeroSchemeIdeal s).support) :
@@ -456,7 +460,7 @@ theorem solution
     refine ⟨V, hxU₃, ?_⟩
     have hMN₁ : Scheme.Modules.IsInvertible (M ⊗ (Scheme.Modules.pullback q).obj N₁) := hM.tensor (hN₁.pullback q)
     have hMN₂ : Scheme.Modules.IsInvertible (M ⊗ (Scheme.Modules.pullback q).obj N₂) := hM.tensor (hN₂.pullback q)
-    rw [hMN₁.comap_zeroSchemeIdeal W.ι s₁, hMN₂.comap_zeroSchemeIdeal W.ι s₂,
+    rw [hMN₁.comap_zeroSchemeIdeal_monoidalV2 W.ι s₁, hMN₂.comap_zeroSchemeIdeal_monoidalV2 W.ι s₂,
       ← Scheme.Modules.zeroSchemeIdeal_comp_eq_of_isIso (Scheme.Modules.pullbackSection W.ι s₁) φ₁.hom,
       ← Scheme.Modules.zeroSchemeIdeal_comp_eq_of_isIso (Scheme.Modules.pullbackSection W.ι s₂) φ₂.hom]
     set t₁ := Scheme.Modules.pullbackSection W.ι s₁ ≫ φ₁.hom with ht₁
@@ -489,7 +493,7 @@ theorem solution
         rw [show q.base y = (v : T) from hy]; exact v.2
       refine ⟨⟨y, hyW⟩, Subtype.ext (by rw [morphismRestrict_base_coe]; exact hy), ?_⟩
       rw [Scheme.Modules.zeroSchemeIdeal_comp_eq_of_isIso, Scheme.Modules.zeroSchemeIdeal_comp_eq_of_isIso,
-        ← hL.comap_zeroSchemeIdeal W.ι sL, hZ]
+        ← hL.comap_zeroSchemeIdeal_monoidalV2 W.ι sL, hZ]
       intro hw
       apply hyD
       have := hw

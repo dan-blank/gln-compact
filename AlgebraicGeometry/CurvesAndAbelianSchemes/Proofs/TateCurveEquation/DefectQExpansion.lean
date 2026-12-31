@@ -73,7 +73,7 @@ private theorem summable_sigmaTerm' (hC1 : 1 ≤ C)
         exact_mod_cast Nat.card_divisors_le_self (n : ℕ)
     _ = ((n : ℕ) : ℝ) * (C * ‖r‖) ^ (n : ℕ) := by rw [mul_pow]
 
-private theorem summable_pairTerm (hC1 : 1 ≤ C)
+theorem summable_pairTerm (hC1 : 1 ≤ C)
     (hh : ∀ m : ℕ, 0 < m → ‖h m‖ ≤ C ^ m) (hrC : ‖r‖ * C < 1) :
     Summable (pairTerm h r) := by
   have hcomp : Summable (pairTerm h r ∘ ⇑sigmaAntidiagonalEquivProd) := by
@@ -170,7 +170,7 @@ section CoeffSumExpansion
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 variable {q : K}
 
-private theorem hasSum_term_succ (c : ℕ → ℕ) (hq : ‖q‖₊ < 1) (n : ℕ) :
+theorem hasSum_term_succ (c : ℕ → ℕ) (hq : ‖q‖₊ < 1) (n : ℕ) :
     HasSum (fun m : ℕ => ((c (n + 1) : K)) * q ^ ((m + 1) * (n + 1))) (term c q (n + 1)) := by
   have hqn : ‖q ^ (n + 1)‖ < 1 := by
     rw [norm_pow]
@@ -187,7 +187,7 @@ private theorem hasSum_term_succ (c : ℕ → ℕ) (hq : ‖q‖₊ < 1) (n : �
     ring
   rwa [hval] at h2
 
-private theorem coeffSum_qExpansion (c : ℕ → ℕ) (hq : ‖q‖₊ < 1) :
+theorem coeffSum_qExpansion (c : ℕ → ℕ) (hq : ‖q‖₊ < 1) :
     coeffSum c q = ∑' N : ℕ, (∑ d ∈ (N + 1).divisors, (c d : K)) * q ^ (N + 1) := by
   have hC1 : (1 : ℝ) ≤ 1 := le_refl 1
   have hh : ∀ m : ℕ, 0 < m → ‖((c m : ℕ) : K)‖ ≤ (1 : ℝ) ^ m := fun m _ => by
@@ -241,7 +241,7 @@ private theorem summable_norm_ySeries (hq : ‖q‖₊ < 1) (hqu : ‖q * u‖�
   summable_norm_qSeries (growthBound_nonneg u) (norm_yCoeffFull_le u)
     (norm_mul_growthBound_lt_one hq hqu hqu')
 
-private theorem pointX_eq_tsum (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 : u ≠ 0)
+theorem pointX_eq_tsum (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 : u ≠ 0)
     (hu : ∀ n : ℤ, q ^ n * u ≠ 1) (hqu : ‖q * u‖₊ < 1) (hqu' : ‖q * u⁻¹‖₊ < 1) :
     pointX q u = ∑' N : ℕ, xCoeffFull u N * q ^ N := by
   have hsum : Summable fun N => xCoeffFull u N * q ^ N :=
@@ -250,7 +250,7 @@ private theorem pointX_eq_tsum (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 : u �
   simp only [xCoeffFull_zero, xCoeffFull_succ, pow_zero, mul_one]
   exact TateCurve.pointX_qExpansion hq0 hq hu0 hu hqu hqu'
 
-private theorem pointY_eq_tsum (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 : u ≠ 0)
+theorem pointY_eq_tsum (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 : u ≠ 0)
     (hu : ∀ n : ℤ, q ^ n * u ≠ 1) (hqu : ‖q * u‖₊ < 1) (hqu' : ‖q * u⁻¹‖₊ < 1) :
     pointY q u = ∑' N : ℕ, yCoeffFull u N * q ^ N := by
   have hsum : Summable fun N => yCoeffFull u N * q ^ N :=
@@ -259,7 +259,7 @@ private theorem pointY_eq_tsum (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 : u �
   simp only [yCoeffFull_zero, yCoeffFull_succ, pow_zero, mul_one]
   exact TateCurve.pointY_qExpansion hq0 hq hu0 hu hqu hqu'
 
-private theorem a₄_eq_tsum (hq : ‖q‖₊ < 1) : a₄ q = ∑' N : ℕ, a₄Coeff (K := K) N * q ^ N := by
+theorem a₄_eq_tsum (hq : ‖q‖₊ < 1) : a₄ q = ∑' N : ℕ, a₄Coeff (K := K) N * q ^ N := by
   have hsum : Summable fun N => a₄Coeff (K := K) N * q ^ N := (summable_norm_a₄Series hq).of_norm
   rw [hsum.tsum_eq_zero_add]
   simp only [a₄Coeff_zero, a₄Coeff_succ, zero_mul, zero_add]
@@ -269,7 +269,7 @@ private theorem a₄_eq_tsum (hq : ‖q‖₊ < 1) : a₄ q = ∑' N : ℕ, a₄
     exact tsum_congr fun N => by rw [neg_mul]
   rw [hexp, ← coeffSum_qExpansion (fun n => 5 * n ^ 3) hq, a₄]
 
-private theorem a₆_eq_tsum (hq : ‖q‖₊ < 1) : a₆ q = ∑' N : ℕ, a₆Coeff (K := K) N * q ^ N := by
+theorem a₆_eq_tsum (hq : ‖q‖₊ < 1) : a₆ q = ∑' N : ℕ, a₆Coeff (K := K) N * q ^ N := by
   have hsum : Summable fun N => a₆Coeff (K := K) N * q ^ N := (summable_norm_a₆Series hq).of_norm
   rw [hsum.tsum_eq_zero_add]
   simp only [a₆Coeff_zero, a₆Coeff_succ, zero_mul, zero_add]

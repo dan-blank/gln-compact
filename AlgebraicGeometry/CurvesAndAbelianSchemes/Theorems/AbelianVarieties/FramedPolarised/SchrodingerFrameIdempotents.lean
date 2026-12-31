@@ -6,6 +6,7 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Theta
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Idempotents.RootOfUnityIdempotents
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.ChangeOfFrame
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaGroup.SchrodingerFrameAction
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.ThetaLevel.IntertwinerExists
 section
 namespace FermatProofs.S_AlgebraicGeometry_ThetaLevel_exists_completeOrthogonalIdempotents_smul_eq_smul_schrodMat_of_forall_mul_schrodMat_eq_smul
 
@@ -25,14 +26,6 @@ theorem pow_two_d (ζ : B) (hζ : ζ ^ d = 1) (hω : ω ^ 2 = ζ) : ω ^ (2 * d)
 
 theorem thetaChar_apply (k h : LevelGroupAuxType δ) : thetaChar δ d B ω k h = omegaPow d B ω (pair δ d k h) := rfl
 
-theorem thetaChar_add_right (h2d : ω ^ (2 * d) = 1) (k a b : LevelGroupAuxType δ) :
-    thetaChar δ d B ω k (a + b) = thetaChar δ d B ω k a * thetaChar δ d B ω k b := by
-  simp only [thetaChar_apply, pair_add_right, omegaPow_add d B ω h2d]
-
-theorem thetaChar_add_left (h2d : ω ^ (2 * d) = 1) (k l a : LevelGroupAuxType δ) :
-    thetaChar δ d B ω (k + l) a = thetaChar δ d B ω k a * thetaChar δ d B ω l a := by
-  simp only [thetaChar_apply, pair_add_left, omegaPow_add d B ω h2d]
-
 theorem thetaChar_zero_right (k : LevelGroupAuxType δ) : thetaChar δ d B ω k 0 = 1 := by
   simp only [thetaChar_apply, pair_zero_right, omegaPow_zero]
 
@@ -42,6 +35,7 @@ theorem thetaChar_zero_left (a : LevelGroupAuxType δ) : thetaChar δ d B ω 0 a
 theorem thetaChar_comm (k h : LevelGroupAuxType δ) : thetaChar δ d B ω k h = thetaChar δ d B ω h k := by
   simp only [thetaChar_apply, pair_comm]
 
+open FermatProofs.S_AlgebraicGeometry_ThetaLevel_forall_schrod_eta_apply_eq_and_bijective_of_isUnit_sum_schrod_eta_single_apply.SchrodingerSumBijective (thetaChar_add_right)
 theorem thetaChar_neg_mul_self (h2d : ω ^ (2 * d) = 1) (k a : LevelGroupAuxType δ) :
     thetaChar δ d B ω k (-a) * thetaChar δ d B ω k a = 1 := by
   rw [← thetaChar_add_right δ d B ω h2d, neg_add_cancel, thetaChar_zero_right]
@@ -53,42 +47,7 @@ theorem card_indexGroup_eq (hδd : ∏ i, δ i = d) : Fintype.card (LevelGroupAu
   rw [← hδd]
   simp [LevelGroupAuxType, Fintype.card_pi, ZMod.card]
 
-theorem exists_isUnit_one_sub_thetaChar (hδd : ∏ i, δ i = d) (ζ : B) (hζ : ζ ^ d = 1)
-    (hζu : ∀ j : ℕ, 0 < j → j < d → IsUnit (1 - ζ ^ j)) (hω : ω ^ 2 = ζ) (x : LevelGroupAuxType δ) (hx : x ≠ 0) :
-    ∃ k : LevelGroupAuxType δ, IsUnit (1 - omegaPow d B ω (pair δ d k x)) := by
-  classical
-  obtain ⟨i₀, hi₀⟩ : ∃ i, x i ≠ 0 := by
-    by_contra hcon
-    push Not at hcon
-    exact hx (funext hcon)
-  refine ⟨Pi.single i₀ 1, ?_⟩
-  have hdvd : δ i₀ ∣ d := hδd ▸ Finset.dvd_prod_of_mem δ (Finset.mem_univ i₀)
-  have hdvd2 : δ i₀ ∣ 2 * d := Dvd.dvd.mul_left hdvd 2
-  have hpair : pair δ d (Pi.single i₀ 1) x = iota δ d i₀ (x i₀) := by
-    rw [pair, Finset.sum_eq_single i₀]
-    · simp
-    · intro i _ hi
-      simp [hi]
-    · intro hh; exact absurd (Finset.mem_univ _) hh
-  obtain ⟨m, hm⟩ := hdvd
-  set v : ℕ := (x i₀).val with hv
-  have hvpos : 0 < v := by
-    rw [hv, Nat.pos_iff_ne_zero]; exact fun h0 => hi₀ ((ZMod.val_eq_zero _).mp h0)
-  have hvlt : v < δ i₀ := ZMod.val_lt _
-  have hcast : (x i₀ : ZMod (δ i₀)) = ((v : ℕ) : ZMod (δ i₀)) := by rw [hv, ZMod.natCast_zmod_val]
-  have hq : 2 * d / δ i₀ = 2 * m := by
-    rw [hm, show 2 * (δ i₀ * m) = (2 * m) * δ i₀ by ring, Nat.mul_div_cancel _ (Nat.pos_of_ne_zero (NeZero.ne _))]
-  have hval : iota δ d i₀ (x i₀) = ((2 * (m * v) : ℕ) : ZMod (2 * d)) := by
-    rw [hcast, iota_natCast δ d i₀ hdvd2, hq]; push_cast; ring
-  have h2d : ω ^ (2 * d) = 1 := by rw [pow_mul, hω, hζ]
-  rw [hpair, hval, omegaPow_natCast d B ω h2d, pow_mul, hω]
-  have hm0 : m ≠ 0 := by rintro rfl; exact NeZero.ne d (by rw [hm, mul_zero])
-  have hmv1 : 0 < m * v := Nat.mul_pos (Nat.pos_of_ne_zero hm0) hvpos
-  have hmv2 : m * v < d := by
-    calc m * v < m * δ i₀ := Nat.mul_lt_mul_of_pos_left hvlt (Nat.pos_of_ne_zero hm0)
-      _ = d := by rw [hm, mul_comm]
-  exact hζu _ hmv1 hmv2
-
+open FermatProofs.S_AlgebraicGeometry_ThetaLevel_exists_eq_smul_one_of_forall_mul_schrodMat_eq_schrodMat_mul.SchrodingerRepresentation.HeisSchur (exists_isUnit_one_sub_thetaChar)
 theorem sum_thetaChar (hδd : ∏ i, δ i = d) (ζ : B) (hζ : ζ ^ d = 1)
     (hζu : ∀ j : ℕ, 0 < j → j < d → IsUnit (1 - ζ ^ j)) (hω : ω ^ 2 = ζ) (k : LevelGroupAuxType δ) :
     ∑ a, thetaChar δ d B ω k a = if k = 0 then (d : B) else 0 := by
@@ -148,6 +107,7 @@ theorem sum_four (hδd : ∏ i, δ i = d) (ζ : B) (hζ : ζ ^ d = 1)
     rw [ite_eq_right (by simpa using ha), mul_zero]
   · intro hh; exact absurd (Finset.mem_univ _) hh
 
+open FermatProofs.S_AlgebraicGeometry_ThetaLevel_forall_schrod_eta_apply_eq_and_bijective_of_isUnit_sum_schrod_eta_single_apply.SchrodingerSumBijective (thetaChar_add_left)
 theorem four_mul_four (hδd : ∏ i, δ i = d) (ζ : B) (hζ : ζ ^ d = 1)
     (hζu : ∀ j : ℕ, 0 < j → j < d → IsUnit (1 - ζ ^ j)) (hω : ω ^ 2 = ζ)
     (dinv : B) (lam : LevelGroupAuxType δ → B)
@@ -421,23 +381,6 @@ end S_AlgebraicGeometry_ThetaLevel_exists_completeOrthogonalIdempotents_smul_eq_
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open scoped BigOperators
-p2m_open "AlgebraicGeometry AlgebraicGeometry.ThetaLevel~exists_eq_smul_one_of_forall_mul_schrodMat_eq_schrodMat_mul"
-
-theorem AlgebraicGeometry.ThetaLevel.exists_completeOrthogonalIdempotents_smul_eq_smul_schrodMat_of_forall_mul_schrodMat_eq_smul
-    {g : ℕ} (δ : Fin g → ℕ) [∀ i, NeZero (δ i)] (d : ℕ) [NeZero d] (hδd : ∏ i, δ i = d)
-    (B : Type) [CommRing B] (hd : IsUnit ((d : ℕ) : B)) (ζ ω : B) (hζ : ζ ^ d = 1)
-    (hζu : ∀ j : ℕ, 0 < j → j < d → IsUnit (1 - ζ ^ j)) (hω : ω ^ 2 = ζ) {n : ℕ} (e : Fin n ≃ LevelGroupAuxType δ)
-    (T : Matrix (Fin n) (Fin n) B) (hT : IsUnit T) (lam mu : LevelGroupAuxType δ → B)
-    (hθ : ∀ h' : LevelGroupAuxType δ, T * schrodMat δ d B ω e (Heis.theta h') = lam h' • (schrodMat δ d B ω e (Heis.theta h') * T))
-    (hη : ∀ k' : LevelGroupAuxType δ, T * schrodMat δ d B ω e (Heis.eta k') = mu k' • (schrodMat δ d B ω e (Heis.eta k') * T)) :
-    ∃ (ε : LevelGroupAuxType δ × LevelGroupAuxType δ → B) (u : Bˣ), CompleteOrthogonalIdempotents ε ∧
-      ∀ c : LevelGroupAuxType δ × LevelGroupAuxType δ, ε c • T = (ε c * u) • schrodMat δ d B ω e ⟨0, c.1, c.2⟩ := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_ThetaLevel_exists_completeOrthogonalIdempotents_smul_eq_smul_schrodMat_of_forall_mul_schrodMat_eq_smul.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_exists_completeOrthogonalIdempotents_forall_act_schrodingerFrame_eq
 attribute [-instance] TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.SubalgebraStages.compactSpace_pullback AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_pullback AlgebraicGeometry.SubalgebraStages.compactSpace_obj AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_obj AlgebraicGeometry.SubalgebraStages.quasiCompact_snd AlgebraicGeometry.SubalgebraStages.isAffineHom_leg AlgebraicGeometry.SubalgebraStages.isAffineHom_trans AlgebraicGeometry.SubalgebraStages.isAffineHom_diagram_map AlgebraicGeometry.SubalgebraStages.quasiSeparated_snd AlgebraicGeometry.SubalgebraStages.isCofiltered_op IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty AdicCompletion.instIsLocalRingMaximalIdeal
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.toUnitSection_ofUnitSection AlgebraicGeometry.Scheme.Modules.pullbackSection_def AlgebraicGeometry.Scheme.Modules.ofUnitSection_toUnitSection AlgebraicGeometry.RelEffCartierDiv.toRelEffDivisor_ofRelEffDivisor AlgebraicGeometry.RelEffCartierDiv.toRelEffDivisor_I AlgebraicGeometry.mapOnProdOver_fst_assoc AlgebraicGeometry.RelEffCartierDiv.mk.sizeOf_spec AlgebraicGeometry.RelEffCartierDiv.mk.injEq AlgebraicGeometry.mapOnProdOver_snd AlgebraicGeometry.mapOnProdOver_fst AlgebraicGeometry.mapOnProdOver_snd_assoc AlgebraicGeometry.mapOnProdOver_id AlgebraicCurve.RelEffDivisor.mk.sizeOf_spec AlgebraicCurve.mapOnProd_fst AlgebraicCurve.mapOnProd_fst_assoc AlgebraicCurve.mapOnProd_snd AlgebraicCurve.UnivDivisorPack.mk.injEq AlgebraicCurve.RelEffDivisor.mk.injEq AlgebraicCurve.UnivDivisorPack.mk.sizeOf_spec AlgebraicCurve.mapOnProd_snd_assoc AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.injEq AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.sizeOf_spec AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U1 AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U0 TwoChartCech.Sections.mk.injEq TwoChartCech.Cover.mk.injEq TwoChartCech.GrothendieckComplex.mk.injEq TwoChartCech.Sections.mk.sizeOf_spec TwoChartCech.Cover.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r0_apply TwoChartCech.GrothendieckComplex.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r1_apply CoherentBaseChange.TwoTermComplex.mk.sizeOf_spec CoherentBaseChange.TwoTermComplex.mk.injEq AlgebraicGeometry.SubalgebraStages.specCone_π_app AlgebraicGeometry.SubalgebraStages.specLeg_specHom AlgebraicGeometry.SubalgebraStages.specLeg_specTrans AlgebraicGeometry.SubalgebraStages.cone_pt AlgebraicGeometry.SubalgebraStages.trans_fst AlgebraicGeometry.SubalgebraStages.diagram_obj
@@ -560,7 +503,7 @@ end Dict
 end FrameTransitionMatrix
 
 open FrameTransitionMatrix _root_.AlgebraicGeometry.ThetaLevel in
-theorem solution
+theorem _root_.AlgebraicGeometry.FramedPolarisedAbelianScheme.exists_completeOrthogonalIdempotents_forall_act_schrodingerFrame_eq
     (g N n : ℕ) (δ : Fin g → ℕ) [hδ : ∀ i, NeZero (δ i)] (hδd : ∏ i, δ i = N + 1)
     (S : Type) [CommRing S] (hd : IsUnit ((N + 1 : ℕ) : S))
     (ζ : S) (hζ : ζ ^ (N + 1) = 1) (hζu : ∀ j : ℕ, 0 < j → j < N + 1 → IsUnit (1 - ζ ^ j))
@@ -652,7 +595,7 @@ theorem solution
       ← mat_comp bs (F.σ ∘ e) hσ _ _ (lin (F.dualLift (χ k'))).1 (lin (F.dualLift (χ k'))).2, hmu, mat_smul]
 
   obtain ⟨ε, u, hε, hnorm⟩ :=
-    AlgebraicGeometry.ThetaLevel.exists_completeOrthogonalIdempotents_smul_eq_smul_schrodMat_of_forall_mul_schrodMat_eq_smul
+    FermatProofs.S_AlgebraicGeometry_ThetaLevel_exists_completeOrthogonalIdempotents_smul_eq_smul_schrodMat_of_forall_mul_schrodMat_eq_smul.solution
       δ (N + 1) hδd S hd ζ ω hζ hζu hω e T hTunit lam mu hθ hη
   refine ⟨ε, u, hε, fun c x => ?_⟩
 
@@ -671,36 +614,6 @@ theorem solution
   rfl
 end S_AlgebraicGeometry_FramedPolarisedAbelianScheme_exists_completeOrthogonalIdempotents_forall_act_schrodingerFrame_eq
 end FermatProofs
-end
-section
-attribute [-instance] AlgebraicGeometry.Polarisation.ThetaPt.instMul AlgebraicGeometry.Polarisation.ThetaPt.instPowInt AlgebraicGeometry.Polarisation.ThetaPt.instDiv AlgebraicGeometry.Polarisation.ThetaPt.instGroup AlgebraicGeometry.Polarisation.ThetaPt.instInv AlgebraicGeometry.Polarisation.ThetaPt.instOne AlgebraicGeometry.Polarisation.PtGrp.instGroup AlgebraicGeometry.Polarisation.ThetaPt.instPowNat CategoryTheory.Pseudofunctor.CoGrothendieck.isIso_homMk GoodReductionJacobian.RelativeGroupLaw.AlgPoints.instAddCommGroup GoodReductionJacobian.RelativeGroupLaw.AlgPoints.instDistribMulAction GoodReductionJacobian.RelativeGroupLaw.AlgPoints.instInhabited GoodReductionJacobian.RelativeGroupLaw.isIso_endKerStr_schemeHomOverId TateModule.instModule TateModule.instSMul GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instFinite TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup
-attribute [-instance] TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.SubalgebraStages.compactSpace_pullback AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_pullback AlgebraicGeometry.SubalgebraStages.compactSpace_obj AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_obj AlgebraicGeometry.SubalgebraStages.quasiCompact_snd AlgebraicGeometry.SubalgebraStages.isAffineHom_leg AlgebraicGeometry.SubalgebraStages.isAffineHom_trans AlgebraicGeometry.SubalgebraStages.isAffineHom_diagram_map AlgebraicGeometry.SubalgebraStages.quasiSeparated_snd AlgebraicGeometry.SubalgebraStages.isCofiltered_op IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty AdicCompletion.instIsLocalRingMaximalIdeal
-attribute [-simp] AlgebraicGeometry.Polarisation.ThetaPt.mul_pt AlgebraicGeometry.Polarisation.ThetaPt.ofScalar_pt AlgebraicGeometry.Polarisation.baseScalarHom_apply AlgebraicGeometry.Polarisation.ThetaPt.ofUnit_pt AlgebraicGeometry.Polarisation.translateIso_hom AlgebraicGeometry.Polarisation.ThetaPt.inv_pt AlgebraicGeometry.Polarisation.translateIso_inv AlgebraicGeometry.Polarisation.ThetaPt.one_pt AlgebraicGeometry.Scheme.Modules.fibration.autOfIso_hom_fiber AlgebraicGeometry.Scheme.Modules.fibration.autOfIso_hom_base AlgebraicGeometry.Scheme.Modules.homothety_app AlgebraicGeometry.Polarisation.ThetaPt.ptHom_apply AlgebraicGeometry.Scheme.Modules.fibration_map_toFunctor CategoryTheory.Pseudofunctor.CoGrothendieck.homMk_base CategoryTheory.Pseudofunctor.CoGrothendieck.isoMk_hom AlgebraicGeometry.RiemannForm.thetaGroup.pt_liftOfIso AlgebraicGeometry.RiemannForm.modulePair_fiber AlgebraicGeometry.RiemannForm.pt_levelLift AlgebraicGeometry.RiemannForm.modulePair_base AlgebraicGeometry.RiemannForm.thetaGroup.pt_apply AlgebraicGeometry.RiemannForm.translationIso_hom AlgebraicGeometry.Scheme.Modules.fibration_obj CategoryTheory.Pseudofunctor.CoGrothendieck.homMk_fiber AlgebraicGeometry.RiemannForm.ofUnitPt_toUnitPt AlgebraicGeometry.RiemannForm.toUnitPt_coe AlgebraicGeometry.RiemannForm.toUnitPt_ofUnitPt AlgebraicGeometry.RiemannForm.ofUnitPt_coe GoodReductionJacobian.RelativeGroupLaw.AlgPoints.ofPoint_toPoint GoodReductionJacobian.RelativeGroupLaw.AlgPoints.toPoint_map_coe GoodReductionJacobian.RelativeGroupLaw.AlgPoints.torsionByEquiv_symm_apply_coe GoodReductionJacobian.RelativeGroupLaw.AlgPoints.toPoint_ofPoint GoodReductionJacobian.RelativeGroupLaw.AlgPoints.torsionByEquiv_apply_coe GoodReductionJacobian.RelativeGroupLaw.AlgPoints.equivPoint_symm_apply GoodReductionJacobian.RelativeGroupLaw.AlgPoints.mapPoint_coe GoodReductionJacobian.RelativeGroupLaw.AlgPoints.toPoint_smul_coe GoodReductionJacobian.RelativeGroupLaw.AlgPoints.equivPoint_apply NeronModelInfra.schemeHomOverNpow_succ NeronModelInfra.schemeHomOverNpow_zero NeronModelInfra.schemeHomOverComp_id_left
-attribute [-simp] NeronModelInfra.schemeHomOverComp_id_right NeronModelInfra.schemeHomOverId_coe NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_apply NeronModelInfra.schemeHomOverComp_coe TateModule.smul_apply TateModule.coe_mulP TateModule.proj_apply TateModule.coe_add TateModule.coe_sub WeierstrassCurve.tateModuleRepOfBasis_V TateModule.coe_zero TateModule.rep_apply WeierstrassCurve.tateModuleRep_V WeierstrassCurve.tateModuleRepOfBasis_ρ_apply GaloisRep.padicIntToRingLevel_apply TateModule.coe_neg WeierstrassCurve.tateModuleRep_ρ_apply GaloisRepAdic.mk.injEq GaloisRepAdic.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.injEq ResidualGaloisRep.mk.sizeOf_spec ResidualGaloisRep.mk.injEq WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply FreyPackage.mk.sizeOf_spec FreyPackage.mk.injEq ResidualGaloisRep.Equiv.mk.sizeOf_spec ResidualGaloisRep.Equiv.mk.injEq AlgebraicGeometry.Scheme.Modules.toUnitSection_ofUnitSection AlgebraicGeometry.Scheme.Modules.pullbackSection_def AlgebraicGeometry.Scheme.Modules.ofUnitSection_toUnitSection AlgebraicGeometry.RelEffCartierDiv.toRelEffDivisor_ofRelEffDivisor AlgebraicGeometry.RelEffCartierDiv.toRelEffDivisor_I AlgebraicGeometry.mapOnProdOver_fst_assoc AlgebraicGeometry.RelEffCartierDiv.mk.sizeOf_spec AlgebraicGeometry.RelEffCartierDiv.mk.injEq AlgebraicGeometry.mapOnProdOver_snd AlgebraicGeometry.mapOnProdOver_fst AlgebraicGeometry.mapOnProdOver_snd_assoc
-attribute [-simp] AlgebraicGeometry.mapOnProdOver_id AlgebraicCurve.RelEffDivisor.mk.sizeOf_spec AlgebraicCurve.mapOnProd_fst AlgebraicCurve.mapOnProd_fst_assoc AlgebraicCurve.mapOnProd_snd AlgebraicCurve.UnivDivisorPack.mk.injEq AlgebraicCurve.RelEffDivisor.mk.injEq AlgebraicCurve.UnivDivisorPack.mk.sizeOf_spec AlgebraicCurve.mapOnProd_snd_assoc AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.injEq AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.sizeOf_spec AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U1 AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U0 TwoChartCech.Sections.mk.injEq TwoChartCech.Cover.mk.injEq TwoChartCech.GrothendieckComplex.mk.injEq TwoChartCech.Sections.mk.sizeOf_spec TwoChartCech.Cover.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r0_apply TwoChartCech.GrothendieckComplex.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r1_apply CoherentBaseChange.TwoTermComplex.mk.sizeOf_spec CoherentBaseChange.TwoTermComplex.mk.injEq AlgebraicGeometry.SubalgebraStages.specCone_π_app AlgebraicGeometry.SubalgebraStages.specLeg_specHom AlgebraicGeometry.SubalgebraStages.specLeg_specTrans AlgebraicGeometry.SubalgebraStages.cone_pt AlgebraicGeometry.SubalgebraStages.trans_fst AlgebraicGeometry.SubalgebraStages.diagram_obj AlgebraicGeometry.SubalgebraStages.leg_snd AlgebraicGeometry.SubalgebraStages.diagram_map AlgebraicGeometry.SubalgebraStages.specTrans_refl AlgebraicGeometry.SubalgebraStages.trans_snd AlgebraicGeometry.SubalgebraStages.specTrans_specHom AlgebraicGeometry.SubalgebraStages.specCone_pt AlgebraicGeometry.SubalgebraStages.cone_π_app AlgebraicGeometry.SubalgebraStages.specDiagram_map AlgebraicGeometry.SubalgebraStages.specDiagram_obj AlgebraicGeometry.SubalgebraStages.leg_fst AlgebraicGeometry.SubalgebraStages.leg_trans
-attribute [-simp] IsDirectLimit.Module.linearEquiv_symm_apply IsDirectLimit.linearEquiv_symm_apply IsDirectLimit.lift_of IsDirectLimit.Module.linearEquiv_apply IsDirectLimit.Module.lift_of IsDirectLimit.Equiv_apply RegularLocalRingQuotientAscent.dualNumberFst_apply GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChange_inv GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.baseChange_mul GoodReductionJacobian.RelativeGroupLaw.baseChange_one NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst NeronSpecialFibreInfra.neronEndRestrictEquiv_apply NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst_assoc NeronSpecialFibreInfra.specClosedFibreInclusion_eq NeronSpecialFibreInfra.homOverId_coe NeronSpecialFibreInfra.homOverComp_coe NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd_assoc GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_coe AlgebraicGeometry.schemeFibreEndo_snd AlgebraicGeometry.schemeFibreEndo_fst
-
-set_option autoImplicit false
-
-attribute [local instance] MvPolynomial.gradedAlgebra
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian AlgebraicGeometry.Polarisation
-open scoped BigOperators TensorProduct
-
-theorem AlgebraicGeometry.FramedPolarisedAbelianScheme.exists_completeOrthogonalIdempotents_forall_act_schrodingerFrame_eq
-    (g N n : ℕ) (δ : Fin g → ℕ) [hδ : ∀ i, NeZero (δ i)] (hδd : ∏ i, δ i = N + 1)
-    (S : Type) [CommRing S] (hd : IsUnit ((N + 1 : ℕ) : S))
-    (ζ : S) (hζ : ζ ^ (N + 1) = 1) (hζu : ∀ j : ℕ, 0 < j → j < N + 1 → IsUnit (1 - ζ ^ j))
-    (ω : S) (hω : ω ^ 2 = ζ)
-    (X : FramedPolarisedAbelianScheme g N n S)
-    (F : SchrodingerFrame X.f X.L X.pol (𝟙 (Spec (CommRingCat.of S))) δ)
-    (θ : ThetaPt X.f X.L X.pol (𝟙 (Spec (CommRingCat.of S)))) :
-    ∃ (ε : ((i : Fin g) → ZMod (δ i)) × ((i : Fin g) → ZMod (δ i)) → S) (u : Sˣ),
-      CompleteOrthogonalIdempotents ε ∧
-      ∀ (c : ((i : Fin g) → ZMod (δ i)) × ((i : Fin g) → ZMod (δ i))) (x : ((i : Fin g) → ZMod (δ i))),
-        baseScalar X.f (𝟙 (Spec (CommRingCat.of S))) (ε c) • θ.act (F.σ x) =
-          baseScalar X.f (𝟙 (Spec (CommRingCat.of S))) (ε c * u * ThetaLevel.thetaChar δ (N + 1) S ω c.2 x) •
-            F.σ (x + c.1) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_exists_completeOrthogonalIdempotents_forall_act_schrodingerFrame_eq.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_ThetaLevel_exists_completeOrthogonalIdempotents_forall_smul_mul_schrodMat_eq_smul_schrodMat_mul
@@ -1117,22 +1030,9 @@ theorem scalar_of_smul_one {n : ℕ} (a b : S) (h : a • (1 : Matrix (Fin (n + 
 
 end COI
 
-section UnitLoc
-
-private theorem _root_.IdempotentUnitPowers.unit_loc (S : Type) [CommRing S] (N : ℕ) (hd : IsUnit ((N + 1 : ℕ) : S))
-    (ζ : S) (hζ : ζ ^ (N + 1) = 1) (hζu : ∀ j : ℕ, 0 < j → j < N + 1 → IsUnit (1 - ζ ^ j))
-    (ω : S) (hω : ω ^ 2 = ζ)
-    (ε : S) (hε : IsIdempotentElem ε) (u : S)
-    (h2 : ε * u ^ (2 * (N + 1)) = ε) (m : ℕ) (h1 : ε * u ^ (N + 1) = ε * ω ^ m) :
-    ∃ F : ZMod (2 * (N + 1)) → S, CompleteOrthogonalIdempotents F ∧
-      ∀ a : ZMod (2 * (N + 1)), ε * F a * u = ε * F a * ω ^ a.val :=
-  IdempotentRootOfUnity.unit_loc S N hd ζ hζ hζu ω hω ε hε u h2 m h1
-
-p2m_export "IdempotentUnitPowers" "unit_loc"
-end UnitLoc
-
 end IdempotentUnitPowers
 
+open FermatProofs.S_AlgebraicGeometry_ThetaLevel_exists_completeOrthogonalIdempotents_forall_smul_mul_schrodMat_eq_smul_schrodMat_mul.IdempotentRootOfUnity (unit_loc)
 open IdempotentUnitPowers in
 theorem solution
     {g : ℕ} (δ : Fin g → ℕ) [hδ : ∀ i, NeZero (δ i)] (N : ℕ) (hδd : ∏ i, δ i = N + 1)
@@ -1248,30 +1148,6 @@ end S_AlgebraicGeometry_ThetaLevel_exists_completeOrthogonalIdempotents_forall_s
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open scoped BigOperators
-p2m_open "AlgebraicGeometry AlgebraicGeometry.ThetaLevel~schrodMat_one_and_schrodMat_mul"
-
-theorem AlgebraicGeometry.ThetaLevel.exists_completeOrthogonalIdempotents_forall_smul_mul_schrodMat_eq_smul_schrodMat_mul
-    {g : ℕ} (δ : Fin g → ℕ) [hδ : ∀ i, NeZero (δ i)] (N : ℕ) (hδd : ∏ i, δ i = N + 1)
-    (e : Fin (N + 1) ≃ ((i : Fin g) → ZMod (δ i)))
-    (B : Type) [CommRing B] (hd : IsUnit ((N + 1 : ℕ) : B))
-    (ζ : B) (hζ : ζ ^ (N + 1) = 1) (hζu : ∀ j : ℕ, 0 < j → j < N + 1 → IsUnit (1 - ζ ^ j))
-    (ω : B) (hω : ω ^ 2 = ζ)
-    {S : Type} [CommRing S] (φB : B →+* S)
-    (T : Matrix (Fin (N + 1)) (Fin (N + 1)) S) (hT : IsUnit T)
-    (hmono : ∀ z : Heis δ (N + 1), ∃ (ε : ((i : Fin g) → ZMod (δ i)) × ((i : Fin g) → ZMod (δ i)) → S) (u : Sˣ),
-      CompleteOrthogonalIdempotents ε ∧
-        T * schrodMat δ (N + 1) S (φB ω) e z =
-          (∑ c, ε c • ((u : S) • schrodMat δ (N + 1) S (φB ω) e ⟨0, c.1, c.2⟩)) * T) :
-    ∃ (m : ℕ) (ε : Fin m → S) (w : Fin m → Heis δ (N + 1) → Heis δ (N + 1)),
-      CompleteOrthogonalIdempotents ε ∧
-      ∀ (p : Fin m) (z : Heis δ (N + 1)),
-        ε p • (T * schrodMat δ (N + 1) S (φB ω) e z) = ε p • (schrodMat δ (N + 1) S (φB ω) e (w p z) * T) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_ThetaLevel_exists_completeOrthogonalIdempotents_forall_smul_mul_schrodMat_eq_smul_schrodMat_mul.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_ThetaLevel_exists_gam_forall_smul_mul_schrodMat_eq_of_forall_smul_mul_schrodMat_eq
 
 set_option autoImplicit false
@@ -1289,15 +1165,6 @@ section Basic
 variable {g : ℕ} (δ : Fin g → ℕ) [∀ i, NeZero (δ i)] (d : ℕ) [NeZero d] {S : Type} [CommRing S] (ω : S)
   {n : ℕ} (e : Fin n ≃ LevelGroupAuxType δ)
 
-theorem schrodMat_cen (a : ZMod (2 * d)) :
-    schrodMat δ d S ω e (Heis.cen a) = omegaPow d S ω a • (1 : Matrix (Fin n) (Fin n) S) := by
-  ext i j
-  rw [schrodMat_apply, Matrix.smul_apply, smul_eq_mul]
-  simp only [Heis.cen_h, Heis.cen_a, Heis.cen_k, add_zero, pair_zero_left, EmbeddingLike.apply_eq_iff_eq]
-  by_cases hij : i = j
-  · subst hij; simp
-  · rw [ite_eq_right hij, Matrix.one_apply_ne hij, mul_zero]
-
 theorem schrodMat_entry (z : Heis δ d) (y : LevelGroupAuxType δ) :
     schrodMat δ d S ω e z (e.symm (y + z.h)) (e.symm y) = omegaPow d S ω (z.a + pair δ d z.k y) := by
   rw [schrodMat_apply, Equiv.apply_symm_apply, Equiv.apply_symm_apply, ite_eq_left rfl]
@@ -1306,42 +1173,6 @@ theorem schrodMat_entry_ne (z : Heis δ d) (y h' : LevelGroupAuxType δ) (hh : h
     schrodMat δ d S ω e z (e.symm (y + h')) (e.symm y) = 0 := by
   rw [schrodMat_apply, Equiv.apply_symm_apply, Equiv.apply_symm_apply, ite_eq_right]
   exact fun h0 => hh (add_left_cancel h0)
-
-theorem exists_isUnit_one_sub_omegaPow_pair (hδd : ∏ i, δ i = d) (ζ : S) (hζ : ζ ^ d = 1)
-    (hζu : ∀ j : ℕ, 0 < j → j < d → IsUnit (1 - ζ ^ j)) (hω : ω ^ 2 = ζ) (x : LevelGroupAuxType δ) (hx : x ≠ 0) :
-    ∃ k : LevelGroupAuxType δ, IsUnit (1 - omegaPow d S ω (pair δ d k x)) := by
-  classical
-  obtain ⟨i₀, hi₀⟩ : ∃ i, x i ≠ 0 := by
-    by_contra hcon
-    push Not at hcon
-    exact hx (funext hcon)
-  refine ⟨Pi.single i₀ 1, ?_⟩
-  have hdvd : δ i₀ ∣ d := hδd ▸ Finset.dvd_prod_of_mem δ (Finset.mem_univ i₀)
-  have hdvd2 : δ i₀ ∣ 2 * d := Dvd.dvd.mul_left hdvd 2
-  have hpair : pair δ d (Pi.single i₀ 1) x = iota δ d i₀ (x i₀) := by
-    rw [pair, Finset.sum_eq_single i₀]
-    · simp
-    · intro i _ hi
-      simp [hi]
-    · intro hh; exact absurd (Finset.mem_univ _) hh
-  obtain ⟨m, hm⟩ := hdvd
-  set v : ℕ := (x i₀).val with hv
-  have hvpos : 0 < v := by
-    rw [hv, Nat.pos_iff_ne_zero]; exact fun h0 => hi₀ ((ZMod.val_eq_zero _).mp h0)
-  have hvlt : v < δ i₀ := ZMod.val_lt _
-  have hcast : (x i₀ : ZMod (δ i₀)) = ((v : ℕ) : ZMod (δ i₀)) := by rw [hv, ZMod.natCast_zmod_val]
-  have hq : 2 * d / δ i₀ = 2 * m := by
-    rw [hm, show 2 * (δ i₀ * m) = (2 * m) * δ i₀ by ring, Nat.mul_div_cancel _ (Nat.pos_of_ne_zero (NeZero.ne _))]
-  have hval : iota δ d i₀ (x i₀) = ((2 * (m * v) : ℕ) : ZMod (2 * d)) := by
-    rw [hcast, iota_natCast δ d i₀ hdvd2, hq]; push_cast; ring
-  have h2d : ω ^ (2 * d) = 1 := by rw [pow_mul, hω, hζ]
-  rw [hpair, hval, omegaPow_natCast d S ω h2d, pow_mul, hω]
-  have hm0 : m ≠ 0 := by rintro rfl; exact NeZero.ne d (by rw [hm, mul_zero])
-  have hmv1 : 0 < m * v := Nat.mul_pos (Nat.pos_of_ne_zero hm0) hvpos
-  have hmv2 : m * v < d := by
-    calc m * v < m * δ i₀ := Nat.mul_lt_mul_of_pos_left hvlt (Nat.pos_of_ne_zero hm0)
-      _ = d := by rw [hm, mul_comm]
-  exact hζu _ hmv1 hmv2
 
 theorem eq_zero_or_eq_of_omegaPow_mul_eq (ζ : S) (hζ : ζ ^ d = 1) (hζu : ∀ j : ℕ, 0 < j → j < d → IsUnit (1 - ζ ^ j))
     (hω : ω ^ 2 = ζ) (ε : S) (hε : ε ≠ 0) (b : ZMod (2 * d)) (hb : omegaPow d S ω b * ε = ε) :
@@ -1416,7 +1247,7 @@ theorem parts_eq_of_smul_schrodMat_eq (hδd : ∏ i, δ i = d) (ζ : S) (hζ : �
       rwa [schrodMat_entry] at h1
     have h0 := hy 0
     simp only [pair_zero_right, add_zero] at h0
-    obtain ⟨y, hyu⟩ := exists_isUnit_one_sub_omegaPow_pair δ d ω hδd ζ hζ hζu hω (w₁.k - w₂.k) (sub_ne_zero.mpr hk)
+    obtain ⟨y, hyu⟩ := FermatProofs.S_AlgebraicGeometry_ThetaLevel_exists_eq_smul_one_of_forall_mul_schrodMat_eq_schrodMat_mul.SchrodingerRepresentation.HeisSchur.exists_isUnit_one_sub_thetaChar δ d _ ω hδd ζ hζ hζu hω (w₁.k - w₂.k) (sub_ne_zero.mpr hk)
     have key : omegaPow d S ω (pair δ d (w₁.k - w₂.k) y) * ε = ε := by
       have h1 := hy y
       rw [omegaPow_add d S ω h2d, omegaPow_add d S ω h2d] at h1
@@ -1529,10 +1360,11 @@ theorem conj_mul (hω2d : ω ^ (2 * d) = 1) (T Ti : Matrix (Fin n) (Fin n) S) (h
     Matrix.mul_assoc (T * schrodMat δ d S ω e z) Ti, ← Matrix.mul_assoc Ti, ← Matrix.mul_assoc Ti, hTiT,
     Matrix.one_mul, ← Matrix.mul_assoc, ← Matrix.mul_assoc]
 
+open FermatProofs.S_AlgebraicGeometry_ThetaLevel_exists_completeOrthogonalIdempotents_forall_smul_mul_schrodMat_eq_smul_schrodMat_mul.IdempotentUnitPowers (schrodMat_cen)
 theorem conj_cen (T Ti : Matrix (Fin n) (Fin n) S) (hTTi : T * Ti = 1) (a : ZMod (2 * d)) :
     conj δ d ω e T Ti (Heis.cen a) = schrodMat δ d S ω e (Heis.cen a) := by
   unfold conj
-  rw [schrodMat_cen, Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul, hTTi]
+  rw [schrodMat_cen _ _ _, Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul, hTTi]
 
 theorem schrodMat_eq_conj (T Ti : Matrix (Fin n) (Fin n) S) (hTiT : Ti * T = 1) (z : Heis δ d) :
     schrodMat δ d S ω e z = Ti * conj δ d ω e T Ti z * T := by
@@ -1683,29 +1515,6 @@ end S_AlgebraicGeometry_ThetaLevel_exists_gam_forall_smul_mul_schrodMat_eq_of_fo
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open scoped BigOperators
-open AlgebraicGeometry AlgebraicGeometry.ThetaLevel
-
-theorem AlgebraicGeometry.ThetaLevel.exists_gam_forall_smul_mul_schrodMat_eq_of_forall_smul_mul_schrodMat_eq
-    {g : ℕ} (δ : Fin g → ℕ) [hδ : ∀ i, NeZero (δ i)] (N : ℕ) (hδd : ∏ i, δ i = N + 1)
-    (e : Fin (N + 1) ≃ ((i : Fin g) → ZMod (δ i)))
-    (B : Type) [CommRing B] (hd : IsUnit ((N + 1 : ℕ) : B))
-    (ζ : B) (hζ : ζ ^ (N + 1) = 1) (hζu : ∀ j : ℕ, 0 < j → j < N + 1 → IsUnit (1 - ζ ^ j))
-    (ω : B) (hω : ω ^ 2 = ζ)
-    {S : Type} [CommRing S] (φB : B →+* S)
-    (T : Matrix (Fin (N + 1)) (Fin (N + 1)) S) (hT : IsUnit T)
-    (ε : S) (hε : IsIdempotentElem ε)
-    (w : Heis δ (N + 1) → Heis δ (N + 1))
-    (hw : ∀ z : Heis δ (N + 1), ε • (T * schrodMat δ (N + 1) S (φB ω) e z) =
-      ε • (schrodMat δ (N + 1) S (φB ω) e (w z) * T)) :
-    ∃ γ : (Heis.Gam (δ := δ) (d := N + 1)),
-      ∀ z : Heis δ (N + 1), ε • (T * schrodMat δ (N + 1) S (φB ω) e z) =
-        ε • (schrodMat δ (N + 1) S (φB ω) e (γ.1 z) * T) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_ThetaLevel_exists_gam_forall_smul_mul_schrodMat_eq_of_forall_smul_mul_schrodMat_eq.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_ThetaLevel_exists_units_smul_eq_smul_map_inter_of_forall_smul_mul_schrodMat_eq
 
 set_option autoImplicit false
@@ -1847,28 +1656,6 @@ end S_AlgebraicGeometry_ThetaLevel_exists_units_smul_eq_smul_map_inter_of_forall
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open scoped BigOperators
-p2m_open "AlgebraicGeometry AlgebraicGeometry.ThetaLevel~exists_eq_smul_one_of_forall_mul_schrodMat_eq_schrodMat_mul"
-
-theorem AlgebraicGeometry.ThetaLevel.exists_units_smul_eq_smul_map_inter_of_forall_smul_mul_schrodMat_eq
-    {g : ℕ} (δ : Fin g → ℕ) [hδ : ∀ i, NeZero (δ i)] (N : ℕ) (hδd : ∏ i, δ i = N + 1)
-    (e : Fin (N + 1) ≃ ((i : Fin g) → ZMod (δ i)))
-    (B : Type) [CommRing B] (hd : IsUnit ((N + 1 : ℕ) : B))
-    (ζ : B) (hζ : ζ ^ (N + 1) = 1) (hζu : ∀ j : ℕ, 0 < j → j < N + 1 → IsUnit (1 - ζ ^ j))
-    (ω : B) (hω : ω ^ 2 = ζ)
-    (hint : ∀ γ : (Heis.Gam (δ := δ) (d := N + 1)), ∃ U : Matrix (Fin (N + 1)) (Fin (N + 1)) B, IsIntertwiner δ (N + 1) B ω e γ.1 U)
-    {S : Type} [CommRing S] (φB : B →+* S)
-    (T : Matrix (Fin (N + 1)) (Fin (N + 1)) S) (hT : IsUnit T)
-    (ε : S) (hε : IsIdempotentElem ε)
-    (γ : (Heis.Gam (δ := δ) (d := N + 1)))
-    (hγ : ∀ z : Heis δ (N + 1), ε • (T * schrodMat δ (N + 1) S (φB ω) e z) =
-      ε • (schrodMat δ (N + 1) S (φB ω) e (γ.1 z) * T)) :
-    ∃ c : Sˣ, ε • T = ε • ((c : S) • (ThetaLevel.inter δ (N + 1) B ω e γ.1).map φB) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_ThetaLevel_exists_units_smul_eq_smul_map_inter_of_forall_smul_mul_schrodMat_eq.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_ThetaLevel_exists_idempotents_gam_units_mul_eq_mul_inter_of_forall_mul_schrodMat_eq
 
 set_option autoImplicit false
@@ -1911,13 +1698,13 @@ theorem solution
       CompleteOrthogonalIdempotents ε ∧
       ∀ k, ε k • T = ε k • ((c : S) • (ThetaLevel.inter δ (N + 1) B ω e ((γ k)⁻¹).1).map φB) := by
   classical
-  obtain ⟨m, ε, w, hε, hw⟩ := AlgebraicGeometry.ThetaLevel.exists_completeOrthogonalIdempotents_forall_smul_mul_schrodMat_eq_smul_schrodMat_mul δ N hδd e B hd ζ hζ hζu ω hω φB T hT hmono
+  obtain ⟨m, ε, w, hε, hw⟩ := FermatProofs.S_AlgebraicGeometry_ThetaLevel_exists_completeOrthogonalIdempotents_forall_smul_mul_schrodMat_eq_smul_schrodMat_mul.solution δ N hδd e B hd ζ hζ hζu ω hω φB T hT hmono
   have hγ : ∀ p, ∃ γ : Heis.Gam δ (N + 1), ∀ z,
       ε p • (T * schrodMat δ (N + 1) S (φB ω) e z) = ε p • (schrodMat δ (N + 1) S (φB ω) e (γ.1 z) * T) :=
-    fun p => AlgebraicGeometry.ThetaLevel.exists_gam_forall_smul_mul_schrodMat_eq_of_forall_smul_mul_schrodMat_eq δ N hδd e B hd ζ hζ hζu ω hω φB T hT (ε p) (hε.idem p) (w p) (hw p)
+    fun p => FermatProofs.S_AlgebraicGeometry_ThetaLevel_exists_gam_forall_smul_mul_schrodMat_eq_of_forall_smul_mul_schrodMat_eq.solution δ N hδd e B hd ζ hζ hζu ω hω φB T hT (ε p) (hε.idem p) (w p) (hw p)
   choose γ' hγ' using hγ
   have hc : ∀ p, ∃ c : Sˣ, ε p • T = ε p • ((c : S) • (inter δ (N + 1) B ω e (γ' p).1).map φB) :=
-    fun p => AlgebraicGeometry.ThetaLevel.exists_units_smul_eq_smul_map_inter_of_forall_smul_mul_schrodMat_eq δ N hδd e B hd ζ hζ hζu ω hω hint φB T hT (ε p) (hε.idem p) (γ' p) (hγ' p)
+    fun p => FermatProofs.S_AlgebraicGeometry_ThetaLevel_exists_units_smul_eq_smul_map_inter_of_forall_smul_mul_schrodMat_eq.solution δ N hδd e B hd ζ hζ hζu ω hω hint φB T hT (ε p) (hε.idem p) (γ' p) (hγ' p)
   choose cp hcp using hc
 
   let c : Sˣ := Units.mkOfMulEqOne (∑ p, ε p * (cp p : S)) (∑ q, ε q * ((cp q)⁻¹ : Sˣ))
@@ -1928,30 +1715,6 @@ theorem solution
   rw [inv_inv, hcp k, smul_smul, smul_smul, hcval, mul_sum_mul_eq hε]
 end S_AlgebraicGeometry_ThetaLevel_exists_idempotents_gam_units_mul_eq_mul_inter_of_forall_mul_schrodMat_eq
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open scoped BigOperators
-open AlgebraicGeometry AlgebraicGeometry.ThetaLevel
-
-theorem AlgebraicGeometry.ThetaLevel.exists_idempotents_gam_units_mul_eq_mul_inter_of_forall_mul_schrodMat_eq
-    {g : ℕ} (δ : Fin g → ℕ) [hδ : ∀ i, NeZero (δ i)] (N : ℕ) (hδd : ∏ i, δ i = N + 1)
-    (e : Fin (N + 1) ≃ ((i : Fin g) → ZMod (δ i)))
-    (B : Type) [CommRing B] (hd : IsUnit ((N + 1 : ℕ) : B))
-    (ζ : B) (hζ : ζ ^ (N + 1) = 1) (hζu : ∀ j : ℕ, 0 < j → j < N + 1 → IsUnit (1 - ζ ^ j))
-    (ω : B) (hω : ω ^ 2 = ζ)
-    (hint : ∀ γ : (Heis.Gam (δ := δ) (d := N + 1)), ∃ U : Matrix (Fin (N + 1)) (Fin (N + 1)) B, IsIntertwiner δ (N + 1) B ω e γ.1 U)
-    {S : Type} [CommRing S] (φB : B →+* S)
-    (T : Matrix (Fin (N + 1)) (Fin (N + 1)) S) (hT : IsUnit T)
-    (hmono : ∀ z : Heis δ (N + 1), ∃ (ε : ((i : Fin g) → ZMod (δ i)) × ((i : Fin g) → ZMod (δ i)) → S) (u : Sˣ),
-      CompleteOrthogonalIdempotents ε ∧
-        T * schrodMat δ (N + 1) S (φB ω) e z =
-          (∑ c, ε c • ((u : S) • schrodMat δ (N + 1) S (φB ω) e ⟨0, c.1, c.2⟩)) * T) :
-    ∃ (m : ℕ) (ε : Fin m → S) (γ : Fin m → (Heis.Gam (δ := δ) (d := N + 1))) (c : Sˣ),
-      CompleteOrthogonalIdempotents ε ∧
-      ∀ k, ε k • T = ε k • ((c : S) • (ThetaLevel.inter δ (N + 1) B ω e ((γ k)⁻¹).1).map φB) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_ThetaLevel_exists_idempotents_gam_units_mul_eq_mul_inter_of_forall_mul_schrodMat_eq.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_exists_idempotents_gam_units_schrodingerFrame_sigma_eq
@@ -1974,49 +1737,14 @@ section Dict
 variable {S O V : Type*} [CommRing S] [CommRing O] [AddCommGroup V] [Module O V]
   (bs : S →+* O) {ι : Type*} [Fintype ι] [DecidableEq ι] (σ : ι → V)
 
-def Φ (c : ι → S) : V := ∑ i, bs (c i) • σ i
-
+open FermatProofs.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_exists_completeOrthogonalIdempotents_forall_act_schrodingerFrame_eq.FrameTransitionMatrix (Φ)
 omit [DecidableEq ι] in
 theorem Φ_add (a b : ι → S) : Φ bs σ (a + b) = Φ bs σ a + Φ bs σ b := by
   simp only [Φ, Pi.add_apply, map_add, add_smul, Finset.sum_add_distrib]
 
-omit [DecidableEq ι] in
-theorem Φ_smul (r : S) (a : ι → S) : Φ bs σ (r • a) = bs r • Φ bs σ a := by
-  simp only [Φ, Pi.smul_apply, smul_eq_mul, map_mul, Finset.smul_sum, smul_smul]
-
-theorem Φ_single (x : ι) (r : S) : Φ bs σ (fun y => if y = x then r else 0) = bs r • σ x := by
-  simp only [Φ]
-  rw [Finset.sum_eq_single x (fun y _ hy => by simp [hy]) (fun h => absurd (Finset.mem_univ x) h)]
-  simp
-
-omit [DecidableEq ι] in
-
-theorem map_Φ (U : V → V) (hUa : ∀ v w, U (v + w) = U v + U w) (hUs : ∀ (r : S) (v : V), U (bs r • v) = bs r • U v)
-    (T : Matrix ι ι S) (hT : ∀ x, U (σ x) = Φ bs σ (fun y => T y x)) (c : ι → S) :
-    U (Φ bs σ c) = Φ bs σ (T.mulVec c) := by
-  have hU0 : U 0 = 0 := by
-    have h := hUa 0 0
-    rw [add_zero] at h
-    simpa using h
-  let Uh : V →+ V := { toFun := U, map_zero' := hU0, map_add' := hUa }
-  have hUsum : U (∑ i, bs (c i) • σ i) = ∑ i, U (bs (c i) • σ i) := map_sum Uh _ _
-  simp only [Φ]
-  rw [hUsum]
-  simp_rw [hUs, hT, Φ, Finset.smul_sum, smul_smul, ← map_mul]
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun y _ => ?_
-  rw [← Finset.sum_smul, ← map_sum]
-  congr 2
-  simp only [Matrix.mulVec, dotProduct, mul_comm]
-
 variable (hσ : Function.Bijective (Φ bs σ))
 
-noncomputable def mat (U : V → V) : Matrix ι ι S := fun y x => (hσ.2 (U (σ x))).choose y
-
-omit [DecidableEq ι] in
-theorem Φ_mat (U : V → V) (x : ι) : Φ bs σ (fun y => mat bs σ hσ U y x) = U (σ x) :=
-  (hσ.2 (U (σ x))).choose_spec
-
+open FermatProofs.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_exists_completeOrthogonalIdempotents_forall_act_schrodingerFrame_eq.FrameTransitionMatrix (map_Φ mat Φ_mat)
 omit [DecidableEq ι] in
 theorem mat_comp (U U' : V → V) (hUa : ∀ v w, U (v + w) = U v + U w) (hUs : ∀ (r : S) (v : V), U (bs r • v) = bs r • U v) :
     mat bs σ hσ (U ∘ U') = mat bs σ hσ U * mat bs σ hσ U' := by
@@ -2029,6 +1757,7 @@ theorem mat_comp (U U' : V → V) (hUa : ∀ v w, U (v + w) = U v + U w) (hUs : 
   rw [this]
   simp only [Matrix.mulVec, dotProduct, Matrix.mul_apply]
 
+open FermatProofs.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_exists_completeOrthogonalIdempotents_forall_act_schrodingerFrame_eq.FrameTransitionMatrix (Φ_single)
 theorem mat_id : mat bs σ hσ id = 1 := by
   funext y x
   have h1 : Φ bs σ (fun y => mat bs σ hσ id y x) = σ x := Φ_mat bs σ hσ id x
@@ -2037,6 +1766,7 @@ theorem mat_id : mat bs σ hσ id = 1 := by
     rw [Φ_single, map_one, one_smul]
   exact congrFun (hσ.1 (h1.trans h2.symm)) y
 
+open FermatProofs.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_exists_completeOrthogonalIdempotents_forall_act_schrodingerFrame_eq.FrameTransitionMatrix (Φ_smul)
 omit [DecidableEq ι] in
 
 theorem mat_smul (U : V → V) (c : S) : mat bs σ hσ (fun v => bs c • U v) = c • mat bs σ hσ U := by
@@ -2046,20 +1776,6 @@ theorem mat_smul (U : V → V) (c : S) : mat bs σ hσ (fun v => bs c • U v) =
     rw [← Φ_mat bs σ hσ U x, ← Φ_smul]
     rfl
   exact congrFun (hσ.1 (h1.trans h2.symm)) y
-
-omit hσ [DecidableEq ι] in
-
-theorem Φ_comp_equiv {κ : Type*} [Fintype κ] (e : κ ≃ ι) (c : κ → S) :
-    Φ bs (σ ∘ e) c = Φ bs σ (fun x => c (e.symm x)) := by
-  simp only [Φ, Function.comp_apply]
-  exact Fintype.sum_equiv e _ _ (fun i => by simp)
-
-omit hσ [DecidableEq ι] in
-theorem bijective_Φ_comp_equiv {κ : Type*} [Fintype κ] (e : κ ≃ ι) (hσ : Function.Bijective (Φ bs σ)) :
-    Function.Bijective (Φ bs (σ ∘ e)) := by
-  have : Φ bs (σ ∘ e) = Φ bs σ ∘ (fun c : κ → S => fun x => c (e.symm x)) := funext fun c => Φ_comp_equiv bs σ e c
-  rw [this]
-  exact hσ.comp (Equiv.piCongrLeft' (fun _ => S) e).bijective
 
 omit hσ [DecidableEq ι] in
 
@@ -2104,8 +1820,9 @@ end Dict
 
 end FrameTransitionMatrix
 
+open FermatProofs.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_exists_completeOrthogonalIdempotents_forall_act_schrodingerFrame_eq.FrameTransitionMatrix (bijective_Φ_comp_equiv map_Φ mat Φ Φ_mat Φ_smul)
 open FrameTransitionMatrix _root_.AlgebraicGeometry.ThetaLevel in
-theorem solution
+theorem _root_.AlgebraicGeometry.FramedPolarisedAbelianScheme.exists_idempotents_gam_units_schrodingerFrame_sigma_eq
     (g N n : ℕ) (δ : Fin g → ℕ) [hδ : ∀ i, NeZero (δ i)] (hδd : ∏ i, δ i = N + 1)
     (e : Fin (N + 1) ≃ ((i : Fin g) → ZMod (δ i)))
     (B : Type) [CommRing B] (hd : IsUnit ((N + 1 : ℕ) : B))
@@ -2218,7 +1935,7 @@ theorem solution
     exact congrFun (hσ.1 (e1.trans e2.symm)) i
 
   obtain ⟨m, ε, γ, c, hε, hk⟩ :=
-    AlgebraicGeometry.ThetaLevel.exists_idempotents_gam_units_mul_eq_mul_inter_of_forall_mul_schrodMat_eq
+    FermatProofs.S_AlgebraicGeometry_ThetaLevel_exists_idempotents_gam_units_mul_eq_mul_inter_of_forall_mul_schrodMat_eq.solution
       δ N hδd e B hd ζ hζ hζu ω hω hint φB P hPunit hmono
   refine ⟨m, ε, γ, c, hε.idem, hε.complete, fun k l hkl => hε.ortho hkl, fun i => ?_⟩
   have hPsum : P = ∑ k, ε k • ((c : S) • (ThetaLevel.inter δ (N + 1) B ω e ((γ k)⁻¹).1).map φB) := by
@@ -2234,36 +1951,4 @@ theorem solution
   simp only [Matrix.smul_apply, smul_eq_mul, Matrix.map_apply, Matrix.transpose_apply, mul_assoc]
 end S_AlgebraicGeometry_FramedPolarisedAbelianScheme_exists_idempotents_gam_units_schrodingerFrame_sigma_eq
 end FermatProofs
-end
-section
-attribute [-instance] AlgebraicGeometry.Polarisation.ThetaPt.instMul AlgebraicGeometry.Polarisation.ThetaPt.instPowInt AlgebraicGeometry.Polarisation.ThetaPt.instDiv AlgebraicGeometry.Polarisation.ThetaPt.instGroup AlgebraicGeometry.Polarisation.ThetaPt.instInv AlgebraicGeometry.Polarisation.ThetaPt.instOne AlgebraicGeometry.Polarisation.PtGrp.instGroup AlgebraicGeometry.Polarisation.ThetaPt.instPowNat CategoryTheory.Pseudofunctor.CoGrothendieck.isIso_homMk GoodReductionJacobian.RelativeGroupLaw.AlgPoints.instAddCommGroup GoodReductionJacobian.RelativeGroupLaw.AlgPoints.instDistribMulAction GoodReductionJacobian.RelativeGroupLaw.AlgPoints.instInhabited GoodReductionJacobian.RelativeGroupLaw.isIso_endKerStr_schemeHomOverId TateModule.instModule TateModule.instSMul GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instFinite TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup
-attribute [-instance] TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.SubalgebraStages.compactSpace_pullback AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_pullback AlgebraicGeometry.SubalgebraStages.compactSpace_obj AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_obj AlgebraicGeometry.SubalgebraStages.quasiCompact_snd AlgebraicGeometry.SubalgebraStages.isAffineHom_leg AlgebraicGeometry.SubalgebraStages.isAffineHom_trans AlgebraicGeometry.SubalgebraStages.isAffineHom_diagram_map AlgebraicGeometry.SubalgebraStages.quasiSeparated_snd AlgebraicGeometry.SubalgebraStages.isCofiltered_op IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty AdicCompletion.instIsLocalRingMaximalIdeal
-attribute [-simp] AlgebraicGeometry.Polarisation.ThetaPt.mul_pt AlgebraicGeometry.Polarisation.ThetaPt.ofScalar_pt AlgebraicGeometry.Polarisation.baseScalarHom_apply AlgebraicGeometry.Polarisation.ThetaPt.ofUnit_pt AlgebraicGeometry.Polarisation.translateIso_hom AlgebraicGeometry.Polarisation.ThetaPt.inv_pt AlgebraicGeometry.Polarisation.translateIso_inv AlgebraicGeometry.Polarisation.ThetaPt.one_pt AlgebraicGeometry.Scheme.Modules.fibration.autOfIso_hom_fiber AlgebraicGeometry.Scheme.Modules.fibration.autOfIso_hom_base AlgebraicGeometry.Scheme.Modules.homothety_app AlgebraicGeometry.Polarisation.ThetaPt.ptHom_apply AlgebraicGeometry.Scheme.Modules.fibration_map_toFunctor CategoryTheory.Pseudofunctor.CoGrothendieck.homMk_base CategoryTheory.Pseudofunctor.CoGrothendieck.isoMk_hom AlgebraicGeometry.RiemannForm.thetaGroup.pt_liftOfIso AlgebraicGeometry.RiemannForm.modulePair_fiber AlgebraicGeometry.RiemannForm.pt_levelLift AlgebraicGeometry.RiemannForm.modulePair_base AlgebraicGeometry.RiemannForm.thetaGroup.pt_apply AlgebraicGeometry.RiemannForm.translationIso_hom AlgebraicGeometry.Scheme.Modules.fibration_obj CategoryTheory.Pseudofunctor.CoGrothendieck.homMk_fiber AlgebraicGeometry.RiemannForm.ofUnitPt_toUnitPt AlgebraicGeometry.RiemannForm.toUnitPt_coe AlgebraicGeometry.RiemannForm.toUnitPt_ofUnitPt AlgebraicGeometry.RiemannForm.ofUnitPt_coe GoodReductionJacobian.RelativeGroupLaw.AlgPoints.ofPoint_toPoint GoodReductionJacobian.RelativeGroupLaw.AlgPoints.toPoint_map_coe GoodReductionJacobian.RelativeGroupLaw.AlgPoints.torsionByEquiv_symm_apply_coe GoodReductionJacobian.RelativeGroupLaw.AlgPoints.toPoint_ofPoint GoodReductionJacobian.RelativeGroupLaw.AlgPoints.torsionByEquiv_apply_coe GoodReductionJacobian.RelativeGroupLaw.AlgPoints.equivPoint_symm_apply GoodReductionJacobian.RelativeGroupLaw.AlgPoints.mapPoint_coe GoodReductionJacobian.RelativeGroupLaw.AlgPoints.toPoint_smul_coe GoodReductionJacobian.RelativeGroupLaw.AlgPoints.equivPoint_apply NeronModelInfra.schemeHomOverNpow_succ NeronModelInfra.schemeHomOverNpow_zero NeronModelInfra.schemeHomOverComp_id_left
-attribute [-simp] NeronModelInfra.schemeHomOverComp_id_right NeronModelInfra.schemeHomOverId_coe NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_apply NeronModelInfra.schemeHomOverComp_coe TateModule.smul_apply TateModule.coe_mulP TateModule.proj_apply TateModule.coe_add TateModule.coe_sub WeierstrassCurve.tateModuleRepOfBasis_V TateModule.coe_zero TateModule.rep_apply WeierstrassCurve.tateModuleRep_V WeierstrassCurve.tateModuleRepOfBasis_ρ_apply GaloisRep.padicIntToRingLevel_apply TateModule.coe_neg WeierstrassCurve.tateModuleRep_ρ_apply GaloisRepAdic.mk.injEq GaloisRepAdic.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.injEq ResidualGaloisRep.mk.sizeOf_spec ResidualGaloisRep.mk.injEq WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply FreyPackage.mk.sizeOf_spec FreyPackage.mk.injEq ResidualGaloisRep.Equiv.mk.sizeOf_spec ResidualGaloisRep.Equiv.mk.injEq AlgebraicGeometry.Scheme.Modules.toUnitSection_ofUnitSection AlgebraicGeometry.Scheme.Modules.pullbackSection_def AlgebraicGeometry.Scheme.Modules.ofUnitSection_toUnitSection AlgebraicGeometry.RelEffCartierDiv.toRelEffDivisor_ofRelEffDivisor AlgebraicGeometry.RelEffCartierDiv.toRelEffDivisor_I AlgebraicGeometry.mapOnProdOver_fst_assoc AlgebraicGeometry.RelEffCartierDiv.mk.sizeOf_spec AlgebraicGeometry.RelEffCartierDiv.mk.injEq AlgebraicGeometry.mapOnProdOver_snd AlgebraicGeometry.mapOnProdOver_fst AlgebraicGeometry.mapOnProdOver_snd_assoc
-attribute [-simp] AlgebraicGeometry.mapOnProdOver_id AlgebraicCurve.RelEffDivisor.mk.sizeOf_spec AlgebraicCurve.mapOnProd_fst AlgebraicCurve.mapOnProd_fst_assoc AlgebraicCurve.mapOnProd_snd AlgebraicCurve.UnivDivisorPack.mk.injEq AlgebraicCurve.RelEffDivisor.mk.injEq AlgebraicCurve.UnivDivisorPack.mk.sizeOf_spec AlgebraicCurve.mapOnProd_snd_assoc AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.injEq AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.sizeOf_spec AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U1 AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U0 TwoChartCech.Sections.mk.injEq TwoChartCech.Cover.mk.injEq TwoChartCech.GrothendieckComplex.mk.injEq TwoChartCech.Sections.mk.sizeOf_spec TwoChartCech.Cover.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r0_apply TwoChartCech.GrothendieckComplex.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r1_apply CoherentBaseChange.TwoTermComplex.mk.sizeOf_spec CoherentBaseChange.TwoTermComplex.mk.injEq AlgebraicGeometry.SubalgebraStages.specCone_π_app AlgebraicGeometry.SubalgebraStages.specLeg_specHom AlgebraicGeometry.SubalgebraStages.specLeg_specTrans AlgebraicGeometry.SubalgebraStages.cone_pt AlgebraicGeometry.SubalgebraStages.trans_fst AlgebraicGeometry.SubalgebraStages.diagram_obj AlgebraicGeometry.SubalgebraStages.leg_snd AlgebraicGeometry.SubalgebraStages.diagram_map AlgebraicGeometry.SubalgebraStages.specTrans_refl AlgebraicGeometry.SubalgebraStages.trans_snd AlgebraicGeometry.SubalgebraStages.specTrans_specHom AlgebraicGeometry.SubalgebraStages.specCone_pt AlgebraicGeometry.SubalgebraStages.cone_π_app AlgebraicGeometry.SubalgebraStages.specDiagram_map AlgebraicGeometry.SubalgebraStages.specDiagram_obj AlgebraicGeometry.SubalgebraStages.leg_fst AlgebraicGeometry.SubalgebraStages.leg_trans
-attribute [-simp] IsDirectLimit.Module.linearEquiv_symm_apply IsDirectLimit.linearEquiv_symm_apply IsDirectLimit.lift_of IsDirectLimit.Module.linearEquiv_apply IsDirectLimit.Module.lift_of IsDirectLimit.Equiv_apply RegularLocalRingQuotientAscent.dualNumberFst_apply GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChange_inv GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.baseChange_mul GoodReductionJacobian.RelativeGroupLaw.baseChange_one NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst NeronSpecialFibreInfra.neronEndRestrictEquiv_apply NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst_assoc NeronSpecialFibreInfra.specClosedFibreInclusion_eq NeronSpecialFibreInfra.homOverId_coe NeronSpecialFibreInfra.homOverComp_coe NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd_assoc GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_coe AlgebraicGeometry.schemeFibreEndo_snd AlgebraicGeometry.schemeFibreEndo_fst
-
-set_option autoImplicit false
-
-attribute [local instance] MvPolynomial.gradedAlgebra
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian AlgebraicGeometry.Polarisation
-open scoped BigOperators
-
-theorem AlgebraicGeometry.FramedPolarisedAbelianScheme.exists_idempotents_gam_units_schrodingerFrame_sigma_eq
-    (g N n : ℕ) (δ : Fin g → ℕ) [hδ : ∀ i, NeZero (δ i)] (hδd : ∏ i, δ i = N + 1)
-    (e : Fin (N + 1) ≃ ((i : Fin g) → ZMod (δ i)))
-    (B : Type) [CommRing B] (hd : IsUnit ((N + 1 : ℕ) : B))
-    (ζ : B) (hζ : ζ ^ (N + 1) = 1) (hζu : ∀ j : ℕ, 0 < j → j < N + 1 → IsUnit (1 - ζ ^ j))
-    (ω : B) (hω : ω ^ 2 = ζ)
-    (hint : ∀ γ : (ThetaLevel.Heis.Gam (δ := δ) (d := N + 1)), ∃ U : Matrix (Fin (N + 1)) (Fin (N + 1)) B, ThetaLevel.IsIntertwiner δ (N + 1) B ω e γ.1 U)
-    {S : Type} [CommRing S] (φB : B →+* S) (X : FramedPolarisedAbelianScheme g N n S)
-    (F F' : Polarisation.SchrodingerFrame X.f X.L X.pol (𝟙 (Spec (CommRingCat.of S))) δ) :
-    ∃ (m : ℕ) (ε : Fin m → S) (γ : Fin m → (ThetaLevel.Heis.Gam (δ := δ) (d := N + 1))) (c : Sˣ),
-      (∀ k, IsIdempotentElem (ε k)) ∧ (∑ k, ε k = 1) ∧ (∀ k l, k ≠ l → ε k * ε l = 0) ∧
-      ∀ i : Fin (N + 1), F'.σ (e i) =
-        ∑ j : Fin (N + 1),
-          Polarisation.baseScalar X.f (𝟙 (Spec (CommRingCat.of S)))
-            (∑ k, ε k * (c : S) * φB ((Matrix.transpose (ThetaLevel.inter δ (N + 1) B ω e ((γ k)⁻¹).1)) i j)) •
-          F.σ (e j) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_exists_idempotents_gam_units_schrodingerFrame_sigma_eq.solution
 end

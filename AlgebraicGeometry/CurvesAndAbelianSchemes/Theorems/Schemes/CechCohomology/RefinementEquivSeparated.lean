@@ -3,6 +3,7 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.Boun
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Leray.RowsExact
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Leray.AugmentationCommutesWithDifferential
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.DifferentialUnitPullback
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.VanishingOnOpenOfCover
 section
 namespace FermatProofs.S_DoubleComplex_exists_HTot_equiv_mk_eq_mk_single_of_rows_exact_of_augmentation
 
@@ -15,26 +16,6 @@ noncomputable section
 namespace TotalHomologyEdgeMap
 
 open DoubleComplex
-
-section Generic
-
-variable {R : Type u} [CommRing R] {D : DoubleComplex.Bounded R}
-
-theorem dTot_single_apply_succ {n pp q : ℕ} (h : pp + 1 + q = n + 1)
-    (j : DoubleComplex.Diag n) (x : D.C j.1.1 j.1.2) (hne : pp + 1 ≠ j.1.1) :
-    DoubleComplex.dTot D n
-        (Pi.single (M := fun i : DoubleComplex.Diag n => D.C i.1.1 i.1.2) j x)
-        ⟨(pp + 1, q), h⟩
-      = D.dH pp q (Pi.single (M := fun i : DoubleComplex.Diag n => D.C i.1.1 i.1.2)
-          j x ⟨(pp, q), by omega⟩) := by
-  match q, h with
-  | 0, h => exact DoubleComplex.dTot_apply_succ_zero h _
-  | q' + 1, h =>
-    rw [DoubleComplex.dTot_apply_succ_succ]
-    refine add_eq_left.mpr ?_
-    rw [Pi.single_eq_of_ne (fun heq => hne (congrArg (fun i => i.1.1) heq)), map_zero, smul_zero]
-
-end Generic
 
 section Main
 
@@ -99,6 +80,7 @@ theorem edge_chain (hεd : ∀ m, D.dV 0 m ∘ₗ ε m = ε (m + 1) ∘ₗ dA m)
       exact horizontalDiff_augmentation_eq_zero ε hker (q' + 1) y
     · rw [edge_apply_pos, map_zero]
 
+open FermatProofs.TotalCohomologyExactRows₂.TotalCohomologyEdgeEquiv (dTot_single_apply_succ)
 theorem stair_surj (hε : ∀ m, Function.Injective (ε m))
     (hεd : ∀ m, D.dV 0 m ∘ₗ ε m = ε (m + 1) ∘ₗ dA m)
     (hker : ∀ m, LinearMap.ker (D.dH 0 m) = LinearMap.range (ε m))
@@ -362,32 +344,6 @@ end S_DoubleComplex_exists_HTot_equiv_mk_eq_mk_single_of_rows_exact_of_augmentat
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-universe u
-
-theorem DoubleComplex.exists_HTot_equiv_mk_eq_mk_single_of_rows_exact_of_augmentation
-    {R : Type u} [CommRing R] (D : DoubleComplex.Bounded R)
-    (A : ℕ → Type u) [∀ m, AddCommGroup (A m)] [∀ m, Module R (A m)]
-    (dA : ∀ m, A m →ₗ[R] A (m + 1)) (ε : ∀ m, A m →ₗ[R] D.C 0 m)
-    (hε : ∀ m, Function.Injective (ε m))
-    (hεd : ∀ m, D.dV 0 m ∘ₗ ε m = ε (m + 1) ∘ₗ dA m)
-    (hker : ∀ m, LinearMap.ker (D.dH 0 m) = LinearMap.range (ε m))
-    (hrows : ∀ p m, LinearMap.ker (D.dH (p + 1) m) ≤ LinearMap.range (D.dH p m)) :
-    (∃ e : LinearMap.ker (dA 0) ≃ₗ[R] DoubleComplex.TotalComplexCohomology D 0,
-        ∀ (a : A 0) (ha : a ∈ LinearMap.ker (dA 0)),
-          ∃ hE : Pi.single (M := fun i : DoubleComplex.Diag 0 => D.C i.1.1 i.1.2) ⟨(0, 0), rfl⟩ (ε 0 a)
-              ∈ LinearMap.ker (DoubleComplex.dTot D 0),
-            e ⟨a, ha⟩ = Submodule.Quotient.mk ⟨_, hE⟩) ∧
-      ∀ n : ℕ, ∃ e : (LinearMap.ker (dA (n + 1)) ⧸
-            (LinearMap.range (dA n)).comap (LinearMap.ker (dA (n + 1))).subtype) ≃ₗ[R] DoubleComplex.TotalComplexCohomology D (n + 1),
-        ∀ (a : A (n + 1)) (ha : a ∈ LinearMap.ker (dA (n + 1))),
-          ∃ hE : Pi.single (M := fun i : DoubleComplex.Diag (n + 1) => D.C i.1.1 i.1.2) ⟨(0, n + 1), by omega⟩ (ε (n + 1) a)
-              ∈ LinearMap.ker (DoubleComplex.dTot D (n + 1)),
-            e (Submodule.Quotient.mk ⟨a, ha⟩) = Submodule.Quotient.mk ⟨_, hE⟩ := by p2m_exact_reverting @_root_.FermatProofs.S_DoubleComplex_exists_HTot_equiv_mk_eq_mk_single_of_rows_exact_of_augmentation.solution
-end
-section
 namespace FermatProofs.S_DoubleComplex_exists_HTot_transpose_equiv_mk_eq_mk_swap
 
 set_option autoImplicit false
@@ -400,30 +356,11 @@ open DoubleComplex
 
 variable {R : Type u} [CommRing R]
 
-theorem neg_one_pow_eq_of_even_add {a b : ℕ} (h : Even (a + b)) : ((-1 : ℤ) ^ a) = (-1) ^ b := by
-  obtain ⟨k, hk⟩ := h
-  have : ((-1 : ℤ) ^ a) * (-1) ^ b = 1 := by
-    rw [← pow_add, hk, ← two_mul, pow_mul, neg_one_sq, one_pow]
-  calc ((-1 : ℤ) ^ a) = (-1) ^ a * ((-1) ^ b * (-1) ^ b) := by rw [← pow_add, ← two_mul, pow_mul, neg_one_sq, one_pow, mul_one]
-    _ = ((-1) ^ a * (-1) ^ b) * (-1) ^ b := by rw [mul_assoc]
-    _ = (-1) ^ b := by rw [this, one_mul]
-
-theorem key_succ_succ (D : DoubleComplex.Bounded R) (p' q' : ℕ) (x₁ : D.C p' (q' + 1)) (x₂ : D.C (p' + 1) q') :
-    D.dH p' (q' + 1) (((-1 : ℤ) ^ (p' * (q' + 1))) • x₁) +
-        ((-1 : ℤ) ^ (p' + 1)) • D.dV (p' + 1) q' (((-1 : ℤ) ^ ((p' + 1) * q')) • x₂) =
-      ((-1 : ℤ) ^ ((p' + 1) * (q' + 1))) •
-        (D.dV (p' + 1) q' x₂ + ((-1 : ℤ) ^ (q' + 1)) • D.dH p' (q' + 1) x₁) := by
-  have h1 : ((-1 : ℤ) ^ (p' * (q' + 1))) = (-1) ^ ((p' + 1) * (q' + 1)) * (-1) ^ (q' + 1) := by
-    rw [← pow_add]; exact neg_one_pow_eq_of_even_add ⟨p' * (q' + 1) + (q' + 1), by ring⟩
-  have h2 : ((-1 : ℤ) ^ (p' + 1)) * (-1) ^ ((p' + 1) * q') = (-1) ^ ((p' + 1) * (q' + 1)) := by
-    rw [← pow_add]; exact neg_one_pow_eq_of_even_add ⟨(p' + 1) * (q' + 1), by ring⟩
-  rw [map_zsmul, map_zsmul, smul_smul, smul_add, smul_smul, h1, h2]
-  exact add_comm _ _
-
 end TotalHomologyTranspose
 
 open DoubleComplex TotalHomologyTranspose
 
+open FermatProofs.S_DoubleComplex_nonempty_HTot_transpose_equiv.TotalCohomologyTranspose (key_succ_succ)
 theorem solution
     {R : Type u} [CommRing R] (D : DoubleComplex.Bounded R) (n : ℕ) :
     ∃ e : DoubleComplex.TotalComplexCohomology (DoubleComplex.transpose D) n ≃ₗ[R] DoubleComplex.TotalComplexCohomology D n,
@@ -529,22 +466,6 @@ end S_DoubleComplex_exists_HTot_transpose_equiv_mk_eq_mk_swap
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-universe u
-
-theorem DoubleComplex.exists_HTot_transpose_equiv_mk_eq_mk_swap
-    {R : Type u} [CommRing R] (D : DoubleComplex.Bounded R) (n : ℕ) :
-    ∃ e : DoubleComplex.TotalComplexCohomology (DoubleComplex.transpose D) n ≃ₗ[R] DoubleComplex.TotalComplexCohomology D n,
-      ∀ (z : DoubleComplex.Tot (DoubleComplex.transpose D) n)
-        (hz : z ∈ LinearMap.ker (DoubleComplex.dTot (DoubleComplex.transpose D) n)),
-        ∃ hSz : (fun pq : DoubleComplex.Diag n =>
-            ((-1 : ℤ) ^ (pq.1.1 * pq.1.2)) • (show D.C pq.1.1 pq.1.2 from z ⟨(pq.1.2, pq.1.1), by have := pq.2; omega⟩))
-              ∈ LinearMap.ker (DoubleComplex.dTot D n),
-          e (Submodule.Quotient.mk ⟨z, hz⟩) = Submodule.Quotient.mk ⟨_, hSz⟩ := by p2m_exact_reverting @_root_.FermatProofs.S_DoubleComplex_exists_HTot_transpose_equiv_mk_eq_mk_swap.solution
-end
-section
 namespace FermatProofs.S_DoubleComplex_exists_HTot_equiv_of_levelwise_equiv_pinned
 
 set_option autoImplicit false
@@ -632,36 +553,8 @@ theorem main
 
 end TotalHomologyLevelwiseEquiv
 
-theorem solution
-    {R : Type u} [CommRing R] (D D' : DoubleComplex.Bounded R)
-    (e : ∀ p q : ℕ, D.C p q ≃ₗ[R] D'.C p q)
-    (hH : ∀ (p q : ℕ) (x : D.C p q), e (p + 1) q (D.dH p q x) = D'.dH p q (e p q x))
-    (hV : ∀ (p q : ℕ) (x : D.C p q), e p (q + 1) (D.dV p q x) = D'.dV p q (e p q x))
-    (n : ℕ) :
-    ∃ E : DoubleComplex.TotalComplexCohomology D n ≃ₗ[R] DoubleComplex.TotalComplexCohomology D' n,
-      ∀ c : ↥(LinearMap.ker (DoubleComplex.dTot D n)),
-        ∃ hc : (fun i : DoubleComplex.Diag n => e i.1.1 i.1.2 (c.1 i)) ∈ LinearMap.ker (DoubleComplex.dTot D' n),
-          E (Submodule.Quotient.mk c) = Submodule.Quotient.mk ⟨_, hc⟩ :=
-  TotalHomologyLevelwiseEquiv.main D D' e hH hV n
 end S_DoubleComplex_exists_HTot_equiv_of_levelwise_equiv_pinned
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-universe u
-
-theorem DoubleComplex.exists_HTot_equiv_mk_eq_mk_of_levelwise_equiv
-    {R : Type u} [CommRing R] (D D' : DoubleComplex.Bounded R)
-    (e : ∀ p q : ℕ, D.C p q ≃ₗ[R] D'.C p q)
-    (hH : ∀ (p q : ℕ) (x : D.C p q), e (p + 1) q (D.dH p q x) = D'.dH p q (e p q x))
-    (hV : ∀ (p q : ℕ) (x : D.C p q), e p (q + 1) (D.dV p q x) = D'.dV p q (e p q x))
-    (n : ℕ) :
-    ∃ E : DoubleComplex.TotalComplexCohomology D n ≃ₗ[R] DoubleComplex.TotalComplexCohomology D' n,
-      ∀ c : ↥(LinearMap.ker (DoubleComplex.dTot D n)),
-        ∃ hc : (fun i : DoubleComplex.Diag n => e i.1.1 i.1.2 (c.1 i)) ∈ LinearMap.ker (DoubleComplex.dTot D' n),
-          E (Submodule.Quotient.mk c) = Submodule.Quotient.mk ⟨_, hc⟩ := by p2m_exact_reverting @_root_.FermatProofs.S_DoubleComplex_exists_HTot_equiv_of_levelwise_equiv_pinned.solution
 end
 section
 namespace FermatProofs.OrderedDifferentialOfExtension
@@ -673,106 +566,6 @@ universe u
 namespace AlternatingExtensionSigns
 
 open Equiv
-
-section Comb
-
-variable {ι : Type*} [LinearOrder ι] {n : ℕ}
-
-theorem units_pow_mul_self (m : ℕ) : ((-1 : ℤˣ) ^ m) * ((-1 : ℤˣ) ^ m) = 1 := Int.units_mul_self _
-
-theorem sorted_face_apply (u : Fin (n + 1) → ι) (hu : Function.Injective u) (j : Fin (n + 1)) (k : Fin n) :
-    (u ∘ j.succAbove) (Tuple.sort (u ∘ j.succAbove) k) = (u ∘ Tuple.sort u) (((Tuple.sort u).symm j).succAbove k) := by
-  show u (j.succAbove (Tuple.sort (u ∘ j.succAbove) k)) = u (Tuple.sort u (((Tuple.sort u).symm j).succAbove k))
-  rw [Tuple.succAbove_sort_comp_succAbove_eq u hu j k]
-
-theorem sign_sort_face (u : Fin (n + 1) → ι) (hu : Function.Injective u) (j : Fin (n + 1)) :
-    Equiv.Perm.sign (Tuple.sort (u ∘ j.succAbove)) =
-      (-1) ^ ((((Tuple.sort u).symm j) : ℕ) + (j : ℕ)) * Equiv.Perm.sign (Tuple.sort u) := by
-  set σ := Tuple.sort u with hσ
-  set i := σ.symm j with hi
-  have hσi : σ i = j := by rw [hi, Equiv.apply_symm_apply]
-  obtain ⟨τ, hτ, hsign⟩ := Equiv.Perm.exists_comp_succAbove_eq_succAbove_comp_and_sign_eq σ i
-  rw [hσi] at hτ hsign
-  have hτeq : τ = Tuple.sort (u ∘ j.succAbove) := by
-    refine Equiv.ext fun k => ?_
-    apply Fin.succAbove_right_injective (p := j)
-    show j.succAbove (τ k) = j.succAbove (Tuple.sort (u ∘ j.succAbove) k)
-    rw [← hτ k, Tuple.succAbove_sort_comp_succAbove_eq u hu j k]
-  rw [← hτeq, hsign, ← mul_assoc, units_pow_mul_self, one_mul]
-
-theorem collision (u : Fin (n + 1) → ι) {a b : Fin (n + 1)} (hab : a ≠ b) (huab : u a = u b)
-    (ha : Function.Injective (u ∘ a.succAbove)) :
-    Function.Injective (u ∘ b.succAbove) ∧
-    (u ∘ b.succAbove) ∘ Tuple.sort (u ∘ b.succAbove) = (u ∘ a.succAbove) ∘ Tuple.sort (u ∘ a.succAbove) ∧
-    Equiv.Perm.sign (Tuple.sort (u ∘ b.succAbove)) = -((-1) ^ ((a : ℕ) + (b : ℕ)) * Equiv.Perm.sign (Tuple.sort (u ∘ a.succAbove))) := by
-  obtain ⟨π, hπ, hsign⟩ := Equiv.Perm.exists_comp_succAbove_eq_succAbove_comp_and_sign_eq (Equiv.swap a b) b
-  rw [Equiv.swap_apply_right] at hπ hsign
-
-  have hcomp : u ∘ b.succAbove = (u ∘ a.succAbove) ∘ π := by
-    funext k
-    show u (b.succAbove k) = u (a.succAbove (π k))
-    rw [← hπ k]
-    by_cases hk : b.succAbove k = a
-    · rw [hk, Equiv.swap_apply_left, huab]
-    · rw [Equiv.swap_apply_of_ne_of_ne hk (Fin.succAbove_ne b k)]
-  have hinjb : Function.Injective (u ∘ b.succAbove) := by rw [hcomp]; exact ha.comp π.injective
-  refine ⟨hinjb, ?_, ?_⟩
-  · rw [hcomp]; exact Tuple.comp_perm_comp_sort_eq_comp_sort
-  ·
-    have hsort : π⁻¹ * Tuple.sort (u ∘ a.succAbove) = Tuple.sort (u ∘ b.succAbove) := by
-      rw [Tuple.eq_sort_iff]
-      refine ⟨?_, ?_⟩
-      · rw [hcomp]
-        intro x y hxy
-        show ((u ∘ a.succAbove) ∘ π) ((π⁻¹ * Tuple.sort (u ∘ a.succAbove)) x) ≤ ((u ∘ a.succAbove) ∘ π) ((π⁻¹ * Tuple.sort (u ∘ a.succAbove)) y)
-        have hππ : ∀ z, π (π⁻¹ z) = z := fun z => Equiv.apply_symm_apply π z
-        simp only [Function.comp_apply, Equiv.Perm.coe_mul, hππ]
-        exact Tuple.monotone_sort (u ∘ a.succAbove) hxy
-      · intro x y hxy heq
-        exact absurd ((π⁻¹ * Tuple.sort (u ∘ a.succAbove)).injective (hinjb heq) ▸ hxy) (lt_irrefl _)
-    rw [← hsort, Equiv.Perm.sign_mul, Equiv.Perm.sign_inv, Equiv.Perm.sign_swap hab] at *
-
-    have hπs : Equiv.Perm.sign π = -((-1) ^ ((a : ℕ) + (b : ℕ))) := by
-      have := hsign
-      rw [add_comm] at this
-      calc Equiv.Perm.sign π = ((-1) ^ ((a : ℕ) + (b : ℕ)) * (-1) ^ ((a : ℕ) + (b : ℕ))) * Equiv.Perm.sign π := by
-            rw [units_pow_mul_self, one_mul]
-        _ = (-1) ^ ((a : ℕ) + (b : ℕ)) * -1 := by rw [mul_assoc, ← this]
-        _ = -((-1) ^ ((a : ℕ) + (b : ℕ))) := mul_neg_one _
-    rw [hπs, neg_mul]
-
-theorem exists_partner (u : Fin (n + 1) → ι) (hu : ¬ Function.Injective u) {a : Fin (n + 1)}
-    (ha : Function.Injective (u ∘ a.succAbove)) :
-    ∃ b, b ≠ a ∧ u a = u b ∧ ∀ c, c ≠ a → c ≠ b → ¬ Function.Injective (u ∘ c.succAbove) := by
-
-  have : ∃ x y, x ≠ y ∧ u x = u y := by
-    by_contra h; push Not at h; exact hu fun x y hxy => by_contra fun hne => h x y hne hxy
-  obtain ⟨x, y, hxy, huxy⟩ := this
-
-  have key : ∀ x y, x ≠ y → u x = u y → x = a ∨ y = a := by
-    intro x y hxy huxy
-    by_contra h; push Not at h
-    obtain ⟨x', hx'⟩ := Fin.exists_succAbove_eq h.1
-    obtain ⟨y', hy'⟩ := Fin.exists_succAbove_eq h.2
-    have : x' = y' := ha (by show u (a.succAbove x') = u (a.succAbove y'); rw [hx', hy', huxy])
-    exact hxy (by rw [← hx', ← hy', this])
-
-  have hb : ∃ b, b ≠ a ∧ u a = u b := by
-    rcases key x y hxy huxy with rfl | rfl
-    · exact ⟨y, hxy.symm, huxy⟩
-    · exact ⟨x, hxy, huxy.symm⟩
-  obtain ⟨b, hba, huab⟩ := hb
-  refine ⟨b, hba, huab, fun c hca hcb hinj => ?_⟩
-  obtain ⟨a', ha'⟩ := Fin.exists_succAbove_eq hca.symm
-  obtain ⟨b', hb'⟩ := Fin.exists_succAbove_eq hcb.symm
-  have : a' = b' := hinj (by show u (c.succAbove a') = u (c.succAbove b'); rw [ha', hb', huab])
-  exact hba (by rw [← hb', ← ha', this])
-
-end Comb
-
-theorem val_negOne_pow (m : ℕ) : (((-1 : ℤˣ) ^ m : ℤˣ) : ℤ) = (-1 : ℤ) ^ m := by
-  have h1 : (((-1 : ℤˣ) ^ m : ℤˣ) : ℤ) = ((-1 : ℤˣ) : ℤ) ^ m := Units.val_pow_eq_pow_val _ _
-  rw [h1, Units.val_neg, Units.val_one]
 
 end AlternatingExtensionSigns
 
@@ -796,8 +589,9 @@ theorem qb_eq_of_idx_eq {T T' : K.Idx m} (e : T = T') (W : V.Opens) (hW : W ≤ 
 
 end AlternatingExtensionChainMap
 
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_d_unitPullback.DCommAux (collision exists_partner sign_sort_face sorted_face_apply val_negOne_pow)
 open AlternatingExtensionSigns AlternatingExtensionChainMap in
-theorem od_oext_eq_oext_d_aux
+theorem _root_.AlgebraicGeometry.OModulePresheaf.od_oext_eq_oext_d
     {R : Type u} [CommRing R] {V : Scheme.{u}} {π : V ⟶ Spec (CommRingCat.of R)}
     (F : OModulePresheaf π) (K : V.OrderedAffineCover) (n : ℕ) (z : F.cochain K n) :
     F.od K n (F.orderedCochainExtension K n z) = F.orderedCochainExtension K (n + 1) (F.d K n z) := by
@@ -877,26 +671,8 @@ theorem od_oext_eq_oext_d_aux
       linear_combination (-((-1 : ℤ) ^ (a : ℕ)) * ((Equiv.Perm.sign (Tuple.sort (t ∘ a.succAbove)) : ℤˣ) : ℤ)) * h2
     rw [this, zero_smul]
 
-theorem solution
-    {R : Type u} [CommRing R] {V : Scheme.{u}} {π : V ⟶ Spec (CommRingCat.of R)}
-    (F : OModulePresheaf π) (K : V.OrderedAffineCover) (n : ℕ) (z : F.cochain K n) :
-    F.od K n (F.orderedCochainExtension K n z) = F.orderedCochainExtension K (n + 1) (F.d K n z) :=
-  od_oext_eq_oext_d_aux F K n z
 end OrderedDifferentialOfExtension
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-
-universe u
-
-theorem AlgebraicGeometry.OModulePresheaf.od_oext_eq_oext_d
-    {R : Type u} [CommRing R] {V : Scheme.{u}} {π : V ⟶ Spec (CommRingCat.of R)}
-    (F : OModulePresheaf π) (K : V.OrderedAffineCover) (n : ℕ) (z : F.cochain K n) :
-    F.od K n (F.orderedCochainExtension K n z) = F.orderedCochainExtension K (n + 1) (F.d K n z) := by p2m_exact_reverting @_root_.FermatProofs.OrderedDifferentialOfExtension.solution
 end
 section
 namespace FermatProofs.OrderedRestrictionOfExtension
@@ -912,7 +688,7 @@ open AlgebraicGeometry.OModulePresheaf AlgebraicGeometry.Scheme.OrderedAffineCov
 
 variable {R : Type u} [CommRing R] {V : Scheme.{u}} {π : V ⟶ Spec (CommRingCat.of R)}
 
-theorem orderedRestrict_orderedExtend (F : OModulePresheaf π) (K : V.OrderedAffineCover) (n : ℕ) (z : F.cochain K n) :
+theorem _root_.AlgebraicGeometry.OModulePresheaf.orderedRestrict_orderedExtend (F : OModulePresheaf π) (K : V.OrderedAffineCover) (n : ℕ) (z : F.cochain K n) :
     F.orderedCochainRestriction K n (F.orderedCochainExtension K n z) = z := by
   funext s
   have hinj : Function.Injective s.1 := s.2.injective
@@ -928,26 +704,8 @@ variable {R' : Type u} [CommRing R'] {X Y : Scheme.{u}}
 
 end OrderedCochainIdentities
 
-theorem solution
-    {R : Type u} [CommRing R] {V : Scheme.{u}} {π : V ⟶ Spec (CommRingCat.of R)}
-    (F : OModulePresheaf π) (K : V.OrderedAffineCover) (n : ℕ) (z : F.cochain K n) :
-    F.orderedCochainRestriction K n (F.orderedCochainExtension K n z) = z :=
-  OrderedCochainIdentities.orderedRestrict_orderedExtend F K n z
 end OrderedRestrictionOfExtension
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-
-universe u
-
-theorem AlgebraicGeometry.OModulePresheaf.orderedRestrict_orderedExtend
-    {R : Type u} [CommRing R] {V : Scheme.{u}} {π : V ⟶ Spec (CommRingCat.of R)}
-    (F : OModulePresheaf π) (K : V.OrderedAffineCover) (n : ℕ) (z : F.cochain K n) :
-    F.orderedCochainRestriction K n (F.orderedCochainExtension K n z) = z := by p2m_exact_reverting @_root_.FermatProofs.OrderedRestrictionOfExtension.solution
 end
 section
 namespace FermatProofs.OrderedUnitPullbackExtension
@@ -997,7 +755,7 @@ theorem ores_orderedUnitPullback_oext
 
 end OrderedCochainIdentities
 
-theorem solution
+theorem _root_.AlgebraicGeometry.OModulePresheaf.ores_orderedUnitPullback_oext
     {R R' : Type u} [CommRing R] [CommRing R'] {X Y : Scheme.{u}}
     (πX : X ⟶ Spec (CommRingCat.of R')) (πY : Y ⟶ Spec (CommRingCat.of R))
     (h : X ⟶ Y) (𝒲 : X.OrderedAffineCover) (𝒦 : Y.OrderedAffineCover) (lam : 𝒲.ι → 𝒦.ι)
@@ -1008,23 +766,6 @@ theorem solution
   OrderedCochainIdentities.ores_orderedUnitPullback_oext πX πY h 𝒲 𝒦 lam hlam n z
 end OrderedUnitPullbackExtension
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-
-universe u
-
-theorem AlgebraicGeometry.OModulePresheaf.ores_orderedUnitPullback_oext
-    {R R' : Type u} [CommRing R] [CommRing R'] {X Y : Scheme.{u}}
-    (πX : X ⟶ Spec (CommRingCat.of R')) (πY : Y ⟶ Spec (CommRingCat.of R))
-    (h : X ⟶ Y) (𝒲 : X.OrderedAffineCover) (𝒦 : Y.OrderedAffineCover) (lam : 𝒲.ι → 𝒦.ι)
-    (hlam : ∀ w, 𝒲.U w ≤ h ⁻¹ᵁ 𝒦.U (lam w)) (n : ℕ) (z : (OModulePresheaf.unit πY).cochain 𝒦 n) :
-    (OModulePresheaf.unit πX).orderedCochainRestriction 𝒲 n
-        (OModulePresheaf.orderedUnitPullback (πX := πX) h 𝒲 𝒦 lam hlam n ((OModulePresheaf.unit πY).orderedCochainExtension 𝒦 n z)) =
-      OModulePresheaf.unitPullback (πX := πX) h 𝒲 𝒦 lam hlam n z := by p2m_exact_reverting @_root_.FermatProofs.OrderedUnitPullbackExtension.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_Leray_exists_dTot_eq_single_biAug_unitPullback_sub_single_id
@@ -1052,13 +793,7 @@ theorem cat_apply_ge {a b : ℕ} (σ : 𝔓.Idx a) (τ : 𝒲.Idx b) (m : ℕ) (
     (h : ¬ (k : ℕ) < a + 1) : cat 𝔓 𝒲 lam σ τ m hm k = lam (τ.1 ⟨k - (a + 1), by omega⟩) := by
   simp only [cat, dite_eq_right h]
 
-omit 𝔓 𝒲 lam in
-theorem val_succAbove {m : ℕ} (p : Fin (m + 1)) (i : Fin m) :
-    (p.succAbove i).1 = if i.1 < p.1 then i.1 else i.1 + 1 := by
-  by_cases hi : Fin.castSucc i < p
-  · rw [Fin.succAbove_of_castSucc_lt _ _ hi, ite_eq_left (by simpa [Fin.lt_def] using hi)]; rfl
-  · rw [Fin.succAbove_of_le_castSucc _ _ (not_lt.1 hi), ite_eq_right (by simpa [Fin.lt_def] using hi)]; rfl
-
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_H0_eq_bot_and_forall_subsingleton_HSucc_restrict_of_subsingleton_HTot_biCech.K3Sol (val_succAbove)
 theorem orderedFace_cat_left {a b n : ℕ} (σ : 𝔓.Idx (a + 1)) (τ : 𝒲.Idx b) (hm : a + 1 + b + 2 = n + 3)
     (j : Fin (a + 2)) (hj : (j : ℕ) < n + 3) :
     𝔓.orderedFace (cat 𝔓 𝒲 lam σ τ (n + 3) hm) ⟨j, hj⟩ = cat 𝔓 𝒲 lam (𝔓.face σ j) τ (n + 2) (by omega) := by
@@ -1367,36 +1102,6 @@ end S_AlgebraicGeometry_OModulePresheaf_Leray_exists_dTot_eq_single_biAug_unitPu
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-
-universe u
-
-theorem AlgebraicGeometry.OModulePresheaf.Leray.exists_dTot_eq_single_biAug_unitPullback_sub_single_id
-    {R : Type u} [CommRing R] {X : Scheme.{u}} (π : X ⟶ Spec (CommRingCat.of R))
-    (𝔓 𝒲 : X.OrderedAffineCover) (lam : 𝒲.ι → 𝔓.ι) (hlam : ∀ w, 𝒲.U w ≤ (𝟙 X) ⁻¹ᵁ 𝔓.U (lam w)) :
-    (∀ z : ↥(LinearMap.ker ((OModulePresheaf.unit (𝟙 X ≫ π)).d 𝔓 0)),
-        OModulePresheaf.Leray.biAug (𝟙 X) π 𝔓 𝒲 0 (OModulePresheaf.unitPullback (πX := 𝟙 X ≫ π) (𝟙 X) 𝒲 𝔓 lam hlam 0 z.1) =
-          (fun στ : OModulePresheaf.Leray.BiIdx 𝔓 𝒲 0 0 => (X.presheaf.map (homOfLE ((inf_le_right :
-            OModulePresheaf.Leray.biOpen (𝟙 X) 𝔓 𝒲 0 0 στ.1 στ.2 ≤ (𝟙 X) ⁻¹ᵁ 𝔓.inter στ.1).trans
-              (Scheme.Hom.id_preimage (𝔓.inter στ.1)).le)).op).hom (z.1 στ.1) :
-            OModulePresheaf.Leray.bicomplexTerm (𝟙 X) π 𝔓 𝒲 0 0)) ∧
-    ∀ (n : ℕ) (z : ↥(LinearMap.ker ((OModulePresheaf.unit (𝟙 X ≫ π)).d 𝔓 (n + 1)))),
-      ∃ h : DoubleComplex.Tot (OModulePresheaf.Leray.LerayDoubleComplex (𝟙 X) π 𝔓 𝒲) n,
-        DoubleComplex.dTot (OModulePresheaf.Leray.LerayDoubleComplex (𝟙 X) π 𝔓 𝒲) n h =
-          Pi.single (M := fun i : DoubleComplex.Diag (n + 1) => (OModulePresheaf.Leray.LerayDoubleComplex (𝟙 X) π 𝔓 𝒲).C i.1.1 i.1.2)
-              ⟨(0, n + 1), by omega⟩
-              (OModulePresheaf.Leray.biAug (𝟙 X) π 𝔓 𝒲 (n + 1)
-                (OModulePresheaf.unitPullback (πX := 𝟙 X ≫ π) (𝟙 X) 𝒲 𝔓 lam hlam (n + 1) z.1)) -
-            Pi.single (M := fun i : DoubleComplex.Diag (n + 1) => (OModulePresheaf.Leray.LerayDoubleComplex (𝟙 X) π 𝔓 𝒲).C i.1.1 i.1.2)
-              ⟨(n + 1, 0), by omega⟩
-              (fun στ : OModulePresheaf.Leray.BiIdx 𝔓 𝒲 (n + 1) 0 => (X.presheaf.map (homOfLE ((inf_le_right :
-                OModulePresheaf.Leray.biOpen (𝟙 X) 𝔓 𝒲 (n + 1) 0 στ.1 στ.2 ≤ (𝟙 X) ⁻¹ᵁ 𝔓.inter στ.1).trans
-                  (Scheme.Hom.id_preimage (𝔓.inter στ.1)).le)).op).hom (z.1 στ.1)) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_Leray_exists_dTot_eq_single_biAug_unitPullback_sub_single_id.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_Leray_exists_levelwise_equiv_transpose_id
 
 set_option autoImplicit false
@@ -1477,33 +1182,6 @@ end FermatProofs
 end
 section
 
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-
-universe u
-
-theorem AlgebraicGeometry.OModulePresheaf.Leray.exists_levelwise_equiv_transpose_id
-    {R : Type u} [CommRing R] {X : Scheme.{u}} (π : X ⟶ Spec (CommRingCat.of R))
-    (𝔓 𝒲 : X.OrderedAffineCover) :
-    ∃ e : ∀ p q : ℕ, (OModulePresheaf.Leray.LerayDoubleComplex (𝟙 X) π 𝒲 𝔓).C p q ≃ₗ[R]
-        (DoubleComplex.transpose (OModulePresheaf.Leray.LerayDoubleComplex (𝟙 X) π 𝔓 𝒲)).C p q,
-      (∀ (p q : ℕ) (x : (OModulePresheaf.Leray.LerayDoubleComplex (𝟙 X) π 𝒲 𝔓).C p q),
-        e (p + 1) q ((OModulePresheaf.Leray.LerayDoubleComplex (𝟙 X) π 𝒲 𝔓).dH p q x) =
-          (DoubleComplex.transpose (OModulePresheaf.Leray.LerayDoubleComplex (𝟙 X) π 𝔓 𝒲)).dH p q (e p q x)) ∧
-      (∀ (p q : ℕ) (x : (OModulePresheaf.Leray.LerayDoubleComplex (𝟙 X) π 𝒲 𝔓).C p q),
-        e p (q + 1) ((OModulePresheaf.Leray.LerayDoubleComplex (𝟙 X) π 𝒲 𝔓).dV p q x) =
-          (DoubleComplex.transpose (OModulePresheaf.Leray.LerayDoubleComplex (𝟙 X) π 𝔓 𝒲)).dV p q (e p q x)) ∧
-      ∀ (p q : ℕ) (x : (OModulePresheaf.Leray.LerayDoubleComplex (𝟙 X) π 𝒲 𝔓).C p q) (σ : 𝔓.Idx q) (τ : 𝒲.Idx p),
-        (e p q x : OModulePresheaf.Leray.bicomplexTerm (𝟙 X) π 𝔓 𝒲 q p) (σ, τ) =
-          (X.presheaf.map (homOfLE (le_inf
-              (inf_le_right.trans (Scheme.Hom.id_preimage (𝔓.inter σ)).le)
-              ((Scheme.Hom.id_preimage (𝒲.inter τ)).ge.trans' inf_le_left) :
-            OModulePresheaf.Leray.biOpen (𝟙 X) 𝔓 𝒲 q p σ τ ≤ OModulePresheaf.Leray.biOpen (𝟙 X) 𝒲 𝔓 p q τ σ)).op).hom
-            (x (τ, σ)) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_Leray_exists_levelwise_equiv_transpose_id.solution
-end
-section
-
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_HSucc_equiv_unitPullback_id_of_isSeparated
 
 set_option autoImplicit false
@@ -1514,7 +1192,7 @@ universe u
 
 open AlgebraicGeometry.OModulePresheaf AlgebraicGeometry.OModulePresheaf.Leray
 
-theorem solution
+theorem _root_.AlgebraicGeometry.OModulePresheaf.exists_HSucc_equiv_unitPullback_id_of_isSeparated
     {R : Type u} [CommRing R] {X : Scheme.{u}} (π : X ⟶ Spec (CommRingCat.of R)) [IsSeparated π]
     (𝔓 𝒲 : X.OrderedAffineCover) (lam : 𝒲.ι → 𝔓.ι) (hlam : ∀ w, 𝒲.U w ≤ (𝟙 X) ⁻¹ᵁ 𝔓.U (lam w)) :
     ∃ (e₀ : ↥((OModulePresheaf.unit π).H0 𝔓) ≃ₗ[R] ↥((OModulePresheaf.unit π).H0 𝒲))
@@ -1550,21 +1228,21 @@ theorem solution
 
   obtain ⟨hrowsW, hkerW, hinjW⟩ := rows_exact (𝟙 X) π 𝔓 𝒲
   obtain ⟨hrowsP, hkerP, hinjP⟩ := rows_exact (𝟙 X) π 𝒲 𝔓
-  obtain ⟨⟨e0W, he0W⟩, hPW⟩ := DoubleComplex.exists_HTot_equiv_mk_eq_mk_single_of_rows_exact_of_augmentation (OModulePresheaf.Leray.LerayDoubleComplex (𝟙 X) π 𝔓 𝒲)
+  obtain ⟨⟨e0W, he0W⟩, hPW⟩ := FermatProofs.S_DoubleComplex_exists_HTot_equiv_mk_eq_mk_single_of_rows_exact_of_augmentation.solution (OModulePresheaf.Leray.LerayDoubleComplex (𝟙 X) π 𝔓 𝒲)
     (fun m => (OModulePresheaf.unit (𝟙 X ≫ π)).cochain 𝒲 m) (fun m => (OModulePresheaf.unit (𝟙 X ≫ π)).d 𝒲 m) (fun m => biAug (𝟙 X) π 𝔓 𝒲 m)
     hinjW (fun m => leray_dV_comp_biAug (𝟙 X) π 𝔓 𝒲 m) hkerW hrowsW
-  obtain ⟨⟨e0P, he0P⟩, hPP⟩ := DoubleComplex.exists_HTot_equiv_mk_eq_mk_single_of_rows_exact_of_augmentation (OModulePresheaf.Leray.LerayDoubleComplex (𝟙 X) π 𝒲 𝔓)
+  obtain ⟨⟨e0P, he0P⟩, hPP⟩ := FermatProofs.S_DoubleComplex_exists_HTot_equiv_mk_eq_mk_single_of_rows_exact_of_augmentation.solution (OModulePresheaf.Leray.LerayDoubleComplex (𝟙 X) π 𝒲 𝔓)
     (fun m => (OModulePresheaf.unit (𝟙 X ≫ π)).cochain 𝔓 m) (fun m => (OModulePresheaf.unit (𝟙 X ≫ π)).d 𝔓 m) (fun m => biAug (𝟙 X) π 𝒲 𝔓 m)
     hinjP (fun m => leray_dV_comp_biAug (𝟙 X) π 𝒲 𝔓 m) hkerP hrowsP
   choose eW heW using hPW
   choose eP heP using hPP
 
-  obtain ⟨el, helH, helV, hel⟩ := exists_levelwise_equiv_transpose_id π 𝔓 𝒲
-  have hE1 := fun n => DoubleComplex.exists_HTot_equiv_mk_eq_mk_of_levelwise_equiv (OModulePresheaf.Leray.LerayDoubleComplex (𝟙 X) π 𝒲 𝔓) (DoubleComplex.transpose (OModulePresheaf.Leray.LerayDoubleComplex (𝟙 X) π 𝔓 𝒲)) el helH helV n
+  obtain ⟨el, helH, helV, hel⟩ := FermatProofs.S_AlgebraicGeometry_OModulePresheaf_Leray_exists_levelwise_equiv_transpose_id.solution π 𝔓 𝒲
+  have hE1 := fun n => FermatProofs.S_DoubleComplex_exists_HTot_equiv_of_levelwise_equiv_pinned.TotalHomologyLevelwiseEquiv.main (OModulePresheaf.Leray.LerayDoubleComplex (𝟙 X) π 𝒲 𝔓) (DoubleComplex.transpose (OModulePresheaf.Leray.LerayDoubleComplex (𝟙 X) π 𝔓 𝒲)) el helH helV n
   choose E1 hE1' using hE1
-  have hE2 := fun n => DoubleComplex.exists_HTot_transpose_equiv_mk_eq_mk_swap (OModulePresheaf.Leray.LerayDoubleComplex (𝟙 X) π 𝔓 𝒲) n
+  have hE2 := fun n => FermatProofs.S_DoubleComplex_exists_HTot_transpose_equiv_mk_eq_mk_swap.solution (OModulePresheaf.Leray.LerayDoubleComplex (𝟙 X) π 𝔓 𝒲) n
   choose E2 hE2' using hE2
-  obtain ⟨hG30, hG3⟩ := exists_dTot_eq_single_biAug_unitPullback_sub_single_id π 𝔓 𝒲 lam hlam
+  obtain ⟨hG30, hG3⟩ := FermatProofs.S_AlgebraicGeometry_OModulePresheaf_Leray_exists_dTot_eq_single_biAug_unitPullback_sub_single_id.solution π 𝔓 𝒲 lam hlam
 
   have hcol : ∀ (m : ℕ) (z : (OModulePresheaf.unit (𝟙 X ≫ π)).cochain 𝔓 m),
       (show bicomplexTerm (𝟙 X) π 𝔓 𝒲 m 0 from el 0 m (biAug (𝟙 X) π 𝒲 𝔓 m z)) =
@@ -1634,27 +1312,4 @@ theorem solution
       exact (smul_zero _).symm
 end S_AlgebraicGeometry_OModulePresheaf_exists_HSucc_equiv_unitPullback_id_of_isSeparated
 end FermatProofs
-end
-section
-attribute [-instance] AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx
-attribute [-simp] AlgebraicGeometry.OModulePresheaf.Leray.restrictToPreimage_U AlgebraicGeometry.Scheme.OrderedAffineCover.toCoverOf_U AlgebraicGeometry.Scheme.OrderedAffineCoverOf.mk.sizeOf_spec AlgebraicGeometry.Scheme.OrderedAffineCoverOf.mk.injEq AlgebraicGeometry.Scheme.OrderedAffineCover.restrict_U AlgebraicGeometry.OModulePresheaf.Hom.mk.injEq AlgebraicGeometry.OModulePresheaf.Hom.id_app AlgebraicGeometry.OModulePresheaf.AffHom.appSections_apply AlgebraicGeometry.OModulePresheaf.AffHom.comp_app AlgebraicGeometry.OModulePresheaf.AffSES.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.AffHom.kerMap_coe AlgebraicGeometry.OModulePresheaf.AffHom.id_app AlgebraicGeometry.OModulePresheaf.Hom.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.Hom.toAffHom_app AlgebraicGeometry.OModulePresheaf.SES.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.AffHom.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.Hom.comp_app AlgebraicGeometry.OModulePresheaf.SES.mk.injEq AlgebraicGeometry.OModulePresheaf.AffHom.mk.injEq AlgebraicGeometry.OModulePresheaf.Hom.appSections_apply AlgebraicGeometry.OModulePresheaf.AffSES.mk.injEq
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits TensorProduct AlgebraicGeometry
-
-universe u
-
-theorem AlgebraicGeometry.OModulePresheaf.exists_HSucc_equiv_unitPullback_id_of_isSeparated
-    {R : Type u} [CommRing R] {X : Scheme.{u}} (π : X ⟶ Spec (CommRingCat.of R)) [IsSeparated π]
-    (𝔓 𝒲 : X.OrderedAffineCover) (lam : 𝒲.ι → 𝔓.ι) (hlam : ∀ w, 𝒲.U w ≤ (𝟙 X) ⁻¹ᵁ 𝔓.U (lam w)) :
-    ∃ (e₀ : ↥((OModulePresheaf.unit π).H0 𝔓) ≃ₗ[R] ↥((OModulePresheaf.unit π).H0 𝒲))
-      (e : ∀ n : ℕ, (OModulePresheaf.unit π).HSucc 𝔓 n ≃ₗ[R] (OModulePresheaf.unit π).HSucc 𝒲 n),
-      (∀ z : ↥((OModulePresheaf.unit π).H0 𝔓),
-        ((e₀ z : ↥((OModulePresheaf.unit π).H0 𝒲)) : (OModulePresheaf.unit π).cochain 𝒲 0) =
-          OModulePresheaf.unitPullback (πX := π) (𝟙 X) 𝒲 𝔓 lam hlam 0 z.1) ∧
-      (∀ (n : ℕ) (z : ↥(LinearMap.ker ((OModulePresheaf.unit π).d 𝔓 (n + 1)))),
-        ∃ hz : OModulePresheaf.unitPullback (πX := π) (𝟙 X) 𝒲 𝔓 lam hlam (n + 1) z.1 ∈
-            LinearMap.ker ((OModulePresheaf.unit π).d 𝒲 (n + 1)),
-          e n (Submodule.Quotient.mk z) = Submodule.Quotient.mk ⟨_, hz⟩) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_HSucc_equiv_unitPullback_id_of_isSeparated.solution
 end

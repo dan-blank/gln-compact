@@ -6,6 +6,7 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleShea
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.ModuleInvertible
 import Mathlib.CategoryTheory.Adjunction.Mates
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.BraidEvaluationAndBidualIso
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.GenericPointNotInSupportMonoidal
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_dual_iso_module_zeroSchemeIdeal
 attribute [-instance] PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_pullback_oplax_tensorator PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback
@@ -70,11 +71,12 @@ lemma ofUnitSection_sectionDual_app (s : 𝟙_ X.Modules ⟶ M) (U : X.Opens)
         Subsingleton.elim _ _, op_id, CategoryTheory.Functor.map_id]
     rfl
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_genericPoint_notMem_support_zeroSchemeIdeal_monoidalV2.AlgebraicGeometry (Scheme.Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq)
 lemma sectionDual_app_mem (hM : Scheme.Modules.IsInvertible M) (s : 𝟙_ X.Modules ⟶ M)
     (V : X.affineOpens) (t : Γ(Scheme.Modules.dual M, V.1)) :
     ofUnitSection V.1 ((sectionDual s).app V.1 t) ∈ (zeroSchemeIdeal s).ideal V := by
   rw [ofUnitSection_sectionDual_app]
-  exact (hM.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq s).1 V (coeff_mem_coeffIdeal s V.1 _)
+  exact (Scheme.Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq hM s).1 V (coeff_mem_coeffIdeal s V.1 _)
 
 def pushUnit (I : X.IdealSheafData) : X.Modules :=
   (show SheafOfModules X.ringCatSheaf from
@@ -132,7 +134,7 @@ lemma isIso_of_comp_moduleι_eq (hM : Scheme.Modules.IsInvertible M) (s : 𝟙_ 
   intro U y x hx
   obtain ⟨V, hxV, hVU, ⟨τ⟩⟩ := hM.exists_restrict_iso hx
   refine ⟨V.1, hVU, hxV, ?_⟩
-  obtain ⟨hspan, -⟩ := (hM.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq s).2 V τ
+  obtain ⟨hspan, -⟩ := (Scheme.Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq hM s).2 V τ
   rw [hI] at hspan
   have hmem : ofUnitSection V.1 (I.moduleι.app V.1 (I.module.presheaf.map (homOfLE hVU).op y)) ∈
       Ideal.span {coeff s V.1 τ.hom} := by

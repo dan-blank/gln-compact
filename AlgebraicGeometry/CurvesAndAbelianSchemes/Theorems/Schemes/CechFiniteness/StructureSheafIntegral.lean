@@ -16,6 +16,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.Dou
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.DoubleComplex.BoundedSpectralSequence
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.ShortExactLeft
 import Mathlib.RingTheory.Noetherian.Basic
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.DoubleComplex.TotalCohomologyOfExactRows
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Projective.SegreEmbedding
 section
 namespace FermatProofs.S_AlgebraicGeometry_ChowDatum_nonempty
 
@@ -776,7 +778,7 @@ p2m_reactivate "FermatProofs.S_AlgebraicGeometry_ChowDatum_nonempty.AlgebraicGeo
 end AlgebraicGeometry
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_ChowDatum_nonempty.AlgebraicGeometry.ChowLemma FermatProofs.S_AlgebraicGeometry_ChowDatum_nonempty.AlgebraicGeometry"
 
-theorem solution {R : Type u} [CommRing R] [IsNoetherianRing R] {V : AlgebraicGeometry.Scheme.{u}}
+theorem _root_.AlgebraicGeometry.ChowDatum.nonempty {R : Type u} [CommRing R] [IsNoetherianRing R] {V : AlgebraicGeometry.Scheme.{u}}
     (π : V ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.IsProper π] [AlgebraicGeometry.IsIntegral V] :
     Nonempty (AlgebraicGeometry.ChowDatum π) :=
   AlgebraicGeometry.ChowLemma.chowDatum_nonempty π
@@ -785,16 +787,6 @@ end
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_ChowDatum_nonempty.AlgebraicGeometry.ChowLemma FermatProofs.S_AlgebraicGeometry_ChowDatum_nonempty.AlgebraicGeometry"
 end S_AlgebraicGeometry_ChowDatum_nonempty
 end FermatProofs
-end
-section
-
-open CategoryTheory AlgebraicGeometry
-
-attribute [local instance] MvPolynomial.gradedAlgebra
-
-universe u
-theorem AlgebraicGeometry.ChowDatum.nonempty {R : Type u} [CommRing R] [IsNoetherianRing R] {V : Scheme.{u}}
-    (π : V ⟶ Spec (.of R)) [IsProper π] [IsIntegral V] : Nonempty (ChowDatum π) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_ChowDatum_nonempty.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_ChowDatumProj_nonempty_of
@@ -828,144 +820,16 @@ section ChartHom
 
 variable (R : Type u) [CommRing R] (n p : ℕ)
 
-abbrev bigN : ℕ := (n + 1) * (p + 1) - 1
-
-theorem bigN_succ :
-    (n + 1) * (p + 1) = bigN n p + 1 := by
-  have h : 0 < (n + 1) * (p + 1) := Nat.mul_pos (Nat.succ_pos n) (Nat.succ_pos p)
-  unfold bigN; omega
-
-def idx : Fin (n + 1) × Fin (p + 1) ≃ Fin (bigN n p + 1) :=
-  finProdFinEquiv.trans (finCongr (bigN_succ n p))
-
 variable (i : Fin (n + 1)) (j : Fin (p + 1))
 
+open FermatProofs.S_AlgebraicGeometry_exists_isClosedImmersion_projSpace_pullback_of_isClosedImmersion.AlgebraicGeometry.ProjSpace.Segre (bigN)
 local notation "N" => bigN n p
 local notation "𝒜ˣ" => MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R
 local notation "𝒜ʸ" => MvPolynomial.homogeneousSubmodule (Fin (p + 1)) R
 local notation "𝒜ᶻ" => MvPolynomial.homogeneousSubmodule (Fin (N + 1)) R
 
-abbrev Tij : Type u :=
-  (Away 𝒜ˣ (MvPolynomial.X i)) ⊗[R] (Away 𝒜ʸ (MvPolynomial.X j))
-
 local notation "Aˣ" => Away 𝒜ˣ (MvPolynomial.X i)
 local notation "Aʸ" => Away 𝒜ʸ (MvPolynomial.X j)
-
-def preSegre : MvPolynomial (Fin (N + 1)) R →ₐ[R] (Aˣ ⊗[R] Aʸ) :=
-  MvPolynomial.aeval
-    (fun α => ((ProjSpace.ratio R n i ((idx n p).symm α).1)
-      ⊗ₜ[R] (ProjSpace.ratio R p j ((idx n p).symm α).2) : Aˣ ⊗[R] Aʸ))
-
-theorem preSegre_apply (k : Fin (n + 1)) (l : Fin (p + 1)) :
-    preSegre R n p i j (MvPolynomial.X (idx n p (k, l)))
-      = ((ProjSpace.ratio R n i k) ⊗ₜ[R] (ProjSpace.ratio R p j l) :
-          Aˣ ⊗[R] Aʸ) := by
-  unfold preSegre
-  rw [MvPolynomial.aeval_X, Equiv.symm_apply_apply]
-
-theorem preSegre_unit :
-    (preSegre R n p i j).toRingHom
-        (MvPolynomial.X (idx n p (i, j))) = 1 := by
-  show preSegre R n p i j (MvPolynomial.X (idx n p (i, j))) = 1
-  rw [preSegre_apply, ProjSpace.ratio_self, ProjSpace.ratio_self,
-    Algebra.TensorProduct.one_def]
-
-theorem preSegre_mulone :
-    (preSegre R n p i j).toRingHom
-        (X (idx n p (i, j))) * 1 = 1 := by
-  rw [preSegre_unit, mul_one]
-
-def segreLift :
-    Localization.Away (X (idx n p (i, j)) :
-      MvPolynomial (Fin (N + 1)) R) →+* Tij R n p i j :=
-  Localization.awayLift (preSegre R n p i j).toRingHom
-    (MvPolynomial.X (idx n p (i, j)))
-    ⟨⟨(preSegre R n p i j).toRingHom (X (idx n p (i, j))),
-      1, preSegre_mulone R n p i j,
-      (one_mul _).trans (preSegre_unit R n p i j)⟩, rfl⟩
-
-def segreChart :
-    Away 𝒜ᶻ (MvPolynomial.X (idx n p (i, j)))
-      →+* Tij R n p i j :=
-  (segreLift R n p i j).comp
-    (algebraMap (Away 𝒜ᶻ (MvPolynomial.X (idx n p (i, j))))
-      (Localization.Away (MvPolynomial.X (idx n p (i, j)))))
-
-theorem segreChart_ratio (k : Fin (n + 1)) (l : Fin (p + 1)) :
-    segreChart R n p i j
-        (ProjSpace.ratio R N (idx n p (i, j))
-          (idx n p (k, l)))
-      = ((ProjSpace.ratio R n i k) ⊗ₜ[R] (ProjSpace.ratio R p j l) :
-          Tij R n p i j) := by
-  unfold segreChart segreLift Localization.awayLift
-  rw [RingHom.comp_apply, HomogeneousLocalization.algebraMap_apply,
-    ProjSpace.ratio, Away.val_mk, Localization.mk_eq_mk', IsLocalization.Away.lift,
-    IsLocalization.lift_mk'_spec, map_pow, pow_one, preSegre_unit, one_mul]
-  exact preSegre_apply R n p i j k l
-
-theorem segreChart_algebraMap (r : R) :
-    segreChart R n p i j
-        (algebraMap R (Away 𝒜ᶻ (X (idx n p (i, j)))) r)
-      = ((1 : Aˣ) ⊗ₜ[R] algebraMap R Aʸ r : Aˣ ⊗[R] Aʸ) := by
-  unfold segreChart segreLift
-  rw [RingHom.comp_apply, HomogeneousLocalization.algebraMap_apply,
-    ProjSpace.val_algebraMap]
-  erw [IsLocalization.lift_eq]
-  have := (preSegre R n p i j).commutes r
-  rw [Algebra.TensorProduct.algebraMap_apply'] at this
-  exact this
-
-theorem segreChart_surjective :
-    Function.Surjective (segreChart R n p i j) := by
-  intro z
-  suffices h : z ∈ (segreChart R n p i j).range from h
-  have hswap : ∀ r, ((1:Aˣ) ⊗ₜ[R] algebraMap R Aʸ r : Aˣ ⊗[R] Aʸ)
-      = (algebraMap R Aˣ r) ⊗ₜ[R] (1:Aʸ) := fun r => by
-    rw [Algebra.algebraMap_eq_smul_one (A := Aʸ), Algebra.algebraMap_eq_smul_one (A := Aˣ)]
-    exact (TensorProduct.smul_tmul r (1:Aˣ) (1:Aʸ)).symm
-  have hR : ∀ r, ((algebraMap R Aˣ r) ⊗ₜ[R] (1 : Aʸ) : Aˣ ⊗[R] Aʸ)
-      ∈ (segreChart R n p i j).range :=
-    fun r => ⟨algebraMap R _ r,
-      (segreChart_algebraMap R n p i j r).trans (hswap r)⟩
-  have hx : ∀ k, (ProjSpace.ratio R n i k ⊗ₜ[R] (1 : Aʸ) : Aˣ ⊗[R] Aʸ)
-      ∈ (segreChart R n p i j).range := fun k => by
-    rw [show (1 : Aʸ) = ProjSpace.ratio R p j j from (ProjSpace.ratio_self R p j).symm]
-    exact ⟨_, segreChart_ratio R n p i j k j⟩
-  have hy : ∀ l, ((1 : Aˣ) ⊗ₜ[R] ProjSpace.ratio R p j l : Aˣ ⊗[R] Aʸ)
-      ∈ (segreChart R n p i j).range := fun l => by
-    rw [show (1 : Aˣ) = ProjSpace.ratio R n i i from (ProjSpace.ratio_self R n i).symm]
-    exact ⟨_, segreChart_ratio R n p i j i l⟩
-  induction z using TensorProduct.induction_on with
-  | zero => exact Subring.zero_mem _
-  | add a b ha hb => exact Subring.add_mem _ ha hb
-  | tmul a b =>
-    rw [show (a ⊗ₜ[R] b : Aˣ ⊗[R] Aʸ) = (a ⊗ₜ[R] (1:Aʸ)) * ((1:Aˣ) ⊗ₜ[R] b) by
-      rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]]
-    refine Subring.mul_mem _ ?_ ?_
-    · have ha : a ∈ Algebra.adjoin R (Set.range (ProjSpace.ratio R n i)) := by
-        rw [ProjSpace.adjoin_range_ratio]; exact Algebra.mem_top
-      refine Algebra.adjoin_induction
-        (fun c ⟨k, hk⟩ => hk ▸ hx k)
-        (fun r => ?_)
-        (fun a b _ _ ha hb => by rw [TensorProduct.add_tmul]; exact Subring.add_mem _ ha hb)
-        (fun a b _ _ ha hb => by
-          rw [show ((a * b) ⊗ₜ[R] (1:Aʸ) : Aˣ ⊗[R] Aʸ) = (a ⊗ₜ 1) * (b ⊗ₜ 1) by
-            rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one]]
-          exact Subring.mul_mem _ ha hb)
-        ha
-      exact hR r
-    · have hb : b ∈ Algebra.adjoin R (Set.range (ProjSpace.ratio R p j)) := by
-        rw [ProjSpace.adjoin_range_ratio]; exact Algebra.mem_top
-      refine Algebra.adjoin_induction
-        (fun c ⟨l, hl⟩ => hl ▸ hy l)
-        (fun r => ?_)
-        (fun a b _ _ ha hb => by rw [TensorProduct.tmul_add]; exact Subring.add_mem _ ha hb)
-        (fun a b _ _ ha hb => by
-          rw [show ((1:Aˣ) ⊗ₜ[R] (a * b) : Aˣ ⊗[R] Aʸ) = (1 ⊗ₜ a) * (1 ⊗ₜ b) by
-            rw [Algebra.TensorProduct.tmul_mul_tmul, one_mul]]
-          exact Subring.mul_mem _ ha hb)
-        hb
-      rw [hswap r]; exact hR r
 
 end ChartHom
 
@@ -973,22 +837,13 @@ section ProductCover
 
 variable (R : Type u) [CommRing R] (n p : ℕ)
 
+open FermatProofs.S_AlgebraicGeometry_exists_isClosedImmersion_projSpace_pullback_of_isClosedImmersion.AlgebraicGeometry.ProjSpace.Segre (bigN)
 local notation "N" => bigN n p
 local notation "𝒜ˣ" => MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R
 local notation "𝒜ʸ" => MvPolynomial.homogeneousSubmodule (Fin (p + 1)) R
 local notation "𝒜ᶻ" => MvPolynomial.homogeneousSubmodule (Fin (N + 1)) R
 
-def prodCover :
-    (pullback (ProjSpace.π R n) (ProjSpace.π R p)).OpenCover :=
-  Scheme.Pullback.openCoverOfLeftRight
-    (ProjSpace.affineOpenCover R n).openCover (ProjSpace.affineOpenCover R p).openCover _ _
-
-def chartIso (i : Fin (n + 1)) (j : Fin (p + 1)) :
-    (prodCover R n p).X (i, j)
-      ≅ Spec (.of <| (Away 𝒜ˣ (X i)) ⊗[R] (Away 𝒜ʸ (X j))) :=
-  pullback.congrHom (ProjSpace.awayι_comp_π R n i) (ProjSpace.awayι_comp_π R p j)
-    ≪≫ pullbackSpecIso R (Away 𝒜ˣ (X i)) (Away 𝒜ʸ (X j))
-
+open FermatProofs.S_AlgebraicGeometry_exists_isClosedImmersion_projSpace_pullback_of_isClosedImmersion.AlgebraicGeometry.ProjSpace.Segre (chartIso idx prodCover segreChart)
 def chartMap (i : Fin (n + 1)) (j : Fin (p + 1)) :
     (prodCover R n p).X (i, j) ⟶ Proj 𝒜ᶻ :=
   (chartIso R n p i j).hom
@@ -996,6 +851,7 @@ def chartMap (i : Fin (n + 1)) (j : Fin (p + 1)) :
     ≫ Proj.awayι 𝒜ᶻ (MvPolynomial.X (idx n p (i, j)))
         (ProjSpace.X_mem_one R N (idx n p (i, j))) one_pos
 
+open FermatProofs.S_AlgebraicGeometry_exists_isClosedImmersion_projSpace_pullback_of_isClosedImmersion.AlgebraicGeometry.ProjSpace.Segre (segreChart_algebraMap)
 theorem chartMap_over (ij : Fin (n + 1) × Fin (p + 1)) :
     chartMap R n p ij.1 ij.2 ≫ ProjSpace.π R N
       = (prodCover R n p).f ij
@@ -1068,113 +924,18 @@ theorem chartIso_incL (i : Fin (n + 1)) (j : Fin (p + 1)) :
     (chartIso R n p i j).hom
         ≫ Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom
             (A := Away 𝒜ˣ (X i)) (B := Away 𝒜ʸ (X j))))
-      = pullback.fst _ _ := by
-  rw [chartIso, Iso.trans_hom, Category.assoc]
-  erw [pullbackSpecIso_hom_fst R (Away 𝒜ˣ (X i)) (Away 𝒜ʸ (X j))]
-  rw [pullback.congrHom_hom]
-  exact (pullback.lift_fst _ _ _).trans (Category.comp_id _)
+      = pullback.fst _ _ :=
+  _root_.FermatProofs.S_AlgebraicGeometry_exists_isClosedImmersion_projSpace_pullback_of_isClosedImmersion.AlgebraicGeometry.ProjSpace.Segre.chartIso_incL R n p i j
 
 @[reassoc]
 theorem chartIso_incR (i : Fin (n + 1)) (j : Fin (p + 1)) :
     (chartIso R n p i j).hom
         ≫ Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight
             (R := R) (A := Away 𝒜ˣ (X i)) (B := Away 𝒜ʸ (X j))).toRingHom)
-      = pullback.snd _ _ := by
-  rw [chartIso, Iso.trans_hom, Category.assoc]
-  erw [pullbackSpecIso_hom_snd R (Away 𝒜ˣ (X i)) (Away 𝒜ʸ (X j))]
-  rw [pullback.congrHom_hom]
-  exact (pullback.lift_snd _ _ _).trans (Category.comp_id _)
+      = pullback.snd _ _ :=
+  _root_.FermatProofs.S_AlgebraicGeometry_exists_isClosedImmersion_projSpace_pullback_of_isClosedImmersion.AlgebraicGeometry.ProjSpace.Segre.chartIso_incR R n p i j
 
-theorem isLocElem_ratio (i k : Fin (n + 1)) :
-    HomogeneousLocalization.Away.isLocalizationElem
-        (ProjSpace.X_mem_one R n i) (ProjSpace.X_mem_one R n k)
-      = ProjSpace.ratio R n i k := by
-  apply HomogeneousLocalization.val_injective
-  simp only [HomogeneousLocalization.Away.isLocalizationElem,
-    HomogeneousLocalization.Away.val_mk, ProjSpace.ratio, pow_one]
-
-theorem range_SpecMap_awayMap (i k : Fin (n + 1)) :
-    Set.range (Spec.map (CommRingCat.ofHom (HomogeneousLocalization.awayMap 𝒜ˣ
-        (ProjSpace.X_mem_one R n k)
-        (rfl : (X i * X k : MvPolynomial (Fin (n+1)) R) = X i * X k)))).base
-      = (PrimeSpectrum.basicOpen (ProjSpace.ratio R n i k)
-          : Set (PrimeSpectrum (Away 𝒜ˣ (X i)))) := by
-  let := (HomogeneousLocalization.awayMap 𝒜ˣ (ProjSpace.X_mem_one R n k)
-    (rfl : (X i * X k : MvPolynomial (Fin (n+1)) R) = X i * X k)).toAlgebra
-  let := HomogeneousLocalization.Away.isLocalization_mul
-    (ProjSpace.X_mem_one R n i) (ProjSpace.X_mem_one R n k) rfl one_ne_zero
-  rw [← isLocElem_ratio R n i k]
-  exact PrimeSpectrum.localization_away_comap_range _ _
-
-theorem opensRange_prodCover_f (α : Fin (n + 1) × Fin (p + 1)) :
-    ((prodCover R n p).f α).opensRange
-      = pullback.fst (ProjSpace.π R n) (ProjSpace.π R p)
-          ⁻¹ᵁ (Proj.awayι 𝒜ˣ (X α.1) (ProjSpace.X_mem_one R n α.1) one_pos).opensRange
-        ⊓ pullback.snd (ProjSpace.π R n) (ProjSpace.π R p)
-          ⁻¹ᵁ (Proj.awayι 𝒜ʸ (X α.2) (ProjSpace.X_mem_one R p α.2) one_pos).opensRange := by
-  have key : Set.range ((prodCover R n p).f α).base
-      = (pullback.fst (ProjSpace.π R n) (ProjSpace.π R p)).base ⁻¹' Set.range
-          ((ProjSpace.affineOpenCover R n).openCover.f α.1).base
-        ∩ (pullback.snd (ProjSpace.π R n) (ProjSpace.π R p)).base ⁻¹' Set.range
-          ((ProjSpace.affineOpenCover R p).openCover.f α.2).base := by
-    dsimp only [prodCover, Scheme.Pullback.openCoverOfLeftRight_f]
-    exact Scheme.Pullback.range_map _ _ (ProjSpace.π R n) (ProjSpace.π R p)
-      ((ProjSpace.affineOpenCover R n).openCover.f α.1)
-      ((ProjSpace.affineOpenCover R p).openCover.f α.2) (𝟙 _)
-      (Category.comp_id _) (Category.comp_id _)
-  exact TopologicalSpace.Opens.ext key
-
-theorem awayMap_ratio_transition (i k a : Fin (n + 1)) :
-    (HomogeneousLocalization.awayMap 𝒜ˣ (ProjSpace.X_mem_one R n i)
-        (mul_comm (X i) (X k) : (X i * X k : MvPolynomial (Fin (n+1)) R) = X k * X i))
-      (ProjSpace.ratio R n k a)
-    * (HomogeneousLocalization.awayMap 𝒜ˣ (ProjSpace.X_mem_one R n k)
-        (rfl : (X i * X k : MvPolynomial (Fin (n+1)) R) = X i * X k))
-      (ProjSpace.ratio R n i k)
-    = (HomogeneousLocalization.awayMap 𝒜ˣ (ProjSpace.X_mem_one R n k)
-        (rfl : (X i * X k : MvPolynomial (Fin (n+1)) R) = X i * X k))
-      (ProjSpace.ratio R n i a) := by
-  apply HomogeneousLocalization.val_injective
-  simp only [HomogeneousLocalization.val_mul, ProjSpace.ratio,
-    HomogeneousLocalization.awayMap_mk, HomogeneousLocalization.Away.val_mk,
-    pow_one, Localization.mk_mul]
-  rw [Localization.mk_eq_mk_iff, Localization.r_iff_exists]
-  exact ⟨1, by push_cast; ring⟩
-
-theorem overlap_fst_condition (ij kl : Fin (n + 1) × Fin (p + 1)) :
-    (pullback.fst ((prodCover R n p).f ij)
-          ((prodCover R n p).f kl)
-        ≫ (chartIso R n p ij.1 ij.2).hom
-        ≫ Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeLeftRingHom))
-      ≫ Proj.awayι 𝒜ˣ (X ij.1) (ProjSpace.X_mem_one R n ij.1) one_pos
-    = (pullback.snd _ _
-        ≫ (chartIso R n p kl.1 kl.2).hom
-        ≫ Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeLeftRingHom))
-      ≫ Proj.awayι 𝒜ˣ (X kl.1) (ProjSpace.X_mem_one R n kl.1) one_pos := by
-  simp only [Category.assoc]
-  erw [chartIso_incL_assoc R n p ij.1 ij.2,
-    chartIso_incL_assoc R n p kl.1 kl.2]
-  erw [← prodCover_fst R n p ij, ← prodCover_fst R n p kl]
-  rw [← Category.assoc, pullback.condition, Category.assoc]; rfl
-
-theorem overlap_snd_condition (ij kl : Fin (n + 1) × Fin (p + 1)) :
-    (pullback.fst ((prodCover R n p).f ij)
-          ((prodCover R n p).f kl)
-        ≫ (chartIso R n p ij.1 ij.2).hom
-        ≫ Spec.map (CommRingCat.ofHom
-            (Algebra.TensorProduct.includeRight (R := R)).toRingHom))
-      ≫ Proj.awayι 𝒜ʸ (X ij.2) (ProjSpace.X_mem_one R p ij.2) one_pos
-    = (pullback.snd _ _
-        ≫ (chartIso R n p kl.1 kl.2).hom
-        ≫ Spec.map (CommRingCat.ofHom
-            (Algebra.TensorProduct.includeRight (R := R)).toRingHom))
-      ≫ Proj.awayι 𝒜ʸ (X kl.2) (ProjSpace.X_mem_one R p kl.2) one_pos := by
-  simp only [Category.assoc]
-  erw [chartIso_incR_assoc R n p ij.1 ij.2,
-    chartIso_incR_assoc R n p kl.1 kl.2]
-  erw [← prodCover_snd R n p ij, ← prodCover_snd R n p kl]
-  rw [← Category.assoc, pullback.condition, Category.assoc]; rfl
-
+open FermatProofs.S_AlgebraicGeometry_exists_isClosedImmersion_projSpace_pullback_of_isClosedImmersion.AlgebraicGeometry.ProjSpace.Segre (Tij awayMap_ratio_transition overlap_fst_condition overlap_snd_condition range_SpecMap_awayMap segreChart_ratio)
 theorem chartMap_compatible_on_overlap (ij kl : Fin (n + 1) × Fin (p + 1)) :
     pullback.fst ((prodCover R n p).f ij)
         ((prodCover R n p).f kl)
@@ -1460,6 +1221,7 @@ theorem segre2_over :
   rw [segre2, ← Category.assoc, Scheme.Cover.ι_glueMorphisms]
   exact chartMap_over R n p ij
 
+open FermatProofs.S_AlgebraicGeometry_exists_isClosedImmersion_projSpace_pullback_of_isClosedImmersion.AlgebraicGeometry.ProjSpace.Segre (isLocElem_ratio opensRange_prodCover_f)
 set_option maxHeartbeats 16000000 in
 
 theorem segre2_preimage (i : Fin (n + 1)) (j : Fin (p + 1)) :
@@ -1534,6 +1296,7 @@ theorem segre2_preimage (i : Fin (n + 1)) (j : Fin (p + 1)) :
   · exact (comp_eq_chart k l).le hq
   · exact (comp_eq_chart k l).ge hq
 
+open FermatProofs.S_AlgebraicGeometry_exists_isClosedImmersion_projSpace_pullback_of_isClosedImmersion.AlgebraicGeometry.ProjSpace.Segre (segreChart_surjective)
 set_option maxHeartbeats 25600000 in
 
 theorem segre2_closedImmersion :
@@ -1657,6 +1420,7 @@ def segreAux0 : SegreDatum R (Fin.elim0 : Fin 0 → ℕ) where
     show _ = 𝟙 (Spec (.of R))
     exact segreAux0_section R
 
+open FermatProofs.S_AlgebraicGeometry_exists_isClosedImmersion_projSpace_pullback_of_isClosedImmersion.AlgebraicGeometry.ProjSpace.Segre (bigN)
 def segreAuxSucc {m : ℕ} (e : Fin (m + 1) → ℕ)
     (ih : SegreDatum R (e ∘ Fin.succ)) : SegreDatum R e where
   Nd := bigN (e 0) ih.Nd
@@ -1728,7 +1492,7 @@ end ChowDatum
 p2m_export "AlgebraicGeometry" "ChowDatum.toChowDatumProj"
 p2m_open_scoped "AlgebraicGeometry.ChowDatum" in
 
-theorem ChowDatum.nonempty_chowDatumProj_of :
+theorem _root_.AlgebraicGeometry.ChowDatumProj.nonempty_of :
     Nonempty (ChowDatum π) → Nonempty (ChowDatumProj π) :=
   fun ⟨D⟩ => ⟨D.toChowDatumProj π⟩
 
@@ -1738,25 +1502,10 @@ p2m_reactivate "FermatProofs.S_AlgebraicGeometry_ChowDatumProj_nonempty_of.Algeb
 end AlgebraicGeometry
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_ChowDatumProj_nonempty_of.AlgebraicGeometry.ProjSpace FermatProofs.S_AlgebraicGeometry_ChowDatumProj_nonempty_of.AlgebraicGeometry.ProjSpace.Segre FermatProofs.S_AlgebraicGeometry_ChowDatumProj_nonempty_of.AlgebraicGeometry"
 
-theorem solution {R : Type u} [CommRing R] {V : AlgebraicGeometry.Scheme.{u}}
-    (π : V ⟶ AlgebraicGeometry.Spec (.of R)) :
-    Nonempty (AlgebraicGeometry.ChowDatum π) → Nonempty (AlgebraicGeometry.ChowDatumProj π) :=
-  AlgebraicGeometry.ChowDatum.nonempty_chowDatumProj_of π
-
 end
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_ChowDatumProj_nonempty_of.AlgebraicGeometry.ProjSpace FermatProofs.S_AlgebraicGeometry_ChowDatumProj_nonempty_of.AlgebraicGeometry.ProjSpace.Segre FermatProofs.S_AlgebraicGeometry_ChowDatumProj_nonempty_of.AlgebraicGeometry"
 end S_AlgebraicGeometry_ChowDatumProj_nonempty_of
 end FermatProofs
-end
-section
-
-open CategoryTheory AlgebraicGeometry
-
-attribute [local instance] MvPolynomial.gradedAlgebra
-
-universe u
-theorem AlgebraicGeometry.ChowDatumProj.nonempty_of {R : Type u} [CommRing R] {V : Scheme.{u}}
-    (π : V ⟶ Spec (.of R)) : Nonempty (ChowDatum π) → Nonempty (ChowDatumProj π) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_ChowDatumProj_nonempty_of.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_Leray_nonempty_HTot_equiv
@@ -1783,26 +1532,6 @@ namespace Leray
 p2m_export "AlgebraicGeometry.OModulePresheaf.Leray" "LerayDoubleComplex biAug dH dV rows_exact leray_dV_comp_biAug"
 namespace Stair
 p2m_open "AlgebraicGeometry.OModulePresheaf.Leray AlgebraicGeometry.OModulePresheaf AlgebraicGeometry"
-
-section Generic
-
-variable {R : Type u} [CommRing R] {D : DoubleComplex.Bounded R}
-
-theorem dTot_single_apply_succ {n pp q : ℕ} (h : pp + 1 + q = n + 1)
-    (j : DoubleComplex.Diag n) (x : D.C j.1.1 j.1.2) (hne : pp + 1 ≠ j.1.1) :
-    DoubleComplex.dTot D n
-        (Pi.single (M := fun i : DoubleComplex.Diag n => D.C i.1.1 i.1.2) j x)
-        ⟨(pp + 1, q), h⟩
-      = D.dH pp q (Pi.single (M := fun i : DoubleComplex.Diag n => D.C i.1.1 i.1.2)
-          j x ⟨(pp, q), by omega⟩) := by
-  match q, h with
-  | 0, h => exact DoubleComplex.dTot_apply_succ_zero h _
-  | q' + 1, h =>
-    rw [DoubleComplex.dTot_apply_succ_succ]
-    refine add_eq_left.mpr ?_
-    rw [Pi.single_eq_of_ne (fun heq => hne (congrArg (fun i => i.1.1) heq)), map_zero, smul_zero]
-
-end Generic
 
 section Edge
 
@@ -1869,6 +1598,7 @@ theorem eK'_chain (n : ℕ) :
       exact dH_biAug_eq_zero p πZ K K' (q' + 1) y
     · rw [eK'_apply_pos, map_zero]
 
+open FermatProofs.TotalCohomologyExactRows₂.TotalCohomologyEdgeEquiv (dTot_single_apply_succ)
 theorem stair_surj (n : ℕ)
     (c : DoubleComplex.Tot (DL) (n + 1)) (hc : DoubleComplex.dTot (DL) (n + 1) c = 0) :
     ∃ (y : (OModulePresheaf.unit (p ≫ πZ)).cochain K' (n + 1)) (bb : DoubleComplex.Tot (DL) n),
@@ -2114,20 +1844,6 @@ end S_AlgebraicGeometry_OModulePresheaf_Leray_nonempty_HTot_equiv
 end FermatProofs
 end
 section
-
-universe u
-
-open CategoryTheory AlgebraicGeometry
-
-theorem AlgebraicGeometry.OModulePresheaf.Leray.nonempty_HTot_lerayDoubleComplex_equiv
-    {R : Type u} [CommRing R] {V' Z : Scheme.{u}} (p : V' ⟶ Z) (πZ : Z ⟶ Spec (.of R))
-    [IsSeparated πZ] [IsSeparated (p ≫ πZ)] (K : Z.OrderedAffineCover) (K' : V'.OrderedAffineCover) :
-    Nonempty (DoubleComplex.TotalComplexCohomology (OModulePresheaf.Leray.LerayDoubleComplex p πZ K K') 0
-        ≃ₗ[R] (OModulePresheaf.unit (p ≫ πZ)).H0 K') ∧
-      ∀ n : ℕ, Nonempty (DoubleComplex.TotalComplexCohomology (OModulePresheaf.Leray.LerayDoubleComplex p πZ K K') (n + 1)
-        ≃ₗ[R] (OModulePresheaf.unit (p ≫ πZ)).HSucc K' n) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_Leray_nonempty_HTot_equiv.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_Leray_nonempty_E2I_equiv
 
 set_option autoImplicit false
@@ -2297,20 +2013,6 @@ end S_AlgebraicGeometry_OModulePresheaf_Leray_nonempty_E2I_equiv
 end FermatProofs
 end
 section
-
-universe u
-
-open CategoryTheory AlgebraicGeometry
-
-theorem AlgebraicGeometry.OModulePresheaf.Leray.nonempty_secondPage_leray_equiv_relHPresheaf
-    {R : Type u} [CommRing R] {V' Z : Scheme.{u}} (p : V' ⟶ Z) (πZ : Z ⟶ Spec (.of R))
-    (K : Z.OrderedAffineCover) (K' : V'.OrderedAffineCover) :
-    (∀ b : ℕ, Nonempty (DoubleComplex.E₂I (OModulePresheaf.Leray.LerayDoubleComplex p πZ K K') 0 b
-        ≃ₗ[R] (OModulePresheaf.Leray.relHPresheaf p πZ K' b).H0 K)) ∧
-      ∀ a b : ℕ, Nonempty (DoubleComplex.E₂I (OModulePresheaf.Leray.LerayDoubleComplex p πZ K K') (a + 1) b
-        ≃ₗ[R] (OModulePresheaf.Leray.relHPresheaf p πZ K' b).HSucc K a) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_Leray_nonempty_E2I_equiv.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_cechFinite_unit_of_isIntegral_of_ih
 attribute [-instance] ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.addCommGroup₂ ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero ProjSpaceCech.GradedModule.Presentation.fJ ProjSpaceCech.GradedModule.sec.instSMul ProjSpaceCech.Twist.H.module ProjSpaceCech.Idx.instFintype ProjSpaceCech.Twist.H.addCommGroup ProjSpaceCech.Idx.instDecidableEq ProjSpaceCech.Twist.Mon.instDecidableEq ProjSpaceCech.Twist.cochain.instAddCommGroup ProjSpaceCech.Twist.cochain.instModule AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero
 attribute [-simp] ProjSpaceCech.GradedModule.mk.injEq ProjSpaceCech.GradedModule.mk.sizeOf_spec ProjSpaceCech.GradedModule.Frac.mk.sizeOf_spec ProjSpaceCech.GradedModule.Presentation.mk.injEq ProjSpaceCech.GradedModule.Frac.mk.injEq ProjSpaceCech.GradedModule.Presentation.mk.sizeOf_spec ProjSpaceCech.GradedModule.Hom.shift_toLinearMap ProjSpaceCech.GradedModule.Hom.mk.sizeOf_spec ProjSpaceCech.GradedModule.Hom.mk.injEq AlgebraicGeometry.OModulePresheaf.prod_obj AlgebraicGeometry.OModulePresheaf.restrOpen_obj AlgebraicGeometry.OModulePresheaf.DevissageStep.mk.injEq AlgebraicGeometry.OModulePresheaf.pushforward_obj AlgebraicGeometry.OModulePresheaf.im_obj AlgebraicGeometry.OModulePresheaf.pow_obj AlgebraicGeometry.OModulePresheaf.fstHom_app AlgebraicGeometry.OModulePresheaf.ker_obj AlgebraicGeometry.OModulePresheaf.coker_obj AlgebraicGeometry.OModulePresheaf.DevissageStep.mk.sizeOf_spec AlgebraicGeometry.Scheme.OrderedAffineCover.preimage_U AlgebraicGeometry.OModulePresheaf.sndHom_app
@@ -2328,7 +2030,7 @@ p2m_export "AlgebraicGeometry" "IsProper Spec IsIntegral Scheme IsSeparated Sche
 namespace OModulePresheaf
 p2m_export "AlgebraicGeometry.OModulePresheaf" "CechFinite cechFinite_iff IsCoherent IsQuasicoherent SupportedIn unit cechFinite_unit_of_isClosedImmersion_proj cechFinite_of_affSES_left"
 namespace Leray
-p2m_export "AlgebraicGeometry.OModulePresheaf.Leray" "LerayDoubleComplex relHPresheaf nonempty_HTot_lerayDoubleComplex_equiv nonempty_secondPage_leray_equiv_relHPresheaf isCoherent_relHPresheaf_chow isQuasicoherent_relHPresheaf_chow supportedIn_relHPresheaf_chow exists_chowSES"
+p2m_export "AlgebraicGeometry.OModulePresheaf.Leray" "LerayDoubleComplex relHPresheaf isCoherent_relHPresheaf_chow isQuasicoherent_relHPresheaf_chow supportedIn_relHPresheaf_chow exists_chowSES"
 p2m_open "AlgebraicGeometry.OModulePresheaf.Leray AlgebraicGeometry.OModulePresheaf AlgebraicGeometry"
 
 variable {R : Type u} [CommRing R] [IsNoetherianRing R] {Z : Scheme.{u}}
@@ -2359,13 +2061,13 @@ theorem cechFinite_relHPresheaf_zero_chow (K : Z.OrderedAffineCover) (D : ChowDa
     rw [← D.hoverN]; exact cechFinite_unit_of_isClosedImmersion_proj D.ιN
   rw [OModulePresheaf.cechFinite_iff] at hiva
   have hH : ∀ n, Module.Finite R (DoubleComplex.TotalComplexCohomology LD n) := by
-    obtain ⟨⟨e0⟩, es⟩ := nonempty_HTot_lerayDoubleComplex_equiv D.p πZ K K'
+    obtain ⟨⟨e0⟩, es⟩ := FermatProofs.S_AlgebraicGeometry_OModulePresheaf_Leray_nonempty_HTot_equiv.solution D.p πZ K K'
     rintro (_ | n)
     · have := hiva.1; exact Module.Finite.equiv e0.symm
     · obtain ⟨e⟩ := es n
       have := hiva.2 n; exact Module.Finite.equiv e.symm
 
-  obtain ⟨e2z, e2s⟩ := nonempty_secondPage_leray_equiv_relHPresheaf D.p πZ K K'
+  obtain ⟨e2z, e2s⟩ := FermatProofs.S_AlgebraicGeometry_OModulePresheaf_Leray_nonempty_E2I_equiv.solution D.p πZ K K'
   have hE₂ : ∀ a b, 1 ≤ b → Module.Finite R (DoubleComplex.E₂I LD a b) := by
     intro a b hb
     have haf : (relHPresheaf D.p πZ K' b).CechFinite K :=
@@ -2392,7 +2094,7 @@ theorem cechFinite_relHPresheaf_zero_chow (K : Z.OrderedAffineCover) (D : ChowDa
   · obtain ⟨e⟩ := e2s a 0
     exact @Module.Finite.equiv _ _ _ _ _ _ _ _ (hE₂0 (a + 1)) e
 
-theorem cechFinite_unit_of_isIntegral_of_ih' (K : Z.OrderedAffineCover)
+theorem _root_.AlgebraicGeometry.OModulePresheaf.cechFinite_unit_of_isIntegral_of_ih (K : Z.OrderedAffineCover)
     (ih : ∀ F : OModulePresheaf πZ, F.IsCoherent → F.IsQuasicoherent →
       ∀ Y' < (⊤ : Closeds Z), F.SupportedIn Y' → F.CechFinite K) :
     (OModulePresheaf.unit πZ).CechFinite K := by
@@ -2404,30 +2106,6 @@ theorem cechFinite_unit_of_isIntegral_of_ih' (K : Z.OrderedAffineCover)
 
 end AlgebraicGeometry.OModulePresheaf.Leray
 
-theorem solution
-    {R : Type u} [CommRing R] [IsNoetherianRing R] {Z : Scheme.{u}} (πZ : Z ⟶ Spec (.of R)) [IsProper πZ]
-    [IsIntegral Z] (K : Z.OrderedAffineCover)
-    (ih : ∀ F : OModulePresheaf πZ, F.IsCoherent → F.IsQuasicoherent →
-      ∀ Y' < (⊤ : TopologicalSpace.Closeds Z), F.SupportedIn Y' → F.CechFinite K) :
-    (OModulePresheaf.unit πZ).CechFinite K :=
-  AlgebraicGeometry.OModulePresheaf.Leray.cechFinite_unit_of_isIntegral_of_ih' πZ K ih
 end S_AlgebraicGeometry_OModulePresheaf_cechFinite_unit_of_isIntegral_of_ih
 end FermatProofs
-end
-section
-attribute [-instance] AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.addCommGroup₂ ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero ProjSpaceCech.GradedModule.Presentation.fJ
-attribute [-instance] ProjSpaceCech.GradedModule.sec.instSMul ProjSpaceCech.Twist.H.module ProjSpaceCech.Idx.instFintype ProjSpaceCech.Twist.H.addCommGroup ProjSpaceCech.Idx.instDecidableEq ProjSpaceCech.Twist.Mon.instDecidableEq ProjSpaceCech.Twist.cochain.instAddCommGroup ProjSpaceCech.Twist.cochain.instModule AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero
-attribute [-simp] AlgebraicGeometry.OModulePresheaf.Leray.restrictToPreimage_U AlgebraicGeometry.Scheme.OrderedAffineCover.toCoverOf_U AlgebraicGeometry.Scheme.OrderedAffineCoverOf.mk.sizeOf_spec AlgebraicGeometry.Scheme.OrderedAffineCoverOf.mk.injEq AlgebraicGeometry.Scheme.OrderedAffineCover.restrict_U AlgebraicGeometry.OModulePresheaf.Hom.mk.injEq AlgebraicGeometry.OModulePresheaf.Hom.id_app AlgebraicGeometry.OModulePresheaf.AffHom.appSections_apply AlgebraicGeometry.OModulePresheaf.AffHom.comp_app AlgebraicGeometry.OModulePresheaf.AffSES.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.AffHom.kerMap_coe AlgebraicGeometry.OModulePresheaf.AffHom.id_app AlgebraicGeometry.OModulePresheaf.Hom.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.Hom.toAffHom_app AlgebraicGeometry.OModulePresheaf.SES.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.AffHom.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.Hom.comp_app AlgebraicGeometry.OModulePresheaf.SES.mk.injEq AlgebraicGeometry.OModulePresheaf.AffHom.mk.injEq AlgebraicGeometry.OModulePresheaf.Hom.appSections_apply AlgebraicGeometry.OModulePresheaf.AffSES.mk.injEq DoubleComplex.Bounded.mk.injEq DoubleComplex.Bounded.mk.sizeOf_spec DoubleComplex.Convergence.mk.injEq DoubleComplex.Convergence.mk.sizeOf_spec DoubleComplex.SubQuot.mk.sizeOf_spec DoubleComplex.SubQuot.mk.injEq AlgebraicGeometry.ChowDatumProj.mk.sizeOf_spec AlgebraicGeometry.ChowDatum.mk.sizeOf_spec AlgebraicGeometry.ChowDatumProj.mk.injEq AlgebraicGeometry.ChowDatum.mk.injEq ProjSpaceCech.GradedModule.mk.injEq ProjSpaceCech.GradedModule.mk.sizeOf_spec ProjSpaceCech.GradedModule.Frac.mk.sizeOf_spec ProjSpaceCech.GradedModule.Presentation.mk.injEq ProjSpaceCech.GradedModule.Frac.mk.injEq ProjSpaceCech.GradedModule.Presentation.mk.sizeOf_spec ProjSpaceCech.GradedModule.Hom.shift_toLinearMap ProjSpaceCech.GradedModule.Hom.mk.sizeOf_spec ProjSpaceCech.GradedModule.Hom.mk.injEq
-attribute [-simp] AlgebraicGeometry.OModulePresheaf.prod_obj AlgebraicGeometry.OModulePresheaf.restrOpen_obj AlgebraicGeometry.OModulePresheaf.DevissageStep.mk.injEq AlgebraicGeometry.OModulePresheaf.pushforward_obj AlgebraicGeometry.OModulePresheaf.im_obj AlgebraicGeometry.OModulePresheaf.pow_obj AlgebraicGeometry.OModulePresheaf.fstHom_app AlgebraicGeometry.OModulePresheaf.ker_obj AlgebraicGeometry.OModulePresheaf.coker_obj AlgebraicGeometry.OModulePresheaf.DevissageStep.mk.sizeOf_spec AlgebraicGeometry.Scheme.OrderedAffineCover.preimage_U AlgebraicGeometry.OModulePresheaf.sndHom_app
-
-universe u
-
-open CategoryTheory AlgebraicGeometry
-
-theorem AlgebraicGeometry.OModulePresheaf.cechFinite_unit_of_isIntegral_of_ih
-    {R : Type u} [CommRing R] [IsNoetherianRing R] {Z : Scheme.{u}} (πZ : Z ⟶ Spec (.of R)) [IsProper πZ]
-    [IsIntegral Z] (K : Z.OrderedAffineCover)
-    (ih : ∀ F : OModulePresheaf πZ, F.IsCoherent → F.IsQuasicoherent →
-      ∀ Y' < (⊤ : TopologicalSpace.Closeds Z), F.SupportedIn Y' → F.CechFinite K) :
-    (OModulePresheaf.unit πZ).CechFinite K := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_cechFinite_unit_of_isIntegral_of_ih.solution
 end

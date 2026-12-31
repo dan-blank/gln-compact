@@ -234,44 +234,6 @@ end TopFormOrderIndexOne
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-universe u
-
-open TensorProduct NeronModelInfra.TopFormOrder
-
-theorem NeronModelInfra.TopFormOrder.ord_topFormMap_eq_ord_of_map_maximalIdeal_eq
-    (R R' K K' O₀ O F₀ F : Type u)
-    [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    [CommRing R'] [IsDomain R'] [IsDiscreteValuationRing R'] [Algebra R R'] [IsLocalHom (algebraMap R R')]
-    (hRR' : Ideal.map (algebraMap R R') (IsLocalRing.maximalIdeal R) = IsLocalRing.maximalIdeal R')
-    [Field K] [Algebra R K] [IsFractionRing R K] [Field K'] [Algebra R' K'] [IsFractionRing R' K']
-    [Algebra K K'] [Algebra R K'] [IsScalarTower R K K'] [IsScalarTower R R' K']
-    [CommRing O₀] [IsDomain O₀] [IsDiscreteValuationRing O₀] [Algebra R O₀] [IsLocalHom (algebraMap R O₀)]
-    (hO₀ : Ideal.map (algebraMap R O₀) (IsLocalRing.maximalIdeal R) = IsLocalRing.maximalIdeal O₀)
-    [Field F₀] [Algebra O₀ F₀] [IsFractionRing O₀ F₀] [Algebra K F₀] [Algebra R F₀]
-    [IsScalarTower R O₀ F₀] [IsScalarTower R K F₀]
-    [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Algebra R' O] [IsLocalHom (algebraMap R' O)]
-    (hO : Ideal.map (algebraMap R' O) (IsLocalRing.maximalIdeal R') = IsLocalRing.maximalIdeal O)
-    [Field F] [Algebra O F] [IsFractionRing O F] [Algebra K' F] [Algebra R' F]
-    [IsScalarTower R' O F] [IsScalarTower R' K' F]
-    [Algebra O₀ O] [IsLocalHom (algebraMap O₀ O)] [Algebra R O] [IsScalarTower R O₀ O] [IsScalarTower R R' O]
-    [Algebra F₀ F] [Algebra O₀ F] [IsScalarTower O₀ O F] [IsScalarTower O₀ F₀ F]
-    [Algebra K F] [IsScalarTower K K' F] [IsScalarTower K F₀ F]
-    (d : ℕ) (b : Module.Basis (Fin d) O₀ (Ω[O₀⁄R]))
-    (hbc : Function.Bijective
-      ((KaehlerDifferential.map R R' O O).restrictScalars O ∘ₗ KaehlerDifferential.mapBaseChange R O₀ O))
-    (hρ : (letI := moduleAlong O F (⋀[F]^d (Ω[F⁄K']))
-      topFormMap R' K' O F d (exteriorPower.ιMulti O d
-        (fun i => KaehlerDifferential.map R R' O O (KaehlerDifferential.map R R O₀ O (b i))))) ≠ 0)
-    (a : F₀) (ha : a ≠ 0) :
-    letI := moduleAlong O₀ F₀ (⋀[F₀]^d (Ω[F₀⁄K]))
-    letI := moduleAlong F₀ F (⋀[F]^d (Ω[F⁄K']))
-    ord R' K' O d F (topFormMap K K' F₀ F d (a • topFormMap R K O₀ F₀ d (exteriorPower.ιMulti O₀ d b))) =
-      ord R K O₀ d F₀ (a • topFormMap R K O₀ F₀ d (exteriorPower.ιMulti O₀ d b)) := by p2m_exact_reverting @_root_.FermatProofs.TopFormOrderIndexOne.solution
-end
-section
 namespace FermatProofs.TopFormOrderBaseChange₂
 
 set_option autoImplicit false
@@ -282,44 +244,9 @@ open TensorProduct NeronModelInfra.TopFormOrder
 
 namespace TopFormMapTower
 
-theorem kaehlerMap_kaehlerMap
-    (R₁ R₂ R₃ O₁ O₂ O₃ : Type u) [CommRing R₁] [CommRing R₂] [CommRing R₃]
-    [CommRing O₁] [CommRing O₂] [CommRing O₃]
-    [Algebra R₁ R₂] [Algebra R₂ R₃] [Algebra R₁ R₃] [IsScalarTower R₁ R₂ R₃]
-    [Algebra R₁ O₁] [Algebra R₂ O₂] [Algebra R₃ O₃]
-    [Algebra O₁ O₂] [Algebra O₂ O₃] [Algebra O₁ O₃] [IsScalarTower O₁ O₂ O₃]
-    [Algebra R₁ O₂] [IsScalarTower R₁ O₁ O₂] [IsScalarTower R₁ R₂ O₂]
-    [Algebra R₂ O₃] [IsScalarTower R₂ O₂ O₃] [IsScalarTower R₂ R₃ O₃]
-    [Algebra R₁ O₃] [IsScalarTower R₁ O₁ O₃] [IsScalarTower R₁ R₃ O₃]
-    (x : Ω[O₁⁄R₁]) :
-    KaehlerDifferential.map R₂ R₃ O₂ O₃ (KaehlerDifferential.map R₁ R₂ O₁ O₂ x) =
-      KaehlerDifferential.map R₁ R₃ O₁ O₃ x := by
-  have hx : x ∈ Submodule.span O₁ (Set.range (KaehlerDifferential.D R₁ O₁)) := by
-    rw [KaehlerDifferential.span_range_derivation]; trivial
-  induction hx using Submodule.span_induction with
-  | mem x hx =>
-      obtain ⟨o, rfl⟩ := hx
-      simp only [KaehlerDifferential.map_D]
-      rw [← IsScalarTower.algebraMap_apply]
-  | zero => simp
-  | add x y _ _ hx hy => rw [map_add, map_add, map_add, hx, hy]
-  | smul o x _ hx =>
-      rw [LinearMap.map_smul, LinearMap.map_smul, ← hx,
-        ← algebraMap_smul O₂ o (KaehlerDifferential.map R₁ R₂ O₁ O₂ x),
-        LinearMap.map_smul, algebraMap_smul]
-
-theorem topFormMap_ιMulti (R' K' O F : Type u) [CommRing R'] [CommRing K'] [Algebra R' K']
-    [CommRing O] [Algebra R' O] [CommRing F] [Algebra O F] [Algebra K' F] [Algebra R' F]
-    [IsScalarTower R' O F] [IsScalarTower R' K' F] (d : ℕ) (v : Fin d → Ω[O⁄R']) :
-    topFormMap R' K' O F d (exteriorPower.ιMulti O d v) =
-      exteriorPower.ιMulti F d (fun i => KaehlerDifferential.map R' K' O F (v i)) := by
-  let := moduleAlong O F (⋀[F]^d (Ω[F⁄K']))
-  show exteriorPower.alternatingMapLinearEquiv (ιMultiAlong R' K' O F d) (exteriorPower.ιMulti O d v) = _
-  rw [exteriorPower.alternatingMapLinearEquiv_apply_ιMulti]
-  rfl
-
 end TopFormMapTower
 
+open FermatProofs.NeronTopFormMapComposition₂.TopFormMapComposition (kaehlerMap_kaehlerMap topFormMap_ιMulti)
 open TopFormMapTower in
 set_option maxHeartbeats 6400000 in
 set_option synthInstance.maxHeartbeats 1600000 in
@@ -434,7 +361,7 @@ theorem solution
       (fun i => KaehlerDifferential.map R R' O O (KaehlerDifferential.map R R O₀ O (b₀ i)))) ≠ 0 := by
     rw [← hbcoe]
     exact (NeronModelInfra.TopFormOrder.topFormMap_iotaMulti_ne_zero_and_forall_exists_smul_eq R' K' O F d b).1
-  have hord1 := NeronModelInfra.TopFormOrder.ord_topFormMap_eq_ord_of_map_maximalIdeal_eq
+  have hord1 := FermatProofs.TopFormOrderIndexOne.solution
     R R' K K' O₀ O F₀ F hRR' hO₀ hO d b₀ hbc hρO a ha
   have hρ₀ := (NeronModelInfra.TopFormOrder.topFormMap_iotaMulti_ne_zero_and_forall_exists_smul_eq R K O₀ F₀ d b₀).1
   have hord2 := (NeronModelInfra.TopFormOrder.integralTopForms_eq_span_and_ord_smul_of_basis R K O₀ F₀ d b₀).2 a ha hρ₀
@@ -447,61 +374,6 @@ end TopFormOrderBaseChange₂
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-universe u
-
-open TensorProduct NeronModelInfra.TopFormOrder
-
-theorem NeronModelInfra.TopFormOrder.eq_addOrd_and_bijective_mapBaseChange_of_topFormMap_eq_of_addOrd_le
-
-    (R K R' K' : Type u)
-    [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] (ϖ : R) (hϖ : IsLocalRing.maximalIdeal R = Ideal.span {ϖ})
-    [Field K] [Algebra R K] [IsFractionRing R K]
-    [CommRing R'] [IsDomain R'] [IsDiscreteValuationRing R'] [Algebra R R'] [IsLocalHom (algebraMap R R')]
-    (hRR' : Ideal.map (algebraMap R R') (IsLocalRing.maximalIdeal R) = IsLocalRing.maximalIdeal R')
-    [Field K'] [Algebra R' K'] [IsFractionRing R' K'] [Algebra K K'] [Algebra R K']
-    [IsScalarTower R K K'] [IsScalarTower R R' K']
-
-    (O₀ F₀ : Type u)
-    [CommRing O₀] [IsDomain O₀] [IsDiscreteValuationRing O₀] [Algebra R O₀] [IsLocalHom (algebraMap R O₀)]
-    (hO₀ : Ideal.map (algebraMap R O₀) (IsLocalRing.maximalIdeal R) = IsLocalRing.maximalIdeal O₀)
-    [Field F₀] [Algebra O₀ F₀] [IsFractionRing O₀ F₀] [Algebra K F₀] [Algebra R F₀]
-    [IsScalarTower R O₀ F₀] [IsScalarTower R K F₀]
-    (d : ℕ) (b₀ : Module.Basis (Fin d) O₀ (Ω[O₀⁄R])) (a : F₀) (ha : a ≠ 0)
-
-    (O₁ O' : Type u)
-    [CommRing O₁] [Algebra R O₁]
-    [CommRing O'] [IsDomain O'] [Algebra R' O'] [Algebra O₁ O'] [Algebra R O']
-    [IsScalarTower R O₁ O'] [IsScalarTower R R' O']
-    (b₁ : Module.Basis (Fin d) O₁ (Ω[O₁⁄R])) (w₁ : O₁ˣ) (m : ℤ)
-    (hbc' : Function.Bijective
-      ((KaehlerDifferential.map R R' O' O').restrictScalars O' ∘ₗ KaehlerDifferential.mapBaseChange R O₁ O'))
-
-    (O F : Type u)
-    [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Algebra R' O] [IsLocalHom (algebraMap R' O)]
-    (hO : Ideal.map (algebraMap R' O) (IsLocalRing.maximalIdeal R') = IsLocalRing.maximalIdeal O)
-    [Algebra R O] [IsScalarTower R R' O]
-    [Algebra O₀ O] [IsLocalHom (algebraMap O₀ O)] [IsScalarTower R O₀ O]
-    [Algebra O' O] [IsScalarTower R' O' O] [Algebra O₁ O] [IsScalarTower O₁ O' O] [IsScalarTower R O₁ O]
-    (hbc : Function.Bijective
-      ((KaehlerDifferential.map R R' O O).restrictScalars O ∘ₗ KaehlerDifferential.mapBaseChange R O₀ O))
-    [Field F] [Algebra O F] [IsFractionRing O F] [Algebra O' F] [IsScalarTower O' O F] [IsFractionRing O' F]
-    [Algebra K' F] [Algebra R' F] [IsScalarTower R' O F] [IsScalarTower R' O' F] [IsScalarTower R' K' F]
-    [Algebra K F] [Algebra R F] [IsScalarTower R O F] [IsScalarTower R K F] [IsScalarTower K K' F]
-    [Algebra F₀ F] [Algebra O₀ F] [IsScalarTower O₀ O F] [IsScalarTower O₀ F₀ F] [IsScalarTower K F₀ F]
-    [Algebra O₁ F] [IsScalarTower O₁ O F] [IsScalarTower R O₁ F]
-
-    (σ : ⋀[F]^d (Ω[F⁄K]))
-    (hT : σ = (algebraMap O₁ F (w₁ : O₁) * algebraMap O₁ F (algebraMap R O₁ ϖ) ^ m) •
-        topFormMap R K O₁ F d (exteriorPower.ιMulti O₁ d b₁))
-    (hX : topFormMap K K' F F d σ =
-        topFormMap K K' F₀ F d (a • topFormMap R K O₀ F₀ d (exteriorPower.ιMulti O₀ d b₀)))
-    (hmin : addOrd O₀ F₀ a ≤ m) :
-    m = addOrd O₀ F₀ a ∧ Function.Bijective (KaehlerDifferential.mapBaseChange R' O' O) := by p2m_exact_reverting @_root_.FermatProofs.TopFormOrderBaseChange₂.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_bijective_kaehlerDifferential_map_comp_mapBaseChange_stalk_pullback
 
 set_option autoImplicit false
@@ -510,7 +382,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct
 
 universe u
 
-theorem solution
+theorem _root_.AlgebraicGeometry.bijective_kaehlerDifferential_map_comp_mapBaseChange_stalk_pullback
     {R : Type u} [CommRing R] {X Z : Scheme.{u}}
     (f : X ⟶ Spec (CommRingCat.of R)) (z : Z ⟶ Spec (CommRingCat.of R))
     (p : ↥(pullback z f))
@@ -565,38 +437,6 @@ end S_AlgebraicGeometry_bijective_kaehlerDifferential_map_comp_mapBaseChange_sta
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct
-
-universe u
-
-theorem AlgebraicGeometry.bijective_kaehlerDifferential_map_comp_mapBaseChange_stalk_pullback
-    {R : Type u} [CommRing R] {X Z : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of R)) (z : Z ⟶ Spec (CommRingCat.of R))
-    (p : ↥(pullback z f))
-    [Algebra R (Z.presheaf.stalk ((pullback.fst z f).base p))]
-    (halgZ : Z.fromSpecStalk ((pullback.fst z f).base p) ≫ z =
-      Spec.map (CommRingCat.ofHom (algebraMap R (Z.presheaf.stalk ((pullback.fst z f).base p)))))
-    [Algebra R (X.presheaf.stalk ((pullback.snd z f).base p))]
-    (halgX : X.fromSpecStalk ((pullback.snd z f).base p) ≫ f =
-      Spec.map (CommRingCat.ofHom (algebraMap R (X.presheaf.stalk ((pullback.snd z f).base p)))))
-    [Algebra R ((pullback z f).presheaf.stalk p)] :
-    letI : Algebra (Z.presheaf.stalk ((pullback.fst z f).base p)) ((pullback z f).presheaf.stalk p) :=
-      ((pullback.fst z f).stalkMap p).hom.toAlgebra
-    letI : Algebra (X.presheaf.stalk ((pullback.snd z f).base p)) ((pullback z f).presheaf.stalk p) :=
-      ((pullback.snd z f).stalkMap p).hom.toAlgebra
-    ∀ [IsScalarTower R (Z.presheaf.stalk ((pullback.fst z f).base p)) ((pullback z f).presheaf.stalk p)]
-      [IsScalarTower R (X.presheaf.stalk ((pullback.snd z f).base p)) ((pullback z f).presheaf.stalk p)],
-      Function.Bijective
-        ((KaehlerDifferential.map R (Z.presheaf.stalk ((pullback.fst z f).base p))
-              ((pullback z f).presheaf.stalk p) ((pullback z f).presheaf.stalk p)).restrictScalars
-            ((pullback z f).presheaf.stalk p) ∘ₗ
-          KaehlerDifferential.mapBaseChange R (X.presheaf.stalk ((pullback.snd z f).base p))
-            ((pullback z f).presheaf.stalk p)) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_bijective_kaehlerDifferential_map_comp_mapBaseChange_stalk_pullback.solution
-end
-section
 namespace FermatProofs.GenericFibrePointMulChart
 
 set_option autoImplicit false
@@ -605,7 +445,7 @@ open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry NeronModelI
 
 universe u
 
-theorem solution
+theorem _root_.NeronModelInfra.mul_pointGenericFibre_eq_pointGenericFibre_comp_chart_of_genericFibreRestrict_comp_eq_mul
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
     {XK : Scheme.{u}} {gK : XK ⟶ Spec (CommRingCat.of K)}
@@ -792,85 +632,6 @@ end GenericFibrePointMulChart
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-
-universe u
-
-theorem NeronModelInfra.mul_pointGenericFibre_eq_pointGenericFibre_comp_chart_of_genericFibreRestrict_comp_eq_mul
-    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-    {XK : Scheme.{u}} {gK : XK ⟶ Spec (CommRingCat.of K)}
-    [Smooth gK] [IsSeparated gK] [LocallyOfFiniteType gK] [QuasiCompact gK]
-    (LXK : RelativeGroupLaw K gK)
-    (d : ℕ) [SmoothOfRelativeDimension d gK]
-    (ω : Γ(gK.topDifferentials d, ⊤))
-    (X : Scheme.{u}) (f : X ⟶ Spec (CommRingCat.of R))
-    (e : SchemeHomOver (pullback.snd f (specGenericFibreInclusion R K)) gK)
-    [Smooth f] [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f] [IsIso e.1]
-    (Z : Scheme.{u}) (z : Z ⟶ Spec (CommRingCat.of R)) [Smooth z] [QuasiCompact z]
-    (uK : SchemeHomOver (pullback.snd z (specGenericFibreInclusion R K)) gK)
-    (η : ↑(pullback z f))
-    (T : ComponentReading R K gK d ω)
-    (U₀ : (pullback z f).Opens) (hηU : η ∈ U₀) (τ₀ : SchemeHomOver (U₀.ι ≫ pullback.fst z f ≫ z) T.f)
-    (hτ₀ : (NeronModelInfra.schemeHomOverComp
-              (genericFibreRestrict R K T.f (U₀.ι ≫ pullback.fst z f ≫ z) τ₀) T.e).1 =
-            pullback.map (U₀.ι ≫ pullback.fst z f ≫ z) (specGenericFibreInclusion R K)
-                (pullback.fst z f ≫ z) (specGenericFibreInclusion R K) U₀.ι (𝟙 _) (𝟙 _)
-                (Category.comp_id _) ((Category.comp_id _).trans (Category.id_comp _).symm) ≫
-              (LXK.mul (pullback.snd (pullback.fst z f ≫ z) (specGenericFibreInclusion R K))
-                (NeronModelInfra.schemeHomOverComp
-                  (genericFibreRestrict R K z (pullback.fst z f ≫ z) ⟨pullback.fst z f, rfl⟩) uK)
-                (NeronModelInfra.schemeHomOverComp
-                  (genericFibreRestrict R K f (pullback.fst z f ≫ z)
-                    ⟨pullback.snd z f, pullback.condition.symm⟩) e)).1)
-    (v : (U₀ : Scheme.{u}) ⟶ pullback z T.f) (hv₁ : v ≫ pullback.fst z T.f = U₀.ι ≫ pullback.fst z f)
-    (hv₂ : v ≫ pullback.snd z T.f = τ₀.1)
-
-    [Algebra R (Z.presheaf.stalk ((pullback.fst z T.f).base (v.base ⟨η, hηU⟩)))]
-    (halgZ : Z.fromSpecStalk ((pullback.fst z T.f).base (v.base ⟨η, hηU⟩)) ≫ z =
-      Spec.map (CommRingCat.ofHom (algebraMap R (Z.presheaf.stalk ((pullback.fst z T.f).base (v.base ⟨η, hηU⟩))))))
-    [Algebra R ((U₀ : Scheme.{u}).presheaf.stalk ⟨η, hηU⟩)]
-    (halgO : (U₀ : Scheme.{u}).fromSpecStalk ⟨η, hηU⟩ ≫ (U₀.ι ≫ pullback.fst z f ≫ z) =
-      Spec.map (CommRingCat.ofHom (algebraMap R ((U₀ : Scheme.{u}).presheaf.stalk ⟨η, hηU⟩))))
-    [Algebra R (T.Y.presheaf.stalk ((pullback.snd z T.f).base (v.base ⟨η, hηU⟩)))]
-    (halg₁ : T.Y.fromSpecStalk ((pullback.snd z T.f).base (v.base ⟨η, hηU⟩)) ≫ T.f = Spec.map (CommRingCat.ofHom (algebraMap R (T.Y.presheaf.stalk ((pullback.snd z T.f).base (v.base ⟨η, hηU⟩))))))
-
-    (K' F : Type u) [Field K'] [Algebra (Z.presheaf.stalk ((pullback.fst z T.f).base (v.base ⟨η, hηU⟩))) K'] [IsFractionRing (Z.presheaf.stalk ((pullback.fst z T.f).base (v.base ⟨η, hηU⟩))) K'] [Algebra R K'] [Algebra K K']
-    [IsScalarTower R (Z.presheaf.stalk ((pullback.fst z T.f).base (v.base ⟨η, hηU⟩))) K'] [IsScalarTower R K K']
-    [Field F] [Algebra ((U₀ : Scheme.{u}).presheaf.stalk ⟨η, hηU⟩) F] [Algebra R F] [Algebra K F] [Algebra K' F] [Algebra (Z.presheaf.stalk ((pullback.fst z T.f).base (v.base ⟨η, hηU⟩))) F]
-    [IsScalarTower R ((U₀ : Scheme.{u}).presheaf.stalk ⟨η, hηU⟩) F] [IsScalarTower R K F] [IsScalarTower K K' F] [IsScalarTower (Z.presheaf.stalk ((pullback.fst z T.f).base (v.base ⟨η, hηU⟩))) K' F]
-    (hRO : (algebraMap (Z.presheaf.stalk ((pullback.fst z T.f).base (v.base ⟨η, hηU⟩))) F) =
-      (algebraMap ((U₀ : Scheme.{u}).presheaf.stalk ⟨η, hηU⟩) F).comp ((v.stalkMap ⟨η, hηU⟩).hom.comp
-        ((pullback.fst z T.f).stalkMap (v.base ⟨η, hηU⟩)).hom))
-    [Algebra (T.Y.presheaf.stalk ((pullback.snd z T.f).base (v.base ⟨η, hηU⟩))) F] [IsScalarTower R (T.Y.presheaf.stalk ((pullback.snd z T.f).base (v.base ⟨η, hηU⟩))) F]
-    (hτF : (algebraMap (T.Y.presheaf.stalk ((pullback.snd z T.f).base (v.base ⟨η, hηU⟩))) F) =
-      (algebraMap ((U₀ : Scheme.{u}).presheaf.stalk ⟨η, hηU⟩) F).comp ((v.stalkMap ⟨η, hηU⟩).hom.comp
-        ((pullback.snd z T.f).stalkMap (v.base ⟨η, hηU⟩)).hom)) :
-    (LXK.mul (Spec.map (CommRingCat.ofHom (algebraMap K F)))
-        ⟨Spec.map (CommRingCat.ofHom (algebraMap K' F)) ≫
-            (NeronModelInfra.schemeHomOverComp
-              (pointGenericFibre (K := K) (K' := K')
-                (⟨Z.fromSpecStalk ((pullback.fst z T.f).base (v.base ⟨η, hηU⟩)), halgZ⟩ :
-                  SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R (Z.presheaf.stalk ((pullback.fst z T.f).base (v.base ⟨η, hηU⟩)))))) z)) uK).1, by
-          rw [Category.assoc, (NeronModelInfra.schemeHomOverComp _ uK).2, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
-            ← IsScalarTower.algebraMap_eq]⟩
-        (NeronModelInfra.schemeHomOverComp
-          (pointGenericFibre (K := K) (K' := F)
-            (⟨(U₀ : Scheme.{u}).fromSpecStalk ⟨η, hηU⟩, halgO⟩ :
-              SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R ((U₀ : Scheme.{u}).presheaf.stalk ⟨η, hηU⟩)))) (U₀.ι ≫ pullback.fst z f ≫ z)))
-          (NeronModelInfra.schemeHomOverComp
-            (genericFibreRestrict R K f (U₀.ι ≫ pullback.fst z f ≫ z)
-              ⟨U₀.ι ≫ pullback.snd z f, by rw [Category.assoc, ← pullback.condition]⟩) e))).1 =
-      (NeronModelInfra.schemeHomOverComp
-        (pointGenericFibre (K := K) (K' := F)
-          (⟨T.Y.fromSpecStalk ((pullback.snd z T.f).base (v.base ⟨η, hηU⟩)), halg₁⟩ :
-            SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R (T.Y.presheaf.stalk ((pullback.snd z T.f).base (v.base ⟨η, hηU⟩)))))) T.f))
-        T.e).1 := by p2m_exact_reverting @_root_.FermatProofs.GenericFibrePointMulChart.solution
-end
-section
 namespace FermatProofs.MinimalComponentStalkHom
 
 set_option autoImplicit false
@@ -879,7 +640,7 @@ open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry NeronModelI
 
 universe u
 
-theorem solution
+theorem _root_.NeronModelInfra.MinimalComponentData.exists_ringHom_stalk_chart_comp_eq_pointGenericFibre_of_forall_specializes
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
     {XK : Scheme.{u}} {gK : XK ⟶ Spec (CommRingCat.of K)}
@@ -1056,57 +817,6 @@ theorem solution
   rw [CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc, (D.C c).hx, NeronModelInfra.schemeHomOverComp_coe]
 end MinimalComponentStalkHom
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-
-universe u
-
-theorem NeronModelInfra.MinimalComponentData.exists_ringHom_stalk_chart_comp_eq_pointGenericFibre_of_forall_specializes
-    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-    {XK : Scheme.{u}} {gK : XK ⟶ Spec (CommRingCat.of K)}
-    [Smooth gK] [IsSeparated gK] [LocallyOfFiniteType gK] [QuasiCompact gK]
-    (d : ℕ) [SmoothOfRelativeDimension d gK]
-    (ω : Γ(gK.topDifferentials d, ⊤))
-    (D : MinimalComponentData R K gK d ω)
-    (X : Scheme.{u}) (f : X ⟶ Spec (CommRingCat.of R))
-    (e : SchemeHomOver (pullback.snd f (specGenericFibreInclusion R K)) gK)
-    (V : ∀ c : D.ι, ((D.C c).Y).Opens) (j : ∀ c : D.ι, SchemeHomOver ((V c).ι ≫ (D.C c).f) f)
-    [Smooth f] [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f] [IsIso e.1]
-    (hyV : ∀ c, (D.C c).y ∈ V c)
-    (hVK : ∀ c (y' : ↥(D.C c).Y), (D.C c).f.base y' ≠ IsLocalRing.closedPoint R → y' ∈ V c)
-    (hjopen : ∀ c, IsOpenImmersion (j c).1)
-    (hjchart : ∀ c, (genericFibreRestrict R K f ((V c).ι ≫ (D.C c).f) (j c)).1 ≫ e.1 =
-      (genericFibreRestrict R K (D.C c).f ((V c).ι ≫ (D.C c).f) ⟨(V c).ι, rfl⟩).1 ≫ (D.C c).e.1)
-    (hcover : ∀ x : ↥X, ∃ c, x ∈ Set.range (j c).1.base)
-    (ξ : ↥X) (hξ : f.base ξ = IsLocalRing.closedPoint R)
-    (hξmax : ∀ y : ↥X, y ⤳ ξ → f.base y = IsLocalRing.closedPoint R → y = ξ)
-    [Algebra R (X.presheaf.stalk ξ)]
-    (halgX : X.fromSpecStalk ξ ≫ f = Spec.map (CommRingCat.ofHom (algebraMap R (X.presheaf.stalk ξ))))
-    (F : Type u) [Field F] [Algebra (X.presheaf.stalk ξ) F] [Algebra R F] [Algebra K F]
-    [IsScalarTower R (X.presheaf.stalk ξ) F] [IsScalarTower R K F]
-    (hinj : Function.Injective (algebraMap (X.presheaf.stalk ξ) F)) :
-    ∃ (c : D.ι) (φ : ((D.C c).Y.presheaf.stalk (D.C c).y) →+* (X.presheaf.stalk ξ))
-      (_ : (j c).1.base ⟨(D.C c).y, hyV c⟩ = ξ)
-      (_ : Function.Bijective φ) (_ : IsLocalHom φ)
-      (_ : letI := (D.C c).algebra; φ.comp (algebraMap R ((D.C c).Y.presheaf.stalk (D.C c).y)) = algebraMap R (X.presheaf.stalk ξ))
-      (algF : Algebra (FractionRing ((D.C c).Y.presheaf.stalk (D.C c).y)) F)
-      (_ : letI : Algebra ((D.C c).Y.presheaf.stalk (D.C c).y) F := ((algebraMap (X.presheaf.stalk ξ) F).comp φ).toAlgebra
-           IsScalarTower ((D.C c).Y.presheaf.stalk (D.C c).y) (FractionRing ((D.C c).Y.presheaf.stalk (D.C c).y)) F)
-      (_ : letI := (D.C c).algebraK; IsScalarTower K (FractionRing ((D.C c).Y.presheaf.stalk (D.C c).y)) F),
-      letI := gK.sectionsAlgebra (D.C c).U
-      letI := (D.C c).algebraU
-      letI : Algebra Γ(XK, (D.C c).U) F :=
-        ((algebraMap (FractionRing ((D.C c).Y.presheaf.stalk (D.C c).y)) F).comp (algebraMap Γ(XK, (D.C c).U) (FractionRing ((D.C c).Y.presheaf.stalk (D.C c).y)))).toAlgebra
-      Spec.map (CommRingCat.ofHom (algebraMap Γ(XK, (D.C c).U) F)) ≫ (D.C c).hU.fromSpec =
-        (NeronModelInfra.schemeHomOverComp
-          (pointGenericFibre (K := K) (K' := F)
-            (⟨X.fromSpecStalk ξ, halgX⟩ : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R (X.presheaf.stalk ξ)))) f))
-          e).1 := by p2m_exact_reverting @_root_.FermatProofs.MinimalComponentStalkHom.solution
 end
 section
 
@@ -1335,7 +1045,7 @@ end C7Glue
 
 set_option maxHeartbeats 6400000 in
 set_option synthInstance.maxHeartbeats 1280000 in
-theorem solution    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+theorem _root_.NeronModelInfra.exists_n_eq_and_formallySmooth_stalk_of_isOmegaMinimal_of_genericFibreRestrict_comp_eq_mul    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
     {XK : Scheme.{u}} {gK : XK ⟶ Spec (CommRingCat.of K)}
     [Smooth gK] [IsSeparated gK] [LocallyOfFiniteType gK] [QuasiCompact gK]
@@ -1709,7 +1419,7 @@ theorem solution    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationR
         @topFormMap_comp_topFormMap_tower K K' Γ(XK, (D.C c).U) (FractionRing ((D.C c).Y.presheaf.stalk (D.C c).y)) F _ _ _ _ (gK.sectionsAlgebra (D.C c).U) _ _ (D.C c).algebraU _ _
           towUcF₀F (D.C c).algebraK (D.C c).isScalarTowerU _ _ hKatzTypeScalarEndomorphism _ hKUc d (D.C c).ωU]
     have hmin : TopFormOrder.addOrd ((D.C c).Y.presheaf.stalk (D.C c).y) (FractionRing ((D.C c).Y.presheaf.stalk (D.C c).y)) (D.C c).a ≤ T.n := hD.1 c T
-    have hsq := NeronModelInfra.TopFormOrder.eq_addOrd_and_bijective_mapBaseChange_of_topFormMap_eq_of_addOrd_le R K (Z.presheaf.stalk ζ₀) K' ϖ hϖ hidxR'.map_maximalIdeal ((D.C c).Y.presheaf.stalk (D.C c).y) (FractionRing ((D.C c).Y.presheaf.stalk (D.C c).y)) hidxO₀.map_maximalIdeal
+    have hsq := FermatProofs.TopFormOrderBaseChange₂.solution R K (Z.presheaf.stalk ζ₀) K' ϖ hϖ hidxR'.map_maximalIdeal ((D.C c).Y.presheaf.stalk (D.C c).y) (FractionRing ((D.C c).Y.presheaf.stalk (D.C c).y)) hidxO₀.map_maximalIdeal
       d (D.C c).b (D.C c).a (D.C c).ha0 (T.Y.presheaf.stalk y₁) ((pullback z T.f).presheaf.stalk η') b₁ w₁ T.n hbc' ((U₀ : Scheme.{u}).presheaf.stalk ηU) F hO hbc
       (TopFormOrder.topFormMap K K Γ(XK, U'') F d ωU'') hread hX hmin
     exact ⟨⟨c, hsq.1⟩, hsq.2⟩
@@ -1719,77 +1429,6 @@ theorem solution    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationR
   exact inferInstance
 end MinimalStalkFormallySmooth
 end FermatProofs
-end
-section
-attribute [-instance] NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_padicInt
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-
-universe u
-
-theorem NeronModelInfra.exists_n_eq_and_formallySmooth_stalk_of_isOmegaMinimal_of_genericFibreRestrict_comp_eq_mul
-    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-    {XK : Scheme.{u}} {gK : XK ⟶ Spec (CommRingCat.of K)}
-    [Smooth gK] [IsSeparated gK] [LocallyOfFiniteType gK] [QuasiCompact gK]
-    (LXK : RelativeGroupLaw K gK)
-    (d : ℕ) [SmoothOfRelativeDimension d gK]
-    (ω : Γ(gK.topDifferentials d, ⊤)) (hωframe : Scheme.Modules.IsFrameOn ω ⊤)
-    (hleft : (∀ (L F : Type u) [Field L] [Field F] [Algebra K L] [Algebra L F] [Algebra K F] [IsScalarTower K L F]
-        (a : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap K L))) gK)
-        (x : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap K F))) gK)
-        (U' U'' : XK.Opens) (hU' : IsAffineOpen U') (hU'' : IsAffineOpen U'')
-        [Algebra Γ(XK, U') F] [Algebra Γ(XK, U'') F],
-        letI := gK.sectionsAlgebra U'; letI := gK.sectionsAlgebra U''
-        ∀ [IsScalarTower K Γ(XK, U') F] [IsScalarTower K Γ(XK, U'') F],
-        Spec.map (CommRingCat.ofHom (algebraMap Γ(XK, U') F)) ≫ hU'.fromSpec = x.1 →
-        Spec.map (CommRingCat.ofHom (algebraMap Γ(XK, U'') F)) ≫ hU''.fromSpec =
-          (LXK.mul (Spec.map (CommRingCat.ofHom (algebraMap K F)))
-            ⟨Spec.map (CommRingCat.ofHom (algebraMap L F)) ≫ a.1, by
-              rw [Category.assoc, a.2, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
-                ← IsScalarTower.algebraMap_eq]⟩ x).1 →
-        ∀ (ω' : ⋀[Γ(XK, U')]^d (gK.kaehlerPresheaf.obj (op U')))
-          (ω'' : ⋀[Γ(XK, U'')]^d (gK.kaehlerPresheaf.obj (op U''))),
-          gK.topToSections d U' ω' = (gK.topDifferentials d).presheaf.map (homOfLE le_top).op ω →
-          gK.topToSections d U'' ω'' = (gK.topDifferentials d).presheaf.map (homOfLE le_top).op ω →
-          TopFormOrder.topFormMap K L Γ(XK, U'') F d ω'' = TopFormOrder.topFormMap K L Γ(XK, U') F d ω'))
-    (D : MinimalComponentData R K gK d ω) (hD : D.IsOmegaMinimal)
-    (X : Scheme.{u}) (f : X ⟶ Spec (CommRingCat.of R))
-    (e : SchemeHomOver (pullback.snd f (specGenericFibreInclusion R K)) gK)
-    (V : ∀ c : D.ι, ((D.C c).Y).Opens) (j : ∀ c : D.ι, SchemeHomOver ((V c).ι ≫ (D.C c).f) f)
-    [Smooth f] [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f] [IsIso e.1]
-    (hyV : ∀ c, (D.C c).y ∈ V c)
-    (hVK : ∀ c (y' : ↥(D.C c).Y), (D.C c).f.base y' ≠ IsLocalRing.closedPoint R → y' ∈ V c)
-    (hjopen : ∀ c, IsOpenImmersion (j c).1)
-    (hjchart : ∀ c, (genericFibreRestrict R K f ((V c).ι ≫ (D.C c).f) (j c)).1 ≫ e.1 =
-      (genericFibreRestrict R K (D.C c).f ((V c).ι ≫ (D.C c).f) ⟨(V c).ι, rfl⟩).1 ≫ (D.C c).e.1)
-    (hcover : ∀ x : ↥X, ∃ c, x ∈ Set.range (j c).1.base)
-    (Z : Scheme.{u}) (z : Z ⟶ Spec (CommRingCat.of R)) [Smooth z] [QuasiCompact z]
-    (uK : SchemeHomOver (pullback.snd z (specGenericFibreInclusion R K)) gK)
-    (η : ↑(pullback z f)) (hη : (pullback.fst z f ≫ z).base η = IsLocalRing.closedPoint R)
-    (hmax : ∀ y : ↑(pullback z f), y ⤳ η → (pullback.fst z f ≫ z).base y = IsLocalRing.closedPoint R → y = η)
-    (T : ComponentReading R K gK d ω)
-    (U₀ : (pullback z f).Opens) (hηU : η ∈ U₀) (τ₀ : SchemeHomOver (U₀.ι ≫ pullback.fst z f ≫ z) T.f)
-    (hτ₀ : (NeronModelInfra.schemeHomOverComp
-              (genericFibreRestrict R K T.f (U₀.ι ≫ pullback.fst z f ≫ z) τ₀) T.e).1 =
-            pullback.map (U₀.ι ≫ pullback.fst z f ≫ z) (specGenericFibreInclusion R K)
-                (pullback.fst z f ≫ z) (specGenericFibreInclusion R K) U₀.ι (𝟙 _) (𝟙 _)
-                (Category.comp_id _) ((Category.comp_id _).trans (Category.id_comp _).symm) ≫
-              (LXK.mul (pullback.snd (pullback.fst z f ≫ z) (specGenericFibreInclusion R K))
-                (NeronModelInfra.schemeHomOverComp
-                  (genericFibreRestrict R K z (pullback.fst z f ≫ z) ⟨pullback.fst z f, rfl⟩) uK)
-                (NeronModelInfra.schemeHomOverComp
-                  (genericFibreRestrict R K f (pullback.fst z f ≫ z)
-                    ⟨pullback.snd z f, pullback.condition.symm⟩) e)).1)
-    (v : (U₀ : Scheme.{u}) ⟶ pullback z T.f) (hv₁ : v ≫ pullback.fst z T.f = U₀.ι ≫ pullback.fst z f)
-    (hv₂ : v ≫ pullback.snd z T.f = τ₀.1)
-    (hgen : T.y ⤳ τ₀.1.base ⟨η, hηU⟩) :
-    (∃ c : D.ι, T.n = (D.C c).n) ∧
-      letI : Algebra ((pullback z T.f).presheaf.stalk (v.base ⟨η, hηU⟩)) ((U₀ : Scheme.{u}).presheaf.stalk ⟨η, hηU⟩) := (v.stalkMap ⟨η, hηU⟩).hom.toAlgebra
-      Algebra.FormallySmooth ((pullback z T.f).presheaf.stalk (v.base ⟨η, hηU⟩)) ((U₀ : Scheme.{u}).presheaf.stalk ⟨η, hηU⟩) := by p2m_exact_reverting @_root_.FermatProofs.MinimalStalkFormallySmooth.solution
 end
 section
 
@@ -1803,7 +1442,7 @@ open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry NeronModelI
 
 universe u
 
-theorem solution
+theorem _root_.NeronModelInfra.forall_nhds_translation_extension_isOpenImmersion_of_isOmegaMinimal_of_openCover_of_isCommutative
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
     {XK : Scheme.{u}} {gK : XK ⟶ Spec (CommRingCat.of K)}
@@ -1953,94 +1592,4 @@ theorem solution
   rw [h2, hcomm.mul_comm]
 end TranslationExtensionMinimalModel
 end FermatProofs
-end
-section
-attribute [-instance] NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_padicInt
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-
-universe u
-
-theorem NeronModelInfra.forall_nhds_translation_extension_isOpenImmersion_of_isOmegaMinimal_of_openCover_of_isCommutative
-    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-    {XK : Scheme.{u}} {gK : XK ⟶ Spec (CommRingCat.of K)}
-    [Smooth gK] [IsSeparated gK] [LocallyOfFiniteType gK] [QuasiCompact gK]
-    (LXK : RelativeGroupLaw K gK) (hcomm : LXK.IsCommutative)
-    (M : ModelFamily R K gK)
-    (hM : ∀ i, Smooth (M.str i) ∧ IsSeparated (M.str i) ∧ LocallyOfFiniteType (M.str i) ∧
-      QuasiCompact (M.str i))
-    (hpts : M.CatchesIndexOnePoints)
-    (d : ℕ) [SmoothOfRelativeDimension d gK]
-    (ω : Γ(gK.topDifferentials d, ⊤)) (hωframe : Scheme.Modules.IsFrameOn ω ⊤)
-    (hleft : (∀ (L F : Type u) [Field L] [Field F] [Algebra K L] [Algebra L F] [Algebra K F] [IsScalarTower K L F]
-        (a : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap K L))) gK)
-        (x : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap K F))) gK)
-        (U' U'' : XK.Opens) (hU' : IsAffineOpen U') (hU'' : IsAffineOpen U'')
-        [Algebra Γ(XK, U') F] [Algebra Γ(XK, U'') F],
-        letI := gK.sectionsAlgebra U'; letI := gK.sectionsAlgebra U''
-        ∀ [IsScalarTower K Γ(XK, U') F] [IsScalarTower K Γ(XK, U'') F],
-        Spec.map (CommRingCat.ofHom (algebraMap Γ(XK, U') F)) ≫ hU'.fromSpec = x.1 →
-        Spec.map (CommRingCat.ofHom (algebraMap Γ(XK, U'') F)) ≫ hU''.fromSpec =
-          (LXK.mul (Spec.map (CommRingCat.ofHom (algebraMap K F)))
-            ⟨Spec.map (CommRingCat.ofHom (algebraMap L F)) ≫ a.1, by
-              rw [Category.assoc, a.2, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
-                ← IsScalarTower.algebraMap_eq]⟩ x).1 →
-        ∀ (ω' : ⋀[Γ(XK, U')]^d (gK.kaehlerPresheaf.obj (op U')))
-          (ω'' : ⋀[Γ(XK, U'')]^d (gK.kaehlerPresheaf.obj (op U''))),
-          gK.topToSections d U' ω' = (gK.topDifferentials d).presheaf.map (homOfLE le_top).op ω →
-          gK.topToSections d U'' ω'' = (gK.topDifferentials d).presheaf.map (homOfLE le_top).op ω →
-          TopFormOrder.topFormMap K L Γ(XK, U'') F d ω'' = TopFormOrder.topFormMap K L Γ(XK, U') F d ω'))
-    (D : MinimalComponentData R K gK d ω) (hD : D.IsOmegaMinimal)
-    (X : Scheme.{u}) (f : X ⟶ Spec (CommRingCat.of R))
-    (e : SchemeHomOver (pullback.snd f (specGenericFibreInclusion R K)) gK)
-    (V : ∀ c : D.ι, ((D.C c).Y).Opens) (j : ∀ c : D.ι, SchemeHomOver ((V c).ι ≫ (D.C c).f) f)
-    [Smooth f] [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f] [IsIso e.1]
-    (hyV : ∀ c, (D.C c).y ∈ V c)
-    (hVK : ∀ c (y' : ↥(D.C c).Y), (D.C c).f.base y' ≠ IsLocalRing.closedPoint R → y' ∈ V c)
-    (hjopen : ∀ c, IsOpenImmersion (j c).1)
-    (hjchart : ∀ c, (genericFibreRestrict R K f ((V c).ι ≫ (D.C c).f) (j c)).1 ≫ e.1 =
-      (genericFibreRestrict R K (D.C c).f ((V c).ι ≫ (D.C c).f) ⟨(V c).ι, rfl⟩).1 ≫ (D.C c).e.1)
-    (hcover : ∀ x : ↥X, ∃ c, x ∈ Set.range (j c).1.base) :
-    (∀ (Z : Scheme.{u}) (z : Z ⟶ Spec (CommRingCat.of R)) [Smooth z] [QuasiCompact z]
-        (uK : SchemeHomOver (pullback.snd z (specGenericFibreInclusion R K)) gK)
-        (η : ↑(pullback z f)), (pullback.fst z f ≫ z).base η = IsLocalRing.closedPoint R →
-        (∀ y : ↑(pullback z f), y ⤳ η → (pullback.fst z f ≫ z).base y = IsLocalRing.closedPoint R → y = η) →
-        ∃ (U : (pullback z f).Opens) (_ : η ∈ U) (τ : SchemeHomOver (U.ι ≫ pullback.fst z f ≫ z) f),
-          IsOpenImmersion
-            (pullback.lift (f := z) (g := f) (U.ι ≫ pullback.fst z f) τ.1
-              ((Category.assoc _ _ _).trans τ.2.symm)) ∧
-          (NeronModelInfra.schemeHomOverComp
-              (genericFibreRestrict R K f (U.ι ≫ pullback.fst z f ≫ z) τ) e).1 =
-            pullback.map (U.ι ≫ pullback.fst z f ≫ z) (specGenericFibreInclusion R K)
-                (pullback.fst z f ≫ z) (specGenericFibreInclusion R K) U.ι (𝟙 _) (𝟙 _)
-                (Category.comp_id _) ((Category.comp_id _).trans (Category.id_comp _).symm) ≫
-              (LXK.mul (pullback.snd (pullback.fst z f ≫ z) (specGenericFibreInclusion R K))
-                (NeronModelInfra.schemeHomOverComp
-                  (genericFibreRestrict R K z (pullback.fst z f ≫ z) ⟨pullback.fst z f, rfl⟩) uK)
-                (NeronModelInfra.schemeHomOverComp
-                  (genericFibreRestrict R K f (pullback.fst z f ≫ z)
-                    ⟨pullback.snd z f, pullback.condition.symm⟩) e)).1) ∧
-    (∀ (Z : Scheme.{u}) (z : Z ⟶ Spec (CommRingCat.of R)) [Smooth z] [QuasiCompact z]
-        (uK : SchemeHomOver (pullback.snd z (specGenericFibreInclusion R K)) gK)
-        (η : ↑(pullback z f)), (pullback.fst z f ≫ z).base η = IsLocalRing.closedPoint R →
-        (∀ y : ↑(pullback z f), y ⤳ η → (pullback.fst z f ≫ z).base y = IsLocalRing.closedPoint R → y = η) →
-        ∃ (U : (pullback z f).Opens) (_ : η ∈ U) (τ : SchemeHomOver (U.ι ≫ pullback.fst z f ≫ z) f),
-          IsOpenImmersion
-            (pullback.lift (f := z) (g := f) (U.ι ≫ pullback.fst z f) τ.1
-              ((Category.assoc _ _ _).trans τ.2.symm)) ∧
-          (NeronModelInfra.schemeHomOverComp
-              (genericFibreRestrict R K f (U.ι ≫ pullback.fst z f ≫ z) τ) e).1 =
-            pullback.map (U.ι ≫ pullback.fst z f ≫ z) (specGenericFibreInclusion R K)
-                (pullback.fst z f ≫ z) (specGenericFibreInclusion R K) U.ι (𝟙 _) (𝟙 _)
-                (Category.comp_id _) ((Category.comp_id _).trans (Category.id_comp _).symm) ≫
-              (LXK.mul (pullback.snd (pullback.fst z f ≫ z) (specGenericFibreInclusion R K))
-                (NeronModelInfra.schemeHomOverComp
-                  (genericFibreRestrict R K f (pullback.fst z f ≫ z)
-                    ⟨pullback.snd z f, pullback.condition.symm⟩) e)
-                (NeronModelInfra.schemeHomOverComp
-                  (genericFibreRestrict R K z (pullback.fst z f ≫ z) ⟨pullback.fst z f, rfl⟩) uK)).1) := by p2m_exact_reverting @_root_.FermatProofs.TranslationExtensionMinimalModel.solution
 end

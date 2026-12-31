@@ -148,7 +148,7 @@ theorem support_zeroSchemeIdeal_pullbackSection {X' : Scheme.{u}} (F : X' ⟶ X)
     (hM : Scheme.Modules.IsInvertible M) (s : 𝟙_ X.Modules ⟶ M) :
     ((Scheme.Modules.zeroSchemeIdeal (Scheme.Modules.pullbackSection F s)).support : Set X') =
       F.base ⁻¹' ((Scheme.Modules.zeroSchemeIdeal s).support : Set X) := by
-  rw [← hM.comap_zeroSchemeIdeal F s, Scheme.IdealSheafData.support_comap]
+  rw [← hM.comap_zeroSchemeIdeal_monoidalV2 F s, Scheme.IdealSheafData.support_comap]
   rfl
 
 theorem exists_pair_section [IsCommMonObj (Over.mk t)]

@@ -1,6 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.InternalHomSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.Trivialisation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.CoefficientIdeal
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.GenericPointNotInSupportMonoidal
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_ideal_zeroSchemeIdeal_eq_span_of_app_eq_smul
 
@@ -37,6 +38,7 @@ lemma presheaf_map_map {A B C : X.Opens} (f : B ⟶ A) (g : C ⟶ B) (k : C ⟶ 
 
 end AlgebraicGeometry.Scheme.Modules.ZFrameAux
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_genericPoint_notMem_support_zeroSchemeIdeal_monoidalV2.AlgebraicGeometry (Scheme.Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq)
 open AlgebraicGeometry.Scheme.Modules.ZFrameAux in
 theorem solution
     {X : Scheme.{u}} {N : X.Modules} (hN : Scheme.Modules.IsInvertible N)
@@ -48,7 +50,7 @@ theorem solution
 
   obtain ⟨e⟩ := hΩ.nonempty_pullback_iso_unit U.1 hUV hUV
   let τ : N.restrict U.1.ι ≅ 𝟙_ (U.1 : Scheme.{u}).Modules := Scheme.Modules.restrictIsoOfLE le_rfl e
-  rw [((hN.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq σ).2 U τ).1]
+  rw [((Scheme.Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq hN σ).2 U τ).1]
 
   have hi : U.1.ι ''ᵁ ⊤ ≤ V := (le_of_eq U.1.ι_image_top).trans hUV
   let c' : Γ((U.1 : Scheme.{u}), ⊤) := (X.presheaf.map (homOfLE hi).op c : Γ(X, U.1.ι ''ᵁ ⊤))

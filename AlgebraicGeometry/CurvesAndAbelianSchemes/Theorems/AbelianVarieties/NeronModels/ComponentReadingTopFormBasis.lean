@@ -11,6 +11,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelative
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkNormal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TopFormOrder.NeronOrderComparison
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.StalkIndexOneExtension
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.ComponentReadingExistence
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RelativeGroupLaw.JacobianInvariantTopForm
 section
 namespace FermatProofs.TopFormSpanLocalizationAway
 
@@ -19,44 +21,6 @@ set_option autoImplicit false
 universe u
 
 open NeronModelInfra.TopFormOrder
-
-namespace LaurentTopExteriorPowerGenerator
-
-theorem orderEmbedding_fin_eq_id {d : ℕ} (f : Fin d ↪o Fin d) : (f : Fin d → Fin d) = id := by
-  have hs : Function.Surjective f := Finite.surjective_of_injective f.injective
-  have h1 : Set.range (f : Fin d → Fin d) = Set.range (id : Fin d → Fin d) := by
-    rw [Set.range_id, Set.range_eq_univ.mpr hs]
-  exact (f.strictMono.range_inj_of_wellFoundedLT strictMono_id).mp h1
-
-theorem exists_smul_ιMulti_and_smul_injective {A M : Type u} [CommRing A] [AddCommGroup M] [Module A M]
-    (d : ℕ) (b : Module.Basis (Fin d) A M) :
-    (∀ η : ⋀[A]^d M, ∃ c : A, η = c • exteriorPower.ιMulti A d b) ∧
-      ∀ c c' : A, c • exteriorPower.ιMulti A d b = c' • exteriorPower.ιMulti A d b → c = c' := by
-  classical
-  let B := b.exteriorPower d
-  let s₀ : Set.powersetCard (Fin d) d := ⟨Finset.univ, by simp [Set.powersetCard]⟩
-  have hs : ∀ s : Set.powersetCard (Fin d) d, s = s₀ := by
-    intro s
-    apply Subtype.ext
-    show s.val = Finset.univ
-    exact Finset.eq_univ_of_card s.val (by rw [Fintype.card_fin]; exact s.prop)
-  have hB : B s₀ = exteriorPower.ιMulti A d b := by
-    rw [show B s₀ = exteriorPower.ιMulti_family A d b s₀ from exteriorPower.basis_apply A d b s₀]
-    unfold exteriorPower.ιMulti_family
-    congr 1
-    funext i
-    show b ((Set.powersetCard.ofFinEmbEquiv.symm s₀ : Fin d ↪o Fin d) i) = b i
-    rw [orderEmbedding_fin_eq_id]
-    rfl
-  refine ⟨fun η => ⟨B.repr η s₀, ?_⟩, fun c c' hc => ?_⟩
-  · rw [← hB]
-    conv_lhs => rw [← B.sum_repr η]
-    rw [Fintype.sum_eq_single s₀ (fun s hs' => absurd (hs s) hs')]
-  · rw [← hB] at hc
-    have h := congrArg (fun x => B.repr x s₀) hc
-    simpa [B.repr_self] using h
-
-end LaurentTopExteriorPowerGenerator
 
 theorem solution
     (R K B B' : Type u) [CommRing R] [CommRing K] [Algebra R K] (ϖ : R) [IsLocalization.Away ϖ K]
@@ -91,7 +55,7 @@ theorem solution
     show exteriorPower.alternatingMapLinearEquiv (ιMultiAlong R K B B' d) (exteriorPower.ιMulti B d β) = _
     rw [exteriorPower.alternatingMapLinearEquiv_apply_ιMulti]
     rfl
-  obtain ⟨hspan, hfree⟩ := LaurentTopExteriorPowerGenerator.exists_smul_ιMulti_and_smul_injective d bK
+  obtain ⟨hspan, hfree⟩ := FermatProofs.TopFormMapNonvanishing.TopFormFrameNonvanishing.exists_smul_ιMulti_and_smul_injective d bK
   rw [hbK] at hspan hfree
   rw [hρ]
   refine ⟨?_, fun σ hσ => ?_⟩
@@ -109,29 +73,11 @@ end TopFormSpanLocalizationAway
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-universe u
-
-open NeronModelInfra.TopFormOrder
-
-theorem NeronModelInfra.TopFormOrder.span_topFormMap_iotaMulti_eq_top_and_exists_units_eq_smul_of_isLocalization_away
-    (R K B B' : Type u) [CommRing R] [CommRing K] [Algebra R K] (ϖ : R) [IsLocalization.Away ϖ K]
-    [CommRing B] [Algebra R B] [CommRing B'] [Algebra B B'] [Algebra K B'] [Algebra R B']
-    [IsScalarTower R B B'] [IsScalarTower R K B'] [IsLocalization.Away (algebraMap R B ϖ) B']
-    (d : ℕ) (β : Module.Basis (Fin d) B (Ω[B⁄R])) :
-    letI := moduleAlong B B' (⋀[B']^d (Ω[B'⁄K]))
-    Submodule.span B' {topFormMap R K B B' d (exteriorPower.ιMulti B d β)} = ⊤ ∧
-      ∀ σ : ⋀[B']^d (Ω[B'⁄K]), Submodule.span B' {σ} = ⊤ →
-        ∃ u : B'ˣ, σ = (u : B') • topFormMap R K B B' d (exteriorPower.ιMulti B d β) := by p2m_exact_reverting @_root_.FermatProofs.TopFormSpanLocalizationAway.solution
-end
-section
 namespace FermatProofs.S_IsNoetherianRing_exists_unit_mul_zpow_eq_of_span_singleton_isPrime
 
 set_option autoImplicit false
 
-theorem solution
+theorem _root_.IsNoetherianRing.exists_unit_mul_zpow_eq_of_span_singleton_isPrime
     {A : Type*} [CommRing A] [IsDomain A] [IsNoetherianRing A]
     {K : Type*} [Field K] [Algebra A K] [IsFractionRing A K]
     (π : A) (hπ : (Ideal.span {π}).IsPrime) (hπ0 : π ≠ 0)
@@ -189,18 +135,6 @@ end S_IsNoetherianRing_exists_unit_mul_zpow_eq_of_span_singleton_isPrime
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-theorem IsNoetherianRing.exists_unit_mul_zpow_eq_of_span_singleton_isPrime
-    {A : Type*} [CommRing A] [IsDomain A] [IsNoetherianRing A]
-    {K : Type*} [Field K] [Algebra A K] [IsFractionRing A K]
-    (π : A) (hπ : (Ideal.span {π}).IsPrime) (hπ0 : π ≠ 0)
-    (a : K) (hab : ∃ (m : ℕ) (b : A), a * algebraMap A K π ^ m = algebraMap A K b)
-    (hac : ∃ (m : ℕ) (c : A), a⁻¹ * algebraMap A K π ^ m = algebraMap A K c) (ha0 : a ≠ 0) :
-    ∃ (n : ℤ) (u : Aˣ), a = algebraMap A K (u : A) * algebraMap A K π ^ n := by p2m_exact_reverting @_root_.FermatProofs.S_IsNoetherianRing_exists_unit_mul_zpow_eq_of_span_singleton_isPrime.solution
-end
-section
 namespace FermatProofs.TopFormUnitPowerOfSpan
 
 set_option autoImplicit false
@@ -208,46 +142,6 @@ set_option autoImplicit false
 p2m_open "NeronModelInfra NeronModelInfra.TopFormOrder"
 
 universe u
-
-namespace TopFormMapFunctoriality
-
-theorem kaehlerMap_kaehlerMap
-    (R₁ R₂ R₃ O₁ O₂ O₃ : Type u) [CommRing R₁] [CommRing R₂] [CommRing R₃]
-    [CommRing O₁] [CommRing O₂] [CommRing O₃]
-    [Algebra R₁ R₂] [Algebra R₂ R₃] [Algebra R₁ R₃] [IsScalarTower R₁ R₂ R₃]
-    [Algebra R₁ O₁] [Algebra R₂ O₂] [Algebra R₃ O₃]
-    [Algebra O₁ O₂] [Algebra O₂ O₃] [Algebra O₁ O₃] [IsScalarTower O₁ O₂ O₃]
-    [Algebra R₁ O₂] [IsScalarTower R₁ O₁ O₂] [IsScalarTower R₁ R₂ O₂]
-    [Algebra R₂ O₃] [IsScalarTower R₂ O₂ O₃] [IsScalarTower R₂ R₃ O₃]
-    [Algebra R₁ O₃] [IsScalarTower R₁ O₁ O₃] [IsScalarTower R₁ R₃ O₃]
-    (x : Ω[O₁⁄R₁]) :
-    KaehlerDifferential.map R₂ R₃ O₂ O₃ (KaehlerDifferential.map R₁ R₂ O₁ O₂ x) =
-      KaehlerDifferential.map R₁ R₃ O₁ O₃ x := by
-  have hx : x ∈ Submodule.span O₁ (Set.range (KaehlerDifferential.D R₁ O₁)) := by
-    rw [KaehlerDifferential.span_range_derivation]; trivial
-  induction hx using Submodule.span_induction with
-  | mem x hx =>
-      obtain ⟨o, rfl⟩ := hx
-      simp only [KaehlerDifferential.map_D]
-      rw [← IsScalarTower.algebraMap_apply]
-  | zero => simp
-  | add x y _ _ hx hy => rw [map_add, map_add, map_add, hx, hy]
-  | smul o x _ hx =>
-      rw [LinearMap.map_smul, LinearMap.map_smul, ← hx,
-        ← algebraMap_smul O₂ o (KaehlerDifferential.map R₁ R₂ O₁ O₂ x),
-        LinearMap.map_smul, algebraMap_smul]
-
-theorem topFormMap_ιMulti (R' K' O F : Type u) [CommRing R'] [CommRing K'] [Algebra R' K']
-    [CommRing O] [Algebra R' O] [CommRing F] [Algebra O F] [Algebra K' F] [Algebra R' F]
-    [IsScalarTower R' O F] [IsScalarTower R' K' F] (n : ℕ) (v : Fin n → Ω[O⁄R']) :
-    topFormMap R' K' O F n (exteriorPower.ιMulti O n v) =
-      exteriorPower.ιMulti F n (fun i => KaehlerDifferential.map R' K' O F (v i)) := by
-  let := moduleAlong O F (⋀[F]^n (Ω[F⁄K']))
-  show exteriorPower.alternatingMapLinearEquiv (ιMultiAlong R' K' O F n) (exteriorPower.ιMulti O n v) = _
-  rw [exteriorPower.alternatingMapLinearEquiv_apply_ιMulti]
-  rfl
-
-end TopFormMapFunctoriality
 
 theorem solution
     (R K B B' O : Type u) [CommRing R] [CommRing K] [Algebra R K] (ϖ : R) [IsLocalization.Away ϖ K]
@@ -275,7 +169,7 @@ theorem solution
     β.ofIsLocalizedModule_apply O M (KaehlerDifferential.map R R B O) i
 
   obtain ⟨-, hlaur⟩ :=
-    NeronModelInfra.TopFormOrder.span_topFormMap_iotaMulti_eq_top_and_exists_units_eq_smul_of_isLocalization_away
+    FermatProofs.TopFormSpanLocalizationAway.solution
       R K B B' ϖ d β
   obtain ⟨u, hu⟩ := hlaur σ hσ
 
@@ -340,11 +234,11 @@ theorem solution
 
   have hρ : topFormMap K K B' F d (topFormMap R K B B' d (exteriorPower.ιMulti B d β)) =
       topFormMap R K O F d (exteriorPower.ιMulti O d b') := by
-    rw [NeronModelInfra.TopFormOrder.topFormMap_topFormMap, TopFormMapFunctoriality.topFormMap_ιMulti,
-      TopFormMapFunctoriality.topFormMap_ιMulti]
+    rw [NeronModelInfra.TopFormOrder.topFormMap_topFormMap, FermatProofs.NeronTopFormMapComposition₂.TopFormMapComposition.topFormMap_ιMulti,
+      FermatProofs.NeronTopFormMapComposition₂.TopFormMapComposition.topFormMap_ιMulti]
     congr 1
     funext i
-    rw [hb', TopFormMapFunctoriality.kaehlerMap_kaehlerMap R R K B O F]
+    rw [hb', FermatProofs.NeronTopFormMapComposition₂.TopFormMapComposition.kaehlerMap_kaehlerMap R R K B O F]
 
   have huF : algebraMap B' F (u : B') = algebraMap O F (w : O) * algebraMap O F (algebraMap R O ϖ) ^ n := by
     set p := algebraMap O F π with hp
@@ -378,32 +272,6 @@ end TopFormUnitPowerOfSpan
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open NeronModelInfra TopFormOrder
-
-universe u
-
-theorem NeronModelInfra.TopFormOrder.exists_basis_units_int_forall_topFormMap_eq_mul_zpow_smul_of_span_singleton_eq_top
-    (R K B B' O : Type u) [CommRing R] [CommRing K] [Algebra R K] (ϖ : R) [IsLocalization.Away ϖ K]
-    [CommRing B] [Algebra R B] [CommRing B'] [Algebra B B'] [Algebra K B'] [Algebra R B']
-    [IsScalarTower R B B'] [IsScalarTower R K B'] [IsLocalization.Away (algebraMap R B ϖ) B']
-    (d : ℕ) (β : Module.Basis (Fin d) B (Ω[B⁄R]))
-    (σ : ⋀[B']^d (Ω[B'⁄K])) (hσ : Submodule.span B' {σ} = ⊤)
-    [CommRing O] [IsDomain O] [IsNoetherianRing O] [Algebra B O] [Algebra R O] [IsScalarTower R B O]
-    (M : Submonoid B) [IsLocalization M O]
-    (hϖ0 : algebraMap R O ϖ ≠ 0) (hϖ : (Ideal.span {algebraMap R O ϖ}).IsPrime) :
-    ∃ (b' : Module.Basis (Fin d) O (Ω[O⁄R])) (w : Oˣ) (m : ℤ),
-      (∀ i, b' i = KaehlerDifferential.map R R B O (β i)) ∧
-      ∀ (F : Type u) [Field F] [Algebra O F] [Algebra R F] [Algebra K F] [Algebra B F] [Algebra B' F]
-        [IsScalarTower R O F] [IsScalarTower R K F] [IsScalarTower B O F] [IsScalarTower R B F]
-        [IsScalarTower B B' F] [IsScalarTower K B' F],
-        topFormMap K K B' F d σ =
-          (algebraMap O F (w : O) * algebraMap O F (algebraMap R O ϖ) ^ m) •
-            topFormMap R K O F d (exteriorPower.ιMulti O d b') := by p2m_exact_reverting @_root_.FermatProofs.TopFormUnitPowerOfSpan.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Hom_map_topToSections_eq_topToSections_topFormMap
 
 set_option autoImplicit false
@@ -416,123 +284,40 @@ namespace TopSectionsNaturality
 
 variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A)) (d : ℕ)
 
-noncomputable abbrev pre : X.PresheafOfModules :=
-  (Scheme.Modules.presheafExteriorPower X d).obj f.kaehler.val
-
-noncomputable def unitD (W : X.Opens) : (⋀[Γ(X, W)]^d Γ(f.kaehler, W)) → Γ(f.topDifferentials d, W) :=
-  fun w => ((PresheafOfModules.sheafificationAdjunction (𝟙 X.ringCatSheaf.obj)).unit.app (pre f d)).app
-    (op W) (show (pre f d).obj (op W) from w)
-
-lemma topToSections_eq (W : X.Opens) (s : ⋀[Γ(X, W)]^d (f.kaehlerPresheaf.obj (op W))) :
-    f.topToSections d W s = unitD f d W (exteriorPower.map d (f.kaehlerToSectionsₗ W) s) := rfl
-
-noncomputable abbrev resD {W' W : X.Opens} (h : W' ≤ W) (s : Γ(f.topDifferentials d, W)) :
-    Γ(f.topDifferentials d, W') :=
-  (f.topDifferentials d).presheaf.map (homOfLE h).op s
-
-noncomputable abbrev preMap {W W' : X.Opens} (h : W' ≤ W) (w : ⋀[Γ(X, W)]^d Γ(f.kaehler, W)) :
-    ⋀[Γ(X, W')]^d Γ(f.kaehler, W') :=
-  show ⋀[Γ(X, W')]^d Γ(f.kaehler, W') from (pre f d).map (homOfLE h).op (show (pre f d).obj (op W) from w)
-
-lemma preMap_ιMulti {W W' : X.Opens} (h : W' ≤ W) (m : Fin d → Γ(f.kaehler, W)) :
-    preMap f d h (exteriorPower.ιMulti _ d m) =
-      exteriorPower.ιMulti _ d (fun k => (f.kaehler.presheaf.map (homOfLE h).op : Γ(f.kaehler, W) ⟶ _) (m k)) :=
-  PresheafOfModules.exteriorPower_map_ιMulti d f.kaehler.val (homOfLE h).op m
-
+open FermatProofs.S_AlgebraicGeometry_Scheme_Hom_exists_hom_pullback_topDifferentials_map_pullbackLocalSection_topToSections_eq.OmegaPull.T0 (preMap unitD)
+open FermatProofs.S_AlgebraicGeometry_Scheme_Hom_topToSections_bijective_of_isAffineOpen.TopDifferentialsSectionsAffine (resD)
 lemma resD_unitD {W' W : X.Opens} (h : W' ≤ W) (w : ⋀[Γ(X, W)]^d Γ(f.kaehler, W)) :
-    resD f d h (unitD f d W w) = unitD f d W' (preMap f d h w) := by
-  have hnat := (((PresheafOfModules.sheafificationAdjunction (𝟙 X.ringCatSheaf.obj)).unit.app
-    (pre f d))).naturality (homOfLE h).op
-  exact (congrArg (fun φ => φ.hom (show (pre f d).obj (op W) from w)) hnat).symm
+    resD f d h (unitD f d W w) = unitD f d W' (preMap f d h w) :=
+  _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Hom_exists_hom_pullback_topDifferentials_map_pullbackLocalSection_topToSections_eq.OmegaPull.T0.resD_unitD f d h w
 
-noncomputable abbrev pmap {W W' : X.Opens} (i : W' ≤ W) (w : (f.kaehlerPresheaf.obj (op W) : Type u)) :
-    (f.kaehlerPresheaf.obj (op W') : Type u) :=
-  (f.kaehlerPresheaf.map (homOfLE i).op).hom w
-
+open FermatProofs.S_AlgebraicGeometry_Scheme_Hom_kaehlerToSections_bijective_of_isAffineOpen.KaehlerSectionsAffine (pmap)
 lemma res_kaehlerToSections {W' W : X.Opens} (i : W' ≤ W) (w : (f.kaehlerPresheaf.obj (op W) : Type u)) :
-    f.kaehler.val.presheaf.map (homOfLE i).op (f.kaehlerToSections W w) = f.kaehlerToSections W' (pmap f i w) := by
-  have hnat := (((PresheafOfModules.sheafificationAdjunction (𝟙 X.ringCatSheaf.obj)).unit.app
-    f.kaehlerPresheaf)).naturality (homOfLE i).op
-  exact (congrArg (fun φ => φ.hom w) hnat).symm
+    f.kaehler.val.presheaf.map (homOfLE i).op (f.kaehlerToSections W w) = f.kaehlerToSections W' (pmap f i w) :=
+  _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Hom_exists_hom_pullback_topDifferentials_map_pullbackLocalSection_topToSections_eq.OmegaPull.T0.res_kaehlerToSections f i w
 
-noncomputable abbrev preK : X.PresheafOfModules := PresheafOfModules.exteriorPower d f.kaehlerPresheaf
-
-noncomputable abbrev emap {W W' : X.Opens} (h : W' ≤ W) (s : ⋀[Γ(X, W)]^d (f.kaehlerPresheaf.obj (op W))) :
-    ⋀[Γ(X, W')]^d (f.kaehlerPresheaf.obj (op W')) :=
-  show ⋀[Γ(X, W')]^d (f.kaehlerPresheaf.obj (op W')) from
-    (preK f d).map (homOfLE h).op (show (preK f d).obj (op W) from s)
-
+open FermatProofs.S_AlgebraicGeometry_Scheme_Hom_topToSections_bijective_of_isAffineOpen.TopDifferentialsSectionsAffine (emap)
 lemma exteriorRes_exteriorProduct {W W' : X.Opens} (h : W' ≤ W) (m : Fin d → (f.kaehlerPresheaf.obj (op W) : Type u)) :
     emap f d h (exteriorPower.ιMulti _ d m) = exteriorPower.ιMulti _ d (fun k => pmap f h (m k)) :=
   PresheafOfModules.exteriorPower_map_ιMulti d f.kaehlerPresheaf (homOfLE h).op m
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_Hom_topToSections_bijective_of_isAffineOpen.TopDifferentialsSectionsAffine (preK)
 lemma extendedMap_comp {W₁ W₂ W₃ : X.Opens} (h₂₁ : W₂ ≤ W₁) (h₃₂ : W₃ ≤ W₂)
     (s : ⋀[Γ(X, W₁)]^d (f.kaehlerPresheaf.obj (op W₁))) :
     emap f d h₃₂ (emap f d h₂₁ s) = emap f d (h₃₂.trans h₂₁) s := by
   change _ = (preK f d).map ((homOfLE h₂₁).op ≫ (homOfLE h₃₂).op) (show (preK f d).obj (op W₁) from s)
   rw [PresheafOfModules.map_comp_apply]
 
-lemma emap_add {W W' : X.Opens} (h : W' ≤ W) (s s' : ⋀[Γ(X, W)]^d (f.kaehlerPresheaf.obj (op W))) :
-    emap f d h (s + s') = emap f d h s + emap f d h s' :=
-  map_add ((preK f d).map (homOfLE h).op).hom _ _
-
-lemma exteriorRes_smul {W W' : X.Opens} (h : W' ≤ W) (r : Γ(X, W)) (s : ⋀[Γ(X, W)]^d (f.kaehlerPresheaf.obj (op W))) :
-    emap f d h (r • s) = X.presheaf.map (homOfLE h).op r • emap f d h s :=
-  (preK f d).map_smul (homOfLE h).op r (show (preK f d).obj (op W) from s)
-
-noncomputable abbrev Λ (W : X.Opens) :
-    ⋀[Γ(X, W)]^d (f.kaehlerPresheaf.obj (op W)) →ₗ[Γ(X, W)] ⋀[Γ(X, W)]^d Γ(f.kaehler, W) :=
-  exteriorPower.map d (f.kaehlerToSectionsₗ W)
-
+open FermatProofs.S_AlgebraicGeometry_Scheme_Hom_exists_hom_pullback_topDifferentials_map_pullbackLocalSection_topToSections_eq.OmegaPull.T0 (Λ)
 set_option maxHeartbeats 6400000 in
 
 lemma preMap_Λ {W W' : X.Opens} (h : W' ≤ W) (s : ⋀[Γ(X, W)]^d (f.kaehlerPresheaf.obj (op W))) :
-    preMap f d h (Λ f d W s) = Λ f d W' (emap f d h s) := by
-  have key : ∀ s ∈ Submodule.span Γ(X, W) (Set.range (exteriorPower.ιMulti Γ(X, W) d
-      (M := (f.kaehlerPresheaf.obj (op W) : Type u)))),
-      preMap f d h (Λ f d W s) = Λ f d W' (emap f d h s) := by
-    intro s hs
-    induction hs using Submodule.span_induction with
-    | mem y hy =>
-      obtain ⟨m, rfl⟩ := hy
-      rw [exteriorRes_exteriorProduct]
-      show preMap f d h (exteriorPower.map d (f.kaehlerToSectionsₗ W) (exteriorPower.ιMulti _ d m)) =
-        exteriorPower.map d (f.kaehlerToSectionsₗ W') (exteriorPower.ιMulti _ d (fun k => pmap f h (m k)))
-      rw [exteriorPower.map_apply_ιMulti, exteriorPower.map_apply_ιMulti, preMap_ιMulti]
-      congr 1
-      funext k
-      exact res_kaehlerToSections f h (m k)
-    | zero =>
-      have e0 : emap f d h 0 = 0 := map_zero ((preK f d).map (homOfLE h).op).hom
-      have p0 : preMap f d h 0 = 0 := map_zero ((pre f d).map (homOfLE h).op).hom
-      rw [(Λ f d W).map_zero, e0, (Λ f d W').map_zero, p0]
-    | add y z _ _ hy hz =>
-      rw [(Λ f d W).map_add y z, emap_add, (Λ f d W').map_add, ← hy, ← hz]
-      exact map_add ((pre f d).map (homOfLE h).op).hom _ _
-    | smul r y _ hy =>
-      rw [(Λ f d W).map_smul r y, exteriorRes_smul, (Λ f d W').map_smul, ← hy]
-      exact (pre f d).map_smul (homOfLE h).op r (show (pre f d).obj (op W) from Λ f d W y)
-  exact key s (by rw [exteriorPower.ιMulti_span]; trivial)
-
-lemma resD_top {W W' : X.Opens} (h : W' ≤ W) (s : ⋀[Γ(X, W)]^d (f.kaehlerPresheaf.obj (op W))) :
-    resD f d h (f.topToSections d W s) = f.topToSections d W' (emap f d h s) := by
-  rw [topToSections_eq, topToSections_eq, resD_unitD, preMap_Λ]
+    preMap f d h (Λ f d W s) = Λ f d W' (emap f d h s) :=
+  _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Hom_exists_hom_pullback_topDifferentials_map_pullbackLocalSection_topToSections_eq.OmegaPull.T0.preMap_Λ f d h s
 
 lemma pmap_d {W W' : X.Opens} (h : W' ≤ W) (x : X.presheaf.obj (op W)) :
     pmap f h (CommRingCat.KaehlerDifferential.d x) =
       CommRingCat.KaehlerDifferential.d (X.presheaf.map (homOfLE h).op x) :=
   PresheafOfModules.DifferentialsConstruction.relativeDifferentials'_map_d f.constToPresheaf (homOfLE h).op x
-
-theorem topFormMap_ιMulti (R' K' O F : Type u) [CommRing R'] [CommRing K'] [Algebra R' K']
-    [CommRing O] [Algebra R' O] [CommRing F] [Algebra O F] [Algebra K' F] [Algebra R' F]
-    [IsScalarTower R' O F] [IsScalarTower R' K' F] (n : ℕ) (v : Fin n → Ω[O⁄R']) :
-    NeronModelInfra.TopFormOrder.topFormMap R' K' O F n (exteriorPower.ιMulti O n v) =
-      exteriorPower.ιMulti F n (fun i => KaehlerDifferential.map R' K' O F (v i)) := by
-  let := NeronModelInfra.TopFormOrder.moduleAlong O F (⋀[F]^n (Ω[F⁄K']))
-  show exteriorPower.alternatingMapLinearEquiv (NeronModelInfra.TopFormOrder.ιMultiAlong R' K' O F n)
-    (exteriorPower.ιMulti O n v) = _
-  rw [exteriorPower.alternatingMapLinearEquiv_apply_ιMulti]
-  rfl
 
 section restr
 
@@ -563,6 +348,7 @@ lemma pmap_eq_map :
         ← algebraMap_smul (A := X.presheaf.obj (op W')) (M := Ω[(X.presheaf.obj (op W'))⁄A]) r (pmap f h y)]
       exact (f.kaehlerPresheaf).map_smul (homOfLE h).op r y
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_Hom_topToSections_bijective_of_isAffineOpen.TopDifferentialsSectionsAffine (emap_add exteriorRes_smul)
 set_option maxHeartbeats 3200000 in
 
 lemma exteriorRes_eq_topFormMap :
@@ -583,7 +369,7 @@ lemma exteriorRes_eq_topFormMap :
   | mem y hy =>
       obtain ⟨m, rfl⟩ := hy
       rw [exteriorRes_exteriorProduct]
-      erw [topFormMap_ιMulti]
+      erw [FermatProofs.NeronTopFormMapComposition₂.TopFormMapComposition.topFormMap_ιMulti]
       congr 1
   | zero =>
       have e0 : emap f d h 0 = 0 := map_zero ((preK f d).map (homOfLE h).op).hom
@@ -603,7 +389,7 @@ end restr
 
 end TopSectionsNaturality
 
-theorem solution
+theorem _root_.AlgebraicGeometry.Scheme.Hom.map_topToSections_eq_topToSections_topFormMap
     {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A)) (d : ℕ)
     {U W : X.Opens} (hWU : W ≤ U) :
     letI := f.sectionsAlgebra U; letI := f.sectionsAlgebra W
@@ -612,26 +398,9 @@ theorem solution
       (f.topDifferentials d).presheaf.map (homOfLE hWU).op (f.topToSections d U η) =
         f.topToSections d W (NeronModelInfra.TopFormOrder.topFormMap A A Γ(X, U) Γ(X, W) d η) := by
   intro _ η
-  exact (TopSectionsNaturality.resD_top f d hWU η).trans (congrArg (f.topToSections d W) (TopSectionsNaturality.exteriorRes_eq_topFormMap f d hWU η))
+  exact (FermatProofs.S_AlgebraicGeometry_Scheme_Hom_topToSections_bijective_of_isAffineOpen.TopDifferentialsSectionsAffine.resD_top f d hWU η).trans (congrArg (f.topToSections d W) (TopSectionsNaturality.exteriorRes_eq_topFormMap f d hWU η))
 end S_AlgebraicGeometry_Scheme_Hom_map_topToSections_eq_topToSections_topFormMap
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open CategoryTheory Opposite AlgebraicGeometry
-
-universe u
-
-theorem AlgebraicGeometry.Scheme.Hom.map_topToSections_eq_topToSections_topFormMap
-    {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A)) (d : ℕ)
-    {U W : X.Opens} (hWU : W ≤ U) :
-    letI := f.sectionsAlgebra U; letI := f.sectionsAlgebra W
-    letI : Algebra Γ(X, U) Γ(X, W) := (X.presheaf.map (homOfLE hWU).op).hom.toAlgebra
-    ∀ [IsScalarTower A Γ(X, U) Γ(X, W)] (η : ⋀[Γ(X, U)]^d (f.kaehlerPresheaf.obj (op U))),
-      (f.topDifferentials d).presheaf.map (homOfLE hWU).op (f.topToSections d U η) =
-        f.topToSections d W (NeronModelInfra.TopFormOrder.topFormMap A A Γ(X, U) Γ(X, W) d η) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Hom_map_topToSections_eq_topToSections_topFormMap.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Hom_topFormMap_eq_topFormMap_of_specMap_comp_fromSpec_eq
@@ -642,45 +411,9 @@ open CategoryTheory Opposite AlgebraicGeometry TopologicalSpace
 
 universe u
 
-namespace TopFormChartCompatibility
-
-theorem exists_ringHom_of_mem {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
-    {F : Type u} [Field F] (φ : Spec (CommRingCat.of F) ⟶ X) (hφ : φ.base (IsLocalRing.closedPoint F) ∈ U) :
-    ∃ ψ : Γ(X, U) →+* F, Spec.map (CommRingCat.ofHom ψ) ≫ hU.fromSpec = φ := by
-  have hr : Set.range φ.base ⊆ Set.range hU.fromSpec.base := by
-    rw [IsAffineOpen.range_fromSpec]
-    rintro _ ⟨p, rfl⟩
-    rw [Subsingleton.elim p (IsLocalRing.closedPoint F)]
-    exact hφ
-  let θ := IsOpenImmersion.lift hU.fromSpec φ hr
-  refine ⟨(Spec.preimage θ).hom, ?_⟩
-  rw [CommRingCat.ofHom_hom, Spec.map_preimage]
-  exact IsOpenImmersion.lift_fac _ _ _
-
-theorem ringHom_eq_of_specMap_comp_fromSpec {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
-    {F : Type u} [CommRing F] (ψ₁ ψ₂ : Γ(X, U) →+* F)
-    (h : Spec.map (CommRingCat.ofHom ψ₁) ≫ hU.fromSpec = Spec.map (CommRingCat.ofHom ψ₂) ≫ hU.fromSpec) :
-    ψ₁ = ψ₂ := by
-  have h1 : Spec.map (CommRingCat.ofHom ψ₁) = Spec.map (CommRingCat.ofHom ψ₂) := (cancel_mono _).mp h
-  exact congrArg (fun f => f.hom) (Spec.map_injective h1)
-
-theorem isScalarTower_sections {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A))
-    {U W : X.Opens} (h : W ≤ U) :
-    letI := f.sectionsAlgebra U; letI := f.sectionsAlgebra W
-    letI : Algebra Γ(X, U) Γ(X, W) := (X.presheaf.map (homOfLE h).op).hom.toAlgebra
-    IsScalarTower A Γ(X, U) Γ(X, W) := by
-  let := f.sectionsAlgebra U; let := f.sectionsAlgebra W
-  let : Algebra Γ(X, U) Γ(X, W) := (X.presheaf.map (homOfLE h).op).hom.toAlgebra
-  refine IsScalarTower.of_algebraMap_eq' ?_
-  have hnat := f.constToPresheaf.naturality (homOfLE h).op
-
-  have := congrArg (fun g => CommRingCat.Hom.hom g) hnat
-  simp only [Functor.const_obj_map, CommRingCat.hom_comp] at this
-  exact this
-
-end TopFormChartCompatibility
-
-theorem solution
+open FermatProofs.S_AlgebraicGeometry_Scheme_Hom_exists_hom_pullback_topDifferentials_map_pullbackLocalSection_topToSections_eq.OmegaPull (tower_sections)
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_topFormMap_mul_eq_of_forall_topFormMap_appLE_mul_eq.TopFormLeftInvariance (ringHom_eq_of_SpecMap_comp_fromSpec)
+theorem _root_.AlgebraicGeometry.Scheme.Hom.topFormMap_eq_topFormMap_of_specMap_comp_fromSpec_eq
     {K : Type u} [CommRing K] {X : Scheme.{u}} (g : X ⟶ Spec (CommRingCat.of K)) (d : ℕ)
     (ω : Γ(g.topDifferentials d, ⊤))
     (F : Type u) [Field F] [Algebra K F]
@@ -716,14 +449,14 @@ theorem solution
       from ⟨hp₁, hp₂⟩) (U₁ ⊓ U₂).2
   have hW₁ : W ≤ U₁ := fun y hy => (hWle hy).1
   have hW₂ : W ≤ U₂ := fun y hy => (hWle hy).2
-  obtain ⟨ψ, hψ⟩ := TopFormChartCompatibility.exists_ringHom_of_mem hW x hpW
+  obtain ⟨ψ, hψ⟩ := FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_topFormMap_mul_eq_of_forall_topFormMap_appLE_mul_eq.TopFormLeftInvariance.exists_ringHom_of_mem hW x hpW
 
   have hfac₁ : algebraMap Γ(X, U₁) F = ψ.comp (X.presheaf.map (homOfLE hW₁).op).hom := by
-    apply TopFormChartCompatibility.ringHom_eq_of_specMap_comp_fromSpec hU₁
+    apply ringHom_eq_of_SpecMap_comp_fromSpec hU₁
     rw [← hxdef, ← hψ, CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc, CommRingCat.ofHom_hom,
       hU₁.map_fromSpec hW]
   have hfac₂ : algebraMap Γ(X, U₂) F = ψ.comp (X.presheaf.map (homOfLE hW₂).op).hom := by
-    apply TopFormChartCompatibility.ringHom_eq_of_specMap_comp_fromSpec hU₂
+    apply ringHom_eq_of_SpecMap_comp_fromSpec hU₂
     rw [← hx, ← hψ, CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc, CommRingCat.ofHom_hom,
       hU₂.map_fromSpec hW]
 
@@ -731,8 +464,8 @@ theorem solution
   let a₁ : Algebra Γ(X, U₁) Γ(X, W) := (X.presheaf.map (homOfLE hW₁).op).hom.toAlgebra
   let a₂ : Algebra Γ(X, U₂) Γ(X, W) := (X.presheaf.map (homOfLE hW₂).op).hom.toAlgebra
   let aF : Algebra Γ(X, W) F := ψ.toAlgebra
-  have t₁ : IsScalarTower K Γ(X, U₁) Γ(X, W) := TopFormChartCompatibility.isScalarTower_sections g hW₁
-  have t₂ : IsScalarTower K Γ(X, U₂) Γ(X, W) := TopFormChartCompatibility.isScalarTower_sections g hW₂
+  have t₁ : IsScalarTower K Γ(X, U₁) Γ(X, W) := tower_sections g hW₁
+  have t₂ : IsScalarTower K Γ(X, U₂) Γ(X, W) := tower_sections g hW₂
   have s₁ : IsScalarTower Γ(X, U₁) Γ(X, W) F := IsScalarTower.of_algebraMap_eq' hfac₁
   have s₂ : IsScalarTower Γ(X, U₂) Γ(X, W) F := IsScalarTower.of_algebraMap_eq' hfac₂
   have sK : IsScalarTower K Γ(X, W) F := IsScalarTower.of_algebraMap_eq' (by
@@ -755,32 +488,6 @@ end S_AlgebraicGeometry_Scheme_Hom_topFormMap_eq_topFormMap_of_specMap_comp_from
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open CategoryTheory Opposite AlgebraicGeometry
-
-universe u
-
-theorem AlgebraicGeometry.Scheme.Hom.topFormMap_eq_topFormMap_of_specMap_comp_fromSpec_eq
-    {K : Type u} [CommRing K] {X : Scheme.{u}} (g : X ⟶ Spec (CommRingCat.of K)) (d : ℕ)
-    (ω : Γ(g.topDifferentials d, ⊤))
-    (F : Type u) [Field F] [Algebra K F]
-    (U₁ : X.Opens) (hU₁ : IsAffineOpen U₁) [Algebra Γ(X, U₁) F]
-    (hKU₁ : letI := g.sectionsAlgebra U₁; IsScalarTower K Γ(X, U₁) F)
-    (U₂ : X.Opens) (hU₂ : IsAffineOpen U₂) [Algebra Γ(X, U₂) F]
-    (hKU₂ : letI := g.sectionsAlgebra U₂; IsScalarTower K Γ(X, U₂) F)
-    (hx : Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U₁) F)) ≫ hU₁.fromSpec =
-      Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U₂) F)) ≫ hU₂.fromSpec)
-    (ω₁ : ⋀[Γ(X, U₁)]^d (g.kaehlerPresheaf.obj (op U₁)))
-    (hω₁ : g.topToSections d U₁ ω₁ = (g.topDifferentials d).presheaf.map (homOfLE le_top).op ω)
-    (ω₂ : ⋀[Γ(X, U₂)]^d (g.kaehlerPresheaf.obj (op U₂)))
-    (hω₂ : g.topToSections d U₂ ω₂ = (g.topDifferentials d).presheaf.map (homOfLE le_top).op ω) :
-    letI := g.sectionsAlgebra U₁; letI := g.sectionsAlgebra U₂
-    NeronModelInfra.TopFormOrder.topFormMap K K Γ(X, U₁) F d ω₁ =
-      NeronModelInfra.TopFormOrder.topFormMap K K Γ(X, U₂) F d ω₂ := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Hom_topFormMap_eq_topFormMap_of_specMap_comp_fromSpec_eq.solution
-end
-section
 namespace FermatProofs.S_NeronModelInfra_ComponentReading_exists_basis_units_int_forall_topFormMap_eq_mul_zpow_smul_of_specializes
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
@@ -795,66 +502,12 @@ noncomputable section
 
 namespace TopFormSpecialization
 
-theorem topToSections_smul {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A))
-    (d : ℕ) (U : X.Opens) (g : Γ(X, U)) (s : ⋀[Γ(X, U)]^d (f.kaehlerPresheaf.obj (op U))) :
-    f.topToSections d U (g • s) = g • f.topToSections d U s := by
-  unfold Scheme.Hom.topToSections
-  rw [LinearMap.map_smul]
-  exact LinearMap.map_smul _ g _
-
-noncomputable def basisKaehlerPresheaf {A : Type u} [CommRing A] {X : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of A)) (d : ℕ) {U : X.Opens} (hU : IsAffineOpen U)
-    (bU : Module.Basis (Fin d) Γ(X, U) Γ(f.kaehler, U)) :
-    Module.Basis (Fin d) Γ(X, U) (f.kaehlerPresheaf.obj (op U)) :=
-  bU.map (LinearEquiv.ofBijective (f.kaehlerToSectionsₗ U)
-    (Scheme.Hom.kaehlerToSections_bijective_of_isAffineOpen f hU)).symm
-
-theorem bijective_smul_of_isFrameOn {A : Type u} [CommRing A] {X : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of A)) (d : ℕ) {U : X.Opens} (hU : IsAffineOpen U)
-    (ω : Γ(f.topDifferentials d, ⊤)) (hω : Scheme.Modules.IsFrameOn ω ⊤)
-    (ωU : ⋀[Γ(X, U)]^d (f.kaehlerPresheaf.obj (op U)))
-    (hωU : f.topToSections d U ωU = (f.topDifferentials d).presheaf.map (homOfLE le_top).op ω) :
-    Function.Bijective fun g : Γ(X, U) => g • ωU := by
-  have hbij := Scheme.Hom.topToSections_bijective_of_isAffineOpen f d hU
-  have hfr := hω.bijective (W := U) le_top le_top
-  have hcomp : (f.topToSections d U) ∘ (fun g : Γ(X, U) => g • ωU) =
-      fun g : Γ(X, U) => g • ((f.topDifferentials d).presheaf.map (homOfLE le_top).op ω : Γ(f.topDifferentials d, U)) := by
-    funext g
-    simp only [Function.comp_apply, topToSections_smul, hωU]
-  have h2 : Function.Bijective ((f.topToSections d U) ∘ (fun g : Γ(X, U) => g • ωU)) := by rw [hcomp]; exact hfr
-  exact ⟨fun a b hab => h2.1 (by simp only [Function.comp_apply, hab]),
-    fun s => by obtain ⟨g, hg⟩ := h2.2 (f.topToSections d U s); exact ⟨g, hbij.1 hg⟩⟩
-
-theorem smoothOfRelativeDimension_genericFibre_of_chart
-    {R : Type u} [CommRing R] (K : Type u) [Field K] [Algebra R K]
-    {XK : Scheme.{u}} (gK : XK ⟶ Spec (CommRingCat.of K)) (d : ℕ) [SmoothOfRelativeDimension d gK]
-    {Y : Scheme.{u}} (f : Y ⟶ Spec (CommRingCat.of R))
-    (e : SchemeHomOver (pullback.snd f (specGenericFibreInclusion R K)) gK) [IsOpenImmersion e.1] :
-    SmoothOfRelativeDimension d (pullback.snd f (specGenericFibreInclusion R K)) := by
-  rw [← e.2]
-  have : SmoothOfRelativeDimension (0 + d) (e.1 ≫ gK) := inferInstance
-  simpa using this
-
 theorem isDomain_stalk_of_smooth {R : Type u} [CommRing R] [IsDomain R] [IsIntegrallyClosed R]
     {Y : Scheme.{u}} (f : Y ⟶ Spec (CommRingCat.of R)) [Smooth f] (y : Y) : IsDomain (Y.presheaf.stalk y) := by
   let e : Γ(Spec (CommRingCat.of R), ⊤) ≃+* R := (Scheme.ΓSpecIso (CommRingCat.of R)).commRingCatIsoToRingEquiv
   have : IsDomain Γ(Spec (CommRingCat.of R), ⊤) := MulEquiv.isDomain R e.toMulEquiv
   have : IsIntegrallyClosed Γ(Spec (CommRingCat.of R), ⊤) := IsIntegrallyClosed.of_equiv e.symm
   exact (AlgebraicGeometry.Smooth.isDomain_and_isIntegrallyClosed_stalk f y).1
-
-theorem exists_omegaU {K : Type u} [Field K] {XK : Scheme.{u}} (gK : XK ⟶ Spec (CommRingCat.of K)) (d : ℕ)
-    (ω : Γ(gK.topDifferentials d, ⊤)) (U : XK.Opens) (hU : IsAffineOpen U) :
-    ∃ ωU : ⋀[Γ(XK, U)]^d (gK.kaehlerPresheaf.obj (op U)),
-      gK.topToSections d U ωU = (gK.topDifferentials d).presheaf.map (homOfLE le_top).op ω :=
-  (Scheme.Hom.topToSections_bijective_of_isAffineOpen gK d hU).2 _
-
-theorem ringHom_ext_of_specMap_comp_fromSpec_eq {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
-    {F : Type u} [CommRing F] (a b : Γ(X, U) →+* F)
-    (h : Spec.map (CommRingCat.ofHom a) ≫ hU.fromSpec = Spec.map (CommRingCat.ofHom b) ≫ hU.fromSpec) : a = b := by
-  have h1 : Spec.map (CommRingCat.ofHom a) = Spec.map (CommRingCat.ofHom b) := by
-    rw [← cancel_mono hU.fromSpec]; exact h
-  have h2 := Spec.map_injective h1
-  exact congrArg CommRingCat.Hom.hom h2
 
 theorem specMap_germ_comp_fromSpec {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U) (x : X) (hx : x ∈ U) :
     Spec.map (X.presheaf.germ U x hx) ≫ hU.fromSpec = X.fromSpecStalk x := by
@@ -863,6 +516,8 @@ theorem specMap_germ_comp_fromSpec {X : Scheme.{u}} {U : X.Opens} (hU : IsAffine
 
 end TopFormSpecialization
 
+open FermatProofs.ComponentReadingDataExistence.ComponentReadingExistence (basisKaehlerPresheaf bijective_smul_of_isFrameOn exists_omegaU smoothOfRelativeDimension_genericFibre_of_chart)
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_topFormMap_mul_eq_of_forall_topFormMap_appLE_mul_eq.TopFormLeftInvariance (ringHom_eq_of_SpecMap_comp_fromSpec)
 open TopFormSpecialization in
 theorem solution
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
@@ -1027,7 +682,7 @@ theorem solution
     exact congrArg CommRingCat.Hom.hom (Spec.map_injective h1)
   have : IsScalarTower R Γ(T.Y, W) (T.Y.presheaf.stalk y₁) := IsScalarTower.of_algebraMap_eq' htowO.symm
 
-  have hcore := NeronModelInfra.TopFormOrder.exists_basis_units_int_forall_topFormMap_eq_mul_zpow_smul_of_span_singleton_eq_top
+  have hcore := FermatProofs.TopFormUnitPowerOfSpan.solution
     R K Γ(T.Y, W) Γ(XK, U₂) (T.Y.presheaf.stalk y₁) ϖ d β ωU₂ hspan
     (hW.primeIdealOf ⟨y₁, hyW⟩).asIdeal.primeCompl hϖ0 hϖp
   rcases hcore with ⟨b', w, m, -, hF⟩
@@ -1093,7 +748,7 @@ theorem solution
       exact IsAffineOpen.SpecMap_appLE_fromSpec T.e.1 hU₂ hWK _
     rw [← h1, ← Category.assoc, ← Spec.map_comp, Iso.hom_inv_id, Spec.map_id, Category.id_comp]
   have keyW : (algebraMap Γ(XK, U₂) F).comp (algebraMap Γ(T.Y, W) Γ(XK, U₂)) = algebraMap Γ(T.Y, W) F := by
-    apply ringHom_ext_of_specMap_comp_fromSpec_eq hW
+    apply ringHom_eq_of_SpecMap_comp_fromSpec hW
     change Spec.map ((fstT.appLE W WK le_rfl ≫ eApp.inv) ≫ φ) ≫ hW.fromSpec =
       Spec.map (T.Y.presheaf.germ W y₁ hyW ≫ CommRingCat.ofHom (algebraMap (T.Y.presheaf.stalk y₁) F)) ≫ hW.fromSpec
     rw [Spec.map_comp, Spec.map_comp, Spec.map_comp, Category.assoc, Category.assoc, Category.assoc,
@@ -1165,7 +820,7 @@ universe u
 
 open CategoryTheory AlgebraicGeometry TopologicalSpace Topology
 
-theorem solution
+theorem _root_.AlgebraicGeometry.Scheme.isLocalization_atPrime_stalk_of_specializes
     {X : Scheme.{u}} {x y : ↥X} (h : y ⤳ x) :
     letI : Algebra ↑(X.presheaf.stalk x) ↑(X.presheaf.stalk y) := (X.presheaf.stalkSpecializes h).hom.toAlgebra
     IsLocalization.AtPrime ↑(X.presheaf.stalk y)
@@ -1238,20 +893,6 @@ theorem solution
         _ = (X.presheaf.germ U x hxU).hom c₀ * (X.presheaf.germ U x hxU).hom ua * (X.presheaf.germ U x hxU).hom ub * b := by ring
 end S_AlgebraicGeometry_Scheme_isLocalization_atPrime_stalk_of_specializes
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-universe u
-
-open CategoryTheory AlgebraicGeometry TopologicalSpace Topology
-
-theorem AlgebraicGeometry.Scheme.isLocalization_atPrime_stalk_of_specializes
-    {X : Scheme.{u}} {x y : ↥X} (h : y ⤳ x) :
-    letI : Algebra ↑(X.presheaf.stalk x) ↑(X.presheaf.stalk y) := (X.presheaf.stalkSpecializes h).hom.toAlgebra
-    IsLocalization.AtPrime ↑(X.presheaf.stalk y)
-      (Ideal.comap (X.presheaf.stalkSpecializes h).hom (IsLocalRing.maximalIdeal ↑(X.presheaf.stalk y))) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_isLocalization_atPrime_stalk_of_specializes.solution
 end
 section
 namespace FermatProofs.S_NeronModelInfra_ComponentReading_eq_n_of_forall_topFormMap_eq_mul_zpow_smul
@@ -1479,7 +1120,7 @@ open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry NeronModelI
 
 universe u
 
-theorem solution
+theorem _root_.NeronModelInfra.ComponentReading.exists_basis_units_topFormMap_eq_mul_zpow_smul_of_specializes
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     (ϖ : R) (hϖ : IsLocalRing.maximalIdeal R = Ideal.span {ϖ})
     (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
@@ -1518,46 +1159,4 @@ theorem solution
   exact ⟨b', w, hm ▸ h F U hU hKU hx ωU hωU⟩
 end S_NeronModelInfra_ComponentReading_exists_basis_units_topFormMap_eq_mul_zpow_smul_of_specializes
 end FermatProofs
-end
-section
-attribute [-instance] NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_padicInt
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-
-universe u
-
-theorem NeronModelInfra.ComponentReading.exists_basis_units_topFormMap_eq_mul_zpow_smul_of_specializes
-    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    (ϖ : R) (hϖ : IsLocalRing.maximalIdeal R = Ideal.span {ϖ})
-    (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-    {XK : Scheme.{u}} {gK : XK ⟶ Spec (CommRingCat.of K)}
-    {d : ℕ} [SmoothOfRelativeDimension d gK]
-    {ω : Γ(gK.topDifferentials d, ⊤)} (hω : Scheme.Modules.IsFrameOn ω ⊤)
-    (T : ComponentReading R K gK d ω)
-    (y₁ : ↥T.Y) (hy₁ : T.f.base y₁ = IsLocalRing.closedPoint R) (hgen : T.y ⤳ y₁)
-    [Algebra R (T.Y.presheaf.stalk y₁)]
-    (halg₁ : T.Y.fromSpecStalk y₁ ≫ T.f = Spec.map (CommRingCat.ofHom (algebraMap R (T.Y.presheaf.stalk y₁))))
-    (F : Type u) [Field F] [Algebra (T.Y.presheaf.stalk y₁) F] [Algebra R F] [Algebra K F]
-    [IsScalarTower R (T.Y.presheaf.stalk y₁) F] [IsScalarTower R K F]
-    (U : XK.Opens) (hU : IsAffineOpen U) [Algebra Γ(XK, U) F]
-    (hKU : letI := gK.sectionsAlgebra U; IsScalarTower K Γ(XK, U) F)
-    (hx : Spec.map (CommRingCat.ofHom (algebraMap Γ(XK, U) F)) ≫ hU.fromSpec =
-      (schemeHomOverComp
-        (pointGenericFibre (K := K) (K' := F)
-          (⟨T.Y.fromSpecStalk y₁, halg₁⟩ :
-            SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R (T.Y.presheaf.stalk y₁)))) T.f))
-        T.e).1)
-    (ωU : ⋀[Γ(XK, U)]^d (gK.kaehlerPresheaf.obj (op U)))
-    (hωU : gK.topToSections d U ωU = (gK.topDifferentials d).presheaf.map (homOfLE le_top).op ω) :
-    ∃ (b' : Module.Basis (Fin d) (T.Y.presheaf.stalk y₁) (Ω[(T.Y.presheaf.stalk y₁)⁄R]))
-      (w : (T.Y.presheaf.stalk y₁)ˣ),
-      letI := gK.sectionsAlgebra U
-      TopFormOrder.topFormMap K K Γ(XK, U) F d ωU =
-        (algebraMap (T.Y.presheaf.stalk y₁) F (w : (T.Y.presheaf.stalk y₁)) *
-            algebraMap (T.Y.presheaf.stalk y₁) F (algebraMap R (T.Y.presheaf.stalk y₁) ϖ) ^ T.n) •
-          TopFormOrder.topFormMap R K (T.Y.presheaf.stalk y₁) F d
-            (exteriorPower.ιMulti (T.Y.presheaf.stalk y₁) d b') := by p2m_exact_reverting @_root_.FermatProofs.S_NeronModelInfra_ComponentReading_exists_basis_units_topFormMap_eq_mul_zpow_smul_of_specializes.solution
 end

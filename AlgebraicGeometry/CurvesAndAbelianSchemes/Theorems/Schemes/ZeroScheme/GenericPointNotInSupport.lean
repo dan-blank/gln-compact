@@ -1,4 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.CoefficientIdeal
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.GenericPointNotInSupportMonoidal
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_genericPoint_notMem_support_zeroSchemeIdeal
 
@@ -41,6 +42,7 @@ theorem eq_zero_of_forall_app_one (φ : 𝟙_ X.Modules ⟶ M)
   rw [eq_smul_toUnitSection_one m, Scheme.Modules.Hom.app_smul, h U, smul_zero]
   rfl
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_genericPoint_notMem_support_zeroSchemeIdeal_monoidalV2.AlgebraicGeometry (Scheme.Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq)
 theorem restrictSection_eq_zero (hM : Scheme.Modules.IsInvertible M) (s : 𝟙_ X.Modules ⟶ M)
     (U : X.affineOpens) (τ : M.restrict U.1.ι ≅ 𝟙_ (U.1 : Scheme.{u}).Modules)
     (hU : (Scheme.Modules.zeroSchemeIdeal s).ideal U = ⊥) :

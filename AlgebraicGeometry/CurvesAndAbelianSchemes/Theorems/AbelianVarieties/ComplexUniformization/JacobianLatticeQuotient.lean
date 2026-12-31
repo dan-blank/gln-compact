@@ -1101,9 +1101,9 @@ theorem mul_eq_pairPt_mulHom (P Q : SchemeHomOver (𝟙 (Spec (CommRingCat.of �
     L.mul (𝟙 _) P Q = ⟨pairPt P Q ≫ mulHom L, by rw [Category.assoc, mulHom_over, pairPt_over]⟩ := by
   have h := L.mul_natural (pullback.fst f f ≫ f) (𝟙 _) (pairPt P Q) (pairPt_over P Q)
     ⟨pullback.fst f f, rfl⟩ ⟨pullback.snd f f, pullback.condition.symm⟩
-  have hP : schemeHomOverComp (pairPt P Q) (pairPt_over P Q) ⟨pullback.fst f f, rfl⟩ = P :=
+  have hP : GoodReductionJacobian.schemeHomOverComp (pairPt P Q) (pairPt_over P Q) ⟨pullback.fst f f, rfl⟩ = P :=
     Subtype.ext (pairPt_fst P Q)
-  have hQ : schemeHomOverComp (pairPt P Q) (pairPt_over P Q) ⟨pullback.snd f f, pullback.condition.symm⟩ = Q :=
+  have hQ : GoodReductionJacobian.schemeHomOverComp (pairPt P Q) (pairPt_over P Q) ⟨pullback.snd f f, pullback.condition.symm⟩ = Q :=
     Subtype.ext (pairPt_snd P Q)
   rw [hP, hQ] at h
   rw [← h]
@@ -1716,12 +1716,12 @@ theorem comp_transl_gen (P : Pt f) {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat
     x.1 ≫ transl L P =
       (L.mul t ⟨t ≫ P.1, by rw [Category.assoc, P.2, Category.comp_id]⟩ x).1 := by
   have hnat := L.mul_natural f t x.1 x.2 (liftPt P) idPt
-  have h1 : schemeHomOverComp x.1 x.2 (liftPt P) =
+  have h1 : GoodReductionJacobian.schemeHomOverComp x.1 x.2 (liftPt P) =
       (⟨t ≫ P.1, by rw [Category.assoc, P.2, Category.comp_id]⟩ : SchemeHomOver t f) := by
     apply Subtype.ext
     show x.1 ≫ (f ≫ P.1) = t ≫ P.1
     rw [← Category.assoc, x.2]
-  have h2 : schemeHomOverComp x.1 x.2 (idPt (f := f)) = x := by
+  have h2 : GoodReductionJacobian.schemeHomOverComp x.1 x.2 (idPt (f := f)) = x := by
     apply Subtype.ext
     show x.1 ≫ 𝟙 G = x.1
     exact Category.comp_id _
@@ -1734,7 +1734,7 @@ theorem comp_transl (P Q : Pt f) :
   congr 2
 
 theorem liftPt_eq (P : Pt f) :
-    liftPt P = schemeHomOverComp f (Category.comp_id f) P := by
+    liftPt P = GoodReductionJacobian.schemeHomOverComp f (Category.comp_id f) P := by
   apply Subtype.ext; rfl
 
 theorem transl_comp_transl (P P' : Pt f) :

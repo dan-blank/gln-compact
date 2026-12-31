@@ -57,23 +57,23 @@ theorem translate_eq (x : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) f) :
 theorem cst_mul (x y : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) f) :
     L.mul f (cst x) (cst y) = cst (L.mul (𝟙 _) x y) := by
   have h := L.mul_natural (𝟙 (Spec (CommRingCat.of R))) f f (Category.comp_id f) x y
-  have hx : schemeHomOverComp f (Category.comp_id f) x = cst x := Subtype.ext rfl
-  have hy : schemeHomOverComp f (Category.comp_id f) y = cst y := Subtype.ext rfl
-  have hxy : schemeHomOverComp f (Category.comp_id f) (L.mul (𝟙 _) x y) = cst (L.mul (𝟙 _) x y) := Subtype.ext rfl
+  have hx : GoodReductionJacobian.schemeHomOverComp f (Category.comp_id f) x = cst x := Subtype.ext rfl
+  have hy : GoodReductionJacobian.schemeHomOverComp f (Category.comp_id f) y = cst y := Subtype.ext rfl
+  have hxy : GoodReductionJacobian.schemeHomOverComp f (Category.comp_id f) (L.mul (𝟙 _) x y) = cst (L.mul (𝟙 _) x y) := Subtype.ext rfl
   rw [hx, hy, hxy] at h
   exact h.symm
 
 theorem translate_comp_translate (x y : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) f) :
     L.translate x ≫ L.translate y = L.translate (L.mul (𝟙 _) x y) := by
   have h := L.mul_natural f f (L.translate x) (L.translate_over x) RelativeGroupLaw.idPoint (cst y)
-  have h1 : schemeHomOverComp (L.translate x) (L.translate_over x) RelativeGroupLaw.idPoint =
+  have h1 : GoodReductionJacobian.schemeHomOverComp (L.translate x) (L.translate_over x) RelativeGroupLaw.idPoint =
       L.mul f RelativeGroupLaw.idPoint (cst x) :=
-    Subtype.ext (by rw [schemeHomOverComp_coe, ← translate_eq]; exact Category.comp_id _)
-  have h2 : schemeHomOverComp (L.translate x) (L.translate_over x) (cst y) = cst y :=
-    Subtype.ext (by rw [schemeHomOverComp_coe, cst, ← Category.assoc, L.translate_over])
+    Subtype.ext (by rw [GoodReductionJacobian.schemeHomOverComp_coe, ← translate_eq]; exact Category.comp_id _)
+  have h2 : GoodReductionJacobian.schemeHomOverComp (L.translate x) (L.translate_over x) (cst y) = cst y :=
+    Subtype.ext (by rw [GoodReductionJacobian.schemeHomOverComp_coe, cst, ← Category.assoc, L.translate_over])
   rw [h1, h2, L.mul_assoc, cst_mul] at h
   have h' := congrArg Subtype.val h
-  rw [schemeHomOverComp_coe] at h'
+  rw [GoodReductionJacobian.schemeHomOverComp_coe] at h'
   rw [translate_eq L (L.mul (𝟙 _) x y), ← h']
   rfl
 

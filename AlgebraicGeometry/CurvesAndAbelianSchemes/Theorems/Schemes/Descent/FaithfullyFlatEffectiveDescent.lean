@@ -11,6 +11,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Subalgebras.Gr
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SectionRing.BaseChangeIncludeLeft
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SectionRing.BaseChangeIncludeRight
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SectionRing.CocycleCondition
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertScheme.FlatClosedSubschemeGluing
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.FrameOffSupportMonoidal
 section
 namespace FermatProofs.S_Module_FaithfullyFlat_isBaseChange_eqLocus_of_descentDatum
 
@@ -188,7 +190,7 @@ end CanonicalDescentDatum
 
 universe u v w
 
-theorem solution
+theorem _root_.Module.FaithfullyFlat.isBaseChange_eqLocus_of_descentDatum
     {A : Type u} [CommRing A] (B : Type v) [CommRing B] [Algebra A B] [Module.FaithfullyFlat A B]
     {N : Type w} [AddCommGroup N] [Module B N] [Module A N] [IsScalarTower A B N]
     (φ : TensorProduct A N B ≃ₗ[A] TensorProduct A B N)
@@ -216,32 +218,6 @@ end S_Module_FaithfullyFlat_isBaseChange_eqLocus_of_descentDatum
 end FermatProofs
 end
 section
-
-universe u v w
-theorem Module.FaithfullyFlat.isBaseChange_eqLocus_of_descentDatum
-    {A : Type u} [CommRing A] (B : Type v) [CommRing B] [Algebra A B] [Module.FaithfullyFlat A B]
-    {N : Type w} [AddCommGroup N] [Module B N] [Module A N] [IsScalarTower A B N]
-    (φ : TensorProduct A N B ≃ₗ[A] TensorProduct A B N)
-    (hφ₁ : ∀ (b : B) (x : TensorProduct A N B), φ (b • x) = b • φ x)
-    (hφ₂ : ∀ (b : B) (x : TensorProduct A N B),
-      φ ((LinearMap.mulLeft A b).lTensor N x) = (DistribSMul.toLinearMap A N b).lTensor B (φ x))
-    (hcocycle :
-      (φ : TensorProduct A N B →ₗ[A] TensorProduct A B N).lTensor B ∘ₗ
-          (TensorProduct.assoc A B N B).toLinearMap ∘ₗ
-          (φ : TensorProduct A N B →ₗ[A] TensorProduct A B N).rTensor B =
-        (TensorProduct.comm A N B).toLinearMap.lTensor B ∘ₗ
-          (TensorProduct.assoc A B N B).toLinearMap ∘ₗ
-          (φ : TensorProduct A N B →ₗ[A] TensorProduct A B N).rTensor B ∘ₗ
-          (TensorProduct.assoc A N B B).symm.toLinearMap ∘ₗ
-          (TensorProduct.comm A B B).toLinearMap.lTensor N ∘ₗ
-          (TensorProduct.assoc A N B B).toLinearMap) :
-    IsBaseChange B (LinearMap.eqLocus
-        ((φ : TensorProduct A N B →ₗ[A] TensorProduct A B N) ∘ₗ (TensorProduct.mk A N B).flip 1)
-        (TensorProduct.mk A B N 1)).subtype ∧
-      ∀ (b b' : B) (m : N), φ (m ⊗ₜ[A] 1) = 1 ⊗ₜ[A] m →
-        φ ((b • m) ⊗ₜ[A] b') = b ⊗ₜ[A] (b' • m) := by p2m_exact_reverting @_root_.FermatProofs.S_Module_FaithfullyFlat_isBaseChange_eqLocus_of_descentDatum.solution
-end
-section
 namespace FermatProofs.S_Algebra_bijective_tensorProduct_equalizer_of_faithfullyFlat_of_cocycle
 
 set_option autoImplicit false
@@ -252,7 +228,7 @@ open TensorProduct Algebra.TensorProduct
 
 set_option maxHeartbeats 6400000 in
 set_option synthInstance.maxHeartbeats 800000 in
-theorem solution
+theorem _root_.Algebra.bijective_tensorProduct_equalizer_of_faithfullyFlat_of_cocycle
     {S : Type u} [CommRing S] (S' : Type u) [CommRing S'] [Algebra S S'] [Module.FaithfullyFlat S S']
     (A' : Type u) [CommRing A'] [Algebra S A'] [Algebra S' A'] [IsScalarTower S S' A']
     (𝒜' : ℕ → Submodule S' A') [GradedAlgebra 𝒜']
@@ -477,42 +453,6 @@ end S_Algebra_bijective_tensorProduct_equalizer_of_faithfullyFlat_of_cocycle
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-universe u
-
-open TensorProduct Algebra.TensorProduct
-
-theorem Algebra.bijective_tensorProduct_equalizer_of_faithfullyFlat_of_cocycle
-    {S : Type u} [CommRing S] (S' : Type u) [CommRing S'] [Algebra S S'] [Module.FaithfullyFlat S S']
-    (A' : Type u) [CommRing A'] [Algebra S A'] [Algebra S' A'] [IsScalarTower S S' A']
-    (𝒜' : ℕ → Submodule S' A') [GradedAlgebra 𝒜']
-    (φ : A' ⊗[S] S' ≃ₐ[S] S' ⊗[S] A')
-
-    (hφlin : φ.toAlgHom.comp (Algebra.TensorProduct.map (IsScalarTower.toAlgHom S S' A') (AlgHom.id S S')) =
-      Algebra.TensorProduct.map (AlgHom.id S S') (IsScalarTower.toAlgHom S S' A'))
-
-    (hφdeg : ∀ (n : ℕ) (a : A'), a ∈ 𝒜' n → ∀ t : S',
-      φ (a ⊗ₜ t) ∈ ((𝒜' n).restrictScalars S).baseChange S')
-
-    (hφcoc : (Algebra.TensorProduct.map (AlgHom.id S S') φ.toAlgHom).comp
-        ((Algebra.TensorProduct.assoc S S S S' A' S').toAlgHom.comp
-          (Algebra.TensorProduct.map φ.toAlgHom (AlgHom.id S S'))) =
-      (Algebra.TensorProduct.map (AlgHom.id S S') (Algebra.TensorProduct.comm S A' S').toAlgHom).comp
-        ((Algebra.TensorProduct.assoc S S S S' A' S').toAlgHom.comp
-          ((Algebra.TensorProduct.map φ.toAlgHom (AlgHom.id S S')).comp
-            ((Algebra.TensorProduct.assoc S S S A' S' S').symm.toAlgHom.comp
-              ((Algebra.TensorProduct.map (AlgHom.id S A') (Algebra.TensorProduct.comm S S' S').toAlgHom).comp
-                (Algebra.TensorProduct.assoc S S S A' S' S').toAlgHom)))))
-    :
-    let A : Subalgebra S A' :=
-      AlgHom.equalizer (φ.toAlgHom.comp (Algebra.TensorProduct.includeLeft : A' →ₐ[S] A' ⊗[S] S'))
-        (Algebra.TensorProduct.includeRight : A' →ₐ[S] S' ⊗[S] A')
-    Function.Bijective (Algebra.TensorProduct.lift (IsScalarTower.toAlgHom S S' A') A.val (fun s a => Commute.all _ _)) ∧
-      (∀ a ∈ A, ∀ n : ℕ, (DirectSum.decompose 𝒜' a n : A') ∈ A) := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_bijective_tensorProduct_equalizer_of_faithfullyFlat_of_cocycle.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ClosedImmersionBySections_exists_iSup_eq_top_isFrameOn_of_isSectionRing
 
 set_option autoImplicit false
@@ -523,7 +463,7 @@ p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory A
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
-theorem solution
+theorem _root_.AlgebraicGeometry.Scheme.Modules.ClosedImmersionBySections.exists_iSup_eq_top_isFrameOn_of_isSectionRing
     {S : Type u} [CommRing S] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of S)) (L : X.Modules)
     (R : Type u) [CommRing R] [Algebra S R] (𝓡 : ℕ → Submodule S R) [GradedAlgebra 𝓡]
     (ι : ∀ n : ℕ, 𝓡 n → Γ(L.tensorPow n, ⊤)) (hR : AlgebraicGeometry.GradedOAlgebra.IsSectionRing f L R 𝓡 ι)
@@ -549,22 +489,6 @@ end S_AlgebraicGeometry_Scheme_Modules_ClosedImmersionBySections_exists_iSup_eq_
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-universe u
-
-open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry AlgebraicGeometry.Scheme.Modules HomogeneousLocalization
-
-theorem AlgebraicGeometry.Scheme.Modules.ClosedImmersionBySections.exists_iSup_eq_top_isFrameOn_of_isSectionRing
-    {S : Type u} [CommRing S] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of S)) (L : X.Modules)
-    (R : Type u) [CommRing R] [Algebra S R] (𝓡 : ℕ → Submodule S R) [GradedAlgebra 𝓡]
-    (ι : ∀ n : ℕ, 𝓡 n → Γ(L.tensorPow n, ⊤)) (hR : AlgebraicGeometry.GradedOAlgebra.IsSectionRing f L R 𝓡 ι)
-    (hva : Scheme.Modules.ClosedImmersionBySections L f) :
-    ∃ (N : ℕ) (τ : Fin (N + 1) → 𝓡 1) (V : Fin (N + 1) → X.Opens),
-      (⨆ i, V i) = ⊤ ∧ ∀ i, AlgebraicGeometry.Scheme.Modules.IsFrameOn (ι 1 (τ i)) (V i) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ClosedImmersionBySections_exists_iSup_eq_top_isFrameOn_of_isSectionRing.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsFrameOn_isUnit_of_isFrameOn_smul
 
 set_option autoImplicit false
@@ -573,39 +497,14 @@ universe u
 
 p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry AlgebraicGeometry.Scheme.Modules HomogeneousLocalization"
 
-theorem solution
+theorem _root_.AlgebraicGeometry.Scheme.Modules.IsFrameOn.isUnit_of_isFrameOn_smul
     {X : Scheme.{u}} {M : X.Modules} {U V W : X.Opens} (s : Γ(M, U))
     (hs : AlgebraicGeometry.Scheme.Modules.IsFrameOn s V) (hWU : W ≤ U) (hWV : W ≤ V) (g : Γ(X, W))
     (hg : AlgebraicGeometry.Scheme.Modules.IsFrameOn (g • M.presheaf.map (homOfLE hWU).op s) W) :
-    IsUnit g := by
-  have hb := hg (le_refl W) (le_refl W)
-  have hid : ∀ t : Γ(M, W), M.presheaf.map (homOfLE (le_refl W)).op t = t := fun t => by
-    rw [show (homOfLE (le_refl W)).op = 𝟙 (Opposite.op W) from rfl, CategoryTheory.Functor.map_id]
-    rfl
-  obtain ⟨g', hg'⟩ := hb.2 (M.presheaf.map (homOfLE hWU).op s)
-  dsimp only at hg'
-  rw [hid, smul_smul] at hg'
-  have h1 : (g' * g) • M.presheaf.map (homOfLE hWU).op s =
-      (1 : Γ(X, W)) • M.presheaf.map (homOfLE hWU).op s := by
-    rw [hg', one_smul]
-  have h2 : g' * g = 1 := (hs hWU hWV).1 h1
-  exact isUnit_iff_exists_inv'.2 ⟨g', h2⟩
+    IsUnit g :=
+  _root_.FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_exists_pow_mul_eq_zero_of_map_eq_zero.InjSol.isUnit_of_isFrameOn_smul s hs hWU hWV g hg
 end S_AlgebraicGeometry_Scheme_Modules_IsFrameOn_isUnit_of_isFrameOn_smul
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-universe u
-
-open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry AlgebraicGeometry.Scheme.Modules HomogeneousLocalization
-
-theorem AlgebraicGeometry.Scheme.Modules.IsFrameOn.isUnit_of_isFrameOn_smul
-    {X : Scheme.{u}} {M : X.Modules} {U V W : X.Opens} (s : Γ(M, U))
-    (hs : AlgebraicGeometry.Scheme.Modules.IsFrameOn s V) (hWU : W ≤ U) (hWV : W ≤ V) (g : Γ(X, W))
-    (hg : AlgebraicGeometry.Scheme.Modules.IsFrameOn (g • M.presheaf.map (homOfLE hWU).op s) W) :
-    IsUnit g := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsFrameOn_isUnit_of_isFrameOn_smul.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_Proj_fromOfGlobalSections_appLE_awayToSection_mk_mul_pow
@@ -630,7 +529,7 @@ theorem eq_of_toSpecΓ_comp_eq {X : Scheme.{u}} (U : X.Opens) {B : CommRingCat.{
 end ToSpecSectionsExt
 
 open ToSpecSectionsExt in
-theorem solution
+theorem _root_.AlgebraicGeometry.Proj.fromOfGlobalSections_appLE_awayToSection_mk_mul_pow
     {A : Type u} {σ : Type v} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A] (𝒜 : ℕ → σ) [GradedRing 𝒜]
     {X : Scheme.{u}} (g : A →+* Γ(X, ⊤)) (hg : (HomogeneousIdeal.irrelevant 𝒜).toIdeal.map g = ⊤)
     {n : ℕ} (hn : 0 < n) {r : A} (hr : r ∈ 𝒜 n) (k : ℕ) (s : A) (hs : s ∈ 𝒜 (k • n)) :
@@ -698,29 +597,13 @@ end S_AlgebraicGeometry_Proj_fromOfGlobalSections_appLE_awayToSection_mk_mul_pow
 end FermatProofs
 end
 section
-
-universe u v
-
-open CategoryTheory AlgebraicGeometry HomogeneousLocalization
-
-theorem AlgebraicGeometry.Proj.fromOfGlobalSections_appLE_awayToSection_mk_mul_pow
-    {A : Type u} {σ : Type v} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A] (𝒜 : ℕ → σ) [GradedRing 𝒜]
-    {X : Scheme.{u}} (g : A →+* Γ(X, ⊤)) (hg : (HomogeneousIdeal.irrelevant 𝒜).toIdeal.map g = ⊤)
-    {n : ℕ} (hn : 0 < n) {r : A} (hr : r ∈ 𝒜 n) (k : ℕ) (s : A) (hs : s ∈ 𝒜 (k • n)) :
-    (Proj.fromOfGlobalSections 𝒜 g hg).appLE (Proj.basicOpen 𝒜 r) (X.basicOpen (g r))
-        (Proj.fromOfGlobalSections_preimage_basicOpen 𝒜 g hg hn hr).ge
-        (Proj.awayToSection 𝒜 r (Away.mk 𝒜 hr k s hs)) *
-      X.presheaf.map (homOfLE (X.basicOpen_le (g r))).op (g r) ^ k =
-    X.presheaf.map (homOfLE (X.basicOpen_le (g r))).op (g s) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Proj_fromOfGlobalSections_appLE_awayToSection_mk_mul_pow.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Proj_hom_ext_of_forall_exists_basicOpen
 
 universe u v
 
 open CategoryTheory AlgebraicGeometry HomogeneousLocalization
 
-theorem solution
+theorem _root_.AlgebraicGeometry.Proj.hom_ext_of_forall_exists_basicOpen
     {A : Type u} {σ : Type v} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A] (𝒜 : ℕ → σ) [GradedRing 𝒜]
     {W : Scheme.{u}} (a b : W ⟶ Proj 𝒜)
     (h : ∀ w : W, ∃ (n : ℕ) (r : A) (hn : 0 < n) (hr : r ∈ 𝒜 n)
@@ -753,23 +636,6 @@ end S_AlgebraicGeometry_Proj_hom_ext_of_forall_exists_basicOpen
 end FermatProofs
 end
 section
-
-universe u v
-
-open CategoryTheory AlgebraicGeometry HomogeneousLocalization
-
-theorem AlgebraicGeometry.Proj.hom_ext_of_forall_exists_basicOpen
-    {A : Type u} {σ : Type v} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A] (𝒜 : ℕ → σ) [GradedRing 𝒜]
-    {W : Scheme.{u}} (a b : W ⟶ Proj 𝒜)
-    (h : ∀ w : W, ∃ (n : ℕ) (r : A) (hn : 0 < n) (hr : r ∈ 𝒜 n)
-      (e : a ⁻¹ᵁ Proj.basicOpen 𝒜 r = b ⁻¹ᵁ Proj.basicOpen 𝒜 r),
-      w ∈ a ⁻¹ᵁ Proj.basicOpen 𝒜 r ∧
-        ∀ x : Away 𝒜 r,
-          a.appLE (Proj.basicOpen 𝒜 r) (a ⁻¹ᵁ Proj.basicOpen 𝒜 r) le_rfl (Proj.awayToSection 𝒜 r x) =
-            b.appLE (Proj.basicOpen 𝒜 r) (a ⁻¹ᵁ Proj.basicOpen 𝒜 r) e.le (Proj.awayToSection 𝒜 r x)) :
-    a = b := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Proj_hom_ext_of_forall_exists_basicOpen.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_IsSectionRing_exists_isCanonicalToProj
 
 set_option autoImplicit false
@@ -784,20 +650,7 @@ open AlgebraicGeometry.GradedOAlgebra Opposite
 
 variable {X : Scheme.{u}}
 
-theorem op_hom_eq {U V : X.Opens} (i j : op U ⟶ op V) : i = j :=
-  Quiver.Hom.unop_inj (Subsingleton.elim _ _)
-
-theorem presheaf_map_congr_apply {U V : X.Opens} (i j : op U ⟶ op V) (x : Γ(X, U)) :
-    X.presheaf.map i x = X.presheaf.map j x := by rw [op_hom_eq i j]
-
-theorem presheaf_map_map_apply₃ {U V W : X.Opens} (i : op U ⟶ op V) (j : op V ⟶ op W) (k : op U ⟶ op W) (x : Γ(X, U)) :
-    X.presheaf.map j (X.presheaf.map i x) = X.presheaf.map k x := by
-  rw [← CategoryTheory.comp_apply, ← Functor.map_comp, op_hom_eq (i ≫ j) k]
-
-theorem Mmap_comp (M : X.Modules) {U V W : X.Opens} (i : op U ⟶ op V) (j : op V ⟶ op W) (k : op U ⟶ op W)
-    (x : Γ(M, U)) : M.presheaf.map j (M.presheaf.map i x) = M.presheaf.map k x := by
-  rw [← CategoryTheory.comp_apply, ← Functor.map_comp, op_hom_eq (i ≫ j) k]
-
+open FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_exists_forall_comap_iota_eq_of_iSup_eq_top.IdealSheafGluing (pmap_congr)
 theorem res_chain (U : X.Opens) {D W : (U : Scheme.{u}).Opens} (j : op (⊤ : (U : Scheme.{u}).Opens) ⟶ op D)
     (h : op D ⟶ op W) {W₀ : X.Opens} (i₁ : op (U.ι ''ᵁ W) ⟶ op W₀) (i₂ : op U ⟶ op W₀) (x : Γ(X, U)) :
     X.presheaf.map i₁ ((U : Scheme.{u}).presheaf.map h ((U : Scheme.{u}).presheaf.map j (U.topIso.inv x))) =
@@ -805,7 +658,7 @@ theorem res_chain (U : X.Opens) {D W : (U : Scheme.{u}).Opens} (j : op (⊤ : (U
   change (X.presheaf.map (eqToHom U.ι_image_top).op ≫ X.presheaf.map ((Scheme.Hom.opensFunctor U.ι).map j.unop).op ≫
     X.presheaf.map ((Scheme.Hom.opensFunctor U.ι).map h.unop).op ≫ X.presheaf.map i₁) x = X.presheaf.map i₂ x
   rw [← Functor.map_comp, ← Functor.map_comp, ← Functor.map_comp]
-  exact presheaf_map_congr_apply _ _ x
+  exact pmap_congr _ _ x
 
 theorem homOfLE_appTop_topIso_inv {U V : X.Opens} (e : U ≤ V) (i₂ : op V ⟶ op (U.ι ''ᵁ ⊤)) (x : Γ(X, V)) :
     (X.homOfLE e).appTop (V.topIso.inv x) = X.presheaf.map i₂ x := by
@@ -813,7 +666,7 @@ theorem homOfLE_appTop_topIso_inv {U V : X.Opens} (e : U ≤ V) (i₂ : op V ⟶
   change (X.presheaf.map (eqToHom V.ι_image_top).op ≫
     X.presheaf.map (homOfLE (X.ι_image_homOfLE_le_ι_image e ⊤)).op) x = X.presheaf.map i₂ x
   rw [← Functor.map_comp]
-  exact presheaf_map_congr_apply _ _ x
+  exact pmap_congr _ _ x
 
 section Local
 
@@ -899,6 +752,7 @@ section Frames
 
 variable {M : X.Modules}
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_isFrameOn_app_of_disjoint_support_zeroSchemeIdeal_monoidalV2.AlgebraicGeometry.Scheme.Modules.FrameOffZero (map_map)
 theorem isFrameOn_smul_of_isUnit {U V W : X.Opens} (s : Γ(M, U)) (hs : IsFrameOn s V)
     (hWU : W ≤ U) (hWV : W ≤ V) (g : Γ(X, W)) (hg : IsUnit g) :
     IsFrameOn (g • M.presheaf.map (homOfLE hWU).op s) W := by
@@ -908,7 +762,7 @@ theorem isFrameOn_smul_of_isUnit {U V W : X.Opens} (s : Γ(M, U)) (hs : IsFrameO
         (fun t : Γ(X, W') => t * X.presheaf.map (homOfLE hW'W).op g) := by
     funext t
     simp only [Function.comp_apply, Scheme.Modules.map_smul, smul_smul]
-    rw [Mmap_comp M _ _ (homOfLE (hW'W.trans hWU)).op]
+    rw [S_AlgebraicGeometry_Scheme_Modules_IsInvertible_isFrameOn_app_of_disjoint_support_zeroSchemeIdeal_monoidalV2.AlgebraicGeometry.Scheme.Modules.FrameOffZero.map_map M _ _ (homOfLE (hW'W.trans hWU)).op]
   rw [e]
   refine (hs (hW'W.trans hWU) (hW'W.trans hWV)).comp ?_
   have hu : IsUnit (X.presheaf.map (homOfLE hW'W).op g) := hg.map _
@@ -920,7 +774,7 @@ theorem isFrameOn_of_restrict {U B : X.Opens} (t : Γ(M, U)) (hBU : B ≤ U)
   have e : (fun g : Γ(X, W') => g • M.presheaf.map (homOfLE hW'U).op t) =
       (fun g : Γ(X, W') => g • M.presheaf.map (homOfLE hW'B).op (M.presheaf.map (homOfLE hBU).op t)) := by
     funext g
-    rw [Mmap_comp M _ _ (homOfLE hW'U).op]
+    rw [S_AlgebraicGeometry_Scheme_Modules_IsInvertible_isFrameOn_app_of_disjoint_support_zeroSchemeIdeal_monoidalV2.AlgebraicGeometry.Scheme.Modules.FrameOffZero.map_map M _ _ (homOfLE hW'U).op]
   rw [e]
   exact h hW'B hW'B
 
@@ -955,8 +809,10 @@ end Transport
 
 end SectionRingCanonicalToProj
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_isFrameOn_app_of_disjoint_support_zeroSchemeIdeal_monoidalV2.AlgebraicGeometry.Scheme.Modules.FrameOffZero (map_map)
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_baseChange_of_isPullback.AlgebraicGeometry.Scheme.Modules.PresBC (presheaf_map_map_eq)
 open SectionRingCanonicalToProj Opposite in
-theorem solution
+theorem _root_.AlgebraicGeometry.GradedOAlgebra.IsSectionRing.exists_isCanonicalToProj
     {S : Type u} [CommRing S] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of S)) (L : X.Modules)
     (R : Type u) [CommRing R] [Algebra S R] (𝓡 : ℕ → Submodule S R) [GradedAlgebra 𝓡]
     (ι : ∀ n : ℕ, 𝓡 n → Γ(L.tensorPow n, ⊤)) (hR : AlgebraicGeometry.GradedOAlgebra.IsSectionRing f L R 𝓡 ι)
@@ -983,8 +839,8 @@ theorem solution
     have hc := hφc j 1 ⟨(τ i : R) ^ 1, SetLike.pow_mem_graded 1 (τ i).2⟩
     have hc' := congrArg ((L.tensorPow (1 • 1)).presheaf.map (homOfLE (inf_le_right : V i ⊓ V j ≤ V j)).op) hc
     simp only [Scheme.Modules.map_smul] at hc'
-    rw [Mmap_comp _ _ _ (homOfLE (le_top : V i ⊓ V j ≤ ⊤)).op,
-      Mmap_comp _ _ _ (homOfLE (le_top : V i ⊓ V j ≤ ⊤)).op] at hc'
+    rw [S_AlgebraicGeometry_Scheme_Modules_IsInvertible_isFrameOn_app_of_disjoint_support_zeroSchemeIdeal_monoidalV2.AlgebraicGeometry.Scheme.Modules.FrameOffZero.map_map _ _ _ (homOfLE (le_top : V i ⊓ V j ≤ ⊤)).op,
+      S_AlgebraicGeometry_Scheme_Modules_IsInvertible_isFrameOn_app_of_disjoint_support_zeroSchemeIdeal_monoidalV2.AlgebraicGeometry.Scheme.Modules.FrameOffZero.map_map _ _ _ (homOfLE (le_top : V i ⊓ V j ≤ ⊤)).op] at hc'
     have hfr : IsFrameOn ((L.tensorPow (1 • 1)).presheaf.map (homOfLE (le_top : V i ⊓ V j ≤ ⊤)).op
         (ι (1 • 1) ⟨(τ i : R) ^ 1, SetLike.pow_mem_graded 1 (τ i).2⟩)) (V i ⊓ V j) :=
       ((hφb i 1).mono inf_le_left).map (homOfLE (le_top : V i ⊓ V j ≤ ⊤))
@@ -1009,8 +865,8 @@ theorem solution
       intro t
       have := congrArg ((L.tensorPow (k • 1)).presheaf.map (homOfLE (inf_le_right : V i ⊓ V j ≤ V j)).op) (hφc j k t)
       simp only [Scheme.Modules.map_smul] at this
-      rw [Mmap_comp _ _ _ (homOfLE (le_top : V i ⊓ V j ≤ ⊤)).op,
-        Mmap_comp _ _ _ (homOfLE (le_top : V i ⊓ V j ≤ ⊤)).op] at this
+      rw [S_AlgebraicGeometry_Scheme_Modules_IsInvertible_isFrameOn_app_of_disjoint_support_zeroSchemeIdeal_monoidalV2.AlgebraicGeometry.Scheme.Modules.FrameOffZero.map_map _ _ _ (homOfLE (le_top : V i ⊓ V j ≤ ⊤)).op,
+        S_AlgebraicGeometry_Scheme_Modules_IsInvertible_isFrameOn_app_of_disjoint_support_zeroSchemeIdeal_monoidalV2.AlgebraicGeometry.Scheme.Modules.FrameOffZero.map_map _ _ _ (homOfLE (le_top : V i ⊓ V j ≤ ⊤)).op] at this
       exact this
     have ci : ∀ t : 𝓡 (k • 1), X.presheaf.map (homOfLE (inf_le_left : V i ⊓ V j ≤ V i)).op (φ i t) •
         (L.tensorPow (k • 1)).presheaf.map (homOfLE (le_top : V i ⊓ V j ≤ ⊤)).op
@@ -1019,8 +875,8 @@ theorem solution
       intro t
       have := congrArg ((L.tensorPow (k • 1)).presheaf.map (homOfLE (inf_le_left : V i ⊓ V j ≤ V i)).op) (hφc i k t)
       simp only [Scheme.Modules.map_smul] at this
-      rw [Mmap_comp _ _ _ (homOfLE (le_top : V i ⊓ V j ≤ ⊤)).op,
-        Mmap_comp _ _ _ (homOfLE (le_top : V i ⊓ V j ≤ ⊤)).op] at this
+      rw [S_AlgebraicGeometry_Scheme_Modules_IsInvertible_isFrameOn_app_of_disjoint_support_zeroSchemeIdeal_monoidalV2.AlgebraicGeometry.Scheme.Modules.FrameOffZero.map_map _ _ _ (homOfLE (le_top : V i ⊓ V j ≤ ⊤)).op,
+        S_AlgebraicGeometry_Scheme_Modules_IsInvertible_isFrameOn_app_of_disjoint_support_zeroSchemeIdeal_monoidalV2.AlgebraicGeometry.Scheme.Modules.FrameOffZero.map_map _ _ _ (homOfLE (le_top : V i ⊓ V j ≤ ⊤)).op] at this
       exact this
     have cjs : X.presheaf.map (homOfLE (inf_le_right : V i ⊓ V j ≤ V j)).op (φ j s) •
         (L.tensorPow (k • 1)).presheaf.map (homOfLE (le_top : V i ⊓ V j ≤ ⊤)).op
@@ -1083,12 +939,12 @@ theorem solution
       have vj := θOf_value (V j) (φ j) (τ j) (hφτ j) (θV j) rfl one_pos (τ i) k s hs
         ((θV j) ⁻¹ᵁ Proj.basicOpen 𝓡 (τ i : R)) le_rfl m₂ (homOfLE (hΩle.trans inf_le_right)).op
       have hk := congrArg (X.presheaf.map (homOfLE hΩle).op) (hkey i j k s hs)
-      rw [map_mul, map_pow, presheaf_map_map_apply₃ _ _ (homOfLE (hΩle.trans inf_le_left)).op,
-        presheaf_map_map_apply₃ _ _ (homOfLE (hΩle.trans inf_le_right)).op, presheaf_map_map_apply₃ _ _ (homOfLE (hΩle.trans inf_le_right)).op,
+      rw [map_mul, map_pow, presheaf_map_map_eq _ _ (homOfLE (hΩle.trans inf_le_left)).op,
+        presheaf_map_map_eq _ _ (homOfLE (hΩle.trans inf_le_right)).op, presheaf_map_map_eq _ _ (homOfLE (hΩle.trans inf_le_right)).op,
         ← vi, ← vj] at hk
       have hu : IsUnit (X.presheaf.map (homOfLE (hΩle.trans inf_le_right)).op (φ j (τ i)) ^ k) := by
         have := ((hunit i j).map (ConcreteCategory.hom (X.presheaf.map (homOfLE hΩle).op))).pow k
-        rwa [presheaf_map_map_apply₃ _ _ (homOfLE (hΩle.trans inf_le_right)).op] at this
+        rwa [presheaf_map_map_eq _ _ (homOfLE (hΩle.trans inf_le_right)).op] at this
       exact hu.mul_left_inj.mp hk
     exact key2 _ _
 
@@ -1138,7 +994,7 @@ theorem solution
     rw [e1]
     change gOf R (V i) (φ i) (algebraMap S R a) = (V i).ι.appTop (f.appTop ((Scheme.ΓSpecIso (CommRingCat.of S)).inv a))
     rw [gOf_apply, hφa i a, Scheme.Opens.ι_appTop, Scheme.Opens.topIso_inv]
-    exact presheaf_map_map_apply₃ _ _ _ _
+    exact presheaf_map_map_eq _ _ _ _
   ·
     intro n hn σ
     rw [hcovσ hn σ]
@@ -1151,7 +1007,7 @@ theorem solution
     have hc := hφc i n ⟨(σ : R), hn1 ▸ σ.2⟩
     have hc' := congrArg ((L.tensorPow (n • 1)).presheaf.map (homOfLE hBV).op) hc
     simp only [Scheme.Modules.map_smul] at hc'
-    rw [Mmap_comp _ _ _ (homOfLE (hBV.trans le_top)).op, Mmap_comp _ _ _ (homOfLE (hBV.trans le_top)).op] at hc'
+    rw [S_AlgebraicGeometry_Scheme_Modules_IsInvertible_isFrameOn_app_of_disjoint_support_zeroSchemeIdeal_monoidalV2.AlgebraicGeometry.Scheme.Modules.FrameOffZero.map_map _ _ _ (homOfLE (hBV.trans le_top)).op, S_AlgebraicGeometry_Scheme_Modules_IsInvertible_isFrameOn_app_of_disjoint_support_zeroSchemeIdeal_monoidalV2.AlgebraicGeometry.Scheme.Modules.FrameOffZero.map_map _ _ _ (homOfLE (hBV.trans le_top)).op] at hc'
     rw [← hc']
     exact isFrameOn_smul_of_isUnit _ (hφb i n) le_top hBV _ (RingedSpace.isUnit_res_basicOpen _ (φ i σ))
   ·
@@ -1160,7 +1016,7 @@ theorem solution
     apply sections_ext V hV
     intro i
     simp only [Scheme.Modules.map_smul]
-    rw [Mmap_comp _ _ _ (homOfLE le_top).op, Mmap_comp _ _ _ (homOfLE le_top).op]
+    rw [S_AlgebraicGeometry_Scheme_Modules_IsInvertible_isFrameOn_app_of_disjoint_support_zeroSchemeIdeal_monoidalV2.AlgebraicGeometry.Scheme.Modules.FrameOffZero.map_map _ _ _ (homOfLE le_top).op, S_AlgebraicGeometry_Scheme_Modules_IsInvertible_isFrameOn_app_of_disjoint_support_zeroSchemeIdeal_monoidalV2.AlgebraicGeometry.Scheme.Modules.FrameOffZero.map_map _ _ _ (homOfLE le_top).op]
 
     have hWle : V i ⊓ θ ⁻¹ᵁ Proj.basicOpen 𝓡 (σ : R) ≤ V i := inf_le_left
     have cσ := hφc i (k • n) ⟨((⟨(σ : R) ^ k, SetLike.pow_mem_graded k σ.2⟩ : 𝓡 (k • n)) : R),
@@ -1170,7 +1026,7 @@ theorem solution
     have cσ' := congrArg ((L.tensorPow ((k • n) • 1)).presheaf.map (homOfLE hWle).op) cσ
     have cs' := congrArg ((L.tensorPow ((k • n) • 1)).presheaf.map (homOfLE hWle).op) cs
     simp only [Scheme.Modules.map_smul] at cσ' cs'
-    rw [Mmap_comp _ _ _ (homOfLE le_top).op, Mmap_comp _ _ _ (homOfLE le_top).op] at cσ' cs'
+    rw [S_AlgebraicGeometry_Scheme_Modules_IsInvertible_isFrameOn_app_of_disjoint_support_zeroSchemeIdeal_monoidalV2.AlgebraicGeometry.Scheme.Modules.FrameOffZero.map_map _ _ _ (homOfLE le_top).op, S_AlgebraicGeometry_Scheme_Modules_IsInvertible_isFrameOn_app_of_disjoint_support_zeroSchemeIdeal_monoidalV2.AlgebraicGeometry.Scheme.Modules.FrameOffZero.map_map _ _ _ (homOfLE le_top).op] at cσ' cs'
     rw [← cσ', ← cs', smul_smul]
     congr 1
 
@@ -1183,24 +1039,9 @@ theorem solution
     congr 1
     rw [← Scheme.Hom.appLE_comp_appLE ((V i).ι) θ (Proj.basicOpen 𝓡 (σ : R)) (θ ⁻¹ᵁ Proj.basicOpen 𝓡 (σ : R))
         (((V i).ι ≫ θ) ⁻¹ᵁ Proj.basicOpen 𝓡 (σ : R)) le_rfl le_rfl, CategoryTheory.comp_apply, Scheme.Opens.ι_appLE]
-    exact (presheaf_map_map_apply₃ _ _ _ _).symm
+    exact (presheaf_map_map_eq _ _ _ _).symm
 end S_AlgebraicGeometry_GradedOAlgebra_IsSectionRing_exists_isCanonicalToProj
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-universe u
-
-open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry AlgebraicGeometry.Scheme.Modules HomogeneousLocalization
-
-theorem AlgebraicGeometry.GradedOAlgebra.IsSectionRing.exists_isCanonicalToProj
-    {S : Type u} [CommRing S] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of S)) (L : X.Modules)
-    (R : Type u) [CommRing R] [Algebra S R] (𝓡 : ℕ → Submodule S R) [GradedAlgebra 𝓡]
-    (ι : ∀ n : ℕ, 𝓡 n → Γ(L.tensorPow n, ⊤)) (hR : AlgebraicGeometry.GradedOAlgebra.IsSectionRing f L R 𝓡 ι)
-    (hL : Scheme.Modules.IsInvertible L) (hva : Scheme.Modules.ClosedImmersionBySections L f) :
-    ∃ θ : X ⟶ Proj 𝓡, AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj f L R 𝓡 ι θ := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_IsSectionRing_exists_isCanonicalToProj.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_isIso_morphismRestrict_basicOpen_of_isAffineOpen
@@ -1213,7 +1054,7 @@ p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory A
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
-theorem solution
+theorem _root_.AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj.isIso_morphismRestrict_basicOpen_of_isAffineOpen
     {S : Type u} [CommRing S] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of S)) (L : X.Modules)
     (R : Type u) [CommRing R] [Algebra S R] (𝓡 : ℕ → Submodule S R) [GradedAlgebra 𝓡]
     (ι : ∀ n : ℕ, 𝓡 n → Γ(L.tensorPow n, ⊤)) (hR : AlgebraicGeometry.GradedOAlgebra.IsSectionRing f L R 𝓡 ι)
@@ -1307,23 +1148,6 @@ end S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_isIso_morphismRestrict_
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-universe u
-
-open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry AlgebraicGeometry.Scheme.Modules HomogeneousLocalization
-
-theorem AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj.isIso_morphismRestrict_basicOpen_of_isAffineOpen
-    {S : Type u} [CommRing S] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of S)) (L : X.Modules)
-    (R : Type u) [CommRing R] [Algebra S R] (𝓡 : ℕ → Submodule S R) [GradedAlgebra 𝓡]
-    (ι : ∀ n : ℕ, 𝓡 n → Γ(L.tensorPow n, ⊤)) (hR : AlgebraicGeometry.GradedOAlgebra.IsSectionRing f L R 𝓡 ι)
-    (hL : Scheme.Modules.IsInvertible L) (hva : Scheme.Modules.ClosedImmersionBySections L f)
-    (θ : X ⟶ Proj 𝓡) (hθ : AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj f L R 𝓡 ι θ)
-    (m : ℕ) (hm : 0 < m) (τ : 𝓡 m) (isAffineOpen_coverInter : IsAffineOpen (θ ⁻¹ᵁ Proj.basicOpen 𝓡 (τ : R))) :
-    IsIso (θ ∣_ Proj.basicOpen 𝓡 (τ : R)) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_isIso_morphismRestrict_basicOpen_of_isAffineOpen.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_universallyClosed
 
 set_option autoImplicit false
@@ -1332,7 +1156,7 @@ universe u
 
 p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry AlgebraicGeometry.Scheme.Modules HomogeneousLocalization"
 
-theorem solution
+theorem _root_.AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj.universallyClosed
     {S : Type u} [CommRing S] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of S)) (L : X.Modules)
     (R : Type u) [CommRing R] [Algebra S R] (𝓡 : ℕ → Submodule S R) [GradedAlgebra 𝓡]
     (ι : ∀ n : ℕ, 𝓡 n → Γ(L.tensorPow n, ⊤)) (hR : AlgebraicGeometry.GradedOAlgebra.IsSectionRing f L R 𝓡 ι)
@@ -1354,22 +1178,6 @@ end S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_universallyClosed
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-universe u
-
-open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry AlgebraicGeometry.Scheme.Modules HomogeneousLocalization
-
-theorem AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj.universallyClosed
-    {S : Type u} [CommRing S] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of S)) (L : X.Modules)
-    (R : Type u) [CommRing R] [Algebra S R] (𝓡 : ℕ → Submodule S R) [GradedAlgebra 𝓡]
-    (ι : ∀ n : ℕ, 𝓡 n → Γ(L.tensorPow n, ⊤)) (hR : AlgebraicGeometry.GradedOAlgebra.IsSectionRing f L R 𝓡 ι)
-    (hL : Scheme.Modules.IsInvertible L) (hva : Scheme.Modules.ClosedImmersionBySections L f)
-    (θ : X ⟶ Proj 𝓡) (hθ : AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj f L R 𝓡 ι θ) :
-    UniversallyClosed θ := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_universallyClosed.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_denseRange
 
 set_option autoImplicit false
@@ -1380,7 +1188,7 @@ p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory A
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
-theorem solution
+theorem _root_.AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj.denseRange
     {S : Type u} [CommRing S] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of S)) (L : X.Modules)
     (R : Type u) [CommRing R] [Algebra S R] (𝓡 : ℕ → Submodule S R) [GradedAlgebra 𝓡]
     (ι : ∀ n : ℕ, 𝓡 n → Γ(L.tensorPow n, ⊤)) (hR : AlgebraicGeometry.GradedOAlgebra.IsSectionRing f L R 𝓡 ι)
@@ -1455,22 +1263,6 @@ end S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_denseRange
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-universe u
-
-open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry AlgebraicGeometry.Scheme.Modules HomogeneousLocalization
-
-theorem AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj.denseRange
-    {S : Type u} [CommRing S] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of S)) (L : X.Modules)
-    (R : Type u) [CommRing R] [Algebra S R] (𝓡 : ℕ → Submodule S R) [GradedAlgebra 𝓡]
-    (ι : ∀ n : ℕ, 𝓡 n → Γ(L.tensorPow n, ⊤)) (hR : AlgebraicGeometry.GradedOAlgebra.IsSectionRing f L R 𝓡 ι)
-    (hL : Scheme.Modules.IsInvertible L) (hva : Scheme.Modules.ClosedImmersionBySections L f)
-    (θ : X ⟶ Proj 𝓡) (hθ : AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj f L R 𝓡 ι θ) :
-    DenseRange θ.base := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_denseRange.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_isIso
 
 set_option autoImplicit false
@@ -1481,7 +1273,7 @@ p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory A
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
-theorem solution
+theorem _root_.AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj.isIso
     {S : Type u} [CommRing S] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of S)) (L : X.Modules)
     (R : Type u) [CommRing R] [Algebra S R] (𝓡 : ℕ → Submodule S R) [GradedAlgebra 𝓡]
     (ι : ∀ n : ℕ, 𝓡 n → Γ(L.tensorPow n, ⊤)) (hR : AlgebraicGeometry.GradedOAlgebra.IsSectionRing f L R 𝓡 ι)
@@ -1536,21 +1328,6 @@ theorem solution
   exact (MorphismProperty.isomorphisms.iff _).mp key
 end S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_isIso
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-universe u
-
-open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry AlgebraicGeometry.Scheme.Modules HomogeneousLocalization
-
-theorem AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj.isIso
-    {S : Type u} [CommRing S] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of S)) (L : X.Modules)
-    (R : Type u) [CommRing R] [Algebra S R] (𝓡 : ℕ → Submodule S R) [GradedAlgebra 𝓡]
-    (ι : ∀ n : ℕ, 𝓡 n → Γ(L.tensorPow n, ⊤)) (hR : AlgebraicGeometry.GradedOAlgebra.IsSectionRing f L R 𝓡 ι)
-    (hL : Scheme.Modules.IsInvertible L) (hva : Scheme.Modules.ClosedImmersionBySections L f)
-    (θ : X ⟶ Proj 𝓡) (hθ : AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj f L R 𝓡 ι θ) : IsIso θ := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_isIso.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_eq_of_preimage_basicOpen_eq
@@ -1613,7 +1390,7 @@ theorem resLE_eq (n : ℕ) (hn : 0 < n) (σ : 𝓡 n) :
 end CanonicalToProjUniqueness
 
 open CanonicalToProjUniqueness in
-theorem solution
+theorem _root_.AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj.eq_of_preimage_basicOpen_eq
     {S : Type u} [CommRing S] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of S)) (L : X.Modules)
     (R : Type u) [CommRing R] [Algebra S R] (𝓡 : ℕ → Submodule S R) [GradedAlgebra 𝓡]
     (ι : ∀ n : ℕ, 𝓡 n → Γ(L.tensorPow n, ⊤))
@@ -1639,27 +1416,6 @@ end S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_eq_of_preimage_basicOpe
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-universe u
-
-open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry AlgebraicGeometry.Scheme.Modules HomogeneousLocalization
-
-theorem AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj.eq_of_preimage_basicOpen_eq
-    {S : Type u} [CommRing S] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of S)) (L : X.Modules)
-    (R : Type u) [CommRing R] [Algebra S R] (𝓡 : ℕ → Submodule S R) [GradedAlgebra 𝓡]
-    (ι : ∀ n : ℕ, 𝓡 n → Γ(L.tensorPow n, ⊤))
-    (θ₁ θ₂ : X ⟶ Proj 𝓡)
-    (h₁ : AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj f L R 𝓡 ι θ₁)
-    (h₂ : AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj f L R 𝓡 ι θ₂)
-    (hpre : ∀ (n : ℕ), 0 < n → ∀ σ : 𝓡 n,
-      θ₁ ⁻¹ᵁ Proj.basicOpen 𝓡 (σ : R) = θ₂ ⁻¹ᵁ Proj.basicOpen 𝓡 (σ : R))
-    (hpow : ∀ (n : ℕ), 0 < n → ∀ (σ : 𝓡 n) (k : ℕ),
-      Scheme.Modules.IsFrameOn (ι (k • n) ⟨(σ : R) ^ k, SetLike.pow_mem_graded k σ.2⟩) (θ₁ ⁻¹ᵁ Proj.basicOpen 𝓡 (σ : R))) :
-    θ₁ = θ₂ := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_eq_of_preimage_basicOpen_eq.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_preimage_basicOpen_comp_projMap_eq
 
 set_option autoImplicit false
@@ -1681,35 +1437,14 @@ p2m_open "AlgebraicGeometry.GradedOAlgebra AlgebraicGeometry"
 
 open AlgebraicGeometry.Scheme.Modules
 
-theorem isUnit_of_isFrameOn_smul {X : Scheme.{u}} {M : X.Modules} {U V W : X.Opens} (s : Γ(M, U))
-    (hs : IsFrameOn s V) (hWU : W ≤ U) (hWV : W ≤ V) (g : Γ(X, W))
-    (hg : IsFrameOn (g • M.presheaf.map (homOfLE hWU).op s) W) : IsUnit g := by
-  have hb := hg (le_refl W) (le_refl W)
-  have hid : ∀ t : Γ(M, W), M.presheaf.map (homOfLE (le_refl W)).op t = t := fun t => by
-    rw [show (homOfLE (le_refl W)).op = 𝟙 (Opposite.op W) from rfl, CategoryTheory.Functor.map_id]
-    rfl
-  obtain ⟨g', hg'⟩ := hb.2 (M.presheaf.map (homOfLE hWU).op s)
-  dsimp only at hg'
-  rw [hid, smul_smul] at hg'
-  have h1 : (g' * g) • M.presheaf.map (homOfLE hWU).op s =
-      (1 : Γ(X, W)) • M.presheaf.map (homOfLE hWU).op s := by
-    rw [hg', one_smul]
-  have h2 : g' * g = 1 := (hs hWU hWV).1 h1
-  exact isUnit_iff_exists_inv'.2 ⟨g', h2⟩
-
 section SameCharts
 
 variable {S : Type u} [CommRing S] {X : Scheme.{u}} {f : X ⟶ Spec (CommRingCat.of S)} {L : X.Modules}
   {R : Type u} [CommRing R] [Algebra S R] {𝓡 : ℕ → Submodule S R} [GradedAlgebra 𝓡]
   {ι : ∀ n : ℕ, 𝓡 n → Γ(L.tensorPow n, ⊤)} {θ₁ θ₂ : X ⟶ Proj 𝓡}
 
-theorem exists_mem_basicOpen (p : Proj 𝓡) :
-    ∃ (m : ℕ) (hm : 0 < m) (τ : 𝓡 m), p ∈ Proj.basicOpen 𝓡 (τ : R) := by
-  have hp := (Proj.affineOpenCover 𝓡).covers p
-  change p ∈ (Proj.awayι 𝓡 _ _ _).opensRange at hp
-  rw [Proj.opensRange_awayι] at hp
-  exact ⟨_, ((Proj.affineOpenCover 𝓡).idx p).1.2, _, hp⟩
-
+open FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_exists_pow_eq_zero_of_preimage_basicOpen_eq_bot.NilpSol (exists_mem_basicOpen)
+open FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_preimage_basicOpen_eq_preimage_of_projPresentation_of_isClosedImmersion.ChartSol (isUnit_of_isFrameOn_smul)
 theorem preimage_basicOpen_le (h₁ : IsCanonicalToProj f L R 𝓡 ι θ₁) (h₂ : IsCanonicalToProj f L R 𝓡 ι θ₂)
     {n : ℕ} (hn : 0 < n) (σ : 𝓡 n) :
     θ₂ ⁻¹ᵁ Proj.basicOpen 𝓡 (σ : R) ≤ θ₁ ⁻¹ᵁ Proj.basicOpen 𝓡 (σ : R) := by
@@ -1792,7 +1527,7 @@ end
 
 p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_preimage_basicOpen_comp_projMap_eq.AlgebraicGeometry AlgebraicGeometry.Scheme.Modules HomogeneousLocalization"
 
-theorem solution
+theorem _root_.AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj.preimage_basicOpen_comp_projMap_eq
     {S : Type u} [CommRing S] (S' : Type u) [CommRing S'] [Algebra S S']
     {X X' : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of S)) (f' : X' ⟶ Spec (CommRingCat.of S')) (c : X' ⟶ X)
     (hc : IsPullback c f' f (Spec.map (CommRingCat.ofHom (algebraMap S S'))))
@@ -1845,42 +1580,6 @@ end S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_preimage_basicOpen_comp
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-universe u
-
-open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry AlgebraicGeometry.Scheme.Modules HomogeneousLocalization
-
-theorem AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj.preimage_basicOpen_comp_projMap_eq
-    {S : Type u} [CommRing S] (S' : Type u) [CommRing S'] [Algebra S S']
-    {X X' : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of S)) (f' : X' ⟶ Spec (CommRingCat.of S')) (c : X' ⟶ X)
-    (hc : IsPullback c f' f (Spec.map (CommRingCat.ofHom (algebraMap S S'))))
-    (L : X.Modules) (hL : Scheme.Modules.IsInvertible L) (L' : X'.Modules) (e : (Scheme.Modules.pullback c).obj L ≅ L')
-    (R : Type u) [CommRing R] [Algebra S R] (𝓡 : ℕ → Submodule S R) [GradedAlgebra 𝓡]
-    (ι : ∀ n : ℕ, 𝓡 n → Γ(L.tensorPow n, ⊤)) (hR : AlgebraicGeometry.GradedOAlgebra.IsSectionRing f L R 𝓡 ι)
-    (R' : Type u) [CommRing R'] [Algebra S' R'] [Algebra S R'] [IsScalarTower S S' R']
-    (𝓡' : ℕ → Submodule S' R') [GradedAlgebra 𝓡']
-    (ι' : ∀ n : ℕ, 𝓡' n → Γ(L'.tensorPow n, ⊤)) (hR' : AlgebraicGeometry.GradedOAlgebra.IsSectionRing f' L' R' 𝓡' ι')
-    (ϑ : R →ₐ[S] R') (hϑdeg : ∀ n, ∀ x ∈ 𝓡 n, ϑ x ∈ 𝓡' n)
-    (hϑ : ∀ (n : ℕ) (x : 𝓡 n), ι' n ⟨ϑ x, hϑdeg n x x.2⟩ =
-        ((Scheme.Modules.pullbackTensorPowIso c L n ≪≫ Scheme.Modules.tensorPowMapIso e n).hom.app ⊤)
-          ((((Scheme.Modules.pullbackPushforwardAdjunction c).unit.app (L.tensorPow n)).app ⊤) (ι n x)))
-    (hirr : HomogeneousIdeal.irrelevant 𝓡' ≤
-      (HomogeneousIdeal.irrelevant 𝓡).map ({ ϑ.toRingHom with map_mem := fun h => hϑdeg _ _ h } : 𝓡 →+*ᵍ 𝓡'))
-    (θ : X ⟶ Proj 𝓡) (hθ : AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj f L R 𝓡 ι θ)
-    (θ' : X' ⟶ Proj 𝓡') (hθ' : AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj f' L' R' 𝓡' ι' θ') :
-    ∀ (n : ℕ), 0 < n → ∀ σ : 𝓡 n,
-      (θ' ≫ Proj.map ({ ϑ.toRingHom with map_mem := fun h => hϑdeg _ _ h } : 𝓡 →+*ᵍ 𝓡') hirr) ⁻¹ᵁ Proj.basicOpen 𝓡 (σ : R) =
-          (c ≫ θ) ⁻¹ᵁ Proj.basicOpen 𝓡 (σ : R) ∧
-      ∀ (k : ℕ),
-        Scheme.Modules.IsFrameOn
-          (((Scheme.Modules.pullbackTensorPowIso c L (k • n) ≪≫ Scheme.Modules.tensorPowMapIso e (k • n)).hom.app ⊤)
-            ((((Scheme.Modules.pullbackPushforwardAdjunction c).unit.app (L.tensorPow (k • n))).app ⊤)
-              (ι (k • n) ⟨(σ : R) ^ k, SetLike.pow_mem_graded k σ.2⟩)))
-          ((θ' ≫ Proj.map ({ ϑ.toRingHom with map_mem := fun h => hϑdeg _ _ h } : 𝓡 →+*ᵍ 𝓡') hirr) ⁻¹ᵁ Proj.basicOpen 𝓡 (σ : R)) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_preimage_basicOpen_comp_projMap_eq.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_comp_map_eq_comp
 
 set_option autoImplicit false
@@ -1889,7 +1588,7 @@ universe u
 
 p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry AlgebraicGeometry.Scheme.Modules HomogeneousLocalization"
 
-theorem solution
+theorem _root_.AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj.comp_map_eq_comp
     {S : Type u} [CommRing S] (S' : Type u) [CommRing S'] [Algebra S S']
     {X X' : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of S)) (f' : X' ⟶ Spec (CommRingCat.of S')) (c : X' ⟶ X)
     (hc : IsPullback c f' f (Spec.map (CommRingCat.ofHom (algebraMap S S'))))
@@ -1931,41 +1630,13 @@ end S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_comp_map_eq_comp
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-universe u
-
-open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry AlgebraicGeometry.Scheme.Modules HomogeneousLocalization
-
-theorem AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj.comp_map_eq_comp
-    {S : Type u} [CommRing S] (S' : Type u) [CommRing S'] [Algebra S S']
-    {X X' : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of S)) (f' : X' ⟶ Spec (CommRingCat.of S')) (c : X' ⟶ X)
-    (hc : IsPullback c f' f (Spec.map (CommRingCat.ofHom (algebraMap S S'))))
-    (L : X.Modules) (hL : Scheme.Modules.IsInvertible L) (L' : X'.Modules) (e : (Scheme.Modules.pullback c).obj L ≅ L')
-    (R : Type u) [CommRing R] [Algebra S R] (𝓡 : ℕ → Submodule S R) [GradedAlgebra 𝓡]
-    (ι : ∀ n : ℕ, 𝓡 n → Γ(L.tensorPow n, ⊤)) (hR : AlgebraicGeometry.GradedOAlgebra.IsSectionRing f L R 𝓡 ι)
-    (R' : Type u) [CommRing R'] [Algebra S' R'] [Algebra S R'] [IsScalarTower S S' R']
-    (𝓡' : ℕ → Submodule S' R') [GradedAlgebra 𝓡']
-    (ι' : ∀ n : ℕ, 𝓡' n → Γ(L'.tensorPow n, ⊤)) (hR' : AlgebraicGeometry.GradedOAlgebra.IsSectionRing f' L' R' 𝓡' ι')
-    (ϑ : R →ₐ[S] R') (hϑdeg : ∀ n, ∀ x ∈ 𝓡 n, ϑ x ∈ 𝓡' n)
-    (hϑ : ∀ (n : ℕ) (x : 𝓡 n), ι' n ⟨ϑ x, hϑdeg n x x.2⟩ =
-        ((Scheme.Modules.pullbackTensorPowIso c L n ≪≫ Scheme.Modules.tensorPowMapIso e n).hom.app ⊤)
-          ((((Scheme.Modules.pullbackPushforwardAdjunction c).unit.app (L.tensorPow n)).app ⊤) (ι n x)))
-    (hirr : HomogeneousIdeal.irrelevant 𝓡' ≤
-      (HomogeneousIdeal.irrelevant 𝓡).map ({ ϑ.toRingHom with map_mem := fun h => hϑdeg _ _ h } : 𝓡 →+*ᵍ 𝓡'))
-    (θ : X ⟶ Proj 𝓡) (hθ : AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj f L R 𝓡 ι θ)
-    (θ' : X' ⟶ Proj 𝓡') (hθ' : AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj f' L' R' 𝓡' ι' θ') :
-    θ' ≫ Proj.map ({ ϑ.toRingHom with map_mem := fun h => hϑdeg _ _ h } : 𝓡 →+*ᵍ 𝓡') hirr = c ≫ θ := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_comp_map_eq_comp.solution
-end
-section
 namespace FermatProofs.S_HomogeneousIdeal_irrelevant_le_map_of_forall_le_span_image
 
 set_option autoImplicit false
 
 universe u
 
-theorem solution
+theorem _root_.HomogeneousIdeal.irrelevant_le_map_of_forall_le_span_image
     {S : Type u} [CommRing S] {S' : Type u} [CommRing S']
     (R : Type u) [CommRing R] [Algebra S R] (𝓡 : ℕ → Submodule S R) [GradedAlgebra 𝓡]
     (R' : Type u) [CommRing R'] [Algebra S' R'] (𝓡' : ℕ → Submodule S' R') [GradedAlgebra 𝓡']
@@ -1996,21 +1667,6 @@ end S_HomogeneousIdeal_irrelevant_le_map_of_forall_le_span_image
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-universe u
-
-theorem HomogeneousIdeal.irrelevant_le_map_of_forall_le_span_image
-    {S : Type u} [CommRing S] {S' : Type u} [CommRing S']
-    (R : Type u) [CommRing R] [Algebra S R] (𝓡 : ℕ → Submodule S R) [GradedAlgebra 𝓡]
-    (R' : Type u) [CommRing R'] [Algebra S' R'] (𝓡' : ℕ → Submodule S' R') [GradedAlgebra 𝓡']
-    (ϑ : R →+* R') (hϑdeg : ∀ n, ∀ x ∈ 𝓡 n, ϑ x ∈ 𝓡' n)
-    (hspan : ∀ n, 0 < n → 𝓡' n ≤ Submodule.span S' (ϑ '' (𝓡 n : Set R))) :
-    HomogeneousIdeal.irrelevant 𝓡' ≤
-      (HomogeneousIdeal.irrelevant 𝓡).map ({ ϑ with map_mem := fun h => hϑdeg _ _ h } : 𝓡 →+*ᵍ 𝓡') := by p2m_exact_reverting @_root_.FermatProofs.S_HomogeneousIdeal_irrelevant_le_map_of_forall_le_span_image.solution
-end
-section
 namespace FermatProofs.S_Algebra_TensorProduct_descent_datum_trans_symm_of_apply_tmul
 
 set_option autoImplicit false
@@ -2019,7 +1675,7 @@ universe u
 
 open TensorProduct Algebra.TensorProduct
 
-theorem solution
+theorem _root_.Algebra.TensorProduct.descent_datum_trans_symm_of_apply_tmul
     {S : Type u} [CommRing S] (S' : Type u) [CommRing S'] [Algebra S S']
     (A' : Type u) [CommRing A'] [Algebra S A'] [Algebra S' A'] [IsScalarTower S S' A']
     (𝒜' : ℕ → Submodule S' A')
@@ -2111,38 +1767,6 @@ end S_Algebra_TensorProduct_descent_datum_trans_symm_of_apply_tmul
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-universe u
-
-open TensorProduct Algebra.TensorProduct
-
-theorem Algebra.TensorProduct.descent_datum_trans_symm_of_apply_tmul
-    {S : Type u} [CommRing S] (S' : Type u) [CommRing S'] [Algebra S S']
-    (A' : Type u) [CommRing A'] [Algebra S A'] [Algebra S' A'] [IsScalarTower S S' A']
-    (𝒜' : ℕ → Submodule S' A')
-    (A'' : Type u) [CommRing A''] [Algebra (S' ⊗[S] S') A''] [Algebra S A''] [IsScalarTower S (S' ⊗[S] S') A'']
-    (𝒜'' : ℕ → Submodule (S' ⊗[S] S') A'')
-    (ϑ₁ ϑ₂ : A' →ₐ[S] A'')
-    (hϑ₁lin : ∀ (s : S') (a : A'), ϑ₁ (s • a) = algebraMap (S' ⊗[S] S') A'' (s ⊗ₜ 1) * ϑ₁ a)
-    (hϑ₂lin : ∀ (s : S') (a : A'), ϑ₂ (s • a) = algebraMap (S' ⊗[S] S') A'' (1 ⊗ₜ s) * ϑ₂ a)
-    (hϑ₁deg : ∀ n, ∀ a ∈ 𝒜' n, ϑ₁ a ∈ 𝒜'' n)
-    (hspan₂ : ∀ n, 𝒜'' n ≤ Submodule.span (S' ⊗[S] S') (ϑ₂ '' (𝒜' n : Set A')))
-    (β₁ : A' ⊗[S] S' ≃ₐ[S] A'')
-    (hβ₁ : ∀ (a : A') (t : S'), β₁ (a ⊗ₜ t) = ϑ₁ a * algebraMap (S' ⊗[S] S') A'' (1 ⊗ₜ t))
-    (β₂ : S' ⊗[S] A' ≃ₐ[S] A'')
-    (hβ₂ : ∀ (s : S') (a : A'), β₂ (s ⊗ₜ a) = algebraMap (S' ⊗[S] S') A'' (s ⊗ₜ 1) * ϑ₂ a) :
-    let φ : A' ⊗[S] S' ≃ₐ[S] S' ⊗[S] A' := β₁.trans β₂.symm
-    φ.toAlgHom.comp (Algebra.TensorProduct.map (IsScalarTower.toAlgHom S S' A') (AlgHom.id S S')) =
-        Algebra.TensorProduct.map (AlgHom.id S S') (IsScalarTower.toAlgHom S S' A') ∧
-      (∀ (n : ℕ) (a : A'), a ∈ 𝒜' n → ∀ t : S', φ (a ⊗ₜ t) ∈ ((𝒜' n).restrictScalars S).baseChange S') ∧
-      (∀ a : A',
-        a ∈ AlgHom.equalizer (φ.toAlgHom.comp (Algebra.TensorProduct.includeLeft : A' →ₐ[S] A' ⊗[S] S'))
-              (Algebra.TensorProduct.includeRight : A' →ₐ[S] S' ⊗[S] A') ↔
-          ϑ₁ a = ϑ₂ a) := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_TensorProduct_descent_datum_trans_symm_of_apply_tmul.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_descent_of_faithfullyFlat_of_cocycle
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free PresheafOfModules.ExteriorPower.instModulePresheafAb
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app Algebra.DescentCofaces.i₁_apply Algebra.DescentCofaces.i₂_apply Algebra.DescentCofaces.c₁₂_tmul Algebra.DescentCofaces.c₂₃_tmul Algebra.DescentCofaces.c₁₃_tmul AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add AlgebraicGeometry.Scheme.OrderedAffineCover.mk.injEq AlgebraicGeometry.OModulePresheaf.mk.sizeOf_spec AlgebraicGeometry.Scheme.OrderedAffineCover.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.mk.injEq AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.injEq AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.sizeOf_spec AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U1 AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U0 TwoChartCech.Sections.mk.injEq TwoChartCech.Cover.mk.injEq TwoChartCech.GrothendieckComplex.mk.injEq TwoChartCech.Sections.mk.sizeOf_spec TwoChartCech.Cover.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r0_apply TwoChartCech.GrothendieckComplex.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r1_apply CoherentBaseChange.TwoTermComplex.mk.sizeOf_spec CoherentBaseChange.TwoTermComplex.mk.injEq AlgebraicGeometry.Scheme.Hom.kaehlerPresheaf_obj PresheafOfModules.exteriorPower_map_ιMulti PresheafOfModules.ExteriorPower.appₗ_apply AlgebraicGeometry.Scheme.Modules.exteriorPower_obj AlgebraicGeometry.RelEffCartierDiv.toRelEffDivisor_ofRelEffDivisor AlgebraicGeometry.RelEffCartierDiv.toRelEffDivisor_I AlgebraicGeometry.mapOnProdOver_fst_assoc AlgebraicGeometry.RelEffCartierDiv.mk.sizeOf_spec AlgebraicGeometry.RelEffCartierDiv.mk.injEq AlgebraicGeometry.mapOnProdOver_snd AlgebraicGeometry.mapOnProdOver_fst AlgebraicGeometry.mapOnProdOver_snd_assoc
@@ -2157,7 +1781,7 @@ open scoped TensorProduct
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
-theorem solution
+theorem _root_.AlgebraicGeometry.exists_descent_of_faithfullyFlat_of_cocycle
     {S : Type u} [CommRing S] (S' : Type u) [CommRing S'] [Algebra S S'] [Module.FaithfullyFlat S S']
     (X' : Scheme.{u}) (f' : X' ⟶ Spec (CommRingCat.of S'))
     (L' : X'.Modules) (hL' : Scheme.Modules.IsInvertible L') (hva : Scheme.Modules.ClosedImmersionBySections L' f')
@@ -2297,44 +1921,4 @@ theorem solution
     hL' X'' f'' a₁ a₂ ha₁ ha₂ X''' f''' b₁₂ b₁₃ b₂₃ hb₁₂ hb₁₃ hb₂₃ h₁ h₂ h₃ ψ hψ (Proj 𝓐) _ _ hc hca
 end S_AlgebraicGeometry_exists_descent_of_faithfullyFlat_of_cocycle
 end FermatProofs
-end
-section
-attribute [-instance] PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_pullback_oplax_tensorator PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx
-attribute [-instance] AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free PresheafOfModules.ExteriorPower.instModulePresheafAb
-attribute [-simp] PresheafOfModules.InternalHom.presheaf_map_apply PresheafOfModules.InternalHom.curryFamily_app PresheafOfModules.InternalHom.add_app PresheafOfModules.InternalHom.smul_app PresheafOfModules.InternalHom.zero_app PresheafOfModules.ihomObj_map_val PresheafOfModules.ihomFunctor_map PresheafOfModules.InternalHom.restrict_app PresheafOfModules.InternalHom.postcomp_app PresheafOfModules.InternalHom.neg_app PresheafOfModules.curry'_app_val PresheafOfModules.InternalHom.presheaf_obj PresheafOfModules.ihomFunctor_obj PresheafOfModules.ihomObj_obj PresheafOfModules.InternalHom.sub_app PresheafOfModules.ihomMap_app_val SheafOfModules.tensorUnit_eq AlgebraicGeometry.Scheme.Modules.tensorUnit_eq AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left PresheafOfModules.freeεIso_hom_app PresheafOfModules.freeμIso_hom_app AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app Algebra.DescentCofaces.i₁_apply Algebra.DescentCofaces.i₂_apply Algebra.DescentCofaces.c₁₂_tmul Algebra.DescentCofaces.c₂₃_tmul Algebra.DescentCofaces.c₁₃_tmul AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add AlgebraicGeometry.Scheme.OrderedAffineCover.mk.injEq AlgebraicGeometry.OModulePresheaf.mk.sizeOf_spec AlgebraicGeometry.Scheme.OrderedAffineCover.mk.sizeOf_spec
-attribute [-simp] AlgebraicGeometry.OModulePresheaf.mk.injEq AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.injEq AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.sizeOf_spec AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U1 AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U0 TwoChartCech.Sections.mk.injEq TwoChartCech.Cover.mk.injEq TwoChartCech.GrothendieckComplex.mk.injEq TwoChartCech.Sections.mk.sizeOf_spec TwoChartCech.Cover.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r0_apply TwoChartCech.GrothendieckComplex.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r1_apply CoherentBaseChange.TwoTermComplex.mk.sizeOf_spec CoherentBaseChange.TwoTermComplex.mk.injEq AlgebraicGeometry.Scheme.Hom.kaehlerPresheaf_obj PresheafOfModules.exteriorPower_map_ιMulti PresheafOfModules.ExteriorPower.appₗ_apply AlgebraicGeometry.Scheme.Modules.exteriorPower_obj AlgebraicGeometry.RelEffCartierDiv.toRelEffDivisor_ofRelEffDivisor AlgebraicGeometry.RelEffCartierDiv.toRelEffDivisor_I AlgebraicGeometry.mapOnProdOver_fst_assoc AlgebraicGeometry.RelEffCartierDiv.mk.sizeOf_spec AlgebraicGeometry.RelEffCartierDiv.mk.injEq AlgebraicGeometry.mapOnProdOver_snd AlgebraicGeometry.mapOnProdOver_fst AlgebraicGeometry.mapOnProdOver_snd_assoc AlgebraicGeometry.mapOnProdOver_id AlgebraicCurve.RelEffDivisor.mk.sizeOf_spec AlgebraicCurve.mapOnProd_fst AlgebraicCurve.mapOnProd_fst_assoc AlgebraicCurve.mapOnProd_snd AlgebraicCurve.UnivDivisorPack.mk.injEq AlgebraicCurve.RelEffDivisor.mk.injEq AlgebraicCurve.UnivDivisorPack.mk.sizeOf_spec AlgebraicCurve.mapOnProd_snd_assoc AlgebraicGeometry.Scheme.Modules.toUnitSection_ofUnitSection AlgebraicGeometry.Scheme.Modules.pullbackSection_def AlgebraicGeometry.Scheme.Modules.ofUnitSection_toUnitSection
-
-set_option autoImplicit false
-
-universe u
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open scoped TensorProduct
-
-theorem AlgebraicGeometry.exists_descent_of_faithfullyFlat_of_cocycle
-    {S : Type u} [CommRing S] (S' : Type u) [CommRing S'] [Algebra S S'] [Module.FaithfullyFlat S S']
-    (X' : Scheme.{u}) (f' : X' ⟶ Spec (CommRingCat.of S'))
-    (L' : X'.Modules) (hL' : Scheme.Modules.IsInvertible L') (hva : Scheme.Modules.ClosedImmersionBySections L' f')
-    (X'' : Scheme.{u}) (f'' : X'' ⟶ Spec (CommRingCat.of (S' ⊗[S] S')))
-    (a₁ a₂ : X'' ⟶ X')
-    (ha₁ : IsPullback a₁ f'' f' (Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeft : S' →ₐ[S] S' ⊗[S] S').toRingHom)))
-    (ha₂ : IsPullback a₂ f'' f' (Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight : S' →ₐ[S] S' ⊗[S] S').toRingHom)))
-    (X''' : Scheme.{u}) (f''' : X''' ⟶ Spec (CommRingCat.of (S' ⊗[S] (S' ⊗[S] S'))))
-    (b₁₂ b₁₃ b₂₃ : X''' ⟶ X'')
-    (hb₁₂ : IsPullback b₁₂ f''' f'' (Spec.map (CommRingCat.ofHom
-      (Algebra.TensorProduct.map (AlgHom.id S S') (Algebra.TensorProduct.includeLeft : S' →ₐ[S] S' ⊗[S] S')).toRingHom)))
-    (hb₁₃ : IsPullback b₁₃ f''' f'' (Spec.map (CommRingCat.ofHom
-      (Algebra.TensorProduct.map (AlgHom.id S S') (Algebra.TensorProduct.includeRight : S' →ₐ[S] S' ⊗[S] S')).toRingHom)))
-    (hb₂₃ : IsPullback b₂₃ f''' f'' (Spec.map (CommRingCat.ofHom
-      (Algebra.TensorProduct.includeRight : S' ⊗[S] S' →ₐ[S] S' ⊗[S] (S' ⊗[S] S')).toRingHom)))
-    (h₁ : b₁₂ ≫ a₁ = b₁₃ ≫ a₁) (h₂ : b₁₂ ≫ a₂ = b₂₃ ≫ a₁) (h₃ : b₁₃ ≫ a₂ = b₂₃ ≫ a₂)
-    (ψ : (Scheme.Modules.pullback a₁).obj L' ≅ (Scheme.Modules.pullback a₂).obj L')
-    (hψ : ((Scheme.Modules.pullbackCongr h₁).app L').symm ≪≫ ((Scheme.Modules.pullbackComp b₁₂ a₁).app L').symm ≪≫ (Scheme.Modules.pullback b₁₂).mapIso ψ ≪≫ ((Scheme.Modules.pullbackComp b₁₂ a₂).app L') ≪≫
-          ((Scheme.Modules.pullbackCongr h₂).app L') ≪≫ ((Scheme.Modules.pullbackComp b₂₃ a₁).app L').symm ≪≫ (Scheme.Modules.pullback b₂₃).mapIso ψ ≪≫ ((Scheme.Modules.pullbackComp b₂₃ a₂).app L') ≪≫ ((Scheme.Modules.pullbackCongr h₃).app L').symm
-        = ((Scheme.Modules.pullbackComp b₁₃ a₁).app L').symm ≪≫ (Scheme.Modules.pullback b₁₃).mapIso ψ ≪≫ ((Scheme.Modules.pullbackComp b₁₃ a₂).app L')) :
-    ∃ (X : Scheme.{u}) (f : X ⟶ Spec (CommRingCat.of S)) (c : X' ⟶ X)
-      (_ : IsPullback c f' f (Spec.map (CommRingCat.ofHom (algebraMap S S')))),
-      a₁ ≫ c = a₂ ≫ c ∧
-      ∃ (L : X.Modules), Scheme.Modules.IsInvertible L ∧
-        Nonempty ((Scheme.Modules.pullback c).obj L ≅ L') := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_exists_descent_of_faithfullyFlat_of_cocycle.solution
 end

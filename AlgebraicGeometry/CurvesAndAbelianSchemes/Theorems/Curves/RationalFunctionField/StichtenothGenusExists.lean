@@ -4,6 +4,10 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RationalFunctio
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RationalFunctionField.PlaceAtInfinityDegree
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceExtensions.RestrictionSurjective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RationalFunctionField.PlaceClassification
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Divisors.DegreeSumSupport
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceOrder.PoleOfTranscendental
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Repartitions.AdeleSpaceDecomposition
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRoch.OfResidueTheorem
 section
 namespace FermatProofs.S_AlgebraicCurve_RationalFunctionField_stichtenothGenusExists
 attribute [-instance] AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
@@ -22,27 +26,10 @@ namespace Place
 p2m_export "AlgebraicCurve.Place" "ext coe_algebraMap ResidueField deg adicValuation adicValuation_coe_eq_one_iff ord ord_zero ord_mul ord_inv ord_coe_unit ord_coe_irreducible ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow ofHeightOneSpectrum mk.injEq algebraMap_mem' toValuationSubring mk ramificationIndex ramificationIndex_pos restrict mem_restrict_iff ord_restrict deg_restrict_mul_inertiaDeg fiber mem_fiber adicValuation_eq_exp_neg_ord sum_ramificationIndex_mul_inertiaDeg exists_restrict_eq"
 p2m_open "AlgebraicCurve.Place~ord_nonneg_of_mem~mem_of_ord_nonneg~mem_iff_ord_nonneg~restrict_placeOfPrime~placeOfPrime~comap_algebraMap_ne_top"
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
-theorem ord_nonneg_of_mem {f : F} (hf : f ∈ v.toValuationSubring) : 0 ≤ v.ord f := by
-  rcases eq_or_ne f 0 with rfl | hf0
-  · simp
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨n, u, hu⟩ :=
-    IsDiscreteValuationRing.eq_unit_mul_pow_irreducible
-      (x := (⟨f, hf⟩ : v.toValuationSubring)) (by simpa [Subtype.ext_iff] using hf0) hπ
-  have hcoe : f = ((u : v.toValuationSubring) : F) * ((π : F) ^ (n : ℤ)) := by
-    have h := congrArg (Subtype.val) hu
-    push_cast at h
-    rw [zpow_natCast]
-    exact h
-  rw [hcoe, v.ord_unit_smul_zpow u hπ (n : ℤ)]
-  exact Int.natCast_nonneg n
+theorem ord_nonneg_of_mem {f : F} (hf : f ∈ v.toValuationSubring) : 0 ≤ v.ord f :=
+  _root_.AlgebraicCurve.Place.ord_nonneg_of_mem' v hf
 theorem mem_of_ord_nonneg {f : F} (hf : f ≠ 0) (h : 0 ≤ v.ord f) :
-    f ∈ v.toValuationSubring := by
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hf hπ
-  rw [hu, show v.ord f = (((v.ord f).toNat : ℕ) : ℤ) from (Int.toNat_of_nonneg h).symm,
-    zpow_natCast]
-  exact mul_mem (u : v.toValuationSubring).2 (pow_mem (π : v.toValuationSubring).2 _)
+    f ∈ v.toValuationSubring := _root_.AlgebraicCurve.Place.mem_of_ord_nonneg' v hf h
 theorem mem_iff_ord_nonneg {f : F} (hf : f ≠ 0) :
     f ∈ v.toValuationSubring ↔ 0 ≤ v.ord f :=
   ⟨v.ord_nonneg_of_mem, v.mem_of_ord_nonneg hf⟩
@@ -60,28 +47,7 @@ theorem Divisor.degree_eq_sum_support (D : Divisor K F) :
   rw [Divisor.degree, Finsupp.liftAddHom_apply, Finsupp.sum]
   rfl
 variable {D : Divisor K F}
-p2m_open_scoped "AlgebraicCurve.Divisor" in
-
-theorem Divisor.degree_nonneg_of_nonneg [IsCurveOver K F]
-    {D : Divisor K F} (hD : ∀ v, 0 ≤ D v) : 0 ≤ Divisor.degree D := by
-  rw [Divisor.degree_eq_sum_support]
-  exact Finset.sum_nonneg fun v _ => mul_nonneg (hD v) (Int.natCast_nonneg _)
-theorem lSpace_eq_bot_of_degree_neg [IsCurveOver K F]
-    (hD : Divisor.degree D < 0) : LSpace D = ⊥ := by
-  rw [eq_bot_iff]
-  intro f hf
-  rw [Submodule.mem_bot]
-  by_contra hf0
-  obtain ⟨P, hPord, hPdeg⟩ := HasPrincipalDivisors.exists_divisor (K := K) f hf0
-  have heff : ∀ v : Place K F, 0 ≤ (P + D) v := by
-    intro v
-    rw [Finsupp.add_apply, hPord]
-    rcases mem_lSpace_iff_ord.mp hf with rfl | h
-    · exact absurd rfl hf0
-    · linarith [h v]
-  have hdegPD : 0 ≤ Divisor.degree (P + D) := Divisor.degree_nonneg_of_nonneg heff
-  rw [map_add, hPdeg, zero_add] at hdegPD
-  exact absurd hdegPD (not_le.mpr hD)
+open FermatProofs.S_AlgebraicCurve_Divisor_degree_eq_sum_support.AlgebraicCurve (lSpace_eq_bot_of_degree_neg)
 theorem ell_eq_zero_of_degree_neg [IsCurveOver K F] (hD : Divisor.degree D < 0) :
     ell D = 0 := by
   rw [ell, lSpace_eq_bot_of_degree_neg hD, finrank_bot]
@@ -105,73 +71,12 @@ p2m_open "AlgebraicCurve.Place~ord_nonneg_of_mem~mem_of_ord_nonneg~mem_iff_ord_n
 
 variable (v : Place K F)
 
-private theorem _root_.AlgebraicCurve.Place.mk_mem_maximalIdeal_iff {f : F} (hf : f ∈ v.toValuationSubring) :
-    (⟨f, hf⟩ : v.toValuationSubring) ∈ IsLocalRing.maximalIdeal v.toValuationSubring
-      ↔ f = 0 ∨ 0 < v.ord f := by
-  rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-  constructor
-  · intro hu
-    rcases eq_or_ne f 0 with rfl | hf0
-    · exact Or.inl rfl
-    · refine Or.inr ?_
-      rcases lt_or_eq_of_le (v.ord_nonneg_of_mem hf) with h | h
-      · exact h
-      ·
-        exfalso
-        apply hu
-        rw [← v.adicValuation_coe_eq_one_iff ⟨f, hf⟩]
-        show v.adicValuation f = 1
-        rw [v.adicValuation_eq_exp_neg_ord hf0, ← h, neg_zero, WithZero.exp_zero]
-  · intro h hu
-    have hne : f ≠ 0 := fun h0 => hu.ne_zero (Subtype.ext h0)
-    have h0 : v.ord f = 0 := by
-      obtain ⟨u, hu'⟩ := hu
-      have hcoe : f = ((u : v.toValuationSubring) : F) := by rw [hu']
-      rw [hcoe]; exact v.ord_coe_unit u
-    rcases h with rfl | hpos
-    · exact hne rfl
-    · omega
-
 p2m_export "AlgebraicCurve.Place" "mk_mem_maximalIdeal_iff"
 end Place
 
 theorem one_le_deg [IsCurveOver K F] (P : Place K F) : 1 ≤ P.deg := by
   have : Module.Finite K P.ResidueField := IsCurveOver.finite_residueField P
   exact Module.finrank_pos
-
-def lSpaceShiftEquiv (D : Divisor K F) {g : F} (hg : g ≠ 0)
-    {Dg : Divisor K F} (hDg : ∀ v, Dg v = v.ord g) :
-    LSpace D ≃ₗ[K] LSpace (D + Dg) where
-  toFun h := ⟨(h : F) * g⁻¹, by
-    rw [mem_lSpace_iff_ord]
-    rcases eq_or_ne (h : F) 0 with hh0 | hh0
-    · left; rw [hh0, zero_mul]
-    · right; intro v
-      rw [Finsupp.add_apply, hDg, v.ord_mul hh0 (inv_ne_zero hg), v.ord_inv]
-      have := (mem_lSpace_iff_ord.mp h.2).resolve_left hh0 v
-      linarith⟩
-  invFun k := ⟨(k : F) * g, by
-    rw [mem_lSpace_iff_ord]
-    rcases eq_or_ne (k : F) 0 with hk0 | hk0
-    · left; rw [hk0, zero_mul]
-    · right; intro v
-      have := (mem_lSpace_iff_ord.mp k.2).resolve_left hk0 v
-      rw [Finsupp.add_apply, hDg] at this
-      rw [v.ord_mul hk0 hg]
-      linarith⟩
-  map_add' h₁ h₂ := by apply Subtype.ext; push_cast; ring
-  map_smul' c h := by
-    apply Subtype.ext
-    simp only [RingHom.id_apply, SetLike.val_smul, Algebra.smul_def]
-    ring
-  left_inv h := by
-    apply Subtype.ext
-    show (h : F) * g⁻¹ * g = (h : F)
-    rw [mul_assoc, inv_mul_cancel₀ hg, mul_one]
-  right_inv k := by
-    apply Subtype.ext
-    show (k : F) * g * g⁻¹ = (k : F)
-    rw [mul_assoc, mul_inv_cancel₀ hg, mul_one]
 
 end AlgebraicCurve
 
@@ -189,57 +94,6 @@ p2m_open "Submodule"
 
 variable {K X : Type*} [Field K] [AddCommGroup X] [Module K X]
 
-def nestedComapMapMkQEquiv {A B C : Submodule K X} (_hAB : A ≤ B) (hBC : B ≤ C) :
-    ((B.comap C.subtype).map (A.comap C.subtype).mkQ : Submodule K _)
-      ≃ₗ[K] B ⧸ A.comap B.subtype := by
-  set S := A.comap C.subtype with hS
-  set T := B.comap C.subtype with hT
-
-  let ψ : (T : Type _) →ₗ[K] (C ⧸ S) := S.mkQ ∘ₗ T.subtype
-  have hker : LinearMap.ker ψ = S.comap T.subtype := by
-    simp only [ψ, LinearMap.ker_comp, ker_mkQ]
-  have hran : LinearMap.range ψ = T.map S.mkQ := by
-    simp only [ψ, LinearMap.range_comp, range_subtype]
-  let e1 : (T ⧸ S.comap T.subtype) ≃ₗ[K] (T.map S.mkQ : Submodule K _) :=
-    (Submodule.Quotient.equiv _ (LinearMap.ker ψ) (LinearEquiv.refl K T)
-        (by rw [hker]; simp)).trans
-      (ψ.quotKerEquivRange.trans (LinearEquiv.ofEq _ _ hran))
-
-  have hmap : (S.comap T.subtype).map
-      (Submodule.comapSubtypeEquivOfLe hBC : (T : Type _) →ₗ[K] B) = A.comap B.subtype := by
-    ext ⟨b, hb⟩
-    simp only [mem_map, mem_comap, Submodule.coe_subtype, hS]
-    constructor
-    · rintro ⟨⟨⟨x, hxC⟩, hxB⟩, hxA, hxeq⟩
-      have hx : x = b := congrArg Subtype.val hxeq
-      subst hx; exact hxA
-    · intro hbA
-      exact ⟨⟨⟨b, hBC hb⟩, hb⟩, hbA, rfl⟩
-  let e2 : (T ⧸ S.comap T.subtype) ≃ₗ[K] (B ⧸ A.comap B.subtype) :=
-    Submodule.Quotient.equiv _ _ (Submodule.comapSubtypeEquivOfLe hBC) hmap
-  exact e1.symm.trans e2
-
-theorem finrank_quotient_chain {A B C : Submodule K X} (hAB : A ≤ B) (hBC : B ≤ C)
-    [hCB : Module.Finite K (C ⧸ B.comap C.subtype)]
-    [hBA : Module.Finite K (B ⧸ A.comap B.subtype)] :
-    Module.Finite K (C ⧸ A.comap C.subtype) ∧
-      finrank K (C ⧸ A.comap C.subtype)
-        = finrank K (C ⧸ B.comap C.subtype) + finrank K (B ⧸ A.comap B.subtype) := by
-  set S := A.comap C.subtype
-  set T := B.comap C.subtype
-  have hST : S ≤ T := comap_mono hAB
-
-  have e3 := Submodule.quotientQuotientEquivQuotient S T hST
-
-  have eK := nestedComapMapMkQEquiv (K := K) hAB hBC
-  have : Module.Finite K (T.map S.mkQ : Submodule K _) := Module.Finite.equiv eK.symm
-  have : Module.Finite K ((C ⧸ S) ⧸ T.map S.mkQ) := Module.Finite.equiv e3.symm
-  have hfin : Module.Finite K (C ⧸ S) := Module.Finite.of_submodule_quotient (T.map S.mkQ)
-  refine ⟨hfin, ?_⟩
-  have h := Submodule.finrank_quotient_add_finrank (R := K) (T.map S.mkQ)
-  rw [LinearEquiv.finrank_eq e3, LinearEquiv.finrank_eq eK] at h
-  omega
-
 end Submodule
 
 namespace AlgebraicCurve
@@ -248,263 +102,12 @@ p2m_open "AlgebraicCurve~Place.ord_nonneg_of_mem~Place.mem_of_ord_nonneg~Place.m
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-def adeleBddQuotSingleEquivResidueField (D : Divisor K F) (P : Place K F) :
-    (adeleBdd D ⧸ (adeleBdd (D - Finsupp.single P 1)).comap (adeleBdd D).subtype)
-      ≃ₗ[K] P.ResidueField := by
-  classical
-  set E : Divisor K F := D - Finsupp.single P 1 with hE
-  have hEP : E P = D P - 1 := by rw [hE, Finsupp.sub_apply, Finsupp.single_eq_same]
-  have hEv : ∀ v, v ≠ P → E v = D v := by
-    intro v hv; rw [hE, Finsupp.sub_apply, Finsupp.single_eq_of_ne hv, sub_zero]
-
-  let π : P.toValuationSubring :=
-    (IsDiscreteValuationRing.exists_irreducible P.toValuationSubring).choose
-  have hπ : Irreducible π :=
-    (IsDiscreteValuationRing.exists_irreducible P.toValuationSubring).choose_spec
-  set t : F := (π : F) with ht
-  have ht0 : t ≠ 0 := by simpa [ht, ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
-  have ht1 : P.ord t = 1 := P.ord_coe_irreducible hπ
-  have htn0 : t ^ (D P) ≠ 0 := zpow_ne_zero _ ht0
-
-  have hordmul : ∀ {g : F}, g ≠ 0 → P.ord (t ^ (D P) * g) = D P + P.ord g := fun {g} hg => by
-    rw [P.ord_mul htn0 hg, P.ord_zpow, ht1, mul_one]
-
-  have hmem : ∀ α : Place K F → F, α ∈ adeleBdd D → t ^ (D P) * α P ∈ P.toValuationSubring := by
-    intro α hα
-    rcases eq_or_ne (α P) 0 with hg0 | hg0
-    · simp [hg0]
-    · refine P.mem_of_ord_nonneg (mul_ne_zero htn0 hg0) ?_
-      rw [hordmul hg0]
-      have h := hα P
-      rw [P.adicValuation_eq_exp_neg_ord hg0, WithZero.exp_le_exp] at h
-      linarith
-
-  let ψ : adeleBdd D →ₗ[K] P.toValuationSubring :=
-    { toFun := fun α => ⟨t ^ (D P) * (α : Place K F → F) P, hmem _ α.2⟩
-      map_add' := by
-        intro α β; apply Subtype.ext
-        simp only [Submodule.coe_add, Pi.add_apply]
-        push_cast; ring
-      map_smul' := by
-        intro c α; apply Subtype.ext
-        simp only [RingHom.id_apply, SetLike.val_smul, Algebra.smul_def, MulMemClass.coe_mul,
-          Place.coe_algebraMap, Pi.smul_apply]
-        ring }
-  have hψ_apply : ∀ α : adeleBdd D,
-      (ψ α : F) = t ^ (D P) * (α : Place K F → F) P := fun α => rfl
-
-  let res : P.toValuationSubring →ₗ[K] P.ResidueField :=
-    (Algebra.linearMap P.toValuationSubring P.ResidueField).restrictScalars K
-  have hres : ∀ x : P.toValuationSubring, res x = IsLocalRing.residue _ x := by
-    intro x
-    show (Algebra.linearMap P.toValuationSubring P.ResidueField).restrictScalars K x = _
-    rw [LinearMap.restrictScalars_apply, Algebra.linearMap_apply,
-      IsLocalRing.ResidueField.algebraMap_eq]
-  let φ : adeleBdd D →ₗ[K] P.ResidueField := res ∘ₗ ψ
-
-  have hphi : ∀ α : adeleBdd D, φ α = 0 ↔
-      (⟨t ^ (D P) * (α : Place K F → F) P, hmem _ α.2⟩ : P.toValuationSubring)
-        ∈ IsLocalRing.maximalIdeal P.toValuationSubring := fun α => by
-    rw [show φ α = IsLocalRing.residue P.toValuationSubring
-            ⟨t ^ (D P) * (α : Place K F → F) P, hmem _ α.2⟩ from hres (ψ α),
-      IsLocalRing.residue_eq_zero_iff]
-
-  have hker : LinearMap.ker φ = (adeleBdd E).comap (adeleBdd D).subtype := by
-    ext α
-    simp only [LinearMap.mem_ker, Submodule.mem_comap, Submodule.coe_subtype]
-    rw [hphi α, P.mk_mem_maximalIdeal_iff, mem_adeleBdd]
-    have hαD := α.2
-    constructor
-    · rintro (h | h) v
-      ·
-        have hα0 : (α : Place K F → F) P = 0 := by
-          rcases mul_eq_zero.mp h with h' | h'
-          · exact absurd h' htn0
-          · exact h'
-        by_cases hv : v = P
-        · subst v; rw [hα0, Valuation.map_zero]; exact zero_le
-        · rw [hEv v hv]; exact hαD v
-      · by_cases hv : v = P
-        · subst v
-          rcases eq_or_ne ((α : Place K F → F) P) 0 with hα0 | hα0
-          · rw [hα0, Valuation.map_zero]; exact zero_le
-          · rw [P.adicValuation_eq_exp_neg_ord hα0, WithZero.exp_le_exp, hEP]
-            rw [hordmul hα0] at h; omega
-        · rw [hEv v hv]; exact hαD v
-    · intro h
-      rcases eq_or_ne ((α : Place K F → F) P) 0 with hα0 | hα0
-      · left; rw [hα0, mul_zero]
-      · right
-        have hP := h P
-        rw [P.adicValuation_eq_exp_neg_ord hα0, WithZero.exp_le_exp, hEP] at hP
-        rw [hordmul hα0]; omega
-
-  have hsurj : Function.Surjective φ := by
-    intro c
-
-    obtain ⟨cl, hcl⟩ := IsLocalRing.residue_surjective (R := P.toValuationSubring) c
-
-    set f : F := (cl : F) * t ^ (-(D P)) with hf
-    have hαD : Pi.single P f ∈ adeleBdd D := by
-      intro v
-      by_cases hv : v = P
-      · subst v
-        simp only [Pi.single_eq_same]
-        rcases eq_or_ne (cl : F) 0 with hc0 | hc0
-        · rw [hf, hc0, zero_mul, Valuation.map_zero]; exact zero_le
-        · have hf0 : f ≠ 0 := by rw [hf]; exact mul_ne_zero hc0 (zpow_ne_zero _ ht0)
-          rw [P.adicValuation_eq_exp_neg_ord hf0, WithZero.exp_le_exp]
-          rw [hf, P.ord_mul hc0 (zpow_ne_zero _ ht0), P.ord_zpow, ht1, mul_one]
-          have hclnn := P.ord_nonneg_of_mem cl.2
-          linarith
-      · rw [Pi.single_eq_of_ne hv, Valuation.map_zero]; exact zero_le
-    refine ⟨⟨Pi.single P f, hαD⟩, ?_⟩
-
-    show res (ψ ⟨Pi.single P f, hαD⟩) = c
-    rw [hres]
-    rw [show (ψ ⟨Pi.single P f, hαD⟩ : P.toValuationSubring) = cl from ?_, hcl]
-    apply Subtype.ext
-    rw [hψ_apply]
-    show t ^ (D P) * (Pi.single P f : Place K F → F) P = (cl : F)
-    rw [show (Pi.single P f : Place K F → F) P = f from Pi.single_eq_same _ _, hf,
-      mul_comm (cl : F), ← mul_assoc, ← zpow_add₀ ht0, add_neg_cancel, zpow_zero, one_mul]
-
-  exact (Submodule.Quotient.equiv _ _ (LinearEquiv.refl K _) (by rw [← hker]; simp)).trans
-    (φ.quotKerEquivOfSurjective hsurj)
-
-theorem finrank_adeleBdd_quotient_single [IsCurveOver K F] (D : Divisor K F) (P : Place K F) :
-    Module.Finite K
-        (adeleBdd D ⧸ (adeleBdd (D - Finsupp.single P 1)).comap (adeleBdd D).subtype) ∧
-      finrank K
-          (adeleBdd D ⧸ (adeleBdd (D - Finsupp.single P 1)).comap (adeleBdd D).subtype)
-        = P.deg := by
-  have := IsCurveOver.finite_residueField (K := K) P
-  exact ⟨Module.Finite.equiv (adeleBddQuotSingleEquivResidueField D P).symm,
-    (adeleBddQuotSingleEquivResidueField D P).finrank_eq⟩
-
-theorem finrank_adeleBdd_quotient [IsCurveOver K F] {D₁ D₂ : Divisor K F} (hD : D₁ ≤ D₂) :
-    Module.Finite K (adeleBdd D₂ ⧸ (adeleBdd D₁).comap (adeleBdd D₂).subtype) ∧
-      (finrank K (adeleBdd D₂ ⧸ (adeleBdd D₁).comap (adeleBdd D₂).subtype) : ℤ)
-        = Divisor.degree D₂ - Divisor.degree D₁ := by
-  classical
-
-  suffices H : ∀ m : ℕ, ∀ D₁ D₂ : Divisor K F, D₁ ≤ D₂ →
-      (Divisor.degree (D₂ - D₁)).toNat = m →
-      Module.Finite K (adeleBdd D₂ ⧸ (adeleBdd D₁).comap (adeleBdd D₂).subtype) ∧
-        (finrank K (adeleBdd D₂ ⧸ (adeleBdd D₁).comap (adeleBdd D₂).subtype) : ℤ)
-          = Divisor.degree D₂ - Divisor.degree D₁ from
-    H _ D₁ D₂ hD rfl
-  intro m
-  induction m using Nat.strong_induction_on with
-  | _ m IH =>
-    intro D₁ D₂ hD hm
-    have hEeff : ∀ v, 0 ≤ (D₂ - D₁) v := fun v => by
-      rw [Finsupp.sub_apply]; have := hD v; omega
-    by_cases hD0 : D₂ - D₁ = 0
-    ·
-      have hD12 : D₁ = D₂ := (sub_eq_zero.mp hD0).symm
-      subst hD12
-      rw [Submodule.comap_subtype_self]
-      have : Subsingleton (adeleBdd D₁ ⧸ (⊤ : Submodule K (adeleBdd D₁))) :=
-        Submodule.Quotient.subsingleton_iff.mpr rfl
-      exact ⟨Module.Finite.of_finite, by simp [Module.finrank_zero_of_subsingleton]⟩
-    ·
-      obtain ⟨P, hP⟩ := Finsupp.support_nonempty_iff.mpr hD0
-      have hPpos : 1 ≤ (D₂ - D₁) P := by
-        have hne : (D₂ - D₁) P ≠ 0 := Finsupp.mem_support_iff.mp hP
-        have := hEeff P; omega
-      set D₂' : Divisor K F := D₂ - Finsupp.single P 1 with hD₂'
-      have h12' : D₁ ≤ D₂' := by
-        intro v; rw [hD₂', Finsupp.sub_apply]
-        by_cases hv : v = P
-        · subst v; rw [Finsupp.single_eq_same]
-          have := hPpos; rw [Finsupp.sub_apply] at this; omega
-        · rw [Finsupp.single_eq_of_ne hv, sub_zero]; exact hD v
-      have h2'2 : D₂' ≤ D₂ := by
-        intro v; rw [hD₂', Finsupp.sub_apply]
-        by_cases hv : v = P
-        · subst v; rw [Finsupp.single_eq_same]; omega
-        · rw [Finsupp.single_eq_of_ne hv, sub_zero]
-
-      have hdegD₂' : Divisor.degree D₂' = Divisor.degree D₂ - P.deg := by
-        rw [hD₂', map_sub, Divisor.degree_single, one_mul]
-      have hPdeg1 : 1 ≤ (P.deg : ℤ) := by exact_mod_cast one_le_deg P
-      have hEnn : 0 ≤ Divisor.degree (D₂ - D₁) := Divisor.degree_nonneg_of_nonneg hEeff
-      have hE'nn : 0 ≤ Divisor.degree (D₂' - D₁) := Divisor.degree_nonneg_of_nonneg
-        (fun v => by rw [Finsupp.sub_apply]; have := h12' v; omega)
-      have hdegdiff : Divisor.degree (D₂' - D₁) = Divisor.degree (D₂ - D₁) - P.deg := by
-        simp only [hD₂', map_sub, Divisor.degree_single, one_mul]; ring
-
-      have hmlt : (Divisor.degree (D₂' - D₁)).toNat < m := by rw [← hm]; omega
-      obtain ⟨hfin', hrank'⟩ := IH _ hmlt D₁ D₂' h12' rfl
-
-      obtain ⟨hfinS, hrankS⟩ := finrank_adeleBdd_quotient_single (K := K) D₂ P
-      rw [← hD₂'] at hfinS hrankS
-
-      have := hfin'; have := hfinS
-      obtain ⟨hfin, hrank⟩ := Submodule.finrank_quotient_chain
-        (A := adeleBdd D₁) (B := adeleBdd D₂') (C := adeleBdd D₂)
-        (adeleBdd_mono h12') (adeleBdd_mono h2'2)
-      refine ⟨hfin, ?_⟩
-      rw [hrank, hrankS]
-      push_cast
-      linarith [hrank', hdegD₂']
-
-theorem module_finite_adeleBdd_quotient [IsCurveOver K F] {D₁ D₂ : Divisor K F} (hD : D₁ ≤ D₂) :
-    Module.Finite K (adeleBdd D₂ ⧸ (adeleBdd D₁).comap (adeleBdd D₂).subtype) :=
-  (finrank_adeleBdd_quotient hD).1
-
-theorem finrank_adeleBdd_quotient_eq [IsCurveOver K F] {D₁ D₂ : Divisor K F} (hD : D₁ ≤ D₂) :
-    (finrank K (adeleBdd D₂ ⧸ (adeleBdd D₁).comap (adeleBdd D₂).subtype) : ℤ)
-      = Divisor.degree D₂ - Divisor.degree D₁ :=
-  (finrank_adeleBdd_quotient hD).2
-
-def lSpaceQuotientToAdeleBddQuotient {D₁ D₂ : Divisor K F} (_hD : D₁ ≤ D₂) :
-    (LSpace D₂ ⧸ (LSpace D₁).comap (LSpace D₂).subtype)
-      →ₗ[K] (adeleBdd D₂ ⧸ (adeleBdd D₁).comap (adeleBdd D₂).subtype) :=
-  Submodule.mapQ _ _
-    ((diagonalHom K F).restrict
-      (p := (LSpace D₂ : Submodule K F)) (q := (adeleBdd D₂ : Submodule K _))
-      (fun f hf => diagonal_mem_adeleBdd_iff.mpr hf))
-    (fun f hf => by
-      simp only [Submodule.mem_comap, Submodule.coe_subtype] at hf ⊢
-      exact diagonal_mem_adeleBdd_iff.mpr hf)
-
-theorem lSpaceQuotientToAdeleBddQuotient_injective {D₁ D₂ : Divisor K F} (hD : D₁ ≤ D₂) :
-    Function.Injective (lSpaceQuotientToAdeleBddQuotient hD) := by
-  rw [injective_iff_map_eq_zero]
-  intro x hx
-  obtain ⟨f, rfl⟩ := Submodule.Quotient.mk_surjective _ x
-  rw [Submodule.Quotient.mk_eq_zero, Submodule.mem_comap, Submodule.coe_subtype]
-
-  rw [show (lSpaceQuotientToAdeleBddQuotient hD) (Submodule.Quotient.mk f)
-        = Submodule.Quotient.mk ((diagonalHom K F).restrict
-            (fun g hg => diagonal_mem_adeleBdd_iff.mpr hg) f) from rfl,
-    Submodule.Quotient.mk_eq_zero, Submodule.mem_comap, Submodule.coe_subtype] at hx
-  exact diagonal_mem_adeleBdd_iff.mp hx
-
 set_option maxHeartbeats 1600000 in
 
 theorem ell_sub_ell_le_degree_sub_degree [IsCurveOver K F] {D₁ D₂ : Divisor K F} (hD : D₁ ≤ D₂)
     [FiniteDimensional K (LSpace D₂)] :
-    (ell D₂ : ℤ) - (ell D₁ : ℤ) ≤ Divisor.degree D₂ - Divisor.degree D₁ := by
-  have := module_finite_adeleBdd_quotient hD
-
-  have hℓ₁ : ell D₁ = finrank K ((LSpace D₁).comap (LSpace D₂).subtype) :=
-    (LinearEquiv.finrank_eq (Submodule.comapSubtypeEquivOfLe (lSpace_mono hD))).symm
-  have hL : ell D₂
-      = finrank K (LSpace D₂ ⧸ (LSpace D₁).comap (LSpace D₂).subtype) + ell D₁ := by
-    rw [hℓ₁]; exact (Submodule.finrank_quotient_add_finrank _).symm
-
-  have hemb : finrank K (LSpace D₂ ⧸ (LSpace D₁).comap (LSpace D₂).subtype)
-      ≤ finrank K (adeleBdd D₂ ⧸ (adeleBdd D₁).comap (adeleBdd D₂).subtype) :=
-    LinearMap.finrank_le_finrank_of_injective (lSpaceQuotientToAdeleBddQuotient_injective hD)
-  have hloc := finrank_adeleBdd_quotient_eq hD
-  have : (ell D₂ : ℤ) - (ell D₁ : ℤ)
-      = (finrank K (LSpace D₂ ⧸ (LSpace D₁).comap (LSpace D₂).subtype) : ℤ) := by
-    rw [hL]; push_cast; ring
-  rw [this, ← hloc]
-  exact_mod_cast hemb
+    (ell D₂ : ℤ) - (ell D₁ : ℤ) ≤ Divisor.degree D₂ - Divisor.degree D₁ :=
+  _root_.FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.ell_sub_ell_le_degree_sub_degree hD
 
 end AlgebraicCurve
 
@@ -537,23 +140,8 @@ variable [IsCurveOver K F] [Nonempty (Place K F)]
 omit [Nonempty (Place K F)] in
 
 theorem finiteDimensional_lSpace [hL0 : FiniteDimensional K (LSpace (0 : Divisor K F))]
-    (D : Divisor K F) : FiniteDimensional K (LSpace D) := by
-
-  have h0D : (0 : Divisor K F) ≤ D ⊔ 0 := le_sup_right
-  have hDD : D ≤ D ⊔ 0 := le_sup_left
-  suffices h : FiniteDimensional K (LSpace (D ⊔ 0)) by
-    exact Module.Finite.of_injective (Submodule.inclusion (lSpace_mono hDD))
-      (Submodule.inclusion_injective _)
-
-  have := module_finite_adeleBdd_quotient (K := K) h0D
-  have hfinQ : FiniteDimensional K
-      (LSpace (D ⊔ 0) ⧸ (LSpace (0 : Divisor K F)).comap (LSpace (D ⊔ 0)).subtype) :=
-    Module.Finite.of_injective _ (lSpaceQuotientToAdeleBddQuotient_injective h0D)
-  have : FiniteDimensional K
-      ((LSpace (0 : Divisor K F)).comap (LSpace (D ⊔ 0)).subtype : Submodule K _) :=
-    Module.Finite.equiv (Submodule.comapSubtypeEquivOfLe (lSpace_mono h0D)).symm
-  exact Module.Finite.of_submodule_quotient
-    ((LSpace (0 : Divisor K F)).comap (LSpace (D ⊔ 0)).subtype)
+    (D : Divisor K F) : FiniteDimensional K (LSpace D) :=
+  _root_.FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.finiteDimensional_lSpace D
 
 end FiniteLSpace
 
@@ -622,31 +210,6 @@ p2m_open "AlgebraicCurve~Place.ord_nonneg_of_mem~Place.mem_of_ord_nonneg~Place.m
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-theorem exists_riemannGenusReachedAt_of_bounded
-    [IsCurveOver K F] [FiniteDimensional K (LSpace (0 : Divisor K F))]
-    (hbdd : RiemannGenusBounded K F) :
-    ∃ (γ : ℤ) (D₀ : Divisor K F), RiemannGenusReachedAt γ D₀ := by
-  obtain ⟨γ, hγ⟩ := hbdd
-
-  obtain ⟨M, ⟨D₀, hD₀⟩, hMmax⟩ :=
-    Int.exists_greatest_of_bdd
-      (P := fun n => ∃ D : Divisor K F, Divisor.degree D - ell D = n)
-      ⟨γ, fun n ⟨D, hD⟩ => hD ▸ hγ D⟩
-      ⟨Divisor.degree (0 : Divisor K F) - ell (0 : Divisor K F), 0, rfl⟩
-  refine ⟨M + 1, D₀, ?_, ?_, ?_⟩
-  · exact finiteDimensional_lSpace D₀
-  · rw [hD₀]; ring
-  · intro D
-    have := hMmax (Divisor.degree D - ell D) ⟨D, rfl⟩
-    linarith
-
-theorem stichtenothGenusExists_of_bounded
-    [IsCurveOver K F] [Nonempty (Place K F)]
-    [FiniteDimensional K (LSpace (0 : Divisor K F))]
-    (hbdd : RiemannGenusBounded K F) :
-    StichtenothGenusExists K F :=
-  ⟨‹_›, ‹_›, exists_riemannGenusReachedAt_of_bounded hbdd⟩
-
 end AlgebraicCurve
 
 end
@@ -663,33 +226,13 @@ p2m_open "AlgebraicCurve~Place.ord_nonneg_of_mem~Place.mem_of_ord_nonneg~Place.m
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-theorem mul_mem_lSpace_add {D E : Divisor K F} {f g : F}
-    (hf : f ∈ LSpace D) (hg : g ∈ LSpace E) :
-    f * g ∈ LSpace (D + E) := by
-  rcases eq_or_ne f 0 with rfl | hf0
-  · rw [zero_mul]; exact (LSpace _).zero_mem
-  rcases eq_or_ne g 0 with rfl | hg0
-  · rw [mul_zero]; exact (LSpace _).zero_mem
-  rw [mem_lSpace_iff_ord]
-  refine Or.inr fun v => ?_
-  rw [Finsupp.add_apply, neg_add, v.ord_mul hf0 hg0]
-  exact add_le_add ((mem_lSpace_iff_ord.mp hf).resolve_left hf0 v)
-    ((mem_lSpace_iff_ord.mp hg).resolve_left hg0 v)
-
-theorem pow_mem_lSpace_nsmul {B : Divisor K F} {f : F} (hf : f ∈ LSpace B) (j : ℕ) :
-    f ^ j ∈ LSpace (j • B) := by
-  induction j with
-  | zero => simpa using one_mem_lSpace_zero (K := K) (F := F)
-  | succ j ih =>
-    rw [pow_succ, succ_nsmul]
-    exact mul_mem_lSpace_add ih hf
-
 namespace PoleDivisorPackage
 p2m_export "AlgebraicCurve.PoleDivisorPackage" "degB_eq u B divisor_effective n lin_indep mk c x hn_pos hu_mem mk.injEq hx_mem"
 p2m_open "AlgebraicCurve.PoleDivisorPackage"
 
 variable (P : PoleDivisorPackage K F)
 
+open FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve (mul_mem_lSpace_add pow_mem_lSpace_nsmul)
 private theorem _root_.AlgebraicCurve.PoleDivisorPackage.pow_mul_u_mem_lSpace (j : ℕ) (i : Fin P.n) :
     P.x ^ j * P.u i ∈ LSpace ((j + P.c) • P.B) := by
   rw [add_nsmul]
@@ -780,6 +323,8 @@ private theorem _root_.AlgebraicCurve.PoleDivisorPackage.ell_nsmul_sub_pos [IsCu
 end PoleDivisorPackage
 p2m_export "AlgebraicCurve" "PoleDivisorPackage.ell_nsmul_sub_pos"
 namespace PoleDivisorPackage
+open FermatProofs.S_AlgebraicCurve_Divisor_degree_eq_sum_support.AlgebraicCurve (Divisor.degree_nonneg_of_nonneg)
+open FermatProofs.S_AlgebraicCurve_adeleSpace_eq_of_genusReached.AlgebraicCurve (lSpaceShiftEquiv)
 p2m_open_scoped "AlgebraicCurve.PoleDivisorPackage" in
 set_option maxHeartbeats 1600000 in
 
@@ -843,6 +388,7 @@ theorem riemannGenusBounded_of_poleDivisorPackage [IsCurveOver K F] [Nonempty (P
     RiemannGenusBounded K F :=
   ⟨(P.n : ℤ) * (P.c - 1), P.degree_sub_ell_le⟩
 
+open FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve (stichtenothGenusExists_of_bounded)
 theorem stichtenothGenusExists_of_poleDivisorPackage [IsCurveOver K F] [Nonempty (Place K F)]
     [FiniteDimensional K (LSpace (0 : Divisor K F))]
     (P : PoleDivisorPackage K F) :
@@ -863,10 +409,8 @@ namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Place.coe_algebraMap Place.ord_zero Divisor Divisor.degree Divisor.degree_single HasPrincipalDivisors Place.ofHeightOneSpectrum HasPrincipalDivisors.exists_divisor Place.algebraMap_mem' Place.ord_restrict Place.deg_restrict_mul_inertiaDeg Place.mem_fiber Divisor.pullback Divisor.pullback_apply Divisor.degree_pullback SumRamificationInertia IsCurveOver IsCurveOver.finite_residueField LSpace ell mem_lSpace_iff_ord lSpace_mono one_mem_lSpace_zero ConstantsAreBase ell_zero_eq_one_of_constantsAreBase adeleBdd mem_adeleBdd adeleBdd_mono diagonalHom diagonal_mem_adeleBdd_iff adeleSpace adeleBdd_le_adeleSpace diagonal_mem_adeleSpace globalSub diagonal_mem_globalSub map_diagonal_lSpace indexOfSpecialty adeleBddPrincipal indexOfSpecialty_eq omegaSpace omegaSpace_antitone omegaSpaceEquivIndexDual finrank_omegaSpace_eq_indexOfSpecialty weilDifferentialModule omegaSpace_le_weilDifferentialModule mem_weilDifferentialModule_iff mulAdele_apply adeleSpaceMul adeleSpaceMul_coe weilSmul weilSmul_apply weilSmul_one weilSmul_mul weilSmul_injective weilSmul_mem_omegaSpace_add residuePairing residuePairing_apply_coe WeilDifferentialRankOne RiemannGenusReachedAt RiemannGenusReached StichtenothGenusExists RiemannGenusBounded PoleDivisorPackage HasPoleDivisorPackage TranscendenceTower TranscendenceTower.xF TranscendenceTower.poleDivisor IntegralBasisInLSpace HasIntegralBasisInLSpace HasIntegralBasisRegularOutside HasRegularFractionSubring TranscendenceTower.powers_linearIndependent Place.sum_ramificationIndex_mul_inertiaDeg RationalFunctionField.ord_placeInfty Place.exists_restrict_eq"
 p2m_open "AlgebraicCurve~Place.ord_nonneg_of_mem~Place.mem_of_ord_nonneg~Place.mem_iff_ord_nonneg"
 
-scoped instance sumRamificationInertia_of_isSeparable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
-    [Algebra F F'] [IsScalarTower K F F'] [FiniteDimensional F F'] [Algebra.IsSeparable F F']
-    [HasPrincipalDivisors K F'] : SumRamificationInertia K F F' :=
-  ⟨fun v => Place.sum_ramificationIndex_mul_inertiaDeg v⟩
+attribute [local instance] FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.instSumRamificationInertia
+
 end AlgebraicCurve
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_RationalFunctionField_stichtenothGenusExists.AlgebraicCurve"
 
@@ -927,6 +471,7 @@ private theorem _root_.AlgebraicCurve.TranscendenceTower.coordinate_mem_lSpace_p
 
 p2m_export "AlgebraicCurve.TranscendenceTower" "coordinate_mem_lSpace_poleDivisor"
 
+attribute [local instance] FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.instSumRamificationInertia
 private theorem _root_.AlgebraicCurve.TranscendenceTower.degree_poleDivisor_eq_finrank :
     Divisor.degree T.poleDivisor = (Module.finrank E F : ℤ) := by
   rw [poleDivisor, Divisor.degree_pullback, Divisor.degree_single, T.hvdeg]
@@ -1006,18 +551,7 @@ theorem hasIntegralBasisInLSpace_of_regularOutside (T : TranscendenceTower K E F
   obtain ⟨u, family_linearIndependent, hreg⟩ := h
   exact ⟨IntegralBasisInLSpace.ofRegularOutside T u family_linearIndependent hreg⟩
 
-omit [FiniteDimensional E F] [Algebra.IsSeparable E F] [HasPrincipalDivisors K F] in
-
-theorem linearIndependent_pow_mul {x : E} {n : ℕ} {u : Fin n → F}
-    (hx : LinearIndependent K (fun j : ℕ => x ^ j)) (hu : LinearIndependent E u) :
-    LinearIndependent K (fun p : ℕ × Fin n => (algebraMap E F x) ^ p.1 * u p.2) := by
-  have heq : (fun p : ℕ × Fin n => (algebraMap E F x) ^ p.1 * u p.2)
-      = (fun p : ℕ × Fin n => (x ^ p.1) • u p.2) := by
-    funext p
-    rw [Algebra.smul_def, map_pow]
-  rw [heq]
-  exact linearIndependent_smul (R := K) (S := E) (A := F) hx hu
-
+open FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve (linearIndependent_pow_mul)
 p2m_open_scoped "AlgebraicCurve.PoleDivisorPackage" in
 
 def PoleDivisorPackage.ofTranscendenceTower (T : TranscendenceTower K E F)
@@ -1081,22 +615,6 @@ p2m_open "AlgebraicCurve.Place~ord_nonneg_of_mem~mem_of_ord_nonneg~mem_iff_ord_n
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (w : Place K F)
 
-private theorem _root_.AlgebraicCurve.Place.mem_of_isIntegral {f : F} (hf : IsIntegral w.toValuationSubring f) :
-    f ∈ w.toValuationSubring := by
-  obtain ⟨y, hy⟩ := IsIntegrallyClosed.isIntegral_iff.mp hf
-  exact hy ▸ y.2
-
-p2m_export "AlgebraicCurve.Place" "mem_of_isIntegral"
-
-private theorem _root_.AlgebraicCurve.Place.mem_of_isIntegral_of_algebraMap_mem {A : Type*} [CommRing A] [Algebra A F]
-    (hA : ∀ a : A, algebraMap A F a ∈ w.toValuationSubring)
-    {f : F} (hf : IsIntegral A f) : f ∈ w.toValuationSubring := by
-
-  let : Algebra A w.toValuationSubring :=
-    ((algebraMap A F).codRestrict w.toValuationSubring.toSubring hA).toAlgebra
-  have : IsScalarTower A w.toValuationSubring F :=
-    IsScalarTower.of_algebraMap_eq fun a => rfl
-  exact w.mem_of_isIntegral hf.tower_top
 
 p2m_export "AlgebraicCurve.Place" "mem_of_isIntegral_of_algebraMap_mem"
 
@@ -1111,28 +629,9 @@ variable {A : Type*} [CommRing A] [Algebra A E] [Algebra A F] [IsScalarTower A E
 
 namespace Place p2m_export "AlgebraicCurve.Place" "ext coe_algebraMap ResidueField deg adicValuation adicValuation_coe_eq_one_iff ord ord_zero ord_mul ord_inv ord_coe_unit ord_coe_irreducible ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow ofHeightOneSpectrum mk.injEq algebraMap_mem' toValuationSubring mk ramificationIndex ramificationIndex_pos restrict mem_restrict_iff ord_restrict deg_restrict_mul_inertiaDeg fiber mem_fiber adicValuation_eq_exp_neg_ord sum_ramificationIndex_mul_inertiaDeg exists_restrict_eq" end Place
 namespace Place
-p2m_open_scoped "AlgebraicCurve.Place" in
-
-private theorem _root_.AlgebraicCurve.Place.mem_of_isIntegral_of_restrict [Algebra.IsIntegral E F] (w : Place K F)
-    {u : Place K E} (hw : w.restrict E = u)
-    (hA : ∀ a : A, algebraMap A E a ∈ u.toValuationSubring)
-    {f : F} (hf : IsIntegral A f) : f ∈ w.toValuationSubring := by
-
-  refine w.mem_of_isIntegral_of_algebraMap_mem (fun a => ?_) hf
-  rw [IsScalarTower.algebraMap_apply A E F, ← w.mem_restrict_iff, hw]
-  exact hA a
-
 end Place
 p2m_export "AlgebraicCurve" "Place.mem_of_isIntegral_of_restrict"
 namespace Place
-p2m_open_scoped "AlgebraicCurve.Place" in
-
-private theorem _root_.AlgebraicCurve.Place.ord_nonneg_of_isIntegral_of_restrict [Algebra.IsIntegral E F] (w : Place K F)
-    {u : Place K E} (hw : w.restrict E = u)
-    (hA : ∀ a : A, algebraMap A E a ∈ u.toValuationSubring)
-    {f : F} (hf : IsIntegral A f) : 0 ≤ w.ord f :=
-  w.ord_nonneg_of_mem (w.mem_of_isIntegral_of_restrict hw hA hf)
-
 end Place
 p2m_export "AlgebraicCurve" "Place.ord_nonneg_of_isIntegral_of_restrict"
 namespace TranscendenceTower p2m_export "AlgebraicCurve.TranscendenceTower" "xF poleDivisor RegularOutside powers_linearIndependent hxreg v mk.injEq mk hvdeg x hxv" end TranscendenceTower
@@ -1156,13 +655,7 @@ variable {K E F : Type*} [Field K] [Field E] [Field F]
   [Algebra K E] [Algebra K F] [Algebra E F] [IsScalarTower K E F]
 variable [FiniteDimensional E F] [Algebra.IsSeparable E F] [HasPrincipalDivisors K F]
 
-omit [FiniteDimensional E F] [Algebra.IsSeparable E F] in
-
-theorem linearIndependent_reindex_basis {s : Finset F} (b : Basis s E F) :
-    LinearIndependent E (fun i : Fin (Module.finrank E F) =>
-      b ((Fintype.equivFinOfCardEq (Module.finrank_eq_card_basis b).symm).symm i)) :=
-  b.linearIndependent.comp _ (Equiv.injective _)
-
+open FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve (linearIndependent_reindex_basis)
 omit [HasPrincipalDivisors K F] in
 
 theorem hasIntegralBasisRegularOutside_of_isFractionRing
@@ -1262,28 +755,6 @@ namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Place.coe_algebraMap Place.ord_zero Divisor Divisor.degree Divisor.degree_single HasPrincipalDivisors Place.ofHeightOneSpectrum HasPrincipalDivisors.exists_divisor Place.algebraMap_mem' Place.ord_restrict Place.deg_restrict_mul_inertiaDeg Place.mem_fiber Divisor.pullback Divisor.pullback_apply Divisor.degree_pullback SumRamificationInertia IsCurveOver IsCurveOver.finite_residueField LSpace ell mem_lSpace_iff_ord lSpace_mono one_mem_lSpace_zero ConstantsAreBase ell_zero_eq_one_of_constantsAreBase adeleBdd mem_adeleBdd adeleBdd_mono diagonalHom diagonal_mem_adeleBdd_iff adeleSpace adeleBdd_le_adeleSpace diagonal_mem_adeleSpace globalSub diagonal_mem_globalSub map_diagonal_lSpace indexOfSpecialty adeleBddPrincipal indexOfSpecialty_eq omegaSpace omegaSpace_antitone omegaSpaceEquivIndexDual finrank_omegaSpace_eq_indexOfSpecialty weilDifferentialModule omegaSpace_le_weilDifferentialModule mem_weilDifferentialModule_iff mulAdele_apply adeleSpaceMul adeleSpaceMul_coe weilSmul weilSmul_apply weilSmul_one weilSmul_mul weilSmul_injective weilSmul_mem_omegaSpace_add residuePairing residuePairing_apply_coe WeilDifferentialRankOne RiemannGenusReachedAt RiemannGenusReached StichtenothGenusExists RiemannGenusBounded PoleDivisorPackage HasPoleDivisorPackage TranscendenceTower TranscendenceTower.xF TranscendenceTower.poleDivisor IntegralBasisInLSpace HasIntegralBasisInLSpace HasIntegralBasisRegularOutside HasRegularFractionSubring TranscendenceTower.powers_linearIndependent Place.sum_ramificationIndex_mul_inertiaDeg RationalFunctionField.ord_placeInfty Place.exists_restrict_eq"
 p2m_open "AlgebraicCurve~Place.ord_nonneg_of_mem~Place.mem_of_ord_nonneg~Place.mem_iff_ord_nonneg"
 
-section Transcendental
-
-variable {K A : Type*} [CommRing K] [CommRing A] [Algebra K A]
-
-theorem linearIndependent_pow_of_transcendental {x : A} (hx : Transcendental K x) :
-    LinearIndependent K (fun j : ℕ => x ^ j) := by
-  have hinj : Function.Injective (Polynomial.aeval x : K[X] →ₐ[K] A) :=
-    transcendental_iff_injective.mp hx
-
-  have hXj : LinearIndependent K (fun j : ℕ => (X : K[X]) ^ j) := by
-    have hb := (Polynomial.basisMonomials K).linearIndependent
-    simp only [Polynomial.coe_basisMonomials] at hb
-    convert hb using 2 with j
-    exact (Polynomial.monomial_one_right_eq_X_pow j).symm
-  have heq : (fun j : ℕ => x ^ j)
-      = (fun j : ℕ => (Polynomial.aeval x : K[X] →ₐ[K] A) (X ^ j)) := by
-    funext j; simp
-  rw [heq]
-  exact hXj.map' (Polynomial.aeval x).toLinearMap
-    (LinearMap.ker_eq_bot_of_injective hinj)
-
-end Transcendental
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_RationalFunctionField_stichtenothGenusExists.AlgebraicCurve"
 
 namespace RationalFunctionField
@@ -1297,10 +768,8 @@ theorem ord_placeInfty_X : (placeInfty K).ord (RatFunc.X : RatFunc K) = -1 := by
 
 theorem algebraMap_polynomial_mem_of_ne_placeInfty
     {u : Place K (RatFunc K)} (hu : u ≠ placeInfty K) (q : K[X]) :
-    algebraMap K[X] (RatFunc K) q ∈ u.toValuationSubring := by
-  rcases eq_ofHeightOneSpectrum_or_eq_placeInfty u with ⟨w, hw⟩ | hw
-  · subst hw; exact algebraMap_mem_ofHeightOneSpectrum K w q
-  · exact absurd hw hu
+    algebraMap K[X] (RatFunc K) q ∈ u.toValuationSubring :=
+  _root_.FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField.algebraMap_polynomial_mem_of_ne_placeInfty K hu q
 
 theorem ord_X_nonneg_of_ne_placeInfty
     {u : Place K (RatFunc K)} (hu : u ≠ placeInfty K) :
@@ -1311,6 +780,7 @@ theorem ord_X_nonneg_of_ne_placeInfty
 variable (F : Type*) [Field F] [Algebra K F] [Algebra (RatFunc K) F]
   [IsScalarTower K (RatFunc K) F]
 
+open FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve (linearIndependent_pow_of_transcendental)
 def transcendenceTower : TranscendenceTower K (RatFunc K) F where
   x := RatFunc.X
   powers_linearIndependent := linearIndependent_pow_of_transcendental RatFunc.transcendental_X
@@ -1325,44 +795,12 @@ theorem transcendenceTower_x : (transcendenceTower K F).x = RatFunc.X := rfl
 @[scoped simp]
 theorem transcendenceTower_v : (transcendenceTower K F).v = placeInfty K := rfl
 
-omit [DecidableEq (RatFunc K)] in
-
-theorem aeval_X_eq_algebraMap (q : K[X]) :
-    (Polynomial.aeval (R := K) (RatFunc.X : RatFunc K)) q
-      = algebraMap K[X] (RatFunc K) q := by
-  have hext : (Polynomial.aeval (R := K) (RatFunc.X : RatFunc K))
-      = IsScalarTower.toAlgHom K K[X] (RatFunc K) :=
-    Polynomial.algHom_ext (by simp [RatFunc.algebraMap_X])
-  rw [hext]; rfl
-
-omit [DecidableEq (RatFunc K)] in
-
-theorem algebraMap_polynomial_mem_adjoin_X (q : K[X]) :
-    algebraMap K[X] (RatFunc K) q ∈ Algebra.adjoin K {(RatFunc.X : RatFunc K)} := by
-  rw [Algebra.adjoin_singleton_eq_range_aeval]
-  exact ⟨q, aeval_X_eq_algebraMap K q⟩
-
-omit [DecidableEq (RatFunc K)] in
-
-theorem isFractionRing_adjoin_X :
-    IsFractionRing (Algebra.adjoin K {(RatFunc.X : RatFunc K)}) (RatFunc K) := by
-  refine IsFractionRing.of_field _ _ fun z => ?_
-  refine ⟨⟨algebraMap K[X] (RatFunc K) z.num, algebraMap_polynomial_mem_adjoin_X K z.num⟩,
-    ⟨algebraMap K[X] (RatFunc K) z.denom, algebraMap_polynomial_mem_adjoin_X K z.denom⟩, ?_⟩
-  show z = algebraMap K[X] (RatFunc K) z.num / algebraMap K[X] (RatFunc K) z.denom
-  exact z.num_div_denom.symm
-
 variable [FiniteDimensional (RatFunc K) F] [Algebra.IsSeparable (RatFunc K) F]
 
 variable [HasPrincipalDivisors K F]
 
 variable [IsCurveOver K F] [Nonempty (Place K F)]
   [FiniteDimensional K (LSpace (0 : Divisor K F))]
-
-theorem stichtenothGenusExists_of_ratFunc_tower :
-    StichtenothGenusExists K F :=
-  stichtenothGenusExists_of_adjoin_x_isFractionRing
-    (transcendenceTower K F) (isFractionRing_adjoin_X K)
 
 end RationalFunctionField
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_RationalFunctionField_stichtenothGenusExists.AlgebraicCurve FermatProofs.S_AlgebraicCurve_RationalFunctionField_stichtenothGenusExists.AlgebraicCurve.RationalFunctionField"
@@ -1393,40 +831,10 @@ variable (K : Type*) [Field K] [DecidableEq (RatFunc K)]
 variable (F : Type*) [Field F] [Algebra K F] [Algebra (RatFunc K) F]
   [IsScalarTower K (RatFunc K) F]
 
-section LyingOver
-
-variable [FiniteDimensional (RatFunc K) F] [Algebra.IsSeparable (RatFunc K) F]
-
-omit [DecidableEq (RatFunc K)] in
-omit [DecidableEq (RatFunc K)] in
-
-private theorem _root_.AlgebraicCurve.RationalFunctionField.exists_restrict_eq (v : Place K (RatFunc K)) :
-    ∃ w : Place K F, w.restrict (RatFunc K) = v :=
-  Place.exists_restrict_eq v
-
-p2m_export "AlgebraicCurve.RationalFunctionField" "exists_restrict_eq"
-
-theorem nonempty_place_of_ratFunc_tower : Nonempty (Place K F) :=
-  (exists_restrict_eq K F (placeInfty K)).nonempty
-
-end LyingOver
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_RationalFunctionField_stichtenothGenusExists.AlgebraicCurve FermatProofs.S_AlgebraicCurve_RationalFunctionField_stichtenothGenusExists.AlgebraicCurve.RationalFunctionField"
-
-omit [DecidableEq (RatFunc K)] [Algebra (RatFunc K) F] [IsScalarTower K (RatFunc K) F] in
-
-theorem finiteDimensional_lSpace_zero_of_constantsAreBase (hC : ConstantsAreBase K F) :
-    FiniteDimensional K (LSpace (0 : Divisor K F)) := by
-  rw [show LSpace (0 : Divisor K F) = LinearMap.range (Algebra.linearMap K F) from hC]
-  exact LinearMap.finiteDimensional_range _
 
 variable [FiniteDimensional (RatFunc K) F] [Algebra.IsSeparable (RatFunc K) F]
 variable [IsCurveOver K F]
-
-theorem stichtenothGenusExists_of_constantsAreBase (hC : ConstantsAreBase K F) :
-    StichtenothGenusExists K F :=
-  haveI := nonempty_place_of_ratFunc_tower K F
-  haveI := finiteDimensional_lSpace_zero_of_constantsAreBase K F hC
-  stichtenothGenusExists_of_ratFunc_tower K F
 
 end RationalFunctionField
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_RationalFunctionField_stichtenothGenusExists.AlgebraicCurve FermatProofs.S_AlgebraicCurve_RationalFunctionField_stichtenothGenusExists.AlgebraicCurve.RationalFunctionField"
@@ -1440,9 +848,9 @@ end
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_RationalFunctionField_stichtenothGenusExists.AlgebraicCurve FermatProofs.S_AlgebraicCurve_RationalFunctionField_stichtenothGenusExists.AlgebraicCurve.RationalFunctionField"
 
 p2m_open "AlgebraicCurve~Place.ord_nonneg_of_mem~Place.mem_of_ord_nonneg~Place.mem_iff_ord_nonneg" in open _root_.FermatProofs.S_AlgebraicCurve_RationalFunctionField_stichtenothGenusExists.AlgebraicCurve Polynomial in
-theorem solution (K : Type*) [Field K] [DecidableEq (RatFunc K)] (F : Type*) [Field F] [Algebra K F] [Algebra (RatFunc K) F] [IsScalarTower K (RatFunc K) F] [FiniteDimensional (RatFunc K) F] [Algebra.IsSeparable (RatFunc K) F] [IsCurveOver K F] (hC : ConstantsAreBase K F) :
+theorem _root_.AlgebraicCurve.RationalFunctionField.stichtenothGenusExists (K : Type*) [Field K] [DecidableEq (RatFunc K)] (F : Type*) [Field F] [Algebra K F] [Algebra (RatFunc K) F] [IsScalarTower K (RatFunc K) F] [FiniteDimensional (RatFunc K) F] [Algebra.IsSeparable (RatFunc K) F] [IsCurveOver K F] (hC : ConstantsAreBase K F) :
     StichtenothGenusExists K F :=
-  AlgebraicCurve.RationalFunctionField.stichtenothGenusExists_of_constantsAreBase (K := K) (F := F) (hC := hC)
+  FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField.stichtenothGenusExists (K := K) (F := F) (hC := hC)
 end S_AlgebraicCurve_RationalFunctionField_stichtenothGenusExists
 end FermatProofs
 end
@@ -1452,7 +860,5 @@ attribute [-simp] AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCu
 attribute [-simp] ModularCurve.qExpandₐ_apply ModularCurve.qExpand_single ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.coeff_jQExpansion_neg_one ModularCurve.constantCoeff_jNumeratorSeriesRat ModularCurve.laurentMap_coeff ModularCurve.coe_mTorsionGaloisRep_apply FreyPackage.mk.sizeOf_spec FreyPackage.mk.injEq WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply AlgebraicCurve.Place.evalAt_one AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal
 
 namespace AlgebraicCurve
-theorem RationalFunctionField.stichtenothGenusExists (K : Type*) [Field K] [DecidableEq (RatFunc K)] (F : Type*) [Field F] [Algebra K F] [Algebra (RatFunc K) F] [IsScalarTower K (RatFunc K) F] [FiniteDimensional (RatFunc K) F] [Algebra.IsSeparable (RatFunc K) F] [IsCurveOver K F] (hC : ConstantsAreBase K F) :
-    StichtenothGenusExists K F := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_RationalFunctionField_stichtenothGenusExists.solution
 end AlgebraicCurve
 end

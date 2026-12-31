@@ -2,6 +2,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpac
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.FormsToTwistSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.TwistModuleFinitelyGenerated
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpaceCech.CohomologyOfSaturatedMap
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpaceCech.SerreVanishingSaturated
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpaceCech.TwistCohomologyFinite
 section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_twistObj_top_forall_res_eq_of_mem_H0_twist
 
@@ -72,7 +74,7 @@ end TwistSectionGluing
 
 open TwistSectionGluing in
 set_option maxHeartbeats 3200000 in
-theorem solution
+theorem _root_.AlgebraicGeometry.ProjSpace.exists_twistObj_top_forall_res_eq_of_mem_H0_twist
     {A : Type u} [CommRing A] {n : ℕ} {Z : Scheme.{u}}
     (φ : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A)) [IsAffineHom φ] (m : ℕ)
     (c : (ProjSpace.twist (φ ≫ ProjSpace.π A n) φ m).cochain (ProjSpace.stdCoverPullback φ) 0)
@@ -196,25 +198,6 @@ end FermatProofs
 end
 section
 
-set_option autoImplicit false
-
-universe u
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MvPolynomial TensorProduct
-
-attribute [local instance] MvPolynomial.gradedAlgebra
-
-theorem AlgebraicGeometry.ProjSpace.exists_twistObj_top_forall_res_eq_of_mem_H0_twist
-    {A : Type u} [CommRing A] {n : ℕ} {Z : Scheme.{u}}
-    (φ : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A)) [IsAffineHom φ] (m : ℕ)
-    (c : (ProjSpace.twist (φ ≫ ProjSpace.π A n) φ m).cochain (ProjSpace.stdCoverPullback φ) 0)
-    (hc : c ∈ (ProjSpace.twist (φ ≫ ProjSpace.π A n) φ m).H0 (ProjSpace.stdCoverPullback φ)) :
-    ∃ g : ProjSpace.twistObj (φ ≫ ProjSpace.π A n) φ m ⊤,
-      ∀ s : (ProjSpace.stdCoverPullback φ).Idx 0,
-        (ProjSpace.twist (φ ≫ ProjSpace.π A n) φ m).res (le_top : (ProjSpace.stdCoverPullback φ).inter s ≤ ⊤) g = c s := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_twistObj_top_forall_res_eq_of_mem_H0_twist.solution
-end
-section
-
 namespace FermatProofs.S_ProjSpaceCech_GradedModule_Presentation_forall_H_zero_shift_eq_sec_mk_of_subsingleton_H_one
 
 set_option autoImplicit false
@@ -226,13 +209,6 @@ namespace SESBody
 open ProjSpaceCech ProjSpaceCech.GradedModule
 
 variable {R : Type u} [CommRing R] {n : ℕ}
-
-theorem secMap_mk {D₁ D₂ : GradedModule R n} (φ : GradedModule.Hom D₁ D₂) (I : Finset (Fin (n + 1))) (x : GradedModule.Frac D₁ I) :
-    GradedModule.Hom.secMap φ I (GradedModule.sec.mk D₁ I x) =
-      GradedModule.sec.mk D₂ I ⟨x.denExp, x.hden, φ.toLinearMap x.num, φ.mem_grade _ _ x.hnum⟩ := rfl
-
-theorem cochainMap_apply {D₁ D₂ : GradedModule R n} (φ : GradedModule.Hom D₁ D₂) (i : ℕ) (f : GradedModule.cochain D₁ i) (s : Idx n i) :
-    GradedModule.Hom.cochainMap φ i f s = GradedModule.Hom.secMap φ (Idx.img n s) (f s) := rfl
 
 variable {D : GradedModule R n} (σ : GradedModule.Presentation D) (d : ℤ)
 
@@ -269,7 +245,7 @@ theorem exists_secMap_kerIncl_eq_of_secMap_eq_zero (I : Finset (Fin (n + 1)))
       rw [← this]; exact h1
     refine ⟨GradedModule.sec.mk _ I ⟨a + (c + 0), GradedModule.Frac.supp_add I ha (GradedModule.Frac.supp_add I hc (fun _ _ => rfl)),
       GradedModule.monMul σ.F (c + 0) m, ⟨hgr, hzero⟩⟩, ?_⟩
-    rw [secMap_mk]
+    rw [FermatProofs.S_ProjSpaceCech_GradedModule_Hom_secMap_injective.ProjSpaceCech.GradedModule.Hom.secMap_mk]
     refine (GradedModule.sec_mk_eq _ I).2 ⟨0, fun _ _ => rfl, ?_⟩
     show GradedModule.monMul σ.F (0 + a) (GradedModule.monMul σ.F (c + 0) m) = GradedModule.monMul σ.F (0 + (a + (c + 0))) m
     rw [← GradedModule.monMul_add_apply]
@@ -281,7 +257,7 @@ theorem secMap_secMap_kerIncl (I : Finset (Fin (n + 1))) (z : GradedModule.sec (
   | h z =>
     obtain ⟨a, ha, k, hk⟩ := z
     show GradedModule.Hom.secMap (σ.hom.shift d) I (GradedModule.Hom.secMap (σ.kerIncl.shift d) I (GradedModule.sec.mk _ I ⟨a, ha, k, hk⟩)) = 0
-    rw [secMap_mk, secMap_mk]
+    rw [FermatProofs.S_ProjSpaceCech_GradedModule_Hom_secMap_injective.ProjSpaceCech.GradedModule.Hom.secMap_mk, FermatProofs.S_ProjSpaceCech_GradedModule_Hom_secMap_injective.ProjSpaceCech.GradedModule.Hom.secMap_mk]
     refine (GradedModule.sec_mk_eq _ I).2 ⟨0, fun _ _ => rfl, ?_⟩
     have h0 : σ.hom.toLinearMap k = 0 := hk.2
     show GradedModule.monMul (GradedModule.shift D d) (0 + 0) (σ.hom.toLinearMap (σ.kerIncl.toLinearMap k)) =
@@ -292,8 +268,9 @@ theorem secMap_secMap_kerIncl (I : Finset (Fin (n + 1))) (z : GradedModule.sec (
 
 end SESBody
 
+open FermatProofs.S_ProjSpaceCech_GradedModule_exists_forall_subsingleton_H_shift_of_isFG_of_hom_injective_saturated.SaturatedSerreVanishing (cochainMap_apply)
 open SESBody ProjSpaceCech ProjSpaceCech.GradedModule in
-theorem solution
+theorem _root_.ProjSpaceCech.GradedModule.Presentation.forall_H_zero_shift_eq_sec_mk_of_subsingleton_H_one
     {R : Type u} [CommRing R] {n : ℕ} {D : ProjSpaceCech.GradedModule R n}
     (σ : ProjSpaceCech.GradedModule.Presentation D) (d : ℤ)
     (hK : Subsingleton (ProjSpaceCech.GradedModule.H (ProjSpaceCech.GradedModule.shift σ.ker d) 1))
@@ -356,35 +333,10 @@ theorem solution
     rw [Pi.sub_apply, sub_add_cancel]
   have hf'eqs : (f - GradedModule.Hom.cochainMap (σ.kerIncl.shift d) 0 h₀) s =
       GradedModule.sec.mk (GradedModule.shift σ.F d) (Idx.img n s) ⟨0, fun _ _ => rfl, f₀, hf₀⟩ := hf'eq s
-  rw [← hf, cochainMap_apply, hfs, map_add, cochainMap_apply, secMap_secMap_kerIncl σ d, add_zero, hf'eqs, secMap_mk]
+  rw [← hf, cochainMap_apply, hfs, map_add, cochainMap_apply, secMap_secMap_kerIncl σ d, add_zero, hf'eqs, FermatProofs.S_ProjSpaceCech_GradedModule_Hom_secMap_injective.ProjSpaceCech.GradedModule.Hom.secMap_mk]
   rfl
 end S_ProjSpaceCech_GradedModule_Presentation_forall_H_zero_shift_eq_sec_mk_of_subsingleton_H_one
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-universe u
-
-theorem ProjSpaceCech.GradedModule.Presentation.forall_H_zero_shift_eq_sec_mk_of_subsingleton_H_one
-    {R : Type u} [CommRing R] {n : ℕ} {D : ProjSpaceCech.GradedModule R n}
-    (σ : ProjSpaceCech.GradedModule.Presentation D) (d : ℤ)
-    (hK : Subsingleton (ProjSpaceCech.GradedModule.H (ProjSpaceCech.GradedModule.shift σ.ker d) 1))
-    (hF : ∀ c : ProjSpaceCech.GradedModule.H (ProjSpaceCech.GradedModule.shift σ.F d) 0,
-      ∃ f : σ.F.M, f ∈ σ.F.grade d ∧
-        ∃ hf : f ∈ (ProjSpaceCech.GradedModule.shift σ.F d).grade (∑ j : Fin (n + 1), (((0 : Fin (n + 1) → ℕ) j : ℕ) : ℤ)),
-          ∀ s : ProjSpaceCech.Idx n 0,
-            (show ↥(LinearMap.ker (ProjSpaceCech.GradedModule.d (ProjSpaceCech.GradedModule.shift σ.F d) 0)) from c).1 s =
-              ProjSpaceCech.GradedModule.sec.mk (ProjSpaceCech.GradedModule.shift σ.F d) (ProjSpaceCech.Idx.img n s)
-                ⟨0, fun _ _ => rfl, f, hf⟩) :
-    ∀ c : ProjSpaceCech.GradedModule.H (ProjSpaceCech.GradedModule.shift D d) 0,
-      ∃ m : D.M, m ∈ D.grade d ∧
-        ∃ hm : m ∈ (ProjSpaceCech.GradedModule.shift D d).grade (∑ j : Fin (n + 1), (((0 : Fin (n + 1) → ℕ) j : ℕ) : ℤ)),
-          ∀ s : ProjSpaceCech.Idx n 0,
-            (show ↥(LinearMap.ker (ProjSpaceCech.GradedModule.d (ProjSpaceCech.GradedModule.shift D d) 0)) from c).1 s =
-              ProjSpaceCech.GradedModule.sec.mk (ProjSpaceCech.GradedModule.shift D d) (ProjSpaceCech.Idx.img n s)
-                ⟨0, fun _ _ => rfl, m, hm⟩ := by p2m_exact_reverting @_root_.FermatProofs.S_ProjSpaceCech_GradedModule_Presentation_forall_H_zero_shift_eq_sec_mk_of_subsingleton_H_one.solution
 end
 section
 namespace FermatProofs.S_ProjSpaceCech_GradedModule_exists_forall_H_zero_pi_FD_shift_eq_sec_mk
@@ -526,7 +478,7 @@ end
 p2m_reactivate "FermatProofs.S_ProjSpaceCech_GradedModule_exists_forall_H_zero_pi_FD_shift_eq_sec_mk.H0FreeBody"
 
 open H0FreeBody ProjSpaceCech ProjSpaceCech.GradedModule MvPolynomial in
-theorem solution
+theorem _root_.ProjSpaceCech.GradedModule.exists_forall_H_zero_pi_FD_shift_eq_sec_mk
     (R : Type u) [CommRing R] (n : ℕ) {ι : Type} [Fintype ι] (e : ι → ℤ) :
     ∃ d₁ : ℤ, ∀ d : ℤ, d₁ ≤ d →
       ∀ c : ProjSpaceCech.GradedModule.H
@@ -693,36 +645,13 @@ end FermatProofs
 end
 section
 
-set_option autoImplicit false
-
-universe u
-
-theorem ProjSpaceCech.GradedModule.exists_forall_H_zero_pi_FD_shift_eq_sec_mk
-    (R : Type u) [CommRing R] (n : ℕ) {ι : Type} [Fintype ι] (e : ι → ℤ) :
-    ∃ d₁ : ℤ, ∀ d : ℤ, d₁ ≤ d →
-      ∀ c : ProjSpaceCech.GradedModule.H
-          (ProjSpaceCech.GradedModule.shift (ProjSpaceCech.GradedModule.pi fun k => ProjSpaceCech.GradedModule.FD R n (e k)) d) 0,
-        ∃ f : (ProjSpaceCech.GradedModule.pi fun k => ProjSpaceCech.GradedModule.FD R n (e k)).M,
-          f ∈ (ProjSpaceCech.GradedModule.pi fun k => ProjSpaceCech.GradedModule.FD R n (e k)).grade d ∧
-          ∃ hf : f ∈ (ProjSpaceCech.GradedModule.shift (ProjSpaceCech.GradedModule.pi fun k => ProjSpaceCech.GradedModule.FD R n (e k)) d).grade
-              (∑ j : Fin (n + 1), (((0 : Fin (n + 1) → ℕ) j : ℕ) : ℤ)),
-            ∀ s : ProjSpaceCech.Idx n 0,
-              (show ↥(LinearMap.ker (ProjSpaceCech.GradedModule.d
-                  (ProjSpaceCech.GradedModule.shift (ProjSpaceCech.GradedModule.pi fun k => ProjSpaceCech.GradedModule.FD R n (e k)) d) 0))
-                from c).1 s =
-                ProjSpaceCech.GradedModule.sec.mk
-                  (ProjSpaceCech.GradedModule.shift (ProjSpaceCech.GradedModule.pi fun k => ProjSpaceCech.GradedModule.FD R n (e k)) d)
-                  (ProjSpaceCech.Idx.img n s) ⟨0, fun _ _ => rfl, f, hf⟩ := by p2m_exact_reverting @_root_.FermatProofs.S_ProjSpaceCech_GradedModule_exists_forall_H_zero_pi_FD_shift_eq_sec_mk.solution
-end
-section
-
 namespace FermatProofs.S_ProjSpaceCech_GradedModule_exists_forall_H_zero_shift_eq_sec_mk_of_isFG
 
 set_option autoImplicit false
 
 universe u
 
-theorem solution
+theorem _root_.ProjSpaceCech.GradedModule.exists_forall_H_zero_shift_eq_sec_mk_of_isFG
     {R : Type u} [CommRing R] [IsNoetherianRing R] {n : ℕ}
     (D : ProjSpaceCech.GradedModule R n) (hD : ProjSpaceCech.GradedModule.IsFinitelyGeneratedGradedModule D) :
     ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d →
@@ -742,24 +671,6 @@ theorem solution
     (hdK d ((le_max_left _ _).trans hd) 1 le_rfl) (hd₁ d ((le_max_right _ _).trans hd)) c
 end S_ProjSpaceCech_GradedModule_exists_forall_H_zero_shift_eq_sec_mk_of_isFG
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-universe u
-
-theorem ProjSpaceCech.GradedModule.exists_forall_H_zero_shift_eq_sec_mk_of_isFG
-    {R : Type u} [CommRing R] [IsNoetherianRing R] {n : ℕ}
-    (D : ProjSpaceCech.GradedModule R n) (hD : ProjSpaceCech.GradedModule.IsFinitelyGeneratedGradedModule D) :
-    ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d →
-      ∀ c : ProjSpaceCech.GradedModule.H (ProjSpaceCech.GradedModule.shift D d) 0,
-        ∃ m : D.M, m ∈ D.grade d ∧
-          ∃ hm : m ∈ (ProjSpaceCech.GradedModule.shift D d).grade (∑ j : Fin (n + 1), (((0 : Fin (n + 1) → ℕ) j : ℕ) : ℤ)),
-            ∀ s : ProjSpaceCech.Idx n 0,
-              (show ↥(LinearMap.ker (ProjSpaceCech.GradedModule.d (ProjSpaceCech.GradedModule.shift D d) 0)) from c).1 s =
-                ProjSpaceCech.GradedModule.sec.mk (ProjSpaceCech.GradedModule.shift D d) (ProjSpaceCech.Idx.img n s)
-                  ⟨0, fun _ _ => rfl, m, hm⟩ := by p2m_exact_reverting @_root_.FermatProofs.S_ProjSpaceCech_GradedModule_exists_forall_H_zero_shift_eq_sec_mk_of_isFG.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_isHomogeneous_forall_xMul_pow_apply_eq_of_isClosedImmersion
@@ -782,26 +693,16 @@ variable {k : Type u} [CommRing k] {n : ℕ}
 
 local notation "𝒜" => MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k
 
-noncomputable def frac (d : ℕ) (p : ↥(MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k d)) (i : Fin (n + 1)) : Away 𝒜 (X i) :=
-  HomogeneousLocalization.mk
-    { deg := d
-      num := ⟨p.1, p.2⟩
-      den := ⟨MvPolynomial.X i ^ d, (MvPolynomial.mem_homogeneousSubmodule d _).mpr (MvPolynomial.isHomogeneous_X_pow i d)⟩
-      den_mem := ⟨d, rfl⟩ }
-
-theorem val_frac (d : ℕ) (p : ↥(MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k d)) (i : Fin (n + 1)) :
-    (frac d p i).val = Localization.mk p.1 (⟨MvPolynomial.X i ^ d, ⟨d, rfl⟩⟩ : Submonoid.powers (MvPolynomial.X i)) := rfl
-
 theorem frac_add (d : ℕ) (p q : ↥(MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k d)) (i : Fin (n + 1)) :
-    frac d (p + q) i = frac d p i + frac d q i := by
+    FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.frac d (p + q) i = FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.frac d p i + FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.frac d q i := by
   apply HomogeneousLocalization.val_injective
-  rw [val_add, val_frac, val_frac, val_frac, Localization.add_mk_self]
+  rw [val_add, FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.val_frac, FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.val_frac, FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.val_frac, Localization.add_mk_self]
   rfl
 
 theorem frac_smul (d : ℕ) (c : k) (p : ↥(MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k d)) (i : Fin (n + 1)) :
-    frac d (c • p) i = algebraMap k (Away 𝒜 (X i)) c * frac d p i := by
+    FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.frac d (c • p) i = algebraMap k (Away 𝒜 (X i)) c * FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.frac d p i := by
   apply HomogeneousLocalization.val_injective
-  rw [val_mul, val_frac, val_frac, ProjSpace.val_algebraMap, ← Localization.mk_one_eq_algebraMap,
+  rw [val_mul, FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.val_frac, FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.val_frac, ProjSpace.val_algebraMap, ← Localization.mk_one_eq_algebraMap,
     Localization.mk_mul, one_mul]
   congr 1
   rw [Submodule.coe_smul, MvPolynomial.smul_eq_C_mul]
@@ -815,49 +716,6 @@ variable {k : Type u} [CommRing k] {n : ℕ} {Z : Scheme.{u}}
 
 local notation "𝒜" => MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k
 
-noncomputable def pullAway (i : Fin (n + 1)) (a : Away 𝒜 (X i)) : Γ(Z, ProjSpace.pullbackChart φ i) :=
-  (φ.app (Proj.basicOpen 𝒜 (X i))).hom ((Proj.awayToSection 𝒜 (X i)).hom a)
-
-theorem pullAway_eq (i : Fin (n + 1)) (a : Away 𝒜 (X i)) :
-    pullAway φ i a = (φ.app (Proj.basicOpen 𝒜 (X i))) (Proj.awayToSection 𝒜 (X i) a) := rfl
-
-theorem pullAway_mul (i : Fin (n + 1)) (a b : Away 𝒜 (X i)) :
-    pullAway φ i (a * b) = pullAway φ i a * pullAway φ i b :=
-  map_mul ((φ.app (Proj.basicOpen 𝒜 (X i))).hom.comp (Proj.awayToSection 𝒜 (X i)).hom) a b
-
-theorem restrictFun_pullAway_left (i j : Fin (n + 1)) (a : Away 𝒜 (X i)) :
-    ProjSpace.restrictFun (ProjSpace.pullbackOverlap_le_left φ i j) (pullAway φ i a)
-      = (φ.app (Proj.basicOpen 𝒜 (X i * X j))).hom
-          ((Proj.awayToSection 𝒜 (X i * X j)).hom (awayMap 𝒜 (ProjSpace.X_mem_one k n j) rfl a)) := by
-  have h1 := congrArg (fun (ψ : CommRingCat.of (Away 𝒜 (X i)) ⟶ _) => ψ.hom a)
-    (Proj.awayMap_awayToSection 𝒜 (ProjSpace.X_mem_one k n j)
-      (rfl : (X i * X j : MvPolynomial (Fin (n + 1)) k) = X i * X j))
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h1
-  rw [h1]
-  have h2 := congrArg (fun ψ => ψ.hom ((Proj.awayToSection 𝒜 (X i)).hom a))
-    (φ.naturality (homOfLE (show Proj.basicOpen 𝒜 (X i * X j) ≤ Proj.basicOpen 𝒜 (X i) from by
-      rw [Proj.basicOpen_mul]; exact inf_le_left)).op)
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h2
-  rw [h2]
-  rfl
-
-theorem restrictFun_pullAway_right (i j : Fin (n + 1)) (a : Away 𝒜 (X j)) :
-    ProjSpace.restrictFun (ProjSpace.pullbackOverlap_le_right φ i j) (pullAway φ j a)
-      = (φ.app (Proj.basicOpen 𝒜 (X i * X j))).hom
-          ((Proj.awayToSection 𝒜 (X i * X j)).hom (awayMap 𝒜 (ProjSpace.X_mem_one k n i)
-            (mul_comm (X i) (X j) : (X i * X j : MvPolynomial (Fin (n + 1)) k) = X j * X i) a)) := by
-  have h1 := congrArg (fun (ψ : CommRingCat.of (Away 𝒜 (X j)) ⟶ _) => ψ.hom a)
-    (Proj.awayMap_awayToSection 𝒜 (ProjSpace.X_mem_one k n i)
-      (mul_comm (X i) (X j) : (X i * X j : MvPolynomial (Fin (n + 1)) k) = X j * X i))
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h1
-  rw [h1]
-  have h2 := congrArg (fun ψ => ψ.hom ((Proj.awayToSection 𝒜 (X j)).hom a))
-    (φ.naturality (homOfLE (show Proj.basicOpen 𝒜 (X i * X j) ≤ Proj.basicOpen 𝒜 (X j) from by
-      rw [Proj.basicOpen_mul]; exact inf_le_right)).op)
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h2
-  rw [h2]
-  rfl
-
 end Comp
 
 section Main
@@ -868,7 +726,7 @@ variable {A : Type u} [CommRing A] {n : ℕ} {Z : Scheme.{u}}
 local notation "𝒜" => MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A
 
 theorem frameUnit_eq_pullAway (i j : Fin (n + 1)) :
-    ProjSpace.frameUnit ι i j = pullAway ι i (ProjSpace.ratio A n i j) := rfl
+    ProjSpace.frameUnit ι i j = FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.pullAway ι i (ProjSpace.ratio A n i j) := rfl
 
 theorem xMul_pow_apply (j : Fin (n + 1)) (k : ℕ) (f : ProjSpace.twistFam (ι ≫ ProjSpace.π A n) ι) (d : ℤ) (i : Fin (n + 1)) :
     (((ProjSpace.twistGradedModule ι (ι ≫ ProjSpace.π A n)).xMul j ^ k) f) d i =
@@ -888,7 +746,7 @@ theorem xMul_pow_apply (j : Fin (n + 1)) (k : ℕ) (f : ProjSpace.twistFam (ι �
 
 theorem exists_eq_pullAway_mk [IsClosedImmersion ι] (j : Fin (n + 1)) (z : Γ(Z, ProjSpace.pullbackChart ι j)) :
     ∃ (a : ℕ) (G : MvPolynomial (Fin (n + 1)) A) (hG : G ∈ 𝒜 a),
-      z = pullAway ι j (Away.mk 𝒜 (ProjSpace.X_mem_one A n j) a G (by simpa using hG)) := by
+      z = FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.pullAway ι j (Away.mk 𝒜 (ProjSpace.X_mem_one A n j) a G (by simpa using hG)) := by
   have hsurjι : Function.Surjective (ι.app (Proj.basicOpen 𝒜 (X j))) :=
     ι.app_surjective _ (Proj.isAffineOpen_basicOpen 𝒜 (X j) (ProjSpace.X_mem_one A n j) one_pos)
   have hsurjA : Function.Surjective (Proj.awayToSection 𝒜 (X j)).hom := by
@@ -960,22 +818,22 @@ theorem exists_pow_mul_eq_zero [IsClosedImmersion ι] (i j : Fin (n + 1)) (δ : 
   exact ⟨N, hN⟩
 
 theorem pullAway_pow (i : Fin (n + 1)) (a : Away 𝒜 (X i)) (N : ℕ) :
-    pullAway ι i (a ^ N) = pullAway ι i a ^ N :=
+    FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.pullAway ι i (a ^ N) = FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.pullAway ι i a ^ N :=
   map_pow ((ι.app (Proj.basicOpen 𝒜 (X i))).hom.comp (Proj.awayToSection 𝒜 (X i)).hom) a N
 
 theorem frac_congr {d₁ d₂ : ℕ} (h : d₁ = d₂) (p : ↥(𝒜 d₁)) (i : Fin (n + 1)) :
-    frac d₁ p i = frac d₂ ⟨p.1, h ▸ p.2⟩ i := by
+    FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.frac d₁ p i = FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.frac d₂ ⟨p.1, h ▸ p.2⟩ i := by
   subst h; rfl
 
 theorem frameUnit_pow_mul_pullAway_frac (i j : Fin (n + 1)) (N d : ℕ) (p : ↥(𝒜 d)) :
-    ProjSpace.frameUnit ι i j ^ N * pullAway ι i (frac d p i) =
-      pullAway ι i (frac (d + N) ⟨X j ^ N * p.1, by
+    ProjSpace.frameUnit ι i j ^ N * FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.pullAway ι i (FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.frac d p i) =
+      FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.pullAway ι i (FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.frac (d + N) ⟨X j ^ N * p.1, by
         have h := SetLike.mul_mem_graded (SetLike.pow_mem_graded N (ProjSpace.X_mem_one A n j)) p.2
         rwa [smul_eq_mul, mul_one, Nat.add_comm N d] at h⟩ i) := by
-  rw [frameUnit_eq_pullAway, ← pullAway_pow, ← pullAway_mul]
+  rw [frameUnit_eq_pullAway, ← pullAway_pow, ← FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.pullAway_mul]
   congr 1
   apply HomogeneousLocalization.val_injective
-  rw [val_mul, val_pow, ProjSpace.ratio, HomogeneousLocalization.Away.val_mk, val_frac, val_frac,
+  rw [val_mul, val_pow, ProjSpace.ratio, HomogeneousLocalization.Away.val_mk, FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.val_frac, FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.val_frac,
     Localization.mk_pow, Localization.mk_mul, Localization.mk_eq_mk_iff, Localization.r_iff_exists]
   refine ⟨1, ?_⟩
   simp only [OneMemClass.coe_one, one_mul, Submonoid.coe_mul, SubmonoidClass.coe_pow]
@@ -985,8 +843,9 @@ end Main
 
 end SatUnitBody
 
+open FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections (restrictFun_pullAway_left restrictFun_pullAway_right)
 open SatUnitBody in
-theorem solution
+theorem _root_.AlgebraicGeometry.ProjSpace.exists_isHomogeneous_forall_xMul_pow_apply_eq_of_isClosedImmersion
     {A : Type u} [CommRing A] {n : ℕ} {Z : Scheme.{u}}
     (ι : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A)) [IsClosedImmersion ι]
     (e : ℕ) (m : ProjSpace.twistFam (ι ≫ ProjSpace.π A n) ι)
@@ -1042,7 +901,7 @@ theorem solution
   have claim2 : ∀ i : Fin (n + 1),
       ProjSpace.restrictFun (ProjSpace.pullbackOverlap_le_left ι i j)
         (ProjSpace.frameUnit ι i j ^ a * ProjSpace.restrictFun (hUW i) (m (e : ℤ) i)) =
-      ProjSpace.restrictFun (ProjSpace.pullbackOverlap_le_left ι i j) (pullAway ι i (frac (e + a) p₀ i)) := by
+      ProjSpace.restrictFun (ProjSpace.pullbackOverlap_le_left ι i j) (FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.pullAway ι i (FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.frac (e + a) p₀ i)) := by
     intro i
     have hc := congrArg (ProjSpace.restrictFun (le_inf (hVW i) (ProjSpace.pullbackOverlap_le_right ι i j) :
       ProjSpace.pullbackOverlap ι i j ≤ ((⊤ : Z.Opens) ⊓ ProjSpace.pullbackChart ι i) ⊓ ProjSpace.pullbackChart ι j))
@@ -1050,7 +909,7 @@ theorem solution
     simp only [map_mul, map_pow, ProjSpace.restrictFun_restrictFun] at hc
     have hmjV : ProjSpace.restrictFun (hVWj i) (m (e : ℤ) j) =
         ProjSpace.restrictFun (ProjSpace.pullbackOverlap_le_right ι i j)
-          (pullAway ι j (Away.mk _ (hXi j) a G hGa)) := by
+          (FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.pullAway ι j (Away.mk _ (hXi j) a G hGa)) := by
       rw [← hmj, ProjSpace.restrictFun_restrictFun]
     rw [map_mul, map_pow, ProjSpace.restrictFun_restrictFun,
       ProjSpace.restrictFun_irrel ((ProjSpace.pullbackOverlap_le_left ι i j).trans (hUW i)) (hVW i),
@@ -1060,7 +919,7 @@ theorem solution
       ← map_mul (f i), ← map_mul (f i)]
     congr 1
     apply HomogeneousLocalization.val_injective
-    rw [val_mul, val_mul, val_pow, val_pow, frac, val_awayMap_mk, HomogeneousLocalization.Away.mk, val_awayMap_mk,
+    rw [val_mul, val_mul, val_pow, val_pow, FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.frac, val_awayMap_mk, HomogeneousLocalization.Away.mk, val_awayMap_mk,
       ProjSpace.val_awayMap_ratio A n i j j (hXi j) rfl _ (X j) (by rw [ProjSpace.ratio, HomogeneousLocalization.Away.val_mk]),
       Localization.mk_pow, Localization.mk_pow, Localization.mk_mul, Localization.mk_mul, Localization.mk_eq_mk_iff,
       Localization.r_iff_exists]
@@ -1069,7 +928,7 @@ theorem solution
     ring
 
   have hkill : ∀ i : Fin (n + 1), ∃ N : ℕ, ProjSpace.frameUnit ι i j ^ N *
-      (ProjSpace.frameUnit ι i j ^ a * ProjSpace.restrictFun (hUW i) (m (e : ℤ) i) - pullAway ι i (frac (e + a) p₀ i)) = 0 := by
+      (ProjSpace.frameUnit ι i j ^ a * ProjSpace.restrictFun (hUW i) (m (e : ℤ) i) - FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.pullAway ι i (FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.frac (e + a) p₀ i)) = 0 := by
     intro i
     apply exists_pow_mul_eq_zero ι i j
     rw [map_sub, claim2 i, sub_self]
@@ -1090,47 +949,18 @@ theorem solution
   have hidx : ((e + (a + N) : ℕ) : ℤ) - ((a + N : ℕ) : ℤ) = (e : ℤ) := by push_cast; ring
   rw [hidx]
   change ProjSpace.frameUnit ι i j ^ (a + N) * ProjSpace.restrictFun (hUW i) (m (e : ℤ) i) =
-    pullAway ι i (frac (e + (a + N)) ⟨X j ^ N * (X j ^ e * G),
+    FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.pullAway ι i (FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.frac (e + (a + N)) ⟨X j ^ N * (X j ^ e * G),
       (MvPolynomial.mem_homogeneousSubmodule (e + (a + N)) _).mpr hFhom⟩ i)
   have hsplit : ProjSpace.frameUnit ι i j ^ (a + N) * ProjSpace.restrictFun (hUW i) (m (e : ℤ) i) =
-      ProjSpace.frameUnit ι i j ^ N * pullAway ι i (frac (e + a) p₀ i) +
+      ProjSpace.frameUnit ι i j ^ N * FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.pullAway ι i (FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.frac (e + a) p₀ i) +
       ProjSpace.frameUnit ι i j ^ (N - Nf i) * (ProjSpace.frameUnit ι i j ^ Nf i *
-        (ProjSpace.frameUnit ι i j ^ a * ProjSpace.restrictFun (hUW i) (m (e : ℤ) i) - pullAway ι i (frac (e + a) p₀ i))) := by
+        (ProjSpace.frameUnit ι i j ^ a * ProjSpace.restrictFun (hUW i) (m (e : ℤ) i) - FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.pullAway ι i (FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.frac (e + a) p₀ i))) := by
     rw [← mul_assoc, ← pow_add, Nat.sub_add_cancel (hNle i)]
     ring
   rw [hsplit, hNf i, mul_zero, add_zero, frameUnit_pow_mul_pullAway_frac,
     frac_congr (show e + a + N = e + (a + N) by omega)]
 end S_AlgebraicGeometry_ProjSpace_exists_isHomogeneous_forall_xMul_pow_apply_eq_of_isClosedImmersion
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-universe u
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MvPolynomial TensorProduct
-
-attribute [local instance] MvPolynomial.gradedAlgebra
-
-theorem AlgebraicGeometry.ProjSpace.exists_isHomogeneous_forall_xMul_pow_apply_eq_of_isClosedImmersion
-    {A : Type u} [CommRing A] {n : ℕ} {Z : Scheme.{u}}
-    (ι : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A)) [IsClosedImmersion ι]
-    (e : ℕ) (m : ProjSpace.twistFam (ι ≫ ProjSpace.π A n) ι)
-    (hm : m ∈ (ProjSpace.twistGradedModule ι (ι ≫ ProjSpace.π A n)).grade (e : ℤ)) (j : Fin (n + 1)) :
-    ∃ (k : ℕ) (F : MvPolynomial (Fin (n + 1)) A) (hF : F.IsHomogeneous (e + k)),
-      ∀ i : Fin (n + 1),
-        (((ProjSpace.twistGradedModule ι (ι ≫ ProjSpace.π A n)).xMul j ^ k) m) ((e + k : ℕ) : ℤ) i =
-          ProjSpace.restrictFun
-            (inf_le_right : (⊤ : Z.Opens) ⊓ ProjSpace.pullbackChart ι i ≤ ProjSpace.pullbackChart ι i)
-            ((ι.app (Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A) (MvPolynomial.X i)))
-              (Proj.awayToSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A) (MvPolynomial.X i)
-                (HomogeneousLocalization.mk
-                  { deg := e + k
-                    num := ⟨F, (MvPolynomial.mem_homogeneousSubmodule (e + k) F).mpr hF⟩
-                    den := ⟨MvPolynomial.X i ^ (e + k), (MvPolynomial.mem_homogeneousSubmodule (e + k) _).mpr
-                      (MvPolynomial.isHomogeneous_X_pow i (e + k))⟩
-                    den_mem := ⟨e + k, rfl⟩ }))) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_isHomogeneous_forall_xMul_pow_apply_eq_of_isClosedImmersion.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_forall_mem_grade_exists_isHomogeneous_forall_apply_eq_of_isClosedImmersion
@@ -1149,101 +979,11 @@ noncomputable section
 
 namespace PolySurjBody
 
-theorem map_appTop_π_eq_awayToSection_algebraMap (k : Type u) [CommRing k] (n : ℕ) (i : Fin (n + 1)) (r : k) :
-    (Proj (homogeneousSubmodule (Fin (n + 1)) k)).presheaf.map
-        (homOfLE (le_top : Proj.basicOpen (homogeneousSubmodule (Fin (n + 1)) k) (X i) ≤ ⊤)).op
-        ((ProjSpace.π k n).appTop ((Scheme.ΓSpecIso (.of k)).inv r))
-      = Proj.awayToSection (homogeneousSubmodule (Fin (n + 1)) k) (X i)
-          (algebraMap k (Away (homogeneousSubmodule (Fin (n + 1)) k) (X i)) r) := by
-
-  let 𝒜 := homogeneousSubmodule (Fin (n + 1)) k
-  let P := Proj 𝒜
-  let D : P.Opens := Proj.basicOpen 𝒜 (X i)
-  let e := Proj.basicOpenIsoSpec 𝒜 (X i) (ProjSpace.X_mem_one k n i) one_pos
-  let x : Γ(Spec (.of k), ⊤) := (Scheme.ΓSpecIso (.of k)).inv r
-  let am := algebraMap k (Away 𝒜 (X i))
-
-  have h1 : (Proj.awayι 𝒜 (X i) (ProjSpace.X_mem_one k n i) one_pos).appTop ((ProjSpace.π k n).appTop x)
-      = (Scheme.ΓSpecIso (.of (Away 𝒜 (X i)))).inv (am r) := by
-    have h := ProjSpace.awayι_comp_π k n i
-    have h' : ((ProjSpace.π k n).appTop ≫ (Proj.awayι 𝒜 (X i) (ProjSpace.X_mem_one k n i) one_pos).appTop) x
-        = (Spec.map (CommRingCat.ofHom am)).appTop x := by
-      rw [← Scheme.Hom.comp_appTop, h]
-    rw [CommRingCat.comp_apply] at h'
-    rw [h']
-    have nat := Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom am)
-    have nat' : ((CommRingCat.ofHom am) ≫ (Scheme.ΓSpecIso (.of (Away 𝒜 (X i)))).inv) r
-        = ((Scheme.ΓSpecIso (.of k)).inv ≫ (Spec.map (CommRingCat.ofHom am)).appTop) r := by rw [nat]
-    rw [CommRingCat.comp_apply, CommRingCat.comp_apply] at nat'
-    exact nat'.symm
-
-  have h2 : ∀ y : Γ(P, ⊤), (Proj.awayι 𝒜 (X i) (ProjSpace.X_mem_one k n i) one_pos).appTop y
-      = e.inv.appTop (D.topIso.inv (P.presheaf.map (homOfLE (le_top : D ≤ ⊤)).op y)) := by
-    intro y
-    rw [← Proj.basicOpenIsoSpec_inv_ι, Scheme.Hom.comp_appTop, CommRingCat.comp_apply, Scheme.Opens.ι_appTop,
-      Scheme.Opens.topIso_inv]
-    congr 1
-
-  have h3 : ∀ z : Γ(Spec (.of (Away 𝒜 (X i))), ⊤),
-      e.hom.appTop z = D.topIso.inv (Proj.awayToSection 𝒜 (X i) ((Scheme.ΓSpecIso (.of (Away 𝒜 (X i)))).hom z)) := by
-    intro z
-    have := Proj.basicOpenToSpec_app_top 𝒜 (X i)
-    rw [Proj.basicOpenIsoSpec_hom]
-    change (Proj.basicOpenToSpec 𝒜 (X i)).app ⊤ z = _
-    rw [this]
-    rfl
-
-  have h4 : ∀ w : Γ(↑D, ⊤), e.hom.appTop (e.inv.appTop w) = w := by
-    intro w
-    rw [← CommRingCat.comp_apply, ← Scheme.Hom.comp_appTop, Iso.hom_inv_id, Scheme.Hom.id_appTop]
-    rfl
-
-  have key : D.topIso.inv ((Proj (homogeneousSubmodule (Fin (n + 1)) k)).presheaf.map
-        (homOfLE (le_top : Proj.basicOpen (homogeneousSubmodule (Fin (n + 1)) k) (X i) ≤ ⊤)).op
-        ((ProjSpace.π k n).appTop ((Scheme.ΓSpecIso (.of k)).inv r)))
-      = D.topIso.inv (Proj.awayToSection 𝒜 (X i) (am r)) := by
-    have hx := h2 ((ProjSpace.π k n).appTop x)
-    rw [h1] at hx
-
-    have := congrArg (fun w => e.hom.appTop w) hx
-    simp only [h4] at this
-    rw [← this, h3]
-    congr 2
-    exact CategoryTheory.Iso.inv_hom_id_apply (Scheme.ΓSpecIso (.of (Away 𝒜 (X i)))) (am r)
-  have hinj : Function.Injective (fun w => D.topIso.inv w) := fun a b hab => by
-    have := congrArg (fun w => D.topIso.hom w) hab
-    simpa only [CategoryTheory.Iso.inv_hom_id_apply] using this
-  exact hinj key
-
 section Frac
 
 variable {k : Type u} [CommRing k] {n : ℕ}
 
 local notation "𝒜" => MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k
-
-noncomputable def frac (d : ℕ) (p : ↥(MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k d)) (i : Fin (n + 1)) : Away 𝒜 (X i) :=
-  HomogeneousLocalization.mk
-    { deg := d
-      num := ⟨p.1, p.2⟩
-      den := ⟨MvPolynomial.X i ^ d, (MvPolynomial.mem_homogeneousSubmodule d _).mpr (MvPolynomial.isHomogeneous_X_pow i d)⟩
-      den_mem := ⟨d, rfl⟩ }
-
-theorem val_frac (d : ℕ) (p : ↥(MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k d)) (i : Fin (n + 1)) :
-    (frac d p i).val = Localization.mk p.1 (⟨MvPolynomial.X i ^ d, ⟨d, rfl⟩⟩ : Submonoid.powers (MvPolynomial.X i)) := rfl
-
-theorem frac_add (d : ℕ) (p q : ↥(MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k d)) (i : Fin (n + 1)) :
-    frac d (p + q) i = frac d p i + frac d q i := by
-  apply HomogeneousLocalization.val_injective
-  rw [val_add, val_frac, val_frac, val_frac, Localization.add_mk_self]
-  rfl
-
-theorem frac_smul (d : ℕ) (c : k) (p : ↥(MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k d)) (i : Fin (n + 1)) :
-    frac d (c • p) i = algebraMap k (Away 𝒜 (X i)) c * frac d p i := by
-  apply HomogeneousLocalization.val_injective
-  rw [val_mul, val_frac, val_frac, ProjSpace.val_algebraMap, ← Localization.mk_one_eq_algebraMap,
-    Localization.mk_mul, one_mul]
-  congr 1
-  rw [Submodule.coe_smul, MvPolynomial.smul_eq_C_mul]
 
 end Frac
 
@@ -1254,34 +994,6 @@ variable {k : Type u} [CommRing k] {n : ℕ} {Z : Scheme.{u}}
 
 local notation "𝒜" => MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k
 
-noncomputable def pullAway (i : Fin (n + 1)) (a : Away 𝒜 (X i)) : Γ(Z, ProjSpace.pullbackChart φ i) :=
-  (φ.app (Proj.basicOpen 𝒜 (X i))).hom ((Proj.awayToSection 𝒜 (X i)).hom a)
-
-theorem pullAway_eq (i : Fin (n + 1)) (a : Away 𝒜 (X i)) :
-    pullAway φ i a = (φ.app (Proj.basicOpen 𝒜 (X i))) (Proj.awayToSection 𝒜 (X i) a) := rfl
-
-theorem pullAway_add (i : Fin (n + 1)) (a b : Away 𝒜 (X i)) :
-    pullAway φ i (a + b) = pullAway φ i a + pullAway φ i b :=
-  map_add ((φ.app (Proj.basicOpen 𝒜 (X i))).hom.comp (Proj.awayToSection 𝒜 (X i)).hom) a b
-
-theorem pullAway_mul (i : Fin (n + 1)) (a b : Away 𝒜 (X i)) :
-    pullAway φ i (a * b) = pullAway φ i a * pullAway φ i b :=
-  map_mul ((φ.app (Proj.basicOpen 𝒜 (X i))).hom.comp (Proj.awayToSection 𝒜 (X i)).hom) a b
-
-theorem pullAway_algebraMap (i : Fin (n + 1)) (c : k) {W : Z.Opens} (hW : W ≤ ProjSpace.pullbackChart φ i) :
-    ProjSpace.restrictFun hW (pullAway φ i (algebraMap k (Away 𝒜 (X i)) c))
-      = (Scheme.TwoAffineOpenCover.algebraOfHom (φ ≫ ProjSpace.π k n) W).algebraMap c := by
-  rw [Scheme.TwoAffineOpenCover.algebraMap_algebraOfHom, Scheme.Hom.comp_appLE, CommRingCat.comp_apply]
-  change _ = (φ.appLE ⊤ W _) ((ProjSpace.π k n).appTop ((Scheme.ΓSpecIso (.of k)).inv c))
-  rw [pullAway, ← map_appTop_π_eq_awayToSection_algebraMap k n i c]
-
-  have : φ.appLE ⊤ W (hW.trans (by simp)) =
-      (Proj 𝒜).presheaf.map (homOfLE (le_top : Proj.basicOpen 𝒜 (X i) ≤ ⊤)).op ≫
-        φ.appLE (Proj.basicOpen 𝒜 (X i)) W hW := by
-    rw [Scheme.Hom.map_appLE]
-  rw [this, CommRingCat.comp_apply]
-  rfl
-
 end Comp
 
 section Main
@@ -1291,46 +1003,9 @@ variable {A : Type u} [CommRing A] {n : ℕ} {Z : Scheme.{u}}
 
 local notation "𝒜" => MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A
 
-theorem frameUnit_eq_pullAway (i j : Fin (n + 1)) :
-    ProjSpace.frameUnit ι i j = pullAway ι i (ProjSpace.ratio A n i j) := rfl
-
-theorem xMul_pow_apply (j : Fin (n + 1)) (k : ℕ) (f : ProjSpace.twistFam (ι ≫ ProjSpace.π A n) ι) (d : ℤ) (i : Fin (n + 1)) :
-    (((ProjSpace.twistGradedModule ι (ι ≫ ProjSpace.π A n)).xMul j ^ k) f) d i =
-      ProjSpace.restrictFun (inf_le_right : (⊤ : Z.Opens) ⊓ ProjSpace.pullbackChart ι i ≤ ProjSpace.pullbackChart ι i)
-        (ProjSpace.frameUnit ι i j) ^ k * f (d - k) i := by
-  induction k generalizing d with
-  | zero => simp
-  | succ k ih =>
-    rw [pow_succ', Module.End.mul_apply]
-    change ProjSpace.restrictFun (inf_le_right : (⊤ : Z.Opens) ⊓ ProjSpace.pullbackChart ι i ≤ ProjSpace.pullbackChart ι i)
-        (ProjSpace.frameUnit ι i j) *
-      (((ProjSpace.twistGradedModule ι (ι ≫ ProjSpace.π A n)).xMul j ^ k) f) (d - 1) i = _
-    rw [ih, ← mul_assoc, ← pow_succ']
-    congr 2
-    push_cast
-    ring
-
-theorem pullAway_pow (i : Fin (n + 1)) (a : Away 𝒜 (X i)) (N : ℕ) :
-    pullAway ι i (a ^ N) = pullAway ι i a ^ N :=
-  map_pow ((ι.app (Proj.basicOpen 𝒜 (X i))).hom.comp (Proj.awayToSection 𝒜 (X i)).hom) a N
-
 theorem frac_congr {d₁ d₂ : ℕ} (h : d₁ = d₂) (p : ↥(𝒜 d₁)) (i : Fin (n + 1)) :
-    frac d₁ p i = frac d₂ ⟨p.1, h ▸ p.2⟩ i := by
+    FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.frac d₁ p i = FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.frac d₂ ⟨p.1, h ▸ p.2⟩ i := by
   subst h; rfl
-
-theorem frameUnit_pow_mul_pullAway_frac (i j : Fin (n + 1)) (N d : ℕ) (p : ↥(𝒜 d)) :
-    ProjSpace.frameUnit ι i j ^ N * pullAway ι i (frac d p i) =
-      pullAway ι i (frac (d + N) ⟨X j ^ N * p.1, by
-        have h := SetLike.mul_mem_graded (SetLike.pow_mem_graded N (ProjSpace.X_mem_one A n j)) p.2
-        rwa [smul_eq_mul, mul_one, Nat.add_comm N d] at h⟩ i) := by
-  rw [frameUnit_eq_pullAway, ← pullAway_pow, ← pullAway_mul]
-  congr 1
-  apply HomogeneousLocalization.val_injective
-  rw [val_mul, val_pow, ProjSpace.ratio, HomogeneousLocalization.Away.val_mk, val_frac, val_frac,
-    Localization.mk_pow, Localization.mk_mul, Localization.mk_eq_mk_iff, Localization.r_iff_exists]
-  refine ⟨1, ?_⟩
-  simp only [OneMemClass.coe_one, one_mul, Submonoid.coe_mul, SubmonoidClass.coe_pow]
-  ring
 
 end Main
 
@@ -1347,7 +1022,7 @@ def unitFam (d : ℕ) (p : ↥(𝒜 d)) : ProjSpace.twistFam (φ ≫ ProjSpace.�
 
 theorem unitFam_apply_self (d : ℕ) (p : ↥(𝒜 d)) (i : Fin (n + 1)) :
     unitFam φ d p (d : ℤ) i = ProjSpace.restrictFun (inf_le_right : (⊤ : Z.Opens) ⊓ ProjSpace.pullbackChart φ i ≤ ProjSpace.pullbackChart φ i)
-      (pullAway φ i (frac d p i)) := by
+      (FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.pullAway φ i (FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.frac d p i)) := by
   have h := (AlgebraicGeometry.ProjSpace.exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq φ d).choose_spec.1 p.1 ((MvPolynomial.mem_homogeneousSubmodule d p.1).mp p.2) i
   simp only [unitFam, ProjSpace.objToTwistFam, ite_eq_left]
   exact h
@@ -1357,23 +1032,26 @@ theorem unitFam_apply_ne (d : ℕ) (p : ↥(𝒜 d)) (d' : ℤ) (hd : d' ≠ d) 
   simp only [unitFam, ProjSpace.objToTwistFam, ite_eq_right hd]
   rfl
 
+open FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections (pullAway_add)
 theorem unitFam_add (d : ℕ) (p q : ↥(𝒜 d)) : unitFam φ d (p + q) = unitFam φ d p + unitFam φ d q := by
   funext d' i
   by_cases hd : d' = d
   · subst hd
     change _ = unitFam φ d p (d : ℤ) i + unitFam φ d q (d : ℤ) i
-    rw [unitFam_apply_self, unitFam_apply_self, unitFam_apply_self, frac_add, pullAway_add, map_add]
+    rw [unitFam_apply_self, unitFam_apply_self, unitFam_apply_self, FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.frac_add, pullAway_add, map_add]
   · change _ = unitFam φ d p d' i + unitFam φ d q d' i
     rw [unitFam_apply_ne φ d _ d' hd, unitFam_apply_ne φ d _ d' hd, unitFam_apply_ne φ d _ d' hd, add_zero]
 
+open FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections (pullAway_algebraMap)
 theorem unitFam_smul (d : ℕ) (c : A) (p : ↥(𝒜 d)) : unitFam φ d (c • p) = c • unitFam φ d p := by
   funext d' i
   by_cases hd : d' = d
   · subst hd
-    rw [ProjSpace.twistFam.smul_apply, unitFam_apply_self, unitFam_apply_self, frac_smul, pullAway_mul, map_mul,
+    rw [ProjSpace.twistFam.smul_apply, unitFam_apply_self, unitFam_apply_self, FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.frac_smul, FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq.HomogeneousToTwistSections.pullAway_mul, map_mul,
       pullAway_algebraMap]
   · rw [ProjSpace.twistFam.smul_apply, unitFam_apply_ne φ d _ d' hd, unitFam_apply_ne φ d _ d' hd, mul_zero]
 
+open FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_isHomogeneous_forall_xMul_pow_apply_eq_of_isClosedImmersion.SatUnitBody (frameUnit_pow_mul_pullAway_frac)
 theorem xMul_unitFam (j : Fin (n + 1)) (d : ℕ) (p : ↥(𝒜 d)) :
     (MM).xMul j (unitFam φ d p) = unitFam φ (d + 1) ⟨X j * p.1, by
       have h := SetLike.mul_mem_graded (ProjSpace.X_mem_one A n j) p.2
@@ -1611,13 +1289,6 @@ section Glob
 
 variable {A : Type u} [CommRing A] {n : ℕ}
 
-def vtx (i : Fin (n + 1)) : ProjSpaceCech.Idx n 0 :=
-  ⟨fun _ => i, fun a b hab => absurd (Fin.lt_def.mp hab) (by have := a.2; have := b.2; omega)⟩
-
-theorem image_vertex_eq_singleton (i : Fin (n + 1)) : ProjSpaceCech.Idx.img n (vtx i) = {i} := by
-  ext j
-  simp [ProjSpaceCech.Idx.img, vtx, eq_comm]
-
 variable (D : ProjSpaceCech.GradedModule A n)
 
 def globSec (I : Finset (Fin (n + 1))) (x : D.M)
@@ -1655,6 +1326,7 @@ variable {A : Type u} [CommRing A] {n : ℕ} {Z : Scheme.{u}}
 
 local notation "MM" => ProjSpace.twistGradedModule φ (φ ≫ ProjSpace.π A n)
 
+open FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_isHomogeneous_forall_xMul_pow_apply_eq_of_isClosedImmersion.SatUnitBody (xMul_pow_apply)
 theorem apply_eq_of_globSec_eq (d : ℕ) (x y : ProjSpace.twistFam (φ ≫ ProjSpace.π A n) φ)
     (hx : x ∈ ((MM).shift (d : ℤ)).grade (∑ j : Fin (n + 1), (((0 : Fin (n + 1) → ℕ) j : ℕ) : ℤ)))
     (hy : y ∈ ((MM).shift (d : ℤ)).grade (∑ j : Fin (n + 1), (((0 : Fin (n + 1) → ℕ) j : ℕ) : ℤ)))
@@ -1680,11 +1352,6 @@ end Extract
 section HomLemmas
 
 variable {A : Type u} [CommRing A] {n : ℕ} {D₁ D₂ : ProjSpaceCech.GradedModule A n}
-
-theorem secMap_mk (h : ProjSpaceCech.GradedModule.Hom D₁ D₂) (I : Finset (Fin (n + 1)))
-    (x : ProjSpaceCech.GradedModule.Frac D₁ I) :
-    ProjSpaceCech.GradedModule.Hom.secMap h I (ProjSpaceCech.GradedModule.sec.mk D₁ I x) =
-      ProjSpaceCech.GradedModule.sec.mk D₂ I ⟨x.denExp, x.hden, h.toLinearMap x.num, h.mem_grade _ _ x.hnum⟩ := rfl
 
 theorem HMap_zero_val (h : ProjSpaceCech.GradedModule.Hom D₁ D₂) (c : ProjSpaceCech.GradedModule.H D₁ 0)
     (s : ProjSpaceCech.Idx n 0) :
@@ -1737,6 +1404,7 @@ variable {A : Type u} [CommRing A] {n : ℕ} {Z : Scheme.{u}}
 
 local notation "MM" => ProjSpace.twistGradedModule φ (φ ≫ ProjSpace.π A n)
 
+open FermatProofs.S_ProjSpaceCech_Twist_finite_cohomology.ProjSpaceCech.Twist (image_vertex_eq_singleton vtx)
 theorem apply_eq_of_globSec_vertex_eq (d : ℕ) (x y : ProjSpace.twistFam (φ ≫ ProjSpace.π A n) φ)
     (hx : x ∈ ((MM).shift (d : ℤ)).grade (∑ j : Fin (n + 1), (((0 : Fin (n + 1) → ℕ) j : ℕ) : ℤ)))
     (hy : y ∈ ((MM).shift (d : ℤ)).grade (∑ j : Fin (n + 1), (((0 : Fin (n + 1) → ℕ) j : ℕ) : ℤ)))
@@ -1753,8 +1421,9 @@ end PolySurjBody
 
 end
 
+open FermatProofs.S_ProjSpaceCech_Twist_finite_cohomology.ProjSpaceCech.Twist (vtx)
 open PolySurjBody in
-theorem solution
+theorem _root_.AlgebraicGeometry.ProjSpace.exists_forall_mem_grade_exists_isHomogeneous_forall_apply_eq_of_isClosedImmersion
     {A : Type u} [CommRing A] [IsNoetherianRing A] {n : ℕ} {Z : Scheme.{u}}
     (ι : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A)) [IsClosedImmersion ι] :
     ∃ d₂ : ℕ, ∀ d : ℕ, d₂ ≤ d →
@@ -1900,42 +1569,12 @@ theorem solution
       congrArg (fun c : ProjSpaceCech.GradedModule.H _ 0 =>
         (show ↥(LinearMap.ker (ProjSpaceCech.GradedModule.d
           ((ProjSpace.twistGradedModule ι (ι ≫ ProjSpace.π A n)).shift (d : ℤ)) 0)) from c).1 (vtx i)) hc'
-    rw [hcs (vtx i), secMap_mk] at h1
+    rw [hcs (vtx i), FermatProofs.S_ProjSpaceCech_GradedModule_Hom_secMap_injective.ProjSpaceCech.GradedModule.Hom.secMap_mk] at h1
     exact h1.symm
   rw [key, hψ, unitFam_apply_self]
   rfl
 end S_AlgebraicGeometry_ProjSpace_exists_forall_mem_grade_exists_isHomogeneous_forall_apply_eq_of_isClosedImmersion
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-universe u
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MvPolynomial TensorProduct
-
-attribute [local instance] MvPolynomial.gradedAlgebra
-
-theorem AlgebraicGeometry.ProjSpace.exists_forall_mem_grade_exists_isHomogeneous_forall_apply_eq_of_isClosedImmersion
-    {A : Type u} [CommRing A] [IsNoetherianRing A] {n : ℕ} {Z : Scheme.{u}}
-    (ι : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A)) [IsClosedImmersion ι] :
-    ∃ d₂ : ℕ, ∀ d : ℕ, d₂ ≤ d →
-      ∀ x : ProjSpace.twistFam (ι ≫ ProjSpace.π A n) ι,
-        x ∈ (ProjSpace.twistGradedModule ι (ι ≫ ProjSpace.π A n)).grade (d : ℤ) →
-        ∃ (F : MvPolynomial (Fin (n + 1)) A) (hF : F.IsHomogeneous d),
-          ∀ i : Fin (n + 1),
-            x (d : ℤ) i =
-              ProjSpace.restrictFun
-                (inf_le_right : (⊤ : Z.Opens) ⊓ ProjSpace.pullbackChart ι i ≤ ProjSpace.pullbackChart ι i)
-                ((ι.app (Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A) (MvPolynomial.X i)))
-                  (Proj.awayToSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A) (MvPolynomial.X i)
-                    (HomogeneousLocalization.mk
-                      { deg := d
-                        num := ⟨F, (MvPolynomial.mem_homogeneousSubmodule d F).mpr hF⟩
-                        den := ⟨MvPolynomial.X i ^ d, (MvPolynomial.mem_homogeneousSubmodule d _).mpr
-                          (MvPolynomial.isHomogeneous_X_pow i d)⟩
-                        den_mem := ⟨d, rfl⟩ }))) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_forall_mem_grade_exists_isHomogeneous_forall_apply_eq_of_isClosedImmersion.solution
 end
 section
 
@@ -1949,7 +1588,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MvPolynomial TensorP
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
-theorem solution
+theorem _root_.AlgebraicGeometry.ProjSpace.exists_forall_H0_twist_exists_isHomogeneous_forall_val_eq_of_isClosedImmersion
     {A : Type u} [CommRing A] [IsNoetherianRing A] {n : ℕ} {Z : Scheme.{u}}
     (ι : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A)) [IsClosedImmersion ι] :
     ∃ d₂ : ℕ, ∀ d : ℕ, d₂ ≤ d →
@@ -1980,33 +1619,4 @@ theorem solution
   rw [hj, ProjSpace.restrictFun_restrictFun]
 end S_AlgebraicGeometry_ProjSpace_exists_forall_H0_twist_exists_isHomogeneous_forall_val_eq_of_isClosedImmersion
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-universe u
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MvPolynomial TensorProduct
-
-attribute [local instance] MvPolynomial.gradedAlgebra
-
-theorem AlgebraicGeometry.ProjSpace.exists_forall_H0_twist_exists_isHomogeneous_forall_val_eq_of_isClosedImmersion
-    {A : Type u} [CommRing A] [IsNoetherianRing A] {n : ℕ} {Z : Scheme.{u}}
-    (ι : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A)) [IsClosedImmersion ι] :
-    ∃ d₂ : ℕ, ∀ d : ℕ, d₂ ≤ d →
-      ∀ c ∈ (ProjSpace.twist (ι ≫ ProjSpace.π A n) ι d).H0 (ProjSpace.stdCoverPullback ι),
-        ∃ (F : MvPolynomial (Fin (n + 1)) A) (hF : F.IsHomogeneous d),
-          ∀ (s : (ProjSpace.stdCoverPullback ι).Idx 0) (j : Fin (n + 1)),
-            (c s).val j =
-              ProjSpace.restrictFun
-                (inf_le_right : (ProjSpace.stdCoverPullback ι).inter s ⊓ ProjSpace.pullbackChart ι j ≤ ProjSpace.pullbackChart ι j)
-                ((ι.app (Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A) (MvPolynomial.X j)))
-              (Proj.awayToSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A) (MvPolynomial.X j)
-                (HomogeneousLocalization.mk
-                  { deg := d
-                    num := ⟨F, (MvPolynomial.mem_homogeneousSubmodule d F).mpr hF⟩
-                    den := ⟨MvPolynomial.X j ^ d, (MvPolynomial.mem_homogeneousSubmodule d _).mpr
-                      (MvPolynomial.isHomogeneous_X_pow j d)⟩
-                    den_mem := ⟨d, rfl⟩ }))) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_forall_H0_twist_exists_isHomogeneous_forall_val_eq_of_isClosedImmersion.solution
 end

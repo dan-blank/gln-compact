@@ -538,7 +538,7 @@ open scoped TensorProduct
 
 namespace EulerCharacteristicDatum
 
-private def _root_.EulerCharacteristicDatum.ext (f : ℕ → ℚ) (Q : ℤ → ℚ) : ℤ → ℚ := fun m =>
+def _root_.EulerCharacteristicDatum.ext (f : ℕ → ℚ) (Q : ℤ → ℚ) : ℤ → ℚ := fun m =>
   if 0 ≤ m then f m.toNat else f 0 - ∑ i ∈ Finset.range (-m).toNat, Q (-(i + 1 : ℕ))
 
 p2m_export "EulerCharacteristicDatum" "ext"

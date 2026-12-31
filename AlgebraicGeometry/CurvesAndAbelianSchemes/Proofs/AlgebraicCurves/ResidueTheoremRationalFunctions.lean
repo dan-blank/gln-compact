@@ -3,6 +3,15 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCu
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.LocalResidue
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlacesOverDVR
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.AdicCompletionLocalRing
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlaceCompletion
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceOrder.MaximalIdeal
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceOrder.NegativeLogValuation
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceOrder.StrictUltrametricEquality
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RationalFunctionField.FiniteZerosAndPoles
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RationalFunctionField.IsCurve
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RationalFunctionField.NonfinitePlaceExistence
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RationalFunctionField.NonfinitePlaceUniqueness
 namespace FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed
 
 namespace MinpolyTraceDual end MinpolyTraceDual
@@ -33,8 +42,6 @@ namespace AdjoinRoot
 p2m_export "AdjoinRoot" "powerBasis_gen lift powerBasis algebraMap_eq liftAlgHom_root mkₐ mk_surjective minpoly_powerBasis_gen_of_monic powerBasis_dim mk_eq_mk mk_eq_zero liftAlgHom algHom_ext aeval_eq root mk map"
 p2m_open "AdjoinRoot"
 end AdjoinRoot
-namespace X1ThirteenOrderOfUnits
-end X1ThirteenOrderOfUnits
 namespace Algebra
 p2m_export "Algebra" "algebraMap_eq_smul_one EssFiniteType IsAlgebraic.of_finite trace_eq_of_algEquiv ofId isIntegral_iff trace FormallyEtale.of_isLocalization FormallyUnramified.of_restrictScalars norm_ne_zero_iff mk algebraMap norm_eq_prod_automorphisms EssFiniteType.comp mem_top FormallyUnramified eq_top_iff adjoin_le finrank_eq_of_equiv_equiv norm IsIntegral.isIntegral FiniteType FormallyEtale FiniteType.adjoin_of_finite IsAlgebraic.isSeparable_of_perfectField algebraMap_self FormallyUnramified.of_isSeparable smul_def FiniteType.trans IsSeparable.of_integral IsSeparable.of_equiv_equiv adjoin IsSeparable.isSeparable rec mem_bot restrictScalars EssFiniteType.of_isLocalization commutes' trace_algebraMap FormallyUnramified.subsingleton_kaehlerDifferential to_smulCommClass FiniteType.adjoin_singleton"
 p2m_open "Algebra"
@@ -65,47 +72,13 @@ namespace IsLocalRing
 p2m_export "IsLocalRing" "eq_maximalIdeal rec ResidueField ker_residue of_surjective maximalIdeal residue_eq_zero_iff mem_maximalIdeal ResidueField.mapEquiv residue_surjective subsingleton_tensorProduct ResidueField.algebraMap_eq residue"
 p2m_open "IsLocalRing"
 end IsLocalRing
-namespace MinpolyDerivativeTrace
-end MinpolyDerivativeTrace
-namespace J1ThirteenPicZeroComparison
-end J1ThirteenPicZeroComparison
-namespace J1ThirteenPicZeroChordChain
-end J1ThirteenPicZeroChordChain
-namespace J1ThirteenPicZeroPlaceCorrespondence
-end J1ThirteenPicZeroPlaceCorrespondence
 namespace J1ThirteenPicZeroPlaceCorrespondence
 namespace PlaceConstruction
 end J1ThirteenPicZeroPlaceCorrespondence.PlaceConstruction
-namespace MinpolyTraceDual
-end MinpolyTraceDual
-namespace X1ThirteenOrderWellDefined
-end X1ThirteenOrderWellDefined
-namespace X1ThirteenFunctionFieldData
-end X1ThirteenFunctionFieldData
-namespace X1ThirteenRiemannRoch
-end X1ThirteenRiemannRoch
 namespace KaehlerDifferential
 p2m_export "KaehlerDifferential" "span_range_map_derivation_of_isLocalization tensorKaehlerEquivOfFormallyEtale finite exact_kerCotangentToTensor_mapBaseChange polynomialEquiv_symm polynomialEquiv mapBaseChange_tmul D span_range_derivation map_surjective range_mapBaseChange mapBaseChange map_D kerCotangentToTensor_toCotangent map"
 p2m_open "KaehlerDifferential"
 end KaehlerDifferential
-namespace MazurTateOrderThirteen
-end MazurTateOrderThirteen
-namespace RiemannRochDimensionUpperBound
-end RiemannRochDimensionUpperBound
-namespace PlaceCorrespondenceReduction
-end PlaceCorrespondenceReduction
-namespace X1ThirteenTowerPowerBasis
-end X1ThirteenTowerPowerBasis
-namespace ProjectiveLineInftyResidue
-end ProjectiveLineInftyResidue
-namespace X1ThirteenSynthesis
-end X1ThirteenSynthesis
-namespace X1ThirteenFiveProperties
-end X1ThirteenFiveProperties
-namespace X1ThirteenLocalDatum
-end X1ThirteenLocalDatum
-namespace PlaceCorrespondenceClosure
-end PlaceCorrespondenceClosure
 namespace ModularCurve
 namespace CanonicalLocalResidue
 end ModularCurve.CanonicalLocalResidue
@@ -458,7 +431,7 @@ p2m_open "AlgebraicCurve.Place AlgebraicCurve"
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 
-private theorem _root_.AlgebraicCurve.Place.ord_add_eq_min {f g : F} (hf : f ≠ 0) (hg : g ≠ 0) (h : v.ord f ≠ v.ord g) :
+theorem _root_.AlgebraicCurve.Place.ord_add_eq_min {f g : F} (hf : f ≠ 0) (hg : g ≠ 0) (h : v.ord f ≠ v.ord g) :
     v.ord (f + g) = min (v.ord f) (v.ord g) := by
   have hval : v.adicValuation f ≠ v.adicValuation g := by
     intro hcon
@@ -578,29 +551,12 @@ section SinglePlace
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 
-private theorem _root_.AlgebraicCurve.Place.ord_nonneg_of_mem {f : F} (hf : f ∈ v.toValuationSubring) : 0 ≤ v.ord f := by
-  rcases eq_or_ne f 0 with rfl | hf0
-  · simp
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨n, u, hu⟩ :=
-    IsDiscreteValuationRing.eq_unit_mul_pow_irreducible
-      (x := (⟨f, hf⟩ : v.toValuationSubring)) (by simpa [Subtype.ext_iff] using hf0) hπ
-  have hcoe : f = ((u : v.toValuationSubring) : F) * ((π : F) ^ (n : ℤ)) := by
-    have h := congrArg (Subtype.val) hu
-    push_cast at h
-    rw [zpow_natCast]
-    exact h
-  rw [hcoe, v.ord_unit_smul_zpow u hπ (n : ℤ)]
-  exact Int.natCast_nonneg n
+private theorem _root_.AlgebraicCurve.Place.ord_nonneg_of_mem {f : F} (hf : f ∈ v.toValuationSubring) : 0 ≤ v.ord f :=
+  _root_.AlgebraicCurve.Place.ord_nonneg_of_mem_placeCompletionAux v hf
 
 p2m_export "AlgebraicCurve.Place" "ord_nonneg_of_mem"
 private theorem _root_.AlgebraicCurve.Place.mem_of_ord_nonneg {f : F} (hf : f ≠ 0) (h : 0 ≤ v.ord f) :
-    f ∈ v.toValuationSubring := by
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hf hπ
-  rw [hu, show v.ord f = (((v.ord f).toNat : ℕ) : ℤ) from (Int.toNat_of_nonneg h).symm,
-    zpow_natCast]
-  exact mul_mem (u : v.toValuationSubring).2 (pow_mem (π : v.toValuationSubring).2 _)
+    f ∈ v.toValuationSubring := _root_.AlgebraicCurve.Place.mem_of_ord_nonneg_localResidueAux v hf h
 
 p2m_export "AlgebraicCurve.Place" "mem_of_ord_nonneg"
 private theorem _root_.AlgebraicCurve.Place.mem_iff_ord_nonneg {f : F} (hf : f ≠ 0) :
@@ -689,30 +645,6 @@ namespace Place
 p2m_export "AlgebraicCurve.Place" "ext coe_algebraMap ResidueField deg FiniteResidue adicValuation adicValuation_ne_zero adicValuation_coe_eq_one_iff adicValuation_coe_irreducible ord ord_zero ord_one ord_mul ord_inv ord_coe_unit ord_coe_irreducible ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow ord_smul ofHeightOneSpectrum ofHeightOneSpectrum_toValuationSubring mk.injEq rec ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring isPrincipalIdealRing' mk adicValuation_valuationSubring mem_iff_adicValuation_le_one isEquiv_adicValuation_of_valuationSubring_eq mem_maximalIdeal_iff_adicValuation_lt_one ord_eq_zero_iff_adicValuation_eq_one isEquiv_adicValuation_ofHeightOneSpectrum ord_ofHeightOneSpectrum_ne_zero_iff dCoord DCoordGenerates dCoord_ne_zero differentialCoeff differentialCoeff_smul_dCoord differentialCoeff_unique differentialCoeff_dCoord differentialCoeff_zero differentialCoeff_smul ordDifferential ordDifferential_smul uniformizer ord_uniformizer uniformizer_ne_zero adicValuation_eq_exp_neg_ord LocalResidueData CanonicalLocalResidueDataK differentialCoeff_ne_zero ramificationIndex ramificationIndex_pos exists_ord_eq_ramificationIndex ramificationIndex_dvd_ord irreducible_mk_comap restrict ord_restrict restrictInclusion coe_restrictInclusion inertiaDeg deg_restrict_mul_inertiaDeg ord_neg mem_of_eval_monic_eq_zero mem_maximalIdeal_iff_ord_pos valuationSubringAlgebra integralClosureAt algebraMap_integralClosureAt_injective maximalIdeal_ne_bot forall_mem_of_restrict_eq fiberCenter mem_fiberCenter_iff_ord_pos toValuationSubring_eq_of_restrict_eq algebraMap_integralClosureAt_ne_zero ord_algebraMap_integralClosureAt fiberCenter_liesOver placeOfPrime restrict_placeOfPrime fiberCenter_placeOfPrime eq_of_fiberCenter_eq finite_setOf_restrict_eq ord_prod"
 p2m_open "AlgebraicCurve.Place AlgebraicCurve"
 
-section Ultrametric
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
-
-private theorem _root_.AlgebraicCurve.Place.ord_add_eq_left {f g : F} (hf : f ≠ 0) (hg : g ≠ 0) (h : v.ord f < v.ord g) :
-    v.ord (f + g) = v.ord f := by
-
-  have hfv := v.adicValuation_ne_zero hf
-  have hgv := v.adicValuation_ne_zero hg
-  have hlt : v.adicValuation g < v.adicValuation f := by
-    rw [← exp_log hfv, ← exp_log hgv]
-    have hlog : log (v.adicValuation g) < log (v.adicValuation f) := by
-      simp only [ord] at h
-      omega
-    exact lt_of_le_of_ne (exp_le_exp.mpr hlog.le)
-      fun hcon => hlog.ne (exp_injective hcon)
-  have h1 : v.adicValuation (f + g) = max (v.adicValuation f) (v.adicValuation g) :=
-    Valuation.map_add_of_distinct_val _ (ne_of_lt hlt).symm
-  rw [max_eq_left hlt.le] at h1
-  simp only [ord, h1]
-
-p2m_export "AlgebraicCurve.Place" "ord_add_eq_left"
-end Ultrametric
-
 end AlgebraicCurve.Place
 
 namespace ModularCurve
@@ -748,7 +680,6 @@ end Place
 
 namespace RationalFunctionField
 p2m_export "AlgebraicCurve.RationalFunctionField" "heightOneSpectrumOfIrreducible heightOneSpectrumOfIrreducible_asIdeal exists_irreducible_span finitePlace finitePlace_def algebraMap_mem_ofHeightOneSpectrum residueFieldEquivOfHeightOneSpectrum deg_ofHeightOneSpectrum deg_finitePlace"
-p2m_open "AlgebraicCurve.RationalFunctionField"
 
 variable (K : Type*) [Field K]
 
@@ -761,13 +692,7 @@ section PlaceInfty
 
 variable [DecidableEq (RatFunc K)]
 
-scoped instance instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncOfClassValuationInftyValuation : Nontrivial (MonoidWithZeroHom.valueGroup (MonoidWithZeroHom.ofClass (RatFunc.inftyValuation K))) := by
-  rw [Subgroup.nontrivial_iff_exists_ne_one]
-  refine ⟨Units.mk0 (RatFunc.inftyValuation K RatFunc.X)
-    (by rw [RatFunc.inftyValuation.X]; exact exp_ne_zero), ?_, ?_⟩
-  · exact MonoidWithZeroHom.mem_valueGroup _ ⟨RatFunc.X, rfl⟩
-  · rw [ne_eq, Units.ext_iff, Units.val_mk0, Units.val_one, RatFunc.inftyValuation.X]
-    simp
+attribute [local instance] AlgebraicCurve.RationalFunctionField.nontrivial_valueGroup_inftyValuation
 
 def placeInfty : Place K (RatFunc K) where
   toValuationSubring := (RatFunc.inftyValuation K).valuationSubring
@@ -790,13 +715,8 @@ theorem inftyValuation_isEquiv_adicValuation :
   (placeInfty K).isEquiv_adicValuation_of_valuationSubring_eq rfl
 
 theorem placeInfty_ne_ofHeightOneSpectrum (w : HeightOneSpectrum K[X]) :
-    placeInfty K ≠ Place.ofHeightOneSpectrum w := by
-  intro h
-  refine RatFunc.adicValuation_not_isEquiv_infty_valuation w
-    ((Valuation.isEquiv_iff_valuationSubring _ _).mpr ?_)
-  have h2 := congrArg Place.toValuationSubring h
-  rw [placeInfty_toValuationSubring, Place.ofHeightOneSpectrum_toValuationSubring] at h2
-  exact h2.symm
+    placeInfty K ≠ Place.ofHeightOneSpectrum w :=
+  _root_.FermatProofs.S_AlgebraicCurve_RationalFunctionField_exists_forall_ne_ofHeightOneSpectrum.AlgebraicCurve.RationalFunctionField.placeInfty'_ne_ofHeightOneSpectrum K w
 
 end PlaceInfty
 
@@ -804,143 +724,15 @@ variable {K}
 
 theorem eq_ofHeightOneSpectrum_or_eq_placeInfty [DecidableEq (RatFunc K)]
     (v : Place K (RatFunc K)) :
-    (∃ w : HeightOneSpectrum K[X], v = Place.ofHeightOneSpectrum w) ∨ v = placeInfty K := by
-  rcases (RatFunc.valuation_isEquiv_infty_or_adic (v := v.adicValuation)).or with h | h
-  · exact Or.inr (Place.ext (v.adicValuation_valuationSubring.symm.trans
-      ((Valuation.isEquiv_iff_valuationSubring _ _).mp h)))
-  · obtain ⟨w, hw, -⟩ := h
-    exact Or.inl ⟨w, Place.ext (v.adicValuation_valuationSubring.symm.trans
-      ((Valuation.isEquiv_iff_valuationSubring _ _).mp hw))⟩
-
-theorem subsingleton_setOf_forall_ne_ofHeightOneSpectrum :
-    {v : Place K (RatFunc K) |
-      ∀ w : HeightOneSpectrum K[X], v ≠ Place.ofHeightOneSpectrum w}.Subsingleton := by
-  classical
-  intro v hv v' hv'
-  rcases eq_ofHeightOneSpectrum_or_eq_placeInfty v with ⟨w, h⟩ | h
-  · exact absurd h (hv w)
-  rcases eq_ofHeightOneSpectrum_or_eq_placeInfty v' with ⟨w, h'⟩ | h'
-  · exact absurd h' (hv' w)
-  rw [h, h']
-
-theorem finite_setOf_valuation_ne_one {f : RatFunc K} (hf : f ≠ 0) :
-    {w : HeightOneSpectrum K[X] | w.valuation (RatFunc K) f ≠ 1}.Finite := by
-  have hnum : (Ideal.span {f.num} : Ideal K[X]) ≠ 0 := by
-    simpa [Ideal.span_singleton_eq_bot] using RatFunc.num_ne_zero hf
-  have hden : (Ideal.span {f.denom} : Ideal K[X]) ≠ 0 := by
-    simpa [Ideal.span_singleton_eq_bot] using f.denom_ne_zero
-  refine Set.Finite.subset ((Ideal.finite_factors hnum).union (Ideal.finite_factors hden))
-    fun w hw => ?_
-  by_contra hcon
-  simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, Ideal.dvd_span_singleton] at hcon
-  refine hw ?_
-  have h1 : w.valuation (RatFunc K) (algebraMap K[X] (RatFunc K) f.num) = 1 :=
-    (HeightOneSpectrum.valuation_eq_one_iff_notMem w).mpr hcon.1
-  have h2 : w.valuation (RatFunc K) (algebraMap K[X] (RatFunc K) f.denom) = 1 :=
-    (HeightOneSpectrum.valuation_eq_one_iff_notMem w).mpr hcon.2
-  rw [show f = algebraMap K[X] (RatFunc K) f.num / algebraMap K[X] (RatFunc K) f.denom from
-    f.num_div_denom.symm, map_div₀, h1, h2]
-  exact div_one 1
-
-theorem finite_setOf_ord_ne_zero {f : RatFunc K} (hf : f ≠ 0) :
-    {v : Place K (RatFunc K) | v.ord f ≠ 0}.Finite := by
-  refine Set.Finite.subset
-    (Set.Finite.union
-      (Set.Finite.image (Place.ofHeightOneSpectrum (K := K))
-        (finite_setOf_valuation_ne_one hf))
-      (Set.Subsingleton.finite subsingleton_setOf_forall_ne_ofHeightOneSpectrum))
-    fun v hv => ?_
-  simp only [Set.mem_ofPred_eq] at hv
-  simp only [Set.mem_union, Set.mem_image, Set.mem_ofPred_eq]
-  by_cases hcase : ∃ w : HeightOneSpectrum K[X], v = Place.ofHeightOneSpectrum w
-  · obtain ⟨w, rfl⟩ := hcase
-    refine Or.inl ⟨w, fun hone => hv ?_, rfl⟩
-    exact ((Place.ofHeightOneSpectrum (K := K) w).ord_eq_zero_iff_adicValuation_eq_one hf).mpr
-      ((Place.isEquiv_adicValuation_ofHeightOneSpectrum (K := K) (F := RatFunc K)
-        w).eq_one_iff_eq_one.mp hone)
-  · exact Or.inr fun w h => hcase ⟨w, h⟩
+    (∃ w : HeightOneSpectrum K[X], v = Place.ofHeightOneSpectrum w) ∨ v = placeInfty K :=
+  _root_.FermatProofs.S_AlgebraicCurve_RationalFunctionField_subsingleton_setOf_forall_ne_ofHeightOneSpectrum.AlgebraicCurve.RationalFunctionField.eq_ofHeightOneSpectrum_or_eq_placeInfty' v
 
 section DegInfty
 
 variable (K) [DecidableEq (RatFunc K)]
 
-theorem exists_sub_algebraMap_intDegree_neg {x : RatFunc K}
-    (hx : RatFunc.inftyValuation K x ≤ 1) :
-    ∃ c : K, x - algebraMap K (RatFunc K) c = 0 ∨
-      (x - algebraMap K (RatFunc K) c).intDegree < 0 := by
-  rcases eq_or_ne x 0 with rfl | hx0
-  · exact ⟨0, Or.inl (by simp)⟩
-  have hdeg : x.intDegree ≤ 0 := by
-    rw [RatFunc.inftyValuation_apply, RatFunc.inftyValuation_of_nonzero K hx0,
-      show (1 : ℤᵐ⁰) = exp 0 from rfl, exp_le_exp] at hx
-    exact hx
-  have hnum0 : x.num ≠ 0 := RatFunc.num_ne_zero hx0
-  have hden0 : x.denom ≠ 0 := x.denom_ne_zero
-  rcases lt_or_eq_of_le hdeg with hlt | heq
-  · exact ⟨0, Or.inr (by simpa using hlt)⟩
-
-  have hndeg : x.num.natDegree = x.denom.natDegree := by
-    have h2 := heq
-    rw [RatFunc.intDegree, sub_eq_zero] at h2
-    exact_mod_cast h2
-  set c : K := x.num.leadingCoeff / x.denom.leadingCoeff with hc
-  have hc0 : c ≠ 0 := by
-    rw [hc]
-    exact div_ne_zero (Polynomial.leadingCoeff_ne_zero.mpr hnum0)
-      (Polynomial.leadingCoeff_ne_zero.mpr hden0)
-  refine ⟨c, ?_⟩
-  have hsub : x - algebraMap K (RatFunc K) c
-      = algebraMap K[X] (RatFunc K) (x.num - Polynomial.C c * x.denom)
-        / algebraMap K[X] (RatFunc K) x.denom := by
-    rw [map_sub, map_mul, sub_div, x.num_div_denom, mul_div_assoc,
-      div_self ((map_ne_zero_iff _ (IsFractionRing.injective K[X] (RatFunc K))).mpr hden0),
-      mul_one, IsScalarTower.algebraMap_apply K K[X] (RatFunc K), Polynomial.algebraMap_eq]
-  rcases eq_or_ne (x.num - Polynomial.C c * x.denom) 0 with hzero | hnz
-  · exact Or.inl (by rw [hsub, hzero, _root_.map_zero, zero_div])
-  refine Or.inr ?_
-  rw [hsub, RatFunc.intDegree_div ((map_ne_zero_iff _
-      (IsFractionRing.injective K[X] (RatFunc K))).mpr hnz)
-    ((map_ne_zero_iff _ (IsFractionRing.injective K[X] (RatFunc K))).mpr hden0),
-    RatFunc.intDegree_polynomial, RatFunc.intDegree_polynomial, sub_neg]
-
-  have hCdeg : (Polynomial.C c * x.denom).degree = x.denom.degree := by
-    rw [Polynomial.degree_mul, Polynomial.degree_C hc0, zero_add]
-  have hdegeq : x.num.degree = (Polynomial.C c * x.denom).degree := by
-    rw [hCdeg, Polynomial.degree_eq_natDegree hnum0, Polynomial.degree_eq_natDegree hden0,
-      hndeg]
-  have hlc : x.num.leadingCoeff = (Polynomial.C c * x.denom).leadingCoeff := by
-    rw [Polynomial.leadingCoeff_mul, Polynomial.leadingCoeff_C, hc,
-      div_mul_cancel₀ _ (Polynomial.leadingCoeff_ne_zero.mpr hden0)]
-  have hlt := Polynomial.degree_sub_lt_left hdegeq hnum0 hlc
-  rw [hdegeq, hCdeg] at hlt
-  exact_mod_cast Polynomial.natDegree_lt_natDegree hnz hlt
-
-theorem deg_placeInfty : (placeInfty K).deg = 1 := by
-  have hbij : Function.Bijective (Algebra.ofId K (placeInfty K).ResidueField) := by
-    constructor
-    · exact fun a b h => (algebraMap K ((placeInfty K).ResidueField)).injective h
-    · intro y
-      obtain ⟨⟨x, hx⟩, rfl⟩ := IsLocalRing.residue_surjective y
-      obtain ⟨c, hc⟩ := exists_sub_algebraMap_intDegree_neg K
-        ((Valuation.mem_valuationSubring_iff _ _).mp hx)
-      refine ⟨c, ?_⟩
-      show IsLocalRing.residue _ (algebraMap K (placeInfty K).toValuationSubring c) = _
-      rw [← sub_eq_zero, ← map_sub, IsLocalRing.residue_eq_zero_iff,
-        Place.mem_maximalIdeal_iff_adicValuation_lt_one]
-      show (placeInfty K).adicValuation (algebraMap K (RatFunc K) c - x) < 1
-      rw [← (inftyValuation_isEquiv_adicValuation K).lt_one_iff_lt_one,
-        show algebraMap K (RatFunc K) c - x = -(x - algebraMap K (RatFunc K) c) from
-          (neg_sub _ _).symm, Valuation.map_neg]
-      rcases hc with hc | hc
-      · rw [hc, _root_.map_zero]
-        exact zero_lt_one
-      · rw [RatFunc.inftyValuation_apply, RatFunc.inftyValuationDef]
-        split
-        · exact zero_lt_one
-        · rw [show (1 : ℤᵐ⁰) = exp 0 from rfl, exp_lt_exp]
-          exact hc
-  rw [Place.deg, ← (AlgEquiv.ofBijective _ hbij).toLinearEquiv.finrank_eq,
-    Module.finrank_self]
+theorem deg_placeInfty : (placeInfty K).deg = 1 :=
+  _root_.FermatProofs.S_AlgebraicCurve_isCurveOver_ratFunc.AlgebraicCurve.RationalFunctionField.deg_placeInfty K
 
 end DegInfty
 
@@ -1020,7 +812,7 @@ section Transport
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 
-private noncomputable def _root_.AlgebraicCurve.Place.uniformizerSubring' : v.toValuationSubring :=
+noncomputable def _root_.AlgebraicCurve.Place.uniformizerSubring' : v.toValuationSubring :=
   (IsDiscreteValuationRing.exists_irreducible v.toValuationSubring).choose
 
 p2m_export "AlgebraicCurve.Place" "uniformizerSubring'"
@@ -1170,7 +962,7 @@ p2m_open "IsDedekindDomain FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc
 
 namespace AlgebraicCurveBasic
 
-p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.RationalFunctionField AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
+p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 open ModularCurve.PlaceCompletion₃ ModularCurve.Ldgr37Ch
 open FunctionFieldResidueTheorem
 
@@ -1311,7 +1103,7 @@ p2m_open "IsDedekindDomain FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc
 
 namespace AlgebraicCurveNotions
 
-p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.RationalFunctionField AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
+p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 open ModularCurve.PlaceCompletion₃ ModularCurve.FunctionFieldResidues ModularCurve.Ldgr35Cs
 open FunctionFieldResidueTheorem
 
@@ -1379,21 +1171,6 @@ p2m_open "AlgebraicCurve.Place"
 
 variable (w : Place K F')
 
-scoped instance instIsLocalHomSubtypeMemValuationSubringToValuationSubringRestrictRingHomRestrictInclusion : IsLocalHom (restrictInclusion F w) where
-  map_nonunit a ha := by
-
-    have hord : w.ord (algebraMap F F' (a : F)) = 0 := by
-      have h := w.ord_coe_unit ha.unit
-      rwa [IsUnit.unit_spec, coe_restrictInclusion] at h
-
-    have ha0 : (a : F) ≠ 0 := by
-      rintro h0
-      obtain ⟨b, hb⟩ := isUnit_iff_exists_inv.mp ha
-      have hb' : algebraMap F F' (a : F) * (b : F') = 1 := congrArg Subtype.val hb
-      rw [h0, _root_.map_zero, zero_mul] at hb'
-      exact zero_ne_one hb'
-    exact (isUnit_mk_comap_iff ha0 a.2).mpr hord
-
 end Place
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place"
 
@@ -1434,33 +1211,6 @@ p2m_open "AlgebraicCurve.Place"
 
 variable (v : Place K F)
 
-theorem mk_mem_maximalIdeal_iff {f : F} (hf : f ∈ v.toValuationSubring) :
-    (⟨f, hf⟩ : v.toValuationSubring) ∈ IsLocalRing.maximalIdeal v.toValuationSubring
-      ↔ f = 0 ∨ 0 < v.ord f := by
-  rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-  constructor
-  · intro hu
-    rcases eq_or_ne f 0 with rfl | hf0
-    · exact Or.inl rfl
-    · refine Or.inr ?_
-      rcases lt_or_eq_of_le (v.ord_nonneg_of_mem hf) with h | h
-      · exact h
-      ·
-        exfalso
-        apply hu
-        rw [← v.adicValuation_coe_eq_one_iff ⟨f, hf⟩]
-        show v.adicValuation f = 1
-        rw [v.adicValuation_eq_exp_neg_ord hf0, ← h, _root_.neg_zero, WithZero.exp_zero]
-  · intro h hu
-    have hne : f ≠ 0 := fun h0 => hu.ne_zero (Subtype.ext h0)
-    have h0 : v.ord f = 0 := by
-      obtain ⟨u, hu'⟩ := hu
-      have hcoe : f = ((u : v.toValuationSubring) : F) := by rw [hu']
-      rw [hcoe]; exact v.ord_coe_unit u
-    rcases h with rfl | hpos
-    · exact hne rfl
-    · omega
-
 end Place
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place"
 
@@ -1495,28 +1245,25 @@ p2m_open "AlgebraicCurve.Place"
 
 variable (v : Place K F)
 
-private def _root_.AlgebraicCurve.Place.uniformizerSubring : v.toValuationSubring :=
-  (IsDiscreteValuationRing.exists_irreducible v.toValuationSubring).choose
-
 p2m_export "AlgebraicCurve.Place" "uniformizerSubring"
 @[scoped simp]
-private theorem _root_.AlgebraicCurve.Place.coe_uniformizerSubring : (v.uniformizerSubring : F) = v.uniformizer := rfl
+private theorem _root_.AlgebraicCurve.Place.coe_uniformizerSubring : (v.uniformizerSubring' : F) = v.uniformizer := rfl
 
 p2m_export "AlgebraicCurve.Place" "coe_uniformizerSubring"
-private theorem _root_.AlgebraicCurve.Place.irreducible_uniformizerSubring : Irreducible v.uniformizerSubring :=
+private theorem _root_.AlgebraicCurve.Place.irreducible_uniformizerSubring : Irreducible v.uniformizerSubring' :=
   (IsDiscreteValuationRing.exists_irreducible v.toValuationSubring).choose_spec
 
 p2m_export "AlgebraicCurve.Place" "irreducible_uniformizerSubring"
 private theorem _root_.AlgebraicCurve.Place.uniformizerSubring_mem_maximalIdeal :
-    v.uniformizerSubring ∈ IsLocalRing.maximalIdeal v.toValuationSubring :=
+    v.uniformizerSubring' ∈ IsLocalRing.maximalIdeal v.toValuationSubring :=
   (IsLocalRing.mem_maximalIdeal _).mpr v.irreducible_uniformizerSubring.not_isUnit
 
 p2m_export "AlgebraicCurve.Place" "uniformizerSubring_mem_maximalIdeal"
-private theorem _root_.AlgebraicCurve.Place.uniformizer_mem : v.uniformizer ∈ v.toValuationSubring :=
-  v.uniformizerSubring.2
+theorem _root_.AlgebraicCurve.Place.uniformizer_mem : v.uniformizer ∈ v.toValuationSubring :=
+  v.uniformizerSubring'.2
 
 p2m_export "AlgebraicCurve.Place" "uniformizer_mem"
-private def _root_.AlgebraicCurve.Place.simplePoleSubmodule : Submodule K F where
+def _root_.AlgebraicCurve.Place.simplePoleSubmodule : Submodule K F where
   carrier := {f | v.uniformizer * f ∈ v.toValuationSubring}
   add_mem' {f g} hf hg := by
     simpa only [Set.mem_ofPred_eq, mul_add] using add_mem hf hg
@@ -1531,12 +1278,12 @@ p2m_export "AlgebraicCurve.Place" "simplePoleSubmodule"
 theorem mem_simplePoleSubmodule {f : F} :
     f ∈ v.simplePoleSubmodule ↔ v.uniformizer * f ∈ v.toValuationSubring := Iff.rfl
 
-private theorem _root_.AlgebraicCurve.Place.mem_simplePoleSubmodule_of_mem {f : F} (hf : f ∈ v.toValuationSubring) :
+theorem _root_.AlgebraicCurve.Place.mem_simplePoleSubmodule_of_mem {f : F} (hf : f ∈ v.toValuationSubring) :
     f ∈ v.simplePoleSubmodule :=
   mul_mem v.uniformizer_mem hf
 
 p2m_export "AlgebraicCurve.Place" "mem_simplePoleSubmodule_of_mem"
-private def _root_.AlgebraicCurve.Place.simplePoleMulUniformizer : v.simplePoleSubmodule →ₗ[K] v.toValuationSubring where
+def _root_.AlgebraicCurve.Place.simplePoleMulUniformizer : v.simplePoleSubmodule →ₗ[K] v.toValuationSubring where
   toFun f := ⟨v.uniformizer * f.1, f.2⟩
   map_add' f g := Subtype.ext (mul_add _ _ _)
   map_smul' c f := Subtype.ext <| by
@@ -1546,7 +1293,7 @@ private def _root_.AlgebraicCurve.Place.simplePoleMulUniformizer : v.simplePoleS
       mul_left_comm]
 
 p2m_export "AlgebraicCurve.Place" "simplePoleMulUniformizer"
-private def _root_.AlgebraicCurve.Place.simplePoleResidueAux : v.simplePoleSubmodule →ₗ[K] v.ResidueField :=
+def _root_.AlgebraicCurve.Place.simplePoleResidueAux : v.simplePoleSubmodule →ₗ[K] v.ResidueField :=
   (Ideal.Quotient.mkₐ K (IsLocalRing.maximalIdeal v.toValuationSubring)).toLinearMap
     ∘ₗ v.simplePoleMulUniformizer
 
@@ -1554,27 +1301,27 @@ p2m_export "AlgebraicCurve.Place" "simplePoleResidueAux"
 theorem simplePoleResidueAux_apply (f : v.simplePoleSubmodule) :
     v.simplePoleResidueAux f = IsLocalRing.residue _ ⟨v.uniformizer * f.1, f.2⟩ := rfl
 
-private theorem _root_.AlgebraicCurve.Place.simplePoleResidueAux_eq_zero_of_mem {f : F} (hf : f ∈ v.toValuationSubring) :
+theorem _root_.AlgebraicCurve.Place.simplePoleResidueAux_eq_zero_of_mem {f : F} (hf : f ∈ v.toValuationSubring) :
     v.simplePoleResidueAux ⟨f, v.mem_simplePoleSubmodule_of_mem hf⟩ = 0 := by
   rw [simplePoleResidueAux_apply, IsLocalRing.residue_eq_zero_iff]
 
   have hmul : (⟨v.uniformizer * f, mul_mem v.uniformizer_mem hf⟩ : v.toValuationSubring)
-      = v.uniformizerSubring * ⟨f, hf⟩ := Subtype.ext rfl
+      = v.uniformizerSubring' * ⟨f, hf⟩ := Subtype.ext rfl
   rw [hmul]
   exact Ideal.mul_mem_right _ _ v.uniformizerSubring_mem_maximalIdeal
 
 p2m_export "AlgebraicCurve.Place" "simplePoleResidueAux_eq_zero_of_mem"
-private def _root_.AlgebraicCurve.Place.localResidueExtend : F →ₗ[K] v.ResidueField :=
+def _root_.AlgebraicCurve.Place.localResidueExtend : F →ₗ[K] v.ResidueField :=
   v.simplePoleResidueAux.exists_extend.choose
 
 p2m_export "AlgebraicCurve.Place" "localResidueExtend"
-private theorem _root_.AlgebraicCurve.Place.localResidueExtend_apply_of_mem {f : F} (hf : f ∈ v.simplePoleSubmodule) :
+theorem _root_.AlgebraicCurve.Place.localResidueExtend_apply_of_mem {f : F} (hf : f ∈ v.simplePoleSubmodule) :
     v.localResidueExtend f = v.simplePoleResidueAux ⟨f, hf⟩ :=
   congrArg (fun φ => φ (⟨f, hf⟩ : v.simplePoleSubmodule))
     v.simplePoleResidueAux.exists_extend.choose_spec
 
 p2m_export "AlgebraicCurve.Place" "localResidueExtend_apply_of_mem"
-private def _root_.AlgebraicCurve.Place.localResidueDataOfExtend : v.LocalResidueData where
+def _root_.AlgebraicCurve.Place.localResidueDataOfExtend : v.LocalResidueData where
   res := v.localResidueExtend
   res_of_mem f hf := by
     rw [v.localResidueExtend_apply_of_mem (v.mem_simplePoleSubmodule_of_mem hf),
@@ -1630,7 +1377,7 @@ namespace ModularCurve
 
 namespace CartierUniformizerPowerResidue
 
-p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.RationalFunctionField AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
+p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
 p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Polynomial"
 
@@ -1680,14 +1427,6 @@ namespace Place
 p2m_export "AlgebraicCurve.Place" "ext coe_algebraMap ResidueField deg FiniteResidue adicValuation adicValuation_ne_zero adicValuation_coe_eq_one_iff adicValuation_coe_irreducible ord ord_zero ord_one ord_mul ord_inv ord_coe_unit ord_coe_irreducible ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow ord_smul ofHeightOneSpectrum ofHeightOneSpectrum_toValuationSubring mk.injEq rec ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring isPrincipalIdealRing' mk adicValuation_valuationSubring mem_iff_adicValuation_le_one isEquiv_adicValuation_of_valuationSubring_eq mem_maximalIdeal_iff_adicValuation_lt_one ord_eq_zero_iff_adicValuation_eq_one isEquiv_adicValuation_ofHeightOneSpectrum ord_ofHeightOneSpectrum_ne_zero_iff dCoord DCoordGenerates dCoord_ne_zero differentialCoeff differentialCoeff_smul_dCoord differentialCoeff_unique differentialCoeff_dCoord differentialCoeff_zero differentialCoeff_smul ordDifferential ordDifferential_smul uniformizer ord_uniformizer uniformizer_ne_zero adicValuation_eq_exp_neg_ord LocalResidueData CanonicalLocalResidueDataK differentialCoeff_ne_zero ramificationIndex ramificationIndex_pos exists_ord_eq_ramificationIndex ramificationIndex_dvd_ord irreducible_mk_comap restrict ord_restrict restrictInclusion coe_restrictInclusion inertiaDeg deg_restrict_mul_inertiaDeg ord_neg mem_of_eval_monic_eq_zero mem_maximalIdeal_iff_ord_pos valuationSubringAlgebra integralClosureAt algebraMap_integralClosureAt_injective maximalIdeal_ne_bot forall_mem_of_restrict_eq fiberCenter mem_fiberCenter_iff_ord_pos toValuationSubring_eq_of_restrict_eq algebraMap_integralClosureAt_ne_zero ord_algebraMap_integralClosureAt fiberCenter_liesOver placeOfPrime restrict_placeOfPrime fiberCenter_placeOfPrime eq_of_fiberCenter_eq finite_setOf_restrict_eq ord_prod"
 p2m_open "AlgebraicCurve.Place"
 
-section DegPos
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
-
-theorem finiteResidue_of_deg_pos (h : 0 < v.deg) : v.FiniteResidue :=
-  ⟨Module.finite_of_finrank_pos h⟩
-
-end DegPos
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place"
 
 end Place
@@ -1695,28 +1434,17 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgCl
 
 namespace RationalFunctionField
 p2m_export "AlgebraicCurve.RationalFunctionField" "heightOneSpectrumOfIrreducible heightOneSpectrumOfIrreducible_asIdeal exists_irreducible_span finitePlace finitePlace_def algebraMap_mem_ofHeightOneSpectrum residueFieldEquivOfHeightOneSpectrum deg_ofHeightOneSpectrum deg_finitePlace"
-p2m_open "AlgebraicCurve.RationalFunctionField"
 
 variable (K : Type*) [Field K]
 
-scoped instance instFiniteResidueOfHeightOneSpectrum (w : HeightOneSpectrum K[X]) :
-    (Place.ofHeightOneSpectrum (K := K) (F := RatFunc K) w).FiniteResidue := by
-  obtain ⟨p, hp, hw⟩ := exists_irreducible_span K w
-  refine Place.finiteResidue_of_deg_pos _ ?_
-  rw [deg_ofHeightOneSpectrum K hw]
-  exact hp.natDegree_pos
+attribute [local instance] FermatProofs.S_AlgebraicCurve_isCurveOver_ratFunc.AlgebraicCurve.RationalFunctionField.instFiniteResidueOfHeightOneSpectrum
 
+open FermatProofs.S_AlgebraicCurve_isCurveOver_ratFunc.AlgebraicCurve (Place.finiteResidue_of_deg_pos)
 scoped instance instFiniteResiduePlaceInfty [DecidableEq (RatFunc K)] :
     (placeInfty K).FiniteResidue :=
   Place.finiteResidue_of_deg_pos _ (by rw [deg_placeInfty K]; exact one_pos)
 
-variable {K} in
-
-scoped instance instFiniteResidue (v : Place K (RatFunc K)) : v.FiniteResidue := by
-  classical
-  rcases eq_ofHeightOneSpectrum_or_eq_placeInfty v with ⟨w, rfl⟩ | rfl
-  · exact instFiniteResidueOfHeightOneSpectrum K w
-  · exact instFiniteResiduePlaceInfty K
+attribute [local instance] FermatProofs.S_AlgebraicCurve_isCurveOver_ratFunc.AlgebraicCurve.RationalFunctionField.instFiniteResidue
 
 end RationalFunctionField
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place"
@@ -1761,27 +1489,27 @@ variable [HasPrincipalDivisors K F]
 
 section RatFuncIntegrality
 
-p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
+p2m_open "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
 variable (K)
 variable [DecidableEq (RatFunc K)]
 
 theorem algebraMap_polynomial_mem_of_ne_placeInfty'
-    {v : Place K (RatFunc K)} (hv : v ≠ placeInfty K) (q : K[X]) :
+    {v : Place K (RatFunc K)} (hv : v ≠ RationalFunctionField.placeInfty K) (q : K[X]) :
     algebraMap K[X] (RatFunc K) q ∈ v.toValuationSubring := by
-  rcases eq_ofHeightOneSpectrum_or_eq_placeInfty v with ⟨w, rfl⟩ | rfl
+  rcases RationalFunctionField.eq_ofHeightOneSpectrum_or_eq_placeInfty v with ⟨w, rfl⟩ | rfl
   · exact algebraMap_mem_ofHeightOneSpectrum K w q
   · exact absurd rfl hv
 
 theorem pow_X_mem_of_ne_placeInfty
-    {v : Place K (RatFunc K)} (hv : v ≠ placeInfty K) (n : ℕ) :
+    {v : Place K (RatFunc K)} (hv : v ≠ RationalFunctionField.placeInfty K) (n : ℕ) :
     (RatFunc.X : RatFunc K) ^ n ∈ v.toValuationSubring := by
   have h : algebraMap K[X] (RatFunc K) (Polynomial.X ^ n) ∈ v.toValuationSubring :=
     algebraMap_polynomial_mem_of_ne_placeInfty' K hv (Polynomial.X ^ n)
   rwa [map_pow, RatFunc.algebraMap_X] at h
 
 theorem pow_X_mul_mem_of_ne_placeInfty
-    {v : Place K (RatFunc K)} (hv : v ≠ placeInfty K) (n : ℕ)
+    {v : Place K (RatFunc K)} (hv : v ≠ RationalFunctionField.placeInfty K) (n : ℕ)
     {g : RatFunc K} (hg : g ∈ v.toValuationSubring) :
     (RatFunc.X : RatFunc K) ^ n * g ∈ v.toValuationSubring :=
   mul_mem (pow_X_mem_of_ne_placeInfty K hv n) hg
@@ -1791,7 +1519,7 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgCl
 
 section ProjectiveLinePolynomialPart
 
-p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
+p2m_open "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
 variable (K)
 variable [DecidableEq (RatFunc K)]
@@ -1800,7 +1528,7 @@ variable [∀ v : Place K (RatFunc K), v.DCoordGenerates] [Nontrivial Ω[(RatFun
 variable [HasPrincipalDivisors K (RatFunc K)]
 
 def P1DifferentialCoeffRegularFinite {ω₀ : Ω[(RatFunc K)⁄K]} (_hω₀ : ω₀ ≠ 0) : Prop :=
-  ∀ v : Place K (RatFunc K), v ≠ placeInfty K →
+  ∀ v : Place K (RatFunc K), v ≠ RationalFunctionField.placeInfty K →
     v.differentialCoeff ω₀ ∈ v.toValuationSubring
 
 variable {K}
@@ -1810,7 +1538,7 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgCl
 
 section ProjectiveLinePrincipalPart
 
-p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
+p2m_open "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
 variable (K)
 variable [DecidableEq (RatFunc K)]
@@ -1828,8 +1556,8 @@ omit [HasCanonicalLocalResidueKStar K (RatFunc K)] [HasCanonicalDivisor (K := K)
   [HasPrincipalDivisors K (RatFunc K)] in
 
 theorem finitePlace_ne_placeInfty {p : K[X]} (hp : Irreducible p) :
-    finitePlace K hp ≠ placeInfty K :=
-  fun h => placeInfty_ne_ofHeightOneSpectrum K _ h.symm
+    finitePlace K hp ≠ RationalFunctionField.placeInfty K :=
+  fun h => RationalFunctionField.placeInfty_ne_ofHeightOneSpectrum K _ h.symm
 
 end ProjectiveLinePrincipalPart
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place"
@@ -1874,7 +1602,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgCl
 
 namespace RationalFunctionField
 p2m_export "AlgebraicCurve.RationalFunctionField" "heightOneSpectrumOfIrreducible heightOneSpectrumOfIrreducible_asIdeal exists_irreducible_span finitePlace finitePlace_def algebraMap_mem_ofHeightOneSpectrum residueFieldEquivOfHeightOneSpectrum deg_ofHeightOneSpectrum deg_finitePlace"
-p2m_open "AlgebraicCurve.RationalFunctionField"
 
 variable (K : Type*) [Field K]
 
@@ -1999,11 +1726,8 @@ theorem ord_placeInfty_X : (placeInfty K).ord (RatFunc.X : RatFunc K) = -1 := by
   rcases Int.isUnit_iff.mp (isUnit_of_dvd_one hdvd) with h | h <;> omega
 
 theorem ord_placeInfty_algebraMap' {q : K[X]} (hq : q ≠ 0) :
-    (placeInfty K).ord (algebraMap K[X] (RatFunc K) q) = -(q.natDegree : ℤ) := by
-  have hq' : algebraMap K[X] (RatFunc K) q ≠ 0 :=
-    (map_ne_zero_iff _ (IsFractionRing.injective K[X] (RatFunc K))).mpr hq
-  rw [ord_placeInfty_eq_intDegree_mul K hq', ord_placeInfty_X, RatFunc.intDegree_polynomial]
-  ring
+    (placeInfty K).ord (algebraMap K[X] (RatFunc K) q) = -(q.natDegree : ℤ) :=
+  _root_.FermatProofs.S_AlgebraicCurve_isCurveOver_ratFunc.AlgebraicCurve.RationalFunctionField.ord_placeInfty_algebraMap hq
 
 end PlaceInfty
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place"
@@ -2136,17 +1860,6 @@ p2m_export "AlgebraicCurve.Place" "exists_coeff_ord_ne_zero"
 end SupportTransfer
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place"
 
-section Chart
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-variable {R : Type*} [CommRing R] [IsDedekindDomain R] [Algebra R F] [IsFractionRing R F]
-variable (w : Place K F)
-
-private def chartHom (hw : ∀ r : R, algebraMap R F r ∈ w.toValuationSubring) :
-    R →+* w.toValuationSubring :=
-  (algebraMap R F).codRestrict w.toValuationSubring.toSubring hw
-
-end Chart
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place"
 
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place"
@@ -2160,6 +1873,7 @@ variable {K : Type*} [Field K] {F' : Type*} [Field F'] [Algebra K F']
   [Algebra (RatFunc K) F'] [IsScalarTower K (RatFunc K) F']
   [FiniteDimensional (RatFunc K) F'] [Algebra.IsSeparable (RatFunc K) F']
 
+open FermatProofs.S_AlgebraicCurve_RationalFunctionField_finite_setOf_ord_ne_zero.AlgebraicCurve.RationalFunctionField (rowMain)
 theorem finite_setOf_ord_ne_zero_of_finiteDimensional {f : F'} (hf : f ≠ 0) :
     {w : Place K F' | w.ord f ≠ 0}.Finite := by
   classical
@@ -2171,7 +1885,7 @@ theorem finite_setOf_ord_ne_zero_of_finiteDimensional {f : F'} (hf : f ≠ 0) :
   ·
     rcases eq_or_ne (P.coeff i) 0 with h0 | h0
     · simp [h0]
-    · exact RationalFunctionField.finite_setOf_ord_ne_zero h0
+    · exact rowMain h0
   ·
     intro w hw
     obtain ⟨i, hi, hci, hord⟩ := w.exists_coeff_ord_ne_zero (F := RatFunc K) hf hw
@@ -2212,17 +1926,13 @@ section CotangentSpaceLemmas
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 
-private noncomputable def _root_.AlgebraicCurve.Place.uniformizerSubring'' : v.toValuationSubring :=
-  (IsDiscreteValuationRing.exists_irreducible v.toValuationSubring).choose
-
-p2m_export "AlgebraicCurve.Place" "uniformizerSubring''"
 @[reducible] private noncomputable def _root_.AlgebraicCurve.Place.polynomialAlgebra : Algebra K[X] v.toValuationSubring :=
-  (Polynomial.aeval (R := K) v.uniformizerSubring'').toRingHom.toAlgebra
+  (Polynomial.aeval (R := K) v.uniformizerSubring').toRingHom.toAlgebra
 
 p2m_export "AlgebraicCurve.Place" "polynomialAlgebra"
 private theorem _root_.AlgebraicCurve.Place.polynomialAlgebra_algebraMap_X :
     letI := v.polynomialAlgebra
-    algebraMap K[X] v.toValuationSubring X = v.uniformizerSubring'' :=
+    algebraMap K[X] v.toValuationSubring X = v.uniformizerSubring' :=
   aeval_X _
 
 p2m_export "AlgebraicCurve.Place" "polynomialAlgebra_algebraMap_X"
@@ -2231,7 +1941,7 @@ p2m_export "AlgebraicCurve.Place" "polynomialAlgebra_algebraMap_X"
     IsScalarTower K K[X] v.toValuationSubring := by
   let := v.polynomialAlgebra
   refine IsScalarTower.of_algebraMap_eq fun a => ?_
-  show _ = aeval v.uniformizerSubring'' (algebraMap K K[X] a)
+  show _ = aeval v.uniformizerSubring' (algebraMap K K[X] a)
   simp [Polynomial.algebraMap_eq, aeval_C]
 
 p2m_export "AlgebraicCurve.Place" "polynomialIsScalarTower"
@@ -2240,7 +1950,7 @@ private theorem _root_.AlgebraicCurve.Place.range_mapBaseChange_le_span_D_unifor
     letI := v.polynomialIsScalarTower
     LinearMap.range (KaehlerDifferential.mapBaseChange K K[X] v.toValuationSubring)
       ≤ Submodule.span v.toValuationSubring
-          {KaehlerDifferential.D K v.toValuationSubring v.uniformizerSubring''} := by
+          {KaehlerDifferential.D K v.toValuationSubring v.uniformizerSubring'} := by
   let := v.polynomialAlgebra
   let := v.polynomialIsScalarTower
   rintro _ ⟨t, rfl⟩
@@ -2253,7 +1963,7 @@ private theorem _root_.AlgebraicCurve.Place.range_mapBaseChange_le_span_D_unifor
         ((KaehlerDifferential.polynomialEquiv K).symm_apply_apply ω).symm.trans
           (KaehlerDifferential.polynomialEquiv_symm K _),
       LinearMap.map_smul, KaehlerDifferential.map_D,
-      show algebraMap K[X] v.toValuationSubring X = v.uniformizerSubring'' from aeval_X _,
+      show algebraMap K[X] v.toValuationSubring X = v.uniformizerSubring' from aeval_X _,
       ← algebraMap_smul (A := v.toValuationSubring)]
     exact Submodule.smul_mem _ b
       (Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _))
@@ -2277,7 +1987,7 @@ private theorem _root_.AlgebraicCurve.Place.span_D_uniformizer_eq_top_of_subsing
       letI := v.polynomialAlgebra
       Subsingleton Ω[v.toValuationSubring⁄K[X]]) :
     Submodule.span v.toValuationSubring
-      {KaehlerDifferential.D K v.toValuationSubring v.uniformizerSubring''} = ⊤ := by
+      {KaehlerDifferential.D K v.toValuationSubring v.uniformizerSubring'} = ⊤ := by
   refine top_le_iff.mp ?_
   rw [← v.range_mapBaseChange_eq_top_of_subsingleton hsub]
   exact v.range_mapBaseChange_le_span_D_uniformizer
@@ -2542,7 +2252,7 @@ p2m_open "AlgebraicCurve.Place"
 
 variable (v : Place K F)
 
-private def _root_.AlgebraicCurve.Place.poleSubmodule (n : ℕ) : Submodule K F where
+def _root_.AlgebraicCurve.Place.poleSubmodule (n : ℕ) : Submodule K F where
   carrier := {f | v.uniformizer ^ n * f ∈ v.toValuationSubring}
   add_mem' {f g} hf hg := by
     simpa only [Set.mem_ofPred_eq, mul_add] using add_mem hf hg
@@ -2558,16 +2268,16 @@ private theorem _root_.AlgebraicCurve.Place.mem_poleSubmodule {n : ℕ} {f : F} 
     f ∈ v.poleSubmodule n ↔ v.uniformizer ^ n * f ∈ v.toValuationSubring := Iff.rfl
 
 p2m_export "AlgebraicCurve.Place" "mem_poleSubmodule"
-private theorem _root_.AlgebraicCurve.Place.uniformizer_pow_ne_zero (n : ℕ) : (v.uniformizer ^ n : F) ≠ 0 :=
+theorem _root_.AlgebraicCurve.Place.uniformizer_pow_ne_zero (n : ℕ) : (v.uniformizer ^ n : F) ≠ 0 :=
   pow_ne_zero n v.uniformizer_ne_zero
 
 p2m_export "AlgebraicCurve.Place" "uniformizer_pow_ne_zero"
-private theorem _root_.AlgebraicCurve.Place.ord_uniformizer_pow (n : ℕ) : v.ord (v.uniformizer ^ n) = (n : ℤ) := by
+theorem _root_.AlgebraicCurve.Place.ord_uniformizer_pow (n : ℕ) : v.ord (v.uniformizer ^ n) = (n : ℤ) := by
   rw [show (v.uniformizer ^ n : F) = v.uniformizer ^ (n : ℤ) from (zpow_natCast _ n).symm,
     v.ord_zpow, v.ord_uniformizer, mul_one]
 
 p2m_export "AlgebraicCurve.Place" "ord_uniformizer_pow"
-private theorem _root_.AlgebraicCurve.Place.coe_poleSubmodule_zero :
+theorem _root_.AlgebraicCurve.Place.coe_poleSubmodule_zero :
     (v.poleSubmodule 0 : Set F) = (v.toValuationSubring : Set F) := by
   ext f; simp [mem_poleSubmodule]
 
@@ -2577,14 +2287,14 @@ private theorem _root_.AlgebraicCurve.Place.poleSubmodule_one : v.poleSubmodule 
   ext f; simp [mem_poleSubmodule, mem_simplePoleSubmodule]
 
 p2m_export "AlgebraicCurve.Place" "poleSubmodule_one"
-private theorem _root_.AlgebraicCurve.Place.mem_poleSubmodule_iff_ord {n : ℕ} {f : F} (hf : f ≠ 0) :
+theorem _root_.AlgebraicCurve.Place.mem_poleSubmodule_iff_ord {n : ℕ} {f : F} (hf : f ≠ 0) :
     f ∈ v.poleSubmodule n ↔ -(n : ℤ) ≤ v.ord f := by
   rw [mem_poleSubmodule, v.mem_iff_ord_nonneg (mul_ne_zero (v.uniformizer_pow_ne_zero n) hf),
     v.ord_mul (v.uniformizer_pow_ne_zero n) hf, v.ord_uniformizer_pow]
   omega
 
 p2m_export "AlgebraicCurve.Place" "mem_poleSubmodule_iff_ord"
-private theorem _root_.AlgebraicCurve.Place.poleSubmodule_mono : Monotone v.poleSubmodule := by
+theorem _root_.AlgebraicCurve.Place.poleSubmodule_mono : Monotone v.poleSubmodule := by
   intro m n hmn f hf
   rcases eq_or_ne f 0 with rfl | hf0
   · exact zero_mem _
@@ -2593,7 +2303,7 @@ private theorem _root_.AlgebraicCurve.Place.poleSubmodule_mono : Monotone v.pole
     omega
 
 p2m_export "AlgebraicCurve.Place" "poleSubmodule_mono"
-private def _root_.AlgebraicCurve.Place.poleMulUniformizerPow (n : ℕ) : v.poleSubmodule n →ₗ[K] v.toValuationSubring where
+def _root_.AlgebraicCurve.Place.poleMulUniformizerPow (n : ℕ) : v.poleSubmodule n →ₗ[K] v.toValuationSubring where
   toFun f := ⟨v.uniformizer ^ n * f.1, f.2⟩
   map_add' f g := Subtype.ext (mul_add _ _ _)
   map_smul' c f := Subtype.ext <| by
@@ -2603,7 +2313,7 @@ private def _root_.AlgebraicCurve.Place.poleMulUniformizerPow (n : ℕ) : v.pole
       mul_left_comm]
 
 p2m_export "AlgebraicCurve.Place" "poleMulUniformizerPow"
-private def _root_.AlgebraicCurve.Place.laurentTailCoeff (n : ℕ) : v.poleSubmodule n →ₗ[K] v.ResidueField :=
+def _root_.AlgebraicCurve.Place.laurentTailCoeff (n : ℕ) : v.poleSubmodule n →ₗ[K] v.ResidueField :=
   (Ideal.Quotient.mkₐ K (IsLocalRing.maximalIdeal v.toValuationSubring)).toLinearMap
     ∘ₗ v.poleMulUniformizerPow n
 
@@ -2611,7 +2321,7 @@ p2m_export "AlgebraicCurve.Place" "laurentTailCoeff"
 theorem laurentTailCoeff_apply {n : ℕ} (f : v.poleSubmodule n) :
     v.laurentTailCoeff n f = IsLocalRing.residue _ ⟨v.uniformizer ^ n * f.1, f.2⟩ := rfl
 
-private theorem _root_.AlgebraicCurve.Place.laurentTail_remainder_mem_poleSubmodule {n : ℕ} {f : F}
+theorem _root_.AlgebraicCurve.Place.laurentTail_remainder_mem_poleSubmodule {n : ℕ} {f : F}
     (hf : f ∈ v.poleSubmodule (n + 1)) {c : v.toValuationSubring}
     (hc : IsLocalRing.residue _ c = v.laurentTailCoeff (n + 1) ⟨f, hf⟩) :
     f - (c : F) * (v.uniformizer ^ (n + 1))⁻¹ ∈ v.poleSubmodule n := by
@@ -2709,12 +2419,6 @@ theorem t3_evalₐ_zero_depth (z : AdicCompletion I R) :
     Ideal.Quotient.subsingleton_iff.mpr (by rw [pow_zero, Ideal.one_eq_top])
   exact Subsingleton.elim _ _
 
-theorem t3_evalₐ_algebraMap (n : ℕ) (r : R) :
-    AdicCompletion.evalₐ I n (algebraMap R (AdicCompletion I R) r)
-      = Ideal.Quotient.mk (I ^ n) r := by
-  rw [AdicCompletion.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply,
-    AdicCompletion.evalₐ_of]
-
 theorem t3_evalₐ_factor {m n : ℕ} (hmn : m ≤ n) (z : AdicCompletion I R) :
     Ideal.Quotient.factor (Ideal.pow_le_pow_right hmn) (AdicCompletion.evalₐ I n z)
       = AdicCompletion.evalₐ I m z := by
@@ -2735,7 +2439,7 @@ theorem t3_evalₐ_succ_mul_eq_zero {n : ℕ} {r : R} (hr : r ∈ I)
     {z : AdicCompletion I R} (h : AdicCompletion.evalₐ I n z = 0) :
     AdicCompletion.evalₐ I (n + 1) (algebraMap R (AdicCompletion I R) r * z) = 0 := by
   obtain ⟨w, hw, hwz⟩ := t3_exists_rep_of_evalₐ_eq_zero I h
-  rw [map_mul, t3_evalₐ_algebraMap, hwz, ← map_mul,
+  rw [map_mul, AdicCompletion.evalₐ_algebraMap, hwz, ← map_mul,
     Ideal.Quotient.eq_zero_iff_mem, pow_succ']
   exact Ideal.mul_mem_mul hr hw
 
@@ -2784,7 +2488,7 @@ theorem t3_evalDepth_one_eq_zero_of_residueHat (v : Place K F)
 
 theorem t3_eq_uniformizer_mul_of_mem_maximalIdeal (v : Place K F)
     {w : v.toValuationSubring} (hw : w ∈ maximalIdeal v.toValuationSubring) :
-    ∃ u : v.toValuationSubring, w = v.uniformizerSubring * u := by
+    ∃ u : v.toValuationSubring, w = v.uniformizerSubring' * u := by
   rw [v.irreducible_uniformizerSubring.maximalIdeal_eq, Ideal.mem_span_singleton] at hw
   exact hw
 
@@ -2792,7 +2496,7 @@ theorem t3_exists_uniformizer_factor (v : Place K F)
     {x : placeRingCompletion v} (hx : completionResidueMap v x = 0) (n : ℕ) :
     ∃ u : v.toValuationSubring,
       AdicCompletion.evalₐ (maximalIdeal v.toValuationSubring) n
-        (x - algebraMap v.toValuationSubring (placeRingCompletion v) v.uniformizerSubring
+        (x - algebraMap v.toValuationSubring (placeRingCompletion v) v.uniformizerSubring'
           * algebraMap v.toValuationSubring (placeRingCompletion v) u) = 0 := by
   rcases n with _ | n
   · exact ⟨0, t3_evalₐ_zero_depth _ _⟩
@@ -2808,7 +2512,7 @@ theorem t3_exists_uniformizer_factor (v : Place K F)
       rwa [pow_one] at hmem
     obtain ⟨u, hu⟩ := t3_eq_uniformizer_mul_of_mem_maximalIdeal v hwm
     refine ⟨u, ?_⟩
-    rw [map_sub, map_mul, t3_evalₐ_algebraMap, t3_evalₐ_algebraMap,
+    rw [map_sub, map_mul, AdicCompletion.evalₐ_algebraMap, AdicCompletion.evalₐ_algebraMap,
       ← map_mul, ← hu, ← hw, sub_self]
 
 theorem t3_sigma_taylor_expansion (v : Place K F)
@@ -2817,7 +2521,7 @@ theorem t3_sigma_taylor_expansion (v : Place K F)
       AdicCompletion.evalₐ (maximalIdeal v.toValuationSubring) n
         (x - ∑ i ∈ Finset.range n, S.lift (a i)
           * algebraMap v.toValuationSubring (placeRingCompletion v)
-              v.uniformizerSubring ^ i) = 0 := by
+              v.uniformizerSubring' ^ i) = 0 := by
   induction n generalizing x with
   | zero => exact ⟨fun _ => 0, t3_evalₐ_zero_depth _ _⟩
   | succ n ih =>
@@ -2833,35 +2537,35 @@ theorem t3_sigma_taylor_expansion (v : Place K F)
     show AdicCompletion.evalₐ (maximalIdeal v.toValuationSubring) (n + 1)
         (x - ((∑ i ∈ Finset.range n, S.lift (a i)
             * algebraMap v.toValuationSubring (placeRingCompletion v)
-                v.uniformizerSubring ^ (i + 1))
+                v.uniformizerSubring' ^ (i + 1))
           + S.lift (completionResidueMap v x)
             * algebraMap v.toValuationSubring (placeRingCompletion v)
-                v.uniformizerSubring ^ 0)) = 0
+                v.uniformizerSubring' ^ 0)) = 0
     have hsum : ∑ i ∈ Finset.range n, S.lift (a i)
           * algebraMap v.toValuationSubring (placeRingCompletion v)
-              v.uniformizerSubring ^ (i + 1)
-        = algebraMap v.toValuationSubring (placeRingCompletion v) v.uniformizerSubring
+              v.uniformizerSubring' ^ (i + 1)
+        = algebraMap v.toValuationSubring (placeRingCompletion v) v.uniformizerSubring'
           * ∑ i ∈ Finset.range n, S.lift (a i)
             * algebraMap v.toValuationSubring (placeRingCompletion v)
-                v.uniformizerSubring ^ i := by
+                v.uniformizerSubring' ^ i := by
       rw [Finset.mul_sum]
       exact Finset.sum_congr rfl fun i _ => by ring
     rw [hsum, pow_zero, mul_one]
     have hdecomp : x - (algebraMap v.toValuationSubring (placeRingCompletion v)
-            v.uniformizerSubring
+            v.uniformizerSubring'
           * ∑ i ∈ Finset.range n, S.lift (a i)
             * algebraMap v.toValuationSubring (placeRingCompletion v)
-                v.uniformizerSubring ^ i
+                v.uniformizerSubring' ^ i
           + S.lift (completionResidueMap v x))
         = (x - S.lift (completionResidueMap v x)
             - algebraMap v.toValuationSubring (placeRingCompletion v)
-                v.uniformizerSubring
+                v.uniformizerSubring'
               * algebraMap v.toValuationSubring (placeRingCompletion v) u)
-          + algebraMap v.toValuationSubring (placeRingCompletion v) v.uniformizerSubring
+          + algebraMap v.toValuationSubring (placeRingCompletion v) v.uniformizerSubring'
             * (algebraMap v.toValuationSubring (placeRingCompletion v) u
               - ∑ i ∈ Finset.range n, S.lift (a i)
                 * algebraMap v.toValuationSubring (placeRingCompletion v)
-                    v.uniformizerSubring ^ i) := by
+                    v.uniformizerSubring' ^ i) := by
       ring
     rw [hdecomp, map_add, hu, hshift, add_zero]
 
@@ -2897,7 +2601,7 @@ p2m_export "AlgebraicCurve" "Place Place.ext Place.deg Place.FiniteResidue Divis
 p2m_open "AlgebraicCurve"
 
 p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Polynomial"
-p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
+p2m_open "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
 variable (K : Type*) [Field K] [DecidableEq (RatFunc K)]
 
@@ -2956,14 +2660,6 @@ namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Place.ext Place.deg Place.FiniteResidue Divisor Divisor.degree Divisor.degree_single HasPrincipalDivisors Pic0 Place.ord_smul Place.ofHeightOneSpectrum Place.ofHeightOneSpectrum_toValuationSubring HasPrincipalDivisors.exists_divisor Place.FiniteResidue.finite Place.toValuationSubring Place.mem_iff_adicValuation_le_one Place.mem_maximalIdeal_iff_adicValuation_lt_one Place.isEquiv_adicValuation_ofHeightOneSpectrum Place.ord_ofHeightOneSpectrum_ne_zero_iff IsCurveOver Place.ordDifferential Place.ord_uniformizer Place.uniformizer_ne_zero diagonalHom diagonalHom_apply adeleSpace diagonal_mem_adeleSpace HasCanonicalDivisor Place.CanonicalLocalResidueDataK HasLocalResidue HasCanonicalLocalResidueKStar kaehlerResidueTermKFam kaehlerResidueTermKFam_apply kaehlerResidueTermKFam_eq_zero_of_ord_nonneg weilOfKaehlerK weilOfKaehlerK_apply ResidueTheoremK Place.finite_setOf_restrict_eq Place.ord_prod"
 p2m_open "AlgebraicCurve"
 
-theorem le_exp_neg_one_of_lt_one {x : ℤᵐ⁰} (hx : x < 1) : x ≤ exp (-1 : ℤ) := by
-  rcases eq_or_ne x 0 with rfl | hx0
-  · exact zero_le
-  · rw [← exp_log hx0] at hx ⊢
-    rw [show (1 : ℤᵐ⁰) = exp 0 from rfl, exp_lt_exp] at hx
-    rw [exp_le_exp]
-    omega
-
 namespace Place
 p2m_export "AlgebraicCurve.Place" "ext coe_algebraMap ResidueField deg FiniteResidue adicValuation adicValuation_ne_zero adicValuation_coe_eq_one_iff adicValuation_coe_irreducible ord ord_zero ord_one ord_mul ord_inv ord_coe_unit ord_coe_irreducible ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow ord_smul ofHeightOneSpectrum ofHeightOneSpectrum_toValuationSubring mk.injEq rec ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring isPrincipalIdealRing' mk adicValuation_valuationSubring mem_iff_adicValuation_le_one isEquiv_adicValuation_of_valuationSubring_eq mem_maximalIdeal_iff_adicValuation_lt_one ord_eq_zero_iff_adicValuation_eq_one isEquiv_adicValuation_ofHeightOneSpectrum ord_ofHeightOneSpectrum_ne_zero_iff dCoord DCoordGenerates dCoord_ne_zero differentialCoeff differentialCoeff_smul_dCoord differentialCoeff_unique differentialCoeff_dCoord differentialCoeff_zero differentialCoeff_smul ordDifferential ordDifferential_smul uniformizer ord_uniformizer uniformizer_ne_zero adicValuation_eq_exp_neg_ord LocalResidueData CanonicalLocalResidueDataK differentialCoeff_ne_zero ramificationIndex ramificationIndex_pos exists_ord_eq_ramificationIndex ramificationIndex_dvd_ord irreducible_mk_comap restrict ord_restrict restrictInclusion coe_restrictInclusion inertiaDeg deg_restrict_mul_inertiaDeg ord_neg mem_of_eval_monic_eq_zero mem_maximalIdeal_iff_ord_pos valuationSubringAlgebra integralClosureAt algebraMap_integralClosureAt_injective maximalIdeal_ne_bot forall_mem_of_restrict_eq fiberCenter mem_fiberCenter_iff_ord_pos toValuationSubring_eq_of_restrict_eq algebraMap_integralClosureAt_ne_zero ord_algebraMap_integralClosureAt fiberCenter_liesOver placeOfPrime restrict_placeOfPrime fiberCenter_placeOfPrime eq_of_fiberCenter_eq finite_setOf_restrict_eq ord_prod"
 p2m_open "AlgebraicCurve.Place"
@@ -2975,104 +2671,24 @@ private theorem _root_.AlgebraicCurve.Place.isUnit_algebraMap {c : K} (hc : c �
   (isUnit_iff_ne_zero.mpr hc).map _
 
 p2m_export "AlgebraicCurve.Place" "isUnit_algebraMap"
-private theorem _root_.AlgebraicCurve.Place.adicValuation_algebraMap {c : K} (hc : c ≠ 0) :
-    v.adicValuation (algebraMap K F c) = 1 := by
-  rw [← v.coe_algebraMap]
-  exact (v.adicValuation_coe_eq_one_iff _).mpr (v.isUnit_algebraMap hc)
-
 p2m_export "AlgebraicCurve.Place" "adicValuation_algebraMap"
-private theorem _root_.AlgebraicCurve.Place.ord_algebraMap (c : K) : v.ord (algebraMap K F c) = 0 := by
-  rcases eq_or_ne c 0 with rfl | hc
-  · rw [_root_.map_zero, v.ord_zero]
-  · simp only [ord, v.adicValuation_algebraMap hc, log_one, _root_.neg_zero]
-
 p2m_export "AlgebraicCurve.Place" "ord_algebraMap"
-private theorem _root_.AlgebraicCurve.Place.ord_eq_neg_log_of_valuationSubring_eq (w : Valuation F ℤᵐ⁰)
-    (hw : w.valuationSubring = v.toValuationSubring) {π : F} (hπ : w π = exp (-1 : ℤ))
-    {f : F} (hf : f ≠ 0) : v.ord f = -log (w f) := by
-  have hequiv : w.IsEquiv v.adicValuation :=
-    v.isEquiv_adicValuation_of_valuationSubring_eq hw
-  have hexp_lt : (exp (-1 : ℤ) : ℤᵐ⁰) < 1 := by
-    rw [show (1 : ℤᵐ⁰) = exp 0 from rfl]
-    exact exp_lt_exp.mpr (by omega)
-
-  obtain ⟨π₀, hπ₀⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  have hadic_π₀ : v.adicValuation (π₀ : F) = exp (-1 : ℤ) := v.adicValuation_coe_irreducible hπ₀
-
-  have hwπ₀ : w (π₀ : F) = exp (-1 : ℤ) := by
-    refine le_antisymm (le_exp_neg_one_of_lt_one (hequiv.lt_one_iff_lt_one.mpr ?_)) ?_
-    · rw [hadic_π₀]
-      exact hexp_lt
-    · rw [← hπ]
-      refine (hequiv π π₀).mpr ?_
-      rw [hadic_π₀]
-      refine le_exp_neg_one_of_lt_one (hequiv.lt_one_iff_lt_one.mp ?_)
-      rw [hπ]
-      exact hexp_lt
-
-  obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hf hπ₀
-  have hwu : w ((u : v.toValuationSubring) : F) = 1 :=
-    hequiv.eq_one_iff_eq_one.mpr ((v.adicValuation_coe_eq_one_iff _).mpr u.isUnit)
-  set n := v.ord f with hn
-  rw [hu, map_mul, map_zpow₀, hwu, hwπ₀, one_mul, log_zpow, log_exp, smul_eq_mul]
-  ring
-
 p2m_export "AlgebraicCurve.Place" "ord_eq_neg_log_of_valuationSubring_eq"
 end Place
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place"
 
 namespace RationalFunctionField
 p2m_export "AlgebraicCurve.RationalFunctionField" "heightOneSpectrumOfIrreducible heightOneSpectrumOfIrreducible_asIdeal exists_irreducible_span finitePlace finitePlace_def algebraMap_mem_ofHeightOneSpectrum residueFieldEquivOfHeightOneSpectrum deg_ofHeightOneSpectrum deg_finitePlace"
-p2m_open "AlgebraicCurve.RationalFunctionField"
 
 variable {K : Type*} [Field K]
-
-theorem ord_ofHeightOneSpectrum_eq_neg_log (w : HeightOneSpectrum K[X]) {p : K[X]}
-    (hp : p ≠ 0) (hw : w.asIdeal = Ideal.span {p}) {f : RatFunc K} (hf : f ≠ 0) :
-    (Place.ofHeightOneSpectrum (K := K) (F := RatFunc K) w).ord f
-      = -log (w.valuation (RatFunc K) f) := by
-  have hval : w.valuation (RatFunc K) (algebraMap K[X] (RatFunc K) p) = exp (-1 : ℤ) := by
-    have h := w.intValuation_singleton hp hw
-    rw [← h]
-    simpa using w.valuation_of_algebraMap (K := RatFunc K) p
-  exact (Place.ofHeightOneSpectrum (K := K) (F := RatFunc K)
-    w).ord_eq_neg_log_of_valuationSubring_eq (w.valuation (RatFunc K)) rfl hval hf
-
-theorem ord_ofHeightOneSpectrum_of_span (w : HeightOneSpectrum K[X]) {p : K[X]}
-    (hp : p ≠ 0) (hw : w.asIdeal = Ideal.span {p}) :
-    (Place.ofHeightOneSpectrum (K := K) (F := RatFunc K) w).ord
-      (algebraMap K[X] (RatFunc K) p) = 1 := by
-  have hval : w.valuation (RatFunc K) (algebraMap K[X] (RatFunc K) p) = exp (-1 : ℤ) := by
-    have h := w.intValuation_singleton hp hw
-    rw [← h]
-    simpa using w.valuation_of_algebraMap (K := RatFunc K) p
-  rw [ord_ofHeightOneSpectrum_eq_neg_log w hp hw (RatFunc.algebraMap_ne_zero hp), hval]
-  simp [log_exp]
-
-theorem ord_ofHeightOneSpectrum_eq_zero_of_notMem (w : HeightOneSpectrum K[X]) {q : K[X]}
-    (hq : q ≠ 0) (hmem : q ∉ w.asIdeal) :
-    (Place.ofHeightOneSpectrum (K := K) (F := RatFunc K) w).ord
-      (algebraMap K[X] (RatFunc K) q) = 0 := by
-  by_contra h
-  exact hmem
-    ((Place.ord_ofHeightOneSpectrum_ne_zero_iff (K := K) (F := RatFunc K) w hq).mp h)
 
 section PlaceInftyOrd
 
 variable [DecidableEq (RatFunc K)]
 
 theorem ord_placeInfty {f : RatFunc K} (hf : f ≠ 0) :
-    (placeInfty K).ord f = -f.intDegree := by
-  have hπ : RatFunc.inftyValuation K (RatFunc.X)⁻¹ = exp (-1 : ℤ) := by
-    rw [map_inv₀, RatFunc.inftyValuation.X]
-    exact (exp_neg (1 : ℤ)).symm
-  rw [(placeInfty K).ord_eq_neg_log_of_valuationSubring_eq (RatFunc.inftyValuation K) rfl hπ
-      hf,
-    RatFunc.inftyValuation_apply, RatFunc.inftyValuation_of_nonzero K hf, log_exp]
-
-theorem ord_placeInfty_algebraMap {q : K[X]} (hq : q ≠ 0) :
-    (placeInfty K).ord (algebraMap K[X] (RatFunc K) q) = -(q.natDegree : ℤ) := by
-  rw [ord_placeInfty (RatFunc.algebraMap_ne_zero hq), RatFunc.intDegree_polynomial]
+    (placeInfty K).ord f = -f.intDegree :=
+  _root_.FermatProofs.S_AlgebraicCurve_isCurveOver_ratFunc.AlgebraicCurve.RationalFunctionField.ord_placeInfty hf
 
 end PlaceInftyOrd
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place"
@@ -3085,124 +2701,27 @@ theorem single_add_single_apply_eq_ord {p : K[X]} (hp : Irreducible p)
     (v : Place K (RatFunc K)) :
     (Finsupp.single (finitePlace K hp) (1 : ℤ)
         + Finsupp.single (placeInfty K) (-(p.natDegree : ℤ))) v
-      = v.ord (algebraMap K[X] (RatFunc K) p) := by
-  have hp0 : p ≠ 0 := hp.ne_zero
-  rw [Finsupp.add_apply]
-  rcases eq_ofHeightOneSpectrum_or_eq_placeInfty v with ⟨w, rfl⟩ | rfl
-  ·
-    rw [Finsupp.single_eq_of_ne (Ne.symm (placeInfty_ne_ofHeightOneSpectrum K w)), add_zero]
-    by_cases hcase :
-        Place.ofHeightOneSpectrum (K := K) (F := RatFunc K) w = finitePlace K hp
-    ·
-      rw [hcase, Finsupp.single_eq_same]
-      exact (ord_ofHeightOneSpectrum_of_span (heightOneSpectrumOfIrreducible K hp) hp0
-        (heightOneSpectrumOfIrreducible_asIdeal K hp)).symm
-    ·
-      rw [Finsupp.single_eq_of_ne hcase]
-      refine (ord_ofHeightOneSpectrum_eq_zero_of_notMem w hp0 fun hmem => hcase ?_).symm
-
-      have hspan : Ideal.span {p} = w.asIdeal :=
-        (PrincipalIdealRing.isMaximal_of_irreducible hp).eq_of_le w.isPrime.ne_top
-          ((Ideal.span_singleton_le_iff_mem _).mpr hmem)
-      have hwp : w = heightOneSpectrumOfIrreducible K hp :=
-        HeightOneSpectrum.ext
-          (hspan.symm.trans (heightOneSpectrumOfIrreducible_asIdeal K hp).symm)
-      rw [hwp, finitePlace_def]
-  ·
-    rw [Finsupp.single_eq_of_ne
-        (show placeInfty K ≠ finitePlace K hp from
-          placeInfty_ne_ofHeightOneSpectrum K (heightOneSpectrumOfIrreducible K hp)),
-      Finsupp.single_eq_same, zero_add]
-    exact (ord_placeInfty_algebraMap hp0).symm
+      = v.ord (algebraMap K[X] (RatFunc K) p) :=
+  _root_.FermatProofs.S_AlgebraicCurve_isCurveOver_ratFunc.AlgebraicCurve.RationalFunctionField.single_add_single_apply_eq_ord hp v
 
 theorem degree_single_add_single {p : K[X]} (hp : Irreducible p) :
     Divisor.degree (Finsupp.single (finitePlace K hp) (1 : ℤ)
-        + Finsupp.single (placeInfty K) (-(p.natDegree : ℤ))) = 0 := by
-  rw [map_add, Divisor.degree_single, Divisor.degree_single, deg_finitePlace, deg_placeInfty]
-  push_cast
-  ring
+        + Finsupp.single (placeInfty K) (-(p.natDegree : ℤ))) = 0 :=
+  _root_.FermatProofs.S_AlgebraicCurve_isCurveOver_ratFunc.AlgebraicCurve.RationalFunctionField.degree_single_add_single hp
 
 end IrreducibleDivisor
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place"
 
-theorem degree_eq_zero_of_forall_eq_ord_algebraMap (q : K[X]) :
-    ∀ D : Divisor K (RatFunc K),
-      (∀ v : Place K (RatFunc K), D v = v.ord (algebraMap K[X] (RatFunc K) q)) →
-      Divisor.degree D = 0 := by
-  classical
-  refine UniqueFactorizationMonoid.induction_on_prime q ?_ ?_ ?_
-  ·
-    intro D hD
-    have hzero : D = 0 := by
-      ext v
-      simp [hD v]
-    rw [hzero, _root_.map_zero]
-  ·
-    intro x hx D hD
-    obtain ⟨r, -, rfl⟩ := Polynomial.isUnit_iff.mp hx
-    have hC : (algebraMap K[X] (RatFunc K)) (Polynomial.C r) = algebraMap K (RatFunc K) r := by
-      rw [← Polynomial.algebraMap_eq, ← IsScalarTower.algebraMap_apply]
-    have hzero : D = 0 := by
-      ext v
-      rw [hD v, hC, v.ord_algebraMap]
-      simp
-    rw [hzero, _root_.map_zero]
-  ·
-    intro a p ha hp ih D hD
-    have hp' : algebraMap K[X] (RatFunc K) p ≠ 0 := RatFunc.algebraMap_ne_zero hp.ne_zero
-    have ha' : algebraMap K[X] (RatFunc K) a ≠ 0 := RatFunc.algebraMap_ne_zero ha
-    set Dp : Divisor K (RatFunc K) :=
-      Finsupp.single (finitePlace K hp.irreducible) (1 : ℤ)
-        + Finsupp.single (placeInfty K) (-(p.natDegree : ℤ)) with hDp_def
-    have hDp : ∀ v : Place K (RatFunc K), Dp v = v.ord (algebraMap K[X] (RatFunc K) p) :=
-      fun v => single_add_single_apply_eq_ord hp.irreducible v
-
-    have hDa : ∀ v : Place K (RatFunc K),
-        (D - Dp) v = v.ord (algebraMap K[X] (RatFunc K) a) := by
-      intro v
-      rw [Finsupp.sub_apply, hD v, hDp v, map_mul, v.ord_mul hp' ha']
-      ring
-    have hdeg_p : Divisor.degree Dp = 0 := degree_single_add_single hp.irreducible
-    have hdeg_a : Divisor.degree (D - Dp) = 0 := ih (D - Dp) hDa
-    have hsplit : D = Dp + (D - Dp) := by abel
-    rw [hsplit, map_add, hdeg_p, zero_add]
-    exact hdeg_a
-
+open FermatProofs.S_AlgebraicCurve_RationalFunctionField_finite_setOf_ord_ne_zero.AlgebraicCurve.RationalFunctionField (rowMain)
 def principalDivisor {f : RatFunc K} (hf : f ≠ 0) : Divisor K (RatFunc K) :=
-  ⟨(finite_setOf_ord_ne_zero hf).toFinset, fun v => v.ord f, fun v => by
+  ⟨(rowMain hf).toFinset, fun v => v.ord f, fun v => by
     simp [Set.Finite.mem_toFinset]⟩
 
 @[scoped simp]
 theorem principalDivisor_apply {f : RatFunc K} (hf : f ≠ 0) (v : Place K (RatFunc K)) :
     principalDivisor hf v = v.ord f := rfl
 
-theorem degree_eq_zero_of_forall_eq_ord {f : RatFunc K} (D : Divisor K (RatFunc K))
-    (hD : ∀ v : Place K (RatFunc K), D v = v.ord f) : Divisor.degree D = 0 := by
-  rcases eq_or_ne f 0 with rfl | hf
-  · have hzero : D = 0 := by
-      ext v
-      simp [hD v]
-    rw [hzero, _root_.map_zero]
-  · have hden : f.denom ≠ 0 := f.denom_ne_zero
-    have hdenF : algebraMap K[X] (RatFunc K) f.denom ≠ 0 := RatFunc.algebraMap_ne_zero hden
-
-    have hsplit : ∀ v : Place K (RatFunc K),
-        (D + principalDivisor hdenF) v = v.ord (algebraMap K[X] (RatFunc K) f.num) := by
-      intro v
-      rw [Finsupp.add_apply, hD v, principalDivisor_apply]
-      have hmul : f * algebraMap K[X] (RatFunc K) f.denom
-          = algebraMap K[X] (RatFunc K) f.num :=
-        ((div_eq_iff hdenF).mp f.num_div_denom).symm
-      have h2 := v.ord_mul hf hdenF
-      rw [hmul] at h2
-      exact h2.symm
-    have h1 := degree_eq_zero_of_forall_eq_ord_algebraMap f.num
-      (D + principalDivisor hdenF) hsplit
-    have h2 := degree_eq_zero_of_forall_eq_ord_algebraMap f.denom
-      (principalDivisor hdenF) fun _ => rfl
-    rw [map_add, h2, add_zero] at h1
-    exact h1
-
+open FermatProofs.S_AlgebraicCurve_isCurveOver_ratFunc.AlgebraicCurve.RationalFunctionField (degree_eq_zero_of_forall_eq_ord)
 theorem degree_principalDivisor {f : RatFunc K} (hf : f ≠ 0) :
     Divisor.degree (principalDivisor hf) = 0 :=
   degree_eq_zero_of_forall_eq_ord (principalDivisor hf) fun _ => rfl
@@ -3236,7 +2755,7 @@ p2m_export "AlgebraicCurve" "Place Place.ext Place.deg Place.FiniteResidue Divis
 p2m_open "AlgebraicCurve"
 
 p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Polynomial"
-p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
+p2m_open "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
 variable (K : Type*) [Field K] [DecidableEq (RatFunc K)]
 
@@ -3249,13 +2768,13 @@ theorem D_ratFuncX_eq_neg_X_sq_smul_D_inv :
   (KaehlerDifferential.D K (RatFunc K)).leibniz_of_mul_eq_one
     (mul_inv_cancel₀ RatFunc.X_ne_zero)
 
-theorem ord_placeInfty_X_inv : (placeInfty K).ord (RatFunc.X : RatFunc K)⁻¹ = 1 := by
-  rw [(placeInfty K).ord_inv, ord_placeInfty_X, neg_neg]
+theorem ord_placeInfty_X_inv : (RationalFunctionField.placeInfty K).ord (RatFunc.X : RatFunc K)⁻¹ = 1 := by
+  rw [(RationalFunctionField.placeInfty K).ord_inv, ord_placeInfty_X, neg_neg]
 
 theorem ord_placeInfty_X_pow (n : ℕ) :
-    (placeInfty K).ord ((RatFunc.X : RatFunc K) ^ n) = -(n : ℤ) := by
+    (RationalFunctionField.placeInfty K).ord ((RatFunc.X : RatFunc K) ^ n) = -(n : ℤ) := by
   rw [show ((RatFunc.X : RatFunc K) ^ n) = (RatFunc.X : RatFunc K) ^ (n : ℤ) from
-    (zpow_natCast _ n).symm, (placeInfty K).ord_zpow, ord_placeInfty_X]
+    (zpow_natCast _ n).symm, (RationalFunctionField.placeInfty K).ord_zpow, ord_placeInfty_X]
   ring
 
 section NonVanishing
@@ -3265,11 +2784,11 @@ variable [∀ v : Place K (RatFunc K), v.DCoordGenerates] [Nontrivial Ω[(RatFun
 theorem D_ratFuncX_inv_ne_zero (hwd : OrdDifferentialWellDefined K (RatFunc K)) :
     KaehlerDifferential.D K (RatFunc K) (RatFunc.X : RatFunc K)⁻¹ ≠ 0 := by
   obtain ⟨u, -, hueq⟩ :=
-    hwd (placeInfty K) (RatFunc.X : RatFunc K)⁻¹ (placeInfty K).uniformizer
-      (ord_placeInfty_X_inv K) (placeInfty K).ord_uniformizer
+    hwd (RationalFunctionField.placeInfty K) (RatFunc.X : RatFunc K)⁻¹ (RationalFunctionField.placeInfty K).uniformizer
+      (ord_placeInfty_X_inv K) (RationalFunctionField.placeInfty K).ord_uniformizer
   intro h0
-  refine (placeInfty K).dCoord_ne_zero ?_
-  show KaehlerDifferential.D K (RatFunc K) (placeInfty K).uniformizer = 0
+  refine (RationalFunctionField.placeInfty K).dCoord_ne_zero ?_
+  show KaehlerDifferential.D K (RatFunc K) (RationalFunctionField.placeInfty K).uniformizer = 0
   rw [hueq, h0, smul_zero]
 
 end NonVanishing
@@ -3280,23 +2799,23 @@ section DifferentialCoeff
 variable [∀ v : Place K (RatFunc K), v.DCoordGenerates] [Nontrivial Ω[(RatFunc K)⁄K]]
 
 theorem differentialCoeff_placeInfty_D_X_eq :
-    (placeInfty K).differentialCoeff (KaehlerDifferential.D K (RatFunc K) RatFunc.X)
+    (RationalFunctionField.placeInfty K).differentialCoeff (KaehlerDifferential.D K (RatFunc K) RatFunc.X)
       = (-(RatFunc.X : RatFunc K) ^ 2) *
-          (placeInfty K).differentialCoeff
+          (RationalFunctionField.placeInfty K).differentialCoeff
             (KaehlerDifferential.D K (RatFunc K) (RatFunc.X : RatFunc K)⁻¹) := by
-  rw [D_ratFuncX_eq_neg_X_sq_smul_D_inv, (placeInfty K).differentialCoeff_smul]
+  rw [D_ratFuncX_eq_neg_X_sq_smul_D_inv, (RationalFunctionField.placeInfty K).differentialCoeff_smul]
 
 theorem ord_differentialCoeff_placeInfty_D_X_inv_eq_zero
     (hwd : OrdDifferentialWellDefined K (RatFunc K)) :
-    (placeInfty K).ord
-        ((placeInfty K).differentialCoeff
+    (RationalFunctionField.placeInfty K).ord
+        ((RationalFunctionField.placeInfty K).differentialCoeff
           (KaehlerDifferential.D K (RatFunc K) (RatFunc.X : RatFunc K)⁻¹)) = 0 := by
   obtain ⟨u, hu0, hueq⟩ :=
-    hwd (placeInfty K) (placeInfty K).uniformizer (RatFunc.X : RatFunc K)⁻¹
-      (placeInfty K).ord_uniformizer (ord_placeInfty_X_inv K)
-  rw [(placeInfty K).differentialCoeff_unique
+    hwd (RationalFunctionField.placeInfty K) (RationalFunctionField.placeInfty K).uniformizer (RatFunc.X : RatFunc K)⁻¹
+      (RationalFunctionField.placeInfty K).ord_uniformizer (ord_placeInfty_X_inv K)
+  rw [(RationalFunctionField.placeInfty K).differentialCoeff_unique
     (show KaehlerDifferential.D K (RatFunc K) (RatFunc.X : RatFunc K)⁻¹
-        = u • (placeInfty K).dCoord from hueq), hu0]
+        = u • (RationalFunctionField.placeInfty K).dCoord from hueq), hu0]
 
 end DifferentialCoeff
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place"
@@ -3307,12 +2826,12 @@ variable [∀ v : Place K (RatFunc K), v.DCoordGenerates] [Nontrivial Ω[(RatFun
 
 theorem ordDifferential_placeInfty_D_ratFuncX
     (hwd : OrdDifferentialWellDefined K (RatFunc K)) :
-    (placeInfty K).ordDifferential
+    (RationalFunctionField.placeInfty K).ordDifferential
         (KaehlerDifferential.D K (RatFunc K) (RatFunc.X : RatFunc K)) = -2 := by
   rw [Place.ordDifferential, differentialCoeff_placeInfty_D_X_eq K, neg_mul,
-    (placeInfty K).ord_neg,
-    (placeInfty K).ord_mul (pow_ne_zero 2 RatFunc.X_ne_zero)
-      ((placeInfty K).differentialCoeff_ne_zero (D_ratFuncX_inv_ne_zero K hwd)),
+    (RationalFunctionField.placeInfty K).ord_neg,
+    (RationalFunctionField.placeInfty K).ord_mul (pow_ne_zero 2 RatFunc.X_ne_zero)
+      ((RationalFunctionField.placeInfty K).differentialCoeff_ne_zero (D_ratFuncX_inv_ne_zero K hwd)),
     ord_placeInfty_X_pow K 2, ord_differentialCoeff_placeInfty_D_X_inv_eq_zero K hwd]
   norm_num
 
@@ -3734,31 +3253,27 @@ section LocalResidueLemmas
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 
-private noncomputable def _root_.AlgebraicCurve.Place.uniformizerSubring''' : v.toValuationSubring :=
-  (IsDiscreteValuationRing.exists_irreducible v.toValuationSubring).choose
-
-p2m_export "AlgebraicCurve.Place" "uniformizerSubring'''"
-private theorem _root_.AlgebraicCurve.Place.irreducible_uniformizerSubring''' : Irreducible v.uniformizerSubring''' :=
+private theorem _root_.AlgebraicCurve.Place.irreducible_uniformizerSubring''' : Irreducible v.uniformizerSubring' :=
   (IsDiscreteValuationRing.exists_irreducible v.toValuationSubring).choose_spec
 
 p2m_export "AlgebraicCurve.Place" "irreducible_uniformizerSubring'''"
 private theorem _root_.AlgebraicCurve.Place.maximalIdeal_eq_span_uniformizer :
-    IsLocalRing.maximalIdeal v.toValuationSubring = Ideal.span {v.uniformizerSubring'''} :=
+    IsLocalRing.maximalIdeal v.toValuationSubring = Ideal.span {v.uniformizerSubring'} :=
   (IsDiscreteValuationRing.irreducible_iff_uniformizer _).mp v.irreducible_uniformizerSubring'''
 
 p2m_export "AlgebraicCurve.Place" "maximalIdeal_eq_span_uniformizer"
 private theorem _root_.AlgebraicCurve.Place.D_polynomialAlgebra_uniformizer :
     letI := v.polynomialAlgebra
-    KaehlerDifferential.D K[X] v.toValuationSubring v.uniformizerSubring''' = 0 := by
+    KaehlerDifferential.D K[X] v.toValuationSubring v.uniformizerSubring' = 0 := by
   let := v.polynomialAlgebra
-  rw [show v.uniformizerSubring''' = algebraMap K[X] v.toValuationSubring X from
+  rw [show v.uniformizerSubring' = algebraMap K[X] v.toValuationSubring X from
     (v.polynomialAlgebra_algebraMap_X).symm]
   exact (KaehlerDifferential.D K[X] v.toValuationSubring).map_algebraMap X
 
 p2m_export "AlgebraicCurve.Place" "D_polynomialAlgebra_uniformizer"
 private theorem _root_.AlgebraicCurve.Place.ker_algebraMap_residueField_eq_span :
     RingHom.ker (algebraMap v.toValuationSubring v.ResidueField)
-      = Ideal.span {v.uniformizerSubring'''} := by
+      = Ideal.span {v.uniformizerSubring'} := by
   rw [IsLocalRing.ResidueField.algebraMap_eq, IsLocalRing.ker_residue,
     v.maximalIdeal_eq_span_uniformizer]
 
@@ -3938,7 +3453,7 @@ p2m_open "AlgebraicCurve.Place"
 
 variable (v : Place K F)
 
-private theorem _root_.AlgebraicCurve.Place.exists_mem_poleSubmodule (f : F) : ∃ n, f ∈ v.poleSubmodule n := by
+theorem _root_.AlgebraicCurve.Place.exists_mem_poleSubmodule (f : F) : ∃ n, f ∈ v.poleSubmodule n := by
   rcases eq_or_ne f 0 with rfl | hf0
   · exact ⟨0, zero_mem _⟩
   · refine ⟨(-v.ord f).toNat, ?_⟩
@@ -3992,12 +3507,12 @@ p2m_open "AlgebraicCurve.Place"
 
 variable (v : Place K F)
 
-private theorem _root_.AlgebraicCurve.Place.uniformizer_pow_inv_mem_poleSubmodule_self (m : ℕ) :
+theorem _root_.AlgebraicCurve.Place.uniformizer_pow_inv_mem_poleSubmodule_self (m : ℕ) :
     (v.uniformizer ^ (m + 2))⁻¹ ∈ v.poleSubmodule (m + 2) :=
   (uniformizer_pow_inv_mem_poleSubmodule_succ v (m + 1)).1
 
 p2m_export "AlgebraicCurve.Place" "uniformizer_pow_inv_mem_poleSubmodule_self"
-private theorem _root_.AlgebraicCurve.Place.higherPoleMonomial_sum_mem_poleSubmodule {s : Finset ℕ} {N : ℕ}
+theorem _root_.AlgebraicCurve.Place.higherPoleMonomial_sum_mem_poleSubmodule {s : Finset ℕ} {N : ℕ}
     (hs : ∀ m ∈ s, m < N) (c : ℕ → K) :
     ∑ m ∈ s, c m • (v.uniformizer ^ (m + 2))⁻¹ ∈ v.poleSubmodule (N + 1) :=
   Submodule.sum_mem _ fun m hm =>
@@ -4006,7 +3521,7 @@ private theorem _root_.AlgebraicCurve.Place.higherPoleMonomial_sum_mem_poleSubmo
         (v.uniformizer_pow_inv_mem_poleSubmodule_self m)
 
 p2m_export "AlgebraicCurve.Place" "higherPoleMonomial_sum_mem_poleSubmodule"
-private theorem _root_.AlgebraicCurve.Place.higherPoleMonomial_coeff_eq_zero_of_mem (s : Finset ℕ) (c : ℕ → K)
+theorem _root_.AlgebraicCurve.Place.higherPoleMonomial_coeff_eq_zero_of_mem (s : Finset ℕ) (c : ℕ → K)
     (hmem : ∑ m ∈ s, c m • (v.uniformizer ^ (m + 2))⁻¹ ∈ v.poleSubmodule 1) :
     ∀ m ∈ s, c m = 0 := by
   induction s using Finset.induction_on_max with
@@ -4037,7 +3552,7 @@ private theorem _root_.AlgebraicCurve.Place.higherPoleMonomial_coeff_eq_zero_of_
       rwa [hcN, zero_smul, zero_add] at hmem
 
 p2m_export "AlgebraicCurve.Place" "higherPoleMonomial_coeff_eq_zero_of_mem"
-private theorem _root_.AlgebraicCurve.Place.linearIndependent_higherPoleMonomial_mkQ :
+theorem _root_.AlgebraicCurve.Place.linearIndependent_higherPoleMonomial_mkQ :
     LinearIndependent K
       (fun m : ℕ => (v.poleSubmodule 1).mkQ ((v.uniformizer ^ (m + 2))⁻¹)) := by
   rw [linearIndependent_iff']
@@ -4048,7 +3563,7 @@ private theorem _root_.AlgebraicCurve.Place.linearIndependent_higherPoleMonomial
   rwa [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero] at h
 
 p2m_export "AlgebraicCurve.Place" "linearIndependent_higherPoleMonomial_mkQ"
-private def _root_.AlgebraicCurve.Place.higherPoleCorrectionAux :
+def _root_.AlgebraicCurve.Place.higherPoleCorrectionAux :
     Submodule.span K
         (Set.range fun m : ℕ => (v.poleSubmodule 1).mkQ ((v.uniformizer ^ (m + 2))⁻¹))
       →ₗ[K] v.ResidueField :=
@@ -4056,18 +3571,18 @@ private def _root_.AlgebraicCurve.Place.higherPoleCorrectionAux :
     (fun m => v.localResidueExtend ((v.uniformizer ^ (m + 2))⁻¹))
 
 p2m_export "AlgebraicCurve.Place" "higherPoleCorrectionAux"
-private def _root_.AlgebraicCurve.Place.higherPoleCorrection : F →ₗ[K] v.ResidueField :=
+def _root_.AlgebraicCurve.Place.higherPoleCorrection : F →ₗ[K] v.ResidueField :=
   v.higherPoleCorrectionAux.exists_extend.choose ∘ₗ (v.poleSubmodule 1).mkQ
 
 p2m_export "AlgebraicCurve.Place" "higherPoleCorrection"
-private theorem _root_.AlgebraicCurve.Place.higherPoleCorrection_apply_of_mem {f : F} (hf : f ∈ v.poleSubmodule 1) :
+theorem _root_.AlgebraicCurve.Place.higherPoleCorrection_apply_of_mem {f : F} (hf : f ∈ v.poleSubmodule 1) :
     v.higherPoleCorrection f = 0 := by
   unfold higherPoleCorrection
   rw [LinearMap.comp_apply, Submodule.mkQ_apply, (Submodule.Quotient.mk_eq_zero _).mpr hf,
     _root_.map_zero]
 
 p2m_export "AlgebraicCurve.Place" "higherPoleCorrection_apply_of_mem"
-private theorem _root_.AlgebraicCurve.Place.higherPoleCorrection_uniformizer_pow_inv (m : ℕ) :
+theorem _root_.AlgebraicCurve.Place.higherPoleCorrection_uniformizer_pow_inv (m : ℕ) :
     v.higherPoleCorrection ((v.uniformizer ^ (m + 2))⁻¹)
       = v.localResidueExtend ((v.uniformizer ^ (m + 2))⁻¹) := by
 
@@ -4086,7 +3601,7 @@ private theorem _root_.AlgebraicCurve.Place.higherPoleCorrection_uniformizer_pow
   rwa [Basis.span_apply] at hb
 
 p2m_export "AlgebraicCurve.Place" "higherPoleCorrection_uniformizer_pow_inv"
-private def _root_.AlgebraicCurve.Place.canonicalLocalResidueDataKOfExtend : v.CanonicalLocalResidueDataK where
+def _root_.AlgebraicCurve.Place.canonicalLocalResidueDataKOfExtend : v.CanonicalLocalResidueDataK where
   res := v.localResidueExtend - v.higherPoleCorrection
   res_of_mem f hf := by
     have h1 : f ∈ v.poleSubmodule 1 :=
@@ -4161,7 +3676,7 @@ variable (v : Place K F)
 namespace CanonicalLocalResidueDataK p2m_export "AlgebraicCurve.Place.CanonicalLocalResidueDataK" "toLocalResidueData res_higherPoleMonomial rec mk.injEq mk" end CanonicalLocalResidueDataK
 namespace CanonicalLocalResidueDataK
 p2m_open_scoped "AlgebraicCurve.Place.CanonicalLocalResidueDataK" in
-private theorem _root_.AlgebraicCurve.Place.CanonicalLocalResidueDataK.res_algebraMap_mul_uniformizer_pow_inv
+theorem _root_.AlgebraicCurve.Place.CanonicalLocalResidueDataK.res_algebraMap_mul_uniformizer_pow_inv
     (R : v.CanonicalLocalResidueDataK) {n : ℕ} (hn : 1 ≤ n) (c : K) :
     R.res ((algebraMap K F c) * (v.uniformizer ^ (n + 1))⁻¹) = 0 := by
   have h : (algebraMap K F c) * (v.uniformizer ^ (n + 1))⁻¹
@@ -4204,7 +3719,7 @@ namespace ModularCurve
 
 namespace UnitNormalFormLaurent
 
-p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.RationalFunctionField AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
+p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
 p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Polynomial"
 
@@ -4396,7 +3911,7 @@ p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFun
 
 namespace AlgebraicCurveConstructions
 
-p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.RationalFunctionField AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
+p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 open ModularCurve.PlaceCompletion₃ ModularCurve.CompletionEvaluation
 open AlgebraicCurveNotions
 
@@ -4408,18 +3923,18 @@ theorem t2_evalDepth_of_uniformizer_mul (v : Place K F) {n : ℕ}
     {z : placeRingCompletion v}
     (h : AdicCompletion.evalₐ (maximalIdeal v.toValuationSubring) (n + 1)
         (algebraMap v.toValuationSubring (placeRingCompletion v)
-            v.uniformizerSubring * z) = 0) :
+            v.uniformizerSubring' * z) = 0) :
     AdicCompletion.evalₐ (maximalIdeal v.toValuationSubring) n z = 0 := by
   obtain ⟨w, hw⟩ := Ideal.Quotient.mk_surjective
     (AdicCompletion.evalₐ (maximalIdeal v.toValuationSubring) (n + 1) z)
-  rw [map_mul, t3_evalₐ_algebraMap, ← hw, ← map_mul,
+  rw [map_mul, AdicCompletion.evalₐ_algebraMap, ← hw, ← map_mul,
     Ideal.Quotient.eq_zero_iff_mem, v.irreducible_uniformizerSubring.maximalIdeal_eq,
     Ideal.span_singleton_pow, Ideal.mem_span_singleton] at h
   obtain ⟨u, hu⟩ := h
-  have hw' : v.uniformizerSubring * w
-      = v.uniformizerSubring * (v.uniformizerSubring ^ n * u) := by
+  have hw' : v.uniformizerSubring' * w
+      = v.uniformizerSubring' * (v.uniformizerSubring' ^ n * u) := by
     rw [hu, pow_succ', mul_assoc]
-  have hcancel : w = v.uniformizerSubring ^ n * u :=
+  have hcancel : w = v.uniformizerSubring' ^ n * u :=
     mul_left_cancel₀ v.irreducible_uniformizerSubring.ne_zero hw'
   have hfac := t3_evalₐ_factor (maximalIdeal v.toValuationSubring)
     (Nat.le_succ n) z
@@ -4443,7 +3958,7 @@ theorem t2_taylor_coeff_eq_zero_of_depth (v : Place K F)
       AdicCompletion.evalₐ (maximalIdeal v.toValuationSubring) n
         (∑ i ∈ Finset.range n, S.lift (a i)
           * algebraMap v.toValuationSubring (placeRingCompletion v)
-              v.uniformizerSubring ^ i) = 0 →
+              v.uniformizerSubring' ^ i) = 0 →
       ∀ i < n, a i = 0 := by
   intro n
   induction n with
@@ -4452,11 +3967,11 @@ theorem t2_taylor_coeff_eq_zero_of_depth (v : Place K F)
     intro a h
     have hsplit : (∑ i ∈ Finset.range (n + 1), S.lift (a i)
           * algebraMap v.toValuationSubring (placeRingCompletion v)
-              v.uniformizerSubring ^ i)
-        = algebraMap v.toValuationSubring (placeRingCompletion v) v.uniformizerSubring
+              v.uniformizerSubring' ^ i)
+        = algebraMap v.toValuationSubring (placeRingCompletion v) v.uniformizerSubring'
             * (∑ i ∈ Finset.range n, S.lift (a (i + 1))
               * algebraMap v.toValuationSubring (placeRingCompletion v)
-                  v.uniformizerSubring ^ i)
+                  v.uniformizerSubring' ^ i)
           + S.lift (a 0) := by
       rw [Finset.sum_range_succ', pow_zero, mul_one, Finset.mul_sum]
       congr 1
@@ -4465,13 +3980,13 @@ theorem t2_taylor_coeff_eq_zero_of_depth (v : Place K F)
       (show 1 ≤ n + 1 by omega)
       (∑ i ∈ Finset.range (n + 1), S.lift (a i)
         * algebraMap v.toValuationSubring (placeRingCompletion v)
-            v.uniformizerSubring ^ i)
+            v.uniformizerSubring' ^ i)
     rw [h, _root_.map_zero] at hfac1
     have hT1 : AdicCompletion.evalₐ (maximalIdeal v.toValuationSubring) 1
-        (algebraMap v.toValuationSubring (placeRingCompletion v) v.uniformizerSubring
+        (algebraMap v.toValuationSubring (placeRingCompletion v) v.uniformizerSubring'
           * (∑ i ∈ Finset.range n, S.lift (a (i + 1))
             * algebraMap v.toValuationSubring (placeRingCompletion v)
-                v.uniformizerSubring ^ i)) = 0 :=
+                v.uniformizerSubring' ^ i)) = 0 :=
       t3_evalₐ_succ_mul_eq_zero (maximalIdeal v.toValuationSubring)
         v.uniformizerSubring_mem_maximalIdeal
         (t3_evalₐ_zero_depth (maximalIdeal v.toValuationSubring) _)
@@ -4484,7 +3999,7 @@ theorem t2_taylor_coeff_eq_zero_of_depth (v : Place K F)
     have hT : AdicCompletion.evalₐ (maximalIdeal v.toValuationSubring) n
         (∑ i ∈ Finset.range n, S.lift (a (i + 1))
           * algebraMap v.toValuationSubring (placeRingCompletion v)
-              v.uniformizerSubring ^ i) = 0 := by
+              v.uniformizerSubring' ^ i) = 0 := by
       apply t2_evalDepth_of_uniformizer_mul v
       have h' := h
       rw [hsplit, ha0, _root_.map_zero, add_zero] at h'
@@ -4529,7 +4044,7 @@ p2m_open "AlgebraicCurve"
 
 p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Polynomial"
 
-p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
+p2m_open "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
 variable (K : Type*) [Field K]
 
@@ -4605,6 +4120,7 @@ theorem not_dvd_derivative_of_sq_not_dvd {p : K[X]} (hp : Irreducible p) (hsep :
 
 variable {K}
 
+open FermatProofs.S_AlgebraicCurve_isCurveOver_ratFunc.AlgebraicCurve.RationalFunctionField (ord_ofHeightOneSpectrum_of_span)
 theorem not_dvd_derivative_of_ord_eq_one {w : HeightOneSpectrum K[X]} {p : K[X]}
     (hp : Irreducible p) (hwp : w.asIdeal = Ideal.span {p}) (hsep : p.Separable)
     {q : K[X]} (hq : q ≠ 0)
@@ -4647,7 +4163,7 @@ variable {w : HeightOneSpectrum K[X]}
 
 local notation "v" => Place.ofHeightOneSpectrum (K := K) (F := RatFunc K) w
 
-private theorem uniformizer_ne_zero' : (v).uniformizer ≠ 0 :=
+theorem uniformizer_ne_zero' : (v).uniformizer ≠ 0 :=
   (v).uniformizer_ne_zero
 
 theorem ord_algebraMap_denom_uniformizer_eq_zero {p : K[X]}
@@ -4796,7 +4312,7 @@ omit [HasCanonicalLocalResidueKStar K (RatFunc K)] [HasCanonicalDivisor (K := K)
 theorem p1DifferentialCoeffRegularFinite_dX :
     P1DifferentialCoeffRegularFinite K (dX_ne_zero K) := by
   intro v hvinf
-  rcases eq_ofHeightOneSpectrum_or_eq_placeInfty v with ⟨w, rfl⟩ | rfl
+  rcases RationalFunctionField.eq_ofHeightOneSpectrum_or_eq_placeInfty v with ⟨w, rfl⟩ | rfl
   · obtain ⟨p, hp, hwp⟩ := exists_irreducible_span K w
     exact differentialCoeff_dX_mem_ofHeightOneSpectrum hp hwp hp.separable
   · exact absurd rfl hvinf
@@ -4831,7 +4347,7 @@ p2m_open "AlgebraicCurve"
 
 p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Polynomial"
 
-p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
+p2m_open "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
 variable {K : Type*} [Field K] [DecidableEq (RatFunc K)]
 
@@ -4855,16 +4371,16 @@ theorem ord_ofHeightOneSpectrum_irreducible_eq_zero_of_ne
 
 theorem ord_algebraMap_irreducible_eq_zero_of_ne
     {p : K[X]} (hp : Irreducible p) {v : Place K (RatFunc K)}
-    (hvp : v ≠ finitePlace K hp) (hvinf : v ≠ placeInfty K) :
+    (hvp : v ≠ finitePlace K hp) (hvinf : v ≠ RationalFunctionField.placeInfty K) :
     v.ord (algebraMap K[X] (RatFunc K) p) = 0 := by
-  rcases eq_ofHeightOneSpectrum_or_eq_placeInfty v with ⟨w, rfl⟩ | rfl
+  rcases RationalFunctionField.eq_ofHeightOneSpectrum_or_eq_placeInfty v with ⟨w, rfl⟩ | rfl
   · refine ord_ofHeightOneSpectrum_irreducible_eq_zero_of_ne K w hp ?_
     rintro rfl; exact hvp rfl
   · exact absurd rfl hvinf
 
 theorem inv_algebraMap_pow_mem_of_ne_finitePlace
     {p : K[X]} (hp : Irreducible p) {v : Place K (RatFunc K)}
-    (hvp : v ≠ finitePlace K hp) (hvinf : v ≠ placeInfty K) (m : ℕ) :
+    (hvp : v ≠ finitePlace K hp) (hvinf : v ≠ RationalFunctionField.placeInfty K) (m : ℕ) :
     ((algebraMap K[X] (RatFunc K) p) ^ m)⁻¹ ∈ v.toValuationSubring := by
   have hp0 : algebraMap K[X] (RatFunc K) p ≠ 0 :=
     (map_ne_zero_iff _ (IsFractionRing.injective K[X] (RatFunc K))).mpr hp.ne_zero
@@ -4874,7 +4390,7 @@ theorem inv_algebraMap_pow_mem_of_ne_finitePlace
 
 theorem p1PrincipalPartAtom_mem_of_ne_finitePlace
     {p : K[X]} (hp : Irreducible p) (c : K[X]) (m : ℕ) {v : Place K (RatFunc K)}
-    (hvp : v ≠ finitePlace K hp) (hvinf : v ≠ placeInfty K) :
+    (hvp : v ≠ finitePlace K hp) (hvinf : v ≠ RationalFunctionField.placeInfty K) :
     p1PrincipalPartAtom K p c m ∈ v.toValuationSubring := by
   unfold p1PrincipalPartAtom
   rw [div_eq_mul_inv]
@@ -4885,21 +4401,21 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgCl
 
 theorem ord_placeInfty_p1PrincipalPartAtom
     {p : K[X]} (hp : p ≠ 0) {c : K[X]} (hc : c ≠ 0) (m : ℕ) :
-    (placeInfty K).ord (p1PrincipalPartAtom K p c m)
+    (RationalFunctionField.placeInfty K).ord (p1PrincipalPartAtom K p c m)
       = (m : ℤ) * p.natDegree - c.natDegree := by
   have hinj := IsFractionRing.injective K[X] (RatFunc K)
   have hp' : algebraMap K[X] (RatFunc K) p ≠ 0 := (map_ne_zero_iff _ hinj).mpr hp
   have hc' : algebraMap K[X] (RatFunc K) c ≠ 0 := (map_ne_zero_iff _ hinj).mpr hc
   unfold p1PrincipalPartAtom
-  rw [div_eq_mul_inv, (placeInfty K).ord_mul hc' (inv_ne_zero (pow_ne_zero m hp')),
-    (placeInfty K).ord_inv, ← zpow_natCast, (placeInfty K).ord_zpow,
+  rw [div_eq_mul_inv, (RationalFunctionField.placeInfty K).ord_mul hc' (inv_ne_zero (pow_ne_zero m hp')),
+    (RationalFunctionField.placeInfty K).ord_inv, ← zpow_natCast, (RationalFunctionField.placeInfty K).ord_zpow,
     ord_placeInfty_algebraMap' K hc, ord_placeInfty_algebraMap' K hp]
   ring
 
 theorem one_le_ord_placeInfty_p1PrincipalPartAtom
     {p : K[X]} (hp : Irreducible p) {c : K[X]} (hc : c ≠ 0) {m : ℕ}
     (hdeg : c.degree < p.degree) (hm : 1 ≤ m) :
-    1 ≤ (placeInfty K).ord (p1PrincipalPartAtom K p c m) := by
+    1 ≤ (RationalFunctionField.placeInfty K).ord (p1PrincipalPartAtom K p c m) := by
   rw [ord_placeInfty_p1PrincipalPartAtom K hp.ne_zero hc]
 
   have hndeg : c.natDegree < p.natDegree :=
@@ -4954,10 +4470,10 @@ theorem IsCurveOver.of_finiteResidue_of_kaehlerRankOne
 
 namespace RationalFunctionField
 p2m_export "AlgebraicCurve.RationalFunctionField" "heightOneSpectrumOfIrreducible heightOneSpectrumOfIrreducible_asIdeal exists_irreducible_span finitePlace finitePlace_def algebraMap_mem_ofHeightOneSpectrum residueFieldEquivOfHeightOneSpectrum deg_ofHeightOneSpectrum deg_finitePlace"
-p2m_open "AlgebraicCurve.RationalFunctionField"
 
 variable (K : Type*) [Field K]
 
+attribute [local instance] FermatProofs.S_AlgebraicCurve_isCurveOver_ratFunc.AlgebraicCurve.RationalFunctionField.instFiniteResidue
 theorem isCurveOver_of_kaehlerRankOne (hΩ : KaehlerRankOne K (RatFunc K)) :
     IsCurveOver K (RatFunc K) :=
   IsCurveOver.of_finiteResidue_of_kaehlerRankOne hΩ
@@ -5148,7 +4664,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgCl
 
 namespace RationalFunctionField
 p2m_export "AlgebraicCurve.RationalFunctionField" "heightOneSpectrumOfIrreducible heightOneSpectrumOfIrreducible_asIdeal exists_irreducible_span finitePlace finitePlace_def algebraMap_mem_ofHeightOneSpectrum residueFieldEquivOfHeightOneSpectrum deg_ofHeightOneSpectrum deg_finitePlace"
-p2m_open "AlgebraicCurve.RationalFunctionField"
 
 variable {K : Type*} [Field K] {F' : Type*} [Field F'] [Algebra K F']
   [Algebra (RatFunc K) F'] [IsScalarTower K (RatFunc K) F']
@@ -5199,7 +4714,7 @@ p2m_export "AlgebraicCurve" "Place Place.ext Place.deg Place.FiniteResidue Divis
 p2m_open "AlgebraicCurve"
 
 p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Polynomial"
-p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
+p2m_open "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
@@ -5208,11 +4723,11 @@ section SurjectivePlaceInfty
 variable (K) [DecidableEq (RatFunc K)]
 
 theorem surjective_algebraMap_residueField_placeInfty :
-    Function.Surjective (algebraMap K (placeInfty K).ResidueField) := by
+    Function.Surjective (algebraMap K (RationalFunctionField.placeInfty K).ResidueField) := by
   intro z
   obtain ⟨c, hc⟩ :=
-    (finrank_eq_one_iff_of_nonzero' (1 : (placeInfty K).ResidueField) one_ne_zero).mp
-      (show Module.finrank K (placeInfty K).ResidueField = 1 from deg_placeInfty K) z
+    (finrank_eq_one_iff_of_nonzero' (1 : (RationalFunctionField.placeInfty K).ResidueField) one_ne_zero).mp
+      (show Module.finrank K (RationalFunctionField.placeInfty K).ResidueField = 1 from deg_placeInfty K) z
   exact ⟨c, by rw [Algebra.algebraMap_eq_smul_one]; exact hc⟩
 
 end SurjectivePlaceInfty
@@ -5247,8 +4762,8 @@ theorem ratFuncX_inv_pow_inv (m : ℕ) :
 
 theorem X_pow_mul_differentialCoeff_D_X_eq_neg (n : ℕ) :
     (RatFunc.X : RatFunc K) ^ n
-        * (placeInfty K).differentialCoeff (KaehlerDifferential.D K (RatFunc K) RatFunc.X)
-      = -((placeInfty K).differentialCoeff
+        * (RationalFunctionField.placeInfty K).differentialCoeff (KaehlerDifferential.D K (RatFunc K) RatFunc.X)
+      = -((RationalFunctionField.placeInfty K).differentialCoeff
             (KaehlerDifferential.D K (RatFunc K) (RatFunc.X : RatFunc K)⁻¹)
           * (((RatFunc.X : RatFunc K)⁻¹) ^ (n + 2))⁻¹) := by
   rw [ratFuncX_inv_pow_inv, differentialCoeff_placeInfty_D_X_eq K]
@@ -5264,21 +4779,21 @@ variable [∀ v : Place K (RatFunc K), v.DCoordGenerates] [Nontrivial Ω[(RatFun
 
 theorem canonicalLocalResidueDataK_res_X_pow_mul_D_X_of_coordIndep
     (hcoord : CanonicalLocalResidueKDifferentialCoordIndep K (RatFunc K))
-    (R : (placeInfty K).CanonicalLocalResidueDataK) (n : ℕ) :
+    (R : (RationalFunctionField.placeInfty K).CanonicalLocalResidueDataK) (n : ℕ) :
     R.res ((RatFunc.X : RatFunc K) ^ n
-        * (placeInfty K).differentialCoeff
+        * (RationalFunctionField.placeInfty K).differentialCoeff
             (KaehlerDifferential.D K (RatFunc K) RatFunc.X)) = 0 := by
   rw [X_pow_mul_differentialCoeff_D_X_eq_neg K n, _root_.map_neg, neg_eq_zero]
-  exact hcoord (placeInfty K) (RatFunc.X : RatFunc K)⁻¹ (ord_placeInfty_X_inv K) R (n + 1)
+  exact hcoord (RationalFunctionField.placeInfty K) (RatFunc.X : RatFunc K)⁻¹ (ord_placeInfty_X_inv K) R (n + 1)
     (by omega)
 
 theorem canonicalLocalResidueDataK_kaehlerResidueTerm_X_pow_of_coordIndep
     (_hwd : OrdDifferentialWellDefined K (RatFunc K))
     (hcoord : CanonicalLocalResidueKDifferentialCoordIndep K (RatFunc K))
-    (R : (placeInfty K).CanonicalLocalResidueDataK) (n : ℕ) :
-    Algebra.trace K (placeInfty K).ResidueField
-        (R.res (diagonalHom K (RatFunc K) ((RatFunc.X : RatFunc K) ^ n) (placeInfty K)
-          * (placeInfty K).differentialCoeff
+    (R : (RationalFunctionField.placeInfty K).CanonicalLocalResidueDataK) (n : ℕ) :
+    Algebra.trace K (RationalFunctionField.placeInfty K).ResidueField
+        (R.res (diagonalHom K (RatFunc K) ((RatFunc.X : RatFunc K) ^ n) (RationalFunctionField.placeInfty K)
+          * (RationalFunctionField.placeInfty K).differentialCoeff
               (KaehlerDifferential.D K (RatFunc K) RatFunc.X))) = 0 := by
   rw [diagonalHom_apply,
     canonicalLocalResidueDataK_res_X_pow_mul_D_X_of_coordIndep K hcoord R n, _root_.map_zero]
@@ -5331,7 +4846,7 @@ section EssFiniteTypeLemmas
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 
-private theorem _root_.AlgebraicCurve.Place.finite_kaehler_of_essFiniteType [Algebra.EssFiniteType K v.toValuationSubring] :
+theorem _root_.AlgebraicCurve.Place.finite_kaehler_of_essFiniteType [Algebra.EssFiniteType K v.toValuationSubring] :
     Module.Finite v.toValuationSubring Ω[v.toValuationSubring⁄K] :=
   KaehlerDifferential.finite K v.toValuationSubring
 
@@ -5426,16 +4941,16 @@ theorem aCoeff_add (v : Place K F) (S : CompletionResidueSection v) (m : ℕ)
   have hsum : AdicCompletion.evalₐ (maximalIdeal v.toValuationSubring) (m + 1)
       ((x + y) - ∑ i ∈ Finset.range (m + 1), S.lift ((fun i => ax i + ay i) i)
         * algebraMap v.toValuationSubring (placeRingCompletion v)
-            v.uniformizerSubring ^ i) = 0 := by
+            v.uniformizerSubring' ^ i) = 0 := by
     have e : (x + y) - ∑ i ∈ Finset.range (m + 1), S.lift (ax i + ay i)
           * algebraMap v.toValuationSubring (placeRingCompletion v)
-              v.uniformizerSubring ^ i
+              v.uniformizerSubring' ^ i
         = (x - ∑ i ∈ Finset.range (m + 1), S.lift (ax i)
             * algebraMap v.toValuationSubring (placeRingCompletion v)
-                v.uniformizerSubring ^ i)
+                v.uniformizerSubring' ^ i)
           + (y - ∑ i ∈ Finset.range (m + 1), S.lift (ay i)
             * algebraMap v.toValuationSubring (placeRingCompletion v)
-                v.uniformizerSubring ^ i) := by
+                v.uniformizerSubring' ^ i) := by
       rw [Finset.sum_congr rfl (fun i _ => by rw [map_add, add_mul]),
         Finset.sum_add_distrib]
       ring
@@ -5443,16 +4958,16 @@ theorem aCoeff_add (v : Place K F) (S : CompletionResidueSection v) (m : ℕ)
   have key : AdicCompletion.evalₐ (maximalIdeal v.toValuationSubring) (m + 1)
       (∑ i ∈ Finset.range (m + 1), S.lift ((fun i => (ax i + ay i) - axy i) i)
         * algebraMap v.toValuationSubring (placeRingCompletion v)
-            v.uniformizerSubring ^ i) = 0 := by
+            v.uniformizerSubring' ^ i) = 0 := by
     have e1 : (∑ i ∈ Finset.range (m + 1), S.lift ((ax i + ay i) - axy i)
           * algebraMap v.toValuationSubring (placeRingCompletion v)
-              v.uniformizerSubring ^ i)
+              v.uniformizerSubring' ^ i)
         = ((x + y) - ∑ i ∈ Finset.range (m + 1), S.lift (axy i)
             * algebraMap v.toValuationSubring (placeRingCompletion v)
-                v.uniformizerSubring ^ i)
+                v.uniformizerSubring' ^ i)
           - ((x + y) - ∑ i ∈ Finset.range (m + 1), S.lift (ax i + ay i)
             * algebraMap v.toValuationSubring (placeRingCompletion v)
-                v.uniformizerSubring ^ i) := by
+                v.uniformizerSubring' ^ i) := by
       rw [Finset.sum_congr rfl (fun i _ => by rw [map_sub, sub_mul]),
         Finset.sum_sub_distrib]
       ring
@@ -5478,15 +4993,15 @@ theorem aCoeff_smul (v : Place K F) (S : CompletionResidueSection v) (m : ℕ) (
         - ∑ i ∈ Finset.range (m + 1),
             S.lift ((fun i => algebraMap K v.ResidueField c * ax i) i)
           * algebraMap v.toValuationSubring (placeRingCompletion v)
-              v.uniformizerSubring ^ i) = 0 := by
+              v.uniformizerSubring' ^ i) = 0 := by
     have e : (algebraMap K (placeRingCompletion v) c * x)
           - ∑ i ∈ Finset.range (m + 1), S.lift (algebraMap K v.ResidueField c * ax i)
             * algebraMap v.toValuationSubring (placeRingCompletion v)
-                v.uniformizerSubring ^ i
+                v.uniformizerSubring' ^ i
         = algebraMap K (placeRingCompletion v) c
           * (x - ∑ i ∈ Finset.range (m + 1), S.lift (ax i)
               * algebraMap v.toValuationSubring (placeRingCompletion v)
-                  v.uniformizerSubring ^ i) := by
+                  v.uniformizerSubring' ^ i) := by
       rw [mul_sub, Finset.mul_sum]
       congr 1
       refine Finset.sum_congr rfl (fun i _ => ?_)
@@ -5499,19 +5014,19 @@ theorem aCoeff_smul (v : Place K F) (S : CompletionResidueSection v) (m : ℕ) (
       (∑ i ∈ Finset.range (m + 1),
           S.lift ((fun i => algebraMap K v.ResidueField c * ax i - acx i) i)
         * algebraMap v.toValuationSubring (placeRingCompletion v)
-            v.uniformizerSubring ^ i) = 0 := by
+            v.uniformizerSubring' ^ i) = 0 := by
     have e1 : (∑ i ∈ Finset.range (m + 1),
             S.lift (algebraMap K v.ResidueField c * ax i - acx i)
           * algebraMap v.toValuationSubring (placeRingCompletion v)
-              v.uniformizerSubring ^ i)
+              v.uniformizerSubring' ^ i)
         = ((algebraMap K (placeRingCompletion v) c * x)
             - ∑ i ∈ Finset.range (m + 1), S.lift (acx i)
               * algebraMap v.toValuationSubring (placeRingCompletion v)
-                  v.uniformizerSubring ^ i)
+                  v.uniformizerSubring' ^ i)
           - ((algebraMap K (placeRingCompletion v) c * x)
             - ∑ i ∈ Finset.range (m + 1), S.lift (algebraMap K v.ResidueField c * ax i)
               * algebraMap v.toValuationSubring (placeRingCompletion v)
-                  v.uniformizerSubring ^ i) := by
+                  v.uniformizerSubring' ^ i) := by
       rw [Finset.sum_congr rfl (fun i _ => by rw [map_sub, sub_mul]),
         Finset.sum_sub_distrib]
       ring
@@ -5525,34 +5040,34 @@ theorem aCoeff_smul (v : Place K F) (S : CompletionResidueSection v) (m : ℕ) (
 theorem aCoeff_shift (v : Place K F) (S : CompletionResidueSection v) (n : ℕ)
     (x : placeRingCompletion v) :
     aCoeff v S (n + 1)
-        (algebraMap v.toValuationSubring (placeRingCompletion v) v.uniformizerSubring * x)
+        (algebraMap v.toValuationSubring (placeRingCompletion v) v.uniformizerSubring' * x)
       = aCoeff v S n x := by
   have ha := Classical.choose_spec (t3_sigma_taylor_expansion v S (n + 1) x)
   have hpx := Classical.choose_spec (t3_sigma_taylor_expansion v S (n + 2)
-    (algebraMap v.toValuationSubring (placeRingCompletion v) v.uniformizerSubring * x))
+    (algebraMap v.toValuationSubring (placeRingCompletion v) v.uniformizerSubring' * x))
   set a := Classical.choose (t3_sigma_taylor_expansion v S (n + 1) x) with ha_def
   set b := Classical.choose (t3_sigma_taylor_expansion v S (n + 2)
-    (algebraMap v.toValuationSubring (placeRingCompletion v) v.uniformizerSubring * x))
+    (algebraMap v.toValuationSubring (placeRingCompletion v) v.uniformizerSubring' * x))
     with hb_def
 
   set c : ℕ → v.ResidueField :=
     fun i => Nat.rec (motive := fun _ => v.ResidueField) 0 (fun j _ => a j) i with hc_def
 
   have hshift : AdicCompletion.evalₐ (maximalIdeal v.toValuationSubring) (n + 2)
-      ((algebraMap v.toValuationSubring (placeRingCompletion v) v.uniformizerSubring * x)
+      ((algebraMap v.toValuationSubring (placeRingCompletion v) v.uniformizerSubring' * x)
         - ∑ i ∈ Finset.range (n + 2), S.lift (c i)
           * algebraMap v.toValuationSubring (placeRingCompletion v)
-              v.uniformizerSubring ^ i) = 0 := by
+              v.uniformizerSubring' ^ i) = 0 := by
     have hmul := t3_evalₐ_succ_mul_eq_zero (maximalIdeal v.toValuationSubring)
       v.uniformizerSubring_mem_maximalIdeal ha
-    have e : (algebraMap v.toValuationSubring (placeRingCompletion v) v.uniformizerSubring * x)
+    have e : (algebraMap v.toValuationSubring (placeRingCompletion v) v.uniformizerSubring' * x)
           - ∑ i ∈ Finset.range (n + 2), S.lift (c i)
             * algebraMap v.toValuationSubring (placeRingCompletion v)
-                v.uniformizerSubring ^ i
-        = algebraMap v.toValuationSubring (placeRingCompletion v) v.uniformizerSubring
+                v.uniformizerSubring' ^ i
+        = algebraMap v.toValuationSubring (placeRingCompletion v) v.uniformizerSubring'
           * (x - ∑ i ∈ Finset.range (n + 1), S.lift (a i)
               * algebraMap v.toValuationSubring (placeRingCompletion v)
-                  v.uniformizerSubring ^ i) := by
+                  v.uniformizerSubring' ^ i) := by
       have hc0 : c 0 = 0 := rfl
       have hcs : ∀ i, c (i + 1) = a i := fun _ => rfl
       rw [Finset.sum_range_succ', hc0, _root_.map_zero, zero_mul, add_zero, mul_sub, Finset.mul_sum]
@@ -5566,18 +5081,18 @@ theorem aCoeff_shift (v : Place K F) (S : CompletionResidueSection v) (n : ℕ)
   have key : AdicCompletion.evalₐ (maximalIdeal v.toValuationSubring) (n + 2)
       (∑ i ∈ Finset.range (n + 2), S.lift ((fun i => c i - b i) i)
         * algebraMap v.toValuationSubring (placeRingCompletion v)
-            v.uniformizerSubring ^ i) = 0 := by
+            v.uniformizerSubring' ^ i) = 0 := by
     have e1 : (∑ i ∈ Finset.range (n + 2), S.lift (c i - b i)
           * algebraMap v.toValuationSubring (placeRingCompletion v)
-              v.uniformizerSubring ^ i)
-        = ((algebraMap v.toValuationSubring (placeRingCompletion v) v.uniformizerSubring * x)
+              v.uniformizerSubring' ^ i)
+        = ((algebraMap v.toValuationSubring (placeRingCompletion v) v.uniformizerSubring' * x)
             - ∑ i ∈ Finset.range (n + 2), S.lift (b i)
               * algebraMap v.toValuationSubring (placeRingCompletion v)
-                  v.uniformizerSubring ^ i)
-          - ((algebraMap v.toValuationSubring (placeRingCompletion v) v.uniformizerSubring * x)
+                  v.uniformizerSubring' ^ i)
+          - ((algebraMap v.toValuationSubring (placeRingCompletion v) v.uniformizerSubring' * x)
             - ∑ i ∈ Finset.range (n + 2), S.lift (c i)
               * algebraMap v.toValuationSubring (placeRingCompletion v)
-                  v.uniformizerSubring ^ i) := by
+                  v.uniformizerSubring' ^ i) := by
       rw [Finset.sum_congr rfl (fun i _ => by rw [map_sub, sub_mul]),
         Finset.sum_sub_distrib]
       ring
@@ -5595,17 +5110,17 @@ theorem aCoeff_shift (v : Place K F) (S : CompletionResidueSection v) (n : ℕ)
 theorem aCoeff_shift_pow (v : Place K F) (S : CompletionResidueSection v) (n k : ℕ)
     (x : placeRingCompletion v) :
     aCoeff v S (n + k)
-        ((algebraMap v.toValuationSubring (placeRingCompletion v) v.uniformizerSubring) ^ k
+        ((algebraMap v.toValuationSubring (placeRingCompletion v) v.uniformizerSubring') ^ k
           * x)
       = aCoeff v S n x := by
   induction k with
   | zero => simp
   | succ k ih =>
     have hstep : (algebraMap v.toValuationSubring (placeRingCompletion v)
-          v.uniformizerSubring) ^ (k + 1) * x
-        = algebraMap v.toValuationSubring (placeRingCompletion v) v.uniformizerSubring
+          v.uniformizerSubring') ^ (k + 1) * x
+        = algebraMap v.toValuationSubring (placeRingCompletion v) v.uniformizerSubring'
           * ((algebraMap v.toValuationSubring (placeRingCompletion v)
-                v.uniformizerSubring) ^ k * x) := by
+                v.uniformizerSubring') ^ k * x) := by
       rw [pow_succ]; ring
     rw [show n + (k + 1) = (n + k) + 1 from by omega, hstep, aCoeff_shift, ih]
 
@@ -5617,7 +5132,7 @@ theorem aCoeff_one_eq_zero (v : Place K F) (S : CompletionResidueSection v)
   set e : ℕ → v.ResidueField := fun i => if i = 0 then 1 else 0 with he_def
   have hesum : (∑ i ∈ Finset.range (n + 1), S.lift (e i)
       * algebraMap v.toValuationSubring (placeRingCompletion v)
-          v.uniformizerSubring ^ i) = 1 := by
+          v.uniformizerSubring' ^ i) = 1 := by
     rw [Finset.sum_eq_single 0]
     · simp [he_def]
     · intro i _ hi; simp [he_def, hi]
@@ -5625,21 +5140,21 @@ theorem aCoeff_one_eq_zero (v : Place K F) (S : CompletionResidueSection v)
   have hevalid : AdicCompletion.evalₐ (maximalIdeal v.toValuationSubring) (n + 1)
       ((1 : placeRingCompletion v) - ∑ i ∈ Finset.range (n + 1), S.lift (e i)
         * algebraMap v.toValuationSubring (placeRingCompletion v)
-            v.uniformizerSubring ^ i) = 0 := by
+            v.uniformizerSubring' ^ i) = 0 := by
     rw [hesum, sub_self, _root_.map_zero]
   have key : AdicCompletion.evalₐ (maximalIdeal v.toValuationSubring) (n + 1)
       (∑ i ∈ Finset.range (n + 1), S.lift ((fun i => e i - cc i) i)
         * algebraMap v.toValuationSubring (placeRingCompletion v)
-            v.uniformizerSubring ^ i) = 0 := by
+            v.uniformizerSubring' ^ i) = 0 := by
     have e1 : (∑ i ∈ Finset.range (n + 1), S.lift (e i - cc i)
           * algebraMap v.toValuationSubring (placeRingCompletion v)
-              v.uniformizerSubring ^ i)
+              v.uniformizerSubring' ^ i)
         = ((1 : placeRingCompletion v) - ∑ i ∈ Finset.range (n + 1), S.lift (cc i)
             * algebraMap v.toValuationSubring (placeRingCompletion v)
-                v.uniformizerSubring ^ i)
+                v.uniformizerSubring' ^ i)
           - ((1 : placeRingCompletion v) - ∑ i ∈ Finset.range (n + 1), S.lift (e i)
             * algebraMap v.toValuationSubring (placeRingCompletion v)
-                v.uniformizerSubring ^ i) := by
+                v.uniformizerSubring' ^ i) := by
       rw [Finset.sum_congr rfl (fun i _ => by rw [map_sub, sub_mul]),
         Finset.sum_sub_distrib]
       ring
@@ -5678,7 +5193,7 @@ theorem aCoeff_clearedHat_of_le (v : Place K F) (S : CompletionResidueSection v)
   unfold clearedHat resStar
   have hfac : (⟨v.uniformizer ^ (((-v.ord f).toNat + k) + 1) * f,
         clearPow_mem v f hN⟩ : v.toValuationSubring)
-      = v.uniformizerSubring ^ k
+      = v.uniformizerSubring' ^ k
         * ⟨v.uniformizer ^ ((-v.ord f).toNat + 1) * f, clearPow_mem v f (le_refl _)⟩ := by
     apply Subtype.ext
     push_cast [v.coe_uniformizerSubring]
@@ -5737,7 +5252,7 @@ theorem resStar_simplePole (v : Place K F) (S : CompletionResidueSection v) (f :
   rw [← aCoeff_clearedHat_of_le v S f hM]
   unfold clearedHat
   have hfac : (⟨v.uniformizer ^ (1 + 1) * f, clearPow_mem v f hM⟩ : v.toValuationSubring)
-      = v.uniformizerSubring * ⟨v.uniformizer * f, hf⟩ := by
+      = v.uniformizerSubring' * ⟨v.uniformizer * f, hf⟩ := by
     apply Subtype.ext
     push_cast [v.coe_uniformizerSubring]
     ring
@@ -5747,7 +5262,7 @@ theorem resStar_of_mem (v : Place K F) (S : CompletionResidueSection v) {f : F}
     (hf : f ∈ v.toValuationSubring) : resStar v S f = 0 := by
   rw [resStar_simplePole v S f (mul_mem v.uniformizer_mem hf), IsLocalRing.residue_eq_zero_iff]
   have : (⟨v.uniformizer * f, mul_mem v.uniformizer_mem hf⟩ : v.toValuationSubring)
-      = v.uniformizerSubring * ⟨f, hf⟩ := Subtype.ext rfl
+      = v.uniformizerSubring' * ⟨f, hf⟩ := Subtype.ext rfl
   rw [this]
   exact Ideal.mul_mem_right _ _ v.uniformizerSubring_mem_maximalIdeal
 
@@ -5762,13 +5277,13 @@ theorem resStar_higherPoleMonomial (v : Place K F) (S : CompletionResidueSection
   unfold clearedHat
   have hfac : (⟨v.uniformizer ^ ((n + 1) + 1) * (v.uniformizer ^ (n + 1))⁻¹,
         clearPow_mem v (v.uniformizer ^ (n + 1))⁻¹ hle⟩ : v.toValuationSubring)
-      = v.uniformizerSubring := by
+      = v.uniformizerSubring' := by
     apply Subtype.ext
     push_cast [v.coe_uniformizerSubring]
     rw [pow_succ, mul_right_comm, mul_inv_cancel₀ (v.uniformizer_pow_ne_zero (n + 1)), one_mul]
   rw [hfac]
-  have : algebraMap v.toValuationSubring (placeRingCompletion v) v.uniformizerSubring
-      = algebraMap v.toValuationSubring (placeRingCompletion v) v.uniformizerSubring * 1 := by
+  have : algebraMap v.toValuationSubring (placeRingCompletion v) v.uniformizerSubring'
+      = algebraMap v.toValuationSubring (placeRingCompletion v) v.uniformizerSubring' * 1 := by
     rw [mul_one]
   rw [this, aCoeff_shift, aCoeff_one_eq_zero v S hn]
 
@@ -5804,7 +5319,7 @@ p2m_open "AlgebraicCurve"
 
 p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Polynomial"
 
-p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
+p2m_open "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
 section WronskianBound
 
@@ -5971,7 +5486,7 @@ variable {K : Type*} [Field K] [DecidableEq (RatFunc K)]
 
 theorem ord_placeInfty_ratFuncDifferentialCoeff_ge {g : RatFunc K} (hg : g ≠ 0)
     (hW : g.num.derivative * g.denom - g.num * g.denom.derivative ≠ 0) :
-    (placeInfty K).ord g + 1 ≤ (placeInfty K).ord (ratFuncDifferentialCoeff K g) := by
+    (RationalFunctionField.placeInfty K).ord g + 1 ≤ (RationalFunctionField.placeInfty K).ord (ratFuncDifferentialCoeff K g) := by
   have hn0 : g.num ≠ 0 := RatFunc.num_ne_zero hg
   have hd0 : g.denom ≠ 0 := g.denom_ne_zero
   have hW' : algebraMap K[X] (RatFunc K)
@@ -5983,7 +5498,7 @@ theorem ord_placeInfty_ratFuncDifferentialCoeff_ge {g : RatFunc K} (hg : g ≠ 0
       < g.num.natDegree + g.denom.natDegree :=
     natDegree_numDenomWronskian_lt hn0 hd0 hW
 
-  have hcoeff : (placeInfty K).ord (ratFuncDifferentialCoeff K g)
+  have hcoeff : (RationalFunctionField.placeInfty K).ord (ratFuncDifferentialCoeff K g)
       = 2 * (g.denom.natDegree : ℤ)
         - (g.num.derivative * g.denom - g.num * g.denom.derivative).natDegree := by
     rw [ratFuncDifferentialCoeff_def, ord_placeInfty (div_ne_zero hW' (pow_ne_zero 2 hd')),
@@ -5992,21 +5507,22 @@ theorem ord_placeInfty_ratFuncDifferentialCoeff_ge {g : RatFunc K} (hg : g ≠ 0
     push_cast
     ring
 
-  have hgord : (placeInfty K).ord g = (g.denom.natDegree : ℤ) - g.num.natDegree := by
+  have hgord : (RationalFunctionField.placeInfty K).ord g = (g.denom.natDegree : ℤ) - g.num.natDegree := by
     rw [ord_placeInfty hg, RatFunc.intDegree]
     ring
   rw [hcoeff, hgord]
   omega
 
+open FermatProofs.S_AlgebraicCurve_isCurveOver_ratFunc.AlgebraicCurve.RationalFunctionField (exists_sub_algebraMap_intDegree_neg)
 theorem exists_dXCoeff_ord_ge_two_of_ord_placeInfty_eq_zero {g : RatFunc K}
-    (hg : g ≠ 0) (hord : (placeInfty K).ord g = 0) :
-    ∃ e : RatFunc K, (e = 0 ∨ 2 ≤ (placeInfty K).ord e) ∧
+    (hg : g ≠ 0) (hord : (RationalFunctionField.placeInfty K).ord g = 0) :
+    ∃ e : RatFunc K, (e = 0 ∨ 2 ≤ (RationalFunctionField.placeInfty K).ord e) ∧
       KaehlerDifferential.D K (RatFunc K) g = e • dX K := by
 
   have hmem : RatFunc.inftyValuation K g ≤ 1 := by
-    have h1 : g ∈ (placeInfty K).toValuationSubring :=
-      (placeInfty K).mem_of_ord_nonneg hg hord.symm.le
-    rwa [placeInfty_toValuationSubring, Valuation.mem_valuationSubring_iff] at h1
+    have h1 : g ∈ (RationalFunctionField.placeInfty K).toValuationSubring :=
+      (RationalFunctionField.placeInfty K).mem_of_ord_nonneg hg hord.symm.le
+    rwa [RationalFunctionField.placeInfty_toValuationSubring, Valuation.mem_valuationSubring_iff] at h1
 
   obtain ⟨c, hc⟩ := exists_sub_algebraMap_intDegree_neg K hmem
 
@@ -6028,21 +5544,21 @@ theorem exists_dXCoeff_ord_ge_two_of_ord_placeInfty_eq_zero {g : RatFunc K}
     · refine Or.inr ?_
       have hW := wronskian_ne_zero_of_ratFuncDifferentialCoeff_ne_zero K h0
       have hge := ord_placeInfty_ratFuncDifferentialCoeff_ge hg₁0 hW
-      have hord₁ : 1 ≤ (placeInfty K).ord (g - algebraMap K (RatFunc K) c) := by
+      have hord₁ : 1 ≤ (RationalFunctionField.placeInfty K).ord (g - algebraMap K (RatFunc K) c) := by
         rw [ord_placeInfty hg₁0]
         omega
       omega
 
 theorem exists_unit_dXCoeff_of_ord_placeInfty_eq_neg_one {h : RatFunc K}
-    (hh : h ≠ 0) (hord : (placeInfty K).ord h = -1) :
-    ∃ b : RatFunc K, b ≠ 0 ∧ (placeInfty K).ord b = 0 ∧
+    (hh : h ≠ 0) (hord : (RationalFunctionField.placeInfty K).ord h = -1) :
+    ∃ b : RatFunc K, b ≠ 0 ∧ (RationalFunctionField.placeInfty K).ord b = 0 ∧
       KaehlerDifferential.D K (RatFunc K) h = b • dX K := by
   have hX : (RatFunc.X : RatFunc K) ≠ 0 := RatFunc.X_ne_zero
   have hXinv : (RatFunc.X : RatFunc K)⁻¹ ≠ 0 := inv_ne_zero hX
 
   have hg0 : h * (RatFunc.X : RatFunc K)⁻¹ ≠ 0 := mul_ne_zero hh hXinv
-  have hordg : (placeInfty K).ord (h * (RatFunc.X : RatFunc K)⁻¹) = 0 := by
-    rw [(placeInfty K).ord_mul hh hXinv, (placeInfty K).ord_inv, ord_placeInfty_X, hord]
+  have hordg : (RationalFunctionField.placeInfty K).ord (h * (RatFunc.X : RatFunc K)⁻¹) = 0 := by
+    rw [(RationalFunctionField.placeInfty K).ord_mul hh hXinv, (RationalFunctionField.placeInfty K).ord_inv, ord_placeInfty_X, hord]
     ring
   obtain ⟨e, he, hDe⟩ := exists_dXCoeff_ord_ge_two_of_ord_placeInfty_eq_zero hg0 hordg
 
@@ -6064,35 +5580,35 @@ theorem exists_unit_dXCoeff_of_ord_placeInfty_eq_neg_one {h : RatFunc K}
   ·
     have he0 : e ≠ 0 := by
       intro h0
-      rw [h0, (placeInfty K).ord_zero] at he2
+      rw [h0, (RationalFunctionField.placeInfty K).ord_zero] at he2
       omega
     have hXe0 : (RatFunc.X : RatFunc K) * e ≠ 0 := mul_ne_zero hX he0
-    have hlt : (placeInfty K).ord (h * (RatFunc.X : RatFunc K)⁻¹)
-        < (placeInfty K).ord ((RatFunc.X : RatFunc K) * e) := by
-      rw [hordg, (placeInfty K).ord_mul hX he0, ord_placeInfty_X]
+    have hlt : (RationalFunctionField.placeInfty K).ord (h * (RatFunc.X : RatFunc K)⁻¹)
+        < (RationalFunctionField.placeInfty K).ord ((RatFunc.X : RatFunc K) * e) := by
+      rw [hordg, (RationalFunctionField.placeInfty K).ord_mul hX he0, ord_placeInfty_X]
       omega
     refine ⟨h * (RatFunc.X : RatFunc K)⁻¹ + RatFunc.X * e, ?_, ?_, hDh⟩
     ·
       intro hsum
       have hXe_eq : (RatFunc.X : RatFunc K) * e = -(h * (RatFunc.X : RatFunc K)⁻¹) := by
         linear_combination hsum
-      rw [hXe_eq, (placeInfty K).ord_neg] at hlt
+      rw [hXe_eq, (RationalFunctionField.placeInfty K).ord_neg] at hlt
       exact lt_irrefl _ hlt
-    · rw [(placeInfty K).ord_add_eq_left hg0 hXe0 hlt]
+    · rw [(RationalFunctionField.placeInfty K).ord_add_eq_of_lt hg0 hXe0 hlt]
       exact hordg
 
 theorem exists_dXCoeff_ord_two_of_ord_placeInfty_eq_one {f : RatFunc K}
-    (hf : f ≠ 0) (hord : (placeInfty K).ord f = 1) :
-    ∃ e : RatFunc K, e ≠ 0 ∧ (placeInfty K).ord e = 2 ∧
+    (hf : f ≠ 0) (hord : (RationalFunctionField.placeInfty K).ord f = 1) :
+    ∃ e : RatFunc K, e ≠ 0 ∧ (RationalFunctionField.placeInfty K).ord e = 2 ∧
       KaehlerDifferential.D K (RatFunc K) f = e • dX K := by
 
   have hf' : f⁻¹ ≠ 0 := inv_ne_zero hf
-  have hord' : (placeInfty K).ord f⁻¹ = -1 := by
-    rw [(placeInfty K).ord_inv, hord]
+  have hord' : (RationalFunctionField.placeInfty K).ord f⁻¹ = -1 := by
+    rw [(RationalFunctionField.placeInfty K).ord_inv, hord]
   obtain ⟨b, hb0, hbord, hDb⟩ := exists_unit_dXCoeff_of_ord_placeInfty_eq_neg_one hf' hord'
   refine ⟨-(f ^ 2 * b), neg_ne_zero.mpr (mul_ne_zero (pow_ne_zero 2 hf) hb0), ?_, ?_⟩
-  · rw [(placeInfty K).ord_neg, (placeInfty K).ord_mul (pow_ne_zero 2 hf) hb0, hbord,
-      add_zero, ← zpow_natCast, (placeInfty K).ord_zpow, hord]
+  · rw [(RationalFunctionField.placeInfty K).ord_neg, (RationalFunctionField.placeInfty K).ord_mul (pow_ne_zero 2 hf) hb0, hbord,
+      add_zero, ← zpow_natCast, (RationalFunctionField.placeInfty K).ord_zpow, hord]
     norm_num
   ·
     conv_lhs => rw [← inv_inv f]
@@ -6134,7 +5650,7 @@ theorem ordDifferentialWellDefined_ratFunc (K : Type*) [Field K] [CharZero K] :
     rw [h, v.ord_zero] at hπ'
     exact zero_ne_one hπ'
 
-  rcases eq_ofHeightOneSpectrum_or_eq_placeInfty v with ⟨w, rfl⟩ | rfl
+  rcases RationalFunctionField.eq_ofHeightOneSpectrum_or_eq_placeInfty v with ⟨w, rfl⟩ | rfl
   ·
     obtain ⟨p, hp, hwp⟩ := exists_irreducible_span K w
     obtain ⟨h1ne, h1ord⟩ :=
@@ -6178,7 +5694,7 @@ p2m_open "AlgebraicCurve"
 
 p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Polynomial"
 
-p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
+p2m_open "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
 variable {K : Type*} [Field K] [DecidableEq (RatFunc K)]
 
@@ -6187,7 +5703,7 @@ variable (K)
 theorem two_le_ord_placeInfty_p1PrincipalPartAtom
     {p : K[X]} (hp : Irreducible p) {c : K[X]} (hc : c ≠ 0) {m : ℕ}
     (hdeg : c.degree < p.degree) (hm : 2 ≤ m) :
-    2 ≤ (placeInfty K).ord (p1PrincipalPartAtom K p c m) := by
+    2 ≤ (RationalFunctionField.placeInfty K).ord (p1PrincipalPartAtom K p c m) := by
   rw [ord_placeInfty_p1PrincipalPartAtom K hp.ne_zero hc]
   have hndeg : c.natDegree < p.natDegree :=
     Polynomial.natDegree_lt_natDegree hc hdeg
@@ -6238,7 +5754,7 @@ variable [∀ v : Place K (RatFunc K), v.DCoordGenerates] [Nontrivial Ω[(RatFun
 variable [HasPrincipalDivisors K (RatFunc K)]
 
 def P1DifferentialCoeffUnitFinite {ω₀ : Ω[(RatFunc K)⁄K]} (_hω₀ : ω₀ ≠ 0) : Prop :=
-  ∀ v : Place K (RatFunc K), v ≠ placeInfty K → v.ord (v.differentialCoeff ω₀) = 0
+  ∀ v : Place K (RatFunc K), v ≠ RationalFunctionField.placeInfty K → v.ord (v.differentialCoeff ω₀) = 0
 
 variable {K}
 
@@ -6284,16 +5800,9 @@ p2m_open "AlgebraicCurve"
 
 variable (K : Type*) [Field K]
 
-def kaehlerPolynomialBasis : Basis Unit K[X] Ω[K[X]⁄K] :=
-  (Basis.singleton Unit K[X]).map (KaehlerDifferential.polynomialEquiv K).symm
+attribute [local instance] FermatProofs.S_AlgebraicCurve_isCurveOver_ratFunc.AlgebraicCurve.instFormallyEtalePolynomialRatFunc
 
-scoped instance instFormallyEtalePolynomialRatFunc : Algebra.FormallyEtale K[X] (RatFunc K) :=
-  Algebra.FormallyEtale.of_isLocalization (nonZeroDivisors K[X])
-
-def kaehlerRatFuncBasis : Basis Unit (RatFunc K) Ω[(RatFunc K)⁄K] :=
-  ((kaehlerPolynomialBasis K).baseChange (RatFunc K)).map
-    (KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale K K[X] (RatFunc K))
-
+open FermatProofs.S_AlgebraicCurve_isCurveOver_ratFunc.AlgebraicCurve (kaehlerRatFuncBasis)
 theorem kaehlerRankOne_ratFunc : KaehlerRankOne K (RatFunc K) :=
   ⟨Module.Free.of_basis (kaehlerRatFuncBasis K),
     (Module.finrank_eq_card_basis (kaehlerRatFuncBasis K)).trans (by simp)⟩
@@ -6425,7 +5934,6 @@ theorem ramificationInertiaIdentity_of_finiteDimensional
 
 namespace RationalFunctionField
 p2m_export "AlgebraicCurve.RationalFunctionField" "heightOneSpectrumOfIrreducible heightOneSpectrumOfIrreducible_asIdeal exists_irreducible_span finitePlace finitePlace_def algebraMap_mem_ofHeightOneSpectrum residueFieldEquivOfHeightOneSpectrum deg_ofHeightOneSpectrum deg_finitePlace"
-p2m_open "AlgebraicCurve.RationalFunctionField"
 
 variable {K : Type*} [Field K] {F' : Type*} [Field F'] [Algebra K F']
   [Algebra (RatFunc K) F'] [IsScalarTower K (RatFunc K) F']
@@ -6464,7 +5972,7 @@ p2m_export "AlgebraicCurve" "Place Place.ext Place.deg Place.FiniteResidue Divis
 p2m_open "AlgebraicCurve"
 
 p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Polynomial"
-p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
+p2m_open "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
 variable (K : Type*) [Field K] [DecidableEq (RatFunc K)]
 variable [HasCanonicalLocalResidueKStar K (RatFunc K)]
@@ -6603,7 +6111,7 @@ p2m_open "ValuationSubring"
 
 variable {F : Type*} [Field F]
 
-private theorem ofPrime_congr {R : ValuationSubring F} {P Q : Ideal R}
+theorem ofPrime_congr {R : ValuationSubring F} {P Q : Ideal R}
     [P.IsPrime] [Q.IsPrime] (h : P = Q) : R.ofPrime P = R.ofPrime Q := by
   subst h; congr
 
@@ -6644,18 +6152,18 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 
 variable (A : Subalgebra K F) (hA : (A : Set F) ⊆ (v.toValuationSubring : Set F))
 
-@[reducible] private noncomputable def _root_.AlgebraicCurve.Place.modelInclusion : A →+* v.toValuationSubring :=
+@[reducible] noncomputable def _root_.AlgebraicCurve.Place.modelInclusion : A →+* v.toValuationSubring :=
   (Subring.inclusion (show A.toSubring ≤ v.toValuationSubring.toSubring from hA))
 
 p2m_export "AlgebraicCurve.Place" "modelInclusion"
 @[scoped simp] theorem coe_modelInclusion (a : A) :
     ((v.modelInclusion A hA a : v.toValuationSubring) : F) = (a : F) := rfl
 
-@[reducible] private noncomputable def _root_.AlgebraicCurve.Place.modelAlgebra : Algebra A v.toValuationSubring :=
+@[reducible] noncomputable def _root_.AlgebraicCurve.Place.modelAlgebra : Algebra A v.toValuationSubring :=
   (v.modelInclusion A hA).toAlgebra
 
 p2m_export "AlgebraicCurve.Place" "modelAlgebra"
-@[reducible] private noncomputable def _root_.AlgebraicCurve.Place.centerIdeal : Ideal A :=
+@[reducible] noncomputable def _root_.AlgebraicCurve.Place.centerIdeal : Ideal A :=
   letI := v.modelAlgebra A hA
   (IsLocalRing.maximalIdeal v.toValuationSubring).comap (algebraMap A v.toValuationSubring)
 
@@ -6664,7 +6172,7 @@ scoped instance centerIdeal_isPrime : (v.centerIdeal A hA).IsPrime :=
   letI := v.modelAlgebra A hA
   Ideal.comap_isPrime _ _
 
-private theorem _root_.AlgebraicCurve.Place.isUnit_modelInclusion_of_not_mem_centerIdeal {s : A}
+theorem _root_.AlgebraicCurve.Place.isUnit_modelInclusion_of_not_mem_centerIdeal {s : A}
     (hs : s ∉ v.centerIdeal A hA) :
     IsUnit (v.modelInclusion A hA s) := by
   let := v.modelAlgebra A hA
@@ -6674,12 +6182,12 @@ private theorem _root_.AlgebraicCurve.Place.isUnit_modelInclusion_of_not_mem_cen
   exact hs
 
 p2m_export "AlgebraicCurve.Place" "isUnit_modelInclusion_of_not_mem_centerIdeal"
-private theorem _root_.AlgebraicCurve.Place.isUnit_modelInclusion_of_mem_primeCompl (s : (v.centerIdeal A hA).primeCompl) :
+theorem _root_.AlgebraicCurve.Place.isUnit_modelInclusion_of_mem_primeCompl (s : (v.centerIdeal A hA).primeCompl) :
     IsUnit (v.modelInclusion A hA (s : A)) :=
   v.isUnit_modelInclusion_of_not_mem_centerIdeal A hA s.2
 
 p2m_export "AlgebraicCurve.Place" "isUnit_modelInclusion_of_mem_primeCompl"
-private theorem _root_.AlgebraicCurve.Place.modelAlgebra_isScalarTower :
+theorem _root_.AlgebraicCurve.Place.modelAlgebra_isScalarTower :
     letI := v.modelAlgebra A hA
     IsScalarTower K A v.toValuationSubring := by
   let := v.modelAlgebra A hA
@@ -6689,7 +6197,7 @@ private theorem _root_.AlgebraicCurve.Place.modelAlgebra_isScalarTower :
   rfl
 
 p2m_export "AlgebraicCurve.Place" "modelAlgebra_isScalarTower"
-private theorem _root_.AlgebraicCurve.Place.essFiniteType_of_finiteType_isLocalization_centerIdeal
+theorem _root_.AlgebraicCurve.Place.essFiniteType_of_finiteType_isLocalization_centerIdeal
     [Algebra.FiniteType K A]
     (hloc : letI := v.modelAlgebra A hA
             IsLocalization.AtPrime v.toValuationSubring (v.centerIdeal A hA)) :
@@ -6822,7 +6330,7 @@ p2m_open "AlgebraicCurve"
 
 p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Polynomial"
 
-p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
+p2m_open "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
 theorem ordDifferentialWellDefined_ratFunc_of_perfectField (K : Type*) [Field K]
     [PerfectField K] :
@@ -6839,7 +6347,7 @@ theorem ordDifferentialWellDefined_ratFunc_of_perfectField (K : Type*) [Field K]
     rw [h, v.ord_zero] at hπ'
     exact zero_ne_one hπ'
 
-  rcases eq_ofHeightOneSpectrum_or_eq_placeInfty v with ⟨w, rfl⟩ | rfl
+  rcases RationalFunctionField.eq_ofHeightOneSpectrum_or_eq_placeInfty v with ⟨w, rfl⟩ | rfl
   ·
 
     obtain ⟨p, hp, hwp⟩ := exists_irreducible_span K w
@@ -6883,7 +6391,7 @@ p2m_export "AlgebraicCurve" "Place Place.ext Place.deg Place.FiniteResidue Divis
 p2m_open "AlgebraicCurve"
 
 p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Polynomial"
-p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
+p2m_open "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
 variable (K : Type*) [Field K] [DecidableEq (RatFunc K)]
 
@@ -6901,7 +6409,7 @@ variable [∀ v : Place K (RatFunc K), v.DCoordGenerates] [Nontrivial Ω[(RatFun
 theorem p1DifferentialCoeffUnitFinite_dX :
     P1DifferentialCoeffUnitFinite K (dX_ne_zero K) := by
   intro v hvinf
-  rcases eq_ofHeightOneSpectrum_or_eq_placeInfty v with ⟨w, rfl⟩ | rfl
+  rcases RationalFunctionField.eq_ofHeightOneSpectrum_or_eq_placeInfty v with ⟨w, rfl⟩ | rfl
   · obtain ⟨p, hp, hwp⟩ := exists_irreducible_span K w
     exact ord_differentialCoeff_dX_ofHeightOneSpectrum hp hwp hp.separable
   · exact absurd rfl hvinf
@@ -6937,7 +6445,7 @@ p2m_export "AlgebraicCurve" "Place Place.ext Place.deg Place.FiniteResidue Divis
 p2m_open "AlgebraicCurve"
 
 p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Polynomial"
-p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
+p2m_open "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
 
@@ -6953,7 +6461,7 @@ variable [∀ v : Place K (RatFunc K), v.DCoordGenerates]
 
 theorem ord_finitePlace_mOneAtom_mul_differentialCoeff
     {ω₀ : Ω[(RatFunc K)⁄K]} (hω₀ : ω₀ ≠ 0)
-    (hunit : ∀ v : Place K (RatFunc K), v ≠ placeInfty K → v.ord (v.differentialCoeff ω₀) = 0)
+    (hunit : ∀ v : Place K (RatFunc K), v ≠ RationalFunctionField.placeInfty K → v.ord (v.differentialCoeff ω₀) = 0)
     {p : K[X]} (hp : Irreducible p) {c : K[X]} (hc : c ≠ 0)
     (hdeg : c.degree < p.degree) :
     (finitePlace K hp).ord
@@ -6970,25 +6478,25 @@ theorem ord_finitePlace_mOneAtom_mul_differentialCoeff
 
 theorem ord_placeInfty_mOneAtom_mul_differentialCoeff_ge_neg_one
     {ω₀ : Ω[(RatFunc K)⁄K]} (hω₀ : ω₀ ≠ 0)
-    (hInfty : (placeInfty K).ordDifferential ω₀ = -2)
+    (hInfty : (RationalFunctionField.placeInfty K).ordDifferential ω₀ = -2)
     {p : K[X]} (hp : Irreducible p) {c : K[X]} (hc : c ≠ 0)
     (hdeg : c.degree < p.degree) :
-    -1 ≤ (placeInfty K).ord
-        (p1PrincipalPartAtom K p c 1 * (placeInfty K).differentialCoeff ω₀) := by
+    -1 ≤ (RationalFunctionField.placeInfty K).ord
+        (p1PrincipalPartAtom K p c 1 * (RationalFunctionField.placeInfty K).differentialCoeff ω₀) := by
   have hatom0 : p1PrincipalPartAtom K p c 1 ≠ 0 := by
     simp only [p1PrincipalPartAtom, ne_eq, div_eq_zero_iff, not_or]
     exact ⟨(map_ne_zero_iff _ (IsFractionRing.injective K[X] (RatFunc K))).mpr hc,
       pow_ne_zero _ ((map_ne_zero_iff _
         (IsFractionRing.injective K[X] (RatFunc K))).mpr hp.ne_zero)⟩
-  rw [(placeInfty K).ord_mul hatom0 ((placeInfty K).differentialCoeff_ne_zero hω₀)]
-  have h1 : 1 ≤ (placeInfty K).ord (p1PrincipalPartAtom K p c 1) :=
+  rw [(RationalFunctionField.placeInfty K).ord_mul hatom0 ((RationalFunctionField.placeInfty K).differentialCoeff_ne_zero hω₀)]
+  have h1 : 1 ≤ (RationalFunctionField.placeInfty K).ord (p1PrincipalPartAtom K p c 1) :=
     one_le_ord_placeInfty_p1PrincipalPartAtom K hp hc hdeg le_rfl
-  have hordD : (placeInfty K).ord ((placeInfty K).differentialCoeff ω₀) = -2 := hInfty
+  have hordD : (RationalFunctionField.placeInfty K).ord ((RationalFunctionField.placeInfty K).differentialCoeff ω₀) = -2 := hInfty
   omega
 
 theorem mul_differentialCoeff_mem_simplePole_finitePlace
     {ω₀ : Ω[(RatFunc K)⁄K]} (hω₀ : ω₀ ≠ 0)
-    (hunit : ∀ v : Place K (RatFunc K), v ≠ placeInfty K → v.ord (v.differentialCoeff ω₀) = 0)
+    (hunit : ∀ v : Place K (RatFunc K), v ≠ RationalFunctionField.placeInfty K → v.ord (v.differentialCoeff ω₀) = 0)
     {p : K[X]} (hp : Irreducible p) (c : K[X]) (hdeg : c.degree < p.degree) :
     p1PrincipalPartAtom K p c 1 * (finitePlace K hp).differentialCoeff ω₀
       ∈ (finitePlace K hp).simplePoleSubmodule := by
@@ -7013,26 +6521,26 @@ theorem mul_differentialCoeff_mem_simplePole_finitePlace
 
 theorem mul_differentialCoeff_mem_simplePole_placeInfty
     {ω₀ : Ω[(RatFunc K)⁄K]} (hω₀ : ω₀ ≠ 0)
-    (hInfty : (placeInfty K).ordDifferential ω₀ = -2)
+    (hInfty : (RationalFunctionField.placeInfty K).ordDifferential ω₀ = -2)
     {p : K[X]} (hp : Irreducible p) (c : K[X]) (hdeg : c.degree < p.degree) :
-    p1PrincipalPartAtom K p c 1 * (placeInfty K).differentialCoeff ω₀
-      ∈ (placeInfty K).simplePoleSubmodule := by
+    p1PrincipalPartAtom K p c 1 * (RationalFunctionField.placeInfty K).differentialCoeff ω₀
+      ∈ (RationalFunctionField.placeInfty K).simplePoleSubmodule := by
   rcases eq_or_ne c 0 with rfl | hc
   · show algebraMap K[X] (RatFunc K) 0 / (algebraMap K[X] (RatFunc K) p) ^ 1
-        * (placeInfty K).differentialCoeff ω₀ ∈ _
+        * (RationalFunctionField.placeInfty K).differentialCoeff ω₀ ∈ _
     rw [_root_.map_zero, zero_div, zero_mul]; exact zero_mem _
   · have hatom0 : p1PrincipalPartAtom K p c 1 ≠ 0 := by
       simp only [p1PrincipalPartAtom, ne_eq, div_eq_zero_iff, not_or]
       exact ⟨(map_ne_zero_iff _ (IsFractionRing.injective K[X] (RatFunc K))).mpr hc,
         pow_ne_zero _ ((map_ne_zero_iff _
           (IsFractionRing.injective K[X] (RatFunc K))).mpr hp.ne_zero)⟩
-    rw [← (placeInfty K).poleSubmodule_one, Place.mem_poleSubmodule, pow_one]
-    refine (placeInfty K).mem_of_ord_nonneg
-      (mul_ne_zero (placeInfty K).uniformizer_ne_zero
-        (mul_ne_zero hatom0 ((placeInfty K).differentialCoeff_ne_zero hω₀))) ?_
-    rw [(placeInfty K).ord_mul (placeInfty K).uniformizer_ne_zero
-        (mul_ne_zero hatom0 ((placeInfty K).differentialCoeff_ne_zero hω₀)),
-      (placeInfty K).ord_uniformizer]
+    rw [← (RationalFunctionField.placeInfty K).poleSubmodule_one, Place.mem_poleSubmodule, pow_one]
+    refine (RationalFunctionField.placeInfty K).mem_of_ord_nonneg
+      (mul_ne_zero (RationalFunctionField.placeInfty K).uniformizer_ne_zero
+        (mul_ne_zero hatom0 ((RationalFunctionField.placeInfty K).differentialCoeff_ne_zero hω₀))) ?_
+    rw [(RationalFunctionField.placeInfty K).ord_mul (RationalFunctionField.placeInfty K).uniformizer_ne_zero
+        (mul_ne_zero hatom0 ((RationalFunctionField.placeInfty K).differentialCoeff_ne_zero hω₀)),
+      (RationalFunctionField.placeInfty K).ord_uniformizer]
     have h := ord_placeInfty_mOneAtom_mul_differentialCoeff_ge_neg_one K hω₀ hInfty hp hc hdeg
     omega
 
@@ -7050,12 +6558,12 @@ def P1PrincipalPartMOneSimplePoleCancel {ω₀ : Ω[(RatFunc K)⁄K]} (_hω₀ :
   ∀ (p c : K[X]) (_ : p.Monic) (hpirr : Irreducible p), c.degree < p.degree →
     ∀ (hfmem : p1PrincipalPartAtom K p c 1 * (finitePlace K hpirr).differentialCoeff ω₀
         ∈ (finitePlace K hpirr).simplePoleSubmodule)
-      (himem : p1PrincipalPartAtom K p c 1 * (placeInfty K).differentialCoeff ω₀
-        ∈ (placeInfty K).simplePoleSubmodule),
+      (himem : p1PrincipalPartAtom K p c 1 * (RationalFunctionField.placeInfty K).differentialCoeff ω₀
+        ∈ (RationalFunctionField.placeInfty K).simplePoleSubmodule),
     Algebra.trace K (finitePlace K hpirr).ResidueField
         ((finitePlace K hpirr).simplePoleResidueAux ⟨_, hfmem⟩)
-      + Algebra.trace K (placeInfty K).ResidueField
-          ((placeInfty K).simplePoleResidueAux ⟨_, himem⟩)
+      + Algebra.trace K (RationalFunctionField.placeInfty K).ResidueField
+          ((RationalFunctionField.placeInfty K).simplePoleResidueAux ⟨_, himem⟩)
       = 0
 
 variable {K}
@@ -7138,7 +6646,7 @@ p2m_export "AlgebraicCurve" "Place Place.ext Place.deg Place.FiniteResidue Divis
 p2m_open "AlgebraicCurve"
 
 p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Polynomial"
-p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
+p2m_open "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
 variable (K : Type*) [Field K] [DecidableEq (RatFunc K)]
 
@@ -7268,7 +6776,7 @@ section CenterNonzero
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
   (A : Subalgebra K F) (hA : (A : Set F) ⊆ (v.toValuationSubring : Set F))
 
-private theorem inv_mem_of_not_mem_centerIdeal {a : A} (ha : a ∉ v.centerIdeal A hA) :
+theorem inv_mem_of_not_mem_centerIdeal {a : A} (ha : a ∉ v.centerIdeal A hA) :
     ((a : F))⁻¹ ∈ v.toValuationSubring := by
   obtain ⟨u, hu⟩ := v.isUnit_modelInclusion_of_not_mem_centerIdeal A hA ha
   have huF : ((u : v.toValuationSubring) : F) = (a : F) :=
@@ -7282,14 +6790,14 @@ private theorem inv_mem_of_not_mem_centerIdeal {a : A} (ha : a ∉ v.centerIdeal
     eq_inv_of_mul_eq_one_left huinvF
   exact this ▸ ((u⁻¹ : v.toValuationSubringˣ).1 : v.toValuationSubring).2
 
-private theorem div_mem_of_not_mem_centerIdeal (r : A) {a : A}
+theorem div_mem_of_not_mem_centerIdeal (r : A) {a : A}
     (ha : a ∉ v.centerIdeal A hA) :
     (r : F) / (a : F) ∈ v.toValuationSubring := by
   rw [div_eq_mul_inv]
   exact v.toValuationSubring.toSubring.mul_mem (hA r.2)
     (inv_mem_of_not_mem_centerIdeal v A hA ha)
 
-private theorem _root_.AlgebraicCurve.Place.centerIdeal_ne_bot_of_isFractionRing [IsFractionRing A F] :
+theorem _root_.AlgebraicCurve.Place.centerIdeal_ne_bot_of_isFractionRing [IsFractionRing A F] :
     v.centerIdeal A hA ≠ ⊥ := by
 
   obtain ⟨f, hf⟩ : ∃ f : F, f ∉ v.toValuationSubring := by
@@ -7316,7 +6824,7 @@ section LocalizationSubalgebra
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
   (A : Subalgebra K F) (hA : (A : Set F) ⊆ (v.toValuationSubring : Set F))
 
-@[reducible] private noncomputable def _root_.AlgebraicCurve.Place.centerLocalizationSubalgebra [IsFractionRing A F] :
+@[reducible] noncomputable def _root_.AlgebraicCurve.Place.centerLocalizationSubalgebra [IsFractionRing A F] :
     Subalgebra A F :=
   Localization.subalgebra.ofField F (v.centerIdeal A hA).primeCompl
     (v.centerIdeal A hA).primeCompl_le_nonZeroDivisors
@@ -7330,7 +6838,7 @@ scoped instance centerLocalizationSubalgebra_isDomain [IsFractionRing A F] :
     IsDomain (v.centerLocalizationSubalgebra A hA) :=
   inferInstanceAs (IsDomain (_ : Subalgebra A F))
 
-private theorem _root_.AlgebraicCurve.Place.centerLocalizationSubalgebra_isDiscreteValuationRing
+theorem _root_.AlgebraicCurve.Place.centerLocalizationSubalgebra_isDiscreteValuationRing
     [IsDedekindDomain A] [IsFractionRing A F] :
     IsDiscreteValuationRing (v.centerLocalizationSubalgebra A hA) :=
   IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain A
@@ -7341,7 +6849,7 @@ scoped instance centerLocalizationSubalgebra_isFractionRing [IsFractionRing A F]
     IsFractionRing (v.centerLocalizationSubalgebra A hA) F :=
   inferInstanceAs (IsFractionRing (Localization.subalgebra.ofField F _ _) F)
 
-private theorem _root_.AlgebraicCurve.Place.centerLocalizationSubalgebra_subset [IsFractionRing A F] :
+theorem _root_.AlgebraicCurve.Place.centerLocalizationSubalgebra_subset [IsFractionRing A F] :
     ((v.centerLocalizationSubalgebra A hA : Subalgebra A F) : Set F)
       ⊆ (v.toValuationSubring : Set F) := by
   intro x hx
@@ -7352,7 +6860,7 @@ private theorem _root_.AlgebraicCurve.Place.centerLocalizationSubalgebra_subset 
   exact div_mem_of_not_mem_centerIdeal v A hA a hs
 
 p2m_export "AlgebraicCurve.Place" "centerLocalizationSubalgebra_subset"
-private noncomputable def _root_.AlgebraicCurve.Place.centerLocalizationValuationSubring
+noncomputable def _root_.AlgebraicCurve.Place.centerLocalizationValuationSubring
     [IsDedekindDomain A] [IsFractionRing A F] : ValuationSubring F where
   toSubring := (v.centerLocalizationSubalgebra A hA).toSubring
   mem_or_inv_mem' x := by
@@ -7372,12 +6880,12 @@ scoped instance centerLocalizationValuationSubring_isDiscreteValuationRing
     IsDiscreteValuationRing (v.centerLocalizationValuationSubring A hA) :=
   v.centerLocalizationSubalgebra_isDiscreteValuationRing A hA
 
-private theorem _root_.AlgebraicCurve.Place.centerLocalizationValuationSubring_le [IsDedekindDomain A] [IsFractionRing A F] :
+theorem _root_.AlgebraicCurve.Place.centerLocalizationValuationSubring_le [IsDedekindDomain A] [IsFractionRing A F] :
     v.centerLocalizationValuationSubring A hA ≤ v.toValuationSubring :=
   v.centerLocalizationSubalgebra_subset A hA
 
 p2m_export "AlgebraicCurve.Place" "centerLocalizationValuationSubring_le"
-private theorem _root_.AlgebraicCurve.Place.centerLocalizationValuationSubring_eq [IsDedekindDomain A] [IsFractionRing A F] :
+theorem _root_.AlgebraicCurve.Place.centerLocalizationValuationSubring_eq [IsDedekindDomain A] [IsFractionRing A F] :
     v.centerLocalizationValuationSubring A hA = v.toValuationSubring :=
   ValuationSubring.eq_of_isDiscreteValuationRing_of_le
     (v.centerLocalizationValuationSubring_le A hA) v.ne_top'
@@ -7389,13 +6897,13 @@ theorem coe_centerLocalizationSubalgebra_eq [IsDedekindDomain A] [IsFractionRing
   rw [← coe_centerLocalizationValuationSubring]
   exact congrArg (SetLike.coe) (v.centerLocalizationValuationSubring_eq A hA)
 
-private theorem _root_.AlgebraicCurve.Place.mem_centerLocalizationSubalgebra_of_mem [IsDedekindDomain A] [IsFractionRing A F]
+theorem _root_.AlgebraicCurve.Place.mem_centerLocalizationSubalgebra_of_mem [IsDedekindDomain A] [IsFractionRing A F]
     (x : F) (hx : x ∈ v.toValuationSubring) :
     x ∈ (v.centerLocalizationSubalgebra A hA : Subalgebra A F) := by
   rw [← SetLike.mem_coe, coe_centerLocalizationSubalgebra_eq]; exact hx
 
 p2m_export "AlgebraicCurve.Place" "mem_centerLocalizationSubalgebra_of_mem"
-private theorem _root_.AlgebraicCurve.Place.isLocalization_centerIdeal_of_isDedekindDomain
+theorem _root_.AlgebraicCurve.Place.isLocalization_centerIdeal_of_isDedekindDomain
     [IsDedekindDomain A] [IsFractionRing A F] :
     letI := v.modelAlgebra A hA
     IsLocalization.AtPrime v.toValuationSubring (v.centerIdeal A hA) := by
@@ -7499,7 +7007,7 @@ p2m_export "AlgebraicCurve" "Place Place.ext Place.deg Place.FiniteResidue Divis
 p2m_open "AlgebraicCurve"
 
 p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Polynomial"
-p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
+p2m_open "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
 variable (K : Type*) [Field K] [DecidableEq (RatFunc K)]
 
@@ -7598,10 +7106,10 @@ def P1FinitePlaceSimplePoleResidueAdjoinRootValue : Prop :=
 
 def P1PlaceInftySimplePoleResidueEulerValue : Prop :=
   ∀ (p c : K[X]) (_ : p.Monic) (_ : Irreducible p), c.degree < p.degree →
-    ∀ (himem : p1PrincipalPartAtom K p c 1 * (placeInfty K).differentialCoeff (dX K)
-        ∈ (placeInfty K).simplePoleSubmodule),
-    Algebra.trace K (placeInfty K).ResidueField
-        ((placeInfty K).simplePoleResidueAux ⟨_, himem⟩)
+    ∀ (himem : p1PrincipalPartAtom K p c 1 * (RationalFunctionField.placeInfty K).differentialCoeff (dX K)
+        ∈ (RationalFunctionField.placeInfty K).simplePoleSubmodule),
+    Algebra.trace K (RationalFunctionField.placeInfty K).ResidueField
+        ((RationalFunctionField.placeInfty K).simplePoleResidueAux ⟨_, himem⟩)
       = -(c.coeff (p.natDegree - 1))
 
 end BridgeRows
@@ -7680,11 +7188,11 @@ section IntegrallyClosed
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 
-private theorem _root_.AlgebraicCurve.Place.isIntegrallyClosed_toValuationSubring :
+theorem _root_.AlgebraicCurve.Place.isIntegrallyClosed_toValuationSubring :
     IsIntegrallyClosed v.toValuationSubring := inferInstance
 
 p2m_export "AlgebraicCurve.Place" "isIntegrallyClosed_toValuationSubring"
-private theorem _root_.AlgebraicCurve.Place.mem_valuationSubring_of_isIntegral {x : F}
+theorem _root_.AlgebraicCurve.Place.mem_valuationSubring_of_isIntegral {x : F}
     (hx : _root_.IsIntegral v.toValuationSubring x) :
     x ∈ v.toValuationSubring := by
   obtain ⟨y, hy⟩ := (isIntegrallyClosed_iff F).mp (v.isIntegrallyClosed_toValuationSubring) hx
@@ -7695,7 +7203,7 @@ variable (B : Subalgebra K F) (hB : (B : Set F) ⊆ (v.toValuationSubring : Set 
 
 include hB in
 
-private theorem _root_.AlgebraicCurve.Place.modelAlgebra_isScalarTower_top :
+theorem _root_.AlgebraicCurve.Place.modelAlgebra_isScalarTower_top :
     letI := v.modelAlgebra B hB
     IsScalarTower B v.toValuationSubring F := by
   let := v.modelAlgebra B hB
@@ -7705,7 +7213,7 @@ private theorem _root_.AlgebraicCurve.Place.modelAlgebra_isScalarTower_top :
 p2m_export "AlgebraicCurve.Place" "modelAlgebra_isScalarTower_top"
 include hB in
 
-private theorem _root_.AlgebraicCurve.Place.mem_valuationSubring_of_isIntegral_subalgebra {x : F}
+theorem _root_.AlgebraicCurve.Place.mem_valuationSubring_of_isIntegral_subalgebra {x : F}
     (hx : _root_.IsIntegral B x) :
     x ∈ v.toValuationSubring := by
   let := v.modelAlgebra B hB
@@ -7715,7 +7223,7 @@ private theorem _root_.AlgebraicCurve.Place.mem_valuationSubring_of_isIntegral_s
 p2m_export "AlgebraicCurve.Place" "mem_valuationSubring_of_isIntegral_subalgebra"
 include hB in
 
-private theorem _root_.AlgebraicCurve.Place.integralClosure_subset_valuationSubring :
+theorem _root_.AlgebraicCurve.Place.integralClosure_subset_valuationSubring :
     ((integralClosure B F : Subalgebra B F) : Set F)
       ⊆ (v.toValuationSubring : Set F) := fun _ hx =>
   v.mem_valuationSubring_of_isIntegral_subalgebra B hB hx
@@ -7781,7 +7289,7 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 namespace Place p2m_export "AlgebraicCurve.Place" "ext coe_algebraMap ResidueField deg FiniteResidue adicValuation adicValuation_ne_zero adicValuation_coe_eq_one_iff adicValuation_coe_irreducible ord ord_zero ord_one ord_mul ord_inv ord_coe_unit ord_coe_irreducible ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow ord_smul ofHeightOneSpectrum ofHeightOneSpectrum_toValuationSubring mk.injEq rec ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring isPrincipalIdealRing' mk adicValuation_valuationSubring mem_iff_adicValuation_le_one isEquiv_adicValuation_of_valuationSubring_eq mem_maximalIdeal_iff_adicValuation_lt_one ord_eq_zero_iff_adicValuation_eq_one isEquiv_adicValuation_ofHeightOneSpectrum ord_ofHeightOneSpectrum_ne_zero_iff dCoord DCoordGenerates dCoord_ne_zero differentialCoeff differentialCoeff_smul_dCoord differentialCoeff_unique differentialCoeff_dCoord differentialCoeff_zero differentialCoeff_smul ordDifferential ordDifferential_smul uniformizer ord_uniformizer uniformizer_ne_zero adicValuation_eq_exp_neg_ord LocalResidueData CanonicalLocalResidueDataK differentialCoeff_ne_zero ramificationIndex ramificationIndex_pos exists_ord_eq_ramificationIndex ramificationIndex_dvd_ord irreducible_mk_comap restrict ord_restrict restrictInclusion coe_restrictInclusion inertiaDeg deg_restrict_mul_inertiaDeg ord_neg mem_of_eval_monic_eq_zero mem_maximalIdeal_iff_ord_pos valuationSubringAlgebra integralClosureAt algebraMap_integralClosureAt_injective maximalIdeal_ne_bot forall_mem_of_restrict_eq fiberCenter mem_fiberCenter_iff_ord_pos toValuationSubring_eq_of_restrict_eq algebraMap_integralClosureAt_ne_zero ord_algebraMap_integralClosureAt fiberCenter_liesOver placeOfPrime restrict_placeOfPrime fiberCenter_placeOfPrime eq_of_fiberCenter_eq finite_setOf_restrict_eq ord_prod" end Place
 namespace Place
 p2m_open_scoped "AlgebraicCurve.Place" in
-@[reducible] private noncomputable def _root_.AlgebraicCurve.Place.toKSubalgebra (v : Place K F) : Subalgebra K F where
+@[reducible] noncomputable def _root_.AlgebraicCurve.Place.toKSubalgebra (v : Place K F) : Subalgebra K F where
   __ := v.toValuationSubring.toSubring
   algebraMap_mem' c := v.algebraMap_mem' c
 
@@ -7789,7 +7297,7 @@ end Place
 p2m_export "AlgebraicCurve" "Place.toKSubalgebra"
 namespace Place
 p2m_open_scoped "AlgebraicCurve.Place" in
-private theorem _root_.AlgebraicCurve.Place.coe_toKSubalgebra (v : Place K F) :
+theorem _root_.AlgebraicCurve.Place.coe_toKSubalgebra (v : Place K F) :
     (v.toKSubalgebra : Set F) = (v.toValuationSubring : Set F) := rfl
 
 end Place
@@ -7829,7 +7337,7 @@ p2m_export "AlgebraicCurve" "Place Place.ext Place.deg Place.FiniteResidue Divis
 p2m_open "AlgebraicCurve"
 
 p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Polynomial"
-p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
+p2m_open "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
 
@@ -8184,7 +7692,7 @@ section AdjoinRingProperties
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-private theorem _root_.Transcendental.isPrincipalIdealRing_adjoin {t : F} (ht : Transcendental K t) :
+theorem _root_.Transcendental.isPrincipalIdealRing_adjoin {t : F} (ht : Transcendental K t) :
     IsPrincipalIdealRing ↥(Algebra.adjoin K ({t} : Set F)) :=
   IsPrincipalIdealRing.of_surjective
     (Polynomial.algEquivOfTranscendental K t ht).toRingHom
@@ -8399,7 +7907,7 @@ p2m_export "AlgebraicCurve" "Place Place.ext Place.deg Place.FiniteResidue Divis
 p2m_open "AlgebraicCurve"
 
 p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Polynomial"
-p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
+p2m_open "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
 variable (K : Type*) [Field K] [DecidableEq (RatFunc K)]
 
@@ -8408,40 +7916,40 @@ section LowDegRegular
 variable [∀ v : Place K (RatFunc K), v.DCoordGenerates] [Nontrivial Ω[(RatFunc K)⁄K]]
 
 theorem ord_placeInfty_simplePoleAtom_mul_differentialCoeff_dX
-    (hInfty : (placeInfty K).ord ((placeInfty K).differentialCoeff (dX K)) = -2)
+    (hInfty : (RationalFunctionField.placeInfty K).ord ((RationalFunctionField.placeInfty K).differentialCoeff (dX K)) = -2)
     {p c : K[X]} (hp : p ≠ 0) (hc : c ≠ 0) :
-    (placeInfty K).ord
-        (p1PrincipalPartAtom K p c 1 * (placeInfty K).differentialCoeff (dX K))
+    (RationalFunctionField.placeInfty K).ord
+        (p1PrincipalPartAtom K p c 1 * (RationalFunctionField.placeInfty K).differentialCoeff (dX K))
       = (p.natDegree : ℤ) - c.natDegree - 2 := by
   have hatom0 : p1PrincipalPartAtom K p c 1 ≠ 0 := by
     simp only [p1PrincipalPartAtom, ne_eq, div_eq_zero_iff, not_or]
     exact ⟨(map_ne_zero_iff _ (IsFractionRing.injective K[X] (RatFunc K))).mpr hc,
       pow_ne_zero _ ((map_ne_zero_iff _
         (IsFractionRing.injective K[X] (RatFunc K))).mpr hp)⟩
-  rw [(placeInfty K).ord_mul hatom0 ((placeInfty K).differentialCoeff_ne_zero (dX_ne_zero K)),
+  rw [(RationalFunctionField.placeInfty K).ord_mul hatom0 ((RationalFunctionField.placeInfty K).differentialCoeff_ne_zero (dX_ne_zero K)),
     ord_placeInfty_p1PrincipalPartAtom K hp hc 1, hInfty]
   push_cast; ring
 
 theorem principalPartAtom_mul_differentialCoeff_mem_placeInfty
-    (hInfty : (placeInfty K).ord ((placeInfty K).differentialCoeff (dX K)) = -2)
+    (hInfty : (RationalFunctionField.placeInfty K).ord ((RationalFunctionField.placeInfty K).differentialCoeff (dX K)) = -2)
     {p c : K[X]} (hp : p ≠ 0) (hcdeg : c = 0 ∨ c.natDegree + 2 ≤ p.natDegree) :
-    p1PrincipalPartAtom K p c 1 * (placeInfty K).differentialCoeff (dX K)
-      ∈ (placeInfty K).toValuationSubring := by
+    p1PrincipalPartAtom K p c 1 * (RationalFunctionField.placeInfty K).differentialCoeff (dX K)
+      ∈ (RationalFunctionField.placeInfty K).toValuationSubring := by
   rcases hcdeg with rfl | hcdeg
   · show algebraMap K[X] (RatFunc K) 0 / (algebraMap K[X] (RatFunc K) p) ^ 1
-        * (placeInfty K).differentialCoeff (dX K) ∈ _
+        * (RationalFunctionField.placeInfty K).differentialCoeff (dX K) ∈ _
     rw [_root_.map_zero, zero_div, zero_mul]; exact zero_mem _
   · rcases eq_or_ne c 0 with rfl | hc
     · show algebraMap K[X] (RatFunc K) 0 / (algebraMap K[X] (RatFunc K) p) ^ 1
-          * (placeInfty K).differentialCoeff (dX K) ∈ _
+          * (RationalFunctionField.placeInfty K).differentialCoeff (dX K) ∈ _
       rw [_root_.map_zero, zero_div, zero_mul]; exact zero_mem _
     have hatom0 : p1PrincipalPartAtom K p c 1 ≠ 0 := by
       simp only [p1PrincipalPartAtom, ne_eq, div_eq_zero_iff, not_or]
       exact ⟨(map_ne_zero_iff _ (IsFractionRing.injective K[X] (RatFunc K))).mpr hc,
         pow_ne_zero _ ((map_ne_zero_iff _
           (IsFractionRing.injective K[X] (RatFunc K))).mpr hp)⟩
-    refine (placeInfty K).mem_of_ord_nonneg
-      (mul_ne_zero hatom0 ((placeInfty K).differentialCoeff_ne_zero (dX_ne_zero K))) ?_
+    refine (RationalFunctionField.placeInfty K).mem_of_ord_nonneg
+      (mul_ne_zero hatom0 ((RationalFunctionField.placeInfty K).differentialCoeff_ne_zero (dX_ne_zero K))) ?_
     rw [ord_placeInfty_simplePoleAtom_mul_differentialCoeff_dX K hInfty hp hc]
     omega
 
@@ -8453,18 +7961,18 @@ section LowDegValue
 variable [∀ v : Place K (RatFunc K), v.DCoordGenerates] [Nontrivial Ω[(RatFunc K)⁄K]]
 
 theorem trace_placeInfty_simplePoleResidue_mOne_of_lowDeg
-    (hInfty : (placeInfty K).ord ((placeInfty K).differentialCoeff (dX K)) = -2)
+    (hInfty : (RationalFunctionField.placeInfty K).ord ((RationalFunctionField.placeInfty K).differentialCoeff (dX K)) = -2)
     {p c : K[X]} (hpirr : Irreducible p)
     (hcdeg : c = 0 ∨ c.natDegree + 2 ≤ p.natDegree)
-    (himem : p1PrincipalPartAtom K p c 1 * (placeInfty K).differentialCoeff (dX K)
-        ∈ (placeInfty K).simplePoleSubmodule) :
-    Algebra.trace K (placeInfty K).ResidueField
-        ((placeInfty K).simplePoleResidueAux ⟨_, himem⟩)
+    (himem : p1PrincipalPartAtom K p c 1 * (RationalFunctionField.placeInfty K).differentialCoeff (dX K)
+        ∈ (RationalFunctionField.placeInfty K).simplePoleSubmodule) :
+    Algebra.trace K (RationalFunctionField.placeInfty K).ResidueField
+        ((RationalFunctionField.placeInfty K).simplePoleResidueAux ⟨_, himem⟩)
       = -(c.coeff (p.natDegree - 1)) := by
 
   have hreg := principalPartAtom_mul_differentialCoeff_mem_placeInfty K hInfty hpirr.ne_zero hcdeg
-  have hLHS : (placeInfty K).simplePoleResidueAux ⟨_, himem⟩ = 0 :=
-    (placeInfty K).simplePoleResidueAux_eq_zero_of_mem hreg
+  have hLHS : (RationalFunctionField.placeInfty K).simplePoleResidueAux ⟨_, himem⟩ = 0 :=
+    (RationalFunctionField.placeInfty K).simplePoleResidueAux_eq_zero_of_mem hreg
   rw [hLHS, _root_.map_zero]
 
   rcases hcdeg with rfl | hcdeg
@@ -8480,19 +7988,19 @@ variable [∀ v : Place K (RatFunc K), v.DCoordGenerates] [Nontrivial Ω[(RatFun
 
 def P1PlaceInftySimplePoleResidueEulerValueTopDeg : Prop :=
   ∀ (p c : K[X]) (_ : p.Monic) (_ : Irreducible p), c ≠ 0 → c.natDegree + 1 = p.natDegree →
-    ∀ (himem : p1PrincipalPartAtom K p c 1 * (placeInfty K).differentialCoeff (dX K)
-        ∈ (placeInfty K).simplePoleSubmodule),
-    Algebra.trace K (placeInfty K).ResidueField
-        ((placeInfty K).simplePoleResidueAux ⟨_, himem⟩)
+    ∀ (himem : p1PrincipalPartAtom K p c 1 * (RationalFunctionField.placeInfty K).differentialCoeff (dX K)
+        ∈ (RationalFunctionField.placeInfty K).simplePoleSubmodule),
+    Algebra.trace K (RationalFunctionField.placeInfty K).ResidueField
+        ((RationalFunctionField.placeInfty K).simplePoleResidueAux ⟨_, himem⟩)
       = -(c.coeff (p.natDegree - 1))
 
 def P1PlaceInftySimplePoleResidueEulerValueMonomial : Prop :=
   ∀ (p : K[X]) (_ : p.Monic) (_ : Irreducible p),
     ∀ (himem : p1PrincipalPartAtom K p (X ^ (p.natDegree - 1)) 1
-          * (placeInfty K).differentialCoeff (dX K)
-        ∈ (placeInfty K).simplePoleSubmodule),
-    Algebra.trace K (placeInfty K).ResidueField
-        ((placeInfty K).simplePoleResidueAux ⟨_, himem⟩)
+          * (RationalFunctionField.placeInfty K).differentialCoeff (dX K)
+        ∈ (RationalFunctionField.placeInfty K).simplePoleSubmodule),
+    Algebra.trace K (RationalFunctionField.placeInfty K).ResidueField
+        ((RationalFunctionField.placeInfty K).simplePoleResidueAux ⟨_, himem⟩)
       = -1
 
 end UnderlyingObjects
@@ -8532,40 +8040,40 @@ theorem p1PrincipalPartAtom_C_mul_mul_differentialCoeff (p c : K[X]) (a : K) (m 
 
 theorem trace_placeInfty_simplePoleResidueAux_mOne_add
     {p c₁ c₂ : K[X]} {ω : Ω[(RatFunc K)⁄K]}
-    (h1 : p1PrincipalPartAtom K p c₁ 1 * (placeInfty K).differentialCoeff ω
-        ∈ (placeInfty K).simplePoleSubmodule)
-    (h2 : p1PrincipalPartAtom K p c₂ 1 * (placeInfty K).differentialCoeff ω
-        ∈ (placeInfty K).simplePoleSubmodule)
-    (h12 : p1PrincipalPartAtom K p (c₁ + c₂) 1 * (placeInfty K).differentialCoeff ω
-        ∈ (placeInfty K).simplePoleSubmodule) :
-    Algebra.trace K (placeInfty K).ResidueField
-        ((placeInfty K).simplePoleResidueAux ⟨_, h12⟩)
-      = Algebra.trace K (placeInfty K).ResidueField
-          ((placeInfty K).simplePoleResidueAux ⟨_, h1⟩)
-        + Algebra.trace K (placeInfty K).ResidueField
-            ((placeInfty K).simplePoleResidueAux ⟨_, h2⟩) := by
-  have heq : (⟨_, h12⟩ : (placeInfty K).simplePoleSubmodule)
-      = (⟨_, h1⟩ : (placeInfty K).simplePoleSubmodule) + ⟨_, h2⟩ :=
+    (h1 : p1PrincipalPartAtom K p c₁ 1 * (RationalFunctionField.placeInfty K).differentialCoeff ω
+        ∈ (RationalFunctionField.placeInfty K).simplePoleSubmodule)
+    (h2 : p1PrincipalPartAtom K p c₂ 1 * (RationalFunctionField.placeInfty K).differentialCoeff ω
+        ∈ (RationalFunctionField.placeInfty K).simplePoleSubmodule)
+    (h12 : p1PrincipalPartAtom K p (c₁ + c₂) 1 * (RationalFunctionField.placeInfty K).differentialCoeff ω
+        ∈ (RationalFunctionField.placeInfty K).simplePoleSubmodule) :
+    Algebra.trace K (RationalFunctionField.placeInfty K).ResidueField
+        ((RationalFunctionField.placeInfty K).simplePoleResidueAux ⟨_, h12⟩)
+      = Algebra.trace K (RationalFunctionField.placeInfty K).ResidueField
+          ((RationalFunctionField.placeInfty K).simplePoleResidueAux ⟨_, h1⟩)
+        + Algebra.trace K (RationalFunctionField.placeInfty K).ResidueField
+            ((RationalFunctionField.placeInfty K).simplePoleResidueAux ⟨_, h2⟩) := by
+  have heq : (⟨_, h12⟩ : (RationalFunctionField.placeInfty K).simplePoleSubmodule)
+      = (⟨_, h1⟩ : (RationalFunctionField.placeInfty K).simplePoleSubmodule) + ⟨_, h2⟩ :=
     Subtype.ext (p1PrincipalPartAtom_add_mul_differentialCoeff K p c₁ c₂ 1 _ ω)
   rw [heq, map_add, map_add]
 
 theorem trace_placeInfty_simplePoleResidueAux_mOne_C_mul
     {p c : K[X]} {a : K} {ω : Ω[(RatFunc K)⁄K]}
-    (hc : p1PrincipalPartAtom K p c 1 * (placeInfty K).differentialCoeff ω
-        ∈ (placeInfty K).simplePoleSubmodule)
-    (hac : p1PrincipalPartAtom K p (C a * c) 1 * (placeInfty K).differentialCoeff ω
-        ∈ (placeInfty K).simplePoleSubmodule) :
-    Algebra.trace K (placeInfty K).ResidueField
-        ((placeInfty K).simplePoleResidueAux ⟨_, hac⟩)
-      = a * Algebra.trace K (placeInfty K).ResidueField
-          ((placeInfty K).simplePoleResidueAux ⟨_, hc⟩) := by
-  have heq : (⟨_, hac⟩ : (placeInfty K).simplePoleSubmodule)
-      = a • (⟨_, hc⟩ : (placeInfty K).simplePoleSubmodule) :=
+    (hc : p1PrincipalPartAtom K p c 1 * (RationalFunctionField.placeInfty K).differentialCoeff ω
+        ∈ (RationalFunctionField.placeInfty K).simplePoleSubmodule)
+    (hac : p1PrincipalPartAtom K p (C a * c) 1 * (RationalFunctionField.placeInfty K).differentialCoeff ω
+        ∈ (RationalFunctionField.placeInfty K).simplePoleSubmodule) :
+    Algebra.trace K (RationalFunctionField.placeInfty K).ResidueField
+        ((RationalFunctionField.placeInfty K).simplePoleResidueAux ⟨_, hac⟩)
+      = a * Algebra.trace K (RationalFunctionField.placeInfty K).ResidueField
+          ((RationalFunctionField.placeInfty K).simplePoleResidueAux ⟨_, hc⟩) := by
+  have heq : (⟨_, hac⟩ : (RationalFunctionField.placeInfty K).simplePoleSubmodule)
+      = a • (⟨_, hc⟩ : (RationalFunctionField.placeInfty K).simplePoleSubmodule) :=
     Subtype.ext (p1PrincipalPartAtom_C_mul_mul_differentialCoeff K p c a 1 _ ω)
   rw [heq, map_smul, map_smul, smul_eq_mul]
 
 theorem p1PlaceInftySimplePoleResidueEulerValue_of_topDeg
-    (hInfty : (placeInfty K).ord ((placeInfty K).differentialCoeff (dX K)) = -2)
+    (hInfty : (RationalFunctionField.placeInfty K).ord ((RationalFunctionField.placeInfty K).differentialCoeff (dX K)) = -2)
     (htop : P1PlaceInftySimplePoleResidueEulerValueTopDeg K) :
     P1PlaceInftySimplePoleResidueEulerValue K := by
   intro p c hpmon hpirr hcdeg himem
@@ -8577,29 +8085,29 @@ theorem p1PlaceInftySimplePoleResidueEulerValue_of_topDeg
   · exact htop p c hpmon hpirr hc h himem
 
 theorem p1PlaceInftySimplePoleResidueEulerValueTopDeg_of_monomial
-    (hInfty : (placeInfty K).ord ((placeInfty K).differentialCoeff (dX K)) = -2)
+    (hInfty : (RationalFunctionField.placeInfty K).ord ((RationalFunctionField.placeInfty K).differentialCoeff (dX K)) = -2)
     (hmono : P1PlaceInftySimplePoleResidueEulerValueMonomial K) :
     P1PlaceInftySimplePoleResidueEulerValueTopDeg K := by
   intro p c hpmon hpirr hc hcnd himem
 
-  have hInfty' : (placeInfty K).ordDifferential (dX K) = -2 := hInfty
+  have hInfty' : (RationalFunctionField.placeInfty K).ordDifferential (dX K) = -2 := hInfty
   have hXd : (X ^ (p.natDegree - 1) : K[X]).degree < p.degree := by
     rw [degree_X_pow, degree_eq_natDegree hpirr.ne_zero]
     exact_mod_cast (by omega : p.natDegree - 1 < p.natDegree)
   have hXmem := mul_differentialCoeff_mem_simplePole_placeInfty K
     (dX_ne_zero K) hInfty' hpirr (X ^ (p.natDegree - 1)) hXd
   have hCXmem : p1PrincipalPartAtom K p (C c.leadingCoeff * X ^ (p.natDegree - 1)) 1
-        * (placeInfty K).differentialCoeff (dX K)
-      ∈ (placeInfty K).simplePoleSubmodule := by
+        * (RationalFunctionField.placeInfty K).differentialCoeff (dX K)
+      ∈ (RationalFunctionField.placeInfty K).simplePoleSubmodule := by
     rw [p1PrincipalPartAtom_C_mul_mul_differentialCoeff K]
-    exact (placeInfty K).simplePoleSubmodule.smul_mem _ hXmem
+    exact (RationalFunctionField.placeInfty K).simplePoleSubmodule.smul_mem _ hXmem
   have hELdeg : c.eraseLead = 0 ∨ c.eraseLead.natDegree + 2 ≤ p.natDegree := by
     rcases Polynomial.eraseLead_natDegree_lt_or_eraseLead_eq_zero c with h | h
     · exact .inr (by omega)
     · exact .inl h
-  have hELmem : p1PrincipalPartAtom K p c.eraseLead 1 * (placeInfty K).differentialCoeff (dX K)
-      ∈ (placeInfty K).simplePoleSubmodule :=
-    (placeInfty K).mem_simplePoleSubmodule_of_mem
+  have hELmem : p1PrincipalPartAtom K p c.eraseLead 1 * (RationalFunctionField.placeInfty K).differentialCoeff (dX K)
+      ∈ (RationalFunctionField.placeInfty K).simplePoleSubmodule :=
+    (RationalFunctionField.placeInfty K).mem_simplePoleSubmodule_of_mem
       (principalPartAtom_mul_differentialCoeff_mem_placeInfty K hInfty hpirr.ne_zero hELdeg)
 
   have hcnd' : c.natDegree = p.natDegree - 1 := by omega
@@ -8608,15 +8116,15 @@ theorem p1PlaceInftySimplePoleResidueEulerValueTopDeg_of_monomial
 
   have h12mem : p1PrincipalPartAtom K p
         (C c.leadingCoeff * X ^ (p.natDegree - 1) + c.eraseLead) 1
-          * (placeInfty K).differentialCoeff (dX K)
-      ∈ (placeInfty K).simplePoleSubmodule := by
+          * (RationalFunctionField.placeInfty K).differentialCoeff (dX K)
+      ∈ (RationalFunctionField.placeInfty K).simplePoleSubmodule := by
     rw [p1PrincipalPartAtom_add_mul_differentialCoeff K]; exact add_mem hCXmem hELmem
-  have heq : (⟨_, himem⟩ : (placeInfty K).simplePoleSubmodule) = ⟨_, h12mem⟩ := by
+  have heq : (⟨_, himem⟩ : (RationalFunctionField.placeInfty K).simplePoleSubmodule) = ⟨_, h12mem⟩ := by
     refine Subtype.ext ?_
     show algebraMap K[X] (RatFunc K) c / (algebraMap K[X] (RatFunc K) p) ^ 1
-          * (placeInfty K).differentialCoeff (dX K)
+          * (RationalFunctionField.placeInfty K).differentialCoeff (dX K)
       = algebraMap K[X] (RatFunc K) (C c.leadingCoeff * X ^ (p.natDegree - 1) + c.eraseLead)
-          / (algebraMap K[X] (RatFunc K) p) ^ 1 * (placeInfty K).differentialCoeff (dX K)
+          / (algebraMap K[X] (RatFunc K) p) ^ 1 * (RationalFunctionField.placeInfty K).differentialCoeff (dX K)
     rw [← hcdecomp]
 
   have hELcoeff : c.eraseLead.coeff (p.natDegree - 1) = 0 := by
@@ -8633,7 +8141,7 @@ theorem p1PlaceInftySimplePoleResidueEulerValueTopDeg_of_monomial
   ring
 
 theorem p1PlaceInftySimplePoleResidueEulerValue_of_monomial
-    (hInfty : (placeInfty K).ord ((placeInfty K).differentialCoeff (dX K)) = -2)
+    (hInfty : (RationalFunctionField.placeInfty K).ord ((RationalFunctionField.placeInfty K).differentialCoeff (dX K)) = -2)
     (hmono : P1PlaceInftySimplePoleResidueEulerValueMonomial K) :
     P1PlaceInftySimplePoleResidueEulerValue K :=
   p1PlaceInftySimplePoleResidueEulerValue_of_topDeg K hInfty
@@ -8814,34 +8322,34 @@ p2m_export "AlgebraicCurve" "Place Place.ext Place.deg Place.FiniteResidue Divis
 p2m_open "AlgebraicCurve"
 
 p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Polynomial"
-p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
+p2m_open "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
 variable (K : Type*) [Field K] [DecidableEq (RatFunc K)]
 
 section MonicRatioResidue
 
 theorem ord_placeInfty_X_pow_natDegree_div {p : K[X]} (hp : p ≠ 0) :
-    (placeInfty K).ord
+    (RationalFunctionField.placeInfty K).ord
         (algebraMap K[X] (RatFunc K) (X ^ p.natDegree) / algebraMap K[X] (RatFunc K) p) = 0 := by
   have hp' : algebraMap K[X] (RatFunc K) p ≠ 0 :=
     (map_ne_zero_iff _ (IsFractionRing.injective K[X] (RatFunc K))).mpr hp
   have hXd : (X ^ p.natDegree : K[X]) ≠ 0 := pow_ne_zero _ X_ne_zero
   have hXd' : algebraMap K[X] (RatFunc K) (X ^ p.natDegree) ≠ 0 :=
     (map_ne_zero_iff _ (IsFractionRing.injective K[X] (RatFunc K))).mpr hXd
-  rw [div_eq_mul_inv, (placeInfty K).ord_mul hXd' (inv_ne_zero hp'),
-    (placeInfty K).ord_inv, ord_placeInfty_algebraMap' K hXd, ord_placeInfty_algebraMap' K hp,
+  rw [div_eq_mul_inv, (RationalFunctionField.placeInfty K).ord_mul hXd' (inv_ne_zero hp'),
+    (RationalFunctionField.placeInfty K).ord_inv, ord_placeInfty_algebraMap' K hXd, ord_placeInfty_algebraMap' K hp,
     natDegree_X_pow]
   ring
 
 theorem X_pow_natDegree_div_mem_placeInfty {p : K[X]} (hp : p ≠ 0) :
     algebraMap K[X] (RatFunc K) (X ^ p.natDegree) / algebraMap K[X] (RatFunc K) p
-      ∈ (placeInfty K).toValuationSubring := by
+      ∈ (RationalFunctionField.placeInfty K).toValuationSubring := by
   have hp' : algebraMap K[X] (RatFunc K) p ≠ 0 :=
     (map_ne_zero_iff _ (IsFractionRing.injective K[X] (RatFunc K))).mpr hp
   have hXd' : algebraMap K[X] (RatFunc K) (X ^ p.natDegree) ≠ 0 :=
     (map_ne_zero_iff _ (IsFractionRing.injective K[X] (RatFunc K))).mpr
       (pow_ne_zero _ X_ne_zero)
-  exact (placeInfty K).mem_of_ord_nonneg (div_ne_zero hXd' hp')
+  exact (RationalFunctionField.placeInfty K).mem_of_ord_nonneg (div_ne_zero hXd' hp')
     (ord_placeInfty_X_pow_natDegree_div K hp).ge
 
 theorem degree_X_pow_natDegree_sub_lt_of_monic {p : K[X]} (hpmon : p.Monic) :
@@ -8853,8 +8361,8 @@ theorem degree_X_pow_natDegree_sub_lt_of_monic {p : K[X]} (hpmon : p.Monic) :
 
 theorem residue_placeInfty_X_pow_natDegree_div_monic_eq_one {p : K[X]} (hpmon : p.Monic) :
     IsLocalRing.residue _ ⟨_, X_pow_natDegree_div_mem_placeInfty K hpmon.ne_zero⟩
-      = (1 : (placeInfty K).ResidueField) := by
-  rw [← sub_eq_zero, show (1 : (placeInfty K).ResidueField) = IsLocalRing.residue _ 1 from
+      = (1 : (RationalFunctionField.placeInfty K).ResidueField) := by
+  rw [← sub_eq_zero, show (1 : (RationalFunctionField.placeInfty K).ResidueField) = IsLocalRing.residue _ 1 from
       (map_one _).symm, ← map_sub, IsLocalRing.residue_eq_zero_iff]
 
   set d := p.natDegree
@@ -8862,33 +8370,33 @@ theorem residue_placeInfty_X_pow_natDegree_div_monic_eq_one {p : K[X]} (hpmon : 
     (map_ne_zero_iff _ (IsFractionRing.injective K[X] (RatFunc K))).mpr hpmon.ne_zero
 
   have hsubmem : algebraMap K[X] (RatFunc K) (X ^ d - p) / algebraMap K[X] (RatFunc K) p
-      ∈ (placeInfty K).toValuationSubring := by
+      ∈ (RationalFunctionField.placeInfty K).toValuationSubring := by
     rcases eq_or_ne ((X : K[X]) ^ d - p) 0 with h0 | h0
     · simp only [h0, _root_.map_zero, zero_div]; exact zero_mem _
     have h0' : algebraMap K[X] (RatFunc K) (X ^ d - p) ≠ 0 :=
       (map_ne_zero_iff _ (IsFractionRing.injective K[X] (RatFunc K))).mpr h0
-    refine (placeInfty K).mem_of_ord_nonneg (div_ne_zero h0' hp') ?_
-    rw [div_eq_mul_inv, (placeInfty K).ord_mul h0' (inv_ne_zero hp'),
-      (placeInfty K).ord_inv, ord_placeInfty_algebraMap' K h0,
+    refine (RationalFunctionField.placeInfty K).mem_of_ord_nonneg (div_ne_zero h0' hp') ?_
+    rw [div_eq_mul_inv, (RationalFunctionField.placeInfty K).ord_mul h0' (inv_ne_zero hp'),
+      (RationalFunctionField.placeInfty K).ord_inv, ord_placeInfty_algebraMap' K h0,
       ord_placeInfty_algebraMap' K hpmon.ne_zero]
     have hlt : ((X : K[X]) ^ d - p).natDegree < d :=
       Polynomial.natDegree_lt_natDegree h0 (degree_X_pow_natDegree_sub_lt_of_monic K hpmon)
     omega
   have hcoe : (⟨_, X_pow_natDegree_div_mem_placeInfty K hpmon.ne_zero⟩
-        - 1 : (placeInfty K).toValuationSubring)
+        - 1 : (RationalFunctionField.placeInfty K).toValuationSubring)
       = ⟨_, hsubmem⟩ := by
     refine Subtype.ext ?_
     show algebraMap K[X] (RatFunc K) (X ^ d) / algebraMap K[X] (RatFunc K) p - 1
       = algebraMap K[X] (RatFunc K) (X ^ d - p) / algebraMap K[X] (RatFunc K) p
     rw [map_sub, sub_div, div_self hp']
-  rw [hcoe, Place.mk_mem_maximalIdeal_iff]
+  rw [hcoe, FermatProofs.S_AlgebraicCurve_Place_mk_mem_maximalIdeal_iff.solution]
   rcases eq_or_ne ((X : K[X]) ^ d - p) 0 with h0 | h0
   · exact .inl (by simp [h0])
   · refine .inr ?_
     have h0' : algebraMap K[X] (RatFunc K) (X ^ d - p) ≠ 0 :=
       (map_ne_zero_iff _ (IsFractionRing.injective K[X] (RatFunc K))).mpr h0
-    rw [div_eq_mul_inv, (placeInfty K).ord_mul h0' (inv_ne_zero hp'),
-      (placeInfty K).ord_inv, ord_placeInfty_algebraMap' K h0,
+    rw [div_eq_mul_inv, (RationalFunctionField.placeInfty K).ord_mul h0' (inv_ne_zero hp'),
+      (RationalFunctionField.placeInfty K).ord_inv, ord_placeInfty_algebraMap' K h0,
       ord_placeInfty_algebraMap' K hpmon.ne_zero]
     have hlt : ((X : K[X]) ^ d - p).natDegree < d :=
       Polynomial.natDegree_lt_natDegree h0 (degree_X_pow_natDegree_sub_lt_of_monic K hpmon)
@@ -8902,10 +8410,10 @@ section UnderlyingObject
 variable [∀ v : Place K (RatFunc K), v.DCoordGenerates] [Nontrivial Ω[(RatFunc K)⁄K]]
 
 def P1PlaceInftySimplePoleResidueEulerValueX : Prop :=
-  ∀ (himem : p1PrincipalPartAtom K (X : K[X]) 1 1 * (placeInfty K).differentialCoeff (dX K)
-        ∈ (placeInfty K).simplePoleSubmodule),
-    Algebra.trace K (placeInfty K).ResidueField
-        ((placeInfty K).simplePoleResidueAux ⟨_, himem⟩)
+  ∀ (himem : p1PrincipalPartAtom K (X : K[X]) 1 1 * (RationalFunctionField.placeInfty K).differentialCoeff (dX K)
+        ∈ (RationalFunctionField.placeInfty K).simplePoleSubmodule),
+    Algebra.trace K (RationalFunctionField.placeInfty K).ResidueField
+        ((RationalFunctionField.placeInfty K).simplePoleResidueAux ⟨_, himem⟩)
       = -1
 
 end UnderlyingObject
@@ -8917,15 +8425,15 @@ variable [HasCanonicalLocalResidueKStar K (RatFunc K)]
 variable [∀ v : Place K (RatFunc K), v.DCoordGenerates] [Nontrivial Ω[(RatFunc K)⁄K]]
 
 theorem p1MonomialAtom_eq_monicRatio_mul {p : K[X]} (hpdeg : 1 ≤ p.natDegree) :
-    p1PrincipalPartAtom K p (X ^ (p.natDegree - 1)) 1 * (placeInfty K).differentialCoeff (dX K)
+    p1PrincipalPartAtom K p (X ^ (p.natDegree - 1)) 1 * (RationalFunctionField.placeInfty K).differentialCoeff (dX K)
       = (algebraMap K[X] (RatFunc K) (X ^ p.natDegree) / algebraMap K[X] (RatFunc K) p)
         * (p1PrincipalPartAtom K (X : K[X]) 1 1
-            * (placeInfty K).differentialCoeff (dX K)) := by
+            * (RationalFunctionField.placeInfty K).differentialCoeff (dX K)) := by
   show algebraMap K[X] (RatFunc K) (X ^ (p.natDegree - 1)) / algebraMap K[X] (RatFunc K) p ^ 1
-        * (placeInfty K).differentialCoeff (dX K)
+        * (RationalFunctionField.placeInfty K).differentialCoeff (dX K)
     = algebraMap K[X] (RatFunc K) (X ^ p.natDegree) / algebraMap K[X] (RatFunc K) p
         * (algebraMap K[X] (RatFunc K) 1 / algebraMap K[X] (RatFunc K) X ^ 1
-            * (placeInfty K).differentialCoeff (dX K))
+            * (RationalFunctionField.placeInfty K).differentialCoeff (dX K))
   have hXd : algebraMap K[X] (RatFunc K) (X ^ p.natDegree)
       = algebraMap K[X] (RatFunc K) (X ^ (p.natDegree - 1)) * algebraMap K[X] (RatFunc K) X := by
     rw [← map_mul, ← pow_succ, Nat.sub_add_cancel hpdeg]
@@ -8935,20 +8443,20 @@ theorem p1MonomialAtom_eq_monicRatio_mul {p : K[X]} (hpdeg : 1 ≤ p.natDegree) 
   field_simp
 
 theorem principalPartAtom_X_mul_differentialCoeff_mem_simplePole
-    (hInfty : (placeInfty K).ordDifferential (dX K) = -2) :
-    p1PrincipalPartAtom K (X : K[X]) 1 1 * (placeInfty K).differentialCoeff (dX K)
-      ∈ (placeInfty K).simplePoleSubmodule :=
+    (hInfty : (RationalFunctionField.placeInfty K).ordDifferential (dX K) = -2) :
+    p1PrincipalPartAtom K (X : K[X]) 1 1 * (RationalFunctionField.placeInfty K).differentialCoeff (dX K)
+      ∈ (RationalFunctionField.placeInfty K).simplePoleSubmodule :=
   mul_differentialCoeff_mem_simplePole_placeInfty K (dX_ne_zero K) hInfty
     irreducible_X 1 (by rw [degree_one, degree_X]; decide)
 
 theorem simplePoleResidueAux_placeInfty_monomial_eq_X
-    (hInfty : (placeInfty K).ordDifferential (dX K) = -2)
+    (hInfty : (RationalFunctionField.placeInfty K).ordDifferential (dX K) = -2)
     {p : K[X]} (hpmon : p.Monic) (hpirr : Irreducible p)
     (himem : p1PrincipalPartAtom K p (X ^ (p.natDegree - 1)) 1
-          * (placeInfty K).differentialCoeff (dX K)
-        ∈ (placeInfty K).simplePoleSubmodule) :
-    (placeInfty K).simplePoleResidueAux ⟨_, himem⟩
-      = (placeInfty K).simplePoleResidueAux
+          * (RationalFunctionField.placeInfty K).differentialCoeff (dX K)
+        ∈ (RationalFunctionField.placeInfty K).simplePoleSubmodule) :
+    (RationalFunctionField.placeInfty K).simplePoleResidueAux ⟨_, himem⟩
+      = (RationalFunctionField.placeInfty K).simplePoleResidueAux
           ⟨_, principalPartAtom_X_mul_differentialCoeff_mem_simplePole K hInfty⟩ := by
   set hXmem := principalPartAtom_X_mul_differentialCoeff_mem_simplePole K hInfty
 
@@ -8956,16 +8464,16 @@ theorem simplePoleResidueAux_placeInfty_monomial_eq_X
   have hRatioMem := X_pow_natDegree_div_mem_placeInfty K hpmon.ne_zero
   have hprodmem : (algebraMap K[X] (RatFunc K) (X ^ p.natDegree)
           / algebraMap K[X] (RatFunc K) p)
-        * (p1PrincipalPartAtom K (X : K[X]) 1 1 * (placeInfty K).differentialCoeff (dX K))
-      ∈ (placeInfty K).simplePoleSubmodule :=
-    (placeInfty K).mul_mem_simplePoleSubmodule_of_mem hRatioMem hXmem
-  have heq : (⟨_, himem⟩ : (placeInfty K).simplePoleSubmodule) = ⟨_, hprodmem⟩ :=
+        * (p1PrincipalPartAtom K (X : K[X]) 1 1 * (RationalFunctionField.placeInfty K).differentialCoeff (dX K))
+      ∈ (RationalFunctionField.placeInfty K).simplePoleSubmodule :=
+    (RationalFunctionField.placeInfty K).mul_mem_simplePoleSubmodule_of_mem hRatioMem hXmem
+  have heq : (⟨_, himem⟩ : (RationalFunctionField.placeInfty K).simplePoleSubmodule) = ⟨_, hprodmem⟩ :=
     Subtype.ext hfact
-  rw [heq, (placeInfty K).simplePoleResidueAux_mul_of_mem hRatioMem hXmem,
+  rw [heq, (RationalFunctionField.placeInfty K).simplePoleResidueAux_mul_of_mem hRatioMem hXmem,
     residue_placeInfty_X_pow_natDegree_div_monic_eq_one K hpmon, one_mul]
 
 theorem p1PlaceInftySimplePoleResidueEulerValueMonomial_of_X
-    (hInfty : (placeInfty K).ordDifferential (dX K) = -2)
+    (hInfty : (RationalFunctionField.placeInfty K).ordDifferential (dX K) = -2)
     (hX : P1PlaceInftySimplePoleResidueEulerValueX K) :
     P1PlaceInftySimplePoleResidueEulerValueMonomial K := by
   intro p hpmon hpirr himem
@@ -9125,7 +8633,7 @@ p2m_export "AlgebraicCurve" "Place Place.ext Place.deg Place.FiniteResidue Divis
 p2m_open "AlgebraicCurve"
 
 p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Polynomial"
-p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
+p2m_open "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
 
@@ -9150,13 +8658,13 @@ variable (K) [DecidableEq (RatFunc K)]
 variable [∀ v : Place K (RatFunc K), v.DCoordGenerates] [Nontrivial Ω[(RatFunc K)⁄K]]
 
 theorem principalPartAtom_X_mul_differentialCoeff_eq_neg :
-    p1PrincipalPartAtom K (X : K[X]) 1 1 * (placeInfty K).differentialCoeff (dX K)
-      = -((placeInfty K).differentialCoeff
+    p1PrincipalPartAtom K (X : K[X]) 1 1 * (RationalFunctionField.placeInfty K).differentialCoeff (dX K)
+      = -((RationalFunctionField.placeInfty K).differentialCoeff
             (KaehlerDifferential.D K (RatFunc K) (RatFunc.X : RatFunc K)⁻¹)
           * ((RatFunc.X : RatFunc K)⁻¹)⁻¹) := by
   show algebraMap K[X] (RatFunc K) 1 / algebraMap K[X] (RatFunc K) X ^ 1
-        * (placeInfty K).differentialCoeff (dX K)
-      = -((placeInfty K).differentialCoeff
+        * (RationalFunctionField.placeInfty K).differentialCoeff (dX K)
+      = -((RationalFunctionField.placeInfty K).differentialCoeff
             (KaehlerDifferential.D K (RatFunc K) (RatFunc.X : RatFunc K)⁻¹)
           * ((RatFunc.X : RatFunc K)⁻¹)⁻¹)
   rw [show (dX K) = KaehlerDifferential.D K (RatFunc K) RatFunc.X from rfl,
@@ -9173,22 +8681,22 @@ variable (K) [DecidableEq (RatFunc K)]
 variable [∀ v : Place K (RatFunc K), v.DCoordGenerates] [Nontrivial Ω[(RatFunc K)⁄K]]
 
 theorem trace_placeInfty_residueField_one :
-    Algebra.trace K (placeInfty K).ResidueField 1 = 1 := by
-  rw [show (1 : (placeInfty K).ResidueField) = algebraMap K _ 1 from (map_one _).symm,
-    Algebra.trace_algebraMap, show Module.finrank K (placeInfty K).ResidueField = 1 from
+    Algebra.trace K (RationalFunctionField.placeInfty K).ResidueField 1 = 1 := by
+  rw [show (1 : (RationalFunctionField.placeInfty K).ResidueField) = algebraMap K _ 1 from (map_one _).symm,
+    Algebra.trace_algebraMap, show Module.finrank K (RationalFunctionField.placeInfty K).ResidueField = 1 from
       deg_placeInfty K, one_smul]
 
 theorem simplePoleResidueAux_placeInfty_partialFractionX_eq_neg_one
     (hsp : CanonicalLocalResidueKSimplePoleCoordIndep K (RatFunc K))
-    (himem : p1PrincipalPartAtom K (X : K[X]) 1 1 * (placeInfty K).differentialCoeff (dX K)
-        ∈ (placeInfty K).simplePoleSubmodule) :
-    (placeInfty K).simplePoleResidueAux ⟨_, himem⟩ = -1 := by
+    (himem : p1PrincipalPartAtom K (X : K[X]) 1 1 * (RationalFunctionField.placeInfty K).differentialCoeff (dX K)
+        ∈ (RationalFunctionField.placeInfty K).simplePoleSubmodule) :
+    (RationalFunctionField.placeInfty K).simplePoleResidueAux ⟨_, himem⟩ = -1 := by
 
-  set R := (placeInfty K).canonicalLocalResidueDataKOfExtend
-  rw [← (placeInfty K).localResidueData_res_eq_simplePoleResidueAux R.toLocalResidueData himem,
+  set R := (RationalFunctionField.placeInfty K).canonicalLocalResidueDataKOfExtend
+  rw [← (RationalFunctionField.placeInfty K).localResidueData_res_eq_simplePoleResidueAux R.toLocalResidueData himem,
     show R.toLocalResidueData.res = R.res from rfl,
     principalPartAtom_X_mul_differentialCoeff_eq_neg K, _root_.map_neg,
-    hsp (placeInfty K) (RatFunc.X : RatFunc K)⁻¹ (ord_placeInfty_X_inv K) R]
+    hsp (RationalFunctionField.placeInfty K) (RatFunc.X : RatFunc K)⁻¹ (ord_placeInfty_X_inv K) R]
 
 theorem p1PlaceInftySimplePoleResidueEulerValueX_of_simplePoleCoordIndep
     (hsp : CanonicalLocalResidueKSimplePoleCoordIndep K (RatFunc K)) :
@@ -9458,10 +8966,10 @@ p2m_open "AlgebraicCurve"
 
 namespace RationalFunctionField
 p2m_export "AlgebraicCurve.RationalFunctionField" "heightOneSpectrumOfIrreducible heightOneSpectrumOfIrreducible_asIdeal exists_irreducible_span finitePlace finitePlace_def algebraMap_mem_ofHeightOneSpectrum residueFieldEquivOfHeightOneSpectrum deg_ofHeightOneSpectrum deg_finitePlace"
-p2m_open "AlgebraicCurve.RationalFunctionField"
 
 variable {K : Type*} [Field K]
 
+attribute [local instance] FermatProofs.S_AlgebraicCurve_isCurveOver_ratFunc.AlgebraicCurve.RationalFunctionField.instFiniteResidue
 scoped instance (priority := low) instDCoordGenerates [CharZero K] (v : Place K (RatFunc K)) :
     v.DCoordGenerates :=
   ModularCurve.dCoordGenerates_of_ratFunc_sat ⟨AlgEquiv.refl⟩ v
@@ -9508,7 +9016,7 @@ namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Place.ext Place.deg Place.FiniteResidue Divisor Divisor.degree Divisor.degree_single HasPrincipalDivisors Pic0 Place.ord_smul Place.ofHeightOneSpectrum Place.ofHeightOneSpectrum_toValuationSubring HasPrincipalDivisors.exists_divisor Place.FiniteResidue.finite Place.toValuationSubring Place.mem_iff_adicValuation_le_one Place.mem_maximalIdeal_iff_adicValuation_lt_one Place.isEquiv_adicValuation_ofHeightOneSpectrum Place.ord_ofHeightOneSpectrum_ne_zero_iff IsCurveOver Place.ordDifferential Place.ord_uniformizer Place.uniformizer_ne_zero diagonalHom diagonalHom_apply adeleSpace diagonal_mem_adeleSpace HasCanonicalDivisor Place.CanonicalLocalResidueDataK HasLocalResidue HasCanonicalLocalResidueKStar kaehlerResidueTermKFam kaehlerResidueTermKFam_apply kaehlerResidueTermKFam_eq_zero_of_ord_nonneg weilOfKaehlerK weilOfKaehlerK_apply ResidueTheoremK Place.finite_setOf_restrict_eq Place.ord_prod"
 p2m_open "AlgebraicCurve"
 
-p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
+p2m_open "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve"
 
@@ -9526,12 +9034,12 @@ section ProfileValues
 variable [CharZero K] [DecidableEq (RatFunc K)]
 
 theorem ordDifferential_dX_of_ne_placeInfty {v : Place K (RatFunc K)}
-    (hv : v ≠ placeInfty K) : v.ordDifferential (dX K) = 0 := by
+    (hv : v ≠ RationalFunctionField.placeInfty K) : v.ordDifferential (dX K) = 0 := by
   rw [Place.ordDifferential]
   exact p1DifferentialCoeffUnitFinite_dX K v hv
 
 theorem ordDifferential_dX_placeInfty :
-    (placeInfty K).ordDifferential (dX K) = -2 :=
+    (RationalFunctionField.placeInfty K).ordDifferential (dX K) = -2 :=
   ordDifferential_placeInfty_D_ratFuncX K (ordDifferentialWellDefined_ratFunc K)
 
 theorem exists_divisor_smul_dX {c : RatFunc K} (hc : c ≠ 0) :
@@ -9540,11 +9048,11 @@ theorem exists_divisor_smul_dX {c : RatFunc K} (hc : c ≠ 0) :
         Divisor.degree D = -2 := by
   obtain ⟨Dc, hDc, hDcdeg⟩ :=
     HasPrincipalDivisors.exists_divisor (K := K) (F := RatFunc K) c hc
-  refine ⟨Dc + Finsupp.single (placeInfty K) (-2), fun v => ?_, ?_⟩
+  refine ⟨Dc + Finsupp.single (RationalFunctionField.placeInfty K) (-2), fun v => ?_, ?_⟩
   ·
     rw [Finsupp.add_apply, hDc v,
       v.ordDifferential_smul hc (v.differentialCoeff_ne_zero (dX_ne_zero K))]
-    rcases eq_or_ne v (placeInfty K) with rfl | hne
+    rcases eq_or_ne v (RationalFunctionField.placeInfty K) with rfl | hne
     · rw [ordDifferential_dX_placeInfty K, Finsupp.single_eq_same]
     · rw [ordDifferential_dX_of_ne_placeInfty K hne, Finsupp.single_eq_of_ne hne]
   ·
@@ -9617,7 +9125,7 @@ p2m_open "AlgebraicCurve"
 
 p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Polynomial"
 
-p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
+p2m_open "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
 section KaehlerToolbox
 
@@ -9746,15 +9254,15 @@ section PlaceInftySide
 variable [DecidableEq (RatFunc K)]
 
 theorem ratFuncDifferentialCoeff_ne_zero_and_ord_placeInfty_eq_two_of_ord_eq_one
-    {f : RatFunc K} (hf : f ≠ 0) (hord : (placeInfty K).ord f = 1) :
-    ratFuncDifferentialCoeff K f ≠ 0 ∧ (placeInfty K).ord (ratFuncDifferentialCoeff K f) = 2 := by
+    {f : RatFunc K} (hf : f ≠ 0) (hord : (RationalFunctionField.placeInfty K).ord f = 1) :
+    ratFuncDifferentialCoeff K f ≠ 0 ∧ (RationalFunctionField.placeInfty K).ord (ratFuncDifferentialCoeff K f) = 2 := by
   obtain ⟨e, he0, heord, hDe⟩ := exists_dXCoeff_ord_two_of_ord_placeInfty_eq_one hf hord
   rw [ratFuncDifferentialCoeff_eq_of_D_eq_smul_dX hDe]
   exact ⟨he0, heord⟩
 
 theorem ratFuncDifferentialCoeff_eq_zero_or_two_le_ord_placeInfty_of_ord_nonneg
-    {g : RatFunc K} (hg : g ≠ 0) (hord : 0 ≤ (placeInfty K).ord g) :
-    ratFuncDifferentialCoeff K g = 0 ∨ 2 ≤ (placeInfty K).ord (ratFuncDifferentialCoeff K g) := by
+    {g : RatFunc K} (hg : g ≠ 0) (hord : 0 ≤ (RationalFunctionField.placeInfty K).ord g) :
+    ratFuncDifferentialCoeff K g = 0 ∨ 2 ≤ (RationalFunctionField.placeInfty K).ord (ratFuncDifferentialCoeff K g) := by
   rcases eq_or_ne (ratFuncDifferentialCoeff K g) 0 with h0 | hne
   · exact Or.inl h0
   refine Or.inr ?_
@@ -9791,13 +9299,13 @@ theorem ratFuncDifferentialCoeff_uniformizer_ne_zero_and_ord_le₂ (v : Place K 
   rcases eq_or_ne g 0 with rfl | hgne
   ·
     refine ⟨?_, Or.inl (ratFuncDifferentialCoeff_zero (K := K))⟩
-    rcases eq_ofHeightOneSpectrum_or_eq_placeInfty v with ⟨w, rfl⟩ | rfl
+    rcases RationalFunctionField.eq_ofHeightOneSpectrum_or_eq_placeInfty v with ⟨w, rfl⟩ | rfl
     · obtain ⟨p, hp, hwp⟩ := exists_irreducible_span K w
       exact (ratFuncDifferentialCoeff_ne_zero_and_ord_eq_zero_of_ord_eq_one hp hwp hp.separable
         (Place.uniformizer_ne_zero _) (Place.ord_uniformizer _)).1
     · exact (ratFuncDifferentialCoeff_ne_zero_and_ord_placeInfty_eq_two_of_ord_eq_one
-        ((placeInfty K).uniformizer_ne_zero) ((placeInfty K).ord_uniformizer)).1
-  · rcases eq_ofHeightOneSpectrum_or_eq_placeInfty v with ⟨w, rfl⟩ | rfl
+        ((RationalFunctionField.placeInfty K).uniformizer_ne_zero) ((RationalFunctionField.placeInfty K).ord_uniformizer)).1
+  · rcases RationalFunctionField.eq_ofHeightOneSpectrum_or_eq_placeInfty v with ⟨w, rfl⟩ | rfl
     ·
       obtain ⟨p, hp, hwp⟩ := exists_irreducible_span K w
       obtain ⟨hπne, hπord⟩ := ratFuncDifferentialCoeff_ne_zero_and_ord_eq_zero_of_ord_eq_one hp hwp
@@ -9809,8 +9317,8 @@ theorem ratFuncDifferentialCoeff_uniformizer_ne_zero_and_ord_le₂ (v : Place K 
     ·
       obtain ⟨hπne, hπord⟩ :=
         ratFuncDifferentialCoeff_ne_zero_and_ord_placeInfty_eq_two_of_ord_eq_one
-          (f := (placeInfty K).uniformizer)
-          ((placeInfty K).uniformizer_ne_zero) ((placeInfty K).ord_uniformizer)
+          (f := (RationalFunctionField.placeInfty K).uniformizer)
+          ((RationalFunctionField.placeInfty K).uniformizer_ne_zero) ((RationalFunctionField.placeInfty K).ord_uniformizer)
       refine ⟨hπne, ?_⟩
       rcases ratFuncDifferentialCoeff_eq_zero_or_two_le_ord_placeInfty_of_ord_nonneg hgne hg0
         with h0 | hge
@@ -10022,26 +9530,26 @@ variable (K : Type*) [Field K] [CharZero K] [DecidableEq (RatFunc K)]
 variable [HasCanonicalLocalResidueKStar K (RatFunc K)]
 
 theorem canonicalLocalResidueDataK_res_differentialCoeff_D_mul_pow_inv_placeInfty
-    (π' : RatFunc K) (R : (placeInfty K).CanonicalLocalResidueDataK) {n : ℕ} (hn : 1 ≤ n) :
-    R.res ((placeInfty K).differentialCoeff (KaehlerDifferential.D K (RatFunc K) π')
+    (π' : RatFunc K) (R : (RationalFunctionField.placeInfty K).CanonicalLocalResidueDataK) {n : ℕ} (hn : 1 ≤ n) :
+    R.res ((RationalFunctionField.placeInfty K).differentialCoeff (KaehlerDifferential.D K (RatFunc K) π')
       * ((π') ^ (n + 1))⁻¹) = 0 :=
-  canonicalLocalResidueDataK_res_differentialCoeff_D_mul_pow_inv_ratFunc (placeInfty K)
+  canonicalLocalResidueDataK_res_differentialCoeff_D_mul_pow_inv_ratFunc (RationalFunctionField.placeInfty K)
     (surjective_algebraMap_residueField_placeInfty K) π' R hn
 
 theorem canonicalLocalResidueDataK_res_X_pow_mul_D_X
-    (R : (placeInfty K).CanonicalLocalResidueDataK) (n : ℕ) :
+    (R : (RationalFunctionField.placeInfty K).CanonicalLocalResidueDataK) (n : ℕ) :
     R.res ((RatFunc.X : RatFunc K) ^ n
-        * (placeInfty K).differentialCoeff
+        * (RationalFunctionField.placeInfty K).differentialCoeff
             (KaehlerDifferential.D K (RatFunc K) RatFunc.X)) = 0 := by
   rw [X_pow_mul_differentialCoeff_D_X_eq_neg K n, _root_.map_neg, neg_eq_zero]
   exact canonicalLocalResidueDataK_res_differentialCoeff_D_mul_pow_inv_placeInfty K
     (RatFunc.X : RatFunc K)⁻¹ R (Nat.le_add_left 1 n)
 
 theorem canonicalLocalResidueDataK_kaehlerResidueTerm_X_pow
-    (R : (placeInfty K).CanonicalLocalResidueDataK) (n : ℕ) :
-    Algebra.trace K (placeInfty K).ResidueField
-        (R.res (diagonalHom K (RatFunc K) ((RatFunc.X : RatFunc K) ^ n) (placeInfty K)
-          * (placeInfty K).differentialCoeff
+    (R : (RationalFunctionField.placeInfty K).CanonicalLocalResidueDataK) (n : ℕ) :
+    Algebra.trace K (RationalFunctionField.placeInfty K).ResidueField
+        (R.res (diagonalHom K (RatFunc K) ((RatFunc.X : RatFunc K) ^ n) (RationalFunctionField.placeInfty K)
+          * (RationalFunctionField.placeInfty K).differentialCoeff
               (KaehlerDifferential.D K (RatFunc K) RatFunc.X))) = 0 := by
   rw [diagonalHom_apply, canonicalLocalResidueDataK_res_X_pow_mul_D_X K R n, _root_.map_zero]
 
@@ -10064,7 +9572,7 @@ theorem surjective_algebraMap_residueField_ratFunc_of_isAlgClosed [IsAlgClosed K
     (v : Place K (RatFunc K)) :
     Function.Surjective (algebraMap K v.ResidueField) := by
   classical
-  rcases eq_ofHeightOneSpectrum_or_eq_placeInfty v with ⟨w, rfl⟩ | rfl
+  rcases RationalFunctionField.eq_ofHeightOneSpectrum_or_eq_placeInfty v with ⟨w, rfl⟩ | rfl
   · obtain ⟨p, hp, hwp⟩ := exists_irreducible_span K w
     refine surjective_algebraMap_residueField_of_deg_eq_one K _ ?_
     rw [deg_ofHeightOneSpectrum K hwp]
@@ -10110,7 +9618,7 @@ p2m_export "AlgebraicCurve" "Place Place.ext Place.deg Place.FiniteResidue Divis
 p2m_open "AlgebraicCurve"
 
 p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Polynomial"
-p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
+p2m_open "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
 section PerfectDCoord
 
@@ -10122,7 +9630,7 @@ theorem exists_ne_zero_smul_dX_of_uniformizer (v : Place K (RatFunc K)) :
   classical
   have hord : v.ord v.uniformizer = 1 := v.ord_uniformizer
   have hpi0 : v.uniformizer ≠ 0 := v.uniformizer_ne_zero
-  rcases eq_ofHeightOneSpectrum_or_eq_placeInfty v with ⟨w, rfl⟩ | rfl
+  rcases RationalFunctionField.eq_ofHeightOneSpectrum_or_eq_placeInfty v with ⟨w, rfl⟩ | rfl
   ·
     obtain ⟨p, hp, hwp⟩ := exists_irreducible_span K w
     obtain ⟨hne, -⟩ := ratFuncDifferentialCoeff_ne_zero_and_ord_eq_zero_of_ord_eq_one hp hwp
@@ -10134,7 +9642,6 @@ theorem exists_ne_zero_smul_dX_of_uniformizer (v : Place K (RatFunc K)) :
 
 namespace RationalFunctionField
 p2m_export "AlgebraicCurve.RationalFunctionField" "heightOneSpectrumOfIrreducible heightOneSpectrumOfIrreducible_asIdeal exists_irreducible_span finitePlace finitePlace_def algebraMap_mem_ofHeightOneSpectrum residueFieldEquivOfHeightOneSpectrum deg_ofHeightOneSpectrum deg_finitePlace"
-p2m_open "AlgebraicCurve.RationalFunctionField"
 
 scoped instance (priority := low) instDCoordGeneratesPerfectField (v : Place K (RatFunc K)) :
     v.DCoordGenerates := by
@@ -10162,7 +9669,7 @@ variable [PerfectField K] [DecidableEq (RatFunc K)]
 theorem p1DifferentialCoeffUnitFinite_dX_of_perfectField :
     P1DifferentialCoeffUnitFinite K (dX_ne_zero K) := by
   intro v hvinf
-  rcases eq_ofHeightOneSpectrum_or_eq_placeInfty v with ⟨w, rfl⟩ | rfl
+  rcases RationalFunctionField.eq_ofHeightOneSpectrum_or_eq_placeInfty v with ⟨w, rfl⟩ | rfl
   · obtain ⟨p, hp, hwp⟩ := exists_irreducible_span K w
     exact ord_differentialCoeff_dX_ofHeightOneSpectrum hp hwp
       (PerfectField.separable_of_irreducible hp)
@@ -10174,12 +9681,12 @@ theorem p1DifferentialCoeffRegularFinite_dX_of_perfectField :
     (p1DifferentialCoeffUnitFinite_dX_of_perfectField K)
 
 theorem ordDifferential_dX_of_ne_placeInfty_of_perfectField {v : Place K (RatFunc K)}
-    (hv : v ≠ placeInfty K) : v.ordDifferential (dX K) = 0 := by
+    (hv : v ≠ RationalFunctionField.placeInfty K) : v.ordDifferential (dX K) = 0 := by
   rw [Place.ordDifferential]
   exact p1DifferentialCoeffUnitFinite_dX_of_perfectField K v hv
 
 theorem ordDifferential_dX_placeInfty_of_perfectField :
-    (placeInfty K).ordDifferential (dX K) = -2 :=
+    (RationalFunctionField.placeInfty K).ordDifferential (dX K) = -2 :=
   ordDifferential_placeInfty_D_ratFuncX K
     (ordDifferentialWellDefined_ratFunc_of_perfectField K)
 
@@ -10189,11 +9696,11 @@ theorem exists_divisor_smul_dX_of_perfectField {c : RatFunc K} (hc : c ≠ 0) :
         Divisor.degree D = -2 := by
   obtain ⟨Dc, hDc, hDcdeg⟩ :=
     HasPrincipalDivisors.exists_divisor (K := K) (F := RatFunc K) c hc
-  refine ⟨Dc + Finsupp.single (placeInfty K) (-2), fun v => ?_, ?_⟩
+  refine ⟨Dc + Finsupp.single (RationalFunctionField.placeInfty K) (-2), fun v => ?_, ?_⟩
   ·
     rw [Finsupp.add_apply, hDc v,
       v.ordDifferential_smul hc (v.differentialCoeff_ne_zero (dX_ne_zero K))]
-    rcases eq_or_ne v (placeInfty K) with rfl | hne
+    rcases eq_or_ne v (RationalFunctionField.placeInfty K) with rfl | hne
     · rw [ordDifferential_dX_placeInfty_of_perfectField K, Finsupp.single_eq_same]
     · rw [ordDifferential_dX_of_ne_placeInfty_of_perfectField K hne,
         Finsupp.single_eq_of_ne hne]
@@ -10260,7 +9767,7 @@ namespace ModularCurve
 
 namespace ResidueCoordinateIndependence
 
-p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.RationalFunctionField AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
+p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
 p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Polynomial"
 
@@ -10326,7 +9833,7 @@ namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Place.ext Place.deg Place.FiniteResidue Divisor Divisor.degree Divisor.degree_single HasPrincipalDivisors Pic0 Place.ord_smul Place.ofHeightOneSpectrum Place.ofHeightOneSpectrum_toValuationSubring HasPrincipalDivisors.exists_divisor Place.FiniteResidue.finite Place.toValuationSubring Place.mem_iff_adicValuation_le_one Place.mem_maximalIdeal_iff_adicValuation_lt_one Place.isEquiv_adicValuation_ofHeightOneSpectrum Place.ord_ofHeightOneSpectrum_ne_zero_iff IsCurveOver Place.ordDifferential Place.ord_uniformizer Place.uniformizer_ne_zero diagonalHom diagonalHom_apply adeleSpace diagonal_mem_adeleSpace HasCanonicalDivisor Place.CanonicalLocalResidueDataK HasLocalResidue HasCanonicalLocalResidueKStar kaehlerResidueTermKFam kaehlerResidueTermKFam_apply kaehlerResidueTermKFam_eq_zero_of_ord_nonneg weilOfKaehlerK weilOfKaehlerK_apply ResidueTheoremK Place.finite_setOf_restrict_eq Place.ord_prod"
 p2m_open "AlgebraicCurve"
 
-p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
+p2m_open "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
 section ChoiceIndependence
 
@@ -10353,9 +9860,9 @@ variable {K : Type*} [Field K] [CharZero K] [DecidableEq (RatFunc K)]
 theorem residueTheoremK_placeInfty_clause_X_pow
     (Rfam : ∀ v : Place K (RatFunc K), v.CanonicalLocalResidueDataK) (n : ℕ) :
     kaehlerResidueTermKFam Rfam (KaehlerDifferential.D K (RatFunc K) RatFunc.X)
-      (diagonalHom K (RatFunc K) ((RatFunc.X : RatFunc K) ^ n)) (placeInfty K) = 0 := by
+      (diagonalHom K (RatFunc K) ((RatFunc.X : RatFunc K) ^ n)) (RationalFunctionField.placeInfty K) = 0 := by
   rw [kaehlerResidueTermKFam_apply]
-  exact canonicalLocalResidueDataK_kaehlerResidueTerm_X_pow K (Rfam (placeInfty K)) n
+  exact canonicalLocalResidueDataK_kaehlerResidueTerm_X_pow K (Rfam (RationalFunctionField.placeInfty K)) n
 
 end RatFuncPlaceInftyClause
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve"
@@ -10390,7 +9897,7 @@ p2m_export "AlgebraicCurve" "Place Place.ext Place.deg Place.FiniteResidue Divis
 p2m_open "AlgebraicCurve"
 
 p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Polynomial"
-p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
+p2m_open "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
 variable (K : Type*) [Field K] [PerfectField K] [DecidableEq (RatFunc K)]
 
@@ -10742,7 +10249,7 @@ p2m_open "AlgebraicCurve"
 
 p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Polynomial"
 
-p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
+p2m_open "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
 set_option synthInstance.maxSize 4096
 set_option synthInstance.maxHeartbeats 1600000
@@ -10761,14 +10268,14 @@ theorem ratFuncDifferentialCoeff_uniformizer_ne_zero_and_ord_le
   have hg0 : 0 ≤ v.ord g := v.ord_nonneg_of_mem hg
   rcases eq_or_ne g 0 with rfl | hgne
   · refine ⟨?_, Or.inl (ratFuncDifferentialCoeff_zero (K := K))⟩
-    rcases eq_ofHeightOneSpectrum_or_eq_placeInfty v with ⟨w, rfl⟩ | rfl
+    rcases RationalFunctionField.eq_ofHeightOneSpectrum_or_eq_placeInfty v with ⟨w, rfl⟩ | rfl
     · obtain ⟨p, hp, hwp⟩ := exists_irreducible_span K w
       exact (ratFuncDifferentialCoeff_ne_zero_and_ord_eq_zero_of_ord_eq_one hp hwp
         (PerfectField.separable_of_irreducible hp)
         (Place.uniformizer_ne_zero _) (Place.ord_uniformizer _)).1
     · exact (ratFuncDifferentialCoeff_ne_zero_and_ord_placeInfty_eq_two_of_ord_eq_one
-        ((placeInfty K).uniformizer_ne_zero) ((placeInfty K).ord_uniformizer)).1
-  · rcases eq_ofHeightOneSpectrum_or_eq_placeInfty v with ⟨w, rfl⟩ | rfl
+        ((RationalFunctionField.placeInfty K).uniformizer_ne_zero) ((RationalFunctionField.placeInfty K).ord_uniformizer)).1
+  · rcases RationalFunctionField.eq_ofHeightOneSpectrum_or_eq_placeInfty v with ⟨w, rfl⟩ | rfl
     ·
       obtain ⟨p, hp, hwp⟩ := exists_irreducible_span K w
       obtain ⟨hπne, hπord⟩ := ratFuncDifferentialCoeff_ne_zero_and_ord_eq_zero_of_ord_eq_one hp hwp
@@ -10781,8 +10288,8 @@ theorem ratFuncDifferentialCoeff_uniformizer_ne_zero_and_ord_le
     ·
       obtain ⟨hπne, hπord⟩ :=
         ratFuncDifferentialCoeff_ne_zero_and_ord_placeInfty_eq_two_of_ord_eq_one
-          (f := (placeInfty K).uniformizer)
-          ((placeInfty K).uniformizer_ne_zero) ((placeInfty K).ord_uniformizer)
+          (f := (RationalFunctionField.placeInfty K).uniformizer)
+          ((RationalFunctionField.placeInfty K).uniformizer_ne_zero) ((RationalFunctionField.placeInfty K).ord_uniformizer)
       refine ⟨hπne, ?_⟩
       rcases ratFuncDifferentialCoeff_eq_zero_or_two_le_ord_placeInfty_of_ord_nonneg hgne hg0
         with h0 | hge
@@ -10887,7 +10394,7 @@ p2m_open "AlgebraicCurve"
 
 p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Polynomial"
 
-p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
+p2m_open "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
 section ResidueKernel
 
@@ -11000,7 +10507,7 @@ theorem kaehlerResidueFunctionalK_dX_X_pow
     (Rfam : ∀ v : Place K (RatFunc K), v.CanonicalLocalResidueDataK) (n : ℕ) :
     kaehlerResidueFunctionalK Rfam (dX_ne_zero K) ((RatFunc.X : RatFunc K) ^ n) = 0 := by
   refine kaehlerResidueFunctionalK_eq_zero_of_singleton Rfam (dX_ne_zero K)
-    (v₀ := placeInfty K) ?_ ?_
+    (v₀ := RationalFunctionField.placeInfty K) ?_ ?_
   ·
     intro v hv
     refine kaehlerResidueTermKFam_eq_zero_of_ord_nonneg Rfam ?_
@@ -11013,7 +10520,7 @@ theorem kaehlerResidueFunctionalK_dX_X_pow
 theorem kaehlerResidueTermKFam_atom_eq_zero_of_ne_of_ne
     (Rfam : ∀ v : Place K (RatFunc K), v.CanonicalLocalResidueDataK)
     {p : K[X]} (hpirr : Irreducible p) (c : K[X]) (m : ℕ) {v : Place K (RatFunc K)}
-    (hvp : v ≠ finitePlace K hpirr) (hvinf : v ≠ placeInfty K) :
+    (hvp : v ≠ finitePlace K hpirr) (hvinf : v ≠ RationalFunctionField.placeInfty K) :
     kaehlerResidueTermKFam Rfam (dX K)
       (diagonalHom K (RatFunc K) (p1PrincipalPartAtom K p c m)) v = 0 := by
   refine kaehlerResidueTermKFam_eq_zero_of_ord_nonneg Rfam ?_
@@ -11028,23 +10535,23 @@ theorem kaehlerResidueTermKFam_atom_placeInfty_eq_zero_of_two_le
     {p : K[X]} (hpirr : Irreducible p) (c : K[X]) {m : ℕ}
     (hdeg : c.degree < p.degree) (hm : 2 ≤ m) :
     kaehlerResidueTermKFam Rfam (dX K)
-      (diagonalHom K (RatFunc K) (p1PrincipalPartAtom K p c m)) (placeInfty K) = 0 := by
+      (diagonalHom K (RatFunc K) (p1PrincipalPartAtom K p c m)) (RationalFunctionField.placeInfty K) = 0 := by
   refine kaehlerResidueTermKFam_eq_zero_of_ord_nonneg Rfam ?_
   rw [diagonalHom_apply]
   rcases eq_or_ne c 0 with rfl | hc
   · left
     show algebraMap K[X] (RatFunc K) 0 / (algebraMap K[X] (RatFunc K) p) ^ m
-        * (placeInfty K).differentialCoeff (dX K) = 0
+        * (RationalFunctionField.placeInfty K).differentialCoeff (dX K) = 0
     rw [_root_.map_zero, zero_div, zero_mul]
   · right
     have hatom0 : p1PrincipalPartAtom K p c m ≠ 0 :=
       p1PrincipalPartAtom_ne_zero K hpirr.ne_zero hc m
-    have hd0 : (placeInfty K).differentialCoeff (dX K) ≠ 0 :=
-      (placeInfty K).differentialCoeff_ne_zero (dX_ne_zero K)
-    rw [(placeInfty K).ord_mul hatom0 hd0]
-    have h2 : 2 ≤ (placeInfty K).ord (p1PrincipalPartAtom K p c m) :=
+    have hd0 : (RationalFunctionField.placeInfty K).differentialCoeff (dX K) ≠ 0 :=
+      (RationalFunctionField.placeInfty K).differentialCoeff_ne_zero (dX_ne_zero K)
+    rw [(RationalFunctionField.placeInfty K).ord_mul hatom0 hd0]
+    have h2 : 2 ≤ (RationalFunctionField.placeInfty K).ord (p1PrincipalPartAtom K p c m) :=
       two_le_ord_placeInfty_p1PrincipalPartAtom K hpirr hc hdeg hm
-    have hordD : (placeInfty K).ord ((placeInfty K).differentialCoeff (dX K)) = -2 :=
+    have hordD : (RationalFunctionField.placeInfty K).ord ((RationalFunctionField.placeInfty K).differentialCoeff (dX K)) = -2 :=
       ordDifferential_placeInfty_D_ratFuncX K hwd
     omega
 
@@ -11068,7 +10575,7 @@ theorem kaehlerResidueTermKFam_atom_mOne_two_place_sum
     kaehlerResidueTermKFam Rfam (dX K)
         (diagonalHom K (RatFunc K) (p1PrincipalPartAtom K p c 1)) (finitePlace K hpirr)
       + kaehlerResidueTermKFam Rfam (dX K)
-          (diagonalHom K (RatFunc K) (p1PrincipalPartAtom K p c 1)) (placeInfty K) = 0 := by
+          (diagonalHom K (RatFunc K) (p1PrincipalPartAtom K p c 1)) (RationalFunctionField.placeInfty K) = 0 := by
 
   have hfmem := mul_differentialCoeff_mem_simplePole_finitePlace K
     (dX_ne_zero K) (p1DifferentialCoeffUnitFinite_dX K) hpirr c hdeg
@@ -11145,7 +10652,7 @@ theorem residueTheoremK_ratFunc_of_simplePoleCoordIndep
     ResidueTheoremK K (RatFunc K) := by
   intro Rfam instHPD ω hω f
 
-  obtain ⟨g, hg, rfl⟩ := exists_smul_eq_of_ne_zero (placeInfty K) hω (dX_ne_zero K)
+  obtain ⟨g, hg, rfl⟩ := exists_smul_eq_of_ne_zero (RationalFunctionField.placeInfty K) hω (dX_ne_zero K)
   calc weilOfKaehlerK Rfam hω
         ⟨diagonalHom K (RatFunc K) f, diagonal_mem_adeleSpace f⟩
       = weilOfKaehlerK Rfam (dX_ne_zero K)
@@ -11205,7 +10712,7 @@ p2m_open "AlgebraicCurve"
 
 p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Polynomial"
 
-p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
+p2m_open "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
 section MOnePerfect
 
@@ -11229,7 +10736,7 @@ theorem kaehlerResidueFunctionalK_X_pow_eq_zero
     (hcoord : CanonicalLocalResidueKDifferentialCoordIndep K (RatFunc K)) (n : ℕ) :
     kaehlerResidueFunctionalK Rfam (dX_ne_zero K) ((RatFunc.X : RatFunc K) ^ n) = 0 := by
   refine kaehlerResidueFunctionalK_eq_zero_of_singleton Rfam (dX_ne_zero K)
-    (v₀ := placeInfty K) ?_ ?_
+    (v₀ := RationalFunctionField.placeInfty K) ?_ ?_
   ·
     intro v hv
     refine kaehlerResidueTermKFam_eq_zero_of_ord_nonneg Rfam ?_
@@ -11240,12 +10747,12 @@ theorem kaehlerResidueFunctionalK_X_pow_eq_zero
   ·
     rw [kaehlerResidueTermKFam_apply]
     exact canonicalLocalResidueDataK_kaehlerResidueTerm_X_pow_of_coordIndep K hwd hcoord
-      (Rfam (placeInfty K)) n
+      (Rfam (RationalFunctionField.placeInfty K)) n
 
 theorem kaehlerResidueTermKFam_atom_eq_zero_of_ne_of_ne₂
     (Rfam : ∀ v : Place K (RatFunc K), v.CanonicalLocalResidueDataK)
     {p : K[X]} (hpirr : Irreducible p) (c : K[X]) (m : ℕ) {v : Place K (RatFunc K)}
-    (hvp : v ≠ finitePlace K hpirr) (hvinf : v ≠ placeInfty K) :
+    (hvp : v ≠ finitePlace K hpirr) (hvinf : v ≠ RationalFunctionField.placeInfty K) :
     kaehlerResidueTermKFam Rfam (dX K)
       (diagonalHom K (RatFunc K) (p1PrincipalPartAtom K p c m)) v = 0 := by
   refine kaehlerResidueTermKFam_eq_zero_of_ord_nonneg Rfam ?_
@@ -11260,23 +10767,23 @@ theorem kaehlerResidueTermKFam_atom_placeInfty_eq_zero_of_two_le₂
     {p : K[X]} (hpirr : Irreducible p) (c : K[X]) {m : ℕ}
     (hdeg : c.degree < p.degree) (hm : 2 ≤ m) :
     kaehlerResidueTermKFam Rfam (dX K)
-      (diagonalHom K (RatFunc K) (p1PrincipalPartAtom K p c m)) (placeInfty K) = 0 := by
+      (diagonalHom K (RatFunc K) (p1PrincipalPartAtom K p c m)) (RationalFunctionField.placeInfty K) = 0 := by
   refine kaehlerResidueTermKFam_eq_zero_of_ord_nonneg Rfam ?_
   rw [diagonalHom_apply]
   rcases eq_or_ne c 0 with rfl | hc
   · left
     show algebraMap K[X] (RatFunc K) 0 / (algebraMap K[X] (RatFunc K) p) ^ m
-        * (placeInfty K).differentialCoeff (dX K) = 0
+        * (RationalFunctionField.placeInfty K).differentialCoeff (dX K) = 0
     rw [_root_.map_zero, zero_div, zero_mul]
   · right
     have hatom0 : p1PrincipalPartAtom K p c m ≠ 0 :=
       p1PrincipalPartAtom_ne_zero K hpirr.ne_zero hc m
-    have hd0 : (placeInfty K).differentialCoeff (dX K) ≠ 0 :=
-      (placeInfty K).differentialCoeff_ne_zero (dX_ne_zero K)
-    rw [(placeInfty K).ord_mul hatom0 hd0]
-    have h2 : 2 ≤ (placeInfty K).ord (p1PrincipalPartAtom K p c m) :=
+    have hd0 : (RationalFunctionField.placeInfty K).differentialCoeff (dX K) ≠ 0 :=
+      (RationalFunctionField.placeInfty K).differentialCoeff_ne_zero (dX_ne_zero K)
+    rw [(RationalFunctionField.placeInfty K).ord_mul hatom0 hd0]
+    have h2 : 2 ≤ (RationalFunctionField.placeInfty K).ord (p1PrincipalPartAtom K p c m) :=
       two_le_ord_placeInfty_p1PrincipalPartAtom K hpirr hc hdeg hm
-    have hordD : (placeInfty K).ord ((placeInfty K).differentialCoeff (dX K)) = -2 :=
+    have hordD : (RationalFunctionField.placeInfty K).ord ((RationalFunctionField.placeInfty K).differentialCoeff (dX K)) = -2 :=
       ordDifferential_placeInfty_D_ratFuncX K hwd
     omega
 
@@ -11299,7 +10806,7 @@ theorem kaehlerResidueTermKFam_atom_one_finite_add_infty_eq_zero
     kaehlerResidueTermKFam Rfam (dX K)
         (diagonalHom K (RatFunc K) (p1PrincipalPartAtom K p c 1)) (finitePlace K hpirr)
       + kaehlerResidueTermKFam Rfam (dX K)
-          (diagonalHom K (RatFunc K) (p1PrincipalPartAtom K p c 1)) (placeInfty K) = 0 := by
+          (diagonalHom K (RatFunc K) (p1PrincipalPartAtom K p c 1)) (RationalFunctionField.placeInfty K) = 0 := by
   have hfmem := mul_differentialCoeff_mem_simplePole_finitePlace K
     (dX_ne_zero K) (p1DifferentialCoeffUnitFinite_dX_of_perfectField K) hpirr c hdeg
   have himem := mul_differentialCoeff_mem_simplePole_placeInfty K
@@ -11365,7 +10872,7 @@ theorem residueTheoremK_ratFunc_of_differentialCoordIndep
     (hHigh5 : P1FinitePlaceCanonicalResidueAtomMGeTwoTraceHigherDeg K) :
     ResidueTheoremK K (RatFunc K) := by
   intro Rfam instHPD ω hω f
-  obtain ⟨g, hg, rfl⟩ := exists_smul_eq_of_ne_zero (placeInfty K) hω (dX_ne_zero K)
+  obtain ⟨g, hg, rfl⟩ := exists_smul_eq_of_ne_zero (RationalFunctionField.placeInfty K) hω (dX_ne_zero K)
   calc weilOfKaehlerK Rfam hω
         ⟨diagonalHom K (RatFunc K) f, diagonal_mem_adeleSpace f⟩
       = weilOfKaehlerK Rfam (dX_ne_zero K)
@@ -11417,7 +10924,7 @@ theorem surjective_algebraMap_residueField_ratFunc_of_isAlgClosed₂
     (K : Type*) [Field K] [IsAlgClosed K] (v : Place K (RatFunc K)) :
     Function.Surjective (algebraMap K v.ResidueField) := by
   classical
-  rcases eq_ofHeightOneSpectrum_or_eq_placeInfty v with ⟨w, rfl⟩ | rfl
+  rcases RationalFunctionField.eq_ofHeightOneSpectrum_or_eq_placeInfty v with ⟨w, rfl⟩ | rfl
   · obtain ⟨p, hp, hwp⟩ := exists_irreducible_span K w
     refine surjective_algebraMap_residueField_of_deg_eq_one₂ _ ?_
     rw [deg_ofHeightOneSpectrum K hwp]
@@ -11460,7 +10967,7 @@ p2m_open "AlgebraicCurve"
 
 p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Polynomial"
 
-p2m_open "AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
+p2m_open "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
 section AnyCharacteristicLemmas
 

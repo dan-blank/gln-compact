@@ -1,6 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlaceCompletion
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.WeilOfKaehler
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.AdicCompletionLocalRing
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.AlgebraicCurves.ResidueTheoremRationalFunctions
 
 set_option autoImplicit false
 set_option maxHeartbeats 1600000
@@ -55,15 +57,6 @@ open scoped Polynomial
 namespace AlgebraicCurve
 
 namespace Place
-
-section DegPos
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
-
-theorem finiteResidue_of_deg_pos (h : 0 < v.deg) : v.FiniteResidue :=
-  ⟨Module.finite_of_finrank_pos h⟩
-
-end DegPos
 
 end Place
 
@@ -156,28 +149,11 @@ theorem coe_uniformizerSubring : (v.uniformizerSubring : F) = v.uniformizer := r
 theorem irreducible_uniformizerSubring : Irreducible v.uniformizerSubring :=
   (IsDiscreteValuationRing.exists_irreducible v.toValuationSubring).choose_spec
 
-private theorem ord_nonneg_of_mem {f : F} (hf : f ∈ v.toValuationSubring) : 0 ≤ v.ord f := by
-  rcases eq_or_ne f 0 with rfl | hf0
-  · simp
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨n, u, hu⟩ :=
-    IsDiscreteValuationRing.eq_unit_mul_pow_irreducible
-      (x := (⟨f, hf⟩ : v.toValuationSubring)) (by simpa [Subtype.ext_iff] using hf0) hπ
-  have hcoe : f = ((u : v.toValuationSubring) : F) * ((π : F) ^ (n : ℤ)) := by
-    have h := congrArg (Subtype.val) hu
-    push_cast at h
-    rw [zpow_natCast]
-    exact h
-  rw [hcoe, v.ord_unit_smul_zpow u hπ (n : ℤ)]
-  exact Int.natCast_nonneg n
+private theorem ord_nonneg_of_mem {f : F} (hf : f ∈ v.toValuationSubring) : 0 ≤ v.ord f :=
+  _root_.AlgebraicCurve.Place.ord_nonneg_of_mem_placeCompletionAux v hf
 
 private theorem mem_of_ord_nonneg {f : F} (hf : f ≠ 0) (h : 0 ≤ v.ord f) :
-    f ∈ v.toValuationSubring := by
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hf hπ
-  rw [hu, show v.ord f = (((v.ord f).toNat : ℕ) : ℤ) from (Int.toNat_of_nonneg h).symm,
-    zpow_natCast]
-  exact mul_mem (u : v.toValuationSubring).2 (pow_mem (π : v.toValuationSubring).2 _)
+    f ∈ v.toValuationSubring := _root_.AlgebraicCurve.Place.mem_of_ord_nonneg_localResidueAux v hf h
 
 private theorem mem_iff_ord_nonneg {f : F} (hf : f ≠ 0) :
     f ∈ v.toValuationSubring ↔ 0 ≤ v.ord f :=
@@ -187,67 +163,9 @@ theorem uniformizerSubring_mem_maximalIdeal :
     v.uniformizerSubring ∈ IsLocalRing.maximalIdeal v.toValuationSubring :=
   (IsLocalRing.mem_maximalIdeal _).mpr v.irreducible_uniformizerSubring.not_isUnit
 
-theorem uniformizer_mem : v.uniformizer ∈ v.toValuationSubring :=
-  v.uniformizerSubring.2
-
-def simplePoleSubmodule : Submodule K F where
-  carrier := {f | v.uniformizer * f ∈ v.toValuationSubring}
-  add_mem' {f g} hf hg := by
-    simpa only [Set.mem_ofPred_eq, mul_add] using add_mem hf hg
-  zero_mem' := by simpa only [Set.mem_ofPred_eq, mul_zero] using zero_mem _
-  smul_mem' c f hf := by
-    show v.uniformizer * (c • f) ∈ v.toValuationSubring
-    rw [Algebra.smul_def, mul_left_comm]
-    exact mul_mem (v.algebraMap_mem' c) hf
-
 @[simp]
 theorem mem_simplePoleSubmodule {f : F} :
     f ∈ v.simplePoleSubmodule ↔ v.uniformizer * f ∈ v.toValuationSubring := Iff.rfl
-
-theorem mem_simplePoleSubmodule_of_mem {f : F} (hf : f ∈ v.toValuationSubring) :
-    f ∈ v.simplePoleSubmodule :=
-  mul_mem v.uniformizer_mem hf
-
-def simplePoleMulUniformizer : v.simplePoleSubmodule →ₗ[K] v.toValuationSubring where
-  toFun f := ⟨v.uniformizer * f.1, f.2⟩
-  map_add' f g := Subtype.ext (mul_add _ _ _)
-  map_smul' c f := Subtype.ext <| by
-    show v.uniformizer * ((c • f : v.simplePoleSubmodule) : F)
-        = ((c • ⟨v.uniformizer * f.1, f.2⟩ : v.toValuationSubring) : F)
-    simp only [Algebra.smul_def, MulMemClass.coe_mul, v.coe_algebraMap, Submodule.coe_smul,
-      mul_left_comm]
-
-def simplePoleResidueAux : v.simplePoleSubmodule →ₗ[K] v.ResidueField :=
-  (Ideal.Quotient.mkₐ K (IsLocalRing.maximalIdeal v.toValuationSubring)).toLinearMap
-    ∘ₗ v.simplePoleMulUniformizer
-
-theorem simplePoleResidueAux_apply (f : v.simplePoleSubmodule) :
-    v.simplePoleResidueAux f = IsLocalRing.residue _ ⟨v.uniformizer * f.1, f.2⟩ := rfl
-
-theorem simplePoleResidueAux_eq_zero_of_mem {f : F} (hf : f ∈ v.toValuationSubring) :
-    v.simplePoleResidueAux ⟨f, v.mem_simplePoleSubmodule_of_mem hf⟩ = 0 := by
-  rw [simplePoleResidueAux_apply, IsLocalRing.residue_eq_zero_iff]
-
-  have hmul : (⟨v.uniformizer * f, mul_mem v.uniformizer_mem hf⟩ : v.toValuationSubring)
-      = v.uniformizerSubring * ⟨f, hf⟩ := Subtype.ext rfl
-  rw [hmul]
-  exact Ideal.mul_mem_right _ _ v.uniformizerSubring_mem_maximalIdeal
-
-def localResidueExtend : F →ₗ[K] v.ResidueField :=
-  v.simplePoleResidueAux.exists_extend.choose
-
-theorem localResidueExtend_apply_of_mem {f : F} (hf : f ∈ v.simplePoleSubmodule) :
-    v.localResidueExtend f = v.simplePoleResidueAux ⟨f, hf⟩ :=
-  congrArg (fun φ => φ (⟨f, hf⟩ : v.simplePoleSubmodule))
-    v.simplePoleResidueAux.exists_extend.choose_spec
-
-def localResidueDataOfExtend : v.LocalResidueData where
-  res := v.localResidueExtend
-  res_of_mem f hf := by
-    rw [v.localResidueExtend_apply_of_mem (v.mem_simplePoleSubmodule_of_mem hf),
-      v.simplePoleResidueAux_eq_zero_of_mem hf]
-  res_simplePole f hf := by
-    rw [v.localResidueExtend_apply_of_mem hf, simplePoleResidueAux_apply]
 
 end Place
 
@@ -274,48 +192,13 @@ namespace Place
 
 variable (v : Place K F)
 
-def poleSubmodule (n : ℕ) : Submodule K F where
-  carrier := {f | v.uniformizer ^ n * f ∈ v.toValuationSubring}
-  add_mem' {f g} hf hg := by
-    simpa only [Set.mem_ofPred_eq, mul_add] using add_mem hf hg
-  zero_mem' := by simpa only [Set.mem_ofPred_eq, mul_zero] using zero_mem _
-  smul_mem' c f hf := by
-    show v.uniformizer ^ n * (c • f) ∈ v.toValuationSubring
-    rw [Algebra.smul_def, mul_left_comm]
-    exact mul_mem (v.algebraMap_mem' c) hf
-
 @[simp]
 theorem mem_poleSubmodule {n : ℕ} {f : F} :
     f ∈ v.poleSubmodule n ↔ v.uniformizer ^ n * f ∈ v.toValuationSubring := Iff.rfl
 
-theorem uniformizer_pow_ne_zero (n : ℕ) : (v.uniformizer ^ n : F) ≠ 0 :=
-  pow_ne_zero n v.uniformizer_ne_zero
-
-theorem ord_uniformizer_pow (n : ℕ) : v.ord (v.uniformizer ^ n) = (n : ℤ) := by
-  rw [show (v.uniformizer ^ n : F) = v.uniformizer ^ (n : ℤ) from (zpow_natCast _ n).symm,
-    v.ord_zpow, v.ord_uniformizer, mul_one]
-
-theorem coe_poleSubmodule_zero :
-    (v.poleSubmodule 0 : Set F) = (v.toValuationSubring : Set F) := by
-  ext f; simp [mem_poleSubmodule]
-
 @[simp]
 theorem poleSubmodule_one : v.poleSubmodule 1 = v.simplePoleSubmodule := by
   ext f; simp [mem_poleSubmodule, mem_simplePoleSubmodule]
-
-theorem mem_poleSubmodule_iff_ord {n : ℕ} {f : F} (hf : f ≠ 0) :
-    f ∈ v.poleSubmodule n ↔ -(n : ℤ) ≤ v.ord f := by
-  rw [mem_poleSubmodule, v.mem_iff_ord_nonneg (mul_ne_zero (v.uniformizer_pow_ne_zero n) hf),
-    v.ord_mul (v.uniformizer_pow_ne_zero n) hf, v.ord_uniformizer_pow]
-  omega
-
-theorem poleSubmodule_mono : Monotone v.poleSubmodule := by
-  intro m n hmn f hf
-  rcases eq_or_ne f 0 with rfl | hf0
-  · exact zero_mem _
-  · rw [v.mem_poleSubmodule_iff_ord hf0] at hf ⊢
-    have : -(n : ℤ) ≤ -(m : ℤ) := by exact_mod_cast neg_le_neg (Nat.cast_le.mpr hmn)
-    omega
 
 theorem iSup_poleSubmodule_eq_top : ⨆ n, v.poleSubmodule n = ⊤ := by
   rw [eq_top_iff]
@@ -327,98 +210,12 @@ theorem iSup_poleSubmodule_eq_top : ⨆ n, v.poleSubmodule n = ⊤ := by
     have h := Int.self_le_toNat (-v.ord f)
     omega
 
-def poleMulUniformizerPow (n : ℕ) : v.poleSubmodule n →ₗ[K] v.toValuationSubring where
-  toFun f := ⟨v.uniformizer ^ n * f.1, f.2⟩
-  map_add' f g := Subtype.ext (mul_add _ _ _)
-  map_smul' c f := Subtype.ext <| by
-    show v.uniformizer ^ n * ((c • f : v.poleSubmodule n) : F)
-        = ((c • ⟨v.uniformizer ^ n * f.1, f.2⟩ : v.toValuationSubring) : F)
-    simp only [Algebra.smul_def, MulMemClass.coe_mul, v.coe_algebraMap, Submodule.coe_smul,
-      mul_left_comm]
-
-def laurentTailCoeff (n : ℕ) : v.poleSubmodule n →ₗ[K] v.ResidueField :=
-  (Ideal.Quotient.mkₐ K (IsLocalRing.maximalIdeal v.toValuationSubring)).toLinearMap
-    ∘ₗ v.poleMulUniformizerPow n
-
-theorem laurentTailCoeff_apply {n : ℕ} (f : v.poleSubmodule n) :
-    v.laurentTailCoeff n f = IsLocalRing.residue _ ⟨v.uniformizer ^ n * f.1, f.2⟩ := rfl
-
-theorem laurentTail_remainder_mem_poleSubmodule {n : ℕ} {f : F}
-    (hf : f ∈ v.poleSubmodule (n + 1)) {c : v.toValuationSubring}
-    (hc : IsLocalRing.residue _ c = v.laurentTailCoeff (n + 1) ⟨f, hf⟩) :
-    f - (c : F) * (v.uniformizer ^ (n + 1))⁻¹ ∈ v.poleSubmodule n := by
-
-  set a : v.toValuationSubring := ⟨v.uniformizer ^ (n + 1) * f, hf⟩ with ha_def
-  have hmem : a - c ∈ IsLocalRing.maximalIdeal v.toValuationSubring := by
-    rw [← IsLocalRing.residue_eq_zero_iff, map_sub, hc, laurentTailCoeff_apply, sub_self]
-  rw [v.irreducible_uniformizerSubring.maximalIdeal_eq, Ideal.mem_span_singleton] at hmem
-  obtain ⟨d, hd⟩ := hmem
-
-  rw [mem_poleSubmodule]
-  have hcoe : v.uniformizer ^ (n + 1) * f - (c : F) = v.uniformizer * (d : F) := by
-    have h := congrArg (Subtype.val) hd
-    push_cast [coe_uniformizerSubring] at h
-    exact h
-  have hkey : v.uniformizer ^ n * (f - (c : F) * (v.uniformizer ^ (n + 1))⁻¹) = (d : F) := by
-    refine mul_left_cancel₀ v.uniformizer_ne_zero ?_
-    calc v.uniformizer * (v.uniformizer ^ n * (f - (c : F) * (v.uniformizer ^ (n + 1))⁻¹))
-        = v.uniformizer ^ (n + 1) * f
-            - (c : F) * (v.uniformizer ^ (n + 1) * (v.uniformizer ^ (n + 1))⁻¹) := by ring
-      _ = v.uniformizer ^ (n + 1) * f - (c : F) := by
-          rw [mul_inv_cancel₀ (v.uniformizer_pow_ne_zero (n + 1)), mul_one]
-      _ = v.uniformizer * (d : F) := hcoe
-  rw [hkey]
-  exact d.2
-
 theorem localResidueData_agree_on_simplePole (R₁ R₂ : v.LocalResidueData) {f : F}
     (hf : f ∈ v.simplePoleSubmodule) : R₁.res f = R₂.res f := by
   rw [R₁.res_simplePole f hf, R₂.res_simplePole f hf]
 
 end Place
 
-theorem uniformizer_pow_inv_mem_poleSubmodule_succ (v : Place K F) (n : ℕ) :
-    (v.uniformizer ^ (n + 1))⁻¹ ∈ v.poleSubmodule (n + 1) ∧
-      (v.uniformizer ^ (n + 1))⁻¹ ∉ v.poleSubmodule n := by
-  refine ⟨?_, ?_⟩
-  · rw [Place.mem_poleSubmodule, mul_inv_cancel₀ (v.uniformizer_pow_ne_zero (n + 1))]
-    exact one_mem _
-  · rw [v.mem_poleSubmodule_iff_ord (inv_ne_zero (v.uniformizer_pow_ne_zero (n + 1))),
-      v.ord_inv, v.ord_uniformizer_pow]
-    omega
-end AlgebraicCurve
-
-end
-
-set_option autoImplicit false
-
-noncomputable section
-
-open IsDedekindDomain WithZero Module IsLocalRing
-
-namespace AlgebraicCurve
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-
-namespace Place
-
-variable (v : Place K F)
-
-theorem exists_mem_poleSubmodule (f : F) : ∃ n, f ∈ v.poleSubmodule n := by
-  rcases eq_or_ne f 0 with rfl | hf0
-  · exact ⟨0, zero_mem _⟩
-  · refine ⟨(-v.ord f).toNat, ?_⟩
-    rw [v.mem_poleSubmodule_iff_ord hf0]
-    have h := Int.self_le_toNat (-v.ord f)
-    omega
-
-end Place
-
-namespace Place
-
-variable (v : Place K F)
-
-end Place
-
 end AlgebraicCurve
 
 end
@@ -443,12 +240,31 @@ namespace Place
 
 variable (v : Place K F)
 
-theorem CanonicalLocalResidueDataK.res_algebraMap_mul_uniformizer_pow_inv
-    (R : v.CanonicalLocalResidueDataK) {n : ℕ} (hn : 1 ≤ n) (c : K) :
-    R.res ((algebraMap K F c) * (v.uniformizer ^ (n + 1))⁻¹) = 0 := by
-  have h : (algebraMap K F c) * (v.uniformizer ^ (n + 1))⁻¹
-      = c • (v.uniformizer ^ (n + 1))⁻¹ := (Algebra.smul_def c _).symm
-  rw [h, map_smul, R.res_higherPoleMonomial n hn, smul_zero]
+end Place
+
+end AlgebraicCurve
+
+end
+
+set_option autoImplicit false
+
+noncomputable section
+
+open IsDedekindDomain WithZero Module IsLocalRing
+
+namespace AlgebraicCurve
+
+variable {K F : Type*} [Field K] [Field F] [Algebra K F]
+
+namespace Place
+
+variable (v : Place K F)
+
+end Place
+
+namespace Place
+
+variable (v : Place K F)
 
 theorem CanonicalLocalResidueDataK.res_laurentRecK (R : v.CanonicalLocalResidueDataK)
     {n : ℕ} (hn : 1 ≤ n) (f : F) (c : K) :
@@ -474,109 +290,6 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 namespace Place
 
 variable (v : Place K F)
-
-theorem uniformizer_pow_inv_mem_poleSubmodule_self (m : ℕ) :
-    (v.uniformizer ^ (m + 2))⁻¹ ∈ v.poleSubmodule (m + 2) :=
-  (uniformizer_pow_inv_mem_poleSubmodule_succ v (m + 1)).1
-
-theorem higherPoleMonomial_sum_mem_poleSubmodule {s : Finset ℕ} {N : ℕ}
-    (hs : ∀ m ∈ s, m < N) (c : ℕ → K) :
-    ∑ m ∈ s, c m • (v.uniformizer ^ (m + 2))⁻¹ ∈ v.poleSubmodule (N + 1) :=
-  Submodule.sum_mem _ fun m hm =>
-    Submodule.smul_mem _ _ <|
-      v.poleSubmodule_mono (by have := hs m hm; omega)
-        (v.uniformizer_pow_inv_mem_poleSubmodule_self m)
-
-theorem higherPoleMonomial_coeff_eq_zero_of_mem (s : Finset ℕ) (c : ℕ → K)
-    (hmem : ∑ m ∈ s, c m • (v.uniformizer ^ (m + 2))⁻¹ ∈ v.poleSubmodule 1) :
-    ∀ m ∈ s, c m = 0 := by
-  induction s using Finset.induction_on_max with
-  | empty => intro m hm; exact absurd hm (Finset.notMem_empty m)
-  | insert N s hN ih =>
-    have hNs : N ∉ s := fun h => absurd (hN N h) (lt_irrefl N)
-    rw [Finset.sum_insert hNs] at hmem
-
-    have hrest : ∑ m ∈ s, c m • (v.uniformizer ^ (m + 2))⁻¹ ∈ v.poleSubmodule (N + 1) :=
-      v.higherPoleMonomial_sum_mem_poleSubmodule hN c
-
-    have hwhole := v.poleSubmodule_mono (Nat.one_le_iff_ne_zero.mpr (Nat.succ_ne_zero N)) hmem
-
-    have htop : c N • (v.uniformizer ^ (N + 2))⁻¹ ∈ v.poleSubmodule (N + 1) := by
-      have hsub := (v.poleSubmodule (N + 1)).sub_mem hwhole hrest
-      rwa [add_sub_cancel_right] at hsub
-
-    have hcN : c N = 0 := by
-      by_contra hcN
-      exact (uniformizer_pow_inv_mem_poleSubmodule_succ v (N + 1)).2 <|
-        (inv_smul_smul₀ hcN ((v.uniformizer ^ (N + 2))⁻¹)) ▸
-          (v.poleSubmodule (N + 1)).smul_mem (c N)⁻¹ htop
-
-    intro m hm
-    rcases Finset.mem_insert.mp hm with rfl | hm'
-    · exact hcN
-    · refine ih ?_ m hm'
-      rwa [hcN, zero_smul, zero_add] at hmem
-
-theorem linearIndependent_higherPoleMonomial_mkQ :
-    LinearIndependent K
-      (fun m : ℕ => (v.poleSubmodule 1).mkQ ((v.uniformizer ^ (m + 2))⁻¹)) := by
-  rw [linearIndependent_iff']
-  intro s c hsum m hm
-  refine v.higherPoleMonomial_coeff_eq_zero_of_mem s c ?_ m hm
-  have h := hsum
-  simp only [← map_smul, ← map_sum] at h
-  rwa [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero] at h
-
-def higherPoleCorrectionAux :
-    Submodule.span K
-        (Set.range fun m : ℕ => (v.poleSubmodule 1).mkQ ((v.uniformizer ^ (m + 2))⁻¹))
-      →ₗ[K] v.ResidueField :=
-  (Basis.span v.linearIndependent_higherPoleMonomial_mkQ).constr K
-    (fun m => v.localResidueExtend ((v.uniformizer ^ (m + 2))⁻¹))
-
-def higherPoleCorrection : F →ₗ[K] v.ResidueField :=
-  v.higherPoleCorrectionAux.exists_extend.choose ∘ₗ (v.poleSubmodule 1).mkQ
-
-theorem higherPoleCorrection_apply_of_mem {f : F} (hf : f ∈ v.poleSubmodule 1) :
-    v.higherPoleCorrection f = 0 := by
-  unfold higherPoleCorrection
-  rw [LinearMap.comp_apply, Submodule.mkQ_apply, (Submodule.Quotient.mk_eq_zero _).mpr hf,
-    map_zero]
-
-theorem higherPoleCorrection_uniformizer_pow_inv (m : ℕ) :
-    v.higherPoleCorrection ((v.uniformizer ^ (m + 2))⁻¹)
-      = v.localResidueExtend ((v.uniformizer ^ (m + 2))⁻¹) := by
-
-  have hmem : (v.poleSubmodule 1).mkQ ((v.uniformizer ^ (m + 2))⁻¹)
-      ∈ Submodule.span K
-          (Set.range fun m : ℕ => (v.poleSubmodule 1).mkQ ((v.uniformizer ^ (m + 2))⁻¹)) :=
-    Submodule.subset_span ⟨m, rfl⟩
-  have hext := DFunLike.congr_fun v.higherPoleCorrectionAux.exists_extend.choose_spec
-    ⟨(v.poleSubmodule 1).mkQ ((v.uniformizer ^ (m + 2))⁻¹), hmem⟩
-
-  refine hext.trans ?_
-
-  unfold higherPoleCorrectionAux
-  have hb := (Basis.span v.linearIndependent_higherPoleMonomial_mkQ).constr_basis K
-    (fun m => v.localResidueExtend ((v.uniformizer ^ (m + 2))⁻¹)) m
-  rwa [Basis.span_apply] at hb
-
-def canonicalLocalResidueDataKOfExtend : v.CanonicalLocalResidueDataK where
-  res := v.localResidueExtend - v.higherPoleCorrection
-  res_of_mem f hf := by
-    have h1 : f ∈ v.poleSubmodule 1 :=
-      v.poleSubmodule_one ▸ v.mem_simplePoleSubmodule_of_mem hf
-    rw [LinearMap.sub_apply, v.higherPoleCorrection_apply_of_mem h1, sub_zero,
-      v.localResidueExtend_apply_of_mem (v.mem_simplePoleSubmodule_of_mem hf),
-      v.simplePoleResidueAux_eq_zero_of_mem hf]
-  res_simplePole f hf := by
-    have h1 : f ∈ v.poleSubmodule 1 := v.poleSubmodule_one ▸ hf
-    rw [LinearMap.sub_apply, v.higherPoleCorrection_apply_of_mem h1, sub_zero,
-      v.localResidueExtend_apply_of_mem hf, simplePoleResidueAux_apply]
-  res_higherPoleMonomial n hn := by
-    obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hn
-    rw [show 1 + m + 1 = m + 2 from by omega, LinearMap.sub_apply,
-      v.higherPoleCorrection_uniformizer_pow_inv m, sub_self]
 
 end Place
 
@@ -748,18 +461,7 @@ section CompletionCarrier
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-abbrev placeRingCompletion (v : Place K F) : Type _ :=
-  AdicCompletion (IsLocalRing.maximalIdeal v.toValuationSubring) v.toValuationSubring
-
-def completionResidueMap (v : Place K F) :
-    placeRingCompletion v →+* v.ResidueField :=
-  (AdicCompletion.evalOneₐ (IsLocalRing.maximalIdeal v.toValuationSubring)).toRingHom
-
-theorem completionResidueMap_algebraMap (v : Place K F) (x : v.toValuationSubring) :
-    completionResidueMap v
-        (algebraMap v.toValuationSubring (placeRingCompletion v) x)
-      = IsLocalRing.residue v.toValuationSubring x := rfl
-
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve.PlaceCompletion₃ (completionResidueMap placeRingCompletion)
 structure CompletionResidueSection (v : Place K F) where
 
   lift : v.ResidueField →ₐ[K] placeRingCompletion v
@@ -790,110 +492,6 @@ open scoped Polynomial
 
 attribute [local instance 2000] RatFunc.instAlgebraOfPolynomial
 
-section Engine
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-
-noncomputable abbrev completionMaximalIdeal (v : Place K F) :
-    Ideal (placeRingCompletion v) :=
-  (IsLocalRing.maximalIdeal v.toValuationSubring).map
-    (algebraMap v.toValuationSubring (placeRingCompletion v))
-
-theorem t1_isScalarTower (v : Place K F) :
-    IsScalarTower K v.toValuationSubring (placeRingCompletion v) :=
-  IsScalarTower.of_algebraMap_eq fun _ => rfl
-
-theorem t1_isAdicComplete_maximalIdealHat (v : Place K F) :
-    IsAdicComplete (completionMaximalIdeal v) (placeRingCompletion v) :=
-  (IsAdicComplete.map_algebraMap_iff (IsLocalRing.maximalIdeal v.toValuationSubring)
-      (placeRingCompletion v)).mpr
-    (AdicCompletion.isAdicComplete
-      (IsPrincipalIdealRing.principal
-        (IsLocalRing.maximalIdeal v.toValuationSubring)).fg)
-
-theorem t1_henselianRing_completion (v : Place K F) :
-    HenselianRing (placeRingCompletion v) (completionMaximalIdeal v) :=
-  letI := t1_isAdicComplete_maximalIdealHat v
-  IsAdicComplete.henselianRing (placeRingCompletion v) (completionMaximalIdeal v)
-
-theorem completionMaximalIdeal_le_ker_residueHat (v : Place K F) :
-    completionMaximalIdeal v ≤ RingHom.ker (completionResidueMap v) :=
-  Ideal.map_le_iff_le_comap.mpr fun s hs => by
-    rw [Ideal.mem_comap, RingHom.mem_ker, completionResidueMap_algebraMap]
-    exact (IsLocalRing.residue_eq_zero_iff s).mpr hs
-
-theorem t1_exists_completion_root_of_residue_root
-    (v : Place K F) {p : K[X]} (hpmon : p.Monic) (hpsep : p.Separable)
-    {rbar : v.ResidueField} (hrbar : Polynomial.aeval rbar p = 0) :
-    ∃ α : placeRingCompletion v,
-      Polynomial.aeval α p = 0 ∧ completionResidueMap v α = rbar := by
-  classical
-  have _htower : IsScalarTower K v.toValuationSubring (placeRingCompletion v) :=
-    t1_isScalarTower v
-
-  obtain ⟨a, ha⟩ := IsLocalRing.residue_surjective (R := v.toValuationSubring) rbar
-
-  have hapI : Polynomial.aeval a p ∈ IsLocalRing.maximalIdeal v.toValuationSubring := by
-    rw [← IsLocalRing.residue_eq_zero_iff]
-    have h1 : IsLocalRing.residue v.toValuationSubring (Polynomial.aeval a p)
-        = Polynomial.aeval rbar p := by
-      rw [← ha, ← IsLocalRing.ResidueField.algebraMap_eq,
-        Polynomial.aeval_algebraMap_apply]
-    rw [h1, hrbar]
-
-  have hapIhat : Polynomial.aeval
-      (algebraMap v.toValuationSubring (placeRingCompletion v) a) p
-        ∈ completionMaximalIdeal v := by
-    rw [Polynomial.aeval_algebraMap_apply]
-    exact Ideal.mem_map_of_mem _ hapI
-
-  have hfeval : ∀ x : placeRingCompletion v,
-      (p.map (algebraMap K (placeRingCompletion v))).eval x = Polynomial.aeval x p :=
-    fun x => by rw [Polynomial.eval_map, ← Polynomial.aeval_def]
-  have hfderiv :
-      (p.map (algebraMap K (placeRingCompletion v))).derivative.eval
-          (algebraMap v.toValuationSubring (placeRingCompletion v) a)
-        = Polynomial.aeval
-            (algebraMap v.toValuationSubring (placeRingCompletion v) a)
-            (Polynomial.derivative p) := by
-    rw [Polynomial.derivative_map, Polynomial.eval_map, ← Polynomial.aeval_def]
-
-  obtain ⟨u, w, huw⟩ := hpsep
-  have hunit : IsUnit (Ideal.Quotient.mk (completionMaximalIdeal v)
-      ((p.map (algebraMap K (placeRingCompletion v))).derivative.eval
-        (algebraMap v.toValuationSubring (placeRingCompletion v) a))) := by
-    rw [hfderiv]
-    set a₀ := algebraMap v.toValuationSubring (placeRingCompletion v) a
-    have h1 : Polynomial.aeval a₀ u * Polynomial.aeval a₀ p
-        + Polynomial.aeval a₀ w * Polynomial.aeval a₀ (Polynomial.derivative p)
-        = 1 := by
-      have h0 := congrArg (Polynomial.aeval (R := K) a₀) huw
-      simpa only [map_add, map_mul, map_one] using h0
-    have h2 := congrArg (Ideal.Quotient.mk (completionMaximalIdeal v)) h1
-    rw [map_add, map_mul, map_mul, map_one,
-      Ideal.Quotient.eq_zero_iff_mem.mpr hapIhat, mul_zero, zero_add] at h2
-    exact IsUnit.of_mul_eq_one _ ((mul_comm _ _).trans h2)
-
-  obtain ⟨α, hαroot, hαnear⟩ :=
-    (t1_henselianRing_completion v).is_henselian
-      (p.map (algebraMap K (placeRingCompletion v))) (hpmon.map _)
-      (algebraMap v.toValuationSubring (placeRingCompletion v) a)
-      (by rw [hfeval]; exact hapIhat) hunit
-  refine ⟨α, ?_, ?_⟩
-  · rw [← hfeval]
-    exact hαroot
-  ·
-    have h0 : completionResidueMap v
-        (α - algebraMap v.toValuationSubring (placeRingCompletion v) a) = 0 :=
-      RingHom.mem_ker.mp (completionMaximalIdeal_le_ker_residueHat v hαnear)
-    have heq : completionResidueMap v α
-        = completionResidueMap v
-            (algebraMap v.toValuationSubring (placeRingCompletion v) a) := by
-      rwa [map_sub, sub_eq_zero] at h0
-    rw [heq, completionResidueMap_algebraMap, ha]
-
-end Engine
-
 end AlgebraicCurveBasic
 
 end
@@ -913,87 +511,9 @@ namespace ModularCurve.CompletionEvaluation
 
 open AlgebraicCurve ModularCurve.PlaceCompletion₃
 
-section General
-
-variable {R : Type*} [CommRing R] (I : Ideal R)
-
-theorem t3_evalₐ_zero_depth (z : AdicCompletion I R) :
-    AdicCompletion.evalₐ I 0 z = 0 := by
-  have : Subsingleton (R ⧸ (I ^ 0)) :=
-    Ideal.Quotient.subsingleton_iff.mpr (by rw [pow_zero, Ideal.one_eq_top])
-  exact Subsingleton.elim _ _
-
-theorem t3_evalₐ_algebraMap (n : ℕ) (r : R) :
-    AdicCompletion.evalₐ I n (algebraMap R (AdicCompletion I R) r)
-      = Ideal.Quotient.mk (I ^ n) r := by
-  rw [AdicCompletion.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply,
-    AdicCompletion.evalₐ_of]
-
-theorem t3_evalₐ_factor {m n : ℕ} (hmn : m ≤ n) (z : AdicCompletion I R) :
-    Ideal.Quotient.factor (Ideal.pow_le_pow_right hmn) (AdicCompletion.evalₐ I n z)
-      = AdicCompletion.evalₐ I m z := by
-  obtain ⟨c, rfl⟩ := AdicCompletion.mk_surjective I R z
-  rw [AdicCompletion.evalₐ_mk, AdicCompletion.evalₐ_mk, Ideal.Quotient.factor_mk]
-  exact AdicCompletion.Ideal.mk_eq_mk I hmn c
-
-theorem t3_exists_rep_of_evalₐ_eq_zero {n : ℕ} {z : AdicCompletion I R}
-    (h : AdicCompletion.evalₐ I n z = 0) :
-    ∃ w ∈ I ^ n, AdicCompletion.evalₐ I (n + 1) z = Ideal.Quotient.mk (I ^ (n + 1)) w := by
-  obtain ⟨w, hw⟩ := Ideal.Quotient.mk_surjective (AdicCompletion.evalₐ I (n + 1) z)
-  refine ⟨w, ?_, hw.symm⟩
-  have hfac := t3_evalₐ_factor I (Nat.le_succ n) z
-  rw [← hw, Ideal.Quotient.factor_mk, h] at hfac
-  exact Ideal.Quotient.eq_zero_iff_mem.mp hfac
-
-theorem t3_evalₐ_succ_mul_eq_zero {n : ℕ} {r : R} (hr : r ∈ I)
-    {z : AdicCompletion I R} (h : AdicCompletion.evalₐ I n z = 0) :
-    AdicCompletion.evalₐ I (n + 1) (algebraMap R (AdicCompletion I R) r * z) = 0 := by
-  obtain ⟨w, hw, hwz⟩ := t3_exists_rep_of_evalₐ_eq_zero I h
-  rw [map_mul, t3_evalₐ_algebraMap, hwz, ← map_mul,
-    Ideal.Quotient.eq_zero_iff_mem, pow_succ']
-  exact Ideal.mul_mem_mul hr hw
-
-theorem t3_evalₐ_one_eq_zero_of_evalOneₐ {z : AdicCompletion I R}
-    (h : AdicCompletion.evalOneₐ I z = 0) : AdicCompletion.evalₐ I 1 z = 0 := by
-  obtain ⟨w, hw⟩ := Ideal.Quotient.mk_surjective (AdicCompletion.evalₐ I 1 z)
-  have hfac := AdicCompletion.factorₐ_evalₐ_one I z
-  rw [← hw, Ideal.Quotient.factor_mk, h] at hfac
-  rw [← hw, Ideal.Quotient.eq_zero_iff_mem, pow_one]
-  exact Ideal.Quotient.eq_zero_iff_mem.mp hfac
-
-end General
-
 section Carrier
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-
-theorem t3_evalDepth_add (v : Place K F) (n : ℕ)
-    (x y : placeRingCompletion v) :
-    AdicCompletion.evalₐ (maximalIdeal v.toValuationSubring) n (x + y)
-      = AdicCompletion.evalₐ (maximalIdeal v.toValuationSubring) n x
-        + AdicCompletion.evalₐ (maximalIdeal v.toValuationSubring) n y :=
-  map_add _ x y
-
-theorem t3_evalDepth_mul (v : Place K F) (n : ℕ)
-    (x y : placeRingCompletion v) :
-    AdicCompletion.evalₐ (maximalIdeal v.toValuationSubring) n (x * y)
-      = AdicCompletion.evalₐ (maximalIdeal v.toValuationSubring) n x
-        * AdicCompletion.evalₐ (maximalIdeal v.toValuationSubring) n y :=
-  map_mul _ x y
-
-theorem t3_residueHat_congr_of_depth_one (v : Place K F)
-    {x y : placeRingCompletion v}
-    (h : AdicCompletion.evalₐ (maximalIdeal v.toValuationSubring) 1 x
-        = AdicCompletion.evalₐ (maximalIdeal v.toValuationSubring) 1 y) :
-    completionResidueMap v x = completionResidueMap v y := by
-  show AdicCompletion.evalOneₐ (maximalIdeal v.toValuationSubring) x
-      = AdicCompletion.evalOneₐ (maximalIdeal v.toValuationSubring) y
-  rw [← AdicCompletion.factorₐ_evalₐ_one, ← AdicCompletion.factorₐ_evalₐ_one, h]
-
-theorem t3_evalDepth_one_eq_zero_of_residueHat (v : Place K F)
-    {x : placeRingCompletion v} (hx : completionResidueMap v x = 0) :
-    AdicCompletion.evalₐ (maximalIdeal v.toValuationSubring) 1 x = 0 :=
-  t3_evalₐ_one_eq_zero_of_evalOneₐ _ hx
 
 theorem t3_eq_uniformizer_mul_of_mem_maximalIdeal (v : Place K F)
     {w : v.toValuationSubring} (hw : w ∈ maximalIdeal v.toValuationSubring) :
@@ -1001,29 +521,16 @@ theorem t3_eq_uniformizer_mul_of_mem_maximalIdeal (v : Place K F)
   rw [v.irreducible_uniformizerSubring.maximalIdeal_eq, Ideal.mem_span_singleton] at hw
   exact hw
 
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve.PlaceCompletion₃ (completionResidueMap placeRingCompletion)
 theorem t3_exists_uniformizer_factor (v : Place K F)
     {x : placeRingCompletion v} (hx : completionResidueMap v x = 0) (n : ℕ) :
     ∃ u : v.toValuationSubring,
       AdicCompletion.evalₐ (maximalIdeal v.toValuationSubring) n
         (x - algebraMap v.toValuationSubring (placeRingCompletion v) v.uniformizerSubring
-          * algebraMap v.toValuationSubring (placeRingCompletion v) u) = 0 := by
-  rcases n with _ | n
-  · exact ⟨0, t3_evalₐ_zero_depth _ _⟩
-  · obtain ⟨w, hw⟩ := Ideal.Quotient.mk_surjective
-      (AdicCompletion.evalₐ (maximalIdeal v.toValuationSubring) (n + 1) x)
-    have h1 : AdicCompletion.evalₐ (maximalIdeal v.toValuationSubring) 1 x = 0 :=
-      t3_evalDepth_one_eq_zero_of_residueHat v hx
-    have hfac := t3_evalₐ_factor (maximalIdeal v.toValuationSubring)
-      (Nat.one_le_iff_ne_zero.mpr (Nat.succ_ne_zero n)) x
-    rw [← hw, Ideal.Quotient.factor_mk, h1] at hfac
-    have hwm : w ∈ maximalIdeal v.toValuationSubring := by
-      have hmem := Ideal.Quotient.eq_zero_iff_mem.mp hfac
-      rwa [pow_one] at hmem
-    obtain ⟨u, hu⟩ := t3_eq_uniformizer_mul_of_mem_maximalIdeal v hwm
-    refine ⟨u, ?_⟩
-    rw [map_sub, map_mul, t3_evalₐ_algebraMap, t3_evalₐ_algebraMap,
-      ← map_mul, ← hu, ← hw, sub_self]
+          * algebraMap v.toValuationSubring (placeRingCompletion v) u) = 0 :=
+  _root_.FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve.CompletionEvaluation.t3_exists_uniformizer_factor v hx n
 
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve.CompletionEvaluation (t3_evalₐ_succ_mul_eq_zero t3_evalₐ_zero_depth)
 theorem t3_sigma_taylor_expansion (v : Place K F)
     (S : CompletionResidueSection v) (n : ℕ) (x : placeRingCompletion v) :
     ∃ a : ℕ → v.ResidueField,
@@ -1100,26 +607,6 @@ open ModularCurve.PlaceCompletion₃ ModularCurve.Ldgr35Cs
 
 open scoped Polynomial
 
-section ResidueCalculus
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-
-theorem t2_residueHat_algebraMap_base (v : Place K F) (c : K) :
-    completionResidueMap v (algebraMap K (placeRingCompletion v) c)
-      = algebraMap K v.ResidueField c := by
-  have h : algebraMap K (placeRingCompletion v) c
-      = algebraMap v.toValuationSubring (placeRingCompletion v)
-          (algebraMap K v.toValuationSubring c) := rfl
-  rw [h, completionResidueMap_algebraMap v]
-  rfl
-
-def completionResidueAlgHom (v : Place K F) :
-    placeRingCompletion v →ₐ[K] v.ResidueField where
-  toRingHom := completionResidueMap v
-  commutes' := t2_residueHat_algebraMap_base v
-
-end ResidueCalculus
-
 end AlgebraicCurveNotions
 
 end
@@ -1131,31 +618,13 @@ open AlgebraicCurve ModularCurve.PlaceCompletion₃ Polynomial IntermediateField
 
 namespace ModularCurve.ResidueFieldSection
 
-section GenericIso
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
-
-noncomputable def residueFieldAdjoinRootEquiv {ᾱ : v.ResidueField} (hint : IsIntegral K ᾱ)
-    (htop : K⟮ᾱ⟯ = ⊤) :
-    AdjoinRoot (minpoly K ᾱ) ≃ₐ[K] v.ResidueField :=
-  (adjoinRootEquivAdjoin K hint).trans
-    ((IntermediateField.equivOfEq htop).trans IntermediateField.topEquiv)
-
-theorem residueFieldAdjoinRootEquiv_root {ᾱ : v.ResidueField} (hint : IsIntegral K ᾱ)
-    (htop : K⟮ᾱ⟯ = ⊤) :
-    residueFieldAdjoinRootEquiv v hint htop (AdjoinRoot.root (minpoly K ᾱ)) = ᾱ := by
-  have hgen := adjoinRootEquivAdjoin_apply_root K hint
-
-  simp only [residueFieldAdjoinRootEquiv, AlgEquiv.trans_apply, hgen,
-    IntermediateField.topEquiv_apply]
-  exact AdjoinSimple.coe_gen K ᾱ
-
-end GenericIso
-
 section GenericSection
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurveNotions (completionResidueAlgHom)
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve.PlaceCompletion₃ (completionResidueMap placeRingCompletion)
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve.ResidueFieldSection (residueFieldAdjoinRootEquiv residueFieldAdjoinRootEquiv_root)
 noncomputable def sectionOfPrimitiveRoot {ᾱ : v.ResidueField} (hint : IsIntegral K ᾱ)
     (htop : K⟮ᾱ⟯ = ⊤) (αhat : placeRingCompletion v)
     (hroot : (aeval αhat) (minpoly K ᾱ) = 0)
@@ -1209,31 +678,17 @@ section Calculus
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve.PlaceCompletion₃ (placeRingCompletion)
 theorem t2_evalDepth_of_uniformizer_mul (v : Place K F) {n : ℕ}
     {z : placeRingCompletion v}
     (h : AdicCompletion.evalₐ (maximalIdeal v.toValuationSubring) (n + 1)
         (algebraMap v.toValuationSubring (placeRingCompletion v)
             v.uniformizerSubring * z) = 0) :
-    AdicCompletion.evalₐ (maximalIdeal v.toValuationSubring) n z = 0 := by
-  obtain ⟨w, hw⟩ := Ideal.Quotient.mk_surjective
-    (AdicCompletion.evalₐ (maximalIdeal v.toValuationSubring) (n + 1) z)
-  rw [map_mul, t3_evalₐ_algebraMap, ← hw, ← map_mul,
-    Ideal.Quotient.eq_zero_iff_mem, v.irreducible_uniformizerSubring.maximalIdeal_eq,
-    Ideal.span_singleton_pow, Ideal.mem_span_singleton] at h
-  obtain ⟨u, hu⟩ := h
-  have hw' : v.uniformizerSubring * w
-      = v.uniformizerSubring * (v.uniformizerSubring ^ n * u) := by
-    rw [hu, pow_succ', mul_assoc]
-  have hcancel : w = v.uniformizerSubring ^ n * u :=
-    mul_left_cancel₀ v.irreducible_uniformizerSubring.ne_zero hw'
-  have hfac := t3_evalₐ_factor (maximalIdeal v.toValuationSubring)
-    (Nat.le_succ n) z
-  rw [← hw, Ideal.Quotient.factor_mk] at hfac
-  rw [← hfac, Ideal.Quotient.eq_zero_iff_mem, hcancel,
-    v.irreducible_uniformizerSubring.maximalIdeal_eq, Ideal.span_singleton_pow,
-    Ideal.mem_span_singleton]
-  exact ⟨u, rfl⟩
+    AdicCompletion.evalₐ (maximalIdeal v.toValuationSubring) n z = 0 :=
+  _root_.FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurveConstructions.t2_evalDepth_of_uniformizer_mul v h
 
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve.CompletionEvaluation (t3_residueHat_congr_of_depth_one)
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve.PlaceCompletion₃ (completionResidueMap)
 theorem t2_lift_eq_zero_of_depth_one (v : Place K F)
     (S : CompletionResidueSection v) {c : v.ResidueField}
     (h : AdicCompletion.evalₐ (maximalIdeal v.toValuationSubring) 1 (S.lift c) = 0) :
@@ -1242,6 +697,7 @@ theorem t2_lift_eq_zero_of_depth_one (v : Place K F)
     t3_residueHat_congr_of_depth_one v (by rw [h, map_zero])
   rwa [S.residueHat_lift, map_zero] at hres
 
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve.CompletionEvaluation (t3_evalₐ_factor t3_evalₐ_succ_mul_eq_zero t3_evalₐ_zero_depth)
 theorem t2_taylor_coeff_eq_zero_of_depth (v : Place K F)
     (S : CompletionResidueSection v) :
     ∀ (n : ℕ) (a : ℕ → v.ResidueField),
@@ -1321,6 +777,8 @@ theorem maximalIdeal_fg (v : Place K F) :
     (maximalIdeal v.toValuationSubring).FG :=
   IsNoetherian.noetherian _
 
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurveBasic (t1_isAdicComplete_maximalIdealHat)
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve.PlaceCompletion₃ (placeRingCompletion)
 theorem isAdicComplete_map (v : Place K F) :
     IsAdicComplete
         ((maximalIdeal v.toValuationSubring).map
@@ -1328,6 +786,7 @@ theorem isAdicComplete_map (v : Place K F) :
         (placeRingCompletion v) :=
   t1_isAdicComplete_maximalIdealHat v
 
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve.PlaceCompletion₃ (completionResidueMap completionResidueMap_algebraMap)
 theorem residueHat_surjective (v : Place K F) :
     Function.Surjective (completionResidueMap v) := fun y => by
   obtain ⟨x, hx⟩ := IsLocalRing.residue_surjective (R := v.toValuationSubring) y
@@ -1429,6 +888,7 @@ theorem hensel_unique (v : Place K F) {p : K[X]} (hsep : p.Separable)
     exact h.trans hk
   exact eq_of_eval_eq_zero_of_not_isUnit_sub hevalα hevalβ hnu hunit
 
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve.ResidueFieldSection (residueFieldAdjoinRootEquiv residueFieldAdjoinRootEquiv_root)
 theorem section_unique (v : Place K F)
     [FiniteDimensional K v.ResidueField] [Algebra.IsSeparable K v.ResidueField]
     (S S' : CompletionResidueSection v) : S.lift = S'.lift := by
@@ -1511,6 +971,8 @@ namespace ModularCurve.CanonicalLocalResidue
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve.CompletionEvaluation (t3_residueHat_congr_of_depth_one)
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve.PlaceCompletion₃ (completionResidueMap placeRingCompletion)
 theorem aCoeff_zero (v : Place K F) (S : CompletionResidueSection v)
     (x : placeRingCompletion v) :
     aCoeff v S 0 x = completionResidueMap v x := by
@@ -1523,6 +985,7 @@ theorem aCoeff_zero (v : Place K F) (S : CompletionResidueSection v)
   simp only [aCoeff, ← ha_def]
   exact hres.symm
 
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve.CompletionEvaluation (t3_evalDepth_add)
 theorem aCoeff_add (v : Place K F) (S : CompletionResidueSection v) (m : ℕ)
     (x y : placeRingCompletion v) :
     aCoeff v S m (x + y) = aCoeff v S m x + aCoeff v S m y := by
@@ -1573,6 +1036,7 @@ theorem aCoeff_add (v : Place K F) (S : CompletionResidueSection v) (m : ℕ)
   simp only [aCoeff, ← hax_def, ← hay_def, ← haxy_def]
   exact han
 
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve.CompletionEvaluation (t3_evalDepth_mul)
 theorem aCoeff_smul (v : Place K F) (S : CompletionResidueSection v) (m : ℕ) (c : K)
     (x : placeRingCompletion v) :
     aCoeff v S m (algebraMap K (placeRingCompletion v) c * x)
@@ -1632,6 +1096,7 @@ theorem aCoeff_smul (v : Place K F) (S : CompletionResidueSection v) (m : ℕ) (
   simp only [aCoeff, ← hax_def, ← hacx_def]
   exact han
 
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve.CompletionEvaluation (t3_evalₐ_succ_mul_eq_zero)
 theorem aCoeff_shift (v : Place K F) (S : CompletionResidueSection v) (n : ℕ)
     (x : placeRingCompletion v) :
     aCoeff v S (n + 1)
@@ -1762,25 +1227,12 @@ theorem aCoeff_one_eq_zero (v : Place K F) (S : CompletionResidueSection v)
   simp only [aCoeff, ← hcc_def]
   exact this
 
-theorem clearPow_mem (v : Place K F) (f : F) {N : ℕ} (hN : (-v.ord f).toNat ≤ N) :
-    v.uniformizer ^ (N + 1) * f ∈ v.toValuationSubring := by
-  rcases eq_or_ne f 0 with rfl | hf0
-  · rw [mul_zero]; exact zero_mem _
-  · refine (v.mem_iff_ord_nonneg (mul_ne_zero (v.uniformizer_pow_ne_zero _) hf0)).mpr ?_
-    rw [v.ord_mul (v.uniformizer_pow_ne_zero _) hf0, v.ord_uniformizer_pow]
-    have h := Int.self_le_toNat (-v.ord f)
-    have hNc : ((-v.ord f).toNat : ℤ) ≤ (N : ℤ) := by exact_mod_cast hN
-    omega
-
-noncomputable def clearedHat (v : Place K F) (f : F) {N : ℕ} (hN : (-v.ord f).toNat ≤ N) :
-    placeRingCompletion v :=
-  algebraMap v.toValuationSubring (placeRingCompletion v)
-    ⟨v.uniformizer ^ (N + 1) * f, clearPow_mem v f hN⟩
-
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve.CanonicalLocalResidue (clearedHat)
 noncomputable def resStar (v : Place K F) (S : CompletionResidueSection v) (f : F) :
     v.ResidueField :=
   aCoeff v S ((-v.ord f).toNat) (clearedHat v f (le_refl _))
 
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve.CanonicalLocalResidue (clearPow_mem)
 theorem aCoeff_clearedHat_of_le (v : Place K F) (S : CompletionResidueSection v) (f : F)
     {N : ℕ} (hN : (-v.ord f).toNat ≤ N) :
     aCoeff v S N (clearedHat v f hN) = resStar v S f := by
@@ -1833,6 +1285,7 @@ noncomputable def resStarₗ (v : Place K F) (S : CompletionResidueSection v) :
   map_add' := resStar_add v S
   map_smul' c f := by rw [RingHom.id_apply]; exact resStar_smul v S c f
 
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve.PlaceCompletion₃ (completionResidueMap_algebraMap)
 theorem resStar_simplePole (v : Place K F) (S : CompletionResidueSection v) (f : F)
     (hf : v.uniformizer * f ∈ v.toValuationSubring) :
     resStar v S f = IsLocalRing.residue _ ⟨v.uniformizer * f, hf⟩ := by
@@ -1902,6 +1355,7 @@ namespace AlgebraicCurve
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurveBasic (t1_exists_completion_root_of_residue_root)
 theorem completionSection_nonempty_generic (v : Place K F)
     [FiniteDimensional K v.ResidueField] [Algebra.IsSeparable K v.ResidueField] :
     Nonempty (CompletionResidueSection v) := by

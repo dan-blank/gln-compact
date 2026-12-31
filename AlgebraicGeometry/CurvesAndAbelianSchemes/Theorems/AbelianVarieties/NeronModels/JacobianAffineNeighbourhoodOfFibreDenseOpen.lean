@@ -3,6 +3,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.Discret
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.FiniteLocallyFreeQuotientBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Quotients.AffineFiniteFlatEquivalenceRelation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.FiniteEtalePointHenselian
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Quotients.FiniteFlatEquivalenceRelation
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RelativeGroupLaw.JacobianRelativeDimensionOverLocalRing
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_not_mem_closure_image_fst_preimage_mul_compl_of_forall_specializes
 
@@ -17,24 +19,6 @@ namespace MulPreimageClosure
 
 variable {R : Type u} [CommRing R]
   {B : Scheme.{u}} {g : B ⟶ Spec (CommRingCat.of R)} (LB : RelativeGroupLaw R g)
-
-theorem inv_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
-    (t' : T' ⟶ Spec (CommRingCat.of R)) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t g) :
-    schemeHomOverComp ψ hψ (LB.inv t x) = LB.inv t' (schemeHomOverComp ψ hψ x) := by
-  let := LB.pointGroup t'
-  have h1 : LB.mul t' (schemeHomOverComp ψ hψ (LB.inv t x)) (schemeHomOverComp ψ hψ x) = LB.one t' := by
-    rw [← LB.mul_natural, LB.inv_mul_cancel, LB.one_natural]
-
-  have h2 : LB.mul t' (LB.inv t' (schemeHomOverComp ψ hψ x)) (schemeHomOverComp ψ hψ x) = LB.one t' :=
-    LB.inv_mul_cancel t' _
-  calc schemeHomOverComp ψ hψ (LB.inv t x)
-      = LB.mul t' (schemeHomOverComp ψ hψ (LB.inv t x)) (LB.one t') := (LB.mul_one t' _).symm
-    _ = LB.mul t' (schemeHomOverComp ψ hψ (LB.inv t x))
-          (LB.mul t' (schemeHomOverComp ψ hψ x) (LB.inv t' (schemeHomOverComp ψ hψ x))) := by
-          rw [LB.mul_inv_cancel]
-    _ = LB.mul t' (LB.mul t' (schemeHomOverComp ψ hψ (LB.inv t x)) (schemeHomOverComp ψ hψ x))
-          (LB.inv t' (schemeHomOverComp ψ hψ x)) := by rw [LB.mul_assoc]
-    _ = LB.inv t' (schemeHomOverComp ψ hψ x) := by rw [h1, LB.one_mul]
 
 noncomputable def rightMul {T₀ : Scheme.{u}} (t₀ : T₀ ⟶ Spec (CommRingCat.of R))
     (σ : SchemeHomOver t₀ g) : pullback g t₀ ⟶ B :=
@@ -89,7 +73,7 @@ theorem rightTrans_comp_rightTrans_inv {T₀ : Scheme.{u}} (t₀ : T₀ ⟶ Spec
           rw [Category.assoc, Category.assoc, (LB.inv t₀ σ).2, ← Category.assoc, rightTrans_snd]⟩ :
           SchemeHomOver (pullback.snd g t₀ ≫ t₀) g) =
         LB.inv (pullback.snd g t₀ ≫ t₀) (schemeHomOverComp (pullback.snd g t₀) rfl σ) := by
-      rw [← inv_natural LB t₀ (pullback.snd g t₀ ≫ t₀) (pullback.snd g t₀) rfl σ]
+      rw [← FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_smoothOfRelativeDimension_of_smooth_of_isLocalRing.SmoothDimOverLocalRing.inv_natural LB t₀ (pullback.snd g t₀ ≫ t₀) (pullback.snd g t₀) rfl σ]
       apply Subtype.ext; simp only [schemeHomOverComp_coe]; rw [← Category.assoc, rightTrans_snd]
     rw [e1, e2, LB.mul_assoc, LB.mul_inv_cancel, LB.mul_one]
   · rw [Category.assoc, rightTrans_snd, rightTrans_snd, Category.id_comp]
@@ -364,7 +348,7 @@ end MulPreimageClosure
 p2m_reactivate "FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_not_mem_closure_image_fst_preimage_mul_compl_of_forall_specializes.MulPreimageClosure"
 
 open MulPreimageClosure in
-theorem solution
+theorem _root_.GoodReductionJacobian.RelativeGroupLaw.not_mem_closure_image_fst_preimage_mul_compl_of_forall_specializes
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     {B : Scheme.{u}} {g : B ⟶ Spec (CommRingCat.of R)} [Smooth g] [IsSeparated g] [QuasiCompact g]
     (LB : RelativeGroupLaw R g) (U : B.Opens)
@@ -383,29 +367,6 @@ end S_GoodReductionJacobian_RelativeGroupLaw_not_mem_closure_image_fst_preimage_
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-
-universe u
-
-theorem GoodReductionJacobian.RelativeGroupLaw.not_mem_closure_image_fst_preimage_mul_compl_of_forall_specializes
-    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    {B : Scheme.{u}} {g : B ⟶ Spec (CommRingCat.of R)} [Smooth g] [IsSeparated g] [QuasiCompact g]
-    (LB : RelativeGroupLaw R g) (U : B.Opens)
-    (hU : ∀ b : B, (∀ y : B, y ⤳ b → g.base y = g.base b → y = b) → b ∈ U)
-    (s₀ : B) (hs₀ : ∀ y : B, s₀ ⤳ y → g.base y = g.base s₀ → y = s₀)
-    (η : B) (hηk : g.base η = IsLocalRing.closedPoint R)
-    (hηmax : ∀ y : B, y ⤳ η → g.base y = IsLocalRing.closedPoint R → y = η) :
-    η ∉ closure ((pullback.fst g (B.fromSpecResidueField s₀ ≫ g)).base ''
-      ((LB.mul (pullback.snd g (B.fromSpecResidueField s₀ ≫ g) ≫ (B.fromSpecResidueField s₀ ≫ g))
-          ⟨pullback.fst g (B.fromSpecResidueField s₀ ≫ g), pullback.condition⟩
-          (schemeHomOverComp (pullback.snd g (B.fromSpecResidueField s₀ ≫ g)) rfl
-            (⟨B.fromSpecResidueField s₀, rfl⟩ :
-              SchemeHomOver (B.fromSpecResidueField s₀ ≫ g) g))).1.base ⁻¹' ((U : Set B)ᶜ))) := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_not_mem_closure_image_fst_preimage_mul_compl_of_forall_specializes.solution
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_forall_mul_base_mem_of_forall_specializes_mem
 
 set_option autoImplicit false
@@ -419,11 +380,6 @@ namespace TranslationIntoOpen
 
 variable {R : Type u} [CommRing R]
   {B : Scheme.{u}} {g : B ⟶ Spec (CommRingCat.of R)} (LB : RelativeGroupLaw R g)
-
-noncomputable def rightMul {T₀ : Scheme.{u}} (t₀ : T₀ ⟶ Spec (CommRingCat.of R))
-    (σ : SchemeHomOver t₀ g) : pullback g t₀ ⟶ B :=
-  (LB.mul (pullback.snd g t₀ ≫ t₀) ⟨pullback.fst g t₀, pullback.condition⟩
-      (schemeHomOverComp (pullback.snd g t₀) rfl σ)).1
 
 noncomputable def leftMul {T₀ : Scheme.{u}} (t₀ : T₀ ⟶ Spec (CommRingCat.of R))
     (γ : SchemeHomOver t₀ g) : pullback g t₀ ⟶ B :=
@@ -444,24 +400,11 @@ theorem comp_leftMul {T₀ T : Scheme.{u}} (t₀ : T₀ ⟶ Spec (CommRingCat.of
   rw [h1]
   congr 2
 
-theorem comp_rightMul {T₀ T : Scheme.{u}} (t₀ : T₀ ⟶ Spec (CommRingCat.of R))
-    (σ : SchemeHomOver t₀ g) (ψ : T ⟶ pullback g t₀) (t' : T ⟶ Spec (CommRingCat.of R))
-    (hψ : ψ ≫ (pullback.snd g t₀ ≫ t₀) = t') :
-    ψ ≫ rightMul LB t₀ σ =
-      (LB.mul t' ⟨ψ ≫ pullback.fst g t₀, by rw [Category.assoc, pullback.condition, ← Category.assoc, ← hψ, Category.assoc]⟩
-        ⟨ψ ≫ pullback.snd g t₀ ≫ σ.1, by rw [Category.assoc, Category.assoc, σ.2, ← Category.assoc, ← hψ, Category.assoc]⟩).1 := by
-  have h := LB.mul_natural (pullback.snd g t₀ ≫ t₀) t' ψ hψ
-    ⟨pullback.fst g t₀, pullback.condition⟩ (schemeHomOverComp (pullback.snd g t₀) rfl σ)
-  have h1 := congrArg Subtype.val h
-  simp only [schemeHomOverComp_coe] at h1
-  unfold rightMul
-  rw [h1]
-  congr 2
-
 section Main
 
 variable [IsDomain R] [IsDiscreteValuationRing R] [Smooth g] [IsSeparated g] [QuasiCompact g]
 
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_not_mem_closure_image_fst_preimage_mul_compl_of_forall_specializes.MulPreimageClosure (rightMul)
 def badSet (U : B.Opens) (s₀ : B) : Set B :=
   (pullback.fst g (B.fromSpecResidueField s₀ ≫ g)).base ''
     ((rightMul LB (B.fromSpecResidueField s₀ ≫ g) ⟨B.fromSpecResidueField s₀, rfl⟩).base ⁻¹' ((U : Set B)ᶜ))
@@ -538,6 +481,7 @@ theorem exists_maximal_specialFibre :
   congr 1
   exact hy'.eq hc
 
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_not_mem_closure_image_fst_preimage_mul_compl_of_forall_specializes.MulPreimageClosure (comp_rightMul)
 theorem main (U : B.Opens)
     (hU : ∀ b : B, (∀ y : B, y ⤳ b → g.base y = g.base b → y = b) → b ∈ U)
     (S : Finset B) :
@@ -654,7 +598,7 @@ end Main
 end TranslationIntoOpen
 
 open TranslationIntoOpen in
-theorem solution
+theorem _root_.GoodReductionJacobian.RelativeGroupLaw.exists_opens_forall_mul_base_mem_of_forall_specializes_mem
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     {B : Scheme.{u}} {g : B ⟶ Spec (CommRingCat.of R)} [Smooth g] [IsSeparated g] [QuasiCompact g]
     (LB : RelativeGroupLaw R g) (U : B.Opens)
@@ -678,34 +622,6 @@ end S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_forall_mul_base_mem_of
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-
-universe u
-
-theorem GoodReductionJacobian.RelativeGroupLaw.exists_opens_forall_mul_base_mem_of_forall_specializes_mem
-    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    {B : Scheme.{u}} {g : B ⟶ Spec (CommRingCat.of R)} [Smooth g] [IsSeparated g] [QuasiCompact g]
-    (LB : RelativeGroupLaw R g) (U : B.Opens)
-    (hU : ∀ b : B, (∀ y : B, y ⤳ b → g.base y = g.base b → y = b) → b ∈ U)
-    (S : Finset B) :
-    ∃ Z : B.Opens, (∃ z : B, z ∈ Z ∧ g.base z = IsLocalRing.closedPoint R) ∧
-      ∀ z : B, z ∈ Z → g.base z = IsLocalRing.closedPoint R →
-      ∀ (R' : Type u) [CommRing R'] [IsLocalRing R'] [Algebra R R'] [IsLocalHom (algebraMap R R')]
-        [Module.Finite R R']
-        (γ : Spec (CommRingCat.of R') ⟶ B) (hγ : γ ≫ g = Spec.map (CommRingCat.ofHom (algebraMap R R'))),
-        γ.base (IsLocalRing.closedPoint R') = z →
-      ∀ (K : Type u) [Field K] (x : Spec (CommRingCat.of K) ⟶ B)
-        (t : Spec (CommRingCat.of K) ⟶ Spec (CommRingCat.of R'))
-        (hx : x ≫ g = t ≫ Spec.map (CommRingCat.ofHom (algebraMap R R'))),
-        x.base (IsLocalRing.closedPoint K) ∈ S →
-        (LB.mul (t ≫ Spec.map (CommRingCat.ofHom (algebraMap R R')))
-            (schemeHomOverComp t rfl (⟨γ, hγ⟩ : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R R'))) g))
-            ⟨x, hx⟩).1.base (IsLocalRing.closedPoint K) ∈ U := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_forall_mul_base_mem_of_forall_specializes_mem.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_invariant_isAffineOpen_of_finite_of_finiteLocallyFree_equivalenceRelation
 
 set_option autoImplicit false
@@ -719,353 +635,8 @@ namespace InvariantAffineNeighbourhood
 
 variable {X R : Scheme.{u}} (s t : R ⟶ X)
 
-def cls (w : X) : Set X := {w' | ∃ r : R, s r = w ∧ t r = w'}
-
-section points
-
-variable (hequiv : ∀ T : Scheme.{u},
-  _root_.Equivalence fun x y : T ⟶ X => ∃ φ : T ⟶ R, φ ≫ s = x ∧ φ ≫ t = y)
-include hequiv
-
-theorem mem_cls_self (w : X) : w ∈ cls s t w := by
-  obtain ⟨e, hes, het⟩ := (hequiv X).refl (𝟙 X)
-  refine ⟨e w, ?_, ?_⟩
-  · rw [← Scheme.Hom.comp_apply, hes]; rfl
-  · rw [← Scheme.Hom.comp_apply, het]; rfl
-
-theorem exists_inv (r : R) : ∃ r' : R, s r' = t r ∧ t r' = s r := by
-  obtain ⟨ι, hιs, hιt⟩ := (hequiv R).symm ⟨𝟙 R, Category.id_comp s, Category.id_comp t⟩
-  exact ⟨ι r, by rw [← Scheme.Hom.comp_apply, hιs], by rw [← Scheme.Hom.comp_apply, hιt]⟩
-
-theorem cls_symm {w w' : X} (h : w' ∈ cls s t w) : w ∈ cls s t w' := by
-  obtain ⟨r, rfl, rfl⟩ := h
-  obtain ⟨r', h₁, h₂⟩ := exists_inv s t hequiv r
-  exact ⟨r', h₁, h₂⟩
-
-theorem cls_trans {w w' w'' : X} (h : w' ∈ cls s t w) (h' : w'' ∈ cls s t w') : w'' ∈ cls s t w := by
-  obtain ⟨r₁, rfl, rfl⟩ := h
-  obtain ⟨r₂, h₂, rfl⟩ := h'
-
-  obtain ⟨z, hz₁, hz₂⟩ := Scheme.Pullback.exists_preimage_pullback r₁ r₂ h₂.symm
-  obtain ⟨c, hcs, hct⟩ := (hequiv (pullback t s)).trans
-    (⟨pullback.fst t s, rfl, rfl⟩ : ∃ φ : pullback t s ⟶ R, φ ≫ s = pullback.fst t s ≫ s ∧ φ ≫ t = pullback.fst t s ≫ t)
-    (⟨pullback.snd t s, pullback.condition.symm, rfl⟩ : ∃ φ : pullback t s ⟶ R, φ ≫ s = pullback.fst t s ≫ t ∧ φ ≫ t = pullback.snd t s ≫ t)
-  refine ⟨c z, ?_, ?_⟩
-  · rw [← Scheme.Hom.comp_apply, hcs, Scheme.Hom.comp_apply, hz₁]
-  · rw [← Scheme.Hom.comp_apply, hct, Scheme.Hom.comp_apply, hz₂]
-
-theorem cls_eq_of_mem {w w' : X} (h : w' ∈ cls s t w) : cls s t w' = cls s t w :=
-  Set.ext fun _ => ⟨fun h'' => cls_trans s t hequiv h h'', fun h'' => cls_trans s t hequiv (cls_symm s t hequiv h) h''⟩
-
-end points
-
-section S1
-
-variable [IsFinite t] (U : X.Opens)
-
-def W' : X.Opens :=
-  ⟨(t.base '' ((s ⁻¹ᵁ U ⊓ t ⁻¹ᵁ U : R.Opens) : Set R)ᶜ)ᶜ, by
-    rw [isOpen_compl_iff]
-    exact t.isClosedMap _ (isClosed_compl_iff.mpr (Opens.isOpen _))⟩
-
-theorem mem_W'_iff (w : X) : w ∈ W' s t U ↔ ∀ z : R, t z = w → s z ∈ U ∧ t z ∈ U := by
-  change w ∈ (t.base '' _)ᶜ ↔ _
-  simp only [Set.mem_compl_iff, Set.mem_image, not_exists, not_and, SetLike.mem_coe]
-  constructor
-  · intro h z hz
-    by_contra hc
-    exact h z (fun hm => hc hm) hz
-  · intro h z hz hzw
-    exact hz (h z hzw)
-
-variable (hequiv : ∀ T : Scheme.{u},
-  _root_.Equivalence fun x y : T ⟶ X => ∃ φ : T ⟶ R, φ ≫ s = x ∧ φ ≫ t = y)
-include hequiv
-
-theorem cls_subset_W' {x : X} (hx : cls s t x ⊆ (U : Set X)) : cls s t x ⊆ (W' s t U : Set X) := by
-  intro w' hw'
-  change w' ∈ W' s t U
-  rw [mem_W'_iff]
-  intro z hz
-  refine ⟨hx ?_, hx (hz ▸ hw')⟩
-
-  have : s z ∈ cls s t w' := cls_symm s t hequiv ⟨z, rfl, hz⟩
-  rwa [cls_eq_of_mem s t hequiv hw'] at this
-
-theorem preimage_W'_le : s ⁻¹ᵁ W' s t U ≤ t ⁻¹ᵁ U := by
-  intro r hr
-  change s r ∈ W' s t U at hr
-  rw [mem_W'_iff] at hr
-  obtain ⟨r', h₁, h₂⟩ := exists_inv s t hequiv r
-  have := (hr r' h₂).1
-  rwa [h₁] at this
-
-end S1
-
-section S4
-
-variable (A B : Type u) [CommRing A] [CommRing B] [Algebra A B] [Module.Finite A B] [Module.Projective A B]
-
-theorem exists_norm : ∃ N : B → A, ∀ (b : B) (p : PrimeSpectrum A),
-    N b ∉ p.asIdeal ↔ ∀ q : PrimeSpectrum B, q.comap (algebraMap A B) = p → b ∉ q.asIdeal := by
-  classical
-
-  obtain ⟨n, π, hπ⟩ := Module.Finite.exists_fin' A B
-  obtain ⟨ι, hι⟩ := Module.projective_lifting_property π (LinearMap.id) hπ
-
-  let ψ : B → Module.End A (Fin n → A) := fun b =>
-    ι ∘ₗ LinearMap.mulLeft A b ∘ₗ π + (LinearMap.id - ι ∘ₗ π)
-  refine ⟨fun b => LinearMap.det (ψ b), fun b p => ?_⟩
-
-  let κ := p.asIdeal.ResidueField
-  have hker : ∀ a : A, algebraMap A κ a = 0 ↔ a ∈ p.asIdeal := fun a => by
-    rw [Ideal.algebraMap_residueField_eq_zero]
-
-  have key : ∀ {K : Type u} [CommRing K] [Algebra A K],
-      Function.Bijective ((ψ b).baseChange K) ↔
-        Function.Bijective ((LinearMap.mulLeft A b).baseChange K) := by
-    intro K _ _
-    set πK := π.baseChange K
-    set ιK := ι.baseChange K
-    set mK := (LinearMap.mulLeft A b).baseChange K
-    have hιK : πK ∘ₗ ιK = LinearMap.id := by
-      rw [← LinearMap.baseChange_comp, hι, LinearMap.baseChange_id]
-    have hψK : (ψ b).baseChange K = ιK ∘ₗ mK ∘ₗ πK + (LinearMap.id - ιK ∘ₗ πK) := by
-      simp only [ψ, LinearMap.baseChange_add, LinearMap.baseChange_sub, LinearMap.baseChange_comp,
-        LinearMap.baseChange_id, πK, ιK, mK]
-    rw [hψK]
-    have hιK' : ∀ y, πK (ιK y) = y := fun y => LinearMap.congr_fun hιK y
-    have hιinj : Function.Injective ιK := Function.LeftInverse.injective hιK'
-
-    set Ψ := ιK ∘ₗ mK ∘ₗ πK + (LinearMap.id - ιK ∘ₗ πK) with hΨ
-    have Ψι : ∀ y, Ψ (ιK y) = ιK (mK y) := fun y => by
-      simp [hΨ, hιK']
-    have Ψker : ∀ v, πK v = 0 → Ψ v = v := fun v hv => by
-      simp [hΨ, hv]
-    have πΨ : ∀ v, πK (Ψ v) = mK (πK v) := fun v => by
-      simp [hΨ, hιK', map_sub]
-    constructor
-    · intro hΨb
-      constructor
-      · intro y₁ y₂ h
-        apply hιinj
-        apply hΨb.1
-        rw [Ψι, Ψι, h]
-      · intro y
-        obtain ⟨v, hv⟩ := hΨb.2 (ιK y)
-        refine ⟨πK v, ?_⟩
-        rw [← πΨ, hv, hιK']
-    · intro hm
-      constructor
-      · intro v₁ v₂ h
-        have h1 : mK (πK v₁) = mK (πK v₂) := by rw [← πΨ, ← πΨ, h]
-        have h2 : πK v₁ = πK v₂ := hm.1 h1
-
-        have h3 : Ψ (v₁ - ιK (πK v₁)) = v₁ - ιK (πK v₁) := Ψker _ (by simp [hιK'])
-        have h4 : Ψ (v₂ - ιK (πK v₂)) = v₂ - ιK (πK v₂) := Ψker _ (by simp [hιK'])
-        have h5 : Ψ (v₁ - ιK (πK v₁)) = Ψ (v₂ - ιK (πK v₂)) := by
-          rw [map_sub, map_sub, h, Ψι, Ψι, h2]
-        rw [h3, h4, h2] at h5
-        simpa using h5
-      · intro v
-        obtain ⟨y, hy⟩ := hm.2 (πK v)
-        refine ⟨ιK y + (v - ιK (πK v)), ?_⟩
-        rw [map_add, Ψι, Ψker _ (by simp [hιK']), hy]
-        abel
-
-  have h1 : LinearMap.det (ψ b) ∉ p.asIdeal ↔ Function.Bijective ((ψ b).baseChange κ) := by
-    rw [← hker, ← LinearMap.det_baseChange, ← Module.End.isUnit_iff,
-      LinearMap.isUnit_iff_isUnit_det, isUnit_iff_ne_zero]
-  rw [h1, key]
-
-  have h2 : Function.Bijective ((LinearMap.mulLeft A b).baseChange κ) ↔
-      IsUnit ((1 : κ) ⊗ₜ[A] b : κ ⊗[A] B) := by
-    have hm : ((LinearMap.mulLeft A b).baseChange κ : κ ⊗[A] B → κ ⊗[A] B) =
-        fun z => ((1 : κ) ⊗ₜ[A] b) * z := by
-      funext z
-      induction z using TensorProduct.induction_on with
-      | zero => simp
-      | tmul x y => simp [Algebra.TensorProduct.tmul_mul_tmul]
-      | add z₁ z₂ h₁ h₂ => simp only [map_add, mul_add, h₁, h₂]
-    rw [hm]
-    constructor
-    · intro hb
-      obtain ⟨c, hc⟩ := hb.2 1
-      exact isUnit_iff_exists_inv.mpr ⟨c, hc⟩
-    · intro hu
-      exact ⟨fun z₁ z₂ h => hu.mul_left_cancel h, fun z => ⟨hu.unit⁻¹ * z, by simp [← mul_assoc]⟩⟩
-  rw [h2]
-
-  constructor
-  · intro hu q hq hbq
-    let Q : PrimeSpectrum (p.asIdeal.Fiber B) := PrimeSpectrum.preimageEquivFiber A B p ⟨q, hq⟩
-    have hq' : (PrimeSpectrum.preimageEquivFiber A B p).symm Q = ⟨q, hq⟩ := Equiv.symm_apply_apply _ _
-    have hmem : ((1 : κ) ⊗ₜ[A] b : κ ⊗[A] B) ∈ Q.asIdeal := by
-      have : q = Q.comap Algebra.TensorProduct.includeRight.toRingHom := by
-        have := congrArg Subtype.val hq'
-        simpa using this.symm
-      rw [this] at hbq
-      exact hbq
-    exact Q.isPrime.ne_top (Ideal.eq_top_of_isUnit_mem _ hmem hu)
-  · intro hall
-    by_contra hnu
-    obtain ⟨M, hM, hbM⟩ := exists_max_ideal_of_mem_nonunits (mem_nonunits_iff.mpr hnu)
-    let Q : PrimeSpectrum (p.asIdeal.Fiber B) := ⟨M, hM.isPrime⟩
-    let q := (PrimeSpectrum.preimageEquivFiber A B p).symm Q
-    apply hall q.1 q.2
-    change b ∈ (Q.comap Algebra.TensorProduct.includeRight.toRingHom).asIdeal
-    exact hbM
-
-end S4
-
-theorem exists_basicOpen_of_finite {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
-    (F : Set X) (hF : F.Finite) (V : X.Opens) (hFV : F ⊆ (V : Set X)) (hFU : F ⊆ (U : Set X)) :
-    ∃ f : Γ(X, U), F ⊆ (X.basicOpen f : Set X) ∧ X.basicOpen f ≤ V := by
-  classical
-  by_cases hne : F.Nonempty
-  swap
-  · refine ⟨0, ?_, ?_⟩
-    · rw [Set.not_nonempty_iff_eq_empty.mp hne]; exact Set.empty_subset _
-    · simp
-  obtain ⟨w₀, hw₀⟩ := hne
-  set φ := hU.fromSpec with hφ
-  let C : Set (PrimeSpectrum Γ(X, U)) := φ.base ⁻¹' ((V : Set X)ᶜ)
-  let I : Ideal Γ(X, U) := PrimeSpectrum.vanishingIdeal C
-
-  let P : F → PrimeSpectrum Γ(X, U) := fun w => hU.primeIdealOf ⟨w.1, hFU w.2⟩
-  have hPφ : ∀ w : F, φ (P w) = w.1 := fun w => hU.fromSpec_primeIdealOf ⟨w.1, hFU w.2⟩
-  have hC : IsClosed C := IsClosed.preimage φ.base.hom.continuous V.isOpen.isClosed_compl
-  have hPI : ∀ w : F, ¬ I ≤ (P w).asIdeal := fun w hle => by
-    have hmem : P w ∈ PrimeSpectrum.zeroLocus (I : Set Γ(X, U)) := by
-      rwa [PrimeSpectrum.mem_zeroLocus]
-    have hmem' : P w ∈ C := by
-      rw [PrimeSpectrum.zeroLocus_vanishingIdeal_eq_closure, hC.closure_eq] at hmem
-      exact hmem
-    apply hmem'
-    rw [hPφ w]
-    exact hFV w.2
-  have : Fintype F := hF.fintype
-  have havoid : ¬ ((I : Set Γ(X, U)) ⊆ ⋃ w ∈ (↑(Finset.univ : Finset F) : Set F),
-      ((fun w : F => (P w).asIdeal) w : Set Γ(X, U))) := by
-    rw [Ideal.subset_union_prime (⟨w₀, hw₀⟩ : F) ⟨w₀, hw₀⟩ (fun w _ _ _ => (P w).isPrime)]
-    rintro ⟨w, -, hw⟩
-    exact hPI w hw
-  rw [Set.not_subset] at havoid
-  obtain ⟨g, hgI, hg⟩ := havoid
-  have hg' : ∀ w : F, g ∉ (P w).asIdeal := fun w h => hg (Set.mem_biUnion (Finset.mem_coe.mpr (Finset.mem_univ w)) h)
-  refine ⟨g, ?_, ?_⟩
-  · intro w hw
-    have h1 : P ⟨w, hw⟩ ∈ (PrimeSpectrum.basicOpen g : Set _) :=
-      (PrimeSpectrum.mem_basicOpen g (P ⟨w, hw⟩)).mpr (hg' ⟨w, hw⟩)
-    have h2 : P ⟨w, hw⟩ ∈ hU.fromSpec ⁻¹ᵁ X.basicOpen g := by
-      rw [hU.fromSpec_preimage_basicOpen]; exact h1
-    have h3 : φ (P ⟨w, hw⟩) ∈ X.basicOpen g := h2
-    rw [hPφ ⟨w, hw⟩] at h3
-    exact h3
-  · intro w hw
-    have hwU : w ∈ U := X.basicOpen_le g hw
-    by_contra hwV
-    let p := hU.primeIdealOf ⟨w, hwU⟩
-    have hp : φ p = w := hU.fromSpec_primeIdealOf ⟨w, hwU⟩
-    have hpC : p ∈ C := by
-      change φ.base p ∈ (V : Set X)ᶜ
-      rw [Set.mem_compl_iff]; exact fun h => hwV (hp ▸ h)
-    have hgp : g ∈ p.asIdeal := (PrimeSpectrum.subset_zeroLocus_vanishingIdeal C hpC) hgI
-    have hpg : p ∈ hU.fromSpec ⁻¹ᵁ X.basicOpen g := by
-      change φ p ∈ X.basicOpen g
-      rw [hp]; exact hw
-    rw [hU.fromSpec_preimage_basicOpen] at hpg
-    exact (PrimeSpectrum.mem_basicOpen g p).mp hpg hgp
-
-section core
-
-variable {X R : Scheme.{u}} (s t : R ⟶ X) [IsFinite s] [Flat s] [LocallyOfFinitePresentation s]
-
-theorem mem_basicOpen_iff_notMem {U : X.Opens} (hU : IsAffineOpen U) (g : Γ(X, U)) {w : X}
-    (hw : w ∈ U) : w ∈ X.basicOpen g ↔ g ∉ (hU.primeIdealOf ⟨w, hw⟩).asIdeal := by
-  rw [← PrimeSpectrum.mem_basicOpen]
-  have key : hU.primeIdealOf ⟨w, hw⟩ ∈ hU.fromSpec ⁻¹ᵁ X.basicOpen g ↔ w ∈ X.basicOpen g := by
-    change hU.fromSpec (hU.primeIdealOf ⟨w, hw⟩) ∈ X.basicOpen g ↔ _
-    rw [hU.fromSpec_primeIdealOf]
-  rw [← key, hU.fromSpec_preimage_basicOpen]
-  rfl
-
-theorem fromSpec_mem {U : X.Opens} (hU : IsAffineOpen U) (p : PrimeSpectrum Γ(X, U)) :
-    hU.fromSpec p ∈ U := by
-  rw [← SetLike.mem_coe, ← hU.range_fromSpec]
-  exact ⟨p, rfl⟩
-
-theorem primeIdealOf_fromSpec {U : X.Opens} (hU : IsAffineOpen U) (p : PrimeSpectrum Γ(X, U)) :
-    hU.primeIdealOf ⟨hU.fromSpec p, fromSpec_mem hU p⟩ = p := by
-  apply hU.fromSpec.injective
-  rw [hU.fromSpec_primeIdealOf]
-
-theorem exists_basicOpen_forall {U : X.Opens} (f : Γ(X, U)) (hD : IsAffineOpen (X.basicOpen f))
-    (hVU : s ⁻¹ᵁ X.basicOpen f ≤ t ⁻¹ᵁ U) :
-    ∃ g : Γ(X, X.basicOpen f), ∀ w : X, w ∈ X.basicOpen f →
-      (w ∈ X.basicOpen g ↔ ∀ r : R, s r = w → t r ∈ X.basicOpen f) := by
-  set D := X.basicOpen f with hDdef
-  have hV : IsAffineOpen (s ⁻¹ᵁ D) := hD.preimage s
-
-  let inst : Algebra Γ(X, D) Γ(R, s ⁻¹ᵁ D) := (s.app D).hom.toAlgebra
-  have : Module.Finite Γ(X, D) Γ(R, s ⁻¹ᵁ D) := IsFinite.finite_app s D hD
-  have hflat : (s.app D).hom.Flat := by
-    rw [Scheme.Hom.app_eq_appLE]
-    exact HasRingHomProperty.appLE (P := @Flat) s inferInstance ⟨D, hD⟩ ⟨_, hV⟩ le_rfl
-  have hfp : (s.app D).hom.FinitePresentation := by
-    rw [Scheme.Hom.app_eq_appLE]
-    exact HasRingHomProperty.appLE (P := @LocallyOfFinitePresentation) s inferInstance ⟨D, hD⟩
-      ⟨_, hV⟩ le_rfl
-  have : Module.Flat Γ(X, D) Γ(R, s ⁻¹ᵁ D) := hflat
-  have : Algebra.FinitePresentation Γ(X, D) Γ(R, s ⁻¹ᵁ D) := hfp
-  have : Module.FinitePresentation Γ(X, D) Γ(R, s ⁻¹ᵁ D) :=
-    Module.FinitePresentation.of_finite_of_finitePresentation _ _
-  have : Module.Projective Γ(X, D) Γ(R, s ⁻¹ᵁ D) := Module.Flat.projective_of_finitePresentation
-  obtain ⟨N, hN⟩ := exists_norm Γ(X, D) Γ(R, s ⁻¹ᵁ D)
-
-  let b : Γ(R, s ⁻¹ᵁ D) := R.presheaf.map (homOfLE hVU).op (t.app U f)
-  refine ⟨N b, fun w hw => ?_⟩
-  rw [mem_basicOpen_iff_notMem hD (N b) hw, hN]
-
-  have hb : ∀ (r : R) (hr : r ∈ s ⁻¹ᵁ D), b ∉ (hV.primeIdealOf ⟨r, hr⟩).asIdeal ↔ t r ∈ D :=
-    fun r hr => by
-      rw [← mem_basicOpen_iff_notMem hV b hr]
-      change r ∈ R.basicOpen (R.presheaf.map (homOfLE hVU).op (t.app U f)) ↔ _
-      rw [Scheme.basicOpen_res, ← Scheme.preimage_basicOpen]
-      change r ∈ (s ⁻¹ᵁ D) ⊓ t ⁻¹ᵁ D ↔ t r ∈ D
-      simp only [Opens.mem_inf]
-      exact ⟨fun h => h.2, fun h => ⟨hr, h⟩⟩
-
-  have hcomap : ∀ (r : R) (hr : r ∈ s ⁻¹ᵁ D),
-      (hV.primeIdealOf ⟨r, hr⟩).comap (algebraMap Γ(X, D) Γ(R, s ⁻¹ᵁ D)) =
-        hD.primeIdealOf ⟨s r, hr⟩ := fun r hr => by
-    have := IsAffineOpen.comap_primeIdealOf_appLE (f := s) D hD (s ⁻¹ᵁ D) hV le_rfl hr
-    rw [← Scheme.Hom.app_eq_appLE] at this
-    exact this
-  constructor
-  · intro hall r hsr
-    have hr : r ∈ s ⁻¹ᵁ D := by change s r ∈ D; rw [hsr]; exact hw
-    refine (hb r hr).mp (hall _ ?_)
-    rw [hcomap]
-    congr 1
-    exact Subtype.ext hsr
-  · intro hall 𝔮 h𝔮
-
-    let r : R := hV.fromSpec 𝔮
-    have hr : r ∈ s ⁻¹ᵁ D := fromSpec_mem hV 𝔮
-    have h𝔮r : hV.primeIdealOf ⟨r, hr⟩ = 𝔮 := primeIdealOf_fromSpec hV 𝔮
-    have hsr : s r = w := by
-      have h1 := hcomap r hr
-      rw [h𝔮r, h𝔮] at h1
-      have h2 := congrArg hD.fromSpec h1
-      rw [hD.fromSpec_primeIdealOf, hD.fromSpec_primeIdealOf] at h2
-      exact h2.symm
-    rw [← h𝔮r]
-    exact (hb r hr).mpr (hall r hsr)
-
-end core
-
-theorem main_finite [IsFinite s] [Flat s] [LocallyOfFinitePresentation s]
+open FermatProofs.S_AlgebraicGeometry_Scheme_exists_invariant_isAffineOpen_of_finiteLocallyFree_equivalenceRelation.SaturatedAffineNeighbourhood (W' cls cls_eq_of_mem cls_subset_W' exists_basicOpen_forall exists_basicOpen_of_finite mem_cls_self preimage_W'_le)
+theorem _root_.AlgebraicGeometry.Scheme.exists_invariant_isAffineOpen_of_finite_of_finiteLocallyFree_equivalenceRelation [IsFinite s] [Flat s] [LocallyOfFinitePresentation s]
     [IsFinite t] [Flat t] [LocallyOfFinitePresentation t]
     (hequiv : ∀ T : Scheme.{u},
       _root_.Equivalence fun x y : T ⟶ X => ∃ φ : T ⟶ R, φ ≫ s = x ∧ φ ≫ t = y)
@@ -1127,36 +698,8 @@ theorem main_finite [IsFinite s] [Flat s] [LocallyOfFinitePresentation s]
 
 end InvariantAffineNeighbourhood
 
-theorem solution
-    {X R : Scheme.{u}} (s t : R ⟶ X)
-    [IsFinite s] [Flat s] [LocallyOfFinitePresentation s]
-    [IsFinite t] [Flat t] [LocallyOfFinitePresentation t]
-    (hequiv : ∀ T : Scheme.{u},
-      _root_.Equivalence fun x y : T ⟶ X => ∃ φ : T ⟶ R, φ ≫ s = x ∧ φ ≫ t = y)
-    {S : Set X} (hS : S.Finite) {U : X.Opens} (hU : IsAffineOpen U)
-    (hSU : ∀ x ∈ S, ∀ r : R, s r = x → t r ∈ U) :
-    ∃ W : X.Opens, IsAffineOpen W ∧ S ⊆ (W : Set X) ∧ W ≤ U ∧ s ⁻¹ᵁ W = t ⁻¹ᵁ W :=
-  InvariantAffineNeighbourhood.main_finite s t hequiv hS hU hSU
 end S_AlgebraicGeometry_Scheme_exists_invariant_isAffineOpen_of_finite_of_finiteLocallyFree_equivalenceRelation
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-
-universe u
-
-theorem AlgebraicGeometry.Scheme.exists_invariant_isAffineOpen_of_finite_of_finiteLocallyFree_equivalenceRelation
-    {X R : Scheme.{u}} (s t : R ⟶ X)
-    [IsFinite s] [Flat s] [LocallyOfFinitePresentation s]
-    [IsFinite t] [Flat t] [LocallyOfFinitePresentation t]
-    (hequiv : ∀ T : Scheme.{u},
-      _root_.Equivalence fun x y : T ⟶ X => ∃ φ : T ⟶ R, φ ≫ s = x ∧ φ ≫ t = y)
-    {S : Set X} (hS : S.Finite) {U : X.Opens} (hU : IsAffineOpen U)
-    (hSU : ∀ x ∈ S, ∀ r : R, s r = x → t r ∈ U) :
-    ∃ W : X.Opens, IsAffineOpen W ∧ S ⊆ (W : Set X) ∧ W ≤ U ∧ s ⁻¹ᵁ W = t ⁻¹ᵁ W := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_exists_invariant_isAffineOpen_of_finite_of_finiteLocallyFree_equivalenceRelation.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_isAffineOpen_preimage_eq_of_invariant
@@ -1276,7 +819,7 @@ end AlgebraicGeometry.Scheme
 
 p2m_open "AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Scheme_exists_isAffineOpen_preimage_eq_of_invariant.AlgebraicGeometry AlgebraicGeometry.Scheme FermatProofs.S_AlgebraicGeometry_Scheme_exists_isAffineOpen_preimage_eq_of_invariant.AlgebraicGeometry.Scheme FermatProofs.S_AlgebraicGeometry_Scheme_exists_isAffineOpen_preimage_eq_of_invariant.AlgebraicGeometry.Scheme.InvariantAffineImage"
 
-theorem solution {X R Y : Scheme.{u}} (s t : R ⟶ X)
+theorem _root_.AlgebraicGeometry.Scheme.exists_isAffineOpen_preimage_eq_of_invariant {X R Y : Scheme.{u}} (s t : R ⟶ X)
     [IsFinite s] [Flat s] [LocallyOfFinitePresentation s]
     [IsFinite t] [Flat t] [LocallyOfFinitePresentation t]
     (hmono : ∀ {T : Scheme.{u}} (a b : T ⟶ R), a ≫ s = b ≫ s → a ≫ t = b ≫ t → a = b)
@@ -1337,26 +880,6 @@ end S_AlgebraicGeometry_Scheme_exists_isAffineOpen_preimage_eq_of_invariant
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-
-universe u
-
-theorem AlgebraicGeometry.Scheme.exists_isAffineOpen_preimage_eq_of_invariant
-    {X R Y : Scheme.{u}} (s t : R ⟶ X)
-    [IsFinite s] [Flat s] [LocallyOfFinitePresentation s]
-    [IsFinite t] [Flat t] [LocallyOfFinitePresentation t]
-    (hmono : ∀ {T : Scheme.{u}} (a b : T ⟶ R), a ≫ s = b ≫ s → a ≫ t = b ≫ t → a = b)
-    (hequiv : ∀ T : Scheme.{u},
-      _root_.Equivalence fun x y : T ⟶ X => ∃ φ : T ⟶ R, φ ≫ s = x ∧ φ ≫ t = y)
-    (p : X ⟶ Y) (w : s ≫ p = t ≫ p)
-    [IsFinite p] [Flat p] [LocallyOfFinitePresentation p] [Surjective p]
-    (hR : IsPullback s t p p) (W : X.Opens) (hW : IsAffineOpen W) (hinv : s ⁻¹ᵁ W = t ⁻¹ᵁ W) :
-    ∃ V : Y.Opens, IsAffineOpen V ∧ p ⁻¹ᵁ V = W := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_exists_isAffineOpen_preimage_eq_of_invariant.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_forall_preimage_mem_of_isFinite_of_flat_of_surjective
 
 set_option autoImplicit false
@@ -1396,7 +919,7 @@ theorem hequiv (T : Scheme.{u}) :
 end FiniteFlatAffineDescent
 
 open FiniteFlatAffineDescent in
-theorem solution
+theorem _root_.AlgebraicGeometry.exists_isAffineOpen_forall_mem_of_forall_preimage_mem_of_isFinite_of_flat_of_surjective
     {X Y : Scheme.{u}} (p : X ⟶ Y) [IsFinite p] [Flat p] [LocallyOfFinitePresentation p] [Surjective p]
     (S : Finset Y) (W : X.Opens) (hW : IsAffineOpen W) (hSW : ∀ x : X, p.base x ∈ S → x ∈ W) :
     ∃ V : Y.Opens, IsAffineOpen V ∧ ∀ y ∈ S, y ∈ V := by
@@ -1429,19 +952,6 @@ end S_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_forall_preimage_mem_of
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-
-universe u
-
-theorem AlgebraicGeometry.exists_isAffineOpen_forall_mem_of_forall_preimage_mem_of_isFinite_of_flat_of_surjective
-    {X Y : Scheme.{u}} (p : X ⟶ Y) [IsFinite p] [Flat p] [LocallyOfFinitePresentation p] [Surjective p]
-    (S : Finset Y) (W : X.Opens) (hW : IsAffineOpen W) (hSW : ∀ x : X, p.base x ∈ S → x ∈ W) :
-    ∃ V : Y.Opens, IsAffineOpen V ∧ ∀ y ∈ S, y ∈ V := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_forall_preimage_mem_of_isFinite_of_flat_of_surjective.solution
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_isAffineOpen_forall_mem_of_forall_mul_mem
 
 set_option autoImplicit false
@@ -1462,22 +972,9 @@ theorem mul_coe_congr {T : Scheme.{u}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of R
   obtain rfl : Q₁ = Q₂ := Subtype.ext hQ
   rfl
 
-theorem inv_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R))
-    (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t g) :
-    schemeHomOverComp ψ hψ (LB.inv t x) = LB.inv t' (schemeHomOverComp ψ hψ x) := by
-  have h : LB.mul t' (schemeHomOverComp ψ hψ (LB.inv t x)) (schemeHomOverComp ψ hψ x) = LB.one t' := by
-    rw [← LB.mul_natural, LB.inv_mul_cancel, LB.one_natural]
-  calc schemeHomOverComp ψ hψ (LB.inv t x)
-      = LB.mul t' (schemeHomOverComp ψ hψ (LB.inv t x)) (LB.one t') := (LB.mul_one t' _).symm
-    _ = LB.mul t' (schemeHomOverComp ψ hψ (LB.inv t x))
-          (LB.mul t' (schemeHomOverComp ψ hψ x) (LB.inv t' (schemeHomOverComp ψ hψ x))) := by
-        rw [LB.mul_inv_cancel]
-    _ = LB.mul t' (LB.one t') (LB.inv t' (schemeHomOverComp ψ hψ x)) := by rw [← LB.mul_assoc, h]
-    _ = LB.inv t' (schemeHomOverComp ψ hψ x) := LB.one_mul t' _
-
 end TranslateCoverAux
 
-theorem solution
+theorem _root_.GoodReductionJacobian.RelativeGroupLaw.exists_isAffineOpen_forall_mem_of_forall_mul_mem
     {R : Type u} [CommRing R] {B : Scheme.{u}} {g : B ⟶ Spec (CommRingCat.of R)} (LB : RelativeGroupLaw R g)
     {T : Scheme.{u}} (t₁ : T ⟶ Spec (CommRingCat.of R))
     [IsFinite t₁] [Flat t₁] [LocallyOfFinitePresentation t₁] [Surjective t₁]
@@ -1523,7 +1020,7 @@ theorem solution
       have := congrArg Subtype.val
         (LB.mul_natural (p ≫ g) (p ≫ g) lam hlam (LB.inv (p ≫ g) γq) P₀)
       rw [schemeHomOverComp_coe] at this
-      rw [this, TranslateCoverAux.inv_natural LB, comp_γq lam hlam lam_snd]
+      rw [this, FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_smoothOfRelativeDimension_of_smooth_of_isLocalRing.SmoothDimOverLocalRing.inv_natural LB, comp_γq lam hlam lam_snd]
       have hP : schemeHomOverComp lam hlam P₀ = LB.mul (p ≫ g) γq P₀ := Subtype.ext lam_fst
       rw [hP, ← LB.mul_assoc, LB.inv_mul_cancel, LB.one_mul]
     · rw [Category.assoc, Category.id_comp]
@@ -1575,24 +1072,6 @@ end S_GoodReductionJacobian_RelativeGroupLaw_exists_isAffineOpen_forall_mem_of_f
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry~exists_isAffineOpen_forall_mem_of_forall_preimage_mem_of_isFinite_of_flat_of_surjective NeronModelInfra GoodReductionJacobian"
-
-universe u
-
-theorem GoodReductionJacobian.RelativeGroupLaw.exists_isAffineOpen_forall_mem_of_forall_mul_mem
-    {R : Type u} [CommRing R] {B : Scheme.{u}} {g : B ⟶ Spec (CommRingCat.of R)} (LB : RelativeGroupLaw R g)
-    {T : Scheme.{u}} (t₁ : T ⟶ Spec (CommRingCat.of R))
-    [IsFinite t₁] [Flat t₁] [LocallyOfFinitePresentation t₁] [Surjective t₁]
-    (γ : SchemeHomOver t₁ g) (U : B.Opens) (hU : IsAffineOpen U) (S : Finset B)
-    (hS : ∀ (K : Type u) [Field K] (x : Spec (CommRingCat.of K) ⟶ B) (t : Spec (CommRingCat.of K) ⟶ T)
-      (hx : x ≫ g = t ≫ t₁), x.base (IsLocalRing.closedPoint K) ∈ S →
-      (LB.mul (t ≫ t₁) (schemeHomOverComp t rfl γ) ⟨x, hx⟩).1.base (IsLocalRing.closedPoint K) ∈ U) :
-    ∃ V : B.Opens, IsAffineOpen V ∧ ∀ b ∈ S, b ∈ V := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_isAffineOpen_forall_mem_of_forall_mul_mem.solution
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_isAffineOpen_forall_mem_of_isAffineOpen_of_forall_specializes_of_henselianLocalRing
 
 set_option autoImplicit false
@@ -1601,7 +1080,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra Good
 
 universe u
 
-theorem solution
+theorem _root_.GoodReductionJacobian.RelativeGroupLaw.exists_isAffineOpen_forall_mem_of_isAffineOpen_of_forall_specializes_of_henselianLocalRing
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [HenselianLocalRing R]
     {B : Scheme.{u}} {g : B ⟶ Spec (CommRingCat.of R)} [Smooth g] [IsSeparated g] [QuasiCompact g]
     (LB : RelativeGroupLaw R g) (U : B.Opens) (hU₁ : IsAffineOpen U)
@@ -1643,20 +1122,4 @@ theorem solution
     (⟨a, ha⟩ : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R R'))) g) U hU₁ S hS
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_isAffineOpen_forall_mem_of_isAffineOpen_of_forall_specializes_of_henselianLocalRing
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-
-universe u
-
-theorem GoodReductionJacobian.RelativeGroupLaw.exists_isAffineOpen_forall_mem_of_isAffineOpen_of_forall_specializes_of_henselianLocalRing
-    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [HenselianLocalRing R]
-    {B : Scheme.{u}} {g : B ⟶ Spec (CommRingCat.of R)} [Smooth g] [IsSeparated g] [QuasiCompact g]
-    (LB : RelativeGroupLaw R g) (U : B.Opens) (hU₁ : IsAffineOpen U)
-    (hU₂ : ∀ b : B, (∀ y : B, y ⤳ b → g.base y = g.base b → y = b) → b ∈ U)
-    (S : Finset B) :
-    ∃ V : B.Opens, IsAffineOpen V ∧ ∀ b ∈ S, b ∈ V := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_isAffineOpen_forall_mem_of_isAffineOpen_of_forall_specializes_of_henselianLocalRing.solution
 end

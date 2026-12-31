@@ -88,7 +88,7 @@ end PlaceInfty
 
 variable {K}
 
-private theorem eq_ofHeightOneSpectrum_or_eq_placeInfty' [DecidableEq (RatFunc K)]
+theorem eq_ofHeightOneSpectrum_or_eq_placeInfty' [DecidableEq (RatFunc K)]
     (v : Place K (RatFunc K)) :
     (∃ w : HeightOneSpectrum K[X], v = Place.ofHeightOneSpectrum w) ∨ v = placeInfty' K := by
   have := v.adicValuation_isRankOneDiscrete'

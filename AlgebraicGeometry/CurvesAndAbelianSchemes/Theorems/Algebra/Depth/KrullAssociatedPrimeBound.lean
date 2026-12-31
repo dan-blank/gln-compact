@@ -1025,7 +1025,7 @@ section PrimeTorsion
 
 variable {R : Type*} [CommRing R]
 
-private def pTorsion (p : Ideal R) (M : Type*) [AddCommGroup M] [Module R M] :
+def pTorsion (p : Ideal R) (M : Type*) [AddCommGroup M] [Module R M] :
     Submodule R M where
   carrier := {m : M | ∀ a ∈ p, a • m = 0}
   zero_mem' := fun a _ => smul_zero a
@@ -1133,7 +1133,7 @@ universe u v
 
 variable {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
 
-private lemma depth_le_ringKrullDim_quotient_aux (n : ℕ) :
+lemma depth_le_ringKrullDim_quotient_aux (n : ℕ) :
     ∀ (M : Type v) [AddCommGroup M] [Module R M] [Module.Finite R M] (p : Ideal R),
       IsAssociatedPrime p M → (n : ℕ∞) ≤ Module.depth R M →
       ((n : ℕ) : WithBot ℕ∞) ≤ ringKrullDim (R ⧸ p) := by

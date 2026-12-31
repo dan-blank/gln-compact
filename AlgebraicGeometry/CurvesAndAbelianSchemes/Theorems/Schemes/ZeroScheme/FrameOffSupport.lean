@@ -2,6 +2,7 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.Se
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.LocalGenerator
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.CoefficientIdeal
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.GenericPointNotInSupportMonoidal
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_isFrameOn_app_of_disjoint_support_zeroSchemeIdeal
 
@@ -98,6 +99,7 @@ lemma map_σ_eq (W : (U : Scheme.{u}).Opens) :
 
 end local_computation
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_genericPoint_notMem_support_zeroSchemeIdeal_monoidalV2.AlgebraicGeometry (Scheme.Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq)
 theorem main {M : X.Modules} (hM : IsInvertible M) (s : 𝟙_ X.Modules ⟶ M)
     (V : X.Opens) (hV : Disjoint (V : Set X) (zeroSchemeIdeal s).support) :
     IsFrameOn (s.app ⊤ (toUnitSection ⊤ 1)) V := by
@@ -109,7 +111,7 @@ theorem main {M : X.Modules} (hM : IsInvertible M) (s : 𝟙_ X.Modules ⟶ M)
   have hx : x ∉ ((zeroSchemeIdeal s).support : Set X) := Set.disjoint_left.mp hV (hWV hxW)
 
   obtain ⟨U, hxU, -, ⟨τ⟩⟩ := hM.exists_restrict_iso (V := ⊤) (x := x) trivial
-  have hloc := ((hM.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq s).2 U τ).1
+  have hloc := ((Scheme.Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq hM s).2 U τ).1
 
   have hxc : x ∈ X.basicOpen (coeff s U.1 τ.hom) := by
     have h1 : x ∉ X.zeroLocus (((zeroSchemeIdeal s).ideal U : Ideal Γ(X, U.1)) : Set Γ(X, U.1)) :=

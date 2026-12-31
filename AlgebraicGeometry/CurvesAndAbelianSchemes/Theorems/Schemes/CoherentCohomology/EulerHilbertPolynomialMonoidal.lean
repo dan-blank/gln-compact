@@ -82,7 +82,7 @@ theorem algebraicIndependent_cons {B C : Type*} [CommRing B] [IsDomain B] [CommR
   rw [heq]
   exact hopt.comp _ (finSuccEquiv r).injective
 
-private theorem _root_.TensorPowH0LowerBound.step {A : Type*} [CommRing A] [Algebra k A] (p q : Ideal A) [p.IsPrime] [q.IsPrime] (hpq : p < q)
+theorem _root_.TensorPowH0LowerBound.step {A : Type*} [CommRing A] [Algebra k A] (p q : Ideal A) [p.IsPrime] [q.IsPrime] (hpq : p < q)
     {r : ℕ} (y : Fin r → A) (hy : AlgebraicIndependent k (Ideal.Quotient.mkₐ k q ∘ y)) :
     ∃ y' : Fin (r + 1) → A, AlgebraicIndependent k (Ideal.Quotient.mkₐ k p ∘ y') := by
   obtain ⟨a, haq, hap⟩ := Set.exists_of_ssubset hpq

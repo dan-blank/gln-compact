@@ -15,229 +15,13 @@ section GeneralRegrouping
 variable {K : Type*} [NontriviallyNormedField K] [CompleteSpace K]
 variable {h : ℕ → K} {C : ℝ} {r : K}
 
-private def pairTerm_A0 (h : ℕ → K) (r : K) (c : ℕ+ × ℕ+) : K :=
-  h (c.2 : ℕ) * r ^ ((c.1 : ℕ) * (c.2 : ℕ))
-
-private def sigmaTerm'_A0 (h : ℕ → K) (r : K)
-    (x : (n : ℕ+) × {p // p ∈ (n : ℕ).divisorsAntidiagonal}) : K :=
-  h x.2.1.2 * r ^ (x.2.1.1 * x.2.1.2)
-
-private theorem norm_le_of_le_geometric_A0 (hC1 : 1 ≤ C)
-    (hh : ∀ m : ℕ, 0 < m → ‖h m‖ ≤ C ^ m)
-    {n : ℕ} {p : ℕ × ℕ} (hp : p ∈ n.divisorsAntidiagonal) :
-    ‖h p.2 * r ^ (p.1 * p.2)‖ ≤ C ^ n * ‖r‖ ^ n := by
-  have hC0 : (0 : ℝ) ≤ C := zero_le_one.trans hC1
-  obtain ⟨hmul, hn0⟩ := Nat.mem_divisorsAntidiagonal.mp hp
-  have hyp466 : p.2 ∈ n.divisors := Nat.snd_mem_divisors_of_mem_antidiagonal hp
-  have hyp467 : 0 < p.2 := Nat.pos_of_mem_divisors hyp466
-  have hp2le : p.2 ≤ n :=
-    Nat.le_of_dvd (Nat.pos_of_ne_zero hn0) (Nat.dvd_of_mem_divisors hyp466)
-  rw [norm_mul, norm_pow, hmul]
-  exact mul_le_mul ((hh p.2 hyp467).trans (pow_le_pow_right₀ hC1 hp2le)) le_rfl
-    (pow_nonneg (norm_nonneg r) n) (pow_nonneg hC0 n)
-
-private theorem summable_sigmaTerm'_A0 (hC1 : 1 ≤ C)
-    (hh : ∀ m : ℕ, 0 < m → ‖h m‖ ≤ C ^ m) (hrC : ‖r‖ * C < 1) :
-    Summable (sigmaTerm'_A0 h r) := by
-  have hC0 : (0 : ℝ) ≤ C := zero_le_one.trans hC1
-  have hs0 : (0 : ℝ) ≤ C * ‖r‖ := mul_nonneg hC0 (norm_nonneg r)
-  have hs1 : C * ‖r‖ < 1 := by rwa [mul_comm] at hrC
-
-  have hgeom : Summable fun n : ℕ => (n : ℝ) * (C * ‖r‖) ^ n := by
-    have habs : ‖(C * ‖r‖ : ℝ)‖ < 1 := by rwa [Real.norm_eq_abs, abs_of_nonneg hs0]
-    have := summable_pow_mul_geometric_of_norm_lt_one 1 habs
-    simpa using this
-  have hgeomP : Summable fun n : ℕ+ => ((n : ℕ) : ℝ) * (C * ‖r‖) ^ (n : ℕ) :=
-    hgeom.comp_injective PNat.coe_injective
-  apply Summable.of_norm
-  rw [summable_sigma_of_nonneg (fun a => norm_nonneg _)]
-  refine ⟨fun n => (hasSum_fintype _).summable, ?_⟩
-  refine Summable.of_nonneg_of_le (fun n => tsum_nonneg fun x => norm_nonneg _)
-    (fun n => ?_) hgeomP
-  rw [tsum_fintype]
-  calc ∑ x : {p // p ∈ ((n : ℕ)).divisorsAntidiagonal}, ‖sigmaTerm'_A0 h r ⟨n, x⟩‖
-      = ∑ p ∈ ((n : ℕ)).divisorsAntidiagonal, ‖h p.2 * r ^ (p.1 * p.2)‖ := by
-        rw [Finset.univ_eq_attach]
-        exact Finset.sum_attach ((n : ℕ)).divisorsAntidiagonal fun p => ‖h p.2 * r ^ (p.1 * p.2)‖
-    _ ≤ ∑ _p ∈ ((n : ℕ)).divisorsAntidiagonal, C ^ (n : ℕ) * ‖r‖ ^ (n : ℕ) :=
-        Finset.sum_le_sum fun p hp => norm_le_of_le_geometric_A0 hC1 hh hp
-    _ = ∑ _d ∈ ((n : ℕ)).divisors, C ^ (n : ℕ) * ‖r‖ ^ (n : ℕ) := by
-        rw [Nat.sum_divisorsAntidiagonal' (f := fun _ _ => C ^ (n : ℕ) * ‖r‖ ^ (n : ℕ))]
-    _ = (((n : ℕ)).divisors.card : ℝ) * (C ^ (n : ℕ) * ‖r‖ ^ (n : ℕ)) := by
-        rw [Finset.sum_const, nsmul_eq_mul]
-    _ ≤ ((n : ℕ) : ℝ) * (C ^ (n : ℕ) * ‖r‖ ^ (n : ℕ)) := by
-        refine mul_le_mul_of_nonneg_right ?_
-          (mul_nonneg (pow_nonneg hC0 _) (pow_nonneg (norm_nonneg r) _))
-        exact_mod_cast Nat.card_divisors_le_self (n : ℕ)
-    _ = ((n : ℕ) : ℝ) * (C * ‖r‖) ^ (n : ℕ) := by rw [mul_pow]
-
+open FermatProofs.S_TateCurve_tsum_succ_prod_eq_tsum_divisors.TateCurve (pairTerm)
 private theorem summable_pairTerm_A0 (hC1 : 1 ≤ C)
     (hh : ∀ m : ℕ, 0 < m → ‖h m‖ ≤ C ^ m) (hrC : ‖r‖ * C < 1) :
-    Summable (pairTerm_A0 h r) := by
-  have hcomp : Summable (pairTerm_A0 h r ∘ ⇑sigmaAntidiagonalEquivProd) := by
-    have hfun : pairTerm_A0 h r ∘ ⇑sigmaAntidiagonalEquivProd = sigmaTerm'_A0 h r := by
-      funext x
-      obtain ⟨n, ⟨⟨a, b⟩, hab⟩⟩ := x
-      rfl
-    rw [hfun]
-    exact summable_sigmaTerm'_A0 hC1 hh hrC
-  exact (Equiv.summable_iff sigmaAntidiagonalEquivProd).mp hcomp
-
-private theorem tsum_pairTerm_eq_tsum_divisors_A0 (hC1 : 1 ≤ C)
-    (hh : ∀ m : ℕ, 0 < m → ‖h m‖ ≤ C ^ m) (hrC : ‖r‖ * C < 1) :
-    ∑' c : ℕ+ × ℕ+, pairTerm_A0 h r c
-      = ∑' n : ℕ+, (∑ d ∈ (n : ℕ).divisors, h d) * r ^ (n : ℕ) := by
-  have haux := summable_sigmaTerm'_A0 (r := r) hC1 hh hrC
-
-  have htrans : ∑' c : ℕ+ × ℕ+, pairTerm_A0 h r c
-      = ∑' x : (n : ℕ+) × {p // p ∈ (n : ℕ).divisorsAntidiagonal}, sigmaTerm'_A0 h r x := by
-    rw [← Equiv.tsum_eq sigmaAntidiagonalEquivProd (pairTerm_A0 h r)]
-    refine tsum_congr fun x => ?_
-    obtain ⟨n, ⟨⟨a, b⟩, hab⟩⟩ := x
-    rfl
-  rw [htrans, Summable.tsum_sigma haux]
-  refine tsum_congr fun n => ?_
-
-  rw [tsum_fintype]
-  calc ∑ x : {p // p ∈ ((n : ℕ)).divisorsAntidiagonal}, sigmaTerm'_A0 h r ⟨n, x⟩
-      = ∑ p ∈ ((n : ℕ)).divisorsAntidiagonal, h p.2 * r ^ (p.1 * p.2) := by
-        rw [Finset.univ_eq_attach]
-        exact Finset.sum_attach ((n : ℕ)).divisorsAntidiagonal fun p => h p.2 * r ^ (p.1 * p.2)
-    _ = ∑ p ∈ ((n : ℕ)).divisorsAntidiagonal, h p.2 * r ^ (n : ℕ) := by
-        refine Finset.sum_congr rfl fun p hp => ?_
-        rw [(Nat.mem_divisorsAntidiagonal.mp hp).1]
-    _ = (∑ p ∈ ((n : ℕ)).divisorsAntidiagonal, h p.2) * r ^ (n : ℕ) := by
-        rw [Finset.sum_mul]
-    _ = (∑ d ∈ ((n : ℕ)).divisors, h d) * r ^ (n : ℕ) := by
-        rw [Nat.sum_divisorsAntidiagonal' (f := fun _ d => h d)]
-
-private def succEquivPNat_A0 : ℕ ≃ ℕ+ where
-  toFun n := n.succPNat
-  invFun n := n.natPred
-  left_inv n := Nat.natPred_succPNat n
-  right_inv n := PNat.succPNat_natPred n
-
-theorem tsum_succ_prod_eq_tsum_divisors (hC1 : 1 ≤ C)
-    (hh : ∀ m : ℕ, 0 < m → ‖h m‖ ≤ C ^ m) (hrC : ‖r‖ * C < 1) :
-    ∑' p : ℕ × ℕ, h (p.2 + 1) * r ^ ((p.1 + 1) * (p.2 + 1))
-      = ∑' N : ℕ, (∑ d ∈ (N + 1).divisors, h d) * r ^ (N + 1) := by
-  have hL : ∑' p : ℕ × ℕ, h (p.2 + 1) * r ^ ((p.1 + 1) * (p.2 + 1))
-      = ∑' c : ℕ+ × ℕ+, pairTerm_A0 h r c := by
-    rw [← Equiv.tsum_eq (Equiv.prodCongr succEquivPNat_A0 succEquivPNat_A0) (pairTerm_A0 h r)]
-    refine tsum_congr fun p => ?_
-    obtain ⟨a, b⟩ := p
-    rfl
-  have hR : ∑' N : ℕ, (∑ d ∈ (N + 1).divisors, h d) * r ^ (N + 1)
-      = ∑' n : ℕ+, (∑ d ∈ (n : ℕ).divisors, h d) * r ^ (n : ℕ) := by
-    rw [← Equiv.tsum_eq succEquivPNat_A0
-      (fun n : ℕ+ => (∑ d ∈ (n : ℕ).divisors, h d) * r ^ (n : ℕ))]
-    exact tsum_congr fun N => rfl
-  rw [hL, hR]
-  exact tsum_pairTerm_eq_tsum_divisors_A0 hC1 hh hrC
-
-theorem summable_succ_prod (hC1 : 1 ≤ C)
-    (hh : ∀ m : ℕ, 0 < m → ‖h m‖ ≤ C ^ m) (hrC : ‖r‖ * C < 1) :
-    Summable fun p : ℕ × ℕ => h (p.2 + 1) * r ^ ((p.1 + 1) * (p.2 + 1)) := by
-  have hsum := summable_pairTerm_A0 (r := r) hC1 hh hrC
-  have hcomp : Summable (pairTerm_A0 h r ∘ ⇑(Equiv.prodCongr succEquivPNat_A0 succEquivPNat_A0)) :=
-    (Equiv.summable_iff (Equiv.prodCongr succEquivPNat_A0 succEquivPNat_A0)).mpr hsum
-  refine hcomp.congr fun p => ?_
-  obtain ⟨a, b⟩ := p
-  rfl
+    Summable (pairTerm h r) :=
+  _root_.FermatProofs.S_TateCurve_defect_qExpansion.TateCurve.summable_pairTerm hC1 hh hrC
 
 end GeneralRegrouping
-
-section CoeffSumExpansion
-
-variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
-variable {q : K}
-
-private theorem hasSum_term_succ_A0 (c : ℕ → ℕ) (hq : ‖q‖₊ < 1) (n : ℕ) :
-    HasSum (fun m : ℕ => ((c (n + 1) : K)) * q ^ ((m + 1) * (n + 1))) (term c q (n + 1)) := by
-  have hqn : ‖q ^ (n + 1)‖ < 1 := by
-    rw [norm_pow]
-    exact pow_lt_one₀ (norm_nonneg q) (show ‖q‖ < 1 from hq) (Nat.succ_ne_zero n)
-  have h2 := (hasSum_geometric_of_norm_lt_one hqn).mul_left ((c (n + 1) : K) * q ^ (n + 1))
-  have hfun : (fun m : ℕ => (c (n + 1) : K) * q ^ (n + 1) * (q ^ (n + 1)) ^ m)
-      = fun m : ℕ => ((c (n + 1) : K)) * q ^ ((m + 1) * (n + 1)) := by
-    funext m
-    rw [Nat.mul_comm (m + 1) (n + 1), pow_mul, pow_succ]
-    ring
-  rw [hfun] at h2
-  have hval : (c (n + 1) : K) * q ^ (n + 1) * (1 - q ^ (n + 1))⁻¹ = term c q (n + 1) := by
-    rw [term, div_eq_mul_inv]
-    ring
-  rwa [hval] at h2
-
-theorem coeffSum_qExpansion (c : ℕ → ℕ) (hq : ‖q‖₊ < 1) :
-    coeffSum c q = ∑' N : ℕ, (∑ d ∈ (N + 1).divisors, (c d : K)) * q ^ (N + 1) := by
-  have hC1 : (1 : ℝ) ≤ 1 := le_refl 1
-  have hh : ∀ m : ℕ, 0 < m → ‖((c m : ℕ) : K)‖ ≤ (1 : ℝ) ^ m := fun m _ => by
-    rw [one_pow]; exact IsUltrametricDist.norm_natCast_le_one K (c m)
-  have hrC : ‖q‖ * 1 < 1 := by rw [mul_one]; exact_mod_cast hq
-
-  have hyp398 := tsum_succ_prod_eq_tsum_divisors (h := fun d => (c d : K)) (r := q) hC1 hh hrC
-  have hdouble : Summable fun p : ℕ × ℕ => ((c (p.2 + 1) : K)) * q ^ ((p.1 + 1) * (p.2 + 1)) :=
-    (summable_succ_prod (h := fun d => (c d : K)) (r := q) hC1 hh hrC).congr fun p => rfl
-  have hGsum : Summable fun p : ℕ × ℕ => ((c (p.1 + 1) : K)) * q ^ ((p.2 + 1) * (p.1 + 1)) :=
-    ((Equiv.summable_iff (Equiv.prodComm ℕ ℕ)).mpr hdouble).congr fun p => rfl
-
-  have hA : coeffSum c q = ∑' n : ℕ, term c q (n + 1) := by
-    rw [coeffSum, (summable_term c hq).tsum_eq_zero_add, term_zero, zero_add]
-  have hB : ∑' n : ℕ, term c q (n + 1)
-      = ∑' n : ℕ, ∑' m : ℕ, ((c (n + 1) : K)) * q ^ ((m + 1) * (n + 1)) :=
-    tsum_congr fun n => ((hasSum_term_succ_A0 c hq n).tsum_eq).symm
-  have hC : ∑' n : ℕ, ∑' m : ℕ, ((c (n + 1) : K)) * q ^ ((m + 1) * (n + 1))
-      = ∑' p : ℕ × ℕ, ((c (p.1 + 1) : K)) * q ^ ((p.2 + 1) * (p.1 + 1)) :=
-    (hGsum.tsum_prod).symm
-  have hD : ∑' p : ℕ × ℕ, ((c (p.1 + 1) : K)) * q ^ ((p.2 + 1) * (p.1 + 1))
-      = ∑' p : ℕ × ℕ, ((c (p.2 + 1) : K)) * q ^ ((p.1 + 1) * (p.2 + 1)) :=
-    Equiv.tsum_eq (Equiv.prodComm ℕ ℕ)
-      (fun p : ℕ × ℕ => ((c (p.2 + 1) : K)) * q ^ ((p.1 + 1) * (p.2 + 1)))
-  rw [hA, hB, hC, hD]
-  exact hyp398
-
-variable {u : K}
-
-theorem pointX_eq_tsum (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 : u ≠ 0)
-    (hu : ∀ n : ℤ, q ^ n * u ≠ 1) (hqu : ‖q * u‖₊ < 1) (hqu' : ‖q * u⁻¹‖₊ < 1) :
-    pointX q u = ∑' N : ℕ, xCoeffFull u N * q ^ N := by
-  have hsum : Summable fun N => xCoeffFull u N * q ^ N :=
-    (summable_norm_xSeries hq hqu hqu').of_norm
-  rw [hsum.tsum_eq_zero_add]
-  simp only [xCoeffFull_zero, xCoeffFull_succ, pow_zero, mul_one]
-  exact pointX_qExpansion hq0 hq hu0 hu hqu hqu'
-
-theorem pointY_eq_tsum (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 : u ≠ 0)
-    (hu : ∀ n : ℤ, q ^ n * u ≠ 1) (hqu : ‖q * u‖₊ < 1) (hqu' : ‖q * u⁻¹‖₊ < 1) :
-    pointY q u = ∑' N : ℕ, yCoeffFull u N * q ^ N := by
-  have hsum : Summable fun N => yCoeffFull u N * q ^ N :=
-    (summable_norm_ySeries hq hqu hqu').of_norm
-  rw [hsum.tsum_eq_zero_add]
-  simp only [yCoeffFull_zero, yCoeffFull_succ, pow_zero, mul_one]
-  exact pointY_qExpansion hq0 hq hu0 hu hqu hqu'
-
-theorem a₄_eq_tsum (hq : ‖q‖₊ < 1) : a₄ q = ∑' N : ℕ, a₄Coeff (K := K) N * q ^ N := by
-  have hsum : Summable fun N => a₄Coeff (K := K) N * q ^ N := (summable_norm_a₄Series hq).of_norm
-  rw [hsum.tsum_eq_zero_add]
-  simp only [a₄Coeff_zero, a₄Coeff_succ, zero_mul, zero_add]
-  have hexp : ∑' N : ℕ, (-(∑ d ∈ (N + 1).divisors, ((5 * d ^ 3 : ℕ) : K))) * q ^ (N + 1)
-      = -(∑' N : ℕ, (∑ d ∈ (N + 1).divisors, ((5 * d ^ 3 : ℕ) : K)) * q ^ (N + 1)) := by
-    rw [← tsum_neg]
-    exact tsum_congr fun N => by rw [neg_mul]
-  rw [hexp, ← coeffSum_qExpansion (fun n => 5 * n ^ 3) hq, a₄]
-
-theorem a₆_eq_tsum (hq : ‖q‖₊ < 1) : a₆ q = ∑' N : ℕ, a₆Coeff (K := K) N * q ^ N := by
-  have hsum : Summable fun N => a₆Coeff (K := K) N * q ^ N := (summable_norm_a₆Series hq).of_norm
-  rw [hsum.tsum_eq_zero_add]
-  simp only [a₆Coeff_zero, a₆Coeff_succ, zero_mul, zero_add]
-  have hexp : ∑' N : ℕ, (-(∑ d ∈ (N + 1).divisors, ((b d : ℕ) : K))) * q ^ (N + 1)
-      = -(∑' N : ℕ, (∑ d ∈ (N + 1).divisors, ((b d : ℕ) : K)) * q ^ (N + 1)) := by
-    rw [← tsum_neg]
-    exact tsum_congr fun N => by rw [neg_mul]
-  rw [hexp, ← coeffSum_qExpansion b hq, a₆]
-
-end CoeffSumExpansion
 
 end TateCurve
 
@@ -499,20 +283,17 @@ variable {q u v : K}
 
 section Helpers
 
-private lemma nnnorm_lt_one_of_norm_lt_one₂ {x : K} (h : ‖x‖ < 1) : ‖x‖₊ < 1 := by
-  exact_mod_cast h
-
 private lemma nnnorm_mul_lt_one_and_nnnorm_mul_inv_lt_one {w : K} (hq0 : q ≠ 0) (hlo : ‖q‖ < ‖w‖)
     (hhi : ‖q‖ * ‖w‖ < 1) : ‖q * w‖₊ < 1 ∧ ‖q * w⁻¹‖₊ < 1 := by
   have hqpos : (0 : ℝ) < ‖q‖ := norm_pos_iff.mpr hq0
   have hwpos : (0 : ℝ) < ‖w‖ := lt_trans hqpos hlo
   constructor
   · have h1 : ‖q * w‖ < 1 := by rw [norm_mul]; exact hhi
-    exact nnnorm_lt_one_of_norm_lt_one₂ h1
+    exact TateCurve.nnnorm_lt_one_of_norm_lt_one h1
   · have h2 : ‖q * w⁻¹‖ < 1 := by
       rw [norm_mul, norm_inv, ← div_eq_mul_inv]
       exact (div_lt_one hwpos).mpr hlo
-    exact nnnorm_lt_one_of_norm_lt_one₂ h2
+    exact TateCurve.nnnorm_lt_one_of_norm_lt_one h2
 
 private lemma hasSum_qSeries_of_eq_tsum {c : ℕ → K} {x : K}
     (hn : Summable fun N => ‖c N * q ^ N‖) (hx : x = ∑' N : ℕ, c N * q ^ N) :
@@ -552,6 +333,7 @@ end Coefficients
 
 section Expansion
 
+open FermatProofs.S_TateCurve_defect_qExpansion.TateCurve (a₄_eq_tsum a₆_eq_tsum pointX_eq_tsum)
 set_option maxHeartbeats 3200000 in
 
 theorem addDefectSum_qExpansion (hreg : ExpansionRegion q u v) :
@@ -562,7 +344,7 @@ theorem addDefectSum_qExpansion (hreg : ExpansionRegion q u v) :
   have hv0 : v ≠ 0 := hreg.params.v_ne_zero
   have hm0 : u * v ≠ 0 := mul_ne_zero hu0 hv0
   have hd0 : u * v⁻¹ ≠ 0 := mul_ne_zero hu0 (inv_ne_zero hv0)
-  have hq1 : ‖q‖₊ < 1 := nnnorm_lt_one_of_norm_lt_one₂ hreg.norm_q_lt_one
+  have hq1 : ‖q‖₊ < 1 := TateCurve.nnnorm_lt_one_of_norm_lt_one hreg.norm_q_lt_one
   obtain ⟨hqu, hqu'⟩ := nnnorm_mul_lt_one_and_nnnorm_mul_inv_lt_one hq0 hreg.u_lo hreg.u_hi
   obtain ⟨hqv, hqv'⟩ := nnnorm_mul_lt_one_and_nnnorm_mul_inv_lt_one hq0 hreg.v_lo hreg.v_hi
   obtain ⟨hqm, hqm'⟩ := nnnorm_mul_lt_one_and_nnnorm_mul_inv_lt_one hq0 hreg.mul_lo hreg.mul_hi
@@ -803,45 +585,6 @@ open scoped NNReal
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 variable {q u v : K}
 
-section Helpers
-
-private lemma nnnorm_lt_one_of_norm_lt {x : K} (h : ‖x‖ < 1) : ‖x‖₊ < 1 := by
-  exact_mod_cast h
-
-private lemma nnnorm_mul_and_mul_inv_lt_one {w : K} (hq0 : q ≠ 0) (hlo : ‖q‖ < ‖w‖)
-    (hhi : ‖q‖ * ‖w‖ < 1) : ‖q * w‖₊ < 1 ∧ ‖q * w⁻¹‖₊ < 1 := by
-  have hqpos : (0 : ℝ) < ‖q‖ := norm_pos_iff.mpr hq0
-  have hwpos : (0 : ℝ) < ‖w‖ := lt_trans hqpos hlo
-  constructor
-  · have h1 : ‖q * w‖ < 1 := by rw [norm_mul]; exact hhi
-    exact nnnorm_lt_one_of_norm_lt h1
-  · have h2 : ‖q * w⁻¹‖ < 1 := by
-      rw [norm_mul, norm_inv, ← div_eq_mul_inv]
-      exact (div_lt_one hwpos).mpr hlo
-    exact nnnorm_lt_one_of_norm_lt h2
-
-private lemma hasSum_mul_pow_of_eq_tsum {c : ℕ → K} {x : K}
-    (hn : Summable fun N => ‖c N * q ^ N‖) (hx : x = ∑' N : ℕ, c N * q ^ N) :
-    HasSum (fun N => c N * q ^ N) x := by
-  rw [hx]; exact hn.of_norm.hasSum
-
-private lemma hasSum_cauchyMul_mul_pow {c d : ℕ → K} {x y : K}
-    (hc : Summable fun N => ‖c N * q ^ N‖) (hd : Summable fun N => ‖d N * q ^ N‖)
-    (hx : HasSum (fun N => c N * q ^ N) x) (hy : HasSum (fun N => d N * q ^ N) y) :
-    HasSum (fun N => cauchyMul c d N * q ^ N) (x * y) := by
-  have hval : x * y = ∑' N : ℕ, cauchyMul c d N * q ^ N := by
-    rw [← hx.tsum_eq, ← hy.tsum_eq]
-    exact qSeries_mul hc hd
-  rw [hval]
-  exact ((summable_norm_cauchyMul hc hd).of_norm).hasSum
-
-private lemma hasSum_of_forall_eq {f g : ℕ → K} {x : K} (h : HasSum f x)
-    (heq : ∀ N, g N = f N) : HasSum g x := by
-  have hfg : g = f := funext heq
-  rw [hfg]; exact h
-
-end Helpers
-
 section PsiCoeff
 @[scoped simp] theorem psiCoeffFull_zero : psiCoeffFull u 0 = 2 * yfun u + tateXTerm u := by
   simp [psiCoeffFull]
@@ -886,18 +629,19 @@ theorem summable_norm_psiSeries (hq : ‖q‖₊ < 1) (hqu : ‖q * u‖₊ < 1)
       ≤ ‖2 * (yCoeffFull u N * q ^ N)‖ + ‖xCoeffFull u N * q ^ N‖ := norm_add_le _ _
     _ = ‖(2 : K)‖ * ‖yCoeffFull u N * q ^ N‖ + ‖xCoeffFull u N * q ^ N‖ := by rw [norm_mul]
 
+open FermatProofs.S_TateCurve_defect_qExpansion.TateCurve (pointX_eq_tsum pointY_eq_tsum)
 theorem hasSum_psiSeries (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 : u ≠ 0)
     (hu : OffLattice q u) (hqu : ‖q * u‖₊ < 1) (hqu' : ‖q * u⁻¹‖₊ < 1) :
     HasSum (fun N => psiCoeffFull u N * q ^ N) (pointPsiTwo q u) := by
   have nY := summable_norm_ySeries (q := q) (u := u) hq hqu hqu'
   have nX := summable_norm_xSeries (q := q) (u := u) hq hqu hqu'
   have hY : HasSum (fun N => yCoeffFull u N * q ^ N) (pointY q u) :=
-    hasSum_mul_pow_of_eq_tsum nY (pointY_eq_tsum hq0 hq hu0 hu hqu hqu')
+    FermatProofs.TateCoefficientUniqueness.TateCurve.hasSum_qSeries_of_eq_tsum nY (pointY_eq_tsum hq0 hq hu0 hu hqu hqu')
   have hX : HasSum (fun N => xCoeffFull u N * q ^ N) (pointX q u) :=
-    hasSum_mul_pow_of_eq_tsum nX (pointX_eq_tsum hq0 hq hu0 hu hqu hqu')
+    FermatProofs.TateCoefficientUniqueness.TateCurve.hasSum_qSeries_of_eq_tsum nX (pointX_eq_tsum hq0 hq hu0 hu hqu hqu')
   have h := (hY.mul_left 2).add hX
   rw [pointPsiTwo_def]
-  exact hasSum_of_forall_eq h fun N => by simp only [psiCoeffFull]; ring
+  exact FermatProofs.TateCoefficientUniqueness.TateCurve.hasSum_congr_fun h fun N => by simp only [psiCoeffFull]; ring
 
 end PsiCoeff
 
@@ -914,6 +658,7 @@ end Coefficients
 
 section Expansion
 
+open FermatProofs.S_TateCurve_defect_qExpansion.TateCurve (pointX_eq_tsum)
 set_option maxHeartbeats 3200000 in
 
 theorem addDefectDiff_qExpansion (hreg : ExpansionRegion q u v) :
@@ -924,11 +669,11 @@ theorem addDefectDiff_qExpansion (hreg : ExpansionRegion q u v) :
   have hv0 : v ≠ 0 := hreg.params.v_ne_zero
   have hm0 : u * v ≠ 0 := mul_ne_zero hu0 hv0
   have hd0 : u * v⁻¹ ≠ 0 := mul_ne_zero hu0 (inv_ne_zero hv0)
-  have hq1 : ‖q‖₊ < 1 := nnnorm_lt_one_of_norm_lt hreg.norm_q_lt_one
-  obtain ⟨hqu, hqu'⟩ := nnnorm_mul_and_mul_inv_lt_one hq0 hreg.u_lo hreg.u_hi
-  obtain ⟨hqv, hqv'⟩ := nnnorm_mul_and_mul_inv_lt_one hq0 hreg.v_lo hreg.v_hi
-  obtain ⟨hqm, hqm'⟩ := nnnorm_mul_and_mul_inv_lt_one hq0 hreg.mul_lo hreg.mul_hi
-  obtain ⟨hqd, hqd'⟩ := nnnorm_mul_and_mul_inv_lt_one hq0 hreg.div_lo hreg.div_hi
+  have hq1 : ‖q‖₊ < 1 := TateCurve.nnnorm_lt_one_of_norm_lt_one hreg.norm_q_lt_one
+  obtain ⟨hqu, hqu'⟩ := FermatProofs.TateCoefficientUniqueness.TateCurve.nnnorm_mul_lt_one_and_nnnorm_mul_inv_lt_one hq0 hreg.u_lo hreg.u_hi
+  obtain ⟨hqv, hqv'⟩ := FermatProofs.TateCoefficientUniqueness.TateCurve.nnnorm_mul_lt_one_and_nnnorm_mul_inv_lt_one hq0 hreg.v_lo hreg.v_hi
+  obtain ⟨hqm, hqm'⟩ := FermatProofs.TateCoefficientUniqueness.TateCurve.nnnorm_mul_lt_one_and_nnnorm_mul_inv_lt_one hq0 hreg.mul_lo hreg.mul_hi
+  obtain ⟨hqd, hqd'⟩ := FermatProofs.TateCoefficientUniqueness.TateCurve.nnnorm_mul_lt_one_and_nnnorm_mul_inv_lt_one hq0 hreg.div_lo hreg.div_hi
 
   have nP : Summable fun N => ‖xCoeffFull u N * q ^ N‖ := summable_norm_xSeries hq1 hqu hqu'
   have nQ : Summable fun N => ‖xCoeffFull v N * q ^ N‖ := summable_norm_xSeries hq1 hqv hqv'
@@ -942,16 +687,16 @@ theorem addDefectDiff_qExpansion (hreg : ExpansionRegion q u v) :
     summable_norm_psiSeries hq1 hqv hqv'
 
   have hXu : HasSum (fun N => xCoeffFull u N * q ^ N) (pointX q u) :=
-    hasSum_mul_pow_of_eq_tsum nP
+    FermatProofs.TateCoefficientUniqueness.TateCurve.hasSum_qSeries_of_eq_tsum nP
       (pointX_eq_tsum hq0 hq1 hu0 hreg.params.offLattice_u hqu hqu')
   have hXv : HasSum (fun N => xCoeffFull v N * q ^ N) (pointX q v) :=
-    hasSum_mul_pow_of_eq_tsum nQ
+    FermatProofs.TateCoefficientUniqueness.TateCurve.hasSum_qSeries_of_eq_tsum nQ
       (pointX_eq_tsum hq0 hq1 hv0 hreg.params.offLattice_v hqv hqv')
   have hXm : HasSum (fun N => xCoeffFull (u * v) N * q ^ N) (pointX q (u * v)) :=
-    hasSum_mul_pow_of_eq_tsum nM
+    FermatProofs.TateCoefficientUniqueness.TateCurve.hasSum_qSeries_of_eq_tsum nM
       (pointX_eq_tsum hq0 hq1 hm0 hreg.params.offLattice_mul hqm hqm')
   have hXd : HasSum (fun N => xCoeffFull (u * v⁻¹) N * q ^ N) (pointX q (u * v⁻¹)) :=
-    hasSum_mul_pow_of_eq_tsum nD
+    FermatProofs.TateCoefficientUniqueness.TateCurve.hasSum_qSeries_of_eq_tsum nD
       (pointX_eq_tsum hq0 hq1 hd0 hreg.params.offLattice_div hqd hqd')
   have hPsiU : HasSum (fun N => psiCoeffFull u N * q ^ N) (pointPsiTwo q u) :=
     hasSum_psiSeries hq0 hq1 hu0 hreg.params.offLattice_u hqu hqu'
@@ -961,17 +706,17 @@ theorem addDefectDiff_qExpansion (hreg : ExpansionRegion q u v) :
   have nPP := summable_norm_cauchyMul nP nP
   have nPQ := summable_norm_cauchyMul nP nQ
   have nQQ := summable_norm_cauchyMul nQ nQ
-  have hPP := hasSum_cauchyMul_mul_pow nP nP hXu hXu
-  have hPQ := hasSum_cauchyMul_mul_pow nP nQ hXu hXv
-  have hQQ := hasSum_cauchyMul_mul_pow nQ nQ hXv hXv
+  have hPP := FermatProofs.TateCoefficientUniqueness.TateCurve.hasSum_qSeries_cauchyMul nP nP hXu hXu
+  have hPQ := FermatProofs.TateCoefficientUniqueness.TateCurve.hasSum_qSeries_cauchyMul nP nQ hXu hXv
+  have hQQ := FermatProofs.TateCoefficientUniqueness.TateCurve.hasSum_qSeries_cauchyMul nQ nQ hXv hXv
 
-  have H1 := hasSum_cauchyMul_mul_pow nM nPP hXm hPP
-  have H2 := hasSum_cauchyMul_mul_pow nM nPQ hXm hPQ
-  have H3 := hasSum_cauchyMul_mul_pow nM nQQ hXm hQQ
-  have H4 := hasSum_cauchyMul_mul_pow nD nPP hXd hPP
-  have H5 := hasSum_cauchyMul_mul_pow nD nPQ hXd hPQ
-  have H6 := hasSum_cauchyMul_mul_pow nD nQQ hXd hQQ
-  have H7 := hasSum_cauchyMul_mul_pow nPsiU nPsiV hPsiU hPsiV
+  have H1 := FermatProofs.TateCoefficientUniqueness.TateCurve.hasSum_qSeries_cauchyMul nM nPP hXm hPP
+  have H2 := FermatProofs.TateCoefficientUniqueness.TateCurve.hasSum_qSeries_cauchyMul nM nPQ hXm hPQ
+  have H3 := FermatProofs.TateCoefficientUniqueness.TateCurve.hasSum_qSeries_cauchyMul nM nQQ hXm hQQ
+  have H4 := FermatProofs.TateCoefficientUniqueness.TateCurve.hasSum_qSeries_cauchyMul nD nPP hXd hPP
+  have H5 := FermatProofs.TateCoefficientUniqueness.TateCurve.hasSum_qSeries_cauchyMul nD nPQ hXd hPQ
+  have H6 := FermatProofs.TateCoefficientUniqueness.TateCurve.hasSum_qSeries_cauchyMul nD nQQ hXd hQQ
+  have H7 := FermatProofs.TateCoefficientUniqueness.TateCurve.hasSum_qSeries_cauchyMul nPsiU nPsiV hPsiU hPsiV
 
   have S1 := H1.sub (H2.mul_left 2)
   have S2 := S1.add H3
@@ -990,7 +735,7 @@ theorem addDefectDiff_qExpansion (hreg : ExpansionRegion q u v) :
     simp only [addDefectDiff]
     ring
   rw [hdefect]
-  exact hasSum_of_forall_eq Hbig fun N => by
+  exact FermatProofs.TateCoefficientUniqueness.TateCurve.hasSum_congr_fun Hbig fun N => by
     simp only [addDefectDiffCoeff]
     ring
 
@@ -1004,7 +749,7 @@ theorem diffExpansion_of_coeff_eq {f : K → K → ℕ → K}
     ∀ q' u' v' : K, ExpansionRegion q' u' v' →
       HasSum (fun M : ℕ => f u' v' M * q' ^ M) (addDefectDiff q' u' v') := by
   intro q' u' v' hreg'
-  refine hasSum_of_forall_eq (addDefectDiff_qExpansion hreg') fun M => ?_
+  refine FermatProofs.TateCoefficientUniqueness.TateCurve.hasSum_congr_fun (addDefectDiff_qExpansion hreg') fun M => ?_
   rw [hcoeff q' u' v' hreg' M]
 
 end Bridge
@@ -1016,45 +761,6 @@ namespace TateCurve
 p2m_export "TateCurve" "auxiliaryUnit norm_auxiliaryUnit auxiliaryUnit_ne_one auxiliaryEvalRows symSumNum symProdNum OffLattice OffLattice.zpow_mul OffLattice.inv AddParams AddParams.swap addDefectSum addDefectSum_q_mul_left nodal_symSum offLattice_of_norm_eq_one specTail specAlpha specGamma summable_norm_a₄Series summable_norm_a₆Series summable_norm_xSeries summable_norm_ySeries ne_zero_of_one_lt_norm norm_lt_one_of_norm_mul_norm_lt_one norm_inv_lt_one_of_one_lt_norm tent tateXTerm_mul_Fz_eq_tent cauchyMul cauchyMul_zero cauchyMul_one qSeries_mul summable_norm_cauchyMul xCoeffFull xCoeffFull_zero xCoeffFull_succ yCoeffFull yCoeffFull_zero yCoeffFull_succ a₄Coeff a₄Coeff_zero a₄Coeff_succ a₆Coeff a₆Coeff_zero a₆Coeff_succ tateXTerm yfun pointX pointY term term_zero summable_term coeffSum b a₄ a₆ curve curve_a₁ curve_a₃ xDivTerm yDivTerm xCoeff yCoeff pointX_inv pointX_q_mul pointX_zpow_mul pointPsiTwo addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff psiCoeffFull addDefectDiffCoeff LatticeRep OnHalfLattice pointX_qExpansion pointY_qExpansion pointY_q_mul pointY_inv pointY_zpow_mul"
 p2m_open "TateCurve~tsum_succ_prod_eq_tsum_divisors"
 variable {K : Type*} [NontriviallyNormedField K]
-section AnnulusTranslateInline
-variable {q u : K}
-theorem exists_zpow_mul_norm_Ioc (hq0 : q ≠ 0) (hq : ‖q‖ < 1) (hu0 : u ≠ 0) :
-    ∃ n : ℤ, ‖q‖ < ‖q ^ n * u‖ ∧ ‖q ^ n * u‖ ≤ 1 := by
-  have hq_pos : (0 : ℝ) < ‖q‖ := norm_pos_iff.mpr hq0
-  have hu_pos : (0 : ℝ) < ‖u‖ := norm_pos_iff.mpr hu0
-  have hq_ne : (‖q‖ : ℝ) ≠ 0 := ne_of_gt hq_pos
-  have hy : (1 : ℝ) < ‖q‖⁻¹ := one_lt_inv_iff₀.mpr ⟨hq_pos, hq⟩
-  obtain ⟨n, hn1, hn2⟩ := exists_mem_Ioc_zpow hu_pos hy
-  have hqk_pos : (0 : ℝ) < ‖q‖ ^ (n + 1 : ℤ) := zpow_pos hq_pos _
-
-  have hcancel : ∀ m : ℤ, ‖q‖⁻¹ ^ m * ‖q‖ ^ m = 1 := fun m => by
-    rw [← mul_zpow, inv_mul_cancel₀ hq_ne, one_zpow]
-  refine ⟨n + 1, ?_, ?_⟩
-  ·
-    have hkey : ‖q‖ ^ (n + 1 : ℤ) * ‖q‖⁻¹ ^ n = ‖q‖ := by
-      rw [zpow_add₀ hq_ne, zpow_one]
-      calc ‖q‖ ^ n * ‖q‖ * ‖q‖⁻¹ ^ n
-          = ‖q‖⁻¹ ^ n * (‖q‖ ^ n * ‖q‖) := mul_comm _ _
-        _ = ‖q‖⁻¹ ^ n * ‖q‖ ^ n * ‖q‖ := (mul_assoc _ _ _).symm
-        _ = 1 * ‖q‖ := by rw [hcancel n]
-        _ = ‖q‖ := one_mul _
-    have hlt : ‖q‖ ^ (n + 1 : ℤ) * ‖q‖⁻¹ ^ n < ‖q‖ ^ (n + 1 : ℤ) * ‖u‖ :=
-      mul_lt_mul_of_pos_left hn1 hqk_pos
-    rw [norm_mul, norm_zpow]
-    calc ‖q‖ = ‖q‖ ^ (n + 1 : ℤ) * ‖q‖⁻¹ ^ n := hkey.symm
-      _ < ‖q‖ ^ (n + 1 : ℤ) * ‖u‖ := hlt
-  ·
-    have hkey : ‖q‖ ^ (n + 1 : ℤ) * ‖q‖⁻¹ ^ (n + 1) = 1 := by
-      calc ‖q‖ ^ (n + 1 : ℤ) * ‖q‖⁻¹ ^ (n + 1)
-          = ‖q‖⁻¹ ^ (n + 1) * ‖q‖ ^ (n + 1) := mul_comm _ _
-        _ = 1 := hcancel (n + 1)
-    have hle : ‖q‖ ^ (n + 1 : ℤ) * ‖u‖ ≤ ‖q‖ ^ (n + 1 : ℤ) * ‖q‖⁻¹ ^ (n + 1) :=
-      mul_le_mul_of_nonneg_left hn2 hqk_pos.le
-    rw [norm_mul, norm_zpow]
-    calc ‖q‖ ^ (n + 1 : ℤ) * ‖u‖ ≤ ‖q‖ ^ (n + 1 : ℤ) * ‖q‖⁻¹ ^ (n + 1) := hle
-      _ = 1 := hkey
-
-end AnnulusTranslateInline
 p2m_reactivate "FermatProofs.TateCoefficientUniqueness.TateCurve"
 end TateCurve
 p2m_reactivate "FermatProofs.TateCoefficientUniqueness.TateCurve"
@@ -1290,6 +996,7 @@ theorem diff_identity_of_region_latticeRep (hq0 : q ≠ 0) (hq : ‖q‖ < 1)
   · linear_combination hD1
   · linear_combination -hD1
 
+open FermatProofs.S_TateCurve_exists_zpow_mul_mem_annulus.TateCurve (exists_zpow_mul_norm_Ioc)
 lemma exists_latticeRep_norm (hq0 : q ≠ 0) (hq : ‖q‖ < 1) (hw0 : w ≠ 0) :
     ∃ w' : K, LatticeRep q w w' ∧ ‖q‖ ≤ ‖w'‖ * ‖w'‖ ∧ ‖w'‖ ≤ 1 ∧
       (‖w'‖ * ‖w'‖ = ‖q‖ → OnHalfLattice q w) := by

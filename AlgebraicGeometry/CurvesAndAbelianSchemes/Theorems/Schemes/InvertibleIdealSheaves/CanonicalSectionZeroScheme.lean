@@ -3,6 +3,7 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.Coe
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.ModuleInclusionRange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.BraidEvaluationAndBidualIso
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.InverseModuleInvertible
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.GenericPointNotInSupportMonoidal
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ofUnitSection_sectionDual_app
 
@@ -162,6 +163,7 @@ namespace ZeroSchemeCanon
 
 variable {X : Scheme.{u}}
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_genericPoint_notMem_support_zeroSchemeIdeal_monoidalV2.AlgebraicGeometry (Scheme.Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq)
 theorem zeroSchemeIdeal_invModuleSection {I : X.IdealSheafData} (hI : I.IsInvertible) :
     zeroSchemeIdeal I.invModuleSection = I := by
   have hM : Scheme.Modules.IsInvertible I.invModule := hI.isInvertible_invModule
@@ -201,7 +203,7 @@ theorem zeroSchemeIdeal_invModuleSection {I : X.IdealSheafData} (hI : I.IsInvert
       rw [← Scheme.Modules.Hom.comp_app, hcomp]
     change ofUnitSection U.1 (I.moduleι.app U.1 y) ∈ (zeroSchemeIdeal I.invModuleSection).ideal U
     rw [← hy, ofUnitSection_sectionDual_app]
-    exact (hM.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq _).1 U (coeff_mem_coeffIdeal _ U.1 _)
+    exact (Scheme.Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq hM _).1 U (coeff_mem_coeffIdeal _ U.1 _)
 
 end ZeroSchemeCanon
 

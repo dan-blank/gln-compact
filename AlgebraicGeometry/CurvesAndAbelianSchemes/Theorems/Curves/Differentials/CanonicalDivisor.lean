@@ -10,6 +10,8 @@ import Mathlib.RingTheory.Algebraic.Defs
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlacesOverDVR
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CanonicalDivisor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.FunctionFields.SeparatingTranscendental
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CanonicalLocalResidue
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.AlgebraicCurves.ResidueTheoremRationalFunctions
 section
 namespace FermatProofs.S_KaehlerDifferential_span_D_eq_top_of_transcendental
 
@@ -61,7 +63,7 @@ private theorem exists_basis : ∃ b : Module.Basis Unit F Ω[F⁄K], b () = D K
 
 end KaehlerDifferential.FF2
 
-theorem solution (K : Type*) [Field K] {F : Type*} [Field F] [Algebra K F] (x : F) (hx : Transcendental K x)
+theorem _root_.KaehlerDifferential.span_D_eq_top_of_transcendental (K : Type*) [Field K] {F : Type*} [Field F] [Algebra K F] (x : F) (hx : Transcendental K x)
     [Algebra.IsSeparable (IntermediateField.adjoin K ({x} : Set F)) F] :
     Submodule.span F ({KaehlerDifferential.D K F x} : Set (KaehlerDifferential K F)) = ⊤ := by
   obtain ⟨b, hb⟩ := KaehlerDifferential.FF2.exists_basis hx
@@ -71,12 +73,6 @@ theorem solution (K : Type*) [Field K] {F : Type*} [Field F] [Algebra K F] (x : 
 end
 end S_KaehlerDifferential_span_D_eq_top_of_transcendental
 end FermatProofs
-end
-section
-
-theorem KaehlerDifferential.span_D_eq_top_of_transcendental (K : Type*) [Field K] {F : Type*} [Field F] [Algebra K F] (x : F) (hx : Transcendental K x)
-    [Algebra.IsSeparable (IntermediateField.adjoin K ({x} : Set F)) F] :
-    Submodule.span F ({KaehlerDifferential.D K F x} : Set (KaehlerDifferential K F)) = ⊤ := by p2m_exact_reverting @_root_.FermatProofs.S_KaehlerDifferential_span_D_eq_top_of_transcendental.solution
 end
 section
 namespace FermatProofs.S_KaehlerDifferential_D_ne_zero_of_transcendental
@@ -92,44 +88,10 @@ p2m_open "KaehlerDifferential"
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] {x : F} (hx : Transcendental K x)
   [Algebra.IsSeparable (IntermediateField.adjoin K ({x} : Set F)) F]
 
-include hx in
-
-private theorem exists_basis : ∃ b : Module.Basis Unit F Ω[F⁄K], b () = D K F x := by
-
-  let e : RatFunc K ≃ₐ[K] IntermediateField.adjoin K ({x} : Set F) := RatFunc.algEquivOfTranscendental x hx
-  let algKx : Algebra K[X] (IntermediateField.adjoin K ({x} : Set F)) := (e.toAlgHom.toRingHom.comp (algebraMap K[X] (RatFunc K))).toAlgebra
-  let algF : Algebra K[X] F := ((algebraMap (IntermediateField.adjoin K ({x} : Set F)) F).comp (algebraMap K[X] (IntermediateField.adjoin K ({x} : Set F)))).toAlgebra
-  have : IsScalarTower K[X] (IntermediateField.adjoin K ({x} : Set F)) F := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  have : IsScalarTower K K[X] (IntermediateField.adjoin K ({x} : Set F)) := IsScalarTower.of_algebraMap_eq (fun c => by
-    change _ = (e.toAlgHom.toRingHom.comp (algebraMap K[X] (RatFunc K))) (C c)
-    simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, AlgEquiv.coe_toAlgHom]
-    rw [← Polynomial.algebraMap_eq, ← IsScalarTower.algebraMap_apply K K[X] (RatFunc K), AlgEquiv.commutes])
-  have : IsScalarTower K K[X] F := IsScalarTower.of_algebraMap_eq (fun c => by
-    rw [IsScalarTower.algebraMap_apply K (IntermediateField.adjoin K ({x} : Set F)) F, IsScalarTower.algebraMap_apply K[X] (IntermediateField.adjoin K ({x} : Set F)) F,
-      ← IsScalarTower.algebraMap_apply K K[X] (IntermediateField.adjoin K ({x} : Set F))])
-
-  have : Algebra.FormallyEtale K[X] (RatFunc K) :=
-    Algebra.FormallyEtale.of_isLocalization (nonZeroDivisors K[X])
-  have : Algebra.FormallyEtale K[X] (IntermediateField.adjoin K ({x} : Set F)) :=
-    Algebra.FormallyEtale.of_equiv (R := K[X]) (A := RatFunc K) { e with commutes' := fun _ => rfl }
-  have : Algebra.FormallyEtale (IntermediateField.adjoin K ({x} : Set F)) F := Algebra.FormallyEtale.of_isSeparable (IntermediateField.adjoin K ({x} : Set F)) F
-  have : Algebra.FormallyEtale K[X] F := Algebra.FormallyEtale.comp K[X] (IntermediateField.adjoin K ({x} : Set F)) F
-
-  let b₀ : Module.Basis Unit K[X] Ω[K[X]⁄K] :=
-    (Module.Basis.singleton Unit K[X]).map (polynomialEquiv K).symm
-  have hb₀ : b₀ () = D K K[X] X := by simp [b₀]
-  let ψ := tensorKaehlerEquivOfFormallyEtale K K[X] F
-  refine ⟨(b₀.baseChange F).map ψ, ?_⟩
-  have hX : algebraMap K[X] F X = x := by
-    change algebraMap (IntermediateField.adjoin K ({x} : Set F)) F (e (algebraMap K[X] (RatFunc K) X)) = x
-    rw [RatFunc.algebraMap_X]
-    exact RatFunc.algEquivOfTranscendental_X x hx
-  simp only [Module.Basis.map_apply, Module.Basis.baseChange_apply, hb₀, ψ,
-    tensorKaehlerEquivOfFormallyEtale_apply, mapBaseChange_tmul, one_smul, map_D, hX]
-
 end KaehlerDifferential.FF2
 
-theorem solution (K : Type*) [Field K] {F : Type*} [Field F] [Algebra K F] (x : F) (hx : Transcendental K x)
+open FermatProofs.S_KaehlerDifferential_span_D_eq_top_of_transcendental (KaehlerDifferential.FF2.exists_basis)
+theorem _root_.KaehlerDifferential.D_ne_zero_of_transcendental (K : Type*) [Field K] {F : Type*} [Field F] [Algebra K F] (x : F) (hx : Transcendental K x)
     [Algebra.IsSeparable (IntermediateField.adjoin K ({x} : Set F)) F] :
     KaehlerDifferential.D K F x ≠ 0 := by
   obtain ⟨b, hb⟩ := KaehlerDifferential.FF2.exists_basis hx
@@ -138,12 +100,6 @@ theorem solution (K : Type*) [Field K] {F : Type*} [Field F] [Algebra K F] (x : 
 end
 end S_KaehlerDifferential_D_ne_zero_of_transcendental
 end FermatProofs
-end
-section
-
-theorem KaehlerDifferential.D_ne_zero_of_transcendental (K : Type*) [Field K] {F : Type*} [Field F] [Algebra K F] (x : F) (hx : Transcendental K x)
-    [Algebra.IsSeparable (IntermediateField.adjoin K ({x} : Set F)) F] :
-    KaehlerDifferential.D K F x ≠ 0 := by p2m_exact_reverting @_root_.FermatProofs.S_KaehlerDifferential_D_ne_zero_of_transcendental.solution
 end
 section
 namespace FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver
@@ -167,16 +123,12 @@ section Transport
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 
-private noncomputable def _root_.AlgebraicCurve.Place.uniformizerSubring' : v.toValuationSubring :=
-  (IsDiscreteValuationRing.exists_irreducible v.toValuationSubring).choose
-
-p2m_export "AlgebraicCurve.Place" "uniformizerSubring'"
 private scoped instance instSMulCommClass_subring : SMulCommClass K v.toValuationSubring F :=
   IsScalarTower.to_smulCommClass
 
 private theorem _root_.AlgebraicCurve.Place.kaehlerMap_subring_D_uniformizer :
     KaehlerDifferential.map K K v.toValuationSubring F
-      (KaehlerDifferential.D K v.toValuationSubring v.uniformizerSubring') = v.dCoord := by
+      (KaehlerDifferential.D K v.toValuationSubring v.uniformizerSubring) = v.dCoord := by
   rw [KaehlerDifferential.map_D K K v.toValuationSubring F]
   rfl
 
@@ -191,7 +143,7 @@ variable (K F : Type*) [Field K] [Field F] [Algebra K F]
 def ValSubringKaehlerSpanTop : Prop :=
   ∀ v : Place K F,
     Submodule.span v.toValuationSubring
-      {KaehlerDifferential.D K v.toValuationSubring (Place.uniformizerSubring' v)} = ⊤
+      {KaehlerDifferential.D K v.toValuationSubring (AlgebraicCurve.Place.uniformizerSubring v)} = ⊤
 
 variable {K F}
 
@@ -211,35 +163,31 @@ section CotangentSpaceLemmas
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 
-private noncomputable def _root_.AlgebraicCurve.Place.uniformizerSubring'' : v.toValuationSubring :=
-  (IsDiscreteValuationRing.exists_irreducible v.toValuationSubring).choose
-
-p2m_export "AlgebraicCurve.Place" "uniformizerSubring''"
-@[reducible] private noncomputable def _root_.AlgebraicCurve.Place.polynomialAlgebra : Algebra K[X] v.toValuationSubring :=
-  (Polynomial.aeval (R := K) v.uniformizerSubring'').toRingHom.toAlgebra
+@[reducible] noncomputable def _root_.AlgebraicCurve.Place.polynomialAlgebra : Algebra K[X] v.toValuationSubring :=
+  (Polynomial.aeval (R := K) v.uniformizerSubring).toRingHom.toAlgebra
 
 p2m_export "AlgebraicCurve.Place" "polynomialAlgebra"
-private theorem _root_.AlgebraicCurve.Place.polynomialAlgebra_algebraMap_X :
+theorem _root_.AlgebraicCurve.Place.polynomialAlgebra_algebraMap_X :
     letI := v.polynomialAlgebra
-    algebraMap K[X] v.toValuationSubring X = v.uniformizerSubring'' :=
+    algebraMap K[X] v.toValuationSubring X = v.uniformizerSubring :=
   aeval_X _
 
 p2m_export "AlgebraicCurve.Place" "polynomialAlgebra_algebraMap_X"
-@[reducible] private def _root_.AlgebraicCurve.Place.polynomialIsScalarTower :
+@[reducible] def _root_.AlgebraicCurve.Place.polynomialIsScalarTower :
     letI := v.polynomialAlgebra
     IsScalarTower K K[X] v.toValuationSubring := by
   let := v.polynomialAlgebra
   refine IsScalarTower.of_algebraMap_eq fun a => ?_
-  show _ = aeval v.uniformizerSubring'' (algebraMap K K[X] a)
+  show _ = aeval v.uniformizerSubring (algebraMap K K[X] a)
   simp [Polynomial.algebraMap_eq, aeval_C]
 
 p2m_export "AlgebraicCurve.Place" "polynomialIsScalarTower"
-private theorem _root_.AlgebraicCurve.Place.range_mapBaseChange_le_span_D_uniformizer :
+theorem _root_.AlgebraicCurve.Place.range_mapBaseChange_le_span_D_uniformizer :
     letI := v.polynomialAlgebra
     letI := v.polynomialIsScalarTower
     LinearMap.range (KaehlerDifferential.mapBaseChange K K[X] v.toValuationSubring)
       ≤ Submodule.span v.toValuationSubring
-          {KaehlerDifferential.D K v.toValuationSubring v.uniformizerSubring''} := by
+          {KaehlerDifferential.D K v.toValuationSubring v.uniformizerSubring} := by
   let := v.polynomialAlgebra
   let := v.polynomialIsScalarTower
   rintro _ ⟨t, rfl⟩
@@ -252,13 +200,13 @@ private theorem _root_.AlgebraicCurve.Place.range_mapBaseChange_le_span_D_unifor
         ((KaehlerDifferential.polynomialEquiv K).symm_apply_apply ω).symm.trans
           (KaehlerDifferential.polynomialEquiv_symm K _),
       LinearMap.map_smul, KaehlerDifferential.map_D,
-      show algebraMap K[X] v.toValuationSubring X = v.uniformizerSubring'' from aeval_X _,
+      show algebraMap K[X] v.toValuationSubring X = v.uniformizerSubring from aeval_X _,
       ← algebraMap_smul (A := v.toValuationSubring)]
     exact Submodule.smul_mem _ b
       (Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _))
 
 p2m_export "AlgebraicCurve.Place" "range_mapBaseChange_le_span_D_uniformizer"
-private theorem _root_.AlgebraicCurve.Place.range_mapBaseChange_eq_top_of_subsingleton
+theorem _root_.AlgebraicCurve.Place.range_mapBaseChange_eq_top_of_subsingleton
     (hsub :
       letI := v.polynomialAlgebra
       Subsingleton Ω[v.toValuationSubring⁄K[X]]) :
@@ -271,12 +219,12 @@ private theorem _root_.AlgebraicCurve.Place.range_mapBaseChange_eq_top_of_subsin
   exact LinearMap.ker_eq_top.mpr (Subsingleton.elim _ _)
 
 p2m_export "AlgebraicCurve.Place" "range_mapBaseChange_eq_top_of_subsingleton"
-private theorem _root_.AlgebraicCurve.Place.span_D_uniformizer_eq_top_of_subsingleton
+theorem _root_.AlgebraicCurve.Place.span_D_uniformizer_eq_top_of_subsingleton
     (hsub :
       letI := v.polynomialAlgebra
       Subsingleton Ω[v.toValuationSubring⁄K[X]]) :
     Submodule.span v.toValuationSubring
-      {KaehlerDifferential.D K v.toValuationSubring v.uniformizerSubring''} = ⊤ := by
+      {KaehlerDifferential.D K v.toValuationSubring v.uniformizerSubring} = ⊤ := by
   refine top_le_iff.mp ?_
   rw [← v.range_mapBaseChange_eq_top_of_subsingleton hsub]
   exact v.range_mapBaseChange_le_span_D_uniformizer
@@ -320,36 +268,28 @@ section LocalResidueLemmas
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 
-private noncomputable def _root_.AlgebraicCurve.Place.uniformizerSubring''' : v.toValuationSubring :=
-  (IsDiscreteValuationRing.exists_irreducible v.toValuationSubring).choose
-
-p2m_export "AlgebraicCurve.Place" "uniformizerSubring'''"
-private theorem _root_.AlgebraicCurve.Place.irreducible_uniformizerSubring''' : Irreducible v.uniformizerSubring''' :=
-  (IsDiscreteValuationRing.exists_irreducible v.toValuationSubring).choose_spec
-
-p2m_export "AlgebraicCurve.Place" "irreducible_uniformizerSubring'''"
-private theorem _root_.AlgebraicCurve.Place.maximalIdeal_eq_span_uniformizer :
-    IsLocalRing.maximalIdeal v.toValuationSubring = Ideal.span {v.uniformizerSubring'''} :=
-  (IsDiscreteValuationRing.irreducible_iff_uniformizer _).mp v.irreducible_uniformizerSubring'''
+theorem _root_.AlgebraicCurve.Place.maximalIdeal_eq_span_uniformizer :
+    IsLocalRing.maximalIdeal v.toValuationSubring = Ideal.span {v.uniformizerSubring} :=
+  (IsDiscreteValuationRing.irreducible_iff_uniformizer _).mp v.irreducible_uniformizerSubring
 
 p2m_export "AlgebraicCurve.Place" "maximalIdeal_eq_span_uniformizer"
-private theorem _root_.AlgebraicCurve.Place.D_polynomialAlgebra_uniformizer :
+theorem _root_.AlgebraicCurve.Place.D_polynomialAlgebra_uniformizer :
     letI := v.polynomialAlgebra
-    KaehlerDifferential.D K[X] v.toValuationSubring v.uniformizerSubring''' = 0 := by
+    KaehlerDifferential.D K[X] v.toValuationSubring v.uniformizerSubring = 0 := by
   let := v.polynomialAlgebra
-  rw [show v.uniformizerSubring''' = algebraMap K[X] v.toValuationSubring X from
+  rw [show v.uniformizerSubring = algebraMap K[X] v.toValuationSubring X from
     (v.polynomialAlgebra_algebraMap_X).symm]
   exact (KaehlerDifferential.D K[X] v.toValuationSubring).map_algebraMap X
 
 p2m_export "AlgebraicCurve.Place" "D_polynomialAlgebra_uniformizer"
-private theorem _root_.AlgebraicCurve.Place.ker_algebraMap_residueField_eq_span :
+theorem _root_.AlgebraicCurve.Place.ker_algebraMap_residueField_eq_span :
     RingHom.ker (algebraMap v.toValuationSubring v.ResidueField)
-      = Ideal.span {v.uniformizerSubring'''} := by
+      = Ideal.span {v.uniformizerSubring} := by
   rw [IsLocalRing.ResidueField.algebraMap_eq, IsLocalRing.ker_residue,
     v.maximalIdeal_eq_span_uniformizer]
 
 p2m_export "AlgebraicCurve.Place" "ker_algebraMap_residueField_eq_span"
-private theorem _root_.AlgebraicCurve.Place.formallyUnramified_polynomial_residueField_of_isSeparable
+theorem _root_.AlgebraicCurve.Place.formallyUnramified_polynomial_residueField_of_isSeparable
     [Algebra.IsSeparable K (IsLocalRing.ResidueField v.toValuationSubring)] :
     letI := v.polynomialAlgebra
     Algebra.FormallyUnramified K[X] (IsLocalRing.ResidueField v.toValuationSubring) := by
@@ -360,7 +300,7 @@ private theorem _root_.AlgebraicCurve.Place.formallyUnramified_polynomial_residu
   exact Algebra.FormallyUnramified.of_restrictScalars K K[X] _
 
 p2m_export "AlgebraicCurve.Place" "formallyUnramified_polynomial_residueField_of_isSeparable"
-private theorem _root_.AlgebraicCurve.Place.subsingleton_residueKaehler_of_isSeparable
+theorem _root_.AlgebraicCurve.Place.subsingleton_residueKaehler_of_isSeparable
     [Algebra.IsSeparable K (IsLocalRing.ResidueField v.toValuationSubring)] :
     letI := v.polynomialAlgebra
     Subsingleton Ω[(IsLocalRing.ResidueField v.toValuationSubring)⁄K[X]] := by
@@ -369,7 +309,7 @@ private theorem _root_.AlgebraicCurve.Place.subsingleton_residueKaehler_of_isSep
   exact Algebra.FormallyUnramified.subsingleton_kaehlerDifferential
 
 p2m_export "AlgebraicCurve.Place" "subsingleton_residueKaehler_of_isSeparable"
-private theorem _root_.AlgebraicCurve.Place.subsingleton_residueTensor_polynomialKaehler_of_isSeparable
+theorem _root_.AlgebraicCurve.Place.subsingleton_residueTensor_polynomialKaehler_of_isSeparable
     [Algebra.IsSeparable K (IsLocalRing.ResidueField v.toValuationSubring)] :
     letI := v.polynomialAlgebra
     Subsingleton (v.ResidueField ⊗[v.toValuationSubring] Ω[v.toValuationSubring⁄K[X]]) := by
@@ -405,7 +345,7 @@ private theorem _root_.AlgebraicCurve.Place.subsingleton_residueTensor_polynomia
       TensorProduct.zero_tmul]
 
 p2m_export "AlgebraicCurve.Place" "subsingleton_residueTensor_polynomialKaehler_of_isSeparable"
-private theorem _root_.AlgebraicCurve.Place.finite_polynomialKaehler_of_finite_kaehler
+theorem _root_.AlgebraicCurve.Place.finite_polynomialKaehler_of_finite_kaehler
     [Module.Finite v.toValuationSubring Ω[v.toValuationSubring⁄K]] :
     letI := v.polynomialAlgebra
     Module.Finite v.toValuationSubring Ω[v.toValuationSubring⁄K[X]] := by
@@ -416,7 +356,7 @@ private theorem _root_.AlgebraicCurve.Place.finite_polynomialKaehler_of_finite_k
     (KaehlerDifferential.map_surjective K K[X] v.toValuationSubring)
 
 p2m_export "AlgebraicCurve.Place" "finite_polynomialKaehler_of_finite_kaehler"
-private theorem _root_.AlgebraicCurve.Place.subsingleton_polynomialKaehler_of_isSeparable_of_finite
+theorem _root_.AlgebraicCurve.Place.subsingleton_polynomialKaehler_of_isSeparable_of_finite
     [Algebra.IsSeparable K (IsLocalRing.ResidueField v.toValuationSubring)]
     [Module.Finite v.toValuationSubring Ω[v.toValuationSubring⁄K]] :
     letI := v.polynomialAlgebra
@@ -435,11 +375,9 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver
 
 variable (K F : Type*) [Field K] [Field F] [Algebra K F]
 
-def ValSubringKaehlerFinite : Prop :=
-  ∀ v : Place K F, Module.Finite v.toValuationSubring Ω[v.toValuationSubring⁄K]
-
 variable {K F}
 
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve (ValSubringKaehlerFinite)
 theorem valSubringPolynomialFormallyUnramified_of_kaehlerFinite_of_isSeparable
     [∀ v : Place K F, Algebra.IsSeparable K (IsLocalRing.ResidueField v.toValuationSubring)]
     (hfin : ValSubringKaehlerFinite K F) :
@@ -464,12 +402,8 @@ section EssFiniteTypeLemmas
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 
-private theorem _root_.AlgebraicCurve.Place.finite_kaehler_of_essFiniteType [Algebra.EssFiniteType K v.toValuationSubring] :
-    Module.Finite v.toValuationSubring Ω[v.toValuationSubring⁄K] :=
-  KaehlerDifferential.finite K v.toValuationSubring
-
 p2m_export "AlgebraicCurve.Place" "finite_kaehler_of_essFiniteType"
-private theorem _root_.AlgebraicCurve.Place.essFiniteType_of_exists_finiteType_isLocalization
+theorem _root_.AlgebraicCurve.Place.essFiniteType_of_exists_finiteType_isLocalization
     (h : ∃ (S₀ : Subalgebra K v.toValuationSubring) (M : Submonoid S₀),
       Algebra.FiniteType K S₀ ∧ IsLocalization M v.toValuationSubring) :
     Algebra.EssFiniteType K v.toValuationSubring :=
@@ -485,9 +419,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver
 
 variable (K F : Type*) [Field K] [Field F] [Algebra K F]
 
-def ValSubringEssFiniteType : Prop :=
-  ∀ v : Place K F, Algebra.EssFiniteType K v.toValuationSubring
-
 def ValSubringFiniteTypeModel : Prop :=
   ∀ v : Place K F,
     ∃ (S₀ : Subalgebra K v.toValuationSubring) (M : Submonoid S₀),
@@ -495,12 +426,7 @@ def ValSubringFiniteTypeModel : Prop :=
 
 variable {K F}
 
-theorem valSubringKaehlerFinite_of_essFiniteType
-    (heft : ValSubringEssFiniteType K F) :
-    ValSubringKaehlerFinite K F := fun v =>
-  haveI := heft v
-  v.finite_kaehler_of_essFiniteType
-
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve (ValSubringEssFiniteType)
 theorem valSubringEssFiniteType_of_finiteTypeModel
     (exists_model_of_holomorphic_constituent : ValSubringFiniteTypeModel K F) :
     ValSubringEssFiniteType K F := fun v =>
@@ -514,6 +440,7 @@ theorem valSubringEssFiniteType_iff_finiteTypeModel :
     exact (Algebra.essFiniteType_iff_exists_subalgebra K v.toValuationSubring).mp (heft v)
   · exact valSubringEssFiniteType_of_finiteTypeModel
 
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve (ValSubringKaehlerFinite valSubringKaehlerFinite_of_essFiniteType)
 theorem valSubringKaehlerFinite_of_finiteTypeModel
     (exists_model_of_holomorphic_constituent : ValSubringFiniteTypeModel K F) :
     ValSubringKaehlerFinite K F :=
@@ -529,30 +456,6 @@ p2m_export "ValuationSubring" "comap idealOfLE mem_comap prime_idealOfLE toSubri
 p2m_open "ValuationSubring"
 
 variable {F : Type*} [Field F]
-
-private theorem ofPrime_congr_s12 {R : ValuationSubring F} {P Q : Ideal R}
-    [P.IsPrime] [Q.IsPrime] (h : P = Q) : R.ofPrime P = R.ofPrime Q := by
-  subst h; congr
-
-theorem eq_top_of_idealOfLE_eq_bot_s12 {R S : ValuationSubring F} (h : R ≤ S)
-    (hbot : idealOfLE R S h = ⊥) : S = ⊤ := by
-  have : IsDomain R := inferInstanceAs (IsDomain R.toSubring)
-  rw [← ofPrime_idealOfLE R S h, ofPrime_congr_s12 hbot, ofPrime_bot]
-
-theorem idealOfLE_ne_bot_of_ne_top_s12 {R S : ValuationSubring F} (h : R ≤ S)
-    (hS : S ≠ ⊤) : idealOfLE R S h ≠ ⊥ :=
-  fun hbot => hS (eq_top_of_idealOfLE_eq_bot_s12 h hbot)
-
-theorem eq_of_isDiscreteValuationRing_of_le_s12 {R S : ValuationSubring F}
-    [IsDiscreteValuationRing R] (h : R ≤ S) (hS : S ≠ ⊤) : R = S := by
-
-  have : IsDomain R := inferInstanceAs (IsDomain R.toSubring)
-  have : IsDedekindDomain R := IsPrincipalIdealRing.isDedekindDomain R
-
-  have hne : idealOfLE R S h ≠ ⊥ := idealOfLE_ne_bot_of_ne_top_s12 h hS
-  have hmax : (idealOfLE R S h).IsMaximal := (prime_idealOfLE R S h).isMaximal hne
-  have heq : idealOfLE R S h = IsLocalRing.maximalIdeal R := IsLocalRing.eq_maximalIdeal hmax
-  rw [← ofPrime_idealOfLE R S h, ofPrime_congr_s12 heq, ofPrime_top]
 
 end ValuationSubring
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.AlgebraicCurve"
@@ -571,62 +474,16 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 
 variable (A : Subalgebra K F) (hA : (A : Set F) ⊆ (v.toValuationSubring : Set F))
 
-@[reducible] private noncomputable def _root_.AlgebraicCurve.Place.modelInclusion : A →+* v.toValuationSubring :=
-  (Subring.inclusion (show A.toSubring ≤ v.toValuationSubring.toSubring from hA))
-
 p2m_export "AlgebraicCurve.Place" "modelInclusion"
-@[scoped simp] theorem coe_modelInclusion (a : A) :
-    ((v.modelInclusion A hA a : v.toValuationSubring) : F) = (a : F) := rfl
-
-@[reducible] private noncomputable def _root_.AlgebraicCurve.Place.modelAlgebra : Algebra A v.toValuationSubring :=
-  (v.modelInclusion A hA).toAlgebra
+attribute [local simp] FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place.coe_modelInclusion
 
 p2m_export "AlgebraicCurve.Place" "modelAlgebra"
-@[reducible] private noncomputable def _root_.AlgebraicCurve.Place.centerIdeal : Ideal A :=
-  letI := v.modelAlgebra A hA
-  (IsLocalRing.maximalIdeal v.toValuationSubring).comap (algebraMap A v.toValuationSubring)
-
 p2m_export "AlgebraicCurve.Place" "centerIdeal"
-scoped instance centerIdeal_isPrime : (v.centerIdeal A hA).IsPrime :=
-  letI := v.modelAlgebra A hA
-  Ideal.comap_isPrime _ _
-
-private theorem _root_.AlgebraicCurve.Place.isUnit_modelInclusion_of_not_mem_centerIdeal {s : A}
-    (hs : s ∉ v.centerIdeal A hA) :
-    IsUnit (v.modelInclusion A hA s) := by
-  let := v.modelAlgebra A hA
-
-  rw [centerIdeal, Ideal.mem_comap, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff,
-    not_not] at hs
-  exact hs
+attribute [local instance] FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place.centerIdeal_isPrime
 
 p2m_export "AlgebraicCurve.Place" "isUnit_modelInclusion_of_not_mem_centerIdeal"
-private theorem _root_.AlgebraicCurve.Place.isUnit_modelInclusion_of_mem_primeCompl (s : (v.centerIdeal A hA).primeCompl) :
-    IsUnit (v.modelInclusion A hA (s : A)) :=
-  v.isUnit_modelInclusion_of_not_mem_centerIdeal A hA s.2
-
 p2m_export "AlgebraicCurve.Place" "isUnit_modelInclusion_of_mem_primeCompl"
-private theorem _root_.AlgebraicCurve.Place.modelAlgebra_isScalarTower :
-    letI := v.modelAlgebra A hA
-    IsScalarTower K A v.toValuationSubring := by
-  let := v.modelAlgebra A hA
-  refine IsScalarTower.of_algebraMap_eq fun c => ?_
-  apply Subtype.ext
-  simp only [coe_modelInclusion, RingHom.algebraMap_toAlgebra]
-  rfl
-
 p2m_export "AlgebraicCurve.Place" "modelAlgebra_isScalarTower"
-private theorem _root_.AlgebraicCurve.Place.essFiniteType_of_finiteType_isLocalization_centerIdeal
-    [Algebra.FiniteType K A]
-    (hloc : letI := v.modelAlgebra A hA
-            IsLocalization.AtPrime v.toValuationSubring (v.centerIdeal A hA)) :
-    Algebra.EssFiniteType K v.toValuationSubring := by
-  let := v.modelAlgebra A hA
-  have := v.modelAlgebra_isScalarTower A hA
-  have : Algebra.EssFiniteType A v.toValuationSubring :=
-    Algebra.EssFiniteType.of_isLocalization _ (v.centerIdeal A hA).primeCompl
-  exact Algebra.EssFiniteType.comp K A v.toValuationSubring
-
 p2m_export "AlgebraicCurve.Place" "essFiniteType_of_finiteType_isLocalization_centerIdeal"
 end CenterIdeal
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.AlgebraicCurve"
@@ -636,21 +493,9 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver
 
 variable (K F : Type*) [Field K] [Field F] [Algebra K F]
 
-def ValSubringDedekindModel : Prop :=
-  ∀ v : Place K F,
-    ∃ (A : Subalgebra K F) (hA : (A : Set F) ⊆ (v.toValuationSubring : Set F)),
-      Algebra.FiniteType K A ∧
-      (letI := v.modelAlgebra A hA
-       IsLocalization.AtPrime v.toValuationSubring (v.centerIdeal A hA))
-
 variable {K F}
 
-theorem valSubringEssFiniteType_of_dedekindModel
-    (exists_model_of_holomorphic_constituent : ValSubringDedekindModel K F) :
-    ValSubringEssFiniteType K F := fun v => by
-  obtain ⟨A, hA, hft, hloc⟩ := exists_model_of_holomorphic_constituent v
-  exact v.essFiniteType_of_finiteType_isLocalization_centerIdeal A hA hloc
-
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve (ValSubringDedekindModel valSubringEssFiniteType_of_dedekindModel)
 theorem valSubringFiniteTypeModel_of_dedekindModel
     (exists_model_of_holomorphic_constituent : ValSubringDedekindModel K F) :
     ValSubringFiniteTypeModel K F :=
@@ -675,45 +520,6 @@ section CenterNonzero
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
   (A : Subalgebra K F) (hA : (A : Set F) ⊆ (v.toValuationSubring : Set F))
 
-private theorem inv_mem_of_not_mem_centerIdeal {a : A} (ha : a ∉ v.centerIdeal A hA) :
-    ((a : F))⁻¹ ∈ v.toValuationSubring := by
-  obtain ⟨u, hu⟩ := v.isUnit_modelInclusion_of_not_mem_centerIdeal A hA ha
-  have huF : ((u : v.toValuationSubring) : F) = (a : F) :=
-    congrArg (Subtype.val : v.toValuationSubring → F) hu
-  have huinvF : ((u⁻¹ : v.toValuationSubringˣ).1 : F) * (a : F) = 1 := by
-    have h1 : ((u⁻¹ : v.toValuationSubringˣ).1 : F) * ((u : v.toValuationSubring) : F)
-        = ((1 : v.toValuationSubring) : F) :=
-      congrArg (Subtype.val : v.toValuationSubring → F) u.inv_mul
-    rw [huF] at h1; exact h1
-  have : ((u⁻¹ : v.toValuationSubringˣ).1 : F) = (a : F)⁻¹ :=
-    eq_inv_of_mul_eq_one_left huinvF
-  exact this ▸ ((u⁻¹ : v.toValuationSubringˣ).1 : v.toValuationSubring).2
-
-private theorem div_mem_of_not_mem_centerIdeal (r : A) {a : A}
-    (ha : a ∉ v.centerIdeal A hA) :
-    (r : F) / (a : F) ∈ v.toValuationSubring := by
-  rw [div_eq_mul_inv]
-  exact v.toValuationSubring.toSubring.mul_mem (hA r.2)
-    (inv_mem_of_not_mem_centerIdeal v A hA ha)
-
-private theorem _root_.AlgebraicCurve.Place.centerIdeal_ne_bot_of_isFractionRing [IsFractionRing A F] :
-    v.centerIdeal A hA ≠ ⊥ := by
-
-  obtain ⟨f, hf⟩ : ∃ f : F, f ∉ v.toValuationSubring := by
-    by_contra h; push Not at h
-    exact v.ne_top' (ValuationSubring.toSubring_injective (top_le_iff.mp fun x _ => h x))
-  obtain ⟨r, s, hs, hfrs⟩ := IsFractionRing.div_surjective (A := A) f
-
-  have hsP : s ∈ v.centerIdeal A hA := by
-    by_contra hsP
-    apply hf
-    have : algebraMap A F r / algebraMap A F s ∈ v.toValuationSubring :=
-      div_mem_of_not_mem_centerIdeal v A hA r hsP
-    rwa [hfrs] at this
-
-  intro hbot
-  exact (nonZeroDivisors.ne_zero hs) (Ideal.mem_bot.mp (hbot ▸ hsP))
-
 p2m_export "AlgebraicCurve.Place" "centerIdeal_ne_bot_of_isFractionRing"
 end CenterNonzero
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.AlgebraicCurve"
@@ -723,115 +529,21 @@ section LocalizationSubalgebra
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
   (A : Subalgebra K F) (hA : (A : Set F) ⊆ (v.toValuationSubring : Set F))
 
-@[reducible] private noncomputable def _root_.AlgebraicCurve.Place.centerLocalizationSubalgebra [IsFractionRing A F] :
-    Subalgebra A F :=
-  Localization.subalgebra.ofField F (v.centerIdeal A hA).primeCompl
-    (v.centerIdeal A hA).primeCompl_le_nonZeroDivisors
-
 p2m_export "AlgebraicCurve.Place" "centerLocalizationSubalgebra"
-scoped instance centerLocalizationSubalgebra_isLocalization [IsFractionRing A F] :
-    IsLocalization.AtPrime (v.centerLocalizationSubalgebra A hA) (v.centerIdeal A hA) :=
-  Localization.subalgebra.isLocalization_ofField F _ _
+attribute [local instance] FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place.centerLocalizationSubalgebra_isLocalization
 
-scoped instance centerLocalizationSubalgebra_isDomain [IsFractionRing A F] :
-    IsDomain (v.centerLocalizationSubalgebra A hA) :=
-  inferInstanceAs (IsDomain (_ : Subalgebra A F))
-
-private theorem _root_.AlgebraicCurve.Place.centerLocalizationSubalgebra_isDiscreteValuationRing
-    [IsDedekindDomain A] [IsFractionRing A F] :
-    IsDiscreteValuationRing (v.centerLocalizationSubalgebra A hA) :=
-  IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain A
-    (v.centerIdeal_ne_bot_of_isFractionRing A hA) _
+attribute [local instance] FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place.centerLocalizationSubalgebra_isDomain
 
 p2m_export "AlgebraicCurve.Place" "centerLocalizationSubalgebra_isDiscreteValuationRing"
-scoped instance centerLocalizationSubalgebra_isFractionRing [IsFractionRing A F] :
-    IsFractionRing (v.centerLocalizationSubalgebra A hA) F :=
-  inferInstanceAs (IsFractionRing (Localization.subalgebra.ofField F _ _) F)
-
-private theorem _root_.AlgebraicCurve.Place.centerLocalizationSubalgebra_subset [IsFractionRing A F] :
-    ((v.centerLocalizationSubalgebra A hA : Subalgebra A F) : Set F)
-      ⊆ (v.toValuationSubring : Set F) := by
-  intro x hx
-
-  obtain ⟨a, s, hs, rfl⟩ := hx
-
-  rw [← div_eq_mul_inv]
-  exact div_mem_of_not_mem_centerIdeal v A hA a hs
+attribute [local instance] FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place.centerLocalizationSubalgebra_isFractionRing
 
 p2m_export "AlgebraicCurve.Place" "centerLocalizationSubalgebra_subset"
-private noncomputable def _root_.AlgebraicCurve.Place.centerLocalizationValuationSubring
-    [IsDedekindDomain A] [IsFractionRing A F] : ValuationSubring F where
-  toSubring := (v.centerLocalizationSubalgebra A hA).toSubring
-  mem_or_inv_mem' x := by
-    have := v.centerLocalizationSubalgebra_isDiscreteValuationRing A hA
-    rcases ValuationRing.isInteger_or_isInteger (v.centerLocalizationSubalgebra A hA) x with
-      ⟨a, ha⟩ | ⟨a, ha⟩
-    · exact Or.inl (ha ▸ a.2)
-    · exact Or.inr (ha ▸ a.2)
-
 p2m_export "AlgebraicCurve.Place" "centerLocalizationValuationSubring"
-theorem coe_centerLocalizationValuationSubring [IsDedekindDomain A] [IsFractionRing A F] :
-    ((v.centerLocalizationValuationSubring A hA : ValuationSubring F) : Set F)
-      = ((v.centerLocalizationSubalgebra A hA : Subalgebra A F) : Set F) := rfl
-
-scoped instance centerLocalizationValuationSubring_isDiscreteValuationRing
-    [IsDedekindDomain A] [IsFractionRing A F] :
-    IsDiscreteValuationRing (v.centerLocalizationValuationSubring A hA) :=
-  v.centerLocalizationSubalgebra_isDiscreteValuationRing A hA
-
-private theorem _root_.AlgebraicCurve.Place.centerLocalizationValuationSubring_le [IsDedekindDomain A] [IsFractionRing A F] :
-    v.centerLocalizationValuationSubring A hA ≤ v.toValuationSubring :=
-  v.centerLocalizationSubalgebra_subset A hA
+attribute [local instance] FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place.centerLocalizationValuationSubring_isDiscreteValuationRing
 
 p2m_export "AlgebraicCurve.Place" "centerLocalizationValuationSubring_le"
-private theorem _root_.AlgebraicCurve.Place.centerLocalizationValuationSubring_eq [IsDedekindDomain A] [IsFractionRing A F] :
-    v.centerLocalizationValuationSubring A hA = v.toValuationSubring :=
-  ValuationSubring.eq_of_isDiscreteValuationRing_of_le_s12
-    (v.centerLocalizationValuationSubring_le A hA) v.ne_top'
-
 p2m_export "AlgebraicCurve.Place" "centerLocalizationValuationSubring_eq"
-theorem coe_centerLocalizationSubalgebra_eq [IsDedekindDomain A] [IsFractionRing A F] :
-    ((v.centerLocalizationSubalgebra A hA : Subalgebra A F) : Set F)
-      = (v.toValuationSubring : Set F) := by
-  rw [← coe_centerLocalizationValuationSubring]
-  exact congrArg (SetLike.coe) (v.centerLocalizationValuationSubring_eq A hA)
-
-private theorem _root_.AlgebraicCurve.Place.mem_centerLocalizationSubalgebra_of_mem [IsDedekindDomain A] [IsFractionRing A F]
-    (x : F) (hx : x ∈ v.toValuationSubring) :
-    x ∈ (v.centerLocalizationSubalgebra A hA : Subalgebra A F) := by
-  rw [← SetLike.mem_coe, coe_centerLocalizationSubalgebra_eq]; exact hx
-
 p2m_export "AlgebraicCurve.Place" "mem_centerLocalizationSubalgebra_of_mem"
-private theorem _root_.AlgebraicCurve.Place.isLocalization_centerIdeal_of_isDedekindDomain
-    [IsDedekindDomain A] [IsFractionRing A F] :
-    letI := v.modelAlgebra A hA
-    IsLocalization.AtPrime v.toValuationSubring (v.centerIdeal A hA) := by
-  let := v.modelAlgebra A hA
-  refine (isLocalization_iff _ _).mpr ⟨?_, ?_, ?_⟩
-  ·
-    exact v.isUnit_modelInclusion_of_mem_primeCompl A hA
-  ·
-
-    intro x
-    have hxP : (x : F) ∈ (v.centerLocalizationSubalgebra A hA : Subalgebra A F) :=
-      v.mem_centerLocalizationSubalgebra_of_mem A hA (x : F) x.2
-    obtain ⟨a, s, hs, hxeq⟩ := hxP
-
-    refine ⟨⟨a, ⟨s, hs⟩⟩, Subtype.ext ?_⟩
-    show (x : F) * ((s : A) : F) = ((a : A) : F)
-    have halg_s : algebraMap A F s = ((s : A) : F) := rfl
-    have halg_a : algebraMap A F a = ((a : A) : F) := rfl
-    have hs0 : algebraMap A F s ≠ 0 := by
-      intro hF
-      have hsne : s ≠ 0 := fun h => (h ▸ hs) (Ideal.zero_mem _)
-      exact hsne (Subtype.ext (p := (· ∈ A)) (halg_s ▸ hF))
-    rw [← halg_s, ← halg_a, hxeq, mul_assoc, inv_mul_cancel₀ hs0, mul_one]
-  ·
-    intro a₁ a₂ h
-    have hF : (a₁ : F) = (a₂ : F) :=
-      congrArg (Subtype.val : v.toValuationSubring → F) h
-    exact ⟨1, by rw [show a₁ = a₂ from Subtype.ext hF]⟩
-
 p2m_export "AlgebraicCurve.Place" "isLocalization_centerIdeal_of_isDedekindDomain"
 end LocalizationSubalgebra
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.AlgebraicCurve"
@@ -841,18 +553,7 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver
 
 variable (K F : Type*) [Field K] [Field F] [Algebra K F]
 
-def ValSubringDedekindFractionModel : Prop :=
-  ∀ v : Place K F,
-    ∃ (A : Subalgebra K F) (_ : (A : Set F) ⊆ (v.toValuationSubring : Set F)),
-      Algebra.FiniteType K A ∧ IsDedekindDomain A ∧ IsFractionRing A F
-
 variable {K F}
-
-theorem valSubringDedekindModel_of_dedekindFractionModel
-    (hfrac : ValSubringDedekindFractionModel K F) :
-    ValSubringDedekindModel K F := fun v => by
-  obtain ⟨A, hA, hft, hded, hfracA⟩ := hfrac v
-  exact ⟨A, hA, hft, v.isLocalization_centerIdeal_of_isDedekindDomain A hA⟩
 
 end AlgebraicCurve
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.AlgebraicCurve"
@@ -871,43 +572,12 @@ section IntegrallyClosed
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 
-private theorem _root_.AlgebraicCurve.Place.isIntegrallyClosed_toValuationSubring :
-    IsIntegrallyClosed v.toValuationSubring := inferInstance
-
 p2m_export "AlgebraicCurve.Place" "isIntegrallyClosed_toValuationSubring"
-private theorem _root_.AlgebraicCurve.Place.mem_valuationSubring_of_isIntegral {x : F}
-    (hx : IsIntegral v.toValuationSubring x) :
-    x ∈ v.toValuationSubring := by
-  obtain ⟨y, hy⟩ := (isIntegrallyClosed_iff F).mp (v.isIntegrallyClosed_toValuationSubring) hx
-  exact hy ▸ y.2
-
 p2m_export "AlgebraicCurve.Place" "mem_valuationSubring_of_isIntegral"
 variable (B : Subalgebra K F) (hB : (B : Set F) ⊆ (v.toValuationSubring : Set F))
 
-include hB in
-private theorem _root_.AlgebraicCurve.Place.modelAlgebra_isScalarTower_top :
-    letI := v.modelAlgebra B hB
-    IsScalarTower B v.toValuationSubring F := by
-  let := v.modelAlgebra B hB
-  refine IsScalarTower.of_algebraMap_eq fun b => ?_
-  rfl
-
 p2m_export "AlgebraicCurve.Place" "modelAlgebra_isScalarTower_top"
-include hB in
-private theorem _root_.AlgebraicCurve.Place.mem_valuationSubring_of_isIntegral_subalgebra {x : F}
-    (hx : IsIntegral B x) :
-    x ∈ v.toValuationSubring := by
-  let := v.modelAlgebra B hB
-  have := v.modelAlgebra_isScalarTower_top B hB
-  exact v.mem_valuationSubring_of_isIntegral (hx.tower_top (A := v.toValuationSubring))
-
 p2m_export "AlgebraicCurve.Place" "mem_valuationSubring_of_isIntegral_subalgebra"
-include hB in
-private theorem _root_.AlgebraicCurve.Place.integralClosure_subset_valuationSubring :
-    ((integralClosure B F : Subalgebra B F) : Set F)
-      ⊆ (v.toValuationSubring : Set F) := fun _ hx =>
-  v.mem_valuationSubring_of_isIntegral_subalgebra B hB hx
-
 p2m_export "AlgebraicCurve.Place" "integralClosure_subset_valuationSubring"
 end IntegrallyClosed
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.AlgebraicCurve"
@@ -919,24 +589,9 @@ section TwoCharts
 
 variable (K F : Type*) [Field K] [Field F] [Algebra K F]
 
-def IsAffineChart (A : Subalgebra K F) : Prop :=
-  Algebra.FiniteType K A ∧ IsDedekindDomain A ∧ IsFractionRing A F
-
-def ValSubringTwoAffineCharts : Prop :=
-  ∃ A₀ A₁ : Subalgebra K F, IsAffineChart K F A₀ ∧ IsAffineChart K F A₁
-    ∧ ∀ v : Place K F, (A₀ : Set F) ⊆ (v.toValuationSubring : Set F)
-        ∨ (A₁ : Set F) ⊆ (v.toValuationSubring : Set F)
-
 variable {K F}
 
-theorem valSubringDedekindFractionModel_of_twoAffineCharts
-    (h : ValSubringTwoAffineCharts K F) :
-    ValSubringDedekindFractionModel K F := fun v => by
-  obtain ⟨A₀, A₁, ⟨hft₀, hded₀, hfrac₀⟩, ⟨hft₁, hded₁, hfrac₁⟩, hcover⟩ := h
-  rcases hcover v with h₀ | h₁
-  · exact ⟨A₀, h₀, hft₀, hded₀, hfrac₀⟩
-  · exact ⟨A₁, h₁, hft₁, hded₁, hfrac₁⟩
-
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve (ValSubringDedekindModel ValSubringTwoAffineCharts valSubringDedekindFractionModel_of_twoAffineCharts valSubringDedekindModel_of_dedekindFractionModel)
 theorem valSubringDedekindModel_of_twoAffineCharts
     (h : ValSubringTwoAffineCharts K F) :
     ValSubringDedekindModel K F :=
@@ -959,27 +614,11 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
 namespace Place p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue ord ord_zero ord_one ord_mul ord_inv ord_coe_unit ord_coe_irreducible ord_unit_smul_zpow exists_unit_mul_zpow ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring dCoord DCoordGenerates dCoord_ne_zero differentialCoeff differentialCoeff_smul_dCoord differentialCoeff_unique ordDifferential ordDifferential_smul mem_maximalIdeal_iff_ord_pos" end Place
 namespace Place
-p2m_open_scoped "AlgebraicCurve.Place" in
-@[reducible] private noncomputable def _root_.AlgebraicCurve.Place.toKSubalgebra (v : Place K F) : Subalgebra K F where
-  __ := v.toValuationSubring.toSubring
-  algebraMap_mem' c := v.algebraMap_mem' c
-
 end Place
 p2m_export "AlgebraicCurve" "Place.toKSubalgebra"
 namespace Place
-p2m_open_scoped "AlgebraicCurve.Place" in
-private theorem _root_.AlgebraicCurve.Place.coe_toKSubalgebra (v : Place K F) :
-    (v.toKSubalgebra : Set F) = (v.toValuationSubring : Set F) := rfl
-
 end Place
 p2m_export "AlgebraicCurve" "Place.coe_toKSubalgebra"
-theorem adjoin_subset_valuationSubring_of_mem (v : Place K F) {t : F}
-    (ht : t ∈ v.toValuationSubring) :
-    ((Algebra.adjoin K {t} : Subalgebra K F) : Set F)
-      ⊆ (v.toValuationSubring : Set F) := by
-  rw [← v.coe_toKSubalgebra]
-  exact Algebra.adjoin_le (Set.singleton_subset_iff.mpr ht)
-
 end Gates
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.AlgebraicCurve"
 
@@ -998,9 +637,7 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
 private theorem _root_.Transcendental.isPrincipalIdealRing_adjoin_of_transcendental {t : F} (ht : Transcendental K t) :
     IsPrincipalIdealRing ↥(Algebra.adjoin K ({t} : Set F)) :=
-  IsPrincipalIdealRing.of_surjective
-    (Polynomial.algEquivOfTranscendental K t ht).toRingHom
-    (Polynomial.algEquivOfTranscendental K t ht).surjective
+  _root_.Transcendental.isPrincipalIdealRing_adjoin ht
 
 p2m_alias "FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.Transcendental.isPrincipalIdealRing_adjoin_of_transcendental" "Transcendental.isPrincipalIdealRing_adjoin_of_transcendental"
 private theorem _root_.Transcendental.isDedekindDomain_adjoin_of_transcendental {t : F} (ht : Transcendental K t) :
@@ -1034,124 +671,17 @@ p2m_alias "FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.Tran
 end AdjoinRingProperties
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.AlgebraicCurve"
 
-section TranscendentalChart
-
-variable (K : Type*) {F : Type*} [Field K] [Field F] [Algebra K F]
-
-@[reducible] noncomputable def transcendentalChart (t : F) : Subalgebra K F :=
-  (integralClosure (Algebra.adjoin K ({t} : Set F)) F).restrictScalars K
-
-theorem coe_transcendentalChart (t : F) :
-    (transcendentalChart K t : Set F)
-      = ((integralClosure (Algebra.adjoin K ({t} : Set F)) F : Subalgebra _ F) : Set F) :=
-  rfl
-
-variable {K}
-
-theorem transcendentalChart_subset_valuationSubring_of_mem (v : Place K F)
-    {t : F} (ht : t ∈ v.toValuationSubring) :
-    (transcendentalChart K t : Set F) ⊆ (v.toValuationSubring : Set F) := by
-  rw [coe_transcendentalChart]
-  exact v.integralClosure_subset_valuationSubring _
-    (adjoin_subset_valuationSubring_of_mem v ht)
-
-theorem transcendentalChart_subset_or_inv_subset (v : Place K F) (t : F) :
-    (transcendentalChart K t : Set F) ⊆ (v.toValuationSubring : Set F)
-      ∨ (transcendentalChart K t⁻¹ : Set F) ⊆ (v.toValuationSubring : Set F) :=
-  (v.toValuationSubring.mem_or_inv_mem t).imp
-    (transcendentalChart_subset_valuationSubring_of_mem v)
-    (transcendentalChart_subset_valuationSubring_of_mem v)
-
-end TranscendentalChart
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.AlgebraicCurve"
 
-section IsAffineChartLemmas
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-
-section
-
-variable (B : Subalgebra K F)
-
-theorem isScalarTower_integralClosure_subalgebra :
-    IsScalarTower K B ↥(integralClosure B F) := by
-  refine IsScalarTower.of_algebraMap_eq fun c => ?_
-  exact Subtype.ext rfl
-
-theorem finiteType_integralClosure_of_moduleFinite (hft : Algebra.FiniteType K B)
-    (hfin : Module.Finite B ↥(integralClosure B F)) :
-    Algebra.FiniteType K ↥(integralClosure B F) :=
-  haveI := isScalarTower_integralClosure_subalgebra B
-  haveI := hfin
-  Algebra.FiniteType.trans (S := B) hft inferInstance
-
-end
-p2m_reactivate "FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.AlgebraicCurve"
-
-theorem isDedekindDomain_integralClosure_adjoin {t : F} (ht : Transcendental K t)
-    [FiniteDimensional K⟮t⟯ F] [Algebra.IsSeparable K⟮t⟯ F] :
-    IsDedekindDomain ↥(integralClosure (Algebra.adjoin K ({t} : Set F)) F) := by
-  have := ht.isDedekindDomain_adjoin_of_transcendental
-  exact integralClosure.isDedekindDomain ↥(Algebra.adjoin K ({t} : Set F)) ↥(K⟮t⟯) F
-
-theorem isFractionRing_integralClosure_adjoin (t : F) [FiniteDimensional K⟮t⟯ F] :
-    IsFractionRing ↥(integralClosure (Algebra.adjoin K ({t} : Set F)) F) F :=
-  integralClosure.isFractionRing_of_finite_extension
-    (A := ↥(Algebra.adjoin K ({t} : Set F))) ↥(K⟮t⟯) F
-
-theorem moduleFinite_integralClosure_adjoin {t : F} (ht : Transcendental K t)
-    [FiniteDimensional K⟮t⟯ F] [Algebra.IsSeparable K⟮t⟯ F] :
-    Module.Finite ↥(Algebra.adjoin K ({t} : Set F))
-      ↥(integralClosure (Algebra.adjoin K ({t} : Set F)) F) := by
-  have := ht.isIntegrallyClosed_adjoin_of_transcendental
-  have := ht.isNoetherianRing_adjoin_of_transcendental
-  exact IsIntegralClosure.finite (A := ↥(Algebra.adjoin K ({t} : Set F)))
-    (K := ↥(K⟮t⟯)) (L := F) (integralClosure ↥(Algebra.adjoin K ({t} : Set F)) F)
-
-theorem finiteType_integralClosure_adjoin {t : F} (ht : Transcendental K t)
-    [FiniteDimensional K⟮t⟯ F] [Algebra.IsSeparable K⟮t⟯ F] :
-    Algebra.FiniteType K ↥(integralClosure (Algebra.adjoin K ({t} : Set F)) F) :=
-  finiteType_integralClosure_of_moduleFinite (Algebra.adjoin K {t})
-    (Algebra.FiniteType.finiteType_adjoin_singleton t) (moduleFinite_integralClosure_adjoin ht)
-
-theorem isAffineChart_restrictScalars_integralClosure (B : Subalgebra K F)
-    (hft : Algebra.FiniteType K ↥(integralClosure B F))
-    (hded : IsDedekindDomain ↥(integralClosure B F))
-    (hfrac : IsFractionRing ↥(integralClosure B F) F) :
-    IsAffineChart K F ((integralClosure B F).restrictScalars K) :=
-  ⟨hft, hded, hfrac⟩
-
-theorem isAffineChart_transcendentalChart {t : F} (ht : Transcendental K t)
-    [FiniteDimensional K⟮t⟯ F] [Algebra.IsSeparable K⟮t⟯ F] :
-    IsAffineChart K F (transcendentalChart K t) :=
-  isAffineChart_restrictScalars_integralClosure (Algebra.adjoin K {t})
-    (finiteType_integralClosure_adjoin ht)
-    (isDedekindDomain_integralClosure_adjoin ht)
-    (isFractionRing_integralClosure_adjoin t)
-
-end IsAffineChartLemmas
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.AlgebraicCurve"
 
 section SeparatingTranscendental
 
 variable (K F : Type*) [Field K] [Field F] [Algebra K F]
 
-def HasSeparatingTranscendental : Prop :=
-  ∃ t : F, Transcendental K t
-    ∧ FiniteDimensional K⟮t⟯ F ∧ Algebra.IsSeparable K⟮t⟯ F
-    ∧ FiniteDimensional K⟮t⁻¹⟯ F ∧ Algebra.IsSeparable K⟮t⁻¹⟯ F
-
 variable {K F}
 
-theorem valSubringTwoAffineCharts_of_hasSeparatingTranscendental
-    (h : HasSeparatingTranscendental K F) :
-    ValSubringTwoAffineCharts K F := by
-  obtain ⟨t, ht, hfin, hsep, hfin', hsep'⟩ := h
-  exact ⟨transcendentalChart K t, transcendentalChart K t⁻¹,
-    isAffineChart_transcendentalChart ht,
-    isAffineChart_transcendentalChart ht.transcendental_inv₂,
-    fun v => transcendentalChart_subset_or_inv_subset v t⟩
-
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve (HasSeparatingTranscendental ValSubringDedekindModel valSubringTwoAffineCharts_of_hasSeparatingTranscendental)
 theorem valSubringDedekindModel_of_hasSeparatingTranscendental
     (h : HasSeparatingTranscendental K F) :
     ValSubringDedekindModel K F :=
@@ -1172,36 +702,6 @@ p2m_open "IntermediateField"
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-theorem adjoin_simple_inv_s12 (t : F) : K⟮t⁻¹⟯ = K⟮t⟯ := by
-  refine le_antisymm (adjoin_simple_le_iff.mpr ?_) (adjoin_simple_le_iff.mpr ?_)
-  · exact inv_mem (mem_adjoin_simple_self K t)
-  · have h : (t⁻¹)⁻¹ ∈ (K⟮t⁻¹⟯ : IntermediateField K F) :=
-      inv_mem (mem_adjoin_simple_self K t⁻¹)
-    rwa [inv_inv] at h
-
-theorem algebraMap_comp_equivOfEq_s12 {S T : IntermediateField K F} (h : S = T) :
-    (algebraMap T F).comp ((IntermediateField.equivOfEq h).toRingEquiv : S →+* T)
-      = ((RingEquiv.refl F : F ≃+* F) : F →+* F).comp (algebraMap S F) := by
-  ext x; rfl
-
-theorem finiteDimensional_of_eq_s12 {S T : IntermediateField K F} (h : S = T)
-    [FiniteDimensional ↥S F] : FiniteDimensional ↥T F :=
-  Module.Finite.of_equiv_equiv (IntermediateField.equivOfEq h).toRingEquiv (RingEquiv.refl F)
-    (algebraMap_comp_equivOfEq_s12 h)
-
-theorem isSeparable_of_eq_s12 {S T : IntermediateField K F} (h : S = T)
-    [Algebra.IsSeparable ↥S F] : Algebra.IsSeparable ↥T F :=
-  Algebra.IsSeparable.of_equiv_equiv (IntermediateField.equivOfEq h).toRingEquiv
-    (RingEquiv.refl F) (algebraMap_comp_equivOfEq_s12 h)
-
-theorem finiteDimensional_adjoin_inv_s12 (t : F) [FiniteDimensional K⟮t⟯ F] :
-    FiniteDimensional K⟮t⁻¹⟯ F :=
-  finiteDimensional_of_eq_s12 (adjoin_simple_inv_s12 t).symm
-
-theorem isSeparable_adjoin_inv_s12 (t : F) [Algebra.IsSeparable K⟮t⟯ F] :
-    Algebra.IsSeparable K⟮t⁻¹⟯ F :=
-  isSeparable_of_eq_s12 (adjoin_simple_inv_s12 t).symm
-
 end IntermediateField
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.AlgebraicCurve"
 
@@ -1218,26 +718,8 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 p2m_open_scoped "AlgebraicCurve.Place" in
 theorem Place.dCoordGenerates_of_valSubringKaehlerSpanTop
     (hspan : ValSubringKaehlerSpanTop K F) (v : Place K F) :
-    v.DCoordGenerates := by
-  constructor
-  rw [eq_top_iff,
-    ← KaehlerDifferential.span_range_map_derivation_of_isLocalization (R := K)
-      (S := v.toValuationSubring) (T := F) (nonZeroDivisors v.toValuationSubring),
-    Submodule.span_le]
-  rintro _ ⟨f, rfl⟩
-
-  have hDf : KaehlerDifferential.D K v.toValuationSubring f
-      ∈ (⊤ : Submodule v.toValuationSubring Ω[v.toValuationSubring⁄K]) := Submodule.mem_top
-  rw [← hspan v] at hDf
-  have hmap : (KaehlerDifferential.map K K v.toValuationSubring F ∘
-        KaehlerDifferential.D K v.toValuationSubring) f
-      ∈ Submodule.map (KaehlerDifferential.map K K v.toValuationSubring F)
-        (Submodule.span v.toValuationSubring _) :=
-    Submodule.mem_map_of_mem hDf
-  rw [Submodule.map_span, Set.image_singleton,
-    v.kaehlerMap_subring_D_uniformizer] at hmap
-
-  exact Submodule.span_le_restrictScalars v.toValuationSubring F {v.dCoord} hmap
+    v.DCoordGenerates :=
+  _root_.FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place.dCoordGenerates_of_valSubringKaehlerSpanTop hspan v
 
 end AbstractTorsionStructure
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.AlgebraicCurve"
@@ -1259,7 +741,7 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
 namespace Place
 p2m_open_scoped "AlgebraicCurve.Place" in
-private theorem _root_.AlgebraicCurve.Place.isSeparable_residueField_of_perfectField_of_finiteResidue
+theorem _root_.AlgebraicCurve.Place.isSeparable_residueField_of_perfectField_of_finiteResidue
     [PerfectField K] (v : Place K F) [v.FiniteResidue] :
     Algebra.IsSeparable K (IsLocalRing.ResidueField v.toValuationSubring) := by
   have : Module.Finite K (IsLocalRing.ResidueField v.toValuationSubring) :=
@@ -1283,6 +765,7 @@ section IsSeparableEngines
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve (ValSubringKaehlerFinite)
 theorem valSubringKaehlerSpanTop_of_kaehlerFinite_of_isSeparable
     [∀ v : Place K F, Algebra.IsSeparable K (IsLocalRing.ResidueField v.toValuationSubring)]
     (hfin : ValSubringKaehlerFinite K F) :
@@ -1308,14 +791,16 @@ section CoordinateChainWireRule
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve (HasSeparatingTranscendental)
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.IntermediateField (finiteDimensional_adjoin_inv isSeparable_adjoin_inv)
 open _root_.IntermediateField _root_.FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.IntermediateField in
 theorem hasSeparatingTranscendental_of_isCurveOver_of_perfectField
     [PerfectField K] [Algebra.EssFiniteType K F] [IsCurveOver K F] :
     HasSeparatingTranscendental K F := by
   obtain ⟨t, htr, hfd, hsep⟩ := IsCurveOver.exists_separating_transcendental (K := K) (F := F)
   exact ⟨t, htr, hfd, hsep,
-    IntermediateField.finiteDimensional_adjoin_inv_s12 t,
-    IntermediateField.isSeparable_adjoin_inv_s12 t⟩
+    finiteDimensional_adjoin_inv t,
+    isSeparable_adjoin_inv t⟩
 
 end CoordinateChainWireRule
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.AlgebraicCurve"
@@ -1349,42 +834,26 @@ theorem valSubringKaehlerSpanTop_of_isCurveOver_of_perfectField
           (hasSeparatingTranscendental_of_isCurveOver_of_perfectField (K := K) (F := F)))))
 
 namespace Place
+attribute [local simp] FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place.coe_modelInclusion
 p2m_export "AlgebraicCurve.Place" "ext ResidueField FiniteResidue ord ord_zero ord_one ord_mul ord_inv ord_coe_unit ord_coe_irreducible ord_unit_smul_zpow exists_unit_mul_zpow ne_top' FiniteResidue.finite algebraMap_mem' toValuationSubring dCoord DCoordGenerates dCoord_ne_zero differentialCoeff differentialCoeff_smul_dCoord differentialCoeff_unique ordDifferential ordDifferential_smul mem_maximalIdeal_iff_ord_pos"
 p2m_open "AlgebraicCurve.Place"
 
 variable (v : Place K F)
 
-private theorem _root_.AlgebraicCurve.Place.ord_nonneg_of_mem₂ {f : F} (hf : f ∈ v.toValuationSubring) : 0 ≤ v.ord f := by
-  rcases eq_or_ne f 0 with rfl | hf0
-  · simp
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨n, u, hu⟩ :=
-    IsDiscreteValuationRing.eq_unit_mul_pow_irreducible
-      (x := (⟨f, hf⟩ : v.toValuationSubring)) (by simpa [Subtype.ext_iff] using hf0) hπ
-  have hcoe : f = ((u : v.toValuationSubring) : F) * ((π : F) ^ (n : ℤ)) := by
-    have h := congrArg (Subtype.val) hu
-    push_cast at h
-    rw [zpow_natCast]
-    exact h
-  rw [hcoe, v.ord_unit_smul_zpow u hπ (n : ℤ)]
-  exact Int.natCast_nonneg n
+theorem _root_.AlgebraicCurve.Place.ord_nonneg_of_mem₂ {f : F} (hf : f ∈ v.toValuationSubring) : 0 ≤ v.ord f :=
+  _root_.AlgebraicCurve.Place.ord_nonneg_of_mem_placeCompletionAux v hf
 
 p2m_export "AlgebraicCurve.Place" "ord_nonneg_of_mem₂"
-private theorem _root_.AlgebraicCurve.Place.mem_of_ord_nonneg₂ {f : F} (hf : f ≠ 0) (h : 0 ≤ v.ord f) :
-    f ∈ v.toValuationSubring := by
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hf hπ
-  rw [hu, show v.ord f = (((v.ord f).toNat : ℕ) : ℤ) from (Int.toNat_of_nonneg h).symm,
-    zpow_natCast]
-  exact mul_mem (u : v.toValuationSubring).2 (pow_mem (π : v.toValuationSubring).2 _)
+theorem _root_.AlgebraicCurve.Place.mem_of_ord_nonneg₂ {f : F} (hf : f ≠ 0) (h : 0 ≤ v.ord f) :
+    f ∈ v.toValuationSubring := _root_.AlgebraicCurve.Place.mem_of_ord_nonneg_localResidueAux v hf h
 
 p2m_export "AlgebraicCurve.Place" "mem_of_ord_nonneg₂"
-private theorem _root_.AlgebraicCurve.Place.ord_uniformizerSubring_eq_one : v.ord (uniformizerSubring' v : F) = 1 :=
+private theorem _root_.AlgebraicCurve.Place.ord_uniformizerSubring_eq_one : v.ord (AlgebraicCurve.Place.uniformizerSubring v : F) = 1 :=
   v.ord_coe_irreducible (IsDiscreteValuationRing.exists_irreducible v.toValuationSubring).choose_spec
 
 p2m_export "AlgebraicCurve.Place" "ord_uniformizerSubring_eq_one"
 private theorem _root_.AlgebraicCurve.Place.dCoord_eq_D_uniformizerSubring :
-    v.dCoord = KaehlerDifferential.D K F (uniformizerSubring' v : F) := rfl
+    v.dCoord = KaehlerDifferential.D K F (AlgebraicCurve.Place.uniformizerSubring v : F) := rfl
 
 p2m_export "AlgebraicCurve.Place" "dCoord_eq_D_uniformizerSubring"
 
@@ -1393,7 +862,7 @@ private theorem _root_.AlgebraicCurve.Place.exists_mem_D_eq_smul_dCoord (hspan :
     ∃ c : F, c ∈ v.toValuationSubring ∧ KaehlerDifferential.D K F x = c • v.dCoord := by
   have hmem : KaehlerDifferential.D K v.toValuationSubring (⟨x, hx⟩ : v.toValuationSubring)
       ∈ Submodule.span v.toValuationSubring
-          {KaehlerDifferential.D K v.toValuationSubring (uniformizerSubring' v)} := by
+          {KaehlerDifferential.D K v.toValuationSubring (AlgebraicCurve.Place.uniformizerSubring v)} := by
     rw [hspan v]; exact Submodule.mem_top
   obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp hmem
   refine ⟨(c : F), c.2, ?_⟩
@@ -1412,7 +881,7 @@ private theorem _root_.AlgebraicCurve.Place.exists_unit_D_eq_smul_dCoord (hspan 
   have hϖ0 : ϖ ≠ 0 := fun h => by rw [h, v.ord_zero] at hϖ; exact zero_ne_one hϖ
   have hϖmem : ϖ ∈ v.toValuationSubring := v.mem_of_ord_nonneg₂ hϖ0 (by rw [hϖ]; exact zero_le_one)
   obtain ⟨c, hc, hDϖ⟩ := v.exists_mem_D_eq_smul_dCoord hspan hϖmem
-  set π₀ : F := (uniformizerSubring' v : F) with hπ₀
+  set π₀ : F := (AlgebraicCurve.Place.uniformizerSubring v : F) with hπ₀
   have hπ₀ord : v.ord π₀ = 1 := v.ord_uniformizerSubring_eq_one
   have hπ₀0 : π₀ ≠ 0 := fun h => by rw [h, v.ord_zero] at hπ₀ord; exact zero_ne_one hπ₀ord
   set a : F := π₀ / ϖ with ha
@@ -1549,9 +1018,9 @@ private theorem _root_.AlgebraicCurve.Place.ordDifferential_D_eq_zero_of_span_eq
     v.ordDifferential (KaehlerDifferential.D K F (s : F)) = 0 := by
   have h1mem : KaehlerDifferential.D K v.toValuationSubring s
       ∈ Submodule.span v.toValuationSubring
-        ({KaehlerDifferential.D K v.toValuationSubring (uniformizerSubring' v)} : Set Ω[v.toValuationSubring⁄K]) := by
+        ({KaehlerDifferential.D K v.toValuationSubring (AlgebraicCurve.Place.uniformizerSubring v)} : Set Ω[v.toValuationSubring⁄K]) := by
     rw [hspan v]; exact Submodule.mem_top
-  have h2mem : KaehlerDifferential.D K v.toValuationSubring (uniformizerSubring' v)
+  have h2mem : KaehlerDifferential.D K v.toValuationSubring (AlgebraicCurve.Place.uniformizerSubring v)
       ∈ Submodule.span v.toValuationSubring
         ({KaehlerDifferential.D K v.toValuationSubring s} : Set Ω[v.toValuationSubring⁄K]) := by
     rw [hs]; exact Submodule.mem_top
@@ -1611,6 +1080,8 @@ theorem mem_span_D_adjoin (t : F) (ω : Ω[↥(Algebra.adjoin K ({t} : Set F))�
   exact Submodule.smul_mem _ _ (Submodule.subset_span rfl)
 
 namespace Place
+attribute [local instance] FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place.centerIdeal_isPrime
+attribute [local simp] FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place.coe_modelInclusion
 p2m_open_scoped "AlgebraicCurve.Place" in
 private theorem _root_.AlgebraicCurve.Place.span_D_eq_top_of_isUnramifiedAt (v : Place K F) (T : Subalgebra K F)
     (hT : (T : Set F) ⊆ (v.toValuationSubring : Set F))
@@ -1665,6 +1136,10 @@ private theorem _root_.AlgebraicCurve.Place.span_D_eq_top_of_isUnramifiedAt (v :
 end Place
 p2m_export "AlgebraicCurve" "Place.span_D_eq_top_of_isUnramifiedAt"
 
+attribute [local instance] FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place.centerIdeal_isPrime
+attribute [local instance] FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place.centerLocalizationValuationSubring_isDiscreteValuationRing
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place (div_mem_of_not_mem_centerIdeal)
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ValuationSubring (eq_of_isDiscreteValuationRing_of_le)
 p2m_open_scoped "AlgebraicCurve.Place" in
 theorem Place.eq_of_centerIdeal_eq (T : Subalgebra K F) [IsDedekindDomain T] [IsFractionRing T F]
     {v₁ v₂ : Place K F} (h₁ : (T : Set F) ⊆ (v₁.toValuationSubring : Set F))
@@ -1676,11 +1151,12 @@ theorem Place.eq_of_centerIdeal_eq (T : Subalgebra K F) [IsDedekindDomain T] [Is
     obtain ⟨a, s, hs, rfl⟩ := hx
     rw [← div_eq_mul_inv]
     exact div_mem_of_not_mem_centerIdeal v₂ T h₂ a (hP ▸ hs)
-  have heq := ValuationSubring.eq_of_isDiscreteValuationRing_of_le_s12 hle v₂.ne_top'
+  have heq := eq_of_isDiscreteValuationRing_of_le hle v₂.ne_top'
   rw [v₁.centerLocalizationValuationSubring_eq T h₁] at heq
   cases v₁; cases v₂
   congr
 
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve (transcendentalChart)
 theorem adjoin_le_transcendentalChart (t : F) :
     Algebra.adjoin K ({t} : Set F) ≤ transcendentalChart K t := by
   intro x hx
@@ -1690,6 +1166,7 @@ theorem adjoin_le_transcendentalChart (t : F) :
 
 attribute [local instance] FractionRing.liftAlgebra FractionRing.isScalarTower_liftAlgebra
 
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve (isAffineChart_transcendentalChart moduleFinite_integralClosure_adjoin transcendentalChart_subset_valuationSubring_of_mem)
 theorem finite_ordDifferential_D_ne_zero (hspan : ValSubringKaehlerSpanTop K F)
     [IsCurveOver K F] [∀ v : Place K F, v.DCoordGenerates] [PerfectField K]
     {t : F} (htr : Transcendental K t) [FiniteDimensional K⟮t⟯ F] [Algebra.IsSeparable K⟮t⟯ F] :
@@ -1808,11 +1285,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver
 end
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.AlgebraicCurve"
 
-theorem solution
-    {K F : Type*} [Field K] [Field F] [Algebra K F]
-    [PerfectField K] [Algebra.EssFiniteType K F] [AlgebraicCurve.IsCurveOver K F] :
-    AlgebraicCurve.HasCanonicalDivisor (K := K) (F := F) := by
-  exact AlgebraicCurve.hasCanonicalDivisor_of_isCurveOver₂
 end
 end S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver
 end FermatProofs
@@ -1825,5 +1297,5 @@ open AlgebraicCurve
 theorem AlgebraicCurve.hasCanonicalDivisor_of_isCurveOver
     {K F : Type*} [Field K] [Field F] [Algebra K F]
     [PerfectField K] [Algebra.EssFiniteType K F] [AlgebraicCurve.IsCurveOver K F] :
-    AlgebraicCurve.HasCanonicalDivisor (K := K) (F := F) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.solution
+    AlgebraicCurve.HasCanonicalDivisor (K := K) (F := F) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver.AlgebraicCurve.hasCanonicalDivisor_of_isCurveOver₂
 end

@@ -72,7 +72,7 @@ namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "Scheme.Modules.pushf
 namespace AlgebraicGeometry.Scheme.IdealSheafData
 p2m_open_scoped "AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.IdealSheafData" in
 
-private noncomputable def _root_.AlgebraicGeometry.Scheme.IdealSheafData.uMod {X : Scheme.{u}} (I : X.IdealSheafData) :
+noncomputable def _root_.AlgebraicGeometry.Scheme.IdealSheafData.uMod {X : Scheme.{u}} (I : X.IdealSheafData) :
     ((𝟙_ X.Modules : X.Modules) ⟶
       ((Scheme.Modules.pushforward I.subschemeι).obj (𝟙_ I.subscheme.Modules) : X.Modules)) :=
   I.subschemeι.unitToPushforwardUnit
@@ -81,7 +81,7 @@ end AlgebraicGeometry.Scheme.IdealSheafData
 p2m_export "" "AlgebraicGeometry.Scheme.IdealSheafData.uMod"
 namespace AlgebraicGeometry.Scheme.IdealSheafData
 p2m_open_scoped "AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.IdealSheafData" in
-private theorem _root_.AlgebraicGeometry.Scheme.IdealSheafData.moduleι_comp_uMod {X : Scheme.{u}} (I : X.IdealSheafData) :
+theorem _root_.AlgebraicGeometry.Scheme.IdealSheafData.moduleι_comp_uMod {X : Scheme.{u}} (I : X.IdealSheafData) :
     I.moduleι ≫ I.uMod = 0 :=
   kernel.condition I.subschemeι.unitToPushforwardUnit
 
@@ -90,7 +90,7 @@ p2m_export "" "AlgebraicGeometry.Scheme.IdealSheafData.moduleι_comp_uMod"
 namespace AlgebraicGeometry.Scheme.IdealSheafData
 p2m_open_scoped "AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.IdealSheafData" in
 
-private theorem _root_.AlgebraicGeometry.Scheme.IdealSheafData.mono_moduleι' {X : Scheme.{u}} (I : X.IdealSheafData) :
+theorem _root_.AlgebraicGeometry.Scheme.IdealSheafData.mono_moduleι' {X : Scheme.{u}} (I : X.IdealSheafData) :
     Mono I.moduleι :=
   ⟨fun g g' w => (cancel_mono (kernel.ι I.subschemeι.unitToPushforwardUnit)).mp w⟩
 
@@ -98,7 +98,7 @@ end AlgebraicGeometry.Scheme.IdealSheafData
 p2m_export "" "AlgebraicGeometry.Scheme.IdealSheafData.mono_moduleι'"
 namespace AlgebraicGeometry.Scheme.IdealSheafData
 p2m_open_scoped "AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.IdealSheafData" in
-private theorem _root_.AlgebraicGeometry.Scheme.IdealSheafData.epi_uMod
+theorem _root_.AlgebraicGeometry.Scheme.IdealSheafData.epi_uMod
     {X : Scheme.{u}} (I : X.IdealSheafData) : Epi I.uMod := by
   refine (AlgebraicGeometry.Scheme.Modules.Hom.epi_iff_locallySurjective _).mpr ?_
   intro U s x hxU
@@ -114,7 +114,7 @@ p2m_export "" "AlgebraicGeometry.Scheme.IdealSheafData.epi_uMod"
 namespace AlgebraicGeometry.Scheme.IdealSheafData
 p2m_open_scoped "AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.IdealSheafData" in
 
-private noncomputable def _root_.AlgebraicGeometry.Scheme.IdealSheafData.unitSeq {X : Scheme.{u}} (I : X.IdealSheafData) :
+noncomputable def _root_.AlgebraicGeometry.Scheme.IdealSheafData.unitSeq {X : Scheme.{u}} (I : X.IdealSheafData) :
     ShortComplex X.Modules :=
   ShortComplex.mk I.moduleι I.uMod I.moduleι_comp_uMod
 
@@ -122,7 +122,7 @@ end AlgebraicGeometry.Scheme.IdealSheafData
 p2m_export "" "AlgebraicGeometry.Scheme.IdealSheafData.unitSeq"
 namespace AlgebraicGeometry.Scheme.IdealSheafData
 p2m_open_scoped "AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.IdealSheafData" in
-private theorem _root_.AlgebraicGeometry.Scheme.IdealSheafData.shortExact_unitSeq
+theorem _root_.AlgebraicGeometry.Scheme.IdealSheafData.shortExact_unitSeq
     {X : Scheme.{u}} (I : X.IdealSheafData) : I.unitSeq.ShortExact := by
   have := I.epi_uMod
   have := I.mono_moduleι'
@@ -134,7 +134,7 @@ p2m_export "" "AlgebraicGeometry.Scheme.IdealSheafData.shortExact_unitSeq"
 namespace AlgebraicGeometry.Scheme.IdealSheafData
 p2m_open_scoped "AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.IdealSheafData" in
 
-private noncomputable def _root_.AlgebraicGeometry.Scheme.IdealSheafData.tensorSeq {X : Scheme.{u}} (I : X.IdealSheafData)
+noncomputable def _root_.AlgebraicGeometry.Scheme.IdealSheafData.tensorSeq {X : Scheme.{u}} (I : X.IdealSheafData)
     (F : X.Modules) : ShortComplex X.Modules :=
   ShortComplex.mk (F ◁ I.moduleι) (F ◁ I.uMod)
     (by
@@ -146,7 +146,7 @@ end AlgebraicGeometry.Scheme.IdealSheafData
 p2m_export "" "AlgebraicGeometry.Scheme.IdealSheafData.tensorSeq"
 namespace AlgebraicGeometry.Scheme.IdealSheafData
 p2m_open_scoped "AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.IdealSheafData" in
-private theorem _root_.AlgebraicGeometry.Scheme.IdealSheafData.shortExact_tensorSeq {X : Scheme.{u}} (I : X.IdealSheafData)
+theorem _root_.AlgebraicGeometry.Scheme.IdealSheafData.shortExact_tensorSeq {X : Scheme.{u}} (I : X.IdealSheafData)
     {n : ℕ} (F : X.Modules) (hF : Scheme.Modules.IsLocallyFreeOfRank n F) :
     (I.tensorSeq F).ShortExact := by
   have := I.mono_whiskerLeft_moduleIota F hF

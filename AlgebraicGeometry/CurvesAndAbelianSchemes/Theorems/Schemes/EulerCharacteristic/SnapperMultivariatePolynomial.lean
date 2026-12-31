@@ -104,7 +104,7 @@ def cmpHom : AffHom ((ofModules π M).twist N) (ofModules π (M ⊗ N)) where
 
 theorem cmpHom_bijective (hM : (ofModules π M).IsQuasicoherent) (hN : (ofModules π N).IsQuasicoherent)
     (U : V.affineOpens) : Function.Bijective ((cmpHom π M N).app U) :=
-  Scheme.Modules.bijective_lift_tensorSectionsBilin_of_isQuasicoherent π hM hN U
+  AlgebraicGeometry.Scheme.Modules.bijective_lift_tensorSectionsBilin_of_isQuasicoherent π hM hN U
 
 end Compare
 

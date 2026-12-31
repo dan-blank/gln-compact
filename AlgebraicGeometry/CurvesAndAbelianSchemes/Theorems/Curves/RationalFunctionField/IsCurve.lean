@@ -198,7 +198,7 @@ private theorem _root_.AlgebraicCurve.Place.isUnit_algebraMap {c : K} (hc : c �
 
 p2m_export "AlgebraicCurve.Place" "isUnit_algebraMap"
 
-private theorem _root_.AlgebraicCurve.Place.adicValuation_algebraMap {c : K} (hc : c ≠ 0) :
+theorem _root_.AlgebraicCurve.Place.adicValuation_algebraMap {c : K} (hc : c ≠ 0) :
     v.adicValuation (algebraMap K F c) = 1 := by
   rw [← v.coe_algebraMap]
   exact (v.adicValuation_coe_eq_one_iff _).mpr (v.isUnit_algebraMap hc)

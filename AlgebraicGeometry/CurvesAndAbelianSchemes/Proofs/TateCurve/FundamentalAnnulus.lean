@@ -9,7 +9,7 @@ variable {K : Type*} [NontriviallyNormedField K] {q u : K}
 private theorem nnnorm_lt_one_iff_norm {x : K} : ‖x‖₊ < 1 ↔ ‖x‖ < 1 := by
   rw [← NNReal.coe_lt_coe, coe_nnnorm, NNReal.coe_one]
 
-private theorem exists_zpow_mul_norm_Ioc (hq0 : q ≠ 0) (hq : ‖q‖ < 1) (hu0 : u ≠ 0) :
+theorem exists_zpow_mul_norm_Ioc (hq0 : q ≠ 0) (hq : ‖q‖ < 1) (hu0 : u ≠ 0) :
     ∃ n : ℤ, ‖q‖ < ‖q ^ n * u‖ ∧ ‖q ^ n * u‖ ≤ 1 := by
   have hq_pos : (0 : ℝ) < ‖q‖ := norm_pos_iff.mpr hq0
   have hu_pos : (0 : ℝ) < ‖u‖ := norm_pos_iff.mpr hu0

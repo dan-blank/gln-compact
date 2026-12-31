@@ -1,5 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.BirationalGroupLaws.NeronGraphClosure
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.BirationalGroupLaws.NeronGluingTranslateDenseOpen
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.BirationalGroupLaws.NeronOpenImmersionOfExtension
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.ClosedImmersionFiniteTypeModel
 section
 namespace FermatProofs.NeronDenseFibreBaseChangeLift
 
@@ -71,7 +73,7 @@ theorem range_eq_of_isPullback {P X Y Z : Scheme.{u}} {fst : P ⟶ X} {snd : P �
 
 end StrictLawBaseChange
 
-theorem solution
+theorem _root_.NeronModelInfra.exists_lift_forall_dense_preimage_fibre_of_isPullback_of_forall_dense_preimage_fibre
     {R : Type u} [CommRing R] {R' : Type u} [CommRing R']
     (g : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of R))
     {Y : Scheme.{u}} (y : Y ⟶ Spec (CommRingCat.of R))
@@ -266,89 +268,6 @@ end NeronDenseFibreBaseChangeLift
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-
-universe u
-
-theorem NeronModelInfra.exists_lift_forall_dense_preimage_fibre_of_isPullback_of_forall_dense_preimage_fibre
-    {R : Type u} [CommRing R] {R' : Type u} [CommRing R']
-    (g : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of R))
-    {Y : Scheme.{u}} (y : Y ⟶ Spec (CommRingCat.of R))
-    (U : (pullback y y).Opens) (m : SchemeHomOver (U.ι ≫ pullback.fst y y ≫ y) y)
-    (hU₁ : ∀ x : Y,
-      Dense ((Subtype.val : {q : ↑(pullback y y) // (pullback.fst y y).base q = x} → ↑(pullback y y)) ⁻¹'
-          (U : Set ↑(pullback y y))))
-    (hU₂ : ∀ x : Y,
-      Dense ((Subtype.val : {q : ↑(pullback y y) // (pullback.snd y y).base q = x} → ↑(pullback y y)) ⁻¹'
-          (U : Set ↑(pullback y y))))
-    (hΦ : IsOpenImmersion
-      (pullback.lift (f := y) (g := y) (U.ι ≫ pullback.fst y y) m.1
-            ((Category.assoc _ _ _).trans m.2.symm)))
-    (hΦ₁ : ∀ x : Y,
-      Dense ((Subtype.val : {q : ↑(pullback y y) // (pullback.fst y y).base q = x} → ↑(pullback y y)) ⁻¹'
-          (Set.range (pullback.lift (f := y) (g := y) (U.ι ≫ pullback.fst y y) m.1
-            ((Category.assoc _ _ _).trans m.2.symm)).base)))
-    (hΦ₂ : ∀ x : Y,
-      Dense ((Subtype.val : {q : ↑(pullback y y) // (pullback.snd y y).base q = x} → ↑(pullback y y)) ⁻¹'
-          (Set.range (pullback.lift (f := y) (g := y) (U.ι ≫ pullback.fst y y) m.1
-            ((Category.assoc _ _ _).trans m.2.symm)).base)))
-    (hΨ : IsOpenImmersion
-      (pullback.lift (f := y) (g := y) m.1 (U.ι ≫ pullback.snd y y)
-            (m.2.trans (by rw [Category.assoc, pullback.condition]))))
-    (hΨ₁ : ∀ x : Y,
-      Dense ((Subtype.val : {q : ↑(pullback y y) // (pullback.fst y y).base q = x} → ↑(pullback y y)) ⁻¹'
-          (Set.range (pullback.lift (f := y) (g := y) m.1 (U.ι ≫ pullback.snd y y)
-            (m.2.trans (by rw [Category.assoc, pullback.condition]))).base)))
-    (hΨ₂ : ∀ x : Y,
-      Dense ((Subtype.val : {q : ↑(pullback y y) // (pullback.snd y y).base q = x} → ↑(pullback y y)) ⁻¹'
-          (Set.range (pullback.lift (f := y) (g := y) m.1 (U.ι ≫ pullback.snd y y)
-            (m.2.trans (by rw [Category.assoc, pullback.condition]))).base)))
-    (hassoc : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
-        (u v p q : SchemeHomOver t (U.ι ≫ pullback.fst y y ≫ y)),
-      u.1 ≫ U.ι ≫ pullback.snd y y = v.1 ≫ U.ι ≫ pullback.fst y y →
-      p.1 ≫ U.ι ≫ pullback.fst y y = u.1 ≫ m.1 → p.1 ≫ U.ι ≫ pullback.snd y y = v.1 ≫ U.ι ≫ pullback.snd y y →
-      q.1 ≫ U.ι ≫ pullback.fst y y = u.1 ≫ U.ι ≫ pullback.fst y y → q.1 ≫ U.ι ≫ pullback.snd y y = v.1 ≫ m.1 →
-      p.1 ≫ m.1 = q.1 ≫ m.1)
-    {Y' : Scheme.{u}} (y' : Y' ⟶ Spec (CommRingCat.of R')) (p : Y' ⟶ Y) (hp : IsPullback p y' y g)
-    (c : pullback y' y' ⟶ pullback y y)
-    (hc₁ : c ≫ pullback.fst y y = pullback.fst y' y' ≫ p) (hc₂ : c ≫ pullback.snd y y = pullback.snd y' y' ≫ p) :
-    ∃ m' : SchemeHomOver ((c ⁻¹ᵁ U).ι ≫ pullback.fst y' y' ≫ y') y',
-      m'.1 ≫ p = c.resLE U (c ⁻¹ᵁ U) le_rfl ≫ m.1 ∧
-      (∀ x, Dense ((Subtype.val : {q : ↑(pullback y' y') // (pullback.fst y' y').base q = x} → ↑(pullback y' y')) ⁻¹'
-          ((c ⁻¹ᵁ U) : Set ↑(pullback y' y')))) ∧
-      (∀ x, Dense ((Subtype.val : {q : ↑(pullback y' y') // (pullback.snd y' y').base q = x} → ↑(pullback y' y')) ⁻¹'
-          ((c ⁻¹ᵁ U) : Set ↑(pullback y' y')))) ∧
-      IsOpenImmersion
-          (pullback.lift (f := y') (g := y') ((c ⁻¹ᵁ U).ι ≫ pullback.fst y' y') m'.1
-            ((Category.assoc _ _ _).trans m'.2.symm)) ∧
-      (∀ x, Dense ((Subtype.val : {q : ↑(pullback y' y') // (pullback.fst y' y').base q = x} → ↑(pullback y' y')) ⁻¹'
-          (Set.range (pullback.lift (f := y') (g := y') ((c ⁻¹ᵁ U).ι ≫ pullback.fst y' y') m'.1
-            ((Category.assoc _ _ _).trans m'.2.symm)).base))) ∧
-      (∀ x, Dense ((Subtype.val : {q : ↑(pullback y' y') // (pullback.snd y' y').base q = x} → ↑(pullback y' y')) ⁻¹'
-          (Set.range (pullback.lift (f := y') (g := y') ((c ⁻¹ᵁ U).ι ≫ pullback.fst y' y') m'.1
-            ((Category.assoc _ _ _).trans m'.2.symm)).base))) ∧
-      IsOpenImmersion
-          (pullback.lift (f := y') (g := y') m'.1 ((c ⁻¹ᵁ U).ι ≫ pullback.snd y' y')
-            (m'.2.trans (by rw [Category.assoc, pullback.condition]))) ∧
-      (∀ x, Dense ((Subtype.val : {q : ↑(pullback y' y') // (pullback.fst y' y').base q = x} → ↑(pullback y' y')) ⁻¹'
-          (Set.range (pullback.lift (f := y') (g := y') m'.1 ((c ⁻¹ᵁ U).ι ≫ pullback.snd y' y')
-            (m'.2.trans (by rw [Category.assoc, pullback.condition]))).base))) ∧
-      (∀ x, Dense ((Subtype.val : {q : ↑(pullback y' y') // (pullback.snd y' y').base q = x} → ↑(pullback y' y')) ⁻¹'
-          (Set.range (pullback.lift (f := y') (g := y') m'.1 ((c ⁻¹ᵁ U).ι ≫ pullback.snd y' y')
-            (m'.2.trans (by rw [Category.assoc, pullback.condition]))).base))) ∧
-      (∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R'))
-          (u v p q : SchemeHomOver t ((c ⁻¹ᵁ U).ι ≫ pullback.fst y' y' ≫ y')),
-        u.1 ≫ (c ⁻¹ᵁ U).ι ≫ pullback.snd y' y' = v.1 ≫ (c ⁻¹ᵁ U).ι ≫ pullback.fst y' y' →
-        p.1 ≫ (c ⁻¹ᵁ U).ι ≫ pullback.fst y' y' = u.1 ≫ m'.1 →
-        p.1 ≫ (c ⁻¹ᵁ U).ι ≫ pullback.snd y' y' = v.1 ≫ (c ⁻¹ᵁ U).ι ≫ pullback.snd y' y' →
-        q.1 ≫ (c ⁻¹ᵁ U).ι ≫ pullback.fst y' y' = u.1 ≫ (c ⁻¹ᵁ U).ι ≫ pullback.fst y' y' →
-        q.1 ≫ (c ⁻¹ᵁ U).ι ≫ pullback.snd y' y' = v.1 ≫ m'.1 →
-        p.1 ≫ m'.1 = q.1 ≫ m'.1) := by p2m_exact_reverting @_root_.FermatProofs.NeronDenseFibreBaseChangeLift.solution
-end
-section
 namespace FermatProofs.NeronSeparatedTranslateGluing
 
 set_option autoImplicit false
@@ -362,39 +281,6 @@ universe u
 namespace GlueTranslateSeparated
 
 section General
-
-theorem exists_lift_of_isClosedImmersion {D G Z : Scheme.{u}} [IsReduced D] (f : D ⟶ Z) (γ : G ⟶ Z)
-    [IsClosedImmersion γ] (h : Set.range f.base ⊆ Set.range γ.base) : ∃ g : D ⟶ G, g ≫ γ = f := by
-  have : Surjective (pullback.fst f γ) := ⟨by
-    rw [← Set.range_eq_univ, Scheme.Pullback.range_fst, Set.eq_univ_iff_forall]
-    intro d
-    exact h ⟨d, rfl⟩⟩
-  have : IsIso (pullback.fst f γ) := isIso_of_isClosedImmersion_of_surjective _
-  exact ⟨inv (pullback.fst f γ) ≫ pullback.snd f γ, by
-    rw [Category.assoc, ← pullback.condition, IsIso.inv_hom_id_assoc]⟩
-
-theorem mem_of_dense_of_forall_specializes {X : Type*} [TopologicalSpace X] [QuasiSober X]
-    [TopologicalSpace.NoetherianSpace X] {W : Set X} (hWo : IsOpen W) (hWd : Dense W) (x : X)
-    (hx : ∀ x' : X, x' ⤳ x → x' = x) : x ∈ W := by
-
-  set C := irreducibleComponent x with hC
-  have hCmem : C ∈ irreducibleComponents X := irreducibleComponent_mem_irreducibleComponents x
-  have hCirr : IsIrreducible C := isIrreducible_irreducibleComponent
-  have hCcl : IsClosed C := isClosed_irreducibleComponent
-  obtain ⟨η, hη⟩ := QuasiSober.sober hCirr hCcl
-  have hηx : η ⤳ x := by
-    rw [specializes_iff_mem_closure, hη.def]
-    exact mem_irreducibleComponent
-  have hηeq : η = x := hx η hηx
-
-  obtain ⟨o, ho, hone, hoC⟩ :=
-    TopologicalSpace.NoetherianSpace.exists_isOpen_nonempty_subset_irreducibleComponent C hCmem
-  obtain ⟨z, hzo, hzW⟩ := hWd.inter_open_nonempty o ho hone
-  have hz : η ⤳ z := by
-    rw [specializes_iff_mem_closure, hη.def]
-    exact hoC hzo
-  rw [← hηeq]
-  exact hz.mem_open hWo hzW
 
 variable {A B C : Scheme.{u}} (f : A ⟶ B) (g : A ⟶ C) [IsOpenImmersion f] [IsOpenImmersion g]
 
@@ -457,21 +343,8 @@ variable {R : Type u} [CommRing R] {Y : Scheme.{u}} (y : Y ⟶ Spec (CommRingCat
 variable {G : Scheme.{u}} (γ : G ⟶ pullback (pullback.fst y y ≫ y) y)
 variable (a : Spec (CommRingCat.of R) ⟶ Y) (ha : a ≫ y = 𝟙 _)
 
-abbrev Y3 : Scheme.{u} := pullback (pullback.fst y y ≫ y) y
-
+open FermatProofs.NeronGraphClosureUniqueness.GraphClosureInjectivity (Y3)
 abbrev p12 : Y3 y ⟶ pullback y y := pullback.fst (pullback.fst y y ≫ y) y
-
-abbrev p13 : Y3 y ⟶ pullback y y :=
-  pullback.lift (f := y) (g := y) (pullback.fst (pullback.fst y y ≫ y) y ≫ pullback.fst y y)
-    (pullback.snd (pullback.fst y y ≫ y) y) (by rw [Category.assoc]; exact pullback.condition)
-
-abbrev p23 : Y3 y ⟶ pullback y y :=
-  pullback.lift (f := y) (g := y) (pullback.fst (pullback.fst y y ≫ y) y ≫ pullback.snd y y)
-    (pullback.snd (pullback.fst y y ≫ y) y)
-    (by rw [Category.assoc, ← pullback.condition (f := y) (g := y)]; exact pullback.condition)
-
-abbrev jA : Y ⟶ pullback y y :=
-  pullback.lift (f := y) (g := y) (y ≫ a) (𝟙 Y) (by rw [Category.assoc, ha, Category.comp_id, Category.id_comp])
 
 abbrev sA : pullback y y ⟶ Y3 y :=
   pullback.lift (f := pullback.fst y y ≫ y) (g := y)
@@ -492,41 +365,43 @@ theorem pτ_def : pτ y γ a ha = cA y γ a ha ≫ pullback.fst y y := rfl
 
 theorem pι_def : pι y γ a ha = cA y γ a ha ≫ pullback.snd y y := rfl
 
-theorem tripleSection_proj12 : sA y a ha ≫ p12 y = pullback.fst y y ≫ jA y a ha := by
+theorem tripleSection_proj12 : sA y a ha ≫ p12 y = pullback.fst y y ≫ FermatProofs.NeronTranslateGluingDenseOpen.GlueTranslateLawExtension.jA y a ha := by
   apply pullback.hom_ext
   · rw [pullback.lift_fst, Category.assoc, pullback.lift_fst, pullback.lift_fst]
   · rw [pullback.lift_fst, Category.assoc, pullback.lift_snd, pullback.lift_snd, Category.comp_id]
 
-theorem tripleSection_proj13 : sA y a ha ≫ p13 y = pullback.snd y y ≫ jA y a ha := by
+open FermatProofs.NeronOpenImmersionOfExtension.DomainExtensionOpenImmersion (p13)
+theorem tripleSection_proj13 : sA y a ha ≫ p13 y = pullback.snd y y ≫ FermatProofs.NeronTranslateGluingDenseOpen.GlueTranslateLawExtension.jA y a ha := by
   apply pullback.hom_ext
   · rw [Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc, pullback.lift_fst, Category.assoc,
       pullback.lift_fst, ← Category.assoc, pullback.condition, Category.assoc]
   · rw [Category.assoc, pullback.lift_snd, pullback.lift_snd, Category.assoc, pullback.lift_snd,
       Category.comp_id]
 
+open FermatProofs.NeronOpenImmersionOfExtension.DomainExtensionOpenImmersion (p23)
 theorem tripleSection_proj23 : sA y a ha ≫ p23 y = 𝟙 _ := by
   apply pullback.hom_ext
   · rw [Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc, pullback.lift_snd, Category.id_comp]
   · rw [Category.assoc, pullback.lift_snd, pullback.lift_snd, Category.id_comp]
 
-theorem isPullback_sA_fst : IsPullback (sA y a ha) (pullback.fst y y) (p12 y) (jA y a ha) := by
-  have comm : sA y a ha ≫ p12 y = pullback.fst y y ≫ jA y a ha := tripleSection_proj12 y a ha
-  have c1 : pullback.fst (p12 y) (jA y a ha) ≫ p12 y ≫ pullback.fst y y =
-      pullback.snd (p12 y) (jA y a ha) ≫ y ≫ a := by
+theorem isPullback_sA_fst : IsPullback (sA y a ha) (pullback.fst y y) (p12 y) (FermatProofs.NeronTranslateGluingDenseOpen.GlueTranslateLawExtension.jA y a ha) := by
+  have comm : sA y a ha ≫ p12 y = pullback.fst y y ≫ FermatProofs.NeronTranslateGluingDenseOpen.GlueTranslateLawExtension.jA y a ha := tripleSection_proj12 y a ha
+  have c1 : pullback.fst (p12 y) (FermatProofs.NeronTranslateGluingDenseOpen.GlueTranslateLawExtension.jA y a ha) ≫ p12 y ≫ pullback.fst y y =
+      pullback.snd (p12 y) (FermatProofs.NeronTranslateGluingDenseOpen.GlueTranslateLawExtension.jA y a ha) ≫ y ≫ a := by
     rw [← Category.assoc, pullback.condition, Category.assoc, pullback.lift_fst]
-  have c2 : pullback.fst (p12 y) (jA y a ha) ≫ p12 y ≫ pullback.snd y y =
-      pullback.snd (p12 y) (jA y a ha) := by
+  have c2 : pullback.fst (p12 y) (FermatProofs.NeronTranslateGluingDenseOpen.GlueTranslateLawExtension.jA y a ha) ≫ p12 y ≫ pullback.snd y y =
+      pullback.snd (p12 y) (FermatProofs.NeronTranslateGluingDenseOpen.GlueTranslateLawExtension.jA y a ha) := by
     rw [← Category.assoc, pullback.condition, Category.assoc, pullback.lift_snd, Category.comp_id]
-  have key : pullback.fst (p12 y) (jA y a ha) ≫ p23 y ≫ sA y a ha = pullback.fst (p12 y) (jA y a ha) := by
+  have key : pullback.fst (p12 y) (FermatProofs.NeronTranslateGluingDenseOpen.GlueTranslateLawExtension.jA y a ha) ≫ p23 y ≫ sA y a ha = pullback.fst (p12 y) (FermatProofs.NeronTranslateGluingDenseOpen.GlueTranslateLawExtension.jA y a ha) := by
     apply pullback.hom_ext
     · apply pullback.hom_ext
       · simp only [Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc]
         rw [reassoc_of% c2, c1]
       · simp only [Category.assoc, pullback.lift_fst, pullback.lift_snd]
     · simp only [Category.assoc, pullback.lift_snd]
-  let e : pullback y y ≅ pullback (p12 y) (jA y a ha) :=
+  let e : pullback y y ≅ pullback (p12 y) (FermatProofs.NeronTranslateGluingDenseOpen.GlueTranslateLawExtension.jA y a ha) :=
     { hom := pullback.lift (sA y a ha) (pullback.fst y y) comm
-      inv := pullback.fst (p12 y) (jA y a ha) ≫ p23 y
+      inv := pullback.fst (p12 y) (FermatProofs.NeronTranslateGluingDenseOpen.GlueTranslateLawExtension.jA y a ha) ≫ p23 y
       hom_inv_id := by rw [pullback.lift_fst_assoc, tripleSection_proj23]
       inv_hom_id := by
         apply pullback.hom_ext
@@ -535,22 +410,22 @@ theorem isPullback_sA_fst : IsPullback (sA y a ha) (pullback.fst y y) (p12 y) (j
           exact c2 }
   exact IsPullback.of_iso_pullback ⟨comm⟩ e (pullback.lift_fst _ _ _) (pullback.lift_snd _ _ _)
 
-theorem isPullback_sA_snd : IsPullback (sA y a ha) (pullback.snd y y) (p13 y) (jA y a ha) := by
-  have comm : sA y a ha ≫ p13 y = pullback.snd y y ≫ jA y a ha := tripleSection_proj13 y a ha
-  have c1 : pullback.fst (p13 y) (jA y a ha) ≫ p12 y ≫ pullback.fst y y =
-      pullback.snd (p13 y) (jA y a ha) ≫ y ≫ a := by
-    have := pullback.condition (f := p13 y) (g := jA y a ha)
+theorem isPullback_sA_snd : IsPullback (sA y a ha) (pullback.snd y y) (p13 y) (FermatProofs.NeronTranslateGluingDenseOpen.GlueTranslateLawExtension.jA y a ha) := by
+  have comm : sA y a ha ≫ p13 y = pullback.snd y y ≫ FermatProofs.NeronTranslateGluingDenseOpen.GlueTranslateLawExtension.jA y a ha := tripleSection_proj13 y a ha
+  have c1 : pullback.fst (p13 y) (FermatProofs.NeronTranslateGluingDenseOpen.GlueTranslateLawExtension.jA y a ha) ≫ p12 y ≫ pullback.fst y y =
+      pullback.snd (p13 y) (FermatProofs.NeronTranslateGluingDenseOpen.GlueTranslateLawExtension.jA y a ha) ≫ y ≫ a := by
+    have := pullback.condition (f := p13 y) (g := FermatProofs.NeronTranslateGluingDenseOpen.GlueTranslateLawExtension.jA y a ha)
     have h2 := congrArg (· ≫ pullback.fst y y) this
     simp only [Category.assoc, pullback.lift_fst] at h2
     exact h2
-  have c2 : pullback.fst (p13 y) (jA y a ha) ≫ pullback.snd (pullback.fst y y ≫ y) y =
-      pullback.snd (p13 y) (jA y a ha) := by
-    have := pullback.condition (f := p13 y) (g := jA y a ha)
+  have c2 : pullback.fst (p13 y) (FermatProofs.NeronTranslateGluingDenseOpen.GlueTranslateLawExtension.jA y a ha) ≫ pullback.snd (pullback.fst y y ≫ y) y =
+      pullback.snd (p13 y) (FermatProofs.NeronTranslateGluingDenseOpen.GlueTranslateLawExtension.jA y a ha) := by
+    have := pullback.condition (f := p13 y) (g := FermatProofs.NeronTranslateGluingDenseOpen.GlueTranslateLawExtension.jA y a ha)
     have h2 := congrArg (· ≫ pullback.snd y y) this
     simp only [Category.assoc, pullback.lift_snd, Category.comp_id] at h2
     exact h2
 
-  have key : pullback.fst (p13 y) (jA y a ha) ≫ p23 y ≫ sA y a ha = pullback.fst (p13 y) (jA y a ha) := by
+  have key : pullback.fst (p13 y) (FermatProofs.NeronTranslateGluingDenseOpen.GlueTranslateLawExtension.jA y a ha) ≫ p23 y ≫ sA y a ha = pullback.fst (p13 y) (FermatProofs.NeronTranslateGluingDenseOpen.GlueTranslateLawExtension.jA y a ha) := by
     apply pullback.hom_ext
     · apply pullback.hom_ext
       · simp only [Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc]
@@ -560,9 +435,9 @@ theorem isPullback_sA_snd : IsPullback (sA y a ha) (pullback.snd y y) (p13 y) (j
         exact c1.symm
       · simp only [Category.assoc, pullback.lift_fst, pullback.lift_snd]
     · simp only [Category.assoc, pullback.lift_snd]
-  let e : pullback y y ≅ pullback (p13 y) (jA y a ha) :=
+  let e : pullback y y ≅ pullback (p13 y) (FermatProofs.NeronTranslateGluingDenseOpen.GlueTranslateLawExtension.jA y a ha) :=
     { hom := pullback.lift (sA y a ha) (pullback.snd y y) comm
-      inv := pullback.fst (p13 y) (jA y a ha) ≫ p23 y
+      inv := pullback.fst (p13 y) (FermatProofs.NeronTranslateGluingDenseOpen.GlueTranslateLawExtension.jA y a ha) ≫ p23 y
       hom_inv_id := by rw [pullback.lift_fst_assoc, tripleSection_proj23]
       inv_hom_id := by
         apply pullback.hom_ext
@@ -664,16 +539,7 @@ end Glue
 
 section Separated
 
-theorem range_comp_of_surjective {X₁ X₂ X₃ : Scheme.{u}} (f : X₁ ⟶ X₂) (g : X₂ ⟶ X₃)
-    (hf : Function.Surjective f.base) : Set.range (f ≫ g).base = Set.range g.base := by
-  ext z
-  constructor
-  · rintro ⟨x, rfl⟩
-    exact ⟨f.base x, (Scheme.Hom.comp_apply _ _ _).symm⟩
-  · rintro ⟨w, rfl⟩
-    obtain ⟨x, rfl⟩ := hf w
-    exact ⟨x, Scheme.Hom.comp_apply _ _ _⟩
-
+open FermatProofs.NeronTranslateGluingDenseFibres.BirationalGroupLaw (range_comp_of_surjective)
 theorem isClosed_preimage_range_diagonal {S Y' Y₁ Y₂ P : Scheme.{u}} (y' : Y' ⟶ S)
     (i₁ : Y₁ ⟶ Y') (i₂ : Y₂ ⟶ Y') [IsOpenImmersion i₁] [IsOpenImmersion i₂]
     (y₁ : Y₁ ⟶ S) (y₂ : Y₂ ⟶ S) (h₁ : y₁ = i₁ ≫ y') (h₂ : y₂ = i₂ ≫ y')
@@ -796,6 +662,7 @@ variable (U : (pullback y y).Opens) (m : SchemeHomOver (U.ι ≫ pullback.fst y 
 variable {G : Scheme.{u}} (γ : G ⟶ pullback (pullback.fst y y ≫ y) y)
 variable (a : Spec (CommRingCat.of R) ⟶ Y) (ha : a ≫ y = 𝟙 _)
 
+open FermatProofs.NeronGraphClosureUniqueness.GraphClosureInjectivity (Y3)
 abbrev auxiliaryConstruction₅ : (U : Scheme.{u}) ⟶ Y3 y :=
   pullback.lift (f := pullback.fst y y ≫ y) (g := y) U.ι m.1 m.2.symm
 
@@ -854,7 +721,7 @@ theorem exists_pτ_eq_and_exists_pι_eq [IsSeparated y] (u : ↑(U : Scheme.{u})
     rintro _ ⟨s, rfl⟩
     rw [Scheme.Hom.comp_apply, Scheme.fromSpecResidueField_apply]
     exact hu
-  obtain ⟨α, hα⟩ := exists_lift_of_isClosedImmersion (w ≫ U.ι ≫ pullback.fst y y) a hrange
+  obtain ⟨α, hα⟩ := FermatProofs.NeronTranslateGluingQuasiFinite.GlueTranslateLawGraph.exists_lift_of_isClosedImmersion (w ≫ U.ι ≫ pullback.fst y y) a hrange
   have h1 : w ≫ U.ι ≫ pullback.fst y y = (w ≫ U.ι ≫ pullback.snd y y) ≫ y ≫ a := by
     have hα' : α = (w ≫ U.ι ≫ pullback.snd y y) ≫ y := by
       rw [← Category.comp_id α, ← ha, ← Category.assoc, hα, Category.assoc, Category.assoc, Category.assoc,
@@ -868,31 +735,31 @@ theorem exists_pτ_eq_and_exists_pι_eq [IsSeparated y] (u : ↑(U : Scheme.{u})
 include hg₀ in
 
 theorem preimage_leftSlice_subset_range_proj [IsSeparated y] :
-    (jA y a ha).base ⁻¹' (U : Set ↑(pullback y y)) ⊆ Set.range (pτ y γ a ha).base := by
+    (FermatProofs.NeronTranslateGluingDenseOpen.GlueTranslateLawExtension.jA y a ha).base ⁻¹' (U : Set ↑(pullback y y)) ⊆ Set.range (pτ y γ a ha).base := by
   intro b hb
-  have hu : (U.ι ≫ pullback.fst y y).base (⟨(jA y a ha).base b, hb⟩ : ↑(U : Scheme.{u})) ∈ Set.range a.base := by
+  have hu : (U.ι ≫ pullback.fst y y).base (⟨(FermatProofs.NeronTranslateGluingDenseOpen.GlueTranslateLawExtension.jA y a ha).base b, hb⟩ : ↑(U : Scheme.{u})) ∈ Set.range a.base := by
     refine ⟨y.base b, ?_⟩
     rw [Scheme.Hom.comp_apply, Scheme.Opens.ι_apply]
-    change (y ≫ a).base b = (pullback.fst y y).base ((jA y a ha).base b)
+    change (y ≫ a).base b = (pullback.fst y y).base ((FermatProofs.NeronTranslateGluingDenseOpen.GlueTranslateLawExtension.jA y a ha).base b)
     rw [← Scheme.Hom.comp_apply, pullback.lift_fst]
   obtain ⟨⟨g, hg⟩, -⟩ := exists_pτ_eq_and_exists_pι_eq y U m γ a ha g₀ hg₀ _ hu
   refine ⟨g, ?_⟩
   rw [hg, Scheme.Hom.comp_apply, Scheme.Opens.ι_apply]
-  change (pullback.snd y y).base ((jA y a ha).base b) = b
+  change (pullback.snd y y).base ((FermatProofs.NeronTranslateGluingDenseOpen.GlueTranslateLawExtension.jA y a ha).base b) = b
   rw [← Scheme.Hom.comp_apply, pullback.lift_snd]
   rfl
 
 include hg₀ in
 
 theorem preimage_leftSlice_range_subset_range_proj [IsSeparated y] :
-    (jA y a ha).base ⁻¹' Set.range (pullback.lift (f := y) (g := y) (U.ι ≫ pullback.fst y y) m.1
+    (FermatProofs.NeronTranslateGluingDenseOpen.GlueTranslateLawExtension.jA y a ha).base ⁻¹' Set.range (pullback.lift (f := y) (g := y) (U.ι ≫ pullback.fst y y) m.1
       ((Category.assoc _ _ _).trans m.2.symm)).base ⊆ Set.range (pι y γ a ha).base := by
   rintro c ⟨u, hu⟩
   have hu' : (U.ι ≫ pullback.fst y y).base u ∈ Set.range a.base := by
     refine ⟨y.base c, ?_⟩
     rw [← pullback.lift_fst (f := y) (g := y) (U.ι ≫ pullback.fst y y) m.1 ((Category.assoc _ _ _).trans m.2.symm),
       Scheme.Hom.comp_apply, hu]
-    change (y ≫ a).base c = (pullback.fst y y).base ((jA y a ha).base c)
+    change (y ≫ a).base c = (pullback.fst y y).base ((FermatProofs.NeronTranslateGluingDenseOpen.GlueTranslateLawExtension.jA y a ha).base c)
     rw [← Scheme.Hom.comp_apply, pullback.lift_fst]
   obtain ⟨-, ⟨g, hg⟩⟩ := exists_pτ_eq_and_exists_pι_eq y U m γ a ha g₀ hg₀ _ hu'
   refine ⟨g, ?_⟩
@@ -902,93 +769,12 @@ theorem preimage_leftSlice_range_subset_range_proj [IsSeparated y] :
 
 end Points
 
-section Density
-
-variable {R : Type u} [CommRing R] {Y : Scheme.{u}} (y : Y ⟶ Spec (CommRingCat.of R))
-
-theorem mem_of_dense_fibre [TopologicalSpace.NoetherianSpace Y] (W : Set Y) (hW : IsOpen W)
-    (s : Spec (CommRingCat.of R)) (hd : Dense ((Subtype.val : {b : ↑Y // y.base b = s} → ↑Y) ⁻¹' W))
-    (x : Y) (hxs : y.base x = s) (hmax : ∀ x' : Y, x' ⤳ x → y.base x' = y.base x → x' = x) : x ∈ W := by
-  set e := y.fiberι s with he
-  have hemb : Topology.IsEmbedding e.base := e.isEmbedding
-  have hrange : Set.range e.base = y.base ⁻¹' {s} := y.range_fiberι s
-  obtain ⟨ξ, hξ⟩ : x ∈ Set.range e.base := by rw [hrange]; exact hxs
-  have : TopologicalSpace.NoetherianSpace ↑(y.fiber s) := hemb.isInducing.noetherianSpace
-
-  have hd' : Dense (e.base ⁻¹' W) := by
-    rw [hemb.isInducing.dense_iff]
-    intro ζ
-    have hζ : e.base ζ ∈ y.base ⁻¹' {s} := hrange ▸ ⟨ζ, rfl⟩
-    have h1 : (⟨e.base ζ, hζ⟩ : {b : ↑Y // y.base b = s}) ∈
-        closure ((Subtype.val : {b : ↑Y // y.base b = s} → ↑Y) ⁻¹' W) := hd _
-    rw [closure_subtype] at h1
-    refine closure_mono ?_ h1
-    rintro _ ⟨⟨b, hb⟩, hbW, rfl⟩
-    obtain ⟨ζ', rfl⟩ : b ∈ Set.range e.base := by rw [hrange]; exact hb
-    exact ⟨ζ', hbW, rfl⟩
-  have hmax' : ∀ ξ' : ↑(y.fiber s), ξ' ⤳ ξ → ξ' = ξ := by
-    intro ξ' hξ'
-    apply hemb.injective
-    rw [hξ]
-    refine hmax _ (hξ ▸ hξ'.map e.base.hom.continuous) ?_
-    have h1 : e.base ξ' ∈ y.base ⁻¹' {s} := hrange ▸ ⟨ξ', rfl⟩
-    rw [h1, hxs]
-  have := mem_of_dense_of_forall_specializes (e.base.hom.continuous.isOpen_preimage W hW) hd' ξ hmax'
-  rwa [Set.mem_preimage, hξ] at this
-
-variable (a : Spec (CommRingCat.of R) ⟶ Y) (ha : a ≫ y = 𝟙 _)
-
-theorem dense_fibre_leftSlice [IsSeparated y] (S : Set ↑(pullback y y)) (s : Spec (CommRingCat.of R))
-    (hS : Dense ((Subtype.val : {q : ↑(pullback y y) // (pullback.fst y y).base q = a.base s} →
-      ↑(pullback y y)) ⁻¹' S)) :
-    Dense ((Subtype.val : {b : ↑Y // y.base b = s} → ↑Y) ⁻¹' ((jA y a ha).base ⁻¹' S)) := by
-
-  have : IsClosedImmersion (jA y a ha ≫ pullback.snd y y) := by rw [pullback.lift_snd]; infer_instance
-  have : IsClosedImmersion (jA y a ha) := IsClosedImmersion.of_comp (jA y a ha) (pullback.snd y y)
-  have hainj : Function.Injective a.base := by
-    intro s₁ s₂ h
-    have := congrArg y.base h
-    rwa [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, ha] at this
-
-  let φ : {b : ↑Y // y.base b = s} → {q : ↑(pullback y y) // (pullback.fst y y).base q = a.base s} :=
-    fun b => ⟨(jA y a ha).base b.1, by rw [← Scheme.Hom.comp_apply, pullback.lift_fst, Scheme.Hom.comp_apply, b.2]⟩
-  have hφc : Continuous φ := ((jA y a ha).base.hom.continuous.comp continuous_subtype_val).subtype_mk _
-  have hφi : Topology.IsInducing φ := by
-    refine Topology.IsInducing.of_comp hφc continuous_subtype_val ?_
-    exact (jA y a ha).isClosedEmbedding.isInducing.comp Topology.IsInducing.subtypeVal
-  have hE : pullback.fst (pullback.fst y y) a = (pullback.fst (pullback.fst y y) a ≫ pullback.snd y y) ≫ jA y a ha := by
-    apply pullback.hom_ext
-    · rw [Category.assoc, pullback.lift_fst, pullback.condition, Category.assoc, ← pullback.condition_assoc,
-        reassoc_of% (pullback.condition (f := pullback.fst y y) (g := a)), reassoc_of% ha]
-    · rw [Category.assoc, pullback.lift_snd, Category.comp_id]
-  have hφs : Function.Surjective φ := by
-    rintro ⟨q, hq⟩
-    obtain ⟨z, hz⟩ : q ∈ Set.range (pullback.fst (pullback.fst y y) a).base := by
-      rw [Scheme.Pullback.range_fst]; exact ⟨s, hq.symm⟩
-    refine ⟨⟨(pullback.snd y y).base q, hainj ?_⟩, ?_⟩
-    · change a.base (y.base ((pullback.snd y y).base q)) = a.base s
-      congr 1
-      rw [← Scheme.Hom.comp_apply, ← pullback.condition, Scheme.Hom.comp_apply, hq, ← Scheme.Hom.comp_apply, ha]
-      rfl
-    · apply Subtype.ext
-      change (jA y a ha).base ((pullback.snd y y).base q) = q
-      conv_rhs => rw [← hz, hE]
-      rw [Scheme.Hom.comp_apply, Scheme.Hom.comp_apply, hz]
-  have hpre : ((Subtype.val : {b : ↑Y // y.base b = s} → ↑Y) ⁻¹' ((jA y a ha).base ⁻¹' S)) =
-      φ ⁻¹' ((Subtype.val : {q : ↑(pullback y y) // (pullback.fst y y).base q = a.base s} → ↑(pullback y y)) ⁻¹' S) :=
-    rfl
-  rw [hpre, hφi.dense_iff]
-  intro b
-  rw [Set.image_preimage_eq _ hφs, hS.closure_eq]
-  exact Set.mem_univ _
-
-end Density
-
 end GlueTranslateSeparated
 p2m_reactivate "FermatProofs.NeronSeparatedTranslateGluing.GlueTranslateSeparated"
 
+open FermatProofs.NeronTranslateGluingDenseOpen.GlueTranslateLawExtension (dense_fibre_leftSlice mem_of_dense_fibre)
 open GlueTranslateSeparated in
-theorem solution
+theorem _root_.NeronModelInfra.exists_isSeparated_isOpenImmersion_isPullback_glue_translate_of_isClosedImmersion_of_section
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     {Y : Scheme.{u}} (y : Y ⟶ Spec (CommRingCat.of R))
     [Smooth y] [IsSeparated y] [LocallyOfFiniteType y] [QuasiCompact y]
@@ -1043,7 +829,7 @@ theorem solution
   have : IsNoetherian Y := {}
   have : IsReduced (U : Scheme.{u}) :=
     AlgebraicGeometry.Smooth.isReduced_of_isReduced_of_isLocallyNoetherian (U.ι ≫ pullback.fst y y ≫ y)
-  obtain ⟨g₀, hg₀⟩ := exists_lift_of_isClosedImmersion (auxiliaryConstruction₅ y U m) γ hγ
+  obtain ⟨g₀, hg₀⟩ := FermatProofs.NeronTranslateGluingQuasiFinite.GlueTranslateLawGraph.exists_lift_of_isClosedImmersion (auxiliaryConstruction₅ y U m) γ hγ
 
   refine ⟨Yg y γ a ha, yg y γ a ha, ⟨ιg y γ a ha, inclusionChart_gluedStructureMap y γ a ha⟩, ⟨τg y γ a ha, translateChart_gluedStructureMap y γ a ha⟩,
     smooth_gluedStructureMap y γ a ha, isSeparated_gluedStructureMap y γ a ha, locallyOfFiniteType_gluedStructureMap y γ a ha, quasiCompact_gluedStructureMap y γ a ha,
@@ -1091,61 +877,6 @@ end NeronSeparatedTranslateGluing
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-
-universe u
-
-theorem NeronModelInfra.exists_isSeparated_isOpenImmersion_isPullback_glue_translate_of_isClosedImmersion_of_section
-    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    {Y : Scheme.{u}} (y : Y ⟶ Spec (CommRingCat.of R))
-    [Smooth y] [IsSeparated y] [LocallyOfFiniteType y] [QuasiCompact y]
-    (U : (pullback y y).Opens) (m : SchemeHomOver (U.ι ≫ pullback.fst y y ≫ y) y)
-    (hU₁ : ∀ x : Y,
-      Dense ((Subtype.val : {q : ↑(pullback y y) // (pullback.fst y y).base q = x} → ↑(pullback y y)) ⁻¹'
-          (U : Set ↑(pullback y y))))
-    (hΦ₁ : ∀ x : Y,
-      Dense ((Subtype.val : {q : ↑(pullback y y) // (pullback.fst y y).base q = x} → ↑(pullback y y)) ⁻¹'
-          (Set.range (pullback.lift (f := y) (g := y) (U.ι ≫ pullback.fst y y) m.1
-            ((Category.assoc _ _ _).trans m.2.symm)).base)))
-    {G : Scheme.{u}} (γ : G ⟶ pullback (pullback.fst y y ≫ y) y) [IsClosedImmersion γ]
-    (hγ : Set.range (pullback.lift (f := pullback.fst y y ≫ y) (g := y) U.ι m.1 m.2.symm).base ⊆
-      Set.range γ.base)
-    [IsOpenImmersion (γ ≫ pullback.fst (pullback.fst y y ≫ y) y)]
-    [IsOpenImmersion (γ ≫ pullback.lift (f := y) (g := y)
-        (pullback.fst (pullback.fst y y ≫ y) y ≫ pullback.fst y y) (pullback.snd (pullback.fst y y ≫ y) y)
-        (by rw [Category.assoc]; exact pullback.condition))]
-    (a : Spec (CommRingCat.of R) ⟶ Y) (ha : a ≫ y = 𝟙 _) :
-    ∃ (Y' : Scheme.{u}) (y' : Y' ⟶ Spec (CommRingCat.of R)) (ι τ : SchemeHomOver y y'),
-      Smooth y' ∧ IsSeparated y' ∧ LocallyOfFiniteType y' ∧ QuasiCompact y' ∧
-      IsOpenImmersion ι.1 ∧ IsOpenImmersion τ.1 ∧
-      (∀ p : Y', p ∈ Set.range ι.1.base ∨ p ∈ Set.range τ.1.base) ∧
-      (∀ p : Y', (∀ p' : Y', p' ⤳ p → y'.base p' = y'.base p → p' = p) → p ∈ Set.range ι.1.base) ∧
-      (∀ p : Y', (∀ p' : Y', p' ⤳ p → y'.base p' = y'.base p → p' = p) → p ∈ Set.range τ.1.base) ∧
-      IsPullback
-        (pullback.snd γ
-            (pullback.lift (f := pullback.fst y y ≫ y) (g := y)
-              (pullback.lift (f := y) (g := y) (pullback.fst y y ≫ y ≫ a) (pullback.fst y y)
-                (by rw [Category.assoc, Category.assoc, ha, Category.comp_id]))
-              (pullback.snd y y)
-              (by rw [pullback.lift_fst_assoc, Category.assoc, Category.assoc, ha, Category.comp_id,
-                pullback.condition])) ≫ pullback.fst y y)
-        (pullback.snd γ
-            (pullback.lift (f := pullback.fst y y ≫ y) (g := y)
-              (pullback.lift (f := y) (g := y) (pullback.fst y y ≫ y ≫ a) (pullback.fst y y)
-                (by rw [Category.assoc, Category.assoc, ha, Category.comp_id]))
-              (pullback.snd y y)
-              (by rw [pullback.lift_fst_assoc, Category.assoc, Category.assoc, ha, Category.comp_id,
-                pullback.condition])) ≫ pullback.snd y y)
-        τ.1 ι.1 ∧
-      (∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x : SchemeHomOver t y)
-          (w : SchemeHomOver t (U.ι ≫ pullback.fst y y ≫ y)),
-        w.1 ≫ U.ι ≫ pullback.fst y y = t ≫ a → w.1 ≫ U.ι ≫ pullback.snd y y = x.1 →
-        x.1 ≫ τ.1 = w.1 ≫ m.1 ≫ ι.1) := by p2m_exact_reverting @_root_.FermatProofs.NeronSeparatedTranslateGluing.solution
-end
-section
 namespace FermatProofs.NeronTranslateGluingBaseChange
 
 set_option autoImplicit false
@@ -1161,16 +892,6 @@ namespace GlueTranslateStep
 
 section General
 
-theorem exists_lift_of_isClosedImmersion {D G Z : Scheme.{u}} [IsReduced D] (f : D ⟶ Z) (γ : G ⟶ Z)
-    [IsClosedImmersion γ] (h : Set.range f.base ⊆ Set.range γ.base) : ∃ g : D ⟶ G, g ≫ γ = f := by
-  have : Surjective (pullback.fst f γ) := ⟨by
-    rw [← Set.range_eq_univ, Scheme.Pullback.range_fst, Set.eq_univ_iff_forall]
-    intro d
-    exact h ⟨d, rfl⟩⟩
-  have : IsIso (pullback.fst f γ) := isIso_of_isClosedImmersion_of_surjective _
-  exact ⟨inv (pullback.fst f γ) ≫ pullback.snd f γ, by
-    rw [Category.assoc, ← pullback.condition, IsIso.inv_hom_id_assoc]⟩
-
 theorem specMap_apply_ne_closedPoint {A B : Type u} [CommRing A] [IsLocalRing A] [CommRing B] [IsDomain B]
     [IsLocalRing B] [Ring.DimensionLEOne B] (hA : IsLocalRing.maximalIdeal A ≠ ⊥) (f : A →+* B)
     (hf : Function.Injective f) (p : ↥(Spec (CommRingCat.of B))) (hp : p ≠ IsLocalRing.closedPoint B) :
@@ -1185,14 +906,6 @@ theorem specMap_apply_ne_closedPoint {A B : Type u} [CommRing A] [IsLocalRing A]
     exact this
   rw [PrimeSpectrum.comap_asIdeal, hbot, Ideal.comap_bot_of_injective f hf] at h'
   exact hA h'.symm
-
-theorem dense_of_forall_dense_fibre {X Z : Type*} [TopologicalSpace X] (p : X → Z) (S : Set X)
-    (h : ∀ z : Z, Dense ((Subtype.val : {x : X // p x = z} → X) ⁻¹' S)) : Dense S := by
-  intro x
-  have hx : (⟨x, rfl⟩ : {x' : X // p x' = p x}) ∈
-      closure ((Subtype.val : {x' : X // p x' = p x} → X) ⁻¹' S) := h (p x) ⟨x, rfl⟩
-  rw [closure_subtype] at hx
-  exact closure_mono (Set.image_preimage_subset _ _) hx
 
 theorem maximal_fst_of_maximal {X S Z : Scheme.{u}} (f : X ⟶ S) (g : Z ⟶ S) (p : ↑(pullback f g))
     (hp : ∀ p' : ↑(pullback f g), p' ⤳ p → (pullback.snd f g).base p' = (pullback.snd f g).base p → p' = p) :
@@ -1284,21 +997,13 @@ structure Strict : Prop where
       q.1 ≫ U.ι ≫ pullback.fst y y = u.1 ≫ U.ι ≫ pullback.fst y y → q.1 ≫ U.ι ≫ pullback.snd y y = v.1 ≫ m.1 →
       p.1 ≫ m.1 = q.1 ≫ m.1
 
-def jA (a : Spec (CommRingCat.of A) ⟶ Y) (ha : a ≫ y = 𝟙 _) : Y ⟶ pullback y y :=
-  pullback.lift (f := y) (g := y) (y ≫ a) (𝟙 Y) (by rw [Category.assoc, ha, Category.comp_id, Category.id_comp])
-
-@[reassoc (attr := simp)]
-theorem jA_fst (a : Spec (CommRingCat.of A) ⟶ Y) (ha : a ≫ y = 𝟙 _) : jA y a ha ≫ pullback.fst y y = y ≫ a :=
-  pullback.lift_fst _ _ _
-
-@[reassoc (attr := simp)]
-theorem jA_snd (a : Spec (CommRingCat.of A) ⟶ Y) (ha : a ≫ y = 𝟙 _) : jA y a ha ≫ pullback.snd y y = 𝟙 Y :=
-  pullback.lift_snd _ _ _
-
+open FermatProofs.NeronOpenImmersionOfQuasiFinite.QuasiFiniteShearOpenImmersion (dense_of_forall_dense_fibre)
+open FermatProofs.NeronTranslateGluingDenseFibres.BirationalGroupLaw (jA_snd)
+open FermatProofs.NeronTranslateGluingQuasiFinite.GlueTranslateLawGraph (jA_fst)
 theorem dense_preimage_sectionSlice (a : Spec (CommRingCat.of A) ⟶ Y) (ha : a ≫ y = 𝟙 _) (S : Set ↑(pullback y y))
     (hS : ∀ x : Y, Dense ((Subtype.val : {q : ↑(pullback y y) // (pullback.fst y y).base q = x} →
       ↑(pullback y y)) ⁻¹' S)) :
-    Dense ((jA y a ha).base ⁻¹' S) := by
+    Dense ((FermatProofs.NeronTranslateGluingDenseFibres.BirationalGroupLaw.jA y a ha).base ⁻¹' S) := by
   have hainj : Function.Injective a.base := by
     intro s₁ s₂ h
     have := congrArg y.base h
@@ -1306,20 +1011,20 @@ theorem dense_preimage_sectionSlice (a : Spec (CommRingCat.of A) ⟶ Y) (ha : a 
   refine dense_of_forall_dense_fibre y.base _ fun s => ?_
 
   let φ : {b : ↑Y // y.base b = s} → {q : ↑(pullback y y) // (pullback.fst y y).base q = a.base s} :=
-    fun b => ⟨(jA y a ha).base b.1, by rw [← Scheme.Hom.comp_apply, jA_fst, Scheme.Hom.comp_apply, b.2]⟩
-  have hφc : Continuous φ := ((jA y a ha).base.hom.continuous.comp continuous_subtype_val).subtype_mk _
-  have hji : Topology.IsInducing (jA y a ha).base := by
-    refine Topology.IsInducing.of_comp (jA y a ha).continuous (pullback.snd y y).continuous ?_
-    have : (pullback.snd y y).base ∘ (jA y a ha).base = id := by
+    fun b => ⟨(FermatProofs.NeronTranslateGluingDenseFibres.BirationalGroupLaw.jA y a ha).base b.1, by rw [← Scheme.Hom.comp_apply, jA_fst, Scheme.Hom.comp_apply, b.2]⟩
+  have hφc : Continuous φ := ((FermatProofs.NeronTranslateGluingDenseFibres.BirationalGroupLaw.jA y a ha).base.hom.continuous.comp continuous_subtype_val).subtype_mk _
+  have hji : Topology.IsInducing (FermatProofs.NeronTranslateGluingDenseFibres.BirationalGroupLaw.jA y a ha).base := by
+    refine Topology.IsInducing.of_comp (FermatProofs.NeronTranslateGluingDenseFibres.BirationalGroupLaw.jA y a ha).continuous (pullback.snd y y).continuous ?_
+    have : (pullback.snd y y).base ∘ (FermatProofs.NeronTranslateGluingDenseFibres.BirationalGroupLaw.jA y a ha).base = id := by
       funext b
-      change ((jA y a ha) ≫ pullback.snd y y).base b = b
+      change ((FermatProofs.NeronTranslateGluingDenseFibres.BirationalGroupLaw.jA y a ha) ≫ pullback.snd y y).base b = b
       rw [jA_snd]; rfl
     rw [this]; exact Topology.IsInducing.id
   have hφi : Topology.IsInducing φ := by
     refine Topology.IsInducing.of_comp hφc continuous_subtype_val ?_
     exact hji.comp Topology.IsInducing.subtypeVal
   have hE : pullback.fst (pullback.fst y y) a =
-      (pullback.fst (pullback.fst y y) a ≫ pullback.snd y y) ≫ jA y a ha := by
+      (pullback.fst (pullback.fst y y) a ≫ pullback.snd y y) ≫ FermatProofs.NeronTranslateGluingDenseFibres.BirationalGroupLaw.jA y a ha := by
     apply pullback.hom_ext
     · rw [Category.assoc, jA_fst, pullback.condition, Category.assoc, ← pullback.condition_assoc,
         reassoc_of% (pullback.condition (f := pullback.fst y y) (g := a)), reassoc_of% ha]
@@ -1334,10 +1039,10 @@ theorem dense_preimage_sectionSlice (a : Spec (CommRingCat.of A) ⟶ Y) (ha : a 
       rw [← Scheme.Hom.comp_apply, ← pullback.condition, Scheme.Hom.comp_apply, hq, ← Scheme.Hom.comp_apply, ha]
       rfl
     · apply Subtype.ext
-      change (jA y a ha).base ((pullback.snd y y).base q) = q
+      change (FermatProofs.NeronTranslateGluingDenseFibres.BirationalGroupLaw.jA y a ha).base ((pullback.snd y y).base q) = q
       conv_rhs => rw [← hz, hE]
       rw [Scheme.Hom.comp_apply, Scheme.Hom.comp_apply, hz]
-  have hpre : ((Subtype.val : {b : ↑Y // y.base b = s} → ↑Y) ⁻¹' ((jA y a ha).base ⁻¹' S)) =
+  have hpre : ((Subtype.val : {b : ↑Y // y.base b = s} → ↑Y) ⁻¹' ((FermatProofs.NeronTranslateGluingDenseFibres.BirationalGroupLaw.jA y a ha).base ⁻¹' S)) =
       φ ⁻¹' ((Subtype.val : {q : ↑(pullback y y) // (pullback.fst y y).base q = a.base s} → ↑(pullback y y)) ⁻¹' S) :=
     rfl
   rw [hpre, hφi.dense_iff]
@@ -1346,10 +1051,6 @@ theorem dense_preimage_sectionSlice (a : Spec (CommRingCat.of A) ⟶ Y) (ha : a 
   exact Set.mem_univ _
 
 end StrictLaw
-
-abbrev bS (A B : Type u) [CommRing A] [CommRing B] [Algebra A B] :
-    Spec (CommRingCat.of B) ⟶ Spec (CommRingCat.of A) :=
-  Spec.map (CommRingCat.ofHom (algebraMap A B))
 
 structure Ctx : Type (u + 1) where
   R : Type u
@@ -1436,11 +1137,11 @@ scoped instance : Module.FaithfullyFlat C.R' C.R'' := C.ff''
 scoped instance : Algebra C.R C.R'' := C.algR''
 scoped instance : IsScalarTower C.R C.R' C.R'' := C.tower
 
-abbrev s' : Spec (CommRingCat.of C.R') ⟶ Spec (CommRingCat.of C.R) := bS C.R C.R'
+abbrev s' : Spec (CommRingCat.of C.R') ⟶ Spec (CommRingCat.of C.R) := FermatProofs.S_AlgebraicGeometry_IsClosedImmersion_exists_fg_subalgebra_of_isClosedImmersion_pullback_map.ClosedImmersionDescentFG.ι C.R C.R'
 
-abbrev s'' : Spec (CommRingCat.of C.R'') ⟶ Spec (CommRingCat.of C.R) := bS C.R C.R''
+abbrev s'' : Spec (CommRingCat.of C.R'') ⟶ Spec (CommRingCat.of C.R) := FermatProofs.S_AlgebraicGeometry_IsClosedImmersion_exists_fg_subalgebra_of_isClosedImmersion_pullback_map.ClosedImmersionDescentFG.ι C.R C.R''
 
-abbrev t : Spec (CommRingCat.of C.R'') ⟶ Spec (CommRingCat.of C.R') := bS C.R' C.R''
+abbrev t : Spec (CommRingCat.of C.R'') ⟶ Spec (CommRingCat.of C.R') := FermatProofs.S_AlgebraicGeometry_IsClosedImmersion_exists_fg_subalgebra_of_isClosedImmersion_pullback_map.ClosedImmersionDescentFG.ι C.R' C.R''
 
 theorem t_s' : C.t ≫ C.s' = C.s'' := by
   rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, ← IsScalarTower.algebraMap_eq]
@@ -1611,10 +1312,11 @@ theorem mem_Up_of_ne (q : ↥(pullback C.yp C.yp))
   rw [← Scheme.Hom.comp_apply, e, Scheme.Hom.comp_apply]
   exact C.t_ne _ hq
 
-abbrev sectionSliceMap : C.Yp ⟶ pullback C.yp C.yp := jA C.yp C.ap C.section_comp_structureMap_eq_id
+abbrev sectionSliceMap : C.Yp ⟶ pullback C.yp C.yp := FermatProofs.NeronTranslateGluingDenseFibres.BirationalGroupLaw.jA C.yp C.ap C.section_comp_structureMap_eq_id
 
 abbrev W₀ : C.Yp.Opens := C.sectionSliceMap ⁻¹ᵁ C.Up
 
+open FermatProofs.NeronTranslateGluingQuasiFinite.GlueTranslateLawGraph (jA_fst_assoc)
 theorem mem_W₀_of_ne (z : ↥C.Yp) (hz : C.yp.base z ≠ IsLocalRing.closedPoint C.R'') : z ∈ C.W₀ := by
   change C.sectionSliceMap.base z ∈ C.Up
   apply C.mem_Up_of_ne
@@ -1627,10 +1329,12 @@ abbrev jW : (C.W₀ : Scheme.{u}) ⟶ C.Up := C.sectionSliceMap.resLE C.Up C.W�
 
 theorem sliceRestrict_comp_incl : C.jW ≫ C.Up.ι = C.W₀.ι ≫ C.sectionSliceMap := Scheme.Hom.resLE_comp_ι _ _
 
+open FermatProofs.NeronTranslateGluingQuasiFinite.GlueTranslateLawGraph (jA_fst)
 @[reassoc]
 theorem jW_comp_incl_comp_fst : C.jW ≫ C.Up.ι ≫ pullback.fst C.yp C.yp = (C.W₀.ι ≫ C.yp) ≫ C.ap := by
   rw [reassoc_of% C.sliceRestrict_comp_incl, jA_fst, Category.assoc]
 
+open FermatProofs.NeronTranslateGluingDenseFibres.BirationalGroupLaw (jA_snd)
 @[reassoc]
 theorem jW_comp_incl_comp_snd : C.jW ≫ C.Up.ι ≫ pullback.snd C.yp C.yp = C.W₀.ι := by
   rw [reassoc_of% C.sliceRestrict_comp_incl, jA_snd, Category.comp_id]
@@ -1730,6 +1434,7 @@ variable (C : Ctx.{u})
 theorem dense_W₀ (G : Glued C) : Dense (C.W₀ : Set ↥C.Yp) :=
   dense_preimage_sectionSlice C.yp C.ap C.section_comp_structureMap_eq_id _ G.hSp.hU₁
 
+open FermatProofs.NeronTranslateGluingQuasiFinite.GlueTranslateLawGraph (jA_fst_assoc)
 theorem tr_W₀ (G : Glued C) : C.W₀.ι ≫ G.τ.1 = C.jW ≫ G.mp.1 ≫ G.jj.1 :=
   G.tr (C.W₀.ι ≫ C.yp) ⟨C.W₀.ι, rfl⟩
     ⟨C.jW, by rw [reassoc_of% C.sliceRestrict_comp_incl, jA_fst_assoc, section_comp_structureMap_eq_id, Category.comp_id]⟩
@@ -1883,7 +1588,7 @@ theorem progress (G : Glued C) :
   have : IsReduced (G.U'' : Scheme.{u}) :=
     AlgebraicGeometry.Smooth.isReduced_of_isReduced_of_isLocallyNoetherian
       (G.U''.ι ≫ pullback.fst G.y'' G.y'' ≫ G.y'')
-  obtain ⟨g₀, hg₀⟩ := exists_lift_of_isClosedImmersion auxiliaryConstruction₅ γ₂ hsub
+  obtain ⟨g₀, hg₀⟩ := FermatProofs.NeronTranslateGluingQuasiFinite.GlueTranslateLawGraph.exists_lift_of_isClosedImmersion auxiliaryConstruction₅ γ₂ hsub
   have hM : (pullback G.y'' G.y'').homOfLE hle ≫ M₀ = G.m''.1 := by
     have h1 : (pullback G.y'' G.y'').homOfLE hle ≫ l = g₀ := by
       rw [← cancel_mono q12, Category.assoc]
@@ -1947,7 +1652,7 @@ end GlueTranslateStep
 p2m_reactivate "FermatProofs.NeronTranslateGluingBaseChange.GlueTranslateStep.Ctx FermatProofs.NeronTranslateGluingBaseChange.GlueTranslateStep.Glued FermatProofs.NeronTranslateGluingBaseChange.GlueTranslateStep"
 
 open GlueTranslateStep in
-theorem solution
+theorem _root_.NeronModelInfra.exists_glue_translate_baseChange_isOpenImmersion_forall_range_subset_of_forall_dense_preimage_fibre
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     {Y : Scheme.{u}} (y : Y ⟶ Spec (CommRingCat.of R))
     [Smooth y] [IsSeparated y] [LocallyOfFiniteType y] [QuasiCompact y]
@@ -2121,170 +1826,4 @@ theorem solution
 end
 end NeronTranslateGluingBaseChange
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-
-universe u
-
-theorem NeronModelInfra.exists_glue_translate_baseChange_isOpenImmersion_forall_range_subset_of_forall_dense_preimage_fibre
-    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    {Y : Scheme.{u}} (y : Y ⟶ Spec (CommRingCat.of R))
-    [Smooth y] [IsSeparated y] [LocallyOfFiniteType y] [QuasiCompact y]
-    (U : (pullback y y).Opens) (m : SchemeHomOver (U.ι ≫ pullback.fst y y ≫ y) y)
-    (hU₁ : ∀ x : Y,
-      Dense ((Subtype.val : {q : ↑(pullback y y) // (pullback.fst y y).base q = x} → ↑(pullback y y)) ⁻¹'
-          (U : Set ↑(pullback y y))))
-    (hU₂ : ∀ x : Y,
-      Dense ((Subtype.val : {q : ↑(pullback y y) // (pullback.snd y y).base q = x} → ↑(pullback y y)) ⁻¹'
-          (U : Set ↑(pullback y y))))
-    (hΦ : IsOpenImmersion
-      (pullback.lift (f := y) (g := y) (U.ι ≫ pullback.fst y y) m.1
-            ((Category.assoc _ _ _).trans m.2.symm)))
-    (hΦ₁ : ∀ x : Y,
-      Dense ((Subtype.val : {q : ↑(pullback y y) // (pullback.fst y y).base q = x} → ↑(pullback y y)) ⁻¹'
-          (Set.range (pullback.lift (f := y) (g := y) (U.ι ≫ pullback.fst y y) m.1
-            ((Category.assoc _ _ _).trans m.2.symm)).base)))
-    (hΦ₂ : ∀ x : Y,
-      Dense ((Subtype.val : {q : ↑(pullback y y) // (pullback.snd y y).base q = x} → ↑(pullback y y)) ⁻¹'
-          (Set.range (pullback.lift (f := y) (g := y) (U.ι ≫ pullback.fst y y) m.1
-            ((Category.assoc _ _ _).trans m.2.symm)).base)))
-    (hΨ : IsOpenImmersion
-      (pullback.lift (f := y) (g := y) m.1 (U.ι ≫ pullback.snd y y)
-            (m.2.trans (by rw [Category.assoc, pullback.condition]))))
-    (hΨ₁ : ∀ x : Y,
-      Dense ((Subtype.val : {q : ↑(pullback y y) // (pullback.fst y y).base q = x} → ↑(pullback y y)) ⁻¹'
-          (Set.range (pullback.lift (f := y) (g := y) m.1 (U.ι ≫ pullback.snd y y)
-            (m.2.trans (by rw [Category.assoc, pullback.condition]))).base)))
-    (hΨ₂ : ∀ x : Y,
-      Dense ((Subtype.val : {q : ↑(pullback y y) // (pullback.snd y y).base q = x} → ↑(pullback y y)) ⁻¹'
-          (Set.range (pullback.lift (f := y) (g := y) m.1 (U.ι ≫ pullback.snd y y)
-            (m.2.trans (by rw [Category.assoc, pullback.condition]))).base)))
-    (hassoc : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
-        (u v p q : SchemeHomOver t (U.ι ≫ pullback.fst y y ≫ y)),
-      u.1 ≫ U.ι ≫ pullback.snd y y = v.1 ≫ U.ι ≫ pullback.fst y y →
-      p.1 ≫ U.ι ≫ pullback.fst y y = u.1 ≫ m.1 → p.1 ≫ U.ι ≫ pullback.snd y y = v.1 ≫ U.ι ≫ pullback.snd y y →
-      q.1 ≫ U.ι ≫ pullback.fst y y = u.1 ≫ U.ι ≫ pullback.fst y y → q.1 ≫ U.ι ≫ pullback.snd y y = v.1 ≫ m.1 →
-      p.1 ≫ m.1 = q.1 ≫ m.1)
-    (hUK : ∀ q : ↑(pullback y y), (pullback.fst y y ≫ y).base q ≠ IsLocalRing.closedPoint R → q ∈ U)
-    (R' : Type u) [CommRing R'] [IsDomain R'] [IsDiscreteValuationRing R'] [Algebra R R']
-    [Module.FaithfullyFlat R R']
-    {Y' : Scheme.{u}} (y' : Y' ⟶ Spec (CommRingCat.of R'))
-    [Smooth y'] [IsSeparated y'] [LocallyOfFiniteType y'] [QuasiCompact y']
-    (ι : SchemeHomOver (pullback.snd y (Spec.map (CommRingCat.ofHom (algebraMap R R')))) y') [IsOpenImmersion ι.1]
-    (hgen : ∀ p : Y', y'.base p ≠ IsLocalRing.closedPoint R' → p ∈ Set.range ι.1.base)
-    (hmax : ∀ p : Y', (∀ p' : Y', p' ⤳ p → y'.base p' = y'.base p → p' = p) → p ∈ Set.range ι.1.base)
-    (U' : (pullback y' y').Opens) (m' : SchemeHomOver (U'.ι ≫ pullback.fst y' y' ≫ y') y')
-    (hU'₁ : ∀ x : Y',
-      Dense ((Subtype.val : {q : ↑(pullback y' y') // (pullback.fst y' y').base q = x} → ↑(pullback y' y')) ⁻¹'
-          (U' : Set ↑(pullback y' y'))))
-    (hU'₂ : ∀ x : Y',
-      Dense ((Subtype.val : {q : ↑(pullback y' y') // (pullback.snd y' y').base q = x} → ↑(pullback y' y')) ⁻¹'
-          (U' : Set ↑(pullback y' y'))))
-    (hΦ' : IsOpenImmersion
-      (pullback.lift (f := y') (g := y') (U'.ι ≫ pullback.fst y' y') m'.1
-            ((Category.assoc _ _ _).trans m'.2.symm)))
-    (hΦ'₁ : ∀ x : Y',
-      Dense ((Subtype.val : {q : ↑(pullback y' y') // (pullback.fst y' y').base q = x} → ↑(pullback y' y')) ⁻¹'
-          (Set.range (pullback.lift (f := y') (g := y') (U'.ι ≫ pullback.fst y' y') m'.1
-            ((Category.assoc _ _ _).trans m'.2.symm)).base)))
-    (hΦ'₂ : ∀ x : Y',
-      Dense ((Subtype.val : {q : ↑(pullback y' y') // (pullback.snd y' y').base q = x} → ↑(pullback y' y')) ⁻¹'
-          (Set.range (pullback.lift (f := y') (g := y') (U'.ι ≫ pullback.fst y' y') m'.1
-            ((Category.assoc _ _ _).trans m'.2.symm)).base)))
-    (hΨ' : IsOpenImmersion
-      (pullback.lift (f := y') (g := y') m'.1 (U'.ι ≫ pullback.snd y' y')
-            (m'.2.trans (by rw [Category.assoc, pullback.condition]))))
-    (hΨ'₁ : ∀ x : Y',
-      Dense ((Subtype.val : {q : ↑(pullback y' y') // (pullback.fst y' y').base q = x} → ↑(pullback y' y')) ⁻¹'
-          (Set.range (pullback.lift (f := y') (g := y') m'.1 (U'.ι ≫ pullback.snd y' y')
-            (m'.2.trans (by rw [Category.assoc, pullback.condition]))).base)))
-    (hΨ'₂ : ∀ x : Y',
-      Dense ((Subtype.val : {q : ↑(pullback y' y') // (pullback.snd y' y').base q = x} → ↑(pullback y' y')) ⁻¹'
-          (Set.range (pullback.lift (f := y') (g := y') m'.1 (U'.ι ≫ pullback.snd y' y')
-            (m'.2.trans (by rw [Category.assoc, pullback.condition]))).base)))
-    (level_mul_assoc : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R'))
-        (u v p q : SchemeHomOver t (U'.ι ≫ pullback.fst y' y' ≫ y')),
-      u.1 ≫ U'.ι ≫ pullback.snd y' y' = v.1 ≫ U'.ι ≫ pullback.fst y' y' →
-      p.1 ≫ U'.ι ≫ pullback.fst y' y' = u.1 ≫ m'.1 → p.1 ≫ U'.ι ≫ pullback.snd y' y' = v.1 ≫ U'.ι ≫ pullback.snd y' y' →
-      q.1 ≫ U'.ι ≫ pullback.fst y' y' = u.1 ≫ U'.ι ≫ pullback.fst y' y' → q.1 ≫ U'.ι ≫ pullback.snd y' y' = v.1 ≫ m'.1 →
-      p.1 ≫ m'.1 = q.1 ≫ m'.1)
-    (hext : ∀ {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R'))
-        (w : SchemeHomOver (t' ≫ (Spec.map (CommRingCat.ofHom (algebraMap R R')))) (U.ι ≫ pullback.fst y y ≫ y))
-        (a b c : SchemeHomOver (t' ≫ (Spec.map (CommRingCat.ofHom (algebraMap R R')))) y),
-      a.1 = w.1 ≫ U.ι ≫ pullback.fst y y → b.1 = w.1 ≫ U.ι ≫ pullback.snd y y → c.1 = w.1 ≫ m.1 →
-      ∃ w' : SchemeHomOver t' (U'.ι ≫ pullback.fst y' y' ≫ y'),
-        w'.1 ≫ U'.ι ≫ pullback.fst y' y' = (RelativeGroupLaw.baseChangePointOfBase (Spec.map (CommRingCat.ofHom (algebraMap R R'))) a).1 ≫ ι.1 ∧
-        w'.1 ≫ U'.ι ≫ pullback.snd y' y' = (RelativeGroupLaw.baseChangePointOfBase (Spec.map (CommRingCat.ofHom (algebraMap R R'))) b).1 ≫ ι.1 ∧
-        w'.1 ≫ m'.1 = (RelativeGroupLaw.baseChangePointOfBase (Spec.map (CommRingCat.ofHom (algebraMap R R'))) c).1 ≫ ι.1)
-    (R'' : Type u) [CommRing R''] [IsDomain R''] [IsDiscreteValuationRing R''] [Algebra R' R'']
-    [Module.FaithfullyFlat R' R''] [Algebra R R''] [IsScalarTower R R' R'']
-    (a : Spec (CommRingCat.of R'') ⟶ Y) (ha : a ≫ y = Spec.map (CommRingCat.ofHom (algebraMap R R''))) :
-    ∃ (Y'' : Scheme.{u}) (y'' : Y'' ⟶ Spec (CommRingCat.of R''))
-      (ι₂ : SchemeHomOver (pullback.snd y (Spec.map (CommRingCat.ofHom (algebraMap R R'')))) y'')
-      (U'' : (pullback y'' y'').Opens) (m'' : SchemeHomOver (U''.ι ≫ pullback.fst y'' y'' ≫ y'') y''),
-      Smooth y'' ∧ IsSeparated y'' ∧ LocallyOfFiniteType y'' ∧ QuasiCompact y'' ∧
-      IsOpenImmersion ι₂.1 ∧
-      (∀ p : Y'', y''.base p ≠ IsLocalRing.closedPoint R'' → p ∈ Set.range ι₂.1.base) ∧
-      (∀ p : Y'', (∀ p' : Y'', p' ⤳ p → y''.base p' = y''.base p → p' = p) → p ∈ Set.range ι₂.1.base) ∧
-      (∀ x, Dense ((Subtype.val : {q : ↑(pullback y'' y'') // (pullback.fst y'' y'').base q = x} → ↑(pullback y'' y'')) ⁻¹'
-          (U'' : Set ↑(pullback y'' y'')))) ∧
-      (∀ x, Dense ((Subtype.val : {q : ↑(pullback y'' y'') // (pullback.snd y'' y'').base q = x} → ↑(pullback y'' y'')) ⁻¹'
-          (U'' : Set ↑(pullback y'' y'')))) ∧
-      IsOpenImmersion
-          (pullback.lift (f := y'') (g := y'') (U''.ι ≫ pullback.fst y'' y'') m''.1
-            ((Category.assoc _ _ _).trans m''.2.symm)) ∧
-      (∀ x, Dense ((Subtype.val : {q : ↑(pullback y'' y'') // (pullback.fst y'' y'').base q = x} → ↑(pullback y'' y'')) ⁻¹'
-          (Set.range (pullback.lift (f := y'') (g := y'') (U''.ι ≫ pullback.fst y'' y'') m''.1
-            ((Category.assoc _ _ _).trans m''.2.symm)).base))) ∧
-      (∀ x, Dense ((Subtype.val : {q : ↑(pullback y'' y'') // (pullback.snd y'' y'').base q = x} → ↑(pullback y'' y'')) ⁻¹'
-          (Set.range (pullback.lift (f := y'') (g := y'') (U''.ι ≫ pullback.fst y'' y'') m''.1
-            ((Category.assoc _ _ _).trans m''.2.symm)).base))) ∧
-      IsOpenImmersion
-          (pullback.lift (f := y'') (g := y'') m''.1 (U''.ι ≫ pullback.snd y'' y'')
-            (m''.2.trans (by rw [Category.assoc, pullback.condition]))) ∧
-      (∀ x, Dense ((Subtype.val : {q : ↑(pullback y'' y'') // (pullback.fst y'' y'').base q = x} → ↑(pullback y'' y'')) ⁻¹'
-          (Set.range (pullback.lift (f := y'') (g := y'') m''.1 (U''.ι ≫ pullback.snd y'' y'')
-            (m''.2.trans (by rw [Category.assoc, pullback.condition]))).base))) ∧
-      (∀ x, Dense ((Subtype.val : {q : ↑(pullback y'' y'') // (pullback.snd y'' y'').base q = x} → ↑(pullback y'' y'')) ⁻¹'
-          (Set.range (pullback.lift (f := y'') (g := y'') m''.1 (U''.ι ≫ pullback.snd y'' y'')
-            (m''.2.trans (by rw [Category.assoc, pullback.condition]))).base))) ∧
-      (∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R''))
-          (u v p q : SchemeHomOver t (U''.ι ≫ pullback.fst y'' y'' ≫ y'')),
-        u.1 ≫ U''.ι ≫ pullback.snd y'' y'' = v.1 ≫ U''.ι ≫ pullback.fst y'' y'' →
-        p.1 ≫ U''.ι ≫ pullback.fst y'' y'' = u.1 ≫ m''.1 →
-        p.1 ≫ U''.ι ≫ pullback.snd y'' y'' = v.1 ≫ U''.ι ≫ pullback.snd y'' y'' →
-        q.1 ≫ U''.ι ≫ pullback.fst y'' y'' = u.1 ≫ U''.ι ≫ pullback.fst y'' y'' →
-        q.1 ≫ U''.ι ≫ pullback.snd y'' y'' = v.1 ≫ m''.1 →
-        p.1 ≫ m''.1 = q.1 ≫ m''.1) ∧
-      (∀ {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R''))
-          (w : SchemeHomOver (t' ≫ (Spec.map (CommRingCat.ofHom (algebraMap R R'')))) (U.ι ≫ pullback.fst y y ≫ y))
-          (a b c : SchemeHomOver (t' ≫ (Spec.map (CommRingCat.ofHom (algebraMap R R'')))) y),
-        a.1 = w.1 ≫ U.ι ≫ pullback.fst y y → b.1 = w.1 ≫ U.ι ≫ pullback.snd y y → c.1 = w.1 ≫ m.1 →
-        ∃ w' : SchemeHomOver t' (U''.ι ≫ pullback.fst y'' y'' ≫ y''),
-          w'.1 ≫ U''.ι ≫ pullback.fst y'' y'' = (RelativeGroupLaw.baseChangePointOfBase (Spec.map (CommRingCat.ofHom (algebraMap R R''))) a).1 ≫ ι₂.1 ∧
-          w'.1 ≫ U''.ι ≫ pullback.snd y'' y'' = (RelativeGroupLaw.baseChangePointOfBase (Spec.map (CommRingCat.ofHom (algebraMap R R''))) b).1 ≫ ι₂.1 ∧
-          w'.1 ≫ m''.1 = (RelativeGroupLaw.baseChangePointOfBase (Spec.map (CommRingCat.ofHom (algebraMap R R''))) c).1 ≫ ι₂.1) ∧
-      (∃ a'' : Spec (CommRingCat.of R'') ⟶ Y'', a'' ≫ y'' = 𝟙 _) ∧
-      (∃ j : pullback y' (Spec.map (CommRingCat.ofHom (algebraMap R' R''))) ⟶ Y'',
-        IsOpenImmersion j ∧ j ≫ y'' = pullback.snd y' (Spec.map (CommRingCat.ofHom (algebraMap R' R''))) ∧
-        ∀ {T : Scheme.{u}} (x : T ⟶ pullback y (Spec.map (CommRingCat.ofHom (algebraMap R R''))))
-          (x₁ : T ⟶ pullback y (Spec.map (CommRingCat.ofHom (algebraMap R R')))) (x₂ : T ⟶ pullback y' (Spec.map (CommRingCat.ofHom (algebraMap R' R'')))),
-          x₁ ≫ pullback.fst y (Spec.map (CommRingCat.ofHom (algebraMap R R'))) = x ≫ pullback.fst y (Spec.map (CommRingCat.ofHom (algebraMap R R''))) →
-          x₁ ≫ pullback.snd y (Spec.map (CommRingCat.ofHom (algebraMap R R'))) = x ≫ pullback.snd y (Spec.map (CommRingCat.ofHom (algebraMap R R''))) ≫ Spec.map (CommRingCat.ofHom (algebraMap R' R'')) →
-          x₂ ≫ pullback.fst y' (Spec.map (CommRingCat.ofHom (algebraMap R' R''))) = x₁ ≫ ι.1 →
-          x₂ ≫ pullback.snd y' (Spec.map (CommRingCat.ofHom (algebraMap R' R''))) = x ≫ pullback.snd y (Spec.map (CommRingCat.ofHom (algebraMap R R''))) →
-          x₂ ≫ j = x ≫ ι₂.1) ∧
-      (∃ (D : (pullback y'' y'').Opens) (hle : U'' ≤ D)
-        (M : SchemeHomOver (D.ι ≫ pullback.fst y'' y'' ≫ y'') y''),
-        (pullback y'' y'').homOfLE hle ≫ M.1 = m''.1 ∧
-        ∀ (a₂ : Spec (CommRingCat.of R'') ⟶ pullback y (Spec.map (CommRingCat.ofHom (algebraMap R R'')))),
-          a₂ ≫ pullback.fst y (Spec.map (CommRingCat.ofHom (algebraMap R R''))) = a → a₂ ≫ pullback.snd y (Spec.map (CommRingCat.ofHom (algebraMap R R''))) = 𝟙 _ →
-          ∀ {T : Scheme.{u}} (b : T ⟶ pullback y (Spec.map (CommRingCat.ofHom (algebraMap R R'')))) (q : T ⟶ pullback y'' y''),
-            q ≫ pullback.fst y'' y'' = b ≫ pullback.snd y (Spec.map (CommRingCat.ofHom (algebraMap R R''))) ≫ a₂ ≫ ι₂.1 →
-            q ≫ pullback.snd y'' y'' = b ≫ ι₂.1 →
-            Set.range q.base ⊆ (D : Set ↑(pullback y'' y''))) := by p2m_exact_reverting @_root_.FermatProofs.NeronTranslateGluingBaseChange.solution
 end

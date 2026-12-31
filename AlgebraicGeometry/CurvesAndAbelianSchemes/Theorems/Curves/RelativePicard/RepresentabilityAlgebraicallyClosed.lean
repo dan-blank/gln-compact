@@ -572,7 +572,7 @@ theorem exists_finiteMapData (ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))
   have := geometricallyIntegral k c
   obtain ⟨𝒱⟩ := nonempty_twoAffineOpenCover k c
   obtain ⟨𝔉, h, -⟩ :=
-    SmoothProperCurve.exists_finiteMapData_le_isUnit_of_twoAffineOpenCover k c ε 𝒱 m₀
+    FermatProofs.S_AlgebraicGeometry_SmoothProperCurve_exists_finiteMapData_le_isUnit_of_twoAffineOpenCover.solution k c ε 𝒱 m₀
   exact ⟨𝔉, h⟩
 
 theorem exists_genus :
@@ -582,7 +582,7 @@ theorem exists_genus :
       (∀ D : Divisor K L, (ell D : ℤ) - ell (Kc - D) = Divisor.degree D + 1 - g') → g' = g := by
   have := geometricallyIntegral k c
   obtain ⟨𝒱⟩ := nonempty_twoAffineOpenCover k c
-  exact SmoothProperCurve.exists_genus_forall_geometricFibre_riemannRoch_imp_eq_of_twoAffineOpenCover k c 𝒱
+  exact FermatProofs.S_AlgebraicGeometry_SmoothProperCurve_exists_genus_forall_geometricFibre_riemannRoch_imp_eq_of_twoAffineOpenCover.solution k c 𝒱
 
 noncomputable def placeAt {K : Type u} [Field K] [IsAlgClosed K]
     (s : Spec (CommRingCat.of K) ⟶ Spec (CommRingCat.of k))

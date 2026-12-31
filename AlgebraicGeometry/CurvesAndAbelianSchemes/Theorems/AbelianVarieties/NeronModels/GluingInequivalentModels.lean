@@ -3,6 +3,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.Generic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.DiscreteSpecialFibreGenericStalk
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.OpenImmersions.OfStalkIsomorphism
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.IrreducibleComponentOpen
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.BirationalGroupLaws.NeronEffectiveDescent
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.BirationalGroupLaws.NeronFiniteEtaleEnlargement
 section
 namespace FermatProofs.S_Topology_IsConstructible_mem_of_mem_closure_of_forall_specializes
 
@@ -12,7 +14,7 @@ open Topology
 
 universe u
 
-theorem solution
+theorem _root_.Topology.IsConstructible.mem_of_mem_closure_of_forall_specializes
     {X : Type u} [TopologicalSpace X] {s : Set X} (hs : Topology.IsConstructible s)
     {x : X} (hx : x ∈ closure s) (hgen : ∀ y ∈ s, x ⤳ y) : x ∈ s := by
   revert hx hgen
@@ -39,18 +41,6 @@ end S_Topology_IsConstructible_mem_of_mem_closure_of_forall_specializes
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open Topology
-
-universe u
-
-theorem Topology.IsConstructible.mem_of_mem_closure_of_forall_specializes
-    {X : Type u} [TopologicalSpace X] {s : Set X} (hs : Topology.IsConstructible s)
-    {x : X} (hx : x ∈ closure s) (hgen : ∀ y ∈ s, x ⤳ y) : x ∈ s := by p2m_exact_reverting @_root_.FermatProofs.S_Topology_IsConstructible_mem_of_mem_closure_of_forall_specializes.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_mem_image_of_mem_closure_image_of_forall_specializes
 
 set_option autoImplicit false
@@ -59,7 +49,7 @@ open CategoryTheory AlgebraicGeometry Topology
 
 universe u
 
-theorem solution
+theorem _root_.AlgebraicGeometry.mem_image_of_mem_closure_image_of_forall_specializes
     {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFinitePresentation f] [QuasiCompact f]
     [CompactSpace Y] [QuasiSeparatedSpace Y] {C : Set X} (hC : Topology.IsConstructible C)
     {y : Y} (hy : y ∈ closure (f.base '' C)) (hgen : ∀ c ∈ C, y ⤳ f.base c) :
@@ -68,20 +58,6 @@ theorem solution
     (by rintro _ ⟨c, hc, rfl⟩; exact hgen c hc)
 end S_AlgebraicGeometry_mem_image_of_mem_closure_image_of_forall_specializes
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open CategoryTheory AlgebraicGeometry Topology
-
-universe u
-
-theorem AlgebraicGeometry.mem_image_of_mem_closure_image_of_forall_specializes
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFinitePresentation f] [QuasiCompact f]
-    [CompactSpace Y] [QuasiSeparatedSpace Y] {C : Set X} (hC : Topology.IsConstructible C)
-    {y : Y} (hy : y ∈ closure (f.base '' C)) (hgen : ∀ c ∈ C, y ⤳ f.base c) :
-    y ∈ f.base '' C := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_mem_image_of_mem_closure_image_of_forall_specializes.solution
 end
 section
 namespace FermatProofs.GenericFibreImageImmersion
@@ -93,7 +69,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra
 
 universe u
 
-theorem solution
+theorem _root_.NeronModelInfra.isOpenImmersion_toImage_and_range_toImage_and_range_imageInc_of_genericFibre
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
     {XK : Scheme.{u}} (gK : XK ⟶ Spec (CommRingCat.of K))
@@ -207,33 +183,6 @@ theorem solution
       rw [← hx, ← Scheme.Hom.comp_apply, Scheme.Hom.toImage_imageι]
 end GenericFibreImageImmersion
 end FermatProofs
-end
-section
-attribute [-instance] NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_padicInt
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra
-
-universe u
-
-theorem NeronModelInfra.isOpenImmersion_toImage_and_range_toImage_and_range_imageInc_of_genericFibre
-    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-    {XK : Scheme.{u}} (gK : XK ⟶ Spec (CommRingCat.of K))
-    [IsSeparated gK] [LocallyOfFiniteType gK] [QuasiCompact gK]
-    {Y₁ Y₂ : Scheme.{u}} (f₁ : Y₁ ⟶ Spec (CommRingCat.of R)) (f₂ : Y₂ ⟶ Spec (CommRingCat.of R))
-    (hf₁ : Smooth f₁ ∧ IsSeparated f₁ ∧ LocallyOfFiniteType f₁ ∧ QuasiCompact f₁)
-    (hf₂ : Smooth f₂ ∧ IsSeparated f₂ ∧ LocallyOfFiniteType f₂ ∧ QuasiCompact f₂)
-    (e₁ : SchemeHomOver (pullback.snd f₁ (specGenericFibreInclusion R K)) gK) (he₁ : IsOpenImmersion e₁.1)
-    (e₂ : SchemeHomOver (pullback.snd f₂ (specGenericFibreInclusion R K)) gK) (he₂ : IsIso e₂.1)
-    (δ : pullback e₁.1 e₂.1 ⟶ pullback f₁ f₂)
-    (hδ₁ : δ ≫ pullback.fst f₁ f₂ = pullback.fst e₁.1 e₂.1 ≫ pullback.fst f₁ (specGenericFibreInclusion R K))
-    (hδ₂ : δ ≫ pullback.snd f₁ f₂ = pullback.snd e₁.1 e₂.1 ≫ pullback.fst f₂ (specGenericFibreInclusion R K)) :
-    IsOpenImmersion δ.toImage ∧
-      Set.range δ.toImage.base =
-        {d | f₁.base ((pullback.fst f₁ f₂).base (δ.imageι.base d)) ≠ IsLocalRing.closedPoint R} ∧
-      Set.range δ.imageι.base = closure (Set.range δ.base) := by p2m_exact_reverting @_root_.FermatProofs.GenericFibreImageImmersion.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Hom_isIso_stalkMap_of_isIso_stalkMap_genericPoint
@@ -354,7 +303,7 @@ theorem main {Γ G : Scheme.{u}} [IsIntegral Γ] [IsIntegral G] (π : Γ ⟶ G)
 
 end BirationalStalkIso
 
-theorem solution
+theorem _root_.AlgebraicGeometry.Scheme.Hom.isIso_stalkMap_of_isIso_stalkMap_genericPoint
     {Γ G : Scheme.{u}} [IsIntegral Γ] [IsIntegral G] (π : Γ ⟶ G)
     (hgen : π.base (genericPoint Γ) = genericPoint G)
     (hbir : IsIso (π.stalkMap (genericPoint Γ)))
@@ -366,22 +315,6 @@ end S_AlgebraicGeometry_Scheme_Hom_isIso_stalkMap_of_isIso_stalkMap_genericPoint
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-universe u
-
-open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry Opposite
-
-theorem AlgebraicGeometry.Scheme.Hom.isIso_stalkMap_of_isIso_stalkMap_genericPoint
-    {Γ G : Scheme.{u}} [IsIntegral Γ] [IsIntegral G] (π : Γ ⟶ G)
-    (hgen : π.base (genericPoint Γ) = genericPoint G)
-    (hbir : IsIso (π.stalkMap (genericPoint Γ)))
-    (γ : Γ) (hγ : γ ≠ genericPoint Γ)
-    [IsDiscreteValuationRing (G.presheaf.stalk (π.base γ))] :
-    IsIso (π.stalkMap γ) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Hom_isIso_stalkMap_of_isIso_stalkMap_genericPoint.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Hom_isIntegral_image_and_isIso_stalkMap_toImage_genericPoint
 
 set_option autoImplicit false
@@ -390,7 +323,7 @@ universe u
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry Opposite
 
-theorem solution
+theorem _root_.AlgebraicGeometry.Scheme.Hom.isIntegral_image_and_isIso_stalkMap_toImage_genericPoint
     {X P : Scheme.{u}} [IsIntegral X] (f : X ⟶ P) [IsImmersion f] [QuasiCompact f] :
     ∃ (_ : IsIntegral f.image),
       f.toImage.base (genericPoint X) = genericPoint f.image ∧
@@ -419,20 +352,6 @@ end S_AlgebraicGeometry_Scheme_Hom_isIntegral_image_and_isIso_stalkMap_toImage_g
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-universe u
-
-open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry Opposite
-
-theorem AlgebraicGeometry.Scheme.Hom.isIntegral_image_and_isIso_stalkMap_toImage_genericPoint
-    {X P : Scheme.{u}} [IsIntegral X] (f : X ⟶ P) [IsImmersion f] [QuasiCompact f] :
-    ∃ (_ : IsIntegral f.image),
-      f.toImage.base (genericPoint X) = genericPoint f.image ∧
-      IsIso (f.toImage.stalkMap (genericPoint X)) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Hom_isIntegral_image_and_isIso_stalkMap_toImage_genericPoint.solution
-end
-section
 namespace FermatProofs.ImageStalkMapIso
 
 set_option autoImplicit false
@@ -446,26 +365,8 @@ namespace GenericFibreInclusionRange
 variable {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
   (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
 
-theorem isOpenImmersion_sι : IsOpenImmersion (specGenericFibreInclusion R K) := by
-  obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible R
-  have : IsLocalization.Away ϖ K := by
-    refine (isLocalization_iff (Submonoid.powers ϖ) K).mpr ⟨?_, ?_, ?_⟩
-    · rintro ⟨y, n, rfl⟩
-      exact isUnit_iff_ne_zero.mpr
-        ((IsFractionRing.to_map_eq_zero_iff (K := K)).not.mpr (pow_ne_zero n hϖ.ne_zero))
-    · intro z
-      obtain ⟨a, b, hb, rfl⟩ := IsFractionRing.div_surjective (A := R) z
-      have hb0 : b ≠ 0 := nonZeroDivisors.ne_zero hb
-      obtain ⟨n, v, hv⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible hb0 hϖ
-      refine ⟨⟨a * ↑v⁻¹, ⟨ϖ ^ n, n, rfl⟩⟩, ?_⟩
-      have hbK : algebraMap R K b ≠ 0 := (IsFractionRing.to_map_eq_zero_iff (K := K)).not.mpr hb0
-      rw [div_mul_eq_mul_div, div_eq_iff hbK, ← map_mul, ← map_mul, hv]
-      congr 1
-      rw [mul_assoc, ← mul_assoc (↑v⁻¹ : R), Units.inv_mul, one_mul]
-    · intro x y h
-      exact ⟨1, by rw [IsFractionRing.injective R K h]⟩
-  rw [specGenericFibreInclusion_eq]
-  exact IsOpenImmersion.of_isLocalization ϖ
+theorem isOpenImmersion_sι : IsOpenImmersion (specGenericFibreInclusion R K) :=
+  _root_.FermatProofs.NeronDenseFibreGroupLawRestriction.RestrictedAssociativity.isOpenImmersion_specGenericFibreInclusion R K
 
 theorem mem_range_sι_of_ne_closedPoint (t : ↥(Spec (CommRingCat.of R)))
     (ht : t ≠ IsLocalRing.closedPoint R) : t ∈ Set.range (specGenericFibreInclusion R K).base := by
@@ -482,7 +383,7 @@ theorem mem_range_sι_of_ne_closedPoint (t : ↥(Spec (CommRingCat.of R)))
 end GenericFibreInclusionRange
 
 open GenericFibreInclusionRange in
-theorem solution
+theorem _root_.NeronModelInfra.isIso_stalkMap_imageInc_fst_of_fst_eq
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
     {XK : Scheme.{u}} (gK : XK ⟶ Spec (CommRingCat.of K))
@@ -616,33 +517,6 @@ end ImageStalkMapIso
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra
-
-universe u
-
-theorem NeronModelInfra.isIso_stalkMap_imageInc_fst_of_fst_eq
-    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-    {XK : Scheme.{u}} (gK : XK ⟶ Spec (CommRingCat.of K))
-    [IsSeparated gK] [LocallyOfFiniteType gK] [QuasiCompact gK]
-    {Y₁ Y₂ : Scheme.{u}} (f₁ : Y₁ ⟶ Spec (CommRingCat.of R)) (f₂ : Y₂ ⟶ Spec (CommRingCat.of R))
-    (hf₁ : Smooth f₁ ∧ IsSeparated f₁ ∧ LocallyOfFiniteType f₁ ∧ QuasiCompact f₁)
-    (hf₂ : Smooth f₂ ∧ IsSeparated f₂ ∧ LocallyOfFiniteType f₂ ∧ QuasiCompact f₂)
-    (e₁ : SchemeHomOver (pullback.snd f₁ (specGenericFibreInclusion R K)) gK) (he₁ : IsOpenImmersion e₁.1)
-    (e₂ : SchemeHomOver (pullback.snd f₂ (specGenericFibreInclusion R K)) gK) (he₂ : IsIso e₂.1)
-    [IsIntegral Y₁]
-    (ξ₁ : ↥Y₁) (hξ₁ : f₁.base ξ₁ = IsLocalRing.closedPoint R)
-    (hξ₁gen : ∀ y : ↥Y₁, f₁.base y = IsLocalRing.closedPoint R → ξ₁ ⤳ y)
-    (δ : pullback e₁.1 e₂.1 ⟶ pullback f₁ f₂)
-    (hδ₁ : δ ≫ pullback.fst f₁ f₂ = pullback.fst e₁.1 e₂.1 ≫ pullback.fst f₁ (specGenericFibreInclusion R K))
-    (hδ₂ : δ ≫ pullback.snd f₁ f₂ = pullback.snd e₁.1 e₂.1 ≫ pullback.fst f₂ (specGenericFibreInclusion R K))
-    (η : ↥δ.image) (hη₁ : (pullback.fst f₁ f₂).base (δ.imageι.base η) = ξ₁) :
-    IsIso ((δ.imageι ≫ pullback.fst f₁ f₂).stalkMap η) := by p2m_exact_reverting @_root_.FermatProofs.ImageStalkMapIso.solution
-end
-section
 namespace FermatProofs.ExtensionOfStalkIso
 
 set_option autoImplicit false
@@ -653,44 +527,12 @@ universe u
 
 namespace Ext29
 
-theorem isLocalizationAway_of_irreducible {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K] {ϖ : R} (hϖ : Irreducible ϖ) :
-    IsLocalization.Away ϖ K := by
-  have h := IsLocalization.iff_of_le_of_exists_dvd (M := Submonoid.powers ϖ) (S := K) (nonZeroDivisors R)
-    (Submonoid.powers_le.mpr (mem_nonZeroDivisors_of_ne_zero hϖ.ne_zero)) (by
-      intro n hn
-      obtain ⟨k, u, rfl⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible
-        (nonZeroDivisors.ne_zero hn) hϖ
-      exact ⟨ϖ ^ k, (Submonoid.mem_powers_iff _ _).mpr ⟨k, rfl⟩, ↑u⁻¹,
-        (by rw [mul_comm (↑u : R), mul_assoc, Units.mul_inv, mul_one] : ↑u * ϖ ^ k * ↑u⁻¹ = ϖ ^ k).symm⟩)
-  exact h.mpr inferInstance
-
-theorem isOpenImmersion_specGenericFibreInclusion {R : Type u} [CommRing R] [IsDomain R]
-    [IsDiscreteValuationRing R] (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K] :
-    IsOpenImmersion (specGenericFibreInclusion R K) := by
-  obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible R
-  have := isLocalizationAway_of_irreducible K hϖ
-  rw [specGenericFibreInclusion_eq]
-  exact IsOpenImmersion.of_isLocalization ϖ
-
-theorem specGenericFibreInclusion_apply_ne_closedPoint {R : Type u} [CommRing R] [IsDomain R]
-    [IsDiscreteValuationRing R] (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-    (s : ↥(Spec (CommRingCat.of K))) :
-    (specGenericFibreInclusion R K).base s ≠ IsLocalRing.closedPoint R := by
-  intro h
-  have h' := congrArg PrimeSpectrum.asIdeal h
-  have hs : s.asIdeal = ⊥ := @Ideal.eq_bot_of_prime K _ s.asIdeal s.isPrime
-  refine IsDiscreteValuationRing.not_a_field R ?_
-  change (IsLocalRing.closedPoint R).asIdeal = ⊥
-  rw [← h']
-  change Ideal.comap (algebraMap R K) s.asIdeal = ⊥
-  rw [hs, Ideal.comap_bot_of_injective _ (IsFractionRing.injective R K)]
-
 end Ext29
 
 open Ext29
 
-theorem solution
+open FermatProofs.NeronEffectiveDescentGroupLaw.GroupLawEffectiveDescent (specGenericFibreInclusion_ne_closedPoint)
+theorem _root_.NeronModelInfra.exists_nhds_extension_of_isIso_stalkMap_imageInc_fst
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
     {XK : Scheme.{u}} (gK : XK ⟶ Spec (CommRingCat.of K))
@@ -715,7 +557,7 @@ theorem solution
   obtain ⟨_, _, hlft₁, _⟩ := hf₁
   obtain ⟨_, _, hlft₂, _⟩ := hf₂
   have := hlft₁; have := hlft₂; have := hiso
-  have : IsOpenImmersion (specGenericFibreInclusion R K) := isOpenImmersion_specGenericFibreInclusion K
+  have : IsOpenImmersion (specGenericFibreInclusion R K) := FermatProofs.ImageStalkMapIso.GenericFibreInclusionRange.isOpenImmersion_sι K
   set p₁ := pullback.fst f₁ f₂ with hp₁
   set p₂ := pullback.snd f₁ f₂ with hp₂
   set F := δ.imageι ≫ p₁ with hF
@@ -752,7 +594,7 @@ theorem solution
       change (θ ≫ δ.imageι ≫ p₁ ≫ f₁).base q = (pullback.snd (j.opensRange.ι ≫ f₁) (specGenericFibreInclusion R K) ≫ (specGenericFibreInclusion R K)).base q
       rw [reassoc_of% hθF, pullback.condition]
     rw [hq]
-    exact specGenericFibreInclusion_apply_ne_closedPoint K _
+    exact specGenericFibreInclusion_ne_closedPoint K _
   set θ' := IsOpenImmersion.lift δ.toImage θ hθrange with hθ'
   have hθ'τ : θ' ≫ δ.toImage = θ := IsOpenImmersion.lift_fac _ _ _
   have hθ'δ : θ' ≫ δ = θ ≫ δ.imageι := by
@@ -782,37 +624,6 @@ end ExtensionOfStalkIso
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry~exists_isOpenImmersion_of_isIso_stalkMap_of_locallyOfFiniteType NeronModelInfra"
-
-universe u
-
-theorem NeronModelInfra.exists_nhds_extension_of_isIso_stalkMap_imageInc_fst
-    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-    {XK : Scheme.{u}} (gK : XK ⟶ Spec (CommRingCat.of K))
-    [IsSeparated gK] [LocallyOfFiniteType gK] [QuasiCompact gK]
-    {Y₁ Y₂ : Scheme.{u}} (f₁ : Y₁ ⟶ Spec (CommRingCat.of R)) (f₂ : Y₂ ⟶ Spec (CommRingCat.of R))
-    (hf₁ : Smooth f₁ ∧ IsSeparated f₁ ∧ LocallyOfFiniteType f₁ ∧ QuasiCompact f₁)
-    (hf₂ : Smooth f₂ ∧ IsSeparated f₂ ∧ LocallyOfFiniteType f₂ ∧ QuasiCompact f₂)
-    (e₁ : SchemeHomOver (pullback.snd f₁ (specGenericFibreInclusion R K)) gK) (he₁ : IsOpenImmersion e₁.1)
-    (e₂ : SchemeHomOver (pullback.snd f₂ (specGenericFibreInclusion R K)) gK) (he₂ : IsIso e₂.1)
-    (ξ₁ : ↥Y₁) (hξ₁ : f₁.base ξ₁ = IsLocalRing.closedPoint R)
-    (δ : pullback e₁.1 e₂.1 ⟶ pullback f₁ f₂)
-    (hδ₁ : δ ≫ pullback.fst f₁ f₂ = pullback.fst e₁.1 e₂.1 ≫ pullback.fst f₁ (specGenericFibreInclusion R K))
-    (hδ₂ : δ ≫ pullback.snd f₁ f₂ = pullback.snd e₁.1 e₂.1 ≫ pullback.fst f₂ (specGenericFibreInclusion R K))
-    (hopen : IsOpenImmersion δ.toImage)
-    (hlocus : Set.range δ.toImage.base =
-      {d | f₁.base ((pullback.fst f₁ f₂).base (δ.imageι.base d)) ≠ IsLocalRing.closedPoint R})
-    (η : ↥δ.image) (hη₁ : (pullback.fst f₁ f₂).base (δ.imageι.base η) = ξ₁)
-    (hiso : IsIso ((δ.imageι ≫ pullback.fst f₁ f₂).stalkMap η)) :
-    ∃ (U : Y₁.Opens) (_ : ξ₁ ∈ U) (u : SchemeHomOver (U.ι ≫ f₁) f₂),
-      (genericFibreRestrict R K f₂ (U.ι ≫ f₁) u).1 ≫ e₂.1 =
-        (genericFibreRestrict R K f₁ (U.ι ≫ f₁) ⟨U.ι, rfl⟩).1 ≫ e₁.1 := by p2m_exact_reverting @_root_.FermatProofs.ExtensionOfStalkIso.solution
-end
-section
 namespace FermatProofs.ClosureAvoidanceOfIntegral
 attribute [-instance] NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_padicInt
 
@@ -822,7 +633,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra Topo
 
 universe u
 
-theorem solution
+theorem _root_.NeronModelInfra.not_mem_closure_image_fst_closure_range_of_forall_not_exists_extension_of_isIntegral
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
     {XK : Scheme.{u}} (gK : XK ⟶ Spec (CommRingCat.of K))
@@ -886,38 +697,6 @@ end ClosureAvoidanceOfIntegral
 end FermatProofs
 end
 section
-attribute [-instance] NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_padicInt
-
-set_option autoImplicit false
-
-p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry~exists_isOpenImmersion_of_isIso_stalkMap_of_locallyOfFiniteType NeronModelInfra"
-
-universe u
-
-theorem NeronModelInfra.not_mem_closure_image_fst_closure_range_of_forall_not_exists_extension_of_isIntegral
-    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-    {XK : Scheme.{u}} (gK : XK ⟶ Spec (CommRingCat.of K))
-    [IsSeparated gK] [LocallyOfFiniteType gK] [QuasiCompact gK]
-    {Y₁ Y₂ : Scheme.{u}} (f₁ : Y₁ ⟶ Spec (CommRingCat.of R)) (f₂ : Y₂ ⟶ Spec (CommRingCat.of R))
-    (hf₁ : Smooth f₁ ∧ IsSeparated f₁ ∧ LocallyOfFiniteType f₁ ∧ QuasiCompact f₁)
-    (hf₂ : Smooth f₂ ∧ IsSeparated f₂ ∧ LocallyOfFiniteType f₂ ∧ QuasiCompact f₂)
-    (e₁ : SchemeHomOver (pullback.snd f₁ (specGenericFibreInclusion R K)) gK) (he₁ : IsOpenImmersion e₁.1)
-    (e₂ : SchemeHomOver (pullback.snd f₂ (specGenericFibreInclusion R K)) gK) (he₂ : IsIso e₂.1)
-    [IsIntegral Y₁]
-    (ξ₁ : ↥Y₁) (hξ₁ : f₁.base ξ₁ = IsLocalRing.closedPoint R)
-    (hξ₁gen : ∀ y : ↥Y₁, f₁.base y = IsLocalRing.closedPoint R → ξ₁ ⤳ y)
-    (hne : ∀ (U : Y₁.Opens), ξ₁ ∈ U → ∀ u : SchemeHomOver (U.ι ≫ f₁) f₂,
-      (genericFibreRestrict R K f₂ (U.ι ≫ f₁) u).1 ≫ e₂.1 ≠
-        (genericFibreRestrict R K f₁ (U.ι ≫ f₁) ⟨U.ι, rfl⟩).1 ≫ e₁.1)
-    (δ : pullback e₁.1 e₂.1 ⟶ pullback f₁ f₂)
-    (hδ₁ : δ ≫ pullback.fst f₁ f₂ = pullback.fst e₁.1 e₂.1 ≫ pullback.fst f₁ (specGenericFibreInclusion R K))
-    (hδ₂ : δ ≫ pullback.snd f₁ f₂ = pullback.snd e₁.1 e₂.1 ≫ pullback.fst f₂ (specGenericFibreInclusion R K)) :
-    ξ₁ ∉ closure ((pullback.fst f₁ f₂).base ''
-      (closure (Set.range δ.base) ∩
-        {q | f₁.base ((pullback.fst f₁ f₂).base q) = IsLocalRing.closedPoint R})) := by p2m_exact_reverting @_root_.FermatProofs.ClosureAvoidanceOfIntegral.solution
-end
-section
 namespace FermatProofs.ClosureAvoidanceOfNoExtension
 attribute [-instance] NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_padicInt
 
@@ -955,7 +734,7 @@ theorem genericFibreRestrict_congr {A B : Scheme.{u}} {a : A ⟶ Spec (CommRingC
 end GenericFibreRestrictComp
 
 open GenericFibreRestrictComp in
-theorem solution
+theorem _root_.NeronModelInfra.not_mem_closure_image_fst_closure_range_of_forall_not_exists_extension
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
     {XK : Scheme.{u}} (gK : XK ⟶ Spec (CommRingCat.of K))
@@ -1193,37 +972,6 @@ end ClosureAvoidanceOfNoExtension
 end FermatProofs
 end
 section
-attribute [-instance] NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_padicInt
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits open AlgebraicGeometry hiding exists_isOpenImmersion_of_isIso_stalkMap_of_locallyOfFiniteType open NeronModelInfra
-
-universe u
-
-theorem NeronModelInfra.not_mem_closure_image_fst_closure_range_of_forall_not_exists_extension
-    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-    {XK : Scheme.{u}} (gK : XK ⟶ Spec (CommRingCat.of K))
-    [IsSeparated gK] [LocallyOfFiniteType gK] [QuasiCompact gK]
-    {Y₁ Y₂ : Scheme.{u}} (f₁ : Y₁ ⟶ Spec (CommRingCat.of R)) (f₂ : Y₂ ⟶ Spec (CommRingCat.of R))
-    (hf₁ : Smooth f₁ ∧ IsSeparated f₁ ∧ LocallyOfFiniteType f₁ ∧ QuasiCompact f₁)
-    (hf₂ : Smooth f₂ ∧ IsSeparated f₂ ∧ LocallyOfFiniteType f₂ ∧ QuasiCompact f₂)
-    (e₁ : SchemeHomOver (pullback.snd f₁ (specGenericFibreInclusion R K)) gK) (he₁ : IsIso e₁.1)
-    (e₂ : SchemeHomOver (pullback.snd f₂ (specGenericFibreInclusion R K)) gK) (he₂ : IsIso e₂.1)
-    (ξ₁ : ↥Y₁) (hξ₁ : f₁.base ξ₁ = IsLocalRing.closedPoint R)
-    (hξ₁gen : ∀ y : ↥Y₁, f₁.base y = IsLocalRing.closedPoint R → ξ₁ ⤳ y)
-    (hne : ∀ (U : Y₁.Opens), ξ₁ ∈ U → ∀ u : SchemeHomOver (U.ι ≫ f₁) f₂,
-      (genericFibreRestrict R K f₂ (U.ι ≫ f₁) u).1 ≫ e₂.1 ≠
-        (genericFibreRestrict R K f₁ (U.ι ≫ f₁) ⟨U.ι, rfl⟩).1 ≫ e₁.1)
-    (δ : pullback e₁.1 e₂.1 ⟶ pullback f₁ f₂)
-    (hδ₁ : δ ≫ pullback.fst f₁ f₂ = pullback.fst e₁.1 e₂.1 ≫ pullback.fst f₁ (specGenericFibreInclusion R K))
-    (hδ₂ : δ ≫ pullback.snd f₁ f₂ = pullback.snd e₁.1 e₂.1 ≫ pullback.fst f₂ (specGenericFibreInclusion R K)) :
-    ξ₁ ∉ closure ((pullback.fst f₁ f₂).base ''
-      (closure (Set.range δ.base) ∩
-        {q | f₁.base ((pullback.fst f₁ f₂).base q) = IsLocalRing.closedPoint R})) := by p2m_exact_reverting @_root_.FermatProofs.ClosureAvoidanceOfNoExtension.solution
-end
-section
 namespace FermatProofs.ClosedImmersionOfInequivalent
 attribute [-instance] NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_padicInt
 
@@ -1234,55 +982,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra
 universe u
 
 namespace ShrinkClosedImmersion
-
-section DVR
-
-variable {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-  (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-
-theorem isOpenImmersion_sι : IsOpenImmersion (specGenericFibreInclusion R K) := by
-  obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible R
-  have : IsLocalization.Away ϖ K := by
-    refine (isLocalization_iff (Submonoid.powers ϖ) K).mpr ⟨?_, ?_, ?_⟩
-    · rintro ⟨y, n, rfl⟩
-      exact isUnit_iff_ne_zero.mpr
-        ((IsFractionRing.to_map_eq_zero_iff (K := K)).not.mpr (pow_ne_zero n hϖ.ne_zero))
-    · intro z
-      obtain ⟨a, b, hb, rfl⟩ := IsFractionRing.div_surjective (A := R) z
-      have hb0 : b ≠ 0 := nonZeroDivisors.ne_zero hb
-      obtain ⟨n, v, hv⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible hb0 hϖ
-      refine ⟨⟨a * ↑v⁻¹, ⟨ϖ ^ n, n, rfl⟩⟩, ?_⟩
-      have hbK : algebraMap R K b ≠ 0 := (IsFractionRing.to_map_eq_zero_iff (K := K)).not.mpr hb0
-      rw [div_mul_eq_mul_div, div_eq_iff hbK, ← map_mul, ← map_mul, hv]
-      congr 1
-      rw [mul_assoc, ← mul_assoc (↑v⁻¹ : R), Units.inv_mul, one_mul]
-    · intro x y h
-      exact ⟨1, by rw [IsFractionRing.injective R K h]⟩
-  rw [specGenericFibreInclusion_eq]
-  exact IsOpenImmersion.of_isLocalization ϖ
-
-theorem sι_ne_closedPoint (t : ↥(Spec (CommRingCat.of K))) :
-    (specGenericFibreInclusion R K).base t ≠ IsLocalRing.closedPoint R := by
-  intro h
-  have h1 : (IsLocalRing.closedPoint R).asIdeal = Ideal.comap (algebraMap R K) t.asIdeal := by
-    rw [← h]; rfl
-  have ht : t.asIdeal = ⊥ := Ideal.eq_bot_of_prime t.asIdeal
-  rw [ht, Ideal.comap_bot_of_injective (algebraMap R K) (IsFractionRing.injective R K)] at h1
-  exact IsDiscreteValuationRing.not_a_field R h1
-
-theorem mem_range_sι_of_ne_closedPoint (t : ↥(Spec (CommRingCat.of R)))
-    (ht : t ≠ IsLocalRing.closedPoint R) : t ∈ Set.range (specGenericFibreInclusion R K).base := by
-  have hbot : t.asIdeal = ⊥ := by
-    by_contra hne
-    apply ht
-    apply PrimeSpectrum.ext
-    exact IsLocalRing.eq_maximalIdeal (IsPrime.to_maximal_ideal hne)
-  refine ⟨⟨⊥, Ideal.isPrime_bot⟩, ?_⟩
-  apply PrimeSpectrum.ext
-  change Ideal.comap (algebraMap R K) ⊥ = t.asIdeal
-  rw [hbot, Ideal.comap_bot_of_injective (algebraMap R K) (IsFractionRing.injective R K)]
-
-end DVR
 
 section Pair
 
@@ -1333,8 +1032,10 @@ end Pair
 end ShrinkClosedImmersion
 p2m_reactivate "FermatProofs.ClosedImmersionOfInequivalent.ShrinkClosedImmersion"
 
+open FermatProofs.ImageStalkMapIso.GenericFibreInclusionRange (isOpenImmersion_sι mem_range_sι_of_ne_closedPoint)
+open FermatProofs.NeronEffectiveDescentGroupLaw.GroupLawEffectiveDescent (specGenericFibreInclusion_ne_closedPoint)
 open ShrinkClosedImmersion in
-theorem solution
+theorem _root_.NeronModelInfra.exists_opens_forall_isClosedImmersion_of_forall_ne_not_exists_extension
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
     {XK : Scheme.{u}} (gK : XK ⟶ Spec (CommRingCat.of K))
@@ -1405,7 +1106,7 @@ theorem solution
     have hz : (f i).base ((pullback.fst (f i) (specGenericFibreInclusion R K)).base z) ≠
         IsLocalRing.closedPoint R := by
       rw [← Scheme.Hom.comp_apply, pullback.condition, Scheme.Hom.comp_apply]
-      exact sι_ne_closedPoint K _
+      exact specGenericFibreInclusion_ne_closedPoint K _
     have hzV : (pullback.fst (f i) (specGenericFibreInclusion R K)).base z ∈ Set.range (V i).ι.base := by
       rw [Scheme.Opens.range_ι]; exact hgen i _ hz
     obtain ⟨v, hv⟩ := hzV
@@ -1514,44 +1215,6 @@ end ClosedImmersionOfInequivalent
 end FermatProofs
 end
 section
-attribute [-instance] NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_padicInt
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits open AlgebraicGeometry hiding exists_isOpenImmersion_of_isIso_stalkMap_of_locallyOfFiniteType open NeronModelInfra
-
-universe u
-
-theorem NeronModelInfra.exists_opens_forall_isClosedImmersion_of_forall_ne_not_exists_extension
-    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-    {XK : Scheme.{u}} (gK : XK ⟶ Spec (CommRingCat.of K))
-    [IsSeparated gK] [LocallyOfFiniteType gK] [QuasiCompact gK]
-    {ι : Type u} [Finite ι]
-    (Y : ι → Scheme.{u}) (f : ∀ i, Y i ⟶ Spec (CommRingCat.of R))
-    (hf : ∀ i, Smooth (f i) ∧ IsSeparated (f i) ∧ LocallyOfFiniteType (f i) ∧ QuasiCompact (f i))
-    (e : ∀ i, SchemeHomOver (pullback.snd (f i) (specGenericFibreInclusion R K)) gK) (he : ∀ i, IsIso (e i).1)
-    (ξ : ∀ i, ↥(Y i)) (hξ : ∀ i, (f i).base (ξ i) = IsLocalRing.closedPoint R)
-    (hξgen : ∀ i (y : ↥(Y i)), (f i).base y = IsLocalRing.closedPoint R → ξ i ⤳ y)
-    (hne : ∀ i j, i ≠ j → ∀ (U : (Y i).Opens), ξ i ∈ U → ∀ u : SchemeHomOver (U.ι ≫ f i) (f j),
-      (genericFibreRestrict R K (f j) (U.ι ≫ f i) u).1 ≫ (e j).1 ≠
-        (genericFibreRestrict R K (f i) (U.ι ≫ f i) ⟨U.ι, rfl⟩).1 ≫ (e i).1) :
-    ∃ V : ∀ i, (Y i).Opens,
-      (∀ i, ξ i ∈ V i) ∧
-      (∀ i (y : ↥(Y i)), (f i).base y ≠ IsLocalRing.closedPoint R → y ∈ V i) ∧
-      (∀ i, IsIso (genericFibreRestrict R K (f i) ((V i).ι ≫ f i) ⟨(V i).ι, rfl⟩).1) ∧
-      ∀ i j, i ≠ j →
-        ∀ δ : pullback
-              (schemeHomOverComp (genericFibreRestrict R K (f i) ((V i).ι ≫ f i) ⟨(V i).ι, rfl⟩) (e i)).1
-              (schemeHomOverComp (genericFibreRestrict R K (f j) ((V j).ι ≫ f j) ⟨(V j).ι, rfl⟩) (e j)).1 ⟶
-            pullback ((V i).ι ≫ f i) ((V j).ι ≫ f j),
-          δ ≫ pullback.fst ((V i).ι ≫ f i) ((V j).ι ≫ f j) =
-            pullback.fst _ _ ≫ pullback.fst ((V i).ι ≫ f i) (specGenericFibreInclusion R K) →
-          δ ≫ pullback.snd ((V i).ι ≫ f i) ((V j).ι ≫ f j) =
-            pullback.snd _ _ ≫ pullback.fst ((V j).ι ≫ f j) (specGenericFibreInclusion R K) →
-          IsClosedImmersion δ := by p2m_exact_reverting @_root_.FermatProofs.ClosedImmersionOfInequivalent.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_glue_forall_isOpenImmersion_of_forall_isOpenImmersion
 
 set_option autoImplicit false
@@ -1568,7 +1231,7 @@ theorem some_hom_eq {J : Type u} {k i : J} (a : WidePushoutShape.Hom (some k) (s
 
 end WidePushoutShapeHom
 
-theorem solution
+theorem _root_.AlgebraicGeometry.Scheme.exists_glue_forall_isOpenImmersion_of_forall_isOpenImmersion
     (W : Scheme.{u}) {ι : Type u} [Nonempty ι] (U : ι → Scheme.{u}) (f : ∀ i, W ⟶ U i)
     [∀ i, IsOpenImmersion (f i)] :
     ∃ (Y : Scheme.{u}) (g : ∀ i, U i ⟶ Y),
@@ -1633,25 +1296,6 @@ end S_AlgebraicGeometry_Scheme_exists_glue_forall_isOpenImmersion_of_forall_isOp
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-universe u
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-
-theorem AlgebraicGeometry.Scheme.exists_glue_forall_isOpenImmersion_of_forall_isOpenImmersion
-    (W : Scheme.{u}) {ι : Type u} [Nonempty ι] (U : ι → Scheme.{u}) (f : ∀ i, W ⟶ U i)
-    [∀ i, IsOpenImmersion (f i)] :
-    ∃ (Y : Scheme.{u}) (g : ∀ i, U i ⟶ Y),
-      (∀ i, IsOpenImmersion (g i)) ∧
-      (∀ i j, f i ≫ g i = f j ≫ g j) ∧
-      (⋃ i, Set.range (g i).base = Set.univ) ∧
-      (∀ i j, i ≠ j → Set.range (g i).base ∩ Set.range (g j).base = Set.range (f i ≫ g i).base) ∧
-      (∀ (Z : Scheme.{u}) (h : ∀ i, U i ⟶ Z), (∀ i j, f i ≫ h i = f j ≫ h j) →
-        ∃! k : Y ⟶ Z, ∀ i, g i ≫ k = h i) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_exists_glue_forall_isOpenImmersion_of_forall_isOpenImmersion.solution
-end
-section
 namespace FermatProofs.ModelGluingOfClosedImmersion
 
 set_option autoImplicit false
@@ -1661,34 +1305,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra
 universe u
 
 namespace ModelGluing
-
-section OpenGenericFibre
-
-variable {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-  (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-
-theorem isOpenImmersion_specGenericFibreInclusion : IsOpenImmersion (specGenericFibreInclusion R K) := by
-  obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible R
-  have : IsLocalization.Away ϖ K := by
-    refine (isLocalization_iff (Submonoid.powers ϖ) K).mpr ⟨?_, ?_, ?_⟩
-    · rintro ⟨y, n, rfl⟩
-      exact isUnit_iff_ne_zero.mpr
-        ((IsFractionRing.to_map_eq_zero_iff (K := K)).not.mpr (pow_ne_zero n hϖ.ne_zero))
-    · intro z
-      obtain ⟨a, b, hb, rfl⟩ := IsFractionRing.div_surjective (A := R) z
-      have hb0 : b ≠ 0 := nonZeroDivisors.ne_zero hb
-      obtain ⟨n, v, hv⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible hb0 hϖ
-      refine ⟨⟨a * ↑v⁻¹, ⟨ϖ ^ n, n, rfl⟩⟩, ?_⟩
-      have hbK : algebraMap R K b ≠ 0 := (IsFractionRing.to_map_eq_zero_iff (K := K)).not.mpr hb0
-      rw [div_mul_eq_mul_div, div_eq_iff hbK, ← map_mul, ← map_mul, hv]
-      congr 1
-      rw [mul_assoc, ← mul_assoc (↑v⁻¹ : R), Units.inv_mul, one_mul]
-    · intro x y h
-      exact ⟨1, by rw [IsFractionRing.injective R K h]⟩
-  rw [specGenericFibreInclusion_eq]
-  exact IsOpenImmersion.of_isLocalization ϖ
-
-end OpenGenericFibre
 
 section Main
 
@@ -1719,7 +1335,7 @@ theorem w_f (i : ι) : w K gK Y f e he i ≫ f i = gK ≫ specGenericFibreInclus
 
 scoped instance isOpenImmersion_w (i : ι) : IsOpenImmersion (w K gK Y f e he i) := by
   have := he i
-  have := isOpenImmersion_specGenericFibreInclusion (R := R) K
+  have := FermatProofs.ImageStalkMapIso.GenericFibreInclusionRange.isOpenImmersion_sι (R := R) K
   dsimp only [w]
   infer_instance
 
@@ -1729,7 +1345,7 @@ end ModelGluing
 p2m_reactivate "FermatProofs.ModelGluingOfClosedImmersion.ModelGluing"
 
 open ModelGluing in
-theorem solution
+theorem _root_.NeronModelInfra.exists_model_openCover_of_forall_isClosedImmersion_pullback_lift
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
     {XK : Scheme.{u}} (gK : XK ⟶ Spec (CommRingCat.of K))
@@ -1750,7 +1366,7 @@ theorem solution
       (∀ i, (genericFibreRestrict R K g (f i) (j i)).1 ≫ eX.1 = (e i).1) ∧
       (∀ x : ↥X, ∃ i, x ∈ Set.range (j i).1.base) := by
   classical
-  have hI : IsOpenImmersion (specGenericFibreInclusion R K) := isOpenImmersion_specGenericFibreInclusion K
+  have hI : IsOpenImmersion (specGenericFibreInclusion R K) := FermatProofs.ImageStalkMapIso.GenericFibreInclusionRange.isOpenImmersion_sι K
 
   obtain ⟨X, g', hopen, hglue, hcov, hinter, huniv⟩ :=
     AlgebraicGeometry.Scheme.exists_glue_forall_isOpenImmersion_of_forall_isOpenImmersion XK Y (w K gK Y f e he)
@@ -1907,35 +1523,6 @@ end ModelGluingOfClosedImmersion
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra
-
-universe u
-
-theorem NeronModelInfra.exists_model_openCover_of_forall_isClosedImmersion_pullback_lift
-    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-    {XK : Scheme.{u}} (gK : XK ⟶ Spec (CommRingCat.of K))
-    [IsSeparated gK] [LocallyOfFiniteType gK] [QuasiCompact gK]
-    {ι : Type u} [Finite ι] [Nonempty ι]
-    (Y : ι → Scheme.{u}) (f : ∀ i, Y i ⟶ Spec (CommRingCat.of R))
-    (hf : ∀ i, Smooth (f i) ∧ IsSeparated (f i) ∧ LocallyOfFiniteType (f i) ∧ QuasiCompact (f i))
-    (e : ∀ i, SchemeHomOver (pullback.snd (f i) (specGenericFibreInclusion R K)) gK) (he : ∀ i, IsIso (e i).1)
-    (hdiag : ∀ i j, i ≠ j → ∀ δ : pullback (e i).1 (e j).1 ⟶ pullback (f i) (f j),
-      δ ≫ pullback.fst (f i) (f j) = pullback.fst (e i).1 (e j).1 ≫ pullback.fst (f i) (specGenericFibreInclusion R K) →
-      δ ≫ pullback.snd (f i) (f j) = pullback.snd (e i).1 (e j).1 ≫ pullback.fst (f j) (specGenericFibreInclusion R K) →
-      IsClosedImmersion δ) :
-    ∃ (X : Scheme.{u}) (g : X ⟶ Spec (CommRingCat.of R))
-      (eX : SchemeHomOver (pullback.snd g (specGenericFibreInclusion R K)) gK)
-      (j : ∀ i, SchemeHomOver (f i) g),
-      Smooth g ∧ IsSeparated g ∧ LocallyOfFiniteType g ∧ QuasiCompact g ∧ IsIso eX.1 ∧
-      (∀ i, IsOpenImmersion (j i).1) ∧
-      (∀ i, (genericFibreRestrict R K g (f i) (j i)).1 ≫ eX.1 = (e i).1) ∧
-      (∀ x : ↥X, ∃ i, x ∈ Set.range (j i).1.base) := by p2m_exact_reverting @_root_.FermatProofs.ModelGluingOfClosedImmersion.solution
-end
-section
 namespace FermatProofs.InequivalentModelGluing
 attribute [-instance] NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_padicInt
 
@@ -1945,7 +1532,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra
 
 universe u
 
-theorem solution
+theorem _root_.NeronModelInfra.exists_model_openCover_of_forall_ne_not_exists_extension
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
     {XK : Scheme.{u}} (gK : XK ⟶ Spec (CommRingCat.of K))
@@ -1998,38 +1585,4 @@ theorem solution
   exact ⟨X, g, eX, V, j, hsm, hsep, hlft, hqc, hiX, hξV, hgen, hopen, hcomp, hcov⟩
 end InequivalentModelGluing
 end FermatProofs
-end
-section
-attribute [-instance] NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_padicInt
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits NeronModelInfra open AlgebraicGeometry hiding exists_isOpenImmersion_of_isIso_stalkMap_of_locallyOfFiniteType
-
-universe u
-
-theorem NeronModelInfra.exists_model_openCover_of_forall_ne_not_exists_extension
-    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-    {XK : Scheme.{u}} (gK : XK ⟶ Spec (CommRingCat.of K))
-    [IsSeparated gK] [LocallyOfFiniteType gK] [QuasiCompact gK]
-    {ι : Type u} [Finite ι] [Nonempty ι]
-    (Y : ι → Scheme.{u}) (f : ∀ i, Y i ⟶ Spec (CommRingCat.of R))
-    (hf : ∀ i, Smooth (f i) ∧ IsSeparated (f i) ∧ LocallyOfFiniteType (f i) ∧ QuasiCompact (f i))
-    (e : ∀ i, SchemeHomOver (pullback.snd (f i) (specGenericFibreInclusion R K)) gK) (he : ∀ i, IsIso (e i).1)
-    (ξ : ∀ i, ↥(Y i)) (hξ : ∀ i, (f i).base (ξ i) = IsLocalRing.closedPoint R)
-    (hξgen : ∀ i (y : ↥(Y i)), (f i).base y = IsLocalRing.closedPoint R → ξ i ⤳ y)
-    (hne : ∀ i j, i ≠ j → ∀ (U : (Y i).Opens), ξ i ∈ U → ∀ u : SchemeHomOver (U.ι ≫ f i) (f j),
-      (genericFibreRestrict R K (f j) (U.ι ≫ f i) u).1 ≫ (e j).1 ≠
-        (genericFibreRestrict R K (f i) (U.ι ≫ f i) ⟨U.ι, rfl⟩).1 ≫ (e i).1) :
-    ∃ (X : Scheme.{u}) (g : X ⟶ Spec (CommRingCat.of R))
-      (eX : SchemeHomOver (pullback.snd g (specGenericFibreInclusion R K)) gK)
-      (V : ∀ i, (Y i).Opens) (j : ∀ i, SchemeHomOver ((V i).ι ≫ f i) g),
-      Smooth g ∧ IsSeparated g ∧ LocallyOfFiniteType g ∧ QuasiCompact g ∧ IsIso eX.1 ∧
-      (∀ i, ξ i ∈ V i) ∧
-      (∀ i (y : ↥(Y i)), (f i).base y ≠ IsLocalRing.closedPoint R → y ∈ V i) ∧
-      (∀ i, IsOpenImmersion (j i).1) ∧
-      (∀ i, (genericFibreRestrict R K g ((V i).ι ≫ f i) (j i)).1 ≫ eX.1 =
-        (genericFibreRestrict R K (f i) ((V i).ι ≫ f i) ⟨(V i).ι, rfl⟩).1 ≫ (e i).1) ∧
-      (∀ x : ↥X, ∃ i, x ∈ Set.range (j i).1.base) := by p2m_exact_reverting @_root_.FermatProofs.InequivalentModelGluing.solution
 end

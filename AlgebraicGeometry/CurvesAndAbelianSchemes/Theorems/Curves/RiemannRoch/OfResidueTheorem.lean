@@ -3,6 +3,15 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RatF
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.LocalResidue
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RiemannRoch
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.AlgebraicCurves.ResidueTheoremRationalFunctions
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Divisors.DegreeSumSupport
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceOrder.PoleOfTranscendental
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RationalFunctionField.IsCurve
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RationalFunctionField.NonfinitePlaceUniqueness
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Repartitions.AdeleSpaceDecomposition
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRoch.IndexOfSpecialtyFormula
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRoch.IndexOfSpecialtyVanishing
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRochSpace.FiniteDimensional
 section
 namespace FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed
 
@@ -251,12 +260,36 @@ p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_
 open ModularCurve.Ldgr36Si
 open ModularCurve.Ldgr36Rc
 open ModularCurve.Ldgr35Cs
-section CompletionCarrier
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
+end ModularCurve.PlaceCompletion₃
+end
 
-abbrev placeRingCompletion (v : Place K F) : Type _ :=
-  AdicCompletion (IsLocalRing.maximalIdeal v.toValuationSubring) v.toValuationSubring
-end CompletionCarrier
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 1600000
+set_option maxRecDepth 8000
+noncomputable section
+p2m_open "IsDedekindDomain FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.IsDedekindDomain WithZero FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.WithZero Module FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.Module IsLocalRing FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.IsLocalRing Module.IsLocalRing"
+namespace ModularCurve
+namespace PlaceCompletion₃
+p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve"
+open ModularCurve.Ldgr36Si
+open ModularCurve.Ldgr36Rc
+open ModularCurve.Ldgr35Cs
+end ModularCurve.PlaceCompletion₃
+end
+
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 1600000
+set_option maxRecDepth 8000
+noncomputable section
+p2m_open "IsDedekindDomain FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.IsDedekindDomain WithZero FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.WithZero Module FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.Module IsLocalRing FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.IsLocalRing Module.IsLocalRing"
+namespace ModularCurve
+namespace PlaceCompletion₃
+p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve"
+open ModularCurve.Ldgr36Si
+open ModularCurve.Ldgr36Rc
+open ModularCurve.Ldgr35Cs
 end ModularCurve.PlaceCompletion₃
 end
 
@@ -275,51 +308,7 @@ open ModularCurve.Ldgr35Cs
 section CompletionCarrier
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-def completionResidueMap (v : Place K F) :
-    placeRingCompletion v →+* v.ResidueField :=
-  (AdicCompletion.evalOneₐ (IsLocalRing.maximalIdeal v.toValuationSubring)).toRingHom
-end CompletionCarrier
-end ModularCurve.PlaceCompletion₃
-end
-
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option maxHeartbeats 1600000
-set_option maxRecDepth 8000
-noncomputable section
-p2m_open "IsDedekindDomain FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.IsDedekindDomain WithZero FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.WithZero Module FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.Module IsLocalRing FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.IsLocalRing Module.IsLocalRing"
-namespace ModularCurve
-namespace PlaceCompletion₃
-p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve"
-open ModularCurve.Ldgr36Si
-open ModularCurve.Ldgr36Rc
-open ModularCurve.Ldgr35Cs
-section CompletionCarrier
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-
-theorem completionResidueMap_algebraMap (v : Place K F) (x : v.toValuationSubring) :
-    completionResidueMap v
-        (algebraMap v.toValuationSubring (placeRingCompletion v) x)
-      = IsLocalRing.residue v.toValuationSubring x := rfl
-end CompletionCarrier
-end ModularCurve.PlaceCompletion₃
-end
-
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option maxHeartbeats 1600000
-set_option maxRecDepth 8000
-noncomputable section
-p2m_open "IsDedekindDomain FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.IsDedekindDomain WithZero FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.WithZero Module FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.Module IsLocalRing FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.IsLocalRing Module.IsLocalRing"
-namespace ModularCurve
-namespace PlaceCompletion₃
-p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve"
-open ModularCurve.Ldgr36Si
-open ModularCurve.Ldgr36Rc
-open ModularCurve.Ldgr35Cs
-section CompletionCarrier
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve.PlaceCompletion₃ (completionResidueMap placeRingCompletion)
 structure CompletionResidueSection (v : Place K F) where
 
   lift : v.ResidueField →ₐ[K] placeRingCompletion v
@@ -352,29 +341,12 @@ section SinglePlace
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 
-private theorem _root_.AlgebraicCurve.Place.ord_nonneg_of_mem {f : F} (hf : f ∈ v.toValuationSubring) : 0 ≤ v.ord f := by
-  rcases eq_or_ne f 0 with rfl | hf0
-  · simp
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨n, u, hu⟩ :=
-    IsDiscreteValuationRing.eq_unit_mul_pow_irreducible
-      (x := (⟨f, hf⟩ : v.toValuationSubring)) (by simpa [Subtype.ext_iff] using hf0) hπ
-  have hcoe : f = ((u : v.toValuationSubring) : F) * ((π : F) ^ (n : ℤ)) := by
-    have h := congrArg (Subtype.val) hu
-    push_cast at h
-    rw [zpow_natCast]
-    exact h
-  rw [hcoe, v.ord_unit_smul_zpow u hπ (n : ℤ)]
-  exact Int.natCast_nonneg n
+private theorem _root_.AlgebraicCurve.Place.ord_nonneg_of_mem {f : F} (hf : f ∈ v.toValuationSubring) : 0 ≤ v.ord f :=
+  _root_.AlgebraicCurve.Place.ord_nonneg_of_mem' v hf
 
 p2m_export "AlgebraicCurve.Place" "ord_nonneg_of_mem"
 private theorem _root_.AlgebraicCurve.Place.mem_of_ord_nonneg {f : F} (hf : f ≠ 0) (h : 0 ≤ v.ord f) :
-    f ∈ v.toValuationSubring := by
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hf hπ
-  rw [hu, show v.ord f = (((v.ord f).toNat : ℕ) : ℤ) from (Int.toNat_of_nonneg h).symm,
-    zpow_natCast]
-  exact mul_mem (u : v.toValuationSubring).2 (pow_mem (π : v.toValuationSubring).2 _)
+    f ∈ v.toValuationSubring := _root_.AlgebraicCurve.Place.mem_of_ord_nonneg' v hf h
 
 p2m_export "AlgebraicCurve.Place" "mem_of_ord_nonneg"
 private theorem _root_.AlgebraicCurve.Place.mem_iff_ord_nonneg {f : F} (hf : f ≠ 0) :
@@ -400,41 +372,6 @@ private theorem algebraMap_ne_zero {f : F} (hf : f ≠ 0) : algebraMap F F' f �
   simpa using hf
 
 variable (w : Place K F')
-
-variable {w} in
-
-theorem mem_comap_iff_ord_nonneg {f : F} (hf : f ≠ 0) :
-    f ∈ w.toValuationSubring.comap (algebraMap F F') ↔
-      0 ≤ w.ord (algebraMap F F' f) := by
-  rw [ValuationSubring.mem_comap]
-  exact w.mem_iff_ord_nonneg (algebraMap_ne_zero hf)
-
-variable {w} in
-
-theorem isUnit_mk_comap_iff {f : F} (hf : f ≠ 0)
-    (hmem : f ∈ w.toValuationSubring.comap (algebraMap F F')) :
-    IsUnit (⟨f, hmem⟩ : w.toValuationSubring.comap (algebraMap F F')) ↔
-      w.ord (algebraMap F F' f) = 0 := by
-  constructor
-  · rintro h
-    obtain ⟨b, hb⟩ := isUnit_iff_exists_inv.mp h
-    have hb' : f * (b : F) = 1 := by
-      simpa [Subtype.ext_iff] using hb
-    have hbne : (b : F) ≠ 0 := by
-      intro h0
-      rw [h0, mul_zero] at hb'
-      exact zero_ne_one hb'
-    have hsum : w.ord (algebraMap F F' f) + w.ord (algebraMap F F' (b : F)) = 0 := by
-      rw [← w.ord_mul (algebraMap_ne_zero hf) (algebraMap_ne_zero hbne), ← map_mul, hb',
-        map_one, w.ord_one]
-    have h1 : 0 ≤ w.ord (algebraMap F F' f) := (mem_comap_iff_ord_nonneg hf).mp hmem
-    have h2 : 0 ≤ w.ord (algebraMap F F' (b : F)) := (mem_comap_iff_ord_nonneg hbne).mp b.2
-    omega
-  · intro h0
-    have hinv : f⁻¹ ∈ w.toValuationSubring.comap (algebraMap F F') :=
-      (mem_comap_iff_ord_nonneg (inv_ne_zero hf)).mpr (by rw [map_inv₀, w.ord_inv]; omega)
-    exact ⟨⟨⟨f, hmem⟩, ⟨f⁻¹, hinv⟩, Subtype.ext (mul_inv_cancel₀ hf),
-      Subtype.ext (inv_mul_cancel₀ hf)⟩, rfl⟩
 
 variable [Algebra.IsIntegral F F']
 
@@ -507,13 +444,7 @@ section PlaceInfty
 
 variable [DecidableEq (RatFunc K)]
 
-scoped instance instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncOfClassValuationInftyValuation_algebraicGeometry : Nontrivial (MonoidWithZeroHom.valueGroup (MonoidWithZeroHom.ofClass (RatFunc.inftyValuation K))) := by
-  rw [Subgroup.nontrivial_iff_exists_ne_one]
-  refine ⟨Units.mk0 (RatFunc.inftyValuation K RatFunc.X)
-    (by rw [RatFunc.inftyValuation.X]; exact exp_ne_zero), ?_, ?_⟩
-  · exact MonoidWithZeroHom.mem_valueGroup _ ⟨RatFunc.X, rfl⟩
-  · rw [ne_eq, Units.ext_iff, Units.val_mk0, Units.val_one, RatFunc.inftyValuation.X]
-    simp
+attribute [local instance] AlgebraicCurve.RationalFunctionField.nontrivial_valueGroup_inftyValuation
 
 def placeInfty : Place K (RatFunc K) where
   toValuationSubring := (RatFunc.inftyValuation K).valuationSubring
@@ -541,95 +472,15 @@ variable {K}
 
 theorem eq_ofHeightOneSpectrum_or_eq_placeInfty [DecidableEq (RatFunc K)]
     (v : Place K (RatFunc K)) :
-    (∃ w : HeightOneSpectrum K[X], v = Place.ofHeightOneSpectrum w) ∨ v = placeInfty K := by
-  rcases (RatFunc.valuation_isEquiv_infty_or_adic (v := v.adicValuation)).or with h | h
-  · exact Or.inr (Place.ext (v.adicValuation_valuationSubring.symm.trans
-      ((Valuation.isEquiv_iff_valuationSubring _ _).mp h)))
-  · obtain ⟨w, hw, -⟩ := h
-    exact Or.inl ⟨w, Place.ext (v.adicValuation_valuationSubring.symm.trans
-      ((Valuation.isEquiv_iff_valuationSubring _ _).mp hw))⟩
+    (∃ w : HeightOneSpectrum K[X], v = Place.ofHeightOneSpectrum w) ∨ v = placeInfty K :=
+  _root_.FermatProofs.S_AlgebraicCurve_RationalFunctionField_subsingleton_setOf_forall_ne_ofHeightOneSpectrum.AlgebraicCurve.RationalFunctionField.eq_ofHeightOneSpectrum_or_eq_placeInfty' v
 
 section DegInfty
 
 variable (K) [DecidableEq (RatFunc K)]
 
-theorem exists_sub_algebraMap_intDegree_neg {x : RatFunc K}
-    (hx : RatFunc.inftyValuation K x ≤ 1) :
-    ∃ c : K, x - algebraMap K (RatFunc K) c = 0 ∨
-      (x - algebraMap K (RatFunc K) c).intDegree < 0 := by
-  rcases eq_or_ne x 0 with rfl | hx0
-  · exact ⟨0, Or.inl (by simp)⟩
-  have hdeg : x.intDegree ≤ 0 := by
-    rw [RatFunc.inftyValuation_apply, RatFunc.inftyValuation_of_nonzero K hx0,
-      show (1 : ℤᵐ⁰) = exp 0 from rfl, exp_le_exp] at hx
-    exact hx
-  have hnum0 : x.num ≠ 0 := RatFunc.num_ne_zero hx0
-  have hden0 : x.denom ≠ 0 := x.denom_ne_zero
-  rcases lt_or_eq_of_le hdeg with hlt | heq
-  · exact ⟨0, Or.inr (by simpa using hlt)⟩
-
-  have hndeg : x.num.natDegree = x.denom.natDegree := by
-    have h2 := heq
-    rw [RatFunc.intDegree, sub_eq_zero] at h2
-    exact_mod_cast h2
-  set c : K := x.num.leadingCoeff / x.denom.leadingCoeff with hc
-  have hc0 : c ≠ 0 := by
-    rw [hc]
-    exact div_ne_zero (Polynomial.leadingCoeff_ne_zero.mpr hnum0)
-      (Polynomial.leadingCoeff_ne_zero.mpr hden0)
-  refine ⟨c, ?_⟩
-  have hsub : x - algebraMap K (RatFunc K) c
-      = algebraMap K[X] (RatFunc K) (x.num - Polynomial.C c * x.denom)
-        / algebraMap K[X] (RatFunc K) x.denom := by
-    rw [map_sub, map_mul, sub_div, x.num_div_denom, mul_div_assoc,
-      div_self ((map_ne_zero_iff _ (IsFractionRing.injective K[X] (RatFunc K))).mpr hden0),
-      mul_one, IsScalarTower.algebraMap_apply K K[X] (RatFunc K), Polynomial.algebraMap_eq]
-  rcases eq_or_ne (x.num - Polynomial.C c * x.denom) 0 with hzero | hnz
-  · exact Or.inl (by rw [hsub, hzero, _root_.map_zero, zero_div])
-  refine Or.inr ?_
-  rw [hsub, RatFunc.intDegree_div ((map_ne_zero_iff _
-      (IsFractionRing.injective K[X] (RatFunc K))).mpr hnz)
-    ((map_ne_zero_iff _ (IsFractionRing.injective K[X] (RatFunc K))).mpr hden0),
-    RatFunc.intDegree_polynomial, RatFunc.intDegree_polynomial, sub_neg]
-
-  have hCdeg : (Polynomial.C c * x.denom).degree = x.denom.degree := by
-    rw [Polynomial.degree_mul, Polynomial.degree_C hc0, zero_add]
-  have hdegeq : x.num.degree = (Polynomial.C c * x.denom).degree := by
-    rw [hCdeg, Polynomial.degree_eq_natDegree hnum0, Polynomial.degree_eq_natDegree hden0,
-      hndeg]
-  have hlc : x.num.leadingCoeff = (Polynomial.C c * x.denom).leadingCoeff := by
-    rw [Polynomial.leadingCoeff_mul, Polynomial.leadingCoeff_C, hc,
-      div_mul_cancel₀ _ (Polynomial.leadingCoeff_ne_zero.mpr hden0)]
-  have hlt := Polynomial.degree_sub_lt_left hdegeq hnum0 hlc
-  rw [hdegeq, hCdeg] at hlt
-  exact_mod_cast Polynomial.natDegree_lt_natDegree hnz hlt
-
-theorem deg_placeInfty : (placeInfty K).deg = 1 := by
-  have hbij : Function.Bijective (Algebra.ofId K (placeInfty K).ResidueField) := by
-    constructor
-    · exact fun a b h => (algebraMap K ((placeInfty K).ResidueField)).injective h
-    · intro y
-      obtain ⟨⟨x, hx⟩, rfl⟩ := IsLocalRing.residue_surjective y
-      obtain ⟨c, hc⟩ := exists_sub_algebraMap_intDegree_neg K
-        ((Valuation.mem_valuationSubring_iff _ _).mp hx)
-      refine ⟨c, ?_⟩
-      show IsLocalRing.residue _ (algebraMap K (placeInfty K).toValuationSubring c) = _
-      rw [← sub_eq_zero, ← map_sub, IsLocalRing.residue_eq_zero_iff,
-        Place.mem_maximalIdeal_iff_adicValuation_lt_one]
-      show (placeInfty K).adicValuation (algebraMap K (RatFunc K) c - x) < 1
-      rw [← (inftyValuation_isEquiv_adicValuation K).lt_one_iff_lt_one,
-        show algebraMap K (RatFunc K) c - x = -(x - algebraMap K (RatFunc K) c) from
-          (neg_sub _ _).symm, Valuation.map_neg]
-      rcases hc with hc | hc
-      · rw [hc, _root_.map_zero]
-        exact zero_lt_one
-      · rw [RatFunc.inftyValuation_apply, RatFunc.inftyValuationDef]
-        split
-        · exact zero_lt_one
-        · rw [show (1 : ℤᵐ⁰) = exp 0 from rfl, exp_lt_exp]
-          exact hc
-  rw [Place.deg, ← (AlgEquiv.ofBijective _ hbij).toLinearEquiv.finrank_eq,
-    Module.finrank_self]
+theorem deg_placeInfty : (placeInfty K).deg = 1 :=
+  _root_.FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField.deg_placeInfty K
 
 end DegInfty
 
@@ -666,84 +517,29 @@ p2m_open "AlgebraicCurve.Place"
 
 variable (v : Place K F)
 
-private def _root_.AlgebraicCurve.Place.uniformizerSubring : v.toValuationSubring :=
-  (IsDiscreteValuationRing.exists_irreducible v.toValuationSubring).choose
-
 p2m_export "AlgebraicCurve.Place" "uniformizerSubring"
 @[scoped simp]
-private theorem _root_.AlgebraicCurve.Place.coe_uniformizerSubring : (v.uniformizerSubring : F) = v.uniformizer := rfl
+private theorem _root_.AlgebraicCurve.Place.coe_uniformizerSubring : (v.uniformizerSubring' : F) = v.uniformizer := rfl
 
 p2m_export "AlgebraicCurve.Place" "coe_uniformizerSubring"
-private theorem _root_.AlgebraicCurve.Place.irreducible_uniformizerSubring : Irreducible v.uniformizerSubring :=
+private theorem _root_.AlgebraicCurve.Place.irreducible_uniformizerSubring : Irreducible v.uniformizerSubring' :=
   (IsDiscreteValuationRing.exists_irreducible v.toValuationSubring).choose_spec
 
 p2m_export "AlgebraicCurve.Place" "irreducible_uniformizerSubring"
 private theorem _root_.AlgebraicCurve.Place.uniformizerSubring_mem_maximalIdeal :
-    v.uniformizerSubring ∈ IsLocalRing.maximalIdeal v.toValuationSubring :=
+    v.uniformizerSubring' ∈ IsLocalRing.maximalIdeal v.toValuationSubring :=
   (IsLocalRing.mem_maximalIdeal _).mpr v.irreducible_uniformizerSubring.not_isUnit
 
 p2m_export "AlgebraicCurve.Place" "uniformizerSubring_mem_maximalIdeal"
-private theorem _root_.AlgebraicCurve.Place.uniformizer_mem : v.uniformizer ∈ v.toValuationSubring :=
-  v.uniformizerSubring.2
-
 p2m_export "AlgebraicCurve.Place" "uniformizer_mem"
-private def _root_.AlgebraicCurve.Place.simplePoleSubmodule : Submodule K F where
-  carrier := {f | v.uniformizer * f ∈ v.toValuationSubring}
-  add_mem' {f g} hf hg := by
-    simpa only [Set.mem_ofPred_eq, mul_add] using add_mem hf hg
-  zero_mem' := by simpa only [Set.mem_ofPred_eq, mul_zero] using zero_mem _
-  smul_mem' c f hf := by
-    show v.uniformizer * (c • f) ∈ v.toValuationSubring
-    rw [Algebra.smul_def, mul_left_comm]
-    exact mul_mem (v.algebraMap_mem' c) hf
-
 p2m_export "AlgebraicCurve.Place" "simplePoleSubmodule"
-@[scoped simp]
-theorem mem_simplePoleSubmodule {f : F} :
-    f ∈ v.simplePoleSubmodule ↔ v.uniformizer * f ∈ v.toValuationSubring := Iff.rfl
-
-private theorem _root_.AlgebraicCurve.Place.mem_simplePoleSubmodule_of_mem {f : F} (hf : f ∈ v.toValuationSubring) :
-    f ∈ v.simplePoleSubmodule :=
-  mul_mem v.uniformizer_mem hf
+attribute [local simp] FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place.mem_simplePoleSubmodule
 
 p2m_export "AlgebraicCurve.Place" "mem_simplePoleSubmodule_of_mem"
-private def _root_.AlgebraicCurve.Place.simplePoleMulUniformizer : v.simplePoleSubmodule →ₗ[K] v.toValuationSubring where
-  toFun f := ⟨v.uniformizer * f.1, f.2⟩
-  map_add' f g := Subtype.ext (mul_add _ _ _)
-  map_smul' c f := Subtype.ext <| by
-    show v.uniformizer * ((c • f : v.simplePoleSubmodule) : F)
-        = ((c • ⟨v.uniformizer * f.1, f.2⟩ : v.toValuationSubring) : F)
-    simp only [Algebra.smul_def, MulMemClass.coe_mul, v.coe_algebraMap, Submodule.coe_smul,
-      mul_left_comm]
-
 p2m_export "AlgebraicCurve.Place" "simplePoleMulUniformizer"
-private def _root_.AlgebraicCurve.Place.simplePoleResidueAux : v.simplePoleSubmodule →ₗ[K] v.ResidueField :=
-  (Ideal.Quotient.mkₐ K (IsLocalRing.maximalIdeal v.toValuationSubring)).toLinearMap
-    ∘ₗ v.simplePoleMulUniformizer
-
 p2m_export "AlgebraicCurve.Place" "simplePoleResidueAux"
-theorem simplePoleResidueAux_apply (f : v.simplePoleSubmodule) :
-    v.simplePoleResidueAux f = IsLocalRing.residue _ ⟨v.uniformizer * f.1, f.2⟩ := rfl
-
-private theorem _root_.AlgebraicCurve.Place.simplePoleResidueAux_eq_zero_of_mem {f : F} (hf : f ∈ v.toValuationSubring) :
-    v.simplePoleResidueAux ⟨f, v.mem_simplePoleSubmodule_of_mem hf⟩ = 0 := by
-  rw [simplePoleResidueAux_apply, IsLocalRing.residue_eq_zero_iff]
-
-  have hmul : (⟨v.uniformizer * f, mul_mem v.uniformizer_mem hf⟩ : v.toValuationSubring)
-      = v.uniformizerSubring * ⟨f, hf⟩ := Subtype.ext rfl
-  rw [hmul]
-  exact Ideal.mul_mem_right _ _ v.uniformizerSubring_mem_maximalIdeal
-
 p2m_export "AlgebraicCurve.Place" "simplePoleResidueAux_eq_zero_of_mem"
-private def _root_.AlgebraicCurve.Place.localResidueExtend : F →ₗ[K] v.ResidueField :=
-  v.simplePoleResidueAux.exists_extend.choose
-
 p2m_export "AlgebraicCurve.Place" "localResidueExtend"
-private theorem _root_.AlgebraicCurve.Place.localResidueExtend_apply_of_mem {f : F} (hf : f ∈ v.simplePoleSubmodule) :
-    v.localResidueExtend f = v.simplePoleResidueAux ⟨f, hf⟩ :=
-  congrArg (fun φ => φ (⟨f, hf⟩ : v.simplePoleSubmodule))
-    v.simplePoleResidueAux.exists_extend.choose_spec
-
 p2m_export "AlgebraicCurve.Place" "localResidueExtend_apply_of_mem"
 end Place
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
@@ -903,20 +699,6 @@ p2m_export "AlgebraicCurve.Place" "ext coe_algebraMap ResidueField deg FiniteRes
 p2m_open "AlgebraicCurve.Place"
 variable (w : Place K F')
 
-scoped instance instIsLocalHomSubtypeMemValuationSubringToValuationSubringRestrictRingHomRestrictInclusion_algebraicGeometry : IsLocalHom (restrictInclusion F w) where
-  map_nonunit a ha := by
-
-    have hord : w.ord (algebraMap F F' (a : F)) = 0 := by
-      have h := w.ord_coe_unit ha.unit
-      rwa [IsUnit.unit_spec, coe_restrictInclusion] at h
-
-    have ha0 : (a : F) ≠ 0 := by
-      rintro h0
-      obtain ⟨b, hb⟩ := isUnit_iff_exists_inv.mp ha
-      have hb' : algebraMap F F' (a : F) * (b : F') = 1 := congrArg Subtype.val hb
-      rw [h0, map_zero, zero_mul] at hb'
-      exact zero_ne_one hb'
-    exact (isUnit_mk_comap_iff ha0 a.2).mpr hord
 end Place
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 end AlgebraicCurve
@@ -1041,11 +823,6 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 variable {D E : Divisor K F}
 
 namespace Divisor p2m_export "AlgebraicCurve.Divisor" "degree degree_single principal smul_def smul_apply pullback pullback_apply degree_pullback" end Divisor
-p2m_open_scoped "AlgebraicCurve.Divisor" in
-theorem Divisor.degree_nonneg_of_nonneg [IsCurveOver K F]
-    {D : Divisor K F} (hD : ∀ v, 0 ≤ D v) : 0 ≤ Divisor.degree D := by
-  rw [Divisor.degree_eq_sum_support]
-  exact Finset.sum_nonneg fun v _ => mul_nonneg (hD v) (Int.natCast_nonneg _)
 end AlgebraicCurve
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 end
@@ -1060,23 +837,6 @@ p2m_open "AlgebraicCurve"
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 variable {D E : Divisor K F}
 
-theorem lSpace_eq_bot_of_degree_neg [IsCurveOver K F]
-    (hD : Divisor.degree D < 0) : LSpace D = ⊥ := by
-  rw [eq_bot_iff]
-  intro f hf
-  rw [Submodule.mem_bot]
-  by_contra hf0
-  obtain ⟨P, hPord, hPdeg⟩ := HasPrincipalDivisors.exists_divisor (K := K) f hf0
-
-  have heff : ∀ v : Place K F, 0 ≤ (P + D) v := by
-    intro v
-    rw [Finsupp.add_apply, hPord]
-    rcases mem_lSpace_iff_ord.mp hf with rfl | h
-    · exact absurd rfl hf0
-    · linarith [h v]
-  have hdegPD : 0 ≤ Divisor.degree (P + D) := Divisor.degree_nonneg_of_nonneg heff
-  rw [map_add, hPdeg, zero_add] at hdegPD
-  exact absurd hdegPD (not_le.mpr hD)
 end AlgebraicCurve
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 end
@@ -1090,6 +850,7 @@ p2m_export "AlgebraicCurve" "Place Place.ext Place.coe_algebraMap Place.deg Plac
 p2m_open "AlgebraicCurve"
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 variable {D E : Divisor K F}
+open FermatProofs.S_AlgebraicCurve_Divisor_degree_eq_sum_support.AlgebraicCurve (lSpace_eq_bot_of_degree_neg)
 theorem ell_eq_zero_of_degree_neg [IsCurveOver K F] (hD : Divisor.degree D < 0) :
     ell D = 0 := by
   rw [ell, lSpace_eq_bot_of_degree_neg hD, finrank_bot]
@@ -1120,11 +881,8 @@ section PlaceInfty
 variable [DecidableEq (RatFunc K)]
 
 theorem ord_placeInfty_eq_zero_of_intDegree_eq_zero {f : RatFunc K} (hf : f ≠ 0)
-    (h : f.intDegree = 0) : (placeInfty K).ord f = 0 := by
-  rw [(placeInfty K).ord_eq_zero_iff_adicValuation_eq_one hf,
-    ← (inftyValuation_isEquiv_adicValuation K).eq_one_iff_eq_one,
-    RatFunc.inftyValuation_apply, RatFunc.inftyValuation_of_nonzero K hf, h]
-  rfl
+    (h : f.intDegree = 0) : (placeInfty K).ord f = 0 :=
+  _root_.FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField.ord_placeInfty_eq_zero_of_intDegree_eq_zero K hf h
 end PlaceInfty
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 end RationalFunctionField
@@ -1148,43 +906,8 @@ section PlaceInfty
 variable [DecidableEq (RatFunc K)]
 
 theorem ord_placeInfty_eq_intDegree_mul {f : RatFunc K} (hf : f ≠ 0) :
-    (placeInfty K).ord f = f.intDegree * (placeInfty K).ord (RatFunc.X) := by
-  have hinj := IsFractionRing.injective K[X] (RatFunc K)
-
-  have hpoly : ∀ q : K[X], q ≠ 0 →
-      (placeInfty K).ord (algebraMap K[X] (RatFunc K) q)
-        = (q.natDegree : ℤ) * (placeInfty K).ord (RatFunc.X) := by
-    intro q hq
-    have hq' : algebraMap K[X] (RatFunc K) q ≠ 0 := (map_ne_zero_iff _ hinj).mpr hq
-    have hX : (RatFunc.X : RatFunc K) ≠ 0 := RatFunc.X_ne_zero
-    have hXpow : (RatFunc.X : RatFunc K) ^ q.natDegree ≠ 0 := pow_ne_zero _ hX
-
-    have hXpoly : (RatFunc.X : RatFunc K) ^ q.natDegree
-        = algebraMap K[X] (RatFunc K) (Polynomial.X ^ q.natDegree) := by
-      rw [map_pow, RatFunc.algebraMap_X]
-    have hdeg : (algebraMap K[X] (RatFunc K) q / RatFunc.X ^ q.natDegree).intDegree = 0 := by
-      rw [RatFunc.intDegree_div hq' hXpow, RatFunc.intDegree_polynomial, hXpoly,
-        RatFunc.intDegree_polynomial, natDegree_X_pow, sub_self]
-    have hne : algebraMap K[X] (RatFunc K) q / RatFunc.X ^ q.natDegree ≠ 0 :=
-      div_ne_zero hq' hXpow
-    have h0 := ord_placeInfty_eq_zero_of_intDegree_eq_zero K hne hdeg
-    have hsplit : algebraMap K[X] (RatFunc K) q
-        = (algebraMap K[X] (RatFunc K) q / RatFunc.X ^ q.natDegree)
-          * RatFunc.X ^ q.natDegree :=
-      (div_mul_cancel₀ _ hXpow).symm
-    rw [hsplit, (placeInfty K).ord_mul hne hXpow, h0, zero_add, ← zpow_natCast,
-      (placeInfty K).ord_zpow]
-  have hnum' : algebraMap K[X] (RatFunc K) f.num ≠ 0 :=
-    (map_ne_zero_iff _ hinj).mpr (RatFunc.num_ne_zero hf)
-  have hden' : algebraMap K[X] (RatFunc K) f.denom ≠ 0 :=
-    (map_ne_zero_iff _ hinj).mpr f.denom_ne_zero
-  rw [show f = algebraMap K[X] (RatFunc K) f.num * (algebraMap K[X] (RatFunc K) f.denom)⁻¹ by
-      rw [← div_eq_mul_inv, f.num_div_denom],
-    (placeInfty K).ord_mul hnum' (inv_ne_zero hden'), (placeInfty K).ord_inv,
-    hpoly _ (RatFunc.num_ne_zero hf), hpoly _ f.denom_ne_zero, ← div_eq_mul_inv,
-    RatFunc.intDegree_div hnum' hden', RatFunc.intDegree_polynomial,
-    RatFunc.intDegree_polynomial]
-  ring
+    (placeInfty K).ord f = f.intDegree * (placeInfty K).ord (RatFunc.X) :=
+  _root_.FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField.ord_placeInfty_eq_intDegree_mul K hf
 end PlaceInfty
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 end RationalFunctionField
@@ -1207,26 +930,8 @@ variable (K : Type*) [Field K]
 section PlaceInfty
 variable [DecidableEq (RatFunc K)]
 
-theorem ord_placeInfty_X : (placeInfty K).ord (RatFunc.X : RatFunc K) = -1 := by
-  have hX : (RatFunc.X : RatFunc K) ≠ 0 := RatFunc.X_ne_zero
-
-  have hneg : (placeInfty K).ord (RatFunc.X : RatFunc K) < 0 := by
-    by_contra h
-    have hmem : (RatFunc.X : RatFunc K) ∈ (placeInfty K).toValuationSubring :=
-      (placeInfty K).mem_of_ord_nonneg hX (not_lt.mp h)
-    rw [placeInfty_toValuationSubring, Valuation.mem_valuationSubring_iff,
-      RatFunc.inftyValuation_apply, RatFunc.inftyValuation_of_nonzero K hX,
-      RatFunc.intDegree_X, show (1 : ℤᵐ⁰) = exp 0 from rfl, exp_le_exp] at hmem
-    omega
-
-  obtain ⟨π, hπ⟩ :=
-    IsDiscreteValuationRing.exists_irreducible (placeInfty K).toValuationSubring
-  have hπ0 : (π : RatFunc K) ≠ 0 := by
-    simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
-  have hdvd : (placeInfty K).ord (RatFunc.X : RatFunc K) ∣ 1 := by
-    rw [← (placeInfty K).ord_coe_irreducible hπ, ord_placeInfty_eq_intDegree_mul K hπ0]
-    exact Dvd.intro_left _ rfl
-  rcases Int.isUnit_iff.mp (isUnit_of_dvd_one hdvd) with h | h <;> omega
+theorem ord_placeInfty_X : (placeInfty K).ord (RatFunc.X : RatFunc K) = -1 :=
+  _root_.FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField.ord_placeInfty_X K
 end PlaceInfty
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 end RationalFunctionField
@@ -1253,15 +958,6 @@ p2m_open "AlgebraicCurve"
 namespace Place
 p2m_export "AlgebraicCurve.Place" "ext coe_algebraMap ResidueField deg FiniteResidue adicValuation adicValuation_coe_eq_one_iff ord ord_zero ord_one ord_mul ord_inv ord_coe_unit ord_coe_irreducible ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow ofHeightOneSpectrum mk.injEq rec ne_top' algebraMap_mem' toValuationSubring isPrincipalIdealRing' mk ramificationIndex ramificationIndex_pos exists_ord_eq_ramificationIndex ramificationIndex_dvd_ord irreducible_mk_comap restrict mem_restrict_iff ord_restrict restrictInclusion coe_restrictInclusion inertiaDeg fiber mem_fiber mem_maximalIdeal_iff_ord_pos valuationSubringAlgebra integralClosureAt algebraMap_integralClosureAt_injective maximalIdeal_ne_bot forall_mem_of_restrict_eq fiberCenter mem_fiberCenter_iff_ord_pos toValuationSubring_eq_of_restrict_eq algebraMap_integralClosureAt_ne_zero ord_algebraMap_integralClosureAt fiberCenter_liesOver placeOfPrime restrict_placeOfPrime fiberCenter_placeOfPrime eq_of_fiberCenter_eq adicValuation_valuationSubring isEquiv_adicValuation_of_valuationSubring_eq mem_maximalIdeal_iff_adicValuation_lt_one ord_eq_zero_iff_adicValuation_eq_one DCoordGenerates differentialCoeff ordDifferential uniformizer ord_uniformizer uniformizer_ne_zero adicValuation_eq_exp_neg_ord LocalResidueData CanonicalLocalResidueDataK differentialCoeff_ne_zero"
 p2m_open "AlgebraicCurve.Place"
-section Chart
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-variable {R : Type*} [CommRing R] [IsDedekindDomain R] [Algebra R F] [IsFractionRing R F]
-variable (w : Place K F)
-
-private def chartHom (hw : ∀ r : R, algebraMap R F r ∈ w.toValuationSubring) :
-    R →+* w.toValuationSubring :=
-  (algebraMap R F).codRestrict w.toValuationSubring.toSubring hw
-end Chart
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 end Place
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
@@ -1312,63 +1008,24 @@ p2m_open "AlgebraicCurve.Place"
 
 variable (v : Place K F)
 
-private def _root_.AlgebraicCurve.Place.poleSubmodule (n : ℕ) : Submodule K F where
-  carrier := {f | v.uniformizer ^ n * f ∈ v.toValuationSubring}
-  add_mem' {f g} hf hg := by
-    simpa only [Set.mem_ofPred_eq, mul_add] using add_mem hf hg
-  zero_mem' := by simpa only [Set.mem_ofPred_eq, mul_zero] using zero_mem _
-  smul_mem' c f hf := by
-    show v.uniformizer ^ n * (c • f) ∈ v.toValuationSubring
-    rw [Algebra.smul_def, mul_left_comm]
-    exact mul_mem (v.algebraMap_mem' c) hf
-
 p2m_export "AlgebraicCurve.Place" "poleSubmodule"
 @[scoped simp]
 theorem mem_poleSubmodule {n : ℕ} {f : F} :
     f ∈ v.poleSubmodule n ↔ v.uniformizer ^ n * f ∈ v.toValuationSubring := Iff.rfl
 
-private theorem _root_.AlgebraicCurve.Place.uniformizer_pow_ne_zero (n : ℕ) : (v.uniformizer ^ n : F) ≠ 0 :=
-  pow_ne_zero n v.uniformizer_ne_zero
-
 p2m_export "AlgebraicCurve.Place" "uniformizer_pow_ne_zero"
-private theorem _root_.AlgebraicCurve.Place.ord_uniformizer_pow (n : ℕ) : v.ord (v.uniformizer ^ n) = (n : ℤ) := by
-  rw [show (v.uniformizer ^ n : F) = v.uniformizer ^ (n : ℤ) from (zpow_natCast _ n).symm,
-    v.ord_zpow, v.ord_uniformizer, mul_one]
-
 p2m_export "AlgebraicCurve.Place" "ord_uniformizer_pow"
+attribute [local simp] FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place.mem_simplePoleSubmodule
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place (mem_simplePoleSubmodule)
 @[scoped simp]
 private theorem _root_.AlgebraicCurve.Place.poleSubmodule_one : v.poleSubmodule 1 = v.simplePoleSubmodule := by
   ext f; simp [mem_poleSubmodule, mem_simplePoleSubmodule]
 
 p2m_export "AlgebraicCurve.Place" "poleSubmodule_one"
-private theorem _root_.AlgebraicCurve.Place.mem_poleSubmodule_iff_ord {n : ℕ} {f : F} (hf : f ≠ 0) :
-    f ∈ v.poleSubmodule n ↔ -(n : ℤ) ≤ v.ord f := by
-  rw [mem_poleSubmodule, v.mem_iff_ord_nonneg (mul_ne_zero (v.uniformizer_pow_ne_zero n) hf),
-    v.ord_mul (v.uniformizer_pow_ne_zero n) hf, v.ord_uniformizer_pow]
-  omega
-
 p2m_export "AlgebraicCurve.Place" "mem_poleSubmodule_iff_ord"
-private theorem _root_.AlgebraicCurve.Place.poleSubmodule_mono : Monotone v.poleSubmodule := by
-  intro m n hmn f hf
-  rcases eq_or_ne f 0 with rfl | hf0
-  · exact zero_mem _
-  · rw [v.mem_poleSubmodule_iff_ord hf0] at hf ⊢
-    have : -(n : ℤ) ≤ -(m : ℤ) := by exact_mod_cast neg_le_neg (Nat.cast_le.mpr hmn)
-    omega
-
 p2m_export "AlgebraicCurve.Place" "poleSubmodule_mono"
 end Place
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
-
-theorem uniformizer_pow_inv_mem_poleSubmodule_succ (v : Place K F) (n : ℕ) :
-    (v.uniformizer ^ (n + 1))⁻¹ ∈ v.poleSubmodule (n + 1) ∧
-      (v.uniformizer ^ (n + 1))⁻¹ ∉ v.poleSubmodule n := by
-  refine ⟨?_, ?_⟩
-  · rw [Place.mem_poleSubmodule, mul_inv_cancel₀ (v.uniformizer_pow_ne_zero (n + 1))]
-    exact one_mem _
-  · rw [v.mem_poleSubmodule_iff_ord (inv_ne_zero (v.uniformizer_pow_ne_zero (n + 1))),
-      v.ord_inv, v.ord_uniformizer_pow]
-    omega
 
 end AlgebraicCurve
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
@@ -1562,32 +1219,6 @@ p2m_export "AlgebraicCurve.Place" "ext coe_algebraMap ResidueField deg FiniteRes
 p2m_open "AlgebraicCurve.Place"
 variable (v : Place K F)
 
-private theorem _root_.AlgebraicCurve.Place.mk_mem_maximalIdeal_iff {f : F} (hf : f ∈ v.toValuationSubring) :
-    (⟨f, hf⟩ : v.toValuationSubring) ∈ IsLocalRing.maximalIdeal v.toValuationSubring
-      ↔ f = 0 ∨ 0 < v.ord f := by
-  rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-  constructor
-  · intro hu
-    rcases eq_or_ne f 0 with rfl | hf0
-    · exact Or.inl rfl
-    · refine Or.inr ?_
-      rcases lt_or_eq_of_le (v.ord_nonneg_of_mem hf) with h | h
-      · exact h
-      ·
-        exfalso
-        apply hu
-        rw [← v.adicValuation_coe_eq_one_iff ⟨f, hf⟩]
-        show v.adicValuation f = 1
-        rw [v.adicValuation_eq_exp_neg_ord hf0, ← h, neg_zero, WithZero.exp_zero]
-  · intro h hu
-    have hne : f ≠ 0 := fun h0 => hu.ne_zero (Subtype.ext h0)
-    have h0 : v.ord f = 0 := by
-      obtain ⟨u, hu'⟩ := hu
-      have hcoe : f = ((u : v.toValuationSubring) : F) := by rw [hu']
-      rw [hcoe]; exact v.ord_coe_unit u
-    rcases h with rfl | hpos
-    · exact hne rfl
-    · omega
 p2m_export "AlgebraicCurve.Place" "mk_mem_maximalIdeal_iff"
 end Place
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
@@ -1620,39 +1251,6 @@ p2m_export "AlgebraicCurve" "Place Place.ext Place.coe_algebraMap Place.deg Plac
 p2m_open "AlgebraicCurve"
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-def lSpaceShiftEquiv (D : Divisor K F) {g : F} (hg : g ≠ 0)
-    {Dg : Divisor K F} (hDg : ∀ v, Dg v = v.ord g) :
-    LSpace D ≃ₗ[K] LSpace (D + Dg) where
-  toFun h := ⟨(h : F) * g⁻¹, by
-    rw [mem_lSpace_iff_ord]
-    rcases eq_or_ne (h : F) 0 with hh0 | hh0
-    · left; rw [hh0, zero_mul]
-    · right; intro v
-      rw [Finsupp.add_apply, hDg, v.ord_mul hh0 (inv_ne_zero hg), v.ord_inv]
-      have := (mem_lSpace_iff_ord.mp h.2).resolve_left hh0 v
-      linarith⟩
-  invFun k := ⟨(k : F) * g, by
-    rw [mem_lSpace_iff_ord]
-    rcases eq_or_ne (k : F) 0 with hk0 | hk0
-    · left; rw [hk0, zero_mul]
-    · right; intro v
-      have := (mem_lSpace_iff_ord.mp k.2).resolve_left hk0 v
-      rw [Finsupp.add_apply, hDg] at this
-      rw [v.ord_mul hk0 hg]
-      linarith⟩
-  map_add' h₁ h₂ := by apply Subtype.ext; push_cast; ring
-  map_smul' c h := by
-    apply Subtype.ext
-    simp only [RingHom.id_apply, SetLike.val_smul, Algebra.smul_def]
-    ring
-  left_inv h := by
-    apply Subtype.ext
-    show (h : F) * g⁻¹ * g = (h : F)
-    rw [mul_assoc, inv_mul_cancel₀ hg, mul_one]
-  right_inv k := by
-    apply Subtype.ext
-    show (k : F) * g * g⁻¹ = (k : F)
-    rw [mul_assoc, mul_inv_cancel₀ hg, mul_one]
 end AlgebraicCurve
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 end
@@ -1708,84 +1306,6 @@ namespace Place
 p2m_export "AlgebraicCurve.Place" "ext coe_algebraMap ResidueField deg FiniteResidue adicValuation adicValuation_coe_eq_one_iff ord ord_zero ord_one ord_mul ord_inv ord_coe_unit ord_coe_irreducible ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow ofHeightOneSpectrum mk.injEq rec ne_top' algebraMap_mem' toValuationSubring isPrincipalIdealRing' mk ramificationIndex ramificationIndex_pos exists_ord_eq_ramificationIndex ramificationIndex_dvd_ord irreducible_mk_comap restrict mem_restrict_iff ord_restrict restrictInclusion coe_restrictInclusion inertiaDeg fiber mem_fiber mem_maximalIdeal_iff_ord_pos valuationSubringAlgebra integralClosureAt algebraMap_integralClosureAt_injective maximalIdeal_ne_bot forall_mem_of_restrict_eq fiberCenter mem_fiberCenter_iff_ord_pos toValuationSubring_eq_of_restrict_eq algebraMap_integralClosureAt_ne_zero ord_algebraMap_integralClosureAt fiberCenter_liesOver placeOfPrime restrict_placeOfPrime fiberCenter_placeOfPrime eq_of_fiberCenter_eq adicValuation_valuationSubring isEquiv_adicValuation_of_valuationSubring_eq mem_maximalIdeal_iff_adicValuation_lt_one ord_eq_zero_iff_adicValuation_eq_one DCoordGenerates differentialCoeff ordDifferential uniformizer ord_uniformizer uniformizer_ne_zero adicValuation_eq_exp_neg_ord LocalResidueData CanonicalLocalResidueDataK differentialCoeff_ne_zero"
 p2m_open "AlgebraicCurve.Place"
 
-section Uniqueness
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F] (w : Place K F)
-
-theorem eq_ord_of_addHom_of_nonneg_iff (φ : F → ℤ)
-    (hmul : ∀ x y, x ≠ 0 → y ≠ 0 → φ (x * y) = φ x + φ y)
-    (hone : ∃ t, t ≠ 0 ∧ φ t = 1)
-    (hiff : ∀ x, x ≠ 0 → (0 ≤ φ x ↔ x ∈ w.toValuationSubring))
-    {x : F} (hx : x ≠ 0) : φ x = w.ord x := by
-  obtain ⟨t, ht0, ht1⟩ := hone
-
-  have hφ1 : φ 1 = 0 := by
-    have := hmul 1 1 one_ne_zero one_ne_zero
-    rw [mul_one] at this
-    omega
-
-  have hinv : ∀ y, y ≠ 0 → φ y⁻¹ = -φ y := by
-    intro y hy
-    have h1 : φ (y * y⁻¹) = φ y + φ y⁻¹ := hmul y y⁻¹ hy (inv_ne_zero hy)
-    rw [mul_inv_cancel₀ hy, hφ1] at h1
-    omega
-
-  have hpow : ∀ (y : F), y ≠ 0 → ∀ m : ℕ, φ (y ^ m) = m * φ y := by
-    intro y hy m
-    induction m with
-    | zero => simpa using hφ1
-    | succ m ih =>
-      rw [pow_succ, hmul _ _ (pow_ne_zero _ hy) hy, ih]
-      push_cast
-      ring
-  have hzpow : ∀ (y : F) (n : ℤ), y ≠ 0 → φ (y ^ n) = n * φ y := by
-    intro y n hy
-    rcases n with m | m
-    · simpa using hpow y hy m
-    · rw [zpow_negSucc, hinv _ (pow_ne_zero _ hy), hpow y hy, Int.negSucc_eq]
-      push_cast
-      ring
-
-  have hsign : ∀ y, y ≠ 0 → (0 ≤ φ y ↔ 0 ≤ w.ord y) := by
-    intro y hy
-    rw [hiff y hy, w.mem_iff_ord_nonneg hy]
-  have hzero : ∀ y, y ≠ 0 → (φ y = 0 ↔ w.ord y = 0) := by
-    intro y hy
-    have h1 := hsign y hy
-    have h2 := hsign y⁻¹ (inv_ne_zero hy)
-    rw [hinv y hy, w.ord_inv] at h2
-    omega
-
-  have htord : 0 < w.ord t := by
-    have h1 := (hsign t ht0).mp (by omega)
-    have h2 := (hzero t ht0).not.mp (by omega)
-    omega
-
-  have hcancel : ∀ y, y ≠ 0 → w.ord y = φ y * w.ord t := by
-    intro y hy
-    have hyt : y * t ^ (-(φ y)) ≠ 0 := mul_ne_zero hy (zpow_ne_zero _ ht0)
-    have h1 : φ (y * t ^ (-(φ y))) = 0 := by
-      rw [hmul _ _ hy (zpow_ne_zero _ ht0), hzpow t _ ht0, ht1]
-      ring
-    have h2 : w.ord (y * t ^ (-(φ y))) = 0 := (hzero _ hyt).mp h1
-    rw [w.ord_mul hy (zpow_ne_zero _ ht0), w.ord_zpow] at h2
-    linarith
-
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible w.toValuationSubring
-  have hπ0 : (π : F) ≠ 0 := by
-    simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
-  have hπcancel := hcancel (π : F) hπ0
-  rw [w.ord_coe_irreducible hπ] at hπcancel
-
-  have htord1 : w.ord t = 1 := by
-    have hdvd : w.ord t ∣ 1 := ⟨φ (π : F), by linarith⟩
-    have := Int.le_of_dvd one_pos hdvd
-    omega
-  have := hcancel x hx
-  rw [htord1, mul_one] at this
-  exact this.symm
-
-end Uniqueness
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
 variable {K F F' : Type*} [Field K] [Field F] [Field F']
@@ -1806,251 +1326,8 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residu
 
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
-section ValuationComparison
-
-variable {v : Place K F} {w : Place K F'}
-
-theorem neg_log_valuation_fiberCenter_eq_ord (hw : w.restrict F = v) {x : F'} (hx : x ≠ 0) :
-    -log ((fiberCenter F' v hw).valuation F' x) = w.ord x := by
-  refine eq_ord_of_addHom_of_nonneg_iff w
-    (fun y => -log ((fiberCenter F' v hw).valuation F' y)) ?_ ?_ ?_ hx
-  ·
-    intro a b ha hb
-    show -log ((fiberCenter F' v hw).valuation F' (a * b)) =
-      -log ((fiberCenter F' v hw).valuation F' a) +
-        -log ((fiberCenter F' v hw).valuation F' b)
-    rw [map_mul, log_mul ((Valuation.ne_zero_iff _).mpr ha) ((Valuation.ne_zero_iff _).mpr hb)]
-    ring
-  ·
-    obtain ⟨t, ht⟩ := (fiberCenter F' v hw).valuation_exists_uniformizer F'
-    refine ⟨t, ?_, ?_⟩
-    · intro h
-      rw [h, _root_.map_zero] at ht
-      exact exp_ne_zero ht.symm
-    · show -log ((fiberCenter F' v hw).valuation F' t) = 1
-      rw [ht, log_exp]
-      ring
-  ·
-    intro y hy
-    have hy0 : (fiberCenter F' v hw).valuation F' y ≠ 0 := (Valuation.ne_zero_iff _).mpr hy
-    show 0 ≤ -log ((fiberCenter F' v hw).valuation F' y) ↔ y ∈ w.toValuationSubring
-    have hmem : y ∈ w.toValuationSubring ↔ (fiberCenter F' v hw).valuation F' y ≤ 1 := by
-      rw [toValuationSubring_eq_of_restrict_eq hw,
-        HeightOneSpectrum.valuationSubringAtPrime_eq_valuationSubring]
-      exact Iff.rfl
-    rw [hmem]
-    constructor
-    · intro h
-      calc (fiberCenter F' v hw).valuation F' y
-          = exp (log ((fiberCenter F' v hw).valuation F' y)) := (exp_log hy0).symm
-        _ ≤ exp 0 := by rw [exp_le_exp]; omega
-        _ = 1 := exp_zero
-    · intro h
-      have h1 : exp (log ((fiberCenter F' v hw).valuation F' y)) ≤ exp 0 := by
-        rw [exp_log hy0, exp_zero]
-        exact h
-      rw [exp_le_exp] at h1
-      omega
-
-theorem le_ord_iff_mem_pow_fiberCenter (hw : w.restrict F = v)
-    {c : integralClosureAt F' v} (hc : c ≠ 0) (n : ℕ) :
-    (n : ℤ) ≤ w.ord (algebraMap (integralClosureAt F' v) F' c) ↔
-      c ∈ (fiberCenter F' v hw).asIdeal ^ n := by
-  have hcF : algebraMap (integralClosureAt F' v) F' c ≠ 0 := by
-    simpa using (IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hc
-  rw [← neg_log_valuation_fiberCenter_eq_ord hw hcF,
-    HeightOneSpectrum.valuation_of_algebraMap,
-    ← HeightOneSpectrum.intValuation_le_pow_iff_mem]
-  have h0 : (fiberCenter F' v hw).intValuation c ≠ 0 :=
-    HeightOneSpectrum.intValuation_ne_zero _ c hc
-  constructor
-  · intro h
-    calc (fiberCenter F' v hw).intValuation c
-        = exp (log ((fiberCenter F' v hw).intValuation c)) := (exp_log h0).symm
-      _ ≤ exp (-(n : ℤ)) := by rw [exp_le_exp]; omega
-  · intro h
-    have h1 : exp (log ((fiberCenter F' v hw).intValuation c)) ≤ exp (-(n : ℤ)) := by
-      rw [exp_log h0]
-      exact h
-    rw [exp_le_exp] at h1
-    omega
-
-theorem ramificationIndex_eq_ramificationIdx_fiberCenter (hw : w.restrict F = v) :
-    w.ramificationIndex F =
-      (IsLocalRing.maximalIdeal v.toValuationSubring).ramificationIdx'
-        (fiberCenter F' v hw).asIdeal := by
-
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  have hπ0 : π ≠ 0 := hπ.ne_zero
-  have hπC : algebraMap v.toValuationSubring (integralClosureAt F' v) π ≠ 0 :=
-    algebraMap_integralClosureAt_ne_zero hπ0
-
-  have hmap : (IsLocalRing.maximalIdeal v.toValuationSubring).map
-      (algebraMap v.toValuationSubring (integralClosureAt F' v))
-        = Ideal.span {algebraMap v.toValuationSubring (integralClosureAt F' v) π} := by
-    rw [hπ.maximalIdeal_eq, Ideal.map_span, Set.image_singleton]
-
-  have hord : w.ord (algebraMap (integralClosureAt F' v) F'
-      (algebraMap v.toValuationSubring (integralClosureAt F' v) π))
-        = w.ramificationIndex F := by
-    rw [ord_algebraMap_integralClosureAt hw, ValuationSubring.algebraMap_apply,
-      v.ord_coe_irreducible hπ, mul_one]
-
-  refine (Ideal.ramificationIdx'_spec ?_ ?_).symm
-  · rw [hmap, Ideal.span_singleton_le_iff_mem,
-      ← le_ord_iff_mem_pow_fiberCenter hw hπC, hord]
-  · rw [hmap, Ideal.span_singleton_le_iff_mem,
-      ← le_ord_iff_mem_pow_fiberCenter hw hπC, hord]
-    have : 0 < w.ramificationIndex F := w.ramificationIndex_pos
-    push_cast
-    omega
-
-end ValuationComparison
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
-section ResidueComparison
-
-variable {v : Place K F} {w : Place K F'}
-
-def toValuationSubringOfRestrictEq (hw : w.restrict F = v) :
-    integralClosureAt F' v →+* w.toValuationSubring :=
-  (algebraMap (integralClosureAt F' v) F').codRestrict
-    w.toValuationSubring.toSubring (forall_mem_of_restrict_eq hw)
-
-def residueOfCenter (hw : w.restrict F = v) :
-    integralClosureAt F' v →+* w.ResidueField :=
-  (IsLocalRing.residue w.toValuationSubring).comp (toValuationSubringOfRestrictEq hw)
-
-omit [FiniteDimensional F F'] in
-theorem residueOfCenter_apply (hw : w.restrict F = v) (c : integralClosureAt F' v) :
-    residueOfCenter hw c = IsLocalRing.residue w.toValuationSubring
-      (toValuationSubringOfRestrictEq hw c) := rfl
-
-theorem ker_residueOfCenter (hw : w.restrict F = v) :
-    RingHom.ker (residueOfCenter hw) = (fiberCenter F' v hw).asIdeal := by
-  ext c
-  rw [RingHom.mem_ker, residueOfCenter_apply, IsLocalRing.residue_eq_zero_iff]
-  exact Iff.rfl
-
-theorem surjective_residueOfCenter (hw : w.restrict F = v) :
-    Function.Surjective (residueOfCenter hw) := by
-  classical
-  intro y
-  obtain ⟨x, rfl⟩ := IsLocalRing.residue_surjective y
-
-  have hx : (x : F') ∈ HeightOneSpectrum.valuationSubringAtPrime F' (fiberCenter F' v hw) := by
-    rw [← toValuationSubring_eq_of_restrict_eq hw]
-    exact x.2
-  obtain ⟨a, s, hs, hxas⟩ := hx
-
-  have hsP : s ∉ (fiberCenter F' v hw).asIdeal := hs
-  have hs0 : s ≠ 0 := fun h => hsP (h ▸ (fiberCenter F' v hw).asIdeal.zero_mem)
-  have hsF : algebraMap (integralClosureAt F' v) F' s ≠ 0 := by
-    simpa using (IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hs0
-  have hsord : w.ord (algebraMap (integralClosureAt F' v) F' s) = 0 := by
-    have h1 : ¬ 0 < w.ord (algebraMap (integralClosureAt F' v) F' s) := by
-      rw [← mem_fiberCenter_iff_ord_pos hw hs0]
-      exact hsP
-    have h2 : 0 ≤ w.ord (algebraMap (integralClosureAt F' v) F' s) :=
-      w.ord_nonneg_of_mem (forall_mem_of_restrict_eq hw s)
-    omega
-
-  have hmax : (fiberCenter F' v hw).asIdeal.IsMaximal :=
-    (fiberCenter F' v hw).isPrime.isMaximal (fiberCenter F' v hw).ne_bot
-  obtain ⟨t, i, hi, hti⟩ := hmax.exists_inv hsP
-  have hst : s * t - 1 ∈ (fiberCenter F' v hw).asIdeal := by
-    have h1 : s * t - 1 = -i := by linear_combination hti
-    rw [h1]
-    exact neg_mem hi
-  refine ⟨a * t, ?_⟩
-
-  rw [residueOfCenter_apply, ← sub_eq_zero, ← map_sub, IsLocalRing.residue_eq_zero_iff]
-
-  have hcoe : ((toValuationSubringOfRestrictEq hw (a * t) - x : w.toValuationSubring) : F')
-      = algebraMap (integralClosureAt F' v) F' (a * t) - (x : F') := rfl
-  rcases eq_or_ne (toValuationSubringOfRestrictEq hw (a * t) - x) 0 with hzero | hne
-  · rw [hzero]
-    exact (IsLocalRing.maximalIdeal w.toValuationSubring).zero_mem
-  have hcoene : algebraMap (integralClosureAt F' v) F' (a * t) - (x : F') ≠ 0 := by
-    intro h
-    exact hne (by rwa [← hcoe, ZeroMemClass.coe_eq_zero] at h)
-
-  have hfactor : algebraMap (integralClosureAt F' v) F' (a * t) - (x : F')
-      = algebraMap (integralClosureAt F' v) F' (a * t * s - a)
-          * (algebraMap (integralClosureAt F' v) F' s)⁻¹ := by
-    rw [hxas, map_sub, map_mul (algebraMap (integralClosureAt F' v) F') (a * t) s,
-      sub_mul, mul_assoc, mul_inv_cancel₀ hsF, mul_one]
-  have hdiffC : a * t * s - a ≠ 0 := by
-    intro h
-    apply hcoene
-    rw [hfactor, h, _root_.map_zero, zero_mul]
-  have hdiffP : a * t * s - a ∈ (fiberCenter F' v hw).asIdeal := by
-    have h1 : a * t * s - a = a * (s * t - 1) := by ring
-    rw [h1]
-    exact Ideal.mul_mem_left _ _ hst
-
-  have hmem' : algebraMap (integralClosureAt F' v) F' (a * t) - (x : F')
-      ∈ w.toValuationSubring := by
-    rw [← hcoe]
-    exact Subtype.coe_prop _
-  rw [show (toValuationSubringOfRestrictEq hw (a * t) - x)
-      = (⟨_, hmem'⟩ : w.toValuationSubring) from Subtype.ext hcoe,
-    w.mem_maximalIdeal_iff_ord_pos hcoene hmem']
-  rw [hfactor, w.ord_mul (by
-      simpa using (IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hdiffC)
-    (inv_ne_zero hsF), w.ord_inv, hsord, _root_.neg_zero, add_zero]
-  exact (mem_fiberCenter_iff_ord_pos hw hdiffC).mp hdiffP
-
-def residueFieldEquivQuotientCenter (hw : w.restrict F = v) :
-    integralClosureAt F' v ⧸ (fiberCenter F' v hw).asIdeal ≃+* w.ResidueField :=
-  (Ideal.quotEquivOfEq (ker_residueOfCenter hw).symm).trans
-    ((residueOfCenter hw).quotientKerEquivOfSurjective (surjective_residueOfCenter hw))
-
-def placeCongrEquiv {u u' : Place K F} (h : u = u') :
-    u.toValuationSubring ≃+* u'.toValuationSubring where
-  toFun x := ⟨x.1, h ▸ x.2⟩
-  invFun x := ⟨x.1, h.symm ▸ x.2⟩
-  left_inv _ := rfl
-  right_inv _ := rfl
-  map_mul' _ _ := rfl
-  map_add' _ _ := rfl
-
-def restrictResidueFieldEquiv (hw : w.restrict F = v) :
-    (w.restrict F).ResidueField ≃+* IsLocalRing.ResidueField v.toValuationSubring :=
-  IsLocalRing.ResidueField.mapEquiv (placeCongrEquiv hw)
-
-theorem inertiaDeg_eq_inertiaDeg_fiberCenter (hw : w.restrict F = v) :
-    w.inertiaDeg F =
-      (IsLocalRing.maximalIdeal v.toValuationSubring).inertiaDeg'
-        (fiberCenter F' v hw).asIdeal := by
-  have := fiberCenter_liesOver hw
-  rw [Ideal.inertiaDeg'_algebraMap]
-  show Module.finrank (w.restrict F).ResidueField w.ResidueField = _
-  refine Algebra.finrank_eq_of_equiv_equiv (restrictResidueFieldEquiv hw)
-    (residueFieldEquivQuotientCenter hw).symm ?_
-
-  ext a
-  obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective a
-  simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe,
-    RingHom.coe_coe]
-
-  apply (residueFieldEquivQuotientCenter hw).injective
-  rw [RingEquiv.apply_symm_apply]
-
-  show IsLocalRing.residue w.toValuationSubring
-      (toValuationSubringOfRestrictEq hw
-        (algebraMap v.toValuationSubring (integralClosureAt F' v) (placeCongrEquiv hw a)))
-    = IsLocalRing.residue w.toValuationSubring (restrictInclusion F w a)
-
-  refine congrArg _ (Subtype.ext ?_)
-  show algebraMap (integralClosureAt F' v) F'
-      (algebraMap v.toValuationSubring (integralClosureAt F' v) (placeCongrEquiv hw a))
-    = algebraMap F F' (a : F)
-  rw [← IsScalarTower.algebraMap_apply,
-    IsScalarTower.algebraMap_apply v.toValuationSubring F F']
-  rfl
-
-end ResidueComparison
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
@@ -2059,6 +1336,7 @@ section Assembly
 
 variable (v : Place K F)
 
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place (inertiaDeg_eq_inertiaDeg_fiberCenter ramificationIndex_eq_ramificationIdx_fiberCenter)
 theorem sum_ramificationIndex_mul_inertiaDeg [HasPrincipalDivisors K F'] :
     ∑ w ∈ v.fiber F', (w.ramificationIndex F : ℤ) * (w.inertiaDeg F : ℤ)
       = (Module.finrank F F' : ℤ) := by
@@ -2303,57 +1581,6 @@ p2m_open "Submodule"
 
 variable {K X : Type*} [Field K] [AddCommGroup X] [Module K X]
 
-def nestedComapMapMkQEquiv {A B C : Submodule K X} (_hAB : A ≤ B) (hBC : B ≤ C) :
-    ((B.comap C.subtype).map (A.comap C.subtype).mkQ : Submodule K _)
-      ≃ₗ[K] B ⧸ A.comap B.subtype := by
-  set S := A.comap C.subtype with hS
-  set T := B.comap C.subtype with hT
-
-  let ψ : (T : Type _) →ₗ[K] (C ⧸ S) := S.mkQ ∘ₗ T.subtype
-  have hker : LinearMap.ker ψ = S.comap T.subtype := by
-    simp only [ψ, LinearMap.ker_comp, ker_mkQ]
-  have hran : LinearMap.range ψ = T.map S.mkQ := by
-    simp only [ψ, LinearMap.range_comp, range_subtype]
-  let e1 : (T ⧸ S.comap T.subtype) ≃ₗ[K] (T.map S.mkQ : Submodule K _) :=
-    (Submodule.Quotient.equiv _ (LinearMap.ker ψ) (LinearEquiv.refl K T)
-        (by rw [hker]; simp)).trans
-      (ψ.quotKerEquivRange.trans (LinearEquiv.ofEq _ _ hran))
-
-  have hmap : (S.comap T.subtype).map
-      (Submodule.comapSubtypeEquivOfLe hBC : (T : Type _) →ₗ[K] B) = A.comap B.subtype := by
-    ext ⟨b, hb⟩
-    simp only [mem_map, mem_comap, Submodule.coe_subtype, hS]
-    constructor
-    · rintro ⟨⟨⟨x, hxC⟩, hxB⟩, hxA, hxeq⟩
-      have hx : x = b := congrArg Subtype.val hxeq
-      subst hx; exact hxA
-    · intro hbA
-      exact ⟨⟨⟨b, hBC hb⟩, hb⟩, hbA, rfl⟩
-  let e2 : (T ⧸ S.comap T.subtype) ≃ₗ[K] (B ⧸ A.comap B.subtype) :=
-    Submodule.Quotient.equiv _ _ (Submodule.comapSubtypeEquivOfLe hBC) hmap
-  exact e1.symm.trans e2
-
-theorem finrank_quotient_chain {A B C : Submodule K X} (hAB : A ≤ B) (hBC : B ≤ C)
-    [hCB : Module.Finite K (C ⧸ B.comap C.subtype)]
-    [hBA : Module.Finite K (B ⧸ A.comap B.subtype)] :
-    Module.Finite K (C ⧸ A.comap C.subtype) ∧
-      finrank K (C ⧸ A.comap C.subtype)
-        = finrank K (C ⧸ B.comap C.subtype) + finrank K (B ⧸ A.comap B.subtype) := by
-  set S := A.comap C.subtype
-  set T := B.comap C.subtype
-  have hST : S ≤ T := comap_mono hAB
-
-  have e3 := Submodule.quotientQuotientEquivQuotient S T hST
-
-  have eK := nestedComapMapMkQEquiv (K := K) hAB hBC
-  have : Module.Finite K (T.map S.mkQ : Submodule K _) := Module.Finite.equiv eK.symm
-  have : Module.Finite K ((C ⧸ S) ⧸ T.map S.mkQ) := Module.Finite.equiv e3.symm
-  have hfin : Module.Finite K (C ⧸ S) := Module.Finite.of_submodule_quotient (T.map S.mkQ)
-  refine ⟨hfin, ?_⟩
-  have h := Submodule.finrank_quotient_add_finrank (R := K) (T.map S.mkQ)
-  rw [LinearEquiv.finrank_eq e3, LinearEquiv.finrank_eq eK] at h
-  omega
-
 end Submodule
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
@@ -2363,268 +1590,12 @@ p2m_open "AlgebraicCurve"
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-def adeleBddQuotSingleEquivResidueField (D : Divisor K F) (P : Place K F) :
-    (adeleBdd D ⧸ (adeleBdd (D - Finsupp.single P 1)).comap (adeleBdd D).subtype)
-      ≃ₗ[K] P.ResidueField := by
-  classical
-  set E : Divisor K F := D - Finsupp.single P 1 with hE
-  have hEP : E P = D P - 1 := by rw [hE, Finsupp.sub_apply, Finsupp.single_eq_same]
-  have hEv : ∀ v, v ≠ P → E v = D v := by
-    intro v hv; rw [hE, Finsupp.sub_apply, Finsupp.single_eq_of_ne hv, sub_zero]
-
-  let π : P.toValuationSubring :=
-    (IsDiscreteValuationRing.exists_irreducible P.toValuationSubring).choose
-  have hπ : Irreducible π :=
-    (IsDiscreteValuationRing.exists_irreducible P.toValuationSubring).choose_spec
-  set t : F := (π : F) with ht
-  have ht0 : t ≠ 0 := by simpa [ht, ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
-  have ht1 : P.ord t = 1 := P.ord_coe_irreducible hπ
-  have htn0 : t ^ (D P) ≠ 0 := zpow_ne_zero _ ht0
-
-  have hordmul : ∀ {g : F}, g ≠ 0 → P.ord (t ^ (D P) * g) = D P + P.ord g := fun {g} hg => by
-    rw [P.ord_mul htn0 hg, P.ord_zpow, ht1, mul_one]
-
-  have hmem : ∀ α : Place K F → F, α ∈ adeleBdd D → t ^ (D P) * α P ∈ P.toValuationSubring := by
-    intro α hα
-    rcases eq_or_ne (α P) 0 with hg0 | hg0
-    · simp [hg0]
-    · refine P.mem_of_ord_nonneg (mul_ne_zero htn0 hg0) ?_
-      rw [hordmul hg0]
-      have h := hα P
-      rw [P.adicValuation_eq_exp_neg_ord hg0, WithZero.exp_le_exp] at h
-      linarith
-
-  let ψ : adeleBdd D →ₗ[K] P.toValuationSubring :=
-    { toFun := fun α => ⟨t ^ (D P) * (α : Place K F → F) P, hmem _ α.2⟩
-      map_add' := by
-        intro α β; apply Subtype.ext
-        simp only [Submodule.coe_add, Pi.add_apply]
-        push_cast; ring
-      map_smul' := by
-        intro c α; apply Subtype.ext
-        simp only [RingHom.id_apply, SetLike.val_smul, Algebra.smul_def, MulMemClass.coe_mul,
-          Place.coe_algebraMap, Pi.smul_apply]
-        ring }
-  have hψ_apply : ∀ α : adeleBdd D,
-      (ψ α : F) = t ^ (D P) * (α : Place K F → F) P := fun α => rfl
-
-  let res : P.toValuationSubring →ₗ[K] P.ResidueField :=
-    (Algebra.linearMap P.toValuationSubring P.ResidueField).restrictScalars K
-  have hres : ∀ x : P.toValuationSubring, res x = IsLocalRing.residue _ x := by
-    intro x
-    show (Algebra.linearMap P.toValuationSubring P.ResidueField).restrictScalars K x = _
-    rw [LinearMap.restrictScalars_apply, Algebra.linearMap_apply,
-      IsLocalRing.ResidueField.algebraMap_eq]
-  let φ : adeleBdd D →ₗ[K] P.ResidueField := res ∘ₗ ψ
-
-  have hphi : ∀ α : adeleBdd D, φ α = 0 ↔
-      (⟨t ^ (D P) * (α : Place K F → F) P, hmem _ α.2⟩ : P.toValuationSubring)
-        ∈ IsLocalRing.maximalIdeal P.toValuationSubring := fun α => by
-    rw [show φ α = IsLocalRing.residue P.toValuationSubring
-            ⟨t ^ (D P) * (α : Place K F → F) P, hmem _ α.2⟩ from hres (ψ α),
-      IsLocalRing.residue_eq_zero_iff]
-
-  have hker : LinearMap.ker φ = (adeleBdd E).comap (adeleBdd D).subtype := by
-    ext α
-    simp only [LinearMap.mem_ker, Submodule.mem_comap, Submodule.coe_subtype]
-    rw [hphi α, P.mk_mem_maximalIdeal_iff, mem_adeleBdd]
-    have hαD := α.2
-    constructor
-    · rintro (h | h) v
-      ·
-        have hα0 : (α : Place K F → F) P = 0 := by
-          rcases mul_eq_zero.mp h with h' | h'
-          · exact absurd h' htn0
-          · exact h'
-        by_cases hv : v = P
-        · subst v; rw [hα0, Valuation.map_zero]; exact zero_le
-        · rw [hEv v hv]; exact hαD v
-      · by_cases hv : v = P
-        · subst v
-          rcases eq_or_ne ((α : Place K F → F) P) 0 with hα0 | hα0
-          · rw [hα0, Valuation.map_zero]; exact zero_le
-          · rw [P.adicValuation_eq_exp_neg_ord hα0, WithZero.exp_le_exp, hEP]
-            rw [hordmul hα0] at h; omega
-        · rw [hEv v hv]; exact hαD v
-    · intro h
-      rcases eq_or_ne ((α : Place K F → F) P) 0 with hα0 | hα0
-      · left; rw [hα0, mul_zero]
-      · right
-        have hP := h P
-        rw [P.adicValuation_eq_exp_neg_ord hα0, WithZero.exp_le_exp, hEP] at hP
-        rw [hordmul hα0]; omega
-
-  have hsurj : Function.Surjective φ := by
-    intro c
-
-    obtain ⟨cl, hcl⟩ := IsLocalRing.residue_surjective (R := P.toValuationSubring) c
-
-    set f : F := (cl : F) * t ^ (-(D P)) with hf
-    have hαD : Pi.single P f ∈ adeleBdd D := by
-      intro v
-      by_cases hv : v = P
-      · subst v
-        simp only [Pi.single_eq_same]
-        rcases eq_or_ne (cl : F) 0 with hc0 | hc0
-        · rw [hf, hc0, zero_mul, Valuation.map_zero]; exact zero_le
-        · have hf0 : f ≠ 0 := by rw [hf]; exact mul_ne_zero hc0 (zpow_ne_zero _ ht0)
-          rw [P.adicValuation_eq_exp_neg_ord hf0, WithZero.exp_le_exp]
-          rw [hf, P.ord_mul hc0 (zpow_ne_zero _ ht0), P.ord_zpow, ht1, mul_one]
-          have hclnn := P.ord_nonneg_of_mem cl.2
-          linarith
-      · rw [Pi.single_eq_of_ne hv, Valuation.map_zero]; exact zero_le
-    refine ⟨⟨Pi.single P f, hαD⟩, ?_⟩
-
-    show res (ψ ⟨Pi.single P f, hαD⟩) = c
-    rw [hres]
-    rw [show (ψ ⟨Pi.single P f, hαD⟩ : P.toValuationSubring) = cl from ?_, hcl]
-    apply Subtype.ext
-    rw [hψ_apply]
-    show t ^ (D P) * (Pi.single P f : Place K F → F) P = (cl : F)
-    rw [show (Pi.single P f : Place K F → F) P = f from Pi.single_eq_same _ _, hf,
-      mul_comm (cl : F), ← mul_assoc, ← zpow_add₀ ht0, add_neg_cancel, zpow_zero, one_mul]
-
-  exact (Submodule.Quotient.equiv _ _ (LinearEquiv.refl K _) (by rw [← hker]; simp)).trans
-    (φ.quotKerEquivOfSurjective hsurj)
-
-theorem finrank_adeleBdd_quotient_single [IsCurveOver K F] (D : Divisor K F) (P : Place K F) :
-    Module.Finite K
-        (adeleBdd D ⧸ (adeleBdd (D - Finsupp.single P 1)).comap (adeleBdd D).subtype) ∧
-      finrank K
-          (adeleBdd D ⧸ (adeleBdd (D - Finsupp.single P 1)).comap (adeleBdd D).subtype)
-        = P.deg := by
-  have := IsCurveOver.finite_residueField (K := K) P
-  exact ⟨Module.Finite.equiv (adeleBddQuotSingleEquivResidueField D P).symm,
-    (adeleBddQuotSingleEquivResidueField D P).finrank_eq⟩
-
-theorem finrank_adeleBdd_quotient [IsCurveOver K F] {D₁ D₂ : Divisor K F} (hD : D₁ ≤ D₂) :
-    Module.Finite K (adeleBdd D₂ ⧸ (adeleBdd D₁).comap (adeleBdd D₂).subtype) ∧
-      (finrank K (adeleBdd D₂ ⧸ (adeleBdd D₁).comap (adeleBdd D₂).subtype) : ℤ)
-        = Divisor.degree D₂ - Divisor.degree D₁ := by
-  classical
-
-  suffices H : ∀ m : ℕ, ∀ D₁ D₂ : Divisor K F, D₁ ≤ D₂ →
-      (Divisor.degree (D₂ - D₁)).toNat = m →
-      Module.Finite K (adeleBdd D₂ ⧸ (adeleBdd D₁).comap (adeleBdd D₂).subtype) ∧
-        (finrank K (adeleBdd D₂ ⧸ (adeleBdd D₁).comap (adeleBdd D₂).subtype) : ℤ)
-          = Divisor.degree D₂ - Divisor.degree D₁ from
-    H _ D₁ D₂ hD rfl
-  intro m
-  induction m using Nat.strong_induction_on with
-  | _ m IH =>
-    intro D₁ D₂ hD hm
-    have hEeff : ∀ v, 0 ≤ (D₂ - D₁) v := fun v => by
-      rw [Finsupp.sub_apply]; have := hD v; omega
-    by_cases hD0 : D₂ - D₁ = 0
-    ·
-      have hD12 : D₁ = D₂ := (sub_eq_zero.mp hD0).symm
-      subst hD12
-      rw [Submodule.comap_subtype_self]
-      have : Subsingleton (adeleBdd D₁ ⧸ (⊤ : Submodule K (adeleBdd D₁))) :=
-        Submodule.Quotient.subsingleton_iff.mpr rfl
-      exact ⟨Module.Finite.of_finite, by simp [Module.finrank_zero_of_subsingleton]⟩
-    ·
-      obtain ⟨P, hP⟩ := Finsupp.support_nonempty_iff.mpr hD0
-      have hPpos : 1 ≤ (D₂ - D₁) P := by
-        have hne : (D₂ - D₁) P ≠ 0 := Finsupp.mem_support_iff.mp hP
-        have := hEeff P; omega
-      set D₂' : Divisor K F := D₂ - Finsupp.single P 1 with hD₂'
-      have h12' : D₁ ≤ D₂' := by
-        intro v; rw [hD₂', Finsupp.sub_apply]
-        by_cases hv : v = P
-        · subst v; rw [Finsupp.single_eq_same]
-          have := hPpos; rw [Finsupp.sub_apply] at this; omega
-        · rw [Finsupp.single_eq_of_ne hv, sub_zero]; exact hD v
-      have h2'2 : D₂' ≤ D₂ := by
-        intro v; rw [hD₂', Finsupp.sub_apply]
-        by_cases hv : v = P
-        · subst v; rw [Finsupp.single_eq_same]; omega
-        · rw [Finsupp.single_eq_of_ne hv, sub_zero]
-
-      have hdegD₂' : Divisor.degree D₂' = Divisor.degree D₂ - P.deg := by
-        rw [hD₂', map_sub, Divisor.degree_single, one_mul]
-      have hPdeg1 : 1 ≤ (P.deg : ℤ) := by exact_mod_cast one_le_deg P
-      have hEnn : 0 ≤ Divisor.degree (D₂ - D₁) := Divisor.degree_nonneg_of_nonneg hEeff
-      have hE'nn : 0 ≤ Divisor.degree (D₂' - D₁) := Divisor.degree_nonneg_of_nonneg
-        (fun v => by rw [Finsupp.sub_apply]; have := h12' v; omega)
-      have hdegdiff : Divisor.degree (D₂' - D₁) = Divisor.degree (D₂ - D₁) - P.deg := by
-        simp only [hD₂', map_sub, Divisor.degree_single, one_mul]; ring
-
-      have hmlt : (Divisor.degree (D₂' - D₁)).toNat < m := by rw [← hm]; omega
-      obtain ⟨hfin', hrank'⟩ := IH _ hmlt D₁ D₂' h12' rfl
-
-      obtain ⟨hfinS, hrankS⟩ := finrank_adeleBdd_quotient_single (K := K) D₂ P
-      rw [← hD₂'] at hfinS hrankS
-
-      have := hfin'; have := hfinS
-      obtain ⟨hfin, hrank⟩ := Submodule.finrank_quotient_chain
-        (A := adeleBdd D₁) (B := adeleBdd D₂') (C := adeleBdd D₂)
-        (adeleBdd_mono h12') (adeleBdd_mono h2'2)
-      refine ⟨hfin, ?_⟩
-      rw [hrank, hrankS]
-      push_cast
-      linarith [hrank', hdegD₂']
-
-theorem module_finite_adeleBdd_quotient [IsCurveOver K F] {D₁ D₂ : Divisor K F} (hD : D₁ ≤ D₂) :
-    Module.Finite K (adeleBdd D₂ ⧸ (adeleBdd D₁).comap (adeleBdd D₂).subtype) :=
-  (finrank_adeleBdd_quotient hD).1
-
-theorem finrank_adeleBdd_quotient_eq [IsCurveOver K F] {D₁ D₂ : Divisor K F} (hD : D₁ ≤ D₂) :
-    (finrank K (adeleBdd D₂ ⧸ (adeleBdd D₁).comap (adeleBdd D₂).subtype) : ℤ)
-      = Divisor.degree D₂ - Divisor.degree D₁ :=
-  (finrank_adeleBdd_quotient hD).2
-
-def lSpaceQuotientToAdeleBddQuotient {D₁ D₂ : Divisor K F} (_hD : D₁ ≤ D₂) :
-    (LSpace D₂ ⧸ (LSpace D₁).comap (LSpace D₂).subtype)
-      →ₗ[K] (adeleBdd D₂ ⧸ (adeleBdd D₁).comap (adeleBdd D₂).subtype) :=
-  Submodule.mapQ _ _
-    ((diagonalHom K F).restrict
-      (p := (LSpace D₂ : Submodule K F)) (q := (adeleBdd D₂ : Submodule K _))
-      (fun f hf => diagonal_mem_adeleBdd_iff.mpr hf))
-    (fun f hf => by
-      simp only [Submodule.mem_comap, Submodule.coe_subtype] at hf ⊢
-      exact diagonal_mem_adeleBdd_iff.mpr hf)
-
-theorem lSpaceQuotientToAdeleBddQuotient_injective {D₁ D₂ : Divisor K F} (hD : D₁ ≤ D₂) :
-    Function.Injective (lSpaceQuotientToAdeleBddQuotient hD) := by
-  rw [injective_iff_map_eq_zero]
-  intro x hx
-  obtain ⟨f, rfl⟩ := Submodule.Quotient.mk_surjective _ x
-  rw [Submodule.Quotient.mk_eq_zero, Submodule.mem_comap, Submodule.coe_subtype]
-
-  rw [show (lSpaceQuotientToAdeleBddQuotient hD) (Submodule.Quotient.mk f)
-        = Submodule.Quotient.mk ((diagonalHom K F).restrict
-            (fun g hg => diagonal_mem_adeleBdd_iff.mpr hg) f) from rfl,
-    Submodule.Quotient.mk_eq_zero, Submodule.mem_comap, Submodule.coe_subtype] at hx
-  exact diagonal_mem_adeleBdd_iff.mp hx
-
 set_option maxHeartbeats 1600000 in
 
 theorem ell_sub_ell_le_degree_sub_degree [IsCurveOver K F] {D₁ D₂ : Divisor K F} (hD : D₁ ≤ D₂)
     [FiniteDimensional K (LSpace D₂)] :
-    (ell D₂ : ℤ) - (ell D₁ : ℤ) ≤ Divisor.degree D₂ - Divisor.degree D₁ := by
-  have := module_finite_adeleBdd_quotient hD
-
-  have hℓ₁ : ell D₁ = finrank K ((LSpace D₁).comap (LSpace D₂).subtype) :=
-    (LinearEquiv.finrank_eq (Submodule.comapSubtypeEquivOfLe (lSpace_mono hD))).symm
-  have hL : ell D₂
-      = finrank K (LSpace D₂ ⧸ (LSpace D₁).comap (LSpace D₂).subtype) + ell D₁ := by
-    rw [hℓ₁]; exact (Submodule.finrank_quotient_add_finrank _).symm
-
-  have hemb : finrank K (LSpace D₂ ⧸ (LSpace D₁).comap (LSpace D₂).subtype)
-      ≤ finrank K (adeleBdd D₂ ⧸ (adeleBdd D₁).comap (adeleBdd D₂).subtype) :=
-    LinearMap.finrank_le_finrank_of_injective (lSpaceQuotientToAdeleBddQuotient_injective hD)
-  have hloc := finrank_adeleBdd_quotient_eq hD
-  have : (ell D₂ : ℤ) - (ell D₁ : ℤ)
-      = (finrank K (LSpace D₂ ⧸ (LSpace D₁).comap (LSpace D₂).subtype) : ℤ) := by
-    rw [hL]; push_cast; ring
-  rw [this, ← hloc]
-  exact_mod_cast hemb
-
-theorem adeleBdd_inf_sup_globalSub {D₁ D₂ : Divisor K F} (hD : D₁ ≤ D₂) :
-    adeleBdd D₂ ⊓ (adeleBdd D₁ ⊔ globalSub K F)
-      = adeleBdd D₁ ⊔ adeleBdd D₂ ⊓ globalSub K F := by
-  rw [inf_comm, sup_inf_assoc_of_le _ (adeleBdd_mono hD), inf_comm]
+    (ell D₂ : ℤ) - (ell D₁ : ℤ) ≤ Divisor.degree D₂ - Divisor.degree D₁ :=
+  _root_.FermatProofs.S_AlgebraicCurve_finiteDimensional_lSpace.AlgebraicCurve.ell_sub_ell_le_degree_sub_degree hD
 
 end AlgebraicCurve
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
@@ -2678,13 +1649,6 @@ p2m_open "Submodule"
 
 variable {K X : Type*} [Field K] [AddCommGroup X] [Module K X]
 
-theorem comap_subtype_sup_of_le_of_le {S T C : Submodule K X} (hS : S ≤ C) (hT : T ≤ C) :
-    S.comap C.subtype ⊔ T.comap C.subtype = (S ⊔ T).comap C.subtype := by
-  apply Submodule.map_injective_of_injective (f := C.subtype) C.subtype_injective
-  rw [Submodule.map_sup, Submodule.map_comap_subtype, Submodule.map_comap_subtype,
-    Submodule.map_comap_subtype, inf_eq_right.mpr hS, inf_eq_right.mpr hT,
-    inf_eq_right.mpr (sup_le hS hT)]
-
 end Submodule
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
@@ -2694,23 +1658,11 @@ p2m_open "AlgebraicCurve"
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-theorem globalSub_le_adeleSpace [HasPrincipalDivisors K F] :
-    globalSub K F ≤ adeleSpace K F := by
-  rintro _ ⟨f, rfl⟩
-  exact diagonal_mem_adeleSpace f
-
-theorem adeleBdd_sup_globalSub_le_adeleSpace [HasPrincipalDivisors K F] (D : Divisor K F) :
-    adeleBdd D ⊔ globalSub K F ≤ adeleSpace K F :=
-  sup_le adeleBdd_le_adeleSpace globalSub_le_adeleSpace
-
-theorem adeleBddPrincipal_eq_comap [HasPrincipalDivisors K F] (D : Divisor K F) :
-    adeleBddPrincipal K F D = (adeleBdd D ⊔ globalSub K F).comap (adeleSpace K F).subtype :=
-  Submodule.comap_subtype_sup_of_le_of_le adeleBdd_le_adeleSpace globalSub_le_adeleSpace
-
 section FiniteLSpace
 
 variable [IsCurveOver K F] [Nonempty (Place K F)]
 
+open FermatProofs.S_AlgebraicCurve_adeleSpace_eq_of_genusReached.AlgebraicCurve (lSpaceQuotientToAdeleBddQuotient_injective module_finite_adeleBdd_quotient)
 omit [Nonempty (Place K F)] in
 
 theorem finiteDimensional_lSpace [hL0 : FiniteDimensional K (LSpace (0 : Divisor K F))]
@@ -2735,157 +1687,6 @@ theorem finiteDimensional_lSpace [hL0 : FiniteDimensional K (LSpace (0 : Divisor
 end FiniteLSpace
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
-set_option maxHeartbeats 3200000 in
-
-theorem range_lSpaceQuotientToAdeleBddQuotient {D₁ D₂ : Divisor K F} (hD : D₁ ≤ D₂) :
-    LinearMap.range (lSpaceQuotientToAdeleBddQuotient hD)
-      = ((adeleBdd D₁ ⊔ globalSub K F).comap (adeleBdd D₂).subtype).map
-          ((adeleBdd D₁).comap (adeleBdd D₂).subtype).mkQ := by
-  classical
-  ext z
-  obtain ⟨α, rfl⟩ := Submodule.Quotient.mk_surjective _ z
-  simp only [LinearMap.mem_range, Submodule.mem_map, Submodule.mem_comap, Submodule.coe_subtype,
-    Submodule.mkQ_apply]
-  constructor
-  · rintro ⟨x, hx⟩
-    obtain ⟨f, rfl⟩ := Submodule.Quotient.mk_surjective _ x
-
-    have hxeq : Submodule.Quotient.mk
-        ((diagonalHom K F).restrict (fun g hg => diagonal_mem_adeleBdd_iff.mpr hg) f)
-        = (Submodule.Quotient.mk α :
-            adeleBdd D₂ ⧸ (adeleBdd D₁).comap (adeleBdd D₂).subtype) := hx
-    refine ⟨α, ?_, rfl⟩
-
-    have hdiag2 : (diagonalHom K F (f : F)) ∈ adeleBdd D₂ := diagonal_mem_adeleBdd_iff.mpr f.2
-    have hsub : (α : Place K F → F) - diagonalHom K F (f : F) ∈ adeleBdd D₁ := by
-      have hq := (Submodule.Quotient.eq _).mp hxeq.symm
-      simpa using hq
-    refine Submodule.mem_sup.mpr ⟨(α : Place K F → F) - diagonalHom K F (f : F), hsub,
-      diagonalHom K F (f : F), diagonal_mem_globalSub _, ?_⟩
-    abel
-  · rintro ⟨β, hβ, hβeq⟩
-
-    have hβ' : (β : Place K F → F) ∈ adeleBdd D₂ ⊓ (adeleBdd D₁ ⊔ globalSub K F) :=
-      Submodule.mem_inf.mpr ⟨β.2, hβ⟩
-    rw [adeleBdd_inf_sup_globalSub hD, ← map_diagonal_lSpace] at hβ'
-    obtain ⟨γ, hγ, δ, ⟨f, hf, hfδ⟩, hsum⟩ := Submodule.mem_sup.mp hβ'
-    refine ⟨Submodule.Quotient.mk ⟨f, hf⟩, ?_⟩
-    rw [show (lSpaceQuotientToAdeleBddQuotient hD) (Submodule.Quotient.mk ⟨f, hf⟩)
-          = Submodule.Quotient.mk ((diagonalHom K F).restrict
-              (fun g hg => diagonal_mem_adeleBdd_iff.mpr hg) ⟨f, hf⟩) from rfl,
-      ← hβeq, Submodule.Quotient.eq]
-
-    refine Submodule.mem_comap.mpr ?_
-    show diagonalHom K F f - (β : Place K F → F) ∈ adeleBdd D₁
-    have hβsub : diagonalHom K F f - (β : Place K F → F) = -γ := by
-      rw [← hsum, hfδ]; ring
-    rw [hβsub]; exact (adeleBdd D₁).neg_mem hγ
-
-set_option maxHeartbeats 3200000 in
-
-theorem finrank_adeleBddSup_quotient [IsCurveOver K F] [Nonempty (Place K F)]
-    {D₁ D₂ : Divisor K F} (hD : D₁ ≤ D₂) [hL : FiniteDimensional K (LSpace D₂)] :
-    Module.Finite K (↥(adeleBdd D₂ ⊔ globalSub K F)
-        ⧸ (adeleBdd D₁ ⊔ globalSub K F).comap (adeleBdd D₂ ⊔ globalSub K F).subtype) ∧
-      (finrank K (↥(adeleBdd D₂ ⊔ globalSub K F)
-          ⧸ (adeleBdd D₁ ⊔ globalSub K F).comap (adeleBdd D₂ ⊔ globalSub K F).subtype) : ℤ)
-        = (Divisor.degree D₂ - ell D₂) - (Divisor.degree D₁ - ell D₁) := by
-  classical
-
-  let A : Submodule K (adeleBdd D₂) := (adeleBdd D₁).comap (adeleBdd D₂).subtype
-  let B : Submodule K (adeleBdd D₂) :=
-    (adeleBdd D₁ ⊔ globalSub K F).comap (adeleBdd D₂).subtype
-  have hAB : A ≤ B := Submodule.comap_mono le_sup_left
-
-  have hfinA : Module.Finite K (adeleBdd D₂ ⧸ A) := module_finite_adeleBdd_quotient hD
-  have hdimA : (finrank K (adeleBdd D₂ ⧸ A) : ℤ) = Divisor.degree D₂ - Divisor.degree D₁ :=
-    finrank_adeleBdd_quotient_eq hD
-
-  have hran : LinearMap.range (lSpaceQuotientToAdeleBddQuotient hD) = B.map A.mkQ :=
-    range_lSpaceQuotientToAdeleBddQuotient hD
-  have hℓ₁ : ell D₁ = finrank K ((LSpace D₁).comap (LSpace D₂).subtype) :=
-    (LinearEquiv.finrank_eq (Submodule.comapSubtypeEquivOfLe (lSpace_mono hD))).symm
-  have hdimL : ell D₂
-      = finrank K (LSpace D₂ ⧸ (LSpace D₁).comap (LSpace D₂).subtype) + ell D₁ := by
-    have h := Submodule.finrank_quotient_add_finrank (R := K)
-      ((LSpace D₁).comap (LSpace D₂).subtype)
-    rw [← hℓ₁] at h; exact h.symm
-  have hdimB : ell D₂ = finrank K (B.map A.mkQ : Submodule K (adeleBdd D₂ ⧸ A)) + ell D₁ := by
-    rw [← hran, LinearMap.finrank_range_of_inj
-      (lSpaceQuotientToAdeleBddQuotient_injective hD)]
-    exact hdimL
-
-  have e3 := Submodule.quotientQuotientEquivQuotient A B hAB
-  have hfinB : Module.Finite K (adeleBdd D₂ ⧸ B) := Module.Finite.equiv e3
-  have hdim2 : finrank K (adeleBdd D₂ ⧸ A)
-      = finrank K (adeleBdd D₂ ⧸ B) + finrank K (B.map A.mkQ : Submodule K _) := by
-    have h := Submodule.finrank_quotient_add_finrank (R := K) (M := adeleBdd D₂ ⧸ A)
-      (B.map A.mkQ)
-    rw [LinearEquiv.finrank_eq e3] at h; omega
-
-  have e2 := LinearMap.quotientInfEquivSupQuotient (R := K)
-    (adeleBdd D₂) (adeleBdd D₁ ⊔ globalSub K F)
-
-  have hsup : adeleBdd D₂ ⊔ (adeleBdd D₁ ⊔ globalSub K F) = adeleBdd D₂ ⊔ globalSub K F := by
-    rw [← sup_assoc, sup_eq_left.mpr (adeleBdd_mono hD)]
-  have hB' : (adeleBdd D₂).comap (adeleBdd D₂).subtype ⊓
-      (adeleBdd D₁ ⊔ globalSub K F).comap (adeleBdd D₂).subtype = B := by
-    rw [Submodule.comap_subtype_self, top_inf_eq]
-  let eL : (adeleBdd D₂ ⧸ B) ≃ₗ[K]
-      (adeleBdd D₂ ⧸ ((adeleBdd D₂).comap (adeleBdd D₂).subtype ⊓
-        (adeleBdd D₁ ⊔ globalSub K F).comap (adeleBdd D₂).subtype)) :=
-    Submodule.quotEquivOfEq _ _ hB'.symm
-
-  have hfin_iso : Module.Finite K (↥(adeleBdd D₂ ⊔ (adeleBdd D₁ ⊔ globalSub K F)) ⧸
-        (adeleBdd D₁ ⊔ globalSub K F).comap
-          (adeleBdd D₂ ⊔ (adeleBdd D₁ ⊔ globalSub K F)).subtype) :=
-    Module.Finite.equiv (eL.trans e2)
-  have hdim_iso : finrank K (↥(adeleBdd D₂ ⊔ (adeleBdd D₁ ⊔ globalSub K F)) ⧸
-        (adeleBdd D₁ ⊔ globalSub K F).comap
-          (adeleBdd D₂ ⊔ (adeleBdd D₁ ⊔ globalSub K F)).subtype)
-      = finrank K (adeleBdd D₂ ⧸ B) :=
-    (LinearEquiv.finrank_eq (eL.trans e2)).symm
-
-  have hcast : (finrank K (adeleBdd D₂ ⧸ A) : ℤ)
-      = (finrank K (adeleBdd D₂ ⧸ B) : ℤ) + ((ell D₂ : ℤ) - (ell D₁ : ℤ)) := by
-    have hb : (ell D₂ : ℤ)
-        = (finrank K (B.map A.mkQ : Submodule K (adeleBdd D₂ ⧸ A)) : ℤ) + (ell D₁ : ℤ) := by
-      exact_mod_cast hdimB
-    push_cast [hdim2]; linarith
-  have hgoal : (finrank K (adeleBdd D₂ ⧸ B) : ℤ)
-      = Divisor.degree D₂ - ↑(ell D₂) - (Divisor.degree D₁ - ↑(ell D₁)) := by
-    linarith [hdimA, hcast]
-
-  clear_value eL
-  exact hsup ▸ ⟨hfin_iso, by rw [hdim_iso]; exact hgoal⟩
-
-section Index
-
-variable [IsCurveOver K F] [Nonempty (Place K F)]
-
-theorem adeleBddSup_eq_of_degree_sub_ell_eq {D₁ D₂ : Divisor K F} (hD : D₁ ≤ D₂)
-    [FiniteDimensional K (LSpace D₂)]
-    (heq : Divisor.degree D₂ - ell D₂ = Divisor.degree D₁ - ell D₁) :
-    adeleBdd D₂ ⊔ globalSub K F = adeleBdd D₁ ⊔ globalSub K F := by
-  obtain ⟨hfin, hdim⟩ := finrank_adeleBddSup_quotient hD
-  rw [heq, sub_self] at hdim
-
-  refine le_antisymm ?_ (sup_le_sup_right (adeleBdd_mono hD) _)
-  have := hfin
-  have hd0 : finrank K (↥(adeleBdd D₂ ⊔ globalSub K F)
-      ⧸ (adeleBdd D₁ ⊔ globalSub K F).comap (adeleBdd D₂ ⊔ globalSub K F).subtype) = 0 := by
-    exact_mod_cast hdim
-  have hsub : Subsingleton (↥(adeleBdd D₂ ⊔ globalSub K F)
-      ⧸ (adeleBdd D₁ ⊔ globalSub K F).comap (adeleBdd D₂ ⊔ globalSub K F).subtype) :=
-    Module.finrank_zero_iff.mp hd0
-  have htop := Submodule.Quotient.subsingleton_iff.mp hsub
-  intro x hx
-  have hxc : (⟨x, hx⟩ : ↥(adeleBdd D₂ ⊔ globalSub K F)) ∈
-      (adeleBdd D₁ ⊔ globalSub K F).comap (adeleBdd D₂ ⊔ globalSub K F).subtype := by
-    rw [htop]; exact Submodule.mem_top
-  exact hxc
-
-end Index
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
 namespace RiemannGenusReachedAt p2m_export "AlgebraicCurve.RiemannGenusReachedAt" "mk eq isMax rec" end RiemannGenusReachedAt
@@ -2904,81 +1705,6 @@ private theorem _root_.AlgebraicCurve.RiemannGenusReachedAt.eq_of_ge [IsCurveOve
 
 end RiemannGenusReachedAt
 p2m_export "AlgebraicCurve" "RiemannGenusReachedAt.eq_of_ge"
-set_option maxHeartbeats 1600000 in
-
-theorem adeleSpace_eq_of_genusReached [IsCurveOver K F] [Nonempty (Place K F)]
-    [FiniteDimensional K (LSpace (0 : Divisor K F))]
-    {γ : ℤ} {D₀ : Divisor K F} (h : RiemannGenusReachedAt γ D₀) :
-    adeleSpace K F = adeleBdd D₀ ⊔ globalSub K F := by
-  refine le_antisymm ?_ (adeleBdd_sup_globalSub_le_adeleSpace D₀)
-
-  rw [adeleSpace, iSup_le_iff]
-  intro D
-  refine le_trans (adeleBdd_mono (le_sup_left : D ≤ D ⊔ D₀)) ?_
-  have := finiteDimensional_lSpace (K := K) (D ⊔ D₀)
-  have heq : Divisor.degree (D ⊔ D₀) - ell (D ⊔ D₀) = Divisor.degree D₀ - ell D₀ :=
-    (h.eq_of_ge le_sup_right).trans h.eq.symm
-  have hsup := adeleBddSup_eq_of_degree_sub_ell_eq (K := K)
-    (le_sup_right : D₀ ≤ D ⊔ D₀) heq
-  rw [← hsup]
-  exact le_sup_left
-
-set_option maxHeartbeats 2400000 in
-
-theorem indexOfSpecialty_eq_of_genusReached [IsCurveOver K F] [Nonempty (Place K F)]
-    [FiniteDimensional K (LSpace (0 : Divisor K F))]
-    {γ : ℤ} {D₀ : Divisor K F} (h : RiemannGenusReachedAt γ D₀) (D : Divisor K F) :
-    Module.Finite K (adeleSpace K F ⧸ adeleBddPrincipal K F D) ∧
-      (indexOfSpecialty D : ℤ) = (ell D : ℤ) - (Divisor.degree D + 1 - γ) := by
-  classical
-
-  have hDD' : D ≤ D ⊔ D₀ := le_sup_left
-  have hD0D' : D₀ ≤ D ⊔ D₀ := le_sup_right
-  have := finiteDimensional_lSpace (K := K) (D ⊔ D₀)
-
-  have heqD' : Divisor.degree (D ⊔ D₀) - ell (D ⊔ D₀) = γ - 1 := h.eq_of_ge hD0D'
-  have hsa : adeleSpace K F = adeleBdd (D ⊔ D₀) ⊔ globalSub K F := by
-    refine le_antisymm ?_ (adeleBdd_sup_globalSub_le_adeleSpace _)
-    rw [adeleSpace_eq_of_genusReached h]
-    exact sup_le_sup_right (adeleBdd_mono hD0D') _
-
-  have hABsub : adeleBdd D ⊔ globalSub K F ≤ adeleBdd (D ⊔ D₀) ⊔ globalSub K F :=
-    sup_le_sup_right (adeleBdd_mono hDD') _
-  have hBCsub : adeleBdd (D ⊔ D₀) ⊔ globalSub K F ≤ adeleSpace K F :=
-    adeleBdd_sup_globalSub_le_adeleSpace _
-
-  have hCB : (adeleBdd (D ⊔ D₀) ⊔ globalSub K F).comap (adeleSpace K F).subtype = ⊤ := by
-    rw [← hsa, Submodule.comap_subtype_self]
-  have hfinCB : Module.Finite K (adeleSpace K F ⧸
-      (adeleBdd (D ⊔ D₀) ⊔ globalSub K F).comap (adeleSpace K F).subtype) := by
-    rw [hCB]
-    have : Subsingleton (adeleSpace K F ⧸ (⊤ : Submodule K (adeleSpace K F))) :=
-      Submodule.Quotient.subsingleton_iff.mpr rfl
-    exact Module.Finite.of_finite
-  have hdimCB : finrank K (adeleSpace K F ⧸
-      (adeleBdd (D ⊔ D₀) ⊔ globalSub K F).comap (adeleSpace K F).subtype) = 0 := by
-    rw [hCB]
-    have : Subsingleton (adeleSpace K F ⧸ (⊤ : Submodule K (adeleSpace K F))) :=
-      Submodule.Quotient.subsingleton_iff.mpr rfl
-    exact Module.finrank_zero_of_subsingleton
-
-  obtain ⟨hfinBA, hdimBA⟩ := finrank_adeleBddSup_quotient (K := K) hDD'
-
-  have := hfinBA
-  obtain ⟨hfinCA, hdimCA⟩ := Submodule.finrank_quotient_chain
-    (A := adeleBdd D ⊔ globalSub K F) (B := adeleBdd (D ⊔ D₀) ⊔ globalSub K F)
-    (C := adeleSpace K F) hABsub hBCsub
-
-  have hieq : indexOfSpecialty D
-      = finrank K (adeleSpace K F ⧸
-        (adeleBdd D ⊔ globalSub K F).comap (adeleSpace K F).subtype) := by
-    rw [indexOfSpecialty_eq, adeleBddPrincipal_eq_comap]
-  rw [adeleBddPrincipal_eq_comap]
-  refine ⟨hfinCA, ?_⟩
-  rw [hieq]
-  push_cast [hdimCA, hdimCB]
-  linarith [hdimBA, heqD']
-
 theorem riemannIndexFormula_of_genusReached
     (hg : ∀ [IsCurveOver K F] [HasCanonicalDivisor (K := K) (F := F)],
       RiemannGenusReached K F (genus K F)) :
@@ -3295,18 +2021,6 @@ p2m_open "AlgebraicCurve"
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-section Finiteness
-
-variable [IsCurveOver K F] [Nonempty (Place K F)]
-  [FiniteDimensional K (LSpace (0 : Divisor K F))]
-
-theorem omegaSpace_finite_of_genusReached
-    {γ : ℤ} {D₀ : Divisor K F} (h : RiemannGenusReachedAt γ D₀) (D : Divisor K F) :
-    Module.Finite K (omegaSpace (K := K) (F := F) D) := by
-  have := (indexOfSpecialty_eq_of_genusReached h D).1
-  exact Module.Finite.equiv (omegaSpaceEquivIndexDual D).symm
-
-end Finiteness
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
 
 section ParametricRankOne
@@ -3342,7 +2056,7 @@ theorem exists_weilSmul_eq_of_genusReached
   have hellD : ell D = 0 := ell_eq_zero_of_degree_neg (by rw [hdegD]; nlinarith)
 
   have hiD : (indexOfSpecialty D : ℤ) = (n : ℤ) * (P.deg : ℤ) - 1 + γ := by
-    have hidx := (indexOfSpecialty_eq_of_genusReached h D).2
+    have hidx := (AlgebraicCurve.indexOfSpecialty_eq_of_genusReached h D).2
     rw [hellD, hdegD] at hidx; push_cast at hidx; linarith
 
   have hlowerWD : Divisor.degree W + (n : ℤ) * (P.deg : ℤ) + 1 - γ
@@ -3350,7 +2064,7 @@ theorem exists_weilSmul_eq_of_genusReached
     have hlow := riemannInequality_of_genusReached h (W - D)
     rw [hdegWD] at hlow; exact hlow
 
-  have := omegaSpace_finite_of_genusReached h D
+  have := AlgebraicCurve.omegaSpace_finite_of_genusReached h D
   have := finiteDimensional_lSpace (K := K) (W - D)
 
   have hdbl : (2 * ell (W - D) : ℤ) ≤ (indexOfSpecialty D : ℤ) := by
@@ -3418,7 +2132,7 @@ omit [HasCanonicalDivisor (K := K) (F := F)] [∀ v : Place K F, v.DCoordGenerat
 theorem stichtenothGenus_nonneg
     {γ : ℤ} {D₀ : Divisor K F} (h : RiemannGenusReachedAt γ D₀)
     (hC : ConstantsAreBase K F) : 0 ≤ γ := by
-  have hi0 := (indexOfSpecialty_eq_of_genusReached h 0).2
+  have hi0 := (AlgebraicCurve.indexOfSpecialty_eq_of_genusReached h 0).2
   rw [_root_.map_zero, ell_zero_eq_one_of_constantsAreBase hC] at hi0
   have h0 : (0 : ℤ) ≤ (indexOfSpecialty (0 : Divisor K F) : ℤ) := Int.natCast_nonneg _
   push_cast at hi0; linarith
@@ -3467,117 +2181,14 @@ p2m_open "AlgebraicCurve.Place"
 
 variable (v : Place K F)
 
-private theorem _root_.AlgebraicCurve.Place.uniformizer_pow_inv_mem_poleSubmodule_self (m : ℕ) :
-    (v.uniformizer ^ (m + 2))⁻¹ ∈ v.poleSubmodule (m + 2) :=
-  (uniformizer_pow_inv_mem_poleSubmodule_succ v (m + 1)).1
-
 p2m_export "AlgebraicCurve.Place" "uniformizer_pow_inv_mem_poleSubmodule_self"
-private theorem _root_.AlgebraicCurve.Place.higherPoleMonomial_sum_mem_poleSubmodule {s : Finset ℕ} {N : ℕ}
-    (hs : ∀ m ∈ s, m < N) (c : ℕ → K) :
-    ∑ m ∈ s, c m • (v.uniformizer ^ (m + 2))⁻¹ ∈ v.poleSubmodule (N + 1) :=
-  Submodule.sum_mem _ fun m hm =>
-    Submodule.smul_mem _ _ <|
-      v.poleSubmodule_mono (by have := hs m hm; omega)
-        (v.uniformizer_pow_inv_mem_poleSubmodule_self m)
-
 p2m_export "AlgebraicCurve.Place" "higherPoleMonomial_sum_mem_poleSubmodule"
-private theorem _root_.AlgebraicCurve.Place.higherPoleMonomial_coeff_eq_zero_of_mem (s : Finset ℕ) (c : ℕ → K)
-    (hmem : ∑ m ∈ s, c m • (v.uniformizer ^ (m + 2))⁻¹ ∈ v.poleSubmodule 1) :
-    ∀ m ∈ s, c m = 0 := by
-  induction s using Finset.induction_on_max with
-  | empty => intro m hm; exact absurd hm (Finset.notMem_empty m)
-  | insert N s hN ih =>
-    have hNs : N ∉ s := fun h => absurd (hN N h) (lt_irrefl N)
-    rw [Finset.sum_insert hNs] at hmem
-
-    have hrest : ∑ m ∈ s, c m • (v.uniformizer ^ (m + 2))⁻¹ ∈ v.poleSubmodule (N + 1) :=
-      v.higherPoleMonomial_sum_mem_poleSubmodule hN c
-
-    have hwhole := v.poleSubmodule_mono (Nat.one_le_iff_ne_zero.mpr (Nat.succ_ne_zero N)) hmem
-
-    have htop : c N • (v.uniformizer ^ (N + 2))⁻¹ ∈ v.poleSubmodule (N + 1) := by
-      have hsub := (v.poleSubmodule (N + 1)).sub_mem hwhole hrest
-      rwa [add_sub_cancel_right] at hsub
-
-    have hcN : c N = 0 := by
-      by_contra hcN
-      exact (uniformizer_pow_inv_mem_poleSubmodule_succ v (N + 1)).2 <|
-        (inv_smul_smul₀ hcN ((v.uniformizer ^ (N + 2))⁻¹)) ▸
-          (v.poleSubmodule (N + 1)).smul_mem (c N)⁻¹ htop
-
-    intro m hm
-    rcases Finset.mem_insert.mp hm with rfl | hm'
-    · exact hcN
-    · refine ih ?_ m hm'
-      rwa [hcN, zero_smul, zero_add] at hmem
-
 p2m_export "AlgebraicCurve.Place" "higherPoleMonomial_coeff_eq_zero_of_mem"
-private theorem _root_.AlgebraicCurve.Place.linearIndependent_higherPoleMonomial_mkQ :
-    LinearIndependent K
-      (fun m : ℕ => (v.poleSubmodule 1).mkQ ((v.uniformizer ^ (m + 2))⁻¹)) := by
-  rw [linearIndependent_iff']
-  intro s c hsum m hm
-  refine v.higherPoleMonomial_coeff_eq_zero_of_mem s c ?_ m hm
-  have h := hsum
-  simp only [← map_smul, ← map_sum] at h
-  rwa [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero] at h
-
 p2m_export "AlgebraicCurve.Place" "linearIndependent_higherPoleMonomial_mkQ"
-private def _root_.AlgebraicCurve.Place.higherPoleCorrectionAux :
-    Submodule.span K
-        (Set.range fun m : ℕ => (v.poleSubmodule 1).mkQ ((v.uniformizer ^ (m + 2))⁻¹))
-      →ₗ[K] v.ResidueField :=
-  (Basis.span v.linearIndependent_higherPoleMonomial_mkQ).constr K
-    (fun m => v.localResidueExtend ((v.uniformizer ^ (m + 2))⁻¹))
-
 p2m_export "AlgebraicCurve.Place" "higherPoleCorrectionAux"
-private def _root_.AlgebraicCurve.Place.higherPoleCorrection : F →ₗ[K] v.ResidueField :=
-  v.higherPoleCorrectionAux.exists_extend.choose ∘ₗ (v.poleSubmodule 1).mkQ
-
 p2m_export "AlgebraicCurve.Place" "higherPoleCorrection"
-private theorem _root_.AlgebraicCurve.Place.higherPoleCorrection_apply_of_mem {f : F} (hf : f ∈ v.poleSubmodule 1) :
-    v.higherPoleCorrection f = 0 := by
-  unfold higherPoleCorrection
-  rw [LinearMap.comp_apply, Submodule.mkQ_apply, (Submodule.Quotient.mk_eq_zero _).mpr hf,
-    _root_.map_zero]
-
 p2m_export "AlgebraicCurve.Place" "higherPoleCorrection_apply_of_mem"
-private theorem _root_.AlgebraicCurve.Place.higherPoleCorrection_uniformizer_pow_inv (m : ℕ) :
-    v.higherPoleCorrection ((v.uniformizer ^ (m + 2))⁻¹)
-      = v.localResidueExtend ((v.uniformizer ^ (m + 2))⁻¹) := by
-
-  have hmem : (v.poleSubmodule 1).mkQ ((v.uniformizer ^ (m + 2))⁻¹)
-      ∈ Submodule.span K
-          (Set.range fun m : ℕ => (v.poleSubmodule 1).mkQ ((v.uniformizer ^ (m + 2))⁻¹)) :=
-    Submodule.subset_span ⟨m, rfl⟩
-  have hext := DFunLike.congr_fun v.higherPoleCorrectionAux.exists_extend.choose_spec
-    ⟨(v.poleSubmodule 1).mkQ ((v.uniformizer ^ (m + 2))⁻¹), hmem⟩
-
-  refine hext.trans ?_
-
-  unfold higherPoleCorrectionAux
-  have hb := (Basis.span v.linearIndependent_higherPoleMonomial_mkQ).constr_basis K
-    (fun m => v.localResidueExtend ((v.uniformizer ^ (m + 2))⁻¹)) m
-  rwa [Basis.span_apply] at hb
-
 p2m_export "AlgebraicCurve.Place" "higherPoleCorrection_uniformizer_pow_inv"
-private def _root_.AlgebraicCurve.Place.canonicalLocalResidueDataKOfExtend : v.CanonicalLocalResidueDataK where
-  res := v.localResidueExtend - v.higherPoleCorrection
-  res_of_mem f hf := by
-    have h1 : f ∈ v.poleSubmodule 1 :=
-      v.poleSubmodule_one ▸ v.mem_simplePoleSubmodule_of_mem hf
-    rw [LinearMap.sub_apply, v.higherPoleCorrection_apply_of_mem h1, sub_zero,
-      v.localResidueExtend_apply_of_mem (v.mem_simplePoleSubmodule_of_mem hf),
-      v.simplePoleResidueAux_eq_zero_of_mem hf]
-  res_simplePole f hf := by
-    have h1 : f ∈ v.poleSubmodule 1 := v.poleSubmodule_one ▸ hf
-    rw [LinearMap.sub_apply, v.higherPoleCorrection_apply_of_mem h1, sub_zero,
-      v.localResidueExtend_apply_of_mem hf, simplePoleResidueAux_apply]
-  res_higherPoleMonomial n hn := by
-    obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hn
-    rw [show 1 + m + 1 = m + 2 from by omega, LinearMap.sub_apply,
-      v.higherPoleCorrection_uniformizer_pow_inv m, sub_self]
-
 p2m_export "AlgebraicCurve.Place" "canonicalLocalResidueDataKOfExtend"
 end Place
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place"
@@ -4102,6 +2713,8 @@ theorem PoleDivisorPackage.ell_nsmul_sub_pos [IsCurveOver K F]
   have : (0 : ℤ) < (ell (m • P.B - A) : ℤ) := by linarith
   exact_mod_cast this
 
+open FermatProofs.S_AlgebraicCurve_Divisor_degree_eq_sum_support.AlgebraicCurve (Divisor.degree_nonneg_of_nonneg)
+open FermatProofs.S_AlgebraicCurve_adeleSpace_eq_of_genusReached.AlgebraicCurve (lSpaceShiftEquiv)
 set_option maxHeartbeats 1600000 in
 
 theorem PoleDivisorPackage.degree_sub_ell_le [IsCurveOver K F] [Nonempty (Place K F)]
@@ -4423,13 +3036,7 @@ p2m_open "AlgebraicCurve.Place"
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (w : Place K F)
 
-private theorem _root_.AlgebraicCurve.Place.mem_of_isIntegral {f : F} (hf : _root_.IsIntegral w.toValuationSubring f) :
-    f ∈ w.toValuationSubring := by
-  obtain ⟨y, hy⟩ := IsIntegrallyClosed.isIntegral_iff.mp hf
-  exact hy ▸ y.2
-
-p2m_export "AlgebraicCurve.Place" "mem_of_isIntegral"
-private theorem _root_.AlgebraicCurve.Place.mem_of_isIntegral_of_algebraMap_mem {A : Type*} [CommRing A] [Algebra A F]
+theorem _root_.AlgebraicCurve.Place.mem_of_isIntegral_of_algebraMap_mem {A : Type*} [CommRing A] [Algebra A F]
     (hA : ∀ a : A, algebraMap A F a ∈ w.toValuationSubring)
     {f : F} (hf : _root_.IsIntegral A f) : f ∈ w.toValuationSubring := by
 
@@ -4437,7 +3044,7 @@ private theorem _root_.AlgebraicCurve.Place.mem_of_isIntegral_of_algebraMap_mem 
     ((algebraMap A F).codRestrict w.toValuationSubring.toSubring hA).toAlgebra
   have : IsScalarTower A w.toValuationSubring F :=
     IsScalarTower.of_algebraMap_eq fun a => rfl
-  exact w.mem_of_isIntegral hf.tower_top
+  exact w.mem_valuationSubring_of_isIntegral hf.tower_top
 
 p2m_export "AlgebraicCurve.Place" "mem_of_isIntegral_of_algebraMap_mem"
 end Place
@@ -4451,7 +3058,7 @@ variable {A : Type*} [CommRing A] [Algebra A E] [Algebra A F] [IsScalarTower A E
 
 namespace Place
 p2m_open_scoped "AlgebraicCurve.Place" in
-private theorem _root_.AlgebraicCurve.Place.mem_of_isIntegral_of_restrict [Algebra.IsIntegral E F] (w : Place K F)
+theorem _root_.AlgebraicCurve.Place.mem_of_isIntegral_of_restrict [Algebra.IsIntegral E F] (w : Place K F)
     {u : Place K E} (hw : w.restrict E = u)
     (hA : ∀ a : A, algebraMap A E a ∈ u.toValuationSubring)
     {f : F} (hf : _root_.IsIntegral A f) : f ∈ w.toValuationSubring := by
@@ -4464,7 +3071,7 @@ end Place
 p2m_export "AlgebraicCurve" "Place.mem_of_isIntegral_of_restrict"
 namespace Place
 p2m_open_scoped "AlgebraicCurve.Place" in
-private theorem _root_.AlgebraicCurve.Place.ord_nonneg_of_isIntegral_of_restrict [Algebra.IsIntegral E F] (w : Place K F)
+theorem _root_.AlgebraicCurve.Place.ord_nonneg_of_isIntegral_of_restrict [Algebra.IsIntegral E F] (w : Place K F)
     {u : Place K E} (hw : w.restrict E = u)
     (hA : ∀ a : A, algebraMap A E a ∈ u.toValuationSubring)
     {f : F} (hf : _root_.IsIntegral A f) : 0 ≤ w.ord f :=
@@ -4637,10 +3244,8 @@ variable (K : Type*) [Field K] [DecidableEq (RatFunc K)]
 
 theorem algebraMap_polynomial_mem_of_ne_placeInfty
     {u : Place K (RatFunc K)} (hu : u ≠ placeInfty K) (q : K[X]) :
-    algebraMap K[X] (RatFunc K) q ∈ u.toValuationSubring := by
-  rcases eq_ofHeightOneSpectrum_or_eq_placeInfty u with ⟨w, hw⟩ | hw
-  · subst hw; exact algebraMap_mem_ofHeightOneSpectrum K w q
-  · exact absurd hw hu
+    algebraMap K[X] (RatFunc K) q ∈ u.toValuationSubring :=
+  _root_.FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.algebraMap_polynomial_mem_of_ne_placeInfty' K hu q
 
 theorem ord_X_nonneg_of_ne_placeInfty
     {u : Place K (RatFunc K)} (hu : u ≠ placeInfty K) :
@@ -4659,22 +3264,13 @@ def transcendenceTower : TranscendenceTower K (RatFunc K) F where
   hxv := ord_placeInfty_X K
   hxreg := fun _ hu => ord_X_nonneg_of_ne_placeInfty K hu
 
-omit [DecidableEq (RatFunc K)] in
-
-theorem aeval_X_eq_algebraMap (q : K[X]) :
-    (Polynomial.aeval (R := K) (RatFunc.X : RatFunc K)) q
-      = algebraMap K[X] (RatFunc K) q := by
-  have hext : (Polynomial.aeval (R := K) (RatFunc.X : RatFunc K))
-      = IsScalarTower.toAlgHom K K[X] (RatFunc K) :=
-    Polynomial.algHom_ext (by simp [RatFunc.algebraMap_X])
-  rw [hext]; rfl
-
+open FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve (aeval_ratFuncX_eq_algebraMap)
 omit [DecidableEq (RatFunc K)] in
 
 theorem algebraMap_polynomial_mem_adjoin_X (q : K[X]) :
     algebraMap K[X] (RatFunc K) q ∈ Algebra.adjoin K {(RatFunc.X : RatFunc K)} := by
   rw [Algebra.adjoin_singleton_eq_range_aeval]
-  exact ⟨q, aeval_X_eq_algebraMap K q⟩
+  exact ⟨q, aeval_ratFuncX_eq_algebraMap K q⟩
 
 omit [DecidableEq (RatFunc K)] in
 
@@ -5058,7 +3654,7 @@ theorem ell_canonicalDivisor_eq_of_weilMax
   have hΩ0 := finrank_omegaSpace_eq_ell_of_genusReached_of_weilMax
     h hω hne hmem hmax 0
   rw [sub_zero] at hΩ0
-  have hi0 := (indexOfSpecialty_eq_of_genusReached h 0).2
+  have hi0 := (AlgebraicCurve.indexOfSpecialty_eq_of_genusReached h 0).2
   rw [← finrank_omegaSpace_eq_indexOfSpecialty, hΩ0, _root_.map_zero,
     ell_zero_eq_one_of_constantsAreBase hC] at hi0
   push_cast at hi0
@@ -5075,7 +3671,7 @@ theorem degree_canonicalDivisor_eq_of_weilMax
   have hΩW := finrank_omegaSpace_eq_ell_of_genusReached_of_weilMax
     h hω hne hmem hmax (canonicalDivisorOf hω)
   rw [sub_self] at hΩW
-  have hiW := (indexOfSpecialty_eq_of_genusReached h (canonicalDivisorOf hω)).2
+  have hiW := (AlgebraicCurve.indexOfSpecialty_eq_of_genusReached h (canonicalDivisorOf hω)).2
   rw [← finrank_omegaSpace_eq_indexOfSpecialty, hΩW,
     ell_zero_eq_one_of_constantsAreBase hC] at hiW
   have hℓW := ell_canonicalDivisor_eq_of_weilMax h hsup hC hω
@@ -5211,27 +3807,4 @@ theorem solution
     (hRTK := hRTK) (hC := ModularCurve.constantsAreBase_of_isAlgClosed K F)
 end S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed
 end FermatProofs
-end
-section
-attribute [-instance] AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
-attribute [-simp] AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal
-
-theorem AlgebraicCurve.functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed
-    {K F : Type*} [Field K] [IsAlgClosed K] [DecidableEq (RatFunc K)]
-    [Field F] [Algebra K F]
-    [AlgebraicCurve.HasCanonicalDivisor (K := K) (F := F)]
-    [∀ w : AlgebraicCurve.Place K F, w.DCoordGenerates]
-    [Algebra (RatFunc K) F] [IsScalarTower K (RatFunc K) F]
-    [Algebra.IsIntegral (RatFunc K) F] [Module.Finite (RatFunc K) F]
-    [AlgebraicCurve.HasLocalResidue K F]
-    [∀ w : AlgebraicCurve.Place K F, w.FiniteResidue]
-    [Nontrivial Ω[F⁄K]]
-    [AlgebraicCurve.IsCurveOver K F] [AlgebraicCurve.IsCurveOver K (RatFunc K)]
-    [∀ u : AlgebraicCurve.Place K (RatFunc K), u.FiniteResidue]
-    [AlgebraicCurve.HasCanonicalLocalResidueKStar K F]
-    [AlgebraicCurve.HasPrincipalDivisors K F] [Algebra.IsSeparable (RatFunc K) F]
-    [Nontrivial Ω[(RatFunc K)⁄K]] [∀ v : AlgebraicCurve.Place K (RatFunc K), v.DCoordGenerates]
-    [FiniteDimensional (RatFunc K) F] [AlgebraicCurve.HasSeparableResidue K F]
-    (hRTK : AlgebraicCurve.ResidueTheoremK K F) :
-    AlgebraicCurve.FunctionFieldRiemannRoch K F := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.solution
 end

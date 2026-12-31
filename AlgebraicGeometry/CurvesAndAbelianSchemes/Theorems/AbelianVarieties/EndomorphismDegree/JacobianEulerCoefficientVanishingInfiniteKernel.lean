@@ -8,6 +8,13 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.EulerCharacter
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.EulerCharacteristic.TensorPowerPolynomial
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.EquivOfIso
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.TensorPower
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.CechCohomology.JacobianAffineCoverCardinality
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.InvertibleSheaf.CubePullbackFormulaMonoidal
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisationKernel.FiniteDivisorStabilizer
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Rigidity.JacobianEqOnPrimePowerTorsion
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.EulerCharacteristic.SnapperMultivariatePolynomial
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.ProperFlatNoetherianLocal
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafSections.DirectLimit
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_isFinite_endKerStr_of_surjective
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -169,14 +176,10 @@ theorem trdeg_sections_eq [IsIntegral A] (U : A.Opens) (hU : IsAffineOpen U) [No
   rw [h0, add_zero] at hadd
   exact hadd
 
-omit [Field K] in
-theorem appLE_congr_hom {X Y : Scheme.{u}} {g g' : X ⟶ Y} (h : g = g') (U : Y.Opens) (V : X.Opens)
-    (e : V ≤ g ⁻¹ᵁ U) (e' : V ≤ g' ⁻¹ᵁ U) : g.appLE U V e = g'.appLE U V e' := by
-  subst h; rfl
-
 variable (γ : A ⟶ A) (hγ : γ ≫ f = f)
 include hγ
 
+open FermatProofs.S_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_isAdicComplete.GlobalSectionsDegreeZero (appLE_congr_hom)
 theorem appLE_comp_constantSections {U W : A.Opens} (e : W ≤ γ ⁻¹ᵁ U) :
     (γ.appLE U W e).hom.comp (algK f U) = algK f W := by
   change ((Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ f.appLE ⊤ U le_top ≫ γ.appLE U W e).hom = _
@@ -337,10 +340,6 @@ variable {K : Type u} [Field K] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of
 
 local infixl:80 " ⊚ " => NeronModelInfra.schemeHomOverComp
 
-def IsHom (L : RelativeGroupLaw K f) (β : SchemeHomOver f f) : Prop :=
-  ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of K)) (x y : SchemeHomOver t f),
-    (L.mul t x y) ⊚ β = L.mul t (x ⊚ β) (y ⊚ β)
-
 section Points
 
 variable (L : RelativeGroupLaw K f)
@@ -352,11 +351,6 @@ theorem pull_comp {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of K)}
       (GoodReductionJacobian.schemeHomOverComp ψ hψ x) ⊚ β :=
   Subtype.ext (Category.assoc _ _ _).symm
 
-theorem one_coe {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of K)) :
-    (L.one t).1 = t ≫ (L.one (𝟙 (Spec (CommRingCat.of K)))).1 := by
-  have h := L.one_natural (𝟙 (Spec (CommRingCat.of K))) t t (Category.comp_id t)
-  exact (congrArg Subtype.val h).symm
-
 theorem pull_one {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of K)}
     {t' : T' ⟶ Spec (CommRingCat.of K)} (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') :
     GoodReductionJacobian.schemeHomOverComp ψ hψ (L.one t) = L.one t' :=
@@ -366,132 +360,29 @@ theorem pull_inv {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of K)}
     {t' : T' ⟶ Spec (CommRingCat.of K)} (ψ : T' ⟶ T) (hψ : ψ ≫ t = t')
     (x : SchemeHomOver t f) :
     GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x) =
-      L.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  let := L.pointGroup t'
-  have h1 : L.mul t' (GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x))
-      (GoodReductionJacobian.schemeHomOverComp ψ hψ x) = L.one t' := by
-    rw [← L.mul_natural t t' ψ hψ, L.inv_mul_cancel, pull_one]
-  change (GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x)) *
-      (GoodReductionJacobian.schemeHomOverComp ψ hψ x) = 1 at h1
-  exact eq_inv_of_mul_eq_one_left h1
+      L.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) :=
+  _root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_eq_of_forall_isTorsionPoint_pow_schemeHomOverComp_eq.PrimePowerTorsionDensity.inv_natural L t t' ψ hψ x
 
 variable {L}
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_isFinite_of_isFinite_endKerStr.IsogenyFinite (IsHom)
 variable {β : SchemeHomOver f f} (hβ : IsHom L β)
 include hβ
-
-theorem hom_one {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of K)) :
-    (L.one t) ⊚ β = L.one t := by
-  let := L.pointGroup t
-  have h : (L.one t) ⊚ β = L.mul t ((L.one t) ⊚ β) ((L.one t) ⊚ β) := by
-    conv_lhs => rw [← L.one_mul t (L.one t)]
-    exact hβ t _ _
-  change (L.one t) ⊚ β = ((L.one t) ⊚ β) * ((L.one t) ⊚ β) at h
-  exact (mul_eq_left.mp h.symm)
-
-theorem hom_inv {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of K)) (x : SchemeHomOver t f) :
-    (L.inv t x) ⊚ β = L.inv t (x ⊚ β) := by
-  let := L.pointGroup t
-  have h1 : L.mul t ((L.inv t x) ⊚ β) (x ⊚ β) = L.one t := by
-    rw [← hβ, L.inv_mul_cancel, hom_one hβ]
-  change ((L.inv t x) ⊚ β) * (x ⊚ β) = 1 at h1
-  exact eq_inv_of_mul_eq_one_left h1
 
 end Points
 
 section Translate
 
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_isFinite_of_isFinite_endKerStr.IsogenyFinite (IsHom)
 variable (L : RelativeGroupLaw K f) {β : SchemeHomOver f f} (hβ : IsHom L β)
   {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of K)) (ξ : SchemeHomOver t f)
 
-abbrev P₀ : Scheme.{u} := pullback (L.endKerStr β) t
-
-abbrev P₁ : Scheme.{u} := pullback β.1 (ξ.1 ≫ β.1)
-
-abbrev t₀ : P₀ L t (β := β) ⟶ Spec (CommRingCat.of K) := pullback.snd (L.endKerStr β) t ≫ t
-
-abbrev t₁ : P₁ t ξ (β := β) ⟶ Spec (CommRingCat.of K) := pullback.snd β.1 (ξ.1 ≫ β.1) ≫ t
-
-def k₀ : SchemeHomOver (t₀ L t (β := β)) f :=
-  ⟨pullback.fst (L.endKerStr β) t ≫ L.endKerι β, by
-    rw [Category.assoc, RelativeGroupLaw.endKerι_comp_base, pullback.condition]⟩
-
-def x₀ : SchemeHomOver (t₀ L t (β := β)) f :=
-  ⟨pullback.snd (L.endKerStr β) t ≫ ξ.1, by rw [Category.assoc, ξ.2]⟩
-
-def q₁ : SchemeHomOver (t₁ t ξ (β := β)) f :=
-  ⟨pullback.fst β.1 (ξ.1 ≫ β.1), by
-    have h : pullback.fst β.1 (ξ.1 ≫ β.1) ≫ f = pullback.fst β.1 (ξ.1 ≫ β.1) ≫ (β.1 ≫ f) := by
-      rw [β.2]
-    rw [h, ← Category.assoc, pullback.condition, Category.assoc, Category.assoc, β.2, ξ.2]⟩
-
-def x₁ : SchemeHomOver (t₁ t ξ (β := β)) f :=
-  ⟨pullback.snd β.1 (ξ.1 ≫ β.1) ≫ ξ.1, by rw [Category.assoc, ξ.2]⟩
-
-theorem k₀_comp : (k₀ L t (β := β)) ⊚ β = L.one (t₀ L t (β := β)) := by
-  apply Subtype.ext
-  change (pullback.fst (L.endKerStr β) t ≫ L.endKerι β) ≫ β.1 = (L.one _).1
-  rw [one_coe L (t₀ L t)]
-  change _ = (pullback.snd (L.endKerStr β) t ≫ t) ≫ _
-  rw [Category.assoc, RelativeGroupLaw.endKerι_comp, ← Category.assoc, pullback.condition,
-    Category.assoc]
-
-theorem q₁_comp : (q₁ t ξ (β := β)) ⊚ β = (x₁ t ξ (β := β)) ⊚ β := by
-  apply Subtype.ext
-  change pullback.fst β.1 (ξ.1 ≫ β.1) ≫ β.1 = (pullback.snd β.1 (ξ.1 ≫ β.1) ≫ ξ.1) ≫ β.1
-  rw [pullback.condition, Category.assoc]
-
 include hβ
 
-def Φ : P₀ L t (β := β) ⟶ P₁ t ξ (β := β) :=
-  pullback.lift (L.mul _ (k₀ L t) (x₀ L t ξ)).1 (pullback.snd (L.endKerStr β) t) (by
-    have h : (L.mul _ (k₀ L t (β := β)) (x₀ L t ξ)) ⊚ β = (x₀ L t ξ) ⊚ β := by
-      rw [hβ, k₀_comp, L.one_mul]
-    have h' := congrArg Subtype.val h
-    change (L.mul _ (k₀ L t (β := β)) (x₀ L t ξ)).1 ≫ β.1 =
-      (pullback.snd (L.endKerStr β) t ≫ ξ.1) ≫ β.1 at h'
-    rw [h', Category.assoc])
-
-@[reassoc (attr := simp)]
-theorem Φ_fst : Φ L hβ t ξ ≫ pullback.fst β.1 (ξ.1 ≫ β.1) = (L.mul _ (k₀ L t) (x₀ L t ξ)).1 :=
-  pullback.lift_fst _ _ _
-
-@[reassoc (attr := simp)]
-theorem Φ_snd : Φ L hβ t ξ ≫ pullback.snd β.1 (ξ.1 ≫ β.1) = pullback.snd (L.endKerStr β) t :=
-  pullback.lift_snd _ _ _
-
-def c : P₁ t ξ (β := β) ⟶ L.endKer β :=
-  pullback.lift (L.mul _ (q₁ t ξ) (L.inv _ (x₁ t ξ))).1 (t₁ t ξ (β := β)) (by
-    have h : (L.mul _ (q₁ t ξ (β := β)) (L.inv _ (x₁ t ξ))) ⊚ β = L.one _ := by
-      rw [hβ, hom_inv hβ, q₁_comp]
-      letI := L.pointGroup (t₁ t ξ (β := β))
-      change ((x₁ t ξ (β := β)) ⊚ β) * ((x₁ t ξ (β := β)) ⊚ β)⁻¹ = 1
-      exact mul_inv_cancel _
-    have h' := congrArg Subtype.val h
-    change (L.mul _ (q₁ t ξ (β := β)) (L.inv _ (x₁ t ξ))).1 ≫ β.1 = (L.one _).1 at h'
-    rw [h', one_coe L])
-
-@[reassoc (attr := simp)]
-theorem c_fst : c L hβ t ξ ≫ L.endKerι β = (L.mul _ (q₁ t ξ) (L.inv _ (x₁ t ξ))).1 :=
-  pullback.lift_fst _ _ _
-
-@[reassoc (attr := simp)]
-theorem c_snd : c L hβ t ξ ≫ L.endKerStr β = t₁ t ξ (β := β) :=
-  pullback.lift_snd _ _ _
-
-def Ψ : P₁ t ξ (β := β) ⟶ P₀ L t (β := β) :=
-  pullback.lift (c L hβ t ξ) (pullback.snd β.1 (ξ.1 ≫ β.1)) (by rw [c_snd])
-
-@[reassoc (attr := simp)]
-theorem Ψ_fst : Ψ L hβ t ξ ≫ pullback.fst (L.endKerStr β) t = c L hβ t ξ :=
-  pullback.lift_fst _ _ _
-
-@[reassoc (attr := simp)]
-theorem Ψ_snd : Ψ L hβ t ξ ≫ pullback.snd (L.endKerStr β) t = pullback.snd β.1 (ξ.1 ≫ β.1) :=
-  pullback.lift_snd _ _ _
-
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_isFinite_of_isFinite_endKerStr.IsogenyFinite (t₀ t₁ Ψ Ψ_snd)
 theorem Ψ_t₀ : Ψ L hβ t ξ ≫ t₀ L t (β := β) = t₁ t ξ (β := β) := by
   rw [← Category.assoc, Ψ_snd]
 
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_isFinite_of_isFinite_endKerStr.IsogenyFinite (c_fst k₀ q₁ x₁ Ψ_fst)
 theorem Ψ_pull_k₀ :
     GoodReductionJacobian.schemeHomOverComp (Ψ L hβ t ξ) (Ψ_t₀ L hβ t ξ) (k₀ L t) =
       L.mul _ (q₁ t ξ) (L.inv _ (x₁ t ξ)) := by
@@ -499,12 +390,14 @@ theorem Ψ_pull_k₀ :
   change Ψ L hβ t ξ ≫ (pullback.fst (L.endKerStr β) t ≫ L.endKerι β) = _
   rw [← Category.assoc, Ψ_fst, c_fst]
 
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_isFinite_of_isFinite_endKerStr.IsogenyFinite (x₀)
 theorem Ψ_pull_x₀ :
     GoodReductionJacobian.schemeHomOverComp (Ψ L hβ t ξ) (Ψ_t₀ L hβ t ξ) (x₀ L t ξ) = x₁ t ξ := by
   apply Subtype.ext
   change Ψ L hβ t ξ ≫ (pullback.snd (L.endKerStr β) t ≫ ξ.1) = pullback.snd β.1 (ξ.1 ≫ β.1) ≫ ξ.1
   rw [← Category.assoc, Ψ_snd]
 
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_isFinite_of_isFinite_endKerStr.IsogenyFinite (Φ Φ_fst Φ_snd)
 theorem Ψ_Φ : Ψ L hβ t ξ ≫ Φ L hβ t ξ = 𝟙 _ := by
   apply pullback.hom_ext
   · rw [Category.assoc, Φ_fst, Category.id_comp]
@@ -534,6 +427,7 @@ theorem Φ_pull_x₁ :
   change Φ L hβ t ξ ≫ (pullback.snd β.1 (ξ.1 ≫ β.1) ≫ ξ.1) = pullback.snd (L.endKerStr β) t ≫ ξ.1
   rw [← Category.assoc, Φ_snd]
 
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_isFinite_of_isFinite_endKerStr.IsogenyFinite (c_snd)
 theorem Φ_Ψ : Φ L hβ t ξ ≫ Ψ L hβ t ξ = 𝟙 _ := by
   apply pullback.hom_ext
   · rw [Category.assoc, Ψ_fst, Category.id_comp]
@@ -635,6 +529,7 @@ theorem exists_open_forall_finite_fibre [IsIntegral A] [IsProper f] (γ : A ⟶ 
       exact Set.mem_iUnion.mpr ⟨⟨W, hWS⟩, hpW, hp'⟩
     exact (Set.finite_iUnion fun W => hrfin W y hyU hyc (hrrle W hy)).subset hsub
 
+open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_isFinite_of_isFinite_endKerStr.IsogenyFinite (IsHom P₀ P₁)
 theorem isFinite_endKerStr (L : RelativeGroupLaw K f) (hA : AbelianSchemePropertyBundle K f)
     {γ : SchemeHomOver f f} (hγ : IsHom L γ) (hsurj : Function.Surjective γ.1) :
     IsFinite (L.endKerStr γ) := by
@@ -707,7 +602,7 @@ end Main
 end IsogenySurjectiveEndFiniteKernel
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian in
-theorem solution
+theorem _root_.GoodReductionJacobian.RelativeGroupLaw.isFinite_endKerStr_of_surjective
     (K : Type u) [Field K] [IsAlgClosed K] {A : Scheme.{u}} (f : A ⟶ Spec (CommRingCat.of K))
     (L : RelativeGroupLaw K f) (hA : AbelianSchemePropertyBundle K f)
     (γ : SchemeHomOver f f)
@@ -721,25 +616,6 @@ theorem solution
 end
 end S_GoodReductionJacobian_RelativeGroupLaw_isFinite_endKerStr_of_surjective
 end FermatProofs
-end
-section
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-
-universe u
-
-theorem GoodReductionJacobian.RelativeGroupLaw.isFinite_endKerStr_of_surjective
-    (K : Type u) [Field K] [IsAlgClosed K] {A : Scheme.{u}} (f : A ⟶ Spec (CommRingCat.of K))
-    (L : RelativeGroupLaw K f) (hA : AbelianSchemePropertyBundle K f)
-    (γ : SchemeHomOver f f)
-    (hγ : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of K)) (x y : SchemeHomOver t f),
-      NeronModelInfra.schemeHomOverComp (L.mul t x y) γ =
-        L.mul t (NeronModelInfra.schemeHomOverComp x γ) (NeronModelInfra.schemeHomOverComp y γ))
-    [Surjective γ.1] :
-    IsFinite (L.endKerStr γ) := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_isFinite_endKerStr_of_surjective.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_forall_le_forall_exists_notMem_support_zeroSchemeIdeal_tensor_tensorPow
@@ -766,39 +642,24 @@ section Res
 
 variable {M : X.Modules}
 
-def rM (M : X.Modules) {U V : X.Opens} (h : V ≤ U) (m : Γ(M, U)) : Γ(M, V) :=
-  M.presheaf.map (homOfLE h).op m
-
 def rX {U V : X.Opens} (h : V ≤ U) (g : Γ(X, U)) : Γ(X, V) :=
   X.presheaf.map (homOfLE h).op g
 
-lemma moduleRestrict_def {U V : X.Opens} (h : V ≤ U) (m : Γ(M, U)) : rM M h m = M.presheaf.map (homOfLE h).op m := rfl
-
 lemma functionRestrict_def {U V : X.Opens} (h : V ≤ U) (g : Γ(X, U)) : rX h g = X.presheaf.map (homOfLE h).op g := rfl
 
-lemma moduleRes_moduleRes {U V W : X.Opens} (h₁ : V ≤ U) (h₂ : W ≤ V) (m : Γ(M, U)) :
-    rM M h₂ (rM M h₁ m) = rM M (h₂.trans h₁) m := by
-  change (M.presheaf.map _ ≫ M.presheaf.map _) m = _
-  rw [← M.presheaf.map_comp]
-  rfl
-
 lemma functionRestrict_trans {U V W : X.Opens} (h₁ : V ≤ U) (h₂ : W ≤ V) (g : Γ(X, U)) :
-    rX h₂ (rX h₁ g) = rX (h₂.trans h₁) g := by
-  change (X.presheaf.map _ ≫ X.presheaf.map _) g = _
-  rw [← X.presheaf.map_comp]
-  rfl
+    rX h₂ (rX h₁ g) = rX (h₂.trans h₁) g :=
+  _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_forall_app_unit_eq_of_isDirectLimit.SecSpread17.restrictFunction_restrictFunction h₁ h₂ g
 
-lemma moduleRes_refl {U : X.Opens} (h : U ≤ U) (m : Γ(M, U)) : rM M h m = m := by
+open FermatProofs.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_subsingleton_H1_sectionsOf_of_subsingleton_H1.AlgebraicGeometry.Scheme.Modules.CoverIndep (rs)
+lemma moduleRes_refl {U : X.Opens} (h : U ≤ U) (m : Γ(M, U)) : rs M h m = m := by
   change M.presheaf.map (homOfLE h).op m = m
   rw [Subsingleton.elim (homOfLE h).op (𝟙 (op U)), M.presheaf.map_id]
   rfl
 
 lemma rM_smul {U V : X.Opens} (h : V ≤ U) (g : Γ(X, U)) (m : Γ(M, U)) :
-    rM M h (g • m) = rX h g • rM M h m :=
+    rs M h (g • m) = rX h g • rs M h m :=
   Scheme.Modules.map_smul M _ g m
-
-lemma moduleRes_sub {U V : X.Opens} (h : V ≤ U) (m m' : Γ(M, U)) :
-    rM M h (m - m') = rM M h m - rM M h m' := map_sub _ _ _
 
 lemma functionRestrict_mul {U V : X.Opens} (h : V ≤ U) (g g' : Γ(X, U)) : rX h (g * g') = rX h g * rX h g' :=
   map_mul _ _ _
@@ -808,49 +669,27 @@ lemma functionRestrict_pow {U V : X.Opens} (h : V ≤ U) (g : Γ(X, U)) (n : ℕ
 
 lemma functionRestrict_one {U V : X.Opens} (h : V ≤ U) : rX h (1 : Γ(X, U)) = 1 := map_one _
 
-lemma moduleRestrict_injective_of_eq {U V : X.Opens} (e : V = U) (h : V ≤ U) : Function.Injective (rM M h) := by
+lemma moduleRestrict_injective_of_eq {U V : X.Opens} (e : V = U) (h : V ≤ U) : Function.Injective (rs M h) := by
   subst e
   intro a b hab
   rwa [moduleRes_refl, moduleRes_refl] at hab
 
-lemma tensorPowSection_smul' {L : X.Modules} {U : X.Opens} (g : Γ(X, U)) (s : Γ(L, U)) (n : ℕ) :
-    tensorPowSection (g • s) n = g ^ n • tensorPowSection s n := by
-  induction n with
-  | zero => rw [tensorPowSection_zero, tensorPowSection_zero, pow_zero, one_smul]
-  | succ n ih =>
-    rw [tensorPowSection_succ, tensorPowSection_succ, ih, tensorSections_smul_left,
-      tensorSections_smul_right, smul_smul, pow_succ]
-    rfl
-
 lemma moduleRestrict_tensorSections {L N' : X.Modules} {U V : X.Opens} (h : V ≤ U) (s : Γ(L, U)) (t : Γ(N', U)) :
-    rM (L ⊗ N') h (tensorSections s t) = tensorSections (rM L h s) (rM N' h t) :=
+    rs (L ⊗ N') h (tensorSections s t) = tensorSections (rs L h s) (rs N' h t) :=
   map_homOfLE_tensorSections h s t
 
 lemma moduleRestrict_tensorPowSection {L : X.Modules} {U V : X.Opens} (h : V ≤ U) (s : Γ(L, U)) (n : ℕ) :
-    rM (L.tensorPow n) h (tensorPowSection s n) = tensorPowSection (rM L h s) n :=
+    rs (L.tensorPow n) h (tensorPowSection s n) = tensorPowSection (rs L h s) n :=
   map_tensorPowSection (homOfLE h) s n
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_subsingleton_H1_sectionsOf_of_subsingleton_H1.AlgebraicGeometry.Scheme.Modules.CoverIndep (rs_rs)
 lemma isFrameOn_of_isFrameOn_restrict {U U' V : X.Opens} {s : Γ(M, U)} (h : U' ≤ U) (hV : V ≤ U')
-    (hs : IsFrameOn (rM M h s) V) : IsFrameOn s V := by
+    (hs : IsFrameOn (rs M h s) V) : IsFrameOn s V := by
   intro W hWU hWV
-  have e : M.presheaf.map (homOfLE hWU).op s = M.presheaf.map (homOfLE (hWV.trans hV)).op (rM M h s) :=
-    (moduleRes_moduleRes h (hWV.trans hV) s).symm
+  have e : M.presheaf.map (homOfLE hWU).op s = M.presheaf.map (homOfLE (hWV.trans hV)).op (rs M h s) :=
+    (rs_rs _ h (hWV.trans hV) s).symm
   simp only [e]
   exact hs (hWV.trans hV) hWV
-
-lemma frame_unit_smul {U V : X.Opens} {s : Γ(M, U)} (hs : IsFrameOn s V) {c : Γ(X, U)}
-    (hc : IsUnit c) : IsFrameOn (c • s) V := by
-  intro W hWU hWV
-  have e : M.presheaf.map (homOfLE hWU).op (c • s) = rX hWU c • M.presheaf.map (homOfLE hWU).op s :=
-    Scheme.Modules.map_smul M _ c s
-  simp only [e]
-  have hcu : IsUnit (rX hWU c) := hc.map (X.presheaf.map (homOfLE hWU).op).hom
-  have : (fun a : Γ(X, W) => a • (rX hWU c • M.presheaf.map (homOfLE hWU).op s)) =
-      (fun a : Γ(X, W) => a • M.presheaf.map (homOfLE hWU).op s) ∘ fun a => a * rX hWU c := by
-    funext a
-    simp only [Function.comp_apply, mul_smul]
-  rw [this]
-  exact (hs hWU hWV).comp (Units.mulRight hcu.unit).bijective
 
 end Res
 
@@ -863,13 +702,14 @@ abbrev U (i : Fin (N + 1)) : X.Opens := ProjSpace.pullbackChart 𝔓.toProj i
 
 abbrev u (i j : Fin (N + 1)) : Γ(X, U 𝔓 i) := ProjSpace.frameUnit 𝔓.toProj i j
 
-abbrev σU (i : Fin (N + 1)) : Γ(H, U 𝔓 i) := rM H le_top (𝔓.σ i)
+open FermatProofs.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_subsingleton_H1_sectionsOf_of_subsingleton_H1.AlgebraicGeometry.Scheme.Modules.CoverIndep (rs)
+abbrev σU (i : Fin (N + 1)) : Γ(H, U 𝔓 i) := rs H le_top (𝔓.σ i)
 
 lemma frame_σ (i : Fin (N + 1)) : IsFrameOn (𝔓.σ i) (U 𝔓 i) := fun W _ hWi => 𝔓.frame i W hWi
 
 lemma frame_σU (i : Fin (N + 1)) : IsFrameOn (σU 𝔓 i) (U 𝔓 i) := (frame_σ 𝔓 i).map (homOfLE le_top)
 
-lemma u_smul_σU (i j : Fin (N + 1)) : u 𝔓 i j • σU 𝔓 i = rM H (le_top : U 𝔓 i ≤ ⊤) (𝔓.σ j) :=
+lemma u_smul_σU (i j : Fin (N + 1)) : u 𝔓 i j • σU 𝔓 i = rs H (le_top : U 𝔓 i ≤ ⊤) (𝔓.σ j) :=
   𝔓.app_ratio_smul i j
 
 lemma u_self (i : Fin (N + 1)) : u 𝔓 i i = 1 := ProjSpace.frameUnit_self _ i
@@ -907,22 +747,24 @@ private lemma _root_.SerreGlobalGeneration.isUnit_res_basicOpen {V : X.Opens} (r
 
 p2m_export "SerreGlobalGeneration" "isUnit_res_basicOpen"
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_nonempty_iso_of_zeroSchemeIdeal_eq.B1Aux (isFrameOn_smul)
+open FermatProofs.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_subsingleton_H1_sectionsOf_of_subsingleton_H1.AlgebraicGeometry.Scheme.Modules.CoverIndep (rs_rs)
 lemma basicOpen_u (j i : Fin (N + 1)) : X.basicOpen (u 𝔓 j i) = U 𝔓 j ⊓ U 𝔓 i := by
   apply le_antisymm
   ·
     intro x hx
     refine ⟨X.basicOpen_le _ hx, ?_⟩
     have hB : X.basicOpen (u 𝔓 j i) ≤ U 𝔓 j := X.basicOpen_le _
-    have hfr : IsFrameOn (rM H (hB.trans le_top) (𝔓.σ i)) (X.basicOpen (u 𝔓 j i)) := by
-      have e : rM H (hB.trans le_top) (𝔓.σ i) = rX hB (u 𝔓 j i) • rM H (hB.trans le_top) (𝔓.σ j) := by
-        rw [← moduleRes_moduleRes le_top hB, ← u_smul_σU, rM_smul, moduleRes_moduleRes]
+    have hfr : IsFrameOn (rs H (hB.trans le_top) (𝔓.σ i)) (X.basicOpen (u 𝔓 j i)) := by
+      have e : rs H (hB.trans le_top) (𝔓.σ i) = rX hB (u 𝔓 j i) • rs H (hB.trans le_top) (𝔓.σ j) := by
+        rw [← rs_rs _ le_top hB, ← u_smul_σU, rM_smul, rs_rs _]
       rw [e]
-      exact frame_unit_smul (((frame_σ 𝔓 j).map (homOfLE (hB.trans le_top))).mono hB)
+      exact isFrameOn_smul (((frame_σ 𝔓 j).map (homOfLE (hB.trans le_top))).mono hB)
         (isUnit_res_basicOpen _)
     refine (𝔓.mem_preimage_basicOpen_iff i x).2 ⟨X.basicOpen (u 𝔓 j i), hx, fun V hV => ?_⟩
     have := hfr hV hV
-    have e : H.presheaf.map (homOfLE hV).op (rM H (hB.trans le_top) (𝔓.σ i)) =
-        H.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op (𝔓.σ i) := moduleRes_moduleRes _ _ _
+    have e : H.presheaf.map (homOfLE hV).op (rs H (hB.trans le_top) (𝔓.σ i)) =
+        H.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op (𝔓.σ i) := rs_rs _ _ _ _
     simpa only [e] using this
   · intro x hx
     have hu := isUnit_u 𝔓 j i
@@ -959,24 +801,25 @@ variable {R : Type u} [CommRing R] {H : X.Modules} {N : ℕ} {f : X ⟶ Spec (.o
   (𝔓 : H.ProjPresentation f N) [IsAffineHom 𝔓.toProj]
   (L : X.Modules) (hL : Scheme.Modules.IsInvertible L)
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_subsingleton_H1_sectionsOf_of_subsingleton_H1.AlgebraicGeometry.Scheme.Modules.CoverIndep (rs rs_rs)
 omit [IsAffineHom 𝔓.toProj] in
 
 lemma σU_overlap (j j' : Fin (N + 1)) :
-    rM H (inf_le_left : U 𝔓 j ⊓ U 𝔓 j' ≤ U 𝔓 j) (σU 𝔓 j) =
+    rs H (inf_le_left : U 𝔓 j ⊓ U 𝔓 j' ≤ U 𝔓 j) (σU 𝔓 j) =
       rX (inf_le_right : U 𝔓 j ⊓ U 𝔓 j' ≤ U 𝔓 j') (u 𝔓 j' j) •
-        rM H (inf_le_right : U 𝔓 j ⊓ U 𝔓 j' ≤ U 𝔓 j') (σU 𝔓 j') := by
-  rw [moduleRes_moduleRes, ← rM_smul, u_smul_σU, moduleRes_moduleRes]
+        rs H (inf_le_right : U 𝔓 j ⊓ U 𝔓 j' ≤ U 𝔓 j') (σU 𝔓 j') := by
+  rw [rs_rs _, ← rM_smul, u_smul_σU, rs_rs _]
 
 include hL in
 
 lemma numerators (i : Fin (N + 1)) (m : Γ(L, U 𝔓 i)) :
     ∃ (k : ℕ) (m' : ∀ j, Γ(L, U 𝔓 j)), ∀ j,
-      rM L (X.basicOpen_le (u 𝔓 j i)) (m' j) =
-        rX (X.basicOpen_le (u 𝔓 j i)) (u 𝔓 j i ^ k) • rM L (basicOpen_u_le 𝔓 j i) m := by
-  have h1 : ∀ j, ∃ (k : ℕ) (y : Γ(L, U 𝔓 j)), rM L (X.basicOpen_le (u 𝔓 j i)) y =
-      rX (X.basicOpen_le (u 𝔓 j i)) (u 𝔓 j i ^ k) • rM L (basicOpen_u_le 𝔓 j i) m := fun j =>
+      rs L (X.basicOpen_le (u 𝔓 j i)) (m' j) =
+        rX (X.basicOpen_le (u 𝔓 j i)) (u 𝔓 j i ^ k) • rs L (basicOpen_u_le 𝔓 j i) m := by
+  have h1 : ∀ j, ∃ (k : ℕ) (y : Γ(L, U 𝔓 j)), rs L (X.basicOpen_le (u 𝔓 j i)) y =
+      rX (X.basicOpen_le (u 𝔓 j i)) (u 𝔓 j i ^ k) • rs L (basicOpen_u_le 𝔓 j i) m := fun j =>
     (isLocalization_basicOpen_of_locallyTrivial L hL.exists_trivialization ⟨U 𝔓 j, affU 𝔓 j⟩
-      (u 𝔓 j i)).1 (rM L (basicOpen_u_le 𝔓 j i) m)
+      (u 𝔓 j i)).1 (rs L (basicOpen_u_le 𝔓 j i) m)
   choose k y hy using h1
   refine ⟨Finset.univ.sup k, fun j => u 𝔓 j i ^ (Finset.univ.sup k - k j) • y j, fun j => ?_⟩
   rw [rM_smul, hy j, smul_smul, ← functionRestrict_mul, ← pow_add,
@@ -986,16 +829,17 @@ omit [IsAffineHom 𝔓.toProj] in
 
 def disc (k : ℕ) (m' : ∀ j, Γ(L, U 𝔓 j)) (j j' : Fin (N + 1)) : Γ(L, U 𝔓 j ⊓ U 𝔓 j') :=
   rX (inf_le_right : U 𝔓 j ⊓ U 𝔓 j' ≤ U 𝔓 j') (u 𝔓 j' j ^ k) •
-      rM L (inf_le_left : U 𝔓 j ⊓ U 𝔓 j' ≤ U 𝔓 j) (m' j) -
-    rM L (inf_le_right : U 𝔓 j ⊓ U 𝔓 j' ≤ U 𝔓 j') (m' j')
+      rs L (inf_le_left : U 𝔓 j ⊓ U 𝔓 j' ≤ U 𝔓 j) (m' j) -
+    rs L (inf_le_right : U 𝔓 j ⊓ U 𝔓 j' ≤ U 𝔓 j') (m' j')
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_subsingleton_H1_sectionsOf_of_subsingleton_H1.AlgebraicGeometry.Scheme.Modules.CoverIndep (rs_sub)
 omit [IsAffineHom 𝔓.toProj] in
 
 lemma disc_vanish (i : Fin (N + 1)) (k : ℕ) (m' : ∀ j, Γ(L, U 𝔓 j)) (m : Γ(L, U 𝔓 i))
-    (hm' : ∀ j, rM L (X.basicOpen_le (u 𝔓 j i)) (m' j) =
-      rX (X.basicOpen_le (u 𝔓 j i)) (u 𝔓 j i ^ k) • rM L (basicOpen_u_le 𝔓 j i) m)
+    (hm' : ∀ j, rs L (X.basicOpen_le (u 𝔓 j i)) (m' j) =
+      rX (X.basicOpen_le (u 𝔓 j i)) (u 𝔓 j i ^ k) • rs L (basicOpen_u_le 𝔓 j i) m)
     (j j' : Fin (N + 1)) :
-    rM L (X.basicOpen_le (rX (inf_le_left : U 𝔓 j ⊓ U 𝔓 j' ≤ U 𝔓 j) (u 𝔓 j i)))
+    rs L (X.basicOpen_le (rX (inf_le_left : U 𝔓 j ⊓ U 𝔓 j' ≤ U 𝔓 j) (u 𝔓 j i)))
       (disc 𝔓 L k m' j j') = 0 := by
   have hTO : X.basicOpen (rX (inf_le_left : U 𝔓 j ⊓ U 𝔓 j' ≤ U 𝔓 j) (u 𝔓 j i)) ≤ U 𝔓 j ⊓ U 𝔓 j' :=
     X.basicOpen_le _
@@ -1007,29 +851,29 @@ lemma disc_vanish (i : Fin (N + 1)) (k : ℕ) (m' : ∀ j, Γ(L, U 𝔓 j)) (m :
   have hTB' : X.basicOpen (rX (inf_le_left : U 𝔓 j ⊓ U 𝔓 j' ≤ U 𝔓 j) (u 𝔓 j i)) ≤
       X.basicOpen (u 𝔓 j' i) := by
     rw [basicOpen_u]; exact le_inf (hTO.trans inf_le_right) hTi
-  have e1 : rM L (hTO.trans inf_le_left) (m' j) =
-      rX (hTO.trans inf_le_left) (u 𝔓 j i) ^ k • rM L hTi m := by
-    have := congrArg (rM L hTB) (hm' j)
-    rw [moduleRes_moduleRes, rM_smul, moduleRes_moduleRes, functionRestrict_trans, functionRestrict_pow] at this
+  have e1 : rs L (hTO.trans inf_le_left) (m' j) =
+      rX (hTO.trans inf_le_left) (u 𝔓 j i) ^ k • rs L hTi m := by
+    have := congrArg (rs L hTB) (hm' j)
+    rw [rs_rs _, rM_smul, rs_rs _, functionRestrict_trans, functionRestrict_pow] at this
     exact this
-  have e2 : rM L (hTO.trans inf_le_right) (m' j') =
-      rX (hTO.trans inf_le_right) (u 𝔓 j' i) ^ k • rM L hTi m := by
-    have := congrArg (rM L hTB') (hm' j')
-    rw [moduleRes_moduleRes, rM_smul, moduleRes_moduleRes, functionRestrict_trans, functionRestrict_pow] at this
+  have e2 : rs L (hTO.trans inf_le_right) (m' j') =
+      rX (hTO.trans inf_le_right) (u 𝔓 j' i) ^ k • rs L hTi m := by
+    have := congrArg (rs L hTB') (hm' j')
+    rw [rs_rs _, rM_smul, rs_rs _, functionRestrict_trans, functionRestrict_pow] at this
     exact this
   have e3 : rX (hTO.trans inf_le_right) (u 𝔓 j' j) * rX (hTO.trans inf_le_left) (u 𝔓 j i) =
       rX (hTO.trans inf_le_right) (u 𝔓 j' i) := by
     have := congrArg (rX hTO) (cocycle 𝔓 i j j')
     rw [functionRestrict_mul, functionRestrict_trans, functionRestrict_trans, functionRestrict_trans] at this
     exact this
-  rw [disc, moduleRes_sub, rM_smul, moduleRes_moduleRes, moduleRes_moduleRes, functionRestrict_trans, functionRestrict_pow, e1, e2, ← e3, smul_smul, ← mul_pow,
+  rw [disc, rs_sub _, rM_smul, rs_rs _, rs_rs _, functionRestrict_trans, functionRestrict_pow, e1, e2, ← e3, smul_smul, ← mul_pow,
     sub_self]
 
 include hL in
 
 lemma killers (i : Fin (N + 1)) (k : ℕ) (m' : ∀ j, Γ(L, U 𝔓 j)) (m : Γ(L, U 𝔓 i))
-    (hm' : ∀ j, rM L (X.basicOpen_le (u 𝔓 j i)) (m' j) =
-      rX (X.basicOpen_le (u 𝔓 j i)) (u 𝔓 j i ^ k) • rM L (basicOpen_u_le 𝔓 j i) m) :
+    (hm' : ∀ j, rs L (X.basicOpen_le (u 𝔓 j i)) (m' j) =
+      rX (X.basicOpen_le (u 𝔓 j i)) (u 𝔓 j i ^ k) • rs L (basicOpen_u_le 𝔓 j i) m) :
     ∃ e : ℕ, ∀ j j',
       rX (inf_le_left : U 𝔓 j ⊓ U 𝔓 j' ≤ U 𝔓 j) (u 𝔓 j i) ^ e • disc 𝔓 L k m' j j' = 0 := by
   have h : ∀ j j', ∃ e : ℕ,
@@ -1053,23 +897,23 @@ omit [IsAffineHom 𝔓.toProj] in
 lemma localTwistedSection_agree_on_inf (i : Fin (N + 1)) (k : ℕ) (m' : ∀ j, Γ(L, U 𝔓 j)) (e : ℕ)
     (he : ∀ j j', rX (inf_le_left : U 𝔓 j ⊓ U 𝔓 j' ≤ U 𝔓 j) (u 𝔓 j i) ^ e • disc 𝔓 L k m' j j' = 0)
     (n : ℕ) (hn : k + e ≤ n) (j j' : Fin (N + 1)) :
-    rM (L ⊗ H.tensorPow n) (inf_le_left : U 𝔓 j ⊓ U 𝔓 j' ≤ U 𝔓 j) (tloc 𝔓 L i k m' n j) =
-      rM (L ⊗ H.tensorPow n) inf_le_right (tloc 𝔓 L i k m' n j') := by
+    rs (L ⊗ H.tensorPow n) (inf_le_left : U 𝔓 j ⊓ U 𝔓 j' ≤ U 𝔓 j) (tloc 𝔓 L i k m' n j) =
+      rs (L ⊗ H.tensorPow n) inf_le_right (tloc 𝔓 L i k m' n j') := by
   obtain ⟨d, rfl⟩ : ∃ d, n = k + e + d := ⟨n - (k + e), by omega⟩
   set a := rX (inf_le_right : U 𝔓 j ⊓ U 𝔓 j' ≤ U 𝔓 j') (u 𝔓 j' j) with ha
   set b := rX (inf_le_left : U 𝔓 j ⊓ U 𝔓 j' ≤ U 𝔓 j) (u 𝔓 j i) with hb
-  set τ := tensorPowSection (rM H (inf_le_right : U 𝔓 j ⊓ U 𝔓 j' ≤ U 𝔓 j') (σU 𝔓 j')) (k + e + d)
+  set τ := tensorPowSection (rs H (inf_le_right : U 𝔓 j ⊓ U 𝔓 j' ≤ U 𝔓 j') (σU 𝔓 j')) (k + e + d)
     with hτ
-  set μ := rM L (inf_le_left : U 𝔓 j ⊓ U 𝔓 j' ≤ U 𝔓 j) (m' j) with hμ
-  set μ' := rM L (inf_le_right : U 𝔓 j ⊓ U 𝔓 j' ≤ U 𝔓 j') (m' j') with hμ'
+  set μ := rs L (inf_le_left : U 𝔓 j ⊓ U 𝔓 j' ≤ U 𝔓 j) (m' j) with hμ
+  set μ' := rs L (inf_le_right : U 𝔓 j ⊓ U 𝔓 j' ≤ U 𝔓 j') (m' j') with hμ'
   have hd : disc 𝔓 L k m' j j' = a ^ k • μ - μ' := by
     simp only [disc, functionRestrict_pow, ha, hμ, hμ']
   have hsub : k + e + d - k = e + d := by omega
-  have lhs : rM (L ⊗ H.tensorPow (k + e + d)) inf_le_left (tloc 𝔓 L i k m' (k + e + d) j) =
+  have lhs : rs (L ⊗ H.tensorPow (k + e + d)) inf_le_left (tloc 𝔓 L i k m' (k + e + d) j) =
       (b ^ (e + d) * a ^ (k + e + d)) • tensorSections μ τ := by
     rw [tloc, rM_smul, functionRestrict_pow, moduleRestrict_tensorSections, moduleRestrict_tensorPowSection, σU_overlap,
-      tensorPowSection_smul', tensorSections_smul_right, smul_smul, hsub]
-  have rhs : rM (L ⊗ H.tensorPow (k + e + d)) inf_le_right (tloc 𝔓 L i k m' (k + e + d) j') =
+      AlgebraicGeometry.Scheme.Modules.tensorPowSection_smul, tensorSections_smul_right, smul_smul, hsub]
+  have rhs : rs (L ⊗ H.tensorPow (k + e + d)) inf_le_right (tloc 𝔓 L i k m' (k + e + d) j') =
       (b ^ (e + d) * a ^ (e + d)) • tensorSections μ' τ := by
     rw [tloc, rM_smul, functionRestrict_pow, moduleRestrict_tensorSections, moduleRestrict_tensorPowSection, ← cocycle, hsub, mul_pow]
     congr 1
@@ -1096,8 +940,8 @@ lemma localTwistedSection_agree_on_inf (i : Fin (N + 1)) (k : ℕ) (m' : ∀ j, 
 omit [IsAffineHom 𝔓.toProj] in
 
 lemma glue (M : X.Modules) (t : ∀ j, Γ(M, U 𝔓 j))
-    (ht : ∀ j j', rM M (inf_le_left : U 𝔓 j ⊓ U 𝔓 j' ≤ U 𝔓 j) (t j) = rM M inf_le_right (t j')) :
-    ∃ s : Γ(M, ⊤), ∀ j, rM M le_top s = t j := by
+    (ht : ∀ j j', rs M (inf_le_left : U 𝔓 j ⊓ U 𝔓 j' ≤ U 𝔓 j) (t j) = rs M inf_le_right (t j')) :
+    ∃ s : Γ(M, ⊤), ∀ j, rs M le_top s = t j := by
   let F : TopCat.Sheaf Ab X.toTopCat := ⟨M.presheaf, Scheme.Modules.isSheaf M⟩
   obtain ⟨s, hs, -⟩ := F.existsUnique_gluing' (fun j => U 𝔓 j) ⊤ (fun j => homOfLE le_top)
     (le_of_eq (iSup_U 𝔓).symm) t (fun j j' => ht j j')
@@ -1123,17 +967,18 @@ lemma ext_frame (i : Fin (N + 1)) (m : Γ(L, U 𝔓 i)) {W : X.Opens} (hW : W �
   rw [hmi]
   exact hm.tensorSections (((frame_σU 𝔓 i).tensorPowSection n).mono hW)
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_nonempty_iso_of_zeroSchemeIdeal_eq.B1Aux (isFrameOn_smul)
 include hL in
 lemma local_frame (i : Fin (N + 1)) (x : X) (hx : x ∈ U 𝔓 i) :
     ∃ (m : Γ(L, U 𝔓 i)) (W : X.Opens), x ∈ W ∧ W ≤ U 𝔓 i ∧ IsFrameOn m W := by
   obtain ⟨V, s, hxV, hs⟩ := hL.exists_isFrameOn x
   obtain ⟨r, hrV, hxr⟩ := (affU 𝔓 i).exists_basicOpen_le ⟨x, hxV⟩ hx
   obtain ⟨n, y, hy⟩ := (isLocalization_basicOpen_of_locallyTrivial L hL.exists_trivialization
-    ⟨U 𝔓 i, affU 𝔓 i⟩ r).1 (rM L hrV s)
+    ⟨U 𝔓 i, affU 𝔓 i⟩ r).1 (rs L hrV s)
   refine ⟨y, X.basicOpen r, hxr, X.basicOpen_le r, isFrameOn_of_isFrameOn_restrict (X.basicOpen_le r) le_rfl ?_⟩
-  change rM L (X.basicOpen_le r) y = rX (X.basicOpen_le r) (r ^ n) • rM L hrV s at hy
+  change rs L (X.basicOpen_le r) y = rX (X.basicOpen_le r) (r ^ n) • rs L hrV s at hy
   rw [hy, functionRestrict_pow]
-  exact frame_unit_smul ((hs.map (homOfLE hrV)).mono hrV) ((isUnit_res_basicOpen r).pow n)
+  exact isFrameOn_smul ((hs.map (homOfLE hrV)).mono hrV) ((isUnit_res_basicOpen r).pow n)
 
 include hL in
 lemma finite_frames (i : Fin (N + 1)) :
@@ -1153,9 +998,10 @@ end Ext
 
 section NonVanish
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_subsingleton_H1_sectionsOf_of_subsingleton_H1.AlgebraicGeometry.Scheme.Modules.CoverIndep (rs)
 def homOfSection (M : X.Modules) (t : Γ(M, ⊤)) : 𝟙_ X.Modules ⟶ M :=
   M.unitHomEquiv.symm (PresheafOfModules.sectionsMk (M := M.val)
-    (fun V => rM M (le_top : V.unop ≤ ⊤) t)
+    (fun V => rs M (le_top : V.unop ≤ ⊤) t)
     (by
       intro V V' i
       change (M.presheaf.map _ ≫ M.presheaf.map i) t = _
@@ -1164,7 +1010,7 @@ def homOfSection (M : X.Modules) (t : Γ(M, ⊤)) : 𝟙_ X.Modules ⟶ M :=
 
 lemma homOfSection_app (M : X.Modules) (t : Γ(M, ⊤)) :
     (homOfSection M t).app ⊤ (unitSection ⊤) = t := by
-  have h1 : (M.unitHomEquiv (homOfSection M t)).val (op ⊤) = rM M le_top t := by
+  have h1 : (M.unitHomEquiv (homOfSection M t)).val (op ⊤) = rs M le_top t := by
     rw [homOfSection, Equiv.apply_symm_apply]
     rfl
   have h2 : (homOfSection M t).app ⊤ (unitSection ⊤) = (M.unitHomEquiv (homOfSection M t)).val (op ⊤) :=
@@ -1244,7 +1090,7 @@ p2m_reactivate "FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation
 end
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_forall_le_forall_exists_notMem_support_zeroSchemeIdeal_tensor_tensorPow.SerreGlobalGeneration"
 
-theorem solution
+theorem _root_.AlgebraicGeometry.Scheme.Modules.ProjPresentation.exists_forall_le_forall_exists_notMem_support_zeroSchemeIdeal_tensor_tensorPow
     {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ Spec (.of R))
     {H : X.Modules} {N : ℕ} (𝔓 : H.ProjPresentation f N) [IsAffineHom 𝔓.toProj]
     (L : X.Modules) (hL : Scheme.Modules.IsInvertible L) :
@@ -1255,27 +1101,6 @@ end S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_forall_le_forall_
 end FermatProofs
 end
 section
-attribute [-instance] AlgebraicGeometry.ProjSpace.twistObj.addCommGroup AlgebraicGeometry.ProjSpace.twistFam.module AlgebraicGeometry.ProjSpace.twistObj.module AlgebraicGeometry.ProjSpace.twistObj.moduleSections AlgebraicGeometry.ProjSpace.twistFam.addCommGroup AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free ProjSpaceCech.GradedModule.H.module
-attribute [-instance] ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.addCommGroup₂ ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero ProjSpaceCech.GradedModule.Presentation.fJ ProjSpaceCech.GradedModule.sec.instSMul ProjSpaceCech.Twist.H.module ProjSpaceCech.Idx.instFintype ProjSpaceCech.Twist.H.addCommGroup ProjSpaceCech.Idx.instDecidableEq ProjSpaceCech.Twist.Mon.instDecidableEq ProjSpaceCech.Twist.cochain.instAddCommGroup ProjSpaceCech.Twist.cochain.instModule PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_pullback_oplax_tensorator PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback
-attribute [-simp] AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left AlgebraicGeometry.ProjSpace.twistObj.mk.injEq AlgebraicGeometry.ProjSpace.twistObj.zero_val AlgebraicGeometry.ProjSpace.twistObj.add_val AlgebraicGeometry.ProjSpace.twist_res_val AlgebraicGeometry.ProjSpace.twist_smul_val AlgebraicGeometry.ProjSpace.twistGradeToObj_val AlgebraicGeometry.ProjSpace.twistObj.smul_val AlgebraicGeometry.ProjSpace.twistGradeEquiv_apply_val AlgebraicGeometry.ProjSpace.twistObj.mk.sizeOf_spec AlgebraicGeometry.Scheme.OrderedAffineCover.mk.injEq AlgebraicGeometry.OModulePresheaf.mk.sizeOf_spec AlgebraicGeometry.Scheme.OrderedAffineCover.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.mk.injEq AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.injEq AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.sizeOf_spec AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U1 AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U0 TwoChartCech.Sections.mk.injEq TwoChartCech.Cover.mk.injEq TwoChartCech.GrothendieckComplex.mk.injEq TwoChartCech.Sections.mk.sizeOf_spec TwoChartCech.Cover.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r0_apply TwoChartCech.GrothendieckComplex.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r1_apply CoherentBaseChange.TwoTermComplex.mk.sizeOf_spec CoherentBaseChange.TwoTermComplex.mk.injEq ProjSpaceCech.GradedModule.mk.injEq ProjSpaceCech.GradedModule.mk.sizeOf_spec ProjSpaceCech.GradedModule.Frac.mk.sizeOf_spec ProjSpaceCech.GradedModule.Presentation.mk.injEq ProjSpaceCech.GradedModule.Frac.mk.injEq ProjSpaceCech.GradedModule.Presentation.mk.sizeOf_spec ProjSpaceCech.GradedModule.Hom.shift_toLinearMap ProjSpaceCech.GradedModule.Hom.mk.sizeOf_spec
-attribute [-simp] ProjSpaceCech.GradedModule.Hom.mk.injEq PresheafOfModules.freeεIso_hom_app PresheafOfModules.freeμIso_hom_app
-
-set_option autoImplicit false
-
-universe u
-
-open CategoryTheory MonoidalCategory AlgebraicGeometry TopologicalSpace
-
-attribute [local instance] MvPolynomial.gradedAlgebra
-
-theorem AlgebraicGeometry.Scheme.Modules.ProjPresentation.exists_forall_le_forall_exists_notMem_support_zeroSchemeIdeal_tensor_tensorPow
-    {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ Spec (.of R))
-    {H : X.Modules} {N : ℕ} (𝔓 : H.ProjPresentation f N) [IsAffineHom 𝔓.toProj]
-    (L : X.Modules) (hL : Scheme.Modules.IsInvertible L) :
-    ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n → ∀ x : X,
-      ∃ s : 𝟙_ X.Modules ⟶ L ⊗ H.tensorPow n, x ∉ (Scheme.Modules.zeroSchemeIdeal s).support := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_forall_le_forall_exists_notMem_support_zeroSchemeIdeal_tensor_tensorPow.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_inter_iInter_support_zeroSchemeIdeal_eq_empty_of_topologicalKrullDim_lt
 
 set_option autoImplicit false
@@ -1283,82 +1108,6 @@ set_option autoImplicit false
 universe u
 
 p2m_open "CategoryTheory CategoryTheory.MonoidalCategory AlgebraicGeometry TopologicalSpace Opposite"
-
-namespace KrullDimIntersectionDrop
-
-open Set Order Topology
-
-variable {V : Type*} [TopologicalSpace V]
-
-theorem eq_empty_of_topologicalKrullDim_lt_zero {B : Set V}
-    (h : topologicalKrullDim B < (0 : ℕ)) : B = ∅ := by
-  by_contra hne
-  obtain ⟨b, hb⟩ := nonempty_iff_ne_empty.mpr hne
-  have : Nonempty (IrreducibleCloseds B) :=
-    ⟨⟨closure {⟨b, hb⟩}, isIrreducible_singleton.closure, isClosed_closure⟩⟩
-  have h0 : (0 : WithBot ℕ∞) ≤ topologicalKrullDim B := krullDim_nonneg
-  exact (lt_irrefl _) (h0.trans_lt (by simpa using h))
-
-def liftIrreducibleCloseds {B : Set V} (t : Set V) (htB : t ⊆ B) (ht : IsIrreducible t) (htc : IsClosed t) :
-    IrreducibleCloseds B where
-  carrier := Subtype.val ⁻¹' t
-  isIrreducible' := by
-    have : (Subtype.val ⁻¹' t : Set B) = range (inclusion htB) := by
-      rw [range_inclusion]; rfl
-    rw [this, ← image_univ]
-    have := Subtype.irreducibleSpace ht
-    exact (IrreducibleSpace.isIrreducible_univ t).image _ (continuous_inclusion htB).continuousOn
-  isClosed' := htc.preimage continuous_subtype_val
-
-theorem topologicalKrullDim_inter_lt {B Z : Set V} (S : Finset (Set V))
-    (hSc : ∀ t ∈ S, IsClosed t) (hSi : ∀ t ∈ S, IsIrreducible t) (hSB : B = ⋃₀ (S : Set (Set V)))
-    (hZ : IsClosed Z) (havoid : ∀ t ∈ S, ¬ t ⊆ Z) (n : ℕ)
-    (hdim : topologicalKrullDim B < (n + 1 : ℕ)) :
-    topologicalKrullDim ↥(B ∩ Z) < n := by
-  unfold topologicalKrullDim at hdim ⊢
-  rw [Order.krullDim_lt_coe_iff]
-  intro l
-  have hsub : B ∩ Z ⊆ B := inter_subset_left
-
-  let f : IrreducibleCloseds ↥(B ∩ Z) → IrreducibleCloseds B :=
-    IrreducibleCloseds.map (inclusion hsub) (continuous_inclusion hsub)
-  have hf : StrictMono f :=
-    IrreducibleCloseds.map_strictMono_of_isInducing (IsEmbedding.inclusion hsub).isInducing
-  let l' : LTSeries (IrreducibleCloseds B) := l.map f hf
-
-  set c := l.last
-  have hA : IsIrreducible (Subtype.val '' (c : Set ↥(B ∩ Z))) :=
-    c.isIrreducible.image _ continuous_subtype_val.continuousOn
-  have hAB : Subtype.val '' (c : Set ↥(B ∩ Z)) ⊆ B ∩ Z := Subtype.coe_image_subset _ _
-  obtain ⟨t, htS, hAt⟩ : ∃ t ∈ S, Subtype.val '' (c : Set ↥(B ∩ Z)) ⊆ t :=
-    isIrreducible_iff_sUnion_isClosed.mp hA S hSc (hSB ▸ hAB.trans inter_subset_left)
-  have htB : t ⊆ B := hSB ▸ subset_sUnion_of_mem htS
-  let T : IrreducibleCloseds B := liftIrreducibleCloseds t htB (hSi t htS) (hSc t htS)
-  have hle : (f c : Set B) ⊆ (T : Set B) := by
-    change closure (inclusion hsub '' (c : Set ↥(B ∩ Z))) ⊆ Subtype.val ⁻¹' t
-    refine closure_minimal ?_ ((hSc t htS).preimage continuous_subtype_val)
-    rintro _ ⟨y, hy, rfl⟩
-    exact hAt ⟨y, hy, rfl⟩
-  have hlast : l'.last < T := by
-    rw [LTSeries.last_map]
-    refine lt_of_le_of_ne hle fun heq => havoid t htS ?_
-
-    have hcl : (f c : Set B) ⊆ Subtype.val ⁻¹' Z := by
-      change closure (inclusion hsub '' (c : Set ↥(B ∩ Z))) ⊆ Subtype.val ⁻¹' Z
-      refine closure_minimal ?_ (hZ.preimage continuous_subtype_val)
-      rintro _ ⟨y, _, rfl⟩
-      exact y.2.2
-    intro v hv
-    have hvT : (⟨v, htB hv⟩ : B) ∈ (T : Set B) := hv
-    rw [← heq] at hvT
-    exact hcl hvT
-  have hlen := LTSeries.length_le_krullDim (l'.snoc T hlast)
-  simp only [RelSeries.snoc_length, LTSeries.map_length, l'] at hlen
-  have h := hlen.trans_lt hdim
-  have h' : l.length + 1 < n + 1 := by exact_mod_cast h
-  omega
-
-end KrullDimIntersectionDrop
 
 namespace ZeroSchemeAvoidance
 
@@ -1523,6 +1272,7 @@ theorem support_le_support_unitEnd_comp (e : 𝟙_ X.Modules ⟶ 𝟙_ X.Modules
     (zeroSchemeIdeal s).support ≤ (zeroSchemeIdeal (e ≫ s)).support :=
   Scheme.IdealSheafData.support_antitone (zeroSchemeIdeal_unitEnd_comp_le e s)
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_genericPoint_notMem_support_zeroSchemeIdeal_monoidalV2 (AlgebraicGeometry.Scheme.Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq)
 theorem zeroSchemeIdeal_add_le (hM : Scheme.Modules.IsInvertible M) (s t : 𝟙_ X.Modules ⟶ M) :
     zeroSchemeIdeal (s + t) ≤ zeroSchemeIdeal s ⊔ zeroSchemeIdeal t := by
   refine zeroSchemeIdeal_le fun U => ?_
@@ -1622,7 +1372,7 @@ theorem main {k : Type u} [Field k] [Infinite k] {V : Scheme.{u}} (π : V ⟶ Sp
   | zero =>
     intro N hN hbpf B hB hdim
     refine ⟨fun i => Fin.elim0 i, ?_⟩
-    rw [KrullDimIntersectionDrop.eq_empty_of_topologicalKrullDim_lt_zero hdim, Set.empty_inter]
+    rw [FermatProofs.S_AlgebraicGeometry_exists_orderedAffineCover_card_eq_of_isAffineHom_of_topologicalKrullDim_lt.KrullDimInterDrop.eq_empty_of_topologicalKrullDim_lt_zero hdim, Set.empty_inter]
   | succ n ih =>
     intro N hN hbpf B hB hdim
 
@@ -1638,7 +1388,7 @@ theorem main {k : Type u} [Field k] [Infinite k] {V : Scheme.{u}} (π : V ⟶ Sp
     have hZ : IsClosed Z := (zeroSchemeIdeal sl).support.isClosed
     have havoid : ∀ t ∈ S, ¬ t ⊆ Z := fun t ht h => hsl ⟨t, ht⟩ (h (hpt ⟨t, ht⟩))
     have hdim' : topologicalKrullDim ↥(B ∩ Z) < n :=
-      KrullDimIntersectionDrop.topologicalKrullDim_inter_lt S hSc hSi (by simpa using hSB) hZ havoid n
+      FermatProofs.S_AlgebraicGeometry_exists_orderedAffineCover_card_eq_of_isAffineHom_of_topologicalKrullDim_lt.KrullDimInterDrop.topologicalKrullDim_inter_lt S hSc hSi (by simpa using hSB) hZ havoid n
         (by simpa using hdim)
     obtain ⟨s', hs'⟩ := ih (fun i => N i.castSucc) (fun i => hN _) (fun i => hbpf _)
       (B ∩ Z) (hB.inter hZ) hdim'
@@ -1658,7 +1408,7 @@ theorem main {k : Type u} [Field k] [Infinite k] {V : Scheme.{u}} (π : V ⟶ Sp
 end ZeroSchemeAvoidance
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_inter_iInter_support_zeroSchemeIdeal_eq_empty_of_topologicalKrullDim_lt.ZeroSchemeAvoidance"
 
-theorem solution
+theorem _root_.AlgebraicGeometry.Scheme.Modules.exists_inter_iInter_support_zeroSchemeIdeal_eq_empty_of_topologicalKrullDim_lt
     {k : Type u} [Field k] [Infinite k] {V : Scheme.{u}} (π : V ⟶ Spec (.of k)) [NoetherianSpace V]
     {n : ℕ} (N : Fin n → V.Modules) (hN : ∀ i, Scheme.Modules.IsInvertible (N i))
     (hbpf : ∀ (i : Fin n) (x : V), ∃ s : 𝟙_ V.Modules ⟶ N i, x ∉ (Scheme.Modules.zeroSchemeIdeal s).support)
@@ -1668,22 +1418,6 @@ theorem solution
   ZeroSchemeAvoidance.main π n N hN hbpf B hB hdim
 end S_AlgebraicGeometry_Scheme_Modules_exists_inter_iInter_support_zeroSchemeIdeal_eq_empty_of_topologicalKrullDim_lt
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-universe u
-
-open CategoryTheory MonoidalCategory AlgebraicGeometry TopologicalSpace
-
-theorem AlgebraicGeometry.Scheme.Modules.exists_inter_iInter_support_zeroSchemeIdeal_eq_empty_of_topologicalKrullDim_lt
-    {k : Type u} [Field k] [Infinite k] {V : Scheme.{u}} (π : V ⟶ Spec (.of k)) [NoetherianSpace V]
-    {n : ℕ} (N : Fin n → V.Modules) (hN : ∀ i, Scheme.Modules.IsInvertible (N i))
-    (hbpf : ∀ (i : Fin n) (x : V), ∃ s : 𝟙_ V.Modules ⟶ N i, x ∉ (Scheme.Modules.zeroSchemeIdeal s).support)
-    (B : Set V) (hB : IsClosed B) (hdim : topologicalKrullDim B < n) :
-    ∃ s : ∀ i : Fin n, (𝟙_ V.Modules ⟶ N i),
-      B ∩ ⋂ i, ((Scheme.Modules.zeroSchemeIdeal (s i)).support : Set V) = ∅ := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_inter_iInter_support_zeroSchemeIdeal_eq_empty_of_topologicalKrullDim_lt.solution
 end
 section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_coeff_eq_zero_of_not_isFinite_endKerStr_of_forall_eulerChar_tensorPow_eq
@@ -1751,66 +1485,32 @@ p2m_open "AlgebraicGeometry.OModulePresheaf~ker~zero"
 
 variable {R : Type u} [CommRing R] {V : Scheme.{u}} (π : V ⟶ Spec (.of R))
 
-theorem isInvertible_tensorPow (L : V.Modules) (hL : Scheme.Modules.IsInvertible L) (n : ℕ) :
-    Scheme.Modules.IsInvertible (L.tensorPow n) := by
-  induction n with
-  | zero => exact Scheme.Modules.isInvertible_unit V
-  | succ n ih => exact ih.tensor hL
-
 variable (M N : V.Modules)
 
-abbrev cmp (U : V.Opens) : Γ(M, U) ⊗[Γ(V, U)] Γ(N, U) →ₗ[Γ(V, U)] Γ(M ⊗ N, U) :=
-  TensorProduct.lift (Scheme.Modules.tensorSectionsBilin M N U)
-
-theorem cmp_tmul (U : V.Opens) (s : Γ(M, U)) (t : Γ(N, U)) :
-    cmp M N U (s ⊗ₜ t) = Scheme.Modules.tensorSections s t := by
-  simp [cmp]
-
-def resTw {U U' : V.Opens} (h : U ≤ U') :
-    Γ(M, U') ⊗[Γ(V, U')] Γ(N, U') →ₛₗ[(V.presheaf.map (homOfLE h).op).hom] Γ(M, U) ⊗[Γ(V, U)] Γ(N, U) :=
-  (ofModules π M).tensorResₛₗ (ofModules π N) h
-
-theorem resTw_tmul {U U' : V.Opens} (h : U ≤ U') (x : Γ(M, U')) (y : Γ(N, U')) :
-    resTw π M N h (x ⊗ₜ y) = M.presheaf.map (homOfLE h).op x ⊗ₜ N.presheaf.map (homOfLE h).op y := rfl
-
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_polynomial_forall_eulerChar_tensor_tensorPow_eq_monoidalV2.EulerCharTensorPolynomial (resTw)
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_bijective_lift_tensorSectionsBilin_of_isQuasicoherent.QuasicoherentTensorSections (theta)
 theorem cmp_resTw {U U' : V.Opens} (h : U ≤ U') (t : Γ(M, U') ⊗[Γ(V, U')] Γ(N, U')) :
-    cmp M N U (resTw π M N h t) = (M ⊗ N).presheaf.map (homOfLE h).op (cmp M N U' t) := by
-  induction t using TensorProduct.induction_on with
-  | zero => simp only [map_zero]
-  | tmul x y =>
-    rw [resTw_tmul, cmp_tmul, cmp_tmul]
-    exact (Scheme.Modules.map_homOfLE_tensorSections h x y).symm
-  | add a b ha hb => simp only [map_add, ha, hb]
+    theta M N U (resTw π M N h t) = (M ⊗ N).presheaf.map (homOfLE h).op (theta M N U' t) :=
+  _root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_polynomial_forall_eulerChar_tensor_tensorPow_eq.EulerCharTensorPolynomial.cmp_resTw π M N h t
 
 theorem cmp_res {U U' : V.Opens} (h : U ≤ U') (t : ((ofModules π M).twist N).obj U') :
-    cmp M N U (((ofModules π M).twist N).res h t) = (M ⊗ N).presheaf.map (homOfLE h).op (cmp M N U' t) :=
+    theta M N U (((ofModules π M).twist N).res h t) = (M ⊗ N).presheaf.map (homOfLE h).op (theta M N U' t) :=
   cmp_resTw π M N h t
 
 def cmpHom : AffHom ((ofModules π M).twist N) (ofModules π (M ⊗ N)) where
   app U :=
-    { toFun := cmp M N U.1
+    { toFun := theta M N U.1
       map_add' := fun a b => map_add _ a b
-      map_smul' := fun r t => map_smul (cmp M N U.1)
+      map_smul' := fun r t => map_smul (theta M N U.1)
         ((Scheme.TwoAffineOpenCover.algebraOfHom π U.1).algebraMap r) t }
-  app_smul U a t := map_smul (cmp M N U.1) a t
+  app_smul U a t := map_smul (theta M N U.1) a t
   naturality h := LinearMap.ext fun t => cmp_res π M N h t
 
 theorem cmpHom_bijective (hM : (ofModules π M).IsQuasicoherent) (hN : (ofModules π N).IsQuasicoherent)
     (U : V.affineOpens) : Function.Bijective ((cmpHom π M N).app U) :=
   Scheme.Modules.bijective_lift_tensorSectionsBilin_of_isQuasicoherent π hM hN U
 
-theorem eulerChar_eq_of_bijective [IsSeparated π] (K : V.OrderedAffineCover) {F G : OModulePresheaf π}
-    (φ : AffHom F G) (hφ : ∀ U : V.affineOpens, Function.Bijective (φ.app U)) :
-    F.eulerChar K = G.eulerChar K := by
-  obtain ⟨⟨e0⟩, hS⟩ := AffHom.nonempty_H0_equiv_and_HSucc_equiv_of_bijective φ hφ K
-  have h : ∀ i, F.cechFinrank K i = G.cechFinrank K i := by
-    intro i
-    cases i with
-    | zero => exact e0.finrank_eq
-    | succ j => obtain ⟨e⟩ := hS j; exact e.finrank_eq
-  rw [eulerChar_def, eulerChar_def]
-  exact Finset.sum_congr rfl fun i _ => by rw [h i]
-
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_polynomial_forall_eulerChar_tensor_tensorPow_eq_monoidalV2.EulerCharTensorPolynomial (eulerChar_eq_of_bijective)
 theorem eulerChar_ofModules_tensor_eq [IsSeparated π] (K : V.OrderedAffineCover)
     (hM : (ofModules π M).IsQuasicoherent) (hN : (ofModules π N).IsQuasicoherent) :
     (ofModules π (M ⊗ N)).eulerChar K = ((ofModules π M).twist N).eulerChar K :=
@@ -1835,24 +1535,14 @@ section Skel
 
 variable {X Y : Scheme.{u}} (φ : X ⟶ Y)
 
-theorem cls_tensor {C : Type*} [Category C] [MonoidalCategory C] (A B : C) :
-    toSkeleton (A ⊗ B) = toSkeleton A * toSkeleton B :=
-  Skeleton.toSkeleton_tensorObj A B
-
-theorem cls_unit {C : Type*} [Category C] [MonoidalCategory C] : toSkeleton (𝟙_ C) = (1 : Skeleton C) :=
-  Skeleton.one_eq.symm
-
-theorem cls_tensorPow {Z : Scheme.{u}} (N : Z.Modules) (n : ℕ) : toSkeleton (N.tensorPow n) = toSkeleton N ^ n := by
-  induction n with
-  | zero => rw [Scheme.Modules.tensorPow_zero, pow_zero, cls_unit]
-  | succ n ih => rw [Scheme.Modules.tensorPow_succ, cls_tensor, ih, pow_succ]
-
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_nonempty_pullback_mul_mul_tensor_iso_monoidalV2.CubeGroupLawReduction (cls_tensor)
 theorem cls_pullback_tensor (A B : Y.Modules) :
     toSkeleton ((Scheme.Modules.pullback φ).obj (A ⊗ B)) =
       toSkeleton ((Scheme.Modules.pullback φ).obj A) * toSkeleton ((Scheme.Modules.pullback φ).obj B) := by
   rw [← cls_tensor]
   exact toSkeleton_eq_toSkeleton_iff.mpr ⟨Scheme.Modules.pullbackTensorObjIso φ A B⟩
 
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_mvPolynomial_totalDegree_le_forall_eulerChar_tensor_eq_monoidalV2.MultivariateSnapper (cls_tensorPow)
 theorem cls_pullback_tensorPow (A : Y.Modules) (n : ℕ) :
     toSkeleton ((Scheme.Modules.pullback φ).obj (A.tensorPow n)) = toSkeleton ((Scheme.Modules.pullback φ).obj A) ^ n := by
   rw [← cls_tensorPow]
@@ -1904,10 +1594,11 @@ section Sections
 
 variable {X Y : Scheme.{u}} (φ : X ⟶ Y) {M : Y.Modules}
 
+open AlgebraicGeometry.Scheme.Modules.IsInvertible (comap_zeroSchemeIdeal_monoidalV2)
 theorem support_zeroSchemeIdeal_pullbackSection (hM : Scheme.Modules.IsInvertible M) (s : 𝟙_ Y.Modules ⟶ M) :
     ((Scheme.Modules.zeroSchemeIdeal (Scheme.Modules.pullbackSection φ s)).support : Set X) =
       φ.base ⁻¹' (Scheme.Modules.zeroSchemeIdeal s).support := by
-  rw [← Scheme.Modules.IsInvertible.comap_zeroSchemeIdeal φ hM s, Scheme.IdealSheafData.support_comap]
+  rw [← comap_zeroSchemeIdeal_monoidalV2 φ hM s, Scheme.IdealSheafData.support_comap]
   rfl
 
 theorem univ_inter_iInter_eq_empty (hM : Scheme.Modules.IsInvertible M) {g : ℕ} (s : Fin g → (𝟙_ Y.Modules ⟶ M))
@@ -1934,19 +1625,7 @@ theorem locTriv_unit : ∀ x : A, ∃ (U : A.Opens), x ∈ U ∧
     Nonempty ((Scheme.Modules.pullback U.ι).obj (𝟙_ A.Modules) ≅ SheafOfModules.unit U.toScheme.ringCatSheaf) :=
   (Scheme.Modules.isInvertible_unit A).1
 
-theorem subsingleton_sections_of_eq_bot (W : A.Opens) (h : W = ⊥) : Subsingleton Γ(A, W) := by
-  subst h
-  infer_instance
-
-omit [IsAlgClosed K] in
-
-theorem supportedIn_top (G : OModulePresheaf f) : G.SupportedIn ⊤ := by
-  intro U hU
-  have hU' : (U.1 : Set A) = ∅ := by simpa [Closeds.coe_top, Set.inter_univ] using hU
-  have hbot : U.1 = ⊥ := TopologicalSpace.Opens.ext (by simpa using hU')
-  have : Subsingleton Γ(A, U.1) := subsingleton_sections_of_eq_bot U.1 hbot
-  exact Module.subsingleton Γ(A, U.1) _
-
+open FermatProofs.S_AlgebraicGeometry_OModulePresheaf_coeff_eq_rankAtStalk_mul_coeff_of_forall_eulerChar_twist_tensorPow_eq.HilbertLeadingCoefficient (supportedIn_top)
 theorem main (L : RelativeGroupLaw K f) (hA : AbelianSchemePropertyBundle K f)
     (g : ℕ) [SmoothOfRelativeDimension g f]
     (𝒦 : A.OrderedAffineCover) (𝓛 : A.Modules) (h𝓛 : Scheme.Modules.IsInvertible 𝓛)
@@ -1979,7 +1658,7 @@ theorem main (L : RelativeGroupLaw K f) (hA : AbelianSchemePropertyBundle K f)
       f 𝔓 𝓛 h𝓛
 
   set 𝓜 : ℕ → A.Modules := fun n => 𝓛 ⊗ 𝓗.tensorPow n with h𝓜def
-  have h𝓜inv : ∀ n, Scheme.Modules.IsInvertible (𝓜 n) := fun n => h𝓛.tensor (isInvertible_tensorPow 𝓗 h𝓗 n)
+  have h𝓜inv : ∀ n, Scheme.Modules.IsInvertible (𝓜 n) := fun n => h𝓛.tensor (AlgebraicGeometry.Scheme.Modules.IsInvertible.tensorPow h𝓗 n)
   set 𝓛' : A.Modules := (Scheme.Modules.pullback γ.1).obj 𝓛 with h𝓛'def
   set 𝓗' : A.Modules := (Scheme.Modules.pullback γ.1).obj 𝓗 with h𝓗'def
   have h𝓛' : Scheme.Modules.IsInvertible 𝓛' := h𝓛.pullback γ.1
@@ -2001,7 +1680,7 @@ theorem main (L : RelativeGroupLaw K f) (hA : AbelianSchemePropertyBundle K f)
       ((h𝓜inv n).pullback γ.1).1
     have hGc : (ofModules f (𝟙_ A.Modules)).IsCoherent := isCoherent_ofModules_of_locallyTrivial f _ locTriv_unit
     have hGq : (ofModules f (𝟙_ A.Modules)).IsQuasicoherent := isQuasicoherent_ofModules_of_locallyTrivial f _ locTriv_unit
-    have hGs : (ofModules f (𝟙_ A.Modules)).SupportedIn ⊤ := supportedIn_top _
+    have hGs : (ofModules f (𝟙_ A.Modules)).SupportedIn ⊤ := supportedIn_top _ _
     have hdimtop : topologicalKrullDim ((⊤ : Closeds A) : Set A) ≤ g :=
       (Topology.IsInducing.topologicalKrullDim_le (Topology.IsEmbedding.subtypeVal.isInducing)).trans
         (SmoothOfRelativeDimension.topologicalKrullDim_le f g)
@@ -2014,7 +1693,7 @@ theorem main (L : RelativeGroupLaw K f) (hA : AbelianSchemePropertyBundle K f)
     refine ⟨q, hqdeg, fun m => ?_⟩
 
     have hNq : (ofModules f (((Scheme.Modules.pullback γ.1).obj (𝓜 n)).tensorPow m)).IsQuasicoherent :=
-      isQuasicoherent_ofModules_of_locallyTrivial f _ (isInvertible_tensorPow _ ((h𝓜inv n).pullback γ.1) m).1
+      isQuasicoherent_ofModules_of_locallyTrivial f _ (AlgebraicGeometry.Scheme.Modules.IsInvertible.tensorPow ((h𝓜inv n).pullback γ.1) m).1
     rw [← hq m, ← eulerChar_ofModules_tensor_eq f (𝟙_ A.Modules) _ 𝒦 hGq hNq]
     exact_mod_cast eulerChar_congr f 𝒦 (λ_ _).symm
   choose! qn hqn_deg hqn using hdeg
@@ -2022,10 +1701,10 @@ theorem main (L : RelativeGroupLaw K f) (hA : AbelianSchemePropertyBundle K f)
   have hR : ∀ m : ℕ, ∃ R : ℚ[X], R.natDegree ≤ g ∧
       ∀ n : ℕ, ((ofModules f (𝓛'.tensorPow m ⊗ 𝓗'.tensorPow n)).eulerChar 𝒦 : ℚ) = R.eval (n : ℚ) := by
     intro m
-    have hMm := (isInvertible_tensorPow 𝓛' h𝓛' m).1
+    have hMm := (AlgebraicGeometry.Scheme.Modules.IsInvertible.tensorPow h𝓛' m).1
     exact OModulePresheaf.exists_polynomial_forall_eulerChar_tensor_tensorPow_eq f 𝒦 (𝓛'.tensorPow m)
       (isCoherent_ofModules_of_locallyTrivial f _ hMm) (isQuasicoherent_ofModules_of_locallyTrivial f _ hMm)
-      ⊤ (supportedIn_top _) g
+      ⊤ (supportedIn_top _ _) g
       ((Topology.IsInducing.topologicalKrullDim_le (Topology.IsEmbedding.subtypeVal.isInducing)).trans
         (SmoothOfRelativeDimension.topologicalKrullDim_le f g))
       𝓗' h𝓗'.1
@@ -2086,7 +1765,7 @@ end NonIsogenyDegree
 
 end
 
-theorem solution
+theorem _root_.GoodReductionJacobian.RelativeGroupLaw.coeff_eq_zero_of_not_isFinite_endKerStr_of_forall_eulerChar_tensorPow_eq
     (K : Type u) [Field K] [IsAlgClosed K] {A : Scheme.{u}} (f : A ⟶ Spec (CommRingCat.of K))
     (L : RelativeGroupLaw K f) (hA : AbelianSchemePropertyBundle K f)
     (g : ℕ) [SmoothOfRelativeDimension g f]
@@ -2103,43 +1782,4 @@ theorem solution
   NonIsogenyDegree.main L hA g 𝒦 𝓛 h𝓛 γ (fun t x y => hγ t x y) hker p hp
 end S_GoodReductionJacobian_RelativeGroupLaw_coeff_eq_zero_of_not_isFinite_endKerStr_of_forall_eulerChar_tensorPow_eq
 end FermatProofs
-end
-section
-attribute [-instance] AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_pullback_oplax_tensorator PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring
-attribute [-instance] AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicGeometry.Scheme.LocalRepresentabilityULift.instIsLocallyInjectiveFunUliftYonedaGluedToSheaf AlgebraicGeometry.Scheme.LocalRepresentabilityULift.instIsLocallySurjectiveFunUliftYonedaGluedToSheafOfIsLocallySurjectiveZariskiTopologyDescFunctorOppositeType AlgebraicGeometry.Scheme.LocalRepresentabilityULift.instIsOpenImmersionToGlued AlgebraicGeometry.Scheme.LocalRepresentabilityULift.instIsIsoSheafZariskiTopologyTypeUliftYonedaGluedToSheaf AlgebraicGeometry.RelPicard.instIsOpenImmersionToGlued AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy
-attribute [-instance] WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions PresheafOfModules.ExteriorPower.instModulePresheafAb AlgebraicGeometry.RelEffCartierDiv.subsingleton_of_degree_zero AlgebraicGeometry.RelEffCartierDiv.isIso_subschemeIota_snd_of_degree_one AlgebraicGeometry.isIso_ker_graphOver_subschemeIota_snd AlgebraicGeometry.isClosedImmersion_graphOver AlgebraicGeometry.FGSubalgebra.instIsDirectedLe AlgebraicGeometry.FGSubalgebra.instQuasiSeparatedSpaceCarrierCarrierCommRingCatObjOppositeSchemeSpecDiagram AlgebraicGeometry.FGSubalgebra.instIsCofilteredOpposite AlgebraicGeometry.FGSubalgebra.instIsAffineObjOppositeSchemeSpecDiagram AlgebraicGeometry.FGSubalgebra.instNonempty AlgebraicGeometry.FGSubalgebra.instNonemptySubtypeLeSubalgebraContainsFrobeniusValuesG AlgebraicGeometry.FGSubalgebra.instCompactSpaceCarrierCarrierCommRingCatObjOppositeSchemeSpecDiagram AlgebraicGeometry.FGSubalgebra.instIsDirectedSubtypeLeSubalgebraContainsFrobeniusValuesG AlgebraicGeometry.FGSubalgebra.instIsAffineHomMapOppositeSchemeSpecDiagram AlgebraicGeometry.FGSubalgebra.instIsFiltered AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instNeg AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulInt AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAddCommGroup AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAdd AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSub AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instModuleCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTop AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTop AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulNat AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instZero AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring AlgebraicCurve.Place.isScalarTower_integers_integers ModularCurve.TateResidue.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.continuousSMul_adicCompletionComap AlgebraicCurve.Place.isScalarTower_integers_completion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt
-attribute [-instance] IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_algebraicGeometry AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.CanonicalLocalResidue.isLocalRing_completion SheafOfModules.isIso_ihomModelToIhom AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltCechDifferential_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.addCommGroup₂ ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup
-attribute [-instance] ProjSpaceCech.GradedModule.sec.instZero ProjSpaceCech.GradedModule.Presentation.fJ ProjSpaceCech.GradedModule.sec.instSMul ProjSpaceCech.Twist.H.module ProjSpaceCech.Idx.instFintype ProjSpaceCech.Twist.H.addCommGroup ProjSpaceCech.Idx.instDecidableEq ProjSpaceCech.Twist.Mon.instDecidableEq ProjSpaceCech.Twist.cochain.instAddCommGroup ProjSpaceCech.Twist.cochain.instModule AlgebraicGeometry.FGSubalgebra.tensorStage_directedSystem AlgebraicGeometry.RelEffCartierDiv.isClosedImmersion_subschemeι_resProdMap AlgebraicGeometry.RelEffCartierDiv.isOpenImmersion_resProdMap AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin
-attribute [-instance] AlgebraicCurve.CurveModel.chartRing_finitePresentation instTopologicallyFGOfFiniteType AlgebraicGeometry.ProjSpace.twistObj.addCommGroup AlgebraicGeometry.ProjSpace.twistFam.module AlgebraicGeometry.ProjSpace.twistObj.module AlgebraicGeometry.ProjSpace.twistObj.moduleSections AlgebraicGeometry.ProjSpace.twistFam.addCommGroup
-attribute [-simp] AlgebraicGeometry.OModulePresheaf.Hom.mk.injEq AlgebraicGeometry.OModulePresheaf.Hom.id_app AlgebraicGeometry.OModulePresheaf.AffHom.appSections_apply AlgebraicGeometry.OModulePresheaf.AffHom.comp_app AlgebraicGeometry.OModulePresheaf.AffSES.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.AffHom.kerMap_coe AlgebraicGeometry.OModulePresheaf.AffHom.id_app AlgebraicGeometry.OModulePresheaf.Hom.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.Hom.toAffHom_app AlgebraicGeometry.OModulePresheaf.SES.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.AffHom.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.Hom.comp_app AlgebraicGeometry.OModulePresheaf.SES.mk.injEq AlgebraicGeometry.OModulePresheaf.AffHom.mk.injEq AlgebraicGeometry.OModulePresheaf.Hom.appSections_apply AlgebraicGeometry.OModulePresheaf.AffSES.mk.injEq AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left AlgebraicGeometry.Scheme.Modules.toUnitSection_ofUnitSection AlgebraicGeometry.Scheme.Modules.pullbackSection_def AlgebraicGeometry.Scheme.Modules.ofUnitSection_toUnitSection AlgebraicGeometry.RelEffCartierDiv.toRelEffDivisor_ofRelEffDivisor AlgebraicGeometry.RelEffCartierDiv.toRelEffDivisor_I AlgebraicGeometry.mapOnProdOver_fst_assoc AlgebraicGeometry.RelEffCartierDiv.mk.sizeOf_spec AlgebraicGeometry.RelEffCartierDiv.mk.injEq AlgebraicGeometry.mapOnProdOver_snd AlgebraicGeometry.mapOnProdOver_fst AlgebraicGeometry.mapOnProdOver_snd_assoc AlgebraicGeometry.mapOnProdOver_id AlgebraicCurve.RelEffDivisor.mk.sizeOf_spec AlgebraicCurve.mapOnProd_fst AlgebraicCurve.mapOnProd_fst_assoc AlgebraicCurve.mapOnProd_snd AlgebraicCurve.UnivDivisorPack.mk.injEq AlgebraicCurve.RelEffDivisor.mk.injEq AlgebraicCurve.UnivDivisorPack.mk.sizeOf_spec
-attribute [-simp] AlgebraicCurve.mapOnProd_snd_assoc AlgebraicGeometry.Scheme.Modules.ProjPresentation.mk.injEq AlgebraicGeometry.Scheme.Modules.ProjPresentation.mk.sizeOf_spec AlgebraicGeometry.ChowDatumProj.mk.sizeOf_spec AlgebraicGeometry.ChowDatum.mk.sizeOf_spec AlgebraicGeometry.ChowDatumProj.mk.injEq AlgebraicGeometry.ChowDatum.mk.injEq PresheafOfModules.freeεIso_hom_app PresheafOfModules.freeμIso_hom_app RegularLocalRingQuotientAscent.dualNumberFst_apply GoodReductionJacobian.relativeGroupLawOfGrpObj_inv GoodReductionJacobian.relativeGroupLawOfGrpObj_mul GoodReductionJacobian.overHomEquivSchemeHomOver_apply_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_one GoodReductionJacobian.overHomEquivSchemeHomOver_symm_apply_left AlgebraicGeometry.RelPicard.RepresentsRelSubPic.mk.injEq AlgebraicGeometry.RelPicard.SubPicCondition.mk.injEq AlgebraicGeometry.RelPicard.SubPicCondition.mk.sizeOf_spec AlgebraicGeometry.RelPicard.RepresentsRelSubPic.mk.sizeOf_spec AlgebraicGeometry.SmoothProperCurve.sectionBaseChange_coe_snd AlgebraicGeometry.SmoothProperCurve.sectionBaseChange_coe_fst AlgebraicCurve.CurveModel.mk.injEq AlgebraicCurve.CurveModel.mk.sizeOf_spec AlgebraicCurve.Place.mk.injEq AlgebraicCurve.Divisor.degree_single AlgebraicCurve.Divisor.smul_single AlgebraicCurve.Place.smul_toValuationSubring AlgebraicCurve.Place.heightOneSpectrum_asIdeal AlgebraicCurve.Place.coe_algebraMap AlgebraicCurve.Place.ord_one AlgebraicCurve.Place.coe_smulRingEquiv_apply AlgebraicCurve.Pic0.coe_degZeroSMulHom AlgebraicCurve.Place.deg_smul AlgebraicCurve.Pic0.mk_zero AlgebraicCurve.Place.mk.sizeOf_spec AlgebraicCurve.Divisor.degree_smul AlgebraicCurve.Pic0.mk_add AlgebraicCurve.Place.ord_zero AlgebraicCurve.Place.ofHeightOneSpectrum_toValuationSubring AlgebraicCurve.mulAdele_apply
-attribute [-simp] AlgebraicCurve.residuePairing_apply_coe AlgebraicCurve.mem_adeleBdd AlgebraicCurve.weilSmul_one AlgebraicCurve.diagonalHom_apply AlgebraicCurve.weilSmul_apply AlgebraicCurve.adeleSpaceMul_coe AlgebraicCurve.mulAdele_one AlgebraicGeometry.SmoothProperCurve.FiniteMapData.twoAffineOpenCover_U1 AlgebraicGeometry.SmoothProperCurve.FiniteMapData.mk.injEq AlgebraicGeometry.SmoothProperCurve.FiniteMapData.mk.sizeOf_spec AlgebraicGeometry.SmoothProperCurve.FiniteMapData.twoAffineOpenCover_U0 AlgebraicGeometry.RelPicard.SubPicCondition.onClasses_mk AlgebraicGeometry.RelPicard.relSubPicPresheaf_map_coe CategoryTheory.Functor.OverTotal.ofFibre_fst CategoryTheory.Functor.overTotal_map_fst AlgebraicGeometry.Scheme.LocalRepresentabilityULift.glueData_J AlgebraicGeometry.Scheme.LocalRepresentabilityULift.uliftYoneda_toGlued_uliftYonedaGluedToSheaf AlgebraicGeometry.Scheme.LocalRepresentabilityULift.glueData_t' AlgebraicGeometry.Scheme.LocalRepresentabilityULift.uliftYoneda_toGlued_uliftYonedaGluedToSheaf_assoc AlgebraicGeometry.Scheme.LocalRepresentabilityULift.uliftYonedaGluedToSheaf_app_toGlued AlgebraicGeometry.Scheme.LocalRepresentabilityULift.glueData_openCover_map AlgebraicGeometry.Scheme.LocalRepresentabilityULift.uliftYonedaGluedToSheaf_app_comp AlgebraicGeometry.Scheme.LocalRepresentabilityULift.glueData_V AlgebraicGeometry.Scheme.LocalRepresentabilityULift.glueData_t AlgebraicGeometry.Scheme.LocalRepresentabilityULift.glueData_U AlgebraicGeometry.Scheme.LocalRepresentabilityULift.glueData_f AlgebraicGeometry.RelPicard.pic0CandidateOfRepresentableBy_P AlgebraicGeometry.RelPicard.pic0CandidateOfRepresentableBy_toBase AlgebraicGeometry.RelPicard.rigSection_snd AlgebraicGeometry.RelPicard.RigidifiedLineBundle.ofInvertible_L AlgebraicGeometry.RelPicard.rigSection_snd_assoc AlgebraicGeometry.RelPicard.SubPicGroupCondition.mk.injEq AlgebraicGeometry.RelPicard.SubPicGroupCondition.mk.sizeOf_spec AlgebraicCurve.coe_cechH0Equiv_apply AlgebraicCurve.cechH1ToH1_mk AlgebraicCurve.lSpaceOn_univ AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring
-attribute [-simp] AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.SemilinearAut.toRingAut_inv AlgebraicCurve.SemilinearAut.smul_def AlgebraicCurve.SemilinearAut.smul_single AlgebraicCurve.SemilinearAut.smul_toValuationSubring AlgebraicCurve.SemilinearAut.baseAut_inv
-attribute [-simp] AlgebraicCurve.SemilinearAut.baseAut_ofAlgAut AlgebraicCurve.SemilinearAut.toRingAut_ofAlgAut AlgebraicCurve.SemilinearAut.torsionRep_apply AlgebraicCurve.SemilinearAut.toRingAut_one AlgebraicCurve.SemilinearAut.deg_smul AlgebraicCurve.SemilinearAut.degree_smul AlgebraicCurve.SemilinearAut.coe_degZeroSMulHom AlgebraicCurve.SemilinearAut.baseAut_mul AlgebraicCurve.SemilinearAut.coe_smulValuationSubringEquiv_apply AlgebraicCurve.SemilinearAut.baseAut_one AlgebraicCurve.SemilinearAut.ofAlgAut_smul AlgebraicCurve.SemilinearAut.coe_torsion_smul AlgebraicCurve.SemilinearAut.toRingAut_mul AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.jExpansionAtQPowOverField_one ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.qExpand_single ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.coeff_jQExpansion_neg_one ModularCurve.constantCoeff_jNumeratorSeriesRat ModularCurve.laurentMap_coeff ModularCurve.coe_mTorsionGaloisRep_apply
-attribute [-simp] FreyPackage.mk.sizeOf_spec FreyPackage.mk.injEq WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none AlgebraicCurve.Place.evalAt_one AlgebraicCurve.Place.differentialCoeff_zero AlgebraicCurve.Place.differentialCoeff_dCoord AlgebraicCurve.TranscendenceTower.mk.sizeOf_spec AlgebraicCurve.IntegralBasisInLSpace.mk.injEq AlgebraicCurve.TranscendenceTower.mk.injEq AlgebraicCurve.PoleDivisorPackage.mk.sizeOf_spec AlgebraicCurve.IntegralBasisInLSpace.mk.sizeOf_spec AlgebraicCurve.PoleDivisorPackage.mk.injEq AlgebraicGeometry.RelPicard.thetaBundle_def AlgebraicGeometry.RelPicard.picardBundle_def AlgebraicGeometry.Scheme.Modules.exteriorPower_obj PresheafOfModules.exteriorPower_map_ιMulti PresheafOfModules.ExteriorPower.appₗ_apply AlgebraicGeometry.fibrePowOver.proj_comp AlgebraicGeometry.prodKerGraph_zero AlgebraicGeometry.RelEffCartierDiv.empty_I AlgebraicGeometry.fibrePowOver.proj_comp_assoc AlgebraicGeometry.graphOver_fst_assoc AlgebraicGeometry.graphOver_fst AlgebraicGeometry.RelEffCartierDiv.ofPoint_I AlgebraicGeometry.graphOver_snd AlgebraicGeometry.graphOver_snd_assoc AlgebraicCurve.SymmetricPowerPackage.mk.sizeOf_spec AlgebraicCurve.SymmetricPowerPackage.mk.injEq AlgebraicGeometry.FGSubalgebra.cocone_ι_app_apply AlgebraicGeometry.RelPicard.fst_toProdSpec AlgebraicGeometry.RelPicard.toProdSpec_fst_assoc
-attribute [-simp] AlgebraicGeometry.RelPicard.pointsSubBasepointModule_cons AlgebraicGeometry.RelPicard.pointsSubBasepointModule_nil AlgebraicGeometry.RelPicard.fst_toProdSpec_assoc AlgebraicGeometry.RelPicard.toProdSpec_fst AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.sub_app AlgebraicGeometry.Scheme.IdealSheafData.sectionRestrict_restrictGlobalSections AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.add_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.mk.sizeOf_spec AlgebraicGeometry.Scheme.IdealSheafData.coe_resLE AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.smul_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.coe_ofLE_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.ideal_range AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.zero_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.comp_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.neg_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.id_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.coe_mulRight_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.nsmul_app AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.mk.injEq AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.zsmul_app AlgebraicCurve.Place.CanonicalLocalResidueDataK.mk.sizeOf_spec AlgebraicCurve.Place.CanonicalLocalResidueDataK.mk.injEq AlgebraicCurve.adeleSingle_coe AlgebraicCurve.kaehlerResidueTermKFam_apply AlgebraicCurve.Place.LocalResidueData.mk.injEq AlgebraicCurve.Place.LocalResidueData.mk.sizeOf_spec AlgebraicCurve.Place.placeCompletionIntegersComap_coe AlgebraicCurve.Place.CanonicalLocalResidueDataS.mk.sizeOf_spec AlgebraicCurve.Place.mem_simplePoleSubmodule AlgebraicCurve.Place.coe_uniformizerSubring ModularCurve.PlaceCompletion₃.CompletionResidueSection.mk.injEq AlgebraicCurve.Place.CoefficientFieldSection.mk.injEq AlgebraicCurve.Place.CanonicalLocalResidueDataS.mk.injEq ModularCurve.PlaceCompletion₃.CompletionResidueSection.mk.sizeOf_spec AlgebraicCurve.Place.CoefficientFieldSection.mk.sizeOf_spec AlgebraicCurve.Place.poleSubmodule_one AlgebraicCurve.Place.mem_poleSubmodule PresheafOfModules.InternalHom.IsSheafAux.appAt_toPresheafHom SheafOfModules.ihomSectionsEquivFamily_unit
-attribute [-simp] AlgebraicGeometry.Scheme.Modules.restrictHomEquivFamily_apply AlgebraicGeometry.Scheme.Modules.homOfFamily_app_apply SheafOfModules.unit_ihomSectionsEquivFamily AlgebraicGeometry.Scheme.Modules.familyOfHom_app AlgebraicGeometry.Scheme.Modules.restrictUnitIso_hom_app_apply AlgebraicGeometry.Scheme.Modules.restrictUnitIso_inv_app_apply AlgebraicGeometry.Scheme.Modules.restrictHomOfFamily_app_apply AlgebraicGeometry.Scheme.Modules.restrictHomEquivFamily_symm_apply AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add AlgebraicGeometry.Scheme.OrderedAffineCover.toCoverOf_U AlgebraicGeometry.Scheme.OrderedAffineCoverOf.mk.sizeOf_spec AlgebraicGeometry.Scheme.OrderedAffineCoverOf.mk.injEq AlgebraicGeometry.Scheme.OrderedAffineCover.restrict_U AlgebraicGeometry.OModulePresheaf.prod_obj AlgebraicGeometry.OModulePresheaf.restrOpen_obj AlgebraicGeometry.OModulePresheaf.DevissageStep.mk.injEq AlgebraicGeometry.OModulePresheaf.pushforward_obj AlgebraicGeometry.OModulePresheaf.im_obj AlgebraicGeometry.OModulePresheaf.pow_obj AlgebraicGeometry.OModulePresheaf.fstHom_app AlgebraicGeometry.OModulePresheaf.ker_obj AlgebraicGeometry.OModulePresheaf.coker_obj AlgebraicGeometry.OModulePresheaf.DevissageStep.mk.sizeOf_spec AlgebraicGeometry.Scheme.OrderedAffineCover.preimage_U AlgebraicGeometry.OModulePresheaf.sndHom_app AlgebraicGeometry.OModulePresheaf.Leray.restrictToPreimage_U DoubleComplex.Bounded.mk.injEq DoubleComplex.Bounded.mk.sizeOf_spec DoubleComplex.Convergence.mk.injEq DoubleComplex.Convergence.mk.sizeOf_spec DoubleComplex.SubQuot.mk.sizeOf_spec DoubleComplex.SubQuot.mk.injEq ProjSpaceCech.GradedModule.mk.injEq ProjSpaceCech.GradedModule.mk.sizeOf_spec
-attribute [-simp] ProjSpaceCech.GradedModule.Frac.mk.sizeOf_spec ProjSpaceCech.GradedModule.Presentation.mk.injEq ProjSpaceCech.GradedModule.Frac.mk.injEq ProjSpaceCech.GradedModule.Presentation.mk.sizeOf_spec ProjSpaceCech.GradedModule.Hom.shift_toLinearMap ProjSpaceCech.GradedModule.Hom.mk.sizeOf_spec ProjSpaceCech.GradedModule.Hom.mk.injEq TwoChartCech.Mumford.dK_apply TwoChartCech.Mumford.ι0_apply TwoChartCech.Mumford.ι1_apply TwoChartCech.KerCoprod.dK_apply TwoChartCech.KerCoprod.ι1_apply TwoChartCech.KerCoprod.ι0_apply AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app AlgebraicGeometry.RelPicard.algEquivZeroGroupCut_toSubPicCondition AlgebraicGeometry.RelPicard.LocallyOfFinitePresentation₂.stageHom_val AlgebraicGeometry.RelPicard.BaseChange.relSubPicPresheafRestrictIso_hom_app_coe AlgebraicGeometry.RelPicard.BaseChange.relSubPicPresheafRestrictIso_inv_app_coe AlgebraicGeometry.RelEffCartierDiv.IsUniversal.lift_comp AlgebraicGeometry.RelEffCartierDiv.functor_map_fst AlgebraicGeometry.RelEffCartierDiv.IsUniversal.homEquiv_apply AlgebraicGeometry.RelEffCartierDiv.IsUniversal.lift_pullbackAlong AlgebraicGeometry.RelEffCartierDiv.IsUniversal.homEquiv_symm_apply AlgebraicGeometry.RelEffCartierDiv.IsUniversal.lift_comp_assoc AlgebraicGeometry.RelEffCartierDiv.mem_supportedIn_iff AlgebraicGeometry.RelEffCartierDiv.restrictAlong_extendAlong AlgebraicGeometry.RelEffCartierDiv.extendAlong_I AlgebraicGeometry.RelEffCartierDiv.resProdMap_snd AlgebraicGeometry.RelEffCartierDiv.restrictAlong_I AlgebraicGeometry.RelEffCartierDiv.extendAlong_restrictAlong AlgebraicGeometry.RelEffCartierDiv.resProdMap_fst_assoc AlgebraicGeometry.RelEffCartierDiv.resProdMap_snd_assoc AlgebraicGeometry.RelEffCartierDiv.resProdMap_fst CoherentBaseChange.FibreH0Family.mk.sizeOf_spec CoherentBaseChange.FibreH0Family.mk.injEq AlgebraicCurve.CurveModel.coe_gInf AlgebraicCurve.CurveModel.coe_tInvChart
-attribute [-simp] AlgebraicCurve.CurveModel.ιInf_gluedToBase_assoc AlgebraicCurve.CurveModel.ιInf_gluedToBase AlgebraicCurve.CurveModel.primeOfι₀_asIdeal AlgebraicCurve.CurveModel.coe_tChart AlgebraicCurve.CurveModel.ι₀_gluedToBase_assoc AlgebraicCurve.CurveModel.primeOfιInf_asIdeal AlgebraicCurve.CurveModel.ι₀_gluedToBase AlgebraicCurve.CurveModel.coe_parameterSubConst AlgebraicCurve.CurveModel.coe_primeEquivChartPlaces AlgebraicGeometry.ProjSpace.twistObj.mk.injEq AlgebraicGeometry.ProjSpace.twistObj.zero_val AlgebraicGeometry.ProjSpace.twistObj.add_val AlgebraicGeometry.ProjSpace.twist_res_val AlgebraicGeometry.ProjSpace.twist_smul_val AlgebraicGeometry.ProjSpace.twistGradeToObj_val AlgebraicGeometry.ProjSpace.twistObj.smul_val AlgebraicGeometry.ProjSpace.twistGradeEquiv_apply_val AlgebraicGeometry.ProjSpace.twistObj.mk.sizeOf_spec
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-
-universe u
-
-theorem GoodReductionJacobian.RelativeGroupLaw.coeff_eq_zero_of_not_isFinite_endKerStr_of_forall_eulerChar_tensorPow_eq
-    (K : Type u) [Field K] [IsAlgClosed K] {A : Scheme.{u}} (f : A ⟶ Spec (CommRingCat.of K))
-    (L : RelativeGroupLaw K f) (hA : AbelianSchemePropertyBundle K f)
-    (g : ℕ) [SmoothOfRelativeDimension g f]
-    (𝒦 : A.OrderedAffineCover) (𝓛 : A.Modules) (h𝓛 : Scheme.Modules.IsInvertible 𝓛)
-    (γ : SchemeHomOver f f)
-    (hγ : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of K)) (x y : SchemeHomOver t f),
-      NeronModelInfra.schemeHomOverComp (L.mul t x y) γ =
-        L.mul t (NeronModelInfra.schemeHomOverComp x γ) (NeronModelInfra.schemeHomOverComp y γ))
-    (hker : ¬ IsFinite (L.endKerStr γ))
-    (p : Polynomial ℚ)
-    (hp : ∀ m : ℕ, ((OModulePresheaf.ofModules f
-        (((Scheme.Modules.pullback γ.1).obj 𝓛).tensorPow m)).eulerChar 𝒦 : ℚ) = p.eval (m : ℚ)) :
-    p.coeff g = 0 := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_coeff_eq_zero_of_not_isFinite_endKerStr_of_forall_eulerChar_tensorPow_eq.solution
 end

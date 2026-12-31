@@ -48,7 +48,7 @@ abbrev Spt (x : SchemeHomOver t f) : Y (f := f) t ⟶ Over.mk f := schemeHomOver
 
 theorem sndPoint_mul (x y : SchemeHomOver t f) :
     L.sndPoint t (L.mul t x y) = L.mul (pullback.snd f t ≫ t) (L.sndPoint t x) (L.sndPoint t y) := by
-  have e1 : ∀ z : SchemeHomOver t f, schemeHomOverComp (pullback.snd f t) rfl z = L.sndPoint t z :=
+  have e1 : ∀ z : SchemeHomOver t f, GoodReductionJacobian.schemeHomOverComp (pullback.snd f t) rfl z = L.sndPoint t z :=
     fun z => Subtype.ext rfl
   have h := L.mul_natural t (pullback.snd f t ≫ t) (pullback.snd f t) rfl x y
   rw [e1, e1, e1] at h
@@ -128,13 +128,13 @@ theorem sliceAt_addMor (z : SchemeHomOver t f) :
     rw [← Category.assoc, sliceAt, pullback.lift_fst]; exact pullback.condition
   have nat := L.mul_natural (pullback.fst f f ≫ f) (pullback.snd f t ≫ t) (sliceAt f z) hψ
     ⟨pullback.fst f f, rfl⟩ ⟨pullback.snd f f, pullback.condition.symm⟩
-  have hP : schemeHomOverComp (sliceAt f z) hψ ⟨pullback.fst f f, rfl⟩ = L.fstPoint t :=
-    Subtype.ext (by rw [schemeHomOverComp_coe, RelativeGroupLaw.fstPoint_coe]; unfold sliceAt; exact pullback.lift_fst _ _ _)
-  have hQ : schemeHomOverComp (sliceAt f z) hψ ⟨pullback.snd f f, pullback.condition.symm⟩ = L.sndPoint t z :=
-    Subtype.ext (by rw [schemeHomOverComp_coe, RelativeGroupLaw.sndPoint_coe]; unfold sliceAt; exact pullback.lift_snd _ _ _)
+  have hP : GoodReductionJacobian.schemeHomOverComp (sliceAt f z) hψ ⟨pullback.fst f f, rfl⟩ = L.fstPoint t :=
+    Subtype.ext (by rw [GoodReductionJacobian.schemeHomOverComp_coe, RelativeGroupLaw.fstPoint_coe]; unfold sliceAt; exact pullback.lift_fst _ _ _)
+  have hQ : GoodReductionJacobian.schemeHomOverComp (sliceAt f z) hψ ⟨pullback.snd f f, pullback.condition.symm⟩ = L.sndPoint t z :=
+    Subtype.ext (by rw [GoodReductionJacobian.schemeHomOverComp_coe, RelativeGroupLaw.sndPoint_coe]; unfold sliceAt; exact pullback.lift_snd _ _ _)
   rw [hP, hQ] at nat
   have h1 := congrArg Subtype.val nat
-  simpa [schemeHomOverComp, addMor, RelativeGroupLaw.mulRight] using h1
+  simpa [GoodReductionJacobian.schemeHomOverComp, addMor, RelativeGroupLaw.mulRight] using h1
 
 theorem sliceAt_fst (z : SchemeHomOver t f) : sliceAt f z ≫ pullback.fst f f = (Fpt L t).left := by
   unfold sliceAt; exact pullback.lift_fst _ _ _

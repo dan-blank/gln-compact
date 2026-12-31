@@ -1,4 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.IdealPullback
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.GenericPointNotInSupportMonoidal
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.IdealPullbackMonoidal
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullbackSection_eq_zero_iff_mem_support
 
@@ -96,6 +98,7 @@ lemma closedPoint_mem_zeroLocus_span_singleton_iff (c : Γ(Spec (CommRingCat.of 
     change y ∈ (⊥ : Ideal k)
     rw [Ideal.mem_bot, ← CategoryTheory.Iso.inv_hom_id_apply (Scheme.ΓSpecIso (CommRingCat.of k)) y, hy, map_zero]
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_genericPoint_notMem_support_zeroSchemeIdeal_monoidalV2.AlgebraicGeometry (Scheme.Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq)
 lemma eq_zero_iff_closedPoint_mem_support {N : (Spec (CommRingCat.of k)).Modules}
     (hN : Scheme.Modules.IsInvertible N) (t : 𝟙_ _ ⟶ N) :
     t = 0 ↔ IsLocalRing.closedPoint k ∈ (zeroSchemeIdeal t).support := by
@@ -105,7 +108,7 @@ lemma eq_zero_iff_closedPoint_mem_support {N : (Spec (CommRingCat.of k)).Modules
       obtain rfl := Subsingleton.elim x (IsLocalRing.closedPoint k); exact hxU)
   subst hU
   rw [Scheme.IdealSheafData.mem_support_iff_of_mem hxU,
-    ((hN.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq t).2 _ τ).1]
+    ((Scheme.Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq hN t).2 _ τ).1]
   change t = 0 ↔ IsLocalRing.closedPoint k ∈ (Spec (CommRingCat.of k)).zeroLocus (U := ⊤)
     ((Ideal.span {coeff t ⊤ τ.hom} : Ideal Γ(Spec (CommRingCat.of k), ⊤)) : Set Γ(Spec (CommRingCat.of k), ⊤))
   rw [closedPoint_mem_zeroLocus_span_singleton_iff, coeff_eq_zero_iff,
@@ -120,7 +123,7 @@ theorem pullbackSection_eq_zero_iff_mem_support {M : X.Modules} (hM : Scheme.Mod
       IsLocalRing.closedPoint k ∈ ((zeroSchemeIdeal s).comap z).support := by
     rw [Scheme.IdealSheafData.support_comap]
     rfl
-  rw [hmem, hM.comap_zeroSchemeIdeal z s]
+  rw [hmem, hM.comap_zeroSchemeIdeal_monoidalV2 z s]
   exact eq_zero_iff_closedPoint_mem_support (hM.pullback z) (pullbackSection z s)
 
 end PointVanishing

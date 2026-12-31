@@ -1,6 +1,10 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.TensorSectionsMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveEmbeddings.MorphismFromSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.Pullback
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertScheme.FlatClosedSubschemeGluing
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ClosedImmersions.DualNumberCriterion
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.ProperFlatNoetherianLocal
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveEmbeddings.ClosedImmersionTensor
 section
 namespace FermatProofs.S_AlgebraicGeometry_isAffineOpen_pullback_fst_preimage_inf_snd_preimage
 
@@ -8,7 +12,7 @@ set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 universe u
 
-theorem solution
+theorem _root_.AlgebraicGeometry.isAffineOpen_pullback_fst_preimage_inf_snd_preimage
     {X Y S : Scheme.{u}} [IsAffine S] (f : X ⟶ S) (g : Y ⟶ S)
     {U : X.Opens} (hU : IsAffineOpen U) {V : Y.Opens} (hV : IsAffineOpen V) :
     IsAffineOpen (pullback.fst f g ⁻¹ᵁ U ⊓ pullback.snd f g ⁻¹ᵁ V) := by
@@ -23,17 +27,6 @@ theorem solution
   exact isAffineOpen_opensRange φ
 end S_AlgebraicGeometry_isAffineOpen_pullback_fst_preimage_inf_snd_preimage
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-universe u
-
-theorem AlgebraicGeometry.isAffineOpen_pullback_fst_preimage_inf_snd_preimage
-    {X Y S : Scheme.{u}} [IsAffine S] (f : X ⟶ S) (g : Y ⟶ S)
-    {U : X.Opens} (hU : IsAffineOpen U) {V : Y.Opens} (hV : IsAffineOpen V) :
-    IsAffineOpen (pullback.fst f g ⁻¹ᵁ U ⊓ pullback.snd f g ⁻¹ᵁ V) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_isAffineOpen_pullback_fst_preimage_inf_snd_preimage.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_closure_range_pullback_fst_appTop_union_range_snd_appTop_eq_top
@@ -124,7 +117,7 @@ theorem core (R A B : Type u) [CommRing R] [CommRing A] [CommRing B] [Algebra R 
 end AffineProductSectionsAux
 
 open AffineProductSectionsAux in
-theorem solution
+theorem _root_.AlgebraicGeometry.closure_range_pullback_fst_appTop_union_range_snd_appTop_eq_top
     {S : Scheme.{u}} [IsAffine S] {A B : CommRingCat.{u}} (a : Spec A ⟶ S) (b : Spec B ⟶ S) :
     Subring.closure
       (Set.range (pullback.fst a b).appTop ∪ Set.range (pullback.snd a b).appTop) = ⊤ := by
@@ -183,17 +176,6 @@ end S_AlgebraicGeometry_closure_range_pullback_fst_appTop_union_range_snd_appTop
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-universe u
-
-theorem AlgebraicGeometry.closure_range_pullback_fst_appTop_union_range_snd_appTop_eq_top
-    {S : Scheme.{u}} [IsAffine S] {A B : CommRingCat.{u}} (a : Spec A ⟶ S) (b : Spec B ⟶ S) :
-    Subring.closure
-      (Set.range (pullback.fst a b).appTop ∪ Set.range (pullback.snd a b).appTop) = ⊤ := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_closure_range_pullback_fst_appTop_union_range_snd_appTop_eq_top.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_isAffineOpen_pullback_fst_preimage_inf_snd_preimage_and_closure_eq_top
 
 set_option autoImplicit false
@@ -202,31 +184,13 @@ universe u
 
 namespace AffineProductGenerators
 
-theorem appLE_congrHom {X Y : Scheme.{u}} {k k' : X ⟶ Y} (e : k = k') (U : Y.Opens) (V : X.Opens)
-    (h : V ≤ k ⁻¹ᵁ U) (h' : V ≤ k' ⁻¹ᵁ U) : k.appLE U V h = k'.appLE U V h' := by
-  subst e; rfl
-
-theorem closure_union_range_eq_top_of_injective {Γ Γ' A B : Type*} [CommRing Γ] [CommRing Γ'] [CommRing A] [CommRing B]
-    (E : Γ →+* Γ') (hE : Function.Injective E) (F₁ : A → Γ) (F₂ : B → Γ) (X₁ X₂ : Set Γ')
-    (h₁ : E '' Set.range F₁ = X₁) (h₂ : E '' Set.range F₂ = X₂) (h : Subring.closure (X₁ ∪ X₂) = ⊤) :
-    Subring.closure (Set.range F₁ ∪ Set.range F₂) = ⊤ := by
-  rw [eq_top_iff]
-  intro x _
-  have hx : E x ∈ Subring.map E (Subring.closure (Set.range F₁ ∪ Set.range F₂)) := by
-    rw [RingHom.map_closure, Set.image_union, h₁, h₂, h]; trivial
-  obtain ⟨y, hy, hyx⟩ := Subring.mem_map.1 hx
-  exact hE hyx ▸ hy
-
-theorem fromSpec_appLE_eq {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U) (h : (⊤ : (Spec Γ(X, U)).Opens) ≤ hU.fromSpec ⁻¹ᵁ U) :
-    hU.fromSpec.appLE U ⊤ h = (Scheme.ΓSpecIso Γ(X, U)).inv := by
-  rw [Scheme.Hom.appLE, IsAffineOpen.fromSpec_app_self, Category.assoc, ← Functor.map_comp]
-  have key : ∀ {A B : (Spec Γ(X, U)).Opensᵒᵖ} (i j : A ⟶ B), i = j := fun i j => Subsingleton.elim i j
-  rw [key (_ ≫ _) (𝟙 (Opposite.op ⊤)), CategoryTheory.Functor.map_id, Category.comp_id]
-
 end AffineProductGenerators
 
+open FermatProofs.S_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_isAdicComplete.GlobalSectionsDegreeZero (appLE_congr_hom)
+open FermatProofs.S_AlgebraicGeometry_closure_range_pullback_fst_appTop_union_range_snd_appTop_eq_top.AffineProductSectionsAux (closure_union_range_eq_top_of_injective)
+open FermatProofs.S_AlgebraicGeometry_formallyUnramified_of_forall_etale_pullback_snd.UnramifiedOfEtaleFibres (appLE_fromSpec_top)
 open AffineProductGenerators in
-theorem solution
+theorem _root_.AlgebraicGeometry.isAffineOpen_pullback_fst_preimage_inf_snd_preimage_and_closure_eq_top
     {X Y S : Scheme.{u}} [IsAffine S] (f : X ⟶ S) (g : Y ⟶ S)
     {U : X.Opens} (hU : IsAffineOpen U) {V : Y.Opens} (hV : IsAffineOpen V) :
     IsAffineOpen (pullback.fst f g ⁻¹ᵁ U ⊓ pullback.snd f g ⁻¹ᵁ V) ∧
@@ -278,7 +242,7 @@ theorem solution
     intro s
     have m1 := Scheme.Hom.appLE_comp_appLE φ (pullback.fst f g) U W ⊤ inf_le_left hle
     have m2 : (φ ≫ pullback.fst f g).appLE U ⊤ (by rw [hφ1]; exact hφU) =
-        (pullback.fst a b ≫ hU.fromSpec).appLE U ⊤ hφU := appLE_congrHom hφ1 U ⊤ _ _
+        (pullback.fst a b ≫ hU.fromSpec).appLE U ⊤ hφU := appLE_congr_hom hφ1 U ⊤ _ _
     have m3 := Scheme.Hom.appLE_comp_appLE (pullback.fst a b) hU.fromSpec U ⊤ ⊤ hUle le_top
     have m4 : (pullback.fst a b).appLE ⊤ ⊤ le_top = (pullback.fst a b).appTop := Scheme.Hom.appLE_eq_app _
     calc ψ ((pullback.fst f g).appLE U W inf_le_left s)
@@ -286,13 +250,13 @@ theorem solution
       _ = ((pullback.fst a b ≫ hU.fromSpec).appLE U ⊤ hφU) s := by rw [show ψ = φ.appLE W ⊤ hle from rfl, m1, m2]
       _ = (hU.fromSpec.appLE U ⊤ hUle ≫ (pullback.fst a b).appLE ⊤ ⊤ le_top) s := by rw [m3]
       _ = (pullback.fst a b).appTop ((Scheme.ΓSpecIso Γ(X, U)).inv s) := by
-          rw [CommRingCat.comp_apply, fromSpec_appLE_eq hU hUle, m4]
+          rw [CommRingCat.comp_apply, appLE_fromSpec_top hU hUle, m4]
   have key2 : ∀ t : Γ(Y, V), ψ ((pullback.snd f g).appLE V W inf_le_right t) =
       (pullback.snd a b).appTop ((Scheme.ΓSpecIso Γ(Y, V)).inv t) := by
     intro t
     have m1 := Scheme.Hom.appLE_comp_appLE φ (pullback.snd f g) V W ⊤ inf_le_right hle
     have m2 : (φ ≫ pullback.snd f g).appLE V ⊤ (by rw [hφ2]; exact hφV) =
-        (pullback.snd a b ≫ hV.fromSpec).appLE V ⊤ hφV := appLE_congrHom hφ2 V ⊤ _ _
+        (pullback.snd a b ≫ hV.fromSpec).appLE V ⊤ hφV := appLE_congr_hom hφ2 V ⊤ _ _
     have m3 := Scheme.Hom.appLE_comp_appLE (pullback.snd a b) hV.fromSpec V ⊤ ⊤ hVle le_top
     have m4 : (pullback.snd a b).appLE ⊤ ⊤ le_top = (pullback.snd a b).appTop := Scheme.Hom.appLE_eq_app _
     calc ψ ((pullback.snd f g).appLE V W inf_le_right t)
@@ -300,7 +264,7 @@ theorem solution
       _ = ((pullback.snd a b ≫ hV.fromSpec).appLE V ⊤ hφV) t := by rw [show ψ = φ.appLE W ⊤ hle from rfl, m1, m2]
       _ = (hV.fromSpec.appLE V ⊤ hVle ≫ (pullback.snd a b).appLE ⊤ ⊤ le_top) t := by rw [m3]
       _ = (pullback.snd a b).appTop ((Scheme.ΓSpecIso Γ(Y, V)).inv t) := by
-          rw [CommRingCat.comp_apply, fromSpec_appLE_eq hV hVle, m4]
+          rw [CommRingCat.comp_apply, appLE_fromSpec_top hV hVle, m4]
 
   show Subring.closure (Set.range (fun s : Γ(X, U) => (pullback.fst f g).appLE U W inf_le_left s) ∪
     Set.range (fun t : Γ(Y, V) => (pullback.snd f g).appLE V W inf_le_right t)) = ⊤
@@ -319,26 +283,6 @@ theorem solution
   · exact AlgebraicGeometry.closure_range_pullback_fst_appTop_union_range_snd_appTop_eq_top a b
 end S_AlgebraicGeometry_isAffineOpen_pullback_fst_preimage_inf_snd_preimage_and_closure_eq_top
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-universe u
-
-theorem AlgebraicGeometry.isAffineOpen_pullback_fst_preimage_inf_snd_preimage_and_closure_eq_top
-    {X Y S : Scheme.{u}} [IsAffine S] (f : X ⟶ S) (g : Y ⟶ S)
-    {U : X.Opens} (hU : IsAffineOpen U) {V : Y.Opens} (hV : IsAffineOpen V) :
-    IsAffineOpen (pullback.fst f g ⁻¹ᵁ U ⊓ pullback.snd f g ⁻¹ᵁ V) ∧
-    Subring.closure
-      (Set.range (fun s : Γ(X, U) =>
-          (pullback f g).presheaf.map
-            (homOfLE (inf_le_left : pullback.fst f g ⁻¹ᵁ U ⊓ pullback.snd f g ⁻¹ᵁ V ≤ pullback.fst f g ⁻¹ᵁ U)).op
-            ((pullback.fst f g).app U s)) ∪
-        Set.range (fun t : Γ(Y, V) =>
-          (pullback f g).presheaf.map
-            (homOfLE (inf_le_right : pullback.fst f g ⁻¹ᵁ U ⊓ pullback.snd f g ⁻¹ᵁ V ≤ pullback.snd f g ⁻¹ᵁ V)).op
-            ((pullback.snd f g).app V t))) = ⊤ := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_isAffineOpen_pullback_fst_preimage_inf_snd_preimage_and_closure_eq_top.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ClosedImmersionBySections_pullback_fst_tensor_pullback_snd
@@ -363,93 +307,9 @@ noncomputable section
 
 namespace SegreClosedImmersion
 
-section Frame
-
-variable {X : Scheme.{u}} {M : X.Modules} {W : X.Opens}
-
-theorem map_homOfLE_refl (s : Γ(M, W)) : M.presheaf.map (homOfLE (le_refl W)).op s = s := by
-  have : (homOfLE (le_refl W)).op = 𝟙 (op W) := Subsingleton.elim _ _
-  rw [this, CategoryTheory.Functor.map_id]
-  rfl
-
-theorem smul_left_injective_of_isFrameOn {s : Γ(M, W)} (hs : Scheme.Modules.IsFrameOn s W) :
-    Function.Injective fun g : Γ(X, W) => g • s := by
-  have h := (hs (le_refl W) (le_refl W)).1
-  simpa only [map_homOfLE_refl] using h
-
-theorem smul_left_surjective_of_isFrameOn {s : Γ(M, W)} (hs : Scheme.Modules.IsFrameOn s W) :
-    Function.Surjective fun g : Γ(X, W) => g • s := by
-  have h := (hs (le_refl W) (le_refl W)).2
-  simpa only [map_homOfLE_refl] using h
-
-theorem isUnit_of_smul_frame_eq_frame {s t : Γ(M, W)} (hs : Scheme.Modules.IsFrameOn s W)
-    (ht : Scheme.Modules.IsFrameOn t W) {c : Γ(X, W)} (hc : c • s = t) : IsUnit c := by
-  obtain ⟨d, hd⟩ := smul_left_surjective_of_isFrameOn ht s
-  change d • t = s at hd
-  have h1 : (d * c) • s = (1 : Γ(X, W)) • s := by rw [mul_smul, hc, hd, one_smul]
-  have h2 : d * c = 1 := smul_left_injective_of_isFrameOn hs h1
-  exact isUnit_iff_exists_inv'.mpr ⟨d, h2⟩
-
-theorem isFrameOn_map {U V : X.Opens} {s : Γ(M, U)} (hs : Scheme.Modules.IsFrameOn s V)
-    (hWU : W ≤ U) (hWV : W ≤ V) :
-    Scheme.Modules.IsFrameOn (M.presheaf.map (homOfLE hWU).op s) W :=
-  (hs.map (homOfLE hWU)).mono hWV
-
-end Frame
-
-section OnePresentation
-
-variable {R : Type u} [CommRing R] {X : Scheme.{u}} {f : X ⟶ Spec (.of R)}
-  {M : X.Modules} {N : ℕ} (𝔓 : M.ProjPresentation f N)
-
-abbrev PP (R : Type u) [CommRing R] (N : ℕ) : Scheme.{u} :=
-  Proj (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) R)
-
-abbrev DD (R : Type u) [CommRing R] (N : ℕ) (i : Fin (N + 1)) : (PP R N).Opens :=
-  Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) R) (MvPolynomial.X i)
-
-abbrev chart (i : Fin (N + 1)) : X.Opens := 𝔓.toProj ⁻¹ᵁ DD R N i
-
-theorem iSup_standardOpen_eq_top : ⨆ i, DD R N i = ⊤ :=
-  Proj.iSup_basicOpen_eq_top _ (fun i => MvPolynomial.X i) (ProjSpace.irrelevant_le_span_X R N)
-
-theorem iSup_chart : ⨆ i, chart 𝔓 i = ⊤ := by
-  rw [← Scheme.Hom.preimage_iSup, iSup_standardOpen_eq_top]
-  rfl
-
-theorem exists_mem_chart (x : X) : ∃ i, x ∈ chart 𝔓 i := by
-  have hx : x ∈ (⨆ i, chart 𝔓 i) := by rw [iSup_chart]; trivial
-  exact Opens.mem_iSup.mp hx
-
-theorem isFrameOn_σ (i : Fin (N + 1)) : Scheme.Modules.IsFrameOn (𝔓.σ i) (chart 𝔓 i) :=
-  fun _ _ hWV => 𝔓.frame i _ hWV
-
-noncomputable def rfun (i j : Fin (N + 1)) : Γ(X, chart 𝔓 i) :=
-  𝔓.toProj.app (DD R N i) (Proj.awayToSection _ (MvPolynomial.X i) (ProjSpace.ratio R N i j))
-
-theorem ratioFunction_smul (i j : Fin (N + 1)) :
-    rfun 𝔓 i j • M.presheaf.map (homOfLE (le_top : chart 𝔓 i ≤ ⊤)).op (𝔓.σ i) =
-      M.presheaf.map (homOfLE (le_top : chart 𝔓 i ≤ ⊤)).op (𝔓.σ j) :=
-  𝔓.app_ratio_smul i j
-
-end OnePresentation
-
 section Maps
 
 variable {X : Scheme.{u}}
-
-theorem pmap_congr {U V : X.Opens} (i j : op U ⟶ op V) (s : Γ(X, U)) :
-    X.presheaf.map i s = X.presheaf.map j s := by
-  rw [Subsingleton.elim i j]
-
-theorem pmap_pmap {U V W : X.Opens} (i : op U ⟶ op V) (j : op V ⟶ op W) (s : Γ(X, U)) :
-    X.presheaf.map j (X.presheaf.map i s) = X.presheaf.map (i ≫ j) s := by
-  rw [CategoryTheory.Functor.map_comp]
-  rfl
-
-theorem pmap_self {U : X.Opens} (i : op U ⟶ op U) (s : Γ(X, U)) : X.presheaf.map i s = s := by
-  rw [Subsingleton.elim i (𝟙 _), CategoryTheory.Functor.map_id]
-  rfl
 
 theorem surjective_comp_eqToHom {A : CommRingCat.{u}} {U V : X.Opens} (h : U = V)
     (a : A ⟶ X.presheaf.obj (op V)) (ha : Function.Surjective a) :
@@ -464,6 +324,8 @@ section Scalars
 
 variable (R : Type u) [CommRing R] (N : ℕ)
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_exists_forall_comap_iota_eq_of_iSup_eq_top.IdealSheafGluing (pmap_congr pmap_pmap pmap_self)
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ClosedImmersionBySections_tensor_of_projPresentation_monoidalV2.SegreClosedImmersion (DD PP)
 theorem awayToSection_algebraMap (i : Fin (N + 1)) (r : R) :
     Proj.awayToSection (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) R) (MvPolynomial.X i)
         (algebraMap R (HomogeneousLocalization.Away (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) R)
@@ -528,6 +390,7 @@ section Generation
 
 variable (R : Type u) [CommRing R] (N : ℕ)
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ClosedImmersionBySections_tensor_of_projPresentation_monoidalV2.SegreClosedImmersion (DD PP)
 theorem mem_closure_awayToSection (i : Fin (N + 1)) (x : Γ(PP R N, DD R N i)) :
     x ∈ Subring.closure
       (Set.range (fun r : R => Proj.awayToSection (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) R)
@@ -555,191 +418,14 @@ theorem mem_closure_awayToSection (i : Fin (N + 1)) (x : Γ(PP R N, DD R N i)) :
 
 end Generation
 
-section ProjRatio
-
-variable (R : Type u) [CommRing R] (N : ℕ)
-
-theorem mem_standardOpen_of_isUnit_germ (i j : Fin (N + 1)) (p : PP R N) (hp : p ∈ DD R N i)
-    (hu : IsUnit ((PP R N).presheaf.germ (DD R N i) p hp
-      (Proj.awayToSection _ (MvPolynomial.X i) (ProjSpace.ratio R N i j)))) :
-    p ∈ DD R N j := by
-  let 𝒜 := MvPolynomial.homogeneousSubmodule (Fin (N + 1)) R
-  have hle : Submonoid.powers (MvPolynomial.X i : MvPolynomial (Fin (N + 1)) R) ≤
-      p.asHomogeneousIdeal.toIdeal.primeCompl := Submonoid.powers_le.mpr hp
-
-  have hgerm := ProjectiveSpectrum.Proj.awayToSection_germ 𝒜 (MvPolynomial.X i) p hp
-  have hcomp : (PP R N).presheaf.germ (DD R N i) p hp
-      (Proj.awayToSection 𝒜 (MvPolynomial.X i) (ProjSpace.ratio R N i j)) =
-      (Proj.stalkIso' 𝒜 p).toCommRingCatIso.inv
-        (HomogeneousLocalization.mapId 𝒜 hle (ProjSpace.ratio R N i j)) := by
-    have := congrArg (fun φ => (φ : _ → _) (ProjSpace.ratio R N i j)) (congrArg (fun φ => φ.hom) hgerm)
-    first
-      | simpa using this
-      | (have h' := this; simp at h' ⊢; exact h')
-  rw [hcomp] at hu
-
-  have hu' : IsUnit (HomogeneousLocalization.mapId 𝒜 hle (ProjSpace.ratio R N i j)) :=
-    (isUnit_map_iff (Proj.stalkIso' 𝒜 p).symm _).mp hu
-
-  rw [← HomogeneousLocalization.isUnit_iff_isUnit_val] at hu'
-  have hval : (HomogeneousLocalization.mapId 𝒜 hle (ProjSpace.ratio R N i j)).val =
-      Localization.mk (MvPolynomial.X j : MvPolynomial (Fin (N + 1)) R)
-        ⟨MvPolynomial.X i ^ 1, hle ⟨1, rfl⟩⟩ := by
-    rw [ProjSpace.ratio, HomogeneousLocalization.Away.mk, HomogeneousLocalization.mapId,
-      HomogeneousLocalization.map_mk, HomogeneousLocalization.val_mk]
-    rfl
-  rw [hval, Localization.mk_eq_mk', IsLocalization.AtPrime.isUnit_mk'_iff] at hu'
-
-  rw [Proj.mem_basicOpen]
-  intro hmem
-  exact hu' hmem
-
-end ProjRatio
-
-section OnePresentation2
-
-variable {R : Type u} [CommRing R] {X : Scheme.{u}} {f : X ⟶ Spec (.of R)}
-  {M : X.Modules} {N : ℕ} (𝔓 : M.ProjPresentation f N)
-
-theorem mem_chart_of_isUnit_ratioFunction {i j : Fin (N + 1)} {O : X.Opens} (hO : O ≤ chart 𝔓 i) {x : X}
-    (hx : x ∈ O) (hu : IsUnit (X.presheaf.map (homOfLE hO).op (rfun 𝔓 i j))) : x ∈ chart 𝔓 j := by
-  have h1 : X.basicOpen (X.presheaf.map (homOfLE hO).op (rfun 𝔓 i j)) = O := X.basicOpen_of_isUnit hu
-  have h2 : X.basicOpen (X.presheaf.map (homOfLE hO).op (rfun 𝔓 i j)) = O ⊓ X.basicOpen (rfun 𝔓 i j) :=
-    X.basicOpen_res _ _
-  have hx' : x ∈ X.basicOpen (rfun 𝔓 i j) := by
-    have : x ∈ O ⊓ X.basicOpen (rfun 𝔓 i j) := by rw [← h2, h1]; exact hx
-    exact this.2
-  rw [rfun, ← Scheme.preimage_basicOpen] at hx'
-  change 𝔓.toProj.base x ∈ (PP R N).basicOpen _ at hx'
-  obtain ⟨hp, hunit⟩ := (Scheme.mem_basicOpen'' _ _ _).mp hx'
-  exact mem_standardOpen_of_isUnit_germ R N i j (𝔓.toProj.base x) hp hunit
-
-end OnePresentation2
-
-section Restrict
-
-variable {X : Scheme.{u}} {M : X.Modules} {U V W : X.Opens}
-
-theorem modMap_map (h₁ : V ≤ U) (h₂ : W ≤ V) (s : Γ(M, U)) :
-    M.presheaf.map (homOfLE h₂).op (M.presheaf.map (homOfLE h₁).op s) =
-      M.presheaf.map (homOfLE (h₂.trans h₁)).op s := by
-  rw [← CategoryTheory.comp_apply, ← Functor.map_comp]
-  rfl
-
-theorem restrict_smul_eq (h₁ : V ≤ U) (h₂ : W ≤ V) {g : Γ(X, V)} {s t : Γ(M, U)}
-    (h : g • M.presheaf.map (homOfLE h₁).op s = M.presheaf.map (homOfLE h₁).op t) :
-    X.presheaf.map (homOfLE h₂).op g • M.presheaf.map (homOfLE (h₂.trans h₁)).op s =
-      M.presheaf.map (homOfLE (h₂.trans h₁)).op t := by
-  have := congrArg (M.presheaf.map (homOfLE h₂).op) h
-  rw [Scheme.Modules.map_smul, modMap_map, modMap_map] at this
-  exact this
-
-end Restrict
-
 section Two
 
 variable {R : Type u} [CommRing R] {X : Scheme.{u}} {f : X ⟶ Spec (.of R)}
   {L M : X.Modules} {N N' : ℕ} (𝔓 : L.ProjPresentation f N) (𝔔 : M.ProjPresentation f N')
 
-abbrev KK (N N' : ℕ) : ℕ := N * N' + N + N'
-
-theorem segreDim_succ (N N' : ℕ) : (N + 1) * (N' + 1) = KK N N' + 1 := by
-  simp only [KK]; ring
-
-def idx (N N' : ℕ) : Fin (KK N N' + 1) ≃ Fin (N + 1) × Fin (N' + 1) :=
-  (finCongr (segreDim_succ N N').symm).trans finProdFinEquiv.symm
-
-def ρ (k : Fin (KK N N' + 1)) : Γ(L ⊗ M, ⊤) :=
-  Scheme.Modules.tensorSections (𝔓.σ (idx N N' k).1) (𝔔.σ (idx N N' k).2)
-
-abbrev WW (k : Fin (KK N N' + 1)) : X.Opens := chart 𝔓 (idx N N' k).1 ⊓ chart 𝔔 (idx N N' k).2
-
-theorem iSup_productChart_eq_top : ⨆ k, WW 𝔓 𝔔 k = ⊤ := by
-  refine top_le_iff.mp fun x _ => Opens.mem_iSup.mpr ?_
-  obtain ⟨i, hi⟩ := exists_mem_chart 𝔓 x
-  obtain ⟨j, hj⟩ := exists_mem_chart 𝔔 x
-  refine ⟨(idx N N').symm (i, j), ?_⟩
-  change x ∈ chart 𝔓 (idx N N' ((idx N N').symm (i, j))).1 ⊓ chart 𝔔 (idx N N' ((idx N N').symm (i, j))).2
-  rw [Equiv.apply_symm_apply]
-  exact ⟨hi, hj⟩
-
-theorem exists_mem_productChart (x : X) : ∃ k, x ∈ WW 𝔓 𝔔 k := by
-  have hx : x ∈ (⨆ k, WW 𝔓 𝔔 k) := by rw [iSup_productChart_eq_top]; trivial
-  exact Opens.mem_iSup.mp hx
-
-theorem isFrameOn_ρ (k : Fin (KK N N' + 1)) : Scheme.Modules.IsFrameOn (ρ 𝔓 𝔔 k) (WW 𝔓 𝔔 k) :=
-  Scheme.Modules.IsFrameOn.tensorSections ((isFrameOn_σ 𝔓 _).mono inf_le_left)
-    ((isFrameOn_σ 𝔔 _).mono inf_le_right)
-
-theorem exists_segre :
-    ∃ 𝔖 : (L ⊗ M).ProjPresentation f (KK N N'), 𝔖.σ = ρ 𝔓 𝔔 ∧ ∀ k, WW 𝔓 𝔔 k ≤ chart 𝔖 k :=
-  Scheme.Modules.exists_projPresentation_of_iSup_eq_top f (L ⊗ M) (KK N N') (ρ 𝔓 𝔔) (WW 𝔓 𝔔)
-    (iSup_productChart_eq_top 𝔓 𝔔) (fun k _ hV => isFrameOn_ρ 𝔓 𝔔 k le_top hV)
-
-theorem map_ρ (k : Fin (KK N N' + 1)) (O : X.Opens) :
-    (L ⊗ M).presheaf.map (homOfLE (le_top : O ≤ ⊤)).op (ρ 𝔓 𝔔 k) =
-      Scheme.Modules.tensorSections (L.presheaf.map (homOfLE (le_top : O ≤ ⊤)).op (𝔓.σ (idx N N' k).1))
-        (M.presheaf.map (homOfLE (le_top : O ≤ ⊤)).op (𝔔.σ (idx N N' k).2)) :=
-  Scheme.Modules.map_homOfLE_tensorSections _ _ _
-
 variable {𝔓 𝔔}
 
-theorem chart_segre_le (𝔖 : (L ⊗ M).ProjPresentation f (KK N N')) (hσ : 𝔖.σ = ρ 𝔓 𝔔)
-    (hW : ∀ k, WW 𝔓 𝔔 k ≤ chart 𝔖 k) (k : Fin (KK N N' + 1)) : chart 𝔖 k ≤ WW 𝔓 𝔔 k := by
-  intro x hx
-  obtain ⟨k', hk'⟩ := exists_mem_productChart 𝔓 𝔔 x
-
-  set i := (idx N N' k).1 with hi
-  set j := (idx N N' k).2 with hj
-  set i' := (idx N N' k').1 with hi'
-  set j' := (idx N N' k').2 with hj'
-
-  let O : X.Opens := chart 𝔖 k ⊓ WW 𝔓 𝔔 k'
-  have hxO : x ∈ O := ⟨hx, hk'⟩
-  have hO_k : O ≤ chart 𝔖 k := inf_le_left
-  have hO_k' : O ≤ chart 𝔖 k' := inf_le_right.trans (hW k')
-  have hO_i' : O ≤ chart 𝔓 i' := inf_le_right.trans inf_le_left
-  have hO_j' : O ≤ chart 𝔔 j' := inf_le_right.trans inf_le_right
-
-  have fk : Scheme.Modules.IsFrameOn ((L ⊗ M).presheaf.map (homOfLE (le_top : O ≤ ⊤)).op (ρ 𝔓 𝔔 k)) O := by
-    have h := isFrameOn_σ 𝔖 k
-    rw [hσ] at h
-    exact isFrameOn_map h le_top hO_k
-  have fk' : Scheme.Modules.IsFrameOn ((L ⊗ M).presheaf.map (homOfLE (le_top : O ≤ ⊤)).op (ρ 𝔓 𝔔 k')) O := by
-    have h := isFrameOn_σ 𝔖 k'
-    rw [hσ] at h
-    exact isFrameOn_map h le_top hO_k'
-
-  have hc : X.presheaf.map (homOfLE hO_k').op (rfun 𝔖 k' k) •
-      (L ⊗ M).presheaf.map (homOfLE (le_top : O ≤ ⊤)).op (ρ 𝔓 𝔔 k') =
-      (L ⊗ M).presheaf.map (homOfLE (le_top : O ≤ ⊤)).op (ρ 𝔓 𝔔 k) := by
-    have h := ratioFunction_smul 𝔖 k' k
-    rw [hσ] at h
-    exact restrict_smul_eq le_top hO_k' h
-  have hunit : IsUnit (X.presheaf.map (homOfLE hO_k').op (rfun 𝔖 k' k)) :=
-    isUnit_of_smul_frame_eq_frame fk' fk hc
-
-  have ha : X.presheaf.map (homOfLE hO_i').op (rfun 𝔓 i' i) •
-      L.presheaf.map (homOfLE (le_top : O ≤ ⊤)).op (𝔓.σ i') =
-      L.presheaf.map (homOfLE (le_top : O ≤ ⊤)).op (𝔓.σ i) :=
-    restrict_smul_eq le_top hO_i' (ratioFunction_smul 𝔓 i' i)
-  have hb : X.presheaf.map (homOfLE hO_j').op (rfun 𝔔 j' j) •
-      M.presheaf.map (homOfLE (le_top : O ≤ ⊤)).op (𝔔.σ j') =
-      M.presheaf.map (homOfLE (le_top : O ≤ ⊤)).op (𝔔.σ j) :=
-    restrict_smul_eq le_top hO_j' (ratioFunction_smul 𝔔 j' j)
-  have hab : (X.presheaf.map (homOfLE hO_i').op (rfun 𝔓 i' i) * X.presheaf.map (homOfLE hO_j').op (rfun 𝔔 j' j)) •
-      (L ⊗ M).presheaf.map (homOfLE (le_top : O ≤ ⊤)).op (ρ 𝔓 𝔔 k') =
-      (L ⊗ M).presheaf.map (homOfLE (le_top : O ≤ ⊤)).op (ρ 𝔓 𝔔 k) := by
-    rw [map_ρ, map_ρ, ← hi, ← hj, ← hi', ← hj', ← ha, ← hb, Scheme.Modules.tensorSections_smul_left,
-      Scheme.Modules.tensorSections_smul_right, ← mul_smul, mul_comm]
-
-  have hcab : X.presheaf.map (homOfLE hO_k').op (rfun 𝔖 k' k) =
-      X.presheaf.map (homOfLE hO_i').op (rfun 𝔓 i' i) * X.presheaf.map (homOfLE hO_j').op (rfun 𝔔 j' j) :=
-    smul_left_injective_of_isFrameOn fk' (hc.trans hab.symm)
-  rw [hcab] at hunit
-  exact ⟨mem_chart_of_isUnit_ratioFunction 𝔓 hO_i' hxO (isUnit_of_mul_isUnit_left hunit),
-    mem_chart_of_isUnit_ratioFunction 𝔔 hO_j' hxO (isUnit_of_mul_isUnit_right hunit)⟩
-
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ClosedImmersionBySections_tensor_of_projPresentation_monoidalV2.SegreClosedImmersion (KK chart idx isFrameOn_map isFrameOn_σ map_ρ ratioFunction_smul restrict_smul_eq rfun smul_left_injective_of_isFrameOn ρ)
 theorem ratioFunction_segre_eq (𝔖 : (L ⊗ M).ProjPresentation f (KK N N')) (hσ : 𝔖.σ = ρ 𝔓 𝔔)
     (k l : Fin (KK N N' + 1)) {O : X.Opens} (hOk : O ≤ chart 𝔖 k)
     (hOi : O ≤ chart 𝔓 (idx N N' k).1) (hOj : O ≤ chart 𝔔 (idx N N' k).2) :
@@ -787,9 +473,6 @@ def copyOver {f f' : X ⟶ Spec (.of R)} (h : f = f') (𝔓 : M.ProjPresentation
 
 end Transport
 
-theorem isAffineOpen_standardOpen (R : Type u) [CommRing R] (N : ℕ) (i : Fin (N + 1)) : IsAffineOpen (DD R N i) :=
-  Proj.isAffineOpen_basicOpen _ (MvPolynomial.X i) (ProjSpace.X_mem_one R N i) one_pos
-
 section Product
 
 variable {R : Type u} [CommRing R] {X Y : Scheme.{u}}
@@ -797,6 +480,8 @@ variable {R : Type u} [CommRing R] {X Y : Scheme.{u}}
   {L : X.Modules} {M : Y.Modules} {N N' : ℕ}
   (𝔓 : L.ProjPresentation f N) (𝔔 : M.ProjPresentation g N')
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_exists_forall_comap_iota_eq_of_iSup_eq_top.IdealSheafGluing (pmap_congr pmap_pmap pmap_self)
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ClosedImmersionBySections_tensor_of_projPresentation_monoidalV2.SegreClosedImmersion (DD KK PP chart chart_segre_le exists_segre iSup_standardOpen_eq_top idx isAffineOpen_standardOpen rfun)
 set_option maxHeartbeats 3200000 in
 
 theorem closedImmersionBySections (hφ : IsClosedImmersion 𝔓.toProj) (hψ : IsClosedImmersion 𝔔.toProj) :
@@ -1004,7 +689,7 @@ end SegreClosedImmersion
 
 end
 
-theorem solution
+theorem _root_.AlgebraicGeometry.Scheme.Modules.ClosedImmersionBySections.pullback_fst_tensor_pullback_snd
     {R : Type u} [CommRing R] {X Y : Scheme.{u}}
     (f : X ⟶ Spec (CommRingCat.of R)) (g : Y ⟶ Spec (CommRingCat.of R))
     (L : X.Modules) (hL : Scheme.Modules.ClosedImmersionBySections L f)
@@ -1017,21 +702,4 @@ theorem solution
   exact SegreClosedImmersion.closedImmersionBySections 𝔓 𝔔 hφ hψ
 end S_AlgebraicGeometry_Scheme_Modules_ClosedImmersionBySections_pullback_fst_tensor_pullback_snd
 end FermatProofs
-end
-section
-attribute [-simp] AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left
-
-set_option autoImplicit false
-open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry
-attribute [local instance] MvPolynomial.gradedAlgebra
-universe u
-
-theorem AlgebraicGeometry.Scheme.Modules.ClosedImmersionBySections.pullback_fst_tensor_pullback_snd
-    {R : Type u} [CommRing R] {X Y : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of R)) (g : Y ⟶ Spec (CommRingCat.of R))
-    (L : X.Modules) (hL : Scheme.Modules.ClosedImmersionBySections L f)
-    (M : Y.Modules) (hM : Scheme.Modules.ClosedImmersionBySections M g) :
-    Scheme.Modules.ClosedImmersionBySections
-      ((Scheme.Modules.pullback (pullback.fst f g)).obj L ⊗ (Scheme.Modules.pullback (pullback.snd f g)).obj M)
-      (pullback.fst f g ≫ f) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ClosedImmersionBySections_pullback_fst_tensor_pullback_snd.solution
 end

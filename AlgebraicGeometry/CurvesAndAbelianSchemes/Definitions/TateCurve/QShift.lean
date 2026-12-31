@@ -117,7 +117,7 @@ lemma lattice_ne_one_shifted (hq0 : q ≠ 0) (hu : 1 < ‖u‖) (hqu : ‖q‖ *
   have h := lattice_ne_one hq0 hu hqu (n + 1)
   rwa [zpow_add₀ hq0, zpow_one, mul_assoc] at h
 
-private lemma nnnorm_lt_one_of_norm_lt_one {x : K} (h : ‖x‖ < 1) : ‖x‖₊ < 1 := by
+lemma nnnorm_lt_one_of_norm_lt_one {x : K} (h : ‖x‖ < 1) : ‖x‖₊ < 1 := by
   exact_mod_cast h
 
 lemma annulus_at_u (hu : 1 < ‖u‖) (hqu : ‖q‖ * ‖u‖ < 1) :

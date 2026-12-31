@@ -25,7 +25,7 @@ theorem _root_.ValuationSubring.pow_mem_iff_flt (A : ValuationSubring F) {n : �
       rw [hkey]
       exact mul_mem hxn (pow_mem hxi _)
 
-private theorem Place.ord_pow (v : Place K F) (f : F) (n : ℕ) :
+theorem Place.ord_pow (v : Place K F) (f : F) (n : ℕ) :
     v.ord (f ^ n) = n * v.ord f := by
   have := v.ord_zpow f (n : ℤ)
   rwa [zpow_natCast] at this

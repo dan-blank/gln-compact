@@ -398,7 +398,7 @@ theorem mul_val_congr {S : Type} [CommRing S] {A : Scheme.{0}} {f : A ⟶ Spec (
 theorem translate_fst' {S : Type} [CommRing S] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of S)) (L : RelativeGroupLaw S f)
     {R : Type} [CommRing R] (t : Spec (CommRingCat.of R) ⟶ Spec (CommRingCat.of S)) (x : SchemeHomOver t f) :
     Polarisation.translate f L t x ≫ pullback.fst f t =
-      (L.mul (pullback.snd f t ≫ t) ⟨pullback.fst f t, pullback.condition⟩ (schemeHomOverComp (pullback.snd f t) rfl x)).1 :=
+      (L.mul (pullback.snd f t ≫ t) ⟨pullback.fst f t, pullback.condition⟩ (GoodReductionJacobian.schemeHomOverComp (pullback.snd f t) rfl x)).1 :=
   pullback.lift_fst _ _ _
 
 end TranslationBaseChange
@@ -482,12 +482,12 @@ theorem solution
         (L.mul_natural (pullback.snd f (𝟙 (Spec (CommRingCat.of S))) ≫ 𝟙 _)
           (a ≫ pullback.snd f (𝟙 (Spec (CommRingCat.of S))) ≫ 𝟙 _) a rfl
           ⟨pullback.fst f (𝟙 _), pullback.condition⟩
-          (schemeHomOverComp (pullback.snd f (𝟙 (Spec (CommRingCat.of S)))) rfl x₀))
-      rw [schemeHomOverComp_coe] at hnat
+          (GoodReductionJacobian.schemeHomOverComp (pullback.snd f (𝟙 (Spec (CommRingCat.of S)))) rfl x₀))
+      rw [GoodReductionJacobian.schemeHomOverComp_coe] at hnat
       rw [hnat]
       apply TranslationBaseChange.mul_val_congr L
       · rw [← Category.assoc, ha₂, Category.comp_id, Category.assoc, Category.comp_id]
-      · rw [schemeHomOverComp_coe, ha₁]
+      · rw [GoodReductionJacobian.schemeHomOverComp_coe, ha₁]
       · show (pullback.snd f' (𝟙 _) ≫ x.1) ≫ gA = a ≫ pullback.snd f (𝟙 _) ≫ x₀.1
         rw [Category.assoc, hx, ← Category.assoc, ← ha₂, Category.assoc]
     · rw [Category.assoc, ha₂, ← Category.assoc, Polarisation.translate_snd, Category.assoc, Polarisation.translate_snd, ha₂]

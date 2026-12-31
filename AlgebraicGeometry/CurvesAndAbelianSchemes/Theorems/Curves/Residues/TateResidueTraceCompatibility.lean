@@ -2,6 +2,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RatF
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.TateResidue
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.AlgebraicCurves.ResidueTheoremRationalFunctions
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Residues.TateResidueChainRule
 section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace FermatProofs.TateResidueTraceCompatibility
@@ -148,12 +150,8 @@ end WithZeroMulInt
 
 section
 namespace IsLocalRing p2m_export "IsLocalRing" "ResidueField maximalIdeal maximalIdeal.isMaximal of_injective" end IsLocalRing
-scoped instance instAlgebraSubtypeMemValuationSubring_fLT {K L : Type*} [Field K] [Semiring L]
-    (O : ValuationSubring K) [Algebra K L] : Algebra O L where
-  smul r x := r.1 • x
-  algebraMap := (algebraMap K L).comp (algebraMap O K)
-  commutes' _ _ := by simp [Algebra.commutes]
-  smul_def' _ _ := by simp [← Algebra.smul_def]; rfl
+attribute [local instance] FermatProofs.S_AlgebraicCurve_tateChainRule.instAlgebraSubtypeMemValuationSubring_fLT
+
 end
 
 section
@@ -287,29 +285,12 @@ section SinglePlace
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 
-private theorem _root_.AlgebraicCurve.Place.ord_nonneg_of_mem {f : F} (hf : f ∈ v.toValuationSubring) : 0 ≤ v.ord f := by
-  rcases eq_or_ne f 0 with rfl | hf0
-  · simp
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨n, u, hu⟩ :=
-    IsDiscreteValuationRing.eq_unit_mul_pow_irreducible
-      (x := (⟨f, hf⟩ : v.toValuationSubring)) (by simpa [Subtype.ext_iff] using hf0) hπ
-  have hcoe : f = ((u : v.toValuationSubring) : F) * ((π : F) ^ (n : ℤ)) := by
-    have h := congrArg (Subtype.val) hu
-    push_cast at h
-    rw [zpow_natCast]
-    exact h
-  rw [hcoe, v.ord_unit_smul_zpow u hπ (n : ℤ)]
-  exact Int.natCast_nonneg n
+private theorem _root_.AlgebraicCurve.Place.ord_nonneg_of_mem {f : F} (hf : f ∈ v.toValuationSubring) : 0 ≤ v.ord f :=
+  _root_.AlgebraicCurve.Place.ord_nonneg_of_mem_placeCompletionAux v hf
 
 p2m_export "AlgebraicCurve.Place" "ord_nonneg_of_mem"
 private theorem _root_.AlgebraicCurve.Place.mem_of_ord_nonneg {f : F} (hf : f ≠ 0) (h : 0 ≤ v.ord f) :
-    f ∈ v.toValuationSubring := by
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hf hπ
-  rw [hu, show v.ord f = (((v.ord f).toNat : ℕ) : ℤ) from (Int.toNat_of_nonneg h).symm,
-    zpow_natCast]
-  exact mul_mem (u : v.toValuationSubring).2 (pow_mem (π : v.toValuationSubring).2 _)
+    f ∈ v.toValuationSubring := _root_.AlgebraicCurve.Place.mem_of_ord_nonneg_localResidueAux v hf h
 
 p2m_export "AlgebraicCurve.Place" "mem_of_ord_nonneg"
 private theorem _root_.AlgebraicCurve.Place.mem_iff_ord_nonneg {f : F} (hf : f ≠ 0) :
@@ -497,6 +478,7 @@ variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra 
 variable (F)
 variable [Algebra F F'] [IsScalarTower K F F'] [Algebra.IsIntegral F F'] (W : Place K F')
 
+attribute [local instance] FermatProofs.S_AlgebraicCurve_tateChainRule.instAlgebraSubtypeMemValuationSubring_fLT
 scoped instance instIsIntegrallyClosedAdicIntegers :
     IsIntegrallyClosed (W.restrict F).adicCompletionIntegers :=
   Valuation.Integers.isIntegrallyClosed
@@ -524,6 +506,7 @@ p2m_open "WithZeroMulInt FermatProofs.TateResidueTraceCompatibility.WithZeroMulI
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (V : Place K F)
 
+attribute [local instance] FermatProofs.S_AlgebraicCurve_tateChainRule.instAlgebraSubtypeMemValuationSubring_fLT
 theorem norm_adicCompletion_eq (x : V.adicCompletion) :
     letI := placeCompletionRankOne V
     ‖x‖ = (WithZeroMulInt.toNNReal (two_ne_zero) (Valued.v x) : ℝ) := by
@@ -570,6 +553,7 @@ variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra 
 variable (F)
 variable [Algebra F F'] [IsScalarTower K F F'] [Algebra.IsIntegral F F'] (W : Place K F')
 
+attribute [local instance] FermatProofs.S_AlgebraicCurve_tateChainRule.instAlgebraSubtypeMemValuationSubring_fLT
 theorem isIntegral_adicCompletionIntegers_of_algebraic
     [Algebra.IsAlgebraic (W.restrict F).adicCompletion W.adicCompletion]
     (x : W.adicCompletionIntegers) :
@@ -791,13 +775,7 @@ p2m_open "AlgebraicCurve.Place"
 
 variable (v : Place K F)
 
-private def _root_.AlgebraicCurve.Place.uniformizerSubring : v.toValuationSubring :=
-  (IsDiscreteValuationRing.exists_irreducible v.toValuationSubring).choose
-
 p2m_export "AlgebraicCurve.Place" "uniformizerSubring"
-private theorem _root_.AlgebraicCurve.Place.uniformizer_mem : v.uniformizer ∈ v.toValuationSubring :=
-  v.uniformizerSubring.2
-
 p2m_export "AlgebraicCurve.Place" "uniformizer_mem"
 end Place
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place"
@@ -874,41 +852,6 @@ namespace TateResidue
 p2m_export "ModularCurve.TateResidue" "finrankTrace tateComm tateComm_apply tateCommRestrict tateCommRestrict_apply tateCommTrace tateComm_eq_of_commute adicIntegersKSubmod tateProj completionMulLeft tateRes TateCommutatorFinite TateResidueTraceCompatible"
 p2m_open "ModularCurve.TateResidue ModularCurve"
 
-section TateProj
-
-variable {K L : Type*} [Field K] [Field L] [Algebra K L] (u : Place K L)
-
-theorem mem_adicIntegersKSubmod_iff (x : u.adicCompletion) :
-    x ∈ adicIntegersKSubmod u ↔ x ∈ u.adicCompletionIntegers := Iff.rfl
-
-theorem tateProj_mem_integers (x : u.adicCompletion) :
-    tateProj u x ∈ u.adicCompletionIntegers :=
-  (mem_adicIntegersKSubmod_iff u _).mp
-    (Submodule.coe_mem
-      (Submodule.projectionOnto (adicIntegersKSubmod u) _
-        (Classical.choose_spec (Submodule.exists_isCompl (adicIntegersKSubmod u))) x))
-
-theorem tateProj_of_mem {x : u.adicCompletion} (hx : x ∈ u.adicCompletionIntegers) :
-    tateProj u x = x := by
-  have h := Submodule.projectionOnto_apply_left
-    (Classical.choose_spec (Submodule.exists_isCompl (adicIntegersKSubmod u)))
-    (⟨x, (mem_adicIntegersKSubmod_iff u x).mpr hx⟩ : adicIntegersKSubmod u)
-  have hcoe := congrArg (Subtype.val (p := fun y => y ∈ adicIntegersKSubmod u)) h
-  exact hcoe
-
-theorem tateProj_idem : tateProj u ∘ₗ tateProj u = tateProj u := by
-  refine LinearMap.ext fun x => ?_
-  rw [LinearMap.comp_apply]
-  exact tateProj_of_mem u (tateProj_mem_integers u x)
-
-theorem range_tateProj : LinearMap.range (tateProj u) = adicIntegersKSubmod u := by
-  apply le_antisymm
-  · rintro x ⟨y, rfl⟩
-    exact tateProj_mem_integers u y
-  · intro x hx
-    exact ⟨x, tateProj_of_mem u hx⟩
-
-end TateProj
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place"
 
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place"
@@ -947,70 +890,6 @@ namespace TateResidue
 p2m_export "ModularCurve.TateResidue" "finrankTrace tateComm tateComm_apply tateCommRestrict tateCommRestrict_apply tateCommTrace tateComm_eq_of_commute adicIntegersKSubmod tateProj completionMulLeft tateRes TateCommutatorFinite TateResidueTraceCompatible"
 p2m_open "ModularCurve.TateResidue ModularCurve"
 
-section PoleWindow
-
-variable {K L : Type*} [Field K] [Field L] [Algebra K L] (u : Place K L)
-
-def poleWindowKSubmod (πh : u.adicCompletionIntegers) (M : ℕ) :
-    Submodule K u.adicCompletion where
-  carrier := {x | (πh : u.adicCompletion)^M * x ∈ u.adicCompletionIntegers}
-  add_mem' {a b} ha hb := by
-    simp only [Set.mem_ofPred_eq, mul_add] at ha hb ⊢; exact add_mem ha hb
-  zero_mem' := by simp only [Set.mem_ofPred_eq, mul_zero]; exact zero_mem _
-  smul_mem' c x hx := by
-    simp only [Set.mem_ofPred_eq] at hx ⊢
-    rw [Algebra.smul_def, IsScalarTower.algebraMap_apply K L u.adicCompletion, mul_left_comm]
-    exact mul_mem ((algebraMap_mem_adicCompletionIntegers_iff u _).mpr
-      (u.algebraMap_mem' c)) hx
-
-theorem mem_poleWindowKSubmod_iff (πh : u.adicCompletionIntegers) (M : ℕ)
-    (x : u.adicCompletion) :
-    x ∈ poleWindowKSubmod u πh M ↔ (πh : u.adicCompletion)^M * x ∈ u.adicCompletionIntegers :=
-  Iff.rfl
-
-theorem adicIntegersKSubmod_le_poleWindowKSubmod (πh : u.adicCompletionIntegers) (M : ℕ) :
-    adicIntegersKSubmod u ≤ poleWindowKSubmod u πh M :=
-  fun _ hx => mul_mem (pow_mem πh.2 M) hx
-
-theorem tateResidue_clearPole (πh : u.adicCompletionIntegers) (hπh : Irreducible πh)
-    (fh : u.adicCompletion) :
-    ∃ M : ℕ, (πh : u.adicCompletion)^M * fh ∈ u.adicCompletionIntegers := by
-  obtain ⟨a, b, hb, hfh⟩ := IsFractionRing.div_surjective
-    (A := u.adicCompletionIntegers) (K := u.adicCompletion) fh
-  have hb0 : b ≠ 0 := nonZeroDivisors.ne_zero hb
-  obtain ⟨M, ub, hbeq⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible hb0 hπh
-  refine ⟨M, ?_⟩
-
-  have hcoe : ∀ x : u.adicCompletionIntegers,
-      (x : u.adicCompletion) = algebraMap _ u.adicCompletion x := fun _ => rfl
-  have hbK0 : (b : u.adicCompletion) ≠ 0 := by
-    rw [hcoe]; exact (map_ne_zero_iff _ (IsFractionRing.injective _ _)).mpr hb0
-  have hbfh : (b : u.adicCompletion) * fh = (a : u.adicCompletion) := by
-    rw [← hfh, hcoe b, hcoe a, mul_div_cancel₀ _ (hcoe b ▸ hbK0)]
-
-  have hπheq : ((ub⁻¹ : u.adicCompletionIntegersˣ) : u.adicCompletionIntegers) * b = πh ^ M := by
-    rw [hbeq, ← mul_assoc, ← Units.val_mul, inv_mul_cancel, Units.val_one, one_mul]
-
-  have hπheqK : ((((ub⁻¹ : u.adicCompletionIntegersˣ) : u.adicCompletionIntegers)
-        : u.adicCompletion)) * (b : u.adicCompletion)
-      = (πh : u.adicCompletion)^M := by
-    have := congrArg (algebraMap u.adicCompletionIntegers u.adicCompletion) hπheq
-    simp only [map_mul, map_pow] at this
-    exact this
-
-  rw [← hπheqK, mul_assoc, hbfh]
-  exact mul_mem (Subtype.coe_prop _) a.2
-
-variable (K L) in
-
-def TateBoundedPoleQuotientFinite : Prop :=
-  ∀ (u : Place K L) [u.FiniteResidue] (πh : u.adicCompletionIntegers) (_ : Irreducible πh)
-    (M : ℕ),
-    FiniteDimensional K
-      (poleWindowKSubmod u πh M ⧸
-        (adicIntegersKSubmod u).comap (poleWindowKSubmod u πh M).subtype)
-
-end PoleWindow
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place"
 
 end ModularCurve.TateResidue
@@ -1050,20 +929,6 @@ p2m_open "IsDedekindDomain.HeightOneSpectrum.adicCompletion"
 
 local notation "vK" => (Valued.v : Valuation (v.adicCompletion K) ℤᵐ⁰)
 
-theorem isOpen_setOf_valued_le {γ : ℤᵐ⁰} (hγ : γ ≠ 0) :
-    IsOpen {y : v.adicCompletion K | Valued.v y ≤ γ} := by
-
-  obtain ⟨z, hz⟩ := valuedAdicCompletion_surjective K v γ
-  have hz0 : vK z ≠ 0 := by rw [hz]; exact hγ
-  have hr0 : (vK).restrict z ≠ 0 := fun h =>
-    hz0 ((Valuation.restrict_eq_zero_iff vK).mp h)
-  have hset : {y : v.adicCompletion K | Valued.v y ≤ γ}
-      = {y : v.adicCompletion K | (vK).restrict y ≤ (vK).restrict z} := by
-    ext y
-    simp only [Set.mem_ofPred_eq, Valuation.restrict_le_iff, hz]
-  rw [hset]
-  exact Valued.isOpen_closedBall _ hr0
-
 end adicCompletion
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place"
 
@@ -1098,12 +963,7 @@ p2m_export "ModularCurve" "TateResidue.TateCommutatorFinite TateResidue.TateResi
 namespace PlaceCompletionComparison
 p2m_open "ModularCurve"
 
-scoped instance placeCompletionComparison_subsingletonHeightOneSpectrumDVR
-    {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] :
-    Subsingleton (HeightOneSpectrum O) :=
-  ⟨fun a b => IsDedekindDomain.HeightOneSpectrum.ext
-    (((IsDiscreteValuationRing.iff_pid_with_one_nonzero_prime O).mp
-      inferInstance).2.unique ⟨a.3, a.2⟩ ⟨b.3, b.2⟩)⟩
+attribute [local instance] FermatProofs.S_AlgebraicCurve_tateChainRule.ModularCurve.PlaceCompletionComparison.placeCompletionComparison_subsingletonHeightOneSpectrumDVR
 
 section Bridge
 
@@ -1113,80 +973,6 @@ local notation "O_w" => w.toValuationSubring
 local notation "𝔪_w" => IsLocalRing.maximalIdeal w.toValuationSubring
 local notation "O_W" => w.adicCompletionIntegers
 local notation "𝔪_W" => w.heightOneSpectrum.completionIdeal F
-
-theorem algebraMap_mem_completionIdeal_pow_iff (n : ℕ) (x : O_w) :
-    algebraMap (O_w) (O_W) x ∈ (𝔪_W) ^ n ↔ x ∈ (𝔪_w) ^ n := by
-  have hval : Valued.v (algebraMap (O_w) (O_W) x).val
-      = w.heightOneSpectrum.intValuation x := by
-    have h1 : (algebraMap (O_w) (O_W) x).val
-        = ((algebraMap (O_w) F x : F) : w.adicCompletion) := rfl
-    rw [h1, valuedAdicCompletion_eq_valuation' (K := F) w.heightOneSpectrum,
-      valuation_of_algebraMap]
-  rw [adicCompletion.mem_completionIdeal_pow, hval, ← WithZero.exp_eq_coe_ofAdd,
-    intValuation_le_pow_iff_mem, w.heightOneSpectrum_asIdeal]
-
-theorem exists_sub_mem_completionIdeal_pow (n : ℕ) (y : O_W) :
-    ∃ x : O_w, y - algebraMap (O_w) (O_W) x ∈ (𝔪_W) ^ n := by
-
-  have hball_open : IsOpen {z : w.adicCompletion |
-      Valued.v (z - y.val) ≤ WithZero.exp (-(n : ℤ))} :=
-    (adicCompletion.isOpen_setOf_valued_le F w.heightOneSpectrum
-      WithZero.exp_ne_zero).preimage (continuous_sub_right y.val)
-  have hy_mem : y.val ∈ {z : w.adicCompletion |
-      Valued.v (z - y.val) ≤ WithZero.exp (-(n : ℤ))} := by
-    simp only [Set.mem_ofPred_eq, sub_self, _root_.map_zero]; exact WithZero.zero_le _
-  have hmeet := mem_closure_iff.mp
-    ((denseRange_algebraMap F w.heightOneSpectrum) y.val) _ hball_open hy_mem
-
-  have hexists : ∃ z : F, Valued.v (algebraMap F w.adicCompletion z - y.val)
-      ≤ WithZero.exp (-(n : ℤ)) := by
-    rcases hmeet with ⟨z₀, hz₀_ball, z, hz_eq⟩
-    exact ⟨z, hz_eq ▸ hz₀_ball⟩
-  obtain ⟨z, hz⟩ := hexists
-  rw [show algebraMap F w.adicCompletion z = ((z : F) : w.adicCompletion) from rfl] at hz
-
-  have hz_val_le : w.heightOneSpectrum.valuation F z ≤ 1 := by
-    have hzhat : Valued.v ((z : w.adicCompletion)) ≤ (1 : ℤᵐ⁰) := by
-      calc Valued.v ((z : w.adicCompletion))
-          = Valued.v (((z : w.adicCompletion) - y.val) + y.val) := by ring_nf
-        _ ≤ max (Valued.v ((z : w.adicCompletion) - y.val)) (Valued.v y.val) :=
-            Valuation.map_add _ _ _
-        _ ≤ (1 : ℤᵐ⁰) := max_le
-            (hz.trans (by rw [← WithZero.exp_zero]; exact WithZero.exp_le_exp.mpr (by omega)))
-            y.2
-    rwa [valuedAdicCompletion_eq_valuation'] at hzhat
-  have hz_mem : z ∈ (O_w : ValuationSubring F) := by
-    obtain ⟨r, hr⟩ := mem_integers_of_valuation_le_one F z
-      (fun v' => by
-        obtain rfl : v' = w.heightOneSpectrum := Subsingleton.elim _ _
-        exact hz_val_le)
-    exact hr ▸ r.2
-  refine ⟨⟨z, hz_mem⟩, ?_⟩
-  rw [adicCompletion.mem_completionIdeal_pow, ← WithZero.exp_eq_coe_ofAdd]
-  have hsub : (y - algebraMap (O_w) (O_W) ⟨z, hz_mem⟩ : O_W).val
-      = y.val - ((z : F) : w.adicCompletion) := rfl
-  rw [hsub, Valuation.map_sub_swap]
-  exact hz
-
-def completionQuotientPowEquiv (n : ℕ) :
-    (O_w) ⧸ (𝔪_w) ^ n ≃+* (O_W) ⧸ (𝔪_W) ^ n :=
-  RingEquiv.ofBijective
-    (Ideal.quotientMap _ (algebraMap (O_w) (O_W))
-      (fun x hx => (algebraMap_mem_completionIdeal_pow_iff w n x).mpr hx))
-    ⟨Ideal.quotientMap_injective'
-      (fun x hx => (algebraMap_mem_completionIdeal_pow_iff w n x).mp
-        (Ideal.mem_comap.mp hx)),
-    fun y => by
-      obtain ⟨y', rfl⟩ := Ideal.Quotient.mk_surjective y
-      obtain ⟨x, hx⟩ := exists_sub_mem_completionIdeal_pow w n y'
-      refine ⟨Ideal.Quotient.mk _ x, ?_⟩
-      rw [Ideal.quotientMap_mk]
-      exact (Ideal.Quotient.mk_eq_mk_iff_sub_mem _ _).mpr (by
-        rw [← neg_sub, neg_mem_iff]; exact hx)⟩
-
-theorem completionQuotientPowEquiv_mk (n : ℕ) (x : O_w) :
-    completionQuotientPowEquiv w n (Ideal.Quotient.mk _ x)
-      = Ideal.Quotient.mk _ (algebraMap (O_w) (O_W) x) := rfl
 
 end Bridge
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place"
@@ -1222,104 +1008,6 @@ namespace TateResidue
 p2m_export "ModularCurve.TateResidue" "finrankTrace tateComm tateComm_apply tateCommRestrict tateCommRestrict_apply tateCommTrace tateComm_eq_of_commute adicIntegersKSubmod tateProj completionMulLeft tateRes TateCommutatorFinite TateResidueTraceCompatible"
 p2m_open "ModularCurve.TateResidue ModularCurve"
 
-section PoleWindowShift
-
-variable {K L : Type*} [Field K] [Field L] [Algebra K L] (u : Place K L)
-
-theorem coe_smul_K (c : K) (x : u.adicCompletionIntegers) :
-    ((c • x : u.adicCompletionIntegers) : u.adicCompletion) = c • (x : u.adicCompletion) := by
-  rw [Algebra.smul_def, Algebra.smul_def]
-  rfl
-
-def poleWindowShift (πh : u.adicCompletionIntegers) (M : ℕ) :
-    poleWindowKSubmod u πh M →ₗ[K] u.adicCompletionIntegers where
-  toFun x := ⟨(πh : u.adicCompletion)^M * (x : u.adicCompletion), x.2⟩
-  map_add' x y := by apply Subtype.ext; push_cast; ring
-  map_smul' c x := by
-    apply Subtype.ext
-    rw [coe_smul_K]
-    show (πh : u.adicCompletion)^M * (c • (x : u.adicCompletion))
-        = c • ((πh : u.adicCompletion)^M * (x : u.adicCompletion))
-    rw [mul_smul_comm]
-
-theorem poleWindowShift_injective (πh : u.adicCompletionIntegers) (hπh : Irreducible πh)
-    (M : ℕ) : Function.Injective (poleWindowShift u πh M) := by
-  rw [← LinearMap.ker_eq_bot, eq_bot_iff]
-  intro x hx
-  rw [LinearMap.mem_ker] at hx
-  have hπhM0 : (πh : u.adicCompletion)^M ≠ 0 := by
-    refine pow_ne_zero M ?_
-    intro hz
-    exact hπh.ne_zero (Subtype.ext hz)
-  have hx0 : (x : u.adicCompletion) = 0 := by
-    have := congrArg Subtype.val hx
-    push_cast at this
-    exact (mul_eq_zero.mp this).resolve_left hπhM0
-  exact Subtype.ext hx0
-
-theorem poleWindowShift_surjective (πh : u.adicCompletionIntegers) (hπh : Irreducible πh)
-    (M : ℕ) : Function.Surjective (poleWindowShift u πh M) := by
-  intro y
-  have hπhM0 : (πh : u.adicCompletion)^M ≠ 0 := by
-    refine pow_ne_zero M ?_
-    intro hz; exact hπh.ne_zero (Subtype.ext hz)
-  refine ⟨⟨(y : u.adicCompletion) / (πh : u.adicCompletion)^M, ?_⟩, ?_⟩
-  · rw [mem_poleWindowKSubmod_iff, mul_div_cancel₀ _ hπhM0]; exact y.2
-  · apply Subtype.ext
-    show (πh : u.adicCompletion)^M * ((y : u.adicCompletion) / (πh : u.adicCompletion)^M)
-        = (y : u.adicCompletion)
-    rw [mul_div_cancel₀ _ hπhM0]
-
-def poleWindowShiftEquiv (πh : u.adicCompletionIntegers) (hπh : Irreducible πh) (M : ℕ) :
-    poleWindowKSubmod u πh M ≃ₗ[K] u.adicCompletionIntegers :=
-  LinearEquiv.ofBijective (poleWindowShift u πh M)
-    ⟨poleWindowShift_injective u πh hπh M, poleWindowShift_surjective u πh hπh M⟩
-
-def piPowKSubmod (πh : u.adicCompletionIntegers) (M : ℕ) :
-    Submodule K u.adicCompletionIntegers where
-  carrier := {y | ∃ x : u.adicCompletionIntegers, y = πh^M * x}
-  add_mem' := by rintro a b ⟨xa, rfl⟩ ⟨xb, rfl⟩; exact ⟨xa + xb, by ring⟩
-  zero_mem' := ⟨0, by ring⟩
-  smul_mem' c y := by
-    rintro ⟨x, rfl⟩
-    exact ⟨c • x, by rw [Algebra.smul_def, Algebra.smul_def, mul_left_comm]⟩
-
-theorem poleWindowShift_image_integers (πh : u.adicCompletionIntegers) (M : ℕ) :
-    Submodule.map (poleWindowShift u πh M)
-        ((adicIntegersKSubmod u).comap (poleWindowKSubmod u πh M).subtype)
-      = piPowKSubmod u πh M := by
-  ext y
-  constructor
-  · rintro ⟨⟨x, hxP⟩, hxA, rfl⟩
-    refine ⟨⟨(x : u.adicCompletion), hxA⟩, ?_⟩
-    apply Subtype.ext; push_cast; rfl
-  · rintro ⟨x, rfl⟩
-    refine ⟨⟨(x : u.adicCompletion),
-      adicIntegersKSubmod_le_poleWindowKSubmod u πh M x.2⟩, x.2, ?_⟩
-    apply Subtype.ext; push_cast; rfl
-
-variable (K L) in
-
-def DVRQuotientPowFinite : Prop :=
-  ∀ (u : Place K L) [u.FiniteResidue] (πh : u.adicCompletionIntegers) (_ : Irreducible πh)
-    (M : ℕ),
-    FiniteDimensional K (u.adicCompletionIntegers ⧸ piPowKSubmod u πh M)
-
-theorem poleWindowFinite_of_DVRQuotPowKFinite
-    (hDVR : DVRQuotientPowFinite K L) :
-    TateBoundedPoleQuotientFinite K L := by
-  intro u _ πh hπh M
-  have := hDVR u πh hπh M
-
-  have e := (poleWindowShiftEquiv u πh hπh M).toLinearMap
-  let e' := Submodule.Quotient.equiv
-    ((adicIntegersKSubmod u).comap (poleWindowKSubmod u πh M).subtype)
-    (piPowKSubmod u πh M)
-    (poleWindowShiftEquiv u πh hπh M)
-    (poleWindowShift_image_integers u πh M)
-  exact FiniteDimensional.of_injective e'.toLinearMap e'.injective
-
-end PoleWindowShift
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.ModularCurve FermatProofs.TateResidueTraceCompatibility.ModularCurve.PlaceCompletionComparison"
 
 end ModularCurve.TateResidue
@@ -1357,12 +1045,14 @@ section AgreementReduce
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] (u : Place K L)
 
+open FermatProofs.S_AlgebraicCurve_tateChainRule.ModularCurve.TateResidue (tateProj_of_mem)
 theorem principalPart_mul_zero_of_mem_integers
     {gh : u.adicCompletion} (hgh : gh ∈ u.adicCompletionIntegers)
     {a : u.adicCompletion} (ha : a ∈ u.adicCompletionIntegers) :
     gh * a - tateProj u (gh * a) = 0 := by
   rw [tateProj_of_mem u (mul_mem hgh ha), sub_self]
 
+open FermatProofs.S_AlgebraicCurve_tateChainRule.ModularCurve.TateResidue (range_tateProj)
 theorem tateCommRestrict_single_term
     {gh : u.adicCompletion} (hgh : gh ∈ u.adicCompletionIntegers)
     (fh : u.adicCompletion) (a : LinearMap.range (tateProj u)) :
@@ -1413,33 +1103,6 @@ namespace TateResidue
 p2m_export "ModularCurve.TateResidue" "finrankTrace tateComm tateComm_apply tateCommRestrict tateCommRestrict_apply tateCommTrace tateComm_eq_of_commute adicIntegersKSubmod tateProj completionMulLeft tateRes TateCommutatorFinite TateResidueTraceCompatible"
 p2m_open "ModularCurve.TateResidue ModularCurve"
 
-section FinrankTraceCyclicity
-
-variable {K M N : Type*} [Field K] [AddCommGroup M] [Module K M] [AddCommGroup N] [Module K N]
-
-theorem range_comp_map_left (f : M →ₗ[K] N) (g : N →ₗ[K] M) :
-    ∀ x ∈ LinearMap.range (g ∘ₗ f), f x ∈ LinearMap.range (f ∘ₗ g) := by
-  rintro x ⟨y, rfl⟩
-  exact ⟨f y, rfl⟩
-
-theorem finrankTrace_comp_comm (f : M →ₗ[K] N) (g : N →ₗ[K] M)
-    [FiniteDimensional K (LinearMap.range (g ∘ₗ f))]
-    [FiniteDimensional K (LinearMap.range (f ∘ₗ g))] :
-    finrankTrace (g ∘ₗ f) = finrankTrace (f ∘ₗ g) := by
-  set W := LinearMap.range (g ∘ₗ f)
-  set W' := LinearMap.range (f ∘ₗ g)
-
-  let fR : W →ₗ[K] W' := f.restrict (range_comp_map_left f g)
-  let gR : W' →ₗ[K] W := g.restrict (range_comp_map_left g f)
-
-  have hgf : (g ∘ₗ f).restrict (fun x _ => LinearMap.mem_range_self _ x) = gR ∘ₗ fR := by
-    apply LinearMap.ext; intro x; apply Subtype.ext; rfl
-  have hfg : (f ∘ₗ g).restrict (fun x _ => LinearMap.mem_range_self _ x) = fR ∘ₗ gR := by
-    apply LinearMap.ext; intro x; apply Subtype.ext; rfl
-  unfold finrankTrace
-  rw [hgf, hfg, LinearMap.trace_comp_comm']
-
-end FinrankTraceCyclicity
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.ModularCurve FermatProofs.TateResidueTraceCompatibility.ModularCurve.PlaceCompletionComparison"
 
 end ModularCurve.TateResidue
@@ -1533,6 +1196,7 @@ section DiffComputation
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] (u : Place K L)
 variable (pA' : u.adicCompletion →ₗ[K] u.adicCompletion)
 
+open FermatProofs.S_AlgebraicCurve_tateChainRule.ModularCurve.TateResidue (range_tateProj tateProj_of_mem)
 theorem tateCommRestrict_diff
     (h : SameRangeProjectors (tateProj u) pA')
     {gh : u.adicCompletion} (hgh : gh ∈ u.adicCompletionIntegers)
@@ -1623,68 +1287,8 @@ namespace TateResidue
 p2m_export "ModularCurve.TateResidue" "finrankTrace tateComm tateComm_apply tateCommRestrict tateCommRestrict_apply tateCommTrace tateComm_eq_of_commute adicIntegersKSubmod tateProj completionMulLeft tateRes TateCommutatorFinite TateResidueTraceCompatible"
 p2m_open "ModularCurve.TateResidue ModularCurve"
 
-section TraceOnSuperspace
-
-variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
-
-theorem finrankTrace_eq_trace_on_superspace
-    (φ : V →ₗ[K] V) (W : Submodule K V) [FiniteDimensional K W]
-    (hrange : LinearMap.range φ ≤ W) (hW : ∀ x ∈ W, φ x ∈ W) :
-    haveI : FiniteDimensional K (LinearMap.range φ) :=
-      Submodule.finiteDimensional_of_le hrange
-    finrankTrace φ = LinearMap.trace K W (φ.restrict hW) := by
-  have : FiniteDimensional K (LinearMap.range φ) := Submodule.finiteDimensional_of_le hrange
-
-  let i : LinearMap.range φ →ₗ[K] W := Submodule.inclusion hrange
-
-  let π : W →ₗ[K] LinearMap.range φ :=
-    { toFun := fun w => ⟨φ (w : V), LinearMap.mem_range_self φ (w : V)⟩
-      map_add' := fun w₁ w₂ => by simp [Subtype.ext_iff]
-      map_smul' := fun c w => by simp [Subtype.ext_iff] }
-
-  have hip : i ∘ₗ π = φ.restrict hW := by
-    apply LinearMap.ext; intro w; apply Subtype.ext; rfl
-
-  have hpi : π ∘ₗ i = φ.restrict (fun x _ => LinearMap.mem_range_self φ x) := by
-    apply LinearMap.ext; intro x; apply Subtype.ext; rfl
-  unfold finrankTrace
-  rw [← hpi, ← hip, LinearMap.trace_comp_comm']
-
-end TraceOnSuperspace
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.ModularCurve FermatProofs.TateResidueTraceCompatibility.ModularCurve.PlaceCompletionComparison"
 
-section Additivity
-
-variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
-
-theorem finrankTrace_sub_eq
-    (φ ψ : V →ₗ[K] V)
-    [FiniteDimensional K (LinearMap.range φ)]
-    [FiniteDimensional K (LinearMap.range ψ)] :
-    haveI : FiniteDimensional K
-        ((LinearMap.range φ ⊔ LinearMap.range ψ : Submodule K V) : Type _) :=
-      Submodule.finiteDimensional_sup _ _
-    finrankTrace φ - finrankTrace ψ
-      = LinearMap.trace K (LinearMap.range φ ⊔ LinearMap.range ψ : Submodule K V)
-          ((φ - ψ).restrict
-            (p := (LinearMap.range φ ⊔ LinearMap.range ψ : Submodule K V))
-            (fun x _ => sub_mem
-              (Submodule.mem_sup_left (LinearMap.mem_range_self φ x))
-              (Submodule.mem_sup_right (LinearMap.mem_range_self ψ x)))) := by
-  set W' : Submodule K V := LinearMap.range φ ⊔ LinearMap.range ψ with hW'
-  have : FiniteDimensional K W' := Submodule.finiteDimensional_sup _ _
-  have hφW : ∀ x ∈ W', φ x ∈ W' := fun x _ =>
-    Submodule.mem_sup_left (LinearMap.mem_range_self φ x)
-  have hψW : ∀ x ∈ W', ψ x ∈ W' := fun x _ =>
-    Submodule.mem_sup_right (LinearMap.mem_range_self ψ x)
-  rw [finrankTrace_eq_trace_on_superspace φ W' le_sup_left hφW,
-    finrankTrace_eq_trace_on_superspace ψ W' le_sup_right hψW,
-    ← map_sub]
-
-  refine congrArg (LinearMap.trace K W') (LinearMap.ext fun x => Subtype.ext ?_)
-  rfl
-
-end Additivity
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.ModularCurve FermatProofs.TateResidueTraceCompatibility.ModularCurve.PlaceCompletionComparison"
 
 end ModularCurve.TateResidue
@@ -1719,122 +1323,6 @@ namespace TateResidue
 p2m_export "ModularCurve.TateResidue" "finrankTrace tateComm tateComm_apply tateCommRestrict tateCommRestrict_apply tateCommTrace tateComm_eq_of_commute adicIntegersKSubmod tateProj completionMulLeft tateRes TateCommutatorFinite TateResidueTraceCompatible"
 p2m_open "ModularCurve.TateResidue ModularCurve"
 
-section DVRQuotDischarge
-
-variable {K L : Type*} [Field K] [Field L] [Algebra K L] (u : Place K L)
-
-theorem piPowKSubmod_eq_restrictScalars (πh : u.adicCompletionIntegers) (M : ℕ) :
-    piPowKSubmod u πh M
-      = (Ideal.span {πh^M} : Ideal u.adicCompletionIntegers).restrictScalars K := by
-  ext y
-  rw [Submodule.restrictScalars_mem, Ideal.mem_span_singleton]
-  exact ⟨fun ⟨x, h⟩ => ⟨x, h⟩, fun ⟨x, h⟩ => ⟨x, h⟩⟩
-
-def quotPiPowEquivIdealQuot (πh : u.adicCompletionIntegers) (M : ℕ) :
-    (u.adicCompletionIntegers ⧸ piPowKSubmod u πh M)
-      ≃ₗ[K] (u.adicCompletionIntegers ⧸ (Ideal.span {πh^M} : Ideal u.adicCompletionIntegers)) :=
-  (Submodule.quotEquivOfEq _ _ (piPowKSubmod_eq_restrictScalars u πh M)).trans
-    (Submodule.Quotient.restrictScalarsEquiv K _)
-
-variable (K L) in
-
-def DVRCotangentFinite : Prop :=
-  ∀ (u : Place K L) [u.FiniteResidue] (πh : u.adicCompletionIntegers) (_ : Irreducible πh),
-    FiniteDimensional K
-      (u.adicCompletionIntegers ⧸ (Ideal.span {πh} : Ideal u.adicCompletionIntegers))
-
-theorem range_mulLeft_eq_restrictScalars_span (a : u.adicCompletionIntegers) :
-    LinearMap.range (LinearMap.mulLeft K a)
-      = (Ideal.span {a} : Ideal u.adicCompletionIntegers).restrictScalars K := by
-  ext y
-  simp only [LinearMap.mem_range, LinearMap.mulLeft_apply, Submodule.restrictScalars_mem,
-    Ideal.mem_span_singleton]
-  exact ⟨fun ⟨x, hx⟩ => ⟨x, hx.symm⟩, fun ⟨x, hx⟩ => ⟨x, hx.symm⟩⟩
-
-set_option maxHeartbeats 25600000 in
-
-theorem finiteDimensional_restrictScalarsQuot_pow [u.FiniteResidue]
-    (hCot : DVRCotangentFinite K L)
-    (πh : u.adicCompletionIntegers) (hπh : Irreducible πh) (M : ℕ) :
-    FiniteDimensional K (u.adicCompletionIntegers ⧸
-      (Ideal.span {πh^M} : Ideal u.adicCompletionIntegers).restrictScalars K) := by
-  induction M with
-  | zero =>
-    rw [pow_zero, Ideal.span_singleton_one, Submodule.restrictScalars_top]
-    infer_instance
-  | succ M ih =>
-    have hle : (Ideal.span {πh^(M+1)} : Ideal u.adicCompletionIntegers)
-        ≤ Ideal.span {πh^M} := by
-      rw [Ideal.span_singleton_le_span_singleton, pow_succ]; exact ⟨πh, rfl⟩
-    have hle' : (Ideal.span {πh^(M+1)} : Ideal u.adicCompletionIntegers).restrictScalars K
-        ≤ (Ideal.span {πh^M} : Ideal u.adicCompletionIntegers).restrictScalars K :=
-      Submodule.restrictScalars_mono K hle
-
-    set N : Submodule K (u.adicCompletionIntegers ⧸
-        (Ideal.span {πh^(M+1)} : Ideal u.adicCompletionIntegers).restrictScalars K) :=
-      (Submodule.restrictScalars K (Ideal.span {πh^M} : Ideal u.adicCompletionIntegers)).map
-        (Submodule.restrictScalars K (Ideal.span {πh^(M+1)} : Ideal _)).mkQ with hN_def
-
-    have hquot : FiniteDimensional K
-        ((u.adicCompletionIntegers ⧸
-          (Ideal.span {πh^(M+1)} : Ideal _).restrictScalars K) ⧸ N) := by
-      have := ih
-      exact Module.Finite.equiv
-        (Submodule.quotientQuotientEquivQuotient _ _ hle').symm
-
-    have hN : FiniteDimensional K N := by
-      set φ : u.adicCompletionIntegers →ₗ[K] (u.adicCompletionIntegers ⧸
-          (Ideal.span {πh^(M+1)} : Ideal u.adicCompletionIntegers).restrictScalars K) :=
-        (Submodule.restrictScalars K
-            (Ideal.span {πh^(M+1)} : Ideal u.adicCompletionIntegers)).mkQ ∘ₗ
-          LinearMap.mulLeft K (πh^M) with hφ_def
-      have hrange : LinearMap.range φ = N := by
-        rw [hφ_def, LinearMap.range_comp, range_mulLeft_eq_restrictScalars_span, hN_def]
-      have hker : LinearMap.ker φ
-          = (Ideal.span {πh} : Ideal u.adicCompletionIntegers).restrictScalars K := by
-        simp only [hφ_def, LinearMap.ker_comp, Submodule.ker_mkQ]
-        ext x
-        simp only [Submodule.mem_comap, LinearMap.mulLeft_apply, Submodule.restrictScalars_mem,
-          Ideal.mem_span_singleton]
-        have hπM : (πh : u.adicCompletionIntegers)^M ≠ 0 := pow_ne_zero M hπh.ne_zero
-        constructor
-        · rintro ⟨c, hc⟩
-          exact ⟨c, mul_left_cancel₀ hπM (by rw [hc, pow_succ, mul_assoc])⟩
-        · rintro ⟨c, hc⟩
-          exact ⟨c, by rw [hc, pow_succ, mul_assoc]⟩
-
-      let e₁ : (u.adicCompletionIntegers ⧸
-            (Ideal.span {πh} : Ideal u.adicCompletionIntegers).restrictScalars K)
-          ≃ₗ[K] (u.adicCompletionIntegers ⧸ LinearMap.ker φ) :=
-        Submodule.quotEquivOfEq _ _ hker.symm
-      let e₂ : (u.adicCompletionIntegers ⧸ LinearMap.ker φ) ≃ₗ[K] LinearMap.range φ :=
-        φ.quotKerEquivRange
-      let e₃ : (LinearMap.range φ : Submodule K _) ≃ₗ[K] N := LinearEquiv.ofEq _ _ hrange
-      have hCK : FiniteDimensional K (u.adicCompletionIntegers ⧸
-          (Ideal.span {πh} : Ideal u.adicCompletionIntegers).restrictScalars K) := by
-        have := hCot u πh hπh
-        exact Module.Finite.equiv
-          (Submodule.Quotient.restrictScalarsEquiv K
-            (Ideal.span {πh} : Ideal u.adicCompletionIntegers)).symm
-      exact Module.Finite.equiv ((e₁.trans e₂).trans e₃)
-    exact Module.Finite.of_submodule_quotient N
-
-theorem finiteDimensional_idealQuot_pow [u.FiniteResidue]
-    (hCot : DVRCotangentFinite K L)
-    (πh : u.adicCompletionIntegers) (hπh : Irreducible πh) (M : ℕ) :
-    FiniteDimensional K
-      (u.adicCompletionIntegers ⧸ (Ideal.span {πh^M} : Ideal u.adicCompletionIntegers)) := by
-  have := finiteDimensional_restrictScalarsQuot_pow u hCot πh hπh M
-  exact Module.Finite.equiv (Submodule.Quotient.restrictScalarsEquiv K _)
-
-theorem DVRQuotPowKFinite_of_cotangent
-    (hCot : DVRCotangentFinite K L) :
-    DVRQuotientPowFinite K L := by
-  intro u _ πh hπh M
-  have := finiteDimensional_idealQuot_pow u hCot πh hπh M
-  exact Module.Finite.equiv (quotPiPowEquivIdealQuot u πh M).symm
-
-end DVRQuotDischarge
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.ModularCurve FermatProofs.TateResidueTraceCompatibility.ModularCurve.PlaceCompletionComparison"
 
 end ModularCurve.TateResidue
@@ -1869,54 +1357,6 @@ namespace TateResidue
 p2m_export "ModularCurve.TateResidue" "finrankTrace tateComm tateComm_apply tateCommRestrict tateCommRestrict_apply tateCommTrace tateComm_eq_of_commute adicIntegersKSubmod tateProj completionMulLeft tateRes TateCommutatorFinite TateResidueTraceCompatible"
 p2m_open "ModularCurve.TateResidue ModularCurve"
 
-section DVRCotangentDischarge
-
-variable {K L : Type*} [Field K] [Field L] [Algebra K L] (u : Place K L)
-
-scoped instance instIsScalarTower_K_toValuationSubring_adicCompletionIntegers :
-    IsScalarTower K u.toValuationSubring u.adicCompletionIntegers := by
-  refine IsScalarTower.of_algebraMap_eq fun k => ?_
-  apply Subtype.ext
-  show algebraMap K u.adicCompletion k
-    = (algebraMap u.toValuationSubring u.adicCompletionIntegers (algebraMap K _ k)).val
-  rw [IsScalarTower.algebraMap_apply K L u.adicCompletion]
-  rfl
-
-theorem span_irreducible_eq_completionIdeal_pow_one
-    (πh : u.adicCompletionIntegers) (hπh : Irreducible πh) :
-    (Ideal.span {πh} : Ideal u.adicCompletionIntegers)
-      = (u.heightOneSpectrum.completionIdeal L) ^ 1 := by
-  rw [pow_one, ← hπh.maximalIdeal_eq]
-
-def quotientEquivKAlg (n : ℕ) :
-    (u.toValuationSubring ⧸ (IsLocalRing.maximalIdeal u.toValuationSubring) ^ n)
-      ≃ₐ[K] (u.adicCompletionIntegers ⧸ (u.heightOneSpectrum.completionIdeal L) ^ n) :=
-  { completionQuotientPowEquiv u n with
-    commutes' := fun k => by
-      show completionQuotientPowEquiv u n (algebraMap K _ k) = algebraMap K _ k
-      rw [IsScalarTower.algebraMap_apply K u.toValuationSubring
-          (u.toValuationSubring ⧸ (IsLocalRing.maximalIdeal u.toValuationSubring) ^ n),
-        Ideal.Quotient.algebraMap_eq, completionQuotientPowEquiv_mk,
-        IsScalarTower.algebraMap_apply K u.adicCompletionIntegers
-          (u.adicCompletionIntegers ⧸ (u.heightOneSpectrum.completionIdeal L) ^ n),
-        Ideal.Quotient.algebraMap_eq,
-        IsScalarTower.algebraMap_apply K u.toValuationSubring u.adicCompletionIntegers] }
-
-def quotSpanIrreducibleEquivResidueField (πh : u.adicCompletionIntegers) (hπh : Irreducible πh) :
-    (u.adicCompletionIntegers ⧸ (Ideal.span {πh} : Ideal u.adicCompletionIntegers))
-      ≃ₗ[K] u.ResidueField :=
-  (Ideal.quotientEquivAlgOfEq K
-      (span_irreducible_eq_completionIdeal_pow_one u πh hπh)).toLinearEquiv.trans
-    ((quotientEquivKAlg u 1).symm.toLinearEquiv.trans
-      (Ideal.quotientEquivAlgOfEq K
-        (pow_one (IsLocalRing.maximalIdeal u.toValuationSubring))).toLinearEquiv)
-
-theorem tateResidue_DVRCotangentKFinite : DVRCotangentFinite K L := by
-  intro u _ πh hπh
-  have : Module.Finite K u.ResidueField := FiniteResidue.finite
-  exact Module.Finite.equiv (quotSpanIrreducibleEquivResidueField u πh hπh).symm
-
-end DVRCotangentDischarge
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.ModularCurve FermatProofs.TateResidueTraceCompatibility.ModularCurve.PlaceCompletionComparison"
 
 end ModularCurve.TateResidue
@@ -1971,17 +1411,6 @@ theorem deltaQuotFactor_apply (h : SameRangeProjectors pA pA') (x : V) :
 end DeltaQuotFactor
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.ModularCurve FermatProofs.TateResidueTraceCompatibility.ModularCurve.PlaceCompletionComparison FermatProofs.TateResidueTraceCompatibility.ModularCurve.TateResidue"
 
-section TermRangeFinite
-
-variable {K L : Type*} [Field K] [Field L] [Algebra K L] (u : Place K L)
-variable [u.FiniteResidue]
-
-def TateBoundedPoleImageFinite : Prop :=
-  ∀ (fh : u.adicCompletion),
-    FiniteDimensional K (Submodule.map (adicIntegersKSubmod u).mkQ
-      (Submodule.map (completionMulLeft u fh) (adicIntegersKSubmod u)))
-
-end TermRangeFinite
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.ModularCurve FermatProofs.TateResidueTraceCompatibility.ModularCurve.PlaceCompletionComparison FermatProofs.TateResidueTraceCompatibility.ModularCurve.TateResidue"
 
 section DiffTraceZero
@@ -2029,69 +1458,10 @@ namespace TateResidue
 p2m_export "ModularCurve.TateResidue" "finrankTrace tateComm tateComm_apply tateCommRestrict tateCommRestrict_apply tateCommTrace tateComm_eq_of_commute adicIntegersKSubmod tateProj completionMulLeft tateRes TateCommutatorFinite TateResidueTraceCompatible"
 p2m_open "ModularCurve.TateResidue ModularCurve"
 
-section Composite
-
-variable {K L : Type*} [Field K] [Field L] [Algebra K L]
-
-theorem tateResidue_poleWindowFinite : TateBoundedPoleQuotientFinite K L :=
-  poleWindowFinite_of_DVRQuotPowKFinite
-    (DVRQuotPowKFinite_of_cotangent
-      tateResidue_DVRCotangentKFinite)
-
-end Composite
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.ModularCurve FermatProofs.TateResidueTraceCompatibility.ModularCurve.PlaceCompletionComparison FermatProofs.TateResidueTraceCompatibility.ModularCurve.TateResidue"
 
-section Subset
-
-variable {K L : Type*} [Field K] [Field L] [Algebra K L] (u : Place K L)
-
-theorem lmul_adicIntegers_subset_poleWindow (fh : u.adicCompletion)
-    (πh : u.adicCompletionIntegers) (M : ℕ)
-    (hfhM : (πh : u.adicCompletion)^M * fh ∈ u.adicCompletionIntegers) :
-    Submodule.map (completionMulLeft u fh) (adicIntegersKSubmod u) ≤ poleWindowKSubmod u πh M := by
-  rintro x ⟨a, ha, rfl⟩
-
-  rw [mem_poleWindowKSubmod_iff]
-  show (πh : u.adicCompletion)^M * (completionMulLeft u fh) a ∈ u.adicCompletionIntegers
-  have : (completionMulLeft u fh) a = fh * a := rfl
-  rw [this, ← mul_assoc]
-  exact mul_mem hfhM (show a ∈ u.adicCompletionIntegers from ha)
-
-end Subset
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.ModularCurve FermatProofs.TateResidueTraceCompatibility.ModularCurve.PlaceCompletionComparison FermatProofs.TateResidueTraceCompatibility.ModularCurve.TateResidue"
 
-section Discharge
-
-variable {K L : Type*} [Field K] [Field L] [Algebra K L] (u : Place K L)
-variable [u.FiniteResidue]
-
-theorem tateResidue_poleWindowImageFinite :
-    TateBoundedPoleImageFinite u := by
-  intro fh
-  obtain ⟨πh, hπh⟩ := IsDiscreteValuationRing.exists_irreducible u.adicCompletionIntegers
-  obtain ⟨M, hfhM⟩ := tateResidue_clearPole u πh hπh fh
-
-  set A := adicIntegersKSubmod u
-  set P := poleWindowKSubmod u πh M
-  have hsub : Submodule.map A.mkQ (Submodule.map (completionMulLeft u fh) A)
-      ≤ Submodule.map A.mkQ P :=
-    Submodule.map_mono (lmul_adicIntegers_subset_poleWindow u fh πh M hfhM)
-
-  suffices hPim : FiniteDimensional K (Submodule.map A.mkQ P : Submodule K _) by
-    exact Submodule.finiteDimensional_of_le hsub
-
-  have : FiniteDimensional K (P ⧸ (A.comap P.subtype)) :=
-    tateResidue_poleWindowFinite (K := K) (L := L) u πh hπh M
-  let r : P →ₗ[K] (u.adicCompletion ⧸ A) := A.mkQ ∘ₗ P.subtype
-  have hrange : LinearMap.range r = Submodule.map A.mkQ P := by
-    rw [LinearMap.range_comp, Submodule.range_subtype]
-  have hker : LinearMap.ker r = A.comap P.subtype := by
-    rw [LinearMap.ker_comp, Submodule.ker_mkQ]
-  have e : (P ⧸ (A.comap P.subtype)) ≃ₗ[K] LinearMap.range r := hker ▸ r.quotKerEquivRange
-  rw [← hrange]
-  exact e.finiteDimensional
-
-end Discharge
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.ModularCurve FermatProofs.TateResidueTraceCompatibility.ModularCurve.PlaceCompletionComparison FermatProofs.TateResidueTraceCompatibility.ModularCurve.TateResidue"
 
 end ModularCurve.TateResidue
@@ -2132,6 +1502,7 @@ section KerInf
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] (u : Place K L)
 variable (pA' : u.adicCompletion →ₗ[K] u.adicCompletion)
 
+open FermatProofs.S_AlgebraicCurve_tateChainRule.ModularCurve.TateResidue (range_tateProj)
 theorem ker_pA'_inf_integers (h : SameRangeProjectors (tateProj u) pA') :
     LinearMap.ker pA' ⊓ adicIntegersKSubmod u = ⊥ := by
   rw [eq_bot_iff]
@@ -2144,6 +1515,7 @@ theorem ker_pA'_inf_integers (h : SameRangeProjectors (tateProj u) pA') :
   have hpAx : pA' x = x := pA'_fixes_range h x hxR
   rw [Submodule.mem_bot, ← hpAx, h0]
 
+open FermatProofs.S_AlgebraicCurve_tateChainRule.ModularCurve.TateResidue (poleWindowKSubmod tateResidue_poleWindowFinite)
 theorem finiteDimensional_ker_pA'_inf_poleWindow
     (h : SameRangeProjectors (tateProj u) pA')
     [u.FiniteResidue] (πh : u.adicCompletionIntegers) (hπh : Irreducible πh) (M : ℕ) :
@@ -2178,6 +1550,7 @@ variable {K L : Type*} [Field K] [Field L] [Algebra K L] (u : Place K L)
 variable (pA' : u.adicCompletion →ₗ[K] u.adicCompletion)
 variable [∀ u : Place K L, u.FiniteResidue]
 
+open FermatProofs.S_AlgebraicCurve_tateChainRule.ModularCurve.TateResidue (adicIntegersKSubmod_le_poleWindowKSubmod lmul_adicIntegers_subset_poleWindow poleWindowKSubmod range_tateProj tateResidue_clearPole)
 theorem finiteDimensional_principalPart_pA'_range
     (h : SameRangeProjectors (tateProj u) pA') (fh : u.adicCompletion) :
     FiniteDimensional K
@@ -2287,44 +1660,6 @@ namespace TateResidue
 p2m_export "ModularCurve.TateResidue" "finrankTrace tateComm tateComm_apply tateCommRestrict tateCommRestrict_apply tateCommTrace tateComm_eq_of_commute adicIntegersKSubmod tateProj completionMulLeft tateRes TateCommutatorFinite TateResidueTraceCompatible"
 p2m_open "ModularCurve.TateResidue ModularCurve"
 
-section Additivity
-
-variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
-
-theorem finrankTrace_congr {φ ψ : V →ₗ[K] V}
-    [hφ : FiniteDimensional K (LinearMap.range φ)]
-    [hψ : FiniteDimensional K (LinearMap.range ψ)]
-    (h : φ = ψ) : finrankTrace φ = finrankTrace ψ := by
-  subst h; rfl
-
-theorem range_sub_le (φ ψ : V →ₗ[K] V) :
-    LinearMap.range (φ - ψ) ≤ LinearMap.range φ ⊔ LinearMap.range ψ := by
-  rintro x ⟨y, rfl⟩
-  exact sub_mem (Submodule.mem_sup_left (mem_range_self φ y))
-    (Submodule.mem_sup_right (mem_range_self ψ y))
-
-scoped instance instFinDimRangeSub (φ ψ : V →ₗ[K] V)
-    [FiniteDimensional K (LinearMap.range φ)]
-    [FiniteDimensional K (LinearMap.range ψ)] :
-    FiniteDimensional K (LinearMap.range (φ - ψ)) :=
-  haveI : FiniteDimensional K
-      ((LinearMap.range φ ⊔ LinearMap.range ψ : Submodule K V) : Type _) :=
-    Submodule.finiteDimensional_sup _ _
-  Submodule.finiteDimensional_of_le (range_sub_le φ ψ)
-
-theorem finrankTrace_sub (φ ψ : V →ₗ[K] V)
-    [FiniteDimensional K (LinearMap.range φ)]
-    [FiniteDimensional K (LinearMap.range ψ)] :
-    finrankTrace φ - finrankTrace ψ = finrankTrace (φ - ψ) := by
-  set W' : Submodule K V := LinearMap.range φ ⊔ LinearMap.range ψ
-  have : FiniteDimensional K W' := Submodule.finiteDimensional_sup _ _
-  have hφψW : ∀ x ∈ W', (φ - ψ) x ∈ W' := fun x _ =>
-    sub_mem (Submodule.mem_sup_left (mem_range_self φ x))
-      (Submodule.mem_sup_right (mem_range_self ψ x))
-  rw [finrankTrace_sub_eq φ ψ,
-    finrankTrace_eq_trace_on_superspace (φ - ψ) W' (range_sub_le φ ψ) hφψW]
-
-end Additivity
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.ModularCurve FermatProofs.TateResidueTraceCompatibility.ModularCurve.PlaceCompletionComparison FermatProofs.TateResidueTraceCompatibility.ModularCurve.TateResidue"
 
 section ConjInvariance
@@ -2337,6 +1672,7 @@ theorem range_conj_eq_map (e : M ≃ₗ[K] N) (φ : M →ₗ[K] M) :
   rw [LinearEquiv.conj_apply, LinearMap.range_comp, LinearEquiv.range,
     Submodule.map_top, LinearMap.range_comp]
 
+open FermatProofs.S_AlgebraicCurve_tateChainRule.ModularCurve.TateResidue (finrankTrace_comp_comm finrankTrace_congr)
 theorem finrankTrace_conj (e : M ≃ₗ[K] N) (φ : M →ₗ[K] M)
     [hφ : FiniteDimensional K (LinearMap.range φ)] :
     haveI : FiniteDimensional K (LinearMap.range (e.conj φ)) := by
@@ -2371,13 +1707,11 @@ section TermMaps
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] (u : Place K L)
 
-def alphaMap (c : u.adicCompletion) :
-    LinearMap.range (tateProj u) →ₗ[K] (u.adicCompletion ⧸ LinearMap.range (tateProj u)) :=
-  (LinearMap.range (tateProj u)).mkQ ∘ₗ completionMulLeft u c ∘ₗ (LinearMap.range (tateProj u)).subtype
-
+open FermatProofs.S_AlgebraicCurve_tateChainRule.ModularCurve.TateResidue (alphaMap)
 theorem alphaMap_apply (c : u.adicCompletion) (a : LinearMap.range (tateProj u)) :
     alphaMap u c a = Submodule.Quotient.mk (c * (a : u.adicCompletion)) := rfl
 
+open FermatProofs.S_AlgebraicCurve_tateChainRule.ModularCurve.TateResidue (range_tateProj)
 def mulOnRange {gh : u.adicCompletion} (hgh : gh ∈ u.adicCompletionIntegers) :
     LinearMap.range (tateProj u) →ₗ[K] LinearMap.range (tateProj u) :=
   (completionMulLeft u gh).restrict (fun x hx => by
@@ -2393,32 +1727,6 @@ theorem mulOnRange_apply {gh : u.adicCompletion} (hgh : gh ∈ u.adicCompletionI
 
 variable [u.FiniteResidue]
 
-theorem finiteDimensional_range_alphaMap (c : u.adicCompletion) :
-    FiniteDimensional K (LinearMap.range (alphaMap u c)) := by
-
-  have hF21 := tateResidue_poleWindowImageFinite u c
-  set Q1 := u.adicCompletion ⧸ LinearMap.range (tateProj u)
-  set Q2 := u.adicCompletion ⧸ adicIntegersKSubmod u
-  let eQ : Q1 ≃ₗ[K] Q2 := Submodule.quotEquivOfEq _ _ (range_tateProj u)
-
-  have hmap : (LinearMap.range (alphaMap u c)).map (eQ : Q1 →ₗ[K] Q2)
-      = Submodule.map (adicIntegersKSubmod u).mkQ
-          (Submodule.map (completionMulLeft u c) (adicIntegersKSubmod u)) := by
-    apply le_antisymm
-    · rintro x ⟨y, hy, rfl⟩
-      obtain ⟨a, rfl⟩ := hy
-      refine ⟨c * (a : u.adicCompletion), ⟨(a : u.adicCompletion), ?_, rfl⟩, ?_⟩
-      · exact (range_tateProj u) ▸ a.2
-      · rfl
-    · rintro x ⟨y, ⟨av, hav, rfl⟩, rfl⟩
-      refine ⟨alphaMap u c ⟨av, (range_tateProj u).symm ▸ hav⟩, ⟨_, rfl⟩, ?_⟩
-      rfl
-  have : FiniteDimensional K
-      ((LinearMap.range (alphaMap u c)).map (eQ : Q1 →ₗ[K] Q2)) := by
-    rw [hmap]; exact hF21
-  exact (Submodule.equivMapOfInjective (eQ : Q1 →ₗ[K] Q2) eQ.injective
-    (LinearMap.range (alphaMap u c))).symm.finiteDimensional
-
 end TermMaps
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.ModularCurve FermatProofs.TateResidueTraceCompatibility.ModularCurve.PlaceCompletionComparison FermatProofs.TateResidueTraceCompatibility.ModularCurve.TateResidue"
 
@@ -2428,6 +1736,7 @@ variable {K L : Type*} [Field K] [Field L] [Algebra K L] (u : Place K L)
 variable [u.FiniteResidue]
 variable {pA' : u.adicCompletion →ₗ[K] u.adicCompletion}
 
+open FermatProofs.S_AlgebraicCurve_tateChainRule.ModularCurve.TateResidue (alphaMap finiteDimensional_range_alphaMap)
 scoped instance instFinDimRangeDeltaAlpha (h : SameRangeProjectors (tateProj u) pA')
     (c : u.adicCompletion) :
     FiniteDimensional K (LinearMap.range (deltaQuotFactor h ∘ₗ alphaMap u c)) := by
@@ -2443,6 +1752,7 @@ scoped instance instFinDimRangeMulDeltaAlpha (h : SameRangeProjectors (tateProj 
   rw [LinearMap.range_comp, LinearMap.range_comp]
   infer_instance
 
+open FermatProofs.S_AlgebraicCurve_tateChainRule.ModularCurve.TateResidue (finrankTrace_comp_comm finrankTrace_congr)
 theorem finrankTrace_term_eq (h : SameRangeProjectors (tateProj u) pA')
     (fh : u.adicCompletion) {gh : u.adicCompletion} (hgh : gh ∈ u.adicCompletionIntegers) :
     finrankTrace (deltaQuotFactor h ∘ₗ alphaMap u (gh * fh))
@@ -2491,6 +1801,8 @@ section Headline
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 variable [∀ u : Place K L, u.FiniteResidue]
 
+attribute [local instance] FermatProofs.S_AlgebraicCurve_tateChainRule.ModularCurve.TateResidue.instFinDimRangeSub
+open FermatProofs.S_AlgebraicCurve_tateChainRule.ModularCurve.TateResidue (alphaMap finrankTrace_congr finrankTrace_sub)
 theorem tateResidue_projectorIndep : TateResidueProjectorIndependence K L := by
   intro u pA' h fh gh hgh _ _
 
@@ -2597,13 +1909,7 @@ section Additivity
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
 
-scoped instance instFinDimRangeNeg (φ : V →ₗ[K] V) [FiniteDimensional K (LinearMap.range φ)] :
-    FiniteDimensional K (LinearMap.range (-φ)) := by
-  have h : LinearMap.range (-φ) = LinearMap.range φ := by
-    apply le_antisymm
-    · rintro x ⟨y, rfl⟩; exact ⟨-y, by simp⟩
-    · rintro x ⟨y, rfl⟩; exact ⟨-y, by simp⟩
-  rw [h]; infer_instance
+attribute [local instance] FermatProofs.S_AlgebraicCurve_tateChainRule.ModularCurve.TateResidue.instFinDimRangeNeg
 
 scoped instance instFinDimRangeZero : FiniteDimensional K (LinearMap.range (0 : V →ₗ[K] V)) := by
   rw [LinearMap.range_zero]; infer_instance
@@ -2616,97 +1922,13 @@ theorem finrankTrace_zero : finrankTrace (0 : V →ₗ[K] V) = 0 := by
     apply LinearMap.ext; intro; apply Subtype.ext; rfl
   rw [hrest, _root_.map_zero]
 
-theorem finrankTrace_neg (φ : V →ₗ[K] V) [FiniteDimensional K (LinearMap.range φ)] :
-    finrankTrace (-φ) = -finrankTrace φ := by
-  have hsub := finrankTrace_sub (0 : V →ₗ[K] V) φ
-  rw [finrankTrace_zero, zero_sub] at hsub
-  calc finrankTrace (-φ) = finrankTrace ((0 : V →ₗ[K] V) - φ) :=
-        finrankTrace_congr (zero_sub φ).symm
-    _ = -finrankTrace φ := hsub.symm
-
-scoped instance instFinDimRangeAdd (φ ψ : V →ₗ[K] V)
-    [FiniteDimensional K (LinearMap.range φ)]
-    [FiniteDimensional K (LinearMap.range ψ)] :
-    FiniteDimensional K (LinearMap.range (φ + ψ)) := by
-  rw [show φ + ψ = φ - (-ψ) from (sub_neg_eq_add φ ψ).symm]
-  exact instFinDimRangeSub φ (-ψ)
-
-theorem finrankTrace_add (φ ψ : V →ₗ[K] V)
-    [FiniteDimensional K (LinearMap.range φ)]
-    [FiniteDimensional K (LinearMap.range ψ)] :
-    finrankTrace (φ + ψ) = finrankTrace φ + finrankTrace ψ := by
-  have h := finrankTrace_sub φ (-ψ)
-  rw [finrankTrace_neg, sub_neg_eq_add] at h
-  calc finrankTrace (φ + ψ) = finrankTrace (φ - (-ψ)) :=
-        finrankTrace_congr (sub_neg_eq_add φ ψ).symm
-    _ = finrankTrace φ + finrankTrace ψ := h.symm
+attribute [local instance] FermatProofs.S_AlgebraicCurve_tateChainRule.ModularCurve.TateResidue.instFinDimRangeAdd
 
 end Additivity
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.ModularCurve FermatProofs.TateResidueTraceCompatibility.ModularCurve.PlaceCompletionComparison FermatProofs.TateResidueTraceCompatibility.ModularCurve.TateResidue"
 
-section TateCommAddFst
-
-variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
-
-theorem tateComm_add_fst (pA φ₁ φ₂ ψ : V →ₗ[K] V) :
-    tateComm pA (φ₁ + φ₂) ψ = tateComm pA φ₁ ψ + tateComm pA φ₂ ψ := by
-  unfold tateComm
-  ext x
-  simp only [LinearMap.add_apply, LinearMap.sub_apply, LinearMap.comp_apply, map_add]
-  abel
-
-theorem tateCommRestrict_add_fst (pA φ₁ φ₂ ψ : V →ₗ[K] V) :
-    tateCommRestrict pA (φ₁ + φ₂) ψ
-      = tateCommRestrict pA φ₁ ψ + tateCommRestrict pA φ₂ ψ := by
-  apply LinearMap.ext; intro a; apply Subtype.ext
-  show (tateCommRestrict pA (φ₁ + φ₂) ψ a : V)
-    = (tateCommRestrict pA φ₁ ψ a : V) + (tateCommRestrict pA φ₂ ψ a : V)
-  rw [tateCommRestrict_apply, tateCommRestrict_apply, tateCommRestrict_apply]
-  exact congrFun (congrArg DFunLike.coe (tateComm_add_fst pA φ₁ φ₂ ψ)) (a : V)
-
-theorem tateCommTrace_add_fst (pA φ₁ φ₂ ψ : V →ₗ[K] V)
-    [FiniteDimensional K (LinearMap.range (tateCommRestrict pA φ₁ ψ))]
-    [FiniteDimensional K (LinearMap.range (tateCommRestrict pA φ₂ ψ))] :
-    haveI : FiniteDimensional K (LinearMap.range (tateCommRestrict pA (φ₁ + φ₂) ψ)) := by
-      rw [tateCommRestrict_add_fst]; exact instFinDimRangeAdd _ _
-    tateCommTrace pA (φ₁ + φ₂) ψ = tateCommTrace pA φ₁ ψ + tateCommTrace pA φ₂ ψ := by
-  have : FiniteDimensional K (LinearMap.range (tateCommRestrict pA (φ₁ + φ₂) ψ)) := by
-    rw [tateCommRestrict_add_fst]; exact instFinDimRangeAdd _ _
-  unfold tateCommTrace
-  rw [← finrankTrace_add]
-  exact finrankTrace_congr (tateCommRestrict_add_fst pA φ₁ φ₂ ψ)
-
-end TateCommAddFst
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.ModularCurve FermatProofs.TateResidueTraceCompatibility.ModularCurve.PlaceCompletionComparison FermatProofs.TateResidueTraceCompatibility.ModularCurve.TateResidue"
 
-section TateResAddFst
-
-variable {K L : Type*} [Field K] [Field L] [Algebra K L] (u : Place K L)
-
-theorem tateRes_add_fst (fh₁ fh₂ gh : u.adicCompletion)
-    [FiniteDimensional K (LinearMap.range
-      (tateCommRestrict (tateProj u) (completionMulLeft u fh₁) (completionMulLeft u gh)))]
-    [FiniteDimensional K (LinearMap.range
-      (tateCommRestrict (tateProj u) (completionMulLeft u fh₂) (completionMulLeft u gh)))] :
-    haveI : FiniteDimensional K (LinearMap.range
-        (tateCommRestrict (tateProj u) (completionMulLeft u (fh₁ + fh₂)) (completionMulLeft u gh))) := by
-      have heq : completionMulLeft u (fh₁ + fh₂) = completionMulLeft u fh₁ + completionMulLeft u fh₂ := map_add _ _ _
-      rw [heq, tateCommRestrict_add_fst]; exact instFinDimRangeAdd _ _
-    tateRes u (fh₁ + fh₂) gh = tateRes u fh₁ gh + tateRes u fh₂ gh := by
-  have heq : completionMulLeft u (fh₁ + fh₂) = completionMulLeft u fh₁ + completionMulLeft u fh₂ := map_add _ _ _
-  have : FiniteDimensional K (LinearMap.range
-      (tateCommRestrict (tateProj u) (completionMulLeft u (fh₁ + fh₂)) (completionMulLeft u gh))) := by
-    rw [heq, tateCommRestrict_add_fst]; exact instFinDimRangeAdd _ _
-  have : FiniteDimensional K (LinearMap.range
-      (tateCommRestrict (tateProj u) (completionMulLeft u fh₁ + completionMulLeft u fh₂) (completionMulLeft u gh))) := by
-    rw [tateCommRestrict_add_fst]; exact instFinDimRangeAdd _ _
-  unfold tateRes
-  have hct := tateCommTrace_add_fst (tateProj u) (completionMulLeft u fh₁) (completionMulLeft u fh₂) (completionMulLeft u gh)
-  unfold tateCommTrace at hct ⊢
-  rw [← hct]
-  exact finrankTrace_congr (by rw [heq])
-
-end TateResAddFst
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.ModularCurve FermatProofs.TateResidueTraceCompatibility.ModularCurve.PlaceCompletionComparison FermatProofs.TateResidueTraceCompatibility.ModularCurve.TateResidue"
 
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.ModularCurve FermatProofs.TateResidueTraceCompatibility.ModularCurve.PlaceCompletionComparison FermatProofs.TateResidueTraceCompatibility.ModularCurve.TateResidue"
@@ -2756,6 +1978,7 @@ def tateCommDual (pA φ ψ : V →ₗ[K] V) : V →ₗ[K] V :=
 theorem tateCommDual_apply (pA φ ψ : V →ₗ[K] V) (x : V) :
     tateCommDual pA φ ψ x = φ (pA (ψ (pA x))) - ψ (pA (φ (pA x))) := rfl
 
+open FermatProofs.S_AlgebraicCurve_tateChainRule.ModularCurve.TateResidue (finrankTrace_comp_comm finrankTrace_congr)
 theorem tateCommTrace_eq_finrankTrace_tateCommDual {pA φ ψ : V →ₗ[K] V}
     [hR : FiniteDimensional K (LinearMap.range (tateCommRestrict pA φ ψ))]
     [hD : FiniteDimensional K (LinearMap.range (tateCommDual pA φ ψ))] :
@@ -2797,6 +2020,8 @@ section FinsetAdditivity
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
 
+attribute [local instance] FermatProofs.S_AlgebraicCurve_tateChainRule.ModularCurve.TateResidue.instFinDimRangeAdd
+open FermatProofs.S_AlgebraicCurve_tateChainRule.ModularCurve.TateResidue (instFinDimRangeAdd)
 scoped instance instFinDimRangeSum {ι : Type*} (s : Finset ι) (f : ι → V →ₗ[K] V)
     [∀ i, FiniteDimensional K (LinearMap.range (f i))] :
     FiniteDimensional K (LinearMap.range (∑ i ∈ s, f i)) := by
@@ -2805,6 +2030,7 @@ scoped instance instFinDimRangeSum {ι : Type*} (s : Finset ι) (f : ι → V �
   | empty => rw [Finset.sum_empty]; exact instFinDimRangeZero
   | insert a s ha ih => rw [Finset.sum_insert ha]; exact instFinDimRangeAdd _ _
 
+open FermatProofs.S_AlgebraicCurve_tateChainRule.ModularCurve.TateResidue (finrankTrace_add finrankTrace_congr)
 theorem finrankTrace_sum {ι : Type*} (s : Finset ι) (f : ι → V →ₗ[K] V)
     [∀ i, FiniteDimensional K (LinearMap.range (f i))] :
     finrankTrace (∑ i ∈ s, f i) = ∑ i ∈ s, finrankTrace (f i) := by
@@ -2849,6 +2075,7 @@ section AmbientFinite
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] (u : Place K L)
 variable [u.FiniteResidue]
 
+open FermatProofs.S_AlgebraicCurve_tateChainRule.ModularCurve.TateResidue (alphaMap finiteDimensional_range_alphaMap tateProj_mem_integers tateProj_of_mem)
 theorem finiteDimensional_range_tateCommDual_tateProj
     (fh : u.adicCompletion) {gh : u.adicCompletion} (hgh : gh ∈ u.adicCompletionIntegers) :
     FiniteDimensional K
@@ -2885,6 +2112,8 @@ section TateResSum
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] (u : Place K L)
 
+attribute [local instance] FermatProofs.S_AlgebraicCurve_tateChainRule.ModularCurve.TateResidue.instFinDimRangeAdd
+open FermatProofs.S_AlgebraicCurve_tateChainRule.ModularCurve.TateResidue (finrankTrace_congr tateRes_add_fst)
 theorem tateRes_sum_fst {ι : Type*} (s : Finset ι) (f : ι → u.adicCompletion)
     (gh : u.adicCompletion) (hfin : TateCommutatorFinite K L) :
     haveI := fun i => hfin u (f i) gh
@@ -3047,6 +2276,7 @@ def prodTateProj (ι : Type*) :
 theorem prodTateProj_apply {ι : Type*} (x : ι → v.adicCompletion) (i : ι) :
     prodTateProj v ι x i = tateProj v (x i) := rfl
 
+open FermatProofs.S_AlgebraicCurve_tateChainRule.ModularCurve.TateResidue (tateProj_idem)
 theorem prodTateProj_idem {ι : Type*} (x : ι → v.adicCompletion) :
     prodTateProj v ι (prodTateProj v ι x) = prodTateProj v ι x :=
   funext fun i => congrFun (congrArg DFunLike.coe (tateProj_idem v)) (x i)
@@ -3111,6 +2341,7 @@ section BlockTrace
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
 variable {n : ℕ}
 
+open FermatProofs.S_AlgebraicCurve_tateChainRule.ModularCurve.TateResidue (finrankTrace_comp_comm finrankTrace_congr)
 theorem finrankTrace_blockSum (T : Fin n → Fin n → (V →ₗ[K] V))
     [hT : ∀ i j, FiniteDimensional K (LinearMap.range (T i j))] :
     haveI : ∀ (i j : Fin n), FiniteDimensional K (LinearMap.range
@@ -3242,6 +2473,7 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 variable {E : Type*} [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
 variable [Algebra.IsIntegral E F]
 
+attribute [local instance] FermatProofs.S_AlgebraicCurve_tateChainRule.instAlgebraSubtypeMemValuationSubring_fLT
 theorem free_adicCompletionIntegers (w : Place K F) [FiniteDimensional E F]
     [Algebra.IsSeparable (w.restrict E).adicCompletion w.adicCompletion] :
     Module.Free (w.restrict E).adicCompletionIntegers w.adicCompletionIntegers := by
@@ -3310,6 +2542,7 @@ theorem integralProdProj_idem (y : w.adicCompletion) :
     LinearEquiv.symm_apply_apply]
   rw [prodTateProj_idem]
 
+open FermatProofs.S_AlgebraicCurve_tateChainRule.ModularCurve.TateResidue (mem_adicIntegersKSubmod_iff tateProj_mem_integers tateProj_of_mem)
 theorem range_integralProdProj :
     LinearMap.range (integralProdProj w D) = adicIntegersKSubmod w := by
   apply le_antisymm
@@ -3343,6 +2576,7 @@ theorem range_integralProdProj :
       rw [prodTateProj_apply, integralBasisEquivFunK_apply, Module.Basis.equivFun_apply]
       exact tateProj_of_mem (w.restrict E) (hrepr i)
 
+open FermatProofs.S_AlgebraicCurve_tateChainRule.ModularCurve.TateResidue (range_tateProj tateProj_idem)
 theorem sameRangeProjectors_integralProdProj :
     SameRangeProjectors (tateProj w) (integralProdProj w D) where
   projector_idem x := congrFun (congrArg DFunLike.coe (tateProj_idem w)) x
@@ -3399,6 +2633,7 @@ theorem integralBasisEquivFunK_conj_lmulK_scalar (w : Place K F) [FiniteDimensio
   rw [halg, ← Algebra.smul_def, map_smul, LinearEquiv.apply_symm_apply,
     Pi.smul_apply, smul_eq_mul]
 
+open FermatProofs.S_AlgebraicCurve_tateChainRule.ModularCurve.TateResidue (finrankTrace_congr)
 theorem tateTraceCompatibleBlockSum_of_integralBasis
     [∀ w : Place K F, w.FiniteResidue] [∀ v : Place K E, v.FiniteResidue]
     (hfinF : TateCommutatorFinite K F) (hfinE : TateCommutatorFinite K E)
@@ -3594,6 +2829,7 @@ variable (w : Place K F) [FiniteDimensional E F]
 variable [Algebra.IsSeparable (w.restrict E).adicCompletion w.adicCompletion]
 variable [Module.IsTorsionFree (w.restrict E).adicCompletionIntegers w.adicCompletion]
 
+attribute [local instance] FermatProofs.S_AlgebraicCurve_tateChainRule.instAlgebraSubtypeMemValuationSubring_fLT
 scoped instance instIsLocalizationAlgebraMapSubmonoid :
     haveI : Algebra.IsAlgebraic (w.restrict E).adicCompletion w.adicCompletion :=
       Algebra.IsAlgebraic.of_finite _ _
@@ -3971,6 +3207,7 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 variable {E : Type*} [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
 variable [Algebra.IsIntegral E F]
 
+attribute [local instance] FermatProofs.S_AlgebraicCurve_tateChainRule.instAlgebraSubtypeMemValuationSubring_fLT
 theorem isTorsionFree_integersCompletion (w : Place K F) :
     Module.IsTorsionFree (w.restrict E).adicCompletionIntegers w.adicCompletion :=
   .trans_faithfulSMul (w.restrict E).adicCompletionIntegers (w.restrict E).adicCompletion
@@ -3992,7 +3229,7 @@ theorem tateIntegralBasisCompatible_of_isSeparable [Algebra.IsSeparable E F] :
   have := isTorsionFree_integersCompletion (K := K) (E := E) w
   exact ⟨integralBasisDataOf w⟩
 
-theorem tateResidueTraceCompatible_of_isSeparable_global [Algebra.IsSeparable E F]
+theorem _root_.AlgebraicCurve.tateResidueTraceCompatible_of_isSeparable [Algebra.IsSeparable E F]
     [HasCanonicalLocalResidueKStar K F] [HasCanonicalLocalResidueKStar K E]
     [∀ w : Place K F, w.FiniteResidue] [∀ v : Place K E, v.FiniteResidue]
     (hfinF : TateCommutatorFinite K F) (hfinE : TateCommutatorFinite K E) :
@@ -4016,20 +3253,6 @@ p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve Fermat
 end
 p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.ModularCurve FermatProofs.TateResidueTraceCompatibility.ModularCurve.PlaceCompletionComparison FermatProofs.TateResidueTraceCompatibility.ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.ModularCurve.FiberCompletionSemilocal"
 
-theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] {E : Type*} [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F] [Algebra.IsIntegral E F] [Algebra.IsSeparable E F] [AlgebraicCurve.HasCanonicalLocalResidueKStar K F] [AlgebraicCurve.HasCanonicalLocalResidueKStar K E] [∀ w : AlgebraicCurve.Place K F, w.FiniteResidue] [∀ v : AlgebraicCurve.Place K E, v.FiniteResidue] (hfinF : ModularCurve.TateResidue.TateCommutatorFinite K F) (hfinE : ModularCurve.TateResidue.TateCommutatorFinite K E) : ModularCurve.TateResidue.TateResidueTraceCompatible K F E hfinF hfinE :=
-  ModularCurve.TateResidue.tateResidueTraceCompatible_of_isSeparable_global hfinF hfinE
 end TateResidueTraceCompatibility
 end FermatProofs
-end
-section
-
-theorem AlgebraicCurve.tateResidueTraceCompatible_of_isSeparable
-    {K F : Type*} [Field K] [Field F] [Algebra K F]
-    {E : Type*} [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-    [Algebra.IsIntegral E F] [Algebra.IsSeparable E F]
-    [AlgebraicCurve.HasCanonicalLocalResidueKStar K F] [AlgebraicCurve.HasCanonicalLocalResidueKStar K E]
-    [∀ w : AlgebraicCurve.Place K F, w.FiniteResidue] [∀ v : AlgebraicCurve.Place K E, v.FiniteResidue]
-    (hfinF : ModularCurve.TateResidue.TateCommutatorFinite K F)
-    (hfinE : ModularCurve.TateResidue.TateCommutatorFinite K E) :
-    ModularCurve.TateResidue.TateResidueTraceCompatible K F E hfinF hfinE := by p2m_exact_reverting @_root_.FermatProofs.TateResidueTraceCompatibility.solution
 end

@@ -13,14 +13,14 @@ section GeneralRegrouping
 variable {K : Type*} [NontriviallyNormedField K] [CompleteSpace K]
 variable {h : ℕ → K} {C : ℝ} {r : K}
 
-private def pairTerm (h : ℕ → K) (r : K) (c : ℕ+ × ℕ+) : K :=
+def pairTerm (h : ℕ → K) (r : K) (c : ℕ+ × ℕ+) : K :=
   h (c.2 : ℕ) * r ^ ((c.1 : ℕ) * (c.2 : ℕ))
 
-private def sigmaTerm' (h : ℕ → K) (r : K)
+def sigmaTerm' (h : ℕ → K) (r : K)
     (x : (n : ℕ+) × {p // p ∈ (n : ℕ).divisorsAntidiagonal}) : K :=
   h x.2.1.2 * r ^ (x.2.1.1 * x.2.1.2)
 
-private theorem norm_le_of_le_geometric (hC1 : 1 ≤ C)
+theorem norm_le_of_le_geometric (hC1 : 1 ≤ C)
     (hh : ∀ m : ℕ, 0 < m → ‖h m‖ ≤ C ^ m)
     {n : ℕ} {p : ℕ × ℕ} (hp : p ∈ n.divisorsAntidiagonal) :
     ‖h p.2 * r ^ (p.1 * p.2)‖ ≤ C ^ n * ‖r‖ ^ n := by
@@ -34,7 +34,7 @@ private theorem norm_le_of_le_geometric (hC1 : 1 ≤ C)
   exact mul_le_mul ((hh p.2 hyp467).trans (pow_le_pow_right₀ hC1 hp2le)) le_rfl
     (pow_nonneg (norm_nonneg r) n) (pow_nonneg hC0 n)
 
-private theorem summable_sigmaTerm' (hC1 : 1 ≤ C)
+theorem summable_sigmaTerm' (hC1 : 1 ≤ C)
     (hh : ∀ m : ℕ, 0 < m → ‖h m‖ ≤ C ^ m) (hrC : ‖r‖ * C < 1) :
     Summable (sigmaTerm' h r) := by
   have hC0 : (0 : ℝ) ≤ C := zero_le_one.trans hC1
@@ -69,7 +69,7 @@ private theorem summable_sigmaTerm' (hC1 : 1 ≤ C)
         exact_mod_cast Nat.card_divisors_le_self (n : ℕ)
     _ = ((n : ℕ) : ℝ) * (C * ‖r‖) ^ (n : ℕ) := by rw [mul_pow]
 
-private theorem tsum_pairTerm_eq_tsum_divisors (hC1 : 1 ≤ C)
+theorem tsum_pairTerm_eq_tsum_divisors (hC1 : 1 ≤ C)
     (hh : ∀ m : ℕ, 0 < m → ‖h m‖ ≤ C ^ m) (hrC : ‖r‖ * C < 1) :
     ∑' c : ℕ+ × ℕ+, pairTerm h r c
       = ∑' n : ℕ+, (∑ d ∈ (n : ℕ).divisors, h d) * r ^ (n : ℕ) := by
@@ -97,7 +97,7 @@ private theorem tsum_pairTerm_eq_tsum_divisors (hC1 : 1 ≤ C)
     _ = (∑ d ∈ ((n : ℕ)).divisors, h d) * r ^ (n : ℕ) := by
         rw [Nat.sum_divisorsAntidiagonal' (f := fun _ d => h d)]
 
-private def succEquivPNat : ℕ ≃ ℕ+ where
+def succEquivPNat : ℕ ≃ ℕ+ where
   toFun n := n.succPNat
   invFun n := n.natPred
   left_inv n := Nat.natPred_succPNat n

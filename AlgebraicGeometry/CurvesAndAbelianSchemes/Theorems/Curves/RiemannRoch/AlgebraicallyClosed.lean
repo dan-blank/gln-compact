@@ -45,7 +45,7 @@ theorem solution
     [Nontrivial Ω[(RatFunc K)⁄K]] [∀ v : AlgebraicCurve.Place K (RatFunc K), v.DCoordGenerates]
     [FiniteDimensional (RatFunc K) F] [AlgebraicCurve.HasSeparableResidue K F] :
     AlgebraicCurve.FunctionFieldRiemannRoch K F :=
-  AlgebraicCurve.functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed
+  FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.solution
     (hRTK := AlgebraicCurve.residueTheoremK_of_isAlgClosed)
 end S_AlgebraicCurve_functionFieldRiemannRoch_of_isAlgClosed
 end FermatProofs

@@ -22,7 +22,7 @@ p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory A
 noncomputable section
 
 namespace AlgebraicGeometry
-p2m_export "AlgebraicGeometry" "SmoothOfRelativeDimension IsProper GeometricallyIntegral.geometrically_isIntegral GeometricallyIntegral Spec IsIntegral Scheme geometrically Scheme.TwoAffineOpenCover SmoothProperCurve.exists_genus_forall_geometricFibre_riemannRoch_imp_eq_of_twoAffineOpenCover Scheme.TwoAffineOpenCover.finrank_H1_sectionsOf_unit_eq_and_finrank_H0_eq_one"
+p2m_export "AlgebraicGeometry" "SmoothOfRelativeDimension IsProper GeometricallyIntegral.geometrically_isIntegral GeometricallyIntegral Spec IsIntegral Scheme geometrically Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.finrank_H1_sectionsOf_unit_eq_and_finrank_H0_eq_one"
 namespace RelPicard
 p2m_export "AlgebraicGeometry.RelPicard" "toProdSpec toProdSpec_fst fst_toProdSpec"
 namespace H0UnitAux
@@ -38,7 +38,7 @@ theorem finrank_H0_unit_fibre_eq_one'
   have : IsIntegral (pullback c s) :=
     GeometricallyIntegral.geometrically_isIntegral _ _ _ (.of_hasPullback c s)
 
-  obtain ⟨G, hG⟩ := SmoothProperCurve.exists_genus_forall_geometricFibre_riemannRoch_imp_eq_of_twoAffineOpenCover
+  obtain ⟨G, hG⟩ := FermatProofs.S_AlgebraicGeometry_SmoothProperCurve_exists_genus_forall_geometricFibre_riemannRoch_imp_eq_of_twoAffineOpenCover.solution
     k (pullback.snd c s) 𝒱
 
   exact (Scheme.TwoAffineOpenCover.finrank_H1_sectionsOf_unit_eq_and_finrank_H0_eq_one

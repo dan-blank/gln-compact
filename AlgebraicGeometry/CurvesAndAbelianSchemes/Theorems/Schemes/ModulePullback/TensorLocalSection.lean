@@ -31,7 +31,7 @@ p2m_export "AlgebraicGeometry.Scheme.Modules.PullbackTensorSections" "adj"
 
 abbrev ι (Z : Scheme.{u}) := SheafOfModules.toPMod Z.sheaf.obj Z.ringCatSheaf.property
 
-private abbrev _root_.AlgebraicGeometry.Scheme.Modules.PullbackTensorSections.pf := PresheafOfModules.PullbackMonoidal.pf (TopologicalSpace.Opens.map f.base)
+abbrev _root_.AlgebraicGeometry.Scheme.Modules.PullbackTensorSections.pf := PresheafOfModules.PullbackMonoidal.pf (TopologicalSpace.Opens.map f.base)
   (R := X.sheaf.obj) (S := Y.sheaf.obj) f.c
 p2m_export "AlgebraicGeometry.Scheme.Modules.PullbackTensorSections" "pf"
 

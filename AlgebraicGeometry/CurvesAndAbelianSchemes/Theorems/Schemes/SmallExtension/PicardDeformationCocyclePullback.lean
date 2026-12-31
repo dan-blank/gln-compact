@@ -1,6 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.UnitIsoConjugateGlobalOne
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmallExtension.FibreReadingOperations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechTrivialisation.TransitionCocycle
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.ConjugateTrivialization
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModuleTensor.UnitAutomorphismSectionMultiplicative
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_exists_refinement_transition_eq
 
@@ -20,39 +22,6 @@ p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeo
 
 variable {Y : Scheme.{u}}
 
-noncomputable def unitEndApp (W : Y.Opens)
-    (e : SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf ≅ SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf)
-    (x : (W : Scheme.{u}).presheaf.obj (op ⊤)) : (W : Scheme.{u}).presheaf.obj (op ⊤) :=
-  (e.hom.val.app (op ⊤)).hom x
-
-theorem unitAutSection_eq (W : Y.Opens)
-    (e : SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf ≅ SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf) :
-    unitAutSection W e = W.topIso.hom.hom (unitEndApp W e 1) := rfl
-
-theorem unitEndApp_mul (W : Y.Opens)
-    (e : SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf ≅ SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf)
-    (x y : (W : Scheme.{u}).presheaf.obj (op ⊤)) : unitEndApp W e (x * y) = x * unitEndApp W e y :=
-  ((e.hom.val.app (op ⊤)).hom).map_smul (show ((W : Scheme.{u}).ringCatSheaf.val.obj (op ⊤)) from x) y
-
-theorem unitEndApp_trans (W : Y.Opens)
-    (e e' : SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf ≅ SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf)
-    (x : (W : Scheme.{u}).presheaf.obj (op ⊤)) : unitEndApp W (e ≪≫ e') x = unitEndApp W e' (unitEndApp W e x) := by
-  simp only [unitEndApp, Iso.trans_hom, SheafOfModules.comp_val, PresheafOfModules.comp_app]
-  rfl
-
-theorem unitEndApp_refl (W : Y.Opens) (x : (W : Scheme.{u}).presheaf.obj (op ⊤)) : unitEndApp W (Iso.refl _) x = x := by
-  simp only [unitEndApp, Iso.refl_hom, SheafOfModules.id_val, PresheafOfModules.id_app]
-  rfl
-
-theorem unitAutSection_trans (W : Y.Opens)
-    (e e' : SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf ≅ SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf) :
-    unitAutSection W (e ≪≫ e') = unitAutSection W e * unitAutSection W e' := by
-  rw [unitAutSection_eq, unitAutSection_eq, unitAutSection_eq, ← map_mul, unitEndApp_trans, ← unitEndApp_mul, mul_one]
-
-theorem unitAutSection_refl (W : Y.Opens) :
-    unitAutSection W (Iso.refl _) = 1 := by
-  rw [unitAutSection_eq, unitEndApp_refl, map_one]
-
 end AlgebraicGeometry.Scheme.Modules
 
 namespace UnitAutSectionTransition
@@ -66,45 +35,6 @@ variable {T' T A' : Scheme.{u}}
 lemma pullbackCongr_hom_app_eq {q q' : T ⟶ A'} (H : q = q') (N : A'.Modules) :
     (pullbackCongr H).hom.app N = eqToHom (by rw [H]) := by
   subst H; simp [pullbackCongr]
-
-lemma pullbackCongr_inv_app_eq {q q' : T ⟶ A'} (H : q = q') (N : A'.Modules) :
-    (pullbackCongr H).inv.app N = eqToHom (by rw [H]) := by
-  subst H; simp [pullbackCongr]
-
-lemma assoc_app {W : Scheme.{u}} (f : T' ⟶ T) (g : T ⟶ W) (h : W ⟶ A') (N : A'.Modules) :
-    (Scheme.Modules.pullback f).map ((pullbackComp g h).inv.app N) ≫
-      (pullbackComp f g).hom.app ((Scheme.Modules.pullback h).obj N) ≫ (pullbackComp (f ≫ g) h).hom.app N =
-    (pullbackComp f (g ≫ h)).hom.app N ≫ eqToHom (by rw [Category.assoc]) := by
-  have := NatTrans.congr_app (pseudofunctor_associativity f g h) N
-  simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app, Functor.associator_hom_app,
-    eqToHom_app] at this
-  erw [Category.id_comp] at this
-  exact (Iso.inv_comp_eq ((pullbackComp f (g ≫ h)).app N)).1 this
-
-lemma assoc_app'' {W : Scheme.{u}} (f : T' ⟶ T) (g : T ⟶ W) (h : W ⟶ A') (N : A'.Modules) :
-    (Scheme.Modules.pullback f).map ((pullbackComp g h).inv.app N) =
-      (pullbackComp f (g ≫ h)).hom.app N ≫ eqToHom (by rw [Category.assoc]) ≫ (pullbackComp (f ≫ g) h).inv.app N ≫
-        (pullbackComp f g).inv.app ((Scheme.Modules.pullback h).obj N) := by
-  have h1 := assoc_app f g h N
-  let α : (Scheme.Modules.pullback f).obj ((Scheme.Modules.pullback g).obj ((Scheme.Modules.pullback h).obj N)) ≅
-      (Scheme.Modules.pullback f).obj ((Scheme.Modules.pullback (g ≫ h)).obj N) :=
-    (Scheme.Modules.pullback f).mapIso ((pullbackComp g h).app N)
-  let β : (Scheme.Modules.pullback f).obj ((Scheme.Modules.pullback g).obj ((Scheme.Modules.pullback h).obj N)) ≅
-      (Scheme.Modules.pullback (f ≫ g)).obj ((Scheme.Modules.pullback h).obj N) :=
-    (pullbackComp f g).app ((Scheme.Modules.pullback h).obj N)
-  let γ : (Scheme.Modules.pullback (f ≫ g)).obj ((Scheme.Modules.pullback h).obj N) ≅
-      (Scheme.Modules.pullback ((f ≫ g) ≫ h)).obj N := (pullbackComp (f ≫ g) h).app N
-  let δ : (Scheme.Modules.pullback f).obj ((Scheme.Modules.pullback (g ≫ h)).obj N) ≅
-      (Scheme.Modules.pullback (f ≫ g ≫ h)).obj N := (pullbackComp f (g ≫ h)).app N
-  let η : (Scheme.Modules.pullback (f ≫ g ≫ h)).obj N ≅ (Scheme.Modules.pullback ((f ≫ g) ≫ h)).obj N :=
-    eqToIso (by rw [Category.assoc])
-  have h2 : α.symm ≪≫ β ≪≫ γ = δ ≪≫ η := Iso.ext h1
-  have h3 : α.symm = δ ≪≫ η ≪≫ γ.symm ≪≫ β.symm := by
-    calc α.symm = (α.symm ≪≫ β ≪≫ γ) ≪≫ (γ.symm ≪≫ β.symm) := by simp
-      _ = (δ ≪≫ η) ≪≫ (γ.symm ≪≫ β.symm) := by rw [h2]
-      _ = δ ≪≫ η ≪≫ γ.symm ≪≫ β.symm := by simp
-  have h4 := congrArg Iso.hom h3
-  simpa [α, β, γ, δ, η, eqToIso] using h4
 
 lemma congr_nat {f f' : T' ⟶ T} (H : f = f') {M N : T.Modules} (φ : M ⟶ N) :
     (pullbackCongr H).hom.app M ≫ (Scheme.Modules.pullback f').map φ =
@@ -144,19 +74,12 @@ end conj
 
 variable {Y : Scheme.{u}}
 
-noncomputable def unitIsoSection (W : Y.Opens)
-    (E : @Iso ((W : Scheme.{u}).Modules) _ (SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf)
-      (SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf)) : Γ(Y, W) :=
-  unitAutSection W E
-
 section UnitAutSectionModules
 variable (W : Y.Opens)
   (E E' : @Iso ((W : Scheme.{u}).Modules) _ (SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf)
     (SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf))
 
-theorem unitIsoSection_trans : unitIsoSection W (E ≪≫ E') = unitIsoSection W E * unitIsoSection W E' := unitAutSection_trans W E E'
-
-theorem unitIsoSection_eq : unitIsoSection W E = W.topIso.hom.hom (unitEndApp W E 1) := rfl
+theorem unitIsoSection_eq : FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.unitIsoSection W E = W.topIso.hom.hom (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_unitAutSection_trans_and_unitAutSection_refl.AlgebraicGeometry.Scheme.Modules.unitEndApp W E 1) := rfl
 
 end UnitAutSectionModules
 
@@ -168,14 +91,14 @@ lemma presheaf_comp_apply_eq {U V V' W : Y.Opens} (f : V ⟶ U) (g : W ⟶ V) (f
 theorem unitAutSection_conj {W W' : Y.Opens} (h' : W' ≤ W)
     (E : @Iso ((W : Scheme.{u}).Modules) _ (SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf)
       (SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf)) :
-    unitIsoSection W' ((pullbackUnitIso (Y.homOfLE h')).symm ≪≫
+    FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.unitIsoSection W' ((pullbackUnitIso (Y.homOfLE h')).symm ≪≫
         (Scheme.Modules.pullback (Y.homOfLE h')).mapIso E ≪≫ pullbackUnitIso (Y.homOfLE h')) =
-      (Y.presheaf.map (homOfLE h').op).hom (unitIsoSection W E) := by
+      (Y.presheaf.map (homOfLE h').op).hom (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.unitIsoSection W E) := by
 
-  have step : unitEndApp W' (show @Iso ((W' : Scheme.{u}).Modules) _ _ _ from
+  have step : FermatProofs.S_AlgebraicGeometry_Scheme_Modules_unitAutSection_trans_and_unitAutSection_refl.AlgebraicGeometry.Scheme.Modules.unitEndApp W' (show @Iso ((W' : Scheme.{u}).Modules) _ _ _ from
       (pullbackUnitIso (Y.homOfLE h')).symm ≪≫
       (Scheme.Modules.pullback (Y.homOfLE h')).mapIso E ≪≫ pullbackUnitIso (Y.homOfLE h')) 1 =
-      ((Y.homOfLE h').appTop).hom (unitEndApp W E 1) := by
+      ((Y.homOfLE h').appTop).hom (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_unitAutSection_trans_and_unitAutSection_refl.AlgebraicGeometry.Scheme.Modules.unitEndApp W E 1) := by
     change ((pullbackUnitIso (Y.homOfLE h')).inv ≫ (Scheme.Modules.pullback (Y.homOfLE h')).map E.hom ≫
         (pullbackUnitIso (Y.homOfLE h')).hom).app ((Y.homOfLE h') ⁻¹ᵁ ⊤) (toU ((Y.homOfLE h') ⁻¹ᵁ ⊤) 1) =
       toU ((Y.homOfLE h') ⁻¹ᵁ ⊤) (((Y.homOfLE h').app ⊤).hom (Scheme.Modules.Hom.app E.hom ⊤ (toU ⊤ 1)))
@@ -191,39 +114,6 @@ end UnitAutSectionTransition
 
 namespace UnitAutSectionTransition
 p2m_open "AlgebraicGeometry.Scheme.Modules FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_exists_refinement_transition_eq.AlgebraicGeometry.Scheme.Modules"
-
-section G
-variable {Y V B : Scheme.{u}} (𝓜 : Y.Modules)
-
-noncomputable def genRestrict (ι : V ⟶ Y) (j : B ⟶ Y) (k : B ⟶ V) (e : k ≫ ι = j)
-    (τ : (Scheme.Modules.pullback ι).obj 𝓜 ≅ SheafOfModules.unit V.ringCatSheaf) :
-    (Scheme.Modules.pullback j).obj 𝓜 ≅ SheafOfModules.unit B.ringCatSheaf :=
-  ((pullbackCongr e).app 𝓜).symm ≪≫ ((pullbackComp k ι).app 𝓜).symm ≪≫
-    (Scheme.Modules.pullback k).mapIso τ ≪≫ pullbackUnitIso k
-
-theorem genRestrict_comp (ι : V ⟶ Y) (j : B ⟶ Y) (k : B ⟶ V) (e : k ≫ ι = j)
-    (τ : (Scheme.Modules.pullback ι).obj 𝓜 ≅ SheafOfModules.unit V.ringCatSheaf)
-    {B' : Scheme.{u}} (q : B' ⟶ B) (j' : B' ⟶ Y) (e' : q ≫ j = j') (k' : B' ⟶ V) (Hk : q ≫ k = k')
-    (e'' : k' ≫ ι = j') :
-    genRestrict 𝓜 ι j' k' e'' τ =
-      ((pullbackComp q j).app 𝓜 ≪≫ (pullbackCongr e').app 𝓜).symm ≪≫
-        (Scheme.Modules.pullback q).mapIso (genRestrict 𝓜 ι j k e τ) ≪≫ pullbackUnitIso q := by
-  subst e e' Hk
-  have natinv := (pullbackComp q k).inv.naturality τ.hom
-  simp only [Functor.comp_map] at natinv
-  have u := Scheme.Modules.pullbackComp_hom_app_comp_pullbackUnitIso_hom q k
-  apply Iso.ext
-  simp only [genRestrict, Iso.trans_hom, Iso.symm_hom, Iso.trans_inv, Iso.app_inv, Functor.mapIso_hom,
-    Functor.map_comp, pullbackCongr_inv_app_eq, eqToHom_refl, Category.id_comp]
-  simp only [Functor.comp_obj, Category.assoc]
-  erw [assoc_app'' q k ι 𝓜]
-  simp only [Functor.comp_obj, Category.assoc]
-  erw [← reassoc_of% natinv]
-  erw [← u]
-  erw [Iso.inv_hom_id_app_assoc]
-  erw [Iso.inv_hom_id_app_assoc]
-
-end G
 
 end UnitAutSectionTransition
 
@@ -250,9 +140,6 @@ variable {Y : Scheme.{u}}
 
 variable {𝒱 : Y.OrderedAffineCover} {𝓜 : Y.Modules} (τ : CechTrivialisation 𝒱 𝓜)
 
-theorem restrict_eq_genRestrict {a : 𝒱.ι} {W : Y.Opens} (h : W ≤ 𝒱.U a) :
-    τ.restrict h = genRestrict 𝓜 (𝒱.U a).ι W.ι (Y.homOfLE h) (Y.homOfLE_ι h) (τ a) := rfl
-
 noncomputable def κiso (𝓜 : Y.Modules) {W W' : Y.Opens} (h' : W' ≤ W) :
     (Scheme.Modules.pullback (Y.homOfLE h')).obj ((Scheme.Modules.pullback W.ι).obj 𝓜) ≅
       (Scheme.Modules.pullback W'.ι).obj 𝓜 :=
@@ -262,29 +149,23 @@ theorem restrict_trans {a : 𝒱.ι} {W W' : Y.Opens} (h : W ≤ 𝒱.U a) (h' :
     τ.restrict (h'.trans h) =
       (κiso 𝓜 h').symm ≪≫
         (Scheme.Modules.pullback (Y.homOfLE h')).mapIso (τ.restrict h) ≪≫ pullbackUnitIso (Y.homOfLE h') := by
-  rw [restrict_eq_genRestrict, restrict_eq_genRestrict]
-  exact genRestrict_comp 𝓜 (𝒱.U a).ι W.ι (Y.homOfLE h) (Y.homOfLE_ι h) (τ a) (Y.homOfLE h') W'.ι
+  rw [FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.restrict_eq_genRestrict, FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.restrict_eq_genRestrict]
+  exact FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.genRestrict_comp 𝓜 (𝒱.U a).ι W.ι (Y.homOfLE h) (Y.homOfLE_ι h) (τ a) (Y.homOfLE h') W'.ι
     (Y.homOfLE_ι h') (Y.homOfLE (h'.trans h)) (Scheme.homOfLE_homOfLE Y h' h) (Y.homOfLE_ι (h'.trans h))
 
-noncomputable def θ (W : Y.Opens) (a b : 𝒱.ι) (ha : W ≤ 𝒱.U a) (hb : W ≤ 𝒱.U b) : Γ(Y, W) :=
-  unitIsoSection W ((τ.restrict ha).symm ≪≫ τ.restrict hb)
-
-theorem transition_eq_θ (s : 𝒱.Idx 1) :
-    τ.transition s = θ τ (𝒱.inter s) (s.1 0) (s.1 1) (𝒱.inter_le s 0) (𝒱.inter_le s 1) := rfl
-
 theorem θ_res {W W' : Y.Opens} (h' : W' ≤ W) (a b : 𝒱.ι) (ha : W ≤ 𝒱.U a) (hb : W ≤ 𝒱.U b) :
-    (Y.presheaf.map (homOfLE h').op).hom (θ τ W a b ha hb) = θ τ W' a b (h'.trans ha) (h'.trans hb) := by
-  rw [θ, θ, restrict_trans τ ha h', restrict_trans τ hb h', conj_symm_trans_conj, unitAutSection_conj]
+    (Y.presheaf.map (homOfLE h').op).hom (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.θ τ W a b ha hb) = FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.θ τ W' a b (h'.trans ha) (h'.trans hb) := by
+  rw [FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.θ, FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.θ, restrict_trans τ ha h', restrict_trans τ hb h', conj_symm_trans_conj, unitAutSection_conj]
 
 theorem θ_mul (W : Y.Opens) (a b c : 𝒱.ι) (ha : W ≤ 𝒱.U a) (hb hb' : W ≤ 𝒱.U b) (hc : W ≤ 𝒱.U c) :
-    θ τ W a b ha hb * θ τ W b c hb' hc = θ τ W a c ha hc := by
-  rw [θ, θ, θ, show τ.restrict hb' = τ.restrict hb from rfl, ← unitIsoSection_trans, symm_trans_trans_symm_trans]
+    FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.θ τ W a b ha hb * FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.θ τ W b c hb' hc = FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.θ τ W a c ha hc := by
+  rw [FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.θ, FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.θ, FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.θ, show τ.restrict hb' = τ.restrict hb from rfl, ← FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.unitIsoSection_trans, symm_trans_trans_symm_trans]
 
 theorem cocycle (r : 𝒱.Idx 2) :
     (Y.presheaf.map (homOfLE (𝒱.inter_le_inter_face r 2)).op).hom (τ.transition (𝒱.face r 2)) *
         (Y.presheaf.map (homOfLE (𝒱.inter_le_inter_face r 0)).op).hom (τ.transition (𝒱.face r 0)) =
       (Y.presheaf.map (homOfLE (𝒱.inter_le_inter_face r 1)).op).hom (τ.transition (𝒱.face r 1)) := by
-  rw [transition_eq_θ, transition_eq_θ, transition_eq_θ, θ_res, θ_res, θ_res]
+  rw [FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.transition_eq_θ, FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.transition_eq_θ, FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.transition_eq_θ, θ_res, θ_res, θ_res]
   exact θ_mul τ (𝒱.inter r) (r.1 0) (r.1 1) (r.1 2) _ _ _ _
 
 end UnitAutSectionTransition
@@ -301,14 +182,14 @@ theorem genRestrict_precomp {V V' B : Scheme.{u}} (ι : V ⟶ Y) (ι' : V' ⟶ Y
     (e₁ : k₁ ≫ ι = ι' ≫ h)
     (τc : (Scheme.Modules.pullback ι).obj 𝓜 ≅ SheafOfModules.unit V.ringCatSheaf)
     (j : B ⟶ Y') (k₂ : B ⟶ V') (e₂ : k₂ ≫ ι' = j) (e₃ : (k₂ ≫ k₁) ≫ ι = j ≫ h) :
-    genRestrict ((Scheme.Modules.pullback h).obj 𝓜) ι' j k₂ e₂
-        ((pullbackComp ι' h).app 𝓜 ≪≫ genRestrict 𝓜 ι (ι' ≫ h) k₁ e₁ τc) =
-      (pullbackComp j h).app 𝓜 ≪≫ genRestrict 𝓜 ι (j ≫ h) (k₂ ≫ k₁) e₃ τc := by
+    FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.genRestrict ((Scheme.Modules.pullback h).obj 𝓜) ι' j k₂ e₂
+        ((pullbackComp ι' h).app 𝓜 ≪≫ FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.genRestrict 𝓜 ι (ι' ≫ h) k₁ e₁ τc) =
+      (pullbackComp j h).app 𝓜 ≪≫ FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.genRestrict 𝓜 ι (j ≫ h) (k₂ ≫ k₁) e₃ τc := by
   subst e₂
-  have key := genRestrict_comp 𝓜 ι (ι' ≫ h) k₁ e₁ τc k₂ ((k₂ ≫ ι') ≫ h) (by rw [Category.assoc]) (k₂ ≫ k₁)
+  have key := FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.genRestrict_comp 𝓜 ι (ι' ≫ h) k₁ e₁ τc k₂ ((k₂ ≫ ι') ≫ h) (by rw [Category.assoc]) (k₂ ≫ k₁)
     rfl e₃
   rw [key]
-  have A := assoc_app k₂ ι' h 𝓜
+  have A := FermatProofs.S_AlgebraicGeometry_Scheme_Modules_pullback_map_conj_eq_trivialization_of_pullback_map_eq_trivialization.TrivializationConjugation.assoc_app k₂ ι' h 𝓜
 
   have h4 : (pullbackComp k₂ ι').inv.app ((Scheme.Modules.pullback h).obj 𝓜) ≫
       (Scheme.Modules.pullback k₂).map ((pullbackComp ι' h).hom.app 𝓜) =
@@ -323,8 +204,8 @@ theorem genRestrict_precomp {V V' B : Scheme.{u}} (ι : V ⟶ Y) (ι' : V' ⟶ Y
     erw [reassoc_of% A]
     simp
   apply Iso.ext
-  simp only [genRestrict, Iso.trans_hom, Iso.symm_hom, Iso.trans_inv, Iso.app_hom, Iso.app_inv,
-    Functor.mapIso_hom, Functor.map_comp, pullbackCongr_inv_app_eq,
+  simp only [FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.genRestrict, Iso.trans_hom, Iso.symm_hom, Iso.trans_inv, Iso.app_hom, Iso.app_inv,
+    Functor.mapIso_hom, Functor.map_comp, FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.pullbackCongr_inv_app_eq,
     eqToHom_refl, Category.id_comp, Category.assoc]
   erw [reassoc_of% h4]
   simp only [eqToHom_refl, Category.id_comp]
@@ -348,21 +229,22 @@ end isoAlgebra
 
 variable {X Y : Scheme.{u}}
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_unitAutSection_trans_and_unitAutSection_refl.AlgebraicGeometry.Scheme.Modules (unitAutSection_refl)
 theorem unitIsoSection_eq_one_of_eq_refl (W : X.Opens)
     (E : @Iso ((W : Scheme.{u}).Modules) _ (SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf)
       (SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf)) (hE : E = Iso.refl _) :
-    unitIsoSection W E = 1 := by
+    FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.unitIsoSection W E = 1 := by
   subst hE; exact unitAutSection_refl W
 
 theorem unitIsoSection_symm_self (W : X.Opens) {A : (W : Scheme.{u}).Modules}
-    (G : A ≅ SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf) : unitIsoSection W (G.symm ≪≫ G) = 1 :=
+    (G : A ≅ SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf) : FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.unitIsoSection W (G.symm ≪≫ G) = 1 :=
   unitIsoSection_eq_one_of_eq_refl W _ (Iso.symm_self_id G)
 
 theorem unitIsoSection_resLE (h : X ⟶ Y) {W : Y.Opens} {W' : X.Opens} (hle : W' ≤ h ⁻¹ᵁ W)
     (E : @Iso ((W : Scheme.{u}).Modules) _ (SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf)
       (SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf)) :
-    (X.presheaf.map (homOfLE hle).op).hom ((h.app W).hom (unitIsoSection W E)) =
-      unitIsoSection W' ((pullbackUnitIso (h.resLE W W' hle)).symm ≪≫
+    (X.presheaf.map (homOfLE hle).op).hom ((h.app W).hom (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.unitIsoSection W E)) =
+      FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.unitIsoSection W' ((pullbackUnitIso (h.resLE W W' hle)).symm ≪≫
         (Scheme.Modules.pullback (h.resLE W W' hle)).mapIso E ≪≫ pullbackUnitIso (h.resLE W W' hle)) := by
   have step := AlgebraicGeometry.Scheme.Modules.pullbackUnitIso_conj_app_top_one_eq_appTop (h.resLE W W' hle) E
   rw [unitIsoSection_eq, unitIsoSection_eq]
@@ -419,12 +301,12 @@ theorem coverRefinementMap_comp_inclusion (w : 𝒲.ι) : jw h 𝒱 𝒲 lam hla
 
 noncomputable def tauP : CechTrivialisation 𝒲 ((Scheme.Modules.pullback h).obj 𝓜) := fun w =>
   (pullbackComp (𝒲.U w).ι h).app 𝓜 ≪≫
-    genRestrict 𝓜 (𝒱.U (lam w)).ι ((𝒲.U w).ι ≫ h) (jw h 𝒱 𝒲 lam hlam w) (coverRefinementMap_comp_inclusion h 𝒱 𝒲 lam hlam w) (τ (lam w))
+    FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.genRestrict 𝓜 (𝒱.U (lam w)).ι ((𝒲.U w).ι ≫ h) (jw h 𝒱 𝒲 lam hlam w) (coverRefinementMap_comp_inclusion h 𝒱 𝒲 lam hlam w) (τ (lam w))
 
 theorem genRestrict_chart_congr {B : Scheme.{u}} {a b : 𝒱.ι} (hab : a = b) (j : B ⟶ Y)
     (k : B ⟶ (𝒱.U a : Scheme.{u})) (k' : B ⟶ (𝒱.U b : Scheme.{u}))
     (e : k ≫ (𝒱.U a).ι = j) (e' : k' ≫ (𝒱.U b).ι = j) :
-    genRestrict 𝓜 (𝒱.U a).ι j k e (τ a) = genRestrict 𝓜 (𝒱.U b).ι j k' e' (τ b) := by
+    FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.genRestrict 𝓜 (𝒱.U a).ι j k e (τ a) = FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.genRestrict 𝓜 (𝒱.U b).ι j k' e' (τ b) := by
   subst hab
   obtain rfl : k = k' := by rw [← cancel_mono (𝒱.U a).ι]; exact e.trans e'.symm
   rfl
@@ -432,23 +314,23 @@ theorem genRestrict_chart_congr {B : Scheme.{u}} {a b : 𝒱.ι} (hab : a = b) (
 theorem pullbackTrivialization_restrict (w : 𝒲.ι) {W' : X.Opens} (hle : W' ≤ 𝒲.U w) :
     (tauP h 𝒱 𝒲 lam hlam 𝓜 τ).restrict hle =
       (pullbackComp W'.ι h).app 𝓜 ≪≫
-        genRestrict 𝓜 (𝒱.U (lam w)).ι (W'.ι ≫ h) (X.homOfLE hle ≫ jw h 𝒱 𝒲 lam hlam w)
+        FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.genRestrict 𝓜 (𝒱.U (lam w)).ι (W'.ι ≫ h) (X.homOfLE hle ≫ jw h 𝒱 𝒲 lam hlam w)
           (by rw [Category.assoc, coverRefinementMap_comp_inclusion, ← Category.assoc, Scheme.homOfLE_ι]) (τ (lam w)) := by
-  rw [restrict_eq_genRestrict]
+  rw [FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.restrict_eq_genRestrict]
   exact genRestrict_precomp 𝓜 h (𝒱.U (lam w)).ι (𝒲.U w).ι (jw h 𝒱 𝒲 lam hlam w) (coverRefinementMap_comp_inclusion h 𝒱 𝒲 lam hlam w)
     (τ (lam w)) W'.ι (X.homOfLE hle) (X.homOfLE_ι hle) _
 
 theorem pullbackTrivialization_transition (s : 𝒲.Idx 1) :
     (tauP h 𝒱 𝒲 lam hlam 𝓜 τ).transition s =
-      unitIsoSection (𝒲.inter s)
-        ((genRestrict 𝓜 (𝒱.U (lam (s.1 0))).ι ((𝒲.inter s).ι ≫ h)
+      FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.unitIsoSection (𝒲.inter s)
+        ((FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.genRestrict 𝓜 (𝒱.U (lam (s.1 0))).ι ((𝒲.inter s).ι ≫ h)
             (X.homOfLE (𝒲.inter_le s 0) ≫ jw h 𝒱 𝒲 lam hlam (s.1 0))
             (by rw [Category.assoc, coverRefinementMap_comp_inclusion, ← Category.assoc, Scheme.homOfLE_ι]) (τ (lam (s.1 0)))).symm ≪≫
-          genRestrict 𝓜 (𝒱.U (lam (s.1 1))).ι ((𝒲.inter s).ι ≫ h)
+          FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.genRestrict 𝓜 (𝒱.U (lam (s.1 1))).ι ((𝒲.inter s).ι ≫ h)
             (X.homOfLE (𝒲.inter_le s 1) ≫ jw h 𝒱 𝒲 lam hlam (s.1 1))
             (by rw [Category.assoc, coverRefinementMap_comp_inclusion, ← Category.assoc, Scheme.homOfLE_ι]) (τ (lam (s.1 1)))) := by
-  rw [transition_eq_θ, θ, pullbackTrivialization_restrict, pullbackTrivialization_restrict]
-  refine congrArg (unitIsoSection (𝒲.inter s)) ?_
+  rw [FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.transition_eq_θ, FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.θ, pullbackTrivialization_restrict, pullbackTrivialization_restrict]
+  refine congrArg (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.unitIsoSection (𝒲.inter s)) ?_
   apply Iso.ext
   simp only [Iso.trans_hom, Iso.symm_hom, Iso.trans_inv, Iso.app_hom, Iso.app_inv]
   erw [Category.assoc, Iso.inv_hom_id_app_assoc]
@@ -463,10 +345,10 @@ theorem clause_T0 (s : 𝒲.Idx 1) (hs : lam (s.1 0) = lam (s.1 1)) :
 
 theorem symm_trans_eq_conj (s : 𝒲.Idx 1) (t : 𝒱.Idx 1) (hWt : 𝒲.inter s ≤ h ⁻¹ᵁ 𝒱.inter t)
     (i₀ i₁ : Fin 2) (h₀ : t.1 i₀ = lam (s.1 0)) (h₁ : t.1 i₁ = lam (s.1 1)) :
-    (genRestrict 𝓜 (𝒱.U (lam (s.1 0))).ι ((𝒲.inter s).ι ≫ h)
+    (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.genRestrict 𝓜 (𝒱.U (lam (s.1 0))).ι ((𝒲.inter s).ι ≫ h)
             (X.homOfLE (𝒲.inter_le s 0) ≫ jw h 𝒱 𝒲 lam hlam (s.1 0))
             (by rw [Category.assoc, coverRefinementMap_comp_inclusion, ← Category.assoc, Scheme.homOfLE_ι]) (τ (lam (s.1 0)))).symm ≪≫
-          genRestrict 𝓜 (𝒱.U (lam (s.1 1))).ι ((𝒲.inter s).ι ≫ h)
+          FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.genRestrict 𝓜 (𝒱.U (lam (s.1 1))).ι ((𝒲.inter s).ι ≫ h)
             (X.homOfLE (𝒲.inter_le s 1) ≫ jw h 𝒱 𝒲 lam hlam (s.1 1))
             (by rw [Category.assoc, coverRefinementMap_comp_inclusion, ← Category.assoc, Scheme.homOfLE_ι]) (τ (lam (s.1 1))) =
       (pullbackUnitIso (h.resLE (𝒱.inter t) (𝒲.inter s) hWt)).symm ≪≫
@@ -482,11 +364,11 @@ theorem symm_trans_eq_conj (s : 𝒲.Idx 1) (t : 𝒱.Idx 1) (hWt : 𝒲.inter s
       (h.resLE (𝒱.inter t) (𝒲.inter s) hWt ≫ Y.homOfLE (𝒱.inter_le t i₀)) _ (ek i₀),
     ← genRestrict_chart_congr 𝒱 𝓜 τ h₁ ((𝒲.inter s).ι ≫ h)
       (h.resLE (𝒱.inter t) (𝒲.inter s) hWt ≫ Y.homOfLE (𝒱.inter_le t i₁)) _ (ek i₁)]
-  rw [genRestrict_comp 𝓜 (𝒱.U (t.1 i₀)).ι (𝒱.inter t).ι (Y.homOfLE (𝒱.inter_le t i₀)) (Y.homOfLE_ι _)
+  rw [FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.genRestrict_comp 𝓜 (𝒱.U (t.1 i₀)).ι (𝒱.inter t).ι (Y.homOfLE (𝒱.inter_le t i₀)) (Y.homOfLE_ι _)
       (τ (t.1 i₀)) (h.resLE (𝒱.inter t) (𝒲.inter s) hWt) ((𝒲.inter s).ι ≫ h) hm _ rfl (ek i₀),
-    genRestrict_comp 𝓜 (𝒱.U (t.1 i₁)).ι (𝒱.inter t).ι (Y.homOfLE (𝒱.inter_le t i₁)) (Y.homOfLE_ι _)
+    FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.genRestrict_comp 𝓜 (𝒱.U (t.1 i₁)).ι (𝒱.inter t).ι (Y.homOfLE (𝒱.inter_le t i₁)) (Y.homOfLE_ι _)
       (τ (t.1 i₁)) (h.resLE (𝒱.inter t) (𝒲.inter s) hWt) ((𝒲.inter s).ι ≫ h) hm _ rfl (ek i₁),
-    ← restrict_eq_genRestrict, ← restrict_eq_genRestrict]
+    ← FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.restrict_eq_genRestrict, ← FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.restrict_eq_genRestrict]
   apply Iso.ext
   simp only [Iso.trans_hom, Iso.symm_hom, Iso.trans_inv, Iso.symm_inv, Functor.mapIso_hom, Functor.mapIso_inv,
     Iso.app_hom, Iso.app_inv, Functor.map_comp, Category.assoc]
@@ -509,7 +391,7 @@ theorem transition_mul_app_transition_sortIdx_eq_one (s : 𝒲.Idx 1) (hinj : Fu
   obtain ⟨ht0, ht1⟩ := (sortIdx_fin_two h 𝒱 𝒲 lam s hinj).2 hlt
   rw [pullbackTrivialization_transition, symm_trans_eq_conj h 𝒱 𝒲 lam hlam 𝓜 τ s (𝒲.sortIdx 𝒱 lam s hinj)
     (𝒲.inter_le_preimage_inter_sortIdx h 𝒱 lam hlam s hinj) 1 0 ht1 ht0]
-  rw [transition_eq_θ, θ, unitIsoSection_resLE h (𝒲.inter_le_preimage_inter_sortIdx h 𝒱 lam hlam s hinj), ← unitIsoSection_trans]
+  rw [FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.transition_eq_θ, FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.θ, unitIsoSection_resLE h (𝒲.inter_le_preimage_inter_sortIdx h 𝒱 lam hlam s hinj), ← FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.unitIsoSection_trans]
   exact unitIsoSection_eq_one_of_eq_refl _ _ (conj_trans_conj_eq_refl _ _ _ _)
 
 end main
@@ -517,7 +399,7 @@ end main
 end RefinementTransition
 
 open UnitAutSectionTransition RefinementTransition in
-theorem solution
+theorem _root_.AlgebraicGeometry.Scheme.Modules.CechTrivialisation.exists_refinement_transition_eq
     {X Y : Scheme.{u}} (h : X ⟶ Y) (𝒱 : Y.OrderedAffineCover) (𝒲 : X.OrderedAffineCover) (lam : 𝒲.ι → 𝒱.ι)
     (hlam : ∀ w, 𝒲.U w ≤ h ⁻¹ᵁ 𝒱.U (lam w))
     (𝓜 : Y.Modules) (τ : Scheme.Modules.CechTrivialisation 𝒱 𝓜) :
@@ -546,46 +428,10 @@ theorem solution
   refine ⟨tauP h 𝒱 𝒲 lam hlam 𝓜 τ, fun w => ?_, clause_T0 h 𝒱 𝒲 lam hlam 𝓜 τ,
     transition_eq_app_transition_sortIdx h 𝒱 𝒲 lam hlam 𝓜 τ, transition_mul_app_transition_sortIdx_eq_one h 𝒱 𝒲 lam hlam 𝓜 τ⟩
   apply Iso.ext
-  simp only [tauP, jw, genRestrict, Iso.trans_hom, Iso.symm_hom, Iso.app_hom, Iso.app_inv,
-    Functor.mapIso_hom, pullbackCongr_hom_app_eq, pullbackCongr_inv_app_eq]
+  simp only [tauP, jw, FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.genRestrict, Iso.trans_hom, Iso.symm_hom, Iso.app_hom, Iso.app_inv,
+    Functor.mapIso_hom, pullbackCongr_hom_app_eq, FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.pullbackCongr_inv_app_eq]
 end S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_exists_refinement_transition_eq
 end FermatProofs
-end
-section
-attribute [-simp] AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-
-universe u
-
-theorem AlgebraicGeometry.Scheme.Modules.CechTrivialisation.exists_refinement_transition_eq
-    {X Y : Scheme.{u}} (h : X ⟶ Y) (𝒱 : Y.OrderedAffineCover) (𝒲 : X.OrderedAffineCover) (lam : 𝒲.ι → 𝒱.ι)
-    (hlam : ∀ w, 𝒲.U w ≤ h ⁻¹ᵁ 𝒱.U (lam w))
-    (𝓜 : Y.Modules) (τ : Scheme.Modules.CechTrivialisation 𝒱 𝓜) :
-    ∃ τ' : Scheme.Modules.CechTrivialisation 𝒲 ((Scheme.Modules.pullback h).obj 𝓜),
-
-      (∀ w : 𝒲.ι, τ' w =
-        ((Scheme.Modules.pullbackComp (𝒲.U w).ι h).app 𝓜) ≪≫
-          ((Scheme.Modules.pullbackCongr
-              (show (𝒲.U w).ι ≫ h = (X.homOfLE (hlam w) ≫ (h ∣_ 𝒱.U (lam w))) ≫ (𝒱.U (lam w)).ι by
-                rw [Category.assoc, morphismRestrict_ι, ← Category.assoc, Scheme.homOfLE_ι])).app 𝓜) ≪≫
-          ((Scheme.Modules.pullbackComp (X.homOfLE (hlam w) ≫ (h ∣_ 𝒱.U (lam w))) (𝒱.U (lam w)).ι).app 𝓜).symm ≪≫
-          (Scheme.Modules.pullback (X.homOfLE (hlam w) ≫ (h ∣_ 𝒱.U (lam w)))).mapIso (τ (lam w)) ≪≫
-          Scheme.Modules.pullbackUnitIso (X.homOfLE (hlam w) ≫ (h ∣_ 𝒱.U (lam w)))) ∧
-
-      (∀ s : 𝒲.Idx 1, lam (s.1 0) = lam (s.1 1) → τ'.transition s = 1) ∧
-
-      (∀ (s : 𝒲.Idx 1) (hinj : Function.Injective (lam ∘ s.1)), lam (s.1 0) < lam (s.1 1) →
-        τ'.transition s =
-          (X.presheaf.map (homOfLE (𝒲.inter_le_preimage_inter_sortIdx h 𝒱 lam hlam s hinj)).op).hom
-            ((h.app (𝒱.inter (𝒲.sortIdx 𝒱 lam s hinj))).hom (τ.transition (𝒲.sortIdx 𝒱 lam s hinj)))) ∧
-
-      (∀ (s : 𝒲.Idx 1) (hinj : Function.Injective (lam ∘ s.1)), lam (s.1 1) < lam (s.1 0) →
-        τ'.transition s *
-          (X.presheaf.map (homOfLE (𝒲.inter_le_preimage_inter_sortIdx h 𝒱 lam hlam s hinj)).op).hom
-            ((h.app (𝒱.inter (𝒲.sortIdx 𝒱 lam s hinj))).hom (τ.transition (𝒲.sortIdx 𝒱 lam s hinj))) = 1) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_exists_refinement_transition_eq.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_unitAutSection_comap_refinement_eq_appLE
@@ -606,30 +452,21 @@ p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeo
 
 variable {Y : Scheme.{u}}
 
-noncomputable def unitEndApp (W : Y.Opens)
-    (e : SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf ≅ SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf)
-    (x : (W : Scheme.{u}).presheaf.obj (op ⊤)) : (W : Scheme.{u}).presheaf.obj (op ⊤) :=
-  (e.hom.val.app (op ⊤)).hom x
-
-theorem unitAutSection_eq (W : Y.Opens)
-    (e : SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf ≅ SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf) :
-    unitAutSection W e = W.topIso.hom.hom (unitEndApp W e 1) := rfl
-
 theorem unitEndApp_mul (W : Y.Opens)
     (e : SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf ≅ SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf)
-    (x y : (W : Scheme.{u}).presheaf.obj (op ⊤)) : unitEndApp W e (x * y) = x * unitEndApp W e y :=
+    (x y : (W : Scheme.{u}).presheaf.obj (op ⊤)) : FermatProofs.S_AlgebraicGeometry_Scheme_Modules_unitAutSection_trans_and_unitAutSection_refl.AlgebraicGeometry.Scheme.Modules.unitEndApp W e (x * y) = x * FermatProofs.S_AlgebraicGeometry_Scheme_Modules_unitAutSection_trans_and_unitAutSection_refl.AlgebraicGeometry.Scheme.Modules.unitEndApp W e y :=
   ((e.hom.val.app (op ⊤)).hom).map_smul (show ((W : Scheme.{u}).ringCatSheaf.val.obj (op ⊤)) from x) y
 
 theorem unitEndApp_trans (W : Y.Opens)
     (e e' : SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf ≅ SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf)
-    (x : (W : Scheme.{u}).presheaf.obj (op ⊤)) : unitEndApp W (e ≪≫ e') x = unitEndApp W e' (unitEndApp W e x) := by
-  simp only [unitEndApp, Iso.trans_hom, SheafOfModules.comp_val, PresheafOfModules.comp_app]
+    (x : (W : Scheme.{u}).presheaf.obj (op ⊤)) : FermatProofs.S_AlgebraicGeometry_Scheme_Modules_unitAutSection_trans_and_unitAutSection_refl.AlgebraicGeometry.Scheme.Modules.unitEndApp W (e ≪≫ e') x = FermatProofs.S_AlgebraicGeometry_Scheme_Modules_unitAutSection_trans_and_unitAutSection_refl.AlgebraicGeometry.Scheme.Modules.unitEndApp W e' (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_unitAutSection_trans_and_unitAutSection_refl.AlgebraicGeometry.Scheme.Modules.unitEndApp W e x) := by
+  simp only [FermatProofs.S_AlgebraicGeometry_Scheme_Modules_unitAutSection_trans_and_unitAutSection_refl.AlgebraicGeometry.Scheme.Modules.unitEndApp, Iso.trans_hom, SheafOfModules.comp_val, PresheafOfModules.comp_app]
   rfl
 
 theorem unitAutSection_trans (W : Y.Opens)
     (e e' : SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf ≅ SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf) :
     unitAutSection W (e ≪≫ e') = unitAutSection W e * unitAutSection W e' := by
-  rw [unitAutSection_eq, unitAutSection_eq, unitAutSection_eq, ← map_mul, unitEndApp_trans, ← unitEndApp_mul, mul_one]
+  rw [FermatProofs.S_AlgebraicGeometry_Scheme_Modules_unitAutSection_trans_and_unitAutSection_refl.AlgebraicGeometry.Scheme.Modules.unitAutSection_eq, FermatProofs.S_AlgebraicGeometry_Scheme_Modules_unitAutSection_trans_and_unitAutSection_refl.AlgebraicGeometry.Scheme.Modules.unitAutSection_eq, FermatProofs.S_AlgebraicGeometry_Scheme_Modules_unitAutSection_trans_and_unitAutSection_refl.AlgebraicGeometry.Scheme.Modules.unitAutSection_eq, ← map_mul, unitEndApp_trans, ← unitEndApp_mul, mul_one]
 
 end AlgebraicGeometry.Scheme.Modules
 
@@ -640,49 +477,6 @@ section coh
 p2m_open "AlgebraicGeometry.Scheme.Modules FermatProofs.S_AlgebraicGeometry_Scheme_Modules_unitAutSection_comap_refinement_eq_appLE.AlgebraicGeometry.Scheme.Modules"
 
 variable {T' T A' : Scheme.{u}}
-
-lemma pullbackCongr_hom_app_eq {q q' : T ⟶ A'} (H : q = q') (N : A'.Modules) :
-    (pullbackCongr H).hom.app N = eqToHom (by rw [H]) := by
-  subst H; simp [pullbackCongr]
-
-lemma pullbackCongr_inv_app_eq {q q' : T ⟶ A'} (H : q = q') (N : A'.Modules) :
-    (pullbackCongr H).inv.app N = eqToHom (by rw [H]) := by
-  subst H; simp [pullbackCongr]
-
-lemma assoc_app {W : Scheme.{u}} (f : T' ⟶ T) (g : T ⟶ W) (h : W ⟶ A') (N : A'.Modules) :
-    (Scheme.Modules.pullback f).map ((pullbackComp g h).inv.app N) ≫
-      (pullbackComp f g).hom.app ((Scheme.Modules.pullback h).obj N) ≫ (pullbackComp (f ≫ g) h).hom.app N =
-    (pullbackComp f (g ≫ h)).hom.app N ≫ eqToHom (by rw [Category.assoc]) := by
-  have := NatTrans.congr_app (pseudofunctor_associativity f g h) N
-  simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app, Functor.associator_hom_app,
-    eqToHom_app] at this
-  erw [Category.id_comp] at this
-  exact (Iso.inv_comp_eq ((pullbackComp f (g ≫ h)).app N)).1 this
-
-lemma assoc_app'' {W : Scheme.{u}} (f : T' ⟶ T) (g : T ⟶ W) (h : W ⟶ A') (N : A'.Modules) :
-    (Scheme.Modules.pullback f).map ((pullbackComp g h).inv.app N) =
-      (pullbackComp f (g ≫ h)).hom.app N ≫ eqToHom (by rw [Category.assoc]) ≫ (pullbackComp (f ≫ g) h).inv.app N ≫
-        (pullbackComp f g).inv.app ((Scheme.Modules.pullback h).obj N) := by
-  have h1 := assoc_app f g h N
-  let α : (Scheme.Modules.pullback f).obj ((Scheme.Modules.pullback g).obj ((Scheme.Modules.pullback h).obj N)) ≅
-      (Scheme.Modules.pullback f).obj ((Scheme.Modules.pullback (g ≫ h)).obj N) :=
-    (Scheme.Modules.pullback f).mapIso ((pullbackComp g h).app N)
-  let β : (Scheme.Modules.pullback f).obj ((Scheme.Modules.pullback g).obj ((Scheme.Modules.pullback h).obj N)) ≅
-      (Scheme.Modules.pullback (f ≫ g)).obj ((Scheme.Modules.pullback h).obj N) :=
-    (pullbackComp f g).app ((Scheme.Modules.pullback h).obj N)
-  let γ : (Scheme.Modules.pullback (f ≫ g)).obj ((Scheme.Modules.pullback h).obj N) ≅
-      (Scheme.Modules.pullback ((f ≫ g) ≫ h)).obj N := (pullbackComp (f ≫ g) h).app N
-  let δ : (Scheme.Modules.pullback f).obj ((Scheme.Modules.pullback (g ≫ h)).obj N) ≅
-      (Scheme.Modules.pullback (f ≫ g ≫ h)).obj N := (pullbackComp f (g ≫ h)).app N
-  let η : (Scheme.Modules.pullback (f ≫ g ≫ h)).obj N ≅ (Scheme.Modules.pullback ((f ≫ g) ≫ h)).obj N :=
-    eqToIso (by rw [Category.assoc])
-  have h2 : α.symm ≪≫ β ≪≫ γ = δ ≪≫ η := Iso.ext h1
-  have h3 : α.symm = δ ≪≫ η ≪≫ γ.symm ≪≫ β.symm := by
-    calc α.symm = (α.symm ≪≫ β ≪≫ γ) ≪≫ (γ.symm ≪≫ β.symm) := by simp
-      _ = (δ ≪≫ η) ≪≫ (γ.symm ≪≫ β.symm) := by rw [h2]
-      _ = δ ≪≫ η ≪≫ γ.symm ≪≫ β.symm := by simp
-  have h4 := congrArg Iso.hom h3
-  simpa [α, β, γ, δ, η, eqToIso] using h4
 
 lemma congr_nat {f f' : T' ⟶ T} (H : f = f') {M N : T.Modules} (φ : M ⟶ N) :
     (pullbackCongr H).hom.app M ≫ (Scheme.Modules.pullback f').map φ =
@@ -722,19 +516,12 @@ end conj
 
 variable {Y : Scheme.{u}}
 
-noncomputable def unitIsoSection (W : Y.Opens)
-    (E : @Iso ((W : Scheme.{u}).Modules) _ (SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf)
-      (SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf)) : Γ(Y, W) :=
-  unitAutSection W E
-
 section UnitAutSectionModules
 variable (W : Y.Opens)
   (E E' : @Iso ((W : Scheme.{u}).Modules) _ (SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf)
     (SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf))
 
-theorem unitIsoSection_trans : unitIsoSection W (E ≪≫ E') = unitIsoSection W E * unitIsoSection W E' := unitAutSection_trans W E E'
-
-theorem unitIsoSection_eq : unitIsoSection W E = W.topIso.hom.hom (unitEndApp W E 1) := rfl
+theorem unitIsoSection_trans : FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.unitIsoSection W (E ≪≫ E') = FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.unitIsoSection W E * FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.unitIsoSection W E' := unitAutSection_trans W E E'
 
 end UnitAutSectionModules
 
@@ -743,17 +530,18 @@ lemma presheaf_comp_apply_eq {U V V' W : Y.Opens} (f : V ⟶ U) (g : W ⟶ V) (f
     (Y.presheaf.map f.op ≫ Y.presheaf.map g.op).hom x = (Y.presheaf.map f'.op ≫ Y.presheaf.map g'.op).hom x := by
   rw [← Functor.map_comp, ← Functor.map_comp, ← op_comp, ← op_comp, Subsingleton.elim (g ≫ f) (g' ≫ f')]
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_exists_refinement_transition_eq.UnitAutSectionTransition (unitIsoSection_eq)
 theorem unitAutSection_conj {W W' : Y.Opens} (h' : W' ≤ W)
     (E : @Iso ((W : Scheme.{u}).Modules) _ (SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf)
       (SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf)) :
-    unitIsoSection W' ((pullbackUnitIso (Y.homOfLE h')).symm ≪≫
+    FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.unitIsoSection W' ((pullbackUnitIso (Y.homOfLE h')).symm ≪≫
         (Scheme.Modules.pullback (Y.homOfLE h')).mapIso E ≪≫ pullbackUnitIso (Y.homOfLE h')) =
-      (Y.presheaf.map (homOfLE h').op).hom (unitIsoSection W E) := by
+      (Y.presheaf.map (homOfLE h').op).hom (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.unitIsoSection W E) := by
 
-  have step : unitEndApp W' (show @Iso ((W' : Scheme.{u}).Modules) _ _ _ from
+  have step : FermatProofs.S_AlgebraicGeometry_Scheme_Modules_unitAutSection_trans_and_unitAutSection_refl.AlgebraicGeometry.Scheme.Modules.unitEndApp W' (show @Iso ((W' : Scheme.{u}).Modules) _ _ _ from
       (pullbackUnitIso (Y.homOfLE h')).symm ≪≫
       (Scheme.Modules.pullback (Y.homOfLE h')).mapIso E ≪≫ pullbackUnitIso (Y.homOfLE h')) 1 =
-      ((Y.homOfLE h').appTop).hom (unitEndApp W E 1) := by
+      ((Y.homOfLE h').appTop).hom (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_unitAutSection_trans_and_unitAutSection_refl.AlgebraicGeometry.Scheme.Modules.unitEndApp W E 1) := by
     change ((pullbackUnitIso (Y.homOfLE h')).inv ≫ (Scheme.Modules.pullback (Y.homOfLE h')).map E.hom ≫
         (pullbackUnitIso (Y.homOfLE h')).hom).app ((Y.homOfLE h') ⁻¹ᵁ ⊤) (toU ((Y.homOfLE h') ⁻¹ᵁ ⊤) 1) =
       toU ((Y.homOfLE h') ⁻¹ᵁ ⊤) (((Y.homOfLE h').app ⊤).hom (Scheme.Modules.Hom.app E.hom ⊤ (toU ⊤ 1)))
@@ -770,39 +558,6 @@ end UnitAutSectionTransition
 namespace UnitAutSectionTransition
 p2m_open "AlgebraicGeometry.Scheme.Modules FermatProofs.S_AlgebraicGeometry_Scheme_Modules_unitAutSection_comap_refinement_eq_appLE.AlgebraicGeometry.Scheme.Modules"
 
-section G
-variable {Y V B : Scheme.{u}} (𝓜 : Y.Modules)
-
-noncomputable def genRestrict (ι : V ⟶ Y) (j : B ⟶ Y) (k : B ⟶ V) (e : k ≫ ι = j)
-    (τ : (Scheme.Modules.pullback ι).obj 𝓜 ≅ SheafOfModules.unit V.ringCatSheaf) :
-    (Scheme.Modules.pullback j).obj 𝓜 ≅ SheafOfModules.unit B.ringCatSheaf :=
-  ((pullbackCongr e).app 𝓜).symm ≪≫ ((pullbackComp k ι).app 𝓜).symm ≪≫
-    (Scheme.Modules.pullback k).mapIso τ ≪≫ pullbackUnitIso k
-
-theorem genRestrict_comp (ι : V ⟶ Y) (j : B ⟶ Y) (k : B ⟶ V) (e : k ≫ ι = j)
-    (τ : (Scheme.Modules.pullback ι).obj 𝓜 ≅ SheafOfModules.unit V.ringCatSheaf)
-    {B' : Scheme.{u}} (q : B' ⟶ B) (j' : B' ⟶ Y) (e' : q ≫ j = j') (k' : B' ⟶ V) (Hk : q ≫ k = k')
-    (e'' : k' ≫ ι = j') :
-    genRestrict 𝓜 ι j' k' e'' τ =
-      ((pullbackComp q j).app 𝓜 ≪≫ (pullbackCongr e').app 𝓜).symm ≪≫
-        (Scheme.Modules.pullback q).mapIso (genRestrict 𝓜 ι j k e τ) ≪≫ pullbackUnitIso q := by
-  subst e e' Hk
-  have natinv := (pullbackComp q k).inv.naturality τ.hom
-  simp only [Functor.comp_map] at natinv
-  have u := Scheme.Modules.pullbackComp_hom_app_comp_pullbackUnitIso_hom q k
-  apply Iso.ext
-  simp only [genRestrict, Iso.trans_hom, Iso.symm_hom, Iso.trans_inv, Iso.app_inv, Functor.mapIso_hom,
-    Functor.map_comp, pullbackCongr_inv_app_eq, eqToHom_refl, Category.id_comp]
-  simp only [Functor.comp_obj, Category.assoc]
-  erw [assoc_app'' q k ι 𝓜]
-  simp only [Functor.comp_obj, Category.assoc]
-  erw [← reassoc_of% natinv]
-  erw [← u]
-  erw [Iso.inv_hom_id_app_assoc]
-  erw [Iso.inv_hom_id_app_assoc]
-
-end G
-
 end UnitAutSectionTransition
 
 namespace UnitAutSectionTransition
@@ -810,13 +565,6 @@ p2m_open "AlgebraicGeometry.Scheme.Modules FermatProofs.S_AlgebraicGeometry_Sche
 
 section isoAlgebra
 variable {C D : Type*} [Category C] [Category D] (F : C ⥤ D)
-
-lemma conj_symm_trans_conj {M : C} {N U : D} {I : C} (κ : F.obj M ≅ N) (ε : F.obj I ≅ U) (Ra Rb : M ≅ I) :
-    (κ.symm ≪≫ F.mapIso Ra ≪≫ ε).symm ≪≫ (κ.symm ≪≫ F.mapIso Rb ≪≫ ε) =
-      ε.symm ≪≫ F.mapIso (Ra.symm ≪≫ Rb) ≪≫ ε := by
-  apply Iso.ext
-  simp only [Iso.trans_hom, Iso.symm_hom, Iso.trans_inv, Iso.symm_inv, Functor.mapIso_hom, Functor.mapIso_inv,
-    Category.assoc, Iso.hom_inv_id_assoc, Functor.map_comp]
 
 lemma symm_trans_trans_symm_trans {M I : C} (Ra Rb Rc : M ≅ I) :
     (Ra.symm ≪≫ Rb) ≪≫ (Rb.symm ≪≫ Rc) = Ra.symm ≪≫ Rc := by
@@ -828,9 +576,6 @@ variable {Y : Scheme.{u}}
 
 variable {𝒱 : Y.OrderedAffineCover} {𝓜 : Y.Modules} (τ : CechTrivialisation 𝒱 𝓜)
 
-theorem restrict_eq_genRestrict {a : 𝒱.ι} {W : Y.Opens} (h : W ≤ 𝒱.U a) :
-    τ.restrict h = genRestrict 𝓜 (𝒱.U a).ι W.ι (Y.homOfLE h) (Y.homOfLE_ι h) (τ a) := rfl
-
 noncomputable def κiso (𝓜 : Y.Modules) {W W' : Y.Opens} (h' : W' ≤ W) :
     (Scheme.Modules.pullback (Y.homOfLE h')).obj ((Scheme.Modules.pullback W.ι).obj 𝓜) ≅
       (Scheme.Modules.pullback W'.ι).obj 𝓜 :=
@@ -840,29 +585,23 @@ theorem restrict_trans {a : 𝒱.ι} {W W' : Y.Opens} (h : W ≤ 𝒱.U a) (h' :
     τ.restrict (h'.trans h) =
       (κiso 𝓜 h').symm ≪≫
         (Scheme.Modules.pullback (Y.homOfLE h')).mapIso (τ.restrict h) ≪≫ pullbackUnitIso (Y.homOfLE h') := by
-  rw [restrict_eq_genRestrict, restrict_eq_genRestrict]
-  exact genRestrict_comp 𝓜 (𝒱.U a).ι W.ι (Y.homOfLE h) (Y.homOfLE_ι h) (τ a) (Y.homOfLE h') W'.ι
+  rw [FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.restrict_eq_genRestrict, FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.restrict_eq_genRestrict]
+  exact FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.genRestrict_comp 𝓜 (𝒱.U a).ι W.ι (Y.homOfLE h) (Y.homOfLE_ι h) (τ a) (Y.homOfLE h') W'.ι
     (Y.homOfLE_ι h') (Y.homOfLE (h'.trans h)) (Scheme.homOfLE_homOfLE Y h' h) (Y.homOfLE_ι (h'.trans h))
 
-noncomputable def θ (W : Y.Opens) (a b : 𝒱.ι) (ha : W ≤ 𝒱.U a) (hb : W ≤ 𝒱.U b) : Γ(Y, W) :=
-  unitIsoSection W ((τ.restrict ha).symm ≪≫ τ.restrict hb)
-
-theorem transition_eq_θ (s : 𝒱.Idx 1) :
-    τ.transition s = θ τ (𝒱.inter s) (s.1 0) (s.1 1) (𝒱.inter_le s 0) (𝒱.inter_le s 1) := rfl
-
 theorem θ_res {W W' : Y.Opens} (h' : W' ≤ W) (a b : 𝒱.ι) (ha : W ≤ 𝒱.U a) (hb : W ≤ 𝒱.U b) :
-    (Y.presheaf.map (homOfLE h').op).hom (θ τ W a b ha hb) = θ τ W' a b (h'.trans ha) (h'.trans hb) := by
-  rw [θ, θ, restrict_trans τ ha h', restrict_trans τ hb h', conj_symm_trans_conj, unitAutSection_conj]
+    (Y.presheaf.map (homOfLE h').op).hom (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.θ τ W a b ha hb) = FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.θ τ W' a b (h'.trans ha) (h'.trans hb) := by
+  rw [FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.θ, FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.θ, restrict_trans τ ha h', restrict_trans τ hb h', FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.conj_symm_trans_conj, unitAutSection_conj]
 
 theorem θ_mul (W : Y.Opens) (a b c : 𝒱.ι) (ha : W ≤ 𝒱.U a) (hb hb' : W ≤ 𝒱.U b) (hc : W ≤ 𝒱.U c) :
-    θ τ W a b ha hb * θ τ W b c hb' hc = θ τ W a c ha hc := by
-  rw [θ, θ, θ, show τ.restrict hb' = τ.restrict hb from rfl, ← unitIsoSection_trans, symm_trans_trans_symm_trans]
+    FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.θ τ W a b ha hb * FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.θ τ W b c hb' hc = FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.θ τ W a c ha hc := by
+  rw [FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.θ, FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.θ, FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.θ, show τ.restrict hb' = τ.restrict hb from rfl, ← unitIsoSection_trans, symm_trans_trans_symm_trans]
 
 theorem cocycle (r : 𝒱.Idx 2) :
     (Y.presheaf.map (homOfLE (𝒱.inter_le_inter_face r 2)).op).hom (τ.transition (𝒱.face r 2)) *
         (Y.presheaf.map (homOfLE (𝒱.inter_le_inter_face r 0)).op).hom (τ.transition (𝒱.face r 0)) =
       (Y.presheaf.map (homOfLE (𝒱.inter_le_inter_face r 1)).op).hom (τ.transition (𝒱.face r 1)) := by
-  rw [transition_eq_θ, transition_eq_θ, transition_eq_θ, θ_res, θ_res, θ_res]
+  rw [FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.transition_eq_θ, FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.transition_eq_θ, FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.transition_eq_θ, θ_res, θ_res, θ_res]
   exact θ_mul τ (𝒱.inter r) (r.1 0) (r.1 1) (r.1 2) _ _ _ _
 
 end UnitAutSectionTransition
@@ -870,55 +609,17 @@ end UnitAutSectionTransition
 namespace RefinementRestriction
 p2m_open "AlgebraicGeometry.Scheme.Modules FermatProofs.S_AlgebraicGeometry_Scheme_Modules_unitAutSection_comap_refinement_eq_appLE.AlgebraicGeometry.Scheme.Modules FermatProofs.S_AlgebraicGeometry_Scheme_Modules_unitAutSection_comap_refinement_eq_appLE.UnitAutSectionTransition"
 
-section generic
-variable {Y Y' : Scheme.{u}} (𝓜 : Y.Modules) (h : Y' ⟶ Y)
-
-set_option backward.isDefEq.respectTransparency false in
-
-theorem genRestrict_precomp {V V' B : Scheme.{u}} (ι : V ⟶ Y) (ι' : V' ⟶ Y') (k₁ : V' ⟶ V)
-    (e₁ : k₁ ≫ ι = ι' ≫ h)
-    (τc : (Scheme.Modules.pullback ι).obj 𝓜 ≅ SheafOfModules.unit V.ringCatSheaf)
-    (j : B ⟶ Y') (k₂ : B ⟶ V') (e₂ : k₂ ≫ ι' = j) (e₃ : (k₂ ≫ k₁) ≫ ι = j ≫ h) :
-    genRestrict ((Scheme.Modules.pullback h).obj 𝓜) ι' j k₂ e₂
-        ((pullbackComp ι' h).app 𝓜 ≪≫ genRestrict 𝓜 ι (ι' ≫ h) k₁ e₁ τc) =
-      (pullbackComp j h).app 𝓜 ≪≫ genRestrict 𝓜 ι (j ≫ h) (k₂ ≫ k₁) e₃ τc := by
-  subst e₂
-  have key := genRestrict_comp 𝓜 ι (ι' ≫ h) k₁ e₁ τc k₂ ((k₂ ≫ ι') ≫ h) (by rw [Category.assoc]) (k₂ ≫ k₁)
-    rfl e₃
-  rw [key]
-  have A := assoc_app k₂ ι' h 𝓜
-
-  have h4 : (pullbackComp k₂ ι').inv.app ((Scheme.Modules.pullback h).obj 𝓜) ≫
-      (Scheme.Modules.pullback k₂).map ((pullbackComp ι' h).hom.app 𝓜) =
-      (pullbackComp (k₂ ≫ ι') h).hom.app 𝓜 ≫
-        eqToHom (show (Scheme.Modules.pullback ((k₂ ≫ ι') ≫ h)).obj 𝓜 = (Scheme.Modules.pullback (k₂ ≫ ι' ≫ h)).obj 𝓜
-          by rw [Category.assoc]) ≫
-        (pullbackComp k₂ (ι' ≫ h)).inv.app 𝓜 := by
-    erw [← cancel_epi ((pullbackComp k₂ ι').hom.app ((Scheme.Modules.pullback h).obj 𝓜)),
-      Iso.hom_inv_id_app_assoc]
-    erw [← cancel_epi ((Scheme.Modules.pullback k₂).map ((pullbackComp ι' h).inv.app 𝓜)), ← Functor.map_comp,
-      Iso.inv_hom_id_app, CategoryTheory.Functor.map_id]
-    erw [reassoc_of% A]
-    simp
-  apply Iso.ext
-  simp only [genRestrict, Iso.trans_hom, Iso.symm_hom, Iso.trans_inv, Iso.app_hom, Iso.app_inv,
-    Functor.mapIso_hom, Functor.map_comp, pullbackCongr_inv_app_eq,
-    eqToHom_refl, Category.id_comp, Category.assoc]
-  erw [reassoc_of% h4]
-  simp only [eqToHom_refl, Category.id_comp]
-
-end generic
-
 section comapAsGen
 variable {Y Y' : Scheme.{u}} {𝒱 : Y.OrderedAffineCover} {𝓜 : Y.Modules} (τ : CechTrivialisation 𝒱 𝓜)
   (h : Y' ⟶ Y) [IsAffineHom h]
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_exists_refinement_transition_eq.UnitAutSectionTransition (pullbackCongr_hom_app_eq)
 theorem comap_eq_genRestrict (c : 𝒱.ι) :
     τ.comap h c = (pullbackComp (h ⁻¹ᵁ 𝒱.U c).ι h).app 𝓜 ≪≫
-      genRestrict 𝓜 (𝒱.U c).ι ((h ⁻¹ᵁ 𝒱.U c).ι ≫ h) (h ∣_ 𝒱.U c) (morphismRestrict_ι h (𝒱.U c)) (τ c) := by
+      FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.genRestrict 𝓜 (𝒱.U c).ι ((h ⁻¹ᵁ 𝒱.U c).ι ≫ h) (h ∣_ 𝒱.U c) (morphismRestrict_ι h (𝒱.U c)) (τ c) := by
   apply Iso.ext
-  simp only [CechTrivialisation.comap, genRestrict, Iso.trans_hom, Iso.symm_hom, Iso.app_hom, Iso.app_inv,
-    Functor.mapIso_hom, pullbackCongr_hom_app_eq, pullbackCongr_inv_app_eq]
+  simp only [CechTrivialisation.comap, FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.genRestrict, Iso.trans_hom, Iso.symm_hom, Iso.app_hom, Iso.app_inv,
+    Functor.mapIso_hom, pullbackCongr_hom_app_eq, FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.pullbackCongr_inv_app_eq]
   rfl
 
 end comapAsGen
@@ -933,11 +634,11 @@ variable {Y V B : Scheme.{u}} (𝓜 : Y.Modules)
 
 theorem pullbackComp_trans_genRestrict_rfl (ι : V ⟶ Y) (k : B ⟶ V)
     (τc : (Scheme.Modules.pullback ι).obj 𝓜 ≅ SheafOfModules.unit V.ringCatSheaf) :
-    (pullbackComp k ι).app 𝓜 ≪≫ genRestrict 𝓜 ι (k ≫ ι) k rfl τc =
+    (pullbackComp k ι).app 𝓜 ≪≫ FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.genRestrict 𝓜 ι (k ≫ ι) k rfl τc =
       (Scheme.Modules.pullback k).mapIso τc ≪≫ pullbackUnitIso k := by
   apply Iso.ext
-  simp only [genRestrict, Iso.trans_hom, Iso.symm_hom, Iso.app_hom, Iso.app_inv, Functor.mapIso_hom,
-    pullbackCongr_inv_app_eq, eqToHom_refl, Category.id_comp]
+  simp only [FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.genRestrict, Iso.trans_hom, Iso.symm_hom, Iso.app_hom, Iso.app_inv, Functor.mapIso_hom,
+    FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.pullbackCongr_inv_app_eq, eqToHom_refl, Category.id_comp]
   exact (pullbackComp k ι).hom_inv_id_app_assoc _ _
 
 lemma trans_symm_trans_trans {C : Type*} [Category C] {P Q R : C} (c : P ≅ Q) (G₁ G₂ : Q ≅ R) :
@@ -949,11 +650,12 @@ end generic
 section lemmaB
 variable {Y Y' : Scheme.{u}} (h : Y' ⟶ Y)
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_exists_refinement_transition_eq.UnitAutSectionTransition (unitIsoSection_eq)
 theorem appLE_unitIsoSection {W : Y.Opens} {W' : Y'.Opens} (hle : W' ≤ h ⁻¹ᵁ W)
     (E : @Iso ((W : Scheme.{u}).Modules) _ (SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf)
       (SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf)) :
-    (h.appLE W W' hle).hom (unitIsoSection W E) =
-      unitIsoSection W' ((pullbackUnitIso (h.resLE W W' hle)).symm ≪≫
+    (h.appLE W W' hle).hom (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.unitIsoSection W E) =
+      FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.unitIsoSection W' ((pullbackUnitIso (h.resLE W W' hle)).symm ≪≫
         (Scheme.Modules.pullback (h.resLE W W' hle)).mapIso E ≪≫ pullbackUnitIso (h.resLE W W' hle)) := by
   have step := AlgebraicGeometry.Scheme.Modules.pullbackUnitIso_conj_app_top_one_eq_appTop (h.resLE W W' hle) E
   rw [unitIsoSection_eq, unitIsoSection_eq]
@@ -977,6 +679,8 @@ theorem appLE_unitIsoSection {W : Y.Opens} {W' : Y'.Opens} (hle : W' ≤ h ⁻¹
 
 end lemmaB
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_exists_refinement_transition_eq.RefinementRestriction (genRestrict_precomp)
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_exists_refinement_transition_eq.UnitAutSectionTransition (pullbackCongr_hom_app_eq)
 theorem core {X X' X₀ X₀' : Scheme.{u}}
     (g : X₀ ⟶ X) (g' : X₀' ⟶ X') (h : X' ⟶ X) (h₀ : X₀' ⟶ X₀) (hh₀ : h₀ ≫ g = g' ≫ h)
     (M : X.Modules) (U : X.Opens) (Ww : X'.Opens) (U' : X₀.Opens) (W' : X₀'.Opens)
@@ -989,15 +693,15 @@ theorem core {X X' X₀ X₀' : Scheme.{u}}
     (TW : (Scheme.Modules.pullback W'.ι).obj ((Scheme.Modules.pullback g').obj ((Scheme.Modules.pullback h).obj M)) ≅
       SheafOfModules.unit (W' : Scheme.{u}).ringCatSheaf)
     (hTW : TW = (pullbackComp W'.ι g').app ((Scheme.Modules.pullback h).obj M) ≪≫
-      genRestrict ((Scheme.Modules.pullback h).obj M) Ww.ι (W'.ι ≫ g') gW egW
-        ((pullbackComp Ww.ι h).app M ≪≫ genRestrict M U.ι (Ww.ι ≫ h) r e₁ τa))
+      FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.genRestrict ((Scheme.Modules.pullback h).obj M) Ww.ι (W'.ι ≫ g') gW egW
+        ((pullbackComp Ww.ι h).app M ≪≫ FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.genRestrict M U.ι (Ww.ι ≫ h) r e₁ τa))
     (TU : (Scheme.Modules.pullback U'.ι).obj ((Scheme.Modules.pullback g).obj M) ≅
       SheafOfModules.unit (U' : Scheme.{u}).ringCatSheaf)
-    (hTU : TU = (pullbackComp U'.ι g).app M ≪≫ genRestrict M U.ι (U'.ι ≫ g) gU egU τa) :
-    unitIsoSection W' (TW.symm ≪≫ ((Scheme.Modules.pullback W'.ι).mapIso
+    (hTU : TU = (pullbackComp U'.ι g).app M ≪≫ FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.genRestrict M U.ι (U'.ι ≫ g) gU egU τa) :
+    FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.unitIsoSection W' (TW.symm ≪≫ ((Scheme.Modules.pullback W'.ι).mapIso
         ((pullbackComp g' h).app M ≪≫ (pullbackCongr hh₀.symm).app M ≪≫ ((pullbackComp h₀ g).app M).symm ≪≫
           (Scheme.Modules.pullback h₀).mapIso φ₀ ≪≫ pullbackUnitIso h₀) ≪≫ pullbackUnitIso W'.ι)) =
-      (h₀.appLE U' W' hle).hom (unitIsoSection U' (TU.symm ≪≫
+      (h₀.appLE U' W' hle).hom (FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.unitIsoSection U' (TU.symm ≪≫
         ((Scheme.Modules.pullback U'.ι).mapIso φ₀ ≪≫ pullbackUnitIso U'.ι))) := by
   subst hTW hTU
   have Hp : h₀.resLE U' W' hle ≫ U'.ι = W'.ι ≫ h₀ := Scheme.Hom.resLE_comp_ι h₀ hle
@@ -1011,10 +715,10 @@ theorem core {X X' X₀ X₀' : Scheme.{u}}
   have e₃' : (W'.ι ≫ h₀) ≫ g = (W'.ι ≫ g') ≫ h := by rw [Category.assoc, hh₀, Category.assoc]
   have hΦ : ((pullbackComp g' h).app M ≪≫ (pullbackCongr hh₀.symm).app M ≪≫ ((pullbackComp h₀ g).app M).symm ≪≫
         (Scheme.Modules.pullback h₀).mapIso φ₀ ≪≫ pullbackUnitIso h₀) =
-      (pullbackComp g' h).app M ≪≫ genRestrict M g (g' ≫ h) h₀ hh₀ φ₀ := by
+      (pullbackComp g' h).app M ≪≫ FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.genRestrict M g (g' ≫ h) h₀ hh₀ φ₀ := by
     apply Iso.ext
-    simp only [genRestrict, Iso.trans_hom, Iso.symm_hom, Iso.app_hom, Iso.app_inv, Functor.mapIso_hom,
-      pullbackCongr_hom_app_eq, pullbackCongr_inv_app_eq]
+    simp only [FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.genRestrict, Iso.trans_hom, Iso.symm_hom, Iso.app_hom, Iso.app_inv, Functor.mapIso_hom,
+      pullbackCongr_hom_app_eq, FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.pullbackCongr_inv_app_eq]
 
   rw [genRestrict_precomp M h U.ι Ww.ι r e₁ τa (W'.ι ≫ g') gW egW e₃]
   rw [← pullbackComp_trans_genRestrict_rfl M g U'.ι φ₀]
@@ -1024,16 +728,17 @@ theorem core {X X' X₀ X₀' : Scheme.{u}}
   dsimp only [Functor.comp_obj]
   simp only [trans_symm_trans_trans]
 
-  rw [genRestrict_comp M U.ι (U'.ι ≫ g) gU egU τa (h₀.resLE U' W' hle) ((W'.ι ≫ g') ≫ h) e' (gW ≫ r) Hk1 e₃]
-  rw [genRestrict_comp M g (U'.ι ≫ g) U'.ι rfl φ₀ (h₀.resLE U' W' hle) ((W'.ι ≫ g') ≫ h) e' (W'.ι ≫ h₀) Hp e₃']
+  rw [FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.genRestrict_comp M U.ι (U'.ι ≫ g) gU egU τa (h₀.resLE U' W' hle) ((W'.ι ≫ g') ≫ h) e' (gW ≫ r) Hk1 e₃]
+  rw [FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.genRestrict_comp M g (U'.ι ≫ g) U'.ι rfl φ₀ (h₀.resLE U' W' hle) ((W'.ι ≫ g') ≫ h) e' (W'.ι ≫ h₀) Hp e₃']
   try dsimp only [Functor.comp_obj]
-  simp only [conj_symm_trans_conj]
+  simp only [FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.conj_symm_trans_conj]
   exact (appLE_unitIsoSection h₀ hle _).symm
 
 end UnitAutSectionRefinement
 
+open FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_exists_refinement_transition_eq.UnitAutSectionTransition (pullbackCongr_hom_app_eq)
 open _root_.AlgebraicGeometry.Scheme.Modules _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_unitAutSection_comap_refinement_eq_appLE.AlgebraicGeometry.Scheme.Modules UnitAutSectionTransition RefinementRestriction UnitAutSectionRefinement in
-theorem solution
+theorem _root_.AlgebraicGeometry.Scheme.Modules.unitAutSection_comap_refinement_eq_appLE
     {X X' X₀ X₀' : Scheme.{u}}
     (g : X₀ ⟶ X) [IsAffineHom g] (g' : X₀' ⟶ X') [IsAffineHom g']
     (h : X' ⟶ X) (h₀ : X₀' ⟶ X₀) (hh₀ : h₀ ≫ g = g' ≫ h)
@@ -1068,59 +773,17 @@ theorem solution
   have e₁ : (X'.homOfLE (hlam w) ≫ (h ∣_ 𝒰.U (lam w))) ≫ (𝒰.U (lam w)).ι = (𝒲.U w).ι ≫ h := by
     rw [Category.assoc, morphismRestrict_ι, ← Category.assoc, Scheme.homOfLE_ι]
   have hτ'w : τ' w = (pullbackComp (𝒲.U w).ι h).app M ≪≫
-      genRestrict M (𝒰.U (lam w)).ι ((𝒲.U w).ι ≫ h) (X'.homOfLE (hlam w) ≫ (h ∣_ 𝒰.U (lam w))) e₁ (τ (lam w)) := by
+      FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.genRestrict M (𝒰.U (lam w)).ι ((𝒲.U w).ι ≫ h) (X'.homOfLE (hlam w) ≫ (h ∣_ 𝒰.U (lam w))) e₁ (τ (lam w)) := by
     rw [hτ']
     apply Iso.ext
-    simp only [genRestrict, Iso.trans_hom, Iso.symm_hom, Iso.app_hom, Iso.app_inv, Functor.mapIso_hom,
-      pullbackCongr_hom_app_eq, pullbackCongr_inv_app_eq]
+    simp only [FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.genRestrict, Iso.trans_hom, Iso.symm_hom, Iso.app_hom, Iso.app_inv, Functor.mapIso_hom,
+      pullbackCongr_hom_app_eq, FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.pullbackCongr_inv_app_eq]
   exact core g g' h h₀ hh₀ M (𝒰.U (lam w)) (𝒲.U w) ((𝒰.comap g).U (lam w)) ((𝒲.comap g').U w)
     (g ∣_ 𝒰.U (lam w)) (morphismRestrict_ι g (𝒰.U (lam w))) (g' ∣_ 𝒲.U w) (morphismRestrict_ι g' (𝒲.U w))
     (X'.homOfLE (hlam w) ≫ (h ∣_ 𝒰.U (lam w))) e₁ _ (τ (lam w)) φ₀
     (τ'.comap g' w) (by rw [comap_eq_genRestrict τ' g' w, hτ'w]; rfl) (τ.comap g (lam w)) (comap_eq_genRestrict τ g (lam w))
 end S_AlgebraicGeometry_Scheme_Modules_unitAutSection_comap_refinement_eq_appLE
 end FermatProofs
-end
-section
-attribute [-simp] AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-
-universe u
-
-theorem AlgebraicGeometry.Scheme.Modules.unitAutSection_comap_refinement_eq_appLE
-    {X X' X₀ X₀' : Scheme.{u}}
-    (g : X₀ ⟶ X) [IsAffineHom g] (g' : X₀' ⟶ X') [IsAffineHom g']
-    (h : X' ⟶ X) (h₀ : X₀' ⟶ X₀) (hh₀ : h₀ ≫ g = g' ≫ h)
-    (𝒰 : X.OrderedAffineCover) (𝒲 : X'.OrderedAffineCover) (lam : 𝒲.ι → 𝒰.ι)
-    (hlam : ∀ w, 𝒲.U w ≤ h ⁻¹ᵁ 𝒰.U (lam w))
-    (M : X.Modules) (τ : Scheme.Modules.CechTrivialisation 𝒰 M)
-    (τ' : Scheme.Modules.CechTrivialisation 𝒲 ((Scheme.Modules.pullback h).obj M))
-    (w : 𝒲.ι) (hτ' : τ' w = (((Scheme.Modules.pullbackComp (𝒲.U w).ι h).app M) ≪≫
-          ((Scheme.Modules.pullbackCongr
-              (show (𝒲.U w).ι ≫ h = (X'.homOfLE (hlam w) ≫ (h ∣_ 𝒰.U (lam w))) ≫ (𝒰.U (lam w)).ι by
-                rw [Category.assoc, morphismRestrict_ι, ← Category.assoc, Scheme.homOfLE_ι])).app M) ≪≫
-          ((Scheme.Modules.pullbackComp (X'.homOfLE (hlam w) ≫ (h ∣_ 𝒰.U (lam w))) (𝒰.U (lam w)).ι).app M).symm ≪≫
-          (Scheme.Modules.pullback (X'.homOfLE (hlam w) ≫ (h ∣_ 𝒰.U (lam w)))).mapIso (τ (lam w)) ≪≫
-          Scheme.Modules.pullbackUnitIso (X'.homOfLE (hlam w) ≫ (h ∣_ 𝒰.U (lam w)))))
-    (φ₀ : (Scheme.Modules.pullback g).obj M ≅ SheafOfModules.unit X₀.ringCatSheaf) :
-    Scheme.Modules.unitAutSection ((𝒲.comap g').U w)
-        ((τ'.comap g' w).symm ≪≫
-          ((Scheme.Modules.pullback ((𝒲.comap g').U w).ι).mapIso (((Scheme.Modules.pullbackComp g' h).app M) ≪≫
-          ((Scheme.Modules.pullbackCongr hh₀.symm).app M) ≪≫
-          ((Scheme.Modules.pullbackComp h₀ g).app M).symm ≪≫
-          (Scheme.Modules.pullback h₀).mapIso φ₀ ≪≫
-          Scheme.Modules.pullbackUnitIso h₀) ≪≫
-            Scheme.Modules.pullbackUnitIso ((𝒲.comap g').U w).ι)) =
-      (h₀.appLE ((𝒰.comap g).U (lam w)) ((𝒲.comap g').U w)
-          (show g' ⁻¹ᵁ 𝒲.U w ≤ h₀ ⁻¹ᵁ (g ⁻¹ᵁ 𝒰.U (lam w)) by
-            rw [← Scheme.Hom.comp_preimage, hh₀, Scheme.Hom.comp_preimage]
-            exact fun p hp => hlam w hp)).hom
-        (Scheme.Modules.unitAutSection ((𝒰.comap g).U (lam w))
-          ((τ.comap g (lam w)).symm ≪≫
-            ((Scheme.Modules.pullback ((𝒰.comap g).U (lam w)).ι).mapIso φ₀ ≪≫
-              Scheme.Modules.pullbackUnitIso ((𝒰.comap g).U (lam w)).ι))) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_unitAutSection_comap_refinement_eq_appLE.solution
 end
 section
 namespace FermatProofs.FibreReadingPullback
@@ -1132,7 +795,7 @@ p2m_open "AlgebraicGeometry.SmallExtension AlgebraicGeometry.Scheme.TwoAffineOpe
 
 universe u
 
-theorem solution
+theorem _root_.AlgebraicGeometry.SmallExtension.IsFibreReading.appLE_of_comp_eq
     {B₁ : Type u} [CommRing B₁] {k : Type u} [Field k]
     (V : Type u) [AddCommGroup V] [Module k V] [Module B₁ V] (ι : V →ₗ[B₁] B₁)
     {X X' Xk Xk' : Scheme.{u}}
@@ -1205,32 +868,6 @@ theorem solution
     rw [map_mul, hkcompat, hsq]
 end FibreReadingPullback
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-open AlgebraicGeometry.SmallExtension Scheme.TwoAffineOpenCover
-
-universe u
-
-theorem AlgebraicGeometry.SmallExtension.IsFibreReading.appLE_of_comp_eq
-    {B₁ : Type u} [CommRing B₁] {k : Type u} [Field k]
-    (V : Type u) [AddCommGroup V] [Module k V] [Module B₁ V] (ι : V →ₗ[B₁] B₁)
-    {X X' Xk Xk' : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of B₁)) (f' : X' ⟶ Spec (CommRingCat.of B₁))
-    (fk : Xk ⟶ Spec (CommRingCat.of k)) (fk' : Xk' ⟶ Spec (CommRingCat.of k))
-    (i : Xk ⟶ X) (i' : Xk' ⟶ X')
-    (h : X' ⟶ X) (hh : h ≫ f = f')
-    (hk : Xk' ⟶ Xk) (hhk : hk ≫ i = i' ≫ h) (hfk : hk ≫ fk = fk')
-    (U : X.Opens) (W : Xk.Opens) (hW : W ≤ i ⁻¹ᵁ U)
-    (U' : X'.Opens) (hU' : U' ≤ h ⁻¹ᵁ U) (W' : Xk'.Opens) (hW' : W' ≤ i' ⁻¹ᵁ U') (hWk : W' ≤ hk ⁻¹ᵁ W)
-    (δ : Γ(X, U)) (w : Module.Dual k V →ₗ[k] (OModulePresheaf.unit fk).obj W)
-    (w' : Module.Dual k V →ₗ[k] (OModulePresheaf.unit fk').obj W')
-    (hw' : ∀ ξ : Module.Dual k V, w' ξ = (hk.appLE W W' hWk).hom (w ξ))
-    (hw : IsFibreReading V ι f fk i U W hW δ w) :
-    IsFibreReading V ι f' fk' i' U' W' hW' ((h.appLE U U' hU').hom δ) w' := by p2m_exact_reverting @_root_.FermatProofs.FibreReadingPullback.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_SmallExtension_exists_isPicDeformationCocycle_pullback_eq_unitPullback
@@ -1534,43 +1171,4 @@ theorem solution
       exact hneg
 end S_AlgebraicGeometry_SmallExtension_exists_isPicDeformationCocycle_pullback_eq_unitPullback
 end FermatProofs
-end
-section
-attribute [-simp] AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing AlgebraicGeometry.SmallExtension
-  Scheme.TwoAffineOpenCover
-
-universe u
-
-theorem AlgebraicGeometry.SmallExtension.exists_isPicDeformationCocycle_pullback_eq_unitPullback
-    {B₁ : Type u} [CommRing B₁] {k : Type u} [Field k]
-    (V : Type u) [AddCommGroup V] [Module k V] [Module B₁ V] (ι : V →ₗ[B₁] B₁)
-    (hJ : ∀ v w : V, ι v * ι w = 0)
-    {X X' X₀ X₀' Xk Xk' : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of B₁)) (f' : X' ⟶ Spec (CommRingCat.of B₁))
-    (g : X₀ ⟶ X) [IsAffineHom g] (g' : X₀' ⟶ X') [IsAffineHom g']
-    (fk : Xk ⟶ Spec (CommRingCat.of k)) (fk' : Xk' ⟶ Spec (CommRingCat.of k))
-    (i : Xk ⟶ X) [IsAffineHom i] (i' : Xk' ⟶ X') [IsAffineHom i']
-    (h : X' ⟶ X) (hh : h ≫ f = f')
-    (h₀ : X₀' ⟶ X₀) (hh₀ : h₀ ≫ g = g' ≫ h)
-    (hk : Xk' ⟶ Xk) (hhk : hk ≫ i = i' ≫ h) (hfk : hk ≫ fk = fk')
-    (𝒰 : X.OrderedAffineCover) (𝒲 : X'.OrderedAffineCover) (lam : 𝒲.ι → 𝒰.ι)
-    (hlam : ∀ w, 𝒲.U w ≤ h ⁻¹ᵁ 𝒰.U (lam w))
-    (hlamk : ∀ w, (𝒲.comap i').U w ≤ hk ⁻¹ᵁ (𝒰.comap i).U (lam w))
-    (M : X.Modules) (φ₀ : (Scheme.Modules.pullback g).obj M ≅ SheafOfModules.unit X₀.ringCatSheaf)
-    (w : Module.Dual k V →ₗ[k] (OModulePresheaf.unit fk).cochain (𝒰.comap i) 1)
-    (hw : IsPicDeformationCocycle V ι f fk i g 𝒰 M φ₀ w) :
-    ∃ w' : Module.Dual k V →ₗ[k] (OModulePresheaf.unit fk').cochain (𝒲.comap i') 1,
-      (∀ ξ : Module.Dual k V,
-        w' ξ = OModulePresheaf.unitPullback (πX := fk') hk (𝒲.comap i') (𝒰.comap i) lam hlamk 1 (w ξ)) ∧
-      IsPicDeformationCocycle V ι f' fk' i' g' 𝒲 ((Scheme.Modules.pullback h).obj M)
-        (((Scheme.Modules.pullbackComp g' h).app M) ≪≫
-          ((Scheme.Modules.pullbackCongr hh₀.symm).app M) ≪≫
-          ((Scheme.Modules.pullbackComp h₀ g).app M).symm ≪≫
-          (Scheme.Modules.pullback h₀).mapIso φ₀ ≪≫
-          Scheme.Modules.pullbackUnitIso h₀)
-        w' := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_SmallExtension_exists_isPicDeformationCocycle_pullback_eq_unitPullback.solution
 end

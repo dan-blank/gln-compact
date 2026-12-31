@@ -23,7 +23,7 @@ p2m_open "GoodReductionJacobian.RelativeGroupLaw"
 variable {R : Type u} [CommRing R]
 variable {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)}
 
-private theorem _root_.GoodReductionJacobian.RelativeGroupLaw.one_coe_eq_comp_one (G : RelativeGroupLaw R f) {T : Scheme.{u}}
+theorem _root_.GoodReductionJacobian.RelativeGroupLaw.one_coe_eq_comp_one (G : RelativeGroupLaw R f) {T : Scheme.{u}}
     (t : T ⟶ Spec (CommRingCat.of R)) :
     (G.one t).1 = t ≫ (G.one (𝟙 (Spec (CommRingCat.of R)))).1 := by
   have h : schemeHomOverComp t (Category.comp_id t) (G.one (𝟙 _)) = G.one t :=
@@ -73,12 +73,12 @@ theorem axiomAnchor : True := by
   have _ := @propext True True Iff.rfl
   trivial
 
-private def _root_.GoodReductionJacobian.RelativeGroupLaw.groupLawUnitSection (G : RelativeGroupLaw R f) : Spec (CommRingCat.of R) ⟶ A :=
+def _root_.GoodReductionJacobian.RelativeGroupLaw.groupLawUnitSection (G : RelativeGroupLaw R f) : Spec (CommRingCat.of R) ⟶ A :=
   (G.one (𝟙 (Spec (CommRingCat.of R)))).1
 
 p2m_export "GoodReductionJacobian.RelativeGroupLaw" "groupLawUnitSection"
 
-private theorem _root_.GoodReductionJacobian.RelativeGroupLaw.groupLawUnitSection_comp (G : RelativeGroupLaw R f) :
+theorem _root_.GoodReductionJacobian.RelativeGroupLaw.groupLawUnitSection_comp (G : RelativeGroupLaw R f) :
     G.groupLawUnitSection ≫ f = 𝟙 (Spec (CommRingCat.of R)) :=
   (G.one (𝟙 (Spec (CommRingCat.of R)))).2
 

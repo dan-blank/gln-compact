@@ -2,6 +2,9 @@ import ForMathlib.Compatibility.MemLp
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.CurveModel.ExistenceOverPerfectField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.FieldTheory.FiniteExtensions.AdjoinRangeFiniteDimensional
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.DimensionTheory.KrullCurveThroughTwoPoints
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothProper.ConnectingPointsProper
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RationalMaps.DomainValuationRingStalk
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.CurveStalkValuationRing
 section
 namespace FermatProofs.S_AlgebraicGeometry_exists_smoothProperCurve_opens_hom_comp_eq_of_ringKrullDim_eq_one
 attribute [-instance] AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
@@ -17,122 +20,9 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicCurve
 
 namespace NormalizationOpenCurve
 
-section Spread
-
-variable {X Y S : Scheme.{u}}
-
-theorem fromSpecStalkOfMem_eq_of_specializes (U : X.Opens) {ξ x : X} (h : ξ ⤳ x)
-    (hx : x ∈ U) (hξ : ξ ∈ U) :
-    U.fromSpecStalkOfMem ξ hξ =
-      Spec.map (X.presheaf.stalkSpecializes h) ≫ U.fromSpecStalkOfMem x hx := by
-  rw [← cancel_mono U.ι, Category.assoc, Scheme.Opens.fromSpecStalkOfMem_ι,
-    Scheme.Opens.fromSpecStalkOfMem_ι, Scheme.SpecMap_stalkSpecializes_fromSpecStalk]
-
-theorem partialMap_fromSpecStalkOfMem_eq_of_specializes (f : X.PartialMap Y) {ξ x : X}
-    (h : ξ ⤳ x) (hx : x ∈ f.domain) (hξ : ξ ∈ f.domain) :
-    f.fromSpecStalkOfMem hξ =
-      Spec.map (X.presheaf.stalkSpecializes h) ≫ f.fromSpecStalkOfMem hx := by
-  change f.domain.fromSpecStalkOfMem ξ hξ ≫ f.hom =
-    Spec.map (X.presheaf.stalkSpecializes h) ≫ f.domain.fromSpecStalkOfMem x hx ≫ f.hom
-  rw [fromSpecStalkOfMem_eq_of_specializes f.domain h hx hξ, Category.assoc]
-
-theorem partialMap_fromFunctionField_eq_of_mem [IrreducibleSpace X] (f : X.PartialMap Y)
-    {x : X} (hx : x ∈ f.domain) :
-    f.fromFunctionField =
-      Spec.map (X.presheaf.stalkSpecializes (genericPoint_specializes x)) ≫
-        f.fromSpecStalkOfMem hx :=
-  partialMap_fromSpecStalkOfMem_eq_of_specializes f (genericPoint_specializes x) hx
-    ((genericPoint_specializes _).mem_open f.domain.2 f.dense_domain.nonempty.choose_spec)
-
-theorem ofHom_algebraMap_stalk_functionField [IrreducibleSpace X] (x : X) :
-    CommRingCat.ofHom (algebraMap (X.presheaf.stalk x) X.functionField) =
-      X.presheaf.stalkSpecializes ((genericPoint_spec X).specializes trivial) := by
-  simp_rw [RingHom.algebraMap_toAlgebra]
-  exact CommRingCat.ofHom_hom _
-
-end Spread
-
-section LocalRings
-
-theorem valuationRing_of_surjective {A B : Type*} [CommRing A] [IsDomain A]
-    [ValuationRing A]
-    [CommRing B] [IsDomain B] (f : A →+* B) (hf : Function.Surjective f) : ValuationRing B := by
-  have : PreValuationRing B := ⟨fun a b => by
-    obtain ⟨a, rfl⟩ := hf a
-    obtain ⟨b, rfl⟩ := hf b
-    obtain ⟨c, h | h⟩ := ValuationRing.cond a b
-    · exact ⟨f c, Or.inl (by rw [← map_mul, h])⟩
-    · exact ⟨f c, Or.inr (by rw [← map_mul, h])⟩⟩
-  exact ⟨⟩
-
-theorem valuationRing_localization_atPrime {R B : Type*} [CommRing R] [CommRing B]
-    [Algebra R B] [IsDomain B] [IsNoetherianRing B] [Algebra.EssFiniteType R B]
-    (q : Ideal B) [q.IsPrime] [Algebra.IsUnramifiedAt R q] (hp : (q.under R).IsPrincipal) :
-    ValuationRing (Localization.AtPrime q) := by
-  let := Localization.AtPrime.algebraOfLiesOver (q.under R) q
-  have hmap := ((Algebra.isUnramifiedAt_iff_map_eq R (q.under R) q).mp inferInstance).2
-  have hprinc : (IsLocalRing.maximalIdeal (Localization.AtPrime q)).IsPrincipal := by
-    rw [← hmap]
-    obtain ⟨π, hπ⟩ := hp
-    refine ⟨⟨algebraMap R _ π, ?_⟩⟩
-    rw [hπ, Ideal.submodule_span_eq, Ideal.map_span, Set.image_singleton,
-      Ideal.submodule_span_eq]
-  have : IsNoetherianRing (Localization.AtPrime q) :=
-    IsLocalization.isNoetherianRing q.primeCompl _ inferInstance
-  exact ((tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain
-    (Localization.AtPrime q)).out 5 2).mp hprinc
-
-theorem isPrincipalIdealRing_mvPolynomial_fin_one (K : Type*) [Field K] :
-    IsPrincipalIdealRing (MvPolynomial (Fin 1) K) :=
-  let e : MvPolynomial (Fin 1) K ≃ₐ[K] Polynomial K := MvPolynomial.uniqueAlgEquiv K (Fin 1)
-  IsPrincipalIdealRing.of_surjective e.symm.toRingEquiv.toRingHom e.symm.surjective
-
-theorem valuationRing_stalk {K : Type u} [Field K] {C : Scheme.{u}}
-    (c : C ⟶ Spec (CommRingCat.of K)) [IsIntegral C] [SmoothOfRelativeDimension 1 c] (x : C) :
-    ValuationRing (C.presheaf.stalk x) := by
-  obtain ⟨U, hU, V, hV, hxV, e, hstd⟩ :=
-    SmoothOfRelativeDimension.exists_isStandardSmoothOfRelativeDimension (n := 1) (f := c) x
-  have hU' : U = ⊤ := top_unique fun y _ => by
-    have : Subsingleton ↥(Spec (.of K)) := inferInstanceAs (Subsingleton (PrimeSpectrum K))
-    rw [Subsingleton.elim y (c x)]
-    exact e hxV
-  subst hU'
-  let ι : K ≃+* Γ(Spec (.of K), ⊤) := (Scheme.ΓSpecIso (.of K)).commRingCatIsoToRingEquiv.symm
-  have hφ : ((c.appLE ⊤ V e).hom.comp ι.toRingHom).IsStandardSmoothOfRelativeDimension 1 := by
-    simpa using hstd.comp (RingHom.IsStandardSmoothOfRelativeDimension.equiv ι)
-  obtain ⟨g, -, hg⟩ := hφ.exists_etale_mvPolynomial
-  algebraize [g]
-  have : Nonempty V := ⟨⟨x, hxV⟩⟩
-  have : IsDomain Γ(C, V) := IsIntegral.component_integral V
-  have : IsNoetherianRing Γ(C, V) :=
-    Algebra.FiniteType.isNoetherianRing (MvPolynomial (Fin 1) K) Γ(C, V)
-  have := isPrincipalIdealRing_mvPolynomial_fin_one K
-  let q : Ideal Γ(C, V) := (hV.primeIdealOf ⟨x, hxV⟩).asIdeal
-  have hq : ValuationRing (Localization.AtPrime q) :=
-    valuationRing_localization_atPrime (R := MvPolynomial (Fin 1) K) q
-      (IsPrincipalIdealRing.principal _)
-  show ValuationRing (C.presheaf.stalk ((⟨x, hxV⟩ : V) : C))
-  let := C.presheaf.algebra_section_stalk (⟨x, hxV⟩ : V)
-  have := hV.isLocalization_stalk ⟨x, hxV⟩
-  let eqv := IsLocalization.algEquiv q.primeCompl (Localization.AtPrime q)
-    (C.presheaf.stalk ((⟨x, hxV⟩ : V) : C))
-  exact valuationRing_of_surjective eqv.toRingEquiv.toRingHom eqv.surjective
-
-end LocalRings
-
 section Extend
 
 variable {K : Type u} [Field K]
-
-theorem isSeparated_of_over {Y : Scheme.{u}} (g : Y ⟶ Spec (CommRingCat.of K))
-    [IsSeparated g] : Y.IsSeparated :=
-  ⟨by rw [← terminal.comp_from g]; infer_instance⟩
-
-theorem existence_of_isProper {Y T : Scheme.{u}} (g : Y ⟶ T) [IsProper g] :
-    ValuativeCriterion.Existence g := by
-  have h : IsProper g := inferInstance
-  rw [IsProper.eq_valuativeCriterion] at h
-  exact h.1.1.1.existence
 
 theorem fromSpecStalk_comp_eq {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of K)) (z : C) :
     C.fromSpecStalk z ≫ c =
@@ -159,135 +49,13 @@ theorem fromSpecStalk_comp_eq {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of K
 
 end Extend
 
-section Ticket
-
-theorem exists_ltSeries_comap_eq_last {R S : Type*} [CommRing R] [CommRing S]
-    [Algebra R S] [Algebra.IsIntegral R S] (hinj : Function.Injective (algebraMap R S))
-    (l : LTSeries (PrimeSpectrum R)) :
-    ∃ L : LTSeries (PrimeSpectrum S), L.length = l.length ∧
-      PrimeSpectrum.comap (algebraMap R S) L.last = l.last := by
-  have : FaithfulSMul R S := (faithfulSMul_iff_algebraMap_injective R S).mpr hinj
-  induction l using RelSeries.inductionOn' with
-  | singleton x =>
-    obtain ⟨q, hq⟩ := Algebra.IsIntegral.comap_surjective R S x
-    exact ⟨RelSeries.singleton _ q, rfl, hq⟩
-  | snoc l x hx ih =>
-    obtain ⟨L, hlen, hlast⟩ := ih
-    have hle : L.last.asIdeal.comap (algebraMap R S) ≤ x.asIdeal := by
-      have h1 : PrimeSpectrum.comap (algebraMap R S) L.last ≤ x := hlast ▸ le_of_lt hx
-      exact (PrimeSpectrum.asIdeal_le_asIdeal _ _).mpr h1
-    obtain ⟨Q, hQge, hQprime, hQcomap⟩ :=
-      Ideal.exists_ideal_over_prime_of_isIntegral x.asIdeal L.last.asIdeal hle
-    have hlx : l.last < x := hx
-    have hQlt : L.last < (⟨Q, hQprime⟩ : PrimeSpectrum S) := by
-      refine lt_of_le_of_ne ((PrimeSpectrum.asIdeal_le_asIdeal _ _).mp hQge) ?_
-      intro h
-      refine absurd ?_ (ne_of_lt hlx)
-      calc l.last = PrimeSpectrum.comap (algebraMap R S) L.last := hlast.symm
-        _ = PrimeSpectrum.comap (algebraMap R S) ⟨Q, hQprime⟩ := by rw [h]
-        _ = x := PrimeSpectrum.ext hQcomap
-    refine ⟨L.snoc ⟨Q, hQprime⟩ hQlt, by simp [hlen], ?_⟩
-    simp only [RelSeries.last_snoc]
-    exact PrimeSpectrum.ext hQcomap
-
-theorem ringKrullDim_eq_of_isIntegral_of_injective {R S : Type*} [CommRing R] [CommRing S]
-    [Algebra R S] [Algebra.IsIntegral R S] (hinj : Function.Injective (algebraMap R S)) :
-    ringKrullDim R = ringKrullDim S := by
-  refine le_antisymm ?_ ?_
-  · change Order.krullDim (PrimeSpectrum R) ≤ Order.krullDim (PrimeSpectrum S)
-    refine iSup_le fun l => ?_
-    obtain ⟨L, hlen, -⟩ := exists_ltSeries_comap_eq_last hinj l
-    rw [← hlen]
-    exact Order.LTSeries.length_le_krullDim L
-  · change Order.krullDim (PrimeSpectrum S) ≤ Order.krullDim (PrimeSpectrum R)
-    refine Order.krullDim_le_of_strictMono (PrimeSpectrum.comap (algebraMap R S)) ?_
-    intro q1 q2 hlt
-    rw [← PrimeSpectrum.asIdeal_lt_asIdeal]
-    obtain ⟨y, hy2, hy1⟩ := SetLike.exists_of_lt ((PrimeSpectrum.asIdeal_lt_asIdeal _ _).mpr hlt)
-    exact Ideal.under_lt_under_of_integral_mem_sdiff
-      ((PrimeSpectrum.asIdeal_le_asIdeal _ _).mpr hlt.le) ⟨hy2, hy1⟩
-      (Algebra.IsIntegral.isIntegral y)
-
-theorem ringKrullDim_eq_of_ringHom_isIntegral_of_injective {R S : Type*} [CommRing R]
-    [CommRing S] (f : R →+* S) (hint : f.IsIntegral) (hinj : Function.Injective f) :
-    ringKrullDim R = ringKrullDim S := by
-  algebraize [f]
-  exact ringKrullDim_eq_of_isIntegral_of_injective hinj
-
-theorem ringKrullDim_mvPolynomial_fin (k : Type u) [Field k] (s : ℕ) :
-    ringKrullDim (MvPolynomial (Fin s) k) = s := by
-  rw [MvPolynomial.ringKrullDim_of_isNoetherianRing_of_finite, ringKrullDim_eq_zero_of_field, zero_add,
-    Nat.card_eq_fintype_card, Fintype.card_fin]
-
-theorem exists_transcendental_finiteDimensional (k : Type u) (A : Type v) [Field k] [CommRing A]
-    [IsDomain A] [Algebra k A] [Algebra.FiniteType k A] (hA : ringKrullDim A = 1) :
-    ∃ x : FractionRing A, Transcendental k x ∧
-      FiniteDimensional (IntermediateField.adjoin k ({x} : Set (FractionRing A)))
-        (FractionRing A) := by
-  obtain ⟨s, g, hinj, hfin⟩ := exists_finite_inj_algHom_of_fg k A
-  have hs : s = 1 := by
-    have h := ringKrullDim_eq_of_ringHom_isIntegral_of_injective g.toRingHom
-      (RingHom.Finite.to_isIntegral hfin) hinj
-    rw [ringKrullDim_mvPolynomial_fin, hA] at h
-    have h' : ((s : ℕ∞) : WithBot ℕ∞) = ((1 : ℕ) : ℕ∞) := h
-    have h'' : (s : ℕ∞) = ((1 : ℕ) : ℕ∞) := WithBot.coe_injective h'
-    exact_mod_cast h''
-  subst hs
-  set L := FractionRing A
-  let R := MvPolynomial (Fin 1) k
-  let x₀ : A := g (MvPolynomial.X 0)
-  let x : L := algebraMap A L x₀
-
-  have haeval : MvPolynomial.aeval (fun i : Fin 1 => g (MvPolynomial.X i)) = g := by
-    apply MvPolynomial.algHom_ext
-    intro i
-    simp
-  have hind : AlgebraicIndependent k (fun i : Fin 1 => g (MvPolynomial.X i)) := by
-    rw [algebraicIndependent_iff_injective_aeval, haeval]
-    exact hinj
-  have hx₀ : Transcendental k x₀ := hind.transcendental 0
-  have hx : Transcendental k x :=
-    (transcendental_algebraMap_iff (IsFractionRing.injective A L)).mpr hx₀
-  refine ⟨x, hx, ?_⟩
-
-  set E := IntermediateField.adjoin k ({x} : Set L)
-  let : Algebra R A := g.toRingHom.toAlgebra
-  have : Module.Finite R A := hfin
-  have hxE : x ∈ E := IntermediateField.mem_adjoin_simple_self k x
-  have hgen : (IsScalarTower.toAlgHom k A L).comp g = MvPolynomial.aeval (fun _ : Fin 1 => x) := by
-    apply MvPolynomial.algHom_ext
-    intro i
-    obtain rfl : i = 0 := Subsingleton.elim _ _
-    simp [x, x₀]
-  have hrange : ∀ r : R, algebraMap A L (algebraMap R A r) ∈ (algebraMap E L).range := by
-    intro r
-    have h1 : algebraMap A L (algebraMap R A r) = MvPolynomial.aeval (fun _ : Fin 1 => x) r := by
-      rw [← hgen]; rfl
-    have h2 : MvPolynomial.aeval (fun _ : Fin 1 => x) r ∈ E.toSubalgebra := by
-      have hr : MvPolynomial.aeval (fun _ : Fin 1 => x) r ∈
-          (MvPolynomial.aeval (R := k) (fun _ : Fin 1 => x)).range := ⟨r, rfl⟩
-      rw [← Algebra.adjoin_range_eq_range_aeval] at hr
-      exact (Algebra.adjoin_le (by rintro _ ⟨_, rfl⟩; exact hxE) : _ ≤ E.toSubalgebra) hr
-    rw [h1]
-    exact ⟨⟨_, h2⟩, rfl⟩
-  have hfd := RingHom.finiteDimensional_adjoin_range_of_finite_of_forall_mem_range
-    (R := R) (S := A) (E := E) (K := L) (algebraMap A L) hrange
-  have htop : IntermediateField.adjoin E (Set.range (algebraMap A L)) = ⊤ := by
-    rw [eq_top_iff]
-    intro l _
-    obtain ⟨a, b, -, rfl⟩ := IsFractionRing.div_surjective (A := A) l
-    exact div_mem (IntermediateField.subset_adjoin _ _ ⟨a, rfl⟩)
-      (IntermediateField.subset_adjoin _ _ ⟨b, rfl⟩)
-  rw [htop] at hfd
-  exact LinearEquiv.finiteDimensional
-    (IntermediateField.topEquiv (F := E) (E := L)).toLinearEquiv
-
-end Ticket
-
 section Centre
 
 variable {k : Type u} [Field k] {L : Type u} [Field L] [Algebra k L]
 
+open AlgebraicGeometry (valuationRing_stalk_of_smoothOfRelativeDimension_one)
+open FermatProofs.S_AlgebraicGeometry_Scheme_PartialMap_mem_domain_toRationalMap_of_valuationRing_stalk.ValuativePartialMap (ofHom_algebraMap_stalk_functionField)
+open FermatProofs.S_AlgebraicGeometry_exists_smoothProperCurve_hom_comp_eq_of_ringKrullDim_eq_one.NormalizationCurveExtension (existence_of_isProper)
 theorem exists_place_le_and_subset_nonunits (M : CurveModel k L) (A : Type u) [CommRing A]
     [Algebra k A] [Algebra A L] [IsScalarTower k A L]
     (hinj : Function.Injective (algebraMap A L)) (𝔪 : Ideal A) [h𝔪 : 𝔪.IsMaximal] (h𝔪0 : 𝔪 ≠ ⊥) :
@@ -363,7 +131,7 @@ theorem exists_place_le_and_subset_nonunits (M : CurveModel k L) (A : Type u) [C
     rfl
 
   have hvz : ValuationRing (C.presheaf.stalk (l (IsLocalRing.closedPoint V))) :=
-    valuationRing_stalk M.toBase _
+    valuationRing_stalk_of_smoothOfRelativeDimension_one M.toBase _
   let W : ValuationSubring L :=
     { toSubring := g.range
       mem_or_inv_mem' := fun x => by
@@ -427,7 +195,9 @@ theorem isClosed_singleton_opens {X : Scheme.{u}} (U : X.Opens) (x : X) (hx : x 
   rw [this]
   exact hcl.preimage U.ι.continuous
 
-theorem main {k : Type u} [Field k] [IsAlgClosed k] {Y : Scheme.{u}}
+open FermatProofs.S_AlgebraicGeometry_Scheme_PartialMap_mem_domain_toRationalMap_of_valuationRing_stalk.ValuativePartialMap (ofHom_algebraMap_stalk_functionField partialMap_fromFunctionField_eq_of_mem)
+open FermatProofs.S_AlgebraicGeometry_exists_smoothProperCurve_hom_comp_eq_of_ringKrullDim_eq_one.NormalizationCurveExtension (exists_transcendental_finiteDimensional isSeparated_of_over)
+theorem _root_.AlgebraicGeometry.exists_smoothProperCurve_opens_hom_comp_eq_of_ringKrullDim_eq_one {k : Type u} [Field k] [IsAlgClosed k] {Y : Scheme.{u}}
     (y : Y ⟶ Spec (CommRingCat.of k))
     [IsSeparated y] [LocallyOfFiniteType y] (A : Type u) [CommRing A] [IsDomain A] [Algebra k A]
     [Algebra.FiniteType k A] (hA : ringKrullDim A = 1) (φ : Spec (CommRingCat.of A) ⟶ Y)
@@ -628,44 +398,8 @@ end NormalizationOpenCurve
 
 end
 
-open CategoryTheory AlgebraicGeometry in
-theorem solution
-    {k : Type u} [Field k] [IsAlgClosed k] {Y : Scheme.{u}} (y : Y ⟶ Spec (CommRingCat.of k))
-    [IsSeparated y] [LocallyOfFiniteType y] (A : Type u) [CommRing A] [IsDomain A] [Algebra k A]
-    [Algebra.FiniteType k A] (hA : ringKrullDim A = 1) (φ : Spec (CommRingCat.of A) ⟶ Y)
-    (hφ : φ ≫ y = Spec.map (CommRingCat.ofHom (algebraMap k A))) :
-    ∃ (C : Scheme.{u}) (c : C ⟶ Spec (CommRingCat.of k)) (_ : IsProper c)
-      (_ : SmoothOfRelativeDimension 1 c) (_ : IsIntegral C) (U : C.Opens)
-      (ψ : (U : Scheme.{u}) ⟶ Y), ψ ≫ y = U.ι ≫ c ∧
-      ∀ a : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of A),
-        a ≫ Spec.map (CommRingCat.ofHom (algebraMap k A)) = 𝟙 _ →
-        ∃ p : Spec (CommRingCat.of k) ⟶ (U : Scheme.{u}), p ≫ U.ι ≫ c = 𝟙 _ ∧ p ≫ ψ = a ≫ φ :=
-  NormalizationOpenCurve.main y A hA φ hφ
 end S_AlgebraicGeometry_exists_smoothProperCurve_opens_hom_comp_eq_of_ringKrullDim_eq_one
 end FermatProofs
-end
-section
-attribute [-instance] AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation
-attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
-attribute [-simp] AlgebraicCurve.CurveModel.mk.injEq AlgebraicCurve.CurveModel.mk.sizeOf_spec AlgebraicCurve.Place.mk.injEq AlgebraicCurve.Divisor.degree_single AlgebraicCurve.Divisor.smul_single AlgebraicCurve.Place.smul_toValuationSubring AlgebraicCurve.Place.heightOneSpectrum_asIdeal AlgebraicCurve.Place.coe_algebraMap AlgebraicCurve.Place.ord_one AlgebraicCurve.Place.coe_smulRingEquiv_apply AlgebraicCurve.Pic0.coe_degZeroSMulHom AlgebraicCurve.Place.deg_smul AlgebraicCurve.Pic0.mk_zero AlgebraicCurve.Place.mk.sizeOf_spec AlgebraicCurve.Divisor.degree_smul AlgebraicCurve.Pic0.mk_add AlgebraicCurve.Place.ord_zero AlgebraicCurve.Place.ofHeightOneSpectrum_toValuationSubring AlgebraicCurve.CurveModel.coe_gInf AlgebraicCurve.CurveModel.coe_tInvChart AlgebraicCurve.CurveModel.ιInf_gluedToBase_assoc AlgebraicCurve.CurveModel.ιInf_gluedToBase AlgebraicCurve.CurveModel.primeOfι₀_asIdeal AlgebraicCurve.CurveModel.coe_tChart AlgebraicCurve.CurveModel.ι₀_gluedToBase_assoc AlgebraicCurve.CurveModel.primeOfιInf_asIdeal AlgebraicCurve.CurveModel.ι₀_gluedToBase AlgebraicCurve.CurveModel.coe_parameterSubConst AlgebraicCurve.CurveModel.coe_primeEquivChartPlaces AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply
-
-set_option autoImplicit false
-
-universe u
-
-open CategoryTheory AlgebraicGeometry
-
-theorem AlgebraicGeometry.exists_smoothProperCurve_opens_hom_comp_eq_of_ringKrullDim_eq_one
-    {k : Type u} [Field k] [IsAlgClosed k] {Y : Scheme.{u}} (y : Y ⟶ Spec (CommRingCat.of k))
-    [IsSeparated y] [LocallyOfFiniteType y] (A : Type u) [CommRing A] [IsDomain A] [Algebra k A]
-    [Algebra.FiniteType k A] (hA : ringKrullDim A = 1) (φ : Spec (CommRingCat.of A) ⟶ Y)
-    (hφ : φ ≫ y = Spec.map (CommRingCat.ofHom (algebraMap k A))) :
-    ∃ (C : Scheme.{u}) (c : C ⟶ Spec (CommRingCat.of k)) (_ : IsProper c)
-      (_ : SmoothOfRelativeDimension 1 c) (_ : IsIntegral C) (U : C.Opens)
-      (ψ : (U : Scheme.{u}) ⟶ Y), ψ ≫ y = U.ι ≫ c ∧
-      ∀ a : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of A),
-        a ≫ Spec.map (CommRingCat.ofHom (algebraMap k A)) = 𝟙 _ →
-        ∃ p : Spec (CommRingCat.of k) ⟶ (U : Scheme.{u}), p ≫ U.ι ≫ c = 𝟙 _ ∧ p ≫ ψ = a ≫ φ := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_exists_smoothProperCurve_opens_hom_comp_eq_of_ringKrullDim_eq_one.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_mem_of_isSeparated_of_forall_smoothProperCurve_opens_mem
@@ -683,12 +417,6 @@ namespace OpenCurveConnectedness
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {Y : Scheme.{u}} (y : Y ⟶ Spec (CommRingCat.of k))
 
-noncomputable abbrev pt (p : Spec (CommRingCat.of k) ⟶ Y) : Y := p (IsLocalRing.closedPoint k)
-
-theorem isClosed_pt [LocallyOfFiniteType y] (p : Spec (CommRingCat.of k) ⟶ Y) (hp : p ≫ y = 𝟙 _) :
-    IsClosed ({pt p} : Set Y) :=
-  ((pointEquivClosedPoint y) ⟨p, hp⟩).2
-
 def CurveStable (S : Set (Spec (CommRingCat.of k) ⟶ Y)) : Prop :=
   ∀ (C : Scheme.{u}) (c : C ⟶ Spec (CommRingCat.of k)) [IsProper c]
     [SmoothOfRelativeDimension 1 c] [IsIntegral C] (U : C.Opens) (ψ : (U : Scheme.{u}) ⟶ Y),
@@ -700,23 +428,7 @@ section Link
 
 variable {U : Y.Opens} (hU : IsAffineOpen U)
 
-omit [IsAlgClosed k] in
-
-noncomputable def algHomK : CommRingCat.of k ⟶ Γ(Y, U) := Spec.preimage (hU.fromSpec ≫ y)
-
-omit [IsAlgClosed k] in
-theorem spec_map_algHomK : Spec.map (algHomK y hU) = hU.fromSpec ≫ y := Spec.map_preimage _
-
-omit [IsAlgClosed k] in
-
-@[reducible] noncomputable def algK : Algebra k Γ(Y, U) := (algHomK y hU).hom.toAlgebra
-
-omit [IsAlgClosed k] in
-theorem finiteType_algK [LocallyOfFiniteType y] : @Algebra.FiniteType k Γ(Y, U) _ _ (algK y hU) := by
-  have h : LocallyOfFiniteType (Spec.map (algHomK y hU)) := by
-    rw [spec_map_algHomK]; infer_instance
-  exact (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).mp h
-
+open FermatProofs.S_AlgebraicGeometry_mem_of_isProper_of_forall_smoothProperCurve_mem.ProperCurveConnectedness (algHomK algK finiteType_algK isClosed_pt pt spec_map_algHomK)
 include hU in
 
 theorem link [IsSeparated y] [LocallyOfFiniteType y] [IsIntegral Y]
@@ -813,6 +525,7 @@ theorem link [IsSeparated y] [LocallyOfFiniteType y] [IsIntegral Y]
 
 end Link
 
+open FermatProofs.S_AlgebraicGeometry_mem_of_isProper_of_forall_smoothProperCurve_mem.ProperCurveConnectedness (pt)
 theorem main [IsSeparated y] [LocallyOfFiniteType y] [IsIntegral Y]
     (S : Set (Spec (CommRingCat.of k) ⟶ Y))
     (y₀ : Spec (CommRingCat.of k) ⟶ Y) (hy₀ : y₀ ≫ y = 𝟙 _) (h₀ : y₀ ∈ S)
@@ -838,7 +551,7 @@ theorem main [IsSeparated y] [LocallyOfFiniteType y] [IsIntegral Y]
 end OpenCurveConnectedness
 
 open OpenCurveConnectedness in
-theorem solution
+theorem _root_.AlgebraicGeometry.mem_of_isSeparated_of_forall_smoothProperCurve_opens_mem
     {k : Type u} [Field k] [IsAlgClosed k] {Y : Scheme.{u}} (y : Y ⟶ Spec (CommRingCat.of k))
     [IsSeparated y] [LocallyOfFiniteType y] [IsIntegral Y]
     (S : Set (Spec (CommRingCat.of k) ⟶ Y))
@@ -852,27 +565,4 @@ theorem solution
   OpenCurveConnectedness.main y S y₀ hy₀ h₀ hS y₁ hy₁
 end S_AlgebraicGeometry_mem_of_isSeparated_of_forall_smoothProperCurve_opens_mem
 end FermatProofs
-end
-section
-attribute [-instance] AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation
-attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
-attribute [-simp] AlgebraicCurve.CurveModel.mk.injEq AlgebraicCurve.CurveModel.mk.sizeOf_spec AlgebraicCurve.Place.mk.injEq AlgebraicCurve.Divisor.degree_single AlgebraicCurve.Divisor.smul_single AlgebraicCurve.Place.smul_toValuationSubring AlgebraicCurve.Place.heightOneSpectrum_asIdeal AlgebraicCurve.Place.coe_algebraMap AlgebraicCurve.Place.ord_one AlgebraicCurve.Place.coe_smulRingEquiv_apply AlgebraicCurve.Pic0.coe_degZeroSMulHom AlgebraicCurve.Place.deg_smul AlgebraicCurve.Pic0.mk_zero AlgebraicCurve.Place.mk.sizeOf_spec AlgebraicCurve.Divisor.degree_smul AlgebraicCurve.Pic0.mk_add AlgebraicCurve.Place.ord_zero AlgebraicCurve.Place.ofHeightOneSpectrum_toValuationSubring AlgebraicCurve.CurveModel.coe_gInf AlgebraicCurve.CurveModel.coe_tInvChart AlgebraicCurve.CurveModel.ιInf_gluedToBase_assoc AlgebraicCurve.CurveModel.ιInf_gluedToBase AlgebraicCurve.CurveModel.primeOfι₀_asIdeal AlgebraicCurve.CurveModel.coe_tChart AlgebraicCurve.CurveModel.ι₀_gluedToBase_assoc AlgebraicCurve.CurveModel.primeOfιInf_asIdeal AlgebraicCurve.CurveModel.ι₀_gluedToBase AlgebraicCurve.CurveModel.coe_parameterSubConst AlgebraicCurve.CurveModel.coe_primeEquivChartPlaces AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply
-
-set_option autoImplicit false
-
-universe u
-
-open CategoryTheory AlgebraicGeometry
-
-theorem AlgebraicGeometry.mem_of_isSeparated_of_forall_smoothProperCurve_opens_mem
-    {k : Type u} [Field k] [IsAlgClosed k] {Y : Scheme.{u}} (y : Y ⟶ Spec (CommRingCat.of k))
-    [IsSeparated y] [LocallyOfFiniteType y] [IsIntegral Y]
-    (S : Set (Spec (CommRingCat.of k) ⟶ Y))
-    (y₀ : Spec (CommRingCat.of k) ⟶ Y) (hy₀ : y₀ ≫ y = 𝟙 _) (h₀ : y₀ ∈ S)
-    (hS : ∀ (C : Scheme.{u}) (c : C ⟶ Spec (CommRingCat.of k)) [IsProper c]
-      [SmoothOfRelativeDimension 1 c] [IsIntegral C] (U : C.Opens) (ψ : (U : Scheme.{u}) ⟶ Y),
-      ψ ≫ y = U.ι ≫ c →
-      ∀ p q : Spec (CommRingCat.of k) ⟶ (U : Scheme.{u}), p ≫ U.ι ≫ c = 𝟙 _ → q ≫ U.ι ≫ c = 𝟙 _ →
-        p ≫ ψ ∈ S → q ≫ ψ ∈ S)
-    (y₁ : Spec (CommRingCat.of k) ⟶ Y) (hy₁ : y₁ ≫ y = 𝟙 _) : y₁ ∈ S := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_mem_of_isSeparated_of_forall_smoothProperCurve_opens_mem.solution
 end

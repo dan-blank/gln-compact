@@ -429,7 +429,7 @@ p2m_reactivate "FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_exists_fo
 end
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_exists_forall_comap_iota_eq_of_iSup_eq_top.IdealSheafGluing"
 
-theorem solution
+theorem _root_.AlgebraicGeometry.Scheme.IdealSheafData.exists_forall_comap_iota_eq_of_iSup_eq_top
     {Y : Scheme.{u}} {ι : Type u} (𝒰 : ι → Y.Opens) (h𝒰 : ⨆ j, 𝒰 j = ⊤)
     (I : ∀ j, (𝒰 j : Scheme.{u}).IdealSheafData)
     (hI : ∀ j k, (I j).comap (Y.homOfLE (inf_le_left : 𝒰 j ⊓ 𝒰 k ≤ 𝒰 j)) =
@@ -438,21 +438,6 @@ theorem solution
   ⟨IdealSheafGluing.glue 𝒰 I h𝒰 hI, IdealSheafGluing.comap_glue_ι 𝒰 I h𝒰 hI⟩
 end S_AlgebraicGeometry_Scheme_IdealSheafData_exists_forall_comap_iota_eq_of_iSup_eq_top
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-
-universe u
-
-theorem AlgebraicGeometry.Scheme.IdealSheafData.exists_forall_comap_iota_eq_of_iSup_eq_top
-    {Y : Scheme.{u}} {ι : Type u} (𝒰 : ι → Y.Opens) (h𝒰 : ⨆ j, 𝒰 j = ⊤)
-    (I : ∀ j, (𝒰 j : Scheme.{u}).IdealSheafData)
-    (hI : ∀ j k, (I j).comap (Y.homOfLE (inf_le_left : 𝒰 j ⊓ 𝒰 k ≤ 𝒰 j)) =
-      (I k).comap (Y.homOfLE (inf_le_right : 𝒰 j ⊓ 𝒰 k ≤ 𝒰 k))) :
-    ∃ I₀ : Y.IdealSheafData, ∀ j, I₀.comap (𝒰 j).ι = I j := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_exists_forall_comap_iota_eq_of_iSup_eq_top.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_exists_forall_affineOpens_closedSubscheme_ker_comap_eq_of_forall_spec_point
@@ -751,7 +736,7 @@ end AffineClosedSubschemeKernel
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_exists_forall_affineOpens_closedSubscheme_ker_comap_eq_of_forall_spec_point.AffineClosedSubschemeKernel"
 
 open AffineClosedSubschemeKernel in
-theorem solution
+theorem _root_.AlgebraicGeometry.exists_forall_affineOpens_closedSubscheme_ker_comap_eq_of_forall_spec_point
     (S : Type u) [CommRing S] {X H : Scheme.{u}}
     (f : X ⟶ Spec (CommRingCat.of S)) (πH : H ⟶ Spec (CommRingCat.of S))
     (pt : ∀ (S' : Type u) [CommRing S'] (s : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of S))
@@ -816,64 +801,6 @@ theorem solution
     have := hfp V; infer_instance
 end S_AlgebraicGeometry_exists_forall_affineOpens_closedSubscheme_ker_comap_eq_of_forall_spec_point
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-universe u
-
-theorem AlgebraicGeometry.exists_forall_affineOpens_closedSubscheme_ker_comap_eq_of_forall_spec_point
-    (S : Type u) [CommRing S] {X H : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of S)) (πH : H ⟶ Spec (CommRingCat.of S))
-    (pt : ∀ (S' : Type u) [CommRing S'] (s : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of S))
-        (Z : Scheme.{u}) (ι : Z ⟶ pullback f s), IsClosedImmersion ι → Flat (ι ≫ pullback.snd f s) →
-          LocallyOfFinitePresentation (ι ≫ pullback.snd f s) → SchemeHomOver s πH)
-
-    (hnat : ∀ (S' S'' : Type u) [CommRing S'] [CommRing S''] (ψ : S' →+* S'')
-          (s : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of S)) (s'' : Spec (CommRingCat.of S'') ⟶ Spec (CommRingCat.of S))
-          (hs : Spec.map (CommRingCat.ofHom ψ) ≫ s = s'')
-          (Z : Scheme.{u}) (ι : Z ⟶ pullback f s) (hι : IsClosedImmersion ι) (hfl : Flat (ι ≫ pullback.snd f s))
-          (hfp : LocallyOfFinitePresentation (ι ≫ pullback.snd f s))
-          (Z'' : Scheme.{u}) (ι'' : Z'' ⟶ pullback f s'') (hι'' : IsClosedImmersion ι'') (hfl'' : Flat (ι'' ≫ pullback.snd f s''))
-          (hfp'' : LocallyOfFinitePresentation (ι'' ≫ pullback.snd f s''))
-          (e : Z'' ⟶ Z),
-          IsPullback e (ι'' ≫ pullback.snd f s'') (ι ≫ pullback.snd f s) (Spec.map (CommRingCat.ofHom ψ)) →
-          ι'' ≫ pullback.map f s'' f s (𝟙 X) (Spec.map (CommRingCat.ofHom ψ)) (𝟙 _)
-              (by rw [Category.id_comp, Category.comp_id]) (by rw [Category.comp_id, hs]) = e ≫ ι →
-          (pt S'' s'' Z'' ι'' hι'' hfl'' hfp'').1 = Spec.map (CommRingCat.ofHom ψ) ≫ (pt S' s Z ι hι hfl hfp).1)
-
-    (hsurj : ∀ (S' : Type u) [CommRing S'] (s : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of S)) (x : SchemeHomOver s πH),
-        ∃ (Z : Scheme.{u}) (ι : Z ⟶ pullback f s) (hι : IsClosedImmersion ι) (hfl : Flat (ι ≫ pullback.snd f s))
-          (hfp : LocallyOfFinitePresentation (ι ≫ pullback.snd f s)),
-          pt S' s Z ι hι hfl hfp = x)
-
-    (hinj : ∀ (S' : Type u) [CommRing S'] (s : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of S))
-          (Z Z' : Scheme.{u}) (ι : Z ⟶ pullback f s) (ι' : Z' ⟶ pullback f s)
-          (hι : IsClosedImmersion ι) (hι' : IsClosedImmersion ι')
-          (hfl : Flat (ι ≫ pullback.snd f s)) (hfl' : Flat (ι' ≫ pullback.snd f s))
-          (hfp : LocallyOfFinitePresentation (ι ≫ pullback.snd f s)) (hfp' : LocallyOfFinitePresentation (ι' ≫ pullback.snd f s)),
-        pt S' s Z ι hι hfl hfp = pt S' s Z' ι' hι' hfl' hfp' → ∃ e : Z ≅ Z', e.hom ≫ ι' = ι) :
-    ∃ (ZV : H.affineOpens → Scheme.{u})
-      (ιV : ∀ V : H.affineOpens, ZV V ⟶ pullback f (V.2.fromSpec ≫ πH))
-      (hclV : ∀ V : H.affineOpens, IsClosedImmersion (ιV V))
-      (hflV : ∀ V : H.affineOpens, Flat (ιV V ≫ pullback.snd f (V.2.fromSpec ≫ πH)))
-      (hfpV : ∀ V : H.affineOpens, LocallyOfFinitePresentation (ιV V ≫ pullback.snd f (V.2.fromSpec ≫ πH)))
-      (jV : ∀ V : H.affineOpens, ZV V ⟶ ↑((pullback.snd f πH) ⁻¹ᵁ V.1)),
-      (∀ V : H.affineOpens,
-        pt Γ(H, V.1) (V.2.fromSpec ≫ πH) (ZV V) (ιV V) (hclV V) (hflV V) (hfpV V) = ⟨V.2.fromSpec, rfl⟩) ∧
-      (∀ V : H.affineOpens, IsClosedImmersion (jV V)) ∧
-      (∀ V : H.affineOpens,
-        jV V ≫ ((pullback.snd f πH) ⁻¹ᵁ V.1).ι =
-          ιV V ≫ pullback.map f (V.2.fromSpec ≫ πH) f πH (𝟙 X) V.2.fromSpec (𝟙 _)
-            (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.comp_id])) ∧
-      (∀ V : H.affineOpens, Flat (jV V ≫ (pullback.snd f πH) ∣_ V.1)) ∧
-      (∀ V : H.affineOpens, LocallyOfFinitePresentation (jV V ≫ (pullback.snd f πH) ∣_ V.1)) ∧
-      (∀ V V' : H.affineOpens,
-        (jV V).ker.comap ((pullback f πH).homOfLE
-            (inf_le_left : (pullback.snd f πH) ⁻¹ᵁ V.1 ⊓ (pullback.snd f πH) ⁻¹ᵁ V'.1 ≤ (pullback.snd f πH) ⁻¹ᵁ V.1)) =
-        (jV V').ker.comap ((pullback f πH).homOfLE
-            (inf_le_right : (pullback.snd f πH) ⁻¹ᵁ V.1 ⊓ (pullback.snd f πH) ⁻¹ᵁ V'.1 ≤ (pullback.snd f πH) ⁻¹ᵁ V'.1))) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_exists_forall_affineOpens_closedSubscheme_ker_comap_eq_of_forall_spec_point.solution
 end
 section
 namespace FermatProofs.S_AlgebraicGeometry_IdealSheafData_flat_and_locallyOfFinitePresentation_subschemeInclusion_comp_of_forall_affineOpens_comap_eq_ker
@@ -985,72 +912,6 @@ end S_AlgebraicGeometry_IdealSheafData_flat_and_locallyOfFinitePresentation_subs
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-universe u
-
-theorem AlgebraicGeometry.IdealSheafData.flat_and_locallyOfFinitePresentation_subschemeInclusion_comp_of_forall_affineOpens_comap_eq_ker
-    (S : Type u) [CommRing S] {X H : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of S)) (πH : H ⟶ Spec (CommRingCat.of S))
-    (pt : ∀ (S' : Type u) [CommRing S'] (s : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of S))
-        (Z : Scheme.{u}) (ι : Z ⟶ pullback f s), IsClosedImmersion ι → Flat (ι ≫ pullback.snd f s) →
-          LocallyOfFinitePresentation (ι ≫ pullback.snd f s) → SchemeHomOver s πH)
-
-    (hnat : ∀ (S' S'' : Type u) [CommRing S'] [CommRing S''] (ψ : S' →+* S'')
-          (s : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of S)) (s'' : Spec (CommRingCat.of S'') ⟶ Spec (CommRingCat.of S))
-          (hs : Spec.map (CommRingCat.ofHom ψ) ≫ s = s'')
-          (Z : Scheme.{u}) (ι : Z ⟶ pullback f s) (hι : IsClosedImmersion ι) (hfl : Flat (ι ≫ pullback.snd f s))
-          (hfp : LocallyOfFinitePresentation (ι ≫ pullback.snd f s))
-          (Z'' : Scheme.{u}) (ι'' : Z'' ⟶ pullback f s'') (hι'' : IsClosedImmersion ι'') (hfl'' : Flat (ι'' ≫ pullback.snd f s''))
-          (hfp'' : LocallyOfFinitePresentation (ι'' ≫ pullback.snd f s''))
-          (e : Z'' ⟶ Z),
-          IsPullback e (ι'' ≫ pullback.snd f s'') (ι ≫ pullback.snd f s) (Spec.map (CommRingCat.ofHom ψ)) →
-          ι'' ≫ pullback.map f s'' f s (𝟙 X) (Spec.map (CommRingCat.ofHom ψ)) (𝟙 _)
-              (by rw [Category.id_comp, Category.comp_id]) (by rw [Category.comp_id, hs]) = e ≫ ι →
-          (pt S'' s'' Z'' ι'' hι'' hfl'' hfp'').1 = Spec.map (CommRingCat.ofHom ψ) ≫ (pt S' s Z ι hι hfl hfp).1)
-
-    (hsurj : ∀ (S' : Type u) [CommRing S'] (s : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of S)) (x : SchemeHomOver s πH),
-        ∃ (Z : Scheme.{u}) (ι : Z ⟶ pullback f s) (hι : IsClosedImmersion ι) (hfl : Flat (ι ≫ pullback.snd f s))
-          (hfp : LocallyOfFinitePresentation (ι ≫ pullback.snd f s)),
-          pt S' s Z ι hι hfl hfp = x)
-
-    (hinj : ∀ (S' : Type u) [CommRing S'] (s : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of S))
-          (Z Z' : Scheme.{u}) (ι : Z ⟶ pullback f s) (ι' : Z' ⟶ pullback f s)
-          (hι : IsClosedImmersion ι) (hι' : IsClosedImmersion ι')
-          (hfl : Flat (ι ≫ pullback.snd f s)) (hfl' : Flat (ι' ≫ pullback.snd f s))
-          (hfp : LocallyOfFinitePresentation (ι ≫ pullback.snd f s)) (hfp' : LocallyOfFinitePresentation (ι' ≫ pullback.snd f s)),
-        pt S' s Z ι hι hfl hfp = pt S' s Z' ι' hι' hfl' hfp' → ∃ e : Z ≅ Z', e.hom ≫ ι' = ι)
-
-    (ZV : H.affineOpens → Scheme.{u})
-      (ιV : ∀ V : H.affineOpens, ZV V ⟶ pullback f (V.2.fromSpec ≫ πH))
-      (hclV : ∀ V : H.affineOpens, IsClosedImmersion (ιV V))
-      (hflV : ∀ V : H.affineOpens, Flat (ιV V ≫ pullback.snd f (V.2.fromSpec ≫ πH)))
-      (hfpV : ∀ V : H.affineOpens, LocallyOfFinitePresentation (ιV V ≫ pullback.snd f (V.2.fromSpec ≫ πH)))
-      (jV : ∀ V : H.affineOpens, ZV V ⟶ ↑((pullback.snd f πH) ⁻¹ᵁ V.1))
-
-      (htaut : ∀ V : H.affineOpens,
-        pt Γ(H, V.1) (V.2.fromSpec ≫ πH) (ZV V) (ιV V) (hclV V) (hflV V) (hfpV V) = ⟨V.2.fromSpec, rfl⟩)
-
-      (hjcl : ∀ V : H.affineOpens, IsClosedImmersion (jV V))
-      (hjV : ∀ V : H.affineOpens,
-        jV V ≫ ((pullback.snd f πH) ⁻¹ᵁ V.1).ι =
-          ιV V ≫ pullback.map f (V.2.fromSpec ≫ πH) f πH (𝟙 X) V.2.fromSpec (𝟙 _)
-            (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.comp_id]))
-
-      (hjfl : ∀ V : H.affineOpens, Flat (jV V ≫ (pullback.snd f πH) ∣_ V.1))
-      (hjfp : ∀ V : H.affineOpens, LocallyOfFinitePresentation (jV V ≫ (pullback.snd f πH) ∣_ V.1))
-
-      (hcompat : ∀ V V' : H.affineOpens,
-        (jV V).ker.comap ((pullback f πH).homOfLE
-            (inf_le_left : (pullback.snd f πH) ⁻¹ᵁ V.1 ⊓ (pullback.snd f πH) ⁻¹ᵁ V'.1 ≤ (pullback.snd f πH) ⁻¹ᵁ V.1)) =
-        (jV V').ker.comap ((pullback f πH).homOfLE
-            (inf_le_right : (pullback.snd f πH) ⁻¹ᵁ V.1 ⊓ (pullback.snd f πH) ⁻¹ᵁ V'.1 ≤ (pullback.snd f πH) ⁻¹ᵁ V'.1)))
-    (I₀ : (pullback f πH).IdealSheafData)
-    (hI₀ : ∀ V : H.affineOpens, I₀.comap ((pullback.snd f πH) ⁻¹ᵁ V.1).ι = (jV V).ker) :
-    Flat (I₀.subschemeι ≫ pullback.snd f πH) ∧ LocallyOfFinitePresentation (I₀.subschemeι ≫ pullback.snd f πH) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_IdealSheafData_flat_and_locallyOfFinitePresentation_subschemeInclusion_comp_of_forall_affineOpens_comap_eq_ker.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_IdealSheafData_comap_pullbackMap_eq_ker_of_forall_affineOpens_comap_eq_ker_of_forall_spec_point
 
 set_option autoImplicit false
@@ -1066,37 +927,11 @@ section bc
 
 variable {X B T T' : Scheme.{u}} (f : X ⟶ B) (g : T ⟶ B) (g' : T' ⟶ B) (a : T' ⟶ T)
 
-@[scoped simp]
-theorem bcMap_fst (e₁ : f ≫ 𝟙 B = 𝟙 X ≫ f) (e₂ : g' ≫ 𝟙 B = a ≫ g) :
-    pullback.map f g' f g (𝟙 X) a (𝟙 B) e₁ e₂ ≫ pullback.fst f g = pullback.fst f g' := by
-  show pullback.lift _ _ _ ≫ _ = _
-  rw [pullback.lift_fst, Category.comp_id]
+attribute [local simp] FermatProofs.S_AlgebraicGeometry_exists_forall_affineOpens_closedSubscheme_ker_comap_eq_of_forall_spec_point.AffineClosedSubschemeKernel.bcMap_fst
 
-@[scoped simp]
-theorem bcMap_snd (e₁ : f ≫ 𝟙 B = 𝟙 X ≫ f) (e₂ : g' ≫ 𝟙 B = a ≫ g) :
-    pullback.map f g' f g (𝟙 X) a (𝟙 B) e₁ e₂ ≫ pullback.snd f g = pullback.snd f g' ≫ a := by
-  show pullback.lift _ _ _ ≫ _ = _
-  rw [pullback.lift_snd]
+attribute [local simp] FermatProofs.S_AlgebraicGeometry_exists_forall_affineOpens_closedSubscheme_ker_comap_eq_of_forall_spec_point.AffineClosedSubschemeKernel.bcMap_snd
 
-theorem isPullback_bcMap (e₁ : f ≫ 𝟙 B = 𝟙 X ≫ f) (e₂ : g' ≫ 𝟙 B = a ≫ g) :
-    IsPullback (pullback.map f g' f g (𝟙 X) a (𝟙 B) e₁ e₂) (pullback.snd f g') (pullback.snd f g) a := by
-  have ha : a ≫ g = g' := by rw [← e₂, Category.comp_id]
-  refine IsPullback.of_right (h₁₂ := pullback.fst f g) (h₂₂ := g) (v₁₃ := f) ?_ (bcMap_snd f g g' a e₁ e₂) ?_
-  · rw [bcMap_fst, ha]
-    exact IsPullback.of_hasPullback f g'
-  · exact IsPullback.of_hasPullback f g
-
-theorem isOpenImmersion_bcMap [IsOpenImmersion a] (e₁ : f ≫ 𝟙 B = 𝟙 X ≫ f) (e₂ : g' ≫ 𝟙 B = a ≫ g) :
-    IsOpenImmersion (pullback.map f g' f g (𝟙 X) a (𝟙 B) e₁ e₂) :=
-  MorphismProperty.of_isPullback (isPullback_bcMap f g g' a e₁ e₂).flip inferInstance
-
-theorem range_bcMap (e₁ : f ≫ 𝟙 B = 𝟙 X ≫ f) (e₂ : g' ≫ 𝟙 B = a ≫ g) :
-    Set.range (pullback.map f g' f g (𝟙 X) a (𝟙 B) e₁ e₂) = (pullback.snd f g) ⁻¹' Set.range a := by
-  have h := isPullback_bcMap f g g' a e₁ e₂
-  rw [← h.isoPullback_hom_fst, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
-    Set.range_eq_univ.mpr, Set.image_univ, Scheme.Pullback.range_fst]
-  exact (ConcreteCategory.bijective_of_isIso h.isoPullback.hom.base).2
-
+open FermatProofs.S_AlgebraicGeometry_exists_forall_affineOpens_closedSubscheme_ker_comap_eq_of_forall_spec_point.AffineClosedSubschemeKernel (bcMap_fst bcMap_snd)
 theorem bcMap_comp {T'' : Scheme.{u}} (g'' : T'' ⟶ B) (a' : T'' ⟶ T') (e₁ : f ≫ 𝟙 B = 𝟙 X ≫ f)
     (e₂ : g' ≫ 𝟙 B = a ≫ g) (e₂' : g'' ≫ 𝟙 B = a' ≫ g') (e₂'' : g'' ≫ 𝟙 B = (a' ≫ a) ≫ g) :
     pullback.map f g'' f g' (𝟙 X) a' (𝟙 B) e₁ e₂' ≫ pullback.map f g' f g (𝟙 X) a (𝟙 B) e₁ e₂ =
@@ -1111,31 +946,6 @@ theorem bcMap_congr {a a' : T' ⟶ T} (h : a = a') (e₁ e₁' : f ≫ 𝟙 B = 
   subst h; rfl
 
 end bc
-
-section chart
-
-variable {S : Type u} [CommRing S] {X H : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of S)) (πH : H ⟶ Spec (CommRingCat.of S))
-
-noncomputable abbrev mV (V : H.affineOpens) : pullback f (V.2.fromSpec ≫ πH) ⟶ pullback f πH :=
-  pullback.map f (V.2.fromSpec ≫ πH) f πH (𝟙 X) V.2.fromSpec (𝟙 _)
-    (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.comp_id])
-
-scoped instance isOpenImmersion_mV (V : H.affineOpens) : IsOpenImmersion (mV f πH V) :=
-  isOpenImmersion_bcMap _ _ _ _ _ _
-
-theorem range_mV (V : H.affineOpens) :
-    Set.range (mV f πH V) = Set.range ((pullback.snd f πH) ⁻¹ᵁ V.1).ι := by
-  rw [range_bcMap, IsAffineOpen.range_fromSpec, Scheme.Opens.range_ι]
-  rfl
-
-noncomputable def eV (V : H.affineOpens) : pullback f (V.2.fromSpec ≫ πH) ≅ ↑((pullback.snd f πH) ⁻¹ᵁ V.1) :=
-  IsOpenImmersion.isoOfRangeEq (mV f πH V) ((pullback.snd f πH) ⁻¹ᵁ V.1).ι (range_mV f πH V)
-
-@[scoped simp]
-theorem eV_hom_ι (V : H.affineOpens) : (eV f πH V).hom ≫ ((pullback.snd f πH) ⁻¹ᵁ V.1).ι = mV f πH V :=
-  IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
-
-end chart
 
 theorem ker_comp_iso_comap {Z A B : Scheme.{u}} (i : Z ⟶ A) [IsClosedImmersion i] (e : A ≅ B) :
     (i ≫ e.hom).ker.comap e.hom = i.ker := by
@@ -1196,6 +1006,7 @@ variable
           (hfp : LocallyOfFinitePresentation (ι ≫ pullback.snd f s)) (hfp' : LocallyOfFinitePresentation (ι' ≫ pullback.snd f s)),
         pt S' s Z ι hι hfl hfp = pt S' s Z' ι' hι' hfl' hfp' → ∃ e : Z ≅ Z', e.hom ≫ ι' = ι)
 
+open FermatProofs.S_AlgebraicGeometry_exists_forall_affineOpens_closedSubscheme_ker_comap_eq_of_forall_spec_point.AffineClosedSubschemeKernel (isPullback_bcMap)
 include hnat in
 theorem transport_model {S' S'' : Type u} [CommRing S'] [CommRing S''] (ψ : S' →+* S'')
     (s : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of S)) (s'' : Spec (CommRingCat.of S'') ⟶ Spec (CommRingCat.of S))
@@ -1226,6 +1037,8 @@ end transport
 end UScSol
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_IdealSheafData_comap_pullbackMap_eq_ker_of_forall_affineOpens_comap_eq_ker_of_forall_spec_point.UScSol"
 
+attribute [local simp] FermatProofs.S_AlgebraicGeometry_exists_forall_affineOpens_closedSubscheme_ker_comap_eq_of_forall_spec_point.AffineClosedSubschemeKernel.eV_hom_ι
+open FermatProofs.S_AlgebraicGeometry_exists_forall_affineOpens_closedSubscheme_ker_comap_eq_of_forall_spec_point.AffineClosedSubschemeKernel (eV eV_hom_ι isOpenImmersion_bcMap mV range_bcMap)
 open UScSol in
 theorem solution
     (S : Type u) [CommRing S] {X H : Scheme.{u}}
@@ -1365,76 +1178,6 @@ end S_AlgebraicGeometry_IdealSheafData_comap_pullbackMap_eq_ker_of_forall_affine
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-universe u
-
-theorem AlgebraicGeometry.IdealSheafData.comap_pullbackMap_eq_ker_of_forall_affineOpens_comap_eq_ker_of_forall_spec_point
-    (S : Type u) [CommRing S] {X H : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of S)) (πH : H ⟶ Spec (CommRingCat.of S))
-    (pt : ∀ (S' : Type u) [CommRing S'] (s : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of S))
-        (Z : Scheme.{u}) (ι : Z ⟶ pullback f s), IsClosedImmersion ι → Flat (ι ≫ pullback.snd f s) →
-          LocallyOfFinitePresentation (ι ≫ pullback.snd f s) → SchemeHomOver s πH)
-
-    (hnat : ∀ (S' S'' : Type u) [CommRing S'] [CommRing S''] (ψ : S' →+* S'')
-          (s : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of S)) (s'' : Spec (CommRingCat.of S'') ⟶ Spec (CommRingCat.of S))
-          (hs : Spec.map (CommRingCat.ofHom ψ) ≫ s = s'')
-          (Z : Scheme.{u}) (ι : Z ⟶ pullback f s) (hι : IsClosedImmersion ι) (hfl : Flat (ι ≫ pullback.snd f s))
-          (hfp : LocallyOfFinitePresentation (ι ≫ pullback.snd f s))
-          (Z'' : Scheme.{u}) (ι'' : Z'' ⟶ pullback f s'') (hι'' : IsClosedImmersion ι'') (hfl'' : Flat (ι'' ≫ pullback.snd f s''))
-          (hfp'' : LocallyOfFinitePresentation (ι'' ≫ pullback.snd f s''))
-          (e : Z'' ⟶ Z),
-          IsPullback e (ι'' ≫ pullback.snd f s'') (ι ≫ pullback.snd f s) (Spec.map (CommRingCat.ofHom ψ)) →
-          ι'' ≫ pullback.map f s'' f s (𝟙 X) (Spec.map (CommRingCat.ofHom ψ)) (𝟙 _)
-              (by rw [Category.id_comp, Category.comp_id]) (by rw [Category.comp_id, hs]) = e ≫ ι →
-          (pt S'' s'' Z'' ι'' hι'' hfl'' hfp'').1 = Spec.map (CommRingCat.ofHom ψ) ≫ (pt S' s Z ι hι hfl hfp).1)
-
-    (hsurj : ∀ (S' : Type u) [CommRing S'] (s : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of S)) (x : SchemeHomOver s πH),
-        ∃ (Z : Scheme.{u}) (ι : Z ⟶ pullback f s) (hι : IsClosedImmersion ι) (hfl : Flat (ι ≫ pullback.snd f s))
-          (hfp : LocallyOfFinitePresentation (ι ≫ pullback.snd f s)),
-          pt S' s Z ι hι hfl hfp = x)
-
-    (hinj : ∀ (S' : Type u) [CommRing S'] (s : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of S))
-          (Z Z' : Scheme.{u}) (ι : Z ⟶ pullback f s) (ι' : Z' ⟶ pullback f s)
-          (hι : IsClosedImmersion ι) (hι' : IsClosedImmersion ι')
-          (hfl : Flat (ι ≫ pullback.snd f s)) (hfl' : Flat (ι' ≫ pullback.snd f s))
-          (hfp : LocallyOfFinitePresentation (ι ≫ pullback.snd f s)) (hfp' : LocallyOfFinitePresentation (ι' ≫ pullback.snd f s)),
-        pt S' s Z ι hι hfl hfp = pt S' s Z' ι' hι' hfl' hfp' → ∃ e : Z ≅ Z', e.hom ≫ ι' = ι)
-
-    (ZV : H.affineOpens → Scheme.{u})
-      (ιV : ∀ V : H.affineOpens, ZV V ⟶ pullback f (V.2.fromSpec ≫ πH))
-      (hclV : ∀ V : H.affineOpens, IsClosedImmersion (ιV V))
-      (hflV : ∀ V : H.affineOpens, Flat (ιV V ≫ pullback.snd f (V.2.fromSpec ≫ πH)))
-      (hfpV : ∀ V : H.affineOpens, LocallyOfFinitePresentation (ιV V ≫ pullback.snd f (V.2.fromSpec ≫ πH)))
-      (jV : ∀ V : H.affineOpens, ZV V ⟶ ↑((pullback.snd f πH) ⁻¹ᵁ V.1))
-
-      (htaut : ∀ V : H.affineOpens,
-        pt Γ(H, V.1) (V.2.fromSpec ≫ πH) (ZV V) (ιV V) (hclV V) (hflV V) (hfpV V) = ⟨V.2.fromSpec, rfl⟩)
-
-      (hjcl : ∀ V : H.affineOpens, IsClosedImmersion (jV V))
-      (hjV : ∀ V : H.affineOpens,
-        jV V ≫ ((pullback.snd f πH) ⁻¹ᵁ V.1).ι =
-          ιV V ≫ pullback.map f (V.2.fromSpec ≫ πH) f πH (𝟙 X) V.2.fromSpec (𝟙 _)
-            (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.comp_id]))
-
-      (hjfl : ∀ V : H.affineOpens, Flat (jV V ≫ (pullback.snd f πH) ∣_ V.1))
-      (hjfp : ∀ V : H.affineOpens, LocallyOfFinitePresentation (jV V ≫ (pullback.snd f πH) ∣_ V.1))
-
-      (hcompat : ∀ V V' : H.affineOpens,
-        (jV V).ker.comap ((pullback f πH).homOfLE
-            (inf_le_left : (pullback.snd f πH) ⁻¹ᵁ V.1 ⊓ (pullback.snd f πH) ⁻¹ᵁ V'.1 ≤ (pullback.snd f πH) ⁻¹ᵁ V.1)) =
-        (jV V').ker.comap ((pullback f πH).homOfLE
-            (inf_le_right : (pullback.snd f πH) ⁻¹ᵁ V.1 ⊓ (pullback.snd f πH) ⁻¹ᵁ V'.1 ≤ (pullback.snd f πH) ⁻¹ᵁ V'.1)))
-    (I₀ : (pullback f πH).IdealSheafData)
-    (hI₀ : ∀ V : H.affineOpens, I₀.comap ((pullback.snd f πH) ⁻¹ᵁ V.1).ι = (jV V).ker) :
-    ∀ (S' : Type u) [CommRing S'] (s : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of S))
-      (Z : Scheme.{u}) (ιZ : Z ⟶ pullback f s) (hι : IsClosedImmersion ιZ) (hfl : Flat (ιZ ≫ pullback.snd f s))
-      (hfp : LocallyOfFinitePresentation (ιZ ≫ pullback.snd f s)),
-      I₀.comap (pullback.map f s f πH (𝟙 X) (pt S' s Z ιZ hι hfl hfp).1 (𝟙 _)
-          (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.comp_id, (pt S' s Z ιZ hι hfl hfp).2])) = ιZ.ker := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_IdealSheafData_comap_pullbackMap_eq_ker_of_forall_affineOpens_comap_eq_ker_of_forall_spec_point.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_closedSubscheme_pullback_flat_of_idealSheafData_comap_ker_eq
 
 set_option autoImplicit false
@@ -1459,7 +1202,7 @@ end UnivSubAsm
 
 open UnivSubAsm
 
-theorem solution
+theorem _root_.AlgebraicGeometry.exists_closedSubscheme_pullback_flat_of_idealSheafData_comap_ker_eq
     (S : Type u) [CommRing S] {X H : Scheme.{u}}
     (f : X ⟶ Spec (CommRingCat.of S)) (πH : H ⟶ Spec (CommRingCat.of S))
     (pt : ∀ (S' : Type u) [CommRing S'] (s : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of S))
@@ -1527,11 +1270,11 @@ theorem solution
           ιZ ≫ pullback.map f s f πH (𝟙 X) (pt S' s Z ιZ hι hfl hfp).1 (𝟙 _)
               (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.comp_id, (pt S' s Z ιZ hι hfl hfp).2]) = e ≫ ι := by
   classical
-  obtain ⟨hflat, hlfp⟩ := AlgebraicGeometry.IdealSheafData.flat_and_locallyOfFinitePresentation_subschemeInclusion_comp_of_forall_affineOpens_comap_eq_ker S f πH pt hnat hsurj hinj ZV ιV hclV hflV hfpV jV htaut hjcl hjV hjfl hjfp hcompat I₀ hI₀
+  obtain ⟨hflat, hlfp⟩ := FermatProofs.S_AlgebraicGeometry_IdealSheafData_flat_and_locallyOfFinitePresentation_subschemeInclusion_comp_of_forall_affineOpens_comap_eq_ker.solution S f πH pt hnat hsurj hinj ZV ιV hclV hflV hfpV jV htaut hjcl hjV hjfl hjfp hcompat I₀ hI₀
   refine ⟨I₀.subscheme, I₀.subschemeι, inferInstance, hflat, hlfp, ?_⟩
   intro S' _ s Z ιZ hι hfl hfp
   have := hι
-  have hK : I₀.comap (pullback.map f s f πH (𝟙 X) (pt S' s Z ιZ hι hfl hfp).1 (𝟙 _) (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.comp_id, (pt S' s Z ιZ hι hfl hfp).2])) = ιZ.ker := AlgebraicGeometry.IdealSheafData.comap_pullbackMap_eq_ker_of_forall_affineOpens_comap_eq_ker_of_forall_spec_point S f πH pt hnat hsurj hinj ZV ιV hclV hflV hfpV jV htaut hjcl hjV hjfl hjfp hcompat I₀ hI₀ S' s Z ιZ hι hfl hfp
+  have hK : I₀.comap (pullback.map f s f πH (𝟙 X) (pt S' s Z ιZ hι hfl hfp).1 (𝟙 _) (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.comp_id, (pt S' s Z ιZ hι hfl hfp).2])) = ιZ.ker := FermatProofs.S_AlgebraicGeometry_IdealSheafData_comap_pullbackMap_eq_ker_of_forall_affineOpens_comap_eq_ker_of_forall_spec_point.solution S f πH pt hnat hsurj hinj ZV ιV hclV hflV hfpV jV htaut hjcl hjV hjfl hjfp hcompat I₀ hI₀ S' s Z ιZ hι hfl hfp
   have hker : (I₀.comap (pullback.map f s f πH (𝟙 X) (pt S' s Z ιZ hι hfl hfp).1 (𝟙 _) (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.comp_id, (pt S' s Z ιZ hι hfl hfp).2]))).subschemeι.ker = ιZ.ker := by
     rw [Scheme.IdealSheafData.ker_subschemeι, hK]
   have : IsIso (IsClosedImmersion.lift _ ιZ hker.le) := IsClosedImmersion.isIso_lift _ _ hker
@@ -1553,87 +1296,13 @@ end S_AlgebraicGeometry_exists_closedSubscheme_pullback_flat_of_idealSheafData_c
 end FermatProofs
 end
 section
-
-set_option autoImplicit false
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-universe u
-
-theorem AlgebraicGeometry.exists_closedSubscheme_pullback_flat_of_idealSheafData_comap_ker_eq
-    (S : Type u) [CommRing S] {X H : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of S)) (πH : H ⟶ Spec (CommRingCat.of S))
-    (pt : ∀ (S' : Type u) [CommRing S'] (s : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of S))
-        (Z : Scheme.{u}) (ι : Z ⟶ pullback f s), IsClosedImmersion ι → Flat (ι ≫ pullback.snd f s) →
-          LocallyOfFinitePresentation (ι ≫ pullback.snd f s) → SchemeHomOver s πH)
-
-    (hnat : ∀ (S' S'' : Type u) [CommRing S'] [CommRing S''] (ψ : S' →+* S'')
-          (s : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of S)) (s'' : Spec (CommRingCat.of S'') ⟶ Spec (CommRingCat.of S))
-          (hs : Spec.map (CommRingCat.ofHom ψ) ≫ s = s'')
-          (Z : Scheme.{u}) (ι : Z ⟶ pullback f s) (hι : IsClosedImmersion ι) (hfl : Flat (ι ≫ pullback.snd f s))
-          (hfp : LocallyOfFinitePresentation (ι ≫ pullback.snd f s))
-          (Z'' : Scheme.{u}) (ι'' : Z'' ⟶ pullback f s'') (hι'' : IsClosedImmersion ι'') (hfl'' : Flat (ι'' ≫ pullback.snd f s''))
-          (hfp'' : LocallyOfFinitePresentation (ι'' ≫ pullback.snd f s''))
-          (e : Z'' ⟶ Z),
-          IsPullback e (ι'' ≫ pullback.snd f s'') (ι ≫ pullback.snd f s) (Spec.map (CommRingCat.ofHom ψ)) →
-          ι'' ≫ pullback.map f s'' f s (𝟙 X) (Spec.map (CommRingCat.ofHom ψ)) (𝟙 _)
-              (by rw [Category.id_comp, Category.comp_id]) (by rw [Category.comp_id, hs]) = e ≫ ι →
-          (pt S'' s'' Z'' ι'' hι'' hfl'' hfp'').1 = Spec.map (CommRingCat.ofHom ψ) ≫ (pt S' s Z ι hι hfl hfp).1)
-
-    (hsurj : ∀ (S' : Type u) [CommRing S'] (s : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of S)) (x : SchemeHomOver s πH),
-        ∃ (Z : Scheme.{u}) (ι : Z ⟶ pullback f s) (hι : IsClosedImmersion ι) (hfl : Flat (ι ≫ pullback.snd f s))
-          (hfp : LocallyOfFinitePresentation (ι ≫ pullback.snd f s)),
-          pt S' s Z ι hι hfl hfp = x)
-
-    (hinj : ∀ (S' : Type u) [CommRing S'] (s : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of S))
-          (Z Z' : Scheme.{u}) (ι : Z ⟶ pullback f s) (ι' : Z' ⟶ pullback f s)
-          (hι : IsClosedImmersion ι) (hι' : IsClosedImmersion ι')
-          (hfl : Flat (ι ≫ pullback.snd f s)) (hfl' : Flat (ι' ≫ pullback.snd f s))
-          (hfp : LocallyOfFinitePresentation (ι ≫ pullback.snd f s)) (hfp' : LocallyOfFinitePresentation (ι' ≫ pullback.snd f s)),
-        pt S' s Z ι hι hfl hfp = pt S' s Z' ι' hι' hfl' hfp' → ∃ e : Z ≅ Z', e.hom ≫ ι' = ι)
-
-    (ZV : H.affineOpens → Scheme.{u})
-      (ιV : ∀ V : H.affineOpens, ZV V ⟶ pullback f (V.2.fromSpec ≫ πH))
-      (hclV : ∀ V : H.affineOpens, IsClosedImmersion (ιV V))
-      (hflV : ∀ V : H.affineOpens, Flat (ιV V ≫ pullback.snd f (V.2.fromSpec ≫ πH)))
-      (hfpV : ∀ V : H.affineOpens, LocallyOfFinitePresentation (ιV V ≫ pullback.snd f (V.2.fromSpec ≫ πH)))
-      (jV : ∀ V : H.affineOpens, ZV V ⟶ ↑((pullback.snd f πH) ⁻¹ᵁ V.1))
-
-      (htaut : ∀ V : H.affineOpens,
-        pt Γ(H, V.1) (V.2.fromSpec ≫ πH) (ZV V) (ιV V) (hclV V) (hflV V) (hfpV V) = ⟨V.2.fromSpec, rfl⟩)
-
-      (hjcl : ∀ V : H.affineOpens, IsClosedImmersion (jV V))
-      (hjV : ∀ V : H.affineOpens,
-        jV V ≫ ((pullback.snd f πH) ⁻¹ᵁ V.1).ι =
-          ιV V ≫ pullback.map f (V.2.fromSpec ≫ πH) f πH (𝟙 X) V.2.fromSpec (𝟙 _)
-            (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.comp_id]))
-
-      (hjfl : ∀ V : H.affineOpens, Flat (jV V ≫ (pullback.snd f πH) ∣_ V.1))
-      (hjfp : ∀ V : H.affineOpens, LocallyOfFinitePresentation (jV V ≫ (pullback.snd f πH) ∣_ V.1))
-
-      (hcompat : ∀ V V' : H.affineOpens,
-        (jV V).ker.comap ((pullback f πH).homOfLE
-            (inf_le_left : (pullback.snd f πH) ⁻¹ᵁ V.1 ⊓ (pullback.snd f πH) ⁻¹ᵁ V'.1 ≤ (pullback.snd f πH) ⁻¹ᵁ V.1)) =
-        (jV V').ker.comap ((pullback f πH).homOfLE
-            (inf_le_right : (pullback.snd f πH) ⁻¹ᵁ V.1 ⊓ (pullback.snd f πH) ⁻¹ᵁ V'.1 ≤ (pullback.snd f πH) ⁻¹ᵁ V'.1)))
-    (I₀ : (pullback f πH).IdealSheafData)
-    (hI₀ : ∀ V : H.affineOpens, I₀.comap ((pullback.snd f πH) ⁻¹ᵁ V.1).ι = (jV V).ker) :
-    ∃ (𝒵 : Scheme.{u}) (ι : 𝒵 ⟶ pullback f πH), IsClosedImmersion ι ∧ Flat (ι ≫ pullback.snd f πH) ∧
-      LocallyOfFinitePresentation (ι ≫ pullback.snd f πH) ∧
-      ∀ (S' : Type u) [CommRing S'] (s : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of S))
-        (Z : Scheme.{u}) (ιZ : Z ⟶ pullback f s) (hι : IsClosedImmersion ιZ) (hfl : Flat (ιZ ≫ pullback.snd f s))
-        (hfp : LocallyOfFinitePresentation (ιZ ≫ pullback.snd f s)),
-        ∃ e : Z ⟶ 𝒵,
-          IsPullback e (ιZ ≫ pullback.snd f s) (ι ≫ pullback.snd f πH) (pt S' s Z ιZ hι hfl hfp).1 ∧
-          ιZ ≫ pullback.map f s f πH (𝟙 X) (pt S' s Z ιZ hι hfl hfp).1 (𝟙 _)
-              (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.comp_id, (pt S' s Z ιZ hι hfl hfp).2]) = e ≫ ι := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_exists_closedSubscheme_pullback_flat_of_idealSheafData_comap_ker_eq.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_closedSubscheme_pullback_flat_forall_isPullback_of_forall_spec_point
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 universe u
 
-theorem solution
+theorem _root_.AlgebraicGeometry.exists_closedSubscheme_pullback_flat_forall_isPullback_of_forall_spec_point
     (S : Type u) [CommRing S] {X H : Scheme.{u}}
     (f : X ⟶ Spec (CommRingCat.of S)) (πH : H ⟶ Spec (CommRingCat.of S))
     (pt : ∀ (S' : Type u) [CommRing S'] (s : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of S))
@@ -1685,51 +1354,4 @@ theorem solution
   exact AlgebraicGeometry.exists_closedSubscheme_pullback_flat_of_idealSheafData_comap_ker_eq S f πH pt hnat hsurj hinj ZV ιV hclV hflV hfpV jV htaut hjcl hjV hjfl hjfp hcompat I₀ hI₀
 end S_AlgebraicGeometry_exists_closedSubscheme_pullback_flat_forall_isPullback_of_forall_spec_point
 end FermatProofs
-end
-section
-
-set_option autoImplicit false
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-universe u
-
-theorem AlgebraicGeometry.exists_closedSubscheme_pullback_flat_forall_isPullback_of_forall_spec_point
-    (S : Type u) [CommRing S] {X H : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of S)) (πH : H ⟶ Spec (CommRingCat.of S))
-    (pt : ∀ (S' : Type u) [CommRing S'] (s : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of S))
-        (Z : Scheme.{u}) (ι : Z ⟶ pullback f s), IsClosedImmersion ι → Flat (ι ≫ pullback.snd f s) →
-          LocallyOfFinitePresentation (ι ≫ pullback.snd f s) → SchemeHomOver s πH)
-
-    (hnat : ∀ (S' S'' : Type u) [CommRing S'] [CommRing S''] (ψ : S' →+* S'')
-          (s : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of S)) (s'' : Spec (CommRingCat.of S'') ⟶ Spec (CommRingCat.of S))
-          (hs : Spec.map (CommRingCat.ofHom ψ) ≫ s = s'')
-          (Z : Scheme.{u}) (ι : Z ⟶ pullback f s) (hι : IsClosedImmersion ι) (hfl : Flat (ι ≫ pullback.snd f s))
-          (hfp : LocallyOfFinitePresentation (ι ≫ pullback.snd f s))
-          (Z'' : Scheme.{u}) (ι'' : Z'' ⟶ pullback f s'') (hι'' : IsClosedImmersion ι'') (hfl'' : Flat (ι'' ≫ pullback.snd f s''))
-          (hfp'' : LocallyOfFinitePresentation (ι'' ≫ pullback.snd f s''))
-          (e : Z'' ⟶ Z),
-          IsPullback e (ι'' ≫ pullback.snd f s'') (ι ≫ pullback.snd f s) (Spec.map (CommRingCat.ofHom ψ)) →
-          ι'' ≫ pullback.map f s'' f s (𝟙 X) (Spec.map (CommRingCat.ofHom ψ)) (𝟙 _)
-              (by rw [Category.id_comp, Category.comp_id]) (by rw [Category.comp_id, hs]) = e ≫ ι →
-          (pt S'' s'' Z'' ι'' hι'' hfl'' hfp'').1 = Spec.map (CommRingCat.ofHom ψ) ≫ (pt S' s Z ι hι hfl hfp).1)
-
-    (hsurj : ∀ (S' : Type u) [CommRing S'] (s : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of S)) (x : SchemeHomOver s πH),
-        ∃ (Z : Scheme.{u}) (ι : Z ⟶ pullback f s) (hι : IsClosedImmersion ι) (hfl : Flat (ι ≫ pullback.snd f s))
-          (hfp : LocallyOfFinitePresentation (ι ≫ pullback.snd f s)),
-          pt S' s Z ι hι hfl hfp = x)
-
-    (hinj : ∀ (S' : Type u) [CommRing S'] (s : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of S))
-          (Z Z' : Scheme.{u}) (ι : Z ⟶ pullback f s) (ι' : Z' ⟶ pullback f s)
-          (hι : IsClosedImmersion ι) (hι' : IsClosedImmersion ι')
-          (hfl : Flat (ι ≫ pullback.snd f s)) (hfl' : Flat (ι' ≫ pullback.snd f s))
-          (hfp : LocallyOfFinitePresentation (ι ≫ pullback.snd f s)) (hfp' : LocallyOfFinitePresentation (ι' ≫ pullback.snd f s)),
-        pt S' s Z ι hι hfl hfp = pt S' s Z' ι' hι' hfl' hfp' → ∃ e : Z ≅ Z', e.hom ≫ ι' = ι) :
-    ∃ (𝒵 : Scheme.{u}) (ι : 𝒵 ⟶ pullback f πH), IsClosedImmersion ι ∧ Flat (ι ≫ pullback.snd f πH) ∧
-      LocallyOfFinitePresentation (ι ≫ pullback.snd f πH) ∧
-      ∀ (S' : Type u) [CommRing S'] (s : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of S))
-        (Z : Scheme.{u}) (ιZ : Z ⟶ pullback f s) (hι : IsClosedImmersion ιZ) (hfl : Flat (ιZ ≫ pullback.snd f s))
-        (hfp : LocallyOfFinitePresentation (ιZ ≫ pullback.snd f s)),
-        ∃ e : Z ⟶ 𝒵,
-          IsPullback e (ιZ ≫ pullback.snd f s) (ι ≫ pullback.snd f πH) (pt S' s Z ιZ hι hfl hfp).1 ∧
-          ιZ ≫ pullback.map f s f πH (𝟙 X) (pt S' s Z ιZ hι hfl hfp).1 (𝟙 _)
-              (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.comp_id, (pt S' s Z ιZ hι hfl hfp).2]) = e ≫ ι := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_exists_closedSubscheme_pullback_flat_forall_isPullback_of_forall_spec_point.solution
 end

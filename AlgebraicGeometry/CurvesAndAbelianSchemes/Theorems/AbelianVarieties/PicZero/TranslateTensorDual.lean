@@ -33,25 +33,25 @@ theorem translate_comp_translate {k : Type} [Field k] {A : Scheme.{0}} {f : A �
   have hT : ∀ z, L.translate z = (L.mul f RelativeGroupLaw.idPoint (pt z)).1 := fun z => rfl
   have hψ : L.translate y ≫ f = f := L.translate_over y
   have h1 := L.mul_natural f f (L.translate y) hψ RelativeGroupLaw.idPoint (pt x)
-  have hid : schemeHomOverComp (L.translate y) hψ RelativeGroupLaw.idPoint =
+  have hid : GoodReductionJacobian.schemeHomOverComp (L.translate y) hψ RelativeGroupLaw.idPoint =
       L.mul f RelativeGroupLaw.idPoint (pt y) := by
     apply Subtype.ext
-    rw [schemeHomOverComp_coe]
+    rw [GoodReductionJacobian.schemeHomOverComp_coe]
     show L.translate y ≫ 𝟙 A = _
     rw [Category.comp_id]; rfl
-  have hx : schemeHomOverComp (L.translate y) hψ (pt x) = pt x := by
+  have hx : GoodReductionJacobian.schemeHomOverComp (L.translate y) hψ (pt x) = pt x := by
     apply Subtype.ext
-    rw [schemeHomOverComp_coe]
+    rw [GoodReductionJacobian.schemeHomOverComp_coe]
     show L.translate y ≫ (f ≫ x.1) = f ≫ x.1
     rw [← Category.assoc, hψ]
   rw [hid, hx, L.mul_assoc] at h1
   have h2 := L.mul_natural (𝟙 _) f f (Category.comp_id f) y x
-  have hy' : schemeHomOverComp f (Category.comp_id f) y = pt y := Subtype.ext rfl
-  have hx' : schemeHomOverComp f (Category.comp_id f) x = pt x := Subtype.ext rfl
+  have hy' : GoodReductionJacobian.schemeHomOverComp f (Category.comp_id f) y = pt y := Subtype.ext rfl
+  have hx' : GoodReductionJacobian.schemeHomOverComp f (Category.comp_id f) x = pt x := Subtype.ext rfl
   rw [hy', hx'] at h2
   have h3 : pt (L.mul (𝟙 _) y x) = L.mul f (pt y) (pt x) := by
     rw [← h2]; exact Subtype.ext rfl
-  rw [hT y, hT x, hT (L.mul _ y x), h3, ← h1, schemeHomOverComp_coe]
+  rw [hT y, hT x, hT (L.mul _ y x), h3, ← h1, GoodReductionJacobian.schemeHomOverComp_coe]
   rfl
 
 end TranslateComposition
