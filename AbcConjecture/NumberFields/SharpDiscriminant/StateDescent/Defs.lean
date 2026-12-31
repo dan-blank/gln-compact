@@ -15,7 +15,6 @@ def Small (X b : ℕ) {σ : Type} (P : MvPolynomial σ ℤ) : Prop := P.totalDeg
 section Symbols
 variable {L : Type} [Field L]
 
-deriving DecidableEq, Fintype
 
 variable {d s : ℕ} (ζ : L) (x : Fin d → L) (g : Fin d → Fin s → L)
 
