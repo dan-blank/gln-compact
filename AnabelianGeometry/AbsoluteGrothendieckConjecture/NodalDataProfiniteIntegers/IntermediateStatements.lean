@@ -141,11 +141,6 @@ def CurveIsoLiftsToExtensions : Prop := p ≠ 2 → ∀ (F : Type) [Group F] [To
     ∃ (T : Fx C.π ≃+* Fx C'.π) (Θ : E ≃* E') (φ : F ≃* F'), C.OverT C' ψ T ∧ Continuous Θ ∧ Continuous φ ∧
       (∀ e : E, C.ConjugatesAction C' T e (Θ e)) ∧ (∀ d : F, Θ (ι d) = ι' (φ d)) ∧ (∀ e : E, pr' (Θ e) = pr e) ∧
       ∀ c : J, IsConj (φ (y c)) (y' (τ c))
-def Crv_Cut : Prop := Stab_Cut p → p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
-    [TotallyDisconnectedSpace E] (π : E →* Γ) (g n : ℕ)
-    (α β : Fin g → π.ker) (x : Fin n → π.ker) (k : ℕ) (G : CuspidalGraphOfGroups π.ker k n) (ε : ℕ+ → Qb p),
-    IsAffineMarkedExtension p π α β x → Nod p π x g G → IsCompatiblePrimitiveRootSystem₃ ε →
-    ∃ (C : Cvs G) (h : Fin (G.r + 1) → ProfiniteInt₂ˣ), IsCurveStabilizerProfinite C ε h
 def ProfiniteFundamentalGroupExists : Prop := ∀ (k n : ℕ) (S : NodalGraphShape k n) (D : Fin (S.r + 1) → Type) [∀ v : Fin (S.r + 1), Group (D v)] [∀ v : Fin (S.r + 1), TopologicalSpace (D v)]
     [∀ v : Fin (S.r + 1), IsTopologicalGroup (D v)] [∀ v : Fin (S.r + 1), CompactSpace (D v)]
     [∀ v : Fin (S.r + 1), T2Space (D v)] [∀ v : Fin (S.r + 1), TotallyDisconnectedSpace (D v)]
@@ -166,14 +161,6 @@ def Type_Cut : Prop := ∀ (k n : ℕ) (S : NodalGraphShape k n) (D : Fin (S.r +
     [TotallyDisconnectedSpace F] (i : ∀ v : Fin (S.r + 1), D v →* F) (t : Fin k → F), S.IsStableConnectedWithLeg → ProfiniteVertexGroupsMarked y α β → IsProfiniteFundamentalGroup y i t →
     ∃ (g : ℕ) (α' β' : Fin g → F) (x : Fin n → F), PreAll α' β' x ∧
       (∑ v : Fin (S.r + 1), S.gv v) + k = g + S.r ∧ ∀ j : Fin n, IsConj (i _ (y _ (S.fl j))) (x j)
-def ImageGraphOfGroups : Prop := ∀ (k n : ℕ) (S : NodalGraphShape k n) (D : Fin (S.r + 1) → Type) [∀ v : Fin (S.r + 1), Group (D v)] [∀ v : Fin (S.r + 1), TopologicalSpace (D v)]
-    [∀ v : Fin (S.r + 1), IsTopologicalGroup (D v)] [∀ v : Fin (S.r + 1), CompactSpace (D v)]
-    [∀ v : Fin (S.r + 1), T2Space (D v)] [∀ v : Fin (S.r + 1), TotallyDisconnectedSpace (D v)]
-    (y : ∀ v : Fin (S.r + 1), S.Fa v → D v) (α β : ∀ v : Fin (S.r + 1), Fin (S.gv v) → D v)
-    (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-    [TotallyDisconnectedSpace F] (i : ∀ v : Fin (S.r + 1), D v →* F) (t : Fin k → F) (x : Fin n → F), S.IsStableConnectedWithLeg → ProfiniteVertexGroupsMarked y α β → IsProfiniteFundamentalGroup y i t →
-    (∀ v : Fin (S.r + 1), Function.Injective (i v)) → (∀ j : Fin n, IsConj (i _ (y _ (S.fl j))) (x j)) →
-    HasHyperbolicVertexGroups (grd y α β i t).gr x ∧ PresAll (grd y α β i t).gr
 def AmalgamationOfVertexExtensions : Prop := FundamentalGroupProfiniteUniversal → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (k n : ℕ) (S : NodalGraphShape k n) (B : Fin (S.r + 1) → Type) [∀ v : Fin (S.r + 1), Group (B v)] [∀ v : Fin (S.r + 1), TopologicalSpace (B v)]
     [∀ v : Fin (S.r + 1), IsTopologicalGroup (B v)] [∀ v : Fin (S.r + 1), CompactSpace (B v)]
     [∀ v : Fin (S.r + 1), T2Space (B v)] [∀ v : Fin (S.r + 1), TotallyDisconnectedSpace (B v)]
@@ -203,43 +190,5 @@ def Edge_Cut : Prop := p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (
       (Q : Subgroup (B1 × B2)), C1.IsPlaceWithCyclicStabiliser pr1.ker.subtype c1 (y1 c1) O1 ∧ C2.IsPlaceWithCyclicStabiliser pr2.ker.subtype c2 (y2 c2) O2 ∧
       IsKummerCocycleAt C1 ε O1 s1 κ1 ∧ IsKummerCocycleAt C2 ε O2 s2 κ2 ∧ IsEdgeExtension pr1 pr2 (y1 c1) (y2 c2) Q ∧
       ∀ η ∈ Q, θ (pr1 η.1) = h1 * κ1 η.1 + h2 * κ2 η.2
-def Fix_Cut : Prop := Rig_Cut p → ImageGraphOfGroups → p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (k n : ℕ) (S : NodalGraphShape k n) (B : Fin (S.r + 1) → Type) [∀ v : Fin (S.r + 1), Group (B v)] [∀ v : Fin (S.r + 1), TopologicalSpace (B v)]
-    [∀ v : Fin (S.r + 1), IsTopologicalGroup (B v)] [∀ v : Fin (S.r + 1), CompactSpace (B v)]
-    [∀ v : Fin (S.r + 1), T2Space (B v)] [∀ v : Fin (S.r + 1), TotallyDisconnectedSpace (B v)]
-    (pr : ∀ v : Fin (S.r + 1), B v →* Γ) (y : ∀ v : Fin (S.r + 1), S.Fa v → (pr v).ker)
-    (Q : ∀ e : Fin k, Subgroup (B (S.vt e) × B (S.vo e)))
-    (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
-    [TotallyDisconnectedSpace E] (π : E →* Γ) (i : ∀ v : Fin (S.r + 1), (pr v).ker →* π.ker) (t : Fin k → π.ker)
-    (J : ∀ v : Fin (S.r + 1), B v →* E) (α β : ∀ v : Fin (S.r + 1), Fin (S.gv v) → (pr v).ker) (g : ℕ)
-    (α' β' : Fin g → π.ker) (x : Fin n → π.ker) (ε : ℕ+ → Qb p) (h : Fin (S.r + 1) → ProfiniteInt₂ˣ)
-    (C : ∀ v : Fin (S.r + 1), Cv p (pr v).ker (B v) (S.Fa v)), S.IsStableConnectedWithLeg → IsCompatiblePrimitiveRootSystem₃ ε →
-    (∀ v : Fin (S.r + 1), IsProfiniteMarkedCurveGroup (pr v) (C v) ε (y v) (h v) (α v) (β v) (S.ev v)) → Glued pr y Q π i t J →
-    (∀ v : Fin (S.r + 1), Function.Injective (i v)) → PreAll α' β' x →
-    (∑ v : Fin (S.r + 1), S.gv v) + k = g + S.r → (∀ j : Fin n, IsConj (i _ (y _ (S.fl j))) (x j)) →
-    IsAffineMarkedExtension p π α' β' x ∧ Nod p π x g (grd y α β i t).gr ∧ E1 (grd y α β i t).gr = ⊤ ∧
-      ∀ v : Fin (S.r + 1), Function.Injective (J v) ∧ (J v).range = VertexStabiliser₂ (grd y α β i t).gr v
-def Re_Cut : Prop := Stab_Cut p → p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (k n : ℕ) (S : NodalGraphShape k n) (B : Fin (S.r + 1) → Type) [∀ v : Fin (S.r + 1), Group (B v)] [∀ v : Fin (S.r + 1), TopologicalSpace (B v)]
-    [∀ v : Fin (S.r + 1), IsTopologicalGroup (B v)] [∀ v : Fin (S.r + 1), CompactSpace (B v)]
-    [∀ v : Fin (S.r + 1), T2Space (B v)] [∀ v : Fin (S.r + 1), TotallyDisconnectedSpace (B v)]
-    (pr : ∀ v : Fin (S.r + 1), B v →* Γ) (y : ∀ v : Fin (S.r + 1), S.Fa v → (pr v).ker)
-    (Q : ∀ e : Fin k, Subgroup (B (S.vt e) × B (S.vo e)))
-    (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
-    [TotallyDisconnectedSpace E] (π : E →* Γ) (i : ∀ v : Fin (S.r + 1), (pr v).ker →* π.ker) (t : Fin k → π.ker)
-    (J : ∀ v : Fin (S.r + 1), B v →* E) (α β : ∀ v : Fin (S.r + 1), Fin (S.gv v) → (pr v).ker) (g : ℕ)
-    (α' β' : Fin g → π.ker) (x : Fin n → π.ker)
-    (δ : Dat p Γ S) (ε : ℕ+ → Qb p) (C : ∀ v : Fin (S.r + 1), Cv p (pr v).ker (B v) (S.Fa v))
-    (ψ : ∀ v : Fin (S.r + 1), (C v).M ≃+* (δ.X v).M), IsCompatiblePrimitiveRootSystem₃ ε →
-    (∀ v : Fin (S.r + 1), IsProfiniteMarkedCurveGroup (pr v) (C v) ε (y v) (δ.h v) (α v) (β v) (S.ev v) ∧ IdentifiesCurve (C v) (δ.X v) (pr v) (ψ v)) →
-    (∀ e : Fin k, IsEdgeExtension (pr _) (pr _) (y _ (S.ft e)) (y _ (S.fo e)) (Q e) ∧
-      ∃ (O1 : ValuationSubring (Fx (C (S.vt e)).π)) (O2 : ValuationSubring (Fx (C (S.vo e)).π))
-        (κ1 : B (S.vt e) → ProfiniteInt₂) (κ2 : B (S.vo e) → ProfiniteInt₂),
-        (C _).IsPlaceWithCyclicStabiliser (pr _).ker.subtype (S.ft e) (y _ (S.ft e)) O1 ∧ (C _).IsPlaceWithCyclicStabiliser (pr _).ker.subtype (S.fo e) (y _ (S.fo e)) O2 ∧
-        IsKummerCocycleAt (C _) ε O1 ((ψ _).symm (δ.s _ (S.ft e))) κ1 ∧ IsKummerCocycleAt (C _) ε O2 ((ψ _).symm (δ.s _ (S.fo e))) κ2 ∧
-        ∀ η ∈ Q e, δ.θ e (pr _ η.1) = δ.h (S.vt e) * κ1 η.1 + δ.h (S.vo e) * κ2 η.2) →
-    Glued pr y Q π i t J → (∀ v : Fin (S.r + 1), Function.Injective (i v)) → IsAffineMarkedExtension p π α' β' x →
-    Nod p π x g (grd y α β i t).gr →
-    (∀ v : Fin (S.r + 1), Function.Injective (J v) ∧ (J v).range = VertexStabiliser₂ (grd y α β i t).gr v) →
-    ∃ C' : Cvs (grd y α β i t).gr, Real (grd y α β i t) C' ε δ
-
 end
 end AbsoluteGrothendieck.NodalCurveGraphOfGroups

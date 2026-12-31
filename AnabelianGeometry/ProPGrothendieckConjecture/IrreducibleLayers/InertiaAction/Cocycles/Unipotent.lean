@@ -1,4 +1,4 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.InertiaAction.Assembly.Part05
+import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.InertiaAction.Statements.CuspNormalizer
 
 noncomputable section
 namespace ProPGrothendieck.IR.J2

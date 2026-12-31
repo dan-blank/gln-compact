@@ -1,4 +1,4 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.DivisorClasses.PicardStatements
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DivisorClasses.Defs
 
 namespace AbsoluteGrothendieck.PicZeroTheorems
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.CurvePicardCorrespondences

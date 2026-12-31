@@ -16,25 +16,6 @@ variable {Q : Type} [CommRing Q] [Algebra ℚ Q] {R R' : Subring Q} {F F' : Thet
 theorem isTangent_log (H : F.IsOver R) : IsTangent F.log :=
   ⟨fun i => by simpa [quasiLog] using H.constantCoeff_quasiLog (Fin.castAdd g i), H.coeff_log⟩
 
-theorem eq_of_integrals_eq (H : F.IsOver R) (H' : F'.IsOver R') (hlog : F.log = F'.log)
-    (hzeta : F.zeta = F'.zeta) : F = F' := by
-  have := IsAddTorsionFree.of_module_rat Q
-  have hadd : F.add = F'.add := H.isTangent_log.eq_of_subst_eq
-    (hasSubst_of_constantCoeff_zero H.constantCoeff_add)
-    (hasSubst_of_constantCoeff_zero H'.constantCoeff_add) fun i => by rw [H.log_add, hlog, H'.log_add]
-  have hsub : F.sub = F'.sub := H.isTangent_log.eq_of_subst_eq
-    (hasSubst_of_constantCoeff_zero H.constantCoeff_sub)
-    (hasSubst_of_constantCoeff_zero H'.constantCoeff_sub) fun i => by rw [H.log_sub, hlog, H'.log_sub]
-  have htheta : F.logTheta = F'.logTheta :=
-    pderiv.ext (fun j => by rw [H.pderiv_logTheta, H'.pderiv_logTheta, hlog, hzeta])
-      (by rw [H.constantCoeff_logTheta, H'.constantCoeff_logTheta])
-  have e := H'.logTheta_add
-  rw [← hadd, ← hsub, ← htheta, H.logTheta_add, add_right_inj] at e
-  have := eq_of_logSeries_eq H.constantCoeff_parallelogram H'.constantCoeff_parallelogram e
-  cases F
-  cases F'
-  congr
-
 end ThetaLaw.IsOver
 
 namespace IsModel
@@ -73,13 +54,6 @@ theorem isRegularSeries_X (M : IsModel Φ ι r y F U) (G : IsGoodFibre Φ ι r y
 
 theorem solves (M : IsModel Φ ι r y F U) (G : IsGoodFibre Φ ι r y Z) {E} (hE : IsQuadrics Φ r E) :
     E.Solves (C.comp (ι.comp (regularValue Φ y))) X U := (M.isCoordinates G).solves hE
-
-theorem unique (M : IsModel Φ ι r y F U) (M' : IsModel Φ ι r y F' U') (G : IsGoodFibre Φ ι r y Z) :
-    F = F' ∧ U = U' :=
-  ⟨M.isOver_top.eq_of_integrals_eq M'.isOver_top
-    (funext fun a => G.eq_of_expands (M.expands_log a) (M'.expands_log a))
-    (funext fun a => G.eq_of_expands (M.expands_zeta a) (M'.expands_zeta a)),
-    funext fun i => G.eq_of_expands (M.expands_ratio i) (M'.expands_ratio i)⟩
 
 end IsModel
 

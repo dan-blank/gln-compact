@@ -39,7 +39,6 @@ import AnabelianGeometry.Foundations.Curves.MovingPoints.PlacesBelow
 import AnabelianGeometry.Foundations.AbelianVarieties.NormalisedValues.ValuesInBaseField
 import AnabelianGeometry.Foundations.AbelianVarieties.Homomorphisms.Saturation
 import AnabelianGeometry.Foundations.FundamentalGroups.AbsoluteProL.DivisorOfFunction
-import AnabelianGeometry.Foundations.Curves.Models.DivisorStatements
 import AnabelianGeometry.Foundations.Curves.FrameExistence.FunctionFieldAlgebra
 import AnabelianGeometry.Foundations.Curves.CoordinateReduction.CoefficientLinearity
 import AnabelianGeometry.Foundations.Curves.CoefficientDeterminant.Statement

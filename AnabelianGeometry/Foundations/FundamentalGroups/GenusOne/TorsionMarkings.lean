@@ -11,20 +11,6 @@ namespace GenusOneLevelSubgroup
 
 open B
 
-section Lab
-
-variable {F : Type} [Group F] [TopologicalSpace F] (l : ℕ) [Fact l.Prime]
-
-def laM (la : F →* Multiplicative (Fin 2 → ℤ_[l])) (b : ℕ) : F →* Multiplicative (Fin 2 → ZMod (l ^ b)) :=
-  (AddMonoidHom.toMultiplicative
-    (AddMonoidHom.compLeft (PadicInt.toZModPow (p := l) b).toAddMonoidHom (Fin 2))).comp la
-
-def IsAdicLabelling {n : ℕ} (c : Fin n → F) (la : F →* Multiplicative (Fin 2 → ℤ_[l])) : Prop :=
-  Continuous la ∧ Function.Surjective la ∧ (∀ i, la (c i) = 1) ∧
-    ∀ b : ℕ, (laM l la b).ker = LevelSubgroup₆ c (l ^ b)
-
-end Lab
-
 def lb0 (M : ℕ) : Fin 2 → ZMod M := ![1, 0]
 def lb1 (M : ℕ) : Fin 2 → ZMod M := ![0, 1]
 def lb2 (M : ℕ) : Fin 2 → ZMod M := ![1, 1]

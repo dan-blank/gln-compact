@@ -17,7 +17,4 @@ def PairsOverPlace (ι : Ω →+* PadicAlgCl p) : Set (E × padicAbsGaloisGroup 
 variable {p}
 def CuspGroups₄ {g n : ℕ} (S : CuspidalExtension.ProPSurfaceGroup p g n Q) : Set (Set Q) := insert {1} {H | ∃ i q, H = Set.range fun t => q * S.c i t * q⁻¹}
 end
-def ForallMarkedExtensions (T : ∀ (p : ℕ) [Fact p.Prime] (g n : ℕ) (K Ω P E : Type) [Field K] [Field Ω] [Algebra K Ω] [Group P] [TopologicalSpace P] [Pf P] [Group E] [TopologicalSpace E], Mx (cy p K Ω) g n P E → Prop) : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (g n : ℕ) (K Ω P E : Type) [Field K] [NumberField K] [Field Ω] [Algebra K Ω] [IsAlgClosure K Ω] [Group P] [TopologicalSpace P] [Pf P] [Group E] [TopologicalSpace E] [Pf E]
-    (X : Mx (cy p K Ω) g (n + 1) P E), p ≠ 2 → 2 ≤ 2 * g + n → T p g (n + 1) K Ω P E X
 end ProPGrothendieck.MotivicMarkedExtensions

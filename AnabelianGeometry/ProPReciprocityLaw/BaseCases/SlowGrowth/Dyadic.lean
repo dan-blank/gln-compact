@@ -157,8 +157,4 @@ theorem normLE_partialDeriv_heisenberg_form (h : IsDyadic t) (G : IsGoodFibre Φ
 
 end IsDyadic
 
-variable (p) in
-theorem dyadicPoints : DyadicPoints p := fun _ _ _ _ _ _ _ _ G j m =>
-  ⟨IsDyadic.norm_psi ⟨j, m, rfl⟩ G, fun i k => IsDyadic.normLE_partialDeriv_psi ⟨j, m, rfl⟩ G k i⟩
-
 end MainClauses.AnabelianReciprocity.ProP.Seeds.Slow

@@ -15,9 +15,6 @@ def IsTopologicallyFinitelyGenerated₃ {E : Type} [Group E] [TopologicalSpace E
   ∃ s : Finset E, N = (Subgroup.closure (s : Set E)).topologicalClosure
 variable {Q} {K k E : Type} [Field K] [Field k] [Algebra K k] [Group E] [TopologicalSpace E] (j : Q →* E) (π : E →* (k ≃ₐ[K] k))
 def IsProSigmaExtension : Prop := IsProSigmaWithOddPrime p P Q ∧ Continuous j ∧ Function.Injective j ∧ π.ker = j.range
-def IsCurveGroupExtension (b : Prop) : Prop := ∃ (Ω : Type) (_ : Field Ω) (_ : Algebra K Ω) (_ : IsAlgClosed Ω) (M : IntermediateField K Ω) (_ : Algebra.IsAlgebraic M Ω) (D : Set _)
-  (i : (Ω ≃ₐ[M] Ω) →* E) (e : algebraicClosure K Ω ≃ₐ[K] k), M.FG ∧ Algebra.trdeg K M = 1 ∧ D.Finite ∧ (b → D = ∅) ∧ Continuous i ∧ Function.Surjective i ∧
-    i.ker = (NuS M D P).map (Ge M).subtype ∧ ∀ (t : Ω ≃ₐ[M] Ω) (x y : algebraicClosure K Ω), (y : Ω) = t x → e y = π (i t) (e x)
 end
 def ForallProfiniteGroups₂ (T : ∀ (p : ℕ) [Fact p.Prime] (_ : Set ℕ) (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q], Prop) : Prop := ∀ (p : ℕ) [Fact p.Prime] (P : Set ℕ)
   (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q], IsProSigmaWithOddPrime p P Q → T p P Q
@@ -31,20 +28,4 @@ def ProSigmaFreeSchreier : Prop := ForallProfiniteGroups₂ fun p _ P Q _ _ _ =>
   ∀ (r : ℕ) (a : Fin r → Q), FeS P a → ∃ a' : Fin (rk V r) → V, FeS P a'
 def SurfaceOrFreeGroupProperties : Prop := ForallProfiniteGroups₂ fun p _ P Q _ _ _ => IsSurfaceOrFreeProSigma P Q → IsTopologicallyFinitelyGenerated₃ (⊤ : Subgroup Q) ∧ (∀ d : Q, IsOfFinOrder d → d = 1) ∧
   (∀ (V : OpenSubgroup Q) d, (∀ v ∈ V, d * v = v * d) → d = 1) ∧ ∃ x y : Q, x * y * x⁻¹ * y⁻¹ ∉ primeSetResidualKernel {p} {1}
-def Q0 : Prop := ForallProSigmaExtensions fun p _ P K k Q E _ _ _ _ _ _ _ j π => ∃ (F G : Type) (_ : Group F) (_ : TopologicalSpace F) (_ : IsTopologicalGroup F) (_ : CompactSpace F)
-  (_ : T2Space F) (_ : TotallyDisconnectedSpace F) (_ : Group G) (_ : TopologicalSpace G) (_ : IsTopologicalGroup G) (_ : CompactSpace G) (_ : T2Space G)
-  (_ : TotallyDisconnectedSpace G) (i : F →* G) (ρ : G →* (k ≃ₐ[K] k)) (m : E →* G), IsProSigmaExtension p {p} i ρ ∧ Continuous m ∧ Function.Surjective m ∧ ρ.comp m = π ∧
-    m.ker = (primeSetResidualKernel {p} {1}).map j ∧ (∀ (g : ℕ) (a b : Fin g → Q), SfS P a b → ∃ a' b' : Fin g → F, SfS {p} a' b' ∧ ∀ s u, ConjActsOnSecondHomologyBy p a b j s u ↔ ConjActsOnSecondHomologyBy p a' b' i (m s) u) ∧
-    ∀ (r : ℕ) (a : Fin r → Q), FeS P a → (∃ a' : Fin r → F, FeS {p} a') ∧ ∀ (I : _ → Prop) (χ : _ → ℤ_[p]),
-      HasTopPowerWeightWithin p r (fun s c => I (π s) ∧ IsConjugationBy₂ j s c) (fun s => χ (π s)) ⊤ → HasTopPowerWeightCofinally p r (fun s c => I (ρ s) ∧ IsConjugationBy₂ i s c) fun s => χ (ρ s)
-def ConditionPassesToOpenSubgroups : Prop := ForallProSigmaExtensions fun p _ _ _ _ _ E _ _ _ _ _ _ _ j _ => ∀ (r : ℕ) (I : E → Prop) (χ : E → ℤ_[p]) (W : Subgroup E), IsOpen (W : Set E) →
-  HasTopPowerWeightCofinally p r (fun s c => I s ∧ IsConjugationBy₂ j s c) χ → HasTopPowerWeightCofinally p (rk (W.comap j) r) (fun (s : W) c => I s ∧ IsConjugationBy₂ (j.subgroupComap W) s c) (fun s => χ s) ∧
-    ∃ R ≤ W, IsOpen (R : Set E) ∧ HasTopPowerWeightWithin p (rk (R.comap j) r) (fun (s : R) c => I s ∧ IsConjugationBy₂ (j.subgroupComap R) s c) (fun s => χ s) ⊤
-def CurveSurjectionAsGeometricQuotient : Prop := ForallProSigmaExtensions fun _ _ P K k Q E _ _ _ _ _ _ _ j π => HasVarietySource π ⊤ 1 → ∃ (K1 Ω : Type) (_ : Field K1) (_ : Algebra K K1) (_ : FiniteDimensional K K1) (_ : Field Ω)
-  (_ : Algebra K1 Ω) (_ : IsAlgClosed Ω) (L : IntermediateField K1 Ω) (C : _) (e : algebraicClosure K1 Ω ≃+* k) (φ : (Ω ≃ₐ[L] Ω) →* E) (h : Ge L →* Q),
-  Cv L C ∧ Continuous φ ∧ Function.Surjective φ ∧ Continuous h ∧ Function.Surjective h ∧ NuS L C P ≤ h.ker ∧ (h.ker.map (Ge L).subtype).Normal ∧
-  (∀ s, j (h s) = φ s.1) ∧ (∀ c, e (algebraMap K1 _ (algebraMap K K1 c)) = algebraMap K k c) ∧
-  (∀ (s : Ω ≃ₐ[L] Ω) (x y : algebraicClosure K1 Ω), (y : Ω) = s x → e y = π (φ s) (e x)) ∧
-  ∀ (b : Prop) (M : IntermediateField K1 Ω) (D : Set (ValuationSubring M)) (i : Ge M →* Q), M ≤ L → Algebra.trdeg K1 M = 1 → D.Finite → (b → D = ∅) →
-    i.ker = NuS M D P → (∀ (s : Ge L) (t : Ge M), (∀ x, t.1 x = s.1 x) → i t = h s) → IsCurveGroupExtension P π b
 end ProPGrothendieck.OpenImageReduction

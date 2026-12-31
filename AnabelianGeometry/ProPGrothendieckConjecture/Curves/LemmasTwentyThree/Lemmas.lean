@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwenty.Section11.Part03
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwenty.Section11.Part10
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwenty.Section11.Part17
-import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwentyOne.Section13.Part31
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwentyOne.Section13.Part32
 
 noncomputable section
@@ -49,8 +48,6 @@ theorem w_ex (sm : IsSmoothWithCoordinate v D (fx _ T.af O) s) (c : Continuous e
     rw [map_div₀, a.2 ⟨d, o⟩, a'.2 ⟨d, o⟩, Algebra.smul_def, Algebra.smul_def, mul_div_mul_left _ _ ((map_ne_zero _).2 (pow_ne_zero _ ((z m).1.ne_zero (pow_ne_zero _ hp.out.ne_zero))))]) (div_ne_zero y1 y0)) b
   convert this using 2
   rw [Derivation.leibniz_div]; simp only [smul_eq_mul]; field_simp; ring
-theorem lead_comp_inclusion₂ (h : O'.toSubgroup ≤ O.toSubgroup) (sm : IsSmoothWithCoordinate v D (fx _ T.af O') s) (l : IsLeadApproximation T v D ζ e ξ ρ) : IsLeadApproximation T v D ζ (e.comp (inclusion h)) ξ ρ :=
-  w_ex na cv z sm (l.1.comp (continuous_subtype_val.subtype_mk _)) (l.2.mono fun m a => (U.exists_km_of_continuous_openSubgroup (T := T) z O e l.1 m).imp fun y k => ⟨⟨k.1, fun d => k.2 (inclusion h d)⟩, a y k⟩)
 theorem w_ad (sm : IsSmoothWithCoordinate v D (fx _ T.af O) s) (l : IsLeadApproximation T v D ζ e ξ ρ) (l' : IsLeadApproximation T v D ζ e' ξ' ρ) : IsLeadApproximation T v D ζ (e * e') (ξ + ξ') ρ :=
   w_ex na cv z sm (l.1.mul l'.1) ((l.2.and l'.2).mono fun m a => by
     obtain ⟨y, k⟩ := U.exists_km_of_continuous_openSubgroup (T := T) z O e l.1 m

@@ -1,4 +1,4 @@
-import AnabelianGeometry.GrothendieckTeichmuller.FundamentalGroups.GaugeMatrix.DivisionStatements
+import AnabelianGeometry.GrothendieckTeichmuller.FundamentalGroups.GaugeMatrix.Hypotheses
 
 noncomputable section
 open Classical Matrix UpperHalfPlane MatrixGroups
@@ -123,10 +123,5 @@ theorem l3_all (e : El) (K : Type) [Finite K] (L : ℕ) (x x' : X K) (hx1 : x.1.
   have hE : Set.EqOn (fun q : G (MM K) × G (MM K) => aff ((L : ProfiniteIntegerRing₂) • 1) 0 * e.om x i q.1)
       (fun q => e.om x' i q.2 * aff ((L : ProfiniteIntegerRing₂) • 1) 0) S := fun q hq => (hS q hq).2.2.2 i
   exact hE.of_subset_closure (hf.mono hST) (hg.mono hST) subset_closure subset_rfl hq
-
-theorem divisionPairsMatrixRelation_of (hy : Hy) : DivisionPairsMatrixRelation := by
-  intro e K _ L x x' _ hx1 hx2 q hq
-  have h := l3_all e K L x x' hx1 hx2 q hq
-  exact ⟨h.2.2.1, h.2.2.2⟩
 
 end PadicSections.GrothendieckTeichmullerTheory.R

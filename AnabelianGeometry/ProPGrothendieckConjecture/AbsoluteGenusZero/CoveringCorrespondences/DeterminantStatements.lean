@@ -32,12 +32,6 @@ end
 def ForAllStableMapModules (T : ∀ (p : ℕ) [Fact p.Prime] (G E M : Type) [Group G] [AddCommGroup E] [Module ℚ_[p] E] [AddCommGroup M] [Module ℚ_[p] M], Cy p G E → (G → End ℚ_[p] M) →
     Submodule (RationalSubfieldOfPadics p) (M →ₗ[ℚ_[p]] E) → Set G → G → ℕ → Prop) : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (G E M : Type) [Group G] [AddCommGroup E] [Module ℚ_[p] E] [AddCommGroup M] [Module ℚ_[p] M] (C : Cy p G E) g L S d m N, C.DeterminantHypotheses g L S d m N → T p G E M C g L S d (N * (p ^ m * (p - 1)))
-def S1 : Prop := ForAllStableMapModules fun p _ _ E M _ _ _ _ _ C g L S d r => ∀ D, D = Submodule.span ℚ_[p] (L : Set (M →ₗ[ℚ_[p]] E)) → finrank ℚ_[p] M = r ∧ finrank ℚ_[p] D = 2 * r ∧ ↑D = C.EquivariantMaps₂ g ∧ C.AttainsHomBound g ∧
-  (∀ x, (∀ j ∈ L, j x = 0) → x = 0) ∧ (∀ N ≤ D, C.IsStableMapSet g S N → N = ⊥ ∨ N = D) ∧ ∀ h : End ℚ_[p] (M →ₗ[ℚ_[p]] E), (∀ j ∈ D, h j ∈ D ∧ (∀ i, h (C.q i ∘ₗ j) = C.q i ∘ₗ h j) ∧
-    ∀ σ ∈ S, h (C.t σ⁻¹ ∘ₗ j ∘ₗ g σ) = C.t σ⁻¹ ∘ₗ h j ∘ₗ g σ) → ∃ c : ℚ_[p][X], ∀ j ∈ D, h j = j ∘ₗ aeval (g d) c
-def S2 : Prop := ForAllStableMapModules fun p _ _ _ M _ _ _ _ _ C g _ _ _ _ => ∀ W : Submodule ℚ_[p] M, (∀ σ ∈ (C.H : Set _) ∪ C.I, ∀ x ∈ W, g σ x ∈ W) → W = ⊥ ∨ W = ⊤
-def S3 : Prop := ForAllStableMapModules fun p _ _ _ M _ _ _ _ _ C g _ _ d _ => ∀ F : Subalgebra ℚ_[p] (End ℚ_[p] M), IsField F → g d ∈ F → (∀ f ∈ F, (∀ σ ∈ C.H, Commute f (g σ)) ∧ ∀ σ ∈ C.I, g σ * f * g σ⁻¹ ∈ F) →
-  F ≤ Algebra.adjoin ℚ_[p] {g d}
 def S4 : Prop := ForAllStableMapModules fun p _ G E M _ _ _ _ _ C g L S d _ => ∀ (W : Type) [AddCommGroup W] [Module ℚ_[p] W] [FiniteDimensional ℚ_[p] W] (g' : G → End ℚ_[p] W) (L' : Submodule (RationalSubfieldOfPadics p) (W →ₗ[ℚ_[p]] E))
   (Ψ : Submodule ℚ_[p] (M →ₗ[ℚ_[p]] W)), IndependenceExtendsToPadics L' → L' ≠ ⊥ → C.IsStableMapSet g' S L' → ⨆ ψ ∈ Ψ, ψ.range = ⊤ → (∀ ψ ∈ Ψ, ψ ∘ₗ g d ∈ Ψ ∧ (∀ σ ∈ S, ψ ∘ₗ g σ = g' σ ∘ₗ ψ) ∧ ∀ j ∈ L', j ∘ₗ ψ ∈ C.EquivariantMaps₂ g) →
   ∃ ψ ∈ Ψ, ψ ≠ 0 ∧ ∀ j ∈ L', j ∘ₗ ψ ∈ L

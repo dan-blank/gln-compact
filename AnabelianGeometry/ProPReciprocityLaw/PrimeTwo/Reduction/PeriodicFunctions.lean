@@ -22,10 +22,6 @@ theorem isPeriodic_divisionMax : IsPeriodic (divisionMax m t) := fun x n =>
 theorem divisionMax_nonneg (h : ∀ x, 0 ≤ t x) (y : Fin d → ℚ) : 0 ≤ divisionMax m t y :=
   Real.iSup_nonneg fun _ => h _
 
-theorem divisionMax_translate [NeZero m] (a y : Fin d → ℚ) :
-    divisionMax m (fun x => t (x + a)) y = divisionMax m t (y + (m : ℚ) • a) :=
-  iSup_congr fun _ => congrArg t (by match_scalars <;> simp [NeZero.ne])
-
 namespace IsPeriodic
 variable (h : IsPeriodic t)
 include h

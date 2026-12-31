@@ -217,19 +217,6 @@ theorem range_dualClass : LinearMap.range (dualClass V) = homs ℚ_[ℓ] Y.geom 
   · exact (hc x hx).symm
   · rw [hf.2.2.1 x hx, (dualClass_mem V c).2.2.1 x hx]
 
-def dualEquiv : (Fin V.N → ℚ_[ℓ]) ≃ₗ[ℚ_[ℓ]] homs ℚ_[ℓ] Y.geom X.cuspidal :=
-  (LinearEquiv.ofInjective _ (dualClass_injective V)).trans (.ofEq _ _ (range_dualClass V))
-
-theorem coe_dualEquiv (c) : (dualEquiv V c).1 = dualClass V c := rfl
-
-theorem finrank_homs : Module.finrank ℚ_[ℓ] (homs ℚ_[ℓ] Y.geom X.cuspidal) = V.N := by
-  simpa using (dualEquiv V).symm.finrank_eq
-
-theorem dualClass_conj (r : Y.R) (c) :
-    dualClass V c ∘ MulAut.conj r.1 = dualClass V ((V.ρ (Y.proj r)).valᵀ *ᵥ c) := by
-  ext x
-  simp [dualClass_apply, V.cls_conj, dotProduct_mulVec, mulVec_transpose]
-
 variable {V} in
 theorem dualClass_conj_of_extendsTo {ρ} (h : V.ExtendsTo ρ) (hY : Y.geom.Normal) (e : X.E) (c) :
     dualClass V c ∘ MulAut.conj e = dualClass V ((ρ e).valᵀ *ᵥ c) := by
@@ -267,12 +254,5 @@ theorem eventually_isTame (hU : IsOpenIn U X.Δ) (hN : U.Normal) (ℓ : ℕ) [h�
     ∀ᶠ u in cofinite, IsTame X u U ℓ := by
   filter_upwards [eventually_natCast_notMem (relIndex_ne_zero hU X.isClosed_Δ),
     eventually_natCast_notMem hℓ.out.ne_zero] with u h h' using ⟨hU, hN, h, h'⟩
-
-theorem isTame_squares (hX : X.IsHyperbolic) {u : Place K} {ℓ : ℕ} (h : (2 : 𝓞 K) ∉ u.asIdeal)
-    (hℓ : (ℓ : 𝓞 K) ∉ u.asIdeal) : IsTame X u (squares X.Δ) ℓ := by
-  obtain ⟨k, hk⟩ := exists_relIndex_homologyKernel hX (isOpenIn_refl _) 2 1
-  rw [pow_one, ← squares_eq] at hk
-  exact ⟨isOpenIn_squares hX, inferInstance,
-    fun h' => h (u.isPrime.mem_of_pow_mem k (by simpa [hk] using h')), hℓ⟩
 
 end MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Degeneration.Levels

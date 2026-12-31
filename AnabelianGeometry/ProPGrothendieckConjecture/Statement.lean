@@ -30,8 +30,6 @@ def ForallSurfaceQuotients (T : ∀ (p : ℕ) [Fact p.Prime] (K Ω Q : Type) [Fi
   ∀ (p : ℕ) [Fact p.Prime] (K Ω Q : Type) [Field K] [CharZero K] [Field Ω] [Algebra K Ω] [IsAlgClosed Ω] (L : IntermediateField K Ω) C
     [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [T2Space Q] (g : ℕ) (a b : Fin g → Q) (h : Ge L →* Q),
     p ≠ 2 → Cv L C → IsProPSurfaceGroup p a b → IsStableUnramifiedProPQuotient L C p h → T p K Ω Q L g a b h
-def SurfaceQuotientSubPadicCase : Prop := ForallSurfaceQuotients fun p _ K Ω _ _ _ _ L _ _ _ a b h => IsSubPadic p K →
-  (∃ U : OpenSubgroup (Ω ≃ₐ[L] Ω), ∀ s ∈ U, ActsOnSecondHomologyBy₂ L p a b h s (cyclotomicCharacter Ω p s.toRingEquiv : ℤ_[p]ˣ)) → IsGroupOfUniqueCompleteCurve L p h
 def SurfaceQuotientExamples : Prop := ∀ q g₀ : ℕ, q.Prime → q ≠ 2 → 2 ≤ g₀ → ¬ ForallSurfaceQuotients fun p _ K _ _ _ _ _ L _ _ g _ _ h =>
   p = q → g = g₀ → NumberField K → h.ker ≤ MaxProPUnramifiedKernel L ∅ p
 end ProPGrothendieck

@@ -14,10 +14,6 @@ def TaylorApproxAlongSection : Prop := ∀ {n : ℕ} (h : MvPolynomial (Fin n) �
 def VanishingOrderMemIdealPow : Prop := ∀ {n : ℕ} (P : MvPolynomial (Fin n) ℂ) (x : Fin n → ℂ) (N : ℕ) (C r : ℝ), 0 < r →
   (∀ w ∈ Metric.ball x r, ‖eval w P‖ ≤ C * ‖w - x‖ ^ N) → P ∈ (RingHom.ker (eval x)) ^ N
 
-def ArtinReesFibreSeparation : Prop := TaylorApproxAlongSection → VanishingOrderMemIdealPow → F2 → FibreSeparationCompletion
-
-theorem fibreSeparationCompletion_of (ha : TaylorApproxAlongSection) (hb : VanishingOrderMemIdealPow) (h2 : F2) (hc : ArtinReesFibreSeparation) : FibreSeparationCompletion := hc ha hb h2
-
 end NonPolarizableAndCovers
 
 end

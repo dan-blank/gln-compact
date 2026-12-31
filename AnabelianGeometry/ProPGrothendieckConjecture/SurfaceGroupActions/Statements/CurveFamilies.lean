@@ -12,7 +12,6 @@ open scoped Pointwise Classical
 section
 variable {K L : Type} [Field K] [Field L]
 def Ine (θ : L → L) (R : ValuationSubring L) : Prop := ∀ f ∈ R, R.valuation (θ f - f) < 1
-def HasFiniteOrbits₂ (θ : RingAut L) : Prop := ∀ z, ∃ n ≠ 0, (θ ^ n) z = z
 variable [Algebra K L] (O : ValuationSubring K) (𝒯 : DiscTree₂ K) (x : L)
 def LiesOverDiscGaussPoint (j : 𝒯.I) (R : ValuationSubring L) : Prop := LiesOverGaussPoint O ((x - algebraMap K L (𝒯.c j)) / algebraMap K L (𝒯.ρ j)) R
 def IsDirectionAt (R W : ValuationSubring L) : Prop := W < R ∧ ∀ a ∈ O, algebraMap K L a ∈ W

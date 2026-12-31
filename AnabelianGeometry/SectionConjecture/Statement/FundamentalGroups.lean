@@ -140,11 +140,6 @@ def FinRam : Prop := ∀ (ℓ : ℕ) (U : Subgroup X.E), ℓ.Prime → IsOpen (U
     TrivialOn ℓ X.pr.toMonoidHom.ker U γ
 end Ext
 
-def LocalToGlobalReciprocityLaw : Prop := ∀ (K : Type) [Field K] [NumberField K] (X : Ext K) (g : ℕ), 2 ≤ g → X.HasType g 1 →
-  (∀ (v : HeightOneSpectrum (𝓞 K)) (j : AlgebraicClosure K →ₐ[K] AlgebraicClosure (v.adicCompletion K)) (res), IsRes j res →
-    ∃ (F : Type) (_ : Field F) (_ : Algebra (v.adicCompletion K) F) (S : _), X.Realises res F S) → X.FinRam →
-  ∃ (Y : Type) (_ : Field Y) (_ : Algebra K Y) (S : _), X.Realises (.id _) Y S
-
 def MochizukiHomTheorem : Prop := ∀ (K F Y : Type) [Field K] [NumberField K] [Field F] [Algebra K F] [Field Y] [Algebra K Y] (S : Set (ValuationSubring Y))
   (ι : AlgebraicClosure K →ₐ[K] unr K F ∅) (ι' : AlgebraicClosure K →ₐ[K] unr K Y S) (α : FundamentalGroupOutside K Y S →ₜ* FundamentalGroupOutside K F ∅),
   IsCurve K F → NonAb K F ∅ → IsCurve K Y → S.Finite → (∀ v ∈ S, IsPlace K v) → Function.Surjective α →
@@ -173,9 +168,5 @@ def All (T : ∀ (K F : Type) [Field K] [NumberField K] [Field F] [Algebra K F],
     IsCurve K F → 2 ≤ genus K F → (∀ σ a, s σ (ι a) = ι (σ a)) → T K F ι s
 
 def E : Prop := All fun _ _ _ _ _ _ ι s => ∃ X β, ExtOf ι s X β
-def SectionHasLocalPoints : Prop := All fun K _ _ _ _ _ ι s => ∀ (v : HeightOneSpectrum (𝓞 K)) (j : AlgebraicClosure K →ₐ[K] AlgebraicClosure (v.adicCompletion K)) (res),
-  IsRes j res → (∃ z, IsPoint ι s j res z) ∧ ∀ w w', IsPlace K w → IsPlace K w' → (∀ σ x, s σ x ∈ w ↔ x ∈ w) → (∀ σ x, s σ x ∈ w' ↔ x ∈ w') → w = w'
 def ExtensionFinitelyRamified : Prop := All fun _ _ _ _ _ _ ι s => ∀ X β, ExtOf ι s X β → X.FinRam
-def End : Prop := LocalToGlobalReciprocityLaw → MochizukiHomTheorem → E → SectionHasLocalPoints → ExtensionFinitelyRamified → M → Q → D → ConstExt → U → FieldForm
-
 end SectionsAndComplements.FunctionField₂

@@ -149,12 +149,4 @@ theorem r1_main : R1 := by
   · refine dr.induction_on (p := fun q => ‖(R q - 1) k l 0‖ ≤ δ) q (isClosed_le ((L1 k l 0).sub continuous_const).norm continuous_const) fun f => ?_
     rw [R2]; simpa using c1 f k l 0
   exact MonoidHom.ext (M.mk_ind hP sf (x.eqLocusM y) (r1_cl (fun k l I => (s.1 k l I).1) fun k l I => (t.1 k l I).1) fun i => (s.2 i).trans (t.2 i).symm)
-theorem ring_filtration_property : M.FamiliesFromGenerators := by
-  intro p _ V _ _ _ _ _ _ g a b hP sf σ n _ _ _ α β r u
-  obtain ⟨ρ, ⟨h, e⟩, -⟩ := r1_main p V g a b hP sf σ n α β r fun i k l I => ⟨(u i k l I).1, by rw [(u i k l I).2]; simp⟩
-  have t : ∀ x : Matrix n n (PS p σ), constantCoeff.mapMatrix x = 1 ↔ ∀ k l, (x - 1) k l 0 = 0 := fun x => by
-    rw [← map_one (constantCoeff (σ := σ) (R := ℂ_[p])).mapMatrix, ← sub_eq_zero, ← map_sub, ← Matrix.ext_iff]; rfl
-  refine ⟨ρ, fun k l I => ⟨(h k l I).1, fun q => ⟨((h k l I).2 q).1, (t _).1 (M.mk_ind hP sf (MonoidHom.mker (constantCoeff.mapMatrix.toMonoidHom.comp ρ)) ?_
-    (fun i => (t _).2 (e i ▸ fun k l => (u i k l 0).2)) q) k l⟩⟩, e⟩
-  exact isClosed_eq (continuous_matrix fun k l => (h k l 0).1) continuous_const
 end ProPGrothendieck.SurfaceGroupOuterActions.A

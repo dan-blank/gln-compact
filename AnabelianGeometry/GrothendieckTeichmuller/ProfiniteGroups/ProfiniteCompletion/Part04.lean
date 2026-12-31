@@ -47,25 +47,14 @@ import AnabelianGeometry.GrothendieckTeichmuller.FundamentalGroups.CoveringLemma
 namespace PadicSections.GrothendieckTeichmullerTheory.T
 
 theorem pathClassGroup_basics_of_all (p1 : P1.All) : UBas := (pathGroupTopologyFacts_of_rightExactCompletion p1.lex p1.auxiliaryDatum).hUBas
-theorem tzNiceOf (p1 : P1.All) : NiceOf := (pathGroupTopologyFacts_of_rightExactCompletion p1.lex p1.auxiliaryDatum).hNiceOf
 theorem profinitePi_of_all (p1 : P1.All) : PiHat := (pathGroupTopologyFacts_of_rightExactCompletion p1.lex p1.auxiliaryDatum).hPiHat
-theorem separation_of_all (p1 : P1.All) : Sep := (pathGroupTopologyFacts_of_rightExactCompletion p1.lex p1.auxiliaryDatum).hSep
 theorem kernelClosure_of_all (p1 : P1.All) : KerCl := (pathGroupTopologyFacts_of_rightExactCompletion p1.lex p1.auxiliaryDatum).hKerCl
-theorem pathGroupExt_of_all (p1 : P1.All) : PathFunctorExtendsToGroupHom := (pathGroupTopologyFacts_of_rightExactCompletion p1.lex p1.auxiliaryDatum).hGExt
 theorem homotopy_of_all (p1 : P1.All) : HomotopyStatement := (pathGroupTopologyFacts_of_rightExactCompletion p1.lex p1.auxiliaryDatum).homotopy_holds
 theorem convex_of_all (p1 : P1.All) : Cvx := (pathGroupTopologyFacts_of_rightExactCompletion p1.lex p1.auxiliaryDatum).convex_holds
 theorem product_of_all (p1 : P1.All) : ProductStatement := (pathGroupTopologyFacts_of_rightExactCompletion p1.lex p1.auxiliaryDatum).productStatement₂
 theorem ini_of_p1All (p1 : P1.All) : Ini := (pathGroupTopologyFacts_of_rightExactCompletion p1.lex p1.auxiliaryDatum).ini_holds
-theorem holonomyCover_of_all (p1 : P1.All) : HolCov := (pathGroupTopologyFacts_of_rightExactCompletion p1.lex p1.auxiliaryDatum).hHolCov
 theorem holonomy_of_all (p1 : P1.All) : Hol := (pathGroupTopologyFacts_of_rightExactCompletion p1.lex p1.auxiliaryDatum).hHol
-theorem tzHolOf (p1 : P1.All) : HolOf := (pathGroupTopologyFacts_of_rightExactCompletion p1.lex p1.auxiliaryDatum).hHolOf
 theorem holonomyNatural_of_all (p1 : P1.All) : HolNat := (pathGroupTopologyFacts_of_rightExactCompletion p1.lex p1.auxiliaryDatum).hHolNat
-theorem discreteCovering_of_all (p1 : P1.All) : UniquePathLifting := (pathGroupTopologyFacts_of_rightExactCompletion p1.lex p1.auxiliaryDatum).hCovD
-theorem coverQuotient_of_all (p1 : P1.All) : QuotientCoveringDeckCharacter := (pathGroupTopologyFacts_of_rightExactCompletion p1.lex p1.auxiliaryDatum).hCovQ
-theorem coverExists_of_all (p1 : P1.All) : CovEx := (pathGroupTopologyFacts_of_rightExactCompletion p1.lex p1.auxiliaryDatum).hCovEx
-theorem fillExtension_of_all (p1 : P1.All) : FillExt := (pathGroupTopologyFacts_of_rightExactCompletion p1.lex p1.auxiliaryDatum).hFillExt
-theorem tzFillOn (p1 : P1.All) : FillOn := (pathGroupTopologyFacts_of_rightExactCompletion p1.lex p1.auxiliaryDatum).hFillOn
-theorem fillKernel_of_all (p1 : P1.All) : FillKer := (pathGroupTopologyFacts_of_rightExactCompletion p1.lex p1.auxiliaryDatum).hFillKer
 theorem thin_of_all (p1 : P1.All) : Thin := (pathGroupTopologyFacts_of_rightExactCompletion p1.lex p1.auxiliaryDatum).hThin
 theorem firstRingLemma_of_all (p1 : P1.All) : AnnulusLoopsArePowersOfCircle := (pathGroupTopologyFacts_of_rightExactCompletion p1.lex p1.auxiliaryDatum).hRing1
 theorem bump_of_all (p1 : P1.All) : Bump :=
@@ -94,16 +83,6 @@ theorem moduli_quotient_ker_of_all (p1 : P1.All) : MkK :=
   moduli_quotient_ker_of (slc_of_p1All p1) (product_of_all p1) (firstRingLemma_of_all p1) (homotopy_of_all p1) (turnLemma_of_all p1) (convex_of_all p1) (pathClassGroup_basics_of_all p1) (profinitePi_of_all p1) (kernelClosure_of_all p1)
 theorem tzFgOn (p1 : P1.All) : FgOn :=
   forget_onto_of (fibrationVariant_of_all p1) (covering_third_lemma_of_all p1) (moduli_quotient_ker_of_all p1)
-theorem configurationFact_of_completionFacts (p1 : P1.All) : ConfigurationFact :=
-  connected_of (connected_of_all p1)
-theorem continuousNormalForm_of_completionFacts (p1 : P1.All) : ContinuousNormalForm :=
-  normal_form_of_slice (slc_of_p1All p1)
-theorem up_of_completionFacts (p1 : P1.All) : Up :=
-  covering_fourth_lemma_of_premise (tzFgOn p1)
-theorem simpleRootsCovering_of_completionFacts (p1 : P1.All) : SimpleRootsCovering :=
-  covering_second_lemma_holds 
-theorem covering_of_all (p1 : P1.All) : Cov :=
-  covering_profinite_of (discreteCovering_of_all p1) (profinitePi_of_all p1) (pathClassGroup_basics_of_all p1) p1.inj p1.lex
 theorem permutation_of_all (p1 : P1.All) : BraidPermutationStatement :=
   braid_permutation_holds 
 theorem pos_of_p1All (p1 : P1.All) : Pos :=
@@ -146,17 +125,10 @@ theorem fibration_of_all (p1 : P1.All) : Fib :=
   fibration_profinite_of (fibrationVariant_of_all p1) (freeness_sixth_lemma_of_all p1) (kernelClosure_of_all p1) (profinitePi_of_all p1) (far_of_p1All p1) (pathClassGroup_basics_of_all p1) p1.lex p1.auxiliaryDatum
 theorem completedFibration_of_all (p1 : P1.All) : FibC :=
   completedFibration_of_fibration (fibration_of_all p1) (covering_third_lemma_of_all p1)
-theorem fibreSequence_of_completionFacts (p1 : P1.All) : FibreSequence :=
-  fibration_exact_of (fibration_of_all p1) (slc_of_p1All p1) (covering_third_lemma_of_all p1) (moduliFibration_of_all p1)
-theorem fp_of_completionFacts (p1 : P1.All) : FloorIsFibreProduct :=
-  covering_first_lemma_of_fibration (fibration_of_all p1) (fibreSequence_of_completionFacts p1) (slc_of_p1All p1) (covering_third_lemma_of_all p1)
 theorem freeness_seventh_lemma_of_all (p1 : P1.All) : FrP :=
   fibre_free_profinite_of (freeness_sixth_lemma_of_all p1) (kernelClosure_of_all p1) (profinitePi_of_all p1) (pathClassGroup_basics_of_all p1) p1.auxiliaryDatum p1.lex
 theorem braidFourthLemma_of_all (p1 : P1.All) : BrP :=
   braid_profinite_of (braidThirdLemma_of_all p1) (kernelClosure_of_all p1) (profinitePi_of_all p1) (pathClassGroup_basics_of_all p1) p1.auxiliaryDatum p1.lex
-theorem standard_braid_of_all (p1 : P1.All) : ModuliFrameLemmas.BraidRelationsLastPoint :=
-  standard_braid_of (braidThirdLemma_of_all p1) (braidSixthLemma_of_all p1) (braidFifthLemma_of_all p1) (full_twist_commute_of_all p1) (freeness_fifth_lemma_of_all p1) (freeness_seventh_lemma_of_all p1) (fibreSequence_of_completionFacts p1) (turnLemma_of_all p1) (rank_of_all p1) (braidFirstLemma_of_all p1) (holonomy_of_all p1) (pos_of_p1All p1) (permutation_of_all p1) (pathClassGroup_basics_of_all p1) (profinitePi_of_all p1) (moduli_quotient_ker_of_all p1) (freeness_sixth_lemma_of_all p1)
-
 theorem configurationFibrationFacts_of_all (p1 : P1.All) : ConfigurationFibrationFacts :=
   ⟨bump_of_all p1, iso_of_p1All p1, trivialization_of_all p1, far_of_p1All p1, connected_of_all p1, fibrationVariant_of_all p1, fibration_of_all p1, slc_of_p1All p1, covering_third_lemma_of_all p1, discreteFibrationVariant_of_all p1, completedFibration_of_all p1, moduliFibration_of_all p1, tzFgOn p1, moduli_quotient_ker_of_all p1, turnLemma_of_all p1⟩
 

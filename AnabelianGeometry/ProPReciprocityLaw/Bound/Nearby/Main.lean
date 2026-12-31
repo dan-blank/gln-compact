@@ -1,5 +1,4 @@
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Reduction
-import AnabelianGeometry.ProPReciprocityLaw.Bound.Nearby.Specialize
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Nearby.Values
 import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.Families.LocalValues.NearModulesEnv
 

@@ -54,35 +54,6 @@ theorem scaled_root_prod_X_sub_C_of_mem (s : Multiset ℂ) (d : ℕ) (hd : Multi
   simp only [coeff_prod_X_sub_C_scale, hd] at this
   exact this
 
-theorem exists_div_pow_eq_of_relPrime {n : ℕ} (h : MvPolynomial (Fin n) ℂ) (hh : h ≠ 0) (D D' : MvPolynomial (Fin n) ℂ)
-    (hrel : IsRelPrime D D') (e : ℕ) (num num' : MvPolynomial (Fin n) ℂ) (N N' : ℕ)
-    (hw : ∀ w : Fin n → ℂ, eval w h ≠ 0 →
-      eval w D' ^ e * (eval w num / eval w h ^ N) = eval w D ^ e * (eval w num' / eval w h ^ N')) :
-    ∃ c : MvPolynomial (Fin n) ℂ, ∀ w : Fin n → ℂ, eval w h ≠ 0 → eval w D ≠ 0 →
-      eval w num / eval w h ^ N / eval w D ^ e = eval w c / eval w h ^ (N + N') := by
-  have hpoly : D' ^ e * (num * h ^ N') = D ^ e * (num' * h ^ N) := by
-    apply eq_of_eval_eq_of_eval_ne_zero hh
-    intro w hwh
-    have := hw w hwh
-    have h1 : eval w h ^ N ≠ 0 := pow_ne_zero _ hwh
-    have h2 : eval w h ^ N' ≠ 0 := pow_ne_zero _ hwh
-    simp only [map_mul, map_pow]
-    field_simp at this
-    linear_combination this
-  have hdvd : D ^ e ∣ num * h ^ N' :=
-    (hrel.pow (m := e) (n := e)).dvd_of_dvd_mul_left ⟨num' * h ^ N, hpoly⟩
-  obtain ⟨c, hc⟩ := hdvd
-  refine ⟨c, fun w hwh hwD => ?_⟩
-  have hc' : eval w num * eval w h ^ N' = eval w D ^ e * eval w c := by
-    have := congrArg (eval w) hc
-    simpa only [map_mul, map_pow] using this
-  have h1 : eval w h ^ N ≠ 0 := pow_ne_zero _ hwh
-  have h2 : eval w h ^ N' ≠ 0 := pow_ne_zero _ hwh
-  have h3 : eval w D ^ e ≠ 0 := pow_ne_zero _ hwD
-  rw [pow_add]
-  field_simp
-  linear_combination hc'
-
 theorem dense_eval_ne_zero {n : ℕ} (D : MvPolynomial (Fin n) ℂ) (hD : D ≠ 0) :
     Dense {w : Fin n → ℂ | eval w D ≠ 0} := by
   obtain ⟨x0, hx0⟩ : ∃ x0 : Fin n → ℂ, eval x0 D ≠ 0 := by

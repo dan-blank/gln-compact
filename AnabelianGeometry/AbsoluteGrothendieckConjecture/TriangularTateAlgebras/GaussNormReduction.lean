@@ -21,7 +21,6 @@ theorem isInUnitTateAlgebra_C (c : K) : IsInUnitTateAlgebra (C c : MvPowerSeries
 theorem isInUnitTateAlgebra_X (i : σ) : IsInUnitTateAlgebra (X i : MvPowerSeries σ K) := restrictedSeries_X i
 theorem isInUnitTateAlgebra_monomial (I : σ →₀ ℕ) (c : K) : IsInUnitTateAlgebra (monomial I c : MvPowerSeries σ K) := restrictedSeries_monomial I c
 theorem IsInUnitTateAlgebra.add {f h : MvPowerSeries σ K} (hf : IsInUnitTateAlgebra f) (hh : IsInUnitTateAlgebra h) : IsInUnitTateAlgebra (f + h) := restrictedSeries_add hf hh
-theorem IsInUnitTateAlgebra.neg {f : MvPowerSeries σ K} (hf : IsInUnitTateAlgebra f) : IsInUnitTateAlgebra (-f) := restrictedSeries_neg hf
 theorem IsInUnitTateAlgebra.sub {f h : MvPowerSeries σ K} (hf : IsInUnitTateAlgebra f) (hh : IsInUnitTateAlgebra h) : IsInUnitTateAlgebra (f - h) := restrictedSeries_sub hf hh
 theorem IsInUnitTateAlgebra.mul {f h : MvPowerSeries σ K} (hf : IsInUnitTateAlgebra f) (hh : IsInUnitTateAlgebra h) : IsInUnitTateAlgebra (f * h) := restrictedSeries_mul hf hh
 theorem IsInUnitTateAlgebra.pow {f : MvPowerSeries σ K} (hf : IsInUnitTateAlgebra f) (n : ℕ) : IsInUnitTateAlgebra (f ^ n) := restrictedSeries_pow hf n
@@ -86,8 +85,6 @@ theorem isRed_C {c : K} (hc : ‖c‖ ≤ 1) :
     IsRed r (C c : MvPowerSeries σ K) (MvPolynomial.C (r.res c)) := isReduction_C hc
 theorem IsRed.add {f h : MvPowerSeries σ K} {P Q : MvPolynomial σ r.k} (hf : IsRed r f P)
     (hh : IsRed r h Q) : IsRed r (f + h) (P + Q) := isReduction_add hf hh
-theorem IsRed.neg {f : MvPowerSeries σ K} {P : MvPolynomial σ r.k} (hf : IsRed r f P) :
-    IsRed r (-f) (-P) := isReduction_neg hf
 theorem IsRed.sub {f h : MvPowerSeries σ K} {P Q : MvPolynomial σ r.k} (hf : IsRed r f P)
     (hh : IsRed r h Q) : IsRed r (f - h) (P - Q) := isReduction_sub hf hh
 theorem IsRed.mul {f h : MvPowerSeries σ K} {P Q : MvPolynomial σ r.k} (hf : IsRed r f P)

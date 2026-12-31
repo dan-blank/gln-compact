@@ -32,7 +32,6 @@ theorem class_surjective_of_isUnit_apply (hp : p ≠ 2) (h : A.IsPadicClass r e)
       exact congrArg (fun a => ofAdd (e a.1) ^ n) ((galEquivFixingSubgroup F).apply_symm_apply _)⟩
   obtain ⟨a, y⟩ := this (x * u⁻¹.1)
   exact ⟨_, (ofAdd.injective y).trans (u.inv_mul_cancel_right x)⟩
-def k1_R (τ : ℕ → X.Ω) : Prop := (∀ m ≠ 0, ∀ n, τ (n * m) ^ m = τ n) ∧ τ 0 = 1
 theorem conjAction_eq_self_iff {M : Type} [AddCommGroup M] {e : X.Au → M} : cj M g e = e ↔ ∀ s, e (g⁻¹ * s * g) = e s := funext_iff
 def k1_C {M : Type} [AddCommGroup M] (e : X.Au → M) : Subgroup X.Au where
   carrier := {g | cj M g e = e}

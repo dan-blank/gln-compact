@@ -1,4 +1,4 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.MetabelianUnipotent.Jets.ClassCoordinates
+import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.MetabelianUnipotent.Jets.IdentityComponent
 
 noncomputable section
 namespace ProPGrothendieck.HyperbolicCurves
@@ -37,10 +37,6 @@ variable (V) in
 def localParameterAt (W : X.ValuationRings) : ℂ_[p] := (X.ev W A.t - X.ev V A.t : Qb p)
 variable (V j ψ c L) in
 def isCoeffOfOrder : Prop := (fun W => A.bz ψ c W - L * localParameterAt V W ^ j) =o[nearbyPlacesFilter V] fun W => localParameterAt V W ^ j
-theorem isCoeffOfOrder_lin (a : ℂ_[p]) (z : NodalCurveWithGroup.IsCharacterCocyclePair ⊤ ψ c) (z' : NodalCurveWithGroup.IsCharacterCocyclePair ⊤ ψ c') (h : isCoeffOfOrder V ψ c j L) (h' : isCoeffOfOrder V ψ c' j L') : isCoeffOfOrder V ψ (a • c + c') j (a * L + L') :=
-  ((h.const_mul_left a).add h').congr_left fun W => by rw [twistedForm_smul_add A Y.odd W a z z']; ring
-theorem open_formValue_zero_cocycle (z : NodalCurveWithGroup.IsCharacterCocyclePair ⊤ ψ c) (W : A.P) : A.bz ψ 0 W = 0 := by simpa using twistedForm_smul_add A Y.odd W 1 (dp_z0 z) (dp_z0 z)
-theorem isCoeffOfOrder_0 (z : NodalCurveWithGroup.IsCharacterCocyclePair ⊤ ψ c) : isCoeffOfOrder V ψ 0 j 0 := (isLittleO_zero _ _).congr_left fun W => by simp [open_formValue_zero_cocycle z]
 variable {I : Type} {Ψ γ : I → Y.Q → ℂ_[p]} (z : ∀ a, NodalCurveWithGroup.IsCharacterCocyclePair ⊤ (Ψ a) (γ a)) (n1 : ∀ a u, ‖γ a u‖ ≤ 1) (sm : ∀ ε > (0 : ℝ), ∃ N : OpenSubgroup Y.Q, ∀ a, ∀ u ∈ N, ‖Ψ a u - 1‖ ≤ ε)
   (o : ∀ a, ∀ i < j, isCoeffOfOrder V (Ψ a) (γ a) i 0)
 include z n1 sm

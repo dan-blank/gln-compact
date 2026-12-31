@@ -39,7 +39,6 @@ def Pts : Prop := ∀ V : Subgroup X.F, IsOpen (V : Set X.F) → V.Normal →
 def ExistsOpenTower : Prop := ∃ T : Pre A, T.Tower ∧ T.HasOpenGroup
 end Tw
 
-def TowerProperty : Prop := ∀ (X : Base p) (A : Arith X), UniformWeights.HasHodgeTateMetabelianJets p X.ρ → NoStableMaximalProcyclicClass p X.ρ → ∃ T : Pre A, T.Tower
 def TowerGroupOpen : Prop := ∀ (X : Base p) (A : Arith X) (T : Pre A), T.Tower → T.HasOpenGroup
 def CurveOfOpenAndPoints : Prop := ∀ (X : Base p) (A : Arith X), ExistsOpenTower A → Pts A → IsCurve1 p A.ρ1 (nil X.F) X.g
 def LocalTheoremConverse : Prop := p ≠ 2 → ∀ (G1 : Subgroup (padicAbsGaloisGroup p)) (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]

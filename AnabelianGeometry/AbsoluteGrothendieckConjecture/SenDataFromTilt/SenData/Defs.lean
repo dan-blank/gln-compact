@@ -12,24 +12,7 @@ variable (p : ℕ) [Fact p.Prime]
 
 abbrev inertiaCyclotomicCharVal (σ : padicInertiaSubgroup p) : ℤ_[p] := ((inertiaCyclotomicChar p σ : ℤ_[p]ˣ) : ℤ_[p])
 
-def senCocycleMatrixCp {R : ℕ} (U : padicInertiaSubgroup p → Matrix (Fin R) (Fin R) (padicIntSeries p)) (σ : padicInertiaSubgroup p) :
-    Matrix (Fin R) (Fin R) (rankOneBaseCp p).PS :=
-  cocycleBaseChangeCp p (fun _ => U σ) 0
-
 def torsionPointRadius (n : ℕ) : ℝ := (p : ℝ) ^ (-(1 : ℝ) / ((p : ℝ) ^ (n + 1) * ((p : ℝ) - 1)))
-
-def senSemilinearAction (hp3 : 3 ≤ p) {R : ℕ} (U : padicInertiaSubgroup p → Matrix (Fin R) (Fin R) (padicIntSeries p))
-    (σ : padicInertiaSubgroup p) (v : Fin R → (rankOneBaseCp p).PS) : Fin R → (rankOneBaseCp p).PS :=
-  (senCocycleMatrixCp p U σ).mulVec fun i => (multFormalGroupFunctions p hp3).act σ (v i)
-
-def hasSenDerivative₂ (hp3 : 3 ≤ p) (r : ℝ) (H : Subgroup (padicInertiaSubgroup p)) {R : ℕ}
-    (U : padicInertiaSubgroup p → Matrix (Fin R) (Fin R) (padicIntSeries p)) (v w : Fin R → (rankOneBaseCp p).PS) : Prop :=
-  (∀ i, v i ∈ tateAlgebraEqualRadius ℂ_[p] (rankOneBaseCp p).g r) ∧ (∀ i, w i ∈ tateAlgebraEqualRadius ℂ_[p] (rankOneBaseCp p).g r) ∧
-  ∃ Hv : Subgroup (padicInertiaSubgroup p), IsOpen (Hv : Set (padicInertiaSubgroup p)) ∧ Hv ≤ H ∧
-    (∀ σ ∈ Hv, inertiaCyclotomicCharVal p σ = 1 → senSemilinearAction p hp3 U σ v = v) ∧
-    Tendsto (fun σ => vectorGaussNorm r (fun i =>
-        MvPowerSeries.C ((rankOneBaseCp p).ι (inertiaCyclotomicCharVal p σ - 1))⁻¹ * (senSemilinearAction p hp3 U σ v i - v i) - w i))
-      (𝓝[{σ | σ ∈ Hv ∧ inertiaCyclotomicCharVal p σ ≠ 1}] 1) (𝓝 0)
 
 def CharPNormalCosetFamily : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (_ : 3 ≤ p) (Cb : Type) [NontriviallyNormedField Cb]

@@ -23,11 +23,6 @@ theorem Point.Equivalent.symm {X₀ : Subfield F} {t : Set F} (h : Point.Equival
     Point.Equivalent X₀ K t z' z :=
   h.imp fun _ h τ hτ => (h τ hτ).imp fun _ h => ⟨h.1, h.2.symm⟩
 
-theorem Point.Equivalent.mono {X₀ : Subfield F} {t : Set F} (h : Point.Equivalent X₀ K' t z z') (hK : K ≤ K') :
-    Point.Equivalent X₀ K t z z' :=
-  h.imp fun _ h τ hτ => (h τ hτ).imp fun _ h =>
-    ⟨h.1, fun s hs f hf => h.2.1 s hs f (chart_mono hK hf), fun s hs f hf => h.2.2 s hs f (chart_mono hK hf)⟩
-
 namespace Tower
 variable (T : Tower p F)
 
@@ -189,10 +184,6 @@ theorem equivalent_of_sameCentre (hK : T.IsStable K) (h : Point.SameCentre K T.t
   rw [hK.equivalent_iff, hK.decomposition_eq h, inf_idem]
   filter_upwards [eventually_nhds_one_iff.2 (T.exists_decomposition z')] with τ ⟨σ, e, h⟩
   exact ⟨σ, h.mono le_top, e⟩
-
-theorem equivalent_congr (hK : T.IsStable K) (h : Point.SameCentre K T.t z' z'') :
-    Point.Equivalent T.X₀ K T.t z z' ↔ Point.Equivalent T.X₀ K T.t z z'' := by
-  rw [hK.equivalent_iff, hK.equivalent_iff, hK.decomposition_eq h]
 
 theorem equivalence (hU : Siegel.Uniqueness p (Fin T.genus)) :
     Equivalence (Point.Equivalent T.X₀ T.tower T.t) := by

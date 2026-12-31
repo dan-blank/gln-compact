@@ -127,12 +127,6 @@ theorem power_eq_one_iff (hζ : IsPrimitiveRoot ζ (p ^ m)) :
   · simp [power_of_mem, hx, hζ.pow_eq_one_iff_dvd, pow_dvd_appr_iff]
   · simp [power_of_notMem, hx]
 
-theorem conj_power (he : ∀ x, e * x * e⁻¹ ∈ O ↔ x ∈ O) :
-    conj e (power O μ m ζ) = power O (fun x => μ (e⁻¹ * x * e)) m ζ := by
-  ext x
-  have : e⁻¹ * x * e ∈ O ↔ x ∈ O := by rw [← he]; simp [mul_assoc]
-  by_cases hx : x ∈ O <;> simp [power_of_mem, power_of_notMem, hx, this]
-
 end power
 
 variable [TopologicalSpace G]
@@ -301,9 +295,6 @@ end cover
 end IsCharacter
 
 variable [TopologicalSpace C] [IsTopologicalRing C] {θ l : G → C}
-
-theorem mem_part : l ∈ part θ ↔ (∀ x, θ x ≠ 1 → l x = 0) ∧ IsAdditiveOn {x | θ x = 1} l ∧
-    ∀ d x, θ d ≠ 0 → l (d * x * d⁻¹) = θ d * l x := .rfl
 
 variable [ContinuousMul G]
 

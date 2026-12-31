@@ -198,9 +198,6 @@ theorem smul (h : SupLE ι C f) {c : ℂ} (hc : ‖ι c‖ ≤ 1) : SupLE ι C (
 theorem sub (h : SupLE ι C f) (k : SupLE ι C u) : SupLE ι C (f - u) := by
   simpa [sub_eq_add_neg] using h.add (k.smul (c := -1) (by simp))
 
-theorem pow (h : SupLE ι 1 f) (n : ℕ) : SupLE ι 1 (f ^ n) := fun x => by
-  simpa using pow_le_one₀ (norm_nonneg _) (h x)
-
 end SupLE
 
 theorem analyticAt_append_zero (z : Fin g → ℂ) : AnalyticAt ℂ (fun z : Fin g → ℂ => Fin.append z (0 : Fin g → ℂ)) z :=

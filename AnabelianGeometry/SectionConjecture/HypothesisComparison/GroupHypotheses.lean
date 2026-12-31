@@ -26,16 +26,6 @@ theorem Ext.isHyperbolic_toLaw {K : Type} [Field K] (X : Ext K) (g : ℕ) (hg : 
   · rintro e x ⟨I, hI, hx⟩
     exact ⟨_, X.conj e I hI, x, hx, rfl⟩
 
-theorem naturalDensityOne_univ (K : Type) [Field K] [NumberField K] : AnabelianReciprocityLaw.NaturalDensityOne (Set.univ : Set (AnabelianReciprocityLaw.Place K)) := by
-  obtain ⟨P, hP⟩ := Ideal.exists_maximal (𝓞 K)
-  let v : AnabelianReciprocityLaw.Place K := ⟨P, hP.isPrime, Ring.ne_bot_of_isMaximal_of_not_isField hP (RingOfIntegers.not_isField K)⟩
-  refine tendsto_const_nhds.congr' ((eventually_ge_atTop v.asIdeal.absNorm).mono fun x hx => ?_)
-  have hf : {v : AnabelianReciprocityLaw.Place K | v.asIdeal.absNorm ≤ x}.Finite :=
-    (Ideal.finite_setOfPred_absNorm_le x).preimage (f := HeightOneSpectrum.asIdeal) fun _ _ _ _ => HeightOneSpectrum.ext
-  have := (Set.ncard_pos hf).2 ⟨v, hx⟩
-  simp only [Set.mem_univ, true_and]
-  exact (div_self (by exact_mod_cast this.ne')).symm
-
 theorem eq_of_forall_zmod {G : Type} [Group G] [TopologicalSpace G] [CompactSpace G] {ℓ : ℕ} [Fact ℓ.Prime] {f : G → ℚ_[ℓ]}
     (hf : Continuous f) (hm : ∀ x y, f (x * y) = f x + f y) {x y : G}
     (h : ∀ (j : ℕ) (χ : G →* Multiplicative (ZMod (ℓ ^ j))), IsLocallyConstant χ → χ y = χ x) : f y = f x := by

@@ -50,30 +50,6 @@ theorem val_one_add_sum_pow_sub_le {I : Type} (s : Finset I) {a : I → F} {ρ :
     refine abv_add_le_of_le_of_le na ih.2 ?_
     rw [map_mul, map_mul]
     exact (mul_le_of_le_one_right (by positivity) ((integralElementsSubring₂ na).mul_mem ih.1 c.2)).trans (mul_le_mul_of_nonneg_left (h i) (v.nonneg _))
-include na vc in
-theorem exists_one_add_eq_pow_mul_one_add_level_succ (s0 : S0) (p2 : p ≠ 2) {L' : IntermediateField (Qb p) F} (le : L ≤ L') {w Z : F} (sm : IsSmoothWithCoordinate v D L (w ^ p)) (m : w ∈ L') (w1 : v w = 1) (mZ : Z ∈ L) (z1 : v (1 + Z) = 1) {ρ : ℝ} (r0 : 0 ≤ ρ)
-    (h : v Z ≤ ρ ^ p) : ∃ g ∈ L', ∃ Z' ∈ L', 1 + Z = g ^ p * (1 + Z') ∧ v g = 1 ∧ v Z' ≤ ‖(p : Qb p)‖ * ρ := by
-  have pp := hp.out
-  have vp : v p = ‖(p : Qb p)‖ := by rw [← vc, map_natCast (algebraMap (Qb p) F)]
-  have p1 : v p < 1 := vp ▸ AbsoluteGenusZero.padicAlgCl_norm_prime_lt_one₂
-  obtain ⟨μ, m0, m1, m2, m3⟩ : ∃ μ, 0 ≤ μ ∧ μ ≤ 1 ∧ μ ≤ ρ ∧ v Z ≤ μ ^ p := (le_total ρ 1).elim (fun o => ⟨ρ, r0, o, le_rfl, h⟩) fun o => ⟨1, zero_le_one, le_rfl, o, by simpa using abv_sub_le_of_le_of_le na z1.le v.map_one.le⟩
-  obtain ⟨s1, s2⟩ := s0 p F v D L p2 na vc _ sm
-  obtain ⟨b, hb⟩ := (s2 Z mZ).1
-  obtain ⟨f1, f2⟩ := val_one_add_sum_pow_sub_le (p := p) na univ (a := fun i : Fin p => w ^ i.1 * b i) m0 m1 fun i => by
-    rw [map_mul, map_pow, w1, one_pow, one_mul]
-    refine (pow_le_pow_iff_left₀ (v.nonneg _) m0 pp.ne_zero).1 ((s1 b i).trans (le_trans ?_ m3))
-    simpa using abv_sub_le_of_le_of_le na le_rfl (hb.trans (mul_le_of_le_one_right (v.nonneg Z) p1.le))
-  have mg : 1 + ∑ i : Fin p, w ^ i.1 * b i ∈ L' := add_mem (one_mem _) (sum_mem fun i _ => mul_mem (pow_mem m _) (le (b i).2))
-  generalize 1 + ∑ i : Fin p, w ^ i.1 * b i = g at *
-  have e := abv_sub_le_of_le_of_le na (hb.trans ((mul_comm _ _).trans_le (mul_le_mul_of_nonneg_left (m3.trans (pow_le_of_le_one m0 m1 pp.ne_zero)) (v.nonneg _)))) f2
-  simp only [mul_pow, ← pow_mul, mul_comm p] at e
-  rw [show ∀ a b c : F, a - b - (c - (1 + b)) = 1 + a - c from fun _ _ _ => by ring] at e
-  have g1 : v g = 1 := (pow_eq_one_iff_of_nonneg (v.nonneg _) pp.ne_zero).1 (by
-    rw [← map_pow, ← z1]; exact abv_eq_of_abv_sub_lt₂ na (by rw [v.map_sub, z1]; exact e.trans_lt (mul_lt_one_of_nonneg_of_lt_one_left (v.nonneg _) p1 m1)))
-  have g0 : g ≠ 0 := v.ne_zero_iff.1 (g1 ▸ one_ne_zero)
-  refine ⟨g, mg, _, div_mem (sub_mem (add_mem (one_mem _) (le mZ)) (pow_mem mg p)) (pow_mem mg p), by field_simp; ring, g1, ?_⟩
-  rw [map_div₀, map_pow, g1, one_pow, div_one, ← vp]
-  exact e.trans (mul_le_mul_of_nonneg_left m2 (v.nonneg _))
 variable (v D L) in
 structure c7H (A : Subring F) (u : F) (Z : (F → ℂ_[p]) → Prop) : Prop where
   ad : ∀ z, Z z → z 1 = 1 ∧ ∀ a ∈ A, ∀ b ∈ A, z (a + b) = z a + z b ∧ z (a * b) = z a * z b

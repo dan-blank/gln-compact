@@ -50,24 +50,9 @@ theorem exists_forall_isDeep (hg : 2 ≤ g) (hP : IsProSurfaceGroup p g P) :
   rw [isHyperelliptic_restrict_iff]
   exact not_isHyperelliptic_level X.toUniversalCover hg hP (N := N) (by omega) hV
 
-theorem exists_forall_isDeep_of_isProSurfaceGroup (hg : 2 ≤ g) (hP : IsProSurfaceGroup p g P) :
-    ∃ N : OpenNormalSubgroup P, ∀ V ≤ N.toOpenSubgroup, ∀ g', IsProSurfaceGroup p g' V.toSubgroup →
-      IsDeep (X.restrict V) g' := by
-  obtain ⟨N, h⟩ := exists_forall_isDeep X hg hP
-  refine ⟨N, fun V hV g' h' => ?_⟩
-  have := Levels.compactSpace_openSubgroup V
-  obtain rfl := Genus.genus_unique (h V hV).surface h'
-  exact h V hV
-
 theorem eventually_isDeep (hg : 2 ≤ g) (hP : IsProSurfaceGroup p g P) :
     ∀ᶠ V : OpenNormalSubgroup P in atBot, ∃ g', IsDeep (X.restrict V.toOpenSubgroup) g' :=
   have ⟨N, h⟩ := exists_forall_isDeep X hg hP
   (eventually_le_atBot N).mono fun V hV => ⟨_, h V.toOpenSubgroup hV⟩
-
-theorem eventually_isDeep_of_isProSurfaceGroup (hg : 2 ≤ g) (hP : IsProSurfaceGroup p g P) :
-    ∀ᶠ V : OpenNormalSubgroup P in atBot, ∀ g', IsProSurfaceGroup p g' V.toSubgroup →
-      IsDeep (X.restrict V.toOpenSubgroup) g' :=
-  have ⟨N, h⟩ := exists_forall_isDeep_of_isProSurfaceGroup X hg hP
-  (eventually_le_atBot N).mono fun V => h V.toOpenSubgroup
 
 end MainClauses.AnabelianReciprocity.ProP.Density

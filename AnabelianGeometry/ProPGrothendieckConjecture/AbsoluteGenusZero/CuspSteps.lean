@@ -48,19 +48,6 @@ structure LayerProperties : Prop where
   ram : ∀ (a b : Cusp₂ S) n, ¬ SameCuspClass O a b → ∀ c, (ThreeDistinctCuspClasses O a b c → gn (sb O a b n) c = gn O c) ∧ (¬ ThreeDistinctCuspClasses O a b c → gn (sb O a b n) c = gn O c ^ p ^ n ∧ ∀ c', SameCuspClass O c' c → SameCuspClass (sb O a b n) c' c)
 variable {S}
 end
-def xr {k : Type} [Field k] (a b c d : k) : k := (d - a) * (c - b) / ((d - b) * (c - a))
-section
-variable {p : ℕ} [Fact p.Prime] {r : ℕ} {P : Type} [Group P] [TopologicalSpace P] {S : CuspidalExtension.ProPSurfaceGroup p 0 r P} {k : Type} [Field k] (u : Subgroup P → Cusp₂ S → k)
-def cr (O : Subgroup P) (a b c d : Cusp₂ S) : k := xr (u O a) (u O b) (u O c) (u O d)
-def Tr (g : k → k) (κ : CuspidalAut S) (O : Subgroup P) (a b c d : Cusp₂ S) : Prop := cr u (CuspidalAut.mp κ O) (κ.1.2.2 a) (κ.1.2.2 b) (κ.1.2.2 c) (κ.1.2.2 d) = g (cr u O a b c d)
-def TransportsAllCrossRatios (g : k → k) (κ : CuspidalAut S) : Prop := ∀ O a b c d, IsLayer₂ S O → ThreeDistinctCuspClasses O a b c → ThreeDistinctCuspClasses O a b d → Tr u g κ O a b c d
-structure At (ζ : ℕ → k) : Prop where
-  prim : ∀ n, IsPrimitiveRoot (ζ n) (p ^ n)
-  sep : ∀ O a b, IsLayer₂ S O → (u O a = u O b ↔ SameCuspClass O a b)
-  root : ∀ O a b c d n, IsLayer₂ S O → ThreeDistinctCuspClasses O a b c → ThreeDistinctCuspClasses O a b d → cr u (sb O a b n) a b c d ^ p ^ n = cr u O a b c d
-  deck : ∀ O a b c d n, IsLayer₂ S O → ThreeDistinctCuspClasses O a b c → ThreeDistinctCuspClasses O a b d → ∀ y ∈ O, cr u (sb O a b n) a b c (y • d) = ζ n ^ (ps O a b y).appr n * cr u (sb O a b n) a b c d
-  inn : ∀ (κ : CuspidalAut S) q, κ.1 = (MulAut.conj q, 1, MulAction.toPerm q) → TransportsAllCrossRatios u id κ
-end
 def ForAllGenusZeroSurfaceGroups (T : ∀ (p : ℕ) [Fact p.Prime] (r : ℕ) (P : Type) [Group P] [TopologicalSpace P], CuspidalExtension.ProPSurfaceGroup p 0 r P → Prop) : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (n : ℕ) (P : Type) [Group P] [TopologicalSpace P] [Pf P] (S : CuspidalExtension.ProPSurfaceGroup p 0 (n + 3) P), T p (n + 3) P S
 end ProPGrothendieck.AbsoluteGenusZero

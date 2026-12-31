@@ -1,6 +1,5 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Assembly.KummerReduction.Algebraicity
-import AnabelianGeometry.Foundations.Combinatorics.DigitPatterns.Defs
 
 noncomputable section
 

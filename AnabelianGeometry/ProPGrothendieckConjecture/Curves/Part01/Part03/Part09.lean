@@ -1,4 +1,5 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part01.Part03.Part15
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part01.Statements.Part08
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part03.Part04
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.NodalFibres.PlacesBaseChange
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part03.Part10
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part03.Part02

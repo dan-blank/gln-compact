@@ -23,27 +23,6 @@ def GoodReductionOfConjugate : Prop :=
   ∀ (g : ℕ) (Ω Ω' : Matrix (Fin g) (Fin g) ℂ) (σ : ℂ ≃+* ℂ), IsPeriodMatrix Ω → IsPeriodMatrix Ω' →
     (∀ z, ‖ι (σ z)‖ = ‖ι z‖) → IsConjugate σ Ω Ω' → (GoodReduction ι Ω ↔ GoodReduction ι Ω')
 
-def GoodReductionOfQuotient : Prop :=
-  ∀ (g g' : ℕ) (Ω : Matrix (Fin g) (Fin g) ℂ) (Ω' : Matrix (Fin g') (Fin g') ℂ) α, IsPeriodMatrix Ω →
-    IsPeriodMatrix Ω' → Reduction.Rosati.IsRationalHom Ω Ω' α → α.mulVec.Surjective →
-    GoodReduction ι Ω → GoodReduction ι Ω'
-
-structure IsNeronWeight {g : ℕ} (Ω : Matrix (Fin g) (Fin g) ℂ) (N : (Fin (g + g) → ℝ) → ℝ) : Prop where
-  pos : ∀ x, 0 < N x
-  toReal_eq : ∀ x, N (toReal x) = 1
-  parallelogram : ∀ x y, N (x + y) * N (x - y) = N x ^ 2 * N y ^ 2
-  norm_le : ∀ a x, ‖ι (weylTheta Ω a x)‖ ≤ thetaSup ι Ω * N x
-  exists_norm_eq : ∀ m : ℕ, 1 < m → ‖(m : K)‖ = 1 → ∀ a x, ∃ n : Fin (g + g) → ℤ,
-    ‖ι (weylTheta Ω (a + (m⁻¹ : ℚ) • (Int.cast ∘ n)) x)‖ = thetaSup ι Ω * N x
-  maximum : ∀ (k D m : ℕ), D ≠ 0 → k * (2 * D) ^ 2 < m ^ 2 → 1 < m → ‖(m : K)‖ = 1 →
-    ∀ f ∈ sections Ω (k • riemannForm ℚ g), IsInvariant (k • riemannForm ℚ g) D f →
-    ∀ x y, ∃ n : Fin (g + g) → ℤ,
-      ‖ι (f x)‖ ≤ ‖ι (f (toReal (y + (D / m ^ 2 : ℚ) • (Int.cast ∘ n))))‖ * N x ^ k
-
-def NeronWeightIsQuadratic : Prop :=
-  ∀ (g : ℕ) (Ω : Matrix (Fin g) (Fin g) ℂ), IsPeriodMatrix Ω → GoodReduction ι Ω →
-    IsNeronWeight ι Ω (neronWeight ι Ω)
-
 end
 
 def PartsHaveGoodReduction : Prop :=

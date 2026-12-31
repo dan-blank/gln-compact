@@ -29,17 +29,4 @@ theorem PureBraidAssembly.all (H : PureBraidPremises) : ModuliFrameLemmas.All :=
     nd := NodeKernel.nd H htw htl hfx hdi, cu := hcu, as := PointPushingConjugation.as H hte hfxl htw htl hcu,
     moduliFrame := ForgettingKernelMonotone.groupStatement_of_pureBraidPremises H hcu }
 
-theorem PureBraidAssembly.inner (H : PureBraidPremises) : ModuliFrameLemmas.LastPointFixedGroupBase ∧ ModuliFrameLemmas.LastPointFixedGroup :=
-  ⟨LastPointFixedBase.last_point_fixed_base H, LastPointFixed.lastPointFixedGroup_of_base H (LastPointFixedBase.last_point_fixed_base H)⟩
-
-theorem PureBraidAssembly.out (h1 : P1.All) (h2 : FreeProfiniteGroupLemmas.All) : ModuliFrameLemmas.Out := PointPushingKernel.out h1 h2
-
-theorem PureBraidAssembly.top (h1 : P1.All) (h2 : FreeProfiniteGroupLemmas.All)
-    (hfr : ConfigurationFact → ContinuousNormalForm → Up → BraidRelationsLastPoint → FrameProperties₂) (hon : ConfigurationFact → ContinuousNormalForm → Up → BraidRelationsLastPoint → ForgetSurjective) (hwd : ConfigurationFact → ContinuousNormalForm → Up → BraidRelationsLastPoint → WindingStatement)
-    (hord : ConfigurationFact → ContinuousNormalForm → Up → BraidRelationsLastPoint → LaminarListsHaveOrders) (htp : ConfigurationFact → ContinuousNormalForm → Up → BraidRelationsLastPoint → TurnTransport)
-    (hsep : ConfigurationFact → ContinuousNormalForm → Up → BraidRelationsLastPoint → SeparatedClustersFrame) (hro : ConfigurationFact → ContinuousNormalForm → Up → BraidRelationsLastPoint → TorusReordering)
-    (harc : ConfigurationFact → ContinuousNormalForm → Up → BraidRelationsLastPoint → ArcLoopsArePositiveMultiTwists) (hli : ConfigurationFact → ContinuousNormalForm → Up → BraidRelationsLastPoint → CompatibleIntervalsLift) : ModuliFrameLemmas.Top :=
-  fun cn nf up sb => PureBraidAssembly.all ⟨h1, h2, cn, nf, up, sb, hfr cn nf up sb, hon cn nf up sb,
-    hwd cn nf up sb, hord cn nf up sb, htp cn nf up sb, hsep cn nf up sb, hro cn nf up sb,
-    harc cn nf up sb, hli cn nf up sb⟩
 end PadicSections.GrothendieckTeichmullerTheory

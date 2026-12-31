@@ -15,15 +15,6 @@ theorem toricQuotient_of (flat : Parallelogram) (inv : Invariance) (hom : Functo
   exact ⟨r, a, C, hr, onto, fun φ hφ => rational φ (lipschitz g Ω φ hΩ hφ),
     fun γ hγ => fixed γ (isometry a γ hγ) hγ.1⟩
 
-theorem goodReductionOfQuotient_of (flat : Parallelogram) (inv : Invariance) (hom : Functoriality) :
-    GoodReductionOfQuotient := by
-  intro p g g' _ ι Ω Ω' φ odd hΩ hΩ' hφ onto good
-  obtain ⟨C, hC⟩ := (hom p g ι Ω odd hΩ).2 g' Ω' φ hΩ' hφ
-  refine (inv p g' ι Ω' odd hΩ').1.2 (funext fun y => ?_)
-  obtain ⟨x, rfl⟩ := onto y
-  exact le_antisymm (by simpa [(inv p g ι Ω odd hΩ).1.1 good] using hC x)
-    ((flat p g' ι Ω' odd hΩ').1.nonneg _)
-
 theorem exists_eigenvector {E : Type} [Field E] [CharZero E] {r d : ℕ} (hr : 0 < r)
     {C : Matrix (Fin r) (Fin d) E} {S : Matrix (Fin d) (Fin r) E} (hS : C * S = 1)
     {φ : Matrix (Fin d) (Fin d) ℚ} {ψ : Matrix (Fin r) (Fin r) ℚ}

@@ -14,14 +14,12 @@ section
 variable {l : ℕ} [Fact l.Prime] {Ω κ F F' E : Type} [Field Ω] [Field κ] [Field F] [Field F'] [Algebra Ω F] [Algebra Ω F'] [AddCommGroup E] [Module ℚ_[l] E] (b : ConstantFieldWithResidueMap l Ω κ)
 def AutLiesOver (s : ConstantPreservingAut₃ Ω F) (σ : Au l) : Prop := ∃ g, OnK s g ∧ ∀ c, b.j (g c) = σ (b.j c)
 abbrev ms (T : PicardTorsionBasis l Ω F) (s : ConstantPreservingAut₃ Ω F) := mq T (Pic.push s)
-def IsTailOverDisc (z : ConstantPreservingAut₃ Ω F) (x w : F) : Prop := Transcendental Ω x ∧ z.σ x = x ∧ (∃ c, ‖b.j c‖ < 1 ∧ z.σ w = 1 + w + c • w) ∧ (∃ U, LiesOverGaussPoint₂ b x U ∧ w ∈ U) ∧ ∀ U, LiesOverGaussPoint₂ b x U → w ∈ U → U.valuation (w ^ l - w - x ^ 2) < 1
 variable (C : Cy l (Au l) E) (τ : Au l → ConstantPreservingAut₃ Ω F) {T : PicardTorsionBasis l Ω F} {U : Submodule ℚ_[l] (Fin T.w → ℚ_[l])} (L : Submodule (RationalSubfieldOfPadics l) (U →ₗ[ℚ_[l]] E)) (t : F)
 def IsStableMapLattice : Prop := IndependenceExtendsToPadics L ∧ (∀ j ∈ L, ∀ i, C.q i ∘ₗ j ∈ L) ∧ (∀ σ ∈ C.H, ∃ g : End ℚ_[l] U, (∀ v, (g v).1 = ms T (τ σ) v) ∧ ∀ j ∈ L, j ∘ₗ g = C.t σ ∘ₗ j) ∧
   ∀ σ ∈ C.I, ∀ s, AutLiesOver b s σ → s.σ t = t → ∃ g : End ℚ_[l] U, (∀ v, (g v).1 = ms T s v) ∧ ∀ j ∈ L, C.t σ⁻¹ ∘ₗ j ∘ₗ g ∈ L
 def DetectsFullImages : Prop := ∀ (M : Type) [AddCommGroup M] [Module ℚ_[l] M] [FiniteDimensional ℚ_[l] M] (g : Au l → End ℚ_[l] M) (ψ : M →ₗ[ℚ_[l]] Fin T.w → ℚ_[l]), C.AttainsHomBound g → (∀ σ ∈ C.H, ψ ∘ₗ g σ = ms T (τ σ) ∘ₗ ψ) →
   ∀ x, ∃ h : ψ x ∈ U, (∀ j ∈ L, j ⟨_, h⟩ = 0) → ψ x = 0
 def IsCorrespondenceStable (a : Pic Ω F →+ Pic Ω F) : Prop := ∀ g : End ℚ_[l] U, (∀ v, (g v).1 = mq T a v) → ∀ j ∈ L, j ∘ₗ g ∈ L
-def HasTailMap₂ (z : ConstantPreservingAut₃ Ω F) (x w : F) : Prop := ∃ j ∈ L, j ≠ 0 ∧ (∀ v : U, ms T z v = v → j v = 0) ∧ ∀ σ ∈ C.I, ∀ s, AutLiesOver b s σ → s.σ t = t → s.σ x = x → s.σ w = w → ∀ v v' : U, v'.1 = ms T s v → j v' = C.t σ (j v)
 variable (τ' : Au l → ConstantPreservingAut₃ Ω F') {T' : PicardTorsionBasis l Ω F'} {U' : Submodule ℚ_[l] (Fin T'.w → ℚ_[l])} (L' : Submodule (RationalSubfieldOfPadics l) (U' →ₗ[ℚ_[l]] E))
 def LatticeMapsAreCorrespondences (k : FinitePadicSubfield l) (z : ConstantPreservingAut₃ Ω F) : Prop := ∀ (V : Submodule ℚ_[l] (Fin T.w → ℚ_[l])) (h : V ≤ U) (g : Au l → End ℚ_[l] V) (n : ℕ) (ψ : V →ₗ[ℚ_[l]] U'), V = (ms T z - 1).range → finrank ℚ_[l] V = 2 * n →
   (∀ σ, IsIsometryFixingField k σ → algebraMap _ ℂ_[l] (g σ).det = chi σ ^ n ∧ ∀ v, (g σ v).1 = ms T (τ σ) v ∧ (ψ (g σ v)).1 = ms T' (τ' σ) (ψ v)) → (∃ j : Fin (4 * n) → L, LinearIndependent ℚ_[l] fun i => (j i).1 ∘ₗ Submodule.inclusion h) →
@@ -71,20 +69,6 @@ def ArtinSchreierMapConstantTrace : Prop := ∀ (l : ℕ) (κ F : Type) [Field �
   ¬ IsNonconstantPoint a (∑ i ∈ Finset.range l, H.mp a (s ^ i) u)
 def Q6 : Prop := ForAllCurveActions fun l _ Ω _ F _ _ _ _ b a ε _ τ T => ∀ (F' : Type) [Field F'] [Algebra Ω F'] τ' (T' : PicardTorsionBasis l Ω F') (k : FinitePadicSubfield l) (Λ : Lw b a ε k) (M : GaussModel b F) (M' : GaussModel b F') (c : Lc τ T Λ M) (c' : Lc τ' T' Λ M') z,
   IsCommutingOrderPrimeAut τ M.t k z → LatticeMapsAreCorrespondences τ c.lat τ' c'.lat k z
-def CurveActionAssembly : Prop := ForAllCurveActions fun l _ Ω _ F _ _ _ _ b _ _ k₁ τ T => ∀ (F' : Type) [Field F'] [Algebra Ω F'] τ' (T' : PicardTorsionBasis l Ω F') (k₀ : FinitePadicSubfield l) (t x w : F) z (t' : F') (n : ℕ) (a' : Fin n → _), Ac b.j k₁ τ' → Transcendental Ω t → Transcendental Ω t' →
-  IsCommutingOrderPrimeAut τ t k₁ z → IsTailOverDisc b z x w → (∀ i, Cor (a' i)) → ∃ (k : FinitePadicSubfield l) (E : Type) (_ : AddCommGroup E) (_ : Module ℚ_[l] E) (C : Cy l (Au l) E) (U : Submodule ℚ_[l] (Fin T.w → ℚ_[l])) (L : Submodule (RationalSubfieldOfPadics l) (U →ₗ[ℚ_[l]] E))
-    (U' : Submodule ℚ_[l] (Fin T'.w → ℚ_[l])) (L' : Submodule (RationalSubfieldOfPadics l) (U' →ₗ[ℚ_[l]] E)), k₁.1 ≤ k.1 ∧ (∀ σ, (σ ∈ C.H ↔ IsIsometryFixingField k σ) ∧ (σ ∈ C.I ↔ PadicSections.G.LocalCurveModels.IsInertiaElement₄ k₀ σ)) ∧ IsStableMapLattice b C τ L t ∧ HasTailMap₂ b C L t z x w ∧
-    IsStableMapLattice b C τ' L' t' ∧ DetectsFullImages C τ' L' ∧ (∀ i, IsCorrespondenceStable L' (a' i)) ∧ LatticeMapsAreCorrespondences τ L τ' L' k z
-def CurveActionMainStatement : Prop := ForAllCurveActions fun l _ Ω _ F _ _ _ _ b _ _ k₁ τ T => ∀ (G : Type) [Group G] (π : G →* Au l) (s : G → ConstantPreservingAut₃ Ω F) (k₀ : FinitePadicSubfield l) (d : G) (m N : ℕ) (t x w : F) (V : Submodule ℚ_[l] (Fin T.w → ℚ_[l])) (g : G →* End ℚ_[l] V)
-    (I : Set G), I = {γ | PadicSections.G.LocalCurveModels.IsInertiaElement₄ k₀ (π γ)} → Transcendental Ω t → (∀ γ, AutLiesOver b (s γ) (π γ) ∧ (s γ).σ t = t ∧ (∀ γ', (s (γ * γ')).σ = (s γ).σ * (s γ').σ) ∧ Commute (s γ).σ (s d).σ ∧ ∀ v, (g γ v).1 = ms T (s γ) v) →
-  π d = 1 → (s d).σ ^ l ^ (m + 1) = 1 → (∀ σ, IsIsometryFixingField k₁ σ → ∃ γ, π γ = σ ∧ s γ = τ σ) → V = (ms T (s (d ^ l ^ m)) - 1).range → finrank ℚ_[l] V ≤ N * (l ^ m * (l - 1)) → IsTailOverDisc b (s (d ^ l ^ m)) x w →
-  (∃ γ : Fin N → I, ∀ i j, i ≠ j → ∃ σ ∈ I, ∃ a : Fin N → ℕ, ¬ a i ≡ a j [MOD l ^ (m + 1)] ∧ ∀ e δ, δ = d ^ a e * (γ e * σ ^ N * (γ e).1⁻¹) → (s δ).σ x = x ∧ (s δ).σ w = w) →
-  finrank ℚ_[l] V = N * (l ^ m * (l - 1)) ∧ (∀ W : Submodule ℚ_[l] V, (∀ γ, ∀ v ∈ W, g γ v ∈ W) → W = ⊥ ∨ W = ⊤) ∧
-  (∀ A : Subalgebra ℚ_[l] (End ℚ_[l] V), IsField A → g d ∈ A → (∀ f ∈ A, ∀ γ, g γ * f * g γ⁻¹ ∈ A ∧ (IsIsometryFixingField k₁ (π γ) → s γ = τ (π γ) → Commute f (g γ))) → A ≤ Algebra.adjoin ℚ_[l] {g d}) ∧
-  ∀ (F' : Type) [Field F'] [Algebra Ω F'] τ' (T' : PicardTorsionBasis l Ω F') (t' : F') (r : ℕ) (Ψ : Submodule ℚ_[l] (V →ₗ[ℚ_[l]] Fin r → Fin T'.w → ℚ_[l])), Ac b.j k₁ τ' → Transcendental Ω t' → Ψ ≠ ⊥ →
-    (∀ ψ ∈ Ψ, ψ ∘ₗ g d ∈ Ψ ∧ ∀ γ, IsIsometryFixingField k₁ (π γ) → s γ = τ (π γ) → ∀ v i, ψ (g γ v) i = ms T' (τ' (π γ)) (ψ v i)) →
-    (∀ γ ∈ I, ∃ (s' : ConstantPreservingAut₃ Ω F') (A : Fin r → Fin r → End ℚ_[l] (Fin T'.w → ℚ_[l])), AutLiesOver b s' (π γ) ∧ s'.σ t' = t' ∧ (∀ i j, IsRationalCorrespondence₂ T' (A i j)) ∧ (∀ ψ ∈ Ψ, ∀ v i, ψ (g γ v) i = ∑ j, ms T' s' (A i j (ψ v j))) ∧
-      ∀ y j, (fun i => ms T' s' (A i j y)) ∈ ⨆ ψ ∈ Ψ, ψ.range) → ∃ ψ ∈ Ψ, ψ ≠ 0 ∧ ∀ i, ∃ φ, ∃ n ≠ (0 : ℤ), IsCorrespondence₂ φ ∧ ∀ v : V, φ (T.b v) = T'.b (n • ψ v i)
 section
 variable {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (Qb p) F] (ξ : ℕ → Qb p) {C : IntermediateField (Qb p) F} (T : PicardTorsionBasis p (Qb p) C) (e : (Fin T.w → ℚ_[p]) ≃ₗ[ℚ_[p]] PadicH1OfSubfield p C)
 def IsKummerMap₂ : Prop := (∀ n, IsPrimitiveRoot (ξ n) (p ^ n) ∧ ξ (n + 1) ^ p = ξ n) ∧ ∀ v (n : ℕ) (D : HDiv (Qb p) C) (f : C) (y : F), T.b v = QuotientAddGroup.mk D → IsPrincipalDivisorOf f (p ^ n • D) → y ^ p ^ n = f →

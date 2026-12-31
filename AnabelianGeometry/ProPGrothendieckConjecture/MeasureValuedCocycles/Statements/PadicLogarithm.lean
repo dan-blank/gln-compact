@@ -32,8 +32,6 @@ def FreePair₂.HasCarryWeights (ρ : (Ω ≃ₐ[ℚ] Ω) → MulAut P) : Prop :
     (∀ g, PadicInt.toZModPow n (cy p ℚ Ω g : ℤ_[p]) = 1 → ∑ r, c r * lg (φ r (ρ g A.cm)) = 0) → ∑ r, c r * (wt _ (r.1 * a) (r.1 * b) - 1 : ℤ) = 0
 variable {K E : Type} [Field K] [Algebra ℚ K] [Algebra K Ω] [IsScalarTower ℚ K Ω] [Group E] [TopologicalSpace E] {n : ℕ}
   {s : (Ω ≃ₐ[K] Ω) →* Equiv.Perm (Fin (n + 2))}
-def Gd (M : MarkedFreeProPExtension (cy p K Ω) s P E) : Prop := ∃ (A : FreePair₂ p P) (ρ : (Ω ≃ₐ[ℚ] Ω) → MulAut P) (U : Subgroup (Ω ≃ₐ[K] Ω)), A.x = M.c 0 ∧ A.y = M.c 1 ∧
-  A.IsNormalisedAction₂ ⊤ ρ ∧ A.HasCarryWeights ρ ∧ IsOpen (U : Set (Ω ≃ₐ[K] Ω)) ∧ ∀ e, M.π e ∈ U → ∃ q, ∀ r, e * M.j r * e⁻¹ = M.j (q * ρ ((M.π e).restrictScalars ℚ) r * q⁻¹)
 end
 def PadicLogExistenceAndContinuity : Prop := ∀ (p : ℕ) [Fact p.Prime], (∃ lg : ℂ_[p] → ℂ_[p], IsPadicLogOnNormOne lg) ∧ ∀ lg : ℂ_[p] → ℂ_[p], IsPadicLogOnNormOne lg → ContinuousOn lg {u | ‖u‖ = 1} ∧
   (∀ u, ‖u‖ = 1 → (lg u = 0 ↔ IsOfFinOrder u)) ∧ (∀ (σ : ℂ_[p] →+* ℂ_[p]) u, (∀ z, ‖σ z‖ = ‖z‖) → ‖u‖ = 1 → lg (σ u) = σ (lg u)) ∧

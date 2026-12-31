@@ -19,11 +19,6 @@ theorem mapDomain_component (a : CompletedGroupRing ℓ G) {M N : OpenNormalSubg
 @[simp] theorem component_of (N : OpenNormalSubgroup G) (g : G) :
     component ℓ N (of ℓ g) = MonoidAlgebra.single (g : G ⧸ N.toSubgroup) 1 := rfl
 
-theorem component_map (f : G →* H) (hf : Continuous f) (N : OpenNormalSubgroup H)
-    (a : CompletedGroupRing ℓ G) : component ℓ N (map ℓ f hf a) = MonoidAlgebra.mapDomain
-      (QuotientGroup.map (preimage f hf N).toSubgroup N.toSubgroup f le_rfl)
-      (component ℓ (preimage f hf N) a) := rfl
-
 @[simp] theorem map_of (f : G →* H) (hf : Continuous f) (g : G) :
     map ℓ f hf (of ℓ g) = of ℓ (f g) := ext fun _ => MonoidAlgebra.mapDomain_single
 

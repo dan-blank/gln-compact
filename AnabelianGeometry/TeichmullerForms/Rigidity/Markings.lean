@@ -37,13 +37,6 @@ theorem ramificationIndex_cover (X : MarkedCurve g P) (N : OpenSubgroup P)
     (w : Place Qbar (X.cover N.toSubgroup)) : w.ramificationIndex (IsScalarTower.toAlgHom Qbar X.F _) = 1 :=
   X.isUnramifiedCover.ramificationIndex_eq_one _ w
 
-theorem genus_cover (X : MarkedCurve g P) (N : OpenSubgroup P) :
-    (Rigidity.genus Qbar (X.cover N.toSubgroup) : ℤ) - 1 = N.index * (g - 1) := by
-  obtain ⟨R, hR, h⟩ := riemannHurwitz Qbar X.F (X.cover N.toSubgroup)
-  obtain rfl : R = 0 := by ext w; simp [hR, X.ramificationIndex_cover]
-  rw [X.finrank_cover, X.genus_eq, map_zero] at h
-  linarith
-
 end MarkedCurve
 
 variable [RiemannExistence]
@@ -144,15 +137,6 @@ theorem nonempty_algHom_of_isProPGroup (hP : IsProSurfaceGroup p g P) (X : Marke
       AlgEquiv.ext fun x => i.injective ((hi σ x).trans (hσ ⟨_, x, rfl⟩))
     simpa [this] using (hj σ y).symm
   exact ⟨(AlgEquiv.ofInjectiveField i).symm.toAlgHom.comp (j.codRestrict i.range le)⟩
-
-theorem nonempty_algHom (hP : IsProSurfaceGroup p g P) (X : MarkedCurve g P) (L G : Type) [Field L]
-    [Algebra Qbar L] [Algebra X.F L] [IsScalarTower Qbar X.F L] [Group G] [Finite G]
-    [MulSemiringAction G L] [IsGaloisGroup G X.F L] (hG : IsPGroup p G)
-    (h : ∀ (w : Place Qbar L) (γ : G), γ • w.ring = w.ring → γ = 1) : Nonempty (L →ₐ[X.F] X.E) :=
-  have := IsGaloisGroup.isGalois G X.F L
-  let ψ := IsGaloisGroup.mulEquivAlgEquiv G X.F L
-  X.nonempty_algHom_of_isProPGroup hP L (fun _ => (hG.of_equiv ψ).to_quotient _)
-    (killsInertia_of_mulEquiv ψ (fun _ _ => rfl) (by simpa using h))
 
 theorem exists_ringHom_over (hP : IsProSurfaceGroup p g P) (X Y : MarkedCurve g P) (e : X.F ≃+* Y.F) :
     ∃ f : X.E →+* Y.E, ∀ y, f (algebraMap X.F _ y) = algebraMap Y.F _ (e y) := by

@@ -146,19 +146,6 @@ theorem pow (hf : IsFormOver R k f) (n : ℕ) : IsFormOver R (k * n) (f ^ n) := 
   | zero => simpa using one
   | succ n ih => simpa [pow_succ, mul_add] using ih.mul hf
 
-theorem sum {ι : Type*} {s : Finset ι} {f : ι → ℍ → ℂ} (hf : ∀ i ∈ s, IsFormOver R k (f i)) :
-    IsFormOver R k (∑ i ∈ s, f i) :=
-  Finset.sum_induction _ _ (fun _ _ => add) zero hf
-
-theorem prod {ι : Type*} {s : Finset ι} {k : ι → ℤ} {f : ι → ℍ → ℂ}
-    (hf : ∀ i ∈ s, IsFormOver R (k i) (f i)) : IsFormOver R (∑ i ∈ s, k i) (∏ i ∈ s, f i) := by
-  induction s using Finset.cons_induction with
-  | empty => simpa using one
-  | cons i s hi ih =>
-    rw [Finset.forall_mem_cons] at hf
-    rw [Finset.sum_cons, Finset.prod_cons]
-    exact hf.1.mul (ih hf.2)
-
 end IsFormOver
 
 theorem IsCoefficientRing.exp_mem (hR : IsCoefficientRing R) (r : ℚ) :

@@ -59,10 +59,6 @@ theorem sum {s : Finset ι} {f : ι → U → Qbar} (hf : ∀ i ∈ s, IsMoment 
     IsMoment p fun y => ∑ i ∈ s, f i y :=
   Finset.sum_fn s f ▸ Finset.sum_induction f (IsMoment p) (fun _ _ => add) (isMoment_const p 0) hf
 
-theorem prod {s : Finset ι} {f : ι → U → Qbar} (hf : ∀ i ∈ s, IsMoment p (f i)) :
-    IsMoment p fun y => ∏ i ∈ s, f i y :=
-  Finset.prod_fn s f ▸ Finset.prod_induction f (IsMoment p) (fun _ _ => mul) (isMoment_const p 1) hf
-
 theorem comp (hf : IsMoment p f) (φ : V →ₗ[ℚ_[p]] U) : IsMoment p fun y => f (φ y) :=
   let ⟨c, s, hc, hs, hF⟩ := hf.mixtures
   ⟨hf.height.comp φ, c, s, hc, hs, hF.comp φ⟩

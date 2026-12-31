@@ -134,11 +134,6 @@ theorem isProP_iff : IsProP p y ↔ ∀ N : OpenNormalSubgroup G, ∃ m, y ^ p ^
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hk
   simpa only [pow_add, pow_mul] using pow_mem hm (p ^ k)
 
-theorem IsProP.of_mem (h : IsProP p y) (hx : x ∈ procyclicClosure y) : IsProP p x := by
-  refine isProP_iff.2 fun N => (isProP_iff.1 h N).imp fun m hm => ?_
-  rw [← QuotientGroup.eq_one_iff, QuotientGroup.mk_pow, ← orderOf_dvd_iff_pow_eq_one] at hm ⊢
-  exact (orderOf_dvd_of_mem_zpowers (mem_procyclicClosure_iff.1 hx N)).trans hm
-
 theorem exists_proP (hp : p.Prime) (x : G) : ∃ y ∈ procyclicClosure x, IsProP p y ∧
     ∀ (Q : Type) [Group Q] (φ : G →* Q), IsLocallyConstant φ → ∃ k : ℕ, ¬ p ∣ k ∧ φ y = φ x ^ k := by
   obtain ⟨y, hy, h⟩ := (isClosed_procyclicClosure x).isCompact.exists_mapClusterPt (f := atTop)

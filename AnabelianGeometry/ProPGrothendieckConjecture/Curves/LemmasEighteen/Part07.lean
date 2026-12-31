@@ -125,15 +125,6 @@ theorem nearPower_mul (d : 0 ≤ δ) (u : ValuationAtLeast₂ x r) (v : Valuatio
   refine ⟨a * b, mul_mem m n, ?_⟩
   convert cl_add (add_assoc r s δ ▸ cl_mul u k) (add_right_comm r δ s ▸ cl_mul h (cl_sub v (cl_mono k (by linarith)))) using 1
   ring
-theorem cl_Pi (d : 0 < δ) (u : HasValuationEq x r) (h : clP F e x (r + δ)) : clP F e x⁻¹ (-r + δ) := by
-  obtain ⟨a, m, h⟩ := h
-  have v := cl_near u (neg_sub x _ ▸ cl_neg h) (by linarith)
-  refine ⟨a⁻¹, inv_mem m, ?_⟩
-  convert cl_mul (cl_mul (cl_neg h) (cl_inv u).le) (cl_inv v).le using 1
-  · have := cl_ne u
-    have := cl_ne v
-    rw [inv_pow]; field
-  · ring
 theorem nearPower_neg (o : p ≠ 2) (h : clP F e x r) : clP F e (-x) r :=
   let ⟨z, m, l⟩ := h; ⟨-z, neg_mem m, by rw [(hp.out.odd_of_ne_two o).pow.neg_pow, neg_sub_neg, ← neg_sub]; exact cl_neg l⟩
 variable (F e) in
@@ -151,27 +142,4 @@ variable {o : p ≠ 2} {d : 0 < δ} {l : δ ≤ 1}
 theorem eval_mem_subsemiring_of_coeff_mem {S : Type} [SetLike S (Qb p)] [SubsemiringClass S (Qb p)] {O : S} (h : ∀ i, f.coeff i ∈ O) (k : x ∈ O) : f.eval x ∈ O := by
   rw [eval_eq_sum_range]
   exact sum_mem fun i _ => mul_mem (h i) (pow_mem k i)
-theorem inv_mem_nearPowerRing_of_hasValuationEq_zero (h : x ∈ clO F e o d l) (u : HasValuationEq x 0) : x⁻¹ ∈ clO F e o d l := ⟨cl_mono (cl_inv u).le (by simp), by simpa using cl_Pi d u (by simpa using h.2)⟩
-theorem mem_nearPowerRing_of_eval_mem (h : ∀ i, f.coeff i ∈ clO F e o d l) (u : HasValuationEq (f.coeff 1) 0) (k : ValuationAtLeast₂ x r) (r0 : 0 < r) (m : f.eval x ∈ clO F e o d l) : x ∈ clO F e o d l := by
-  have x0 := cl_mono k r0.le
-  have A : ∀ n : ℕ, ∃ y ∈ clO F e o d l, ValuationAtLeast₂ (x - y) (r + n * r) := fun n => by
-    induction n with
-    | zero => exact ⟨0, zero_mem _, by simpa⟩
-    | succ n i =>
-      obtain ⟨y, a, b⟩ := i
-      refine ⟨y + (f.coeff 1)⁻¹ * (f.eval x - f.eval y), add_mem a (mul_mem (inv_mem_nearPowerRing_of_hasValuationEq_zero (h 1) u) (sub_mem m (eval_mem_subsemiring_of_coeff_mem h a))), ?_⟩
-      have y1 : ValuationAtLeast₂ y r := by simpa using cl_sub k (cl_mono b (le_add_of_nonneg_right (by positivity)))
-      have c : ∀ i, ValuationAtLeast₂ (f.divX.coeff i) 0 := fun i => coeff_divX (p := f) ▸ (h _).1
-      have q : ∀ z, f.eval z = z * f.divX.eval z + f.coeff 0 := fun z => by simpa only [eval_add, eval_mul, eval_X, eval_C] using (congrArg (eval z) (X_mul_divX_add f)).symm
-      have s1 := cl_mul k (cl_lip c x0 a.1 b)
-      have s2 := cl_mul (cl_lip c a.1 (cl_z 0) (r := r) (by simpa)) b
-      rw [← coeff_zero_eq_eval_zero, coeff_divX] at s2
-      simp only [zero_add] at s1 s2
-      convert cl_mul (cl_neg (cl_inv u).le) (cl_add s1 s2) using 1
-      · have := cl_ne u
-        rw [q x, q y]; field
-      · push_cast; ring
-  obtain ⟨n, b⟩ := exists_nat_ge (δ / r)
-  obtain ⟨y, a, c⟩ := A n
-  exact ⟨x0, nearPower_of_valuation_ge_sub a.2 (cl_mono c (by linarith [(div_le_iff₀ r0).1 b]))⟩
 end ProPGrothendieck.CurveTowers.R

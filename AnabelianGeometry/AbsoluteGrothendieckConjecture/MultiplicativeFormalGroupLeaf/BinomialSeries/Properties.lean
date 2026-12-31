@@ -132,23 +132,6 @@ theorem norm_coeff_padicBinomialSeries_le_one {Cq : Type} [NormedCommRing Cq] (�
   rw [coeff_padicBinomialSeries]
   exact hι _
 
-theorem eq_of_one_add_X_mul_pderiv_eq_of_constantCoeff_eq {K : Type} [Field K] [CharZero K] (c : K)
-    (f g : MvPowerSeries (Fin 1) K) (h0 : constantCoeff f = constantCoeff g)
-    (hf : (1 + X 0) * pderiv (R := K) 0 f = C c * f) (hg : (1 + X 0) * pderiv (R := K) 0 g = C c * g) :
-    f = g := by
-  refine finOne_ext_coeff_single fun n => ?_
-  induction n with
-  | zero =>
-    rw [single_zero, coeff_zero_eq_constantCoeff_apply, coeff_zero_eq_constantCoeff_apply]
-    exact h0
-  | succ n ih =>
-    have ef := congrArg (coeff (single 0 n)) hf
-    have eg := congrArg (coeff (single 0 n)) hg
-    rw [coeff_one_add_X_mul_pderiv₂, coeff_C_mul] at ef eg
-    have hn : ((n : K) + 1) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero n
-    apply mul_right_cancel₀ hn
-    linear_combination ef - eg + (c - n) * ih
-
 end
 
 end AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.PadicBinomialSeries₄

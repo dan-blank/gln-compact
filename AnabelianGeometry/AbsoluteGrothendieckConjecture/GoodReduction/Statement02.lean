@@ -1,4 +1,4 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.DivisorClasses.PicardStatements
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DivisorClasses.Defs
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClassGroupTorsion.CharacteristicZero.SpecialisedField
 
 namespace AbsoluteGrothendieck.ReductionOfPlaces

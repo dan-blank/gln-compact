@@ -61,15 +61,6 @@ theorem val_mul {V : HPlace k F} {f g : F} {a b : k} (ha : HValAt V f a) (hb : H
   · rw [map_mul]; exact lt_of_le_of_lt (mul_le_of_le_one_left' hf) hb
   · rw [map_mul]; exact lt_of_le_of_lt (mul_le_of_le_one_left' (TwistSeriesSums.vc V b)) ha
 
-theorem val_sum {ι : Type} (s : Finset ι) {V : HPlace k F} (f : ι → F) (a : ι → k)
-    (h : ∀ i ∈ s, HValAt V (f i) (a i)) : HValAt V (∑ i ∈ s, f i) (∑ i ∈ s, a i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using val_const V (0 : k)
-  | @insert x s hx ih =>
-    simp only [Finset.sum_insert hx]
-    exact val_add (h x (Finset.mem_insert_self _ _)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
-
 end UniformizerSeriesValues
 end G
 end PadicSections

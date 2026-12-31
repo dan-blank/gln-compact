@@ -167,35 +167,4 @@ def constEquiv {S : Set (ValuationSubring F)} (ι : AlgebraicClosure k →ₐ[k]
 theorem coe_constEquiv {S : Set (ValuationSubring F)} (ι : AlgebraicClosure k →ₐ[k] unr k F S) (a : AlgebraicClosure k) :
     (constEquiv ι a : AlgebraicClosure F) = ι a := rfl
 
-theorem fixes_of_img (T : IntermediateField (img k F) (AlgebraicClosure F)) (hT : ∀ x, x ∈ T ↔ x ∈ unr k F ∅)
-    (h : ∀ s : (algebraicClosure k (AlgebraicClosure F) ≃ₐ[k] algebraicClosure k (AlgebraicClosure F)) →* (T ≃ₐ[img k F] T),
-      Continuous s → (∀ γ (z : T) (a : algebraicClosure k (AlgebraicClosure F)), z.1 = a.1 → (s γ z).1 = (γ a).1) →
-      ∃! V : ValuationSubring T, (V ≠ ⊤ ∧ ∀ z : T, IsAlgebraic k z.1 → z ∈ V) ∧ ∀ γ z, s γ z ∈ V ↔ z ∈ V) : Fixes k F := by
-  intro ι s hs
-  let e : unr k F ∅ ≃+* T :=
-    { toFun x := ⟨x.1, (hT _).2 x.2⟩, invFun x := ⟨x.1, (hT _).1 x.2⟩, map_mul' _ _ := rfl, map_add' _ _ := rfl }
-  let c := constEquiv ι
-  let r : (_ ≃ₐ[k] _) →* (AlgebraicClosure k ≃ₐ[k] AlgebraicClosure k) :=
-    conjHom c.symm.toRingEquiv (.id (algebraicClosure k (AlgebraicClosure F) ≃ₐ[k] _)) fun g b => by simp
-  have hr : Function.Surjective r := fun σ => ⟨conj c.toRingEquiv σ fun b => by simp, by ext; simp [r]⟩
-  let s' : _ →* (T ≃ₐ[img k F] T) := conjHom e (s.toMonoidHom.comp r) (by rintro g ⟨_, b, rfl⟩; exact (s _).commutes b)
-  have key (V : ValuationSubring T) : ((V ≠ ⊤ ∧ ∀ z : T, IsAlgebraic k z.1 → z ∈ V) ∧ ∀ γ z, s' γ z ∈ V ↔ z ∈ V) ↔
-      IsPlace k (V.comap e.toRingHom) ∧ ∀ σ x, s σ x ∈ V.comap e.toRingHom ↔ x ∈ V.comap e.toRingHom := by
-    refine and_congr ⟨fun h => ⟨fun h' => h.1 (top_le_iff.1 fun y _ => ?_), fun a => h.2 _ (isAlgebraic_algebraMap a)⟩,
-      fun h => ⟨fun h' => h.ne (by subst h'; rfl), fun z hz => h.mem_of_isAlgebraic (a := e.symm z) ?_⟩⟩
-      ⟨fun h σ x => ?_, fun h γ z => h (r γ) (e.symm z)⟩
-    · exact show e.symm y ∈ V.comap e.toRingHom from h' ▸ ValuationSubring.mem_top _
-    · exact (isAlgebraic_algHom_iff ((unr k F ∅).val.restrictScalars k) Subtype.val_injective).1 hz
-    · obtain ⟨γ, rfl⟩ := hr σ
-      exact h γ (e x)
-  obtain ⟨V, hV, hu⟩ := h s' (continuous_conjHom _ _ (s.continuous.comp (continuous_conjHom _ _ continuous_id))) fun γ z a hz => by
-    obtain ⟨a, rfl⟩ := c.surjective a
-    have h1 : e.symm z = ι a := Subtype.ext hz
-    have h2 : c (r γ a) = γ (c a) := by simp [r]
-    rw [← h2]
-    exact congrArg Subtype.val ((congrArg (s (r γ)) h1).trans (hs _ a))
-  refine ⟨_, (key V).1 hV, fun w hw => ?_⟩
-  rw [← hu (w.comap e.symm.toRingHom) ((key _).2 hw)]
-  rfl
-
 end SectionsAndComplements.FunctionField₂

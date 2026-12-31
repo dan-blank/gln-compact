@@ -55,9 +55,6 @@ theorem valuation_mul (hf : P.valuation f = exp l) (hh : P.valuation h = exp m) 
 theorem valuation_pow (hf : P.valuation f = exp l) (n : ℕ) : P.valuation (f ^ n) = exp (n * l) := by
   rw [map_pow, hf, ← exp_nsmul, nsmul_eq_mul]
 
-theorem valuation_inv {u : Eˣ} (hu : P.valuation u = exp l) : P.valuation (u⁻¹ : Eˣ) = exp (-l) := by
-  rw [map_units_inv, hu, exp_neg]
-
 theorem valuation_eq_exp (hf : P.component.restrict f ≠ 0) :
     P.valuation f = exp (-P.place.ord (P.component.restrict f)) := P.place.valuation_eq_exp hf
 

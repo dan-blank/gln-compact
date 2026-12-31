@@ -101,12 +101,6 @@ def AugmentationQuotientBound : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup
       ∀ (H : Subgroup (padicInertiaSubgroup p)) B Θ, IsOpen (H : Set (padicInertiaSubgroup p)) → H ≤ H0 →
         (∀ σ : H0, (σ : padicInertiaSubgroup p) ∈ H → ∀ y i, ν (ρ σ y) i = ∑ i', B (σ : padicInertiaSubgroup p) i i' * ν y i') →
         isContinuousPadicRep p H B → isSenDerivMatrix p H (repMatrixComplexPadic p B) Θ → ∀ i i', ‖Θ i i'‖ ≤ (p : ℝ) ^ ((k : ℝ) + c)
-def FunctionNormBound : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F]
-    [T2Space F] [TotallyDisconnectedSpace F] [ClosedNormalSubgroupData F] (ρ : H0 →* MulAut F), Ctx p ρ →
-    ∀ T : Module.End ℂ_[p] (F → ℂ_[p]), IsSen p (ac p ρ) T →
-    ∀ V : Subgroup F, V.Normal → IsOpen (V : Set F) → (ClosedNormalSubgroupData.N : Subgroup F) ≤ V → ∀ j : ℕ, ∃ c : ℝ, ∀ k : ℕ,
-      ∃ M : Subgroup F, M.Normal ∧ IsOpen (M : Set F) ∧ M ≤ V ∧ (ClosedNormalSubgroupData.N : Subgroup F) ≤ M ∧ (∀ v ∈ M, MemKerAbelianisationModPow p V k v) ∧
-      ∀ h ∈ Pol p M j, ∀ C : ℝ, (∀ y, ‖h y‖ ≤ C) → ∀ y, ‖T h y‖ ≤ (p : ℝ) ^ ((k : ℝ) + c) * C
 def HomSmallOnLevel : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F]
     [T2Space F] [TotallyDisconnectedSpace F] [ClosedNormalSubgroupData F] (ρ : H0 →* MulAut F), Ctx p ρ →
     ∀ V : Subgroup F, IsOpen (V : Set F) → ∀ φ : V → ℂ_[p], isContinuousHomToCp p V φ → KillsInterCuspSubgroup V φ →

@@ -10,10 +10,6 @@ namespace SectionsAndComplements.FunctionField₂
 open scoped IntermediateField Classical Cardinal
 open Filter Module NumberField IsDedekindDomain
 
-theorem pAe_of_p (hP : P) : PAe := fun K _ _ _ _ _ _ _ => .of_forall fun v F' _ _ _ _ hF' hn => by
-  obtain ⟨-, p, _, _, _⟩ := completion_decomposition_inertia.padic K v
-  exact hP p _ F' hF' hn
-
 theorem ptAe_of (hP : PAe) (hM : M) (hB : B) (hU : U) (hC : ConstExt) (hD : D) : PtAe := by
   intro K F _ _ _ _ ι s hF hg hs
   refine (hP K F hF hg).mono fun v hv j res hr => ?_

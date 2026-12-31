@@ -11,9 +11,6 @@ namespace PadicSections.GrothendieckTeichmullerTheory.R
 theorem zz_add (τ : ℂ) (v w : V) : zz τ (v + w) = zz τ v + zz τ w := by
   simp only [zz, Pi.add_apply, Complex.ofReal_add]; ring
 
-theorem zz_map_neg (τ : ℂ) (v : V) : zz τ (-v) = - zz τ v := by
-  simp only [zz, Pi.neg_apply, Complex.ofReal_neg]; ring
-
 theorem zz_map_sub (τ : ℂ) (v w : V) : zz τ (v - w) = zz τ v - zz τ w := by
   simp only [zz, Pi.sub_apply, Complex.ofReal_sub]; ring
 

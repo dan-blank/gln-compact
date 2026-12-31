@@ -128,9 +128,6 @@ theorem isProSurfaceGroup (hP : IsProPGroup p P) : IsProSurfaceGroup p (genus k 
 theorem genus_eq (hP : IsProSurfaceGroup p g P) : genus k X.F = g :=
   Genus.genus_unique (X.isProSurfaceGroup hP.1) hP
 
-theorem isProSurfaceGroup_iff (hP : IsProPGroup p P) : IsProSurfaceGroup p g P ↔ genus k X.F = g :=
-  ⟨X.genus_eq, fun h => h ▸ X.isProSurfaceGroup hP⟩
-
 theorem isProSurfaceGroup_level (hP : IsProPGroup p P) (V : OpenSubgroup P) :
     IsProSurfaceGroup p (genus k (X.level V.toSubgroup)) V.toSubgroup :=
   let _ : Algebra (X.level V.toSubgroup) (X.restrict V).E := (inferInstance : Algebra _ X.E)

@@ -84,8 +84,6 @@ variable {D} {c c' : D.G → D.K} {a w w' : D.K} {U : OpenSubgroup D.G}
 
 namespace HasImage
 
-theorem mem_algebraic (h : D.HasImage c w) : w ∈ D.algebraic := h.elim fun _ h => h.mono fun _ => And.left
-
 theorem congr (h : D.HasImage c w) (eq : ∀ᶠ g in D.geometric, c g = c' g) : D.HasImage c' w :=
   h.imp fun _ h => (h.and eq).mono fun _ h => h.2 ▸ h.1
 

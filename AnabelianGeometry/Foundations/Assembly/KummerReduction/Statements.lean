@@ -46,25 +46,6 @@ def TeichmullerWittSubring (k : Type) [Field k] (om : TeichmullerMapData k p) (Q
   Subring.closure ((fun x : ℤ_[p] => ((x : ℚ_[p]) : PadicAlgCl p)) '' Set.univ ∪
     om.om '' {x | x ^ Q = x})
 
-section H0
-
-variable {p : ℕ} {F : Type} [Field F] {ka K' : Type} [Field ka] [Field K'] [Algebra ka K']
-  [Algebra F K'] {c : F}
-
-def Concl (p : ℕ) (c : F) (th : GK K' →* (MaximalSolvablePrimeToPExtension₂ p c ≃ₐ[RatFunc F] MaximalSolvablePrimeToPExtension₂ p c)) : Prop :=
-  ∃ (j' : Cl (RatFunc F) → Cl K') (N : ℕ) (f : Cl K'), ConstIso p j' ∧ 1 ≤ N ∧
-    f ≠ 0 ∧ f ∈ IntermediateField.adjoin K' (kSet (K := K') p) ∧
-    ∀ n : ℕ, ¬ p ∣ n → ∀ y : MaximalSolvablePrimeToPExtension₂ p c, (y : Cl (RatFunc F)) ^ n = ratFuncVariableInClosure →
-      ∀ w : Cl K', w ^ n = f → ∀ g ∈ barPart (K := K') p ⊤,
-        j' ((th g y : Cl (RatFunc F)) / y) ^ N = g w / w
-
-def fF (c : F) : Fin 3 → Cl (RatFunc F)
-  | 0 => ratFuncVariableInClosure
-  | 1 => ratFuncVariableInClosure - 1
-  | 2 => ratFuncVariableInClosure - algebraMap F (Cl (RatFunc F)) c
-
-end H0
-
 end KummerReductionSourceData
 end G
 end PadicSections

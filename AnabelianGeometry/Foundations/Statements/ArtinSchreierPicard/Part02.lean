@@ -61,12 +61,6 @@ def Gd (W : Subgroup AbsoluteGaloisGroupRat₃) (S : Set (ValuationSubring ℚ))
   PadicProModularity.IsEisensteinTraceRep l W S r ∧ (∀ g : W, (r g).1.det = PadicProModularity.cy l g.1) ∧
   (∀ W' ≤ W, IsOpen (W' : Set AbsoluteGaloisGroupRat₃) → ∀ v ≠ 0, ∃ g ∈ W', ∀ c : ℂ_[l], rc r g *ᵥ v ≠ c • v) ∧
   ∀ (p f : ℕ) (g : AbsoluteGaloisGroupRat₃) u, g ∈ W → p.Prime → UnramifiedTowerFamily.Off S u → HE.Fr p g u f → ∃ Q : Polynomial ℚ, (rc r g).trace = Polynomial.aeval θ Q
-def IsPotentiallyModular (W : Subgroup AbsoluteGaloisGroupRat₃) (r : W →* GL (Fin 2) (PadicAlgCl l)) : Prop := ∃ (jj : RealQuadraticModularity.Qb →+* PadicAlgCl l) (W' : Subgroup AbsoluteGaloisGroupRat₃)
-  (_ : NumberField (RealQuadraticModularity.Fx W')), PrimeExponentGaloisCohomology.RealCyclicPrimeChain W W' ∧ 2 ≤ Module.finrank ℚ (RealQuadraticModularity.Fx W') ∧ PadicProModularity.HasAssociatedEigensystem l jj W W' r
-def IsAutOverGaloisElement (i : SectionDatumSenTheory.Qb →+* Ω) (g : Ω ≃+* Ω) (h : AbsoluteGaloisGroupRat₃) : Prop := ∀ c, g (i c) = i (h c)
-def Lr (i : SectionDatumSenTheory.Qb →+* Ω) (τ : Au l → ConstantPreservingAut₃ Ω F) (T : PicardTorsionBasis l Ω F) (a : Pic Ω F →+ Pic Ω F) (θ : ℂ_[l]) {W : Subgroup AbsoluteGaloisGroupRat₃}
-    (r : W →* GL (Fin 2) (PadicAlgCl l)) (A : PicardTorsionPairMatrix T) : Prop := T.mt a * A = θ • A ∧
-  ∀ σ, IsIsometryFixingField k σ → rs (j.comp i) σ ∈ W ∧ T.m (τ σ) * A = A * rc r (rs (j.comp i) σ)
 end D
 def LocalMapsFromCorrespondences : Prop := ∀ (l : ℕ) [Fact l.Prime] (Ω F X : Type) [Field Ω] [Field F] [Field X] [Algebra Ω F] [Algebra Ω X] (j : Ω →+* ℂ_[l]) (k : FinitePadicSubfield l)
     τ τ' (T : PicardTorsionBasis l Ω F) (T' : PicardTorsionBasis l Ω X) a a' (θ : ℂ_[l]) (N d : ℕ) (A : PicardTorsionPairMatrix T) (B : Fin d → PicardTorsionPairMatrix T') (ρ : Au l → M2 l), l ≠ 2 →
@@ -74,7 +68,4 @@ def LocalMapsFromCorrespondences : Prop := ∀ (l : ℕ) [Fact l.Prime] (Ω F X 
   B ≠ 0 → (∀ σ, IsIsometryFixingField k σ → (ρ σ).det = chi σ ∧ T.m (τ σ) * A = A * ρ σ ∧ T'.m (τ' σ) * T'.mt a' = T'.mt a' * T'.m (τ' σ) ∧ ∀ n, T'.m (τ' σ) * B n = B n * ρ σ) →
   ∃ (J : Finset F) (J' : Finset X), ∀ g s s' (M : M2 l), OnK s g → OnK s' g → Fx J s → Fx J' s' →
     (∀ n, T'.m s' * B n = B n * M) → T.m s * A = A * M
-def ModularLocalMapConsequence : Prop := ∀ (l : ℕ) [Fact l.Prime] (W : Subgroup AbsoluteGaloisGroupRat₃) S (r : W →* GL (Fin 2) (PadicAlgCl l)) (θ : ℂ_[l]), l ≠ 2 → Gd W S r θ → IsPotentiallyModular W r →
-  ∀ (Ω F : Type) [Field Ω] [Field F] [Algebra Ω F] (j : Ω →+* ℂ_[l]) (i : SectionDatumSenTheory.Qb →+* Ω) (k : FinitePadicSubfield l) τ (T : PicardTorsionBasis l Ω F) a A,
-    Lo j k τ T a θ → IsTwistedFamilyMember k τ a θ → Lr j k i τ T a θ r A → ∃ J : Finset F, ∀ g h s, h ∈ W → IsAutOverGaloisElement i g h → OnK s g → Fx J s → T.m s * A = A * rc r h
 end PadicSections.G.ArtinSchreierPicard

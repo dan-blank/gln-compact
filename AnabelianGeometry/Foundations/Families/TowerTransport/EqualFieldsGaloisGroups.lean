@@ -16,22 +16,6 @@ def ta {T1 T2 : IntermediateField L A} (h : T1 = T2) : T1 ≃ₐ[L] T2 :=
 
 @[simp] theorem coe_fieldAlgCast {T1 T2 : IntermediateField L A} (h : T1 = T2) (x : T1) : ((ta h x : T2) : A) = x := rfl
 
-def dm {T1 T2 : IntermediateField L A} (h : T1 = T2) : (T1 ≃ₐ[L] T1) ≃* (T2 ≃ₐ[L] T2) :=
-  AlgEquiv.autCongr (ta h)
-
-theorem continuous_dm {T1 T2 : IntermediateField L A} (h : T1 = T2) : Continuous (dm h) := by
-  subst h
-  have e : ⇑(dm (rfl : T1 = T1)) = id := funext fun τ => AlgEquiv.ext fun x => rfl
-  rw [e]; exact continuous_id
-
-theorem continuous_dm_symm {T1 T2 : IntermediateField L A} (h : T1 = T2) : Continuous (dm h).symm := by
-  subst h
-  have e : ⇑(dm (rfl : T1 = T1)).symm = id := funext fun τ => AlgEquiv.ext fun x => rfl
-  rw [e]; exact continuous_id
-
-def dc {T1 T2 : IntermediateField L A} (h : T1 = T2) : (T1 ≃ₐ[L] T1) ≃ₜ* (T2 ≃ₐ[L] T2) :=
-  { dm h with continuous_toFun := continuous_dm h, continuous_invFun := continuous_dm_symm h }
-
 end EqualFieldGaloisCast
 end G
 end PadicSections

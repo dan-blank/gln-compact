@@ -45,7 +45,6 @@ end D
 section T
 variable {l : ℕ} [Fact l.Prime] (E : PruferCharEmbedding l) (ι : Qb →+* ℂ_[l]) (e : PruferGroup l → Qb) (k : FinitePadicSubfield l)
 abbrev TripodTowerAut (l : ℕ) := MarkedLineTower l a3 ≃+* MarkedLineTower l a3
-abbrev F3 := FoxCrossedHom E e (q3 l) ![0]
 abbrev F4 := FoxCrossedHom E (fun y => cO (e y)) (q4 l) ![2, 0]
 def IsRelativeHomologyAction (X : F4 E e) (U : TripodTowerAut l → NodeMatrixFamily l 3) : Prop := ∀ φ g σ (π : TripodTowerAut l), X.Adm φ g σ →
   (∀ y, φ (X.ρ ![y, 0, 0]) = X.ρ ![y, 0, 0]) → (∀ z : MarkedLineTower l a3, g z = π z) → X.Act φ σ (U π)
@@ -53,10 +52,6 @@ def TripodAutLiesOver (π : TripodTowerAut l) (σ : Au l) : Prop :=
   FixesLineCoordinate l a3 π ∧ ∀ c, ∃ c', π (cM l a3 c) = cM l a3 c' ∧ ι c' = σ (ι c)
 def Sec (s : Au l → TripodTowerAut l) : Prop := (∀ σ, IsIsometryFixingField k σ → TripodAutLiesOver ι (s σ) σ ∧ ∀ τ, IsIsometryFixingField k τ → s (σ * τ) = s σ * s τ) ∧
   ∀ z, HoldsOnOpenSubgroup₂ fun σ => s σ z = z
-def Val (κ : Au l → PruferNode l 2 →+ PruferGroup l) (A B : PruferGroup l →+ PruferGroup l) : Prop := ∃ N : ℕ, 0 < N ∧ ∀ x, ∃ (c : ℂ_[l]) (z : ℤ),
-  ‖c‖ = (l : ℝ) ^ (-((z + fr (A (x 0) + B (x 1))) / N)) ∧ ∀ σ, IsIsometryFixingField k σ → σ c = E.1 (κ σ x) * c
-def Fpp (l : ℕ) : Subgroup (MarkedLineGaloisGroup l a3) :=
-  ⁅(commutator (MarkedLineGaloisGroup l a3)).topologicalClosure, (commutator (MarkedLineGaloisGroup l a3)).topologicalClosure⁆.topologicalClosure
 end T
 section G
 variable {l : ℕ} [Fact l.Prime] {F : Type} [Field F] {n r s : ℕ} {a : Fin n → Option F}

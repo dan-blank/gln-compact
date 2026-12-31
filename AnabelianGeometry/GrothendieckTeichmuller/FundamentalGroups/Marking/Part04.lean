@@ -5,9 +5,6 @@ namespace PadicSections.GrothendieckTeichmullerTheory.MarkingUniqueness
 open Polynomial
 open K
 
-theorem eval_one_one (w : F2) : ev (1 : F2) 1 w = 1 :=
-  ev_mem (⊥ : Subgroup F2) (by simp) (one_mem _) (one_mem _) w
-
 theorem eval_of_commute_fx (C : ProfiniteBraidAction.Cen) {u : F2} (h : Commute u fx) : ev fx 1 u = u ∧ ev 1 fy u = 1 := by
   obtain ⟨k, rfl⟩ := C.1 u h
   simp [map_profinitePow, one_profinitePow]

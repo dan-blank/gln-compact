@@ -80,19 +80,6 @@ theorem KeepsPlaces.exists_conjugate {K' F' : Type} [Field K'] [Field F'] [Algeb
     σ.surjective.forall.2 fun c => by simpa [← hε] using v.algebraMap_mem c⟩ (ε f) (by simpa)
   simpa [hD'] using this
 
-theorem IsGeneric.of_ringEquiv {k' K' F' : Type} [Field k'] [Field K'] [Field F'] [Algebra k K] [Algebra k' K']
-    [Algebra K' F'] {g : ℕ} (h : IsGeneric k K F g) (τ : k ≃+* k') (σ : K ≃+* K') (ε : F ≃+* F')
-    (hσ : ∀ c, σ (algebraMap k K c) = algebraMap k' K' (τ c))
-    (hε : ∀ c, ε (algebraMap K F c) = algebraMap K' F' (σ c)) : IsGeneric k' K' F' g := by
-  refine ⟨.trans (le_antisymm ?_ ?_) h.trdeg, fun D hk hD => σ.surjective.forall.2 fun a => ?_⟩
-  · refine ciSup_le' fun s => (s.2.ringHom_of_comp_eq τ.symm σ.symm τ.symm.surjective σ.symm.injective ?_).cardinalMk_le_trdeg
-    ext c
-    simp [σ.eq_symm_apply, hσ]
-  · exact ciSup_le' fun s =>
-      (s.2.ringHom_of_comp_eq τ σ τ.surjective σ.injective (RingHom.ext hσ).symm).cardinalMk_le_trdeg
-  · obtain ⟨D', hD', e⟩ := KeepsPlaces.exists_conjugate hD σ ε hε
-    rw [← hε, e, h.derivation D' (fun c => ε.injective (by rw [← e, hε, hσ, hk, map_zero])) hD', map_zero]
-
 variable [IsAlgClosed K] {D : Derivation ℤ F F}
 
 theorem KeepsPlaces.exists_restriction (h : KeepsPlaces K D) :

@@ -1,5 +1,4 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.UnipotentPartStatements
-import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.Splitting.OpenComplement
 import AnabelianGeometry.ProPGrothendieckConjecture.CuspidalExtensions.Assembly.PullbackReduction
 
 noncomputable section

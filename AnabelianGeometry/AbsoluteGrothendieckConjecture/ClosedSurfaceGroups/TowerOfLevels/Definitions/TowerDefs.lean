@@ -103,15 +103,6 @@ def IsEventuallyVisible (l : ℕ) (x : Φ.I l) (a : Φ.J 0) : Prop :=
 def VisibleLimitPoints (a : Φ.J 0) (l : ℕ) : Set (Φ.J l → Φ.C 0) := {y | y (Φ.ι0 l a) = 1 ∧ ∃ x, Φ.IsEventuallyVisible l x a ∧ Φ.PointTendsTo l x y}
 def Chain (a : Φ.J 0) (y : ∀ l, Φ.J l → Φ.C 0) : Prop :=
   ∀ l, y l ∈ Φ.VisibleLimitPoints a l ∧ ∀ j, y (l + 1) ((Φ.s l).ι j) = y l j
-def IsCongruentAtLevel (l : ℕ) (b b' : (Φ.M l).B) : Prop := ∀ i, (p : ℤ_[p]) ^ Φ.k l ∣ b i - b' i
-def IsPair (i : ℕ) (v : X.F) (δ : ℕ → (Φ.z i).G.De) (T : ∀ l, Φ.I l → Φ.I l) : Prop :=
-  (∀ l, i ≤ l → Function.Bijective (T l) ∧ (∀ x', Φ.par l (T (l + 1) x') = T l (Φ.par l x')) ∧
-    ∀ (x : Φ.I l) (y y' : Φ.J l → Φ.C 0), Φ.PointTendsTo l x y →
-      (∀ᶠ t in NonprincipalUltrafilter, ∀ j, (δ t).1 (Φ.φ0 i (y j)) = Φ.φ0 i (y' j)) → Φ.PointTendsTo l (T l x) (Φ.nF l v y')) ∧
-  ∀ (x : Φ.I i) (b : (Φ.M i).B), (∀ᶠ t in NonprincipalUltrafilter, Eqv (Φ.zt t i).β (Φ.rep i x t) ((δ t).1 (Φ.rep i x t)) ∧
-      Φ.IsCongruentAtLevel i ((Φ.zt t i).P (Φ.rep i x t) (δ t)) b) →
-    T i x = x ∧ ∀ x', Φ.par i x' = x → Φ.IsCongruentAtLevel i (Φ.clu i (T (i + 1) x')) (Φ.clu i x' + b + (Φ.M i).ab v)
-
 def IsOverPadicAlgebraicClosure {K : Type} [Field K] [Algebra (Qb p) K] (τ : K →+* Φ.C 0) : Prop :=
   ∀ s : Qb p, τ (algebraMap (Qb p) K s) = (Φ.z 0).G.io (algebraMap (Qb p) ℂ_[p] s)
 def IsGeneratedWithMatrixAction (T : Pre0 A) (f : ∀ l, Φ.J l → T.KK) : Prop :=
@@ -131,37 +122,4 @@ end Fam
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.LevelTower
-end
-
-section
-
-namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.TowerData₂
-open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0 AbsoluteGrothendieck.CompleteCurveLocalTheorem.CrossedProductTowers AbsoluteGrothendieck.CompleteCurveLocalTheorem.TowerFormsPoints Filter Topology
-noncomputable section
-variable {p : ℕ} [Fact p.Prime]
-section
-variable {X : Ctx p} {A : Arith X.toBase}
-
-abbrev gl (e : ArithSemidirectProduct A) : padicAbsGaloisGroup p := ((e.right : A.G1) : padicAbsGaloisGroup p)
-def Trn (f : ArithSemidirectProduct A) (V V' : Subgroup X.F) (w w' : X.F → ℂ_[p]) : Prop :=
-  ∀ v v', SemidirectProduct.inl v' = f * SemidirectProduct.inl v * f⁻¹ →
-    (v' ∈ V' ↔ v ∈ V) ∧ w' v' = chi p (gl f) * gl f • w v
-def Good (T : Pre0 A) (f : ArithSemidirectProduct A) (ψ : T.KK →+* T.KK) : Prop :=
-  (∀ s : Qb p, ψ (algebraMap (Qb p) T.KK s) = algebraMap (Qb p) T.KK (gl f s)) ∧
-  ∀ (V V' : Subgroup X.F) (w1 w2 w1' w2' : X.F → ℂ_[p]) (g1 g2 g1' g2' : T.KK), IsOpen (V : Set X.F) →
-    w1 ∈ SurfaceWeightOneHoms A V → w2 ∈ SurfaceWeightOneHoms A V → Trn f V V' w1 w1' → Trn f V V' w2 w2' → T.IsDifferentialFormOf V w1 g1 → T.IsDifferentialFormOf V w2 g2 →
-    T.IsDifferentialFormOf V' w1' g1' → T.IsDifferentialFormOf V' w2' g2' → ψ (g1 / g2) = g1' / g2'
-def Mx (T : Pre0 A) (V : Subgroup X.F) : Prop :=
-  ∀ s ∈ V, ∀ ψ : T.KK →+* T.KK, Good T (SemidirectProduct.inl s) ψ → s ∈ T.D
-end
-variable (p)
-
-def VisibleClassFromTower : Prop := ∀ (X : Ctx p) (A : Arith X.toBase), NoStableNoncuspidalClass p X.ρ X.x →
-    ∃ N : Subgroup X.F, IsOpen (N : Set X.F) ∧ ∀ (M : Mod X) (z : Pt M), M.V ≤ N → M.IsFull → z.Level → z.Alg A →
-      ∀ y, z.IsClosedVisible y → ∃ x, z.Cl x ∧ z.HasClosedBlockPointAt x y ∧ ∃ T : Pre A, T.Tower ∧ Mx T.toPre0 M.V ∧
-        ∃ (io : T.KK →+* z.G.CC) (q : z.G.De → X.F), IsPt T.toPre0 M.V z.G io q ∧
-          z.eta x = - z.G.hy fun δ => M.ab (q δ)
-
-end
-end AbsoluteGrothendieck.CompleteCurveLocalTheorem.TowerData₂
 end

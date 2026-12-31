@@ -198,11 +198,6 @@ theorem exists_on (hb : Fam.Bs b) (hb' : Fam.Bs b') (φ : X.T →+ Y.T) : ∃ M,
 theorem on_unique (hb' : Fam.Bs b') (h : Fam.On b b' φ M) (h' : Fam.On b b' φ M') : M = M' :=
   linear_lift_unique hb'.1 fun v => (h v).trans (h' v).symm
 
-theorem on_zero : Fam.On b b' 0 0 := fun _ => map_zero b'
-
-theorem on_add (h : Fam.On b b' φ M) (h' : Fam.On b b' φ' M') : Fam.On b b' (φ + φ') (M + M') :=
-  fun v => by rw [LinearMap.add_apply, map_add, h, h', AddMonoidHom.add_apply]
-
 theorem on_id : Fam.On b b (.id _) .id := fun _ => rfl
 
 theorem on_comp {ψ : Y.T →+ Z.T} {N : (Fin w' → ℚ_[l]) →ₗ[ℚ_[l]] Fin w'' → ℚ_[l]}

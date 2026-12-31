@@ -1,7 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.CurvesGoodReduction.WeilPairing.PrimeLevelPerfectness
 import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.DivisorClasses.TateModule
-import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.ArithmeticStage.VariableConclusion
 
 namespace PadicSections
 namespace V

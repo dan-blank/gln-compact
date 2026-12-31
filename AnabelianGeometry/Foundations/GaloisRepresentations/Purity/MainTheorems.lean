@@ -62,7 +62,6 @@ import AnabelianGeometry.Foundations.EtaleCohomology.TraceMeans.Main
 import AnabelianGeometry.Foundations.EtaleCohomology.ArtinSchreierTwist.Main
 import AnabelianGeometry.Foundations.GaloisRepresentations.Weights.Part02
 import AnabelianGeometry.Foundations.GaloisRepresentations.Weights.Part01
-import AnabelianGeometry.Foundations.TraceFormula.Regulators.TraceFormulaStatement
 import AnabelianGeometry.Foundations.GaloisRepresentations.FunctionFieldBaseChange.ClosureIdentification
 import AnabelianGeometry.Foundations.GaloisRepresentations.Purity.GenericPurity
 namespace PadicSections.G.PurityGeneralLinear

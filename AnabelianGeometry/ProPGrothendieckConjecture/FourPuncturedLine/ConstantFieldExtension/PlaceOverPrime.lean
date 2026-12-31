@@ -1,5 +1,10 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.FourPuncturedLine.KummerRoots
-import AnabelianGeometry.ProPGrothendieckConjecture.FourPuncturedLine.TowerStatements
+import AnabelianGeometry.ProPGrothendieckConjecture.MarkedGroups.CyclotomicCharacter.InfiniteImage
+import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.AffineModels.ValuationRings
+import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.WeightZeroKernel.FieldAction
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.DivisibleElements.Main
+import AnabelianGeometry.ProPGrothendieckConjecture.FourPuncturedLine.MovingPointInvolution
+import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.SubPadicFields.TripodAutomorphisms.SixMaps
+import AnabelianGeometry.ProPGrothendieckConjecture.MarkedGroups.RamifiedTowerDefs
 import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.AffineModels.Part05
 import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.AffineModels.TameInertia
 import AnabelianGeometry.ProPGrothendieckConjecture.RestrictedRamification.CharacterExtension
@@ -8,7 +13,7 @@ import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.OpenImag
 
 noncomputable section
 namespace ProPGrothendieck.FourPuncturedLine.Z
-open IntermediateField Multiplicative NumberField ProPGrothendieck.MeasureValuedCocycles ProPGrothendieck.CuspidalExtension Polynomial ProPGrothendieck.FourPuncturedLine.G ProPGrothendieck.SurfaceActionWeightCriterion
+open IntermediateField Multiplicative NumberField ProPGrothendieck.MeasureValuedCocycles ProPGrothendieck.CuspidalExtension Polynomial ProPGrothendieck.SurfaceActionWeightCriterion
 theorem exists_lift_aut_fixing_transcendental {k K F : Type} [Field k] [CharZero k] [Field K] [Field F] [Algebra k K] [Algebra k F] [Algebra K F] [IsScalarTower k K F] [IsGalois k K] [IsAlgClosed F] {u : F}
     [Algebra.IsAlgebraic k⟮u⟯ F] (t : Transcendental k u) (σ : K ≃ₐ[k] K) : ∃ s : F ≃ₐ[k⟮u⟯] F, ∀ z, s (algebraMap K F z) = algebraMap K F (σ z) := by
   have := isGalois_of_isAlgClosed_of_charZero k⟮u⟯

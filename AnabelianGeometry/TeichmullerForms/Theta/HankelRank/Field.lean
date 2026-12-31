@@ -99,8 +99,6 @@ variable (F G)
 
 theorem coe_add : ∀ᶠ y in conull U, (F + G) y = F y + G y := coe_of_eq (F.out + G.out) (by simp)
 
-theorem coe_sub : ∀ᶠ y in conull U, (F - G) y = F y - G y := coe_of_eq (F.out - G.out) (by simp)
-
 theorem coe_mul : ∀ᶠ y in conull U, (F * G) y = F y * G y := coe_of_eq (F.out * G.out) (by simp)
 
 theorem coe_smul (c : Qbar) : ∀ᶠ y in conull U, (c • F) y = c * F y := coe_of_eq (c • F.out) (by simp)

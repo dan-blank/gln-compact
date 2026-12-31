@@ -143,26 +143,6 @@ theorem dualizing_pow_sup (h : W.IsStable g Δ) {m r : ℕ} (hm : r * (Fintype.c
       (Submodule.span_le.2 (Set.forall_mem_image.2 hf.1)) (Submodule.mul_mem_mul (Submodule.pow_mem_pow _ hη m) ha)
   · simpa using mul_mem_dualizing_pow m.succ_pos (Submodule.pow_mem_pow _ (W.ring_le_dualizing W.ring.one_mem) _) hw
 
-open Polynomial in
-theorem dualizing_pow_eq (h : W.IsStable g Δ) {m r : ℕ} (hm : (r + 1) * (Fintype.card G * n) + 2 ≤ m) :
-    (poly : A[X] →ₐ[A] Series G n A).range.toSubmodule * (W.dualizing ^ m ⊓ Series.degreeLE G n A (-2 * m - r)) =
-      W.dualizing ^ m := by
-  have mem (p : A[X]) {f} (hf : f ∈ W.dualizing ^ m) : poly p * f ∈ W.dualizing ^ m :=
-    mul_comm f _ ▸ mul_mem_dualizing_pow (by omega) hf (W.poly_mem p)
-  refine le_antisymm (Submodule.mul_le.2 fun _ ⟨p, hp⟩ f hf => hp ▸ mem p hf.1) fun f hf => ?_
-  obtain ⟨d, hd⟩ : ∃ d : ℕ, f ∈ Series.degreeLE G n A (-2 * m - r + d) :=
-    let ⟨d, hd⟩ := exists_mem_degreeLE f; ⟨d + 2 * m + r, Series.degreeLE_mono (by omega) hd⟩
-  induction d generalizing f with
-  | zero => exact one_mul f ▸ Submodule.mul_mem_mul (Subalgebra.one_mem _) ⟨hf, by simpa using hd⟩
-  | succ d ih =>
-    obtain ⟨f, rfl⟩ := (isUnit_coord.pow (d + 1)).dvd (a := f)
-    obtain ⟨v, hv, w, hw, rfl⟩ := Submodule.mem_sup.1 ((h.dualizing_pow_sup hm).ge (Submodule.mem_top (x := f)))
-    rw [coord_pow_mul_mem_degreeLE, add_sub_cancel_right, Submodule.add_mem_iff_left _ (Series.degreeLE_mono (by omega) hw)] at hd
-    rw [mul_add, Submodule.add_mem_iff_right _ (by simpa using mem (X ^ (d + 1)) hv)] at hf
-    rw [mul_add]
-    exact add_mem (Submodule.mul_mem_mul ⟨X ^ (d + 1), by simp⟩ ⟨hv, hd⟩)
-      (ih _ hf (coord_pow_mul_mem_degreeLE.2 (Series.degreeLE_mono (by omega) hw)))
-
 theorem hasProjection_differentials (h : W.IsStable g Δ) {m : ℕ} (hm : 2 ≤ m) :
     HasProjection (W.differentials m) ∧ (W.map φ).differentials m = .span B (Series.map φ '' W.differentials m) := by
   simp only [differentials, dualizing_pow_map]
@@ -177,12 +157,6 @@ theorem hasProjection_quadratic (h : W.IsStable g Δ) :
   exact hasProjection_inf φ a (fun _ => map_mem_invariants φ) average average
     (fun f hf => ⟨average_mem_differentials hf, average_mem_invariants f⟩) (fun _ => average_eq) (fun _ => average_eq)
     fun f => (map_average φ f).symm
-
-theorem differentials_map (h : W.IsStable g Δ) {m : ℕ} (hm : 2 ≤ m) :
-    Module.Finite A (W.differentials m) ∧ Module.Projective A (W.differentials m) ∧
-      IsBaseChangeOf ((W.map φ).differentials m) φ (W.differentials m) :=
-  let ⟨a, b⟩ := h.hasProjection_differentials φ hm
-  and_assoc.1 ⟨a.finite_projective inf_le_right, a.isBaseChangeOf b⟩
 
 theorem quadratic_map (h : W.IsStable g Δ) :
     Module.Finite A W.quadratic ∧ Module.Projective A W.quadratic ∧

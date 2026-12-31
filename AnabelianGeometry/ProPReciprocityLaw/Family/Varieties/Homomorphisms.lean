@@ -116,14 +116,4 @@ theorem trace_rosati_mul_pos (hA : IsPeriodMatrix A) (hB : IsPeriodMatrix B) (h 
     exact sq_nonpos_iff _ |>.1 ((ht i j).trans (mod_cast h0))
   exact Matrix.map_injective (Int.cast_injective (α := ℝ)) (by simp [hM, this])
 
-theorem finite_trace_rosati_le (hA : IsPeriodMatrix A) (hB : IsPeriodMatrix B) (t : ℤ) :
-    {φ | IsHom A B φ ∧ (rosati φ * φ).trace ≤ t}.Finite := by
-  obtain ⟨X, Y, H⟩ := exists_sq_le_trace_rosati hA hB
-  have hK : IsCompact ((fun M : Matrix (Fin (b + b)) (Fin (a + a)) ℝ => Y * M * X) ''
-      (Set.Icc (-√t) √t).matrix) := isCompact_Icc.matrix.image (by fun_prop)
-  refine (Int.isClosedEmbedding_coe_real.matrix_map.isCompact_preimage hK).finite_of_discrete.subset ?_
-  rintro φ ⟨h, hφ⟩
-  obtain ⟨M, hM, ht⟩ := H φ h
-  exact ⟨M, fun i j => abs_le.1 (Real.abs_le_sqrt ((ht i j).trans (mod_cast hφ))), hM.symm⟩
-
 end MainClauses.AnabelianReciprocity.ProP.Family.Varieties

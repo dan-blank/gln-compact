@@ -38,7 +38,4 @@ def VH : Prop := ForallClassesAndZeroSheets fun _ _ _ _ X A η e f d => (Hyperbo
 def VertexAtZero : Prop := ForallClassesAndZeroSheets fun p l _ _ X A η e f d => ∀ w, w ^ 2 = ser (th (th d.φ)) d.z → ∃ U : OpenSubgroup (padicAbsGaloisGroup p), ∀ k, ∀ᶠ m in atTop, ∀ χ : X.Au → ZMod (l ^ k * p ^ m * p),
   (∀ s ∈ A.J, ∀ a : ℤ, χ s = a ↔ (p : ℤ_[p]) ^ (m + 1) ∣ e s - a ∧ (l : ℤ_[l]) ^ k ∣ f s - a) → ∃ v, IsArtinSchreierVertex A v χ ∧ v.P ⊆ d.P ∧ ∀ g x y, IsInertiaFixingClasses A e f g → X.res g ∈ U → X.res g • w = w → HasValuesAtZero A η e f d g x y →
     ∀ u ∈ A.J, (p : ℤ_[p]) ^ (m + 1) ∣ e u - x → (l : ℤ_[l]) ^ k ∣ f u - y → v.ShiftsReductionBy (u⁻¹ * g) 0
-def TransportAlongGraphCoverings : Prop := ForallCurvePairsWithGraphs fun p _ X X' A A' n R => (∀ r, A.HasEulerRank r ↔ A'.HasEulerRank r) ∧ (∀ (M : Type) [AddCommGroup M] 𝓕 e, 𝓕 ≠ ⊥ → A.IsHomExtendedByZero 𝓕 e → (∀ k ∈ A.K, e k = 0) → ∃! e', A'.IsHomExtendedByZero 𝓕 e' ∧ MatchAlongGraph A R (M := M) e e') ∧
-  (∀ e', A'.IsPadicClass p e' → ∃ e, A.IsPadicClass p e ∧ MatchAlongGraph A R e e') ∧ (∀ A₁, A.IsCoveringWithSameCusps A₁ → ∃ A₁' R₁, A'.IsCoveringWithSameCusps A₁' ∧ A₁.IsClosedIsomorphismGraph₂ A₁' (n + 1) R₁ ∧ R₁ ≤ R ∧ HyperbolicCurves.HoldsNearIdentity₃ X fun s => ∀ s', (s, s') ∈ R → (s, s') ∈ R₁) ∧
-  ∀ A₁', A'.IsCoveringWithSameCusps A₁' → A.IsCoveringGroup ((R ⊓ A₁'.J.comap (MonoidHom.snd X.Au X'.Au)).map (MonoidHom.fst _ _))
 end ProPGrothendieck.CurvesOverTowers

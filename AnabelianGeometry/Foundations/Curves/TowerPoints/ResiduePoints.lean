@@ -14,8 +14,6 @@ def LiesOverResiduePoint {K : Type} [Field K] (l : ℕ) (u : ValuationSubring (H
   (∀ c, cM l (GenusZeroFrobeniusCriterion.a3 K) c ∈ V ↔ c ∈ u) ∧ u.valuation x = 1 ∧ u.valuation (1 - x) = 1 ∧
     V.valuation (tM l (GenusZeroFrobeniusCriterion.a3 K) - cM l (GenusZeroFrobeniusCriterion.a3 K) x) < 1
 
-def S₂ : Set (ValuationSubring ℚ) := {v | v.valuation 2 < 1}
-
 end TwoAdicTowerPoints
 end G
 end PadicSections

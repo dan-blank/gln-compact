@@ -3,18 +3,6 @@ import AnabelianGeometry.RiemannExistence.IntegralFunctionRing
 noncomputable section
 
 namespace NonPolarizableAndCovers
-
-open MvPolynomial
-
-def F2 : Prop := ∀ {n : ℕ} (h : MvPolynomial (Fin n) ℂ), h ≠ 0 → ∀ {Y : Type} [TopologicalSpace Y] (p : Y → NonvanishingLocus₃ h),
-  IsCoveringMap p → (∀ x, (p ⁻¹' {x}).Finite) → ∀ (b b' : Y → ℂ), b ∈ IntegralContinuousFunctions h p → b' ∈ IntegralContinuousFunctions h p →
-  ∀ D D' : MvPolynomial (Fin n) ℂ, D ≠ 0 → IsRelPrime D D' →
-  (∀ y, eval (p y : Fin n → ℂ) D' * b y = eval (p y : Fin n → ℂ) D * b' y) →
-  ∃ γ ∈ IntegralContinuousFunctions h p, ∀ y, b y = eval (p y : Fin n → ℂ) D * γ y
-
-end NonPolarizableAndCovers
-
-namespace NonPolarizableAndCovers
 open MvPolynomial
 
 def FibreDiscriminant {n : ℕ} {h : MvPolynomial (Fin n) ℂ} {Y : Type} (p : Y → NonvanishingLocus₃ h) (hfin : ∀ x, (p ⁻¹' {x}).Finite)
@@ -24,16 +12,6 @@ def FibreDiscriminant {n : ℕ} {h : MvPolynomial (Fin n) ℂ} {Y : Type} (p : Y
 def HasDisc {n : ℕ} {h : MvPolynomial (Fin n) ℂ} {Y : Type} (p : Y → NonvanishingLocus₃ h) (hfin : ∀ x, (p ⁻¹' {x}).Finite)
     (f : Y → ℂ) (D : MvPolynomial (Fin n) ℂ) : Prop :=
   ∃ N : ℕ, ∀ x : NonvanishingLocus₃ h, FibreDiscriminant p hfin f x = eval (x : Fin n → ℂ) D / eval (x : Fin n → ℂ) h ^ N
-
-def F1 : Prop := ∀ {n : ℕ} (h : MvPolynomial (Fin n) ℂ), h ≠ 0 → ∀ {Y : Type} [TopologicalSpace Y] (p : Y → NonvanishingLocus₃ h)
-  (hp : IsCoveringMap p) (hfin : ∀ x, (p ⁻¹' {x}).Finite), Nonempty Y →
-  ∃ f ∈ IntegralContinuousFunctions h p, ∃ f' ∈ IntegralContinuousFunctions h p, ∃ D D' : MvPolynomial (Fin n) ℂ,
-    HasDisc p hfin f D ∧ HasDisc p hfin f' D' ∧ D ≠ 0 ∧ D' ≠ 0 ∧ IsRelPrime D D'
-
-def FibreSeparationCompletion : Prop := ∀ {n : ℕ} (h : MvPolynomial (Fin n) ℂ), h ≠ 0 → ∀ {Y : Type} [TopologicalSpace Y] (p : Y → NonvanishingLocus₃ h)
-  (hp : IsCoveringMap p) (hfin : ∀ x, (p ⁻¹' {x}).Finite) (f f' : Y → ℂ) (D D' : MvPolynomial (Fin n) ℂ),
-  f ∈ IntegralContinuousFunctions h p → f' ∈ IntegralContinuousFunctions h p → HasDisc p hfin f D → HasDisc p hfin f' D' → D ≠ 0 → D' ≠ 0 → IsRelPrime D D' →
-  ∀ x : NonvanishingLocus₃ h, ∀ e : Y → ℂ, ∃ b ∈ IntegralContinuousFunctions h p, ∀ y, (p y : Fin n → ℂ) = (x : Fin n → ℂ) → b y = e y
 
 end NonPolarizableAndCovers
 

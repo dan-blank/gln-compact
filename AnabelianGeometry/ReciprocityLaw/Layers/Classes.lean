@@ -130,13 +130,6 @@ theorem exists_equiv (V' : Y.Layer ℓ) : ∃ e : (Fin V.N → ℚ_[ℓ]) ≃ₗ
   obtain ⟨q, hs, hi, -, hq⟩ := V'.exists_surjection V le_rfl
   exact ⟨.ofBijective q ⟨hi rfl, hs⟩, Y.surjective.forall.2 hq⟩
 
-theorem charpoly_eq (V' : Y.Layer ℓ) (σ : GaloisGroup Y.L) :
-    (V.ρ σ).val.charpoly = (V'.ρ σ).val.charpoly := by
-  obtain ⟨e, he⟩ := V.exists_equiv V'
-  have : e.conj (V.ρ σ).val.mulVecLin = (V'.ρ σ).val.mulVecLin :=
-    LinearMap.ext fun v => (he σ (e.symm v)).trans (by rw [e.apply_symm_apply, mulVecLin_apply])
-  rw [← charpoly_mulVecLin, ← e.charpoly_conj, this, charpoly_mulVecLin]
-
 theorem eq_one_iff (V' : Y.Layer ℓ) (σ : GaloisGroup Y.L) : V.ρ σ = 1 ↔ V'.ρ σ = 1 := by
   obtain ⟨e, he⟩ := V.exists_equiv V'
   rw [← Units.val_eq_one, ← Units.val_eq_one, ext_iff_mulVec, ext_iff_mulVec, e.surjective.forall]

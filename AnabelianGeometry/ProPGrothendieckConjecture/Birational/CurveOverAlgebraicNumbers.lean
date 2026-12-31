@@ -12,5 +12,4 @@ structure CurveDefinedOverAlgebraicNumbers extends Fd where
   nf : ∃ (u : Ω) (A : Finset Ω), HyperbolicCurves.IsNonconstantCoveringUnit Set.univ F C u ∧ HyperbolicCurves.IsNonconstantCoveringUnit Set.univ F C (1 - u) ∧ F ⊔ algebraicClosure L Ω = adjoin L A ⊔ algebraicClosure L Ω ∧
     (∀ a ∈ A, IsAlgebraic (Algebra.adjoin ℤ {u}) a) ∧ ∀ V, IsPlaceTrivialOnConstants L V → V.comap (algebraMap F Ω) ∈ C → ∃ c, IsAlgebraic ℤ c ∧ V.valuation (u - c) ≠ 1
 def CurveDefinedOverAlgebraicNumbers.T (X : CurveDefinedOverAlgebraicNumbers) : IntermediateField X.F X.Ω := fixedField ((NuS X.F X.C Set.univ).map (Ge X.F).subtype)
-abbrev CurveDefinedOverAlgebraicNumbers.P (X : CurveDefinedOverAlgebraicNumbers) := X.T ≃ₐ[X.F] X.T
 end ProPGrothendieck.Birational₂

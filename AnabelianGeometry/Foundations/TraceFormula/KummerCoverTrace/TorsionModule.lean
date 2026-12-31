@@ -39,10 +39,6 @@ theorem div0_id (hd : PlaceDegreeAutInvariant.{0}) (s : ConstantPreservingAut₃
   have : HPlace.push s = id := funext e
   rw [this, Finsupp.mapDomain_id]
 
-@[reducible] def PicZeroTorsionZModModule (n : ℕ) [NeZero n] : Module (ZMod n) (Pic0Tors Om F n) :=
-  AddCommGroup.zmodModule (fun x => Subtype.ext (by
-    rw [AddSubgroup.coe_nsmul]; exact x.2))
-
 end PicZeroTorsionModule
 end G
 end PadicSections

@@ -8,7 +8,7 @@ namespace PadicSections
 namespace G
 namespace RestrictionTransport
 
-open B FrattiniFrame CompatibleAutomorphismTransport TowerTransport₂
+open B FrattiniFrame TowerTransport₂
 
 section
 variable {k L A : Type} [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A]

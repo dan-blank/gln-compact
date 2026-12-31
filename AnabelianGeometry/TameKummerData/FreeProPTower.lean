@@ -25,8 +25,6 @@ def npow (f : NoncommPadicPowerSeries p ι) : ℕ → NoncommPadicPowerSeries p 
 def aug (f : NoncommPadicPowerSeries p ι) : NoncommPadicPowerSeries p ι := fun w => if w = [] then 0 else f w
 def inv (f : NoncommPadicPowerSeries p ι) : NoncommPadicPowerSeries p ι :=
   fun w => ∑ n ∈ Finset.range (w.length + 1), npow (neg (aug f)) n w
-def padicIntPow (g : NoncommPadicPowerSeries p ι) (a : ℤ_[p]) : NoncommPadicPowerSeries p ι :=
-  fun w => ∑ n ∈ Finset.range (w.length + 1), Ring.choose a n * npow (aug g) n w
 def conj (b g : NoncommPadicPowerSeries p ι) : NoncommPadicPowerSeries p ι := mul (inv b) (mul g b)
 def prodL : List (NoncommPadicPowerSeries p ι) → NoncommPadicPowerSeries p ι
   | [] => one
@@ -37,12 +35,6 @@ def magnus [DecidableEq ι] (w : FreeGroup ι) : NoncommPadicPowerSeries p ι :=
 def F (p : ℕ) [Fact p.Prime] (ι : Type) [DecidableEq ι] : Set (NoncommPadicPowerSeries p ι) :=
   {g | ∀ N k : ℕ, ∃ w : FreeGroup ι, ∀ u : List ι, u.length ≤ N →
     (p : ℤ_[p]) ^ k ∣ g u - magnus w u}
-def gam (p : ℕ) [Fact p.Prime] (ι : Type) [DecidableEq ι] (j : ℕ) : Set (NoncommPadicPowerSeries p ι) :=
-  {g | g ∈ F p ι ∧ ∀ u : List ι, u ≠ [] → u.length < j → g u = 0}
-def subst [Fintype ι] (img : ι → NoncommPadicPowerSeries p κ) (f : NoncommPadicPowerSeries p ι) : NoncommPadicPowerSeries p κ :=
-  fun w => ∑ l ∈ Finset.range (w.length + 1), ∑ v : Fin l → ι,
-    f (List.ofFn v) * prodL (List.ofFn fun i => aug (img (v i))) w
-
 end NoncommPadicPowerSeries
 
 open NoncommPadicPowerSeries
@@ -54,31 +46,6 @@ structure S6Cusps where
   ord : List ι
 
 attribute [instance] S6Cusps.fin S6Cusps.dec
-
-namespace S6Cusps
-
-variable {p : ℕ} [Fact p.Prime] (C : S6Cusps)
-
-def xoo (p : ℕ) [Fact p.Prime] : NoncommPadicPowerSeries p C.ι := inv (prodL (C.ord.map gen))
-
-abbrev End' (p : ℕ) [Fact p.Prime] := NoncommPadicPowerSeries p C.ι → NoncommPadicPowerSeries p C.ι
-
-def aut (b : C.ι → NoncommPadicPowerSeries p C.ι) : C.End' p := subst (fun c => conj (b c) (gen c))
-
-def AA (p : ℕ) [Fact p.Prime] : Set (C.End' p) :=
-  {α | ∃ b : C.ι → NoncommPadicPowerSeries p C.ι, (∀ c, b c ∈ F p C.ι) ∧ α = C.aut b ∧ α (C.xoo p) = C.xoo p}
-
-variable {G : Type} [Group G]
-
-def Marked (chi : G →* ℤ_[p]ˣ) (H : Subgroup G) (ρ : G → C.End' p) : Prop :=
-  ρ 1 = id ∧
-  (∀ si ∈ H, ∀ ta ∈ H, ρ (si * ta) = ρ si ∘ ρ ta) ∧
-  (∀ si ∈ H, ρ si = subst (fun c => ρ si (gen c))) ∧
-  (∀ si ∈ H, ρ si (C.xoo p) = padicIntPow (C.xoo p) (chi si : ℤ_[p])) ∧
-  (∀ si ∈ H, ∀ c, ∃ a ∈ F p C.ι, ρ si (gen c) = conj a (padicIntPow (gen c) (chi si : ℤ_[p])))
-
-end S6Cusps
-
 
 variable {p : ℕ} [Fact p.Prime] {G : Type} [Group G]
 
@@ -95,20 +62,7 @@ inductive Lie : ℕ → NoncommPadicPowerSeries p ι → Prop
   | add {j : ℕ} {f g : NoncommPadicPowerSeries p ι} : Lie j f → Lie j g → Lie j (add f g)
   | smul {j : ℕ} (a : ℤ_[p]) {f : NoncommPadicPowerSeries p ι} : Lie j f → Lie j (smul a f)
 
-def homog (j : ℕ) (f : NoncommPadicPowerSeries p ι) : NoncommPadicPowerSeries p ι := fun w => if w.length = j then f w else 0
-
 end NoncommPadicPowerSeries
-
-namespace S6Cusps
-
-variable {p : ℕ} [Fact p.Prime] (C : S6Cusps)
-
-def Lead (j : ℕ) (α : C.End' p) (be : C.ι → NoncommPadicPowerSeries p C.ι) : Prop :=
-  ∃ b : C.ι → NoncommPadicPowerSeries p C.ι, (∀ c, b c ∈ F p C.ι) ∧ α = C.aut b ∧ α (C.xoo p) = C.xoo p ∧
-    ∀ c, ∃ z ∈ F p C.ι, mul z (gen c) = mul (gen c) z ∧ mul (inv z) (b c) ∈ gam p C.ι j ∧
-      be c = homog j (mul (inv z) (b c))
-
-end S6Cusps
 
 end
 

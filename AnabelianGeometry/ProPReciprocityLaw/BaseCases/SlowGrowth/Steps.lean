@@ -49,10 +49,6 @@ def SchurRelation : Prop := ForAllFibres p fun {_ _ g} Φ _ _ y =>
     ∑ m : Fin (g + g) → Fin (16 * d), heisenberg Φ y d (rq (4 * d) (LevelRing.iz m)) s u *
       heisenberg Φ y d (-rq (4 * d) (LevelRing.iz m)) s' v = (16 * d) ^ g * (s' u * s v)
 
-def DyadicPoints : Prop := ForAllFibres p fun Φ ι _ y => ∀ (j : ℕ) m,
-  (∀ u, ‖fun i => ι (Φ.Ψ i (rq (2 ^ j) m) y u)‖ = thetaNorm Φ ι y u) ∧
-    ∀ i k, ‖ι (pd k (Φ.Ψ i (rq (2 ^ j) m) y) 0)‖ ≤ 1
-
 def MaximumPrinciple : Prop := ForAllFibres p fun Φ ι _ y =>
   ∀ 𝓖 (j : ℕ) (M : ℝ), IsGenericFilter Φ ι y 𝓖 → ∀ s ∈ LevelRing.Th Φ y (2 ^ j),
     (∀ᶠ u in 𝓖, ‖ι (s u)‖ ≤ M * thetaNorm Φ ι y u ^ 2 ^ j) →

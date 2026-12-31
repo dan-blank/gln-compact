@@ -10,7 +10,6 @@ import AnabelianGeometry.Foundations.GroupTheory.MagnusMap.TruncatedMagnusMap
 import AnabelianGeometry.Foundations.TraceFormula.FiniteLevels.FreeProLGroup
 import AnabelianGeometry.Foundations.GroupTheory.GradedLieRing.LieRing
 import AnabelianGeometry.Foundations.FundamentalGroups.LiftingAutomorphisms.Lemmas
-import AnabelianGeometry.Foundations.Valuations.GaussValuation.ResidueData
 import AnabelianGeometry.Foundations.Curves.PicardTorsion.AllClosedFields
 import AnabelianGeometry.Foundations.Curves.PicardTorsion.CountableClosedFields
 import AnabelianGeometry.Foundations.FundamentalGroups.GenusOne.LayerAtCusp
@@ -25,7 +24,6 @@ import AnabelianGeometry.Foundations.FundamentalGroups.Transport.Towers
 import AnabelianGeometry.Foundations.FundamentalGroups.Specialisation.Surjection
 import AnabelianGeometry.Foundations.Curves.DualCohomology.RiemannRochSpaces
 import AnabelianGeometry.Foundations.Valuations.Conjugacy.Transitivity
-import AnabelianGeometry.Foundations.FundamentalGroups.CoverOfLine.Values
 import AnabelianGeometry.Foundations.Curves.PicardPTorsion.AbelianizedLayer
 import AnabelianGeometry.Foundations.Valuations.ResidueFields.Cardinality
 import AnabelianGeometry.Foundations.NumberFields.FrobeniusDensity.SplittingRamificationStatement

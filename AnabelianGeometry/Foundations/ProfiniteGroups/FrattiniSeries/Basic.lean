@@ -35,14 +35,6 @@ def IsRes (l : ℕ) {S₀ S₁ : Set (HPlace k L)} (si : towerGaloisGroup₂ k L
   ∀ (y : twT k L A l S₀) (y' : twT k L A l S₁), (y' : A) = (y : A) →
     ((ta y : twT k L A l S₀) : A) = ((si y' : twT k L A l S₁) : A)
 
-def IsCanonicalGeneratorAtLevel (l b : ℕ) {S : Set (HPlace k L)} (ze : k) (W : towerPlace k L A l S) (si : towerGaloisGroup₂ k L A l S) :
-    Prop :=
-  si ∈ twStab W ∧ ∀ V : HPlace k L, W.1.comap (algebraMap L _) = V.1 → ∀ t : L, IsUnif V t →
-    ∀ (m : ℤ) (y : twT k L A l S), y ≠ 0 →
-      W.1.valuation (y ^ (l ^ b) * algebraMap L _ t ^ (-m)) = 1 →
-      W.1.valuation (si y / y - algebraMap L _ (algebraMap k L ze) ^ m) < 1
-
-
 structure Fam where
   I : Type
   k : Type

@@ -23,5 +23,4 @@ def ForallProPQuotientExtension (R : ℕ → ℕ → (_ _ _ _ _ : Prop) → Prop
   Continuous φ → Function.Surjective φ → φ.ker = (MaxProPUnramifiedKernel M ∅ p).map (j.comp h) → π'.comp φ = π → R p g (NumberField K) (∃ v, HasGoodReductionAt₂ M v) (IsMotivicExtension p j π) (SurfaceActionLimitTower.IsCompleteCurveGroup₂ p π') (SurfaceActionLimitTower.IsHyperbolicCurveArithmeticGroup p Set.univ {{1}} j π)
 def T0 : Prop := ForallProPQuotientExtension fun p g _ f m c _ => ¬ p ∣ g - 1 → f → m → c
 def CurveGroupIsMotivic : Prop := ForallProPQuotientExtension fun _ _ _ _ m _ a => a → m
-def TM : Prop := ∀ q r : ℕ, q.Prime → q ≠ 2 → 2 ≤ r → ¬ ForallProPQuotientExtension fun p g n f _ _ a => p = q → g = r → n → f → ¬ a
 end ProPGrothendieck.MotivicMarkedExtensions.T1

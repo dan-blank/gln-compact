@@ -186,12 +186,6 @@ theorem Specialization.exists_induces [Fact p.Prime] {𝒴 : GenericCurve g P} {
   obtain ⟨M, hM⟩ := 𝒳.exists_localModel N w hg
   exact (r.exists_mapsTo hg r' (.refl _) hM).imp fun _ h => h.1
 
-theorem Specialization.exists_induces_of_induces [Fact p.Prime] {𝒴 : GenericCurve g P} {v e α}
-    (r : 𝒳.Specialization w X) (r' : 𝒴.Specialization v Y) (h : X.Induces Y e α (.refl Qbar)) :
-    ∃ σ : 𝒳.K ≃ₐ[Qbar] 𝒴.K, 𝒳.curve.Induces 𝒴.curve α σ.toRingEquiv :=
-  let ⟨σ, hσ⟩ := (r.nonempty_twist h).some.exists_induces hg hP r'
-  ⟨σ, (𝒳.induces_twist α).trans hσ⟩
-
 theorem exists_components : ∃ (r : ℕ) (𝒳 : Fin r → GenericCurve g P), ∀ 𝒴 : GenericCurve g P,
     ∃! i, ∃ (α : _) (σ : (𝒳 i).K ≃ₐ[Qbar] 𝒴.K), (𝒳 i).curve.Induces 𝒴.curve α σ.toRingEquiv := by
   let s : Setoid (GenericCurve g P) :=

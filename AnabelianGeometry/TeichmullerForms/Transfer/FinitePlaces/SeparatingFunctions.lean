@@ -15,10 +15,6 @@ theorem abs_sum_le (hv : IsNonarchimedean v) {ι : Type*} {s : Finset ι} {f : �
     (h : ∀ i ∈ s, v (f i) ≤ c) : v (∑ i ∈ s, f i) ≤ c :=
   Finset.sum_induction f (v · ≤ c) (fun a b ha hb => (hv a b).trans (max_le ha hb)) (by simpa) h
 
-theorem abs_sub_le (hv : IsNonarchimedean v) {a b : Qbar} (ha : v a ≤ c) (hb : v b ≤ c) : v (a - b) ≤ c := by
-  rw [sub_eq_add_neg]
-  exact (hv _ _).trans (max_le ha (by simpa))
-
 theorem finite_pow {M : Type*} [Monoid M] {u : Set M} (hu : u.Finite) (j : ℕ) : (u ^ j).Finite := by
   induction j with
   | zero => simp

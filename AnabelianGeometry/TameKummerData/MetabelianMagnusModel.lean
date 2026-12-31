@@ -27,33 +27,8 @@ structure Coprime : Prop where
 
 abbrev Pr (_D : G5Data R) : Type := Rˣ × (Fin 2 → R)
 
-def pa (m : Fin 2 → R) : R := D.e0 * m 0 + D.e1 * m 1
-
-def Mem (g : D.Pr) : Prop := g.1 ∈ D.Aim ∧ D.pa g.2 = (g.1 : R) - 1
-
-def mul (g h : D.Pr) : D.Pr := (g.1 * h.1, g.2 + (g.1 : R) • h.2)
-def inv (g : D.Pr) : D.Pr := (g.1⁻¹, -(((g.1⁻¹ : Rˣ) : R) • g.2))
-def one : D.Pr := (1, 0)
-
 def dx : Fin 2 → R := Pi.single 0 1
-def dy : Fin 2 → R := Pi.single 1 1
 def x : D.Pr := (D.T0, dx)
-def y : D.Pr := (D.T1, dy)
-def xy : D.Pr := D.mul D.x D.y
-
-def QuotientCoordinate₂ (m : Fin 2 → R) : R := m 0 - ((D.T0⁻¹ : Rˣ) : R) * m 1
-
-def NN (r : R) : Prop := ∃ s : R, r = 1 + D.e0 * D.e1 * D.e2 * s
-
-def lin (b : D.Pr × D.Pr) (m : Fin 2 → R) : Fin 2 → R :=
-  m 0 • (dx + D.e0 • b.1.2) + m 1 • (dy + D.e1 • b.2.2)
-
-def be (b : D.Pr × D.Pr) (g : D.Pr) : D.Pr := (g.1, D.lin b g.2)
-
-def mu (b : D.Pr × D.Pr) : R := D.QuotientCoordinate₂ (D.lin b dx)
-
-def Ix (g : D.Pr) : Prop := D.Mem g ∧ g.2 1 = 0
-
 end G5Data
 
 end TameKummerData

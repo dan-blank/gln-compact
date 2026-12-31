@@ -17,7 +17,6 @@ end Ln
 section Gl
 variable {k : Type} [Field k] {E : Type} [Group E] [TopologicalSpace E] [IsTopologicalGroup E] (pr : E →* AbsGaloisGroup₂ k)
   (ε : ℕ+ → Kb k) {m : ℕ} (x : Fin (m + 3) → E)
-def KilledByCharacters (N : Subgroup E) (M : ℕ+) : Prop := ∀ l : E → ZMod M, IsCharacterModOn pr.ker M l → ∀ u ∈ N, l u = 0
 def Tri (M : ℕ+) (l : E → ZMod M) : Prop := IsCharacterModOn pr.ker M l ∧ (∀ c : Fin (m + 3), 3 ≤ c.val → l (x c) = 0) ∧
   ∑ c : Fin (m + 3), (l (x c)).val = 2 * (M : ℕ)
 def Uab (M : ℕ+) : Subgroup E where

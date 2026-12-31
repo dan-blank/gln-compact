@@ -79,15 +79,5 @@ structure WordSymbolFiltration {p w₁ : ℕ} (Λ : WeightedWordData p w₁) (r 
   pow : ∀ u : Fin 3 → ℤ, ∀ m, w₁ ≤ m → ∀ μ : ℤ, (p : ℤ) ^ (m - w₁) ∣ μ →
     ∃ f ∈ S m, sg m f - μ • vec Λ.x u ∈ Fil p Λ.wt (m + r)
 
-structure WordDerivationPair {p w₁ : ℕ} (Λ : WeightedWordData p w₁) (r : ℕ) where
-  A : Fin 2 → Matrix Λ.E Λ.E ℤ
-  A_wt : ∀ k e e', A k e' e ≠ 0 → Λ.wt e' = Λ.wt e
-  der : Fin 2 → WordCombination₃ Λ.E →+ WordCombination₃ Λ.E
-  der_T : ∀ k e, der k (Finsupp.single [e] 1) = ∑ e', Finsupp.single [e'] (A k e' e)
-  der_fil : ∀ k n, ∀ f ∈ Fil p Λ.wt n, der k f ∈ Fil p Λ.wt n
-  der_hom : ∀ k d f, Homog d f → Homog d (der k f)
-  der_cong : ∀ a : Fin 2 → ℤ, (∀ e e', (p : ℤ) ^ r ∣ a 0 * A 0 e e' + a 1 * A 1 e e') →
-    ∀ n, ∀ f ∈ Fil p Λ.wt n, a 0 • der 0 f + a 1 • der 1 f ∈ Fil p Λ.wt (n + r)
-
 end B
 end PadicSections

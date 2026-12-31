@@ -26,7 +26,6 @@ import AnabelianGeometry.Foundations.Assembly.Implications.Part02
 import AnabelianGeometry.Foundations.Assembly.Implications.Part04
 import AnabelianGeometry.Foundations.Assembly.Implications.Part06
 import AnabelianGeometry.Foundations.Curves.PolarDivisors.PushforwardExistence
-import AnabelianGeometry.Foundations.Curves.Models.DivisorStatements
 import AnabelianGeometry.Foundations.Curves.ConstantFieldDescent.Main
 import AnabelianGeometry.Foundations.Curves.ConstantFieldDescent.Assembly
 import AnabelianGeometry.Foundations.AbelianVarieties.GaloisActionOnSections.Main
@@ -59,7 +58,6 @@ import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.DivisorClasses.D
 import AnabelianGeometry.Foundations.Curves.DiagonalCentre.KummerFunctionNumerator
 import AnabelianGeometry.Foundations.Curves.FrobeniusTwist.TwistedField
 import AnabelianGeometry.Foundations.Curves.Curves.PoleOrders.RegularFunctionsConstant
-import AnabelianGeometry.Foundations.Curves.ResidueReduction.ValuationUnit
 import AnabelianGeometry.Foundations.Curves.CorrespondenceAdditivity.RationalDivisorsAdd
 import AnabelianGeometry.Foundations.Curves.ReducedDivisors.Main02
 import AnabelianGeometry.Foundations.Curves.DivisorSpecialization.IdentitySpecialization

@@ -190,13 +190,6 @@ theorem exists_isDeformation {t : A →+* B} {δ : A →+ B} (hδ : ∀ a b, δ 
     ∃ c, (W.map t).IsDeformation c ∧ ∀ w ∈ W.ring, mapCoeff δ w - c (Series.map t w) ∈ (W.map t).ring :=
   (isVectorField_mapCoeff hδ).exists_isDeformation W
 
-theorem Lifts.dvd [Algebra ℚ A] {Δ : A[X]}
-    (h : W.IsAdmissible Δ) {t : A →+* B} {δ : A →+ B} (hδ : ∀ a b, δ (a * b) = δ a * t b + t a * δ b)
-    {p : B[X]} (hp : W.Lifts t δ (poly p)) :
-    Δ.map t ∣ (Δ.sum fun j a => monomial j (δ a)) + p * (Δ.map t).derivative :=
-  ((isVectorField_mapCoeff hδ).add ((isVectorField_deriv t).mul p)).dvd h hp
-    (by rw [mapCoeff_poly, map_poly, deriv_poly, map_add, map_mul])
-
 namespace IsUniversal
 variable [Algebra k A] [Algebra k B] [Algebra k R] [Algebra k S] (hW : W.IsUniversal k)
 include hW

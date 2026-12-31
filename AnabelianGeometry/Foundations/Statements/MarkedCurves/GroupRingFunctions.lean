@@ -44,10 +44,6 @@ structure PlaceCalculusFamily (K : Type) [Field K] where
 
 variable {K : Type} [Field K]
 
-def Dat (Fm : PlaceCalculusFamily K) (p r m b : ℕ) : Set (PlaceDegreeTuple K r) :=
-  {x | x.1 ∈ Fm.PL ∧ (∃ g ∈ Fm.Gla m b, HE.Fr p g x.1 x.2.1) ∧ Function.Injective x.2.2 ∧
-    ∀ j, x.2.2 j ^ (p ^ x.2.1) = x.2.2 j ∧ ¬ ∃ i, Fm.a x.1 i = some (x.2.2 j)}
-
 def ab (p l b : ℕ) : ℕ := orderOf ((p : ZMod (l ^ b)))
 
 def IsIntegralOverPadicInt (l : ℕ) [Fact l.Prime] {N : Type} [Field N] [Algebra ℚ_[l] N] (x : N) : Prop :=

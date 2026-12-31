@@ -1,5 +1,8 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Adeles.RealPlaces.CongruenceSubgroup
+import AnabelianGeometry.Foundations.Statements.Automorphic.RayCharacter
+import AnabelianGeometry.Foundations.PadicHodgeTheory.HodgeTate.RepresentationFromTrace
+import AnabelianGeometry.Foundations.ClassFieldTheory.PrimeExponent.SplitPlaces
+import AnabelianGeometry.Foundations.Statements.ArtinSchreierPicard.PicardMap
 noncomputable section
 open Classical NumberField TensorProduct
 namespace PadicSections.G.HilbertFormsSmallSlope

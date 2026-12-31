@@ -1,11 +1,12 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Statements.CurvesAndJacobians.DerivationAtPoint
+import AnabelianGeometry.Foundations.Statements.CurvesAndJacobians.Part10
 import AnabelianGeometry.Foundations.Curves.LaurentExpansion.Main
 import AnabelianGeometry.Foundations.Curves.ConverseTheorem.Part01
 import AnabelianGeometry.Foundations.Curves.Divisors.PrincipalDegreeZero
 import AnabelianGeometry.Foundations.Curves.ReductionOfPlaces.Regularity
 import AnabelianGeometry.Foundations.Curves.DifferentialForms.SimplePole
-import AnabelianGeometry.Foundations.Curves.ResidueReduction.Main
+import AnabelianGeometry.Foundations.Curves.ConverseTheorem.ZerosAndPoles
+import AnabelianGeometry.Foundations.Curves.ResidueReduction.ValuationSubringDivisibility
 import AnabelianGeometry.Foundations.Curves.ThetaSpecialization.FixedPlaces
 import AnabelianGeometry.Foundations.Curves.RationalPlaces.Values
 import AnabelianGeometry.Foundations.Curves.CoordinateReduction.Main
@@ -13,7 +14,6 @@ import AnabelianGeometry.Foundations.Curves.AutomorphismAction.Values
 import AnabelianGeometry.Foundations.AbelianVarieties.ThetaNetRationality.AlgebraicDescent
 import AnabelianGeometry.Foundations.Assembly.ThetaFunctions.Products
 import AnabelianGeometry.Foundations.FieldTheory.KummerRelation.Galois
-import AnabelianGeometry.Foundations.Curves.LinearEquivalence.TowerHypotheses
 import AnabelianGeometry.Foundations.Curves.GenericValues.Main
 
 noncomputable section

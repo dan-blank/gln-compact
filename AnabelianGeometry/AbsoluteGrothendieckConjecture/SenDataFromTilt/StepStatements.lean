@@ -59,9 +59,6 @@ def untiltCocycle (TD : CyclotomicTiltData p Cb) {R : ℕ}
 
 end Bridge
 
-def seqToPowerSeries {R : ℕ} (c : ℂ_[p]) (v : Fin R × ℕ → ℂ_[p]) : Fin R → (rankOneBaseCp p).PS :=
-  fun i => (fun m : Fin 1 →₀ ℕ => v (i, m 0) * (c ^ m 0)⁻¹ : MvPowerSeries (Fin 1) ℂ_[p])
-
 def cyclotomicTateSenProjection : Prop :=
   ∀ (l : ℕ) (γ : baseGaloisGroup p), 1 ≤ l → ‖cyclotomicCharValue p γ - 1‖ = (p : ℝ) ^ (-(l : ℤ)) →
     ∃ R : ℂ_[p] →+ ℂ_[p],

@@ -1,5 +1,4 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.VirtualSections.Defs
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.VirtualCharacters.ClassFunctions.BesselInequality
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.VirtualCharacters.Decomposition.TraceSplitting
 import ForMathlib.Compatibility.MemLp
 

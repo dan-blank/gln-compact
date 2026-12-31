@@ -50,23 +50,6 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
 noncomputable section
 variable (p : ℕ) [Fact p.Prime]
 
-structure In : Prop where
-  ex : ClosedGroupDataExist₂ p
-  hy : EtaExistsUnique p
-  fn : FunAuxiliaryStatement p
-  cl : ClassesOfPoint p
-  pt : SectionGivesBlock₂ p
-  ax : GaussFieldAbelConverse.AxFixedFieldsTwistedInvariants
-  res : GaussFieldAbelConverse.RestrictionStatement
-  ker : GaussFieldAbelConverse.DerivationKernelConstants
-  gi : DeterminantFactorization.SurfaceSubgroupFirstProperty p
-  gal : CrossedProductTowers.GaloisTheoryStatement p
-  om : DifferentialOfCharacter p
-  h1 : GaussFieldAbelConverse.TateTwistH1VanishingCp
-  o1 : SenSplittingMarkedGroup.galoisDataGivesSenOperator
-  pnt : Pnt_Cut p
-  conj : ConjugationStatement p
-
 variable {p}
 variable (p)
 

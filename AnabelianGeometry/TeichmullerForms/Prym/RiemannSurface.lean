@@ -25,16 +25,6 @@ theorem eventually_eval_loc (v : Place ℂ F) :
   ((surface F).basic_tgt v).mono fun _ hz =>
     (chartAt_apply v _).symm.trans ((surface F).basic_chart_loc hz)
 
-theorem exists_param (ht : v.ord t = 1) : ∃ (ψ : ℂ → Place ℂ F) (U : Set ℂ), (surface F).Param ψ U ∧
-    0 ∈ U ∧ ψ 0 = v ∧ ∀ z ∈ U, (ψ z).eval t = z ∧ (ψ z).ord (t - algebraMap ℂ F z) = 1 := by
-  obtain ⟨e, hv, he, ho⟩ := exists_chart ht
-  have h₀ : e v = 0 := (he v).trans (eval_eq_zero_of_ord_ne_zero (by omega))
-  refine ⟨e.symm, e.target, ⟨e.open_target, e.symm.injOn, e.continuousOn_symm, fun z hz => ?_⟩,
-    h₀ ▸ e.map_source hv, h₀ ▸ e.left_inv hv, fun z hz => ?_⟩
-  · exact (analyticAt_eval_symm he ho hz (uniformizer_mem _)).congr
-      (.of_forall fun _ => (chartAt_apply _ _).symm)
-  · simpa [← he, e.right_inv hz] using ho _ (e.map_target hz)
-
 theorem holAt_eval (hf : f ∈ v.ring) : (surface F).HolAt 0 (fun w : Place ℂ F => w.eval f) v := by
   rw [Surf.HolAt, Surf.chartCoeff_type_zero_zero]
   rw [← (surface F).loc_pt v] at hf
@@ -165,10 +155,6 @@ theorem del_eval (hf : f ∈ v.ring) :
     (holAt_eval (f := f) (by simpa))
   rwa [Surf.jac_loc_pt, Surf.loc_pt, mul_one, deriv_eval_loc hf] at this
 
-theorem pull_form (hψ : (surface F).Param ψ U) (hz : z ∈ U) (hx : x ∈ (ψ z).ring) (hu : u ∈ (ψ z).ring) :
-    (surface F).pull 1 0 (form x u) ψ z = (ψ z).eval u * deriv (fun z => (ψ z).eval x) z := by
-  simp [Surf.pull, deriv_eval hψ hz hx, form_eq_mul hx hu, mul_assoc]
-
 theorem chart_coefficient_form (x u : F) (v : Place ℂ F) : (surface F).rd 1 0 (form x u) v =ᶠ[𝓝 ((surface F).pt v)]
     (surface F).rd 0 0 (fun w : Place ℂ F => w.eval (u * derivative ℂ (uniformizer v) x)) v := by
   filter_upwards [(surface F).basic_tgt v, EventuallyEq.deriv (eventually_eval_loc v),
@@ -231,23 +217,6 @@ theorem genus_surface : (surface F).genus = genus ℂ F := by
       fun ⟨u, e⟩ => e ▸ holAt_form u.2⟩
   rw [Surf.genus, this, Submodule.span_eq, ← finrank_sections_canonicalDivisor hx]
   exact LinearMap.finrank_range_of_inj ((form_injective hx).comp Subtype.val_injective)
-
-theorem int_form_mul_conj (hx : Transcendental ℂ x) (hu : u ∈ sections (canonicalDivisor ℂ x))
-    (hu' : u' ∈ sections (canonicalDivisor ℂ x)) :
-    Integrable (fun z : ℂ => ∑ᶠ (v : Place ℂ F) (_ : v.eval x = z), v.eval u * conj (v.eval u')) ∧
-      (surface F).int (fun v => form x u v * conj (form x u' v)) =
-        ∫ z : ℂ, ∑ᶠ (v : Place ℂ F) (_ : v.eval x = z), v.eval u * conj (v.eval u') := by
-  have good := (eventually_form_ne_zero hx).and ((eventually_cofinite_mem ℂ x).mono fun _ => del_eval)
-  obtain ⟨h₁, h₂⟩ := Surf.push_int (meromorphic_eval₂ x)
-    (fun h => (good.and h).exists.elim fun v h => h.1.1 (h.1.2.symm.trans h.2))
-    (Surf.areaIntegrable_of_surfaceContDiffAt fun v => ((holAt_form hu v).smoothAt.mul (holAt_form hu' v).smoothAt.conj).surfaceContDiffAt_of_smoothAt 0)
-  refine (fun e => ⟨h₁.congr e, h₂.trans (integral_congr_ae e)⟩) ?_
-  filter_upwards [((eventually_cofinite.1 good).image fun v => v.eval x).countable.ae_notMem volume] with z hz
-  refine finsum_congr fun v => finsum_congr fun hv => ?_
-  obtain ⟨h₀, e⟩ := not_not.1 fun h => hz ⟨v, h, hv⟩
-  rw [e, div_eq_iff (by simpa), form_eq_mul_of_ne_zero h₀ u, form_eq_mul_of_ne_zero h₀ u', map_mul,
-    Complex.ofReal_pow, ← Complex.mul_conj']
-  ring
 
 theorem analyticAt_comap (φ : F →ₐ[ℂ] E) {ψ : ℂ → Place ℂ E} (hψ : (surface E).Param ψ U) (hz : z ∈ U) :
     AnalyticAt ℂ (chartAt ℂ ((ψ z).comap φ) ∘ Place.comap φ ∘ ψ) z := by

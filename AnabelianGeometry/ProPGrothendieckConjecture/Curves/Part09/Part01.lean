@@ -15,20 +15,6 @@ theorem eventually_not_pow_dvd_add_pow_mul {A B : ℤ_[p]} (h : A ≠ 0 ∨ B �
   · refine (k (p ^ c * B) (mul_ne_zero (pow_ne_zero _ p0) (by simpa using h))).mono fun m a b => a ?_
     rwa [zero_add, two_mul, pow_add, pow_add, mul_assoc, mul_dvd_mul_iff_left (pow_ne_zero _ p0)] at b
   · exact (k A a).mono fun m a b => a ((dvd_add_left ((pow_dvd_pow _ le_self_add).mul_right B)).1 ((pow_dvd_pow _ (by omega)).trans b))
-theorem exists_continuous_character_separating_finset {I : Type} (a b : I → G) (h : ∀ i, ∃ e : G →* Multiplicative ℤ_[p], Continuous e ∧ e (a i) ≠ e (b i)) (s : Finset I) :
-    ∃ e : G →* Multiplicative ℤ_[p], Continuous e ∧ ∀ i ∈ s, toAdd (e (a i)) - toAdd (e (b i)) ≠ 0 := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => exact ⟨1, continuous_const, by simp⟩
-  | insert j s _ ih =>
-    obtain ⟨e, c, u⟩ := ih
-    obtain ⟨f, d, w⟩ := h j
-    obtain ⟨m, o⟩ := (((insert j s).eventually_all).2 fun i n => eventually_not_pow_dvd_add_pow_mul (A := toAdd (e (a i)) - toAdd (e (b i))) (B := toAdd (f (a i)) - toAdd (f (b i)))
-      ((Finset.mem_insert.1 n).symm.imp (u i) fun r : i = j => by rw [r]; exact sub_ne_zero.2 w) 0).exists
-    refine ⟨e * f ^ p ^ m, c.mul (d.pow _), fun i n z => o i n ?_⟩
-    convert dvd_zero _
-    simp only [MonoidHom.mul_apply, MonoidHom.pow_apply, toAdd_mul, toAdd_pow, nsmul_eq_mul, Nat.cast_pow] at z
-    linear_combination z
 theorem exists_eq_mul_pow_of_pow_dvd_sub {e l : G →* Multiplicative ℤ_[p]} (a : Continuous e) (b : Continuous l) {k : ℕ} (h : ∀ y, (p : ℤ_[p]) ^ k ∣ toAdd (e y) - toAdd (l y)) :
     ∃ f : G →* Multiplicative ℤ_[p], Continuous f ∧ e = l * f ^ p ^ k := by
   choose f u using h

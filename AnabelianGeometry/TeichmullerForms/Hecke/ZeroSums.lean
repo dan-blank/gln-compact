@@ -17,9 +17,6 @@ def derivSnd (f : ℂ × ℂ → ℂ) (x : ℂ × ℂ) : ℂ := deriv (fun u => 
 theorem hasDerivAt_fst (h : AnalyticAt ℂ f x) : HasDerivAt (fun s => f (s, x.2)) (derivFst f x) x.1 :=
   h.curry_left.differentiableAt.hasDerivAt
 
-theorem hasDerivAt_snd (h : AnalyticAt ℂ f x) : HasDerivAt (fun u => f (x.1, u)) (derivSnd f x) x.2 :=
-  h.curry_right.differentiableAt.hasDerivAt
-
 theorem derivFst_eq (h : AnalyticAt ℂ f x) : derivFst f x = fderiv ℂ f x (1, 0) :=
   (h.differentiableAt.hasFDerivAt.comp_hasDerivAt x.1
     ((hasDerivAt_id x.1).prodMk (hasDerivAt_const x.1 x.2))).deriv
@@ -192,11 +189,6 @@ theorem frequently_zero_and_lt_re {f G : ℂ × ℂ → ℂ} {x : ℂ × ℂ} (h
   · obtain rfl : u = u₀ := by_contra fun hne => (h ((hm u).1 hu).1).1 hne ((hm u).1 hu).2
     rw [sub_sub_cancel]
     positivity
-
-theorem frequently_zero_and_fst_ne {f : ℂ × ℂ → ℂ} {x : ℂ × ℂ} (hf : AnalyticAt ℂ f x) (hx : f x = 0)
-    (hiso : ∀ᶠ u in 𝓝[≠] x.2, f (x.1, u) ≠ 0) : ∃ᶠ y in 𝓝 x, f y = 0 ∧ y.1 ≠ x.1 :=
-  (frequently_zero_and_lt_re hf (analyticAt_const (v := 0)) hx hiso one_pos).mono fun y hy =>
-    ⟨hy.1, fun h => by simpa [h] using hy.2⟩
 
 theorem sub_isLittleO_deriv {f : ℂ → ℂ} {z : ℂ} (hf : AnalyticAt ℂ f z) :
     (fun u => f u - f z) =o[𝓝 z] deriv f := by

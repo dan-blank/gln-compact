@@ -44,11 +44,6 @@ theorem abs_prime (h : w.1 = some ℓ) : w.abs (ℓ : ℕ) = ((ℓ : ℕ) : ℝ)
   have := Fact.mk ℓ.2
   simpa using abs_ratCast_of_some h (ℓ : ℕ)
 
-theorem isNontrivial (w : Place) : w.abs.IsNontrivial := by
-  rcases h : w.1 with _ | ℓ
-  · exact ⟨(2 : ℚ), by simp, by rw [abs_ratCast_of_none h]; norm_num⟩
-  · exact ⟨(ℓ : ℕ), by simpa using ℓ.2.ne_zero, by simpa [abs_prime h] using ℓ.2.ne_one⟩
-
 theorem exists_comp_eq {𝕜 : Type*} [Field 𝕜] [CharZero 𝕜] (ι₀ ι : Qbar →+* 𝕜) :
     ∃ τ : Qbar ≃ₐ[ℚ] Qbar, ι₀.comp τ = ι := by
   let := ι₀.toAlgebra
@@ -56,26 +51,11 @@ theorem exists_comp_eq {𝕜 : Type*} [Field 𝕜] [CharZero 𝕜] (ι₀ ι : Q
   let ψ : Qbar →ₐ[ℚ] 𝕜 := ⟨ι, fun q => by simp⟩
   exact ⟨ψ.restrictNormal' Qbar, RingHom.ext (ψ.restrictNormal_commutes Qbar)⟩
 
-theorem exists_of_complex (ι : Qbar →+* ℂ) : ∃ w : Place, w.1 = none ∧ ∀ a, w.abs a = ‖ι a‖ := by
-  obtain ⟨τ, rfl⟩ := exists_comp_eq (IsAlgClosed.lift : Qbar →ₐ[ℚ] ℂ).toRingHom ι
-  exact ⟨(none, τ), rfl, fun _ => rfl⟩
-
-theorem exists_of_padic [Fact ℓ.1.Prime] (ι : Qbar →+* ℂ_[ℓ.1]) :
-    ∃ w : Place, w.1 = some ℓ ∧ ∀ a, w.abs a = ‖ι a‖ := by
-  obtain ⟨ι₀, hι⟩ := exists_chosen ℓ
-  obtain ⟨τ, rfl⟩ := exists_comp_eq ι₀ ι
-  exact ⟨(some ℓ, τ), rfl, abs_eq_norm hι rfl rfl⟩
-
 def comp (w : Place) (τ : Qbar ≃ₐ[ℚ] Qbar) : Place := (w.1, w.2 * τ)
 
 @[simp] theorem comp_fst (w : Place) (τ : Qbar ≃ₐ[ℚ] Qbar) : (w.comp τ).1 = w.1 := rfl
 
 @[simp] theorem abs_comp (w : Place) (τ : Qbar ≃ₐ[ℚ] Qbar) (a : Qbar) : (w.comp τ).abs a = w.abs (τ a) := rfl
-
-theorem measurePreserving_comp (τ : Qbar ≃ₐ[ℚ] Qbar) : MeasurePreserving fun w : Place => w.comp τ :=
-  let : MeasurableSpace (Option Nat.Primes) := ⊤
-  (MeasurePreserving.id (.count : Measure (Option Nat.Primes))).prod
-    (measurePreserving_mul_right (volume : Measure Theta.Embedding) (galois.symm τ))
 
 instance instSigmaFiniteVolume : SigmaFinite (volume : Measure Place) :=
   let : MeasurableSpace (Option Nat.Primes) := ⊤
@@ -131,8 +111,6 @@ theorem volume_orbit (w : Place) {H : Subgroup (Qbar ≃ₐ[ℚ] Qbar)} (hc : Is
     rintro _ ⟨a, ha, b, hb, rfl⟩
     exact H.div_mem ha hb
   exact key H hc ho w.2
-
-theorem measurable_abs (a : Qbar) : Measurable fun w : Place => w.abs a := Theta.measurable_abs a
 
 theorem integrable_log_abs (a : Qbar) : Integrable fun w : Place => Real.log (w.abs a) :=
   Theta.integrable_log_abs a

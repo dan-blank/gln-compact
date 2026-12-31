@@ -1,5 +1,4 @@
 import AnabelianGeometry.Foundations.PadicHodgeTheory.LocalFrobeniusModules.Multipliers
-import AnabelianGeometry.Foundations.PadicHodgeTheory.LocalFrobeniusModules.Convergence
 import AnabelianGeometry.Foundations.PadicHodgeTheory.LocalFrobeniusModules.HeightsAndLattices
 
 noncomputable section

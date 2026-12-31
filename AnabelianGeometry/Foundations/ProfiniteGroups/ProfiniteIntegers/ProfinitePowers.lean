@@ -10,14 +10,6 @@ namespace ProfiniteInteger
 
 def ofNat (k : ℕ) : ProfiniteInteger := ⟨fun n => (k : ZMod n), fun m n h => by simp⟩
 
-def zero : ProfiniteInteger := ofNat 0
-
-def one : ProfiniteInteger := ofNat 1
-
-def add (a b : ProfiniteInteger) : ProfiniteInteger := ⟨fun n => a.1 n + b.1 n, fun m n h => by
-  show ZMod.castHom h (ZMod m) (a.1 n + b.1 n) = _
-  rw [map_add, a.2 m n h, b.2 m n h]⟩
-
 def mul (a b : ProfiniteInteger) : ProfiniteInteger := ⟨fun n => a.1 n * b.1 n, fun m n h => by
   show ZMod.castHom h (ZMod m) (a.1 n * b.1 n) = _
   rw [map_mul, a.2 m n h, b.2 m n h]⟩

@@ -58,9 +58,6 @@ def GG {h m : ℕ} (n R : ℕ) (π : padicIntMvPowerSeries p h →ₗ[ℤ_[p]] (
   Submodule.span ℂ_[p] {y | ∃ x : Fin R → padicIntMvPowerSeries p h, (∀ r, x r ∈ OmegaIdeal p h n ^ a) ∧ y = complexPadicCoordinates p π x}
 def TT {I : Type} [Fintype I] (Θ : I → I → ℂ_[p]) : Module.End ℂ_[p] (I → ℂ_[p]) :=
   (Matrix.of Θ).mulVecLin
-def Two {N : Type} [AddCommGroup N] [Module ℂ_[p] N] (T : Module.End ℂ_[p] N)
-    (G : ℕ → Submodule ℂ_[p] N) : Prop :=
-  Submodule.span ℂ_[p] {e | T e ∈ G 2 ∨ T e - e ∈ G 2} ⊔ G 1 = ⊤
 def BinomialCharacterProperties : Prop := ∀ h : ℕ, (∀ a a' : Fin h → ℤ_[p], th p (a + a') = th p a * th p a') ∧
     th p (0 : Fin h → ℤ_[p]) = 1 ∧ (∀ i : Fin h, th p (Pi.single i 1) = 1 + X i) ∧
     ∀ (n : ℕ) (a : Fin h → ℤ_[p]), (∀ i, (p : ℤ_[p]) ^ n ∣ a i) → th p a - 1 ∈ OmegaIdeal p h n

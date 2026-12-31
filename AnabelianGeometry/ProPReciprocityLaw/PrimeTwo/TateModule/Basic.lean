@@ -62,9 +62,6 @@ theorem exists_inverse : ∃ δ, IsTateMatrix σ⁻¹ Ω' Ω δ ∧ δ * γ = 1 
 theorem isUnit_of_isTateMatrix : IsUnit γ :=
   (exists_inverse h h' k hγ).elim fun δ e => .of_mul_eq_one_right δ e.2
 
-theorem isTateMatrix_inv : IsTateMatrix σ⁻¹ Ω' Ω γ⁻¹ :=
-  (exists_inverse h h' k hγ).elim fun _ e => inv_eq_left_inv e.2 ▸ e.1
-
 theorem multiplier_of_isTateMatrix :
     γᵀ * riemannForm ℤ_[l] g * γ = (cyclotomicCharacter ℂ l σ : ℤ_[l]) • riemannForm ℤ_[l] g := by
   obtain ⟨u, hu⟩ := Profinite.exists_isMatrix h h' k

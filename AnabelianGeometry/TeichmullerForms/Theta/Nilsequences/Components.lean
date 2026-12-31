@@ -239,9 +239,6 @@ theorem IsNil.mem_of_tendsto (hG : IsNil p G) (ht : Tendsto (fun y => F y - G y)
   rw [← neg_zero]
   exact (hG.bounded.tendsto_map_sub hφ ht).neg.congr' (h.mono fun x hx => by simp [Metric.infDist_zero_of_mem hx])
 
-theorem IsNil.mem_of_eventually (hF : IsNil p F) {s : Set ℂ} (hs : IsClosed s)
-    (h : ∀ᶠ y in conull U, F y ∈ s) (y : U) : F y ∈ s := hF.mem_of_tendsto (by simp) hs h y
-
 theorem IsNil.eq_of_component (hF : IsNil p F) (hG : IsNil p G)
     (h : ∀ ω : Curvature p U, component ω F = component ω G) : F = G := by
   have hD := hF.sub hG
@@ -343,30 +340,11 @@ theorem IsAlmostNil.tendsto_add (hF : IsAlmostNil p F) (hG : IsAlmostNil p G) :
     Tendsto (fun y => F y + G y - (nilPart p F y + nilPart p G y)) (conull U) (𝓝 0) := by
   simpa [add_sub_add_comm] using hF.tendsto.add hG.tendsto
 
-theorem IsAlmostNil.tendsto_mul (hF : IsAlmostNil p F) (hG : IsAlmostNil p G) :
-    Tendsto (fun y => F y * G y - nilPart p F y * nilPart p G y) (conull U) (𝓝 0) := by
-  convert (hF.1.mul_tendsto hG.tendsto).add (hG.isNil.bounded.mul_tendsto hF.tendsto) using 2 <;> ring
-
 theorem IsAlmostNil.add (hF : IsAlmostNil p F) (hG : IsAlmostNil p G) : IsAlmostNil p fun y => F y + G y :=
   ⟨hF.1.add hG.1, _, hF.isNil.add hG.isNil, hF.tendsto_add hG⟩
 
-theorem IsAlmostNil.mul (hF : IsAlmostNil p F) (hG : IsAlmostNil p G) : IsAlmostNil p fun y => F y * G y :=
-  ⟨hF.1.mul hG.1, _, hF.isNil.mul hG.isNil, hF.tendsto_mul hG⟩
-
 theorem IsAlmostNil.map (hF : IsAlmostNil p F) {φ : ℂ → ℂ} (hφ : Continuous φ) : IsAlmostNil p fun y => φ (F y) :=
   ⟨hF.1.map hφ, _, hF.isNil.map hφ, hF.isNil.bounded.tendsto_map_sub hφ hF.tendsto⟩
-
-theorem nilPart_add (hF : IsAlmostNil p F) (hG : IsAlmostNil p G) :
-    nilPart p (fun y => F y + G y) = fun y => nilPart p F y + nilPart p G y :=
-  (hF.isNil.add hG.isNil).nilPart_eq (hF.tendsto_add hG)
-
-theorem nilPart_mul (hF : IsAlmostNil p F) (hG : IsAlmostNil p G) :
-    nilPart p (fun y => F y * G y) = fun y => nilPart p F y * nilPart p G y :=
-  (hF.isNil.mul hG.isNil).nilPart_eq (hF.tendsto_mul hG)
-
-theorem nilPart_map (hF : IsAlmostNil p F) {φ : ℂ → ℂ} (hφ : Continuous φ) :
-    nilPart p (fun y => φ (F y)) = fun y => φ (nilPart p F y) :=
-  (hF.isNil.map hφ).nilPart_eq (hF.isNil.bounded.tendsto_map_sub hφ hF.tendsto)
 
 theorem IsAlmostNil.nilPart_mem (hF : IsAlmostNil p F) {s : Set ℂ} (hs : IsClosed s)
     (h : ∀ᶠ y in conull U, F y ∈ s) (y : U) : nilPart p F y ∈ s := hF.isNil.mem_of_tendsto hF.tendsto hs h y

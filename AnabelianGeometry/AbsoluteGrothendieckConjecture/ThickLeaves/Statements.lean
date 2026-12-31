@@ -16,7 +16,6 @@ def ThickLeavesTheorem : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F
     [CompactSpace F] [T2Space F] [TotallyDisconnectedSpace F] (ρ : H0 →* MulAut F)
     (g : ℕ) (a b : Fin g → (⊤ : Subgroup F)), GalHypS p H0 F ρ → SurfSys p ⊤ g a b → InertiaProjectiveLifting.ActsOnFormByCyclotomicChar p ρ a b →
     ∀ s : ℤ → ℕ, SenWeightsSurfaceGroups.Unif p ρ s → AugmentationJetsHodgeTate p ρ → NoNeg p ρ
-def NoNegativeWeightWithLift : Prop := ∀ X : Ctx p, NoNeg p X.ρ
 def ThickLeafModulesExist : Prop := ∀ X : Ctx p, (∀ V : Subgroup X.F, IsOpen (V : Set X.F) → ∃ M : Mod X, M.V = V) ∧
     ∀ M : Mod X, M.f = M.V.index ∧ M.n = (2 * X.g - 2) * M.V.index ∧
       (∀ (w : ℤ) (c : Fin M.h → ℂ_[p]), WtF p M.act w c ↔ (fun v : M.V => form c (M.ab v)) ∈ HomsOfWeight₂ p X.ρ M.V w) ∧
@@ -116,9 +115,6 @@ def SimpleObjectsUpToTwist : Prop := ∀ (M : Dat p) (g : ℕ) (G : GaussField�
       ν Set.univ = cnt ∧
       (∀ S S', Closed p (L.β 0) μ ed S → Closed p (L.β 0) μ ed S' → Disjoint S S' → ν (S ∪ S') = ν S + ν S') ∧
       ∀ S, (∀ x ∈ S, (M.ln G c).mul μ x = 0) → ν S = 0
-
-def HolonomyAssembly : Prop := ThickLeafModulesExist p → EigenbasisWeightCount p → TwistedConjugationAction p → SeparatedSubgroupShrinking p → ThickLeafTheorem p → ClassesStatement p → BaseChangeStatement p →
-    ThickLeafPointLemma p → SimpleObjectsUpToTwist p → NoNegativeWeightWithLift p
 
 end
 end AbsoluteGrothendieck.T0

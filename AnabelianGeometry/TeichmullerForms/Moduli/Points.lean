@@ -17,9 +17,6 @@ theorem exists_liesOver (z : Point 𝒳.F) (_hg : 2 ≤ g) : ∃ w, 𝒳.LiesOve
   obtain ⟨w, rfl⟩ := Point.comap_surjective 𝒳.val z
   exact ⟨w, fun _ => .rfl⟩
 
-variable (w) in
-theorem exists_liesUnder : ∃ z, 𝒳.LiesOver w z := ⟨w.comap 𝒳.val, fun _ => .rfl⟩
-
 private theorem eq_comap_val (h : 𝒳.LiesOver w z) : z = w.comap 𝒳.val := Point.ext (SetLike.ext h)
 
 theorem LiesOver.value (h : 𝒳.LiesOver w z) (f : 𝒳.F) : w (𝒳.val f) = z f := by
@@ -108,15 +105,6 @@ theorem IsCompactLevel.isomorphic_iff (hZ : 𝒳.IsCompactLevel N Z t) (h : 𝒳
   have ht := hZ.isLinearSystem.mono (hle N')
   exact (Point.sameCentre_iff_stalk_subset ht).1 ((H N').1 (hX _))
     (Point.mem_stalk_of_mem ht hf (𝒳.moduliField_antitone (hN N') (hf' (Finset.mem_singleton_self f))))
-
-omit [Fact p.Prime] in
-theorem IsCompactLevel.exists_induces_iff {N'} (hZ : 𝒳.IsCompactLevel N Z t) (hN : N' ≤ N)
-    (hZ' : Z ≤ 𝒳.levelField N') (h : 𝒳.LiesOver w z) (h' : 𝒳.LiesOver w' z') (r : 𝒳.Specialization w X)
-    (r' : 𝒳.Specialization w' Y) : (∃ e α, X.Induces Y e α (.refl Qbar) ∧ ∀ γ, γ⁻¹ * α γ ∈ N') ↔
-      Point.SameCentre (𝒳.levelField N') t z z' := by
-  refine .trans ?_ ((ProCurve.mapsTo_iff (σ := .refl Qbar) hP).symm.trans (hZ.mapsTo_iff hg hN hZ' h h' r r'))
-  simp only [MarkedCurve.toProCurve_induces, ← exists_and_right]
-  exact exists_comm
 
 variable (𝒳) in
 theorem exists_finset_equivalent (hZ : 𝒳.IsCompactLevel N Z t) : ∃ S : Finset 𝒳.F, (S : Set 𝒳.F) ⊆ Z ∧

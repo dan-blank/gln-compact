@@ -23,13 +23,4 @@ theorem Galois.exists_trace_eq_of_constituent {A : AbelianCuspForms.AbelianVarie
   simp only [← mulVec_mulVec, LinearMap.toMatrix'_mulVec]
   exact (LinearMap.congr_fun hπ _).symm.trans (congrArg π (hσ σ fun _ => x))
 
-theorem IsAbelian.isTateCoefficient {ρ : GaloisGroup K →ₜ* GL (Fin N) ℚ_[ℓ]} (h : IsAbelian ρ) :
-    IsTateCoefficient ρ := by
-  obtain ⟨r, P, n, d, s, hs, hρ⟩ := h
-  choose T B hB using fun i => Galois.exists_trace_eq_of_constituent (hs i)
-  refine ⟨r, _, T, B, fun σ => ?_⟩
-  simp only [← hB]
-  simp only [trace_eq_neg_charpoly_nextCoeff, hρ, Finset.sum_neg_distrib]
-  rw [Monic.nextCoeff_prod _ _ fun i _ => charpoly_monic _]
-
 end MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw

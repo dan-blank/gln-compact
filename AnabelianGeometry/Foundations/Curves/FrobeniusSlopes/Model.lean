@@ -1,4 +1,4 @@
-import AnabelianGeometry.Foundations.Curves.FrobeniusSlopes.FunctionsWithPoles
+import AnabelianGeometry.Foundations.Curves.FrobeniusSlopes.OrderBound
 
 noncomputable section
 open scoped Classical

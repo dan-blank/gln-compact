@@ -29,13 +29,6 @@ def KCurve.IsSecondChartPoint (C : KCurve Om F f) (g : ℕ) (V : B.HPlace Om F) 
   V.1.valuation (C.x⁻¹ - algebraMap Om F u) < 1 ∧
     V.1.valuation (C.y / C.x ^ (g + 1) - algebraMap Om F w) < 1
 
-open Classical in
-def KCurve.ptDiv (C : KCurve Om F f) (a b : Om) : B.HDiv Om F :=
-  if h : ∃ V, C.IsFirstChartPoint V a b then Finsupp.single h.choose 1 else 0
-
-def KCurve.kap (C : KCurve Om F f) (c : Om × Om) : B.Pic Om F :=
-  QuotientAddGroup.mk (C.ptDiv c.1 c.2 - C.ptDiv c.1 (-c.2))
-
 def KCurve.Lifts (C : KCurve Om F f) (σ : Om ≃+* Om) (s : F ≃+* F) : Prop :=
   (∀ c : Om, s (algebraMap Om F c) = algebraMap Om F (σ c)) ∧ s C.x = C.x ∧ s C.y = C.y
 

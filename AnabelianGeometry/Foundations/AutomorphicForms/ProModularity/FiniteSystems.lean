@@ -105,9 +105,6 @@ def HasAssociatedEigensystem (j : Qb →+* PadicAlgCl l) (W W' : Subgroup (HE.GK
     LatticeNeighbourCongruence.HasGamma0LevelOnLatticePairs (fun 𝔫 => ((x 𝔫 : Qb) : ℂ)) M ∧ LatticeNeighbourCongruence.HeckeNeighbourSumRelation (fun 𝔫 => ((x 𝔫 : Qb) : ℂ)) M
 end
 
-def PI : Prop := ∀ (W : Subgroup (HE.GK ℚ)) (S : Set (ValuationSubring ℚ)) (r : W →* GL (Fin 2) (PadicAlgCl 2)),
-  IsEisensteinTraceRep 2 W S r → ∃ (W' : Subgroup (HE.GK ℚ)) (_ : NumberField (Fx W')), RealQuadraticChain W W' ∧ IsProModularOver 2 W W' r
-
 end PadicProModularity
 end G
 end PadicSections

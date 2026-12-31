@@ -86,8 +86,6 @@ def N7 : Prop := AW fun p _ _ T v D ζ O => ∀ W s, IsUnbranchedDiscParameter�
   MovesLocalPointTo T W σ z (z ∘ T.af κ) → MovesLocalPointTo T W σ z' (z' ∘ T.af κ') → (p : ℤ_[p]) ^ k ∣ (l κ').toAdd - (l κ).toAdd ∧ (IsLocalSimpleZero T v D ζ W s l z → (p : ℤ_[p]) ^ (2 * k) ∣ (l κ').toAdd - (l κ).toAdd)
 def LocalDiscAuxiliaryLemma : Prop := AW fun p _ _ T v D ζ O => ∀ N B (𝓛 : Subgroup (O →* Multiplicative ℤ_[p])), ∀ l ∈ 𝓛, (HasLocalZeroOrbit T v D ζ l N B fun a b => ∃ e ∈ 𝓛, Continuous e ∧ e a ≠ e b) → ∃ l₀ ∈ 𝓛, ∃ k : ℕ, Continuous l₀ ∧
   ∀ e : O →* Multiplicative ℤ_[p], Continuous e → (∀ y, (p : ℤ_[p]) ^ k ∣ (e y).toAdd - (l₀ y).toAdd) → HasLocalZeroOrbit T v D ζ e N B fun a b => e a ≠ e b
-def LocalTailsAtZeros : Prop := AW fun p _ Y T v D ζ O => ∀ N (B : IntermediateField (Qb p) T.KK) (l : O →* Multiplicative ℤ_[p]), B ≤ fx _ T.af O → (HasLocalZeroOrbit T v D ζ l N B fun a b => l a ≠ l b) → ∀ᶠ m in atTop, ∀ y, Km T ζ l m y →
-  ∃ (d : O) (k : ℕ), IsPrimitiveRoot (ζ m ^ (l d).toAdd.appr m) (p ^ (k + 1)) ∧ HasConjugateTails N (B⟮y⟯.restrictScalars (Qb p)) (T.af d) k (Y.nn O)
 open Polynomial
 section
 variable {p : ℕ} [Fact p.Prime] {Y : Su p} (T : LocalGaloisTower (Qb p) Y.Q) (v : AbsoluteValue T.KK ℝ) (D : Derivation (Qb p) T.KK T.KK) (ζ ϱ : ℕ → Qb p) (τ : Y.Q →* Multiplicative ℤ_[p]) (W : ResidueDisc₂ T.KK)
@@ -143,6 +141,4 @@ def LocalSheetsToOrbit : Prop := ForAllCyclicTowers fun p _ Y T v D ζ ϱ τ _ m
         ∀ z z' κ κ', a j z w → a j z' w' → PointRelationCondition T v τ (W j) (r j) b σ z κ → PointRelationCondition T v τ (W j) (r j) b σ z' κ' → ε κ ≠ ε κ') ∧ ∀ k ≠ j, ∀ y ∈ R k, (∀ σ, ρ σ w = w ↔ ρ σ y = y) → ∃ E ∈ 𝓔, ∃ σ₀ σ : Z,
         (∀ c ∈ R j ∪ R k, ρ σ c = c) ∧ ∀ (z : Fin 4 → _) (κ : Fin 4 → _), (∀ i, a (![j, j, k, k] i) (z i) (![ρ σ₀ w, w, ρ σ₀ y, y] i) ∧ PointRelationCondition T v τ (W (![j, j, k, k] i)) (r (![j, j, k, k] i)) b σ (z i) (κ i)) →
           ¬ (p : ℤ_[p]) ∣ E (κ 0) - E (κ 1) - E (κ 2) + E (κ 3)) → HasLocalZeroOrbit T v D ζ l N B fun c d => ∃ E ∈ 𝓖, LocalSubgroupMapCondition (H.toSubgroup ⊓ CyclicTowerLevel₂ τ b) E ∧ E c ≠ E d
-def OfL : Prop := (AllLocalLayersSmooth → LocalKummerFormExists) ∧ (LocalDiscPointsLemma → LocalSheetsOfOneRadius ∧ (LocalSheetsOfOneRadius → LocalPoleRemovalLemma)) ∧ (LocalDiscPointsLemma → LocalSheetsOfOneRadius → LocalPoleRemovalLemma → LocalKummerRootsExist → LocalDiscEquivariance) ∧ (LocalDiscPointsLemma → LocalSheetsOfOneRadius → LocalPoleRemovalLemma → LocalKummerRootsExist → LocalZerosMoveWithClass ∧ (LocalDiscEquivariance → N7 ∧ LocalTailsAtZeros ∧ (LocalZerosMoveWithClass → N7 → LocalDiscAuxiliaryLemma))) ∧
-  (AllLocalLayersSmooth → LocalKummerFormExists → LocalDiscPointsLemma → LocalSheetsOfOneRadius → LocalPoleRemovalLemma → LocalKummerRootsExist → LocalDiscEquivariance → C2 ∧ C3 ∧ (C2 → C3 → LocalDiscAuxiliaryStatement ∧ C7 ∧ CharacterReadAtRoot₂ ∧ LocalSheetsToOrbit))
 end ProPGrothendieck.CurveTowers.T.L

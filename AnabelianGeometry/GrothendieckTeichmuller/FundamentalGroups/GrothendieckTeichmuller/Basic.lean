@@ -141,10 +141,6 @@ structure Sys (m : ProfiniteInt₃) (B : Fam) : Prop where
 def IsFamilyThenPath (B : Fam) {I : Type} (a a' : M I) (e : G (M I) → G (M I)) : Prop :=
   ∃ c ∈ P a a', ∀ g ∈ ProfiniteFundamentalGroup a, e g = c * B I g * c⁻¹
 
-def Kept (E : Fam) {X X' κ : Type} [TopologicalSpace X] [TopologicalSpace X'] {T : κ → Type}
-    (g : ∀ k, C(X, M (T k))) (g' : ∀ k, C(X', M (T k))) (x y : X) (x' y' : X') : Prop :=
-  ∀ p ∈ P x y, ∃ p' ∈ P x' y', ∀ k, E (T k) (profinitePathMap (g k) p) = profinitePathMap (g' k) p'
-
 section
 variable {K : Type} [Field K] (ι σ : K →+* ℂ) (E : Fam)
 

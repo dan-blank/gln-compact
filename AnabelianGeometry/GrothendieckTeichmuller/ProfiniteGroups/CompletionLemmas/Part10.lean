@@ -174,7 +174,6 @@ structure All : Prop where
   cu : CuspGroups₅
   as : OpenFibreSubgroupTrivialCentraliser
   moduliFrame : ModuliFrameFact
-def Top : Prop := ConfigurationFact → ContinuousNormalForm → Up → BraidRelationsLastPoint → All
 def Out : Prop := All → FibreSequence → TeichmullerAuxProperty ∧ FibreGroupCentraliserTrivial ∧ TwistPowerCentraliser
 end ModuliFrameLemmas
 end PadicSections.GrothendieckTeichmullerTheory

@@ -11,8 +11,6 @@ variable {F : Type} [Field F] {w : ValuationSubring F}
 
 @[simp] theorem ord_zero : ord w 0 = 0 := by unfold ord; split_ifs <;> simp
 
-@[simp] theorem ord_one : ord w 1 = 0 := by unfold ord; split_ifs <;> simp
-
 theorem ord_mul {x y : F} (hx : x ≠ 0) (hy : y ≠ 0) : ord w (x * y) = ord w x + ord w y := by
   unfold ord; split_ifs
   · rw [map_mul, WithZero.log_mul (by simpa using hx) (by simpa using hy)]; ring
@@ -88,10 +86,6 @@ theorem ord_add_eq_left {x y : F} (hx : x ≠ 0) (hy : y = 0 ∨ ord w x < ord w
 
 theorem ord_eq_zero_iff {x : F} : ord w x = 0 ↔ x ∈ w ∧ x⁻¹ ∈ w := by
   rw [mem_iff_ord hw, mem_iff_ord hw, ord_inv]; omega
-
-theorem le_ord_sum {ι : Type*} (s : Finset ι) {f : ι → F} {n : ℤ} (h : ∀ i ∈ s, f i = 0 ∨ n ≤ ord w (f i)) :
-    ∑ i ∈ s, f i = 0 ∨ n ≤ ord w (∑ i ∈ s, f i) :=
-  Finset.sum_induction f (fun x => x = 0 ∨ n ≤ ord w x) (fun _ _ => le_ord_add hw) (.inl rfl) h
 
 theorem ord_map {L : Type} [Field L] (i : F →+* L) {w' : ValuationSubring L} (hw' : IsDiscreteValuationRing w')
     (h : ∀ x, i x ∈ w' ↔ x ∈ w) : ∃ e : ℕ, 0 < e ∧ ∀ f, ord w' (i f) = e * ord w f := by

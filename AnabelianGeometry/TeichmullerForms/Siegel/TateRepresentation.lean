@@ -55,28 +55,4 @@ theorem IsThetaNull.eq_one_of_act (h : IsThetaNull ψ ϑ) (h0 : ϑ ≠ 0) {ρ : 
     (hρ : ∀ i j, (p : ℤ_[p]) ^ 2 ∣ (ρ - 1) i j) {c : ℂ} (hc : ∀ y, ϑ (act ρ y) = c * ϑ y) : ρ = 1 :=
   eq_of_act h h0 (.refl 1) (fun i j => by simpa using hρ i j) (c := c) fun y => (hc y).trans (by simp [act_identity])
 
-variable (p n) in
-theorem tateRepresentation : TateRepresentation p n := by
-  intro ι ψ ϑ h
-  by_cases h0 : ϑ = 0
-  · exact ⟨fun _ => 1, tendsto_const_nhds, by simp [h0]⟩
-  have key (N : ℕ) : ∀ᶠ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ in 𝓝 1,
-      ∃ ρ, Congr (p ^ N) ρ 1 ∧ ∀ y, σ (ϑ y) = ϑ (act ρ y) := by
-    obtain ⟨S, hS, k⟩ := h.exists_finset_similitude N
-    obtain ⟨τ, w, H⟩ := h
-    have (z) (hz : z ∈ S) : ∃ x, ι x = z := by
-      obtain ⟨y, rfl⟩ | ⟨t, rfl⟩ := hS hz
-      exacts [⟨_, rfl⟩, (isAlgebraic_iff_mem_range ι).1 (isAlgebraic_character H t)]
-    choose! x hx using this
-    filter_upwards [S.eventually_all.2 fun z _ => eventually_fixed (x z)] with σ hσ
-    obtain ⟨α, hα⟩ := exists_extension ι σ
-    obtain ⟨-, ρ, -, h₁, -, h₂⟩ := k α fun z hz => by rw [← hx z hz, hα, hσ z hz]
-    exact ⟨ρ, fun i j => by simpa using h₁ i j, fun y => ι.injective ((hα _).symm.trans (h₂ y))⟩
-  obtain ⟨ρ, hρ⟩ := (key 2).choice
-  refine ⟨ρ, (hasBasis_congr 1).tendsto_right_iff.2 fun N _ => ?_, hρ.mono fun _ => And.right⟩
-  filter_upwards [hρ, key (N + 2)] with σ hσ ⟨ρ', h₁, h₂⟩
-  obtain rfl : ρ' = ρ σ := eq_of_act h (by simpa [funext_iff] using h0) hσ.1
-    (h₁.of_dvd (pow_dvd_pow p (by omega))) (c := 1) fun y => by simp [← h₂, hσ.2]
-  exact h₁.of_dvd (pow_dvd_pow p (by omega))
-
 end MainClauses.AnabelianReciprocity.Forms.Siegel

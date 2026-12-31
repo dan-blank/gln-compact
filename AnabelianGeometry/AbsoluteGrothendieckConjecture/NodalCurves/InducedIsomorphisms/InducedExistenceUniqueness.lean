@@ -16,18 +16,6 @@ variable {Γ : Subgroup (padicAbsGaloisGroup p)} {E : Type} [Group E] [Topologic
 
 theorem as_tau_val (I : CuspidalGraphOfGroups.Iso G G') (v : Fin (G.r + 1)) (b : FlagAtVertex G v) : (as_tau I v b).1 = I.τ b.1 := rfl
 
-theorem as_nu (hS : Stab_Cut p) (hp : p ≠ 2) (hH' : Hyp p π' α' β' x') (hG' : G'.Good p x' g')
-    (hN' : Nodes π' x' G'.c) (Θ : E ≃* E') {v : Fin (G.r + 1)} {w w1 : Fin (G'.r + 1)} {f f1 : π'.ker}
-    (h0 : ∀ γ : E, γ ∈ VertexStabiliser₂ G v ↔ (f : E')⁻¹ * Θ γ * f ∈ VertexStabiliser₂ G' w)
-    (h1 : ∀ γ : E, γ ∈ VertexStabiliser₂ G v ↔ (f1 : E')⁻¹ * Θ γ * f1 ∈ VertexStabiliser₂ G' w1) : w1 = w ∧ f1⁻¹ * f ∈ G'.D w := by
-  refine (hS hp Γ E' π' g' n α' β' x' k' G' hH' hG' hN').1.1 w1 w _ fun d hd => as_kerEv hS hp hH' hG' hN' ?_
-  have h2 := (h0 (Θ.symm (f1 * d * (f1 : E')⁻¹))).1 ((h1 _).2 (by
-    rw [MulEquiv.apply_symm_apply, show (f1 : E')⁻¹ * (f1 * d * (f1 : E')⁻¹) * f1 = d by group]
-    exact (inc G' w1 ⟨d, hd⟩).2))
-  rw [MulEquiv.apply_symm_apply] at h2
-  simp only [Subgroup.coe_mul, Subgroup.coe_inv]
-  rwa [show ((f1 : E')⁻¹ * f)⁻¹ * d * ((f1 : E')⁻¹ * f) = (f : E')⁻¹ * (f1 * d * (f1 : E')⁻¹) * f by group]
-
 theorem vertex_fieldIso_unique (hC' : HasCurveVertexStabilisers C' ε h') {v : Fin (G.r + 1)} {w : Fin (G'.r + 1)} {ψ ψ1 : (C v).M ≃+* (C' w).M}
     {T T1 : Fx (C v).π ≃+* Fx (C' w).π} {Θ : E ≃* E'} {Θ0 : VertexStabiliser₂ G v ≃* VertexStabiliser₂ G' w} {f f1 : π'.ker}
     (hf : f1⁻¹ * f ∈ G'.D w) (e0 : ∀ γ : VertexStabiliser₂ G v, (Θ0 γ : E') = (f : E')⁻¹ * Θ γ * f)

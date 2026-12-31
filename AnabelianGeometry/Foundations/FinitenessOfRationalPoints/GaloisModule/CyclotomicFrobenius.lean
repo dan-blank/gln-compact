@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.ArithmeticStage.VariableConclusion
+import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.MainTheorem.FunctionFieldStatement
+import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.LimitSections.UnramifiedLimit
 
 open Polynomial
 

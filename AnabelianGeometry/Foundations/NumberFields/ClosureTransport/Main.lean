@@ -2,8 +2,6 @@ import Mathlib
 import ForMathlib.Compatibility.MemLp
 import AnabelianGeometry.Foundations.Statements.CanonicalModel.Basic
 import AnabelianGeometry.Foundations.Statements.CanonicalModel.GaussRingDivisors
-import AnabelianGeometry.Foundations.Algebra.PowerSeriesCharts.FractionFieldCoefficients
-import AnabelianGeometry.Foundations.AutomorphicForms.ModularFunctions.ThetaSeries
 import AnabelianGeometry.Foundations.ClassFieldTheory.PrimeExponent.SplitPlaces
 noncomputable section
 open Classical

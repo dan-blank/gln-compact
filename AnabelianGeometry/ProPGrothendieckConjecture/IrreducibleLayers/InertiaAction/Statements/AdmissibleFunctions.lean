@@ -17,12 +17,7 @@ def IsStableFunctionSpace₂ (S : Submodule ℚ_[p] (X.F → ℚ_[p])) : Prop :=
 def HasCoordinatesInSpan (S : Submodule ℚ_[p] (X.F → ℚ_[p])) (c : X.F → W) : Prop := ∀ l : Dual ℂ_[p] W, (O : Set X.F).indicator (l ∘ c) ∈ Submodule.span ℂ_[p] ((algebraMap _ _ ∘ ·) '' (S : Set (X.F → ℚ_[p])))
 def IsAdmissibleFunction (c : X.F → W) : Prop := Module.Finite ℂ_[p] W ∧ ∃ S, IsStableFunctionSpace₂ O S ∧ HasCoordinatesInSpan O S c
 def Tr (c c' : X.F → W) : Prop := ∀ l : Dual ℂ_[p] W, ∀ y ∈ O, l (c' y) = FunctionalOperator ζ (l ∘ c) y
-def IsAdmissibleRepresentation₂ (ρ : X.F → A) : Prop := IsAdmissibleFunction O ρ ∧ ρ 1 = 1 ∧ ∀ x ∈ O, ∀ y ∈ O, ρ (x * y) = ρ x * ρ y
 variable (ρ : X.F → End ℂ_[p] W)
-def IsAdmissibleCocycle (c : X.F → W) : Prop := IsAdmissibleFunction O c ∧ ∀ x ∈ O, ∀ y ∈ O, c (x * y) = c x + ρ x (c y)
-def Bd (c : X.F → W) : Prop := ∃ w, ∀ y ∈ O, c y = ρ y w - w
-def IsSemisimpleConjugatingPair (z : (End ℂ_[p] W)ˣ) : Prop := IsAdmissibleRepresentation₂ O ρ ∧ z.1.IsSemisimple ∧ Tr ζ O ρ fun y => z * ρ y * z.inv
-def IsInnerPart (z : (End ℂ_[p] W)ˣ) : Prop := IsSemisimpleConjugatingPair ζ O ρ z ∧ ∀ O' ≤ O, ∀ c c', IsAdmissibleCocycle O' ρ c → Tr ζ O' c c' → Bd O' ρ fun y => z.inv (c' y) - c y
 end
 def ForallProfiniteGroup (T : ∀ (p : ℕ) [Fact p.Prime] (Γ : Type) [Group Γ] [TopologicalSpace Γ], Prop) : Prop := ∀ (p : ℕ) [Fact p.Prime] (Γ : Type) [Group Γ] [TopologicalSpace Γ] [Pf Γ], T p Γ
 def K1 : Prop := ForallProfiniteGroup fun p _ Γ _ _ => (1 ∈ MatrixCoefficientGerms p Γ ∧ ∀ f ∈ MatrixCoefficientGerms p Γ, (f ·⁻¹) ∈ MatrixCoefficientGerms p Γ ∧ (∀ h, h =ᶠ[𝓝 1] f → h ∈ MatrixCoefficientGerms p Γ) ∧ ∀ h ∈ MatrixCoefficientGerms p Γ, f * h ∈ MatrixCoefficientGerms p Γ) ∧
@@ -42,7 +37,4 @@ def K4 : Prop := ForallFunctionalAndModule fun p _ _ _ X ζ O W _ _ => ∀ c : X
   (∃ P : Polynomial ℂ_[p], P.Separable ∧ P.eval 0 ≠ 0 ∧ ∀ l : Dual ℂ_[p] W, ∀ y ∈ O, Polynomial.aeval (FunctionalOperator ζ) P (l ∘ c) y = 0) ∧
   ∀ (W' W'' : Type) [AddCommGroup W'] [Module ℂ_[p] W'] [AddCommGroup W''] [Module ℂ_[p] W''] (b : W →ₗ[ℂ_[p]] W' →ₗ[ℂ_[p]] W'') (d : X.F → W') c' d' (l : Dual ℂ_[p] W''), IsAdmissibleFunction O d → Tr ζ O c c' → Tr ζ O d d' →
     ∀ x ∈ O, ∀ y ∈ O, (ζ fun e => l (b (c (KernelConj X.M e x)) (d (KernelConj X.M e y)))) = l (b (c' x) (d' y))
-def CocyclesFromValues₂ : Prop := ForallOpenSubgroupOddPrime fun p _ g n X O => ∃ (x : Fin (O.toSubgroup.index * (2 * g + n - 2) + 2) → O) (d : Fin (O.toSubgroup.index * (2 * g + n - 2) + 2) → O →₀ ℤ), ∀ (W : Type) [AddCommGroup W] [Module ℂ_[p] W] (ρ : X.F → End ℂ_[p] W) δ, IsAdmissibleRepresentation₂ O ρ →
-  (δ = fun i => (d i).sum fun y r => r • ρ y) → (∀ w : _ → W, ∑ i, δ i (w i) = 0 ↔ ∃ c, IsAdmissibleCocycle O ρ c ∧ ∀ i, c (x i) = w i) ∧ (∀ l : Dual ℂ_[p] W, (∀ i, l ∘ₗ δ i = 0) → ∀ y ∈ O, l ∘ₗ ρ y = l) ∧
-    ∀ c, IsAdmissibleCocycle O ρ c → (∀ i, c (x i) = 0) → ∀ y ∈ O, c y = 0
 end ProPGrothendieck.IR.J2

@@ -153,15 +153,6 @@ theorem D_comm (i j : Fin d) (f : F) : C.D i (C.D j f) = C.D j (C.D i f) :=
     rw [Derivation.commutator_apply, C.D_x, C.D_x]
     split_ifs <;> simp) f)
 
-theorem map_D (σ : F ≃+* F) (hσ : ∀ i, σ (C.x i) = C.x i) (i : Fin d) (f : F) :
-    σ (C.D i f) = C.D i (σ f) := by
-  let E : Derivation Qbar F F := Derivation.mk'
-    { toFun := fun f => σ.symm (C.D i (σ f))
-      map_add' := by simp
-      map_smul' := fun c f => σ.injective (by simp [Algebra.smul_def, apply_algebraMap σ]) } (by simp)
-  rw [C.derivation_ext (E' := E) fun j => by simp [E, hσ, C.D_x]]
-  simp [E]
-
 @[simp] theorem jacobian_x : C.jacobian C.x = 1 := by
   simp only [jacobian, C.D_x]
   exact Matrix.det_one

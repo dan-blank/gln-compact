@@ -10,9 +10,6 @@ open Polynomial
 
 def PointRingHom {A : Type} [CommRing A] [Algebra ℂ A] (φ : Pts A) : A →+* ℂ := (Pts.hom φ).toRingHom
 
-theorem pointRingHom_apply {A : Type} [CommRing A] [Algebra ℂ A] (φ : Pts A) (a : A) :
-    PointRingHom φ a = φ.hom a := rfl
-
 theorem pointRingHom_cont {A : Type} [CommRing A] [Algebra ℂ A] (a : A) :
     Continuous fun φ : Pts A => PointRingHom φ a :=
   Pts.continuous_eval a
@@ -22,9 +19,6 @@ theorem isInducing_pts_hom {B : Type} [CommRing B] [Algebra ℂ B] :
 
 variable {A B : Type} [CommRing A] [Algebra ℂ A] [CommRing B] [Algebra A B] [Algebra ℂ B]
   [IsScalarTower ℂ A B]
-
-theorem pts_res_hom_apply (ψ : Pts B) (a : A) :
-    (Pts.res ψ : Pts A).hom a = ψ.hom (algebraMap A B a) := rfl
 
 theorem exists_local_inverse_pts_res [Algebra.Etale A B] (ψ0 : Pts B) :
     ∃ W : Set (Pts B), IsOpen W ∧ ψ0 ∈ W ∧ ∃ U : Set (Pts A), IsOpen U ∧ ∃ σ : Pts A → Pts B,

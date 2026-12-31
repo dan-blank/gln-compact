@@ -58,12 +58,6 @@ theorem isHalfFamily_half {C : Set (Matrix n n ℂ)} (hC : IsCompact C) (hH : C 
   rw [hg, hQ.onGraph_theta hc (Series.inv_mem_awayInt rfl) (kronecker_one_mem _ (hH hτ)), mul_assoc]
   rfl
 
-theorem isHalfTheta_half (h : IsThetaNull ψ ϑ) : IsHalfTheta (weilUnit p) (half ϑ) := by
-  obtain ⟨τ, hτ, u, κ, hu, rfl⟩ := exists_eq_theta_act h
-  obtain ⟨C, hC, -, B, h⟩ := isHalfFamily_half (p := p) isCompact_singleton (Set.singleton_subset_iff.2 hτ) ‖κ‖
-  obtain ⟨τ', hτ', ι, κ', hι, -, h⟩ := h _ ⟨τ, rfl, u, κ, hu, le_rfl, rfl⟩
-  exact ⟨τ', hC hτ', ι, κ', hι, h⟩
-
 theorem exists_isProductMass_half (h : IsThetaNull ψ ϑ) (ι : Type) [Fintype ι] :
     ∃ μ, IsProductMass (ι := ι) (weilUnit p) (factor p n) (half ϑ) μ := by
   obtain ⟨τ, hτ, u, κ, hu, rfl⟩ := exists_eq_theta_act h
@@ -129,12 +123,6 @@ theorem span_half [IsAlgClosed k] (x : R →+* ℂ) (hx : Function.Injective x) 
     (fun y => ⟨_, Submodule.subset_span ⟨y, rfl⟩, map_half x θ y⟩) y z
   obtain rfl : a = power (Fin 4) θ y * power (Fin 4) θ z := hx (by simpa [power] using e)
   exact ha
-
-theorem half_ne_zero (h : IsThetaNull ψ ϑ) (h0 : ϑ ≠ 0) : half ϑ ≠ 0 := by
-  refine mt (fun hz => funext fun y => ?_) h0
-  have := Submodule.pow_mem_pow _ (Submodule.subset_span (R := ℂ) (Set.mem_range_self (f := ϑ) y)) 8
-  rw [← span_half (θ := ϑ) (.id ℂ) (fun _ _ => id) h, hz] at this
-  simpa using this
 
 section stretches
 variable {ι : Type} [Fintype ι] [DecidableEq ι]

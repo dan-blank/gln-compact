@@ -3,7 +3,6 @@ import AnabelianGeometry.Foundations.ClassFieldTheory.PrimeExponent.RealCyclicCh
 import AnabelianGeometry.Foundations.AutomorphicForms.ModularFunctions.PoissonSummation
 import AnabelianGeometry.Foundations.FundamentalGroups.SectionDatum.OrbitSums
 import AnabelianGeometry.Foundations.Statements.ArtinSchreierPicard.Part01
-import AnabelianGeometry.Foundations.PadicHodgeTheory.HodgeTate.CharacterOnNorm
 noncomputable section
 open Classical Matrix Filter NumberField
 namespace PadicSections.G.HilbertFormsHodgeTate

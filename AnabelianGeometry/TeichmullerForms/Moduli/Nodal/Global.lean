@@ -32,8 +32,6 @@ theorem isUnit_card : IsUnit (Fintype.card G : A) := by
 theorem map_mean_eq (l : M →ₗ[A] M') {f : M} {a : M'} (h : ∀ γ : G, l (γ • f) = a) : l (mean A G f) = a := by
   simp [mean_apply, h, ← Nat.cast_smul_eq_nsmul A, smul_smul, Ring.inverse_mul_cancel _ (isUnit_card A G)]
 
-theorem mean_eq_self {f : M} (h : ∀ γ : G, γ • f = f) : mean A G f = f := map_mean_eq .id h
-
 theorem sub_map_mean_mem (l : M →ₗ[A] M') {N : Submodule A M'} {f : M} {a : M'} (h : ∀ γ : G, a - l (γ • f) ∈ N) :
     a - l (mean A G f) ∈ N :=
   (Submodule.Quotient.eq N).1 (map_mean_eq (N.mkQ ∘ₗ l) fun γ => ((Submodule.Quotient.eq N).2 (h γ)).symm).symm
@@ -77,13 +75,6 @@ theorem exists_approximation (s : Finset (Point k E)) (a : Point k E → E) (m :
     Place.exists_approximation (c.part s) (fun v => c.restrict (a ⟨c, v⟩)) fun v => m ⟨c, v⟩
   obtain ⟨f, hf⟩ := exists_restrict_eq b
   exact ⟨f, fun P hP => by simpa [valuation_apply, hf] using hb P.1 P.2 (by simpa)⟩
-
-theorem exists_unit_restrict (k : Type) [Field k] [Algebra k E] [IsFunctionRing k E] (f : E) :
-    ∃ u : Eˣ, ∀ c : Component k E, c.restrict f ≠ 0 → c.restrict u = c.restrict f := by
-  classical
-  obtain ⟨u, hu⟩ := exists_restrict_eq fun c : Component k E => if c.restrict f = 0 then 1 else c.restrict f
-  lift u to Eˣ using (Component.isUnit_iff k).2 fun c => by rw [hu]; split_ifs <;> simp [*]
-  exact ⟨u, fun c hc => by simp [hu, hc]⟩
 
 variable (k) in
 theorem exists_inverse (f : E) : ∃ u : E, ∀ (P : Point k E) l, P.valuation f = exp l →

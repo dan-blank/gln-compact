@@ -34,7 +34,7 @@ import AnabelianGeometry.Foundations.AbelianVarieties.JacobianConstruction.Main
 import AnabelianGeometry.Foundations.Curves.CurveWithForm.ZeroGroup
 import AnabelianGeometry.Foundations.Curves.MovingPoints.PlacesBelow
 import AnabelianGeometry.Foundations.AbelianVarieties.NormalisedValues.ValuesInBaseField
-import AnabelianGeometry.Foundations.Statements.CurvesAndJacobians.CurveAutomorphisms
+import AnabelianGeometry.Foundations.Statements.CurvesAndJacobians.Part10
 import AnabelianGeometry.Foundations.Curves.ConstantReduction.Main04
 import AnabelianGeometry.Foundations.Curves.DivisorReduction.ReductionData
 import AnabelianGeometry.Foundations.Curves.ConverseTheorem.Part01

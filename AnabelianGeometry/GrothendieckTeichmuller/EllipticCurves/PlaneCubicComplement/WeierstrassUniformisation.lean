@@ -131,15 +131,6 @@ theorem wp_surj_x (L : PeriodPair) (x : ℂ) : ∃ u, u ∉ L.lattice ∧ ℘[L]
 
 end WeierstrassUniformisation
 
-theorem mem_lattice_iff {L : PeriodPair} (h : L.ω₁ = 1) (u : ℂ) :
-    u ∈ L.lattice ↔ u ∈ lat L.ω₂ := by
-  rw [PeriodPair.mem_lattice, h]
-  constructor
-  · rintro ⟨m, n, e⟩
-    exact ⟨m, n, by rw [← e, mul_one]⟩
-  · rintro ⟨m, n, e⟩
-    exact ⟨m, n, by rw [e, mul_one]⟩
-
 theorem deriv_wp' (L : PeriodPair) {u : ℂ} (hu : u ∉ L.lattice) :
     deriv ℘'[L] u = 6 * ℘[L] u ^ 2 - L.g₂ / 2 := by
   have hA : AnalyticOnNhd ℂ (fun z => deriv ℘'[L] z - (6 * ℘[L] z ^ 2 - L.g₂ / 2))

@@ -13,7 +13,4 @@ def HomologyTrivialStabilizer₂ : Set (O → O) := {k | (∃ c ∈ G, ∀ y, (k
 def ActsIrreduciblyOnLayer : Prop := ∃ ψ : O →* ℂ_[p], Continuous ψ ∧ ψ ≠ 1 ∧ ∀ W, TwistedCoboundaries ψ ≤ W → W ≤ ContinuousTwistedCocycles ψ → (∀ k ∈ HomologyTrivialStabilizer₂ p G O, ∀ c ∈ W, c ∘ k ∈ W) → W = TwistedCoboundaries ψ ∨ W = ContinuousTwistedCocycles ψ
 def IrreducibleOnCofinalLayers : Prop := ∀ U : OpenSubgroup Q, ∃ O ≤ U, (∀ k : MulAut Q, Continuous k → ∀ y ∈ O, k y ∈ O) ∧ ActsIrreduciblyOnLayer p G O.toSubgroup
 end
-def ForallClosedSurfaceGroupSetting (p : ℕ) [Fact p.Prime] (K : Type) [Field K] (T : ℕ → Cardinal → (_ _ _ : Prop) → Prop) : Prop := MarkedSurfaceGroups.ForallProfiniteExtension K fun _ Q E _ _ F _ _ _ _ _ _ j π => ∀ g (a b : Fin g → Q), IsProPSurfaceGroup p a b →
-  (∀ U : OpenSubgroup Q, ∃ e, U.toSubgroup.index = p ^ e) → SurfaceActionLimitTower.ActsCyclotomicallyOnSecondHomology p j π a b → T g (Algebra.trdeg K F) (IrreducibleOnCofinalLayers p {k | ∃ e, π e ∈ Ge F ∧ ∀ y, j (k y) = e * j y * e⁻¹}) (SurfaceActionLimitTower.IsCompleteCurveGroup₂ p π)
-    ((j.range ⊔ Subgroup.centralizer (j.range : Set E)).relIndex ((Ge F).comap π) = 0)
 end ProPGrothendieck.IR

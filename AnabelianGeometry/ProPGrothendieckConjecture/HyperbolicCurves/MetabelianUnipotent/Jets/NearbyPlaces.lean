@@ -29,10 +29,6 @@ variable (V) in
 def localParameterAt₂ (W : X.ValuationRings) : ℂ_[p] := (X.ev W A.t - X.ev V A.t : Qb p)
 variable (V j ψ c L) in
 def isJetCoefficient : Prop := (fun W => A.bz ψ c W - L * localParameterAt₂ V W ^ j) =o[j3F V] fun W => localParameterAt₂ V W ^ j
-theorem isJetCoefficient_smul_add (a : ℂ_[p]) (z : NodalCurveWithGroup.IsCharacterCocyclePair ⊤ ψ c) (z' : NodalCurveWithGroup.IsCharacterCocyclePair ⊤ ψ c') (h : isJetCoefficient V ψ c j L) (h' : isJetCoefficient V ψ c' j L') : isJetCoefficient V ψ (a • c + c') j (a * L + L') :=
-  ((h.const_mul_left a).add h').congr_left fun W => by rw [twistedForm_smul_add A Y.odd W a z z']; ring
-theorem formValue_zero_cocycle (z : NodalCurveWithGroup.IsCharacterCocyclePair ⊤ ψ c) (W : A.P) : A.bz ψ 0 W = 0 := by simpa using twistedForm_smul_add A Y.odd W 1 (dp_z0 z) (dp_z0 z)
-theorem isJetCoefficient_zero (z : NodalCurveWithGroup.IsCharacterCocyclePair ⊤ ψ c) : isJetCoefficient V ψ 0 j 0 := (isLittleO_zero _ _).congr_left fun W => by simp [formValue_zero_cocycle z]
 variable {I : Type} {Ψ γ : I → Y.Q → ℂ_[p]} (z : ∀ a, NodalCurveWithGroup.IsCharacterCocyclePair ⊤ (Ψ a) (γ a)) (n1 : ∀ a u, ‖γ a u‖ ≤ 1) (sm : ∀ ε > (0 : ℝ), ∃ N : OpenSubgroup Y.Q, ∀ a, ∀ u ∈ N, ‖Ψ a u - 1‖ ≤ ε)
   (o : ∀ a, ∀ i < j, isJetCoefficient V (Ψ a) (γ a) i 0)
 include z n1 sm

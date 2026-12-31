@@ -10,7 +10,9 @@ import AnabelianGeometry.Foundations.FundamentalGroups.MultiplicityOneTower.Trac
 import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroFiniteness.Defs
 import AnabelianGeometry.Foundations.FundamentalGroups.GenusZero.Statement
 import AnabelianGeometry.Foundations.FundamentalGroups.GenusOneFiniteness.Statement
-import AnabelianGeometry.Foundations.FundamentalGroups.GenusOneFiniteness.MatchingDefs
+import AnabelianGeometry.Foundations.FundamentalGroups.GenusOne.TorsionMarkings
+import AnabelianGeometry.Foundations.Statements.ProLReconstruction.ProSigmaTower
+import AnabelianGeometry.Foundations.FundamentalGroups.FrobeniusUniqueness.LimitAlongPlaces
 
 namespace PadicSections.G
 open B HR MultiplicityOne₂ Fin1 FrattiniFrame

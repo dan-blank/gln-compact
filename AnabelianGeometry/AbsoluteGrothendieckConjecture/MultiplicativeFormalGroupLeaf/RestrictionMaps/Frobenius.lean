@@ -88,47 +88,6 @@ variable {p : ℕ} [Fact p.Prime] {Cp : Type} [NontriviallyNormedField Cp]
     {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [MulSemiringAction G Cp] (P : discreteValuedGaloisData p Cp G)
 
-theorem groupAlgebraRestriction_single_subst_one_add_X_pow_sub_one (n : ℕ) (a : padicRationalSpace p (rankOneBase P).h) (f : (rankOneBase P).PS) :
-    groupAlgebraRestriction P (n + 1) (AddMonoidAlgebra.single a f) =
-      MvPowerSeries.subst
-        (fun _ : Fin 1 => ((1 + MvPowerSeries.X (0 : Fin 1)) ^ p - 1 : MvPowerSeries (Fin 1) Cp))
-        (groupAlgebraRestriction P n (AddMonoidAlgebra.single a f)) := by
-  have hp : p ≠ 0 := (Fact.out : p.Prime).ne_zero
-  rw [groupAlgebraRestriction_single, groupAlgebraRestriction_single, ← MvPowerSeries.coe_substAlgHom (hasSubst_one_add_X_pow_sub_one₂ p),
-    map_mul, MvPowerSeries.coe_substAlgHom]
-  congr 1
-  · rw [baseScaledLogSubst_apply, baseScaledLogSubst_apply,
-      MvPowerSeries.subst_comp_subst_apply (hasSubst_baseScaledLogFamily P n) (hasSubst_one_add_X_pow_sub_one₂ p)]
-    congr 1
-    funext i
-    simp only [baseScaledLogFamily]
-    rw [← MvPowerSeries.smul_eq_C_mul, ← MvPowerSeries.smul_eq_C_mul,
-      ← MvPowerSeries.coe_substAlgHom (hasSubst_one_add_X_pow_sub_one₂ p), map_smul,
-      MvPowerSeries.coe_substAlgHom, subst_one_add_X_pow_sub_one_logOneAddSeries p hp, ← MvPowerSeries.smul_eq_C_mul, smul_smul,
-      pow_succ]
-  · show expMulLog _ = MvPowerSeries.subst _ (expMulLog _)
-    rw [subst_one_add_X_pow_sub_one_expMulLog p hp, pow_succ, mul_comm ((p : Cp) ^ n) (p : Cp), mul_assoc]
-
-theorem levelRestriction_succ_eq_subst_one_add_X_pow_sub_one (n : ℕ) (x : (rankOneBase P).Ainf) :
-    levelRestriction P (n + 1) x =
-      MvPowerSeries.subst
-        (fun _ : Fin 1 => ((1 + MvPowerSeries.X (0 : Fin 1)) ^ p - 1 : MvPowerSeries (Fin 1) Cp))
-        (levelRestriction P n x) := by
-  have h : levelRestriction P (n + 1) =
-      (MvPowerSeries.substAlgHom (hasSubst_one_add_X_pow_sub_one₂ (Cp := Cp) p)).toRingHom.comp (levelRestriction P n) := by
-    apply Ideal.Quotient.ringHom_ext
-    apply AddMonoidAlgebra.ringHom_ext
-    · intro f
-      simp only [RingHom.comp_apply, levelRestriction, Ideal.Quotient.lift_mk, AlgHom.toRingHom_eq_coe,
-        RingHom.coe_coe, MvPowerSeries.coe_substAlgHom]
-      exact groupAlgebraRestriction_single_subst_one_add_X_pow_sub_one P n 0 f
-    · intro a
-      simp only [RingHom.comp_apply, levelRestriction, Ideal.Quotient.lift_mk, AlgHom.toRingHom_eq_coe,
-        RingHom.coe_coe, MvPowerSeries.coe_substAlgHom]
-      exact groupAlgebraRestriction_single_subst_one_add_X_pow_sub_one P n a 1
-  rw [h, RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
-    MvPowerSeries.coe_substAlgHom]
-
 end
 
 end AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.KummerRestrictionMaps

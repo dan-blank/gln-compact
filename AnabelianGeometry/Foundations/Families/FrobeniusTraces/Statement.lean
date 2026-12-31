@@ -1,4 +1,6 @@
-import AnabelianGeometry.Foundations.Statements.MarkedCurves.DefinableFunctions
+import AnabelianGeometry.Foundations.Families.UltraproductLimits.GeneralIsomorphism
+import AnabelianGeometry.Foundations.Statements.MarkedCurves.FamilyData
+import AnabelianGeometry.Foundations.Families.UltraproductLimits.Isomorphism
 import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroMaximalIdeal.Statement
 
 noncomputable section
@@ -7,7 +9,7 @@ namespace PadicSections
 namespace G
 namespace HR
 
-open ProjectiveLineFamily GenusZeroMaximalIdealLemmas
+open GenusZeroMaximalIdealLemmas
 
 variable {p l n : ℕ} {K : Type} [Field K] {E : Type} [Group E] [TopologicalSpace E]
   [IsTopologicalGroup E] {π : E →* HE.GK K}

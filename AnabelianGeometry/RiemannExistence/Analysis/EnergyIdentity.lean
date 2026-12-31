@@ -226,19 +226,6 @@ theorem e1_fderiv_cont {b : Y → ℂ} (hb : SmoothY p b) {V : Set ℂ} {σ : �
     (h : IsLocSec p V σ) (v : ℂ) : ContinuousOn (fun z => fderiv ℝ (b ∘ σ) z v) V :=
   ((e1_smooth3 hb h).continuousOn_fderiv_of_isOpen h.1 (by norm_num)).clm_apply continuousOn_const
 
-theorem contDiffOn_normSq_dzOnCover_comp (hp : IsCoveringMap p) {b : Y → ℂ} (hb : SmoothY p b) {V : Set ℂ}
-    {σ : ℂ → Y} (h : IsLocSec p V σ) : ContDiffOn ℝ 0 ((fun y => ‖dzOnCover p b y‖ ^ 2) ∘ σ) V := by
-  rw [contDiffOn_zero]
-  have h1 := e1_fderiv_cont hb h 1
-  have hI := e1_fderiv_cont hb h I
-  have hc : ContinuousOn (fun z => ‖(1 / 2 : ℂ) * (fderiv ℝ (b ∘ σ) z 1 - I * fderiv ℝ (b ∘ σ) z I)‖ ^ 2) V :=
-    ContinuousOn.pow (ContinuousOn.norm (ContinuousOn.mul continuousOn_const
-      (ContinuousOn.sub h1 (ContinuousOn.mul continuousOn_const hI)))) 2
-  refine hc.congr ?_
-  intro z hz
-  show ‖dzOnCover p b (σ z)‖ ^ 2 = _
-  rw [dzOnCover_eq_dz_comp_of_isCoveringMap hp b h hz] <;> rfl
-
 theorem contDiffOn_normSq_dbarY_comp (hp : IsCoveringMap p) {b : Y → ℂ} (hb : SmoothY p b) {V : Set ℂ}
     {σ : ℂ → Y} (h : IsLocSec p V σ) : ContDiffOn ℝ 0 ((fun y => ‖dbarOnCover p b y‖ ^ 2) ∘ σ) V := by
   rw [contDiffOn_zero]

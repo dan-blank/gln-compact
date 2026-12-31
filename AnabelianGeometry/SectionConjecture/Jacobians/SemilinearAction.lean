@@ -41,8 +41,6 @@ theorem Moves.mul {t u : RingAut F} {r m : Pl κ F → Pl κ F} (h : Moves t r) 
 
 variable {K L : Type} [Field K] [Field L] [Algebra K κ] {J : Finset F}
 
-theorem lifts_one : Lifts J (1 : Gal(κ/K)) 1 := ⟨fun _ => rfl, fun _ _ => rfl⟩
-
 theorem lifts_mul {σ θ : Gal(κ/K)} {t u : RingAut F} (h : Lifts J σ t) (h' : Lifts J θ u) : Lifts J (σ * θ) (t * u) :=
   ⟨fun c => (congrArg t (h'.1 c)).trans (h.1 _), fun z hz => (congrArg t (h'.2 z hz)).trans (h.2 z hz)⟩
 

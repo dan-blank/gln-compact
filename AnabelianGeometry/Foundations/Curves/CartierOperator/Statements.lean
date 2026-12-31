@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.FunctionFieldTower.Basic
+import AnabelianGeometry.Foundations.Curves.PRank.CartierFixedForms
+import AnabelianGeometry.Foundations.CurvesGoodReduction.CurveStatements.TorsionAutomorphisms
 import AnabelianGeometry.Foundations.Assembly.FunctionFieldReconstruction.Part01
 import AnabelianGeometry.Foundations.Curves.Curves.RiemannHurwitz.Orders
 

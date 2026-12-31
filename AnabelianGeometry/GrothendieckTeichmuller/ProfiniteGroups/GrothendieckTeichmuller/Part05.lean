@@ -51,7 +51,6 @@ theorem profinitePow_of (g : P) (k : Multiplicative ℤ) : zp g (Hat.of k) = g ^
 
 theorem continuous_profinitePow (g : P) : Continuous (zp g) := (Hat.lift (zpowersHom P g)).continuous
 theorem profinitePow_mul (g : P) (j k : ProfiniteInt₃) : zp g (j * k) = zp g j * zp g k := map_mul (Hat.lift _) j k
-theorem profinitePow_inv (g : P) (j : ProfiniteInt₃) : zp g j⁻¹ = (zp g j)⁻¹ := map_inv (Hat.lift _) j
 theorem profinitePow_one (g : P) : zp g 1 = 1 := map_one (Hat.lift _)
 
 theorem map_profinitePow (u : P →ₜ* R) (g : P) (m : ProfiniteInt₃) : u (zp g m) = zp (u g) m :=
@@ -65,9 +64,6 @@ theorem profinitePow_mem_of_isClosed (S : Subgroup P) (c : IsClosed (S : Set P))
   hat_ind (c.preimage (continuous_profinitePow a)) (fun k => by
     show zp a _ ∈ S
     rw [profinitePow_of]; exact S.zpow_mem ha _) m
-
-theorem prod_profinitePow (a : P × R) (m : ProfiniteInt₃) : zp a m = (zp a.1 m, zp a.2 m) :=
-  Prod.ext (map_profinitePow (ContinuousMonoidHom.fst P R) a m) (map_profinitePow (ContinuousMonoidHom.snd P R) a m)
 
 theorem one_profinitePow (m : ProfiniteInt₃) : zp (1 : P) m = 1 :=
   hat_ext (continuous_profinitePow _) continuous_const (fun k => by simp [profinitePow_of]) m

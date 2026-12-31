@@ -60,57 +60,5 @@ theorem curve_hypotheses_at_vertex (hS : Stab_Cut p) (hp : p ≠ 2) (hH : Hyp p 
     exact ⟨⟨d, hd⟩, le_antisymm (grp_le_of_mem (ProPTreeDecomposition.DoubleActionExtension.mem_cyc_of_coe_mem_cyc₂ _ hcl (e1 ▸ grp_self _)))
       (grp_le_of_mem (ProPTreeDecomposition.DoubleActionExtension.mem_cyc_of_coe_mem_cyc₂ _ hcl (e1.symm ▸ grp_self _)))⟩
 
-theorem as_cyc_D (hH : Hyp p π α β x) (hG : G.Good p x g) {v : Fin (G.r + 1)} (b : FlagAtVertex G v) (d : G.D v) :
-    d ∈ Cyc (yAt G v b) ↔ (d : π.ker) ∈ Cyc (G.y b.1) := by
-  have : CompactSpace π.ker := ClosedSurfaceGroups.InertiaExtension.compactSpace_ker_galois_extension p π hH.2.1
-  exact ⟨fun h => grp_map_mem (G.D v).subtype continuous_subtype_val (x := yAt G v b) h,
-    fun h => ProPTreeDecomposition.DoubleActionExtension.mem_cyc_of_coe_mem_cyc₂ (G.D v) (hG.1.1 v).1 (a := d) (b := yAt G v b) h⟩
-
-theorem kummer_cocycle_at_flag (hK : KummerCocycleProperties p) (hS : Stab_Cut p) (hp : p ≠ 2) (hH : Hyp p π α β x) (hG : G.Good p x g)
-    (hN : Nodes π x G.c) {ε : ℕ → Qb p} (hε : CurveSurfaceGroup.Eps p ε) {C : Cvs G} {h : Fin (G.r + 1) → ℤ_[p]ˣ}
-    (hC : HasCurveVertexStabilisers C ε h) {v : Fin (G.r + 1)} (b : FlagAtVertex G v) :
-    (∃ s : (C v).M, (C v).Par b s) ∧
-    (∃! O : ValuationSubring (Fx (C v).π), (C v).IsPlaceWithCyclicStabiliser (inc G v) b (yAt G v b) O) ∧
-    ∀ O : ValuationSubring (Fx (C v).π), (C v).IsPlaceWithCyclicStabiliser (inc G v) b (yAt G v b) O →
-      (∀ e : VertexStabiliser₂ G v, (C v).KeepsValuationSubring O e ↔ (e : E) ∈ St G b.1) ∧
-      ∀ s : (C v).M, (C v).Par b s → (∃ κ : VertexStabiliser₂ G v → ℤ_[p], (C v).Kap ε O s κ) ∧
-        ∀ κ : VertexStabiliser₂ G v → ℤ_[p], (C v).Kap ε O s κ → ContinuousOn κ {e : VertexStabiliser₂ G v | (C v).KeepsValuationSubring O e} ∧
-        (∀ e e' : VertexStabiliser₂ G v, (C v).KeepsValuationSubring O e → (C v).KeepsValuationSubring O e' → κ (e * e') = κ e + chE π e * κ e') ∧
-        (∀ (a : ℤ_[p]) (w : G.D v), IsPadicPower₄ p (yAt G v b) a w → h v * κ (inc G v w) = a) ∧
-        ∀ (s' : (C v).M) (κ' : VertexStabiliser₂ G v → ℤ_[p]) (ρ : ℕ → Qb p), (C v).Par b s' → (C v).Kap ε O s' κ' →
-          ((C v).b b).1.valuation (s' / s - algebraMap (Qb p) (C v).M (ρ 0)) < 1 →
-          (∀ m : ℕ, ρ (m + 1) ^ p = ρ m) → ∃ a : ℤ_[p], ∀ e : VertexStabiliser₂ G v, (C v).KeepsValuationSubring O e → ∀ m : ℕ,
-            (π e : padicAbsGaloisGroup p) (ρ m) =
-              ε m ^ (PadicInt.toZModPow m (κ' e - κ e - (chE π e - 1) * a)).val * ρ m := by
-  have : CompactSpace π.ker := ClosedSurfaceGroups.InertiaExtension.compactSpace_ker_galois_extension p π hH.2.1
-  have := compactSpace_vertexGroup₄ hH hG v
-  have := compactSpace_vertexStabiliser₃ hS hp hH hG hN v
-  have hV := curve_hypotheses_at_vertex hS hp hH hG hN v
-  have hmax := ((hS hp Γ E π g n α β x k G hH hG hN).2.2.2.2.2.2.1 b.1).2.2.2.2.1
-  have hm : MaxCyc (yAt G v b) := ⟨fun h1 => hmax.1 (congrArg Subtype.val h1), fun c hc =>
-    grp_le_of_mem ((as_cyc_D hH hG b c).2 (hmax.2 c (grp_le_of_mem
-      (grp_map_mem (G.D v).subtype continuous_subtype_val (hc (grp_self _)))) (grp_self _)))⟩
-  obtain ⟨h1, h2, h3⟩ := hK _ _ _ (C v) ε _ _ _ (h v) _ b (hC v) hε hV.2.2.2.2.1 hm fun d hd =>
-    as_norm hV.2.2.2.2.2.1 (hG.1.1 v).2.1 hm (hd ▸ grp_self _)
-  refine ⟨h1, h2, fun O hO => ⟨fun e => ((h3 O hO).1 e).trans ?_, (h3 O hO).2⟩⟩
-  have key : ∀ a : VertexStabiliser₂ G v, a ∈ (Cyc (yAt G v b)).map (inc G v) ↔
-      (a : E) ∈ (Cyc (G.y b.1)).map π.ker.subtype := fun a =>
-    ⟨fun ⟨d, hd, e1⟩ => ⟨d, (as_cyc_D hH hG b d).1 hd, congrArg Subtype.val e1⟩, fun ⟨d, hd, e1⟩ =>
-      have h4 : d ∈ G.D v := Subgroup.topologicalClosure_minimal _ (Subgroup.zpowers_le.2 (yAt G v b).2)
-        (hG.1.1 v).1 hd
-      ⟨⟨d, h4⟩, (as_cyc_D hH hG b _).2 hd, Subtype.ext e1⟩⟩
-  have hle : ∀ a ∈ (Cyc (G.y b.1)).map π.ker.subtype, a ∈ VertexStabiliser₂ G v := by
-    rintro _ ⟨d, hd, rfl⟩
-    exact (inc G v ⟨d, Subgroup.topologicalClosure_minimal _ (Subgroup.zpowers_le.2 (yAt G v b).2)
-        (hG.1.1 v).1 hd⟩).2
-  unfold St ExtensionNormaliser
-  rw [Subgroup.mem_inf, and_iff_right (Subgroup.mem_inf.1 e.2).1, Subgroup.mem_normalizer_iff, Subgroup.mem_normalizer_iff]
-  simp only [SetLike.mem_coe, key]
-  refine ⟨fun h5 a => ⟨fun ha => (h5 ⟨a, hle a ha⟩).1 ha, fun ha => ?_⟩, fun h5 a => h5 a⟩
-  have h6 : a ∈ VertexStabiliser₂ G v := by
-    have := (VertexStabiliser₂ G v).mul_mem ((VertexStabiliser₂ G v).mul_mem ((VertexStabiliser₂ G v).inv_mem e.2) (hle _ ha)) e.2
-    rwa [show (e : E)⁻¹ * (e * a * (e : E)⁻¹) * e = a by group] at this
-  exact (h5 ⟨a, h6⟩).2 ha
-
 end
 end AbsoluteGrothendieck.MarkedGraphOfGroups

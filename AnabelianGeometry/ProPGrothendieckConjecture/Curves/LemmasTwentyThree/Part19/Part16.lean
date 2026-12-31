@@ -1,7 +1,7 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwentyThree.Part04
-import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part01.Part01.Part20
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part01.Part01.Part21
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwenty.Section11.Part02
-import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwenty.Section02.Part04
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwenty.Section02.Part05
 import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.FreeBasis
 
 noncomputable section

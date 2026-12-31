@@ -199,9 +199,6 @@ protected theorem IsRegularSeries.pderiv (hf : IsRegularSeries U f) {a : Fin g}
 theorem IsRegularSeries.isAnalyticElement (hf : IsRegularSeries U f) : IsAnalyticElement U f :=
   fun _ hε => ⟨f, hf, by simpa using Analytic.boundedBy_zero hε.le⟩
 
-theorem isAnalyticElement_self (i : κ) : IsAnalyticElement U (U i) :=
-  (isRegularSeries_self i).isAnalyticElement
-
 theorem IsAnalyticElement.of_approx (hf : ∀ ε > 0, ∃ h, IsAnalyticElement U h ∧ BoundedBy ε (f - h)) :
     IsAnalyticElement U f := fun ε hε => by
   obtain ⟨h, hh, b⟩ := hf ε hε
@@ -294,10 +291,5 @@ protected theorem IsAnalyticElement.subst (hf : IsAnalyticElement U f)
     IsAnalyticElement (fun i => subst ψ (U i)) (subst ψ f) := fun ε hε =>
   let ⟨h, hh, b⟩ := hf ε hε
   ⟨_, hh.subst h0 hψ, subst_sub (hasSubst_of_constantCoeff_zero h0) f h ▸ b.subst h0 hψ⟩
-
-protected theorem IsAnalyticElement.pderiv (hf : IsAnalyticElement U f) {a : Fin g}
-    (hU : ∀ i, IsRegularSeries U (pderiv a (U i))) : IsAnalyticElement U (pderiv a f) := fun ε hε =>
-  let ⟨h, hh, b⟩ := hf ε hε
-  ⟨_, hh.pderiv hU, map_sub (pderiv a) f h ▸ Analytic.boundedBy_pderiv b a⟩
 
 end MainClauses.AnabelianReciprocity.ProP.Comparison

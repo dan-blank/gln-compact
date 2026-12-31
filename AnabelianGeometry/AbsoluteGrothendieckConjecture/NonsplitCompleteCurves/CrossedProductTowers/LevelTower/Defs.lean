@@ -40,11 +40,6 @@ abbrev k (l : ℕ) : ℕ := (S.s l).k
 def ι0 : ∀ l, S.J 0 → S.J l
   | 0 => id
   | l + 1 => fun j => (S.s l).ι (ι0 l j)
-def φ0 : ∀ l, S.C 0 →+* S.C l
-  | 0 => RingHom.id _
-  | l + 1 => (S.s l).φ.comp (φ0 l)
-def nv (l : ℕ) (e : CrossedProduct A) (y : S.J l → S.C 0) : S.J l → S.C 0 := ((S.N l e).map (S.z 0).G.io) *ᵥ y
-abbrev nF (l : ℕ) (v : X.F) (y : S.J l → S.C 0) : S.J l → S.C 0 := S.nv l (ClosedSurfaceTowers.CrossedProductTowers.CrossedProduct.inl v) y
 def Big (κ : (M0 : Mod X) → Pt M0 → Mod X → ℕ) : Prop := ∀ l, κ (S.M 0) (S.z 0) (S.M l) ≤ S.k l
 end Sc
 

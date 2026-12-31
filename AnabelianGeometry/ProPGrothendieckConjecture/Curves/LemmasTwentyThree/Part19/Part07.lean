@@ -16,30 +16,6 @@ include na
 include cv
 variable (sm : IsSmoothWithCoordinate v D (fx (Qb p) T.af O) s)
 include sm
-theorem hasSameResidue_action_sub_derivation (n0 : n ≠ 0) (yO : y ^ p ^ n ∈ fx (Qb p) T.af O) {ω} (hω : ω = p ^ n * D y / y) (h : v ω = v (D s)) (gO : g ∈ O) (hg : T.af g y = ζ n • y) (m : ∀ d ∈ O, T.af d y = y → T.af d a = a) (l : v a ≤ 1) :
-    HasSameResidue v ((ζ n - 1)⁻¹ • (T.af g a - a)) (p ^ n * D a / ω) := by
-  have w0 := (v.pos sm.2.2.2.1).trans_eq h.symm
-  have y0 : y ≠ 0 := fun o => by simp [hω, o] at w0
-  have q0 := pow_ne_zero n hp.1.ne_zero
-  obtain ⟨M, ϖ, -, m1, -, m2⟩ := sm.2.1 {⟨_, yO⟩}
-  obtain ⟨j, m2⟩ := (m2 _ (m1 _ (Finset.mem_singleton_self _))).1 (pow_ne_zero _ y0)
-  obtain ⟨c, hc⟩ := IsAlgClosed.exists_pow_nat_eq (ϖ ^ j)⁻¹ (Nat.pos_of_ne_zero q0)
-  have u1 : v ((c • y) ^ p ^ n) = 1 := by rw [_root_.smul_pow, abv_smul_eq_norm_mul cv, hc, norm_inv, norm_zpow, ← m2, inv_mul_cancel₀ (v.pos (pow_ne_zero _ y0)).ne']
-  have u0 : c • y ≠ 0 := fun o => by rw [o, zero_pow q0, v.map_zero] at u1; exact zero_ne_one u1
-  have uO : (c • y) ^ p ^ n ∈ fx (Qb p) T.af O := _root_.smul_pow c y _ ▸ SMulMemClass.smul_mem _ yO
-  replace hω : ω = p ^ n * D (c • y) / (c • y) := by rw [hω, D.map_smul, mul_smul_comm, Algebra.smul_def, Algebra.smul_def, mul_div_mul_left _ _ ((_root_.map_ne_zero _).2 (left_ne_zero_of_smul u0))]
-  replace hg : T.af g (c • y) = ζ n • c • y := by rw [fieldAction_smul, hg, smul_comm]
-  replace m : ∀ d ∈ O, T.af d (c • y) = c • y → T.af d a = a := fun d o q => m d o (smul_right_injective _ (left_ne_zero_of_smul u0) ((fieldAction_smul ..).symm.trans q))
-  generalize c • y = u at u1 u0 uO hω hg m
-  have rd := (((s0_holds p T.KK v D _ Y.odd na cv s sm).2 _ uO).2.1 u1.le).2 (by rw [derivation_pow_eq_mul_logDeriv u0, v.map_mul, u1, one_mul, Nat.cast_pow, ← hω, h])
-  have : CompactSpace O.toSubgroup := isCompact_iff_compactSpace.1 O.isClosed.isCompact
-  have hO : ∀ z, IsOpen {f | T.af.comp O.toSubgroup.subtype f z = z} := fun z => (T.lin.2 z).preimage continuous_subtype_val
-  have hF : ∀ z, (∀ f, T.af.comp O.toSubgroup.subtype f z = z) → z ∈ Set.range (algebraMap (fx (Qb p) T.af O) T.KK) := fun z o => ⟨⟨z, (tower_mem_fixedField_iff T _ _).2 fun d m => o ⟨d, m⟩⟩, rfl⟩
-  have := charZero_of_injective_algebraMap (algebraMap (Qb p) T.KK).injective
-  have := AbsoluteGrothendieck.ProfiniteSurfaceGroupLocal.CompactGroupGalois.isGalois_of_isOpen_stabiliser hO hF
-  have ar := AbsoluteGrothendieck.ProfiniteSurfaceGroupLocal.CompactGroupGalois.exists_group_element_eq_algEquiv hO hF fun f m => (tower_mem_fixedField_iff T _ _).1 m.2 _ f.2
-  simpa using (m2_b na cv Y.odd (z n).1 sm (fun a o => (tower_mem_fixedField_iff T _ _).1 o _ gO) hg rd hω ((InfiniteGalois.fixedField_fixingSubgroup _).le ((mem_fixedField_iff _ _).2 fun δ o => (ar δ).elim fun d i => (i a).symm.trans
-    (m d d.2 ((i u).trans (o ⟨u, mem_adjoin_simple_self _ u⟩))))) l).2.2 1 n0 rfl one_ne_zero
 omit sm z
 variable {L : IntermediateField (Qb p) T.KK} {W : CurveTowers.T.L.ResidueDisc₂ T.KK}
 omit na cv in

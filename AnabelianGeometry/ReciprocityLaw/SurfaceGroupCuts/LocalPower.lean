@@ -119,9 +119,6 @@ def CuspsCyclotomic : Prop :=
 
 variable {X ι}
 
-theorem hasCyclotomicCusps_of_empty (h : X.cuspGroups = ∅) : HasCyclotomicCusps X ι := by
-  simp [HasCyclotomicCusps, Extension.cuspidal, h]
-
 theorem IsCyclotomicClass.of_mem {x y t : X.Δ} (h : IsCyclotomicClass X ι x)
     (hy : y ∈ procyclicClosure (t * x * t⁻¹)) : IsCyclotomicClass X ι y := by
   refine h.mono fun z ⟨d, hd⟩ => ⟨t * d * MulAut.conjNormal z.1.1 t⁻¹, ?_⟩

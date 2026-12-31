@@ -103,15 +103,6 @@ def IsEventuallyVisible₂ (l : ℕ) (x : Φ.I l) (a : Φ.J 0) : Prop :=
 def VisiblePointLimits (a : Φ.J 0) (l : ℕ) : Set (Φ.J l → Φ.C 0) := {y | y (Φ.ι0 l a) = 1 ∧ ∃ x, Φ.IsEventuallyVisible₂ l x a ∧ Φ.PointTendsTo₃ l x y}
 def Chain (a : Φ.J 0) (y : ∀ l, Φ.J l → Φ.C 0) : Prop :=
   ∀ l, y l ∈ Φ.VisiblePointLimits a l ∧ ∀ j, y (l + 1) ((Φ.s l).ι j) = y l j
-def CongruentAtLevel (l : ℕ) (b b' : (Φ.M l).B) : Prop := ∀ i, (p : ℤ_[p]) ^ Φ.k l ∣ b i - b' i
-def IsPair (i : ℕ) (v : X.F) (δ : ℕ → (Φ.z i).G.De) (T : ∀ l, Φ.I l → Φ.I l) : Prop :=
-  (∀ l, i ≤ l → Function.Bijective (T l) ∧ (∀ x', Φ.par l (T (l + 1) x') = T l (Φ.par l x')) ∧
-    ∀ (x : Φ.I l) (y y' : Φ.J l → Φ.C 0), Φ.PointTendsTo₃ l x y →
-      (∀ᶠ t in NonprincipalUltrafilter, ∀ j, (δ t).1 (Φ.φ0 i (y j)) = Φ.φ0 i (y' j)) → Φ.PointTendsTo₃ l (T l x) (Φ.nF l v y')) ∧
-  ∀ (x : Φ.I i) (b : (Φ.M i).B), (∀ᶠ t in NonprincipalUltrafilter, Eqv (Φ.zt t i).β (Φ.rep i x t) ((δ t).1 (Φ.rep i x t)) ∧
-      Φ.CongruentAtLevel i ((Φ.zt t i).P (Φ.rep i x t) (δ t)) b) →
-    T i x = x ∧ ∀ x', Φ.par i x' = x → Φ.CongruentAtLevel i (Φ.clu i (T (i + 1) x')) (Φ.clu i x' + b + (Φ.M i).ab v)
-
 def IsEmbeddingOverPadicAlgClosure₂ {K : Type} [Field K] [Algebra (Qb p) K] (τ : K →+* Φ.C 0) : Prop :=
   ∀ s : Qb p, τ (algebraMap (Qb p) K s) = (Φ.z 0).G.io (algebraMap (Qb p) ℂ_[p] s)
 def IsClosedTowerGeneratedByMatrixFamily (T : Pre0 A) (f : ∀ l, Φ.J l → T.KK) : Prop :=

@@ -122,12 +122,6 @@ theorem exists_refinement {R : Type} [CommRing R] [Algebra k R] (φ : U.A →ₐ
   obtain ⟨V, ψ, h1, h2, h3⟩ := (fun N => ((chart_isStableLimit U (t.comp φ)).etale N).hasChart) ⟨R, φ, t, hφ, fun _ => rfl⟩
   exact ⟨V, ψ, h1, h2, h3.trans (Cover.map_map ..)⟩
 
-omit [IsAlgClosed k] in
-theorem exists_flow (p : U.A[X]) : ∃ δ : Derivation k U.A U.A,
-    U.cover.Lifts (.id _) δ.toLinearMap.toAddMonoidHom (poly p) := by
-  obtain ⟨δ, -, h⟩ := U.isUniversal.exists_derivation U.isStable.toIsAdmissible 0 0 p
-  exact ⟨δ, fun w hw => by simpa using h w hw⟩
-
 end Chart
 
 end MainClauses.AnabelianReciprocity.Forms.Moduli

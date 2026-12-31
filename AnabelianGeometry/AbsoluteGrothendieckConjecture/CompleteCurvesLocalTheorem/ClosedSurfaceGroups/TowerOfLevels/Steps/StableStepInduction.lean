@@ -61,37 +61,6 @@ theorem sc_ab_conj {X : Ctx p} (M : Mod X) {w x : X.F} (hw : w ∈ M.V) (hx : x 
   rw [h (w * x) (mul_mem hw hx) w⁻¹ (inv_mem hw), h w hw x hx]
   linear_combination h2
 
-theorem sc_b0 {X : Ctx p} (A : Arith X.toBase) (M : Mod X) (z : Pt M) (hD : M.IsFull) (hl : z.Level) (hz : z.Alg A)
-    (h3 : ∀ V : Subgroup X.F, IsOpen (V : Set X.F) → V ≤ M.V → AnyGenusAbelChow.N3 X V) :
-    ∃ b : sc_B0 A, (⟨b.M, b.z⟩ : Σ M : Mod X, Pt M) = ⟨M, z⟩ := by
-  obtain ⟨U, hU, hU2⟩ := hz
-  let U0 : Subgroup (padicAbsGaloisGroup p) := U ⊓ A.G1
-  let E0 : Subgroup (ArithSemidirectProduct A) :=
-    { carrier := {e | e.left ∈ M.V ∧ gl e ∈ U0}
-      mul_mem' := fun {a c} ha hc => by
-        refine ⟨?_, ?_⟩
-        · rw [SemidirectProduct.mul_left]
-          exact mul_mem ha.1 (hU2 a.right ha.2.1 c.left hc.1).1
-        · change ((a * c).right : padicAbsGaloisGroup p) ∈ U0
-          rw [SemidirectProduct.mul_right, Subgroup.coe_mul]
-          exact mul_mem ha.2 hc.2
-      one_mem' := by
-        refine ⟨?_, ?_⟩
-        · rw [SemidirectProduct.one_left]; exact one_mem _
-        · change ((1 : ArithSemidirectProduct A).right : padicAbsGaloisGroup p) ∈ U0
-          rw [SemidirectProduct.one_right]; exact one_mem _
-      inv_mem' := fun {a} ha => by
-        have hi : ((a.right⁻¹ : A.G1) : padicAbsGaloisGroup p) ∈ U := by
-          rw [Subgroup.coe_inv]; exact inv_mem ha.2.1
-        refine ⟨?_, ?_⟩
-        · rw [SemidirectProduct.inv_left]
-          exact (hU2 a.right⁻¹ hi a.left⁻¹ (inv_mem ha.1)).1
-        · change ((a⁻¹).right : padicAbsGaloisGroup p) ∈ U0
-          rw [SemidirectProduct.inv_right, Subgroup.coe_inv]
-          exact inv_mem ha.2 }
-  exact ⟨sc_B0.mk M z hD ⟨U, hU, hU2⟩ hl h3 E0 U0 (hU.inter A.G1_open) inf_le_right (fun e => Iff.rfl)
-    (fun u hu v hv => hU2 u hu.1 v hv), rfl⟩
-
 def sc_L0 {X : Ctx p} {A : Arith X.toBase} (b : sc_B0 A) : sc_St b where
   M := b.M
   z := b.z
@@ -160,16 +129,7 @@ def sc_mk : Sc A where
   N_blk l := (sc_step_spec hc κ (sc_seq hc κ l)).2
   n3 l := b.n3 _ (exists_pair_foxDerivationMatrix₂ (sc_seq hc κ l).M).1 (sc_seq_le hc κ l)
 
-theorem sc_mk_big : (sc_mk hc κ).Big κ := fun l => by
-  change κ b.M b.z (sc_seq hc κ l).M ≤ (sc_step hc κ (sc_seq hc κ l)).k
-  rw [(sc_step_spec hc κ _).1]
-  exact le_max_right _ _
 end
-
-theorem sc_ScEx_of_core (hcore : ∀ (X : Ctx p) (A : Arith X.toBase) (b : sc_B0 A), StableStepExtension b) :
-    StableStepChainsExist p := fun X A M z h1 h2 h3 h4 κ => by
-  obtain ⟨b, hb⟩ := sc_b0 A M z h1 h2 h3 h4
-  exact ⟨sc_mk (hcore X A b) κ, sc_mk_big (hcore X A b) κ, hb⟩
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower.Sc

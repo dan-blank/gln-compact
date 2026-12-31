@@ -116,10 +116,6 @@ def IsFundamentalGroup (X : Extension K) {C : Over (Spec (.of K))} (ξ : Section
     (∀ γ, γ ∈ D ↔ SectionsAndComplements.Above γ 1) ∧ f '' D = X.Δ ∧
     ∀ γ : D, f γ = 1 ↔ ∀ N : OpenNormalSubgroup D, IsPGroup p (D ⧸ N.toSubgroup) → γ ∈ N
 
-theorem isCurve_iff_isFundamentalGroup {X : Extension K} : IsCurve p X ↔ ∃ C : Over (Spec (.of K)),
-    SmoothOfRelativeDimension 1 C.hom ∧ IsProper C.hom ∧ GeometricallyConnected C.hom ∧
-      ∃ ξ : SectionsAndComplements.GeomPoint C, IsFundamentalGroup p X ξ := .rfl
-
 theorem Descent.Examples.isFundamentalGroup [CharZero K] {X : Extension K} (M : ProModel p X K)
     {C : Over (Spec (.of K))} {G : GenericPoint C M.C} {ξ : SectionsAndComplements.GeomPoint C} (P : Comparison G ξ) :
     IsFundamentalGroup p X ξ := by

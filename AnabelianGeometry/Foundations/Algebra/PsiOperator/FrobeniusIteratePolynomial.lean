@@ -1,5 +1,4 @@
 import AnabelianGeometry.Foundations.Algebra.PsiOperator.PsiOnLaurentMonomials
-import AnabelianGeometry.Foundations.Algebra.PsiTorsion.Defs
 
 noncomputable section
 
@@ -8,7 +7,7 @@ namespace G
 namespace Hzk
 namespace FrobeniusIterateAeval
 
-open FrobeniusLevelData Polynomial NilpotenceDefinitions PsiThetaBasic PsiOnPowers PsiIterateUnitTerm
+open FrobeniusLevelData Polynomial PsiThetaBasic PsiOnPowers PsiIterateUnitTerm
 
 variable {X : FrobeniusLevelData}
 

@@ -22,6 +22,5 @@ theorem all_of (h : P1.All) : All :=
   have hc := cocycleExistence_of_all h hf
   have hq := q1_of h hf hc
   ⟨hf, ha, h0, multiTwistFixedPointsSphere_of_disc h hf h0, hx, hc, hq, q2_of h hf hc hq, pairDeterminedByOuterClass_of_abelianisation h hf ha hx⟩
-theorem uf1 : OuterClassStatement := outerClassStatement_holds
 end FreeProfiniteGroupLemmas
 end PadicSections.GrothendieckTeichmullerTheory

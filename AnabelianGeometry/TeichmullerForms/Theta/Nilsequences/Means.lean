@@ -135,9 +135,6 @@ theorem HasMean.map (hf : HasMean f c) (L : 𝕜 →L[ℝ] 𝕜') : HasMean (fun
 theorem HasMean.const_mul (hf : HasMean f c) (d : 𝕜) : HasMean (fun y => d * f y) (d * c) :=
   hf.map (.mul ℝ 𝕜 d)
 
-theorem HasMean.star (hf : HasMean f c) : HasMean (fun y => conj (f y)) (conj c) :=
-  hf.map (RCLike.conjCLE (K := 𝕜)).toContinuousLinearMap
-
 theorem HasMean.sub (hf : HasMean f c) (hg : HasMean g d) : HasMean (fun y => f y - g y) (c - d) := by
   simpa [sub_eq_add_neg] using hf.add (hg.const_mul (-1))
 
@@ -168,30 +165,6 @@ theorem hasMean_comp_iff (φ : Γ' →+ Γ) (hφ : Function.Surjective φ) :
   refine forall₂_congr fun ε _ => ⟨fun ⟨A, h⟩ => ⟨A.map φ, hφ.forall.2 fun y => by simpa using h y⟩, fun ⟨A, h⟩ => ?_⟩
   choose s hs using hφ
   exact ⟨A.map s, fun y => by simpa [hs] using h (φ y)⟩
-
-theorem HasMean.pi {I : Type} [Fintype I] {f : I → Γ → 𝕜} {c : I → 𝕜} (h : ∀ i, HasMean (f i) (c i)) :
-    HasMean (fun y : I → Γ => ∏ i, f i (y i)) (∏ i, c i) := fun ε hε => by
-  classical
-  obtain ⟨δ, hδ, hc⟩ := Metric.continuous_iff.1 (by fun_prop : Continuous fun c : I → 𝕜 => ∏ i, c i) c ε hε
-  choose A hA using fun i => h i _ (half_pos hδ)
-  refine ⟨⟨∀ i, (A i).ι, fun k i => (A i).pt (k i)⟩, fun y => ?_⟩
-  have := hc (fun i => (A i).avg fun a => f i (y i + a))
-    ((dist_pi_lt_iff hδ).2 fun i => (dist_eq_norm _ _).trans_lt ((hA i _).trans_lt (half_lt_self hδ)))
-  simpa [dist_eq_norm, Sample.avg_eq, Fintype.prod_sum] using this.le
-
-theorem HasMean.tendsto_expect (hf : HasMean f c) {l : Filter I} {H : I → Finset Γ}
-    (hne : ∀ i, (H i).Nonempty) (hH : ∀ a, ∀ᶠ i in l, ∀ y ∈ H i, y + a ∈ H i) :
-    Tendsto (fun i => 𝔼 y ∈ H i, f y) l (𝓝 c) := by
-  classical
-  refine Metric.nhds_basis_closedBall.tendsto_right_iff.2 fun ε hε => ?_
-  obtain ⟨A, hA⟩ := hf ε hε
-  filter_upwards [eventually_all.2 fun k => hH (A.pt k)] with i hi
-  have (k : A.ι) : 𝔼 y ∈ H i, f (y + A.pt k) = 𝔼 y ∈ H i, f y := by
-    rw [← Finset.expect_image (f := f) (add_left_injective (A.pt k)).injOn, Finset.eq_of_subset_of_card_le
-      (Finset.image_subset_iff.2 (hi k)) (Finset.card_image_of_injective _ (add_left_injective _)).ge]
-  have h := (RCLike.norm_expect_le (K := 𝕜)).trans (Finset.expect_le (hne i) fun y _ => hA y)
-  simpa [Finset.expect_sub_distrib, Finset.expect_const (hne i), Sample.avg, Finset.expect_comm (H i), this,
-    dist_eq_norm] using h
 
 theorem hasMean_of_approx (h : ∀ ε > 0, ∃ (A : Sample Γ) (c : 𝕜), A.Approx f c ε) : HasMean f (mean f) := by
   choose A c hA using fun n : ℕ => h (1 / (n + 1)) Nat.one_div_pos_of_nat
@@ -257,10 +230,6 @@ theorem Bounded.hasMean_zero (hf : Bounded f) (h : Tendsto f (conull Γ) (𝓝 0
 theorem Bounded.tendsto_conull_iff (hf : Bounded f) :
     Tendsto f (conull Γ) (𝓝 0) ↔ HasMean (fun y => ‖f y‖) 0 :=
   ⟨fun h => hf.norm.hasMean_zero (by simpa using h.norm), HasMean.tendsto_conull⟩
-
-theorem HasMean.of_tendsto (hf : HasMean f c) (hb : Bounded fun y => g y - f y)
-    (h : Tendsto (fun y => g y - f y) (conull Γ) (𝓝 0)) : HasMean g c := by
-  simpa using hf.add (hb.hasMean_zero h)
 
 end means
 

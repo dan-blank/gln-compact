@@ -268,9 +268,6 @@ def inertiaGroup (V : ValuationSubring C.Ω) : Subgroup (C.Ω ≃ₐ[C.F] C.Ω) 
     rw [Valuation.map_sub_swap]
     simpa using hs (s⁻¹ x) ((C.apply_mem_iff hs _).1 (by simpa using hx))
 
-theorem isClosed_inertia (V : ValuationSubring C.Ω) : IsClosed (C.inertia V) :=
-  isClosed_setOf_forall_apply fun x y => x ∈ V → V.valuation (y - x) < 1
-
 theorem smul_eq_of_mem_inertia {s} (hs : s ∈ C.inertia V) : s • V = V := by
   ext x
   rw [mem_smul_iff, ← C.apply_mem_iff hs, s.apply_symm_apply]

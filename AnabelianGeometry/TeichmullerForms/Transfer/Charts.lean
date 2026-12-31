@@ -112,11 +112,6 @@ theorem IsLinearSystem.eventually_mem_chart (ht : IsLinearSystem K t) (hs : s �
   eventually_pow_mul_mem_chart ht.finite hs (div_mem_chart ht hs hs') hf.1 fun _ hz h =>
     ((hz.inChart_iff ht).2 ⟨hs', h⟩).chart_le hf
 
-theorem exists_point_of_algHom (ht : IsLinearSystem K t) (hs : s ∈ t) (φ : chart K t s →ₐ[Qbar] Qbar) :
-    ∃ z : Point F, z.InChart t s ∧ ∀ f : chart K t s, z f = φ f := by
-  obtain ⟨z, le, h⟩ := Point.exists_of_algHom _ φ
-  exact ⟨z, ⟨hs, fun _ ha => le (div_mem_chart ht hs ha)⟩, h⟩
-
 theorem exists_point_of_ne_top (ht : IsLinearSystem K t) (hs : s ∈ t) {I : Ideal (chart K t s)}
     (hI : I ≠ ⊤) : ∃ z : Point F, z.InChart t s ∧ ∀ f ∈ I, z f = 0 := by
   obtain ⟨V, le, hV⟩ := Ideal.image_subset_nonunits_valuationSubring (A := (chart K t s).toSubring) I hI

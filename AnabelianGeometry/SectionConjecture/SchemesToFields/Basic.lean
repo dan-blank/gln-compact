@@ -37,19 +37,13 @@ def gp (ξ : GeomPoint X) : Spec (.of (AlgebraicClosure K)) ⟶ X.left := ξ.lef
 
 theorem geomPoint_comp_hom (ξ : GeomPoint X) : gp ξ ≫ X.hom = sp (algebraMap K (AlgebraicClosure K)) := Over.w ξ
 
-theorem fibre_eq (ξ : GeomPoint X) : fibre ξ = fib (gp ξ) := rfl
-
 def rp (x : RatPoint X) : Spec (.of K) ⟶ X.left := x.left
 
 theorem ratPoint_comp_hom (x : RatPoint X) : rp x ≫ X.hom = 𝟙 _ := Over.w x
 
-theorem geometricPoint_eq_specMap_comp_ratPoint (x : RatPoint X) : gp x.geometricPoint₂ = sp (algebraMap K (AlgebraicClosure K)) ≫ rp x := rfl
-
 variable {f : T ⟶ X.left} {f' : T' ⟶ X.left} {f'' : T'' ⟶ X.left}
 
 def lft {Y : Cover X} (y : (fib f).obj Y) : T ⟶ Y.obj.left := CommaMorphism.left y
-
-theorem pt_eq {ξ : GeomPoint X} {Y : Cover X} (y : (fibre ξ).obj Y) : pt y = lft (f := gp ξ) y := rfl
 
 theorem lift_comp_coverHom {Y : Cover X} (y : (fib f).obj Y) : lft y ≫ Y.obj.hom = f := Over.w (show Over.mk f ⟶ Y.obj from y)
 
@@ -70,8 +64,6 @@ def fibMap (g : T' ⟶ T) (h : g ≫ f = f') : fib f ⟶ fib f' :=
 
 @[simp] theorem lift_fibMap (g : T' ⟶ T) (h : g ≫ f = f') {Y : Cover X} (y : (fib f).obj Y) :
     lft ((fibMap g h).app Y y) = g ≫ lft y := rfl
-
-theorem pt_act (x : RatPoint X) (σ : Gal K) {Y : Cover X} (y : (fibre x.geometricPoint₂).obj Y) : pt (x.act σ y) = spec σ ≫ pt y := rfl
 
 theorem isIso_of_bijective {Φ Ψ : Cover X ⥤ Type} (p : Φ ⟶ Ψ) (h : ∀ Y, Function.Bijective (p.app Y)) : IsIso p :=
   haveI : ∀ Y, IsIso (p.app Y) := fun Y => (isIso_iff_bijective _).2 (h Y)

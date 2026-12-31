@@ -1,5 +1,7 @@
-import AnabelianGeometry.Foundations.Statements.MarkedLines.Lift
-import AnabelianGeometry.Foundations.Statements.MarkedLines.Main
+import AnabelianGeometry.Foundations.Statements.MarkedLines.DivisionLevel
+import AnabelianGeometry.Foundations.Curves.WeilBound.Defs
+import AnabelianGeometry.Foundations.Curves.PicardPTorsion.AbelianizedLayer
+import AnabelianGeometry.Foundations.GaloisCohomology.ContinuousCocycles.Defs
 import AnabelianGeometry.Foundations.Heights.FunctionFields.Defs
 import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Basic
 import AnabelianGeometry.Foundations.Statements.SectionsOfLine.EqualClasses

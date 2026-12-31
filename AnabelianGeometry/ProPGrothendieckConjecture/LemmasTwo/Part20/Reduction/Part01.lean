@@ -37,11 +37,5 @@ def K2 : Prop := ForallSurfaceSubgroupFamilies fun p _ _ _ _ α O _ _ K => ∃ b
 def K3 : Prop := ForallSurfaceSubgroupFamilies fun _ _ _ E _ _ _ _ _ K => ∃ U : Subgroup E, U.index ≠ 0 ∧ ∀ e ∈ U, K e
 def K4 : Prop := ForallSurfaceSubgroupFamilies fun p _ _ _ _ α O D 𝓐 _ => ∀ A ∈ 𝓐, ∀ z ∈ A ⊓ D, VirtuallySolubleAction.HomologyLineHasFiniteOrbit p α.range O z
 def ClassNonzeroOnWall : Prop := ForallSurfaceSubgroupCharacters fun p _ _ _ _ _ O _ χ => ∀ z : O, χ z ≠ 1 → ∀ B, B = {y | ∃ (n : ℕ) (t : Cyc z), n ≠ 0 ∧ χ y ^ n = χ t} → VirtuallySolubleAction.HoldsOffFinitelyManyWalls B 1 fun ψ : O →* ℂ_[p] => ∃ c ∈ ContinuousTwistedCocycles ψ, c z ≠ 0
-def ForallGraphsOfCurves (T : ∀ (p : ℕ) [Fact p.Prime] (Y : SurfaceActionWeightCriterion.ClosedProPSurfaceGroup p) (E : Type) [Group E] [TopologicalSpace E] (k : ℕ), CuspidalGraphOfGroups Y.Q k 0 → (E →* MulAut Y.Q) → Prop) : Prop := SO.FiniteOrbits₃.ForallSurfaceGroupGraphs fun p _ Y k G =>
-  ∀ (K Ω E : Type) [Field K] [NumberField K] [Field Ω] [Algebra K Ω] [IsAlgClosure K Ω] [Group E] [TopologicalSpace E] [Pf E] (X : Mx (cy p K Ω) Y.g 0 Y.Q E) ι (α : E →* MulAut Y.Q), X.S.a = Y.a → X.S.b = Y.b →
-    (∀ e q, X.j (α e q) = e * X.j q * e⁻¹) → LocalExtensionCondition X → (∀ v, IsLocalCurveAction X ι (MarkedSurfaceGroups.VertexEdgeMarkGroups G v) Subtype.val) → T p Y E k G α
-def MembersOnDeepLayers : Prop := ForallGraphsOfCurves fun p _ Y _ _ _ _ G α => ∀ (N : OpenSubgroup Y.Q) v, ∃ O ≤ N, Ba p G O.toSubgroup (O.toSubgroup ⊓ G.D v) α
 def LA : Prop := SO.FiniteOrbits₃.ForallSurfaceGroupGraphs fun p _ Y _ G => ∃ N : OpenSubgroup Y.Q, ∀ O ≤ N, HomologyRankAtLeastTwo p G O.toSubgroup ∧ ∀ i, ∃ A ∈ OtherVertexGroups G O.toSubgroup (O.toSubgroup ⊓ G.D (G.vt i)), O.toSubgroup ⊓ Cyc (G.c i) ≤ A ⊓ G.D (G.vt i)
-def NoFiniteOrbit : Prop := ForallGraphsOfCurves fun _ _ _ _ _ _ _ _ α => ∀ z, SO.FiniteOrbits₃.HasFiniteCyclicOrbit α z → z = 1
-def NoEdge₂ : Prop := ForallGraphsOfCurves fun _ _ _ _ _ _ _ _ _ => False
 end ProPGrothendieck.MotivicMarkedExtensions.CurveAtEachPlace

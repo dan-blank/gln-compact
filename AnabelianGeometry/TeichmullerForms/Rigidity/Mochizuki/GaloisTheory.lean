@@ -13,10 +13,6 @@ def Lifts [Field k] [Field E] [Algebra k E] [MulSemiringAction P E] (σ : k ≃+
   ∃ ε : E ≃+* E, (∀ c, ε (algebraMap k E c) = algebraMap k E (σ c)) ∧ (∀ (γ : P) y, ε (γ • y) = α γ • ε y) ∧
     ∀ y ∈ s, ε y = y
 
-theorem Lifts.mono [Field k] [Field E] [Algebra k E] [MulSemiringAction P E] {σ : k ≃+* k} {α : P ≃ₜ* P}
-    {s s' : Finset E} (h : Lifts σ α s) (hs : s' ⊆ s) : Lifts σ α s' :=
-  h.imp fun _ h => ⟨h.1, h.2.1, fun y hy => h.2.2 y (hs hy)⟩
-
 variable (P) in
 abbrev whole : OpenNormalSubgroup P := ⟨⟨⊤, isOpen_univ⟩, inferInstanceAs (⊤ : Subgroup P).Normal⟩
 

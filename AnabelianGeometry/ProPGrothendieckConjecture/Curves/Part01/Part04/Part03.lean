@@ -59,8 +59,4 @@ theorem l1_cl {p : ℕ} [hp : Fact p.Prime] {E : Type} [Field E] [CharP E p] (Φ
   rw [← k', ← Submodule.span_singleton_le_iff_mem, ← ha, SubmonoidClass.coe_pow, Ideal.IsPrime.pow_le_iff Fintype.card_ne_zero, Ideal.span_le, Set.range_subset_iff, Subtype.forall]
   exact forall₂_congr fun g n => (k' _).trans (by rw [map_pow, pow_lt_one_iff_of_nonneg zero_le (pow_ne_zero _ hp.out.ne_zero)])
 variable {p : ℕ} {X : S.CharPTower p}
-theorem l1_ne {W s} (h : X.IsParameterAtPlace W s) : W.valuation s ≠ 0 := fun o => h.1.1 (top_unique fun a _ => by_contra fun n => n (by
-  have := h.2.2.2 a⁻¹ (by rw [map_inv₀]; exact inv_lt_one_of_one_lt₀ (not_le.1 fun l => n ((W.valuation_le_one_iff a).1 l)))
-  rw [o, le_zero_iff, map_eq_zero, inv_eq_zero] at this
-  rw [this]; exact zero_mem _))
 end ProPGrothendieck.CurveTowers.A.H

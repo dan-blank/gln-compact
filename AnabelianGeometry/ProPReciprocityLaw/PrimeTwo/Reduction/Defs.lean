@@ -18,6 +18,4 @@ def thetaSup : ℝ := ⨆ x, thetaAbs ι Ω x
 def weylTheta (a : Fin (g + g) → ℚ) : (Fin (g + g) → ℝ) → ℂ :=
   weyl (riemannForm ℚ g) (toReal a) (theta Ω)
 
-def neronWeight (x : Fin (g + g) → ℝ) : ℝ := (⨆ a, ‖ι (weylTheta Ω a x)‖) / thetaSup ι Ω
-
 end MainClauses.AnabelianReciprocity.ProP.Two

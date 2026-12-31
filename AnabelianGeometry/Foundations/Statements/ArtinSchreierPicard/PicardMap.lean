@@ -12,34 +12,15 @@ abbrev P2 (R : Type) [CommRing R] := Polynomial (Polynomial R)
 def ev {R A : Type} [CommRing R] [CommRing A] (i : R →+* A) (Y w : A) (p : P2 R) : A := p.eval₂ (Polynomial.eval₂RingHom i Y) w
 variable (O : ValuationSubring k) (r : O →+* k')
 def IsReductionOfClosedFields : Prop := IsAlgClosed k ∧ IsAlgClosed k' ∧ IsLocalHom r
-def IsCompatibleWithReduction (g : k ≃+* k) (g' : k' ≃+* k') : Prop := (∀ c, g c ∈ O ↔ c ∈ O) ∧ ∀ c c' : O, c'.1 = g c → r c' = g' (r c)
 def up : O →+* F := (algebraMap k F).comp O.subtype
-def dn : O →+* F' := (algebraMap k' F').comp r
-def HasGaussResidue (Y w : F) (Y' w' : F') (f : F) (f' : F') : Prop := ∃ p q : P2 O, f * ev (up O) Y w q = ev (up O) Y w p ∧
-  ev (dn O r) Y' w' q ≠ 0 ∧ f' ≠ 0 ∧ f' * ev (dn O r) Y' w' q = ev (dn O r) Y' w' p
-structure IsPlaneModelOfCover (Y w : F) (Y' w' : F') (G H : P2 O) (ϖ : O) : Prop where
-  rd : IsReductionOfClosedFields O r ∧ IsFunField k F ∧ IsFunField k' F' ∧ adjoin k {Y, w} = ⊤ ∧ adjoin k' {Y', w'} = ⊤ ∧ ∀ c : O, (∀ i, ϖ ^ i ∣ c) → c = 0
-  eq : G.Monic ∧ ev (up O) Y w (G + Polynomial.C (Polynomial.C ϖ) * H) = 0 ∧ ev (dn O r) Y' w' G = 0 ∧
-    ∀ p : P2 k', p.degree < G.degree → ev (algebraMap k' F') Y' w' p = 0 → p = 0
-  sep : ev (dn O r) Y' w' G.derivative ≠ 0
-  gal : IsGalois k⟮Y⟯ F ∧ ∀ γ : F ≃ₐ[k⟮Y⟯] F, ∃ a b : k, γ w = algebraMap k F a * w + algebraMap k F b
-  pts : ∀ t : O, (∀ V : HPlace k F, Val V Y t → w ∈ V.1) ∧
-    ∀ s : O, ev (RingHom.id O) t s (G + Polynomial.C (Polynomial.C ϖ) * H) = 0 → ∃ V : HPlace k F, Val V Y t ∧ Val V w s
-def AutReducesTo₂ (Y w : F) (Y' w' : F') (s : ConstantPreservingAut₃ k F) (s' : ConstantPreservingAut₃ k' F') : Prop := ∃ g g', OnK s g ∧ OnK s' g' ∧ IsCompatibleWithReduction O r g g' ∧
-  HasGaussResidue O r Y w Y' w' (s.σ Y) (s'.σ Y') ∧ HasGaussResidue O r Y w Y' w' (s.σ w) (s'.σ w')
 variable {l : ℕ} [Fact l.Prime] {n : ℕ} {a : Fin n → Option k}
 def HasFractionalPart (c : ℚ_[l]) (y : PruferGroup l) : Prop := ∃ q : ℚ, (q : AddCircle (1 : ℚ)) = y.1 ∧ ‖c - q‖ ≤ 1
 def EmbeddingFixingSet (i : F →+* MarkedLineTower l a) : Set (MarkedLineGaloisGroup l a) := {g | ∀ f, g (i f) = i f}
-def IsTowerLayer₂ (e : PruferGroup l → k) (i : F →+* MarkedLineTower l a) : Prop := IsAlgClosed k ∧ PadicSections.V.IsCharZeroOrAlgOverFinite k ∧ IsFunField k F ∧ Function.Injective e ∧
-  (∀ y y', e (y + y') = e y * e y') ∧ (∀ c, i (algebraMap k F c) = cM l a c) ∧ tM l a ∈ i.range
 def IsKummerPairingPicardTorsion (e : PruferGroup l → k) (i : F →+* MarkedLineTower l a) (T : PicardTorsionBasis l k F) (μ : MarkedLineGaloisGroup l a → Fin T.w → ℚ_[l]) : Prop :=
   ∀ v (r : ℕ) (D : HDiv k F) f, T.b v = QuotientAddGroup.mk D → IsPrincipalDivisorOf f (l ^ r • D) →
     ∃ y, y ^ l ^ r = i f ∧ ∀ g ∈ EmbeddingFixingSet i, ∀ u, HasFractionalPart (μ g ⬝ᵥ v) u → g y = cM l a (e u) * y
 def qc {ι : Type} (v : ι → ℚ_[l]) : ι → ℂ_[l] := fun i => algebraMap ℚ_[l] ℂ_[l] (v i)
 def ch (l : ℕ) [Fact l.Prime] (g : k ≃+* k) : ℂ_[l] := zc ((cyclotomicCharacter k l g : ℤ_[l]ˣ) : ℤ_[l])
-def IsKummerClassMatrix (z w : F) (z' w' : F') (T : PicardTorsionBasis l k F) (T' : PicardTorsionBasis l k' F') (ζ : ConstantPreservingAut₃ k' F') (M : Matrix (Fin T'.w) (Fin T.w) ℚ_[l]) : Prop :=
-  ∀ v (N : ℕ) (D : HDiv k F) f f', T.b v = QuotientAddGroup.mk D → IsPrincipalDivisorOf f (l ^ N • D) → HasGaussResidue O r z w z' w' f f' →
-    ∃ D' : HDiv k' F', IsPrincipalDivisorOf (ζ.σ f' / f') (l ^ N • D') ∧ T'.b (M *ᵥ v) = QuotientAddGroup.mk D'
 def IsArtinSchreierCurve (l : ℕ) (Y w : F) : Prop := l.Prime ∧ l ≠ 2 ∧ CharP k l ∧ IsAlgClosed k ∧ Transcendental k w ∧ adjoin k {Y, w} = ⊤ ∧ w ^ l - w = Y ^ 2
 end D
 def PicardTorsionBasisExists : Prop := ∀ (l : ℕ) [Fact l.Prime] (k F : Type) [Field k] [IsAlgClosed k] [Field F] [Algebra k F], PadicSections.V.IsCharZeroOrAlgOverFinite k → IsFunField k F →
@@ -52,9 +33,6 @@ def TM : Prop := ∀ (l : ℕ) [Fact l.Prime] (k F : Type) [Field k] [Field F] [
     (t.σ = s.σ * s'.σ → Pic.push t = (Pic.push s).comp (Pic.push s') ∧ T.m t = T.m s * T.m s')
 def WeilPairingOnPicardTorsion : Prop := ∀ (l : ℕ) [Fact l.Prime] (k F : Type) [Field k] [IsAlgClosed k] [Field F] [Algebra k F] (T : PicardTorsionBasis l k F), PadicSections.V.IsCharZeroOrAlgOverFinite k →
   IsFunField k F → (l : k) ≠ 0 → ∃ J : Matrix _ _ ℂ_[l], Jᵀ = -J ∧ J.det ≠ 0 ∧ ∀ s g, OnK s g → (T.m s)ᵀ * J * T.m s = ch l g • J
-def K1 : Prop := ∀ (l n N : ℕ) [Fact l.Prime] (k F : Type) [Field k] [Field F] [Algebra k F] (a : Fin n → Option k) e (i : F →+* MarkedLineTower l a), IsTowerLayer₂ e i →
-  IsOpen (EmbeddingFixingSet i) ∧ (∀ y, (∀ g ∈ EmbeddingFixingSet i, g y = y) → y ∈ i.range) ∧ ∀ f (D : HDiv k F), IsPrincipalDivisorOf f D →
-    ((∃ D', D = l ^ N • D') ↔ ∃ y, y ^ l ^ N = i f ∧ ∀ W : SectionDatumSenTheory.PuncturedLineTowerPlace l a, ∀ g ∈ EmbeddingFixingSet i, g ∈ twStab W → g y = y)
 def C1 : Prop := ∀ (l j m : ℕ) (k F : Type) [Field k] [Field F] [Algebra k F] (y : k) (z w : F), Cv l j m y z w → IsFunField k F ∧
   Module.finrank k⟮z⟯ F = l ^ m ∧ IsGalois k⟮z⟯ F ∧ (∀ g : k ≃+* k, g y = y → (∀ ξ, ξ ^ l ^ m = 1 → ∃ s, FixesBaseScalesFibre z w s g ξ) ∧
     ∀ β, y ≠ 0 → β ^ l ^ m = y ^ (l ^ j + 1) → ∃ s, ActsByTwistedInvolution y z w s g β) ∧
@@ -65,21 +43,6 @@ def C2 : Prop := ∀ (l j m : ℕ) (k F : Type) [Field k] [Field F] [Algebra k F
 def SmoothPlanePointProposition : Prop := ∀ (k F : Type) [Field k] [Field F] [Algebra k F] (Y w : F) (G : P2 k) (t s : k) (V : HPlace k F), IsFunField k F →
   adjoin k {Y, w} = ⊤ → ev (algebraMap k F) Y w G = 0 → ev (RingHom.id k) t s G.derivative ≠ 0 → Val V Y t → Val V w s →
   IsUnif V (Y - algebraMap k F t) ∧ ∀ V' : HPlace k F, Val V' Y t → Val V' w s → V' = V
-def T1 : Prop := ∀ (k F k' F' : Type) [Field k] [Field F] [Algebra k F] [Field k'] [Field F'] [Algebra k' F'] (O : ValuationSubring k) (r : O →+* k')
-    (Y w : F) (Y' w' : F') G H ϖ, IsPlaneModelOfCover O r Y w Y' w' G H ϖ →
-  (∀ t s : O, ev r (r t) (r s) G = 0 → ∃ s' : O, r s' = r s ∧ ev (RingHom.id O) t s' (G + Polynomial.C (Polynomial.C ϖ) * H) = 0) ∧
-  ∀ p : P2 O, (ev (up O) Y w p = 0 → ev (dn O r) Y' w' p = 0) ∧
-    (ev (up O) Y w p ≠ 0 → ∃ (c : O) (q : P2 O), ev (up O) Y w p = up O c * ev (up O) Y w q ∧ ev (dn O r) Y' w' q ≠ 0)
-def T2 : Prop := ∀ (k F k' F' : Type) [Field k] [Field F] [Algebra k F] [Field k'] [Field F'] [Algebra k' F'] (O : ValuationSubring k) (r : O →+* k')
-    (Y w : F) (Y' w' : F') G H ϖ, IsPlaneModelOfCover O r Y w Y' w' G H ϖ → ∃ (V : ValuationSubring F) (R : V →+* F'), IsLocalHom R ∧
-  (∀ c, algebraMap k F c ∈ V ↔ c ∈ O) ∧ (∀ f ≠ 0, ∃ c, V.valuation f = V.valuation (algebraMap k F c)) ∧
-  (∀ f f', HasGaussResidue O r Y w Y' w' f f' ↔ f' ≠ 0 ∧ ∃ h : f ∈ V, R ⟨f, h⟩ = f') ∧
-  ∀ s s' f f', AutReducesTo₂ O r Y w Y' w' s s' → HasGaussResidue O r Y w Y' w' f f' → HasGaussResidue O r Y w Y' w' (s.σ f) (s'.σ f')
-def R1 : Prop := ∀ (l j m : ℕ) [Fact l.Prime] (k F k' F' : Type) [Field k] [Field F] [Algebra k F] [Field k'] [Field F'] [Algebra k' F']
-    (O : ValuationSubring k) (r : O →+* k') (y : O) (z w : F) (z' w' : F'), IsReductionOfClosedFields O r → Cv l j m y.1 z w → Cv l j m (r y) z' w' →
-  IsPlaneModelOfCover O r z w z' w' (Polynomial.X ^ l ^ m - Polynomial.C (hh l j m (Polynomial.C y) Polynomial.X)) 0 0 ∧
-  ∀ (T : PicardTorsionBasis l k F) (T' : PicardTorsionBasis l k' F') ζ ξ, FixesBaseScalesFibre z' w' ζ 1 ξ → ξ ^ l = 1 → ∃ M, IsKummerClassMatrix O r z w z' w' T T' ζ M ∧
-    ∀ s s', AutReducesTo₂ O r z w z' w' s s' → s'.σ * ζ.σ = ζ.σ * s'.σ → T'.m s' * M.map (algebraMap _ _) = M.map (algebraMap _ _) * T.m s
 def A1 : Prop := ∀ (l : ℕ) (k : Type) [Field k], (l.Prime → l ≠ 2 → CharP k l → IsAlgClosed k → ∃ (F : Type) (_ : Field F) (_ : Algebra k F) (Y w : F), IsArtinSchreierCurve (k := k) l Y w) ∧
   ∀ (F : Type) [Field F] [Algebra k F] (Y w : F), IsArtinSchreierCurve (k := k) l Y w → IsFunField k F ∧ (∃! V : HPlace k F, Y ∉ V.1) ∧
     (∀ p : P2 k, p.degree < l → ev (algebraMap k F) Y w p = 0 → p = 0) ∧ (∀ t s : k, s ^ l - s = t ^ 2 → ∃! V : HPlace k F, Val V Y t ∧ Val V w s) ∧

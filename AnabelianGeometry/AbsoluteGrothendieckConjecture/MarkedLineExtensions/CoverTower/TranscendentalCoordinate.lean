@@ -1,4 +1,4 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedLineExtensions.CoverStatement
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedLineExtensions.AbelianCoverDefs
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.FunctionFieldTheorems
 
 namespace AbsoluteGrothendieck.LocalLinesDensityOne.T1

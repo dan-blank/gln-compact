@@ -68,9 +68,6 @@ namespace IsSemilinear
 variable (hg : IsSemilinear q Ω g)
 include hg
 
-theorem inv : IsSemilinear q Ω g⁻¹ :=
-  hg.elim fun σ h => ⟨σ.symm, fun c => by simp [inv_smul_eq_iff, h]⟩
-
 theorem exists_eq (c : PadicAlgCl q) :
     ∃ d : PadicAlgCl q, ‖d‖ = ‖c‖ ∧ algebraMap _ Ω c = g • algebraMap _ Ω d :=
   hg.elim fun σ h => ⟨σ.symm c, norm_galois _ _, by simp [h]⟩

@@ -8,14 +8,6 @@ open MeasureTheory Filter Topology Transfer
 
 namespace Embedding
 
-theorem hom_bijective : Function.Bijective hom := by
-  refine ⟨fun σ τ h => galois.injective <| AlgEquiv.ext fun a =>
-    (IsAlgClosed.lift : Qbar →ₐ[ℚ] ℂ).injective congr($h a), fun φ => ?_⟩
-  let := (IsAlgClosed.lift : Qbar →ₐ[ℚ] ℂ).toRingHom.toAlgebra
-  have : IsScalarTower ℚ Qbar ℂ := .of_algebraMap_eq' (Subsingleton.elim _ _)
-  let ψ : Qbar →ₐ[ℚ] ℂ := ⟨φ, fun q => by simp⟩
-  exact ⟨galois.symm (ψ.restrictNormal' Qbar), RingHom.ext (ψ.restrictNormal_commutes Qbar)⟩
-
 theorem isLocallyConstant_galois (a : Qbar) : IsLocallyConstant fun σ => galois σ a := by
   refine (IsLocallyConstant.iff_exists_open _).2 fun σ => ?_
   have : IsOpen {τ : Embedding | galois τ a = a} := stabilizer_isOpen_of_isIntegral (K := ℚ) a
@@ -77,12 +69,6 @@ theorem integrable_of_placeOver (h : ∀ v, Integrable fun σ => c (placeOver v 
 
 end Embedding
 open Theta.Embedding
-
-@[fun_prop] theorem measurable_abs (a : Qbar) : Measurable fun w : Place => w.abs a :=
-  let : MeasurableSpace (Option Nat.Primes) := ⊤
-  measurable_from_prod_countable_right
-    (f := fun w : Option Nat.Primes × Embedding => chosenAbs w.1 (galois w.2 a)) fun v =>
-    ((isLocallyConstant_galois a).comp (chosenAbs v)).continuous.measurable
 
 theorem exists_chosenAbs_eq (ℓ : Nat.Primes) [Fact ℓ.1.Prime] :
     ∃ (K : Type) (_ : NormedField K) (_ : NormedAlgebra ℚ_[ℓ.1] K) (ι : Qbar →+* K),

@@ -1,5 +1,7 @@
 import AnabelianGeometry.GrothendieckTeichmuller.EllipticCurves.Uniformization.Assembly
-import AnabelianGeometry.GrothendieckTeichmuller.FundamentalGroups.LoopLemmas.Part05
+import AnabelianGeometry.GrothendieckTeichmuller.FundamentalGroups.LoopLemmas.Part02
+import AnabelianGeometry.GrothendieckTeichmuller.FundamentalGroups.LoopLemmas.Part04
+import AnabelianGeometry.GrothendieckTeichmuller.FundamentalGroups.LoopLemmas.Part06
 import AnabelianGeometry.GrothendieckTeichmuller.Assembly.LemmasDelta.Part02
 import AnabelianGeometry.GrothendieckTeichmuller.ProfiniteGroups.Endomorphisms.Part04
 import AnabelianGeometry.GrothendieckTeichmuller.FundamentalGroups.GaloisActionLemmas.Part08
@@ -14,7 +16,6 @@ import AnabelianGeometry.GrothendieckTeichmuller.Assembly.LemmasPhi.Part11
 import AnabelianGeometry.GrothendieckTeichmuller.Assembly.LemmasPhi.Part02
 import AnabelianGeometry.GrothendieckTeichmuller.Assembly.LemmasPhi.Part06
 import AnabelianGeometry.GrothendieckTeichmuller.Assembly.LemmasPhi.Part07
-import AnabelianGeometry.GrothendieckTeichmuller.Assembly.LemmasPhi.Part08
 import AnabelianGeometry.GrothendieckTeichmuller.Assembly.LemmasPhi.Part09
 import AnabelianGeometry.GrothendieckTeichmuller.Assembly.LemmasPhi.Part10
 import AnabelianGeometry.GrothendieckTeichmuller.Assembly.LemmasPhi.Part04

@@ -121,22 +121,6 @@ variable {p : ℕ} [Fact p.Prime] {Cp : Type} [NontriviallyNormedField Cp]
     {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [MulSemiringAction G Cp] (P : discreteValuedGaloisData p Cp G)
 
-theorem levelRestriction_mono_zero_eq_logOneAddSeries (n : ℕ) :
-    levelRestriction P n ((rankOneBase P).mono 0
-      (MvPowerSeries.C (((p : Cp) ^ n)⁻¹) * MvPowerSeries.X 0)) = logOneAddSeries := by
-  rw [levelRestriction_mono₂]
-  have h0 : ((p : Cp) ^ n * P.ιq ((0 : padicRationalSpace p (rankOneBase P).h) ⟨0, Nat.zero_lt_one⟩)) = 0 := by
-    rw [show ((0 : padicRationalSpace p (rankOneBase P).h) ⟨0, Nat.zero_lt_one⟩) = 0 from rfl, map_zero,
-      mul_zero]
-  rw [h0, expMulLog_zero, one_mul]
-  show MvPowerSeries.subst (baseScaledLogFamily P n) _ = _
-  rw [MvPowerSeries.subst_mul (hasSubst_baseScaledLogFamily P n), MvPowerSeries.subst_C,
-    MvPowerSeries.subst_X (hasSubst_baseScaledLogFamily P n)]
-  show _ * (MvPowerSeries.C ((p : Cp) ^ n) * logOneAddSeries) = _
-  rw [← mul_assoc, ← map_mul,
-    inv_mul_cancel₀ (pow_ne_zero n (Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero)),
-    map_one, one_mul]
-
 theorem constantCoeff_levelRestriction_mono (n : ℕ) (a : padicRationalSpace p (rankOneBase P).h) (f : (rankOneBase P).PS) :
     MvPowerSeries.constantCoeff (levelRestriction P n ((rankOneBase P).mono a f)) =
       ainfConstantTermEval (rankOneBase P) ((rankOneBase P).mono a f) := by

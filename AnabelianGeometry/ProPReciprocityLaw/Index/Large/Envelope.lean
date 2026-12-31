@@ -48,10 +48,6 @@ theorem trace_traceless_mul (w X : Mat r k) : (traceless w * X).trace = (w * tra
 theorem bracket_traceless (X : Mat r k) : bracket (traceless X) = bracket X :=
   LinearMap.ext fun Y => by simp [traceless_apply, bracket_apply]
 
-theorem traceless_adjoint {u : Mat r k} (hu : IsUnit u) (X : Mat r k) :
-    traceless (adjoint u X) = adjoint u (traceless X) := by
-  rw [traceless_apply, traceless_apply, map_sub, map_smul, adjoint_one hu, adjoint_apply, trace_conj hu]
-
 theorem sum_smul_single (X : Mat r k) : ∑ a : Fin r × Fin r, X a.1 a.2 • single a.1 a.2 1 = X := by
   simpa [Fintype.sum_prod_type] using (matrix_eq_sum_single X).symm
 

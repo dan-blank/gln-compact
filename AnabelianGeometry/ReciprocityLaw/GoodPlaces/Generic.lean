@@ -109,12 +109,6 @@ theorem IsGeneric.eq_bot {ρ : G →ₜ* GL (Fin N) ℚ_[ℓ]} {g g' : G} (h : I
     (h' : rootPart (ρ g').val = ⊥) : rootPart (ρ g).val = ⊥ :=
   Submodule.finrank_eq_zero.1 (Nat.le_zero.1 ((h g').trans (Submodule.finrank_eq_zero.2 h').le))
 
-theorem eventually_eq_one_of_finite {Δ : Subgroup G} (h : (ρ '' Δ).Finite) :
-    ∀ᶠ g in 𝓝 1, g ∈ Δ → ρ g = 1 := by
-  filter_upwards [(map_continuous ρ).tendsto' 1 1 (map_one ρ)
-    ((h.subset (Set.sep_subset _ (· ≠ 1))).isClosed.compl_mem_nhds (by simp))] with g hg hΔ
-  exact not_not.1 fun h => hg ⟨⟨g, hΔ, rfl⟩, h⟩
-
 variable [IsTopologicalGroup G] [CompactSpace G] [TotallyDisconnectedSpace G]
 
 theorem exists_openNormalSubgroup {p : G → Prop} (h : ∀ᶠ g in 𝓝 1, p g) :

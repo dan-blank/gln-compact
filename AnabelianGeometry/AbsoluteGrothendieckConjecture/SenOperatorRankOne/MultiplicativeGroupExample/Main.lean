@@ -15,10 +15,6 @@ abbrev multiplicativeFormalGroupData (hp3 : 3 ≤ p) : rankOneKummerData (padicC
   kummerDataOfOdd (padicComplexGaloisData p) hp3 (scaledLogTaylorFormula_holds p ℂ_[p])
     (taylorSectionCompatible_of_scaledLogTaylorFormula (padicComplexGaloisData p) hp3 (scaledLogTaylorFormula_holds p ℂ_[p]))
 
-abbrev multiplicativeFormalGroupLeaf (hp3 : 3 ≤ p) : leafSectionData (padicComplexGaloisData p) (multiplicativeFormalGroupData p hp3) :=
-  leafSectionDataOfOdd (padicComplexGaloisData p) hp3 (scaledLogTaylorFormula_holds p ℂ_[p])
-    (taylorSectionCompatible_of_scaledLogTaylorFormula (padicComplexGaloisData p) hp3 (scaledLogTaylorFormula_holds p ℂ_[p]))
-
 end
 
 end AbsoluteGrothendieck.SenOperatorRankOne.MultiplicativeGroupInstance

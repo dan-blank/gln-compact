@@ -27,10 +27,4 @@ def One : Prop := ∃ Θ, IsCuspScalingIso M M' l Θ ∧ ∀ Θ', IsCuspScalingI
 end
 def cy (p : ℕ) [Fact p.Prime] (K Ω : Type) [Field K] [Field Ω] [Algebra K Ω] : (Ω ≃ₐ[K] Ω) →* ℤ_[p]ˣ :=
   (cyclotomicCharacter Ω p).comp (MulSemiringAction.toRingAut (Ω ≃ₐ[K] Ω) Ω)
-def A0 : Prop := ∀ (p : ℕ) [Fact p.Prime] (K Ω P E P' E' : Type) [Field K] [NumberField K] [Field Ω] [Algebra K Ω] [IsAlgClosure K Ω]
-  [Group P] [TopologicalSpace P] [Pf P] [Group E] [TopologicalSpace E] [Pf E] [Group P'] [TopologicalSpace P'] [Pf P'] [Group E'] [TopologicalSpace E'] [Pf E']
-  (n : ℕ) (s : (Ω ≃ₐ[K] Ω) →* Equiv.Perm (Fin (n + 2))) (M : MarkedFreeProPExtension (cy p K Ω) s P E) (M' : MarkedFreeProPExtension (cy p K Ω) s P' E') (l : Fin (n + 2) → ℤ_[p]),
-  (∀ g i, l (s g i) = l i) →
-  (∀ v : Ideal (𝓞 K), v.IsMaximal → (p : 𝓞 K) ∈ v → ∃ (w : Ideal (𝓞 Ω)) (J : Subgroup (Ω ≃ₐ[K] Ω)), w.IsMaximal ∧ w.comap (algebraMap (𝓞 K) (𝓞 Ω)) = v ∧
-    J.relIndex (w.inertia (Ω ≃ₐ[K] Ω)) ≠ 0 ∧ Loc M M' l J) → One M M' l
 end ProPGrothendieck.MeasureValuedCocycles

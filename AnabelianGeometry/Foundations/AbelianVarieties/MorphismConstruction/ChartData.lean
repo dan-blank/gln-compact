@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Statements.CurvesAndJacobians.CurveAutomorphisms
+import AnabelianGeometry.Foundations.Statements.CurvesAndJacobians.Part10
 import AnabelianGeometry.Foundations.AbelianVarieties.ThetaStatements.Correspondences
 import AnabelianGeometry.Foundations.Curves.RationalModel.Main
 import AnabelianGeometry.Foundations.Curves.LeadingCoefficient.Main

@@ -39,8 +39,6 @@ variable {F W : Type} [Field F] [Algebra ℂ F] [IsFunctionField ℂ F] [NormedA
 variable (m) in
 def abelJacobi : Divisor ℂ F →+ W := (Finsupp.linearCombination ℤ m.curve.x).toAddMonoidHom
 
-theorem abelJacobi_apply (D : Divisor ℂ F) : abelJacobi m D = m.curve.aj D := rfl
-
 @[simp] theorem abelJacobi_single (v : Place ℂ F) (a : ℤ) : abelJacobi m (single v a) = a • m.curve.x v :=
   Finsupp.linearCombination_single ..
 

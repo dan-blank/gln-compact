@@ -25,7 +25,6 @@ def M5 : Prop := ∀ α : F2 →ₜ* F2, IsConj fx (α fx) → IsConj fy (α fy)
 def M6 : Prop := ∀ (π π' : GeometricGaloisGroup₂ →ₜ* F2) (c : F2) σ (e : F2 →ₜ* F2), Function.Surjective π →
   (∀ a, π' a = c * π a * c⁻¹) → Ind π σ e → Ind π' σ e
 def l1 : Prop := GaloisActionOnCovers.GaloisAlgebraStatementA → M1
-def lT : Prop := GaloisActionOnCovers.AV → GaloisActionOnCovers.GaloisAlgebraStatementA → GaloisActionOnCovers.FixedElementIsPolynomialQuotient → RingMapsConjugate
 def l2 : Prop := GaloisActionOnCovers.AV → GaloisActionOnCovers.GaloisAlgebraStatementA → GaloisActionOnCovers.ValuationStatement₂ → RingMapsConjugate → M2
 def l3 : Prop := GaloisActionOnCovers.AV → M3
 def l5 : Prop := ProfiniteBraidAction.Cen → M4 → M5

@@ -1,4 +1,4 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedLineExtensions.CoverStatement
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedLineExtensions.AbelianCoverDefs
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProfiniteSurfaceGroup.Statement
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.GenusZeroGluing.MarkAtInfinityStatements
 
@@ -26,18 +26,6 @@ def ThreeCuspCharactersOccur (M : ℕ+) : Prop := ∀ l : E → ZMod M, Tri pr x
       chi p (g : E × padicAbsGaloisGroup p).2 * (g : E × padicAbsGaloisGroup p).2 • w u) ∧
   (∀ (c : Fin (m + 3)), ∀ f ∈ pr.ker, w (f * x c ^ (M : ℕ) * f⁻¹) = 0) ∧
   ∀ f ∈ pr.ker, ∀ u ∈ Uab pr M, w (f * u * f⁻¹) = algebraMap (Qb p) ℂ_[p] (ι (ε M)) ^ (l f).val * w u
-end
-
-def IsCyclotomicLevel (p : ℕ) (M : ℕ+) : Prop := (M : ℕ) + 1 = p ∨ ∃ a : ℕ, (M : ℕ) = p ^ a
-
-section
-variable {k : Type} [Field k] [NumberField k] {E : Type} [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
-  (pr : E →* AbsGaloisGroup₂ k) (ε : ℕ+ → Kb k) {m : ℕ} (x : Fin (m + 3) → E)
-def IsAdmissibleDegreeOnePlace (v : HeightOneSpectrum (𝓞 k)) (p : ℕ) [Fact p.Prime] [Algebra k ℚ_[p]] : Prop :=
-  p ≠ 2 ∧ Imm v ℚ_[p] Padic.mulValuation ∧ Ideal.absNorm v.asIdeal = p ∧
-  ∃ (ι : Kb k →+* Qb p) (x' : Fin (m + 3) → (prT pr p ι).ker),
-    (∀ c : k, ι (algebraMap k (Kb k) c) = algebraMap ℚ_[p] (Qb p) (algebraMap k ℚ_[p] c)) ∧
-    Same pr x p ι x' ∧ CofinalWeightConditions pr p ι x' ∧ ∀ M : ℕ+, IsCyclotomicLevel p M → ThreeCuspCharactersOccur pr ε x p ι M
 end
 
 end

@@ -7,8 +7,6 @@ variable (p : ℕ) [Fact p.Prime]
 
 abbrev levelQuotientGroup₂ (h n : ℕ) : Type := Fin h → ZMod (p ^ n)
 
-abbrev levelGroupRing (h n : ℕ) : Type := AddMonoidAlgebra ℤ_[p] (levelQuotientGroup₂ p h n)
-
 section Group
 variable {F : Type} [Group F] [TopologicalSpace F]
 

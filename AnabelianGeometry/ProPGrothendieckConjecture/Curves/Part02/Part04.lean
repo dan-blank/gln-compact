@@ -92,78 +92,8 @@ structure c2H : Prop where
   ld : IsLeadApproximation T v D ζ (τ.comp (⊤ : Subgroup _).subtype) m 1
   t1 : τ T₀ = ofAdd 1
   hu : ∀ k, Km T ζ (τ.comp (⊤ : Subgroup _).subtype) k (u k) ∧ v (u k) = 1
-def c2m (k : ℕ) : T.KK := if k = 0 then m else D (u k) / u k
 variable {T v D x ζ τ T₀ m u}
-theorem mem_iff_pow_dvd {d : Y.Q} {k : ℕ} : d ∈ CyclicTowerLevel τ k ↔ (p : ℤ_[p]) ^ k ∣ (τ d).toAdd := Ideal.mem_span_singleton
-theorem c2_o0 : CyclicTowerLevel τ 0 = ⊤ := eq_top_iff.2 fun d _ => mem_iff_pow_dvd.2 (by simp)
-theorem conj_mem_levelSubgroup₄ {d : Y.Q} {k : ℕ} (h : d ∈ CyclicTowerLevel τ k) (g : Y.Q) : g⁻¹ * d * g ∈ CyclicTowerLevel τ k := mem_iff_pow_dvd.2 (by simpa using mem_iff_pow_dvd.1 h)
-theorem levelForm_succ_eq_logDeriv₂ (k : ℕ) : c2m T D m u (k + 1) = D (u (k + 1)) / u (k + 1) := if_neg k.succ_ne_zero
 variable (H : c2H T v D x ζ τ T₀ m u)
 include H
-theorem c2_op (k : ℕ) : IsOpen (CyclicTowerLevel τ k : Set Y.Q) := by
-  obtain ⟨U, h, h'⟩ := g2_op (e := τ) (H.ld.1.comp (continuous_id.subtype_mk fun _ => trivial)) k
-  rwa [show CyclicTowerLevel τ k = U from Subgroup.ext fun d => mem_iff_pow_dvd.trans (h' d).symm]
-theorem toAdd_map_generator_pow (n : ℕ) : (τ (T₀ ^ n)).toAdd = n := by simp [H.t1]
-theorem c2_act (k n : ℕ) : T.af (T₀ ^ n) (u k) = ζ k ^ n • u k :=
-  ((H.hu k).1.2 ⟨_, trivial⟩).trans (by rw [g2_ap (H.hz k).1.1 (a := n) (by simp [H.t1])])
-theorem zeta_add_pow_prime_pow₂ (k j : ℕ) : ζ (k + j) ^ p ^ j = ζ k := by
-  induction j with
-  | zero => simp
-  | succ j i => rw [pow_succ', pow_mul, ← add_assoc, (H.hz _).2, i]
-theorem levelParameter_mem_fixedField (k : ℕ) : u k ∈ fx (Qb p) T.af (CyclicTowerLevel τ k) := (tower_mem_fixedField_iff T _ _).2 fun d o => (g2_kf H.hz (H.hu k).1 ⟨d, trivial⟩).2 (mem_iff_pow_dvd.1 o)
-theorem c2_quo {O : Subgroup Y.Q} {e : O →* Multiplicative ℤ_[p]} {k : ℕ} {y y' : T.KK} (h : Km T ζ e k y) (h' : Km T ζ e k y') : y / y' ∈ fx (Qb p) T.af O := (tower_mem_fixedField_iff T _ _).2 fun d o => by
-  rw [map_div₀, h.2 ⟨d, o⟩, h'.2 ⟨d, o⟩, Algebra.smul_def, Algebra.smul_def, mul_div_mul_left _ _ ((map_ne_zero _).2 (pow_ne_zero _ ((H.hz k).1.ne_zero (pow_ne_zero _ hp.1.ne_zero))))]
-theorem c2_rel (k j : ℕ) : ∃ g ∈ fx (Qb p) T.af ⊤, v g = 1 ∧ u k = g * u (k + j) ^ p ^ j ∧ v (p ^ j * (D (u (k + j)) / u (k + j)) - D (u k) / u k) ≤ 1 := by
-  have h := c2_quo H (isKummerRoot_pow_prime_pow H.hz (H.hu k).1 j) (isKummerRoot_pow H.hz (H.hu (k + j)).1 (p ^ j))
-  have u0 := pow_ne_zero (p ^ j) (H.hu (k + j)).1.1
-  have g0 := div_ne_zero (H.hu k).1.1 u0
-  have e := (div_mul_cancel₀ (u k) u0).symm
-  refine ⟨_, h, by simp [(H.hu _).2], e, ?_⟩
-  have := derivation_mul_div_mul_eq_add D g0 u0
-  rw [← e, g2_dp D (H.hu _).1.1, Nat.cast_pow] at this
-  rw [this, v.map_sub, add_sub_cancel_right]
-  simpa [H.dx] using abv_mul_logDeriv_le_abv_mul_deriv H.sm h 1
-theorem val_prime_lt_one : v p < 1 := g2_v1 H.hc (H.hz 1).1
-theorem c2_p0 : v p ≠ 0 := by rw [← map_natCast (algebraMap (Qb p) T.KK), H.hc]; exact norm_ne_zero_iff.2 (Nat.cast_ne_zero.2 hp.1.ne_zero)
-theorem val_pow_mul_levelForm_sub_lt_one (k : ℕ) : v (p ^ k * c2m T D m u k - m) < 1 := by
-  cases k with
-  | zero => simp [c2m]
-  | succ k =>
-    obtain ⟨M, h, le⟩ := (H.ld.2.and (eventually_ge_atTop (k + 1))).exists
-    obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le le
-    obtain ⟨-, -, -, -, e⟩ := c2_rel H (k + 1) j
-    refine st_tr H.hv ?_ (h _ (H.hu _).1)
-    rw [levelForm_succ_eq_logDeriv₂, v.map_sub, pow_add _ (k + 1), mul_div_assoc, mul_assoc, ← mul_sub, mul_comm, pow_succ]
-    exact abv_mul_lt_one e (abv_mul_lt_one (st_p1 (val_prime_lt_one H).le _) (val_prime_lt_one H))
-theorem c2_v1 (k : ℕ) : v p ^ k * v (c2m T D m u k) = 1 := by rw [← map_pow, ← map_mul]; exact g2_one H.hv (val_pow_mul_levelForm_sub_lt_one H k) H.lg.1
-theorem c2_v2 (k : ℕ) : v (p * c2m T D m u (k + 1)) = v (c2m T D m u k) :=
-  mul_left_cancel₀ (pow_ne_zero k (c2_p0 H)) (by rw [map_mul, ← mul_assoc, ← pow_succ, c2_v1 H, c2_v1 H])
-theorem c2_sup (k : ℕ) : Subgroup.zpowers (T₀ ^ p ^ k) ⊔ CyclicTowerLevel τ (k + 1) = CyclicTowerLevel τ k := by
-  refine le_antisymm (sup_le (Subgroup.zpowers_le.2 (mem_iff_pow_dvd.2 (by rw [toAdd_map_generator_pow H, Nat.cast_pow]))) fun d o => mem_iff_pow_dvd.2 ((pow_dvd_pow _ k.le_succ).trans (mem_iff_pow_dvd.1 o))) fun d o => ?_
-  obtain ⟨t, ht⟩ := mem_iff_pow_dvd.1 o
-  rw [← mul_inv_cancel_left ((T₀ ^ p ^ k) ^ t.appr 1) d]
-  refine Subgroup.mul_mem_sup (Subgroup.npow_mem_zpowers _ _) (mem_iff_pow_dvd.2 ?_)
-  rw [map_mul, map_inv, ← pow_mul, toAdd_mul, toAdd_inv, toAdd_map_generator_pow H, ht, Nat.cast_mul, Nat.cast_pow, neg_add_eq_sub, ← mul_sub, pow_add]
-  exact mul_dvd_mul_left _ (g2_as t 1)
-theorem c2_dn {k : ℕ} {z : T.KK} (h : z ∈ fx (Qb p) T.af (CyclicTowerLevel τ (k + 1))) (h' : T.af (T₀ ^ p ^ k) z = z) : z ∈ fx (Qb p) T.af (CyclicTowerLevel τ k) := by
-  rw [← c2_sup H, tower_mem_fixedField_iff T]
-  exact fun c hc => (sup_le (Subgroup.zpowers_le.2 h') ((tower_mem_fixedField_iff T _ _).1 h) : _ ≤ (MulAction.stabilizer (RingAut T.KK) z).comap T.af) hc
-theorem generator_pow_pow_mem_levelSubgroup_succ₂ (k : ℕ) : (T₀ ^ p ^ k) ^ p ∈ CyclicTowerLevel τ (k + 1) := mem_iff_pow_dvd.2 (by rw [← pow_mul, toAdd_map_generator_pow H, pow_succ]; simp)
-theorem c2_a1 (k : ℕ) : T.af (T₀ ^ p ^ k) (u (k + 1)) = ζ 1 • u (k + 1) := by rw [c2_act H, add_comm, zeta_add_pow_prime_pow₂ H]
-theorem c2_up (k : ℕ) : u (k + 1) ^ p ∈ fx (Qb p) T.af (CyclicTowerLevel τ k) :=
-  c2_dn H (pow_mem (levelParameter_mem_fixedField H _) p) (by rw [map_pow, c2_a1 H, smul_pow, (pow_one p ▸ (H.hz 1).1.1 :), one_smul])
-theorem c2_st {k : ℕ} {s : T.KK} (h : IsSmoothWithCoordinate v D (fx _ T.af (CyclicTowerLevel τ k)) s) (h' : v (D s) = v (c2m T D m u k)) : IsSmoothWithCoordinate v D (fx _ T.af (CyclicTowerLevel τ (k + 1))) (u (k + 1) - 1) ∧ ∀ a ∈ fx (Qb p) T.af (CyclicTowerLevel τ (k + 1)),
-    (∃ b : Fin p → fx (Qb p) T.af (CyclicTowerLevel τ k), a = ∑ i, (b i).1 * (u (k + 1) - 1) ^ i.1 ∧ ∀ i, v (b i) ≤ v a) ∧ v (T.af (T₀ ^ p ^ k) a - a) ≤ ‖ζ 1 - 1‖ * v a := by
-  have hζ : IsPrimitiveRoot (ζ 1) p := by simpa only [pow_one] using (H.hz 1).1
-  have u0 := (H.hu (k + 1)).1.1
-  have e4 := adjoin_eigenvector_eq_fixedField T (c2_op H (k + 1)) (Subgroup.mem_normalizer_iff''.2 fun d => ⟨fun o => conj_mem_levelSubgroup₄ o _, fun o => mem_iff_pow_dvd.2 (by simpa using mem_iff_pow_dvd.1 o)⟩) (generator_pow_pow_mem_levelSubgroup_succ₂ H k) hζ (levelParameter_mem_fixedField H _) u0 (c2_a1 H k)
-  rw [c2_sup H] at e4
-  let σ : T.KK ≃ₐ[fx _ T.af (CyclicTowerLevel τ k)] T.KK := AlgEquiv.ofRingEquiv (f := T.af (T₀ ^ p ^ k)) fun z => (tower_mem_fixedField_iff T _ _).1 z.2 _ (mem_iff_pow_dvd.2 (by rw [toAdd_map_generator_pow H, Nat.cast_pow]))
-  obtain ⟨-, s1, s2⟩ := (s0_holds p T.KK v D _ Y.odd H.hv H.hc s h).2 _ (sub_mem (c2_up H k) (one_mem _))
-  have s3 := s2 ((s1 (abv_sub_le_of_le H.hv (st_p1 (H.hu _).2.le _) v.map_one.le)).2 (by
-    rw [h', ← c2_v2 H, levelForm_succ_eq_logDeriv₂, ← g2_dp D u0, map_sub, D.map_one_eq_zero, sub_zero, map_div₀, v.map_pow, (H.hu _).2, one_pow, div_one]))
-  obtain ⟨a1, -, -, a2⟩ := y_ST p T.KK v D _ Y.odd H.hv H.hc (ζ 1) 1 _ (u (k + 1)) (u (k + 1) - 1) σ _ _
-    ⟨hζ, (g2_nz hζ).1.trans_eq norm_one.symm, norm_one.le, s3, by simp, by simp, c2_a1 H k⟩ e4.symm rfl
-  exact ⟨a1, fun a ha => ⟨(a2 a ha).1, by have := (a2 a ha).2.1; rwa [norm_one, mul_one] at this⟩⟩
 end
 end ProPGrothendieck.CurveTowers.C

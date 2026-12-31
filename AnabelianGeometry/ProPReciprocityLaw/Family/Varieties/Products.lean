@@ -200,21 +200,6 @@ theorem ratios_prod_iff (hA : IsPeriodMatrix A) (hB : IsPeriodMatrix B) (Q : ℂ
   exact ⟨fun δ δ' => by simpa [div_self hβ] using key δ δ' β β,
     fun δ δ' => by simpa [div_self hα] using key α α δ δ'⟩
 
-theorem moduliField_prod (hA : IsPeriodMatrix A) (hB : IsPeriodMatrix B) :
-    moduliField (prod A B) = moduliField A ⊔ moduliField B := by
-  have key := ratios_prod_iff hA hB
-  refine le_antisymm (IntermediateField.adjoin_le_iff.2 ?_) ?_
-  · rintro x (hx | ⟨β, β', rfl⟩)
-    · exact le_sup_left (a := moduliField A) (IntermediateField.subset_adjoin _ _ (.inl hx))
-    · exact (key (· ∈ moduliField A ⊔ moduliField B) mul_mem).2
-        ⟨fun _ _ => le_sup_left (a := moduliField A) (ratio_mem_moduliField _ _ _),
-          fun _ _ => le_sup_right (a := moduliField A) (ratio_mem_moduliField _ _ _)⟩ β β'
-  obtain ⟨kA, kB⟩ := (key (· ∈ moduliField (prod A B)) mul_mem).1 (ratio_mem_moduliField _)
-  refine sup_le (IntermediateField.adjoin_le_iff.2 ?_) (IntermediateField.adjoin_le_iff.2 ?_) <;>
-    rintro x (hx | ⟨β, β', rfl⟩)
-  exacts [IntermediateField.subset_adjoin _ _ (.inl hx), kA β β',
-    IntermediateField.subset_adjoin _ _ (.inl hx), kB β β']
-
 theorem isVarietyOver_prod_iff {S : Set ℂ} (hA : IsPeriodMatrix A) (hB : IsPeriodMatrix B) :
     IsVarietyOver S (prod A B) ↔ IsVarietyOver S A ∧ IsVarietyOver S B := by
   simp only [IsVarietyOver, hA, hB, isPeriodMatrix_prod hA hB, true_and]
@@ -247,11 +232,6 @@ theorem carries_prod_iff (hA : IsPeriodMatrix A) (hA' : IsPeriodMatrix A') (hB :
     c * coord A' y' α / σ (coord A y α), fun δ => ?_⟩ <;> rw [div_mul_eq_mul_div]
   · exact eq_div_of_mul_eq ((map_ne_zero σ).2 hβ) (by linear_combination key δ β)
   · exact eq_div_of_mul_eq ((map_ne_zero σ).2 hα) (by linear_combination key α δ)
-
-theorem isConjugate_prod_iff (hA : IsPeriodMatrix A) (hA' : IsPeriodMatrix A') (hB : IsPeriodMatrix B)
-    (hB' : IsPeriodMatrix B') :
-    IsConjugate σ (prod A B) (prod A' B') ↔ IsConjugate σ A A' ∧ IsConjugate σ B B' :=
-  (and_congr_right' (carries_prod_iff hA hA' hB hB' 0 0)).trans and_and_left
 
 theorem isTateMatrix_prod {l : ℕ} [Fact l.Prime] (hA : IsPeriodMatrix A) (hA' : IsPeriodMatrix A')
     (hB : IsPeriodMatrix B) (hB' : IsPeriodMatrix B') {γ δ} (hγ : IsTateMatrix (l := l) σ A A' γ)

@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.SectionTwo.LemmasPart12.Part06
 import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.SemilinearExtension
-import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.CoveringCorrespondences.Projection
 
 noncomputable section
 namespace ProPGrothendieck.MotivicMarkedExtensions.G

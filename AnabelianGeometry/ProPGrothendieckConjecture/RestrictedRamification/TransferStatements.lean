@@ -20,12 +20,7 @@ def ComponentsTrivialAt (T : Set (Ideal (𝓞 K))) : Prop := ∃ r, ∀ ν I, Is
 end
 def ReciprocityModPrimePower (p m j : ℕ) (K N : Type) [Field K] [NumberField K] [Field N] [Algebra K N] : Prop := ∀ ψ ∈ ContinuousCharactersModN (p ^ j) (N ≃ₐ[K] N), ∀ d, Fd m ψ d →
   ComponentsTrivialAt m d {v | ∀ w : Ideal (𝓞 N), w.IsMaximal → w.comap (algebraMap _ _) = v → stabilizer _ w ≤ ψ.ker}
-def Lc (p m j : ℕ) (K N : Type) [Field K] [NumberField K] [Field N] [Algebra K N] : Prop := ∀ ψ ∈ ContinuousCharactersModN (p ^ j) (N ≃ₐ[K] N), ∀ d (w : Ideal (𝓞 N)), Fd m ψ d → IsPlaceOver₃ m w → ComponentsTrivialAt m d {w.comap (algebraMap _ _)} → stabilizer _ w ≤ ψ.ker
 def ReciprocityAllExponents : Prop := ForallNumberFieldExtensions fun p m _ K N _ _ _ _ => ∀ j, ReciprocityModPrimePower p m j K N
-def L1 : Prop := ForallNumberFieldExtensions fun p m _ K N _ _ _ _ => Lc p m 1 K N
-def LocalCompatibilityAllPowers : Prop := ForallNumberFieldExtensions fun p m _ K N _ _ _ _ => ∀ j, Lc p m j K N
-def LocalPowersAndCharacters : Prop := ForallNumberFieldExtensions fun p m _ K N _ _ _ _ => ∀ w : Ideal (𝓞 N), IsPlaceOver₃ m w → ∀ v, v = w.comap (algebraMap (𝓞 K) _) → (∀ j, ∃ r, ∀ ν : 𝓞 K, ν - 1 ∈ v ^ r → ∃ y : N, y ^ p ^ j = algebraMap K N ν ∧ ∀ g : N ≃ₐ[K] N, g • w = w → g y = y) ∧
-  (ContinuousCharactersModN p (stabilizer (N ≃ₐ[K] N) w)).encard = p ^ 2 * Nat.card (𝓞 K ⧸ (Ideal.span {(p : 𝓞 K)} ⊔ v ^ Module.finrank ℚ K)) ∧ ∀ φ ∈ ContinuousCharactersModN p (stabilizer (N ≃ₐ[K] N) w), ∃ ψ ∈ ContinuousCharactersModN p (N ≃ₐ[K] N), ∀ g, φ g = ψ g
 def IdealsRepresentElements : Prop := ForallNumberFieldExtensions fun p m _ K N _ _ _ _ => (∀ j (g : N ≃ₐ[K] N), ∃ I, IsNonzeroCoprimeIdeal m I ∧ ∀ ψ ∈ ContinuousCharactersModN (p ^ j) (N ≃ₐ[K] N), ∀ d, Fd m ψ d → om d I = ψ g) ∧ ∀ s, ∀ᶠ j in Filter.atTop, ∀ I I', IsNonzeroCoprimeIdeal m I → IsNonzeroCoprimeIdeal m I' →
   (∀ ψ ∈ ContinuousCharactersModN (p ^ j) (N ≃ₐ[K] N), ∀ d, Fd m ψ d → om d I = om d I') → ∃ (t : ℕ) (a a' : 𝓞 K), ¬ p ∣ t ∧ (m : 𝓞 K) ^ s ∣ a - 1 ∧ (m : 𝓞 K) ^ s ∣ a' - 1 ∧ a ≠ 0 ∧ I ^ t * Ideal.span {a} = I' ^ t * Ideal.span {a'}
 end ProPGrothendieck.RestrictedRamification

@@ -14,10 +14,7 @@ variable {O K A Z : Type} [CommRing O] [Field K] [Algebra O K] [CommRing A] [Alg
 def q : ℕ := D.p ^ D.f
 def w : A := algebraMap O A D.π
 def pe (z : Z) : ℕ := Function.minimalPeriod D.fr z
-def FrobeniusInterpolationSum (j r : ℕ) (z : Z) (u : A) : K := ∑ i ∈ Finset.range (D.c + 1), D.κ i * D.φ (D.F^[j - i + 1] (u * ∏ i' ∈ (Finset.range (D.c + 1)).erase i, (D.t - algebraMap O A (D.ev z D.t ^ D.q ^ (j - i')))) *
-  D.F ((∑ b ∈ Finset.range (D.q ^ (j - i)), D.ev z D.t ^ b • D.t ^ (D.q ^ (j - i) - 1 - b)) * ∑ x, D.ev z (D.eb x) • D.ea x) * D.t ^ r)
 def Lw : Prop := ∀ M : ℕ, ∃ n₀, ∀ n ≥ n₀, ∀ d, ∀ h ∈ D.G d, d ^ 100 ≤ D.q ^ (88 * n) → (∀ z ∈ D.low, D.pe z ≤ n → D.ev z h = 0) → HasOrderAtLeast₃ D.π M (D.φ h)
-def R1 : Prop := ∃ (T : Finset Z) (j₀ : ℕ), ∀ j ≥ j₀, ∀ z ∈ D.low, z ∉ T → 7 * D.pe z ≤ 10 * j → ∃ (g : ℕ → K) (g' : A → K), ∀ r < D.q, ∀ u ∈ D.G (D.q ^ j), HasOrderAtLeast₃ D.π (D.s * j) (D.FrobeniusInterpolationSum j r z u - g r * g' u)
 end FrobeniusSlopeData
 end FrobeniusSlopes
 end G

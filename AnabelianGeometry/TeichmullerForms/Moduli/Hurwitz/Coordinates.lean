@@ -15,9 +15,6 @@ def tangent (t : A →ₐ[k] B) : Submodule B (A →ₗ[k] B) where
   add_mem' h h' a b := by simp only [LinearMap.add_apply, h a b, h' a b]; ring
   smul_mem' c δ h a b := by simp only [LinearMap.smul_apply, h a b, smul_eq_mul]; ring
 
-theorem mem_tangent {t : A →ₐ[k] B} {δ : A →ₗ[k] B} :
-    δ ∈ tangent t ↔ ∀ a b, δ (a * b) = δ a * t b + t a * δ b := .rfl
-
 theorem comp_mem_tangent (t : A →ₐ[k] B) (D : Derivation k A A) :
     t.toLinearMap ∘ₗ D.toLinearMap ∈ tangent t := fun a b => by simp; ring
 

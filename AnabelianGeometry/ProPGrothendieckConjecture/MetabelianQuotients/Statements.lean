@@ -1,5 +1,4 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.MetabelianQuotients
-import AnabelianGeometry.ProPGrothendieckConjecture.MetabelianStatement
 import AnabelianGeometry.ProPGrothendieckConjecture.Main
 import AnabelianGeometry.ProPGrothendieckConjecture.DifferentialForms.Main
 

@@ -91,15 +91,5 @@ theorem tow_C (h : ClassHypotheses₂ p) (h3 : LevelTower.SmallSubgroupCleanQuot
   obtain ⟨x', b1, b2, T, b3, -, b4⟩ := hch M z (hle.trans inf_le_right) hf hl ha _ (hv x _ hx a4)
   exact ⟨_, a4, x', b1, b2, T, b3, b4⟩
 
-variable (p) in
-def TowerProperty : Prop := ∀ (X : ClosedSurfaceGroupGalois.L0.Base p) (A : Arith X), ClosedSurfaceClasses.L0.HasUniformSymmetricWeights p X → NoStableMaximalProcyclicClass p X.ρ → ∃ T : Pre A, T.Tower
-
-theorem tow_T (h : ClassHypotheses₂ p) (hT : CofinalClassesFromTowers p) : TowerProperty p := by
-  intro B A hH hns
-  obtain ⟨X, rfl, -⟩ := h.ex.2.2.1 B hH
-  obtain ⟨M, z, -, -, -, -, ⟨x, hx⟩, h1⟩ := hT X A (fun c hc _ => hns c hc) ⊤ isOpen_univ
-  obtain ⟨-, -, -, -, -, T, hT, -⟩ := h1 x hx
-  exact ⟨T, hT⟩
-
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q

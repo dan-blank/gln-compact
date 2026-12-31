@@ -10,20 +10,6 @@ open B HR RamifiedWittVectors AffineCurveCorrespondences Loc FunctionFieldLFunct
 
 noncomputable section
 
-structure FermatSystemFamily (p : ℕ) [Fact p.Prime] where
-  𝒪 : ValuationSubring (EllAdicAlgClosure 2)
-  r₀ : 𝒪 →+* k0 p
-  θ : k0 p →*₀ EllAdicAlgClosure 2
-  jp : EllAdicAlgClosure 2 ≃+* Qpa p
-  Y : Cv (K0 p)
-  r : ℕ
-  ρ : Fin r → (Y.G →* G2 2)
-  h : Fin r → G0 p → Qpa p
-  ν₀ : Fin r
-  x : Qpa p
-  δ : G0 p → Qpa p
-  T : Set (Fin r)
-  xs : Fin r → ℕ
 structure HahnSeriesLocalField (p : ℕ) [Fact p.Prime] where
   κ : Type
   P : Type

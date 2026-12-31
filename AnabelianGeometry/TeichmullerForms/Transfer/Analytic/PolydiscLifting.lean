@@ -79,47 +79,4 @@ theorem exists_isSection_of_diff_le {δ : M → ℝ} (hδ : ∀ p, SmoothAt ℝ 
   exact ⟨f, ⟨isOpen_ball, fun x hx => (hf x hx).1.continuousWithinAt,
     fun x hx => by simp [(hf x hx).2.1, g, hn'.ne']⟩, hfp⟩
 
-theorem IsMorphism.exists_lift {π : N → M} (hπ : IsMorphism π) (hp : IsProperMap π) (h : IsSection s U)
-    (hU : Convex ℝ U) (hx : x ∈ U) {q : N} (hq : π q = s x) :
-    ∃ s', IsSection s' U ∧ s' x = q ∧ ∀ y ∈ U, π (s' y) = s y := by
-  classical
-  have hl : IsLocalHomeomorph π := IsLocalHomeomorph.of_comp
-    ((funext hπ.proj_eq : M.proj ∘ π = N.proj) ▸ N.isLocalHomeomorph) M.isLocalHomeomorph hπ.continuous
-  have hc : IsCoveringMap π := isCoveringMap_iff_isCoveringMapOn_univ.2 <|
-    hp.isClosedMap.isCoveringMapOn_of_isLocalHomeomorphOn (fun a _ =>
-      (hp.isCompact_preimage isCompact_singleton).finite (hl.isLocalHomeomorphOn.isDiscrete_of_image
-        ((finite_singleton a).subset (image_preimage_subset _ _)).isDiscrete)) hl.isLocalHomeomorphOn
-  have := hU.contractibleSpace ⟨x, hx⟩
-  have := h.isOpen.locallyPathConnectedSpace
-  obtain ⟨f, ⟨h1, h2⟩, -⟩ := hc.existsUnique_continuousMap_lifts
-    ⟨fun y : U => s y, h.continuousOn.comp_continuous continuous_subtype_val Subtype.prop⟩ ⟨x, hx⟩ q hq
-  have h3 (y : U) : π (f y) = s y := congrFun h2 y
-  refine ⟨fun y => if hy : y ∈ U then f ⟨y, hy⟩ else q, ⟨h.isOpen, ?_, fun y hy => ?_⟩, by simp [hx, h1],
-    fun y hy => by simp [hy, h3]⟩
-  · exact continuousOn_iff_continuous_domRestrict.2 (f.continuous.congr fun y => by simp)
-  · simp [hy, ← hπ.proj_eq, h3, h.proj_eq y hy]
-
-section affine
-variable {F : Type} [Field F] [Algebra Qbar F] {C : Coordinates F d} {ι : Qbar →+* ℂ} {R R' : AffineModel C}
-  (hR : R.ring ≤ R'.ring) (hi : ∀ f ∈ R'.ring, IsIntegral R.ring f)
-include hi
-
-theorem isProperMap_restrict_of_isIntegral : IsProperMap (restrict (ι := ι) hR) := by
-  have hc := (isMorphism_restrict (ι := ι) hR).continuous
-  refine isProperMap_iff_isCompact_preimage.2 ⟨hc, fun K hK => ?_⟩
-  obtain ⟨g, hg⟩ := R.fg
-  have hgR : (g : Set F) ⊆ R.ring := hg ▸ Algebra.subset_adjoin
-  obtain ⟨c, hb⟩ := hK.bddAbove_image (continuous_size g.finite_toSet).continuousOn
-  refine (isCompact_of_isIntegral (hgR.trans hR) (hg ▸ hi) c).of_isClosed_subset (hK.isClosed.preimage hc)
-    fun p hp f hf => ?_
-  rw [← value_restrict hR p (hgR hf)]
-  exact (norm_le_size _ g.finite_toSet hf).trans (hb ⟨_, hp, rfl⟩)
-
-theorem IsSection.exists_lift {s : (Fin d → ℂ) → R.domain ι} (h : IsSection s U) (hU : Convex ℝ U) (hx : x ∈ U)
-    {q : R'.domain ι} (hq : restrict hR q = s x) :
-    ∃ s', IsSection s' U ∧ s' x = q ∧ ∀ y ∈ U, restrict hR (s' y) = s y :=
-  (isMorphism_restrict hR).exists_lift (isProperMap_restrict_of_isIntegral hR hi) h hU hx hq
-
-end affine
-
 end MainClauses.AnabelianReciprocity.Forms.Transfer.Analytic

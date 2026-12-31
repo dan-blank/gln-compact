@@ -224,24 +224,4 @@ theorem c2_d1 {P : (Qb p)[X]} (hP : ∀ i, ‖P.coeff i‖ ≤ 1) {w : Qb p} (hw
   have := ((r2_Gev (fun i => ⟨a i, r2_O.1 (a i)⟩) (r2_Gid _)).2 w 0 hw.le (by simp)).2
   simpa [← coeff_zero_eq_eval_zero, coeff_derivative] using this.trans_lt (by simpa using hw)
 
-theorem c2_inv {P : (Qb p)[X]} (hP : ∀ i, P.coeff i ∈ approximatePowersSubring F n h) (e : ‖P.coeff 1‖ = 1) {w : Qb p} (hw : ‖w‖ < 1) (m : P.eval w ∈ approximatePowersSubring F n h) : w ∈ approximatePowersSubring F n h := by
-  have k : ∀ j : ℕ, ∃ x ∈ approximatePowersSubring F n h, ‖w - x‖ ≤ ‖w‖ ^ (j + 1) := fun j => by
-    induction j with
-    | zero => exact ⟨0, zero_mem _, by simp⟩
-    | succ j ih =>
-      obtain ⟨x, xW, l⟩ := ih
-      have l1 := l.trans (pow_le_of_le_one (norm_nonneg _) hw.le (by omega))
-      have u : ‖(derivative P).eval x‖ = 1 := e ▸ c2_eq (e ▸ c2_d1 (fun i => (hP i).1) (by simpa using norm_sub_lt_of_lt_of_lt₂ hw (l1.trans_lt hw)))
-      have u0 : (derivative P).eval x ≠ 0 := fun d => by simp [d] at u
-      obtain ⟨Q, hQ, eQ⟩ := r2_tay hP xW
-      refine ⟨_, add_mem xW (mul_mem (sub_mem m (eval_mem_subring_of_coeff_mem hP xW)) (inv_mem_approximatePowersSubring_of_norm_one (eval_mem_subring_of_coeff_mem (coeff_derivative_mem_subring₂ hP) xW) u).1), ?_⟩
-      have := eQ (w - x)
-      rw [sub_add_cancel] at this
-      rw [norm_sub_rev, show x + (P.eval w - P.eval x) * ((derivative P).eval x)⁻¹ - w = (w - x) ^ 2 * Q.eval (w - x) * ((derivative P).eval x)⁻¹ by rw [this]; field_simp; ring]
-      refine r2_mul (r2_mul ?_ ((r2_Gev (fun i => ⟨hQ i, (hQ i).1⟩) (r2_Gid _)).2 _ 0 (l1.trans hw.le) (by simp)).1) (by simp [u])
-      rw [norm_pow, sq, pow_succ _ (j + 1)]
-      gcongr
-  obtain ⟨j, hj⟩ := exists_pow_lt_of_lt_one ((norm_pos_iff.2 (by exact_mod_cast hp.out.ne_zero)).trans_le h.1) hw
-  obtain ⟨x, xW, l⟩ := k j
-  exact c2_nr xW (l.trans ((pow_le_pow_of_le_one (norm_nonneg _) hw.le (by omega)).trans hj.le))
 end ProPGrothendieck.CurveTowers.R

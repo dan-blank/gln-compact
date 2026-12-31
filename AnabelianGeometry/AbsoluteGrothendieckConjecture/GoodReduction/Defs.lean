@@ -38,7 +38,6 @@ structure GoodReductionData₂ (X : Cv k) (Y : Cv κ) where
   good : ∃ g : ℕ, IsRiemannGenus k X.F g ∧ IsRiemannGenus κ Y.F g
   div : ∀ (f : O) (D : Dv k X.F), r f ≠ 0 → IsDiv X (f : X.F) D → IsDiv Y (r f) (Finsupp.mapDomain red D)
 variable {X : Cv k} {Y : Cv κ} (R : GoodReductionData₂ X Y)
-def GoodReductionData₂.Reg (P : Place κ Y.F) (f : X.F) : Prop := ∀ Q : Place k X.F, R.red Q = P → f ∈ Q.1
 def GoodReductionData₂.Iso (τ : k ≃+* k) (σ : RingAut X.F) : Prop :=
   Semi (X := X) (Y := X) τ σ ∧ (∀ c : k, ‖τ c‖ = ‖c‖) ∧ ∀ f : X.F, σ f ∈ R.O ↔ f ∈ R.O
 def GoodReductionData₂.Bar (σ : RingAut X.F) (s : RingAut Y.F) : Prop :=

@@ -40,8 +40,6 @@ instance : One (twistedGroupRing cc) := ⟨fun k => if k = 0 then 1 else 0⟩
 theorem twistedGroupRing.co_mul (x y : twistedGroupRing cc) (k : ι) :
     (x * y).co cc k = ∑ a, cc.c a (k - a) * x.co cc a * y.co cc (k - a) := rfl
 
-theorem twistedGroupRing.co_one (k : ι) : (1 : twistedGroupRing cc).co cc k = if k = 0 then 1 else 0 := rfl
-
 def twistedGroupRing.single (a : ι) (x : A) : twistedGroupRing cc := fun k => if k = a then x else 0
 
 theorem twistedGroupRing.single_mul_single (a b : ι) (x y : A) :
@@ -240,24 +238,6 @@ instance twistedGroupRing.instNormedAlgebra [Fact (∀ a b, ‖cc.c a b‖ ≤ 1
     exact twistedGroupRing.norm_co_le cc x k
 
 end Alg
-
-section Der
-
-variable {A : Type} [CommRing A] (cc : symmetricTwoCocycle ι A)
-
-def twistedGroupRing.der (D : A →+ A) (β : ι → A) : twistedGroupRing cc →+ twistedGroupRing cc where
-  toFun x := fun k => β k * x.co cc k + D (x.co cc k)
-  map_zero' := by
-    funext k
-    show β k * 0 + D 0 = 0
-    simp
-  map_add' x y := by
-    funext k
-    show β k * (x k + y k) + D (x k + y k) = (β k * x k + D (x k)) + (β k * y k + D (y k))
-    rw [map_add]
-    ring
-
-end Der
 
 end
 

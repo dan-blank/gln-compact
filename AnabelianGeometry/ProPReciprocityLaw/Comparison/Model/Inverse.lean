@@ -116,15 +116,6 @@ theorem logSeries_mul (hf : constantCoeff f = 1) (hh : constantCoeff h = 1) :
   rw [pderiv_logSeries h1, map_add, pderiv_mul_eq]
   linear_combination -h * pderiv_logSeries hf k - f * pderiv_logSeries hh k
 
-theorem eq_of_logSeries_eq (hf : constantCoeff f = 1) (hh : constantCoeff h = 1)
-    (e : logSeries f = logSeries h) : f = h := by
-  have := IsAddTorsionFree.of_module_rat Q
-  obtain ⟨q, rfl⟩ : f ∣ h := (isUnit_iff_constantCoeff.2 (hf ▸ isUnit_one)).dvd
-  have hq : constantCoeff q = 1 := by simpa [hf] using hh
-  rw [logSeries_mul hf hq, left_eq_add] at e
-  rw [show q = 1 from pderiv.ext (fun k => by simp [← pderiv_logSeries hq k, e]) (by simp [hq]),
-    mul_one]
-
 end logarithm
 end Model
 open Model

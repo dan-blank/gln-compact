@@ -27,30 +27,4 @@ theorem triangular_generators_entries {R : Type} [CommRing R] (x s : Fin g ⊕ F
     exact (triangular_matrix_identities _ _ _ _).1
   rw [Sum.elim_comp_inl_inr, m1, (triangular_matrix_identities _ 0 _ 0).2.2]
   exact ⟨by simpa [Fin.forall_fin_two, and_assoc] using h3 i, by rintro _ rfl; simp⟩
-theorem exists_integral_cocycle_extending_generators (rv : FamiliesFromGenerators) [IsTopologicalGroup V] [CompactSpace V] [T2Space V] [TotallyDisconnectedSpace V] {a b : Fin g → V} (hP : ProP p V) (sf : IsProPSurfaceGroup p a b)
-    (ξ : Fin g ⊕ Fin g → PS p (Fin g ⊕ Fin g)) (h1 : ∀ i, ξ i ∈ s3O p _ ∧ constantCoeff (ξ i) = 0) (h2 : ∑ i, fx p i * ξ i = 0) :
-    ∃ (ch : V →* PS p _) (c : V → PS p _), ((∀ i, ch (Sum.elim a b i) = 1 + X i) ∧ ∀ I, (Continuous fun v => ch v I) ∧ ∀ v, ‖ch v I‖ ≤ 1 ∧ ch v 0 = 1) ∧
-      (∀ x y, c (x * y) = c x + ch x * c y) ∧ (∀ I, (Continuous fun v => c v I) ∧ ∀ v, ‖c v I‖ ≤ 1 ∧ c v 0 = 0) ∧ ∀ k, c (Sum.elim a b k) = ξ k := by
-  obtain ⟨α, β, e, m⟩ := triangular_generators_entries X ξ (fun i => by simp [isUnit_iff_constantCoeff]) (by rw [Finset.sum_add_distrib]; exact (Fintype.sum_sum_type _).symm.trans h2)
-    (P := fun x y => x ∈ s3O p _ ∧ constantCoeff y = 0) fun i => ⟨⟨add_mem (one_mem _) (s3_X i), constantCoeff_X i⟩, h1 i, ⟨zero_mem _, map_zero _⟩, one_mem _, map_zero _⟩
-  obtain ⟨ρ, r1, r2⟩ := rv p V g a b hP sf _ (Fin 2) α β e fun i k l I => ⟨((m i).1 k l).1 I, mk_c0 ((m i).1 k l).2⟩
-  replace r2 := fun i => (m i).2 _ (r2 i)
-  have t : ∀ v, ρ v 1 0 = 0 ∧ ρ v 1 1 = 1 := mk_ind hP sf ⟨⟨{v | ρ v 1 0 = 0 ∧ ρ v 1 1 = 1}, fun {x y} s t => by
-    rw [Set.mem_ofPred_eq, map_mul]; exact (triangular_mul_entries _ _ t).2.2 s⟩, by simp⟩
-    ((mk_cl (fun I => (r1 1 0 I).1) fun _ => continuous_const).inter (mk_cl (fun I => (r1 1 1 I).1) fun _ => continuous_const)) fun i => (r2 i).2.2
-  have c : ∀ v k l, constantCoeff (ρ v k l) = constantCoeff ((1 : Matrix _ _ (PS p _)) k l) := fun v k l => sub_eq_zero.1 ((map_sub _ _ _).symm.trans ((r1 k l 0).2 v).2)
-  obtain ⟨ch, h⟩ : ∃ ch : V →* PS p _, ∀ v, ch v = ρ v 0 0 := ⟨⟨⟨(ρ · 0 0), by simp⟩, fun x y => by simp only [map_mul]; exact (triangular_mul_entries _ _ (t y)).1⟩, fun _ => rfl⟩
-  refine ⟨ch, (ρ · 0 1), ?_⟩
-  simp only [h]
-  exact ⟨⟨fun i => (r2 i).1, fun I => ⟨(r1 0 0 I).1, fun v => ⟨((r1 0 0 I).2 v).1, (c v 0 0).trans (by simp)⟩⟩⟩, fun x y => by rw [map_mul]; exact (triangular_mul_entries _ _ (t y)).2.1,
-    fun I => ⟨(r1 0 1 I).1, fun v => ⟨((r1 0 1 I).2 v).1, (c v 0 1).trans (by simp)⟩⟩, fun i => (r2 i).2.1⟩
-theorem unipotent_matrix_property_of_filtration (rv : FamiliesFromGenerators) : UniversalKoszulDataExists := by
-  classical
-  intro p _ V _ _ _ _ _ _ g a b hP sf
-  obtain ⟨ch, -, ⟨h1, h2⟩, -⟩ := exists_integral_cocycle_extending_generators rv hP sf 0 (fun _ => ⟨zero_mem _, map_zero _⟩) (by simp)
-  have f : ∀ i : Fin g ⊕ Fin g, fx p i ∈ s3O p _ ∧ constantCoeff (fx p i) = 0 := by rintro (i | i) <;> simp [fx, s3_X]
-  choose ch' c k1 k2 using fun i j => exists_integral_cocycle_extending_generators rv hP sf (fun k => (if k = i then fx p j else 0) - if k = j then fx p i else 0)
-    (fun k => by split_ifs <;> simp [f, sub_mem]) (by simp [mul_sub, mul_comm (fx p i), -Fintype.sum_sum_type])
-  exact ⟨ch, c, h1, h2, fun i j => (show ch' i j = ch from MonoidHom.ext (mk_ind hP sf ((ch' i j).eqLocusM ch)
-    (mk_cl (fun I => ((k1 i j).2 I).1) fun I => (h2 I).1) fun k => ((k1 i j).1 k).trans (h1 k).symm)) ▸ k2 i j⟩
 end ProPGrothendieck.SurfaceGroupOuterActions.M

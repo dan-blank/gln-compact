@@ -83,13 +83,6 @@ def pull {X : Cv k} {Z : Cv k'} (a : X.F →+* Z.F) : J X →+ J Z :=
   if h : ∃ φ : J X →+ J Z, IsPull a φ then h.choose else 0
 open Classical in
 def push {X Z : Cv k} (a : X.F →+* Z.F) : J Z →+ J X := if h : ∃ φ : J Z →+ J X, IsPush a φ then h.choose else 0
-inductive Cor : ∀ X Y : Cv k, (J X →+ J Y) → (J Y →+ J X) → Prop
-  | emb {X Y : Cv k} (a : X.F →ₐ[k] Y.F) : Cor X Y (pull a.toRingHom) (push a.toRingHom)
-  | swap {X Y : Cv k} {φ : J X →+ J Y} {ψ : J Y →+ J X} : Cor X Y φ ψ → Cor Y X ψ φ
-  | zero {X Y : Cv k} : Cor X Y 0 0
-  | sub {X Y : Cv k} {φ φ' : J X →+ J Y} {ψ ψ' : J Y →+ J X} : Cor X Y φ ψ → Cor X Y φ' ψ' → Cor X Y (φ - φ') (ψ - ψ')
-  | comp {X Y Z : Cv k} {φ : J X →+ J Y} {ψ : J Y →+ J X} {φ' : J Y →+ J Z} {ψ' : J Z →+ J Y} :
-      Cor X Y φ ψ → Cor Y Z φ' ψ' → Cor X Z (φ'.comp φ) (ψ.comp ψ')
 def aJ {X : Cv k} (σ : RingAut X.F) : J X →+ J X := pull (X := X) (Z := X) (σ : X.F ≃+* X.F).toRingHom
 def Semi {X : Cv k} {Y : Cv k'} (τ : k → k') (σ : X.F → Y.F) : Prop :=
   ∀ c : k, σ (algebraMap k X.F c) = algebraMap k' Y.F (τ c)
@@ -97,9 +90,6 @@ def Model (k₀ : Type) [Field k₀] [Algebra k₀ k] (Γ : Subgroup (k ≃ₐ[k
   IsOpen (Γ : Set (k ≃ₐ[k₀] k)) ∧ (∀ γ : Γ, Semi (X := X) (Y := X) (γ : k ≃ₐ[k₀] k) (ρ γ)) ∧
     ∀ z : X.F, IsOpen {γ : Γ | ρ γ z = z}
 def Tor (X : Cv k) (n : ℕ) : Set (J X) := {x | n • x = 0}
-def DivisorClassCondition (p : ℕ) (X : Cv k) (x : J X) : Prop := ∃ (E : Dv k X.F) (f : X.F), Rep x E ∧
-  KaehlerDifferential.D k X.F f ≠ 0 ∧ ∀ (V : Place k X.F) (t h : X.F), IsUnif V t →
-    KaehlerDifferential.D k X.F f = h • KaehlerDifferential.D k X.F t → -(p : ℤ) * E V ≤ ord V h
 structure RankOneReductionValuation (X : Cv k) (Y : Cv k') where
   O : ValuationSubring X.F
   r : O →+* Y.F
@@ -107,10 +97,6 @@ structure RankOneReductionValuation (X : Cv k) (Y : Cv k') where
   cst : ∀ (c : k) (h : algebraMap k X.F c ∈ O), ∃ d : k', r ⟨_, h⟩ = algebraMap k' Y.F d
   cst' : ∀ d : k', ∃ (c : k) (h : algebraMap k X.F c ∈ O), r ⟨_, h⟩ = algebraMap k' Y.F d
   rk1 : ∀ c d : k, c ≠ 0 → algebraMap k X.F c ∈ O.nonunits → ∃ n : ℕ, algebraMap k X.F (c ^ n * d) ∈ O
-def RankOneReductionValuation.Good {X : Cv k} {Y : Cv k'} (_ : RankOneReductionValuation X Y) : Prop := ∃ g : ℕ, IsRiemannGenus k X.F g ∧ IsRiemannGenus k' Y.F g
-def RankOneReductionValuation.Reg {X : Cv k} {Y : Cv k'} (R : RankOneReductionValuation X Y) : Prop :=
-  (∃ h : algebraMap (RatFunc k) X.F RatFunc.X ∈ R.O, R.r ⟨_, h⟩ = algebraMap (RatFunc k') Y.F RatFunc.X) ∧
-    Module.finrank (RatFunc k') Y.F = Module.finrank (RatFunc k) X.F
 def IsReductionOfDivisorClasses {X : Cv k} {Y : Cv k'} (red : Place k X.F → Place k' Y.F) (ρ : J X →+ J Y) : Prop :=
   ∀ (x : J X) (D : Dv k X.F), Rep x D → Rep (ρ x) (Finsupp.mapDomain red D)
 end Pic

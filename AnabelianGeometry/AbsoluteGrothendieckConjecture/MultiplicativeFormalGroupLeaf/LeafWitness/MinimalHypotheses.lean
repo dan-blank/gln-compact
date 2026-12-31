@@ -43,11 +43,6 @@ def kummerDataOfOdd (P : discreteValuedGaloisData p Cp G) (hp3 : 3 ≤ p) (hT : 
   kummerDataOfSections P (levelRestrictionInjective_thm P hp3) (levelRestrictionSurjective_thm P hp3) (levelRestrictionNormLower_thm P hp3)
     (levelTaylorDataOfOdd P hp3 hT hJ)
 
-def leafSectionDataOfOdd (P : discreteValuedGaloisData p Cp G) (hp3 : 3 ≤ p) (hT : scaledLogTaylorFormula p Cp)
-    (hJ : taylorSectionCompatible P hp3) : leafSectionData P (kummerDataOfOdd P hp3 hT hJ) :=
-  leafSectionDataOfSections P hp3 (levelRestrictionInjective_thm P hp3) (levelRestrictionSurjective_thm P hp3) (levelRestrictionNormLower_thm P hp3)
-    (levelTaylorDataOfOdd P hp3 hT hJ)
-
 end
 
 end AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.RankOneLeafWitness

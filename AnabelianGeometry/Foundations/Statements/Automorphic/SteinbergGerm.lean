@@ -28,7 +28,6 @@ structure KirillovModel₂ (K X : Type) [Field K] [NormedAddCommGroup X] [InnerP
   wh : ∀ x, (∀ b, la (ρ (nb b) x) = ψ b * la x) ∧ ((∀ y, la (ρ (an y) x) = 0) → x = 0) ∧ ∀ z : Kˣ, ρ (mk ((z : K) • 1)) x = (ω z : ℂ) • x
 section D
 variable {K X : Type} [Field K] [NormedAddCommGroup X] [InnerProductSpace ℂ X] (P : KirillovModel₂ K X)
-def KirillovModel₂.c (x : X) (y : Kˣ) : ℂ := P.la (P.ρ (an y) x)
 def KirillovModel₂.H (n i j : ℤ) (u : G K) : Prop := u.1.det = 1 ∧ HasEntryOrders P.ν P.q n i j (u.1 - 1)
 end D
 end PadicSections.G.Sk

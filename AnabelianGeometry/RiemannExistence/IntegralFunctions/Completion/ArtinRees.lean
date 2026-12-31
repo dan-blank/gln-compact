@@ -195,9 +195,6 @@ def taylorQuotientMap (hb : VanishingOrderMemIdealPow) {n : ℕ} (x : Fin n → 
   map_add' g g' := by
     rw [artinReesFibreSeparation_lift_eq hb (g + g') (artinReesFibreSeparation_approx_add (approximatingPoly_spec g) (approximatingPoly_spec g')), map_add]
 
-theorem artinReesFibreSeparation_tau_apply (hb : VanishingOrderMemIdealPow) {n : ℕ} (x : Fin n → ℂ) (N : ℕ) (g : TaylorRing x N) :
-    taylorQuotientMap hb x N g = Ideal.Quotient.mk _ (approximatingPoly g) := rfl
-
 theorem artinReesFibreSeparation_tau_eq (hb : VanishingOrderMemIdealPow) {n : ℕ} {x : Fin n → ℂ} {N : ℕ} (g : TaylorRing x N) {P : MvPolynomial (Fin n) ℂ}
     (hP : AgreesWithPolyToOrder x N (g : (Fin n → ℂ) → ℂ) P) : taylorQuotientMap hb x N g = Ideal.Quotient.mk _ P :=
   artinReesFibreSeparation_lift_eq hb g hP
@@ -214,18 +211,12 @@ def polyToTaylorRing {n : ℕ} (x : Fin n → ℂ) (N : ℕ) : MvPolynomial (Fin
   map_zero' := Subtype.ext (funext fun w => by simp)
   map_add' P Q := Subtype.ext (funext fun w => by simp)
 
-theorem artinReesFibreSeparation_poly_apply {n : ℕ} (x : Fin n → ℂ) (N : ℕ) (P : MvPolynomial (Fin n) ℂ) (w : Fin n → ℂ) :
-    ((polyToTaylorRing x N P : TaylorRing x N) : (Fin n → ℂ) → ℂ) w = eval w P := rfl
-
 theorem artinReesFibreSeparation_tau_poly (hb : VanishingOrderMemIdealPow) {n : ℕ} (x : Fin n → ℂ) (N : ℕ) (P : MvPolynomial (Fin n) ℂ) :
     taylorQuotientMap hb x N (polyToTaylorRing x N P) = Ideal.Quotient.mk _ P :=
   artinReesFibreSeparation_tau_eq hb _ (artinReesFibreSeparation_approx_poly x N P)
 
 def taylorRingEval {n : ℕ} (x : Fin n → ℂ) (N : ℕ) (w : Fin n → ℂ) : TaylorRing x N →+* ℂ :=
   (Pi.evalRingHom (fun _ : Fin n → ℂ => ℂ) w).comp (TaylorRing x N).subtype
-
-theorem artinReesFibreSeparation_ev_apply {n : ℕ} (x : Fin n → ℂ) (N : ℕ) (w : Fin n → ℂ) (g : TaylorRing x N) :
-    taylorRingEval x N w g = (g : (Fin n → ℂ) → ℂ) w := rfl
 
 theorem map_det_vandermonde {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) {d : ℕ} (v : Fin d → R) :
     φ (Matrix.vandermonde v).det = (Matrix.vandermonde (fun i => φ (v i))).det := by

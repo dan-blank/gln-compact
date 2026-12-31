@@ -54,15 +54,6 @@ theorem exists_eval_lineSlope_eq_div_pow (x : Fin (n + 1) → ℂ) (m : MvPolyno
       MvPolynomial.eval_C, A5σ]
     field_simp; ring
 
-theorem exists_ge_eval_lineSlope_eq_div_pow (x : Fin (n + 1) → ℂ) (m : MvPolynomial (Fin n) ℂ) (M0 : ℕ) :
-    ∃ (mh : MvPolynomial (Fin (n + 1)) ℂ) (N : ℕ), M0 ≤ N ∧ ∀ w, w 0 ≠ x 0 →
-      MvPolynomial.eval (A5σ x w) m = MvPolynomial.eval w mh / (w 0 - x 0) ^ N := by
-  obtain ⟨mh, N, h⟩ := exists_eval_lineSlope_eq_div_pow x m
-  refine ⟨mh * (MvPolynomial.X 0 - MvPolynomial.C (x 0)) ^ M0, N + M0, by omega, fun w hw => ?_⟩
-  have hu : w 0 - x 0 ≠ 0 := sub_ne_zero.2 hw
-  rw [h w hw]; simp only [map_mul, map_pow, map_sub, MvPolynomial.eval_X, MvPolynomial.eval_C]
-  field_simp; ring
-
 theorem exists_polynomial_eval_linePoint (x : Fin (n + 1) → ℂ) (s : Fin n → ℂ) (q : MvPolynomial (Fin (n + 1)) ℂ) :
     ∃ g : ℂ[X], ∀ z, g.eval z = MvPolynomial.eval (A5ℓ x s z) q := by
   refine ⟨MvPolynomial.aeval (fun i => C (x i) + X * C ((Fin.cons 1 s : Fin (n + 1) → ℂ) i)) q, fun z => ?_⟩
@@ -102,11 +93,6 @@ def LineHomeomorph : ↑(A5V h x s) ≃ₜ Base (LineZeroSet h x s) where
     (continuous_subtype_val.comp continuous_subtype_val)).sub continuous_const) _
   continuous_invFun := Continuous.subtype_mk (Continuous.subtype_mk
     ((continuous_linePoint x).comp (continuous_const.prodMk continuous_subtype_val)) _) _
-
-theorem lineHomeomorph_val (w : ↑(A5V h x s)) : ((LineHomeomorph h x s w : Base (LineZeroSet h x s)) : ℂ) = (w.1 : Fin (n + 1) → ℂ) 0 - x 0 :=
-  rfl
-
-theorem lineHomeomorph_symm (z : Base (LineZeroSet h x s)) : (((LineHomeomorph h x s).symm z).1 : Fin (n + 1) → ℂ) = A5ℓ x s z := rfl
 
 variable {Y : Type} [TopologicalSpace Y] (p : Y → NonvanishingLocus₃ h)
 

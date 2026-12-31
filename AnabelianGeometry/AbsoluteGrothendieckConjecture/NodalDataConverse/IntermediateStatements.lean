@@ -68,28 +68,10 @@ def AmalgamationOfVertexExtensions : Prop := Lim_Cut p → ∀ (Γ : Subgroup (p
     ∃ (E : Type) (_ : Group E) (_ : TopologicalSpace E) (_ : IsTopologicalGroup E) (_ : CompactSpace E)
       (_ : T2Space E) (_ : TotallyDisconnectedSpace E) (π : E →* Γ) (i' : ∀ v : Fin (S.r + 1), (pr v).ker →* π.ker) (t' : Fin k → π.ker)
       (J : ∀ v : Fin (S.r + 1), B v →* E), Glued pr y Q π i' t' J
-def HT_Cut : Prop := p ≠ 2 → ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-    [TotallyDisconnectedSpace F] (ρ : H0 →* MulAut F) (g n : ℕ)
-    (α β : Fin g → F) (x : Fin n → F) (m : ℕ) (A : Fin m → Subgroup F) (f : Fin m → H0 → F),
-    IsOpen (H0 : Set (padicInertiaSubgroup p)) → ProP p F → isJointlyContinuousAction p H0 F ρ → MarkSys p α β x → Marked p ρ x →
-    (∀ (a : Fin m) (σ τ : H0), f a (σ * τ) = f a σ * ρ σ (f a τ)) →
-    (∀ (a : Fin m) (σ : H0), ∀ d ∈ A a, f a σ * ρ σ d * (f a σ)⁻¹ ∈ A a) →
-    (∀ (a : Fin m) (φ : A a → ℂ_[p]), isContinuousHomToCp p (A a) φ → φ ∈ Submodule.span ℂ_[p]
-      {ψ : A a → ℂ_[p] | isContinuousHomToCp p (A a) ψ ∧ ∃ w : ℤ, (w = 0 ∨ w = 1) ∧ ∀ (σ : H0) (d d' : A a),
-        (d' : F) = f a σ * ρ σ d * (f a σ)⁻¹ →
-          ψ d' = chi p ((σ : padicInertiaSubgroup p) : padicAbsGaloisGroup p) ^ w * ((σ : padicInertiaSubgroup p) : padicAbsGaloisGroup p) • ψ d}) →
-    (∀ l : F → ℤ_[p], IsHom p ⊤ l → (∀ a : Fin m, ∀ d ∈ A a, l d = 0) → ∀ (σ : H0) (z : F), l (ρ σ z) = l z) →
-    (∀ c : Fin n, ∃ (a : Fin m) (s : F), s * x c * s⁻¹ ∈ A a) →
-    ∀ φ : (⊤ : Subgroup F) → ℂ_[p], isContinuousHomToCp p ⊤ φ → φ ∈ Submodule.span ℂ_[p]
-      {ψ : (⊤ : Subgroup F) → ℂ_[p] | ∃ w : ℤ, (w = 0 ∨ w = 1) ∧ isCyclotomicEigenHom p ρ ⊤ H0 w ψ}
 def NSv {Γ : Subgroup (padicAbsGaloisGroup p)} {E : Type} [Group E] [TopologicalSpace E] [IsTopologicalGroup E] (π : E →* Γ)
     (D : Subgroup π.ker) {m : ℕ} (z : Fin m → D) : Prop :=
   ∀ c : D, MaxCyc c → c ∉ Cusp z → ¬ ∃ T : Finset D, ∀ γ ∈ ExtensionNormaliser π D, ∀ c' : D,
     ((c' : π.ker) : E) = γ * (c : π.ker) * γ⁻¹ → ∃ w ∈ T, ConjCyc w c'
-def Nod_Cut : Prop := p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
-    [TotallyDisconnectedSpace E] (π : E →* Γ) (g n : ℕ)
-    (α β : Fin g → π.ker) (x : Fin n → π.ker) (k : ℕ) (G : CuspidalGraphOfGroups π.ker k n), Hyp p π α β x → G.Good p x g →
-    E1 G = ⊤ → (∀ v : Fin (G.r + 1), NSv p π (G.D v) (G.z v)) → Nodes π x G.c
 def Loc_Cut : Prop := ReMarking p → p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (J : Type) (X : MarkedFunctionFieldAction p Γ J) (g m : ℕ) (ev : Fin m ≃ J)
     (h : ℤ_[p]ˣ) (ε : ℕ → Qb p), IsOpen (Γ : Set (padicAbsGaloisGroup p)) → X.IsMarkedCurveOfGenus g → 1 ≤ m → 3 ≤ 2 * g + m → CurveSurfaceGroup.Eps p ε →
     ∃ (B : Type) (_ : Group B) (_ : TopologicalSpace B) (_ : IsTopologicalGroup B) (_ : CompactSpace B)

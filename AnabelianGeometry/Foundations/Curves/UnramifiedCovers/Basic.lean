@@ -64,19 +64,6 @@ def IsKummerValue (n : ℕ) (ζ : k) {Om : Type} [Field Om] [Algebra F Om] (σ :
     IsDivOf k F f (n • (D : HDiv k F)) → ∀ r : Om, r ^ n = algebraMap F Om f →
       σ r = algebraMap F Om (algebraMap k F ζ) ^ a.val * r
 
-def KummerPairing : Prop :=
-  ∀ (k F : Type) [Field k] [IsAlgClosed k] [Field F] [Algebra k F], IsFunField k F →
-    ∀ (Om : Type) [Field Om] [Algebra F Om] [IsAlgClosure F Om] (l c : ℕ), l.Prime → 1 ≤ c →
-      (l : k) ≠ 0 → ∀ ζ : k, IsPrimitiveRoot ζ (l ^ c) →
-      ∃ kp : (Om ≃ₐ[F] Om) → (Pic0Tors k F (l ^ c) →+ ZMod (l ^ c)),
-        (∀ σ (x : Pic0Tors k F (l ^ c)), IsKummerValue (l ^ c) ζ σ (x : PicardZero k F) (kp σ x)) ∧
-        (∀ σ τ, kp (σ * τ) = kp σ + kp τ) ∧ Function.Surjective kp ∧
-        ∃ (F' : Type) (_ : Field F') (_ : Algebra k F') (_ : Algebra F F')
-          (_ : IsScalarTower k F F') (j : F' →ₐ[F] Om),
-          IsFunField k F' ∧ Nonempty (UnramifiedGaloisCover₂ k F F') ∧
-          Module.finrank F F' = Nat.card (Pic0Tors k F (l ^ c)) ∧
-          ∀ σ, kp σ = 0 ↔ ∀ x : F', σ (j x) = j x
-
 def IsFam (M : HDiv k F') (h : (F' ≃ₐ[F] F') → F') : Prop :=
   ∀ σ, h σ ≠ 0 ∧ IsDivOf k F' (h σ) (HDiv.push (ConstantPreservingAut₄ σ) M - M)
 
@@ -92,14 +79,6 @@ def FirstAuxiliaryTheorem : Prop :=
       (∃ Z : HDiv k F, M - c.pull Z ∈ Prin k F') ∧
         (Module.finrank F F' : ℤ) ∣ HDiv.deg M
 
-def NormOrNormalizerStatement : Prop :=
-  ∀ (k F F' : Type) [Field k] [IsAlgClosed k] [Field F] [Field F'] [Algebra k F] [Algebra k F']
-    [Algebra F F'] [IsScalarTower k F F'], IsFunField k F → IsFunField k F' → UnramifiedGaloisCover₂ k F F' →
-    ∀ l e : ℕ, l.Prime → (l : k) ≠ 0 → Module.finrank F F' = l ^ e →
-    (∃ τ₀ : F' ≃ₐ[F] F', ∀ σ, σ ∈ Subgroup.zpowers τ₀) →
-    ∀ f : F, f ≠ 0 → ∃ (a : k) (h : F'), a ≠ 0 ∧ h ≠ 0 ∧
-      algebraMap F F' f = algebraMap k F' a * ConjugateProduct F h
-
 def DivisorOfNorm : Prop :=
   ∀ (k F F' : Type) [Field k] [IsAlgClosed k] [Field F] [Field F'] [Algebra k F] [Algebra k F']
     [Algebra F F'] [IsScalarTower k F F'], IsFunField k F → IsFunField k F' →
@@ -111,16 +90,6 @@ def DivisorHilbert90 : Prop :=
     [Algebra F F'] [IsScalarTower k F F'], IsFunField k F → IsFunField k F' →
     ∀ (c : UnramifiedGaloisCover₂ k F F') (τ : F' ≃ₐ[F] F'), (∀ σ, σ ∈ Subgroup.zpowers τ) →
     ∀ E : HDiv k F', c.push E = 0 → ∃ M : HDiv k F', HDiv.push (ConstantPreservingAut₄ τ) M - M = E
-
-def CyclicCoverNormDivisor : Prop :=
-  ∀ (k F F' : Type) [Field k] [IsAlgClosed k] [Field F] [Field F'] [Algebra k F] [Algebra k F']
-    [Algebra F F'] [IsScalarTower k F F'], IsFunField k F → IsFunField k F' →
-    ∀ (c : UnramifiedGaloisCover₂ k F F') (l e : ℕ), l.Prime → (l : k) ≠ 0 → Module.finrank F F' = l ^ e →
-    ∀ τ : F' ≃ₐ[F] F', (∀ σ, σ ∈ Subgroup.zpowers τ) →
-    ∀ (D' : HDiv k F) (f' : F), f' ≠ 0 → IsDivOf k F f' ((l ^ e) • D') →
-      ∃ (M : HDiv k F') (h : F') (a : k), h ≠ 0 ∧ a ≠ 0 ∧
-        IsDivOf k F' h (HDiv.push (ConstantPreservingAut₄ τ) M - M - c.pull D') ∧
-        algebraMap F F' f' * ConjugateProduct F h = algebraMap k F' a
 
 end UnramifiedGaloisCover
 end G

@@ -343,11 +343,6 @@ theorem comap (h : IsCurveGroup D I m) {j : H →* G} (hj : IsOpenEmbedding j) {
     rw [← doubleCoset_eq_of_mem e]
     exact ⟨hi, mem_doubleCoset.2 ⟨1, Subgroup.one_mem _, z, hi ▸ hz, by simp⟩⟩
 
-theorem conj [CompactSpace G] [T2Space G] (h : IsCurveGroup D I m) (x : G) :
-    IsCurveGroup (conjugate x D) (fun b => conjugate x (I b)) m := by
-  simp only [conjugate_eq_map]
-  exact h.map (IsTopologicalGroup.continuous_conj x)
-
 theorem reindex_conj (h : IsCurveGroup D I m) (β : B' ≃ B) {I' : B' → Subgroup G}
     (hI : ∀ i, ∃ x ∈ D, I' i = conjugate x (I (β i))) : IsCurveGroup D I' m := by
   choose x hx hI using hI
@@ -408,12 +403,6 @@ theorem map [CompactSpace G] [T2Space H] {f : G →* H} {π : H →* LocalGalois
       (indicator_comp_mem_homs hf _ (Set.mapsTo_empty _ _) hφ) fun x => ?_)
     refine Set.indicator_eq_indicator ?_ (by simpa using hinv (f x))
     simp [N.mul_mem_cancel_right (N.inv_mem he), N.mul_mem_cancel_left he]
-
-theorem conj [CompactSpace G] [T2Space G] (h : IsComponent π N M m) {x : G} (hx : x ∈ π.ker) :
-    IsComponent π (conjugate x N) (fun b => conjugate x (M b)) m := by
-  have e : π.comp (MulAut.conj x).toMonoidHom = π := MonoidHom.ext fun y => by simp [π.mem_ker.1 hx]
-  simp only [conjugate_eq_map]
-  exact map (by rwa [e]) (IsTopologicalGroup.continuous_conj x)
 
 theorem lifts_conjugate (h : IsComponent π N M m) (b : B) {x : G} (hx : x ∈ N ⊓ π.ker) :
     ∀ᶠ σ in 𝓝 1, ∃ e ∈ N ⊓ conjugate x (M b), π e = σ :=

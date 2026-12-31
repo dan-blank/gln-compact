@@ -18,16 +18,10 @@ variable (f : Series G n A)
 
 theorem coeff_relabel (i j) : coeff i j (relabel e f) = coeff (e.symm i.1, i.2) j f := rfl
 
-theorem relabel_coord : relabel e (coord : Series G n A) = coord := rfl
-
 theorem poly_eq_relabel (p : A[X]) : (poly p : Series G' n A) = relabel e (poly p) :=
   aeval_algHom_apply (relabel e) coord p
 
 theorem smul_relabel (γ : G) : e γ • relabel e f = relabel e (γ • f) := by ext; simp [coeff_relabel]
-
-theorem map_relabel (φ : A →+* B) : map φ (relabel e f) = relabel e (map φ f) := rfl
-
-theorem mapCoeff_relabel (δ : A →+ B) : mapCoeff δ (relabel e f) = relabel e (mapCoeff δ f) := rfl
 
 theorem deriv_relabel : deriv (relabel e f) = relabel e (deriv f) := rfl
 

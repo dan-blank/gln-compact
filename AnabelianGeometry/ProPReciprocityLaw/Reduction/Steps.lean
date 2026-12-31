@@ -87,10 +87,4 @@ def GoodReductionCriterion : Prop :=
       w = 0) →
     HasGoodReduction ι Ω
 
-def GoodReductionOfQuotient : Prop :=
-  ∀ (p g g' : ℕ) [Fact p.Prime] (ι : ℂ →+* ℂ_[p]) (Ω : Matrix (Fin g) (Fin g) ℂ)
-    (Ω' : Matrix (Fin g') (Fin g') ℂ) φ, p ≠ 2 → IsPeriodMatrix Ω → IsPeriodMatrix Ω' →
-    IsHom Ω Ω' φ → (φ.map (Int.cast : ℤ → ℚ)).mulVec.Surjective → HasGoodReduction ι Ω →
-    HasGoodReduction ι Ω'
-
 end MainClauses.AnabelianReciprocity.ProP.Reduction

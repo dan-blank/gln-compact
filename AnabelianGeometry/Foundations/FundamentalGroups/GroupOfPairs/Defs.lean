@@ -2,7 +2,11 @@ import Mathlib
 import AnabelianGeometry.Foundations.FundamentalGroups.FrobeniusUniqueness.FrobeniusDensity
 import AnabelianGeometry.Foundations.FundamentalGroups.OpenSubgroupField.Density
 import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroTame.Statement
-import AnabelianGeometry.Foundations.Families.CurveModels.PositiveGenusReduction
+import AnabelianGeometry.Foundations.Statements.MarkedCurves.FamilyCalculus
+import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroMaximalIdeal.Statement
+import AnabelianGeometry.Foundations.Families.UltraproductLimits.GeneralIsomorphism
+import AnabelianGeometry.Foundations.Statements.MarkedCurves.FamilyData
+import AnabelianGeometry.Foundations.Families.UltraproductLimits.Isomorphism
 
 noncomputable section
 

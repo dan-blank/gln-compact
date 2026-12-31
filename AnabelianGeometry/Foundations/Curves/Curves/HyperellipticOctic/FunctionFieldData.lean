@@ -21,8 +21,6 @@ structure OcticCurveData where
 
 attribute [instance] OcticCurveData.fld OcticCurveData.alg
 
-def OcticCurveData.D (T : OcticCurveData) : JacobianGaloisData (B.Pic TOm T.F) := ⟨T.C.kap, T.act⟩
-
 end K
 end PadicSections
 

@@ -108,9 +108,6 @@ end
 section
 variable {p} {Γ : Subgroup (padicAbsGaloisGroup p)}
 def IsCyclotomicCocycleProfinite (θ : Γ → ProfiniteInt₂) : Prop := Continuous θ ∧ ∀ σ τ : Γ, θ (σ * τ) = θ σ + chA p σ * θ τ
-def IsProfiniteKummerCocycle (ε : ℕ+ → Qb p) (u : Qb p) (κ : Γ → ProfiniteInt₂) : Prop := ∃ ρ : ℕ+ → Qb p, ρ 1 = u ∧
-  (∀ m m' : ℕ+, ρ (m * m') ^ (m' : ℕ) = ρ m) ∧
-  ∀ (σ : Γ) (m : ℕ+), (σ : padicAbsGaloisGroup p) (ρ m) = ε m ^ ex (κ σ) m * ρ m
 end
 
 structure Dat (Γ : Subgroup (padicAbsGaloisGroup p)) {k n : ℕ} (S : NodalGraphShape k n) where
@@ -123,20 +120,6 @@ section
 variable {p} {Γ : Subgroup (padicAbsGaloisGroup p)} {k k' n : ℕ} {S : NodalGraphShape k n} {S' : NodalGraphShape k' n}
 def Dat.IsProfiniteNodalDatum (δ : Dat p Γ S) : Prop := (∀ v : Fin (S.r + 1), (δ.X v).IsMarkedCurveOfGenus (S.gv v)) ∧ ∀ e : Fin k,
   (δ.X _).Par (S.ft e) (δ.s _ (S.ft e)) ∧ (δ.X _).Par (S.fo e) (δ.s _ (S.fo e)) ∧ IsCyclotomicCocycleProfinite (δ.θ e)
-def Dat.Iso (ε : ℕ+ → Qb p) (δ : Dat p Γ S) (δ' : Dat p Γ S') : Prop :=
-  ∃ (σ : Fin (S.r + 1) ≃ Fin (S'.r + 1)) (τ : GraphFlag k n ≃ GraphFlag k' n)
-    (ψ : ∀ v : Fin (S.r + 1), (δ.X v).M ≃+* (δ'.X (σ v)).M) (u : GraphFlag k n → Qb p) (κ : GraphFlag k n → Γ → ProfiniteInt₂),
-    (∀ b : GraphFlag k n, S'.vx (τ b) = σ (S.vx b)) ∧ (∀ b : GraphFlag k n, τ (flip b) = flip (τ b)) ∧
-    (∀ j : Fin n, τ (Sum.inr j) = Sum.inr j) ∧
-    (∀ v : Fin (S.r + 1), ProPCurveIsomorphisms.Semi p 1 (ψ v) ∧ δ'.h (σ v) = δ.h v ∧
-      (∀ (γ : Γ) (z : (δ.X v).M), ψ v ((δ.X v).a γ z) = (δ'.X (σ v)).a γ (ψ v z)) ∧
-      ∀ (b : S.Fa v) (b' : S'.Fa (σ v)), b'.1 = τ b.1 →
-        (∀ z : (δ.X v).M, z ∈ ((δ.X v).b b).1 ↔ ψ v z ∈ ((δ'.X (σ v)).b b').1) ∧
-        ((∃ a : Fin k × Bool, b.1 = Sum.inl a) → IsProfiniteKummerCocycle ε (u b.1) (κ b.1) ∧ ((δ'.X (σ v)).b b').1.valuation
-          (ψ v (δ.s v b) / δ'.s (σ v) b' - algebraMap (Qb p) (δ'.X (σ v)).M (u b.1)) < 1)) ∧
-    ∀ (e : Fin k) (e' : Fin k') (d : Bool), τ (Sum.inl (e, true)) = Sum.inl (e', d) → ∃ m : ProfiniteInt₂, ∀ γ : Γ,
-      δ'.θ e' γ + δ.h (S.vt e) * κ (Sum.inl (e, true)) γ + δ.h (S.vo e) * κ (Sum.inl (e, false)) γ - δ.θ e γ =
-        (chA p γ - 1) * m
 variable {E : Type} [Group E] [TopologicalSpace E] [IsTopologicalGroup E] {π : E →* Γ}
 def Real (A : Grd π.ker S) (C : Cvs A.gr) (ε : ℕ+ → Qb p) (δ : Dat p Γ S) : Prop :=
   IsCurveStabilizerProfinite C ε δ.h ∧ ∃ ψ : ∀ v : Fin (S.r + 1), (C v).M ≃+* (δ.X v).M,

@@ -1,5 +1,7 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Statements.MarkedCurves.DefinableFunctions
+import AnabelianGeometry.Foundations.Families.UltraproductLimits.GeneralIsomorphism
+import AnabelianGeometry.Foundations.Statements.MarkedCurves.FamilyData
+import AnabelianGeometry.Foundations.Families.UltraproductLimits.Isomorphism
 
 noncomputable section
 

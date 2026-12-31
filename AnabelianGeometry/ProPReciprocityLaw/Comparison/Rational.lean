@@ -28,12 +28,6 @@ theorem norm_transfer (h : Count.IsLocal ι τ) (x : ℂ_[p]) : ‖transfer ι �
 theorem continuous_transfer (h : Count.IsLocal ι τ) : Continuous (transfer ι τ) :=
   (AddMonoidHomClass.isometry_of_norm _ (norm_transfer h)).continuous
 
-theorem transfer_algebraMap (h : Count.IsLocal ι τ) (x : ℚ_[p]) :
-    transfer ι τ (algebraMap ℚ_[p] ℂ_[p] x) = algebraMap ℚ_[p] ℂ_[p] x :=
-  (Padic.denseRange_ratCast p).induction_on x
-    (isClosed_eq ((continuous_transfer h).comp (continuous_algebraMap _ _)) (continuous_algebraMap _ _))
-    fun q => by simp only [map_ratCast]
-
 theorem norm_transfer_sub_lt (h : Count.IsInertial ι τ) {x : ℂ_[p]} (hx : ‖x‖ ≤ 1) :
     ‖transfer ι τ x - x‖ < 1 := by
   simpa [transfer_apply] using h.2 (ι.symm x) (by simpa)

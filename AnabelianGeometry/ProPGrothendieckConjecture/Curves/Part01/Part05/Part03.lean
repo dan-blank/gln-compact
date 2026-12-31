@@ -1,4 +1,8 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part01.Part05.Part02
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part01.Statements.Part05
+import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.NodalFibres.PlacesBaseChange
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part07.Part01
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.CappedLevelSteps
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part03.Part04
 
 noncomputable section
 namespace ProPGrothendieck.CurveTowers.A

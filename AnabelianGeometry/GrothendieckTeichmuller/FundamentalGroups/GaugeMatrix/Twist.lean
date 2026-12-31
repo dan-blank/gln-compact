@@ -278,8 +278,6 @@ theorem halfTurn_isTwist_of_homotopy (hh : T.HomotopyStatement) : D4 := by
     congr 1; funext i
     simpa using key i (1, s)
 
-theorem halfTurn_isTwist (l : BaseFacts) (_ : D2) : D4 := halfTurn_isTwist_of_homotopy l.ta.homotopy_holds
-
 theorem isClusterTwist_halfTurn (hy : Hy) (e : El) (K : Type) [Finite K] (x : X K) (hI : x.1.1 = I)
     (hn : ∀ i, ‖x.1.2 i‖ ≤ 1 / 2) (T : G (MM K)) (hT : e.IsHalfTurnLoop 1 x T) :
     IsClusterTwist ({.inl 1, .inl 2}ᶜ) (e.Wm K x) T := by

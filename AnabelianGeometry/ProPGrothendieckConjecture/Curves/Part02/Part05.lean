@@ -22,14 +22,6 @@ theorem c3_hs {K : Type} [NormedField K] [CompleteSpace K] {c r : ℕ → K} {t 
   exact b n (hr n)
 
 variable {p : ℕ} [hp : Fact p.Prime] {F : Type} [Field F] [Algebra (Qb p) F] (v : AbsoluteValue F ℝ) (W : ValuationSubring F) (R : Subring F)
-def fractionsUnitDenominatorAt : Subring F where
-  carrier := {a | ∃ b ∈ R, W.valuation b = 1 ∧ a * b ∈ R}
-  mul_mem' := fun ⟨b, h1, h2, h3⟩ ⟨c, k1, k2, k3⟩ => ⟨b * c, mul_mem h1 k1, by rw [map_mul, h2, k2, mul_one], mul_mul_mul_comm _ b _ c ▸ mul_mem h3 k3⟩
-  add_mem' := fun {s t} ⟨b, h1, h2, h3⟩ ⟨c, k1, k2, k3⟩ => ⟨b * c, mul_mem h1 k1, by rw [map_mul, h2, k2, mul_one], by
-    convert add_mem (mul_mem h3 k1) (mul_mem k3 h1) using 1; ring⟩
-  one_mem' := ⟨1, one_mem _, by simp⟩
-  zero_mem' := ⟨1, one_mem _, by simp⟩
-  neg_mem' := fun ⟨b, h1, h2, h3⟩ => ⟨b, h1, h2, by rw [neg_mul]; exact neg_mem h3⟩
 structure c3H (z : F → ℂ_[p]) : Prop where
   cm : ∀ c : Qb p, algebraMap _ F c ∈ R
   cs : ∀ c : Qb p, z (algebraMap _ _ c) = c
@@ -37,16 +29,6 @@ structure c3H (z : F → ℂ_[p]) : Prop where
   mu : ∀ {a b}, a ∈ R → b ∈ R → z (a * b) = z a * z b
   le : ∀ {a}, a ∈ R → ‖z a‖ ≤ v a
 variable {v W R} {z : F → ℂ_[p]} {a b w : F}
-theorem mem_fractionsUnitDenominatorAt_of_mem (h : a ∈ R) : a ∈ fractionsUnitDenominatorAt W R := ⟨1, one_mem _, map_one _, by rwa [mul_one]⟩
-theorem deriv_div_mem_fractionsUnitDenominatorAt {D : Derivation (Qb p) F F} {e : F} (h : ∀ a ∈ R, D a / e ∈ R) (m : a ∈ fractionsUnitDenominatorAt W R) : D a / e ∈ fractionsUnitDenominatorAt W R := by
-  obtain ⟨b, h1, h2, h3⟩ := m
-  refine ⟨b * b, mul_mem h1 h1, by simp [h2], ?_⟩
-  convert sub_mem (mul_mem (h _ h3) h1) (mul_mem h3 (h _ h1)) using 1
-  rw [D.leibniz, smul_eq_mul, smul_eq_mul]; ring
-theorem mem_of_mem_fractionsUnitDenominatorAt_of_val_le_one (pt : IsSpecialFibrePoint₂ p v W) (h : ∀ a ∈ R, v a ≤ 1 → a ∈ W) (m : a ∈ fractionsUnitDenominatorAt W R) (o : v a ≤ 1) : a ∈ W := by
-  obtain ⟨b, -, h2, h3⟩ := m
-  have := (W.valuation_le_one_iff _).2 (h _ h3 (by rwa [map_mul, abv_eq_one_of_valuation_eq_one pt h2, mul_one]))
-  rwa [map_mul, h2, mul_one, W.valuation_le_one_iff] at this
 namespace c3H
 variable (H : c3H v R z)
 include H
@@ -57,28 +39,6 @@ theorem pow (m : a ∈ R) (n : ℕ) : z (a ^ n) = z a ^ n := by
   induction n with
   | zero => simp [H.one]
   | succ n ih => rw [pow_succ, H.mu (pow_mem m n) m, ih, pow_succ]
-theorem ext (pt : IsSpecialFibrePoint₂ p v W) (u : ∀ b ∈ R, W.valuation b = 1 → ‖z b‖ = 1) : ∃ y, c3H v (fractionsUnitDenominatorAt W R) y ∧ ∀ a ∈ R, y a = z a := by
-  have u0 : ∀ b ∈ R, W.valuation b = 1 → z b ≠ 0 := fun b m o e => by simpa [e] using u b m o
-  have : ∀ a, ∃ r, ∀ b ∈ R, W.valuation b = 1 → a * b ∈ R → r * z b = z (a * b) := fun a => by
-    by_cases h : a ∈ fractionsUnitDenominatorAt W R
-    · obtain ⟨c, h1, h2, h3⟩ := h
-      refine ⟨z (a * c) / z c, fun b k1 _ k3 => ?_⟩
-      rw [div_mul_eq_mul_div, div_eq_iff (u0 c h1 h2), ← H.mu h3 k1, ← H.mu k3 h1, mul_right_comm]
-    · exact ⟨0, fun b k1 k2 k3 => (h ⟨b, k1, k2, k3⟩).elim⟩
-  choose y hy using this
-  have e : ∀ a ∈ R, y a = z a := fun a m => by simpa [H.one] using hy a 1 (one_mem _) (map_one _) (by rwa [mul_one])
-  have k : ∀ {b c}, b ∈ R → c ∈ R → W.valuation b = 1 → W.valuation c = 1 → ∀ a r, a * (b * c) ∈ R → z (a * (b * c)) = r * (z b * z c) → y a = r := fun h1 k1 h2 k2 a r m o => by
-    rw [← hy a _ (mul_mem h1 k1) (by rw [map_mul, h2, k2, mul_one]) m, H.mu h1 k1] at o
-    exact mul_right_cancel₀ (mul_ne_zero (u0 _ h1 h2) (u0 _ k1 k2)) o
-  refine ⟨y, ⟨fun c => mem_fractionsUnitDenominatorAt_of_mem (H.cm c), fun c => (e _ (H.cm c)).trans (H.cs c), fun {s t} ⟨b, h1, h2, h3⟩ ⟨c, k1, k2, k3⟩ => ?_, fun {s t} ⟨b, h1, h2, h3⟩ ⟨c, k1, k2, k3⟩ => ?_,
-    fun {s} ⟨b, h1, h2, h3⟩ => ?_⟩, e⟩
-  · have q : (s + t) * (b * c) = s * b * c + t * c * b := by ring
-    refine k h1 k1 h2 k2 _ _ (q ▸ add_mem (mul_mem h3 k1) (mul_mem k3 h1)) ?_
-    rw [q, H.ad (mul_mem h3 k1) (mul_mem k3 h1), H.mu h3 k1, H.mu k3 h1, ← hy s b h1 h2 h3, ← hy t c k1 k2 k3]; ring
-  · refine k h1 k1 h2 k2 _ _ (mul_mul_mul_comm s b t c ▸ mul_mem h3 k3) ?_
-    rw [mul_mul_mul_comm, H.mu h3 k3, ← hy s b h1 h2 h3, ← hy t c k1 k2 k3]; ring
-  · have := H.le h3
-    rwa [← hy s b h1 h2 h3, norm_mul, u b h1 h2, map_mul, abv_eq_one_of_valuation_eq_one pt h2, mul_one, mul_one] at this
 variable {r : ℕ → F} {c : ℕ → Qb p} (mw : w ∈ R) (mr : ∀ n, r n ∈ R) (e : ∀ n, r n = algebraMap _ F (c n) + w * r (n + 1))
 include mw mr e
 theorem stp (n : ℕ) : z (r n) = c n + z w * z (r (n + 1)) := by rw [e n, H.ad (H.cm _) (mul_mem mw (mr _)), H.mu mw (mr _), H.cs]
@@ -114,19 +74,4 @@ theorem c3_cl (K : Subfield (Qb p)) {G : Set F} (hK : ∀ c ∈ K, algebraMap _ 
     obtain ⟨c, m, g, m', rfl⟩ := i
     obtain ⟨d, n, k, n', rfl⟩ := j
     exact ⟨_, mul_mem m n, _, add_mem (mul_mem m' o) (mul_mem (Subring.subset_closure (hK c m)) n'), by rw [map_mul]; ring⟩
-theorem expansion_coeff_mem_finite_extension {D : Derivation (Qb p) F F} {L : IntermediateField (Qb p) F} {y s : F} (H : dsW v D L y W) (hs : s ∈ chartLocalRing L y W) (hu : IsParameterAt L W s) {e : Qb p} (e0 : e ≠ 0) (m : e • a ∈ chartLocalRing L y W) :
-    ∃ (K : IntermediateField ℚ_[p] (Qb p)) (G : Set F), FiniteDimensional ℚ_[p] K ∧ a ∈ G ∧ (∀ g ∈ G, e • g ∈ chartLocalRing L y W) ∧ isClosedUnderDivisionWithRemainder s (K : Set (Qb p)) G := by
-  obtain ⟨φ, r⟩ := H.ser ⟨s, hs⟩ hu
-  have := H.finiteDimensional_adjoin_coeff _ hu φ r ⟨_, m⟩
-  have := IntermediateField.adjoin.finiteDimensional (Algebra.IsIntegral.isIntegral (R := ℚ_[p]) e)
-  let K := IntermediateField.adjoin ℚ_[p] (Set.range fun n => PowerSeries.coeff n (φ ⟨_, m⟩)) ⊔ IntermediateField.adjoin ℚ_[p] {e}
-  refine ⟨K, {g | ∃ o : e • g ∈ chartLocalRing L y W, ∀ n, PowerSeries.coeff n (φ ⟨_, o⟩) ∈ K}, inferInstance, ⟨m, fun n => (le_sup_left : _ ≤ K) (IntermediateField.subset_adjoin _ _ ⟨n, rfl⟩)⟩, fun g o => o.1, ?_⟩
-  rintro g ⟨o, k⟩
-  obtain ⟨c, b, q⟩ := H.ex ⟨s, hs⟩ hu ⟨_, o⟩
-  simp only [q, r] at k
-  refine ⟨e⁻¹ * c, mul_mem (inv_mem ((le_sup_right : _ ≤ K) (IntermediateField.mem_adjoin_simple_self _ e))) (by simpa using k 0), e⁻¹ • b.1, ?_, ?_⟩
-  · simp only [Set.mem_ofPred, smul_inv_smul₀ e0]
-    exact ⟨b.2, fun n => by simpa [PowerSeries.coeff_succ_X_mul, PowerSeries.coeff_C] using k (n + 1)⟩
-  · rw [map_mul, ← Algebra.smul_def, mul_smul_comm, ← smul_add, eq_inv_smul_iff₀ e0]
-    exact congrArg Subtype.val q
 end ProPGrothendieck.CurveTowers.C

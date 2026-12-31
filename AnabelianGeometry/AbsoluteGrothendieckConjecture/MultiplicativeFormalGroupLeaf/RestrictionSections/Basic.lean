@@ -1,9 +1,10 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.MultiplicativeFormalGroupLeaf.LeafWitness.LeafFunctions
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.MultiplicativeFormalGroupLeaf.LeafWitness.LeafData
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.MultiplicativeFormalGroupLeaf.RestrictionMaps.SpectralNormBound
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.MultiplicativeFormalGroupLeaf.FormalGroupTaylorMap.Characters
 import ForMathlib.Compatibility.MemLp
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.MultiplicativeFormalGroupLeaf.RestrictionIdentities.LogExpSubstitution
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.MultiplicativeFormalGroupLeaf.RestrictionIdentities.Equivariance
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.MultiplicativeFormalGroupLeaf.RestrictionIdentities.Derivation
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.MultiplicativeFormalGroupLeaf.RestrictionIdentities.DerivationCompatibility
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.MultiplicativeFormalGroupLeaf.RestrictionMaps.TateAlgebraImage
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.MultiplicativeFormalGroupLeaf.RestrictionMaps.Frobenius
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.PadicPeriodAnalysis.LeafBundleTheorem.Connection
@@ -97,39 +98,6 @@ theorem restrictionSection_C (hI : levelRestrictionInjective P) (n : ℕ) (c : C
   rw [levelRestriction_mono_zero_C] at e
   exact e
 
-theorem rankOneBase_inv_pow_smul_mem_lat (n : ℕ) (a : padicRationalSpace p (rankOneBase P).h) (ha : a ∈ (rankOneBase P).lat 0) :
-    ((p : ℚ_[p]) ^ n)⁻¹ • a ∈ (rankOneBase P).lat n := by
-  show ∀ i, ‖(((p : ℚ_[p]) ^ n)⁻¹ • a) i‖ ≤ (p : ℝ) ^ n
-  intro i
-  have h : ‖a i‖ ≤ (p : ℝ) ^ 0 := ha i
-  rw [pow_zero] at h
-  rw [Pi.smul_apply, smul_eq_mul, norm_mul, norm_inv, norm_pow, Padic.norm_p, inv_pow, inv_inv]
-  calc (p : ℝ) ^ n * ‖a i‖ ≤ (p : ℝ) ^ n * 1 := mul_le_mul_of_nonneg_left h (by positivity)
-    _ = (p : ℝ) ^ n := mul_one _
-
-theorem restrictionSection_binomialUnit (hI : levelRestrictionInjective P) (n : ℕ) (a : padicRationalSpace p (rankOneBase P).h) (ha : a ∈ (rankOneBase P).lat 0) :
-    restrictionSection P n (binomialUnit P a) = (rankOneBase P).mono (((p : ℚ_[p]) ^ n)⁻¹ • a) 1 := by
-  have e := restrictionSection_levelRestriction P hI n _
-    (AbsoluteGrothendieck.PadicPeriodAnalysis.LeafBundleTheorem.mono_mem_A_of_mem_lat_of_mem_OP (rankOneBase_inv_pow_smul_mem_lat P n a ha) ((rankOneBase P).PolydiscTateAlgebra ⊤).one_mem)
-  rw [levelRestriction_mono_eq_binomial P n a ha] at e
-  convert e using 2
-  unfold binomialUnit
-  congr 1
-  exact Subtype.ext (integralCoordinate_coe a (norm_le_one_of_mem_lat_zero P a ha))
-
-theorem rankOneBase_C_inv_pow_mul_X_mem_OP (n : ℕ) :
-    (MvPowerSeries.C (((p : Cp) ^ n)⁻¹) * MvPowerSeries.X 0 : (rankOneBase P).PS) ∈
-      (rankOneBase P).PolydiscTateAlgebra ⊤ :=
-  Subring.mul_mem _ (rankOneBase_C_mem_OP P _)
-    (Subring.mem_inf.2 ⟨MvPowerSeries.isRestricted_monomial _ _ _, fun _ => Subfield.mem_top _⟩)
-
-theorem restrictionSection_mulFormalLog (hI : levelRestrictionInjective P) (n : ℕ) :
-    restrictionSection P n mulFormalLog =
-      (rankOneBase P).mono 0 (MvPowerSeries.C (((p : Cp) ^ n)⁻¹) * MvPowerSeries.X 0) := by
-  have e := restrictionSection_levelRestriction P hI n _ (rankOneBase_mono_zero_mem_A P n (rankOneBase_C_inv_pow_mul_X_mem_OP P n))
-  rw [levelRestriction_mono_zero_eq_logOneAddSeries] at e
-  exact e
-
 theorem snorm_restrictionSection_le_gaussNorm (hO : levelRestrictionSurjective P) (hN : levelRestrictionNormLower P) (n : ℕ) (f : MvPowerSeries (Fin 1) Cp)
     (hf : f ∈ tateAlgebraEqualRadius Cp 1 (levelRadius p n)) :
     (rankOneBase P).snorm (restrictionSection P n f) ≤ polyradiusGaussNorm (fun _ : Fin 1 => levelRadius p n) f := by
@@ -156,33 +124,6 @@ theorem ainfAction_restrictionSection (hI : levelRestrictionInjective P) (hO : l
   have e := restrictionSection_levelRestriction P hI n _ (rankOneBase_ainfAction_mem_A P σ (restrictionSection_mem P hO n f hf))
   rw [levelRestriction_ainfAction, levelRestriction_restrictionSection P hO n f hf] at e
   exact e.symm
-
-theorem restrictionSection_succ_subst_multiplicativePSeries (hI : levelRestrictionInjective P) (hO : levelRestrictionSurjective P) (n : ℕ) (f : MvPowerSeries (Fin 1) Cp)
-    (hf : f ∈ tateAlgebraEqualRadius Cp 1 (levelRadius p n)) :
-    restrictionSection P (n + 1) (MvPowerSeries.subst (multiplicativePSeries (rankOneBase P)) f) = restrictionSection P n f := by
-  have hx := restrictionSection_mem P hO n f hf
-  have e := restrictionSection_levelRestriction P hI (n + 1) _ ((rankOneBase P).A_mono (Nat.le_succ n) ⊤ hx)
-  rw [levelRestriction_succ_eq_subst_one_add_X_pow_sub_one, levelRestriction_restrictionSection P hO n f hf] at e
-  rw [multiplicativePSeries_eq_mulFormalPSeries]
-  exact e
-
-theorem ainfDerivation_mem_A (n m : ℕ) {x : (rankOneBase P).Ainf} (hx : x ∈ (rankOneBase P).A m ⊤) :
-    ainfDerivation (rankOneBase P) n x ∈ (rankOneBase P).A m ⊤ := by
-  obtain ⟨N, a, f, h, rfl⟩ := AbsoluteGrothendieck.PadicPeriodAnalysis.PeriodInvariants.exists_eq_sum_fin_mono (rankOneBase P) m ⊤ hx
-  rw [map_sum]
-  refine Subring.sum_mem _ fun i _ => ?_
-  rw [ainfDerivation_mono]
-  exact AbsoluteGrothendieck.PadicPeriodAnalysis.LeafBundleTheorem.mono_mem_A_of_mem_lat_of_mem_OP (h i).1 (Subring.mul_mem _ (rankOneBase_C_mem_OP P _)
-    (Subring.add_mem _ (Subring.mul_mem _ (rankOneBase_C_mem_OP P _) (h i).2)
-      (AbsoluteGrothendieck.PadicPeriodAnalysis.LeafBundleTheorem.pderiv_OP (h i).2)))
-
-theorem restrictionSection_mulInvariantDerivation (hI : levelRestrictionInjective P) (hO : levelRestrictionSurjective P) (n : ℕ)
-    (f : MvPowerSeries (Fin 1) Cp) (hf : f ∈ tateAlgebraEqualRadius Cp 1 (levelRadius p n)) :
-    restrictionSection P n (mulInvariantDerivation f) = ainfDerivation (rankOneBase P) n (restrictionSection P n f) := by
-  have hx := restrictionSection_mem P hO n f hf
-  have e := restrictionSection_levelRestriction P hI n _ (ainfDerivation_mem_A P n n hx)
-  rw [levelRestriction_ainfDerivation, levelRestriction_restrictionSection P hO n f hf] at e
-  exact e
 
 theorem integralPowerSeries_mem_tateAlgebra_levelRadius (n : ℕ) (f : (rankOneBase P).integralPowerSeries) :
     f.1 ∈ tateAlgebraEqualRadius Cp 1 (levelRadius p n) :=

@@ -8,10 +8,6 @@ open MvPolynomial
 def RelPrimeAway {n : ℕ} (h D D' : MvPolynomial (Fin n) ℂ) : Prop :=
   ∀ q : MvPolynomial (Fin n) ℂ, Irreducible q → q ∣ D → q ∣ D' → q ∣ h
 
-theorem relPrimeAway_of_isRelPrime {n : ℕ} {h D D' : MvPolynomial (Fin n) ℂ} (hr : IsRelPrime D D') :
-    RelPrimeAway h D D' :=
-  fun _ hq h1 h2 => (hq.not_isUnit (hr h1 h2)).elim
-
 def F1r : Prop := ∀ {n : ℕ} (h : MvPolynomial (Fin n) ℂ), h ≠ 0 → ∀ {Y : Type} [TopologicalSpace Y] (p : Y → NonvanishingLocus₃ h)
   (hp : IsCoveringMap p) (hfin : ∀ x, (p ⁻¹' {x}).Finite), Nonempty Y →
   ∃ f ∈ IntegralContinuousFunctions h p, ∃ f' ∈ IntegralContinuousFunctions h p, ∃ D D' : MvPolynomial (Fin n) ℂ,
@@ -31,10 +27,6 @@ def CoprimePairSeparatesFibres : Prop := ∀ {n : ℕ} (h : MvPolynomial (Fin n)
 def ArtinReesCoprimeSeparation : Prop := TaylorApproxAlongSection → VanishingOrderMemIdealPow → F2r → CoprimePairSeparatesFibres
 
 theorem coprimePairSeparatesFibres_of (ha : TaylorApproxAlongSection) (hb : VanishingOrderMemIdealPow) (h2 : F2r) (hc : ArtinReesCoprimeSeparation) : CoprimePairSeparatesFibres := hc ha hb h2
-
-theorem F2_of_F2r (H : F2r) : F2 := by
-  intro n h hh Y _ p hp hfin b b' hb hb' D D' hD hr heq
-  exact H h hh p hp hfin b b' hb hb' D D' hD (relPrimeAway_of_isRelPrime hr) heq
 
 theorem separates_of_cut (h1 : F1r) (h34 : CoprimePairSeparatesFibres) {n : ℕ} (h : MvPolynomial (Fin n) ℂ) (hh : h ≠ 0)
     {Y : Type} [TopologicalSpace Y] (p : Y → NonvanishingLocus₃ h) (hp : IsCoveringMap p) (hfin : ∀ x, (p ⁻¹' {x}).Finite)

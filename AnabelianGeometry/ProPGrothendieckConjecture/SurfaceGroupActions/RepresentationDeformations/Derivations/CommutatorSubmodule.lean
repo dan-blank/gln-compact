@@ -13,7 +13,4 @@ theorem matrix_ext_of_mulVec_eq {A B : Matrix n n ℚ_[p]} (h : ∀ x, A *ᵥ x 
 theorem tendsto_smul_conj_sub_commutator {A : Type} [NormedField A] {s : ℕ → A} {a b : ℕ → Matrix n n A} {L : Matrix n n A} (h : Tendsto (fun k => s k • (a k - 1)) atTop (nhds L))
     (t : Tendsto b atTop (nhds 1)) (e : ∀ k, a k * b k = 1) (Y) : Tendsto (fun k => s k • (a k * Y * b k - Y)) atTop (nhds (L * Y - Y * L)) := by
   simpa [sub_mul, mul_sub, smul_sub, mul_assoc, e] using ((h.mul_const Y).sub (h.const_mul Y)).mul t
-def kbW (l : X.E → Matrix n n ℚ_[p]) : FreeMagma X.E → Matrix n n ℚ_[p]
-  | .of e => l e
-  | .mul u v => kbW l v * kbW l u - kbW l u * kbW l v
 end ProPGrothendieck.SurfaceGroupOuterActions.B

@@ -2,7 +2,6 @@ import Mathlib
 import AnabelianGeometry.Foundations.FundamentalGroups.MultiplicityOneTower.Statements
 import AnabelianGeometry.Foundations.FundamentalGroups.MultiplicityOneTower.LevelsAndTraceFunctions
 import AnabelianGeometry.Foundations.FundamentalGroups.MultiplicityOneTower.KernelLemmas
-import AnabelianGeometry.Foundations.FundamentalGroups.VirtualCurves.ConjugateSubgroups
 
 noncomputable section
 open Pointwise
@@ -83,73 +82,11 @@ end In
 namespace In
 variable (J : In V X e0)
 
-theorem c₁_eq (i : Fin (n + 1)) : ∃ o, J.c₁ i = J.groupEquivNextLevelKernel (sdGen (X.full e0).D o) := by
-  refine Fin.lastCases ?_ (fun j => ?_) i
-  · exact ⟨none, by simp [c₁, sdGen]⟩
-  · exact ⟨some (Fin.cast ((X.hr e0).trans J.hn).symm j), by simp [c₁, sdGen]⟩
-
-def ψ : (X.full e0).D.E →* J.E' := J.π₁.ker.subtype.comp J.groupEquivNextLevelKernel.toMulEquiv.toMonoidHom
-
-theorem ψ_apply (x : (X.full e0).D.E) : J.ψ x = (J.iF x : J.E') := rfl
-
-theorem ψ_cont : Continuous J.ψ := continuous_subtype_val.comp J.groupEquivNextLevelKernel.continuous
-
 theorem closure_zpowers_eq_map_generatorClosedSubgroup (o : Option (Fin (X.full e0).D.r)) :
     (Subgroup.zpowers (J.groupEquivNextLevelKernel (sdGen (X.full e0).D o))).topologicalClosure =
       (generatorClosedSubgroup (X.full e0).D o).map J.groupEquivNextLevelKernel.toMulEquiv.toMonoidHom := by
   rw [generatorClosedSubgroup, KernelFrattiniClosed.closure_map, MonoidHom.map_zpowers]
   rfl
-
-theorem image_val_map_generatorClosedSubgroup (o : Option (Fin (X.full e0).D.r)) :
-    Subtype.val '' ((generatorClosedSubgroup (X.full e0).D o).map J.groupEquivNextLevelKernel.toMulEquiv.toMonoidHom : Set J.π₁.ker) =
-      ((Subgroup.zpowers (J.ψ (sdGen (X.full e0).D o))).topologicalClosure : Set J.E') := by
-  rw [Subgroup.coe_map, Set.image_image, generatorClosedSubgroup, Subgroup.topologicalClosure_coe, Subgroup.topologicalClosure_coe]
-  have hcl : IsClosedMap J.ψ := J.ψ_cont.isClosedMap
-  have := hcl.closure_image_eq_of_continuous J.ψ_cont (Subgroup.zpowers (sdGen (X.full e0).D o) : Set _)
-  rw [← Subgroup.coe_map, MonoidHom.map_zpowers] at this
-  exact this.symm
-
-theorem keeps : GenusZeroNumberField.Keeps J.π₁ J.c₁ := by
-  intro e i
-  obtain ⟨o, ho⟩ := J.c₁_eq i
-  obtain ⟨f, hf⟩ := J.h8 e o
-  let Z : Subgroup J.E' := (Subgroup.zpowers (J.ψ (sdGen (X.full e0).D o))).topologicalClosure
-  have hZ : Subtype.val '' (GenusZeroNumberField.KernelMarkedClosure J.π₁.ker J.c₁ i : Set J.π₁.ker) = (Z : Set J.E') := by
-    rw [GenusZeroNumberField.KernelMarkedClosure, ho, J.closure_zpowers_eq_map_generatorClosedSubgroup o, J.image_val_map_generatorClosedSubgroup o]
-  have hZψ : ∀ y ∈ Z, ∃ x ∈ generatorClosedSubgroup (X.full e0).D o, y = J.ψ x := by
-    intro y hy
-    rw [← SetLike.mem_coe, ← J.image_val_map_generatorClosedSubgroup o] at hy
-    obtain ⟨w, hw, rfl⟩ := hy
-    rw [SetLike.mem_coe, Subgroup.mem_map] at hw
-    obtain ⟨x, hx, rfl⟩ := hw
-    exact ⟨x, hx, rfl⟩
-  have hψZ : ∀ x ∈ generatorClosedSubgroup (X.full e0).D o, J.ψ x ∈ Z := by
-    intro x hx
-    rw [← SetLike.mem_coe, ← J.image_val_map_generatorClosedSubgroup o]
-    exact ⟨J.groupEquivNextLevelKernel x, ⟨x, hx, rfl⟩, rfl⟩
-  let f' : J.E' := J.ψ f
-  have ha : ∀ y ∈ (Z : Set J.E'), (f'⁻¹ * e) * y * (f'⁻¹ * e)⁻¹ ∈ (Z : Set J.E') := by
-    intro y hy
-    obtain ⟨x, hx, rfl⟩ := hZψ y hy
-    obtain ⟨x', hx', he⟩ := hf x hx
-    have he' : e * J.ψ x * e⁻¹ = f' * J.ψ x' * f'⁻¹ := by
-      rw [ψ_apply, he]; simp [f', ψ_apply, map_mul, map_inv]
-    have : (f'⁻¹ * e) * J.ψ x * (f'⁻¹ * e)⁻¹ = J.ψ x' := by
-      calc (f'⁻¹ * e) * J.ψ x * (f'⁻¹ * e)⁻¹ = f'⁻¹ * (e * J.ψ x * e⁻¹) * f' := by group
-        _ = J.ψ x' := by rw [he']; group
-    rw [this]; exact hψZ x' hx'
-  have hv : ∀ k : ℤ, J.ψ (sdGen (X.full e0).D o) ^ k ∈ (Z : Set J.E') := fun k =>
-    Subgroup.le_topologicalClosure _ (Subgroup.zpow_mem_zpowers _ k)
-  have happ : ∀ y ∈ (Z : Set J.E'), ∀ U : OpenNormalSubgroup J.E', ∃ k : ℤ,
-      y⁻¹ * J.ψ (sdGen (X.full e0).D o) ^ k ∈ U.toSubgroup := by
-    intro y hy U
-    exact ProfiniteConjugacyApprox.approx (MonoidHom.id J.E') continuous_id _ y hy U.toSubgroup U.isOpen'
-  have hP := ProfiniteConjugacyApprox.conj_mem_topologicalClosure_zpowers (Z : Set J.E') (J.ψ (sdGen (X.full e0).D o)) (J.ψ (sdGen (X.full e0).D o)) (f'⁻¹ * e) hv happ (by simpa using hv 1) ha
-  refine ⟨J.groupEquivNextLevelKernel f, ?_⟩
-  have hI := ProfiniteConjugacyApprox.img Z e f' (fun x hx => (hP x hx).1) (fun x hx => (hP x hx).2)
-  rw [← Set.image_image (fun z : J.E' => e * z * e⁻¹) Subtype.val,
-    ← Set.image_image (fun z : J.E' => ((J.groupEquivNextLevelKernel f : J.π₁.ker) : J.E') * z * ((J.groupEquivNextLevelKernel f : J.π₁.ker) : J.E')⁻¹) Subtype.val, hZ]
-  exact hI
 
 end In
 end NextLevelData

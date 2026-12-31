@@ -1,5 +1,7 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part23.Reduction.Part01
-import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part20.Lemmas.Part31
+import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.SectionOne.Part21
+import AnabelianGeometry.ProPGrothendieckConjecture.InfiniteGeometricImage.FiniteOrbits.Lemmas
+import AnabelianGeometry.ProPGrothendieckConjecture.InfiniteGeometricImage.PairingFamilies.FormValues
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part20.Part02.Lemmas.Part36
 import AnabelianGeometry.ProPGrothendieckConjecture.InfiniteGeometricImage.FreeProPQuotients.FreeBasis
 

@@ -41,8 +41,6 @@ theorem pairing_smul (c : R) (x y : d ⊕ d → R) : pairing (c • x) y = c * p
 
 @[simp] theorem zero_pairing (x : d ⊕ d → R) : pairing 0 x = 0 := by simp [pairing]
 
-@[simp] theorem splitForm_zero : splitForm (0 : d ⊕ d → R) = 0 := by simp [splitForm]
-
 theorem powerMatrix_glue [DecidableEq r] (u : Matrix (d ⊕ d) (d ⊕ d) R) (x : r → d ⊕ d → R) :
     Half.powerMatrix r u *ᵥ glue x = glue fun l => u *ᵥ x l := by
   rw [← glue_eta (_ *ᵥ glue x)]

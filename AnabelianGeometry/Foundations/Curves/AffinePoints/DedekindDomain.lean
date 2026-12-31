@@ -1,5 +1,7 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Algebra.FrobeniusModels.ConstructionRings
+import AnabelianGeometry.Foundations.Assembly.KummerReduction.Reduction
+import AnabelianGeometry.Foundations.Algebra.FrobeniusModels.GeometricModel
+import AnabelianGeometry.Foundations.Algebra.FrobeniusModels.LocalizedPolynomialRing
 
 noncomputable section
 

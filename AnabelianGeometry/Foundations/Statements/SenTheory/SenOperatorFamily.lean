@@ -36,9 +36,6 @@ def AxLemma₄ : Prop := ∀ (l : ℕ) [Fact l.Prime], ∃ c : ℝ, ∀ K : Inte
 def PrimeToResidueDegreeExtension : Prop := ∀ (l : ℕ) [Fact l.Prime] (k : FinitePadicSubfield l) (N d : ℕ), PadicCyclotomicLayer l (N + 2) ≤ k.1 → ¬ l ∣ d →
   Module.finrank ℚ_[l] k.1 = d * Module.finrank ℚ_[l] (PadicCyclotomicLayer l (N + 2)) →
   ∀ x ∈ k.1, ∃ y ∈ k.1 ⊔ PadicCyclotomicLayer l (N + 3), ‖x - y ^ l‖ ≤ (l : ℝ) ^ (-(1 / 2 : ℝ)) * ‖x‖
-def T2 : Prop := ∀ (l : ℕ) [Fact l.Prime] (n : Type) [Fintype n] [DecidableEq n] (k : FinitePadicSubfield l) (U : Au l → Matrix n n ℂ_[l])
-    (r r' : ℝ), Coc k U → 0 < r → r < r' → r' < 1 → (∀ σ, IsCyclotomicKernelElement k σ → EntriesNormLe₁₆ (U σ - 1) r) →
-  ∃ B : Matrix n n ℂ_[l], EntriesNormLe₁₆ (B - 1) r' ∧ ∀ σ, IsCyclotomicKernelElement k σ → U σ * B.map σ = B
 def T3 : Prop := ∀ (l : ℕ) [Fact l.Prime] (ν N : ℕ) (γ : Au l), 2 ≤ ν → ν ≤ N → Iso γ →
   ‖chi γ - 1‖ = ((l : ℝ) ^ ν)⁻¹ → ∃ R, Prj γ N ((l : ℝ) ^ (((l : ℝ) ^ ν + 2) / (l : ℝ) ^ N)) R
 def T7 : Prop := ∀ (l : ℕ) [Fact l.Prime] (n : Type) [Fintype n] [DecidableEq n] (k : FinitePadicSubfield l) (K : ℝ)

@@ -15,10 +15,6 @@ theorem k_tr_mv (c p x : G (M I)) : tr B (mv B c p p) (mv B c p p) x = p * tr B 
   simp only [tr, mv, map_mul, map_inv]; group
 theorem k_tr_mem {m : ProfiniteInt₃} (h : Sys m B) [Finite I] {a : M I} {c x : G (M I)} (hc : c ∈ ProfiniteFundamentalGroup a) (hx : x ∈ ProfiniteFundamentalGroup a) : tr B c c x ∈ ProfiniteFundamentalGroup a :=
   mul_mem (mul_mem hc (mem_Pi.2 ((h.bij I a a).mapsTo (mem_Pi.1 hx)))) (inv_mem hc)
-theorem k_tr_surj {m : ProfiniteInt₃} (h : Sys m B) [Finite I] {a : M I} {c x : G (M I)} (hc : c ∈ ProfiniteFundamentalGroup a) (hx : x ∈ ProfiniteFundamentalGroup a) :
-    ∃ y ∈ ProfiniteFundamentalGroup a, tr B c c y = x := by
-  obtain ⟨y, hy, e⟩ := (h.bij I a a).surjOn (mem_Pi.1 (mul_mem (mul_mem (inv_mem hc) hx) hc))
-  exact ⟨y, mem_Pi.2 hy, by simp only [tr, e]; group⟩
 end
 section
 variable (e : El) {K J : Type} [Finite K] [Finite J]

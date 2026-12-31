@@ -49,12 +49,6 @@ theorem height_le_add {a : Qbar} {c : Place → ℝ} {d : Embedding → ℝ} (hc
       (posLog_le_of_le_exp (apply_nonneg _ _) (hc0 _) (h (Option.some_ne_none ℓ))).trans
         (add_zero _).ge
 
-theorem height_le {a : Qbar} {c : Place → ℝ} {d : Embedding → ℝ} (hc : Integrable c) (hc0 : 0 ≤ c)
-    (hd : Integrable d) (hd0 : 0 ≤ d) (hfin : ∀ᵐ w : Place, w.1 ≠ none → w.abs a ≤ exp (c w))
-    (hinf : ∀ᵐ σ : Embedding, ‖σ a‖ ≤ exp (d σ)) : height a ≤ (∫ w, c w) + ∫ σ, d σ :=
-  height_le_add hc hc0 hd hd0 hfin <| hinf.mono fun _ h =>
-    h.trans (exp_le_exp.2 (le_add_of_nonneg_left (hc0 _)))
-
 theorem height_mul_le (a b : Qbar) : height (a * b) ≤ height a + height b := by
   refine (integral_mono (integrable_posLog_abs _)
     ((integrable_posLog_abs a).add (integrable_posLog_abs b)) fun w => ?_).trans_eq
@@ -87,18 +81,6 @@ theorem mul_measure_le_height {a : Qbar} (ha : a ≠ 0) (t : ℝ) :
   refine show t ≤ max 0 _ from le_max_of_le_right ?_
   rw [map_inv₀, norm_inv, log_inv, le_neg]
   exact (log_le_iff_le_exp (by simpa)).2 hσ
-
-theorem eventually_eq_zero_of_height_le {a : ℕ → Qbar} {H : ℝ} (h : ∀ n, height (a n) ≤ H)
-    (h0 : ∃ᵐ σ : Embedding, Tendsto (fun n => σ (a n)) atTop (𝓝 0)) : ∀ᶠ n in atTop, a n = 0 := by
-  obtain ⟨t, ht, ht0⟩ := ((((tendsto_const_nhds (x := H)).div_atTop tendsto_id).eventually_lt_const
-    (ENNReal.toReal_pos (frequently_ae_iff.1 h0) (measure_ne_top _ _))).and
-    (eventually_gt_atTop 0)).exists
-  have := eventually_lt_measure (μ := volume) (P := fun (σ : Embedding) n => ‖σ (a n)‖ ≤ exp (-t))
-    (ht.trans_le (measureReal_mono fun σ hσ =>
-      (tendsto_zero_iff_norm_tendsto_zero.1 hσ).eventually_le_const (exp_pos _)))
-  filter_upwards [this] with n hn
-  by_contra ha
-  exact ((div_lt_iff₀' ht0).1 hn).not_ge ((mul_measure_le_height ha t).trans (h n))
 
 namespace FiniteJointHeight
 variable {X Y : Type*} {a b : X → Qbar}

@@ -1,5 +1,4 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Algebra.PowerSeriesCharts.Generators
 import AnabelianGeometry.Foundations.Valuations.ReesIzumi.Statement
 
 noncomputable section

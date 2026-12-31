@@ -8,16 +8,6 @@ theorem iteratedDifference_concat_eq_sub {Q A : Type} [Monoid Q] [CommRing A] (l
   induction l with
   | nil => rfl
   | cons z l i => simp only [List.cons_append, IteratedDifference₂, i]
-theorem kf_df {c} {f : X.F} (h : IsKilledByAugmentationPower O (c + 1) f) {x} (m : x ∈ O) : IsKilledByAugmentationPower O c ((fun y => f (x * y)) - f) :=
-  ⟨(h.1.comp (continuous_const_mul x)).sub h.1, fun l u v => iteratedDifference_concat_eq_sub l x f ▸ h.2 _ (by simp [u]) fun z w => (List.mem_append.1 w).elim (v z) fun e => List.mem_singleton.1 e ▸ m⟩
-variable (O) in
-def kfS : Submodule ℂ_[p] X.F where
-  carrier := {f | ∃ c, IsKilledByAugmentationPower O c f}
-  zero_mem' := ⟨0, (evP O 0).zero_mem⟩
-  add_mem' := fun ⟨c, a⟩ ⟨d, b⟩ => ⟨c + d, (evP O _).add_mem (polynomialOnSubgroup_mono a le_rfl (by omega)) (polynomialOnSubgroup_mono b le_rfl (by omega))⟩
-  smul_mem' r _ := fun ⟨c, a⟩ => ⟨c, (evP O c).smul_mem r a⟩
-theorem kf_cm {κ : Type} [Finite κ] {u : κ → X.F} (h : ∀ k, u k ∈ kfS O) : ∀ᶠ c in atTop, ∀ k, IsKilledByAugmentationPower O c (u k) :=
-  eventually_all.2 fun k => let ⟨c, a⟩ := h k; (eventually_ge_atTop c).mono fun _ b => polynomialOnSubgroup_mono a le_rfl b
 open Classical in
 theorem kf_co {κ : Type} [Fintype κ] (u v : κ → PS p σ) (I) : (∑ k, u k * v k) I = ∑ j : κ × Finset.HasAntidiagonal.antidiagonal I, u j.1 j.2.1.1 * v j.1 j.2.1.2 := by
   show MvPowerSeries.coeff I (∑ k, u k * v k) = _

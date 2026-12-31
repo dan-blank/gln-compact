@@ -6,10 +6,10 @@ import AnabelianGeometry.Foundations.Curves.ConstantField.Main
 import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.PrincipalDegreeZero
 import AnabelianGeometry.Foundations.Curves.Curves.PicardTorsionFiniteField.DivisibilityFinitenessCount
 import AnabelianGeometry.Foundations.FieldTheory.KummerRelation.Galois
-import AnabelianGeometry.Foundations.Curves.LinearEquivalence.TowerHypotheses
+import AnabelianGeometry.Foundations.Curves.LinearEquivalence.Statements
 import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.PoleDegree
 import AnabelianGeometry.Foundations.Statements.UnitRootCharacters.GeometricCurve
-import AnabelianGeometry.Foundations.Statements.CurvesAndJacobians.DerivationAtPoint
+import AnabelianGeometry.Foundations.Statements.CurvesAndJacobians.Part10
 
 noncomputable section
 

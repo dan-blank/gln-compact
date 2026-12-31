@@ -5,11 +5,7 @@ namespace ProPGrothendieck.MeasureValuedCocycles
 open Multiplicative NumberField
 section
 variable (p : ℕ) [Fact p.Prime]
-abbrev LC (j k : ℕ) : Type := LocallyConstant (Fin j → ℤ_[p]) (ZMod (p ^ k))
 variable {p}
-def IsPadicMeasure {j : ℕ} (m : ∀ k, LC p j k → ZMod (p ^ k)) : Prop := (∀ k φ ψ, m k (φ + ψ) = m k φ + m k ψ) ∧
-  ∀ k k' (θ : ZMod (p ^ k) →+ ZMod (p ^ k')) (φ : LC p j k) (ψ : LC p j k'), (∀ t, ψ t = θ (φ t)) → m k' ψ = θ (m k φ)
-def IsTwistedPullback₂ {j k : ℕ} (b : ℤ_[p]) (τ : ℤ_[p] → ℤ_[p]) (φ ψ : LC p j k) : Prop := ∀ t, ψ t = PadicInt.toZModPow k b ^ j * φ (τ ∘ t)
 variable (p) (P : Type) [Group P] [TopologicalSpace P]
 structure FreePair₂ where
   x : Multiplicative ℤ_[p] →ₜ* P
@@ -28,40 +24,10 @@ def FreePair₂.Y (A : FreePair₂ p P) (t b : ℤ_[p]) : P := A.x (ofAdd t) * A
 def IteratedDifference₃ {R : Type} [AddCommGroup R] (l : List P) (Φ : P → R) : P → R := l.foldr (fun k Ψ g => Ψ (g * k) - Ψ g) Φ
 def IsDegreeBelow {R : Type} [AddCommGroup R] (N : Subgroup P) (j : ℕ) (Φ : P → R) : Prop :=
   IsLocallyConstant Φ ∧ ∀ l : List P, l.length = j → (∀ k ∈ l, k ∈ N) → ∀ g ∈ N, IteratedDifference₃ l Φ g = 0
-def FreePair₂.sy {R : Type} [AddCommGroup R] (A : FreePair₂ p P) (j : ℕ) (Φ : P → R) (t : Fin j → ℤ_[p]) : R := IteratedDifference₃ (List.ofFn fun i => A.Y (t i) 1) Φ 1
 variable (p) in
 def DegreeFiltrationSet (N : Subgroup P) (j : ℕ) : Set P := {f | f ∈ N ∧ ∀ k (Φ : P → ZMod (p ^ k)), IsDegreeBelow N j Φ → Φ f = Φ 1}
-def FreePair₂.ActsOnConjugateGenerators (A : FreePair₂ p P) (σ : P →* P) (b : ℤ_[p]) (τ : ℤ_[p] → ℤ_[p]) : Prop :=
-  Continuous σ ∧ (∀ f ∈ A.N, σ f ∈ A.N) ∧ ∀ t, ∃ q ∈ A.N, σ (A.Y t 1) = q * A.Y (τ t) b * q⁻¹
-structure Fil (A : FreePair₂ p P) where
-  F : ℕ → Subgroup P
-  pr : ∀ j, P → ∀ k, LC p j k → ZMod (p ^ k)
-  one : F 1 = A.N
-  zero : F 0 = A.N
-  anti : ∀ j, F (j + 1) ≤ F j
-  cl : ∀ j, IsClosed (F j : Set P)
-  no : ∀ j, (F j).Normal
-  comm : ∀ j, ∀ g ∈ A.N, ∀ f ∈ F j, g * f * g⁻¹ * f⁻¹ ∈ F (j + 1)
-  sep : ∀ f, (∀ j, f ∈ F j) → f = 1
-  lc : ∀ j k φ, IsLocallyConstant fun f => pr j f k φ
-  mul : ∀ j k φ, ∀ f ∈ F j, ∀ g ∈ F j, pr j (f * g) k φ = pr j f k φ + pr j g k φ
-  ms : ∀ j, ∀ f ∈ F j, IsPadicMeasure (pr j f)
-  ker : ∀ j, ∀ f ∈ F j, (f ∈ F (j + 1) ↔ ∀ k φ, pr j f k φ = 0)
-  en : ∀ σ b τ, A.ActsOnConjugateGenerators σ b τ → ∀ j, ∀ f ∈ F j, σ f ∈ F j ∧ ∀ k φ ψ, IsTwistedPullback₂ b τ φ ψ → pr j (σ f) k φ = pr j f k ψ
 def FreePair₂.IsNormalisedAutomorphism (A : FreePair₂ p P) (b : MulAut P × ℤ_[p]ˣ) (f : P) : Prop := Continuous b.1 ∧ A.ex f = 1 ∧ A.ey f = 1 ∧
   (∀ t, b.1 (A.x (ofAdd t)) = A.x (ofAdd (b.2 * t))) ∧ ∀ t, b.1 (A.y (ofAdd t)) = f * A.y (ofAdd (b.2 * t)) * f⁻¹
-structure MeasureFilteredGroup {B : Type} [Group B] (la : B →* ℤ_[p]ˣ) where
-  F : ℕ → Subgroup B
-  pr : ∀ j, B → ∀ k, LC p j k → ZMod (p ^ k)
-  one : F 1 = la.ker
-  anti : ∀ j, F (j + 1) ≤ F j
-  no : ∀ j, (F j).Normal
-  sep : ∀ f, (∀ j, f ∈ F j) → f = 1
-  mul : ∀ j k φ, ∀ f ∈ F j, ∀ g ∈ F j, pr j (f * g) k φ = pr j f k φ + pr j g k φ
-  ms : ∀ j, ∀ f ∈ F j, IsPadicMeasure (pr j f)
-  ker : ∀ j, ∀ f ∈ F j, (f ∈ F (j + 1) ↔ ∀ k φ, pr j f k φ = 0)
-  cj : ∀ σ j, ∀ f ∈ F j, ∀ k φ ψ, IsTwistedPullback₂ (la σ : ℤ_[p]) (fun t => (la σ : ℤ_[p]) * t) φ ψ → pr j (σ * f * σ⁻¹) k φ = pr j f k ψ
-  co : ∀ j, ∀ f ∈ F j, ∀ k r, pr j f k (LocallyConstant.const _ r) = 0
 def ArithmeticCharacterCondition {G W : Type} [Group G] [TopologicalSpace G] (χ : G →* ℤ_[p]ˣ) (J : W → Subgroup G) : Prop :=
   Continuous χ ∧ (∀ w, ∃ g ∈ J w, ¬ IsOfFinOrder (χ g)) ∧
     ∀ (U : OpenSubgroup G) (ψ : U →* Multiplicative ℤ_[p]), Continuous ψ → (∀ w (g : U), g.1 ∈ J w → ψ g = 1) → ψ = 1
@@ -78,8 +44,6 @@ def DegreeFiltrationProperties : Prop := ∀ (p : ℕ) [Fact p.Prime] (P : Type)
   (∀ f ∈ DegreeFiltrationSet p N j, ∀ k (Φ : P → ZMod (p ^ k)), IsDegreeBelow N (j + 1) Φ → ∀ g ∈ N, Φ (g * f) = Φ g + Φ f - Φ 1 ∧ Φ (f * g) = Φ g + Φ f - Φ 1) ∧
   (∃ H : Subgroup P, (H : Set P) = DegreeFiltrationSet p N j) ∧ DegreeFiltrationSet p N (j + 1) ⊆ DegreeFiltrationSet p N j ∧ (∀ g ∈ N, ∀ f ∈ DegreeFiltrationSet p N j, g * f * g⁻¹ * f⁻¹ ∈ DegreeFiltrationSet p N (j + 1)) ∧
   ∀ σ : P →* P, Continuous σ → (∀ f ∈ N, σ f ∈ N) → ∀ f ∈ DegreeFiltrationSet p N j, σ f ∈ DegreeFiltrationSet p N j
-def FX : Prop := ∀ (p : ℕ) [Fact p.Prime] (B : Type) [Group B] (la : B →* ℤ_[p]ˣ) (Γ : MeasureFilteredGroup la) (a σ : B) (j : ℕ),
-  la a = 1 → ¬ IsOfFinOrder (la σ) → a * σ * a⁻¹ * σ⁻¹ ∈ Γ.F (j + 1) → a ∈ Γ.F (j + 1)
 def FiniteSubextensionProperty : Prop := ∀ (K Ω : Type) [Field K] [NumberField K] [Field Ω] [Algebra K Ω] [IsAlgClosure K Ω] (L : IntermediateField K Ω) [FiniteDimensional K L] [IsGalois K L]
   (w : Ideal (𝓞 Ω)), w.IsMaximal → (w.inertia (Ω ≃ₐ[K] Ω)).map (AlgEquiv.restrictNormalHom L) = (w.comap (algebraMap (𝓞 L) (𝓞 Ω))).inertia (L ≃ₐ[K] L)
 def TM : Prop := ∀ (F L : Type) [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L] [IsGalois F L] (p a : ℕ) (Q : Ideal (𝓞 L)) (g : L ≃ₐ[F] L),

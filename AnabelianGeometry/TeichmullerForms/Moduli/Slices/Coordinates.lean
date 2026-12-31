@@ -21,9 +21,6 @@ theorem IsTangent.derivation (D : Derivation k A A) : IsTangent (.id k A) D.toLi
 theorem IsTangent.comp {t : A →ₐ[k] B} {δ : A →+ B} (h : IsTangent t δ) (φ : R →ₐ[k] A) :
     IsTangent (t.comp φ) (δ.comp (φ : R →+* A)) := ⟨by simp [h.leibniz], by simp [h.const]⟩
 
-theorem IsTangent.map {t : A →ₐ[k] B} {δ : A →+ B} (h : IsTangent t δ) (φ : B →ₐ[k] R) :
-    IsTangent (φ.comp t) (((φ : B →+* R) : B →+ R).comp δ) := ⟨by simp [h.leibniz], by simp [h.const]⟩
-
 theorem IsTangent.exists_mem {t : A →ₐ[k] B} {δ : A →+ B} (h : IsTangent t δ) : ∃ l ∈ tangent t, l.toAddMonoidHom = δ :=
   ⟨⟨δ, by simp [Algebra.smul_def, h.leibniz, h.const]⟩, h.leibniz, rfl⟩
 

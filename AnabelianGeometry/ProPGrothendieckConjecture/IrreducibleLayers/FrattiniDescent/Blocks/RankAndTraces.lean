@@ -9,7 +9,6 @@ open ProPGrothendieck.SurfaceGroupOuterActions (mu)
 open scoped MvPowerSeries.WithPiTopology
 section
 variable {V U A R : Type} [Group V] [Group U] [CommRing R]
-def commutatorValues (R : Type) [CommRing R] (j : U →* V) : (V → R) →ₗ[R] U × U → R := LinearMap.funLeft R R fun q => j (q.1 * q.2 * q.1⁻¹ * q.2⁻¹)
 def g3c (χ : V →* R) (f : V → R) : Prop := ∀ u v, f (u * v) = f u + χ u * f v
 theorem twisted_cocycle_conj {χ : V →* R} {f : V → R} (h : g3c χ f) (a b : V) : f (a * b * a⁻¹) = χ a * f b - (χ b - 1) * f a := by
   have k : χ a * χ a⁻¹ = 1 := by rw [← map_mul, mul_inv_cancel, map_one]

@@ -191,13 +191,6 @@ theorem exists_specialization_of_reduction {C₀} (r : (𝒳.curve.level N).Redu
   let ⟨X, V, ρ, hρ, h₁, h₂⟩ := exists_markedCurve_of_reduction (T := w.trait) hg 𝒳.curve r
   ⟨X, ⟨V, ρ, hρ, fun a ha => (h₁ ⟨a, ha⟩).imp fun _ h => h.trans (congrArg _ (w.special_rationalPlace _)), h₂⟩⟩
 
-theorem Specialization.ring_eq (r : 𝒳.Specialization w X) (r' : 𝒳.Specialization w Y) : r.ring = r'.ring := by
-  ext y
-  obtain ⟨N, f, rfl⟩ := 𝒳.curve.exists_inclusion_eq y
-  obtain ⟨a, ha, -⟩ := r.exists_reduction N
-  obtain ⟨b, hb, -⟩ := r'.exists_reduction N
-  rw [← ha, ← hb, a.ring_eq hg b]
-
 theorem Specialization.exists_presentation (r : 𝒳.Specialization w X) {M : 𝒳.LocalModel N} {t}
     (ht : M.HasCentre w t) : t M.boundary ≠ 0 ∧ ∃ j : (X.toProCurve.level N).Presentation (M.fibre t),
       ∀ s ∈ M.cover.fractions, ∀ f, j.expand f = Series.map (t : M.A →+* Qbar) s →
@@ -214,23 +207,6 @@ theorem LocalModel.exists_specialization_iff {M : 𝒳.LocalModel N} {t} (ht : M
   refine ⟨fun ⟨_, ⟨r⟩⟩ => (r.exists_presentation hg ht).1, fun h => ?_⟩
   obtain ⟨C, ⟨j⟩⟩ := (isSmooth_fibre h).exists_galoisCurve
   exact (nonempty_reduction ht (isSmooth_fibre h) M.presentation j).elim (exists_specialization_of_reduction hg)
-
-theorem Specialization.exists_fibre (r : 𝒳.Specialization w X) {M : 𝒳.LocalModel N} {t} (ht : M.HasCentre w t) :
-    ∃ j : (M.fibre t).fractions →ₐ[Qbar] X.E, Function.Injective j ∧
-      (∀ (γ : P) f, j (Deck.mk N γ • f) = γ • j f) ∧ (∀ y, y ∈ j.range ↔ ∀ γ ∈ N, γ • y = y) ∧
-      ∀ s ∈ M.cover.fractions, ∀ f, f.1 = Series.map (t : M.A →+* Qbar) s → r.Reduces M s (j f) := by
-  obtain ⟨-, j, hj⟩ := r.exists_presentation hg ht
-  have := (Series.sheet (G := Deck N) (A := Qbar) (1, ⟨0, M.chart.isStable.pos⟩)).domain_nontrivial
-  have hi : Function.Injective j.expand := j.expand.injective
-  obtain ⟨e, he⟩ : ∃ e : (M.fibre t).fractions ≃ₐ[Qbar] (X.toProCurve.level N).F, ∀ f, j.expand (e f) = f := by
-    rw [← j.range_eq]
-    exact ⟨(AlgEquiv.ofInjective _ hi).symm, fun f => congrArg Subtype.val ((AlgEquiv.ofInjective _ hi).apply_symm_apply f)⟩
-  refine ⟨(X.toProCurve.inclusion N).comp e.toAlgHom, (X.toProCurve.inclusion N).injective.comp e.injective,
-    fun γ f => ?_, fun y => .trans ?_ (X.toProCurve.mem_range_inclusion N), fun s hs f hf => hj s hs _ ((he f).trans hf)⟩
-  · refine .trans (congrArg (X.toProCurve.inclusion N) (hi ((he _).trans ?_))) (X.toProCurve.inclusion_smul N γ (e f))
-    rw [j.expand_smul, he]
-    rfl
-  · exact (e.surjective.exists (p := fun f => X.toProCurve.inclusion N f = y)).symm
 
 theorem Specialization.exists_frame (r : 𝒳.Specialization w X) {M : 𝒳.LocalModel N} {t} (ht : M.HasCentre w t) :
     ∃ q : X.Frame, r.HasFrame M q ∧ M.toSlice.HasFrame t q := by

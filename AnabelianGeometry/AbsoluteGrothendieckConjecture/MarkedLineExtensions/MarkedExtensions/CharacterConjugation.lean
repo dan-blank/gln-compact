@@ -1,4 +1,4 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedLineExtensions.Statement
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedLineExtensions.Defs
 import Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter
 
 namespace AbsoluteGrothendieck.LocalLinesDensityOne.MarkedExtensions

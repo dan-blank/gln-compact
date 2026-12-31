@@ -9,8 +9,6 @@ open MumfordTateTateForms MumfordTateTateForms.LG
 
 variable {g : ℕ} (Ω : Matrix (Fin g) (Fin g) ℂ)
 
-theorem sieg_iff : Sieg Ω ↔ IsPeriodMatrix Ω := .rfl
-
 theorem normalizedPeriods_eq_periods : NormalizedPeriodMatrix Ω = periods Ω := rfl
 
 theorem standardRiemannForm_eq_riemannForm (R : Type) [Ring R] : StandardAlternatingMatrix₂ R g = riemannForm R g := rfl
@@ -34,8 +32,5 @@ theorem thetaNull_eq_null : LevelRing.nul Ω = null Ω := by
 theorem thetaCharacteristic_eq_sum_quarterMatrix {Ω} (hΩ : IsPeriodMatrix Ω) (β : Quarter g) (z : Fin g → ℂ) :
     AH.hth Ω (ch β) z = ∑ a, quarterMatrix g β a * thetaSeries 16 Ω ((4⁻¹ : ℂ) • z) a :=
   (quarterMatrix_thetaSeries hΩ z β).symm
-
-theorem siegelCondition_iff_hasGoodReduction {p : ℕ} [Fact p.Prime] (ι : ℂ →+* ℂ_[p]) : LevelRing.BP ι Ω ↔ HasGoodReduction ι Ω := by
-  rw [LevelRing.BP, thetaNull_eq_null, HasGoodReduction]
 
 end MainClauses.AnabelianReciprocity.ProP.Family

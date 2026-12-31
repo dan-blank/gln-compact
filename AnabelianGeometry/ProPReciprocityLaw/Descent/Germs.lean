@@ -30,14 +30,6 @@ theorem pure_one_le_globalGalois : pure 1 ≤ globalGalois k := le_iInf fun _ =>
 
 instance globalGalois_neBot : (globalGalois k).NeBot := neBot_of_le pure_one_le_globalGalois
 
-theorem tendsto_globalGalois_mul (hu : Tendsto u l (globalGalois k)) (hv : Tendsto v l (globalGalois k)) :
-    Tendsto (fun i => u i * v i) l (globalGalois k) := by
-  rw [tendsto_globalGalois] at *
-  exact fun c => ((hu c).and (hv c)).mono fun i h => (congrArg (u i) h.2).trans h.1
-
-theorem tendsto_globalGalois_inv : Tendsto (·⁻¹) (globalGalois k) (globalGalois k) :=
-  tendsto_globalGalois.2 fun c => (eventually_globalGalois_apply c).mono fun σ h => σ.symm_apply_eq.2 h.symm
-
 theorem tendsto_globalGalois_conj (σ₀ : k ≃+* k) :
     Tendsto (fun σ => σ₀⁻¹ * σ * σ₀) (globalGalois k) (globalGalois k) :=
   tendsto_globalGalois.2 fun c => (eventually_globalGalois_apply (σ₀ c)).mono fun _ => σ₀.symm_apply_eq.2
@@ -109,25 +101,10 @@ theorem eventually_localGalois {q : (PadicAlgCl p ≃+* PadicAlgCl p) → Prop} 
   rw [localGalois_eq, eventually_inf_principal, eventually_globalGalois]
   rfl
 
-theorem eventually_localGalois_iff_field {q : (PadicAlgCl p ≃+* PadicAlgCl p) → Prop} :
-    (∀ᶠ σ in localGalois p, q σ) ↔ ∃ L : IntermediateField ℚ_[p] (PadicAlgCl p),
-      FiniteDimensional ℚ_[p] L ∧ ∀ σ ∈ L.fixingSubgroup, q σ.toRingEquiv :=
-  krullTopology_mem_nhds_one_iff _ _ _
-
 theorem pure_one_le_localGalois : pure 1 ≤ localGalois p :=
   map_mono (m := AlgEquiv.toRingEquiv) (pure_le_nhds (1 : Gal(PadicAlgCl p/ℚ_[p])))
 
 instance localGalois_neBot : (localGalois p).NeBot := neBot_of_le pure_one_le_localGalois
-
-theorem tendsto_localGalois_mul (hu : Tendsto u l (localGalois p)) (hv : Tendsto v l (localGalois p)) :
-    Tendsto (fun i => u i * v i) l (localGalois p) := by
-  rw [tendsto_localGalois] at *
-  exact ⟨tendsto_globalGalois_mul hu.1 hv.1,
-    (hu.2.and hv.2).mono fun i h c => (congrArg (u i) (h.2 c)).trans (h.1 c)⟩
-
-theorem tendsto_localGalois_inv : Tendsto (·⁻¹) (localGalois p) (localGalois p) :=
-  tendsto_localGalois.2 ⟨tendsto_globalGalois_inv.mono_left localGalois_le_globalGalois,
-    eventually_localGalois_padic.mono fun σ h c => σ.symm_apply_eq.2 (h c).symm⟩
 
 theorem tendsto_localGalois_conj {σ₀ : PadicAlgCl p ≃+* PadicAlgCl p} (h₀ : ∀ c : ℚ_[p], σ₀ c = c) :
     Tendsto (fun σ => σ₀⁻¹ * σ * σ₀) (localGalois p) (localGalois p) :=
@@ -159,15 +136,6 @@ theorem restrictAut_mul (hα : ∀ x, x ∈ V ↔ α x ∈ V) (hβ : ∀ x, x �
   · rw [eq_inv_iff_mul_eq_one, ← restrictAut_mul (this.2 h) h, inv_mul_cancel, restrictAut_one]
   · rw [restrictAut_of_not h, restrictAut_of_not (this.not.2 h), inv_one]
 
-theorem restrictAut_conj (γ : V) : restrictAut V (MulAut.conj γ.1) = MulAut.conj γ :=
-  MulEquiv.ext fun x => Subtype.ext <| coe_restrictAut (α := MulAut.conj γ.1)
-    (fun _ => ((mul_mem_cancel_right γ⁻¹.2).trans (mul_mem_cancel_left γ.2)).symm) x
-
-theorem restrictAut_conj_of_normal [hV : V.Normal] (γ : P) :
-    restrictAut V (MulAut.conj γ) = MulAut.conjNormal γ :=
-  MulEquiv.ext fun x => Subtype.ext <| coe_restrictAut (α := MulAut.conj γ)
-    (fun _ => by rw [MulAut.conj_apply, hV.mem_comm_iff, inv_mul_cancel_left]) x
-
 variable [TopologicalSpace P] [TopologicalSpace P']
 
 theorem continuous_restrictAut (V : Subgroup P) (hα : Continuous α) : Continuous (restrictAut V α) := by
@@ -192,9 +160,6 @@ theorem restrictAut_restrictEquiv (e : P ≃ₜ* P') (h : ∀ x, x ∈ V ↔ e x
 
 namespace AgreeGenerically
 variable [Fact p.Prime] {l l₁ : Filter G} {l' : Filter G'} {Φ Ψ Θ : G → MulAut P} {Φ' Ψ' : G → MulAut P'}
-
-theorem of_eventuallyEq (h : Φ =ᶠ[l] Ψ) : AgreeGenerically p V l Φ Ψ :=
-  .of_forall fun _ => .of_eventuallyEq (h.fun_comp _)
 
 theorem symm (H : AgreeGenerically p V l Φ Ψ) : AgreeGenerically p V l Ψ Φ :=
   Eventually.mono H fun _ h => h.symm
@@ -234,22 +199,6 @@ theorem comp {u : G' → G} (hu : Tendsto u l' l) : TendsToOne l' (Φ ∘ u) := 
 
 theorem mono (le : l₁ ≤ l) : TendsToOne l₁ Φ := H.comp (tendsto_id'.2 le)
 
-theorem congr (h : Φ =ᶠ[l] Ψ) : TendsToOne l Ψ :=
-  ⟨H.1.mp (h.mono fun _ e h => e ▸ h), fun N => (H.2 N).mp (h.mono fun _ e h => e ▸ h)⟩
-
-theorem mul (H' : TendsToOne l Ψ) : TendsToOne l fun σ => Φ σ * Ψ σ :=
-  ⟨(H.1.and H'.1).mono fun _ h => h.1.comp h.2, fun N => ((H.2 N).and (H'.2 N)).mono fun σ h γ => by
-    simpa [mul_assoc] using mul_mem (h.2 γ) (h.1 (Ψ σ γ))⟩
-
-theorem transport (e : P ≃ₜ* P') {Φ' : G → MulAut P'} (h : ∀ σ x, Φ' σ (e x) = e (Φ σ x)) :
-    TendsToOne l Φ' := by
-  refine ⟨H.1.mono fun σ cont => ?_, fun N => ?_⟩
-  · simpa [comp_def, ← h] using (map_continuous e).comp (cont.comp (map_continuous e.symm))
-  filter_upwards [H.2 ⟨N.toOpenSubgroup.comap e.toMonoidHom e.continuous, N.isNormal'.comap _⟩] with σ hσ
-  refine e.surjective.forall.2 fun γ => ?_
-  rw [h, ← map_inv, ← map_mul]
-  exact hσ γ
-
 theorem fixesCharacter [Fact p.Prime] {t : Character p P} (ht : IsOpen (t.ker : Set P)) :
     ∀ᶠ σ in l, FixesCharacter t (Φ σ) :=
   (H.1.and (H.2 ⟨⟨t.ker, ht⟩, t.normal_ker⟩)).mono fun _ h => ⟨h.1, fun x => t.eq_iff.2 (h.2 x)⟩
@@ -264,9 +213,6 @@ variable [IsTopologicalGroup P] [CompactSpace P] [TotallyDisconnectedSpace P]
 theorem inv : TendsToOne l fun σ => (Φ σ)⁻¹ :=
   ⟨H.1.mono fun _ => continuous_mulAut_inv, fun N => (H.2 N).mono fun σ h γ => by
     simpa using inv_mem (h ((Φ σ)⁻¹ γ))⟩
-
-theorem conj (hα : Continuous α) : TendsToOne l fun σ => α * Φ σ * α⁻¹ :=
-  H.transport (continuousAut α hα) (by simp)
 
 theorem eventually_mem_nhds {U : Set P} (hU : U ∈ 𝓝 1) : ∀ᶠ σ in l, ∀ γ, γ⁻¹ * Φ σ γ ∈ U :=
   let ⟨N, hN⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one isOpen_interior
@@ -334,9 +280,6 @@ namespace Induces
 variable {j} {ι : AlgebraicClosure K →+* k} {l l₁ : Filter (k ≃+* k)} {Φ Ψ : (k ≃+* k) → MulAut P}
 
 theorem mono (H : j.Induces ι l Φ) (le : l₁ ≤ l) : j.Induces ι l₁ Φ := fun U hU => le (H U hU)
-
-theorem congr (H : j.Induces ι l Φ) (h : Φ =ᶠ[l] Ψ) : j.Induces ι l Ψ :=
-  fun U hU => (H U hU).mp (h.mono fun _ e h => e ▸ h)
 
 theorem tendsToOne (H : j.Induces ι l Φ) : TendsToOne l Φ := by
   refine ⟨(H _ univ_mem).mono fun σ ⟨e, _, _, h⟩ => j.isEmbedding.continuous_iff.2 ?_, fun N => ?_⟩

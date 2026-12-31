@@ -204,10 +204,6 @@ theorem exists_dual_generators : ∃ (r : ℕ) (e f : Fin r → Series G n A), (
   exact ⟨_, e ∘ σ, f ∘ σ, fun _ => he _, fun _ => hf _, fun i j =>
     (σ.sum_comp fun l => sheet i (e l) * sheet j (f l)).trans (isDual_iff.1 hd i j)⟩
 
-theorem exists_trace_eq {h : Series G n A} (hh : h ∈ W.dualizing) :
-    ∃ p : A[X], (Series.mk fun _ => ∑ i, sheet i h) = (poly p : Series G n A) :=
-  ⟨_, sheetTrace_dualizing hh⟩
-
 theorem exists_charpoly {w : Series G n A} (hw : w ∈ W.ring) : ∃ p : A[X][X], p.Monic ∧
     p.map (eval₂RingHom HahnSeries.C (HahnSeries.single (-1 : ℤ) (1 : A))) =
       ∏ i, (X - Polynomial.C (sheet i w)) := by

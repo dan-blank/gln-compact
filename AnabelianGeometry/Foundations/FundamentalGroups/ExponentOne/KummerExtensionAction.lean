@@ -11,17 +11,6 @@ noncomputable section
 namespace PadicSections
 namespace G
 
-def kummerExtensionField (p : ℕ) [Fact p.Prime] (u : HE.Cl (RatFunc (ZMod p))) :
-    IntermediateField (RatFunc (ZMod p)) (HE.Cl (RatFunc (ZMod p))) :=
-  IntermediateField.adjoin (RatFunc (ZMod p)) (HE.kSet (K := RatFunc (ZMod p)) p ∪ {u})
-
-def KummerExtensionSeparable : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (m : ℕ) (c : Fin m → HE.Cl (RatFunc (ZMod p))),
-    (∀ i, c i ∈ HE.kSet (K := RatFunc (ZMod p)) p) →
-    ∀ r : ℕ, r.Prime → r ≠ p → ∀ (k : Fin m → ℤ) (u : HE.Cl (RatFunc (ZMod p))),
-      u ^ r = ∏ i, (HE.ratFuncVariableInClosure (F := ZMod p) - c i) ^ (k i) →
-      ∀ x ∈ kummerExtensionField p u, IsSeparable (RatFunc (ZMod p)) x
-
 theorem fixes_constants_of_inertAt (p : ℕ) [Fact p.Prime] {E : Type} [Field E] [CharP E p]
     (W : ValuationSubring (HE.Cl E)) (g : HE.GK E) (hg : HE.InertAt g W) :
     ∀ c ∈ HE.kSet (K := E) p, g c = c := by

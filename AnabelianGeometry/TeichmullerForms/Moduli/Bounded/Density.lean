@@ -149,11 +149,4 @@ theorem exists_near {k B : Type*} [NontriviallyNormedField k] [IsAlgClosed k] [C
   exact ⟨t c, ne_zero_of_dvd_ne_zero (by simpa [ht] using hc) (map_dvd (t c) dvd),
     by simpa [dist_eq_norm] using near⟩
 
-theorem exists_near_complex {k B : Type*} [Field k] [IsAlgClosed k] (ι : k →+* ℂ) [CommRing B] [IsDomain B]
-    [Algebra k B] [Algebra.FiniteType k B] (t₀ : B →ₐ[k] k) {h : B} (hh : h ≠ 0) (s : Finset B) :
-    ∃ t : B →ₐ[k] k, t h ≠ 0 ∧ ∀ y ∈ s, ‖ι (t y - t₀ y)‖ < 1 :=
-  letI : NontriviallyNormedField k :=
-    { NormedField.induced k ℂ ι ι.injective with non_trivial := ⟨2, show 1 < ‖ι 2‖ by simp [map_ofNat]⟩ }
-  exists_near t₀ hh s
-
 end MainClauses.AnabelianReciprocity.Forms.Moduli.Density

@@ -40,9 +40,6 @@ theorem exists_norm_apply_eq (h : 0 < ‖ι ∘ u‖) : ∃ i, ‖ι (u i)‖ = 
   by_contra! H
   exact lt_irrefl _ ((pi_norm_lt_iff h).2 fun i => (norm_le_pi_norm (ι ∘ u) i).lt_of_ne (H i))
 
-theorem sameReduction_refl (h : u ≠ 0) : SameReduction ι u u :=
-  ⟨1, by simpa [map_comp_sub] using norm_comp_pos (ι := ι) h⟩
-
 theorem sameReduction_symm (h : SameReduction ι u v) : SameReduction ι v u := by
   obtain ⟨c, h0, e, h⟩ := sameReduction_iff.1 h
   have : SameReduction ι (c • v) u :=
@@ -62,19 +59,6 @@ theorem sameReduction_smul_iff {c d : ℂ} (hc : c ≠ 0) (hd : d ≠ 0) :
     SameReduction ι (c • u) (d • v) ↔ SameReduction ι u v :=
   ⟨fun h => by simpa [hc, hd] using sameReduction_smul h (inv_ne_zero hc) (inv_ne_zero hd),
     fun h => sameReduction_smul h hc hd⟩
-
-theorem hasGoodReduction_of_sameReduction (h : HasGoodReduction ι Ω)
-    (k : SameReduction ι (null Ω) (null Ω')) : HasGoodReduction ι Ω' := fun β β' => by
-  obtain ⟨c, h0, e, k⟩ := sameReduction_iff.1 k
-  obtain ⟨i, hi⟩ := exists_norm_apply_eq ((norm_nonneg _).trans_lt k)
-  obtain ⟨δ, hδ⟩ := h β i
-  rw [hi] at hδ
-  have : ‖ι (c * null Ω' (β + δ + δ))‖ = ‖ι (null Ω (β + δ + δ))‖ := by
-    refine norm_eq_of_norm_sub_lt ?_
-    rw [← map_sub]
-    exact ((norm_le_pi_norm _ (β + δ + δ)).trans_lt k).trans_le hδ
-  have := ((norm_le_pi_norm _ β').trans_eq e).trans (hδ.trans this.ge)
-  exact ⟨δ, by simpa [h0] using this⟩
 
 end
 
@@ -119,11 +103,6 @@ theorem inertial_apply_of_pow_eq_one (h : IsInertial ι τ) {N : ℕ} (hN : ¬p 
   rw [← map_sum, Finset.sum_sub_distrib, sum, div_pow, div_sub_one (pow_ne_zero _ ζ0)] at hi
   exact (h.2 (ζ ^ i) (by simp [n1])).not_ge (by simpa [n1, nN] using hi)
 
-theorem inertial_apply_of_pow_thirtyTwo (hp : p ≠ 2) (h : IsInertial ι τ) (ζ : ℂ) (hζ : ζ ^ 32 = 1) :
-    τ ζ = ζ :=
-  inertial_apply_of_pow_eq_one h (N := 2 ^ 5)
-    (fun k => hp (Nat.prime_eq_prime_of_dvd_pow Fact.out Nat.prime_two k)) hζ
-
 theorem sameReduction_comp (h : IsInertial ι τ) {κ : Type} [Fintype κ] {u : κ → ℂ} (hu : u ≠ 0) :
     SameReduction (ι : ℂ →+* ℂ_[p]) u (τ ∘ u) := by
   have pos := norm_comp_pos (ι := (ι : ℂ →+* ℂ_[p])) hu
@@ -153,13 +132,5 @@ theorem isSpecialisationMatrix_of_isInertial {l : ℕ} [Fact l.Prime] (h : IsIne
     (hΩ : IsPeriodMatrix Ω) {γ} (k : IsTateMatrix (l := l) τ Ω Ω' γ) :
     IsSpecialisationMatrix (ι : ℂ →+* ℂ_[p]) Ω Ω' γ := fun a m m' e =>
   sameReduction_of_proportional h (coord_ne_zero hΩ _) (k a m m' e)
-
-theorem hasGoodReduction_of_isLocal (h : IsLocal ι τ) (hΩ : IsPeriodMatrix Ω) (k : IsConjugate τ Ω Ω')
-    (hg : HasGoodReduction (ι : ℂ →+* ℂ_[p]) Ω) : HasGoodReduction (ι : ℂ →+* ℂ_[p]) Ω' := by
-  obtain ⟨c, hc⟩ := k.2
-  have e (β) : ‖ι (null Ω β)‖ = ‖ι c‖ * ‖ι (null Ω' β)‖ := by
-    rw [← h, show τ (null Ω β) = c * null Ω' β from congrFun hc β, map_mul, norm_mul]
-  exact fun β β' => (hg β β').imp fun δ hδ => by
-    simpa [e, ne_zero_of_comp_eq_smul (null_ne_zero hΩ) hc] using hδ
 
 end MainClauses.AnabelianReciprocity.ProP.Family.Varieties

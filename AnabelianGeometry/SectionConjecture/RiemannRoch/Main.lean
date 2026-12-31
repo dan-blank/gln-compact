@@ -10,8 +10,4 @@ theorem lib : RiemannRochHypotheses :=
   ⟨@AlgebraicCurve.isCurveOver_of_isAlgClosed_of_transcendental,
     @AlgebraicCurve.functionFieldRiemannRoch_of_isAlgClosed_of_isCurveOver⟩
 
-theorem riemannRoch_holds : RiemannRochStatement := rr lib
-
-theorem canon_holds : Canon := canon lib
-
 end SectionsAndComplements.FunctionField₂.RiemannRochCurve

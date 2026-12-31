@@ -53,18 +53,9 @@ def ProfiniteRingProperties : Prop := DenseRange (Int.cast : ℤ → ProfiniteIn
   (∀ a : ProfiniteIntegerRing₂, (N : ProfiniteIntegerRing₂) * a = 0 → a = 0) ∧ IsClopen {a : ProfiniteIntegerRing₂ | (N : ProfiniteIntegerRing₂) ∣ a} ∧
   (∀ n : ℤ, (N : ProfiniteIntegerRing₂) ∣ n ↔ (N : ℤ) ∣ n) ∧ (∀ a : ProfiniteIntegerRing₂, ∃ n : ℤ, (N : ProfiniteIntegerRing₂) ∣ a - n) ∧
   (Odd N → ∀ a : ProfiniteIntegerRing₂, (N : ProfiniteIntegerRing₂) ∣ 2 * a → (N : ProfiniteIntegerRing₂) ∣ a)
-def ProfiniteRingFact : Prop := ∀ U ∈ 𝓝 (0 : ProfiniteIntegerRing₂), ∃ N : ℕ, 0 < N ∧ ∀ a, (N : ProfiniteIntegerRing₂) * a ∈ U
-def SpecialLinearStatement₂ : Prop := ∀ g : M2, M1 g →
-  ![1, 1] ᵥ* g ∈ closure {v | ∃ h : SL(2, ℤ), G2 h ∧ v = ![1, 1] ᵥ* (h.1.map Int.cast : M2)}
 def UniformizationAuxStatement : Prop := (∀ g t h r, aff g t * aff h r = aff (g * h) (t ᵥ* h + r)) ∧ aff 1 0 = 1 ∧
   (∀ g t h r, aff g t = aff h r → g = h ∧ t = r) ∧
   ∀ g t, (∀ s r, Commute (aff g t) (oo s r)) → aff g t = 1
-def InvolutionPreservingMaps : Prop := ∀ (P : Type) [Group P] [TopologicalSpace P] [IsProfiniteGroup P] (H : Subgroup P)
-  (ω ω' : P → M3), IsClosed (H : Set P) → ContinuousOn ω H → ContinuousOn ω' H →
-  (∀ a ∈ H, ∀ b ∈ H, ω (a * b) = ω a * ω b ∧ ω' (a * b) = ω' a * ω' b) →
-  ω '' H = {A | ∃ s t, A = oo s t} → ω' '' H = ω '' H → (∀ a ∈ H, ω a = 1 ↔ ω' a = 1) →
-  (∀ q : Fin 2 → ℤ, ∃ a ∈ H, ∃ r, ω a = oo (-1) (zv q) ∧ ω' a = oo (-1) (zv q + 2 • r)) →
-  ∃ g t, M1 g ∧ ∀ a ∈ H, aff g (2 • t) * ω' a = ω a * aff g (2 • t)
 def FiniteIndexRelationClosure : Prop := ∀ (P Y : Type) [Group P] [TopologicalSpace P] [IsProfiniteGroup P] [TopologicalSpace Y]
   (y : Y) (Γ : Subgroup (P × PathGroupoidUniversalGroup Y)), Γ.map (MonoidHom.snd _ _) ≤ T.DiscreteFundamentalGroup y →
   (Γ.map (MonoidHom.snd _ _)).relIndex (T.DiscreteFundamentalGroup y) ≠ 0 →
@@ -81,9 +72,6 @@ def DiscreteSetFilling : Prop := ∀ (Y Y' : Type) [TopologicalSpace Y] [Topolog
       (∀ z, z ≠ q → ‖z - q‖ ≤ ‖ζ w - q‖ → z ∈ Set.range ζ) →
       (∀ s, ζ (γ s) = q + unitCirclePoint₂ s * (ζ w - q)) → (cls t)⁻¹ * cls γ * cls t ∈ N) →
     ∀ g ∈ P x x, profinitePathMap i g = 1 → g ∈ N
-def G1 : Prop := ∀ (J : Type) [Finite J] (a : PlaneConfiguration J) (u : J) (c : ℂ) (ρ : ℝ), 3 ≤ Nat.card J →
-  (∀ i, ‖a.1 i - c‖ < ρ) → {y | IsPointPushingLoop (mk a) u y} = closure {y | ∃ γ : Path a a,
-    (∀ s, ‖(γ s).1 u - c‖ < ρ ∧ ∀ i ≠ u, (γ s).1 i = a.1 i) ∧ y = profinitePathMap mk (cls γ)}
 def K0 : Prop := ∀ (e : El) (K : Type) [Finite K],
   (∀ g s t, G2 g → ∃ h : C(X K, X K), (∀ x, IsDeckRelated x (h x) g s t) ∧ (e.Wm K).comp h = e.Wm K) ∧
   (∀ (x y z : X K) g s t g' s' t', IsDeckRelated x y g s t → IsDeckRelated y z g' s' t' →
@@ -137,8 +125,6 @@ def TwistNamesExistUnique : Prop := ∀ (e : El) (K : Type) [Finite K] (x : X K)
   ∀ j, (j ≠ u → IsClusterTwist {.inr u, .inr j} (e.Wm K x) m → ∃ s t, e.IsDiagonalTwist x u j m (oo s t)) ∧
     ∀ s t, e.IsDiagonalTwist x u j m (oo s t) → (∀ s' t', e.IsDiagonalTwist x u j m (oo s' t') → s = s' ∧ t = t') ∧
       ∀ c, IsPointPushingLoop (e.Wm K x) (.inr u) c → e.IsDiagonalTwist x u j (c⁻¹ * m * c) (oo s t * e.om x u c)
-def DeckGroupFact3 : Prop := ∀ (e : El) (x : X Unit) y, (IsPointPushingLoop (e.Wm _ x) (.inr ()) y ∧ e.om x () y = 1) ↔
-  y ∈ cl {z | ∃ w m q, e.IsTwoTorsionTwist x () w m q ∧ z = m * m}
 def DivisionClosedGroup : Prop := ∀ (e : El) (K : Type) [Finite K] (L : ℕ) (x x' : X K), Sc L x x' →
   (∃ h : C(X K, X K), ∀ z, Sc L z (h z)) ∧
   (∃ Γ : Subgroup (G (MM K) × G (MM K)), e.DivisionRelation L x x' = Γ) ∧ ∀ q ∈ e.DivisionRelation L x x',
@@ -203,11 +189,6 @@ def D3 : Prop := ∀ (e : El) (K : Type) [Finite K] (x : X K) T, x.1.1 = I →
   (∀ i, ‖zz Complex.I (x.1.2 i)‖ < 1) → e.IsHalfTurnLoop 1 x T → ∀ y ∈ e.AuxiliaryModuliSubset x, Commute y T
 def D4 : Prop := ∀ (e : El) (K : Type) [Finite K] (x : X K) T, x.1.1 = I →
   (∀ i, ‖zz Complex.I (x.1.2 i)‖ < 1) → e.IsHalfTurnLoop 1 x T → IsClusterTwist ({.inl 1, .inl 2}ᶜ) (e.Wm K x) T
-def D5 : Prop := ∀ W, PillowcaseCoordinate W → ∀ δ > 0, ∃ ρ > 0, ∀ v, ¬ Pole v → ‖W I v - W I 0‖ < ρ →
-  ∃ t, ‖zz Complex.I (v - (2 : ℝ) • rv t)‖ < δ
-def D6 : Prop := ∀ (e : El) (K : Type) [Finite K] (x : X K) (u : K) T, x.1.1 = I →
-  (∀ i, ‖zz Complex.I (x.1.2 i)‖ < 1) → e.IsHalfTurnLoop 1 x T →
-  ∀ y, IsPointPushingLoop (e.Wm K x) (.inr u) y → Commute y T → y ∈ e.AuxiliaryModuliSubset x
 def El.RestLoopClasses (e : El) {K : Type} [Finite K] (x : X K) : Set (G (MM K) × PathGroupoidUniversalGroup (MM Empty)) :=
   {q | ∃ (y : X K) (p : Path x y), (∀ a, (p a).1.2 = x.1.2) ∧ e.Wm K y = e.Wm K x ∧
     q = (e.w (cls p), umap ((e.Wm Empty).comp (sx ⟨Empty.elim, fun a => a.elim⟩)) (discretePathClass p))}

@@ -345,11 +345,4 @@ theorem areMixtures_theta (hK : IsCompact K) (hKH : K ⊆ upperHalfSpace n)
     fun x => (⟨τ x, hτ x⟩, ⟨(ι x).mkContinuous B (hB x),
       mem_closedBall_zero_iff.2 (LinearMap.mkContinuous_norm_le' _ _), Set.mem_iInter₂.2 (hι x)⟩)
 
-theorem isNilFamily_theta (hK : IsCompact K) (hKH : K ⊆ upperHalfSpace n)
-    {τ : X → Matrix n n ℂ} (hτ : ∀ x, τ x ∈ K) {ι : X → U →ₗ[ℚ_[p]] n ⊕ n → ℚ_[p]}
-    (hb : ∃ C, ∀ x y, ‖ι x y‖ ≤ C * ‖y‖) (hι : ∀ x y z, pairing (ι x y) (ι x z) = 0) :
-    IsNilFamily p fun x y => theta (τ x) (ι x y) :=
-  have h := areMixtures_theta hK hKH hτ hb hι
-  ⟨fun x => ⟨_, isNilsequence_theta (hKH (hτ x)) (hι x)⟩, h.bounded, h.periodic⟩
-
 end MainClauses.AnabelianReciprocity.Forms.Theta.Nil

@@ -98,14 +98,8 @@ def place (h : Fn κ F) : Pl κ F ≃ Place κ F := (Equiv.ofBijective _ (ofPlac
 
 theorem ofPlace_place (h : Fn κ F) (V : Pl κ F) : ofPlace (place h V) = V := (place h).symm_apply_apply V
 theorem place_ofPlace (h : Fn κ F) (v : Place κ F) : place h (ofPlace v) = v := (place h).apply_symm_apply v
-theorem place_ring (h : Fn κ F) (V : Pl κ F) : (place h V).toValuationSubring = V.1 := congrArg Subtype.val (ofPlace_place h V)
-
 theorem uniformizer_iff_ord_eq_one (h : Fn κ F) (V : Pl κ F) (t : F) : Un V t ↔ (place h V).ord t = 1 := by
   rw [← uniformizer_ofPlace_iff_ord_eq_one, ofPlace_place]
-
-theorem lt_one_iff (h : Fn κ F) (V : Pl κ F) {f : F} (hf : f ≠ 0) : V.1.valuation f < 1 ↔ 0 < (place h V).ord f := by
-  obtain ⟨v, rfl⟩ := (ofPlace_bijective h).2 V
-  rw [place_ofPlace, ofPlace_lt_one_iff v hf]
 
 theorem isDiv_iff (h : Fn κ F) (f : F) (D : Div κ F) : IsDiv f D ↔ f ≠ 0 ∧ ∀ V, D V = (place h V).ord f := by
   refine and_congr_right fun hf => forall_congr' fun V => ?_

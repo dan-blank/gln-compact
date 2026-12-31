@@ -15,9 +15,6 @@ def IsBounded (r : ℝ) (f : MvPowerSeries (Fin n) E) : Prop := ∃ M : ℝ, ∀
 theorem bound_nonneg (h : ∀ d, ‖f.coeff d‖ * r ^ d.degree ≤ M) : 0 ≤ M :=
   le_trans (by simp) (h 0)
 
-theorem IsBounded.mono (h : IsBounded r f) (h₀ : 0 ≤ r') (le : r' ≤ r) : IsBounded r' f :=
-  h.imp fun _ h d => le_trans (by gcongr) (h d)
-
 theorem isBounded_monomial (d : Fin n →₀ ℕ) (c : E) : IsBounded r (monomial d c) := by
   refine ⟨max (‖c‖ * r ^ d.degree) 0, fun e => ?_⟩
   rw [coeff_monomial]

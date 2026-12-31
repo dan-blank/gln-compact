@@ -30,12 +30,6 @@ theorem xa_rev (γ δ : C(unitInterval, Y)) (h : ∀ s, δ s = γ (unitInterval.
   unfold curveClass₂; rw [← cls_symm]; exact cls_congr _ _ h
 theorem xa_ne [PathConnectedSpace Y] (x y : Y) : ∃ g, g ∈ P x y :=
   ⟨_, cls_mem (PathConnectedSpace.somePath x y)⟩
-theorem xa_hom (sq : SquarePathsHomotopic) (F : C(unitInterval × unitInterval, Y)) (l r : C(unitInterval, Y))
-    (hl : ∀ s, l s = F (0, s)) (hr : ∀ s, r s = F (1, s)) (x y : Y) (h0 : ∀ h, F (h, 0) = x)
-    (h1 : ∀ h, F (h, 1) = y) : curveClass₂ l = curveClass₂ r := by
-  have := sq Y F (.const _ x) r (.const _ y) l fun s => ⟨(h0 s).symm, (h1 s).symm, hl s, hr s⟩
-  rwa [xa_const (.const _ x) x fun _ => rfl, xa_const (.const _ y) y fun _ => rfl, one_mul, mul_one] at this
-
 theorem xa_ext [PathConnectedSpace Y] (b : Y) : ∃ R : G Y →ₜ* G Y, (∀ g, R g ∈ ProfiniteFundamentalGroup b) ∧
     ∀ x, ∀ π ∈ P b x, ∃ z ∈ ProfiniteFundamentalGroup b, ∀ g ∈ P x x, π⁻¹ * g * π = z⁻¹ * R g * z := by
   choose u hu using fun x => xa_ne b x

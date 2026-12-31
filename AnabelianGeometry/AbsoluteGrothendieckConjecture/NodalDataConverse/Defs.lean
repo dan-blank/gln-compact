@@ -63,9 +63,6 @@ def IdentifiesCurve {F E : Type} [Group F] [Group E] (C : Cv p F E J) (X : Marke
   ProPCurveIsomorphisms.Semi p 1 ψ ∧ (∀ (e : E) (z : C.M), ψ (C.a e z) = X.a (pr e) (ψ z)) ∧
     ∀ (c : J) (z : C.M), z ∈ (C.b c).1 ↔ ψ z ∈ (X.b c).1
 def Coc (θ : Γ → ℤ_[p]) : Prop := Continuous θ ∧ ∀ σ τ : Γ, θ (σ * τ) = θ σ + chG p σ * θ τ
-def IsPadicKummerCocycle (ε : ℕ → Qb p) (u : Qb p) (κ : Γ → ℤ_[p]) : Prop := ∃ ρ : ℕ → Qb p, ρ 0 = u ∧
-  (∀ m : ℕ, ρ (m + 1) ^ p = ρ m) ∧
-  ∀ (σ : Γ) (m : ℕ), (σ : padicAbsGaloisGroup p) (ρ m) = ε m ^ (PadicInt.toZModPow m (κ σ)).val * ρ m
 end
 
 structure Dat (Γ : Subgroup (padicAbsGaloisGroup p)) {k n : ℕ} (S : NodalGraphShape k n) where
@@ -78,20 +75,6 @@ section
 variable {p} {Γ : Subgroup (padicAbsGaloisGroup p)} {k k' n : ℕ} {S : NodalGraphShape k n} {S' : NodalGraphShape k' n}
 def Dat.IsFieldNodalDatum (δ : Dat p Γ S) : Prop := (∀ v : Fin (S.r + 1), (δ.X v).IsMarkedCurveOfGenus (S.gv v)) ∧ ∀ e : Fin k,
   (δ.X _).Par (S.ft e) (δ.s _ (S.ft e)) ∧ (δ.X _).Par (S.fo e) (δ.s _ (S.fo e)) ∧ Coc (δ.θ e)
-def Dat.Iso (ε : ℕ → Qb p) (δ : Dat p Γ S) (δ' : Dat p Γ S') : Prop :=
-  ∃ (σ : Fin (S.r + 1) ≃ Fin (S'.r + 1)) (τ : GraphFlag k n ≃ GraphFlag k' n)
-    (ψ : ∀ v : Fin (S.r + 1), (δ.X v).M ≃+* (δ'.X (σ v)).M) (u : GraphFlag k n → Qb p) (κ : GraphFlag k n → Γ → ℤ_[p]),
-    (∀ b : GraphFlag k n, S'.vx (τ b) = σ (S.vx b)) ∧ (∀ b : GraphFlag k n, τ (flip b) = flip (τ b)) ∧
-    (∀ j : Fin n, τ (Sum.inr j) = Sum.inr j) ∧
-    (∀ v : Fin (S.r + 1), ProPCurveIsomorphisms.Semi p 1 (ψ v) ∧ δ'.h (σ v) = δ.h v ∧
-      (∀ (γ : Γ) (z : (δ.X v).M), ψ v ((δ.X v).a γ z) = (δ'.X (σ v)).a γ (ψ v z)) ∧
-      ∀ (b : S.Fa v) (b' : S'.Fa (σ v)), b'.1 = τ b.1 →
-        (∀ z : (δ.X v).M, z ∈ ((δ.X v).b b).1 ↔ ψ v z ∈ ((δ'.X (σ v)).b b').1) ∧
-        ((∃ a : Fin k × Bool, b.1 = Sum.inl a) → IsPadicKummerCocycle ε (u b.1) (κ b.1) ∧ ((δ'.X (σ v)).b b').1.valuation
-          (ψ v (δ.s v b) / δ'.s (σ v) b' - algebraMap (Qb p) (δ'.X (σ v)).M (u b.1)) < 1)) ∧
-    ∀ (e : Fin k) (e' : Fin k') (d : Bool), τ (Sum.inl (e, true)) = Sum.inl (e', d) → ∃ m : ℤ_[p], ∀ γ : Γ,
-      δ'.θ e' γ + δ.h (S.vt e) * κ (Sum.inl (e, true)) γ + δ.h (S.vo e) * κ (Sum.inl (e, false)) γ - δ.θ e γ =
-        (chG p γ - 1) * m
 variable {E : Type} [Group E] [TopologicalSpace E] [IsTopologicalGroup E] {π : E →* Γ}
 def Real (A : Grd π.ker S) (C : Cvs A.gr) (ε : ℕ → Qb p) (δ : Dat p Γ S) : Prop :=
   HasCurveVertexStabilisers C ε δ.h ∧ ∃ ψ : ∀ v : Fin (S.r + 1), (C v).M ≃+* (δ.X v).M,

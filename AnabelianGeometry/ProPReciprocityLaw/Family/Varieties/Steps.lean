@@ -16,9 +16,6 @@ def EndomorphismsSpecialise : Prop := LevelRing.AllB fun {_ n g} Φ _ l _ =>
         (∀ a m i, ∃ h : Φ.Y (l ^ a) m i w ∈ R, ψ ⟨_, h⟩ = t (Φ.Y (l ^ a) m i)) → Φ.Sends t (· s) γ →
         φ'.map (Int.cast : ℤ → ℤ_[l]) * γ = γ * φ.map (Int.cast : ℤ → ℤ_[l])
 
-def DeRhamIsAlgebraic : Prop := LevelRing.AllB fun Φ _ _ _ =>
-  ∀ w ∈ Φ.T, ∀ φ, LevelRing.Hom Φ w w φ → ∀ i j, LevelRing.dRm Φ w φ i j ∈ algebraicOver (Set.range (Φ.y w))
-
 variable {p : ℕ} [Fact p.Prime] (ι : ℂ ≃+* ℂ_[p])
 
 def CentreExists : Prop := LevelRing.AllB fun {_ _ g} Φ _ l _ =>

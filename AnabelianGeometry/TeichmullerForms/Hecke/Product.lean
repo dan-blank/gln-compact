@@ -98,18 +98,5 @@ def prod : Transfer.PeriodMap p F where
     ((A.map_θ (galoisInclusion h.le σ) _).trans (congrArg A.θ (fst_act y).symm))
     ((A'.map_θ σ _).trans (congrArg A'.θ (snd_act y).symm)))
 
-theorem stalk_prod (z : Point F) : z.stalk (h.prod hψ).X (h.prod hψ).t = z.stalk A'.X A'.t :=
-  stalk_mul h.isLinearSystem A'.isLinearSystem (h.stalk_eq z).ge
-
-theorem exists_monodromy_prod {X₀ : Subfield F}
-    (h₁ : ∃ ρ : (F ≃ₐ[X₀] F) →* SiegelZilberPink.Mat A.genus ℤ_[p], Continuous ρ ∧ ∀ σ y, σ (A.θ y) = A.θ (Siegel.act (ρ σ) y))
-    (h₂ : ∃ ρ : (F ≃ₐ[X₀] F) →* SiegelZilberPink.Mat A'.genus ℤ_[p], Continuous ρ ∧ ∀ σ y, σ (A'.θ y) = A'.θ (Siegel.act (ρ σ) y)) :
-    ∃ ρ : (F ≃ₐ[X₀] F) →* SiegelZilberPink.Mat (h.prod hψ).genus ℤ_[p],
-      Continuous ρ ∧ ∀ σ y, σ ((h.prod hψ).θ y) = (h.prod hψ).θ (Siegel.act (ρ σ) y) := by
-  obtain ⟨ρ₁, c₁, e₁⟩ := h₁
-  obtain ⟨ρ₂, c₂, e₂⟩ := h₂
-  exact ⟨_, continuous_sumRepresentation c₁ c₂, fun σ y => (map_mul σ _ _).trans (congrArg₂ (· * ·)
-    ((e₁ σ _).trans (congrArg A.θ (fst_act y).symm)) ((e₂ σ _).trans (congrArg A'.θ (snd_act y).symm)))⟩
-
 end IsAbove
 end MainClauses.AnabelianReciprocity.Forms.Hecke

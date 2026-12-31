@@ -45,8 +45,6 @@ theorem ne_zero_of_le (h : D z ≤ z.ring.valuation f) : f ≠ 0 := by
 def mk (ℓ : Point F → F) (h : ∀ z, ℓ z ≠ 0) : BDivisor F :=
   ⟨.ofMul fun z => Units.mk0 (z.ring.valuation (ℓ z)) ((map_ne_zero _).2 (h z))⟩
 
-theorem mk_apply {ℓ : Point F → F} {h} : mk ℓ h z = z.ring.valuation (ℓ z) := rfl
-
 def of (ht : IsLinearSystem X t) : BDivisor F :=
   mk (fun z => (ht.exists_inChart z).choose) fun z => ht.ne_zero (ht.exists_inChart z).choose_spec.1
 

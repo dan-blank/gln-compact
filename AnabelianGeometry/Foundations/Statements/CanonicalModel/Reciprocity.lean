@@ -6,7 +6,6 @@ open scoped MatrixGroups
 namespace PadicSections.Fuchs
 abbrev FiniteAdelesOf₂ (L : Type) [Field L] [NumberField L] : Type := FiniteAdeleRing (𝓞 L) L
 abbrev FiniteAdelicQuaternionAlgebra {L : Type} [Field L] [NumberField L] (a b : L) : Type := QuaternionAlgebra (FiniteAdelesOf₂ L) (algebraMap L _ a) 0 (algebraMap L _ b)
-abbrev Qb : Type := algebraicClosure ℚ ℂ
 section D
 variable {L M : Type} [Field L] [NumberField L] [Field M] [Algebra ℂ M] {a b : L}
 def co (y : FiniteAdelicQuaternionAlgebra a b) : Fin 4 → FiniteAdelesOf₂ L := ![y.re, y.imI, y.imJ, y.imK]

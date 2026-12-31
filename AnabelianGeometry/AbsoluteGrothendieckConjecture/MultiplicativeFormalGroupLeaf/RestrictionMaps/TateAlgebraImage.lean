@@ -93,18 +93,6 @@ theorem rankOneBase_subst_scaledLog_one (n : ℕ) :
   rw [← MvPowerSeries.coe_substAlgHom (hasSubst_baseScaledLogFamily P n)]
   exact map_one _
 
-theorem levelRestriction_mono_eq_binomial (n : ℕ) (a : padicRationalSpace p (rankOneBase P).h) (ha : a ∈ (rankOneBase P).lat 0) :
-    levelRestriction P n ((rankOneBase P).mono (((p : ℚ_[p]) ^ n)⁻¹ • a) 1) =
-      AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.PadicBinomialSeries₄.padicBinomialSeries₂ (rankOneBase P).ι ⟨a ⟨0, Nat.zero_lt_one⟩,
-        by simpa using (show ∀ i, ‖a i‖ ≤ (p : ℝ) ^ 0 from ha) ⟨0, Nat.zero_lt_one⟩⟩ := by
-  rw [levelRestriction_mono₂, rankOneBase_subst_scaledLog_one, mul_one]
-  refine Eq.trans ?_ (expMulLog_int (rankOneBase P).ι _)
-  congr 1
-  have hp0 : (p : Cp) ^ n ≠ 0 := pow_ne_zero _ (Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero)
-  show (p : Cp) ^ n * P.ιq (((p : ℚ_[p]) ^ n)⁻¹ * a ⟨0, Nat.zero_lt_one⟩) =
-    P.ιq (a ⟨0, Nat.zero_lt_one⟩)
-  rw [map_mul, map_inv₀, map_pow, map_natCast, ← mul_assoc, mul_inv_cancel₀ hp0, one_mul]
-
 theorem r_bounds (n : ℕ) : 0 ≤ levelRadius p n ∧ levelRadius p n < 1 :=
   ⟨levelRadius_nonneg₂ p n, (levelRadius_bounds (Fact.out : p.Prime) n).2⟩
 

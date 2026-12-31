@@ -121,12 +121,6 @@ theorem isClosed_sup [CompleteSpace B] : IsClosed ((U.toSubmodule ⊔ V.toSubmod
       · grw [sub_right_comm, norm_sub_le, hc]; simp [add_mul]) x hx
   exact Submodule.sub_mem_sup y.1.2 y.2.2
 
-theorem splitting_unique [Nontrivial B] {x : B} {β β' : G → C} (h₁ : (x, β) ∈ splittings G U V)
-    (h₂ : (x, β') ∈ splittings G U V) : β = β' := by
-  obtain ⟨u, hu, hv, e⟩ := sub_mem h₁ h₂
-  obtain ⟨c, rfl⟩ := h.exists_constant hu (by simpa using hv)
-  exact funext fun γ => by simpa [smul_comm γ c, sub_eq_zero] using (e γ).symm
-
 variable [CompleteSpace C] [CompleteSpace B] [IsUltrametricDist B] [NormOneClass B] [IsIsometricSMul G B]
 
 theorem exists_splitting (hU : ∀ γ : G, ∀ x ∈ U, γ • x ∈ U) (hV : ∀ γ : G, ∀ x ∈ V, γ • x ∈ V)

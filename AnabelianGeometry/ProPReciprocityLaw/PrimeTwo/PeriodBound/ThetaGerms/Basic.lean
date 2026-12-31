@@ -153,9 +153,6 @@ theorem map_frameJet (φ : A →+* B) : (frameJet M f).map φ = frameJet (M.map 
     show MvPowerSeries.map φ (PowerSeries.exp A) = _ from PowerSeries.map_exp φ]
   simp only [frameJet, gaussForm, map_mul, map_sum, map_rowForm, RingHom.map_rat_algebraMap]
 
-theorem frameJet_smul (a : A) : frameJet M (a • f) = a • frameJet M f := by
-  rw [frameJet, subst_smul (hasSubst_rowForm M), mul_smul_comm, frameJet]
-
 def frameJetCoeffPolynomial (d : Fin (g + g) →₀ ℕ) : MvPolynomial (Fin (g + g) × Fin (g + g) ⊕ (Fin g →₀ ℕ)) ℚ :=
   coeff d (frameJet (of fun i j => .X (.inl (i, j))) fun α => .X (.inr α))
 

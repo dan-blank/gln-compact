@@ -136,17 +136,5 @@ def KummerCocycleProperties : Prop := ∀ (F : Type) [Group F] [TopologicalSpace
           (C.b c).1.valuation (s' / s - algebraMap (Qb p) C.M (ρ 0)) < 1 → (∀ m : ℕ, ρ (m + 1) ^ p = ρ m) →
           ∃ a : ℤ_[p], ∀ e : E, C.KeepsValuationSubring O e → ∀ m : ℕ, pr e (ρ m) =
             ε m ^ (PadicInt.toZModPow m (κ' e - κ e - (chG p (pr e) - 1) * a)).val * ρ m
-def EdgeThicknessClass₃ : Prop := p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
-    [TotallyDisconnectedSpace E] (π : E →* Γ) (g n : ℕ)
-    (α β : Fin g → π.ker) (x : Fin n → π.ker) (k : ℕ) (G : CuspidalGraphOfGroups π.ker k n) (ε : ℕ → Qb p)
-    (C : Cvs G) (h : Fin (G.r + 1) → ℤ_[p]ˣ), Hyp p π α β x → G.Good p x g → Nodes π x G.c → CurveSurfaceGroup.Eps p ε →
-    HasCurveVertexStabilisers C ε h → ∀ (v w : Fin (G.r + 1)) (b1 : FlagAtVertex G v) (b2 : FlagAtVertex G w) (t : π.ker), Edge G b1.1 b2.1 t →
-      St G b1.1 ≤ VertexStabiliser₂ G v ∧ (∀ γ : E, γ ∈ St G b1.1 ↔ (t : E)⁻¹ * γ * t ∈ St G b2.1) ∧
-      (St G b1.1).map π = (E1 G).map π ∧ St G b1.1 ⊓ π.ker = (Cyc (G.y b1.1)).map π.ker.subtype ∧
-      (∃ s : (C v).M, (C v).Par b1 s) ∧ ∀ (s1 : (C v).M) (s2 : (C w).M), (C v).Par b1 s1 → (C w).Par b2 s2 →
-        (∃ θ : E → ℤ_[p], IsThicknessCharacter C ε h b1 b2 t s1 s2 θ) ∧ ∀ θ : E → ℤ_[p], IsThicknessCharacter C ε h b1 b2 t s1 s2 θ →
-          ContinuousOn θ (St G b1.1) ∧ (∀ γ ∈ St G b1.1, ∀ γ' ∈ St G b1.1, θ (γ * γ') = θ γ + chE π γ * θ γ') ∧
-          (∀ d ∈ Cyc (G.y b1.1), θ d = 0) ∧ ∀ θ' : E → ℤ_[p], IsThicknessCharacter C ε h b1 b2 t s1 s2 θ' →
-            ∃ m : ℤ_[p], ∀ γ ∈ St G b1.1, θ' γ - θ γ = (chE π γ - 1) * m
 end
 end AbsoluteGrothendieck.MarkedGraphOfGroups

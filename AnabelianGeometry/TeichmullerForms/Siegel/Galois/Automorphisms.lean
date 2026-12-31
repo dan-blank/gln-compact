@@ -77,11 +77,6 @@ theorem isAlgebraic_iff_mem_range {z : ℂ} : IsAlgebraic ℚ z ↔ z ∈ Set.ra
   exact minpoly.mem_range_of_degree_eq_one (AlgebraicClosure ℚ) z
     (IsAlgClosed.degree_eq_one_of_irreducible _ (minpoly.irreducible h.isIntegral.tower_top))
 
-theorem exists_extension (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
-    ∃ α : ℂ ≃+* ℂ, ∀ x, α (ι x) = ι (σ x) :=
-  have := countable_algebraicClosure
-  exists_automorphism ι (ι.comp σ.toRingEquiv.toRingHom)
-
 theorem exists_restriction (α : ℂ ≃+* ℂ) :
     ∃ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, ∀ x, α (ι x) = ι (σ x) := by
   let := ι.toAlgebra

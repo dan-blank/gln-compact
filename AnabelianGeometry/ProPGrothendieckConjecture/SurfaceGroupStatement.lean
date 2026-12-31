@@ -15,6 +15,4 @@ def ForallProSigmaSurfaceQuotients (T : ∀ (p : ℕ) [Fact p.Prime] (_ : Set �
     [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [T2Space Q] (g : ℕ) (a b : Fin g → Q) (h : Ge L →* Q),
     p ≠ 2 → p ∈ P → Cv L C → SfS P a b → Continuous h → Function.Surjective h → NuS L C P ≤ h.ker → (h.ker.map (Ge L).subtype).Normal →
     T p P K Ω Q L g a b h
-def PS : Prop := ForallProSigmaSurfaceQuotients fun p _ P K Ω _ _ _ _ L _ _ _ a b h => IsSubPadic p K →
-  (∃ U : OpenSubgroup (Ω ≃ₐ[L] Ω), ∀ s ∈ U, ActsOnSecondHomologyBy₂ L p a b h s (cyclotomicCharacter Ω p s.toRingEquiv : ℤ_[p]ˣ)) → CoS L P h
 end ProPGrothendieck

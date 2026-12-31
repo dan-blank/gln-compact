@@ -101,9 +101,6 @@ theorem congr (e : HasExpansion Φ ι r y f h) (hf : ∀ᶠ u in 𝓝 0, f u = f
 theorem unique (e : HasExpansion Φ ι r y f h) (e' : HasExpansion Φ ι r y f' h')
     (hf : ∀ᶠ u in 𝓝 0, f u = f' u) : h = h' := e.good.choose_spec.eq_of_expands (e.congr hf).3 e'.3
 
-theorem eventuallyEq (e : HasExpansion Φ ι r y f h) (e' : HasExpansion Φ ι r y f' h) : f =ᶠ[𝓝 0] f' :=
-  (hasTaylor e.2).eventuallyEq ⟨e'.2, ext fun d => ι.injective (congrArg (coeff d) (e'.3.symm.trans e.3))⟩
-
 theorem add (e : HasExpansion Φ ι r y f h) (e' : HasExpansion Φ ι r y f' h') :
     HasExpansion Φ ι r y (fun u => f u + f' u) (h + h') := by
   obtain ⟨Z, G⟩ := e.good
@@ -147,16 +144,6 @@ theorem div (e : HasExpansion Φ ι r y f h) (e' : HasExpansion Φ ι r y f' h')
 
 theorem eq_expand (e : HasExpansion Φ ι r y f h) (G : IsGoodFibre Φ ι r y Z) (t : HasTaylor f P) :
     h = G.isTangent.expand (map ι P) := G.eq_of_expands e.3 (G.hasExpansion t).3
-
-theorem pd (e : HasExpansion Φ ι r y f h) {k : Fin g} {M : Fin g → MvPowerSeries (Fin g) ℂ_[p]}
-    (hM : ∀ a, HasExpansion Φ ι r y (MumfordTateTateForms.pd k (parameter Φ r y a)) (M a)) :
-    HasExpansion Φ ι r y (MumfordTateTateForms.pd k f) (∑ a, pderiv a h * M a) := by
-  obtain ⟨Z, G⟩ := e.good
-  obtain ⟨P, t, rfl⟩ := G.exists_hasTaylor e
-  have := G.hasExpansion (t.pd k)
-  rw [G.expansion_apply, map_pderiv, IsTangent.expand_pderiv] at this
-  simpa only [fun a => (hM a).eq_expand G ((hasTaylor (G.analyticAt_parameter a)).pd k),
-    G.expansion_apply, map_pderiv] using this
 
 theorem pderiv_eq (e : HasExpansion Φ ι r y f h) {d L : Fin g → MvPowerSeries (Fin g) ℂ_[p]}
     (hd : ∀ k, HasExpansion Φ ι r y (MumfordTateTateForms.pd k f) (d k))

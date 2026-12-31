@@ -38,11 +38,8 @@ def D1 : Prop := ForAllTowerLayers fun p _ Y T v D x O L => ∀ n, n = O.index *
   ∀ (a : Fin n → T.KK) (k : ℕ), (∀ i, x ^ k * a i ∈ ModelChart L x) → ∃ (c : Fin n → Qb p) (i : _), ‖c i‖ = 1 ∧ (∀ j, ‖c j‖ ≤ 1) ∧ ∃ b ∈ ModelChart L x, ∃ b' ∈ ModelChart L x⁻¹, v (∑ j, c j • a j - b - b') < 1
 section
 variable {p : ℕ} [Fact p.Prime] {Y : ClosedProPSurfaceGroup p} (T : BranchedGaloisCover (Qb p) Y.Q) (v : AbsoluteValue T.KK ℝ) (D : Derivation (Qb p) T.KK T.KK)
-def HasGenusManyLogForms (O : Subgroup Y.Q) : Prop := ∃ y : Fin (O.index * (Y.g - 1) + 1) → T.KK, (∀ i, y i ^ p ∈ fx (Qb p) T.af O) ∧ IsIndependentModMaximalIdeal (p := p) v fun i => p * D (y i) / y i
 def IsTowerFrame (x : T.KK) (O : Subgroup Y.Q) : Prop := Gd v D (fx _ T.af O) x ∧ HasNoExactRegularForm v D (fx _ T.af O)
 def AuxiliaryGroupSubset : Set Y.Q := {d | ∀ a, v a ≤ 1 → v (T.af d a - a) < 1}
 end
 def D3 : Prop := ForAllTowerLayers fun p _ Y T v _ _ O _ => (∀ d a, v (T.af d a) = v a) → Nat.card {l : O →* Multiplicative (ZMod p) // Continuous l ∧ ∀ d : O, d.1 ∈ AuxiliaryGroupSubset T v → l d = 1} ≤ p ^ (O.index * (Y.g - 1) + 1)
-def TowerFrameLemma : Prop := ForAllValuedTowersWithCoordinate fun _ _ Y T v D x => IsTowerFrame T v D x ⊤ → (∀ d a, v (T.af d a) = v a) ∧ (∀ O : OpenSubgroup Y.Q, AuxiliaryGroupSubset T v ⊆ O → IsTowerFrame T v D x O ∧ HasGenusManyLogForms T v D O) ∧
-  ∀ S : OpenSubgroup Y.Q, (∀ q, ∃ s ∈ S, s⁻¹ * q ∈ AuxiliaryGroupSubset T v) → ∃ t : Y.Q →* Y.Q, IsRetractionOfRank Y.g t ∧ (t.ker : Set Y.Q) = AuxiliaryGroupSubset T v ∧ t.range ≤ S
 end ProPGrothendieck.CurveTowers.G

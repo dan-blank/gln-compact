@@ -25,15 +25,5 @@ section
 variable {p : ℕ} [Fact p.Prime] {Q : Type} [Group Q] [TopologicalSpace Q] (T : BranchedGaloisCover (Qb p) Q) (v : AbsoluteValue T.KK ℝ) (D : Derivation (Qb p) T.KK T.KK) (ζ : ℕ → Qb p) (t : Q →* Q)
 def Km {O : Subgroup Q} (e : O →* Multiplicative ℤ_[p]) (m : ℕ) (y : T.KK) : Prop := y ≠ 0 ∧ ∀ d : O, T.af d y = ζ m ^ (e d).toAdd.appr m • y
 def IsLeadApproximation {O : Subgroup Q} (e : O →* Multiplicative ℤ_[p]) (ξ : T.KK) (r : ℝ) : Prop := Continuous e ∧ ∀ᶠ m in atTop, ∀ y, Km T ζ e m y → v (p ^ m * D y / y - ξ) < r
-def LeadSet : Set T.KK := {ξ | v ξ ≤ 1 ∧ ∃ (O : OpenSubgroup Q) (e : O.toSubgroup →* Multiplicative ℤ_[p]), t.range ≤ O ∧ (∀ d : O.toSubgroup, d.1 ∈ t.range → e d = 1) ∧ IsLeadApproximation T v D ζ e ξ 1}
 end
-def ForAllSmoothInertialTowers (R : ∀ (p : ℕ) [Fact p.Prime] (Y : ClosedProPSurfaceGroup p) (T : BranchedGaloisCover (Qb p) Y.Q), AbsoluteValue T.KK ℝ → Derivation (Qb p) T.KK T.KK → (ℕ → Qb p) → (Y.Q →* Y.Q) → Prop) : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (Y : ClosedProPSurfaceGroup p) (T : BranchedGaloisCover (Qb p) Y.Q) (v : AbsoluteValue T.KK ℝ) D (ζ : ℕ → Qb p) t x, IsNonarchimedean v → (∀ c : Qb p, v (algebraMap _ _ c) = ‖c‖) → (∀ m, IsPrimitiveRoot (ζ m) (p ^ m) ∧ ζ (m + 1) ^ p = ζ m) →
-    IsRetractionOfRank Y.g t → (∀ d a, v (T.af d a) = v a) → (∀ d, t d = 1 ↔ ∀ a, v a ≤ 1 → v (T.af d a - a) < 1) → IsSmoothWithCoordinate v D (fx _ T.af ⊤) x → D x = 1 → R p Y T v D ζ t
-def AllLayersSmoothWithCoordinate : Prop := ForAllSmoothInertialTowers fun _ _ Y T v D _ t => (∀ d a, D (T.af d a) = T.af d (D a)) ∧ ∀ O : OpenSubgroup Y.Q, (∃ s, IsSmoothWithCoordinate v D (fx _ T.af O) s) ∧ ∀ O' ≤ O, O.toSubgroup ⊓ t.ker ≤ O' → ∀ s, IsSmoothWithCoordinate v D (fx _ T.af O) s → IsSmoothWithCoordinate v D (fx _ T.af O') s
-def KummerFormExists : Prop := ForAllSmoothInertialTowers fun p _ Y T v D ζ t => ∀ (O : OpenSubgroup Y.Q) (e : O.toSubgroup →* Multiplicative ℤ_[p]) s m, Continuous e → IsSmoothWithCoordinate v D (fx _ T.af O) s → (∃ y, Km T ζ e m y) ∧ ∀ r, (∀ y, Km T ζ e m y → v (p ^ m * D s) < r → IsLeadApproximation T v D ζ e (p ^ m * D y / y) r) ∧
-  ((∀ d : O.toSubgroup, t d = 1 → e d = 1) → 0 < r → IsLeadApproximation T v D ζ e 0 r)
-def LeadingTermsFormGroup₂ : Prop := ForAllSmoothInertialTowers fun _ _ _ T v D ζ t => 0 ∈ LeadSet T v D ζ t ∧ ∀ ξ ∈ LeadSet T v D ζ t, (∀ μ, v (μ - ξ) < 1 → μ ∈ LeadSet T v D ζ t) ∧ ∀ ξ' ∈ LeadSet T v D ζ t, ξ - ξ' ∈ LeadSet T v D ζ t
-def G2 : Prop := ForAllSmoothInertialTowers fun p _ _ T v D ζ t => ∀ ξ ∈ LeadSet T v D ζ t, ∀ ξ' ∈ LeadSet T v D ζ t, ∃ μ ∈ LeadSet T v D ζ t, v (μ ^ p - ξ ^ (p - 1) * ξ') < 1
-def GeometricMeansOfLeads : Prop := ForAllSmoothInertialTowers fun p _ _ T v D ζ t => ∀ (a : ℕ) (ξ : Fin (p ^ a) → T.KK), (∀ i, ξ i ∈ LeadSet T v D ζ t) → ∃ μ ∈ LeadSet T v D ζ t, v (μ ^ p ^ a - ∏ i, ξ i) < 1
 end ProPGrothendieck.CurveTowers.F

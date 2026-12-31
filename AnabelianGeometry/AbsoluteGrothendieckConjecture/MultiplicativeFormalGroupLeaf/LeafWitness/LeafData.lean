@@ -159,9 +159,6 @@ def rankOneLeafData (P : discreteValuedGaloisData p Cp G) (K : rankOneKummerData
   leafDataOfLaws (rankOneBase P) 0 (rankOneBase_T0 P) (formalActionOnIntegral P) (formalActionOnIntegral_actionLaws P) (baseTaylorMap P)
     (baseTaylorMap_taylorMapLaws P) K.toG
 
-theorem rankOneLeafData_pp_eq_multiplicativePSeries (P : discreteValuedGaloisData p Cp G) (K : rankOneKummerData P) :
-    (rankOneLeafData P K).pp = multiplicativePSeries (rankOneBase P) := rfl
-
 end
 
 end AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.RankOneLeafWitness

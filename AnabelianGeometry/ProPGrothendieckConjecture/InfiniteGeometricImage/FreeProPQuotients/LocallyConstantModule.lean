@@ -19,7 +19,6 @@ theorem isLocallyConstant_top_iff {A : Type} {u : B → A} : IsLocallyConstant (
 theorem z1_top {d : B → M} : Z1 ⊤ ρ d ↔ IsLocallyConstant d ∧ ∀ g h, d (g * h) = d g + ρ g (d h) := by simp [Z1, isLocallyConstant_top_iff]
 theorem isCoboundaryOn_top_iff {c} {u : B → M} : IsCoboundaryOn ⊤ ρ c u ↔ IsLocallyConstant u ∧ ∀ g h, c g h = u g + ρ g (u h) - u (g * h) := by simp [IsCoboundaryOn, isLocallyConstant_top_iff]
 theorem IsCoboundaryOn.le {K K' : Subgroup B} {c} {u : B → M} (h : IsCoboundaryOn K ρ c u) (l : K' ≤ K) : IsCoboundaryOn K' ρ c u := ⟨h.1.comp_continuous (continuous_inclusion l), fun g a k b => h.2 g (l a) k (l b)⟩
-theorem IsSmoothPrimaryTorsion.comp {B' : Type} [Group B'] [TopologicalSpace B'] (h : IsSmoothPrimaryTorsion p ρ) (f : B' →* B) (c : Continuous f) : IsSmoothPrimaryTorsion p (ρ.comp f) := fun m => ⟨(h m).1.preimage c, (h m).2⟩
 theorem sh_one (h : ∀ m : M, ∃ n, p ^ n • m = 0) : IsSmoothPrimaryTorsion p (1 : Representation ℤ B M) := fun m => ⟨by simp, h m⟩
 variable [IsTopologicalGroup B]
 variable [ContinuousSMul B S] (S ρ) in

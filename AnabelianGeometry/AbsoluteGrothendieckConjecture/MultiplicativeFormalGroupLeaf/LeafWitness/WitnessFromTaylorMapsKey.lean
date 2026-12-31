@@ -44,26 +44,6 @@ def kummerDataOfSections (P : discreteValuedGaloisData p Cp G) (hI : levelRestri
   tau_j := Tt.tau_j
   tau_i := Tt.tau_i
 
-def leafSectionDataOfSections (P : discreteValuedGaloisData p Cp G) (hp3 : 3 ≤ p) (hI : levelRestrictionInjective P) (hO : levelRestrictionSurjective P)
-    (hN : levelRestrictionNormLower P) (Tt : levelTaylorData P hI hO) :
-    leafSectionData P (kummerDataOfSections P hI hO hN Tt) where
-  jt := restrictionSection P
-  levelRestriction_mem₂ := restrictionSection_mem P hO
-  jt_add := restrictionSection_add P hI hO
-  jt_mul := restrictionSection_mul P hI hO
-  jt_C := restrictionSection_C P hI
-  levelRestriction_integral := fun n f => restrictionSection_int P hI hO n f
-  levelRestriction_unit := restrictionSection_binomialUnit P hI
-  levelRestriction_leafCoord := restrictionSection_mulFormalLog P hI
-  levelRestriction_mulP := restrictionSection_succ_subst_multiplicativePSeries P hI hO
-  levelRestriction_norm := snorm_restrictionSection_le_gaussNorm P hO hN
-  jt_act := ainfAction_restrictionSection P hI hO
-  levelRestriction_leafDeriv := restrictionSection_mulInvariantDerivation P hI hO
-  k_mem := fun n x hx => levelRestriction_mem P hp3 n x hx
-  k_norm := fun n x hx => levelRestriction_snorm_le P hp3 n x hx
-  k_levelRestriction := levelRestriction_restrictionSection P hO
-  k_inj := hI
-
 end
 
 end AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.RankOneLeafWitness

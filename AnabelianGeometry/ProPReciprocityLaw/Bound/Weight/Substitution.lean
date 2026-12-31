@@ -67,8 +67,4 @@ theorem HasWeight.subst {y : ι → R} {q : R} (hα : HasWeight y H α)
   rw [pow_mul', pow_add]
   exact (key u z hz).trans (pow_le_pow_left₀ (by positivity) (by nlinarith [hu none]) H)
 
-theorem HasWeight.trans {y : ι → R} (hα : HasWeight y H α) (hy : ∀ i, HasWeight t h (y i)) :
-    HasWeight t (H * (h + 2)) α := by
-  simpa using hα.subst (t := t) (h := h) hasWeight_one (by simpa using hy)
-
 end MainClauses.AnabelianReciprocity.ProP.Bound

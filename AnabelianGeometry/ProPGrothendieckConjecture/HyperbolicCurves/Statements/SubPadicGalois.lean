@@ -23,6 +23,5 @@ def AV' (T : ℕ → Set ℕ → (_ _ _ _ _ _ : Prop) → Prop) : Prop := ∀ (p
       (∃! f : L' →ₐ[K] L, ∃ θ : Ω' →ₐ[K] Ω, (∀ x : algebraicClosure K Ω', θ x = e x) ∧ (∀ z : L', θ z = f z) ∧ ∀ s t, (∀ x, θ (t x) = s (θ x)) → j t = φ s)
 def NPa : Prop := AV' fun _ _ _ c _ i _ g => c → i → g
 def NPn : Prop := AV' fun _ _ _ _ _ i _ g => i → g
-def FullGroupMapsGeometric : Prop := AV' fun _ P _ _ t _ m g => P = Set.univ → t → m → g
 def NonclosedMissesAlgebraic : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharZero K], ¬ IsAlgClosed K → (Algebra.IsAlgebraic ℚ K → MissesAlgebraicNumber K) ∧ ∀ [Algebra ℚ_[p] K], Algebra.IsAlgebraic ℚ_[p] K → MissesAlgebraicNumber K
 end ProPGrothendieck.HyperbolicCurves

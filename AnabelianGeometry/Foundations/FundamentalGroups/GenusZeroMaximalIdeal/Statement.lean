@@ -30,12 +30,6 @@ variable (I : In K)
 def AAu (P : I.U → Prop) : Prop :=
   ∃ S : Set (ValuationSubring K), S.Finite ∧ ∀ u, below (I.pl u) ∉ S → P u
 
-def HoldsOverFinitelyManyPlaces (P : I.U → Prop) : Prop :=
-  ∃ S : Set (ValuationSubring K), S.Finite ∧ ∀ u, P u → below (I.pl u) ∈ S
-
-def O2 : Prop :=
-  ∀ m, ∀ ta ∈ I.DF m, I.AAu (fun u => ta u = 0) ∨ I.HoldsOverFinitelyManyPlaces (fun u => ta u = 0)
-
 def tr (g : GK K) (ta : I.U → Cl K) : I.U → Cl K := fun u => g (ta (I.act g⁻¹ u))
 
 def O3 : Prop :=

@@ -55,22 +55,6 @@ theorem exists_pole_eq {x : E} (hx : IsNonconstant k x) (hG : ∀ γ : G, γ •
       (hφx _) (by simpa using (hφ i).const) (by simp [hG, hφx]) (fun f hf => ((hφ i).mem_stalk _ 0).1 ?_) f).symm
     simpa [← hp] using hf
 
-theorem exists_x_eq {x : E} (hx : IsNonconstant k x) (hG : ∀ γ : G, γ • x = x)
-    (h₁ : ∀ P : Point k E, x ∈ P.stalk 1) (h₂ : ∀ P : Point k E, x ∉ P.stalk 0 → ∀ γ : G, γ • P = P → γ = 1) :
-    ∃ (n : ℕ) (j : Coordinate k G n E), j.x = x := by
-  let S : SubMulAction G (Point k E) := ⟨{P | x ∉ P.stalk 0}, fun γ P => by simp [hG]⟩
-  have : Finite S := Filter.eventually_cofinite.1 (eventually_mem_stalk k x)
-  obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin (orbitRel.Quotient G S)
-  let p (i : G × Fin n) : S := i.1 • (e.symm i.2).out
-  have hp : Function.Injective p := by
-    rintro ⟨γ, i⟩ ⟨δ, i'⟩ h
-    obtain rfl : i = i' := by simpa [p] using congrArg (Quotient.mk (orbitRel G S)) h
-    rw [inv_mul_eq_one.1 (h₂ _ (e.symm i).out.2 (δ⁻¹ * γ) (by rw [mul_smul, inv_smul_eq_iff]; exact congrArg Subtype.val h))]
-  refine ⟨n, (exists_pole_eq hx hG ⟨_, Subtype.val_injective.comp hp⟩ (fun γ i => (mul_smul ..).symm)
-    (fun i => valuation_eq_of_notMem (h₁ _) (p i).2) fun P hP => ?_).imp fun _ => And.left⟩
-  obtain ⟨γ, hγ⟩ := (orbitRel G S).symm' (Quotient.mk_out (s := orbitRel G S) ⟨P, hP⟩)
-  exact ⟨(γ, e ⟦⟨P, hP⟩⟧), by simpa [p] using congrArg Subtype.val hγ⟩
-
 variable (j : Coordinate k G n E) {f : E} {P : Point k E}
 
 theorem isExpansion (i : G × Fin n) : (j.pole i).IsExpansion ((sheet i).comp (j.expand : E →+* _)) :=

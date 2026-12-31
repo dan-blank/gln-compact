@@ -30,7 +30,6 @@ def CuspLoopsInsidePiece : Prop := ∀ (I J : Type) [Finite I] o L (a : M I) g A
   (∀ h ∈ W, h ∈ PointPushingSubgroup (k u) a ∧ Commute h (multiTwist L g)) → Set.SurjOn (profinitePathMap (fg k)) W (PointPushingSubgroup u (fg k a)) →
   ∀ t t', IsClusterTwist {k u, k p} a t → IsClusterTwist {k u, k p} a t' → Commute t (multiTwist L g) → Commute t' (multiTwist L g) →
     ∃ h ∈ W, h * t * h⁻¹ = t'
-def AssemblySecondImplication : Prop := ModuliFrameLemmas.All → R.ForgetOuterInjectiveOnFixed
 section
 variable {K : Type} [Field K] {d : ℕ} {f : K[X]} {D : ClosedPlaneData K d f} {ι : K →+* ℂ} {y : K × K} (a : SurfaceSideData D ι y)
 def tb (ι : K →+* ℂ) (g : Option K[X]) (t η : ℂ) : ℂ × ℂ := (t, g.elim η⁻¹ fun g => g.eval₂ ι t + η)

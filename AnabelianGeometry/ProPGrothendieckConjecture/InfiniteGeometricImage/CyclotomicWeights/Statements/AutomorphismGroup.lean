@@ -1,4 +1,6 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.InfiniteGeometricImage.CyclotomicWeights.Statements.ComplexBases
+import AnabelianGeometry.ProPGrothendieckConjecture.InfiniteGeometricImage.LogarithmStatements
+import AnabelianGeometry.ProPGrothendieckConjecture.InfiniteGeometricImage.FreeQuotientStatements
+import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.IrreducibleLayer.Statements
 
 namespace ProPGrothendieck.SO.S
 def CompactAutomorphismMultiplier : Prop := ForallSurfaceGroups fun p _ Y => (∀ u : ℤ_[p]ˣ, IsOfFinOrder u → u ^ (p - 1) = 1) ∧ ∃ (C : Type) (_ : Group C) (_ : TopologicalSpace C) (_ : MeasureValuedCocycles.Pf C) (L : C →* MulAut Y.Q) (J : Y.Q →* C) (η : C →* ℤ_[p]ˣ) (U : OpenSubgroup C),

@@ -7,7 +7,7 @@ namespace PadicSections
 namespace G
 namespace TeichmullerDistinctResidues
 
-open Polynomial KummerReductionSourceData TruncatedWittModel StableImageTrace WittFunctionFieldModel GeoOfTrD GeoOfTrT TeichmullerDifferenceDivides Classical
+open Polynomial KummerReductionSourceData TruncatedWittModel StableImageTrace TeichmullerDifferenceDivides Classical
 
 variable {p : ℕ} [Fact p.Prime] {k : Type} [Field k]
 

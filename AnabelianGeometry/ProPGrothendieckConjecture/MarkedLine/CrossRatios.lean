@@ -7,8 +7,6 @@ namespace ProPGrothendieck.MarkedLine
 open IntermediateField
 section
 variable {Q : Type} [Group Q] {c d e : Q → Q}
-theorem DifferByInner.symm : DifferByInner c d → DifferByInner d c := fun ⟨q, h⟩ => ⟨q⁻¹, fun y => by rw [h]; group⟩
-theorem DifferByInner.trans : DifferByInner c d → DifferByInner d e → DifferByInner c e := fun ⟨q, h⟩ ⟨r, g⟩ => ⟨r * q, fun y => by rw [g, h]; group⟩
 variable {p : ℕ} [Fact p.Prime] [TopologicalSpace Q] {n : ℕ} {x : Fin n → Q} {k κ : Type} [Field k] [Field κ] [Algebra k κ]
 theorem MarkedOuterAction.io (A : MarkedOuterAction p x k κ) {e f} (h : A.π e = A.π f) : DifferByInner (A.ρ e) (A.ρ f) := let ⟨q, o⟩ := A.inn (f * e⁻¹) (by simp [h]); ⟨q, fun y => by simpa using o (A.ρ e y)⟩
 theorem hasKummerValue_unique {ζ r : ℕ → κ} (h : IsCompatiblePrimitiveRootSystem₄ p ζ) (r0 : ∀ m, r m ≠ 0) {t u σ} (a : Km p ζ t σ r) (b : Km p ζ u σ r) : t = u := PadicInt.ext_of_toZModPow.1 fun m =>

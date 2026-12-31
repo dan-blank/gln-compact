@@ -28,8 +28,6 @@ def A5P : Prop := ∀ {n : ℕ} (h : MvPolynomial (Fin (n + 1)) ℂ) (_hh : h �
 
 def CoprimePairReduction : Prop := A4P → A5P → F1r
 
-theorem F1r_of (h4 : A4P) (h5 : A5P) (H : CoprimePairReduction) : F1r := H h4 h5
-
 end NonPolarizableAndCovers
 
 end

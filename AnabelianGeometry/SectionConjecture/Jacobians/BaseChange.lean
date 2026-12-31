@@ -100,13 +100,6 @@ theorem exists_above (h : IsBaseChange (algebraMap K L) A.X A'.X pr) (x : specOv
   · rw [← he, e.apply_symm_apply]
   · rw [← hd]; exact congrArg (·.left) (d.apply_symm_apply _).symm
 
-omit [IsScalarTower L κ F] in
-theorem exists_below (h : IsBaseChange (algebraMap K L) A.X A'.X pr) (x' : specOver L F ⟶ A'.X) (s' : DivHom κ F A') :
-    ∃ (x : specOver K F ⟶ A.X) (s : DivHom κ F A), Above pr x' s' x s := by
-  obtain ⟨e, he⟩ := base_points h F
-  obtain ⟨d, hd⟩ := base_points h κ
-  exact ⟨e x', d.toMonoidHom.comp s', he _, fun D => hd _⟩
-
 variable {x' : specOver L F ⟶ A'.X} {s' : DivHom κ F A'} {x : specOver K F ⟶ A.X} {s : DivHom κ F A}
 
 omit [IsScalarTower K L κ] in
@@ -126,15 +119,6 @@ theorem Above.isJacobian (a : Above pr x' s' x s) (h : IsBaseChange (algebraMap 
     exact ⟨D, h1, d.injective (by rw [← e, h2])⟩
   · rw [← j.ker D hD, e, d.map_eq_one_iff]
 
-omit [IsScalarTower L κ F] [IsScalarTower K L F] in
-theorem Above.commutes (a : Above pr x' s' x s) (h : IsBaseChange (algebraMap K L) A.X A'.X pr) (J : Finset F) (σ : Gal(κ/L)) :
-    Commutes J s' σ ↔ Commutes J s (σ.restrictScalars K) := by
-  refine forall_congr' fun t => forall_congr' fun r => forall_congr' fun _ => forall_congr' fun _ => forall_congr' fun D => forall_congr' fun _ => ?_
-  have e : (specAut (σ.restrictScalars K) ≫ s (ofAdd D)).left = (specAut σ ≫ s' (ofAdd D)).left ≫ pr :=
-    (congrArg (spec (σ : κ →+* κ) ≫ ·) (a.sum _)).trans (Category.assoc _ _ _).symm
-  refine ⟨fun c => Over.OverMorphism.ext ?_, fun c => h.hom_ext ?_⟩
-  · rw [a.sum, c, e]
-  · rw [← a.sum, c, e]
 end
 
 end SectionsAndComplements.Jac

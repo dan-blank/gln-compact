@@ -35,22 +35,6 @@ theorem isIntegralElem_coordinates (hS : Pol Φ K ≤ S) {f : S} (hf : IsIntegra
     (A := integralClosure (MvPolynomial (Fin n) ℤ) (BaseFunction Φ)) _
     (hf.map_of_comp_eq (Subring.inclusion hP) (RingHom.id _) rfl)
 
-theorem isNoetherianRing_regK (Φ : Raw K₀ n g) (K : IntermediateField ℚ ℂ) [NumberField K] :
-    IsNoetherianRing (RegK Φ K) := by
-  let c : 𝓞 K →+* RegK Φ K :=
-    ((cst Φ).comp ((algebraMap K ℂ).comp (algebraMap (𝓞 K) K))).codRestrict _ fun c =>
-      pol_le (cst_pol (mem_localizedIntegers_one_iff.2 ⟨c.1.2, c.isIntegral_coe.algebraMap⟩))
-  let e := eval₂Hom c (Sum.elim (coordinates pol_le) ![⟨_, a_mem⟩, ⟨_, inv_mem_regularFunctions⟩, ⟨_, bi_mem⟩])
-  have hX i : _ ∈ ((RegK Φ K).subtype.comp e).range :=
-    ⟨X i, congrArg Subtype.val (eval₂Hom_X' _ _ i)⟩
-  have h : RegK Φ K ≤ ((RegK Φ K).subtype.comp e).range := by
-    refine reg_le (pol_ind (fun a ha => ?_) fun i => hX (.inl i)) (hX (.inr 0)) (hX (.inr 1))
-      (hX (.inr 2))
-    obtain ⟨hK, hint⟩ := mem_localizedIntegers_one_iff.1 ha
-    exact ⟨C ⟨⟨a, hK⟩, (isIntegral_algebraMap_iff (A := K) (B := ℂ)).1 hint⟩,
-      congrArg Subtype.val (eval₂Hom_C _ _ _)⟩
-  exact isNoetherianRing_of_surjective _ _ e fun f => (h f.2).imp fun _ => Subtype.ext
-
 theorem norm_aeval_sub_le (hx : ∀ i, ‖x i‖ ≤ 1) (hx' : ∀ i, ‖x' i‖ ≤ 1) (h0 : 0 ≤ ε)
     (hε : ∀ i, ‖x' i - x i‖ ≤ ε) (P : MvPolynomial (Fin n) ℤ) : ‖aeval x' P - aeval x P‖ ≤ ε := by
   induction P using MvPolynomial.induction_on with

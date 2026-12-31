@@ -11,10 +11,6 @@ open AnabelianReciprocityLaw (Extension FieldCurve)
 variable {p : ℕ} {K : Type} [Field K] {X : Extension K} {C C' : Over (Spec (.of K))} {ξ : GeomPoint C} {ξ' : GeomPoint C'}
   {f : EtaleFundamentalGroup ξ →ₜ* X.E} {f' : EtaleFundamentalGroup ξ' →ₜ* X.E}
 
-theorem isGroupOfCurve_iff_exists_identification :
-    IsGroupOfCurve p X (.id K _) C ↔ ∃ (ξ : GeomPoint C) (f : EtaleFundamentalGroup ξ →ₜ* X.E), IsProIdentification p X f := by
-  simp only [IsGroupOfCurve, IsProIdentification, AlgEquiv.ext_iff, AlgHom.id_apply, exists_and_left]
-
 theorem IsProIdentification.isSmoothCurve (h : IsProIdentification p X f) : IsSmoothCurve C :=
   ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1⟩
 
@@ -31,16 +27,6 @@ def IsProIdentification.model (h : IsProIdentification p X f) {D : FieldCurve K}
   · exact (Descent.forall_eq_one_iff P f.toMonoidHom).1 kernel
   · exact SetLike.coe_injective.image_injective
       (cusps.trans (image_cuspidalInertia P cuspidalInertiaEq h.isSmoothCurve f.toMonoidHom))
-
-omit [CharZero K] in
-theorem respectsIdentifications_iff_conj (h' : IsProIdentification p X f') {u : C ≅ C'} {q : fibre (ξ ≫ u.hom) ≅ fibre ξ'}
-    (hq : Above q 1) : RespectsIdentifications f f' u ↔ ∃ d ∈ X.Δ, ∀ γ, d * f' (inducedOnPi1 u q γ) * d⁻¹ = f γ := by
-  obtain ⟨Γ, above, geometric, image, -⟩ := h'.2.2.2.2
-  refine ⟨fun ⟨r, hr, H⟩ => ?_, fun ⟨d, hd, H⟩ => ?_⟩
-  · obtain ⟨δ, hδ, rfl⟩ := exists_loop hq hr
-    exact ⟨f' δ, above δ 1 hδ, by simpa only [inducedOnPi1_trans, map_mul, map_inv] using H⟩
-  · obtain ⟨δ, hδ, rfl⟩ := image.ge hd
-    exact ⟨q ≪≫ δ, above_one_trans hq ((geometric δ).1 hδ), by simpa only [inducedOnPi1_trans, map_mul, map_inv] using H⟩
 
 theorem curveIsUniqueUpToUniqueIso_of_riemann [Forms.Rigidity.RiemannExistence] : CurveIsUniqueUpToUniqueIso := by
   intro p _ K _ _ X hX C C' ξ ξ' f f' h h'

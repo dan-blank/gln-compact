@@ -140,8 +140,6 @@ def crossedHoms (t : Character p P) : Submodule (PadicAlgCl p) (P → PadicAlgCl
   add_mem' h h' := ⟨h.1.add h'.1, fun x y => by simp [h.2 x y, h'.2 x y, mul_add, add_add_add_comm]⟩
   smul_mem' r _ h := ⟨h.1.const_smul r, fun x y => by simp [h.2 x y, mul_add, mul_left_comm]⟩
 
-theorem mem_crossedHoms : c ∈ crossedHoms t ↔ Continuous c ∧ IsCrossedHom t c := Iff.rfl
-
 variable (t) in
 @[simps] def generatorValues (a b : Fin g → P) :
     crossedHoms t →ₗ[PadicAlgCl p] (Fin g → PadicAlgCl p) × (Fin g → PadicAlgCl p) where

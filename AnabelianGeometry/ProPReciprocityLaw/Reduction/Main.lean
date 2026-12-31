@@ -12,7 +12,4 @@ theorem toricQuotient : ToricQuotient :=
 
 theorem goodReductionCriterion : GoodReductionCriterion := goodReductionCriterion_of toricQuotient
 
-theorem goodReductionOfQuotient : GoodReductionOfQuotient :=
-  goodReductionOfQuotient_of parallelogram invariance (functoriality_of parallelogram)
-
 end MainClauses.AnabelianReciprocity.ProP.Reduction

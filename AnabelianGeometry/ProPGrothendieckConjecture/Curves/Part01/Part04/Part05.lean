@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part01.Statements.Part04
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasNineteen.Part11
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasNineteen.Part12
-import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasNineteen.Part15
 
 noncomputable section
 namespace ProPGrothendieck.CurveTowers.A.H

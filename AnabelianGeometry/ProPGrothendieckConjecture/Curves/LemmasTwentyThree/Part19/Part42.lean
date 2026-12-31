@@ -1,4 +1,4 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwentyThree.Part19.Part47
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwentyThree.Part04
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part01.Part04.Part03
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part01.Part04.Part02
 import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.CharacterLifting.Main

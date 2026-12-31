@@ -71,9 +71,6 @@ def gE (q : U.ParameterSet) : NonvanishingLocus₃ h := ⟨A5ℓ x q.1.1 q.1.2, 
 theorem gE_continuous : Continuous U.gE :=
   Continuous.subtype_mk ((continuous_linePoint x).comp continuous_subtype_val) _
 
-theorem eval_cont (m : MvPolynomial (Fin n) ℂ) : Continuous (fun σ : Fin n → ℂ => MvPolynomial.eval σ m) :=
-  MvPolynomial.continuous_eval m
-
 theorem continuousOn_Pc_of_eval_ne_zero (j : Fin d) :
     ContinuousOn (fun q : (Fin n → ℂ) × ℂ × ℂ => U.SpreadPolynomialCoeff q.1 q.2.1 q.2.2 j) {q | MvPolynomial.eval q.1 U.δ ≠ 0} := by
   refine continuousOn_finset_sum _ (fun l _ => ?_)

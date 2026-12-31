@@ -17,16 +17,8 @@ theorem Converges.isBounded (h : Converges ι Φ w r F) : Disc.IsBounded r ((Φ.
 theorem Converges.of_isBounded (an : AnalyticAt ℂ F w) (h : Disc.IsBounded r ((Φ.ser w F).map ι.toRingHom)) :
     Converges ι Φ w r F := ⟨an, h⟩
 
-theorem Converges.mono (h : Converges ι Φ w r F) (h₀ : 0 ≤ r') (le : r' ≤ r) : Converges ι Φ w r' F :=
-  .of_isBounded h.1 (h.isBounded.mono h₀ le)
-
 theorem Converges.const (c : ℂ) : Converges ι Φ w r fun _ => c :=
   .of_isBounded analyticAt_const (by rw [Raw.ser_const, MvPowerSeries.map_C]; exact Disc.isBounded_C _)
-
-theorem Converges.hasSum (h : Converges ι Φ w r F) (hx : ‖x - ι ∘ Φ.y w‖ < r) :
-    HasSum (fun d : Fin n →₀ ℕ => ι ((Φ.ser w F).coeff d) * ∏ i, (x i - ι (Φ.y w i)) ^ d i)
-      (Φ.val ι.toRingHom w x F) :=
-  (h.isBounded.summable hx).hasSum
 
 theorem Disc.val_eq_seriesSum_taylorSeries (F : Fn n) :
     Φ.val ι.toRingHom w x F = sm (x - ι ∘ Φ.y w) ((Φ.ser w F).map ι.toRingHom) := rfl
@@ -85,11 +77,6 @@ theorem Converges.tendsto_val (hr : 0 < r) (h : Converges ι Φ w r F) :
   exact (h.isBounded.tendsto_seriesSum_nhds_zero hr).comp (tendsto_sub_nhds_zero_iff.2 tendsto_id)
 
 namespace Disc
-
-theorem norm_val_sub_le {M : ℝ} (h : ∀ d, ‖ι ((Φ.ser w F).coeff d)‖ * r ^ d.degree ≤ M)
-    (hx : ‖x - ι ∘ Φ.y w‖ < r) : ‖Φ.val ι.toRingHom w x F - ι (F w)‖ ≤ M * (‖x - ι ∘ Φ.y w‖ / r) := by
-  rw [← coeff_zero_taylorSeriesAt hF hw F]
-  exact norm_seriesSum_sub_le_schwarz (f := (Φ.ser w F).map ι.toRingHom) h hx
 
 variable (ι) in
 def convergent (hr : 0 < r) : Subring (Fn n) where
@@ -197,10 +184,6 @@ theorem eventually_mem_nearby {V : Set (Fin n → ℂ)} (hV : V ∈ nearby ι Φ
   filter_upwards [mem_inf_of_right (preimage_mem_comap (hU.2.mem_nhds hU.1))] with v hv
   exact (((nhds_basis_opens _).comap _).principal_inf Φ.T).mem_iff.2 ⟨U, ⟨hv, hU.2⟩, h⟩
 
-theorem eventually_nearby_le {V : Set (Fin n → ℂ)} (hV : V ∈ nearby ι Φ w) :
-    ∀ᶠ v in nearby ι Φ w, nearby ι Φ v ≤ 𝓟 V :=
-  (eventually_mem_nearby hV).mono fun _ => le_principal_iff.2
-
 theorem tendsto_aeval (P : MvPolynomial (Fin n) (IntegersAwayFrom₂ K₀ Φ.b)) :
     Tendsto (fun v => ι (MvPolynomial.aeval (Φ.y v) P)) (nearby ι Φ w) (𝓝 (ι (MvPolynomial.aeval (Φ.y w) P))) := by
   induction P using MvPolynomial.induction_on with
@@ -260,10 +243,6 @@ end Disc
 namespace Carries
 
 variable [Fact l.Prime] {γ γ' : Mx g ℤ_[l]} {T T' : Mx g ℂ}
-
-theorem same (c : Carries ι Φ w v γ T) (hF : Φ.Fam l) (hw : w ∈ Φ.T) :
-    LevelRing.C.Same Φ K₀ (Φ.val ι.toRingHom w (ι ∘ Φ.y v)) fun F => ι (F v) :=
-  Disc.same_of_regular hF hw c.regular c.mem
 
 theorem isUnit_det_tate (c : Carries ι Φ w v γ T) : IsUnit γ.det :=
   Disc.isUnit_det_of_symplectic c.tate_symplectic

@@ -66,18 +66,10 @@ theorem IsExpansion.integral_eq {F : P →₀ K⟦X⟧} (h : IsExpansion ω ε B
     (hθ : IsSmooth ω ε θ) : integral ω θ f = F.sum fun y g => θ y * constantCoeff g :=
   HasIntegral.integral_eq ⟨ε, hε, B, F, hθ, h, rfl⟩
 
-theorem HasBound.hasIntegral (h : HasBound ω ε B f) (hε : 0 < ε) (hθ : IsSmooth ω ε θ) :
-    HasIntegral ω θ f (integral ω θ f) :=
-  ⟨ε, hε, B, _, hθ, h.choose_spec, (h.choose_spec.integral_eq hε hθ).symm⟩
-
 theorem MomentBound.integral_expSeries_mul (h : MomentBound ε B g) (hε : 0 < ε)
     (hθ : IsSmooth ω ε θ) (y : P) :
     integral ω θ (expSeries (ω y) * g) = θ y * constantCoeff g := by
   simp [(h.isExpansion ω y).integral_eq hε hθ]
-
-theorem integral_expSeries (hε : 0 < ε) (hθ : IsSmooth ω ε θ) (y : P) :
-    integral ω θ (expSeries (ω y)) = θ y := by
-  simpa using (momentBound_C hε.le (1 : K)).integral_expSeries_mul hε hθ y
 
 theorem HasBound.integral_add (hf : HasBound ω ε B f) (hg : HasBound ω ε B' g) (hε : 0 < ε)
     (hθ : IsSmooth ω ε θ) : integral ω θ (f + g) = integral ω θ f + integral ω θ g := by
@@ -168,9 +160,6 @@ theorem MomentBound.integral_eq (h : MomentBound ε B f) (hε : 0 < ε) (hθ : I
 
 theorem integral_C (hε : 0 < ε) (hθ : IsSmooth ω ε θ) (c : K) : integral ω θ (C c) = θ 1 * c := by
   simpa using (momentBound_C hε.le c).integral_eq hω hε hθ
-
-theorem integral_X (hε : 0 < ε) (hθ : IsSmooth ω ε θ) : integral ω θ X = 0 := by
-  simpa using (momentBound_X hε).integral_eq hω hε hθ
 
 theorem HasBound.integral_mul (hf : HasBound ω ε B f) (hg : HasBound ω ε B' g) (hε : 0 < ε)
     (hθ : IsSmooth ω ε θ) (hm : ∀ x y, θ (x * y) = θ x * θ y) :

@@ -2,7 +2,6 @@ import Mathlib
 import AnabelianGeometry.Foundations.Algebra.FrobeniusModels.PsiOperator
 import AnabelianGeometry.Foundations.Valuations.FrobeniusBasis.FrobeniusSpace
 import AnabelianGeometry.Foundations.FundamentalGroups.AffineTowerLinear.Defs
-import AnabelianGeometry.Foundations.Curves.FrobeniusSemilinearMaps.Hypotheses
 
 noncomputable section
 

@@ -11,9 +11,6 @@ variable {K : Type} [Field K] {Ω : Type} [Field Ω] [Algebra K Ω] [Algebra (Ra
 
 abbrev PuncturedLineQuotientGroup : Type := (Ω ≃ₐ[RatFunc K] Ω) ⧸ N0 (Ω := Ω) y
 
-def gp : PuncturedLineQuotientGroup (Ω := Ω) y →* AbsGaloisGroup₂ K :=
-  QuotientGroup.lift (N0 y) rs fun γ h => MonoidHom.mem_ker.2 ((constantsRestriction_eq_one_iff γ).2 (cl_geo y h))
-
 theorem mk_eq_one_of_mem_outsideInertia {γ : Ω ≃ₐ[RatFunc K] Ω} (h : γ ∈ InertiaElementsOutside y) : (γ : PuncturedLineQuotientGroup (Ω := Ω) y) = 1 :=
   (QuotientGroup.eq_one_iff γ).2 (outsideInertia_subset_closure h)
 

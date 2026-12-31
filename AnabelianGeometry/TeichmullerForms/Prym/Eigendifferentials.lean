@@ -170,34 +170,4 @@ theorem IsAmplyRamified.exists_separating (h : IsAmplyRamified F χ M) (hM : 4 �
     refine mul_pos (by omega) (Int.lt_iff_add_one_le.2 ?_)
     simpa [Finsupp.single_apply, hv.eq_iff, hj, add_sub] using (mem_sections.1 ha).resolve_left ha₀ (v j)
 
-theorem IsAmplyRamified.exists_values (h : IsAmplyRamified F χ M) (hM : 4 ≤ M) (hx : Transcendental k x)
-    (hH : ∀ γ : H, γ • x = x) {ι : Type*} [Fintype ι] (w : ι → Place k F) (t : ι → F)
-    (ht : ∀ i, (w i).ord (t i) = 1) (hw : ∀ i, stabilizer H (w i).ring ≠ ⊥)
-    (hne : ∀ i j (γ : H), γ • (w i).ring = (w j).ring → i = j)
-    (hχ : ∀ i, ∀ γ ∈ stabilizer H (w i).ring, (w i).eval (γ • t i / t i) = χ γ)
-    (s : Finset ι) (hs : 2 * s.card ≤ Fintype.card ι + 2) (c : ι → k) :
-    ∃ u ∈ eigendifferentials x χ, ∀ i ∈ s, (w i).eval (u * derivative k (t i) x) = c i := by
-  classical
-  have hreg {u} (hu : u ∈ eigendifferentials x χ) (j) : u * derivative k (t j) x ∈ (w j).ring := by
-    simpa using (mem_sections_smul_canonicalDivisor (m := 1) (u := u) hx).1 (by simpa using hu.1) _ _ (ht j)
-  induction s using Finset.induction with
-  | empty => exact ⟨0, by simp⟩
-  | insert i s hi ih =>
-    rw [Finset.card_insert_of_notMem hi] at hs
-    obtain ⟨u, hu, hc⟩ := ih (by omega)
-    obtain ⟨f, hf, h₀, hfi, hfs⟩ := h.exists_separating hM hx hH w t ht hw hne hχ (by omega) hi
-    have hzero (j) : (w j).eval (f * derivative k (t j) x) = 0 ↔
-        0 < (w j).ord f + canonicalDivisor k x (w j) := by
-      have := (derivative_ne_zero_iff ((w j).transcendental_of_ord_ne_zero (ne_zero_of_eq_one (ht j)))).2 hx
-      rw [Place.eval_eq_iff _ (hreg hf j), map_zero, sub_zero, Place.valuation_eq_exp _ (mul_ne_zero h₀ this),
-        ← WithZero.exp_zero, WithZero.exp_lt_exp, neg_lt_zero, Place.ord_mul _ h₀ this,
-        canonicalDivisor_apply x (ht j)]
-    obtain ⟨a, ha⟩ := mul_right_surjective₀ (mt (hzero i).1 hfi.not_gt)
-      (c i - (w i).eval (u * derivative k (t i) x))
-    refine ⟨u + a • f, add_mem hu (Submodule.smul_mem _ a hf), fun j hj => ?_⟩
-    rw [add_mul, eval_add (hreg hu j) (hreg (Submodule.smul_mem _ a hf) j), smul_mul_assoc, eval_smul]
-    obtain rfl | hj := Finset.mem_insert.1 hj
-    · exact add_eq_of_eq_sub' ha
-    · simp [(hzero j).2 (hfs j hj), hc j hj]
-
 end MainClauses.AnabelianReciprocity.Forms.Prym

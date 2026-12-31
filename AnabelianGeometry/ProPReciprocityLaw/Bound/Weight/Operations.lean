@@ -23,9 +23,6 @@ theorem hasWeight_intCast {n : ℤ} (hn : |n| ≤ 2 ^ H) : HasWeight t H (n : R)
 theorem hasWeight_natCast {n : ℕ} (hn : n ≤ 2 ^ H) : HasWeight t H (n : R) := by
   simpa using hasWeight_intCast (t := t) (H := H) (n := n) (by rw [Nat.abs_cast]; exact mod_cast hn)
 
-theorem hasWeight_zero : HasWeight t H (0 : R) := by
-  simpa using hasWeight_intCast (t := t) (H := H) (n := 0) (by simp)
-
 theorem hasWeight_one : HasWeight t H (1 : R) := by
   simpa using hasWeight_natCast (t := t) H.one_le_two_pow
 
@@ -41,9 +38,6 @@ theorem hasWeight_prod {s : Finset ι} {f : ι → R} {w : ι → ℕ}
 theorem HasWeight.mul (hα : HasWeight t H α) (hβ : HasWeight t H' β) :
     HasWeight t (H + H') (α * β) := by
   simpa using hasWeight_prod (t := t) (s := .univ) (f := ![α, β]) (w := ![H, H']) (by simp [*])
-
-theorem HasWeight.neg (hα : HasWeight t H α) : HasWeight t H (-α) := by
-  simpa using hα.mul (hasWeight_intCast (H := 0) (n := -1) (by simp))
 
 theorem HasWeight.pow (hα : HasWeight t H α) (n : ℕ) : HasWeight t (n * H) (α ^ n) := by
   simpa using hasWeight_prod (s := .range n) fun _ _ => hα
@@ -63,10 +57,6 @@ theorem HasWeight.add (hα : HasWeight t H α) (hβ : HasWeight t H β) :
     HasWeight t (H + 1) (α + β) := by
   simpa using hasWeight_sum (t := t) (H := H) (b := 1) (s := .univ) (f := ![α, β]) (by simp [*])
     le_rfl
-
-theorem HasWeight.sub (hα : HasWeight t H α) (hβ : HasWeight t H β) :
-    HasWeight t (H + 1) (α - β) :=
-  sub_eq_add_neg α β ▸ hα.add hβ.neg
 
 theorem hasWeight_det [Fintype ι] [DecidableEq ι] {M : Matrix ι ι R}
     (hM : ∀ i j, HasWeight t H (M i j)) :

@@ -23,12 +23,6 @@ theorem exists_ringEquiv_of_range [CommRing A] [CommRing B] [CommRing C] (f : A 
   exact ⟨⟨⟨e, d, fun a => hf (by rw [hd, he]), fun b => hh (by rw [he, hd])⟩,
     fun a b => hh (by simp [he]), fun a b => hh (by simp [he])⟩, he⟩
 
-theorem exists_ringEquiv_of_surjective [CommRing A] [IsLocalRing A] [Field B] [Field C] (f : A →+* B) (h : A →+* C)
-    (hf : Surjective f) (hh : Surjective h) : ∃ e : B ≃+* C, ∀ a, e (f a) = h a := by
-  obtain ⟨e, he⟩ : ∃ e : B →+* C, ∀ a, e (f a) = h a := ⟨_, f.liftOfSurjective_comp_apply hf
-    ⟨h, ((IsLocalRing.ker_eq_maximalIdeal f hf).trans (IsLocalRing.ker_eq_maximalIdeal h hh).symm).le⟩⟩
-  exact ⟨.ofBijective e ⟨e.injective, hh.forall.2 fun a => ⟨_, he a⟩⟩, he⟩
-
 variable [Field A] [Field B] [Algebra Qbar A] [Algebra Qbar B]
 
 theorem exists_genus_eq [IsFunctionField Qbar A] (e : A ≃+* B)
@@ -184,34 +178,6 @@ theorem Specialization.nonempty_of_induces (r : 𝒳.Specialization w X) {σ τ}
 theorem Specialization.nonempty_twist (r : 𝒳.Specialization w X) (he : X.Induces Y e α (.refl Qbar)) :
     Nonempty ((𝒳.twist α).Specialization w Y) :=
   r.nonempty_of_induces (𝒴 := 𝒳.twist α) (𝒳.induces_twist α) (fun _ => rfl) (fun _ => .rfl) he
-
-theorem Specialization.HasFrame.map_of_reduce {r : 𝒳.Specialization w X} {r' : 𝒳.Specialization w Y}
-    {M : 𝒳.LocalModel N} {q} (hq : r.HasFrame M q)
-    (h : ∀ (f : r.ring) y, r.reduce f = algebraMap X.F _ y → ∃ h, r'.reduce ⟨f, h⟩ = algebraMap Y.F _ (e y)) :
-    r'.HasFrame M (q.map e) :=
-  have H {s y} : r.Reduces M s (algebraMap X.F _ y) → r'.Reduces M s (algebraMap Y.F _ (e y)) :=
-    fun ⟨f, _, h₁, h₂⟩ => ⟨f, _, h₁, (h _ y h₂).2⟩
-  ⟨H hq.1, fun i => H (hq.2 i)⟩
-
-theorem Specialization.exists_map (r : 𝒳.Specialization w X) (he : X.Induces Y e (.refl P) (.refl Qbar)) :
-    ∃ r' : 𝒳.Specialization w Y, ∀ N (M : 𝒳.LocalModel N) q, r.HasFrame M q → r'.HasFrame M (q.map e) :=
-  (r.exists_transport (𝒴 := 𝒳) (σ := .refl _) (α := .refl P) (τ := .refl _) (.refl _) (fun _ => rfl)
-    (fun _ _ => rfl) (fun _ => rfl) (fun _ => .rfl) he).imp fun _ h _ _ _ hq => hq.map_of_reduce h
-
-theorem Specialization.exists_induces_of_ring_eq (r : 𝒳.Specialization w X) (r' : 𝒳.Specialization w Y)
-    (h : r.ring = r'.ring) : ∃ e, X.Induces Y e (.refl P) (.refl Qbar) ∧
-      ∀ N (M : 𝒳.LocalModel N) q, r.HasFrame M q → r'.HasFrame M (q.map e) := by
-  obtain ⟨V, ρ, hρ, h₁, h₂⟩ := r'
-  subst h
-  obtain ⟨ε, hε⟩ := Twist.exists_ringEquiv_of_surjective r.reduce ρ r.surjective hρ
-  obtain ⟨e, he, he'⟩ := MarkedCurve.exists_induces_of_cover (α := .refl P) (σ := .refl _) ε
-    (fun c => by
-      rw [← w.value_algebraMap c, ← (r.reduce_const _ (w.algebraMap_mem c)).2, hε]
-      exact (h₁ _ (w.algebraMap_mem c)).2)
-    fun γ => r.surjective.forall.2 fun f => by
-      rw [← (r.reduce_smul γ f).2, hε, hε]
-      exact (h₂ γ f).2
-  exact ⟨e, he, fun _ _ _ hq => hq.map_of_reduce fun f y h => ⟨f.2, by rw [← he', ← h, hε]⟩⟩
 
 theorem LocalModel.exists_map (M : 𝒳.LocalModel N) {σ : 𝒳.K ≃ₐ[Qbar] 𝒴.K}
     (h : 𝒳.curve.Induces 𝒴.curve α σ.toRingEquiv) (hN : ∀ γ, α γ ∈ N' ↔ γ ∈ N) :

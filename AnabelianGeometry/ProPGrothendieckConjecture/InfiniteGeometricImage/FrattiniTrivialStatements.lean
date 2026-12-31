@@ -13,8 +13,6 @@ section
 variable (p : ℕ) [Fact p.Prime] {Q : Type} [Group Q] [TopologicalSpace Q] (k s t : MulAut Q) (H U O : Subgroup Q)
 def IsFrattiniTrivial : Prop := Continuous k ∧ ∀ f : Q → ZMod p, IsZeroExtendedHom ⊤ f → f ∘ k = f
 def IsOpenInvariant : Prop := IsOpen (U : Set Q) ∧ ∀ y, k y ∈ U ↔ y ∈ U
-def IsNormalIn : Prop := O ≤ U ∧ U ≤ Subgroup.normalizer (O : Set Q)
-def tr : ℂ_[p] := LinearMap.trace _ _ (Classical.epsilon fun A : Module.End ℂ_[p] (Submodule.span ℂ_[p] {l : Q → ℂ_[p] | IsZeroExtendedHom U l}) => ∀ l, (A l).1 = l.1 ∘ k)
 def PowerFixedForms : Set (Q → ℤ_[p]) := {l | IsZeroExtendedHom U l ∧ ∃ n ≠ 0, l ∘ ⇑(k ^ (n : ℕ)) = l}
 def nx : Subgroup Q := Subgroup.closure {y ∈ U | ∀ l ∈ PowerFixedForms p t U, ∀ n ≠ 0, ∀ P : ℤ_[p][X], aeval (LinearMap.funLeft ℤ_[p] ℤ_[p] (s ^ (n : ℕ)) : Module.End _ _) P l = 0 →
   (∀ z : ℂ_[p], IsOfFinOrder z → P.eval₂ (zC p) z ≠ 0) → (p : ℤ_[p]) ∣ l y}

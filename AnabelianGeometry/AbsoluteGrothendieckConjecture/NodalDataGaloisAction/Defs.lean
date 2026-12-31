@@ -63,8 +63,6 @@ def Keeps (ε : ℕ → Qb p) (δ : GaloisNodalDatum p Γ S) (δ' : GaloisNodalD
     ∀ (e : Fin k) (e' : Fin k') (d : Bool), μ.τ (Sum.inl (e, true)) = Sum.inl (e', d) → ∃ m : ℤ_[p], ∀ γ ∈ δ.core,
       δ'.θ e' (s * γ * s⁻¹) + δ.h (S.vt e) * κ (Sum.inl (e, true)) (s * γ * s⁻¹) +
         δ.h (S.vo e) * κ (Sum.inl (e, false)) (s * γ * s⁻¹) - chG p s * δ.θ e γ = (chG p γ - 1) * m
-def GaloisNodalDatum.Par (δ : GaloisNodalDatum p Γ S) (v : Fin (S.r + 1)) (c : S.Fa v) (z : (δ.X v).M) : Prop :=
-  IsUnif ((δ.X v).b c) z ∧ ∀ γ ∈ δ.core, ∀ hv : (δ.act γ).σ v = v, (δ.act γ).ψ v v hv z = z
 def IsMor (ε : ℕ → Qb p) (δ : GaloisNodalDatum p Γ S) (δ' : GaloisNodalDatum p Γ S') (μ : Mor δ.X δ'.X) : Prop :=
   Keeps ε δ δ' 1 μ ∧ ∀ s : Γ, (δ.act s).trans μ = μ.trans (δ'.act s)
 

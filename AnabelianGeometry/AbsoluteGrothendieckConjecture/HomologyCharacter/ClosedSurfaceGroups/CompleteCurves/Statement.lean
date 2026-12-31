@@ -4,8 +4,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.HomologyCharacter.Closed
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0
 export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0 (Base)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0
-namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0.Arith
-end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0.Arith
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0.Base
 export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.Base (F g n x ρ)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0.Base
@@ -14,12 +12,6 @@ export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0 (Base)
 export _root_.AbsoluteGrothendieck.ClosedSurfaceTowers (Ind gV nil)
 export _root_.AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0 (Arith)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceTowers
-namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceTowers.CrossedProductTowers
-end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceTowers.CrossedProductTowers
-namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceTowers.CrossedProductTowers.Pre
-end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceTowers.CrossedProductTowers.Pre
-namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceTowers.TowerFormsPoints.ClassExtensionAuxiliary
-end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceTowers.TowerFormsPoints.ClassExtensionAuxiliary
 
 
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceTowers
@@ -28,10 +20,6 @@ open AbsoluteGrothendieck.L0 (Qb NoStableNoncuspidalProcyclic HasHodgeTateHomolo
 open AbsoluteGrothendieck.L1 (IsCurve1)
 noncomputable section
 variable (p : ℕ) [Fact p.Prime]
-
-section Gp
-variable {G1 : Subgroup (padicAbsGaloisGroup p)} {F : Type} [Group F] [TopologicalSpace F]
-end Gp
 
 section Tw
 variable {p} {X : Base p} (A : Arith X)
@@ -47,7 +35,6 @@ def Pts : Prop := ∀ V : Subgroup X.F, IsOpen (V : Set X.F) → V.Normal →
 def ExistsOpenTower₂ : Prop := ∃ T : Pre A, T.Tower ∧ T.HasOpenTowerGroup
 end Tw
 
-def TowerProperty : Prop := ∀ (X : Base p) (A : Arith X), UniformWeights.HasHodgeTateMetabelianJets p X.ρ → NoStableMaximalProcyclicClass p X.ρ → ∃ T : Pre A, T.Tower
 def TowerGroupOpen : Prop := ∀ (X : Base p) (A : Arith X) (T : Pre A), T.Tower → T.HasOpenTowerGroup
 
 def CurveOfOpenAndPoints : Prop := ∀ (X : Base p) (A : Arith X), ExistsOpenTower₂ A → Pts A → IsCurve1 p A.ρ1 (nil X.F) X.g

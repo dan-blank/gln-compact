@@ -223,9 +223,6 @@ def twist : Curve p k P :=
 
 @[simp] theorem twist_aut (σ : k ≃+* k) : (X.twist σ₀ a ha).aut σ = a * X.aut (σ₀⁻¹ * σ * σ₀) * a⁻¹ := rfl
 
-theorem mem_twist_galois {σ : k ≃+* k} : σ ∈ (X.twist σ₀ a ha).galois ↔ σ₀⁻¹ * σ * σ₀ ∈ X.galois :=
-  mem_fixingSubgroup_map σ₀ _
-
 def twistEquiv : X.E ≃+* (X.twist σ₀ a ha).E := X.transportEquiv _ _
 
 @[simp] theorem twistEquiv_algebraMap (c : k) :

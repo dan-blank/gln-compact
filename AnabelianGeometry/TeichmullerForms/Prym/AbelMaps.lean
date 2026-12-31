@@ -182,13 +182,6 @@ theorem AbelMaps.periodGroup_algEquiv_le (σ : F ≃ₐ[ℂ] E) (hu : ∀ i, u i
   obtain ⟨J, hJ, h⟩ := exists_joins_of_isIso (isIso_comapHomeomorph σ) hI
   exact ⟨_, J, hJ, by simp only [form_algEquiv σ (hu _), h]⟩
 
-omit [Fintype ι] in
-theorem periodGroup_algEquiv (σ : F ≃ₐ[ℂ] E) (hx : Transcendental ℂ x)
-    (hu : ∀ i, u i ∈ sections (canonicalDivisor ℂ x)) :
-    periodGroup (σ x) (fun i => σ (u i)) = periodGroup x u :=
-  (periodGroup_algEquiv_le σ hu).antisymm
-    (by simpa using periodGroup_algEquiv_le σ.symm fun i => algEquiv_mem_sections σ hx (hu i))
-
 theorem IsJacobian.isNormalised_iff [DecidableEq ι] (hm : IsJacobian m) (hx : Transcendental ℂ x)
     (hu : ∀ i, u i ∈ sections (canonicalDivisor ℂ x)) :
     IsNormalised c x u τ ↔ ∃ e : (ι → ℂ) →ₗ[ℂ] W, IsPolarised c τ e ∧ (∀ y, e (periodVector τ y) ∈ L) ∧

@@ -1,6 +1,6 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.OuterActionStatements
 import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.HyperbolicCurveStatements
-import AnabelianGeometry.ProPGrothendieckConjecture.MarkedGroups.NormalSubgroupDescentDefs
+import AnabelianGeometry.ProPGrothendieckConjecture.MarkedGroups.RamifiedTowerDefs
 import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.ClopenClassStatements
 
 noncomputable section
@@ -24,7 +24,6 @@ end
 section
 variable {p : ℕ} [Fact p.Prime] {g n : ℕ} (X : HyperbolicMarkedExtension p g n) (D : Subgroup X.E)
 variable {X} (U : Up X) (V : Up U.fo)
-abbrev up : Subgroup U.E := D.comap U.A.N.π.toMonoidHom
 abbrev MovingCuspNormalizer : Subgroup U.E := Subgroup.normalizer (Set.range fun s => U.A.N.j (U.A.N.S.c (Fin.last n) s))
 abbrev nb : MovingCuspNormalizer U →* X.B := (X.M.π.comp U.A.N.π).toMonoidHom.comp (MovingCuspNormalizer U).subtype
 structure Tq where

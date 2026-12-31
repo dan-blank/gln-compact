@@ -109,22 +109,5 @@ theorem HasLevelActionData.mul (tx : TateSenMatrices) (hp : p ≠ 2) {n : ℕ} (
   · rw [Matrix.map_apply, Matrix.smul_apply, G_smul_padic_smul_comm, ← ac]; exact congrArg _ (congrFun (congrFun (f g).1 a) b)
   · rw [ke, smul_smul, ← PadicInt.coe_mul, mul_right_comm, Units.mul_inv, one_mul]
     simpa [ac] using q g 0 (by simp) (by simp [x1])
-theorem HasLevelActionData.uq (uq : OperatorsCanonical) (hp : p ≠ 2) {n m : ℕ} (θ : Matrix (Fin n) (Fin n) M.A) (θ' : Matrix (Fin m) (Fin m) M.A) (b : Matrix (Fin n) (Fin m) M.A)
-    (n1 : ∀ i j, ‖θ i j‖ * p ^ 5 ≤ p ^ k) (n2 : ∀ i j, ‖θ' i j‖ * p ^ 5 ≤ p ^ k) (q : ∀ s : c.G, s.1 ∈ X.PointwiseFixingSubgroup (T ∪ X.ConstantField₃) → θ.map (s • ·) = θ ∧ θ'.map (s • ·) = θ' ∧
-      exp ((c.κ s : ℚ_[p]) • θ) * b.map (s • ·) = b * exp ((c.κ s : ℚ_[p]) • θ')) : (∀ s : c.G, s.1 ∈ X.PointwiseFixingSubgroup (T ∪ X.ConstantField₃) → b.map (s • ·) = b) ∧ θ * b = b * θ' := by
-  obtain ⟨G, _, _, i, e, κ, χ, H, 𝒩, ts, ac, r, ke, -⟩ := h
-  have m := fun g => q _ ((r _).2 ⟨g, rfl⟩)
-  have e1 : ‖((e : ℤ_[p]) : ℚ_[p])‖ = 1 := PadicInt.norm_units e
-  obtain ⟨a1, a2, -⟩ := uq p G M.A κ χ k 0 H 𝒩 _ _ (((e : ℤ_[p]) : ℚ_[p]) • θ) 0 (((e : ℤ_[p]) : ℚ_[p]) • θ') 0 b hp ts (by
-    rintro x (⟨a, b, rfl | rfl⟩ | ⟨a, b, rfl | rfl⟩)
-    · exact ⟨by simpa [norm_smul, e1] using n1 a b, fun g => by rw [Matrix.smul_apply, ac, G_smul_padic_smul_comm]; exact congrArg _ (congrFun (congrFun (m g).1 a) b)⟩
-    · simp
-    · exact ⟨by simpa [norm_smul, e1] using n2 a b, fun g => by rw [Matrix.smul_apply, ac, G_smul_padic_smul_comm]; exact congrArg _ (congrFun (congrFun (m g).2.1 a) b)⟩
-    · simp) fun g l _ _ => by simpa [ac, ke, smul_smul, mul_comm] using (m g).2.2
-  refine ⟨fun s hs => ?_, ?_⟩
-  · obtain ⟨g, rfl⟩ := (r s).1 hs
-    simpa [ac] using a1 g
-  · rw [Matrix.smul_mul, Matrix.mul_smul] at a2
-    exact smul_right_injective _ (PadicInt.coe_ne_zero.2 e.ne_zero) a2
 end
 end ProPGrothendieck.PadicSimpsonCocycles

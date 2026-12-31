@@ -18,13 +18,6 @@ private lemma rootOfUnity_pow_mul_pow (N k : ℕ) (hN : 0 < N) (z : ℂ) :
     (ex (1 / (N : ℝ)) ^ k * z) ^ N = z ^ N := by
   rw [mul_pow, ← pow_mul, mul_comm k N, pow_mul, circleExp_one_div_pow N hN, one_pow, one_mul]
 
-private lemma rootOfUnity_pow_ne_zero (N k : ℕ) (hN : 0 < N) : ex (1 / (N : ℝ)) ^ k ≠ 0 := by
-  apply pow_ne_zero
-  intro h
-  have := circleExp_one_div_pow N hN
-  rw [h, zero_pow hN.ne'] at this
-  exact zero_ne_one this
-
 private lemma rootOfUnity_pow_mul_not_mem (S : Set ℂ) (b : ℂ) (N k : ℕ) (hN : 0 < N)
     (z : Lf ({z | b + z ^ N ∈ S} \ {0})) :
     ex (1 / (N : ℝ)) ^ k * z.1 ∉ ({z | b + z ^ N ∈ S} \ {0}) := by

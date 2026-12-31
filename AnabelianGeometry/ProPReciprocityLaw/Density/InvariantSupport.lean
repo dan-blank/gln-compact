@@ -56,8 +56,6 @@ variable {T : Type} [CommGroup T] [TopologicalSpace T]
 def iterate (β : T →ₜ* T) (n : ℕ) : T →ₜ* T :=
   ⟨.mk' β^[n] (iterate_map_mul β n), (map_continuous β).iterate n⟩
 
-theorem coe_iterate (β : T →ₜ* T) (n : ℕ) : ⇑(iterate β n) = β^[n] := rfl
-
 theorem map_iterate_mul {β : T →ₜ* T} {n : ℕ} {a : Iwasawa p T}
     (h : Tower.Iwasawa.map p (iterate β n) a = a) (k : ℕ) :
     Tower.Iwasawa.map p (iterate β (n * k)) a = a := by

@@ -2,7 +2,6 @@ import Mathlib
 import AnabelianGeometry.Foundations.LFunctions.FunctionalEquation.Defs
 import AnabelianGeometry.Foundations.Curves.WeilBound.Defs
 import AnabelianGeometry.Foundations.FundamentalGroups.AffineTower.FiniteFieldReduction
-import AnabelianGeometry.Foundations.Curves.FrobeniusSemilinearMaps.Hypotheses
 
 noncomputable section
 

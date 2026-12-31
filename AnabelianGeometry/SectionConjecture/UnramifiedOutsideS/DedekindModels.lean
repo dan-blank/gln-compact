@@ -66,16 +66,6 @@ theorem mem_iff_centre [IsDedekindDomain B] [IsFractionRing B L] {w : ValuationS
     rw [← w.valuation_le_one_iff, this, w.valuation_le_one_iff]
     exact hB c
 
-theorem isLocalization_centre [IsDedekindDomain B] [IsFractionRing B L] {w : ValuationSubring L}
-    (hB : ∀ b : B, algebraMap B L b ∈ w) :
-    letI := ((algebraMap B L).codRestrict w hB).toAlgebra
-    IsLocalization.AtPrime w (centreIdeal w hB) := by
-  let := ((algebraMap B L).codRestrict w hB).toAlgebra
-  refine (isLocalization_iff _ _).2 ⟨fun y => IsLocalRing.notMem_maximalIdeal.1 y.2, fun z => ?_, fun {x y} h => ⟨1, ?_⟩⟩
-  · obtain ⟨c, s, hs, e⟩ := (mem_iff_centre hB z).1 z.2
-    exact ⟨⟨c, s, hs⟩, Subtype.ext e⟩
-  · rw [IsFractionRing.injective B L (congrArg Subtype.val h)]
-
 theorem mem_of_isIntegral {A : Type} [CommRing A] [Algebra A L] {w : ValuationSubring L} (hA : ∀ a : A, algebraMap A L a ∈ w)
     {x : L} (hx : IsIntegral A x) : x ∈ w := by
   let := ((algebraMap A L).codRestrict w hA).toAlgebra
@@ -159,20 +149,5 @@ theorem isUnramifiedAt_centre [Algebra F M] [FiniteDimensional F M] [IsGalois F 
     change _ ↔ algebraMap E M (algebraMap B E b) = 0 ∨ (algebraMap E M (algebraMap B E b))⁻¹ ∉ W
     simp⟩
   exact Algebra.IsUnramifiedAt.of_liesOver A (centreIdeal _ hB) (centreIdeal W hC)
-
-theorem algHom_ext_of_unramified {R S T : Type} [CommRing R] [CommRing S] [CommRing T] [Algebra R S] [Algebra R T]
-    [Algebra.EssFiniteType R S] [Algebra.FormallyUnramified R S] [IsDomain T] [IsLocalRing T] (f g : S →ₐ[R] T)
-    (h : ∀ s, f s - g s ∈ IsLocalRing.maximalIdeal T) : f = g := by
-  obtain ⟨t, h1, h2⟩ := (Algebra.FormallyUnramified.iff_exists_tensorProduct (R := R) (S := S)).1 inferInstance
-  have h3 : ∀ t : S ⊗[R] S, Algebra.TensorProduct.productMap f g t - g (Algebra.TensorProduct.lmul' R t) ∈
-      IsLocalRing.maximalIdeal T := fun t => by
-    induction t with
-    | tmul a b => simpa [← sub_mul] using Ideal.mul_mem_right _ _ (h a)
-    | add a b ha hb => simpa [add_sub_add_comm] using add_mem ha hb
-  have h4 : Algebra.TensorProduct.productMap f g t ≠ 0 := fun e => by simpa [e, h2] using h3 t
-  ext s
-  have := congrArg (Algebra.TensorProduct.productMap f g) (h1 s)
-  simp only [map_mul, map_sub, map_zero, mul_eq_zero, h4, or_false, sub_eq_zero] at this
-  simpa using this.symm
 
 end SectionsAndComplements.FunctionField₂

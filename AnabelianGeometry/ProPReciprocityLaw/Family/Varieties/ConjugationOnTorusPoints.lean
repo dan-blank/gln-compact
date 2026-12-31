@@ -166,20 +166,4 @@ theorem exists_carries_add (h : IsPeriodMatrix Ω) (h' : IsPeriodMatrix Ω') (k 
 
 end Points
 
-theorem exists_carries (h : IsPeriodMatrix Ω) (h' : IsPeriodMatrix Ω') (k : IsConjugate σ Ω Ω')
-    (x : Fin (g + g) → ℝ) : ∃ x', Carries σ Ω Ω' x x' :=
-  let ⟨x', _, hx, _⟩ := Points.exists_carries_add h h' k x 0
-  ⟨x', hx⟩
-
-theorem carries_add (h : IsPeriodMatrix Ω) (h' : IsPeriodMatrix Ω') (k : IsConjugate σ Ω Ω')
-    {x x' y y'} (hx : Carries σ Ω Ω' x x') (hy : Carries σ Ω Ω' y y') :
-    Carries σ Ω Ω' (x + y) (x' + y') := by
-  obtain ⟨x'', y'', hx', hy', c, hc⟩ := Points.exists_carries_add h h' k x y
-  obtain ⟨m, hm⟩ := (coord_eq_smul_iff h' _ _).1 (Profinite.proportional_of_carries h hx' hx)
-  obtain ⟨n, hn⟩ := (coord_eq_smul_iff h' _ _).1 (Profinite.proportional_of_carries h hy' hy)
-  obtain ⟨d, hd⟩ := (coord_eq_smul_iff h' (x'' + y'') (x' + y')).2 ⟨m + n, fun i => by
-    simp only [Pi.add_apply, Int.cast_add]
-    linear_combination hm i + hn i⟩
-  exact ⟨c * d, by rw [hc, hd, smul_smul]⟩
-
 end MainClauses.AnabelianReciprocity.ProP.Family.Varieties

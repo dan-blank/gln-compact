@@ -70,13 +70,8 @@ theorem hasBound_expSeries (hε : 0 ≤ ε) (y : P) : HasBound ω ε 1 (expSerie
 
 theorem isAnalytic_zero_powerSeries : IsAnalytic ω 0 := fun _ hε => ⟨0, hasBound_zero hε.le le_rfl⟩
 
-theorem isAnalytic_expSeries (y : P) : IsAnalytic ω (expSeries (ω y)) :=
-  fun _ hε => ⟨1, hasBound_expSeries hε.le y⟩
-
 theorem IsAnalytic.smul (h : IsAnalytic ω f) (c : K) : IsAnalytic ω (c • f) :=
   fun ε hε => ⟨_, (h ε hε).choose_spec.smul c⟩
-
-theorem IsAnalytic.neg (h : IsAnalytic ω f) : IsAnalytic ω (-f) := by simpa using h.smul (-1)
 
 section Group
 
@@ -88,16 +83,12 @@ theorem MomentBound.hasBound (h : MomentBound ε B f) : HasBound ω ε B f := by
 
 theorem hasBound_C (hε : 0 ≤ ε) (c : K) : HasBound ω ε ‖c‖ (C c) := (momentBound_C hε c).hasBound hω
 
-theorem hasBound_one (hε : 0 ≤ ε) : HasBound ω ε 1 1 := by simpa using hasBound_C hω hε 1
-
 theorem hasBound_X (hε : 0 < ε) : HasBound ω ε ε⁻¹ X := (momentBound_X hε).hasBound hω
 
 theorem hasBound_expSeries_sub_one (hε : 0 < ε) {a : K} (h : ‖a‖ ≤ ε) :
     HasBound ω ε (‖a‖ / ε) (expSeries a - 1) := (momentBound_expSeries_sub_one hε h).hasBound hω
 
 theorem isAnalytic_C (c : K) : IsAnalytic ω (C c) := fun _ hε => ⟨_, hasBound_C hω hε.le c⟩
-
-theorem isAnalytic_one : IsAnalytic ω 1 := fun _ hε => ⟨_, hasBound_one hω hε.le⟩
 
 theorem isAnalytic_X : IsAnalytic ω X := fun _ hε => ⟨_, hasBound_X hω hε⟩
 
@@ -126,9 +117,6 @@ theorem IsAnalytic.add (hf : IsAnalytic ω f) (hg : IsAnalytic ω g) : IsAnalyti
     obtain ⟨B', hB'⟩ := hg ε hε
     exact ⟨max B B', (hB.mono hε.le le_rfl (le_max_left _ _)).add
       (hB'.mono hε.le le_rfl (le_max_right _ _))⟩
-
-theorem IsAnalytic.sub (hf : IsAnalytic ω f) (hg : IsAnalytic ω g) : IsAnalytic ω (f - g) :=
-  sub_eq_add_neg f g ▸ hf.add hg.neg
 
 theorem isAnalytic_sum {S : Finset ι} {f : ι → K⟦X⟧} (h : ∀ i ∈ S, IsAnalytic ω (f i)) :
     IsAnalytic ω (∑ i ∈ S, f i) :=
@@ -162,19 +150,6 @@ theorem tendsto_zero_of_hasBound [TopologicalSpace P] [CompactSpace P] (hc : Con
   exact squeeze_zero_norm' (h.mono fun k hk => hk.momentBound hε (le_max_left ε R)
     (fun y => le_max_of_le_right (hR _ ⟨y, rfl⟩)) n) (by simpa using hb.mul_const (max ε R ^ n))
 
-theorem HasBound.rescale_map (h : HasBound ω ε B f) {σ : K →+* K} (hσ : ∀ x, ‖σ x‖ = ‖x‖) {u : K}
-    (hu : ‖u‖ = 1) (hτ : ∀ y, u * σ (ω y) ∈ Set.range ω) :
-    HasBound ω ε B (rescale u (PowerSeries.map σ f)) := by
-  refine h.induction (fun y g hg => ?_) fun _ _ _ _ hf hg => by simpa only [map_add] using hf.add hg
-  obtain ⟨z, hz⟩ := hτ y
-  rw [map_mul, map_mul, map_expSeries_eq_expSeries_apply, rescale_expSeries_eq_expSeries_mul, ← hz]
-  exact MomentBound.hasBound_expSeries_mul (fun n => by simpa [moment, hσ, hu] using hg n) ω z
-
-theorem IsAnalytic.rescale_map (h : IsAnalytic ω f) {σ : K →+* K} (hσ : ∀ x, ‖σ x‖ = ‖x‖) {u : K}
-    (hu : ‖u‖ = 1) (hτ : ∀ y, u * σ (ω y) ∈ Set.range ω) :
-    IsAnalytic ω (rescale u (PowerSeries.map σ f)) :=
-  fun ε hε => (h ε hε).imp fun _ h => h.rescale_map hσ hu hτ
-
 variable (hω : ∀ x y, ω (x * y) = ω x + ω y)
 include hω
 
@@ -184,12 +159,6 @@ theorem HasBound.mul (hf : HasBound ω ε B f) (hg : HasBound ω ε B' g) :
   refine hg.induction (fun y v hv => ?_) fun _ _ _ _ h h' => by rw [mul_add]; exact h.add h'
   rw [mul_mul_mul_comm, ← expSeries_add_eq_mul, ← hω]
   exact (hu.mul hv).hasBound_expSeries_mul ω _
-
-theorem HasBound.pow (hf : HasBound ω ε B f) (hε : 0 ≤ ε) (n : ℕ) :
-    HasBound ω ε (B ^ n) (f ^ n) := by
-  induction n with
-  | zero => simpa using hasBound_one hω hε
-  | succ n ih => simpa only [pow_succ] using ih.mul hω hf
 
 theorem IsAnalytic.mul (hf : IsAnalytic ω f) (hg : IsAnalytic ω g) : IsAnalytic ω (f * g) :=
   fun ε hε => ⟨_, (hf ε hε).choose_spec.mul hω (hg ε hε).choose_spec⟩

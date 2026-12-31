@@ -223,13 +223,6 @@ theorem exists_ringHom_extends {F : Type} (L : Type) [Field F] [Field L] [Algebr
     rw [← hr, one, AlgEquiv.one_apply]
   refine ⟨⟨⟨⟨f, ?_⟩, ?_⟩, ?_, ?_⟩, ?_⟩ <;> intros <;> apply (algebraMap X.E Ω).injective <;> simp [hf, hj]
 
-theorem nonempty_algHom (F L : Type) [Field F] [Field L] [Algebra k F] [Algebra k L] [Algebra F L]
-    [IsScalarTower k F L] [Algebra F X.E] [IsScalarTower k F X.E] [IsGalois F L]
-    (hL : IsProPGroup p Gal(L/F)) (h : IsUnramifiedCover k F L) : Nonempty (L →ₐ[F] X.E) :=
-  have ⟨f, hf⟩ := X.exists_ringHom_extends L hL h (algebraMap F X.E)
-    fun c => ⟨c, (IsScalarTower.algebraMap_apply k F X.E c).symm⟩
-  ⟨f, hf⟩
-
 variable [Group P'] [TopologicalSpace P'] [IsTopologicalGroup P'] [CompactSpace P']
   (Y : UniversalCover p k' P')
 

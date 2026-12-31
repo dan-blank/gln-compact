@@ -1,4 +1,4 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.KummerClasses.IntermediateStatements
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.KummerClasses.Defs
 
 namespace AbsoluteGrothendieck.DegreeOnePrimeRigidity.UnitEmbeddingProducts
 open NumberField

@@ -32,9 +32,6 @@ structure S2Class (p : ℕ) [Fact p.Prime] (M : Type) [NormedField M] where
   u_principal : ‖u - 1‖ < 1
   ex : ℤ_[p]
 
-def S2Class.Same {p : ℕ} [Fact p.Prime] {M : Type} [NormedField M] (a b : S2Class p M) : Prop :=
-  a.u = b.u ∧ a.ex = b.ex
-
 def RepresentsClassModTeichmuller {p : ℕ} [Fact p.Prime] {M : Type} [NormedField M] (B : S2Base p M)
     (a : S2Class p M) (x : M) : Prop :=
   ∃ z ∈ B.teich, ∃ k : ℤ, x = z * a.u * B.pi ^ k ∧ (k : ℤ_[p]) = a.ex

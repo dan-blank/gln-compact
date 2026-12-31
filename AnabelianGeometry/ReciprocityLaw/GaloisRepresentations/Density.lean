@@ -22,9 +22,6 @@ theorem isLittleO_of_le {α : Type} {l : Filter α} {f g u : α → ℝ} {c d : 
   (IsBigO.of_norm_eventuallyLE (f := f) (g := fun x => c * g x + d) h).trans_isLittleO
     ((hg.const_mul_left c).add ((isLittleO_const_id_atTop d).comp_tendsto hu))
 
-theorem primeIdealZetaSum_eq (S : Set (Place K)) : S.primeIdealZetaSum = series (placeNorm K) S :=
-  funext S.primeIdealZetaSum_def
-
 theorem naturalDensityOne_iff (h : IntegralRep.Main) (S : Set (Place K)) :
     NaturalDensityOne S ↔ count (placeNorm K) Sᶜ =o[atTop] count (placeNorm K) .univ := by
   rw [← tendsto_div_iff (tendsto_count K h) (.of_forall (count_add_count_compl _ S))]
@@ -73,16 +70,5 @@ theorem density (h : IntegralRep.Main) : Step.Density where
     ((converges _).isLittleO (converges _).pos (tendsto_series K h)
       ((naturalDensityOne_iff h S).1 hS))
   univ K _ _ := (naturalDensityOne_iff h _).2 ((isLittleO_zero _ _).congr_left (by simp [count]))
-
-theorem infinite_of_hasDirichletDensity (h : Step.Density) {S : Set (Place K)}
-    (hS : S.HasDirichletDensity 1) : S.Infinite := by
-  intro hf
-  have h1 := h.dirichlet K K S ∅ hS (hf.eventually_cofinite_notMem.mono
-    fun w hw ⟨v, hv, ho⟩ => hw (HeightOneSpectrum.ext (x := v) (y := w) ho.over ▸ hv))
-  exact one_ne_zero (h1.dirichletDensity_eq.symm.trans NumberField.Set.dirichletDensity_empty)
-
-theorem infinite_of_naturalDensityOne (h : Step.Density) {S : Set (Place K)}
-    (hS : NaturalDensityOne S) : S.Infinite :=
-  infinite_of_hasDirichletDensity h (h.dirichlet_of_natural K S hS)
 
 end MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Galois

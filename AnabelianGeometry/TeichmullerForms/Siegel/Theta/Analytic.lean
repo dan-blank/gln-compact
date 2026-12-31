@@ -81,11 +81,6 @@ theorem analyticAt_theta (hτ : ∀ i j, AnalyticAt ℂ (τ · i j) z) (h : IsPo
   simpa [theta, sub_eq_add_neg] using analyticAt_thetaSeries hτ h (fun i => -fract (y (.inr i))) fun m =>
     (norm_stdChar (p := p) (∑ i, (m i - fract (y (.inr i)) + y (.inr i) / 2) * y (.inl i))).le
 
-theorem analyticAt_realTheta (hτ : ∀ i j, AnalyticAt ℂ (τ · i j) z) (h : IsPositive ((τ z).map Complex.im))
-    (y : n ⊕ n → ℝ) : AnalyticAt ℂ (fun z => realTheta (τ z) y) z := by
-  simpa [realTheta, e_add, sub_eq_add_neg] using analyticAt_thetaSeries hτ h (fun i => -y (.inr i)) fun m =>
-    (norm_e_ofReal (∑ i, (m i - y (.inr i) + y (.inr i) / 2) * y (.inl i))).le
-
 theorem continuousAt_realTheta {τ : Matrix n n ℂ} (h : IsPositive (τ.map Complex.im)) (y : n ⊕ n → ℝ) :
     ContinuousAt (fun q : Matrix n n ℂ × (n ⊕ n → ℝ) => realTheta q.1 q.2) (τ, y) := by
   refine continuousAt_tsum_of_gaussian (M := fun q : Matrix n n ℂ × (n ⊕ n → ℝ) => q.1.map Complex.im)

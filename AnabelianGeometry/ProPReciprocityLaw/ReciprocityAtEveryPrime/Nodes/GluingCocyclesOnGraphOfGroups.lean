@@ -113,27 +113,12 @@ theorem zero : IsCocycle (0 : H → X → A) := ⟨continuous_const, by simp⟩
 theorem add [ContinuousAdd A] (h : IsCocycle c) (h' : IsCocycle c') : IsCocycle (c + c') :=
   ⟨h.1.add h'.1, by simp [h.2, h'.2, add_add_add_comm]⟩
 
-theorem sum [ContinuousAdd A] {I : Type} {s : Finset I} {c : I → H → X → A} (h : ∀ i ∈ s, IsCocycle (c i)) :
-    IsCocycle (∑ i ∈ s, c i) := Finset.sum_induction _ _ (fun _ _ => add) zero h
-
 variable (h : IsCocycle c)
 include h
 
 @[simps!] def toWreath : H →* Wreath H X A := .mk' (fun x => ⟨c x, x⟩) fun x y => Wreath.ext (funext (h.2 x y)) rfl
 
-theorem apply_one (ξ : X) : c 1 ξ = 0 := by simpa using h.2 1 1 ξ
-
 theorem apply_inv (x : H) (ξ : X) : c x⁻¹ ξ = -c x (x⁻¹ • ξ) := congrArg (·.left ξ) (map_inv h.toWreath x)
-
-theorem apply_pow (hx : x • ξ = ξ) (n : ℕ) : c (x ^ n) ξ = n • c x ξ :=
-  (congrArg (·.left ξ) (map_pow h.toWreath x n)).trans (Wreath.pow_left (a := h.toWreath x) hx n)
-
-theorem apply_zpow (hx : x • ξ = ξ) (n : ℤ) : c (x ^ n) ξ = n • c x ξ := by
-  have hx' := inv_smul_eq_iff.2 hx.symm
-  obtain ⟨n, rfl | rfl⟩ := n.eq_nat_or_neg
-  · simp [h.apply_pow hx]
-  · rw [zpow_neg, zpow_natCast, ← inv_pow, h.apply_pow hx', h.apply_inv, hx']
-    simp
 
 theorem apply_conj (hx : x • ξ = ξ) (γ : H) : c (γ * x * γ⁻¹) (γ • ξ) = c x ξ := by simp [h.2, h.apply_inv, hx]
 

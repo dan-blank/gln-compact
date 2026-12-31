@@ -1,4 +1,3 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.KummerClasses.IntermediateStatements
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.KummerClasses.UnitEmbeddingProducts.NormalClosure
 
 namespace AbsoluteGrothendieck.DegreeOnePrimeRigidity.UnitEmbeddingProducts

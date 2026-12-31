@@ -52,8 +52,6 @@ def IsEv {X : Ctx p} {M : Mod X} (z : Pt M) {Ω : Type} [Field Ω] [Algebra ℂ_
     (𝒴 : ContinuousPadicComplexHoms p M.V →ₗ[ℂ_[p]] Ω) : Prop :=
   (∀ φ : ContinuousPadicComplexHoms p M.V, (φ : M.V → ℂ_[p]) ∈ HomsOfWeight₂ p X.ρ M.V 0 → 𝒴 φ = 0) ∧
     ∀ (j : Fin (M.d + 1)) (φ : ContinuousPadicComplexHoms p M.V), (∀ v : M.V, (φ : M.V → ℂ_[p]) v = form (z.c j) (M.ab v)) → 𝒴 φ = y j
-def PlaceStabilisersTrivial₂ {X : Ctx p} {A : Arith X.toBase} (T : Pre0 A) : Prop :=
-  ∀ (O : Place (Qb p) T.KK) (e : T.E), (e : ArithSemidirectProduct A).right = 1 → (∀ z, z ∈ O.1 ↔ T.act e z ∈ O.1) → e = 1
 def Free {X : Ctx p} {A : Arith X.toBase} (Φ : Fam A) (y : ∀ l, Φ.J l → Φ.C 0) : Prop :=
   ∀ v ∈ Φ.V 0, (∀ l, Φ.nF l v (y l) = y l) → v = 1
 def PP {X : Ctx p} {A : Arith X.toBase} (Φ : Fam A) (a : Φ.J 0) (T : Pre0 A) (f : ∀ l, Φ.J l → T.KK)
@@ -100,39 +98,8 @@ def LevelMatricesCocycle : Prop := ∀ (X : Ctx p) (A : Arith X.toBase) (S : Sc 
     Function.Injective (S.ι0 l) ∧ (∀ c, ‖S.φ0 l c‖ = ‖c‖) ∧ (∀ c, S.φ0 l ((S.z 0).G.io c) = (S.z l).G.io c) ∧
     ∀ j, S.φ0 l ((S.z 0).G.θ j) = (S.z l).G.θ (S.ι0 l j)
 
-def StableStepChainsExist : Prop := ∀ (X : Ctx p) (A : Arith X.toBase) (M : Mod X) (z : Pt M), M.IsFull → z.Level → z.Alg A →
-    (∀ V : Subgroup X.F, IsOpen (V : Set X.F) → V ≤ M.V → AnyGenusAbelChow.N3 X V) → ∀ κ : Kap X, ∃ S : Sc A, S.Big κ ∧
-      (⟨S.M 0, S.z 0⟩ : Σ M : Mod X, Pt M) = ⟨M, z⟩
 def ApproximantFamilyExists : Prop := ∀ (X : Ctx p) (A : Arith X.toBase), (∀ S : Sc A, ∃ Φ : Fam A, Φ.toAp.toSc = S) ∧
     ∀ (Φ : Fam A) (W : Subgroup X.F), IsOpen (W : Set X.F) → ∃ l, Φ.V l ≤ W
-
-def PairsPermuteClasses : Prop := ∀ (X : Ctx p) (A : Arith X.toBase) (Φ : Fam A) (i : ℕ), ∀ v ∈ Φ.V i,
-    ∀ δ : ℕ → (Φ.z i).G.De, ∃ T, Φ.IsPair i v δ T
-
-open Classical in
-def AncestorLimitsBaseLevel : Prop := ∀ (X : Ctx p) (A : Arith X.toBase) (Φ : Fam A),
-    (∀ (l : ℕ) (x : Φ.I l),
-      (∀ a b, Tendsto (fun t => Φ.Y l x t (Φ.ι0 l a) b) NonprincipalUltrafilter (𝓝 (Φ.φ0 l (Φ.LevelZeroEtaCoordinate (Φ.ancestorZero l x) a b)))) ∧
-      (∃ C : ℝ, ∀ᶠ t in NonprincipalUltrafilter, ∀ j b, ‖Φ.Y l x t j b‖ ≤ C) ∧
-      (∀ a y, Φ.PointTendsTo₃ l x y → y (Φ.ι0 l a) = 1 → Φ.LevelZeroEtaCoordinate (Φ.ancestorZero l x) a a ≠ 0 ∧
-        (∀ j b, Tendsto (fun t => Φ.Y l x t j b) NonprincipalUltrafilter (𝓝 (Φ.φ0 l (Φ.LevelZeroEtaCoordinate (Φ.ancestorZero l x) a b * y j)))) ∧
-        (∀ y', Φ.PointTendsTo₃ l x y' → y' (Φ.ι0 l a) = 1 → y' = y) ∧ Φ.PointTendsTo₃ 0 (Φ.ancestorZero l x) fun j => y (Φ.ι0 l j)) ∧
-      0 < Φ.m l x ∧ (∀ᶠ t in NonprincipalUltrafilter, (Φ.zt t l).Cl (Φ.rep l x t)) ∧
-      ∀ b : (Φ.M l).B,
-        ∑ x' ∈ Finset.univ.filter (fun x' => Φ.par l x' = x ∧ Φ.CongruentAtLevel l (Φ.clu l x') b), Φ.m (l + 1) x' = Φ.m l x) ∧
-    (∀ l, ∑ x, Φ.m l x + 1 = (Φ.M l).R) ∧
-    (∀ (l : ℕ) (x' : Φ.I (l + 1)),
-      (∀ j b, Tendsto (fun t => Φ.Y (l + 1) x' t ((Φ.s l).ι j) b - (Φ.s l).φ (Φ.Y l (Φ.par l x') t j b)) NonprincipalUltrafilter (𝓝 0)) ∧
-      (∀ y', Φ.PointTendsTo₃ (l + 1) x' y' → Φ.PointTendsTo₃ l (Φ.par l x') fun j => y' ((Φ.s l).ι j)) ∧
-      ∀ a y (𝒴 : ContinuousPadicComplexHoms p (Φ.V (l + 1)) →ₗ[ℂ_[p]] Φ.C 0), Φ.PointTendsTo₃ (l + 1) x' y → y (Φ.ι0 (l + 1) a) = 1 →
-        IsEv (Φ.z (l + 1)) y 𝒴 → ∀ (i : Fin (Φ.M (l + 1)).h) (φ : ContinuousPadicComplexHoms p (Φ.V (l + 1))),
-        (∀ v : Φ.V (l + 1), (φ : Φ.V (l + 1) → ℂ_[p]) v = GaussFieldAbelConverse.zc p ((Φ.M (l + 1)).ab v i)) → ∀ b,
-          ‖Φ.LevelZeroEtaCoordinate (Φ.ancestorZero (l + 1) x') a b * 𝒴 φ‖ ≤ (p : ℝ) ^ ((Φ.k l : ℝ) + cH (Φ.M l))) ∧
-    Function.Injective Φ.x0 ∧ (Φ.z 0).Reps (Finset.univ.image Φ.x0) ∧
-    (∀ t, Φ.zt t 0 = Φ.z 0) ∧
-    ∀ x : Φ.I 0, Φ.m 0 x = (Φ.z 0).m (Φ.x0 x) ∧ (∀ t j b, Φ.Y 0 x t j b = Φ.LevelZeroEtaCoordinate x j b) ∧
-      (∀ y, y ≠ 0 → (Φ.PointTendsTo₃ 0 x y ↔ (Φ.z 0).BlockHasPointAt (Φ.x0 x) y)) ∧
-      ∀ a, Φ.IsEventuallyVisible₂ 0 x a ↔ (Φ.z 0).IsVisiblePoint₂ fun j => Φ.LevelZeroEtaCoordinate x j a
 
 def LimitPointProperties : Prop := ∀ (X : Ctx p) (A : Arith X.toBase), G0 X → ∀ (Φ : Fam A) (a : Φ.J 0) (l : ℕ),
     (∀ x : Φ.I l, Φ.IsEventuallyVisible₂ l x a → Φ.LevelZeroEtaCoordinate (Φ.ancestorZero l x) a a ≠ 0 → ∃ y ∈ Φ.VisiblePointLimits a l, Φ.PointTendsTo₃ l x y) ∧
@@ -146,14 +113,6 @@ def LimitPointProperties : Prop := ∀ (X : Ctx p) (A : Arith X.toBase), G0 X �
       (∀ j, isAlgebraicOverSubfield (Φ.z 0).G.FF (y j)) ∧
       ∀ y' : Φ.J l → ℂ_[p], IsSpecializationOverAlgClosure p y y' → (∀ j, y' (Φ.ι0 l j) = 0) → y' = 0
 
-open Classical in
-def VisibleClassSumOnChains : Prop := ∀ (X : Ctx p) (A : Arith X.toBase), G0 X → ∀ (Φ : Fam A) (a : Φ.J 0), ∀ y0 ∈ Φ.VisiblePointLimits a 0,
-    ∀ Good : Φ.I 0 → Prop,
-    (∀ y, Φ.Chain a y → y 0 = y0 → ∃ m1, ∀ m, m1 ≤ m → ∀ x : Φ.I m, Φ.PointTendsTo₃ m x (y m) → Good (Φ.ancestorZero m x)) →
-    ∃ (N : ℕ) (w : Φ.I 0 → ℕ), N ≠ 0 ∧ (∀ x, w x ≠ 0 → Φ.PointTendsTo₃ 0 x y0 ∧ Good x) ∧ ∀ j b,
-      (N : Φ.C 0) * ∑ x ∈ Finset.univ.filter (fun x => Φ.PointTendsTo₃ 0 x y0), (Φ.m 0 x : Φ.C 0) * Φ.LevelZeroEtaCoordinate x j b =
-        ∑ x, (w x : Φ.C 0) * Φ.LevelZeroEtaCoordinate x j b
-
 def OrbitCountBound : Prop := ∀ (X : Ctx p) (A : Arith X.toBase), G0 X → ∀ (Φ : Fam A) (a : Φ.J 0),
     (∀ l m, l ≤ m → ∀ (n : ℕ) (f : Fin n → Φ.J m → Φ.C 0), (∀ i, f i ∈ Φ.VisiblePointLimits a m) →
       (∀ i j, ∀ v ∈ Φ.V l, f j = Φ.nF m v (f i) → i = j) → n < (Φ.M l).R) ∧
@@ -161,13 +120,9 @@ def OrbitCountBound : Prop := ∀ (X : Ctx p) (A : Arith X.toBase), G0 X → ∀
       (∀ i j, ∀ v ∈ Φ.V l, (∀ m, f j m = Φ.nF m v (f i m)) → i = j) → n < (Φ.M l).R) ∧
     ∀ y, Φ.Chain a y → Free Φ y → ∀ l, ∃ m1, ∀ m, m1 ≤ m →
       {x' : Φ.I l | ∃ x : Φ.I m, Φ.PointTendsTo₃ m x (y m) ∧ Φ.IsAncestor₃ x l x'}.ncard < (Φ.M 0).R
-def FreenessStatement : Prop := ∀ (X : Ctx p) (A : Arith X.toBase), G0 X → ∃ κ : Kap X, ∀ Φ : Fam A, Φ.Big κ →
-    ∀ a y, Φ.Chain a y → Free Φ y
-
 def TowerProperty : Prop := ∀ (X : Ctx p) (A : Arith X.toBase), G0 X → ∀ (Φ : Fam A) (a : Φ.J 0) (y : ∀ l, Φ.J l → Φ.C 0),
     Φ.Chain a y → Free Φ y → ∃ (T : Pre0 A) (f : ∀ l, Φ.J l → T.KK) (τ : T.KK →+* Φ.C 0),
       Φ.IsClosedTowerGeneratedByMatrixFamily T f ∧ Φ.MapsGeneratorsToChain₃ a T f τ ∧ ∀ l j, τ (f l j) = y l j
-def CuspCondition : Prop := ∀ (X : Ctx p) (A : Arith X.toBase), NoStableNoncuspidalClass p X.ρ X.x → ∀ T : Pre0 A, PlaceStabilisersTrivial₂ T
 def TowerStabiliserGroup : Prop := ∀ (X : Ctx p) (A : Arith X.toBase), G0 X → ∀ (Φ : Fam A) (a : Φ.J 0) (T : Pre0 A)
     (f : ∀ l, Φ.J l → T.KK) (τ : T.KK →+* Φ.C 0), Φ.IsClosedTowerGeneratedByMatrixFamily T f → Φ.MapsGeneratorsToChain₃ a T f τ →
     Free Φ (fun l j => τ (f l j)) ∧ (∃ q, Φ.IsDecompositionLift₂ T τ q) ∧

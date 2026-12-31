@@ -14,7 +14,6 @@ variable {p : ℕ} [hp : Fact p.Prime] {Q I : Type} [Group Q] [TopologicalSpace 
 variable (U l x) in
 def IsDualBasisOfForms : Prop := (∀ i, IsZeroExtendedHom U (l i) ∧ x i ∈ U ∧ ∀ j, l i (x j) = if i = j then 1 else 0) ∧ ∀ m : Q → ℂ_[p], IsZeroExtendedHom U m → ∀ y, m y = ∑ i, zC p (l i y) * m (x i)
 theorem zC_injective : Function.Injective (zC p) := (algebraMap ℚ_[p] ℂ_[p]).injective.comp Subtype.val_injective
-theorem norm_zC (a : ℤ_[p]) : ‖zC p a‖ = ‖a‖ := norm_algebraMap' ℂ_[p] a.1
 theorem isForm_padicComplex_comp {m : Q → ℤ_[p]} (h : IsZeroExtendedHom U m) : IsZeroExtendedHom U (zC p ∘ m) := ⟨SurfaceActionWeightCriterion.continuous_zC.comp h.1, fun y o => by simp [h.2.1 y o], fun y a z b => by simp [h.2.2 y a z b]⟩
 theorem isForm_comp_of_isOpenInvariant {A : Type} [AddGroup A] [TopologicalSpace A] {m : Q → A} (h : IsZeroExtendedHom U m) (c : Continuous k) (e : IsOpenInvariant k U) : IsZeroExtendedHom U (m ∘ k) :=
   ⟨h.1.comp c, fun y o => h.2.1 _ (mt (e.2 y).1 o), fun y a z b => (congrArg m (map_mul k y z)).trans (h.2.2 _ ((e.2 y).2 a) _ ((e.2 z).2 b))⟩
@@ -25,16 +24,8 @@ theorem Ho_of_mem_span {R : Type} [CommRing R] [TopologicalSpace R] [IsTopologic
   | add _ _ _ _ a b => exact ⟨a.1.add b.1, fun y o => by simp [a.2.1 y o, b.2.1 y o], fun y u z v => by simp only [Pi.add_apply, a.2.2 y u z v, b.2.2 y u z v]; ring⟩
   | smul r _ _ a => exact ⟨continuous_const.mul a.1, fun y o => by simp [a.2.1 y o], fun y u z v => by simp only [Pi.smul_apply, smul_eq_mul, a.2.2 y u z v]; ring⟩
 theorem IsDualBasisOfForms.z (b : IsDualBasisOfForms U l x) {m : Q → ℤ_[p]} (h : IsZeroExtendedHom U m) (y) : m y = ∑ i, l i y * m (x i) := zC_injective (by simpa using b.2 _ (isForm_padicComplex_comp h) y)
-theorem IsOpenInvariant.mul (a : IsOpenInvariant k U) (b : IsOpenInvariant s U) : IsOpenInvariant (k * s) U := ⟨a.1, fun y => (a.2 _).trans (b.2 y)⟩
 theorem IsOpenInvariant.inv (a : IsOpenInvariant k U) : IsOpenInvariant k⁻¹ U := ⟨a.1, fun y => by rw [← a.2]; simp⟩
-theorem IsOpenInvariant.pow (a : IsOpenInvariant k U) (n : ℕ) : IsOpenInvariant (k ^ n) U := n.rec ⟨a.1, fun _ => .rfl⟩ fun _ q => pow_succ k _ ▸ q.mul a
 theorem continuous_coe_pow (c : Continuous k) (n : ℕ) : Continuous ⇑(k ^ n) := n.rec continuous_id fun _ q => pow_succ k _ ▸ q.comp c
-theorem IsFrattiniTrivial.pow (h : IsFrattiniTrivial p k) (n : ℕ) : IsFrattiniTrivial p (k ^ n) := ⟨continuous_coe_pow h.1 n, fun f o => n.rec rfl fun _ q => by rw [pow_succ]; exact (congrArg (· ∘ k) q).trans (h.2 f o)⟩
-def mx (l : I → Q → ℤ_[p]) (x : I → Q) (k : MulAut Q) : Matrix I I ℤ_[p] := .of fun i j => l i (k (x j))
-theorem IsDualBasisOfForms.one (b : IsDualBasisOfForms U l x) : mx l x 1 = 1 := Matrix.ext fun i => (b.1 i).2.2
-theorem IsDualBasisOfForms.mul (b : IsDualBasisOfForms U l x) (c : Continuous k) (e : IsOpenInvariant k U) (s) : mx l x (k * s) = mx l x k * mx l x s :=
-  Matrix.ext fun i j => (b.z (isForm_comp_of_isOpenInvariant (b.1 i).1 c e) (s (x j))).trans (Finset.sum_congr rfl fun _ _ => mul_comm _ _)
-theorem IsDualBasisOfForms.pow (b : IsDualBasisOfForms U l x) (c : Continuous k) (e : IsOpenInvariant k U) (n : ℕ) : mx l x (k ^ n) = mx l x k ^ n := n.rec b.one fun n q => by rw [pow_succ', b.mul c e, q, pow_succ']
 theorem exists_surjective_zmod_le_ker_of_isPGroup {G : Type} [Group G] [Finite G] (h : IsPGroup p G) {H : Subgroup G} (n : H ≠ ⊤) : ∃ f : G →* Multiplicative (ZMod p), Function.Surjective f ∧ H ≤ f.ker := by
   obtain ⟨M, c, le⟩ := (eq_top_or_exists_le_coatom H).resolve_left n
   have := h.isNilpotent

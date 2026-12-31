@@ -18,9 +18,6 @@ namespace IsFlat
 variable (h : IsFlat μ)
 include h
 
-theorem map_intCast (n : Fin d → ℤ) : μ (Int.cast ∘ n) = 0 := by
-  simpa [h.map_zero] using h.periodic 0 n
-
 theorem map_neg (x : Fin d → ℚ) : μ (-x) = μ x := by
   have h₁ := h.parallelogram_le 0 x
   have h₂ := h.parallelogram_le 0 (-x)

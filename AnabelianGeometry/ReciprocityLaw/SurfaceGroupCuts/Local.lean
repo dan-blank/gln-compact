@@ -25,12 +25,6 @@ theorem curve_or_graph {g n : ℕ} {a b : Fin g → X.Δ} {c : Fin n → X.Δ} (
     ⟨P.isOpen, P.continuous, P.surjective, hn, hg, type, marked, weights⟩
   exact .inr ⟨k, G, by omega, hG⟩
 
-theorem localCut_of_isClosedSurface (hX : X.IsClosedSurface) (hp : p ≠ 2) (hv : (p : 𝓞 K) ∈ v.asIdeal)
-    (hT : X.HodgeTateAt p) (hW : X.WeightsAt v) (hne : (X.periodic p).Nonempty) :
-    ∃ Γ, X.IsCut Γ ∧ X.periodic p ⊆ Γ.edgeElements :=
-  have ⟨_, hι⟩ := exists_induces hv
-  exists_cut_of_periodic hX.isHyperbolic hp hι hT hW (hasCyclotomicCusps_of_empty hX.cuspGroups) hne
-
 end
 
 variable (cusps : CuspsCyclotomic)

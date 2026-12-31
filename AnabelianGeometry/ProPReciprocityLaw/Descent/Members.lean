@@ -116,9 +116,6 @@ variable (t) in
   map_one' := memberAction_one
   map_mul' α β := memberAction_mul α.2 β.2
 
-theorem isUnit_memberAction (hα : FixesCharacter t α) : IsUnit (memberAction t α) :=
-  (Group.isUnit (⟨α, hα⟩ : characterStabilizer t)).map (memberRepresentation t)
-
 end profinite
 
 section transport
@@ -223,12 +220,6 @@ theorem congr (H : ActsIrreducibly t l Φ) (h : ∀ᶠ σ in l, memberAction t (
     ActsIrreducibly t l Ψ := fun _ hS =>
   eq_top_mono (Submodule.span_mono (Set.image_subset_iff.2 fun σ hσ => ⟨σ, hσ.1, .symm hσ.2⟩))
     (H _ (inter_mem hS h))
-
-theorem transport (H : ActsIrreducibly t l Φ) (e : P ≃ₜ* P') (h : ∀ x, t' (e x) = t x)
-    (hΦ : ∀ σ x, Φ' σ (e x) = e (Φ σ x)) : ActsIrreducibly t' l Φ' := fun S hS => by
-  simp only [← memberEquiv_conj e h (hΦ _)]
-  rw [← Set.image_image (memberEquiv e h).conj, Submodule.span_image_linearEquiv, H S hS]
-  simp
 
 end ActsIrreducibly
 end MainClauses.AnabelianReciprocity.ProP

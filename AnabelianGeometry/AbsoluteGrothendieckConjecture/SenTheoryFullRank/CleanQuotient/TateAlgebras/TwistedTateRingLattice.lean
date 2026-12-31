@@ -92,9 +92,6 @@ abbrev twistedTateData.R := twistedGroupRing D.expTwoCocycle
 def twistedTateData.u (b : D.Λ) : D.R :=
   twistedGroupRing.single D.expTwoCocycle (D.pr b) (tateAlgebrasDef1 (K := K) (D.y (b - D.rep (D.pr b))))
 
-def twistedTateData.der (DΩ : D.TwistedTateAmbientAlgebra →+ D.TwistedTateAmbientAlgebra) (β : D.Λ →+ D.TwistedTateAmbientAlgebra) : D.R →+ D.R :=
-  twistedGroupRing.der D.expTwoCocycle DΩ (fun a => β (D.rep a))
-
 end
 
 end AbsoluteGrothendieck.SenFunctionGaussPoints.U

@@ -6,8 +6,6 @@ open unitInterval
 
 variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
 
-def CurvePathClass (f : I → X) (h : Continuous f) : PathGroupoidUniversalGroup X := discretePathClass (⟨⟨f, h⟩, rfl, rfl⟩ : Path (f 0) (f 1))
-
 theorem discretePathClass_congr {x y x' y' : X} (p : Path x y) (q : Path x' y') (h : ∀ s, p s = q s) :
     discretePathClass p = discretePathClass q := by
   have hx : x = x' := by rw [← p.source, h, q.source]
@@ -34,10 +32,6 @@ theorem discretePathClasses_mul_mem {x y z : X} {g k : PathGroupoidUniversalGrou
   obtain ⟨p, rfl⟩ := h
   obtain ⟨q, rfl⟩ := hk
   exact ⟨p.trans q, ucls_path_trans p q⟩
-
-theorem curvePathClass_mem {f : I → X} (h : Continuous f) {x y : X} (hx : f 0 = x) (hy : f 1 = y) :
-    CurvePathClass f h ∈ DiscretePathClasses x y := by
-  subst hx hy; exact ⟨_, rfl⟩
 
 theorem discretePathClass_eq_one_of_const {x y : X} (p : Path x y) (c : X) (h : ∀ s, p s = c) : discretePathClass p = 1 :=
   (discretePathClass_congr p (Path.refl c) h).trans (discretePathClass_refl_eq_one c)

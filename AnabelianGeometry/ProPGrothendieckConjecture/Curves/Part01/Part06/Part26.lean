@@ -51,8 +51,6 @@ theorem k0_lev {x : T.KK} (hx : x ∈ fx k T.af ⊤) (ht : Transcendental k x) (
 theorem k0_alg {x : T.KK} (hx : x ∈ fx k T.af ⊤) (ht : Transcendental k x) : Algebra.IsAlgebraic k⟮x⟯ T.KK :=
   ⟨fun w => (k0_lev T hx ht ⟨(MulAction.stabilizer _ w).comap T.af, T.lin.2 w⟩).1 w ((tower_mem_fixedField_iff T _ w).2 fun _ o => o)⟩
 
-theorem fixedField_openSubgroup_isFunctionField [T2Space Q] (N : OpenSubgroup Q) : ∃ n, IsFunctionFieldOfGenus k (fx k T.af N) n := ((towerGaloisCorrespondence_holds k Q T).2.1 _ N.isOpen).1
-
 theorem exists_conj_valuationSubring_of_eq_on_fixedField [T2Space Q] (N : OpenSubgroup Q) (R R' : ValuationSubring T.KK) (h : ∀ z ∈ fx k T.af N, z ∈ R ↔ z ∈ R') : ∃ d ∈ N, ∀ z, T.af d z ∈ R' ↔ z ∈ R := by
   have key : ∀ E F : IntermediateField k T.KK, E ≤ F → IsGalois E T.KK → (∀ z ∈ F, z ∈ R ↔ z ∈ R') →
       ∃ γ : T.KK ≃+* T.KK, (∀ z ∈ F, γ z = z) ∧ ∀ z, γ z ∈ R' ↔ z ∈ R := by

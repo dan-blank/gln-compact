@@ -74,10 +74,6 @@ theorem exists_firstKind_deRham (hS : LevelRing.Std Φ Z c) (hF : Φ.Fam l) (hw 
 
 end Frames
 
-theorem deRhamIsAlgebraic : DeRhamIsAlgebraic := fun _ _ _ _ _ _ _ _ hS hF _ hw _ hφ =>
-  Frames.deRham_mem hS hF hw (fun x hx => isAlgebraic_algebraMap
-    (⟨x, IntermediateField.subset_adjoin ℚ _ hx⟩ : IntermediateField.adjoin ℚ _)) hφ
-
 theorem transportsAreFrames {p : ℕ} [Fact p.Prime] (ι : ℂ ≃+* ℂ_[p])
     (berthelotOgus : Comparison.BerthelotOgus p) : TransportsAreFrames ι := by
   intro K₀ n g Φ r z Z τ e w S fibre slow alg hτ hw hV i hi

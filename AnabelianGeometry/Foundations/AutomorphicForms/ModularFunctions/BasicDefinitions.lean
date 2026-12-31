@@ -34,53 +34,16 @@ def IsFiniteIndexInModularGroup {F : Type} [Field F] [NumberField F] (Δ : Subgr
 
 def Tr {F : Type} [Field F] [NumberField F] (ν : 𝓞 F) : ℤ := Algebra.trace ℤ (𝓞 F) ν
 
-def IntegerNormOfAlgebraicInteger {F : Type} [Field F] [NumberField F] (ν : 𝓞 F) : ℤ := Algebra.norm ℤ ν
-
 def Pos {F : Type} [Field F] (ν : 𝓞 F) : Prop := ∀ τ : T F, 0 < τ (ν : F)
 
 def ev {F : Type} [Field F] [NumberField F] (A : 𝓞 F → ℂ) (z : T F → ℂ) : ℂ :=
   ∑' ν : 𝓞 F, A ν * cexp (2 * (Real.pi : ℂ) * I * ∑ τ : T F, ((τ (ν : F) : ℝ) : ℂ) * z τ)
-
-def HasPolynomialTraceGrowth {F : Type} [Field F] [NumberField F] (A : 𝓞 F → ℂ) : Prop :=
-  (∀ ν, A ν ≠ 0 → Pos ν) ∧ ∃ (C : ℝ) (c : ℕ), ∀ ν, ‖A ν‖ ≤ (C * |((Tr ν : ℤ) : ℝ)|) ^ c
 
 def IsQuasimodular₂ {F : Type} [Field F] [NumberField F] (Δ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) F))
     (W : T F → ℤ) (h : (T F → ℂ) → ℂ) (Φ : MvPolynomial (T F) ((T F → ℂ) → ℂ)) : Prop :=
   (∀ m, DifferentiableOn ℂ (Φ.coeff m) (UpperHalfPlaneProduct F)) ∧
     ∀ γ ∈ Δ, ∀ z ∈ UpperHalfPlaneProduct F,
       h (moebiusActionAtEmbeddings γ z) = AutomorphyFactorProduct γ z W * MvPolynomial.eval₂ (Pi.evalRingHom (fun _ : T F → ℂ => ℂ) z) (yy γ z) Φ
-
-def BoundedQuasimodularSeries {F : Type} [Field F] [NumberField F] (Ω : Subfield ℂ) (abv : AbsoluteValue Ω ℝ) (N : ℕ)
-    (W : T F → ℤ) (A : 𝓞 F → Ω) : Prop :=
-  HasPolynomialTraceGrowth (fun ν => (A ν : ℂ)) ∧ (∃ B : ℝ, ∀ ν, abv (A ν) ≤ B) ∧
-    ∃ Φ : MvPolynomial (T F) ((T F → ℂ) → ℂ), IsQuasimodular₂ (Γ F N) W (ev (fun ν => (A ν : ℂ))) Φ
-
-def emb {F : Type} [Field F] (Ω : Subfield ℂ) (hΩ : ∀ (τ : T F) (x : F), ((τ x : ℝ) : ℂ) ∈ Ω)
-    (τ : T F) (ν : 𝓞 F) : Ω :=
-  ⟨((τ (ν : F) : ℝ) : ℂ), hΩ τ (ν : F)⟩
-
-def cv {F : Type} [Field F] {R : Type} [CommRing R] (A B : 𝓞 F → R) (ν : 𝓞 F) : R :=
-  ∑ᶠ (p : 𝓞 F × 𝓞 F) (_ : p.1 + p.2 = ν), A p.1 * B p.2
-
-open scoped Classical in
-def FourierExpansionInjectiveAt {F : Type} [Field F] [NumberField F] (Ω : Subfield ℂ) (abv : AbsoluteValue Ω ℝ)
-    (hΩ : ∀ (τ : T F) (x : F), ((τ x : ℝ) : ℂ) ∈ Ω) (N : ℕ) : Prop :=
-  (∀ A : 𝓞 F → ℂ, HasPolynomialTraceGrowth A → DifferentiableOn ℂ (ev A) (UpperHalfPlaneProduct F) ∧ ((∀ z ∈ UpperHalfPlaneProduct F, ev A z = 0) → A = 0)) ∧
-    ∀ (W W' : T F → ℤ) (A B : 𝓞 F → Ω), BoundedQuasimodularSeries Ω abv N W A → BoundedQuasimodularSeries Ω abv N W' B →
-      BoundedQuasimodularSeries Ω abv N (W + W') (cv A B) ∧
-        (∀ z ∈ UpperHalfPlaneProduct F, ev (fun ν => ((cv A B ν : Ω) : ℂ)) z = ev (fun ν => (A ν : ℂ)) z * ev (fun ν => (B ν : ℂ)) z) ∧
-        ∀ τ : T F, BoundedQuasimodularSeries Ω abv N (W + Pi.single τ 2) (fun ν => emb Ω hΩ τ ν * A ν)
-
-def QuasimodularDimensionBoundAt {F : Type} [Field F] [NumberField F] (Ω : Subfield ℂ) (abv : AbsoluteValue Ω ℝ)
-    (hΩ : ∀ (τ : T F) (x : F), ((τ x : ℝ) : ℂ) ∈ Ω) (N : ℕ) : Prop :=
-  ∃ C : ℝ, ∀ w : ℕ, 1 ≤ w → ∀ (n : ℕ) (A : Fin n → 𝓞 F → Ω),
-    (∀ i, BoundedQuasimodularSeries Ω abv N (fun _ => (w : ℤ)) (A i)) → LinearIndependent Ω A →
-      (n : ℝ) ≤ C * (w : ℝ) ^ (2 * Module.finrank ℚ F)
-
-def MaximalCoeffSmallTraceAt {F : Type} [Field F] [NumberField F] (Ω : Subfield ℂ) (abv : AbsoluteValue Ω ℝ)
-    (hΩ : ∀ (τ : T F) (x : F), ((τ x : ℝ) : ℂ) ∈ Ω) (N : ℕ) : Prop :=
-  ∃ C : ℝ, ∀ w : ℕ, 1 ≤ w → ∀ A : 𝓞 F → Ω, A ≠ 0 → BoundedQuasimodularSeries Ω abv N (fun _ => (w : ℤ)) A →
-    ∃ ν : 𝓞 F, ((Tr ν : ℤ) : ℝ) ≤ C * (w : ℝ) ^ 4 ∧ ∀ μ, abv (A μ) ≤ abv (A ν)
 
 end
 

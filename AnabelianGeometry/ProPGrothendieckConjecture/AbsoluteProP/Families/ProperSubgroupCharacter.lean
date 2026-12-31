@@ -1,4 +1,6 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteProP.FamilySteps
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteProP.Statement
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteProP.LocalFieldSteps
+import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.Statements.GaussPoint
 
 noncomputable section
 namespace ProPGrothendieck.ForallProSigmaSurfaceQuotients

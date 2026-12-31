@@ -23,11 +23,6 @@ theorem IsNilFamily.mul (hF : IsNilFamily p F) (hG : IsNilFamily p G) : IsNilFam
     ⟨_, fun x y => norm_mul_le_of_le (hF.bounded.choose_spec x y) (hG.bounded.choose_spec x y)⟩,
     (hF.periodic.and hG.periodic).mono fun _ h x => (h.1 x).mul (h.2 x)⟩
 
-theorem IsNilFamily.prod {s : Finset I} {F : I → X → U → ℂ} (h : ∀ i ∈ s, IsNilFamily p (F i)) :
-    IsNilFamily p fun x y => ∏ i ∈ s, F i x y := by
-  simpa only [Finset.prod_fn] using
-    Finset.prod_induction F (IsNilFamily p) (fun _ _ => .mul) (isNilFamily_const (bounded_const 1)) h
-
 theorem IsNilFamily.star (hF : IsNilFamily p F) : IsNilFamily p fun x y => conj (F x y) :=
   ⟨fun x => ⟨_, (hF.nil x).choose_spec.star⟩, by simpa using hF.bounded,
     hF.periodic.mono fun _ h x => (h x).comp _⟩
@@ -101,11 +96,6 @@ theorem AreMixtures.add (hF : AreMixtures p F) (hG : AreMixtures p G) :
     convex_hull (Set.range (Sum.elim F G)) (subset_hull _ (Set.mem_range_self (Sum.inl x)))
       (subset_hull _ (Set.mem_range_self (Sum.inr x))) (by norm_num) (by norm_num) (by norm_num)
   simpa [mul_add] using (areMixtures_const (bounded_const 2)).mul this
-
-theorem AreMixtures.sum {s : Finset I} {F : I → X → U → ℂ} (h : ∀ i ∈ s, AreMixtures p (F i)) :
-    AreMixtures p fun x y => ∑ i ∈ s, F i x y := by
-  simpa only [Finset.sum_fn] using
-    Finset.sum_induction F (AreMixtures p) (fun _ _ => .add) (areMixtures_const (bounded_const 0)) h
 
 theorem AreMixtures.prod {s : Finset I} {F : I → X → U → ℂ} (h : ∀ i ∈ s, AreMixtures p (F i)) :
     AreMixtures p fun x y => ∏ i ∈ s, F i x y := by

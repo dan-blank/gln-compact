@@ -95,11 +95,6 @@ theorem isRegularAtLevel_mono (hφ : HasWeight k φ) (h : IsRegularAtLevel N φ)
   rw [(he.mono hN).apply_map h]
   exact (hf N' M w t X r q ht hq).imp_right Eq.symm
 
-omit [Fact p.Prime] [Rigidity.RiemannExistence] hg hP in
-theorem apply_eq_of_isRegularAtLevel (h : IsRegularAtLevel N φ) {X Y : MarkedCurve g P}
-    {e α} (he : X.Induces Y e α (.refl Qbar)) (hα : ∀ γ, γ⁻¹ * α γ ∈ N) (q : X.Frame) :
-    φ Y (q.map e) = φ X q := h.apply_map he hα q
-
 namespace GenericCurve
 variable {𝒳 : GenericCurve g P} (h𝒳 : 𝒳.HasPrymLevels p) (C : Transfer.Coordinates 𝒳.K (3 * g - 3))
   (hC : ∀ i, C.x i ∈ 𝒳.val.range)

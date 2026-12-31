@@ -63,9 +63,6 @@ theorem sub (h : HasTaylor f P) (h' : HasTaylor f' P') : HasTaylor (fun z => f z
 theorem mul (h : HasTaylor f P) (h' : HasTaylor f' P') : HasTaylor (fun z => f z * f' z) (P * P') :=
   ⟨h.1.mul h'.1, by rw [MumfordTateTateForms.taylorSeries_mul₄ h.1 h'.1, h.2, h'.2]⟩
 
-theorem neg (h : HasTaylor f P) : HasTaylor (fun z => -f z) (-P) := by
-  simpa using (hasTaylor_const 0).sub h
-
 theorem const_mul (h : HasTaylor f P) (c : ℂ) : HasTaylor (fun z => c * f z) (C c * P) :=
   (hasTaylor_const c).mul h
 
@@ -92,14 +89,6 @@ theorem prod (s : Finset J) {f : J → (σ → ℂ) → ℂ} {P : J → MvPowerS
 
 theorem pow (h : HasTaylor f P) (n : ℕ) : HasTaylor (fun z => f z ^ n) (P ^ n) := by
   simpa using prod (Finset.range n) fun _ => h
-
-theorem eval {f : J → (σ → ℂ) → ℂ} {P : J → MvPowerSeries σ ℂ} (h : ∀ j, HasTaylor (f j) (P j))
-    (q : MvPolynomial J ℂ) :
-    HasTaylor (fun z => MvPolynomial.eval (fun j => f j z) q) (MvPolynomial.aeval P q) := by
-  induction q using MvPolynomial.induction_on with
-  | C c => simpa [c_eq_algebraMap] using hasTaylor_const (σ := σ) c
-  | add _ _ a b => simpa using a.add b
-  | mul_X _ j a => simpa using a.mul (h j)
 
 theorem comp (h : HasTaylor f P) {φ : (τ → ℂ) → σ → ℂ} {Ψ : σ → MvPowerSeries τ ℂ}
     (hφ : ∀ i, HasTaylor (fun z => φ z i) (Ψ i)) (h0 : φ 0 = 0) :

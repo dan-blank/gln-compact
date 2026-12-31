@@ -56,9 +56,6 @@ def IsGenus (g : ℤ) : Prop :=
   (∀ D : HDiv K F, FiniteDimensional K (LSp D) ∧ D.deg + 1 - g ≤ (Module.finrank K (LSp D) : ℤ)) ∧
     ∃ D : HDiv K F, D.deg + 1 - g = (Module.finrank K (LSp D) : ℤ)
 
-def GenusGeTwo : Prop :=
-  ∃ D : HDiv K F, FiniteDimensional K (LSp D) ∧ (Module.finrank K (LSp D) : ℤ) + 1 ≤ D.deg
-
 def IsFunField : Prop :=
   (⊤ : IntermediateField K F).FG ∧
     (∃ x : F, Transcendental K x ∧ Algebra.IsAlgebraic (IntermediateField.adjoin K {x}) F) ∧

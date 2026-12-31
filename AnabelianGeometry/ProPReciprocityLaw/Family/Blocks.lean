@@ -98,9 +98,6 @@ theorem classPart_apply : classPart θ c χ a =
 theorem classPart_map (f : R →+* S) : classPart (f ∘ θ) c χ a = f (classPart θ c χ a) := by
   simp [classPart_apply, apply_ite f]
 
-theorem classPart_add : classPart (θ + θ') c χ = classPart θ c χ + classPart θ' c χ := by
-  ext; simp [classPart_apply, mul_add, Finset.sum_add_distrib, ite_add_ite]
-
 theorem classPart_smul (r : R) : classPart (r • θ) c χ = r • classPart θ c χ := by
   ext; simp [classPart_apply, Finset.mul_sum, mul_left_comm]
 
@@ -131,10 +128,6 @@ theorem exists_classPart_eq (h2 : IsUnit (2 : R)) {f : (c χ : Fin g → ZMod 2)
     rw [← one_mul (f c χ a), ← hr, mul_assoc, ← Series.sum_charSign_mul_sum χ (f c · a)]
     exact congrArg _ (Finset.sum_congr rfl fun η _ => by simp only [charSign_comm η])
   · simp [h0 c χ a h]
-
-theorem IsNondegenerate.map (h : IsNondegenerate θ) (f : R →+* S) : IsNondegenerate (f ∘ θ) := fun c χ => by
-  rw [← Ideal.map_top f, ← h c χ, Ideal.map_span, ← Set.range_comp]
-  exact congrArg _ (congrArg _ (funext fun a => classPart_map c χ θ a f))
 
 theorem IsNondegenerate.smul (h : IsNondegenerate θ) {r : R} (hr : IsUnit r) : IsNondegenerate (r • θ) := fun c χ => by
   rw [eq_top_iff, ← h c χ, Ideal.span_le, Set.range_subset_iff, classPart_smul]
@@ -252,12 +245,6 @@ theorem eq_productSum_iff (hn : 2 ∣ n) (h2 : IsUnit (2 : R)) :
     (∀ a b, T (toLevel n a) (toLevel n b) = productSum n u v a b) ↔
       ∀ c χ s t, block T c χ s t = classPart u c χ s * classPart v c χ t :=
   ⟨block_eq_mul hn, fun h a b => (h2.pow g).mul_left_cancel (by simp only [← sum_block, h, sum_classPart_mul])⟩
-
-theorem block_mul (θ θ' : Level g n → R) (a b : Fin g → ℤ) :
-    2 ^ g * block (fun a b => θ a * θ' b) (toLevel 2 (a + b)) χ (toLevel _ (a + b)) (toLevel _ (a - b)) =
-      ∑ ψ, classPart θ (parity (toLevel n a)) (χ + ψ) (toLevel n a) *
-        classPart θ' (parity (toLevel n b)) ψ (toLevel n b) := by
-  simp only [block_toLevel, classPart_apply, ite_true, add_comm χ, charSign_add_left, mul_assoc, Series.parseval]
 
 theorem classPart_mul_mem_span (hn : 4 ∣ n) (θ θ' : Level g n → R) (c' χ' a b) :
     classPart θ c χ a * classPart θ' c' χ' b ∈
@@ -445,12 +432,6 @@ theorem Series.isHadamardPair_iff_exists (h2 : IsUnit (2 : R)) (h : IsNondegener
   refine ⟨v, fun c χ s t => ?_⟩
   rw [hv, ← one_mul (block T c χ s t), ← hw c χ, Finset.sum_mul, Finset.sum_mul]
   exact Finset.sum_congr rfl fun t' _ => h.cancel c χ fun s' => by linear_combination w c χ t' * H c χ s t s' t'
-
-theorem isOnQuadrics_iff (h2 : IsUnit (2 : R)) (h : IsNondegenerate u)
-    (hu : ∀ a b, θ (toLevel 16 a) * θ (toLevel 16 b) = productSum 16 u u a b) (X : Level g 16 → R) :
-    IsOnQuadrics θ X ↔ ∃ X', ∀ a b, X (toLevel 16 a) * X (toLevel 16 b) = productSum 16 X' u a b := by
-  simp only [IsOnQuadrics, riemannSum_eq_pairSum]
-  exact Series.isHadamardPair_iff_exists h2 h hu _ fun _ _ => mul_comm _ _
 
 theorem isTangent_iff (h2 : IsUnit (2 : R)) (h : IsNondegenerate u)
     (hu : ∀ a b, θ (toLevel 16 a) * θ (toLevel 16 b) = productSum 16 u u a b) (v : Level g 16 → R) :

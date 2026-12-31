@@ -16,10 +16,6 @@ def AlgebraicClosurePlace : Type := {u : ValuationSubring (HE.Cl ℚ) // u ≠ �
 
 def AlgebraicClosurePlace.Fn (v : AlgebraicClosurePlace) : Prop := v.isLeft = true
 
-def AlgebraicClosurePlace.T2 : AlgebraicClosurePlace → Prop
-  | .inl u => u.1.valuation (2 : HE.Cl ℚ) < 1
-  | .inr _ => True
-
 def SO (W : Subgroup (HE.GK ℚ)) : AlgebraicClosurePlace → AlgebraicClosurePlace → Prop
   | .inl u, .inl u' => ∃ g ∈ W, HE.act g u.1 = u'.1
   | .inr c, .inr c' => ∃ g ∈ W, g * c.1 * g⁻¹ = c'.1
@@ -45,55 +41,14 @@ def IsLocallyConstantTwoCocycle (H : Type) [Group H] [TopologicalSpace H] (κ : 
 def IsLocallyConstantCoboundary₂ (H : Type) [Group H] [TopologicalSpace H] (κ : H → H → Z2) : Prop :=
   ∃ f : H → Z2, IsLocallyConstant f ∧ κ = dd f
 
-def iv (W : Subgroup (HE.GK ℚ)) (v : AlgebraicClosurePlace) (κ : D W v → D W v → Z2) : Z2 :=
-  if IsLocallyConstantCoboundary₂ (D W v) κ then 0 else 1
-
 def ModTwoCharacters (H : Type) [Group H] [TopologicalSpace H] : Submodule Z2 (H → Z2) :=
   Submodule.span Z2 {f | IsLocallyConstant f ∧ ∀ g h, f (g * h) = f g + f h}
-
-def rs (W : Subgroup (HE.GK ℚ)) (v : AlgebraicClosurePlace) (κ : W → W → Z2) : D W v → D W v → Z2 := fun g h => κ g h
-
-def rs1 (W : Subgroup (HE.GK ℚ)) (v : AlgebraicClosurePlace) (f : W → Z2) : D W v → Z2 := fun g => f g
-
-def IsOrbitRepresentativeSet (W : Subgroup (HE.GK ℚ)) (S : Finset AlgebraicClosurePlace) : Prop :=
-  (∀ v ∈ S, ∀ v' ∈ S, SO W v v' → v = v') ∧ ∀ v : AlgebraicClosurePlace, v.T2 → ∃ v' ∈ S, SO W v' v
 
 def OffOrbits (W : Subgroup (HE.GK ℚ)) (S : Finset AlgebraicClosurePlace) (v : AlgebraicClosurePlace) : Prop := ∀ v' ∈ S, ¬ SO W v' v
 
 def UnramifiedOffOrbitsKernel (W : Subgroup (HE.GK ℚ)) (S : Finset AlgebraicClosurePlace) : Subgroup W :=
   ⨅ (U : Subgroup W) (_ : U.Normal ∧ IsOpen (U : Set W) ∧ (∃ m : ℕ, U.index = 2 ^ m) ∧
     ∀ v, OffOrbits W S v → v.Fn → ∀ g ∈ InertiaSet₂ W v, (g : W) ∈ U), U
-
-def FactorsThroughUnramifiedOff (W : Subgroup (HE.GK ℚ)) (S : Finset AlgebraicClosurePlace) (f : W → Z2) : Prop :=
-  ∀ g n, n ∈ UnramifiedOffOrbitsKernel W S → f (g * n) = f g
-
-def H1 (W : Subgroup (HE.GK ℚ)) (S : Finset AlgebraicClosurePlace) : Submodule Z2 (W → Z2) :=
-  Submodule.span Z2 {f | f ∈ ModTwoCharacters W ∧ FactorsThroughUnramifiedOff W S f}
-
-def ValuationStabilizer (u : ValuationSubring (HE.Cl ℚ)) : Subgroup (HE.GK ℚ) :=
-  Subgroup.closure {g | HE.act g u = u}
-
-def N3 : Prop := ∀ W : Subgroup (HE.GK ℚ), TwoAdicTraceWeights.IsOpenContainingConjugations W →
-  (∀ v (κ κ' : D W v → D W v → Z2), IsLocallyConstantTwoCocycle (D W v) κ → IsLocallyConstantTwoCocycle (D W v) κ' →
-    iv W v (κ + κ') = iv W v κ + iv W v κ') ∧
-  (∀ v, ((∀ α ∈ ModTwoCharacters (D W v), (∀ β ∈ ModTwoCharacters (D W v), iv W v (cup α β) = 0) → α = 0) ∧
-        (∀ β ∈ ModTwoCharacters (D W v), (∀ α ∈ ModTwoCharacters (D W v), iv W v (cup α β) = 0) → β = 0)) ∧
-      Module.finrank Z2 (ModTwoCharacters (D W v)) =
-        (match v with
-          | .inr _ => 1
-          | .inl u => if u.1.valuation (2 : HE.Cl ℚ) = 1 then 2
-              else 2 + ((D W v).map W.subtype).relIndex (ValuationStabilizer u.1)) ∧
-      (v.Fn → Module.finrank Z2
-        (Submodule.span Z2 {α | α ∈ ModTwoCharacters (D W v) ∧ ∀ g ∈ InertiaSet₂ W v, α g = 0}) = 1) ∧
-      ∀ κ, v.Fn → IsLocallyConstantTwoCocycle (D W v) κ →
-        (∀ g g' h h', g⁻¹ * g' ∈ InertiaSet₂ W v → h⁻¹ * h' ∈ InertiaSet₂ W v → κ g h = κ g' h') → iv W v κ = 0) ∧
-  (∀ κ S, IsLocallyConstantTwoCocycle W κ → IsOrbitRepresentativeSet W S → (∀ v, OffOrbits W S v → iv W v (rs W v κ) = 0) →
-    ∑ v ∈ S, iv W v (rs W v κ) = 0) ∧
-  (∀ κ, IsLocallyConstantTwoCocycle W κ → (∀ v, iv W v (rs W v κ) = 0) → IsLocallyConstantCoboundary₂ W κ) ∧
-  ∀ S, IsOrbitRepresentativeSet W S → Finite (H1 W S) ∧
-    ∀ α : (v : S) → (D W v.1 → Z2), (∀ v, α v ∈ ModTwoCharacters (D W v.1)) →
-      ((∀ χ ∈ H1 W S, ∑ v : S, iv W v.1 (cup (α v) (rs1 W v.1 χ)) = 0) ↔
-        ∃ χ ∈ H1 W S, ∀ v : S, α v = rs1 W v.1 χ)
 
 end CharactersAndValuations
 end G
@@ -117,20 +72,6 @@ def pu (W : Subgroup (HE.GK ℚ)) [NumberField (Fx W)] (u : ValuationSubring (HE
 def IsFrobeniusAtValuationSubring (W : Subgroup (HE.GK ℚ)) [NumberField (Fx W)] (g : HE.GK ℚ) (u : ValuationSubring (HE.Cl ℚ)) :
     Prop :=
   u ≠ ⊤ ∧ (∀ a, g a ∈ u ↔ a ∈ u) ∧ ∀ a ∈ u, u.valuation (g a - a ^ Ideal.absNorm (pu W u)) < 1
-
-def cyc (g : HE.GK ℚ) : ℤ_[2] := (cyclotomicCharacter (HE.Cl ℚ) 2 g.toRingEquiv : ℤ_[2])
-
-def AreOddMaximalIdeals (W : Subgroup (HE.GK ℚ)) [NumberField (Fx W)] (St : Finset (Ideal (𝓞 (Fx W)))) : Prop :=
-  ∀ 𝔮 ∈ St, 𝔮.IsMaximal ∧ (2 : 𝓞 (Fx W)) ∉ 𝔮
-
-def Lc (W : Subgroup (HE.GK ℚ)) [NumberField (Fx W)] {R : Type} [CommRing R] (κ : ℤ_[2] →+* R)
-    (St : Finset (Ideal (𝓞 (Fx W)))) (r : W →* GL (Fin 2) R) : Prop :=
-  (∀ g : W, (r g : Matrix (Fin 2) (Fin 2) R).det = κ (cyc g.1)) ∧
-    ∀ u, TwoAdicTowerPoints.IsOddPlace u → (pu W u ∉ St → ∀ i : W, HE.InertAt i.1 u → r i = 1) ∧
-      (pu W u ∈ St → ∃ h : GL (Fin 2) R, ∀ g : W, HE.act g.1 u = u → ∃ b : R,
-        (r g : Matrix (Fin 2) (Fin 2) R) =
-          (h : Matrix (Fin 2) (Fin 2) R) * !![1, 0; b, κ (cyc g.1)] *
-            ((h⁻¹ : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R))
 
 def IsMultiplicativeSystem (W : Subgroup (HE.GK ℚ)) [NumberField (Fx W)] (N : ℕ) (x : Ideal (𝓞 (Fx W)) → Qb) : Prop :=
   x ⊤ = 1 ∧ (∀ 𝔫, ¬ IsCoprime 𝔫 (Ideal.span {(N : 𝓞 (Fx W))}) → x 𝔫 = 0) ∧

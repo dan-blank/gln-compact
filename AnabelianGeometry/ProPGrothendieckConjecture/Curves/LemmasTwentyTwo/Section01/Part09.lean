@@ -42,11 +42,4 @@ theorem abs_prime_lt_norm_rootOfUnity_sub_one {k : ℕ} (k2 : 2 ≤ k) : v p < �
   refine lt_of_le_of_lt ?_ ((strictMono_nat_of_lt_succ (norm_rootOfUnity_sub_one_lt_succ na cv z)) (show 1 < k from k2))
   rw [← map_natCast (algebraMap (Qb p) T.KK), cv, C.norm_prime_eq_norm_primitiveRoot_sub_one_pow (pow_one p ▸ (z 1).1)]
   exact pow_le_of_le_one x1.1.le x1.2.le (Nat.sub_ne_zero_of_lt hp.1.one_lt)
-theorem e2_sl {O : OpenSubgroup Y.Q} {s : T.KK} (sm : IsSmoothWithCoordinate v D (fx (Qb p) T.af O) s) {F : O.toSubgroup →* Multiplicative ℤ_[p]} (c : Continuous F) (j : ℕ) (h : ∀ d, (p : ℤ_[p]) ^ j ∣ (F d).toAdd) {ρ : ℝ} (r : v (p ^ j * D s) < ρ) :
-    IsLeadApproximation T v D ζ F 0 ρ := by
-  obtain ⟨R, cR, rfl⟩ := g2_div c j h
-  have p0 := pow_pos (W.abv_prime_eq_inv_pos_lt_one cv).2.1 j
-  have := (W.lead_pow_prime_pow_iff (ξ := 0) (ρ := ρ / v p ^ j) cv z j).2 (W.w_ex na cv z sm cR (.of_forall fun n => (U.exists_km_of_continuous_openSubgroup (T := T) z O R cR n).imp fun y k => ⟨k, by
-    rw [sub_zero, lt_div_iff₀' p0, ← v.map_pow]; exact (mul_le_mul_of_nonneg_left (W.logDeriv_kummerRoot_mem_and_abv_le z sm k).2 (v.nonneg _)).trans_lt (by rwa [← v.map_mul])⟩))
-  rwa [mul_zero, mul_div_cancel₀ _ p0.ne'] at this
 end ProPGrothendieck.CurveTowers.V

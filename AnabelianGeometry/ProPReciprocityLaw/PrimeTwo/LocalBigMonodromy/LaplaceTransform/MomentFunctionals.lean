@@ -21,8 +21,6 @@ theorem moment_zero_eq_constantCoeff (f : K⟦X⟧) : moment 0 f = constantCoeff
 theorem moment_add (n : ℕ) (f g : K⟦X⟧) : moment n (f + g) = moment n f + moment n g := by
   simp [moment, mul_add]
 
-theorem moment_neg (n : ℕ) (f : K⟦X⟧) : moment n (-f) = -moment n f := by simp [moment]
-
 theorem moment_sub (n : ℕ) (f g : K⟦X⟧) : moment n (f - g) = moment n f - moment n g := by
   simp [moment, mul_sub]
 
@@ -81,9 +79,6 @@ theorem MomentBound.zero (h : MomentBound ε B f) : MomentBound ε B (0 : K⟦X�
 theorem MomentBound.mono (h : MomentBound ε B f) (h0 : 0 ≤ ε) (hε : ε ≤ ε') (hB : B ≤ B') :
     MomentBound ε' B' f := fun n =>
   (h n).trans (mul_le_mul hB (pow_le_pow_left₀ h0 hε n) (by positivity) (h.nonneg.trans hB))
-
-theorem MomentBound.neg (h : MomentBound ε B f) : MomentBound ε B (-f) := fun n => by
-  simpa [moment_neg] using h n
 
 theorem MomentBound.smul (h : MomentBound ε B f) (c : K) : MomentBound ε (‖c‖ * B) (c • f) :=
   fun n => by
@@ -171,9 +166,6 @@ theorem isUnit_expSeries (a : K) : IsUnit (expSeries a) :=
   isUnit_iff_constantCoeff.2 (by simp)
 
 theorem expSeries_ne_zero_series (a : K) : expSeries a ≠ 0 := (isUnit_expSeries a).ne_zero
-
-theorem injective_expSeries : Function.Injective (expSeries (K := K)) := fun a b h => by
-  simpa using congrArg (moment 1) h
 
 theorem continuous_expSeries : Continuous (expSeries (K := K)) :=
   continuous_iff_continuousAt.2 fun a => tendsto_iff_moment.2 fun n => by

@@ -144,18 +144,6 @@ theorem map (σ : F ≃+* F) {v' : AbsoluteValue Qbar ℝ} (hv : ∀ a, v' (cons
   obtain ⟨s, hs, a, ha, rfl, h⟩ := h z
   exact ⟨σ s, ⟨s, hs, rfl⟩, σ a, by simpa, map_mul .., by rwa [z.value_map_apply, hv]⟩
 
-theorem of_forall_lt (ht : t.Finite) (h : ∀ c' > c, Dominated v t c' f) : Dominated v t c f := by
-  rcases eq_or_ne f 0 with rfl | hf
-  · exact zero (h _ (lt_add_one c)).nonempty (le_of_forall_gt_imp_ge_of_dense fun c' hc => (h c' hc).nonneg)
-  intro z
-  obtain ⟨s, hs, H⟩ := ht.frequently_exists.1
-    (eventually_nhdsWithin_of_forall (a := c) (s := Set.Ioi c) fun c' hc => h c' hc z).frequently
-  obtain ⟨_, a, ha, rfl, -⟩ := H.exists
-  refine ⟨s, hs, a, ha, rfl, le_of_forall_gt fun c' hc => ?_⟩
-  obtain ⟨r, ⟨b, -, e, hb⟩, hr⟩ := (H.and_eventually (nhdsWithin_le_nhds (gt_mem_nhds hc))).exists
-  rw [mul_right_cancel₀ (right_ne_zero_of_mul hf) e]
-  exact hb.trans_lt hr
-
 end Dominated
 
 theorem dominated_pow_iff (ht : IsLinearSystem K t) {n : ℕ} : Dominated v (t ^ n) c f ↔
@@ -252,57 +240,6 @@ theorem dominated_of_equation (ht : IsLinearSystem K t) (hc : 0 ≤ c) {n : ℕ}
       rw [z.value_mul (hb i (Finset.mem_range.1 hi)).1 (pow_mem hf i), z.value_pow]
   exact ⟨(dominated_iff ht).2 fun z s hs h₁ => (key z s hs h₁).imp_right (·.1),
     fun hv => (dominated_iff ht).2 fun z s hs h₁ => (key z s hs h₁).imp_right (·.2 hv)⟩
-
-open Polynomial in
-theorem Dominated.coeff_prod (hv : IsNonarchimedean v) (ht : t.Nonempty) (hc : 0 ≤ c) (m : Multiset F)
-    (h : ∀ g ∈ m, Dominated v t c g) (i : ℕ) :
-    Dominated v (t ^ (m.card - i)) (c ^ (m.card - i)) ((m.map (X - C ·)).prod.coeff i) := by
-  have h₀ (n : ℕ) : Dominated v (t ^ n) (c ^ n) (0 : F) := .zero ht.pow (pow_nonneg hc n)
-  induction m using Multiset.induction generalizing i with
-  | empty =>
-    rcases i with _ | i
-    · simpa using (Dominated.zero (v := v) ht hc).pow 0
-    · simpa [coeff_one] using h₀ 0
-  | cons g m ih =>
-    rw [Multiset.forall_mem_cons] at h
-    rw [Multiset.map_cons, Multiset.prod_cons, Multiset.card_cons, sub_mul, coeff_sub, coeff_C_mul,
-      sub_eq_add_neg]
-    refine .add_of_isNonarchimedean ?_ hv (.neg ?_)
-    · rcases i with _ | i
-      · simpa using h₀ (m.card + 1)
-      · simpa using ih h.2 i
-    · rcases le_or_gt i m.card with hi | hi
-      · simpa only [Nat.succ_sub hi, pow_succ'] using h.1.mul (ih h.2 i)
-      · rw [coeff_eq_zero_of_natDegree_lt (by rwa [natDegree_multiset_prod_X_sub_C_eq_card]), mul_zero]
-        exact h₀ _
-
-private theorem dominated_root_iff {k : Type} [Field k] [Algebra Qbar k] [Algebra k F] [IsScalarTower Qbar k F]
-    {P : Polynomial k} [Fact (Irreducible P)] (u : Set k) (h : Polynomial.aeval f P = 0) :
-    Dominated v (algebraMap k F '' u) c f ↔ Dominated v (AdjoinRoot.of P '' u) c (AdjoinRoot.root P) := by
-  replace h : P.eval₂ (IsScalarTower.toAlgHom Qbar k F) f = 0 := h
-  rw [← dominated_comap_iff (AdjoinRoot.liftAlgHom P (IsScalarTower.toAlgHom Qbar k F) f h), Set.image_image]
-  simp
-
-theorem Dominated.coeff_minpoly (h : Dominated v t c f) (hv : IsNonarchimedean v) (ht : IsLinearSystem K t)
-    (i : ℕ) : Dominated v (t ^ ((minpoly K f).natDegree - i)) (c ^ ((minpoly K f).natDegree - i))
-      ((minpoly K f).coeff i : F) := by
-  by_cases hf : IsIntegral K f
-  swap
-  · simpa [minpoly.eq_zero hf] using Dominated.zero (v := v) (Set.one_nonempty (α := F)) zero_le_one
-  have := Fact.mk (minpoly.irreducible hf)
-  obtain ⟨u, rfl⟩ : ∃ u : Set K, algebraMap K F '' u = t :=
-    ⟨_, Set.image_preimage_eq_of_subset fun s hs => ⟨⟨s, ht.subset hs⟩, rfl⟩⟩
-  let j := IsScalarTower.toAlgHom Qbar F (AlgebraicClosure F)
-  have hm := (minpoly.monic hf).map (algebraMap K (AlgebraicClosure F))
-  have hs := IsAlgClosed.splits ((minpoly K f).map (algebraMap K (AlgebraicClosure F)))
-  have H := Dominated.coeff_prod hv (h.nonempty.image j) h.nonneg
-    ((minpoly K f).aroots (AlgebraicClosure F)) (fun g hg => by
-      rw [Set.image_image]
-      exact (dominated_root_iff u (Polynomial.mem_aroots.1 hg).2).2
-        ((dominated_root_iff u (minpoly.aeval K f)).1 h)) i
-  rw [Polynomial.aroots_def, ← hs.eq_prod_roots_of_monic hm, ← hs.natDegree_eq_card_roots,
-    Polynomial.natDegree_map, Polynomial.coeff_map, ← Set.image_pow] at H
-  exact (dominated_comap_iff j).1 H
 
 private def IsStandard (v : AbsoluteValue Qbar ℝ) : Prop := IsNonarchimedean v ∨ ∀ m : ℕ, v m = m
 

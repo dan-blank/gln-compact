@@ -22,11 +22,6 @@ theorem exists_submodule (h : HasDeterminant W F Q) :
   obtain ⟨_, b, _, -, hW, -⟩ := h
   exact ⟨_, .span_of_finite k (finite_range b), hW⟩
 
-theorem finiteDimensional {U : Submodule k V} (h : HasDeterminant (U : Set V) F Q) :
-    FiniteDimensional k U := by
-  obtain ⟨U', hU', e⟩ := h.exists_submodule
-  rwa [SetLike.coe_injective e]
-
 theorem congr (h : HasDeterminant W F Q) (hG : EqOn F G W) : HasDeterminant W G Q := by
   obtain ⟨N, b, M, hb, rfl, hM, hQ⟩ := h
   exact ⟨N, b, M, hb, rfl, fun j => (hG (Submodule.subset_span ⟨j, rfl⟩)).symm.trans (hM j), hQ⟩
@@ -147,15 +142,6 @@ theorem charpolyRev_transpose [Fintype ι] [DecidableEq ι] (M : Matrix ι ι k)
 theorem vecMul [Fintype ι] [DecidableEq ι] (M : Matrix ι ι k) :
     HasDeterminant univ (fun x => x ᵥ* M) M.charpolyRev := by
   simpa only [mulVec_transpose, charpolyRev_transpose] using mulVec Mᵀ
-
-theorem dualMap {f : V →ₗ[k] V} (h : HasDeterminant univ f Q) :
-    HasDeterminant univ f.dualMap Q := by
-  have : FiniteDimensional k (⊤ : Submodule k V) := finiteDimensional h
-  have : FiniteDimensional k V := Module.Finite.equiv Submodule.topEquiv
-  let c := Module.finBasis k V
-  rw [univ_iff] at h ⊢
-  rw [← LinearMap.charpoly_toMatrix _ c.dualBasis, LinearMap.dualMap_def,
-    LinearMap.toMatrix_transpose, charpoly_transpose, LinearMap.charpoly_toMatrix, h]
 
 theorem scalar (c : k) : HasDeterminant univ (fun x : k => c * x) (1 - c • X : k[X]) := by
   refine ⟨1, fun _ => 1, .of fun _ _ => c, by simp, by simp, by simp, ?_⟩

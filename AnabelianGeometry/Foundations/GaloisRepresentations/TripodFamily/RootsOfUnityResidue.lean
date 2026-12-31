@@ -1,7 +1,10 @@
 import AnabelianGeometry.Foundations.Curves.AffineCurves.Defs
 import AnabelianGeometry.Foundations.Curves.GoodReduction.ResidueFieldIsomorphism
 import AnabelianGeometry.Foundations.Curves.CubicCover.GenusOne
-import AnabelianGeometry.Foundations.Statements.Sections.ConstantCurves
+import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroTame.Statement
+import AnabelianGeometry.Foundations.Statements.ProLReconstruction.ProSigmaTower
+import AnabelianGeometry.Foundations.FundamentalGroups.FrobeniusUniqueness.LimitAlongPlaces
+import AnabelianGeometry.Foundations.FundamentalGroups.OpenSubgroupField.Statements
 import AnabelianGeometry.Foundations.FundamentalGroups.LiftingAutomorphisms.Lemmas
 import AnabelianGeometry.Foundations.Assembly.GoodReduction.Lift
 import AnabelianGeometry.Foundations.Curves.GoodReduction.GaussRingExtension

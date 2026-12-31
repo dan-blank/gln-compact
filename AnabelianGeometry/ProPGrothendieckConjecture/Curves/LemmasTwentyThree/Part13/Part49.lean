@@ -2,7 +2,8 @@ import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwentyThree.Par
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part01.Part01.Part12
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part01.Part01.Part24
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part09.Part53
-import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part01.Part01.Part10
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part05.Part18
+import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.GenusOneOnePuncture.LineFamily.InvolutionLevel
 import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.CharacterLifting.Main
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part01.Part01.Part29
 

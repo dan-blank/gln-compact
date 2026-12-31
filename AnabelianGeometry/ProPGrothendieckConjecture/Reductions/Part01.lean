@@ -1,5 +1,5 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.Statements.GaussPoint
-import AnabelianGeometry.ProPGrothendieckConjecture.Reductions.Statements.Part01
+import AnabelianGeometry.ProPGrothendieckConjecture.Reductions.Statement
 import AnabelianGeometry.ProPGrothendieckConjecture.CurvesBelowTowers.QuotientsThroughProP
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.SenTheory.AlmostPurity.InertiaLifting
 

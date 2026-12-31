@@ -201,12 +201,6 @@ variable (ω η) (m n : U × Dual ℚ (Dual ℚ_[p] U)) (F G) (y : U)
 
 @[simp] theorem norm_weyl : ‖weyl ω n F y‖ = ‖F (y + n.1)‖ := by simp [weyl]
 
-theorem weyl_weyl : weyl ω m (weyl ω n F) y =
-    stdChar p ((contract m.2 ω n.1 - contract n.2 ω m.1) / 2) * weyl ω (m + n) F y := by
-  simp only [weyl, ← mul_assoc, ← AddChar.map_add_eq_mul, Prod.fst_add, Prod.snd_add, map_add,
-    LinearMap.add_apply, add_assoc y]
-  congr 2; ring
-
 theorem weyl_sub : weyl ω n (fun y => F y - G y) y = weyl ω n F y - weyl ω n G y := mul_sub _ _ _
 
 theorem weyl_mul : weyl (ω + η) n (fun y => F y * G y) y = weyl ω n F y * weyl η n G y := by

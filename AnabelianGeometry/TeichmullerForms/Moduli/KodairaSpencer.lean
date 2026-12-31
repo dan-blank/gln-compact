@@ -184,10 +184,6 @@ theorem exists_dlog_eq (i) : ∃ δ, ∀ j, M.dlog δ j = if i = j then 1 else 0
   rw [dlog, hδ, M.flow_coordinate]
   split_ifs with h <;> simp [h, M.map_logFactor_ne_zero ((map_ne_zero_iff _ M.injective).2 M.boundary_ne_zero)]
 
-theorem linearIndependent_u : LinearIndependent 𝒳.K M.u := Fintype.linearIndependent_iff.2 fun c h i => by
-  obtain ⟨δ, hδ⟩ := M.exists_dlog_eq i
-  simpa [kodairaSpencer_u, hδ] using congrArg (Moduli.kodairaSpencer δ M.x) h
-
 variable {M} in
 theorem kodairaSpencer_eq_sum {y v : 𝒳.curve.base} {c : Fin (3 * g - 3) → 𝒳.K}
     (h : v * derivative 𝒳.K M.x y ^ 2 = ∑ j, c j • M.u j) (δ) : Moduli.kodairaSpencer δ y v = ∑ j, c j * M.dlog δ j := by
@@ -197,10 +193,6 @@ theorem exists_matrix : ∃ J : Matrix _ _ 𝒳.K, ∀ i, M'.u i * derivative �
   choose J h using fun i => (Submodule.mem_span_range_iff_exists_fun _).1 (M.span_u.ge
     ((mul_derivative_pow_mem_sections M.transcendental_x M'.transcendental_x).2 (M'.span_u.le (Submodule.subset_span ⟨i, rfl⟩))))
   exact ⟨J, fun i => (h i).symm⟩
-
-variable {M M'} in
-theorem dlog_eq_sum {J : Matrix _ _ 𝒳.K} (h : ∀ i, M'.u i * derivative 𝒳.K M.x M'.x ^ 2 = ∑ j, J i j • M.u j)
-    (δ i) : M'.dlog δ i = ∑ j, J i j * M.dlog δ j := (M'.kodairaSpencer_u δ i).symm.trans (kodairaSpencer_eq_sum (h i) δ)
 
 variable (C : Transfer.Coordinates 𝒳.K (3 * g - 3))
 

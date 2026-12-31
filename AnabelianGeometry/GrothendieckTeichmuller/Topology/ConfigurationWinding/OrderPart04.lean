@@ -8,8 +8,6 @@ variable {I : Type}
 
 def ball (v : I → I → ℤ) (t : ℤ) (i : I) : Set I := {j | j = i ∨ t ≤ v i j}
 
-lemma mem_ball {v : I → I → ℤ} {t : ℤ} {i j : I} : j ∈ ball v t i ↔ j = i ∨ t ≤ v i j := Iff.rfl
-
 lemma self_mem (v : I → I → ℤ) (t : ℤ) (i : I) : i ∈ ball v t i := Or.inl rfl
 
 section

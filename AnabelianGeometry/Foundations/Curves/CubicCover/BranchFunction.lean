@@ -1,7 +1,12 @@
 import Mathlib
 import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Main
 import AnabelianGeometry.Foundations.Curves.ProjectiveLinePlaces.FrobeniusOnConstants
-import AnabelianGeometry.Foundations.Families.CurveModels.PositiveGenusReduction
+import AnabelianGeometry.Foundations.Statements.MarkedCurves.AllGenera
+import AnabelianGeometry.Foundations.RepresentationTheory.ElementarySubgroups.Main
+import AnabelianGeometry.Foundations.RepresentationTheory.BrauerInduction.Descent
+import AnabelianGeometry.Foundations.RepresentationTheory.BrauerInduction.Lattice
+import AnabelianGeometry.Foundations.RepresentationTheory.InducedCharacters.Main
+import AnabelianGeometry.Foundations.RepresentationTheory.CliffordTheory.MatrixRepresentation
 import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Defs
 
 noncomputable section

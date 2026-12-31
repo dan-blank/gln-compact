@@ -16,11 +16,6 @@ def IsAbelian : Prop :=
     (s : ∀ i, AbelianCuspForms.Rep K ℓ (n i)), (∀ i, AbelianCuspForms.Constituent (P i).A (P i).φ (d i) (s i)) ∧
     ∀ σ, (matrixOver ρ (PadicAlgCl ℓ) σ).charpoly = ∏ i, (s i σ).val.charpoly
 
-def IsTateCoefficient : Prop :=
-  ∃ (r : ℕ) (A : Fin r → AbelianCuspForms.AbelianVariety K) (T : ∀ i, AbelianCuspForms.Tate ℓ (A i))
-    (B : ∀ i, Matrix (Fin (T i).N) (Fin (T i).N) (PadicAlgCl ℓ)), ∀ σ,
-    (matrixOver ρ (PadicAlgCl ℓ) σ).trace = ∑ i, (B i * ((T i).ρ σ).val.map (algebraMap _ _)).trace
-
 def FromCurves : Prop :=
   ∃ (C : ProPGrothendieck.FW.Fam (AlgebraicClosure K)) (w : ℕ) (b : (Fin w → ℚ_[ℓ]) →+ C.T)
     (B : Matrix (Fin w) (Fin w) (PadicAlgCl ℓ)), ProPGrothendieck.FW.Fam.Bs b ∧

@@ -29,8 +29,6 @@ def ResidueFieldValueGroupDimension : Prop := AV fun X U V j t => (∀ x ∈ V, 
   X.d = Algebra.trdeg X.L (adjoin X.L (U : Set X.Ω)) + j
 def TameInertiaConjugation : Prop := ForAllPrimesAndFieldExtensions fun _ _ F Ω _ _ _ => ∀ (V : ValuationSubring Ω) (d y : Ω ≃ₐ[F] Ω), (∀ c : ℚ, (c : Ω) ∈ V) → PreservesValuationSubring₂ V d → IsInertiaElement₃ V y →
   d * y * d⁻¹ ∈ (zpowers y).topologicalClosure ∧ ((∀ z, IsOfFinOrder z → d z = z) → Commute d y)
-def ValuationPreservingExtension : Prop := ∀ (Ω : Type) [Field Ω] [CharZero Ω] [IsAlgClosed Ω] (E : Subfield Ω) [Algebra.IsAlgebraic E Ω] (V : ValuationSubring Ω) (σ : Ω ≃+* Ω), (∀ x, σ x ∈ E ↔ x ∈ E) → (∀ x ∈ E, σ x ∈ V ↔ x ∈ V) →
-  ∃ τ : Ω ≃+* Ω, PreservesValuationSubring₂ V τ ∧ ∀ x ∈ E, τ x = σ x
 def DecompositionGroupOpenImage : Prop := AV fun X U V _ _ => X.HasOpenImageInClosureGroup U (V.decompositionSubgroup X.F) ∧ X.HasOpenImageInClosureGroup ∅ (V.decompositionSubgroup X.F)
 def ValuationRefinementAndExistence : Prop := (AV fun X U V _ _ => ∀ U' ⊆ U, ∃ (W : _) (j : ℕ) (t : Fin j → X.Ω), W ≤ V ∧ X.IsTranscendenceBasisValuation U' W t) ∧ ∀ (X : Fd) x, Transcendental X.L x → ∃ U V, X.IsTranscendenceBasisValuation U V ![x]
 def ExistsValuationGroupData : Prop := AV fun X _ V j _ => ∀ (l n : ℕ) [Fact l.Prime], X.HasTowerConstantField l n → ∃ (S : _) (y : Fin j → X.G), Fr l (V.decompositionSubgroup X.F) S y ∧ ¬ S ≤ Ge X.F ∧ ∀ a ≠ 0, (∀ i, IterateFixesPowerRoots l (y i) a) ↔ V.valuation a = 1

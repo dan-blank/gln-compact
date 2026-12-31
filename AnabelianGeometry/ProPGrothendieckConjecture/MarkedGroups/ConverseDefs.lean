@@ -1,5 +1,5 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.MarkedGroups.Defs
-import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.CyclotomicSecondHomology
+import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.CompleteFibre
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProfiniteSurfaceGroup.Defs
 
 noncomputable section

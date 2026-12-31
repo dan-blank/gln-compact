@@ -1,4 +1,19 @@
-import AnabelianGeometry.SectionConjecture.Statement.Composition
+import AnabelianGeometry.SectionConjecture.Places.Basic
+import AnabelianGeometry.SectionConjecture.GaussValuation.Extensions
+import AnabelianGeometry.SectionConjecture.GenusInequality.SpecialisationOfPlaces
+import AnabelianGeometry.SectionConjecture.Specialisation.Unramified
+import AnabelianGeometry.SectionConjecture.Specialisation.OneBranchPoint
+import AnabelianGeometry.SectionConjecture.Specialisation.InfiniteExtensions
+import AnabelianGeometry.SectionConjecture.GoodReduction.AlmostAllValuations
+import AnabelianGeometry.SectionConjecture.FundamentalGroups.HopfProperty
+import AnabelianGeometry.SectionConjecture.Completions.DecompositionAndInertia
+import AnabelianGeometry.SectionConjecture.FundamentalGroups.ChangeOfConstants
+import AnabelianGeometry.SectionConjecture.MovingPointSpecialisation.Main
+import AnabelianGeometry.SectionConjecture.CuspInertia.Main
+import AnabelianGeometry.SectionConjecture.ExtensionOfASection.Main
+import AnabelianGeometry.SectionConjecture.FundamentalGroups.LocalPoints
+import AnabelianGeometry.SectionConjecture.FundamentalGroups.SectionFixesOnePlace
+import AnabelianGeometry.SectionConjecture.Hurwitz.Main
 import AnabelianGeometry.SectionConjecture.OpenCurves.HyperbolicCover
 import AnabelianGeometry.SectionConjecture.OpenCurves.Limit
 import AnabelianGeometry.SectionConjecture.OpenCurves.DecompositionGroupSplits
@@ -13,12 +28,5 @@ theorem FunctionField₂.openForm_of_fieldForm (hRR : FunctionField₂.RiemannRo
   have hBa := FunctionField₂.basics hRR
   have hc := FunctionField₂.bigCover hRR (FunctionField₂.hurwitz_of_canon hRR hBa hCa) hBa hRE
   ⟨FunctionField₂.openForm hc (FunctionField₂.limit h), FunctionField₂.birationalForm hc (FunctionField₂.limit h) hBa⟩
-
-theorem openConjecture_of (hRR : FunctionField₂.RiemannRochStatement) (hCa : FunctionField₂.Canon) (hRE : FunctionField₂.RiemannExistenceStatement) (hH : FunctionField₂.MochizukiHomTheorem) (hP : FunctionField₂.P) (hL : FunctionField₂.LocalToGlobalReciprocityLaw) : OpenConjecture :=
-  SchemesToFields.openConjecture_of_openForm (FunctionField₂.openForm_of_fieldForm hRR hCa hRE (FunctionField₂.fieldForm_of hRR hCa hRE hH hP hL)).1 FunctionField₂.split
-
-theorem birationalConjecture_of (hRR : FunctionField₂.RiemannRochStatement) (hCa : FunctionField₂.Canon) (hRE : FunctionField₂.RiemannExistenceStatement) (hH : FunctionField₂.MochizukiHomTheorem) (hP : FunctionField₂.P) (hL : FunctionField₂.LocalToGlobalReciprocityLaw) :
-    BirationalConjecture :=
-  SchemesToFields.birationalConjecture_of_birationalForm (FunctionField₂.openForm_of_fieldForm hRR hCa hRE (FunctionField₂.fieldForm_of hRR hCa hRE hH hP hL)).2 FunctionField₂.split
 
 end SectionsAndComplements

@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Bound.Approximate.Main
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Cut.Main
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Assembly
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Nearby.Main
-import AnabelianGeometry.ProPReciprocityLaw.Bound.Nearby.Specialize
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Rank.Main
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Readings.Main
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Weight.Main

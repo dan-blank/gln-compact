@@ -31,10 +31,6 @@ theorem realForm_nonneg (h : H.PosSemidef) (x : d → ℂ) : 0 ≤ realForm H x 
 
 theorem realForm_pos (h : H.PosDef) (hx : x ≠ 0) : 0 < realForm H x x := h.re_dotProduct_pos hx
 
-theorem posDef_of_realForm (h : H.PosSemidef) (h₀ : ∀ x, realForm H x x = 0 → x = 0) : H.PosDef :=
-  .of_dotProduct_mulVec_pos h.1 fun x hx => (h.dotProduct_mulVec_nonneg x).lt_of_ne' fun e =>
-    hx (h₀ x (congrArg Complex.re e))
-
 variable [DecidableEq d]
 
 theorem realForm_diagonal (μ : d → ℝ) :

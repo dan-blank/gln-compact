@@ -39,9 +39,6 @@ def EmbeddingWithCharacters (io : D.Om → Cl K) (ch : ℕ → ℕ → D.Om → 
 def KummerClassVanishes (m : ℕ) (x : D.Om) : Prop :=
   ∀ g ∈ barPart (K := K) p (D.Km m).fixingSubgroup, InKummerKernel p l D m x g
 
-def P0 (m : ℕ) (t : D.Om) : Prop :=
-  KummerClassVanishes p l D m t ∨ KummerClassVanishes p l D m (t - 1) ∨ KummerClassVanishes p l D m ((t - 1) / t)
-
 end HE
 
 end G

@@ -1,7 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.CurvesGoodReduction.WeilPairing.CompatibleLevels
 import AnabelianGeometry.Foundations.CurvesGoodReduction.TateModule.EndomorphismMatrices
-import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.ArithmeticStage.VariableConclusion
 
 namespace PadicSections
 namespace V

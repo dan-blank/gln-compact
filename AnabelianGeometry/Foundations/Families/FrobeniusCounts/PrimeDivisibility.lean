@@ -45,12 +45,8 @@ structure T3 (k : Type) [Field k] where
   ρ : G →* RingAut T
   ρ' : G →* RingAut T'
 attribute [instance] T3.fT T3.fT' T3.iT T3.iT' T3.gP
-def TorsionPrimeTo (A : Type) [AddCommGroup A] (Sg : Set ℕ) : AddSubgroup A :=
-  AddSubgroup.closure {x | ∃ a : ℕ, 0 < a ∧ (∀ r ∈ Sg, ¬ r ∣ a) ∧ a • x = 0}
 namespace T3
 variable {k : Type} [Field k] (A : T3 k)
 abbrev X (N : Subgroup A.G) := fx k A.ρ N
-abbrev Y (N : Subgroup A.G) := fx k A.ρ' N
-abbrev PicardMapModTorsion (Sg : Set ℕ) := ∀ N, Pic k (A.X N) →+ Pic k (A.Y N) ⧸ TorsionPrimeTo (Pic k (A.Y N)) Sg
 end T3
 end PadicSections.G.FrobeniusCount

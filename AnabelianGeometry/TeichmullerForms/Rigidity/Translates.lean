@@ -228,9 +228,6 @@ theorem sum {ι : Type*} {s : Finset ι} {Λ Λ' : ι → Functional g P k}
     (h : ∀ i ∈ s, (Λ i).TranslatesTo α σ (Λ' i)) : (∑ i ∈ s, Λ i).TranslatesTo α σ (∑ i ∈ s, Λ' i) :=
   fun f f' hf => by simpa using Finset.sum_congr rfl fun i hi => h i hi f f' hf
 
-theorem symm (h : Λ.TranslatesTo α σ Λ') : Λ'.TranslatesTo α.symm σ.symm Λ :=
-  fun f f' hf => σ.eq_symm_apply.2 (h f' f hf.symm).symm
-
 theorem unique (h : Λ.TranslatesTo α σ Λ') (h' : Λ.TranslatesTo α σ Λ'') : Λ' = Λ'' :=
   LinearMap.ext fun f' => by
     obtain ⟨f, hf, -⟩ := existsUnique_isTranslate α.symm σ.symm f'

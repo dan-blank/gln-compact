@@ -34,8 +34,4 @@ structure FermatCurveSectionDatum (l : ℕ) [Fact l.Prime] (L : Type) [Field L] 
     ∀ n : MarkedLineGaloisGroup l a3 → ℂ_[l], IsUnramifiedCharacter₄ (LevelFixingSubgroup ρ N) n → ∃ a : Fin w → ℂ_[l], ∀ g ∈ LevelFixingSubgroup ρ N, n g = ∑ i, a i * zc (m g i)
   act : (∀ σ, IsIsometryFixingField k σ → (∀ τ, IsIsometryFixingField k τ → A (σ * τ) = A σ * A τ) ∧ ∀ f ∈ LevelFixingSubgroup ρ N, ∀ f', twIsConj (s σ) f f' → m f' = A σ *ᵥ m f) ∧
     ∀ ε > (0 : ℝ), HoldsOnOpenSubgroup₂ fun σ => ∀ i i', ‖(A σ - 1) i i'‖ ≤ ε
-section X
-variable {l : ℕ} [Fact l.Prime] {L : Type} [Field L] [Algebra SectionDatumSenTheory.Qb L] (X : FermatCurveSectionDatum l L)
-def pv {ι : SectionDatumSenTheory.Qb →+* ℂ_[l]} (P : Pc ι) (y : MarkedLineTower l a3) : ℂ_[l] := if h : y ∈ P.W then P.f ⟨y, h⟩ else 0
-end X
 end PadicSections.G.SenCyclotomicExtensions

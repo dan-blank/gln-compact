@@ -19,23 +19,6 @@ def PrimePowerKummerRelation (al : Gal ka₂ K₂ l ≃ₜ* Gal ka₁ K₁ l) (z
 
 end Kum
 
-section Places
-variable {F : Type} [Field F]
-
-def HasOrderAtValuationSubring (V : ValuationSubring F) (f : F) (m : ℤ) : Prop :=
-  ∃ t : F, V.valuation t < 1 ∧ (∀ a : F, V.valuation a < 1 → V.valuation a ≤ V.valuation t) ∧
-    V.valuation f = V.valuation t ^ m
-
-variable (F) in
-abbrev ValuationDivisor₂ : Type := ValuationSubring F →₀ ℤ
-
-def valuationSubringDivisorDegree (D : ValuationDivisor₂ F) : ℤ := D.sum fun _ m => m
-
-def IsPrincipalValuationDivisor₂ (D : ValuationDivisor₂ F) : Prop :=
-  D ⊤ = 0 ∧ ∃ f : F, f ≠ 0 ∧ ∀ V : ValuationSubring F, V ≠ ⊤ → HasOrderAtValuationSubring V f (D V)
-
-end Places
-
 end G
 end PadicSections
 

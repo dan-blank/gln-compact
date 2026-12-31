@@ -1,6 +1,8 @@
 import Mathlib
 import ForMathlib.Compatibility.MemLp
-import AnabelianGeometry.Foundations.Statements.MarkedCurves.DefinableFunctions
+import AnabelianGeometry.Foundations.Families.UltraproductLimits.GeneralIsomorphism
+import AnabelianGeometry.Foundations.Statements.MarkedCurves.FamilyData
+import AnabelianGeometry.Foundations.Families.UltraproductLimits.Isomorphism
 import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroMaximalIdeal.Statement
 import AnabelianGeometry.Foundations.Statements.MarkedCurves.FamilyCalculus
 import AnabelianGeometry.Foundations.Curves.ProjectiveLine.LinearPrimes

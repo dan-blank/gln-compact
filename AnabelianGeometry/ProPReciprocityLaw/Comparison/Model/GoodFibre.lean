@@ -15,15 +15,8 @@ def regularValue : Φ.Reg →+* ℂ := (Pi.evalRingHom _ y).comp Φ.Reg.val.toRi
 
 @[simp] theorem regularValue_apply (f : Φ.Reg) : regularValue Φ y f = f.1 y := rfl
 
-theorem inDisc_refl (h : y ∈ Φ.T) : InDisc Φ ι y y := ⟨h, by simp⟩
-
 theorem inDisc_symm (hz : z ∈ Φ.T) (h : InDisc Φ ι z y) : InDisc Φ ι y z :=
   ⟨hz, fun f hf => by simpa only [map_sub, norm_sub_rev] using h.2 f hf⟩
-
-theorem inDisc_trans (h : InDisc Φ ι z y) (h' : InDisc Φ ι y y') : InDisc Φ ι z y' :=
-  ⟨h'.1, fun f hf => by
-    rw [← sub_add_sub_cancel _ (f y), map_add]
-    exact (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt (h'.2 f hf) (h.2 f hf))⟩
 
 namespace Model
 

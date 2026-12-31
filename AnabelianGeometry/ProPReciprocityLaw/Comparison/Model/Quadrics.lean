@@ -110,20 +110,6 @@ theorem hasCoeffsIn {φ : R →+* A} {x} {u : κ → MvPowerSeries σ A} (h : E.
   · simp [h0]
   exact mul_mem (ih _ (lt_add_of_pos_right _ hb) _) (ih _ (lt_add_of_pos_left _ ha) _)
 
-theorem boundedBy_sub {φ φ' : R →+* K} {u u' : κ → MvPowerSeries (Fin g) K} {ρ : ℝ}
-    (h : E.Solves (C.comp φ) X u) (h' : E.Solves (C.comp φ') X u')
-    (h0 : ∀ i, constantCoeff (u i) = φ (E.origin i))
-    (h0' : ∀ i, constantCoeff (u' i) = φ' (E.origin i)) (hφ : ∀ c, ‖φ c‖ ≤ 1)
-    (hφ' : ∀ c, ‖φ' c‖ ≤ 1) (hρ : ∀ c, ‖φ' c - φ c‖ ≤ ρ) (i : κ) : BoundedBy ρ (u' i - u i) := by
-  let w (i) : MvPowerSeries (Fin g) (K × K) := fun d => (coeff d (u i), coeff d (u' i))
-  have e (i) : map (RingHom.fst K K) (w i) = u i := rfl
-  have e' (i) : map (RingHom.snd K K) (w i) = u' i := rfl
-  have H : E.Solves (C.comp (φ.prod φ')) X w := fun i =>
-    eq_of_map_eq (φ := ![RingHom.fst K K, RingHom.snd K K]) (fun a b k => Prod.ext (k 0) (k 1))
-      (Fin.forall_fin_two.2 ⟨by simpa [e] using h i, by simpa [e'] using h' i⟩)
-  exact fun d => (H.hasCoeffsIn (S := congruentPairs K ((norm_nonneg _).trans (hρ 0)))
-    (fun i => Prod.ext (h0 i) (h0' i)) (fun c => ⟨⟨hφ c, hφ' c⟩, hρ c⟩) hasCoeffsIn_X i d).2
-
 end Quadrics.Solves
 
 end MainClauses.AnabelianReciprocity.ProP.Comparison

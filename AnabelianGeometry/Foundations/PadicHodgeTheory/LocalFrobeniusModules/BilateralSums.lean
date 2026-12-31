@@ -35,22 +35,6 @@ def ValuedFrobeniusRingDatum.IsNormCompletion (ρ₀ : ℚ) (R : ValuedFrobenius
 def TwistedFrobeniusEigenvectors (f : ℕ) (R : ValuedFrobeniusRingDatum p P) (d : ℕ) (b : WittFractionField p P) : Set R.B :=
   {s | s = (⇑R.ψ)^[f] (R.j ((p : WittFractionField p P) ^ d / b) * s)}
 
-def Bd (ρ₀ C : ℚ) (b : WittFractionField p P) : Prop :=
-  IsUnitWithoutZerosBeyondRadius p ι ρ₀ b ∧ b ∈ RadiusValuationAtLeast p ι 0 (-C) ∧ vv ι (dg p b 0) ≤ C ∧ 100 * C ≤ ρ₀
-
-def H1 : Prop := ∀ (p : ℕ) [Fact p.Prime] (κ P : Type) [Field κ] [CharP κ p] [PerfectRing κ p]
-  [Field P] [CharP P p] [PerfectRing P p] (ι : P →+* HahnSeries ℚ κ), IsCompletedPerfection p ι →
-  (∀ (ρ₀ : ℚ) (f : ℕ) (R : ValuedFrobeniusRingDatum p P), 1 ≤ f → R.IsNormCompletion p ι ρ₀ →
-  (∀ (d : ℕ) (b : WittFractionField p P), IsUnitWithoutZerosBeyondRadius p ι ρ₀ b →
-    (∀ s ∈ TwistedFrobeniusEigenvectors p f R d b, (∀ t ∈ TwistedFrobeniusEigenvectors p f R d b, s - t ∈ TwistedFrobeniusEigenvectors p f R d b) ∧
-      (∀ (d' : ℕ) (b' : WittFractionField p P), IsUnitWithoutZerosBeyondRadius p ι ρ₀ b' → ∀ t ∈ TwistedFrobeniusEigenvectors p f R d' b', s * t ∈ TwistedFrobeniusEigenvectors p f R (d + d') (b * b')) ∧
-      ∀ ρ > ρ₀, R.v ((p : ℚ) ^ f * ρ) s + ((d * (p : ℚ) ^ f * ρ : ℚ) : WithTop ℚ) =
-        p ^ f • R.v ρ s + vv ι (dg p b 0)) ∧
-    (∀ s, s ∈ TwistedFrobeniusEigenvectors p f R 0 b ↔ ∃ u ∈ B0 p ι ρ₀, b * (⇑(fb p))^[f] u = u ∧ s = R.j u) ∧
-    ∀ ρ > ρ₀, ∀ s : ℕ → R.B, (∀ i, s i ∈ TwistedFrobeniusEigenvectors p f R d b) →
-      (∀ n : ℚ, ∀ᶠ i in Filter.atTop, (n : WithTop ℚ) ≤ R.v ρ (s (i + 1) - s i)) →
-      ∃ t ∈ TwistedFrobeniusEigenvectors p f R d b, ConvergesAtAllLargerRadii p ρ₀ R s t))
-
 end Loc
 end G
 end PadicSections

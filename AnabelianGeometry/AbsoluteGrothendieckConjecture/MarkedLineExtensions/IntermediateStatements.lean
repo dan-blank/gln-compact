@@ -1,4 +1,4 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedLineExtensions.Statement
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedLineExtensions.Defs
 
 namespace AbsoluteGrothendieck.LocalLinesDensityOne
 noncomputable section

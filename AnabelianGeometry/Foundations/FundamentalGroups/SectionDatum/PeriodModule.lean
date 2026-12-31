@@ -23,10 +23,6 @@ variable (X : FoxCrossedHom E e q b) (ι : F →+* ℂ_[l])
 def IsTowerDerivationSetting (_X : FoxCrossedHom E e q b) (ι : F →+* ℂ_[l]) (p u : Fin r → F) (D : MarkedLineTower l a → MarkedLineTower l a) : Prop := IsTowerOverLine e q b ∧
   (∀ y, ι (e y) = E.1 y) ∧ (∀ j, q j = cM l a (u j) * (tM l a - cM l a (p j))) ∧ IsDerivationInT D
 def FixesLevel (m : ℕ) (g : MarkedLineGaloisGroup l a) : Prop := ∀ x, l ^ m • x = 0 → X.κ g x = 0
-def HasOrdersDivisibleOffCusps (m k : ℕ) (h : MarkedLineTower l a) : Prop := h ≠ 0 ∧ (∀ g, FixesLevel X m g → g h = h) ∧ ∀ W : PuncturedLineTowerPlace l a,
-  (∀ c, some c ∉ Set.range a → W.1.valuation (tM l a - cM l a c) < 1 →
-    ∃ j : ℤ, W.1.valuation h = W.1.valuation (tM l a - cM l a c) ^ ((l : ℤ) ^ k * j)) ∧
-  (tM l a ∉ W.1 → ∃ j : ℤ, W.1.valuation h ^ l ^ m = W.1.valuation (tM l a) ^ ((l : ℤ) ^ k * j))
 def IsDlogEigenpartResidue (D : MarkedLineTower l a → MarkedLineTower l a) (m : ℕ) (h : MarkedLineTower l a) (x : PruferNode l r) (μ : F →₀ F) : Prop :=
   ∀ T : Finset (MarkedLineGaloisGroup l a), (∀ g, ∃! f, f ∈ T ∧ FixesLevel X m (f⁻¹ * g)) →
     ∑ f ∈ T, cM l a (e (-X.κ f x)) * f (D h / h) = X.ρ x * μ.sum fun c v => cM l a v / (tM l a - cM l a c)
@@ -38,18 +34,7 @@ def IsLimitOfCuspResidues (p : Fin r → F) (D : MarkedLineTower l a → MarkedL
   ∀ δ, Sep ι p δ → ∀ m, ∃ K : ℝ, ∀ i c k h x μ, KummerCharacterEqFoxCoefficient X i m k h → l ^ m • x = 0 → IsDlogEigenpartResidue X D m h x μ →
     ‖P x i c - rs ι (p c) δ μ‖ ≤ K / (l : ℝ) ^ k
 end D
-def D3 : Prop := ∀ (l n r s : ℕ) [Fact l.Prime] (E : PruferCharEmbedding l) (F : Type) [Field F] (a : Fin n → Option F) (e : PruferGroup l → F)
-    (q : Fin r → MarkedLineTower l a) (b : Fin s → Fin r) (X : FoxCrossedHom E e q b) (ι : F →+* ℂ_[l]) (p u : Fin r → F) (D : MarkedLineTower l a → MarkedLineTower l a),
-    IsTowerDerivationSetting X ι p u D → ∀ m k h, HasOrdersDivisibleOffCusps X m k h →
-  (∃ R : PruferNode l r →₀ RatFunc F, h = (R.sum fun x c => algebraMap (RatFunc F) (MarkedLineTower l a) c * X.ρ x) ∧
-    ∀ x ∈ R.support, ∀ g : MarkedLineGaloisGroup l a, g h = h → X.κ g x = 0) ∧ ∀ x, l ^ m • x = 0 →
-  (∃! μ, IsDlogEigenpartResidue X D m h x μ) ∧ ∀ μ, IsDlogEigenpartResidue X D m h x μ →
-    (∀ c, some c ∉ Set.range a → ‖ι (μ c)‖ * ∏ j, ‖ι (u j * (c - p j))‖ ^ fr (x j) ≤ ((l : ℝ) ^ k)⁻¹) ∧
-    ∀ i : ℕ, i ≤ sm x → ‖ι (μ.sum fun c v => v * c ^ i)‖ * ∏ j, ‖ι (u j)‖ ^ fr (x j) ≤ (l : ℝ) ^ m / (l : ℝ) ^ k
 def D6 : Prop := ∀ (l n r s : ℕ) [Fact l.Prime] (E : PruferCharEmbedding l) (F : Type) [Field F] (a : Fin n → Option F) (e : PruferGroup l → F)
     (q : Fin r → MarkedLineTower l a) (b : Fin s → Fin r) (X : FoxCrossedHom E e q b) (ι : F →+* ℂ_[l]) (p u : Fin r → F) (D : MarkedLineTower l a → MarkedLineTower l a),
     IsTowerDerivationSetting X ι p u D → ∃ P, IsLimitOfCuspResidues X ι p D P
-def P1 : Prop := ∀ (l : ℕ) [Fact l.Prime] (E : PruferCharEmbedding l) ψ p, PeriodModuleDatum E ψ p → ∀ x, ∃ y : ℂ_[l], (sm x < 1 → y = p x) ∧
-  ‖y‖ = (l : ℝ) ^ ((if 1 ≤ sm x then 1 / ((l : ℝ) - 1) else 0) - PP x) ∧
-  ∀ σ, Iso σ → ψ σ x * (if 1 ≤ sm x then chi σ else 1) * σ y = y
 end PadicSections.G.SectionDatumSenTheory

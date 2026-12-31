@@ -1,6 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Basic
-import AnabelianGeometry.Foundations.FundamentalGroups.Transport.Automorphisms
+import AnabelianGeometry.Foundations.ProfiniteGroups.FrattiniSeries.Basic
 
 noncomputable section
 
@@ -8,7 +8,7 @@ namespace PadicSections
 namespace G
 namespace TowerTransport₂
 
-open B CompatibleAutomorphismTransport
+open B
 
 section
 variable {k L A k' L' A' : Type} [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A]

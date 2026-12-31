@@ -1,6 +1,6 @@
 import AnabelianGeometry.Foundations.TraceFormula.PolynomialModel.UltrametricCongruence
 import AnabelianGeometry.Foundations.TraceFormula.PolynomialModel.TeichmullerPowerSums
-import AnabelianGeometry.Foundations.Algebra.PolynomialModel.Defs
+import AnabelianGeometry.Foundations.Assembly.KummerReduction.Algebraicity
 
 noncomputable section
 

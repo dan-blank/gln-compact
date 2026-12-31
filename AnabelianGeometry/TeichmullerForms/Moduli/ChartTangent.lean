@@ -79,13 +79,6 @@ variable {t : U.A →ₐ[k] k} {δ : U.A →ₗ[k] k} {c : Series G n k →ₗ[k
 theorem exists_deforms (hδ : ∀ a b, δ (a * b) = δ a * t b + t a * δ b) : ∃ c, U.Deforms t δ c :=
   (U.cover.exists_isDeformation (t := (t : U.A →+* k)) (δ := δ.toAddMonoidHom) hδ).imp fun _ h => ⟨hδ, h.1, h.2⟩
 
-theorem existsUnique_deforms (hc : (U.fibre t).IsDeformation c) : ∃! δ, U.Deforms t δ c := by
-  obtain ⟨δ, h1, h2⟩ := U.isUniversal.exists_tangent t hc
-  refine ⟨δ, ⟨h1, hc, h2⟩, fun δ' h => sub_eq_zero.1
-    (U.isUniversal.tangent_eq_zero ((tangent t).sub_mem h.leibniz h1) fun w hw => ?_)⟩
-  convert sub_mem (h.sub_mem w hw) (h2 w hw) using 1
-  ext; simp
-
 variable [CharZero k] {e : Fin U.nodes}
 
 variable {U} in
@@ -149,24 +142,6 @@ theorem exists_branch (he : t (U.parameter e) = 0) : ∃ P ∈ Y.branches, P.eva
   have := h3 ▸ h.branch.smooth P hP (by simpa [Gluing.canonical, hP] using h2)
   omega
 
-theorem exists_parameter_eq_zero (hP : P ∈ Y.branches) :
-    ∃ e, t (U.parameter e) = 0 ∧ P.eval j.x = t (U.nodePoint e) := by
-  classical
-  obtain ⟨h1, h2⟩ := (one_lt_rootMultiplicity_iff_isRoot h.branch.monic.ne_zero).1
-    (one_lt_two.trans_eq (h.branch.node P hP).symm)
-  obtain ⟨h3, h4⟩ := (chart_factors U).map (t : U.A →+* k)
-  rw [h3] at h1 h2
-  obtain ⟨i, hi, h1⟩ := (isRoot_prod ..).1 h1
-  have h5 := (IsCoprime.prod_right (t := Finset.univ.erase i) fun l hl => h4 (Finset.ne_of_mem_erase hl).symm).map
-    (evalRingHom (P.eval j.x))
-  rw [coe_evalRingHom, h1.eq_zero, isCoprime_zero_left] at h5
-  rw [← Finset.mul_prod_erase _ _ hi, derivative_mul, IsRoot, eval_add, eval_mul, eval_mul, h1.eq_zero, zero_mul, add_zero,
-    h5.mul_left_eq_zero] at h2
-  obtain i | e := i
-  · simp [Hurwitz.factor] at h2
-  have h6 : P.eval j.x = t (U.nodePoint e) := by simpa [Hurwitz.factor, derivative_pow, sub_eq_zero] using h2
-  exact ⟨e, by simpa [Hurwitz.factor, h6, (U.index_pos e).ne'] using h1, h6⟩
-
 variable (he : t (U.parameter e) = 0) (hP : P ∈ Y.branches) (hx : P.eval j.x = t (U.nodePoint e))
 include he hP hx
 
@@ -199,15 +174,6 @@ theorem card_stabilizer : Nat.card (stabilizer G P) = U.index e := by
     convert sub_mem (add_mem (hp _ (hd w hw)) (Subalgebra.smul_mem _ (hd w hw) 2)) (hd _ (H w hw)) using 1
     rw [map_add, h1, mapCoeff_mul (t : U.A →+* k) d hc.leibniz, hr]
     simp [he, map_poly, map_deriv, mapCoeff_deriv, smul_sub]; ring
-
-omit he hx in
-theorem balanced {γ : G} (hγ : γ • P = P) :
-    P.coeff (-1) (γ • P.parameter.1) * (Y.partner P).coeff (-1) (γ • (Y.partner P).parameter.1) = 1 := by
-  obtain ⟨e, he, hx⟩ := U.exists_parameter_eq_zero h hP
-  obtain ⟨c, hc⟩ := U.exists_deforms (comp_mem_tangent t (parameterField U e))
-  have := h.smoothing_smul hc.isDeformation γ P
-  rw [← h.admissible.partner_smul, hγ, mul_assoc] at this
-  exact (mul_eq_left₀ (by simp [U.smoothing_eq_zero_iff h he hP hx hc])).1 this
 
 end Chart
 

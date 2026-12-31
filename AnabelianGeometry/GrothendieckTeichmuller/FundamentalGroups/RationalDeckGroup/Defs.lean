@@ -11,8 +11,6 @@ noncomputable section
 open Classical Matrix UpperHalfPlane MatrixGroups
 namespace PadicSections.GrothendieckTeichmullerTheory.R
 
-abbrev RaH : Prop := Base ∧ P1.All ∧ FreeProfiniteGroupLemmas.All ∧ ModuliFrameLemmas.All ∧ T.PathGroupTopologyFacts ∧ T.ConfigurationFibrationFacts ∧ T.BraidGroupFacts
-
 def RaO : Set M3 := {A | ∃ (s : ℤˣ) (t : Fin 2 → ProfiniteIntegerRing₂), A = aff ((s : ℤ) • 1) (2 • t)}
 
 def OrderTwoPoints : Fin 3 → Fin 2 → ProfiniteIntegerRing₂ := ![![0, 0], ![1, 0], ![1, 1]]

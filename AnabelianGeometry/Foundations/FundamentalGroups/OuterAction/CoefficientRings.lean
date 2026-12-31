@@ -24,10 +24,6 @@ structure CoefficientRingDerivationData (l : ℕ) [Fact l.Prime] (O R R₀ : Typ
   hI : (∀ x : R, ϖ • x ∈ I → x ∈ I) ∧ (∀ x : R, (∀ n : ℕ, ∃ y ∈ I, ∃ z : R, x = y + ϖ ^ n • z) → x ∈ I) ∧ ∀ x, (∃ y ∈ I, red y = x) ↔ x ∈ ⨆ n : ℕ, A (n + 1)
   hh : (∀ x, red (h x) = hd (red x)) ∧ ∀ x, ∃ z : R, (h ^ l) x = h x + (l : O) • z
   hY : ¬ l ∣ s ∧ DetectsDerivations A s (red ∘ Y) ∧ ∀ a, Y a ∈ I ∧ ∃ z : R, h (Y a) = (s : O) • Y a + (l : O) ^ 2 • z
-section
-variable {l : ℕ} [Fact l.Prime] {O R R₀ : Type} [CommRing O] [Algebra ℤ_[l] O] [Ring R] [Algebra O R] [Ring R₀] [Algebra (ZMod l) R₀] (D : CoefficientRingDerivationData l O R R₀)
-def CoefficientRingDerivationData.U (u : Fin 4 → ℤ) : R₀ := ∑ i, (u i : ZMod l) • D.red (D.Y i)
-end
 end OuterAction₂
 end G
 end PadicSections

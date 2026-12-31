@@ -37,10 +37,5 @@ def NoNodeLevelHasNoEdge : Prop := LevelTreeComparison.LevelTrees p → p ≠ 2 
 def CofinalityStatement : Prop := ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
     [TotallyDisconnectedSpace E] (π : E →* Γ), Continuous π →
     (∀ N : Subgroup π.ker, IsOpen (N : Set π.ker) → ∃ U ≤ N, IsOpenNormalInExtension p π U ∧ WeightConditionAtOpenSubgroup p π U) → CrossedProductExtension.KernelHomologyHodgeTateZeroOne p π
-def ExistsCompleteCurveInstance : Prop := p ≠ 2 → ∀ g n : ℕ, 1 ≤ n → 3 ≤ 2 * g + n →
-    ∃ (Γ : Subgroup (padicAbsGaloisGroup p)) (E : Type) (_ : Group E) (_ : TopologicalSpace E) (_ : IsTopologicalGroup E)
-      (_ : CompactSpace E) (_ : T2Space E) (_ : TotallyDisconnectedSpace E) (π : E →* Γ) (α β : Fin g → π.ker)
-      (x : Fin n → π.ker), MarkedSurfaceExtensionHypotheses p π α β x
-
 end
 end AbsoluteGrothendieck.ProfiniteNodalTheorem

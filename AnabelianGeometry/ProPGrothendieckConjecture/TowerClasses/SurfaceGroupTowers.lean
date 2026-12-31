@@ -3,21 +3,6 @@ import ForMathlib.Compatibility.MemLp
 import AnabelianGeometry.ProPGrothendieckConjecture.TowerClasses.Statement
 set_option linter.style.haveILetI false
 set_option linter.unusedSectionVars false
-namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceTowers.N
-open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorClosedSurface AbsoluteGrothendieck.CuspedSurfaceGroupWeights
-open AbsoluteGrothendieck.L0 (Qb chi form)
-open AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceTowers.CrossedProductTowers (GaloisSemidirectProduct Pre0 SplitWeightOneHoms)
-variable (p : ℕ) [Fact p.Prime]
-def ConjugationStatement : Prop := ∀ (X : Base p) (A : Arith X) (T : RamifiedPretower A) (f : GaloisSemidirectProduct A), ∃ (T' : RamifiedPretower A) (φ : T.KK ≃+* T'.KK),
-    (∀ s : Qb p, φ (algebraMap (Qb p) T.KK s) = algebraMap (Qb p) T'.KK (((f.right : A.G1) : padicAbsGaloisGroup p) s)) ∧
-    φ T.x = T'.x ∧ (∀ e : GaloisSemidirectProduct A, f * e * f⁻¹ ∈ T'.E ↔ e ∈ T.E) ∧
-    (∀ (e : T.E) (e' : T'.E), (e' : GaloisSemidirectProduct A) = f * e * f⁻¹ → ∀ z, T'.act e' (φ z) = φ (T.act e z)) ∧
-    (∀ (V V' : Subgroup X.F) (w w' : X.F → ℂ_[p]), IsOpen (V : Set X.F) →
-      (∀ v v', SemidirectProduct.inl v' = f * SemidirectProduct.inl v * f⁻¹ →
-        (v' ∈ V' ↔ v ∈ V) ∧ w' v' = chi p f.right * ((f.right : A.G1) : padicAbsGaloisGroup p) • w v) →
-      IsOpen (V' : Set X.F) ∧ (w' ∈ SplitWeightOneHoms A V' ↔ w ∈ SplitWeightOneHoms A V) ∧ ∀ g, T'.IsSplitFormOfHom V' w' (φ g) ↔ T.IsSplitFormOfHom V w g) ∧
-    (T.Tower → T'.Tower) ∧ (T.HasOpenTowerGroup → T'.HasOpenTowerGroup)
-end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceTowers.N
 
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceTowers.N.BranchDivisor
 export _root_.AbsoluteGrothendieck.CrossedProductTowers.DE (gaussFieldNormedSpace padicComplexResidue isSemilinearOverExtension derivation_map_eq_map_dx_mul norm_cast_sub_le_inv_pow_of_toZModPow_eq logDerivModFiniteDimAtPlaces_liesOverInfty logDerivModFiniteDimAtPlaces_invertedCoord_zero isCompatibleRootsOfUnity_eps₄ algebraMap_epsK_eq_eps zmod_eq_of_eps_pow_val_mul_eq)

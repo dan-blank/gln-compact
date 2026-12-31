@@ -104,40 +104,6 @@ theorem mul_derivative_pow_mem_sections (hx : Transcendental K x) {y : F} (hy : 
   simp only [mem_sections_smul_canonicalDivisor hx, mem_sections_smul_canonicalDivisor hy, mul_assoc, ← mul_pow,
     derivative_mul_derivative hx]
 
-theorem kodairaSpencer_sum {ι : Type} [Fintype ι] (hu : u ∈ sections (2 • canonicalDivisor K x)) (c : ι → K)
-    (δ' : ι → Derivation k K K) (h : ∀ a, δ a = ∑ i, c i * δ' i a) :
-    kodairaSpencer δ x u = ∑ i, c i * kodairaSpencer (δ' i) x u := by
-  choose D hD using fun i (v : Place K F) => exists_isLiftAt (δ' i) v
-  have e (v f) : (∑ i, algebraMap K F (c i) • D i v) f = ∑ i, algebraMap K F (c i) * D i v f :=
-    (congrFun (map_sum (Derivation.coeFnAddMonoidHom (R := ℤ) (A := F) (M := F)) _ _) f).trans (Finset.sum_apply ..)
-  rw [kodairaSpencer_eq hu (D := fun v => ∑ i, algebraMap K F (c i) • D i v) fun v =>
-    ⟨fun a => by simp only [e, h, (hD _ v).map_const, map_sum, map_mul],
-      fun f hf => e v f ▸ sum_mem fun i _ => mul_mem (v.algebraMap_mem _) ((hD i v).mem f hf)⟩]
-  simp only [e, fun i => kodairaSpencer_eq hu (hD i), mul_finsum, Finset.sum_mul, map_sum]
-  simp only [← Algebra.smul_def, smul_mul_assoc, map_smul, smul_eq_mul]
-  exact finsum_sum_comm _ _ fun i _ => (finite_support (hD i) x u).subset fun _ => right_ne_zero_of_mul
-
-theorem kodairaSpencer_eq_zero_iff (hx : Transcendental K x) :
-    (∀ u ∈ sections (2 • canonicalDivisor K x), kodairaSpencer δ x u = 0) ↔ ∃ D, ∀ v : Place K F, IsLiftAt δ v D := by
-  refine ⟨fun h => ?_, fun ⟨D, hD⟩ u hu => (kodairaSpencer_eq hu hD).trans (finsum_residue ..)⟩
-  obtain ⟨D₀, hD₀, h₀⟩ := exists_derivation_apply_eq δ hx 0
-  have (v : Place K F) : ∃ D, IsLiftAt δ v D ∧ (D x ≠ 0 → v.ord x ≠ 0 ∨ canonicalDivisor K x v ≠ 0) := by
-    obtain ⟨D, hD⟩ := exists_isLiftAt δ v
-    by_cases! hv : v.ord x ≠ 0 ∨ canonicalDivisor K x v ≠ 0
-    · exact ⟨D, hD, fun _ => hv⟩
-    refine ⟨D₀, (hD.iff_valuation_le hx hD₀).2 ?_, fun h => (h h₀).elim⟩
-    simpa [h₀, hv.2, v.valuation_le_one_iff] using hD.mem x (v.ord_nonneg_iff.1 hv.1.ge)
-  choose D hD hs using this
-  let a : Place K F →₀ F := .ofSupportFinite (D · x)
-    (((Place.finite_ord_ne_zero K x).union (canonicalDivisor K x).hasFiniteSupport).subset hs)
-  obtain ⟨f, hf⟩ := (mittagLeffler hx (-canonicalDivisor K x) a).2 fun u hu => by
-    rw [sub_neg_eq_add, ← two_nsmul] at hu
-    rw [← h u hu, kodairaSpencer_eq hu hD]
-    refine (finsum_eq_sum_of_support_subset _ fun v hv => Finsupp.mem_support_iff.2 fun h => hv ?_).symm
-    simp [h]
-  obtain ⟨D', hD', rfl⟩ := exists_derivation_apply_eq δ hx f
-  exact ⟨D', fun v => ((hD v).iff_valuation_le hx hD').2 (hf v)⟩
-
 section unramified
 variable {E : Type} [Field E] [Algebra K E] [IsFunctionField K E] [Algebra F E] [IsScalarTower K F E]
   (h : ∀ w : Place K E, w.ramificationIndex (IsScalarTower.toAlgHom K F E) = 1) (hx : Transcendental K x)
@@ -186,65 +152,5 @@ end unramified
 variable [Field k'] [Field K'] [Algebra k' K'] [IsAlgClosed K'] [CharZero K'] [Field F'] [Algebra K' F']
   [IsFunctionField K' F'] {σ : K ≃+* K'} {ε : F ≃+* F'} (hε : ∀ c, ε (algebraMap K F c) = algebraMap K' F' (σ c))
 include hε
-
-theorem KodairaSpencer.exists_placeEquiv : ∃ e : Place K' F' ≃ Place K F, ∀ v, (∀ f, v.ord (ε f) = (e v).ord f) ∧
-    ∀ x f, v.residue (ε x) (ε f) = σ ((e v).residue x f) := by
-  let e : Place K' F' ≃ Place K F :=
-    { toFun v := ⟨v.ring.comap (ε : F →+* F'), fun h => v.ne_top (top_unique fun f _ => by
-        simpa using h.ge (ValuationSubring.mem_top (ε.symm f))), fun c => by simpa [hε] using v.algebraMap_mem _⟩
-      invFun v := ⟨v.ring.comap (ε.symm : F' →+* F), fun h => v.ne_top (top_unique fun f _ => by
-        simpa using h.ge (ValuationSubring.mem_top (ε f))), σ.surjective.forall.2 fun c => by
-          simpa [← hε] using v.algebraMap_mem c⟩
-      left_inv v := by ext; simp
-      right_inv v := by ext; simp }
-  refine ⟨e, fun v => ?_⟩
-  obtain ⟨t', ht'⟩ := v.exists_ord_eq_one
-  obtain ⟨t, ht⟩ := (e v).exists_ord_eq_one
-  obtain ⟨φ, hc, -, ho⟩ := v.exists_expansion ht'
-  have h := (e v).order_map (φ.comp (ε : F →+* F')) (fun f hf => (ho _).symm ▸ v.ord_nonneg_iff.2 hf) ht
-  simp only [RingHom.comp_apply, ho, RingHom.coe_coe] at h
-  have h₁ : v.ord (ε t) = 1 := Int.eq_one_of_mul_eq_one_left
-    (v.ord_nonneg_iff.2 ((e v).ord_nonneg_iff (f := t) |>.1 (by omega))) ((h (ε.symm t')).symm.trans (by simpa))
-  simp only [h₁, mul_one] at h
-  refine ⟨h, fun x f => (v.residue_eq_coeff φ hc ho _ _).trans ?_⟩
-  exact ((e v).coeff_eq_mul_residue (ι := (σ : K →+* K')) (φ.comp (ε : F →+* F')) (by simp [hε, hc]) (e := 1)
-    (by simp [ho, h]) x f).trans (by simp)
-
-omit [CharZero K] [IsFunctionField K F] [CharZero K'] [IsFunctionField K' F'] in
-theorem KodairaSpencer.transcendental_ringEquiv (hx : Transcendental K x) : Transcendental K' (ε x) :=
-  transcendental_iff_notMem_range.2 fun ⟨c, hc⟩ =>
-    transcendental_iff_notMem_range.1 hx ⟨σ.symm c, ε.injective (by simpa [hε])⟩
-
-theorem KodairaSpencer.derivative_ringEquiv (hx : Transcendental K x) (f : F) :
-    derivative K' (ε x) (ε f) = ε (derivative K x f) := by
-  simpa [derivative_self (transcendental_ringEquiv hε hx)] using
-    derivation_map (ε : F →+* F') (derivative K' (ε x)) (by simp [add_comm, mul_comm]) (by simp [hε]) hx f
-
-theorem ringEquiv_mem_sections (hx : Transcendental K x) {m : ℕ} (hu : u ∈ sections (m • canonicalDivisor K x)) :
-    ε u ∈ sections (m • canonicalDivisor K' (ε x)) := by
-  obtain ⟨e, he⟩ := exists_placeEquiv hε
-  refine (mem_sections_smul_canonicalDivisor (transcendental_ringEquiv hε hx)).2 fun v =>
-    ε.surjective.forall.2 fun t ht => ?_
-  rw [(he v).1] at ht
-  rw [derivative_ringEquiv hε ((e v).transcendental_of_ord_ne_zero (by omega)), ← map_pow, ← map_mul,
-    ← v.ord_nonneg_iff, (he v).1, Place.ord_nonneg_iff]
-  exact (mem_sections_smul_canonicalDivisor hx).1 hu _ t ht
-
-variable {δ} in
-theorem kodairaSpencer_ringEquiv {δ' : Derivation k' K' K'} (hδ : ∀ c, δ' (σ c) = σ (δ c)) (hx : Transcendental K x)
-    (hu : u ∈ sections (2 • canonicalDivisor K x)) : kodairaSpencer δ' (ε x) (ε u) = σ (kodairaSpencer δ x u) := by
-  have := charZero_of_injective_algebraMap (algebraMap K' F').injective
-  obtain ⟨e, he⟩ := exists_placeEquiv hε
-  choose D hD using fun v : Place K F => exists_isLiftAt δ v
-  have (v : Place K' F') : ∃ D' : Derivation ℤ F' F', ∀ f, D' (ε f) = ε (D (e v) f) :=
-    exists_derivation_extension (η := (ε : F →+* F')) ε.injective ((ε : F →+ F').comp (D (e v)))
-      (by simp [add_comm, mul_comm])
-  choose D' hD' using this
-  have h (v) : IsLiftAt δ' v (D' v) := by
-    refine ⟨σ.surjective.forall.2 fun c => by rw [← hε, hD', (hD _).map_const, hε, hδ], ε.surjective.forall.2 fun f => ?_⟩
-    simpa only [hD', ← Place.ord_nonneg_iff, (he v).1] using (hD (e v)).mem f
-  rw [kodairaSpencer_eq (ringEquiv_mem_sections hε hx hu) h, kodairaSpencer_eq hu hD, ← finsum_comp_equiv e]
-  simp only [hD', ← map_mul, (he _).2]
-  exact (σ.toAddEquiv.map_finsum _).symm
 
 end MainClauses.AnabelianReciprocity.Forms.Moduli

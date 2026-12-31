@@ -92,38 +92,6 @@ theorem ultrametric_norm_sum_lt {E : Type} [SeminormedAddCommGroup E] [IsUltrame
     exact ultrametric_norm_add_lt₂ (h a (Finset.mem_insert_self a s))
       (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
-section TwistedCoefficientSum
-
-variable {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [CharZero K] [CompleteSpace K]
-  (D : twistedTateData p K) {T : Type} [CommRing T] (ψ : D.TwistedTateAmbientAlgebra →+* T)
-
-theorem sum_map_co_one : ∑ a : D.ι, ψ ((1 : D.R).co D.expTwoCocycle a) = 1 := by
-  rw [Finset.sum_eq_single 0]
-  · rw [twistedGroupRing.co_one, if_pos rfl, map_one]
-  · intro a _ ha
-    rw [twistedGroupRing.co_one, if_neg ha, map_zero]
-  · intro h
-    exact absurd (Finset.mem_univ 0) h
-
-theorem sum_map_co_zero : ∑ a : D.ι, ψ ((0 : D.R).co D.expTwoCocycle a) = 0 := by
-  simp only [twistedGroupRing.co_zero, map_zero, Finset.sum_const_zero]
-
-theorem sum_map_co_add (x y : D.R) :
-    ∑ a : D.ι, ψ ((x + y).co D.expTwoCocycle a) =
-      ∑ a : D.ι, ψ (x.co D.expTwoCocycle a) + ∑ a : D.ι, ψ (y.co D.expTwoCocycle a) := by
-  simp only [twistedGroupRing.co_add, map_add, Finset.sum_add_distrib]
-
-theorem sum_map_co_mul (hψ : ∀ a b, ψ (D.expTwoCocycle.c a b) = 1) (x y : D.R) :
-    ∑ a : D.ι, ψ ((x * y).co D.expTwoCocycle a) =
-      (∑ a : D.ι, ψ (x.co D.expTwoCocycle a)) * ∑ a : D.ι, ψ (y.co D.expTwoCocycle a) := by
-  simp only [twistedGroupRing.co_mul, map_sum, map_mul, hψ, one_mul]
-  rw [Finset.sum_comm, Finset.sum_mul]
-  refine Finset.sum_congr rfl fun a _ => ?_
-  rw [Finset.mul_sum]
-  exact Fintype.sum_equiv (Equiv.subRight a) _ _ (fun k => rfl)
-
-end TwistedCoefficientSum
-
 def expLatticeSubgroup {Cp : Type} [NontriviallyNormedField Cp] [IsUltrametricDist Cp] [CompleteSpace Cp]
     [IsAlgClosed Cp] [CharZero Cp] {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [MulSemiringAction G Cp] (S : W4Base p Cp G) : AddSubgroup (padicRationalSpace p S.h) where
@@ -336,69 +304,6 @@ instance posPolyradius_rad {Cp : Type} [NontriviallyNormedField Cp] [IsUltrametr
     [MulSemiringAction G Cp] (S : W4Base p Cp G) : posPolyradius S.rad := ⟨base_rad_pos S⟩
 
 instance familyParameters.instPosη : posPolyradius (fun _ : Fin f => P.η) := ⟨fun _ => P.hη⟩
-
-def familyParameters.kε : P.FamilyTateAlgebra →+* polyradiusTateAlgebra₂ F.Cp (Fin f) (fun _ => P.η) :=
-  polyradiusTateAlgebra₂.subst (RingHom.id F.Cp) (fun _ => rfl)
-    (Sum.elim (fun _ => 0) (Sum.elim (fun i => polyradiusTateAlgebra₂.X i) (fun _ => 0))) (by
-      intro i
-      rcases i with k | k | k
-      · show ‖(0 : polyradiusTateAlgebra₂ F.Cp (Fin f) fun _ => P.η)‖ ≤ P.r (Sum.inl k)
-        rw [norm_zero]
-        exact (P.r_pos _).le
-      · show ‖(polyradiusTateAlgebra₂.X k : polyradiusTateAlgebra₂ F.Cp (Fin f) fun _ => P.η)‖ ≤ P.η
-        rw [polyradiusTateAlgebra₂.norm_X]
-      · show ‖(0 : polyradiusTateAlgebra₂ F.Cp (Fin f) fun _ => P.η)‖ ≤ P.η
-        rw [norm_zero]
-        exact P.hη.le)
-
-theorem familyParameters.kε_C (c : F.Cp) : P.kε (polyradiusTateAlgebra₂.C c) = polyradiusTateAlgebra₂.C c :=
-  polyradiusTateAlgebra₂.subst_C _ _ _ _ c
-
-theorem familyParameters.kε_X (i : P.σ) : P.kε (polyradiusTateAlgebra₂.X i) =
-    Sum.elim (fun _ => 0) (Sum.elim (fun i => polyradiusTateAlgebra₂.X i) (fun _ => 0)) i :=
-  polyradiusTateAlgebra₂.subst_X _ _ _ _ i
-
-theorem familyParameters.kε_smul (c : F.Cp) (x : P.FamilyTateAlgebra) : P.kε (c • x) = c • P.kε x := by
-  rw [Algebra.smul_def, Algebra.smul_def, map_mul, polyradiusTateAlgebra₂.algebraMap_eq, polyradiusTateAlgebra₂.algebraMap_eq,
-    P.kε_C]
-
-theorem familyParameters.kε_y (t : P.Λ) : P.kε (P.y t) = 0 := by
-  change P.kε (P.yf t.1) = 0
-  unfold familyParameters.yf
-  simp only [map_add, map_sum, map_mul, P.kε_C, P.kε_X, familyParameters.FirstTateVariable, Sum.elim_inl,
-    Sum.elim_inr, mul_zero, zero_mul, Finset.sum_const_zero, add_zero]
-
-theorem familyParameters.kEpsilon_bexp_of_mk_eq_zero (t : P.Λ) (ht : QuotientAddGroup.mk' P.ExpLatticePreimage t = 0) :
-    P.kε (tateAlgebrasDef1 (K := F.Cp) (P.y t)) = 1 := by
-  rw [tateAlgebras_lemma4 p S.norm_p P.kε P.kε_smul (fun x => polyradiusTateAlgebra₂.subst_norm _ _ _ _ x)
-    (P.y t) (P.y_small t ht), P.kε_y, tateAlgebras_lemma11 p S.norm_p]
-
-theorem familyParameters.valHom_kEpsilon_coc_eq_one (a b : P.D.ι) :
-    (polyradiusTateAlgebra₂.valHom.comp P.kε) (P.D.expTwoCocycle.c a b) = 1 := by
-  change polyradiusTateAlgebra₂.valHom (P.kε (tateAlgebrasDef1 (K := F.Cp) (P.y (P.D.dl a b)))) = 1
-  rw [P.kEpsilon_bexp_of_mk_eq_zero _ (P.D.pr_dl_eq_zero a b), map_one]
-
-def familyParameters.zeroSectionFun (x : P.X) : MvPowerSeries (Fin f) F.Cp :=
-  ∑ a : P.ι, (P.kε (x.co P.D.expTwoCocycle a)).val
-
-theorem familyParameters.zeroSectionFun_one : P.zeroSectionFun 1 = 1 := by
-  exact sum_map_co_one P.D (polyradiusTateAlgebra₂.valHom.comp P.kε)
-
-theorem familyParameters.zeroSectionFun_mul (x y : P.X) : P.zeroSectionFun (x * y) = P.zeroSectionFun x * P.zeroSectionFun y := by
-  exact sum_map_co_mul P.D (polyradiusTateAlgebra₂.valHom.comp P.kε) P.valHom_kEpsilon_coc_eq_one x y
-
-theorem familyParameters.zeroSectionFun_add (x y : P.X) : P.zeroSectionFun (x + y) = P.zeroSectionFun x + P.zeroSectionFun y := by
-  exact sum_map_co_add P.D (polyradiusTateAlgebra₂.valHom.comp P.kε) x y
-
-theorem familyParameters.zeroSectionFun_zero : P.zeroSectionFun 0 = 0 := by
-  exact sum_map_co_zero P.D (polyradiusTateAlgebra₂.valHom.comp P.kε)
-
-def familyParameters.sec : P.X →+* MvPowerSeries (Fin f) F.Cp where
-  toFun := P.zeroSectionFun
-  map_one' := P.zeroSectionFun_one
-  map_mul' := P.zeroSectionFun_mul
-  map_zero' := P.zeroSectionFun_zero
-  map_add' := P.zeroSectionFun_add
 
 end
 

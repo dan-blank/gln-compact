@@ -9,7 +9,6 @@ import AnabelianGeometry.Foundations.CurvesGoodReduction.ConstantExtension.Desce
 import AnabelianGeometry.Foundations.CurvesGoodReduction.KernelOfReduction.Representation
 import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.PrincipalDegreeZero
 import AnabelianGeometry.Foundations.Curves.DifferentialForms.PicardDivisibility
-import AnabelianGeometry.Foundations.Curves.KummerPicardTorsion.ClassMapInjective
 import AnabelianGeometry.Foundations.FieldTheory.ConstantFieldExtension.ConstantsAlgebraicallyClosed
 import AnabelianGeometry.Foundations.GaloisCohomology.KummerTheory.PicardTransport
 

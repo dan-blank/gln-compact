@@ -23,7 +23,6 @@ variable (p : ℕ) [Fact p.Prime] {B : Type} [Group B] [TopologicalSpace B] {M :
 def d0 (w : S → M) (g : B) (s : S) : M := ρ g (w (g⁻¹ • s)) - w s
 def IsRightInvariant₂ {A : Type} (u : B → A) : Prop := ∀ g, ∀ w ∈ W, u (g * w) = u g
 def HomomorphismSpan : Submodule ℂ_[p] (B → ℂ_[p]) := .span _ {l | IsZeroExtendedHom U l}
-def tk (g : B) : ℂ_[p] := LinearMap.trace _ _ (Classical.epsilon fun A : Module.End ℂ_[p] (HomomorphismSpan p U) => ∀ l, (A l).1 = fun y => l.1 (g⁻¹ * y * g))
 def ClassDyingOnMaximalSubgroups : Prop := ∃ c : B → B → ZMod p, Z2 1 c ∧ IsRightInvariant₂ W c ∧ (∀ g, IsRightInvariant₂ W (c g)) ∧ (∀ u, ¬ IsCoboundaryOn ⊤ 1 c u) ∧ ∀ U : Subgroup B, IsOpen (U : Set B) → U.index = p → W ≤ U ∧ ∃ u, IsRightInvariant₂ W u ∧ IsCoboundaryOn U 1 c u
 def IsProcyclic : Prop := ∃ z : B, (U : Set B) = _root_.closure (zpowers z : Set B)
 end
@@ -31,9 +30,5 @@ def FreeOfNoDegreeTwoClass : Prop := AV fun p _ G _ _ => ∀ K : Subgroup G, K.N
 def FZ : Prop := AV fun p _ G _ _ => IsFreeProPQuotient p (⊥ : Subgroup G) → ∃ (n : ℕ) (x : Fin n → G), Dense (Subgroup.closure (Set.range x) : Set G) ∧ Module.finrank ℂ_[p] (HomomorphismSpan p (⊤ : Subgroup G)) = n ∧ (∀ O : Subgroup G, IsOpen (O : Set G) → IsFreeProPQuotient p (⊥ : Subgroup O)) ∧
   (∀ a : Fin n → Multiplicative ℤ_[p], ∃ t : G →* Multiplicative ℤ_[p], Continuous t ∧ t ∘ x = a) ∧ ∀ (M : Type) [AddCommGroup M] (ρ : Representation ℤ G M), IsSmoothPrimaryTorsion p ρ → (∀ a, ∃ d, Z1 ⊤ ρ d ∧ d ∘ x = a) ∧ ∀ c, Z2 ρ c → ∃ u, IsCoboundaryOn ⊤ ρ c u
 def FreeProPCentralizers : Prop := AV fun p _ G _ _ => IsFreeProPQuotient p (⊥ : Subgroup G) → ∀ z ≠ (1 : G), z ^ p ≠ 1 ∧ IsProcyclic (centralizer {z}) ∧ centralizer {z ^ p} = centralizer {z} ∧ ((centralizer {z}).Normal → Module.finrank ℂ_[p] (HomomorphismSpan p (⊤ : Subgroup G)) ≤ 1)
-def K0 : Prop := AV fun p _ G _ _ => ∀ U ≥ DetectingSubgroupsIntersection p G, IsOpen (U : Set G) → DetectingSubgroupsIntersection p U = (DetectingSubgroupsIntersection p G).subgroupOf U
-def TA : Prop := AV fun p _ B _ _ => ∀ (U : Subgroup B), ∀ O ≤ U, IsOpen (O : Set B) → U ≤ normalizer (O : Set B) → FiniteDimensional ℂ_[p] (HomomorphismSpan p O) ∧ tk p O 1 = Module.finrank ℂ_[p] (HomomorphismSpan p O) ∧ ∀ g ∈ normalizer (U : Set B) ⊓ normalizer (O : Set B),
-  O.relIndex U * tk p U g = ∑ᶠ q : U ⧸ O.subgroupOf U, tk p O (g * q.out.1) ∧ (∀ o ∈ O, tk p O (g * o) = tk p O g) ∧ (∀ n, ¬ p ∣ n → tk p O (g ^ n) = tk p O g) ∧
-    ∀ (B' : Type) [Group B'] [TopologicalSpace B'] [MeasureValuedCocycles.Pf B'] (π : B' →* B) g', Continuous π → O ≤ π.range → π g' = g → (∀ l : B' → ℂ_[p], IsZeroExtendedHom (O.comap π) l → ∀ y ∈ π.ker, l y = 0) → tk p (O.comap π) g' = tk p O g
 def ExponentPQuotientStatement : Prop := ForallSurfaceGroups fun p _ Y => ∀ W : Subgroup Y.Q, (∀ (P : Type) [Group P] [Finite P] (t : Y.Q →* P), (∀ a : P, a ^ p = 1) → commutator P ≤ center P → IsLocallyConstant t → W ≤ t.ker) → ClassDyingOnMaximalSubgroups p W
 end ProPGrothendieck.SO.V

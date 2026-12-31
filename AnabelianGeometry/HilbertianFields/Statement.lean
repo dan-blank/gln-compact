@@ -16,12 +16,7 @@ def TiedConjugatesCriterion : Prop := ∀ (K E : Type) [Field K] [Field E] [Alge
 def HilbertianFiniteOrPurelyInseparable : Prop := ∀ (K M : Type) [Field K] [Field M] [Algebra K M], Hilbertian K →
   FiniteDimensional K M ∨ IsPurelyInseparable K M → Hilbertian M
 
-noncomputable def abelianSimpleCompositum {K E : Type} [Field K] [Field E] [Algebra K E] (F : IntermediateField K E) : IntermediateField K E :=
-  (sSup {L : IntermediateField F E | IsGalois F L ∧ (IsSimpleGroup Gal(L/F) ∨ IsMulCommutative Gal(L/F))}).restrictScalars K
-
 def HilbertIrreducibilityFinitelyGenerated : Prop := (∀ (K : Type) [Field K] [NumberField K], Hilbertian K) ∧
   ∀ (k K : Type) [Field k] [Field K] [Algebra k K] [Algebra.EssFiniteType k K] [Algebra.Transcendental k K], Hilbertian K
 
-abbrev RatAlgebraicClosure₄ := AlgebraicClosure ℚ
-noncomputable def TotallyRealNumbers : IntermediateField ℚ RatAlgebraicClosure₄ := adjoin ℚ {a | ((minpoly ℚ a).map (algebraMap ℚ ℝ)).Splits}
 end HilbertianFields

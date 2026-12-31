@@ -88,30 +88,4 @@ end AlternatingForms
 
 variable {L : Type*} [AddCommGroup L] [Module.Free ℤ L] [Module.Finite ℤ L]
 
-theorem exists_symplectic_sublattice {E : LinearMap.BilinForm ℤ L} (hE : E.IsAlt) {c : ℤ} (hc : c ≠ 0)
-    (hs : ∀ f : Dual ℤ L, ∃ l, E l = c • f) :
-    ∃ (h : ℕ) (b : (Fin h ⊕ Fin h → ℤ) →ₗ[ℤ] L), finrank ℤ L = 2 * h ∧
-      (∀ y z, E (b y) (b z) = c * pairing y z) ∧ ∀ l, ∃ y, b y = c • l := by
-  refine AlternatingForms.exists_sublattice hE (fun y hy => (forall_dual_apply_eq_zero_iff ℤ y).1 fun f => ?_)
-    fun f _ _ _ _ => hs f
-  obtain ⟨l, hl⟩ := hs f
-  simpa [hl, hy, hc] using hE.neg_eq l y
-
-theorem exists_symplectic_matrix {κ : Type*} [Fintype κ] [DecidableEq κ] {E : Matrix κ κ ℤ} (hE : Eᵀ = -E)
-    {c : ℤ} (hc : c ≠ 0) (hd : E.det ∣ c) :
-    ∃ (h : ℕ) (B : Matrix κ (Fin h ⊕ Fin h) ℤ), Fintype.card κ = 2 * h ∧
-      (∀ y z, B *ᵥ y ⬝ᵥ E *ᵥ B *ᵥ z = c * pairing y z) ∧ ∀ l, ∃ y, B *ᵥ y = c • l := by
-  have alt : E.toBilin'.IsAlt := fun y => by
-    have := dotProduct_mulVec y E y
-    rw [← mulVec_transpose, hE, neg_mulVec, neg_dotProduct, dotProduct_comm (E *ᵥ y)] at this
-    rw [toBilin'_apply']
-    omega
-  obtain ⟨h, b, rank, hb, onto⟩ := exists_symplectic_sublattice alt hc fun f => by
-    obtain ⟨q, rfl⟩ := hd
-    refine ⟨(fun i => q * f (Pi.single i 1)) ᵥ* E.adjugate, (Pi.basisFun ℤ κ).ext fun i => ?_⟩
-    rw [toBilin'_apply', dotProduct_mulVec, vecMul_vecMul, adjugate_mul, vecMul_smul]
-    simp [mul_assoc]
-  refine ⟨h, b.toMatrix', by simpa using rank, ?_⟩
-  simpa only [LinearMap.toMatrix'_mulVec, toBilin'_apply'] using And.intro hb onto
-
 end MainClauses.AnabelianReciprocity.Forms.Prym

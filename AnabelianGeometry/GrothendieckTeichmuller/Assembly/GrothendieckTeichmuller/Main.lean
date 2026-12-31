@@ -182,8 +182,4 @@ theorem Final.all : Main ∧ MarkingUniqueness.Main' ∧ Iso := by
 
 theorem main : Main := Final.all.1
 
-theorem main' : MarkingUniqueness.Main' := Final.all.2.1
-
-theorem iso : Iso := Final.all.2.2
-
 end PadicSections.GrothendieckTeichmullerTheory

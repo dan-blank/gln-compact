@@ -13,10 +13,6 @@ private lemma aff_mul_apply_inr_inl (g h : M2) (t s : Fin 2 → ProfiniteInteger
     (aff g t * aff h s) (Sum.inr ()) (Sum.inl j) = (∑ i, t i * h i j) + s j := by
   simp [aff, Matrix.mul_apply, Fintype.sum_sum_type, fromBlocks]
 
-private lemma aff_mul_apply_inl_inl (g h : M2) (t s : Fin 2 → ProfiniteIntegerRing₂) (i j : Fin 2) :
-    (aff g t * aff h s) (Sum.inl i) (Sum.inl j) = (g * h) i j := by
-  simp [aff, Matrix.mul_apply, Fintype.sum_sum_type, fromBlocks]
-
 theorem affine_eq_one_of_commute (g : M2) (t : Fin 2 → ProfiniteIntegerRing₂)
     (h1 : ∀ s : Fin 2 → ProfiniteIntegerRing₂, aff g t * aff 1 (2 • s) = aff 1 (2 • s) * aff g t)
     (h2 : aff g t * aff (-1) 0 = aff (-1) 0 * aff g t) : aff g t = 1 := by

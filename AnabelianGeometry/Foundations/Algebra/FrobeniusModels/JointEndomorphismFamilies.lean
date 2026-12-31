@@ -24,14 +24,6 @@ structure JointEndomorphismFamily where
 
 variable {X om Md Mu Mt Mv G PP}
 
-def JointEndomorphismFamily.mul (B B' : JointEndomorphismFamily X om Md Mu Mt Mv G PP) : JointEndomorphismFamily X om Md Mu Mt Mv G PP where
-  Bd κ := B.Bd κ * B'.Bd κ
-  Bu κ := B.Bu κ * B'.Bu κ
-  Bt κ := B.Bt κ * B'.Bt κ
-  TargetEndomorphism j κ := B.TargetEndomorphism j κ * B'.TargetEndomorphism j κ
-  cg g := B.cg g * B'.cg g
-  cp P := B.cp P * B'.cp P
-
 end
 
 end Hzk

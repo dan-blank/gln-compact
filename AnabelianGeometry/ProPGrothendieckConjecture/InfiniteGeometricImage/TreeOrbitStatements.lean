@@ -21,9 +21,4 @@ structure FiniteOrbitTree (p : ℕ) (B : Type) [Group B] [TopologicalSpace B] wh
   con : ∀ f : V → ZMod p, IsLocallyConstant f → f ∘ t = f ∘ o → ∀ v w, f v = f w
   sur : ∀ h : E → ZMod p, IsLocallyConstant h → ∃ f : V → ZMod p, IsLocallyConstant f ∧ f ∘ t - f ∘ o = h
 attribute [instance] FiniteOrbitTree.v1 FiniteOrbitTree.v2 FiniteOrbitTree.v3 FiniteOrbitTree.v4 FiniteOrbitTree.v5 FiniteOrbitTree.v6 FiniteOrbitTree.e1 FiniteOrbitTree.e2 FiniteOrbitTree.e3 FiniteOrbitTree.e4 FiniteOrbitTree.e5 FiniteOrbitTree.e6
-section
-variable {p : ℕ} [Fact p.Prime] (M : MarkedGroupWithDouble p)
-abbrev MarkedLevel := ProPLevel p (⋃₀ MarkedSurfaceGroups.In M.x)
-variable {M}
-end
 end ProPGrothendieck.SO.M

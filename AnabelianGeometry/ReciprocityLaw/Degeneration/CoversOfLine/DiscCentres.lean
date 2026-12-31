@@ -119,9 +119,6 @@ theorem smul_eq_comap (g : Γ) (V : ValuationSubring M) :
     g • V = V.comap (MulSemiringAction.toAlgHom (PadicAlgCl q) M g⁻¹ : M →+* M) :=
   SetLike.ext fun _ => ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem
 
-theorem extends_smul (g : Γ) (h : Extends q V) : Extends q (g • V) :=
-  smul_eq_comap q g V ▸ (extends_comap _).2 h
-
 theorem isEnd_smul (hg : g • t = t) (h : IsEnd q t V) : IsEnd q t (g • V) :=
   smul_eq_comap q g V ▸ (isEnd_comap _).2 (by simpa [inv_smul_eq_iff.2 hg.symm] using h)
 

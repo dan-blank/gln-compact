@@ -24,10 +24,6 @@ def TOW : Prop := ∀ {R A : Type} [CommRing R] [Algebra ℂ R] [CommRing A] [Al
   ∀ {Y : Type} [TopologicalSpace Y] (p : C(Y, Pts A)), IsCoveringMap p → (∀ x, Finite (p ⁻¹' {x})) →
   REp (⟨fun y => (Pts.res (p y) : Pts R), Pts.continuous_res.comp p.continuous⟩ : C(Y, Pts R)) → REp p
 
-def PRIM : Prop := ∀ {A : Type} [CommRing A] [Algebra ℂ A] [Algebra.Smooth ℂ A]
-  {Y : Type} [TopologicalSpace Y] (p : C(Y, Pts A)), IsCoveringMap p → (∀ x, Finite (p ⁻¹' {x})) →
-  ∀ b ∈ IntFun p, (∀ y y' : Y, p y = p y' → b y = b y' → y = y') → REp p
-
 def FiniteEtaleDef3 : Prop := ∀ {A B C : Type} [CommRing A] [Algebra ℂ A] [Algebra.Smooth ℂ A]
   [CommRing B] [Algebra ℂ B] [Algebra A B] [IsScalarTower ℂ A B]
   [CommRing C] [Algebra ℂ C] [Algebra A C] [IsScalarTower ℂ A C] [Algebra B C] [IsScalarTower A B C] [IsScalarTower ℂ B C],

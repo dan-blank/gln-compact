@@ -15,5 +15,4 @@ def ForAllMapsOverTower (n : ℕ) (T : ℕ → Set ℕ → (_ _ _ _ _ _ : Prop) 
     (∀ s t, φ s = j t → ∀ x y : algebraicClosure K Ω', (y : Ω') = t x → (e y : Ω) = s (e x)) →
     T p P (C' = ∅) (Algebra.trdeg K L = 1) (HasTripodInfiniteImage {p} K) (HasInfiniteOuterImage₂ P L' C') (MissesAlgebraicNumber K)
       (∃! f : L' →ₐ[K] L, ∃ θ : Ω' →ₐ[K] Ω, (∀ x : algebraicClosure K Ω', θ x = e x) ∧ (∀ z : L', θ z = f z) ∧ ∀ s t, (∀ x, θ (t x) = s (θ x)) → j t = φ s)
-def TowerMapsGeometric : Prop := ∀ n, ForAllMapsOverTower n fun _ P _ _ t i m g => i ∨ t ∨ P = Set.univ ∧ m → g
 end ProPGrothendieck.HyperbolicCurves

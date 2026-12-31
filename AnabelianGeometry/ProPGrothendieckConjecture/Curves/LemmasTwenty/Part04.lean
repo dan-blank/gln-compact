@@ -25,8 +25,6 @@ def SL : Prop := CurveTowers.F.ForAllDerivationFields fun p _ F _ _ v D L => ∀
 def SmoothLayersFormModPower : Prop := AV fun p _ Y T v D ζ U s => (∃ I : Subgroup Y.Q, I = DistinguishedElements T v ∧ IsClosed (I : Set Y.Q) ∧ ∀ d ∈ I, ∀ a, v (T.af d a) = v a) ∧ (∀ d ∈ U, ∀ a, D (T.af d a) = T.af d (D a)) ∧
   (∀ O : OpenSubgroup Y.Q, O.toSubgroup ≤ U → (∃ s', IsSmoothWithCoordinate v D (fx _ T.af O) s') ∧ (DistinguishedElements T v ∩ U ⊆ O → IsSmoothWithCoordinate v D (fx _ T.af O) s)) ∧
   ∀ (e : U →* Multiplicative ℤ_[p]) m, Continuous e → (∃ y, Km T ζ e m y) ∧ ∀ r y, Km T ζ e m y → v (p ^ m * D s) < r → IsLeadApproximation T v D ζ e (p ^ m * D y / y) r
-def SmallSizesGiveTotalInertia : Prop := AV fun p _ Y T v D _ U s => ∀ N : Subgroup Y.Q, N ≤ U → IsClosed (N : Set Y.Q) → (N.subgroupOf U).Normal → (∀ y ∈ fx (Qb p) T.af N, y ^ p ∈ fx (Qb p) T.af U → v (D y / y) ≤ v (D s) → y ∈ fx (Qb p) T.af U) →
-  ∀ u ∈ U, ∃ d ∈ DistinguishedElements T v, d⁻¹ * u ∈ N
 def ForAllTowersWithRadii (R : ∀ (p : ℕ) [Fact p.Prime] (Y : Su p) (T : BranchedGaloisCover (Qb p) Y.Q) (J : Type), (J → AbsoluteValue T.KK ℝ) → Derivation (Qb p) T.KK T.KK → (ℕ → Qb p) → (J → ℝ) → (_ _ : Subgroup Y.Q) → (J → T.KK) → Prop) : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (Y : Su p) (T : BranchedGaloisCover (Qb p) Y.Q) (J : Type) [Finite J] (v : J → AbsoluteValue T.KK ℝ) D (ζ : ℕ → Qb p) (r : J → ℝ) N (U : OpenSubgroup Y.Q) (s : J → _), (∀ m, IsPrimitiveRoot (ζ m) (p ^ m) ∧ ζ (m + 1) ^ p = ζ m) →
     N ≤ U → (N.subgroupOf U.toSubgroup).Normal → EveryKillingClassIsNorm p N U.toSubgroup → (∀ j, IsNonarchimedean (v j) ∧ (∀ c : Qb p, v j (algebraMap _ _ c) = ‖c‖) ∧ 0 < r j ∧ IsSmoothWithCoordinate (v j) D (fx _ T.af U) (s j) ∧ ∀ u ∈ U, ∃ d ∈ DistinguishedElements T (v j), d⁻¹ * u ∈ N) →

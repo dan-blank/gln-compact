@@ -70,7 +70,6 @@ def SemisimpleOnJets (M : Dat p) : Prop := ∀ ζ : Fin M.h → ℂ_[p], (∃ k 
 def Fib (M : Dat p) : Prop := M.h = M.n + 2 ∧ ∀ ψ : Fin M.R → ℂ_[p],
     (∀ k, ∑ r, ψ r * GaussFieldAbelConverse.zc p (MvPowerSeries.constantCoeff (M.ρ k r)) = 0) ↔ ∃ c, ∀ r, ψ r = form c (M.δ r)
 
-def Jet_Cut : Prop := ∀ (X : Ctx p) (M : Mod X), SemisimpleOnJets p M.toDat
 def KoszulAnyGenusOfSemisimpleJets : Prop := ∀ M : Dat p, SemisimpleOnJets p M → Fib p M → M.L1
 def KoszulWeightMultiplicityOfSemisimpleJets : Prop := ∀ M : Dat p, SemisimpleOnJets p M → Fib p M → ∀ b : ℕ, 1 ≤ b →
     M.L2 b (Module.finrank ℂ_[p] (Module.End.eigenspace (Matrix.toLin' M.N) (-(b : ℂ_[p]))) - 1)
@@ -107,7 +106,6 @@ def Rel_Cut : Prop := ∀ (X : Ctx p) (V : Subgroup X.F), IsOpen (V : Set X.F) �
             D (q k * SenOperatorDepthTwo.w21_x X.gen * (q k)⁻¹)
 
 def ExOf_Cut : Prop := SenMatrixExists₂ p → Fun_Cut p → Sec_Cut p → Ab_Cut p → Rel_Cut p → T0.ThickLeafModulesExist p
-def LocOf_Cut : Prop := Jet_Cut p → KoszulAnyGenusOfSemisimpleJets p → KoszulWeightMultiplicityOfSemisimpleJets p → Ab_Cut p → Rel_Cut p → EigenbasisWeightCount p
 def ShOf_Cut : Prop := Fun_Cut p → Rel_Cut p → EigenbasisWeightCount p → ClassesStatement p → SeparatedSubgroupShrinking p
 end
 end AbsoluteGrothendieck.OpenSubgroupModule

@@ -1,4 +1,3 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.CyclotomicSecondHomology
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.CoveringInertiaStatements
 
 noncomputable section
@@ -7,8 +6,6 @@ open Filter Topology IntermediateField ProPGrothendieck.SenTheoryCharts ProPGrot
 open scoped Matrix
 section
 variable {p : ℕ} [Fact p.Prime] (Y : ClosedProPSurfaceGroup p)
-def Og {E : Type} (κ : E → MulAut Y.Q) (G : Set E) : Prop := ∃ N : ℕ, ∀ u v : Fin Y.g → Y.Q, (∀ l m : Y.ContinuousPadicHom, om p u v l.1 m.1 = om p Y.a Y.b l.1 m.1) →
-  (∀ (l : Y.ContinuousPadicHom) i, (p : ℤ_[p]) ^ N ∣ (l.1 (u i / Y.a i)).toAdd ∧ (p : ℤ_[p]) ^ N ∣ (l.1 (v i / Y.b i)).toAdd) → ∃ e ∈ G, ∀ (l : Y.ContinuousPadicHom) i, l.1 (κ e (Y.a i)) = l.1 (u i) ∧ l.1 (κ e (Y.b i)) = l.1 (v i)
 variable {Y} (Z : Ac Y) (A : Subgroup Z.E) (c : MulAut Y.Q)
 def CommutesInOuterGroup : Prop := ∀ e ∈ A, ∃ q, c * Z.κ e = Z.κ e * c * MulAut.conj q
 def CommutesOnHomology : Prop := ∀ O : OpenSubgroup Y.Q, (∀ κ : MulAut Y.Q, Continuous κ → ∀ u ∈ O, κ u ∈ O) → Z.HoldsNearOne A fun e => ∀ l : Y.Q → ℂ_[p], NodalCurveWithGroup.IsCharacterCocyclePair O.toSubgroup 1 l → ∀ u ∈ O, l (Z.κ e (c u)) = l (c (Z.κ e u))

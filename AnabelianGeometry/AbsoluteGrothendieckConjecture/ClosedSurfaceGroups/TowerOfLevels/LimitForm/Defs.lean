@@ -9,30 +9,6 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.CompleteCurveLocalTheorem.CrossedProductTowers Filter Topology Matrix
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
-variable {X : Ctx p} {A : Arith X.toBase}
-
-theorem yy_largeWeight (Φ : Ap A) (t : ℕ) : ∀ l j, j ∉ Set.range (Φ.ι0 l) → t ≤ Φ.e t l j
-  | 0, j, h => absurd ⟨j, rfl⟩ h
-  | l + 1, j, h => by
-    by_cases hj : j ∈ Set.range (Φ.s l).ι
-    · obtain ⟨j', rfl⟩ := hj
-      rw [Φ.eι]
-      refine yy_largeWeight Φ t l j' fun ⟨b, hb⟩ => h ⟨b, ?_⟩
-      change (Φ.s l).ι (Φ.ι0 l b) = _
-      rw [hb]
-    · exact Φ.big t l j hj
-
-end
-end AbsoluteGrothendieck.CompleteCurveLocalTheorem.LevelTower.Yy
-end
-
-section
-
-namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.LevelTower.Yy
-open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0
-  AbsoluteGrothendieck.CompleteCurveLocalTheorem.CrossedProductTowers Filter Topology Matrix
-noncomputable section
-variable {p : ℕ} [Fact p.Prime]
 
 theorem isChow_map_galoisExtendCompletion {X : Ctx p} {M : L0.Mod X} (z : Pt M) (δ : ℕ) (Ch : BigradedPolynomial p (M.d + 1)) (hC : IsChow p z δ Ch)
     (σ : padicAbsGaloisGroup p) (γ : z.G.CC ≃+* z.G.CC) (h1 : ∀ a, γ (z.G.io a) = z.G.io (σ • a)) (h2 : ∀ j, γ (z.G.θ j) = z.G.θ j)

@@ -182,35 +182,4 @@ theorem Cover.IsSmooth.isIsotrivial (hg : 2 ≤ g) (hW : W.IsSmooth g) {ι : Typ
     ring
   exact ⟨c', (IsLocalization.map_units L b).mul_right_cancel (by rw [e, Algebra.smul_def, map_mul]; rfl)⟩
 
-omit [IsDomain A] in
-theorem Cover.isIsotrivial_of_generic (hg : 2 ≤ g) [Algebra k K] {η : A →ₐ[k] K} (hη : Function.Injective η)
-    (hW : (W.map (η : A →+* K)).IsSmooth g) (h : ∀ δ : Derivation k K K, ∃ ξ ∈ degreeLE G n K 2,
-      W.Lifts (η : A →+* K) (δ.toLinearMap.toAddMonoidHom.comp (η : A →+* K)) ξ) : W.IsIsotrivial k g := by
-  refine of_derivations hg (η := (η : A →+* K)) hη hW (fun δ : Derivation k K K => δ.restrictScalars ℤ) h fun a =>
-    ⟨fun ha => by_contra fun tr => ?_, by rintro ⟨c, rfl⟩; simp⟩
-  obtain ⟨δ, hδ⟩ := exists_derivation_eq_one (transcendental_iff_notMem_range.2 (η.comp_algebraMap ▸ tr))
-  exact one_ne_zero (hδ.symm.trans (ha δ))
-
-theorem Cover.IsSmooth.isIsotrivial_of_finiteType (hg : 2 ≤ g) [Algebra.FiniteType k A] (hW : W.IsSmooth g)
-    (h : ∀ δ : Derivation k A A, ∃ ξ ∈ degreeLE G n A 2, W.Lifts (.id A) δ.toLinearMap.toAddMonoidHom ξ) :
-    W.IsIsotrivial k g := by
-  refine hW.isIsotrivial hg id h fun a b hb hab => by_contra fun ne => ?_
-  let L := FractionRing A
-  have := Algebra.charZero_of_charZero k L
-  have := Algebra.FiniteType.isNoetherianRing k A
-  have := Module.finitePresentation_of_finite A Ω[A⁄k]
-  obtain ⟨D, hD⟩ := exists_derivation_eq_one (K := k) (x := algebraMap A L a / algebraMap A L b) <|
-    transcendental_iff_notMem_range.2 fun ⟨c, hc⟩ => ne ⟨c, IsFractionRing.injective A L <| by
-      rw [Algebra.smul_def, map_mul, ← IsScalarTower.algebraMap_apply, hc, div_mul_cancel₀ _ (by simpa)]⟩
-  obtain ⟨l, s, hl⟩ := Module.FinitePresentation.exists_lift_of_isLocalizedModule (nonZeroDivisors A)
-    (Algebra.linearMap A L) (D.compAlgebraMap A).liftKaehlerDifferential
-  have e (a) : algebraMap A L (l.compDer (KaehlerDifferential.D k A) a) = algebraMap A L s * D (algebraMap A L a) := by
-    simpa [Submonoid.smul_def, Algebra.smul_def (A := L)] using congr($hl (.D k A a))
-  have := congrArg (algebraMap A L) (hab (l.compDer (KaehlerDifferential.D k A)))
-  simp only [id, map_mul, e] at this
-  rw [Derivation.leibniz_div] at hD
-  refine right_ne_zero_of_mul_eq_one hD ((IsLocalization.map_units L s).mul_left_cancel ?_)
-  simp only [smul_eq_mul]
-  linear_combination this
-
 end MainClauses.AnabelianReciprocity.Forms.Moduli

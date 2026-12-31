@@ -54,24 +54,6 @@ theorem IsAbove.exists_btwn (hv : IsAbove v ℓ) {a b : ℝ} (ha : 0 ≤ a) (hab
 theorem Spectral.isNontrivial (hv : IsAbove v ℓ) : v.IsNontrivial :=
   (hv.exists_btwn le_rfl one_pos).imp fun _ h => ⟨v.pos_iff.1 h.1, h.2.ne⟩
 
-theorem exists_bounded_preimage {ι κ : Type} [Fintype ι] [Fintype κ] (v : AbsoluteValue Qbar ℝ)
-    (f : (ι → Qbar) →ₗ[Qbar] κ → Qbar) : ∃ c > 0, ∀ a ε, 0 ≤ ε → (∀ k, v (f a k) ≤ ε) →
-      ∃ b, f b = f a ∧ ∀ i, v (b i) ≤ c * ε := by
-  classical
-  obtain ⟨s, hs⟩ := f.rangeRestrict.exists_rightInverse_of_surjective f.range_rangeRestrict
-  obtain ⟨g, hg⟩ := s.exists_extend
-  obtain ⟨c, h0, hc⟩ := ((eventually_gt_atTop 0).and (eventually_all.2 fun i =>
-    eventually_ge_atTop (∑ k, v (g (fun j => if k = j then 1 else 0) i)))).exists
-  refine ⟨c, h0, fun a ε hε h => ⟨g (f a), ?_, fun i => ?_⟩⟩
-  · subst hg
-    exact congrArg Subtype.val (LinearMap.congr_fun hs (f.rangeRestrict a))
-  rw [g.pi_apply_eq_sum_univ, Finset.sum_apply]
-  refine (v.sum_le _ _).trans (le_trans ?_ (mul_le_mul_of_nonneg_right (hc i) hε))
-  rw [Finset.sum_mul]
-  refine Finset.sum_le_sum fun k _ => ?_
-  rw [Pi.smul_apply, smul_eq_mul, map_mul, mul_comm]
-  exact mul_le_mul_of_nonneg_left (h k) (v.nonneg _)
-
 theorem mem_polynomials_iff (hv : IsAbove v ℓ) {x : Fin d → W} {b : W} : b ∈ polynomials v x ↔
     ∃ Q : MvPolynomial (Fin d) Qbar, (∀ α, v (Q.coeff α) ≤ 1) ∧ MvPolynomial.aeval x Q = b := by
   constructor
@@ -147,10 +129,6 @@ theorem mem_regular_iff {b : W} : b ∈ regular C.x ↔ ∃ j, b ∈ degreeLE C.
   simp only [mem_degreeLE_iff, exists_and_left, iff_self_and]
   exact fun _ => ((tendsto_pow_atTop_atTop_of_one_lt one_lt_two).eventually
     (eventually_le C isNonarchimedean_degreeAbs b)).exists
-
-theorem finiteDimensional_degreeLE [Algebra.EssFiniteType Qbar W] (j : ℕ) :
-    FiniteDimensional Qbar (degreeLE C.x j) :=
-  finiteDimensional_sections ((isLinearSystem C).pow j).finite (IntermediateField.fg_top _ _)
 
 theorem exists_generators [Algebra.EssFiniteType Qbar W] : ∃ (n : ℕ) (g : Fin n → W),
     (∀ k, g k ∈ regular C.x) ∧ ∀ b ∈ regular C.x, ∃ Q : Fin n → MvPolynomial (Fin d) Qbar,

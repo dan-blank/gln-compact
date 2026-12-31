@@ -1,5 +1,4 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.FunctionFieldTower.Basic
 import AnabelianGeometry.Foundations.Curves.ConstantField.FrobeniusFixedSubfield
 import AnabelianGeometry.Foundations.Curves.ConstantField.AlgebraicClosure
 

@@ -101,43 +101,4 @@ theorem IsFraction.hasAdditionTheorem (hζ : IsFraction p ζ) (h : ∃ᵐ σ, Is
   let ⟨_, _, he, hr⟩ := hζ.exists_hasRelation h
   hr.hasAdditionTheorem hζ he
 
-theorem IsFraction.exists_denominator (hζ : IsFraction p ζ) (h : ∃ᵐ σ, IsRatioAt p σ ζ) :
-    ∃ Q, IsFraction p Q ∧ (∀ᶠ y in conull U, Q y ≠ 0) ∧
-      ∀ᵐ σ : Embedding, ∃ (ω : Curvature p U) (F G : U → ℂ), IsNilsequence ω F ∧ IsNilsequence ω G ∧
-        HasLimit σ (fun y => ζ y * Q y) F ∧ HasLimit σ Q G := by
-  obtain ⟨f, hf, he, hr⟩ := hζ.exists_hasRelation h
-  have hlim : ∀ᵐ σ, ∃ g : Fin 2 → U → ℂ, (∀ l, HasNilLimit p σ (f l) (g l)) ∧
-      ∃ ω : Fin 2 → Curvature p U, ∀ l, IsNilsequence (ω l) (g l) := by
-    filter_upwards [eventually_all.2 fun l => (hf l).2] with σ h
-    choose ω g hω hg using h
-    exact ⟨g, fun l => ⟨(hω l).isNil, hg l⟩, ω, hω⟩
-  obtain ⟨L, ⟨l, hl⟩, hL⟩ := hr.exists_expansion (fun l => (hf l).1)
-    (hlim.mono fun _ h => h.imp fun _ => And.left).frequently
-  obtain ⟨s, c, -, hc, h0, hσ⟩ := hL l hl 1 rfl
-  refine ⟨f 1, (hf 1).1, he.mono fun _ => And.left, ?_⟩
-  filter_upwards [hlim, (hc l).ae_limit_ne_zero h0] with σ ⟨g, hg, ω, hω⟩ h0
-  obtain ⟨C, hC, e⟩ := hσ σ g hg
-  have hother : ∀ l k : Fin 2, k ≠ l → k = l + 1 := by decide
-  have this (k) : IsNilsequence (ω (l + 1)) (g k) := by
-    obtain rfl | hk := eq_or_ne k l
-    swap
-    · exact hother l k hk ▸ hω k
-    by_cases hne : ω k = ω (k + 1)
-    · exact hne ▸ hω k
-    convert isNilsequence_zero (ω (k + 1)) using 1
-    refine eq_of_mul_eq_mul (hg k).1 (isNilsequence_zero 0).isNil (h0 _ (hC k).2) fun y => ?_
-    rw [← (hω k).component_self, e, mul_zero, neg_eq_zero]
-    exact Finset.sum_eq_zero fun l hl => by
-      simp [hother k l (Finset.ne_of_mem_erase hl), (hω _).component_of_ne hne]
-  exact ⟨_, _, _, this 0, this 1, Tendsto.congr' (he.mono fun y h => by simp only [(eq_div_iff h.1).1 h.2])
-    (hg 0).2, (hg 1).2⟩
-
-theorem IsFraction.ae_isRatioAt (hζ : IsFraction p ζ) (h : ∃ᵐ σ, IsRatioAt p σ ζ) :
-    ∀ᵐ σ, IsRatioAt p σ ζ := by
-  obtain ⟨Q, hQ, h0, h⟩ := hζ.exists_denominator h
-  filter_upwards [h, hQ.ae_limit_ne_zero h0.frequently, hζ.ae_boundedInDensity]
-    with σ ⟨ω, F, G, hF, hG, h1, h2⟩ h0 hb
-  refine ⟨ω, F, G, hF, hG, Function.ne_iff.2 (h0 G h2).exists, ?_⟩
-  exact sub_zero (0 : ℂ) ▸ (Tendsto.sub h1 (hb.tendsto_mul h2)).congr fun y => by rw [map_mul]; ring
-
 end MainClauses.AnabelianReciprocity.Forms.Theta

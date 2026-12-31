@@ -46,9 +46,6 @@ def continuousAut (α : MulAut P) (hα : Continuous α) : P ≃ₜ* P :=
 theorem continuous_mulAut_inv {α : MulAut P} (hα : Continuous α) : Continuous ⇑α⁻¹ :=
   (continuousAut α hα).symm.continuous
 
-theorem isProSurfaceGroup_iff_forms : IsProSurfaceGroup p g P ↔ Forms.IsProSurfaceGroup p g (.of P) :=
-  Iff.rfl
-
 namespace IsProSurfaceGroup
 
 theorem toForms (hP : IsProSurfaceGroup p g P) : Forms.IsProSurfaceGroup p g (.of P) := hP
@@ -229,24 +226,7 @@ theorem tendsto_generic_comp (e : P' ≃ₜ* P) :
   tendsto_generic.2 ⟨eventually_isOpen_ker.mono fun _ h => h.preimage e.continuous, fun y ⟨ε, hε⟩ =>
     eventually_apply_ne_one (y := e y) ⟨ε.comp e.symm, by simpa using hε⟩⟩
 
-theorem tendsto_generic_of_ker_eq {F : Character p P → Character p P}
-    (h : ∀ t x, F t x = 1 ↔ t x = 1) : Tendsto F (generic p P) (generic p P) := by
-  have (t : Character p P) : (F t).ker = t.ker := Subgroup.ext (h t)
-  simpa only [tendsto_generic, this, Ne, h, id] using tendsto_id (x := generic p P)
-
-theorem tendsto_generic_inv : Tendsto (·⁻¹) (generic p P) (generic p P) :=
-  tendsto_generic_of_ker_eq fun _ _ => inv_eq_one
-
-theorem tendsto_generic_map (σ : PadicAlgCl p ≃+* PadicAlgCl p) :
-    Tendsto (Units.map (σ : PadicAlgCl p →* PadicAlgCl p)).comp (generic p P) (generic p P) :=
-  tendsto_generic_of_ker_eq fun _ _ => map_eq_one_iff _ (Units.map_injective σ.injective)
-
 variable [IsTopologicalGroup P]
-
-theorem tendsto_generic_pow {n : ℕ} (hn : n ≠ 0) : Tendsto (· ^ n) (generic p P) (generic p P) :=
-  tendsto_generic.2 ⟨eventually_isOpen_ker.mono fun _ h =>
-    ((Character.isLocallyConstant h).comp (· ^ n)).isOpen_fiber 1,
-    fun _ hy => eventually_apply_pow_ne_one hy hn⟩
 
 namespace IsProSurfaceGroup
 
@@ -257,13 +237,6 @@ theorem eventually_pow_ne_one (hP : IsProSurfaceGroup p g P) (hg : 1 ≤ g) {n :
 
 theorem eventually_ne_one (hP : IsProSurfaceGroup p g P) (hg : 1 ≤ g) : ∀ᶠ t in generic p P, t ≠ 1 := by
   simpa using hP.eventually_pow_ne_one hg one_ne_zero
-
-theorem tendsto_orderOf [CompactSpace P] (hP : IsProSurfaceGroup p g P) (hg : 1 ≤ g) :
-    Tendsto orderOf (generic p P) atTop := tendsto_atTop.2 fun n => by
-  filter_upwards [eventually_isOpen_ker, hP.eventually_pow_ne_one hg n.factorial_ne_zero] with t ht h
-  obtain ⟨r, hr⟩ := Character.exists_pow_eq_one hP.1 ht
-  exact le_of_not_ge fun le => h <| orderOf_dvd_iff_pow_eq_one.1 <|
-    Nat.dvd_factorial (isOfFinOrder_iff_pow_eq_one.2 ⟨_, NeZero.pos _, hr⟩).orderOf_pos le
 
 end IsProSurfaceGroup
 end MainClauses.AnabelianReciprocity.ProP

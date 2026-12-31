@@ -65,10 +65,6 @@ theorem comp (hf : IsIwasawa f) {α : MulAut P} (hα : Continuous α) :
   rw [linearCombination_mapDomain]
   exact h _ fun _ hy => ht hy
 
-theorem congr [IsTopologicalGroup P] (hf : IsIwasawa f)
-    (h : ∀ t : Character p P, IsOpen (t.ker : Set P) → f t = f' t) : IsIwasawa f' := fun U =>
-  (hf U).imp fun _ hμ t ht => (h t (Subgroup.isOpen_mono ht U.isOpen')).symm.trans (hμ t ht)
-
 end IsIwasawa
 
 variable (p P) in

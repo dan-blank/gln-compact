@@ -131,9 +131,6 @@ theorem range_inclusion : (inclusion M).range = Γ.group v := by
 
 theorem inclusion_mem (x : X'.Δ) : inclusion M x ∈ Γ.group v := (range_inclusion M).le ⟨x, rfl⟩
 
-theorem inclusion_conjNormal (e : X'.E) (x : X'.Δ) :
-    inclusion M (conjNormal e x) = conjNormal (M.map e) (inclusion M x) := Subtype.ext (by simp)
-
 theorem exists_equiv : ∃ e : Γ.group v ≃ₜ* X'.Δ, ∀ x, inclusion M (e x) = x := by
   let e := (MonoidHom.ofInjective (inclusion_injective M)).trans (.subgroupCongr (range_inclusion M))
   have he : Continuous e.toEquiv := (continuous_inclusion M).subtype_mk _

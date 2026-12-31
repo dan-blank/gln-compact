@@ -20,18 +20,4 @@ theorem Ine.rs {L l : Type} [Field L] [Field l] {θ : L ≃+* L} {R : ValuationS
   forall₂_congr fun f hf => (hr.eq_iff ((k f).2 hf) hf).symm
 theorem sg_refl_of_ine_of_fx {K k : Type} [Field K] [Field k] {O : ValuationSubring K} {π : K → k} {T : DiscTree₂ K} {B : Finset K} {σ : RingAut K} (hπ : IsResidueMap₂ O π) (hT : IsTreeOfFinset O π T B) (h : Ine σ O) (x : FixesCentresAndRadii T σ) :
     NodalCurveReduction.PreservesTreeAndInducesResidue O π T σ (RingEquiv.refl k) := ⟨h.kp, (Ine.rs hπ h.kp).1 h, x, fun j e => (hT.up j e).2⟩
-theorem ringAut_pow_apply_of_fixed₂ {L : Type} [Field L] {θ : RingAut L} {z : L} (h : θ z = z) (n : ℕ) : (θ ^ n) z = z := by
-  induction n with
-  | zero => rfl
-  | succ n ih => rw [pow_succ, RingAut.mul_apply, h, ih]
-theorem HasFiniteOrbits₂.fin {L : Type} [Field L] {θ : RingAut L} (h : HasFiniteOrbits₂ θ) {S : Set L} (hS : S.Finite) : ∃ c : ℕ, c ≠ 0 ∧ ∀ z ∈ S, (θ ^ c) z = z := by
-  induction S, hS using Set.Finite.induction_on with
-  | empty => exact ⟨1, one_ne_zero, by simp⟩
-  | @insert a S _ _ ih =>
-    obtain ⟨c, c0, hc⟩ := ih
-    obtain ⟨n, n0, hn⟩ := h a
-    refine ⟨c * n, mul_ne_zero c0 n0, ?_⟩
-    rintro z (rfl | hz)
-    · rw [mul_comm, pow_mul]; exact ringAut_pow_apply_of_fixed₂ hn c
-    · rw [pow_mul]; exact ringAut_pow_apply_of_fixed₂ (hc z hz) n
 end ProPGrothendieck.CurveFamilyReduction

@@ -110,13 +110,6 @@ theorem constantProjection_surjective [CharZero k] [Normal F E] (hF : IsCurve k 
   rw [h1, IntermediateField.fixingSubgroup_bot] at h2
   exact MonoidHom.range_eq_top.1 h2.symm
 
-theorem exists_carries_constantProjection_eq_one [Normal F E] (ι : AlgebraicClosure k →ₐ[k] E) {w w' : ValuationSubring E}
-    (h : ∀ x ∈ IntermediateField.adjoin F (Set.range ι), x ∈ w ↔ x ∈ w') :
-    ∃ g : E ≃ₐ[F] E, pr F ι g = 1 ∧ Carries g w w' := by
-  have : Normal (IntermediateField.adjoin F (Set.range ι)) E := Normal.tower_top_of_normal F _ E
-  obtain ⟨g, hg⟩ := exists_conj (F := IntermediateField.adjoin F (Set.range ι)) fun a => h a a.2
-  exact ⟨g.restrictScalars F, (constantProjection_eq_iff ι _ _).2 fun a => g.commutes ⟨ι a, IntermediateField.subset_adjoin _ _ ⟨a, rfl⟩⟩, hg⟩
-
 theorem IsCurve.isAlgebraic_adjoin [Algebra.IsAlgebraic F E] (hF : IsCurve k F) {x : E} (hx : Transcendental k x) :
     Algebra.IsAlgebraic k⟮x⟯ E := by
   obtain ⟨t, ht, hfin⟩ := hF.finite

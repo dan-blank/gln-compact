@@ -8,35 +8,14 @@ open MvPolynomial
 
 variable {σ k : Type} [Field k] {S T : Set (σ → k)} {r : ℕ}
 
-theorem hasDimLE_empty : HasDimLE (∅ : Set (σ → k)) r := fun _ => ⟨1, one_ne_zero, by simp⟩
-
 theorem HasDimLE.mono (h : HasDimLE T r) (hST : S ⊆ T) : HasDimLE S r := fun I =>
   (h I).imp fun _ hf => ⟨hf.1, fun x hx => hf.2 x (hST hx)⟩
-
-theorem HasDimLE.of_le {r' : ℕ} (h : HasDimLE S r) (hr : r ≤ r') : HasDimLE S r' := by
-  intro I
-  have hr' := Nat.succ_le_succ hr
-  obtain ⟨f, hf, hS⟩ := h (I ∘ Fin.castLE hr')
-  refine ⟨rename (Fin.castLE hr') f, ?_, fun x hx => ?_⟩
-  · exact (map_ne_zero_iff _ (rename_injective _ (Fin.castLE_injective hr'))).2 hf
-  · rw [eval_rename]
-    exact hS x hx
 
 theorem HasDimLE.union (hS : HasDimLE S r) (hT : HasDimLE T r) : HasDimLE (S ∪ T) r := by
   intro I
   obtain ⟨f, hf, hS⟩ := hS I
   obtain ⟨f', hf', hT⟩ := hT I
   exact ⟨f * f', mul_ne_zero hf hf', fun x hx => by simpa using hx.imp (hS x) (hT x)⟩
-
-theorem hasDimLE_iUnion {ι : Type} [Finite ι] {S : ι → Set (σ → k)} (h : ∀ i, HasDimLE (S i) r) :
-    HasDimLE (⋃ i, S i) r := by
-  intro I
-  have := Fintype.ofFinite ι
-  choose f hf hS using fun i => h i I
-  refine ⟨∏ i, f i, Finset.prod_ne_zero_iff.2 fun i _ => hf i, fun x hx => ?_⟩
-  obtain ⟨i, hi⟩ := Set.mem_iUnion.1 hx
-  rw [map_prod]
-  exact Finset.prod_eq_zero (Finset.mem_univ i) (hS i x hi)
 
 theorem HasDimLE.not_algebraicIndependent (h : HasDimLE S r) {A : Type} [CommRing A] [Algebra k A]
     {x : σ → A} (hx : ∀ f ∈ vanishingIdeal k S, aeval x f = 0) (I : Fin (r + 1) → σ) :
@@ -76,21 +55,6 @@ theorem hasDimLE_of_primes (h : ∀ P : Ideal (MvPolynomial σ k), P.IsPrime →
   refine h P hP hle I ((algebraicIndependent_genericPoint_iff P I).2 fun f hf => ?_)
   by_contra hf0
   exact Set.disjoint_left.1 hdisj hf ⟨f, mem_nonZeroDivisors_of_ne_zero hf0, rfl⟩
-
-theorem hasDimLE_of_fields (h : ∀ (K : Type) [Field K] [IsAlgClosed K] [Algebra k K] (x : σ → K),
-    (∀ f ∈ vanishingIdeal k S, aeval x f = 0) →
-      ∀ I : Fin (r + 1) → σ, ¬AlgebraicIndependent k (x ∘ I)) : HasDimLE S r := by
-  have embed (A : Type) [CommRing A] [IsDomain A] [Algebra k A] :
-      ∃ (K : Type) (_ : Field K) (_ : IsAlgClosed K) (_ : Algebra k K) (φ : A →ₐ[k] K),
-        Function.Injective φ :=
-    ⟨AlgebraicClosure (FractionRing A), inferInstance, inferInstance, inferInstance,
-      (IsScalarTower.toAlgHom k (FractionRing A) _).comp (IsScalarTower.toAlgHom k A _),
-      (algebraMap (FractionRing A) (AlgebraicClosure (FractionRing A))).injective.comp
-        (IsFractionRing.injective A (FractionRing A))⟩
-  refine hasDimLE_of_primes fun P hP hle I hI => ?_
-  obtain ⟨K, _, _, _, φ, hφ⟩ := embed (MvPolynomial σ k ⧸ P)
-  refine h K (fun i => φ (Dimension.genericPoint P i)) (fun f hf => ?_) I (hI.map' hφ)
-  rw [← comp_aeval_apply, aeval_genericPoint, Ideal.Quotient.eq_zero_iff_mem.2 (hle hf), map_zero]
 
 theorem HasDimLE.trdeg_le (h : HasDimLE S r) {A : Type} [CommRing A] [IsDomain A] [Algebra k A]
     {x : σ → A} (hx : ∀ f ∈ vanishingIdeal k S, aeval x f = 0)

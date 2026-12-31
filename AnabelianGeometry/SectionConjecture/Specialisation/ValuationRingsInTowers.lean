@@ -83,9 +83,6 @@ theorem exists_act {F F' L L' : Type} [Field F] [Field F'] [Field L] [Field L'] 
 def Conj : Prop := ∀ (F L : Type) [Field F] [Field L] [Algebra F L] [Normal F L] (w w' : ValuationSubring L),
   w.comap (algebraMap F L) = w'.comap (algebraMap F L) → ∃ σ : L ≃ₐ[F] L, ∀ x, σ x ∈ w' ↔ x ∈ w
 
-theorem mem_stab {F L : Type} [Field F] [Field L] [Algebra F L] {w : ValuationSubring L} {σ : L ≃ₐ[F] L} :
-    σ ∈ stab F w ↔ ∀ x, σ x ∈ w ↔ x ∈ w := Iff.rfl
-
 section tower
 variable {F M L : Type} [Field F] [Field M] [Field L] [Algebra F M] [Algebra M L] [Algebra F L] [IsScalarTower F M L] [Normal F M]
 

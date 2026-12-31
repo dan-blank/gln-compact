@@ -101,7 +101,6 @@ end ortho
 section red
 variable {L L' : Type} [Field L] [Field L'] {R : Red L L'} {x y : L} {x' y' : L'}
 
-lemma s_mem (h : R.Sends x x') : x ∈ R.W := h.1
 lemma s_of_mem (h : x ∈ R.W) : ∃ x', R.Sends x x' := ⟨_, h, rfl⟩
 lemma s_unique (h : R.Sends x x') (h' : R.Sends x y') : x' = y' := h.2.symm.trans h'.2
 lemma s_zero_iff : R.Sends x 0 ↔ x ∈ R.W.nonunits :=
@@ -112,8 +111,6 @@ lemma s_zero : R.Sends 0 0 := s_zero_iff.2 (zero_mem _)
 lemma s_one : R.Sends 1 1 := ⟨one_mem _, map_one R.r⟩
 lemma s_add (h : R.Sends x x') (h' : R.Sends y y') : R.Sends (x + y) (x' + y') :=
   ⟨add_mem h.1 h'.1, by rw [← h.2, ← h'.2, ← map_add]; rfl⟩
-lemma s_sub (h : R.Sends x x') (h' : R.Sends y y') : R.Sends (x - y) (x' - y') :=
-  ⟨sub_mem h.1 h'.1, by rw [← h.2, ← h'.2, ← map_sub]; rfl⟩
 lemma s_mul (h : R.Sends x x') (h' : R.Sends y y') : R.Sends (x * y) (x' * y') :=
   ⟨mul_mem h.1 h'.1, by rw [← h.2, ← h'.2, ← map_mul]; rfl⟩
 lemma s_pow (h : R.Sends x x') (n : ℕ) : R.Sends (x ^ n) (x' ^ n) := by

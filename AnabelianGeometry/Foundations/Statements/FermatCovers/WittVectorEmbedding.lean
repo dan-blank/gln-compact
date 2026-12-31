@@ -4,7 +4,12 @@ import AnabelianGeometry.Foundations.PadicHodgeTheory.LocalFrobeniusModules.Admi
 import AnabelianGeometry.Foundations.PadicHodgeTheory.LocalFrobeniusModules.DenseProducts
 import AnabelianGeometry.Foundations.Statements.KummerTheory.LocalCharacters
 import AnabelianGeometry.Foundations.Algebra.RamifiedWittVectors.Digits
-import AnabelianGeometry.Foundations.Statements.FermatCovers.EmbeddingRing
+import AnabelianGeometry.Foundations.Statements.Places.Basic
+import AnabelianGeometry.Foundations.GaloisCohomology.ContinuousCocycles.Defs
+import AnabelianGeometry.Foundations.FundamentalGroups.ProLQuotient.AdmissibleSubgroups
+import AnabelianGeometry.Foundations.FundamentalGroups.MultiplicityOneTower.LevelsAndTraceFunctions
+import AnabelianGeometry.Foundations.FundamentalGroups.TowerPlaces.Statement
+import AnabelianGeometry.Foundations.Curves.WeilBound.Defs
 
 namespace PadicSections
 namespace G

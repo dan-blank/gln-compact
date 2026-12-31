@@ -147,12 +147,6 @@ theorem finrank_quadratic {K : Type} [Field K] [CharZero K] {W : Cover G n K} {�
   rw [← finrank_baseChange (R := AlgebraicClosure K), finrank_of_isBaseChangeOf (h.quadratic_map _).2.2,
     finrank_quadratic_closed (h.map _)]
 
-theorem rankAtStalk_quadratic {W : Cover G n A} {Δ : A[X]} (h : W.IsStable g Δ) (p : PrimeSpectrum A) :
-    Module.rankAtStalk W.quadratic p = 3 * g - 3 := by
-  obtain ⟨_, _, H⟩ := h.quadratic_map (algebraMap A p.asIdeal.ResidueField)
-  have := charZero_of_injective_ringHom (algebraMap ℚ p.asIdeal.ResidueField).injective
-  exact (rankAtStalk_eq p).trans ((finrank_of_isBaseChangeOf H).trans (h.map _).finrank_quadratic)
-
 theorem eq_zero_of_trace {K : Type} [Field K] [CharZero K] {W : Cover G n K} {Δ : K[X]}
     (h : W.IsStable g Δ) {q : Series G n K} (hq : q ∈ W.quadratic) (h₀ : ∑ i, sheet i q = 0) : q = 0 := by
   obtain ⟨η, H⟩ := exists_isGenerator h.toIsAdmissible

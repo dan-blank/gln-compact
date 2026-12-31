@@ -1,5 +1,7 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Families.ExponentCalculus.FixedPointBrackets
+import AnabelianGeometry.Foundations.Families.ExponentCalculus.Statements
+import AnabelianGeometry.Foundations.LFunctions.PermutationZeta.Statements
+import AnabelianGeometry.Foundations.Families.DefinableFunctions.BasisOrders
 
 noncomputable section
 set_option linter.unusedSectionVars false
@@ -14,8 +16,6 @@ variable {p l n : ℕ} {K : Type} [Field K] {E : Type} [Group E] [TopologicalSpa
   [IsTopologicalGroup E] {π : E →* HE.GK K}
 
 namespace PointExtensionValues
-
-open SupportedGroupRingBracket BracketAtFixedPoints
 
 variable (X : ExponentCalculusContext p l n π)
 

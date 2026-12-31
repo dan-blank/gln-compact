@@ -39,8 +39,4 @@ def Fixes : Prop :=
 def FieldForm : Prop :=
   ∀ (K F : Type) [Field K] [NumberField K] [Field F] [Algebra K F], IsCurve K F → 2 ≤ genus K F → Fixes K F
 
-def LocalForm : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (k F : Type) [Field k] [Algebra ℚ_[p] k] [FiniteDimensional ℚ_[p] k] [Field F] [Algebra k F],
-    IsCurve k F → 2 ≤ genus k F → Fixes k F
-
 end SectionsAndComplements.FunctionField₂

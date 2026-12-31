@@ -1,5 +1,4 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.GoodReduction.Statement
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.DivisorClasses.PicardStatements
 
 namespace AbsoluteGrothendieck.CurvePlaceCharts
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.CurvePicardCorrespondences Polynomial Filter Topology

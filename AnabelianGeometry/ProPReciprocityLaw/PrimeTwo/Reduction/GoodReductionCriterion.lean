@@ -87,16 +87,4 @@ theorem goodReductionTestOnNineTorsion : GoodReductionTestOnNineTorsion₂ ι :=
     ← tropicalTheta_add_of_eq_zero ι h₃ hΩ (zero 0)]
   simp
 
-theorem goodReductionOfQuotient : GoodReductionOfQuotient ι := by
-  intro g g' Ω Ω' α hΩ hΩ' hα onto good
-  have num : α.num.map Int.cast = (α.den : ℚ) • α := by
-    ext i j
-    rw [Matrix.smul_apply, ← α.num_div_den i j, smul_eq_mul, mul_div_cancel₀ _ (Nat.cast_ne_zero.2 α.den_ne_zero)]
-    rfl
-  obtain ⟨A, hA⟩ := num ▸ hα.smul α.den
-  obtain ⟨C, hC⟩ := isLipschitz_distSq ι h₃ hΩ hΩ' (φ := α.num) ⟨A, .trans (congrArg _ (by ext; simp)) hA⟩
-  refine (goodReduction_iff_distSq ι h₃ hΩ').2 fun y => le_antisymm ?_ ((isFlat_distSq ι h₃ hΩ').nonneg _)
-  obtain ⟨x, hx⟩ := onto ((α.den⁻¹ : ℚ) • y)
-  simpa [(goodReduction_iff_distSq ι h₃ hΩ).1 good, num, smul_mulVec, hx, α.den_ne_zero] using hC x
-
 end MainClauses.AnabelianReciprocity.ProP.Two

@@ -103,12 +103,4 @@ theorem point (hB : B) (hU : U) (hC : ConstExt) (hk : #k ≤ 𝔠) (hF : IsCurve
 
 end SectionLocalPoints
 
-theorem pt_of (hP : P) (hM : M) (hB : B) (hU : U) (hC : ConstExt) (hD : D) : SectionHasLocalPoints := by
-  intro K F _ _ _ _ ι s hF hg hs v j res hr
-  obtain ⟨hk, p, _, _, _⟩ := hD.padic K v
-  obtain ⟨F', _, _, i, hi⟩ := hC.ex K F (v.adicCompletion K) hF
-  obtain ⟨hF', hg', -⟩ := hC.curve K F _ F' i hF hi
-  have : CharZero (v.adicCompletion K) := charZero_of_injective_algebraMap (algebraMap K _).injective
-  exact SectionLocalPoints.point ι s j hB hU hC hk hF hi (hP p _ F' hF' (hM.nonAb _ F' hk hF' (hg.trans hg'))) hs hr
-
 end SectionsAndComplements.FunctionField₂

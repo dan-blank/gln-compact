@@ -169,18 +169,5 @@ theorem mem_dualizing_of_mem_stalk (hj : j.expand.range = W.fractions) {f : E}
   rw [← map_mul]
   exact j.residue_eq_zero fun P hP => Point.mul_mem (hf P hP) (j.mem_stalk_of_mem_ring hw hP)
 
-theorem exists_conductor (hj : j.expand.range = W.fractions) : ∃ p : k[X], p ≠ 0 ∧
-    ∀ f, (∀ P : Point k E, j.x ∈ P.stalk 0 → f ∈ P.stalk 0) → poly p * j.expand f ∈ W.ring := by
-  classical
-  obtain ⟨r, e, d, -, hd, -, H, -⟩ := exists_generators W
-  choose p hp hw using fun l => show ∃ p : k[X], _ from W.dualizing_le_fractions (hd l)
-  refine ⟨∏ l, p l, (monic_prod_of_monic _ _ fun l _ => hp l).ne_zero, fun f hf => W.mem_ring_iff.2 fun h hh => ?_⟩
-  rw [← mul_assoc, mul_comm]
-  refine j.mem_dualizing_of_mem_stalk hj (fun P hP => mem_of_le (hf P hP) (ordDiff_nonneg j.isNonconstant hP)) _ ?_
-  rw [H h hh, Finset.sum_mul]
-  refine sum_mem fun l hl => ?_
-  rw [← Finset.mul_prod_erase _ _ hl, map_mul poly, mul_assoc, ← mul_assoc (d l), mul_comm (d l)]
-  exact W.ring.mul_mem (W.poly_mem _) (W.ring.mul_mem (hw l) (W.poly_mem _))
-
 end Nodal.Coordinate
 end MainClauses.AnabelianReciprocity.Forms.Moduli

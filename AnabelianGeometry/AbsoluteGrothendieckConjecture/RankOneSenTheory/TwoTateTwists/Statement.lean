@@ -49,20 +49,6 @@ variable {p}
 
 def gaussCompletedField.s {n : ℕ} (Fd : gaussCompletedField p n) : Fd.F := Fd.ι ⟨logOneAddX₂ p (0 : Fin 1), Fd.s_mem⟩
 
-structure gaussFieldPowMap {m n : ℕ} (Fm : gaussCompletedField p m) (Fn : gaussCompletedField p n) (k : ℕ) where
-  π : Fm.F →+* Fn.F
-  π_norm : ∀ x, ‖π x‖ = ‖x‖
-  π_act : ∀ σ x, π (Fm.act σ x) = Fn.act σ (π x)
-  π_ι : ∀ (f : tateAlgebraEqualRadius ℂ_[p] 1 (torsionPointRadius p m)) (g : tateAlgebraEqualRadius ℂ_[p] 1 (torsionPointRadius p n)),
-    (g : MvPowerSeries (Fin 1) ℂ_[p]) = MvPowerSeries.subst
-      (fun _ : Fin 1 => ((1 + X 0) ^ (p ^ k) - 1 : MvPowerSeries (Fin 1) ℂ_[p])) (f : MvPowerSeries (Fin 1) ℂ_[p]) →
-    π (Fm.ι f) = Fn.ι g
-
-def gaussFieldPowMap.pk {m n k : ℕ} {Fm : gaussCompletedField p m} {Fn : gaussCompletedField p n} (π : gaussFieldPowMap Fm Fn k)
-    (f : MvPowerSeries (Fin 1) Fm.F) : MvPowerSeries (Fin 1) Fn.F :=
-  MvPowerSeries.subst (fun _ : Fin 1 => ((1 + X 0) ^ (p ^ k) - 1 : MvPowerSeries (Fin 1) Fn.F))
-    (MvPowerSeries.map π.π f)
-
 variable (p)
 
 end

@@ -170,17 +170,6 @@ theorem sections_le_topForms {u : Set F} (h : u ⊆ C.topForms e) : sections K u
   fun _ hf => (mem_topForms_iff_span C).2 fun z =>
     Submodule.span_le.2 (fun _ hs => (mem_topForms_iff_span C).1 (h hs) z) (mem_span_of_mem_sections z hf)
 
-theorem map_mem_topForms (σ : F ≃+* F) (hσ : ∀ i, σ (C.x i) = C.x i) (he : ∀ s ∈ e, σ s = s)
-    (hf : f ∈ C.topForms e) : σ f ∈ C.topForms e := by
-  rcases e.eq_empty_or_nonempty with rfl | hne
-  · simpa [topForms] using hf
-  rw [C.mem_topForms hne] at hf ⊢
-  intro z
-  obtain ⟨s, hs, y, hy, h, hh, rfl⟩ := hf (z.map σ.symm)
-  refine ⟨s, hs, σ ∘ y, hy, σ h, hh, ?_⟩
-  rw [map_mul, map_mul, he s hs, jacobian, σ.map_det]
-  exact congrArg (_ * Matrix.det ·) (Matrix.ext fun i j => C.map_D σ hσ i _)
-
 theorem wronskian_mem_topForms (hs : s ∈ sections K t) {y : Fin d → F} (hy : ∀ i, y i ∈ sections K t) :
     s ^ (d + 1) * C.jacobian (fun i => y i / s) ∈ C.topForms (t ^ (d + 1)) := by
   rcases eq_or_ne s 0 with rfl | h₀

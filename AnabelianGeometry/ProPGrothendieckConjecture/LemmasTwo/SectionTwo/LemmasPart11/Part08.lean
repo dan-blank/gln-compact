@@ -1,13 +1,10 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.SectionTwo.LemmasPart11.Part11
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.SectionOne.Part22
 import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.FreeBasis
-import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.StandardCusps.Main
-import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.LayerTower.Main
 import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.TowerLemmas
-import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.Homomorphisms
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.PrimitiveRootExponent
 import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.SemilinearExtension
 import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.DivisibleElements.Main
-import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.RootExponent
 import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.LargerConstantsAction.Main
 import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.OpenSubgroupFixedField.Main
 import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.MarkedLine.Main
@@ -46,16 +43,11 @@ namespace TailLayer
 variable (Z : TailLayer Y)
 instance : NeZero Z.q := ⟨Z.q3.ne_bot⟩
 abbrev O := Z.α.ker
-abbrev x := Z.i (Y.c 1)
 def T : Subgroup P := (Subgroup.closure {Z.a, Z.b.1}).topologicalClosure
-def w (j : Option (Fin 2 × Fin Z.q)) : Z.O := j.elim Z.A fun j => conjNormal (Z.a ^ j.2.1) (![Z.b, Z.x] j.1)
-def ok (k : Fin 2) (j : Option (Fin 2 × Fin Z.q)) : Prop := ∀ i, j = some (1, i) → i.1 ≠ 0 ∧ i.1 ≠ k + 1
-def R (k : Fin 2) : Subgroup P := (Subgroup.closure ((fun j => (Z.w j).1) '' {j | Z.ok k j})).topologicalClosure
 omit [Pf E]
 instance : CompactSpace Z.O := isCompact_iff_compactSpace.1 (Z.lc.isClosed_fiber 1).isCompact
 def PreservesLayerAndMarks (e : E) : Prop := (∀ y, Z.α (KernelConj X e y) = Z.α y) ∧ (p : ℤ_[p]) ∣ cy p K Ω (X.π e) - 1 ∧ ∀ k ≠ 0, ∃ o ∈ Z.O, KernelConj X e (Y.i (Y.c k)) = o * Y.i (Y.T.c k (ofAdd (cy p K Ω (X.π e) : ℤ_[p]))) * o⁻¹
 variable [Pf E] {Z} {e : E} (h : Z.PreservesLayerAndMarks e)
-def κ : Z.O →* Z.O := ((KernelConj X e).toMonoidHom.comp Z.O.subtype).codRestrict _ fun y => (h.1 y).trans y.2
 include h
 end TailLayer
 end ProPGrothendieck.MotivicMarkedExtensions.G

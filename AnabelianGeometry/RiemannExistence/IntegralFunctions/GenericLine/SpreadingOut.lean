@@ -62,9 +62,6 @@ def A5R (U : A5Setup k s) : Subring ℂ where
     rintro x ⟨G, K, h⟩
     exact ⟨-G, K, by rw [map_neg, ← h]; ring⟩
 
-theorem mem_spreadRing_of_mul_pow_eq {U : A5Setup k s} {x : ℂ} (G : (MvPolynomial (Fin n) k)[X]) (K : ℕ)
-    (h : x * MvPolynomial.aeval s U.δ ^ K = A5ψ s U.θ G) : x ∈ A5R U := ⟨G, K, h⟩
-
 def A5spec (U : A5Setup k s) (σ : Fin n → ℂ) (τ : ℂ) (x : A5R U) : ℂ :=
   A5ψ σ τ (Classical.choose x.2) / MvPolynomial.aeval σ U.δ ^ Classical.choose (Classical.choose_spec x.2)
 

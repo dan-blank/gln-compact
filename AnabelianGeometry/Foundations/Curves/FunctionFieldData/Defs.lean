@@ -41,7 +41,6 @@ abbrev K0 : IntermediateField X.k X.K := IntermediateField.adjoin X.k {X.red X.D
 abbrev LevelGaloisGroup : Type := X.K ≃ₐ[X.K0] X.K
 def pA : Ideal X.A := Ideal.span {algebraMap X.Wk X.A X.pk}
 def yD : X.K := X.red X.Dt.y * X.red ((X.D0.map (algebraMap X.Wk X.A)).eval X.Dt.y)
-def hb (i : Fin X.t) : X.K := X.red (X.h i)
 def H (i : Fin X.t) : X.A := (X.h i : X.A) ^ (X.q ^ (X.κ - 1))
 def IsFrobeniusLevelData : Prop :=
   1 ≤ X.κ ∧ IsLocalRing.maximalIdeal X.Wk = Ideal.span {X.pk} ∧ X.pk ^ X.κ = 0 ∧ Finite X.k ∧
@@ -61,11 +60,6 @@ def IsFrobeniusLevelData : Prop :=
   ∀ v : ValuationSubring X.K, v ≠ ⊤ → X.red X.Dt.y ∈ v →
     v.valuation (X.red ((X.D0.map (algebraMap X.Wk X.A)).eval X.Dt.y)) < 1 →
     Nat.card (IsLocalRing.ResidueField v) = X.q
-
-def Cusp (v : ValuationSubring X.K) : Prop :=
-  v ≠ ⊤ ∧ X.red X.Dt.y ∈ v ∧ v.valuation X.yD < 1 ∧ ∃ i, X.hb i ∉ v ∨ (X.hb i)⁻¹ ∉ v
-
-def EvalAtCoordinate (D : Polynomial X.Wk) : X.A := (D.map (algebraMap X.Wk X.A)).eval X.Dt.y
 
 end FrobeniusLevelData
 end Hzk

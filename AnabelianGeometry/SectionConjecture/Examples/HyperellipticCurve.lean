@@ -271,7 +271,3 @@ open CategoryTheory AlgebraicGeometry in
 theorem SectionsAndComplements.witness_exists_smooth_proper_curve_two_le_genus (K : Type) [Field K] [CharZero K] : ∃ X : Over (Spec (.of K)), SmoothOfRelativeDimension 1 X.hom ∧
     IsProper X.hom ∧ GeometricallyConnected X.hom ∧ 2 ≤ SectionsAndComplements.genus X :=
   ⟨SectionsAndComplements.HyperellipticExample.curve K, inferInstance, inferInstance, inferInstance, SectionsAndComplements.HyperellipticExample.two_le_genus_curve⟩
-
-open CategoryTheory AlgebraicGeometry in
-theorem SectionsAndComplements.witness : ∃ X : Over (Spec (.of ℚ)), SmoothOfRelativeDimension 1 X.hom ∧ IsProper X.hom ∧
-    GeometricallyConnected X.hom ∧ 2 ≤ SectionsAndComplements.genus X := SectionsAndComplements.witness_exists_smooth_proper_curve_two_le_genus ℚ

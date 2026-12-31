@@ -1,5 +1,13 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Families.DefinableFunctions.ValuesAtPlaces
+import AnabelianGeometry.Foundations.LFunctions.OrbitEulerProducts.Statement
+import AnabelianGeometry.Foundations.Statements.MarkedCurves.AllGenera
+import AnabelianGeometry.Foundations.RepresentationTheory.ElementarySubgroups.Main
+import AnabelianGeometry.Foundations.RepresentationTheory.BrauerInduction.Descent
+import AnabelianGeometry.Foundations.RepresentationTheory.BrauerInduction.Lattice
+import AnabelianGeometry.Foundations.RepresentationTheory.InducedCharacters.Main
+import AnabelianGeometry.Foundations.RepresentationTheory.CliffordTheory.MatrixRepresentation
+import AnabelianGeometry.Foundations.Statements.MarkedCurves.FamilyCalculus
+import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroMaximalIdeal.Statement
 import AnabelianGeometry.Foundations.Families.DefinableFunctions.ClosureProperties
 
 noncomputable section
@@ -15,16 +23,6 @@ variable {p l n : ℕ} {K : Type} [Field K] {E : Type} [Group E] [TopologicalSpa
   (C : CurveFamilyAnyGenus p l n K π) (PL : Set (ValuationSubring (HE.Cl K))) (Gla : ℕ → ℕ → Subgroup (HE.GK K))
   (ze : ℕ → ValuationSubring (HE.Cl K) → kF (K := K) p) (m b : ℕ) (r₀ : ℕ)
   (AF : Filter ((s : {s // s ∈ PL}) × (Fin r₀ → HPlace (kF (K := K) p) (C.L s.1))))
-
-def G3 : Prop :=
-  ∃ (r : ℕ) (μ : Fin (r + 1) → ℤ) (de : ℕ), ∃ ta ∈ DXf C PL ze m b (r₀ + (r + 1)), μ 0 = 0 ∧
-    ¬ l ∣ de * ∑ i, (μ i).toNat ∧
-    ∀ᶠ (o : (s : {s // s ∈ PL}) × (Fin r₀ → HPlace (kF (K := K) p) (C.L s.1))) in AF,
-      {x : Fin (r + 1) → HPlace (kF (K := K) p) (C.L o.1.1) | ta o.1 (Fin.append o.2 x) = 0}.Finite ∧
-      {x : Fin (r + 1) → HPlace (kF (K := K) p) (C.L o.1.1) | ta o.1 (Fin.append o.2 x) = 0}.ncard = de ∧
-      ∀ x : Fin (r + 1) → HPlace (kF (K := K) p) (C.L o.1.1), ta o.1 (Fin.append o.2 x) = 0 →
-        Function.Injective x ∧ ∃ f : C.L o.1.1, f ≠ 0 ∧
-          IsDivOf (kF (K := K) p) (C.L o.1.1) f (∑ i, Finsupp.single (x i) (μ i))
 
 def KKs (q' : ℕ) : Finset ℕ := (Finset.range q').filter fun k => k % l ^ b = 1
 

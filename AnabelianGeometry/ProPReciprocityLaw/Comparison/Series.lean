@@ -242,13 +242,6 @@ theorem BoundedBy.norm_evalAt_sub_le (hf : BoundedBy M f) (ha : ‖a‖ < 1) (hb
   grw [← hf d]
   exact hP.smul _ (hP.pow_sub_pow (ha' i) (hb' i) (norm_le_pi_norm (a - b) i) _)
 
-omit [IsUltrametricDist K] [CompleteSpace B] in
-theorem IsConvergent.exists_norm_evalAt_le (hf : IsConvergent f) (hr : r < 1) :
-    ∃ M, ∀ a : σ → B, ‖a‖ ≤ r → ‖evalAt a f‖ ≤ M := by
-  obtain ⟨M, hM⟩ := hf _ (le_max_right r 0) (max_lt hr one_pos)
-  exact ⟨M, fun a ha => IsUltrametricDist.norm_tsum_le_of_forall_le fun d =>
-    (norm_term_le (le_max_of_le_left ha) _ d).trans (hM d)⟩
-
 omit [IsUltrametricDist K] in
 theorem Series.pderiv_log [CharZero K] (i : Unit) :
     pderiv i (PowerSeries.log K) = PowerSeries.mk fun n => (-1 : K) ^ n :=

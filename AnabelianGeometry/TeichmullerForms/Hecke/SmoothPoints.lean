@@ -122,9 +122,6 @@ def tangentSpace (x : A →ₐ[k] ℂ) : Submodule ℂ (A →ₗ[k] ℂ) where
   add_mem' h h' a b := by simp only [LinearMap.add_apply, h a b, h' a b]; ring
   smul_mem' c δ h a b := by simp only [LinearMap.smul_apply, h a b, smul_eq_mul]; ring
 
-theorem mem_tangentSpace {x : A →ₐ[k] ℂ} {δ : A →ₗ[k] ℂ} :
-    δ ∈ tangentSpace x ↔ ∀ a b, δ (a * b) = x a * δ b + x b * δ a := .rfl
-
 theorem eq_zero_of_span {x : A →ₐ[k] ℂ} {δ : A →ₗ[k] ℂ} (hδ : δ ∈ tangentSpace x) {S : Set A}
     (hS : Submodule.span A (KaehlerDifferential.D k A '' S) = ⊤) (h : ∀ a ∈ S, δ a = 0) : δ = 0 := by
   algebraize [x.toRingHom]

@@ -1,5 +1,7 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.FunctionFieldTower.Basic
+import AnabelianGeometry.Foundations.FundamentalGroups.Reconstruction.KummerRelation
+import AnabelianGeometry.Foundations.Curves.PRank.CartierFixedForms
+import AnabelianGeometry.Foundations.CurvesGoodReduction.CurveStatements.TorsionAutomorphisms
 import AnabelianGeometry.Foundations.CurvesGoodReduction.Curves.BasicProperties
 
 noncomputable section

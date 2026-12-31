@@ -35,14 +35,6 @@ theorem disc_parameter_eq_one_and_ne_algebraMap (h : IsDiscParameter₂ v D L W 
   refine ⟨le_antisymm ?_ (by simpa using h4), fun c o => ?_⟩
   · rw [← h2]; split_ifs <;> simp
   · simpa [PowerSeries.coeff_C] using congrArg (PowerSeries.coeff 1) (e.symm.trans (h1 c o))
-theorem b1_sz (h : IsDiscParameter₂ v D L W s) (h' : IsDiscParameter₂ v D M W' s) (le : W.A ≤ W'.A) {V} (z : PlaceLiesInLocalDisc p W' V) : PlaceLiesInLocalDisc p W V := ⟨z.1, fun a m => (z.2 a (le m)).imp fun c o => ⟨o.1, fun t => o.2 <| by
-  have s0 : s ≠ 0 := by simpa using (disc_parameter_eq_one_and_ne_algebraMap h).2 0
-  have aL := ((h.2.2.1 a).1 m).1
-  obtain ⟨b, b1, b2⟩ := (h.2.2.2.2.1 (a / s) (div_mem aL h.2.1.1)).2 ((W.W.valuation_le_one_iff _).1 (by rw [map_div₀]; exact div_le_one_of_le₀ (h.2.1.2.2 a aL t) zero_le))
-  have : a = s * (a / s - b + b) := by field_simp; ring
-  show W'.W.valuation a < 1
-  rw [this, map_mul]
-  exact mul_lt_one_of_lt_of_le h'.2.1.2.1 ((W'.W.valuation_le_one_iff _).2 (add_mem (h'.1.2.1 _ b2) (h'.2.2.2.1 _ (le b1))))⟩⟩
 theorem algebraMap_mem_disc_ring_of_norm_le_one (vc : ∀ c : Qb p, v (algebraMap _ _ c) = ‖c‖) (h : IsDiscParameter₂ v D L W s) {c : Qb p} (m : ‖c‖ ≤ 1) : algebraMap _ F c ∈ W.A :=
   (h.2.2.1 _).2 ⟨L.algebraMap_mem c, (vc c).trans_le m, fun _ z => z.1.2 _ (isAlgebraic_algebraMap c)⟩
 theorem smul_add_mem_disc_ring_and_uniformizer (vc : ∀ c : Qb p, v (algebraMap _ _ c) = ‖c‖) (h : IsDiscParameter₂ v D L W s) {t e : Qb p} (ht : ‖t‖ = 1) (he : ‖e‖ < 1) {s' : F} (hs : s' = t • s + algebraMap _ _ e) : s' ∈ W.A ∧ IsParameterAt L W.W s' := by

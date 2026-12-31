@@ -13,8 +13,6 @@ theorem MatrixEntriesInSubring.mul {T : Subring A} {M N : Matrix (Fin h) (Fin h)
   fun a b => by rw [Matrix.mul_apply]; exact T.sum_mem fun c _ => T.mul_mem (hM a c) (hN c b)
 theorem MatrixEntriesInSubring.add {T : Subring A} {M N : Matrix (Fin h) (Fin h) A} (hM : MatrixEntriesInSubring T M) (hN : MatrixEntriesInSubring T N) : MatrixEntriesInSubring T (M + N) :=
   fun a b => T.add_mem (hM a b) (hN a b)
-theorem MatrixEntriesInSubring.sub {T : Subring A} {M N : Matrix (Fin h) (Fin h) A} (hM : MatrixEntriesInSubring T M) (hN : MatrixEntriesInSubring T N) : MatrixEntriesInSubring T (M - N) :=
-  fun a b => T.sub_mem (hM a b) (hN a b)
 theorem MatrixEntriesInSubring.smul {T : Subring A} {c : A} {M : Matrix (Fin h) (Fin h) A} (hc : c ∈ T) (hM : MatrixEntriesInSubring T M) :
     MatrixEntriesInSubring T (c • M) := fun a b => T.mul_mem hc (hM a b)
 theorem MatrixEntriesInSubring.one (T : Subring A) : MatrixEntriesInSubring T (1 : Matrix (Fin h) (Fin h) A) := fun a b => by

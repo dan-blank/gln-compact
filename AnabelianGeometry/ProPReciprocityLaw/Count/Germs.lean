@@ -101,9 +101,6 @@ theorem IsLinked.isFull (h : IsLinked F ρ ρ') (hρ : IsFull F ρ) : IsFull F �
       Submodule.map_bot]
   · exact f.surjective.forall.2 fun X hX => h X ((hρ.trace_map_iff hf).1 hX)
 
-theorem IsFull.congr (hρ : IsFull F ρ) (h : ρ =ᶠ[F] ρ') : IsFull F ρ' :=
-  (IsLinked.of_eventuallyEq h).isFull hρ
-
 theorem IsLinked.map (h : IsLinked F ρ ρ') (φ : k ≃+* k') :
     IsLinked F (fun σ => (ρ σ).map φ) fun σ => (ρ' σ).map φ := by
   obtain ⟨f, hf⟩ := h

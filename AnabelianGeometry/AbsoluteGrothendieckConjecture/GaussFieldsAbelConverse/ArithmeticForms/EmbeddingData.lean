@@ -30,57 +30,6 @@ variable {p : ℕ} [Fact p.Prime] {CC : Type} [NontriviallyNormedField CC] [IsUl
 
 variable (B : ho_Dat p CC K iK d)
 
-theorem ho_ι_cont : Continuous B.ι :=
-  (AddMonoidHomClass.isometry_of_norm _ B.ι_norm).continuous
-
-theorem ho_ΦK : B.ι.comp ((toGaussCompletion K d).comp (algebraMap _ (MvRationalFunctionField K d))) =
-    MvPolynomial.eval₂Hom (B.io.comp iK) (fun a => B.S0.y (Fin.cast B.hg.symm a)) := by
-  apply MvPolynomial.ringHom_ext
-  · intro c
-    rw [MvPolynomial.eval₂Hom_C]
-    show B.ι (toGaussCompletion K d (algebraMap _ (MvRationalFunctionField K d) (MvPolynomial.C c))) = _
-    rw [← MvPolynomial.algebraMap_eq,
-      ← IsScalarTower.algebraMap_apply K (MvPolynomial (Fin (d + 1)) K) (MvRationalFunctionField K d)]
-    exact B.ι_κ c
-  · intro i
-    rw [MvPolynomial.eval₂Hom_X']
-    exact B.ι_θ i
-
-theorem ho_ι_closure (T : Subfield CC) (hκ : ∀ c, B.io (iK c) ∈ T) (hy : ∀ i, B.S0.y i ∈ T)
-    (f : GaussCompletion K d) : B.ι f ∈ closure (T : Set CC) := by
-  have hsub : Set.range (B.ι ∘ toGaussCompletion K d) ⊆ (T : Set CC) := by
-    rintro z ⟨f, rfl⟩
-    obtain ⟨a, b, -, rfl⟩ := IsFractionRing.div_surjective (MvPolynomial (Fin (d + 1)) K) f
-    have polarization_condition : ∀ q : MvPolynomial (Fin (d + 1)) K,
-        B.ι (toGaussCompletion K d (algebraMap _ (MvRationalFunctionField K d) q)) ∈ T := by
-      intro q
-      have h := congrArg (fun φ : MvPolynomial (Fin (d + 1)) K →+* CC => φ q) (ho_ΦK B)
-      simp only [RingHom.comp_apply] at h
-      rw [h, MvPolynomial.coe_eval₂Hom]
-      exact MvPolynomial.eval₂_mem (fun i _ => hκ _) (fun i => hy _)
-    simp only [Function.comp_apply, map_div₀]
-    exact T.div_mem (polarization_condition a) (polarization_condition b)
-  have hx : f ∈ closure (Set.range (toGaussCompletion K d)) :=
-    (denseRange_ι (K := K)).closure_eq ▸ Set.mem_univ f
-  have h1 := image_closure_subset_closure_image (f := B.ι) (ho_ι_cont B)
-    (Set.mem_image_of_mem _ hx)
-  rw [← Set.range_comp] at h1
-  exact closure_mono hsub h1
-
-theorem ho_ι_mem (f : GaussCompletion K d) : B.ι f ∈ B.S0.FF0 := by
-  have h := ho_ι_closure B (Subfield.closure ((B.S0.C' : Set CC) ∪ Set.range B.S0.y))
-    (fun c => Subfield.subset_closure (Or.inl ((B.gaussEmbeddingRange _).2 ⟨_, rfl⟩)))
-    (fun i => Subfield.subset_closure (Or.inr ⟨i, rfl⟩)) f
-  show B.ι f ∈ (B.S0.FF0 : Set CC)
-  rw [B.S0.FF0_eq]
-  exact h
-
-def ho_H0 : Subfield CC := B.ι.fieldRange
-
-theorem ho_H0_le : (ho_H0 B : Set CC) ⊆ B.S0.FF0 := by
-  rintro z ⟨f, rfl⟩
-  exact ho_ι_mem B f
-
 end AbsoluteGrothendieck.GaussFieldAbelConverse.ArithmeticForms₂
 
 end

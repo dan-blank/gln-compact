@@ -4,10 +4,6 @@ noncomputable section
 namespace ProPGrothendieck.KummerCharacters₂
 open Multiplicative NumberField ProPGrothendieck.MeasureValuedCocycles
 open scoped Pointwise
-def LogarithmMatrixZeroBlockBound (p : ℕ) [Fact p.Prime] : Prop := ∀ (lg : ℂ_[p] → ℂ_[p]) (d l u w : ℕ) (A : Matrix (Fin d) (Fin l) ℂ_[p]), IsPadicLogOnNormOne lg →
-  (∀ i j, ‖A i j‖ = 1 ∧ IsAlgebraic ℚ (A i j)) → ∃ (a b : ℕ) (S : Matrix (Fin a) (Fin d) ℤ) (H : Matrix (Fin l) (Fin b) ℤ),
-    LinearIndependent ℤ S.row ∧ LinearIndependent ℤ H.col ∧ S.map ((↑) : ℤ → ℂ_[p]) * A.map lg * H.map ((↑) : ℤ → ℂ_[p]) = 0 ∧
-      u * (d - a) + w * (l - b) ≤ (u + w) * (A.map lg).rank
 section
 variable (K : Type) [CommRing K] {I : Type}
 variable {K}

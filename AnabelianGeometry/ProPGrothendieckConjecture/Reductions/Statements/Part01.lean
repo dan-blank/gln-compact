@@ -1,7 +1,0 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.Reductions.Statement
-
-noncomputable section
-namespace ProPGrothendieck.ProTwoSectionsEllipticCurve
-open IntermediateField
-abbrev Q2 := PadicAlgCl 2
-end ProPGrothendieck.ProTwoSectionsEllipticCurve

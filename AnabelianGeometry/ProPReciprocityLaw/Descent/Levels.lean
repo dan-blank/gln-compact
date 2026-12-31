@@ -168,13 +168,6 @@ theorem mem_of_smul_eq {U : Subgroup P} (hU : IsClosed (U : Set P)) {γ : P}
   (Subgroup.mem_map_iff_mem (Levels.toAlgAut_bijective X.F X.isOpen).1).1 <|
     (X.fixingSubgroup_cover hU).le fun y => h y y.2
 
-theorem level_fixingSubgroup {L : IntermediateField k X.E} (hL : X.F ≤ L) :
-    X.level (fixingSubgroup P (L : Set X.E)) = L := by
-  refine le_antisymm (fun y hy => ?_) fun y hy γ => γ.2 ⟨y, hy⟩
-  refine (InfiniteGalois.fixedField_fixingSubgroup (.extendScalars hL)).le fun ⟨σ, hσ⟩ => ?_
-  obtain ⟨γ, rfl⟩ := X.galoisEquiv.surjective σ
-  exact hy ⟨γ, hσ⟩
-
 theorem exists_smul_eq (ε : X.E ≃+* X.E) (h : ∀ y ∈ X.F, ε y = y) : ∃ γ : P, ∀ y, γ • y = ε y :=
   (X.galoisEquiv.surjective (.ofRingEquiv (f := ε) fun y => h y y.2)).imp fun _ => AlgEquiv.congr_fun
 
@@ -304,10 +297,6 @@ def restrictEquiv (V : OpenSubgroup P) : (X.restrict V).E ≃ₐ[k] X.E := .refl
 @[simp] theorem restrictEquiv_smul (V : OpenSubgroup P) (γ : V.toSubgroup) (y : (X.restrict V).E) :
     X.restrictEquiv V (γ • y) = γ.1 • X.restrictEquiv V y := rfl
 
-theorem level_restrict (V : OpenSubgroup P) (U : Subgroup V.toSubgroup) :
-    (X.restrict V).level U = X.level (U.map V.toSubgroup.subtype) :=
-  SetLike.ext fun _ => (mem_level _).trans <| .symm <| X.mem_level.trans Set.forall_mem_image
-
 theorem level_restrict_top (V : OpenSubgroup P) : (X.restrict V).level ⊤ = X.level V.toSubgroup :=
   SetLike.ext fun _ => mem_level_top _
 
@@ -333,8 +322,6 @@ theorem aut_mul (hσ : σ ∈ X.galois) (hτ : τ ∈ X.galois) : X.aut (σ * τ
 @[simp] theorem lift_one : X.lift 1 = 1 := X.liftHom.map_one
 
 @[simp] theorem aut_one : X.aut 1 = 1 := X.autHom.map_one
-
-theorem lift_inv (hσ : σ ∈ X.galois) : X.lift σ⁻¹ = (X.lift σ)⁻¹ := X.liftHom.map_inv ⟨σ, hσ⟩
 
 theorem aut_inv (hσ : σ ∈ X.galois) : X.aut σ⁻¹ = (X.aut σ)⁻¹ := X.autHom.map_inv ⟨σ, hσ⟩
 
@@ -394,16 +381,10 @@ theorem restrict_toUniversalCover : (X.restrict V).toUniversalCover = X.toUniver
 
 @[simp] theorem restrict_aut : (X.restrict V).aut = restrictAut V.toSubgroup ∘ X.aut := rfl
 
-theorem restrict_galois_le : (X.restrict V).galois ≤ X.galois := fun σ h =>
-  ((X.exists_constants V).choose_spec σ h).1
-
 variable {V}
 
 theorem mem_iff_aut_mem (h : σ ∈ (X.restrict V).galois) (γ : P) :
     γ ∈ V.toSubgroup ↔ X.aut σ γ ∈ V.toSubgroup := ((X.exists_constants V).choose_spec σ h).2 γ
-
-theorem restrict_lift (h : σ ∈ (X.restrict V).galois) : (X.restrict V).lift σ = X.lift σ :=
-  show X.restrictLift V σ = _ from ite_eq_left (X.mem_iff_aut_mem h)
 
 theorem coe_restrict_aut (h : σ ∈ (X.restrict V).galois) (γ : V.toSubgroup) :
     ((X.restrict V).aut σ γ : P) = X.aut σ γ := Levels.coe_restrictAut (X.mem_iff_aut_mem h) γ

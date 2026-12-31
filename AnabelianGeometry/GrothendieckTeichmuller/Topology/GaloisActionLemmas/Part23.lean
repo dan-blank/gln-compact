@@ -9,9 +9,6 @@ variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
 def EvalPointOfSubalgebra (O : Subalgebra ℂ C(X, ℂ)) (x : X) : NonPolarizableAndCovers.Pts O :=
   (ContinuousMap.evalAlgHom ℂ ℂ x).comp O.val
 
-theorem evalPointOfSubalgebra_apply (O : Subalgebra ℂ C(X, ℂ)) (x : X) (a : O) :
-    (EvalPointOfSubalgebra O x).hom a = a.1 x := rfl
-
 theorem evalPointOfSubalgebra_emb (O : Subalgebra ℂ C(X, ℂ)) (h : Emb (O : Set C(X, ℂ))) :
     Topology.IsEmbedding (EvalPointOfSubalgebra O) := by
   have hj : Topology.IsEmbedding (fun (φ : NonPolarizableAndCovers.Pts O) (a : O) => φ.hom a) :=
@@ -32,9 +29,6 @@ theorem evalPointOfSubalgebra_surj (O : Subalgebra ℂ C(X, ℂ)) (hv : IsVar O)
 
 def ComplexPointsHomeomorph (O : Subalgebra ℂ C(X, ℂ)) (hv : IsVar O) : X ≃ₜ NonPolarizableAndCovers.Pts O :=
   (evalPointOfSubalgebra_emb O hv.emb).toHomeomorphOfSurjective (evalPointOfSubalgebra_surj O hv)
-
-theorem complexPointsHomeomorph_apply (O : Subalgebra ℂ C(X, ℂ)) (hv : IsVar O) (x : X) :
-    ComplexPointsHomeomorph O hv x = EvalPointOfSubalgebra O x := rfl
 
 end
 end PadicSections.GrothendieckTeichmullerTheory.GaloisActionOnCovers

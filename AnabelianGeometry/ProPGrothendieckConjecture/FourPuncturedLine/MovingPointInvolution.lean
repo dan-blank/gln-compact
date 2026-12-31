@@ -20,20 +20,6 @@ structure MovingFourthPointWithInvolution {p : ℕ} [Fact p.Prime] {B : Type} [G
   cm : ∀ d, ∃ d', A.N.π d' = A.N.π d ∧ ∀ q q', A.N.j q' = d * A.N.j q * d⁻¹ → A.N.j (io q') = d' * A.N.j (io q) * d'⁻¹
 attribute [instance] MovingFourthPointWithInvolution.p1 MovingFourthPointWithInvolution.p2 MovingFourthPointWithInvolution.p3 MovingFourthPointWithInvolution.e1 MovingFourthPointWithInvolution.e2 MovingFourthPointWithInvolution.e3 MovingFourthPointWithInvolution.q1 MovingFourthPointWithInvolution.q2 MovingFourthPointWithInvolution.q3 MovingFourthPointWithInvolution.d1 MovingFourthPointWithInvolution.d2 MovingFourthPointWithInvolution.d3
 section
-variable {p : ℕ} [Fact p.Prime] {B : Type} [Group B] [TopologicalSpace B] {χ : B →* ℤ_[p]ˣ} (X : MovingFourthPointWithInvolution χ) (ψ : X.Q →* ℂ_[p])
-def MovingFourthPointWithInvolution.K2 : Subgroup X.E := ⁅X.Φ.N, X.Φ.N⁆.topologicalClosure.map X.M.j.toMonoidHom
-def MovingFourthPointWithInvolution.IsCharacterOfSlopeAndLevel (β m : ℕ) : Prop := IsLocallyConstant ψ ∧ ∃ θ, IsPrimitiveRoot θ (p ^ m) ∧ ψ (X.A.N.S.c 3 (ofAdd 1)) = θ ∧ ψ (X.A.N.S.c 1 (ofAdd 1)) = θ⁻¹ ∧ ψ (X.A.N.S.c 0 (ofAdd 1)) = θ ^ β
-def MovingFourthPointWithInvolution.KernelEigenHomomorphismSpan : Submodule ℂ_[p] (ψ.ker → ℂ_[p]) := Submodule.span _ {l | Continuous l ∧ (∀ y z, l (y * z) = l y + l z) ∧ ∀ (q : X.Q) y, l (MulAut.conjNormal q y) = ψ q * l y}
-def MovingFourthPointWithInvolution.LiftActsBy (e : X.E) (T : End ℂ_[p] (X.KernelEigenHomomorphismSpan ψ)) : Prop := ∃ d, X.A.N.π d = e ∧ ∀ l (y z : ψ.ker), X.A.N.j z = d * X.A.N.j y * d⁻¹ → (T l).1 z = l.1 y
-def MovingFourthPointWithInvolution.AreCuspMovingPair (g h : X.E) : Prop := χ (X.M.π g) = 1 ∧ χ (X.M.π h) = 1 ∧ ⁅g, X.M.j (X.Φ.y (ofAdd 1))⁆ ∉ X.K2 ∧ ⁅h, X.M.j (X.Φ.y (ofAdd 1))⁆ ∈ X.K2 ∧ ⁅h, X.M.j (X.Φ.x (ofAdd 1))⁆ ∉ X.K2
-def MovingFourthPointWithInvolution.SquaresOfActionsDoNotCommute (g h : X.E) : Prop := ∀ T T', X.LiftActsBy ψ g T → X.LiftActsBy ψ h T' → ¬ Commute (T ^ 2) (T' ^ 2)
-end
-def ForallMovingPointData (T : ∀ (p : ℕ) [Fact p.Prime] (B : Type) [Group B] [TopologicalSpace B] (χ : B →* ℤ_[p]ˣ), MovingFourthPointWithInvolution χ → Prop) : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (B : Type) [Group B] [TopologicalSpace B] [Pf B] (χ : B →* ℤ_[p]ˣ) (X : MovingFourthPointWithInvolution χ), p ≠ 2 → T p B χ X
-def P0 : Prop := ForallMovingPointData fun p _ _ _ _ χ X => ∀ β m, (∃ ψ, X.IsCharacterOfSlopeAndLevel ψ β m) ∧ ∀ ψ, X.IsCharacterOfSlopeAndLevel ψ β m → ¬ p ^ m ∣ β → finrank ℂ_[p] (X.KernelEigenHomomorphismSpan ψ) = 2 ∧ ∀ e, (p : ℤ_[p]) ^ m ∣ χ (X.M.π e) - 1 → ∃ T, X.LiftActsBy ψ e T
-def ScalarsOnManyMembers : Prop := ForallMovingPointData fun p _ _ _ _ _ X => ∀ n, (∃ᶠ β in atTop, ∃ᶠ m in atTop, ∃ ψ, ∃ c : ℂ_[p], X.IsCharacterOfSlopeAndLevel ψ β m ∧ X.LiftActsBy ψ (X.M.j n) (c • 1)) → X.M.j n ∈ X.K2
-def CuspMovingPairOnSlopeCharacters : Prop := ForallMovingPointData fun _ _ _ _ _ _ X => ∀ g h, X.AreCuspMovingPair g h → ∀ᶠ β in atTop, ∀ᶠ m in atTop, ∀ ψ, X.IsCharacterOfSlopeAndLevel ψ β m → X.SquaresOfActionsDoNotCommute ψ g h
-section
 variable {p : ℕ} [Fact p.Prime] {Ω : Type} [Field Ω] [Algebra ℚ Ω] {t : Ω} (X : MovingFourthPointWithInvolution (cy p ℚ (algebraicClosure ℚ Ω))) (j : (Ω ≃ₐ[ℚ⟮t⟯] Ω) →* X.E)
 def cu {F : Type} [Field F] (u x : F) : Fin 4 → F := ![u, u - 1, u⁻¹, u - x]
 def IsFibreQuotientMap (V : ValuationSubring Ω) (e : V →+* PadicAlgCl p) {F : Type} [Field F] [Algebra (PadicAlgCl p) F] (u x : F) (h : Ge (PadicAlgCl p)⟮u⟯ →* X.Q) : Prop := Continuous h ∧ Function.Surjective h ∧
@@ -46,14 +32,6 @@ def ArisesFromFunctionField : Prop := Continuous j ∧ Function.Surjective j ∧
   (∀ (w : Ideal (𝓞 (algebraicClosure ℚ Ω))) e, w.IsMaximal → (p : 𝓞 _) ∉ w → X.M.π e ∈ w.inertia _ → ∃ d n, ∀ q, X.A.N.π d = e * X.M.j n ∧ Commute d (X.A.N.j q) ∧ ∀ n', Commute (e * X.M.j n) (X.M.j n')) ∧
   ∀ (V : ValuationSubring Ω) (e : V →+* PadicAlgCl p) (m : t ∈ V) (F : Type) [Field F] [Algebra (PadicAlgCl p) F] [IsAlgClosed F] (u : F), (∀ y, e y = 0 ↔ V.valuation y < 1) → e ⟨t, m⟩ ≠ 0 → e ⟨t, m⟩ ≠ 1 →
     Cv (PadicAlgCl p)⟮u⟯ ∅ → ∃ h, IsFibreQuotientMap X j V e u (algebraMap _ F (e ⟨t, m⟩)) h
-def IsNearSubgroup (S S' : Subgroup (Ω ≃ₐ[ℚ⟮t⟯] Ω)) (T : X.E → Prop) : Prop := ∀ γ ∈ S, ∀ γ' ∈ S', X.M.π (j γ') = X.M.π (j γ) → cy p ℚ _ (X.M.π (j γ)) = 1 → T (j γ' * (j γ)⁻¹)
 end
-def ExistsFunctionFieldModel : Prop := ∀ (p : ℕ) [Fact p.Prime] (Ω : Type) [Field Ω] [Algebra ℚ Ω] (t : Ω) [IsAlgClosed Ω], p ≠ 2 → Transcendental ℚ t → Algebra.IsAlgebraic ℚ⟮t⟯ Ω → ∃ X j, ArisesFromFunctionField (p := p) (t := t) X j
 variable (p : ℕ) [Fact p.Prime]
-def ExistsLocalCuspMovingPair : Prop := ForallSectionsWithPadicPoint p fun _ _ _ t _ V e x => ¬ IsOfFinOrder x → ∀ X j, ArisesFromFunctionField (p := p) (t := t) X j → ∃ g ∈ LocalGaloisElements t V e, ∃ h ∈ LocalGaloisElements t V e, X.AreCuspMovingPair (j g) (j h)
-def SectionComparisonAtPlace : Prop := ForallSectionsWithPadicPoint p fun _ _ _ t S V e x => ∀ X j S', ArisesFromFunctionField (p := p) (t := t) X j → (IsAlmostUnramifiedSectionPreimage p t S' ∧ LocalGaloisElements t V e ⊆ S' ∨ IsAlgebraic ℚ x ∧ ∀ γ, γ ∈ S' ↔ ∀ y ∈ V, γ y ∈ V) → ∀ g ∈ LocalGaloisElements t V e, ∀ h ∈ LocalGaloisElements t V e, X.AreCuspMovingPair (j g) (j h) →
-  ∃ᶠ β in atTop, ∀ᶠ m in atTop, ∀ ψ, X.IsCharacterOfSlopeAndLevel ψ β m → X.SquaresOfActionsDoNotCommute ψ (j g) (j h) → IsNearSubgroup X j S S' fun n => ∃ c : ℂ_[p], X.LiftActsBy ψ n (c • 1)
-def AlgebraicPointRationality : Prop := ForallSectionsWithPadicPoint p fun _ _ _ t S V _ x => IsAlgebraic ℚ x → ∀ X j S', ArisesFromFunctionField (p := p) (t := t) X j → (∀ γ, γ ∈ S' ↔ ∀ y ∈ V, γ y ∈ V) → IsNearSubgroup X j S S' (· ∈ X.K2) → ∃ q : ℚ, x = q
-def RationalPointSection : Prop := ∀ (Ω : Type) [Field Ω] [Algebra ℚ Ω] (t : Ω) [IsAlgClosed Ω] V e (q : ℚ) S', p ≠ 2 → Transcendental ℚ t → Algebra.IsAlgebraic ℚ⟮t⟯ Ω → IsPadicPlaceAtPoint (p := p) t V e q → (∀ γ, γ ∈ S' ↔ ∀ y ∈ V, γ y ∈ V) → IsAlmostUnramifiedSectionPreimage p t (S' ⊔ ThricePuncturedProPKernel p t)
-def NearSectionsComparison : Prop := ForallSectionsWithPadicPoint p fun _ _ _ t S V e _ => ∀ X j S', ArisesFromFunctionField (p := p) (t := t) X j → IsAlmostUnramifiedSectionPreimage p t S' → LocalGaloisElements t V e ⊆ S' → IsNearSubgroup X j S S' (· ∈ X.K2) → S' = S
 end ProPGrothendieck.FourPuncturedLine

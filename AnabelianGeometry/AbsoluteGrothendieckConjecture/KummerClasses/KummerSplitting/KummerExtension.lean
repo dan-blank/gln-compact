@@ -1,4 +1,4 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.KummerClasses.IntermediateStatements
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.KummerClasses.Defs
 set_option autoImplicit false
 namespace AbsoluteGrothendieck.DegreeOnePrimeRigidity.KummerSplitting
 open NumberField Polynomial

@@ -180,8 +180,6 @@ def InertiaRepresentationBound : Prop := ∀ (p : ℕ) [Fact p.Prime] (H : Subgr
   (ρ : H →* Matrix ι ι ℚ_[p]) (N : ℕ) (k : ι → Fin N) Θ, Continuous ρ → (∀ s i j, ‖ρ s i j‖ ≤ 1 ∧ (¬ k i < k j → ‖(ρ s - 1) i j‖ < 1)) → IsSenOperator ρ Θ → ∀ i j, ‖Θ i j‖ ≤ C * N ^ A
 def PowerTraceOfRigid : Prop := ForAllInertiaSections fun _ _ _ _ _ Θ => IsRigidFamily₂ Θ → PowerTraceConditionOutside Θ
 def IntegralEigenvaluesOfRigid : Prop := ForAllFrattiniTrivialActions fun _ _ X => ∀ Θ, IsNaturalTensorDerivation X.χ 1 Θ → IsRigidFamily₂ Θ → PowerTraceConditionOutside Θ → HasIntegralEigenvalues₂ Θ
-def G1 : Prop := ForAllInertiaSections fun p _ X H s Θ => ∀ ν T, IsNilpotentPart Θ ν → IsNaturalTensorDerivation X.χ 0 ν → IsInducedOperator ν T → IsMultiplicationOnMetabelianJets T → HasIntegralEigenvalues₂ Θ → FreeProPHodgeTateWeights.openSubgroupHomologyHodgeTate p H X.Q (X.κ.comp s)
-def WW : Prop := ForAllInertiaSections fun p _ X H s Θ => IsRigidFamily₂ Θ → FreeProPHodgeTateWeights.openSubgroupHomologyHodgeTate p H X.Q (X.κ.comp s) ∧ CuspedSurfaceGroupWeights.OnlyWeightsZeroOne p (X.κ.comp s)
 def RelativeSenInput : Prop := AWs fun p _ _ _ _ _ _ _ d ρ O => ∀ V ∈ O, ∃ Θ, Sen p ρ V Θ ∧ (∀ (w : _ → ℤ) (P : GL (Fin d) ℂ_[p]), Θ * P.1 = P.1 * diagonal (fun i => (w i : ℂ_[p])) → IsHodgeTateWithWeights p ρ V w) ∧
   ∀ W ∈ O, ∀ Ξ, Sen p ρ W Ξ → ∀ Φ, IsHiggsFieldIndependent {A | ∀ s, Commute A ((ρ s).1.map (↑))} Θ Φ → Φ.eval (fun x => Ξ x.1 x.2) = Φ.eval fun x => Θ x.1 x.2
 end ProPGrothendieck.SurfaceGroupOuterActions

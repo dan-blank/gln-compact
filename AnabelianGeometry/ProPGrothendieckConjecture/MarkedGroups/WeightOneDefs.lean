@@ -24,15 +24,6 @@ def MarksRaisedToCyclotomicPower {n : ℕ} (x : Fin n → Q) : Prop := ∀ e c, 
 def IsHyperbolicProfinitePresentation {g n : ℕ} (a b : Fin g → Q) (x : Fin n → Q) : Prop := 3 ≤ 2 * g + n ∧ ProfiniteSurfaceGroupLocal.PreAll a b x
 def IsHyperbolicProPPresentation {g n : ℕ} (a b : Fin g → Q) (x : Fin n → Q) : Prop := ProP p Q ∧ (n = 0 ∧ IsProPSurfaceGroup p a b ∨ MarkSys p a b x)
 end
-section
-variable {p : ℕ} [Fact p.Prime] {Y : ClosedProPSurfaceGroup p} {Z : Ac Y} (W : HigherBaseExtension Z) {Q E : Type} [Group Q] [TopologicalSpace Q] [Group E] [TopologicalSpace E] (π : E →* (W.Ω ≃ₐ[W.F] W.Ω))
-def DecompositionPreimage (x : RationalPoints₂ (Qb p) W.t) : Set E := π ⁻¹' (W.π '' W.De x)
-def IsUnramifiedOverBaseCovering (ρ : (W.Ω ≃ₐ[W.F] W.Ω) →* padicAbsGaloisGroup p) (j : Q →* E) (κ : E →* MulAut Q) : Prop := ρ.comp W.π = Z.pr ∧ Continuous j ∧ Function.Injective j ∧ Continuous π ∧ IsOpen (π.range : Set (W.Ω ≃ₐ[W.F] W.Ω)) ∧
-  π.ker = j.range ∧ (∀ e q, j (κ e q) = e * j q * e⁻¹) ∧ ∀ x, ∀ e ∈ DecompositionPreimage W π x, ρ (π e) = 1 → ∃ q, κ (j q * e) = 1
-end
-def ForallUnramifiedExtension (T : ∀ (p : ℕ) [Fact p.Prime] (Y : ClosedProPSurfaceGroup p) (Z : Ac Y) (W : HigherBaseExtension Z) (Q E : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [Group E] [TopologicalSpace E],
-    (Q →* E) → (E →* (W.Ω ≃ₐ[W.F] W.Ω)) → (E →* MulAut Q) → (E → padicAbsGaloisGroup p) → Prop) : Prop := SurfaceActionLimitTower.M.ForAllHigherBases fun p _ Y Z W => ∀ (Q E : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q]
-  [TotallyDisconnectedSpace Q] [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E] j π κ ρ, IsUnramifiedOverBaseCovering W π ρ j κ → T p Y Z W Q E j π κ (ρ ∘ π)
 def AA (T : ∀ (p : ℕ) [Fact p.Prime] (Q E : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [Group E] [TopologicalSpace E], (Q →* E) → (E →* MulAut Q) → (E → padicAbsGaloisGroup p) → Prop) : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (Q E : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q] [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
     [CompactSpace E] [T2Space E] [TotallyDisconnectedSpace E] (j : Q →* E) κ (r : E →* padicAbsGaloisGroup p), p ≠ 2 → Continuous j → Function.Injective j → Continuous r → IsOpen (r.range : Set (padicAbsGaloisGroup p)) → r.comp j = 1 →
@@ -46,8 +37,6 @@ def GroupOfLevel : Prop := ∀ (p : ℕ) [Fact p.Prime] (Q E : Type) [Group Q] [
       Continuous m ∧ Function.Surjective m ∧ κ.ker ≤ R ∧ (∀ d, j d ∈ R ↔ d ∈ N) ∧ ∀ e : R, (m e = 1 → e.1 ∈ j.range) ∧ ∀ u : N, e = j u → m e = j₁ (q u)
 def WeightsReadOnLevels : Prop := AA fun p _ Q _ _ _ _ _ _ _ κ r => ∀ g n (a b : Fin g → Q) (x : Fin n → Q), IsHyperbolicProfinitePresentation a b x → (∀ N, IsOpenCharacteristicSubgroup N → ∀ F : Q → ℂ_[p], IsZeroExtendedHom N F → F ∈ Submodule.span ℂ_[p]
   {ψ | IsZeroExtendedHom N ψ ∧ ∃ m ≤ 1, ∀ᶠ e in 𝓝 1, ∀ y, ψ (κ e y) = zC p (padicCyclotomicChar (r e) : ℤ_[p]ˣ) ^ m * r e • ψ y}) → HasWeightsZeroOneAlong p (κ ·) r Set.univ
-def SL : Prop := ForallUnramifiedExtension fun p _ _ _ W Q _ _ _ _ _ _ j π κ r => ∀ g n (a b : Fin g → Q) (y : Fin n → Q), IsHyperbolicProfinitePresentation a b y → ActsOnMarksAsRootsOfUnity y j (r ·) → (∃ x, HasWeightsZeroOneAlong p (κ ·) r (DecompositionPreimage W π x) ∧ W1 p κ r (DecompositionPreimage W π x)) →
-  ∃ x, HasWeightsZeroOneAlong p (κ ·) r (DecompositionPreimage W π x) ∧ (n = 0 → W1 p κ r (DecompositionPreimage W π x)) ∧ ∀ N C, IsOpenCharacteristicSubgroup N → Mx p N C → ClassFixedByOpenPart κ (DecompositionPreimage W π x) N C → ClassFixedByOpenPart κ Set.univ N C
 def CurveOrEdgesDichotomy : Prop := AA fun p _ Q _ _ _ _ _ _ j κ r => ∀ g n (a b : Fin g → Q) (x : Fin n → Q), IsHyperbolicProfinitePresentation a b x → ActsOnMarksAsRootsOfUnity x j (r ·) → HasWeightsZeroOneAlong p (κ ·) r Set.univ → (n = 0 → W1 p κ r Set.univ) → ActsAsOnCurve p κ r Set.univ Set.univ (MarkInertiaGroups x) ∨
   ∃ (k : ℕ) (c : Fin (k + 1) → Q), ∀ N C, IsOpenCharacteristicSubgroup N → ((Mx p N C ∧ (∀ i f, C ≠ CyclicTraceOnLevel p N f (x i)) ∧ ClassFixedByOpenPart κ Set.univ N C) ↔ ∃ i f, C = CyclicTraceOnLevel p N f (c i))
 def ProPElementInTraceAtAllLevels : Prop := ∀ (p : ℕ) [Fact p.Prime] (Q I : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q] [Finite I] g n (a b : Fin g → Q) (x : Fin n → Q) (c : I → Q) y,

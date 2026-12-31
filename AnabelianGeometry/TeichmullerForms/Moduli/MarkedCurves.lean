@@ -223,35 +223,6 @@ theorem exists_algHom_of_isProPGroup {F : Type} [Field F] [Algebra K F] (e : F �
     simpa [this] using (hj σ y).symm
   exact ⟨φ.restrictScalars K, φ.commutes⟩
 
-variable (X) in
-theorem exists_algHom_galoisCurve {G : Type} [Group G] [Finite G] (hG : IsPGroup p G) (C : GaloisCurve K g G)
-    (e : (FixedPoints.intermediateField G : IntermediateField K C.F) ≃ₐ[K] X.base) :
-    ∃ (j : C.F →ₐ[K] X.E) (π : P →* G), (∀ f, j f.1 = (e f).1) ∧ Function.Surjective π ∧ IsLocallyConstant π ∧
-      (∀ γ f, j (π γ • f) = γ • j f) ∧ ∀ y, y ∈ j.range ↔ ∀ γ ∈ π.ker, γ • y = y := by
-  have := ProfiniteGalois.isGaloisGroup_fixedPoints C.free
-  generalize (FixedPoints.intermediateField G : IntermediateField K C.F) = F at *
-  have := IsGaloisGroup.isGalois G F C.F
-  let χ := IsGaloisGroup.mulEquivAlgEquiv G F C.F
-  obtain ⟨j, hj⟩ := X.exists_algHom_of_isProPGroup hP e C.F (fun _ => (hG.of_equiv χ).to_quotient _)
-    (killsInertia_of_mulEquiv χ (fun _ _ => rfl) (by simpa using C.free))
-  let _ := (X.base.val.comp e.toAlgHom).toAlgebra
-  have : IsGaloisGroup P F X.E := .of_ringEquiv P X.base F X.E e.symm fun f => congrArg Subtype.val (e.apply_symm_apply f)
-  have := ProfiniteGalois.isGalois F X.isOpen
-  have := IsGaloisGroup.finiteDimensional G F C.F
-  obtain ⟨ψ, hψ⟩ := ProfiniteGalois.exists_galoisEquiv F X.isOpen
-  let i : C.F →ₐ[F] X.E := ⟨j, hj⟩
-  obtain ⟨r, onto, hr, -⟩ := exists_galoisRestriction K i
-  let π : P →* G := χ.symm.toMonoidHom.comp (r.toMonoidHom.comp ψ.toMonoidHom)
-  have hπ (γ f) : j (π γ • f) = γ • j f := congr(j ($(χ.apply_symm_apply (r (ψ γ))) f)).trans ((hr _ f).trans (hψ γ _))
-  refine ⟨j, π, hj, χ.symm.surjective.comp (onto.comp ψ.surjective),
-    (IsLocallyConstant.of_discrete χ.symm).comp_continuous (r.continuous.comp ψ.continuous), hπ, fun y => ⟨?_, fun h => ?_⟩⟩
-  · rintro ⟨f, rfl⟩ γ (hγ : π γ = 1)
-    simpa [hγ] using (hπ γ f).symm
-  · refine (InfiniteGalois.fixedField_fixingSubgroup i.fieldRange).le fun ⟨σ, hσ⟩ => ?_
-    obtain ⟨γ, rfl⟩ := ψ.surjective σ
-    exact (hψ γ y).trans <| h γ <| χ.symm.map_eq_one_iff.2 <|
-      AlgEquiv.ext fun f => i.injective ((hr _ f).trans (hσ ⟨_, f, rfl⟩))
-
 private theorem exists_ringHom (e : X.base ≃+* Y.base) (he : ∀ c, e (algebraMap K _ c) = algebraMap K' _ (σ c)) :
     ∃ φ : Y.E →+* X.E, ∀ f : X.base, φ (e f) = f := by
   let _ := ((algebraMap Y.base Y.E).comp e.toRingHom).toAlgebra
@@ -332,19 +303,5 @@ theorem induces_refl_iff [Fact p.Prime] (hg : 2 ≤ g) :
   exact ⟨ε.trans (MulSemiringAction.toRingEquiv P Y.E δ), by simp [hσ], by simp [hα, smul_smul, conj]⟩
 
 end ProCurve
-
-theorem GaloisCurve.exists_quotient {K G G' : Type} [Field K] [IsAlgClosed K] [CharZero K] {g : ℕ} [Group G] [Group G']
-    [Finite G'] (C' : GaloisCurve K g G') {π : G' →* G} (hπ : Function.Surjective π) :
-    ∃ (C : GaloisCurve K g G) (j : C.F →ₐ[K] C'.F), (∀ γ f, j (π γ • f) = γ • j f) ∧
-      ∀ y, y ∈ j.range ↔ ∀ γ ∈ π.ker, γ • y = y := by
-  let _ : TopologicalSpace G' := ⊥
-  have : DiscreteTopology G' := ⟨rfl⟩
-  have := Finite.of_surjective π hπ
-  obtain ⟨F, _⟩ : ∃ F : IntermediateField K C'.F, IsGaloisGroup G' F C'.F :=
-    ⟨_, ProfiniteGalois.isGaloisGroup_fixedPoints C'.free⟩
-  have := IsGaloisGroup.isGalois G' F C'.F
-  have := Rigidity.IsFunctionField.of_isAlgebraic K F C'.F
-  refine ProfiniteGalois.exists_galoisCurve F (fun _ => isOpen_discrete _) C'.free ?_ hπ (isClosed_discrete _)
-  simpa [Nat.card_pos.ne'] using (ProfiniteGalois.genus_of_free F C'.free).symm.trans C'.genus_eq
 
 end MainClauses.AnabelianReciprocity.Forms.Moduli

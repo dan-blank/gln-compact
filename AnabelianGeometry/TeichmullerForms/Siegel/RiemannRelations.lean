@@ -136,24 +136,6 @@ theorem testFunction_reflection (hψ : IsUnramifiedChar ψ) (r : ι → ℤ) {Q 
 
 end Series
 
-theorem IsThetaNull.riemann_relation [DecidableEq ι] (h : IsThetaNull ψ ϑ) (T : Matrix ι ι (awayInt p))
-    (hT : Tᵀ * T = 1) (c : K → ℂ) (a b : K → ι → n → ℚ_[p]) (c' : L → ℂ) (a' b' : L → ι → n → ℚ_[p])
-    (H : ∀ x : ι → n → ℚ_[p], ∑ k, c k * ∏ i, testFunction ψ (a k i) (b k i) (x i) =
-      ∑ l, c' l * ∏ i, testFunction ψ (a' l i) (b' l i) fun m => ∑ j, (T i j : ℚ) * x j m) :
-    ∑ k, c k * ∏ i, withChar ψ ϑ (a k i) (b k i) = ∑ l, c' l * ∏ i, withChar ψ ϑ (a' l i) (b' l i) := by
-  refine standard_induction ϑ h (isClosed_eq ?_ ?_) fun τ hτ κ => ?_
-  iterate 2 unfold withChar; fun_prop
-  simp only [withChar_smul, Finset.prod_mul_distrib, mul_left_comm _ (∏ _i, κ), ← Finset.mul_sum]
-  have hdot (x y : ι → awayInt p) : T *ᵥ x ⬝ᵥ T *ᵥ y = x ⬝ᵥ y := by
-    rw [dotProduct_mulVec, ← mulVec_transpose, mulVec_mulVec, hT, one_mulVec]
-  have := relation h.isUnramifiedChar hτ (fun _ => 1) (fun _ => one_pos) (T := T.mulVec)
-    (Function.bijective_iff_has_inverse.2 ⟨Tᵀ.mulVec, fun x => by simp [hT],
-      fun x => by simp [mul_eq_one_comm.1 hT]⟩)
-    (fun x y => by simpa [dotProduct] using congrArg Subtype.val (hdot x y)) c a b c' a' b'
-    fun v => by simpa [mulVec, dotProduct] using H fun i m => (v m i : ℚ)
-  simp only [Nat.cast_one, one_smul] at this
-  rw [this]
-
 theorem IsThetaNull.riemann_reflection (h : IsThetaNull ψ ϑ) (r : ι → ℤ) {Q N : ℕ} [NeZero Q]
     (hQ : Q = p ^ N) (hr : ∑ i, r i * r i = 2 * Q) (a b : ι → n → ℚ_[p]) :
     Q ^ Fintype.card n * ∏ i, withChar ψ ϑ (a i) (b i) = ∑ k : n → ZMod Q × ZMod Q,

@@ -47,18 +47,4 @@ theorem zd_of_lib (_L : BaseFacts) : ProfiniteRingProperties := by
     convert dvd_sub (dvd_mul_right _ a) (h.mul_left k) using 1
     push_cast; ring
 
-theorem zn_of_lib (_L : BaseFacts) : ProfiniteRingFact := by
-  intro U hU
-  obtain ⟨N, h⟩ := CompatibilityTheory.exists_subset_nhds_of_compactSpace
-    (V := fun N : ℕ+ => {a : ProfiniteIntegerRing₂ | ((N : ℕ) : ProfiniteIntegerRing₂) ∣ a - 0}) (fun M N => ⟨M * N,
-      fun a h => dvd_trans (by simp) h, fun a h => dvd_trans (by simp) h⟩)
-    (fun N => zd_cl _ _) (U := U) (fun a ha => by
-      have : a = 0 := funext fun p => PadicInt.ext_of_toZModPow.1 fun n => by
-        obtain ⟨c, hc⟩ := Set.mem_iInter.1 ha ⟨p.1 ^ n, pow_pos p.2.pos n⟩
-        have : a p = ((p.1 ^ n : ℕ) : ℤ_[p]) * c p := by simpa using congrFun hc p
-        rw [this, map_mul, map_natCast, ZMod.natCast_self, zero_mul]
-        exact (map_zero _).symm
-      rwa [this])
-  exact ⟨N, N.2, fun a => h ⟨a, sub_zero _⟩⟩
-
 end PadicSections.GrothendieckTeichmullerTheory.R

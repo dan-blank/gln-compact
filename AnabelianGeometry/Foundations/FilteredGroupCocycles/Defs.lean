@@ -29,16 +29,11 @@ structure LinData (p : ℕ) (L : Type u) [AddCommGroup L] [Module (ZMod p) L] wh
   A4 : ∀ n, 2 ≤ n → ∀ z : L,
     (∀ x : W p, x.1 + x.2 ≠ 0 → ∃ c ∈ Lie, z = ad x (pr n c)) → z = 0
 
-def LinData.le {p : ℕ} {L : Type u} [AddCommGroup L] [Module (ZMod p) L]
-    (Λ : LinData p L) (n : ℕ) (f : L) : Prop := ∀ i, n < i → Λ.pr i f = 0
-
 section Cocycle
 variable {F : Type v'} [Group F] {G : Type w'} [Group G]
 
 def IsCocycle (α : G →* MulAut F) (c : G → F) : Prop :=
   ∀ g h, c (g * h) = c g * α g (c h)
-
-def tw (α : G →* MulAut F) (c : G → F) (f : F) (g : G) : F := f⁻¹ * c g * α g f
 
 end Cocycle
 
@@ -51,13 +46,5 @@ structure Shadow {p : ℕ} {L : Type u} [AddCommGroup L] [Module (ZMod p) L]
   a_mul : ∀ g h, a (g * h) = a g + a h
   A_deg : ∀ g n f, Λ.pr n (A g f) = A g (Λ.pr n f)
   A_plane : ∀ g x, A g (Λ.ι x) = a g • Λ.ι x
-
-namespace Shadow
-variable {p : ℕ} {L : Type u} [AddCommGroup L] [Module (ZMod p) L] {Λ : LinData p L}
-  {G : Type w'} [Group G]
-
-def d (s : Shadow Λ G) (g : G) (f : L) : L := s.A g f + Λ.ad (s.u g) f
-
-end Shadow
 
 end PadicSections

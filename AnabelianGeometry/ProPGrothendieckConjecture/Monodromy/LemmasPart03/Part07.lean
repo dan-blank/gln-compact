@@ -1,5 +1,7 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.Monodromy.LemmasPart03.Part03
-import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part20.Lemmas.Part31
+import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.SectionOne.Part21
+import AnabelianGeometry.ProPGrothendieckConjecture.InfiniteGeometricImage.FiniteOrbits.Lemmas
+import AnabelianGeometry.ProPGrothendieckConjecture.InfiniteGeometricImage.PairingFamilies.FormValues
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part11.Combination
 import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.AffineModels.Part03
 

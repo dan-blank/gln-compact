@@ -4,10 +4,6 @@ namespace ProPGrothendieck.CurvesOverTowers
 open ProPGrothendieck.SenTheoryCharts AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal NormedSpace Filter Topology
 variable {p : ℕ} [Fact p.Prime]
 attribute [local instance high] ratSMulPadicComplex ratModulePadicComplex
-theorem tendsto_exp_difference_quotient (p2 : p ≠ 2) (l : ℂ_[p]) : Tendsto (fun j : ℕ => ((p : ℂ_[p]) ^ j)⁻¹ * (exp ((p : ℂ_[p]) ^ j * l) - 1)) atTop (𝓝 l) := by
-  have := (hasFDerivAt_exp_zero_of_radius_pos (𝕂 := ℚ_[p]) (𝔸 := ℂ_[p]) (by simpa using ex_ball p2 (x := (0 : ℂ_[p])) (by simp))).lim l (c := fun j : ℕ => ((p : ℚ_[p]) ^ j)⁻¹) (l := atTop)
-    (by simpa using tendsto_pow_atTop_atTop_of_one_lt (r := (p : ℝ)) (by exact_mod_cast (Fact.out : p.Prime).one_lt))
-  simpa [Algebra.smul_def] using this
 theorem eventually_norm_prime_pow_mul_lt (l : ℂ_[p]) : ∀ᶠ j : ℕ in atTop, ‖(p : ℂ_[p]) ^ j * l‖ < (p : ℝ)⁻¹ :=
   (tendsto_prime_pow_zero.mul_const l).norm.eventually_lt_const (by simpa using (Fact.out : p.Prime).pos)
 theorem exists_continuous_kummer_exponent_map (p2 : p ≠ 2) {ζ : ℕ → Qb p} (z : IsCompatibleRootsOfUnity₃ p ζ) {σ : padicAbsGaloisGroup p} (f : ∀ m, σ (ζ m) = ζ m) : ∃ (F : Submodule ℚ ℂ_[p]) (k : F →ₗ[ℚ] ℚ_[p]), IsClosed (F : Set ℂ_[p]) ∧ (∀ v, v ∈ F ↔ σ • v = v) ∧ Continuous k ∧

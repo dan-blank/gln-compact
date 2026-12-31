@@ -32,7 +32,4 @@ structure p0B (X : CharPTower p) (A : Subring T.KK) (r : A →+* X.E) (ρ : Y.Q 
   der : ∀ a a' : A, D a = a' → X.d (r a) = r a'
   xx : ∀ a : A, a = x → r a = X.x
 
-variable (T) in
-def p0S (a : T.KK) : OpenSubgroup Y.Q := ⟨(MulAction.stabilizer _ a).comap T.af, T.lin.2 a⟩
-
 end ProPGrothendieck.CurveTowers.S

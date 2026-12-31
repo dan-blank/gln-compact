@@ -146,18 +146,6 @@ def CurveWithFormSecondStatement : Prop :=
     D.deg = (C.g : ℤ) - 1 → (∀ V ∈ D.support ∪ Φ.D₀.support, C.IsRationalPointOver L V ∧ Φ.t V ∈ C.FunctionSubfieldOver L) →
     Φ.t C.inf ∈ C.FunctionSubfieldOver L → d D ∈ L
 
-def Mv : Prop :=
-  ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
-    [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModel →
-  ∀ (𝒳 : Finset C.Dv) (bad : Finset C.CurvePlace₂) (Nn : Finset ℤ), (∀ X ∈ 𝒳, X ∈ B.DegreeZeroDivisors Ω C.F) →
-    (∀ n ∈ Nn, ¬ (p : ℤ) ∣ n) →
-    ∃ P : Fin C.g → C.CurvePlace₂, Function.Injective P ∧ (∀ j, C.IsRationalPointOver (k0 K k Ω) (P j) ∧ P j ∉ bad) ∧
-      ∀ X ∈ 𝒳, C.ℓ (X + ∑ j, Finsupp.single (P j) 1) = 1 ∧
-        (∃ (Q : Fin C.g → C.CurvePlace₂) (f : C.F), Function.Injective Q ∧
-          (∀ j, Q j ∉ bad ∧ (X ∉ B.Prin Ω C.F → Q j ∉ Set.range P)) ∧ f ≠ 0 ∧
-          B.IsDivOf Ω C.F f (∑ j, Finsupp.single (Q j) 1 - (X + ∑ j, Finsupp.single (P j) 1))) ∧
-        ∀ n ∈ Nn, C.ℓ (C.κ + X + n • (∑ j, Finsupp.single (P j) 1 - C.nInf C.g)) = 0
-
 def RationalSpanStatement : Prop :=
   ∀ (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω] [Algebra K Ω]
     [IsScalarTower K k Ω], p.Prime → IsUniversalDomain p K k Ω → ∀ C : Cv K Ω, C.IsCurveModel →

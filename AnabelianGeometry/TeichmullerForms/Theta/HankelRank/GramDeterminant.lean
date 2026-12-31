@@ -63,10 +63,6 @@ theorem norm_det_smul_one_add_le {t : ℝ} (ht : 0 < t) (W : Matrix ι κ ℂ) :
 def tensorDet {R : Type} [CommRing R] (v : (κ → ι) → κ → ι → R) : R :=
   (of fun μ k : κ → ι => ∏ n, v k n (μ n)).det
 
-theorem map_tensorDet {R R' : Type} [CommRing R] [CommRing R'] (f : R →+* R')
-    (v : (κ → ι) → κ → ι → R) : f (tensorDet v) = tensorDet fun k n l => f (v k n l) := by
-  simp [tensorDet, det_apply']
-
 theorem one_add_le_exp_rpow {x q : ℝ} (hx : 0 ≤ x) (hq : 0 < q) (hq1 : q ≤ 1) :
     1 + x ≤ Real.exp (x ^ q / q) := by
   rw [← Real.rpow_le_rpow_iff (by positivity) (by positivity) hq, ← Real.exp_mul,

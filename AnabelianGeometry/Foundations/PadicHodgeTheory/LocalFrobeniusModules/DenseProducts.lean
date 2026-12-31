@@ -1,5 +1,4 @@
 import AnabelianGeometry.Foundations.PadicHodgeTheory.LocalFrobeniusModules.SingleWord
-import AnabelianGeometry.Foundations.PadicHodgeTheory.LocalFrobeniusModules.TensorSquares
 
 noncomputable section
 

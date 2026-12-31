@@ -1,6 +1,5 @@
 import Mathlib
 import ForMathlib.Compatibility.MemLp
-import AnabelianGeometry.Foundations.FundamentalGroups.InertiaGenerators.CyclicClosure
 import AnabelianGeometry.Foundations.Families.BackAndForthGluing.Defs
 import AnabelianGeometry.Foundations.FieldTheory.ConjugationContinuity.TowerGalois
 import AnabelianGeometry.Foundations.FundamentalGroups.Restriction.Continuity
@@ -21,7 +20,7 @@ namespace PadicSections
 namespace G
 namespace CanonicalGeneratorsOverPlace
 
-open B FrattiniFrame CyclicSubgroupClosure
+open B FrattiniFrame
 
 variable {k L A : Type} [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A] {l : ℕ}
   {S : Set (HPlace k L)}

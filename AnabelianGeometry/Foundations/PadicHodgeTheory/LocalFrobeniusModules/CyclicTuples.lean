@@ -1,6 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.PadicHodgeTheory.LocalFrobeniusModules.PerfectValuedField
-import AnabelianGeometry.Foundations.PadicHodgeTheory.LocalFrobeniusModules.PoleBounds
+import AnabelianGeometry.Foundations.PadicHodgeTheory.LocalFrobeniusModules.TwistedFrobeniusOperator
 
 noncomputable section
 

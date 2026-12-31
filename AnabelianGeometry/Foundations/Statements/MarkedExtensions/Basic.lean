@@ -4,7 +4,10 @@ import AnabelianGeometry.Foundations.FundamentalGroups.GenusZero.Statement
 import AnabelianGeometry.Foundations.Curves.FixedFieldModel.LevelData
 import AnabelianGeometry.Foundations.FundamentalGroups.Specialization.GoodReductionData
 import AnabelianGeometry.Foundations.FundamentalGroups.MultiplicityOneTower.TraceFormulaWeight
-import AnabelianGeometry.Foundations.FundamentalGroups.GenusOneFiniteness.MatchingDefs
+import AnabelianGeometry.Foundations.FundamentalGroups.GenusOneFiniteness.Statement
+import AnabelianGeometry.Foundations.FundamentalGroups.GenusOne.TorsionMarkings
+import AnabelianGeometry.Foundations.Statements.ProLReconstruction.ProSigmaTower
+import AnabelianGeometry.Foundations.FundamentalGroups.FrobeniusUniqueness.LimitAlongPlaces
 
 namespace PadicSections
 namespace G

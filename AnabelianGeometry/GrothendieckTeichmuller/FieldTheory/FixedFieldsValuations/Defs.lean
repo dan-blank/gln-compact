@@ -31,7 +31,6 @@ def ResidueFieldAtPointEqAlgClosure : Prop := ∀ V (b : Qb), Geo V → V.valuat
 def ValuationLemmaFourth : Prop := ∀ V, Geo V → tt ∈ V → ∀ w ∈ IntegralOverRatPolynomial, w ∈ V
 def ValuationRingUnitDenominator : Prop := ∀ V, Geo V → tt ∈ V → ∀ v ∈ V, ∃ s ∈ IntegralOverRatPolynomial, V.valuation s = 1 ∧ s * v ∈ IntegralOverRatPolynomial
 
-def ConjugacyLemmaFirst : Prop := InertiaOutsideCusps.Normal
 def FixedFieldLemmaFirst : Prop := ∀ (h : Qb[X]) (w : RatFuncClosure₂) (V : ValuationSubring RatFuncClosure₂) (a : GeometricGaloisGroup₂), aeval w h = tt →
   (∀ z, (derivative h).eval z = 0 → h.eval z = 0 ∨ h.eval z = 1) → Geo V → V.valuation tt = 1 →
   V.valuation (1 - tt) = 1 → a ∈ Ine V → a.1 w = w

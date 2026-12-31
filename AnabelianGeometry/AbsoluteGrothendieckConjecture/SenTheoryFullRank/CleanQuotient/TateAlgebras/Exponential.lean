@@ -131,13 +131,6 @@ theorem tateAlgebras_lemma10 (y : R) (hy : ‖y‖ < expConvergenceRadius p) :
     Summable fun k : ℕ => ((k.factorial : K)⁻¹) • y ^ k :=
   (tateAlgebras_lemma7 p hp y hy).of_norm
 
-theorem tateAlgebras_lemma11 : tateAlgebrasDef1 (K := K) (0 : R) = 1 := by
-  unfold tateAlgebrasDef1
-  rw [tsum_eq_single 0]
-  · simp
-  · intro k hk
-    rw [zero_pow hk, smul_zero]
-
 theorem tateAlgebras_lemma1 (y z : R) (hy : ‖y‖ < expConvergenceRadius p) (hz : ‖z‖ < expConvergenceRadius p) :
     tateAlgebrasDef1 (K := K) (y + z) = tateAlgebrasDef1 (K := K) y * tateAlgebrasDef1 (K := K) z := by
   unfold tateAlgebrasDef1
@@ -177,18 +170,6 @@ theorem tateAlgebras_lemma6 (y : R) (hy : ‖y‖ < expConvergenceRadius p) : �
   have h2 := IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm h1.ne
   rw [sub_add_cancel, max_eq_right h1.le, norm_one] at h2
   exact h2
-
-theorem tateAlgebras_lemma4 {R' : Type} [NormedCommRing R'] [NormedAlgebra K R'] [IsUltrametricDist R']
-    [NormOneClass R'] [CompleteSpace R'] (φ : R →+* R') (hφ : ∀ (c : K) (x : R), φ (c • x) = c • φ x)
-    (hb : ∀ x, ‖φ x‖ ≤ ‖x‖) (y : R) (hy : ‖y‖ < expConvergenceRadius p) :
-    φ (tateAlgebrasDef1 (K := K) y) = tateAlgebrasDef1 (K := K) (φ y) := by
-  have hc : Continuous φ :=
-    AddMonoidHomClass.continuous_of_bound φ 1 fun x => by rw [one_mul]; exact hb x
-  have hs := (tateAlgebras_lemma10 p hp y hy).hasSum.map φ hc
-  unfold tateAlgebrasDef1
-  rw [← hs.tsum_eq]
-  refine tsum_congr fun k => ?_
-  simp only [Function.comp_apply, hφ, map_pow]
 
 end Banach
 

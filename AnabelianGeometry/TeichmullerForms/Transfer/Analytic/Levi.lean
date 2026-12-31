@@ -19,10 +19,6 @@ theorem delBar_mul (h : SmoothAt ℝ f p) (h' : SmoothAt ℝ g p) :
     delBar (fun q => f q * g q) p ξ = f p * delBar g p ξ + g p * delBar f p ξ := by
   simp only [delBar, diff_mul _ h h']; ring
 
-theorem delBar_sum (h : ∀ i ∈ S, SmoothAt ℝ (u i) p) :
-    delBar (fun q => ∑ i ∈ S, u i q) p ξ = ∑ i ∈ S, delBar (u i) p ξ := by
-  simp only [delBar, diff_sum _ h, Finset.mul_sum, ← Finset.sum_add_distrib, Finset.sum_div]
-
 theorem SmoothAt.eventually_differentiableAt {𝕜 V : Type*} [RCLike 𝕜] [NormedSpace 𝕜 ℂ] [NormedAddCommGroup V]
     [NormedSpace 𝕜 V] {f : M → V} (h : SmoothAt 𝕜 f p) :
     ∀ᶠ q in 𝓝 p, DifferentiableAt 𝕜 (fun x => f (sheet q x)) (M.proj q) := by

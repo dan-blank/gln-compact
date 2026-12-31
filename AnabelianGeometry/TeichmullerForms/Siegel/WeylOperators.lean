@@ -13,14 +13,6 @@ variable {ψ : ℚ_[p] → ℂ} {ϑ : (n ⊕ n → ℚ_[p]) → ℂ}
 def weylOperator {R : Type*} [CommRing R] (ψ : ℚ_[p] → R) (m : n ⊕ n → ℚ_[p])
     (F : (n ⊕ n → ℚ_[p]) → R) (y : n ⊕ n → ℚ_[p]) : R := ψ (pairing m y / 2) * F (y + m)
 
-theorem weylOperator_weylOperator (hψ : IsUnramifiedChar ψ) (m m' : n ⊕ n → ℚ_[p])
-    (F : (n ⊕ n → ℚ_[p]) → ℂ) :
-    weylOperator ψ m (weylOperator ψ m' F) = ψ (pairing m' m / 2) • weylOperator ψ (m + m') F := by
-  ext y
-  simp only [weylOperator, pairing_add_left, pairing_add_right, add_div, hψ.map_add, add_assoc,
-    Pi.smul_apply, smul_eq_mul]
-  ring
-
 theorem weylOperator_comp {g : Matrix (n ⊕ n) (n ⊕ n) ℚ_[p]} (hg : g ∈ isometries n ℚ_[p])
     (m : n ⊕ n → ℚ_[p]) (F : (n ⊕ n → ℚ_[p]) → ℂ) (y : n ⊕ n → ℚ_[p]) :
     weylOperator ψ m (fun y => F (g *ᵥ y)) y = weylOperator ψ (g *ᵥ m) F (g *ᵥ y) := by

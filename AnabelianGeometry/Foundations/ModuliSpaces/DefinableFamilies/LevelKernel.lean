@@ -36,18 +36,7 @@ structure CA where
   pt : ∀ {τ i}, Φ.Fm τ i → Fin τ.1.1.r → Φ.UnlabelledPlace i
   mv : ∀ {τ i}, Φ.FrobeniusExponentPair i → Φ.Fm τ i → Φ.Fm τ i
 variable {Φ} (c : CA Φ)
-def CA.amb : AmbientData := ⟨Φ.I, Φ.UnlabelledPlace, Φ.FrobeniusExponentPair, c.pw, c.ac, Φ.TestDatumType, fun τ => τ.1.2, fun τ => τ.1.1.r, fun τ => τ.1.1.H,
-  fun τ => Set.range fun γ => ⟨_, τ.1.1.inn γ⟩, Φ.Fm, c.sm, c.pt, c.mv⟩
-abbrev CA.pl : Sp c.amb := Sp.pl c.amb (Φ.n + 1)
-def labelledOrUnlabelledPlace {i : Φ.I} : Fin (Φ.n + 1) ⊕ Φ.UnlabelledPlace i → HPlace Φ.k (Φ.X i).L := Sum.elim (Φ.X i).S Subtype.val
 variable (Φ) (Γ : Type) [Group Γ] (r s : ℕ) (H : Fin s → Subgroup Γ)
-def br {i : Φ.I} (μ : (Φ.X i).G →* Γ) : Set (Φ.UnlabelledPlace i) := {V | ∃ σ ∈ (Φ.X i).Can 1 1 V.1, μ σ ≠ 1}
-structure PointedCover (i : Φ.I) where
-  μ : (Φ.X i).G →* Γ
-  W : Fin s → Set (ValuationSubring (Φ.X i).A)
-  u : Fin s → Fin (Φ.n + 1) ⊕ Φ.UnlabelledPlace i
-  ok : IsOpen (μ.ker : Set (Φ.X i).G) ∧ (br Φ Γ μ).encard ≤ r ∧ ∀ a, ∃ V : ValuationSubring (Φ.X i).A,
-    V.comap (algebraMap _ _) = (labelledOrUnlabelledPlace (u a)).1 ∧ W a = {V' | ∃ σ, μ σ ∈ H a ∧ ∀ t, σ t ∈ V' ↔ t ∈ V}
 variable {Φ Γ r s H}
 end FixedPointSeriesCongruence
 end G

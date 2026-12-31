@@ -32,6 +32,4 @@ theorem ringMapsConjugate_of_valuationTransitivity (a3 : GaloisActionOnCovers.Fi
       ((lc w.1).comp_continuous continuous_subtype_val) Subtype.val_injective)
   exact ⟨g.1, fun w hw => hg ⟨w, hw⟩⟩
 
-theorem lT_of_ringMapsConjugate (h : RingMapsConjugate) : lT := fun _ _ _ => h
-
 end PadicSections.GrothendieckTeichmullerTheory.MarkingUniqueness

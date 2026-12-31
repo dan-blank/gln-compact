@@ -100,9 +100,6 @@ theorem isIntegralPoint_of_good (hz : z ∈ Φ.T) (h : Φ.Good ι z) : IsIntegra
 theorem isIntegralPoint_iff : IsIntegralPoint Φ ι z ↔ LevelRing.C.G0 Φ ι z :=
   ⟨fun h => ⟨h.1, h.2, h.3, h.4⟩, fun h => ⟨h.1, h.2.1, h.2.2.1, h.2.2.2⟩⟩
 
-theorem inDisc_symm (hz : z ∈ Φ.T) (h : InDisc Φ ι z w) : InDisc Φ ι w z :=
-  ⟨hz, fun f hf => by simpa only [map_sub, norm_sub_rev] using h.2 f hf⟩
-
 theorem inDisc_iff_cl (hz : IsIntegralPoint Φ ι z) : InDisc Φ ι z w ↔ LevelRing.C.MemDiscOf Φ K₀ ι w z := by
   have hb := LevelRing.brgRow _ _ _ Φ fun h => hz.not_dvd (h ▸ dvd_zero p)
   refine and_congr_right fun hw => ⟨fun h G hG => ?_, fun h f hf => ?_⟩
@@ -123,13 +120,6 @@ theorem inDisc_iff_tr (hS : LevelRing.Std Φ Z c) (hF : Φ.Fam l) (hz : IsIntegr
   rw [inDisc_iff_cl hz]
   refine ⟨fun h => LevelRing.C.tr_of_cl std (h.g0 h0) (h.symm hz.mem), fun ⟨γ, t⟩ => ?_⟩
   exact (LevelRing.C.cl_of_tr std (h0.near hw fun i => (norm_sub_rev _ _).trans_lt (t.2.1 i)) t).symm hw
-
-theorem val_of_inDisc (hS : LevelRing.Std Φ Z c) (hF : Φ.Fam l) (hz : IsIntegralPoint Φ ι z)
-    (h : InDisc Φ ι z w) {f : Fn n} (hf : f ∈ Φ.Reg) : Φ.val ι z (ι ∘ Φ.y w) f = ι (f w) := by
-  have std : MumfordTateTateForms.LG.Std Φ K₀ l := ⟨hF, le_rfl, hS.fin⟩
-  have k := (inDisc_iff_cl hz).1 h
-  rw [LevelRing.C.same_val std (k.g0 (isIntegralPoint_iff.1 hz)) (k.symm hz.mem) LevelRing.C.near_self f
-    ((LevelRing.brgRow _ _ _ Φ hF.b_dvd.2.1 _).2 ⟨f, hf, fun _ => rfl⟩), LevelRing.C.val_self std h.1]
 
 variable (p) in
 theorem exists_residueMap :
@@ -212,11 +202,5 @@ theorem tr_iff_isSpecialisationMatrix (hS : LevelRing.Std Φ Z c) (hF : Φ.Fam l
   exact (funext ((torsion_apart hS hF hw a).2 _ _ _ hd)).trans hm'
 
 end disc
-
-theorem exists_inDisc (ι : ℂ ≃+* ℂ_[p]) (hS : LevelRing.Std Φ Z c) (hF : Φ.Fam l)
-    (hz : IsIntegralPoint Φ ι.toRingHom z) {x} (hx : Φ.Near ι.toRingHom z x) :
-    ∃ w, InDisc Φ ι.toRingHom z w ∧ ι ∘ Φ.y w = x :=
-  (LevelRing.W.point ⟨hF, le_rfl, hS.fin⟩ hS ι (isIntegralPoint_iff.1 hz) hx).imp fun _ h =>
-    ⟨(inDisc_iff_cl hz).2 h.1, h.2.symm⟩
 
 end MainClauses.AnabelianReciprocity.ProP.Family.Varieties

@@ -61,12 +61,6 @@ theorem pderiv_act_X (M : Matrix I J K) (i : I) (j : J) :
   classical
   simp [act_apply, pderiv_X, Pi.single_apply]
 
-theorem subst_inv_of_constantCoeff_ne_zero {x : J → MvPowerSeries σ K} (hx : ∀ j, constantCoeff (x j) = 0)
-    {f : MvPowerSeries J K} (hf : constantCoeff f ≠ 0) : subst x f⁻¹ = (subst x f)⁻¹ := by
-  have sub := hasSubst_of_constantCoeff_zero hx
-  rw [MvPowerSeries.eq_inv_iff_mul_eq_one (by rwa [Model.constantCoeff_subst_of_zero hx]),
-    ← subst_mul sub, MvPowerSeries.inv_mul_cancel _ hf, ← coe_substAlgHom sub, map_one]
-
 variable (E : Matrix J J K)
 
 def weyl (j : J) : Module.End K (MvPowerSeries J K) :=

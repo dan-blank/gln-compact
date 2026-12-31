@@ -6,8 +6,6 @@ open MulAction Subgroup Topology Multiplicative Finset
 open ProPGrothendieck.SO.U (IsUniversalNormHom)
 variable {p : ℕ} {G A S S' M : Type} [Group G] [TopologicalSpace G] [AddCommGroup A] [TopologicalSpace A] [MulAction G S] [MulAction G S'] [AddCommGroup M] {O : Subgroup G}
 def IsCoinducedCocycle (y : G → S → A) : Prop := (∀ q, Continuous (y · q)) ∧ ∀ g h q, y (g * h) q = y g q + y h (g⁻¹ • q)
-variable (S) in
-def IsSumOverFiniteGSet (f : G → A) : Prop := ∃ y : G → S → A, IsCoinducedCocycle y ∧ ∀ g, f g = ∑ᶠ q, y g q
 def ka (σ : Sc O) (g : G) (q : G ⧸ O) : O := ⟨(σ.1 q)⁻¹ * g * σ.1 (g⁻¹ • q), by rw [mul_assoc]; exact QuotientGroup.eq.1 ((σ.2 q).trans ((g • σ).2 q).symm)⟩
 omit [TopologicalSpace G] in
 theorem sectionCocycle_mul₃ (σ : Sc O) (g h : G) (q) : ka σ (g * h) q = ka σ g q * ka σ h (g⁻¹ • q) := Subtype.ext (by simp [ka, mul_smul, mul_assoc])
@@ -30,14 +28,6 @@ theorem gc_of (o : IsOpen (O : Set G)) {m : O →* Multiplicative A} (c : Contin
   ⟨⟨fun q => c.comp (continuous_sectionCocycle₂ o σ q), fun g h q => by simp only [sectionCocycle_mul₃, map_mul, toAdd_mul]⟩, fun a => by
     have : σ.1 (1 : G) ∈ O := by simpa using QuotientGroup.eq.1 (σ.2 (1 : G)).symm
     rw [show ka σ a (1 : G) = ⟨_, this⟩⁻¹ * a * ⟨_, this⟩ from Subtype.ext (by simp only [ka, inv_smul_mk_one_of_mem a.2]; rfl)]; simp⟩
-omit [IsTopologicalGroup G] in
-theorem IsSumOverFiniteGSet.map [ContinuousAdd A] [Finite S] [Finite S'] {f : G → A} (h : IsSumOverFiniteGSet S f) (φ : S → S') (e : ∀ (g : G) s, φ (g • s) = g • φ s) : IsSumOverFiniteGSet S' f := by
-  classical
-  have := Fintype.ofFinite S; have := Fintype.ofFinite S'
-  obtain ⟨y, h, k⟩ := h
-  refine ⟨fun g r => ∑ q with φ q = r, y g q, ⟨fun r => continuous_finset_sum _ fun q _ => h.1 q, fun g l r => ?_⟩, fun g => by simp only [k, finsum_eq_sum_of_fintype]; exact (sum_fiberwise univ φ _).symm⟩
-  simp only [h.2, sum_add_distrib, add_right_inj]
-  exact sum_equiv (toPerm g⁻¹) (by simp [e]) fun _ _ => rfl
 def co (ρ : Representation ℤ O M) (σ : Sc O) : Representation ℤ G (G ⧸ O → M) where
   toFun g := LinearMap.pi fun q => ρ (ka σ g q) ∘ₗ .proj (g⁻¹ • q)
   map_one' := by ext1 f; ext q; simp [show ka σ 1 q = 1 from Subtype.ext (by simp [ka])]

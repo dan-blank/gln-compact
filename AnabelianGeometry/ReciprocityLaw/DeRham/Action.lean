@@ -53,12 +53,6 @@ theorem IsRep.continuousOn_entry (hτ : IsRep G τ) (i j : Fin N) :
     ContinuousOn (fun g => τ g i j) G :=
   (continuous_id.matrix_elem i j).comp_continuousOn hτ.continuousOn
 
-theorem continuousOn_action (hτ : IsRep G τ) (x : Fin N → ℂ_[p]) :
-    ContinuousOn (action τ · x) G :=
-  continuousOn_pi.2 fun i => continuousOn_finsetSum _ fun j _ =>
-    (hτ.continuousOn_entry i j).smul
-      (continuous_act_prod.comp (continuous_id.prodMk (continuous_const (y := x j)))).continuousOn
-
 theorem repr_action {ι : Type*} [Fintype ι] (b : Module.Basis ι ℂ_[p] (Fin N → ℂ_[p]))
     {c : ι → ℚ_[p]} (hb : ∀ i, action τ g (b i) = c i • b i) (x : Fin N → ℂ_[p]) (i : ι) :
     b.repr (action τ g x) i = c i • act g (b.repr x i) := by

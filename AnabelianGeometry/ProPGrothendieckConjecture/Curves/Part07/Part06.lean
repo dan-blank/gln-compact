@@ -5,7 +5,6 @@ noncomputable section
 namespace ProPGrothendieck.CurveTowers.M
 open Polynomial IntermediateField ProPGrothendieck.CurveTowers.G ProPGrothendieck.CurveTowers.F
 open AbsoluteGrothendieck.L0 (Qb)
-abbrev cmf (A : Type) [CommRing A] (n : ℕ) : A[X] := (X ^ (n + 2) - X) ^ 2 - 4
 section
 variable {k : Type} [Field k]
 theorem cm_exp {p : ℕ} [hp : Fact p.Prime] [CharP k p] (N : Subfield k) {y : k} (hy : y ∈ N) : ∃ M : Subfield k, y ∈ M ∧ (∀ b ∈ N, b ^ p ∈ M) ∧ ∀ a ∈ M, ∃ b : Fin p → N, a = ∑ i, y ^ i.1 * (b i).1 ^ p := by

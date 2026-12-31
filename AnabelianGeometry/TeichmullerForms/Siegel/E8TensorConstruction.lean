@@ -72,31 +72,6 @@ theorem e8Matrix_map (f : R →+* S) (u : Matrix (n ⊕ n) (n ⊕ n) R) :
 theorem e8Matrix_map_intCast (γ : Matrix (n ⊕ n) (n ⊕ n) ℤ) :
     (e8Matrix γ).map (Int.cast : ℤ → R) = e8Matrix (γ.map (↑)) := e8Matrix_map (Int.castRingHom R) γ
 
-theorem e8Matrix_injective : Function.Injective (e8Matrix (n := n) (R := R)) := by
-  intro u v h
-  ext (i | i) (j | j)
-  · simpa [e8Matrix_apply, toBlocks₁₁] using congrFun₂ h (.inl (i, 0)) (.inl (j, 0))
-  · simpa [e8Matrix_apply, toBlocks₁₂, show e8 0 2 = -1 from rfl] using
-      congrFun₂ h (.inl (i, 0)) (.inr (j, 2))
-  · have h4 := congrFun₂ h (.inr (i, 0)) (.inl (j, 0))
-    have h5 := congrFun₂ h (.inr (i, 0)) (.inl (j, 1))
-    simp [e8Matrix_apply, toBlocks₂₁, show e8Inv 0 0 = 4 from rfl, show e8Inv 0 1 = 5 from rfl] at h4 h5
-    linear_combination h5 - h4
-  · simpa [e8Matrix_apply, toBlocks₂₂] using congrFun₂ h (.inr (i, 0)) (.inr (j, 0))
-
-theorem dvd_e8Matrix_sub_one_iff (d : R) (u : Matrix (n ⊕ n) (n ⊕ n) R) :
-    (∀ i j, d ∣ (e8Matrix u - 1) i j) ↔ ∀ i j, d ∣ (u - 1) i j := by
-  have key {m : Type} [DecidableEq m] (w : Matrix m m R) :
-      (∀ i j, d ∣ (w - 1) i j) ↔ w.map (Ideal.Quotient.mk (.span {d})) = 1 := by
-    rw [← Matrix.map_one (Ideal.Quotient.mk (.span {d})) (map_zero _) (map_one _), ← Matrix.ext_iff]
-    simp only [map_apply, Ideal.Quotient.eq, Ideal.mem_span_singleton, Matrix.sub_apply]
-  rw [key, key, e8Matrix_map, map_eq_one_iff _ e8Matrix_injective]
-
-theorem continuous_e8Matrix [TopologicalSpace R] [ContinuousMul R] :
-    Continuous (e8Matrix (n := n) (R := R)) := by
-  refine continuous_matrix ?_
-  rintro (i | i) (j | j) <;> exact (continuous_id.matrix_elem _ _).mul continuous_const
-
 theorem isSimilitude_of_even_blocks {ν : Rˣ} {A B C D K L : Matrix n n R} (h₁ : Aᵀ * C = K + Kᵀ)
     (h₂ : Bᵀ * D = L + Lᵀ) (h₃ : Aᵀ * D = (ν : R) • 1 + Cᵀ * B) : IsSimilitude ν (fromBlocks A B C D) := by
   have dot (M N : Matrix n n R) (x y : n → R) : M *ᵥ x ⬝ᵥ N *ᵥ y = x ⬝ᵥ (Mᵀ * N) *ᵥ y := by

@@ -86,20 +86,6 @@ theorem rosati_mul_self_of_symplectic {R : Type} [CommRing R] {U : Matrix (Fin (
     (hU : Uᵀ * riemannForm R g * U = riemannForm R g) : rosati U * U = 1 := by
   rw [rosati, neg_mul, mul_assoc _ Uᵀ, mul_assoc, hU, riemannForm_mul_self, neg_neg]
 
-theorem countable_null_eq (h : IsPeriodMatrix Ω) :
-    {Ω' | IsPeriodMatrix Ω' ∧ ∃ c : ℂ, null Ω' = c • null Ω}.Countable := by
-  have : Countable (Matrix (Fin (g + g)) (Fin (g + g)) ℤ) := inferInstanceAs (Countable (_ → _ → ℤ))
-  refine Set.MapsTo.countable_of_injOn ?_ (complexStructure_injOn.mono fun _ k => k.1)
-    (Set.countable_range fun U : Matrix (Fin (g + g)) (Fin (g + g)) ℤ =>
-      (rosati U).map (Int.cast : ℤ → ℝ) * (complexStructure Ω * U.map (Int.cast : ℤ → ℝ)))
-  rintro Ω' ⟨h', c, hc⟩
-  obtain ⟨U, hU, hom, -⟩ := exists_of_null_eq h h' hc
-  refine ⟨U, ?_⟩
-  dsimp only
-  rw [← (isHom_iff h' h).1 hom, ← mul_assoc, ← Motives.Subvarieties.intCast_mul,
-    rosati_mul_self_of_symplectic hU]
-  simp
-
 variable {σ σ' : ℂ ≃+* ℂ} {Ω'' : Matrix (Fin g) (Fin g) ℂ}
 
 section projective
@@ -157,19 +143,6 @@ theorem isConjugate_self_iff (h : IsPeriodMatrix Ω) :
     exacts [by simp, k.1 x hx, map_ratio (null_ne_zero h) k.2 β β']
   · exact fun H => ⟨fun ζ hζ => H ζ (IntermediateField.subset_adjoin _ _ (.inl hζ)),
       proportional_of_map_ratio (null_ne_zero h) fun β β' => H _ (ratio_mem_moduliField Ω β β')⟩
-
-theorem image_moduliField (h : IsPeriodMatrix Ω) (k : IsConjugate σ Ω Ω') :
-    σ '' moduliField Ω = moduliField Ω' := by
-  refine (congrArg SetLike.coe (IntermediateField.adjoin_map ℚ _ (σ : ℂ →+* ℂ).toRatAlgHom)).trans ?_
-  rw [Set.image_union, moduliField]
-  congr 3
-  · exact Set.EqOn.image_eq_self k.1
-  · ext x
-    constructor
-    · rintro ⟨_, ⟨β, β', rfl⟩, rfl⟩
-      exact ⟨β, β', map_ratio (null_ne_zero h) k.2 β β'⟩
-    · rintro ⟨β, β', rfl⟩
-      exact ⟨_, ⟨β, β', rfl⟩, map_ratio (null_ne_zero h) k.2 β β'⟩
 
 theorem moduliField_fg (Ω : Matrix (Fin g) (Fin g) ℂ) : (moduliField Ω).FG := by
   refine IntermediateField.fg_adjoin_of_finite (.union ?_ ?_)
