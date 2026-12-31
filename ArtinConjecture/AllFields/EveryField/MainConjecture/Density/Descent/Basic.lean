@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Density.Defs
 import ArtinConjecture.AllFields.EveryField.FieldsWeightsLevelsLemmas
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Limit.GaloisSequence
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.EF.MC.ParallelDensity.PQuotientDescent
 open ArtinSoluble ArtinSoluble.CA Filter

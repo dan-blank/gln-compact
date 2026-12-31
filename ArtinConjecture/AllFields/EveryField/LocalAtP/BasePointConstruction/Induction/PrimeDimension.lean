@@ -4,9 +4,6 @@ import ArtinConjecture.SolubleLayers.Algebra.Normality.Nagata
 import ArtinConjecture.SolubleLayers.Algebra.Normality.NormalDomains
 import ArtinConjecture.SolubleLayers.Algebra.CohenMacaulay.Dimension
 import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Completeness
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinSoluble ArtinSoluble.CA IsLocalRing
@@ -127,11 +124,7 @@ theorem exists_prime_covBy_span_le {A : Type} [CommRing A] [IsNoetherianRing A] 
 
 end ArtinAllFieldsProofs.GrowthAtP
 end
-end
 
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinSoluble ArtinSoluble.CA IsLocalRing
@@ -354,5 +347,4 @@ theorem exists_domain_surjective_isLocalHom_extension (p : ℕ) [Fact p.Prime] {
   exact ⟨Rs, inferInstance, inferInstance, inferInstance, 𝔮, h𝔮p, σ, hRcnl, hinj, h𝔮c, hdvr, hσl, hσs, hσψ, hlocB⟩
 
 end ArtinAllFieldsProofs.GrowthAtP
-end
 end

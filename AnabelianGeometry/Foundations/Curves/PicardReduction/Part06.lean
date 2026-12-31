@@ -120,7 +120,6 @@ section
 variable {l : ℕ} [Fact l.Prime] {Ω κ F : Type} [Field Ω] [Field κ] [Field F] [Algebra Ω F] {b : ConstantFieldWithResidueMap l Ω κ}
   (M : GaussModel b F) (hfin : {w : M.SpecialFibrePlace | ¬ M.Gd w}.Finite) (hSm : Equivalence M.SameChartValues) (old : Fin M.n → Prop)
 
-set_option synthInstance.maxSize 512 in
 theorem exists_tuple_Val_add (hst : ∀ s : M.SpecialFibrePlace → ZMod l, M.IsFlow₂ s → (∀ w : M.SpecialFibrePlace, old w.1 → s w = 0) → s = 0)
     (Db : ∀ i, HDiv κ (M.Fb i)) (hDb0 : ∀ i W, ¬ M.Gd ⟨i, W⟩ → Db i W = 0)
     (X : ∀ i, Set (HPlace κ (M.Fb i))) (hXf : ∀ i, (X i).Finite) (hXb : ∀ i W, ¬ M.Gd ⟨i, W⟩ → W ∈ X i)

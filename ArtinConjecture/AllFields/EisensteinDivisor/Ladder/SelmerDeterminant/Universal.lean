@@ -6,8 +6,6 @@ import ArtinConjecture.AllFields.CharacterSpaces.Basic
 import ArtinConjecture.AllFields.CharacterSpaces.AdicCompletion
 import ArtinConjecture.AllFields.CharacterSpaces.Chart
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.SelmerDeterminant
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.EisensteinLadder.DeterminantLimits
 open ArtinAllFields ArtinAllFields.Gal ArtinAllFields.EisensteinLadder ArtinSoluble ArtinSoluble.Net ArtinSoluble.Model IsLocalRing Iwasawa Fld.Lev

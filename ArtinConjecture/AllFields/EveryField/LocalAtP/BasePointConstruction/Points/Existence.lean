@@ -4,8 +4,6 @@ import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Root.
 import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Root.Class
 import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Root.Substitution
 import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Root.Symmetry
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing

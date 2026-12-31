@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Density.Marking.Units
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Density.Marking.Wild
 import ArtinConjecture.SolubleLayers.LinearMethod.Purity.Model.Transport
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.EF.MC.ParallelDensity.MarkingLevels
 open ArtinSoluble ArtinSoluble.CA IsLocalRing Filter

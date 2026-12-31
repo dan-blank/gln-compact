@@ -3,8 +3,6 @@ import ArtinConjecture.AllFields.PatchedComplexes.MovedPoints.Taylor
 import ArtinConjecture.AllFields.PatchedComplexes.Words.Shift
 import ArtinConjecture.AllFields.PatchedComplexes.Points.RankStep
 noncomputable section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFields.CyclicPatchedModules.S1
 open ArtinAllFields ArtinAllFields.CyclicPatchedModules ArtinSoluble ArtinSoluble.CA Iwasawa IsLocalRing Fld.Lev ArtinAllFields.CyclicPatchedModules.MovedPoints
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {S : F.Lev} {k : ℕ} {O Γ R : Type} [CommRing O] [IsCoef p O]

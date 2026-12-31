@@ -1,5 +1,4 @@
 import ArtinConjecture.AllFields.PatchedComplexes.Continuation.InitialPoint
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.CyclicPatchedModules.MeasureSequences
 open CategoryTheory ArtinSoluble ArtinSoluble.CA Iwasawa IsLocalRing Fld.Lev ArtinAllFieldsProofs.ColonsAlongFlatMaps

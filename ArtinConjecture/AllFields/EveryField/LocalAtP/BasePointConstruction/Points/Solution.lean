@@ -1,8 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Points.SolutionFrame
 import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Induction.FirstDefs
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -72,11 +69,7 @@ theorem mkR_chart {R : Type} [CommRing R] [IsDomain R] {n : ℕ} (S : D.K.Lev) (
 
 end ArtinAllFieldsProofs.GrowthAtP
 end
-end
 
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -113,5 +106,4 @@ theorem isPl_mkPt {R : Type} [CommRing R] [IsDomain R] {n : ℕ} (S : D.K.Lev) (
   j_link := mkPt_j_link χ E η z t one e1
 
 end ArtinAllFieldsProofs.GrowthAtP
-end
 end

@@ -1,7 +1,5 @@
 import ArtinConjecture.AllFields.CharacterSpaces.Lowering
 import ArtinConjecture.AllFields.Complexes.Transitions
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.CyclicPatchedModules.SmoothCrossing.SmoothStalk
 open ArtinSoluble CA Iwasawa IsLocalRing Function ArtinAllFields ArtinAllFields.Common Fld.Lev

@@ -12,7 +12,6 @@ open ProPGrothendieck.CurveTowers.T.L hiding IsCircleCoordinate ForAllCyclicTowe
 open Filter IntermediateField ProPGrothendieck.CurveTowers.F ProPGrothendieck.CurveTowers.G Multiplicative
 open AbsoluteGrothendieck.L0 (Qb)
 open ProPGrothendieck.CurveTowers.C (val_mul_lt_of_le_one_of_lt val_prime_eq_norm val_pow_sub_self_sub_lt_one_of_one_add_smul_pow exists_seq_pow_eq_neg_prime_mul val_inv_smul_div_sub_div_lt_one)
-set_option maxHeartbeats 800000 in
 theorem t1_d8 (ls : T.L.AllLocalLayersSmooth) (kU : T.L.LocalKummerFormExists) (pt : LocalDiscPointsLemma) (c2 : T.L.C2) (c3 : C3) : D8 := by
   rintro p hp Y T v D x ζ O na vc sx dx vi iv z ϱ τ T₀ _ r0 r1 r2 mx vm ld τ1 S e 𝓃 rfl ⟨ρ1, mS, vS, -, nc, ⟨n2, pn, q4⟩, -, κ₁, κ6, lf⟩ k j n k2 kj n1
   obtain ⟨i, rfl⟩ : ∃ i, j = k + (i + 1) := ⟨j - k - 1, by omega⟩

@@ -74,7 +74,6 @@ theorem not_nonconstant_of_pushPullFamily_empty (Φ : Fa Λ.E c.S (Fin 0)) (s : 
   exact nz_holds l Ω κ F b a ε k τ T Λ.E.ok.1 Λ.E.ok.2.1 c.X.pl.1.1 k Λ M c u J hJ ((congrArg (· ∘ₗ c.ι) e).trans (LinearMap.zero_comp _)) i
 section
 variable {t h} (c' : AbsoluteGenusZero.N.Lc τ T Λ' {M with t := t, ff := h})
-set_option maxHeartbeats 800000 in
 theorem red_notMem_change_parameter (d : ∀ w : M.SpecialFibrePlace, M.red w.1 M.t ∉ w.2.1 → M.red w.1 t ∉ w.2.1) (o : ∀ (w : M.SpecialFibrePlace) Q, GaussModel.PlaceReducesTo₂ {M with t := t, ff := h} Q w ↔ M.PlaceReducesTo₂ Q w) :
     c.U ≤ c'.U ∧ ∃ η : Λ.E.toSv.Z ≃ₗ[ℚ_[l]] Λ'.E.toSv.Z, (∀ z n, tc (Λ'.E.γ (Λ'.E.toSv.at (η z) n)) = tc (Λ.E.γ (Λ.E.toSv.at z n))) ∧
       ∀ i u j j2, IsInducedByPoint c.X Λ.E i u j → IsInducedByPoint c'.X Λ'.E i u j2 → ∀ v z z', c.X.PicardSequenceMapsTo v z → c'.X.PicardSequenceMapsTo v z' → η (j z) = j2 z' := by

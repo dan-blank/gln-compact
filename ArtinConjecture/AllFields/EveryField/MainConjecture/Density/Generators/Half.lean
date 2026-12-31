@@ -1,7 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Density.Defs
 import ArtinConjecture.AllFields.EveryField.FieldsWeightsLevelsLemmas
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.EF.MC.ParallelDensity.PlusMinusDualBases
 open ArtinSoluble ArtinSoluble.CA Filter Topology

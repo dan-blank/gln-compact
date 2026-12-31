@@ -6,7 +6,6 @@ namespace ProPGrothendieck.ProPGrothendieckLemmas
 open Module Function PadicSections.B PadicSections.G.SectionDatumSenTheory PadicSections.G.LocalCurveModels ProPGrothendieck.AbsoluteGenusZero.N ProPGrothendieck.AbsoluteGenusZero.N.Pf
 open PadicSections.G.ArtinSchreierPicard (Ac PicardTorsionBasis)
 open scoped Classical
-set_option maxHeartbeats 800000 in
 theorem q8_of (up : PullbacksCommuteWithFrobenius) (sk : LargerChartWithMaps) (ut : LiftsAndTerms) (sp : LatticesFilledClaim) (r2 : R2) (r3 : R3) (en : ObstructionVanishes) : Q8 := by
   intro l _ Ω κ F _ _ _ _ b a ε _ τ T l2 ss _ k Λ M c V _ _ _ m n ι g ψ hd hg ⟨j, hj⟩ rk hψ
   have ac := c.X.pl.1.1

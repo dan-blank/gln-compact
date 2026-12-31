@@ -22,7 +22,6 @@ theorem sectionNine_lemma6 {E : Type} [AddCommGroup E] [Module ℚ_[l] E] {Y : C
   fun z o i σ v => (a σ v).elim fun _ u => LinearMap.ext fun x => (congrArg z (Subtype.ext ((eq σ v x i).trans (u.1 _).symm))).trans (LinearMap.congr_fun (u.2 z o) _)
 variable {b : ConstantFieldWithResidueMap l Ω κ} {M : GaussModel b F} {a : κ} {ε : ℤˣ} {k k₀ : FinitePadicSubfield l} {τ : Au l → ConstantPreservingAut₃ Ω F} {T : PicardTorsionBasis l Ω F} {Λ : AbsoluteGenusZero.N.Lw b a ε k} (c : AbsoluteGenusZero.N.Lc τ T Λ M) {Y : Cy l (Au l) Λ.E.toSv.Z} (is : Λ.IsCompatibleCyclotomicDatum k₀ Y) {j r : ℕ} {u : Au l → End ℚ_[l] W} [FiniteDimensional ℚ_[l] W]
 include is
-set_option maxHeartbeats 800000 in
 theorem l8_co (lp : LP) (fl : TargetLatticeFillsBound) (q8 : Q8) (fu : Y.AttainsHomBound u) {ι : (Fin j → W) →ₗ[ℚ_[l]] Fin r → c.U} (eq : ∀ σ, IsIsometryFixingField k σ → ∀ v i, (ι (u σ ∘ v) i).1 = ms T (τ σ) (ι v i))
     {A : Type} [Fintype A] {C V : A → Type} [∀ x, Field (C x)] [∀ x, Algebra Ω (C x)] [∀ x, AddCommGroup (V x)] [∀ x, Module ℚ_[l] (V x)] [∀ x, FiniteDimensional ℚ_[l] (V x)] {M' : ∀ x, GaussModel b (C x)} {τ' : ∀ x, Au l → ConstantPreservingAut₃ Ω (C x)} {T' : ∀ x, PicardTorsionBasis l Ω (C x)}
     {ρ : ∀ x, Au l → End ℚ_[l] (V x)} {ν : A → ℕ} (f : ∀ x, ∃ (c : AbsoluteGenusZero.N.Lc (τ' x) (T' x) Λ (M' x)) (ι : _), HasRationalLatticeLogarithms Λ.E c.X ι (ρ x) (ν x)) (P : (∀ x, V x) ≃ₗ[ℚ_[l]] Fin j → W) (hP : ∀ σ v, P (fun x => ρ x σ (v x)) = (u σ).compLeft _ (P v)) (i' : Injective ι)

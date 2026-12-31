@@ -7,7 +7,6 @@ import ArtinConjecture.AllFields.CharacterSpaces.Basic
 import ArtinConjecture.AllFields.BaseChange.Artin.UniversalTwist
 import ArtinConjecture.AllFields.GaloisPoints.GroupIdentities
 import ArtinConjecture.AllFields.EisensteinDivisor.Ladder.Filling.FlagAlgebra
-set_option maxSynthPendingDepth 3
 noncomputable section
 
 namespace ArtinAllFields.RankOneLadder

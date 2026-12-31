@@ -10,7 +10,6 @@ theorem radius_filtration_mono {K : Type} [NormedCommRing K] (C : Ce K) {ρ₁ �
   AddSubgroup.closure_mono (Set.image_mono fun _ hu => ⟨hu.1, hu.2.trans h⟩)
 
 set_option synthInstance.maxHeartbeats 400000 in
-set_option maxHeartbeats 800000 in
 theorem latticeSpanLevelZeroVanishing_holds (hU4 : U4) (hK1 : K1) (hY0 : Y0) (hU0 : U0) : LatticeSpanLevelZeroVanishing := by
   intro l f r _
   have key : ∀ (V W ι : Type) [AddCommMonoid V] [Module ℚ_[l] V] [AddCommMonoid W] [Module ℚ_[l] W]

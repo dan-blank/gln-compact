@@ -60,7 +60,6 @@ theorem inertialCentralizingMap_mem_fixedField {N K B σ} (md : X.IsModelOverPad
   obtain ⟨Z, e⟩ := exists_subgroup_eq_inertialCentralizingMaps md K B
   obtain ⟨k, u, f⟩ := (e.le (Z.inv_mem (e.ge h))).2.2 d
   rw [← RingAut.mul_apply, show X.T.af d * σ = σ * X.T.af (d * k) by rw [← inv_mul_eq_iff_eq_mul, ← mul_assoc, f, inv_mul_cancel_right], RingAut.mul_apply, (tower_mem_fixedField_iff X.T _ _).1 m _ (mul_mem o (l u))]
-set_option maxHeartbeats 800000 in
 theorem b3_of (sm : H.InertiaFieldSmooth) (lt : LocalTowerFormsPass) (di : L.CircleAuxiliaryStatement) (tm : L.TM) : B3 := by
   intro p hp X ζ N Φ κ H₀ hζ ph h₀ v D S b n₀ I B₀ mq hI fd nB c X' H O' 𝓛 n φ hX sm' KH n2 hO hφ h𝓛 e₀ m₀ oz
   obtain ⟨-, -, -, -, kv, -⟩ := sm p X v S mq.1

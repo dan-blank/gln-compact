@@ -3,8 +3,6 @@ import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.AllFields.EisensteinDivisor.Continuation.Sheet.SpecialPoint
 import ArtinConjecture.SolubleLayers.SelmerGroups.Ultrapowers.FaithfulFlatness
 noncomputable section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFields.CyclicPatchedModules.S1
 open ArtinSoluble ArtinSoluble.CA ArtinAllFields ArtinAllFields.CyclicPatchedModules ArtinAllFields.Fld ArtinAllFields.Fld.Lev ArtinAllFields.EisensteinContinuation₃ ArtinAllFields.EisensteinContinuation₃.Sh Iwasawa IsLocalRing
 

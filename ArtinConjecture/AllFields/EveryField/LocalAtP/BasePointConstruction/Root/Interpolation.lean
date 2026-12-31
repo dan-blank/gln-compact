@@ -13,9 +13,6 @@ import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs
 import Mathlib.RingTheory.Polynomial.Vieta
 import Mathlib.RingTheory.MvPowerSeries.Substitution
 import Mathlib.Algebra.Polynomial.BigOperators
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open PowerSeries
@@ -167,11 +164,7 @@ theorem binom_subst_pow_char [CharP k p] (φ : ℤ_[p] →+* k) (j : ℕ) {τ : 
 
 end ArtinAllFieldsProofs.GrowthAtP
 end
-end
 
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 
@@ -399,5 +392,4 @@ theorem interp_nodes {τ : Type} (G : PowerSeries k) (u : Fin (m + 1) → MvPowe
     simp only [map_mul, map_pow, MvPowerSeries.coe_substAlgHom hs, MvPowerSeries.subst_X hs]
 
 end ArtinAllFieldsProofs.GrowthAtP
-end
 end

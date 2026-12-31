@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.LocalOverconvergence
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.LocalPullback
 import ArtinConjecture.AllFields.EveryField.Analysis.CriticalModule.IntegralBase
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.EF.An.SplitVector
 open ArtinAllFieldsProofs.AnalyticPairing ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc Filter Topology

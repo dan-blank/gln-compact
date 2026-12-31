@@ -54,7 +54,6 @@ theorem characterValueCondition_sum (sm : H.InertiaFieldSmooth) (z : ∀ m, IsPr
   rw [Finset.sum_insert o, Finset.sum_insert o]
   refine ⟨(na _ _).trans (max_le (h i).1 q.1), lt_of_eq_of_lt (congrArg w (by ring)) ((na _ _).trans_lt (max_lt this ((na _ _).trans_lt (max_lt (h i).2 q.2))))⟩
 end
-set_option maxHeartbeats 800000 in
 theorem aux_statement_of_stableComplement (sm : H.InertiaFieldSmooth) (tu : SizesAndRootsOfUnity) (pg : T1.G.TamePartOfMap) (cm : T1.G.ComplementsStatement₂) : AV := by
   classical
   intro p hp X ζ z N₀ θ c md th z1 J S U N χ y A s κ a _ jI ⟨ts, kN, fq, oS, oN⟩ tz uχ pν vy hy hs ⟨μ₀, ⟨O, e, nO, oU, ⟨_, ce, _⟩, ld⟩, lp⟩ ⟨κ', ω, w1, w2, w3⟩

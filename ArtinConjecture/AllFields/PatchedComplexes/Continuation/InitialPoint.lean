@@ -5,8 +5,6 @@ import ArtinConjecture.AllFields.RigidSpaces.Summand
 import ArtinConjecture.AllFields.RigidSpaces.Riesz.ValuesOfPowers
 import ArtinConjecture.AllFields.PatchedComplexes.Frames.GradedMapCalculus
 
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.ColonsAlongFlatMaps

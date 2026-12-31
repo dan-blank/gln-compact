@@ -3,8 +3,6 @@ import ArtinConjecture.AllFields.PatchedComplexes.Measures.LinearForms
 import ArtinConjecture.AllFields.PatchedComplexes.Points.MovedPointDefs
 import ArtinConjecture.AllFields.PatchedComplexes.Words.Shift
 noncomputable section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFields.CyclicPatchedModules.S1
 open ArtinSoluble ArtinAllFields ArtinAllFields.Fld ArtinAllFields.Fld.Lev ArtinAllFields.CyclicPatchedModules Iwasawa IsLocalRing
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {S : F.Lev} {N n : ℕ} {O : Type} [CommRing O] [IsCoef p O] {Pa : Patched E O}

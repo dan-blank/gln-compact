@@ -1,7 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Root.BasicCocycle
 import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Deformation.Separation
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing

@@ -1,8 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.SmoothMaps
 import ArtinConjecture.AllFields.EveryField.LocalAtP.ParallelSolutions.ParallelLoci
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinSoluble.CA IsLocalRing Ideal.Quotient
@@ -90,11 +87,7 @@ theorem smooth_free_vars {O σ τ : Type} [CommRing O] [IsCNL O] (ι : Ser O σ 
 
 end ArtinAllFieldsProofs.GrowthAtP
 end
-end
 
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -194,11 +187,7 @@ theorem ploc_diag_le_comap_incJ {d : Exp J n} (o : d.Ok) {𝔠 : Cond D.K} :
 
 end ArtinAllFieldsProofs.GrowthAtP
 end
-end
 
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -255,5 +244,4 @@ theorem uniq_comp {n : ℕ} {J : Type} [Fintype J] {d : Exp J n} {𝔭 : Ideal (
   exact (s3.regAt FlaggedLoci.reg_coef).isPrime_sat
 
 end ArtinAllFieldsProofs.GrowthAtP
-end
 end

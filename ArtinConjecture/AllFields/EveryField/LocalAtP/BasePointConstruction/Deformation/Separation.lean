@@ -1,8 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Induction.FirstDefs
 import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Induction.ThirdDefs
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -99,11 +96,7 @@ theorem deformedCharacter_eq_one_of_mem_inertia (s : Seeds D) (a n : ℕ) (f : F
 
 end ArtinAllFieldsProofs.GrowthAtP
 end
-end
 
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -175,11 +168,7 @@ theorem exists_oneAddPadicPow_eq_one_add_mul {τ S : Type} [CommRing S] [Algebra
 
 end ArtinAllFieldsProofs.GrowthAtP
 end
-end
 
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -319,5 +308,4 @@ theorem deformedCharacterImage_frob_ne (s : Seeds D)
   exact chr_ne a n _ hxy (hk _) (hk _) e3
 
 end ArtinAllFieldsProofs.GrowthAtP
-end
 end

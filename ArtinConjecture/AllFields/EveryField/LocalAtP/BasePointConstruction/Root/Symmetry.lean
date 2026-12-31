@@ -1,9 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Induction.FirstDefs
 import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Root.SymmetryGeneric
 import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Induction.ThirdDefs
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -100,11 +97,7 @@ theorem chr_X_inj (c : ℤ_[p]) (hc : c ≠ 0) : Function.Injective (fun x : Fin
 
 end ArtinAllFieldsProofs.GrowthAtP
 end
-end
 
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -225,11 +218,7 @@ theorem chart_rename (s : Seeds D) (Eu : Bool → Bool → 𝔾 p → MvPowerSer
 
 end ArtinAllFieldsProofs.GrowthAtP
 end
-end
 
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -251,5 +240,4 @@ theorem root_symm (s : Seeds D) (l : D.IsLevel A.set s.S)
       ((exists_M (O := O) s h 0 k).choose_spec (RootBound₂ O s h 0 k) (M0_le_rootBound s h 0 k) v).choose_spec.2.2 i)
 
 end ArtinAllFieldsProofs.GrowthAtP
-end
 end

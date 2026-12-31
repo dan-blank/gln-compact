@@ -7,8 +7,6 @@ import ArtinConjecture.AllFields.EisensteinDivisor.Ladder.Links.ZetaExpansion
 import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.SelmerIdeal
 import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Main
 import ArtinConjecture.SolubleLayers.Algebra.Determinants.Amitsur
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.EisensteinLadder.DeterminantLimits
 open ArtinAllFields ArtinAllFields.Gal ArtinAllFields.EisensteinLadder ArtinSoluble Iwasawa IsLocalRing Fld.Lev

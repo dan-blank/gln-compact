@@ -7,7 +7,6 @@ open PadicSections.B PadicSections.G.SectionDatumSenTheory
 open ArtinSchreierPicard (Val IsPrincipalDivisorOf Ac OnK PicardTorsionBasis Fx)
 
 set_option synthInstance.maxHeartbeats 400000 in
-set_option maxHeartbeats 800000 in
 theorem eq_zero_of_mem_span_of_level_zero (hU4 : U4) (hK1 : K1) (hY0 : Y0) (hU0 : U0) {l f r' : ℕ} [Fact l.Prime] {k : FinitePadicSubfield l} {ρ : ℝ} {R Ω κ F' B : Type}
     [NormedCommRing R] [Field Ω] [Field κ] [Field F'] [Algebra Ω F'] [NormedField B] [Algebra κ B] {P : HeightTwoPeriodRing k ρ f R}
     {b : ConstantFieldWithResidueMap l Ω κ} {a : κ} {ε : ℤˣ} (E : El P b a ε) (_Y : TiltedEllipticCover E B) {M' : GaussModel b F'} {τ' : Au l → ConstantPreservingAut₃ Ω F'} {S' : Sv P r'}

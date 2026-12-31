@@ -14,7 +14,6 @@ theorem r_q : (∀ e, Λ.Y.I 0 (Λ.Y.I 1 e) = -Λ.Y.I 1 (Λ.Y.I 0 e)) ∧ ∃ m 
 theorem r_pi (x) : Λ.E.V.π x = ((ε : ℤ) * l) ^ Λ.f • x := by
   obtain ⟨h1, h2, h3, h4⟩ := legendre_parameter_rationality Λ.E
   exact (hC3 l Λ.f k Λ.ρ Λ.R Λ.E.K ℚ_[l] (Fin 0) Λ.P Λ.E.D Λ.E.C Λ.E.V _ ε Fin.elim0 h3 h1 h2 h4 (hG4 l Λ.f 0 k Λ.ρ Λ.R Ω κ Ω Λ.B Λ.P b a ε Λ.E Λ.Y).1 linearIndependent_empty_type).1 x
-set_option maxHeartbeats 800000 in
 theorem r_B {x : End ℚ_[l] Λ.E.toSv.Z} (h : x ∈ AddSubgroup.closure {1, Λ.Y.I 0, Λ.Y.I 1, Λ.Y.I 0 * Λ.Y.I 1}) (i) : x * Λ.Y.I i ∈ AddSubgroup.closure {1, Λ.Y.I 0, Λ.Y.I 1, Λ.Y.I 0 * Λ.Y.I 1} := by
   have c := (r_q Λ).1
   refine Exists.elim (r_q Λ).2 fun m hm => ?_

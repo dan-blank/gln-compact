@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.Automorphy.TrivialZeros.VanishingOrd
 import ArtinConjecture.AllFields.EveryField.Companions.HyperplaneJets
 import ArtinConjecture.AllFields.EveryField.Analysis.ContinuationRules.Uniqueness
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.BoundaryValues
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.EF.LocalAtP.TrivialZeros₂.MeasureRatio.PtRing
 open ArtinSoluble ArtinSoluble.L ArtinAllFields ArtinAllFields.EF Filter IsLocalRing

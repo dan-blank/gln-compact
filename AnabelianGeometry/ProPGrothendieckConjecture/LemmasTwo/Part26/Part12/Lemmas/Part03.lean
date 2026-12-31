@@ -24,7 +24,6 @@ theorem norm_mul_sub_pow_le_and_lt_norm {p : ℕ} [hp : Fact p.Prime] {κ ε B :
       rw [pow_zero, mul_one] at f3
       rwa [mul_pow, e', one_pow, one_pow, mul_one, ← inv_mul_cancel₀ (pow_ne_zero (p ^ A) o0), mul_assoc, ← mul_sub, norm_mul, norm_inv, norm_pow, o, one_pow, inv_one, one_mul]) k0 k1 k2 B0 ε0 ε1
   rwa [norm_mul, r1, one_mul, mul_pow, mul_assoc, ← mul_sub, norm_mul, norm_pow, r1, one_pow, one_mul] at this
-set_option maxHeartbeats 800000 in
 theorem t1_d5 (ls : AllLocalLayersSmooth) (ku : LocalKummerFormExists) (pt : LocalDiscPointsLemma) (_ : LocalSheetsOfOneRadius) (mx : LocalPoleRemovalLemma) (ky : LocalKummerRootsExist) (_ : LocalDiscEquivariance) (c2 : T.L.C2) (c3 : C3) (d2 : D2) : D5 := by
   intro p hp Y T v D x ζ O na vc sx dx iv inn hz ϱ τ T₀ m r1 r2 r3 mL vm ld t1 S e 𝓃 hm ⟨r4, SL, vS, _, nc, ⟨_, _, q4⟩, ⟨m', mL', le0⟩, κ₀, κ1, lq⟩ W ω c s H E n A C j u hs co ω1 ⟨pn, c1, c8, ξ, ⟨e₀, e1, e2⟩, hξ⟩ ⟨uk, k2⟩
   subst hm

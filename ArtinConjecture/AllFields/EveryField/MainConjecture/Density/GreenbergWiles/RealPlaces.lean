@@ -1,8 +1,6 @@
 import ArtinConjecture.SolubleLayers.SelmerGroups.PoitouTate.GlobalDuality
 import ArtinConjecture.SolubleLayers.ClassicalTheorems.PoitouTate
 import ArtinConjecture.SolubleLayers.SelmerGroups.PoitouTate.GreenbergWiles.TotallyReal
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.EF.MC.ParallelDensity.GreenbergWilesCount
 open ArtinSoluble ArtinSoluble.PoitouTate₃ Filter

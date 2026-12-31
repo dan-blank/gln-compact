@@ -2,8 +2,6 @@ import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Induc
 import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Induction.Height
 import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Induction.Ring
 import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Induction.Part02
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing

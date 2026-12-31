@@ -14,8 +14,6 @@ theorem sectionTwo_lemma9 (x y) : lg0 S (x + y) = lg0 S x + lg0 S y := r_ext (pr
   rw [← r_th, map_add (S.V.lg γ), map_add Λ.P.θ, r_th, r_th, map_add]; rfl
 variable {Φ Φ'} (bf : ObstructionBilinear) (lk : LinkingTerms Φ Φ')
 include bf lk
-set_option synthInstance.maxSize 512 in
-set_option synthInstance.maxHeartbeats 200000 in
 set_option maxHeartbeats 3200000 in
 theorem sectionTwo_lemma8 (z : S.Z) (h : ∃ c : ℕ, l ^ c • S.at z 0 = 0) : ∃ (c : ℂ_[l]) (ω : S.K), ∀ s γ t, c * S.C.re (enH Φ Φ' s γ t * ω) = Λ.P.θ (S'.V.lg γ (Φ'.J' s (Φ.J t z))) := by
   obtain ⟨ω, fm⟩ := reciprocity_two_terms Φ Φ' bf lk
@@ -23,7 +21,6 @@ theorem sectionTwo_lemma8 (z : S.Z) (h : ∃ c : ℕ, l ^ c • S.at z 0 = 0) : 
   refine ⟨((l : ℂ_[l]) ^ x)⁻¹, ω (l ^ x • z), fun s γ t => ?_⟩
   rw [enH, sub_mul, bundledCover_residue_sub, mul_assoc, mul_assoc, re_const_mul, re_const_mul, ← fm t s γ (l ^ x • z) h, map_nsmul (Φ.J t), map_nsmul (Φ'.J' s), map_nsmul (S'.V.lg γ), map_nsmul Λ.P.θ, nsmul_eq_mul, Nat.cast_pow,
     inv_mul_cancel_left₀ (pow_ne_zero _ (Nat.cast_ne_zero.2 hl.1.ne_zero))]
-set_option maxHeartbeats 800000 in
 theorem sectionTwo_lemma7 [Fintype I] [Fintype I'] (ν : I' × I → ℤ) (h : ∀ γ, ∑ p, ν p • enH Φ Φ' p.1 γ p.2 = 0) : ∃ N ≠ (0 : ℤ), ∃ φ : Pic Ω F →+ Pic Ω F, IsCorrespondence₂ φ ∧ ∀ y z, X.PicardSequenceMapsTo y z → y 0 = 0 → X'.PicardSequenceMapsTo (φ ∘ y) (N • ∑ p, Φ'.J' p.1 ((ν p • Φ.J p.2) z)) := by
   obtain ⟨⟨W⟩, hW⟩ := hO1 l Λ.f r r' k Λ.ρ Λ.R Ω κ Λ.P b a ε Λ.E S S'
   choose K η t t3 t4 using fun p : I' × I => show ∃ (K : CoverHom Λ.E S) (η : PolarIndex r' → S.K), (∃ (T : Tm Λ.E S S') (α β : _), T.ComparesIdealsNearOne W α β ∧ T.ComputesComposite K (Φ'.J' p.1) ∧ ∀ γ, S.C.h (W.la β γ) = η γ) ∧ (ν p).natAbs • K = ν p • Φ.J p.2 ∧ (ν p).natAbs • η = ν p • fun γ => enH Φ Φ' p.1 γ p.2 by

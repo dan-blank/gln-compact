@@ -15,7 +15,6 @@ theorem sectionFour_lemma3 {j} (h : j ∈ InducedHomLattice X Λ.E) : j ∈ p0C 
 theorem p0_sa {G : Type} [AddCommGroup G] (H : AddSubgroup G) {a b : G} (h1 : a - b ∈ H) (h2 : b ∈ H) : a ∈ H := by
   simpa using add_mem h1 h2
 omit [Field F] [Algebra Ω F] in
-set_option maxHeartbeats 800000 in
 theorem p0_up {x y e J'} (h : Up Λ.E S x y e J') : J' ∈ p0C Λ.E.toSv S := by
   have hρ0 := (heightTwoPeriodRing_norm_bounds Λ.P).1
   have hρ1 := (heightTwoPeriodRing_norm_bounds Λ.P).2.1

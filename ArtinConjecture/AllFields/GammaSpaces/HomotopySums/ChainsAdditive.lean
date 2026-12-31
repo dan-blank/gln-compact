@@ -1,6 +1,4 @@
 import ArtinConjecture.AllFields.GammaSpaces.HomotopySums.Basic
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open CategoryTheory Limits Simplicial Opposite AlgebraicTopology MonoidalCategory CartesianMonoidalCategory
 noncomputable section
 namespace ArtinAllFields.GammaSpaceDiagramSums

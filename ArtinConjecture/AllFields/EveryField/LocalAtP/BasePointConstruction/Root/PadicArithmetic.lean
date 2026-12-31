@@ -4,9 +4,6 @@ import Mathlib.NumberTheory.Padics.PadicIntegers
 import Mathlib.Algebra.Order.Field.Power
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open PowerSeries
@@ -122,11 +119,7 @@ end Series
 
 end ArtinAllFieldsProofs.GrowthAtP
 end
-end
 
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 
@@ -165,5 +158,4 @@ theorem split_tau {c' b : ℤ_[p]} {N3 : ℕ} (hN : 1 ≤ N3) (hb : b ≠ 0) (h 
       ((↑(PadicInt.unitCoeff hc) : ℤ_[p]) * (p : ℤ_[p]) ^ (c'.valuation - b.valuation) * (p : ℤ_[p]) ^ b.valuation) * hu
 
 end ArtinAllFieldsProofs.GrowthAtP
-end
 end

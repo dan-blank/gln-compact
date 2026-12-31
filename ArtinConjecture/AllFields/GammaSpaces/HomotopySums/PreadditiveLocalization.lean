@@ -1,6 +1,4 @@
 import Mathlib
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open CategoryTheory Limits MonoidalCategory
 noncomputable section
 namespace ArtinAllFields.GammaSpaceDiagramSums

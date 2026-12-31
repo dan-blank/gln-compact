@@ -1,9 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Induction.ThirdDefs
 import ArtinConjecture.AllFields.EveryField.RankInduction.SeriesRings
 import ArtinConjecture.AllFields.EveryField.LocalAtP.ParallelSolutions.Points
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -98,11 +95,7 @@ theorem RootEv.mkPt_co {R S : Type} [CommRing R] [IsLocalRing R] [CommRing S] {n
 
 end ArtinAllFieldsProofs.GrowthAtP
 end
-end
 
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -125,5 +118,4 @@ theorem root_ev (s : Seeds D) (l : D.IsLevel A.set s.S)
   exact ⟨fun i => Ser.ev_X (fun j => mm _ (small j)) i, small⟩
 
 end ArtinAllFieldsProofs.GrowthAtP
-end
 end

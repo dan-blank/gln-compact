@@ -7,7 +7,6 @@ namespace PadicSections.G.LocalCurveModels
 open PadicSections.B PadicSections.G.SectionDatumSenTheory
 open ArtinSchreierPicard (Val IsPrincipalDivisorOf Ac OnK PicardTorsionBasis Fx)
 
-set_option maxHeartbeats 800000 in
 theorem LtL_nuI (hU4 : U4) (hK1 : K1) (hTM : ArtinSchreierPicard.TM) : GaloisEquivariantMaps := by
   intro l f r _ k ρ R Ω κ F B _ _ _ _ _ _ _ P b a ε E Y M τ S X k₀ T φ θ ζ ζ' g hGc _hSc _hRs V0 hV0 io0 g0 hIc hg0 i hi j hj
   obtain ⟨-, hNl, -, hSr, n, u, u', N, hBl⟩ := hGc

@@ -6,7 +6,6 @@ namespace PadicSections.G.LocalCurveModels
 open PadicSections.B PadicSections.G.SectionDatumSenTheory
 open ArtinSchreierPicard (Val IsPrincipalDivisorOf Ac OnK PicardTorsionBasis Fx)
 
-set_option maxHeartbeats 800000 in
 theorem commutator_eq_g_mul_unit (hN1 : N1) (hW2 : W2) {l f : ℕ} [Fact l.Prime] {k : FinitePadicSubfield l} {ρ : ℝ} {R Ω κ : Type} [NormedCommRing R] [Field Ω]
     [Field κ] {P : HeightTwoPeriodRing k ρ f R} {b : ConstantFieldWithResidueMap l Ω κ} {a : κ} {ε : ℤˣ} (E : El P b a ε) (α β γ0 i' : Au l) (m₂ m₃ : ℕ)
     (w₂ w₃ gE : (Module.End ℚ_[l] E.toSv.Z)ˣ) (hγ0 : ∀ z, ‖γ0 z‖ = ‖z‖) (hi'n : ∀ z, ‖i' z‖ = ‖z‖)

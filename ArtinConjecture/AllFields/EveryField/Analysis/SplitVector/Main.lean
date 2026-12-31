@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.Analysis.SplitVector.RiemannSum
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.LocalIndicatorMeasure
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.EF.An.SplitVector
 open ArtinAllFieldsProofs.AnalyticPairing ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc Filter Topology

@@ -2,8 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Companions.ParallelLocusDefs
 import ArtinConjecture.AllFields.EveryField.MainConjecture.ProductDefs
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Propagation.Theta.FaceUnit
 import ArtinConjecture.AllFields.EveryField.Operators.SemilocalMeasure
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFields.EF.LocalAtP.TrivialZeros₂.FaceUnit₂

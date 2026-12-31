@@ -1,7 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Density.CohomologyCounts.Counts
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Density.Generators.Half
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.EF.MC.ParallelDensity.PlusMinusDualBases
 open ArtinSoluble ArtinSoluble.CA Filter Topology Module CMFieldCohomologyBounds

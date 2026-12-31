@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.SelmerToDerivation.Loc
 import ArtinConjecture.AllFields.GaloisPoints.Derivations.Twists
 import ArtinConjecture.AllFields.GaloisPoints.FramedLifting.UnramifiedCochains
 import ArtinConjecture.AllFields.EveryField.FieldsWeightsLevelsLemmas
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.EF.RankInduction₂.SelmerToDerivation
 open Gal Gal.Det ArtinSoluble ArtinSoluble.CA Filter Ideal.Quotient ArtinAllFieldsProofs.TwoBlockLinking

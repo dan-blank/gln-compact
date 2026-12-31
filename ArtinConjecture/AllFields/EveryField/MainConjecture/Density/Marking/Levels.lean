@@ -1,6 +1,4 @@
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Density.Marking.Tame
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.EF.MC.ParallelDensity.MarkingLevels
 open ArtinSoluble ArtinSoluble.CA IsLocalRing Filter

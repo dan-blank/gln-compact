@@ -2,9 +2,6 @@ import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Induc
 import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Induction.ThirdDefs
 import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Root.Basic
 import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Root.Evaluation
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -23,11 +20,7 @@ theorem constantCoeff_fv_rootSolution (a n M : ℕ) (x : Fin (n + 1)) : MvPowerS
 
 end ArtinAllFieldsProofs.GrowthAtP
 end
-end
 
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -100,5 +93,4 @@ theorem root_sol (s : Seeds D) (l : D.IsLevel A.set s.S)
     simp only [rootChi, z, chr_zero O (constantCoeff_fv_rootSolution (O := O) D a n (RootBound₂ O s h a n) i), map_one]
 
 end ArtinAllFieldsProofs.GrowthAtP
-end
 end

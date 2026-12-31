@@ -3,8 +3,6 @@ import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Flag.Lemmas
 import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Completeness
 import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.AdicCompleteness
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.EF.MC.ParallelDensity.HenselNewtonIteration
 open ArtinSoluble ArtinSoluble.CA IsLocalRing Filter

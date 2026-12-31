@@ -4,9 +4,6 @@ import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Induc
 import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Deformation.Part05
 import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Root.Basic
 import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Root.Evaluation
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -102,11 +99,7 @@ theorem eta_agree (s : Seeds D) (l : D.IsLevel A.set s.S)
 
 end ArtinAllFieldsProofs.GrowthAtP
 end
-end
 
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -192,5 +185,4 @@ theorem exists_L (s : Seeds D) (l : D.IsLevel A.set s.S)
   exact character_parameterSeries_ne a n (RootBound₂ O s h a n) (kind_ne s (h v.1 hA) _) (kind_ne s (h v.1 hA) _) hxy (MvPowerSeries.C_injective ex)
 
 end ArtinAllFieldsProofs.GrowthAtP
-end
 end

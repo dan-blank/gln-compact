@@ -6,8 +6,6 @@ import ArtinConjecture.AllFieldsProofs.PatchedComplexes.FlatExtension.FlatColonI
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.FlatExtension.ExtendedAtGoodPrime
 import ArtinConjecture.AllFields.PatchedComplexes.Points.Admissible
 
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFields.CyclicPatchedModules.TangentVariation

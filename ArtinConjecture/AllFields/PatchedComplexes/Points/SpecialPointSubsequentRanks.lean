@@ -4,9 +4,7 @@ import ArtinConjecture.AllFieldsProofs.PatchedComplexes.SpecialPointModules.Lowe
 import ArtinConjecture.AllFields.PatchedComplexes.MovedPoints.Tower
 import ArtinConjecture.AllFields.PatchedComplexes.InitialPoints.Values
 noncomputable section
-set_option autoImplicit false
 set_option maxHeartbeats 600000
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.SheetModuleAgreement.Copy
 open ArtinAllFields.CyclicPatchedModules.S1
 open ArtinAllFields ArtinAllFields.CyclicPatchedModules CategoryTheory ArtinSoluble ArtinSoluble.CA Iwasawa IsLocalRing Fld.Lev

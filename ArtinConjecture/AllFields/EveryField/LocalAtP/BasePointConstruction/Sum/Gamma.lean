@@ -6,9 +6,6 @@ import ArtinConjecture.AllFields.EveryField.LocalAtP.ParallelSolutions.ParallelL
 import ArtinConjecture.AllFields.EveryField.MainConjecture.FamilyDefs
 import ArtinConjecture.AllFields.EveryField.LocalAtP.AnticyclotomicBase.InitialPoints
 import ArtinConjecture.AllFieldsProofs.EveryField.GrowthAtP.ClassesHomomorphism
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -30,11 +27,7 @@ theorem fam_root (s : Seeds D) (l : D.IsLevel A.set s.S)
 
 end ArtinAllFieldsProofs.GrowthAtP
 end
-end
 
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -54,11 +47,7 @@ theorem sum_free (B : Bases O A) (a n : ℕ) :
 
 end ArtinAllFieldsProofs.GrowthAtP
 end
-end
 
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -84,5 +73,4 @@ theorem sum_gamma (s : Seeds D)
   · exact (S.2.2 v.place ((Fld.Lev.mem_primes _).1 hv)).resolve_left nw
 
 end ArtinAllFieldsProofs.GrowthAtP
-end
 end

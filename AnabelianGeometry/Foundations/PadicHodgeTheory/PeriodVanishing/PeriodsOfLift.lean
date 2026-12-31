@@ -9,7 +9,6 @@ open PadicSections.B PadicSections.G.SectionDatumSenTheory
 open ArtinSchreierPicard (Val IsPrincipalDivisorOf Ac OnK PicardTorsionBasis Fx)
 
 set_option synthInstance.maxHeartbeats 400000 in
-set_option maxHeartbeats 800000 in
 theorem transferLiftPeriodsVanish_holds (hCT : DimensionCount₃) (hDa : EquivariantMapCountData) (hFu : SizeBounds₂) (hC3 : C3) (hBd : Bd) (hG4 : G4) (hU4 : U4) (hK1 : K1) : TransferLiftPeriodsVanish := by
   have key : ∀ (l f : ℕ) [Fact l.Prime] (k : FinitePadicSubfield l) (ρ : ℝ) (R : Type) [NormedCommRing R] (P : HeightTwoPeriodRing k ρ f R) (V V' Z Z' : Type)
       [AddCommGroup V] [Module ℚ_[l] V] [FiniteDimensional ℚ_[l] V] [AddCommGroup V'] [Module ℚ_[l] V']

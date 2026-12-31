@@ -7,9 +7,6 @@ import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Completeness
 import ArtinConjecture.SolubleLayers.Algebra.CommutativeAlgebra.AdicCompleteness
 import ArtinConjecture.AllFields.GaloisPoints.LargeLevels
 import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Defs
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinSoluble ArtinSoluble.CA IsLocalRing
@@ -100,11 +97,7 @@ theorem exists_domain_prime_ringHom (p : ℕ) [Fact p.Prime] {A V : Type} [CommR
 
 end ArtinAllFieldsProofs.GrowthAtP
 end
-end
 
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -133,11 +126,7 @@ def residueSubstHom (n : ℕ) (T : Finset D.K.Prime) : FirstStepSeriesRing O n T
 
 end ArtinAllFieldsProofs.GrowthAtP
 end
-end
 
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -287,11 +276,7 @@ theorem exists_X_pow_prime_pow_mem {τ S : Type} [Finite τ] [CommRing S] [IsNoe
 
 end ArtinAllFieldsProofs.GrowthAtP
 end
-end
 
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -308,11 +293,7 @@ theorem gamma_one_tau_eq_zero_of_not_wild (s : Seeds D) (w : D.K.Prime) (hw : ¬
 
 end ArtinAllFieldsProofs.GrowthAtP
 end
-end
 
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinSoluble ArtinSoluble.CA IsLocalRing
@@ -412,5 +393,4 @@ theorem card_le_height_ker_constantCoeff : (Fintype.card σ : ℕ∞) ≤ (RingH
 end
 
 end ArtinAllFieldsProofs.GrowthAtP
-end
 end

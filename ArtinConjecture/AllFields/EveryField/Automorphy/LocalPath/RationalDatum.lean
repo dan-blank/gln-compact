@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Automorphy.LocalPath.CongruentMatrices
 import ArtinConjecture.AllFields.EveryField.Automorphy.LocalPath.BreuilKisinFargues
 import ArtinConjecture.AllFields.EveryField.Automorphy.LocalPath.FixedMatrix
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.EF.EveryFieldAutomorphy.LocalPath
 open PadicHodge ArtinAllFieldsProofs.PotentialDiagonalisability

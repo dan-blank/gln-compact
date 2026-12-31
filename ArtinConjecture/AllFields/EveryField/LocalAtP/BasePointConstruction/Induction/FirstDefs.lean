@@ -1,8 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.LocalAtP.AnticyclotomicBase.InitialPoints
 import ArtinConjecture.AllFields.EveryField.LocalAtP.ParallelSolutions.ParallelLoci
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -87,11 +84,7 @@ structure IsSumPt (s : Seeds D) {n : ℕ} (Φ : PlainUniversalRing O D Unit n �
 
 end ArtinAllFieldsProofs.GrowthAtP
 end
-end
 
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -126,11 +119,7 @@ def mkPt (χ : Fin (n + 1) → 𝔾 p → R) (E : Fin (n + 1) → Fin (n + 1) �
 
 end ArtinAllFieldsProofs.GrowthAtP
 end
-end
 
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -150,11 +139,7 @@ def sub2 {n : ℕ} (u v : R0 O n) (F : MvPowerSeries (Fin 2) (ResidueField O)) :
 
 end ArtinAllFieldsProofs.GrowthAtP
 end
-end
 
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -174,5 +159,4 @@ def deformedCharacter (s : Seeds D) (a n : ℕ) (f : Fin (n + 1) → R0 O n) (T 
     (oneAddPadicPow O ((p : ℤ_[p]) ^ x.1 * s.γ₁ g) (MvPowerSeries.X none) * ∏ v : T, oneAddPadicPow O (γ v.1 g) (MvPowerSeries.X (some (x, v))))
 
 end ArtinAllFieldsProofs.GrowthAtP
-end
 end

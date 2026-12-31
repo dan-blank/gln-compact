@@ -96,7 +96,6 @@ theorem exists_translated_discs {Y : T.L.Su p} {T : LocalGaloisTower (Qb p) Y.Q}
     obtain ⟨y1, y2⟩ := smul_add_mem_disc_ring_and_uniformizer vc (k1 j).dk (b1_nr u3 (by simp [w1])) u3 u4
     exact ⟨⟨CurveTowers.T.B.disc_reparametrization_holds p _ _ _ _ Y.odd na vc _ (tower_isAlgebraic_adjoin_transcendental _ (b1_tr d0)) d0 _ _ y1 (k1 j).dk y2, (k1 j).ur⟩, by rwa [u1, ← sub_smul, abv_smul_eq_norm_mul vc, v1, mul_one]⟩
   exact ⟨V, k2, k3, k4⟩
-set_option maxHeartbeats 800000 in
 theorem b1_of (st : ST) (sm : H.InertiaFieldSmooth) (lt : LocalTowerFormsPass) : B1 := by
   classical
   intro p hp X ζ N Φ c H hζ ph hH w D S b n I B mq hI fB nB l S' g rfl hw

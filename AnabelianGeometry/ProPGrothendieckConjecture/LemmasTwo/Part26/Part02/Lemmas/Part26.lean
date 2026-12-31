@@ -81,7 +81,6 @@ theorem circle_derivation_eq_smul {w D Φ H S b n} (md : X.IsModelOverPadicField
   have k : D = D X.x • X.D := sub_eq_zero.1 (derivation_eq_zero_of_isAlgebraic_adjoin _ (T.B.isAlgebraic_adjoin_branchedGaloisCover X.T (transcendental_coordinate X)) (by simp [X.gd.2.2.1]))
   have e1 : D X.x * X.D S = 1 := by rw [← d1]; exact (congrArg (fun E : Derivation _ _ _ => E S) k).symm
   exact ⟨s, D X.x, eq_inv_of_mul_eq_one_left e1 ▸ inv_mem (X.gd.2.2.2.1.2.2.2.2 S s).1, left_ne_zero_of_mul_eq_one e1, k⟩
-set_option maxHeartbeats 800000 in
 theorem lt_of (st : ST) (sm : H.InertiaFieldSmooth) : LocalTowerFormsPass := by
   rintro p _ X ζ N Φ c₀ H hζ ph - w D S b n I B mq hI - -
   obtain ⟨-, u, mu, u0, rfl⟩ := circle_derivation_eq_smul ph.1 mq

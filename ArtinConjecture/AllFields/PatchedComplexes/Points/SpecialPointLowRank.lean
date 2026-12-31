@@ -8,7 +8,6 @@ import ArtinConjecture.AllFields.PatchedComplexes.SpecialPoints.LowRank
 import ArtinConjecture.AllFields.PatchedComplexes.SpecialPoints.MovedStalk
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.SpecialPointModules.ModuloTorusTorsion
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.SpecialPointModules.AgreementOffBoundary
-set_option maxSynthPendingDepth 3
 set_option maxHeartbeats 400000
 namespace ArtinAllFields.CyclicPatchedModules.SpL
 open CategoryTheory ArtinSoluble ArtinSoluble.CA Iwasawa IsLocalRing Fld.Lev EisensteinContinuation₃

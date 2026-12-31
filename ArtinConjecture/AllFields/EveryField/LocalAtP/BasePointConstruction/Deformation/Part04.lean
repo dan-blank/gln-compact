@@ -10,9 +10,6 @@ import Mathlib.Algebra.CharP.Lemmas
 import Mathlib.RingTheory.PowerSeries.Order
 import Mathlib.RingTheory.PowerSeries.Inverse
 import Mathlib.RingTheory.PowerSeries.Substitution
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP.S3PhiPsi
@@ -48,11 +45,7 @@ theorem evY_X (i : ι) : evY σ a ha (X i) = a i := by
 
 end ArtinAllFieldsProofs.GrowthAtP.S3PhiPsi
 end
-end
 
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP.S3PhiSer
@@ -188,11 +181,7 @@ theorem eq_zero_of_vandermonde {k : Type} [Field k] {n : ℕ} (b : Fin (n + 1) �
 
 end ArtinAllFieldsProofs.GrowthAtP.S3PhiSer
 end
-end
 
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -271,5 +260,4 @@ theorem map_familyChart_eq_zero (s : Seeds D) (a M : ℕ) (γ : D.K.Prime → �
 end
 
 end ArtinAllFieldsProofs.GrowthAtP
-end
 end

@@ -2,8 +2,6 @@ import ArtinConjecture.AllFields.EveryField.MainConjecture.Density.Marking.Stage
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Density.Marking.Wild
 import ArtinConjecture.SolubleLayers.ZetaCocycles.Transfer
 import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Measures
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.EF.MC.ParallelDensity.MarkingLevels
 open ArtinSoluble ArtinSoluble.CA IsLocalRing Filter

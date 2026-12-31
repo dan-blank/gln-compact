@@ -4,8 +4,6 @@ import Functoriality.SmallRank.PadicHodgeTheory.PotentialDiagonalisability.Ryser
 import Functoriality.SmallRank.PadicHodgeTheory.PotentialDiagonalisability.Units
 import Functoriality.SmallRank.PadicHodgeTheory.PotentialDiagonalisability.DworkArgument
 import Functoriality.SmallRank.PadicHodgeTheory.PotentialDiagonalisability.DiagonalPoint
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.EF.EveryFieldAutomorphy.LocalPath.BreuilKisinFargues
 open PadicHodge ArtinAllFieldsProofs.PotentialDiagonalisability Polynomial

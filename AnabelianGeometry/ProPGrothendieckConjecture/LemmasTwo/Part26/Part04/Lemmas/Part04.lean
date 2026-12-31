@@ -9,7 +9,6 @@ namespace ProPGrothendieck.MotivicMarkedExtensions.T1.D
 open IntermediateField ProPGrothendieck.CurveTowers ProPGrothendieck.CurveTowers.G ProPGrothendieck.CurveTowers.T.B
 open ProPGrothendieck.CurveTowers.T.L (ResidueDisc₂ IsDiscParameter₂)
 open AbsoluteGrothendieck.L0 (Qb)
-set_option maxHeartbeats 800000 in
 theorem discLiftsToPointField_of_discRingIsLocalRing (km : Z.TowerLayersStatement) (lo : DiscRingIsLocalRing) : DiscLiftsToPointField := by
   classical
   intro p _ X U O W s le nO dk

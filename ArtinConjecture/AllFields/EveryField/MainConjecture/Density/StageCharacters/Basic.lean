@@ -4,8 +4,6 @@ import ArtinConjecture.AllFields.Monodromy.Lemmas
 import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Measures
 import ArtinConjecture.SolubleLayers.ZetaCocycles.PlacesAboveP
 noncomputable section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFields.EF.MC.ParallelDensity.StageCharacters₂
 open ArtinSoluble ArtinSoluble.CA IsLocalRing Filter
 variable {p : ℕ} [Fact p.Prime]

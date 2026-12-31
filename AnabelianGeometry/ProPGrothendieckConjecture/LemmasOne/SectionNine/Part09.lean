@@ -26,7 +26,6 @@ theorem sectionNine_lemma4 (v i) : c.S.V.π (c.ι (ι v i)) = ((ε : ℤ) * l) ^
   have gz (σ) (o : IsIsometryFixingField k σ) (v) : c.ι (ι ((u σ).compLeft _ v) i) = c.S.V.g σ (c.ι (ι v i)) := (galois_apply_inclusion_eq Λ.E Λ.Y c.X T c.ι c.ok.2.1 c.ok.2.2.1 o _ _ (eq σ o v i)).symm
   ⟨@sectionNine_lemma5 l _ W c.S.Z _ _ _ c.S.md j (c.ι ∘ₗ .proj i ∘ₗ ι) c.S.V.π _ (fun x => q4_pi c is ((c.ι ∘ₗ .proj i ∘ₗ ι) ∘ₗ LinearMap.single ℚ_[l] (fun _ => W) x) fu
     fun σ o => LinearMap.ext fun v => (congrArg (fun v => c.ι (ι v i)) (l8_sc _ x v)).trans (gz σ ((is.2.2 σ).1.1 o) _)) v, fun σ o => gz σ o v⟩
-set_option maxHeartbeats 800000 in
 theorem sectionNine_lemma7 (fl : TargetLatticeFillsBound) {A : Type} [Fintype A] {C V : A → Type} [∀ x, Field (C x)] [∀ x, Algebra Ω (C x)] [∀ x, AddCommGroup (V x)] [∀ x, Module ℚ_[l] (V x)] [∀ x, FiniteDimensional ℚ_[l] (V x)] {M' : ∀ x, GaussModel b (C x)} {τ' : ∀ x, Au l → ConstantPreservingAut₃ Ω (C x)} {T' : ∀ x, PicardTorsionBasis l Ω (C x)}
     {ρ : ∀ x, Au l → End ℚ_[l] (V x)} {ν : A → ℕ} (f : ∀ x, ∃ (c : AbsoluteGenusZero.N.Lc (τ' x) (T' x) Λ (M' x)) (ι : _), HasRationalLatticeLogarithms Λ.E c.X ι (ρ x) (ν x)) (P : (∀ x, V x) ≃ₗ[ℚ_[l]] Fin j → W) (hP : ∀ σ v, P (fun x => ρ x σ (v x)) = (u σ).compLeft _ (P v)) (i' : Injective ι)
     (pr : ∀ z : Fin r → c.S.Z, (∀ i γ, Λ.P.θ (c.S.V.lg γ (z i)) = 0) → (HoldsOnOpenSubgroup₂ fun σ => c.S.V.g σ ∘ z - z ∈ (c.ι.compLeft _ ∘ₗ ι).range) → z ∈ (c.ι.compLeft _ ∘ₗ ι).range) :

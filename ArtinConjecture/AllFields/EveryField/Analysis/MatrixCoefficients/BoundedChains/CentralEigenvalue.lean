@@ -77,7 +77,6 @@ theorem exists_cyc : ∃ χ : Kˣ →* (Z2 p)ˣ, ∀ k (z : Kˣ), cycPow k z.val
   exact ⟨(Units.map Vec.toUnramifiedQuadraticIntegers.toMonoidHom).comp χ, fun k z => by rw [← map_zpow, cycPow, ← Units.val_zpow_eq_zpow_val, Find.cyc_eq (h _)]; rfl⟩
 end CentralEigenvalue
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

@@ -4,9 +4,6 @@ import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Defor
 import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Points.Solution
 import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Points.SolutionFrame
 import ArtinConjecture.AllFields.EveryField.RankInduction.Levels
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -45,11 +42,7 @@ theorem deformationFamily_level (s : Seeds D) (l : D.IsLevel A.set s.S) (T : Fin
 
 end ArtinAllFieldsProofs.GrowthAtP
 end
-end
 
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -246,11 +239,7 @@ theorem deformationFamily_coord_mem_maximalIdeal (s : Seeds D) (l : D.IsLevel A.
 
 end ArtinAllFieldsProofs.GrowthAtP
 end
-end
 
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -272,11 +261,7 @@ theorem deformationFamily_isLocalHom_algebraMap (n : ℕ) (T : Finset D.K.Prime)
 
 end ArtinAllFieldsProofs.GrowthAtP
 end
-end
 
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -305,5 +290,4 @@ theorem comm_of_one {R : Type} [CommRing R] {n : ℕ} (t : Fin n → R) (A B : M
 
 
 end ArtinAllFieldsProofs.GrowthAtP
-end
 end

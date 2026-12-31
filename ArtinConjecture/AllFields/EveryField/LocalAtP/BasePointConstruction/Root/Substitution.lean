@@ -2,9 +2,6 @@ import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Induc
 import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Induction.ThirdDefs
 import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Root.Multiplier
 import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Root.SubstitutionInjective
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -80,11 +77,7 @@ theorem dist_chr_ne_one {τ : Type} (u : ℤ_[p]) (hu : u ≠ 0) (g : MvPowerSer
 
 end ArtinAllFieldsProofs.GrowthAtP
 end
-end
 
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -201,11 +194,7 @@ theorem dist_chr_sep (a n M : ℕ) (z w : Fin (n + 1)) (hzw : z ≠ w)
 
 end ArtinAllFieldsProofs.GrowthAtP
 end
-end
 
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -236,11 +225,7 @@ theorem chr_frob_injective (s : Seeds D) (l : D.IsLevel A.set s.S)
 
 end ArtinAllFieldsProofs.GrowthAtP
 end
-end
 
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -343,5 +328,4 @@ theorem root_sub (s : Seeds D) (l : D.IsLevel A.set s.S)
   exact mkPt_along φ.toRingHom (sh c) (fun x y hxy => (sh_lt_iff hck x y).2 hxy) _ _ _ _ _ _ _ _ hχ hE hz hη
 
 end ArtinAllFieldsProofs.GrowthAtP
-end
 end

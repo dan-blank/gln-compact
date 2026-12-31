@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.PadicHodgeTheory.PotentialDiagonalisability.Main02
 import Functoriality.SmallRank.PadicHodgeTheory.PotentialDiagonalisability.RyserInterchange
 import Functoriality.SmallRank.PadicHodgeTheory.PotentialDiagonalisability.DiagonalPoint
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.EF.EveryFieldAutomorphy.LocalPath
 open PadicHodge

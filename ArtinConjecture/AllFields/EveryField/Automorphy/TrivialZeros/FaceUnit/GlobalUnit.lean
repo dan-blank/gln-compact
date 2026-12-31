@@ -1,7 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.Automorphy.TrivialZeros.FaceUnit.MeasureIdentity
 import ArtinConjecture.AllFields.EveryField.Automorphy.TrivialZeros.FaceUnit.BlockOrder
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFields.EF.LocalAtP.TrivialZeros₂.FaceUnit₂

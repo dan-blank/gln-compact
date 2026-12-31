@@ -6,8 +6,6 @@ import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Sum.P
 import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Points.Square
 import ArtinConjecture.AllFields.EveryField.MainConjecture.FamilyDefs
 import ArtinConjecture.AllFields.EveryField.LocalAtP.ParallelSolutions.AlgebraUnits
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing

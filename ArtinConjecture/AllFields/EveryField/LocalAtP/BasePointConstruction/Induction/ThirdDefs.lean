@@ -1,9 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Induction.FirstDefs
 import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Sum.Class
 import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Root.Part01
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -74,11 +71,7 @@ def rootPt (s : Seeds D) (l : D.IsLevel A.set s.S)
 
 end ArtinAllFieldsProofs.GrowthAtP
 end
-end
 
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -134,5 +127,4 @@ abbrev coeffAlgebraQuotientPowerSeries (n : ℕ) (T : Finset D.K.Prime) (R : Typ
     (algebraMap O (R0 O n))).toAlgebra
 
 end ArtinAllFieldsProofs.GrowthAtP
-end
 end

@@ -1,8 +1,6 @@
 import ArtinConjecture.SolubleLayers.SelmerGroups.Models.TransferToAllCoefficients
 import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Main
 import ArtinConjecture.SolubleLayers.Algebra.Determinants.Amitsur
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.EisensteinLadder.DeterminantLimits
 open ArtinSoluble ArtinSoluble.Net ArtinSoluble.Model Filter IsLocalRing Matrix

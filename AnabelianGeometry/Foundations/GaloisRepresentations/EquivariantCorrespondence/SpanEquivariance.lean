@@ -5,7 +5,6 @@ open Classical Matrix
 namespace PadicSections.G.LocalCurveModels
 open PadicSections.B PadicSections.G.SectionDatumSenTheory
 open ArtinSchreierPicard (Ac OnK PicardTorsionBasis Fx)
-set_option maxHeartbeats 800000 in
 theorem levelDifferenceSpanStatement_holds (hTM : ArtinSchreierPicard.TM) (hD2 : D2) (hK1 : K1) : LevelDifferenceSpanStatement := by
   intro l _ Ω κ F F' _ _ _ _ _ _ b e ε M M' k τ τ' T T' φ φ' θ N ζ ζ' L s' g hRs hVp hIn
   have hIc := L.ok.2.2.2.1

@@ -4,8 +4,6 @@ import ArtinConjecture.AllFields.EisensteinDivisor.Ladder.Symmetries.PadicHomomo
 import ArtinConjecture.AllFieldsProofs.BaseChange.SymbolDerivations.Constants
 import ArtinConjecture.AllFields.EisensteinDivisor.Ladder.SymbolDefs
 noncomputable section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.DerivationDualNumbers
 open IsLocalRing ArtinSoluble ArtinSoluble.CA ArtinAllFields ArtinAllFields.Gal ArtinAllFields.EisensteinContinuation₃ ArtinAllFields.EisensteinLadder TrivSqZeroExt Function
 

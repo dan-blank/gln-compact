@@ -1,9 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Root.Multiplier
 import Mathlib.RingTheory.MvPowerSeries.Substitution
 import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open MvPowerSeries
@@ -286,11 +283,7 @@ theorem subst_scaledVariable_injective [Finite τ] [IsDomain R] {P : MvPowerSeri
 
 end ArtinAllFieldsProofs.GrowthAtP
 end
-end
 
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -410,5 +403,4 @@ theorem sig_injective {a n c k M M' : ℕ} (hck : c + k ≤ n) (Q : R0 O n)
   exact MvPowerSeries.rename_injective e (subst_scaledVariable_injective T hQ.1 hQ.2 hfg)
 
 end ArtinAllFieldsProofs.GrowthAtP
-end
 end

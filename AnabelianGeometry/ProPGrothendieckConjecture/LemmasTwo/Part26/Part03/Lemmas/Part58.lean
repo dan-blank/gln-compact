@@ -68,7 +68,6 @@ theorem exists_character_data₂ {j : P →* E} (ji : Injective j) (k : E →* M
     show j (k (e.1)⁻¹ y.1.1) = _
     rw [ke, show j y.1.1 = _ from q]
     group
-set_option maxHeartbeats 800000 in
 theorem mt_of_layer [TopologicalSpace E] {j : P →* E} {π : E →* (κ ≃ₐ[K] κ)} (ji : Injective j) (k : E →* MulAut P) (kc : ∀ e, Continuous (k e)) (ke : ∀ e y, j (k e y) = e * j y * e⁻¹)
     {K' : Type} [Field K'] [Algebra K' κ] {O : Subgroup P} (hO : IsOpen (O : Set P)) {R : Subgroup E} {j' : O →* R} {π' : R →* (κ ≃ₐ[K'] κ)} (hj : ∀ x, (j' x).1 = j x) (hπ : ∀ e y, π' e y = π e y)
     (mt : IsMotivicExtension p j π) : IsMotivicExtension p j' π' := by

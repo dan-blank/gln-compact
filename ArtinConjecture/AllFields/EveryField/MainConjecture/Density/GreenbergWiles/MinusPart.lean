@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Density.GreenbergWiles.Count
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Density.GreenbergWiles.RealPlaces
 import ArtinConjecture.SolubleLayers.SelmerGroups.Selmer.Dimensions
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.EF.MC.ParallelDensity.GreenbergWilesCount
 open ArtinSoluble ArtinSoluble.PoitouTate₃ Module Filter

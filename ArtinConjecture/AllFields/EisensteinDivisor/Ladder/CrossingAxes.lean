@@ -13,8 +13,6 @@ import ArtinConjecture.AllFields.BaseChange.Towers.UnitsKummerClasses
 import ArtinConjecture.AllFields.BaseChange.VanishingOrder.Main
 import ArtinConjecture.AllFields.EisensteinDivisor.Ladder.InitialPoints.Transverse
 
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFields.CommonAxis

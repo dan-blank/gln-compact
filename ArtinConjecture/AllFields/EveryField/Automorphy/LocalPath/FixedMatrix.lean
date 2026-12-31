@@ -1,6 +1,4 @@
 import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.PointDatum.Main
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.EF.EveryFieldAutomorphy.LocalPath.FixedMatrix
 open PadicHodge ArtinAllFieldsProofs.PotentialDiagonalisability ArtinAllFieldsProofs.PointDatumIntegralLift

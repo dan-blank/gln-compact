@@ -2,8 +2,6 @@ import ArtinConjecture.AllFields.EisensteinDivisor.Ladder.SelmerDeterminant.Repr
 import ArtinConjecture.AllFields.EisensteinDivisor.Ladder.SelmerDeterminant.DeterminantLimits
 import ArtinConjecture.AllFields.EisensteinDivisor.Ladder.Filling.Topology
 import ArtinConjecture.AllFields.EisensteinDivisor.Ladder.Filling.Arithmetic
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.EisensteinLadder.DeterminantLimits
 open ArtinAllFields ArtinAllFields.Gal ArtinAllFields.EisensteinLadder ArtinSoluble ArtinSoluble.Net ArtinSoluble.Model Filter IsLocalRing Iwasawa Fld.Lev

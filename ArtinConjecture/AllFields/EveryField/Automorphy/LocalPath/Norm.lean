@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.CycleProductIntegrality.Main
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.StepDataExistence.ProductXi
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 set_option synthInstance.maxHeartbeats 100000
 noncomputable section
 namespace ArtinAllFields.EF.EveryFieldAutomorphy.LocalPath

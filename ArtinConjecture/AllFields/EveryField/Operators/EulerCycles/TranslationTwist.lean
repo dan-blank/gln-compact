@@ -50,7 +50,6 @@ theorem extendByZero_mul₄ {A : Type} [Monoid A] (f : Aˣ → R) (a b : Aˣ) (y
   · obtain ⟨y, rfl⟩ := u; simp only [← Units.val_mul, extendByZeroFromUnits_val]
   · rw [extendByZeroFromUnits_of_not_isUnit _ u, extendByZeroFromUnits_of_not_isUnit _ (by simpa)]
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in
@@ -125,7 +124,6 @@ theorem twist_mem {χ : (Af K)ˣ →* ℂ_[p]} (e : ∀ᶠ u in 𝓝 1, χ u = a
   rw [cl, map_div, detOn_eq r, algCharacter_part_compl 𝔰 lev.2, algCharacter_part 𝔰 lev.2, one_div, ← map_inv, ArtinSoluble.L.Op.Cl.algebraicIdeleCharacter_eq_prod, Units.coe_prod]
   simp only [map_inv, GeneralLinearGroup.map_det]; rfl
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 theorem eventually_central : ∀ᶠ z : (Af K)ˣ in 𝓝 1, ∀ y, algebraicIdeleCharacter 𝔰.X (fun σ => ArtinSoluble.L.Op.ThetaComparison.deg 𝒱 (w σ)) z * h (z.val • y) = h y := by
   induction m using Submodule.span_induction with

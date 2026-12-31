@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFields.PatchedComplexes.SpecialPoints.ZetaFunction
 import ArtinConjecture.AllFields.PatchedComplexes.SpecialPoints.DerivationMoments
 noncomputable section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFields.CyclicPatchedModules.S1
 open ArtinSoluble ArtinAllFields ArtinAllFields.Fld ArtinAllFields.Fld.Lev Iwasawa IsLocalRing ArtinAllFields.EisensteinContinuation₃ ArtinAllFields.EisensteinContinuation₃.Sh ArtinAllFields.PointAux ArtinAllFields.CyclicPatchedModules
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {O : Type} [CommRing O] [IsCoef p O] {Th : Theory E O}

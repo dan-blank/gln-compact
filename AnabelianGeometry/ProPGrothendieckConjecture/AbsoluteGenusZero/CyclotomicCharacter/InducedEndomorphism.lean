@@ -64,7 +64,6 @@ theorem q3_inj (j : CoverHom Λ.E c.S) (hj : j ∈ Submodule.span ℚ_[l] (Induc
   refine eq_zero_of_mem_span_of_level_zero Pf.hU4 Pf.hK1 Pf.hY0 Pf.hU0 Λ.E Λ.Y c.X (k₀ := k) ⟨c.X.pl.1.1, n, fun σ g => (c.X.pl.1.2 σ g).1, c.ok.2.2⟩ j hj fun z hz => ?_
   refine Exists.elim (exists_torsionBasis_of_level_zero Pf.hD2 c.X T z hz) fun u hu => Exists.elim (q3_in c hu) fun m e => ?_
   exact @key c.U c.S.Z Λ.E.toSv.Z _ _ _ c.S.md _ Λ.E.toSv.md j c.ι _ z h e
-set_option maxHeartbeats 800000 in
 theorem q3_u4 : PadicSections.G.LocalCurveModels.PreservesLinearIndependence l (InducedHomLattice c.X Λ.E) ∧ ∀ j ∈ InducedHomLattice c.X Λ.E, (∀ q, Λ.Y.I q ∘ₗ j ∈ InducedHomLattice c.X Λ.E) ∧ ∀ σ, IsIsometryFixingField k σ → j ∘ₗ c.S.V.g σ = Λ.E.V.g σ ∘ₗ j := by
   refine Exists.elim c.ok.2.2.2 fun n h => Exists.elim h fun u h => Exists.elim h fun u' h => Exists.elim h fun N bl => ?_
   refine Exists.elim (Pf.hU4 l Λ.f c.r k Λ.ρ Λ.R Ω κ F Λ.B Λ.P b a ε Λ.E Λ.Y M τ c.S c.X n u u' N bl) fun _ h => Exists.elim h fun _ h =>

@@ -1,7 +1,5 @@
 import ArtinConjecture.AllFields.EisensteinDivisor.Ladder.SelmerDeterminant.Representations
 import ArtinConjecture.AllFields.CharacterSpaces.AdicCompletion
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.EisensteinLadder.DeterminantLimits
 open ArtinAllFields ArtinAllFields.Gal ArtinAllFields.EisensteinLadder ArtinSoluble Iwasawa IsLocalRing Fld.Lev

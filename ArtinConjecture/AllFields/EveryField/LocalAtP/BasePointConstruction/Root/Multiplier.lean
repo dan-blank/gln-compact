@@ -1,8 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.LocalAtP.BasePointConstruction.Induction.FirstDefs
 import ArtinConjecture.AllFields.EveryField.RankInduction.SolutionDefs
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing Polynomial
@@ -146,11 +143,7 @@ theorem mkPt_along (χ : Fin (n + 1) → 𝔾 p → R) (E : Fin (n + 1) → Fin 
 
 end ArtinAllFieldsProofs.GrowthAtP
 end
-end
 
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -190,11 +183,7 @@ theorem eval_poly_C {n m : ℕ} (e : Fin (n + 1) → R0 O m) (t : R0 O m) :
 
 end ArtinAllFieldsProofs.GrowthAtP
 end
-end
 
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF.RankInduction₂ Polynomial
@@ -249,11 +238,7 @@ theorem chart_along {R : Type} [CommRing R] [IsDomain R] {n k : ℕ} (e : Fin (k
 
 end ArtinAllFieldsProofs.GrowthAtP
 end
-end
 
-section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ Filter IsLocalRing
@@ -388,5 +373,4 @@ theorem exists_Q {a n c k M M' : ℕ} (hck : c + k ≤ n) (hM : M' ≤ M) :
   · exact ⟨_, fun h' => absurd h' h, fun _ => rfl⟩
 
 end ArtinAllFieldsProofs.GrowthAtP
-end
 end

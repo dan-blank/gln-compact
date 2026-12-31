@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Companions.ParallelLocusDefs
 import ArtinConjecture.AllFields.EveryField.Analysis.MatrixCoefficients.BoundedChains.WildIdeles
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Propagation.Theta.FaceUnit
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.EF.LocalAtP.TrivialZeros₂.FaceUnit₂
 open ArtinSoluble ArtinSoluble.L ArtinAllFields.EF.MC

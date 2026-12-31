@@ -2,8 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Companions.ParallelLocusDefs
 import ArtinConjecture.AllFields.EveryField.Automorphy.TrivialZeros.FaceUnit.LocalIntegral
 import ArtinConjecture.AllFields.EveryField.Automorphy.TrivialZeros.FaceUnit.Retraction
 import ArtinConjecture.AllFields.EveryField.Analysis.ContinuationRules.Uniqueness
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFields.EF.LocalAtP.TrivialZeros₂.FaceUnit₂

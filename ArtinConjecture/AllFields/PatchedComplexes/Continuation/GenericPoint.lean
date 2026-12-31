@@ -6,8 +6,6 @@ import ArtinConjecture.AllFields.CharacterSpaces.Smooth
 import ArtinConjecture.AllFields.PatchedComplexes.Continuation.ColonIdeals
 import ArtinConjecture.AllFields.PatchedComplexes.Continuation.InitialPoint
 
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.ColonsAlongFlatMaps

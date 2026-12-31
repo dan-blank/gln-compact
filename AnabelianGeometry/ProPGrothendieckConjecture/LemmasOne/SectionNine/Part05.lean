@@ -17,7 +17,6 @@ theorem exists_common_ne_zero_second_difference {A : Type} [Fintype A] {T : A �
   rw [map_sub, map_sub, map_mul, RingEquiv.apply_symm_apply, map_zero, map_ofNat] at this
   linear_combination -this
 end
-set_option maxHeartbeats 800000 in
 theorem targetLatticeFillsBound_of (nl : ProPGrothendieckLemmas.TorsionRankAndQuaternionAction) (p0 : ProPGrothendieckLemmas.P0) (up : ProPGrothendieckLemmas.PullbacksCommuteWithFrobenius) (ei : SecondAuxCondition₂) : TargetLatticeFillsBound := by
   intro l _ Ω κ _ _ b a ε k Λ F₀ _ _ M τ r₀ S X A _ F V _ _ _ _ _ M' τ' r S' X' ι' g n m ι fy bl ii hι pr
   choose b1 b2 b3 b4 b5 b6 b7 p b8 b9 using fy

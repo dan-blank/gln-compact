@@ -3,8 +3,6 @@ import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.AllFieldsProofs.BaseChange.DistinguishedPolynomials.ConjugatePoint
 import ArtinConjecture.AllFields.EisensteinDivisor.AllTwists.Main
 import ArtinConjecture.AllFields.EisensteinDivisor.Continuation.Conormal.UnitsStep
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DistinguishedPolynomialComparison.ConjugationInvariance₂
 open ArtinSoluble ArtinAllFields

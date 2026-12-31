@@ -2,7 +2,6 @@ import Mathlib
 import ArtinConjecture.AllFields.RigidSpaces.RegularLocalRings
 import ArtinConjecture.AllFields.EisensteinDivisor.Continuation.Regularity
 
-set_option autoImplicit false
 
 noncomputable section
 namespace ArtinAllFieldsProofs.ColonsAlongFlatMaps

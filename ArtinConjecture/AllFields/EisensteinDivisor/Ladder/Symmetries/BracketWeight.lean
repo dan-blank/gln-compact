@@ -4,8 +4,6 @@ import ArtinConjecture.AllFields.EisensteinDivisor.Continuation.InitialPoints.Ma
 import ArtinConjecture.AllFields.EisensteinDivisor.Ladder.Site
 import ArtinConjecture.AllFields.CharacterSpaces.Basic
 noncomputable section
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 set_option maxHeartbeats 1000000
 namespace ArtinAllFieldsProofs.DerivationDualNumbers
 open IsLocalRing ArtinSoluble ArtinSoluble.CA ArtinAllFields ArtinAllFields.Gal ArtinAllFields.EisensteinContinuation₃ ArtinAllFields.EisensteinLadder

@@ -46,7 +46,6 @@ theorem exists_seq {L : Type} [Field L] [TopologicalSpace L] [IsTopologicalDivis
     fun u => (coe_units_inv u).symm).tendsto_nhds_iff.2 (h.congr' e), e⟩
   rw [Ring.inverse_eq_inv']; exact continuousAt_inv₀ ((isUnit_iff_isUnit_det _).1 u).ne_zero
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in
