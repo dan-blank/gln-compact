@@ -1,0 +1,10 @@
+target/
+names/tmp/
+names/resolve
+names/*.c
+names/*.olean*
+names/*.ir*
+names/*.ilean
+rows/check
+rows/*.c
+rows/*.olean

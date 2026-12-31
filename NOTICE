@@ -14,6 +14,8 @@ this version, because the text corresponds closely to earlier published work. Th
 list is not complete: other parts of this repository may also correspond to
 published work. Corrections are welcome.
 
+The folder tools/ has a NOTICE of its own.
+
 1. Fermat's Last Theorem in Lean 4
    https://github.com/anthropics/fermats-last-theorem
    Copyright 2026 Anthropic, PBC

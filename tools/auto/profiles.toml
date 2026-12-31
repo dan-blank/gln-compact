@@ -1,0 +1,34 @@
+# What an edit may make worse, and by how much. An edit is taken if nothing gets worse by more than is said here and at least one
+# thing gets better that is not "any" or "show". Never allowed, whatever stands here: errors, other axioms, another statement of what nobody edited.
+#   moves   which commands this goal wants: delete, merge, simp, assume, weaken. What each has to prove is a fact of the tool, not of the goal
+#   used    what counts as used although nobody cites it, besides the frozen or protected statements: "public" (not private), "marked" (`@[simp]`: usable without its name)
+# The columns; one that is not named may not rise at all:
+#   code, statements   lines without comments: of all, of statements        long_proofs, longest_proof   proofs over 100 lines, lines of the longest one
+#   declarations       how many: one copy less is better, also at the same length
+#   heartbeats         of one declaration, raw                               seconds                      of one file
+# Limits: 3 | "50%" | "50% and 20" (worse only past both) | "any" | "show 50% and 20" ("any", and a row in record.tsv past the limit)
+# STATE/profiles.toml changes or adds profiles for one run; config.json names the one to use ("profile", gln if it says nothing).
+
+[gln]                   # the smallest text a reader can still follow
+moves         = ["delete", "merge", "simp", "assume", "weaken"]
+used          = ["marked"]
+code          = 1       # the line that keeps something in use (`attribute [local simp] x`) may stand twice
+statements    = "any"
+long_proofs   = "any"
+longest_proof = "any"
+heartbeats    = "50% and 10000000"
+seconds       = "show 50% and 20"
+
+[rh]                    # a library that others build on: what is public stays
+moves         = ["delete", "merge", "simp", "assume"]
+used          = ["public", "marked"]
+heartbeats    = "10% and 10000000"
+seconds       = "10% and 20"
+
+[readable]              # shorter proofs and statements, though the text may grow
+moves         = ["delete", "merge", "simp", "assume"]
+used          = ["marked"]
+code          = "any"
+declarations  = "any"
+heartbeats    = "50% and 10000000"
+seconds       = "show 50% and 20"

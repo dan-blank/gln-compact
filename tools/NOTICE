@@ -1,0 +1,48 @@
+The tools in this folder
+========================
+Licensed under the Apache License, Version 2.0 (file LICENSE). Written with the help of an LLM (Claude, Anthropic).
+
+1. Taken over from others, with changes
+---------------------------------------
+Mathlib, https://github.com/leanprover-community/mathlib4, Apache License 2.0
+  auto/lean/src/simp.rs is a port to Rust of functions of scripts/fix_unused_simp_args.py: find_simp_call, split_top_level, _bare_name,
+  arg_matches, remove_arg. The script names no author; its commit (#38602, by Kim Morrison) says that Joachim Breitner developed it.
+
+Lean 4, https://github.com/leanprover/lean4, Apache License 2.0
+  builder/Worker.lean follows parts of Lean's own source, rewritten for many files in one process:
+  findRefs after Lean.Server.findModuleRefs (Lean/Server/References.lean, Copyright (c) 2021 Joscha Mennicken);
+  mkEnv after importModules and the loading of the extensions (Lean/Environment.lean, Lean/ScopedEnvExtension.lean,
+  Copyright (c) 2019, 2020 Microsoft Corporation, author Leonardo de Moura).
+
+2. Rust crates, fetched by cargo, not copied here (both Cargo.lock files)
+-------------------------------------------------------------------------
+All can be used under terms that fit the Apache License 2.0. Who hands on a compiled program must add their licence texts.
+
+  crate          version   licence                             authors
+  bytemuck       1.25.2    Zlib OR Apache-2.0 OR MIT           Lokathor
+  itoa           1.0.19    MIT OR Apache-2.0                   David Tolnay
+  libc           0.2.192   MIT OR Apache-2.0                   The Rust Project Developers
+  memchr         2.8.4     Unlicense OR MIT                    Andrew Gallant, bluss
+  memmap2        0.9.12    MIT OR Apache-2.0                   Dan Burkert, Yevhenii Reizner, the contributors
+  proc-macro2    1.0.113   MIT OR Apache-2.0                   David Tolnay, Alex Crichton
+  quote          1.0.47    MIT OR Apache-2.0                   David Tolnay
+  serde          1.0.230   MIT OR Apache-2.0                   Erick Tryzelaar, David Tolnay
+  serde_core     1.0.230   MIT OR Apache-2.0                   Erick Tryzelaar, David Tolnay
+  serde_derive   1.0.230   MIT OR Apache-2.0                   Erick Tryzelaar, David Tolnay
+  serde_json     1.0.157   MIT OR Apache-2.0                   names none (repository serde-rs/json)
+  syn            3.0.12    MIT OR Apache-2.0                   David Tolnay
+  unicode-ident  1.0.27    (MIT OR Apache-2.0) AND Unicode-3.0 David Tolnay; tables: Unicode, Inc.
+  zmij           1.0.23    MIT                                 David Tolnay, after Victor Zverovich's C++ (vitaut/zmij)
+
+3. Used as programs or data, not copied here
+--------------------------------------------
+  Lean 4 and Lake; lean4export (https://github.com/leanprover/lean4export), whose format `export` reads;
+  the export of gln published by Andrew V. Sutherland (address in README.md).
+
+4. Earlier work on the same questions (no code taken)
+-----------------------------------------------------
+  Weaker classes in statements (`auto`, kind weaken): Alex J. Best, Automatically Generalizing Theorems Using Typeclasses (2021, Lean 3),
+  https://ceur-ws.org/Vol-3377/fmm12.pdf; N. Lang, Automated Theorem Generalization in Lean (thesis, ETH Zurich, 2026).
+  Assumptions that are not needed (`auto`, kind assume): Felix Pernegger, HypCheck, https://github.com/felixpernegger/hypcheck
+  Recompiling only what asked for something that changed: Andrey Mokhov, Neil Mitchell, Simon Peyton Jones, Build Systems a la Carte (2018).
+This list is surely not complete. Corrections are welcome.
