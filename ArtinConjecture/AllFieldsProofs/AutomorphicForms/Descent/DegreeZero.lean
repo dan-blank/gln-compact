@@ -1,5 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.AutomorphicForms.Descent.Lemmas
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 open DworkFamily.St ArtinGalois.Aut ArtinGalois.Data NumberField
 
 theorem ThetaMeasures.Desc.degZero_holds : ThetaMeasures.Desc.DegZero := by

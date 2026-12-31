@@ -4,6 +4,7 @@ import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Basic.OrdinarySystems
 import ArtinConjecture.AllFields.Chains.Orbits
 import ArtinConjecture.AllFields.Assembly.PrincipalSeries.AdelicMatrices
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 
 noncomputable section
 open scoped Classical Pointwise DirectSum

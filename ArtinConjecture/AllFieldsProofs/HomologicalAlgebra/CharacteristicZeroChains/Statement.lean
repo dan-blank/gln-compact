@@ -1,5 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.LatticeReduction.Defs
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 
 noncomputable section
 open scoped Classical

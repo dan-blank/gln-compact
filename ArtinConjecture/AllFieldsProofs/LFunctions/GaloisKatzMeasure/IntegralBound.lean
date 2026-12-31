@@ -1,6 +1,7 @@
 import ArtinConjecture.AllFieldsProofs.LFunctions.GaloisKatzMeasure.AdelicComparisonAllPrimes
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzUniqueness.Values
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 noncomputable section
 open Filter Topology
 open scoped Classical

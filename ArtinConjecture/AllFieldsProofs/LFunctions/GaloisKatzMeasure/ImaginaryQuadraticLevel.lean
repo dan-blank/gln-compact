@@ -4,6 +4,7 @@ import ArtinConjecture.AllFieldsProofs.LFunctions.KatzMeasureRelations.LevelAbov
 import ArtinConjecture.AllFieldsProofs.ClassFieldTheory.AlgebraicHeckeCharacters.ComplexEmbeddings
 import ArtinConjecture.SolubleLayers.ZetaCocycles.PlacesAboveP
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 
 noncomputable section
 open NumberField IsDedekindDomain

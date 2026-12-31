@@ -3,6 +3,7 @@ import ArtinConjecture.AllFieldsProofs.Adeles.SubfieldCoordinates.InducedPlaces
 import ArtinConjecture.AllFieldsProofs.HarmonicAnalysis.SchwartzBoxes.FourierTransformOneBox
 
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 
 noncomputable section
 

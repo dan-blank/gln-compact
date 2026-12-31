@@ -6,6 +6,7 @@ import ArtinConjecture.AllFieldsProofs.LFunctions.TateZetaComparison.GL1ZetaInte
 import ArtinConjecture.AllFieldsProofs.LFunctions.TateZetaComparison.StandardCharacterStatement
 import ArtinConjecture.AllFieldsProofs.LFunctions.GammaFactors.DeligneTateStatement
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField IsDedekindDomain Polynomial Filter
 open scoped Classical

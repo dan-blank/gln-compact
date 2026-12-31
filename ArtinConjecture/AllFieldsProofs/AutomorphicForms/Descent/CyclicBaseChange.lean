@@ -8,6 +8,7 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.ComplexParameters.Main
 import ArtinConjecture.GaloisFields.AutomorphicForms.CuspFormSpan.SphericalVector
 import ArtinConjecture.GaloisFields.AutomorphicForms.CuspFormSpan.SphericalCuspidal
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ThetaMeasures.Desc.BCStep
 open DworkFamily.St ArtinGalois.Aut ArtinGalois.Data NumberField Filter

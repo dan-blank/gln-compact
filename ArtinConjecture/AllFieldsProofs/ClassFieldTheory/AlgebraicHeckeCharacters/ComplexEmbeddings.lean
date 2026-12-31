@@ -1,5 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.ClassFieldTheory.AlgebraicHeckeCharacters.ComplexEmbeddingsStatement
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 open NumberField
 
 theorem ArtinAllFieldsProofs.Z.G.embSurj_holds : ArtinAllFieldsProofs.Z.G.EmbSurj := by

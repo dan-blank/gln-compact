@@ -2,6 +2,7 @@ import ArtinConjecture.AllFieldsProofs.ClassFieldTheory.AlgebraicHeckeCharacters
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzMeasureRelations.LevelAbove
 
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 
 noncomputable section
 open scoped NumberField Classical Pointwise

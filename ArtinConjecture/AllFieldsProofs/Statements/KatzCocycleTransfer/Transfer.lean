@@ -11,6 +11,7 @@ import ArtinConjecture.AllFieldsProofs.Statements.KatzCocycleTransfer.BoxFourier
 import ArtinConjecture.AllFieldsProofs.Statements.KatzCocycleTransfer.MonomialExpansion
 import ArtinConjecture.AllFieldsProofs.Statements.KatzCocycleTransfer.VolumeConstantIntegral
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.Z.X
 

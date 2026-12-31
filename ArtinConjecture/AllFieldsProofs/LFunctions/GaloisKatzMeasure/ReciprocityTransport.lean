@@ -2,6 +2,7 @@ import ArtinConjecture.AllFieldsProofs.LFunctions.GaloisKatzMeasure.AdelicCompar
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzUniqueness.RiemannSums
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzUniqueness.Profiniteness
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField Filter Topology
 open scoped Classical commutatorElement

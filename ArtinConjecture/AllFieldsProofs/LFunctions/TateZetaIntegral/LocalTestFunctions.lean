@@ -3,6 +3,7 @@ import ArtinConjecture.AllFieldsProofs.LFunctions.TateZetaIntegral.SchwartzFouri
 import ArtinConjecture.AllFieldsProofs.Adeles.IdeleClassRepresentatives.CongruenceSubgroup
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzMeasureConstruction.ReadingsOpen
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 set_option maxHeartbeats 800000
 noncomputable section
 open NumberField IsDedekindDomain Filter Topology

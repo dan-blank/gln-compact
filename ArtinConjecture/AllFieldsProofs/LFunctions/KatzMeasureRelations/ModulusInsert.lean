@@ -1,6 +1,7 @@
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzMeasureRelations.AllPrimesStatements
 import ArtinConjecture.SolubleLayers.SelmerGroups.Chebotarev.FrobeniusAndInertia
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 noncomputable section
 open ArtinSoluble ArtinSoluble.Z
 

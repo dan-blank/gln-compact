@@ -2,6 +2,7 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicDescent.IndependentDe
 import ArtinConjecture.GaloisFields.AutomorphicForms.WeakBaseChange.UnitarySumParameters
 import ArtinConjecture.AllFieldsProofs.AutomorphicForms.Descent.MatchingRelations
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ThetaMeasures.Desc.Desc26G
 open NumberField IsDedekindDomain Filter

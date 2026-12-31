@@ -1,5 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzCocycleTransfer.Linearity
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 noncomputable section
 open Matrix NumberField IsDedekindDomain
 open ArtinSoluble.X.Katz

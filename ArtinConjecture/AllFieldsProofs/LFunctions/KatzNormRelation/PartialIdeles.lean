@@ -1,6 +1,7 @@
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzNormRelation.Statement
 import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.Adele
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField IsDedekindDomain Filter Topology ArtinAllFieldsProofs.Z
 open scoped Classical

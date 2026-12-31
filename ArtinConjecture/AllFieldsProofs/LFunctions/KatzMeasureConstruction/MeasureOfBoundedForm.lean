@@ -1,5 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.Statements.KatzMeasureConstruction.MeasureOfBoundedForm
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 noncomputable section
 open Filter Topology
 open scoped Classical

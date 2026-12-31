@@ -4,6 +4,7 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.WeakBaseChange.CyclicBaseCh
 import ArtinConjecture.GaloisFields.AutomorphicForms.WeakBaseChange.CyclicAutomorphicInduction
 import ArtinConjecture.GaloisFields.AutomorphicForms.WeakBaseChange.StrongMultiplicityOne
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ThetaMeasures.Desc.Desc26G
 open NumberField IsDedekindDomain Filter

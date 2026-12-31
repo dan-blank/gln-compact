@@ -3,6 +3,7 @@ import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Families.BaseChang
 import ArtinConjecture.SolubleLayers.ZetaCocycles.Weil
 import ArtinConjecture.SolubleLayers.FittingIdeals.GroundFields.ConstructionFromData
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ThetaMeasures.Desc.Match
 open DworkFamily.St ArtinGalois.Aut ArtinGalois.Data NumberField Matrix

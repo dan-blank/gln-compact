@@ -1,6 +1,7 @@
 import ArtinConjecture.AllFieldsProofs.LFunctions.TateZetaIntegral.FiniteOrderCharacter
 import ArtinConjecture.AllFieldsProofs.Statements.KatzMeasureConstruction.Unfolding
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField IsDedekindDomain Filter Topology
 open NumberField.Units NumberField.Units.dirichletUnitTheorem

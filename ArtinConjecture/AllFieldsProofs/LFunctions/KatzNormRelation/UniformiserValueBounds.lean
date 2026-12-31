@@ -2,6 +2,7 @@ import ArtinConjecture.AllFieldsProofs.LFunctions.KatzNormRelation.PartialIdeles
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzNormRelation.SmallGenerators
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField IsDedekindDomain Filter Topology ArtinAllFieldsProofs.Z
 open scoped Classical

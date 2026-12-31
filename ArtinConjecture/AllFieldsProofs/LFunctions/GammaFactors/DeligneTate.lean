@@ -1,6 +1,7 @@
 import ArtinConjecture.AllFieldsProofs.LFunctions.GammaFactors.DeligneTateReduction
 import ArtinConjecture.AllFieldsProofs.LFunctions.GammaFactors.TateRationalFunctionEvaluation
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 set_option maxHeartbeats 800000
 noncomputable section
 open NumberField IsDedekindDomain Filter Topology Matrix

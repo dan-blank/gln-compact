@@ -22,6 +22,7 @@ import ArtinConjecture.AllFieldsProofs.LFunctions.EulerProductFactorisation.Asse
 import ArtinConjecture.AllFieldsProofs.LFunctions.GammaFactorProduct.AssemblyStatement
 import ArtinConjecture.AllFieldsProofs.ClassFieldTheory.IdeleNorms.LocalNormIndexStatement
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.Z.Final
 open ArtinAllFieldsProofs.Z
 theorem eulerProd (hj : B.HeadEulerProdJoin) : B.HeadEulerProd :=

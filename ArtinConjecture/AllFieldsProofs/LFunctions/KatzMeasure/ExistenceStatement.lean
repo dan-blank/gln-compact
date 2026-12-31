@@ -2,6 +2,7 @@ import ArtinConjecture.AllFieldsProofs.LFunctions.KatzUniqueness.Statement
 import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.KroneckerClass
 import ArtinConjecture.SolubleLayers.AutomorphicForms.KatzMeasure.PartialFourierDefs
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField IsDedekindDomain Filter
 open scoped Classical

@@ -3,6 +3,7 @@ import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Local.Components
 import ArtinConjecture.AllFields.Chains.Basic
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Basic.OrdinarySystems
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ThetaMeasures.EfAuto.CharacteristicZeroChains.CongruenceChainFiniteness

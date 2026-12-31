@@ -24,6 +24,7 @@ import ArtinConjecture.AllFieldsProofs.LFunctions.TateZetaComparison.GL1ZetaInte
 import ArtinConjecture.AllFieldsProofs.ClassFieldTheory.AlgebraicHeckeCharacters.TrivialWeightZeroStatement
 import ArtinConjecture.AllFieldsProofs.ClassFieldTheory.AlgebraicHeckeCharacters.WeightUniquenessStatement
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.Z.G
 variable {p : ℕ} [Fact p.Prime]
 

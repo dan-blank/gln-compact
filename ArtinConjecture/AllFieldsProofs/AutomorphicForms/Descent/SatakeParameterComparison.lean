@@ -4,6 +4,7 @@ import ArtinConjecture.AllFieldsProofs.AutomorphicForms.Descent.CyclicBaseChange
 import ArtinConjecture.SolubleLayers.ZetaCocycles.RootPowers
 import ArtinConjecture.SolubleLayers.SelmerGroups.Ramification.Frobenius
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ThetaMeasures.Desc.One
 open DworkFamily.St ArtinGalois.Aut ArtinGalois.Data NumberField Polynomial Filter

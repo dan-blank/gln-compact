@@ -2,6 +2,7 @@ import ArtinConjecture.AllFieldsProofs.LFunctions.KatzMeasure.Statement
 import ArtinConjecture.SolubleLayers.ZetaCocycles.StatementOneForm
 import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.StandardData
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField IsDedekindDomain Polynomial
 open scoped Classical

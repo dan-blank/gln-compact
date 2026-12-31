@@ -1,6 +1,7 @@
 import ArtinConjecture.AllFieldsProofs.LFunctions.TateZetaComparison.FourierTransformStatement
 import ArtinConjecture.AllFieldsProofs.HarmonicAnalysis.LocalFourierInversion.Main
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField IsDedekindDomain Filter Topology MeasureTheory
 open ArtinSoluble.Z.K (psi idem)

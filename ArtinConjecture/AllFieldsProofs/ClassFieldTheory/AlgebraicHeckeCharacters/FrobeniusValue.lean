@@ -2,6 +2,7 @@ import ArtinConjecture.AllFieldsProofs.ClassFieldTheory.AlgebraicHeckeCharacters
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Zeta.FunctionalEquation.Avatar
 import Functoriality.SmallRank.Adeles.AdelicGroups.LocalField
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField IsDedekindDomain Filter
 open scoped Classical

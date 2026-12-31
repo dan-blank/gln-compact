@@ -3,6 +3,7 @@ import ArtinConjecture.SolubleLayers.ZetaCocycles.Twists
 import ArtinConjecture.SolubleLayers.ZetaCocycles.PlacesAboveP
 
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 
 noncomputable section
 

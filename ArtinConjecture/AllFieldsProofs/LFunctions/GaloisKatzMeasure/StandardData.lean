@@ -3,6 +3,7 @@ import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.StandardTypes
 import ArtinConjecture.SolubleLayers.ZetaCocycles.PlacesAboveP
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField
 open scoped Pointwise

@@ -1,6 +1,7 @@
 import ArtinConjecture.AllFieldsProofs.Statements.KatzMeasureRankOne.Properties
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzMeasureRankOne.HeckeCharacterTransport
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsLemmas.KatzMeasureConjugateExistence

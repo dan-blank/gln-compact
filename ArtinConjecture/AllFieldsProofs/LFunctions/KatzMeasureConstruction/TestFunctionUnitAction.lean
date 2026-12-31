@@ -2,6 +2,7 @@ import ArtinConjecture.AllFieldsProofs.LFunctions.KatzMeasureConstruction.TestFu
 import ArtinConjecture.AllFieldsProofs.Adeles.IdeleCharacters.AdditiveCharacter
 import ArtinConjecture.SolubleLayers.AutomorphicForms.KatzMeasure.HaarModulus
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical

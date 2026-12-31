@@ -2,6 +2,7 @@ import ArtinConjecture.AllFieldsProofs.HomologicalAlgebra.CharacteristicZeroChai
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Local.Components
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.TotalComplex
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 
 noncomputable section
 open scoped Classical Pointwise

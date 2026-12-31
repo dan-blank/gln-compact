@@ -1,5 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.LFunctions.GaloisKatzMeasure.AdelicComparison
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.Z.G
 def BaseIsNumberFieldAllPrimes : Prop := ∀ (p : ℕ) [Fact p.Prime], BaseIsNumberField (p := p)
 def StdOfBaseAll : Prop := ∀ (p : ℕ) [Fact p.Prime], StdOfBase (p := p)

@@ -1,6 +1,7 @@
 import ArtinConjecture.AllFieldsProofs.Statements.KatzMeasureRankOne.Properties
 import ArtinConjecture.SolubleLayers.ZetaCocycles.FormHecke
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 noncomputable section
 open Polynomial
 namespace ArtinAllFieldsLemmas.EulerFactorDegreeBound

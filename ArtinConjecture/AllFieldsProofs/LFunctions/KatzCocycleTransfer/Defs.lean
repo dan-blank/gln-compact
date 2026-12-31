@@ -2,6 +2,7 @@ import Mathlib
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzMeasure.ExistenceStatement
 import ArtinConjecture.SolubleLayers.AutomorphicForms.KatzMeasure.Coordinates.Defs
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 noncomputable section
 open Matrix NumberField IsDedekindDomain
 open ArtinSoluble.X.Katz

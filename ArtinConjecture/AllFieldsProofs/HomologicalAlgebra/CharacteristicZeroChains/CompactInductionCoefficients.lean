@@ -1,5 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.StageComplexes.Statements
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 
 set_option maxHeartbeats 1000000
 noncomputable section

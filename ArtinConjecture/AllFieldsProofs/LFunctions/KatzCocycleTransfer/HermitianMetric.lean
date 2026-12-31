@@ -1,6 +1,7 @@
 import ArtinConjecture.AllFieldsProofs.Statements.KatzCocycleTransfer.HermitianMetric
 import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.ThetaComparison.Equivariance
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 noncomputable section
 open Matrix NumberField
 open ArtinSoluble.X.Katz

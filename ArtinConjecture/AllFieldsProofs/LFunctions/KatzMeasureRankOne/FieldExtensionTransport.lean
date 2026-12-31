@@ -2,6 +2,7 @@ import ArtinConjecture.AllFieldsProofs.Statements.KatzMeasureRankOne.Properties
 import ArtinConjecture.SolubleLayers.AutomorphicForms.LocalFactors.ConjugateTransport
 import ArtinConjecture.SolubleLayers.ZetaCocycles.PartialLFunctionProducts
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsLemmas.KatzMeasureFieldExtension

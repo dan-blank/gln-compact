@@ -1,5 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.HarmonicAnalysis.LocalFourierInversion.AdditiveCharacter
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField IsDedekindDomain Filter Topology MeasureTheory
 open scoped Classical Pointwise

@@ -14,6 +14,7 @@ import ArtinConjecture.AllFieldsProofs.ClassFieldTheory.AlgebraicHeckeCharacters
 import ArtinConjecture.AllFieldsProofs.ClassFieldTheory.AlgebraicHeckeCharacters.AvatarReciprocityStatement
 import ArtinConjecture.AllFieldsProofs.ClassFieldTheory.AlgebraicHeckeCharacters.LocalComponentStatement
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.Z.G
 
 def DenseRecAll : Prop := ∀ (p : ℕ) [Fact p.Prime], DenseRec (p := p)

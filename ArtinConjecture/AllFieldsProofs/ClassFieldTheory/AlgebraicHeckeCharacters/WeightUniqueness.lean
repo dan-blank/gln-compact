@@ -1,6 +1,7 @@
 import ArtinConjecture.AllFieldsProofs.ClassFieldTheory.AlgebraicHeckeCharacters.AllPrimesStatements
 import ArtinConjecture.AllFieldsProofs.ClassFieldTheory.AlgebraicHeckeCharacters.WeightInequality
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 
 theorem ArtinAllFieldsProofs.Z.G.wtUniqueAll_holds : ArtinAllFieldsProofs.Z.G.WtUniqueAll := by
   unfold ArtinAllFieldsProofs.Z.G.WtUniqueAll

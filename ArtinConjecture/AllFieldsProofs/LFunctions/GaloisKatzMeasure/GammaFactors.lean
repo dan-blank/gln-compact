@@ -10,6 +10,7 @@ import ArtinConjecture.AllFieldsProofs.ClassFieldTheory.AlgebraicHeckeCharacters
 import ArtinConjecture.AllFieldsProofs.LFunctions.GammaFactors.Shift
 import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.Adele
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField IsDedekindDomain Polynomial Filter
 open scoped Classical

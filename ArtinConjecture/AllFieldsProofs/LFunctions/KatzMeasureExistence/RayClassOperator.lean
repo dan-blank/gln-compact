@@ -4,6 +4,7 @@ import ArtinConjecture.AllFieldsProofs.LFunctions.KatzMeasureExistence.AddingPla
 import ArtinConjecture.AllFieldsProofs.HarmonicAnalysis.LocalFourierInversion.Main
 
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 set_option maxHeartbeats 800000
 
 noncomputable section

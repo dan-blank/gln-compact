@@ -2,6 +2,7 @@ import ArtinConjecture.AllFieldsProofs.LFunctions.TateZetaComparison.GL1ZetaInte
 import ArtinConjecture.AllFieldsProofs.LFunctions.TateZetaComparison.QuasiCharacterUnitAverage
 import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField IsDedekindDomain Filter Topology WithZero MeasureTheory
 open ArtinAllFieldsProofs.Z (mean nrm shell)

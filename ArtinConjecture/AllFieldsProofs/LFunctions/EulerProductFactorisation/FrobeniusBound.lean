@@ -1,6 +1,7 @@
 import ArtinConjecture.AllFieldsProofs.LFunctions.EulerProductFactorisation.FrobeniusBoundStatement
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzNormRelation.UniformiserValueBounds
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField IsDedekindDomain Filter Topology ArtinAllFieldsProofs.Z
 open scoped Classical

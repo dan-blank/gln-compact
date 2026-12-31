@@ -1,6 +1,7 @@
 import ArtinConjecture.AllFieldsProofs.LFunctions.GammaFactors.HeckeCharacterStatement
 import ArtinConjecture.SolubleLayers.AutomorphicForms.LocalFactors.InvarianceOfFactors
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsLemmas.HeckeCharacterGammaFactor

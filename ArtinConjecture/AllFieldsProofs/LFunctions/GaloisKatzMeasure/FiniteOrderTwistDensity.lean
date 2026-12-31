@@ -4,6 +4,7 @@ import ArtinConjecture.AllFieldsProofs.LFunctions.KatzUniqueness.TwistDensity
 import ArtinConjecture.AllFieldsProofs.LFunctions.GaloisKatzMeasure.ImaginaryQuadraticLevel
 import ArtinConjecture.AllFieldsProofs.LFunctions.GaloisKatzMeasure.RayClassFunctions
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 
 noncomputable section
 open Filter Topology NumberField

@@ -1,5 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.Lattices.LatticePairConfiguration.SupportCondition
 set_option autoImplicit false
+set_option maxSynthPendingDepth 3
 noncomputable section
 open Matrix NumberField IsDedekindDomain
 open ArtinSoluble.X.Katz
