@@ -22,16 +22,16 @@ Parts of this repository correspond to earlier published work, among it Anthropi
 
 ## Progress
 
-So far 3,301,646 code lines fewer $`\color{green}{\text{(−20.2\%)}}`$ than in the original, and 228,247 theorems fewer $`\color{green}{\text{(−19.0\%)}}`$. Worked on: 15 of 15 folders.
+So far 3,302,287 code lines fewer $`\color{green}{\text{(−20.2\%)}}`$ than in the original, and 228,247 theorems fewer $`\color{green}{\text{(−19.0\%)}}`$. Worked on: 15 of 15 folders.
 
 | Folder | Code lines<br>before | <br>now (%) | Theorems<br>before | <br>now (%) |
 |:--|--:|--:|--:|--:|
-| **All** | 16,369,609 | 13,067,963 $`\color{green}{\text{(−20.2\%)}}`$ | 1,199,619 | 971,372 $`\color{green}{\text{(−19.0\%)}}`$ |
+| **All** | 16,369,609 | 13,067,322 $`\color{green}{\text{(−20.2\%)}}`$ | 1,199,619 | 971,372 $`\color{green}{\text{(−19.0\%)}}`$ |
 | [AbcConjecture](https://github.com/dan-blank/gln-compact/tree/main/AbcConjecture) | 615,215 | 443,190 $`\color{green}{\text{(−28.0\%)}}`$ | 45,644 | 36,316 $`\color{green}{\text{(−20.4\%)}}`$ |
 | [AbelianVarieties](https://github.com/dan-blank/gln-compact/tree/main/AbelianVarieties) | 355,115 | 241,289 $`\color{green}{\text{(−32.1\%)}}`$ | 25,262 | 17,854 $`\color{green}{\text{(−29.3\%)}}`$ |
 | [AlgebraicGeometry](https://github.com/dan-blank/gln-compact/tree/main/AlgebraicGeometry) | 880,912 | 731,983 $`\color{green}{\text{(−16.9\%)}}`$ | 49,292 | 38,392 $`\color{green}{\text{(−22.1\%)}}`$ |
-| [AnabelianGeometry](https://github.com/dan-blank/gln-compact/tree/main/AnabelianGeometry) | 3,822,743 | 2,588,273 $`\color{green}{\text{(−32.3\%)}}`$ | 207,082 | 147,933 $`\color{green}{\text{(−28.6\%)}}`$ |
-| [ArtinConjecture](https://github.com/dan-blank/gln-compact/tree/main/ArtinConjecture) | 2,528,959 | 2,343,901 $`\color{green}{\text{(−7.3\%)}}`$ | 185,133 | 171,867 $`\color{green}{\text{(−7.2\%)}}`$ |
+| [AnabelianGeometry](https://github.com/dan-blank/gln-compact/tree/main/AnabelianGeometry) | 3,822,743 | 2,588,240 $`\color{green}{\text{(−32.3\%)}}`$ | 207,082 | 147,933 $`\color{green}{\text{(−28.6\%)}}`$ |
+| [ArtinConjecture](https://github.com/dan-blank/gln-compact/tree/main/ArtinConjecture) | 2,528,959 | 2,343,293 $`\color{green}{\text{(−7.3\%)}}`$ | 185,133 | 171,867 $`\color{green}{\text{(−7.2\%)}}`$ |
 | [AutomorphicForms](https://github.com/dan-blank/gln-compact/tree/main/AutomorphicForms) | 598,537 | 579,051 $`\color{green}{\text{(−3.3\%)}}`$ | 46,149 | 44,584 $`\color{green}{\text{(−3.4\%)}}`$ |
 | [ForMathlib](https://github.com/dan-blank/gln-compact/tree/main/ForMathlib) | 88,863 | 48,239 $`\color{green}{\text{(−45.7\%)}}`$ | 9,424 | 4,817 $`\color{green}{\text{(−48.9\%)}}`$ |
 | [Functoriality](https://github.com/dan-blank/gln-compact/tree/main/Functoriality) | 2,455,518 | 2,026,202 $`\color{green}{\text{(−17.5\%)}}`$ | 173,567 | 145,293 $`\color{green}{\text{(−16.3\%)}}`$ |
@@ -66,17 +66,17 @@ So far 3,301,646 code lines fewer $`\color{green}{\text{(−20.2\%)}}`$ than in 
 | [AlgebraicGeometry](https://github.com/dan-blank/gln-compact/tree/main/AlgebraicGeometry) | 880,912 | 731,983 $`\color{green}{\text{(−16.9\%)}}`$ | 49,292 | 38,392 $`\color{green}{\text{(−22.1\%)}}`$ |
 | &nbsp;&nbsp;└&nbsp;[CurvesAndAbelianSchemes](https://github.com/dan-blank/gln-compact/tree/main/AlgebraicGeometry/CurvesAndAbelianSchemes) | 736,644 | 597,578 $`\color{green}{\text{(−18.9\%)}}`$ | 41,493 | 31,433 $`\color{green}{\text{(−24.2\%)}}`$ |
 | &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 144,268 | 134,405 $`\color{green}{\text{(−6.8\%)}}`$ | 7,799 | 6,959 $`\color{green}{\text{(−10.8\%)}}`$ |
-| [AnabelianGeometry](https://github.com/dan-blank/gln-compact/tree/main/AnabelianGeometry) | 3,822,743 | 2,588,273 $`\color{green}{\text{(−32.3\%)}}`$ | 207,082 | 147,933 $`\color{green}{\text{(−28.6\%)}}`$ |
+| [AnabelianGeometry](https://github.com/dan-blank/gln-compact/tree/main/AnabelianGeometry) | 3,822,743 | 2,588,240 $`\color{green}{\text{(−32.3\%)}}`$ | 207,082 | 147,933 $`\color{green}{\text{(−28.6\%)}}`$ |
 | &nbsp;&nbsp;└&nbsp;[AbsoluteGrothendieckConjecture](https://github.com/dan-blank/gln-compact/tree/main/AnabelianGeometry/AbsoluteGrothendieckConjecture) | 1,086,803 | 876,643 $`\color{green}{\text{(−19.3\%)}}`$ | 58,437 | 47,238 $`\color{green}{\text{(−19.2\%)}}`$ |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;[Splitting](https://github.com/dan-blank/gln-compact/tree/main/AnabelianGeometry/AbsoluteGrothendieckConjecture/Splitting) | 14,462 | 14,324 $`\color{green}{\text{(−1.0\%)}}`$ | 886 | 861 $`\color{green}{\text{(−2.8\%)}}`$ |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;the&nbsp;rest | 1,072,341 | 862,319 $`\color{green}{\text{(−19.6\%)}}`$ | 57,551 | 46,377 $`\color{green}{\text{(−19.4\%)}}`$ |
-| &nbsp;&nbsp;└&nbsp;[Foundations](https://github.com/dan-blank/gln-compact/tree/main/AnabelianGeometry/Foundations) | 1,196,703 | 536,289 $`\color{green}{\text{(−55.2\%)}}`$ | 55,659 | 27,203 $`\color{green}{\text{(−51.1\%)}}`$ |
+| &nbsp;&nbsp;└&nbsp;[Foundations](https://github.com/dan-blank/gln-compact/tree/main/AnabelianGeometry/Foundations) | 1,196,703 | 536,277 $`\color{green}{\text{(−55.2\%)}}`$ | 55,659 | 27,203 $`\color{green}{\text{(−51.1\%)}}`$ |
 | &nbsp;&nbsp;└&nbsp;[HilbertianFields](https://github.com/dan-blank/gln-compact/tree/main/AnabelianGeometry/HilbertianFields) | 6,364 | 2,551 $`\color{green}{\text{(−59.9\%)}}`$ | 430 | 164 $`\color{green}{\text{(−61.9\%)}}`$ |
-| &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 1,532,873 | 1,172,790 $`\color{green}{\text{(−23.5\%)}}`$ | 92,556 | 73,328 $`\color{green}{\text{(−20.8\%)}}`$ |
-| [ArtinConjecture](https://github.com/dan-blank/gln-compact/tree/main/ArtinConjecture) | 2,528,959 | 2,343,901 $`\color{green}{\text{(−7.3\%)}}`$ | 185,133 | 171,867 $`\color{green}{\text{(−7.2\%)}}`$ |
+| &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 1,532,873 | 1,172,769 $`\color{green}{\text{(−23.5\%)}}`$ | 92,556 | 73,328 $`\color{green}{\text{(−20.8\%)}}`$ |
+| [ArtinConjecture](https://github.com/dan-blank/gln-compact/tree/main/ArtinConjecture) | 2,528,959 | 2,343,293 $`\color{green}{\text{(−7.3\%)}}`$ | 185,133 | 171,867 $`\color{green}{\text{(−7.2\%)}}`$ |
 | &nbsp;&nbsp;└&nbsp;[AllFieldsProofs](https://github.com/dan-blank/gln-compact/tree/main/ArtinConjecture/AllFieldsProofs) | 449,907 | 425,140 $`\color{green}{\text{(−5.5\%)}}`$ | 26,062 | 24,633 $`\color{green}{\text{(−5.5\%)}}`$ |
 | &nbsp;&nbsp;└&nbsp;[SolubleLayers](https://github.com/dan-blank/gln-compact/tree/main/ArtinConjecture/SolubleLayers) | 496,581 | 415,962 $`\color{green}{\text{(−16.2\%)}}`$ | 44,994 | 38,211 $`\color{green}{\text{(−15.1\%)}}`$ |
-| &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 1,582,471 | 1,502,799 $`\color{green}{\text{(−5.0\%)}}`$ | 114,077 | 109,023 $`\color{green}{\text{(−4.4\%)}}`$ |
+| &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 1,582,471 | 1,502,191 $`\color{green}{\text{(−5.1\%)}}`$ | 114,077 | 109,023 $`\color{green}{\text{(−4.4\%)}}`$ |
 | [ForMathlib](https://github.com/dan-blank/gln-compact/tree/main/ForMathlib) | 88,863 | 48,239 $`\color{green}{\text{(−45.7\%)}}`$ | 9,424 | 4,817 $`\color{green}{\text{(−48.9\%)}}`$ |
 | &nbsp;&nbsp;└&nbsp;[Compatibility](https://github.com/dan-blank/gln-compact/tree/main/ForMathlib/Compatibility) | 3,461 | 967 $`\color{green}{\text{(−72.1\%)}}`$ | 1,409 | 248 $`\color{green}{\text{(−82.4\%)}}`$ |
 | &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 85,402 | 47,272 $`\color{green}{\text{(−44.6\%)}}`$ | 8,015 | 4,569 $`\color{green}{\text{(−43.0\%)}}`$ |
@@ -146,6 +146,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2026-12-31 | library: 13 declarations that Mathlib already has or that only served them | 13,080,437 → 13,080,206 (−0.002%) | 972,402 → 972,393 (−0.001%) |
 | 2026-12-31 | clean: 42 files without a declaration removed | 13,080,206 → 13,079,957 (−0.002%) | 972,393 → 972,391 (−0.0002%) |
 | 2026-12-31 | unused (1,448 declarations that nothing uses) | 13,079,957 → 13,067,963 (−0.1%) | 972,391 → 971,372 (−0.1%) |
+| 2026-12-31 | unused (641 lines without effect) | 13,067,963 → 13,067,322 (−0.005%) | 971,372 |
 
 **[AbcConjecture](https://github.com/dan-blank/gln-compact/commits/main/AbcConjecture)**
 
@@ -305,6 +306,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2026-12-31 | clean: 72,038 lines without effect removed | 2,603,449 → 2,592,920 (−0.4%) | 148,150 |
 | 2026-12-31 | clean: 42 files without a declaration removed | 2,592,920 → 2,592,907 (−0.001%) | 148,150 |
 | 2026-12-31 | unused (1,448 declarations that nothing uses) | 2,592,907 → 2,588,273 (−0.2%) | 148,150 → 147,933 (−0.1%) |
+| 2026-12-31 | unused (641 lines without effect) | 2,588,273 → 2,588,240 (−0.001%) | 147,933 |
 
 **[AnabelianGeometry/AbsoluteGrothendieckConjecture/Splitting](https://github.com/dan-blank/gln-compact/commits/main/AnabelianGeometry/AbsoluteGrothendieckConjecture/Splitting)**
 
@@ -327,6 +329,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2026-12-31 | imports: the old load order again | 536,455 → 536,489 (+0.01%) | 27,203 |
 | 2026-12-31 | clean: 72,038 lines without effect removed | 536,489 → 536,291 (−0.04%) | 27,203 |
 | 2026-12-31 | unused (1,448 declarations that nothing uses) | 536,291 → 536,289 (−0.0004%) | 27,203 |
+| 2026-12-31 | unused (641 lines without effect) | 536,289 → 536,277 (−0.002%) | 27,203 |
 
 **[AnabelianGeometry/HilbertianFields](https://github.com/dan-blank/gln-compact/commits/main/AnabelianGeometry/HilbertianFields)**
 
@@ -356,6 +359,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2026-12-31 | repairs (278 options back that an earlier clean-up took away) | 2,344,573 → 2,344,850 (+0.01%) | 171,933 |
 | 2026-12-31 | clean: 42 files without a declaration removed | 2,344,850 → 2,344,711 (−0.01%) | 171,933 |
 | 2026-12-31 | unused (1,448 declarations that nothing uses) | 2,344,711 → 2,343,901 (−0.03%) | 171,933 → 171,867 (−0.04%) |
+| 2026-12-31 | unused (641 lines without effect) | 2,343,901 → 2,343,293 (−0.03%) | 171,867 |
 
 **[ArtinConjecture/AllFieldsProofs](https://github.com/dan-blank/gln-compact/commits/main/ArtinConjecture/AllFieldsProofs)**
 
